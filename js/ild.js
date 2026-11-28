@@ -13,7 +13,8 @@ import { lukHvorfor } from './lag.js';
 import { lavKontakt } from './kontakt.js';
 import { lavTidsknap } from './pause.js';
 import { tagVentForløb, tagVentIld } from './gaa.js';
-import { lavKnaldgas, startKnaldgas, stopKnaldgas, testAdgang as knaldTest } from './knaldgas.js';
+import { lavKnaldgas, startKnaldgas, stopKnaldgas, tagKnaldTur, testAdgang as knaldTest } from './knaldgas.js';
+import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
 import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbTest, lavTurKnap } from './forloeb.js';
 import { ILD_1 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
@@ -95,7 +96,8 @@ export function lav() {
   atomScene.gruppe.visible = false;
   verden.scene.add(atomScene.gruppe);
 
-  lavTurKnap($('ild'), [ILD_1], () => startTur());
+  // To ture: "Hvad brænder egentlig?" ved bordet og "Hvor kommer varmen fra?" i knaldgassen (M2)
+  lavTurKnap($('ild'), [ILD_1, KNALDGAS_1], (t) => (t.id === KNALDGAS_1.id ? knaldTur() : startTur()));
   const vindue = $('ildVindue');
   const tæller = document.createElement('p');
   tæller.className = 'ild-tæller';
@@ -148,7 +150,11 @@ export function start() {
   // Fra "Knaldgas i Ild ›" i Molekyler åbner knaldgassen. Ellers starter turen af sig selv første gang, og når man kommer
   // fra dens link eller "Din fremgang".
   if (tagVentIld() === 'knaldgas') vis('knaldgas');
-  else if (tagVentForløb([ILD_1.id]) || starterSelv(ILD_1)) startTur();
+  else {
+    const vent = tagVentForløb([ILD_1.id, KNALDGAS_1.id]);
+    if (vent === KNALDGAS_1.id) knaldTur(true);
+    else if (vent || starterSelv(ILD_1)) startTur();
+  }
 }
 
 export function stop() {
@@ -676,6 +682,13 @@ function startTur() {
   if (!aktiv) return;
   lukHvorfor();
   startForløb(ILD_1, DEL);
+}
+
+// Turen i knaldgassen (js/knaldgas.js): den starter, når boksen er åben
+function knaldTur(straks = false) {
+  if (!aktiv) return;
+  tagKnaldTur();
+  if (scene !== 'knaldgas') vælgScene('knaldgas', { straks });
 }
 
 // Et trin starter: rydder vink og timere fra det forrige og stiller bordet op med et stearinlys, der brænder

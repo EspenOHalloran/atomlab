@@ -2,12 +2,27 @@
 // Molekyler åbner den i Ild, ingenting sker uden gnist, gnisten og kæden, måleren og energien, tidsknappen, de to opgaver
 // (★), kortet om Jordens vand med linket til Kosmos, "Tilbage til bordet", luppens knap og turens vej, panelerne uden
 // rullebjælke på pc og tablet, og måleren inde på skærmen på tablet og telefon.
+// M2 (docs/plan-mindre-paa-skaermen.md, 28. november 2026): turen "Hvor kommer varmen fra?" (teksterne, de tre trin, slut
+// med opsamlingen), kortet "4 vandmolekyler ✓" i laboratoriet, ingen sætning to steder, stien "Ild › Knaldgas", højre panel
+// tonet ned under kæden og foldet første gang på telefon på langs.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { KNALDGAS_1 } from '../js/data/forloeb/knaldgas.js';
+import { FORLØB } from '../js/data/forloeb/liste.js';
+import { ORDBOG } from '../js/data/ordbog.js';
 const browser = await chromium.launch({ args: ARGS });
 const fejl = [];
 let ok = 0, dårlig = 0;
 function tjek(navn, betingelse, ekstra = '') { if (betingelse) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } }
 const nær = (a, b, tol) => Math.abs(a - b) <= tol;
+
+// ---------- Turens tekster (Node) ----------
+const antalOrd = (x) => (x ?? '').split(/\s+/).filter(Boolean).length;
+const sætninger = (x) => (x ?? '').split(/(?<=[.!?])\s+/).map((y) => y.trim()).filter((y) => y.length > 12);
+const ider = new Set(ORDBOG.map((o) => o.id));
+const lange = KNALDGAS_1.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || sætninger(t.mere).length > 3 || (t.ord ?? []).some((o) => !ider.has(o)));
+tjek('turens tekster: 3 trin med gæt og svar, Spørg ≤ 16 ord, Så ≤ 22 ord, ordene i Ordbogen, opsamlingen (højst 2 og 3 sætninger), og turen står i listen',
+  KNALDGAS_1.trin.length === 3 && !lange.length && KNALDGAS_1.trin.every((t) => t.gæt.valg.every((v) => v.svar)) && FORLØB.includes(KNALDGAS_1)
+  && sætninger(KNALDGAS_1.opsamling.hvorfor).length <= 2 && sætninger(KNALDGAS_1.opsamling.betydning).length <= 3, JSON.stringify(lange.map((t) => t.id)));
 
 async function side(opts, adresse = `${ADRESSE}/index.html?test#molekyler`) {
   const ctx = await browser.newContext(opts);
@@ -67,9 +82,12 @@ tjek(`kæden ender med 4 H₂O og intet tilbage, måleren viser +10,0 eV, og ene
 tjek('opgaven "Tænd knaldgassen" er klaret, tælleren viser 2/2', await løst('byg-knaldgas') && (await page.textContent('#knaldOpgaveTæller')) === '2/2');
 tjek('M4: knappen "Hvor kom Jordens vand fra?" vises, når alt er vand', await page.isVisible('#knaldJordensVand') && !(await page.isVisible('#knaldInfo [data-hvorfor="knaldBakke"]')));
 await ingenRul(page, 'pc, knaldgassen');
-await page.click('#knaldTilbage');
+tjek('laboratoriet: kortet "4 vandmolekyler ✓" står midt i scenen med "Forfra" som fyldt knap, og stien siger "Ild › Knaldgas"',
+  JSON.stringify((await KG('færdigKort'))?.veje) === '["Forfra","Til bordet ›"]' && !(await KG('færdigKort')).mærke
+  && (await page.textContent('#ild .topbjælke h2')) === 'Ild › Knaldgas', JSON.stringify(await KG('færdigKort')));
+await page.click('#ild .topbjælke h2 .sti-op');
 await page.waitForTimeout(500);
-tjek('"‹ Tilbage til bordet" viser bordet med stearinlyset og dets paneler igen', !(await KG('aktiv')) && (await page.evaluate(() => atomlabTest.ild.scene())) === 'bord' && await page.isVisible('#ild-bord') && !(await page.isVisible('#knaldPanel')) && (await page.evaluate(() => atomlabTest.ild.tilstand().synlig)));
+tjek('"Ild" i stien viser bordet med stearinlyset og dets paneler igen (og stien siger "Ild")', !(await KG('aktiv')) && (await page.evaluate(() => atomlabTest.ild.scene())) === 'bord' && await page.isVisible('#ild-bord') && !(await page.isVisible('#knaldPanel')) && (await page.evaluate(() => atomlabTest.ild.tilstand().synlig)) && (await page.textContent('#ild .topbjælke h2')) === 'Ild');
 // Luppens knap åbner knaldgassen, og linket i kortet om Jordens vand åbner "Ny stjerne" i Kosmos
 await page.evaluate(() => atomlabTest.ild.vælgScene('atomer'));
 await page.click('#ildKnaldgas');
@@ -102,6 +120,94 @@ for (const [navn, vp] of [['tablet-højkant', { width: 820, height: 1180 }], ['t
   tjek(`${navn}: knaldgassen er færdig, og måleren er inde på skærmen`, await p.evaluate(() => atomlabTest.ild.knaldgas.boks().færdig) && mR.width > 150 && mR.right <= vp.width + 1 && await p.isVisible('#knaldGnist'));
   if (vp.width > vp.height && vp.height > 500) await ingenRul(p, `${navn}, knaldgassen`);
   await c2.close();
+}
+
+// ---------- Turen "Hvor kommer varmen fra?" (tablet på langs) ----------
+{
+  const { ctx: c3, page: p } = await side({ viewport: { width: 1024, height: 768 }, hasTouch: true }, `${ADRESSE}/index.html?test&forloeb=knaldgas#ild`);
+  await p.waitForFunction(() => window.atomlabTest?.ild?.forløb.kører() === 'knaldgas', null, { timeout: 20000 });
+  const T = (f, x) => p.evaluate(f, x);
+  const K2 = (f, ...a) => p.evaluate(([f, a]) => window.atomlabTest.ild.knaldgas[f](...a), [f, a]);
+  const F = () => T(() => ({ trin: atomlabTest.ild.forløb.trin(), fase: atomlabTest.ild.forløb.fase() }));
+  const så = () => p.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'så', null, { timeout: 15000, polling: 100 });
+  await K2('forfra', 11);
+  const t0 = await K2('tid');
+  await K2('spol', 2);
+  tjek('turen: ?forloeb=knaldgas åbner knaldgassen med turen, og i trin 1 står boksen stille, mens man gætter (B13), med tælleren øverst',
+    (await F()).trin === 'stoed' && (await F()).fase === 'gæt' && (await K2('tid')) === t0 && (await K2('tæller')).startsWith('Stød: 0') && await K2('aktiv'));
+  await p.click('#ild .fl-gæt >> nth=1');
+  await K2('spol', 8);
+  await så();
+  tjek('trin 1: efter gættet flyver molekylerne, og efter 20 stød kommer Så (ingen bindinger brudt) med svaret på gættet',
+    (await K2('boks')).stød >= 20 && !(await K2('boks')).tændt && /Ingen bindinger/.test(await p.textContent('#ild .fl-så')) && /årevis/.test(await p.textContent('#ild .fl-svar')));
+  await p.click('#ild .fl-næste');
+  await p.waitForFunction(() => atomlabTest.ild.forløb.trin() === 'gnist', null, { timeout: 10000 });
+  await p.click('#ild .fl-gæt >> nth=1');
+  await p.click('#ild .fl-handling');
+  await K2('spol', 0.4);
+  const kæde = await K2('tæller');
+  let mærke = null;
+  for (let i = 0; i < 60 && !(await K2('boks')).færdig; i++) await K2('spol', 0.5);
+  mærke = await K2('færdigKort');
+  await så();
+  tjek('trin 2: "Gnist" i linjen starter kæden, tælleren siger "Vand: n af 4", og til sidst kommer mærket "4 vandmolekyler ✓" midt i scenen og Så',
+    /^Vand: \d af 4$/.test(kæde) && mærke?.mærke && mærke.titel === '4 vandmolekyler ✓' && (await K2('boks')).tæl.H2O === 4, JSON.stringify({ kæde, mærke }));
+  await p.click('#ild .fl-næste');
+  await p.waitForFunction(() => atomlabTest.ild.forløb.trin() === 'varme', null, { timeout: 10000 });
+  await p.waitForTimeout(200);
+  const før = { synlig: await p.isVisible('#knaldMåler'), tid: await p.isVisible('#knaldTid'), forskel: await p.textContent('#knaldForskel'), fokus: await T(() => atomlabTest.ild.forløb.fokus()) };
+  await p.click('#ild .fl-gæt >> nth=1');
+  await p.click('#ild .fl-handling');
+  await K2('spol', 1.2);
+  const halv = await K2('regnskab');
+  await K2('spol', 2);
+  await så();
+  tjek('trin 3: måleren står fremme (uden tidsknappen) og viser 0, "Vis regnskabet" fylder den, og forskellen bliver +10,0 eV',
+    før.synlig && !før.tid && før.forskel === '0,0 eV' && før.fokus === 'maaler' && halv.t > 0.2 && halv.t < 0.9 && (await p.textContent('#knaldForskel')) === '+10,0 eV', JSON.stringify({ før, halv }));
+  await p.click('#ild .fl-næste');
+  await p.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'slut', null, { timeout: 10000 });
+  const slut = await p.textContent('#ild .forløb-linje');
+  const veje = await p.$$eval('#ild .fl-vej', (l) => l.map((b) => b.textContent));
+  await p.click('#ild .fl-vej.hvorfor');
+  await p.waitForTimeout(300);
+  const kort = await p.textContent('#hvorforKort');
+  tjek('"Det så du": kernesætningen, "Hvorfor er det spændende?" og tre veje, og "Hvad betød det?" åbner kortet med opsamlingen',
+    slut.includes(KNALDGAS_1.kernesætning) && slut.includes(KNALDGAS_1.opsamling.hvorfor) && veje.length === 3 && /Cavendish/.test(kort)
+    && await T(async () => (await import('./js/fremgang.js')).forløbTaget('knaldgas')), JSON.stringify(veje));
+  await T(async () => (await import('./js/lag.js')).lukHvorfor());
+  await p.click('#ild .fl-vej.primær');
+  await p.waitForTimeout(600);
+  // Laboratoriet bagefter: én stemme (ingen sætning to steder) og højre panel tonet ned under kæden
+  const tekster = () => T(() => [...document.querySelectorAll('#knaldTitel, #knaldTekst, #knaldMission .mission-tekst, #ildVindue .færdig-kort, #ildVindue .undertekst, #ildVindue .pille')]
+    .filter((e) => e.offsetParent && getComputedStyle(e).visibility !== 'hidden').map((e) => e.textContent));
+  const dobbelt = (l) => { const s2 = l.flatMap(sætninger); return s2.filter((x, i) => s2.indexOf(x) !== i); };
+  await K2('forfra', 4);
+  await K2('gnist');
+  await K2('spol', 0.3);
+  const underKæde = { tonet: await K2('panelTonet'), d: dobbelt(await tekster()) };
+  await K2('spol', 30);
+  await p.waitForTimeout(400);
+  const efter = { tonet: await K2('panelTonet'), d: dobbelt(await tekster()), kort: await K2('færdigKort') };
+  tjek('laboratoriet: højre panel er tonet ned under kæden og ikke bagefter, kortet kommer, og ingen sætning står to steder (panelet, "Næste skridt", kortet og beskederne)',
+    !(await T(() => atomlabTest.ild.forløb.kører())) && underKæde.tonet && !efter.tonet && efter.kort && !underKæde.d.length && !efter.d.length, JSON.stringify({ underKæde, efter }));
+  await c3.close();
+}
+
+// ---------- Telefon på langs: højre panel foldet første gang ----------
+{
+  const { ctx: c4, page: p } = await side({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true }, `${ADRESSE}/index.html?test#ild`);
+  await p.waitForFunction(() => window.atomlabTest?.ild, null, { timeout: 20000 });
+  await p.evaluate(() => localStorage.removeItem('atomlabPaneler'));
+  await p.evaluate(() => atomlabTest.ild.vis('knaldgas'));
+  await p.waitForTimeout(300);
+  const foldet = await p.evaluate(() => document.getElementById('ild').classList.contains('skjul-højre'));
+  await p.click('#ild .panel-fane.højre');
+  await p.evaluate(() => { atomlabTest.ild.vælgScene('bord'); atomlabTest.ild.vis('knaldgas'); });
+  await p.waitForTimeout(300);
+  const igen = await p.evaluate(() => document.getElementById('ild').classList.contains('skjul-højre'));
+  tjek('telefon på langs: højre panel står foldet første gang i knaldgassen, og når man har hentet det, bliver det fremme',
+    foldet && !igen, JSON.stringify({ foldet, igen }));
+  await c4.close();
 }
 
 tjek('ingen konsolfejl', fejl.length === 0, fejl.join(' | '));

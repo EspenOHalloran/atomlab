@@ -4,14 +4,21 @@
 // "Gnist" river et H₂ over, og en kæde af radikaler (H, O og OH) laver 4 H₂O. Måleren viser, hvad det har kostet at
 // bryde bindingerne, og hvad man har fået for de nye. Forskellen bliver til fart (varme), og boksen gløder.
 // Reglerne og energien står i js/data/knaldgas.js (uden Three.js). Tegningen er MolekyleTegning fra js/molekyle3d.js.
+// M2 i docs/plan-mindre-paa-skaermen.md (28. november 2026): turen "Hvor kommer varmen fra?" i tre trin (teksterne i
+// js/data/forloeb/knaldgas.js), et tydeligt slut (visFærdig: "4 vandmolekyler ✓" midt i scenen), én stemme (ingen besked
+// siger det samme som panelet, og pillerne venter, mens kæden kører), højre panel foldet første gang på telefon på langs og
+// tonet ned under kæden, og stien "Ild › Knaldgas" i toplinjen.
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTil, stopKamera, begrænsDrejning, ROLIG, lavPrikTekstur } from './scene3d.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbRørt } from './forloeb.js';
+import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
+import { foldFørsteGang } from './paneler.js';
 import { MolekyleTegning } from './molekyle3d.js';
 import * as K from './data/knaldgas.js';
 import { OPGAVER_BYG, opgaveKlaret, KNALD_STØD } from './data/molekyler-byg.js';
 import { lyd } from './lyd.js';
-import { visBesked, bundIVindue } from './beskeder.js';
+import { visBesked, bundIVindue, dæmpPiller } from './beskeder.js';
 import { lavTidsknap } from './pause.js';
 import { lavNæsteSkridt, lavNæsteSkridtKort } from './lag.js';
 import * as fremgang from './fremgang.js';
@@ -22,6 +29,15 @@ const GLIMT = 10; // så mange lysglimt på én gang (gnisten og reaktionerne)
 const GLIMT_TID = 0.45; // sekunder
 const MÅLER_MAKS = 40; // eV: så meget kan bjælkerne vise (de vokser, hvis der bliver brudt og dannet mere)
 const fmt = (x, d = 1) => x.toFixed(d).replace('.', ',').replace('-', '−');
+const KÆDE_TUR = ROLIG ? 1 : 0.5; // i turen går kæden halvt så hurtigt, så man kan følge den (stilguiden B10)
+const HURTIG = 4; // "Næste ›" i trin 1, før der har været nok stød: tiden går 4 gange så hurtigt
+const REGNSKAB_TID = 2.4; // sekunder: måleren fyldes i turens trin 3 (først brudt, så dannet, så forskellen)
+const LAV = matchMedia('(max-height: 500px) and (orientation: landscape)'); // telefon på langs
+// Kameraet i turen (F3): hele boksen, og i trin 3 lidt højere, så måleren nederst ikke dækker den
+const FOKUS = {
+  hele: { mål: [0, 0, 0], kasse: [10.5, 10.5] },
+  maaler: { mål: [0, -3.2, 0], kasse: [9.5, 12.5] },
+};
 
 let aktiv = false;
 let rod = null;
@@ -39,6 +55,12 @@ let frø = null; // kun i testene: samme tilfældighed hver gang
 let tilbage = () => {};
 let vært = 'ild'; // skærmens id (klassen knaldgas sættes på den)
 let vinduesId = 'ildVindue';
+let turVenter = false; // turen skal starte, når boksen åbner (fra "↻ Tur" eller ?forloeb=knaldgas)
+let hurtig = false;
+let regnskab = null; // turens trin 3: { t: 0..1, kører }. null: måleren viser tallene, som de er
+let panelRørt = false; // højre panel står helt frem igen, når man har rørt det under kæden
+let færdigKort = null;
+let stiTekst = '';
 const glimt = [];
 const tegneAtomer = [];
 const tegneBånd = [];
@@ -84,6 +106,17 @@ export function lavKnaldgas({ tilbage: t, vært: v = 'ild', vindue: vi = 'ildVin
   lavPanel();
   nyBoks();
   opdaterStjerner();
+  // Et tryk i scenen, mens man gætter, er "jeg vil prøve selv" (stilguiden B4)
+  verden.renderer.domElement.addEventListener('pointerdown', () => {
+    if (aktiv && iTur() && forløbFase() === 'gæt') forløbRørt();
+  });
+  for (const type of ['pointerdown', 'focusin']) {
+    $('knaldInfo').addEventListener(type, () => {
+      if (panelRørt) return;
+      panelRørt = true;
+      $('knaldInfo').classList.remove('tonet');
+    });
+  }
 }
 
 function lavPanel() {
@@ -102,6 +135,13 @@ function lavPanel() {
     </div>`;
   bundIVindue(vindue).append(række);
   pause = lavTidsknap({ holder: række, aktiv: () => aktiv });
+  // Tælleren øverst i midten (stilguiden B12): stødene og bindingerne før gnisten, vandet under kæden
+  const tæller = document.createElement('p');
+  tæller.className = 'ild-tæller knald-tæller knald-kun';
+  tæller.id = 'knaldTæller';
+  tæller.setAttribute('aria-live', 'polite');
+  tæller.hidden = true;
+  vindue.append(tæller);
   pause.langsom('4 gange langsommere, så du kan følge kæden');
   række.querySelector('.tidsknap').id = 'knaldTid';
 
@@ -109,10 +149,6 @@ function lavPanel() {
   $('knaldForfra').addEventListener('click', () => {
     lyd.klik();
     nyBoks();
-  });
-  $('knaldTilbage').addEventListener('click', () => {
-    lyd.klik();
-    tilbage();
   });
   // Opgaverne (★, data i OPGAVER_BYG med knaldgas, gemt under de samme id'er som før flytningen)
   const liste = $('knaldOpgaver');
@@ -139,11 +175,17 @@ function nyBoks() {
   }
   panelTekst = '';
   målerTekst = '';
+  hurtig = false;
+  panelRørt = false;
+  lukFærdig();
+  if (!kørerForløb()) dæmpPiller(false);
   if (aktiv) {
     opdaterPanel();
     tegn();
   }
 }
+
+const iTur = () => kørerForløb() === KNALDGAS_1.id;
 
 // Gnisten (knappen og "Vis mig")
 function tænd() {
@@ -152,18 +194,22 @@ function tænd() {
   const e = K.gnist(boks);
   if (!e) return;
   lyd.spaltning();
-  visBesked({ titel: 'Gnist!', tekst: `Gnisten rev et H₂ over i to frie H-atomer (radikaler) og gav dem fart: ${fmt(e)} eV i alt. Se, hvad de gør.`, type: 'info', varighed: 6000 });
+  // (Ingen besked: Panelet siger, hvad gnisten gjorde. Pillerne venter, til kæden er færdig, F5)
+  if (!kørerForløb()) dæmpPiller(true);
   panelTekst = '';
   opdaterPanel();
 }
 
 // ---------- Opgaverne ----------
+// Giver de opgaver, der lige er klaret (færdigkortet viser dem, F6)
 function tjekOpgaver() {
   const knald = { stød: boks.tændt ? 0 : boks.stød, vand: K.tæl(boks).H2O };
   let besked = false;
+  const klaret = [];
   for (const o of OPGAVER_BYG) {
     if (!o.knaldgas || fremgang.erLøst(o.id) || !opgaveKlaret(o, { knald })) continue;
     fremgang.løs(o.id);
+    klaret.push(o);
     if (!besked) {
       lyd.klaret();
       visBesked({ titel: `Opgave klaret: ${o.kort} ★`, tekst: o.fakta, type: 'klaret', varighed: 9000 });
@@ -171,12 +217,21 @@ function tjekOpgaver() {
     }
   }
   if (besked) opdaterStjerner();
+  return klaret;
 }
 
 // ---------- Hvert billede ----------
 function opdater(dt) {
   if (!aktiv) return;
-  const tiden = pause.til ? 0 : Math.min(dt, 0.05) * (pause.tilstand === 'langsom' ? LANGSOM : 1) * TEMPO;
+  // I turen står boksen stille, mens man gætter (stilguiden B13), og kæden går halvt så hurtigt (B10)
+  const frys = iTur() && forløbFase() === 'gæt';
+  const fart = (pause.tilstand === 'langsom' ? LANGSOM : 1) * TEMPO * (iTur() && boks.tændt ? KÆDE_TUR : 1) * (hurtig && !boks.tændt ? HURTIG : 1);
+  const tiden = pause.til || frys ? 0 : Math.min(dt, 0.05) * fart;
+  if (regnskab?.kører && !pause.til) {
+    regnskab.t = Math.min(1, regnskab.t + dt / REGNSKAB_TID);
+    if (regnskab.t >= 1) regnskab.kører = false;
+    panelTid = 1;
+  }
   if (tiden > 0) {
     tid += tiden;
     const varFærdig = boks.færdig;
@@ -214,9 +269,64 @@ function nytGlimt(h) {
   g.s.visible = true;
 }
 
+// Kæden er færdig: Et tydeligt slut midt i scenen (F6). I turen et kort mærke (linjen fører videre), i laboratoriet
+// kortet med "Forfra" og "Til bordet". En opgave, der lige er klaret, står i kortet (pillen står kun i loggen).
 function færdig() {
   lyd.opdaget();
-  visBesked({ titel: '4 vandmolekyler', tekst: `Alt er blevet til vand, og intet er tilbage. Forskellen, ${fmt(K.regnskab(boks).varme)} eV, blev til varme.`, type: 'info', varighed: 7000 });
+  const klaret = tjekOpgaver(); // (mens pillerne stadig venter)
+  if (iTur()) visFærdig($(vært), { titel: '4 vandmolekyler' });
+  else {
+    visFærdig($(vært), {
+      titel: '4 vandmolekyler',
+      tekst: 'Øvelsen er færdig: Alt blev til vand, og der er intet H₂ eller O₂ tilbage.',
+      stjerne: klaret.map((o) => `★ Opgave klaret: ${o.kort}`).join(' '),
+      veje: [
+        { tekst: 'Forfra', primær: true, gør: () => nyBoks() },
+        { tekst: 'Til bordet ›', gør: () => tilbage() },
+      ],
+    });
+    dæmpPiller(false);
+  }
+}
+
+// ---------- Et tydeligt slut (F6) ----------
+// visFærdig(skærm, { titel, tekst, stjerne, veje }): et kort midt i scenen. Uden veje er det et mærke ("4 vandmolekyler ✓"),
+// der kommer stort frem og glider op (stilguiden B12), fx når et trin i turen er gjort. Med veje står det, til man vælger
+// en vej eller trykker i scenen, og scenen tones lidt ned bagved (den er færdig). Den første vej er den fyldte knap (A3).
+// Formen er den, planen giver den fælles visFærdig i js/forloeb.js (M3), så M3 kan flytte den derover.
+export function visFærdig(skærm, { titel, tekst = '', stjerne = '', veje = [] }) {
+  lukFærdig();
+  const lag = document.createElement('div');
+  lag.className = `færdig-lag${veje.length ? '' : ' mærke'}`;
+  const kort = document.createElement('div');
+  kort.className = 'færdig-kort';
+  kort.setAttribute('role', 'status');
+  kort.innerHTML = `<p class="fk-titel"></p>${tekst ? '<p class="fk-tekst"></p>' : ''}${stjerne ? '<p class="fk-stjerne"></p>' : ''}${veje.length ? '<div class="fk-veje"></div>' : ''}`;
+  kort.querySelector('.fk-titel').textContent = `${titel} ✓`;
+  if (tekst) kort.querySelector('.fk-tekst').textContent = tekst;
+  if (stjerne) kort.querySelector('.fk-stjerne').textContent = stjerne;
+  veje.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.className = `knap${v.primær || i === 0 ? ' primær' : ' svag'}`;
+    b.textContent = v.tekst;
+    b.addEventListener('click', () => { lyd.klik(); lukFærdig(); v.gør?.(); });
+    kort.querySelector('.fk-veje').append(b);
+  });
+  lag.append(kort);
+  (skærm.querySelector('.vindue') ?? skærm).append(lag);
+  const luk = () => { if (færdigKort?.lag === lag) lukFærdig(); };
+  // Et tryk ved siden af kortet lukker det, så man kan se boksen igen
+  if (veje.length) lag.addEventListener('pointerdown', (h) => { if (h.target === lag) luk(); });
+  færdigKort = { lag, timer: veje.length ? null : setTimeout(luk, ROLIG ? 2000 : 2300) };
+  if (veje.length) kort.querySelector('.knap.primær')?.focus({ preventScroll: true });
+  return { luk };
+}
+
+function lukFærdig() {
+  if (!færdigKort) return;
+  clearTimeout(færdigKort.timer);
+  færdigKort.lag.remove();
+  færdigKort = null;
 }
 
 function tegn() {
@@ -269,7 +379,7 @@ function panelIndhold() {
   if (boks.færdig) {
     return {
       titel: '4 vandmolekyler!',
-      tekst: `Alt er blevet til vand, og intet er tilbage. Bindingerne i vand er stærkere end dem i H₂ og O₂, så man fik ${fmt(r.varme)} eV mere, end det kostede. Det blev til fart (varme). Sådan virker en raketmotor med hydrogen.`,
+      tekst: `Bindingerne i vand er stærkere end dem i H₂ og O₂, så man fik ${fmt(r.varme)} eV mere, end det kostede. Det blev til fart (varme). Sådan virker en raketmotor med hydrogen.`,
       næste: 'Se måleren: Brudt er det, det kostede, og dannet er det, man fik. Tryk "Forfra" for at prøve igen.',
       kanVise: false,
     };
@@ -277,7 +387,7 @@ function panelIndhold() {
   if (boks.tændt) {
     return {
       titel: 'Kæden er i gang',
-      tekst: `Gnisten rev et H₂ over. De frie atomer og OH er radikaler (de har en blinkende elektron uden partner). De river nye molekyler over, og der bliver dannet vand.${boks.sidste ? ` Sidst: ${boks.sidste}.` : ''}`,
+      tekst: `Gnisten rev et H₂ over. De frie atomer og OH er radikaler (de har en blinkende elektron uden partner). De river nye molekyler over, og der bliver dannet vand.`,
       næste: `Se kæden: ${t.H2O} af 4 vandmolekyler er dannet. Hvert lysglimt er en reaktion.`,
       kanVise: false,
     };
@@ -302,11 +412,10 @@ function opdaterPanel() {
   if (!aktiv) return;
   const p = panelIndhold();
   const t = K.tæl(boks);
+  // Højst to tal (F5): hvad der er i boksen, og det, der hører til spørgsmålet lige nu
   const tal = [
     ['I boksen', iBoksen(t)],
-    ['Radikaler', String(K.radikaler(boks))],
-    boks.tændt ? ['Gnisten gav', `${fmt(boks.gnist)} eV`] : ['Stød', String(boks.stød)],
-    boks.tændt ? ['Reaktioner', String(boks.reaktioner)] : ['Hårdeste stød', `${fmt(boks.hårdeste, 2)} eV`],
+    boks.tændt ? ['Gnisten gav', `${fmt(boks.gnist)} eV`] : ['Hårdeste stød', `${fmt(boks.hårdeste, 2)} eV`],
   ];
   const nøgle = JSON.stringify([p, tal]);
   if (nøgle !== panelTekst) {
@@ -320,8 +429,17 @@ function opdaterPanel() {
     $('knaldJordensVand').hidden = !boks.færdig;
     document.querySelector('#knaldInfo [data-hvorfor="knaldBakke"]').hidden = boks.færdig;
   }
-  // Måleren
-  const r = K.regnskab(boks);
+  // Højre panel tones ned, mens kæden kører (F4), til man rører det, eller kæden er færdig
+  $('knaldInfo').classList.toggle('tonet', boks.tændt && !boks.færdig && !panelRørt);
+  opdaterTæller(t);
+  // Måleren. I turens trin 3 fyldes den, når man trykker "Vis regnskabet": først brudt, så dannet, så forskellen
+  const r = { ...K.regnskab(boks) };
+  if (regnskab) {
+    const del = (a, b) => Math.max(0, Math.min(1, (regnskab.t - a) / (b - a)));
+    r.brudt *= del(0, 0.42);
+    r.dannet *= del(0.46, 0.88);
+    r.varme = regnskab.t >= 0.95 ? r.varme : 0;
+  }
   const m = `${fmt(r.brudt)}|${fmt(r.dannet)}|${fmt(r.varme)}`;
   if (m === målerTekst) return;
   målerTekst = m;
@@ -332,6 +450,18 @@ function opdaterPanel() {
   $('knaldDannetFyld').style.width = `${(100 * r.dannet) / maks}%`;
   $('knaldForskel').textContent = `${r.varme > 0.05 ? '+' : ''}${fmt(r.varme)} eV`;
   $('knaldMåler').classList.toggle('varm', r.varme > 0.05);
+}
+
+// Tælleren øverst i midten (kun i turen, hvor "Næste skridt" ikke står): i trin 1 stødene og bindingerne, der er brudt
+// (ingen), og under kæden vandet
+function opdaterTæller(t = K.tæl(boks)) {
+  const el = $('knaldTæller');
+  const trin = iTur() ? turTrin : null;
+  let html = '';
+  if (boks.tændt && !boks.færdig && trin === 'gnist') html = `<span>Vand: ${t.H2O} af 4</span>`;
+  else if (!boks.tændt && trin === 'stoed') html = `<span>Stød: ${boks.stød}</span><span>Bindinger brudt: 0</span>`;
+  el.hidden = !html;
+  if (el.innerHTML !== html) el.innerHTML = html;
 }
 
 // ★ og tælleren for knaldgassens to opgaver
@@ -353,6 +483,9 @@ export function startKnaldgas() {
   rod.visible = true;
   verden.opdateringer.add(opdater);
   $(vært).classList.add('knaldgas');
+  visSti(true);
+  // Første gang på telefon på langs står højre panel foldet (F4). Fanen ved kanten henter det, og valget huskes
+  if (LAV.matches) foldFørsteGang(vært, 'højre', 'knaldgas');
   opdaterStjerner();
   stopKamera();
   sætVindue($(vinduesId));
@@ -365,15 +498,122 @@ export function startKnaldgas() {
   målerTekst = '';
   opdaterPanel();
   tegn();
+  // Turen starter selv første gang (og fra "↻ Tur" og ?forloeb=knaldgas, tagKnaldTur)
+  if (turVenter || starterSelv(KNALDGAS_1)) {
+    turVenter = false;
+    startTur();
+  }
 }
 
 export function stopKnaldgas() {
+  turVenter = false;
   if (!aktiv) return;
+  if (iTur()) stopForløb(); // kalder DEL.slut
   aktiv = false;
   rod.visible = false;
   verden.opdateringer.delete(opdater);
   $(vært).classList.remove('knaldgas');
+  visSti(false);
+  lukFærdig();
+  if (!kørerForløb()) dæmpPiller(false);
   pause.sæt('spil');
+}
+
+// Stien i toplinjen (stilguiden A2): "Ild › Knaldgas", og et tryk på "Ild" går til bordet. Undertitlen er turens spørgsmål.
+function visSti(til) {
+  const skærm = $(vært);
+  const h2 = skærm.querySelector('.topbjælke h2');
+  const status = skærm.querySelector('.topbjælke .system-status');
+  if (til) {
+    if (!stiTekst) stiTekst = h2.textContent;
+    h2.replaceChildren(Object.assign(document.createElement('button'), { className: 'link-knap sti-op', textContent: stiTekst, title: 'Tilbage til bordet' }), Object.assign(document.createElement('span'), { className: 'sti-her', textContent: ' › Knaldgas' }));
+    h2.firstChild.addEventListener('click', () => { lyd.klik(); tilbage(); });
+    if (status) { status.dataset.før ??= status.textContent; status.textContent = `Kemi: ${KNALDGAS_1.titel}`; }
+  } else if (stiTekst) {
+    h2.textContent = stiTekst;
+    if (status?.dataset.før) status.textContent = status.dataset.før;
+  }
+}
+
+// ---------- Turen "Hvor kommer varmen fra?" (M2, js/data/forloeb/knaldgas.js) ----------
+let turTrin = null;
+
+// Turen skal starte (fra "↻ Tur" i Ild eller ?forloeb=knaldgas): med det samme, hvis boksen er åben, ellers når den åbner
+export function tagKnaldTur() {
+  if (aktiv) startTur();
+  else turVenter = true;
+}
+
+function startTur() {
+  if (!aktiv) return;
+  startForløb(KNALDGAS_1, DEL);
+}
+
+function trinStart(id) {
+  turTrin = id;
+  hurtig = false;
+  regnskab = null;
+  lukFærdig();
+  panelTekst = målerTekst = '';
+}
+
+// Spol kæden færdig med det samme (trin 3, hvis man er gået videre, før den var færdig)
+function spolFærdig() {
+  if (!boks.tændt) K.gnist(boks);
+  for (let i = 0; i < 60 * 120 && !boks.færdig; i++) K.skridt(boks, 1 / 60);
+  boks.hændelser.length = 0;
+  tjekOpgaver();
+}
+
+const DEL = {
+  trin: {
+    stoed: {
+      start: () => { trinStart('stoed'); nyBoks(); },
+      færdig: () => !boks.tændt && boks.stød >= KNALD_STØD,
+      visMig: () => { hurtig = true; },
+    },
+    gnist: {
+      start: () => { trinStart('gnist'); if (boks.tændt) nyBoks(); else { opdaterPanel(); } },
+      get knapper() {
+        return [{ id: 'gnist', tekst: 'Gnist', gør: () => tænd(), aktiv: () => !boks.tændt }];
+      },
+      færdig: () => boks.færdig,
+      visMig: () => tænd(),
+    },
+    varme: {
+      start: () => { trinStart('varme'); if (!boks.færdig) spolFærdig(); regnskab = { t: 0, kører: false }; opdaterPanel(); tegn(); },
+      vis: ['#knaldBund'],
+      get knapper() {
+        return [{ id: 'regnskab', tekst: 'Vis regnskabet', gør: () => visRegnskab(), aktiv: () => Boolean(regnskab) && !regnskab.kører && regnskab.t < 1 }];
+      },
+      færdig: () => Boolean(regnskab) && regnskab.t >= 1,
+      visMig: () => visRegnskab(),
+    },
+  },
+  fokus: FOKUS,
+  layout: () => {
+    verden.styring.target.set(0, 0, 0);
+    passerTil(K.BOKS * 2);
+  },
+  slutTekst: () => KNALDGAS_1.opsamling.hvorfor,
+  veje: [
+    { tekst: 'Leg frit', primær: true, her: true },
+    { tekst: 'Hvad betød det?', hvorfor: { spørgsmål: 'Hvad betød det?', svar: KNALDGAS_1.opsamling.betydning } },
+    { tekst: 'Til bordet', gør: () => tilbage() },
+  ],
+  slut: () => {
+    turTrin = null;
+    hurtig = false;
+    regnskab = null;
+    panelTekst = målerTekst = '';
+    if (aktiv) opdaterPanel();
+  },
+};
+
+function visRegnskab() {
+  if (!regnskab || regnskab.kører || regnskab.t >= 1) return;
+  lyd.klik();
+  regnskab.kører = true;
 }
 
 export const knaldgasAktiv = () => aktiv;
@@ -396,5 +636,14 @@ export function testAdgang() {
     // Spol frem i små skridt (som på en skærm med 60 billeder i sekundet)
     spol: (sek) => { for (let t = 0; t < sek; t += 1 / 60) opdater(1 / 60); },
     tid: () => tid,
+    // Turen og sluttet (M2)
+    startTur: () => tagKnaldTur(),
+    regnskab: () => (regnskab ? { ...regnskab } : null),
+    tæller: () => ($('knaldTæller').hidden ? '' : $('knaldTæller').textContent),
+    færdigKort: () => {
+      const l = færdigKort?.lag;
+      return l ? { mærke: l.classList.contains('mærke'), titel: l.querySelector('.fk-titel').textContent, tekst: l.querySelector('.fk-tekst')?.textContent ?? '', stjerne: l.querySelector('.fk-stjerne')?.textContent ?? '', veje: [...l.querySelectorAll('.fk-veje button')].map((b) => b.textContent) } : null;
+    },
+    panelTonet: () => $('knaldInfo').classList.contains('tonet'),
   };
 }

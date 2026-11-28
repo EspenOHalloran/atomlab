@@ -249,7 +249,37 @@ button { font: inherit; color: inherit; }
 #knaldInfo button.hvorfor[hidden] { display: none; }
 #knaldInfo .lag-boks p { margin: 0 0 6px; }
 #knaldInfo .lag-boks p:last-child { margin-bottom: 0; }
-#knaldPanel > #knaldTilbage { align-self: flex-start; }
+/* M2 (docs/plan-mindre-paa-skaermen.md F4-F6): højre panel tonet ned, mens kæden kører (aldrig under 60 %), tælleren øverst
+   i midten, kortet "4 vandmolekyler ✓" midt i scenen, og stien "Ild › Knaldgas" i toplinjen */
+#knaldInfo { transition: opacity 0.3s; }
+#knaldInfo.tonet { opacity: 0.6; }
+#knaldInfo.tonet:is(:hover, :focus-within) { opacity: 1; }
+#ild .knald-tæller { left: 50%; transform: translateX(-50%); align-items: center; font-size: 16px; text-align: center; white-space: nowrap; font-weight: 700; }
+#ild:not(.knaldgas) .knald-tæller { display: none; }
+#ild .topbjælke h2 .sti-op { font: inherit; color: var(--accent); padding: 0; min-height: 0; }
+#ild .topbjælke h2 .sti-her { color: var(--tekst); }
+.færdig-lag { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 12px; background: rgba(3, 6, 18, 0.38); animation: fk-lag 0.3s ease-out both; }
+.færdig-lag.mærke { background: none; pointer-events: none; animation: none; }
+.færdig-kort { max-width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px 16px; border-radius: 16px; text-align: center;
+  background: rgba(12, 18, 40, 0.94); border: 1px solid rgba(95, 227, 255, 0.55); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45); animation: fk-ind 0.35s ease-out both; }
+.færdig-kort p { margin: 0; }
+.fk-titel { font-size: 22px; font-weight: 800; color: var(--tekst); }
+.fk-tekst { font-size: 15px; line-height: 1.4; }
+.fk-stjerne { font-size: 14px; color: var(--gul); font-weight: 700; }
+.fk-veje { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2px; }
+.fk-veje .knap { min-height: 44px; }
+.fk-veje .knap.primær { background: var(--accent); border-color: var(--accent); color: #031018; font-weight: 700; }
+.færdig-lag.mærke .færdig-kort { padding: 10px 18px; animation: fk-mærke 2.3s ease-in-out both; }
+.færdig-lag.mærke .fk-titel { font-size: 24px; }
+@keyframes fk-lag { from { opacity: 0; } }
+@keyframes fk-ind { from { opacity: 0; transform: scale(0.85); } }
+@keyframes fk-mærke { 0% { opacity: 0; transform: scale(0.7); } 14% { opacity: 1; transform: scale(1.06); } 22% { transform: scale(1); } 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-38%) scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .færdig-lag, .færdig-kort, .færdig-lag.mærke .færdig-kort { animation: none; } #knaldInfo { transition: none; } }
+/* Kortet taler alene: "Næste skridt" venter imens (én stemme, A1) */
+#ildVindue:has(.færdig-lag:not(.mærke)) .mission { visibility: hidden; }
+/* Turen i knaldgassen: "Næste skridt" og tidsknappen står ikke, og måleren kommer frem i trin 3 (.fl-vis) */
+#ild.i-forløb .vindue .mission, #ild.i-forløb #knaldTid { display: none !important; }
+#ild.i-forløb .vindue .bjælke-række.fl-vis { display: flex !important; }
 /* Måleren nederst i 3D-billedet: rød = brudt (koster), grøn = dannet (får), forskellen er varmen */
 .knald-måler { flex: 1 1 auto; max-width: 320px; min-width: 0; padding: 6px 10px 5px; border-radius: 12px; background: rgba(14, 24, 56, 0.88); border: 1px solid var(--panel-kant); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); font-size: 12px; pointer-events: auto; }
 .km-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }

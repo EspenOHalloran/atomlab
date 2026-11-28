@@ -107,6 +107,35 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 
 **Rettet i udkastet:** "mange troede" i stedet for "man troede" (3b). Ingen nye fagord (de Broglie, Cavendish og Lavoisier er navne). "Elektronmikroskop" står ikke i Ordbogen: Det forklares i sætningen selv, så det kan blive uden et opslag (tjek det, når teksten bygges).
 
+### 3d. Drejebogen: Knaldgassen som kort tur (M2, 28. november 2026)
+*Skrevet i M2 af Opus (høj). Teksterne står i `js/data/forloeb/knaldgas.js`, og det, der rører boksen, i `js/knaldgas.js`.*
+
+**Titlen:** "Hvor kommer varmen fra?" (som vejen fra "Hvad brænder egentlig?"). **Efter fem minutter kan brugeren sige:** "Hydrogen og oxygen kan være sammen uden at ske noget, men en gnist starter en kæde, der laver vand, og varmen kommer fra de stærkere bindinger i vand." **Det første wow er:** Gnisten: ét stort glimt, og så glimter det i hele boksen, mens den gløder op.
+
+| Trin | Spørg (gæt) | Handlingen | Så |
+|---|---|---|---|
+| 1 `stoed` | "Molekylerne i boksen støder ind i hinanden hele tiden. Går der nogen bindinger i stykker?" (Ja, nogle stød river dem over / Nej, alle molekyler bliver hele) | Boksen står stille, mens man gætter (B13). Bagefter flyver molekylerne, og tælleren øverst i midten tæller stødene, til der har været 20 | "Ingen bindinger gik i stykker, selv efter mange stød. Stødene er alt for svage til at rive et molekyle over." `mere` bag "Hvor svage er stødene?": 4,5 eV mod under en tiendedel |
+| 2 `gnist` | "En gnist river ét H₂ over i to frie H-atomer. Hvad sker der så med resten?" (Ingenting, kun ét molekyle ændrer sig / Det breder sig til dem alle) | "Gnist" i linjen. Kæden kører halvt så hurtigt (B10), tælleren siger "Vand: 2 af 4", og til sidst kommer "4 vandmolekyler ✓" stort midt i scenen og glider op (B12, F6) | "Gnisten rev ét H₂ over. De frie atomer rev de næste over, og sådan gik kæden videre, til alt var vand." |
+| 3 `varme` | "Boksen gløder, for gassen er blevet meget varm. Hvor kom varmen fra?" (Fra gnisten / Fra de nye bindinger i vand / Fra væggene i boksen) | "Vis regnskabet": Måleren nederst fyldes, først "Brudt (koster)", så "Dannet (får)" og til sidst forskellen | "At bryde H₂ og O₂ kostede energi, men vandets bindinger gav mere tilbage. Forskellen, 10 eV, blev til fart: varme." |
+
+**Det så du:** kernesætningen fra 3b, og under den "Hvorfor er det spændende?" (3b, en smule mere forsigtig, se faktatjekket). **Vejene:** "Leg frit" (fyldt), "Hvad betød det?" (et kort med "Hvad betød det?" fra 3b, til M3 laver kortet i to sider) og "Til bordet". Turen har feltet `opsamling` (3b), så M3 kan bruge det.
+
+**Uden for turen (laboratoriet, F4-F6):** Når kæden er færdig, kommer kortet "4 vandmolekyler ✓" midt i scenen (`visFærdig` i `js/knaldgas.js`, med samme form som den fælles, der kommer i M3), med "Forfra" som fyldt knap og "Til bordet". En ★ fra opgaven står i kortet i stedet for i en pille. "Næste skridt" og beskederne gentager ikke panelet, panelet har højst to tal, højre panel er foldet første gang på telefon på langs og tonet ned (60 %), mens kæden kører, og toplinjen siger "Ild › Knaldgas" (et tryk på "Ild" går til bordet, så "‹ Tilbage til bordet" er væk, A2).
+
+**Faktatjek (/faktatjek, 28. november 2026, Opus).** Fælderne er læst først (fakta-faelder.md: 0,02 mJ gælder luft, så der står intet tal for gnisten). Kilden er faktagrundlaget [fakta-molekyler.md](fakta-molekyler.md) afsnit 4 (NIST og Wikipedia, sikker) og spillets egne tal (`js/data/knaldgas.js`, målt i Node med 12 frø).
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| Stødene er alt for svage til at rive et molekyle over | OK (aktiveringsenergien) | fakta-molekyler.md afsnit 4 |
+| Det koster ca. 4,5 eV at rive et H₂ over | OK: 436,0 kJ/mol / 96,485 = 4,52 eV | NIST, `BINDING_KJ` |
+| De hårdeste stød i boksen har under en tiendedel af det | OK i spillet: 0,03-0,14 eV efter 20 stød (12 frø), og over 0,45 eV er ca. 1 ud af 40 millioner stød. Skrevet "i boksen" | min udregning, `lavBoks` |
+| Uden et skub kan blandingen stå i årevis | OK | fakta-molekyler.md afsnit 4 (sikker) |
+| En gnist river molekyler over i frie atomer, og de frie atomer og OH river nye over | OK (forenklet kæde, "Ærligt talt" siger ca. 20 trin) | fakta-molekyler.md afsnit 4 |
+| Forskellen er 10 eV for 4 H₂O | OK: 2 · 483,6 kJ/mol / 96,485 = 10,02 eV (vanddamp), samme som `NETTO` | NIST |
+| I en rigtig beholder er gnisten bitte lille i forhold til varmen | OK: under 0,02 mJ mod ca. 6,6 kJ for 1 liter knaldgas (0,027 mol H₂O · 241,8 kJ/mol, min udregning) | fakta-molekyler.md afsnit 4, fakta-faelder.md |
+| **Rettet:** "Varmen kommer ikke fra gnisten" (3b) | I spillets lille boks giver gnisten ca. 7,5 eV af ca. 17,5 eV fart. Skrevet "Det meste af varmen kommer ikke fra gnisten" (passer i spillet, 57 %, og i virkeligheden) | `gnist()`, `energi()` |
+| Varme er, at molekylerne flyver hurtigere | OK som forenkling ("Ærligt talt": I virkeligheden går meget til, at de drejer og vibrerer) | lærebogsviden |
+| "Hver reaktion giver et nyt frit atom" | **Rettet** før teksten blev skrevet: H + OH → H₂O giver intet nyt. Skrevet "der kommer nye frie atomer ud" | `REAKTIONER` |
+
 ## 4. Rettelserne pr. tur, i prioriteret rækkefølge
 1. **Ild, "Hvad brænder egentlig?"** (F1, F3): fokus pr. trin: trin 1 vægen og røgen, trin 2 **skeen og flammen** (skeen mindst ca. 1/3 af scenens højde, duggen kan ses på 844×390), trin 3 luppen (som i dag), trin 4 flammen. Opsamlingen (nr. 16).
 2. **Knaldgassen** (F4, F5, F6): bliver en kort tur med klodsen i tre trin (se efter, om stødene river noget over → giv en gnist og følg kæden langsomt, B10 → se, hvor varmen kom fra, med måleren), så et tydeligt slut ("4 vandmolekyler ✓" midt i scenen) og opsamlingen 3b. I laboratoriet bagefter: én stemme (højre panel siger ikke det samme som beskeden), højre panel foldet på telefon på langs og tonet ned under kæden, stien "Ild › Knaldgas" i toplinjen (A2). Drejebogen (3 trin og teksterne) skrives i trinets session, og teksterne faktatjekkes.
