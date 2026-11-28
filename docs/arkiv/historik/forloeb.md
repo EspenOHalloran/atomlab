@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (28. november 2026): M2, knaldgassen som kort tur** ([planen](../../plan-mindre-paa-skaermen.md) afsnit 3d og F4-F6, stilguiden B16):
+- **Turen "Hvor kommer varmen fra?"** i tre trin (stødene, gnisten og kæden, regnskabet på måleren) med klodsen. Boksen står stille, mens man gætter, kæden går halvt så hurtigt, og en tæller står øverst i midten. "Det så du" har opsamlingen (hvorfor under kernesætningen, "Hvad betød det?" som kort). Starter selv første gang, fra "↻ Tur" (Ild har nu to ture) og `?forloeb=knaldgas#ild`.
+- **Et tydeligt slut:** "4 vandmolekyler ✓" midt i scenen (`visFærdig` i `js/knaldgas.js`, så M3 kan flytte den til klodsen). I laboratoriet med "Forfra" og "Til bordet ›" og ★ i kortet.
+- **Mindre på skærmen:** én stemme (ingen beskeder ved gnist og slut, højst to tal i panelet), højre panel tonet ned under kæden og foldet første gang på telefon på langs (`foldFørsteGang` i `js/paneler.js`), og stien "Ild › Knaldgas" (knappen "‹ Tilbage til bordet" er væk).
+
 **Senest lavet (28. november 2026): M1, kolonnen, den tætte linje og fokus** ([planen](../plan-mindre-paa-skaermen.md) F1-F3, stilguiden B15):
 - **Kolonnen i alle dele:** På telefon på langs står linjen til højre (320 px), og scenen er mindst 360 px høj i alle 18 ture (før 81-208 px i seks dele). Det lille periodiske system i "Dit første atom" trin 5 står over linjen i kolonnen, så "Næste ›" kan ses.
 - **Den tætte linje:** "Gæt, eller prøv selv." står ikke på lave skærme, linjen vokser kun inden for et trin på tablet og pc (scenen hopper ikke), og `mereSpørg` kan lægge `mere` bag et spørgsmål (bruges først i M3).
