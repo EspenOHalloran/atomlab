@@ -28,6 +28,9 @@ const MODSTAND_LANGSOM = 0.1; // volt pr. ampere, når køen er bygget op
 const KØ_TID = 4; // sekunder i spillets tid (i virkeligheden fortsætter det langsomme fald i minutter)
 const GRAF_SKRIDT = 0.2; // sekunder mellem grafens punkter
 const GRAF_PUNKTER = 100; // 100 · 0,2 s = de sidste 20 sekunder
+const TONE_FULD = MODSTAND_LANGSOM * 2; // køen ved 2 A (Hurtig) giver den fulde tone
+const TONE_LYS = new THREE.Color('#c4adff'); // mange ioner (ionernes egen lilla, som Li⁺ i farvefeltet)
+const TONE_MØRK = new THREE.Color('#3d2c7a'); // få ioner: mørk og svag, men stadig synlig mod den mørke baggrund
 const IONER_PR_AMPERE = 1.2; // så mange ioner flytter sig pr. sekund ved 1 A (i animationen)
 // Vi forestiller os en lille celle på 1.000 mAh. Ladestrømmen er "hastighed" ampere: 0,5 A, 1 A eller 2 A.
 
@@ -59,6 +62,12 @@ let kø = 0; // volt: det langsomme fald (plus ved afladning, minus ved opladnin
 let grafTid = 0;
 let graf = []; // [hvilespænding, klemspænding] hvert GRAF_SKRIDT
 let grafVist = false;
+let tone = null; // farvetonen over elektrolytten (SF2): lys, hvor der er mange ioner, mørk, hvor der er få
+let toneSkilte = null; // { mange, få }
+let toneVist = 0; // den tæthed (med fortegn), farverne sidst blev skrevet til
+let toneUr = 0; // sekunder siden farverne sidst blev skrevet
+let sagTid = 0; // sekunder med afladning på mindst 1 A i træk (opgaven b-sag)
+let sagTop = 0; // køen efter mindst 5 s afladning på mindst 1 A (0 = opgaven er ikke i gang)
 let strøm = 0; // udglattet: hvor mange overførsler pr. sekund (strømmen i ampere er strøm / IONER_PR_AMPERE)
 let varme = 0; // 0..1
 let nåle = []; // lithium-nåle (dendritter): { x, y, længde }
@@ -87,6 +96,7 @@ let demo = null; // "Vis mig": { landet } (ioner, der er nået frem, mens det k�
 let tidsFaktor = 1; // "Vis mig" kører i slowmotion
 const hjælpM = new THREE.Matrix4();
 const hjælpV = new THREE.Vector3();
+const hjælpF = new THREE.Color();
 
 function $(id) {
   return document.getElementById(id);
@@ -136,6 +146,7 @@ export function lavBatteri() {
   }));
   const kant = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(22.6, 10.4, 5.2)), new THREE.LineBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: 0.35 }));
   rod.add(elektrolyt, skillevæg, kant);
+  lavTone();
 
   // Ledningen: fra kobberet op over og ned til aluminiummet.
   // Røret er delt i tre, så midterstykket kan fjernes, når afbryderen er slukket.
@@ -316,6 +327,64 @@ function lavSkillevægTekstur() {
 }
 
 // Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 punkter).
+// Farvetonen: én flad flade bagerst i elektrolytten mellem de to elektroder med en farve pr. hjørne.
+// Den viser kun ionerne i elektrolytten (kornenes overflade går den modsatte vej, docs/erfaringer/fakta-faelder.md).
+// Den er usynlig, når ionerne er jævnt fordelt, og toner frem, når der bygges en forskel op (tæthed over 0,05).
+// To små skilte siger, hvad farven betyder (stilguiden B14), og de bytter plads ved opladning.
+function lavTone() {
+  const led = LAV_KVALITET ? 8 : 16;
+  const geo = new THREE.PlaneGeometry(8.8, 9.6, led, 1);
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 4), 4)); // med alfa
+  tone = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+  tone.position.z = -2.3; // bag ionerne, så de stadig ses
+  tone.renderOrder = -1;
+  tone.visible = false;
+  toneSkilte = { mange: lavSkilt('Mange Li⁺', '#ece4ff', 1.15), få: lavSkilt('Få Li⁺', '#b6a8e6', 1.15) };
+  for (const sk of Object.values(toneSkilte)) {
+    sk.position.set(0, 4.35, 0.4);
+    sk.material.opacity = 0;
+    sk.visible = false;
+    rod.add(sk);
+  }
+  rod.add(tone);
+}
+
+// Tætheden går lineært fra den ene side til den anden. Ved afladning (kø plus) er der flest ioner ved grafitten
+// (de er ved at forlade den) og færrest ved metaloxidet, ved opladning omvendt.
+function opdaterTone(dt) {
+  toneUr += dt;
+  const tæthed = Math.min(1, Math.abs(kø) / TONE_FULD);
+  const vis = tæthed >= 0.05 && !død;
+  tone.visible = vis;
+  const synlighed = vis ? Math.min(1, (tæthed - 0.05) * 4) : 0;
+  for (const sk of Object.values(toneSkilte)) {
+    sk.visible = vis;
+    sk.material.opacity = synlighed;
+  }
+  if (!vis) {
+    toneVist = 0;
+    return;
+  }
+  const medFortegn = Math.sign(kø) * tæthed;
+  // Farverne skrives kun, når de har ændret sig, og højst ca. 10 gange i sekundet
+  if (Math.abs(medFortegn - toneVist) < 0.01 || (toneUr < 0.1 && Math.sign(medFortegn) === Math.sign(toneVist))) return;
+  toneVist = medFortegn;
+  toneUr = 0;
+  const retning = Math.sign(kø); // 1 = afladning
+  toneSkilte.mange.position.x = -2.4 * retning;
+  toneSkilte.få.position.x = 2.4 * retning;
+  const pos = tone.geometry.attributes.position;
+  const farve = tone.geometry.attributes.color;
+  const f = hjælpF;
+  for (let i = 0; i < pos.count; i++) {
+    const side = pos.getX(i) / 4.4; // -1 ved grafitten, 1 ved metaloxidet
+    const mange = (1 - side * retning) / 2; // 1 = mange ioner, 0 = få
+    f.copy(TONE_MØRK).lerp(TONE_LYS, mange);
+    farve.setXYZW(i, f.r, f.g, f.b, tæthed * (0.18 + 0.42 * mange));
+  }
+  farve.needsUpdate = true;
+}
+
 function lavSkilt(tekst, farve, højde = 1.2) {
   const c = document.createElement('canvas');
   const font = '700 30px system-ui, sans-serif';
@@ -352,6 +421,8 @@ function nulstil() {
   kø = 0;
   graf = [];
   grafTid = 0;
+  sagTid = 0;
+  sagTop = 0;
   timer = 0;
   tilstand = 'pause';
   rod.getObjectByName('kobber').material.color.setHex(0xc8743a);
@@ -439,6 +510,7 @@ function næsteSkridt() {
   const mangler = (id) => !fremgang.erLøst(id);
   if (mangler('b-fuld')) return { tekst: 'Tryk "Oplad", og lad batteriet helt op', vis: true };
   if (mangler('b-lampe')) return { tekst: 'Tryk "Aflad (lampe)", og få lampen til at lyse', vis: true };
+  if (mangler('b-sag')) return { tekst: 'Aflad på "Hurtig", og tryk så "Pause". Se spændingen komme igen', vis: false };
   if (mangler('b-tom')) return { tekst: 'Aflad batteriet, til beskyttelsen slår fra ved 3,0 V', vis: true };
   if (mangler('b-hurtig')) return { tekst: 'Vælg "Hurtig", lad op, og hold øje med varmen', vis: true };
   if (mangler('b-overlad')) return { tekst: 'Slå "Snyd laderen" til, og lad videre efter 100 %', vis: false };
@@ -628,8 +700,10 @@ function opdaterPanel() {
 // ---------- Grafen over spændingen ----------
 // Den står i "Næste skridt" i scenen, kun mens der aflades, og mens spændingen kryber op bagefter.
 // Så trækker den sig væk igen (Mindre på skærmen, docs/plan-mindre-paa-skaermen.md).
+// Mens kortet fra pillen under grafen er åbent, bliver grafen stående, så kortet ikke mister sin plads.
 function grafSkalVises() {
   if (død) return false;
+  if ($('batteriSagHvorfor').getAttribute('aria-expanded') === 'true') return true;
   return (tilstand === 'aflad' && strømMedFortegn() > 0) || kø > 0.01;
 }
 
@@ -639,6 +713,7 @@ function opdaterGraf() {
     grafVist = vis;
     $('batteriGraf').classList.toggle('væk', !vis);
     $('batteriGraf').setAttribute('aria-hidden', String(!vis));
+    $('batteriGraf').inert = !vis; // pillen kan ikke nås med tasterne, mens grafen er væk
   }
   if (!vis) return;
   const fald = graf.length ? graf[graf.length - 1][0] - graf[graf.length - 1][1] : 0;
@@ -773,6 +848,20 @@ function opdater(dt) {
     graf.push([spændingVed(andel()), klemSpænding()]);
     if (graf.length > GRAF_PUNKTER) graf.shift();
   }
+  opdaterTone(dt);
+  // Opgaven "Se spændingen komme igen": først mindst 5 s afladning på mindst 1 A, så Pause, til køen er under det halve.
+  // Ikke når beskyttelsen har slukket ved 0 % (så kan spændingen ikke komme igen), og opladning starter forfra.
+  if (tilstand === 'aflad' && strømMedFortegn() >= 1) {
+    sagTid += dt;
+    if (sagTid >= 5) sagTop = Math.max(sagTop, kø);
+  } else {
+    sagTid = 0;
+    if (tilstand === 'oplad') sagTop = 0;
+  }
+  if (tilstand === 'pause' && sagTop > 0 && andel() > 0 && kø < sagTop / 2) {
+    sagTop = 0;
+    løs('b-sag');
+  }
 
   // Varme: hurtig strøm giver varme, og batteriet køler langsomt af
   if (!død) varme = Math.max(0, Math.min(1, varme + (strøm * strøm * 0.008 - 0.03 * varme) * dt * 4));
@@ -883,7 +972,7 @@ export function testAdgang() {
     kør: (sek) => { for (let t = 0; t < sek; t += 0.05) opdater(0.05); return { andel: andel(), varme, død }; },
     info: () => ({
       andel: andel(), ampere: strøm / IONER_PR_AMPERE, cv: beregnStrøm(andel()).cv, spænding: klemSpænding(), kædeVej,
-      hvile: spændingVed(andel()), kø, tæthed: Math.min(1, Math.abs(kø) / (MODSTAND_LANGSOM * 2)),
+      hvile: spændingVed(andel()), kø, tæthed: Math.min(1, Math.abs(kø) / TONE_FULD), tone: tone.visible, sag: sagTop,
       graf: graf.length, grafVist,
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),

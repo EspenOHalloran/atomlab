@@ -118,7 +118,7 @@ tjek('stjerne-tæller', (await page.textContent('#systemOpdaget')).includes('1 a
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   await s.addInitScript(() => {
     const opgaver = {};
-    for (const id of ['b-fuld', 'b-lampe', 'b-tom', 'b-hurtig', 'b-overlad']) opgaver[id] = 1;
+    for (const id of ['b-fuld', 'b-lampe', 'b-sag', 'b-tom', 'b-hurtig', 'b-overlad']) opgaver[id] = 1;
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver, opdaget: [1, 26] }));
     localStorage.setItem('atomlabKosmosSet', JSON.stringify(['bigbang', 'sorthul', 'mars']));
   });
@@ -128,7 +128,7 @@ tjek('stjerne-tæller', (await page.textContent('#systemOpdaget')).includes('1 a
   tjek('menuen: kun Batteriet er klaret (✓), og ingen "Start her"', klaret.join() === '#batteri' && !(await s.$('.start-her')), JSON.stringify(klaret));
   await s.click('.menu-fremgang-knap');
   const m = await s.evaluate(() => Object.fromEntries([...document.querySelectorAll('#fremgangListe [data-del]')].map((li) => [li.dataset.del, li.querySelector('.fremgang-tal').textContent])));
-  tjek('"Din fremgang": Batteriet er klaret', m.batteri === '✓ 5 af 5 opgaver', JSON.stringify(m));
+  tjek('"Din fremgang": Batteriet er klaret', m.batteri === '✓ 6 af 6 opgaver', JSON.stringify(m));
   tjek('"Din fremgang": opdagede grundstoffer og sete fænomener', m.system === '2 af 118 opdaget' && m.kosmos === '2 af 14 besøgt' && /^1 af \d+ besøgt$/.test(m.solsystem), JSON.stringify(m));
   tjek('menuen: intet "Næste eventyr" og ingen gule piller', !(await s.$('.næste-eventyr, .kort-fremgang, #menuStatus, #menuCitat')));
   await s.screenshot({ path: UD + '/s5-menu.png' });
