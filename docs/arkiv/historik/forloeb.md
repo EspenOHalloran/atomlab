@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (28. november 2026): "Dit første atom" uden ladning og en fælles markering for spørgsmål** (prøven, [proeven-svar-2026-11.md](../proeven-svar-2026-11.md) afsnit 1a):
+- Trin 1-3 siger ikke "plusladet", "minus" eller "plus skubber plus" ("Protonen trækker i elektronen", "Protonerne skubber hinanden væk"). Ladningen kommer i boblerne ved proton og elektron og i kortet "Hvorfor holder kernen?". Testen `forloeb` tjekker det.
+- **Pæren:** Alle "Hvorfor?"-knapper (`button.hvorfor`) har en lille tegnet pære i stedet for "?" foran, og panelerne i Kvantefysik, Ild, Liv og Begyndelsen skriver ikke længere "Hvorfor? " foran spørgsmålet. **Valgt af orkestratoren, kan ændres af jer.** Fravalgt: en cirkel med et tegnet "?" (stadig "? … ?") og en farvet kant.
+- Spørgsmålet i et gæt er større og fedt, og gættene er gule i alle ture (før kun Kvantefysik). Stilguiden A5 og B13, tjekliste D.
+
 **Senest lavet (22. november 2026): Linjen på lave skærme og Huygens' fald** (jeres svar 21. november 2026 med skærmbilleder fra "Land med Huygens" på telefonen: linjen dækkede den nederste halvdel):
 - Telefon på langs (under 500 px høj): Forløbets linje står i Solsystemet og Kosmos i en kolonne til højre (højst 300 px) med lidt mindre skrift, og scenen får resten og hele højden, som i Opdagelserne. Knapperne er stadig mindst 44 px. "Under isen" med tavlen har sin egen regel som før (linjen under scenen).
 - Mens Huygens falder (i turen og i laboratoriet bagefter), er sidefanerne, Indstillinger og 🔔 skjult, og på telefonen også panelerne, som under en tur. De kommer igen, når Huygens er landet. På pc står panelerne (**valgt af sessionen, kan ændres af jer**: på pc dækker de ikke scenen, og teksten i panelet kan læses under faldet).
