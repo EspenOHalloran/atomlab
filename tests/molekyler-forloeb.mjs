@@ -155,8 +155,9 @@ const hjælp = { ...(await F()), måde: await T(() => atomlabTest.molekyler.måd
 await page.click('#molekyler .fl-spring');
 await page.waitForTimeout(400);
 const sprunget = { kører: (await F()).kører, panel: await synlig('#bygPanel') };
-tjek('vej 2 åbner knaldgassen i Ild, ✓ i "Din fremgang", forløbet starter ikke selv igen, hjælpen starter det, og "Spring over" viser panelerne',
-  vej.kører === null && vej.knald && vej.panel && flueben === true && igenSelv === null && hjælp.kører === 'molekyler' && hjælp.måde === 'byg' && hjælp.før && sprunget.kører === null && sprunget.panel,
+// (Fra M2, 28. november 2026, er knaldgassen en tur, der starter selv første gang, så panelerne står ikke imens)
+tjek('vej 2 åbner knaldgassen i Ild med dens tur, ✓ i "Din fremgang", forløbet starter ikke selv igen, hjælpen starter det, og "Spring over" viser panelerne',
+  vej.kører === 'knaldgas' && vej.knald && !vej.panel && flueben === true && igenSelv === null && hjælp.kører === 'molekyler' && hjælp.måde === 'byg' && hjælp.før && sprunget.kører === null && sprunget.panel,
   JSON.stringify({ vej, flueben, igenSelv, hjælp, sprunget }));
 tjek('ingen fejl i konsollen (pc)', !fejl.length, fejl.join(' | '));
 await ctx.close();
