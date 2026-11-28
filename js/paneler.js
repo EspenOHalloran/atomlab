@@ -106,6 +106,20 @@ export function skiftPanel(id, side) {
   vis(id);
 }
 
+// Første gang en øvelse åbner (fx knaldgassen på telefon på langs), står panelet på denne side foldet (F4 i
+// docs/plan-mindre-paa-skaermen.md, M2). Fanen ved kanten henter det med ét tryk, og valget huskes som før.
+// nøgle: øvelsen, der huskes under først i atomlabPaneler, så det kun sker én gang.
+export function foldFørsteGang(id, side, nøgle) {
+  if (!SKÆRME[id]) return;
+  const v = valg(id);
+  v.først ??= {};
+  if (v.først[nøgle]) return;
+  v.først[nøgle] = true;
+  v[side] = false;
+  gem();
+  if (aktiv === id) vis(id);
+}
+
 // Panelerne glider ned (0,25 s) og forsvinder, eller de kommer op igen. Med "reducer bevægelse" sker det med det samme.
 function glid(id, ned) {
   const skærm = document.getElementById(id);
