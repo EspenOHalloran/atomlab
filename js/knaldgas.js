@@ -5,13 +5,13 @@
 // bryde bindingerne, og hvad man har fået for de nye. Forskellen bliver til fart (varme), og boksen gløder.
 // Reglerne og energien står i js/data/knaldgas.js (uden Three.js). Tegningen er MolekyleTegning fra js/molekyle3d.js.
 // M2 i docs/plan-mindre-paa-skaermen.md (28. november 2026): turen "Hvor kommer varmen fra?" i tre trin (teksterne i
-// js/data/forloeb/knaldgas.js), et tydeligt slut (visFærdig: "4 vandmolekyler ✓" midt i scenen), én stemme (ingen besked
+// js/data/forloeb/knaldgas.js), et tydeligt slut (visFærdig fra js/forloeb.js siden M3: "4 vandmolekyler ✓" midt i scenen), én stemme (ingen besked
 // siger det samme som panelet, og pillerne venter, mens kæden kører), højre panel foldet første gang på telefon på langs og
 // tonet ned under kæden, og stien "Ild › Knaldgas" i toplinjen.
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTil, stopKamera, begrænsDrejning, ROLIG, lavPrikTekstur } from './scene3d.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbRørt } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbRørt, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
 import { foldFørsteGang } from './paneler.js';
 import { MolekyleTegning } from './molekyle3d.js';
@@ -59,7 +59,6 @@ let turVenter = false; // turen skal starte, når boksen åbner (fra "↻ Tur" e
 let hurtig = false;
 let regnskab = null; // turens trin 3: { t: 0..1, kører }. null: måleren viser tallene, som de er
 let panelRørt = false; // højre panel står helt frem igen, når man har rørt det under kæden
-let færdigKort = null;
 let stiTekst = '';
 const glimt = [];
 const tegneAtomer = [];
@@ -269,13 +268,13 @@ function nytGlimt(h) {
   g.s.visible = true;
 }
 
-// Kæden er færdig: Et tydeligt slut midt i scenen (F6). I turen et kort mærke (linjen fører videre), i laboratoriet
-// kortet med "Forfra" og "Til bordet". En opgave, der lige er klaret, står i kortet (pillen står kun i loggen).
+// Kæden er færdig: Et tydeligt slut midt i scenen (F6). I turen giver klodsen mærket "4 vandmolekyler ✓", når Så
+// kommer (trinets mærke, så der kun er ét), i laboratoriet kortet med "Forfra" og "Til bordet". En opgave, der lige er
+// klaret, står i kortet (pillen står kun i loggen).
 function færdig() {
   lyd.opdaget();
   const klaret = tjekOpgaver(); // (mens pillerne stadig venter)
-  if (iTur()) visFærdig($(vært), { titel: '4 vandmolekyler' });
-  else {
+  if (!iTur()) {
     visFærdig($(vært), {
       titel: '4 vandmolekyler',
       tekst: 'Øvelsen er færdig: Alt blev til vand, og der er intet H₂ eller O₂ tilbage.',
@@ -287,46 +286,6 @@ function færdig() {
     });
     dæmpPiller(false);
   }
-}
-
-// ---------- Et tydeligt slut (F6) ----------
-// visFærdig(skærm, { titel, tekst, stjerne, veje }): et kort midt i scenen. Uden veje er det et mærke ("4 vandmolekyler ✓"),
-// der kommer stort frem og glider op (stilguiden B12), fx når et trin i turen er gjort. Med veje står det, til man vælger
-// en vej eller trykker i scenen, og scenen tones lidt ned bagved (den er færdig). Den første vej er den fyldte knap (A3).
-// Formen er den, planen giver den fælles visFærdig i js/forloeb.js (M3), så M3 kan flytte den derover.
-export function visFærdig(skærm, { titel, tekst = '', stjerne = '', veje = [] }) {
-  lukFærdig();
-  const lag = document.createElement('div');
-  lag.className = `færdig-lag${veje.length ? '' : ' mærke'}`;
-  const kort = document.createElement('div');
-  kort.className = 'færdig-kort';
-  kort.setAttribute('role', 'status');
-  kort.innerHTML = `<p class="fk-titel"></p>${tekst ? '<p class="fk-tekst"></p>' : ''}${stjerne ? '<p class="fk-stjerne"></p>' : ''}${veje.length ? '<div class="fk-veje"></div>' : ''}`;
-  kort.querySelector('.fk-titel').textContent = `${titel} ✓`;
-  if (tekst) kort.querySelector('.fk-tekst').textContent = tekst;
-  if (stjerne) kort.querySelector('.fk-stjerne').textContent = stjerne;
-  veje.forEach((v, i) => {
-    const b = document.createElement('button');
-    b.className = `knap${v.primær || i === 0 ? ' primær' : ' svag'}`;
-    b.textContent = v.tekst;
-    b.addEventListener('click', () => { lyd.klik(); lukFærdig(); v.gør?.(); });
-    kort.querySelector('.fk-veje').append(b);
-  });
-  lag.append(kort);
-  (skærm.querySelector('.vindue') ?? skærm).append(lag);
-  const luk = () => { if (færdigKort?.lag === lag) lukFærdig(); };
-  // Et tryk ved siden af kortet lukker det, så man kan se boksen igen
-  if (veje.length) lag.addEventListener('pointerdown', (h) => { if (h.target === lag) luk(); });
-  færdigKort = { lag, timer: veje.length ? null : setTimeout(luk, ROLIG ? 2000 : 2300) };
-  if (veje.length) kort.querySelector('.knap.primær')?.focus({ preventScroll: true });
-  return { luk };
-}
-
-function lukFærdig() {
-  if (!færdigKort) return;
-  clearTimeout(færdigKort.timer);
-  færdigKort.lag.remove();
-  færdigKort = null;
 }
 
 function tegn() {
@@ -579,6 +538,8 @@ const DEL = {
       },
       færdig: () => boks.færdig,
       visMig: () => tænd(),
+      // Klodsens "✓" midt i scenen, når Så kommer (F6): siger, hvad der blev færdigt
+      mærke: () => (boks.færdig ? '4 vandmolekyler' : ''),
     },
     varme: {
       start: () => { trinStart('varme'); if (!boks.færdig) spolFærdig(); regnskab = { t: 0, kører: false }; opdaterPanel(); tegn(); },
@@ -595,10 +556,9 @@ const DEL = {
     verden.styring.target.set(0, 0, 0);
     passerTil(K.BOKS * 2);
   },
-  slutTekst: () => KNALDGAS_1.opsamling.hvorfor,
+  // Opsamlingen (KNALDGAS_1.opsamling) står i klodsens kort "Det så du" i to sider (M3), så der er ingen slutTekst
   veje: [
     { tekst: 'Leg frit', primær: true, her: true },
-    { tekst: 'Hvad betød det?', hvorfor: { spørgsmål: 'Hvad betød det?', svar: KNALDGAS_1.opsamling.betydning } },
     { tekst: 'Til bordet', gør: () => tilbage() },
   ],
   slut: () => {
@@ -640,10 +600,7 @@ export function testAdgang() {
     startTur: () => tagKnaldTur(),
     regnskab: () => (regnskab ? { ...regnskab } : null),
     tæller: () => ($('knaldTæller').hidden ? '' : $('knaldTæller').textContent),
-    færdigKort: () => {
-      const l = færdigKort?.lag;
-      return l ? { mærke: l.classList.contains('mærke'), titel: l.querySelector('.fk-titel').textContent, tekst: l.querySelector('.fk-tekst')?.textContent ?? '', stjerne: l.querySelector('.fk-stjerne')?.textContent ?? '', veje: [...l.querySelectorAll('.fk-veje button')].map((b) => b.textContent) } : null;
-    },
+    færdigKort: () => færdigInfo(), // (det fælles slut i js/forloeb.js)
     panelTonet: () => $('knaldInfo').classList.contains('tonet'),
   };
 }

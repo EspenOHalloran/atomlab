@@ -3,13 +3,19 @@
 // (afsnit 3: trin 5 giver ÉN bred bunke, ikke "som kuglerne", og højst to sætninger pr. tekst), og skabelonen i
 // docs/fable/E3-forloeb.md. Det, der rører bænken, står i js/kvante.js under samme trin-id. Faktatjekket står i
 // docs/fakta-kvantefysik/faktatjek-forloeb1.md. Det tredje gæt i trin 5 og trin 6 "Bølgen og prikken" kom 22. november 2026
-// (docs/plan-kvante-to-steder.md, faktatjek i docs/fakta-kvantefysik/faktatjek-to-steder.md).
+// (docs/plan-kvante-to-steder.md, faktatjek i docs/fakta-kvantefysik/faktatjek-to-steder.md). Opsamlingen kom 28. november 2026 (M3).
 
 export const STRIBER = {
   id: 'striber',
   del: 'kvante',
   titel: 'Prikker bliver til striber',
   kernesætning: 'Elektroner lander én ad gangen som prikker, men prikkerne danner striber, som kun bølger kan lave. Måler man, hvilken vej elektronen tog, forsvinder striberne.',
+  // Opsamlingen (nr. 16, M3 i docs/plan-mindre-paa-skaermen.md afsnit 3a, faktatjekket i 3c): står i klodsens kort
+  // "Det så du" midt i scenen i to sider. Hitachi i 1989 (slutTekst i js/kvante.js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Elektronen er hverken en lille kugle eller en bølge i vand. Den breder sig som en bølge, men bliver altid fundet ét sted som en prik, og intet fra hverdagen gør sådan.',
+    betydning: 'I det små: Elektronens bølge bestemmer, hvor elektronerne kan være i et atom, og derfor har atomer skaller. I det store: Louis de Broglie gættede i 1924, at alt stof har bølger, og i 1927 blev det målt for elektroner. I dag bruger elektronmikroskoper de meget korte elektronbølger til at se ting, der er ca. 2.000 gange mindre end det, et almindeligt mikroskop kan vise.',
+  },
   trin: [
     {
       id: 'kugler',

@@ -47,6 +47,21 @@ const trin1 = f.p === 1 && f.e === 0;
 const næsteStille = await T(() => document.querySelector('.fl-næste')?.classList.contains('stille') === false);
 // Under Så står kun knapper, der stadig kan bruges (protonen er brugt: ingen døde knapper)
 const knapUnderSå = await T(() => !document.querySelector('.fl-handling:disabled'));
+// M3 (F6): Et "✓" midt i scenen, der glider ned til trinets prik i linjen (pletten står midt i 3D-vinduet)
+const mærke1 = await T(() => {
+  const m = atomlabTest.vaerksted.forløb.færdigKort();
+  const lag = document.querySelector('#vaerksted .vindue > .færdig-lag.mærke');
+  const v = document.querySelector('#vaerksted .vindue').getBoundingClientRect();
+  const r = lag?.querySelector('.færdig-kort').getBoundingClientRect();
+  const prik = document.querySelector('.fl-prikker i.ja').getBoundingClientRect();
+  const kort = lag?.querySelector('.færdig-kort');
+  return { ...m, midt: Boolean(r) && Math.abs((r.left + r.right) / 2 - (v.left + v.right) / 2) < 20, mod: kort ? [parseFloat(kort.style.getPropertyValue('--til-x')), parseFloat(kort.style.getPropertyValue('--til-y'))] : null, prikUnder: prik.top > v.top + v.height / 2 };
+});
+tjek('trin 1: Når Så kommer, står et "✓" midt i scenen, der glider ned mod trinets prik i linjen (F6)',
+  mærke1.mærke && mærke1.til && mærke1.titel === '✓' && mærke1.midt && mærke1.mod?.[1] > 0 && mærke1.prikUnder, JSON.stringify(mærke1));
+await page.screenshot({ path: `${UD}/trin-mærke.png` });
+await page.waitForTimeout(2600);
+tjek('mærket forsvinder af sig selv igen (efter ca. 2 s)', !(await T(() => atomlabTest.vaerksted.forløb.færdigKort())) && !(await T(() => document.querySelector('.færdig-lag'))));
 await page.click('.fl-næste');
 f = await F();
 // Gættet er en invitation: Trinets knap står der også, og "Næste ›" er stille
@@ -121,6 +136,8 @@ const slut = await T(() => ({ tekst: document.querySelector('.fl-tekst').textCon
 await page.screenshot({ path: `${UD}/slut.png` });
 tjek('trin 5 viser det periodiske system med H og He lyst op, og "Det så du" har kernesætningen og tre veje videre (spørgsmålet er en gul pille, vejen til Solen har "›")',
   tabel && slut.tekst === FØRSTE_ATOM.kernesætning && slut.veje === 3 && /kernen/.test(slut.spm) && slut.pil === 1, JSON.stringify({ tabel, slut }));
+// En tur uden opsamling (indtil M7 giver den en) har "Det så du" i linjen som før, uden kortet midt i scenen
+tjek('uden opsamling: "Det så du" står i linjen, og der er intet kort midt i scenen', !FØRSTE_ATOM.opsamling && !(await T(() => atomlabTest.vaerksted.forløb.slutKort())) && !(await T(() => document.getElementById('vaerksted').classList.contains('fl-slut-kort'))));
 await page.click('.fl-vej.primær');
 const toning = await T(() => document.getElementById('vaerksted').classList.contains('fra-forløb'));
 const efter = { kører: (await F()).kører, bygge: await synlig('#byggepanel'), info: await synlig('#infopanel'), opgave: await T(() => document.getElementById('opgaveTekst').textContent) };

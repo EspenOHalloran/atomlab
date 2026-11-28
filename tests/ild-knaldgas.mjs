@@ -2,6 +2,7 @@
 // Molekyler åbner den i Ild, ingenting sker uden gnist, gnisten og kæden, måleren og energien, tidsknappen, de to opgaver
 // (★), kortet om Jordens vand med linket til Kosmos, "Tilbage til bordet", luppens knap og turens vej, panelerne uden
 // rullebjælke på pc og tablet, og måleren inde på skærmen på tablet og telefon.
+// M3 (samme plan): mærket i turen kommer fra klodsen, og "Det så du" er kortet midt i scenen i to sider.
 // M2 (docs/plan-mindre-paa-skaermen.md, 28. november 2026): turen "Hvor kommer varmen fra?" (teksterne, de tre trin, slut
 // med opsamlingen), kortet "4 vandmolekyler ✓" i laboratoriet, ingen sætning to steder, stien "Ild › Knaldgas", højre panel
 // tonet ned under kæden og foldet første gang på telefon på langs.
@@ -146,12 +147,12 @@ for (const [navn, vp] of [['tablet-højkant', { width: 820, height: 1180 }], ['t
   await p.click('#ild .fl-handling');
   await K2('spol', 0.4);
   const kæde = await K2('tæller');
-  let mærke = null;
   for (let i = 0; i < 60 && !(await K2('boks')).færdig; i++) await K2('spol', 0.5);
-  mærke = await K2('færdigKort');
+  const førSå = await K2('færdigKort'); // (knaldgassen viser ikke sit eget mærke i turen, klodsen gør, når Så kommer)
   await så();
-  tjek('trin 2: "Gnist" i linjen starter kæden, tælleren siger "Vand: n af 4", og til sidst kommer mærket "4 vandmolekyler ✓" midt i scenen og Så',
-    /^Vand: \d af 4$/.test(kæde) && mærke?.mærke && mærke.titel === '4 vandmolekyler ✓' && (await K2('boks')).tæl.H2O === 4, JSON.stringify({ kæde, mærke }));
+  const mærke = await K2('færdigKort');
+  tjek('trin 2: "Gnist" i linjen starter kæden, tælleren siger "Vand: n af 4", og når Så kommer, står ét mærke "4 vandmolekyler ✓" midt i scenen, der glider ned til trinets prik (klodsens visFærdig, M3)',
+    /^Vand: \d af 4$/.test(kæde) && !førSå && mærke?.mærke && mærke.til && mærke.titel === '4 vandmolekyler ✓' && (await K2('boks')).tæl.H2O === 4, JSON.stringify({ kæde, førSå, mærke }));
   await p.click('#ild .fl-næste');
   await p.waitForFunction(() => atomlabTest.ild.forløb.trin() === 'varme', null, { timeout: 10000 });
   await p.waitForTimeout(200);
@@ -166,15 +167,14 @@ for (const [navn, vp] of [['tablet-højkant', { width: 820, height: 1180 }], ['t
     før.synlig && !før.tid && før.forskel === '0,0 eV' && før.fokus === 'maaler' && halv.t > 0.2 && halv.t < 0.9 && (await p.textContent('#knaldForskel')) === '+10,0 eV', JSON.stringify({ før, halv }));
   await p.click('#ild .fl-næste');
   await p.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'slut', null, { timeout: 10000 });
-  const slut = await p.textContent('#ild .forløb-linje');
-  const veje = await p.$$eval('#ild .fl-vej', (l) => l.map((b) => b.textContent));
-  await p.click('#ild .fl-vej.hvorfor');
-  await p.waitForTimeout(300);
-  const kort = await p.textContent('#hvorforKort');
-  tjek('"Det så du": kernesætningen, "Hvorfor er det spændende?" og tre veje, og "Hvad betød det?" åbner kortet med opsamlingen',
-    slut.includes(KNALDGAS_1.kernesætning) && slut.includes(KNALDGAS_1.opsamling.hvorfor) && veje.length === 3 && /Cavendish/.test(kort)
-    && await T(async () => (await import('./js/fremgang.js')).forløbTaget('knaldgas')), JSON.stringify(veje));
-  await T(async () => (await import('./js/lag.js')).lukHvorfor());
+  await p.waitForTimeout(400);
+  const side1 = await T(() => atomlabTest.ild.forløb.slutKort());
+  await p.click('#ild .tur-slut .fk-næste');
+  const side2 = await T(() => atomlabTest.ild.forløb.slutKort());
+  tjek('"Det så du" er kortet midt i scenen (M3): side 1 har kernesætningen og "Hvorfor er det spændende?", side 2 "Hvad betød det?" (Cavendish) og to veje, og turen er taget',
+    side1?.midt && side1.inden && !side1.rulles && side1.tekst.includes(KNALDGAS_1.kernesætning) && side1.tekst.includes(KNALDGAS_1.opsamling.hvorfor)
+    && side2?.midt && side2.inden && !side2.rulles && /Cavendish/.test(side2.tekst) && JSON.stringify(side2.veje) === '["Leg frit","Til bordet ›"]'
+    && await T(async () => (await import('./js/fremgang.js')).forløbTaget('knaldgas')), JSON.stringify({ side1, side2 }));
   await p.click('#ild .fl-vej.primær');
   await p.waitForTimeout(600);
   // Laboratoriet bagefter: én stemme (ingen sætning to steder) og højre panel tonet ned under kæden
