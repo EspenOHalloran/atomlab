@@ -20,7 +20,14 @@ const REJSETID = 1.8; // sekunder for en ion gennem elektrolytten
 const KÆDE_AFSTAND = 0.5; // cirka så langt er der mellem elektronerne i ledningen
 const HOP_TID = 0.45; // sekunder for en elektron mellem metalfolien og en plads i elektroden
 const MAX_SPÆNDING = 4.2; // her skifter laderen fra konstant strøm til konstant spænding
-const MODSTAND = 0.2; // volt pr. ampere: batteriets indre modstand (forenklet)
+// Batteriets indre modstand (forenklet): 0,2 V pr. ampere i alt efter nogle sekunder (docs/fakta-batteri-spaendingsfald.md, afsnit 4).
+// Halvdelen falder med det samme (ioner og elektroner skal skubbes igennem), og halvdelen kommer langsomt,
+// fordi ionerne står i kø ved kornene (KØ_TID). Når strømmen stopper, går køen væk med samme tidskonstant.
+const MODSTAND_STRAKS = 0.1; // volt pr. ampere med det samme
+const MODSTAND_LANGSOM = 0.1; // volt pr. ampere, når køen er bygget op
+const KØ_TID = 4; // sekunder i spillets tid (i virkeligheden fortsætter det langsomme fald i minutter)
+const GRAF_SKRIDT = 0.2; // sekunder mellem grafens punkter
+const GRAF_PUNKTER = 100; // 100 · 0,2 s = de sidste 20 sekunder
 const IONER_PR_AMPERE = 1.2; // så mange ioner flytter sig pr. sekund ved 1 A (i animationen)
 // Vi forestiller os en lille celle på 1.000 mAh. Ladestrømmen er "hastighed" ampere: 0,5 A, 1 A eller 2 A.
 
@@ -48,6 +55,10 @@ let ioner = []; // { sted: 'anode' | 'katode' | 'rejser', plads, fra, til, t }
 let anodePladser = [];
 let katodePladser = [];
 let timer = 0;
+let kø = 0; // volt: det langsomme fald (plus ved afladning, minus ved opladning)
+let grafTid = 0;
+let graf = []; // [hvilespænding, klemspænding] hvert GRAF_SKRIDT
+let grafVist = false;
 let strøm = 0; // udglattet: hvor mange overførsler pr. sekund (strømmen i ampere er strøm / IONER_PR_AMPERE)
 let varme = 0; // 0..1
 let nåle = []; // lithium-nåle (dendritter): { x, y, længde }
@@ -338,6 +349,9 @@ function nulstil() {
   død = false;
   varme = 0;
   strøm = 0;
+  kø = 0;
+  graf = [];
+  grafTid = 0;
   timer = 0;
   tilstand = 'pause';
   rod.getObjectByName('kobber').material.color.setHex(0xc8743a);
@@ -542,21 +556,27 @@ function beregnStrøm(a) {
   if (tilstand === 'oplad') {
     if (snyd) return { ampere: hastighed, cv: false }; // en snydt lader stopper ikke ved 4,2 V
     if (a >= 1) return { ampere: 0, cv: true };
+    // Ved opladning er kø negativ, så − kø lægger køens fald oven i
     const hvile = spændingVed(a);
-    if (hvile + MODSTAND * hastighed >= MAX_SPÆNDING) return { ampere: Math.max(0, (MAX_SPÆNDING - hvile) / MODSTAND), cv: true };
+    if (hvile + MODSTAND_STRAKS * hastighed - kø >= MAX_SPÆNDING) return { ampere: Math.max(0, (MAX_SPÆNDING - hvile + kø) / MODSTAND_STRAKS), cv: true };
     return { ampere: hastighed, cv: false };
   }
   if (tilstand === 'aflad' && a > 0) return { ampere: hastighed, cv: false };
   return { ampere: 0, cv: false };
 }
 
-// Spændingen mellem polerne: hvilespændingen plus (opladning) eller minus (afladning) et lille fald over den indre modstand
+// Strømmen i ampere med fortegn: plus ud af batteriet (afladning), minus ind i det (opladning).
+// Det er strømmen i kredsen lige nu, ikke den udglattede `strøm`, så det øjeblikkelige fald kommer straks.
+function strømMedFortegn() {
+  const { ampere } = beregnStrøm(andel());
+  return tilstand === 'oplad' ? -ampere : tilstand === 'aflad' ? ampere : 0;
+}
+
+// Spændingen mellem polerne: hvilespændingen minus faldet med det samme og køens langsomme fald
+// (ved opladning er begge negative, så spændingen bliver højere end hvilespændingen)
 function klemSpænding() {
-  const hvile = spændingVed(andel());
-  const ampere = strøm / IONER_PR_AMPERE;
-  if (tilstand === 'oplad' && !død) return Math.min(snyd ? 4.6 : MAX_SPÆNDING, hvile + MODSTAND * ampere);
-  if (tilstand === 'aflad') return Math.max(3.0, hvile - MODSTAND * ampere);
-  return hvile;
+  const u = spændingVed(andel()) - MODSTAND_STRAKS * strømMedFortegn() - kø;
+  return Math.max(3.0, Math.min(snyd ? 4.6 : MAX_SPÆNDING, u));
 }
 
 const tal = (x, decimaler) => x.toLocaleString('da-DK', { minimumFractionDigits: decimaler, maximumFractionDigits: decimaler });
@@ -567,7 +587,7 @@ function opdaterPanel() {
   const ampere = strøm / IONER_PR_AMPERE;
   $('batteriSpænding').textContent = `${tal(klemSpænding(), 2)} V`;
   $('batteriStrøm').textContent = `${tal(ampere < 0.05 ? 0 : ampere, 1)} A`;
-  $('batteriProcent').textContent = `${Math.round(a * 100)} %`;
+  $('batteriProcent').textContent = `${Math.round(a * 100)} % opladet`;
   $('batteriLadning').style.setProperty('--niveau', `${a * 100}%`);
   $('batteriVarme').style.setProperty('--niveau', `${varme * 100}%`);
   $('batteriVarmeTekst').textContent = varme > 0.8 ? 'Meget varm!' : varme > 0.5 ? 'Varm' : varme > 0.2 ? 'Lun' : 'Kølig';
@@ -591,6 +611,7 @@ function opdaterPanel() {
     if (!først) visLag('batteri-nu'); // når man selv har trykket, folder forklaringen sig ud
   }
   opdaterMission();
+  opdaterGraf();
   for (const b of document.querySelectorAll('[data-batteri-tilstand]')) b.classList.toggle('valgt', b.dataset.batteriTilstand === tilstand);
   for (const b of document.querySelectorAll('[data-batteri-fart]')) b.classList.toggle('valgt', Number(b.dataset.batteriFart) === hastighed);
   snydKontakt.sæt(snyd);
@@ -602,6 +623,61 @@ function opdaterPanel() {
   skilte.lader.visible = lader.visible;
   skilte.lampe.visible = tilstand === 'aflad' && !død;
   skilte.afbryder.visible = afbryder.visible;
+}
+
+// ---------- Grafen over spændingen ----------
+// Den står i "Næste skridt" i scenen, kun mens der aflades, og mens spændingen kryber op bagefter.
+// Så trækker den sig væk igen (Mindre på skærmen, docs/plan-mindre-paa-skaermen.md).
+function grafSkalVises() {
+  if (død) return false;
+  return (tilstand === 'aflad' && strømMedFortegn() > 0) || kø > 0.01;
+}
+
+function opdaterGraf() {
+  const vis = grafSkalVises();
+  if (vis !== grafVist) {
+    grafVist = vis;
+    $('batteriGraf').classList.toggle('væk', !vis);
+    $('batteriGraf').setAttribute('aria-hidden', String(!vis));
+  }
+  if (!vis) return;
+  const fald = graf.length ? graf[graf.length - 1][0] - graf[graf.length - 1][1] : 0;
+  const tekst = `Faldet: ${tal(Math.max(0, fald), 2)} V`;
+  if ($('batteriGrafFald').textContent !== tekst) $('batteriGrafFald').textContent = tekst;
+  tegnGraf();
+}
+
+// Hvilespændingen stiplet og grå, spændingen nu fuldt optrukket og blå, og faldet imellem svagt udfyldt
+function tegnGraf() {
+  const c = $('batteriGrafLærred');
+  const g = c.getContext('2d');
+  const B = c.width, H = c.height, k = B / 240; // lærredet er tegnet i dobbelt opløsning
+  g.clearRect(0, 0, B, H);
+  if (graf.length < 2) return;
+  // Den lodrette akse følger tallene, men viser mindst 0,4 V, så et lille fald ikke ser stort ud
+  let lav = Infinity, høj = -Infinity;
+  for (const [h, u] of graf) { lav = Math.min(lav, h, u); høj = Math.max(høj, h, u); }
+  const midt = (lav + høj) / 2, spænd = Math.max(0.4, høj - lav) * 1.15;
+  const y = (v) => H - ((v - (midt - spænd / 2)) / spænd) * H;
+  const x = (i) => B - (graf.length - 1 - i) * (B / (GRAF_PUNKTER - 1));
+  g.beginPath();
+  graf.forEach(([h], i) => (i ? g.lineTo(x(i), y(h)) : g.moveTo(x(i), y(h))));
+  for (let i = graf.length - 1; i >= 0; i--) g.lineTo(x(i), y(graf[i][1]));
+  g.closePath();
+  g.fillStyle = 'rgba(77, 171, 247, 0.16)';
+  g.fill();
+  g.lineWidth = 2 * k;
+  g.lineJoin = 'round';
+  g.setLineDash([5 * k, 4 * k]);
+  g.strokeStyle = '#6b7390';
+  g.beginPath();
+  graf.forEach(([h], i) => (i ? g.lineTo(x(i), y(h)) : g.moveTo(x(i), y(h))));
+  g.stroke();
+  g.setLineDash([]);
+  g.strokeStyle = '#4dabf7';
+  g.beginPath();
+  graf.forEach(([, u], i) => (i ? g.lineTo(x(i), y(u)) : g.moveTo(x(i), y(u))));
+  g.stroke();
 }
 
 // ---------- Overførsler ----------
@@ -689,6 +765,14 @@ function opdater(dt) {
     flyttet++;
   }
   strøm += (pr - strøm) * Math.min(1, dt * 2);
+  // Køen ved kornene bygges op og går væk langsomt (følger dt, så den står stille, når skærmen er stoppet)
+  kø += (MODSTAND_LANGSOM * strømMedFortegn() - kø) * Math.min(1, dt / KØ_TID);
+  grafTid += dt;
+  while (grafTid >= GRAF_SKRIDT) {
+    grafTid -= GRAF_SKRIDT;
+    graf.push([spændingVed(andel()), klemSpænding()]);
+    if (graf.length > GRAF_PUNKTER) graf.shift();
+  }
 
   // Varme: hurtig strøm giver varme, og batteriet køler langsomt af
   if (!død) varme = Math.max(0, Math.min(1, varme + (strøm * strøm * 0.008 - 0.03 * varme) * dt * 4));
@@ -799,6 +883,8 @@ export function testAdgang() {
     kør: (sek) => { for (let t = 0; t < sek; t += 0.05) opdater(0.05); return { andel: andel(), varme, død }; },
     info: () => ({
       andel: andel(), ampere: strøm / IONER_PR_AMPERE, cv: beregnStrøm(andel()).cv, spænding: klemSpænding(), kædeVej,
+      hvile: spændingVed(andel()), kø, tæthed: Math.min(1, Math.abs(kø) / (MODSTAND_LANGSOM * 2)),
+      graf: graf.length, grafVist,
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
     tilstand: (t) => { tilstand = t; },

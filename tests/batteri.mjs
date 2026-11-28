@@ -1,5 +1,6 @@
 // Batteriet: opladning (konstant strøm → konstant spænding), afladning, elektron-kæden, afbryderen, opgaver og kortslutning,
-// guiden første gang, "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), og at gitrene er tegnet
+// guiden første gang, "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
+// og spændingsfaldet med grafen (SF1)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('batteri');
 const b = await chromium.launch({ args: ARGS });
@@ -161,6 +162,65 @@ await page.context().close();
   tjek('"Vis mig" klarer ingen opgaver', Object.keys(await s.evaluate(() => JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').opgaver || {})).length === 0);
   tjek('bagefter hviler batteriet', r.afbryder && !r.lader);
   await s.screenshot({ path: UD + '/b4-vis-mig.png' });
+  await s.context().close();
+}
+
+// Spændingsfaldet (SF1): et lille fald med det samme og et langsomt fald, der kryber op igen efter Pause, og grafen i
+// "Næste skridt", der kun står fremme under afladningen og lige efter. Tryk, spoling og aflæsning sker i én evaluate.
+{
+  const s = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await s.addInitScript(() => localStorage.setItem('atomlabGuide', JSON.stringify({ batteri: 1 })));
+  await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
+  await s.waitForFunction(() => window.atomlabTest && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  const trin = (fn) => s.evaluate(fn);
+  // Fuldt op på Hurtig, og lad det hvile, til køen er væk
+  await trin(() => { const t = atomlabTest.batteri; document.querySelector('[data-batteri-fart="2"]').click(); document.querySelector('[data-batteri-tilstand="oplad"]').click(); t.kør(1); });
+  const lad = await trin(() => { const i = atomlabTest.batteri.info(); return { u: i.spænding, hvile: i.hvile, kø: i.kø, cv: i.cv }; });
+  tjek('oplad: spændingen er over hvilespændingen', !lad.cv && lad.u - lad.hvile > 0.15 && lad.kø < 0, JSON.stringify(lad));
+  await trin(() => { const t = atomlabTest.batteri; t.kør(30); document.querySelector('[data-batteri-tilstand="pause"]').click(); t.kør(30); });
+  tjek('hvile: ingen graf fremme', await trin(() => !atomlabTest.batteri.info().grafVist && document.getElementById('batteriGraf').classList.contains('væk')));
+  // Aflad på Hurtig i 4 s, og tryk Pause
+  const p = await trin(() => {
+    const t = atomlabTest.batteri, fald = () => { const i = t.info(); return i.hvile - i.spænding; };
+    document.querySelector('[data-batteri-tilstand="aflad"]').click();
+    t.kør(4);
+    const før = t.info();
+    document.querySelector('[data-batteri-tilstand="pause"]').click();
+    const straks = t.info();
+    t.kør(0.2);
+    const lige = t.info();
+    const vist = t.info().grafVist && !document.getElementById('batteriGraf').classList.contains('væk');
+    t.kør(5);
+    const efter5 = t.info();
+    t.kør(25);
+    return { før: før.spænding, straks: straks.spænding, lige: lige.spænding, efter5: efter5.spænding, fald30: fald(), faldFør: før.hvile - før.spænding, vist, væk: !t.info().grafVist, graf: før.graf };
+  });
+  tjek('hurtig: faldet er mellem 0,25 og 0,45 V efter 4 s', p.faldFør > 0.25 && p.faldFør < 0.45, JSON.stringify(p));
+  tjek('pause: spændingen springer mindst 0,1 V op med det samme', p.straks - p.før >= 0.1, JSON.stringify(p));
+  tjek('pause: spændingen kryber videre op i de næste 5 s', p.efter5 - p.lige > 0.03, JSON.stringify(p));
+  tjek('pause: efter 30 s er den inden for 0,01 V af hvilespændingen', Math.abs(p.fald30) < 0.01, JSON.stringify(p));
+  tjek('grafen står fremme, mens spændingen kryber op, og trækker sig væk bagefter', p.vist && p.væk, JSON.stringify(p));
+  // Lad op igen, hvil, og aflad på Normal: først ca. 0,1 V under, efter 10 s mere end 0,15 V under
+  const n = await trin(() => {
+    const t = atomlabTest.batteri, fald = () => { const i = t.info(); return i.hvile - i.spænding; };
+    document.querySelector('[data-batteri-tilstand="oplad"]').click();
+    t.kør(30);
+    document.querySelector('[data-batteri-tilstand="pause"]').click();
+    t.kør(30);
+    document.querySelector('[data-batteri-fart="1"]').click();
+    document.querySelector('[data-batteri-tilstand="aflad"]').click();
+    t.kør(0.1);
+    const først = fald();
+    t.kør(10);
+    return { først, efter10: fald(), andel: t.info().andel, graf: t.info().graf, vist: t.info().grafVist, procent: document.getElementById('batteriProcent').textContent, faldTekst: document.getElementById('batteriGrafFald').textContent };
+  });
+  tjek('normal: lige efter skiftet ca. 0,1 V under hvilespændingen', n.først > 0.05 && n.først < 0.15, JSON.stringify(n));
+  tjek('normal: efter 10 s mere end 0,15 V under', n.efter10 > 0.15, JSON.stringify(n));
+  tjek('grafen har punkter og står fremme under afladningen', n.graf > 25 && n.vist && /^Faldet: 0,\d\d V$/.test(n.faldTekst), JSON.stringify(n));
+  tjek('ladebjælken viser procenten', new RegExp(`^${Math.round(n.andel * 100)} % opladet$`).test(n.procent), JSON.stringify(n));
+  await s.waitForTimeout(600);
+  await s.screenshot({ path: UD + '/b5-spaendingsfald.png' });
   await s.context().close();
 }
 

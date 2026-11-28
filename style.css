@@ -1218,11 +1218,22 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @media (max-height: 500px) and (orientation: landscape) {
   #kvante { grid-template-columns: minmax(180px, 28%) minmax(0, 1fr) minmax(200px, 31%); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; }
 }
-.batteri-tal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.batteri-tal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .batteri-tal div { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
 .batteri-tal span { font-size: 12.5px; color: var(--svag); }
 .batteri-tal strong { font-size: 22px; font-variant-numeric: tabular-nums; color: #b79bff; white-space: nowrap; }
 #batteriStrøm { color: var(--elektron); }
+#batteriLadning { position: relative; height: 20px; border-radius: 10px; }
+#batteriProcent { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+#batteriMission .batteri-graf { width: 240px; max-width: 100%; max-height: 90px; overflow: hidden; transition: opacity 0.3s, max-height 0.3s; }
+#batteriMission .batteri-graf.væk { opacity: 0; max-height: 0; margin-top: -5px; pointer-events: none; }
+#batteriMission .batteri-graf .hud-graf { height: 52px; }
+.batteri-graf-nøgle { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 11.5px; color: var(--svag); }
+.batteri-graf-nøgle span { display: inline-flex; align-items: center; gap: 4px; }
+.batteri-graf-nøgle b { margin-left: auto; color: var(--tekst); font-variant-numeric: tabular-nums; }
+.batteri-graf-nøgle .streg { width: 14px; height: 0; border-top: 2px solid #4dabf7; }
+.batteri-graf-nøgle .streg.hvile { border-top: 2px dashed #6b7390; }
+@media (prefers-reduced-motion: reduce) { #batteriMission .batteri-graf { transition: none; } }
 .fremskridt.stor { height: 16px; border-radius: 8px; }
 .fremskridt.stor div { background: linear-gradient(90deg, #ff6b6b, #ffd43b 30%, #8ce99a 70%); }
 .fremskridt.varme div { background: linear-gradient(90deg, #4dabf7, #ffd43b 50%, #ff6b6b); }
