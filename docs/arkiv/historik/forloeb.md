@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (28. november 2026): M1, kolonnen, den tætte linje og fokus** ([planen](../plan-mindre-paa-skaermen.md) F1-F3, stilguiden B15):
+- **Kolonnen i alle dele:** På telefon på langs står linjen til højre (320 px), og scenen er mindst 360 px høj i alle 18 ture (før 81-208 px i seks dele). Det lille periodiske system i "Dit første atom" trin 5 står over linjen i kolonnen, så "Næste ›" kan ses.
+- **Den tætte linje:** "Gæt, eller prøv selv." står ikke på lave skærme, linjen vokser kun inden for et trin på tablet og pc (scenen hopper ikke), og `mereSpørg` kan lægge `mere` bag et spørgsmål (bruges først i M3).
+- **Fokus pr. trin:** `fokusPå` i `js/scene3d.js` og `fokus` i klodsen. Ild er den første: vægen, skeen (ca. 280 px lang på telefon, før ca. 40, og duggen ses), flammen og hele bordet i "Det så du". Ny test `forloeb-plads` (9 tjek).
+
 **Senest lavet (28. november 2026): Planen "Mindre på skærmen ad gangen" og opsamlingen til sidst** (køreplanen nr. 15 og 16, jeres fund samme dag): [plan-mindre-paa-skaermen.md](../plan-mindre-paa-skaermen.md). Skærmbilleder af alle 17 ture på telefon på langs og af Ild, Kvantefysik og knaldgassen på tablet og pc:
 - På telefon på langs står linjen under scenen i seks dele, så scenen kun er 81-208 px høj (af 412). I Kosmos, Solsystemet og Opdagelserne står den i en kolonne, og scenen er 364 px. Kameraet viser hele bordet i Ilds trin 2, så skeen er en streg. Knaldgassen har fem steder, der taler, og intet slut. I "Dit første atom" trin 5 skubber det lille periodiske system linjen ud af skærmen.
 - Fælles regler F1-F6 (kolonnen i alle dele, en tættere linje, `fokus` pr. trin, panelet foldet eller tonet ned, én stemme, et tydeligt slut), feltet `opsamling` (hvorfor og betydning) med faktatjekkede udkast til Kvantefysik og knaldgassen, og otte trin (M1-M8) med prompter.
