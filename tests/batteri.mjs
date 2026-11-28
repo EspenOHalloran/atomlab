@@ -221,6 +221,11 @@ await page.context().close();
   tjek('ladebjælken viser procenten', new RegExp(`^${Math.round(n.andel * 100)} % opladet$`).test(n.procent), JSON.stringify(n));
   await s.waitForTimeout(600);
   await s.screenshot({ path: UD + '/b5-spaendingsfald.png' });
+  // Telefon på langs: højre panel ruller, og bjælken med procenten må ikke klemmes sammen
+  await s.setViewportSize({ width: 892, height: 412 });
+  await s.waitForTimeout(400);
+  const bjælke = await s.evaluate(() => document.getElementById('batteriLadning').getBoundingClientRect().height);
+  tjek('telefon på langs: ladebjælken er ikke klemt sammen', bjælke >= 18, bjælke);
   await s.context().close();
 }
 
