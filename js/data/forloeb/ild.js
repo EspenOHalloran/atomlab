@@ -22,6 +22,7 @@ export const ILD_1 = {
         ],
       },
       gør: 'Før tændstikken ind i røgen, et stykke over vægen.',
+      fokus: 'vaege', // kameraet viser vægen, røgen og tændstikken (js/ild.js, FOKUS)
       så: 'Flammen løb ned gennem røgen og tændte lyset! Røgen er stearin, der er fordampet. Det er dampen, der brænder.',
       ord: [],
     },
@@ -36,6 +37,7 @@ export const ILD_1 = {
         ],
       },
       gør: 'Hold den kolde ske over flammen.',
+      fokus: 'ske', // skeen og flammens top, så duggen kan ses (jeres fund 28. november 2026)
       så: 'Skeen dugger. Flammen laver vand! Der kommer også en gas, man ikke kan se: CO₂.',
       ord: [],
     },
@@ -56,6 +58,7 @@ export const ILD_1 = {
         ],
       },
       gør: 'Pust til flammen.',
+      fokus: 'flamme',
       // Prøven 28. november 2026: lettere at forstå. Så siger, hvad pustet gjorde, og svaret på gættet siger ringen
       // (varme → ny damp → varme). Faktatjek: docs/fakta-ild/faktatjek-forloeb1.md, "Rettelser efter prøven".
       så: 'Pustet skubbede flammen væk fra vægen. Så kunne varmen ikke lave ny damp, og uden damp er der intet at brænde.',
