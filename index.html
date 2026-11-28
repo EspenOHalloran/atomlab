@@ -1239,9 +1239,10 @@
       <div class="mission" id="batteriMission">
         <div class="mission-top"><span class="mission-mærke">Næste skridt</span><button class="mission-fold" title="Skjul næste skridt">–</button></div>
         <span class="mission-tekst" id="batteriMissionTekst"></span>
-        <div class="mission-ekstra batteri-graf væk" id="batteriGraf" aria-hidden="true">
+        <div class="mission-ekstra batteri-graf væk" id="batteriGraf" aria-hidden="true" inert>
           <canvas class="hud-graf" id="batteriGrafLærred" width="480" height="104" role="img" aria-label="Spændingen de sidste 20 sekunder: nu og uden strøm"></canvas>
           <small class="batteri-graf-nøgle"><span><i class="streg nu"></i>Spænding nu</span><span><i class="streg hvile"></i>Uden strøm</span><b id="batteriGrafFald"></b></small>
+          <button class="hvorfor" data-hvorfor="batterisag" id="batteriSagHvorfor" title="Hvorfor falder spændingen, når batteriet arbejder?">Hvorfor falder spændingen?</button>
         </div>
         <button class="knap lille mission-vis" id="batteriVisMig">▶ Vis mig</button>
       </div>
@@ -1279,12 +1280,6 @@
         <p>Cellen her er på 1.000 mAh og gemmer ca. 3,7 Wh (watt-timer). Det kan få en LED-pære på 1 watt til at lyse i næsten 4 timer.</p>
         <p>En mobil har 4-5 gange så meget. Et elbil-batteri (ca. 60 kWh) rummer lige så meget som 3.000-4.000 mobilopladninger.</p>
         <p>Til sammenligning: 1 kg batteri rummer omtrent lige så meget energi som 30 gram kul. Til gengæld kan et batteri lades op hundredvis af gange, og det forurener ikke, mens det bruges.</p>
-      </details>
-      <details class="forklaring-boks lag-boks" data-lag="batteri-kulde">
-        <summary><strong>Hvorfor er et koldt batteri hurtigt tomt?</strong><span class="lag-kort">Kulden gør ionerne langsomme.</span></summary>
-        <p>Strømmen kommer fra kemi, og kemi går langsommere i kulde. Elektrolytten bliver også mere sej, så lithium-ionerne svømmer langsommere gennem den. Batteriet får en større <em>indre modstand</em>, ligesom i varmemåleren, men nu af en anden grund.</p>
-        <p>Når modstanden er stor, falder spændingen, så snart der trækkes strøm. Telefonen ser en lav spænding, tror batteriet er tomt og slukker, selvom der stadig er energi indeni. Varmer du batteriet op, fx i lommen, kommer det meste tilbage. Det er altså ikke rigtig tømt: Et batteri, der bare ligger koldt, mister faktisk <em>langsommere</em> strøm af sig selv end et varmt.</p>
-        <p><b>Ærligt:</b> Det kan spillet ikke vise, og hvor meget batteriet taber, afhænger af typen. Det er også uheldigt at lade et lithium-ion-batteri op, når det er frostkoldt, for så kan lithium lægge sig som metal på minussiden og give skade.</p>
       </details>
       <blockquote class="citat lille" data-citat="faraday"></blockquote>
     </aside>
