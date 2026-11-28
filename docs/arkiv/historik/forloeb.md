@@ -2,6 +2,10 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (28. november 2026): Planen "Mindre på skærmen ad gangen" og opsamlingen til sidst** (køreplanen nr. 15 og 16, jeres fund samme dag): [plan-mindre-paa-skaermen.md](../plan-mindre-paa-skaermen.md). Skærmbilleder af alle 17 ture på telefon på langs og af Ild, Kvantefysik og knaldgassen på tablet og pc:
+- På telefon på langs står linjen under scenen i seks dele, så scenen kun er 81-208 px høj (af 412). I Kosmos, Solsystemet og Opdagelserne står den i en kolonne, og scenen er 364 px. Kameraet viser hele bordet i Ilds trin 2, så skeen er en streg. Knaldgassen har fem steder, der taler, og intet slut. I "Dit første atom" trin 5 skubber det lille periodiske system linjen ud af skærmen.
+- Fælles regler F1-F6 (kolonnen i alle dele, en tættere linje, `fokus` pr. trin, panelet foldet eller tonet ned, én stemme, et tydeligt slut), feltet `opsamling` (hvorfor og betydning) med faktatjekkede udkast til Kvantefysik og knaldgassen, og otte trin (M1-M8) med prompter.
+
 **Senest lavet (28. november 2026): "Dit første atom" uden ladning og en fælles markering for spørgsmål** (prøven, [proeven-svar-2026-11.md](../proeven-svar-2026-11.md) afsnit 1a):
 - Trin 1-3 siger ikke "plusladet", "minus" eller "plus skubber plus" ("Protonen trækker i elektronen", "Protonerne skubber hinanden væk"). Ladningen kommer i boblerne ved proton og elektron og i kortet "Hvorfor holder kernen?". Testen `forloeb` tjekker det.
 - **Pæren:** Alle "Hvorfor?"-knapper (`button.hvorfor`) har en lille tegnet pære i stedet for "?" foran, og panelerne i Kvantefysik, Ild, Liv og Begyndelsen skriver ikke længere "Hvorfor? " foran spørgsmålet. **Valgt af orkestratoren, kan ændres af jer.** Fravalgt: en cirkel med et tegnet "?" (stadig "? … ?") og en farvet kant.
