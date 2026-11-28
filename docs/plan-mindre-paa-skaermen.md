@@ -1,0 +1,151 @@
+# Plan: Mindre på skærmen ad gangen, og en opsamling til sidst (køreplanen nr. 15 og 16)
+
+*Spor Forløb. Skrevet 28. november 2026 af Opus (høj) efter jeres fund samme dag. Kun en plan: Intet er bygget. **Bygningen venter på jeres go** (eller orkestratorens, for de trin, der ikke er et retningsvalg). Reglerne står i [DESIGN.md](../DESIGN.md) ("Saml op, og sig hvorfor det er interessant" og "Mindre på skærmen ad gangen"), og jeres ord står ordret i [køreplanen](koereplan.md) nr. 15 og 16.*
+
+**Jeres ord (nr. 15, ordret):** "I forløb hvad brænder egentlig skal standard zoom være tættere på. Testet på mobil horisontal. Det gælder formentlig også andre steder. Vi kunne ikke se dampen på skeen. Generelt kunne man måske overveje at der højre modul var fadet lidt ud eller noget i den stil, for at gøre mere plads. Det bliver hurtigt forvirrende at se så meget information på samme tid. Det er en ui ux opgave. Vi har været omkring det får, men jeg synes ikke vi er i mål. F. Eks. Ved knaldgas væve der forvirrende og min søn var i tvivl om hvornår øvelsen var slut."
+
+**Jeres ord (nr. 16, ordret):** "Der skal samles op og det skal forklares hvorfor netop den øvelse eller det fund er interessant og hvad det har af betydning for hvordan vi forstår verden, både i det små og det store. Selvfølgelig kun der hvor det er relevant. Men som minimum skal fremgå hvorfor noget er interessant og hvad betydningen af opdagelsen har været."
+
+**Målet i én sætning:** På en telefon på langs kan man se det, trinet handler om, der står kun én ting at læse og én ting at gøre ad gangen, man ved, hvornår en øvelse er færdig, og hver tur slutter med, hvorfor det var vigtigt.
+
+## 1. Hvor det går galt: skærmbillederne (28. november 2026)
+
+Taget med et script (Playwright, `?test&forloeb=<id>`, "Næste ›" i hvert trin) på telefon på langs 892×412 for alle 17 ture, og 844×390, tablet (1024×768 og 768×1024) og pc (1440×900) for Ild og Kvantefysik, og knaldgassen på telefon, tablet og pc. Billederne ligger ikke i repoet (ca. 200 JPG). Tallene er scenens højde (3D-billedet), linjens højde og det, der står fremme.
+
+### 1a. To slags skærme på telefon på langs
+| Skærm | Hvor står linjen? | Scenens højde (af 412) | Linjens højde |
+|---|---|---|---|
+| Værkstedet, Molekyler, Ild, Kvantefysik, Liv (4 ture), Begyndelsen | **under scenen**, 720 px bred | **81-208 px** (20-50 %) | 144-271 px |
+| Kosmos, Solsystemet (3 ture), Opdagelserne (4 bøger) | i en **kolonne til højre** (254-360 px) | **364 px** (hele højden) | 166-364 px (rulles) |
+
+Reglen, der giver kolonnen, findes allerede (`@media (max-height: 500px) and (orientation: landscape)` for `#kosmos`, `#solsystem` og `#opdagelser`, 22. november 2026), men den gælder ikke de seks andre dele. Det er den største enkelte grund til, at man "ikke kunne se dampen på skeen". På 844×390 er det værre (Ild: 88-186 px).
+
+### 1b. Turene én for én (telefon på langs, 892×412)
+| Tur | Hvad scenen viser | Linje og panel | Kan det vigtige ses? | Tydeligt slut? |
+|---|---|---|---|---|
+| **Hvad brænder egentlig?** (Ild) | Hele bordet med lyset i midten, kameraet langt væk (`BORD_KASSE` i alle trin) | Linjen under, 144-242 px, 24-70 ord, 7-10 knapper. Højre panel skjult | **Nej.** Trin 2: Skeen er en streg på ca. 40×8 px, og duggen kan ikke ses (samme på tablet). Trin 4 i gæt: scenen er 110 px høj | Ja ("Det så du"), men kun som tekst i linjen |
+| **Knaldgassen** (Ild, laboratoriet, ikke en tur) | Boksen med molekylerne, 349×350 px (39 % af bredden) | **Venstre panel (246 px) og højre panel (273 px)** fremme, "Næste skridt" i scenen, en besked ("Gnist!"), måleren og tidsknappen. **21-28 knapper og 157-205 ord** på én gang | Boksen ja, men øjet ved ikke, hvor det skal læse: fem steder taler | **Nej.** Slutningen er en ny overskrift i højre panel ("4 vandmolekyler!") og en besked i 7 s med **samme sætning** ("Alt er blevet til vand, og intet er tilbage"), og "Næste skridt" siger "Se måleren … Tryk Forfra for at prøve igen". Stien i toplinjen siger stadig "Kemi: Hvad brænder egentlig?" |
+| **Prikker bliver til striber** (Kvantefysik) | Bænken med kilden, sprækkerne og bagvæggen, skiltet øverst i midten | Linjen under, 144-259 px, op til 84 ord (Så + `mere`) | **Nej i trin 2 og 4 under Så:** Scenen er 94-115 px, bagvæggen og ringen er dækket, og mærkerne "På bagvæggen: én prik" og "På vejen: en bølge" ligger oven i linjen | Ja, som tekst. Opsamlingen er kernesætningen og én linje om Hitachi 1989 |
+| **Dit første atom** (Værkstedet) | Atomet, tæt på og godt | Linjen under, 144-167 px | Ja i trin 1-4. **Trin 5: Det lille periodiske system skubber linjen ud af skærmen** (linjen går til y = 486 af 412): "Tryk på H eller He" og "Næste ›" er skåret af | Ja, men i trin 5 kan man ikke se det |
+| **Når atomer mødes** (Molekyler) | Atomerne, 165-208 px høj | Linjen under | Delvist. (Scriptet nåede ikke "Det så du", se testen `molekyler-forloeb`) | Ikke målt |
+| **Kopien** (Liv) | DNA-stigen | Linjen under, op til 271 px | **Nej i trin 1:** Scenen er 81 px, og stigen er en stribe på 80×20 px. Nøglen (farverne) står alene ovenfor | Ja, som tekst |
+| Opskriften, Ordene, Fejlen (Liv), Begyndelsen | Cellen, ordene, pladen, kolben | Linjen under, 144-219 px | Delvist (133-208 px). Pladen i Fejlen er lille, men kan ses | Ja, som tekst |
+| Rejsen i tid, Rundt om Solen (Kosmos, Solsystemet) | Scenen i hele højden | Kolonne, 294 px | Ja | Ja, som tekst |
+| **Under isen** (Solsystemet) | Månen og tavlen | Tavlen (`.fl-vis`) til højre, linjen under | **Nej i trin 4-5:** Scenen er 124-202 px, og tavlen står fremme med 20-27 knapper | Ja, som tekst |
+| Land med Huygens | Faldskærmen og kameraets billede | Kolonne, 254 px | Ja | Ja |
+| Saturns ører, Den nye stjerne, Himlens ur, Lige hurtigt for alle (Opdagelserne) | Bogens tegning, 514×364 px | Kolonne, 360 px, rulles i nogle trin (op til 84 ord) | Ja | Ja |
+
+### 1c. Tablet og pc
+- **Tablet på langs (1024×768) og pc:** Linjen står under scenen og fylder 153-284 px (20-37 % af højden på 1024×768). Scenen er stor nok, men **kameraet står lige så langt væk:** I Ild trin 2 er skeen ca. 130 px bred, og duggen er en lille hvid plet, man skal lede efter. Problemet er altså også zoom, ikke kun plads.
+- **Tablet på højkant (768×1024):** Scenen har god plads. Det samme om zoom.
+- **Knaldgassen på pc:** Alt er læsbart, men det er de samme fem stemmer og det samme manglende slut.
+
+### 1d. Det, der går igen
+1. **Pladsen:** Linjen står under scenen på lave skærme i seks dele (1a).
+2. **Zoom:** Kameraet viser hele bordet eller hele bænken i alle trin, også når trinet handler om én lille ting (skeen, ringen, stigen).
+3. **For meget fremme i laboratorierne:** Knaldgassen har fem steder, der taler, og siger det samme to steder (bryder stilguiden A1).
+4. **Scenen hopper:** Linjen skifter højde mellem faserne (gæt, Så, "Det så du"), så scenen bliver op til 130 px højere eller lavere (tablet), og kameraet zoomer igen hver gang (`layout`).
+5. **Slutningen:** I turene er "Det så du" kun en ny tekst i linjen. Uden for turene (knaldgassen) er der intet slut. Ingen tur siger, hvorfor det var vigtigt (nr. 16).
+
+## 2. Fælles regler i klodsen og CSS
+*De gælder alle ture, fordi de bygges ind i `js/forloeb.js`, `js/scene3d.js` og `style.css`. Stilguiden og tjeklisterne får en linje hver (DESIGN.md: "Fra rettelse til regel").*
+
+**F1. Linjen i en kolonne på lave skærme på langs, i alle dele.** Reglen for Kosmos, Solsystemet og Opdagelserne gøres fælles: `@media (max-height: 500px) and (orientation: landscape)` giver `.skærm.i-forløb` to kolonner (scenen og linjen, højst ca. 320 px), og linjen rulles kun, hvis den er for høj (den får klassen `mere`). Tavlen i "Under isen" beholder sin egen regel. **Mål:** Scenen er mindst 360 px høj og mindst 55 % af bredden på 892×412 og 844×390 i alle trin. Det retter også trin 5 i "Dit første atom" (det lille periodiske system skal ind i scenen eller i kolonnen, ikke under den).
+
+**F2. En tættere linje.** På lave skærme: "Gæt, eller prøv selv." står ikke (spørgsmålet er nok), "Udforsk selv ›" bliver en lille knap i hovedet (stadig 44 px høj), og "‹" og "Næste ›" står i samme række som knapperne. Under Så står `mere` lukket bag et spørgsmål (en `button.hvorfor` med pæren og trinets eget spørgsmål, fx "Hvorfor slukker de hinanden?", A5), når der ikke er plads til begge (Kvantefysik trin 2 og 4). Trinet får feltet `mereSpørg` til spørgsmålet.
+
+Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den højeste fase, den har haft i trinet), så scenen ikke hopper mellem gæt og Så (1d punkt 4).
+
+**F3. Kameraet pr. trin (`fokus`).** Et trin i turens data kan have `fokus: 'ske'` (et navn, så dataene stadig er uden Three.js). Delen giver navnene en plads og en størrelse (`fokus: { ske: { mål: [x, y, z], kasse: [b, h] } }`), og klodsen kalder delens fokus, når trinet starter, når man går tilbage ("‹"), og når scenen får ny størrelse (`layout`). En ny fælles funktion `fokusPå({ mål, kasse, blødt })` i `js/scene3d.js` flytter kameraets mål og zoomer blødt (0,4 s, stilguiden A10, med det samme med "reducer bevægelse"). Har trinet ingen `fokus`, er alt som i dag. **Mål:** Det, trinet handler om, fylder mindst ca. en tredjedel af scenens korteste side på telefon på langs. Man kan stadig selv zoome ud, og "Det så du" zoomer tilbage til hele scenen.
+
+**F4. Panelerne under og efter en tur.** Under en tur er panelerne allerede væk (`i-forløb`). I laboratoriet:
+- **Telefon på langs (under 500 px høj):** Højre panel starter foldet første gang (`skjul-højre` fra `js/paneler.js`, fanen "‹" ved kanten henter det med ét tryk, og valget huskes som i dag).
+- **Tablet og pc:** Højre panel står **tonet ned** (ca. 60 %), mens en øvelse kører i scenen (fx knaldgassens kæde), og står helt frem igen, så snart man rører ved det, eller øvelsen er færdig. Teksten må aldrig blive sværere at læse end 60 %.
+- Begge dele er **jeres forslag** ("fadet lidt ud"). Anbefalingen er at prøve dem på knaldgassen først (trin M2) og så gøre dem fælles (M5).
+
+**F5. Færre ting fremme ad gangen (én stemme, stilguiden A1).** I et laboratorium taler kun ét sted om det, man skal gøre nu: "Næste skridt" i scenen. Højre panel forklarer (titel, højst to tal, højst tre sætninger), og en besked gentager aldrig panelets sætning. Mens en øvelse kører, holdes beskederne (pillerne) tilbage, som under en tur (`dæmpPiller`), og de står i loggen.
+
+**F6. Et tydeligt slut på hver øvelse.**
+- **Hvert trin:** Når handlingen er gjort, kommer et kort "✓" midt i scenen (B12), der glider ned til prikken for trinet, og "Næste ›" bliver den fyldte, lyseblå knap (A3). Det findes delvist i dag (Så og "Næste ›"), men på telefon ses skiftet ikke, fordi linjen er langt fra det, man kiggede på.
+- **Hele turen:** "Det så du" står som et kort **midt i scenen** (scenen tones lidt ned bagved, den er færdig), med "Turen er færdig ✓" øverst, opsamlingen (afsnit 3) og vejene videre. Belønningen ses, hvor den sker (C2).
+- **En øvelse uden for en tur** (knaldgassen, "Byg selv"): den samme fælles funktion `visFærdig(skærm, { titel, tekst, veje })` (i `js/forloeb.js`, så den ser ens ud), med én vej videre som fyldt knap. Knaldgassen er den første.
+
+## 3. Opsamlingen til sidst i hver tur (nr. 16)
+
+**Feltet:** Turens data får `opsamling: { hvorfor, betydning }`. Kernesætningen er stadig "Det så du" (det, vi så). `hvorfor` er "Hvorfor er det spændende?" (højst to sætninger), og `betydning` er "Hvad betød det?" (højst tre sætninger: i det små og i det store, når det passer, og ellers kun det ene). Begge er korte, så kortet kan læses på telefonen uden at rulle. `slutTekst` beholdes til tal og fakta (fx Hitachi 1989), men en tur med `opsamling` bruger den kun, hvis den siger noget nyt.
+
+**Visningen:** Kortet "Det så du" (F6) i to små sider, så der er mindre ad gangen: side 1 er "Det så du" og "Hvorfor er det spændende?" med "Næste ›", side 2 er "Hvad betød det?" og vejene. Overskrifterne er små og ens i alle ture. Testen tjekker længderne (som de andre tekster i turene) og at alle ture har feltet, når de er rettet.
+
+### 3a. Udkast: Kvantefysik, "Prikker bliver til striber"
+- **Det så du** (kernesætningen, som i dag): "Elektroner lander én ad gangen som prikker, men prikkerne danner striber, som kun bølger kan lave. Måler man, hvilken vej elektronen tog, forsvinder striberne."
+- **Hvorfor er det spændende?** "Elektronen er hverken en lille kugle eller en bølge i vand. Den breder sig som en bølge, men bliver altid fundet ét sted som en prik, og intet fra hverdagen gør sådan."
+- **Hvad betød det?** "I det små: Elektronens bølge bestemmer, hvor elektronerne kan være i et atom, og derfor har atomer skaller. I det store: Louis de Broglie gættede i 1924, at alt stof har bølger, og i 1927 blev det målt for elektroner. I dag bruger elektronmikroskoper de meget korte elektronbølger til at se ting, der er ca. 2.000 gange mindre end det, et almindeligt mikroskop kan vise."
+
+### 3b. Udkast: Knaldgassen (når den bliver en kort tur, M3)
+- **Det så du:** "Hydrogen og oxygen kan flyve rundt sammen uden at ske noget. En lille gnist river ét molekyle over, og så starter en kæde, hvor atomerne bytter partnere, til alt er blevet til vand."
+- **Hvorfor er det spændende?** "Varmen kommer ikke fra gnisten. Den kommer fra, at bindingerne i vand er stærkere end dem i H₂ og O₂, og gnisten giver kun det første skub."
+- **Hvad betød det?** "I mere end 2.000 år troede mange, at vand var et af de fire grundstoffer. I 1780'erne så Henry Cavendish, at der kommer rent vand, når hydrogen brænder, og i 1783 forstod Antoine Lavoisier, at vand er lavet af to grundstoffer. I dag brænder store raketmotorer hydrogen og oxygen, og det, der kommer ud, er mest vanddamp."
+
+### 3c. Faktatjek af udkastene (/faktatjek, 28. november 2026)
+*Fælderne i [fakta-faelder.md](erfaringer/fakta-faelder.md) er læst først (Kvantefysik: ikke "to steder på én gang", ikke "elektronen ved, at vi kigger"). Kilderne er engelsk Wikipedia som wikitekst (læst i dag) og faktagrundlaget i repoet.*
+
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| Elektronen breder sig som en bølge, men bliver altid fundet ét sted | OK (fælden "to steder på én gang" undgået) | [fakta-kvantefysik.md](fakta-kvantefysik.md) afsnit 7, fakta-faelder.md |
+| Elektronens bølge bestemmer, hvor elektronerne kan være i et atom, og derfor har atomer skaller | OK som forenkling (orbitalerne er bølgens former). Ærligt talt står allerede i Værkstedet ("ringene er en forenklet model") | lærebogsviden, `HVORFOR.orbitaler`, [fakta-kvantefysik.md](fakta-kvantefysik.md) afsnit 4 |
+| de Broglie foreslog i 1924, at stof har bølger | OK | W "Louis de Broglie" ("In his 1924 Ph.D. …"), fakta-kvantefysik.md afsnit 1 |
+| Målt for elektroner i 1927 | OK (Davisson og Germer, og G.P. Thomson) | W "Louis de Broglie" ("experimentally confirmed in 1927"), fakta-kvantefysik.md |
+| Elektronmikroskoper bruger elektronernes korte bølger | OK | W "Ernst Ruska" ("wavelengths 1000 times shorter than those of light"), W "Electron microscope" |
+| Ca. 2.000 gange mindre end et almindeligt mikroskop | OK: ca. 0,1 nm mod ca. 200 nm (min udregning: 200/0,1 = 2.000). Skrevet med "ca." | W "Electron microscope" ("resolution of about 0.1 nm, which compares to about 200 nm for light microscopes") |
+| Knaldgas reagerer ikke uden et skub (aktiveringsenergi), en gnist er nok | OK | [fakta-molekyler.md](fakta-molekyler.md) afsnit 4 (sikker) |
+| Varmen kommer fra, at bindingerne i vand er stærkere | OK | fakta-molekyler.md afsnit 4 og fælde 3 (sikker) |
+| Gnisten giver kun det første skub | OK i spillet (gnisten giver ca. 7,5 eV, forskellen er ca. 10 eV) og i virkeligheden (tændenergien er ca. 0,02 mJ) | fakta-molekyler.md afsnit 4, `js/data/knaldgas.js` |
+| Vand som et af de fire grundstoffer i mere end 2.000 år | OK: Empedokles (ca. 495-435 f.Kr.) til Lavoisier (1783) er over 2.200 år. Skrevet "mange troede", for ikke alle troede det | W "Classical element" |
+| Cavendish så i 1780'erne, at der kommer rent vand, når hydrogen brænder | OK: Han gentog Priestleys forsøg fra 1781 og udgav det i 1784. **Ikke "i 1781 viste Cavendish"** | W "Henry Cavendish", W "Hydrogen" ("in 1766–1781 … discovered its property of producing water when burned") |
+| Lavoisier forstod i 1783, at vand er lavet af to grundstoffer | OK (han hørte om Cavendish' forsøg i juni 1783 og så vand som en forbindelse) | W "Antoine Lavoisier" |
+| Raketmotorer brænder hydrogen og oxygen, og det, der kommer ud, er mest vanddamp | OK (RS-25 i rumfærgen og SLS. "Mest", fordi motoren kører med for meget hydrogen) | fakta-molekyler.md afsnit 4 (RS-25, sikker) |
+
+**Rettet i udkastet:** "mange troede" i stedet for "man troede" (3b). Ingen nye fagord (de Broglie, Cavendish og Lavoisier er navne). "Elektronmikroskop" står ikke i Ordbogen: Det forklares i sætningen selv, så det kan blive uden et opslag (tjek det, når teksten bygges).
+
+## 4. Rettelserne pr. tur, i prioriteret rækkefølge
+1. **Ild, "Hvad brænder egentlig?"** (F1, F3): fokus pr. trin: trin 1 vægen og røgen, trin 2 **skeen og flammen** (skeen mindst ca. 1/3 af scenens højde, duggen kan ses på 844×390), trin 3 luppen (som i dag), trin 4 flammen. Opsamlingen (nr. 16).
+2. **Knaldgassen** (F4, F5, F6): bliver en kort tur med klodsen i tre trin (se efter, om stødene river noget over → giv en gnist og følg kæden langsomt, B10 → se, hvor varmen kom fra, med måleren), så et tydeligt slut ("4 vandmolekyler ✓" midt i scenen) og opsamlingen 3b. I laboratoriet bagefter: én stemme (højre panel siger ikke det samme som beskeden), højre panel foldet på telefon på langs og tonet ned under kæden, stien "Ild › Knaldgas" i toplinjen (A2). Drejebogen (3 trin og teksterne) skrives i trinets session, og teksterne faktatjekkes.
+3. **Kvantefysik, "Prikker bliver til striber"** (F1, F2, F3): fokus på karret i trin 2, på bagvæggen og den gule ring i trin 3-4 og på sprækkerne og måleren i trin 5-6. Mærkerne "bølge eller prik" må ikke ligge oven i linjen. `mere` bag sit spørgsmål (`mereSpørg`) på telefonen. Opsamlingen 3a.
+4. **Dit første atom** (F1): trin 5, det lille periodiske system og linjen skal begge kunne ses på telefon på langs. Opsamlingen.
+5. **Når atomer mødes** og **Liv** (4 ture, F1, F3): fokus på stigen i Kopien trin 1 og på det, der skal trykkes på. Opsamlingerne.
+6. **Begyndelsen** (F1, F3). Opsamlingen.
+7. **Under isen** (tavlen): Tavlen står kun fremme i de trin, hvor man lægger et fund på den, og ellers foldet. Opsamlingen.
+8. **Kosmos, Solsystemet og Opdagelserne** (Rejsen i tid, Hvordan kan det ske?, Rundt om Solen, Land med Huygens, de fire bøger): Pladsen er god. Kun opsamlingen og det fælles slut (F6).
+
+## 5. Trinene (én session hver, Opus høj, et go pr. trin)
+*Hvert trin: Læs denne plan (kun dit afsnit og afsnit 2), `docs/lige-nu/forloeb.md`, tjekliste D og E og `docs/kode/forloeb.md`. Merge `main` ind først. Kør `node tests/koer-alle.mjs --ændret` i baggrunden. Skærmbilleder kun af det ændrede på 892×412, 844×390, 1024×768 og 768×1024 (scriptet fra planen kan genskabes: `?test&forloeb=<id>#<del>` og "Næste ›" i hvert trin). Skriv "Fra rettelse til regel" ind i stilguiden og tjeklisterne. PR og merge.*
+
+**M1. Klodsen: kolonnen, den tætte linje og `fokus` (F1, F2, F3), med Ild som den første.**
+> Spor Forløb · M1. Læs docs/plan-mindre-paa-skaermen.md afsnit 1, 2 (F1-F3) og 4 punkt 1. Gør linjen til en kolonne på lave skærme på langs for alle dele (F1, også trin 5 i "Dit første atom"), lav den tætte linje (F2) og `fokus` i klodsen med `fokusPå` i js/scene3d.js (F3). Brug det først i Ilds tur (fokus pr. trin, skeen i trin 2). Ny test `forloeb-plads` (5-10 tjek): på 892×412 er scenen mindst 360 px høj i alle ture, linjen er inden for skærmen, og i Ild trin 2 fylder skeen mindst en tredjedel af scenens højde. Ejer: js/forloeb.js, js/scene3d.js (kun fokusPå), style.css (forløbets blok), js/ild.js (fokus), js/data/forloeb/ild.js. Rør ikke Batteriets filer.
+
+**M2. Knaldgassen som kort tur med et tydeligt slut (F4-F6 for knaldgassen, opsamlingen 3b).**
+> Spor Forløb (eller Molekyler, hvis den kører) · M2. Læs docs/plan-mindre-paa-skaermen.md afsnit 1b (knaldgassen), 2 (F4-F6), 3b-3c og 4 punkt 2, og docs/kode/ild.md (knaldgassen). Skriv først en kort drejebog (tre trin, kernesætningen, gættene) i planen, faktatjek med /faktatjek, og byg så turen med klodsen, `visFærdig`, én stemme i laboratoriet, højre panel foldet på telefon på langs og tonet ned under kæden, og stien "Ild › Knaldgas". Test: `ild-knaldgas` udvides (turen, slut, ingen sætning to steder). Ejer: js/knaldgas.js, js/data/knaldgas.js, en ny js/data/forloeb/knaldgas.js, Ilds blok i index.html og style.css.
+
+**M3. Slut og opsamling i klodsen (F6 og afsnit 3), med Kvantefysik som den første.**
+> Spor Forløb · M3. Læs docs/plan-mindre-paa-skaermen.md afsnit 2 (F6) og 3. Lav "✓" pr. trin, kortet "Det så du" midt i scenen i to sider og feltet `opsamling`. Sæt teksten 3a ind i Kvantefysiks tur (læs faktatjekket 3c). Test i `forloeb` og `kvante-forloeb`: kortet står midt i scenen, ingen tekst over grænserne. Ejer: js/forloeb.js, style.css (forløbets blok), js/data/forloeb/kvante.js.
+
+**M4. Kvantefysik: fokus og mærkerne (punkt 3 i afsnit 4).**
+> Spor Kvantefysik · M4. Læs planen afsnit 1b (Kvantefysik), 2 (F2, F3) og 4 punkt 3, og docs/kode/kvante.md. Fokus pr. trin, mærkerne uden for linjen og `mere` bag sit spørgsmål (`mereSpørg`) på telefon. Test: `kvante-forloeb` på 892×412.
+
+**M5. Panelerne i laboratorierne (F4, F5) i Værkstedet, Molekyler, Ild og Kvantefysik.**
+> Spor Forløb · M5. Læs planen afsnit 2 (F4, F5) og js/paneler.js. Højre panel foldet første gang på lave skærme på langs, tonet ned under en øvelse på tablet og pc, og ét sted at læse det, man skal gøre. Test: `lag` og en ny lille test i `forloeb-plads`.
+
+**M6. Liv, Molekyler, Begyndelsen og Dit første atom: fokus (punkt 4-6).**
+> Spor Forløb · M6. Læs planen afsnit 1b og 4 punkt 4-6. Fokus pr. trin, hvor det, trinet handler om, er lille. Test: `forloeb-plads` for de seks ture.
+
+**M7 og M8. Opsamlingerne til de andre ture (nr. 16), faktatjekket.** To sessioner: M7 Atomer, Kemi og Liv (Dit første atom, Når atomer mødes, Ild, de fire i Liv, Begyndelsen), M8 Kosmos, Solsystemet og Opdagelserne (8 ture) og "Under isen"s tavle (punkt 7). Hver opsamling: et udkast, /faktatjek (over ca. 15 påstande: en Sonnet-hjælpeagent finder kilderne, Opus vurderer), og en linje i planen. Opus høj.
+
+**Rækkefølgen:** M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8. M1 skal være først, fordi de andre bruger kolonnen og `fokus`. M2 kan bygge sit eget slut og bruge `visFærdig` fra M3 bagefter, hvis I hellere vil have knaldgassen først.
+
+## 6. Valg i planen (kan ændres af jer)
+- **Højre panel:** foldet på telefon på langs og tonet ned på tablet og pc (F4). Alternativet er kun at folde (enklere, men større forskel mellem skærmene).
+- **Opsamlingen i to små sider** (afsnit 3). Alternativet er én side, der rulles på telefon.
+- **Knaldgassen bliver en tur.** Alternativet er kun et tydeligt slut i laboratoriet (mindre arbejde, men så er knaldgassen stadig den eneste øvelse uden en tur).
+
+## 7. Spørgsmål til jer
+Ingen retningsvalg. Planen ændrer ikke Retningen: Den gør "Forløbet kommer først" og budgettet for lagene tydeligere, og den lægger en fast opsamling til i alle ture (jeres ønske).
