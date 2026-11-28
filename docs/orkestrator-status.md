@@ -1,16 +1,16 @@
 # Orkestratoren: status
 
-*Opdateret 27. november 2026 kl. ca. 19.35 UTC af orkestratoren "mens I venter på prøven" (session_01YQoBWMNYQt2TGvRm9SqHWs). Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
+*Opdateret 28. november 2026 kl. ca. 17 UTC af orkestratoren "mens I venter på prøven" (session_01YQoBWMNYQt2TGvRm9SqHWs). Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
 
-## 27. november (jeres go: "start en orkestrator der starter sessioner i din anbefalede rækkefølge og modelvalg og effort")
-Højst to tunge sessioner ad gangen. Intet, der venter på prøven med sønnen, er startet.
-- **Plads B, lavet og merget:** B1 BepiColombo ved Merkur (#451: i bane 21. november kl. 18.24 UTC, en brænding stoppede for tidligt, så omløbet er 75 timer i stedet for 58, sonden er i sikkerhed; **tjek adskillelsen efter 10. december**). B2 faktagrundlaget i [fakta-moerkt-anti-ukendt.md](fakta-moerkt-anti-ukendt.md) (#452). B3 testen `mars` var allerede delt i tre 16. november, kun forældede linjer rettet (#453). B4 resten af faktatjekket fra E13 (#454: fakta-grundstofkort, fakta-molekyler og fakta-solsystemet; intet forkert i programmet, Voyager nr. 2, 4 og 7 bekræftet, nr. 5 Sagans sidetal ikke fundet).
-- **Plads A, kører:** R1 Rømers forside (session_01YQoBWJ2CiF9cqinViMTSpF). Domænet `thumb.wikimedia.org` er godkendt 28. november. Derefter R2 og R3 (prompterne skrives under "Næste" i [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)), og når R3 er bygget, linket fra Einsteins "1905: Tiden".
+## 27.-28. november: lavet (orkestrator session_01YQoBWMNYQt2TGvRm9SqHWs)
+- **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
+- Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Jeres svar 28. november
-- Domænet `thumb.wikimedia.org` er godkendt, og R1 kører videre.
-- De fire valg om Mørkt, anti og ukendt: **A til alle fire** (står i fakta-moerkt-anti-ukendt.md og koereplan.md nr. 8). Næste: en plan, så et go.
-- Skemaet er oprettet (trig_01WccMrAVnzwHsSyYkKuk1T3, hver time ved :54). Det gamle skema "skift 9" er slukket.
+## Venter på jer (28. november)
+- **Go til M1** i [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md) (klodsen og Ild med zoom pr. trin). Orkestratoren anbefaler at starte, så M2 (knaldgassen). Tre valg i planens afsnit 6 kan ændres.
+- **Batteriets fire spørgsmål** i [plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md) (kuldekortet, hvor grafen står, tom under belastning, kernesætningen). Orkestratoren anbefaler 1A, 3A og 4 ja, og at grafen følger reglen i planen "Mindre på skærmen" i stedet for at ligge fast i højre panel.
+- **Mørkt stof MS1-MS4** venter på et go efter prøven. **Kvantefysik forløb 2-3** og **Ild 2** venter på en ny prøve af de rettede ture. Ikke prøvet endnu: Huygens, Tycho, Einstein, Rømer, Gåderne på tabletten og Måner.
+- Tjek BepiColombo-adskillelsen efter 10. december (Småting).
 
 ## Jeres beslutninger (gælder stadig)
 - Højst **to tunge sessioner** (Opus) ad gangen. Skift orkestrator ved ca. 250.000 tokens (`get_session` uden id, `context_usage`).
