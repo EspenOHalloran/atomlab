@@ -1,5 +1,7 @@
 # Prompt: Batteriet får to nye "Hvorfor?" (jeres spørgsmål 17. november 2026)
 
+*Opdateret 28. november 2026: **Del 2 ("Hvorfor falder spændingen …") er erstattet af [plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md)** (køreplanen nr. 14) med faktagrundlaget [fakta-batteri-spaendingsfald.md](fakta-batteri-spaendingsfald.md). Byg ikke del 2 herfra. Del 1 (lade hurtigt) gælder stadig og bygges efter SF2.*
+
 *Skrevet 17. november 2026 i Småting efter jeres gennemgang. Kopiér teksten nedenfor ind i en ny session. Model: Opus, effort høj (fysik og fakta med tal, der skal holde).*
 
 ---
