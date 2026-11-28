@@ -116,6 +116,7 @@ export function lavVerden(lærred) {
     const tid = nu / 1000;
     for (const f of verden.opdateringer) f(dt, tid);
     zoomMod(dt);
+    fokusKamera(dt);
     svingKamera(dt);
     if (ROLIG) styring.autoRotate = false;
     styring.update(dt);
@@ -539,6 +540,7 @@ export function kameraSving(vinkel = 0.6, varighed = 1.4) {
 // Stopper sving og automatisk zoom (fx når man skifter skærm)
 export function stopKamera() {
   sving = null;
+  fokus = null;
   verden.målAfstand = null;
 }
 
@@ -577,10 +579,49 @@ export function passerTilBoks(halvBredde, halvHøjde) {
   verden.målAfstand = THREE.MathUtils.clamp(d, 6, 240);
 }
 
+// Kameraet ser på det, et trin handler om (forløbets fokus pr. trin, F3 i docs/plan-mindre-paa-skaermen.md, fx skeen i
+// Ilds tur): Målet flyttes til mål ([x, y, z] eller en Vector3), og kameraet zoomer, så en kasse med den halve bredde og
+// højde kasse ([b, h]) passer i hullet (som passerTilBoks). Retningen bliver den samme, så man kan stadig selv dreje og
+// zoome. blødt: på 0,4 s (stilguiden A10), ellers med det samme. Med "reducer bevægelse" altid med det samme.
+let fokus = null; // { fra, til, fraAfstand, tilAfstand, tid, varighed }
+const FOKUS_TID = 0.4;
+const fokusRetning = new THREE.Vector3();
+export function fokusPå({ mål, kasse, blødt = true }) {
+  const { kamera, styring } = verden;
+  if (!kamera || !mål || !kasse) return;
+  sving = null;
+  passerTilBoks(kasse[0], kasse[1]);
+  const tilAfstand = verden.målAfstand;
+  verden.målAfstand = null; // (zoomMod må ikke trække i den anden retning imens)
+  fokus = {
+    fra: styring.target.clone(),
+    til: Array.isArray(mål) ? new THREE.Vector3().fromArray(mål) : mål.clone(),
+    fraAfstand: kamera.position.distanceTo(styring.target),
+    tilAfstand,
+    tid: 0,
+    varighed: blødt && !ROLIG ? FOKUS_TID : 0,
+  };
+  fokusKamera(0);
+}
+export const fokusKører = () => Boolean(fokus); // (til testene)
+function fokusKamera(dt) {
+  if (!fokus) return;
+  const { kamera, styring } = verden;
+  fokus.tid += dt;
+  const t = fokus.varighed ? Math.min(1, fokus.tid / fokus.varighed) : 1;
+  const blød = t * t * (3 - 2 * t);
+  fokusRetning.subVectors(kamera.position, styring.target);
+  if (fokusRetning.lengthSq() < 1e-8) fokusRetning.set(0, 0, 1);
+  styring.target.lerpVectors(fokus.fra, fokus.til, blød);
+  kamera.position.copy(styring.target).add(fokusRetning.setLength(fokus.fraAfstand + (fokus.tilAfstand - fokus.fraAfstand) * blød));
+  if (t >= 1) fokus = null;
+}
+
 // Fælles nulstilling, når man skifter skærm: Hver skærm starter fra de samme indstillinger,
 // også hvis den forrige har flyttet kameraets mål eller slået flytning (pan) til (fx væggen i Det periodiske system)
 export function nulstilStyring() {
   const s = verden.styring;
+  fokus = null;
   s.target.set(0, 0, 0);
   s.enablePan = false;
   s.touches.ONE = THREE.TOUCH.ROTATE;

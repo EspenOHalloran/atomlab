@@ -120,7 +120,7 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 ## 5. Trinene (én session hver, Opus høj, et go pr. trin)
 *Hvert trin: Læs denne plan (kun dit afsnit og afsnit 2), `docs/lige-nu/forloeb.md`, tjekliste D og E og `docs/kode/forloeb.md`. Merge `main` ind først. Kør `node tests/koer-alle.mjs --ændret` i baggrunden. Skærmbilleder kun af det ændrede på 892×412, 844×390, 1024×768 og 768×1024 (scriptet fra planen kan genskabes: `?test&forloeb=<id>#<del>` og "Næste ›" i hvert trin). Skriv "Fra rettelse til regel" ind i stilguiden og tjeklisterne. PR og merge.*
 
-**M1. Klodsen: kolonnen, den tætte linje og `fokus` (F1, F2, F3), med Ild som den første.**
+**M1. Klodsen: kolonnen, den tætte linje og `fokus` (F1, F2, F3), med Ild som den første.** ✓ *Bygget 28. november 2026 (se [lige-nu/forloeb.md](lige-nu/forloeb.md) og [kode/forloeb.md](kode/forloeb.md)). `mereSpørg` findes i klodsen, men Kvantefysiks spørgsmål skrives i M3.*
 > Spor Forløb · M1. Læs docs/plan-mindre-paa-skaermen.md afsnit 1, 2 (F1-F3) og 4 punkt 1. Gør linjen til en kolonne på lave skærme på langs for alle dele (F1, også trin 5 i "Dit første atom"), lav den tætte linje (F2) og `fokus` i klodsen med `fokusPå` i js/scene3d.js (F3). Brug det først i Ilds tur (fokus pr. trin, skeen i trin 2). Ny test `forloeb-plads` (5-10 tjek): på 892×412 er scenen mindst 360 px høj i alle ture, linjen er inden for skærmen, og i Ild trin 2 fylder skeen mindst en tredjedel af scenens højde. Ejer: js/forloeb.js, js/scene3d.js (kun fokusPå), style.css (forløbets blok), js/ild.js (fokus), js/data/forloeb/ild.js. Rør ikke Batteriets filer.
 
 **M2. Knaldgassen som kort tur med et tydeligt slut (F4-F6 for knaldgassen, opsamlingen 3b).**

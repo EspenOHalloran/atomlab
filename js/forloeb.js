@@ -11,7 +11,12 @@
 //
 // Teksterne står som data i js/data/forloeb/ ({ id, del, titel, kernesætning, trin: [{ id, spørg, gæt, gør, så, mere, ord }] }).
 // mere (valgfri): en forklaring på, hvorfor det skete, der står under Så (fx Kvantefysik trin 2 og 4: "Tingene må gerne skæres
-// ud i pap", prøven 28. november 2026). Så siger, hvad man så, og mere hvorfor.
+// ud i pap", prøven 28. november 2026). Så siger, hvad man så, og mere hvorfor. mereSpørg (valgfri, F2): På en lav skærm på
+// langs står mere lukket bag det spørgsmål (en gul pille med pæren), så linjen ikke bliver for høj.
+// fokus (valgfri, F3): et navn på det, trinet handler om (fx 'ske'). Delen giver navnet en plads og en størrelse i
+// fokus ({ ske: { mål: [x, y, z], kasse: [b, h] }, hele: {...} } eller en funktion navn => {...} | null), og klodsen
+// kalder fokusPå (js/scene3d.js), når trinet starter, når man går tilbage, og når skærmen får ny størrelse. Et trin uden
+// fokus bruger delens fokus.hele, hvis den findes, og ellers layout() som før. "Det så du" viser hele scenen igen.
 // Delen leverer det, der rører scenen, pr. trin-id:
 //   start()       sætter scenen op til trinet (kaldes også, når man går tilbage, så den skal kunne gentages)
 //   knapper       [{ id, tekst, kugle, gør(), aktiv(), tæller(), valgt() }]: trinets handling (de eneste knapper, der er
@@ -30,7 +35,7 @@
 // delen forløbet af sig selv (starterSelv).
 
 import { lyd } from './lyd.js';
-import { centrerVindue } from './scene3d.js';
+import { centrerVindue, fokusPå } from './scene3d.js';
 import { dæmpPiller, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
@@ -42,6 +47,11 @@ const TONING = 1100; // ms med klassen fra-forløb (laboratoriet toner ind i to 
 const SØG = new URLSearchParams(location.search);
 // I de automatiske tests starter et forløb kun af sig selv med ?forloebstart (ellers ville alle Værkstedets tests ramme det)
 const SELV_I_TEST = !SØG.has('test') || SØG.has('forloebstart');
+// Lav skærm på langs (telefonen): linjen står i en kolonne til højre (style.css), og mere står bag sit spørgsmål (F2)
+const LAV_SKÆRM = matchMedia('(max-height: 500px) and (orientation: landscape)');
+// Telefonen (begge veje): Her må linjen gerne blive lavere igen, når gættet er væk, så scenen får pladsen tilbage (på
+// langs står linjen ved siden af scenen, og på højkant er gættet ofte meget højere end resten, fx i Opdagelserne)
+const TELEFON = matchMedia('(max-width: 560px), (max-height: 500px)');
 
 let k = null; // det forløb, der kører: { data, del, skærm, linje, nr, fase, gæt, viser, vist, vink, igen }
 let token = 0; // så timere fra et gammelt trin ikke rører et nyt
@@ -104,6 +114,20 @@ export function startForløb(data, del) {
   gåTil(0);
 }
 
+// Skærmen har fået en ny størrelse (drejet, fuld skærm): Linjen må gerne blive lavere igen, og kameraet ser på trinets
+// fokus igen (F3). Kun for dele med fokus, så de andre er som før.
+let størrelseVenter = false;
+addEventListener('resize', () => {
+  if (!k || størrelseVenter) return;
+  størrelseVenter = true;
+  requestAnimationFrame(() => {
+    størrelseVenter = false;
+    if (!k) return;
+    k.linje.style.minHeight = '';
+    if (k.del.fokus) nytLayout(false);
+  });
+});
+
 // Kaldes af delens stop (skærmskift): forløbet slutter uden at blive husket som taget eller sprunget over,
 // så det starter igen næste gang
 export function stopForløb() {
@@ -162,6 +186,8 @@ function gåTil(nr) {
   k.viser = false;
   k.vistHandling = false;
   k.vink = '';
+  k.mereÅben = false;
+  k.linje.style.minHeight = ''; // (linjen må kun vokse inden for et trin, F2)
   for (const el of k.vist) el.classList.remove('fl-vis');
   const d = delTrin();
   d.start?.();
@@ -170,16 +196,39 @@ function gåTil(nr) {
   k.fase = trin().gæt ? 'gæt' : 'gør';
   ventPåHandling();
   tegn();
-  nytLayout();
+  nytLayout(true);
 }
 
-// Scenen har fået en ny størrelse (panelerne er skjult, eller noget er kommet frem): centrér den, og lad delen
-// zoome igen (layout), når browseren har lagt siden om
-function nytLayout() {
+// Scenen har fået en ny størrelse (panelerne er skjult, eller noget er kommet frem): centrér den, og lad kameraet se på
+// trinets fokus (blødt), eller lad delen zoome igen (layout), når browseren har lagt siden om
+function nytLayout(blødt) {
   requestAnimationFrame(() => {
+    if (!k) return;
     centrerVindue();
-    k?.del.layout?.();
+    if (!fokusér(blødt)) k.del.layout?.();
   });
+}
+
+// Kameraet pr. trin (F3): trinets fokus, eller delens fokus.hele i et trin uden fokus og i "Det så du". Falsk, hvis delen
+// ikke har noget at se på lige nu (så bruges layout som før).
+function fokusOm(navn) {
+  const f = k?.del.fokus;
+  if (!f || !navn) return null;
+  return (typeof f === 'function' ? f(navn) : f[navn]) ?? null;
+}
+function fokusér(blødt) {
+  if (!k) return false;
+  const navn = k.fase === 'slut' ? 'hele' : (trin().fokus ?? 'hele');
+  const f = fokusOm(navn);
+  if (!f) return false;
+  fokusPå({ ...f, blødt });
+  return true;
+}
+
+// Til delen: Se på trinets fokus igen (fx når delen selv har stillet kameraet, efter et skift mellem to scener).
+// Falsk, hvis trinet ikke har noget fokus (så stiller delen selv kameraet).
+export function forløbFokus(blødt = false) {
+  return fokusér(blødt);
 }
 
 // Venter på, at handlingen er gjort (også mens man gætter: Man må gerne handle uden at gætte, stilguiden B4)
@@ -232,6 +281,8 @@ function tilSlut() {
   for (const opdater of turKnapper) opdater(); // prikken på "↻ Tur" (lavTurKnap)
   lyd.klaret();
   tegn();
+  // "Det så du": Kameraet viser hele scenen igen (delens fokus.hele, F3)
+  if (k.del.fokus) fokusér(true);
 }
 
 function klik(h) {
@@ -271,6 +322,12 @@ function klik(h) {
     const før = k.data.før;
     afslut({ stille: true });
     åbnForløb(før.del, før.id);
+  } else if (b.dataset.nav === 'mere') {
+    // mere bag sit spørgsmål på en lav skærm (F2)
+    lyd.klik();
+    k.mereÅben = true;
+    tegn();
+    k.linje.querySelector('.fl-mere')?.focus?.({ preventScroll: true });
   } else if (b.dataset.nav === 'spring') {
     lyd.klik();
     afslut({ sprunget: true });
@@ -322,7 +379,7 @@ function tegn() {
     // blandes (Tychos trin "Jorden og Månen", fund 20. november 2026). Scenen virker stadig (forløbRørt, B1)
     const alene = Boolean(t.gæt.alene);
     html += `<p class="fl-tekst" data-ord-kun="${ord}">${esc(t.spørg)}</p>`
-      + `<p class="fl-lille">${alene ? 'Gæt først. Så prøver du det bagefter.' : `Gæt, eller prøv selv. ${esc(t.gør ?? '')}`}</p>`;
+      + `<p class="fl-lille">${alene ? 'Gæt først. Så prøver du det bagefter.' : `<span class="fl-eller">Gæt, eller prøv selv. </span>${esc(t.gør ?? '')}`}</p>`;
     række = `<span class="fl-gætter">${t.gæt.valg.map((v, i) => `<button class="fl-gæt" data-gaet="${i}">${esc(v.tekst)}</button>`).join('')}</span>` + (alene ? '' : nøgle() + knapper());
   } else if (k.fase === 'gør') {
     // Instruksen: gættets "efter" (fx "Prøv det!") og trinets gør, uden at sige det samme to gange
@@ -335,7 +392,9 @@ function tegn() {
     række = nøgle() + knapper();
   } else if (k.fase === 'så') {
     html += `<p class="fl-tekst fl-så" data-ord-kun="${ord}">${esc(t.så)}</p>`;
-    if (t.mere) html += `<p class="fl-tekst fl-mere" data-ord-kun="${ord}">${esc(t.mere)}</p>`;
+    // På en lav skærm står mere bag sit spørgsmål (mereSpørg), til man trykker (F2)
+    if (t.mere && t.mereSpørg && LAV_SKÆRM.matches && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
+    else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${esc(t.mere)}</p>`;
     const svar = k.gæt != null ? t.gæt?.valg[k.gæt]?.svar : null;
     if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
@@ -361,6 +420,13 @@ function tegn() {
   html += `<div class="fl-række">${række}<span class="fl-nav">${nav}</span></div>`;
   // En blød toning, når fasen skifter (ikke ved hvert tryk)
   const skift = linje.dataset.fase !== k.fase || linje.dataset.nr !== String(k.nr);
+  // Linjen må kun vokse i løbet af et trin på tablet og pc, så scenen ikke hopper mellem gæt, Så og tilbage (F2): Før
+  // den tegnes om, bliver dens højde (fasen, der har stået fremme) den mindste højde. Nulstilles, når trinet skifter, og
+  // ved en ny størrelse. Ikke på telefonen (TELEFON).
+  if (linje.dataset.nr === String(k.nr) && !TELEFON.matches) {
+    const højde = linje.offsetHeight;
+    if (højde > (parseFloat(linje.style.minHeight) || 0)) linje.style.minHeight = `${højde}px`;
+  }
   linje.innerHTML = html;
   linje.dataset.fase = k.fase;
   linje.dataset.nr = String(k.nr);
@@ -438,5 +504,6 @@ export function forløbTest() {
     // "Næste ›", før handlingen er gjort (viser handlingen med delens visMig)
     visMigNu: () => { if (k && (k.fase === 'gæt' || k.fase === 'gør')) næsteFørHandling(); },
     viser: () => Boolean(k?.viser),
+    fokus: () => (k ? (k.fase === 'slut' ? 'hele' : (trin().fokus ?? 'hele')) : null),
   };
 }

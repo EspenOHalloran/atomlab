@@ -6,7 +6,7 @@
 // drejer et træk kameraet lidt.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, LAV_KVALITET, ROLIG } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, fokusPå, fokusKører, stopKamera, begrænsDrejning, LAV_KVALITET, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { rydBeskeder, bundIVindue } from './beskeder.js';
 import { lukHvorfor } from './lag.js';
@@ -14,7 +14,7 @@ import { lavKontakt } from './kontakt.js';
 import { lavTidsknap } from './pause.js';
 import { tagVentForløb, tagVentIld } from './gaa.js';
 import { lavKnaldgas, startKnaldgas, stopKnaldgas, testAdgang as knaldTest } from './knaldgas.js';
-import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbTest, lavTurKnap } from './forloeb.js';
 import { ILD_1 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, skeZone, skeSkridt } from './data/ild.js';
@@ -26,6 +26,15 @@ const $ = (id) => document.getElementById(id);
 const TONING = 260; // ms for hver halvdel af toningen mellem bordet og atomerne (stilguiden A10)
 const BORD_KASSE = [5.4, 4.9];
 const BORD_MIDT = new THREE.Vector3(0, 0.9, 0);
+// Turens fokus pr. trin (F3 i docs/plan-mindre-paa-skaermen.md, jeres fund 28. november 2026: "Vi kunne ikke se dampen på
+// skeen"): mål og halv bredde og højde af det, kameraet skal vise. vaege: vægen, røgen og tændstikken. ske: flammens top og
+// skeen (både over flammen og der, hvor den ligger klar). flamme: flammen, vægen og kredsløbets prikker. hele: hele bordet.
+const FOKUS = {
+  vaege: { mål: [1.1, 2.1, 0], kasse: [2.6, 2.5] },
+  ske: { mål: [2.3, 2.45, 0], kasse: [3.4, 1.9] },
+  flamme: { mål: [0, 1.3, 0], kasse: [1.9, 1.9] },
+  hele: { mål: BORD_MIDT, kasse: BORD_KASSE },
+};
 const LØB_TID = ROLIG ? 0.3 : 0.55; // sekunder om at løbe ned gennem røgen
 const FINGER_OP = 70; // px: med en finger står værktøjets spids så meget over fingeren, så den kan ses
 const PUST_EFTER = 1800; // ms: i turens trin 1 brænder lyset så længe, før det bliver pustet ud
@@ -485,6 +494,7 @@ function vælgScene(id, { straks = false } = {}) {
   const gør = () => {
     const fra = scene;
     scene = id;
+    stopKamera(); // (et fokus, der glider endnu, må ikke flytte den nye scenes kamera)
     bord.gruppe.visible = id === 'bord';
     atomScene.gruppe.visible = id === 'atomer';
     if (id === 'atomer') atomScene.nulstil();
@@ -512,8 +522,12 @@ function vælgScene(id, { straks = false } = {}) {
   toningTimer = setTimeout(() => { if (nr === skiftNr && aktiv) gør(); }, id === 'atomer' ? TONING + 200 : TONING);
 }
 
-// Kameraet står forfra og lidt over, og bordet (eller atomerne) passer i billedet
-function kamera() {
+// Kameraet står forfra og lidt over, og bordet (eller atomerne) passer i billedet. Under turen ser det på trinets fokus
+// (forløbFokus), fx efter toningen tilbage fra atomerne. blødt: Bordet glider på plads (efter turen), i stedet for at hoppe.
+function kamera({ blødt = false } = {}) {
+  if (scene === 'bord' && forløbFokus(false)) return;
+  if (blødt && scene === 'bord') return fokusPå({ ...FOKUS.hele });
+  stopKamera();
   const { kamera: k, styring } = verden;
   const [b, h] = scene === 'atomer' ? ATOM_KASSE : BORD_KASSE;
   const d = Math.max(k.position.distanceTo(styring.target), 18);
@@ -748,7 +762,9 @@ const DEL = {
       visMig: () => sluk('pust'),
     },
   },
-  layout: () => kamera(),
+  // Kameraet pr. trin (F3): Navnene står i turens data (fokus: 'ske'). Ikke i luppen, og ikke mens scenen skifter
+  fokus: (navn) => (scene === 'bord' && trin !== 'atomer' ? FOKUS[navn] : null) ?? null,
+  layout: () => kamera({ blødt: true }),
   // Stearinsyre: 100 g giver ca. 280 g CO₂ og 115 g vand, paraffin ca. 310 g og 135 g (docs/fakta-ild.md, afsnit 3)
   slutTekst: () => 'Et lys på 100 gram bliver til ca. 300 gram CO₂ og over 100 gram vand. Resten af vægten kom fra oxygenet i luften.',
   veje: [
@@ -800,6 +816,18 @@ export function testAdgang() {
       (værktøj === 'tændstik' ? bord.tændstik : bord.ske).position.copy(værktøjMål);
     },
     vægen: () => VÆGE.toArray(),
+    // Skeens kasse på skærmen i px (forloeb-plads: Skeen skal fylde mindst en tredjedel af scenens højde i trin 2)
+    skePåSkærm() {
+      const kasse = new THREE.Box3().setFromObject(bord.ske);
+      const xs = [], ys = [];
+      for (let i = 0; i < 8; i++) {
+        tV.set(i & 1 ? kasse.max.x : kasse.min.x, i & 2 ? kasse.max.y : kasse.min.y, i & 4 ? kasse.max.z : kasse.min.z).project(verden.kamera);
+        xs.push((tV.x + 1) / 2 * innerWidth);
+        ys.push((1 - tV.y) / 2 * innerHeight);
+      }
+      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), synlig: bord.ske.visible };
+    },
+    fokusKører: () => fokusKører(),
     atomer: {
       lægNæste: () => atomScene.lægNæste(),
       fase: () => atomScene.fase(),
