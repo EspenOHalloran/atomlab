@@ -6,11 +6,12 @@
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Venter på jer (28. november)
-- **Go til M1** i [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md) (klodsen og Ild med zoom pr. trin). Orkestratoren anbefaler at starte, så M2 (knaldgassen). Tre valg i planens afsnit 6 kan ændres.
-- **Batteriets fire spørgsmål** i [plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md) (kuldekortet, hvor grafen står, tom under belastning, kernesætningen). Orkestratoren anbefaler 1A, 3A og 4 ja, og at grafen følger reglen i planen "Mindre på skærmen" i stedet for at ligge fast i højre panel.
-- **Mørkt stof MS1-MS4** venter på et go efter prøven. **Kvantefysik forløb 2-3** og **Ild 2** venter på en ny prøve af de rettede ture. Ikke prøvet endnu: Huygens, Tycho, Einstein, Rømer, Gåderne på tabletten og Måner.
-- Tjek BepiColombo-adskillelsen efter 10. december (Småting).
+## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
+Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Kør i denne rækkefølge, højst to tunge (Opus) ad gangen og én pr. spor:
+- **Plads A, spor Forløb:** M1, M2, ... M8 fra [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md) afsnit 5, én ad gangen, med prompten fra planen (Opus høj). Valgene i afsnit 6 gælder.
+- **Plads B, spor Småting:** SF1, så SF2 fra [plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md) med svarene i "Jeres svar" (Opus høj). SF3 venter på prøven. Batteriet må ikke røre de fælles filer, som M-trinet i gang rører (aftal det i prompten), og grafen følger reglerne fra M1.
+- **Venter stadig på jer (start ikke):** prøven med sønnen (Kvantefysik forløb 1 og Ild 1 rettet, Rømer, Huygens, Tycho, Einstein, Gåderne på tabletten, Måner), så Kvantefysik forløb 2-3, Ild 2, SF3 og Mørkt stof MS1-MS4. Tjek BepiColombo efter 10. december (Småting).
+- Hver session får ønsket "Fra rettelse til regel" og "Mindre på skærmen" (DESIGN.md) med. Når køen er tom: slet skemaet, skriv status her, og skriv en kort opsummering til brugeren.
 
 ## Jeres beslutninger (gælder stadig)
 - Højst **to tunge sessioner** (Opus) ad gangen. Skift orkestrator ved ca. 250.000 tokens (`get_session` uden id, `context_usage`).

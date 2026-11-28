@@ -85,4 +85,4 @@ Udkastene står i faktagrundlaget, afsnit 5a: spørgsmål, svar (fire korte sæt
 4. **Kernesætningen og wow** ovenfor: Passer de til det, I ønskede?
 
 ## Jeres svar
-*(Skrives her, når I har svaret.)*
+Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Orkestratorens anbefalinger gælder derfor: **1A** (kuldekortet går op i det nye kort), **2:** grafen ligger ikke fast i højre panel, men følger reglerne i [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md) (fx i scenen, kun mens man aflader, og trækker sig væk bagefter), **3A** (tom under belastning som et trin for sig efter prøven), **4 ja** (kernesætningen og wow passer). SF1 og SF2 bygges nu, SF3 efter prøven.
