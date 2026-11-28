@@ -147,5 +147,8 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 - **Opsamlingen i to små sider** (afsnit 3). Alternativet er én side, der rulles på telefon.
 - **Knaldgassen bliver en tur.** Alternativet er kun et tydeligt slut i laboratoriet (mindre arbejde, men så er knaldgassen stadig den eneste øvelse uden en tur).
 
+## Jeres svar
+Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." M1-M8 bygges i rækkefølge, én session ad gangen, med valgene i afsnit 6.
+
 ## 7. Spørgsmål til jer
 Ingen retningsvalg. Planen ændrer ikke Retningen: Den gør "Forløbet kommer først" og budgettet for lagene tydeligere, og den lægger en fast opsamling til i alle ture (jeres ønske).
