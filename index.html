@@ -1239,6 +1239,10 @@
       <div class="mission" id="batteriMission">
         <div class="mission-top"><span class="mission-mærke">Næste skridt</span><button class="mission-fold" title="Skjul næste skridt">–</button></div>
         <span class="mission-tekst" id="batteriMissionTekst"></span>
+        <div class="mission-ekstra batteri-graf væk" id="batteriGraf" aria-hidden="true">
+          <canvas class="hud-graf" id="batteriGrafLærred" width="480" height="104" role="img" aria-label="Spændingen de sidste 20 sekunder: nu og uden strøm"></canvas>
+          <small class="batteri-graf-nøgle"><span><i class="streg nu"></i>Spænding nu</span><span><i class="streg hvile"></i>Uden strøm</span><b id="batteriGrafFald"></b></small>
+        </div>
         <button class="knap lille mission-vis" id="batteriVisMig">▶ Vis mig</button>
       </div>
       <ul class="batteri-farver" aria-label="Farverne">
@@ -1253,9 +1257,8 @@
       <div class="batteri-tal">
         <div><span>Spænding</span><strong id="batteriSpænding">3,00 V</strong></div>
         <div><span>Strøm</span><strong id="batteriStrøm">0,0 A</strong></div>
-        <div><span>Opladning</span><strong id="batteriProcent">0 %</strong></div>
       </div>
-      <div class="fremskridt stor" id="batteriLadning"><div></div></div>
+      <div class="fremskridt stor" id="batteriLadning"><div></div><span id="batteriProcent">0 % opladet</span></div>
       <small class="batteri-fase" id="batteriFase"></small>
       <div class="effekt-boks">
         <span>Varme <small id="batteriVarmeTekst"></small> <button class="hvorfor" data-hvorfor="batterivarme">Hvorfor?</button></span>
