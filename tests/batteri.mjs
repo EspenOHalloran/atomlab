@@ -1,6 +1,6 @@
 // Batteriet: opladning (konstant strøm → konstant spænding), afladning, elektron-kæden, afbryderen, opgaver og kortslutning,
 // guiden første gang, "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
-// og spændingsfaldet med grafen (SF1)
+// spændingsfaldet med grafen (SF1), og farvetonen, "Hvorfor?"-kortet ved grafen og opgaven b-sag (SF2)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('batteri');
 const b = await chromium.launch({ args: ARGS });
@@ -24,7 +24,7 @@ tjek('guiden peger på "Oplad"', (await boble()) === 'Lad det op');
 await page.click('.guide-spring');
 await page.waitForTimeout(300);
 tjek('"Næste skridt": lad batteriet op', (await page.evaluate(() => atomlabTest.batteri.mission())).includes('Oplad'), await page.evaluate(() => atomlabTest.batteri.mission()));
-tjek('opgaverne er foldet sammen', await page.evaluate(() => !document.querySelector('[data-lag="batteri-opgaver"]').open && /af 5 ★/.test(document.getElementById('batteriOpgaveTal').textContent)));
+tjek('opgaverne er foldet sammen', await page.evaluate(() => !document.querySelector('[data-lag="batteri-opgaver"]').open && /af 6 ★/.test(document.getElementById('batteriOpgaveTal').textContent)));
 tjek('navnet: lithium-ion-batteri', /lithium-ion-batteri/.test(await page.textContent('#batteri .system-status')));
 const fr = () => page.evaluate(() => JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').opgaver || {});
 const kør = (s) => page.evaluate((s) => atomlabTest.batteri.kør(s), s);
@@ -128,7 +128,7 @@ await page.click('#batteriOpgaver li.forfra button');
 tjek('"Start forfra" spørger først', (await page.textContent('#batteriOpgaver li.forfra button')).includes('Sikker'));
 await page.click('#batteriOpgaver li.forfra button');
 await page.waitForTimeout(300);
-tjek('"Start forfra" nulstiller Batteriets opgaver', Object.keys(await fr()).filter((id) => id.startsWith('b-')).length === 0 && /^0 af 5/.test(await page.textContent('#batteriOpgaveTal')), await page.textContent('#batteriOpgaveTal'));
+tjek('"Start forfra" nulstiller Batteriets opgaver', Object.keys(await fr()).filter((id) => id.startsWith('b-')).length === 0 && /^0 af 6/.test(await page.textContent('#batteriOpgaveTal')), await page.textContent('#batteriOpgaveTal'));
 await page.click('#batteriNyt');
 
 await page.click('#batteriHjælp');
@@ -180,12 +180,15 @@ await page.context().close();
   tjek('oplad: spændingen er over hvilespændingen', !lad.cv && lad.u - lad.hvile > 0.15 && lad.kø < 0, JSON.stringify(lad));
   await trin(() => { const t = atomlabTest.batteri; t.kør(30); document.querySelector('[data-batteri-tilstand="pause"]').click(); t.kør(30); });
   tjek('hvile: ingen graf fremme', await trin(() => !atomlabTest.batteri.info().grafVist && document.getElementById('batteriGraf').classList.contains('væk')));
+  const opg = () => s.evaluate(() => JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').opgaver || {});
+  tjek('b-sag: opladning og Pause alene løser den ikke', !(await opg())['b-sag'] && !(await trin(() => atomlabTest.batteri.info().tone)));
   // Aflad på Hurtig i 4 s, og tryk Pause
   const p = await trin(() => {
     const t = atomlabTest.batteri, fald = () => { const i = t.info(); return i.hvile - i.spænding; };
     document.querySelector('[data-batteri-tilstand="aflad"]').click();
     t.kør(4);
     const før = t.info();
+    const toneFør = før.tone;
     document.querySelector('[data-batteri-tilstand="pause"]').click();
     const straks = t.info();
     t.kør(0.2);
@@ -194,13 +197,16 @@ await page.context().close();
     t.kør(5);
     const efter5 = t.info();
     t.kør(25);
-    return { før: før.spænding, straks: straks.spænding, lige: lige.spænding, efter5: efter5.spænding, fald30: fald(), faldFør: før.hvile - før.spænding, vist, væk: !t.info().grafVist, graf: før.graf };
+    return { før: før.spænding, straks: straks.spænding, lige: lige.spænding, efter5: efter5.spænding, fald30: fald(), faldFør: før.hvile - før.spænding, vist, væk: !t.info().grafVist, graf: før.graf,
+      tæthedFør: før.tæthed, toneFør, tæthed30: t.info().tæthed, tone30: t.info().tone };
   });
   tjek('hurtig: faldet er mellem 0,25 og 0,45 V efter 4 s', p.faldFør > 0.25 && p.faldFør < 0.45, JSON.stringify(p));
   tjek('pause: spændingen springer mindst 0,1 V op med det samme', p.straks - p.før >= 0.1, JSON.stringify(p));
   tjek('pause: spændingen kryber videre op i de næste 5 s', p.efter5 - p.lige > 0.03, JSON.stringify(p));
   tjek('pause: efter 30 s er den inden for 0,01 V af hvilespændingen', Math.abs(p.fald30) < 0.01, JSON.stringify(p));
   tjek('grafen står fremme, mens spændingen kryber op, og trækker sig væk bagefter', p.vist && p.væk, JSON.stringify(p));
+  tjek('tonen: tætheden er over 0,3 ved Hurtig og under 0,05 efter 30 s Pause (og tonen er væk)', p.tæthedFør > 0.3 && p.toneFør && p.tæthed30 < 0.05 && !p.tone30, JSON.stringify(p));
+  tjek('b-sag: 4 s afladning er for kort', !(await opg())['b-sag']);
   // Lad op igen, hvil, og aflad på Normal: først ca. 0,1 V under, efter 10 s mere end 0,15 V under
   const n = await trin(() => {
     const t = atomlabTest.batteri, fald = () => { const i = t.info(); return i.hvile - i.spænding; };
@@ -221,6 +227,20 @@ await page.context().close();
   tjek('ladebjælken viser procenten', new RegExp(`^${Math.round(n.andel * 100)} % opladet$`).test(n.procent), JSON.stringify(n));
   await s.waitForTimeout(600);
   await s.screenshot({ path: UD + '/b5-spaendingsfald.png' });
+  // Pillen ved grafen åbner kortet, og det gamle kort om kulde er væk fra panelet (det står nu i kortets "Vil du vide mere?")
+  await s.click('#batteriSagHvorfor');
+  const k = await trin(() => ({ titel: document.querySelector('#hvorforKort:not(.skjult) .hk-titel')?.textContent, nørd: document.querySelector('#hvorforKort .hk-nørd p').textContent,
+    kulde: Boolean(document.querySelector('[data-lag="batteri-kulde"]')), bokse: document.querySelectorAll('#batteri .højre-panel details.forklaring-boks').length }));
+  tjek('pillen ved grafen åbner kortet "Hvorfor falder spændingen, når batteriet arbejder?"', k.titel === 'Hvorfor falder spændingen, når batteriet arbejder?', JSON.stringify(k));
+  tjek('kuldekortet er lagt ind i det nye kort (ikke i panelet)', !k.kulde && k.bokse === 2 && /kulde/.test(k.nørd) && /frostkoldt/.test(k.nørd), JSON.stringify(k));
+  await s.screenshot({ path: UD + '/b6-kortet.png' });
+  // Mens kortet er åbent, bliver grafen stående, selvom køen er væk
+  const åben = await trin(() => { const t = atomlabTest.batteri; document.querySelector('[data-batteri-tilstand="pause"]').click(); t.kør(40); return t.info().grafVist; });
+  await s.keyboard.press('Escape');
+  const lukket = await trin(() => { atomlabTest.batteri.kør(0.3); return atomlabTest.batteri.info().grafVist; });
+  tjek('grafen bliver stående, mens kortet er åbent, og går væk, når det lukkes', åben && !lukket, `${åben} ${lukket}`);
+  // 10 s afladning på Normal og så Pause (ovenfor) løser b-sag
+  tjek('b-sag: afladning på mindst 1 A i 5 s og så Pause løser den', (await opg())['b-sag'], JSON.stringify(await opg()));
   // Telefon på langs: højre panel ruller, og bjælken med procenten må ikke klemmes sammen
   await s.setViewportSize({ width: 892, height: 412 });
   await s.waitForTimeout(400);

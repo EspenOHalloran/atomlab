@@ -491,6 +491,17 @@ export const ORDBOG = [
     former: ['dendrit', 'dendritter', 'dendritterne'],
     tekst: 'Tynde nåle af lithium-metal, der kan vokse inde i et batteri, hvis det bliver overladet eller ladet for hurtigt. De kan stikke hul på skillevæggen og give kortslutning.',
   },
+  // Batteriet SF2 (28. november 2026). Kilder: docs/fakta-batteri-spaendingsfald.md, afsnit 0, 1 og 5a.
+  {
+    id: 'diffusion', ord: 'Diffusion',
+    former: ['diffusion', 'diffusionen'],
+    tekst: 'Når noget spreder sig af sig selv fra, hvor der er meget, til, hvor der er lidt, fx en dråbe saft i vand. Det sker, fordi molekylerne og ionerne hele tiden bevæger sig.',
+  },
+  {
+    id: 'indre-modstand', ord: 'Indre modstand',
+    former: ['indre modstand'],
+    tekst: 'Det, der gør det svært for strømmen at komme gennem selve batteriet. Den koster lidt spænding, når batteriet arbejder, og den tabte energi bliver til varme.',
+  },
   {
     id: 'lysaar', ord: 'Lysår',
     former: ['lysår', 'lysåret'],

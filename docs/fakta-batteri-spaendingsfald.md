@@ -112,7 +112,7 @@ Fagord, der skal i Ordbogen: **indre modstand** (findes ikke i dag) og **diffusi
 ### 5b. Hvad animationen snyder med (til "Ærligt talt" og nørd-teksten)
 1. **Tiden er trykket sammen:** Det langsomme fald og genopretningen tager få sekunder i spillet (tidskonstant ca. 3-5 s), i virkeligheden minutter til timer.
 2. **Én slags kø:** Spillet har én langsom del. I virkeligheden er der mindst tre (overfladens reaktion, elektrolytten og kornene) med hver sin tid.
-3. **Farven over cellen** viser en tænkt tæthed af ioner ved hver side, ikke en målt koncentration, og blander elektrolytten og kornenes overflade.
+3. **Farven over cellen** viser en tænkt tæthed af ioner ved hver side, ikke en målt koncentration. **Rettet i SF2 (28. november 2026):** Den viser kun elektrolytten. Under afladning er der flest ioner i elektrolytten ved grafitten (de kommer ud dér) og færrest ved metaloxidet (de forsvinder ind dér), mens kornenes overflade går den anden vej (tom ved grafitten, fyldt ved metaloxidet). Farven kan derfor ikke "blande" de to, og kortet siger nu: "Farven viser kun ionerne i elektrolytten, ikke køen i kornene".
 4. **Modstanden er fast** i spillet. I virkeligheden vokser den i kulde, når batteriet er næsten tomt, og med alderen.
 5. **Ikke med:** laget på grafitten (SEI), at spændingskurven for op- og afladning ikke er helt den samme (hysterese), og varmen fra kemien (står allerede i varmekortet).
 6. **24 ioner** står for hele cellen (som i dag).
@@ -143,3 +143,5 @@ Fagord, der skal i Ordbogen: **indre modstand** (findes ikke i dag) og **diffusi
 | Større modstand i kulde og når batteriet er næsten tomt | OK | Geng m.fl. 2021 |
 | "Voltage sag" er det engelske ord | OK (brugt i Battery University og jeres egen formulering). Ordet bruges mest i hobby- og elektronikverdenen, forskerne skriver "polarization" og "overpotential" | Søgeresultater |
 | I et rigtigt batteri tager det minutter, og det sidste stykke flere timer | OK | Kirk m.fl. 2021, Chen m.fl. 2020 |
+| (SF2) Den lilla farve viser ionerne i elektrolytten: flest ved grafitten under afladning, færrest ved metaloxidet, og omvendt ved opladning | OK (Ret sikker: ionerne kommer ud af grafitten og går ind i metaloxidet, så elektrolytten får en forskel i koncentration, Kirk m.fl. 2021 "heterogeneities in lithium concentrations, in the electrolyte"). Udkastets "slår elektrolytten og kornene sammen" er rettet, for kornenes overflade går den modsatte vej | Kirk m.fl. 2021, egen udledning |
+| (SF2) Kulden: kemien går langsommere, elektrolytten bliver sej, telefonen slukker, og det meste kommer igen, når den bliver varm. Uheldigt at lade frostkoldt (lithium som metal på minussiden) | OK (flyttet ordret fra det gamle kuldekort, som allerede var i programmet, og Geng m.fl. 2021 for den større modstand i kulde) | Det gamle kort, Geng m.fl. 2021 |

@@ -266,3 +266,4 @@
 - "Spændingen kommer tilbage med det samme, når strømmen stopper." Kun den ohmske del gør. Resten kryber op over minutter, og helt i ro er cellen først efter flere timer (Kirk m.fl. 2021: "even up to 24 hours").
 - "Faldet ved 5C er fem gange faldet ved 1C." Omtrent, men modstanden pr. ampere er lidt mindre ved stor strøm (Barai: 2,49 mod 2,12 mΩ efter 10 s), bl.a. fordi cellen bliver varm.
 - "Modstanden afhænger af ladetilstanden." Den rene modstand gør ikke (Geng m.fl. 2021), men den langsomme del vokser, når batteriet er næsten tomt. Og en kraftig celle til elværktøj har ca. ti gange mindre modstand pr. Ah end en lille telefoncelle: Sig, hvilken celle et tal gælder.
+- "Farven viser både elektrolytten og kornene." De går modsat: Under afladning er elektrolytten rigest på ioner ved grafitten, mens kornenes overflade er tom dér og fyldt ved metaloxidet. En tone kan kun vise den ene. Sig hvilken (Batteriet SF2, 28. november 2026).
