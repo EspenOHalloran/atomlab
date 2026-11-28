@@ -2,7 +2,7 @@
 // se dampen på skeen"): På telefon på langs (892×412) er scenen mindst 360 px høj og mindst 55 % af bredden i alle ture,
 // og linjen står inden for skærmen. I "Dit første atom" trin 5 kan både det lille periodiske system og "Næste ›" ses. I Ild
 // ser kameraet på trinets fokus (skeen i trin 2 fylder mindst en tredjedel af scenens højde), og "Det så du" viser hele
-// bordet igen. Linjen vokser kun inden for et trin (min-height), og "Gæt, eller prøv selv." står ikke på lave skærme.
+// bordet igen. Linjen vokser kun inden for et trin på tablet (min-height), og "Gæt, eller prøv selv." står ikke på lave skærme.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -77,7 +77,6 @@ tjek('Ild trin 1: kameraet ser på vægen (fokus "vaege"), og "Gæt, eller prøv
 // Trin 2: skeen
 await T(() => { atomlabTest.ild.forløb.visMigNu(); });
 await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'så' || (atomlabTest.ild.spol(0.3), false), null, { timeout: 15000, polling: 200 });
-const højdeSå = await T(() => document.querySelector('#ild .forløb-linje').offsetHeight);
 await page.click('#ild .fl-næste');
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'ske', null, { timeout: 10000 });
 await T(() => atomlabTest.ild.spol(1.5)); // skeen glider ind fra højre
@@ -95,13 +94,12 @@ await T(() => { const a = atomlabTest.ild; a.flytVærktøj(0, 3.6); a.spol(2); }
 await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'så', null, { timeout: 10000 });
 const over = await T(() => atomlabTest.ild.skePåSkærm());
 const overStr = Math.max(over.x1 - over.x0, over.y1 - over.y0);
-const højdeSkeSå = await T(() => document.querySelector('#ild .forløb-linje').offsetHeight);
 tjek('Ild trin 2: skeen over flammen står i scenen og er stadig mindst en tredjedel af scenens højde',
   overStr >= ske.scene / 3 && over.y0 >= 40 && over.x1 <= 892 - 300, JSON.stringify({ overStr: Math.round(overStr), over }));
 
-// Linjen vokser kun i et trin: Den nulstilles ved et nyt trin, og min-height følger den højeste fase
-const minH = await T(() => parseFloat(document.querySelector('#ild .forløb-linje').style.minHeight) || 0);
-tjek('linjen må kun vokse inden for et trin (min-height er sat til den højeste fase)', minH >= højdeSkeSå - 1 && højdeSå > 0, JSON.stringify({ minH, højdeSkeSå, højdeSå }));
+// Telefonen: Linjen får ingen mindste højde (den står ved siden af scenen). Tablet: se til sidst
+const minTlf = await T(() => document.querySelector('#ild .forløb-linje').style.minHeight);
+tjek('telefon på langs: linjen får ingen mindste højde (scenen afhænger ikke af den)', minTlf === '', JSON.stringify({ minTlf }));
 
 // Trin 3 (luppen) har intet fokus, trin 4 ser på flammen, og "Det så du" viser hele bordet
 await page.click('#ild .fl-næste');
@@ -120,6 +118,19 @@ await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'slut', null
 await vent();
 const helt = await T(() => ({ fokus: atomlabTest.ild.forløb.fokus(), ske: atomlabTest.ild.skePåSkærm() }));
 tjek('Ild trin 4 ser på flammen, og "Det så du" viser hele bordet igen (fokus "hele")', fokus4 === 'flamme' && helt.fokus === 'hele', JSON.stringify({ fokus4, helt: helt.fokus }));
+
+// Tablet: Linjen må kun vokse inden for et trin, så scenen ikke hopper (F2). "‹" går til trin 4 igen, og gættet er højere
+// end instruksen bagefter
+await page.setViewportSize({ width: 1024, height: 768 });
+await page.waitForTimeout(300);
+await page.click('#ild .fl-tilbage');
+await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'gæt', null, { timeout: 10000 });
+await page.waitForTimeout(300);
+const gætH = await T(() => document.querySelector('#ild .forløb-linje').offsetHeight);
+await page.click('#ild .fl-gæt >> nth=1');
+await page.waitForTimeout(300);
+const efter = await T(() => { const l = document.querySelector('#ild .forløb-linje'); return { min: parseFloat(l.style.minHeight) || 0, h: l.offsetHeight }; });
+tjek('tablet: linjen bliver ikke lavere, når gættet er væk (min-height er gættets højde)', efter.min === gætH && efter.h >= gætH, JSON.stringify({ gætH, efter }));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

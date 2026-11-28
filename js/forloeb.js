@@ -49,6 +49,9 @@ const SØG = new URLSearchParams(location.search);
 const SELV_I_TEST = !SØG.has('test') || SØG.has('forloebstart');
 // Lav skærm på langs (telefonen): linjen står i en kolonne til højre (style.css), og mere står bag sit spørgsmål (F2)
 const LAV_SKÆRM = matchMedia('(max-height: 500px) and (orientation: landscape)');
+// Telefonen (begge veje): Her må linjen gerne blive lavere igen, når gættet er væk, så scenen får pladsen tilbage (på
+// langs står linjen ved siden af scenen, og på højkant er gættet ofte meget højere end resten, fx i Opdagelserne)
+const TELEFON = matchMedia('(max-width: 560px), (max-height: 500px)');
 
 let k = null; // det forløb, der kører: { data, del, skærm, linje, nr, fase, gæt, viser, vist, vink, igen }
 let token = 0; // så timere fra et gammelt trin ikke rører et nyt
@@ -417,13 +420,16 @@ function tegn() {
   html += `<div class="fl-række">${række}<span class="fl-nav">${nav}</span></div>`;
   // En blød toning, når fasen skifter (ikke ved hvert tryk)
   const skift = linje.dataset.fase !== k.fase || linje.dataset.nr !== String(k.nr);
+  // Linjen må kun vokse i løbet af et trin på tablet og pc, så scenen ikke hopper mellem gæt, Så og tilbage (F2): Før
+  // den tegnes om, bliver dens højde (fasen, der har stået fremme) den mindste højde. Nulstilles, når trinet skifter, og
+  // ved en ny størrelse. Ikke på telefonen (TELEFON).
+  if (linje.dataset.nr === String(k.nr) && !TELEFON.matches) {
+    const højde = linje.offsetHeight;
+    if (højde > (parseFloat(linje.style.minHeight) || 0)) linje.style.minHeight = `${højde}px`;
+  }
   linje.innerHTML = html;
   linje.dataset.fase = k.fase;
   linje.dataset.nr = String(k.nr);
-  // Linjen må kun vokse i løbet af et trin, så scenen ikke hopper mellem gæt, Så og tilbage (F2). Den nulstilles, når
-  // trinet skifter, og når skærmen får ny størrelse.
-  const højde = linje.offsetHeight;
-  if (højde > (parseFloat(linje.style.minHeight) || 0)) linje.style.minHeight = `${højde}px`;
   if (skift) {
     linje.classList.remove('fl-skift');
     void linje.offsetWidth;

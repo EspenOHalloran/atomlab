@@ -4,8 +4,8 @@
 
 **Senest lavet (28. november 2026): M1, kolonnen, den tætte linje og fokus** ([planen](../plan-mindre-paa-skaermen.md) F1-F3, stilguiden B15):
 - **Kolonnen i alle dele:** På telefon på langs står linjen til højre (320 px), og scenen er mindst 360 px høj i alle 18 ture (før 81-208 px i seks dele). Det lille periodiske system i "Dit første atom" trin 5 står over linjen i kolonnen, så "Næste ›" kan ses.
-- **Den tætte linje:** "Gæt, eller prøv selv." står ikke på lave skærme, linjen vokser kun inden for et trin (scenen hopper ikke), og `mereSpørg` kan lægge `mere` bag et spørgsmål (bruges først i M3).
-- **Fokus pr. trin:** `fokusPå` i `js/scene3d.js` og `fokus` i klodsen. Ild er den første: vægen, skeen (ca. 280 px lang på telefon, før ca. 40, og duggen ses), flammen og hele bordet i "Det så du". Ny test `forloeb-plads` (8 tjek).
+- **Den tætte linje:** "Gæt, eller prøv selv." står ikke på lave skærme, linjen vokser kun inden for et trin på tablet og pc (scenen hopper ikke), og `mereSpørg` kan lægge `mere` bag et spørgsmål (bruges først i M3).
+- **Fokus pr. trin:** `fokusPå` i `js/scene3d.js` og `fokus` i klodsen. Ild er den første: vægen, skeen (ca. 280 px lang på telefon, før ca. 40, og duggen ses), flammen og hele bordet i "Det så du". Ny test `forloeb-plads` (9 tjek).
 
 **Status "prøve"** (venter på prøven med sønnen, [guide-proeven.md](../guide-proeven.md)): **"Dit første atom"**. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
