@@ -6,6 +6,10 @@
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
+## Kører nu (orkestrator session_01YQoBWHnmKR4LiSyv6sc4Ax, fra 28. november kl. ca. 18 UTC)
+- Forløb · M1: session_01YQoBWMpvfRYxes3hQEb3yS. Småting · Batteriet SF1: session_01YQoBWKFe7yK7mSHqZXe98N.
+- **Skemaet blev afvist** af tilladelsessystemet (create_trigger). Orkestratoren tjekker, når sessionerne melder tilbage.
+
 ## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
 Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Kør i denne rækkefølge, højst to tunge (Opus) ad gangen og én pr. spor:
 - **Plads A, spor Forløb:** M1, M2, ... M8 fra [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md) afsnit 5, én ad gangen, med prompten fra planen (Opus høj). Valgene i afsnit 6 gælder.
