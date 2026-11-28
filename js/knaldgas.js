@@ -378,7 +378,7 @@ function panelIndhold() {
   const r = K.regnskab(boks);
   if (boks.færdig) {
     return {
-      titel: '4 vandmolekyler!',
+      titel: 'Varmen kommer fra bindingerne',
       tekst: `Bindingerne i vand er stærkere end dem i H₂ og O₂, så man fik ${fmt(r.varme)} eV mere, end det kostede. Det blev til fart (varme). Sådan virker en raketmotor med hydrogen.`,
       næste: 'Se måleren: Brudt er det, det kostede, og dannet er det, man fik. Tryk "Forfra" for at prøve igen.',
       kanVise: false,
