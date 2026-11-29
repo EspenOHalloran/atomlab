@@ -43,6 +43,29 @@ await landet();
 const førsteFoto = (await stå()).foto.synlig > 0;
 const iLandskab = await lager();
 const mbStår = await mb();
+
+// Småting · Ydelse (29. november 2026): kontakterne i måleren (kun med ?maal) og skarpheden efter behov på touch
+const kontakter = await fm(() => atomlabMålerTest.kontakter());
+await s.click('.maaler-kontakter [data-kontakt="0"]');
+const stenFra = await fm(() => ({ k: atomlabMålerTest.kontakter()[0].til, tekst: atomlabMålerTest.tekst().includes('Stå på Mars: Sten og skygge i krogene fra') }));
+await s.click('.maaler-kontakter [data-kontakt="0"]');
+tjek('måleren har kontakter i Stå på Mars (sten, foto og skarphed), og de står i "Kopiér"',
+  kontakter?.map((k) => k.navn).join() === 'Sten og skygge i krogene,Fotoet,Skarphed 1,0' && stenFra.k === false && stenFra.tekst, JSON.stringify({ kontakter, stenFra }));
+const vagt = await fm(() => {
+  const v = atomlabTest.solsystem.fænomen().skarphed();
+  v.glemHjalpIkke();
+  const t = [];
+  v.beslut(80, 90, 1.5); t.push(v.test().tilstand); // fint: ingen ændring
+  v.beslut(20, 90, 1.5); t.push(v.test().tilstand); // for langsomt: skarphed 1
+  v.beslut(30, 90); t.push(v.test().tilstand); // 50 % hurtigere: den bliver
+  v.slip(); t.push(v.test().tilstand);
+  v.beslut(20, 90, 1.5); v.beslut(21, 90); t.push(v.test().tilstand, v.test().hjalpIkke); // hjalp ikke: tilbage
+  v.slip(); v.beslut(20, 90, 1.5); t.push(v.test().tilstand); // prøver ikke igen
+  v.slip(); v.glemHjalpIkke();
+  return t;
+});
+tjek('skarpheden efter behov: ned ved for få billeder/s, bliver, når det hjælper, og tilbage (og ikke igen), når det ikke gør',
+  JSON.stringify(vagt) === JSON.stringify(['måler', 'prøver', 'lav', 'måler', 'slut', true, 'slut']), JSON.stringify(vagt));
 // Det mindste tal, mens man letter: Landskabets billeder frigives med det samme, men Mars' egne kort lægges i grafikkortet
 // igen et par billeder efter, så efter få sekunder er tallet det samme som før (testbrowserens kort er små). Ét tal i et
 // tilfældigt øjeblik afhang af, hvor hurtigt billederne kom (fejlede, da Kosmos og Solsystemet lavede shadere på forhånd).
@@ -51,12 +74,14 @@ await fm(() => atomlabTest.solsystem.fænomen().tilbageOp());
 await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().stå().står, null, { timeout: 30000, polling: 100 });
 await s.waitForTimeout(1000);
 const oppe = await lager();
+const kontakterOppe = await fm(() => atomlabMålerTest.kontakter());
 const mbOppe = await fm(() => { const m = globalThis._mindst; globalThis._mindst = -1; return m; });
 tjek('Naukluft første gang: man står med fotoet', førsteFoto);
 tjek('op fra Stå på Mars: landskabets og fotoets billeder er slettet, Mars\' egne kort er der stadig',
   iLandskab.some((n) => n.startsWith('landskab/pano-')) && iLandskab.some((n) => n.startsWith('landskab/gale-'))
   && !oppe.some((n) => n.startsWith('landskab/')) && oppe.includes('mars-gale-farve.jpg') && oppe.some((n) => /^mars-\d+k\.jpg$/.test(n)),
   JSON.stringify({ iLandskab, oppe }));
+tjek('op fra Stå på Mars: kontakterne er væk fra måleren', kontakterOppe === null, JSON.stringify(kontakterOppe));
 tjek('op fra Stå på Mars: færre MB i grafikkortet (måleren)', mbOppe < mbStår - 1, JSON.stringify({ mbStår, mbOppe }));
 
 // Samme sted igen: billederne hentes igen, og man står med fotoet
