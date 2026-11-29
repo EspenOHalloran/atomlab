@@ -47,9 +47,10 @@ const bjælke = (s) => s.evaluate(() => {
   // Stå på Mars: lagene forsinkes, og bjælken tæller MB
   await s.route('**/billeder/solsystem/landskab/**', async (r) => { await vent(2500); await r.continue(); });
   await s.evaluate(() => atomlabTest.solsystem.fænomen().ståPå('naukluft'));
-  // (MB ses først, når størrelsen på alle billederne kendes, dvs. når det første svar er kommet: vent på den)
-  await s.waitForFunction(() => /Henter landskabet .* MB/.test(document.querySelector('.hentebjaelke.vist')?.textContent ?? ''), null, { timeout: 8000, polling: 100 }).catch(() => {});
-  const land = await bjælke(s);
+  // (MB ses først, når størrelsen på alle billederne kendes, dvs. når det første svar er kommet, og forsvinder igen et
+  // øjeblik, når de næste billeder går i gang. Derfor bruges den tekst, ventetiden så. Under belastning tager det over 8 s.)
+  const land = await s.waitForFunction(() => { const x = document.querySelector('.hentebjaelke.vist')?.textContent ?? ''; return /Henter landskabet .* MB/.test(x) ? x : null; }, null, { timeout: 30000, polling: 100 })
+    .then((h) => h.jsonValue(), () => bjælke(s));
   tjek(`Stå på Mars: bjælken viser landskabet og MB ("${land}")`, /Henter landskabet .* af [\d,]+ MB/.test(land ?? ''));
   await s.screenshot({ path: `${UD}/landskab-henter.png` });
   await s.evaluate(() => atomlabTest.solsystem.fænomen().hop());
