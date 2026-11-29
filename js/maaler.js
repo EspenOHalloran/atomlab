@@ -61,6 +61,7 @@ function hændelse(tekst, t = nu()) {
 export function start() {
   if (!verden.renderer || globalThis.atomlabMåler) return;
   globalThis.atomlabMåler = hændelse; // andre moduler kan melde noget (fx en kamerarejse): atomlabMåler?.('…')
+  globalThis.atomlabMålerKontakter = sætKontakter; // og lægge kontakter i feltet (fx Stå på Mars)
   hægtPå();
   // Gløden laver sine billeder forfra (ved en anden størrelse), så de kommer med i hukommelsen
   verden.komponist.setSize(2, 2);
@@ -464,6 +465,7 @@ export function tekst() {
     `Grafikkort: ${grafikkort()}`,
     `Skærm ${screen.width}×${screen.height}, vindue ${innerWidth}×${innerHeight}, devicePixelRatio ${devicePixelRatio}, touch (LAV_KVALITET): ${LAV_KVALITET ? 'ja' : 'nej'}`,
     `Lærred ${t.bredde}×${t.højde} (pixelRatio ${t.pixelRatio})${LAV_KVALITET ? `, kvalitetstrin ${kvalitetstrin() === 'høj' ? 'Høj' : 'Basis'}` : ''}`,
+    ...(kontakter ? [`${kontakter.navn}: ${kontakter.liste.map((k) => `${k.navn} ${k.til ? 'til' : 'fra'}`).join(', ')}`] : []),
     '',
     `Nu: ${ms(t.fps)} billeder/s, ${ms(t.prBillede)} ms pr. billede, værst (5 s) ${ms(t.værst)} ms${t.gpu != null ? `, grafikkortet ${ms(t.gpu)} ms pr. billede` : ''}, ${loftTekst()}`,
     `Kald ${t.kald}, trekanter ${tal(t.trekanter)} (hele billedet), geometrier ${t.geometrier}, teksturer ${t.teksturer}, shaderprogrammer ${t.programmer}`,
@@ -491,6 +493,21 @@ function rykLinje(r) {
   return `${ur(r.t)}  ${ms(r.interval)} ms (opdater ${ms(r.opdater)}, tegn ${ms(r.tegn)}): ${hvad}`;
 }
 
+// --- Kontakter fra en skærm (til målinger, fx stenene i Stå på Mars) ---
+// liste: [{ navn, til, skift(til) }], eller null for at fjerne dem. Står i feltet og i "Kopiér".
+let kontakter = null;
+let kontaktBoks = null;
+function sætKontakter(navn, liste) {
+  kontakter = liste ? { navn, liste } : null;
+  tegnKontakter();
+}
+function tegnKontakter() {
+  if (!kontaktBoks) return;
+  kontaktBoks.hidden = !kontakter;
+  if (!kontakter) { kontaktBoks.textContent = ''; return; }
+  kontaktBoks.innerHTML = `<b>${kontakter.navn}:</b>` + kontakter.liste.map((k, i) => `<button type="button" data-kontakt="${i}" aria-pressed="${k.til}">${k.navn}</button>`).join('');
+}
+
 // --- Feltet ---
 
 const HJØRNER = ['nede-v', 'oppe-v', 'oppe-h', 'nede-h'];
@@ -507,6 +524,9 @@ const CSS = `
 .maaler .maaler-ryk { max-height: 7.5em; overflow-y: auto; margin-top: 3px; color: #ffd28a; }
 .maaler.lille .maaler-mere { display: none; }
 .maaler-dårlig { color: #ff9a8a; }
+.maaler-kontakter { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.maaler-kontakter b { width: 100%; font-weight: normal; color: #9fb4ff; }
+.maaler .maaler-kontakter button[aria-pressed="false"] { background: transparent; color: #8a93b0; }
 `;
 
 function lavFelt() {
@@ -520,10 +540,21 @@ function lavFelt() {
       <button type="button" class="maaler-kopier">Kopiér</button>
       <button type="button" class="maaler-flyt" title="Flyt til et andet hjørne" aria-label="Flyt måleren">⇲</button>
       <button type="button" class="maaler-fold" title="Fold sammen" aria-label="Fold måleren sammen">–</button></div>
-    <div class="maaler-mere"><div class="maaler-tal"></div><div class="maaler-ryk"></div>
+    <div class="maaler-mere"><div class="maaler-tal"></div><div class="maaler-kontakter" hidden></div><div class="maaler-ryk"></div>
       <button type="button" class="maaler-nulstil">Nulstil</button></div>`;
   document.body.appendChild(felt);
   const $ = (s) => felt.querySelector(s);
+  kontaktBoks = $('.maaler-kontakter');
+  kontaktBoks.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-kontakt]');
+    const k = kontakter?.liste[Number(b?.dataset.kontakt)];
+    if (!k) return;
+    k.til = !k.til;
+    k.skift(k.til);
+    hændelse(`${kontakter.navn}: ${k.navn} ${k.til ? 'til' : 'fra'}`);
+    tegnKontakter();
+  });
+  tegnKontakter();
   let hjørne = 0;
   $('.maaler-flyt').addEventListener('click', () => {
     felt.classList.remove(HJØRNER[hjørne]);
@@ -592,4 +623,4 @@ async function kopiér(knap) {
 }
 
 // Til tests (?test&maal)
-export const testAdgang = () => ({ tekst, tallene, antalRyk: () => ryk.length, hændelse });
+export const testAdgang = () => ({ tekst, tallene, antalRyk: () => ryk.length, hændelse, kontakter: () => kontakter?.liste.map(({ navn, til }) => ({ navn, til })) ?? null });

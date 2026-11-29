@@ -285,10 +285,29 @@ export const kvalitetstrin = () => trin.navn;
 export const trinTilstand = () => ({ navn: trin.navn, tung: trin.tung, låst: trin.låst }); // (til testene)
 const grænse = (navn) => (trin.tung ? TRIN_GRÆNSER_TUNG : TRIN_GRÆNSER)[navn];
 
+// Et loft for skarpheden, som en skærm kan sætte for en tid (null = intet). Bruges af Stå på Mars på touch, når
+// grafikkortet ikke kan følge med (js/solsystem/skarphed.js).
+let skarpLoft = null;
 function skarphed() {
   if (TEST_HURTIG) return 0.5;
-  return Math.min(devicePixelRatio, LAV_KVALITET && trin.navn !== 'høj' ? 1.5 : 2);
+  return Math.min(devicePixelRatio, LAV_KVALITET && trin.navn !== 'høj' ? 1.5 : 2, skarpLoft ?? Infinity);
 }
+// Skarpheden ændres: lærredet og komponistens mål får den nye størrelse (koster et kort ryk, så det sker sjældent)
+function brugSkarphed() {
+  const { renderer, komponist } = verden;
+  if (!renderer) return;
+  const pr = skarphed();
+  renderer.setPixelRatio(pr);
+  komponist.setPixelRatio(pr);
+  tilpasStørrelse();
+}
+export function sætSkarpLoft(x = null) {
+  if (skarpLoft === x) return;
+  const før = skarphed();
+  skarpLoft = x;
+  if (skarphed() !== før) brugSkarphed();
+}
+export const skarphedNu = () => skarphed(); // den skarphed, der bruges nu (devicePixelRatio med lofterne)
 
 // Skifter trinnet ('basis' eller 'høj'). Kun på touch: Pc'en har altid det, der svarer til Høj.
 export function sætTrin(navn) {
@@ -296,12 +315,8 @@ export function sætTrin(navn) {
   trin.navn = navn;
   trin.tungHøj = navn === 'høj' && trin.tung;
   nulstilTrinMåling();
-  const { renderer, komponist } = verden;
-  if (!renderer) return;
-  const pr = skarphed();
-  renderer.setPixelRatio(pr);
-  komponist.setPixelRatio(pr);
-  tilpasStørrelse();
+  if (!verden.renderer) return;
+  brugSkarphed();
   skiftKanter(navn === 'høj' ? 'SMAA' : 'FXAA');
 }
 

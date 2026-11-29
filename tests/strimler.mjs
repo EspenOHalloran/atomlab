@@ -3,6 +3,7 @@
 // billede på 4096 × 2048 med et mønster (testene henter ellers kun kort på 2k, som er for små til strimler) og tjekker,
 // at det lægges ind i flere billeder, at det er det samme som lagt ind på én gang (også ved kanterne mellem strimlerne,
 // ingen søm), at færdig først kaldes til sidst, og at et kort, der glemmes midt i, ikke bliver kaldt færdig og slettes.
+// Et kort, der glemmes, mens det venter i køen (29. november 2026), lukkes og lægges ikke i grafikkortet bagefter.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -108,11 +109,27 @@ const r = await s.evaluate(async () => {
   const under = renderer.info.memory.textures;
   glemt = true;
   for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+  // 4. Glemt, mens det venter (før det er lagt ind): færdig kaldes ikke, intet lægges i grafikkortet, og billedet lukkes
+  // (et lukket ImageBitmap har bredden 0). Et lille kort (lægges ind på én gang) og et stort (før den første strimmel).
+  const lc = new OffscreenCanvas(256, 128);
+  lc.getContext('2d').fillRect(0, 0, 256, 128);
+  const lille = await createImageBitmap(lc);
+  const t5 = new THREE.Texture(lille);
+  t5.needsUpdate = true;
+  const t6 = await tekstur(THREE.RGBAFormat);
+  const stort = t6.image;
+  const før5 = renderer.info.memory.textures;
+  let glemt5 = false, kaldt5 = false;
+  iGrafikkort(t5, () => { kaldt5 = true; }, { glemt: () => glemt5 });
+  iGrafikkort(t6, () => { kaldt5 = true; }, { glemt: () => glemt5 });
+  glemt5 = true; // (frigivet, før køen nåede det)
+  for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+  const venter = { kaldt: kaldt5, kø: iKø(), før: før5, efter: renderer.info.memory.textures, lille: lille.width, stort: stort.width, t1: t1.image.width };
   tæl = false;
   gl.texSubImage2D = før;
   return {
     antal: færdigFør, mest: Math.max(...pr), rækker, ens: JSON.stringify(iStrimler) === JSON.stringify(helt) && forskellige === 0, forskellige, H,
-    første: iStrimler[2], rg, kaldt, kø: iKø(), før4, under, efter: renderer.info.memory.textures,
+    første: iStrimler[2], rg, kaldt, kø: iKø(), før4, under, efter: renderer.info.memory.textures, venter,
   };
 });
 console.log(JSON.stringify({ ...r, første: r.første.slice(0, 40), rg: r.rg.map((x) => x.slice(0, 30)) }));
@@ -124,6 +141,8 @@ tjek('rækken ved kanten har det rigtige mønster', r.første.startsWith('255,5,
 tjek('to kanaler (RG) i strimler', r.rg[0].startsWith('255,5,0,255,255,5,0,255') && r.rg[1].startsWith('0,0,0,255'), JSON.stringify(r.rg));
 tjek('glemt midt i: færdig kaldes ikke, og køen er tom', !r.kaldt && r.kø === 0, JSON.stringify(r));
 tjek('glemt midt i: teksturen slettes fra grafikkortet', r.under === r.før4 + 1 && r.efter === r.før4, JSON.stringify(r));
+tjek('glemt, mens det venter: færdig kaldes ikke, og intet lægges i grafikkortet', !r.venter.kaldt && r.venter.kø === 0 && r.venter.efter === r.venter.før, JSON.stringify(r.venter));
+tjek('glemt, mens det venter: billedet lukkes (lille og stort kort), et brugt kort lukkes ikke', r.venter.lille === 0 && r.venter.stort === 0 && r.venter.t1 > 0, JSON.stringify(r.venter));
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

@@ -27,6 +27,7 @@ import { lavPanorama } from '../solsystem/panorama.js';
 import { lavRover } from '../solsystem/rover.js';
 import { hent, MAPPE, glem, iLager } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
+import { lavSkarphedVagt } from '../solsystem/skarphed.js';
 import { kontakt } from '../sideknap.js';
 import { lavHentebjælke, tonInd, frigivBilleder } from '../hentning.js';
 
@@ -849,6 +850,7 @@ export default {
     const panorama = lavPanorama({ renderer: verden.renderer, hent: hentStå, mappe: MAPPE });
     gruppe.add(panorama.kugle);
     let stående = null; // { krater, sd } mens man står på jorden
+    const skarpVagt = lavSkarphedVagt(); // skarpheden efter behov på touch, mens man står (js/solsystem/skarphed.js)
     let ståVent = null; // { krater, sd, fløjet, hentet, shadere, klar } mens kameraet flyver ned, og lagene hentes
     // Flybyens stop, hvis man gik ned fra flybyen. Mens man står, er flybyen sat på pause (dens trin er væk fra
     // bjælken), og "↑ Tilbage til flybyen" letter og tager den op igen ved stoppet.
@@ -1014,6 +1016,20 @@ export default {
       // ikke, når Styr er foldet sammen på højkant (tabletrunden, fund 5). Knappen i teksten trykker på kontakten.
       forklaring(sd.foto ? `<p>${sd.foto.rover} tog et foto hele vejen rundt herfra, og det er det, du ser. Det er taget på ét tidspunkt, så når du ændrer klokken, skifter det til det tegnede landskab. ${kontakt(FOTO_KONTAKT)}</p>` : '');
       lavKnapper();
+      måleKontakter(krater, sd);
+    }
+    // Kun med ?maal (Småting · Ydelse, 29. november 2026): kontakter i måleren, så en måling på tabletten kan skille
+    // landskabets dele ad. Sønnen ser dem aldrig (måleren hentes kun med ?maal).
+    function måleKontakter(krater, sd) {
+      const sæt = globalThis.atomlabMålerKontakter;
+      if (!sæt) return;
+      const data = landskaber.get(krater)?.data;
+      sæt('Stå på Mars', [
+        { navn: 'Sten og skygge i krogene', til: true, skift: (til) => stående?.land.stenTest({ naer: til, mellem: til, ao: til }) },
+        ...(sd.rover ? [{ navn: 'Roveren', til: true, skift: (til) => { if (!til) rover?.skjul(); else if (rover?.hentet && stående?.sd === sd) rover.stil(sd.rover, data); } }] : []),
+        ...(sd.foto ? [{ navn: 'Fotoet', til: fotoØnske, skift: (til) => { fotoØnske = til; visFoto(til); lavKnapper(); } }] : []),
+        { navn: 'Skarphed 1,0', til: false, skift: (til) => skarpVagt.manuel(til ? 1 : null) },
+      ]);
     }
     // Op i kredsløb igen: tilbage til kraterets stop
     function tilbageOp(til = stående?.krater, efter) {
@@ -1031,6 +1047,8 @@ export default {
     function forladLandskab() {
       if (!stående) return;
       bjælke.færdig(); // (fx roverens foto, der ikke var hentet endnu)
+      skarpVagt.slip();
+      globalThis.atomlabMålerKontakter?.('', null);
       stående.land.gruppe.visible = false;
       stående = null;
       landing = null;
@@ -1117,10 +1135,12 @@ export default {
             // Roverens foto vises fra start (jeres ønske 7. november 2026), med mindre man har slået det fra
             if (stående?.sd.foto && fotoØnske && !panorama.til) visFoto(true);
             lavKnapper(); // knapperne er aktive igen (og kontakten til fotoet er tændt)
+            skarpVagt.start();
           }
         }
       }
       if (!stående) return;
+      if (!landing) skarpVagt.opdater();
       land.opdater(kamera);
       rover?.opdater(kamera);
       panorama.opdater(kamera, dt, ROLIG);
@@ -1599,6 +1619,7 @@ export default {
         kig: (kompas, vinkel) => sætBlik(ØJE / 1000, kompas, vinkel),
         nær: (km) => { kamera.near = km; kamera.updateProjectionMatrix(); }, // til at måle flimmer
         stenTest: (valg) => stående?.land.stenTest(valg), // stenene og ambient occlusion til og fra (til målinger)
+        skarphed: () => skarpVagt, // skarpheden efter behov (js/solsystem/skarphed.js)
         overdriv: () => overdriv,
         billeder: () => ({
           kort: kortStr, højde: højdeStr, net, hentet: { ...hentet }, tabel: mars.harTabel, tone, bjælke: { venter: bjælke.venter, vist: bjælke.vist },
