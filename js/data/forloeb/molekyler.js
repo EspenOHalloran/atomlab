@@ -7,6 +7,8 @@ export const MØDES = {
   id: 'molekyler',
   del: 'molekyler',
   titel: 'Når atomer mødes',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvad der sker, når atomer mødes',
   // Hele sætningen (den korte udgave skar netop det væk, der holder salt sammen). Metaller nævnes ikke.
   kernesætning: 'Atomer hænger sammen ved at dele eller give elektroner. I vand deler de. I salt har natrium givet chlor en elektron, så plus og minus trækker i hinanden.',
   // Plus og minus, og at de trækker i hinanden, kommer fra "Dit første atom"

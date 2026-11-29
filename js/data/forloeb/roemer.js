@@ -12,6 +12,9 @@ export const HIMLENS_UR = {
   id: 'himlens-ur',
   del: 'opdagelser',
   titel: 'Himlens ur',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvordan Rømer opdagede, at lyset tager tid',
+  bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning A (jeres svar 21. november 2026, drejebogen afsnit 1 og 16)
   kernesætning: 'Io kom for sent, når Jorden var langt fra Jupiter, for så skulle lyset rejse længere. Lyset bruger altså tid. Det viste Rømer i 1676, og jeg har selv set Io forsvinde i Jupiters skygge.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"

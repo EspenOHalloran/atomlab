@@ -11,6 +11,8 @@ export const STRIBER = {
   id: 'striber',
   del: 'kvante',
   titel: 'Prikker bliver til striber',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvorfor elektroner laver striber',
   kernesætning: 'Elektroner lander én ad gangen som prikker, men prikkerne danner striber, som kun bølger kan lave. Måler man, hvilken vej elektronen tog, forsvinder striberne.',
   // Opsamlingen (nr. 16, M3 i docs/plan-mindre-paa-skaermen.md afsnit 3a, faktatjekket i 3c): står i klodsens kort
   // "Det så du" midt i scenen i to sider. Hitachi i 1989 (slutTekst i js/kvante.js) står under betydning på side 2.

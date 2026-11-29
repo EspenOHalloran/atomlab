@@ -11,6 +11,8 @@ export const FEJLEN = {
   id: 'fejlen',
   del: 'liv',
   titel: 'Fejlen, der hjalp',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvordan bakterier slipper uden om medicin',
   kernesætning: 'Kopien laver tilfældige fejl. En sjælden gang hjælper en fejl, og så får den, der har den, flere efterkommere. Det er naturligt udvalg, og sådan har livet udviklet sig.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.

@@ -11,6 +11,8 @@ export const REJSEN_I_TID = {
   del: 'kosmos',
   fænomen: 'tid', // fænomenet i Kosmos, der viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Rejsen i tid',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'tiden på en rejse tæt på lysets fart',
   kernesætning: 'Flyver man næsten med lysets fart ud og hjem, er der gået meget længere tid på Jorden end i skibet. Man mærker det ikke undervejs. Man ser det først, når man mødes igen.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
@@ -73,6 +75,8 @@ export const HVORDAN_KAN_DET_SKE = {
   del: 'kosmos',
   fænomen: 'tidhvorfor',
   titel: 'Hvordan kan det ske?',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvorfor tiden går langsommere, når man rejser hurtigt',
   kernesætning: 'Lyset har den samme fart for alle. Derfor går et ur, der farer forbi, langsommere set udefra. Det er målt.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.

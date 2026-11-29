@@ -8,6 +8,8 @@ export const FØRSTE_ATOM = {
   id: 'foerste-atom',
   del: 'vaerksted',
   titel: 'Dit første atom',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'at bygge dit første atom',
   kernesætning: 'Et atom har en kerne med protoner og neutroner og elektroner udenom. Antallet af protoner bestemmer, hvilket grundstof det er.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.

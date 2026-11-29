@@ -47,6 +47,8 @@ await page.waitForFunction(() => atomlabTest.vaerksted?.forløb.kører() === 'fo
 const skjult = { bygge: await synlig('#byggepanel'), info: await synlig('#infopanel'), opgave: await synlig('#opgavePille'), sky: await synlig('#knapVisning'), linje: await synlig('.forløb-linje') };
 tjek('starter første gang, og kun scenen og linjen er fremme (paneler, opgaven og "Elektronsky" er skjult)',
   !skjult.bygge && !skjult.info && !skjult.opgave && !skjult.sky && skjult.linje, JSON.stringify(skjult));
+// Introduktionen (jeres ønske 29. november 2026, docs/plan-b20-ture.md afsnit 1): første gang én linje over trin 1
+const intro = { før: await T(() => document.querySelector('.fl-intro')?.textContent ?? null) };
 
 // ---------- Trinene ----------
 await page.click('.fl-handling'); // trin 1: + Proton
@@ -55,6 +57,9 @@ let f = await F();
 const trin1 = f.p === 1 && f.e === 0;
 // "Næste ›" står der hele tiden: stille, før handlingen er gjort, og lyseblå under Så
 const næsteStille = await T(() => document.querySelector('.fl-næste')?.classList.contains('stille') === false);
+intro.underSå = await T(() => Boolean(document.querySelector('.fl-intro')));
+tjek('introduktionen står over spørgsmålet i trin 1 første gang ("En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit.") og er væk under Så',
+  intro.før === 'En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit.' && !intro.underSå, JSON.stringify(intro));
 // Under Så står kun knapper, der stadig kan bruges (protonen er brugt: ingen døde knapper)
 const knapUnderSå = await T(() => !document.querySelector('.fl-handling:disabled'));
 // M3 (F6): Et "✓" midt i scenen, der glider ned til trinets prik i linjen (pletten står midt i 3D-vinduet)
@@ -193,6 +198,7 @@ await page.waitForFunction(() => atomlabTest.vaerksted?.forløb.kører() === 'fo
 const link = { kører: (await F()).kører, adresse: await T(() => location.search) };
 // Turen er taget før: Prikkerne kan trykkes, og et tryk på den tredje går direkte til trin 3 (stilguiden B7)
 link.prikker = await T(() => document.querySelectorAll('.fl-prik').length);
+link.intro = await T(() => Boolean(document.querySelector('.fl-intro'))); // taget før: ingen introduktion
 await page.click('.fl-prik >> nth=2');
 link.trin = (await F()).trin;
 // "Spring over": panelerne er tilbage, og forløbet starter ikke af sig selv igen (her med ?forloebstart og ikke taget)
@@ -207,14 +213,16 @@ await page.reload();
 await page.waitForFunction(() => atomlabTest.vaerksted, null, { timeout: 20000 });
 await page.waitForTimeout(500);
 sprunget.igen = (await F()).kører;
-tjek('linket starter forløbet og fjernes fra adressen, og prikkerne vælger trin, når turen er taget; "Udforsk selv ›" viser panelerne, og forløbet starter ikke igen',
-  link.kører === 'foerste-atom' && !/forloeb/.test(link.adresse) && link.prikker === FØRSTE_ATOM.trin.length && link.trin === FØRSTE_ATOM.trin[2].id
+tjek('linket starter forløbet og fjernes fra adressen, og prikkerne vælger trin og ingen introduktion, når turen er taget; "Udforsk selv ›" viser panelerne, og forløbet starter ikke igen',
+  link.kører === 'foerste-atom' && !/forloeb/.test(link.adresse) && link.prikker === FØRSTE_ATOM.trin.length && link.trin === FØRSTE_ATOM.trin[2].id && !link.intro
   && sprunget.ingenPrikker && /Udforsk selv/.test(sprunget.udforsk) && sprunget.kører === null && sprunget.bygge && sprunget.igen === null, JSON.stringify({ link, sprunget }));
 
 // Kortet "Det så du" i turene fra M7 og M8 (afsnit 3e og 3g i planen) på telefon på langs og tablet på højkant: begge sider
 // står midt i scenen og inden for den uden at rulle, og linjen er skjult imens (tilSlutNu springer turen over). Kvantefysik
 // og knaldgassen tjekkes i deres egne tests. I Opdagelserne står kortet i bogen (.opd-rum)
 const TURE_M7 = FORLØB.filter((f) => !['striber', 'knaldgas'].includes(f.id)).map((f) => [f.id, f.del]);
+const introFejl = [];
+const introVist = {};
 for (const [w, h] of [[844, 390], [768, 1024]]) {
   const sctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   const sp = await sctx.newPage();
@@ -226,6 +234,15 @@ for (const [w, h] of [[844, 390], [768, 1024]]) {
       && (await sp.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().kører()))) === id;
     if (!kører) { dårlige.push(`${id}: startede ikke`); continue; }
     await sp.waitForTimeout(300);
+    // Introduktionen i trin 1 (ikke taget): på tablet hele linjen med antallet af trin og emnet, på telefonen hel, kort
+    // (uden emnet) eller væk, men aldrig så linjen ruller
+    const i = await sp.evaluate(() => { const l = document.querySelector('.skærm.i-forløb > .forløb-linje'); return { tekst: l.querySelector('.fl-intro')?.textContent ?? null, rulles: l.scrollHeight > l.clientHeight + 1 }; });
+    const f = FORLØB.find((x) => x.id === id);
+    const slutning = f.bagefter ?? 'Bagefter leger du frit.';
+    const hel = `En tur i ${f.trin.length} trin om${/^hv/i.test(f.om) ? ',' : ''} ${f.om}. ${slutning}`;
+    const kortIntro = `En tur i ${f.trin.length} trin. ${slutning}`;
+    if (w === 768 ? i.tekst !== hel : (i.tekst && (i.rulles || ![hel, kortIntro].includes(i.tekst)))) introFejl.push(`${w}: ${id} ${JSON.stringify(i)}`);
+    if (i.tekst) introVist[w] = (introVist[w] ?? 0) + 1;
     await sp.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().tilSlutNu()));
     await sp.waitForTimeout(500);
     if (w === 844) await sp.screenshot({ path: `${UD}/m7-${id}-${w}-1.png` });
@@ -237,6 +254,8 @@ for (const [w, h] of [[844, 390], [768, 1024]]) {
   await sctx.close();
 }
 
+tjek(`introduktionen i trin 1 i alle ${TURE_M7.length} ture: hel på 768×1024, og på 844×390 hel, kort eller væk, så linjen ikke ruller (vist i ${introVist[844] ?? 0} ture)`,
+  !introFejl.length && introVist[768] === TURE_M7.length && (introVist[844] ?? 0) >= TURE_M7.length / 2, introFejl.join(' | '));
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

@@ -7,6 +7,8 @@ export const ILD_1 = {
   id: 'ild',
   del: 'ild',
   titel: 'Hvad brænder egentlig?',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvad der egentlig brænder i et stearinlys',
   kernesætning: 'I et stearinlys er det dampen, der brænder. Stearinens atomer og luftens oxygen bytter partnere og bliver til CO₂ og vand. Det giver varme, og varmen laver ny damp.',
   // Molekyle, og at atomer deler elektroner, kommer fra "Når atomer mødes"
   før: { id: 'molekyler', del: 'molekyler', tekst: 'Tag "Når atomer mødes" først' },

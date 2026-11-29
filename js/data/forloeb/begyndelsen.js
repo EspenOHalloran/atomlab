@@ -22,6 +22,8 @@ export const BEGYNDELSEN = {
   id: 'begyndelsen',
   del: 'begyndelsen',
   titel: 'Begyndelsen',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvordan livet måske begyndte',
   kernesætning: 'Livets byggesten laver sig selv af gas og energi, og de findes også i rummet. Men ingen har lavet liv af dem, og ingen ved, hvordan det skete første gang.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.

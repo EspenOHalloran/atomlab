@@ -9,6 +9,9 @@ export const SATURNS_ØRER = {
   id: 'saturns-oerer',
   del: 'opdagelser',
   titel: 'Saturns ører',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvordan Huygens fandt Saturns ring',
+  bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning D (jeres valg 16. november 2026, drejebogen afsnit 1)
   kernesætning: 'Saturns "ører" er en tynd, flad ring, som vi ser fra skiftende vinkler. Fra kanten forsvinder den næsten. Det så Huygens, og det kan jeg også se.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"

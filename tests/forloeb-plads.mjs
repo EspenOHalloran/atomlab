@@ -32,7 +32,8 @@ const mål = () => T(() => {
   const linje = skærm.querySelector(':scope > .forløb-linje');
   const r = (e) => { const x = e?.getBoundingClientRect(); return x ? { l: x.left, t: x.top, r: x.right, b: x.bottom, w: x.width, h: x.height } : null; };
   const næste = r(linje?.querySelector('.fl-næste'));
-  return { del: skærm.id, scene: r(scene), linje: r(linje), næste, vis: [...skærm.querySelectorAll(':scope > .fl-vis')].map(r) };
+  return { del: skærm.id, scene: r(scene), linje: r(linje), næste, vis: [...skærm.querySelectorAll(':scope > .fl-vis')].map(r),
+    intro: Boolean(linje?.querySelector('.fl-intro')), rulles: Boolean(linje && linje.scrollHeight > linje.clientHeight + 1) };
 });
 const indenfor = (x) => x && x.l >= -1 && x.t >= -1 && x.r <= 893 && x.b <= 413;
 
@@ -42,6 +43,7 @@ await T(() => localStorage.clear());
 // ---------- F1: alle ture på telefon på langs ----------
 const dårlige = [];
 const afkortet = [];
+const introRuller = [];
 // Hele navnet kan ses: titlen er ikke bredere end sin boks, og boksen er inden for linjen
 const helTitel = (p) => p.evaluate(() => {
   const e = document.querySelector('.skærm.i-forløb > .forløb-linje .fl-titel');
@@ -58,7 +60,10 @@ for (const f of FORLØB) {
   const godt = m && m.scene.h >= 360 && m.scene.w >= 892 * 0.55 && indenfor(m.linje) && indenfor(m.næste);
   if (!godt) dårlige.push({ id: f.id, scene: m?.scene && [Math.round(m.scene.w), Math.round(m.scene.h)], linje: m?.linje && [Math.round(m.linje.t), Math.round(m.linje.b)] });
   if (kører && !(await helTitel(page))) afkortet.push(`892: ${f.id}`);
+  if (m?.intro && m.rulles) introRuller.push(f.id);
 }
+// Introduktionen i trin 1 (29. november 2026) får aldrig linjen til at rulle: Så står den kort eller slet ikke
+tjek(`892×412: introduktionen i trin 1 får ikke linjen til at rulle i nogen af de ${FORLØB.length} ture`, !introRuller.length, introRuller.join(', '));
 tjek(`892×412: scenen er mindst 360 px høj og 55 % af bredden, og linjen og "Næste ›" står inden for skærmen i alle ${FORLØB.length} ture (første trin)`,
   !dårlige.length, JSON.stringify(dårlige));
 // Turens navn i linjen skæres ikke af (jeres fund 29. november 2026: "Pri…" i Kvantefysik), heller ikke på 844×390

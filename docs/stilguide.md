@@ -49,6 +49,7 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
     - **Så: resultatet, så hvorfor, så navnet** (B11). Svaret på et gæt er ærligt, også når det overrasker ("Det er lige omvendt, og det er det mærkelige.").
     - **Det svære har sit "Hvorfor …?"** Er Så ikke nok til at forstå det, står 2-3 sætninger bag et spørgsmål i linjen (`mereSpørg` og `mere`), der bruger det, man lige så ("ligesom i vandet").
     - **Til sidst samler opsamlingen op** (B17).
+    - **Og turen begynder med én linje** (jeres ønske og valg 29. november 2026): Første gang står der i trin 1 over spørgsmålet, hvor mange trin turen har, hvad den handler om, og at man bagefter leger frit ("En tur i 6 trin om, hvorfor elektroner laver striber. Bagefter leger du frit."). Intet nyt kort, intet ekstra tryk, og på telefonen kortere eller væk, hvis der ikke er plads (feltet `om` i turens data).
 
 ## C. Glæde og undring
 1. **Ét "wow" i det første minut.** Hver del har et øjeblik, hvor noget stort eller uventet sker, før der er læst mere end én linje. Det skrives i planen ved siden af kernesætningen: "Det første wow er: …".

@@ -14,6 +14,8 @@ export const UNDER_ISEN = {
   del: 'solsystem',
   fænomen: 'underisen', // fænomenet i Solsystemet, der viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Under isen',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'havene under isen på to måner',
   kernesætning: 'Under isen på Europa og Enceladus er der et hav. Enceladus sprøjter havet ud i rummet, så vi har kunnet smage på det og fundet næsten alt, liv har brug for, men ingen har endnu kunnet se efter, om der er liv.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
