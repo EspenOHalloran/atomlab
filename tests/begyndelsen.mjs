@@ -33,6 +33,12 @@ tjek('teksterne: fem trin inden for skabelonens grænser, mindst to gæt med sva
   && FORLØB.includes(BEGYNDELSEN) && SKÆRME.some((s) => s.id === 'begyndelsen' && s.verden === 'liv')
   && GÅDER.find((g) => g.id === 'begyndelsen').seDet[0] === 'begyndelsen' && /Næste: Begyndelsen/.test(fejlenVeje) && (fejlenVeje.match(/tekst:/g) ?? []).length <= 3,
   JSON.stringify({ lange: lange.map((t) => t.id), uden, forLange: forLange.map((p) => p.titel ?? p.navn) }));
+// Stilguiden B20 (29. november 2026): alle gæt har et svar, og efter gentager ikke gør, og "Hvorfor …?" har sit spørgsmål
+// og højst tre sætninger (kalken, boblerne og RNA'et)
+const b20 = BEGYNDELSEN.trin.filter((t) => (t.gæt && t.gæt.valg.some((v) => !v.svar || v.efter === t.gør))
+  || (t.mere && (!/\?$/.test(t.mereSpørg ?? '') || sætninger(t.mere) > 3))).map((t) => t.id);
+tjek('B20: alle gæt har et svar (efter gentager ikke gør), og trin 2, 3 og 4 har "Hvorfor …?" med højst tre sætninger',
+  !b20.length && ['luften', 'hinde', 'rna'].every((id) => BEGYNDELSEN.trin.find((t) => t.id === id).mere), JSON.stringify(b20));
 // Liv L6: kortet "Hvor sikkert er et spor?" står kun ved Cheyava Falls på Mars, og gåden og Begyndelsen linker dertil
 const medSpor = [];
 const find = (x) => { if (Array.isArray(x)) x.forEach(find); else if (x && typeof x === 'object') { if (x.hvorfor?.includes?.('livSpor')) medSpor.push(x); Object.values(x).forEach(find); } };
@@ -82,6 +88,8 @@ const svar1 = await T(() => document.querySelector('#begyndelsen .fl-svar')?.tex
 await page.screenshot({ path: `${UD}/1-kolben.png` });
 tjek('trin 1: tre lyn giver vandet farve, og gættet får sit svar', k.lyn === 3 && k.farve > 0.9 && k.luft === 'miller' && /nye måder/.test(svar1), JSON.stringify({ k, svar1 }));
 
+const skilte1 = await T(() => atomlabTest.begyndelsen.forløb.skilte());
+
 // Trin 2: den nye luft med kalk
 await næste();
 await page.waitForFunction(() => ['gæt', 'gør'].includes(atomlabTest.begyndelsen.forløb.fase()), null, { timeout: 10000 });
@@ -91,7 +99,13 @@ for (let i = 0; i < 3; i++) await page.click('#begyndelsen .fl-handling[data-kna
 await spol(2);
 await fase('så');
 k = await T(() => atomlabTest.begyndelsen.kolbe());
-tjek('trin 2: lynet venter, til luften er skiftet, og den nye luft med kalk giver farve', førSkift && k.luft === 'co2' && k.kalk && k.kalkVist && k.farve > 0.9, JSON.stringify({ førSkift, k }));
+const skilte2 = await T(() => atomlabTest.begyndelsen.forløb.skilte());
+const mere2 = await T(() => document.querySelector('#begyndelsen .fl-mere, #begyndelsen .fl-mere-spørg')?.textContent ?? '');
+tjek('trin 2: lynet venter, til luften er skiftet, og den nye luft med kalk giver farve',
+  førSkift && k.luft === 'co2' && k.kalk && k.kalkVist && k.farve > 0.9, JSON.stringify({ førSkift, k }));
+tjek('B20: skiltene "Aminosyrer" (trin 1) og "Kalk" (trin 2) står i scenen under Så, og trin 2 har "Hvorfor hjælper kalken?"',
+  skilte1.map((x) => x.tekst).join() === 'Aminosyrer' && skilte2.map((x) => x.tekst).join() === 'Kalk' && [...skilte1, ...skilte2].every((x) => x.inden)
+  && /ødelægger aminosyrerne|Hvorfor hjælper kalken/.test(mere2), JSON.stringify({ skilte1, skilte2, mere2 }));
 
 // Trin 3: boblerne
 await næste();
@@ -100,7 +114,9 @@ await page.click('#begyndelsen .fl-handling[data-knap="dryp"]');
 await spol(6);
 await fase('så');
 await page.screenshot({ path: `${UD}/2-boblerne.png` });
-tjek('trin 3: fedtstoffet samler sig til bobler', (await T(() => atomlabTest.begyndelsen.hinde().fase)) === 'samlet');
+const skilte3 = await T(() => atomlabTest.begyndelsen.forløb.skilte());
+tjek('trin 3: fedtstoffet samler sig til bobler, og skiltet "Vand indeni" står i scenen',
+  (await T(() => atomlabTest.begyndelsen.hinde().fase)) === 'samlet' && skilte3.length === 1 && skilte3[0].tekst === 'Vand indeni' && skilte3[0].inden, JSON.stringify(skilte3));
 
 // Trin 4: RNA'et kopierer med én fejl
 await næste();

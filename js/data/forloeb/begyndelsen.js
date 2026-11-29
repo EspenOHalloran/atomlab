@@ -37,13 +37,14 @@ export const BEGYNDELSEN = {
       spørg: 'Forskerne troede i 1953, at den unge Jord havde disse tre gasser. Hvad gør et lyn?',
       gæt: {
         valg: [
-          { tekst: 'Ingenting', efter: 'Send lyn gennem kolben tre gange.', svar: 'Det ligner ingenting, men der kom nye stoffer i vandet.' },
-          { tekst: 'Gasserne brænder', efter: 'Send lyn gennem kolben tre gange.', svar: 'De kan ikke brænde: Der er ingen ilt i kolben.' },
-          { tekst: 'Der kommer nye stoffer i vandet', efter: 'Send lyn gennem kolben tre gange.', svar: 'Rigtigt: Lynet slår molekylerne i stykker, og stykkerne sætter sig sammen på nye måder.' },
+          { tekst: 'Ingenting', efter: 'Prøv det!', svar: 'Det ligner ingenting, men der kom nye stoffer i vandet.' },
+          { tekst: 'Gasserne brænder', efter: 'Prøv det!', svar: 'De kan ikke brænde: Der er ingen ilt i kolben.' },
+          { tekst: 'Der kommer nye stoffer i vandet', efter: 'Prøv det!', svar: 'Rigtigt: Lynet slår molekylerne i stykker, og stykkerne sætter sig sammen på nye måder.' },
         ],
       },
-      gør: 'Send lyn gennem kolben tre gange.',
+      gør: 'Tryk på Lyn tre gange.',
       // Drejebogen: "Vandet farves." Et lyn her er et døgn eller to i forsøget (Ærligt talt)
+      // B20 (29. november 2026): skiltet "Aminosyrer" står ved de gule prikker i vandet (js/begyndelsen.js)
       så: 'Vandet farves. I det er der aminosyrer, byggestenene i dine proteiner, lavet af gas og lyn. Stanley Miller gjorde det i 1953.',
       ord: ['aminosyre'],
     },
@@ -52,46 +53,58 @@ export const BEGYNDELSEN = {
       spørg: 'I dag tror mange forskere, at luften mest var kuldioxid og nitrogen. Virker det stadig?',
       gæt: {
         valg: [
-          { tekst: 'Ja', efter: 'Skift luften, og send lyn gennem kolben.', svar: 'Rigtigt, når der er kalk i vandet. Uden kalk bliver der kun få.' },
-          { tekst: 'Nej', efter: 'Skift luften, og send lyn gennem kolben.', svar: 'Det troede mange længe. Men med kalk i vandet kom der mange aminosyrer.' },
+          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Rigtigt, men kun med kalk. Uden kalk bliver der få.' },
+          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Det troede mange længe. Men med kalk i vandet kom der mange.' },
         ],
       },
-      gør: 'Skift luften, og send lyn gennem kolben.',
-      så: 'Ja, men det afhænger af, hvad der ellers er i vandet. Ingen kender luften præcist. Byggestenene findes også i sten fra rummet.',
+      gør: 'Tryk på Skift luften, og så på Lyn.',
+      // Skiltet "Kalk" på bunden i Så. Hvorfor kalken hjælper: Cleaves m.fl. 2008 (Wikipedia "Miller–Urey experiment"):
+      // nitrit ødelægger aminosyrerne, kalk og C-vitamin gav mange flere, og havet kan have virket på samme måde.
+      // "Holder vandet fra at blive surt" står ikke i kilden og bruges ikke (docs/fakta-liv/begyndelsen.md).
+      så: 'Med kalk i vandet farves det igen. Ingen kender luften præcist, men byggestenene er også fundet i sten fra rummet.',
+      mereSpørg: 'Hvorfor hjælper kalken?',
+      mere: 'Lynet laver også stoffer, der ødelægger aminosyrerne igen. Med kalk og lidt C-vitamin i vandet blev der mange flere. Havet på den unge Jord kan have virket på samme måde, mener forskerne.',
       ord: [],
     },
     {
       id: 'hinde',
-      spørg: 'En celle har en hinde om sig. Hvad gør fedtstoffer, når de kommer i vand?',
+      spørg: 'Her er vand. En celle har en hinde om sig. Hvad gør fedtstof i vand?',
       gæt: {
         valg: [
-          { tekst: 'Flyder ovenpå', efter: 'Dryp fedtstof i vandet.', svar: 'Nogle gør. Men disse har et hoved, der kan lide vand, og en hale, der skyr det.' },
-          { tekst: 'Laver små bobler', efter: 'Dryp fedtstof i vandet.', svar: 'Rigtigt: Halerne gemmer sig for vandet, og laget lukker sig om sig selv.' },
-          { tekst: 'Opløses', efter: 'Dryp fedtstof i vandet.', svar: 'Kun hovederne kan lide vand. Halerne skyr det og samler sig.' },
+          { tekst: 'Flyder ovenpå', efter: 'Prøv det!', svar: 'Nogle gør. Men disse har et hoved, der kan lide vand, og en hale, der skyr det.' },
+          { tekst: 'Laver små bobler', efter: 'Prøv det!', svar: 'Rigtigt: Halerne gemmer sig for vandet, og laget lukker sig om sig selv.' },
+          { tekst: 'Opløses', efter: 'Prøv det!', svar: 'Kun hovederne kan lide vand. Halerne skyr det og samler sig.' },
         ],
       },
-      gør: 'Dryp fedtstof i vandet.',
+      gør: 'Tryk på Dryp fedtstof.',
+      // Skiltet "Vand indeni" midt i den største boble i Så. Hvorfor: den hydrofobe effekt, forenklet som i
+      // docs/fakta-liv/begyndelsen.md afsnit 7, og et lag uden kanter (et fladt lag har kanter, hvor halerne rører vandet)
       så: 'De samler sig selv til små bobler med vand indeni. Det er ikke en celle, men nu er der en inderside.',
+      mereSpørg: 'Hvorfor bliver det til bobler?',
+      mere: 'Vandmolekylerne holder fast i hinanden, og halerne er i vejen, så de bliver skubbet sammen. I et dobbelt lag vender halerne ind mod hinanden og hovederne ud mod vandet. Et fladt lag har kanter, hvor halerne rører vandet, så det krummer og lukker sig til en boble.',
       ord: ['hinde'],
     },
     {
       id: 'rna',
-      spørg: 'I cellen er det proteiner, der kopierer DNA. Kan et molekyle kopiere sig selv?',
+      spørg: 'Her er et lille RNA, en slægtning til DNA. Kan det kopiere sig selv uden proteiner?',
       gæt: {
         valg: [
-          { tekst: 'Ja', efter: 'Lad RNA\'et kopiere sig selv, og hold øje med fejlene.', svar: 'Ikke helt endnu: Det lille RNA klarede det ikke helt selv.' },
-          { tekst: 'Næsten', efter: 'Lad RNA\'et kopiere sig selv, og hold øje med fejlene.', svar: 'Rigtigt: Forskerne er tæt på, men ikke helt.' },
-          { tekst: 'Nej', efter: 'Lad RNA\'et kopiere sig selv, og hold øje med fejlene.', svar: 'Det troede mange længe. Men i 2026 kom forskerne tæt på.' },
+          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Ikke helt endnu: Det lille RNA klarede det ikke helt selv.' },
+          { tekst: 'Næsten', efter: 'Prøv det!', svar: 'Rigtigt: Forskerne er tæt på, men ikke helt.' },
+          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Det troede mange længe. Men i 2026 kom forskerne tæt på.' },
         ],
       },
-      gør: 'Lad RNA\'et kopiere sig selv, og hold øje med fejlene.',
+      gør: 'Tryk på Kopiér, og hold øje med den orange ring.',
       så: 'Næsten. I 2026 byggede et lille RNA en kopi af sig selv: langsomt, med fejl og med forskernes hjælp.',
+      // RNA-verdenen (docs/fakta-liv/begyndelsen.md): RNA er både opskrift og værktøj (RNA_PANEL siger det samme)
+      mereSpørg: 'Hvorfor lige RNA?',
+      mere: 'RNA kan både bære en opskrift, ligesom DNA, og arbejde som et værktøj, ligesom et protein. Derfor tror mange forskere, at det første liv brugte RNA til begge dele. Et RNA, der kopierer sig selv, ville være både opskrift og kopimaskine.',
       ord: ['rna'],
     },
     {
       id: 'trappen',
-      spørg: 'Byggesten, en hinde og en kopi, der næsten virker. Hvad mangler, før det er liv?',
-      gør: 'Prøv at nå det øverste trin.',
+      spørg: 'Trappen viser, hvor langt forskerne er nået. Hvad mangler øverst, før det er liv?',
+      gør: 'Prøv at nå det øverste trin: En celle.',
       så: 'At det hele kører af sig selv og kan udvikle sig. Dér er ingen nået til. Ingen ved, hvordan det skete.',
       ord: [],
     },

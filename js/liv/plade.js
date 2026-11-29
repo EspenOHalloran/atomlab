@@ -90,7 +90,15 @@ export function lavPladeTegning() {
   const skiltFlade = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, STRIBE), skiltMat);
   skiltFlade.position.y = SKILT_Y;
 
-  gruppe.add(plade, kant, prikker, ringGruppe, skiltFlade);
+  // Kanten mellem feltet uden medicin og det første bånd: en hvid streg, der blinker blødt (turens trin 2, stilguiden B20).
+  // Den står lige inde i det mørke bånd (ved siden af de lyse prikker kunne den ikke ses) og er ikke helt hvid (ellers
+  // gløder den på tablet og pc, som skiltets tal).
+  const stregMat = new THREE.MeshBasicMaterial({ color: '#d6deef', transparent: true, depthWrite: false });
+  const streg = new THREE.Mesh(new THREE.PlaneGeometry(0.32, SIDE), stregMat);
+  streg.position.set(-SIDE / 2 + SIDE / OMRÅDER + 0.28, PLADE_Y, 0.05);
+  streg.visible = false;
+
+  gruppe.add(plade, kant, prikker, ringGruppe, skiltFlade, streg);
   const mats = [pladeMat, kantMat, prikMat, ringMat, skiltMat];
 
   let model = null;
@@ -188,6 +196,7 @@ export function lavPladeTegning() {
     vokser = [];
     pulsere = [];
     puls = false;
+    streg.visible = false;
     sætRinge([]);
     for (let i = 0; i < n; i++) prikker.setMatrixAt(i, tM.makeScale(0, 0, 0));
     prikker.instanceMatrix.needsUpdate = true;
@@ -218,6 +227,7 @@ export function lavPladeTegning() {
 
   function opdater(dt) {
     tid += dt;
+    if (streg.visible) stregMat.opacity = synlighed * (ROLIG ? 0.85 : 0.6 + 0.3 * Math.sin(tid * 4));
     if (!model) return;
     let ændret = false;
     // Nye bakterier vokser frem
@@ -287,6 +297,8 @@ export function lavPladeTegning() {
     sætSkilt,
     sætRinge,
     sætPuls,
+    sætStreg: (til) => { streg.visible = til; },
+    streg: () => streg.visible,
     feltVed,
     punkt,
     model: () => model,
