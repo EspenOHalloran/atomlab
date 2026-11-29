@@ -3,6 +3,9 @@
 // og linjen står inden for skærmen. I "Dit første atom" trin 5 kan både det lille periodiske system og "Næste ›" ses. I Ild
 // ser kameraet på trinets fokus (skeen i trin 2 fylder mindst en tredjedel af scenens højde), og "Det så du" viser hele
 // bordet igen. Linjen vokser kun inden for et trin på tablet (min-height), og "Gæt, eller prøv selv." står ikke på lave skærme.
+// Laboratorierne (M5, F4-F5): Højre panel står foldet første gang på telefon på langs i Værkstedet, Molekyler, Ild og
+// Kvantefysik, og fanen henter det. På tablet står det tonet ned (60 %), mens man skyder i Kvantefysik, og helt frem igen,
+// når man rører det, eller skuddene er landet. Panelet i Molekyler siger ikke det samme som "Næste skridt".
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -131,6 +134,70 @@ await page.click('#ild .fl-gæt >> nth=1');
 await page.waitForTimeout(300);
 const efter = await T(() => { const l = document.querySelector('#ild .forløb-linje'); return { min: parseFloat(l.style.minHeight) || 0, h: l.offsetHeight }; });
 tjek('tablet: linjen bliver ikke lavere, når gættet er væk (min-height er gættets højde)', efter.min === gætH && efter.h >= gætH, JSON.stringify({ gætH, efter }));
+
+// ---------- Laboratorierne (M5): højre panel foldet første gang på telefon på langs ----------
+{
+  const lab = await b.newContext({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const s = await lab.newPage();
+  s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await s.goto(`${ADRESSE}/?test#menu`);
+  await s.evaluate(() => localStorage.clear());
+  const ud = [];
+  for (const id of ['vaerksted', 'molekyler', 'ild', 'kvante']) {
+    await s.goto(`${ADRESSE}/?test#${id}`);
+    await s.waitForFunction((x) => document.querySelector(`#${x}:not(.skjult) > .vindue`), id, { timeout: 20000 });
+    await s.waitForTimeout(300);
+    const m = await s.evaluate((x) => {
+      const sk = document.getElementById(x);
+      const højre = sk.querySelector(x === 'vaerksted' ? '#infopanel' : ':scope > .højre-panel');
+      return { foldet: sk.classList.contains('skjul-højre') && getComputedStyle(højre).display === 'none', scene: sk.querySelector(':scope > .vindue').getBoundingClientRect().width };
+    }, id);
+    if (!m.foldet || m.scene < 892 * 0.55) ud.push({ id, ...m });
+  }
+  tjek('892×412: højre panel står foldet første gang i Værkstedet, Molekyler, Ild og Kvantefysik, og scenen er mindst 55 % af bredden',
+    !ud.length, JSON.stringify(ud));
+  await s.click('#kvante .panel-fane.højre');
+  await s.waitForTimeout(200);
+  await s.goto(`${ADRESSE}/?test#kvante`);
+  await s.waitForFunction(() => document.querySelector('#kvante:not(.skjult) > .vindue'), null, { timeout: 20000 });
+  await s.waitForTimeout(300);
+  tjek('892×412: fanen henter højre panel, og valget huskes (det folder ikke igen næste gang)',
+    await s.evaluate(() => !document.getElementById('kvante').classList.contains('skjul-højre') && getComputedStyle(document.querySelector('#kvante > .højre-panel')).display !== 'none'));
+  await lab.close();
+}
+
+// ---------- Laboratorierne (M5): tonet ned under en øvelse på tablet, og ét sted at læse det, man skal gøre ----------
+await page.goto(`${ADRESSE}/?test#kvante`);
+await page.waitForFunction(() => atomlabTest.kvante?.synlig?.(), null, { timeout: 20000 });
+// Turen ovenfor på 892×412 foldede panelet første gang, og valget huskes: Hent det med fanen
+if (!(await T(() => atomlabTest.paneler.valg('kvante').højre))) await page.click('#kvante .panel-fane.højre');
+await page.waitForTimeout(300);
+const tone = () => T(() => ({ tonet: atomlabTest.paneler.tonet('kvante'), øvelse: atomlabTest.paneler.øvelse('kvante'), lys: Number(getComputedStyle(document.querySelector('#kvante > .højre-panel')).opacity) }));
+const førSkud = await tone();
+const skyd = await page.locator('#kvSkyd').boundingBox();
+await page.mouse.move(skyd.x + skyd.width / 2, skyd.y + skyd.height / 2);
+await page.mouse.down();
+await page.waitForTimeout(600);
+const underSkud = await tone();
+await page.mouse.up();
+await page.waitForFunction(() => !atomlabTest.paneler.øvelse('kvante'), null, { timeout: 10000 }).catch(() => {});
+await page.waitForTimeout(400);
+const landet = await tone();
+// Et lille salvo fra tastaturet, og et tryk i højre panel (på overskriften): Det står helt frem igen, mens der stadig skydes
+await page.focus('#kvSkyd');
+await page.keyboard.press('Enter');
+await page.click('#kvTitel');
+const rørt = await tone();
+tjek('tablet: højre panel står helt frem, tones ned til 60 %, mens der skydes, og står helt frem igen, når man rører det, og når skuddene er landet',
+  !førSkud.tonet && førSkud.lys === 1 && underSkud.tonet && underSkud.lys >= 0.6 && underSkud.lys < 0.7 && !rørt.tonet && !landet.tonet && !landet.øvelse && landet.lys === 1,
+  JSON.stringify({ førSkud, underSkud, rørt, landet }));
+
+await page.goto(`${ADRESSE}/?test#molekyler`);
+await page.waitForFunction(() => document.querySelector('#molekyler.del-elektroner #bygTekst')?.textContent, null, { timeout: 20000 });
+await page.waitForTimeout(300);
+const ét = await T(() => ({ panel: document.getElementById('bygTekst').textContent, næste: document.querySelector('#bygMission')?.textContent ?? '' }));
+tjek('Molekyler: panelet forklarer, og kun "Næste skridt" siger, hvad man skal gøre (ingen sætning to steder)',
+  ét.panel && ét.næste.includes('Træk et atom') && !ét.næste.includes(ét.panel) && !ét.panel.includes('Træk'), JSON.stringify(ét));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

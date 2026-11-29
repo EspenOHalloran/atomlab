@@ -17,6 +17,7 @@ import { lyd } from './lyd.js';
 import { visBesked, bundIVindue } from './beskeder.js';
 import { lavTidsknap } from './pause.js';
 import { lavNæsteSkridt, lavNæsteSkridtKort } from './lag.js';
+import { øvelse } from './paneler.js';
 
 const S = 2.4; // enheder i 3D pr. ångstrøm (Å): atomerne og afstanden mellem dem er i samme målestok
 const R_START = 16; // Å mellem natrium og chlor fra start (langt nok til, at tiltrækningen er lille)
@@ -65,6 +66,8 @@ let forskyd = 0; // Å: parret flyttet vandret (chlor står stille, mens man tr�
 let blink = null; // lysglimtet, hvor elektronen lander (kun i forløbet)
 let blinkTid = BLINK_TID;
 let tilstand = 'start'; // start, trækker, tilbage, hopper, ioner, mødes, samlet, nærmer, afvist, hjem, bygger, krystal
+// Her kører en øvelse i scenen: Højre panel står tonet ned, til man rører det, eller den er færdig (F4, js/paneler.js)
+const ØVELSE = new Set(['nærmer', 'mødes', 'afvist', 'hjem', 'bygger']);
 let elektron = 'hjemme'; // hjemme, fri eller flyttet (til parret Na + Cl i gas)
 let flyttet = 0; // så mange elektroner er landet hos ikkemetallerne
 let r = R_START; // afstanden mellem kernerne (Å), kun Na + Cl
@@ -449,7 +452,7 @@ function land(t) {
   if (par.bytter === false) {
     tilstand = 'afvist';
     afvistTid = 0;
-    visBesked({ titel: 'Det kan ikke betale sig', tekst: 'Det andet natriumatom giver kun 0,55 eV tilbage. Så elektronen flyver hjem igen.', type: 'info' });
+    // (Ingen besked: Panelet hedder "Det kan ikke betale sig" og siger hvorfor. Ét sted at læse, F5)
     opdaterAlt();
     return;
   }
@@ -460,20 +463,12 @@ function land(t) {
   }
   if (flyttet < iAltElektroner(par)) {
     tilstand = 'start';
-    if (par.id === 'mgo') {
-      visBesked({ titel: 'Én elektron er flyttet', tekst: 'Magnesium har én tilbage i den yderste skal. Oxygen mangler én for at fylde sin. Flyt den næste.', type: 'info' });
-    } else {
-      visBesked({ titel: 'Én elektron er flyttet', tekst: 'Calcium har én tilbage i den yderste skal. Giv den til det andet chloratom.', type: 'info' });
-    }
+    // (Ingen besked: Panelet siger, hvad der er sket, og "Næste skridt", hvad man skal gøre nu, F5)
     opdaterAlt();
     return;
   }
   tilstand = 'ioner';
-  if (par.id === 'mgo') {
-    visBesked({ titel: 'Den anden elektron kostede', tekst: 'O⁻ er allerede minus og skubber den nye elektron væk. Regnskabet er langt i minus.', type: 'info', hvorfor: 'bytteKoster' });
-  } else {
-    visBesked({ titel: 'Nu er de ioner', tekst: `${ionListe()}. Men regnskabet er i minus: Det kostede mere, end ${lille(par.ikkemetal)} gav tilbage.`, type: 'info', hvorfor: 'bytteKoster' });
-  }
+  // (Ingen besked: Panelet hedder "Nu er de ioner" og forklarer regnskabet, med "Hvorfor koster det?" lige under, F5)
   opdaterAlt();
   zoom();
 }
@@ -500,7 +495,7 @@ function flyvHjemNaNa() {
       elektron = 'hjemme';
       tilstand = 'start';
       nanaPrøvet = true;
-      if (!klaret()) visBesked({ titel: 'De bytter ikke', tekst: 'To natriumatomer trækker lige hårdt i elektronerne. I stedet deler de dem: Fast natrium er et metal.', type: 'info', varighed: 7000 });
+      klaret(); // stjernen. (Ingen besked ellers: Panelet hedder "De bytter ikke" og siger det samme, F5)
       opdaterAlt();
     },
   };
@@ -521,7 +516,7 @@ function startHarpun() {
   if (!mødtFør || par.id !== 'nacl') return;
   nulstil({ harpun: true });
   pause.fortsæt();
-  visBesked({ titel: 'Sådan sker det i virkeligheden', tekst: 'Atomerne nærmer sig, mens elektronen bliver hjemme. Hold øje med regnskabet.', type: 'fase', varighed: 6000 });
+  // (Ingen besked: Panelet hedder "Atomerne nærmer sig", og "Næste skridt" siger "Hold øje med måleren", F5)
 }
 
 // Forfra med neutrale atomer langt fra hinanden
@@ -672,6 +667,7 @@ function opdater(dt) {
       if (k >= 1) blink.visible = false;
     }
   }
+  øvelse('molekyler', ØVELSE.has(tilstand));
   // Mens man trækker, følger elektronen fingeren, også under pause
   if (elektronMesh.visible) elektronMesh.position.copy(ePos);
   opdaterSpor(elektronMesh.visible);
@@ -754,8 +750,7 @@ function samlet() {
   mødtFør = true;
   lyd.klaret();
   if (harpun) {
-    harpunSet = true;
-    visBesked({ titel: 'Sådan sker det i virkeligheden', tekst: 'Elektronen hopper langt ude, og så trækker ionerne hinanden ind. Kemikere kalder det harpunen.', type: 'info' });
+    harpunSet = true; // (ingen besked: Panelet hedder "Harpunen" og forklarer den, F5)
   } else {
     visBesked({
       titel: 'En ionbinding', tekst: `Na⁺ og Cl⁻ holder sammen. Regnskabet: ${fmt(par.D)} eV.`, type: 'klaret',
@@ -826,7 +821,7 @@ function bygKrystal() {
   tilstand = 'bygger';
   pause.fortsæt();
   opdaterKrystal(0);
-  visBesked({ titel: 'Byg krystallen', tekst: 'Flere ioner kommer til. Hold øje med regnskabet.', type: 'fase', varighed: 5000 });
+  // (Ingen besked: Panelet siger, at flere ioner kommer til, og "Næste skridt" "Se krystallen vokse", F5)
   opdaterAlt();
   zoom();
 }
@@ -1244,6 +1239,7 @@ export function startByttebørs() {
 
 export function stopByttebørs() {
   aktiv = false;
+  øvelse('molekyler', false);
   rod.visible = false;
   verden.opdateringer.delete(opdater);
   begrænsDrejning(null);

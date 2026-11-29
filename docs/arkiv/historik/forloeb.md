@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (28. november 2026): M3, slut og opsamling i klodsen** ([planen](../plan-mindre-paa-skaermen.md) F6 og afsnit 3, stilguiden B17):
+- **"✓" pr. trin:** Når Så kommer, står et "✓" midt i scenen, der glider ned til trinets prik (knaldgassen: "4 vandmolekyler ✓", ét mærke i stedet for to).
+- **"Det så du" som kort midt i scenen** i to små sider (det, du så, og "Hvorfor er det spændende?", så "Hvad betød det?" og vejene). Linjen er skjult imens, og "‹" står i kortet. Kun i ture med `opsamling` (Kvantefysik og knaldgassen). De andre har det i linjen som før, til M7 og M8.
+- **Kvantefysik** har opsamlingen 3a (faktatjekket i 3c), og Hitachi 1989 står på side 2. `visFærdig` er flyttet fra `js/knaldgas.js` til `js/forloeb.js`.
+
 **Senest lavet (28. november 2026): M2, knaldgassen som kort tur** ([planen](../../plan-mindre-paa-skaermen.md) afsnit 3d og F4-F6, stilguiden B16):
 - **Turen "Hvor kommer varmen fra?"** i tre trin (stødene, gnisten og kæden, regnskabet på måleren) med klodsen. Boksen står stille, mens man gætter, kæden går halvt så hurtigt, og en tæller står øverst i midten. "Det så du" har opsamlingen (hvorfor under kernesætningen, "Hvad betød det?" som kort). Starter selv første gang, fra "↻ Tur" (Ild har nu to ture) og `?forloeb=knaldgas#ild`.
 - **Et tydeligt slut:** "4 vandmolekyler ✓" midt i scenen (`visFærdig` i `js/knaldgas.js`, så M3 kan flytte den til klodsen). I laboratoriet med "Forfra" og "Til bordet ›" og ★ i kortet.

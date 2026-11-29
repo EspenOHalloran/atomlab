@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { verden, sætVindue, passerTil, stopKamera, begrænsDrejning, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbRørt, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
-import { foldFørsteGang } from './paneler.js';
+import { foldFørsteGang, øvelse } from './paneler.js';
 import { MolekyleTegning } from './molekyle3d.js';
 import * as K from './data/knaldgas.js';
 import { OPGAVER_BYG, opgaveKlaret, KNALD_STØD } from './data/molekyler-byg.js';
@@ -58,7 +58,6 @@ let vinduesId = 'ildVindue';
 let turVenter = false; // turen skal starte, når boksen åbner (fra "↻ Tur" eller ?forloeb=knaldgas)
 let hurtig = false;
 let regnskab = null; // turens trin 3: { t: 0..1, kører }. null: måleren viser tallene, som de er
-let panelRørt = false; // højre panel står helt frem igen, når man har rørt det under kæden
 let stiTekst = '';
 const glimt = [];
 const tegneAtomer = [];
@@ -109,13 +108,6 @@ export function lavKnaldgas({ tilbage: t, vært: v = 'ild', vindue: vi = 'ildVin
   verden.renderer.domElement.addEventListener('pointerdown', () => {
     if (aktiv && iTur() && forløbFase() === 'gæt') forløbRørt();
   });
-  for (const type of ['pointerdown', 'focusin']) {
-    $('knaldInfo').addEventListener(type, () => {
-      if (panelRørt) return;
-      panelRørt = true;
-      $('knaldInfo').classList.remove('tonet');
-    });
-  }
 }
 
 function lavPanel() {
@@ -175,7 +167,6 @@ function nyBoks() {
   panelTekst = '';
   målerTekst = '';
   hurtig = false;
-  panelRørt = false;
   lukFærdig();
   if (!kørerForløb()) dæmpPiller(false);
   if (aktiv) {
@@ -388,8 +379,9 @@ function opdaterPanel() {
     $('knaldJordensVand').hidden = !boks.færdig;
     document.querySelector('#knaldInfo [data-hvorfor="knaldBakke"]').hidden = boks.færdig;
   }
-  // Højre panel tones ned, mens kæden kører (F4), til man rører det, eller kæden er færdig
-  $('knaldInfo').classList.toggle('tonet', boks.tændt && !boks.færdig && !panelRørt);
+  // Højre panel tones ned, mens kæden kører (F4), til man rører det, eller kæden er færdig (fælles med de andre
+  // laboratorier siden M5, øvelse i js/paneler.js)
+  øvelse(vært, boks.tændt && !boks.færdig);
   opdaterTæller(t);
   // Måleren. I turens trin 3 fyldes den, når man trykker "Vis regnskabet": først brudt, så dannet, så forskellen
   const r = { ...K.regnskab(boks) };
@@ -472,6 +464,7 @@ export function stopKnaldgas() {
   rod.visible = false;
   verden.opdateringer.delete(opdater);
   $(vært).classList.remove('knaldgas');
+  øvelse(vært, false);
   visSti(false);
   lukFærdig();
   if (!kørerForløb()) dæmpPiller(false);
@@ -601,6 +594,6 @@ export function testAdgang() {
     regnskab: () => (regnskab ? { ...regnskab } : null),
     tæller: () => ($('knaldTæller').hidden ? '' : $('knaldTæller').textContent),
     færdigKort: () => færdigInfo(), // (det fælles slut i js/forloeb.js)
-    panelTonet: () => $('knaldInfo').classList.contains('tonet'),
+    panelTonet: () => $(vært).classList.contains('højre-tonet'),
   };
 }

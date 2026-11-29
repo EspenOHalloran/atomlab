@@ -15,6 +15,7 @@ import { tagVentForløb, tagVentKvante } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbFokus, forløbTest, lavTurKnap, kørerForløb } from './forloeb.js';
 import { sætOrdTilOrdbog } from './ordforklaring.js';
 import { lukHvorfor } from './lag.js';
+import { øvelse } from './paneler.js';
 import { STRIBER } from './data/forloeb/kvante.js';
 import {
   STANDARD, GRÆNSER, SLAGS, SPRÆKKER, STRIBE_Y, SPRÆKKE_HØJDE, kugleForstørrelse, PANEL, PRIKKER, SKYDER, KVANTE_KORT,
@@ -164,6 +165,7 @@ export function stop() {
   kø = 0;
   serie = 0;
   påVej = [];
+  øvelse('kvante', false);
   verden.opdateringer.delete(opdater);
   bænk.gruppe.visible = false;
   bænk.vand(false);
@@ -402,6 +404,8 @@ function opdater(dt, tid) {
     for (const p of nu) land(p);
   }
   bænk.opdater(dt, tid);
+  // Mens der skydes, og prikkerne er på vej, står højre panel tonet ned, til man rører det (F4, js/paneler.js)
+  øvelse('kvante', holder || kø > 0 || serie > 0 || påVej.length > 0);
   tegnSkilt();
   tegnPeg();
   tegnForklar();

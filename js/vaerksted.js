@@ -20,6 +20,7 @@ import { OPGAVER_BYG } from './data/molekyler-byg.js';
 import { FØRSTE_ATOM } from './data/forloeb/foerste-atom.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbTest, forløbVink, lavTurKnap } from './forloeb.js';
 import { tagVentForløb } from './gaa.js';
+import { øvelse } from './paneler.js';
 import { hentetSkærm } from './skaerme.js';
 import { flyvHjem, stopHjem, erILuften, antalILuften, hjemTest } from './vaerksted-hjem.js';
 
@@ -426,11 +427,13 @@ function startHenfald() {
   const varNeutral = før.e === før.p;
   if (før.p === 92 && før.n === 146) kæde = { alfa: 0, beta: 0 };
   travl = true;
+  øvelse('vaerksted', true); // infopanelet tones ned, mens kernen henfalder (F4 i docs/plan-mindre-paa-skaermen.md)
   opdaterInfo();
   lyd.opbygning();
 
   atom.henfald(måde, (ny) => {
     travl = false;
+    øvelse('vaerksted', false);
     if (aktiv) {
       lyd.henfald(måde);
       kameraSving(0.45, 1.2);
@@ -996,7 +999,9 @@ function opdaterStatus(st, måde) {
   const { p, n, e } = tilstand;
   const linje = elementer.statusLinje;
   if (p + n === 0) {
-    linje.innerHTML = '<span class="status-tip">Byg et atom med knapperne til venstre.</span>';
+    // Ingen tip her: Under navnet står "Læg en proton i kernen for at begynde", og opgaven øverst siger, hvad man skal gøre
+    // (F5 i docs/plan-mindre-paa-skaermen.md: ét sted at læse det, man skal gøre)
+    linje.innerHTML = '';
     return;
   }
   const chips = [];

@@ -40,6 +40,8 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 
 18. **Mærker i scenen står inden for scenen.** Et mærke eller skilt, der følger noget i 3D (fx "På bagvæggen: én prik"), står inden for scenen på alle størrelser: aldrig oven i linjen (på tablet står den lige under scenen) og aldrig oven i et andet mærke. Ser kameraet på et fokus, står mærket ved kanten af det, kameraet ser på, ikke ved en kant uden for billedet (Kvantefysik M4, 29. november 2026: mærkerne lå oven i linjen på tabletten, [planen](plan-mindre-paa-skaermen.md) afsnit 1b).
 
+19. **Højre panel giver scenen plads i laboratoriet.** På en lav skærm på langs (telefonen) står højre panel foldet første gang i et laboratorium, og fanen "‹" ved kanten henter det med ét tryk (valget huskes). Mens en øvelse kører i scenen (en kerne henfalder, elektroner flyver, lyset slukkes, ionerne suser sammen), står det tonet ned til 60 %, aldrig mindre, og helt frem igen, så snart man rører det, eller øvelsen er færdig. Belønningerne venter imens (jeres fund 28. november 2026: "højre modul fadet lidt ud … det bliver hurtigt forvirrende at se så meget information på samme tid", M5 i [planen](plan-mindre-paa-skaermen.md), fælles i `øvelse` i `js/paneler.js`).
+
 ## C. Glæde og undring
 1. **Ét "wow" i det første minut.** Hver del har et øjeblik, hvor noget stort eller uventet sker, før der er læst mere end én linje. Det skrives i planen ved siden af kernesætningen: "Det første wow er: …".
 2. **Belønningen ses, hvor den sker.** Et nyt grundstof, et klaret forløb og en løst gåde fejres i scenen, med lyd og bevægelse, og ikke kun i en liste.
