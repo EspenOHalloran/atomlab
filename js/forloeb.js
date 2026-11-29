@@ -118,6 +118,9 @@ export function startForløb(data, del) {
   skærm.append(linje);
   // igen: turen er taget før, så prikkerne kan trykkes (stilguiden B7)
   k = { data, del, skærm, linje, nr: 0, fase: 'gør', gæt: null, viser: false, vist: [], vink: '', igen: fremgang.forløbTaget(data.id) };
+  // Introduktionen tilpasses, når linjen får sin størrelse (i næste billede, så ændringen ikke giver en løkke)
+  k.størrelse = new ResizeObserver(() => requestAnimationFrame(tilpasIntro));
+  k.størrelse.observe(linje);
   gåTil(0);
 }
 
@@ -158,6 +161,7 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   const { data, del, skærm, linje } = k;
   for (const el of k.vist) el.classList.remove('fl-vis');
   const varKort = Boolean(k.slutLag);
+  k.størrelse?.disconnect();
   lukSlutKort();
   lukFærdig();
   k = null;
@@ -438,6 +442,33 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // 'så' (Så, svaret på gættet, knapperne og "Næste ›") og 'slut' ("Det så du": kernesætningen og vejene videre). Har det
 // sidste trin en Så-tekst, kommer den før "Det så du". Det, man skal gøre nu, står hvidt, og spørgsmålet, der er
 // besvaret, toner ned (stilguiden B6). "Næste ›" står der altid: svag, til handlingen er gjort (B2).
+// "En tur i 5 trin om, hvorfor …. Bagefter leger du frit." Antallet tælles her, emnet er turens om (og bagefter, hvor
+// der ikke er et laboratorium bagefter, fx bøgerne i Opdagelserne). Komma før en ledsætning med hv- (dansk startkomma).
+// Tom, når turen er taget før (k.igen) eller ikke har et om (fx Gåderne).
+// kort: uden emnet (på telefonen, når der ikke er plads, se tegn(): turens navn står lige over).
+function introTekst(kort = false) {
+  const { om, bagefter, trin } = k.data;
+  if (!om || k.igen) return '';
+  const komma = /^hv/i.test(om) ? ',' : '';
+  return `En tur i ${trin.length} trin${kort ? '' : ` om${komma} ${om}`}. ${bagefter ?? 'Bagefter leger du frit.'}`;
+}
+
+// Introduktionen må ikke få linjen til at rulle i kolonnen på telefonen (så "Næste ›" ikke forsvinder forneden): Er der
+// ikke plads, står den kort, og er der stadig ikke plads, står den ikke (målt 29. november 2026: Uden det rullede seks
+// ture på 844×390). Kaldes, når linjen er tegnet, og når den får en ny størrelse (første gang er skærmen måske ikke vist
+// endnu, og så er alt 0 høj).
+function tilpasIntro() {
+  const intro = k?.linje.querySelector('.fl-intro');
+  if (!intro || !TELEFON.matches) return;
+  const forHøj = () => k.linje.scrollHeight > k.linje.clientHeight + 1;
+  if (!forHøj()) return;
+  if (!intro.classList.contains('kort')) {
+    intro.textContent = introTekst(true);
+    intro.classList.add('kort');
+  }
+  if (forHøj()) intro.remove();
+}
+
 function tegn() {
   const { data, del, linje } = k;
   const t = trin();
@@ -464,6 +495,9 @@ function tegn() {
   // En nøgle (fx basernes farver i Liv): mærker, der ikke kan trykkes på. [{ tekst, klasse }]
   const nøgle = () => (d.nøgle ? `<span class="fl-nøgle" aria-label="Nøgle">${d.nøgle.map((m) => `<span class="fl-mærke ${m.klasse ?? ''}">${esc(m.tekst)}</span>`).join('')}</span>` : '');
   let række = '';
+  // Introduktionen (jeres ønske 29. november 2026, docs/plan-b20-ture.md afsnit 1): Første gang (turen er ikke taget) og
+  // kun i trin 1 står én lille linje over spørgsmålet, så længe man gætter eller prøver. Intet nyt kort, intet ekstra tryk.
+  if (introTekst() && k.nr === 0 && (k.fase === 'gæt' || k.fase === 'gør')) html += `<p class="fl-lille fl-intro">${esc(introTekst())}</p>`;
   if (k.fase === 'gæt') {
     // gæt.alene: Svarene står alene i rækken, og trinets knapper kommer først efter gættet, så svar og handlinger ikke
     // blandes (Tychos trin "Jorden og Månen", fund 20. november 2026). Scenen virker stadig (forløbRørt, B1)
@@ -514,6 +548,10 @@ function tegn() {
     if (højde > (parseFloat(linje.style.minHeight) || 0)) linje.style.minHeight = `${højde}px`;
   }
   linje.innerHTML = html;
+  // Introduktionen må ikke få linjen til at rulle i kolonnen på telefonen (så "Næste ›" ikke forsvinder forneden): Er der
+  // ikke plads, står den kort, og er der stadig ikke plads, står den ikke (målt 29. november 2026: Uden det rullede seks
+  // ture på 844×390).
+  tilpasIntro();
   linje.dataset.fase = k.fase;
   linje.dataset.nr = String(k.nr);
   if (skift) {
@@ -587,6 +625,8 @@ export function forløbTest() {
     trin: () => (k ? k.data.trin[k.nr].id : null),
     nr: () => (k ? k.nr : null),
     fase: () => (k ? k.fase : null),
+    // Introduktionen i trin 1 (teksten i linjen, eller null)
+    intro: () => k?.linje.querySelector('.fl-intro')?.textContent ?? null,
     // "Næste ›", før handlingen er gjort (viser handlingen med delens visMig)
     visMigNu: () => { if (k && (k.fase === 'gæt' || k.fase === 'gør')) næsteFørHandling(); },
     viser: () => Boolean(k?.viser),

@@ -12,6 +12,8 @@ export const ORDENE = {
   id: 'ordene',
   del: 'liv',
   titel: 'Hvad står der i opskriften?',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'hvordan cellen læser opskriften',
   // Ikke drejebogens "Hvert ord er én byggesten": 3 af de 64 ord betyder stop (Fable E5, afsnit 6)
   kernesætning: 'Cellen læser bogstaverne tre ad gangen. Hvert ord betyder en byggesten eller stop, og kæden af byggesten er et protein. Ét forkert bogstav kan ændre proteinet.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"

@@ -17,6 +17,8 @@ export const LAND_MED_HUYGENS = {
   del: 'solsystem',
   fænomen: 'landhuygens', // fænomenet i Solsystemet, der viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Land med Huygens',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'landingen på Saturns måne Titan',
   // Kernesætning A (drejebogens afsnit 1)
   kernesætning: 'Under Titans orange dis fandt Huygens floder og sten af is. Den er den eneste rumsonde, der er landet så langt ude, og halvdelen af billederne gik tabt på vejen.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"

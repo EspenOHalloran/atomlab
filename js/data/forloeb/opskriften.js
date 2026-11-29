@@ -8,6 +8,8 @@ export const OPSKRIFTEN = {
   id: 'opskriften',
   del: 'liv',
   titel: 'Opskriften i dig',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'opskriften, der ligger i dine celler',
   // Ikke "I hver af mine celler" (drejebogens udkast): Røde blodlegemer har hverken cellekerne eller mitokondrier, altså
   // intet DNA, og de er ca. 84 % af cellerne (Sender m.fl. 2016, OpenStax 40-2, docs/fakta-liv/dna-stigen.md).
   kernesætning: 'I mine celler ligger DNA. Det er en lang, snoet stige, og trinene er fire bogstaver, der altid passer sammen to og to.',

@@ -9,6 +9,8 @@ export const OVERBLIK = {
   del: 'solsystem',
   fænomen: 'overblik', // overblikket i Solsystemet viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Rundt om Solen',
+  // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
+  om: 'planeterne og deres vej rundt om Solen',
   kernesætning: 'Planeterne går rundt om Solen, de inderste hurtigst, og imellem dem er rummet næsten helt tomt.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
