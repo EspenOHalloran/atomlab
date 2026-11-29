@@ -763,7 +763,8 @@ function panelIndhold() {
   if (!st) {
     return {
       titel: 'Byg et molekyle',
-      tekst: 'Træk et atom fra paletten ind i billedet. Start fx med et O og to H.',
+      // Panelet forklarer, og "Næste skridt" siger, hvad man skal gøre (F5 i docs/plan-mindre-paa-skaermen.md)
+      tekst: 'Et molekyle er atomer, der holder sammen, fordi de deler elektroner.',
       næste: 'Træk et atom fra paletten ind i billedet. Start fx med et O og to H.',
       ærligt: '',
     };

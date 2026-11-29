@@ -11,6 +11,7 @@ import { lyd } from './lyd.js';
 import { rydBeskeder, bundIVindue } from './beskeder.js';
 import { lukHvorfor } from './lag.js';
 import { lavKontakt } from './kontakt.js';
+import { øvelse } from './paneler.js';
 import { lavTidsknap } from './pause.js';
 import { tagVentForløb, tagVentIld } from './gaa.js';
 import { lavKnaldgas, startKnaldgas, stopKnaldgas, tagKnaldTur, testAdgang as knaldTest } from './knaldgas.js';
@@ -160,6 +161,7 @@ export function start() {
 export function stop() {
   stopForløb(); // kalder DEL.slut
   stopKnaldgas();
+  øvelse('ild', false);
   scene = 'bord';
   $('ild').classList.remove('knaldgas');
   aktiv = false;
@@ -233,6 +235,9 @@ function opdater(dt, tid) {
     }
   }
   if (trin === 'roeg' && d > 0) røgIgen();
+  // En øvelse kører i scenen (lyset slukkes, flammen løber ned gennem røgen, tændstikken tænder selv, eller atomerne
+  // reagerer i luppen): Højre panel tones ned, til man rører det, eller den er færdig (F4, js/paneler.js)
+  øvelse('ild', scene === 'atomer' ? atomScene.fase() === 'reagerer' : Boolean(slukning || løber || autoTænd));
   tegnTæller();
   const s = styringNøgle();
   if (s !== styringTegnet) visStyring();

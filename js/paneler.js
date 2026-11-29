@@ -7,9 +7,14 @@
 //   samme som "Kun grafik". En greb-streg mellem scenen og panelerne (nederst, når de er væk) henter dem igen med et tryk eller
 //   et swipe op. Lytterne sidder kun på panelerne og stregen, så det at dreje scenen er urørt.
 // Tilbage i 3D-billedet er underteksten, tidsknappen, "Næste skridt" og det, delen selv har lagt i billedet.
+// - Laboratorierne (M5 i docs/plan-mindre-paa-skaermen.md, F4, jeres fund 28. november 2026: "højre modul fadet lidt ud"):
+//   På en lav skærm på langs (telefon) står højre panel foldet første gang i Værkstedet, Molekyler, Ild og Kvantefysik.
+//   Mens en øvelse kører i scenen (øvelse(id, true)), står højre panel tonet ned (60 %), til man rører det, eller øvelsen
+//   er færdig, og belønningspillerne venter imens (holdPiller).
 
 import { centrerVindue, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
+import { holdPiller } from './beskeder.js';
 
 const NØGLE = 'atomlabPaneler';
 // De skærme, der har et panel til venstre, 3D-billedet i midten og et panel til højre.
@@ -24,6 +29,7 @@ const SKÆRME = {
   liv: SIDER,
   begyndelsen: SIDER,
   kvante: SIDER,
+  molekyler: SIDER,
   solsystem: SIDER,
   kosmos: SIDER,
 };
@@ -31,6 +37,9 @@ const SKÆRME = {
 const STABLET = matchMedia('(max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px)');
 // Samme grænse som telefonen i style.css (.panel-greb): her kan panelerne swipes ned
 const TELEFON = matchMedia('(max-width: 560px) and (orientation: portrait) and (pointer: coarse)');
+// Samme grænse som kolonnen i forløbene (style.css): telefon på langs. Her starter højre panel foldet i laboratorierne (F4)
+const LAV = matchMedia('(max-height: 500px) and (orientation: landscape)');
+const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante']);
 const SWIPE = 60; // px lodret, før et swipe tæller
 const GLID = 250; // ms, panelerne glider ned
 const IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg>';
@@ -38,6 +47,8 @@ const IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" widt
 let tilstand = hent();
 let aktiv = null; // den skærm, der vises lige nu
 let sidstSwipe = 0; // så trykket efter et swipe på stregen ikke slår tilbage igen
+const øvelser = {}; // id → { kører, rørt }: en øvelse i scenen, og om man har rørt højre panel, siden den startede
+let pillerHoldt = false;
 
 function hent() {
   try {
@@ -120,6 +131,33 @@ export function foldFørsteGang(id, side, nøgle) {
   if (aktiv === id) vis(id);
 }
 
+// Laboratorierne på en lav skærm på langs: højre panel foldet første gang (F4). Valget huskes bagefter som før.
+function foldLavt(id) {
+  if (LAV.matches && FOLD_LAVT.has(id)) foldFørsteGang(id, 'højre', 'lab');
+}
+
+// En øvelse kører i scenen (fx en kerne, der henfalder, eller elektroner, der flyver): Højre panel tones ned (F4), til man
+// rører det, eller øvelsen er færdig, og belønningerne venter (F5). Kaldes gerne hvert billede: Kun et skift gør noget.
+export function øvelse(id, kører) {
+  if (!SKÆRME[id]) return;
+  const ø = (øvelser[id] ??= { kører: false, rørt: false });
+  kører = Boolean(kører);
+  if (ø.kører === kører) return;
+  ø.kører = kører;
+  ø.rørt = false;
+  tonHøjre(id);
+  const holdt = Object.values(øvelser).some((x) => x.kører);
+  if (holdt !== pillerHoldt) {
+    pillerHoldt = holdt;
+    holdPiller(holdt);
+  }
+}
+
+function tonHøjre(id) {
+  const ø = øvelser[id];
+  document.getElementById(id).classList.toggle('højre-tonet', Boolean(ø?.kører && !ø.rørt));
+}
+
 // Panelerne glider ned (0,25 s) og forsvinder, eller de kommer op igen. Med "reducer bevægelse" sker det med det samme.
 function glid(id, ned) {
   const skærm = document.getElementById(id);
@@ -198,6 +236,15 @@ export function lavPaneler() {
     });
     vindue.after(greb);
     lavSwipe(id, skærm, greb);
+    // Et tryk eller fokus i højre panel under en øvelse: det står helt frem igen (F4)
+    for (const type of ['pointerdown', 'focusin']) {
+      skærm.addEventListener(type, (h) => {
+        const ø = øvelser[id];
+        if (!ø?.kører || ø.rørt || !h.target.closest?.(SKÆRME[id].højre)) return;
+        ø.rørt = true;
+        tonHøjre(id);
+      });
+    }
     const knap = document.createElement('button');
     knap.className = 'knap lille ikon knap-kungrafik';
     knap.innerHTML = IKON;
@@ -216,12 +263,18 @@ export function lavPaneler() {
     else if (h.key === 'Escape' && valg(aktiv).kunGrafik) skiftKunGrafik(aktiv, false);
   }, true);
   STABLET.addEventListener('change', () => aktiv && vis(aktiv));
+  // Drejer man telefonen på langs første gang i et laboratorium, folder højre panel også
+  LAV.addEventListener('change', () => aktiv && foldLavt(aktiv));
 }
 
 // Kaldes ved hvert skærmskift (main.js)
 export function startPaneler(id) {
+  // En øvelse, der kørte på den skærm, man forlod, er slut (så pillerne ikke venter for evigt)
+  for (const andet of Object.keys(øvelser)) if (andet !== id) øvelse(andet, false);
   aktiv = SKÆRME[id] ? id : null;
-  if (aktiv) vis(aktiv);
+  if (!aktiv) return;
+  foldLavt(aktiv);
+  vis(aktiv);
 }
 
 // Kun til automatiske tests
@@ -231,5 +284,7 @@ export function testAdgang() {
     skiftKunGrafik: (id, til) => skiftKunGrafik(id, til),
     skiftPanel: (id, side) => skiftPanel(id, side),
     telefon: () => TELEFON.matches,
+    tonet: (id) => document.getElementById(id).classList.contains('højre-tonet'),
+    øvelse: (id) => Boolean(øvelser[id]?.kører),
   };
 }
