@@ -38,6 +38,8 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 
 17. **Hvert trin får sit "✓", og turen slutter med en opsamling midt i scenen.** Når et trin er gjort, kommer et "✓" midt i scenen og glider ned til trinets prik. "Det så du" er et kort midt i scenen (linjen er væk imens) i to små sider: det, man så, og "Hvorfor er det spændende?", og så "Hvad betød det?" og vejene videre. Hver tekst højst to eller tre sætninger, så kortet kan læses uden at rulle på en telefon på langs (jeres ønske 28. november 2026: "Der skal samles op …", og fundet "min søn var i tvivl om hvornår øvelsen var slut", M3 i [planen](plan-mindre-paa-skaermen.md)).
 
+18. **Mærker i scenen står inden for scenen.** Et mærke eller skilt, der følger noget i 3D (fx "På bagvæggen: én prik"), står inden for scenen på alle størrelser: aldrig oven i linjen (på tablet står den lige under scenen) og aldrig oven i et andet mærke. Ser kameraet på et fokus, står mærket ved kanten af det, kameraet ser på, ikke ved en kant uden for billedet (Kvantefysik M4, 29. november 2026: mærkerne lå oven i linjen på tabletten, [planen](plan-mindre-paa-skaermen.md) afsnit 1b).
+
 ## C. Glæde og undring
 1. **Ét "wow" i det første minut.** Hver del har et øjeblik, hvor noget stort eller uventet sker, før der er læst mere end én linje. Det skrives i planen ved siden af kernesætningen: "Det første wow er: …".
 2. **Belønningen ses, hvor den sker.** Et nyt grundstof, et klaret forløb og en løst gåde fejres i scenen, med lyd og bevægelse, og ikke kun i en liste.

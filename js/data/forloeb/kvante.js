@@ -4,6 +4,8 @@
 // docs/fable/E3-forloeb.md. Det, der rører bænken, står i js/kvante.js under samme trin-id. Faktatjekket står i
 // docs/fakta-kvantefysik/faktatjek-forloeb1.md. Det tredje gæt i trin 5 og trin 6 "Bølgen og prikken" kom 22. november 2026
 // (docs/plan-kvante-to-steder.md, faktatjek i docs/fakta-kvantefysik/faktatjek-to-steder.md). Opsamlingen kom 28. november 2026 (M3).
+// fokus (M4, 29. november 2026): hvad kameraet ser på i trinet (karret eller væggene, kasserne står i FOKUS i
+// js/kvante.js). Trin 1 og "Det så du" viser hele bænken.
 
 export const STRIBER = {
   id: 'striber',
@@ -33,15 +35,19 @@ export const STRIBER = {
     {
       id: 'boelger',
       spørg: 'Nu sender vi bølger i vand mod de samme to sprækker.',
+      fokus: 'kar',
       gør: 'Tryk på det blå vand i karret (ved den gule ring), eller på Start bølgerne.',
       så: 'Ringene fra de to sprækker mødes. Hvor top møder top, bliver bølgen høj, og hvor top møder dal, slukker de hinanden: Det hedder interferens.',
       // Hvorfor mønstret (rettelse 3 efter prøven 28. november 2026: "jeg er som voksen ikke sikker på at jeg selv kan forklare det")
+      // På telefonen står mere bag sit spørgsmål (M4, F2 i docs/plan-mindre-paa-skaermen.md)
+      mereSpørg: 'Hvorfor bliver det til striber?',
       mere: 'Det afhænger af vejen: Er der lige langt til begge sprækker, møder top top. Er vejen fra den ene sprække en halv bølge længere, møder top dal, og vandet står stille (de stiplede linjer). Sådan skifter det ud til siderne, og derfor får bagvæggen lyse og mørke striber.',
       ord: ['interferens'],
     },
     {
       id: 'elektroner',
       spørg: 'Nu elektroner, én ad gangen, og hver bliver til én prik. Hvilket mønster giver mange prikker?',
+      fokus: 'vaegge',
       gæt: {
         valg: [
           { tekst: 'To striber, som kuglerne', efter: 'Prøv det!', svar: 'Nej. Elektronerne laver bølgernes mønster.' },
@@ -56,6 +62,7 @@ export const STRIBER = {
       id: 'luk',
       // "den gule ring på bagvæggen" (rettelse 4 efter prøven 28. november 2026: "i ringen - hvilken ring?")
       spørg: 'I den gule ring på bagvæggen lander næsten ingen. Hvad sker der dér, hvis den ene sprække lukkes?',
+      fokus: 'vaegge',
       gæt: {
         valg: [
           { tekst: 'Der kommer færre', efter: 'Det lyder rimeligt, så prøv det!', svar: 'Det er lige omvendt, og det er det mærkelige.' },
@@ -65,6 +72,7 @@ export const STRIBER = {
       gør: 'Tryk på en sprække, så den lukker (elektronerne fortsætter af sig selv).',
       så: 'Flere! Med to åbne sprækker går elektronens bølge gennem begge, og de to dele slukker hinanden i ringen.',
       // Rettelse 5 efter prøven: "så de slukker hinanden fordi bølgetop og bund mødes? måske lige skriv en sætning eller to mere"
+      mereSpørg: 'Hvorfor slukker de hinanden?',
       mere: 'Til ringen er vejen fra den ene sprække en halv bølge længere end fra den anden. Så møder bølgetoppen fra den ene sprække bølgedalen fra den anden, og de slukker hinanden, ligesom i vandet. Med én sprække er der ingen anden bølge at slukke med, så nu lander elektronerne også dér.',
       ord: [],
     },
@@ -73,6 +81,7 @@ export const STRIBER = {
       // Rettelse 6 efter prøven 28. november 2026: Måleren står i scenen (slukket), gættene står alene, og "Tænd måleren"
       // kommer efter gættet
       spørg: 'Begge sprækker er åbne igen, og over dem sidder en måler. Hvad ser den, når en elektron kommer?',
+      fokus: 'vaegge',
       gæt: {
         alene: true,
         valg: [
@@ -90,6 +99,7 @@ export const STRIBER = {
       // Bølgen går gennem begge sprækker, elektronen findes ét sted (delens kernesætning, fakta-faelder.md)
       id: 'boelgen',
       spørg: 'Nu tegner vi elektronens bølge. Hvad finder bagvæggen, når bølgen når frem?',
+      fokus: 'vaegge',
       gæt: {
         valg: [
           { tekst: 'En udtværet elektron', efter: 'Prøv det!', svar: 'Nej. Bølgen er bredt ud, men elektronen findes ét sted.' },

@@ -158,7 +158,7 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 **M3. Slut og opsamling i klodsen (F6 og afsnit 3), med Kvantefysik som den første.** ✓ *Bygget 28. november 2026 (se [kode/forloeb.md](kode/forloeb.md) og stilguiden B17). Kortet vises kun i ture med `opsamling` (Kvantefysik og knaldgassen). De andre har "Det så du" i linjen, til M7 og M8 giver dem en opsamling. Imens kortet står, er linjen skjult, og "‹" står i kortet: Så har kortet plads nok på 844×390.*
 > Spor Forløb · M3. Læs docs/plan-mindre-paa-skaermen.md afsnit 2 (F6) og 3. Lav "✓" pr. trin, kortet "Det så du" midt i scenen i to sider og feltet `opsamling`. Sæt teksten 3a ind i Kvantefysiks tur (læs faktatjekket 3c). Test i `forloeb` og `kvante-forloeb`: kortet står midt i scenen, ingen tekst over grænserne. Ejer: js/forloeb.js, style.css (forløbets blok), js/data/forloeb/kvante.js.
 
-**M4. Kvantefysik: fokus og mærkerne (punkt 3 i afsnit 4).**
+**M4. Kvantefysik: fokus og mærkerne (punkt 3 i afsnit 4).** ✓ *Bygget 29. november 2026 (se [lige-nu/kvantefysik.md](lige-nu/kvantefysik.md) og [kode/kvante.md](kode/kvante.md), stilguiden B18). Fokus på karret i trin 2 og på væggene i trin 3-6 (trin 6 også: bølgepakken kommer ind fra venstre, og et fokus på hele vejen gav ingen zoom). Mærkerne lå efter M1 kun oven i linjen på tablet.*
 > Spor Kvantefysik · M4. Læs planen afsnit 1b (Kvantefysik), 2 (F2, F3) og 4 punkt 3, og docs/kode/kvante.md. Fokus pr. trin, mærkerne uden for linjen og `mere` bag sit spørgsmål (`mereSpørg`) på telefon. Test: `kvante-forloeb` på 892×412.
 
 **M5. Panelerne i laboratorierne (F4, F5) i Værkstedet, Molekyler, Ild og Kvantefysik.**

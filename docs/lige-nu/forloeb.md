@@ -14,6 +14,6 @@
 
 **Næste fra E20:** Fund 1, 5 og 7 hører med til Serie 2 nr. 5 ([noterne](../fable/E20-ux-nyt-noter.md), afsnit 3 og 4). Grebene "Det ved jeg nu" og "Dit atom i menuen" ([E20-ux-nyt.md](../fable/E20-ux-nyt.md), "Wow" i dag) kan tages ét ad gangen bagefter, hvis I vil (noterne, afsnit 4).
 
-**Næste (nr. 15-16): M4, Kvantefysik: fokus og mærkerne** (spor Kvantefysik, jeres go er givet): prompten står i planen, afsnit 5 (ny session, Opus høj). Bagefter M5-M8 i rækkefølge (M7 og M8 giver de andre ture deres opsamling).
+**Næste (nr. 15-16): M5, panelerne i laboratorierne** (jeres go er givet, M4 er bygget 29. november 2026 i sporet Kvantefysik): prompten står i planen, afsnit 5 (ny session, Opus høj). Bagefter M6-M8 i rækkefølge (M7 og M8 giver de andre ture deres opsamling).
 
 **Spørgsmål til jer:** ingen.
