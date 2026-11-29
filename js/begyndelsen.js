@@ -325,6 +325,9 @@ function gåTil(gaa) {
   b.remove();
 }
 
+// Skilte i scenen (klodsens skilte, stilguiden B20): et punkt i scenens egen gruppe, regnet om til verden
+const iScene = (id, x, y, z) => (v) => tegning[id].gruppe.localToWorld(v.set(x, y, z));
+
 const lynKnap = { id: 'lyn', tekst: 'Lyn', kugle: 'beg-lyn', gør: () => lyn(), tæller: () => `${Math.min(kolbe.lyn, LYN_FULD)}/${LYN_FULD}` };
 // "Næste ›" før handlingen: lynene en ad gangen, så man ser vandet skifte farve
 function visLyn() {
@@ -336,6 +339,8 @@ const DEL = {
     kolbe: {
       start: () => trinStart('kolbe', 'kolbe', () => nyKolbe('miller', false)),
       knapper: [lynKnap],
+      // De gule prikker i vandet (aminosyrerne, PRIKKER i js/liv/begyndelsen.js)
+      skilte: [{ tekst: 'Aminosyrer', punkt: iScene('kolbe', 0.9, -1.7, 1.1) }],
       færdig: () => scene === 'kolbe' && kolbe.luft === 'miller' && kolbe.lyn >= LYN_FULD,
       visMig: () => visLyn(),
     },
@@ -354,6 +359,8 @@ const DEL = {
           { ...lynKnap, aktiv: () => kolbe.skiftet },
         ];
       },
+      // Kalken på bunden (inden for de 1,6, hvor kalken ligger)
+      skilte: [{ tekst: 'Kalk', punkt: iScene('kolbe', 0.2, -2.55, 0.9) }],
       færdig: () => kolbe.skiftet && kolbe.luft === 'co2' && kolbe.lyn >= LYN_FULD,
       visMig: () => {
         if (!kolbe.skiftet) skiftLuften();
@@ -365,6 +372,8 @@ const DEL = {
       get knapper() {
         return [{ id: 'dryp', tekst: 'Dryp fedtstof', gør: () => dryp(), aktiv: () => tegning.hinde.fase() === 'tom' }];
       },
+      // Midt i den største boble (BOBLER[0] i js/liv/begyndelsen.js)
+      skilte: [{ tekst: 'Vand indeni', punkt: iScene('hinde', -2.2, 0.7, 0) }],
       færdig: () => tegning.hinde.fase() === 'samlet',
       visMig: () => dryp(),
     },

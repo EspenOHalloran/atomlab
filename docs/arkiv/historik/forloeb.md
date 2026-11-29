@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): De tre første ture i Liv efter B20** ([planen](../plan-b20-ture.md), session 3):
+- **Opskriften i dig:** Svar på alle gæt, "Hvordan kan 2 meter være i cellekernen?" (trin 2) og "Hvorfor passer A kun med T?" (trin 3), Spørg i trin 2 og 4 starter med scenen ("De farvede tråde …", "Her mangler stigen tre bogstaver …"), og gør bruger knappernes ord. Skilte: "Cellekernen" (trin 1), "Helt tæt på en tråd" (trin 2), "Grønt: A" ved et trin med A (trin 3) og "Hullet" (trin 4). Gættenes `efter` gentog gør ("Drej stigen … Drej stigen …"), nu "Prøv det!".
+- **Hvad står der i opskriften?:** Svar på alle gæt, "Hvorfor lige 64?" (trin 1), skiltet "Ét ord" og Spørg om kæden over ordene (trin 3 og 5). **Trin 4 rullede på 844×390** (tre gæt og A/T/G/C på én gang): Gættet står nu alene (`alene: true`).
+- **Kopien:** Svar på alle gæt, "Hvordan mærker cellen fejlen?" (trin 3) og "Hvordan kan du så have ca. 70?" (trin 4), skiltet "Lynlåsen", og den blinkende ring i gør (trin 2). **Skiltet i scenen viste svaret på gættet i trin 4** ("I dig: under 1 pr. milliard"): Linjen kommer nu først, når fejlen er blevet siddende. Farvenøglen dækkede den nederste stige på telefonen: Den viser kun "Gammel side" og "Ny side" (bogstaverne står i scenen).
+- **Set i scenen** trin for trin på 844×390 og 768×1024: Ingen linje ruller, skiltene står inden for scenen. `js/forloeb.js` og `style.css` er ikke rørt. Faktatjek: 16 påstande, alle OK ([faktatjek-b20.md](../fakta-liv/faktatjek-b20.md)).
+
 **Senest lavet (29. november 2026): Ild og knaldgassen efter B20** ([planen](../plan-b20-ture.md), session 2):
 - **Hvad brænder egentlig?:** "Hvorfor bytter de partnere?" i trin 3 (de nye par sidder fastere, og det, der er til overs, er varmen), Spørg i trin 3 og 4 starter med scenen ("Helt tæt på: stearin og oxygen fra luften.", "de orange prikker"), og gør i trin 3 bruger navnene over molekylerne ("Træk de tre O₂ hen til stearinen"). Skilte: "Tændstikken" og "Vægen" (trin 1), "Skeen" og under Så "Dug: små dråber vand" (trin 2) og "Orange: varme" (trin 4).
 - **Hvor kommer varmen fra?:** Så i trin 2 slutter med navnet "Det er en kædereaktion.", trin 3 fik "Hvordan bliver forskellen til fart?" (det nye molekyle ryster og deler rystelsen ud som fart), og trin 1 har skiltene "H₂: hydrogen" og "O₂: oxygen", der følger molekylerne.

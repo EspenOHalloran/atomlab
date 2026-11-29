@@ -23,51 +23,58 @@ export const FEJLEN = {
   trin: [
     {
       id: 'voks',
-      spørg: 'En bakterie deler sig hvert 20. minut. Hvor mange er der efter 10 timer?',
+      // B20 (29. november 2026): Spørg starter med scenen, gør med skiltets ord ("det lyse felt"), skiltet "Gul: en fejl" i Så
+      spørg: 'Pladen har mad. En bakterie deler sig hvert 20. minut. Hvor mange efter 10 timer?',
       gæt: {
         valg: [
-          { tekst: '30', efter: 'Sæt en bakterie på pladen.', svar: 'Det er antallet af delinger. Men hver deling fordobler antallet.' },
-          { tekst: 'Ca. 1.000', efter: 'Sæt en bakterie på pladen.', svar: 'Over 1.000 var der allerede efter 3 timer og 20 minutter.' },
-          { tekst: 'Over en milliard', efter: 'Sæt en bakterie på pladen.', svar: 'Rigtigt: 30 fordoblinger giver over en milliard.' },
+          { tekst: '30', efter: 'Prøv det!', svar: 'Det er antallet af delinger. Men hver deling fordobler antallet.' },
+          { tekst: 'Ca. 1.000', efter: 'Prøv det!', svar: 'Over 1.000 var der allerede efter 3 timer og 20 minutter.' },
+          { tekst: 'Over en milliard', efter: 'Prøv det!', svar: 'Rigtigt: 30 fordoblinger giver over en milliard.' },
         ],
       },
-      gør: 'Sæt en bakterie på pladen.',
+      gør: 'Sæt en bakterie i det lyse felt.',
       så: 'Over en milliard, hvis der er mad nok. Hver deling er en kopi, og nogle få kopier har en fejl.',
       ord: [],
     },
     {
       id: 'kant',
-      spørg: 'Det mørke bånd har antibiotika: medicin mod bakterier. Hvad sker der ved kanten?',
+      // B20: kanten er en hvid streg i scenen (sætStreg i js/liv/plade.js), og gør bruger samme ord
+      spørg: 'Det første bånd (×3) har antibiotika: medicin mod bakterier. Hvad sker der ved kanten?',
       gæt: {
         valg: [
-          { tekst: 'Alle stopper', efter: 'Tryk på det sted, hvor de bryder igennem.', svar: 'Næsten: Kun nogle få kom igennem.' },
-          { tekst: 'De vænner sig til den', efter: 'Tryk på det sted, hvor de bryder igennem.', svar: 'Ingen af dem blev bedre til at tåle den. Det var nogle få, der allerede kunne.' },
-          { tekst: 'Nogle få kommer igennem', efter: 'Tryk på det sted, hvor de bryder igennem.', svar: 'Ja: de få med en fejl, og så deres efterkommere.' },
+          { tekst: 'Alle stopper', efter: 'Prøv det!', svar: 'Næsten: Kun nogle få kom igennem.' },
+          { tekst: 'De vænner sig til den', efter: 'Prøv det!', svar: 'Ingen af dem blev bedre til at tåle den. Det var nogle få, der allerede kunne.' },
+          { tekst: 'Nogle få kommer igennem', efter: 'Prøv det!', svar: 'Ja: de få med en fejl, og så deres efterkommere.' },
         ],
       },
-      gør: 'Tryk på det sted, hvor de bryder igennem.',
+      gør: 'Tryk ved kanten (den hvide streg), hvor de bryder igennem.',
       // Drejebogen sagde "Én havde en fejl", men pladen viser ofte to-tre grene (som i forsøget: "multiple coexisting lineages")
       så: 'Næsten alle stopper. Kun de få med en fejl, der beskytter dem, kommer igennem, og deres efterkommere vokser videre.',
       ord: ['antibiotika'],
     },
     {
       id: 'grene',
-      spørg: 'Næste bånd er ti gange stærkere, og det næste igen. Kan de blive ved?',
+      spørg: 'Hvert nyt bånd er ti gange stærkere: ×30, ×300, ×3.000. Kan de blive ved?',
       gør: 'Tryk på hver ny gren, der bryder igennem, til de når det sidste bånd.',
-      så: 'Fejl oven på fejl. I det rigtige forsøg nåede de båndet med 3.000 gange så meget medicin på ca. 10 dage.',
+      // Resultat, så hvorfor (farverne i scenen er antallet af fejl, B20). Baym m.fl. 2016: ca. 10 dage med trimethoprim til ×3.000
+      så: 'Ja, med en fejl mere i hver ny gren (se farverne). I det rigtige forsøg tog det ca. 10 dage.',
       ord: [],
     },
     {
       id: 'tilfaeldig',
-      spørg: 'Var det medicinen, der fik bakterierne til at ændre sig?',
+      // Scenens sætning siger ikke svaret: De gule prikker under Ingen medicin er beviset, og dem finder man i gør
+      spørg: 'Bakterierne nåede ×3.000. Var det medicinen, der fik dem til at ændre sig?',
       gæt: {
         valg: [
-          { tekst: 'Ja', efter: 'Find en bakterie med fejlen, der aldrig har rørt medicinen, og tryk på den.', svar: 'Det tror mange. Men fejlene var der, før medicinen kom.' },
-          { tekst: 'Nej', efter: 'Find en bakterie med fejlen, der aldrig har rørt medicinen, og tryk på den.', svar: 'Rigtigt: Fejlene kom af sig selv.' },
+          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Det tror mange. Men fejlene var der, før medicinen kom.' },
+          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Rigtigt: Fejlene kom af sig selv.' },
         ],
       },
-      gør: 'Find en bakterie med fejlen, der aldrig har rørt medicinen, og tryk på den.',
-      så: 'Nej. Fejlene kom tilfældigt. Medicinen afgjorde kun, hvem der kom videre. Det hedder naturligt udvalg.',
+      gør: 'Tryk på en gul prik under Ingen medicin.',
+      så: 'Nej. Den prik fik sin fejl uden medicin: Fejlene kommer tilfældigt. Medicinen afgør kun, hvem der kommer videre. Det hedder naturligt udvalg.',
+      // Det svære (B20): hvordan tilfældige fejl kan give bakterier, der passer til medicinen
+      mereSpørg: 'Hvordan kan tilfældige fejl gøre dem bedre?',
+      mere: 'Fejlene kommer i alle retninger, og de fleste hjælper ikke. Men i et bånd får kun de få med en fejl, der beskytter, efterkommere, og de arver fejlen. Sådan samler de fejl, der hjælper, sig op, gren for gren, som du så på pladen.',
       ord: ['naturligt-udvalg'],
     },
   ],

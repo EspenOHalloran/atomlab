@@ -31,6 +31,13 @@ tjek('teksterne: fire trin og skabelonens grænser, mindst to gæt med svar, pan
   && FORLØB.includes(FEJLEN) && /Næste tur: Fejlen, der hjalp/.test(kopienVeje) && !/livForaeldre/.test(kopienVeje) && (kopienVeje.match(/tekst:/g) ?? []).length <= 3,
   JSON.stringify({ lange: lange.map((t) => t.id), uden }));
 
+// Stilguiden B20 (29. november 2026): alle gæt har et svar, og efter gentager ikke gør, "Hvorfor …?" har sit spørgsmål og
+// højst tre sætninger (ved naturligt udvalg i trin 4), og gør i trin 2 bruger stregens ord
+const b20 = FEJLEN.trin.filter((t) => (t.gæt && t.gæt.valg.some((v) => !v.svar || v.efter === t.gør))
+  || (t.mere && (!/\?$/.test(t.mereSpørg ?? '') || sætninger(t.mere) > 3))).map((t) => t.id);
+tjek('B20: alle gæt har et svar (efter gentager ikke gør), trin 4 har "Hvorfor …?" med højst tre sætninger, og trin 2 peger på den hvide streg',
+  !b20.length && FEJLEN.trin[3].mere && /hvide streg/.test(FEJLEN.trin[1].gør), JSON.stringify(b20));
+
 const kør = (lag, frø) => {
   const m = lavPlade({ kol: 70, rækker: 70, lag, frø });
   m.sæt(3, 35);
@@ -72,17 +79,20 @@ await page.click('#livForløbFejlen');
 await page.waitForFunction(() => atomlabTest.liv.forløb.kører() === 'fejlen', null, { timeout: 20000 });
 await page.click('#liv .fl-gæt >> nth=2');
 await stille();
-const søjler = await T(() => atomlabTest.liv.fejlenKol()); // 70 med LAV_KVALITET og 100 ellers: punkterne regnes i andele
+const søjler = await T(() => atomlabTest.liv.fejlenKol());
+const stregTrin1 = (await F()).streg; // 70 med LAV_KVALITET og 100 ellers: punkterne regnes i andele
 await tryk(søjler * 0.5, søjler * 0.5);
 const iBånd = { frø: (await F()).frø, vink: await vink() };
 await tryk(søjler * 0.08, søjler * 0.5);
 await spol(9);
 await fase('så');
 let f = await F();
+const skilte1 = await T(() => atomlabTest.liv.forløb.skilte());
 await page.screenshot({ path: `${UD}/1-feltet.png` });
-tjek('trin 1: et tryk i et bånd giver et vink, et tryk i feltet uden medicin sætter bakterien, feltet fyldes, og skiltet siger "over en milliard"',
-  !iBånd.frø && /lyse felt/.test(iBånd.vink) && f.frø && f.andel >= 0.999 && /over en milliard/.test(f.skilt),
-  JSON.stringify({ iBånd, frø: f.frø, andel: f.andel, skilt: f.skilt }));
+tjek('trin 1: et tryk i et bånd giver et vink, et tryk i feltet uden medicin sætter bakterien, feltet fyldes, skiltet siger "over en milliard", og under Så står "Gul: en fejl" i scenen (ingen hvid streg endnu)',
+  !iBånd.frø && /lyse felt/.test(iBånd.vink) && f.frø && f.andel >= 0.999 && /over en milliard/.test(f.skilt) && !stregTrin1
+  && skilte1.length === 1 && skilte1[0].tekst === 'Gul: en fejl' && skilte1[0].inden,
+  JSON.stringify({ iBånd, frø: f.frø, andel: f.andel, skilt: f.skilt, stregTrin1, skilte1 }));
 
 // Trin 2: et tryk ved kanten, før nogen er igennem, tæller ikke. Bagefter tæller et tryk ved grenen (målet er rundt)
 await page.click('#liv .fl-næste');
@@ -90,7 +100,7 @@ await page.waitForFunction(() => atomlabTest.liv.forløb.fase() === 'gæt', null
 await page.click('#liv .fl-gæt >> nth=2');
 await page.waitForTimeout(300);
 await tryk(søjler * 0.21, søjler * 0.5);
-const før = { fundet: (await F()).fundet, vink: await vink() };
+const før = { fundet: (await F()).fundet, vink: await vink(), streg: (await F()).streg };
 await spol(6);
 f = await F();
 const g1 = f.grene.find((g) => g.område === 1);
@@ -98,8 +108,8 @@ if (g1) await tryk(g1.k + 2, g1.j);
 await fase('så').catch(() => {});
 f = await F();
 const svar2 = await T(() => document.querySelector('#liv .fl-svar')?.textContent ?? '');
-tjek('trin 2: et tryk ved kanten, før nogen er igennem, giver et vink, en gren bryder ind i det første bånd, og et tryk ved den tæller (gættet får sit svar)',
-  !før.fundet.length && /Vent lidt/.test(før.vink) && g1 && f.fundet.includes(1) && /efterkommere/.test(svar2), JSON.stringify({ før, g1, fundet: f.fundet, svar2 }));
+tjek('trin 2: kanten er en hvid streg, et tryk ved kanten, før nogen er igennem, giver et vink, en gren bryder ind i det første bånd, og et tryk ved den tæller (gættet får sit svar, og stregen går ud)',
+  før.streg && !før.fundet.length && /Vent lidt/.test(før.vink) && g1 && f.fundet.includes(1) && !f.streg && /efterkommere/.test(svar2), JSON.stringify({ før, g1, fundet: f.fundet, streg: f.streg, svar2 }));
 
 // Trin 3: hver ny gren findes en ad gangen, til de når det sidste bånd
 await page.click('#liv .fl-næste');

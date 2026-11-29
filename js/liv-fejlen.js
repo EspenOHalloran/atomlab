@@ -41,6 +41,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
     tegning.vis(s.m);
     tegning.sætRinge([]);
     tegning.sætPuls(false);
+    tegning.sætStreg(false);
   }
 
   // Turens trin bygger videre på det forrige. Kommer man et andet sted fra (‹ eller prikkerne), bygges pladen forfra
@@ -102,6 +103,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
     s.fundet.add(g.område);
     lyd.proton();
     sætRinge();
+    if (trin === 'kant') tegning.sætStreg(false);
     if (trin === 'grene') {
       const n = [2, 3, 4].filter((o) => s.fundet.has(o)).length;
       forløbVink(n < 3 ? `Gren ${n} af 3: ind i båndet med ${tekstBånd(g.niveau)}. Hold øje med det næste.` : '');
@@ -144,7 +146,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
       lyd.klik();
       const fundne = m.nærmest(f.k, f.j, R, (x) => s.fundet.has(m.område[x]) && m.område[x] > 0);
       if (fundne != null && trin === 'grene') forløbVink('Den gren har du fundet. Hold øje med kanten af det næste bånd.');
-      else if (!m.grene.some((g) => mulige.includes(g.område) && !s.fundet.has(g.område))) forløbVink('Vent lidt, og hold øje med kanten af det mørke bånd.');
+      else if (!m.grene.some((g) => mulige.includes(g.område) && !s.fundet.has(g.område))) forløbVink(trin === 'kant' ? 'Vent lidt, og hold øje med den hvide streg.' : 'Vent lidt, og hold øje med kanten af det næste bånd.');
       else forløbVink('Find det sted, hvor farvede prikker bryder ind i et nyt bånd.');
       return true;
     }
@@ -155,8 +157,8 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
         return true;
       }
       lyd.klik();
-      if (felt.niveau > 0) forløbVink('Den har rørt medicinen. Find en farvet prik i feltet uden medicin.');
-      else forløbVink('Den prik har ingen fejl. Find en farvet prik i feltet uden medicin.');
+      if (felt.niveau > 0) forløbVink('Den har rørt medicinen. Tryk på en gul prik under Ingen medicin.');
+      else forløbVink('Den prik har ingen fejl. Tryk på en gul prik under Ingen medicin.');
       return true;
     }
     if (lab) {
@@ -197,7 +199,27 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
   function start(id) {
     rydBeskeder();
     trin = id;
+    tegning.sætStreg(false);
     vis();
+  }
+
+  // Skiltet "Gul: en fejl" i trin 1 (stilguiden B20): en bakterie med en fejl i feltet uden medicin, så tæt på feltets
+  // midte som muligt (så skiltet står over pladen og ikke ved kanten). Findes én gang pr. plade.
+  function gulPrik(v) {
+    if (s && s.gul === undefined) {
+      const m = s.m;
+      let bedst = null;
+      let afstand = Infinity;
+      for (let i = 0; i < m.n; i++) {
+        if (m.niveau[i] !== 0 || m.r[i] !== 1) continue;
+        const k = i % kol;
+        const d = (k - kol * 0.1) ** 2 + ((i - k) / kol - kol * 0.5) ** 2;
+        if (d < afstand) [bedst, afstand] = [i, d];
+      }
+      s.gul = bedst;
+    }
+    const i = s?.gul ?? Math.round(kol / 2) * kol + Math.round(kol * 0.1);
+    return tegning.punkt(i % kol, Math.floor(i / kol), v);
   }
 
   const del = {
@@ -209,6 +231,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
           s.nr = 1;
           tegning.sætSkilt({ tekst: 'Sæt en bakterie i det lyse felt' });
         },
+        skilte: [{ tekst: 'Gul: en fejl', punkt: gulPrik }],
         knapper: [{ id: 'sæt', tekst: 'Sæt en bakterie ›', gør: () => sæt(Math.round(kol * 0.05), Math.round(kol / 2)), aktiv: () => Boolean(s) && !s.m.frø }],
         færdig: () => s.m.andelFelt() >= 0.999,
         visMig: () => {
@@ -224,6 +247,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
           s.auto = false;
           s.m.åbn(1);
           tegning.sætSkilt({ bånd: true });
+          tegning.sætStreg(!s.fundet.has(1)); // kanten, trinet spørger om (gør: "ved kanten (den hvide streg)")
         },
         færdig: () => s.fundet.has(1),
         visMig: () => {
@@ -392,7 +416,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
     test: () => (s ? {
       trin, lab, spring, nr: s.nr, frø: s.m.frø, andel: s.m.andelFelt(), antal: s.m.antal(), tid: s.m.tid,
       maks: s.m.maks, længst: s.m.længst(), fundet: [...s.fundet].sort(), fejl: s.fejl, medFejl: s.m.medFejlIFelt(),
-      grene: s.m.grene.map((g) => ({ område: g.område, k: g.k, j: g.j })), skilt: tegning.skilt(), stjerne: s.stjerne,
+      grene: s.m.grene.map((g) => ({ område: g.område, k: g.k, j: g.j })), skilt: tegning.skilt(), stjerne: s.stjerne, streg: tegning.streg(),
       // En bakterie med en fejl i feltet uden medicin og en uden (til at trykke på i testen)
       medFejlFelt: (() => { for (let i = 0; i < s.m.n; i++) if (s.m.niveau[i] === 0 && s.m.r[i] > 0) return { k: i % kol, j: Math.floor(i / kol) }; return null; })(),
       // (langt nok fra alle med en fejl til, at et tryk dér ikke tæller)

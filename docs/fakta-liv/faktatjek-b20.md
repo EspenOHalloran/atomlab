@@ -22,3 +22,26 @@
 | 16 | Skiltet i Kopien: "I dig: under 1 pr. milliard." står først efter gættet i trin 4 | Ingen ny påstand (svaret på gættet stod før i scenen, stilguiden B13) | [dna-opskriften.md](dna-opskriften.md), afsnit 4 |
 
 Ingen nye fælder.
+
+## Session 4: Fejlen, der hjalp, og Begyndelsen (29. november 2026)
+
+*Kun de nye eller ændrede påstande ([plan-b20-ture.md](../plan-b20-ture.md), session 4). Fælderne i [fakta-faelder-liv.md](../erfaringer/fakta-faelder-liv.md) og [fakta-faelder.md](../erfaringer/fakta-faelder.md) er læst først. Tjekket af Opus selv (14 påstande).*
+
+| # | Påstand (tur, trin) | Vurdering | Kilde |
+|---|---|---|---|
+| 1 | Pladen har mad (Fejlen 1) | OK | Baym m.fl. 2016: agar med næring (MEGA-pladen), [fakta-liv.md](../fakta-liv.md) |
+| 2 | Det første bånd (×3) har antibiotika (Fejlen 2) | OK | Baym m.fl. 2016: båndene 3, 30, 300 og 3.000 gange (fælden "MEGA-pladen") |
+| 3 | Ja, med en fejl mere i hver ny gren (se farverne) (Fejlen 3) | OK som modellens: "se farverne" peger på pladen, hvor farven er antallet af fejl. I forsøget kom modstanden også trin for trin (Baym m.fl. 2016) | `js/data/liv/plade.js` |
+| 4 | I det rigtige forsøg tog det ca. 10 dage (Fejlen 3) | OK | Baym m.fl. 2016 (ca. 10 dage med trimethoprim, fælden "MEGA-pladen") |
+| 5 | Bakterierne nåede ×3.000 (Fejlen 4) | OK | Det, man lige har set i trin 3, og forsøget |
+| 6 | Den prik fik sin fejl uden medicin: Fejlene kommer tilfældigt. Medicinen afgør kun, hvem der kommer videre (Fejlen 4) | OK | Luria og Delbrück 1943, fælden "Bakterier vænner sig til antibiotika" |
+| 7 | De fleste fejl hjælper ikke, og de få med en fejl, der beskytter, får efterkommere og arver fejlen (Fejlen 4, `mere`) | OK | Wikipedia "Neutral theory of molecular evolution" (de fleste nye mutationer er skadelige eller neutrale, gode er sjældne). En undersøgelse fra maj 2026 (Zhang, University of Michigan) finder over 1 % gode, stadig få |
+| 8 | Med kalk i vandet farves det igen (Begyndelsen 2) | OK | Cleaves m.fl. 2008 via Wikipedia "Miller–Urey experiment" ([begyndelsen.md](begyndelsen.md), linje 133) |
+| 9 | Byggestenene er også fundet i sten fra rummet (Begyndelsen 2) | OK (stod der før som "findes også") | Murchison og Bennu (NASA 29. januar 2025), [begyndelsen.md](begyndelsen.md) |
+| 10 | Lynet laver også stoffer, der ødelægger aminosyrerne igen. Med kalk og lidt C-vitamin blev der mange flere. Havet kan have virket på samme måde, mener forskerne (Begyndelsen 2, `mere`) | OK (ret sikker) | Wikipedia om Cleaves 2008: "nitrites, which destroy amino acids", "added calcium carbonate to buffer … and ascorbic acid to inhibit oxidation, yields … greatly increased", "seawater would likely still be buffered". Bevidst ikke "holder vandet fra at blive surt" (står ikke i kilden) |
+| 11 | Vandmolekylerne holder fast i hinanden, og halerne er i vejen, så de bliver skubbet sammen (Begyndelsen 3, `mere`) | OK som forenkling | [begyndelsen.md](begyndelsen.md) afsnit 7 (den hydrofobe effekt, LibreTexts), samme ord som dér |
+| 12 | Et fladt lag har kanter, hvor halerne rører vandet, så det krummer og lukker sig til en boble (Begyndelsen 3, `mere`) | OK | Max Planck-instituttet (mpikg.mpg.de, arkiv 484): "to avoid bilayer edges, … a single bilayer closes up into a unilamellar vesicle", og PMC1304341 (kanter fjernes ved lukkede vesikler) |
+| 13 | RNA kan både bære en opskrift og arbejde som et værktøj, og mange forskere tror, at det første liv brugte RNA til begge dele (Begyndelsen 4, `mere`) | OK | Nobelprisen i kemi 1989 (RNA kan katalysere), RNA-verdenen i [begyndelsen.md](begyndelsen.md) afsnit 6. "Mange", ikke "alle" |
+| 14 | Kan det (et lille RNA) kopiere sig selv uden proteiner? Næsten (Begyndelsen 4) | OK | QT45 (Gianni m.fl. 2026): et RNA-enzym uden proteiner, men med byggestykker fra forskerne, og Så siger "med forskernes hjælp" |
+
+Kilder fra nettet: [Max Planck (mpikg.mpg.de)](https://www.mpikg.mpg.de/rl/P/archive/484.pdf), [PMC1304341](https://pmc.ncbi.nlm.nih.gov/articles/PMC1304341), [Wikipedia "Neutral theory"](https://en.wikipedia.org/wiki/Neutral_theory_of_molecular_evolution), [ScienceDaily maj 2026](https://www.sciencedaily.com/releases/2026/05/260529030329.htm). Ingen nye fælder.
