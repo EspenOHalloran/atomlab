@@ -124,6 +124,8 @@ await page.click('#kosmos .tur-slut .fl-vej >> nth=2');
 tjek('"Er det målt?" viser kortet', (await E(() => atomlabTest.hvorfor.vist())) === HVORFOR.tidMaalt.spørgsmål);
 // Vejen "Hvordan kan det ske?" starter forløb 2 (jeres valg 13. november 2026). Springes det over, er Styr og
 // panelerne tilbage (som efter "Leg frit")
+await page.keyboard.press('Escape'); // (kortet med svaret står oven i "Det så du")
+await page.waitForTimeout(200);
 await page.click('#kosmos .tur-slut .fl-vej >> nth=0');
 await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.kørerForløb?.() === 'hvordan-kan-det-ske', null, { timeout: 10000 });
 tjek('"Hvordan kan det ske?" starter forløb 2 i fænomenet af samme navn', (await page.textContent('#kosmosNavn')) === 'Hvordan kan det ske?' && (await E(() => atomlabTest.kosmos.fænomen().forløb.trin())) === 'kast');
