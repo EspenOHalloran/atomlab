@@ -238,6 +238,7 @@ export function lavNær(ctx) {
   return {
     get drejer() { return tilstand === 'hul' || tilstand === 'tone'; },
     egetKamera: false,
+    iLag: linse.materialer, // (linsens billede tegnes i et lag for sig: shaderne på forhånd, js/gaader/scene.js)
     trin,
     opdater,
     // Et tryk under flyvningen hen mod horisonten springer den over

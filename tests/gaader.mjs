@@ -740,6 +740,26 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await fb.close();
 }
 
+// Shaderne på forhånd (Småting · Ydelse, 29. november 2026): Kan browseren oversætte i baggrunden, er kortets scene skjult,
+// til shaderne er klar (højst VENT_SHADERE s), og vises så. Testbrowseren kan ikke, så her lader vi, som om den kan: Dens
+// programmer bliver aldrig "klar", så ventetiden løber ud. Scenens fil hentes, når flyvningen ind starter.
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
+  await vent(page, påSkinne, null, 15000);
+  await page.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const e = verden.renderer.extensions;
+    const har = e.has.bind(e);
+    e.has = (n) => n === 'KHR_parallel_shader_compile' || har(n);
+  });
+  await page.click('#gaaderInd');
+  const hentet = await vent(page, () => !atomlabTest.gaader.vist() && performance.getEntriesByType('resource').some((r) => r.name.endsWith('/js/gaader/antistof.js')), null, 1000);
+  const skjult = await vent(page, () => atomlabTest.gaader.scene()?.klar() && !atomlabTest.gaader.scene().vist(), null, 15000);
+  const vist = await vent(page, () => atomlabTest.gaader.scene()?.vist(), null, 4000);
+  tjek('shaderne på forhånd: scenens fil hentes under flyvningen ind, og scenen er skjult, til shaderne er klar, og vises så', hentet && skjult && vist, JSON.stringify({ hentet, skjult, vist }));
+  await ctx.close();
+}
+
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.join('\n'));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);
