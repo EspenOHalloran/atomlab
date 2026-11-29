@@ -22,25 +22,31 @@ export const OPSKRIFTEN = {
   trin: [
     {
       id: 'celle',
-      spørg: 'Her er en af dine celler. Opskriften ligger i den violette kugle. Tryk på den.',
-      gør: 'Zoom ind mod den violette kugle, eller tryk på den.',
+      // B20 (29. november 2026): Spørg siger, hvad scenen viser, og gør bruger knappens ord. Navnet kommer i Så og som
+      // skiltet "Cellekernen" (js/liv.js)
+      spørg: 'Her er en af dine celler, meget forstørret. Opskriften på dig ligger i den violette kugle.',
+      gør: 'Tryk på den violette kugle, eller på Zoom ind.',
       så: 'Det er cellekernen. Her ligger opskriften på dig.',
       ord: ['celle', 'cellekerne'],
     },
     {
       id: 'traade',
-      spørg: 'Opskriften er lange, tynde tråde. Hvor lange er de, hvis du trækker dem ud?',
+      spørg: 'De farvede tråde i cellekernen er opskriften. Hvor lange er de, hvis du trækker dem ud?',
       gæt: {
         valg: [
-          { tekst: 'Som en fingernegl', efter: 'Tryk på en tråd for at komme helt tæt på.' },
-          { tekst: 'Som din finger', efter: 'Tryk på en tråd for at komme helt tæt på.' },
-          { tekst: 'Ca. 2 meter', efter: 'Tryk på en tråd for at komme helt tæt på.' },
+          { tekst: 'Som en fingernegl', efter: 'Prøv det!', svar: 'Nej, langt længere.' },
+          { tekst: 'Som din finger', efter: 'Prøv det!', svar: 'Nej, langt længere.' },
+          { tekst: 'Ca. 2 meter', efter: 'Prøv det!', svar: 'Ja.' },
         ],
       },
-      gør: 'Tryk på en tråd for at komme helt tæt på.',
+      gør: 'Tryk på en tråd, eller på Kom helt tæt på.',
       // Ikke "i næsten hver celle": De fleste celler målt i antal er røde blodlegemer uden cellekerne (Fable E5, fælden i
       // docs/erfaringer/fakta-faelder-liv.md). 6,1 mia. basepar × 0,34 nm = 2,07 m.
       så: 'Ca. 2 meter, i hver celle med en cellekerne! Trådene hedder kromosomer. De er lange stykker DNA.',
+      // B20: det svære (2 m i en kerne på ca. 6 µm). DNA er 2 nm bredt (OpenStax 14-2) og viklet om histoner
+      // (Wikipedia "Nucleosome"). Faktatjekket i docs/fakta-liv/faktatjek-b20.md
+      mereSpørg: 'Hvordan kan 2 meter være i cellekernen?',
+      mere: 'Kernen er kun ca. 6 tusindedele af en millimeter bred, men tråden er meget tyndere: ca. 2 milliontedele af en millimeter. Den er viklet om små kugler af protein, som tråd på en spole, og spolerne er pakket tæt sammen.',
       ord: ['kromosom', 'dna'],
     },
     {
@@ -48,19 +54,25 @@ export const OPSKRIFTEN = {
       spørg: 'Tråden er en snoet stige. Hvert trin er to bogstaver. Hvad står over for A?',
       gæt: {
         valg: [
-          { tekst: 'Altid T', efter: 'Drej stigen, og tryk på et trin med et grønt A.' },
-          { tekst: 'Det skifter', efter: 'Drej stigen, og tryk på et trin med et grønt A.' },
+          { tekst: 'Altid T', efter: 'Prøv det!', svar: 'Ja, hver gang.' },
+          { tekst: 'Det skifter', efter: 'Prøv det!', svar: 'Nej, der står altid T.' },
         ],
       },
-      gør: 'Drej stigen, og tryk på et trin med A.',
+      // "et grønt A" som skiltet "Grønt: A" ved et trin med A (js/liv.js)
+      gør: 'Drej stigen, og tryk på et trin med et grønt A.',
       // "altid": G og T kan godt holde lidt sammen (en af de fejl, der kan ske ved kopien). Det står i "Ærligt talt".
       så: 'A står altid over for T, og G står altid over for C. Der er kun de fire bogstaver i DNA.',
+      // B20: hvorfor parrene (store og små baser, 2 og 3 hydrogenbindinger, docs/fakta-liv/dna-stigen.md). "Passer dårligt",
+      // ikke "kan ikke": G–T kan sidde skævt (fælden i docs/erfaringer/fakta-faelder-liv.md)
+      mereSpørg: 'Hvorfor passer A kun med T?',
+      mere: 'A og G er store, T og C er små, og et trin med en stor og en lille passer præcis i stigens bredde. A og T holder fast i hinanden med to små bindinger, G og C med tre. Andre par passer dårligt.',
       ord: [],
     },
     {
       id: 'byg',
-      spørg: 'Kan du bygge den anden side selv? Vælg bogstavet, der passer til det, der lyser.',
-      gør: 'Byg de tre sidste trin.',
+      spørg: 'Her mangler stigen tre bogstaver på den ene side. Kan du bygge dem?',
+      // "hullet" som skiltet i scenen (js/liv.js)
+      gør: 'Vælg det bogstav, der passer i hullet, der blinker.',
       så: null, // det sidste trin slutter med "Det så du", og forklaringen står i slutTekst (js/liv.js)
       ord: [],
     },

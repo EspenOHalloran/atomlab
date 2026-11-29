@@ -311,6 +311,14 @@ export class DnaStige {
     return bedst;
   }
 
+  // Et punkt på trin k i verdens koordinater (skiltene i forløbet): f = 0 ved sukkeret i streng I, 1 ved streng II
+  trinPunkt(k, f, ud = new THREE.Vector3()) {
+    const t = this.stige?.trin[k];
+    if (!t) return this.gruppe.localToWorld(ud.set(0, 0, 0));
+    iVerden(t.sukkerI, ud).lerp(iVerden(t.sukkerII, tP2), f);
+    return this.gruppe.localToWorld(ud);
+  }
+
   // Lyser trin k op med bogstaverne ved siden af (k = -1 slukker)
   fremhæv(k) {
     this.valgt = k >= 0 && k < this.bygget ? k : -1;

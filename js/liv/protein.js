@@ -153,11 +153,12 @@ function skiltMat(tegn, lys) {
   return m;
 }
 
-// Skiltet i kopien (fra trin 3 i turen og i "Leg frit"): to linjer på ét kanvas
-function lavKopiSkilt() {
+// Skiltet i kopien (fra trin 3 i turen og i "Leg frit"): to linjer på ét kanvas. kort: kun den første linje (turen
+// indtil Så i trin 4, for den anden linje er svaret på gættet "Hvor tit slipper en fejl igennem?", stilguiden B13)
+function lavKopiSkilt(kort = false) {
   const c = document.createElement('canvas');
   c.width = 1024;
-  c.height = 196;
+  c.height = kort ? 126 : 196;
   const g = c.getContext('2d');
   g.fillStyle = 'rgba(10, 16, 40, 0.82)';
   g.strokeStyle = 'rgba(255, 138, 61, 0.9)';
@@ -171,12 +172,16 @@ function lavKopiSkilt() {
   g.textBaseline = 'middle';
   g.fillStyle = '#ffffff';
   g.font = '700 56px system-ui, sans-serif';
-  g.fillText('Her: ca. 1 fejl pr. 30 bogstaver.', c.width / 2, 66);
-  g.fillStyle = '#ffd2b0';
-  g.fillText('I dig: under 1 pr. milliard.', c.width / 2, 136);
+  g.fillText('Her: ca. 1 fejl pr. 30 bogstaver.', c.width / 2, kort ? c.height / 2 : 66);
+  if (!kort) {
+    g.fillStyle = '#ffd2b0';
+    g.fillText('I dig: under 1 pr. milliard.', c.width / 2, 136);
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
+  const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
+  m.userData.højde = 1.6 * (c.height / 196); // samme skrift i begge
+  return m;
 }
 
 // En budbringer (tRNA): en stilk med en arm, tre baser i bunden og aminosyren på toppen
@@ -254,7 +259,8 @@ export class ProteinTegning {
     this.lynlås = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), hindeMateriale(0xc59cff, 1.4));
     this.lynlås.scale.set(0.85, 1.3, 0.85);
     this.lynlås.visible = false;
-    this.kopiSkilt = new THREE.Sprite(lavKopiSkilt());
+    this.kopiSkiltMat = { hel: lavKopiSkilt(), kort: lavKopiSkilt(true) };
+    this.kopiSkilt = new THREE.Sprite(this.kopiSkiltMat.hel);
     this.kopiSkilt.renderOrder = 5;
     this.kopiSkilt.scale.set(8.4, 1.6, 1);
     this.kopiSkilt.visible = false;
@@ -852,6 +858,8 @@ export class ProteinTegning {
       this.lynlås.material.uniforms.uOpacitet.value = this.synlighed;
     }
     this.kopiSkilt.visible = Boolean(kopi?.skilt) && this.synlighed > 0.05;
+    this.kopiSkilt.material = this.kopiSkiltMat[kopi?.skilt === 'kort' ? 'kort' : 'hel'];
+    this.kopiSkilt.scale.y = this.kopiSkilt.material.userData.højde;
     this.kopiSkilt.position.set(0, KOPI_SKILT_Y, 0);
     this.kopiSkilt.material.opacity = this.synlighed;
 

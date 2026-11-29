@@ -28,15 +28,18 @@ export const ORDENE = {
       spørg: 'Cellen læser tre bogstaver ad gangen: ét ord. Hvor mange ord kan fire bogstaver give?',
       gæt: {
         valg: [
-          { tekst: '12', efter: 'Tryk på et ord i opskriften.' },
-          { tekst: '64', efter: 'Tryk på et ord i opskriften.' },
-          { tekst: '444', efter: 'Tryk på et ord i opskriften.' },
+          { tekst: '12', efter: 'Prøv det!', svar: 'Nej, mange flere.' },
+          { tekst: '64', efter: 'Prøv det!', svar: 'Ja.' },
+          { tekst: '444', efter: 'Prøv det!', svar: 'Nej, færre.' },
         ],
       },
-      gør: 'Tryk på et ord i opskriften.',
+      gør: 'Tryk på et ord i opskriften.', // skiltet "Ét ord" står over ord 2 (js/liv-ordene.js)
       // 4 × 4 × 4 = 64. 61 betyder en aminosyre, og TAA, TAG og TGA betyder stop (Fable E5: ellers kommer stoppet som
       // en overraskelse i trin 3)
       så: '64 ord. 61 af ordene betyder en byggesten, og 3 betyder stop. Byggestenene hedder aminosyrer.',
+      // B20: hvorfor 64 (4 × 4 × 4), plan-b20-ture.md afsnit 2
+      mereSpørg: 'Hvorfor lige 64?',
+      mere: 'Det første bogstav kan være et af fire. Til hvert af dem kan det andet være et af fire, så der er 16 par, og til hvert par kan det tredje være et af fire. 4 × 4 × 4 = 64.',
       ord: ['aminosyre'],
     },
     {
@@ -44,18 +47,18 @@ export const ORDENE = {
       fokus: 'start', // kameraet går tæt på de første fem ord, så bogstaverne kan læses (js/liv-ordene.js, FOKUS_ORD)
       // ATG er start-ordet og giver methionin, den første byggesten (den klippes af senere, det står under "Vil du vide mere?")
       spørg: 'Nu er du cellen. ATG betyder start og den første byggesten. Slå de næste ord op.',
-      gør: 'Find ordet, der lyser, i ordbogen.',
+      gør: 'Find ordet, der lyser hvidt, i ordbogen herunder.', // ordbogen er knapperne under teksten
       så: 'Ord for ord bliver bogstaverne til en kæde af byggesten.',
       ord: [],
     },
     {
       id: 'resten',
-      spørg: 'Hele opskriften her har 444 bogstaver. Hvor mange byggesten bliver det til?',
+      spørg: 'Kæden over ordene har fire byggesten. Hele opskriften har 444 bogstaver. Hvor mange byggesten bliver det?',
       gæt: {
         valg: [
-          { tekst: '444', efter: 'Tryk "Læs resten", og se kæden.' },
-          { tekst: 'Ca. 150', efter: 'Tryk "Læs resten", og se kæden.' },
-          { tekst: '3', efter: 'Tryk "Læs resten", og se kæden.' },
+          { tekst: '444', efter: 'Prøv det!', svar: 'Nej. Tre bogstaver giver én byggesten.' },
+          { tekst: 'Ca. 150', efter: 'Prøv det!', svar: 'Ja. 444 delt med 3 er 148 ord.' },
+          { tekst: '3', efter: 'Prøv det!', svar: 'Nej, langt flere.' },
         ],
       },
       gør: 'Tryk "Læs resten", og se kæden.',
@@ -68,11 +71,13 @@ export const ORDENE = {
       id: 'segl',
       fokus: 'segl', // tæt på ord 7 og ordene omkring det
       spørg: 'Ord 7 lyser. Hvad sker der, hvis ét af bogstaverne er forkert?',
+      // alene: Gættene står alene, og A, T, G og C kommer først efter gættet (ellers rullede linjen på 844 × 390)
       gæt: {
+        alene: true,
         valg: [
-          { tekst: 'Ingenting', efter: 'Skift A\'et i midten til T.' },
-          { tekst: 'Én byggesten bliver en anden', efter: 'Skift A\'et i midten til T.' },
-          { tekst: 'Kæden bliver for kort', efter: 'Skift A\'et i midten til T.' },
+          { tekst: 'Ingenting', efter: 'Prøv det!', svar: 'Nej, her blev byggestenen en anden.' },
+          { tekst: 'Én byggesten bliver en anden', efter: 'Prøv det!', svar: 'Ja, glutaminsyre blev til valin.' },
+          { tekst: 'Kæden bliver for kort', efter: 'Prøv det!', svar: 'Ikke her, men det kan ske. Prøv i næste trin.' },
         ],
       },
       gør: 'Skift A\'et i midten til T.',
@@ -83,7 +88,7 @@ export const ORDENE = {
     },
     {
       id: 'selv',
-      spørg: 'Prøv selv: Tryk på et ord, og skift et bogstav. Hvad sker der?',
+      spørg: 'Kæden over ordene viser byggestenene. Hvad sker der med den, når du skifter et bogstav?',
       gør: 'Tryk på et ord, vælg et bogstav, og skift det.',
       // De tre gæt fra trin 4: et skift, der giver samme aminosyre (næsten altid ingenting), en anden aminosyre, eller stop
       så: 'Alle tre gæt var rigtige: ingenting, en anden byggesten eller stop for tidligt. Sådan et skift er en mutation.',
