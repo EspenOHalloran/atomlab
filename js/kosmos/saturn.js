@@ -306,8 +306,15 @@ export default {
       lavKnapper();
     }
 
-    // Gå til et sted fra træet i listen: Saturn, oversigten med månerne, ringene (som på flybyen) eller en måne
+    // Gå til et sted fra træet i listen: Saturn, oversigten med månerne, ringene (som på flybyen) eller en måne.
+    // 'titan-ir' er Titan med kontakten "Under disen" slået til (vejen fra "Land med Huygens", 29. november 2026).
     function gåTil(id) {
+      if (id === 'titan-ir') {
+        ir = true;
+        måneMed('titan').klode.sætIR(true);
+        if (visning === 'titan') return lavKnapper();
+        id = 'titan';
+      }
       if (id === visning) return;
       if (VISNINGER[id]) return vælg(id);
       const m = måneMed(id);
