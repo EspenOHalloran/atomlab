@@ -9,6 +9,7 @@
 // først pladsen (initTexture uden data), så strimlerne (texSubImage2D med UNPACK_SKIP_ROWS) og til sidst mipmaps. Fx
 // mars-8k.jpg i 16 billeder i stedet for ét på 127 ms på Tab A11. færdig kaldes først, når hele kortet er lagt ind, så
 // et halvt kort ses aldrig, og bliver kortet glemt midt i (man forlader planeten), slettes det fra grafikkortet.
+// Et kort, der glemmes, mens det venter (29. november 2026), lukkes (ImageBitmap.close) og lægges aldrig ind bagefter.
 
 import * as THREE from 'three';
 import { verden } from '../scene3d.js';
@@ -56,11 +57,14 @@ function kameraStille(nu) {
 
 function trin(nu) {
   const stille = kameraStille(nu);
-  // De glemte ud (er et stort kort halvt lagt ind, slettes det), så det første kort, der skal bruges nu, og ellers det
-  // første på forhånd, hvis kameraet står stille. Et stort kort bliver stående i køen, til den sidste strimmel er lagt ind.
+  // De glemte ud (er et stort kort halvt lagt ind, slettes det fra grafikkortet), så det første kort, der skal bruges nu,
+  // og ellers det første på forhånd, hvis kameraet står stille. Et stort kort bliver stående i køen, til den sidste
+  // strimmel er lagt ind. Et glemt ImageBitmap lukkes altid, også når det ventede uden at være lagt ind (ellers holdt det
+  // på hukommelsen, til browseren ryddede op): Ejeren kan ikke selv lukke det, for den får først teksturen i færdig().
   for (let i = kø.length - 1; i >= 0; i--) {
     if (!kø[i].glemt()) continue;
-    if (kø[i].strimler?.nr > 0) { kø[i].t.dispose(); kø[i].t.image?.close?.(); }
+    if (kø[i].strimler?.nr > 0) kø[i].t.dispose();
+    kø[i].t.image?.close?.();
     kø.splice(i, 1);
   }
   let i = kø.findIndex((x) => !x.rolig);
