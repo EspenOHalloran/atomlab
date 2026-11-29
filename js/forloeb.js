@@ -118,9 +118,11 @@ export function startForløb(data, del) {
   skærm.append(linje);
   // igen: turen er taget før, så prikkerne kan trykkes (stilguiden B7)
   k = { data, del, skærm, linje, nr: 0, fase: 'gør', gæt: null, viser: false, vist: [], vink: '', igen: fremgang.forløbTaget(data.id) };
-  // Introduktionen tilpasses, når linjen får sin størrelse (i næste billede, så ændringen ikke giver en løkke)
-  k.størrelse = new ResizeObserver(() => requestAnimationFrame(tilpasIntro));
-  k.størrelse.observe(linje);
+  // Introduktionen tilpasses, når skærmen får sin størrelse (første gang er den måske ikke vist endnu, eller den drejes).
+  // Skærmen og ikke linjen: Så ændrer tilpasningen ikke det, der holdes øje med, og den kan ske med det samme, før
+  // billedet tegnes (ingen løkke i ResizeObserver).
+  k.størrelse = new ResizeObserver(() => tilpasIntro());
+  k.størrelse.observe(skærm);
   gåTil(0);
 }
 
