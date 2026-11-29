@@ -207,8 +207,9 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('"Leg frit": skyderen "Snit", kontakterne "Magnetfelt", "Hav", "Modlys" og "Navne", begge måner og tavlen foldet ind', ['Snit', 'Magnetfelt', 'Hav', 'Modlys', 'Navne'].every((n) => styr.some((s) => s?.startsWith(n))) && (await f((t) => t.enceladusVist() && t.europaVist() && !t.felt().vist && t.tavle().foldet && !t.tavle().iForløb)), styr.join());
   await side.screenshot({ path: `${UD}/lab.png` });
   await side.click('#solsystem .bjælke-handling:has-text("Enceladus")');
-  await f((t) => t.kameraFrem());
-  tjek('laboratoriet: "Enceladus" i bjælken flyver til Enceladus i modlys, Europa skjules, og knappen er grå', (await f((t) => t.fokus() === 'enceladus' && !t.europaVist() && t.modlys().cos > t.modlys().grænse)) && (await side.isDisabled('#solsystem .bjælke-handling:has-text("Enceladus")')));
+  const enc = await f((t) => { t.kameraFrem(); return { fokus: t.fokus(), europa: t.europaVist(), modlys: t.modlys() }; });
+  const grå = await side.isDisabled('#solsystem .bjælke-handling:has-text("Enceladus")');
+  tjek('laboratoriet: "Enceladus" i bjælken flyver til Enceladus i modlys, Europa skjules, og knappen er grå', enc.fokus === 'enceladus' && !enc.europa && enc.modlys.cos > enc.modlys.grænse && grå, JSON.stringify({ enc, grå }));
   // Laboratoriet: "Flyv gennem fontænen" i bjælken flyver turen igen. Kortene ligger allerede på tavlen.
   await side.click('#solsystem .bjælke-handling:has-text("Flyv gennem fontænen")');
   await spol(0.3);
