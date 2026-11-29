@@ -2940,6 +2940,14 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 /* Et tydeligt slut (F6 i docs/plan-mindre-paa-skaermen.md, js/forloeb.js, M3 28. november 2026, flyttet hertil fra Ilds
    blok): visFærdig giver et kort midt i scenen (med veje, scenen tones lidt ned) eller et mærke, der kommer stort frem og
    glider op, eller ned til trinets prik (.til). Kortet "Det så du" i en tur med opsamling er .tur-slut (to små sider). */
+/* Skilte i scenen fra turens trin (skilte i js/forloeb.js, stilguiden B20 og B14): en kort tekst over det, den forklarer,
+   med en lille streg ned. Lyse (det, man ser), ikke gule (gul er spørgsmål, A7). */
+.fl-skilte { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.fl-skilt { position: absolute; margin: 0; transform: translate(-50%, calc(-100% - 6px)); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #dff7ff; font-size: 14px; font-weight: 700; white-space: nowrap; animation: fl-skilt 0.4s ease-out both; }
+.fl-skilt::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 6px; margin-left: -1px; background: var(--accent); }
+@keyframes fl-skilt { from { opacity: 0; } }
+:is(.skærm, #kosmos).fl-slut-kort .fl-skilte { display: none; }
+@media (prefers-reduced-motion: reduce) { .fl-skilt { animation: none; } }
 .færdig-lag { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 12px; background: rgba(3, 6, 18, 0.38); pointer-events: auto; animation: fk-lag 0.3s ease-out both; }
 .færdig-lag.mærke { background: none; pointer-events: none; animation: none; }
 .færdig-kort { max-width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px 16px; border-radius: 16px; text-align: center;

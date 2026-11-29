@@ -2,7 +2,7 @@
 
 import { verden, sætVindue, passerTil, kameraSving, flyInd, ROLIG } from './scene3d.js';
 import { brugKrogskygge, KERNE_SKYGGE } from './krogskygge.js';
-import { Atom, sætUdgave, hentUdgave, gemtVisning, gemVisning } from './atom.js';
+import { Atom, sætUdgave, hentUdgave, gemtVisning, gemVisning, kerneRadius } from './atom.js';
 import { lavKontakt } from './kontakt.js';
 import { GRUNDSTOFFER, grundstof, KATEGORIER, TILSTANDE, faktaOm, skallerForIon, placering, konfigurationTekst } from './data/grundstoffer.js';
 import { bindingsenergi, kerneRadiusFm } from './data/kerne.js';
@@ -199,13 +199,30 @@ function sætTabelÅben(åben) {
   $('minitabelPanel').classList.toggle('lukket', !åben);
   $('knapMinitabel').textContent = åben ? 'Skjul' : 'Vis';
 }
+// Skiltene i scenen (stilguiden B20): over kernen (dens top) og over elektronen, der følges rundt i sin bane
+const vedKernen = (v) => atom.gruppe.localToWorld(v.set(0, kerneRadius(tilstand.p + tilstand.n), 0));
+const vedElektronen = (v) => {
+  const e = atom.elektroner.find((x) => !x.ud);
+  return atom.gruppe.localToWorld(e ? v.copy(e.pos) : v.set(0, 0, 0));
+};
 const FØRSTE_ATOM_DEL = {
   trin: {
-    proton: { start: trinStart(0, 0, 0), knapper: [plus('p', 'Proton', 'proton', 1)], færdig: () => tilstand.p === 1, visMig: () => ændr('p', 1) },
-    elektron: { start: trinStart(1, 0, 0), knapper: [plus('e', 'Elektron', 'elektron', 1)], færdig: () => tilstand.e === 1, visMig: () => ændr('e', 1) },
-    proton2: { start: trinStart(1, 0, 1), knapper: [plus('p', 'Proton', 'proton', 2)], færdig: () => tilstand.p === 2, visMig: () => ændr('p', 1) },
+    proton: {
+      start: trinStart(0, 0, 0), knapper: [plus('p', 'Proton', 'proton', 1)], færdig: () => tilstand.p === 1, visMig: () => ændr('p', 1),
+      skilte: [{ tekst: 'Kernen', punkt: vedKernen }],
+    },
+    elektron: {
+      start: trinStart(1, 0, 0), knapper: [plus('e', 'Elektron', 'elektron', 1)], færdig: () => tilstand.e === 1, visMig: () => ændr('e', 1),
+      skilte: [{ tekst: 'Elektron', punkt: vedElektronen }],
+    },
+    proton2: {
+      start: trinStart(1, 0, 1), knapper: [plus('p', 'Proton', 'proton', 2)], færdig: () => tilstand.p === 2, visMig: () => ændr('p', 1),
+      // Hvorfor kernen ryster (Så siger det også, men her står det, hvor det sker)
+      skilte: [{ tekst: 'Protonerne skubber hinanden væk', punkt: vedKernen }],
+    },
     neutroner: {
       start: trinStart(2, 0, 1),
+      skilte: [{ tekst: 'Røde: protoner · grå: neutroner', punkt: vedKernen }],
       knapper: [
         {
           ...plus('n', 'Neutron', 'neutron', 2),

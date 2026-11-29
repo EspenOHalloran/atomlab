@@ -25,6 +25,11 @@
 //   færdig()      er handlingen gjort?
 //   visMig()      gør handlingen for brugeren (når man trykker "Næste ›", før handlingen er gjort)
 //   vis           CSS-vælgere for det, der skal være fremme i trinet ud over scenen (fx det lille periodiske system)
+//   skilte        [{ tekst, punkt(v), når }] eller en funktion, der giver dem: små skilte i scenen, der forklarer det, man
+//                 ser, dér hvor det sker (stilguiden B20 og B14). punkt(v) sætter v (en THREE.Vector3) til et sted i verden,
+//                 og skiltet står over det med en lille streg ned og følger med, når det flytter sig. når: 'så' (standard:
+//                 når handlingen er gjort), 'gør' (mens man gætter og prøver) eller 'altid'. Skiltene står inden for scenen
+//                 og aldrig oven i hinanden (B18). Kun i dele med en 3D-scene (.vindue).
 // og for hele forløbet: slutTekst() (en linje under kernesætningen), veje [{ tekst, primær, gør }] (højst tre veje videre,
 // eller { tekst, hvorfor: id } for et "Hvorfor?"-kort, som en gul pille med pæren (stilguiden A5); en vej med gør får "›", undtagen med
 // her: true, når man bliver i laboratoriet, fx "Leg frit"), layout() (scenen har fået ny størrelse), slut() (kaldes, når
@@ -42,7 +47,8 @@
 // visFærdig(skærm, {...}) er det samme slut for en øvelse uden for en tur (knaldgassen i laboratoriet).
 
 import { lyd } from './lyd.js';
-import { centrerVindue, fokusPå, ROLIG } from './scene3d.js';
+import { Vector3 } from 'three';
+import { centrerVindue, fokusPå, ROLIG, verden } from './scene3d.js';
 import { dæmpPiller, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
@@ -162,6 +168,8 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   for (const el of k.vist) el.classList.remove('fl-vis');
   const varKort = Boolean(k.slutLag);
   k.størrelse?.disconnect();
+  skiltLag?.remove();
+  skiltLag = null;
   lukSlutKort();
   lukFærdig();
   k = null;
@@ -453,6 +461,70 @@ function introTekst(kort = false) {
   return `En tur i ${trin.length} trin${kort ? '' : ` om${komma} ${om}`}. ${bagefter ?? 'Bagefter leger du frit.'}`;
 }
 
+// ---------- Skilte i scenen (stilguiden B20, B14 og B18, 29. november 2026) ----------
+// Trinets skilte (delTrin().skilte) i et lag over scenen. Laget tegnes kun om, når teksterne skifter, og en løkke flytter
+// skiltene hvert billede, så de følger det, de peger på (fx elektronen i sin bane). Under kortet "Det så du" er de væk.
+let skiltLag = null;
+const tSkilt = new Vector3();
+function skilteNu() {
+  const d = delTrin();
+  const liste = (typeof d.skilte === 'function' ? d.skilte() : d.skilte) ?? [];
+  const venter = k.fase === 'gæt' || k.fase === 'gør';
+  return liste.filter((m) => {
+    const når = m.når ?? 'så';
+    return når === 'altid' ? k.fase !== 'slut' : når === 'gør' ? venter : k.fase === 'så';
+  });
+}
+function tegnSkilte() {
+  const liste = k ? skilteNu() : [];
+  // Trinets nummer er med i nøglen, for et nyt trin kan have et skilt med samme tekst, der peger på noget andet
+  const nøgle = liste.length ? `${k.nr}|${liste.map((m) => m.tekst).join('|')}` : '';
+  if ((skiltLag?.dataset.nøgle ?? '') === nøgle && (!skiltLag || skiltLag.isConnected)) return;
+  skiltLag?.remove();
+  skiltLag = null;
+  const vindue = liste.length ? k.skærm.querySelector(':scope > .vindue') : null;
+  if (!vindue) return;
+  const lag = document.createElement('div');
+  lag.className = 'fl-skilte';
+  lag.dataset.nøgle = nøgle;
+  for (const m of liste) {
+    const el = document.createElement('p');
+    el.className = 'fl-skilt';
+    el.textContent = m.tekst;
+    el.punkt = m.punkt;
+    lag.append(el);
+  }
+  vindue.append(lag);
+  skiltLag = lag;
+  const løkke = () => {
+    if (skiltLag !== lag || !k) return;
+    flytSkilte(lag);
+    requestAnimationFrame(løkke);
+  };
+  flytSkilte(lag);
+  requestAnimationFrame(løkke);
+}
+// Skiltet står over sit punkt (stregen ned peger på det), inden for scenen og ikke oven i et andet: Så rykker det op
+function flytSkilte(lag) {
+  const r = lag.getBoundingClientRect();
+  const c = verden.renderer?.domElement.getBoundingClientRect();
+  if (!c || !r.width) return;
+  const sat = [];
+  for (const el of lag.children) {
+    el.punkt(tSkilt.set(0, 0, 0)).project(verden.kamera);
+    const halv = el.offsetWidth / 2 + 6;
+    const h = el.offsetHeight + 6;
+    const x = Math.min(r.width - halv, Math.max(halv, c.left - r.left + ((tSkilt.x + 1) / 2) * c.width));
+    let y = Math.min(r.height - 6, Math.max(h + 4, c.top - r.top + ((1 - tSkilt.y) / 2) * c.height));
+    for (const [x2, y2, halv2] of sat) {
+      if (Math.abs(x - x2) < halv + halv2 - 12 && Math.abs(y - y2) < h) y = y2 - h;
+    }
+    sat.push([x, y, halv]);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+  }
+}
+
 // Introduktionen må ikke få linjen til at rulle i kolonnen på telefonen (så "Næste ›" ikke forsvinder forneden): Er der
 // ikke plads, står den kort, og er der stadig ikke plads, står den ikke (målt 29. november 2026: Uden det rullede seks
 // ture på 844×390). Kaldes, når linjen er tegnet, og når den får en ny størrelse (første gang er skærmen måske ikke vist
@@ -516,11 +588,12 @@ function tegn() {
     række = nøgle() + knapper();
   } else if (k.fase === 'så') {
     html += `<p class="fl-tekst fl-så" data-ord-kun="${ord}">${esc(t.så)}</p>`;
+    // Svaret på gættet står lige under Så og før hvorfor (stilguiden B20: resultatet, så hvorfor, 29. november 2026)
+    const svar = k.gæt != null ? t.gæt?.valg[k.gæt]?.svar : null;
+    if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
     // På en lav skærm står mere bag sit spørgsmål (mereSpørg), til man trykker (F2)
     if (t.mere && t.mereSpørg && LAV_SKÆRM.matches && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
     else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${esc(t.mere)}</p>`;
-    const svar = k.gæt != null ? t.gæt?.valg[k.gæt]?.svar : null;
-    if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
     række = nøgle() + knapper();
   } else if (!data.opsamling) {
@@ -552,6 +625,7 @@ function tegn() {
   // ikke plads, står den kort, og er der stadig ikke plads, står den ikke (målt 29. november 2026: Uden det rullede seks
   // ture på 844×390).
   tilpasIntro();
+  tegnSkilte();
   linje.dataset.fase = k.fase;
   linje.dataset.nr = String(k.nr);
   if (skift) {
@@ -627,6 +701,17 @@ export function forløbTest() {
     fase: () => (k ? k.fase : null),
     // Introduktionen i trin 1 (teksten i linjen, eller null)
     intro: () => k?.linje.querySelector('.fl-intro')?.textContent ?? null,
+    // Skiltene i scenen: teksten, og om de står inden for scenen og ikke oven i hinanden
+    skilte: () => {
+      if (!skiltLag) return [];
+      const v = skiltLag.getBoundingClientRect();
+      const liste = [...skiltLag.children].map((el) => ({ tekst: el.textContent, r: el.getBoundingClientRect() }));
+      return liste.map(({ tekst, r }, i) => ({
+        tekst,
+        inden: r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
+        fri: liste.every((o, j) => j === i || r.right <= o.r.left || r.left >= o.r.right || r.bottom <= o.r.top || r.top >= o.r.bottom),
+      }));
+    },
     // "Næste ›", før handlingen er gjort (viser handlingen med delens visMig)
     visMigNu: () => { if (k && (k.fase === 'gæt' || k.fase === 'gør')) næsteFørHandling(); },
     viser: () => Boolean(k?.viser),

@@ -21,7 +21,8 @@ export const FØRSTE_ATOM = {
     {
       id: 'proton',
       spørg: 'Alt, du kan røre ved, er bygget af atomer. Lad os bygge det mindste.',
-      gør: 'Læg én proton i kernen.',
+      // B20: Handlingen bruger knappens ord (+ Proton), og skiltet "Kernen" i scenen forklarer, hvad man ser (Så)
+      gør: 'Tryk på + Proton for at lægge én proton i kernen.',
       // Ingen ladning i de første trin (prøven 28. november 2026: "plusladet" og "minus" giver ikke mening endnu). Ladningen
       // kommer, når ordet forklares: i boblen ved proton og elektron (js/data/ordbog.js) og i "Hvorfor holder kernen?".
       så: 'Det er atomets kerne: én proton. Næsten hele atomets vægt sidder i kernen.',
@@ -29,27 +30,28 @@ export const FØRSTE_ATOM = {
     },
     {
       id: 'elektron',
-      spørg: 'Hvad mangler, før det er et helt atom?',
+      // B20: først det, scenen viser, så spørgsmålet. Så: resultatet (den bliver), hvorfor (protonen trækker) og navnet
+      spørg: 'Her er kernen, men intet uden om den. Hvad mangler, før det er et helt atom?',
       gæt: {
         valg: [
-          { tekst: 'En proton mere', efter: 'Det prøver vi om lidt. Prøv først en elektron.' },
-          { tekst: 'En elektron', efter: 'Prøv det!' },
+          { tekst: 'En proton mere', efter: 'Det prøver vi om lidt. Prøv først en elektron.', svar: 'Det giver et nyt grundstof. Et helt atom har også elektroner.' },
+          { tekst: 'En elektron', efter: 'Prøv det!', svar: 'Ja.' },
         ],
       },
-      gør: 'Giv atomet en elektron.',
-      så: 'Protonen trækker i elektronen, så den bliver ved kernen. Nu har du hydrogen, universets mest almindelige grundstof.',
+      gør: 'Tryk på + Elektron.',
+      så: 'Elektronen bliver ved kernen, for protonen trækker i den. Nu har du hydrogen, universets mest almindelige grundstof.',
       ord: ['elektron', 'grundstof'],
     },
     {
       id: 'proton2',
-      spørg: 'Hvad sker der, hvis du lægger en proton mere i kernen?',
+      spørg: 'Nu har du hydrogen. Hvad sker der, hvis du lægger en proton mere i kernen?',
       gæt: {
         valg: [
           { tekst: 'Det bliver et nyt grundstof', efter: 'Prøv det!' },
           { tekst: 'Kernen går i stykker', efter: 'Prøv det!' },
         ],
       },
-      gør: 'Læg en proton mere i kernen.',
+      gør: 'Tryk på + Proton.',
       // Ikke "plus skubber plus væk, SÅ den falder fra hinanden": To neutroner kan heller ikke holde sammen, så frastødningen
       // er kun en del af grunden (docs/erfaringer/fakta-faelder.md), så de to ting står ved siden af hinanden.
       // Scenen holder på kernen (den ryster), så man kan redde den. Derfor "i virkeligheden" (E14).
@@ -58,8 +60,8 @@ export const FØRSTE_ATOM = {
     },
     {
       id: 'neutroner',
-      spørg: 'Kernen mangler noget, der kan holde den sammen.',
-      gør: 'Læg to neutroner i kernen, og giv atomet en elektron mere.',
+      spørg: 'Kernen ryster. Den mangler noget, der kan holde den sammen.',
+      gør: 'Tryk to gange på + Neutron og én gang på + Elektron.',
       så: 'Nu holder kernen. Neutronerne er en slags lim: De trækker uden at skubbe. Du har bygget helium.',
       ord: ['neutron'],
     },

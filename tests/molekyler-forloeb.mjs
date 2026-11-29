@@ -20,6 +20,12 @@ tjek('teksterne: 4 trin med gæt, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, hø
   MØDES.trin.length === 4 && MØDES.trin.every((t) => t.gæt) && !lange.length && !mangler.length && ider.has('krystal') && /dele eller give/.test(MØDES.kernesætning),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler }));
 
+// B20 (29. november 2026): alle gæt har et svar, og det svære har "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
+const sætninger = (t) => (t ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).length;
+const b20 = MØDES.trin.filter((t) => t.gæt.valg.some((v) => !v.svar) || (t.mere && (!t.mereSpørg || sætninger(t.mere) > 3)));
+tjek('B20: alle gæt har et svar, og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (alle fire trin har et)',
+  !b20.length && MØDES.trin.every((t) => t.mere), b20.map((t) => t.id).join(', '));
+
 async function side(vp, opts = {}) {
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, ...opts });
   const page = await ctx.newPage();

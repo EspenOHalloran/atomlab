@@ -25,26 +25,34 @@ export const MØDES = {
       spørg: 'To hydrogenatomer har hver én elektron. Hvad sker der, når de mødes?',
       gæt: {
         valg: [
-          { tekst: 'De skubber hinanden væk', efter: 'Prøv det: Træk det ene atom hen til det andet.' },
-          { tekst: 'De hænger sammen', efter: 'Prøv det: Træk det ene atom hen til det andet.' },
+          { tekst: 'De skubber hinanden væk', efter: 'Prøv det!', svar: 'Nej. De deler elektronerne og hænger sammen.' },
+          { tekst: 'De hænger sammen', efter: 'Prøv det!', svar: 'Ja, ved at dele elektronerne.' },
         ],
       },
       gør: 'Træk det ene atom hen til det andet.',
       så: 'De deler deres to elektroner. Begge kerner trækker i parret mellem dem, og det holder dem sammen. Det er et molekyle: H₂.',
+      // B20: det svære bag et spørgsmål (to plus-kerner, der burde skubbe). Ikke "træk og skub er lige store" som grunden
+      // (fakta-faelder.md, 29. november 2026): Teksten siger kun, hvad der sker (afstanden 0,74 Å)
+      mereSpørg: 'Hvorfor skubber kernerne ikke hinanden væk?',
+      mere: 'Det gør de, og de to elektroner skubber også hinanden. Men parret sidder mellem kernerne, og begge kerner trækker i begge elektroner. Kommer de for tæt på, vinder skubbet, så de bliver liggende i en bestemt afstand.',
       ord: ['molekyle'],
     },
     {
       id: 'vand',
-      spørg: 'Oxygen har to elektroner uden partner. Hvor mange hydrogen kan det holde på?',
+      // B20: teksten peger på det, der blinker i scenen (en elektron uden partner blinker, js/molekyle3d.js)
+      spørg: 'Oxygen har to elektroner uden partner: dem, der blinker. Hvor mange hydrogen kan det holde på?',
       gæt: {
         valg: [
-          { tekst: 'Én', efter: 'Prøv det: Træk hydrogen hen til oxygen.' },
-          { tekst: 'To', efter: 'Prøv det: Træk hydrogen hen til oxygen.' },
-          { tekst: 'Tre', efter: 'Prøv det: Træk hydrogen hen til oxygen.' },
+          { tekst: 'Én', efter: 'Prøv det!', svar: 'Nej, to: én til hver elektron uden partner.' },
+          { tekst: 'To', efter: 'Prøv det!', svar: 'Ja.' },
+          { tekst: 'Tre', efter: 'Prøv det!', svar: 'Nej. Den tredje finder ingen elektron uden partner.' },
         ],
       },
       gør: 'Træk hydrogen hen til oxygen.',
       så: 'To. Nu har alle elektroner en partner. Det er vand, H₂O. Se, det er bøjet.',
+      // Vinklen ca. 104,5° (gas). De to frie par skubber bindingerne sammen (den enkle model, VSEPR)
+      mereSpørg: 'Hvorfor er vand bøjet?',
+      mere: 'Oxygens fire andre yderste elektroner er allerede i par med hinanden. De to par skubber til bindingerne, så de to hydrogen ikke står på hver sin side. Vinklen er målt til ca. 104,5°.',
       ord: [],
     },
     {
@@ -52,28 +60,33 @@ export const MØDES = {
       spørg: 'Natrium har én elektron yderst, og chlor har syv. Hvad sker der, når de mødes?',
       gæt: {
         valg: [
-          { tekst: 'De deler', efter: 'Prøv det: Træk natrium hen til chlor.' },
-          { tekst: 'Natrium giver chlor en elektron', efter: 'Prøv det: Træk natrium hen til chlor.' },
+          { tekst: 'De deler', efter: 'Prøv det!', svar: 'Nej. Elektronen hopper helt over til chlor.' },
+          { tekst: 'Natrium giver chlor en elektron', efter: 'Prøv det!', svar: 'Ja, men først når de er tæt på.' },
         ],
       },
       gør: 'Træk natrium hen til chlor.',
       // Den rigtige rækkefølge: Elektronen hopper først, når atomerne er tæt på (harpunen). Hvor tæt, og at den tit slet
       // ikke hopper, står i "Ærligt talt" i "Giv elektroner" (docs/fable/E6-molekyler-noter.md, afsnit 2).
-      så: 'Tæt på hoppede elektronen over til chlor. Nu er natrium plus og chlor minus, og plus og minus trækker i hinanden.',
-      ord: [],
+      // B20: navnet (ioner) til sidst i Så (før stod det først i trin 4). Hvorfor først tæt på: fakta-faelder.md (5,1 eV mod 3,6 eV)
+      så: 'Tæt på hoppede elektronen over til chlor. Nu er natrium plus og chlor minus, og de trækker i hinanden: Det er ioner.',
+      mereSpørg: 'Hvorfor hopper den først tæt på?',
+      mere: 'Det koster lidt energi at flytte elektronen fra natrium til chlor. Først når de er tæt på hinanden, trækker plus og minus så meget i hinanden, at det betaler sig.',
+      ord: ['ion'],
     },
     {
       id: 'krystal',
-      spørg: 'Atomer, der er plus eller minus, hedder ioner. Hvad sker der, når mange ioner mødes?',
+      spørg: 'Natrium og chlor er nu ioner, der holder sammen. Hvad sker der, når mange ioner mødes?',
       gæt: {
         valg: [
-          { tekst: 'De sætter sig to og to', efter: 'Prøv det!' },
-          { tekst: 'De lægger sig i ét stort mønster', efter: 'Prøv det!' },
+          { tekst: 'De sætter sig to og to', efter: 'Prøv det!', svar: 'Nej. Hver ion trækker i alle naboerne.' },
+          { tekst: 'De lægger sig i ét stort mønster', efter: 'Prøv det!', svar: 'Ja.' },
         ],
       },
       gør: 'Byg krystallen.',
       så: 'Ikke to og to. Hver ion får seks naboer af den anden slags. Det er en krystal: køkkensalt.',
-      ord: ['ion', 'krystal'],
+      mereSpørg: 'Hvorfor ikke to og to?',
+      mere: 'En ion trækker ikke kun i sin partner, men i alle ioner af den anden slags omkring sig. Derfor samler de sig, så hver har mange modsatte naboer tæt på og sine egne længere væk.',
+      ord: ['krystal'],
     },
   ],
 };
