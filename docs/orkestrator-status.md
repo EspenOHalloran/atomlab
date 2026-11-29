@@ -1,16 +1,20 @@
 # Orkestratoren: status
 
-*Opdateret 29. november 2026 kl. ca. 20 UTC af orkestratoren session_01VDmQu9g5d4gdzkwgUXDRMq. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
+*Opdateret 29. november 2026 kl. ca. 20:40 UTC af orkestratoren session_01VDmQu9g5d4gdzkwgUXDRMq. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
 
 ## 27.-28. november: lavet (orkestrator session_01YQoBWMNYQt2TGvRm9SqHWs)
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Stoppet 29. november kl. ca. 20 UTC (jeres ønske: "Kør det færdigt der er i gang og lav en opsummering")
-Orkestrator session_01VDmQu9g5d4gdzkwgUXDRMq. Den forrige orkestrator kørte på en anden konto (derfor kan dens sessioner ikke nås herfra). **Intet kører, og der er intet skema.** Skift orkestrator ved ca. 250.000 tokens.
-- Merget 29. november: M8 (#500), små kendte fejl (#499), plan for B20-turene (#501), Ydelse (#502, #503), kortkøen (#504), introduktionen i alle 19 ture (#506), Dit første atom og Når atomer mødes efter B20 (#507), ustabile tests (#508), Ild og Knaldgas efter B20 (#509).
-- **Næste, når I siger til:** B20 session 3-8 fra [plan-b20-ture.md](plan-b20-ture.md) afsnit 4, én ad gangen (session 3: Liv 1, Opskriften, Ordene, Kopien). Småting: intet i køen. Målingen på Tab A11 og prøven med sønnen venter på jer.
-- `send_later` virker: bestil ét tjek ad gangen (60 min).
+## Natten 29.-30. november: B20 session 3-8 (jeres go 29. november kl. ca. 20:30 UTC)
+Ordret: "fortsæt B20. Jeg går i seng. Bare fortsæt med B20 I nat. Ved tvivl træffer du beslutning. Husk at starte ny orkestrator når relevant. Du bestemmer model og effort. Kvalitet er det vigtigste."
+- **Kører: B20 session 3 (Liv 1: Opskriften i dig, Hvad står der i opskriften?, Kopien)**, session_01VDmQuAJpDXSBocf7T2UDQd (Opus høj), startet kl. 20:35 UTC.
+- **Derefter, én ad gangen** (kun én session i Forløb): session 4 Liv 2, 5 Kosmos, 6 Solsystemet, 7 Opdagelserne 1, 8 Opdagelserne 2. Prompten står i [plan-b20-ture.md](plan-b20-ture.md) afsnit 4. Tilføj øverst orkestrator-teksten fra [prompt-orkestrator.md](prompt-orkestrator.md) punkt 2 med dit eget id, "Brugerens ønske: kvalitet er det vigtigste", og for Liv "docs/fakta-liv*". **Model og effort (valgt af orkestratoren):** Opus høj til session 4-7, **Opus xhigh til session 8** (Einsteins tur, E = mc² skal deles i Så og "Hvorfor …?", den sværeste).
+- **Ved tvivl vælger orkestratoren selv** (jeres go): følg sessionens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, stilguiden eller fakta, og skriv "valgt af orkestratoren 2026-11-30, kan ændres af jer". Ingen nye dele, spor eller regler uden jer.
+- Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen. `send_later` virker (ét tjek ad gangen, 60 min), `create_trigger` med cron gør ikke.
+- **Skift orkestrator ved ca. 250.000 tokens.** Den forrige orkestrator session_01VDmQu9g5d4gdzkwgUXDRMq skiftede ved 244.000 kl. ca. 20:40 UTC.
+- Når session 8 er merget: skriv en kort opsummering til brugeren (hvad der er lavet i nat, og hvad der skal prøves med sønnen), opdatér denne fil, og bestil ikke flere tjek.
+- Merget 29. november: M8 (#500), små kendte fejl (#499), plan for B20 (#501), Ydelse (#502, #503), kortkøen (#504), introduktionen (#506), B20 session 1 (#507) og 2 (#509), ustabile tests (#508).
 
 ## Planen 29. november: rettelser før nyt (jeres go: "Enig i rækkefølgen")
 Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." Rækkefølgen (orkestrator session_01YQoBWLCqyYVtfx9xtNr45d foreslog, I sagde ja 29. november):
