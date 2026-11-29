@@ -1,22 +1,21 @@
 # Orkestratoren: status
 
-*Opdateret 29. november 2026 kl. ca. 16:30 UTC af orkestratoren session_01VDmQu9g5d4gdzkwgUXDRMq. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
+*Opdateret 29. november 2026 kl. ca. 20 UTC af orkestratoren session_01VDmQu9g5d4gdzkwgUXDRMq. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
 
 ## 27.-28. november: lavet (orkestrator session_01YQoBWMNYQt2TGvRm9SqHWs)
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Kører nu (orkestrator session_01VDmQu9g5d4gdzkwgUXDRMq, startet 29. november kl. ca. 14 UTC)
-Jeres besked 29. november: "Start orkestrator. Max 250k tokens kontekst." Den forrige orkestrator kørte på en anden konto (derfor kan dens sessioner ikke nås herfra), og der er rigeligt forbrug tilbage her. **Skift orkestrator ved ca. 250.000 tokens.**
-- Merget 29. november: M8 (#500), små kendte fejl (#499), plan for B20-turene (#501), Ydelse (#502, #503), kortkøen (#504).
-- **Kører: Forløb · B20 session 1** (introduktionen i alle 19 ture, Dit første atom og Når atomer mødes), session_01VDmQu7hJyqyuSYmPgpMDt6. Bagefter session 2-8 fra [plan-b20-ture.md](plan-b20-ture.md) afsnit 4, én ad gangen.
-- Småting: ingen kører. Punkt 3 fra jer (små fejl og ydelse) er lavet. Resten venter på jeres måling på Tab A11 (vejledningen står i Ikke afprøvet).
-- `send_later` virker, `create_trigger` gør ikke: bestil ét tjek ad gangen (60 min).
+## Stoppet 29. november kl. ca. 20 UTC (jeres ønske: "Kør det færdigt der er i gang og lav en opsummering")
+Orkestrator session_01VDmQu9g5d4gdzkwgUXDRMq. Den forrige orkestrator kørte på en anden konto (derfor kan dens sessioner ikke nås herfra). **Intet kører, og der er intet skema.** Skift orkestrator ved ca. 250.000 tokens.
+- Merget 29. november: M8 (#500), små kendte fejl (#499), plan for B20-turene (#501), Ydelse (#502, #503), kortkøen (#504), introduktionen i alle 19 ture (#506), Dit første atom og Når atomer mødes efter B20 (#507), ustabile tests (#508), Ild og Knaldgas efter B20 (#509).
+- **Næste, når I siger til:** B20 session 3-8 fra [plan-b20-ture.md](plan-b20-ture.md) afsnit 4, én ad gangen (session 3: Liv 1, Opskriften, Ordene, Kopien). Småting: intet i køen. Målingen på Tab A11 og prøven med sønnen venter på jer.
+- `send_later` virker: bestil ét tjek ad gangen (60 min).
 
 ## Planen 29. november: rettelser før nyt (jeres go: "Enig i rækkefølgen")
 Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." Rækkefølgen (orkestrator session_01YQoBWLCqyYVtfx9xtNr45d foreslog, I sagde ja 29. november):
 1. ✓ (#500) **M8** (Forløb): opsamlinger i Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle. **Pause** (29. november kl. ca. 13 UTC, kun ca. 7 % af ugens forbrug tilbage, nulstilles torsdag 3. december kl. 08 UTC): Alt er pushet på grenen `claude/forloeb-m8`. Mangler kun `--ændret` efter merge af main, så PR og merge (se "Pause i M8" i lige-nu/forloeb.md). Session_01YQoBWM4Bbsib6nuDdpURY1 kan fortsættes med "Fortsæt, hvor du slap."
-2. **Ret de andre ture efter B20, og giv alle ture en introduktion** (Forløb, efter M8). **Jeres ønske og valg 29. november 2026:** Kun første gang og kun i trin 1 står én kort linje over spørgsmålet, der siger, hvor mange trin turen har, hvad den handler om, og at man bagefter leger frit (eller kan trykke "Udforsk selv" nu). Fx "En tur i 5 trin om, hvorfor lys giver striber. Bagefter leger du frit." Intet nyt kort, intet ekstra tryk (Mindre på skærmen). Det spejler opsamlingen "Det så du" i slutningen.
+2. (i gang: session 1-2 af 8, #506, #507, #509) **Ret de andre ture efter B20, og giv alle ture en introduktion** (Forløb, efter M8). **Jeres ønske og valg 29. november 2026:** Kun første gang og kun i trin 1 står én kort linje over spørgsmålet, der siger, hvor mange trin turen har, hvad den handler om, og at man bagefter leger frit (eller kan trykke "Udforsk selv" nu). Fx "En tur i 5 trin om, hvorfor lys giver striber. Bagefter leger du frit." Intet nyt kort, intet ekstra tryk (Mindre på skærmen). Det spejler opsamlingen "Det så du" i slutningen.
 3. ✓ (#493) **Ryd op i Åbne punkter** (Småting): filen er 42 KB (grænse ca. 5 KB). Løste punkter og gamle testlogs flyttes til arkivet, så det åbne kan ses (fx er Huygens' kamera rettet).
 4. ✓ (#495) **De røde tests** (Småting, Opus høj): `frigiv` og `hentning` (Jordens kort, fejler på main også alene), `kvante-forloeb` (pause under spol) og dem, der fejler under belastning (`maaner-underisen`, `gaader`, `stjerneovn-mus`, `overblik`).
 5. ✓ (#499, #504) **Små kendte fejl:** Rejsen ind i Solen springer fase 0 over, Huygens' Gåde mangler en introduktion (tjek først, om det er lavet), "Se Titan ved Saturn" slår ikke "Under disen" til.
