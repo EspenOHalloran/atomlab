@@ -8,13 +8,15 @@
 // kontakt.js), passer(halvBredde, halvHøjde) (kameraet ser lige ind på planet z = 0, så kassen passer i hullet, over
 // linjen nederst) og ROLIG.
 // Scenen kan have ned(p) (true = den tager trækket), træk(p), op(p) og tryk(p) med p på planet z = 0, opdater(dt, tid),
-// drejer (må kameraet drejes), egetKamera (scenen styrer selv afstanden), test() og fjern().
+// drejer (må kameraet drejes), egetKamera (scenen styrer selv afstanden), iLag (materialer, der tegnes i et lag for sig og
+// ikke i scenen, fx linsens, så shaderne kan laves på forhånd), test() og fjern().
 
 import * as THREE from 'three';
 import { verden, passerTilBoks, centrerVindue, ROLIG } from '../scene3d.js';
 import { ryd } from '../kosmos/faelles.js';
 import { lavKontakt } from '../kontakt.js';
 import { gådeMed } from '../data/gaader.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 
 const SCENER = {
   antistof: () => import('./antistof.js'),
@@ -51,6 +53,12 @@ const lysScene = (m, id, c) => {
   };
 };
 const lavLysScene = () => import('./lys.js').then((m) => ({ lavNær: (c) => lysScene(m, id, c) }));
+const hentModul = (gId) => (SCENER[gId] ? SCENER[gId]() : import('./lys.js'));
+
+// Kortet er på vej (kameraet flyver ind i lyset): scenens fil hentes allerede nu, så den er klar, når billedet er sort
+export function forbered(gId) {
+  hentModul(gId).catch(() => {});
+}
 
 const $ = (id) => document.getElementById(id);
 let aktiv = false;
@@ -173,6 +181,35 @@ function opdater(dt, tid) {
 
 const ctx = () => ({ gruppe, linje, knapper, passer, ROLIG });
 
+// Shaderne på forhånd (Tab A11, 22. november 2026: Sort hul lavede 3 nye shadere på 130-144 ms, lige da kortet åbnede, og
+// i ca. 3 s hakkede det). Kan browseren oversætte i baggrunden (KHR_parallel_shader_compile, fx Chrome på tablet),
+// skjules scenen, til shaderne er klar (højst VENT_SHADERE sekunder), mens billedet tones op fra sort. Så venter
+// hovedtråden ikke på dem. Uden (fx testbrowseren) vises scenen med det samme som før, og shaderne laves første gang,
+// den tegnes. Det, scenen laver senere (fx LISA i Sort hul), er ikke med.
+export const VENT_SHADERE = 1;
+let lagMål = null; // et lille mål til shaderne, der tegnes i et lag (samme udgave som i laget: et mål uden tonemapping)
+let firkant = null;
+function shadereFørst(mit) {
+  const { renderer } = verden;
+  if (!renderer?.extensions.has('KHR_parallel_shader_compile')) return;
+  const g = gruppe;
+  const aktivNu = () => mit === nr;
+  let mangler = 1;
+  const klar = () => { if (--mangler === 0 && aktivNu()) g.visible = true; };
+  lavShadereFørst(g, aktivNu, { færdig: klar });
+  if (nu.iLag?.length) {
+    mangler++;
+    lagMål ??= new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    firkant ??= new THREE.PlaneGeometry(1, 1);
+    const iLag = new THREE.Group();
+    for (const m of nu.iLag) iLag.add(new THREE.Mesh(firkant, m));
+    lavShadereFørst(iLag, aktivNu, { mål: lagMål, færdig: klar });
+  }
+  if (mangler <= 0) return;
+  g.visible = false; // (efter renderer.compile, som kun tager det synlige med)
+  setTimeout(() => { if (aktivNu()) g.visible = true; }, VENT_SHADERE * 1000);
+}
+
 // Viser scenen til en gåde og det trin, kortet står på. Kaldes igen ved hvert trin.
 export async function vis(nytId, trin, valgt) {
   aktiv = true;
@@ -197,6 +234,7 @@ export async function vis(nytId, trin, valgt) {
   const [t, v] = ventTrin;
   ventTrin = null;
   nu.trin(t, v);
+  shadereFørst(mit);
   // En ny scene: kameraet hopper på plads (det kommer fx tæt fra skinnen, og toningen skjuler hoppet)
   if (verden.målAfstand != null) {
     const { kamera, styring } = verden;
@@ -239,6 +277,7 @@ export function testAdgang() {
   return {
     id: () => id,
     klar: () => Boolean(nu),
+    vist: () => Boolean(gruppe?.visible), // (skjult, mens shaderne laves i baggrunden)
     stille: () => verden.målAfstand == null, // kameraet er gledet på plads
     scene: () => nu?.test?.() ?? null,
     tryk: (x, y) => nu?.tryk?.(new THREE.Vector3(x, y, 0)),
