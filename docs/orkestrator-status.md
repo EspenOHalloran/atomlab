@@ -1,16 +1,17 @@
 # Orkestratoren: status
 
-*Opdateret 29. november 2026 kl. ca. 09 UTC af orkestratoren session_01YQoBWL7WzZvcL1KwZ7QCT2. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
+*Opdateret 29. november 2026 kl. ca. 14 UTC af orkestratoren session_01VDmQu9g5d4gdzkwgUXDRMq. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
 
 ## 27.-28. november: lavet (orkestrator session_01YQoBWMNYQt2TGvRm9SqHWs)
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Kører nu (skift af orkestrator 29. november kl. ca. 09 UTC, jeres ønske: "Husk kontekst ikke må blive for lang. Start ny orkestrator")
-- Merget 29. november: Forløb M5 panelerne (#487), M6 fokus i Ordene (#488).
-- **M7 merget** (#490). **Kører: Forløb · M8**, session_01YQoBWM4Bbsib6nuDdpURY1. Tidligere: M7 (opsamlingerne i Atomer, Kemi og Liv). Den har også lavet jeres to ønsker fra 29. november: turens navn på sin egen række (titlen blev skåret til "Pri…" i Kvantefysik på telefon) og stilguiden B20 "Sådan forklarer et trin" (efter Kvantefysiks forløb 1, som I synes er rigtig godt nu). Den kører testene og merger, og melder så "færdig" til orkestratoren. Den har fået besked om den nye orkestrators id.
-- **Tilbage i køen:** M8 (Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle, prompten i plan-mindre-paa-skaermen.md afsnit 5). Så "Ret de andre ture efter B20" (står under Næste i lige-nu/forloeb.md).
-- `send_later` virker, `create_trigger` gør ikke: bestil ét tjek ad gangen (60-75 min). Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen.
+## Kører nu (ny orkestrator 29. november kl. ca. 14 UTC: session_01VDmQu9g5d4gdzkwgUXDRMq)
+Jeres besked 29. november: "Start orkestrator. Max 250k tokens kontekst." Opgaverne i rækkefølge: 1. M8 færdig, 2. turene efter B20 med introduktionen i trin 1, 3. små kendte fejl og ydelse. **Skift orkestrator ved ca. 250.000 tokens** (ikke 400.000).
+- Den gamle M8-session (session_01YQoBWM4Bbsib6nuDdpURY1) kan ikke nås fra denne konto. **Kører: Forløb · M8, sidste skridt**, session_01VDmQu7TkQE3LJAMxYffDDs (Opus medium): merge main ind i `claude/forloeb-m8`, `--ændret`, PR og merge.
+- **Kører: Småting · Små kendte fejl**, session_01VDmQu9ePRhdEwcLaQNg367 (Opus høj): punkt 5 nedenfor. Rører ikke Forløbs filer.
+- **Næste i køen:** Forløb: turene efter B20 med introduktionen (punkt 2), én tur ad gangen, når M8 er merget. Småting: Ydelse (punkt 6), når de små fejl er merget.
+- `send_later` virker, `create_trigger` gør ikke: bestil ét tjek ad gangen (60-75 min).
 
 ## Planen 29. november: rettelser før nyt (jeres go: "Enig i rækkefølgen")
 Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." Rækkefølgen (orkestrator session_01YQoBWLCqyYVtfx9xtNr45d foreslog, I sagde ja 29. november):
