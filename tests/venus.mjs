@@ -126,9 +126,8 @@ const lU = u.længde;
 const vest = (lU + 85) % 360; // et sted, hvor Solen står ca. 5° over horisonten mod vest
 const før = await F('solVed', 0, vest);
 const gange = await fm(() => atomlabTest.solsystem.fænomen().hurtigGange); // ⏩: timer i sekundet
-await fm(() => atomlabTest.solsystem.sætTid('hurtig'));
-await fm((n) => atomlabTest.solsystem.spol(n), (20 * 24) / gange); // 20 døgn med ⏩
-await fm(() => atomlabTest.solsystem.sætTid('pause'));
+// (⏩, spol og pause i ét kald: Imellem to kald tegner siden egne billeder med ⏩, under belastning 20,16 døgn)
+await fm((n) => { const s = atomlabTest.solsystem; s.sætTid('hurtig'); s.spol(n); s.sætTid('pause'); }, (20 * 24) / gange); // 20 døgn med ⏩
 const efter = await F('solVed', 0, vest), dag = ((await F('dato')) - t0) / 864e5;
 const u2 = await F('underSolen');
 tjek(`${(20 * 24) / gange} sekunder med ⏩ er 20 døgn (${gange} timer i sekundet)`, Math.abs(dag - 20) < 0.1, dag);
@@ -140,9 +139,7 @@ tjek('Solen står op i vest: Solen står mod vest og kommer højere op', før.ø
 
 // Skyerne kører samme vej som planeten (mod vest, baglæns) og en omgang på ca. 4 døgn ved ækvator
 const sv0 = await F('skyVinkel', 0), dr0 = await F('drejning');
-await fm(() => atomlabTest.solsystem.sætTid('spil'));
-await fm(() => atomlabTest.solsystem.spol(12)); // 12 timer ved ▶
-await fm(() => atomlabTest.solsystem.sætTid('pause'));
+await fm(() => { const s = atomlabTest.solsystem; s.sætTid('spil'); s.spol(12); s.sætTid('pause'); }); // 12 timer ved ▶
 const sv1 = await F('skyVinkel', 0), dagSky = (sv1.sek - sv0.sek) / 86400;
 const graderPrDøgn = ((sv1.drej - sv0.drej + sv1.glid - sv0.glid + 540) % 360 - 180) / dagSky;
 tjek('skyerne ved ækvator kører mod vest (samme vej som Venus drejer)', graderPrDøgn < 0 && ((await F('drejning')) - dr0) < 0, graderPrDøgn);
@@ -211,7 +208,11 @@ await s.screenshot({ path: `${UD}/venus.png` });
   const midnat = await fm(async () => { const { datoMedTid } = await import('/js/data/venus.js'); return datoMedTid(atomlabTest.solsystem.fænomen().dato(), 3.3, 0); });
   await F('sætDato', midnat);
   await F('sætUnder', 100);
-  await F('kigPå', 62, 3.3, 2500);
+  // Kameraet kigger lige ned, og så afhænger billedets drejning om midten af, hvor meget kameraet har drejet før
+  // (autoRotate, i rigtig tid). Sigtet ved 62° kørte Maxwell Montes rundt i en cirkel om midten (ca. 150 px), og under
+  // belastning kunne det ende under boksen Indstillinger (fri var falsk, selv om lyset var rigtigt: 33,2 mod 8,7).
+  // Nu sigtes lige på Maxwell, så den står i midten af 3D-billedet, uanset drejningen (8 drejninger prøvet 29. november).
+  await F('kigPå', 65.2, 3.3, 2500);
   // Kameraet drejer langsomt om stedet (autoRotate, efter rigtig tid, også i pause). Det flyttede Maxwell Montes ca.
   // 5 px i sekundet, og søgningen efter sletten tager flere sekunder før skærmbilledet, så målefeltet ramte ved siden
   // af (fejlede fra 18. november 2026). Drejningen stoppes, mens der måles (samme modul som programmet).
@@ -229,7 +230,8 @@ await s.screenshot({ path: `${UD}/venus.png` });
   }
   const [rMax, rSlette] = await rød([mx, slette]);
   const hMax = await F('højde', 65.2, 3.3);
-  tjek(`om natten gløder sletten (${hSlette.toFixed(1)} km) mere end Maxwell Montes (${hMax.toFixed(1)} km)`, (await fri(mx)) && hSlette < 3 && rSlette > rMax + 8 && rSlette > 15, [rSlette, rMax, hSlette]);
+  const mxFri = await fri(mx);
+  tjek(`om natten gløder sletten (${hSlette.toFixed(1)} km) mere end Maxwell Montes (${hMax.toFixed(1)} km)`, mxFri && hSlette < 3 && rSlette > rMax + 8 && rSlette > 15, JSON.stringify({ rSlette, rMax, hSlette, mx, mxFri, slette }));
   await s.screenshot({ path: `${UD}/venus-gloed-maxwell.png` });
   // Om dagen (kl. 12 ved Maxwell) ses gløden ikke: uden glød og med glød er billedet det samme
   const middag = await fm(async () => { const { datoMedTid } = await import('/js/data/venus.js'); return datoMedTid(atomlabTest.solsystem.fænomen().dato(), 3.3, 12); });
