@@ -82,7 +82,7 @@ let mus = null; // musens plads på skærmen (kun mus, ikke fingre)
 let sigte = null; // kernen under musen
 let pause = null; // tidsknappen ⏸ ▷ ▶ ⏩ (pause.til er true, mens tiden står stille)
 let sigteFaktor = 1; // går mod SIGTE_TEMPO, mens man sigter
-let rejse = null; // "Rejsen ind i Solen", mens den kører: { start, fase, retning, slut, blink }
+let rejse = null; // "Rejsen ind i Solen", mens den kører: { tid, fase, retning, slut, blink }
 let sol = null; // Solen udefra (bruges kun på rejsen)
 let effekter = null;
 let aktiv = false;
@@ -470,7 +470,9 @@ function startRejse() {
   const passer = verden.målAfstand ?? 42;
   const slut = Math.min(passer, SOL_RADIUS - 8);
   const fra = Math.min(440 * Math.max(1, passer / 43), 650);
-  rejse = { start: performance.now(), fase: -1, retning: new THREE.Vector3(0.25, 0.18, 1).normalize(), slut, fra, blink: false };
+  // Rejsens ur tæller billedernes dt (højst 0,05 s pr. billede), ikke uret på væggen. Ellers sprang den fase 0 over, når
+  // det første billede var langsomt (shaderne laves), 8. november 2026.
+  rejse = { tid: 0, frossen: false, fase: -1, retning: new THREE.Vector3(0.25, 0.18, 1).normalize(), slut, fra, blink: false };
   verden.målAfstand = null;
   verden.styring.enabled = false;
   verden.styring.autoRotate = false;
@@ -482,8 +484,9 @@ function startRejse() {
 // Langsom start og slutning (0 til 1)
 const glat = (t) => t * t * (3 - 2 * t);
 
-function opdaterRejse() {
-  const t = rejse.fastTid ?? (performance.now() - rejse.start) / 1000;
+function opdaterRejse(dt) {
+  if (!rejse.frossen) rejse.tid += dt;
+  const t = rejse.tid;
   const fase = t < 3.2 ? 0 : t < 6.2 ? 1 : 2;
   if (fase !== rejse.fase) {
     rejse.fase = fase;
@@ -886,7 +889,7 @@ function opdater(dt) {
   tid += dt;
   tidUniform.value = tid;
   if (demo) opdaterDemo(dt);
-  if (rejse) opdaterRejse();
+  if (rejse) opdaterRejse(dt);
   // Mens man sigter, går tiden langsomt, så målene ikke smutter. Pause stopper den helt.
   const sigter = Boolean(valgt && !demo && partikler.includes(valgt));
   sigteFaktor += ((sigter ? SIGTE_TEMPO : 1) - sigteFaktor) * (1 - Math.exp(-dt * 6));
@@ -1105,9 +1108,9 @@ export function testAdgang() {
     valgt: () => valgt?.id ?? null,
     sigteFaktor: () => sigteFaktor,
     rejse: () => (rejse ? rejse.fase : null),
-    // Frys rejsen på et bestemt tidspunkt (sekunder), så en test kan tage et billede
-    rejseTid: (t) => { if (rejse) rejse.fastTid = t; },
-    rejseInfo: () => rejse && { slut: rejse.slut, fra: rejse.fra },
+    // Frys rejsen på et bestemt tidspunkt (sekunder), så en test kan tage et billede. null: uret går videre derfra.
+    rejseTid: (t) => { if (!rejse) return; if (t != null) rejse.tid = t; rejse.frossen = t != null; },
+    rejseInfo: () => rejse && { slut: rejse.slut, fra: rejse.fra, tid: rejse.tid },
     andelOverBakken: (T) => andelOverBakken(T),
     pause: () => pause.til,
     // Tidsknappen ('pause', 'langsom', 'spil' eller 'hurtig') og tempoet, der ganges på tiden

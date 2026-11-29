@@ -219,6 +219,12 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('laboratoriet på pc: mens Huygens falder, er sidefanerne og Indstillinger skjult (panelerne står), og når den er landet, kommer de igen', iFald.falder && iFald.faner && iFald.styr && iFald.paneler
     && !landetIgen.falder && landetIgen.styr && !(await f((t) => t.falder())), JSON.stringify([iFald, landetIgen]));
 
+  // "Se Titan ved Saturn" (vejen og knappen i panelet) går til Titan med kontakten "Under disen" slået til (29. november 2026)
+  await side.evaluate(() => document.querySelector('#solsystem .højre-panel [data-gaa="solsystem:saturn:titan-ir"]').click());
+  const titanIR = await side.waitForFunction(() => window.atomlabTest.solsystem.sted() === 'titan'
+    && window.atomlabTest.solsystem.styr().find((x) => x.navn?.startsWith('Under disen'))?.til, null, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+  tjek('"Se Titan ved Saturn" går til Titan med "Under disen" slået til', titanIR, JSON.stringify(await side.evaluate(() => [window.atomlabTest.solsystem.sted(), window.atomlabTest.solsystem.styr()])));
+
   // Telefon på langs (892 × 412): forløbets linje står i en kolonne til højre for scenen, og "Næste ›" kan nås uden at rulle.
   // I laboratoriet er panelerne også væk, mens Huygens falder.
   const tlf = await browser.newPage({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true });
