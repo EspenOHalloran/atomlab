@@ -405,7 +405,7 @@ export default {
           { tekst: 'Læs om ham, der fandt Titan', primær: true, gør: () => gåTil('opdagelser:huygens') },
           // (den samme knap som under "Gå videre" i panelet, så skallen flyver til stedet i Saturns træ)
           { tekst: 'Se Titan ved Saturn', gør: () => {
-            const knap = skærm.querySelector('.højre-panel [data-gaa="solsystem:saturn:titan"]');
+            const knap = skærm.querySelector('.højre-panel [data-gaa="solsystem:saturn:titan-ir"]');
             if (knap) knap.click(); else ctx.vælgFænomen('saturn');
           } },
           { tekst: 'Leg frit', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; visFoto(nedtur.stille); } }) },
