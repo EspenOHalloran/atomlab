@@ -1,18 +1,19 @@
 # Orkestratoren: status
 
-*Opdateret 28. november 2026 kl. ca. 17 UTC af orkestratoren "mens I venter på prøven" (session_01YQoBWMNYQt2TGvRm9SqHWs). Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
+*Opdateret 29. november 2026 kl. ca. 09 UTC af orkestratoren session_01YQoBWL7WzZvcL1KwZ7QCT2. Den gamle status fra 20.-22. november står i [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold denne fil under ca. 5 KB.*
 
 ## 27.-28. november: lavet (orkestrator session_01YQoBWMNYQt2TGvRm9SqHWs)
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Kører nu (skift af orkestrator 29. november kl. ca. 03:30 UTC, jeres ønske: "Kontekst alt for lang her")
-- Merget i nat: Batteriet SF1 (#479), SF2 (#480), Forløb M1 (#481), M2 knaldgassen (#483), M3 slut og "Det så du" (#484), Kvantefysik M4 (#485).
-- **Kører: Forløb · M5** (panelerne i laboratorierne), session_01YQoBWJs92wiwFCsLHbdnaM, startet 03:19 UTC. Den har fået besked om at melde til den nye orkestrator.
-- **Tilbage i køen:** M6, M7, M8 (prompterne i plan-mindre-paa-skaermen.md afsnit 5; send den faste indledning med jeres id). Batteriet er færdigt til prøven (SF3 venter).
-- **Skemaet (create_trigger) blev afvist to gange** af tilladelsessystemet. `send_later` virker: bestil ét tjek ad gangen (ca. 60-75 min), og læs beskederne fra sessionerne. Ved 5-timers-grænsen: send "Fortsæt, hvor du slap." efter nulstillingen.
-- **Jeres ord 28. november kl. ca. 21 UTC:** "Du sørger bare for at køre i nat og skal der træffes beslutning så går vi med din anbefaling."
-- Åbne punkter fra natten: `stjerneovn-mus` og `kvante-forloeb` trin 6 er ustabile under belastning; `hentning` har fire kendte fejl. Ikke afprøvet: H/He-felterne i "Dit første atom" trin 5 (ca. 13 px på telefon), "Det så du" på en rigtig telefon.
+## Kører nu (skift af orkestrator 29. november kl. ca. 09 UTC, jeres ønske: "Husk kontekst ikke må blive for lang. Start ny orkestrator")
+- Merget 29. november: Forløb M5 panelerne (#487), M6 fokus i Ordene (#488).
+- **Kører: Forløb · M7** (opsamlingerne i Atomer, Kemi og Liv), session_01YQoBWHWZkUPmhtoumyYrzD. Den har også lavet jeres to ønsker fra 29. november: turens navn på sin egen række (titlen blev skåret til "Pri…" i Kvantefysik på telefon) og stilguiden B20 "Sådan forklarer et trin" (efter Kvantefysiks forløb 1, som I synes er rigtig godt nu). Den kører testene og merger, og melder så "færdig" til orkestratoren. Den har fået besked om den nye orkestrators id.
+- **Tilbage i køen:** M8 (Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle, prompten i plan-mindre-paa-skaermen.md afsnit 5). Så "Ret de andre ture efter B20" (står under Næste i lige-nu/forloeb.md).
+- `send_later` virker, `create_trigger` gør ikke: bestil ét tjek ad gangen (60-75 min). Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen.
+
+## Jeres ønske 29. november: hvad der skal fokuseres på
+Ordret: "lad os planlægge hvad vi vil fokusere på i de kommende sessioner. Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." **Den nye orkestrator starter med at lave en kort plan sammen med jer:** gå `docs/lige-nu/aabne-punkter.md`, "Ikke afprøvet", de kendte røde tests og "Næste" i sporenes filer igennem, sorter efter, hvad der lukker mest for mindst, og foreslå en rækkefølge (rettelser og åbne punkter før noget nyt). Ingen nye dele eller spor, før I siger det.
 
 ## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
 Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Kør i denne rækkefølge, højst to tunge (Opus) ad gangen og én pr. spor:
