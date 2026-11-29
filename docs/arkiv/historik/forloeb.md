@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): Ild og knaldgassen efter B20** ([planen](../plan-b20-ture.md), session 2):
+- **Hvad brænder egentlig?:** "Hvorfor bytter de partnere?" i trin 3 (de nye par sidder fastere, og det, der er til overs, er varmen), Spørg i trin 3 og 4 starter med scenen ("Helt tæt på: stearin og oxygen fra luften.", "de orange prikker"), og gør i trin 3 bruger navnene over molekylerne ("Træk de tre O₂ hen til stearinen"). Skilte: "Tændstikken" og "Vægen" (trin 1), "Skeen" og under Så "Dug: små dråber vand" (trin 2) og "Orange: varme" (trin 4).
+- **Hvor kommer varmen fra?:** Så i trin 2 slutter med navnet "Det er en kædereaktion.", trin 3 fik "Hvordan bliver forskellen til fart?" (det nye molekyle ryster og deler rystelsen ud som fart), og trin 1 har skiltene "H₂: hydrogen" og "O₂: oxygen", der følger molekylerne.
+- **Set i scenen** trin for trin på 844×390 og 768×1024: Ingen linje ruller, skiltene står inden for scenen. `js/forloeb.js` og `style.css` er ikke rørt. Faktatjek: 8 påstande, alle OK ([faktatjek-forloeb1.md](../fakta-ild/faktatjek-forloeb1.md), sidste afsnit).
+
 **Senest lavet (29. november 2026): Introduktionen i alle ture og de to første ture efter B20** ([planen](../plan-b20-ture.md), session 1):
 - **Introduktionen (PR 1):** Første gang står der i trin 1 én linje over spørgsmålet, fx "En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit." (i Opdagelserne "Bagefter bladrer du selv i bogen."). Alle 19 ture har emnet i feltet `om`. På telefonen står linjen kort ("En tur i 4 trin. …") eller slet ikke, hvis linjen ellers ville rulle (på 844×390: hel i 13 ture, kort i 2, væk i 4).
 - **Dit første atom og Når atomer mødes efter B20 (PR 2):** sætningen om scenen før spørgsmålet, gør med knappernes ord, svar på gættene, navnet til sidst i Så og et "Hvorfor …?" i alle fire trin i Når atomer mødes. Klodsen fik `skilte` (små skilte i scenen, der følger det, de peger på): "Kernen", "Elektron", "Protonerne skubber hinanden væk" og "Røde: protoner · grå: neutroner". Svaret på gættet står nu lige under Så.

@@ -20,55 +20,69 @@ export const KOPIEN = {
   trin: [
     {
       id: 'lyn',
-      spørg: 'En celle skal blive til to, og begge skal have hele opskriften. Hvordan?',
+      spørg: 'Her er et stykke af stigen. Før cellen deler sig, skal den kopieres. Hvordan?',
       gæt: {
         valg: [
-          { tekst: 'Den klipper stigen over på midten', efter: 'Træk lynlåsen hen ad stigen.' },
-          { tekst: 'Den lyner den op på langs', efter: 'Træk lynlåsen hen ad stigen.' },
-          { tekst: 'Den bygger en ny fra bunden', efter: 'Træk lynlåsen hen ad stigen.' },
+          { tekst: 'Den klipper stigen over på midten', efter: 'Prøv det!', svar: 'Nej, så fik hver ny celle kun den halve opskrift.' },
+          { tekst: 'Den lyner den op på langs', efter: 'Prøv det!', svar: 'Ja.' },
+          { tekst: 'Den bygger en ny fra bunden', efter: 'Prøv det!', svar: 'Nej, den bruger den gamle stige som forlæg.' },
         ],
       },
-      gør: 'Træk lynlåsen hen ad stigen.',
+      // "lynlåsen" som skiltet i scenen, og "Lyn op" som knappen (js/liv-kopien.js)
+      gør: 'Træk lynlåsen hen ad stigen, eller tryk Lyn op.',
       så: 'Stigen lyner op på langs. Bogstaverne slipper let hinanden, og nu er der to halve stiger.',
       ord: [],
     },
     {
       id: 'byg',
       // Trin 2 gentager ikke forløb 1's byggestige: ét bogstav på hver halvdel, og cellen bygger resten (E10-noterne, 3)
-      spørg: 'Hver halvdel mangler sin anden side. Du kender reglen.',
-      gør: 'Sæt det første bogstav på hver halvdel. Cellen bygger resten.',
-      så: 'To ens stiger. Hver har én gammel side og én ny.',
+      spørg: 'Nu er der to halve stiger, og hver mangler sin anden side. Du kender reglen.',
+      // Ringen om hullet blinker (kopiRinge i js/liv/protein.js)
+      gør: 'Vælg bogstavet, der passer i den blinkende ring. Cellen bygger resten.',
+      // "mørkeblå" og "lyseblå" som nøglen i vinduet (Gammel side og Ny side)
+      så: 'To ens stiger, for hvert bogstav passer kun til ét. Hver har én gammel side (mørkeblå) og én ny (lyseblå).',
       ord: [],
     },
     {
       id: 'fejl',
-      spørg: 'Cellen kopierer hurtigt. Hvad sker der, når et forkert bogstav kommer på?',
+      // Skiltet i scenen viser kun "Her: ca. 1 fejl pr. 30 bogstaver." (svaret i trin 4 kommer først i trin 4's Så)
+      spørg: 'Nu kopierer cellen selv, og hurtigt. Hvad sker der, når et forkert bogstav kommer på?',
       gæt: {
         valg: [
-          { tekst: 'Det bliver siddende', efter: 'Find det par, der ikke passer, og tryk på det.' },
-          { tekst: 'Cellen retter det', efter: 'Find det par, der ikke passer, og tryk på det.' },
-          { tekst: 'Kopien går i stykker', efter: 'Find det par, der ikke passer, og tryk på det.' },
+          { tekst: 'Det bliver siddende', efter: 'Prøv det!', svar: 'Næsten aldrig. Cellen retter det.' },
+          { tekst: 'Cellen retter det', efter: 'Prøv det!', svar: 'Ja, næsten altid.' },
+          { tekst: 'Kopien går i stykker', efter: 'Prøv det!', svar: 'Nej, cellen retter fejlen og kopierer videre.' },
         ],
       },
       gør: 'Find det par, der ikke passer, og tryk på det.',
       // Ikke "parret buler" eller hvordan cellen mærker det (fælden om G–T, Kimsey m.fl. 2018)
       så: 'Cellen mærker, at parret ikke passer. Den klipper bogstavet af og sætter det rigtige på. Næsten alle fejl rettes.',
+      // B20: "tjekker" uden at sige hvordan (fælden om G–T), og at et forkert par kan ligne et rigtigt (Kimsey m.fl. 2018).
+      // Faktatjekket i docs/fakta-liv/faktatjek-b20.md
+      mereSpørg: 'Hvordan mærker cellen fejlen?',
+      mere: 'Kopien bygges af et protein, der tjekker hvert nyt bogstav, før det bygger videre. Passer bogstavet ikke til det over for, går det et skridt tilbage og klipper det af. Ind imellem ligner et forkert par et rigtigt, og så slipper det igennem.',
       ord: [],
     },
     {
       id: 'bliver',
-      spørg: 'Hvor tit slipper en fejl alligevel igennem?',
+      // Skiltet siger "Her: ca. 1 fejl pr. 30 bogstaver." og får "I dig: under 1 pr. milliard." først, når fejlen er blevet
+      // siddende (js/liv-kopien.js)
+      spørg: 'Her kommer der tit fejl, se skiltet. Hvor tit slipper en fejl igennem i dig?',
       gæt: {
         valg: [
-          { tekst: '1 ud af tusind', efter: 'Kopiér stigen igen, til en fejl bliver siddende.' },
-          { tekst: '1 ud af en million', efter: 'Kopiér stigen igen, til en fejl bliver siddende.' },
-          { tekst: 'Under 1 ud af en milliard', efter: 'Kopiér stigen igen, til en fejl bliver siddende.' },
+          // 6,1 mia. bogstaver: 1 pr. tusind giver ca. 6 millioner nye fejl pr. kopi, 1 pr. million ca. 6.000
+          { tekst: '1 ud af tusind', efter: 'Prøv det!', svar: 'Nej, langt sjældnere. Så fik hver ny celle millioner af nye fejl.' },
+          { tekst: '1 ud af en million', efter: 'Prøv det!', svar: 'Nej, sjældnere. Så fik hver ny celle tusindvis af nye fejl.' },
+          { tekst: 'Under 1 ud af en milliard', efter: 'Prøv det!', svar: 'Ja.' },
         ],
       },
       gør: 'Kopiér stigen igen, til en fejl bliver siddende.',
       // Under 1 pr. 10⁹ efter korrekturen (McCulloch og Kunkel 2008). Ca. 70 nye pr. barn (Jónsson m.fl. 2017). Hvorfor
       // det ikke modsiger hinanden, står i kortet "Hvorfor ligner jeg mine forældre?" (en af vejene til sidst)
       så: 'Under 1 pr. milliard bogstaver. En fejl, der bliver, er en mutation. Du har ca. 70, som ingen af dine forældre har.',
+      // B20 og fælden "under 1 pr. milliard og ca. 70 i samme forløb" (docs/erfaringer/fakta-faelder-liv.md, Jónsson m.fl. 2017)
+      mereSpørg: 'Hvordan kan du så have ca. 70?',
+      mere: 'Før du blev til, blev opskriften kopieret mange gange i de celler, der blev til sæd og æg. Hver gang kunne der komme nogle få nye fejl, og nogle af dine 70 er skader, ikke kopifejl.',
       ord: ['mutation'],
     },
   ],

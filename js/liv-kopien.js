@@ -13,7 +13,6 @@ import { lyd } from './lyd.js';
 import { visBesked, rydBeskeder } from './beskeder.js';
 import { forløbVink } from './forloeb.js';
 import { visLag } from './lag.js';
-import { BASE_FARVE } from './liv/stige.js';
 import { KOPI_LUK } from './liv/protein.js';
 import { PARTNER } from './data/liv/stige.js';
 import {
@@ -28,9 +27,11 @@ const BYG_FART = 9 * TEMPO; // nye bogstaver i sekundet på hver halvdel
 const VOKS = 0.2 / TEMPO; // sekunder om at sætte ét bogstav på
 const RET_VENT = 0.6 / TEMPO; // så længe står en fejl, før cellen retter den (af sig selv)
 const RET_TID = 0.55 / TEMPO; // klip af og sæt det rigtige på
+const LYNLÅS_TOP = 2.3; // skiltet "Lynlåsen" står over bogstavrækken (KOPI_Y + KOPI_BOGSTAV i js/liv/protein.js), så det ikke dækker A
 const SLIP_GRÆNSE = 0.55; // slipper man lynlåsen efter så stor en del, kører den selv resten (målene er runde)
-// Farverne i vinduet: rygraden som i js/liv/protein.js (GAMMEL_RYG og NY_RYG) og baserne
-const FARVER = [['Gammel side', '#3a4a9e'], ['Ny side', '#8fb4e6'], ...BASER.map((b) => [b, BASE_FARVE[b]])];
+// Farverne i vinduet: rygraden som i js/liv/protein.js (GAMMEL_RYG og NY_RYG). Ikke baserne (B20, 29. november
+// 2026): Bogstaverne står i scenen, og med dem stod nøglen på to rækker oven i den nederste stige på telefonen.
+const FARVER = [['Gammel side', '#3a4a9e'], ['Ny side', '#8fb4e6']];
 
 const plan = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 const tP = new THREE.Vector3();
@@ -131,6 +132,8 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
     }
     if (!s.færdig && s.bygger && kopiFærdig()) {
       s.færdig = true;
+      // Turen: skiltets anden linje ("I dig: under 1 pr. milliard") er svaret i trin 4, så den kommer først nu
+      if (trin === 'bliver' && s.mutation) s.skilt = true;
       kopiSlut();
     }
   }
@@ -286,6 +289,8 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
     trin: {
       lyn: {
         start: () => start('lyn', { lynlås: true }),
+        // Skiltet i scenen (stilguiden B20): navnet over lynlåsen, der følger den hen ad stigen
+        skilte: [{ tekst: 'Lynlåsen', punkt: (v) => tegning.indhold.localToWorld(v.set(tegning.lynlåsX(s?.z ?? 0), LYNLÅS_TOP, 0)), når: 'gør' }],
         knapper: [{ id: 'lyn', tekst: 'Lyn op ›', gør: lynOp, aktiv: () => Boolean(s) && s.z < KOPI_LUK && s.mål == null }],
         færdig: () => s.z >= KOPI_LUK,
         visMig: lynOp,
@@ -302,7 +307,7 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
       },
       fejl: {
         start: () => {
-          start('fejl', { skilt: true, lynlås: true, bygger: true, liste: [{ ...FEJL_FIND, auto: false }] });
+          start('fejl', { skilt: 'kort', lynlås: true, bygger: true, liste: [{ ...FEJL_FIND, auto: false }] });
           s.mål = KOPI_LUK;
         },
         færdig: () => s.rettet > 0 && !s.ret,
@@ -316,7 +321,7 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
         },
       },
       bliver: {
-        start: () => start('bliver', { skilt: true }),
+        start: () => start('bliver', { skilt: 'kort' }), // hele skiltet efter fejlen, der blev (opdater)
         get knapper() {
           return [{
             id: 'kopier', tekst: s?.kopier ? 'Kopiér igen ›' : 'Kopiér stigen ›',

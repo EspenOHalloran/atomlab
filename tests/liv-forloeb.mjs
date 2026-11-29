@@ -4,7 +4,7 @@
 // panelet og gruppen "Forløb" bagefter, "Spring over" og ✓ i "Din fremgang".
 // Forløb 2, "Hvad står der i opskriften?" (startes fra forløb 1's første vej): DNA'et og ingen RNA, tryk på et ord, den
 // lille ordbog, "Læs resten" (147 og foldningen), seglcellen i ord 7, et skift, man selv vælger, og vejene til sidst.
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { OPSKRIFTEN } from '../js/data/forloeb/opskriften.js';
 import { ORDENE, ORD_START, skiftIForløb } from '../js/data/forloeb/ordene.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -30,6 +30,15 @@ const mangler = OPSKRIFTEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ordb
 tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, mindst to gæt, og fagordene står i Ordbogen',
   OPSKRIFTEN.trin.length >= 3 && OPSKRIFTEN.trin.length <= 6 && !forLange.length && OPSKRIFTEN.trin.filter((t) => t.gæt).length >= 2 && !mangler.length,
   JSON.stringify({ forLange: forLange.map((t) => t.id), mangler }));
+
+// Stilguiden B20 (29. november 2026): alle gæt har et svar, "Hvorfor …?" har sit spørgsmål og højst tre sætninger, og
+// gættet om ord 7 står alene (ellers rullede linjen på 844 × 390 med A, T, G og C under gættene)
+const { KOPIEN } = await import('../js/data/forloeb/kopien.js');
+const b20 = [OPSKRIFTEN, ORDENE, KOPIEN].flatMap((F) => F.trin.filter((t) => (t.gæt && t.gæt.valg.some((v) => !v.svar))
+  || (t.mere && (!/\?$/.test(t.mereSpørg ?? '') || sætningerI(t.mere) > 3))).map((t) => `${F.id}/${t.id}`));
+tjek('B20: alle gæt i de tre ture har et svar, "Hvorfor …?" har højst tre sætninger, og hver tur har mindst ét, og gættet om ord 7 står alene',
+  !b20.length && [OPSKRIFTEN, ORDENE, KOPIEN].every((F) => F.trin.some((t) => t.mere)) && ORDENE.trin.find((t) => t.id === 'segl').gæt.alene,
+  JSON.stringify(b20));
 
 const ctx = await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
 const page = await ctx.newPage();

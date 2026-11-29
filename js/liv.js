@@ -620,18 +620,36 @@ function flTrinMedA() {
   return med.find((k) => k !== stige.valgt) ?? med[0] ?? -1;
 }
 
+// Skiltene i scenen (stilguiden B20): over cellekernen (dens top), over stigen (det øverste trin), ved et A og ved hullet
+const vedKernen = (v) => tegninger.kerne.gruppe.localToWorld(v.set(0, tegninger.kerne.radius, 0));
+const vedStigensTop = (v) => {
+  const n = stige.stige?.trin.length ?? 0;
+  const a = stige.trinPunkt(0, 0.5, v);
+  const b = stige.trinPunkt(n - 1, 0.5, tSkilt);
+  return b.y > a.y ? v.copy(b) : v;
+};
+const tSkilt = new THREE.Vector3();
+let flSkiltA = -1; // trinet med A, skiltet "Grønt: A" peger på (trin 3)
+const vedA = (v) => {
+  const t = stige.stige?.trin[flSkiltA];
+  return stige.trinPunkt(flSkiltA, t?.base === 'A' ? 0.25 : 0.75, v);
+};
+const vedHullet = (v) => stige.trinPunkt(stige.bygget, 0.8, v);
+
 const baseKnap = (b) => ({ id: b, tekst: b, kugle: `liv-base-kugle base-${b}`, gør: () => vælgBase(b), aktiv: () => Boolean(byg) && byg.bygget < BYG_TRIN });
 
 const OPSKRIFT_DEL = {
   trin: {
     celle: {
       start: () => flStart('celle', 'celle', 'kerne'),
+      skilte: [{ tekst: 'Cellekernen', punkt: vedKernen }],
       knapper: [{ id: 'ind', tekst: 'Zoom ind ›', gør: () => gåTil('kerne', 'ind'), aktiv: () => niveau === 'celle' }],
       færdig: () => niveau === 'kerne',
       visMig: () => gåTil('kerne', 'ind'),
     },
     traade: {
       start: () => flStart('traade', 'kerne', 'stige'),
+      skilte: [{ tekst: 'Helt tæt på en tråd', punkt: vedStigensTop }],
       knapper: [{ id: 'ind', tekst: 'Kom helt tæt på ›', gør: () => gåTil('stige', 'ind'), aktiv: () => niveau === 'kerne' }],
       færdig: () => vist === stige,
       visMig: () => gåTil('stige', 'ind'),
@@ -640,7 +658,9 @@ const OPSKRIFT_DEL = {
       start: () => {
         flStart('par', 'stige', null);
         flFundetA = false;
+        flSkiltA = flTrinMedA();
       },
+      skilte: [{ tekst: 'Grønt: A', punkt: vedA, når: 'gør' }],
       // Basernes farver stort i linjen (Fable E14: nøglen til venstre var 12 px, og bogstaverne står kun på det trin, der lyser)
       nøgle: ['A', 'T', 'G', 'C'].map((b) => ({ tekst: b, klasse: `base-${b}` })),
       færdig: () => flFundetA,
@@ -652,6 +672,7 @@ const OPSKRIFT_DEL = {
         startByg(true);
         verden.målAfstand = flAfstand(); // startByg flyver til stigens afstand
       },
+      skilte: [{ tekst: 'Hullet', punkt: vedHullet, når: 'gør' }],
       knapper: ['A', 'T', 'G', 'C'].map(baseKnap),
       færdig: () => Boolean(byg) && byg.bygget >= BYG_TRIN,
       visMig: () => vælgBase(PARTNER_AF[byg.streng[byg.bygget]]),

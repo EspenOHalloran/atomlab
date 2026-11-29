@@ -13,9 +13,9 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Når atomer mødes (Kemi) | Ja (29. november 2026) | `svar` på alle gæt, "Hvorfor …?" i alle fire trin, "dem, der blinker" i trin 2, navnet "ioner" i Så i trin 3 og sætningen om scenen i trin 4. Scenen havde allerede sine skilte (navnene og ionerne) |
 | Hvad brænder egentlig? (Kemi) | Ja (29. november 2026) | "Hvorfor bytter de partnere?" i trin 3, sætningen om scenen i trin 3 og 4 ("Helt tæt på: …", "de orange prikker"), gør i trin 3 med navnene over molekylerne og skiltene "Tændstikken", "Vægen", "Skeen", "Dug: små dråber vand" og "Orange: varme" |
 | Hvor kommer varmen fra? (Kemi) | Ja (29. november 2026) | "Hvordan bliver forskellen til fart?" i trin 3, navnet "kædereaktion" i Så i trin 2 og skiltene "H₂: hydrogen" og "O₂: oxygen" i trin 1 |
-| Opskriften i dig (Liv) | Delvist | Gættene uden `svar`. "Hvorfor …?" ved A-T og G-C (3). Mærke på trinet med A |
-| Hvad står der i opskriften? (Liv) | Delvist | Gættene uden `svar`. "Hvorfor 64?" (1) |
-| Kopien (Liv) | Delvist | Gættene uden `svar`. "Hvordan mærker cellen fejlen?" (3) |
+| Opskriften i dig (Liv) | Ja (29. november 2026) | `svar` på alle gæt, "Hvorfor passer A kun med T?" (3) og "Hvordan kan 2 meter være i cellekernen?" (2), og skiltene "Cellekernen", "Helt tæt på en tråd", "Grønt: A" og "Hullet" |
+| Hvad står der i opskriften? (Liv) | Ja (29. november 2026) | `svar` på alle gæt, "Hvorfor lige 64?" (1), skiltet "Ét ord", og gættet i trin 4 står alene (linjen rullede på 844×390) |
+| Kopien (Liv) | Ja (29. november 2026) | `svar` på alle gæt, "Hvordan mærker cellen fejlen?" (3), "Hvordan kan du så have ca. 70?" (4), skiltet "Lynlåsen", og skiltet i scenen viser først svaret i trin 4 efter gættet |
 | Fejlen, der hjalp (Liv) | Næsten | Mærke ved kanten (2). "Hvorfor …?" ved naturligt udvalg (4) |
 | Begyndelsen (Liv) | Delvist | Lange tekster. "Hvorfor kalk?" (2), "Hvorfor bobler?" (3) |
 | Rejsen i tid (Kosmos) | Delvist | Gættene uden `svar`. Så mangler hvorfor (henviser til næste tur) |
@@ -31,7 +31,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 ## 3. Sessionerne (Opus høj, efter verden, én PR hver)
 1. ✓ **Session 1 (29. november 2026):** introduktionen (PR 1), Dit første atom og Når atomer mødes (PR 2). Klodsen fik også `skilte` (små skilte i scenen, [kode/forloeb.md](kode/forloeb.md)), som de næste sessioner kan bruge, og svaret på gættet står nu lige under Så.
 2. ✓ **Kemi (29. november 2026):** Hvad brænder egentlig? og Hvor kommer varmen fra? (skilte i `js/ild.js` og `js/knaldgas.js`, faktatjekket i [fakta-ild/faktatjek-forloeb1.md](fakta-ild/faktatjek-forloeb1.md)).
-3. **Liv 1:** Opskriften i dig, Hvad står der i opskriften? og Kopien.
+3. ✓ **Liv 1 (29. november 2026):** Opskriften i dig, Hvad står der i opskriften? og Kopien (skilte i `js/liv.js`, `js/liv-ordene.js` og `js/liv-kopien.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md)).
 4. **Liv 2:** Fejlen, der hjalp, og Begyndelsen.
 5. **Kosmos:** Rejsen i tid og Hvordan kan det ske?
 6. **Solsystemet:** Rundt om Solen, Under isen og Land med Huygens.

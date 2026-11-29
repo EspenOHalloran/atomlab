@@ -108,8 +108,8 @@ await spol(2);
 await fase('så');
 k = await K();
 const så3 = await T(() => document.querySelector('#liv .fl-tekst').textContent);
-tjek('trin 3: skiltet står fremme, ét forkert bogstav (C over for A), et tryk på et rigtigt par giver et vink, og et tryk på fejlen retter den',
-  før3.skilt && før3.forkert.join() === '0:7' && /passer/.test(vink3) && !k.forkert.length && k.ny[0][7] === 'T' && /klipper bogstavet af/.test(så3),
+tjek('trin 3: skiltet står fremme (kun "Her: …", svaret i trin 4 venter), ét forkert bogstav (C over for A), et tryk på et rigtigt par giver et vink, og et tryk på fejlen retter den',
+  før3.skilt === 'kort' && før3.forkert.join() === '0:7' && /passer/.test(vink3) && !k.forkert.length && k.ny[0][7] === 'T' && /klipper bogstavet af/.test(så3),
   JSON.stringify({ før3, vink3, k, så3 }));
 
 // ---------- Trin 4: kopiér igen, til en fejl bliver siddende ----------
@@ -121,14 +121,15 @@ for (let i = 0; i < 3; i++) {
   await spol(5);
   await page.waitForTimeout(200);
   k = await K();
-  kopi.push({ nr: k.kopier, mutation: Boolean(k.mutation), forkert: k.forkert.join(), fase: await T(() => atomlabTest.liv.forløb.fase()) });
+  kopi.push({ nr: k.kopier, skilt: k.skilt, mutation: Boolean(k.mutation), forkert: k.forkert.join(), fase: await T(() => atomlabTest.liv.forløb.fase()) });
 }
 await fase('så');
 await page.screenshot({ path: `${UD}/4-mutation.png` });
 const så4 = await T(() => document.querySelector('#liv .fl-tekst').textContent);
-tjek('trin 4: de to første fejl bliver rettet, den tredje bliver siddende (en mutation), og Så siger under 1 pr. milliard og ca. 70',
-  !kopi[0].mutation && !kopi[1].mutation && kopi[2].mutation && kopi[2].forkert === '1:5' && kopi[0].fase === 'gør' && /milliard/.test(så4) && /70/.test(så4),
-  JSON.stringify({ kopi, så4 }));
+const skilt4 = (await K()).skilt;
+tjek('trin 4: de to første fejl bliver rettet, den tredje bliver siddende (en mutation), Så siger under 1 pr. milliard og ca. 70, og først nu har skiltet "I dig: …"',
+  !kopi[0].mutation && !kopi[1].mutation && kopi[2].mutation && kopi[2].forkert === '1:5' && kopi[0].fase === 'gør' && kopi[1].skilt === 'kort' && /milliard/.test(så4) && /70/.test(så4) && skilt4 === true,
+  JSON.stringify({ kopi, så4, skilt4 }));
 await page.click('#liv .fl-næste');
 await fase('slut');
 await page.waitForTimeout(400);

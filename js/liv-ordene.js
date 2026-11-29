@@ -109,6 +109,8 @@ export function lavOrdeneDel({ tegning, vis, kamera, smal, film, næste, slut })
     trin: {
       ord: {
         start: () => start('ord', {}),
+        // Skiltet i scenen (stilguiden B20): over ord 2 (GTG), så man ser, hvad "ét ord" er
+        skilte: [{ tekst: 'Ét ord', punkt: (v) => tegning.ordPunkt(1, v), når: 'gør' }],
         færdig: () => s.fundet,
         visMig: () => tryk(null, 1),
       },
