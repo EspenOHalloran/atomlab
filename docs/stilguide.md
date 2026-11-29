@@ -42,6 +42,14 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 
 19. **Højre panel giver scenen plads i laboratoriet.** På en lav skærm på langs (telefonen) står højre panel foldet første gang i et laboratorium, og fanen "‹" ved kanten henter det med ét tryk (valget huskes). Mens en øvelse kører i scenen (en kerne henfalder, elektroner flyver, lyset slukkes, ionerne suser sammen), står det tonet ned til 60 %, aldrig mindre, og helt frem igen, så snart man rører det, eller øvelsen er færdig. Belønningerne venter imens (jeres fund 28. november 2026: "højre modul fadet lidt ud … det bliver hurtigt forvirrende at se så meget information på samme tid", M5 i [planen](plan-mindre-paa-skaermen.md), fælles i `øvelse` i `js/paneler.js`).
 
+20. **Sådan forklarer et trin** (jeres ønske 29. november 2026: "Forløbet til kvantefysik med elektronerne er rigtig godt nu. Godt med de ekstra forklaringer. Den måde at formidle skal vi brede ud til andre forløb"). Mønstret er Kvantefysiks tur "Prikker bliver til striber":
+    - **Først hvad der sker, så spørgsmålet.** Spørg starter med én kort sætning om det, scenen viser nu ("Nu sender vi bølger i vand mod de samme to sprækker."), og først derefter kommer spørgsmålet.
+    - **Handlingen peger på noget, man kan se.** Den fede tekst siger én ting at gøre og hvor: en ring eller et mærke på det, man skal trykke på, og ordene i teksten er de samme som mærkets ("ved den gule ring") (B9, B13).
+    - **Små mærker forklarer det, man ser,** dér hvor det sker i scenen (de stiplede linjer, lamperne, "På bagvæggen: én prik"), ikke i en lang tekst (B14, B18).
+    - **Så: resultatet, så hvorfor, så navnet** (B11). Svaret på et gæt er ærligt, også når det overrasker ("Det er lige omvendt, og det er det mærkelige.").
+    - **Det svære har sit "Hvorfor …?"** Er Så ikke nok til at forstå det, står 2-3 sætninger bag et spørgsmål i linjen (`mereSpørg` og `mere`), der bruger det, man lige så ("ligesom i vandet").
+    - **Til sidst samler opsamlingen op** (B17).
+
 ## C. Glæde og undring
 1. **Ét "wow" i det første minut.** Hver del har et øjeblik, hvor noget stort eller uventet sker, før der er læst mere end én linje. Det skrives i planen ved siden af kernesætningen: "Det første wow er: …".
 2. **Belønningen ses, hvor den sker.** Et nyt grundstof, et klaret forløb og en løst gåde fejres i scenen, med lyd og bevægelse, og ikke kun i en liste.

@@ -2906,8 +2906,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   /* Den tætte linje (F2): "Gæt, eller prøv selv." står ikke (spørgsmålet er nok), "Udforsk selv ›" er en lille knap i
      hovedet (stadig 44 px høj), og knapperne er lidt smallere */
   .skærm.i-forløb .fl-eller { display: none; }
-  .skærm.i-forløb .fl-hoved { gap: 6px; }
-  .skærm.i-forløb .fl-titel { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .skærm.i-forløb .fl-hoved { gap: 2px 6px; }
   .skærm.i-forløb .fl-spring { padding: 0 8px; font-size: 12.5px; }
   .skærm.i-forløb .fl-række { gap: 6px; }
   .skærm.i-forløb .fl-række button { font-size: 13.5px; }
@@ -3003,8 +3002,11 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   font-size: 16px;
   line-height: 1.45;
 }
-.fl-hoved { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: var(--svag); }
-.fl-titel { color: var(--accent); white-space: nowrap; }
+/* Turens navn skæres aldrig af (jeres fund 29. november 2026: "Pri…" i kolonnen på telefonen): Er der ikke plads til
+   navnet ved siden af prikkerne, står det på sin egen linje over dem (flex-wrap), og kun et navn, der er bredere end hele
+   linjen, får "…" */
+.fl-hoved { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; font-size: 13px; color: var(--svag); }
+.fl-titel { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; color: var(--accent); white-space: nowrap; }
 .fl-prikker { display: inline-flex; align-items: center; gap: 5px; }
 .fl-prikker i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
 .fl-prikker i.ja { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
