@@ -2906,7 +2906,12 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   /* Den tætte linje (F2): "Gæt, eller prøv selv." står ikke (spørgsmålet er nok), "Udforsk selv ›" er en lille knap i
      hovedet (stadig 44 px høj), og knapperne er lidt smallere */
   .skærm.i-forløb .fl-eller { display: none; }
-  .skærm.i-forløb .fl-hoved { gap: 2px 6px; }
+  /* Hovedet som et lille gitter: navnet øverst (det må bryde over to linjer), prikkerne under det og "Udforsk selv ›" til
+     højre, så navnet kan læses helt, uden at linjen bliver højere (M7, jeres fund 29. november 2026) */
+  .skærm.i-forløb .fl-hoved { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "titel spring" "prikker spring"; gap: 2px 6px; }
+  .skærm.i-forløb .fl-titel { grid-area: titel; white-space: normal; line-height: 1.25; }
+  .skærm.i-forløb .fl-prikker { grid-area: prikker; }
+  .skærm.i-forløb .fl-spring { grid-area: spring; margin-left: 0; }
   .skærm.i-forløb .fl-spring { padding: 0 8px; font-size: 12.5px; }
   .skærm.i-forløb .fl-række { gap: 6px; }
   .skærm.i-forløb .fl-række button { font-size: 13.5px; }

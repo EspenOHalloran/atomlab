@@ -157,11 +157,15 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   ryd();
   const { data, del, skærm, linje } = k;
   for (const el of k.vist) el.classList.remove('fl-vis');
+  const varKort = Boolean(k.slutLag);
   lukSlutKort();
   lukFærdig();
   k = null;
   linje.remove();
   skærm.classList.remove('i-forløb');
+  // Kortet "Det så du" gav scenen hele pladsen (linjen var skjult). Mål hullet med det samme, så en vej, der selv stiller
+  // kameraet (fx "Leg frit: pladen" i Liv), regner med laboratoriets scene og ikke kortets (M7)
+  if (varKort) centrerVindue();
   if (toning) {
     clearTimeout(toningTimer);
     for (const s of document.querySelectorAll('.fra-forløb')) s.classList.remove('fra-forløb');
