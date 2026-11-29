@@ -6,6 +6,7 @@
 // Laboratorierne (M5, F4-F5): Højre panel står foldet første gang på telefon på langs i Værkstedet, Molekyler, Ild og
 // Kvantefysik, og fanen henter det. På tablet står det tonet ned (60 %), mens man skyder i Kvantefysik, og helt frem igen,
 // når man rører det, eller skuddene er landet. Panelet i Molekyler siger ikke det samme som "Næste skridt".
+// Ordene (M6): I trin 2 og 4 går kameraet tæt på de ord, trinet handler om (et ord mindst 80 px bredt, før ca. 44).
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -134,6 +135,52 @@ await page.click('#ild .fl-gæt >> nth=1');
 await page.waitForTimeout(300);
 const efter = await T(() => { const l = document.querySelector('#ild .forløb-linje'); return { min: parseFloat(l.style.minHeight) || 0, h: l.offsetHeight }; });
 tjek('tablet: linjen bliver ikke lavere, når gættet er væk (min-height er gættets højde)', efter.min === gætH && efter.h >= gætH, JSON.stringify({ gætH, efter }));
+
+// ---------- Ordene (M6): kameraet går tæt på de ord, trin 2 og 4 handler om ----------
+// Før var et ord ca. 44 px bredt og bogstaverne ca. 6 px høje på 892×412. De andre ture i M6 (Dit første atom, Når atomer
+// mødes, Opskriften, Kopien, Fejlen og Begyndelsen) var store nok efter kolonnen (M1) og har intet fokus.
+await page.setViewportSize({ width: 892, height: 412 });
+await page.goto(`${ADRESSE}/?test&forloeb=ordene#liv`);
+await page.waitForFunction(() => atomlabTest.liv?.forløb?.kører?.() === 'ordene', null, { timeout: 20000 });
+const ventLiv = () => page.waitForFunction(() => !atomlabTest.liv.fokusKører(), null, { timeout: 5000, polling: 50 });
+const ordNu = () => T(() => {
+  const a = atomlabTest.liv;
+  const i = Math.max(1, a.ordene().lys);
+  const p0 = a.ordPunkt(i), p1 = a.ordPunkt(i + 1);
+  const v = document.querySelector('#livVindue').getBoundingClientRect();
+  return { trin: a.forløb.trin(), fokus: a.forløb.fokus(), bredde: p1.x - p0.x, x: p0.x, i, scene: [v.left, v.right] };
+});
+// Til trin med id (et tryk på "Næste ›" viser handlingen, et til går videre)
+const tilOrdTrin = async (id) => {
+  for (let n = 0; n < 12 && (await T(() => atomlabTest.liv.forløb.trin())) !== id; n++) {
+    const nr = await T(() => atomlabTest.liv.forløb.nr());
+    await page.click('#liv .fl-næste');
+    // (handlingen vises, til Så kommer, fx kæden, der vokser og folder sig i trin 3)
+    await page.waitForFunction((x) => atomlabTest.liv.forløb.nr() !== x || atomlabTest.liv.forløb.fase() === 'så', nr, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(200);
+  }
+  await page.waitForTimeout(300);
+  await ventLiv();
+};
+await ventLiv();
+const ord1 = await ordNu();
+await tilOrdTrin('ordbog');
+const ord2 = await ordNu();
+tjek('Ordene trin 2: kameraet går tæt på de første ord (fokus "start"), så ordet, der lyser, er mindst 80 px bredt (før ca. 44) og står i scenen',
+  ord1.fokus === 'hele' && ord2.fokus === 'start' && ord2.bredde >= 80 && ord1.bredde < 60 && ord2.x >= 0 && ord2.x + ord2.bredde <= ord2.scene[1],
+  JSON.stringify({ ord1, ord2 }));
+await tilOrdTrin('segl');
+const ord4 = await ordNu();
+const midtScene = (ord4.scene[0] + ord4.scene[1]) / 2;
+tjek('Ordene trin 4: ord 7 står stort midt i scenen (fokus "segl")',
+  ord4.fokus === 'segl' && ord4.i === 6 && ord4.bredde >= 80 && Math.abs(ord4.x - midtScene) < ord4.bredde, JSON.stringify({ ord4, midtScene }));
+await page.click('#liv .fl-tilbage');
+await page.waitForFunction(() => atomlabTest.liv.forløb.trin() === 'resten', null, { timeout: 5000 });
+await page.waitForTimeout(300);
+await ventLiv();
+const ord3 = await ordNu();
+tjek('Ordene: "‹" til trin 3 viser hele DNA\'et igen (fokus "hele")', ord3.fokus === 'hele' && Math.abs(ord3.bredde - ord1.bredde) < 4, JSON.stringify({ ord3 }));
+await page.setViewportSize({ width: 1024, height: 768 }); // (laboratoriet på tablet nedenfor)
 
 // ---------- Laboratorierne (M5): højre panel foldet første gang på telefon på langs ----------
 {

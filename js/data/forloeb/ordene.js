@@ -33,6 +33,7 @@ export const ORDENE = {
     },
     {
       id: 'ordbog',
+      fokus: 'start', // kameraet går tæt på de første fem ord, så bogstaverne kan læses (js/liv-ordene.js, FOKUS_ORD)
       // ATG er start-ordet og giver methionin, den første byggesten (den klippes af senere, det står under "Vil du vide mere?")
       spørg: 'Nu er du cellen. ATG betyder start og den første byggesten. Slå de næste ord op.',
       gør: 'Find ordet, der lyser, i ordbogen.',
@@ -57,6 +58,7 @@ export const ORDENE = {
     },
     {
       id: 'segl',
+      fokus: 'segl', // tæt på ord 7 og ordene omkring det
       spørg: 'Ord 7 lyser. Hvad sker der, hvis ét af bogstaverne er forkert?',
       gæt: {
         valg: [

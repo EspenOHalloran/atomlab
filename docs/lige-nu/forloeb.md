@@ -2,10 +2,9 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (29. november 2026): M5, panelerne i laboratorierne** ([planen](../plan-mindre-paa-skaermen.md) F4-F5, stilguiden B19):
-- **Foldet på telefon på langs:** Højre panel står foldet første gang i Værkstedet, Molekyler, Ild og Kvantefysik (fanen "‹" henter det, valget huskes). Molekyler har fået fanerne, "Kun grafik" og greb-stregen som de andre.
-- **Tonet ned under en øvelse:** `øvelse(id, kører)` i `js/paneler.js` toner højre panel til 60 %, mens en kerne henfalder, ionerne suser sammen, lyset slukkes, eller der skydes elektroner, til man rører det. Belønningerne venter imens. Knaldgassen bruger den nu også.
-- **Ét sted at læse det, man skal gøre:** Syv beskeder i "Giv elektroner", der gentog panelet, er væk, panelet i "Del elektroner" forklarer i stedet for at gentage "Næste skridt", og Værkstedets tip "Byg et atom med knapperne til venstre." er væk.
+**Senest lavet (29. november 2026): M6, fokus i Liv, Molekyler, Begyndelsen og Dit første atom** ([planen](../plan-mindre-paa-skaermen.md) afsnit 4 punkt 4-6, F3):
+- **Skærmbilleder af alle 26 trin i de syv ture** på 892×412: Efter kolonnen (M1) er det, trinene handler om, stort nok i Dit første atom, Når atomer mødes (atomerne er 60-80 px, som Fable E14 bad om), Opskriften, Kopien (stigen fylder nu bredden), Fejlen og Begyndelsen. De har intet fokus.
+- **Ordene** var det eneste sted, der stadig var for lille: Bogstaverne var ca. 6 px høje, og man skulle trykke på ét ord. I trin 2 (ordbogen) og trin 4 (seglcellen) går kameraet nu tæt på de ord, trinet handler om: et ord er 94 px bredt i stedet for 44, og "glutaminsyre" kan læses. Zoomen har et loft (et ord ca. 100 px), så tablet på langs kun zoomer lidt (79 → 94 px), og pc og tablet på højkant er som før.
 
 **Status "prøve"** (venter på prøven med sønnen, [guide-proeven.md](../guide-proeven.md)): **"Dit første atom"**. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
@@ -14,6 +13,6 @@
 
 **Næste fra E20:** Fund 1, 5 og 7 hører med til Serie 2 nr. 5 ([noterne](../fable/E20-ux-nyt-noter.md), afsnit 3 og 4). Grebene "Det ved jeg nu" og "Dit atom i menuen" ([E20-ux-nyt.md](../fable/E20-ux-nyt.md), "Wow" i dag) kan tages ét ad gangen bagefter, hvis I vil (noterne, afsnit 4).
 
-**Næste (nr. 15-16): M6, fokus i Liv, Molekyler, Begyndelsen og Dit første atom** (jeres go er givet): prompten står i planen, afsnit 5 (ny session, Opus høj). Bagefter M7 og M8 (de andre ture får deres opsamling).
+**Næste (nr. 16): M7, opsamlingerne til Atomer, Kemi og Liv** (jeres go er givet): prompten står i planen, afsnit 5 (ny session, Opus høj). Bagefter M8.
 
 **Spørgsmål til jer:** ingen.

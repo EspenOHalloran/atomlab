@@ -6,6 +6,7 @@
 // liv.js giver tegningen, kameraet (vis, kamera), filmen og næste tur (Kopien) og sender tryk i 3D hertil (tryk).
 
 import { lyd } from './lyd.js';
+import { verden } from './scene3d.js';
 import { visBesked, rydBeskeder } from './beskeder.js';
 import { tegnForløb } from './forloeb.js';
 import { BASE_FARVE } from './liv/stige.js';
@@ -16,6 +17,13 @@ import { ORD_START, ORDBOG, SLÅ_OP, SEGL, skiftIForløb } from './data/forloeb/
 const BASER = ['A', 'T', 'G', 'C'];
 const SEGL_DNA = skift(ORD_START, SEGL.ord, SEGL.plads, SEGL.til);
 const VIS_MIG_SKIFT = [8, 0, 'T']; // AAG → TAG: et stop for tidligt
+// Kameraet pr. trin (F3 i docs/plan-mindre-paa-skaermen.md, M6): På telefon på langs var bogstaverne ca. 6 px høje, når
+// hele DNA'et var i billedet. I trin 2 og 4 går kameraet tæt på de ord, trinet handler om: ordet i midten (0-baseret) og
+// FOKUS_SIDE ord til hver side (5 ord og lidt luft), men ikke tættere, end at et ord bliver ORD_PX bredt på skærmen
+// (på tablet på langs var ordene allerede ca. 80 px). Navnene står i js/data/forloeb/ordene.js.
+const FOKUS_ORD = { start: 2, segl: SEGL.ord };
+const FOKUS_SIDE = 2.6;
+const ORD_PX = 100;
 
 function skift(dna, i, plads, base) {
   const n = 3 * i + plads;
@@ -146,6 +154,19 @@ export function lavOrdeneDel({ tegning, vis, kamera, smal, film, næste, slut })
       // Vinduet har fået ny størrelse: ordene på én eller to rækker, og kameraet zoomer igen
       if (s && tegning.tilstand === 'ord' && tegning.smal !== smal()) tegn();
       kamera();
+    },
+    // Kameraet pr. trin (klodsen kalder det i stedet for layout): de ord, trinet handler om, eller hele tegningen (hele,
+    // også i trin uden fokus, så kameraets mål kommer tilbage til midten). På tablet på højkant (to rækker) altid hele.
+    fokus: (navn) => {
+      if (!s) return null;
+      if (tegning.tilstand === 'ord' && tegning.smal !== smal()) tegn(); // (som layout: én eller to rækker)
+      const [hb, hh] = tegning.halvMål();
+      const midt = FOKUS_ORD[navn];
+      if (midt === undefined || tegning.smal || tegning.tilstand !== 'ord') return { mål: [0, 0, 0], kasse: [hb, hh] };
+      const ord = tegning.ordPunkt(midt - 1).distanceTo(tegning.ordPunkt(midt + 1)) / 2; // ét ords bredde
+      const halvB = Math.min(hb, ord * Math.max(FOKUS_SIDE, verden.hul.width / (2 * ORD_PX)));
+      const x = Math.max(-hb + halvB, Math.min(hb - halvB, tegning.ordPunkt(midt).x));
+      return { mål: [x, 0, 0], kasse: [halvB, hh] };
     },
     slutTekst: () => 'Vi sprang et led over: Cellen læser ikke DNA\'et direkte. Den laver først en kopi, og det er kopien, der bliver læst. Se filmen.',
     veje: [

@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): M5, panelerne i laboratorierne** ([planen](../plan-mindre-paa-skaermen.md) F4-F5, stilguiden B19):
+- **Foldet på telefon på langs:** Højre panel står foldet første gang i Værkstedet, Molekyler, Ild og Kvantefysik (fanen "‹" henter det, valget huskes). Molekyler har fået fanerne, "Kun grafik" og greb-stregen som de andre.
+- **Tonet ned under en øvelse:** `øvelse(id, kører)` i `js/paneler.js` toner højre panel til 60 %, mens en kerne henfalder, ionerne suser sammen, lyset slukkes, eller der skydes elektroner, til man rører det. Belønningerne venter imens. Knaldgassen bruger den nu også.
+- **Ét sted at læse det, man skal gøre:** Syv beskeder i "Giv elektroner", der gentog panelet, er væk, panelet i "Del elektroner" forklarer i stedet for at gentage "Næste skridt", og Værkstedets tip "Byg et atom med knapperne til venstre." er væk.
+
 **Senest lavet (28. november 2026): M3, slut og opsamling i klodsen** ([planen](../plan-mindre-paa-skaermen.md) F6 og afsnit 3, stilguiden B17):
 - **"✓" pr. trin:** Når Så kommer, står et "✓" midt i scenen, der glider ned til trinets prik (knaldgassen: "4 vandmolekyler ✓", ét mærke i stedet for to).
 - **"Det så du" som kort midt i scenen** i to små sider (det, du så, og "Hvorfor er det spændende?", så "Hvad betød det?" og vejene). Linjen er skjult imens, og "‹" står i kortet. Kun i ture med `opsamling` (Kvantefysik og knaldgassen). De andre har det i linjen som før, til M7 og M8.
