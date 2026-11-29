@@ -6,7 +6,9 @@
 // tændes, tælleren siger "Begge på én gang: 0", og de mørke striber er væk), trin 6 "Bølgen og prikken" (22. november
 // 2026: bølgen vises, "Skyd én" giver én bølgepakke ad gangen, og hver elektron lander ét sted, når pakken når frem),
 // "Det så du" med tre veje (kortet "Er elektronen så to steder på én gang?" og fotonen i Ordbogen), ✓ som taget,
-// "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op.
+// "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op. M3 (docs/plan-mindre-paa-skaermen.md,
+// 28. november 2026): opsamlingen (højst to og tre sætninger), "✓" midt i scenen, når et trin er gjort, og "Det så du" som
+// et kort midt i scenen i to sider, der kan læses uden at rulle på telefon på langs, tablet og pc.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { STRIBER } from '../js/data/forloeb/kvante.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
@@ -40,6 +42,13 @@ tjek('trin 5 har gættet "En hel ved begge på én gang" (svaret: lamperne blink
   valg5.length === 3 && /begge på én gang/.test(valg5[2].tekst) && /aldrig begge/.test(valg5[2].svar) && /aldrig ved begge/.test(så5)
   && trin6.id === 'boelgen' && trin6.gæt.valg.length === 3 && /begge sprækker/.test(trin6.så) && /fundet ét sted/.test(trin6.så)
   && !/(er|være) to steder/.test(alt), JSON.stringify({ valg5, trin6 }));
+
+// Opsamlingen (M3, planen afsnit 3a): hvorfor højst to sætninger, betydning højst tre ("ca." er ikke et punktum)
+const sætningerCa = (s) => sætninger((s ?? '').replace(/\bca\./g, 'ca'));
+const o = STRIBER.opsamling;
+tjek('opsamlingen: "Hvorfor er det spændende?" har højst to sætninger, "Hvad betød det?" højst tre, og den siger "I det små" og "I det store"',
+  o && sætningerCa(o.hvorfor) <= 2 && sætningerCa(o.betydning) <= 3 && /I det små/.test(o.betydning) && /I det store/.test(o.betydning) && !/to steder/.test(o.hvorfor + o.betydning),
+  JSON.stringify(o));
 
 // ---------- I browseren ----------
 const ctx = await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
@@ -81,8 +90,10 @@ const holdt1 = await holdSkyd(7);
 await spol(2);
 await fase('så');
 const kug = await T(() => ({ n: atomlabTest.kvante.antal(), midt: atomlabTest.kvante.tæl(0, 0.3), holder: atomlabTest.kvante.holder(), linje: document.querySelector('#kvante .forløb-linje').textContent }));
+const mærke1 = await T(() => atomlabTest.kvante.forløb.færdigKort());
 tjek('trin 1: "Skyd" i linjen virker, mens den holdes nede, 40 kugler rammer i to bunker (ingen i midten), og slippet stopper skuddene',
   holdt1 && kug.n >= 40 && kug.midt === 0 && !kug.holder && /én bag hver sprække/.test(kug.linje), JSON.stringify({ holdt1, ...kug }));
+tjek('trin 1: Når Så kommer, står et "✓" midt i scenen, som glider ned til trinets prik (F6)', mærke1?.mærke && mærke1.til && mærke1.titel === '✓', JSON.stringify(mærke1));
 
 // Trin 2: Vandet står stille i karret med den gule ring og "Tryk på vandet" (rettelse 2 efter prøven 28. november 2026), et
 // rigtigt tryk på vandet starter bølgerne, ringen forsvinder, og bølgerne når bagvæggen
@@ -177,10 +188,26 @@ tjek('trin 6: måleren er slukket, bagvæggen ryddet og bølgen vist, tre tryk p
   && midt6.n === 0 && midt6.puls.front > 2 && s6.n === 3 && s6.puls.serie === 0 && /fundet ét sted/.test(s6.linje),
   JSON.stringify({ f6, kø6, midt6, s6: { n: s6.n, puls: s6.puls } }));
 
-// "Det så du" og vejen til fotonen i Ordbogen
+// "Det så du" som et kort midt i scenen i to sider (M3), og vejen til fotonen i Ordbogen
 await næste();
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('#kvante .forløb-linje').textContent, veje: [...document.querySelectorAll('#kvante .fl-vej')].map((e) => e.textContent) }));
+await page.waitForTimeout(450);
+const side1 = await T(() => ({ kort: atomlabTest.kvante.forløb.slutKort(), linje: getComputedStyle(document.querySelector('#kvante .forløb-linje')).display, fokus: document.activeElement?.className }));
+await page.screenshot({ path: `${UD}/7-det-saa-du-1.png` });
+await page.click('#kvante .tur-slut .fk-næste');
+const side2 = await T(() => atomlabTest.kvante.forløb.slutKort());
+await page.click('#kvante .tur-slut [data-side="1"]');
+const tilbage1 = await T(() => atomlabTest.kvante.forløb.slutKort()?.side);
+await page.click('#kvante .tur-slut .fk-næste');
+await page.screenshot({ path: `${UD}/8-det-saa-du-2.png` });
+tjek('"Det så du" er et kort midt i scenen: side 1 har "Turen er færdig ✓", kernesætningen og "Hvorfor er det spændende?" med "Næste ›" (ingen veje), og linjen er skjult imens',
+  side1.kort?.side === 1 && side1.kort.midt && side1.kort.inden && !side1.kort.rulles && /Turen er færdig ✓/.test(side1.kort.tekst)
+  && side1.kort.tekst.includes(STRIBER.kernesætning) && side1.kort.tekst.includes(STRIBER.opsamling.hvorfor) && !side1.kort.veje.length
+  && side1.linje === 'none' && /fk-næste/.test(side1.fokus), JSON.stringify(side1));
+tjek('side 2 har "Hvad betød det?", Hitachi i 1989 og de tre veje, og "‹" i kortet går til side 1',
+  side2?.side === 2 && side2.midt && side2.inden && !side2.rulles && side2.tekst.includes(STRIBER.opsamling.betydning) && /1989/.test(side2.tekst)
+  && side2.veje.length === 3 && tilbage1 === 1, JSON.stringify({ side2, tilbage1 }));
+const slut = await T(() => ({ tekst: document.querySelector('#kvante .tur-slut').textContent, veje: [...document.querySelectorAll('#kvante .fl-vej')].map((e) => e.textContent) }));
 await page.click('#kvante .fl-vej >> nth=1');
 const kort = await page.waitForFunction(() => [...document.querySelectorAll('.hvorfor-kort')].some((k) => !k.classList.contains('skjult') && /to steder/.test(k.textContent)), null, { timeout: 5000, polling: 100 }).then(() => true, () => false);
 await T(() => document.querySelector('.hvorfor-kort .hk-luk')?.click());
@@ -189,8 +216,8 @@ await page.click('#kvante .fl-vej >> nth=2');
 await page.waitForFunction(() => atomlabTest.aktiv() === 'ordbog', null, { timeout: 20000, polling: 100 });
 await page.waitForFunction(() => document.getElementById('ord-foton')?.classList.contains('fremhævet'), null, { timeout: 5000, polling: 100 }).catch(() => {});
 const ordbog = await T(async () => ({ foton: document.getElementById('ord-foton')?.classList.contains('fremhævet'), taget: (await import('./js/fremgang.js')).forløbTaget('striber') }));
-tjek('"Det så du" har kernesætningen, Hitachi i 1989 og tre veje, kortet "Er elektronen så to steder på én gang?" åbner, vejen "Er lys en bølge …" åbner fotonen i Ordbogen, og turen er husket som taget',
-  slut.tekst.includes('forsvinder striberne') && /1989/.test(slut.tekst) && slut.veje.length === 3 && /Leg frit/.test(slut.veje[0])
+tjek('kortets side 2 har Hitachi i 1989 og tre veje, kortet "Er elektronen så to steder på én gang?" åbner, vejen "Er lys en bølge …" åbner fotonen i Ordbogen, og turen er husket som taget',
+  /1989/.test(slut.tekst) && slut.veje.length === 3 && /Leg frit/.test(slut.veje[0])
   && /to steder på én gang/.test(slut.veje[1]) && kort && ordbog.foton && ordbog.taget,
   JSON.stringify({ slut, kort, ordbog }));
 
@@ -219,6 +246,46 @@ await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout
 const ryddet = await T(() => ({ tur: atomlabTest.kvante.tur(), synlig: atomlabTest.kvante.synlig(), opdateres: atomlabTest.kvante.opdateres(), linje: document.querySelectorAll('.forløb-linje').length }));
 tjek('et skærmskift midt i turen rydder op (ingen linje, intet trin, ingen ring, bænken skjult og ikke opdateret)',
   !ryddet.tur.kører && !ryddet.tur.trin && !ryddet.tur.vist && !ryddet.tur.kø && !ryddet.synlig && !ryddet.opdateres && !ryddet.linje, JSON.stringify(ryddet));
+
+// "Det så du" på telefon på langs og tablet på højkant (M3): Kortet står midt i scenen, inden for den, og begge sider kan
+// læses uden at rulle. Turen er taget, så prikkerne kan trykkes: sidste trin, "Næste ›" før handlingen, og videre.
+const ctx2 = await b.newContext({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+const p2 = await ctx2.newPage();
+p2.on('pageerror', (e) => fejl.push('pageerror (telefon): ' + e.message));
+await p2.goto(`${ADRESSE}/?test#kvante`);
+await p2.waitForFunction(() => window.atomlabTest?.kvante, null, { timeout: 20000, polling: 100 });
+await p2.evaluate(async () => { (await import('./js/fremgang.js')).markérForløb('striber', 'taget'); atomlabTest.kvante.startTur(); });
+await p2.click('#kvante .fl-prik[data-nr="5"]');
+await p2.evaluate(() => atomlabTest.kvante.forløb.visMigNu());
+for (let t = 0; t < 40 && (await p2.evaluate(() => atomlabTest.kvante.forløb.fase())) !== 'så'; t++) {
+  await p2.evaluate(() => atomlabTest.kvante.spol(0.5));
+  await p2.waitForTimeout(100);
+}
+await p2.click('#kvante .fl-næste');
+await p2.waitForFunction(() => atomlabTest.kvante.forløb.fase() === 'slut', null, { timeout: 10000, polling: 100 });
+const størrelser = [];
+for (const [w, h] of [[892, 412], [844, 390], [768, 1024], [1024, 768]]) {
+  await p2.setViewportSize({ width: w, height: h });
+  await p2.waitForTimeout(400);
+  const r = { str: `${w}×${h}` };
+  await p2.click('#kvante .tur-slut [data-side="1"]').catch(() => {}); // (side 1, hvis vi står på side 2)
+  r.s1 = await p2.evaluate(() => atomlabTest.kvante.forløb.slutKort());
+  if (w === 892) await p2.screenshot({ path: `${UD}/9-det-saa-du-telefon-1.png` });
+  await p2.click('#kvante .tur-slut .fk-næste');
+  r.s2 = await p2.evaluate(() => atomlabTest.kvante.forløb.slutKort());
+  if (w === 892) await p2.screenshot({ path: `${UD}/9-det-saa-du-telefon-2.png` });
+  størrelser.push(r);
+}
+const galt = størrelser.filter((r) => ![r.s1, r.s2].every((s) => s && s.midt && s.inden && !s.rulles));
+tjek('"Det så du" på 892×412, 844×390, 768×1024 og 1024×768: begge sider står midt i scenen og inden for den, uden at skulle rulles',
+  !galt.length && størrelser.length === 4, JSON.stringify(galt.map((r) => ({ str: r.str, s1: r.s1 && { ...r.s1, tekst: undefined }, s2: r.s2 && { ...r.s2, tekst: undefined } }))));
+// "‹" på kortets side 1 går et trin tilbage: kortet er væk, og linjen står igen
+await p2.click('#kvante .tur-slut [data-side="1"]');
+await p2.click('#kvante .tur-slut [data-nav="tilbage"]');
+await p2.waitForTimeout(300);
+const tilbage = await p2.evaluate(() => ({ trin: atomlabTest.kvante.forløb.trin(), fase: atomlabTest.kvante.forløb.fase(), kort: atomlabTest.kvante.forløb.slutKort(), linje: getComputedStyle(document.querySelector('#kvante .forløb-linje')).display, klasse: document.getElementById('kvante').classList.contains('fl-slut-kort') }));
+tjek('"‹" på kortets side 1 går tilbage til trin 6: kortet er væk, og linjen står igen', tilbage.trin === 'boelgen' && tilbage.fase !== 'slut' && !tilbage.kort && tilbage.linje !== 'none' && !tilbage.klasse, JSON.stringify(tilbage));
+await ctx2.close();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

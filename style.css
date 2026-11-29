@@ -258,23 +258,8 @@ button { font: inherit; color: inherit; }
 #ild:not(.knaldgas) .knald-tæller { display: none; }
 #ild .topbjælke h2 .sti-op { font: inherit; color: var(--accent); padding: 0; min-height: 0; }
 #ild .topbjælke h2 .sti-her { color: var(--tekst); }
-.færdig-lag { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 12px; background: rgba(3, 6, 18, 0.38); animation: fk-lag 0.3s ease-out both; }
-.færdig-lag.mærke { background: none; pointer-events: none; animation: none; }
-.færdig-kort { max-width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px 16px; border-radius: 16px; text-align: center;
-  background: rgba(12, 18, 40, 0.94); border: 1px solid rgba(95, 227, 255, 0.55); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45); animation: fk-ind 0.35s ease-out both; }
-.færdig-kort p { margin: 0; }
-.fk-titel { font-size: 22px; font-weight: 800; color: var(--tekst); }
-.fk-tekst { font-size: 15px; line-height: 1.4; }
-.fk-stjerne { font-size: 14px; color: var(--gul); font-weight: 700; }
-.fk-veje { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2px; }
-.fk-veje .knap { min-height: 44px; }
-.fk-veje .knap.primær { background: var(--accent); border-color: var(--accent); color: #031018; font-weight: 700; }
-.færdig-lag.mærke .færdig-kort { padding: 10px 18px; animation: fk-mærke 2.3s ease-in-out both; }
-.færdig-lag.mærke .fk-titel { font-size: 24px; }
-@keyframes fk-lag { from { opacity: 0; } }
-@keyframes fk-ind { from { opacity: 0; transform: scale(0.85); } }
-@keyframes fk-mærke { 0% { opacity: 0; transform: scale(0.7); } 14% { opacity: 1; transform: scale(1.06); } 22% { transform: scale(1); } 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-38%) scale(0.8); } }
-@media (prefers-reduced-motion: reduce) { .færdig-lag, .færdig-kort, .færdig-lag.mærke .færdig-kort { animation: none; } #knaldInfo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #knaldInfo { transition: none; } }
+/* Det tydelige slut (.færdig-lag og .færdig-kort, visFærdig) står i forløbets blok (js/forloeb.js, M3) */
 /* Kortet taler alene: "Næste skridt" venter imens (én stemme, A1) */
 #ildVindue:has(.færdig-lag:not(.mærke)) .mission { visibility: hidden; }
 /* Turen i knaldgassen: "Næste skridt" og tidsknappen står ikke, og måleren kommer frem i trin 3 (.fl-vis) */
@@ -2943,6 +2928,58 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   #solsystem.i-forløb:has(.ui-lh-jorden) .fl-gætter { gap: 5px; }
   #solsystem.i-forløb:has(.ui-lh-jorden) .fl-gæt { padding: 0 7px; font-size: 13px; } /* (to gæt på en række, så linjen ikke bliver højere) */
 }
+/* Et tydeligt slut (F6 i docs/plan-mindre-paa-skaermen.md, js/forloeb.js, M3 28. november 2026, flyttet hertil fra Ilds
+   blok): visFærdig giver et kort midt i scenen (med veje, scenen tones lidt ned) eller et mærke, der kommer stort frem og
+   glider op, eller ned til trinets prik (.til). Kortet "Det så du" i en tur med opsamling er .tur-slut (to små sider). */
+.færdig-lag { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 12px; background: rgba(3, 6, 18, 0.38); pointer-events: auto; animation: fk-lag 0.3s ease-out both; }
+.færdig-lag.mærke { background: none; pointer-events: none; animation: none; }
+.færdig-kort { max-width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px 16px; border-radius: 16px; text-align: center;
+  background: rgba(12, 18, 40, 0.94); border: 1px solid rgba(95, 227, 255, 0.55); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45); animation: fk-ind 0.35s ease-out both; }
+.færdig-kort p { margin: 0; }
+.fk-titel { font-size: 22px; font-weight: 800; color: var(--tekst); }
+.fk-tekst { font-size: 15px; line-height: 1.4; }
+.fk-stjerne { font-size: 14px; color: var(--gul); font-weight: 700; }
+.fk-veje { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2px; }
+.fk-veje .knap { min-height: 44px; }
+.fk-veje .knap.primær { background: var(--accent); border-color: var(--accent); color: #031018; font-weight: 700; }
+.færdig-lag.mærke .færdig-kort { padding: 10px 18px; animation: fk-mærke 2.3s ease-in-out both; }
+.færdig-lag.mærke .fk-titel { font-size: 24px; }
+/* Trinets "✓" alene: en rund knap-lignende plet, der glider ned til prikken for trinet */
+.færdig-lag.mærke.kun .færdig-kort { width: 64px; height: 64px; padding: 0; justify-content: center; border-radius: 50%; }
+.færdig-lag.mærke.kun .fk-titel { font-size: 34px; line-height: 1; color: var(--accent); }
+.færdig-lag.mærke.til .færdig-kort { animation-name: fk-til; }
+@keyframes fk-lag { from { opacity: 0; } }
+@keyframes fk-ind { from { opacity: 0; transform: scale(0.85); } }
+@keyframes fk-mærke { 0% { opacity: 0; transform: scale(0.7); } 14% { opacity: 1; transform: scale(1.06); } 22% { transform: scale(1); } 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-38%) scale(0.8); } }
+@keyframes fk-til { 0% { opacity: 0; transform: scale(0.7); } 14% { opacity: 1; transform: scale(1.06); } 22% { transform: scale(1); } 60% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0.2; transform: translate(var(--til-x, 0), var(--til-y, 0)) scale(0.18); } }
+/* "Det så du" (tegnSlutKort): side 1 er "Det så du" og "Hvorfor er det spændende?", side 2 "Hvad betød det?" og vejene.
+   Overskrifterne er små og ens i alle ture. Det skal kunne læses uden at rulle, også på telefon på langs (testen kvante-forloeb).
+   Imens er linjen skjult (fl-slut-kort), så scenen og kortet har hele pladsen. (:is med et id, så reglen også vinder over
+   delenes egne gitre med id, fx #kosmos.i-forløb på lave skærme.) */
+:is(.skærm, #kosmos).i-forløb.fl-slut-kort { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: "top" "vindue" !important; }
+:is(.skærm, #kosmos).i-forløb.fl-slut-kort > :is(.forløb-linje, .fl-vis) { display: none !important; }
+.færdig-lag.tur-slut .færdig-kort { max-width: min(480px, 100%); max-height: 100%; box-sizing: border-box; overflow-y: auto; align-items: stretch; gap: 10px; padding: 14px 18px 14px; text-align: left; }
+.tur-slut .fk-titel { font-size: 19px; text-align: center; }
+.fk-afsnit { display: grid; gap: 2px; }
+.fk-overskrift { font-size: 13px; font-weight: 700; color: var(--accent); }
+.tur-slut .fk-tekst { color: #dff7ff; }
+.fk-lille { font-size: 13px; line-height: 1.35; color: var(--svag); }
+.tur-slut .fk-veje { justify-content: flex-start; margin-top: 2px; }
+.fk-side { margin-right: auto; font-size: 13px; color: var(--svag); }
+.fk-næste { padding: 0 18px; border-radius: 12px; background: var(--accent); border: 1px solid var(--accent); color: #031018 !important; }
+.tur-slut .fk-veje .fl-tilbage { margin-right: 2px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .færdig-lag.tur-slut { padding: 6px; }
+  .færdig-lag.tur-slut .færdig-kort { max-width: min(560px, 100%); gap: 6px; padding: 9px 14px 10px; }
+  .tur-slut .fk-titel { font-size: 17px; }
+  .tur-slut .fk-tekst { font-size: 14px; line-height: 1.35; }
+  .tur-slut .fk-overskrift { font-size: 12.5px; }
+  .tur-slut .fk-lille { font-size: 12.5px; }
+  .tur-slut .fl-række { gap: 6px; }
+  .tur-slut .fl-række button { font-size: 13.5px; }
+  .tur-slut :is(.fl-vej, .fk-næste) { padding: 0 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .færdig-lag, .færdig-kort, .færdig-lag.mærke .færdig-kort, .færdig-lag.mærke.til .færdig-kort { animation: none; } }
 #minitabel .felt.forløb-mål { color: #fff; border-color: var(--accent); box-shadow: 0 0 12px var(--accent); animation: forløbPuls 1.6s ease-in-out infinite; }
 @keyframes forløbPuls { 50% { box-shadow: 0 0 22px var(--accent); } }
 
@@ -3013,8 +3050,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .fl-prik { display: inline-grid; place-items: center; width: 26px; height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; cursor: pointer; }
 .fl-prik:hover i:not(.ja) { background: rgba(95, 227, 255, 0.6); }
 .fl-prik:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; border-radius: 8px; }
-.forløb-linje .fl-vej.hvorfor { display: inline-block; margin: 0; padding: 0 16px; border-radius: 22px; border-color: rgba(255, 212, 59, 0.55); background: rgba(255, 212, 59, 0.1); color: #ffe08a; }
-.forløb-linje .fl-vej.hvorfor:hover { background: rgba(255, 212, 59, 0.25); color: var(--tekst); }
+:is(.forløb-linje, .tur-slut) .fl-vej.hvorfor { display: inline-block; margin: 0; padding: 0 16px; border-radius: 22px; border-color: rgba(255, 212, 59, 0.55); background: rgba(255, 212, 59, 0.1); color: #ffe08a; }
+:is(.forløb-linje, .tur-slut) .fl-vej.hvorfor:hover { background: rgba(255, 212, 59, 0.25); color: var(--tekst); }
 .forløb-linje.fl-skift > :not(.fl-hoved) { animation: fl-skift 0.28s ease-out both; }
 @keyframes fl-skift { from { opacity: 0; } }
 /* "↻ Tur" i toplinjen (lavTurKnap i js/forloeb.js, E20): Tag en tur igen inde fra delen. Skjult under turen. På telefon kun ↻ */

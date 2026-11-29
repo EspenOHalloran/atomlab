@@ -33,9 +33,16 @@
 // i første trin. forløbVink(tekst) skriver en kort linje i linjen (fx hvorfor et træk ikke lykkedes), til trinet skifter.
 // Klodsen husker i fremgang.js, om forløbet er taget (✓ i "Din fremgang") eller sprunget over. Uden noget af det starter
 // delen forløbet af sig selv (starterSelv).
+//
+// Et tydeligt slut (F6 og afsnit 3 i docs/plan-mindre-paa-skaermen.md, M3 28. november 2026): Når et trins handling er
+// gjort, kommer et kort "✓" midt i scenen, der glider ned til trinets prik (delens trin kan give mærke: en kort tekst før
+// "✓", fx "4 vandmolekyler"). Har turen opsamling: { hvorfor, betydning }, står "Det så du" som et kort midt i scenen i
+// to små sider (1: "Det så du" og "Hvorfor er det spændende?", 2: "Hvad betød det?", slutTekst og vejene), og linjen
+// er skjult imens (skærmen har klassen fl-slut-kort), så scenen og kortet har hele pladsen. "‹" står i kortet. Ture uden opsamling har "Det så du" i linjen som før (til M7 og M8 giver dem en).
+// visFærdig(skærm, {...}) er det samme slut for en øvelse uden for en tur (knaldgassen i laboratoriet).
 
 import { lyd } from './lyd.js';
-import { centrerVindue, fokusPå } from './scene3d.js';
+import { centrerVindue, fokusPå, ROLIG } from './scene3d.js';
 import { dæmpPiller, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
@@ -150,6 +157,8 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   ryd();
   const { data, del, skærm, linje } = k;
   for (const el of k.vist) el.classList.remove('fl-vis');
+  lukSlutKort();
+  lukFærdig();
   k = null;
   linje.remove();
   skærm.classList.remove('i-forløb');
@@ -187,6 +196,8 @@ function gåTil(nr) {
   k.vistHandling = false;
   k.vink = '';
   k.mereÅben = false;
+  lukSlutKort();
+  lukFærdig();
   k.linje.style.minHeight = ''; // (linjen må kun vokse inden for et trin, F2)
   for (const el of k.vist) el.classList.remove('fl-vis');
   const d = delTrin();
@@ -253,6 +264,14 @@ function tilSå() {
   k.fase = 'så';
   k.vink = ''; // et vink fra gør (fx et forsøg, der ikke lykkedes) hører ikke til Så
   tegn();
+  visTrinMærke();
+}
+
+// "✓" midt i scenen, der glider ned til trinets prik (F6, stilguiden B12): Man ser, at trinet er gjort, der hvor man kiggede
+function visTrinMærke() {
+  const d = delTrin();
+  const titel = (typeof d.mærke === 'function' ? d.mærke() : d.mærke) ?? '';
+  visFærdig(k.skærm, { titel, til: k.linje.querySelectorAll('.fl-prikker i')[k.nr] });
 }
 
 // "Næste ›", før handlingen er gjort: Delen viser handlingen (visMig), og Så kommer, når den er gjort, så ingen misser
@@ -281,8 +300,69 @@ function tilSlut() {
   for (const opdater of turKnapper) opdater(); // prikken på "↻ Tur" (lavTurKnap)
   lyd.klaret();
   tegn();
-  // "Det så du": Kameraet viser hele scenen igen (delens fokus.hele, F3)
+  if (k.data.opsamling) {
+    // Kortet midt i scenen (F6). Linjen er skjult, så scenen centreres igen og viser det hele (fokus.hele eller layout)
+    lukFærdig();
+    k.skærm.classList.add('fl-slut-kort');
+    k.side = 1;
+    tegnSlutKort();
+    nytLayout(true);
+    return;
+  }
+  // Uden opsamling ("Det så du" i linjen): trinets "✓", og kameraet viser hele scenen igen (delens fokus.hele, F3)
+  visTrinMærke();
   if (k.del.fokus) fokusér(true);
+}
+
+// "Det så du" som et kort midt i scenen i to små sider (afsnit 3 i planen): Side 1 er det, man så, og hvorfor det er
+// spændende, side 2 hvad det betød og vejene videre. Overskrifterne er små og ens i alle ture. Scenen tones lidt ned
+// bagved (den er færdig). Knapperne går til klik() som linjens: "‹" på side 1 går et trin tilbage (som linjens), og "‹"
+// på side 2 går til side 1.
+function tegnSlutKort() {
+  const { data, del } = k;
+  const o = data.opsamling;
+  if (!k.slutLag) {
+    const lag = document.createElement('div');
+    lag.className = 'færdig-lag tur-slut';
+    const kort = document.createElement('div');
+    kort.className = 'færdig-kort';
+    kort.setAttribute('role', 'region');
+    kort.setAttribute('aria-label', `Det så du: ${data.titel}`);
+    kort.addEventListener('click', klik);
+    lag.append(kort);
+    (k.skærm.querySelector(':scope > .vindue') ?? k.skærm).append(lag);
+    k.slutLag = lag;
+  }
+  const kort = k.slutLag.firstChild;
+  const afsnit = (overskrift, tekst) => `<div class="fk-afsnit"><p class="fk-overskrift">${esc(overskrift)}</p><p class="fk-tekst">${esc(tekst)}</p></div>`;
+  if (k.side === 1) {
+    kort.innerHTML = `<p class="fk-titel">Turen er færdig ✓</p>${afsnit('Det så du', data.kernesætning)}${afsnit('Hvorfor er det spændende?', o.hvorfor)}`
+      + '<div class="fl-række fk-veje"><button class="fl-tilbage" data-nav="tilbage" title="Et trin tilbage" aria-label="Et trin tilbage">‹</button>'
+      + '<span class="fk-side">1 af 2</span><button class="fk-næste" data-nav="side" data-side="2">Næste ›</button></div>';
+  } else {
+    kort.innerHTML = afsnit('Hvad betød det?', o.betydning) + (del.slutTekst ? `<p class="fk-lille">${esc(del.slutTekst())}</p>` : '')
+      + `<div class="fl-række fk-veje"><button class="fl-tilbage" data-nav="side" data-side="1" title="Tilbage til side 1" aria-label="Tilbage til side 1">‹</button>${vejKnapper()}</div>`;
+  }
+  kort.dataset.side = String(k.side);
+  kort.scrollTop = 0;
+  kort.querySelector('.fk-næste, .fl-vej.primær, .fl-vej')?.focus({ preventScroll: true });
+}
+
+function lukSlutKort() {
+  if (!k?.slutLag) return;
+  k.slutLag.remove();
+  k.slutLag = null;
+  k.skærm.classList.remove('fl-slut-kort');
+}
+
+// Vejene videre. Et spørgsmål er en gul pille med en pære, der åbner et kort. En vej et andet sted hen har "›" (stilguiden
+// A5 og A8)
+function vejKnapper() {
+  return (k.del.veje ?? []).map((v, i) => {
+    if (v.hvorfor) return `<button class="fl-vej hvorfor" data-vej="${i}">${esc(v.tekst)}</button>`;
+    const pil = v.gør && !v.her && !v.tekst.includes('›') ? ' ›' : '';
+    return `<button class="fl-vej${v.primær ? ' primær' : ''}" data-vej="${i}">${esc(v.tekst)}${pil}</button>`;
+  }).join('');
 }
 
 function klik(h) {
@@ -328,6 +408,11 @@ function klik(h) {
     k.mereÅben = true;
     tegn();
     k.linje.querySelector('.fl-mere')?.focus?.({ preventScroll: true });
+  } else if (b.dataset.nav === 'side') {
+    // Kortet "Det så du": side 1 eller 2
+    lyd.klik();
+    k.side = Number(b.dataset.side) === 2 ? 2 : 1;
+    tegnSlutKort();
   } else if (b.dataset.nav === 'spring') {
     lyd.klik();
     afslut({ sprunget: true });
@@ -399,16 +484,11 @@ function tegn() {
     if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
     række = nøgle() + knapper();
-  } else {
+  } else if (!data.opsamling) {
     html += `<p class="fl-tekst fl-så" data-ord-kun="">${esc(data.kernesætning)}</p>`;
     if (del.slutTekst) html += `<p class="fl-lille">${esc(del.slutTekst())}</p>`;
-    // Et spørgsmål er en gul pille med en pære, der åbner et kort. En vej et andet sted hen har "›" (stilguiden A5 og A8)
-    række = (del.veje ?? []).map((v, i) => {
-      if (v.hvorfor) return `<button class="fl-vej hvorfor" data-vej="${i}">${esc(v.tekst)}</button>`;
-      const pil = v.gør && !v.her && !v.tekst.includes('›') ? ' ›' : '';
-      return `<button class="fl-vej${v.primær ? ' primær' : ''}" data-vej="${i}">${esc(v.tekst)}${pil}</button>`;
-    }).join('');
-  }
+    række = vejKnapper();
+  } // (med opsamling står "Det så du" i kortet midt i scenen, tegnSlutKort, og linjen har kun hovedet og "‹")
   if (k.vink && k.fase !== 'slut') html += `<p class="fl-lille fl-vink">${esc(k.vink)}</p>`;
   const før = data.før;
   if (før && k.nr === 0 && !slut && !fremgang.forløbTaget(før.id)) {
@@ -423,7 +503,8 @@ function tegn() {
   // Linjen må kun vokse i løbet af et trin på tablet og pc, så scenen ikke hopper mellem gæt, Så og tilbage (F2): Før
   // den tegnes om, bliver dens højde (fasen, der har stået fremme) den mindste højde. Nulstilles, når trinet skifter, og
   // ved en ny størrelse. Ikke på telefonen (TELEFON).
-  if (linje.dataset.nr === String(k.nr) && !TELEFON.matches) {
+  if (slut && data.opsamling) linje.style.minHeight = '';
+  else if (linje.dataset.nr === String(k.nr) && !TELEFON.matches) {
     const højde = linje.offsetHeight;
     if (højde > (parseFloat(linje.style.minHeight) || 0)) linje.style.minHeight = `${højde}px`;
   }
@@ -505,5 +586,83 @@ export function forløbTest() {
     visMigNu: () => { if (k && (k.fase === 'gæt' || k.fase === 'gør')) næsteFørHandling(); },
     viser: () => Boolean(k?.viser),
     fokus: () => (k ? (k.fase === 'slut' ? 'hele' : (trin().fokus ?? 'hele')) : null),
+    // Kortet "Det så du" midt i scenen (M3): siden, teksten, vejene og om det står inden for scenen og ikke skal rulles
+    slutKort: () => {
+      const kort = k?.slutLag?.firstChild;
+      if (!kort) return null;
+      const r = kort.getBoundingClientRect();
+      const v = k.slutLag.getBoundingClientRect();
+      return {
+        side: k.side, tekst: kort.textContent, veje: [...kort.querySelectorAll('.fl-vej')].map((b) => b.textContent),
+        midt: Math.abs((r.left + r.right) / 2 - (v.left + v.right) / 2) < 4 && Math.abs((r.top + r.bottom) / 2 - (v.top + v.bottom) / 2) < 4,
+        inden: r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
+        rulles: kort.scrollHeight > kort.clientHeight + 1 || kort.scrollWidth > kort.clientWidth + 1,
+      };
+    },
+    // Det seneste "✓" (mærket) eller kort fra visFærdig
+    færdigKort: () => færdigInfo(),
+  };
+}
+
+// ---------- Et tydeligt slut (F6 i docs/plan-mindre-paa-skaermen.md, flyttet hertil fra js/knaldgas.js i M3) ----------
+// visFærdig(skærm, { titel, tekst, stjerne, veje, til }): et kort midt i scenen (skærmens .vindue). Uden veje er det et
+// mærke ("✓" eller "4 vandmolekyler ✓"), der kommer stort frem (stilguiden B12) og glider op, eller ned til elementet
+// til (trinets prik i linjen). Med veje står det, til man vælger en vej eller trykker ved siden af det, og scenen tones lidt
+// ned bagved (den er færdig). Den første vej (eller den med primær) er den fyldte knap (A3). Bruges af klodsen (trinets
+// "✓") og af knaldgassen i laboratoriet ("Forfra" og "Til bordet").
+let færdig = null; // { lag, timer }
+
+export function visFærdig(skærm, { titel = '', tekst = '', stjerne = '', veje = [], til = null } = {}) {
+  lukFærdig();
+  const lag = document.createElement('div');
+  lag.className = `færdig-lag${veje.length ? '' : ' mærke'}${titel ? '' : ' kun'}`;
+  const kort = document.createElement('div');
+  kort.className = 'færdig-kort';
+  kort.setAttribute('role', 'status');
+  kort.innerHTML = `<p class="fk-titel"></p>${tekst ? '<p class="fk-tekst"></p>' : ''}${stjerne ? '<p class="fk-stjerne"></p>' : ''}${veje.length ? '<div class="fk-veje"></div>' : ''}`;
+  kort.querySelector('.fk-titel').textContent = titel ? `${titel} ✓` : '✓';
+  if (!titel) kort.setAttribute('aria-label', 'Trinet er gjort');
+  if (tekst) kort.querySelector('.fk-tekst').textContent = tekst;
+  if (stjerne) kort.querySelector('.fk-stjerne').textContent = stjerne;
+  veje.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.className = `knap${v.primær || (i === 0 && !veje.some((x) => x.primær)) ? ' primær' : ' svag'}`;
+    b.textContent = v.tekst;
+    b.addEventListener('click', () => { lyd.klik(); lukFærdig(); v.gør?.(); });
+    kort.querySelector('.fk-veje').append(b);
+  });
+  lag.append(kort);
+  (skærm.querySelector(':scope > .vindue') ?? skærm).append(lag);
+  // Mærket glider ned til trinets prik (et element, der kan ses), ellers op som før
+  const mål = !veje.length && til?.getBoundingClientRect();
+  if (mål && mål.width > 0) {
+    const r = kort.getBoundingClientRect();
+    kort.style.setProperty('--til-x', `${Math.round(mål.left + mål.width / 2 - (r.left + r.width / 2))}px`);
+    kort.style.setProperty('--til-y', `${Math.round(mål.top + mål.height / 2 - (r.top + r.height / 2))}px`);
+    lag.classList.add('til');
+  }
+  const luk = () => { if (færdig?.lag === lag) lukFærdig(); };
+  // Et tryk ved siden af kortet lukker det, så man kan se scenen igen
+  if (veje.length) lag.addEventListener('pointerdown', (h) => { if (h.target === lag) luk(); });
+  færdig = { lag, timer: veje.length ? null : setTimeout(luk, ROLIG ? 2000 : 2300) };
+  if (veje.length) kort.querySelector('.knap.primær')?.focus({ preventScroll: true });
+  return { luk };
+}
+
+export function lukFærdig() {
+  if (!færdig) return;
+  clearTimeout(færdig.timer);
+  færdig.lag.remove();
+  færdig = null;
+}
+
+// Til testene (via delens testAdgang): det kort eller mærke, der står nu
+export function færdigInfo() {
+  const l = færdig?.lag;
+  if (!l) return null;
+  return {
+    mærke: l.classList.contains('mærke'), til: l.classList.contains('til'), titel: l.querySelector('.fk-titel').textContent,
+    tekst: l.querySelector('.fk-tekst')?.textContent ?? '', stjerne: l.querySelector('.fk-stjerne')?.textContent ?? '',
+    veje: [...l.querySelectorAll('.fk-veje button')].map((b) => b.textContent),
   };
 }

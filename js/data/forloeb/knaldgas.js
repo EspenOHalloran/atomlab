@@ -7,8 +7,7 @@ export const KNALDGAS_1 = {
   del: 'ild',
   titel: 'Hvor kommer varmen fra?',
   kernesætning: 'Hydrogen og oxygen kan flyve rundt sammen uden at ske noget. En lille gnist river ét molekyle over, og så starter en kæde, hvor atomerne bytter partnere, til alt er blevet til vand.',
-  // Opsamlingen (nr. 16): M3 viser den som et kort i to sider. Indtil da står hvorfor under kernesætningen og betydning
-  // bag vejen "Hvad betød det?" (js/knaldgas.js)
+  // Opsamlingen (nr. 16): klodsen viser den i kortet "Det så du" midt i scenen i to sider (M3, js/forloeb.js)
   opsamling: {
     hvorfor: 'Det meste af varmen kommer ikke fra gnisten, men fra at bindingerne i vand er stærkere end dem i H₂ og O₂. Gnisten giver kun det første skub.',
     betydning: 'I mere end 2.000 år troede mange, at vand var et af de fire grundstoffer. I 1780\'erne så Henry Cavendish, at der kommer rent vand, når hydrogen brænder, og i 1783 forstod Antoine Lavoisier, at vand er lavet af to grundstoffer. I dag brænder store raketmotorer hydrogen og oxygen, og det, der kommer ud, er mest vanddamp.',
