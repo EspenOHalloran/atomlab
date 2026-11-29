@@ -8,12 +8,19 @@
 
 ## Kører nu (skift af orkestrator 29. november kl. ca. 09 UTC, jeres ønske: "Husk kontekst ikke må blive for lang. Start ny orkestrator")
 - Merget 29. november: Forløb M5 panelerne (#487), M6 fokus i Ordene (#488).
-- **Kører: Forløb · M7** (opsamlingerne i Atomer, Kemi og Liv), session_01YQoBWHWZkUPmhtoumyYrzD. Den har også lavet jeres to ønsker fra 29. november: turens navn på sin egen række (titlen blev skåret til "Pri…" i Kvantefysik på telefon) og stilguiden B20 "Sådan forklarer et trin" (efter Kvantefysiks forløb 1, som I synes er rigtig godt nu). Den kører testene og merger, og melder så "færdig" til orkestratoren. Den har fået besked om den nye orkestrators id.
+- **M7 merget** (#490). **Kører: Forløb · M8**, session_01YQoBWM4Bbsib6nuDdpURY1. Tidligere: M7 (opsamlingerne i Atomer, Kemi og Liv). Den har også lavet jeres to ønsker fra 29. november: turens navn på sin egen række (titlen blev skåret til "Pri…" i Kvantefysik på telefon) og stilguiden B20 "Sådan forklarer et trin" (efter Kvantefysiks forløb 1, som I synes er rigtig godt nu). Den kører testene og merger, og melder så "færdig" til orkestratoren. Den har fået besked om den nye orkestrators id.
 - **Tilbage i køen:** M8 (Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle, prompten i plan-mindre-paa-skaermen.md afsnit 5). Så "Ret de andre ture efter B20" (står under Næste i lige-nu/forloeb.md).
 - `send_later` virker, `create_trigger` gør ikke: bestil ét tjek ad gangen (60-75 min). Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen.
 
-## Jeres ønske 29. november: hvad der skal fokuseres på
-Ordret: "lad os planlægge hvad vi vil fokusere på i de kommende sessioner. Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." **Den nye orkestrator starter med at lave en kort plan sammen med jer:** gå `docs/lige-nu/aabne-punkter.md`, "Ikke afprøvet", de kendte røde tests og "Næste" i sporenes filer igennem, sorter efter, hvad der lukker mest for mindst, og foreslå en rækkefølge (rettelser og åbne punkter før noget nyt). Ingen nye dele eller spor, før I siger det.
+## Planen 29. november: rettelser før nyt (jeres go: "Enig i rækkefølgen")
+Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." Rækkefølgen (orkestrator session_01YQoBWLCqyYVtfx9xtNr45d foreslog, I sagde ja 29. november):
+1. **M8** (Forløb): opsamlinger i Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle. **Kører** (session_01YQoBWM4Bbsib6nuDdpURY1).
+2. **Ret de andre ture efter B20** (Forløb, efter M8).
+3. **Ryd op i Åbne punkter** (Småting): filen er 42 KB (grænse ca. 5 KB). Løste punkter og gamle testlogs flyttes til arkivet, så det åbne kan ses (fx er Huygens' kamera rettet).
+4. **De røde tests** (Småting, Opus høj): `frigiv` og `hentning` (Jordens kort, fejler på main også alene), `kvante-forloeb` (pause under spol) og dem, der fejler under belastning (`maaner-underisen`, `gaader`, `stjerneovn-mus`, `overblik`).
+5. **Små kendte fejl:** Rejsen ind i Solen springer fase 0 over, Huygens' Gåde mangler en introduktion (tjek først, om det er lavet), "Se Titan ved Saturn" slår ikke "Under disen" til.
+6. **Ydelse:** billederne i Solsystemet frigives aldrig (ca. 937 MB), Stå på Mars tungt på tabletten, lange stop i Gåderne (linsens shader på forhånd). Dele kræver jeres måling på Tab A11.
+Højst to ad gangen: Forløb (1-2) og Småting (3-6) side om side. Ingen nye dele eller spor uden jer. Prøven med sønnen venter stadig (ca. 28 punkter i Ikke afprøvet).
 
 ## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
 Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Kør i denne rækkefølge, højst to tunge (Opus) ad gangen og én pr. spor:
