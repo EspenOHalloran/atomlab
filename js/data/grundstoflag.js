@@ -250,7 +250,7 @@ export const LAG = {
     hverdag: 'Smykker, bestik, spejle, solceller og elektronik.',
     krop: 'Kroppen bruger ikke sølv. Meget sølv i lang tid kan farve huden blågrå for altid.',
     univers: 'Ca. 80 % fra r-processen, nok mest i neutronstjerner, der støder sammen. Resten fra døende stjerner.',
-    mere: ['Sølv leder strøm og varme bedst af alle metaller.', 'Solceller har tynde striber af sølv. De bruger ca. en sjettedel af alt sølv.', 'Plastre med sølv bruges på sår, fordi sølv dræber bakterier.', 'Sølv bliver mørkt, når det reagerer med svovl i luften.'],
+    mere: ['Sølv leder strøm og varme bedst af alle metaller.', 'Solceller har tynde striber af sølv. I 2025 brugte de ca. en sjettedel af alt sølv.', 'Plastre med sølv bruges på sår, fordi sølv dræber bakterier.', 'Sølv bliver mørkt, når det reagerer med svovl i luften.'],
     vidste: 'Guldmedaljer ved OL er mest af sølv. Kun ca. 6 gram guld sidder udenpå som et tyndt lag.',
     se: ['kosmos:kilonova'],
   },

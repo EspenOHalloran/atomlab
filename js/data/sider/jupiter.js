@@ -45,7 +45,7 @@ export const SIDE = {
     },
     {
       titel: 'Har Jupiter nordlys?', kontakt: 'Ultraviolet',
-      tekst: `<p>Ja, og det er hundredvis af gange kraftigere end Jordens. Det lyser mest i ultraviolet og infrarødt lys, som vores øjne ikke kan se. Slå ${kontakt('Ultraviolet')} til, så ser du det i en falsk farve, lilla som på billederne fra Hubble.</p>`,
+      tekst: `<p>Ja, og det er hundredvis af gange kraftigere end Jordens. Det ses bedst i ultraviolet og infrarødt lys, som vores øjne ikke kan se. Rumsonden Galileo har også set et svagt synligt nordlys på natsiden, men hvilken farve et øje ville se, ved vi ikke sikkert. Slå ${kontakt('Ultraviolet')} til, så ser du det i en falsk farve, lilla som på billederne fra Hubble.</p>`,
     },
     {
       titel: 'Hvordan ser Jupiter ud bagfra?', kontakt: 'Modlys',
@@ -64,7 +64,7 @@ export const SIDE = {
 
 // Sydpolen og nordpolen deler det meste (J5)
 const POL_BILLEDER = '<p>Kortet ved polerne er fra Cassini (år 2000), og det er uskarpt. Cyklonerne er tegnet af programmet efter Junos målinger. De fleste af Junos billeder af polerne er taget i infrarødt lys eller har forstærkede farver, så der findes ikke et foto i ægte farver, som kan lægges på.</p>';
-const POL_ÆRLIGT = '<p>Antallet af cykloner, hvor langt fra polen de står, og hvor store de er, passer med Junos målinger. Hvor langt rundt de står, og skyerne i dem er tegnet. Hver cyklon drejer som en skive, én omgang på ca. 20 timer (regnet ud fra den målte vind). Solen står kun få grader over horisonten, så billedet er gjort lysere. Her står Jupiters døgn stille.</p>';
+const POL_ÆRLIGT = '<p>Antallet af cykloner, hvor langt fra polen de står, og hvor store de er, passer med Junos målinger. Hvor langt rundt de står, og skyerne i dem er tegnet. Hver cyklon drejer som en skive, én omgang på ca. 20 timer (regnet ud fra den største vind nær midten). Rigtige cykloner drejer ikke som en skive: 1.500 km fra midten tager en omgang ca. 1-2½ døgn (Adriani m.fl. 2018). Solen står kun få grader over horisonten, så billedet er gjort lysere. Her står Jupiters døgn stille.</p>';
 const NORDLYS = {
   titel: 'Hvad er det lilla lys?', kontakt: 'Ultraviolet',
   tekst: `<p>Det er nordlyset. Slå ${kontakt('Ultraviolet')} til. Partikler, som Jupiters magnetfelt fanger, bliver ført ned mod polerne og får luften til at lyse. En del af dem kommer fra vulkanerne på månen Io. Den lille plet uden for ringen er Io's "fodspor": Der rammer magnetfeltets linjer fra Io Jupiter, og den flytter sig med Io.</p>`,
