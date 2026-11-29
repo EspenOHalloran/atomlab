@@ -2,7 +2,8 @@
 // punkt 6 og "Faktatjek J5": Ved nordpolen ligger 8 cykloner i en ring om én i midten, ved sydpolen 5 om én (NASA,
 // Adriani m.fl. 2018). Ringene ligger ved ca. 84° N og S, cyklonerne er ca. 4.000-6.000 km brede, og vinden i dem når op
 // til ca. 100 m/s (Gavriel og Kaspi 2021, Nature Geoscience 14, 559-563, arXiv 2110.09422). Cyklonerne ved sydpolen er
-// større end ved nordpolen (Adriani m.fl. 2018: 5.600-7.000 km mod 4.000-4.600 km).
+// større end ved nordpolen (5.600-7.000 km mod 4.000-4.600 km i infrarødt, NASA PIA22336 og PIA22337). Cyklonen over
+// sydpolen er ca. 5.800 km (Adriani m.fl. 2018, Nature 555, 216-219, figur 3).
 // Hvor langt rundt de står (længden), er valgt af os: De flytter sig langsomt (nogle grader om året mod vest).
 // Uden Three.js, så det kan testes i Node.
 
@@ -11,7 +12,7 @@
 // med samme omløbstid.
 export const POLER = {
   nord: { antal: 8, bredde: 84, bred: 4400, midtBred: 4000, vind: 80, rMaks: 900, start: 15 },
-  syd: { antal: 5, bredde: -84, bred: 5800, midtBred: 5600, vind: 85, rMaks: 1100, start: 40 },
+  syd: { antal: 5, bredde: -84, bred: 5800, midtBred: 5800, vind: 85, rMaks: 1100, start: 40 },
 };
 
 // Omløbstiden for en cyklon i sekunder (i virkeligheden): 2π · rMaks / vind

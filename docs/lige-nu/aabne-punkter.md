@@ -19,6 +19,6 @@
 
 ## Venter på en måling eller prøve hos jer
 - **Grenen `claude/vigilant-fermat-rbhzr6`** er merget og kan slettes under Branches på GitHub (jeres go). De andre gamle grene er væk.
-- **Faktatjek, der mangler:** sidetallet for Sagans tekst og CCCBDB (domænet er lukket i miljøet).
+- **Faktatjek, der mangler:** sidetallet for Sagans tekst (jeres opgave). CCCBDB og resten af E13 afsnit 4 er tjekket 29. november 2026 ([E13-faktatjek.md](../fable/E13-faktatjek.md) afsnit 4). Stadig kun søgeresultater: IEA's 70 % for ammoniak (iea.org svarer 403) og selve teksten i Adriani m.fl. 2018 (betalingsmur).
 - **Fanen frøs ved Stå på Mars ved Jezero** (13. november 2026, Iris Xe, pc'en var presset): Se på teksturerne i grafikkortet (MB) i måleren ved næste måling.
 - **Lavet, venter på jeres prøve** (står i [Ikke afprøvet](../ikke-afproevet.md)): Gåderne skarpere og det sorte hul, Antistofs læsetid, Huygens' hemmelighed og Venus' tur ned med bladring.

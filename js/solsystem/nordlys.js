@@ -3,7 +3,7 @@
 // "fodspor"). Laget ligger i planetens egne retninger, så det drejer med planeten. Det lyser mest i kanten, hvor man
 // ser skråt gennem laget.
 //
-// Jupiters nordlys lyser mest i ultraviolet og infrarødt lys, som øjet ikke kan se. Derfor vises det kun med kontakten
+// Jupiters nordlys ses bedst i ultraviolet og infrarødt lys, som øjet ikke kan se (det svage synlige lys har ingen sikker farve). Derfor vises det kun med kontakten
 // "Ultraviolet", i en falsk farve (lilla, som NASA's billeder fra Hubble). Ringen er forenklet: en ring om magnetfeltets
 // akse (som om feltet var en stangmagnet), ikke den rigtige, skæve form.
 //
