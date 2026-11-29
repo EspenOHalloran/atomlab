@@ -243,7 +243,9 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await page.evaluate(() => { location.hash = '#vaerksted'; });
   await page.waitForFunction(() => atomlabTest.klar(), null, { timeout: 30000 });
   await page.evaluate(async () => { const s = await import('/js/scene3d.js'); s.TRIN_GRÆNSER.ryk = 30; s.TRIN_GRÆNSER.ro = 0; s.sætTrin('høj'); s.autoTrin(true); });
-  await page.waitForFunction(async () => (await import('/js/scene3d.js')).kvalitetstrin() === 'basis', null, { timeout: 60000, polling: 500 }).catch(() => {});
+  // (waitForFunction venter ikke på en async funktion: et Promise tæller som sandt. Derfor gemmes modulet først.)
+  await page.evaluate(async () => { window.scene3dModul = await import('/js/scene3d.js'); });
+  await page.waitForFunction(() => scene3dModul.kvalitetstrin() === 'basis', null, { timeout: 60000, polling: 500 }).catch(() => {});
   await page.waitForTimeout(5000); // låst: går ikke op igen, selvom målingen fortsætter
   const auto = await tilstand();
   tjek('tablet: under 45 billeder/s falder Høj tilbage til Basis og bliver der', auto.trin === 'basis' && auto.kanter === 'FXAA', JSON.stringify(auto));

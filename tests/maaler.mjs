@@ -29,7 +29,10 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await p.goto(`${ADRESSE}/?test&maal#solsystem`);
   await p.waitForFunction(() => window.atomlabMålerTest && document.querySelector('.maaler'));
   // Tallene opdateres (feltet skrives to gange i sekundet)
-  await p.waitForFunction(() => /^\d+(,\d)? billeder\/s$/.test(document.querySelector('.maaler-fps').textContent) && atomlabMålerTest.tallene().fps > 0, null, { timeout: 15000 });
+  await p.waitForFunction(() => /^\d+(,\d)? billeder\/s$/.test(document.querySelector('.maaler-fps').textContent) && atomlabMålerTest.tallene().fps > 0, null, { timeout: 15000, polling: 100 });
+  // (Under belastning kan måleren vise et tal, før overblikkets kugler er tegnet: Vent på et billede med dem. Talte
+  // måleren kun det sidste trin, ville kald og trekanter blive små, og ventetiden løbe ud.)
+  await p.waitForFunction(() => { const x = atomlabMålerTest.tallene(); return x.kald > 2 && x.trekanter > 100; }, null, { timeout: 30000, polling: 100 }).catch(() => {});
   const t = await p.evaluate(() => atomlabMålerTest.tallene());
   tjek(`${navn}: tallene opdateres (billeder i sekundet, kald, trekanter og lærredet)`, t.fps > 0 && t.prBillede > 0 && t.kald > 0 && t.trekanter > 0 && t.bredde > 0 && t.programmer > 0, JSON.stringify(t));
   // Kald for hele billedet (ikke kun det sidste trin) og skønnet over teksturerne i grafikkortet: en tekstur på
