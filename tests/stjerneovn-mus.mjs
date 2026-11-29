@@ -24,10 +24,15 @@ await page.reload();
 // (rettet 29. november 2026). Her står siden stille i 4 s lige efter starten, som når shaderne laves på en travl maskine.
 const rejseFindes = await page.waitForFunction(() => window.atomlabTest?.fusion.rejse() != null, null, { timeout: 20000, polling: 50 }).then(() => true, () => false);
 if (rejseFindes) {
-  await T(() => { const slut = performance.now() + 4000; while (performance.now() < slut); });
-  await T(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  const efter = await T(() => ({ fase: atomlabTest.fusion.rejse(), tid: atomlabTest.fusion.rejseInfo()?.tid }));
-  tjek('et langsomt første billede springer ikke fase 0 over (uret tæller dt)', efter.fase === 0 && efter.tid < 1, JSON.stringify(efter));
+  // (Uret måles før og efter stilstanden i ét kald: Under belastning nåede siden 21-24 billeder, før testen holdt den
+  // stille, så tiden var 1,05-1,2 s, selv om stilstanden kun lagde ét billede til. Med uret på væggen ville den lægge 4 s til.)
+  const efter = await T(async () => {
+    const f = atomlabTest.fusion, før = f.rejseInfo()?.tid;
+    const slut = performance.now() + 4000; while (performance.now() < slut);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return { fase: f.rejse(), før, tid: f.rejseInfo()?.tid };
+  });
+  tjek('et langsomt første billede springer ikke fase 0 over (uret tæller dt)', efter.fase === 0 && efter.tid - efter.før < 0.5, JSON.stringify(efter));
   await T(() => atomlabTest.fusion.rejseTid(0.5));
 }
 tjek('rejsen starter første gang', rejseFindes && (await venTil(async () => (await T(() => atomlabTest.fusion.rejse())) === 0, 8000)));

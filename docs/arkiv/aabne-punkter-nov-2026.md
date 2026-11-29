@@ -8,7 +8,7 @@
 **Løst 29. november 2026 (Småting · Ustabile tests, startet af orkestratoren):** Alle fejl lå i testene, ingen i programmet. Se [tests-under-belastning.md](../erfaringer/tests-under-belastning.md).
 - `venus` "om natten gløder sletten mere end Maxwell Montes" (fejlede under belastning 22. og 29. november): Maxwell Montes kunne ligge under boksen Indstillinger, fordi kameraet kigger lige ned, og billedets drejning afhang af `autoRotate` før. Vist med en tvungen drejning. Nu sigter testen lige på Maxwell. Også "80 sekunder med ⏩ er 20 døgn" (20,16 under belastning): nu i ét kald.
 - `maaler` "pc: kald for hele billedet" og `maaner-underisen` (laboratoriet, modlyset): rettet tidligere samme dag (De røde tests) og nu bestået 3 af 3 runder under belastning. Lukket.
-- `stjerneovn-mus` er ikke lukket (står stadig i Åbne punkter): to huller i statistikken er lukket, men fejlen blev ikke genskabt.
+- `stjerneovn-mus` er ikke lukket (står stadig i Åbne punkter): to huller i statistikken er lukket, men fejlen blev ikke genskabt. Det nye tjek af rejsens ur (samme dag) fejlede 2 af 3 under belastning (stilstand og aflæsning i hvert sit kald) og er rettet.
 
 **Løst 29. november 2026 (Småting · Kortkøen, startet af orkestratoren):** "Kortkøen lukker ikke et billede, der frigives, mens det venter" (16. november 2026). `trin` i `js/solsystem/kortkoe.js` lukker nu altid et glemt ImageBitmap, også når det ventede uden at være lagt ind, og det lægges aldrig i grafikkortet bagefter. Ejeren (`smid` i `hent.js`) kunne ikke selv lukke det, for den får først teksturen i `færdig()`. To nye tjek i `tests/strimler.mjs` (et lille og et stort kort, der glemmes, mens de venter), som fejlede før rettelsen.
 
