@@ -287,6 +287,76 @@ const tilbage = await p2.evaluate(() => ({ trin: atomlabTest.kvante.forløb.trin
 tjek('"‹" på kortets side 1 går tilbage til trin 6: kortet er væk, og linjen står igen', tilbage.trin === 'boelgen' && tilbage.fase !== 'slut' && !tilbage.kort && tilbage.linje !== 'none' && !tilbage.klasse, JSON.stringify(tilbage));
 await ctx2.close();
 
+// M4 (docs/plan-mindre-paa-skaermen.md afsnit 4 punkt 3, F2 og F3): På telefon på langs ser kameraet på karret i trin 2
+// og på væggene i trin 3-6, bagvæggen fylder mindst en tredjedel af scenens højde i trin 4, forklaringen (mere) står bag
+// sit spørgsmål med pæren, og mærkerne "bølge eller prik" står inden for scenen, også på tablet, hvor linjen står under.
+const ctx3 = await b.newContext({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+const p3 = await ctx3.newPage();
+p3.on('pageerror', (e) => fejl.push('pageerror (M4): ' + e.message));
+await p3.goto(`${ADRESSE}/?test#kvante`);
+await p3.waitForFunction(() => window.atomlabTest?.kvante, null, { timeout: 20000, polling: 100 });
+await p3.evaluate(async () => { (await import('./js/fremgang.js')).markérForløb('striber', 'taget'); atomlabTest.kvante.startTur(); });
+const tilSå = async () => {
+  await p3.evaluate(() => atomlabTest.kvante.forløb.visMigNu());
+  for (let t = 0; t < 60 && (await p3.evaluate(() => atomlabTest.kvante.forløb.fase())) !== 'så'; t++) {
+    await p3.evaluate(() => atomlabTest.kvante.spol(0.5));
+    await p3.waitForTimeout(100);
+  }
+  await p3.waitForTimeout(700); // (kameraet glider 0,4 s)
+};
+// Mærkerne og linjen, som de står på skærmen
+const mærker = () => p3.evaluate(() => {
+  const v = document.getElementById('kvanteVindue').getBoundingClientRect();
+  const l = document.querySelector('#kvante .forløb-linje').getBoundingClientRect();
+  const m = [...document.querySelectorAll('#kvanteVindue .kv-vis')].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect());
+  const ind = (a, b2) => a.left < b2.right && a.right > b2.left && a.top < b2.bottom && a.bottom > b2.top;
+  return {
+    antal: m.length,
+    inden: m.every((r) => r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1),
+    linje: m.some((r) => ind(r, l)),
+    hinanden: m.length === 2 && ind(m[0], m[1]),
+  };
+});
+const fokusser = [];
+for (let i = 0; i < 6; i++) {
+  await p3.click(`#kvante .fl-prik[data-nr="${i}"]`);
+  fokusser.push(await p3.evaluate(() => atomlabTest.kvante.forløb.fokus()));
+}
+tjek('M4: kameraet ser på hele bænken i trin 1, på karret i trin 2 og på væggene i trin 3-6',
+  JSON.stringify(fokusser) === JSON.stringify(['hele', 'kar', 'vaegge', 'vaegge', 'vaegge', 'vaegge']), JSON.stringify(fokusser));
+await p3.click('#kvante .fl-prik[data-nr="1"]');
+await tilSå();
+const mere2 = await p3.evaluate(() => ({ spørg: document.querySelector('#kvante .fl-mere-spørg')?.textContent, mere: Boolean(document.querySelector('#kvante .fl-mere')) }));
+await p3.click('#kvante .fl-mere-spørg');
+const mere2b = await p3.evaluate(() => ({ spørg: Boolean(document.querySelector('#kvante .fl-mere-spørg')), mere: document.querySelector('#kvante .fl-mere')?.textContent ?? '' }));
+const m2 = await mærker();
+await p3.screenshot({ path: `${UD}/10-m4-trin2-telefon.png` });
+tjek('M4, trin 2 på 892×412: Under Så står "Hvorfor bliver det til striber?" (med pæren) i stedet for forklaringen, et tryk viser den, og de to mærker står inden for scenen uden at dække hinanden',
+  mere2.spørg === 'Hvorfor bliver det til striber?' && !mere2.mere && !mere2b.spørg && /halv bølge/.test(mere2b.mere) && m2.antal === 2 && m2.inden && !m2.linje && !m2.hinanden,
+  JSON.stringify({ mere2, mere2b, m2 }));
+await p3.click('#kvante .fl-prik[data-nr="3"]');
+await p3.waitForTimeout(700);
+const v4 = await p3.evaluate(() => ({ bag: atomlabTest.kvante.bagvæg(), v: document.getElementById('kvanteVindue').getBoundingClientRect().toJSON() }));
+await tilSå();
+const mere4 = await p3.evaluate(() => ({ spørg: document.querySelector('#kvante .fl-mere-spørg')?.textContent, mere: Boolean(document.querySelector('#kvante .fl-mere')) }));
+const m4 = await mærker();
+await p3.screenshot({ path: `${UD}/10-m4-trin4-telefon.png` });
+const bagH = v4.bag.bottom - v4.bag.top;
+tjek('M4, trin 4 på 892×412: bagvæggen fylder mindst en tredjedel af scenens højde og står inden for scenen, Så har "Hvorfor slukker de hinanden?", og mærkerne står inden for scenen',
+  bagH >= v4.v.height / 3 && v4.bag.left >= v4.v.left - 2 && v4.bag.right <= v4.v.right + 2 && v4.bag.top >= v4.v.top - 2 && v4.bag.bottom <= v4.v.bottom + 2
+  && mere4.spørg === 'Hvorfor slukker de hinanden?' && !mere4.mere && m4.inden && !m4.linje,
+  JSON.stringify({ bagH: Math.round(bagH), vh: Math.round(v4.v.height), bag: v4.bag, mere4, m4 }));
+// Tablet på langs: Linjen står under scenen, og mærkerne må ikke ligge oven i den (de lå under scenen før M4)
+await p3.setViewportSize({ width: 1024, height: 768 });
+await p3.click('#kvante .fl-prik[data-nr="1"]');
+await tilSå();
+const mt = await mærker();
+const mereT = await p3.evaluate(() => ({ spørg: Boolean(document.querySelector('#kvante .fl-mere-spørg')), mere: Boolean(document.querySelector('#kvante .fl-mere')) }));
+await p3.screenshot({ path: `${UD}/10-m4-trin2-tablet.png` });
+tjek('M4, trin 2 på 1024×768: mærkerne står inden for scenen og ikke oven i linjen, og forklaringen står fremme (ingen spørgsmål foran på tablet)',
+  mt.antal === 2 && mt.inden && !mt.linje && !mt.hinanden && mereT.mere && !mereT.spørg, JSON.stringify({ mt, mereT }));
+await ctx3.close();
+
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

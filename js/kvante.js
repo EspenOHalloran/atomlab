@@ -7,12 +7,12 @@
 // af sig selv første gang.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, ROLIG } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { lavKontakt } from './kontakt.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { tagVentForløb, tagVentKvante } from './gaa.js';
-import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbTest, lavTurKnap, kørerForløb } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbFokus, forløbTest, lavTurKnap, kørerForløb } from './forloeb.js';
 import { sætOrdTilOrdbog } from './ordforklaring.js';
 import { lukHvorfor } from './lag.js';
 import { STRIBER } from './data/forloeb/kvante.js';
@@ -468,8 +468,11 @@ function tegnVisning() {
   const tekster = aktiv ? visning({ ...v, bølgen: bølgeNu() }) : null;
   const r = $('kvanteVindue').getBoundingClientRect();
   const c = verden.renderer.domElement.getBoundingClientRect();
-  // Den side af bordet (z), der vender mod kameraet
-  const nær = Math.sign(bænk.gruppe.worldToLocal(tVis.copy(verden.kamera.position)).z || 1) * (BAG_HALV + 0.62);
+  // Den side af bordet (z), der vender mod kameraet. Ser kameraet på et fokus i turen (M4), står mærkerne ved fokussets
+  // forkant, for bordets kant er så uden for billedet.
+  const side = Math.sign(bænk.gruppe.worldToLocal(tVis.copy(verden.kamera.position)).z || 1);
+  const nær = side * (kasseNu ? (side > 0 ? kasseNu.max.z : -kasseNu.min.z) : BAG_HALV + 0.62);
+  const sat = [];
   for (const el of document.querySelectorAll('#kvanteVindue .kv-vis')) {
     const t = tekster?.[el.dataset.vis];
     if (el.hidden !== !t) el.hidden = !t;
@@ -482,10 +485,18 @@ function tegnVisning() {
       el.querySelector('span').textContent = t.tekst;
     }
     bænk.gruppe.localToWorld(tVis.set(el.dataset.vis === 'vej' ? 0 : L, 0, nær)).project(verden.kamera);
-    // Inden for scenen (på en telefon står bagvæggens mærke ellers ud over kanten)
+    // Inden for scenen, både til siden og forneden (på tablet står linjen lige under scenen, og mærkerne må ikke ligge
+    // oven i den, M4), og de to mærker må ikke dække hinanden: Så rykker det andet op over det første.
     const halv = el.offsetWidth / 2 + 6;
-    el.style.left = `${Math.min(r.width - halv, Math.max(halv, c.left - r.left + ((tVis.x + 1) / 2) * c.width))}px`;
-    el.style.top = `${c.top - r.top + ((1 - tVis.y) / 2) * c.height}px`;
+    const h = el.offsetHeight;
+    const x = Math.min(r.width - halv, Math.max(halv, c.left - r.left + ((tVis.x + 1) / 2) * c.width));
+    let y = Math.min(r.height - h - 14, c.top - r.top + ((1 - tVis.y) / 2) * c.height);
+    for (const [x2, y2, halv2] of sat) {
+      if (Math.abs(x - x2) < halv + halv2 - 12 && Math.abs(y - y2) < h + 4) y = y2 - h - 4;
+    }
+    sat.push([x, y, halv]);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
   }
 }
 
@@ -493,8 +504,7 @@ function tegnVisning() {
 // Bænken drejes, så kameraet ser den skråt fra siden (kilden til venstre, bagvæggen til højre). På et smalt billede
 // ses den mere bagfra, så den fylder mindre i bredden. Vandet ses mere oppefra.
 const tV = new THREE.Vector3();
-function kamera({ straks = false } = {}) {
-  const { kamera: k, styring } = verden;
+function retning() {
   const r = $('kvanteVindue').getBoundingClientRect();
   størrelse = `${Math.round(r.width / 40)}x${Math.round(r.height / 40)}`;
   const forhold = r.height > 10 ? r.width / r.height : 1.5;
@@ -505,26 +515,84 @@ function kamera({ straks = false } = {}) {
   const e = THREE.MathUtils.degToRad(vand ? 60 - 6 * t : 36 - 12 * t);
   bænk.gruppe.rotation.y = Math.PI / 2 - φ;
   bænk.gruppe.updateMatrixWorld(true);
-  const kasse = bænk.kasse();
+  return { ret: new THREE.Vector3(0, Math.sin(e), Math.cos(e)), op: new THREE.Vector3(0, Math.cos(e), -Math.sin(e)) };
+}
+
+// Det, kameraet skal se: en kasse i bænkens koordinater (hele bænken, eller trinets fokus i turen). Giver målet (i
+// verden) og den halve bredde og højde set fra kameraet, med plads øverst til skiltet (js/kvante/skilt.js). Tæt på er
+// de nære hjørner større i billedet end de fjerne (perspektivet), så de regnes op med afstanden (tre gange er nok).
+function udsnit(kasse, { ret, op }, y = null) {
   const midt = kasse.getCenter(new THREE.Vector3());
-  midt.y = 0.75;
+  if (y != null) midt.y = y;
   bænk.gruppe.localToWorld(midt);
-  const ret = new THREE.Vector3(0, Math.sin(e), Math.cos(e));
-  const op = new THREE.Vector3(0, Math.cos(e), -Math.sin(e));
-  let hb = 0, hh = 0;
+  const hjørner = [];
   for (let i = 0; i < 8; i++) {
     tV.set(i & 1 ? kasse.max.x : kasse.min.x, i & 2 ? kasse.max.y : kasse.min.y, i & 4 ? kasse.max.z : kasse.min.z);
     bænk.gruppe.localToWorld(tV).sub(midt);
-    hb = Math.max(hb, Math.abs(tV.x));
-    hh = Math.max(hh, Math.abs(tV.dot(op)));
+    hjørner.push([Math.abs(tV.x), Math.abs(tV.dot(op)), tV.dot(ret)]);
   }
-  // Plads øverst til skiltet (js/kvante/skilt.js): Bænken står lidt lavere i billedet
+  let hb = 0, hh = 0, d = 0;
+  for (let gang = 0; gang < 3; gang++) {
+    hb = hh = 0;
+    for (const [x, y2, mod] of hjørner) {
+      const f = d > 0 ? d / Math.max(d - mod, d * 0.4) : 1;
+      hb = Math.max(hb, x * f);
+      hh = Math.max(hh, y2 * f);
+    }
+    // Afstanden, den kasse giver (passerTilBoks regner den ud, og målAfstand stilles tilbage)
+    const før = verden.målAfstand;
+    passerTilBoks(hb * 1.04, hh * 1.22);
+    d = verden.målAfstand;
+    verden.målAfstand = før;
+  }
+  // Plads øverst til skiltet: Det, kameraet ser på, står lidt lavere i billedet
   midt.addScaledVector(op, hh * 0.1);
+  return { mål: midt, kasse: [hb * 1.04, hh * 1.22] };
+}
+
+// Kameraet pr. trin i turen (F3 i docs/plan-mindre-paa-skaermen.md, M4): kasser i bænkens koordinater
+// [x0, y0, z0, x1, y1, z1]. Karret i trin 2 og væggene (sprækkerne, bagvæggen med den gule ring og målerens lamper) i
+// trin 3-6 (i trin 6 kommer bølgepakken ind fra venstre). Trin 1 og "Det så du" viser hele bænken. Navnene står i
+// js/data/forloeb/kvante.js.
+const FOKUS = {
+  kar: [-3.55, 0, -2.4, L + 0.1, VÆG_HØJDE, 2.4],
+  vaegge: [-0.25, 0, -BAG_HALV - 0.1, L + 0.15, VÆG_HØJDE + 0.15, BAG_HALV + 0.1],
+};
+let kasseNu = null; // trinets fokus (en Box3), mens kameraet ser på det (mærkerne "bølge eller prik" står ved dens forkant)
+const fokusKasse = (navn) => (navn === 'hele' ? bænk.kasse() : FOKUS[navn] && new THREE.Box3().setFromArray(FOKUS[navn]));
+
+// Til klodsen (DEL.fokus): bænken drejes til billedets form, kameraet stilles i den faste retning, og klodsen zoomer
+// (fokusPå) ind på trinets del eller hele bænken ('hele', fx i "Det så du")
+function fokus(navn) {
+  const kasse = aktiv && fokusKasse(navn);
+  if (!kasse) return null;
+  const r = retning();
+  const { kamera: k, styring } = verden;
+  k.position.copy(styring.target).addScaledVector(r.ret, Math.max(k.position.distanceTo(styring.target), 6));
+  styring.update();
+  kasseNu = navn === 'hele' ? null : kasse;
+  return udsnit(kasse, r, navn === 'hele' ? 0.75 : null);
+}
+
+// blødt: glider (0,4 s) i stedet for at hoppe (efter turen). I turen ser kameraet på trinets fokus (forløbFokus).
+function kamera({ straks = false, blødt = false } = {}) {
+  if (turTrin && forløbFokus(blødt && !straks)) return;
+  const { kamera: k, styring } = verden;
+  const r = retning();
+  const { ret } = r;
+  const { mål: midt, kasse } = udsnit(bænk.kasse(), r, 0.75);
+  kasseNu = null;
+  if (blødt && !straks) {
+    k.position.copy(styring.target).addScaledVector(ret, Math.max(k.position.distanceTo(styring.target), 6));
+    styring.update();
+    return fokusPå({ mål: midt, kasse });
+  }
+  stopKamera(); // (et fokus fra turen, der glider endnu, må ikke trække i kameraet)
   styring.target.copy(midt);
   const afstand = straks ? 14 : Math.max(k.position.distanceTo(midt), 6);
   k.position.copy(midt).addScaledVector(ret, afstand);
   styring.update();
-  passerTilBoks(hb * 1.04, hh * 1.22);
+  passerTilBoks(kasse[0], kasse[1]);
   if (straks || ROLIG) {
     k.position.copy(midt).addScaledVector(ret, verden.målAfstand ?? afstand);
     verden.målAfstand = null;
@@ -819,11 +887,13 @@ const DEL = {
       },
     },
   },
-  layout: () => kamera(),
+  // Kameraet pr. trin (fokus i js/data/forloeb/kvante.js) og hele bænken i "Det så du"
+  fokus: (navn) => fokus(navn),
+  layout: () => kamera({ blødt: true }),
   // Tonomura m.fl. (Hitachi, 1989): én elektron ad gangen, ca. 20 minutter (docs/erfaringer/fakta-faelder.md)
   slutTekst: () => 'I 1989 så forskere hos Hitachi de samme striber komme frem af rigtige elektroner, én ad gangen. Det tog ca. 20 minutter.',
   veje: [
-    { tekst: 'Leg frit med bænken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
+    { tekst: 'Leg frit med bænken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
     { tekst: HVORFOR.kvanteToSteder.spørgsmål, hvorfor: 'kvanteToSteder' },
     { tekst: 'Er lys en bølge eller en partikel?', gør: () => { sætOrdTilOrdbog('foton'); location.hash = '#ordbog'; } },
   ],
@@ -919,6 +989,17 @@ export function testAdgang() {
     panel: () => ({ titel: $('kvTitel').textContent, tekst: $('kvTekst').textContent, tal: $('kvTal').textContent }),
     tæller: () => skilt.læs().tal,
     kamera: () => ({ drejet: bænk.gruppe.rotation.y, mål: verden.styring.target.toArray() }),
+    // Bagvæggen på skærmen (en kasse om de fire hjørner, i sidens koordinater), så testen kan se, hvor stor den er (M4)
+    bagvæg() {
+      const r = verden.renderer.domElement.getBoundingClientRect();
+      const xs = [], ys = [];
+      for (const y of [0, VÆG_HØJDE]) for (const z of [-BAG_HALV, BAG_HALV]) {
+        const p = bænk.gruppe.localToWorld(new THREE.Vector3(L, y, z)).project(verden.kamera);
+        xs.push(r.left + ((p.x + 1) / 2) * r.width);
+        ys.push(r.top + ((1 - p.y) / 2) * r.height);
+      }
+      return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+    },
     // Skærmpunktet for en sprække (til at trykke på den i testen)
     sprækkePunkt(i) {
       const p = bænk.trykKasser[i].getWorldPosition(new THREE.Vector3()).project(verden.kamera);
