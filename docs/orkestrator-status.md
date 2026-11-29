@@ -6,12 +6,13 @@
 - **Køen er tom, og skemaet er slettet** (28. november kl. ca. 17 UTC). Intet kører. Skriv i orkestratorens chat for at starte det næste.
 - Lavet og merget: BepiColombo (#451), faktagrundlag Mørkt, anti og ukendt (#452) og jeres svar A til alle fire (#456), testen mars var allerede delt (#453), faktatjek E13 (#454), plan for Mørkt stof (#457), Rømer R1-R3 (#458, #466, #471, bogen har status "prøve"), prøven med sønnen (#459-#464), Kvantefysik forløb 1 rettet (#470), Ild 1 rettet (#468), "Dit første atom" og pæren på "Hvorfor?"-knapperne (#473), Batteriets faktagrundlag og plan for spændingsfaldet (#474), planen "Mindre på skærmen" og opsamlingen (#475). Regler: "Fra rettelse til regel" (#465), "Saml op, og sig hvorfor" og "Mindre på skærmen" (#472), B9-B14 i stilguiden.
 
-## Kører nu (orkestrator session_01YQoBWHnmKR4LiSyv6sc4Ax, fra 28. november kl. ca. 18 UTC)
-- Merget: Batteriet SF1 (#479) og SF2 (#480), Forløb M1 (#481). Batteriet venter nu på prøven (SF3).
-- Kører: Forløb · M2 (knaldgassen), session_01YQoBWN8jUyMbBQcv3Jan29. Derefter M3-M8 én ad gangen.
-- **Jeres ord 28. november kl. ca. 21 UTC:** "Du sørger bare for at køre i nat og skal der træffes beslutning så går vi med din anbefaling." Vågn kl. 03.01 dansk tid (5-timers-grænsen nulstilles).
-- **Skemaet blev afvist to gange** af tilladelsessystemet (create_trigger). Orkestratoren bruger enkelte tjek (send_later) og sessionernes beskeder.
-- Fra M1: `stjerneovn-mus` er ustabil (i Åbne punkter). Ikke afprøvet: H/He-felterne i "Dit første atom" trin 5 er små (ca. 13 px) på telefon på langs.
+## Kører nu (skift af orkestrator 29. november kl. ca. 03:30 UTC, jeres ønske: "Kontekst alt for lang her")
+- Merget i nat: Batteriet SF1 (#479), SF2 (#480), Forløb M1 (#481), M2 knaldgassen (#483), M3 slut og "Det så du" (#484), Kvantefysik M4 (#485).
+- **Kører: Forløb · M5** (panelerne i laboratorierne), session_01YQoBWJs92wiwFCsLHbdnaM, startet 03:19 UTC. Den har fået besked om at melde til den nye orkestrator.
+- **Tilbage i køen:** M6, M7, M8 (prompterne i plan-mindre-paa-skaermen.md afsnit 5; send den faste indledning med jeres id). Batteriet er færdigt til prøven (SF3 venter).
+- **Skemaet (create_trigger) blev afvist to gange** af tilladelsessystemet. `send_later` virker: bestil ét tjek ad gangen (ca. 60-75 min), og læs beskederne fra sessionerne. Ved 5-timers-grænsen: send "Fortsæt, hvor du slap." efter nulstillingen.
+- **Jeres ord 28. november kl. ca. 21 UTC:** "Du sørger bare for at køre i nat og skal der træffes beslutning så går vi med din anbefaling."
+- Åbne punkter fra natten: `stjerneovn-mus` og `kvante-forloeb` trin 6 er ustabile under belastning; `hentning` har fire kendte fejl. Ikke afprøvet: H/He-felterne i "Dit første atom" trin 5 (ca. 13 px på telefon), "Det så du" på en rigtig telefon.
 
 ## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
 Jeres go 28. november 2026 (ordret): "Du har go til alle de sessioner, du lister, og bare kør det med dine anbefalinger." Kør i denne rækkefølge, højst to tunge (Opus) ad gangen og én pr. spor:
