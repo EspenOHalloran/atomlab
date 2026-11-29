@@ -20,10 +20,16 @@ const synlig = (sel) => T((s) => { const e = document.querySelector(s); if (!e) 
 await page.goto(`${ADRESSE}/?test#fusion`);
 await T(() => localStorage.clear());
 await page.reload();
-// Rejsen styres af uret (rigtig tid), og fase 0 varer 3,2 sekunder. Under belastning tog det første billede med Solen
-// længere tid end det (8. november 2026), så fase 0 var forbi, før testen så den. Derfor fryses rejsen, så snart den findes.
+// Rejsens ur tæller billedernes dt (højst 0,05 s pr. billede), så et langsomt første billede ikke springer fase 0 over
+// (rettet 29. november 2026). Her står siden stille i 4 s lige efter starten, som når shaderne laves på en travl maskine.
 const rejseFindes = await page.waitForFunction(() => window.atomlabTest?.fusion.rejse() != null, null, { timeout: 20000, polling: 50 }).then(() => true, () => false);
-if (rejseFindes) await T(() => atomlabTest.fusion.rejseTid(0.5));
+if (rejseFindes) {
+  await T(() => { const slut = performance.now() + 4000; while (performance.now() < slut); });
+  await T(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const efter = await T(() => ({ fase: atomlabTest.fusion.rejse(), tid: atomlabTest.fusion.rejseInfo()?.tid }));
+  tjek('et langsomt første billede springer ikke fase 0 over (uret tæller dt)', efter.fase === 0 && efter.tid < 1, JSON.stringify(efter));
+  await T(() => atomlabTest.fusion.rejseTid(0.5));
+}
 tjek('rejsen starter første gang', rejseFindes && (await venTil(async () => (await T(() => atomlabTest.fusion.rejse())) === 0, 8000)));
 tjek('"Spring over" vises', await synlig('#fusRejseSpring'));
 tjek('næste skridt skjult under rejsen', !(await synlig('#fusMission')));
@@ -41,7 +47,8 @@ await T(() => atomlabTest.fusion.rejseTid(7.5));
 tjek('rejsen når kernen', await venTil(async () => (await T(() => atomlabTest.fusion.rejse())) === 2, 4000));
 await page.waitForTimeout(600);
 await page.screenshot({ path: `${UD}/r3-kernen.png` });
-await T(() => atomlabTest.fusion.rejseTid(null)); // nu løber tiden igen
+await T(() => atomlabTest.fusion.rejseTid(9.5)); // det sidste stykke
+await T(() => atomlabTest.fusion.rejseTid(null)); // nu løber tiden igen fra 9,5 s
 tjek('rejsen slutter af sig selv', await venTil(async () => (await T(() => atomlabTest.fusion.rejse())) === null, 12000));
 tjek('guiden starter efter rejsen', await venTil(async () => (await boble()) === 'Du er inde i Solens kerne', 6000), await boble());
 tjek('rejsen er husket', await T(() => 'fusion-rejse' in JSON.parse(localStorage.getItem('atomlabGuide') || '{}')));
