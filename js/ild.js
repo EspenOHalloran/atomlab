@@ -20,7 +20,7 @@ import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, fo
 import { ILD_1 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, skeZone, skeSkridt } from './data/ild.js';
-import { lavBord, VÆGE, FOD, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE } from './ild/bord.js';
+import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE } from './ild/bord.js';
 import { lavAtomScene, ATOM_KASSE } from './ild/atomer.js';
 import { lavFlamme } from './flamme.js';
 
@@ -727,9 +727,18 @@ function tagVærktøj(id) {
   else if (værktøj) vælgVærktøj(værktøj);
 }
 
+// Skiltene i scenen (stilguiden B20): samme ord som trinets gør ("Før tændstikken ind i røgen, et stykke over vægen")
+const vedTændstikken = (v) => bord.tændstik.getWorldPosition(v);
+const vedVægen = (v) => bord.gruppe.localToWorld(v.copy(VÆGE));
+// Lidt over skålen (0,5 bred), så skiltet ikke dækker duggen under den
+const vedSkeen = (v) => { bord.ske.getWorldPosition(v); v.y += 0.25; return v; };
+// De orange prikker (varmen) i kredsløbet ved flammens højre side (KREDS i js/ild/bord.js)
+const vedVarmen = (v) => bord.gruppe.localToWorld(v.set(0.62, LYS_TOP + 0.35, 0));
+
 const DEL = {
   trin: {
     roeg: {
+      skilte: [{ tekst: 'Tændstikken', punkt: vedTændstikken, når: 'gør' }, { tekst: 'Vægen', punkt: vedVægen, når: 'gør' }],
       // Lyset brænder i to sekunder og bliver pustet ud. Tændstikken ligger klar.
       start: () => trinStart('roeg', () => {
         tagVærktøj('tændstik');
@@ -745,6 +754,7 @@ const DEL = {
     },
     ske: {
       start: () => trinStart('ske', () => tagVærktøj('ske')),
+      skilte: [{ tekst: 'Skeen', punkt: vedSkeen, når: 'gør' }, { tekst: 'Dug: små dråber vand', punkt: vedSkeen }],
       færdig: () => ske.dug > 0.6,
       // En ny, kold ske over flammen
       visMig: () => {
@@ -769,6 +779,7 @@ const DEL = {
         tagVærktøj(null);
         bord.t.kredsløb = true;
       }),
+      skilte: [{ tekst: 'Orange: varme', punkt: vedVarmen, når: 'gør' }],
       get knapper() {
         return [{ id: 'pust', tekst: 'Pust', gør: () => sluk('pust'), aktiv: () => lysBrænder() && !slukning }];
       },

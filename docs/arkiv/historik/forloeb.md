@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): Introduktionen i alle ture og de to første ture efter B20** ([planen](../plan-b20-ture.md), session 1):
+- **Introduktionen (PR 1):** Første gang står der i trin 1 én linje over spørgsmålet, fx "En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit." (i Opdagelserne "Bagefter bladrer du selv i bogen."). Alle 19 ture har emnet i feltet `om`. På telefonen står linjen kort ("En tur i 4 trin. …") eller slet ikke, hvis linjen ellers ville rulle (på 844×390: hel i 13 ture, kort i 2, væk i 4).
+- **Dit første atom og Når atomer mødes efter B20 (PR 2):** sætningen om scenen før spørgsmålet, gør med knappernes ord, svar på gættene, navnet til sidst i Så og et "Hvorfor …?" i alle fire trin i Når atomer mødes. Klodsen fik `skilte` (små skilte i scenen, der følger det, de peger på): "Kernen", "Elektron", "Protonerne skubber hinanden væk" og "Røde: protoner · grå: neutroner". Svaret på gættet står nu lige under Så.
+- **Faktatjek:** ca. 20 påstande (emnerne, de to ture), tjekket af Opus selv med kilder til vandet, saltkrystallen og H₂. To gjort forsigtigere (H₂: ikke "træk og skub er lige store" som grunden, vandets 104,5° er målt) og skrevet som fælder.
+
 **Senest lavet (29. november 2026): M8, opsamlingerne til Kosmos, Solsystemet og Opdagelserne** ([planen](../plan-mindre-paa-skaermen.md) afsnit 3g-3h og punkt 7):
 - **Ni nye opsamlinger:** Rejsen i tid, Hvordan kan det ske?, Rundt om Solen, Land med Huygens, Under isen og de fire bøger (Saturns ører, Den nye stjerne, Himlens ur, Lige hurtigt for alle). Nu har alle 19 ture kortet "Det så du" midt i scenen. I Opdagelserne lå kortet skjult, til klodsen lagde det i bogen (`.opd-rum`).
 - **Faktatjek:** 43 påstande (Sonnet fandt kilderne, Opus vurderede). Ni rettet, fx Saturns ring "fra kant til kant" (ikke "bred"), bakterierne ved varme kilder (ikke dyrene) og Dragonfly "efter planen". Fem nye fælder.

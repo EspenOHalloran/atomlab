@@ -517,10 +517,17 @@ function spolFærdig() {
   tjekOpgaver();
 }
 
+// Skiltene i scenen (stilguiden B20): navnene på det første H₂ og O₂ i boksen, der følges, mens de flyver
+const vedMolekyle = (art) => (v) => {
+  const p = boks?.partikler.find((x) => x.art === art);
+  return rod.localToWorld(p ? v.set(p.p[0], p.p[1], p.p[2]) : v.set(0, 0, 0));
+};
+
 const DEL = {
   trin: {
     stoed: {
       start: () => { trinStart('stoed'); nyBoks(); },
+      skilte: [{ tekst: 'H₂: hydrogen', punkt: vedMolekyle('H2'), når: 'gør' }, { tekst: 'O₂: oxygen', punkt: vedMolekyle('O2'), når: 'gør' }],
       færdig: () => !boks.tændt && boks.stød >= KNALD_STØD,
       visMig: () => { hurtig = true; },
     },

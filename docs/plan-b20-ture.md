@@ -11,8 +11,8 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Prikker bliver til striber (Atomer) | Ja, mønstret | – |
 | Dit første atom (Atomer) | Ja (29. november 2026) | Sætningen om scenen i trin 2-4, gør med knappernes ord (+ Proton), `svar` i trin 2 og fire skilte i scenen. Intet "Hvorfor …?" i trinene: Hvorfor kernen holder, står i kortet "Hvorfor holder kernen?" i "Det så du" og skulle ellers stå to gange |
 | Når atomer mødes (Kemi) | Ja (29. november 2026) | `svar` på alle gæt, "Hvorfor …?" i alle fire trin, "dem, der blinker" i trin 2, navnet "ioner" i Så i trin 3 og sætningen om scenen i trin 4. Scenen havde allerede sine skilte (navnene og ionerne) |
-| Hvad brænder egentlig? (Kemi) | Næsten | "Hvorfor …?" ved byttet af partnere (3). Tjek mærkerne |
-| Hvor kommer varmen fra? (Kemi) | Næsten | "Hvorfor …?" ved regnskabet (3) |
+| Hvad brænder egentlig? (Kemi) | Ja (29. november 2026) | "Hvorfor bytter de partnere?" i trin 3, sætningen om scenen i trin 3 og 4 ("Helt tæt på: …", "de orange prikker"), gør i trin 3 med navnene over molekylerne og skiltene "Tændstikken", "Vægen", "Skeen", "Dug: små dråber vand" og "Orange: varme" |
+| Hvor kommer varmen fra? (Kemi) | Ja (29. november 2026) | "Hvordan bliver forskellen til fart?" i trin 3, navnet "kædereaktion" i Så i trin 2 og skiltene "H₂: hydrogen" og "O₂: oxygen" i trin 1 |
 | Opskriften i dig (Liv) | Delvist | Gættene uden `svar`. "Hvorfor …?" ved A-T og G-C (3). Mærke på trinet med A |
 | Hvad står der i opskriften? (Liv) | Delvist | Gættene uden `svar`. "Hvorfor 64?" (1) |
 | Kopien (Liv) | Delvist | Gættene uden `svar`. "Hvordan mærker cellen fejlen?" (3) |
@@ -30,7 +30,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 
 ## 3. Sessionerne (Opus høj, efter verden, én PR hver)
 1. ✓ **Session 1 (29. november 2026):** introduktionen (PR 1), Dit første atom og Når atomer mødes (PR 2). Klodsen fik også `skilte` (små skilte i scenen, [kode/forloeb.md](kode/forloeb.md)), som de næste sessioner kan bruge, og svaret på gættet står nu lige under Så.
-2. **Kemi:** Hvad brænder egentlig? og Hvor kommer varmen fra?
+2. ✓ **Kemi (29. november 2026):** Hvad brænder egentlig? og Hvor kommer varmen fra? (skilte i `js/ild.js` og `js/knaldgas.js`, faktatjekket i [fakta-ild/faktatjek-forloeb1.md](fakta-ild/faktatjek-forloeb1.md)).
 3. **Liv 1:** Opskriften i dig, Hvad står der i opskriften? og Kopien.
 4. **Liv 2:** Fejlen, der hjalp, og Begyndelsen.
 5. **Kosmos:** Rejsen i tid og Hvordan kan det ske?

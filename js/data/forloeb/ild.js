@@ -51,14 +51,20 @@ export const ILD_1 = {
     },
     {
       id: 'atomer',
-      spørg: 'Stearin er mest lange kæder af kulstof og hydrogen. Hvordan bliver de til vand og CO₂?',
-      gør: 'Træk oxygen (ilt) fra luften hen til stykket af stearinen, ét ad gangen.',
+      // B20 (29. november 2026): først hvad scenen viser, og gør med navnene over molekylerne ("Stearin fra lyset" og
+      // "O₂: oxygen (ilt)", NAVN i js/ild/atomer.js). Energien kommer fra de nye bindinger (docs/fakta-ild.md afsnit 3,
+      // og fælden "Energien kommer, når bindingerne brydes"). Hvor meget, måler knaldgassen
+      spørg: 'Helt tæt på: stearin og oxygen fra luften. Hvordan bliver de til vand og CO₂?',
+      gør: 'Træk de tre O₂ hen til stearinen, ét ad gangen.',
       så: 'Atomerne bytter partnere og bliver til CO₂ og vand. Det er en kemisk reaktion, og den hedder forbrænding.',
+      mereSpørg: 'Hvorfor bytter de partnere?',
+      mere: 'I CO₂ og vand sidder atomerne fastere sammen end i stearin og O₂. Det koster energi at rive de gamle par fra hinanden, men de nye par giver mere tilbage, når de dannes. Det, der er til overs, er flammens varme.',
       ord: ['kemisk-reaktion', 'forbraending'],
     },
     {
       id: 'pust',
-      spørg: 'Hver gang atomerne bytter partnere, kommer der varme. Hvad bruger flammen den til?',
+      // De orange prikker har skiltet "Orange: varme" (js/ild.js, B20)
+      spørg: 'Når atomerne bytter partnere, kommer der varme: de orange prikker. Hvad bruger flammen den til?',
       gæt: {
         valg: [
           { tekst: 'Ingenting, den forsvinder bare', efter: 'Prøv det: Pust til flammen.', svar: 'Nej, den bliver brugt. Varmen smelter og fordamper ny stearin, og dampen brænder og giver ny varme. Sådan holder flammen sig selv i gang.' },

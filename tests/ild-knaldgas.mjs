@@ -25,6 +25,11 @@ tjek('turens tekster: 3 trin med gæt og svar, Spørg ≤ 16 ord, Så ≤ 22 ord
   KNALDGAS_1.trin.length === 3 && !lange.length && KNALDGAS_1.trin.every((t) => t.gæt.valg.every((v) => v.svar)) && FORLØB.includes(KNALDGAS_1)
   && sætninger(KNALDGAS_1.opsamling.hvorfor).length <= 2 && sætninger(KNALDGAS_1.opsamling.betydning).length <= 3, JSON.stringify(lange.map((t) => t.id)));
 
+// B20 (29. november 2026): trin 2 slutter med navnet (kædereaktion), og regnskabet (trin 3) har "Hvorfor …?"
+const varmeTrin = KNALDGAS_1.trin.find((t) => t.id === 'varme');
+tjek('B20: Så i trin 2 giver navnet "kædereaktion" (i Ordbogen), og trin 3 har sit "Hvorfor …?" (mereSpørg og mere)',
+  /kædereaktion\.$/.test(KNALDGAS_1.trin[1].så) && KNALDGAS_1.trin[1].ord.includes('kaedereaktion') && varmeTrin.mereSpørg && varmeTrin.mere);
+
 async function side(opts, adresse = `${ADRESSE}/index.html?test#molekyler`) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
@@ -136,6 +141,10 @@ for (const [navn, vp] of [['tablet-højkant', { width: 820, height: 1180 }], ['t
   await K2('spol', 2);
   tjek('turen: ?forloeb=knaldgas åbner knaldgassen med turen, og i trin 1 står boksen stille, mens man gætter (B13), med tælleren øverst',
     (await F()).trin === 'stoed' && (await F()).fase === 'gæt' && (await K2('tid')) === t0 && (await K2('tæller')).startsWith('Stød: 0') && await K2('aktiv'));
+  // Skiltene i scenen (B20): navnene på et H₂ og et O₂, der følges, mens man gætter
+  const skilte = await T(() => atomlabTest.ild.forløb.skilte());
+  tjek('trin 1: skiltene "H₂: hydrogen" og "O₂: oxygen" står i scenen, inden for den og ikke oven i hinanden (B20, B18)',
+    skilte.map((x) => x.tekst).join() === 'H₂: hydrogen,O₂: oxygen' && skilte.every((x) => x.inden && x.fri), JSON.stringify(skilte));
   await p.click('#ild .fl-gæt >> nth=1');
   await K2('spol', 8);
   await så();
