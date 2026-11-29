@@ -40,6 +40,9 @@ import { KM_PR_ENHED, EUROPA, ENCELADUS, JORDENS_DYBESTE, LAG, LAG_ENCELADUS, la
 import { KORT, SELV, kortEfter } from '../data/maaner/tavle.js';
 import { TEKST as FLYV } from '../data/maaner/flyvetur.js';
 
+// Lav skærm på langs (telefonen): samme grænse som forløbets kolonne i style.css
+const LAV_LANGS = matchMedia('(max-height: 500px) and (orientation: landscape)');
+
 const RE = EUROPA.r / KM_PR_ENHED; // ca. 6,24
 const RN = ENCELADUS.r / KM_PR_ENHED; // ca. 1,01
 const EUROPA_X = -2;
@@ -675,6 +678,13 @@ export default {
         }
         if (tavleVæk && !tur.aktiv) tavleVæk = false;
         tavle.el.hidden = kørerForløb() ? !(trin === 'tavle' || trin === 'liv') || tavleVæk : false;
+        // Telefonen på langs (punkt 7 i docs/plan-mindre-paa-skaermen.md, M8): I trin 4 er tavlen foldet (kun "Tavlen" øverst
+        // i kolonnen over linjen), til der er kort at lægge efter turen gennem sprøjtet. Så står den over scenen, og linjen
+        // bliver i kolonnen (style.css), så scenen ikke krymper til 80-200 px
+        if (kørerForløb() && trin === 'tavle') {
+          const åben = !LAV_LANGS.matches || (cassiniSendt && !tur.aktiv && (tavle.bunke.length > 0 || cassiniT === null));
+          if (tavle.foldet === åben) tavle.foldInd(!åben);
+        }
 
         // Lupen ved Europa, forklaringen af lagene for den måne, man ser på
         lupe.vis(snit >= 0.999 && !felt.vist && fokus === 'europa'); // (ved begge måner ville den stå i vejen)

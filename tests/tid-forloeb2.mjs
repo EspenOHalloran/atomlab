@@ -3,7 +3,7 @@
 // i den. Forløbet starter første gang med kun scenen og linjen, scene 1 venter på "Kast", lysuret på "Send uret
 // forbi", målebåndet viser "dobbelt så lang", "Uden Einstein" får urene til at gå ens (B4), ca. halvdelen af myonerne
 // når ned med Einstein, og vejene virker.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { HVORDAN_KAN_DET_SKE } from '../js/data/forloeb/tid.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import * as T from '../js/data/tid.js';
@@ -140,11 +140,14 @@ await page.screenshot({ path: `${UD}/b5-saa.png` });
 // "Det så du": kernesætningen, vejene og ✓ i fremgangen
 await næste();
 await fase('slut');
-const veje = await E(() => [...document.querySelectorAll('#kosmos .fl-vej')].map((x) => x.textContent.replace(/ ›$/, ''))); // "›" sættes på af klodsen
+// "Det så du" er kortet midt i scenen i to sider (opsamlingen, M8), og vejene står på side 2
+await page.waitForTimeout(400);
+const kort = await læsSlutKort(page, 'kosmos');
+const veje = kort.veje.map((x) => x.replace(/ ›$/, '')); // "›" sættes på af klodsen
 const taget = await E(() => Boolean(JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').forløb?.['hvordan-kan-det-ske']?.taget));
 tjek('"Det så du": kernesætningen, de tre veje, og forløbet er taget',
-  (await tekst()).startsWith('Lyset har den samme fart for alle') && veje.join('|') === 'Prøv rejsen igen|Prøv selv: Hvorfor ikke omvendt?|Set fra myonen' && taget, JSON.stringify({ veje, taget }));
-await page.click('#kosmos .fl-vej >> nth=2');
+  kort.ok && kort.side1.tekst.includes('Lyset har den samme fart for alle') && veje.join('|') === 'Prøv rejsen igen|Prøv selv: Hvorfor ikke omvendt?|Set fra myonen' && taget, JSON.stringify({ veje, taget, ok: kort.ok }));
+await page.click('#kosmos .tur-slut .fl-vej >> nth=2');
 await page.waitForTimeout(300);
 const myonen = await E(() => atomlabTest.kosmos.fænomen().scene3().tilstand);
 tjek('"Set fra myonen": scene 3 med kontakten tændt, og Styr og panelerne er tilbage',

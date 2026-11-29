@@ -4,7 +4,14 @@
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
 // forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
-import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
+// "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
+// side 1, "Hvad betød det?", slutTekst og vejene på side 2. Bagefter står side 2 fremme, så vejene kan trykkes
+const læsSlutBog = async (page) => {
+  await page.waitForTimeout(400);
+  const k = await læsSlutKort(page, 'opdagelser');
+  return { tekst: k.side1?.tekst, lille: k.lille, veje: k.veje, vej: k.veje.at(-1), ok: k.ok };
+};
 import { BØGER, bogMed, byggede, påHylden as hyldensBøger, rygLinje, KOMMENDE_PÅ_HYLDEN } from '../js/data/opdagelser.js';
 import { SKÆRME } from '../js/skaerme.js';
 import { existsSync, readFileSync } from 'node:fs';
@@ -607,9 +614,9 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
-  const slut = await O(() => ({ tekst: document.querySelector('.forløb-linje .fl-så')?.textContent, lille: document.querySelector('.forløb-linje .fl-lille')?.textContent, veje: [...document.querySelectorAll('.forløb-linje .fl-vej')].map((v) => v.textContent), vej: [...document.querySelectorAll('.forløb-linje .fl-vej')].pop()?.textContent }));
+  const slut = await læsSlutBog(page);
   // Den tredje vej bladrer til "Bogen fra 1659" (H4), og tilbage i fortællingen står laboratoriet med ringen
-  await page.click('.forløb-linje .fl-vej >> text=Bladr i bogen fra 1659');
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Bladr i bogen fra 1659');
   await page.waitForTimeout(300);
   const tilBogen = await O(() => ({ opslag: atomlabTest.opdagelser.vist().opslag, låst: atomlabTest.opdagelser.låst(), kører: atomlabTest.opdagelser.forløb.kører() }));
   await O(() => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== 'fortaelling' && v.bladr(-1)); });
@@ -691,7 +698,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const trin4 = (await fase('så')) && maj.fase !== 'så' && maj.månedNavn === 'maj 1573' && maj.lyser.join() === 'anden,saturn';
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
-  const slut = await O(() => ({ tekst: document.querySelector('.forløb-linje .fl-så')?.textContent, lille: document.querySelector('.forløb-linje .fl-lille')?.textContent, veje: [...document.querySelectorAll('.forløb-linje .fl-vej')].map((v) => v.textContent) }));
+  const slut = await læsSlutBog(page);
   tjek('Tychos tur starter efter "Begynd" med kapitlet "Herrevad, 11. november 1572", og den nye stjerne lyser op af sig selv og tæller kun, når man rammer den (ellers et vink)',
     startet && kapitel === 'Herrevad, 11. november 1572' && lyser && trin1, JSON.stringify({ kapitel, forkert }));
   tjek('Tychos tur: tommelfingeren for sig med "Skift øje", så Jorden og Månen med de tre svar alene og "Flyt Tycho" efter gættet',
@@ -702,7 +709,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Tychos tur: stjernen falmer til begyndelsen af 1574 (maj lyser ved anden størrelse og Saturn), og "Det så du" har kernesætningen, linjen om de tre stjerner og tre veje med gåden først (T3)',
     trin4 && /langt bag Månen/.test(slut.tekst) && /tre stjerner/.test(slut.lille) && slut.veje.join('|') === 'Find stjernen med Tychos tal ›|Bladr i bogen fra 1573 ›|Tag turen igen ›', JSON.stringify({ maj, slut }));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler (standard "Højt og lavt")
-  await page.click('.forløb-linje .fl-vej >> text=Tag turen igen');
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'stjernen');
   await page.click('.forløb-linje .fl-spring');
   await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
@@ -779,7 +786,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const io = { ...(await T()), ...(await linje()) };
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
-  const slut = await O(() => ({ tekst: document.querySelector('.forløb-linje .fl-så')?.textContent, lille: document.querySelector('.forløb-linje .fl-lille')?.textContent, veje: [...document.querySelectorAll('.forløb-linje .fl-vej')].map((v) => v.textContent) }));
+  const slut = await læsSlutBog(page);
   tjek('Rømers tur starter efter "Begynd" med "Paris, 1676: Himlens ur", og Io glider af sig selv ind i Jupiters skygge (formørkelse)',
     begynd && startet && kapitel === 'Paris, 1676: Himlens ur' && før1.io.synlig && trin1, JSON.stringify({ kapitel, før1 }));
   tjek('Rømers tur: juli giver Io lidt før tabellen og et vink om november, og november giver 10 minutter for sent',
@@ -794,7 +801,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Rømers tur: "Det så du" har kernesætningen, linjen om Rømers tegning og vejene til gåden og tidsskriftet (R3)',
     /Lyset bruger altså tid/.test(slut.tekst) && /Rømer tegnede det/.test(slut.lille) && slut.veje.join('|') === 'Tæl lysets minutter ›|Bladr i tidsskriftet fra 1677 ›|Tag turen igen ›', JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler
-  await page.click('.forløb-linje .fl-vej >> text=Tag turen igen');
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'skyggen');
   await page.click('.forløb-linje .fl-spring');
   await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
@@ -863,7 +870,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const uden = (await T()).uden;
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
-  const slut = await O(() => ({ tekst: document.querySelector('.forløb-linje .fl-så')?.textContent, lille: document.querySelector('.forløb-linje .fl-lille')?.textContent, veje: [...document.querySelectorAll('.forløb-linje .fl-vej')].map((v) => v.textContent) }));
+  const slut = await læsSlutBog(page);
   tjek('Einsteins tur starter efter "Begynd" med "Bern, 1905: Toget og lyset", "Tænd begge" uden gæt, og glimtene når målet samtidig, før farterne kommer frem',
     begynd && startet && kapitel === 'Bern, 1905: Toget og lyset' && før.knapper.join() === 'Tænd begge' && !før.gæt && !før.valg.length && trin1 && efter.valg.join('|') === '100 km/t|Halvdelen af lysets fart',
     JSON.stringify({ kapitel, før, efter }));
@@ -877,7 +884,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Einsteins tur: "Det så du" har kernesætningen med GPS, "Men hvordan skrev han det?" og ligningerne som den første vej (E3), Rejsen i tid og turen igen',
     /GPS/.test(slut.tekst) && /hvordan skrev han det/.test(slut.lille) && slut.veje.join('|') === 'Læs ligningerne på hans egne sider ›|Send et ur på rejse ›|Tag turen igen ›', JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler
-  await page.click('.forløb-linje .fl-vej >> text=Tag turen igen');
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'toget');
   await page.click('.forløb-linje .fl-spring');
   await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
@@ -1081,7 +1088,8 @@ for (const [navn, opsætning] of [
     await page.click('.forløb-linje .fl-næste');
   }
   await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'slut');
-  await page.click('.forløb-linje .fl-vej >> text=Se ringen forsvinde ved Saturn');
+  await læsSlutBog(page); // (vejene står på kortets side 2)
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Se ringen forsvinde ved Saturn');
   const fremme = await vent(page, () => location.hash === '#solsystem' && atomlabTest.solsystem?.sted?.() === 'kanten' && atomlabTest.solsystem.fase()?.titel, null, 40000);
   const ved = await O(() => ({ sted: atomlabTest.solsystem.sted(), fase: atomlabTest.solsystem.fase(), emner: atomlabTest.solsystem.side()?.emner.map((e) => e.titel), hvorfor: [...document.querySelectorAll('#solsystem button.hvorfor')].map((b) => b.dataset.hvorfor), bog: !!document.querySelector('#solsystem [data-gaa="opdagelser:huygens"]') }));
   tjek('Gør det selv: "Se ringen forsvinde ved Saturn" åbner Saturn fra kanten med linjen, ringenes side og "Hvordan ved vi, at det er en ring?"',

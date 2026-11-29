@@ -185,6 +185,69 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 
 **Ordene:** Ingen nye fagord, der ikke allerede er i turen (protein, ion og molekyle står i Ordbogen). Navnene er navne. "Antibiotika" står i Ordbogen.
 
+### 3g. Udkast: Kosmos, Solsystemet og Opdagelserne (M8, 29. november 2026)
+*Skrevet i M8 af Opus (høj) og rettet efter faktatjekket (3h). "Det så du" er turens kernesætning som i dag. `slutTekst` står stadig på side 2 (vejledningen "Leg frit" i Kosmos, Titan fra 1655, og bøgernes spørgsmål, der fører til gåden). Samme person nævnes kun i én tur pr. del: Einstein i Kosmos kun i "Hvordan kan det ske?", Kepler kun hos Tycho (Opdagelserne), Copernicus i "Rundt om Solen".*
+
+| Tur | Hvorfor er det spændende? | Hvad betød det? |
+|---|---|---|
+| Rejsen i tid | Tiden går ikke lige hurtigt for alle. To ure, der starter ens, kan vise forskellig tid, når de mødes igen, selvom begge har gået helt rigtigt. | I det små: Det sker ved alle farter, bare meget svagt. Et ur, der har været et år på rumstationen ISS, er ca. en hundrededel sekund bagud, når det kommer hjem. I det store: Man kan i princippet rejse ind i Jordens fremtid på den måde, men ingen kender en vej tilbage. |
+| Hvordan kan det ske? | Farter plejer at lægges sammen, men lysets gør ikke. Når lyset ikke kan give efter, er det tiden, der giver efter. | Isaac Newton mente, at tiden går lige hurtigt overalt, og det troede næsten alle i over 200 år. Einstein viste i 1905, at det ikke passer, og at intet, der vejer noget, kan nå lysets fart, uanset hvor længe motoren kører. Derfor kan et rumskib aldrig nå en anden stjerne på under fire år, set fra Jorden. |
+| Rundt om Solen | Lige nu farer du med Jorden rundt om Solen med ca. 30 km i sekundet, uden at mærke det. Og det er Solens tyngdekraft, der holder alle planeterne på plads, også Neptun ca. 4,5 milliarder km ude. | I det små: Tæt på Solen trækker den hårdest, så de inderste planeter skal fare hurtigst for ikke at falde ind i den. I det store: I over tusind år mente de fleste, at Solen og planeterne gik rundt om Jorden. Nicolaus Copernicus skrev i 1543, at det er omvendt, og det tog over hundrede år, før de fleste astronomer var enige. |
+| Land med Huygens | Titan er det eneste sted, vi kender, ud over Jorden, hvor der i dag er regn, floder og søer. Men det, der regner, er mest metan, som på Jorden er en gas. | I det små: Den orange dis er stoffer med kulstof, som især sollyset laver af metan og nitrogen højt oppe i luften. Det er den slags stoffer, livet på Jorden er bygget af, og derfor vil forskerne gerne vide, hvad de kan blive til. I det store: NASA vil efter planen sende en flyvende drone, Dragonfly, af sted i 2028, og den skal undersøge dem tæt på fra 2034. |
+| Under isen | Liv behøver måske slet ikke sollys. Ved varme kilder på bunden af Jordens have lever bakterier i bælgmørke af stoffer fra kilderne, og Enceladus har spor af den slags kilder. | Findes der liv i et hav under isen, er liv måske begyndt to gange i det samme solsystem, og så kan det være almindeligt i universet. Derfor er to rumsonder på vej til Jupiters isdækkede måner: NASA's Europa Clipper og ESA's Juice. De når Jupiter i 2030 og 2031. |
+| Saturns ører | Ringen er ca. 270.000 km fra kant til kant, over 20 Jordkloder på række, men nogle steder kun ca. 10 meter tyk. I forhold til sin bredde er den meget tyndere end et ark papir. | En bedre kikkert var ikke nok: Huygens tænkte sig frem til én form, der kunne forklare alle de mærkelige tegninger. Sådan arbejder forskere stadig. I dag kender vi ringe om alle fire kæmpeplaneter, men Saturns er de eneste, man kan se i en lille kikkert. |
+| Den nye stjerne | Siden den græske filosof Aristoteles havde de fleste lærde i næsten 2.000 år ment, at alt bag Månen var evigt og aldrig forandrede sig. Tycho viste med en omhyggelig måling, at de tog fejl. | I det små: Mange af atomerne i dig, fx oxygen og jern, er lavet inde i stjerner og spredt ud i rummet, da stjernerne døde. I det store: Tychos målinger af planeterne hjalp senere Johannes Kepler med at finde ud af, at planeterne ikke går i helt runde cirkler. |
+| Himlens ur | Før Rømer mente mange, at lyset kom frem i samme øjeblik, det blev tændt. Han viste det modsatte med et ur, ingen kan røre ved: en måne om Jupiter. | I det små: I dag bruger vi lysets fart til at bestemme, hvor lang en meter er. I det store: Når vi kigger ud i rummet, ser vi tilbage i tiden. Lyset fra den nærmeste stjerne efter Solen har været over fire år undervejs, og lyset fra de fjerneste galakser milliarder af år. |
+| Lige hurtigt for alle | Einstein tænkte grundigt over noget, næsten alle tog for givet: hvad det vil sige, at to ting sker samtidig. Det spørgsmål ændrede, hvad vi mener med tid. | I det små: Når en urankerne bliver spaltet, vejer stumperne tilsammen lidt mindre end før, og den manglende masse er blevet til energi. I det store: Hans tyngdeteori siger også, at der kan findes sorte huller og bølger i rumtiden. Bølgerne blev målt første gang i 2015, og det første billede af et sort hul kom i 2019. |
+
+### 3h. Faktatjek af udkastene i 3g (/faktatjek, 29. november 2026)
+*43 påstande. Fælderne er læst først (fakta-faelder.md: Tid og relativitet, fakta-faelder-liv.md: Titan, Europa og Enceladus, fakta-faelder-videnskabsfolk.md: Huygens, Tycho, Rømer og Einstein). En Sonnet-hjælpeagent fandt kilderne (engelsk Wikipedia, NASA og faktagrundlaget i repoet), og Opus vurderede dem. W = Wikipedia. 34 var OK, 9 er rettet.*
+
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| Tidsforlængelse sker ved alle farter, bare svagt | OK (fælden "kun tæt på lysets fart" undgået) | W "Time dilation", fakta-faelder.md |
+| Et ur et år på ISS er ca. en hundrededel sekund bagud | OK: fart 3,3·10⁻¹⁰ langsommere, højde 0,4·10⁻¹⁰ hurtigere, netto ca. 0,009 s på et år (min udregning). "Bagud, når det kommer hjem" (ikke "tiden går langsommere for dig") | W "Time dilation" ("lagging approximately 0.01 seconds for every 12 Earth months"), docs/fakta-tid.md |
+| Ind i fremtiden i princippet, ingen kender en vej tilbage | OK | lærebogsviden |
+| To ure, begge gået rigtigt, viser forskellig tid | OK (egentid, ikke "accelerationen gør det") | W "Twin paradox" |
+| Farter plejer at lægges sammen, men lysets gør ikke | OK ("plejer", og trinene viser det) | W "Velocity-addition formula" |
+| Newton mente, tiden går lige hurtigt overalt, og næsten alle troede det i over 200 år | OK (absolut tid i Principia 1687, 218 år til 1905) | Principia, Scholium |
+| Einstein viste i 1905, at det ikke passer | OK (Lorentz og Poincaré havde dele af matematikken, teksten siger ikke "ingen før ham") | fakta-faelder.md (Poincaré) |
+| Intet, der vejer noget, kan nå lysets fart | OK (fælden "intet kan nå lysets fart" undgået) | fakta-faelder.md |
+| Et rumskib kan aldrig nå en anden stjerne på under fire år, set fra Jorden | **Rettet** fra "nogle år": Proxima Centauri er 4,25 lysår væk | W "Proxima Centauri" |
+| Jorden farer ca. 30 km/s rundt om Solen | OK (29,78 km/s) | NASA Earth Fact Sheet |
+| Neptun ca. 4,5 milliarder km ude | OK (30,07 AU) | NASA Neptune Fact Sheet |
+| De inderste skal fare hurtigst for ikke at falde ind i Solen | OK som forenkling (v ∝ 1/√r) | lærebogsviden |
+| I over tusind år mente de fleste, at Solen og planeterne gik rundt om Jorden | OK (Ptolemaios ca. 150 til 1500-tallet) | W "Heliocentrism" |
+| Copernicus skrev i 1543, at det er omvendt | OK | W "Nicolaus Copernicus" |
+| Over hundrede år, før de fleste astronomer var enige | **Rettet** fra "næsten alle" ("By 1686, the model was well enough established") | W "Heliocentrism" |
+| Titan er det eneste sted, vi kender, ud over Jorden med regn, floder og søer i dag | OK ("the only known object … with stable bodies of surface liquid"). Venus' regn fordamper, før den når jorden | W "Titan (moon)" |
+| Det, der regner, er mest metan, som er en gas på Jorden | **Rettet:** "mest metan" (der er også ethan) | W "Titan (moon)" |
+| Disen er stoffer med kulstof, som især sollyset laver af metan og nitrogen | **Rettet:** "især", for partikler fra Saturns magnetfelt hjælper også | W "Titan (moon)", docs/fakta-solsystemet/del1 |
+| Det er den slags stoffer, livet på Jorden er bygget af | OK (organiske stoffer, ikke liv) | lærebogsviden |
+| Dragonfly skal efter planen sendes af sted i 2028 og undersøge Titan fra 2034 | **Rettet:** "efter planen af sted i 2028" (NET juli 2028) og "fra 2034" (ankomst sidst i 2034). Den leder efter kemi, ikke liv | NASA Dragonfly, js/data/gaader.js |
+| Ved varme kilder på havbunden lever bakterier i bælgmørke af stoffer fra kilderne | **Rettet** fra "dyr og bakterier": Dyrene bruger ilt, der kommer fra fotosyntesen, så kun bakterierne lever helt uden sollys | lærebogsviden (kemosyntese) |
+| Enceladus har spor af den slags kilder | OK ("spor", Hsu 2015, brinten 2017). Fælden om Europas havbund undgået | W "Enceladus", fakta-faelder-liv.md |
+| Liv to gange i samme solsystem → måske almindeligt | OK med "måske" | astrobiologi ("second genesis") |
+| Europa Clipper og Juice når Jupiter i 2030 og 2031 | **Rettet** fra "når frem" (Juice når først Ganymedes' bane i 2034) | W "Europa Clipper", W "Juice" |
+| Ringen er ca. 270.000 km fra kant til kant, over 20 Jordkloder på række | **Rettet** fra "bred" (det er diameteren, 2 × 136.775 km. Selve ringen er ca. 70.000 km bred) | W "Rings of Saturn" |
+| Nogle steder kun ca. 10 meter tyk | OK ("as little as 10 metres") | W "Rings of Saturn" |
+| Meget tyndere end et ark papir i forhold til bredden | OK: 3,7·10⁻⁸ mod 4,8·10⁻⁴ (min udregning) | udregning |
+| En bedre kikkert var ikke nok: Huygens tænkte sig frem til én form, der kunne forklare alle tegningerne | **Rettet** fra "ved at tænke" alene (kikkerten hjalp også). "Kunne forklare" (fælden) | fakta-faelder-videnskabsfolk.md, s. 47 |
+| Ringe om alle fire kæmpeplaneter, kun Saturns kan ses i en lille kikkert | OK (Uranus 1977, Jupiter 1979, Neptun 1989) | W "Ring system" |
+| De fleste lærde mente i næsten 2.000 år (siden Aristoteles), at alt bag Månen var evigt | **Rettet:** "de fleste lærde" | W "Aristotelian physics", W "SN 1572" |
+| Tycho viste med en omhyggelig måling, at de tog fejl | OK (ingen parallakse) | W "SN 1572" |
+| Oxygen og jern i dig er lavet i stjerner og spredt ud, da de døde | OK ("mange af") | W "Nucleosynthesis" |
+| Tychos målinger hjalp Kepler med at finde ud af, at planeterne ikke går i helt runde cirkler | OK (Astronomia nova 1609, Mars) | W "Johannes Kepler" |
+| Før Rømer mente mange, at lyset kom frem med det samme | OK (Descartes m.fl.). "Viste", ikke "først" (fælden) | W "Speed of light" |
+| Lysets fart bestemmer, hvor lang en meter er | OK (SI 1983) | BIPM |
+| Lyset fra den nærmeste stjerne efter Solen er over fire år undervejs, fra de fjerneste galakser milliarder af år | OK | W "Proxima Centauri" |
+| Einstein tænkte over noget, næsten alle tog for givet: samtidighed | **Rettet:** "næsten alle" (Poincaré, fælden) | Einstein 1905 §1, fakta-faelder.md |
+| Stumperne af en spaltet urankerne vejer tilsammen lidt mindre | OK (ca. 0,1 %) | lærebogsviden |
+| Tyngdeteorien siger, at der kan findes sorte huller og bølger i rumtiden | OK ("kan", Einstein tvivlede selv) | W "General relativity" |
+| Bølgerne målt første gang i 2015, det første billede af et sort hul i 2019 | OK (14. september 2015, M87* april 2019) | W "First observation of gravitational waves", W "Event Horizon Telescope" |
+
+**Ordene:** Ingen nye fagord, der skal i Ordbogen. "Rumtiden" står i Einsteins tur (trin 4), "metan" i Ordbogen. Navnene er navne.
+
 ## 4. Rettelserne pr. tur, i prioriteret rækkefølge
 1. **Ild, "Hvad brænder egentlig?"** (F1, F3): fokus pr. trin: trin 1 vægen og røgen, trin 2 **skeen og flammen** (skeen mindst ca. 1/3 af scenens højde, duggen kan ses på 844×390), trin 3 luppen (som i dag), trin 4 flammen. Opsamlingen (nr. 16).
 2. **Knaldgassen** (F4, F5, F6): bliver en kort tur med klodsen i tre trin (se efter, om stødene river noget over → giv en gnist og følg kæden langsomt, B10 → se, hvor varmen kom fra, med måleren), så et tydeligt slut ("4 vandmolekyler ✓" midt i scenen) og opsamlingen 3b. I laboratoriet bagefter: én stemme (højre panel siger ikke det samme som beskeden), højre panel foldet på telefon på langs og tonet ned under kæden, stien "Ild › Knaldgas" i toplinjen (A2). Drejebogen (3 trin og teksterne) skrives i trinets session, og teksterne faktatjekkes.
@@ -192,7 +255,7 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 4. **Dit første atom** (F1): trin 5, det lille periodiske system og linjen skal begge kunne ses på telefon på langs. Opsamlingen.
 5. **Når atomer mødes** og **Liv** (4 ture, F1, F3): fokus på stigen i Kopien trin 1 og på det, der skal trykkes på. Opsamlingerne.
 6. **Begyndelsen** (F1, F3). Opsamlingen.
-7. **Under isen** (tavlen): Tavlen står kun fremme i de trin, hvor man lægger et fund på den, og ellers foldet. Opsamlingen.
+7. **Under isen** (tavlen): Tavlen står kun fremme i de trin, hvor man lægger et fund på den, og ellers foldet. Opsamlingen. ✓ *M8: Det var allerede sådan i trin 1-3. På telefon på langs er den nu også foldet i trin 4, mens man gætter og flyver, og står over scenen, når der er kort at lægge, og i trin 5. Linjen bliver i kolonnen, så scenen er 342 px høj i stedet for 80-200 px.*
 8. **Kosmos, Solsystemet og Opdagelserne** (Rejsen i tid, Hvordan kan det ske?, Rundt om Solen, Land med Huygens, de fire bøger): Pladsen er god. Kun opsamlingen og det fælles slut (F6).
 
 ## 5. Trinene (én session hver, Opus høj, et go pr. trin)
@@ -216,7 +279,7 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 **M6. Liv, Molekyler, Begyndelsen og Dit første atom: fokus (punkt 4-6).** ✓ *Bygget 29. november 2026 (se [lige-nu/forloeb.md](lige-nu/forloeb.md) og [kode/liv-ture.md](kode/liv-ture.md), stilguiden B15). Efter kolonnen fra M1 var kun Ordene for lille: fokus på ordene i trin 2 og 4 (`FOKUS_ORD` i `js/liv-ordene.js`), med et loft, så tablet og pc ikke zoomer unødigt. Kopien trin 1 (stigen 80×20 px i afsnit 1b) fylder nu bredden. De andre seks ture har intet fokus.*
 > Spor Forløb · M6. Læs planen afsnit 1b og 4 punkt 4-6. Fokus pr. trin, hvor det, trinet handler om, er lille. Test: `forloeb-plads` for de seks ture.
 
-**M7 og M8. Opsamlingerne til de andre ture (nr. 16), faktatjekket.** *M7 ✓ bygget 29. november 2026: teksterne i afsnit 3e, faktatjekket i 3f, koden i [kode/forloeb.md](kode/forloeb.md). Alle ti ture i Atomer, Kemi og Liv har nu kortet "Det så du" midt i scenen.* To sessioner: M7 Atomer, Kemi og Liv (Dit første atom, Når atomer mødes, Ild, de fire i Liv, Begyndelsen), M8 Kosmos, Solsystemet og Opdagelserne (8 ture) og "Under isen"s tavle (punkt 7). Hver opsamling: et udkast, /faktatjek (over ca. 15 påstande: en Sonnet-hjælpeagent finder kilderne, Opus vurderer), og en linje i planen. Opus høj.
+**M7 og M8. Opsamlingerne til de andre ture (nr. 16), faktatjekket.** *M7 ✓ bygget 29. november 2026: teksterne i afsnit 3e, faktatjekket i 3f, koden i [kode/forloeb.md](kode/forloeb.md). Alle ti ture i Atomer, Kemi og Liv har nu kortet "Det så du" midt i scenen.* *M8 ✓ bygget 29. november 2026: teksterne i afsnit 3g, faktatjekket i 3h. Alle 19 ture har nu opsamlingen, i Opdagelserne står kortet i bogen. Tavlen i "Under isen" (punkt 7) er foldet på telefon på langs i trin 4, til der er kort at lægge, og står så over scenen.* To sessioner: M7 Atomer, Kemi og Liv (Dit første atom, Når atomer mødes, Ild, de fire i Liv, Begyndelsen), M8 Kosmos, Solsystemet og Opdagelserne (8 ture) og "Under isen"s tavle (punkt 7). Hver opsamling: et udkast, /faktatjek (over ca. 15 påstande: en Sonnet-hjælpeagent finder kilderne, Opus vurderer), og en linje i planen. Opus høj.
 
 **Rækkefølgen:** M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8. M1 skal være først, fordi de andre bruger kolonnen og `fokus`. M2 kan bygge sit eget slut og bruge `visFærdig` fra M3 bagefter, hvis I hellere vil have knaldgassen først.
 

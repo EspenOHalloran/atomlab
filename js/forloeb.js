@@ -334,7 +334,8 @@ function tegnSlutKort() {
     kort.setAttribute('aria-label', `Det så du: ${data.titel}`);
     kort.addEventListener('click', klik);
     lag.append(kort);
-    (k.skærm.querySelector(':scope > .vindue') ?? k.skærm).append(lag);
+    // I scenen: 3D-vinduet, eller bogen i Opdagelserne (.opd-rum er dens scene, M8)
+    (k.skærm.querySelector(':scope > :is(.vindue, .opd-rum)') ?? k.skærm).append(lag);
     k.slutLag = lag;
   }
   const kort = k.slutLag.firstChild;
