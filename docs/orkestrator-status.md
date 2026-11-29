@@ -15,7 +15,7 @@
 ## Planen 29. november: rettelser før nyt (jeres go: "Enig i rækkefølgen")
 Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændringer til eksisterende fremfor nyudvikling." Rækkefølgen (orkestrator session_01YQoBWLCqyYVtfx9xtNr45d foreslog, I sagde ja 29. november):
 1. **M8** (Forløb): opsamlinger i Kosmos, Solsystemet, Opdagelserne og "Under isen"s tavle. **Kører** (session_01YQoBWM4Bbsib6nuDdpURY1).
-2. **Ret de andre ture efter B20** (Forløb, efter M8).
+2. **Ret de andre ture efter B20, og giv alle ture en introduktion** (Forløb, efter M8). **Jeres ønske og valg 29. november 2026:** Kun første gang og kun i trin 1 står én kort linje over spørgsmålet, der siger, hvor mange trin turen har, hvad den handler om, og at man bagefter leger frit (eller kan trykke "Udforsk selv" nu). Fx "En tur i 5 trin om, hvorfor lys giver striber. Bagefter leger du frit." Intet nyt kort, intet ekstra tryk (Mindre på skærmen). Det spejler opsamlingen "Det så du" i slutningen.
 3. **Ryd op i Åbne punkter** (Småting): filen er 42 KB (grænse ca. 5 KB). Løste punkter og gamle testlogs flyttes til arkivet, så det åbne kan ses (fx er Huygens' kamera rettet).
 4. **De røde tests** (Småting, Opus høj): `frigiv` og `hentning` (Jordens kort, fejler på main også alene), `kvante-forloeb` (pause under spol) og dem, der fejler under belastning (`maaner-underisen`, `gaader`, `stjerneovn-mus`, `overblik`).
 5. **Små kendte fejl:** Rejsen ind i Solen springer fase 0 over, Huygens' Gåde mangler en introduktion (tjek først, om det er lavet), "Se Titan ved Saturn" slår ikke "Under disen" til.
