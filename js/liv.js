@@ -12,7 +12,7 @@
 //   L2 i tilstanden 'ord' (DNA'et lige ud og kæden over det). Tryk i 3D vælger et ord.
 
 import * as THREE from 'three';
-import { verden, sætVindue, stopKamera, centrerVindue, ROLIG } from './scene3d.js';
+import { verden, sætVindue, stopKamera, centrerVindue, fokusKører, ROLIG } from './scene3d.js';
 import { lavKontakt } from './kontakt.js';
 import { lyd } from './lyd.js';
 import { visBesked, rydBeskeder } from './beskeder.js';
@@ -874,6 +874,7 @@ export function testAdgang() {
       return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
     },
     tilstandProtein: () => protein.tilstand,
+    fokusKører: () => fokusKører(), // kameraet glider endnu hen til trinets fokus (F3)
     // Turen "Kopien" og "Leg frit: Kopien" (L3)
     startKopien: () => startKopien(),
     kopien: () => o3.test(),
