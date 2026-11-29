@@ -15,6 +15,6 @@
 
 **Næste fra E20:** Fund 1, 5 og 7 hører med til Serie 2 nr. 5 ([noterne](../fable/E20-ux-nyt-noter.md), afsnit 3 og 4). Grebene "Det ved jeg nu" og "Dit atom i menuen" ([E20-ux-nyt.md](../fable/E20-ux-nyt.md), "Wow" i dag) kan tages ét ad gangen bagefter, hvis I vil (noterne, afsnit 4).
 
-**Næste (jeres ønske 29. november 2026):** Ret de andre ture efter stilguidens B20 ("Sådan forklarer et trin": først hvad der sker, en handling, der peger på et mærke, små mærker i scenen, Så med resultat, hvorfor og navn, og et "Hvorfor …?" ved det svære). Én tur ad gangen i en ny session (Opus høj), fx Dit første atom og Når atomer mødes først.
+**Næste (jeres ønske 29. november 2026):** Ret de andre ture efter stilguidens B20 ("Sådan forklarer et trin": først hvad der sker, en handling, der peger på et mærke, små mærker i scenen, Så med resultat, hvorfor og navn, og et "Hvorfor …?" ved det svære). Én tur ad gangen i en ny session (Opus høj), fx Dit første atom og Når atomer mødes først. Sammen med en introduktion i trin 1 (jeres ønske og valg 29. november 2026): Kun første gang og kun i trin 1 står én kort linje over spørgsmålet om antal trin, hvad turen handler om, og at man bagefter leger frit (eller kan trykke Udforsk selv nu). Intet nyt kort, intet ekstra tryk.
 
 **Spørgsmål til jer:** ingen.
