@@ -251,7 +251,7 @@ Ny fælde: Positive West betyder, at længdegraden **falder** mod højre i bille
 
 ### Mindst sikre påstande
 
-1. Udbruddet på Io i dec. 2024: NASA siger 100.000 km² og over 80 TW. En senere analyse (via Wikipedia, ikke åbnet) siger 65.000 km² og 140-260 TW. Brug "større end Lake Superior" og "det kraftigste set på Io".
+1. Udbruddet på Io i dec. 2024: NASA siger 100.000 km² og over 80 TW. En senere analyse (via Wikipedia, ikke åbnet) siger 65.000 km² og 140-260 TW. Brug "større end Lake Superior" og "det kraftigste set på Io". **29. november 2026:** Udbruddet står ikke i programmets tekster, så intet skal rettes. NASA-nyheden (28. januar 2025) siger 27. december 2024, JIRAM og "well above 80 trillion watts" (søgeresultat), og NTRS-notatet siger 140-260 TW og ca. 65.000 km² (søgeresultat).
 2. Antal aktive vulkaner: "over 150 set" (Wikipedia) og "ca. 400 i alt" (NASA's skøn). JIRAM: 242 varme pletter (søgeresultat). Bland dem ikke sammen.
 3. Jordens lysstyrke set fra Jupiter (ca. +0,8) og Saturns (ca. −0,8): eget skøn med en enkel fasefunktion.
 4. Libration (±0,1-1°) og skyggernes størrelse på Jupiter: enkle formler, ikke slået op.
@@ -267,7 +267,7 @@ Ny fælde: Positive West betyder, at længdegraden **falder** mod højre i bille
 - www.jpl.nasa.gov (403 ifølge koordinatoren). Juno-nyheden er i stedet læst på www.nasa.gov/?p=813301.
 - Space Science Reviews-tillægget (media.springernature.com) om Europa-dækningen: kun søgeresultat.
 - Zambon m.fl. 2023 (GRL, Wiley lukket) og openaccess.inaf.it: kun søgeresultat.
-- Universe Today og Sky & Telescope om Callistos skygger: kun søgeresultat.
+- Universe Today og Sky & Telescope om Callistos skygger: kun søgeresultat. (29. november 2026: Callistos skygger står ikke i programmets tekster, så de er ikke tjekket igen.)
 - ESA's "Juice mission milestones" (2034): kun søgeresultat.
 - Wikipedia-API'et afviste først kald, fordi der blev sendt for mange for hurtigt. Det lykkedes med pauser.
 - De gamle USGS-adresser (`/search/map/Io_GalileoSSI-Voyager_Global_Mosaic_1km` osv.) giver 404. De rigtige sider har små bogstaver (se tabellen i punkt 9).
