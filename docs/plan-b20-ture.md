@@ -3,7 +3,7 @@
 *Jeres ønske 29. november 2026 ([lige-nu/forloeb.md](lige-nu/forloeb.md), "Næste"). Mønstret er Kvantefysiks "Prikker bliver til striber" og stilguidens B20: **Spørg** starter med det, scenen viser nu, **gør** peger på et mærke i scenen (samme ord), **små mærker** i scenen, **Så** = resultat, hvorfor, navn, og det svære har et **"Hvorfor …?"** (`mereSpørg` + `mere`, højst tre sætninger). Mindre på skærmen (B9-B19): kort tekst, "Kig efter" hører i et mærke, ikke i linjen.*
 
 ## 1. Introduktionen (alle ture på én gang, PR 1)
-Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsmålet: "En tur i 5 trin om, hvorfor lys giver striber. Bagefter leger du frit." Antallet tælles af klodsen, emnet står i et nyt felt `om` i hver tur i `js/data/forloeb/`. I Opdagelserne slutter linjen "Bagefter bladrer du selv i bogen." (feltet `bagefter`), fordi der ikke er et laboratorium. "Udforsk selv ›" står allerede i linjens hoved, så den nævnes ikke (kortere linje).
+Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsmålet: "En tur i 5 trin om, hvorfor lys giver striber. Bagefter leger du frit." Antallet tælles af klodsen, emnet står i et nyt felt `om` i hver tur i `js/data/forloeb/`. I Opdagelserne slutter linjen "Bagefter bladrer du selv i bogen." (feltet `bagefter`), fordi der ikke er et laboratorium. "Udforsk selv ›" står allerede i linjens hoved, så den nævnes ikke (kortere linje). *Valgt af orkestratoren 2026-11-29 (feltet `om`, og `bagefter` i Opdagelserne), kan ændres af jer.*
 
 ## 2. Turene (vurderet ud fra teksterne, mærkerne tjekkes i scenen i hver session)
 | Tur (verden) | Følger B20? | Mangler kort |
@@ -29,7 +29,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Lige hurtigt for alle (Opdagelserne) | Nej | Trin 1 og 4 for lange, Så i trin 3 (E = mc²) skal deles i Så og `mere` |
 
 ## 3. Sessionerne (Opus høj, efter verden, én PR hver)
-1. **Denne:** introduktionen (PR 1), Dit første atom og Når atomer mødes (PR 2).
+1. **Session 1 (29. november 2026):** introduktionen (PR 1), Dit første atom og Når atomer mødes (PR 2).
 2. **Kemi:** Hvad brænder egentlig? og Hvor kommer varmen fra?
 3. **Liv 1:** Opskriften i dig, Hvad står der i opskriften? og Kopien.
 4. **Liv 2:** Fejlen, der hjalp, og Begyndelsen.
