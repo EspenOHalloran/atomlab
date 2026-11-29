@@ -76,10 +76,11 @@ await page.waitForTimeout(500);
 await T(() => { atomlabTest.fusion.temperatur(15); });
 const stat = await T(() => {
   const f = atomlabTest.fusion;
-  const res = { første: 0, anden: 0, n: 0, flyt: [], flytSigt: [], før: { rejse: f.rejse(), demo: f.demo(), pause: f.pause(), valgt: f.valgt(), protoner: f.partikler().filter((p) => p.type === 'p').length, guide: document.querySelector('.guide-boble, .guide')?.textContent?.slice(0, 60) ?? null } };
+  const res = { første: 0, anden: 0, n: 0, pVæk: 0, qVæk: 0, flyt: [], flytSigt: [], før: { rejse: f.rejse(), demo: f.demo(), pause: f.pause(), valgt: f.valgt(), protoner: f.partikler().filter((p) => p.type === 'p').length, guide: document.querySelector('.guide-boble, .guide')?.textContent?.slice(0, 60) ?? null } };
   for (let i = 0; i < 40; i++) {
     const ps = f.partikler().filter((p) => p.type === 'p' && !(p.kastet > 0));
     const p = ps[Math.floor(Math.random() * ps.length)];
+    if (!p) break;
     const før = f.skærmPos(p.id);
     f.spolAlt(0.25); // som en menneskelig reaktionstid
     if (!f.partikler().some((x) => x.id === p.id)) continue;
@@ -88,8 +89,14 @@ const stat = await T(() => {
     if (f.kerneVed(før.x, før.y) === p.id) res.første++;
     // Andet klik: med en valgt kerne går tiden langsomt
     const q = f.partikler().filter((x) => x.type === 'p' && x.id !== p.id && !(x.kastet > 0))[0];
+    if (!q) continue;
     f.vælg(p.id);
     f.spolAlt(1); // tempoet når at falde
+    // Smelter den valgte kerne sammen, mens man sigter, slipper ovnen valget, og tiden går hurtigt igen (som den
+    // skal). Og forsvinder målet, kan det ikke rammes. Begge dele er tilfældige, så det forsøg tæller ikke med (før kunne
+    // skærmPos kaste en fejl for et mål, der var væk, så hele statistikken blev undefined).
+    const findes = (id) => f.partikler().some((x) => x.id === id);
+    if (!findes(p.id) || !findes(q.id)) { res[findes(p.id) ? 'qVæk' : 'pVæk']++; f.vælg(null); f.spolAlt(1); continue; }
     res.sigteFaktor = Math.max(res.sigteFaktor ?? 0, f.sigteFaktor());
     const før2 = f.skærmPos(q.id);
     f.spolAlt(0.25);
@@ -107,8 +114,8 @@ const stat = await T(() => {
   res.under13 = res.flyt.filter((d) => d < 13).length / res.flyt.length;
   return res;
 }).catch((e) => ({ fejl: e.message }));
-console.log('Statistik:', JSON.stringify({ fejl: stat.fejl, før: stat.før, n: stat.n, første: stat.første, anden: stat.anden, medianFlyt: stat.medianFlyt?.toFixed(1), medianFlytSigt: stat.medianFlytSigt?.toFixed(1), gammelRamt: stat.under13?.toFixed(2), sigteFaktor: stat.sigteFaktor?.toFixed(2) }));
-tjek('tiden går langsomt, mens man sigter', stat.sigteFaktor < 0.25, stat.sigteFaktor);
+console.log('Statistik:', JSON.stringify({ fejl: stat.fejl, før: stat.før, n: stat.n, pVæk: stat.pVæk, qVæk: stat.qVæk, første: stat.første, anden: stat.anden, medianFlyt: stat.medianFlyt?.toFixed(1), medianFlytSigt: stat.medianFlytSigt?.toFixed(1), gammelRamt: stat.under13?.toFixed(2), sigteFaktor: stat.sigteFaktor?.toFixed(2) }));
+tjek('tiden går langsomt, mens man sigter', stat.n >= 20 && stat.sigteFaktor < 0.25, `${stat.sigteFaktor} (${stat.n} forsøg)`);
 tjek('første klik rammer oftere end før', stat.første / stat.n > stat.under13, `${stat.første}/${stat.n} mod ${stat.under13}`);
 tjek('andet klik rammer næsten altid', stat.anden / stat.n >= 0.85, `${stat.anden}/${stat.n}`);
 await T(() => { const f = atomlabTest.fusion; if (f.valgt()) f.vælg(null); });
