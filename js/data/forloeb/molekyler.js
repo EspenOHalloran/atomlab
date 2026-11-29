@@ -11,6 +11,12 @@ export const MØDES = {
   kernesætning: 'Atomer hænger sammen ved at dele eller give elektroner. I vand deler de. I salt har natrium givet chlor en elektron, så plus og minus trækker i hinanden.',
   // Plus og minus, og at de trækker i hinanden, kommer fra "Dit første atom"
   før: { id: 'foerste-atom', del: 'vaerksted', tekst: 'Tag "Dit første atom" først' },
+  // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Natrium er et blødt metal, der fræser og kan bryde i brand i vand, og chlor er en giftig, gulgrøn gas. Sammen bliver de til køkkensalt, som du kan drysse på maden.',
+    betydning: 'I det små: Fordi vand er bøjet, har det en svag plus-ende og en svag minus-ende. Derfor kan vand trække ionerne ud af en saltkrystal, så saltet opløses. I det store: Atomerne kan dele og give elektroner på så mange måder, at kemikerne har beskrevet over 200 millioner forskellige stoffer.',
+  },
   trin: [
     {
       id: 'h2',

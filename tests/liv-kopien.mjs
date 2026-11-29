@@ -3,7 +3,7 @@
 // halvdel (et forkert tæller ikke), de to nye stiger passer A–T og G–C, en fejl findes og rettes, fejlen bliver siddende
 // tredje gang, "Det så du" har kernesætningen, "Vis mig" gør hvert trin helt, ★-opgaven kan klares i Leg frit, et skærmskift rydder op, og panelet får
 // ingen rullebjælke ved 1150, 820 og 560 px.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { KOPIEN } from '../js/data/forloeb/kopien.js';
 import { KOPI_PANEL, KOPI_START, FEJL_KOPIER, labFejl } from '../js/data/liv/kopien.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -131,9 +131,10 @@ tjek('trin 4: de to første fejl bliver rettet, den tredje bliver siddende (en m
   JSON.stringify({ kopi, så4 }));
 await page.click('#liv .fl-næste');
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('#liv .fl-tekst').textContent, lille: document.querySelector('#liv .fl-lille')?.textContent, veje: [...document.querySelectorAll('#liv .fl-vej')].map((v) => v.textContent) }));
-tjek('"Det så du": kernesætningen, de 70, og vejene "Næste tur: Fejlen, der hjalp", Leg frit og "Hvordan ved vi det?" (L4)',
-  slut.tekst === KOPIEN.kernesætning && /70 gør ingenting/.test(slut.lille) && slut.veje.length === 3 && /Næste tur: Fejlen, der hjalp/.test(slut.veje[0]) && slut.veje[1] === 'Leg frit: Kopien', JSON.stringify(slut));
+await page.waitForTimeout(400);
+const slut = await læsSlutKort(page, 'liv'); // kortet "Det så du" midt i scenen (M7)
+tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, de 70, og vejene "Næste tur: Fejlen, der hjalp", Leg frit og "Hvordan ved vi det?" (L4)',
+  slut.ok && slut.side1.tekst.includes(KOPIEN.kernesætning) && slut.side1.tekst.includes(KOPIEN.opsamling.hvorfor) && slut.side2.tekst.includes(KOPIEN.opsamling.betydning) && /70 gør ingenting/.test(slut.lille) && slut.veje.length === 3 && /Næste tur: Fejlen, der hjalp/.test(slut.veje[0]) && slut.veje[1] === 'Leg frit: Kopien', JSON.stringify(slut));
 
 // ---------- Leg frit: Kopien, og ★-opgaven ----------
 await page.click('#liv .fl-vej >> nth=1'); // Leg frit (den første vej er næste tur)

@@ -3,7 +3,7 @@
 // (lyset pustes ud, tændstikken i røgen tænder det gennem røgen, og et tryk på vægen giver et vink), trin 2 (skeen dugger),
 // trin 3 (luppen: 12 atomer før og efter, tælleren), trin 4 (kredsløbet og pustet), "Det så du" med kernesætningen og
 // tre veje, ✓ i "Din fremgang", "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op.
-import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -107,12 +107,14 @@ tjek('trin 4: kredsløbet vises ved et tændt lys, og pustet slukker lyset med r
 // "Det så du"
 await næste();
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('#ild .forløb-linje').textContent, veje: document.querySelectorAll('#ild .fl-vej').length }));
+await page.waitForTimeout(400);
+const slut = await læsSlutKort(page, 'ild'); // kortet midt i scenen (M7)
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
 const fremgang = await T(async () => (await import('./js/fremgang.js')).forløbTaget('ild'));
-tjek('"Det så du" har kernesætningen, regnskabet og tre veje, og turen er husket som taget (✓ i "Din fremgang")',
-  slut.tekst.includes('bytter partnere') && /300 gram CO₂/.test(slut.tekst) && slut.veje === 3 && fremgang, JSON.stringify({ slut, fremgang }));
+tjek('"Det så du" er kortet midt i scenen med kernesætningen og opsamlingen, regnskabet og tre veje på side 2, og turen er husket som taget (✓ i "Din fremgang")',
+  slut.ok && slut.side1.tekst.includes('bytter partnere') && slut.side1.tekst.includes(ILD_1.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_1.opsamling.betydning)
+  && /300 gram CO₂/.test(slut.lille) && slut.veje.length === 3 && fremgang, JSON.stringify({ slut, fremgang }));
 
 // "Næste ›" før handlingen fører hvert trin til Så
 await T(() => { location.hash = '#ild'; });

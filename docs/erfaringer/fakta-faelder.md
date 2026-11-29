@@ -216,6 +216,8 @@
 - "Charon kredser om Pluto." Begge kredser om et punkt ca. 940 km over Plutos overflade (2.126 km fra centrum, regnet fra NSSDC). "Plutos luft fryser væk langt fra Solen" (NASA): Nyere målinger siger tyndere, ikke væk. Skriv forsigtigt (E16).
 
 *Ild (Fable E17, 16. november 2026). Kilderne står i [fakta-ild.md](../fakta-ild.md), afsnit 12.*
+- "Kemikerne kender over 270 millioner stoffer" (M7, 29. november 2026). CAS' store tal tæller DNA- og proteinsekvenser med. Stofferne alene er "more than 204 million unique organic and inorganic substances" (Wikipedia "CAS Registry Number"). Skriv "over 200 millioner".
+- "Faraday viste lyset for børn i 1848" (M7). Juleforelæsningerne var "for young people", og bogen fra 1861 er fra den anden runde i 1860. Skriv "for unge i 1848 og igen i 1860". Og "du ånder vand ud": Det er vanddamp.
 - "Ild er plasma." I en flamme af gas og luft er ca. ét molekyle ud af en milliard en ion (ca. 10¹⁰ ioner mod 4 · 10¹⁸ molekyler pr. cm³), og ionerne kommer fra kemien, ikke fra varmen. En stearinlysflamme er varm gas, der reagerer. Skriv heller ikke "der er ingen ioner": De kan måles.
 - "Det er vægen, der brænder" og "stearinen brænder op og er væk." Det er dampen, der brænder, og atomerne ender som CO₂ og vand, der tilsammen vejer ca. fire gange så meget som lyset, fordi oxygenet fra luften er kommet med.
 - "Den gule del af flammen er varmest" og "flammen er blå, fordi den er varm". Den gule del lyser mest (glødende sod), men er ikke varmest. Den blå flamme er varmere, men det blå er lys fra molekyler (CH og C₂), ikke varmelys.

@@ -4,7 +4,7 @@
 // panelet og gruppen "Forløb" bagefter, "Spring over" og ✓ i "Din fremgang".
 // Forløb 2, "Hvad står der i opskriften?" (startes fra forløb 1's første vej): DNA'et og ingen RNA, tryk på et ord, den
 // lille ordbog, "Læs resten" (147 og foldningen), seglcellen i ord 7, et skift, man selv vælger, og vejene til sidst.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { OPSKRIFTEN } from '../js/data/forloeb/opskriften.js';
 import { ORDENE, ORD_START, skiftIForløb } from '../js/data/forloeb/ordene.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -117,14 +117,16 @@ tjek('trin 4: et forkert bogstav giver et vink i linjen ("passer ikke til", "A h
   new RegExp(`^${l.byg.streng[5]} passer ikke til ${forkert}\\. A hører sammen med T, og G med C\\.$`).test(forkertVink.vink) && !forkertVink.advarsel && vinkVæk, JSON.stringify({ forkertVink, vinkVæk }));
 for (let i = 6; i < 8; i++) await page.click(`#liv .fl-handling.base-${PARTNER[l.byg.streng[i]]}`);
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('#liv .fl-tekst').textContent, lille: document.querySelector('#liv .fl-lille')?.textContent, veje: document.querySelectorAll('#liv .fl-vej').length }));
+await page.waitForTimeout(400);
+const slut = await læsSlutKort(page, 'liv'); // kortet "Det så du" midt i scenen (M7)
 const ikkeByg = await T(() => !JSON.parse(localStorage.getItem('atomlabFremgang')).opgaver['liv-byg']);
 await page.screenshot({ path: `${UD}/slut.png` });
 tjek('trin 4: 5 af 8 trin er bygget, et forkert bogstav bygger ikke, tre rigtige gør stigen færdig, og "Byg en stige med 8 trin" er ikke løst',
   start4.bygget === 5 && start4.knapper === 'ATGC' && efterForkert === 5 && ikkeByg, JSON.stringify({ start4, efterForkert, ikkeByg }));
 const førsteVej = await T(() => document.querySelector('#liv .fl-vej.primær').textContent);
-tjek('"Det så du": kernesætningen, kopien i en linje og tre veje videre (den første er forløb 2)',
-  slut.tekst === OPSKRIFTEN.kernesætning && /kopierer cellen sit DNA/.test(slut.lille) && slut.veje === 3 && /^Næste tur: Hvad står der i opskriften/.test(førsteVej), JSON.stringify({ slut, førsteVej }));
+tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, kopien i en linje og tre veje videre (den første er forløb 2)',
+  slut.ok && slut.side1.tekst.includes(OPSKRIFTEN.kernesætning) && slut.side1.tekst.includes(OPSKRIFTEN.opsamling.hvorfor) && slut.side2.tekst.includes(OPSKRIFTEN.opsamling.betydning)
+  && /kopierer cellen sit DNA/.test(slut.lille) && slut.veje.length === 3 && /^Næste tur: Hvad står der i opskriften/.test(førsteVej), JSON.stringify({ slut, førsteVej }));
 
 // ---------- Forløb 2: "Hvad står der i opskriften?" ----------
 await page.click('#liv .fl-vej.primær');
@@ -197,9 +199,10 @@ tjek('forløb 2, trin 5: Så siger, at sådan et skift er en mutation', /mutatio
 await page.click('#liv .fl-næste');
 await fase('slut');
 o = await O();
-const slut2 = await T(() => ({ tekst: document.querySelector('#liv .fl-tekst').textContent, lille: document.querySelector('#liv .fl-lille')?.textContent, veje: [...document.querySelectorAll('#liv .fl-vej')].map((v) => v.textContent) }));
+await page.waitForTimeout(400);
+const slut2 = await læsSlutKort(page, 'liv');
 tjek('forløb 2, trin 5: ATG kan ikke skiftes, ord 9 giver A A G, TAG giver stop, og "Det så du" har kernesætningen, kopien og filmen først',
-  vedATG === 0 && bogstaver === 'AAG' && o.dna.slice(24, 27) === 'TAG' && slut2.tekst === ORDENE.kernesætning && /laver først en kopi/.test(slut2.lille)
+  vedATG === 0 && bogstaver === 'AAG' && o.dna.slice(24, 27) === 'TAG' && slut2.ok && slut2.side1.tekst.includes(ORDENE.kernesætning) && slut2.side1.tekst.includes(ORDENE.opsamling.hvorfor) && slut2.side2.tekst.includes(ORDENE.opsamling.betydning) && /laver først en kopi/.test(slut2.lille)
   && slut2.veje.length === 3 && /film/.test(slut2.veje[0]) && slut2.veje[1] === 'Leg frit', JSON.stringify({ vedATG, bogstaver, o, slut2 }));
 
 // ---------- Bagefter: laboratoriet med gruppen "Forløb" (✓) ----------

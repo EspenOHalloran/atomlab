@@ -23,6 +23,12 @@ export const BEGYNDELSEN = {
   del: 'begyndelsen',
   titel: 'Begyndelsen',
   kernesætning: 'Livets byggesten laver sig selv af gas og energi, og de findes også i rummet. Men ingen har lavet liv af dem, og ingen ved, hvordan det skete første gang.',
+  // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Hver celle i dig kommer fra en anden celle, og sådan hele vejen tilbage til de første celler for milliarder af år siden. Helt i begyndelsen af kæden blev noget, der ikke levede, til liv, tror forskerne.',
+    betydning: 'I det små: Forsøgene viser, at nogle af trinene kan ske af sig selv, men ikke at det var sådan, det skete. I det store: Det, forskerne lærer her, bruger de, når de leder efter liv på Mars og i havene under isen på månerne Europa og Enceladus.',
+  },
   trin: [
     {
       id: 'kolbe',

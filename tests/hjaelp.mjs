@@ -111,3 +111,32 @@ export function billedmappe(navn) {
   mkdirSync(mappe, { recursive: true });
   return mappe;
 }
+
+// Kortet "Det så du" midt i scenen (ture med opsamling, M3 og M7): læser side 1, trykker "Næste ›" og læser side 2.
+// Giver { side1, side2, tekst, lille, veje, ok }. ok: begge sider står midt i scenen og inden for den uden at rulle, og
+// linjen er skjult imens. Vejene står på side 2, så et tryk på '#<id> .fl-vej' bagefter rammer kortets.
+export async function læsSlutKort(page, id) {
+  const læs = () => page.evaluate((id) => {
+    const lag = document.querySelector(`#${id} .tur-slut`);
+    const kort = lag?.firstChild;
+    if (!kort) return null;
+    const r = kort.getBoundingClientRect();
+    const v = lag.getBoundingClientRect();
+    return {
+      side: Number(kort.dataset.side), tekst: kort.textContent, lille: kort.querySelector('.fk-lille')?.textContent ?? '',
+      veje: [...kort.querySelectorAll('.fl-vej')].map((b) => b.textContent),
+      midt: Math.abs((r.left + r.right) / 2 - (v.left + v.right) / 2) < 4 && Math.abs((r.top + r.bottom) / 2 - (v.top + v.bottom) / 2) < 4,
+      inden: r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
+      rulles: kort.scrollHeight > kort.clientHeight + 1 || kort.scrollWidth > kort.clientWidth + 1,
+      linje: getComputedStyle(document.querySelector(`#${id} .forløb-linje`) ?? document.body).display,
+    };
+  }, id);
+  const side1 = await læs();
+  if (side1) await page.click(`#${id} .tur-slut .fk-næste`);
+  const side2 = side1 ? await læs() : null;
+  const ok = side1?.side === 1 && side2?.side === 2 && [side1, side2].every((s) => s.midt && s.inden && !s.rulles) && side1.linje === 'none';
+  return { side1, side2, tekst: `${side1?.tekst ?? ''} ${side2?.tekst ?? ''}`, lille: side2?.lille ?? '', veje: side2?.veje ?? [], ok };
+}
+
+// Antal sætninger i en tekst ("ca." og "1. " midt i en sætning tæller ikke)
+export const sætningerI = (t) => (t ?? '').replace(/\bca\./g, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;

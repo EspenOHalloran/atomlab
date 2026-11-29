@@ -4,7 +4,7 @@
 // kan ikke nås, "Det så du" har kernesætningen og tre veje, laboratoriet virker bagefter, "Næste ›" før handlingen fører
 // hvert trin til Så, et skærmskift rydder op, og panelerne får ingen rullebjælke ved 1150, 820 og 560 px.
 import { readFileSync } from 'node:fs';
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { BEGYNDELSEN } from '../js/data/forloeb/begyndelsen.js';
 import { TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, kolbeFarve, lavRnaKopi } from '../js/data/liv/begyndelsen.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -130,7 +130,8 @@ tjek('trin 5: det øverste trin bliver prøvet, men aldrig nået', undervejs.pr�
 // "Det så du" og laboratoriet
 await næste();
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('.forløb-linje').textContent, veje: [...document.querySelectorAll('#begyndelsen .fl-vej')].map((x) => x.textContent) }));
+await page.waitForTimeout(400);
+const slut = await læsSlutKort(page, 'begyndelsen'); // kortet "Det så du" midt i scenen (M7)
 await page.click('#begyndelsen .fl-vej >> nth=0');
 await page.waitForFunction(() => !atomlabTest.begyndelsen.forløb.kører(), null, { timeout: 10000 });
 await page.waitForTimeout(1300);
@@ -146,8 +147,9 @@ await spol(2);
 const medKalk = await T(() => atomlabTest.begyndelsen.kolbe());
 const panel = await T(() => ({ titel: document.getElementById('begTitel').textContent, tal: document.querySelectorAll('#begTal > div').length, kort: [...document.querySelectorAll('#begHvorfor button')].map((x) => x.dataset.hvorfor).join() }));
 await page.screenshot({ path: `${UD}/5-laboratoriet.png` });
-tjek('"Det så du" har kernesætningen og tre veje, og i laboratoriet giver den nye luft kun svag farve uden kalk og fuld med (panelet har to tal og de fire kort)',
-  slut.tekst.includes(BEGYNDELSEN.kernesætning) && slut.veje.length === 3 && /Leg frit/.test(slut.veje[0]) && udenKalk.farve < 0.3 && medKalk.kalk && medKalk.farve > 0.9
+tjek('"Det så du" er kortet midt i scenen med kernesætningen, opsamlingen, gåden og tre veje, og i laboratoriet giver den nye luft kun svag farve uden kalk og fuld med (panelet har to tal og de fire kort)',
+  slut.ok && slut.side1.tekst.includes(BEGYNDELSEN.kernesætning) && slut.side1.tekst.includes(BEGYNDELSEN.opsamling.hvorfor) && slut.side2.tekst.includes(BEGYNDELSEN.opsamling.betydning)
+  && /gåder/.test(slut.lille) && slut.veje.length === 3 && /Leg frit/.test(slut.veje[0]) && udenKalk.farve < 0.3 && medKalk.kalk && medKalk.farve > 0.9
   && panel.titel === KOLBE_PANEL.kalk.titel && panel.tal === 2 && panel.kort === BEG_KORT.join(), JSON.stringify({ slut, udenKalk, medKalk, panel }));
 
 // Trappen i laboratoriet: et trin viser sit forsøg

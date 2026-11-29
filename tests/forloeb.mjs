@@ -2,8 +2,9 @@
 // skjult imens, hvert trins handling, helium med to protoner uden neutroner, H og He opdaget, kernesætningen til sidst,
 // "Udforsk selv ›", "‹", "Næste ›" før handlingen (viser den), ✓ i "Din fremgang", forløbets eget link, hydrogen, der flyver hjem, og stien
 // (stilguiden B, E20): handling uden gæt, prikkerne, når turen er taget, knapperne under Så og toningen bagefter.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { FØRSTE_ATOM } from '../js/data/forloeb/foerste-atom.js';
+import { FORLØB } from '../js/data/forloeb/liste.js';
 const UD = billedmappe('forloeb');
 const b = await chromium.launch({ args: ARGS });
 let ok = 0, dårlig = 0;
@@ -15,6 +16,16 @@ const forLange = FØRSTE_ATOM.trin.filter((t) => ord(t.spørg) > 16 || ord(t.så
 tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, mindst to gæt',
   FØRSTE_ATOM.trin.length >= 3 && FØRSTE_ATOM.trin.length <= 6 && !forLange.length && FØRSTE_ATOM.trin.filter((t) => t.gæt).length >= 2,
   forLange.map((t) => t.id).join(', '));
+// Opsamlingen (nr. 16, M3 og M7 i docs/plan-mindre-paa-skaermen.md afsnit 3): Alle ture i Atomer, Kemi og Liv har den,
+// "Hvorfor er det spændende?" har højst to sætninger og "Hvad betød det?" højst tre, og ingen sætning står i to ture
+const ATOMER_KEMI_LIV = ['foerste-atom', 'striber', 'molekyler', 'ild', 'knaldgas', 'opskriften', 'ordene', 'kopien', 'fejlen', 'begyndelsen'];
+const opsamlinger = FORLØB.filter((f) => ATOMER_KEMI_LIV.includes(f.id));
+const opsFejl = opsamlinger.filter((f) => !f.opsamling || sætningerI(f.opsamling.hvorfor) > 2 || sætningerI(f.opsamling.betydning) > 3
+  || f.opsamling.hvorfor.length > 220 || f.opsamling.betydning.length > 400).map((f) => f.id);
+const alleSætninger = opsamlinger.flatMap((f) => `${f.opsamling?.hvorfor ?? ''} ${f.opsamling?.betydning ?? ''}`.split(/(?<=[.!?])\s+/).filter((x) => x.length > 25));
+const toGange = alleSætninger.filter((x, i) => alleSætninger.indexOf(x) !== i);
+tjek('opsamlingen: alle ti ture i Atomer, Kemi og Liv har den, højst to og tre sætninger, og ingen sætning står to steder',
+  opsamlinger.length === ATOMER_KEMI_LIV.length && !opsFejl.length && !toGange.length, JSON.stringify({ opsFejl, toGange }));
 // Ingen ladning, før ordet er forklaret (prøven 28. november 2026): Trin 1-3 siger ikke "plus", "minus" eller "ladet"
 const medLadning = FØRSTE_ATOM.trin.slice(0, 3).filter((t) => /plus|minus|ladet|ladning/i.test(`${t.spørg} ${t.så}`));
 tjek('trin 1-3 siger ikke plus, minus eller ladning (det kommer i ordenes bobler og i "Hvorfor?"-kortet)', !medLadning.length, medLadning.map((t) => t.id).join(', '));
@@ -131,13 +142,16 @@ await page.click('.fl-næste');
 const tabel = await synlig('#minitabelPanel') && await T(() => document.querySelectorAll('#minitabel .forløb-mål').length === 2);
 await page.click('#minitabel .felt[data-nr="1"]');
 await fase('slut');
-const slut = await T(() => ({ tekst: document.querySelector('.fl-tekst').textContent, veje: document.querySelectorAll('.fl-vej').length,
-  spm: document.querySelector('.fl-vej.hvorfor')?.textContent ?? '', pil: [...document.querySelectorAll('.fl-vej')].filter((v) => v.textContent.includes('›')).length }));
+await page.waitForTimeout(400); // kortet glider ind
 await page.screenshot({ path: `${UD}/slut.png` });
-tjek('trin 5 viser det periodiske system med H og He lyst op, og "Det så du" har kernesætningen og tre veje videre (spørgsmålet er en gul pille, vejen til Solen har "›")',
-  tabel && slut.tekst === FØRSTE_ATOM.kernesætning && slut.veje === 3 && /kernen/.test(slut.spm) && slut.pil === 1, JSON.stringify({ tabel, slut }));
-// En tur uden opsamling (indtil M7 giver den en) har "Det så du" i linjen som før, uden kortet midt i scenen
-tjek('uden opsamling: "Det så du" står i linjen, og der er intet kort midt i scenen', !FØRSTE_ATOM.opsamling && !(await T(() => atomlabTest.vaerksted.forløb.slutKort())) && !(await T(() => document.getElementById('vaerksted').classList.contains('fl-slut-kort'))));
+const slut = await læsSlutKort(page, 'vaerksted');
+await page.screenshot({ path: `${UD}/slut-2.png` });
+const vejKnapper = await T(() => ({ spm: document.querySelector('#vaerksted .tur-slut .fl-vej.hvorfor')?.textContent ?? '',
+  pil: [...document.querySelectorAll('#vaerksted .tur-slut .fl-vej')].filter((v) => v.textContent.includes('›')).length }));
+tjek('trin 5 viser det periodiske system med H og He lyst op, og "Det så du" er kortet midt i scenen i to sider: kernesætningen og "Hvorfor er det spændende?", så "Hvad betød det?", antallet af opdagede og tre veje (spørgsmålet er en gul pille, vejen til Solen har "›")',
+  tabel && slut.ok && slut.side1.tekst.includes(FØRSTE_ATOM.kernesætning) && slut.side1.tekst.includes(FØRSTE_ATOM.opsamling.hvorfor)
+  && slut.side2.tekst.includes(FØRSTE_ATOM.opsamling.betydning) && /Opdaget: 2 af 118/.test(slut.lille) && slut.veje.length === 3
+  && /kernen/.test(vejKnapper.spm) && vejKnapper.pil === 1, JSON.stringify({ tabel, slut, vejKnapper }));
 await page.click('.fl-vej.primær');
 const toning = await T(() => document.getElementById('vaerksted').classList.contains('fra-forløb'));
 const efter = { kører: (await F()).kører, bygge: await synlig('#byggepanel'), info: await synlig('#infopanel'), opgave: await T(() => document.getElementById('opgaveTekst').textContent) };
@@ -197,6 +211,30 @@ sprunget.igen = (await F()).kører;
 tjek('linket starter forløbet og fjernes fra adressen, og prikkerne vælger trin, når turen er taget; "Udforsk selv ›" viser panelerne, og forløbet starter ikke igen',
   link.kører === 'foerste-atom' && !/forloeb/.test(link.adresse) && link.prikker === FØRSTE_ATOM.trin.length && link.trin === FØRSTE_ATOM.trin[2].id
   && sprunget.ingenPrikker && /Udforsk selv/.test(sprunget.udforsk) && sprunget.kører === null && sprunget.bygge && sprunget.igen === null, JSON.stringify({ link, sprunget }));
+
+// Kortet "Det så du" i alle otte ture fra M7 (afsnit 3e i planen) på telefon på langs og tablet på højkant: begge sider
+// står midt i scenen og inden for den uden at rulle, og linjen er skjult imens (tilSlutNu springer turen over)
+const TURE_M7 = [['foerste-atom', 'vaerksted'], ['molekyler', 'molekyler'], ['ild', 'ild'], ['opskriften', 'liv'], ['ordene', 'liv'],
+  ['kopien', 'liv'], ['fejlen', 'liv'], ['begyndelsen', 'begyndelsen']];
+for (const [w, h] of [[844, 390], [768, 1024]]) {
+  const sctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const sp = await sctx.newPage();
+  sp.on('pageerror', (e) => fejl.push(`pageerror ${w}×${h}: ${e.message}`));
+  const dårlige = [];
+  for (const [id, del] of TURE_M7) {
+    await sp.goto(`${ADRESSE}/?test&forloeb=${id}#${del}`);
+    const kører = await sp.waitForFunction(([d, i]) => window.atomlabTest?.[d]?.forløb?.kører() === i, [del, id], { timeout: 30000, polling: 100 }).then(() => true, () => false);
+    if (!kører) { dårlige.push(`${id}: startede ikke`); continue; }
+    await sp.evaluate((d) => atomlabTest[d].forløb.tilSlutNu(), del);
+    await sp.waitForTimeout(500);
+    if (w === 844) await sp.screenshot({ path: `${UD}/m7-${id}-${w}-1.png` });
+    const kort = await læsSlutKort(sp, del);
+    if (w === 844) await sp.screenshot({ path: `${UD}/m7-${id}-${w}-2.png` });
+    if (!kort.ok || kort.veje.length < 2) dårlige.push(`${id}: ${JSON.stringify({ s1: kort.side1 && { ...kort.side1, tekst: undefined }, s2: kort.side2 && { ...kort.side2, tekst: undefined }, veje: kort.veje.length })}`);
+  }
+  tjek(`${w}×${h}: kortet "Det så du" står midt i scenen og inden for den uden at rulle i alle otte ture fra M7 (begge sider, linjen skjult)`, !dårlige.length, dårlige.join(' | '));
+  await sctx.close();
+}
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
