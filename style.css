@@ -2967,6 +2967,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
    delenes egne gitre med id, fx #kosmos.i-forløb på lave skærme.) */
 :is(.skærm, #kosmos).i-forløb.fl-slut-kort { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: "top" "vindue" !important; }
 :is(.skærm, #kosmos).i-forløb.fl-slut-kort > :is(.forløb-linje, .fl-vis) { display: none !important; }
+/* I Opdagelserne står kortet i bogens rum (.opd-rum, bogen er scenen), der så skal være dets ramme (M8) */
+.opd-rum:has(> .færdig-lag) { position: relative; }
 .færdig-lag.tur-slut .færdig-kort { max-width: min(480px, 100%); max-height: 100%; box-sizing: border-box; overflow-y: auto; align-items: stretch; gap: 10px; padding: 14px 18px 14px; text-align: left; }
 .tur-slut .fk-titel { font-size: 19px; text-align: center; }
 .fk-afsnit { display: grid; gap: 2px; }
@@ -3195,6 +3197,12 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   #solsystem .tv-nøgle, #solsystem .tv-løs small { display: none; }
   #solsystem .tv-løs { min-height: 36px; }
   #solsystem .tv-kort { min-height: 26px; font-size: 11px; padding: 2px 5px; }
+  /* "Under isen" trin 4-5 (punkt 7 i docs/plan-mindre-paa-skaermen.md, M8): Linjen bliver i kolonnen som i trin 1-3. Foldet
+     står tavlen som "Tavlen" øverst i kolonnen over linjen. Fremme (når der er kort at lægge, og i trin 5) står den over
+     scenen, for scenen var kun 80-200 px høj, når linjen stod under den */
+  #solsystem.i-forløb:has(> .ui-tavle.fl-vis) { grid-template-columns: minmax(0, 1fr) minmax(0, 300px) !important; grid-template-rows: auto auto minmax(0, 1fr) !important; grid-template-areas: "top top" "vindue fl-vis" "vindue forløb" !important; }
+  #solsystem.i-forløb > .ui-tavle.fl-vis.foldet { align-self: start; justify-self: stretch; width: auto; margin: 0 6px 6px 0; }
+  #solsystem.i-forløb > .ui-tavle.fl-vis:not(.foldet) { grid-area: vindue !important; position: relative; z-index: 5; align-self: center; justify-self: center; width: min(420px, calc(100% - 12px)); max-height: calc(100% - 8px); margin: 0; overflow-y: auto; }
 }
 /* Land med Huygens (M5a, js/maaner/landhuygens.js og nedtur.js): datoen og måleren øverst i midten af 3D-vinduet,
    Huygens' kamera nederst til venstre (et tryk gør det større), skiltet "Tre uger senere …" og den orange toning. */

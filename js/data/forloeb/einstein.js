@@ -14,6 +14,12 @@ export const LIGE_HURTIGT = {
   // Kernesætning A (jeres valg 21. november 2026, drejebogen afsnit 1 og 17). Den sidste sætning kom med i E4 (22. november
   // 2026), da alle tre sider med ligningerne var bygget
   kernesætning: 'Fordi lyset er lige hurtigt for alle, går et ur, der farer af sted, langsommere, og masse er energi (E = mc²). Ti år senere viste Einstein, at tunge ting også får tiden til at gå langsommere, og det skal GPS\'en i min telefon regne med. Jeg har selv læst de tre ligninger på hans egne sider.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Einstein tænkte grundigt over noget, næsten alle tog for givet: hvad det vil sige, at to ting sker samtidig. Det spørgsmål ændrede, hvad vi mener med tid.',
+    betydning: 'I det små: Når en urankerne bliver spaltet, vejer stumperne tilsammen lidt mindre end før, og den manglende masse er blevet til energi. I det store: Hans tyngdeteori siger også, at der kan findes sorte huller og bølger i rumtiden. Bølgerne blev målt første gang i 2015, og det første billede af et sort hul kom i 2019.',
+  },
   // Vinkene (stilguiden B5, js/bog/einstein.js), kun mens trinet venter
   vink: {
     tog: 'Lygterne tænder, når togets lygte er lige ud for en lygte på perronen.',

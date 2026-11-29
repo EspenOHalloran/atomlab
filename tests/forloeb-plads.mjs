@@ -8,6 +8,7 @@
 // når man rører det, eller skuddene er landet. Panelet i Molekyler siger ikke det samme som "Næste skridt".
 // Ordene (M6): I trin 2 og 4 går kameraet tæt på de ord, trinet handler om (et ord mindst 80 px bredt, før ca. 44).
 // Turens navn i linjen skæres ikke af på 892×412 og 844×390 i nogen tur (M7, jeres fund 29. november 2026).
+// "Under isen" trin 4 (M8): Tavlen er foldet, mens man gætter, og står over scenen, når der er kort at lægge.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -203,6 +204,32 @@ await page.waitForTimeout(300);
 await ventLiv();
 const ord3 = await ordNu();
 tjek('Ordene: "‹" til trin 3 viser hele DNA\'et igen (fokus "hele")', ord3.fokus === 'hele' && Math.abs(ord3.bredde - ord1.bredde) < 4, JSON.stringify({ ord3 }));
+// ---------- "Under isen" trin 4 (M8, punkt 7 i planen): Tavlen er foldet, til der er kort at lægge, og står så over scenen ----------
+{
+  await page.goto(`${ADRESSE}/?test&forloeb=under-isen#solsystem`);
+  await page.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.kører?.() === 'under-isen', null, { timeout: 60000 });
+  const U = (k) => page.evaluate((k) => new Function('t', `return (${k})(t)`)(window.atomlabTest.solsystem.fænomen()), k.toString());
+  const tilSå = async () => {
+    await U((t) => t.visMigNu());
+    for (let n = 0; n < 200 && (await U((t) => t.fase())) !== 'så'; n++) { await T(() => window.atomlabTest.solsystem.spol?.(2)); await page.waitForTimeout(150); }
+  };
+  for (let i = 0; i < 3; i++) { await tilSå(); await page.click('#solsystem > .forløb-linje .fl-næste'); }
+  await page.waitForFunction(() => window.atomlabTest.solsystem.fænomen().trin() === 'tavle', null, { timeout: 20000 });
+  await page.waitForTimeout(600);
+  const mål = () => T(() => {
+    const r = (s) => { const e = document.querySelector(s); if (!e || e.hidden) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+    return { scene: r('#solsystemVindue'), linje: r('#solsystem > .forløb-linje'), tavle: r('#solsystem > .ui-tavle'), foldet: document.querySelector('#solsystem > .ui-tavle')?.classList.contains('foldet') };
+  });
+  const gæt = await mål();
+  await tilSå();
+  await page.waitForTimeout(400);
+  const så = await mål();
+  const overScenen = så.tavle && så.tavle.l >= så.scene.l - 1 && så.tavle.r <= så.scene.r + 1 && så.tavle.t >= så.scene.t - 1 && så.tavle.b <= så.scene.b + 1;
+  tjek('892×412, "Under isen" trin 4: Tavlen er foldet over linjen i kolonnen, mens man gætter (scenen mindst 360 px høj), og står fremme over scenen, når kortene er lagt, med linjen stadig i kolonnen',
+    gæt.foldet && gæt.scene?.h >= 360 && gæt.tavle?.b <= gæt.linje?.t + 1 && gæt.linje.l >= gæt.scene.r - 1
+    && !så.foldet && overScenen && så.scene.h >= 360 && så.linje.l >= så.scene.r - 1 && indenfor(så.linje), JSON.stringify({ gæt, så }));
+}
+
 await page.setViewportSize({ width: 1024, height: 768 }); // (laboratoriet på tablet nedenfor)
 
 // ---------- Laboratorierne (M5): højre panel foldet første gang på telefon på langs ----------

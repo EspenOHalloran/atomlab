@@ -14,6 +14,12 @@ export const DEN_NYE_STJERNE = {
   titel: 'Den nye stjerne',
   // Kernesætning A (jeres valg 19. november 2026, drejebogen afsnit 1 og 16)
   kernesætning: 'Den nye stjerne i 1572 flyttede sig ikke mod de andre stjerner, selv når den stod højt og lavt. Så var den langt bag Månen, og himlen kan forandre sig. Det målte Tycho, og jeg har selv set sådan en stjerne eksplodere.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Siden den græske filosof Aristoteles havde de fleste lærde i næsten 2.000 år ment, at alt bag Månen var evigt og aldrig forandrede sig. Tycho viste med en omhyggelig måling, at de tog fejl.',
+    betydning: 'I det små: Mange af atomerne i dig, fx oxygen og jern, er lavet inde i stjerner og spredt ud i rummet, da stjernerne døde. I det store: Tychos målinger af planeterne hjalp senere Johannes Kepler med at finde ud af, at planeterne ikke går i helt runde cirkler.',
+  },
   // Vinkene (stilguiden B5, js/bog/tycho.js), kun mens trinet venter
   vink: {
     forkert: 'Se på den lille tegning i hjørnet. Hvilken stjerne er ny?',

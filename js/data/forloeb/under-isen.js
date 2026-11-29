@@ -15,6 +15,12 @@ export const UNDER_ISEN = {
   fænomen: 'underisen', // fænomenet i Solsystemet, der viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Under isen',
   kernesætning: 'Under isen på Europa og Enceladus er der et hav. Enceladus sprøjter havet ud i rummet, så vi har kunnet smage på det og fundet næsten alt, liv har brug for, men ingen har endnu kunnet se efter, om der er liv.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Liv behøver måske slet ikke sollys. Ved varme kilder på bunden af Jordens have lever bakterier i bælgmørke af stoffer fra kilderne, og Enceladus har spor af den slags kilder.',
+    betydning: 'Findes der liv i et hav under isen, er liv måske begyndt to gange i det samme solsystem, og så kan det være almindeligt i universet. Derfor er to rumsonder på vej til Jupiters isdækkede måner: NASA\'s Europa Clipper og ESA\'s Juice. De når Jupiter i 2030 og 2031.',
+  },
   // Vinkene (stilguiden B5), kun mens trinet venter
   vink: {
     snit: 'Træk lidt længere ned. Når snittet er over halvvejs, glider det selv resten.',
