@@ -20,6 +20,7 @@ Ordret ønske: "Jeg vil foretrække at lukke åbne punkter og rettelser og ændr
 4. **De røde tests** (Småting, Opus høj): `frigiv` og `hentning` (Jordens kort, fejler på main også alene), `kvante-forloeb` (pause under spol) og dem, der fejler under belastning (`maaner-underisen`, `gaader`, `stjerneovn-mus`, `overblik`).
 5. **Små kendte fejl:** Rejsen ind i Solen springer fase 0 over, Huygens' Gåde mangler en introduktion (tjek først, om det er lavet), "Se Titan ved Saturn" slår ikke "Under disen" til.
 6. **Ydelse:** billederne i Solsystemet frigives aldrig (ca. 937 MB), Stå på Mars tungt på tabletten, lange stop i Gåderne (linsens shader på forhånd). Dele kræver jeres måling på Tab A11.
+7. **Faktatjek E13, resten** (Småting, efter de røde tests, Opus høj): I har åbnet `cccbdb.nist.gov`, `idp.nature.com`, `www.silverinstitute.org`, `www.iea.org`, `www.atsdr.cdc.gov`, `mst.dk` og `www.mst.dk` 29. november 2026. Tjek tabellen i afsnit 4 i `docs/fable/E13-faktatjek.md` (CCCBDB først). Sagans sidetal kræver et lån på archive.org i en browser (jeres opgave). `www.iea.org` svarede 403 til automatisk hentning.
 Højst to ad gangen: Forløb (1-2) og Småting (3-6) side om side. Ingen nye dele eller spor uden jer. Prøven med sønnen venter stadig (ca. 28 punkter i Ikke afprøvet).
 
 ## Køen for den nye orkestrator (jeres go 28. november, kl. ca. 17 UTC)
