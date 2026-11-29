@@ -246,7 +246,8 @@ const MØDES_DEL = {
     // Laboratoriets omvendte rækkefølge bliver forsøget, der svarer: Flyt elektronen langt ude, og se, at det koster
     {
       // "Prøv selv:": Et spørgsmål uden et kort er et forsøg (stilguiden A5, E20)
-      tekst: 'Prøv selv: Hvorfor hopper elektronen først tæt på?',
+      // (Hvorfor den først hopper tæt på, står nu i trin 3's "Hvorfor …?", B20. Her prøver man det selv)
+      tekst: 'Prøv selv: Flyt elektronen langt ude',
       gør: () => efterForløb(() => {
         sætMåde('bytte');
         vælgPar('nacl');

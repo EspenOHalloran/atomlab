@@ -3,7 +3,7 @@
 // (H₂) og hånden, trin 2 (H kun på O med vinket, vandet drejet forfra, det tredje H skubbes væk), trin 3 (natrium trækkes
 // hen til chlor, elektronen hopper langsomt med et blink), trin 4 (krystallen), "Det så du", opgaverne løst uden piller,
 // vejen til knaldgassen, ✓ i "Din fremgang" og knappen i hjælpen. Skærmbilleder af trin 2-4 (pc og tablet på højkant).
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { MØDES } from '../js/data/forloeb/molekyler.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 const UD = billedmappe('molekyler-forloeb');
@@ -19,6 +19,11 @@ const mangler = MØDES.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has
 tjek('teksterne: 4 trin med gæt, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, de står i Ordbogen (også krystal), og kernesætningen siger "dele eller give"',
   MØDES.trin.length === 4 && MØDES.trin.every((t) => t.gæt) && !lange.length && !mangler.length && ider.has('krystal') && /dele eller give/.test(MØDES.kernesætning),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler }));
+
+// B20 (29. november 2026): alle gæt har et svar, og det svære har "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
+const b20 = MØDES.trin.filter((t) => t.gæt.valg.some((v) => !v.svar) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+tjek('B20: alle gæt har et svar, og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (alle fire trin har et)',
+  !b20.length && MØDES.trin.every((t) => t.mere), b20.map((t) => t.id).join(', '));
 
 async function side(vp, opts = {}) {
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, ...opts });

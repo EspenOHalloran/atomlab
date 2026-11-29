@@ -58,6 +58,9 @@ const trin1 = f.p === 1 && f.e === 0;
 // "Næste ›" står der hele tiden: stille, før handlingen er gjort, og lyseblå under Så
 const næsteStille = await T(() => document.querySelector('.fl-næste')?.classList.contains('stille') === false);
 intro.underSå = await T(() => Boolean(document.querySelector('.fl-intro')));
+// Skiltet i scenen (stilguiden B20, skilte i js/forloeb.js): "Kernen" over kernen under Så, inden for scenen
+const skilte1 = await T(() => import('./js/forloeb.js').then((m) => m.forløbTest().skilte()));
+tjek('trin 1 under Så: skiltet "Kernen" står i scenen inden for den (B20)', skilte1.length === 1 && skilte1[0].tekst === 'Kernen' && skilte1[0].inden, JSON.stringify(skilte1));
 tjek('introduktionen står over spørgsmålet i trin 1 første gang ("En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit.") og er væk under Så',
   intro.før === 'En tur i 5 trin om at bygge dit første atom. Bagefter leger du frit.' && !intro.underSå, JSON.stringify(intro));
 // Under Så står kun knapper, der stadig kan bruges (protonen er brugt: ingen døde knapper)

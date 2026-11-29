@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): M8, opsamlingerne til Kosmos, Solsystemet og Opdagelserne** ([planen](../plan-mindre-paa-skaermen.md) afsnit 3g-3h og punkt 7):
+- **Ni nye opsamlinger:** Rejsen i tid, Hvordan kan det ske?, Rundt om Solen, Land med Huygens, Under isen og de fire bøger (Saturns ører, Den nye stjerne, Himlens ur, Lige hurtigt for alle). Nu har alle 19 ture kortet "Det så du" midt i scenen. I Opdagelserne lå kortet skjult, til klodsen lagde det i bogen (`.opd-rum`).
+- **Faktatjek:** 43 påstande (Sonnet fandt kilderne, Opus vurderede). Ni rettet, fx Saturns ring "fra kant til kant" (ikke "bred"), bakterierne ved varme kilder (ikke dyrene) og Dragonfly "efter planen". Fem nye fælder.
+- **Tavlen i "Under isen" på telefonen (punkt 7):** I trin 4 er den foldet, mens man gætter og flyver, og står over scenen, når der er kort at lægge. Linjen bliver i kolonnen, så scenen er 342 px høj i stedet for 80-200 px. Tablet og pc er som før.
+- **Test:** `forloeb` tjekker opsamlingen i alle 19 ture og kortet i 17 af dem på 844×390 og 768×1024. `forloeb-plads` måler tavlen i trin 4.
+
 **Senest lavet (29. november 2026): M7, opsamlingerne til Atomer, Kemi og Liv** ([planen](../plan-mindre-paa-skaermen.md) afsnit 3e-3f, stilguiden B17):
 - **Otte nye opsamlinger:** Dit første atom, Når atomer mødes, Ild, Opskriften, Ordene, Kopien, Fejlen og Begyndelsen har nu kortet "Det så du" midt i scenen i to sider ("Hvorfor er det spændende?" og "Hvad betød det?"). Alle ti ture i Atomer, Kemi og Liv har det. `slutTekst` står stadig på side 2.
 - **Faktatjek:** 28 påstande (Sonnet fandt kilderne, Opus vurderede). Fire rettet: Faraday "for unge i 1848 og igen i 1860", "vanddamp", insulinen "hvis forskerne sætter den ind" og "tror forskerne" i Begyndelsen. To nye fælder.
