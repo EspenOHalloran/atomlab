@@ -14,6 +14,12 @@ export const ORDENE = {
   titel: 'Hvad står der i opskriften?',
   // Ikke drejebogens "Hvert ord er én byggesten": 3 af de 64 ord betyder stop (Fable E5, afsnit 6)
   kernesætning: 'Cellen læser bogstaverne tre ad gangen. Hvert ord betyder en byggesten eller stop, og kæden af byggesten er et protein. Ét forkert bogstav kan ændre proteinet.',
+  // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Næsten alt levende bruger den samme ordbog, så en bakterie kan læse en opskrift fra et menneske, hvis forskerne sætter den ind. Sådan laver bakterier og gær meget af den insulin, som folk med sukkersyge bruger.',
+    betydning: 'I det små: Proteinerne er cellens arbejdere: De bærer ilt, fordøjer maden og bygger dit hår og dine negle. I det store: I 1961 fandt Marshall Nirenberg og Heinrich Matthaei ud af, hvad det første ord betyder. På under fem år kendte forskerne dem alle 64.',
+  },
   trin: [
     {
       id: 'ord',

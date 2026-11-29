@@ -9,6 +9,12 @@ export const FØRSTE_ATOM = {
   del: 'vaerksted',
   titel: 'Dit første atom',
   kernesætning: 'Et atom har en kerne med protoner og neutroner og elektroner udenom. Antallet af protoner bestemmer, hvilket grundstof det er.',
+  // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Alt, du kan røre ved, er bygget af kun tre slags små dele. Om det bliver til luft, guld eller dig, afhænger af, hvor mange protoner der er i kernerne, og hvordan atomerne sidder sammen.',
+    betydning: 'I det små: Atomet er næsten tomt. Var kernen en ært, ville hele atomet være lige så stort som et fodboldstadion. I det store: Alle 118 grundstoffer er bygget sådan, fra hydrogen med én proton til oganesson med 118.',
+  },
   trin: [
     {
       id: 'proton',

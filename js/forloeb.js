@@ -38,7 +38,7 @@
 // gjort, kommer et kort "✓" midt i scenen, der glider ned til trinets prik (delens trin kan give mærke: en kort tekst før
 // "✓", fx "4 vandmolekyler"). Har turen opsamling: { hvorfor, betydning }, står "Det så du" som et kort midt i scenen i
 // to små sider (1: "Det så du" og "Hvorfor er det spændende?", 2: "Hvad betød det?", slutTekst og vejene), og linjen
-// er skjult imens (skærmen har klassen fl-slut-kort), så scenen og kortet har hele pladsen. "‹" står i kortet. Ture uden opsamling har "Det så du" i linjen som før (til M7 og M8 giver dem en).
+// er skjult imens (skærmen har klassen fl-slut-kort), så scenen og kortet har hele pladsen. "‹" står i kortet. Ture uden opsamling (Kosmos, Solsystemet og Opdagelserne, til M8 giver dem en) har "Det så du" i linjen som før.
 // visFærdig(skærm, {...}) er det samme slut for en øvelse uden for en tur (knaldgassen i laboratoriet).
 
 import { lyd } from './lyd.js';
@@ -157,11 +157,15 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   ryd();
   const { data, del, skærm, linje } = k;
   for (const el of k.vist) el.classList.remove('fl-vis');
+  const varKort = Boolean(k.slutLag);
   lukSlutKort();
   lukFærdig();
   k = null;
   linje.remove();
   skærm.classList.remove('i-forløb');
+  // Kortet "Det så du" gav scenen hele pladsen (linjen var skjult). Mål hullet med det samme, så en vej, der selv stiller
+  // kameraet (fx "Leg frit: pladen" i Liv), regner med laboratoriets scene og ikke kortets (M7)
+  if (varKort) centrerVindue();
   if (toning) {
     clearTimeout(toningTimer);
     for (const s of document.querySelectorAll('.fra-forløb')) s.classList.remove('fra-forløb');
@@ -585,6 +589,8 @@ export function forløbTest() {
     // "Næste ›", før handlingen er gjort (viser handlingen med delens visMig)
     visMigNu: () => { if (k && (k.fase === 'gæt' || k.fase === 'gør')) næsteFørHandling(); },
     viser: () => Boolean(k?.viser),
+    // Spring direkte til "Det så du" (testen af kortet i alle ture, M7)
+    tilSlutNu: () => { if (k && k.fase !== 'slut') { lukFærdig(); tilSlut(); } },
     fokus: () => (k ? (k.fase === 'slut' ? 'hele' : (trin().fokus ?? 'hele')) : null),
     // Kortet "Det så du" midt i scenen (M3): siden, teksten, vejene og om det står inden for scenen og ikke skal rulles
     slutKort: () => {

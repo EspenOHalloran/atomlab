@@ -7,6 +7,7 @@
 // Kvantefysik, og fanen henter det. På tablet står det tonet ned (60 %), mens man skyder i Kvantefysik, og helt frem igen,
 // når man rører det, eller skuddene er landet. Panelet i Molekyler siger ikke det samme som "Næste skridt".
 // Ordene (M6): I trin 2 og 4 går kameraet tæt på de ord, trinet handler om (et ord mindst 80 px bredt, før ca. 44).
+// Turens navn i linjen skæres ikke af på 892×412 og 844×390 i nogen tur (M7, jeres fund 29. november 2026).
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -39,6 +40,14 @@ await T(() => localStorage.clear());
 
 // ---------- F1: alle ture på telefon på langs ----------
 const dårlige = [];
+const afkortet = [];
+// Hele navnet kan ses: titlen er ikke bredere end sin boks, og boksen er inden for linjen
+const helTitel = (p) => p.evaluate(() => {
+  const e = document.querySelector('.skærm.i-forløb > .forløb-linje .fl-titel');
+  const l = e?.closest('.forløb-linje')?.getBoundingClientRect();
+  const r = e?.getBoundingClientRect();
+  return Boolean(e && e.scrollWidth <= e.clientWidth + 1 && r.right <= l.right + 1 && r.width > 0);
+});
 for (const f of FORLØB) {
   await page.goto(`${ADRESSE}/?test&forloeb=${f.id}#${f.del}`);
   const kører = await page.waitForFunction(() => document.querySelector('.skærm.i-forløb > .forløb-linje'), null, { timeout: 20000 }).then(() => true, () => false);
@@ -47,9 +56,23 @@ for (const f of FORLØB) {
   // Tavlen i "Under isen" står i sin egen kolonne (trin 4-5), og i de første trin gælder reglen også dér
   const godt = m && m.scene.h >= 360 && m.scene.w >= 892 * 0.55 && indenfor(m.linje) && indenfor(m.næste);
   if (!godt) dårlige.push({ id: f.id, scene: m?.scene && [Math.round(m.scene.w), Math.round(m.scene.h)], linje: m?.linje && [Math.round(m.linje.t), Math.round(m.linje.b)] });
+  if (kører && !(await helTitel(page))) afkortet.push(`892: ${f.id}`);
 }
 tjek(`892×412: scenen er mindst 360 px høj og 55 % af bredden, og linjen og "Næste ›" står inden for skærmen i alle ${FORLØB.length} ture (første trin)`,
   !dårlige.length, JSON.stringify(dårlige));
+// Turens navn i linjen skæres ikke af (jeres fund 29. november 2026: "Pri…" i Kvantefysik), heller ikke på 844×390
+{
+  const c2 = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const p2 = await c2.newPage();
+  for (const f of FORLØB) {
+    await p2.goto(`${ADRESSE}/?test&forloeb=${f.id}#${f.del}`);
+    const kører = await p2.waitForFunction(() => document.querySelector('.skærm.i-forløb > .forløb-linje .fl-titel'), null, { timeout: 20000 }).then(() => true, () => false);
+    await p2.waitForTimeout(300);
+    if (!kører || !(await helTitel(p2))) afkortet.push(`844: ${f.id}`);
+  }
+  await c2.close();
+}
+tjek(`892×412 og 844×390: turens navn står helt i linjen i alle ${FORLØB.length} ture (ikke afkortet med "…")`, !afkortet.length, afkortet.join(', '));
 
 // ---------- "Dit første atom" trin 5: det lille periodiske system og linjen kan begge ses ----------
 await page.goto(`${ADRESSE}/?test&forloeb=foerste-atom#vaerksted`);

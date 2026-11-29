@@ -12,6 +12,12 @@ export const FEJLEN = {
   del: 'liv',
   titel: 'Fejlen, der hjalp',
   kernesætning: 'Kopien laver tilfældige fejl. En sjælden gang hjælper en fejl, og så får den, der har den, flere efterkommere. Det er naturligt udvalg, og sådan har livet udviklet sig.',
+  // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Ingen styrede det, og ingen planlagde det. Tilfældige fejl og en verden, hvor ikke alle klarer sig lige godt, er nok til, at livet ændrer sig af sig selv.',
+    betydning: 'I det små: Jo mere antibiotika bruges, jo flere bakterier kan tåle det. Derfor skal det kun bruges, når der er brug for det. I det store: Charles Darwin og Alfred Russel Wallace forklarede naturligt udvalg i 1858, længe før nogen vidste, at opskriften sidder i DNA.',
+  },
   trin: [
     {
       id: 'voks',

@@ -136,6 +136,55 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 | Varme er, at molekylerne flyver hurtigere | OK som forenkling ("Ærligt talt": I virkeligheden går meget til, at de drejer og vibrerer) | lærebogsviden |
 | "Hver reaktion giver et nyt frit atom" | **Rettet** før teksten blev skrevet: H + OH → H₂O giver intet nyt. Skrevet "der kommer nye frie atomer ud" | `REAKTIONER` |
 
+### 3e. Udkast: Atomer, Kemi og Liv (M7, 29. november 2026)
+*Skrevet i M7 af Opus (høj) og rettet efter faktatjekket. "Det så du" er turens kernesætning som i dag. `slutTekst` står stadig under "Hvad betød det?" (side 2), fordi den i alle otte ture siger noget nyt (tallet for opdagede grundstoffer, regnskabet for lyset, kopien, filmen, de 70 og gåden). Faktatjekket står i 3f.*
+
+| Tur | Hvorfor er det spændende? | Hvad betød det? |
+|---|---|---|
+| Dit første atom | Alt, du kan røre ved, er bygget af kun tre slags små dele. Om det bliver til luft, guld eller dig, afhænger af, hvor mange protoner der er i kernerne, og hvordan atomerne sidder sammen. | I det små: Atomet er næsten tomt. Var kernen en ært, ville hele atomet være lige så stort som et fodboldstadion. I det store: Alle 118 grundstoffer er bygget sådan, fra hydrogen med én proton til oganesson med 118. |
+| Når atomer mødes | Natrium er et blødt metal, der fræser og kan bryde i brand i vand, og chlor er en giftig, gulgrøn gas. Sammen bliver de til køkkensalt, som du kan drysse på maden. | I det små: Fordi vand er bøjet, har det en svag plus-ende og en svag minus-ende. Derfor kan vand trække ionerne ud af en saltkrystal, så saltet opløses. I det store: Atomerne kan dele og give elektroner på så mange måder, at kemikerne har beskrevet over 200 millioner forskellige stoffer. |
+| Ild | Stearinen forsvinder ikke, selvom lyset bliver mindre. Hvert eneste atom er der stadig, de sidder bare i nye molekyler ude i luften. | I det små: I en kemisk reaktion bliver ingen atomer skabt eller ødelagt, de bytter kun partnere. I det store: Din krop gør næsten det samme med maden og oxygenet, du ånder ind, bare uden flamme og ved 37 grader, og du ånder CO₂ og vanddamp ud. Michael Faraday viste røgen og skeen for unge i London i 1848 og igen i 1860. |
+| Opskriften i dig | Der er kun fire slags bogstaver, men der er ca. 6 milliarder af dem i hver celle med en cellekerne. Skrevet ud ville de fylde flere tusind tykke bøger. | I det små: Rækkefølgen af bogstaverne er selve opskriften, og den læser du på næste tur. I det store: I 1953 fandt James Watson og Francis Crick ud af, at DNA er en snoet stige. De byggede på Rosalind Franklins målinger, som de brugte uden at spørge hende. |
+| Hvad står der i opskriften? | Næsten alt levende bruger den samme ordbog, så en bakterie kan læse en opskrift fra et menneske, hvis forskerne sætter den ind. Sådan laver bakterier og gær meget af den insulin, som folk med sukkersyge bruger. | I det små: Proteinerne er cellens arbejdere: De bærer ilt, fordøjer maden og bygger dit hår og dine negle. I det store: I 1961 fandt Marshall Nirenberg og Heinrich Matthaei ud af, hvad det første ord betyder. På under fem år kendte forskerne dem alle 64. |
+| Kopien | Du startede som én enkelt celle, og nu består du af over 10 billioner. Hver gang en celle delte sig, blev hele opskriften kopieret, næsten uden fejl. | Det, du gjorde, viste Matthew Meselson og Franklin Stahl i 1958: Hver ny stige har én gammel og én ny side. De gav bakterier tungt nitrogen, så de gamle sider vejede mere end de nye. Kopifejlene er grunden til, at livet kan ændre sig, og det ser du på næste tur. |
+| Fejlen, der hjalp | Ingen styrede det, og ingen planlagde det. Tilfældige fejl og en verden, hvor ikke alle klarer sig lige godt, er nok til, at livet ændrer sig af sig selv. | I det små: Jo mere antibiotika bruges, jo flere bakterier kan tåle det. Derfor skal det kun bruges, når der er brug for det. I det store: Charles Darwin og Alfred Russel Wallace forklarede naturligt udvalg i 1858, længe før nogen vidste, at opskriften sidder i DNA. |
+| Begyndelsen | Hver celle i dig kommer fra en anden celle, og sådan hele vejen tilbage til de første celler for milliarder af år siden. Helt i begyndelsen af kæden blev noget, der ikke levede, til liv, tror forskerne. | I det små: Forsøgene viser, at nogle af trinene kan ske af sig selv, men ikke at det var sådan, det skete. I det store: Det, forskerne lærer her, bruger de, når de leder efter liv på Mars og i havene under isen på månerne Europa og Enceladus. |
+
+### 3f. Faktatjek af udkastene i 3e (/faktatjek, 29. november 2026)
+*28 påstande. Fælderne er læst først (fakta-faelder.md, -liv.md og -videnskabsfolk.md: Franklin, Nirenberg "under fem år", seglcellen, "kroppen brænder maden", Miller, QT45, Europa). En Sonnet-hjælpeagent fandt kilderne (engelsk Wikipedia som wikitekst, WHO og faktagrundlaget i repoet), og Opus vurderede dem. W = Wikipedia.*
+
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| Alt, man kan røre ved, er bygget af tre slags små dele | OK som forenkling (protoner og neutroner er selv bygget af kvarker, det siger Værkstedet ikke her) | lærebogsviden |
+| Var kernen en ært, var atomet som et fodboldstadion | OK: Atomet er ca. 20.000-60.000 gange større end kernen (guld og hydrogen), så en ært på 7 mm giver ca. 150-420 m (min udregning) | Bohr-radius, protonens og guldkernens radius |
+| 118 grundstoffer, oganesson har 118 protoner | OK | W "Oganesson" |
+| Natrium er blødt og fræser og kan bryde i brand i vand | OK (hydrogenet kan antændes) | W "Sodium" |
+| Chlor er en giftig, gulgrøn gas | OK | W "Chlorine" |
+| Fordi vand er bøjet, har det en plus- og en minus-ende, og derfor opløser det salt | OK (et lige molekyle som CO₂ er upolært) | lærebogsviden, faktagrundlaget for Molekyler |
+| Over 200 millioner beskrevne stoffer | OK: CAS har "more than 204 million unique organic and inorganic substances" (og 69 millioner sekvenser for sig). Tallet vokser, så "over" holder | W "CAS Registry Number" |
+| Ingen atomer skabes eller ødelægges i en kemisk reaktion | OK | lærebogsviden |
+| Kroppen gør næsten det samme med maden, uden flamme, og man ånder CO₂ og vanddamp ud | OK. **Rettet:** "vanddamp" i stedet for "vand". Fælden "kroppen brænder maden" er undgået (uden flamme og ved 37 grader) | fakta-ild.md afsnit 12 punkt 15 |
+| Faraday viste røgen og skeen for unge i London i 1848 og igen i 1860 | OK: seks juleforelæsninger "for young people" på Royal Institution i 1848, igen i 1860, trykt 1861 (røgen og skeen står i bogen). **Rettet** fra "for børn i 1848" | W "The Chemical History of a Candle", fakta-ild.md afsnit 11 |
+| Ca. 6 milliarder bogstaver i hver celle med en cellekerne | OK (ca. 6,1-6,2 milliarder). "Celle med en cellekerne" (fælden om de røde blodlegemer) | W "Human genome", docs/fakta-liv/dna-stigen.md |
+| Skrevet ud fylder de flere tusind tykke bøger | OK: 6,1 milliarder / (500-1.000 sider × 2.000-3.000 tegn) = ca. 2.000-6.100 bøger (min udregning) | udregning |
+| Watson og Crick fandt DNA's form i 1953 og byggede på Franklins målinger, som de brugte uden at spørge hende | OK (fælden: "stjal" er for enkelt, "uden at spørge" er Cobb og Comforts) | W "Photo 51", W "Rosalind Franklin" (Cobb og Comfort 2023) |
+| Næsten alt levende bruger den samme ordbog | OK ("næsten": mitokondrierne har små afvigelser) | W "Genetic code" |
+| Bakterier og gær laver meget af den insulin, folk med sukkersyge bruger, og bakterien læser en menneskeopskrift, forskerne har sat ind | OK. **Rettet:** "hvis forskerne sætter den ind" (bakterien læser den ikke af sig selv) | W "Insulin (medication)" (Humulin 1982, E. coli og gær) |
+| Proteiner bærer ilt, fordøjer maden og bygger hår og negle | OK (hæmoglobin, fordøjelsesenzymer, keratin) | lærebogsviden |
+| Nirenberg og Matthaei fandt det første ord i 1961, og på under fem år kendte man alle 64 | OK (maj 1961, UUU = phenylalanin, Nobel: "Less than five years later") | W "Nirenberg and Matthaei experiment", docs/fakta-liv/dna-opskriften.md |
+| Man starter som én celle, og en 13-årig har over 10 billioner | OK (ca. 17 billioner som 10-årig, Hatton m.fl. 2023) | docs/fakta-liv/dna-stigen.md |
+| Hele opskriften kopieres næsten uden fejl ved hver deling | OK (under 1 fejl pr. milliard bogstaver) | docs/fakta-liv/dna-opskriften.md |
+| Meselson og Stahl viste i 1958 med tungt nitrogen i bakterier, at hver ny stige har én gammel og én ny side | OK | W "Meselson–Stahl experiment" |
+| Kopifejlene er grunden til, at livet kan ændre sig | OK ("the ultimate source of all genetic variation"), sammen med naturligt udvalg (næste tur) | W "Mutation", fakta-faelder-liv.md |
+| Jo mere antibiotika bruges, jo flere bakterier kan tåle det, så det skal kun bruges, når der er brug for det | OK. Ikke "tag altid hele kuren" (det råd er omstridt) | WHO, faktaark om resistens |
+| Darwin og Wallace forklarede naturligt udvalg i 1858, længe før man vidste, at opskriften sidder i DNA | OK (Linnean Society 1. juli 1858, Avery 1944) | W "Alfred Russel Wallace" |
+| Hver celle kommer fra en anden celle, tilbage til de første for milliarder af år siden | OK (Virchow og Remak, 1850'erne, intet navn i teksten) | W "Cell theory" |
+| Allerførst blev noget, der ikke levede, til liv | **Rettet:** "tror forskerne" i stedet for "må" (det er den fælles antagelse, men ingen ved hvordan) | W "Abiogenesis" |
+| Forsøgene viser, at nogle trin kan ske af sig selv, men ikke at det skete sådan | OK (QT45 "med forskernes hjælp" står i trin 4) | docs/fakta-liv/begyndelsen.md |
+| Det bruges, når man leder efter liv på Mars og i havene under isen på Europa og Enceladus | OK (Enceladus' hav er sikkert, Europas meget sandsynligt, fælden om Europas fontæner er undgået) | W "Enceladus", W "Europa (moon)", fakta-faelder-liv.md |
+
+**Ordene:** Ingen nye fagord, der ikke allerede er i turen (protein, ion og molekyle står i Ordbogen). Navnene er navne. "Antibiotika" står i Ordbogen.
+
 ## 4. Rettelserne pr. tur, i prioriteret rækkefølge
 1. **Ild, "Hvad brænder egentlig?"** (F1, F3): fokus pr. trin: trin 1 vægen og røgen, trin 2 **skeen og flammen** (skeen mindst ca. 1/3 af scenens højde, duggen kan ses på 844×390), trin 3 luppen (som i dag), trin 4 flammen. Opsamlingen (nr. 16).
 2. **Knaldgassen** (F4, F5, F6): bliver en kort tur med klodsen i tre trin (se efter, om stødene river noget over → giv en gnist og følg kæden langsomt, B10 → se, hvor varmen kom fra, med måleren), så et tydeligt slut ("4 vandmolekyler ✓" midt i scenen) og opsamlingen 3b. I laboratoriet bagefter: én stemme (højre panel siger ikke det samme som beskeden), højre panel foldet på telefon på langs og tonet ned under kæden, stien "Ild › Knaldgas" i toplinjen (A2). Drejebogen (3 trin og teksterne) skrives i trinets session, og teksterne faktatjekkes.
@@ -167,7 +216,7 @@ Linjen må også kun vokse i løbet af et trin (`min-height` sættes til den hø
 **M6. Liv, Molekyler, Begyndelsen og Dit første atom: fokus (punkt 4-6).** ✓ *Bygget 29. november 2026 (se [lige-nu/forloeb.md](lige-nu/forloeb.md) og [kode/liv-ture.md](kode/liv-ture.md), stilguiden B15). Efter kolonnen fra M1 var kun Ordene for lille: fokus på ordene i trin 2 og 4 (`FOKUS_ORD` i `js/liv-ordene.js`), med et loft, så tablet og pc ikke zoomer unødigt. Kopien trin 1 (stigen 80×20 px i afsnit 1b) fylder nu bredden. De andre seks ture har intet fokus.*
 > Spor Forløb · M6. Læs planen afsnit 1b og 4 punkt 4-6. Fokus pr. trin, hvor det, trinet handler om, er lille. Test: `forloeb-plads` for de seks ture.
 
-**M7 og M8. Opsamlingerne til de andre ture (nr. 16), faktatjekket.** To sessioner: M7 Atomer, Kemi og Liv (Dit første atom, Når atomer mødes, Ild, de fire i Liv, Begyndelsen), M8 Kosmos, Solsystemet og Opdagelserne (8 ture) og "Under isen"s tavle (punkt 7). Hver opsamling: et udkast, /faktatjek (over ca. 15 påstande: en Sonnet-hjælpeagent finder kilderne, Opus vurderer), og en linje i planen. Opus høj.
+**M7 og M8. Opsamlingerne til de andre ture (nr. 16), faktatjekket.** *M7 ✓ bygget 29. november 2026: teksterne i afsnit 3e, faktatjekket i 3f, koden i [kode/forloeb.md](kode/forloeb.md). Alle ti ture i Atomer, Kemi og Liv har nu kortet "Det så du" midt i scenen.* To sessioner: M7 Atomer, Kemi og Liv (Dit første atom, Når atomer mødes, Ild, de fire i Liv, Begyndelsen), M8 Kosmos, Solsystemet og Opdagelserne (8 ture) og "Under isen"s tavle (punkt 7). Hver opsamling: et udkast, /faktatjek (over ca. 15 påstande: en Sonnet-hjælpeagent finder kilderne, Opus vurderer), og en linje i planen. Opus høj.
 
 **Rækkefølgen:** M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8. M1 skal være først, fordi de andre bruger kolonnen og `fokus`. M2 kan bygge sit eget slut og bruge `visFærdig` fra M3 bagefter, hvis I hellere vil have knaldgassen først.
 

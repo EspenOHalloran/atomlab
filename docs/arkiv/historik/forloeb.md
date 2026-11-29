@@ -2,6 +2,10 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): M6, fokus i Liv, Molekyler, Begyndelsen og Dit første atom** ([planen](../plan-mindre-paa-skaermen.md) afsnit 4 punkt 4-6, F3):
+- **Skærmbilleder af alle 26 trin i de syv ture** på 892×412: Efter kolonnen (M1) er det, trinene handler om, stort nok i Dit første atom, Når atomer mødes (atomerne er 60-80 px, som Fable E14 bad om), Opskriften, Kopien (stigen fylder nu bredden), Fejlen og Begyndelsen. De har intet fokus.
+- **Ordene** var det eneste sted, der stadig var for lille: Bogstaverne var ca. 6 px høje, og man skulle trykke på ét ord. I trin 2 (ordbogen) og trin 4 (seglcellen) går kameraet nu tæt på de ord, trinet handler om: et ord er 94 px bredt i stedet for 44, og "glutaminsyre" kan læses. Zoomen har et loft (et ord ca. 100 px), så tablet på langs kun zoomer lidt (79 → 94 px), og pc og tablet på højkant er som før.
+
 **Senest lavet (29. november 2026): M5, panelerne i laboratorierne** ([planen](../plan-mindre-paa-skaermen.md) F4-F5, stilguiden B19):
 - **Foldet på telefon på langs:** Højre panel står foldet første gang i Værkstedet, Molekyler, Ild og Kvantefysik (fanen "‹" henter det, valget huskes). Molekyler har fået fanerne, "Kun grafik" og greb-stregen som de andre.
 - **Tonet ned under en øvelse:** `øvelse(id, kører)` i `js/paneler.js` toner højre panel til 60 %, mens en kerne henfalder, ionerne suser sammen, lyset slukkes, eller der skydes elektroner, til man rører det. Belønningerne venter imens. Knaldgassen bruger den nu også.

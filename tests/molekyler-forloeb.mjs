@@ -3,7 +3,7 @@
 // (H₂) og hånden, trin 2 (H kun på O med vinket, vandet drejet forfra, det tredje H skubbes væk), trin 3 (natrium trækkes
 // hen til chlor, elektronen hopper langsomt med et blink), trin 4 (krystallen), "Det så du", opgaverne løst uden piller,
 // vejen til knaldgassen, ✓ i "Din fremgang" og knappen i hjælpen. Skærmbilleder af trin 2-4 (pc og tablet på højkant).
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { MØDES } from '../js/data/forloeb/molekyler.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 const UD = billedmappe('molekyler-forloeb');
@@ -131,9 +131,13 @@ const t4linje = await linje();
 await page.click('#molekyler .fl-næste');
 await fase('slut');
 const løst = await T(async () => { const f = await import('./js/fremgang.js'); return ['byg-h2', 'byg-vand', 'bytte-nacl'].map((id) => f.erLøst(id)).concat(f.forløbTaget('molekyler')); });
-const slut = { linje: await linje(), veje: await T(() => document.querySelectorAll('#molekyler .fl-vej').length), piller: await T(() => [...document.querySelectorAll('.pille')].filter((p) => p.offsetParent).length), løst, krystal: await B('krystal') };
-tjek('trin 4 og "Det så du": krystallen er bygget, Så siger "seks naboer", kernesætningen og tre veje, H₂, vand og salt er løst uden piller, og forløbet er taget',
-  slut.krystal?.synlig && /seks naboer/.test(t4linje) && slut.linje.includes(MØDES.kernesætning) && slut.veje === 3 && slut.piller === 0 && løst.every(Boolean), JSON.stringify(slut));
+await page.waitForTimeout(400);
+await page.screenshot({ path: `${UD}/slut-pc.png` });
+const kort = await læsSlutKort(page, 'molekyler'); // kortet "Det så du" midt i scenen (M7)
+const slut = { kort, piller: await T(() => [...document.querySelectorAll('.pille')].filter((p) => p.offsetParent).length), løst, krystal: await B('krystal') };
+tjek('trin 4 og "Det så du": krystallen er bygget, Så siger "seks naboer", kortet midt i scenen har kernesætningen, opsamlingen og tre veje, H₂, vand og salt er løst uden piller, og forløbet er taget',
+  slut.krystal?.synlig && /seks naboer/.test(t4linje) && kort.ok && kort.side1.tekst.includes(MØDES.kernesætning) && kort.side1.tekst.includes(MØDES.opsamling.hvorfor)
+  && kort.side2.tekst.includes(MØDES.opsamling.betydning) && kort.veje.length === 3 && slut.piller === 0 && løst.every(Boolean), JSON.stringify(slut));
 
 // ---------- Vej 2 (knaldgassen i Ild), ✓ i "Din fremgang" og knappen i hjælpen ----------
 await page.click('#molekyler .fl-vej[data-vej="1"]');
