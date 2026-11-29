@@ -11,6 +11,12 @@ export const SATURNS_ØRER = {
   titel: 'Saturns ører',
   // Kernesætning D (jeres valg 16. november 2026, drejebogen afsnit 1)
   kernesætning: 'Saturns "ører" er en tynd, flad ring, som vi ser fra skiftende vinkler. Fra kanten forsvinder den næsten. Det så Huygens, og det kan jeg også se.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Ringen er ca. 270.000 km fra kant til kant, over 20 Jordkloder på række, men nogle steder kun ca. 10 meter tyk. I forhold til sin bredde er den meget tyndere end et ark papir.',
+    betydning: 'En bedre kikkert var ikke nok: Huygens tænkte sig frem til én form, der kunne forklare alle de mærkelige tegninger. Sådan arbejder forskere stadig. I dag kender vi ringe om alle fire kæmpeplaneter, men Saturns er de eneste, man kan se i en lille kikkert.',
+  },
   // Vinkene, når man går forbi målet (stilguiden B5, js/bog/huygens.js). Ca. 27° er ringens største vinkel set fra Jorden
   vink: {
     forbi: 'Prikken var tilbage ved sit mærke efter 16 nætter. Træk lidt tilbage.',

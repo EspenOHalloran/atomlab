@@ -10,6 +10,12 @@ export const OVERBLIK = {
   fænomen: 'overblik', // overblikket i Solsystemet viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Rundt om Solen',
   kernesætning: 'Planeterne går rundt om Solen, de inderste hurtigst, og imellem dem er rummet næsten helt tomt.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Lige nu farer du med Jorden rundt om Solen med ca. 30 km i sekundet, uden at mærke det. Og det er Solens tyngdekraft, der holder alle planeterne på plads, også Neptun ca. 4,5 milliarder km ude.',
+    betydning: 'I det små: Tæt på Solen trækker den hårdest, så de inderste planeter skal fare hurtigst for ikke at falde ind i den. I det store: I over tusind år mente de fleste, at Solen og planeterne gik rundt om Jorden. Nicolaus Copernicus skrev i 1543, at det er omvendt, og det tog over hundrede år, før de fleste astronomer var enige.',
+  },
   trin: [
     {
       id: 'jorden',

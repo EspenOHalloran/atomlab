@@ -12,6 +12,12 @@ export const REJSEN_I_TID = {
   fænomen: 'tid', // fænomenet i Kosmos, der viser forløbet (js/faenomenskaerm.js vælger det)
   titel: 'Rejsen i tid',
   kernesætning: 'Flyver man næsten med lysets fart ud og hjem, er der gået meget længere tid på Jorden end i skibet. Man mærker det ikke undervejs. Man ser det først, når man mødes igen.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Tiden går ikke lige hurtigt for alle. To ure, der starter ens, kan vise forskellig tid, når de mødes igen, selvom begge har gået helt rigtigt.',
+    betydning: 'I det små: Det sker ved alle farter, bare meget svagt. Et ur, der har været et år på rumstationen ISS, er ca. en hundrededel sekund bagud, når det kommer hjem. I det store: Man kan i princippet rejse ind i Jordens fremtid på den måde, men ingen kender en vej tilbage.',
+  },
   trin: [
     {
       id: 'flyv',
@@ -68,6 +74,12 @@ export const HVORDAN_KAN_DET_SKE = {
   fænomen: 'tidhvorfor',
   titel: 'Hvordan kan det ske?',
   kernesætning: 'Lyset har den samme fart for alle. Derfor går et ur, der farer forbi, langsommere set udefra. Det er målt.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Farter plejer at lægges sammen, men lysets gør ikke. Når lyset ikke kan give efter, er det tiden, der giver efter.',
+    betydning: 'Isaac Newton mente, at tiden går lige hurtigt overalt, og det troede næsten alle i over 200 år. Einstein viste i 1905, at det ikke passer, og at intet, der vejer noget, kan nå lysets fart, uanset hvor længe motoren kører. Derfor kan et rumskib aldrig nå en anden stjerne på under fire år, set fra Jorden.',
+  },
   trin: [
     {
       id: 'kast',

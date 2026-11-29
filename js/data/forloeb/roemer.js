@@ -14,6 +14,12 @@ export const HIMLENS_UR = {
   titel: 'Himlens ur',
   // Kernesætning A (jeres svar 21. november 2026, drejebogen afsnit 1 og 16)
   kernesætning: 'Io kom for sent, når Jorden var langt fra Jupiter, for så skulle lyset rejse længere. Lyset bruger altså tid. Det viste Rømer i 1676, og jeg har selv set Io forsvinde i Jupiters skygge.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Før Rømer mente mange, at lyset kom frem i samme øjeblik, det blev tændt. Han viste det modsatte med et ur, ingen kan røre ved: en måne om Jupiter.',
+    betydning: 'I det små: I dag bruger vi lysets fart til at bestemme, hvor lang en meter er. I det store: Når vi kigger ud i rummet, ser vi tilbage i tiden. Lyset fra den nærmeste stjerne efter Solen har været over fire år undervejs, og lyset fra de fjerneste galakser milliarder af år.',
+  },
   // Vinkene (stilguiden B5, js/bog/roemer.js), kun mens trinet venter
   vink: {
     juli: 'Tæt på Jupiter kommer Io lidt før tabellen. Træk nu Jorden frem til november.',

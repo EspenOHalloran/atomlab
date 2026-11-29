@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): M7, opsamlingerne til Atomer, Kemi og Liv** ([planen](../plan-mindre-paa-skaermen.md) afsnit 3e-3f, stilguiden B17):
+- **Otte nye opsamlinger:** Dit første atom, Når atomer mødes, Ild, Opskriften, Ordene, Kopien, Fejlen og Begyndelsen har nu kortet "Det så du" midt i scenen i to sider ("Hvorfor er det spændende?" og "Hvad betød det?"). Alle ti ture i Atomer, Kemi og Liv har det. `slutTekst` står stadig på side 2.
+- **Faktatjek:** 28 påstande (Sonnet fandt kilderne, Opus vurderede). Fire rettet: Faraday "for unge i 1848 og igen i 1860", "vanddamp", insulinen "hvis forskerne sætter den ind" og "tror forskerne" i Begyndelsen. To nye fælder.
+- **Jeres to ønsker fra 29. november 2026:** Turens navn i linjen skæres ikke af mere ("Pri…" i kolonnen på telefonen): Er der ikke plads, står det på sin egen række (`flex-wrap` i `.fl-hoved`), og `forloeb-plads` tjekker alle 19 ture på 892×412 og 844×390. Og reglen **"Sådan forklarer et trin"** står i stilguiden (B20), med Kvantefysiks tur som mønster.
+- **Test:** `forloeb` tjekker længderne, at ingen sætning står i to ture, og kortet i alle otte ture på 844×390 og 768×1024. Seks tests læser kortet i stedet for linjen (`læsSlutKort` i `tests/hjaelp.mjs`).
+
 **Senest lavet (29. november 2026): M6, fokus i Liv, Molekyler, Begyndelsen og Dit første atom** ([planen](../plan-mindre-paa-skaermen.md) afsnit 4 punkt 4-6, F3):
 - **Skærmbilleder af alle 26 trin i de syv ture** på 892×412: Efter kolonnen (M1) er det, trinene handler om, stort nok i Dit første atom, Når atomer mødes (atomerne er 60-80 px, som Fable E14 bad om), Opskriften, Kopien (stigen fylder nu bredden), Fejlen og Begyndelsen. De har intet fokus.
 - **Ordene** var det eneste sted, der stadig var for lille: Bogstaverne var ca. 6 px høje, og man skulle trykke på ét ord. I trin 2 (ordbogen) og trin 4 (seglcellen) går kameraet nu tæt på de ord, trinet handler om: et ord er 94 px bredt i stedet for 44, og "glutaminsyre" kan læses. Zoomen har et loft (et ord ca. 100 px), så tablet på langs kun zoomer lidt (79 → 94 px), og pc og tablet på højkant er som før.

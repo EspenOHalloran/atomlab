@@ -19,6 +19,12 @@ export const LAND_MED_HUYGENS = {
   titel: 'Land med Huygens',
   // Kernesætning A (drejebogens afsnit 1)
   kernesætning: 'Under Titans orange dis fandt Huygens floder og sten af is. Den er den eneste rumsonde, der er landet så langt ude, og halvdelen af billederne gik tabt på vejen.',
+  // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
+  // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
+  opsamling: {
+    hvorfor: 'Titan er det eneste sted, vi kender, ud over Jorden, hvor der i dag er regn, floder og søer. Men det, der regner, er mest metan, som på Jorden er en gas.',
+    betydning: 'I det små: Den orange dis er stoffer med kulstof, som især sollyset laver af metan og nitrogen højt oppe i luften. Det er den slags stoffer, livet på Jorden er bygget af, og derfor vil forskerne gerne vide, hvad de kan blive til. I det store: NASA vil efter planen sende en flyvende drone, Dragonfly, af sted i 2028, og den skal undersøge dem tæt på fra 2034.',
+  },
   slut: 'Titan blev fundet i 1655 af Christiaan Huygens, som sonden er opkaldt efter.',
   vink: {
     slip: 'Tryk på "Slip Huygens" for at sende Huygens af sted mod Titan.',

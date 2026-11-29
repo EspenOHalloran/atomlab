@@ -4,7 +4,7 @@
 // trin 4 (kun Jordens ring, et tryk ved siden af giver en linje, dykket med tælleren ned til Jorden fra den belyste side),
 // "Det så du" med ✓ i "Din fremgang" og skalaen tilbage, vejen "Besøg en planet" (Pluto skjult, Merkur er ikke mat længere fra MP2), "Rejs med
 // lyset" (tiderne ved planeterne passer med lysTid, uret siger "spolet frem") og konsollen uden fejl.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { OVERBLIK } from '../js/data/forloeb/overblik.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { AU, SOLEN, PLANETER, lysTid, lysTekst, lysRejseTid, kmTekst } from '../js/data/planeter.js';
@@ -90,10 +90,12 @@ if (!process.argv.includes('--uden-browser')) {
   await f((fl, t) => t.hop());
   await vent((fl, t) => t.skala() === 0);
   const fremgang = await side.evaluate(() => JSON.parse(localStorage.getItem('atomlabFremgang') ?? '{}'));
-  tjek('"Det så du": kernesætningen og tre veje, ✓ i "Din fremgang", og skalaen er tilbage i "Pustet op"', (await side.textContent('#solsystem .forløb-linje .fl-tekst')) === OVERBLIK.kernesætning
-    && (await side.$$('#solsystem .forløb-linje .fl-vej')).length === 3 && Boolean(fremgang.forløb?.overblik?.taget));
+  // "Det så du" er kortet midt i scenen i to sider (opsamlingen, M8), og vejene står på side 2
+  const kort = await læsSlutKort(side, 'solsystem');
+  tjek('"Det så du": kortet med kernesætningen, opsamlingen og tre veje, ✓ i "Din fremgang", og skalaen er tilbage i "Pustet op"', kort.ok && kort.side1.tekst.includes(OVERBLIK.kernesætning)
+    && kort.side2.tekst.includes(OVERBLIK.opsamling.betydning) && kort.veje.length === 3 && Boolean(fremgang.forløb?.overblik?.taget), JSON.stringify({ ok: kort.ok, veje: kort.veje }));
   // Vejen "Besøg en planet"
-  await klik('.fl-vej.primær');
+  await side.click('#solsystem .tur-slut .fl-vej.primær');
   await vent((fl, t) => t.flyver()); // (kameraet flyver hjem, når panelerne er tilbage)
   await vent((fl, t) => !t.flyver());
   // (Merkur har sit eget besøg fra MP2, så den er ikke mat og siger ikke "senere" længere)
