@@ -5,7 +5,7 @@
 // de 350 billeder), "Det så du" med kernesætning A og vejene, og "Leg frit" (laboratoriets bladring med etapen "Landet" og
 // kontakten "Huygens' kamera"), lyset under turen (scenens fælles lys slukket) og konsollen er uden fejl.
 import { statSync, readFileSync } from 'node:fs';
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { FALDSKÆRM_KM, NED_S, LYSTID_S, SE_JORDEN_KM, VENT_KM, LAMPE_KM, BILLEDER, KREDIT, ETAPER, SIDE, JORDEN, KANALER, STRIMMEL, højdeVed, tidVed, billedeVed, urTekst, skærmVed } from '../js/data/maaner/landhuygens.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { SIDER as SATURN } from '../js/data/sider/saturn.js';
@@ -174,14 +174,17 @@ if (!process.argv.includes('--uden-browser')) {
   // tur ikke er taget)
   await klik('.fl-næste');
   await vent((t) => t.fase() === 'slut');
-  const veje = await side.$$eval('#solsystem .forløb-linje .fl-vej', (v) => v.map((b) => ({ t: b.textContent, p: b.classList.contains('primær') })));
-  const slutTekst = await side.textContent('#solsystem .forløb-linje');
-  tjek('"Det så du": kernesætning A, Christiaan Huygens fandt Titan i 1655, og vejene (bogen primær, Titan, Leg frit og Under isen)', (await side.textContent('#solsystem .forløb-linje .fl-tekst')) === LAND_MED_HUYGENS.kernesætning
+  // "Det så du" er kortet midt i scenen i to sider (opsamlingen, M8), og vejene og slutTekst står på side 2
+  await side.waitForTimeout(400);
+  const kort = await læsSlutKort(side, 'solsystem');
+  const veje = await side.$$eval('#solsystem .tur-slut .fl-vej', (v) => v.map((b) => ({ t: b.textContent, p: b.classList.contains('primær') })));
+  const slutTekst = kort.lille;
+  tjek('"Det så du": kortet med kernesætning A og opsamlingen, Christiaan Huygens fandt Titan i 1655, og vejene (bogen primær, Titan, Leg frit og Under isen)', kort.ok && kort.side1.tekst.includes(LAND_MED_HUYGENS.kernesætning)
     && /1655 af Christiaan Huygens/.test(slutTekst) && veje.length === 4 && veje[0].p && /fandt Titan/.test(veje[0].t) && veje.some((v) => v.t.startsWith('Leg frit')) && veje.some((v) => v.t.startsWith('Under isen')), JSON.stringify(veje));
 
   // Laboratoriet: billedet fra jorden med ✕, bladring mellem etaperne med "Landet", kontakten "Huygens' kamera" og
   // "Slip Huygens" ved Cassini
-  await side.click('#solsystem .forløb-linje .fl-vej:has-text("Leg frit")');
+  await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
   await spol(0.5);
   const lab = await f((t) => ({ jorden: t.jorden(), etape: t.etape(), kanaler: t.kanaler().vist }));

@@ -2,7 +2,7 @@
 // passer med regningen, det starter første gang med kun scenen, urene og linjen, figurerne følger alderen, A1 ender med 14 og
 // 94, "Dit ur" i A2 holder rejsen stille, A3 kræver begge farter, Så kommer før "Det så du", vejene virker, og forløbet kan
 // startes igen fra hjælpen og fra linket ?forloeb=rejsen-i-tid#kosmos.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { REJSEN_I_TID } from '../js/data/forloeb/tid.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -112,16 +112,19 @@ await page.screenshot({ path: `${UD}/a3-saa.png` });
 // "Det så du": kernesætningen, de tre veje, ✓ i fremgangen, "Er det målt?" og "Leg frit"
 await page.click('#kosmos .forløb-linje [data-nav="næste"]');
 await fase('slut');
-const veje = await E(() => [...document.querySelectorAll('#kosmos .fl-vej')].map((x) => x.textContent.replace(/ ›$/, ''))); // "›" sættes på af klodsen
+// "Det så du" er kortet midt i scenen i to sider (opsamlingen, M8), og vejene står på side 2
+await page.waitForTimeout(400);
+const kort = await læsSlutKort(page, 'kosmos');
+const veje = kort.veje.map((x) => x.replace(/ ›$/, '')); // "›" sættes på af klodsen
 const taget = await E(() => Boolean(JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').forløb?.['rejsen-i-tid']?.taget));
 tjek('"Det så du": kernesætningen, vejene "Hvordan kan det ske?", "Leg frit" og "Er det målt?", og forløbet er taget',
-  (await tekst()).startsWith('Flyver man næsten med lysets fart') && veje.join('|') === 'Næste tur: Hvordan kan det ske?|Leg frit|Er det målt?' && taget, JSON.stringify({ veje, taget }));
+  kort.ok && kort.side1.tekst.includes('Flyver man næsten med lysets fart') && veje.join('|') === 'Næste tur: Hvordan kan det ske?|Leg frit|Er det målt?' && taget, JSON.stringify({ veje, taget, ok: kort.ok }));
 await page.screenshot({ path: `${UD}/slut.png` });
-await page.click('#kosmos .fl-vej >> nth=2');
+await page.click('#kosmos .tur-slut .fl-vej >> nth=2');
 tjek('"Er det målt?" viser kortet', (await E(() => atomlabTest.hvorfor.vist())) === HVORFOR.tidMaalt.spørgsmål);
 // Vejen "Hvordan kan det ske?" starter forløb 2 (jeres valg 13. november 2026). Springes det over, er Styr og
 // panelerne tilbage (som efter "Leg frit")
-await page.click('#kosmos .fl-vej >> nth=0');
+await page.click('#kosmos .tur-slut .fl-vej >> nth=0');
 await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.kørerForløb?.() === 'hvordan-kan-det-ske', null, { timeout: 10000 });
 tjek('"Hvordan kan det ske?" starter forløb 2 i fænomenet af samme navn', (await page.textContent('#kosmosNavn')) === 'Hvordan kan det ske?' && (await E(() => atomlabTest.kosmos.fænomen().forløb.trin())) === 'kast');
 await page.click('#kosmos .forløb-linje [data-nav="spring"]');

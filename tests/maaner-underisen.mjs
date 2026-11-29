@@ -5,7 +5,7 @@
 // styrer højden, og højt oppe flyver Cassini igennem igen, og tavlen: et kort på en forkert række glider selv hen til den
 // rigtige), trin 5 (Liv), "Det så du" og "Leg frit" (laboratoriets kontakter og valget af
 // måne i bjælken), og konsollen er uden fejl.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { EUROPA, ENCELADUS, FELT, lagVed, lagGrænser, isBundSyd, feltVed, ekstraFelt, SIDE } from '../js/data/maaner/underisen.js';
 import { KORT, RÆKKER, FARVER, MÅNER, SELV, feltFarve, tavlensFarver, kortEfter } from '../js/data/maaner/tavle.js';
 import { UNDER_ISEN } from '../js/data/forloeb/under-isen.js';
@@ -198,9 +198,12 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('trin 5: Liv er grå for begge måner, og et tryk viser "Ikke fundet"', (await f((t) => t.tavle().liv && t.tavle().farver.europa.liv === 'ukendt' && t.tavle().farver.enceladus.liv === 'ukendt')) && /Ingen har endnu kunnet se efter/.test(await side.textContent('#solsystem .tv-linje')));
   await klik('.fl-næste');
   await vent((t) => t.fase() === 'slut');
-  const veje = await side.$$eval('#solsystem .forløb-linje .fl-vej', (v) => v.map((b) => b.textContent));
-  tjek('"Det så du": den valgte kernesætning og fire veje (Flyv gennem fontænen, fontænerne ved Saturn, Leg frit, Tag turen igen)', (await side.textContent('#solsystem .forløb-linje .fl-tekst')) === UNDER_ISEN.kernesætning && veje.length === 4 && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Leg frit')), veje.join());
-  await side.click('#solsystem .forløb-linje .fl-vej:has-text("Leg frit")');
+  // "Det så du" er kortet midt i scenen i to sider (opsamlingen, M8), og vejene står på side 2
+  await side.waitForTimeout(400);
+  const kort = await læsSlutKort(side, 'solsystem');
+  const veje = kort.veje;
+  tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og fire veje (Flyv gennem fontænen, fontænerne ved Saturn, Leg frit, Tag turen igen)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 4 && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Leg frit')), veje.join());
+  await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
   await spol(1);
   const styr = await side.evaluate(() => window.atomlabTest.solsystem.styr().map((s) => s.navn));
