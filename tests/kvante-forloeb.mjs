@@ -175,10 +175,15 @@ await næste();
 await trin('boelgen');
 const f6 = await T(() => ({ v: atomlabTest.kvante.valg(), n: atomlabTest.kvante.antal(), målt: atomlabTest.kvante.målt().tekst }));
 await page.click('#kvante .fl-gæt >> nth=1');
-for (let i = 0; i < 3; i++) await page.click('#kvante .fl-handling[data-knap="skydEn"]');
-const kø6 = await T(() => atomlabTest.kvante.puls());
-await spol(0.6);
-const midt6 = await T(() => ({ n: atomlabTest.kvante.antal(), puls: atomlabTest.kvante.puls() }));
+// (De tre tryk, spolingen og aflæsningen i ét kald: Kvantefysik har ingen pause, og mellem to kald går spillets tid i
+// rigtig tid, så pakken kunne nå frem under belastning, før testen så efter. Åbne punkter, 29. november 2026)
+const { kø6, midt6 } = await T(() => {
+  const a = atomlabTest.kvante;
+  for (let i = 0; i < 3; i++) document.querySelector('#kvante .fl-handling[data-knap="skydEn"]').click(); // (linjen tegnes igen efter hvert tryk)
+  const kø6 = a.puls();
+  a.spol(0.6);
+  return { kø6, midt6: { n: a.antal(), puls: a.puls() } };
+});
 await page.screenshot({ path: `${UD}/6-boelgen.png` });
 await spol(9);
 await fase('så');

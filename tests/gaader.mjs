@@ -213,7 +213,8 @@ const nySide = async (opsætning, hash) => {
   await page.waitForFunction(() => window.atomlabTest, null, { timeout: 20000 });
   return { page, ctx };
 };
-const vent = (page, f, a, ms = 8000) => page.waitForFunction(f, a, { timeout: ms }).then(() => true, () => false);
+// (polling: 100, for standarden tjekker kun, når siden tegner et billede, og under belastning kan der gå sekunder imellem)
+const vent = (page, f, a, ms = 8000) => page.waitForFunction(f, a, { timeout: ms, polling: 100 }).then(() => true, () => false);
 const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window.atomlabTest?.gaader?.skinne()?.vist();
 
 {
@@ -309,8 +310,11 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   // "Næste gåde ›" flyver ud, glider et skridt og ind i den næste større gåde
   await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 3; i++) { g.gæt(0); g.næste(); } });
   await page.click('#gaadeTrin [data-naeste-gaade]');
-  const næste = await vent(page, () => atomlabTest.gaader.vist()?.id === 'moerktstof', null, 15000);
-  tjek('"Næste gåde ›" flyver ud og ind i den næste større gåde (mørkt stof)', næste);
+  // (Turen ud, et skridt og ind tager ca. 3,9 s spiltid, mindst ca. 80 billeder, fordi dt højst er 0,05 s. Testbrowseren
+  // tegner 2-4 billeder i sekundet, og under belastning kan et billede tage over et halvt sekund: grænsen er 60 s.)
+  const næste = await vent(page, () => atomlabTest.gaader.vist()?.id === 'moerktstof', null, 60000);
+  tjek('"Næste gåde ›" flyver ud og ind i den næste større gåde (mørkt stof)', næste,
+    næste ? '' : JSON.stringify(await T(() => { const s = atomlabTest.gaader.skinne(); return { vist: atomlabTest.gaader.vist(), fokus: s?.fokus(), pos: s?.pos(), zoom: s?.zoom(), flyver: s?.flyver() }; })));
 
   // "Se det selv" åbner Sort hul i Kosmos, og knappen i teksten dér åbner kortet igen
   await T(() => atomlabTest.gaader.visGåde('sorthul'));

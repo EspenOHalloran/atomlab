@@ -47,8 +47,10 @@ const bjælke = (s) => s.evaluate(() => {
   // Stå på Mars: lagene forsinkes, og bjælken tæller MB
   await s.route('**/billeder/solsystem/landskab/**', async (r) => { await vent(2500); await r.continue(); });
   await s.evaluate(() => atomlabTest.solsystem.fænomen().ståPå('naukluft'));
-  await s.waitForFunction(() => /Henter landskabet/.test(document.querySelector('.hentebjaelke.vist')?.textContent ?? ''), null, { timeout: 8000, polling: 100 }).catch(() => {});
-  const land = await bjælke(s);
+  // (MB ses først, når størrelsen på alle billederne kendes, dvs. når det første svar er kommet, og forsvinder igen et
+  // øjeblik, når de næste billeder går i gang. Derfor bruges den tekst, ventetiden så. Under belastning tager det over 8 s.)
+  const land = await s.waitForFunction(() => { const x = document.querySelector('.hentebjaelke.vist')?.textContent ?? ''; return /Henter landskabet .* MB/.test(x) ? x : null; }, null, { timeout: 30000, polling: 100 })
+    .then((h) => h.jsonValue(), () => bjælke(s));
   tjek(`Stå på Mars: bjælken viser landskabet og MB ("${land}")`, /Henter landskabet .* af [\d,]+ MB/.test(land ?? ''));
   await s.screenshot({ path: `${UD}/landskab-henter.png` });
   await s.evaluate(() => atomlabTest.solsystem.fænomen().hop());
@@ -80,17 +82,19 @@ const bjælke = (s) => s.evaluate(() => {
   await s.evaluate(() => atomlabTest.solsystem.vælg('formoerkelser'));
   await s.waitForFunction(() => /Henter Jorden/.test(document.querySelector('.hentebjaelke.vist')?.textContent ?? ''), null, { timeout: 8000, polling: 100 }).catch(() => {});
   tjek(`Jorden: bjælken ses ("${await bjælke(s)}")`, /Henter Jorden/.test((await bjælke(s)) ?? ''));
-  const mørk = await s.evaluate(async () => (await import('/js/kosmos/jorden.js')).synlighed());
+  // (waitForFunction venter ikke på en async funktion: et Promise tæller som sandt. Derfor hentes modulet først.)
+  await s.evaluate(async () => { window.jordenModul = await import('/js/kosmos/jorden.js'); });
+  const mørk = await s.evaluate(() => jordenModul.synlighed());
   tjek('Jorden: kuglen er mørk, mens dagbillederne hentes (ikke det tegnede kort)', mørk.jorden.length > 0 && mørk.jorden.every((v) => v === 0), JSON.stringify(mørk));
   await s.screenshot({ path: `${UD}/jorden-henter.png` });
-  await s.waitForFunction(async () => (await import('/js/kosmos/jorden.js')).synlighed().jorden.every((v) => v === 1), null, { timeout: 20000, polling: 200 }).catch(() => {});
-  const lys = await s.evaluate(async () => (await import('/js/kosmos/jorden.js')).synlighed());
+  await s.waitForFunction(() => jordenModul.synlighed().jorden.every((v) => v === 1), null, { timeout: 20000, polling: 200 }).catch(() => {});
+  const lys = await s.evaluate(() => jordenModul.synlighed());
   tjek('Jorden: kortet er tonet ind', lys.jorden.every((v) => v === 1) && lys.måne.every((v) => v === 1), JSON.stringify(lys));
   tjek('Jorden: bjælken er væk igen', !(await bjælke(s)));
   // Anden gang ligger billederne klar: ingen toning og ingen bjælke
   await s.evaluate(() => atomlabTest.solsystem.vælg('aarstider'));
   await s.waitForTimeout(300);
-  const igen = await s.evaluate(async () => (await import('/js/kosmos/jorden.js')).synlighed());
+  const igen = await s.evaluate(() => jordenModul.synlighed());
   tjek('Jorden anden gang: ses med det samme', igen.jorden.at(-1) === 1, JSON.stringify(igen));
   tjek('Jorden: ingen konsolfejl', fejl.length === 0, fejl.join('\n'));
   await s.context().close();

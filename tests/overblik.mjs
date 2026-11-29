@@ -90,11 +90,18 @@ if (!process.argv.includes('--uden-browser')) {
   await f((t) => t.spol(1));
   const d1 = await f((t) => t.dato());
   tjek('et fuldt træk i spole-skyderen er ét år', Math.abs((d1 - d0) / 864e5 - 365.25) < 2, `${(d1 - d0) / 864e5} døgn`);
-  await f((t) => t.tempo(3));
-  await side.evaluate(() => window.atomlabTest.solsystem.spol(1));
-  const d2 = await f((t) => t.dato());
-  tjek('⏩ tre gange: ti år i sekundet', Math.abs((d2 - d1) / (365.25 * 864e5) - 10) < 1, `${(d2 - d1) / (365.25 * 864e5)} år`);
-  await f((t) => t.tempo(0));
+  // ⏩, spoling og aflæsning i ét kald: Mellem to kald tegner siden videre med ⏩ (ti år i sekundet), og under
+  // belastning kan det være et år ekstra (Åbne punkter, 29. november 2026)
+  const år = await side.evaluate(() => {
+    const s = window.atomlabTest.solsystem, t = s.fænomen();
+    t.tempo(3);
+    const fra = t.dato();
+    s.spol(1);
+    const til = t.dato();
+    t.tempo(0);
+    return (til - fra) / (365.25 * 864e5);
+  });
+  tjek('⏩ tre gange: ti år i sekundet', Math.abs(år - 10) < 1, `${år} år`);
   await f((t) => t.sætDato(Date.UTC(2300, 0, 1)));
   tjek('datoen stopper ved 2100', new Date(await f((t) => t.dato())).getUTCFullYear() === 2100);
   await f((t) => t.iDag());

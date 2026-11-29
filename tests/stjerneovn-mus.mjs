@@ -69,7 +69,7 @@ await page.waitForTimeout(500);
 await T(() => { atomlabTest.fusion.temperatur(15); });
 const stat = await T(() => {
   const f = atomlabTest.fusion;
-  const res = { første: 0, anden: 0, n: 0, flyt: [], flytSigt: [] };
+  const res = { første: 0, anden: 0, n: 0, flyt: [], flytSigt: [], før: { rejse: f.rejse(), demo: f.demo(), pause: f.pause(), valgt: f.valgt(), protoner: f.partikler().filter((p) => p.type === 'p').length, guide: document.querySelector('.guide-boble, .guide')?.textContent?.slice(0, 60) ?? null } };
   for (let i = 0; i < 40; i++) {
     const ps = f.partikler().filter((p) => p.type === 'p' && !(p.kastet > 0));
     const p = ps[Math.floor(Math.random() * ps.length)];
@@ -100,7 +100,7 @@ const stat = await T(() => {
   res.under13 = res.flyt.filter((d) => d < 13).length / res.flyt.length;
   return res;
 }).catch((e) => ({ fejl: e.message }));
-console.log('Statistik:', JSON.stringify({ n: stat.n, første: stat.første, anden: stat.anden, medianFlyt: stat.medianFlyt?.toFixed(1), medianFlytSigt: stat.medianFlytSigt?.toFixed(1), gammelRamt: stat.under13?.toFixed(2), sigteFaktor: stat.sigteFaktor?.toFixed(2) }));
+console.log('Statistik:', JSON.stringify({ fejl: stat.fejl, før: stat.før, n: stat.n, første: stat.første, anden: stat.anden, medianFlyt: stat.medianFlyt?.toFixed(1), medianFlytSigt: stat.medianFlytSigt?.toFixed(1), gammelRamt: stat.under13?.toFixed(2), sigteFaktor: stat.sigteFaktor?.toFixed(2) }));
 tjek('tiden går langsomt, mens man sigter', stat.sigteFaktor < 0.25, stat.sigteFaktor);
 tjek('første klik rammer oftere end før', stat.første / stat.n > stat.under13, `${stat.første}/${stat.n} mod ${stat.under13}`);
 tjek('andet klik rammer næsten altid', stat.anden / stat.n >= 0.85, `${stat.anden}/${stat.n}`);
