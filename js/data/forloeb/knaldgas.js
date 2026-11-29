@@ -40,8 +40,9 @@ export const KNALDGAS_1 = {
         ],
       },
       gør: 'Tryk på Gnist, og følg tallet øverst.',
-      så: 'Gnisten rev ét H₂ over. De frie atomer rev de næste over, og sådan gik kæden videre, til alt var vand.',
-      ord: [],
+      // Så slutter med navnet (B20, B11)
+      så: 'Gnisten rev ét H₂ over, og de frie atomer rev de næste over, til alt var vand. Det er en kædereaktion.',
+      ord: ['kaedereaktion'],
     },
     {
       id: 'varme',
@@ -56,6 +57,9 @@ export const KNALDGAS_1 = {
       gør: 'Tryk på Vis regnskabet, og se måleren nederst.',
       fokus: 'maaler', // boksen står lidt højere, så måleren nederst ikke dækker den (js/knaldgas.js, FOKUS)
       så: 'At bryde H₂ og O₂ kostede energi, men vandets bindinger gav mere tilbage. Forskellen, 10 eV, blev til fart: varme.',
+      // Det svære (B20): hvordan energien fra en binding bliver til varme. Det nye molekyle ryster og lyser i boksen
+      mereSpørg: 'Hvordan bliver forskellen til fart?',
+      mere: 'Når to atomer binder sig, suser de mod hinanden, ligesom en bold, der falder, og det nye molekyle ryster. Når det støder ind i de andre, deler det rystelsen ud som fart. Varme er netop, at molekylerne farer hurtigere rundt.',
       ord: ['elektronvolt'],
     },
   ],

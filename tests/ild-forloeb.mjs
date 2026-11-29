@@ -3,7 +3,7 @@
 // (lyset pustes ud, tændstikken i røgen tænder det gennem røgen, og et tryk på vægen giver et vink), trin 2 (skeen dugger),
 // trin 3 (luppen: 12 atomer før og efter, tælleren), trin 4 (kredsløbet og pustet), "Det så du" med kernesætningen og
 // tre veje, ✓ i "Din fremgang", "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op.
-import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -22,6 +22,11 @@ tjek('teksterne: 4 trin og "Det så du", Spørg ≤ ca. 15 ord, Så ≤ ca. 20 o
   ILD_1.trin.length === 4 && !lange.length && !mangler.length && ILD_1.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length === 3
   && /bytter partnere/.test(ILD_1.kernesætning) && FORLØB.includes(ILD_1) && HVORFOR.ildGul?.svar && ILD_1.før?.id === 'molekyler',
   JSON.stringify({ lange: lange.map((t) => t.id), mangler }));
+
+// B20 (29. november 2026): alle gæt har et svar, og byttet af partnere (trin 3) har "Hvorfor …?" med højst tre sætninger
+const b20 = ILD_1.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+tjek('B20: alle gæt har et svar, og trin 3 har sit "Hvorfor …?" (mereSpørg og højst tre sætninger i mere)',
+  !b20.length && ILD_1.trin.find((t) => t.id === 'atomer').mere, b20.map((t) => t.id).join(', '));
 
 // ---------- I browseren ----------
 const ctx = await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
@@ -43,6 +48,10 @@ const paneler = await T(() => [...document.querySelectorAll('#ild .side-panel')]
 tjek('turen starter af sig selv første gang, med linket til "Når atomer mødes" og uden panelerne', førLink && paneler, JSON.stringify({ førLink, paneler }));
 
 // Trin 1: lyset pustes ud, et tryk på vægen giver et vink, og tændstikken i røgen tænder lyset gennem røgen
+// Skiltene i scenen (B20) har samme ord som gør ("Før tændstikken ind i røgen, et stykke over vægen")
+const skilte1 = await T(() => atomlabTest.ild.forløb.skilte());
+tjek('trin 1: skiltene "Tændstikken" og "Vægen" står i scenen, inden for den og ikke oven i hinanden (B20, B18)',
+  skilte1.map((x) => x.tekst).join() === 'Tændstikken,Vægen' && skilte1.every((x) => x.inden && x.fri), JSON.stringify(skilte1));
 await page.click('#ild .fl-gæt >> nth=1');
 // Lyset bliver pustet ud efter ca. 1,8 s (en timer), og pustet spoles frem
 await page.waitForFunction(() => atomlabTest.ild.tilstand().hændelse === 'pust', null, { timeout: 10000, polling: 100 });
@@ -67,7 +76,9 @@ await page.click('#ild .fl-gæt >> nth=1');
 await T(() => { const a = atomlabTest.ild; a.flytVærktøj(0, 3.6); a.spol(2); });
 await fase('så');
 const ske = await T(() => atomlabTest.ild.tilstand().ske);
-tjek('trin 2: den kolde ske over flammen dugger', ske.dug > 0.6 && ske.zone === 'over', JSON.stringify(ske));
+const skilte2 = await T(() => atomlabTest.ild.forløb.skilte());
+tjek('trin 2: den kolde ske over flammen dugger, og under Så står skiltet "Dug: små dråber vand" ved skeen', ske.dug > 0.6 && ske.zone === 'over'
+  && skilte2.length === 1 && skilte2[0].tekst === 'Dug: små dråber vand' && skilte2[0].inden, JSON.stringify({ ske, skilte2 }));
 
 // Trin 3: luppen, tre O₂ og tælleren
 await næste();
