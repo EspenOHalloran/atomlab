@@ -9,6 +9,7 @@
 | Fil | Beskriver |
 |---|---|
 | [kode/faelles.md](kode/faelles.md) | `index.html`, `LICENSE`, `style.css`, `skaerme.js` (listen over delene og hentningen efter behov), `gaa.js`, `main.js`, `scene3d.js`, `guide.js`, `lag.js`, `pause.js`, `kontakt.js`, `ordforklaring.js`, `effekter.js`, `fremgang.js`, `forfra.js`, `lyd.js`, `beskeder.js`, `fuldskaerm.js`, `maaler.js` (måleren, `?maal`), `js/data/hvorfor.js`. |
+| [kode/faelles-2.md](kode/faelles-2.md) | Del 2 af de fælles moduler: `effekter.js`, `fremgang.js`, `karrusel.js`, `forfra.js`, `lyd.js`, `beskeder.js`, `rejseskilt.js`, `hentning.js`, `maaler.js` (måleren) og `fuldskaerm.js`. |
 | [kode/kvalitet.md](kode/kvalitet.md) | Kvalitetstrinnet på touch (`scene3d.js`: Basis og Høj, `sætTrin`, `vælgKvalitet`, den automatiske måling og `høj: true` i `SKÆRME`). |
 | [kode/krogskygge.md](kode/krogskygge.md) | Skygge i krogene (ambient occlusion, G4: `krogskygge.js` med `GTAOPass` i Værkstedet, saltkrystallen og Reaktorens kerne). |
 | [kode/atom.md](kode/atom.md) | Atomet (`atom.js`): kernen, elektronskallerne, elektronskyen, udgaverne af atomet og G3's bløde kugler og glimt (bruges af Værkstedet, Det periodiske system og Reaktoren). |
@@ -28,6 +29,7 @@
 | [kode/gaader-scener.md](kode/gaader-scener.md) | Gådernes scener: `antistof.js`, `moerktstof.js`, `liv.js`, `planet9.js` og `storfoto.js` i `js/gaader/`, og `js/data/exoplaneter.js` og `js/data/planet9.js`. |
 | [kode/data.md](kode/data.md) | `js/data/`: opgaver, faenomener, molekyler, molekyler-byg, knaldgas, orbitaler, fakta, grundstoffer, himmel, solbane, solen, skygge, landkort, kerne, citater, isotoper. |
 | [kode/kosmos.md](kode/kosmos.md) | Den fælles skal (`faenomenskaerm.js`: siden, bjælken, Styr-boksen, tidsknappen), `kosmos.js`, `js/kosmos/*.js`, det sorte hul (linsen og `skygge-sort.js`), `sideknap.js`, `js/kosmos/faelles.js`, Formørkelser, `js/kosmos/jorden.js`, "Nyt fænomen". |
+| [kode/kosmos-2.md](kode/kosmos-2.md) | Del 2 af Kosmos: `js/kosmos/*.js` (fænomenerne), Sort hul og Betelgeuse, `sideknap.js`, `kosmos/faelles.js`, Formørkelser, `kosmos/jorden.js` og Tid og rum. |
 | [kode/tid.md](kode/tid.md) | Tid og rum: Rejsen i tid (`js/kosmos/tid.js`, `js/data/tid.js`), "Hvorfor går tiden langsommere?" (`js/kosmos/tidhvorfor.js`), det fælles lysur (`js/kosmos/lysur.js`), forløbet "Rejsen i tid" (`js/data/forloeb/tid.js`) og figurerne (`js/kosmos/tidfigur.js`). |
 | [kode/saturn.md](kode/saturn.md) | Saturn (`js/kosmos/saturn.js`): ringene, de seks måner, træet, flybyen, kortene, månernes form (S3) og testadgangen. |
 | [kode/solsystem.md](kode/solsystem.md) | `solsystem.js`, Solen, Jorden, `js/solsystem/` (hent, shadere, planet, ringe, nordlys, rejse, flyby, navne …), `js/data/sider/`, `js/data/ringe.js`. |
@@ -46,3 +48,4 @@
 | [kode/opdagelser-einstein.md](kode/opdagelser-einstein.md) | Einsteins bog i Opdagelserne: forsiden (E1) med vignetten `lommeurTegning` i `js/bog.js` (lommeuret og lysglimtet), `js/data/opdagelser/einstein.js`, skriften Old Standard i `fonts/` og de nye stilfelter `titelSkala`, `rygTekst` og `rygGlød`, turen (E2) og opslag af slags `ligning` (E3) i `js/bog-ligning.js` med siden som skanning eller sat tekst, "Led for led" og "Regn selv" |
 | [kode/gemte-data.md](kode/gemte-data.md) | Alt, der gemmes i localStorage. Nye gemte data skrives her. |
 | [kode/testadgang.md](kode/testadgang.md) | `window.atomlabTest` (`?test`): listen over, hvad testene kan spole, fryse og læse. |
+| [kode/testadgang-2.md](kode/testadgang-2.md) | Del 2 af `atomlabTest`: Rejsen i tid, Molekyler ("Del elektroner"), Liv, Begyndelsen, Ild, måleren, Betelgeuse og Kvantefysik. |

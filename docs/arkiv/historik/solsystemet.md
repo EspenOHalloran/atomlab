@@ -1,5 +1,11 @@
 # Historik: Solsystemet og Kosmos
 
+Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter):
+
+**Før det:** Saturn S3b (formen på Mimas, Tethys, Dione og Rhea), Saturn S3 (Enceladus' form), Mars ekstra 2 (stenene), Mars ekstra 1 (Nordpolen), Pluto MP4 (Merkur og Pluto er færdige), turen ned til Venera 13, Merkur MP1-MP2, Pluto MP3, Venus V1-V5, feedbacken fra prøven 16. november, overblikket trin 1-4, G1 trin 1-3 (måleren, frigivelsen og Stå på Mars lettere på tablet), Uranus og Neptun og Jupiter. Se [historikken](../arkiv/historik/solsystemet.md).
+
+**Lavet af et andet spor (22. november 2026, Videnskabsfolkene E5, aftalt med orkestratoren):** Rumtid har fået én knap mere i `videre` i `js/kosmos/rumtid.js`: "Einsteins egen side fra 1915" (`opdagelser:einstein:tyngden`), som åbner Einsteins bog ved "1915: Tyngden". Ingen ny tekst i panelet.**Lavet af et andet spor (28. november 2026, Videnskabsfolkene R3, intet kørte i Solsystemet):** Jupiter → Månerne har fået emnet "Hvordan ved man, at lyset bruger tid?" med "Læs Rømers bog ›" i `js/data/sider/jupiter.js`, og "Om Rømer" sender til `solsystem:jupiter:maaner`. Rettet i `js/kosmos/jupiter.js`: Et link til et sted (fx Månerne) blev sendt tilbage til hele Jupiter i første billede. Nu står kameraet ved stedet.
+
 **Lavet (27. november 2026): Faktagrundlaget for Mørkt stof og "Mørkt, anti og ukendt"** (køreplanen nr. 8, startet af orkestratoren, kun dokumenter): [fakta-moerkt-anti-ukendt.md](../../fakta-moerkt-anti-ukendt.md). Tallene (Planck 2018: 4,9, 26,4 og 68,5 %, så "ca. 5, 27 og 68 %" holder), de syv begreber side om side (Hvad er det? Findes det? Hvordan mærkes det?), fakta til fænomenet (galaksen, lysbøjningen og mindretallet med MOND) og et forslag til jeres bekymring om for mange begreber. Vigtigt: Gåden "Hvad er mørkt stof?" har allerede galaksen og lysbøjningen i 3D (G4d), så forslaget genbruger den i Kosmos. Jeres svar 28. november 2026: A til alle fire.
 
 **Lavet (20. november 2026): Venus, "Ned gennem skyerne" med længere tid og bladring** (jeres svar 20. november 2026 i [aabne-punkter.md](aabne-punkter.md)). Status: **venter på jeres prøve** (se "Ikke afprøvet").

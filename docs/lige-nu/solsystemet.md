@@ -6,7 +6,6 @@
 
 **Jeres beslutning (18. november 2026, jeres ønske via orkestratoren):** Mars gøres færdig nu, før Månen og ønskerne fra 17. november. Først rettelsen ovenfor, så "Mars ekstra" med et go pr. del: 1) Nordpolen tæt på (M7b-pol), 2) sten og terræn i Stå på Mars (M8c del 3), 3) Curiosity som 3D-model (M8c del 2) og 4) lyset (L2, kræver en session på jeres pc). Planen og en prompt pr. del står i [prompt-mars-ekstra.md](../prompt-mars-ekstra.md).
 
-**Før det:** Saturn S3b (formen på Mimas, Tethys, Dione og Rhea), Saturn S3 (Enceladus' form), Mars ekstra 2 (stenene), Mars ekstra 1 (Nordpolen), Pluto MP4 (Merkur og Pluto er færdige), turen ned til Venera 13, Merkur MP1-MP2, Pluto MP3, Venus V1-V5, feedbacken fra prøven 16. november, overblikket trin 1-4, G1 trin 1-3 (måleren, frigivelsen og Stå på Mars lettere på tablet), Uranus og Neptun og Jupiter. Se [historikken](../arkiv/historik/solsystemet.md).
 
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).
@@ -20,4 +19,3 @@
 5. **Jeres ønsker 17. november 2026 (ikke planlagt endnu):** Rumrejsen (tyngdekraftsspillet, den oprindelige idé), Planet X/9, et stop ved asteroidebæltet og landing og udforskning på månerne med betingelser for liv. Står i [ideer.md](../ideer.md). Venter på rækkefølge og go.
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).
-**Lavet af et andet spor (22. november 2026, Videnskabsfolkene E5, aftalt med orkestratoren):** Rumtid har fået én knap mere i `videre` i `js/kosmos/rumtid.js`: "Einsteins egen side fra 1915" (`opdagelser:einstein:tyngden`), som åbner Einsteins bog ved "1915: Tyngden". Ingen ny tekst i panelet.**Lavet af et andet spor (28. november 2026, Videnskabsfolkene R3, intet kørte i Solsystemet):** Jupiter → Månerne har fået emnet "Hvordan ved man, at lyset bruger tid?" med "Læs Rømers bog ›" i `js/data/sider/jupiter.js`, og "Om Rømer" sender til `solsystem:jupiter:maaner`. Rettet i `js/kosmos/jupiter.js`: Et link til et sted (fx Månerne) blev sendt tilbage til hele Jupiter i første billede. Nu står kameraet ved stedet.

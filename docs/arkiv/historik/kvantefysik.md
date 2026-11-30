@@ -1,5 +1,15 @@
 # Historik: Kvantefysik
 
+Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter):
+
+1. ✅ **PR 1, delen og bænken med laboratoriet** (20. november 2026, status "prøve"): kilden, væggen med de to sprækker (et tryk lukker en sprække), bagvæggen med prikkerne, måleren med to lamper og vandet med bølgerne. Venstre panel med fem valg (Skyd med, Sprækker, Afstand, Fart og Måler), og under "Flere indstillinger" bredden og "Vis bølgen". Tre "Hvorfor?"-kort og tre nye ord. Faktatjekket står i [fakta-kvantefysik/faktatjek-baenk.md](../fakta-kvantefysik/faktatjek-baenk.md).
+
+2. ✅ **PR 2, turen "Prikker bliver til striber"** (20. november 2026): de fem trin og "Det så du" med Forløb-klodsen (ringen med "Her: n" i trin 4, lamperne i trin 5), "↻ Tur", at turen starter selv første gang, "Din fremgang" (fjern `kvante` fra `UDEN_FREMGANG` i testen `karrusel`) og tre veje.
+
+3. ✅ **PR 3, "Større …" og Gåde-kortet "Hvor stopper kvanteverdenen?"** (20. november 2026): molekylet med 2.000 atomer, klumpen med over 7.000 atomer (januar 2026, kilde og dato tjekkes ekstra grundigt) og fodbolden. Kortet med fortolkningerne kun under "For nørder", lyset på skinnen og en knap til bænken. Links: "Se det selv" under `HVORFOR.orbitaler` og fotonen i Ordbogen.
+
+M4 (fokus og mærkerne, 29. november 2026) er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
+
 *Det forrige "Senest lavet" fra [lige-nu/kvantefysik.md](../../lige-nu/kvantefysik.md), nyeste først.*
 
 **Rettelserne i forløb 1 efter prøven (28. november 2026, Opus xhigh, alle syv, [proeven-svar-2026-11.md](../../proeven-svar-2026-11.md) afsnit 3):** (1) Et skilt øverst i midten af scenen viser, hvad der sendes nu, tælleren og den gule rings tal, og et skift kommer stort frem midt i scenen. (2) Med bølger i vand står der et kar med stille, blåt vand, en bølgemaskine og en gul ring med "Tryk på vandet". (3) Ringene fra hver sprække har hver sin farve, kun top møder top lyser, stiplede stille linjer og to skilte på vandet forklarer, hvorfor der kommer striber (kameraet ser vandet fra siden og oppefra), og trin 2 har en forklaring under Så (nyt felt `mere` i Forløb-klodsen). (4) Trin 4 siger "den gule ring på bagvæggen", og ringen pulserer. (5) Trin 4 forklarer bølgetop mod bølgedal (en halv bølge længere). (6) Trin 5: scenen står stille med striberne, måleren står slukket i scenen, gættene står alene, spørgsmålet er større og gættene gule (intet "?" foran, jeres svar). (7) To mærker langs bordet siger hele vejen "På vejen: en bølge (tegnes ikke/tegnet)" og "På bagvæggen: én prik". Tre nye regler i stilguiden (B12-B14) og et tjek i tjekliste D. Faktatjek i [faktatjek-rettelser.md](../../fakta-kvantefysik/faktatjek-rettelser.md). Testene: `kvante` 25 og `kvante-forloeb` 14 tjek.
