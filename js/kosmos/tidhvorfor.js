@@ -1302,7 +1302,7 @@ export default {
           if (stoppet) visTekst();
           if (sc2.trin4 && !sc2.målt && målFærdig()) målLagt();
         } else if (aktiv === 2) {
-          // B5: Bygen venter øverst, til man har gættet, ellers viser tælleren "Nåede ned" svaret under gættet (B13)
+          // B5: Bygen venter øverst, til man har gættet, ellers ser man myonerne gå i stykker (svaret) under gættet (B13)
           if (sc3.gæt) {
             if (kørerForløb() === HVORDAN_KAN_DET_SKE.id && forløbFase() === 'gæt') return;
             sc3.gæt = false;
