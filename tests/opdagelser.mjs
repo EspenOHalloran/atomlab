@@ -150,7 +150,9 @@ tjek('Tycho, Huygens, Rømer og Einstein er de byggede bøger, og delen står i 
   const trinMed = (id) => fl?.trin.find((x) => x.id === id);
   // Tommelfingeren forklarer parallakse (forskydning) første gang, og Jorden og Månen siger, hvad man skal kigge efter
   if (trinMed('tommel')?.gæt || !/parallakse \(forskydning\)/.test(trinMed('tommel')?.så) || !trinMed('tommel')?.ord.includes('parallakse')
-    || !trinMed('parallakse')?.gæt?.alene || !/hopper ikke/.test(trinMed('parallakse')?.gør) || !/Flyt Tycho/.test(trinMed('parallakse')?.gør)) fejlT.push('tommelfingeren og Månen');
+    || !trinMed('parallakse')?.gæt?.alene || !/Flyt Tycho/.test(trinMed('parallakse')?.gør) || !/Skift øje/.test(trinMed('tommel')?.gør)
+    // B20 (30. november 2026): "Kig efter: …" står som mærke under tegningen, ikke i gør, og parallaksen har sit "Hvorfor …?"
+    || fl.trin.some((x) => /Kig efter/.test(x.gør)) || !trinMed('parallakse')?.mereSpørg || !trinMed('parallakse')?.mere) fejlT.push('tommelfingeren og Månen');
   if (!/langt bag Månen/.test(fl?.kernesætning) || !/7° 55′/.test(trinMed('hoejt')?.så) || /samme nat/.test(JSON.stringify(fl))) fejlT.push('kernesætningen eller 7° 55′');
   if (t.OPSLAG.find((o) => o.id === 'fortaelling')?.slags !== 'scene' || t.FRI.kapitler.length !== 4 || !t.VEJE.veje.find((v) => v.igen)) fejlT.push('opslaget');
   const op = t.måling(t.højestVed(t.NY_STJERNE)), ned = t.måling(t.højestVed(t.NY_STJERNE) + 180);
@@ -601,17 +603,21 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('stien i fortællingen: scenen virker, mens man gætter, og under Så, forbi målet giver et vink, tæt på tæller, og gættet får sit eget svar',
     linse && halv.fase === 'gør' && /følge med Saturn/.test(svar) && legVidere && drejet, JSON.stringify({ halv, svar, legVidere, drejet, forbi, helt }));
   await page.click('.forløb-linje .fl-næste');
-  // Trin 4 (H3): bunkerne virker, mens man gætter. Et forkert bogstav tæller ikke, ANNULO lægges på plads, og resten af
-  // sætningen flyver på plads, til alle 62 bogstaver er brugt
+  // Trin 4 (H3): Mens man gætter, står Saturn uden arme i kikkerten, for bunkerne afslører svaret (B20, 30. november 2026).
+  // Et tryk på Saturn giver bunkerne (scenen virker også under gættet). Et forkert bogstav tæller ikke, ANNULO lægges på
+  // plads, og resten af sætningen flyver på plads, til alle 62 bogstaver er brugt
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'annulo');
+  const underGæt = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
+  await page.click('#opdBog .hs-lærred');
+  await vent(page, () => document.querySelectorAll('#opdBog .ag-bunke').length === 17);
   const forkert = await S(() => atomlabTest.opdagelser.scene().bogstav('c'));
   const efterForkert = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), ag: atomlabTest.opdagelser.scene().tilstand().anagram, kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent, bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
   for (const b of 'annulo') await S((b) => atomlabTest.opdagelser.scene().bogstav(b), b);
   const annulo = await fase('så');
   const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, ord: [...document.querySelectorAll('#opdBog .ag-ord')].map((o) => o.querySelector('.ag-latin').textContent).join(' '), så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
-  tjek('trin 4: 17 bunker i stedet for lærredet, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
-    !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
-    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
+  tjek('trin 4: Saturn uden arme under gættet og 17 bunker i stedet for lærredet efter et tryk, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
+    underGæt.fase === 'gæt' && underGæt.bunker === 0 && underGæt.lærred !== 'none' && !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
+    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ underGæt, forkert, efterForkert, ag }));
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
   const slut = await læsSlutBog(page);
@@ -666,7 +672,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const tommel = await O(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), knapper: [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent), gæt: document.querySelectorAll('.forløb-linje .fl-gæt').length, sted: !!document.querySelector('#opdBog .ts-par-sted') }));
   await page.click('.forløb-linje .fl-handling >> text=Skift øje');
   const trin2 = (await fase('så')) && tommel.fase === 'gør' && tommel.knapper.join() === 'Skift øje' && !tommel.gæt && !tommel.sted
-    && (await O(() => /parallakse/.test(document.querySelector('.forløb-linje .fl-så')?.textContent)));
+    && (await O(() => /parallakse/.test(document.querySelector('.forløb-linje .fl-så')?.textContent)
+      && /hopper/.test(document.querySelector('#opdBog .ts-par-tommel')?.textContent))); // mærket under tegningen (B20)
   await page.click('.forløb-linje .fl-næste');
   // Trin 3: Jorden og Månen. Først spørgsmålet med de tre svar alene i rækken, så "Flyt Tycho" efter gættet
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'parallakse');

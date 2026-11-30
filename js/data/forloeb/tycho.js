@@ -34,7 +34,8 @@ export const DEN_NYE_STJERNE = {
       id: 'stjernen',
       kapitel: 'Herrevad, 11. november 1572',
       spørg: 'Tycho ser op, som han plejer. Hvad er der galt med Cassiopeia, stjernebilledet, der ligner et W?',
-      gør: 'Tryk på stjernen, der ikke var der før.',
+      // "Før": den lille tegning i hjørnet uden den nye stjerne (B20: samme ord som mærket)
+      gør: 'Tryk på stjernen, der ikke er på tegningen "Før".',
       // Ikke "end Venus" den første aften: Tycho skriver det om hele november (side D). Det står i trin 4
       så: 'Den er klarere end alle andre stjerner. Tycho tror ikke sine egne øjne, før han viser andre stedet, og de også kan se den.',
       ord: [],
@@ -44,15 +45,16 @@ export const DEN_NYE_STJERNE = {
       // Nu først tommelfingeren alene, så Jorden og Månen, og spørgsmålet først, når man har set tommelfingeren hoppe
       id: 'tommel',
       kapitel: 'Tæt på eller langt væk?',
-      spørg: 'Man havde lært, at himlen aldrig forandrer sig. Er stjernen så noget i luften, tæt på Jorden? Først et lille forsøg med din egen tommelfinger.',
-      gør: 'Tryk på "Skift øje" et par gange. Kig efter: Tommelfingeren hopper frem og tilbage foran klosteret, men klosteret langt væk står stille.',
-      så: 'Det, der er tæt på, hopper mest, når man ser det fra et nyt sted. Det hedder parallakse (forskydning), og du kan selv prøve det med strakt arm.',
+      // B20 (30. november 2026): "Kig efter: …" står nu som mærke under tegningen, når man har skiftet øje (js/bog/tycho.js)
+      spørg: 'Man troede, at himlen aldrig forandrer sig, så stjernen måtte være tæt på. Her er et forsøg: din tommelfinger foran et kloster langt væk.',
+      gør: 'Tryk på Skift øje, og se tommelfingeren og klosteret.',
+      så: 'Tommelfingeren hopper, men klosteret langt væk står stille: Jo tættere på, jo mere hopper det. Det hedder parallakse (forskydning).',
       ord: ['parallakse'],
     },
     {
       id: 'parallakse',
       kapitel: 'Jorden og Månen',
-      spørg: 'Hvordan kan Tycho så se, om den nye stjerne er tæt på?',
+      spørg: 'Her er Jorden og Månen, og langt bag dem stjernerne. Hvordan kan Tycho se, om den nye stjerne er tæt på?',
       gæt: {
         // Svarene står alene i rækken. "Flyt Tycho" kommer først efter gættet (js/forloeb.js)
         alene: true,
@@ -62,32 +64,45 @@ export const DEN_NYE_STJERNE = {
           { tekst: 'Han ser, om den hopper', svar: 'Rigtigt gættet!' },
         ],
       },
-      gør: 'Tryk på "Flyt Tycho" fra toppen til siden af Jorden. Kig efter: Månen hopper mod stjernerne bag den, men den nye stjerne hopper ikke.',
+      // Med mærkernes ord (Månen og Den nye stjerne i tegningen). Det, man skal se, står som mærke under tegningen
+      gør: 'Tryk på Flyt Tycho, og se på Månen og Den nye stjerne.',
       // Månens parallakse er ca. 57′ (58½′ lige under Månen, n56-n57), og Månen er ca. ½° bred
       så: 'Månen er tæt på, så den hopper næsten en grad, omtrent to gange sin egen bredde. Den nye stjerne hopper ikke, så den må være langt væk, ude mellem stjernerne.',
+      // B20: hvorfor Månen hopper. Til siden flytter han sig én jordradius (ca. 6.400 km, nedad tæller ikke), og Månen er
+      // ca. 384.000 km væk (ca. 60 gange), så retningen ændrer sig ca. 1/60 radian, knap 1° (faktatjek i docs/fakta-videnskabsfolk/faktatjek-b20.md)
+      mereSpørg: 'Hvorfor hopper Månen, men ikke stjernen?',
+      mere: 'På siden af Jorden står Tycho ca. 6.400 km længere til siden end på toppen. Månen er kun ca. 60 gange længere væk end det, så den ses næsten en grad et andet sted. Stjernerne er så langt væk, at de næsten ikke flytter sig.',
       ord: [],
     },
     {
       id: 'hoejt',
       kapitel: 'Højt og lavt',
-      // Broen fra "Flyt Tycho": Når stjernen står lavt, ser han den lidt fra siden af Jorden (jo lavere, jo mere)
-      spørg: 'Men Tycho kan ikke rejse om på siden af Jorden. Når den nye stjerne står lavt på himlen, ser han den dog lidt fra siden. Hvad måler han så?',
+      // Broen fra "Flyt Tycho": Når stjernen står lavt, ser han den lidt fra siden af Jorden (jo lavere, jo mere).
+      // Kortere 30. november 2026 (B20), og først sætningen om scenen (instrumentet og Schedir)
+      spørg: 'Tychos instrument måler afstanden fra den nye stjerne til Schedir. Når den står lavt, ser han den lidt fra siden. Hvad måler han så?',
       gæt: {
+        // Alene: Med svarene og knapperne "Drej højt" og "Drej lavt" rullede linjen på 844×390 (B20, 30. november 2026)
+        alene: true,
         valg: [
           { tekst: 'En anden afstand', svar: 'Det ville den, hvis stjernen var tæt på. Men Tycho målte det samme hver gang.' },
           { tekst: 'Samme afstand', svar: 'Rigtigt gættet!' },
           { tekst: 'Stjernen er væk', svar: 'Nej. Cassiopeia går aldrig ned under horisonten i Danmark.' },
         ],
       },
-      gør: 'Træk Cassiopeia rundt om Nordstjernen, og mål afstanden til Schedir, når den nye stjerne står højt og lavt.',
+      // Med knappernes ord og mærket "Afstand til Schedir" under tegningen (B20)
+      gør: 'Tryk på Drej højt og Drej lavt (eller drej himlen), og se Afstand til Schedir.',
       // "i flere måneder": Han målte ikke højt og lavt samme nat (fakta afsnit 3)
       så: 'Højt og lavt, i flere måneder: altid 7° 55′. Den flytter sig ikke, så den er langt bag Månen, og himlen kan altså forandre sig.',
+      // B20: broen fra "Flyt Tycho" forklaret. Parallaksen er størst ved horisonten og 0 lige over hovedet
+      mereSpørg: 'Hvorfor ser han den fra siden, når den står lavt?',
+      mere: 'Står stjernen lige over ham, ser han den fra toppen af Jorden, ligesom fra Jordens midte. Står den lavt, ser han den næsten fra siden af Jorden, ligesom Tycho på tegningen før. Derfor ville en stjerne tæt på hoppe mest, når den står lavt.',
       ord: [],
     },
     {
       id: 'falmer',
       kapitel: 'Stjernen falmer',
-      spørg: 'Måned for måned ændrer stjernen sig. Hvad tror du, der sker med den?',
+      // Først sætningen om scenen: linjen under skyderen siger "Klarere end Venus og Jupiter" i november 1572
+      spørg: 'I november 1572 er den klarere end Venus og Jupiter. Hvad sker der med den måned for måned?',
       gæt: {
         valg: [
           { tekst: 'Den lyser som før', svar: 'Nej. I maj 1573 var den kun så klar som en almindelig stjerne.' },

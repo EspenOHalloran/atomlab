@@ -17,12 +17,15 @@
 //   linse    Galileis tre kugler (tavlens nr. I) er slørede. Man gnider på glasset (eller trykker "Slib linsen"), og
 //            billedet bliver skarpt: kuglerne vokser sammen til Huygens' tynde arme fra 1655 (s. 18 og 46)
 //   naetter  Saturn og en svag prik (Titan) i den rigtige afstand (20,3 gange Saturns radius). Én skyder for nætterne fra
-//            25. marts 1655. Efter 16 nætter er prikken tilbage ved sit mærke (i dag 15,945 døgn). Rækken "* O" som s. 16-17
+//            25. marts 1655. Efter 16 nætter er prikken tilbage ved sit mærke "Start" (i dag 15,945 døgn). Rækken "* O"
+//            som s. 16-17
 //   kanten   Saturn står med ringen på kant (januar 1656, s. 16). Man trækker op og ned (vinklen B), og tavlens tegninger
 //            lyser op, når ringen ligner dem. Tilbage ved kanten forsvinder armene, og billedet løfter sig: Kikkertens
 //            uskarphed og synsfelt forsvinder, og man ser den samme ring skråt fra
 //   annulo   (H3, 17. november 2026) Lærredet er væk, og de 17 bunker af bogstaver står i stedet (js/bog/huygens-gaade.js).
-//            Man finder ANNULO, og resten af sætningen flyver på plads med dansk under
+//            Man finder ANNULO, og resten af sætningen flyver på plads med dansk under. Mens man gætter, står Saturn uden
+//            arme i kikkerten ("Saturn, marts 1656"), for bunkerne afslører svaret (B20, 30. november 2026). Bunkerne
+//            kommer, når man har gættet, rørt lærredet eller trykket "Næste ›" (venterOrd)
 //
 // Saturn tegnes som en kugle med en flad ring (indre kant 1,53 og ydre 2,27 gange Saturns radius: B-ringens inderkant og
 // A-ringens yderkant). B er vinklen, vi ser ringen fra (0 = fra kanten, højst ca. 27° fra Jorden). Snyd, der siges i
@@ -30,7 +33,7 @@
 // i en rigtig kikkert. Kikkertens uskarphed laves ved at tegne i lav opløsning og forstørre (virker også på ældre iPads,
 // hvor lærredets filter ikke findes).
 
-import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { forløbFase, forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import { lavAnagram } from './huygens-gaade.js';
 // Opslaget "Hemmeligheden" (H3): bogens anden tegning, lavet af opdagelser.js med lavScene
 export { lavUdfordring as lavGåde } from './huygens-gaade.js';
@@ -204,6 +207,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
   let timere = [];
   let træk = null; // { id, x, y }
   let fang = null; // timeren, der lader nat 15 eller 17 falde på 16
+  let ordVagt = null; // trin 4: ser efter, om man har gættet (så kommer bunkerne)
   let skyder = null, dato = null, skitser = null, tavle = null;
 
   const vent = (ms, f) => timere.push(setTimeout(() => { if (aktiv) f(); }, ms));
@@ -316,7 +320,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
 
   function billede(nu) {
     ramme = 0;
-    if (!aktiv || s.trin === 'annulo') return; // i trin 4 er lærredet skjult
+    if (!aktiv || (s.trin === 'annulo' && !s.venterOrd)) return; // i trin 4 er lærredet skjult (undtagen under gættet)
     const dt = sidst ? Math.min(0.1, (nu - sidst) / 1000) : 0;
     sidst = nu;
     ur += dt;
@@ -326,6 +330,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
     const f = synsfelt();
     if (s.trin === 'linse') mere = tegnLinse(f) || mere;
     else if (s.trin === 'naetter') tegnNætter(f);
+    else if (s.trin === 'annulo') tegnUdenArme(f);
     else tegnKanten(f);
     if (mere) {
       ramme = requestAnimationFrame(billede);
@@ -383,6 +388,14 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
       c.beginPath();
       c.arc(sx, sy, Math.max(5, f.r * 0.035), 0, 2 * Math.PI);
       c.stroke();
+      // Mærket "Start", som turens gør peger på (B20). Væk, når navnet Titan står samme sted
+      if (!s.navn) {
+        c.fillStyle = hjemme ? 'rgba(255, 214, 120, 0.95)' : 'rgba(243, 234, 215, 0.75)';
+        c.font = `${Math.round(klem(f.r * 0.08, 13, 18))}px ${skrift}`;
+        c.textAlign = 'center';
+        c.textBaseline = 'bottom';
+        c.fillText('Start', sx, sy - Math.max(7, f.r * 0.045));
+      }
       // Titan: en svag prik
       const [tx, ty] = pos(s.visNat);
       c.fillStyle = 'rgba(243, 234, 215, 0.9)';
@@ -452,6 +465,21 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
     }
   }
 
+  // ---------- Trin 4, mens man gætter: Saturn uden arme (marts 1656) ----------
+  function tegnUdenArme(f) {
+    iFeltet(f, 0.25, (c, x, y) => tegnSaturn(c, x, y, f.r * 0.27, 0));
+    linjeUnder(f, 'Saturn, marts 1656');
+  }
+  // Bunkerne af bogstaver i stedet for lærredet (når man har gættet eller rørt scenen)
+  function visOrd() {
+    if (s.trin !== 'annulo' || !s.venterOrd) return;
+    s.venterOrd = false;
+    clearInterval(ordVagt);
+    felt.classList.add('hs-ord');
+    lærred.setAttribute('aria-label', 'Saturn er rund');
+    if (anagram) ag = lavAnagram(under, anagram, { rolig, påRørt: forløbRørt });
+  }
+
   function drej(B) {
     if (!(s.trin === 'kanten' || s.trin === 'fri')) return;
     if (s.løftVenter && !s.løftet) return; // mens billedet løfter sig
@@ -499,6 +527,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
   // ---------- Fingeren og musen på lærredet ----------
   const ned = (h) => {
     if (!h.isPrimary) return;
+    if (s.trin === 'annulo') { forløbRørt(); visOrd(); return; } // et tryk på Saturn, mens man gætter: bunkerne
     træk = { id: h.pointerId, x: h.clientX, y: h.clientY };
     lærred.setPointerCapture?.(h.pointerId);
     if (s.trin === 'linse') s.gnidet = true;
@@ -521,19 +550,21 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
   function sætTrin(trin) {
     rydTimere();
     clearTimeout(fang);
+    clearInterval(ordVagt);
+    s.venterOrd = false;
     s.trin = trin;
     s.lab = null;
     skyder = dato = skitser = tavle = null;
     ag?.fjern();
     ag = null;
     under.replaceChildren();
-    felt.classList.toggle('hs-ord', trin === 'annulo');
+    felt.classList.remove('hs-ord');
     const etiket = {
       linse: 'Saturn i en kikkert: først slørede kugler, der bliver til to tynde arme, når linsen er slebet',
       naetter: 'Saturn med en svag prik, der går rundt om den i en smal ellipse',
       kanten: 'Saturn med ringen set fra forskellige vinkler',
       fri: 'Saturn med ringen, som du selv kan dreje',
-      annulo: 'Saturn er rund',
+      annulo: 'Saturn i marts 1656, uden arme: ringen står på kant',
     }[trin];
     lærred.setAttribute('aria-label', etiket);
     tegnIgen();
@@ -591,10 +622,13 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
       annulo: {
         start() {
           sætTrin('annulo');
-          if (anagram) ag = lavAnagram(under, anagram, { rolig, påRørt: forløbRørt });
+          s.venterOrd = true;
+          // Klodsen siger ikke til, når man gætter: Se efter fasen, til den ikke længere er 'gæt'. (Klodsen sætter fasen
+          // lige efter start(), så den første kigger kommer bagefter)
+          ordVagt = setInterval(() => { if (!aktiv || forløbFase() !== 'gæt') visOrd(); }, 150);
         },
-        færdig: () => ag?.færdig() ?? true,
-        visMig: () => ag?.visMig(),
+        færdig: () => !s.venterOrd && (ag?.færdig() ?? true),
+        visMig: () => { visOrd(); ag?.visMig(); },
       },
     };
     // Kapitlets titel følger trinet (fx "Haag, 1655")
@@ -657,6 +691,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, anagram = nu
       aktiv = false;
       rydTimere();
       clearTimeout(fang);
+      clearInterval(ordVagt);
       ag?.fjern();
       cancelAnimationFrame(ramme);
       ramme = 0;

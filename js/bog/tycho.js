@@ -13,7 +13,8 @@
 //   stjernen    Cassiopeias W over klostertaget. Efter 2 s (eller når man rører himlen) lyser den nye stjerne op, til den
 //               er den klareste. Et tryk tæt på den (mindst 28 px eller 1,8°) tæller. Navnet står først bagefter (A6).
 //               Den lille tegning "Før" i hjørnet viser W'et uden den nye stjerne
-//   tommel      Tommelfingeren foran klosteret langt væk (skift øje, og den hopper). Færdig efter ét skift
+//   tommel      Tommelfingeren foran klosteret langt væk (skift øje, og den hopper). Færdig efter ét skift. Bagefter står
+//               mærket "Tommelfingeren hopper. Klosteret langt væk står stille." under tegningen (B20)
 //   parallakse  Jorden med Månen og stjernehimlen (flyt Tycho fra toppen til siden af Jorden: Månen ses et andet sted
 //               mellem stjernerne, og den nye stjerne står, hvor den stod). Færdig efter ét skift. De to var ét trin med
 //               begge tegninger og begge knapper til 20. november 2026 (fundet: uforståeligt). Laboratoriets kapitel
@@ -608,6 +609,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       if (par.øje) sæt(par.øje, s.øje === 1 ? 'Med venstre øje' : 'Med højre øje');
       if (par.sted) sæt(par.sted, s.sted ? 'Tycho på siden af Jorden' : 'Tycho på toppen af Jorden');
       if (par.måne) sæt(par.måne, s.stedSkift ? 'Månen ses ca. 1° et andet sted mellem stjernerne. Den nye stjerne står, hvor den stod.' : '');
+      // Mærket for det, man skal se, når man har skiftet øje (B20: før stod det som "Kig efter: …" i turens linje)
+      if (par.tommel) sæt(par.tommel, s.øjeSkift ? 'Tommelfingeren hopper. Klosteret langt væk står stille.' : '');
     }
     const tTommel = 'en tommelfinger foran et kloster langt væk, der hopper, når man skifter øje';
     const tMåne = 'Jorden, Månen og stjernehimlen. Når Tycho flytter sig, ses Månen et andet sted, men den nye stjerne står stille';
@@ -619,8 +622,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (visTommel()) dele.push('<span class="ts-par-øje"></span>');
     if (visMåne()) dele.push('<span class="ts-par-sted"></span>');
     under.innerHTML = `<p class="ts-par">${dele.join(' · ')}</p>`
-      + (visMåne() ? '<p class="ts-par-måne"></p>' : '') + '<p class="ts-småt">Tegningen er ikke i rigtig størrelse.</p>';
-    par = { øje: under.querySelector('.ts-par-øje'), sted: under.querySelector('.ts-par-sted'), måne: under.querySelector('.ts-par-måne') };
+      + (visTommel() ? '<p class="ts-par-måne ts-par-tommel"></p>' : '')
+      + (visMåne() ? '<p class="ts-par-måne ts-par-månen"></p>' : '') + '<p class="ts-småt">Tegningen er ikke i rigtig størrelse.</p>';
+    par = { øje: under.querySelector('.ts-par-øje'), sted: under.querySelector('.ts-par-sted'), tommel: under.querySelector('.ts-par-tommel'), måne: under.querySelector('.ts-par-månen') };
   }
 
   function skiftØje() {
