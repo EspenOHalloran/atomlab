@@ -47,7 +47,9 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Stå på Mars](erfaringer/staa-paa-mars.md) | Landskabet, lyset, Gale, Jezero og rovernes fotos. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
-| [Forløb og ture](erfaringer/forloeb.md) | Forløb-klodsen: skjul med en klasse, scener, der deles med laboratoriet, forløbet som sti, og turene, man skal kunne finde. |
+| [Forløb og ture: klodsens kode og tilstand](erfaringer/forloeb.md) | Forløb-klodsen: skjul med en klasse, scener, der deles med laboratoriet, `layout()` og flyvninger, lytte på skærmen, sideeffekter og belønninger under en øvelse. |
+| [Forløb og ture: plads og layout](erfaringer/forloeb-plads.md) | Smalle og lave skærme: tekst i 3D, linjen i en kolonne, plads mod zoom, kort, der skal kunne læses på telefonen, og at måle Så på højkant. |
+| [Forløb og ture: prøverne, gæt og svar](erfaringer/forloeb-proever.md) | Det, prøverne har lært: ventetid, ét trin og én idé, turene, man skal kunne finde, gættet, der ikke må afsløres (skilte, tal og scenen selv), og slutningen. |
 | [Molekyler](erfaringer/molekyler.md) | Byttebørsen, Byg molekyler og knaldgassen (træk i 3D, klassenavne, der allerede findes, panelet uden rullebjælke, simulér i Node først, energien bevaret, kæden, der ikke må dø). |
 | [Netsider, certifikater og arbejdsgang](erfaringer/netsider-og-arbejdsgang.md) | Certifikatfejl, flere små opgaver i træk, miljøets domæner, Wikipedia (429 og wikiteksten), NIST CCCBDB, USGS' S3-spand (store TIFF i stykker) og biologiens kilder (bot-beskyttelse, NCBI's sekvenser som tekst, hjælpeagenter og brugsgrænsen). |
 | [Åbne punkter](erfaringer/aabne-punkter.md) | Ting, der ikke er opklaret eller testet. |

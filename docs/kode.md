@@ -14,6 +14,8 @@
 | [kode/atom.md](kode/atom.md) | Atomet (`atom.js`): kernen, elektronskallerne, elektronskyen, udgaverne af atomet og G3's bløde kugler og glimt (bruges af Værkstedet, Det periodiske system og Reaktoren). |
 | [kode/paneler.md](kode/paneler.md) | `paneler.js`: fanerne, "Kun grafik", swipe på telefonen, og i laboratorierne højre panel foldet første gang og tonet ned under en øvelse (M5). |
 | [kode/forloeb.md](kode/forloeb.md) | Forløb-klodsen (`js/forloeb.js`): linjen under scenen, faserne, hvad delen leverer, og hvornår et forløb starter af sig selv. |
+| [kode/forloeb-plads.md](kode/forloeb-plads.md) | Forløb-klodsen, pladsen: linjen i en kolonne på lave skærme (M1), `fokus`, overskriften og `mereBagKnap`. |
+| [kode/forloeb-slut.md](kode/forloeb-slut.md) | Forløb-klodsen, introduktionen (`om`), skilte i scenen (`skilte`), "✓" pr. trin, kortet "Det så du" og `opsamling`. |
 | [kode/menu.md](kode/menu.md) | Menuen som en ring af verdenerne (`karrusel.js`, "Din fremgang" med forløbenes ✓) og baggrunden bag den (`menubaggrund.js`). |
 | [kode/ild.md](kode/ild.md) | Ild og verdenen Kemi (`ild.js`, den fælles flamme `flamme.js`, bordet `js/ild/bord.js`, luppens atomer `js/ild/atomer.js` og teksterne `js/data/ild.js`). |
 | [kode/kvante.md](kode/kvante.md) | Kvantefysik i verdenen Atomer (`kvante.js`, bænken `js/kvante/baenk.js`, skiltet øverst i midten `js/kvante/skilt.js` og modellen og teksterne `js/data/kvante.js`). |
