@@ -298,6 +298,8 @@ export function lavOverblikForløb(api) {
         },
         færdig: () => fundet,
         visMig: () => tryk('jorden'),
+        // B20: kameraet trækker sig ud, og Jorden bliver lille, så skiltet viser, hvor den er (kun i Så)
+        skilte: [{ tekst: 'Jorden', punkt: (p) => p.copy(jorden.pos) }],
       },
       rundt: {
         start: () => {
@@ -316,6 +318,8 @@ export function lavOverblikForløb(api) {
         knapper: [{ id: 'rigtig', tekst: 'Rigtig størrelse og afstand', gør: rigtigSkala, aktiv: () => !skalaTrykket }],
         færdig: () => api.t() >= 0.999,
         visMig: rigtigSkala,
+        // B14 og B20: I den rigtige skala er Jorden væk, så skiltet viser, at den stadig er der (kun i Så)
+        skilte: [{ tekst: 'Jorden: for lille til at se', punkt: (p) => p.copy(jorden.pos) }],
       },
       dyk: {
         start: () => {

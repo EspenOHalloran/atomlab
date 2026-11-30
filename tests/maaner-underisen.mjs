@@ -101,6 +101,8 @@ if (!process.argv.includes('--uden-browser')) {
   // Trin 2: magnetfeltet
   await klik('.fl-næste');
   await vent((t) => t.trin() === 'felt');
+  await spol(0.5);
+  const iGæt = await f((t) => ({ felt: t.felt().vist, enc: t.enceladusVist() }));
   await klik('.fl-gæt');
   await f((t) => t.kameraFrem());
   await spol(2.5); // (Jupiters felt vipper ud til siden)
@@ -113,6 +115,10 @@ if (!process.argv.includes('--uden-browser')) {
   await klik('.fl-handling[data-knap="hav"]');
   await spol(0.5);
   const uden = await f((t) => ({ hav: t.hav(), ...t.felt() }));
+  const skilte = () => side.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().skilte()));
+  const sk2 = (await skilte()).map((s) => s.tekst);
+  tjek('trin 2 (B20): feltet og Galileos måler kommer først, når man har gættet (og Enceladus står ikke frem imens), og så står skiltene "Galileo" og de blå streger',
+    !iGæt.felt && !iGæt.enc && sk2.includes('Galileo') && sk2.some((t) => /Jupiters magnetfelt/.test(t)), JSON.stringify([iGæt, sk2]));
   tjek('trin 2: kontakten "Hav" i linjen slår havet fra, og så måler Galileo intet ekstra felt', !uden.hav && uden.europa === 0, JSON.stringify(uden));
   // Uden hav går feltlinjen lige igennem (ret linje), med hav er den bøjet
   const ret = await f((t) => [t.linjePunkt(7, 0), t.linjePunkt(7, 90), t.linjePunkt(7, 180)]);
@@ -132,11 +138,14 @@ if (!process.argv.includes('--uden-browser')) {
   // Trin 3: Enceladus forfra (ingen modlys). Kameraet drejes om bag månen: Så lyser fontænerne, og snittet åbner sig selv.
   await vent((t) => t.trin() === 'fontæner');
   await f((t) => t.kameraFrem());
-  const forfra = await f((t) => ({ m: t.modlys(), fokus: t.fokus(), europa: t.europaVist() }));
+  const forfra = await f((t) => ({ m: t.modlys(), fokus: t.fokus(), europa: t.europaVist(), fontæner: t.fontænerVist() }));
+  const sk3 = (await skilte()).map((s) => s.tekst);
   await f((t) => t.drejKamera([-0.85, 0, 0.5])); // (kameraet ser ca. 20° fra Solens retning, inden for de 30°)
   await spol(1);
   await vent((t) => t.fase() === 'så');
   const modlys = await f((t) => t.modlys());
+  tjek('trin 3 (B13 og B20): fontænerne er skjult, mens man gætter, skiltet "Sydpolen" står i scenen, og efter modlyset er fontænerne der',
+    !forfra.fontæner && sk3.includes('Sydpolen') && (await f((t) => t.fontænerVist())), JSON.stringify([forfra.fontæner, sk3]));
   tjek('trin 3: forfra er der ingen modlys, og Europa er skjult. Drejes kameraet om bag Enceladus, er trinet færdigt', forfra.fokus === 'enceladus' && !forfra.europa && forfra.m.cos < forfra.m.grænse && modlys.nået && modlys.cos > modlys.grænse, JSON.stringify([forfra, modlys]));
   await spol(5);
   await f((t) => t.kameraFrem());
@@ -148,6 +157,7 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => t.trin() === 'tavle');
   tjek('trin 4: tavlen står under scenen med Europas magnetfelt og Enceladus\' fontæner og vugge', (await f((t) => t.tavle().vist && t.tavle().iForløb && t.tavle().lagte.length === 3)) && (await side.isVisible('#solsystem > .ui-tavle')));
   // Flyveturen (M4): kameraet sidder bag Cassini, man trækker op for at komme tættere på sydpolen
+  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="cassini"]');
   await spol(0.3);
   const i_tur = await f((t) => t.flyvetur());

@@ -109,6 +109,7 @@ export function lavMagnetfelt(radius, overlag) {
   let målt = { jupiter: 0, europa: 0 };
   return {
     gruppe,
+    galileo, // (forløbets skilt "Galileo" følger den)
     måler,
     vis(til) {
       gruppe.visible = til;

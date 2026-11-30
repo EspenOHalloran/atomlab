@@ -16,7 +16,8 @@ export const OVERBLIK = {
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {
     hvorfor: 'Lige nu farer du med Jorden rundt om Solen med ca. 30 km i sekundet, uden at mærke det. Og det er Solens tyngdekraft, der holder alle planeterne på plads, også Neptun ca. 4,5 milliarder km ude.',
-    betydning: 'I det små: Tæt på Solen trækker den hårdest, så de inderste planeter skal fare hurtigst for ikke at falde ind i den. I det store: I over tusind år mente de fleste, at Solen og planeterne gik rundt om Jorden. Nicolaus Copernicus skrev i 1543, at det er omvendt, og det tog over hundrede år, før de fleste astronomer var enige.',
+    // (Hvorfor de inderste er hurtigst, står i trin 2's "Hvorfor …?", så "I det små" siger noget nyt, B17)
+    betydning: 'I det små: Isaac Newton viste i 1687, at den samme tyngdekraft, der får en bold til at falde, holder planeterne i deres baner. I det store: I over tusind år mente de fleste, at Solen og planeterne gik rundt om Jorden. Nicolaus Copernicus skrev i 1543, at det er omvendt, og det tog over hundrede år, før de fleste astronomer var enige.',
   },
   trin: [
     {
@@ -26,32 +27,39 @@ export const OVERBLIK = {
       gør: 'Tryk på Jorden.',
       så: 'Jorden er nummer tre af otte planeter. De går alle rundt om Solen, hver i sin bane.',
       ord: ['planet', 'bane'],
+      // (skiltet "Jorden" i Så står i js/solsystem/overblik-forloeb.js, for kameraet trækker sig ud, og Jorden bliver lille)
     },
     {
       id: 'rundt',
-      spørg: 'Planeterne bevæger sig hele tiden. Hvem kommer hurtigst rundt?',
+      spørg: 'Planeterne går hele tiden rundt om Solen. Hvem kommer hurtigst rundt?',
       gæt: {
         valg: [
-          { tekst: 'De inderste', efter: 'Prøv det: Træk skyderen ét år frem.' },
-          { tekst: 'De yderste', efter: 'Prøv det: Træk skyderen ét år frem.' },
-          { tekst: 'Alle lige hurtigt', efter: 'Prøv det: Træk skyderen ét år frem.' },
+          { tekst: 'De inderste', efter: 'Prøv det!', svar: 'Ja. Jo tættere på Solen, jo hurtigere.' },
+          { tekst: 'De yderste', efter: 'Prøv det!', svar: 'Det er lige omvendt: Neptun, den yderste, er langsomst.' },
+          { tekst: 'Alle lige hurtigt', efter: 'Prøv det!', svar: 'Nej. De inderste er meget hurtigere.' },
         ],
       },
-      gør: 'Træk tidsskyderen nederst ét år frem.',
+      // (skyderen viser kun datoen, så "skyderen nederst" er dens navn i teksten)
+      gør: 'Træk skyderen nederst ét år frem.',
       så: 'Jorden kom én gang rundt: Det er et år. Merkur nåede over fire omgange, og Neptun flyttede sig næsten ikke.',
+      // B20: Merkur 47,4 km/s, Neptun 5,43 km/s i middel (NSSDC, docs/fakta-solsystemet/del8-merkur-og-pluto.md)
+      mereSpørg: 'Hvorfor er de inderste hurtigst?',
+      mere: 'Tæt på Solen trækker dens tyngdekraft hårdest, så en planet derinde skal fare hurtigt sidelæns for ikke at falde ind mod Solen. Den har også en kortere vej rundt. Merkur farer ca. 47 km i sekundet, Neptun kun ca. 5.',
       ord: [],
     },
     {
       id: 'skala',
       spørg: 'Planeterne er pustet op og rykket sammen. Hvis Solen var en fodbold, hvor stor var Jorden så?',
       gæt: {
+        // alene: Gættene og knappen i samme række fik linjen til at rulle på 844×390 (B20, 30. november 2026)
+        alene: true,
         valg: [
-          { tekst: 'En tennisbold', efter: 'Tryk på "Rigtig størrelse og afstand", og se, hvad der sker med planeterne.' },
-          { tekst: 'En ært', efter: 'Tryk på "Rigtig størrelse og afstand", og se, hvad der sker med planeterne.' },
-          { tekst: 'Et knappenålshoved', efter: 'Tryk på "Rigtig størrelse og afstand", og se, hvad der sker med planeterne.' },
+          { tekst: 'En tennisbold', efter: 'Prøv det!', svar: 'Meget mindre.' },
+          { tekst: 'En ært', efter: 'Prøv det!', svar: 'Mindre endnu.' },
+          { tekst: 'Et knappenålshoved', efter: 'Prøv det!', svar: 'Ja, ca. 2 mm.' },
         ],
       },
-      gør: 'Skift til rigtig størrelse og afstand.',
+      gør: 'Tryk på Rigtig størrelse og afstand.',
       så: 'Et knappenålshoved, 24 meter fra fodbolden. Derfor er planeterne væk nu. Selv Solen er kun en lysprik.',
       ord: [],
     },

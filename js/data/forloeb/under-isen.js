@@ -42,27 +42,38 @@ export const UNDER_ISEN = {
           { tekst: 'Vand', svar: 'Ja, et hav under isen.' },
         ],
       },
-      gør: 'Træk snittet ned gennem Europa.',
+      gør: 'Træk ned over Europa, eller tryk på Skær igennem.',
       så: 'Under ca. 20 km is er der et hav, 60-150 km dybt. Det er måske dobbelt så meget vand som i alle Jordens have.',
+      // B20: tidevandet som på tavlens kort "Varme fra tidevandet" og sidens "Hvorfor fryser havene ikke?"
+      mereSpørg: 'Hvorfor fryser havet ikke?',
+      mere: 'Jupiter trækker i Europa, så månen hele tiden bliver æltet og varmet indefra. Isen ovenpå holder på varmen som et låg. Og salt vand fryser først ved en lavere temperatur end rent vand.',
       ord: [],
     },
     {
       id: 'felt',
-      spørg: 'Ingen har boret gennem isen. Hvordan kan forskerne vide, at der er et hav?',
+      // Feltet og Galileos måler kommer først efter gættet (js/maaner/underisen.js), for de afslører svaret (tjekliste D).
+      // Spørg og gættene er korte, så linjen ikke ruller på 844×390 (målt 30. november 2026)
+      spørg: 'Ingen har set havet. Hvordan ved forskerne, at det er der?',
       gæt: {
+        // alene: Gættene og knappen Hav i samme række fik linjen til at rulle på 844×390 (B20, 30. november 2026)
+        alene: true,
         valg: [
           { tekst: 'En rumsonde så vandet', svar: 'Intet kamera kan se gennem 20 km is.' },
           { tekst: 'En rumsonde målte et magnetfelt', svar: 'Ja. Det er målt, men på en omvej.' },
           { tekst: 'Det er bare et gæt', svar: 'Det er mere end et gæt. Det er målt, men på en omvej.' },
         ],
       },
-      gør: 'Slå havet til og fra, og se, hvad Galileo måler, når Jupiters magnetfelt vipper.',
+      gør: 'Slå Hav fra og til, og se på Galileos magnetometer.',
       så: 'Salt vand leder strøm. Når Jupiters magnetfelt vipper, laver havet sit eget lille felt, og det målte rumsonden Galileo omkring år 2000.',
+      // B20 (planen afsnit 2): induktion som på et induktionskomfur, og is og sten leder næsten ikke strøm
+      mereSpørg: 'Hvorfor laver havet et felt?',
+      mere: 'Når et magnetfelt ændrer sig, sætter det strøm i gang i alt, der leder strøm, og strømmen laver et felt, der vender modsat. Det er det samme, der gør gryden varm på et induktionskomfur. Is og sten leder næsten ikke strøm, så feltet må komme fra et lag, der leder godt, og det bedste bud er salt vand.',
       ord: ['magnetfelt'],
     },
     {
       id: 'fontæner',
-      spørg: 'Enceladus er kun ca. 500 km bred. Da Cassini kom forbi i 2005, opdagede den noget mærkeligt ved sydpolen. Hvad tror du, det var?',
+      // Fontænerne er skjult, mens man gætter (js/maaner/underisen.js), og skiltet "Sydpolen" står i scenen
+      spørg: 'Ved sydpolen opdagede Cassini noget mærkeligt. Hvad var det?',
       gæt: {
         valg: [
           { tekst: 'Støv fra et nedslag', svar: 'Støv ville falde ned igen. Det her bliver ved og ved.' },
@@ -70,18 +81,23 @@ export const UNDER_ISEN = {
           { tekst: 'Gas fra Saturn', svar: 'Det kommer inde fra månen selv.' },
         ],
       },
-      gør: 'Drej Enceladus, så Solen står bag sydpolen.',
+      gør: 'Drej Enceladus, så Solen står bag den.',
       så: 'Over 100 fontæner sprøjter vand og is ud gennem revner ved sydpolen. Vandet kommer fra et hav under isen.',
+      // B20: Iskornene spreder lyset fremad (som laboratoriets linje ved Enceladus siger)
+      mereSpørg: 'Hvorfor lyser de kun i modlys?',
+      mere: 'Iskornene er meget små, og så små korn sender mest lys videre fremad, ligesom støv på en rude lyser op, når man kigger gennem den mod Solen. Derfor lyser fontænerne, når Solen står bag dem, og forfra er de næsten usynlige.',
       ord: ['fontaene'],
     },
     {
       id: 'tavle',
-      spørg: 'Liv, som vi kender det, har brug for tre ting: vand, energi og de rigtige stoffer. Cassini fløj gennem sprøjtet. Hvad tror du, den fandt?',
+      spørg: 'Cassini fløj gennem sprøjtet. Hvad fandt den, som liv kan bruge?',
       gæt: {
+        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
+        alene: true,
         valg: [
-          { tekst: 'Kun vand', svar: 'Se tavlen.' },
-          { tekst: 'Vand og salt', svar: 'Se tavlen.' },
-          { tekst: 'Næsten alt, liv har brug for', svar: 'Se tavlen.' },
+          { tekst: 'Kun vand', svar: 'Mere end det: også salt, brint og stoffer med kulstof.' },
+          { tekst: 'Vand og salt', svar: 'Og mere endnu: brint og stoffer med kulstof.' },
+          { tekst: 'Næsten alt, liv har brug for', svar: 'Ja, vand, energi og stoffer.' },
         ],
       },
       gør: 'Flyv med Cassini gennem sprøjtet, og læg de fire fund på tavlen.',
@@ -90,7 +106,7 @@ export const UNDER_ISEN = {
     },
     {
       id: 'liv',
-      spørg: 'Så er der liv i havet?',
+      spørg: 'Nu er tavlen fyldt, undtagen rækken Liv. Er der liv i havet?',
       gæt: {
         valg: [
           { tekst: 'Ja', svar: 'Det ved ingen endnu.' },
@@ -98,7 +114,7 @@ export const UNDER_ISEN = {
           { tekst: 'Det ved ingen', svar: 'Ja. Det ved ingen endnu.' },
         ],
       },
-      gør: 'Tryk på den sidste linje på tavlen, Liv.',
+      gør: 'Tryk på Liv nederst på tavlen.',
       så: 'Det ved ingen. Cassini kunne ikke se efter liv, og det har ingen rumsonde endnu kunnet.',
       ord: [],
     },

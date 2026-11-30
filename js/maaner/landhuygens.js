@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import { verden, ROLIG, centrerVindue } from '../scene3d.js';
 import { hent } from '../solsystem/hent.js';
 import { lavTitan } from '../solsystem/atmosfaere.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest } from '../forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, tegnForløb } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import * as fremgang from '../fremgang.js';
 import { lavHuygens, lavNedtur } from './nedtur.js';
@@ -205,7 +205,7 @@ export default {
       fase = 'slip';
       t = 0;
       fri.copy(SIDE_UD).multiplyScalar(0.75).addScaledVector(TIL_TITAN, 0.6);
-      if (kørerForløb() && forløbVenter()) forløbRørt();
+      if (kørerForløb() && forløbVenter()) { forløbRørt(); tegnForløb(); } // (tegnForløb: skiltene ved Cassini forsvinder)
     }
     // Huygens i højden h (km) på vej ind: skråt ned mod stedet over N
     function indPunkt(h, ud) {
@@ -328,6 +328,11 @@ export default {
           get knapper() { return [{ id: 'slip', tekst: TEKST.slip, gør: slip, aktiv: () => fase === 'cassini' }]; },
           færdig: () => fase === 'ned',
           visMig: () => { slip(); rask = 2.5; },
+          // B20: Spørg nævner Huygens og Cassini, så skiltene siger, hvem der er hvem (kun ved Cassini)
+          skilte: () => (fase === 'cassini' ? [
+            { tekst: 'Cassini', punkt: (p) => cassini.getWorldPosition(p), når: 'gør' },
+            { tekst: 'Huygens', punkt: (p) => huygens.gruppe.getWorldPosition(p), når: 'gør' },
+          ] : []),
         },
         disen: {
           start: () => {
@@ -480,7 +485,9 @@ export default {
           if (t >= TONING_S * 0.5 || ROLIG) tilNed(0);
         }
         // I faldskærm: tiden spoles (▶ 30 gange, ⏩ 150 gange hurtigere, "Vis mig" endnu hurtigere)
-        const spol = fase === 'ned' ? dt * (hurtig ? SPOL.hurtig : SPOL.spil) * turbo : 0;
+        // Trin 2: Turen ned venter, til man har gættet, for ellers kunne kameraet vise svaret imens (B13)
+        const venter = trinNu === 'disen' && kørerForløb() && forløbFase() === 'gæt';
+        const spol = fase === 'ned' && !venter ? dt * (hurtig ? SPOL.hurtig : SPOL.spil) * turbo : 0;
         nedtur.opdater(dt, spol);
         if (turbo > 1 && nedtur.h <= 0.95 && trinNu !== 'landet') turbo = 1;
         if (nedtur.landet && turbo > 1) turbo = 1;

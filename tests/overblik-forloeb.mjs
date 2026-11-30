@@ -4,7 +4,7 @@
 // trin 4 (kun Jordens ring, et tryk ved siden af giver en linje, dykket med tælleren ned til Jorden fra den belyste side),
 // "Det så du" med ✓ i "Din fremgang" og skalaen tilbage, vejen "Besøg en planet" (Pluto skjult, Merkur er ikke mat længere fra MP2), "Rejs med
 // lyset" (tiderne ved planeterne passer med lysTid, uret siger "spolet frem") og konsollen uden fejl.
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { OVERBLIK } from '../js/data/forloeb/overblik.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { AU, SOLEN, PLANETER, lysTid, lysTekst, lysRejseTid, kmTekst } from '../js/data/planeter.js';
@@ -23,6 +23,9 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   const meter = (0.22 * AU) / (2 * SOLEN.radius);
   tjek('fodbolden: Jorden er et knappenålshoved (ca. 2 mm) 24 meter væk', Math.abs(jordenMm - 2.0) < 0.1 && Math.round(meter) === 24 && /knappenålshoved, 24 meter/.test(OVERBLIK.trin[2].så), `${jordenMm.toFixed(2)} mm, ${meter.toFixed(1)} m`);
   tjek('trin 1 og 4 siger, hvad man skal trykke på (de har ingen knapper, og klodsen viser ikke gør)', /Tryk på den\.$/.test(OVERBLIK.trin[0].spørg) && /tryk på ringen\.$/.test(OVERBLIK.trin[3].spørg));
+  tjek('B20: svar på alle gæt ("Prøv det!" gentager ikke gør), "Hvorfor …?" i trin 2 (højst tre sætninger), og gættet i trin 3 står alene',
+    OVERBLIK.trin.every((t) => !t.gæt || t.gæt.valg.every((v) => v.svar && v.efter === 'Prøv det!')) && /^Hvorfor/.test(OVERBLIK.trin[1].mereSpørg)
+    && sætningerI(OVERBLIK.trin[1].mere) <= 3 && OVERBLIK.trin[2].gæt.alene === true);
   tjek('afstanden som tekst', kmTekst(1.14e10) === '11,4 milliarder km' && kmTekst(1.84e8) === '184 millioner km' && kmTekst(2.29e4) === '22.900 km' && kmTekst(3.2e6) === '3,2 millioner km');
   tjek('lysets tid som tekst, og rejsen når Jorden efter 8 s og Neptun efter 30 s', lysTekst(45.7) === '45 s' && lysTekst(494) === '8 min 14 s' && lysTekst(14880) === '4 t 8 min'
     && Math.abs(lysRejseTid(8) - 494) < 1 && Math.abs(lysRejseTid(30) - 14900) < 5);
@@ -54,6 +57,9 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('trin 1: et tryk på Venus giver en linje, og Jordens ring blinker', /Det er Venus/.test(await side.textContent('#solsystem .fl-vink')) && (await f((fl) => fl.fremhævet())) === 'jorden');
   await f((fl) => fl.tryk('jorden'));
   await vent((fl) => fl.fase() === 'så');
+  const skilte = () => side.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().skilte()));
+  const sk1 = await skilte();
+  tjek('trin 1: skiltet "Jorden" står i scenen i Så', sk1.length === 1 && sk1[0].tekst === 'Jorden' && sk1[0].inden, JSON.stringify(sk1));
   tjek('trin 1: når Jorden er fundet, er alle planeterne som før', !(await f((fl) => fl.inderst())) && (await f((fl, t) => t.kugleInfo('saturn').lys)) === 1);
   await klik('.fl-næste');
   // Trin 2

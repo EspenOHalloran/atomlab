@@ -20,9 +20,9 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Begyndelsen (Liv) | Ja (29. november 2026) | "Hvorfor hjælper kalken?" (2), "Hvorfor bliver det til bobler?" (3), "Hvorfor lige RNA?" (4), skiltene "Aminosyrer", "Kalk" og "Vand indeni", og kortere Så i trin 2 |
 | Rejsen i tid (Kosmos) | Ja (30. november 2026) | `svar` på alle gæt (gættene står `alene`, ellers rullede linjen på 844×390), "Hvorfor mærker du ingenting?" (2), "Hvorfor betyder farten så meget?" (3), Så i trin 1 med hvorfor (81 år på Jorden, godt et år for dig) og Spørg med scenen i trin 2 og 3. Ingen nye skilte: Jorden, stjernen, afstanden og de to ure har navne i scenen |
 | Hvordan kan det ske? (Kosmos) | Ja (30. november 2026) | `svar` på alle gæt, "Hvordan ved man det?" (2, Michelson og Morley), "Gælder det kun lysure?" (4), "Hvordan når de 15 km?" (5), Spørg med scenen i trin 3-5 og gør med mærkernes ord ("Set fra perronen", "Skibets ur"). Lærrederne er 2D og har deres egne mærker, så ingen skilte fra klodsen |
-| Rundt om Solen (Solsystemet) | Næsten | Gættene uden `svar`. "Hvorfor er de inderste hurtigst?" (2) |
-| Under isen (Solsystemet) | Delvist | "Se tavlen" som svar tre gange. "Hvorfor laver havet et felt?" (2) |
-| Land med Huygens (Solsystemet) | Næsten | "Hvorfor …?" ved isen, der er hård som sten (3) |
+| Rundt om Solen (Solsystemet) | Ja (30. november 2026) | `svar` på alle gæt, "Hvorfor er de inderste hurtigst?" (2, opsamlingens "I det små" blev til Newton, så den ikke gentager det), gættet i trin 3 står `alene` og skiltene "Jorden" (1) og "Jorden: for lille til at se" (3) |
+| Under isen (Solsystemet) | Ja (30. november 2026) | Rigtige svar i stedet for "Se tavlen", "Hvorfor fryser havet ikke?" (1), "Hvorfor laver havet et felt?" (2), "Hvorfor lyser de kun i modlys?" (3), kortere Spørg i trin 2-4, skiltene "Blå streger: Jupiters magnetfelt", "Galileo" og "Sydpolen", og Galileos måler og fontænerne kommer først efter gættet (de afslørede svaret) |
+| Land med Huygens (Solsystemet) | Ja (30. november 2026) | "Hvordan kan is være hård som sten?" (3), skiltene "Cassini" og "Huygens" (1), gættene i trin 1 og 3 står `alene`, og nedturen i trin 2 venter, til man har gættet (B13) |
 | Saturns ører (Opdagelserne) | Næsten | "Hvorfor forsvinder ringen fra kanten?" (3) |
 | Den nye stjerne (Opdagelserne) | Delvist | For lange tekster (trin 2 og 4), "Kig efter: …" i gør skal være mærker. "Hvorfor …?" ved parallaksen |
 | Himlens ur (Opdagelserne) | Delvist | Trin 2 og 4 for lange. "Hvorfor …?" ved lyset (3) |
@@ -34,7 +34,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 3. ✓ **Liv 1 (29. november 2026):** Opskriften i dig, Hvad står der i opskriften? og Kopien (skilte i `js/liv.js`, `js/liv-ordene.js` og `js/liv-kopien.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md)).
 4. ✓ **Liv 2 (29. november 2026):** Fejlen, der hjalp, og Begyndelsen (stregen ved kanten i `js/liv/plade.js`, skilte i `js/liv-fejlen.js` og `js/begyndelsen.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md), session 4).
 5. ✓ **Kosmos (30. november 2026):** Rejsen i tid og Hvordan kan det ske? (kun teksterne i `js/data/forloeb/tid.js`, faktatjekket i [fakta-tid/faktatjek-b20.md](fakta-tid/faktatjek-b20.md)).
-6. **Solsystemet:** Rundt om Solen, Under isen og Land med Huygens.
+6. ✓ **Solsystemet (30. november 2026):** Rundt om Solen, Under isen og Land med Huygens (skilte og B13-rettelser i `js/solsystem/overblik-forloeb.js`, `js/maaner/underisen.js`, `js/maaner/magnetfelt.js` og `js/maaner/landhuygens.js`, faktatjekket i [fakta-solsystemet/faktatjek-b20.md](fakta-solsystemet/faktatjek-b20.md)).
 7. **Opdagelserne 1:** Saturns ører og Den nye stjerne.
 8. **Opdagelserne 2:** Himlens ur og Lige hurtigt for alle.
 
