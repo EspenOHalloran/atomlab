@@ -1237,10 +1237,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     for (const d of [-5, 0, 5]) linje(m.xS - 52 * k, y + d * k, m.xS - 52 * k - 44 * k * fart, y + d * k);
     g.restore();
     tegnSatellit(m.xS, y, k);
-    const ux = m.xS + 62 * k + m.rUr;
-    lommeur(Math.min(ux, W - m.rUr - 6), y, m.rUr, { timer: 7, minutter: 0 });
+    lommeur(m.uxS, y, m.rUr, { timer: 7, minutter: 0 });
     // Tallet ved satellitten: + foran, − bagud (gult, når det er foran)
-    tekst(`${t.iAlt > 0 ? '+' : ''}${dansk(t.iAlt)} µs`, Math.min(ux, W - m.rUr - 6), y + m.rUr + 13 * k, { str: 13 * k + 2, kursiv: true, vægt: 'bold', farve: t.iAlt > 0 ? GUL_MØRK : BLÆK });
+    tekst(`${t.iAlt > 0 ? '+' : ''}${dansk(t.iAlt)} µs`, m.uxS, y + m.rUr + 13 * k, { str: 13 * k + 2, kursiv: true, vægt: 'bold', farve: t.iAlt > 0 ? GUL_MØRK : BLÆK });
     // Kortet uden rettelse: GPS'ens prik glider ca. 10 km væk på et døgn
     if (s.uden) tegnKort(m);
   }
