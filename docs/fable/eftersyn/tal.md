@@ -4,7 +4,7 @@
 
 ## 1. Siden sidste overblik (F1 og de nye dele)
 **F1's ti punkter** (`docs/fable/F1-overblik.md`, 23. oktober 2026), status 11. november 2026. Alle undtagen nr. 7 blev lavet 23.-24. oktober (Trin 18, `docs/arkiv/historik.md`):
-1. Ro på skærmen, dybde i tre lag: **lavet** som plan ([plan-lag.md](../plan-lag.md)) og bygget (`js/lag.js`).
+1. Ro på skærmen, dybde i tre lag: **lavet** som plan ([plan-lag.md](../../plan-lag.md)) og bygget (`js/lag.js`).
 2. Skjul panelerne og "Kun grafik": **lavet** (`js/paneler.js`).
 3. "Hvorfor?" der, hvor spørgsmålet opstår: **lavet**, 20 kort dengang, 38 nu (`js/data/hvorfor.js`).
 4. Grafisk løft af atomet: **lavet** (orbitalernes former er standard fra 24. oktober).

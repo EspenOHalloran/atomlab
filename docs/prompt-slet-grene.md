@@ -1,6 +1,6 @@
 # Prompt: Slet gamle grene (lokal session på jeres pc)
 
-*Skrevet 14. november 2026 af sessionen "Småting · Overblik og de næste fem sessioner". Sessionerne i skyen må ikke slette grene (miljøets sikkerhedstjek afviser det), så det gøres i en lokal session i VS Code med jeres egen adgang til GitHub. Model: Opus eller Sonnet, effort medium. Listen fra 8. november står i [grene-der-kan-slettes.md](grene-der-kan-slettes.md), men den er forældet, så grenene tjekkes forfra.*
+*Skrevet 14. november 2026 af sessionen "Småting · Overblik og de næste fem sessioner". Sessionerne i skyen må ikke slette grene (miljøets sikkerhedstjek afviser det), så det gøres i en lokal session i VS Code med jeres egen adgang til GitHub. Model: Opus eller Sonnet, effort medium. Listen fra 8. november står i [grene-der-kan-slettes.md](arkiv/grene-der-kan-slettes.md), men den er forældet, så grenene tjekkes forfra.*
 
 ## Prompten (kopiér til en lokal session i VS Code)
 
