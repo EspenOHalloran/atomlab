@@ -245,10 +245,17 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     if (x.gæt && (x.gæt.valg.length !== 3 || x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length !== 1 || x.gæt.valg.some((v) => v.tekst.length > 22))) fejlE.push(`${x.id}: gættet`);
     for (const o of x.ord) {
       const ord = ORDBOG.find((y) => y.id === o);
-      if (!ord || ord.kunI !== '.fl-tekst' || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`);
+      if (!ord || !ord.kunI?.split(',').map((y) => y.trim()).includes('.fl-tekst') || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`);
     }
   }
   if ((fl?.trin.filter((x) => x.gæt).length ?? 0) !== 3 || fl?.trin[0].gæt) fejlE.push('gæt i de tre sidste trin');
+  // B20 (30. november 2026): korte Spørg, et "Hvorfor …?" i alle fire trin (højst tre sætninger), og E = mc² er delt i Så
+  // og "Hvad betyder E = mc²?" med energien i noget, der ligger stille. Opsamlingen siger ikke, at massen "bliver til" energi
+  const ordE = (y) => (y ?? '').split(/\s+/).filter(Boolean).length;
+  for (const x of fl?.trin ?? []) {
+    if (ordE(x.spørg) > 28 || !x.mereSpørg || !x.mere || (x.mere.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 3) fejlE.push(`${x.id}: B20`);
+  }
+  if (!/E = mc²/.test(fl?.trin[2].så) || !/E = mc²/.test(fl?.trin[2].mereSpørg) || !/ligger stille/.test(fl?.trin[2].mere) || /blevet til energi|bliver til energi/.test(JSON.stringify(fl?.opsamling))) fejlE.push('E = mc²');
   if (!/GPS/.test(fl?.kernesætning) || !/E = mc²/.test(fl?.kernesætning) || /intet kan/i.test(fl?.kernesætning)) fejlE.push('kernesætningen');
   if (/stikkontakt/.test(fl?.trin[2].spørg) || !/Lys og varme/.test(fl?.trin[2].spørg) || !/batteri/i.test(fl?.trin[2].spørg)) fejlE.push('batteriet (fælden med lampen i stikkontakten)');
   const tal = {
@@ -362,6 +369,11 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     for (const o of x.ord ?? []) if (!ORDBOG.some((y) => y.id === o && y.kunI)) fejlR.push(`${x.id}: ordet ${o}`);
   }
   if (new Set(rigtige).size < 2) fejlR.push('det rigtige gæt står samme sted');
+  // B20 (30. november 2026): korte Spørg, gættene står alene i trin 3 og 4 (ellers rullede linjen på 844×390), og lyset har
+  // sit "Hvorfor …?" (højst tre sætninger)
+  const ordR = (y) => (y ?? '').split(/\s+/).filter(Boolean).length;
+  const hv = fl?.trin.find((x) => x.id === 'hvorfor'), nov9 = fl?.trin.find((x) => x.id === 'november');
+  if (fl?.trin.some((x) => ordR(x.spørg) > 25) || !hv?.gæt?.alene || !nov9?.gæt?.alene || !hv?.mereSpørg || !hv?.mere || sætn(hv?.mere) > 3) fejlR.push('B20');
   const alt = JSON.stringify(fl);
   if (!/Lyset bruger altså tid/.test(fl?.kernesætning) || !/selv set Io/.test(fl?.kernesætning) || /16\. november/.test(alt) || /Rømer (så|kigger)/.test(alt)
     || !fl.trin[0].ord.includes('formoerkelse') || !/42½ time/.test(fl.trin[0].så) || !/lidt over halv seks/i.test(fl.trin[3].så)) fejlR.push('kernesætningen eller fælderne');
@@ -764,6 +776,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.click('.forløb-linje .fl-næste');
   // Trin 3: august, så november
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'hvorfor');
+  // Mens man gætter, siger mærkerne "?" (minutterne afslørede svaret, B20)
+  const førMål = await O(() => [...document.querySelectorAll('#opdBog .rs-mærker .ts-mærke')].map((m) => m.textContent));
   await page.click('.forløb-linje .fl-gæt >> nth=2');
   const knapper3 = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
   await page.click('.forløb-linje .fl-handling >> text=Io kommer ud');
@@ -801,7 +815,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     JSON.stringify({ gæt2, juli, nov }));
   tjek('Rømers tur: lysglimtet er ca. 36 minutter om vejen i august (vink om november) og 46 i november, og begge mærker får ✓',
     trin3 && knapper3.join('|') === 'Io kommer ud|August|November' && aug.målt.aug && !aug.målt.nov && aug.fase !== 'så' && /november/.test(aug.vink)
-    && Math.round(lys.stopur) === 46 && lys.mærker.length === 2 && /36/.test(lys.mærker[0]) && lys.svar === 'Rigtigt gættet!', JSON.stringify({ knapper3, aug, lys }));
+    && Math.round(lys.stopur) === 46 && lys.mærker.length === 2 && /36/.test(lys.mærker[0]) && lys.svar === 'Rigtigt gættet!'
+    && førMål.length === 2 && førMål.every((m) => /\?/.test(m) && !/\d/.test(m)), JSON.stringify({ førMål, knapper3, aug, lys }));
   tjek('Rømers tur: uret den 9. november venter på gættet, står stille ved tabellens tid ("Nu skulle den komme"), et tryk før Io siger "Ikke endnu", og Io kommer 17.35.45',
     trin4 && !venter.kører && venter.ur === '17.20.00' && /Nu skulle den komme/.test(nu.vink) && forTidligt.forTidligt === 1 && !forTidligt.set && /Ikke endnu/.test(forTidligt.vink)
     && io.set && io.ur === '17.35.45' && io.svar === 'Rigtigt gættet!' && /halv seks/.test(io.så), JSON.stringify({ venter, nu, forTidligt, io }));

@@ -110,6 +110,8 @@
 - "Tidsforlængelse sker, når man flyver næsten med lysets fart." Den sker ved alle farter og er målt i passagerfly. Den er bare bittelille, indtil farten nærmer sig lysets (Fable E4).
 - "Intet kan nå lysets fart." Lyset kan. Skriv "et rumskib" eller "intet, der vejer noget" (Fable E4).
 - "Toget står næsten stille i forhold til lyset." At stå stille i forhold til lyset er netop det, der ikke kan lade sig gøre. Skriv "100 km/t er næsten ingenting mod lysets fart" (Fable E4).
+- "Den manglende masse er blevet til energi" (E = mc²). Energien, der sendes ud (lys, varme, fart), tager sin masse med, og E = mc² gælder energien i noget, der ligger stille (hvileenergien). Skriv "forskellen er sendt ud som energi" (B20, Lige hurtigt for alle, 30. november 2026).
+- "Jupiter er over 600 millioner km væk." Ved de nærmeste oppositioner er den kun ca. 590 millioner km væk (fx september 2022). Skriv tallet for en bestemt dato i datid, eller "ca. 590-970 millioner km" (B20, Himlens ur).
 - Meget små forskelle (fx at bolden mangler 6 · 10⁻¹³ km/t i 150 km/t) kan ikke regnes med almindelige kommatal: regn.py gav 6,25 · 10⁻¹³, og det rigtige er 6,44 · 10⁻¹³. Brug `decimal` i Python (Fable E4).
 - En undertekst med et tal, der hører til en skyder, skal passe ved alle skyderens værdier. "Ca. halvdelen af myonerne når ned" passede kun ved 99,97 %, ikke ved 99 % (ca. 4 %) og 99,9 % (ca. 36 %). Regn tallet af farten (Tid, F3, 12. november 2026).
 - "10¹⁸ g" for myonerne i CERN's ring (Bailey 1977) er den acceleration, myonen selv mærker. Set fra laboratoriet er den ca. γ² gange mindre (ca. 10¹⁵ g). Skriv "op til ca. 10¹⁸ g" som kilden, og regn ikke om (Tid, F2, 12. november 2026).

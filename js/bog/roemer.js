@@ -19,7 +19,8 @@
 //             og to ure viser "Tabellen" (regnet ud fra august) og "Set fra Jorden". Fra begyndelsen af januar står
 //             Jupiter for tæt på Solen. Færdig, når Jorden er nået til november
 //   hvorfor   Samme tegning med Jorden i august eller november. "Io kommer ud" sender et lysglimt fra Jupiter til Jorden,
-//             mens et stopur tæller minutterne (36 og 46). Færdig, når begge er prøvet
+//             mens et stopur tæller minutterne (36 og 46). Mærkerne under tegningen siger "?", til glimtet er målt (B20).
+//             Færdig, når begge er prøvet
 //   november  Kikkerten med Jupiter alene og uret fra kl. 17.20. Uret starter, når man har gættet. Ved 17.25.45 (tabellens
 //             tid) blinker tallet, og intet sker. Ved 17.35.45 tænder Io. Et tryk (på kikkerten eller "Der er Io!") tæller,
 //             når Io er tændt, før det siger linjen "Ikke endnu". Færdig efter trykket
@@ -894,15 +895,17 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       + '<span class="ts-mærke" data-maaned="nov">November: ca. 46 min</span></p></div>'
       + '<p class="ts-småt">Minutterne er regnet med nutidens tal. Rømer kendte dem ikke.</p>';
     mærker = under.querySelector('.rs-mærker');
-    // Tallene står i dataene (lysMinutter), så de passer med stopuret
-    mærker.children[0].textContent = `August: ca. ${Math.round(lysMinutter(AUGUST))} min`;
-    mærker.children[1].textContent = `November: ca. ${Math.round(lysMinutter(NOVEMBER))} min`;
     opdaterMærker();
   }
+  // Tallene står i dataene (lysMinutter), så de passer med stopuret. Før glimtet er målt, står "?": Minutterne afslørede
+  // svaret på gættet "Hvorfor ser vi den komme for sent?" (B20, tjekliste D, 30. november 2026)
   function opdaterMærker() {
     if (!mærker) return;
-    mærker.children[0].classList.toggle('ja', s.målt.aug);
-    mærker.children[1].classList.toggle('ja', s.målt.nov);
+    const [aug, nov] = mærker.children;
+    aug.textContent = `August: ${s.målt.aug ? `ca. ${Math.round(lysMinutter(AUGUST))}` : '?'} min`;
+    nov.textContent = `November: ${s.målt.nov ? `ca. ${Math.round(lysMinutter(NOVEMBER))}` : '?'} min`;
+    aug.classList.toggle('ja', s.målt.aug);
+    nov.classList.toggle('ja', s.målt.nov);
   }
 
   // ---------- Trinene ----------

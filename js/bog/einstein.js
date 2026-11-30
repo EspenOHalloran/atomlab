@@ -1064,8 +1064,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.moveTo(bx + bw / 2, by + bh * 0.8);
     g.bezierCurveTo(bx + bw, by + bh, lx - 10 * k, m.ySkål - 4 * k, lx - 6 * k, m.ySkål - 6 * k);
     g.stroke();
-    // Uret, der viser timen (klokken 7 til 8, som Einsteins tog på s. 893)
-    const urX = m.rUr + 10, uy = m.rUr * 1.45 + 4;
+    // Uret, der viser timen (klokken 7 til 8, som Einsteins tog på s. 893). Under "‹ Hylden" (44 px høj i hjørnet), ikke
+    // bag den: Før dækkede knappen bøjlen på telefonen (B18, 30. november 2026)
+    const urX = m.rUr + 10, uy = m.rUr * 1.45 + 56;
     lommeur(urX, uy, m.rUr, { timer: 7 + s.timer, minutter: s.timer * 60 });
     tekst(`${dansk(s.timer * 60)} min`, urX, uy + m.rUr + 13, { str: 12 * k + 2, kursiv: true });
     tekst('L', lx + 30 * k, ly - 24 * k, { str: 16 * k + 2, kursiv: true });
@@ -1125,10 +1126,18 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const top = Math.max(30 * k, H * 0.12);
     const xS = W * 0.5;
     const rUr = klem(Math.min(W * 0.07, H * 0.1), 15, 36);
-    return { k, yJ, Rj, top, xS, rUr };
+    // Uret på jorden står til højre og satellittens ur til højre for satellitten. På et smalt lærred (telefonen på langs)
+    // stod satellittens ur ved rumstationen oven i uret på jorden, så dér starter satellitten så højt, at dens ur og
+    // tallet under det står over uret på jorden, og "på jorden" står til venstre for det (B18, 30. november 2026). plads
+    // er afstanden fra rumstationen ned til Jorden
+    const xJ = W - rUr - 14;
+    const uxS = Math.min(xS + 62 * k + rUr, W - rUr - 6);
+    g.font = `italic ${Math.round(12 * k + 2)}px ${skrift}`;
+    const smalt = uxS + rUr > xJ - g.measureText('på jorden').width - 4;
+    const plads = smalt ? 3.45 * rUr + 7.5 * k + 8 : rUr * 1.2;
+    return { k, yJ, Rj, top, xS, rUr, xJ, uxS, plads, smalt };
   }
-  const satY = (m, h) => m.yJ - 18 * m.k - rUrPlads(m) - (m.yJ - 18 * m.k - rUrPlads(m) - m.top) * ((fAfHøjde(h) - F_MIN) / (1 - F_MIN));
-  const rUrPlads = (m) => m.rUr * 1.2;
+  const satY = (m, h) => m.yJ - 18 * m.k - m.plads - (m.yJ - 18 * m.k - m.plads - m.top) * ((fAfHøjde(h) - F_MIN) / (1 - F_MIN));
 
   function tegnJorden(m) {
     const k = m.k, cx = W / 2, cy = m.yJ + m.Rj;
@@ -1198,22 +1207,30 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.stroke();
     g.restore();
     tegnJorden(m);
-    // Højdeskalaen til venstre med rumstationen og GPS
+    // Satellittens fart: fartstregerne er længere lavt nede
+    const fart = Math.sqrt(3.986004418e14 / ((6371 + h) * 1000)) / 7800; // 1 ved ca. 7,8 km/s
+    // Højdeskalaen til venstre med rumstationen og GPS. Et navn er skjult, mens satellitten eller fartstregerne står oven
+    // i det (højden står også under tegningen, B18, 30. november 2026)
     const sx = Math.max(16, W * 0.06);
+    const satVenstre = m.xS - 52 * k - 44 * k * fart;
     streg(0.9 * k);
     linje(sx, m.yJ - 4 * k, sx, m.top);
     for (const [hh, navn] of [[RUMSTATIONEN, 'Rumstationen'], [3200, ''], [GPS_HØJDE, 'GPS']]) {
       const yy = satY(m, hh);
       linje(sx - 4 * k, yy, sx + 4 * k, yy);
-      if (navn && !s.uden) tekst(`${navn}, ${dansk(hh)} km`, sx + 8 * k, yy, { str: Math.max(12, 11 * k), kursiv: true, align: 'left' });
+      if (!navn || s.uden) continue;
+      const str = Math.max(12, 11 * k), navnTekst = `${navn}, ${dansk(hh)} km`;
+      g.font = `italic ${Math.round(str)}px ${skrift}`;
+      const dækket = yy - y > -(8 * k + str / 2 + 2) && yy - y < 22 * k + str / 2 + 2 && sx + 8 * k + g.measureText(navnTekst).width > satVenstre - 4;
+      if (!dækket) tekst(navnTekst, sx + 8 * k, yy, { str, kursiv: true, align: 'left' });
     }
     // Uret på jorden (til højre, så det ikke støder ind i satellitten, når den er lavt nede)
-    const xJ = W - m.rUr - 14;
+    const xJ = m.xJ;
     const yUJ = m.yJ - m.rUr - 6 * k + (W / 2 - xJ) ** 2 / (2 * m.Rj);
     lommeur(xJ, yUJ, m.rUr, { timer: 7, minutter: 0 });
-    tekst('på jorden', xJ, yUJ - m.rUr * 1.5 - 8, { str: 12 * k + 2, kursiv: true, align: 'right' });
+    if (m.smalt) tekst('på jorden', xJ - m.rUr - 6, yUJ, { str: 12 * k + 2, kursiv: true, align: 'right' });
+    else tekst('på jorden', xJ, yUJ - m.rUr * 1.5 - 8, { str: 12 * k + 2, kursiv: true, align: 'right' });
     // Satellitten med fartstreger (lavere er hurtigere) og sit ur
-    const fart = Math.sqrt(3.986004418e14 / ((6371 + h) * 1000)) / 7800; // 1 ved ca. 7,8 km/s
     g.save();
     g.globalAlpha = 0.55;
     streg(0.8 * k);
