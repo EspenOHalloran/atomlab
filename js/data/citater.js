@@ -58,7 +58,7 @@ export const CITATER = {
     // Passer med s. 641 (Annalen der Physik 18, 1905): "Die Masse eines Körpers ist ein Maß für dessen Energieinhalt"
     // (Einstein E5, 22. november 2026). Knappen åbner bogen ved opslaget "1905: Energien"
     bog: { id: 'einstein:energien', tekst: 'Læs, hvor han skrev det første gang (1905)' },
-    kommentar: 'Det er det, E = mc² betyder. Når en urankerne spaltes, bliver en lille smule masse til energi. Første gang skrev Einstein det i 1905: Et legemes masse er et mål for, hvor meget energi det indeholder.',
+    kommentar: 'Det er det, E = mc² betyder. Når en urankerne spaltes, vejer stumperne tilsammen lidt mindre end før, for forskellen er sendt ud som energi. Første gang skrev Einstein det i 1905: Et legemes masse er et mål for, hvor meget energi det indeholder.',
   },
   feynmanKvante: {
     tekst: 'Jeg tror, jeg roligt kan sige, at ingen forstår kvantemekanik.',

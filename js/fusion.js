@@ -1,6 +1,6 @@
 // Stjerneovnen: fusion i Solens kerne.
 // Brintkerner suser rundt i et varmt plasma. Klik på én kerne og så på en anden for at skyde dem mod hinanden.
-// Er de hurtige nok til at komme over frastødningen, smelter de sammen (pp-kæden), og en smule masse bliver til energi.
+// Er de hurtige nok til at komme over frastødningen, smelter de sammen (pp-kæden), og forskellen i masse sendes ud som energi.
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTil, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';

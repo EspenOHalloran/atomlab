@@ -454,7 +454,8 @@ export const LIGNINGER = {
       // Efter det sidste led: ligningen vendt om (m = L/V² er det samme som L = mV², i dag E = mc²) med tre masser. Tallene
       // laves af energiEksempel() (1 g: ca. 90.000.000.000.000 J og ca. 28.500 år for lampen, testet i Node)
       slut: {
-        titel: (kg) => `${kg >= 1 ? '1 kg' : kg >= 1e-3 ? '1 gram' : '4 milliardtedele gram'} bliver til energi:`,
+        // Ikke "bliver til energi" (fælden fra B20): E = mc² er energien i noget, der ligger stille, så massen "svarer til" den
+        titel: (kg) => `${kg >= 1 ? '1 kg' : kg >= 1e-3 ? '1 gram' : '4 milliardtedele gram'} svarer til:`,
         tekst: (kg) => energiEksempel(kg),
         vælg: 'Prøv en anden masse:',
         valg: [{ v: massetab(), knap: '4 milliardtedele g' }, { v: 0.001, knap: '1 gram' }, { v: 1, knap: '1 kg' }],
@@ -519,7 +520,7 @@ export const LIGNINGER = {
         'Han skrev c for lysets fart fra 1907. E = mc² står i hans håndskrift fra 1912, og i 1946 stod den i titlen på en artikel.',
         'Andre var tæt på før ham: Poincaré gav i 1900 lysets energi en "tænkt" masse E/c², og Hasenöhrl fandt i 1904-1905 et tal for lys i en kasse, der var for stort. Einstein var den første, der sagde, at det gælder al energi.',
         'I 1933 passede energien, når lithium og protoner blev til to heliumkerner, med formlen inden for en halv procent.',
-        'I Stjerneovnen forsvinder 0,7 % af massen, når brint bliver til helium. Det er den energi, Solen lyser med.',
+        'I Stjerneovnen vejer heliumkernen ca. 0,7 % mindre end de fire protoner, den blev lavet af. Forskellen er sendt ud som den energi, Solen lyser med.',
         'Artiklens titel er et spørgsmål: "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?" (Afhænger et legemes træghed af dets energiindhold?). Svaret på side 641 er ja.',
       ],
     },
