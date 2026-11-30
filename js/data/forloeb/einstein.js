@@ -96,22 +96,22 @@ export const LIGE_HURTIGT = {
       id: 'gps',
       kapitel: 'Uret højt oppe (1915)',
       // Ikke "derfor falder æblet" (fælden: gælder kun langsomme ting i svag tyngde). B20 (30. november 2026): kortere, og
-      // først de to ure i scenen. Einstein og 1915 står i "Hvorfor …?" og i scenens overskrift
+      // først de to ure i scenen. 1915 står i scenens overskrift og Einstein i kernesætningen
       spørg: 'Et ur på jorden, et i en satellit, der farer af sted. Tunge ting krummer rumtiden, så tæt på Jorden går tiden langsommere. Hvilket går hurtigst ved GPS?',
       gæt: {
         valg: [
-          { tekst: 'Uret på jorden', svar: 'Lavt nede, ja. Men højt oppe, hvor GPS-satellitterne er, vinder satellittens ur.' },
+          { tekst: 'Uret på jorden', svar: 'Lavt nede, ja. Men ved GPS vinder satellittens ur.' },
           { tekst: 'Satellittens ur', svar: 'Rigtigt gættet!' },
-          { tekst: 'Lige hurtigt', svar: 'Nej, de skiller sig ud med nogle milliontedele sekund hver dag.' },
+          { tekst: 'Lige hurtigt', svar: 'Nej, de skiller sig ud hver dag, bare lidt.' },
         ],
       },
       // Med mærkets ord ("GPS, 20.200 km" på højdeskalaen, B20)
       gør: 'Træk satellitten op til GPS, og se urene.',
-      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen
-      så: 'Uret i satellitten vinder ca. 38 milliontedele sekund om dagen. Uden Einsteins ligninger ville din GPS tage ca. 10 km fejl om dagen.',
-      // B20: de to virkninger, der trækker hver sin vej, med tallene fra gpsTal (scenens "Højden: +45. Farten: −7")
-      mereSpørg: 'Hvorfor vinder satellittens ur?',
-      mere: 'Farten gør satellittens ur 7 milliontedele sekund langsommere om dagen. Men højt oppe, langt fra Jorden, går tiden 45 hurtigere end på jorden, siger Einsteins teori fra 1915. I alt vinder satellittens ur altså 45 − 7 = 38.',
+      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen. B20 (30. november
+      // 2026): hvorfor står i Så ("højden betyder mere end farten"), og tallene +45 og −7 står i scenen under tegningen.
+      // Intet "Hvorfor …?" her: Med knappen blev bogens lærred 120 px højt på en telefon på højkant (testen opdagelser).
+      // "Uden rettelse" med knappens ord i scenen
+      så: 'Satellittens ur vinder ca. 38 milliontedele sekund om dagen, for højt oppe betyder højden mere end farten. Uden rettelse ville din GPS tage ca. 10 km fejl om dagen.',
       ord: ['rumtid'],
     },
   ],

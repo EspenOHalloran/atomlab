@@ -249,12 +249,14 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     }
   }
   if ((fl?.trin.filter((x) => x.gæt).length ?? 0) !== 3 || fl?.trin[0].gæt) fejlE.push('gæt i de tre sidste trin');
-  // B20 (30. november 2026): korte Spørg, et "Hvorfor …?" i alle fire trin (højst tre sætninger), og E = mc² er delt i Så
-  // og "Hvad betyder E = mc²?" med energien i noget, der ligger stille. Opsamlingen siger ikke, at massen "bliver til" energi
+  // B20 (30. november 2026): korte Spørg, et "Hvorfor …?" i trin 1-3 (højst tre sætninger) og hvorfor i Så i trin 4 (med
+  // knappen blev lærredet for lille på telefonen), og E = mc² er delt i Så og "Hvad betyder E = mc²?" med energien i noget,
+  // der ligger stille. Opsamlingen siger ikke, at massen "bliver til" energi
   const ordE = (y) => (y ?? '').split(/\s+/).filter(Boolean).length;
   for (const x of fl?.trin ?? []) {
-    if (ordE(x.spørg) > 28 || !x.mereSpørg || !x.mere || (x.mere.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 3) fejlE.push(`${x.id}: B20`);
+    if (ordE(x.spørg) > 28 || (x.id !== 'gps' && (!x.mereSpørg || !x.mere)) || (x.mere?.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 3) fejlE.push(`${x.id}: B20`);
   }
+  if (!/højden mere end farten/.test(fl?.trin[3].så)) fejlE.push('gps: hvorfor i Så');
   if (!/E = mc²/.test(fl?.trin[2].så) || !/E = mc²/.test(fl?.trin[2].mereSpørg) || !/ligger stille/.test(fl?.trin[2].mere) || /blevet til energi|bliver til energi/.test(JSON.stringify(fl?.opsamling))) fejlE.push('E = mc²');
   if (!/GPS/.test(fl?.kernesætning) || !/E = mc²/.test(fl?.kernesætning) || /intet kan/i.test(fl?.kernesætning)) fejlE.push('kernesætningen');
   if (/stikkontakt/.test(fl?.trin[2].spørg) || !/Lys og varme/.test(fl?.trin[2].spørg) || !/batteri/i.test(fl?.trin[2].spørg)) fejlE.push('batteriet (fælden med lampen i stikkontakten)');
