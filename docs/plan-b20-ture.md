@@ -23,8 +23,8 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Rundt om Solen (Solsystemet) | Ja (30. november 2026) | `svar` på alle gæt, "Hvorfor er de inderste hurtigst?" (2, opsamlingens "I det små" blev til Newton, så den ikke gentager det), gættet i trin 3 står `alene` og skiltene "Jorden" (1) og "Jorden: for lille til at se" (3) |
 | Under isen (Solsystemet) | Ja (30. november 2026) | Rigtige svar i stedet for "Se tavlen", "Hvorfor fryser havet ikke?" (1), "Hvorfor laver havet et felt?" (2), "Hvorfor lyser de kun i modlys?" (3), kortere Spørg i trin 2-4, skiltene "Blå streger: Jupiters magnetfelt", "Galileo" og "Sydpolen", og Galileos måler og fontænerne kommer først efter gættet (de afslørede svaret) |
 | Land med Huygens (Solsystemet) | Ja (30. november 2026) | "Hvordan kan is være hård som sten?" (3), skiltene "Cassini" og "Huygens" (1), gættene i trin 1 og 3 står `alene`, og nedturen i trin 2 venter, til man har gættet (B13) |
-| Saturns ører (Opdagelserne) | Næsten | "Hvorfor forsvinder ringen fra kanten?" (3) |
-| Den nye stjerne (Opdagelserne) | Delvist | For lange tekster (trin 2 og 4), "Kig efter: …" i gør skal være mærker. "Hvorfor …?" ved parallaksen |
+| Saturns ører (Opdagelserne) | Ja (30. november 2026) | "Hvorfor ser vi ringen fra kanten?" (3, ikke "forsvinder", for ringens tykkelse står i opsamlingen), gør med knappernes ord og mærket "Start" ved prikken (2), gættene i trin 3 og 4 står `alene`, og **scenen afslørede svaret** i trin 4: Under gættet står Saturn uden arme ("Saturn, marts 1656"), og bunkerne af bogstaver kommer først efter gættet. Så i trin 4 med resultat, hvorfor og navn |
+| Den nye stjerne (Opdagelserne) | Ja (30. november 2026) | "Kig efter: …" er væk fra gør: Tommelfingerens mærke står under tegningen (2), og Månens stod der allerede (3). "Hvorfor hopper Månen, men ikke stjernen?" (3) og "Hvorfor ser han den fra siden, når den står lavt?" (4), kortere Spørg med scenen i trin 2-5, gør med knappernes og mærkernes ord ("Før", "Flyt Tycho", "Drej højt", "Afstand til Schedir"), og gættet i trin 4 står `alene` |
 | Himlens ur (Opdagelserne) | Delvist | Trin 2 og 4 for lange. "Hvorfor …?" ved lyset (3) |
 | Lige hurtigt for alle (Opdagelserne) | Nej | Trin 1 og 4 for lange, Så i trin 3 (E = mc²) skal deles i Så og `mere` |
 
@@ -35,7 +35,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 4. ✓ **Liv 2 (29. november 2026):** Fejlen, der hjalp, og Begyndelsen (stregen ved kanten i `js/liv/plade.js`, skilte i `js/liv-fejlen.js` og `js/begyndelsen.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md), session 4).
 5. ✓ **Kosmos (30. november 2026):** Rejsen i tid og Hvordan kan det ske? (kun teksterne i `js/data/forloeb/tid.js`, faktatjekket i [fakta-tid/faktatjek-b20.md](fakta-tid/faktatjek-b20.md)).
 6. ✓ **Solsystemet (30. november 2026):** Rundt om Solen, Under isen og Land med Huygens (skilte og B13-rettelser i `js/solsystem/overblik-forloeb.js`, `js/maaner/underisen.js`, `js/maaner/magnetfelt.js` og `js/maaner/landhuygens.js`, faktatjekket i [fakta-solsystemet/faktatjek-b20.md](fakta-solsystemet/faktatjek-b20.md)).
-7. **Opdagelserne 1:** Saturns ører og Den nye stjerne.
+7. ✓ **Opdagelserne 1 (30. november 2026):** Saturns ører og Den nye stjerne (mærkerne i lærrederne i `js/bog/huygens.js` og `js/bog/tycho.js`, ikke klodsens `skilte`, der kun virker i 3D, faktatjekket i [fakta-videnskabsfolk/faktatjek-b20.md](fakta-videnskabsfolk/faktatjek-b20.md)).
 8. **Opdagelserne 2:** Himlens ur og Lige hurtigt for alle.
 
 ## 4. Prompten til sessionerne 2-8

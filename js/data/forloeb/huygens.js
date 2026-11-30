@@ -34,9 +34,9 @@ export const SATURNS_ØRER = {
         valg: [
           // Svarene (E20, 17. november 2026): Galilei så tre kloder, der næsten rørte hinanden (fakta afsnit 3), og de
           // gamle tegninger var "dårlige kikkerters skyld" (s. 36). Ører og buer: tavlen ved s. 35 (nr. VI og IX)
-          { tekst: 'To måner', efter: 'Slib linsen: Gnid rundt på glasset, til billedet bliver skarpt.', svar: 'Galilei troede, det var tre kloder, der næsten rørte hinanden. Men det var ikke måner.' },
-          { tekst: 'To håndtag', efter: 'Slib linsen: Gnid rundt på glasset, til billedet bliver skarpt.', svar: 'Tæt på. Andre astronomer tegnede dem senere som ører og buer. Men hvad var de?' },
-          { tekst: 'Kikkerten snyder', efter: 'Slib linsen: Gnid rundt på glasset, til billedet bliver skarpt.', svar: 'Ja, på en måde. Huygens skrev senere, at mange af de mærkelige tegninger var dårlige kikkerters skyld.' },
+          { tekst: 'To måner', efter: 'Prøv det!', svar: 'Galilei troede, det var tre kloder, der næsten rørte hinanden. Men det var ikke måner.' },
+          { tekst: 'To håndtag', efter: 'Prøv det!', svar: 'Tæt på. Andre astronomer tegnede dem senere som ører og buer. Men hvad var de?' },
+          { tekst: 'Kikkerten snyder', efter: 'Prøv det!', svar: 'Ja, på en måde. Huygens skrev senere, at mange af de mærkelige tegninger var dårlige kikkerters skyld.' },
         ],
       },
       gør: 'Slib linsen: Gnid rundt på glasset, til billedet bliver skarpt.',
@@ -51,12 +51,13 @@ export const SATURNS_ØRER = {
       spørg: 'Christiaan kigger nat efter nat. En svag prik ved Saturn flytter sig. Hvad er den?',
       gæt: {
         valg: [
-          { tekst: 'En stjerne', efter: 'Træk nætterne frem, til prikken er tilbage, hvor den startede.', svar: 'En stjerne ville ikke følge med Saturn. Prikken gik rundt om den.' },
-          { tekst: 'En måne', efter: 'Træk nætterne frem, til prikken er tilbage, hvor den startede.', svar: 'Rigtigt gættet!' },
-          { tekst: 'En komet', efter: 'Træk nætterne frem, til prikken er tilbage, hvor den startede.', svar: 'En komet går rundt om Solen. Prikken gik rundt om Saturn.' },
+          { tekst: 'En stjerne', efter: 'Prøv det!', svar: 'En stjerne ville ikke følge med Saturn. Prikken gik rundt om den.' },
+          { tekst: 'En måne', efter: 'Prøv det!', svar: 'Rigtigt gættet!' },
+          { tekst: 'En komet', efter: 'Prøv det!', svar: 'En komet går rundt om Solen. Prikken gik rundt om Saturn.' },
         ],
       },
-      gør: 'Træk nætterne frem, til prikken er tilbage, hvor den startede.',
+      // "ved Start": mærket ved den lille cirkel, hvor prikken står første nat (js/bog/huygens.js, B20)
+      gør: 'Træk nætterne frem, til prikken er tilbage ved Start.',
       // 16 nætter: hans eget tal (s. 26-27). I dag 15,945 døgn
       så: 'Efter 16 nætter er den tilbage: en måne, den første ved Saturn. I dag hedder den Titan.',
       ord: [],
@@ -68,18 +69,26 @@ export const SATURNS_ØRER = {
       // til Frankrig i 1655 varede efter en af kilderne kun fra juli til september (faktatjekket 16. november 2026)
       spørg: 'Christiaan kommer hjem fra en rejse. Saturns arme er væk! Hvor er de blevet af?',
       gæt: {
+        // Alene: Med svarene og knapperne "Åbn armene" og "Mod kanten" rullede linjen på 844×390 (B20, 30. november 2026)
+        alene: true,
         valg: [
           // Armene var tilbage 13. oktober 1656, "senere end jeg havde forudsagt" (s. 16-17, faktatjekket 17. november 2026). Ringen er 9 til 4 i forhold
           // til Saturn (s. 47), altså over dobbelt så bred
-          { tekst: 'De er faldet af', efter: 'Træk op eller ned for at se Saturn fra en anden vinkel. Træk så tilbage, til armene er helt væk.', svar: 'Nej. 13. oktober 1656 så Huygens armene igen, senere end han havde regnet med.' },
-          { tekst: 'De gemmer sig bag Saturn', efter: 'Træk op eller ned for at se Saturn fra en anden vinkel. Træk så tilbage, til armene er helt væk.', svar: 'Armene er over dobbelt så brede som Saturn. De kan ikke gemme sig bag den.' },
-          { tekst: 'Vi ser dem fra kanten', efter: 'Træk op eller ned for at se Saturn fra en anden vinkel. Træk så tilbage, til armene er helt væk.', svar: 'Rigtigt gættet!' },
+          { tekst: 'De er faldet af', efter: 'Prøv det!', svar: 'Nej. 13. oktober 1656 så Huygens armene igen, senere end han havde regnet med.' },
+          { tekst: 'De gemmer sig bag Saturn', efter: 'Prøv det!', svar: 'Armene er over dobbelt så brede som Saturn. De kan ikke gemme sig bag den.' },
+          { tekst: 'Vi ser dem fra kanten', efter: 'Prøv det!', svar: 'Ja. I oktober 1656 så han dem igen, lidt fra siden.' },
         ],
       },
       // Rettet 16. november 2026 (jeres svar): Scenen starter med armene væk, så man åbner dem først og finder kanten bagefter
-      gør: 'Træk op eller ned for at se Saturn fra en anden vinkel. Træk så tilbage, til armene er helt væk.',
+      // Med knappernes ord (B20). Træk op og ned virker også
+      gør: 'Tryk på Åbn armene (eller træk op), og så på Mod kanten, til armene er helt væk.',
       // Ikke "Saturn vipper": Ringen peger samme vej i rummet, og vi ser den fra en ny vinkel (fælden i fakta-faelder)
       så: 'Armene er en tynd, flad ring. Fra kanten bliver den til en streg, som kikkerten ikke kan se.',
+      // B20: Hvorfor vi ser den fra kanten. Saturns omløb 29,46 år, og Jorden gik gennem ringens plan 23. marts 2025
+      // (faktatjek i docs/fakta-videnskabsfolk/faktatjek-b20.md). Ordene "ovenfra" og "nedefra" er de samme som linjen
+      // under billedet ("Den samme ring, set ovenfra")
+      mereSpørg: 'Hvorfor ser vi ringen fra kanten?',
+      mere: 'Ringen vipper ikke: Den peger hele tiden samme vej i rummet. Men Saturn går rundt om Solen på 29½ år, så vi ser ringen skiftevis lidt ovenfra og lidt nedefra. Midt i skiftet, to gange på hver tur rundt, ser vi lige ind på kanten, senest i 2025.',
       ord: [],
     },
     {
@@ -89,18 +98,21 @@ export const SATURNS_ØRER = {
       // Første sætning ændret 18. november 2026 (fundet "lige på og hårdt"): hvorfor han ikke bare fortæller det. Armene er
       // væk fra 16. januar til efter juni 1656, så ringen kan ikke ses (s. 16-17). Højst 16 ord
       spørg: 'Ringen ses ikke lige nu. Hvordan viser han, at han kender svaret, uden at røbe det?',
+      // Mens man gætter, viser scenen Saturn uden arme (marts 1656). Bunkerne af bogstaver kommer først efter gættet,
+      // for de afslører svaret (tjekliste D, B20 30. november 2026). Alene og korte gæt (to på en række): Ellers
+      // rullede linjen på 844×390
       gæt: {
+        alene: true,
         valg: [
-          { tekst: 'Han holder det hemmeligt', efter: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.', svar: 'Men hvordan skulle han så bagefter bevise, at han vidste det først?' },
-          { tekst: 'Han blander bogstaverne', efter: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.', svar: 'Rigtigt gættet!' },
+          { tekst: 'Han tier', efter: 'Prøv det!', svar: 'Men hvordan skulle han så bagefter bevise, at han vidste det først?' },
+          { tekst: 'Han blander bogstaverne', efter: 'Prøv det!', svar: 'Rigtigt gættet!' },
           // Sætningen stod først i Systema Saturnium (1659, s. 47)
-          { tekst: 'Han fortæller det til alle', efter: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.', svar: 'Det gjorde han først i 1659, i sin bog.' },
+          { tekst: 'Han siger det til alle', efter: 'Prøv det!', svar: 'Det gjorde han først i 1659, i sin bog.' },
         ],
       },
       gør: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.',
-      // Ikke "som han havde sagt": Armene kom 13. oktober 1656, "senere end jeg havde forudsagt" (s. 17, faktatjekket
-      // 17. november 2026). Det står allerede i svaret til trin 3
-      så: 'Et anagram: beviset på, at han vidste det først. I oktober 1656 kom armene igen.',
+      // Resultat, hvorfor og navn (B11, B20). At armene kom igen i oktober 1656, står i svarene i trin 3
+      så: 'Han blandede bogstaverne i sin sætning. Når han afslører den, kan alle tjekke, at han vidste det først. Det hedder et anagram.',
       ord: ['anagram'],
     },
   ],

@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (30. november 2026): Rundt om Solen, Under isen og Land med Huygens efter B20** ([planen](../../plan-b20-ture.md), session 6):
+- **Rundt om Solen:** Svar på alle gæt, "Hvorfor er de inderste hurtigst?" (2), gættet i trin 3 står `alene` (linjen rullede på 844×390), gør med knappens ord og skiltene "Jorden" (1) og "Jorden: for lille til at se" (3) i Så. Opsamlingens "I det små" handler nu om Newton (før gentog den trinets "Hvorfor …?").
+- **Under isen:** Svarene "Se tavlen" er rigtige svar, "Hvorfor fryser havet ikke?" (1), "Hvorfor laver havet et felt?" (2) og "Hvorfor lyser de kun i modlys?" (3). Kortere Spørg i trin 2-4, så linjen ikke ruller. **Scenen afslørede svaret** tre steder: Galileos måler og feltet (2) og fontænerne forfra (3) kommer nu først efter gættet. Skiltene "Blå streger: Jupiters magnetfelt", "Galileo" og "Sydpolen".
+- **Land med Huygens:** Nedturen i trin 2 venter, til man har gættet (B13). "Hvordan kan is være hård som sten?" (3), skiltene "Cassini" og "Huygens" (1), og gættene i trin 1 og 3 står `alene`.
+- Set trin for trin på 844×390 og 768×1024 (gæt og Så). Faktatjek: 15 påstande, én rettet (isens hårdhed, [fakta-solsystemet/faktatjek-b20.md](../../fakta-solsystemet/faktatjek-b20.md)). Værktøjet `tests/vaerktoejer/tur-trin.mjs <tur> <del>` tager billederne og måler, om linjen ruller.
+
 **Senest lavet (30. november 2026): Rejsen i tid og Hvordan kan det ske? efter B20** ([planen](../../plan-b20-ture.md), session 5):
 - **Rejsen i tid:** Svar på alle gæt, og gættene står `alene` (linjen rullede på 844×390 i trin 1-3). Så i trin 1 siger hvorfor (81 år på Jorden, for dig godt et år), "Hvorfor mærker du ingenting?" (2) og "Hvorfor betyder farten så meget?" (3). Spørg i trin 2 og 3 starter med scenen, og gør bruger knappernes ord. Svaret i trin 3 er kort, for Så rullede med begge knapper og "Hvorfor …?".
 - **Hvordan kan det ske?:** Svar på alle gæt, "Hvordan ved man det?" (2, Michelson og Morley), "Gælder det kun lysure?" (4) og "Hvordan når de 15 km?" (5). Spørg i trin 3-5 starter med scenen ("Skibets ur farer forbi", "de lilla prikker"), gør bruger lærredernes mærker ("Set fra perronen", "Skibets ur").
