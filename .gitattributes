@@ -3,3 +3,4 @@
 docs/ikke-afproevet.md merge=union
 docs/lige-nu/aabne-punkter.md merge=union
 docs/erfaringer/*.md merge=union
+docs/erfaringer/*/*.md merge=union
