@@ -2,7 +2,7 @@
 // passer med regningen, det starter første gang med kun scenen, urene og linjen, figurerne følger alderen, A1 ender med 14 og
 // 94, "Dit ur" i A2 holder rejsen stille, A3 kræver begge farter, Så kommer før "Det så du", vejene virker, og forløbet kan
 // startes igen fra hjælpen og fra linket ?forloeb=rejsen-i-tid#kosmos.
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { REJSEN_I_TID } from '../js/data/forloeb/tid.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -23,6 +23,12 @@ tjek('tallene: TRAPPIST-1 ved 99,99 % giver 14 og 94, Alpha Centauri ved 50 % 28
   alder(T.MÅL.trappist.lysår, 4).join() === '14,94' && /14.*94/.test(A1.så) && alder(T.MÅL.alpha.lysår, 0).join() === '28,30' && alder(T.MÅL.alpha.lysår, 4).join() === '13,21' && /28.*30.*13.*21/.test(A3.så) && /41 lysår/.test(A1.spørg) && Math.round(T.MÅL.trappist.lysår) === 41,
   JSON.stringify([alder(T.MÅL.trappist.lysår, 4), alder(T.MÅL.alpha.lysår, 0), alder(T.MÅL.alpha.lysår, 4)]));
 tjek('figurerne: 13 og 19 er unge, 20 og 59 voksne, 60 og 94 gamle, over 100 ingen', T.figurSlags(13) === 'ung' && T.figurSlags(19) === 'ung' && T.figurSlags(20) === 'voksen' && T.figurSlags(59) === 'voksen' && T.figurSlags(60) === 'gammel' && T.figurSlags(94) === 'gammel' && T.figurSlags(null) === null && T.figurSlags(101) === null);
+
+// B20 (plan-b20-ture.md, 30. november 2026): alle gæt har et svar og "Prøv det!" som efter, og det svære (A2 og A3) har
+// "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
+const b20 = REJSEN_I_TID.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== 'Prøv det!') || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+tjek('B20: alle gæt har et svar og "Prøv det!", og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (A2 og A3)',
+  b20.length === 0 && REJSEN_I_TID.trin.filter((t) => t.mere).map((t) => t.id).join() === 'maerke,farten', JSON.stringify(b20.map((t) => t.id)));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });

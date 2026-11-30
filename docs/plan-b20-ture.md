@@ -18,8 +18,8 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 | Kopien (Liv) | Ja (29. november 2026) | `svar` på alle gæt, "Hvordan mærker cellen fejlen?" (3), "Hvordan kan du så have ca. 70?" (4), skiltet "Lynlåsen", og skiltet i scenen viser først svaret i trin 4 efter gættet |
 | Fejlen, der hjalp (Liv) | Ja (29. november 2026) | Kanten som en hvid streg (2), "Hvordan kan tilfældige fejl gøre dem bedre?" (4), skiltet "Gul: en fejl" (1) og Spørg med scenen i alle fire trin |
 | Begyndelsen (Liv) | Ja (29. november 2026) | "Hvorfor hjælper kalken?" (2), "Hvorfor bliver det til bobler?" (3), "Hvorfor lige RNA?" (4), skiltene "Aminosyrer", "Kalk" og "Vand indeni", og kortere Så i trin 2 |
-| Rejsen i tid (Kosmos) | Delvist | Gættene uden `svar`. Så mangler hvorfor (henviser til næste tur) |
-| Hvordan kan det ske? (Kosmos) | Næsten | Gættene uden `svar`. "Hvorfor …?" ved myonerne (5) |
+| Rejsen i tid (Kosmos) | Ja (30. november 2026) | `svar` på alle gæt (gættene står `alene`, ellers rullede linjen på 844×390), "Hvorfor mærker du ingenting?" (2), "Hvorfor betyder farten så meget?" (3), Så i trin 1 med hvorfor (81 år på Jorden, godt et år for dig) og Spørg med scenen i trin 2 og 3. Ingen nye skilte: Jorden, stjernen, afstanden og de to ure har navne i scenen |
+| Hvordan kan det ske? (Kosmos) | Ja (30. november 2026) | `svar` på alle gæt, "Hvordan ved man det?" (2, Michelson og Morley), "Gælder det kun lysure?" (4), "Hvordan når de 15 km?" (5), Spørg med scenen i trin 3-5 og gør med mærkernes ord ("Set fra perronen", "Skibets ur"). Lærrederne er 2D og har deres egne mærker, så ingen skilte fra klodsen |
 | Rundt om Solen (Solsystemet) | Næsten | Gættene uden `svar`. "Hvorfor er de inderste hurtigst?" (2) |
 | Under isen (Solsystemet) | Delvist | "Se tavlen" som svar tre gange. "Hvorfor laver havet et felt?" (2) |
 | Land med Huygens (Solsystemet) | Næsten | "Hvorfor …?" ved isen, der er hård som sten (3) |
@@ -33,7 +33,7 @@ Første gang (turen er ikke taget) og kun i trin 1 står én linje over spørgsm
 2. ✓ **Kemi (29. november 2026):** Hvad brænder egentlig? og Hvor kommer varmen fra? (skilte i `js/ild.js` og `js/knaldgas.js`, faktatjekket i [fakta-ild/faktatjek-forloeb1.md](fakta-ild/faktatjek-forloeb1.md)).
 3. ✓ **Liv 1 (29. november 2026):** Opskriften i dig, Hvad står der i opskriften? og Kopien (skilte i `js/liv.js`, `js/liv-ordene.js` og `js/liv-kopien.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md)).
 4. ✓ **Liv 2 (29. november 2026):** Fejlen, der hjalp, og Begyndelsen (stregen ved kanten i `js/liv/plade.js`, skilte i `js/liv-fejlen.js` og `js/begyndelsen.js`, faktatjekket i [fakta-liv/faktatjek-b20.md](fakta-liv/faktatjek-b20.md), session 4).
-5. **Kosmos:** Rejsen i tid og Hvordan kan det ske?
+5. ✓ **Kosmos (30. november 2026):** Rejsen i tid og Hvordan kan det ske? (kun teksterne i `js/data/forloeb/tid.js`, faktatjekket i [fakta-tid/faktatjek-b20.md](fakta-tid/faktatjek-b20.md)).
 6. **Solsystemet:** Rundt om Solen, Under isen og Land med Huygens.
 7. **Opdagelserne 1:** Saturns ører og Den nye stjerne.
 8. **Opdagelserne 2:** Himlens ur og Lige hurtigt for alle.

@@ -3,7 +3,7 @@
 // i den. Forløbet starter første gang med kun scenen og linjen, scene 1 venter på "Kast", lysuret på "Send uret
 // forbi", målebåndet viser "dobbelt så lang", "Uden Einstein" får urene til at gå ens (B4), ca. halvdelen af myonerne
 // når ned med Einstein, og vejene virker.
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { HVORDAN_KAN_DET_SKE } from '../js/data/forloeb/tid.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import * as T from '../js/data/tid.js';
@@ -22,6 +22,12 @@ const myonGamma = T.lysurGamma(0.99965), andel = Math.exp(-15 / (0.99965 * 0.299
 tjek('tallene: 87 % giver γ = 2 (dobbelt så lang), myonerne γ ≈ 38 og ca. halvdelen (0,45-0,65)',
   Math.abs(T.lysurGamma(T.LYSUR_FARTER[T.LYSUR_START]) - 2) < 1e-9 && /Dobbelt/.test(B[3].så) && Math.round(myonGamma) === 38 && /38/.test(B[4].så) && andel > 0.45 && andel < 0.65 && /halvdelen/.test(B[4].så),
   JSON.stringify({ myonGamma, andel }));
+
+// B20 (plan-b20-ture.md, 30. november 2026): alle gæt har et svar og "Prøv det!" som efter, og det svære (B2, B4 og B5) har
+// "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
+const b20 = B.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== 'Prøv det!') || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+tjek('B20: alle gæt har et svar og "Prøv det!", og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (B2, B4 og B5)',
+  b20.length === 0 && B.filter((t) => t.mere).map((t) => t.id).join() === 'lygte,maal,myoner', JSON.stringify(b20.map((t) => t.id)));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
