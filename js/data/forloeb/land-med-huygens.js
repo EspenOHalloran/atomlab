@@ -38,21 +38,25 @@ export const LAND_MED_HUYGENS = {
   trin: [
     {
       id: 'slip',
-      spørg: 'Titan er pakket ind i en tyk, orange dis, så ingen havde set jorden tæt på. Huygens skal ned i faldskærm. Hvor lang tid tror du, det tager?',
+      // Skiltene "Cassini" og "Huygens" står i scenen (js/maaner/landhuygens.js)
+      spørg: 'Titan er pakket ind i tyk, orange dis. Huygens skal ned i faldskærm. Hvor lang tid tror du, det tager?',
       gæt: {
+        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
+        alene: true,
         valg: [
           { tekst: 'Et par minutter', svar: 'Meget længere.' },
           { tekst: 'En halv time', svar: 'Længere endnu.' },
           { tekst: 'Over to timer', svar: 'Ja, næsten to en halv time.' },
         ],
       },
-      gør: 'Slip Huygens fra Cassini.',
+      gør: 'Tryk på Slip Huygens.',
       så: 'Over to timer, for luften er tyk, og faldskærmen falder langsomt. Vi spoler frem.',
       ord: [],
     },
     {
       id: 'disen',
-      spørg: 'Huygens\' kamera kigger ned hele vejen. Hvornår tror du, det kan se jorden gennem disen?',
+      // Turen ned venter, til man har gættet (B13: ellers kunne kameraet vise svaret, mens man gætter)
+      spørg: 'Ingen havde set Titans jord tæt på. Hvornår kan Huygens\' kamera se den gennem disen?',
       gæt: {
         valg: [
           { tekst: 'Med det samme', svar: 'Højt oppe ser kameraet kun dis.' },
@@ -60,7 +64,7 @@ export const LAND_MED_HUYGENS = {
           { tekst: 'Først tæt på jorden', svar: 'Ja, ca. 30 km over jorden.' },
         ],
       },
-      gør: 'Følg Huygens ned, og se, hvad kameraet ser.',
+      gør: 'Hold øje med Huygens\' kamera.',
       så: 'Først ca. 30 km over jorden kunne kameraet se jorden, halvt så højt som ventet. Fra lyse bakker løber spor af floder ned mod en flad, mørk slette.',
       ord: [],
     },
@@ -68,14 +72,20 @@ export const LAND_MED_HUYGENS = {
       id: 'landet',
       spørg: '700 m over jorden tænder Huygens en lampe. Hvad tror du, den skal bruge den til?',
       gæt: {
+        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
+        alene: true,
         valg: [
+          // (de to korte står først, så de kan stå i samme række, og linjen ikke ruller på 844×390)
           { tekst: 'At se i mørket', svar: 'Der er tusmørke, ikke mørkt.' },
-          { tekst: 'At måle farven på jorden', svar: 'Ja. Derfor ved vi, hvilken farve jorden har.' },
           { tekst: 'At blive fundet', svar: 'Der er ingen til at finde den.' },
+          { tekst: 'At måle farven på jorden', svar: 'Ja. Derfor ved vi, hvilken farve jorden har.' },
         ],
       },
-      gør: 'Land, og find de to sten på billedet fra jorden.',
+      gør: 'Tryk på Land, og så på de to sten i de lyse ringe.',
       så: 'Stenene er af is, hårde som sten ved ca. −179 °C. Huygens står i et tørt flodleje, som nok er gravet af flydende metan.',
+      // B20 (planen afsnit 2): meget kold is er langt hårdere (ikke jævnt med kulden, fælden i fakta-faelder.md), og is er Titans "sten"
+      mereSpørg: 'Hvordan kan is være hård som sten?',
+      mere: 'Is ved 0 °C er blød, men meget kold is er langt hårdere. Ved ca. −179 °C er den hård som sten og smelter aldrig. Derfor er is på Titan det, sten er hos os.',
       ord: ['metan'],
     },
     {
@@ -88,7 +98,7 @@ export const LAND_MED_HUYGENS = {
           { tekst: 'Ingen', svar: 'Heldigvis kom der nogle.' },
         ],
       },
-      gør: 'Tænd Cassinis to modtagere, og se, hvad der kommer igennem.',
+      gør: 'Tænd A og B, og se, hvad der kommer igennem.',
       så: '350. En fejl i kommandoerne gjorde, at Cassini aldrig lyttede på kanal A, så halvdelen af billederne gik tabt.',
       ord: [],
     },

@@ -52,6 +52,7 @@ const RETNING = new THREE.Vector3(0, 0.1, 1).normalize(); // kameraet ser forfra
 // Modlys: kameraet står på den anden side af Enceladus end Solen, lidt under ækvator, så sydpolen står ved kanten
 const MODLYS = new THREE.Vector3(-SOL.x, -0.05, -SOL.z).normalize();
 const MODLYS_GRÆNSE = Math.cos(THREE.MathUtils.degToRad(30)); // et rundt mål: inden for 30° af Solen
+const SYD = new THREE.Vector3(0, -RN, 0); // fra Enceladus' midte til sydpolen (skiltet i trin 3)
 const DREJ_ENCELADUS = Math.atan2(MODLYS.x, MODLYS.z) + 0.55; // snittets forside (+z) vender skråt mod kameraet i modlyset (så lagene ses i 3D)
 // Kameraets bokse: midten (x, y), den halve bredde og højde, der skal være i billedet (enheder), kameraets retning og
 // den mindste afstand bagefter (minDistance)
@@ -206,6 +207,7 @@ export default {
     let førsteGang = true; // trin 1 vises første gang med begge måner
     let ventEuropa = 0; // sekunder, til kameraet glider ind til Europa
     let modlysHold = 0, modlysNået = false, åbnOm = 0; // trin 3
+    let modlysFør = null; // trin 3: modlyset, da kameraet stod stille under gættet (drejes det, skifter forløbet til gør)
     let ventVink = 0; // sekunder i trin 3 og 4, før et vink kommer
     let visMigTil = 0;
     const solE = new THREE.Vector3().copy(SOL); // Solen set fra Enceladus (flyttes af kontakten "Modlys")
@@ -475,6 +477,11 @@ export default {
           færdig: () => tidMed >= FELT_MIN_S && tidUden >= FELT_MIN_S,
           // "Vis mig": havet slås fra, og efter et stykke tid til igen
           visMig: () => { sætHav(false); visMigTil = FELT_MIN_S + 0.4; },
+          // B20: skiltene kommer med feltet, når man har gættet (opdater skjuler feltet under gættet)
+          skilte: () => (forløbFase() === 'gæt' ? [] : [
+            { tekst: 'Blå streger: Jupiters magnetfelt', punkt: (p) => felt.gruppe.localToWorld(p.set(-2.4 * RE, 1.9 * RE, 0)), når: 'altid' },
+            { tekst: 'Galileo', punkt: (p) => felt.galileo.getWorldPosition(p), når: 'altid' },
+          ]),
         },
         fontæner: {
           start: () => {
@@ -487,6 +494,7 @@ export default {
             glidE = null;
             modlysHold = 0;
             modlysNået = false;
+            modlysFør = null;
             åbnOm = 0;
             ventVink = 9;
             tavle.sæt(kortEfter('felt'));
@@ -495,6 +503,8 @@ export default {
           knapper: [],
           færdig: () => modlysNået,
           visMig: () => kameraTil(ENC_MODLYS),
+          // B20: Spørg nævner sydpolen (Enceladus er kun drejet om y, så sydpolen er lige under midten)
+          skilte: [{ tekst: 'Sydpolen', punkt: (p) => enceladus.gruppe.getWorldPosition(p).add(SYD), når: 'gør' }],
         },
         tavle: {
           start: () => {
@@ -620,6 +630,14 @@ export default {
         if (tur.aktiv) solE.copy(SOL);
         europa.sæt(SOL, tid);
         enceladus.sæt(solE, tid);
+        // Trin 3: Fontænerne er skjult, mens man gætter (ellers kan de ses svagt forfra og afslører svaret, B13). Drejer
+        // man kameraet uden at gætte, skifter forløbet til gør (som et træk i Europa i trin 1), og så kommer de
+        const gætter = trin === 'fontæner' && kørerForløb() && forløbFase() === 'gæt';
+        enceladus.fontæner.visible = !gætter;
+        if (gætter && !flyvning) {
+          if (modlysFør === null) modlysFør = modlysNu();
+          else if (Math.abs(modlysNu() - modlysFør) > 0.05) forløbRørt();
+        } else if (gætter) modlysFør = null;
         if (tur.aktiv && !ROLIG) enceladus.fontæner.material.uniforms.uStr.value *= PUNKT_I_TUREN;
         snitN.sæt(solE, tid);
         // Kortet toner ind, når det er hentet
@@ -633,12 +651,14 @@ export default {
         // Hvad der er fremme
         const europaVist = fokus !== 'enceladus';
         europa.gruppe.visible = europaVist;
-        const encVist = hentet.enceladus && !felt.vist;
+        const encVist = hentet.enceladus && !felt.vist && trin !== 'felt';
         enceladus.gruppe.visible = encVist;
         enceladus.måne.visible = snitE <= 0 || tur.aktiv; // (under flyveturen er månen hel)
         snitN.gruppe.visible = encVist && snitE > 0 && !tur.aktiv;
+        // Trin 2: Feltet og Galileos måler kommer først, når man har gættet, for de afslører svaret (tjekliste D)
+        if (trin === 'felt' && kørerForløb() && felt.vist !== (forløbFase() !== 'gæt')) visFelt(!felt.vist);
         felt.opdater(dt, tid, hav);
-        if (trin === 'felt' && forløbFase() !== 'så') {
+        if (trin === 'felt' && forløbFase() === 'gør') {
           if (hav) tidMed += dt; else tidUden += dt;
           if (visMigTil > 0 && (visMigTil -= dt) <= 0) sætHav(true);
           if (hav && tidMed > 7 && tidUden === 0) forløbVink(UNDER_ISEN.vink.hav);
@@ -763,6 +783,7 @@ export default {
         vælgMåne,
         // cos til vinklen mellem kameraets blik og Solen (1 = modlys), og om trin 3 har nået modlyset
         modlys: () => ({ cos: modlysNu(), nået: modlysNået, grænse: MODLYS_GRÆNSE }),
+        fontænerVist: () => enceladus.fontæner.visible,
         // Kameraet drejes rundt om målet, så det ser i retningen [x, y, z] (et "træk" i testen)
         drejKamera: (r) => { flyvning = null; const s = verden.styring; const d = verden.kamera.position.distanceTo(s.target); verden.kamera.position.copy(s.target).addScaledVector(new THREE.Vector3(...r).normalize(), -d); s.update(); },
         snitE: () => snitE,

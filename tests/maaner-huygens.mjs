@@ -73,7 +73,11 @@ if (!process.argv.includes('--uden-browser')) {
     && træ.indexOf('landhuygens') > træ.indexOf('underisen') && træ.slice(træ.indexOf('underisen') + 1, træ.indexOf('landhuygens')).every((id) => id.startsWith('tur:')), træ.join());
   await spol(0.5);
   await side.screenshot({ path: `${UD}/huygens-cassini.png` });
+  const skilte = () => side.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().skilte()));
+  const sk1 = await skilte();
+  tjek('trin 1 (B20): skiltene "Cassini" og "Huygens" står inden for scenen', sk1.map((s) => s.tekst).join() === 'Cassini,Huygens' && sk1.every((s) => s.inden), JSON.stringify(sk1));
   // Trin 1: "Slip Huygens" i linjen. Huygens glider fri, "Tre uger senere", turen ind med skæret, og faldskærmen
+  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="slip"]');
   await spol(3.5);
   const ind = await f((t) => ({ fase: t.scenen(), skær: t.skær(), h: t.huygens().hIndgang }));
@@ -89,6 +93,10 @@ if (!process.argv.includes('--uden-browser')) {
   // Trin 2: ⏩ slås til, og turen spoles. Højt oppe ser kameraet kun dis, og uret viser, at Jorden intet har hørt
   await klik('.fl-næste');
   await vent((t) => t.trin() === 'disen');
+  const h0 = (await f((t) => t.ned())).h;
+  await spol(2);
+  const h1 = (await f((t) => t.ned())).h;
+  tjek('trin 2 (B13): turen ned venter, til man har gættet', h1 === h0, `${h0} ${h1}`);
   tjek('trin 2: tidsknappen står på ⏩, og Huygens\' kamera viser billedet fra 147,7 km under 150 km', (await side.evaluate(() => window.atomlabTest.solsystem.tidsknap())) === 'hurtig' && (await f((t) => t.hurtig())));
   await klik('.fl-gæt');
   await spol(3); // (ca. 450 s i faldskærmen: under 147,7 km)
@@ -119,6 +127,7 @@ if (!process.argv.includes('--uden-browser')) {
   await klik('.fl-næste');
   await vent((t) => t.trin() === 'landet');
   const før3 = await f((t) => ({ ...t.ned(), jorden: t.jorden() }));
+  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="land"]');
   const tid3 = await side.evaluate(() => window.atomlabTest.solsystem.tidsknap());
   await spol(1.6);
