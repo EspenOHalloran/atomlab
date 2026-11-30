@@ -15,6 +15,7 @@
 - Modellen er cos²·sinc² med d = 4a (7 striber i den brede bunke), og prikkerne trækkes med et fast frø, så testen kan regne på mønstret.
 - Gåde-kortet får ingen egen 3D-scene: lyset på skinnen og en knap til bænken, som Livets begyndelse (G4e).
 - Sammenfiltring venter på forløb 4 (jeres svar 5 i drejebogen og E7 punkt 6), ikke et kort i forløb 1.
+- **Sammenfiltring får mere plads (jeres ønske 30. november 2026, ordret: "Kan vi gøre begge dele? Jeg tænker det er noget der kunne være rigtig interessant og flot med noget lækker 3d arbejde."):** (1) Sammenfiltring får sit eget trin i forløb 4 igen (to sammenfiltrede partikler: svarene passer altid sammen, men man kan ikke bestemme sit eget svar og derfor ikke sende en besked), ikke kun et "Hvorfor?"-kort. (2) Sammenfiltring får desuden **sit eget forløb med flot 3D** (Einsteins "spøgelsesagtige fjernvirkning", gerne med link til Einsteins bog), og om det også bliver et Gåde-kort, afgøres i drejebogen. Ærligheden er det svære: intet signal går hurtigere end lyset, og "partiklerne taler sammen" er forkert. Første skridt er et faktagrundlag og en drejebog (Opus xhigh i stedet for Fable, kun dokumenter, kan laves på forhånd), så jeres svar, så bygningen efter forløb 2-3 med sit eget go.
 - Et go før hver PR (DESIGN.md), og orkestratoren får en kort besked efter hver.
 
 ## "Er elektronen to steder på én gang?" (jeres ønske 21. november 2026)
