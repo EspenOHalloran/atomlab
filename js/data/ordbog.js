@@ -348,9 +348,10 @@ export const ORDBOG = [
     former: ['fusion', 'fusionen'],
     tekst: 'Når lette atomkerner smelter sammen til en tungere kerne. Det frigør energi og får Solen og de andre stjerner til at lyse det meste af deres liv.',
     // Kilder: docs/fakta-ordbog.md, "Fusion". 4 · 1,007825 u = 4,0313 u mod 4,0026 u: 0,71 % forsvinder. 3,83·10²⁶ W / c² ≈ 4,3 mio. ton i sekundet.
+    // Ikke "massen bliver til energi" (fælden fra B20, docs/erfaringer/fakta-faelder.md): Forskellen er sendt ud som energi.
     mere: [
       ['Hvorfor skal det være så varmt?', 'Atomkerner er plusladede, så de skubber kraftigt fra hinanden. Kun når de støder sammen med vild fart, kommer de tæt nok på til, at den stærke kernekraft kan tage over, og varme er det samme som fart for atomerne. I Solens midte er der ca. 15 millioner grader, og selv dér lykkes det kun takket være tunneleffekten.'],
-      ['Hvor kommer energien fra?', 'Den nye kerne vejer en lille smule mindre end de kerner, den blev lavet af. Den manglende masse bliver til energi, som Einstein viste med E = mc². Når fire protoner i Solen ender som én heliumkerne, forsvinder ca. 0,7 % af massen. Det lyder ikke af meget, men Solen laver ca. 4 millioner ton masse om til energi hvert sekund.'],
+      ['Hvor kommer energien fra?', 'Den nye kerne vejer en lille smule mindre end de kerner, den blev lavet af. Forskellen er sendt ud som energi, fx lys og fart, og det passer med Einsteins E = mc². Når fire protoner i Solen ender som én heliumkerne, vejer den ca. 0,7 % mindre end de fire. Det lyder ikke af meget, men det lys og den varme, Solen sender ud, svarer til ca. 4 millioner ton masse hvert sekund.'],
       ['Hvorfor har vi ikke fusionskraftværker endnu?', 'På Jorden kan man ikke lave Solens kæmpe tryk, så plasmaet skal i stedet være over 100 millioner grader, og det må ikke røre væggene. De fleste forsøg holder det svævende med stærke magneter, men det er svært at holde det varmt og roligt længe nok. I 2022 fik et forsøg med lasere i USA for første gang mere energi ud af brændslet, end laserne sendte ind, men laserne brugte selv langt mere strøm.'],
     ],
   },
@@ -376,7 +377,7 @@ export const ORDBOG = [
     tekst: 'Einsteins formel for, at masse og energi hænger sammen: Energien (E) er massen (m) gange lysets fart (c) gange lysets fart igen. Lysets fart er et kæmpe tal, så en lillebitte smule masse svarer til meget energi.',
     mere: [
       ['Bliver masse virkelig til energi?', 'Når lette kerner smelter sammen, eller en tung kerne flækker, vejer stykkerne bagefter en lille smule mindre tilsammen. Forskellen er sendt ud som energi, fx lys, varme og fart. Det gælder al energi, for energi har masse: En varm kop te vejer ca. en milliardtedel gram mere end den samme kop kold. Det er alt for lidt til at kunne vejes.'],
-      ['Hvor meget energi er der i 1 gram?', 'Nok til at holde en pære på 100 watt tændt i ca. 28.500 år. Men kun en lille del af massen bliver til energi: ca. 0,7 %, når brint bliver til helium i Solen, og knap 0,1 %, når uran spaltes i et atomkraftværk.'],
+      ['Hvor meget energi er der i 1 gram?', 'Nok til at holde en pære på 100 watt tændt i ca. 28.500 år. Men kun en lille del af massen sendes ud som energi: ca. 0,7 %, når brint bliver til helium i Solen, og knap 0,1 %, når uran spaltes i et atomkraftværk.'],
       ['Skrev Einstein selv E = mc²?', 'Ikke i 1905. Han kaldte lysets fart V og energien L og skrev, at massen bliver L/V² mindre, når noget sender energien L ud som lys. Bogstavet c brugte han fra 1907, og E = mc² står i hans håndskrift fra 1912.'],
     ],
   },

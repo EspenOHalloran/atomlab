@@ -52,7 +52,7 @@ export const HVORFOR = {
   },
   energi: {
     spørgsmål: 'Hvor kommer energien fra?',
-    svar: 'De nye kerner vejer en lille smule mindre end dem, de blev lavet af. Den forsvundne masse er blevet til energi, ligesom Einstein forudsagde: E = mc². Fordi c (lysets fart) er så stort, giver en lillebitte smule masse enormt meget energi. Når brint bliver til helium, forsvinder ca. 0,7 % af massen. Når uran spalter, forsvinder knap 0,1 %.',
+    svar: 'De nye kerner vejer en lille smule mindre end dem, de blev lavet af. Forskellen er sendt ud som energi, fx lys og fart, ligesom Einstein forudsagde: E = mc². Fordi c (lysets fart) er så stort, svarer en lillebitte smule masse til enormt meget energi. Når brint bliver til helium, er forskellen ca. 0,7 % af massen. Når uran spalter, er den knap 0,1 %.',
     næste: 'binding',
   },
   binding: {

@@ -107,7 +107,7 @@ export const OPGAVER_FUSION = [
   },
   {
     id: 'f-he4', titel: 'Lav helium-4', tip: 'Skyd en helium-3 mod en anden helium-3 (de gule).',
-    fakta: 'Fire protoner er blevet til én heliumkerne, og 0,7 % af massen er blevet til energi. Sådan lyser Solen.',
+    fakta: 'Fire protoner er blevet til én heliumkerne, og 0,7 % af massen er sendt ud som energi. Sådan lyser Solen.',
   },
   {
     id: 'f-fem', titel: 'Lav 5 heliumkerner', tip: 'Skru op for varmen, sæt tiden på ⏩, eller skyd selv kernerne sammen.',
@@ -115,7 +115,7 @@ export const OPGAVER_FUSION = [
   },
   {
     id: 'f-energi', titel: 'Frigør 100 MeV energi', tip: 'Hver heliumkerne giver ca. 27 MeV i alt.',
-    fakta: 'I Solen bliver ca. 4 millioner ton masse til energi hvert sekund. Det er derfor, den lyser og varmer.',
+    fakta: 'Solen sender så meget lys og varme ud, at det svarer til ca. 4 millioner ton masse hvert sekund. Det er derfor, den lyser og varmer.',
   },
   {
     id: 'f-carbon', titel: 'Bonus: Lav carbon som en rød kæmpe', tip: 'Skru op til mindst 80 mio. °C (i spillet; i rigtige stjerner ca. 100 mio. °C). To heliumkerner bliver til beryllium-8, som hurtigt skal rammes af en tredje heliumkerne.',
