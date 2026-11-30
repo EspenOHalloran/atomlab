@@ -9,3 +9,4 @@
 - [ ] Sporets fil i `docs/lige-nu/`, den rigtige fil i `docs/kode/` og nye erfaringer i `docs/erfaringer/` er opdateret, og CLAUDE.md og DESIGN.md, hvis en regel er ændret (se `/faerdig`). De fælles dokumenter er rettet lige efter, at `main` er merget ind.
 - [ ] **Er lag 1 inden for budgettet?** ([retning.md](../retning.md), "Skærmen"): Er der lagt noget i et panel, er der også flyttet noget ned i et lag eller ud. Højst to nye fagord pr. trin i det, der altid er fremme.
 - [ ] En ny stor del eller et nyt forløb har status "prøve" i sporets fil og i "Ikke afprøvet", til et barn har prøvet det ([guide-proeven.md](../guide-proeven.md)).
+- [ ] PR'en er virkelig merget: `gh api repos/EspenOHalloran/atomlab/pulls/<n> --jq .merged` giver `true` (rodårsag 30. november 2026).
