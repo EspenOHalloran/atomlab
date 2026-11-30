@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (29. november 2026): Fejlen, der hjalp, og Begyndelsen efter B20** ([planen](../../plan-b20-ture.md), session 4):
+- **Fejlen, der hjalp:** Kanten i trin 2 er nu en hvid streg i scenen, der blinker, til grenen er fundet (gør: "Tryk ved kanten (den hvide streg), hvor de bryder igennem."). Et skilt ville have dækket det sted, hvor grenene bryder ind. Skiltet "Gul: en fejl" i Så i trin 1. Spørg starter med scenen i trin 1-4 ("Pladen har mad.", "Det første bånd (×3) …", "×30, ×300, ×3.000", "Bakterierne nåede ×3.000."), og trin 4 siger ikke svaret, før man gætter. Gør i trin 4: "Tryk på en gul prik under Ingen medicin." Så i trin 3 siger hvorfor ("med en fejl mere i hver ny gren (se farverne)"), og trin 4 har "Hvordan kan tilfældige fejl gøre dem bedre?".
+- **Begyndelsen:** "Hvorfor hjælper kalken?" (2), "Hvorfor bliver det til bobler?" (3) og "Hvorfor lige RNA?" (4). Skiltene "Aminosyrer", "Kalk" og "Vand indeni" i Så. Gør bruger knappernes ord, Så i trin 2 er kortere, og trin 5 starter med trappen. Gættenes `efter` er "Prøv det!" i begge ture.
+- **Set i scenen** trin for trin på 844×390 og 768×1024: Ingen linje ruller, skiltene står inden for scenen. `js/forloeb.js` og `style.css` er ikke rørt. Faktatjek: 14 påstande, alle OK ([faktatjek-b20.md](../../fakta-liv/faktatjek-b20.md), session 4).
+
 **Senest lavet (29. november 2026): De tre første ture i Liv efter B20** ([planen](../plan-b20-ture.md), session 3):
 - **Opskriften i dig:** Svar på alle gæt, "Hvordan kan 2 meter være i cellekernen?" (trin 2) og "Hvorfor passer A kun med T?" (trin 3), Spørg i trin 2 og 4 starter med scenen ("De farvede tråde …", "Her mangler stigen tre bogstaver …"), og gør bruger knappernes ord. Skilte: "Cellekernen" (trin 1), "Helt tæt på en tråd" (trin 2), "Grønt: A" ved et trin med A (trin 3) og "Hullet" (trin 4). Gættenes `efter` gentog gør ("Drej stigen … Drej stigen …"), nu "Prøv det!".
 - **Hvad står der i opskriften?:** Svar på alle gæt, "Hvorfor lige 64?" (trin 1), skiltet "Ét ord" og Spørg om kæden over ordene (trin 3 og 5). **Trin 4 rullede på 844×390** (tre gæt og A/T/G/C på én gang): Gættet står nu alene (`alene: true`).

@@ -23,45 +23,61 @@ export const REJSEN_I_TID = {
   trin: [
     {
       id: 'flyv',
-      // Længere end skabelonens ca. 15 ord (Fables drejebog har 22): Opgaven skal stå der, før man gætter
-      spørg: 'Du og din tvilling er 13. Du flyver næsten med lysets fart til en stjerne 41 lysår væk og hjem. Hvor gammel er din tvilling?',
+      // Længere end skabelonens ca. 15 ord (Fables drejebog har 22): Opgaven skal stå der, før man gætter. "Du og din
+      // tvilling er 13" er det, scenen viser (de to figurer og urene), og stjernen hedder som skiltet og knappen (B20)
+      spørg: 'Du og din tvilling er 13. Du flyver næsten med lysets fart til TRAPPIST-1, 41 lysår væk, og hjem. Hvor gammel er din tvilling?',
       gæt: {
+        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
+        alene: true,
         valg: [
-          { tekst: '13, som mig', efter: 'Tryk på "Flyv", og hold øje med urene.' },
-          { tekst: 'Ca. 20', efter: 'Tryk på "Flyv", og hold øje med urene.' },
-          { tekst: 'Over 90', efter: 'Tryk på "Flyv", og hold øje med urene.' },
+          { tekst: '13, som mig', efter: 'Prøv det!', svar: 'Nej. Det var kun dig, der næsten ikke blev ældre.' },
+          // 2 · 40,66 lysår: lyset er 81,3 år om turen
+          { tekst: 'Ca. 20', efter: 'Prøv det!', svar: 'Nej. Selv lyset er over 80 år om turen ud og hjem.' },
+          { tekst: 'Over 90', efter: 'Prøv det!', svar: 'Ja. Selv lyset er over 80 år om turen ud og hjem.' },
         ],
       },
-      gør: 'Flyv til TRAPPIST-1 og hjem.',
-      så: 'Du er 14. Din tvilling er 94. I blev født samme dag.',
+      gør: 'Tryk på "Flyv til TRAPPIST-1", og se de to ure.',
+      // 81,3 år på Jorden og 1 år og 54 dage i skibet (γ ≈ 70,7 ved 99,99 %)
+      så: 'Du er 14, din tvilling 94, selvom I blev født samme dag. Turen tog 81 år på Jorden, for dig godt et år.',
       ord: ['lysaar'],
     },
     {
       id: 'maerke',
-      spørg: 'Du var væk i godt et år. Mærkede du noget om bord?',
+      spørg: 'Samme tur igen, nu med dit ur om bord. Mærker du, at din tid går langsommere end på Jorden?',
       gæt: {
+        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
+        alene: true,
         valg: [
-          { tekst: 'Ja, alt gik langsomt', efter: 'Flyv igen, og tryk på "Dit ur" undervejs.' },
-          { tekst: 'Nej, ingenting', efter: 'Flyv igen, og tryk på "Dit ur" undervejs.' },
+          { tekst: 'Ja, alt går langsomt', efter: 'Prøv det!', svar: 'Nej. Om bord føles et sekund som et sekund.' },
+          { tekst: 'Nej, ingenting', efter: 'Prøv det!', svar: 'Ja. Du kan ikke mærke farten om bord.' },
         ],
       },
-      gør: 'Flyv igen, og se dit ur undervejs.',
-      så: 'Om bord er alt normalt. Forskellen ses først, når I mødes. Det hedder tidsforlængelse.',
+      gør: 'Tryk på "Flyv igen", og på "Dit ur", mens du flyver.',
+      så: 'Om bord er alt normalt: Dit ur og dit hjerte går som altid. Forskellen ses først, når I mødes. Det hedder tidsforlængelse.',
+      // "Set fra Jorden", ikke "din tid går langsommere" (fakta-faelder.md, Rejsen i tid T1)
+      mereSpørg: 'Hvorfor mærker du ingenting?',
+      mere: 'Set fra Jorden går alt om bord langsommere: uret, dit hjerte og dine tanker, og alt lige meget. Derfor har du intet at sammenligne med, og for dig er et sekund bare et sekund.',
       ord: ['tidsforlaengelse'],
     },
     {
       // Jeres valg 13. november 2026: to ture til samme mål, så kun farten skifter
       id: 'farten',
-      spørg: 'Er det farten? Flyv med halv lysfart til Alpha Centauri, godt 4 lysår væk. Bliver der stor forskel?',
+      spørg: 'Nu er målet Alpha Centauri, godt 4 lysår væk. Bliver der stor forskel på jeres alder med halv lysfart?',
       gæt: {
+        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
+        alene: true,
         valg: [
-          { tekst: 'Stor forskel', efter: 'Flyv med 50 %, og bagefter med 99,99 % for at sammenligne.' },
-          { tekst: 'Næsten ingen', efter: 'Flyv med 50 %, og bagefter med 99,99 % for at sammenligne.' },
+          // 2 · 4,344 lysår / 0,5 = 17,4 år på Jorden og 15,0 i skibet (γ ≈ 1,15): 28 og 30, godt to år
+          { tekst: 'Stor forskel', efter: 'Prøv det!', svar: 'Nej, kun godt to år.' },
+          { tekst: 'Næsten ingen', efter: 'Prøv det!', svar: 'Ja, kun godt to år.' },
         ],
       },
-      gør: 'Flyv til Alpha Centauri med 50 % og med 99,99 %.',
+      gør: 'Tryk på "Flyv med 50 %", og så på "Flyv med 99,99 %".',
       // Så kommer før "Det så du" (kernesætningen), fordi det sidste trin har en Så-tekst (js/forloeb.js)
       så: 'Halv lysfart: Du er 28, tvillingen 30. 99,99 %: Du er 13, tvillingen 21. Det sker først for alvor tæt på lysets fart.',
+      // γ = 1,155 ved 50 %, 2,29 ved 90 % og 70,7 ved 99,99 % (js/data/tid.js)
+      mereSpørg: 'Hvorfor betyder farten så meget?',
+      mere: 'Set fra Jorden går tiden om bord ca. 1,15 gange langsommere ved halv lysfart. Ved 90 % er det ca. 2,3 gange, og ved 99,99 % ca. 70 gange. Forskellen vokser altså mest de sidste få procent før lysets fart.',
       ord: [],
     },
   ],
@@ -90,12 +106,12 @@ export const HVORDAN_KAN_DET_SKE = {
       spørg: 'Et tog kører 100 km/t. I toget kastes en bold 50 km/t fremad. Hvor hurtigt flyver bolden set fra perronen?',
       gæt: {
         valg: [
-          { tekst: '50 km/t', efter: 'Tryk på "Kast", og se bolden fra perronen.' },
-          { tekst: '100 km/t', efter: 'Tryk på "Kast", og se bolden fra perronen.' },
-          { tekst: '150 km/t', efter: 'Tryk på "Kast", og se bolden fra perronen.' },
+          { tekst: '50 km/t', efter: 'Prøv det!', svar: 'Det er farten set fra toget. Fra perronen kommer togets fart oven i.' },
+          { tekst: '100 km/t', efter: 'Prøv det!', svar: 'Det er togets fart. Bolden flyver 50 km/t hurtigere.' },
+          { tekst: '150 km/t', efter: 'Prøv det!', svar: 'Ja, 100 + 50.' },
         ],
       },
-      gør: 'Kast bolden.',
+      gør: 'Tryk på "Kast", og se bolden i "Set fra perronen".',
       så: '150 km/t. Farterne lægges sammen. Sådan plejer det at være.',
       ord: [],
     },
@@ -104,50 +120,65 @@ export const HVORDAN_KAN_DET_SKE = {
       spørg: 'Nu kører toget med halv lysfart og tænder en lygte. Hvor hurtigt er lyset set fra perronen?',
       gæt: {
         valg: [
-          { tekst: 'Halvanden gange lysets fart', efter: 'Tryk på "Tænd lygten", og se lyset fra perronen.' },
-          { tekst: 'Lysets fart', efter: 'Tryk på "Tænd lygten", og se lyset fra perronen.' },
+          { tekst: 'Halvanden gange lysets fart', efter: 'Prøv det!', svar: 'Nej. Sådan ville det være, hvis lys var som bolden.' },
+          { tekst: 'Lysets fart', efter: 'Prøv det!', svar: 'Ja, selvom toget kører med halv lysfart.' },
         ],
       },
-      gør: 'Tænd lygten.',
+      gør: 'Tryk på "Tænd lygten", og se lyset i "Set fra perronen".',
       så: 'Lysets fart, ikke mere. Lyset er ligeglad med togets fart.',
+      // Michelson og Morley målte ikke lysets fart, men at lyset ikke var hurtigere i én retning end i en anden
+      // (fakta-faelder.md, T5 Trin 0). Jordens fart om Solen: ca. 30 km/s
+      mereSpørg: 'Hvordan ved man det?',
+      mere: 'Det er målt igen og igen, første gang af Michelson og Morley i 1887: Lyset var ikke hurtigere i én retning end i en anden, selvom Jorden farer rundt om Solen med ca. 30 km i sekundet. Hvorfor naturen er sådan, ved ingen, men resten af turen følger af det.',
       ord: ['lysetsfart'],
     },
     {
       id: 'skraa',
-      spørg: 'Et ur, hvor lys hopper op og ned mellem to spejle, flyver forbi dig. Hvilken vej går lyset set fra dig?',
+      // "Skibets ur" som i scenen (står under eller ved siden af Jordens ur efter bredden)
+      spørg: 'Skibets ur farer forbi: Lys hopper op og ned mellem to spejle. Hvilken vej går lyset set fra dig?',
       gæt: {
         valg: [
-          { tekst: 'Lige op og ned', efter: 'Tryk på "Send uret forbi", og se skibets ur.' },
-          { tekst: 'På skrå', efter: 'Tryk på "Send uret forbi", og se skibets ur.' },
+          { tekst: 'Lige op og ned', efter: 'Prøv det!', svar: 'Kun for dem i skibet. Set fra dig går det i zigzag.' },
+          { tekst: 'På skrå', efter: 'Prøv det!', svar: 'Ja, i zigzag.' },
         ],
       },
-      gør: 'Send uret forbi.',
+      gør: 'Tryk på "Send uret forbi", og se lyset i "Skibets ur".',
       så: 'På skrå, for spejlene flytter sig, mens lyset er på vej. Sådan et ur kaldes et lysur.',
       ord: ['lysur'],
     },
     {
       // Intet gæt (drejebogen): Her skal man selv måle
       id: 'maal',
-      spørg: 'Hvor meget længere er den skrå vej end den lige?',
-      gør: 'Tryk på "Mål", og se målebåndet lægge sig langs den skrå vej. Prøv så "Uden Einstein".',
+      spørg: 'I skibets ur går lyset på skrå, i Jordens ur lige op. Hvor meget længere er den skrå vej?',
+      // "Uden Einstein" står i vinket, når målebåndet er lagt (målLagt i tidhvorfor.js)
+      gør: 'Tryk på "Mål", og se målebåndet på den skrå vej.',
       // Efter målebåndet spørger linjen "Hvad, hvis lyset kunne skynde sig som bolden?", og man prøver "Uden Einstein"
       // (urene går ens). Valgt af orkestratoren 18. november 2026, kan ændres af jer (docs/lige-nu/tid.md).
       så: 'Dobbelt så lang. Lyset kan ikke skynde sig som bolden, så hvert tik tager dobbelt så lang tid set fra dig.',
+      // Einsteins første regel: Med jævn fart er fysikkens love de samme som i hvile (fakta-faelder.md, E4 F7)
+      mereSpørg: 'Gælder det kun lysure?',
+      mere: 'Nej. Gik kun lysuret langsommere, kunne man se forskellen i skibet og mærke farten. Men med jævn fart er alt om bord, som når skibet står stille, så alt i skibet går lige så langsomt som lysuret, også hjerter og planter.',
       ord: [],
     },
     {
       id: 'myoner',
       // "Bliver til ca. 15 km oppe": arXiv:1906.03934 ("most atmospheric muons are produced at a height of around 15 km"), docs/fakta-tid.md
-      spørg: 'Myoner bliver til ca. 15 km oppe og lever så kort, at de burde gå i stykker deroppe. Hvor mange når ned?',
+      // "De lilla prikker": myonerne i søjlen (B20, scenen først)
+      spørg: 'Myoner (de lilla prikker) bliver til ca. 15 km oppe. De lever så kort, at de burde gå i stykker deroppe. Hvor mange når ned?',
       gæt: {
+        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
+        alene: true,
         valg: [
-          { tekst: 'Næsten ingen', efter: 'Se først "Uden Einstein", og skift så til "Med Einstein".' },
-          { tekst: 'Ca. halvdelen', efter: 'Se først "Uden Einstein", og skift så til "Med Einstein".' },
+          { tekst: 'Næsten ingen', efter: 'Prøv det!', svar: 'Nej. Uden Einstein ville næsten ingen nå ned.' },
+          { tekst: 'Ca. halvdelen', efter: 'Prøv det!', svar: 'Ja, selvom de lever så kort.' },
         ],
       },
-      gør: 'Skift fra "Uden Einstein" til "Med Einstein".',
+      gør: 'Se, hvor mange der når ned "Uden Einstein", og tryk så på "Med Einstein".',
       // 38: γ ≈ 37,8 ved 99,965 %. "Gennem dig": ca. 100 myoner i sekundet pr. m² ved havets overflade (arXiv:1906.03934, docs/fakta-tid/hvorfor-langsommere.md)
       så: 'Ca. halvdelen. Set fra os går deres ure 38 gange langsommere. De flyver gennem dig lige nu.',
+      // τ = 2,197 µs: c·τ ≈ 659 m, og 659 m · 37,8 ≈ 24,9 km (docs/fable/E4-noter.md)
+      mereSpørg: 'Hvordan når de 15 km?',
+      mere: 'En myon lever i gennemsnit kun 2,2 milliontedele af et sekund (det lille ur). Selv med næsten lysets fart når den så kun ca. 660 m. Men set fra os går dens ur 38 gange langsommere, så den når i gennemsnit ca. 25 km.',
       ord: ['myon'],
     },
   ],
