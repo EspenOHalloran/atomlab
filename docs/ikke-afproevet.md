@@ -1,5 +1,7 @@
 # Ikke afprøvet
 
+*Kort prøveliste til tre aftener: [proeveliste.md](proeveliste.md).*
+
 *Hører til [lige-nu.md](lige-nu.md) (stod før i "Lige nu" i DESIGN.md). Nyt, der ikke er afprøvet, skrives ind som en ny linje under det rigtige emne, og det, I har afprøvet, fjernes. Filen merges med `merge=union` (se `.gitattributes`), så ret ikke i en linje, en anden session måske også retter i.*
 
 **Oversigt (25. november 2026):** Listen er skåret ned til det, der venter mest på jeres prøve på tabletten: Huygens, Tycho, Einstein, Antistof, Venus' tur ned, Gåderne på touch, Sort hul, Ild, Kvantefysik og Måner, og det nyeste. De ældre punkter (ca. 140, de fleste fra 5.-20. november) er flyttet uændret til [arkiv/ikke-afproevet-nov-2026.md](arkiv/ikke-afproevet-nov-2026.md). De kan stadig prøves derfra, og et punkt kan flyttes tilbage hertil, hvis det bliver vigtigt igen.

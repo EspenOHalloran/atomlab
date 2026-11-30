@@ -1,5 +1,7 @@
 # Prøven med et barn (fast aften om ugen)
 
+*Hvad han skal prøve, og i hvilken rækkefølge: [proeveliste.md](proeveliste.md).*
+
 *Jeres valg 11. november 2026 (E2): Sønnen, og gerne et barn mere, prøver det nye en fast aften om ugen. Reglen står i [retning.md](retning.md) ("En ny del er færdig, når") og i DESIGN.md. Skabelonen for et forløb står i [fable/E3-forloeb.md](fable/E3-forloeb.md).*
 
 ## Før
