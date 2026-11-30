@@ -45,7 +45,9 @@ export const HIMLENS_UR = {
     {
       id: 'sent',
       kapitel: 'For tidligt og for sent',
-      spørg: 'Astronomerne skriver tiden op, hver gang Io kommer ud af skyggen. Om sommeren er Jorden tæt på Jupiter. Hvad tror du, der sker, når Jorden fjerner sig?',
+      // B20 (30. november 2026): kortere og først det, scenen viser (Jorden i august ved "aug.", Jupiter er B som i Rømers
+      // Fig. 11, og linjen under siger "Io kommer til tiden"). Tabellen er regnet ud fra august (js/bog/roemer.js)
+      spørg: 'I august er Jorden tæt på Jupiter (B), og Io kommer ud af skyggen, når tabellen siger. Hvad sker der, når Jorden fjerner sig?',
       gæt: {
         // Det rigtige svar står ikke samme sted i de tre gæt (som hos Tycho)
         valg: [
@@ -54,7 +56,7 @@ export const HIMLENS_UR = {
           { tekst: 'Io kommer for tidligt', svar: 'Nej, det gør den, når Jorden kommer tættere på Jupiter.' },
         ],
       },
-      gør: 'Træk Jorden rundt om Solen fra august til november, og se urene.',
+      gør: 'Træk Jorden frem til november, og se de to ure.',
       // "kommer den tidligere": Tabellen i scenen er regnet ud fra august, så Io kommer kun før tabellen tæt på juli
       så: 'Jo længere Jorden kommer fra Jupiter, jo senere kommer Io. Når Jorden nærmer sig igen, kommer den tidligere.',
       ord: [],
@@ -62,30 +64,44 @@ export const HIMLENS_UR = {
     {
       id: 'hvorfor',
       kapitel: 'Hvorfor?',
-      spørg: 'Io går lige hurtigt rundt hele tiden. Hvorfor ser vi den så komme for sent?',
+      spørg: 'Io går lige hurtigt rundt hele tiden. Hvorfor ser vi den så komme for sent i november?',
       gæt: {
+        // Alene: Med svarene og knapperne "Io kommer ud", "August" og "November" rullede linjen på 844×390 (B20)
+        alene: true,
         valg: [
           { tekst: 'Io går langsommere', svar: 'Nej. Rømer viste, at det ikke kunne komme af Io\'s egen bane.' },
           { tekst: 'Urene går forkert', svar: 'Nej. Så ville Io ikke komme for sent netop, når Jorden er langt væk.' },
           { tekst: 'Lyset skal rejse længere', svar: 'Rigtigt gættet!' },
         ],
       },
-      gør: 'Tryk på "Io kommer ud", og følg lysglimtet hen til Jorden. Prøv med Jorden i august og i november.',
-      så: 'Lyset skal rejse længere, når Jorden er langt væk, og det tager tid. Lyset kommer altså ikke frem på et øjeblik.',
+      // Med knappernes ord og stopurets navn i tegningen (B20)
+      gør: 'Tryk på Io kommer ud i August og i November, og se Stopuret.',
+      // Resultat, hvorfor og navn (B11, B20): 35,8 og 45,9 minutter (Horizons, fakta-videnskabsfolk/roemer.md afsnit 4)
+      så: 'I november er lysglimtet ca. 46 minutter om turen, i august 36, for vejen er længere. Lyset bruger altså tid.',
+      // B20: Hvorfor man ikke mærker det i hverdagen. 299.792 km/s / 40.075 km = 7,5 gange rundt om Jorden. Jupiter var
+      // 644 mio. km væk 14. august og 825 mio. km 9. november 1676 (hele turens tid mindst 619), forskellen 181 mio. km og
+      // 10,1 minut (Horizons, afsnit 4). "var": Ved de nærmeste oppositioner er Jupiter kun ca. 590 mio. km væk.
+      // Nutidens tal, ikke Rømers (fælden "Rømer målte lysets fart"), og scenen siger det samme under mærkerne
+      mereSpørg: 'Hvorfor tænder en lampe så på et øjeblik?',
+      mere: 'Lyset kan nå over syv gange rundt om Jorden på ét sekund, så i en stue er det fremme med det samme. Men Jupiter var over 600 millioner km væk, og i november ca. 180 millioner km længere.',
       ord: [],
     },
     {
       id: 'november',
       kapitel: 'Den 9. november 1676',
-      spørg: 'Fra begyndelsen af september har Rømer sagt til de lærde: I november kommer Io ca. 10 minutter senere, end tabellen siger. Om aftenen den 9. november kigger man efter. Hvad tror du, der sker?',
+      // B20 (30. november 2026): kortere, og først det, scenen viser (kikkerten og "Tabellen: 17.25.45" under uret, tallet
+      // står kun i scenen). "Siden september": bladet siger "fra begyndelsen af september" (s. 894), ikke en dato i november
+      spørg: 'Aftenen den 9. november kigger man efter Io. Siden september har Rømer sagt: ca. 10 minutter efter tabellen. Hvad tror du, der sker?',
       gæt: {
+        // Alene: Med svarene og knappen "Der er Io!" rullede linjen på 844×390. Uret starter først efter gættet (B13)
+        alene: true,
         valg: [
           { tekst: 'Ca. 10 minutter for sent', svar: 'Rigtigt gættet!' },
           { tekst: 'Når tabellen siger', svar: 'Nej. Den kom 10 minutter senere, som Rømer havde sagt.' },
           { tekst: 'Den kommer slet ikke', svar: 'Jo, den kom, bare 10 minutter for sent.' },
         ],
       },
-      gør: 'Se uret og kikkerten. Tryk, når Io dukker op.',
+      gør: 'Se kikkerten, og tryk på Der er Io!, når Io dukker op.',
       så: 'Lidt over halv seks dukker Io op, 10 minutter for sent, som Rømer havde sagt. Han havde forudsagt det, før det skete.',
       ord: [],
     },

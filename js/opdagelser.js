@@ -82,6 +82,9 @@ function startFortælling() {
   // 1659 står ikke her, for den er svaret dér. Saturn står også som den vigtige knap i "Om Huygens".
   const v = åben.tekster.VEJE;
   del.slutTekst = () => v.sætning;
+  // "Hvorfor …?" står bag sit spørgsmål på alle telefoner, ikke kun på langs: Bogens lærred blev ellers 120 px højt på en
+  // telefon på højkant, når forklaringen stod fremme under Så (B20, 30. november 2026)
+  del.mereBagKnap = true;
   const veje = (v.veje ?? []).filter((x) => !x.opslag || bog.find(x.opslag) >= 0);
   const primær = veje.some((x) => x.primær);
   del.veje = veje.map((x, i) => ({

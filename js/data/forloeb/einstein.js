@@ -21,7 +21,9 @@ export const LIGE_HURTIGT = {
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {
     hvorfor: 'Einstein tænkte grundigt over noget, næsten alle tog for givet: hvad det vil sige, at to ting sker samtidig. Det spørgsmål ændrede, hvad vi mener med tid.',
-    betydning: 'I det små: Når en urankerne bliver spaltet, vejer stumperne tilsammen lidt mindre end før, og den manglende masse er blevet til energi. I det store: Hans tyngdeteori siger også, at der kan findes sorte huller og bølger i rumtiden. Bølgerne blev målt første gang i 2015, og det første billede af et sort hul kom i 2019.',
+    // B20 (30. november 2026): ikke "massen er blevet til energi". Energien, der sendes ud, tager sin masse med (som
+    // ordbogens kernespaltning: "Forskellen er sendt ud som energi"), og det meste er stumpernes fart (ca. 169 af 202 MeV, Wikipedia "Uranium-235")
+    betydning: 'I det små: Når en urankerne bliver spaltet, vejer stumperne tilsammen lidt mindre end før, for forskellen er sendt ud som energi, mest som fart. I det store: Hans tyngdeteori siger også, at der kan findes sorte huller og bølger i rumtiden. Bølgerne blev målt første gang i 2015, og det første billede af et sort hul kom i 2019.',
   },
   // Vinkene (stilguiden B5, js/bog/einstein.js), kun mens trinet venter
   vink: {
@@ -32,16 +34,24 @@ export const LIGE_HURTIGT = {
     {
       id: 'toget',
       kapitel: 'Bern, 1905: Toget og lyset',
-      spørg: 'Et tog kører forbi en perron. Der sidder en lygte foran på toget og en på perronen. De tænder på samme tid, lige ud for hinanden. Hvilket lys kommer først?',
-      gør: 'Tryk på "Tænd begge", og se, hvilket lysglimt der først når målet.',
-      // Målt mange gange siden: fx dobbeltstjerner (de Sitter 1913) og lys fra partikler med næsten lysets fart (1964)
-      så: 'De kom samtidig. Lyset bliver ikke hurtigere af, at toget kører: Det er Einsteins regel om lyset, og den er målt mange gange siden.',
+      // B20 (30. november 2026): kortere, og med scenens ord ("Mål" ved flaget). Lygterne tænder, når togets lygte er ud for
+      // en af perronens (js/bog/einstein.js, tænd)
+      spørg: 'Toget kører forbi perronens lygter. Når togets lygte er lige ud for en af dem, tænder begge. Hvilket lys når Mål først?',
+      gør: 'Tryk på Tænd begge, og se lysglimtene ved Mål.',
+      så: 'De når Mål samtidig. Lyset bliver ikke hurtigere af, at toget kører: Det er Einsteins regel om lyset.',
+      // B20: hvorfor ikke som en bold. Reglen (s. 892) er, at lysets fart ikke afhænger af, hvordan lampen bevæger sig.
+      // Målt fx med dobbeltstjerner (de Sitter 1913) og i 1964 på CERN med lys fra π⁰-mesoner over 6 GeV, altså over 99,97 %
+      // af lysets fart (Alväger, Farley, Kjellman og Wallin, Physics Letters 1964, DOI 10.1016/0031-9163(64)91095-9): Lyset
+      // var ikke hurtigere (fakta-videnskabsfolk/faktatjek-b20.md, session 8)
+      mereSpørg: 'Hvorfor er lyset ikke som en bold?',
+      mere: 'En bold, man kaster fremad fra toget, får togets fart med. Lyset gør ikke: Det farer lige hurtigt, uanset hvordan lampen bevæger sig. I 1964 målte man lys fra partikler, der fløj med næsten lysets fart, og det var ikke hurtigere end andet lys.',
       ord: [],
     },
     {
       id: 'rundtur',
       kapitel: 'Uret, der flyver en tur',
-      spørg: 'To ure går helt i takt. Det ene bliver hjemme. Det andet flyver en tur rundt, meget hurtigt, og kommer tilbage. Hvad viser det?',
+      // B20: kortere, og med scenens ord ("Hjemme" og "Fløjet" under urene)
+      spørg: 'To ure går helt i takt. Uret Hjemme bliver her, og det andet flyver en hurtig tur rundt. Hvad viser det, når det er tilbage?',
       gæt: {
         valg: [
           { tekst: 'Det samme', svar: 'Det ville man tro. Men urene viser ikke det samme, når det ene har fløjet.' },
@@ -49,16 +59,21 @@ export const LIGE_HURTIGT = {
           { tekst: 'Mindre tid', svar: 'Rigtigt gættet!' },
         ],
       },
-      gør: 'Vælg en fart, og tryk på "Send af sted". Sammenlign urene, når det er hjemme igen.',
+      gør: 'Vælg en fart, tryk på Send af sted, og se Hjemme og Fløjet.',
       // Einstein, s. 904-905: et ur, der flyttes en tur rundt og kommer tilbage, er bagud. Ved 87 % viser det ca. halvt så
       // meget (9,9 mod 20 sekunder)
       så: 'Uret, der fløj, er bagud: Når lyset er lige hurtigt for alle, kan tiden ikke være det. Det er kernen i Einsteins relativitetsteori.',
+      // B20: springet fra lyset til tiden er det svære. Lysuret som i Kosmos ("Hvordan kan det ske?", js/data/forloeb/tid.js)
+      // med "set fra perronen" (regnet, ikke det, øjet ser, fælden i fakta-faelder.md). Alle ure om bord går ens, ellers
+      // kunne man mærke farten (Einsteins første regel)
+      mereSpørg: 'Hvorfor går det ur langsommere?',
+      mere: 'Tænk på et lysur: et lysglimt, der hopper op og ned mellem to spejle. Farer uret af sted, løber glimtet set fra perronen på skrå, en længere vej, og lyset kan ikke løbe hurtigere. Så hvert tik tager længere tid, og alle andre ure, der farer med, går lige så langsomt.',
       ord: ['relativitetsteori'],
     },
     {
       id: 'vaegten',
       kapitel: 'Batteriet på vægten',
-      spørg: 'Et batteri får en lampe på 100 W til at lyse i en time. Lys og varme forsvinder ud i rummet. Bliver batteriet og lampen lettere?',
+      spørg: 'Batteriet på vægten får en lampe på 100 W til at lyse i en time. Lys og varme forsvinder ud i rummet. Bliver batteriet og lampen lettere?',
       gæt: {
         valg: [
           { tekst: 'En lillebitte smule', svar: 'Rigtigt gættet!' },
@@ -66,27 +81,37 @@ export const LIGE_HURTIGT = {
           { tekst: 'Så man kan mærke det', svar: 'Nej, det er alt for lidt til at kunne mærkes eller vejes.' },
         ],
       },
-      gør: 'Tryk på "Spol en time", og se på tallet under vægten.',
+      // Med mærkets ord ("Lettere: 0 g" under vægten, B20)
+      gør: 'Tryk på Spol en time, og se Lettere under vægten.',
       // 100 W · 3.600 s / c² = 4,0 · 10⁻¹² kg = 4 milliardtedele gram. Solen: 3,828 · 10²⁶ W / c² = 4,3 millioner ton/s
-      // E = mc² forklares her, første gang den står i bogen (jeres ønske 22. november 2026: "Det skal forklares")
-      så: 'Ja, men kun 4 milliardtedele gram, for energi har masse: E = mc², hvor energien (E) er massen (m) gange lysets fart (c) gange lysets fart igen. Lysets fart er et kæmpe tal, så meget energi svarer kun til lidt masse, men Solen lyser så kraftigt, at den bliver over 4 millioner ton lettere hvert sekund.',
-      ord: [],
+      // B20 (30. november 2026): Så er resultat, hvorfor og navn, og E = mc² forklares i "Hvad betyder E = mc²?" (jeres
+      // ønske 22. november 2026: "Det skal forklares"). Ærligt forenklet: E er al energien i noget, der ligger stille
+      // (hvileenergien), og massen "bliver" ikke til lys: Energien, der sendes ud, tager sin masse med
+      så: 'Ja, men kun 4 milliardtedele gram, for lys og varme er energi, og energi har masse. Det er det, E = mc² siger.',
+      mereSpørg: 'Hvad betyder E = mc²?',
+      mere: 'E er al energien i noget, der ligger stille, som batteriet og lampen på vægten, m er dets masse, og c er lysets fart. Lysets fart gange sig selv er et kæmpe tal, så meget energi svarer kun til lidt masse. Alligevel lyser Solen så kraftigt, at den bliver over 4 millioner ton lettere hvert sekund.',
+      ord: ['masse'],
     },
     {
       id: 'gps',
       kapitel: 'Uret højt oppe (1915)',
-      // Ikke "derfor falder æblet" (fælden: gælder kun langsomme ting i svag tyngde)
-      spørg: 'Ti år senere gjorde Einstein sin teori færdig med tyngdekraften: Tunge ting krummer rumtiden, og tæt på dem går tiden langsommere. Et ur ligger på jorden, og et andet sidder i en GPS-satellit højt oppe, hvor det farer af sted. Hvilket går hurtigst?',
+      // Ikke "derfor falder æblet" (fælden: gælder kun langsomme ting i svag tyngde). B20 (30. november 2026): kortere, og
+      // først de to ure i scenen. 1915 står i scenens overskrift og Einstein i kernesætningen
+      spørg: 'Et ur på jorden, et i en satellit, der farer af sted. Tunge ting krummer rumtiden, så tæt på Jorden går tiden langsommere. Hvilket går hurtigst ved GPS?',
       gæt: {
         valg: [
-          { tekst: 'Uret på jorden', svar: 'Lavt nede, ja. Men højt oppe, hvor GPS-satellitterne er, vinder satellittens ur.' },
+          { tekst: 'Uret på jorden', svar: 'Lavt nede, ja. Men ved GPS vinder satellittens ur.' },
           { tekst: 'Satellittens ur', svar: 'Rigtigt gættet!' },
-          { tekst: 'Lige hurtigt', svar: 'Nej, de skiller sig ud med nogle milliontedele sekund hver dag.' },
+          { tekst: 'Lige hurtigt', svar: 'Nej, de skiller sig ud hver dag, bare lidt.' },
         ],
       },
-      gør: 'Træk satellitten op til GPS-højden, og se, hvilket ur der vinder på et døgn.',
-      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen
-      så: 'Uret i satellitten vinder ca. 38 milliontedele sekund om dagen. Uden Einsteins ligninger ville din GPS tage ca. 10 km fejl om dagen.',
+      // Med mærkets ord ("GPS, 20.200 km" på højdeskalaen, B20)
+      gør: 'Træk satellitten op til GPS, og se urene.',
+      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen. B20 (30. november
+      // 2026): hvorfor står i Så ("højden betyder mere end farten"), og tallene +45 og −7 står i scenen under tegningen.
+      // Intet "Hvorfor …?" her: Med knappen blev bogens lærred 120 px højt på en telefon på højkant (testen opdagelser).
+      // "Uden rettelse" med knappens ord i scenen
+      så: 'Satellittens ur vinder ca. 38 milliontedele sekund om dagen, for højt oppe betyder højden mere end farten. Uden rettelse ville din GPS tage ca. 10 km fejl om dagen.',
       ord: ['rumtid'],
     },
   ],

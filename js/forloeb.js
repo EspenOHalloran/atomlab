@@ -12,7 +12,8 @@
 // Teksterne står som data i js/data/forloeb/ ({ id, del, titel, kernesætning, trin: [{ id, spørg, gæt, gør, så, mere, ord }] }).
 // mere (valgfri): en forklaring på, hvorfor det skete, der står under Så (fx Kvantefysik trin 2 og 4: "Tingene må gerne skæres
 // ud i pap", prøven 28. november 2026). Så siger, hvad man så, og mere hvorfor. mereSpørg (valgfri, F2): På en lav skærm på
-// langs står mere lukket bag det spørgsmål (en gul pille med pæren), så linjen ikke bliver for høj.
+// langs står mere lukket bag det spørgsmål (en gul pille med pæren), så linjen ikke bliver for høj. Har delen
+// mereBagKnap (Opdagelserne), gælder det på alle telefoner, også på højkant (bogens lærred blev ellers 120 px, B20).
 // fokus (valgfri, F3): et navn på det, trinet handler om (fx 'ske'). Delen giver navnet en plads og en størrelse i
 // fokus ({ ske: { mål: [x, y, z], kasse: [b, h] }, hele: {...} } eller en funktion navn => {...} | null), og klodsen
 // kalder fokusPå (js/scene3d.js), når trinet starter, når man går tilbage, og når skærmen får ny størrelse. Et trin uden
@@ -422,7 +423,7 @@ function klik(h) {
     afslut({ stille: true });
     åbnForløb(før.del, før.id);
   } else if (b.dataset.nav === 'mere') {
-    // mere bag sit spørgsmål på en lav skærm (F2)
+    // mere bag sit spørgsmål på en lav skærm, eller på telefonen med delens mereBagKnap (F2)
     lyd.klik();
     k.mereÅben = true;
     tegn();
@@ -593,8 +594,8 @@ function tegn() {
     // Svaret på gættet står lige under Så og før hvorfor (stilguiden B20: resultatet, så hvorfor, 29. november 2026)
     const svar = k.gæt != null ? t.gæt?.valg[k.gæt]?.svar : null;
     if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
-    // På en lav skærm står mere bag sit spørgsmål (mereSpørg), til man trykker (F2)
-    if (t.mere && t.mereSpørg && LAV_SKÆRM.matches && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
+    // På en lav skærm (og på telefonen, hvis delen har mereBagKnap) står mere bag sit spørgsmål, til man trykker (F2)
+    if (t.mere && t.mereSpørg && (LAV_SKÆRM.matches || (del.mereBagKnap && TELEFON.matches)) && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
     else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${esc(t.mere)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
     række = nøgle() + knapper();

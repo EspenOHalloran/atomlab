@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (30. november 2026): Saturns ører og Den nye stjerne efter B20** ([planen](../../plan-b20-ture.md), session 7):
+- **Saturns ører:** "Hvorfor ser vi ringen fra kanten?" (3: ringen vipper ikke, Saturn går rundt på 29½ år, senest på kant i 2025), gør med knappernes ord og mærket "Start" ved prikken (2), og gættene i trin 3 og 4 står `alene` (linjen rullede på 844×390). **Scenen afslørede svaret** i trin 4: Bunkerne af bogstaver stod fremme under "Hvordan viser han det, uden at røbe det?". Nu står Saturn uden arme ("Saturn, marts 1656") under gættet, og bunkerne kommer bagefter. Så i trin 4: resultat, hvorfor og navnet anagram.
+- **Den nye stjerne:** "Kig efter: …" er væk fra gør (tommelfingerens mærke står under tegningen), "Hvorfor hopper Månen, men ikke stjernen?" (3) og "Hvorfor ser han den fra siden, når den står lavt?" (4). Kortere Spørg med scenen i trin 2-5, gør med knappernes og mærkernes ord, og gættet i trin 4 står `alene`.
+- Set trin for trin på 844×390 og 768×1024 (gæt og Så). Lærrederne er 2D, så mærkerne står i lærredet eller under det (ikke klodsens `skilte`). Faktatjek: 13 påstande, alle OK ([fakta-videnskabsfolk/faktatjek-b20.md](../../fakta-videnskabsfolk/faktatjek-b20.md)).
+
 **Senest lavet (30. november 2026): Rundt om Solen, Under isen og Land med Huygens efter B20** ([planen](../../plan-b20-ture.md), session 6):
 - **Rundt om Solen:** Svar på alle gæt, "Hvorfor er de inderste hurtigst?" (2), gættet i trin 3 står `alene` (linjen rullede på 844×390), gør med knappens ord og skiltene "Jorden" (1) og "Jorden: for lille til at se" (3) i Så. Opsamlingens "I det små" handler nu om Newton (før gentog den trinets "Hvorfor …?").
 - **Under isen:** Svarene "Se tavlen" er rigtige svar, "Hvorfor fryser havet ikke?" (1), "Hvorfor laver havet et felt?" (2) og "Hvorfor lyser de kun i modlys?" (3). Kortere Spørg i trin 2-4, så linjen ikke ruller. **Scenen afslørede svaret** tre steder: Galileos måler og feltet (2) og fontænerne forfra (3) kommer nu først efter gættet. Skiltene "Blå streger: Jupiters magnetfelt", "Galileo" og "Sydpolen".
