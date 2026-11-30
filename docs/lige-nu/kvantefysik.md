@@ -4,10 +4,8 @@
 
 **Kernesætningen (delen):** "En elektron breder sig som en bølge, men bliver altid fundet ét sted som en hel partikel. Bølgen bestemmer chancen for hvor." **Det første wow:** striberne, der kommer frem af prikker, der lander tilfældigt. **Noget, man selv finder:** fodbolden i "Større …" giver kun to striber (PR 3).
 
-## Planen for forløb 1 (tre PR'er, et go før hver)
-1. ✅ **PR 1, delen og bænken med laboratoriet** (20. november 2026, status "prøve"): kilden, væggen med de to sprækker (et tryk lukker en sprække), bagvæggen med prikkerne, måleren med to lamper og vandet med bølgerne. Venstre panel med fem valg (Skyd med, Sprækker, Afstand, Fart og Måler), og under "Flere indstillinger" bredden og "Vis bølgen". Tre "Hvorfor?"-kort og tre nye ord. Faktatjekket står i [fakta-kvantefysik/faktatjek-baenk.md](../fakta-kvantefysik/faktatjek-baenk.md).
-2. ✅ **PR 2, turen "Prikker bliver til striber"** (20. november 2026): de fem trin og "Det så du" med Forløb-klodsen (ringen med "Her: n" i trin 4, lamperne i trin 5), "↻ Tur", at turen starter selv første gang, "Din fremgang" (fjern `kvante` fra `UDEN_FREMGANG` i testen `karrusel`) og tre veje.
-3. ✅ **PR 3, "Større …" og Gåde-kortet "Hvor stopper kvanteverdenen?"** (20. november 2026): molekylet med 2.000 atomer, klumpen med over 7.000 atomer (januar 2026, kilde og dato tjekkes ekstra grundigt) og fodbolden. Kortet med fortolkningerne kun under "For nørder", lyset på skinnen og en knap til bænken. Links: "Se det selv" under `HVORFOR.orbitaler` og fotonen i Ordbogen.
+## Planen for forløb 1
+Alle tre PR'er er lavet (se historikken).
 
 ## Valgene (valgt af orkestratoren 2026-11-20, kan ændres af jer)
 - Id `kvante`, titlen "Kvantefysik", tredje del i Atomer efter Det periodiske system, status "prøve", et tegnet ikon (prikker i striber).
@@ -24,6 +22,7 @@ Planen er [plan-kvante-to-steder.md](../plan-kvante-to-steder.md) (valgt af sess
 2. ✅ **PR 2 "Målerens lys"** (22. november 2026): se "Senest lavet".
 
 ## Senest lavet
+M4 (fokus og mærkerne, 29. november 2026) og planen for de tre PR er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
 **M4, fokus og mærkerne (29. november 2026, Opus høj, [planen](../plan-mindre-paa-skaermen.md) afsnit 4 punkt 3):** Kameraet ser på det, trinet handler om: karret i trin 2 og væggene (sprækkerne, bagvæggen med den gule ring og måleren) i trin 3-6. Trin 1 og "Det så du" viser hele bænken, og efter turen glider kameraet tilbage. Kassen regnes med perspektivet, så væggens forreste ende ikke skæres af tæt på. Mærkerne "bølge eller prik" står inden for scenen og ikke oven i linjen eller hinanden (på tabletten lå de under scenen). På telefonen står forklaringen under Så bag sit spørgsmål med pæren ("Hvorfor bliver det til striber?" og "Hvorfor slukker de hinanden?"). Ny regel i stilguiden (B18) og tjek i tjekliste D og E. Testen `kvante-forloeb` har 24 tjek. Koden står i [kode/kvante.md](../kode/kvante.md).
 
 ## Næste
