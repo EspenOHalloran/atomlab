@@ -60,7 +60,7 @@ Kilder: https://science.nasa.gov/mission/voyager/voyager-1/ og https://science.n
 - **Bagefter:** Kameraerne blev slukket kort efter for at spare strøm, så det var blandt de sidste billeder, sonden tog. Billederne blev sendt hjem over flere måneder og offentliggjort i juni 1990. *Ret sikker.*
 - **Carl Sagan** foreslog og pressede på for billedet. Der var modstand, fordi kameraet skulle pege tæt på Solen. *Sikker.*
 - Fælde: Den lyse "solstråle", Jorden ligger i, er spredt lys inde i kameraet, ikke en rigtig solstråle. *Ret sikker.*
-- **Her står Sagans tekst:** *Pale Blue Dot: A Vision of the Human Future in Space*, Random House, New York 1994, kapitel 1 "You Are Here", omkring side 6-7 i første udgave (*usikker* på siden). **27. november 2026:** Sidetallet kunne stadig ikke findes. Archive.orgs to skanninger af førsteudgaven (Random House 1994) kan kun lånes, og Google Books er lukket i miljøet. Wikipedia henviser til s. 4-5 i e-bogen fra 2011, men det er om billedet, ikke om citatet. Skriv kun "kapitel 1" eller intet sidetal. Han læste den også op i en tale på Cornell i 1996.
+- **Her står Sagans tekst:** *Pale Blue Dot: A Vision of the Human Future in Space*, Random House, New York 1994, kapitel 1 "You Are Here", **side 6** i Ballantine-paperbacken (første Ballantine-udgave, september 1997, ISBN 0-345-37659-5, "Originally published by Random House, Inc., in 1994"). Både "Look again at that dot" og "The Earth is a very small stage in a vast cosmic arena." står ord for ord på side 6, aflæst på archive.org 30. november 2026 af faren. Førsteudgavens (Random House 1994) paginering er ikke tjekket og kan være en anden. **Før 30. november:** Sidetallet kunne ikke findes. Archive.orgs to skanninger af førsteudgaven (Random House 1994) kan kun lånes, og Google Books er lukket i miljøet. Wikipedia henviser til s. 4-5 i e-bogen fra 2011, men det er om billedet, ikke om citatet. Skriv kun "kapitel 1" eller intet sidetal. Han læste den også op i en tale på Cornell i 1996.
   - Repoets citat `saganScene` i `js/data/citater.js` er fra samme afsnit.
 - **Kilder:** NASA/JPL's billede PIA00452 ("Solar System Portrait – Earth as Pale Blue Dot") og den nye behandling fra 2020, PIA23645. Se https://photojournal.jpl.nasa.gov/catalog/PIA00452
 
@@ -133,7 +133,7 @@ Kilder: https://science.nasa.gov/mission/voyager/voyager-1/ og https://science.n
 2. **Bekræftet (27. november 2026, JPL Horizons):** ca. 10,5 km/s før og ca. 19,6 km/s efter, se afsnit 4.
 3. **Afklaret (E13):** ca. 570.000 km over skytoppene og ca. 645.000 km fra centrum (NASA). "720.000 km" var forkert.
 4. **Bekræftet (27. november 2026):** tabellen på JPL's side, se afsnit 5.
-5. Sidetallet for Sagans tekst: **stadig ikke fundet** (27. november 2026, se afsnit 2). Kapitel 1 "You Are Here" er ret sikkert.
+5. Sidetallet for Sagans tekst: **fundet 30. november 2026**: side 6 i Ballantine-paperbacken 1997, kapitel 1 "You Are Here" (se afsnit 2). Ordlyden i `saganScene` passer. Førsteudgavens sidetal er ikke tjekket.
 6. **Bekræftet (E13, kun Wikipedia):** BepiColombo ankommer 21. november 2026.
 7. **Bekræftet (27. november 2026):** NASA siger kun "into the 2030s" (5. marts 2025), se afsnit 1.
 
