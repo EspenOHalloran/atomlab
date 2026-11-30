@@ -83,7 +83,7 @@ export const HIMLENS_UR = {
       // 10,1 minut (Horizons, afsnit 4). "var": Ved de nærmeste oppositioner er Jupiter kun ca. 590 mio. km væk.
       // Nutidens tal, ikke Rømers (fælden "Rømer målte lysets fart"), og scenen siger det samme under mærkerne
       mereSpørg: 'Hvorfor tænder en lampe så på et øjeblik?',
-      mere: 'Lyset er så hurtigt, at det kan nå over syv gange rundt om Jorden på ét sekund. Men Jupiter var over 600 millioner km væk, så dér blev det til minutter. I november var Jorden ca. 180 millioner km længere fra Jupiter end i august, og det tager lyset ca. 10 minutter.',
+      mere: 'Lyset kan nå over syv gange rundt om Jorden på ét sekund, så i en stue er det fremme med det samme. Men Jupiter var over 600 millioner km væk, og i november ca. 180 millioner km længere.',
       ord: [],
     },
     {

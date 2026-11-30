@@ -20,13 +20,14 @@
 
 # Faktatjek: Himlens ur og Lige hurtigt for alle efter B20 (30. november 2026)
 
-*Session 8 i [plan-b20-ture.md](../plan-b20-ture.md). Nye og ændrede tekster i `js/data/forloeb/roemer.js` og `js/data/forloeb/einstein.js`. Tjekket af hovedsessionen (Opus), 17 påstande. Én er rettet efter tjekket: "Jupiter er over 600 millioner km væk" blev til "var" (i 1676 mindst 619 mio. km, men ved de nærmeste oppositioner kun ca. 590). Kilderne om Rømer er [roemer.md](roemer.md), og om Einstein [fakta-einstein-bog.md](../fakta-einstein-bog.md).*
+*Session 8 i [plan-b20-ture.md](../plan-b20-ture.md). Nye og ændrede tekster i `js/data/forloeb/roemer.js` og `js/data/forloeb/einstein.js`. Tjekket af hovedsessionen (Opus), 18 påstande. Én er rettet efter tjekket: "Jupiter er over 600 millioner km væk" blev til "var" (i 1676 mindst 619 mio. km, men ved de nærmeste oppositioner kun ca. 590). Kilderne om Rømer er [roemer.md](roemer.md), og om Einstein [fakta-einstein-bog.md](../fakta-einstein-bog.md).*
 
 | Påstand | Vurdering | Kilde |
 |---|---|---|
 | Lyset kan nå over syv gange rundt om Jorden på ét sekund | OK: 299.792 / 40.075 km = 7,48 | NASA, Earth Fact Sheet (omkreds ved ækvator); regnet |
 | Jupiter var over 600 millioner km væk (1676) | OK efter rettelsen: 4,14-6,07 AE fra juni 1676 til februar 1677 (619-908 mio. km), 644 den 14. august | JPL Horizons i `AFSTAND` ([roemer.md](roemer.md) afsnit 4) |
-| I november var Jorden ca. 180 millioner km længere fra Jupiter end i august, og det tager lyset ca. 10 minutter | OK: 1,211 AE = 181 mio. km, 10,1 minut | [roemer.md](roemer.md) afsnit 4 |
+| I november var Jupiter ca. 180 millioner km længere væk (end i august) | OK: 1,211 AE = 181 mio. km, 10,1 minut for lyset | [roemer.md](roemer.md) afsnit 4 |
+| I en stue er lyset fremme med det samme | OK: 10 m tager ca. 33 milliardtedele sekund | Regnet (10 m / 299.792 km/s) |
 | Lysglimtet er ca. 46 minutter om turen i november og 36 i august | OK: 45,9 og 35,8 minutter (nutidens tal, scenen siger det) | [roemer.md](roemer.md) afsnit 4 |
 | Siden september har Rømer sagt: ca. 10 minutter efter tabellen | OK: "predicted to the said Academy from the beginning of September", og tabellen i scenen er regnet ud fra august ("by deducing it from those that had been observed in the Month of August") | Phil. Trans. s. 894 ([roemer.md](roemer.md) afsnit 3) |
 | Aftenen den 9. november kigger man efter Io | OK: "observed at Paris the 9th of November last at 5 a Clock … at Night" (ikke "Rømer kigger", fælden) | Phil. Trans. s. 894 |
