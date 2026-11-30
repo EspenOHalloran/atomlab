@@ -130,6 +130,12 @@ tjek('B4: "Næste ›" uden at prøve noget lægger målebåndet, slår "Uden Ei
 
 // B5: myonerne, først uden og så med Einstein
 await næste();
+// B13: Under gættet står bygen øverst (urene på 0), ellers viser "Nåede ned" svaret, før man har gættet
+await fase('gæt');
+await spol(8);
+const underGæt = await E(() => atomlabTest.kosmos.fænomen().scene3());
+tjek('B5 under gættet: bygen venter øverst (urene på 0, ingen er nede endnu)',
+  underGæt.jordUr === 0 && underGæt.myonUr === 0 && !underGæt.færdig && underGæt.levende.length === 24 && (await F()).s.gæt3, JSON.stringify(underGæt));
 await page.click('#kosmos .forløb-linje .fl-gæt >> nth=0');
 const uden = await E(() => atomlabTest.kosmos.fænomen().scene3());
 await spol(8);
