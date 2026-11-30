@@ -1,6 +1,6 @@
 # Fælder i fakta: Strøm, Lys, Ild og Venus
 
-*Strøm og Lys, drejebøgerne (Fable E11, 14. november 2026). Kilderne står i [E11-strom-lys-drejebog.md](../fable/E11-strom-lys-drejebog.md) afsnit 5.*
+*Strøm og Lys, drejebøgerne (Fable E11, 14. november 2026). Kilderne står i [E11-strom-lys-drejebog.md](../../fable/E11-strom-lys-drejebog.md) afsnit 5.*
 - "Helium blev fundet som en mørk linje i sollyset." Det var en *lys* gul linje i lyset fra Solens kant (protuberanserne) under den totale formørkelse 18. august 1868, og den blev først taget for natrium. Linjen ligger ved 587,56 nm (NIST), ikke 587,49 som Wikipedia skriver.
 - "Helium blev først fundet på Jorden i 1895." Palmieri meldte linjen fra Vesuv i 1881. Ramsay fik gassen ud af et mineral i 1895. Skriv "27 år, før nogen fik fat i det på Jorden". At Frankland var med til at vælge navnet, er tvivlsomt.
 - "I en vindmølle drejer magneter forbi spoler." Rigtigt som princip, men i mange møller er magneterne elektromagneter og ikke faste magneter (Wikipedia "Wind turbine"). Og vindens andel af strømmen er forskellig, alt efter om man måler mod det, Danmark laver, eller det, Danmark bruger.
@@ -14,7 +14,7 @@
 - Tal, der vokser: guldterningen (22,6 m og 222.600 ton i 2026, ikke 22 m), Saturns måner (293 i august 2026) og Jupiters (115). Skriv år ved tallet, og rund, så det holder et par år. Enceladus kaster 0,76 ± 0,03 af lyset tilbage (Li m.fl. 2023), ikke 0,81: "ca. 80 %" holder kun lige (E13).
 - "Myoner fra rummet" (Tid, forløb 2, trin 5, og Fables egen drejebog E4). Myonerne bliver til ca. 15 km oppe, når den kosmiske stråling rammer luften. Det er strålingen (mest protoner), der kommer fra rummet. Skriv "bliver til højt oppe i luften", som Ordbogen gør (E14).
 - En tekst i et forløb kan være rigtig og alligevel sige noget andet end billedet: "to protoner kan ikke holde sammen", mens kernen holder på skærmen, "Solen og de fire inderste planeter", mens Saturn fylder mest, og "ca. halvdelen" under "Nåede ned: 15 af 24". Læs hver Spørg og Så ved siden af skærmbilledet af trinet, ikke kun i datafilen (E14).
-- "Merkur er den varmeste planet." Venus er varmest (464 °C døgnet rundt). Merkur har over 400 °C i solen, men ca. −180 °C om natten, for der er ingen luft til at holde på varmen (E16, [del 8](../fakta-solsystemet/del8-merkur-og-pluto.md)).
+- "Merkur er den varmeste planet." Venus er varmest (464 °C døgnet rundt). Merkur har over 400 °C i solen, men ca. −180 °C om natten, for der er ingen luft til at holde på varmen (E16, [del 8](../../fakta-solsystemet/del8-merkur-og-pluto.md)).
 - "Et døgn på Merkur varer 59 døgn" eller "176 døgn". Begge er rigtige: 58,65 er stjernedøgnet, 175,94 er soldøgnet (to merkur-år). Sig hvilket. "Merkur vender altid samme side mod Solen" troede man til 1965 (E16).
 - "Solen står op to gange på Merkur." Kun i to smalle striber ved længde 90° og 270° V, og dér kommer højst ca. to tredjedele af skiven op, før den synker igen: Solen går 1,1° baglæns i ca. 8 døgn, og skiven er 1,73° bred (regnet, E16).
 - "Merkurs akse hælder 2 grader" (NASA's faktaside). NSSDC: 0,034°, altså 2 bueminutter. Det er derfor, kraterne ved polerne ligger i evig skygge (E16).
@@ -35,7 +35,7 @@
 - "Hjertet på Pluto er en gletsjer." Kun den venstre halvdel (Sputnik Planitia) er en slette af kvælstof-is. Størrelsen opgives som 1.000 km (NASA), 1.400 × 1.200 km (Wikipedia) og 1.492 km (navnelisten): skriv "ca. 1.000 km bred" (E16).
 - "Charon kredser om Pluto." Begge kredser om et punkt ca. 940 km over Plutos overflade (2.126 km fra centrum, regnet fra NSSDC). "Plutos luft fryser væk langt fra Solen" (NASA): Nyere målinger siger tyndere, ikke væk. Skriv forsigtigt (E16).
 
-*Ild (Fable E17, 16. november 2026). Kilderne står i [fakta-ild.md](../fakta-ild.md), afsnit 12.*
+*Ild (Fable E17, 16. november 2026). Kilderne står i [fakta-ild.md](../../fakta-ild.md), afsnit 12.*
 - "Kemikerne kender over 270 millioner stoffer" (M7, 29. november 2026). CAS' store tal tæller DNA- og proteinsekvenser med. Stofferne alene er "more than 204 million unique organic and inorganic substances" (Wikipedia "CAS Registry Number"). Skriv "over 200 millioner".
 - "Faraday viste lyset for børn i 1848" (M7). Juleforelæsningerne var "for young people", og bogen fra 1861 er fra den anden runde i 1860. Skriv "for unge i 1848 og igen i 1860". Og "du ånder vand ud": Det er vanddamp.
 - "Ild er plasma." I en flamme af gas og luft er ca. ét molekyle ud af en milliard en ion (ca. 10¹⁰ ioner mod 4 · 10¹⁸ molekyler pr. cm³), og ionerne kommer fra kemien, ikke fra varmen. En stearinlysflamme er varm gas, der reagerer. Skriv heller ikke "der er ingen ioner": De kan måles.
@@ -52,7 +52,7 @@
 - "Den gule del af flammen er koldere end resten." Lærebøgernes zoner siger ca. 1.200 °C i den gule del og 1.400 °C i kanten, men en måling med hyperspektralt kamera (Zheng m.fl., *Optik* 2019, citeret i Wikipedias "Flame") giver over 1.500 °C inde i den gule del. Skriv "Det gule lyser, fordi der er sod i det, ikke fordi det er varmest" (Opus, E17-noterne, 16. november 2026).
 - "Sluk stearinlyset med lidt vand." Lysproducenterne fraråder det: Den varme stearin kan sprøjte, og glas kan revne. Vis køling med vand på træ (en tændstik), ikke på et lys. Og "ca. ét ud af en milliard er en ion" er et loft fra den mest ladede flamme: Skriv "færre end ét ud af hundrede millioner" (Opus, E17-noterne).
 
-*Venus V3-V5 (Fable E18, 16. november 2026). Kilderne står i [E18-venus.md](../fable/E18-venus.md).*
+*Venus V3-V5 (Fable E18, 16. november 2026). Kilderne står i [E18-venus.md](../../fable/E18-venus.md).*
 - "Parker Solar Probe så Venus' natside i infrarødt." Kameraet (WISPR) ser 0,48-0,80 µm, altså synligt lys og en smule nær-infrarødt. NASA kalder det "in visible light". Og de kendte infrarøde billeder af natsiden (1,74 og 2,3 µm, Akatsuki og Venus Express) viser skyerne som silhuetter, ikke jorden. Jorden ses ved ca. 1 µm.
 - "Venus' natside gløder." Jorden gløder lige meget dag og nat (464 °C). På dagsiden drukner gløden i sollyset fra skyerne. Og 464 °C er under de ca. 525 °C, hvor ting gløder synligt for øjet.
 - "50 km oppe på Venus er der 1 bar og stuetemperatur." Ikke samme sted: 50 km har 1,07 bar og 75 °C, 55 km har 27 °C og 0,53 bar (VIRA).
