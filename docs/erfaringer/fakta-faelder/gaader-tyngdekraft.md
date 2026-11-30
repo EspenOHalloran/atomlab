@@ -1,6 +1,6 @@
 # Fælder i fakta: Gåderne og tyngdekraften
 
-*Gåderne 6-10 og scenerne i 3D (13. november 2026, Fable E8). Slået op samme dag, hvor ikke andet står. Se [E8-gaader-3d.md](../fable/E8-gaader-3d.md).*
+*Gåderne 6-10 og scenerne i 3D (13. november 2026, Fable E8). Slået op samme dag, hvor ikke andet står. Se [E8-gaader-3d.md](../../fable/E8-gaader-3d.md).*
 - "Grundstof 119 (eller 120) er lavet." Ikke pr. oktober 2026 (Wikipedia "Ununennium" og "Unbinilium"): RIKEN har skudt vanadium-51 mod curium-248 siden januar 2018, Berkeley titanium-50 mod californium-249 siden september 2025, og Dubna titanium-50 mod berkelium-249 siden maj 2026. Russiske nyheder lovede svar i september-oktober 2026. Slå op i kilden (jinr.ru, ikke åbent i miljøet 13. november 2026), ikke i nyhederne. "Ununennium" er et midlertidigt navn.
 - "Stabilitetens ø er grundstoffer, der ikke henfalder." Skønnene går fra minutter og dage til millioner af år, og ingen kerne på øen er set (Wikipedia "Island of stability"). De tungeste kendte har 177 neutroner, og øen ventes ved 184. "Nr. 137 er det sidste mulige grundstof" er et for simpelt regnestykke (fra hukommelsen, slå op).
 - "Mørk energi får alting til at vokse." Rummet mellem galaksehobene vokser. Atomer, Jorden, Solsystemet og Mælkevejen vokser ikke med. Og "DESI har vist, at mørk energi bliver svagere": 2,8-4,2 sigma efter tre år (arXiv:2503.14738), og svaret efter alle fem år ventes først i 2027 (nyheder, ikke læst i kilden).
@@ -17,7 +17,7 @@
 - "Et kort, hvor afstanden fra Solen tegnes som kvadratroden, viser banernes rigtige form." Hældningen og rækkefølgen holder, men banerne bliver rundere (Merkurs excentricitet 0,21 ser ud som 0,10), og Solen rykker ind mod midten (Fable E9).
 - "Planeterne er for små til at ses fra kanten af Solsystemet." Som kugler, ja. Som lysprikker kan de klareste ses: Voyager 1 fotograferede seks af dem fra 6 milliarder km 14. februar 1990 (NASA, "Voyager 1's Pale Blue Dot"). Mars og Merkur kunne ikke ses (Fable E9).
 
-*Tyngdekraften som gåde (16. november 2026, Fable E19). Kilderne står i [E19-tyngdekraft.md](../fable/E19-tyngdekraft.md) afsnit 3.*
+*Tyngdekraften som gåde (16. november 2026, Fable E19). Kilderne står i [E19-tyngdekraft.md](../../fable/E19-tyngdekraft.md) afsnit 3.*
 - "Ingen ved, hvorfor tyngdekraften trækker." For groft: Einsteins krumme rumtid er et hvorfor, og det er målt. Newton skrev selv i 1713, at han ikke kendte grunden. Det åbne er, hvordan tyngdekraften virker i det allermindste, og hvorfor den er så svag. Og "Einstein viste, at Newton tog fejl": Newtons lov bruges stadig til næsten alt.
 - "Kvantefysik og relativitetsteori modsiger hinanden." De bruges sammen hver dag (neutroner i Jordens tyngde 1975, atomure, GPS). Ingen ved, hvad der sker, når begge skal bruges for fuld styrke: i det allermindste, i et sort huls midte og i Big Bang.
 - "Tyngdebølgerne viser, at gravitonen findes." Gravitonen er aldrig set (radiobølger beviser heller ikke fotoner). Og "Planck-længden er den mindste længde, der findes" er et bud, ikke en måling.
@@ -41,7 +41,7 @@
 - "Jupiters nordlys lyser mest i ultraviolet og infrarødt." Det *ses* bedst dér, men Galileo så det også i synligt lys på natsiden, og NASA's billedtekst fra 1997 (PIA00605) skriver endda, at det meste af lyset er synligt. Farven for øjet er ukendt (PIA01097 siger "red" i nogle filtre). Skriv "ses bedst" (E13-resten, 29. november 2026).
 - "En cyklon drejer én omgang på X timer." Den drejer ikke som en skive: Tiden afhænger af afstanden fra midten (Jupiters polarcykloner: ca. 20 timer, hvor vinden er størst, 27-60 timer 1.500 km ude, Adriani m.fl. 2018, tabel 1). Sig, hvor tallet gælder (E13-resten).
 - "Solceller bruger en sjettedel af alt sølv." Andelen skifter fra år til år (17 % i 2024, 16,5 % i 2025, ventet 13,6 % i 2026, *World Silver Survey 2026*). Skriv årstallet ved en andel af et marked (E13-resten).
-*Batteriet: spændingsfald under belastning (28. november 2026). Kilderne står i [fakta-batteri-spaendingsfald.md](../fakta-batteri-spaendingsfald.md) afsnit 7.*
+*Batteriet: spændingsfald under belastning (28. november 2026). Kilderne står i [fakta-batteri-spaendingsfald.md](../../fakta-batteri-spaendingsfald.md) afsnit 7.*
 - "Batteriets indre modstand er tallet i databladet." Databladets tal er ofte målt ved 1 kHz og er mest den rene modstand. Under en belastning på sekunder er faldet 1,5-3 gange større (Barai m.fl. 2018: 1,35 mΩ efter 0,1 s og 2,49 mΩ efter 10 s). Sig, hvor længe der er målt.
 - "Spændingen kommer tilbage med det samme, når strømmen stopper." Kun den ohmske del gør. Resten kryber op over minutter, og helt i ro er cellen først efter flere timer (Kirk m.fl. 2021: "even up to 24 hours").
 - "Faldet ved 5C er fem gange faldet ved 1C." Omtrent, men modstanden pr. ampere er lidt mindre ved stor strøm (Barai: 2,49 mod 2,12 mΩ efter 10 s), bl.a. fordi cellen bliver varm.

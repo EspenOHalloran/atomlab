@@ -16,7 +16,7 @@
 - Meget små forskelle (fx at bolden mangler 6 · 10⁻¹³ km/t i 150 km/t) kan ikke regnes med almindelige kommatal: regn.py gav 6,25 · 10⁻¹³, og det rigtige er 6,44 · 10⁻¹³. Brug `decimal` i Python (Fable E4).
 - En undertekst med et tal, der hører til en skyder, skal passe ved alle skyderens værdier. "Ca. halvdelen af myonerne når ned" passede kun ved 99,97 %, ikke ved 99 % (ca. 4 %) og 99,9 % (ca. 36 %). Regn tallet af farten (Tid, F3, 12. november 2026).
 - "10¹⁸ g" for myonerne i CERN's ring (Bailey 1977) er den acceleration, myonen selv mærker. Set fra laboratoriet er den ca. γ² gange mindre (ca. 10¹⁵ g). Skriv "op til ca. 10¹⁸ g" som kilden, og regn ikke om (Tid, F2, 12. november 2026).
-*Gåderne (12. november 2026). Kilderne står i [fakta-gaader.md](../fakta-gaader.md).*
+*Gåderne (12. november 2026). Kilderne står i [fakta-gaader.md](../../fakta-gaader.md).*
 - "Mørkt stof og mørk energi er det samme" og "85 % af Universet er mørkt stof." To forskellige ting, og tallet er ca. 84 % af alt *stof*, men ca. 27 % af alt (Planck).
 - "LZ fandt mørkt stof i 2026." Én hændelse, 2,6 sigma (arXiv:2609.02823). I partikelfysik kræves 5 sigma. Skriv signaler under grænsen som "et spor", med dato.
 - "Singulariteten er et punkt, hvor alt er uendelig tæt." Uendelig betyder, at teorien bryder sammen. Og et hul, der drejer, giver en ring, hvis indre er ustabilt i teorien.
@@ -33,7 +33,7 @@
 - Lister over fjerne småkloder fra JPL (fx a > 250 AU) har fra 2026 mange nye fund med kun få ugers målinger. Filtrér på `data_arc` (mindst et år) og `condition_code` (højst 5), og sig i "Ærligt talt", hvilke der er med (Gåden Planet 9).
 - Planer rykker: Mars Sample Return blev lukket i 2026, og Euclids første store datasæt (DR1) blev delt i to: en første del 12. november 2026 og resten midt i 2027. Skriv "efter planen" og et årstal, og slå det op igen, før teksten skrives.
 - Wikipedia "RNA world" kalder QT45 "a 2024 study". Det var fortrykket: Artiklen kom i Science 12. februar 2026 (Fable E5 læste manuskriptet). Tjek, om et årstal på Wikipedia gælder fortrykket eller artiklen (Gåderne G2, 13. november 2026).
-*Strøm og magneter og Lys (12. november 2026). Kilderne står i [fakta-strom-og-lys.md](../fakta-strom-og-lys.md) afsnit 10.*
+*Strøm og magneter og Lys (12. november 2026). Kilderne står i [fakta-strom-og-lys.md](../../fakta-strom-og-lys.md) afsnit 10.*
 - "Elektroner, der hopper mellem skallerne, giver flammefarverne." For Na, Li og K er det et skift inden for samme skal (3s → 3p, 2s → 2p, 4s → 4p, NIST). Kun hydrogens synlige linjer er hop mellem skaller. Skriv "hopper op på et højere energitrin".
 - "Fyrværkeriets farver kommer fra atomerne." Rød (Sr), grøn (Ba) og blå (Cu) kommer mest fra små molekyler i flammen (SrCl, SrOH, BaCl, BaOH, CuCl).
 - "Elektronerne i ledningen farer af sted med lysets fart." De kravler ca. 0,02 mm/s (1 A i 2 mm kobber). Signalet går med 50-99 % af lysets fart.
@@ -44,7 +44,7 @@
 - "Hertz sagde: Det er til ingen nytte" og "Marconi sendte over Atlanten i 1901": citatet har ingen god kilde, og Marconis signal blev aldrig bekræftet. Skriv "Marconi meldte, at …".
 - Einsteins to regler: Den første er, at fysikkens love er ens for alle, der bevæger sig jævnt. Den anden er lysets fart. Kald ikke lysets fart "regel 1" ét sted, når en anden tekst tæller omvendt. Brug navne eller samme rækkefølge som Einstein (E4 F7, 12. november 2026).
 - "To protoner kan ikke holde sammen, fordi plus skubber plus væk." Det er kun en del af grunden: To neutroner (uden ladning) kan heller ikke holde sammen. Kernekraften mellem to ens partikler er en tand for svag, og frastødningen gør det værre. Skriv begge dele som to ting, ikke "så" (arXiv 0904.1807, forløbet "Dit første atom", 12. november 2026).
-*Kvantefysik (13. november 2026). Kilderne og "skriv i stedet" står i [fakta-kvantefysik.md](../fakta-kvantefysik.md) afsnit 7.*
+*Kvantefysik (13. november 2026). Kilderne og "skriv i stedet" står i [fakta-kvantefysik.md](../../fakta-kvantefysik.md) afsnit 7.*
 - "Partiklen er to steder på én gang." Ingen måling har fundet en partikel to steder. Skriv "Bølgen breder sig over begge veje. Partiklen bliver altid fundet ét sted".
 - "Observatøren er en bevidsthed" og "elektronen ved, at vi kigger." At måle er, at noget (lys, luft, en måler) mærker, hvilken vej partiklen tog. Varme C₇₀-molekyler mister striberne helt af sig selv (Hackermüller m.fl. 2004).
 - "Sammenfiltring sender beskeder hurtigere end lyset." Svarene passer sammen, men hvert svar er tilfældigt, og man kan ikke bestemme sit eget.
