@@ -2,10 +2,9 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (30. november 2026): Himlens ur og Lige hurtigt for alle efter B20** ([planen](../plan-b20-ture.md), session 8, den sidste: **Nu følger alle 19 ture B20**):
-- **Himlens ur:** Kortere Spørg i trin 2-4, gør med knappernes ord, og gættene i trin 3 og 4 står `alene` (linjen rullede på 844×390). "Hvorfor tænder en lampe så på et øjeblik?" (3). **Scenen afslørede svaret** i trin 3: Mærkerne med 36 og 46 minutter stod fremme under gættet. Nu står der "?", til glimtet er målt.
-- **Lige hurtigt for alle:** Kortere Spørg i trin 1, 2 og 4, et "Hvorfor …?" i trin 1-3 (i trin 4 står hvorfor i Så), og Så i trin 3 er delt: Så siger resultatet og "energi har masse", og "Hvad betyder E = mc²?" forklarer E som al energien i noget, der ligger stille. Opsamlingen siger ikke længere, at massen "er blevet til energi". I tegningen står uret i trin 3 under "‹ Hylden", og på telefonen står satellittens ur ikke længere oven i uret på jorden (trin 4). I Opdagelserne står "Hvorfor …?" nu bag sit spørgsmål på alle telefoner (`mereBagKnap`), ellers blev bogens lærred for lille på højkant.
-- Set trin for trin på 844×390 og 768×1024 (gæt, Så og "Hvorfor …?" åbnet). Faktatjek: 18 påstande, én rettet ([fakta-videnskabsfolk/faktatjek-b20.md](../fakta-videnskabsfolk/faktatjek-b20.md)).
+**Senest lavet (30. november 2026): B13 i myonernes trin i "Hvordan kan det ske?"** (det sidste kendte sted, fundet i B20 session 5):
+- **Scenen afslørede svaret:** Under gættet "Hvor mange når ned?" kørte bygen "Uden Einstein", så man så myonerne gå i stykker foroven, før man havde gættet. Nu står bygen øverst med urene på 0, til man har gættet (eller trykket "Næste ›"), og først så falder den (`sc3.gæt` i `js/kosmos/tidhvorfor.js`). Teksterne og fysikken er ikke ændret.
+- Testen `tid-forloeb2` tjekker, at bygen venter under gættet. Set på 844×390 og 768×1024 (gæt og Så, linjen ruller ikke).
 
 **Status "prøve"** (venter på prøven med sønnen, [guide-proeven.md](../guide-proeven.md)): **"Dit første atom"**. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 

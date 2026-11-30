@@ -13,7 +13,7 @@ import { gå } from '../sideknap.js';
 import { ROLIG, centrerVindue } from '../scene3d.js';
 import * as T from '../data/tid.js';
 import * as Lys from './lysur.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, tegnForløb, forløbTest, forløbVink } from '../forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, tegnForløb, forløbTest, forløbVink, forløbFase } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { HVORDAN_KAN_DET_SKE } from '../data/forloeb/tid.js'; // forløbet "Hvordan kan det ske?" (E4, forløb B)
 
@@ -233,8 +233,8 @@ export default {
     const sc2 = { fart: T.LYSUR_START, trekant: false, ur: Lys.nytUr(), sidst: null, vent: false, måler: false, målT: 0, uden: false, udenT: 0, trin4: false, målt: false, visUden: false };
     // Scene 3: kontakten (0-2), farten, bygens levetider (µs på myonens eget ur) og pladser, tiden i turen (µs på
     // Jorden, i "Set fra myonen" på myonens ur), fasen ('klem', 'zoom' eller 'løb'), og om den fælles sætning står
-    // (medSet: en hel byge er nede "Med Einstein", forløbets trin B5)
-    const sc3 = { tilstand: 1, fart: FARTER3.length - 1, liv: [], xs: [], t: 0, fase: 'løb', faseT: 0, hold: 0, fælles: true, medSet: false };
+    // (medSet: en hel byge er nede "Med Einstein", forløbets trin B5. gæt: i B5 står bygen øverst, til man har gættet)
+    const sc3 = { tilstand: 1, fart: FARTER3.length - 1, liv: [], xs: [], t: 0, fase: 'løb', faseT: 0, hold: 0, fælles: true, medSet: false, gæt: false };
     // Scene 4: farten (0 eller 1 i FARTER4), tiden siden blinket (L/c), og om forenden er ramt (så skifter underteksten)
     const sc4 = { fart: 1, t: 0, efter: false };
     // Scene 5: vendepunktet (lysår, år), om man trækker, "nu"-linjerne, "Spil rejsen" (T: år på Jorden) og advarslen
@@ -1097,6 +1097,7 @@ export default {
       sc2.målt = false;
       sc2.visUden = false;
       sc3.fælles = true; // den fælles sætning står, når man kommer til scene 3
+      sc3.gæt = false;
       forfra3();
       sc4.t = 0;
       sc4.efter = false;
@@ -1252,6 +1253,7 @@ export default {
             nyByge3(forløbsByge());
             sc3.medSet = false;
             sc3.fælles = false;
+            sc3.gæt = true;
             visTekst();
           },
           get knapper() {
@@ -1300,6 +1302,11 @@ export default {
           if (stoppet) visTekst();
           if (sc2.trin4 && !sc2.målt && målFærdig()) målLagt();
         } else if (aktiv === 2) {
+          // B5: Bygen venter øverst, til man har gættet, ellers viser tælleren "Nåede ned" svaret under gættet (B13)
+          if (sc3.gæt) {
+            if (kørerForløb() === HVORDAN_KAN_DET_SKE.id && forløbFase() === 'gæt') return;
+            sc3.gæt = false;
+          }
           if (skridt3(dt)) visTekst();
         } else if (aktiv === 3) {
           if (skridt4(dt)) visTekst();
@@ -1323,7 +1330,7 @@ export default {
         forløb: forløbTest(),
         startForløb: () => startForløbet(),
         kørerForløb: () => kørerForløb(),
-        forløbsscene: () => ({ vent1: sc1.vent, kast: sc1.kast, t1: sc1.t, vent2: sc2.vent, måler: sc2.måler, målT: sc2.målT, målt: sc2.målt, uden: sc2.uden, udenT: sc2.udenT, medSet: sc3.medSet }),
+        forløbsscene: () => ({ vent1: sc1.vent, kast: sc1.kast, t1: sc1.t, vent2: sc2.vent, måler: sc2.måler, målT: sc2.målT, målt: sc2.målt, uden: sc2.uden, udenT: sc2.udenT, medSet: sc3.medSet, gæt3: sc3.gæt }),
         scene: () => aktiv,
         højesteSet: () => højesteSet,
         lærred: () => {

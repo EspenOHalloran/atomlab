@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (30. november 2026): Himlens ur og Lige hurtigt for alle efter B20** ([planen](../../plan-b20-ture.md), session 8, den sidste: **Nu følger alle 19 ture B20**):
+- **Himlens ur:** Kortere Spørg i trin 2-4, gør med knappernes ord, og gættene i trin 3 og 4 står `alene` (linjen rullede på 844×390). "Hvorfor tænder en lampe så på et øjeblik?" (3). **Scenen afslørede svaret** i trin 3: Mærkerne med 36 og 46 minutter stod fremme under gættet. Nu står der "?", til glimtet er målt.
+- **Lige hurtigt for alle:** Kortere Spørg i trin 1, 2 og 4, et "Hvorfor …?" i trin 1-3 (i trin 4 står hvorfor i Så), og Så i trin 3 er delt: Så siger resultatet og "energi har masse", og "Hvad betyder E = mc²?" forklarer E som al energien i noget, der ligger stille. Opsamlingen siger ikke længere, at massen "er blevet til energi". I tegningen står uret i trin 3 under "‹ Hylden", og på telefonen står satellittens ur ikke længere oven i uret på jorden (trin 4). I Opdagelserne står "Hvorfor …?" nu bag sit spørgsmål på alle telefoner (`mereBagKnap`), ellers blev bogens lærred for lille på højkant.
+- Set trin for trin på 844×390 og 768×1024 (gæt, Så og "Hvorfor …?" åbnet). Faktatjek: 18 påstande, én rettet ([fakta-videnskabsfolk/faktatjek-b20.md](../../fakta-videnskabsfolk/faktatjek-b20.md)).
+
 **Senest lavet (30. november 2026): Saturns ører og Den nye stjerne efter B20** ([planen](../../plan-b20-ture.md), session 7):
 - **Saturns ører:** "Hvorfor ser vi ringen fra kanten?" (3: ringen vipper ikke, Saturn går rundt på 29½ år, senest på kant i 2025), gør med knappernes ord og mærket "Start" ved prikken (2), og gættene i trin 3 og 4 står `alene` (linjen rullede på 844×390). **Scenen afslørede svaret** i trin 4: Bunkerne af bogstaver stod fremme under "Hvordan viser han det, uden at røbe det?". Nu står Saturn uden arme ("Saturn, marts 1656") under gættet, og bunkerne kommer bagefter. Så i trin 4: resultat, hvorfor og navnet anagram.
 - **Den nye stjerne:** "Kig efter: …" er væk fra gør (tommelfingerens mærke står under tegningen), "Hvorfor hopper Månen, men ikke stjernen?" (3) og "Hvorfor ser han den fra siden, når den står lavt?" (4). Kortere Spørg med scenen i trin 2-5, gør med knappernes og mærkernes ord, og gættet i trin 4 står `alene`.
