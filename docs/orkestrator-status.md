@@ -24,11 +24,14 @@
 - **Tycho trin 2 og Betelgeuse (jeres go 20. november, "ret"):** Betelgeuse er ikke en indstilling (jeres ord), men en tur for sig, som Tychos bog linker til.
 - **Gennemgangen i Småting (jeres go 20. november):** Orkestratoren må fortsætte automatisk (hver time, højst to tunge ad gangen, én pr. spor). Stjerneovnen (G3) venter på go efter prøven, så Mars ekstra 4 (L2, en session på jeres pc). Grafik: G2 først, så Værkstedet (G3). L2 efter G2.
 
-## Fra prøven 1. december 2026 (næste opgaver, efter nulstillingen torsdag)
-Svarene står i [proeven-svar-2026-12.md](proeven-svar-2026-12.md). Kvantefysik forløb 1 og Rømer er godkendt. Kø:
-1. **Kvantefysik trin 5 ("Måleren"):** Så-teksten forklarer, hvorfor striberne forsvinder (Opus høj, /faktatjek).
-2. **Ild trin 3:** ét partnerbytte ad gangen med pause og markering, "Se det igen" (Opus høj). Knaldgassen: kun et let eftersyn.
-3. **Rømer:** status fra "prøve" til færdig. Kvantefysik forløb 2-3 og Ild 2 må nu planlægges (jeres go først).
+## Fra prøven 1. december 2026 (lavet samme aften)
+Svarene står i [proeven-svar-2026-12.md](proeven-svar-2026-12.md). Alle tre rettelser er lavet og merget 1. december 2026:
+1. **Kvantefysik trin 5 ("Måleren"):** PR #535. Så-teksten siger nu hvorfor (én bred bunke, ikke to, som E7 siger).
+2. **Ild trin 3:** PR #536. Fire bytter, ét ad gangen, med gul ring og "Se det igen". Knaldgassen efterset uden ændringer.
+3. **Rømer:** PR #537. Status fra "prøve" til færdig.
+- **Venter på jeres go:** Et link i knaldgassen "Tag 'Hvad brænder egentlig?' først" (kræver en lille ændring i `js/gaa.js` eller `js/forloeb.js`, se `docs/lige-nu/molekyler.md`). Kvantefysik forløb 2-3 og Ild 2 må planlægges, når I siger go.
+- **Nyt rødt:** `venus` fejler ét tjek (3,08° pr. døgn), også alene (under Åbne punkter, sporet Solsystemet).
+- Beskeder fra arbejdssessioner kan blive afvist af tilladelserne: tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`.
 
 ## Venter på jer
 - **Prøven med sønnen** ([guide-proeven.md](guide-proeven.md), ca. 28 punkter i Ikke afprøvet). Blokerer Ild 2, Kvantefysik forløb 2-3, SF3 og Mørkt stof MS1-MS4.
