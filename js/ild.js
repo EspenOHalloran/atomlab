@@ -128,7 +128,8 @@ export function lav() {
   $('ildKnaldgas').addEventListener('click', () => { lyd.klik(); vælgScene('knaldgas'); });
   // Knaldgassen (flyttet fra Molekyler): "‹ Tilbage til bordet" i dens panel
   lavKnaldgas({ tilbage: () => vælgScene('bord'), vært: 'ild', vindue: 'ildVindue' });
-  $('ildAtomIgen').addEventListener('click', () => { lyd.klik(); atomScene.nulstil(); visStyring(); });
+  $('ildAtomIgen').addEventListener('click', () => { lyd.klik(); atomScene.igen(); visStyring(); });
+  $('ildAtomForfra').addEventListener('click', () => { lyd.klik(); atomScene.nulstil(); visStyring(); });
   $('ildHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpIld').classList.remove('skjult'); });
   $('ildHjælpTur').addEventListener('click', () => {
     lyd.klik();
@@ -641,6 +642,7 @@ function visStyring() {
   $('ildTænd').hidden = !lys || brænder;
   $('ildAtomTekst').textContent = atomScene.fase() === 'færdig' ? ATOM_GØR.færdig : ATOM_GØR.klar;
   $('ildAtomIgen').hidden = atomScene.fase() !== 'færdig';
+  $('ildAtomForfra').hidden = atomScene.fase() !== 'færdig';
 }
 
 // Hvad højre panel skal vise lige nu
@@ -769,6 +771,10 @@ const DEL = {
         else vælgScene('atomer');
       }),
       færdig: () => scene === 'atomer' && atomScene.fase() === 'færdig',
+      // "Se det igen" (prøven 1. december 2026): byttene forfra, når de er set. Én knap, ikke én pr. bytte
+      get knapper() {
+        return scene === 'atomer' && atomScene.fase() !== 'klar' ? [{ id: 'igen', tekst: 'Se det igen', gør: () => { lyd.klik(); atomScene.igen(); } }] : [];
+      },
       visMig: () => {
         for (let i = 0; i < 3; i++) vent(i * VIS_O2, () => { if (atomScene.lægNæste()) lyd.proton(); });
       },
@@ -864,6 +870,8 @@ export function testAdgang() {
       tal: () => atomScene.tal(),
       molekyler: () => atomScene.molekyler(),
       navne: () => atomScene.navne(),
+      byt: () => atomScene.byt(),
+      igen: () => atomScene.igen(),
     },
     pause: () => pause.tilstand,
     sætPause: (t) => pause.sæt(t),

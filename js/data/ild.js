@@ -179,5 +179,5 @@ export const TÆLLER = (t) => `${t.C} kulstof · ${t.H} hydrogen · ${t.O} oxyge
 
 export const ATOM_GØR = {
   klar: 'Træk de tre oxygenmolekyler hen til stykket af stearinen, ét ad gangen.',
-  færdig: 'Færdig. Tryk "Igen" for at se det en gang til.',
+  færdig: 'Færdig. Tryk "Se det igen" for at se de fire bytter en gang til.',
 };

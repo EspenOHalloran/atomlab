@@ -10,7 +10,7 @@
 ## 2. Ild 1, "Hvad brænder egentlig?", og knaldgassen
 **Svar (ordret):** "a) ja b) ja en enkelt kommentar: når de bytter partnere i trin 3 så går det lidt hurtigt. kan man lave nogle stop eller sætte hastigheden ned? Hvad ville fungere bedst? Så man kan se hvilke partnere der byttes." Om knaldgassen: "umiddelbart ingen bemærkninger, men den er måske ikke helt så tilgængelig som 'hvad brænder egentlig' er blevet." Og bagefter: "det var egentlig fint, så du skal ikke ændre en masse. måske bare give det et eftersyn og se om der mangler noget."
 
-**Rettelse (venter, Opus høj):** Trin 3: ét bytte ad gangen, med en kort pause før hvert bytte, de to atomer, der bytter, lyser op, og det nye par står stille et øjeblik. "Se det igen" til sidst. Ikke en knap pr. bytte (mindre på skærmen). **Knaldgassen:** kun et let eftersyn mod "Hvad brænder egentlig?" (B20, opsamlingen, korte tekster), ingen store ændringer.
+**Rettelse (lavet 1. december 2026, se [lige-nu/molekyler.md](lige-nu/molekyler.md)):** Trin 3: ét bytte ad gangen, med en kort pause før hvert bytte, de to atomer, der bytter, lyser op, og det nye par står stille et øjeblik. "Se det igen" til sidst. Ikke en knap pr. bytte (mindre på skærmen). **Knaldgassen:** kun et let eftersyn mod "Hvad brænder egentlig?" (B20, opsamlingen, korte tekster), ingen store ændringer.
 
 ## 3. Rømer, "Himlens ur" og "Tæl lysets minutter"
 **Svar (ordret):** "den spiller. jeg synes det er rigtig godt."

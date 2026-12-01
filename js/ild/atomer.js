@@ -1,7 +1,8 @@
 // "Se atomerne" i Ild (luppen, drejebogen docs/drejebog-ild.md afsnit 3, trin 3): et lille stykke af en stearinkæde
 // i flammens kant (to kulstof og fire hydrogen, ethen) og tre oxygenmolekyler. Man trækker O₂ hen til stykket ét ad
-// gangen, som man trak hydrogen hen til oxygen i "Når atomer mødes". Ved det tredje bytter atomerne partnere og bliver
-// til 2 CO₂ og 2 H₂O med et glimt af varme: C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O. Ingen atomer forsvinder (12 før og 12 efter).
+// gangen, som man trak hydrogen hen til oxygen i "Når atomer mødes". Ved det tredje bytter atomerne partnere, ét nyt
+// molekyle ad gangen (fire bytter), og bliver til 2 CO₂ og 2 H₂O med et glimt af varme for hvert nyt molekyle:
+// C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O. Ingen atomer forsvinder (12 før og 12 efter).
 // Tegningen er MolekyleTegning fra js/molekyle3d.js (kemikernes farver og de delte elektronpar som i Molekyler).
 // Molekylerne ligger i skærmens plan (z = 0) og drejer kun om z, så man altid ser dem forfra.
 
@@ -39,14 +40,18 @@ const O2_ATOMER = [[6, 7], [8, 9], [10, 11]];
 const O2_START = [[-11.5, -5.6, 0.4], [11.2, -6.2, -0.5], [0.6, 10.6, 1.2]]; // x, y og vinkel
 const PLADSER = [[-7.05, 4.35], [7.05, 4.35], [0, -6.75]]; // hvor de lægger sig ved stykket (oppe til venstre, oppe til højre, under)
 const FANG = 11.25; // slippes O₂ så tæt på stykket (enheder), lægger det sig på en plads (et rundt mål)
-const REAKTION_TID = ROLIG ? 2.5 : 4.5; // sekunder (prøven 28. november 2026: før 1,5 s, for hurtigt til at følge)
-const BRYD = 0.22; // her i reaktionen (0-1) er de gamle bindinger brudt
-const BIND = 0.78; // her kommer de nye bindinger
+// Partnerbyttet: fire bytter, ét ad gangen (prøven 1. december 2026: det gik stadig for hurtigt, man kunne ikke se,
+// hvem der byttede). Hvert bytte: atomerne, der bytter, lyser op (BYT_PAUSE), slipper og flytter sammen (BYT_FLYT),
+// og det nye molekyle står stille med sit navn og et glimt af varme (BYT_STÅ). I alt ca. 13 s (ca. 7 s med ROLIG).
+const BYT_PAUSE = ROLIG ? 0.5 : 0.8;
+const BYT_FLYT = ROLIG ? 0.8 : 1.4;
+const BYT_STÅ = ROLIG ? 0.5 : 1.0;
+const BYT_LÆNGDE = BYT_PAUSE + BYT_FLYT + BYT_STÅ;
 // Navnene på molekylerne. Før reaktionen står de på stykket og på de frie O₂, mens man trækker (prøven 28. november 2026:
 // sønnen vidste ikke, hvad oxygen og stearin var). Et O₂, der ligger på plads, mister sit navn, så der ikke er for mange.
 export const NAVN = { ethen: 'Stearin fra lyset', o2: 'O₂: oxygen (ilt)', co2: 'CO₂', vand: 'H₂O (vand)' };
-// De tre dele af partnerbyttet, som en lille tekst over atomerne, mens det sker
-export const BYT = ['1. Atomerne slipper', '2. Nye partnere', '3. Varme!'];
+// Teksten over atomerne under byttet nr. n (1-4): før og mens atomerne flytter, og når det nye molekyle står stille
+export const BYT = { bytter: (n) => `Bytte ${n} af 4`, varme: 'Varme!' };
 // Efter reaktionen: hvert produkt, dets atomer (numrene) i skabelonens rækkefølge, og hvor det ender
 const PRODUKTER = [
   { slags: 'co2', navn: NAVN.co2, atomer: (o) => [o[0][0], 0, o[2][0]], plads: [-8.5, 4.2], ud: [-0.7, 0.35] },
@@ -54,6 +59,9 @@ const PRODUKTER = [
   { slags: 'vand', navn: NAVN.vand, atomer: (o) => [o[0][1], 2, 3], plads: [-6, -6], ud: [-0.5, -0.5] },
   { slags: 'vand', navn: NAVN.vand, atomer: (o) => [o[1][0], 4, 5], plads: [6, -6], ud: [0.5, -0.5] },
 ];
+// Byttenes rækkefølge (numre i PRODUKTER): vand til venstre, CO₂ til venstre, vand til højre og CO₂ til højre. Vandet
+// tager først hydrogenet fra kulstoffet, så kulstoffet er frit, når det får sine to oxygen
+const ORDEN = [2, 0, 3, 1];
 export const ATOM_KASSE = [14.5, 12]; // halv bredde og højde (enheder), som scenen skal kunne ses i
 
 const glat = (t) => t * t * (3 - 2 * t);
@@ -68,12 +76,26 @@ export function lavAtomScene() {
   glimt.visible = false;
   glimt.renderOrder = 9;
   gruppe.add(glimt);
+  // En blød, gul ring bag de atomer, der bytter (højst tre i et nyt molekyle), så man kan se, hvem der bytter, også
+  // uden glød (prøven 1. december 2026)
+  const ringTekstur = lavPrikTekstur(true);
+  const ringe = [0, 1, 2].map(() => {
+    const r = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTekstur, color: new THREE.Color(1.6, 1.3, 0.35), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    r.visible = false;
+    r.renderOrder = 8;
+    r.scale.setScalar(4.2);
+    gruppe.add(r);
+    return r;
+  });
 
   // Molekylerne: { slags, idx (atomernes numre), pos, vinkel, drej, v }
   let molekyler = [];
   let o2 = []; // de tre O₂ (molekyler), og hvilken plads de har (-1 = fri)
   let fase = 'klar'; // 'klar' → 'reagerer' → 'færdig'
-  let rt = 0; // tiden i reaktionen
+  let rt = 0; // tiden i reaktionen (sekunder)
+  let gamle = []; // molekylerne før byttet (stykket og de tre O₂), så det kan ses igen
+  let byt = { nr: 0, del: '' }; // byttet lige nu (1-4) og delen: 'pause', 'flyt' eller 'står'
+  const taget = new Array(12).fill(false); // atomet har sluppet sine gamle partnere
   let tid = 0;
   let træk = null; // { m, forskyd } mens et O₂ trækkes
   let lagt = 0; // så mange O₂ ligger ved stykket
@@ -95,7 +117,11 @@ export function lavAtomScene() {
     rt = 0;
     træk = null;
     lagt = 0;
+    gamle = [];
+    byt = { nr: 0, del: '' };
+    taget.fill(false);
     glimt.visible = false;
+    for (const r of ringe) r.visible = false;
     const ethen = molekyle('ethen', [0, 1, 2, 3, 4, 5], 0, 0, 0);
     ethen.drej = 0;
     o2 = O2_ATOMER.map((idx, i) => {
@@ -106,7 +132,7 @@ export function lavAtomScene() {
     });
     molekyler = [ethen, ...o2];
     produkter = [];
-    for (const a of atomer) a.lys = 0;
+    for (const a of atomer) { a.lys = 0; a.stor = false; }
     placér();
   }
 
@@ -121,14 +147,17 @@ export function lavAtomScene() {
     }
   }
 
-  function bindingerOgPar(liste) {
-    tegneBånd.length = 0;
-    tegneRet.length = 0;
+  // med: kun bindinger og frie par for de atomer, hvor med(atomets nummer) er sandt
+  function bindingerOgPar(liste, med = null, ryd = true) {
+    if (ryd) {
+      tegneBånd.length = 0;
+      tegneRet.length = 0;
+    }
     for (const m of liste) {
       const sk = SKABELON[m.slags];
-      for (const [a, b, orden] of sk.bånd) tegneBånd.push({ a: m.idx[a], b: m.idx[b], orden });
+      for (const [a, b, orden] of sk.bånd) if (!med || (med(m.idx[a]) && med(m.idx[b]))) tegneBånd.push({ a: m.idx[a], b: m.idx[b], orden });
       const c = Math.cos(m.vinkel), s = Math.sin(m.vinkel);
-      for (const [k, x, y] of sk.frie) tegneRet.push({ atom: m.idx[k], v: [x * c - y * s, x * s + y * c, 0], slags: 'frit' });
+      for (const [k, x, y] of sk.frie) if (!med || med(m.idx[k])) tegneRet.push({ atom: m.idx[k], v: [x * c - y * s, x * s + y * c, 0], slags: 'frit' });
     }
   }
 
@@ -147,6 +176,9 @@ export function lavAtomScene() {
   function startReaktion() {
     fase = 'reagerer';
     rt = 0;
+    gamle = molekyler;
+    byt = { nr: 1, del: 'pause' };
+    taget.fill(false);
     for (const a of atomer) a.lys = 0;
     // O₂ efter pladsen (0 oppe til venstre, 1 oppe til højre, 2 under), så hvert O₂ bliver delt mellem to nye molekyler
     const efterPlads = [0, 1, 2].map((p) => o2.find((m) => m.plads === p).idx);
@@ -188,26 +220,61 @@ export function lavAtomScene() {
       placér();
       bindingerOgPar(molekyler);
     } else if (fase === 'reagerer') {
-      // Partnerbyttet i tre dele, så man kan følge det (prøven 28. november 2026: det gik for hurtigt):
-      // 1) de gamle bindinger strækkes og brydes, 2) de løse atomer flytter hen til deres nye partnere, 3) de nye
-      // bindinger kommer, og der kommer et glimt af varme (varmen kommer, når de nye bindinger dannes).
-      rt += dt / REAKTION_TID;
-      const flyt = glat(Math.min(1, Math.max(0, (rt - BRYD) / (BIND - BRYD + 0.08))));
-      const stræk = Math.sin(Math.PI * Math.min(1, rt / (BIND + 0.05))) * 0.9; // atomerne glider lidt fra hinanden
-      atomer.forEach((a, i) => {
-        a.p.lerpVectors(fra[i], til[i], flyt).addScaledVector(ud[i], stræk);
-        a.lys = 0.55 * Math.max(0, Math.min(1, (rt - BRYD * 0.5) / 0.1, (BIND + 0.15 - rt) / 0.1));
+      // Ét bytte ad gangen (ORDEN): 1) atomerne, der skal blive til det nye molekyle, lyser op, 2) de slipper deres
+      // gamle partnere (bindingerne forsvinder) og flytter sammen, 3) de nye bindinger kommer med et glimt af varme
+      // (varmen kommer, når de nye bindinger dannes), og det nye molekyle står stille med sit navn.
+      rt += dt;
+      const n = Math.min(ORDEN.length - 1, Math.floor(rt / BYT_LÆNGDE)); // byttet (0-3)
+      const t = rt - n * BYT_LÆNGDE; // tiden i byttet
+      byt.nr = n + 1;
+      byt.del = t < BYT_PAUSE ? 'pause' : t < BYT_PAUSE + BYT_FLYT ? 'flyt' : 'står';
+      const lavet = []; // de nye molekyler, der har deres bindinger
+      ORDEN.forEach((j, q) => {
+        const m = produkter[j];
+        if (q < n || (q === n && byt.del === 'står')) lavet.push(m);
+        for (const i of m.idx) {
+          const a = atomer[i];
+          taget[i] = q < n || (q === n && byt.del !== 'pause');
+          if (q < n) {
+            a.p.copy(til[i]);
+            a.lys = 0;
+          } else if (q > n) {
+            a.p.copy(fra[i]);
+            a.lys = 0;
+          } else if (byt.del === 'pause') {
+            a.p.copy(fra[i]);
+            a.lys = Math.min(1, t / 0.3);
+          } else if (byt.del === 'flyt') {
+            const f = (t - BYT_PAUSE) / BYT_FLYT;
+            a.p.lerpVectors(fra[i], til[i], glat(f)).addScaledVector(ud[i], Math.sin(Math.PI * f) * 0.9);
+            a.lys = 1;
+          } else {
+            a.p.copy(til[i]);
+            a.lys = Math.max(0, 1 - (t - BYT_PAUSE - BYT_FLYT) / BYT_STÅ);
+          }
+          a.stor = a.lys > 0.3; // de atomer, der bytter, lyser op og er lidt større
+        }
       });
-      bindingerOgPar(rt < BRYD ? molekyler : rt < BIND ? [] : produkter);
-      const g = Math.max(0, 1 - Math.abs(rt - (BIND + 0.08)) / 0.16);
+      produkter[ORDEN[n]].idx.forEach((i, k) => {
+        ringe[k].visible = atomer[i].lys > 0.02;
+        ringe[k].position.copy(atomer[i].p);
+        ringe[k].material.opacity = 0.55 * atomer[i].lys;
+      });
+      // De gamle bindinger mellem atomer, der ikke har byttet endnu, og de nye molekylers
+      bindingerOgPar(gamle, (i) => !taget[i]);
+      bindingerOgPar(lavet, null, false);
+      const g = Math.max(0, 1 - Math.abs(t - BYT_PAUSE - BYT_FLYT - 0.1) / 0.4);
       glimt.visible = g > 0;
-      glimt.scale.setScalar(4 + 14 * g);
+      glimt.position.copy(produkter[ORDEN[n]].pos);
+      glimt.scale.setScalar(3 + 10 * g);
       glimt.material.opacity = g;
-      if (rt >= 1) {
+      if (rt >= ORDEN.length * BYT_LÆNGDE) {
         fase = 'færdig';
+        byt = { nr: 0, del: '' };
         molekyler = produkter;
         glimt.visible = false;
-        for (const a of atomer) a.lys = 0;
+        for (const r of ringe) r.visible = false;
+        for (const a of atomer) { a.lys = 0; a.stor = false; }
       }
     } else {
       // De nye molekyler driver langsomt væk (de er varme) og bremser
@@ -227,7 +294,14 @@ export function lavAtomScene() {
     }
     navne.length = 0;
     if (fase === 'færdig') molekyler.forEach((m, i) => navne.push({ tekst: m.navn, p: navnPos[i].copy(m.pos).add(tV2.set(0, m.slags === 'vand' ? 2.6 : 2.4, 0)) }));
-    else if (fase === 'reagerer') navne.push({ tekst: BYT[rt < BRYD ? 0 : rt < BIND ? 1 : 2], p: navnPos[0].set(0, 9.2, 0) });
+    else if (fase === 'reagerer') {
+      navne.push({ tekst: byt.del === 'står' ? BYT.varme : BYT.bytter(byt.nr), p: navnPos[0].set(0, 9.2, 0) });
+      // De nye molekyler får deres navn, når bindingerne er kommet
+      ORDEN.slice(0, byt.del === 'står' ? byt.nr : byt.nr - 1).forEach((j, q) => {
+        const m = produkter[j];
+        navne.push({ tekst: m.navn, p: navnPos[q + 1].copy(m.pos).add(tV2.set(0, m.slags === 'vand' ? 2.6 : 2.4, 0)) });
+      });
+    }
     else if (fase === 'klar') {
       navne.push({ tekst: NAVN.ethen, p: navnPos[0].set(0, 4.3, 0) });
       o2.forEach((m, i) => {
@@ -286,6 +360,15 @@ export function lavAtomScene() {
       const m = o2.find((x) => x.plads < 0 && træk?.m !== x);
       return m ? læg(m) : false;
     },
+    // "Se det igen": byttet forfra fra de tre O₂ på deres pladser
+    igen() {
+      if (fase === 'klar' || !gamle.length) return false;
+      molekyler = gamle;
+      placér();
+      startReaktion();
+      return true;
+    },
+    byt: () => ({ ...byt, lyser: atomer.filter((a) => a.lys > 0.3).length }),
     trækker: () => Boolean(træk),
     lagt: () => lagt,
     fase: () => fase,
