@@ -76,6 +76,16 @@ export function lavAtomScene() {
   glimt.visible = false;
   glimt.renderOrder = 9;
   gruppe.add(glimt);
+  // En blød, gul ring bag de atomer, der bytter (højst tre i et nyt molekyle), så man kan se, hvem der bytter, også
+  // uden glød (prøven 1. december 2026)
+  const ringe = [0, 1, 2].map(() => {
+    const r = new THREE.Sprite(new THREE.SpriteMaterial({ map: lavPrikTekstur(true), color: new THREE.Color(1.6, 1.3, 0.35), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    r.visible = false;
+    r.renderOrder = 8;
+    r.scale.setScalar(4.2);
+    gruppe.add(r);
+    return r;
+  });
 
   // Molekylerne: { slags, idx (atomernes numre), pos, vinkel, drej, v }
   let molekyler = [];
@@ -110,6 +120,7 @@ export function lavAtomScene() {
     byt = { nr: 0, del: '' };
     taget.fill(false);
     glimt.visible = false;
+    for (const r of ringe) r.visible = false;
     const ethen = molekyle('ethen', [0, 1, 2, 3, 4, 5], 0, 0, 0);
     ethen.drej = 0;
     o2 = O2_ATOMER.map((idx, i) => {
@@ -120,7 +131,7 @@ export function lavAtomScene() {
     });
     molekyler = [ethen, ...o2];
     produkter = [];
-    for (const a of atomer) a.lys = 0;
+    for (const a of atomer) { a.lys = 0; a.stor = false; }
     placér();
   }
 
@@ -230,16 +241,22 @@ export function lavAtomScene() {
             a.lys = 0;
           } else if (byt.del === 'pause') {
             a.p.copy(fra[i]);
-            a.lys = 0.7 * Math.min(1, t / 0.3);
+            a.lys = Math.min(1, t / 0.3);
           } else if (byt.del === 'flyt') {
             const f = (t - BYT_PAUSE) / BYT_FLYT;
             a.p.lerpVectors(fra[i], til[i], glat(f)).addScaledVector(ud[i], Math.sin(Math.PI * f) * 0.9);
-            a.lys = 0.7;
+            a.lys = 1;
           } else {
             a.p.copy(til[i]);
-            a.lys = 0.7 * Math.max(0, 1 - (t - BYT_PAUSE - BYT_FLYT) / BYT_STÅ);
+            a.lys = Math.max(0, 1 - (t - BYT_PAUSE - BYT_FLYT) / BYT_STÅ);
           }
+          a.stor = a.lys > 0.3; // de atomer, der bytter, lyser op og er lidt større
         }
+      });
+      produkter[ORDEN[n]].idx.forEach((i, k) => {
+        ringe[k].visible = atomer[i].lys > 0.02;
+        ringe[k].position.copy(atomer[i].p);
+        ringe[k].material.opacity = 0.55 * atomer[i].lys;
       });
       // De gamle bindinger mellem atomer, der ikke har byttet endnu, og de nye molekylers
       bindingerOgPar(gamle, (i) => !taget[i]);
@@ -254,7 +271,8 @@ export function lavAtomScene() {
         byt = { nr: 0, del: '' };
         molekyler = produkter;
         glimt.visible = false;
-        for (const a of atomer) a.lys = 0;
+        for (const r of ringe) r.visible = false;
+        for (const a of atomer) { a.lys = 0; a.stor = false; }
       }
     } else {
       // De nye molekyler driver langsomt væk (de er varme) og bremser
