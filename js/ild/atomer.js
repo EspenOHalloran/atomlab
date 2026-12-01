@@ -78,8 +78,9 @@ export function lavAtomScene() {
   gruppe.add(glimt);
   // En blød, gul ring bag de atomer, der bytter (højst tre i et nyt molekyle), så man kan se, hvem der bytter, også
   // uden glød (prøven 1. december 2026)
+  const ringTekstur = lavPrikTekstur(true);
   const ringe = [0, 1, 2].map(() => {
-    const r = new THREE.Sprite(new THREE.SpriteMaterial({ map: lavPrikTekstur(true), color: new THREE.Color(1.6, 1.3, 0.35), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const r = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTekstur, color: new THREE.Color(1.6, 1.3, 0.35), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     r.visible = false;
     r.renderOrder = 8;
     r.scale.setScalar(4.2);
@@ -225,7 +226,8 @@ export function lavAtomScene() {
       rt += dt;
       const n = Math.min(ORDEN.length - 1, Math.floor(rt / BYT_LÆNGDE)); // byttet (0-3)
       const t = rt - n * BYT_LÆNGDE; // tiden i byttet
-      byt = { nr: n + 1, del: t < BYT_PAUSE ? 'pause' : t < BYT_PAUSE + BYT_FLYT ? 'flyt' : 'står' };
+      byt.nr = n + 1;
+      byt.del = t < BYT_PAUSE ? 'pause' : t < BYT_PAUSE + BYT_FLYT ? 'flyt' : 'står';
       const lavet = []; // de nye molekyler, der har deres bindinger
       ORDEN.forEach((j, q) => {
         const m = produkter[j];
