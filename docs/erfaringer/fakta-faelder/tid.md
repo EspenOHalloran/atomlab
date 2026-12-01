@@ -47,6 +47,7 @@
 *Kvantefysik (13. november 2026). Kilderne og "skriv i stedet" står i [fakta-kvantefysik.md](../../fakta-kvantefysik.md) afsnit 7.*
 - "Partiklen er to steder på én gang." Ingen måling har fundet en partikel to steder. Skriv "Bølgen breder sig over begge veje. Partiklen bliver altid fundet ét sted".
 - "Observatøren er en bevidsthed" og "elektronen ved, at vi kigger." At måle er, at noget (lys, luft, en måler) mærker, hvilken vej partiklen tog. Varme C₇₀-molekyler mister striberne helt af sig selv (Hackermüller m.fl. 2004).
+- "Med måler giver elektronerne to striber, som kuglerne." Hver kommer kun gennem én sprække, men bølgen breder sig bag den smalle sprække, så de to bunker ligger oven i hinanden som én bred (E7 afsnit 3 punkt 1). Sig hvorfor striberne forsvinder, ikke kun at de gør (prøven 1. december 2026).
 - "Sammenfiltring sender beskeder hurtigere end lyset." Svarene passer sammen, men hvert svar er tilfældigt, og man kan ikke bestemme sit eget.
 - "Kvantecomputeren prøver alle svar på én gang." Den får de forkerte svar til at udslukke hinanden (interferens), og kun for få slags opgaver. Og "en qubit er 0 og 1 på samme tid": Den er en pil med en bestemt retning, og en måling giver 0 eller 1.
 - "Atomer har været i superposition over en halv meter" (Kasevich' hold, Nature 528, 530, 2015, 54 cm) er omstridt: Stamper-Kurn m.fl. (Nature 2016, arXiv:1607.01454) mener, at striberne kun passer med, men ikke beviser, en superposition. Skriv "meldte" og "andre forskere mener ikke, at det er bevist" (to steder, 22. november 2026).

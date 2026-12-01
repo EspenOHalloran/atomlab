@@ -30,8 +30,8 @@ const ider = new Set(ORDBOG.map((o) => o.id));
 const mangler = STRIBER.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has(id));
 const så5 = STRIBER.trin[4].så;
 const trin6 = STRIBER.trin[5];
-tjek('teksterne: 6 trin og "Det så du", højst to sætninger i hver tekst (også gættets "efter" med instruksen), ordene står i Ordbogen, trin 5 siger "de mørke striber er væk" og ikke "som kuglerne", og vejenes kort og ord findes',
-  STRIBER.trin.length === 6 && !lange.length && !langeMere.length && !mangler.length && /mørke striber væk/.test(så5) && !/kugle/i.test(så5)
+tjek('teksterne: 6 trin og "Det så du", højst to sætninger i hver tekst (også gættets "efter" med instruksen), ordene står i Ordbogen, trin 5 siger "de mørke striber er væk" og hvorfor (ingen anden bølge), ikke "som kuglerne", og mere siger "én bred bunke", og vejenes kort og ord findes',
+  STRIBER.trin.length === 6 && !lange.length && !langeMere.length && !mangler.length && /mørke striber væk/.test(så5) && !/kugle/i.test(så5) && /ingen anden bølge/.test(så5) && /én bred bunke/.test(STRIBER.trin[4].mere ?? '')
   && sætninger(STRIBER.kernesætning) === 2 && FORLØB.includes(STRIBER) && HVORFOR.kvanteKigger?.svar && HVORFOR.kvanteToSteder?.svar && ider.has('foton'),
   JSON.stringify({ lange, mangler }));
 // "To steder på én gang?" (22. november 2026): trin 5 har jeres gæt, og trin 6 siger, at bølgen går gennem begge, men
