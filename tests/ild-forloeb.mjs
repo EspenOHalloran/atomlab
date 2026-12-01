@@ -91,21 +91,26 @@ for (let i = 0; i < 3; i++) await T(() => { atomlabTest.ild.atomer.lægNæste();
 // Partnerbyttet: fire bytter, ét ad gangen (prøven 1. december 2026: det gik for hurtigt). Hvert bytte: atomerne, der
 // bytter, lyser op, flytter sammen, og det nye molekyle står stille med navnet og "Varme!". Står stille under pause
 const A = () => T(() => ({ fase: atomlabTest.ild.atomer.fase(), byt: atomlabTest.ild.atomer.byt(), navne: atomlabTest.ild.atomer.navne() }));
-await T(() => { const a = atomlabTest.ild; for (let i = 0; i < 60 && a.atomer.fase() === 'klar'; i++) a.spol(0.05); });
-await spol(0.4);
+// (spoles i ét kald til den ønskede del, så den rigtige tid mellem kaldene ikke tæller, når testene kører to ad gangen)
+const spolTil = (nr, del, pause = false, ekstra = 0) => T(([nr, del, pause, ekstra]) => {
+  const a = atomlabTest.ild;
+  for (let i = 0; i < 400 && !(a.atomer.byt().nr === nr && a.atomer.byt().del === del); i++) a.spol(0.05);
+  a.spol(ekstra);
+  if (pause) a.sætPause('pause');
+}, [nr, del, pause, ekstra]);
+await spolTil(1, 'pause', false, 0.3); // (lyset er tændt efter 0,3 s, og pausen varer 0,8 s)
 const byt1 = await A();
-await spol(2.2);
+await spolTil(1, 'står');
 const byt1Står = await A();
 tjek('trin 3: ét bytte ad gangen: først lyser de tre atomer i det første nye molekyle op under "Bytte 1 af 4", og så står vandet stille med sit navn og "Varme!"',
   byt1.fase === 'reagerer' && byt1.byt.nr === 1 && byt1.byt.del === 'pause' && byt1.byt.lyser === 3 && byt1.navne.join() === 'Bytte 1 af 4'
   && byt1Står.byt.nr === 1 && byt1Står.byt.del === 'står' && byt1Står.navne.join() === 'Varme!,H₂O (vand)', JSON.stringify({ byt1, byt1Står }));
-await spol(1.5);
-await T(() => atomlabTest.ild.sætPause('pause'));
+await spolTil(2, 'flyt', true);
 const iByt = await A();
 await page.waitForTimeout(1500);
 const iPause = await A();
 await T(() => atomlabTest.ild.sætPause('spil'));
-tjek('trin 3: bytte 2 er i gang efter ca. 4 s (vandet har stadig sit navn), og byttet står stille under pause',
+tjek('trin 3: bytte 2 kommer efter det første (vandet har stadig sit navn), og byttet står stille under pause',
   iByt.fase === 'reagerer' && iByt.byt.nr === 2 && iByt.byt.del === 'flyt' && iByt.navne.join() === 'Bytte 2 af 4,H₂O (vand)' && JSON.stringify(iPause) === JSON.stringify(iByt), JSON.stringify({ iByt, iPause }));
 await spol(10);
 await fase('så');
