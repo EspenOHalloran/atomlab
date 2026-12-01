@@ -16,7 +16,7 @@
 - Han: Tager turen uden hjælp og finder selv ud af at føre tændstikken ind i røgen.
 - Kig efter: Ses duggen på skeen tydeligt? Læser han "O₂: oxygen (ilt)" og tælleren? Ved han, hvornår knaldgas-øvelsen er slut ("4 vandmolekyler ✓")? Hjælper skiltene, eller er der for meget på skærmen?
 
-**3. Rømer** (Opdagelserne, status prøve, R3 venter)
+**3. Rømer** (Opdagelserne) **Prøvet 1. december 2026: "den spiller." Bogen er færdig** ([proeven-svar-2026-12.md](proeven-svar-2026-12.md) punkt 3)
 - Åbn: Rømers bog, "Begynd", så "Tæl lysets minutter".
 - Han: Trækker Jorden rundt om Solen med fingeren og tæller perlerne.
 - Kig efter: Ser han Io slukke (første wow)? Forstår han de 36 og 46 minutter? Er "Fig. 11" skarp nok i tidsskriftet?
