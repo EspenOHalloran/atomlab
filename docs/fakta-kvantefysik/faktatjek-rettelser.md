@@ -22,3 +22,19 @@
 **Kilder:** [OpenStax University Physics 3, afsnit 3.1](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference) og [3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference) (kun søgeresultatet er læst, formlerne er standardstof), [Physics Classroom: Ripple Tank](https://www.physicsclassroom.com/interactive/sounds-waves/ripple-tank/notes) og [University of Maryland: Two-source interference](https://www.physics.umd.edu/perg/OSTutorials/12_Two_Source_Interference/TwoSource%20Tut.pdf) (søgeresultatet).
 
 **Resultat:** To rettelser (titlerne for molekyler og klumper, og venstre og højre i "Ærligt talt"). Ingen nye fagord: "interferens" står i Ordbogen. Én ny fælde i [fakta-faelder.md](../erfaringer/fakta-faelder.md) (Kvantefysik): "én ad gangen" om molekyler og klumper.
+
+## Rettelse 1 efter prøven 1. december 2026: hvorfor striberne forsvinder i trin 5
+
+*Sønnen: "i trin 3 giver det striber. i trin 5 skyder vi også en ad gangen, men nu er det prikker og ikke striber" ([proeven-svar-2026-12.md](../proeven-svar-2026-12.md) punkt 1). Så siger nu hvorfor (en anden bølge at slukke med mangler), og "Hvorfor ikke to striber som kuglerne?" (mere) svarer på det, barnet vil forvente. Tjekket af Opus (høj) selv (7 påstande). Feynmans afsnit 1-6 kunne ikke åbnes (heller ikke en pdf-kopi), kun søgeresultater.*
+
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| "Så kommer den kun videre derfra" (fra den sprække, hvor måleren fandt den) | OK, forenklet | Faktagrundlaget afsnit 1: Med måler er mønstret summen af de to enkelte mønstre. Feynman III, 1-6 (kun søgeresultater): Ses elektronen ved et hul, forsvinder interferensen. Siger kun det målte, ikke hvad bølgen "gør" (fortolkning, afsnit 1), og intet om at nogen kigger (fælden "observatøren") |
+| Mere: "Hver elektron kommer gennem én sprække, som kuglerne i trin 1" | OK | Sammenligner kun, at hver kommer gennem én sprække. Mønstret sammenlignes ikke (E7 afsnit 3 punkt 1), og næste sætning siger det modsatte om mønstret. Så nævner ikke kuglerne (testen `kvante-forloeb` holder øje) |
+| "der er ingen anden bølge at slukke med: De mørke striber er væk" | OK | Samme forklaring som trin 4 (tjekket 28. november ovenfor) |
+| "det er, som da du lukkede en sprække i trin 4" | OK | I spillet er mønstret med måler og med én sprække det samme (`intensitet` i js/data/kvante.js: kun sinc²). I virkeligheden summen af de to enkelte mønstre |
+| "Kuglerne fløj lige ud og gav to smalle striber" | OK | Trin 1 i spillet ("To striber, én bag hver sprække") |
+| "elektronens bølge breder sig ud bag den smalle sprække" | OK | Bøjning ved en smal sprække. I spillet ligger den første mørke stribe for én sprække ved sinθ = λ/a = 0,70 |
+| "så de to bunker ligger oven i hinanden som én bred bunke" | OK | E7 afsnit 3 punkt 1 og Bach m.fl. 2013 (62 nm brede sprækker, 272 nm imellem, fra hukommelsen i faktagrundlaget): Bunkerne kan ikke skilles ad |
+
+**Resultat:** Ingen rettelser. Ingen nye fagord. Ny fælde: "Med måler bliver det to striber som kuglerne".
