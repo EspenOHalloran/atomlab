@@ -1,7 +1,7 @@
 // Ild, turen "Hvad brænder egentlig?" (forløb 1, drejebogen i docs/drejebog-ild.md, afsnit 3): teksterne holder
 // skabelonens grænser og ordene står i Ordbogen, turen starter første gang med linket til "Når atomer mødes", trin 1
 // (lyset pustes ud, tændstikken i røgen tænder det gennem røgen, og et tryk på vægen giver et vink), trin 2 (skeen dugger),
-// trin 3 (luppen: 12 atomer før og efter, tælleren), trin 4 (kredsløbet og pustet), "Det så du" med kernesætningen og
+// trin 3 (luppen: fire bytter ét ad gangen, "Se det igen", 12 atomer før og efter, tælleren), trin 4 (kredsløbet og pustet), "Det så du" med kernesætningen og
 // tre veje, ✓ i "Din fremgang", "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -88,16 +88,36 @@ const førNavne = await T(() => atomlabTest.ild.atomer.navne());
 tjek('trin 3: navnene står på stearinen og de tre O₂, mens man trækker (prøven 28. november 2026)',
   førNavne.filter((n) => n === NAVN.o2).length === 3 && førNavne.includes(NAVN.ethen), JSON.stringify(førNavne));
 for (let i = 0; i < 3; i++) await T(() => { atomlabTest.ild.atomer.lægNæste(); atomlabTest.ild.spol(1); });
-// Partnerbyttet tager ca. 4,5 s i tre dele og står stille under pause (prøven 28. november 2026: det gik for hurtigt)
-await T(() => { const a = atomlabTest.ild; for (let i = 0; i < 60 && a.atomer.fase() === 'klar'; i++) a.spol(0.05); a.spol(1.5); a.sætPause('pause'); });
-const iByt = await T(() => ({ fase: atomlabTest.ild.atomer.fase(), navne: atomlabTest.ild.atomer.navne() }));
+// Partnerbyttet: fire bytter, ét ad gangen (prøven 1. december 2026: det gik for hurtigt). Hvert bytte: atomerne, der
+// bytter, lyser op, flytter sammen, og det nye molekyle står stille med navnet og "Varme!". Står stille under pause
+const A = () => T(() => ({ fase: atomlabTest.ild.atomer.fase(), byt: atomlabTest.ild.atomer.byt(), navne: atomlabTest.ild.atomer.navne() }));
+await T(() => { const a = atomlabTest.ild; for (let i = 0; i < 60 && a.atomer.fase() === 'klar'; i++) a.spol(0.05); });
+await spol(0.4);
+const byt1 = await A();
+await spol(2.2);
+const byt1Står = await A();
+tjek('trin 3: ét bytte ad gangen: først lyser de tre atomer i det første nye molekyle op under "Bytte 1 af 4", og så står vandet stille med sit navn og "Varme!"',
+  byt1.fase === 'reagerer' && byt1.byt.nr === 1 && byt1.byt.del === 'pause' && byt1.byt.lyser === 3 && byt1.navne.join() === 'Bytte 1 af 4'
+  && byt1Står.byt.nr === 1 && byt1Står.byt.del === 'står' && byt1Står.navne.join() === 'Varme!,H₂O (vand)', JSON.stringify({ byt1, byt1Står }));
+await spol(1.5);
+await T(() => atomlabTest.ild.sætPause('pause'));
+const iByt = await A();
 await page.waitForTimeout(1500);
-const iPause = await T(() => ({ fase: atomlabTest.ild.atomer.fase(), navne: atomlabTest.ild.atomer.navne() }));
+const iPause = await A();
 await T(() => atomlabTest.ild.sætPause('spil'));
-tjek('trin 3: partnerbyttet er stadig i gang efter 1,5 s, viser "2. Nye partnere" og står stille under pause',
-  iByt.fase === 'reagerer' && /Nye partnere/.test(iByt.navne.join()) && JSON.stringify(iPause) === JSON.stringify(iByt), JSON.stringify({ iByt, iPause }));
-await spol(4);
+tjek('trin 3: bytte 2 er i gang efter ca. 4 s (vandet har stadig sit navn), og byttet står stille under pause',
+  iByt.fase === 'reagerer' && iByt.byt.nr === 2 && iByt.byt.del === 'flyt' && iByt.navne.join() === 'Bytte 2 af 4,H₂O (vand)' && JSON.stringify(iPause) === JSON.stringify(iByt), JSON.stringify({ iByt, iPause }));
+await spol(10);
 await fase('så');
+// "Se det igen" står i linjen under Så (én knap, ikke én pr. bytte) og viser byttene forfra
+const igenKnap = await page.$$eval('#ild .fl-handling', (l) => l.map((x) => x.textContent));
+await page.click('#ild .fl-handling[data-knap="igen"]');
+const igen = await A();
+await spol(14);
+const igenSlut = await T(() => ({ fase: atomlabTest.ild.atomer.fase(), m: atomlabTest.ild.atomer.molekyler(), forløb: atomlabTest.ild.forløb.fase() }));
+tjek('trin 3: "Se det igen" står alene i linjen under Så, viser byttene forfra fra bytte 1 og ender igen med 2 CO₂ og 2 H₂O',
+  igenKnap.join() === 'Se det igen' && igen.fase === 'reagerer' && igen.byt.nr === 1 && igenSlut.fase === 'færdig' && igenSlut.m.sort().join() === 'co2,co2,vand,vand' && igenSlut.forløb === 'så',
+  JSON.stringify({ igenKnap, igen, igenSlut }));
 const efter = await T(() => ({ m: atomlabTest.ild.atomer.molekyler(), tæller: atomlabTest.ild.tæller(), ord: [...document.querySelectorAll('#ild .forløb-linje [data-ord], #ild .forløb-linje .ord')].length }));
 tjek('trin 3: i luppen bliver det til 2 CO₂ og 2 H₂O, og tælleren viser 2 kulstof, 4 hydrogen og 6 oxygen før og efter',
   /Før: 2 kulstof · 4 hydrogen · 6 oxygen/.test(førTæller) && !/Efter/.test(førTæller) && efter.m.sort().join() === 'co2,co2,vand,vand' && (efter.tæller.match(/2 kulstof · 4 hydrogen · 6 oxygen/g) ?? []).length === 2,
