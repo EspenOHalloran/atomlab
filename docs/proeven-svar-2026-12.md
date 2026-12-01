@@ -15,4 +15,4 @@
 ## 3. Rømer, "Himlens ur" og "Tæl lysets minutter"
 **Svar (ordret):** "den spiller. jeg synes det er rigtig godt."
 
-**Følge:** Rømers bog kan gå fra status "prøve" til færdig.
+**Følge (lavet 1. december 2026, se [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)):** Rømers bog er gået fra status "prøve" til færdig. Ingen ændring i bogen.
