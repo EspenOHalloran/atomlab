@@ -97,7 +97,7 @@ export const STRIBER = {
       // Rettelse 1 efter prøven 1. december 2026 (docs/proeven-svar-2026-12.md): sig hvorfor striberne forsvinder. Mønstret
       // er stadig ÉN bred bunke (E7 afsnit 3 punkt 1), så Så nævner ikke kuglerne, og mere siger, hvorfor det ikke er som dem. Faktatjek i
       // docs/fakta-kvantefysik/faktatjek-rettelser.md
-      så: 'Måleren finder altid en hel elektron ved én sprække, aldrig ved begge. Så kommer den kun videre derfra, og der er ingen anden bølge at slukke med: De mørke striber er væk.',
+      så: 'Måleren finder altid en hel elektron ved én sprække, aldrig ved begge. Så kommer den kun videre derfra, og der er ingen anden bølge at slukke med: Nu er de mørke striber væk.',
       mereSpørg: 'Hvorfor ikke to striber som kuglerne?',
       mere: 'Hver elektron kommer gennem én sprække, som kuglerne i trin 1, og det er, som da du lukkede en sprække i trin 4. Men kuglerne fløj lige ud og gav to smalle striber, mens elektronens bølge breder sig ud bag den smalle sprække, så de to bunker ligger oven i hinanden som én bred bunke.',
       ord: [],
