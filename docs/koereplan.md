@@ -17,7 +17,7 @@
 ## Venter på prøven med sønnen (status "prøve", se [proeveliste.md](proeveliste.md))
 Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md).
 - **Dit første atom og Forløb-klodsen** ([drejebog](drejebog-foerste-atom.md)), **Liv** (alle forløb, [drejebog-liv.md](drejebog-liv.md)), **Molekyler** ([drejebog](drejebog-molekyler.md)), **Tid** (begge forløb og Kosmos i fire grupper, [lige-nu/tid.md](lige-nu/tid.md)), **Solsystemets overblik** ([kode](kode/overblik.md)), **Merkur og Pluto**, **Venus**: lavet, venter på runden.
-- **Ild 1** (Ild 2 venter på prøven, [prompt-ild-2.md](prompt-ild-2.md), rettelser: [prompt-ild-rettelser.md](prompt-ild-rettelser.md)).
+- **Ild 1** (prøvet 1. december 2026. Ild 2: planen venter på svar og go, [plan-ild-2.md](plan-ild-2.md), rettelser: [prompt-ild-rettelser.md](prompt-ild-rettelser.md)).
 - **Kvantefysik forløb 1** (rettelser: [prompt-kvante-rettelser.md](prompt-kvante-rettelser.md)). Forløb 2-3 venter på prøven.
 - **Batteriet, spændingsfald:** SF3 efter prøven ([plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md)).
 - **Ikke prøvet endnu:** Videnskabsfolkene (Huygens, Tycho, Einstein), Gåderne på tabletten (Antistof, skinnen, Sort hul) og Måner.
@@ -37,7 +37,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 6. **Lys og farver, så Strøm og magneter** ([drejebog-lys.md](drejebog-lys.md), [drejebog-strom.md](drejebog-strom.md)).
 7. **Antistof** (Kernerne).
 8. **Fotos af grundstofferne** fra Wikimedia Commons med navn og licens.
-9. **Ild 2-4** efter prøven ([drejebog-ild.md](drejebog-ild.md)).
+9. **Ild 2-4** ([drejebog-ild.md](drejebog-ild.md)). Ild 2: planen venter på svar og go ([plan-ild-2.md](plan-ild-2.md)).
 
 ## Serie 2 og 3 (ikke startet)
 - **Byggeklodserne og budgettet for panelerne** (nr. 5): én udgave af hver klods, højst fire spørgsmål fremme, brødtekst mindst 15 px, tegnede ikoner, de syv hjælpetekster slanket. E20-fund 1, 5 og 7 hører med ([fable/E20-ux-nyt-noter.md](fable/E20-ux-nyt-noter.md), [prompt-e20-rettelser.md](prompt-e20-rettelser.md)). Fund 4 og 10 venter på tabletten.

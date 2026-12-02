@@ -1,8 +1,8 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 2. december 2026 (knaldgassens link til Ild 1).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 2. december 2026 (planen for Ild 2).*
 
-**Senest lavet (2. december 2026): Knaldgassen peger på den lettere tur først (jeres go 2. december).** I knaldgassens trin 1 står linket "Tag 'Hvad brænder egentlig?' først ›" (som Ild 1 peger på "Når atomer mødes"), så længe Ild 1 ikke er taget. Før virkede `før` kun til en anden del: `åbnForløb` i `js/gaa.js` satte kun adressen, og den skifter ikke, når man allerede er i Ild. Nu starter `åbnForløb` delen forfra selv (`stop()` og `start()`), så det virker for alle ture i samme del. Koden i [kode/forloeb.md](../kode/forloeb.md), testen `ild-knaldgas` (3 nye tjek: data, linket i samme del, og Ild 1s link til Molekyler virker stadig).
+**Senest lavet (2. december 2026): Planen for Ild 2 "Flammens form og farve" (kun plan, ingen kode).** [plan-ild-2.md](../plan-ild-2.md): fire trin (sod i skeen, luftringen, luftstrømmen og rumstationen med NASA's foto), det nye i 3D (prikker for luftstrømmen og et foto, man selv åbner), billedet og licensen (www.nasa.gov er åben), ca. 12 påstande til faktatjek, to PR'er og prompterne til dem. **Venter på jeres svar på fem spørgsmål** (planens afsnit 7) og et go. [prompt-ild-2.md](../prompt-ild-2.md) peger nu på planen.
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 
@@ -16,7 +16,7 @@
 
 **Næste (venter på jeres go):**
 - **Molekyler (Serie 1 nr. 3) er bygget** (14. november 2026). Det næste er prøven med sønnen. Idéen om et kort forløb "Vand af en gnist" (knaldgassen) og et om vandets form står i drejebogens afsnit 3.
-1. **Ild 2 "Flammens form og farve"** (de fire rettelser efter prøven er lavet 28. november 2026): Ny session, Opus, høj effort, "Læs docs/prompt-ild-2.md" ([prompt-ild-2.md](../prompt-ild-2.md)). Prøv gerne rettelserne på tabletten først ([ikke-afproevet.md](../ikke-afproevet.md)).
+1. **Ild 2 "Flammens form og farve":** Planen er skrevet ([plan-ild-2.md](../plan-ild-2.md)). Svar på spørgsmålene i afsnit 7 og go, så bygges PR 1 i en ny session med prompten i planens afsnit 6 (Opus, høj effort).
 2. Idéen "Rumfærgens blanding" (for meget hydrogen) i knaldgassen står i [ideer.md](../ideer.md).
 
 **Lukket (artefaktet opdateres ikke mere, jeres ønske 22. november 2026):** Artefaktet "AtomLab Overblik" (https://claude.ai/artifact/XvHst1oGt3vZJ5ijsh8mpe) skal vise, at Molekyler M1-M4 er færdige. 8. november 2026 (M3) kunne det læses, men det er delt fra en anden organisation, så sessionen kan ikke rette i det. Det skal opdateres fra den konto, der ejer det.
