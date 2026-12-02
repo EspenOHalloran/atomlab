@@ -115,17 +115,17 @@ tjek('trin 3: "På Jorden" før, "Ingen op og ned …" undervejs (stadig halvvej
   && så3.skift === 'Rumstation: ingen op og ned' && så3.tyngde < 0.08 && /blå halvkugle/.test(så3.linje) && /45 minutter/.test(så3.linje) && så3.valgt,
   JSON.stringify({ før3, undervejs, så3 }));
 
-// "Det så du": kortet midt i scenen med opsamlingen og vejen "Leg med flammen". Teksten øverst er væk
+// "Det så du": kortet midt i scenen med opsamlingen og to veje. Teksten øverst er væk
 await næste();
 await fase('slut');
 await page.waitForTimeout(400);
 const slut = await læsSlutKort(page, 'ild');
 const skiftSlut = await T(() => atomlabTest.ild.skift());
 const taget = await T(async () => (await import('./js/fremgang.js')).forløbTaget('ild2'));
-tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejen "Leg med flammen", teksten øverst er væk, og turen er husket som taget',
+tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen" og "Er ild plasma?", teksten øverst er væk, og turen er husket som taget',
   slut.ok && slut.side1.tekst.includes(ILD_2.kernesætning) && slut.side1.tekst.includes(ILD_2.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_2.opsamling.betydning)
-  && slut.veje.join() === 'Leg med flammen' && !skiftSlut && taget, JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje }, skiftSlut, taget }));
-await page.click('#ild .tur-slut .fl-vej');
+  && slut.veje.join() === 'Leg med flammen,Er ild plasma?' && !skiftSlut && taget, JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje }, skiftSlut, taget }));
+await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 
 // Ild 1's slutkort har vejen til den nye tur (i stedet for kortet "Hvorfor er flammen gul?"), og "↻ Tur" har tre ture
@@ -136,7 +136,7 @@ await page.click('#ild .tur-slut .fl-vej >> text=Næste tur');
 await kører('ild2');
 await T(() => atomlabTest.ild.forløb.tilSlutNu());
 await page.click('#ild .tur-slut .fk-næste');
-await page.click('#ild .tur-slut .fl-vej');
+await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 await page.click('#ild .tur-knap');
 const ture = await T(() => [...document.querySelectorAll('#ild .tur-liste button')].map((x) => x.textContent));

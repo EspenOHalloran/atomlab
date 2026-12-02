@@ -1014,9 +1014,11 @@ const DEL_2 = {
   },
   fokus: DEL.fokus,
   layout: DEL.layout,
-  // PR 2: kortet om luft og kulilte kommer til (plan-ild-2.md spørgsmål 4)
+  // Vej 2: ionerne kommer fra kemien, som det blå lys (trin 2). PR 2: kortet om luft og kulilte kommer til (plan-ild-2.md
+  // spørgsmål 4)
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
+    { tekst: 'Er ild plasma?', hvorfor: 'ildPlasma' },
   ],
   slut: () => {
     trin = null;
