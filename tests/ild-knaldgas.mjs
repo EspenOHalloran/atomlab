@@ -1,6 +1,7 @@
 // Knaldgassen i Ild (Molekyler M3 og M4, flyttet fra "Del elektroner" til Ild 19. november 2026, PR 3): linket i
 // Molekyler åbner den i Ild, ingenting sker uden gnist, gnisten og kæden, måleren og energien, tidsknappen, de to opgaver
-// (★), kortet om Jordens vand med linket til Kosmos, "Tilbage til bordet", luppens knap og turens vej, panelerne uden
+// (★), kortet om Jordens vand med linket til Kosmos, "Tilbage til bordet", luppens knap og turens vej, linket "Tag 'Hvad
+// brænder egentlig?' først" (samme del) og Ild 1s link til Molekyler, panelerne uden
 // rullebjælke på pc og tablet, og måleren inde på skærmen på tablet og telefon.
 // M3 (samme plan): mærket i turen kommer fra klodsen, og "Det så du" er kortet midt i scenen i to sider.
 // M2 (docs/plan-mindre-paa-skaermen.md, 28. november 2026): turen "Hvor kommer varmen fra?" (teksterne, de tre trin, slut
@@ -8,6 +9,7 @@
 // tonet ned under kæden og foldet første gang på telefon på langs.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { KNALDGAS_1 } from '../js/data/forloeb/knaldgas.js';
+import { ILD_1 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 const browser = await chromium.launch({ args: ARGS });
@@ -126,6 +128,33 @@ for (const [navn, vp] of [['tablet-højkant', { width: 820, height: 1180 }], ['t
   tjek(`${navn}: knaldgassen er færdig, og måleren er inde på skærmen`, await p.evaluate(() => atomlabTest.ild.knaldgas.boks().færdig) && mR.width > 150 && mR.right <= vp.width + 1 && await p.isVisible('#knaldGnist'));
   if (vp.width > vp.height && vp.height > 500) await ingenRul(p, `${navn}, knaldgassen`);
   await c2.close();
+}
+
+// ---------- Linket "Tag 'Hvad brænder egentlig?' først" (samme del, 2. december 2026) ----------
+// åbnForløb i js/gaa.js starter delen forfra, når man allerede er i den (adressen skifter ikke), og et link til en anden
+// del (Ild 1 til "Når atomer mødes" i Molekyler) virker stadig.
+tjek('linket før: knaldgassen peger på "Hvad brænder egentlig?" i samme del (Ild), og Ild 1 på "Når atomer mødes" i Molekyler',
+  KNALDGAS_1.før?.id === ILD_1.id && KNALDGAS_1.før.del === 'ild' && ILD_1.del === 'ild' && ILD_1.før?.del === 'molekyler', JSON.stringify(KNALDGAS_1.før));
+{
+  const { ctx: c5, page: p } = await side({ viewport: { width: 1280, height: 800 } }, `${ADRESSE}/index.html?test&forloeb=knaldgas#ild`);
+  await p.waitForFunction(() => window.atomlabTest?.ild?.forløb.kører() === 'knaldgas', null, { timeout: 20000 });
+  const T = (f, x) => p.evaluate(f, x);
+  const link = await T(() => document.querySelector('#ild .fl-før')?.textContent ?? null);
+  await p.click('#ild .fl-før');
+  await p.waitForFunction(() => atomlabTest.ild.forløb.kører() === 'ild', null, { timeout: 10000 });
+  const efter = await T(async () => {
+    const fg = await import('./js/fremgang.js');
+    return { trin: atomlabTest.ild.forløb.trin(), fase: atomlabTest.ild.forløb.fase(), hash: location.hash, knaldgas: atomlabTest.ild.knaldgas.aktiv(),
+      scene: atomlabTest.ild.scene(), klasse: document.getElementById('ild').classList.contains('knaldgas'), husket: fg.forløbTaget('knaldgas'), linjer: document.querySelectorAll('#ild .forløb-linje').length };
+  });
+  tjek('linket før står i knaldgassens trin 1, og et tryk starter "Hvad brænder egentlig?" i trin 1 ved bordet (samme adresse, knaldgassen lukket og ikke husket, én linje)',
+    link === 'Tag "Hvad brænder egentlig?" først ›' && efter.trin === ILD_1.trin[0].id && efter.fase === 'gæt' && efter.hash === '#ild' && efter.scene === 'bord' && !efter.knaldgas && !efter.klasse && !efter.husket && efter.linjer === 1,
+    JSON.stringify({ link, efter }));
+  // Ild 1 har selv linket til "Når atomer mødes" i en anden del: det skifter skærm som før
+  await p.click('#ild .fl-før');
+  await p.waitForFunction(async () => location.hash === '#molekyler' && (await import('./js/forloeb.js')).kørerForløb() === 'molekyler', null, { timeout: 20000 });
+  tjek('linket før til en anden del virker stadig: Ild 1 åbner "Når atomer mødes" i Molekyler', true);
+  await c5.close();
 }
 
 // ---------- Turen "Hvor kommer varmen fra?" (tablet på langs) ----------

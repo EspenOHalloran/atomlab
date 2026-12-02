@@ -187,10 +187,15 @@ export function åbnGåde(id) {
   }
 }
 
-// Starter forløbet id i delen del (en skærm i js/skaerme.js)
+// Starter forløbet id i delen del (en skærm i js/skaerme.js). Er man allerede i delen (fx linket i knaldgassen til
+// "Hvad brænder egentlig?" i Ild), skifter adressen ikke, så delen startes forfra her og henter forløbet i sin start
 export function åbnForløb(del, id) {
   ventForløb = id;
-  location.hash = `#${del}`;
+  const modul = location.hash === `#${del}` ? hentetSkærm(del) : null;
+  if (modul) {
+    modul.stop();
+    modul.start();
+  } else location.hash = `#${del}`;
 }
 
 // Forløbet, der venter, uden at glemme det (Kosmos ser efter, hvilket fænomen der skal vælges, fx Rejsen i tid), og et
