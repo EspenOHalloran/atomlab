@@ -1,9 +1,10 @@
 # Orkestratoren: status
 
-*Opdateret 30. november 2026. Det afsluttede (27.-30. november: B20, rettelser før nyt, M8, Ydelse, faktatjek E13 m.m.) er flyttet til [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Den ældre status fra 20.-22. november står samme sted. Hold denne fil under ca. 5 KB.*
+*Opdateret 2. december 2026 (ny orkestrator, session_01VDmQuBVH3N1xa9waCCCJL9, på denne konto; den gamle session_01VDmQu7FuWbRwPv9ng7kHqQ bruges ikke). Det afsluttede (27.-30. november: B20, rettelser før nyt, M8, Ydelse, faktatjek E13 m.m.) er flyttet til [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Den ældre status fra 20.-22. november står samme sted. Hold denne fil under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Intet kører.** B20 er lavet for alle 19 ture (30. november kl. ca. 08:20 UTC), og rettelser før nyt er lukket. Skriv i orkestratorens chat for at starte det næste.
+- **Jeres go 2. december 2026** til tre ting: (1) linket i knaldgassen "Tag 'Hvad brænder egentlig?' først" (`js/gaa.js`/`js/forloeb.js`), (2) planlægning af Kvantefysik forløb 2-3 og Ild 2 (kun plan og spørgsmål, ingen kode før jeres go til planen; retningsvalg samles under "Venter på jer"), (3) den røde `venus`-test.
+- **Rækkefølgen (orkestratoren):** Først venus (Solsystemet) og linket (Molekyler) samtidig. Når linket er merget: planerne for Kvantefysik 2-3 og Ild 2 (hver sit spor, kun dokumenter).
 - **Åbne fund fra B20:** `docs/kode/tid.md` (ca. 20,4 KB) og `docs/kode/forloeb.md` (20,7 KB) er over 20 KB og skal deles op efter emne (Småting). "Massen bliver til energi" står stadig i Ordbogen og i Einsteins opslag (under Åbne punkter). Tjek `git log origin/main` og `list_events` (kinds result) ved hvert tjek, for en "færdig"-besked kan blive afvist af tilladelserne, og tjek fra `send_later` kan komme timer for sent.
 - **Ved tvivl vælger orkestratoren selv** (jeres go 29. november): følg sessionens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, stilguiden eller fakta, og skriv "valgt af orkestratoren <dato>, kan ændres af jer". Ingen nye dele, spor eller regler uden jer. Kvalitet er det vigtigste.
 - Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen. `send_later` virker (ét tjek ad gangen, 60 min), `create_trigger` med cron gør ikke.
@@ -24,14 +25,8 @@
 - **Tycho trin 2 og Betelgeuse (jeres go 20. november, "ret"):** Betelgeuse er ikke en indstilling (jeres ord), men en tur for sig, som Tychos bog linker til.
 - **Gennemgangen i Småting (jeres go 20. november):** Orkestratoren må fortsætte automatisk (hver time, højst to tunge ad gangen, én pr. spor). Stjerneovnen (G3) venter på go efter prøven, så Mars ekstra 4 (L2, en session på jeres pc). Grafik: G2 først, så Værkstedet (G3). L2 efter G2.
 
-## Fra prøven 1. december 2026 (lavet samme aften)
-Svarene står i [proeven-svar-2026-12.md](proeven-svar-2026-12.md). Alle tre rettelser er lavet og merget 1. december 2026:
-1. **Kvantefysik trin 5 ("Måleren"):** PR #535. Så-teksten siger nu hvorfor (én bred bunke, ikke to, som E7 siger).
-2. **Ild trin 3:** PR #536. Fire bytter, ét ad gangen, med gul ring og "Se det igen". Knaldgassen efterset uden ændringer.
-3. **Rømer:** PR #537. Status fra "prøve" til færdig.
-- **Venter på jeres go:** Et link i knaldgassen "Tag 'Hvad brænder egentlig?' først" (kræver en lille ændring i `js/gaa.js` eller `js/forloeb.js`, se `docs/lige-nu/molekyler.md`). Kvantefysik forløb 2-3 og Ild 2 må planlægges, når I siger go.
-- **Nyt rødt:** `venus` fejler ét tjek (3,08° pr. døgn), også alene (under Åbne punkter, sporet Solsystemet).
-- Beskeder fra arbejdssessioner kan blive afvist af tilladelserne: tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`.
+## Fra prøven 1. december 2026
+De tre rettelser er merget (#535-#538). Detaljerne står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Beskeder fra arbejdssessioner kan blive afvist af tilladelserne: tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`.
 
 ## Venter på jer
 - **Prøven med sønnen** ([guide-proeven.md](guide-proeven.md), ca. 28 punkter i Ikke afprøvet). Blokerer Ild 2, Kvantefysik forløb 2-3, SF3 og Mørkt stof MS1-MS4.
