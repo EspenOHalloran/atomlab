@@ -346,8 +346,7 @@ export const HVORFOR = {
     svar: 'Ikke som ild. I ild bytter atomerne partnere, men det er de samme atomer bagefter. I Solen smelter atomkerner sammen og bliver til et nyt grundstof: Hydrogen bliver til helium. Det hedder fusion, og hver gang giver det millioner af gange mere energi, end når et molekyle brænder. Man kan prøve det i Stjerneovnen.',
     nørd: 'Når fire hydrogenkerner bliver til én heliumkerne i Solen, kommer der i alt ca. 27 MeV ud. Når ét molekyle metan brænder, kommer der ca. 8 eV ud. Det er over tre millioner gange mindre. Astronomer siger tit, at stjerner "brænder" hydrogen, men de mener fusion.',
   },
-  // Var vej 2 efter turen "Hvad brænder egentlig?", til Ild 2 kom (2. december 2026: vejen er nu "Næste tur: Flammens form og
-  // farve ›"). Bruges ikke lige nu, men står her, hvis det skal i laboratoriet. Kilder: W "Candle", W "Flame", Faraday 1861.
+  // Vej 2 efter turen "Hvad brænder egentlig?" (til forløb 2 findes). Kilder: W "Candle", W "Flame", Faraday 1861.
   ildGul: {
     spørgsmål: 'Hvorfor er flammen gul?',
     svar: 'Det gule lys er glødende sod: bittesmå korn af kulstof inde i flammen, hvor der er for lidt oxygen til, at alt kan brænde helt. Kornene bliver så varme, at de lyser, som tråden i en gammel glødepære. Ude i kanten møder de oxygen og brænder til CO₂. Det blå lys forneden kommer fra selve reaktionen.',
