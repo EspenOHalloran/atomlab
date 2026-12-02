@@ -11,6 +11,11 @@
 // κ ∝ √(m·(V - E)) (faktagrundlaget afsnit 3, den samme formel som Gamows). Spillets tal er valgt, så en proton ved
 // standardbakken har 2θ = 3 (ca. 1 ud af 20), og en dobbelt så tyk bakke giver 2θ = 6 (ca. 1 ud af 400). Elektronen er
 // 1.836 gange lettere, så dens θ er √1836 ≈ 43 gange mindre. Kuglen kommer aldrig igennem, kun over.
+// Formlen er enkel og giver for lidt (B2, regnet nøjagtigt med Schrödingers ligning for den samme bakke): protonen ca. 1 ud
+// af 10 (ikke 20), dobbelt så tyk ca. 1 ud af 280 (ikke 400) og elektronen 99,8 % (ikke 93 %). Det siger "Ærligt talt".
+//
+// Turen (B2, js/data/forloeb/kvante-bakken.js) bruger også Solens bakke (SOL): Linjen er så temperaturen (valg.energi),
+// og bag bakken står en anden proton, som dem, der slipper igennem, smelter sammen med.
 
 export const KANT_X = 3.5; // skinnen går fra -KANT_X til KANT_X, og fangerne står uden for
 export const ENERGI = 0.85; // den stiplede linje: så højt kan det, der sendes af sted, nå
@@ -20,6 +25,20 @@ export const GRÆNSER = { tykkelse: [0.5, 2], højde: [0.6, 2.2] }; // tykkest e
 export const SLAGS = ['kugle', 'proton', 'elektron'];
 export const MASSE = { proton: 1, elektron: 1 / 1836.15 }; // i protonens masse (CODATA: 1.836,15)
 const LN2 = Math.LN2;
+const E = (valg) => valg?.energi ?? ENERGI; // linjen: det, der sendes af sted, har af energi (Solens temperatur i turen)
+
+// Solens bakke i turens trin 4: højere og smallere (spillets tal: ca. 1 ud af 16 slipper igennem ved 15 mio. °C), og
+// linjen er temperaturen (energien er proportional med den). Protonen bag bakken står ved målX. Kun i turen.
+export const SOL = { tykkelse: 0.6, højde: 2.0, målX: 0.85, temp: [2, 15], start: 2 };
+export const solEnergi = (T) => (ENERGI * T) / SOL.temp[1];
+export const solTemp = (energi) => Math.round((SOL.temp[1] * energi) / ENERGI);
+export const solValg = (T = SOL.start) => ({ tykkelse: SOL.tykkelse, højde: SOL.højde, energi: solEnergi(T), sol: true });
+// Trækket i turen (stilguiden B5: målet er rundt): Slippes kanten tæt nok på dobbelt så tyk, eller linjen tæt nok på
+// 15 mio. °C, falder den selv på plads.
+export const KANT_MÅL = { mål: 2, fang: 1.8 };
+export const TEMP_MÅL = { mål: 15, fang: 13 };
+export const kantX = (tykkelse) => (BREDDE * tykkelse) / 2; // bakkens kant i halv højde (højre side)
+export const LINJE_GREB_X = -KANT_X + 1.25; // hvor man tager fat i linjen (over linjens mærke)
 
 // Bakkens højde i x: flad på toppen og blød i kanterne. Halv højde ved |x| = bredde/2.
 export function bakkeHøjde(x, { tykkelse = STANDARD.tykkelse, højde = STANDARD.højde } = {}) {
@@ -35,9 +54,9 @@ export function hældning(x, valg) {
 }
 
 // Vendepunktet: hvor bakken er lige så høj som linjen (venstre side, x < 0). null: bakken er lavere end linjen.
-export function vendepunkt({ tykkelse = STANDARD.tykkelse, højde = STANDARD.højde } = {}) {
-  if (højde <= ENERGI) return null;
-  const u = Math.pow(-Math.log(ENERGI / højde) / LN2, 0.25);
+export function vendepunkt({ tykkelse = STANDARD.tykkelse, højde = STANDARD.højde, energi = ENERGI } = {}) {
+  if (højde <= energi) return null;
+  const u = Math.pow(-Math.log(energi / højde) / LN2, 0.25);
   return -(u * BREDDE * tykkelse) / 2;
 }
 export const overToppen = (valg) => vendepunkt(valg) == null;
@@ -48,8 +67,9 @@ function integral(valg) {
   if (x1 == null) return 0;
   const N = 400;
   const dx = (-2 * x1) / N;
+  const e = E(valg);
   let s = 0;
-  for (let i = 0; i < N; i++) s += Math.sqrt(Math.max(0, bakkeHøjde(x1 + (i + 0.5) * dx, valg) - ENERGI)) * dx;
+  for (let i = 0; i < N; i++) s += Math.sqrt(Math.max(0, bakkeHøjde(x1 + (i + 0.5) * dx, valg) - e)) * dx;
   return s;
 }
 const K = 1.5 / integral(STANDARD); // protonen ved standardbakken: θ = 1,5, altså 2θ = 3
@@ -61,8 +81,9 @@ export function svækkelse(x, valg, slags = 'proton') {
   const slut = Math.min(x, -x1);
   const N = 120;
   const dx = (slut - x1) / N;
+  const e = E(valg);
   let s = 0;
-  for (let i = 0; i < N; i++) s += Math.sqrt(Math.max(0, bakkeHøjde(x1 + (i + 0.5) * dx, valg) - ENERGI)) * dx;
+  for (let i = 0; i < N; i++) s += Math.sqrt(Math.max(0, bakkeHøjde(x1 + (i + 0.5) * dx, valg) - e)) * dx;
   return K * Math.sqrt(MASSE[slags] ?? 1) * s;
 }
 
@@ -87,17 +108,19 @@ export function chanceTekst(c) {
 // ---------- Bølgepakken ("Vis bølgen", tegnet efter formlen, ikke regnet med Schrödingers ligning) ----------
 // Pakken starter inde i affyreren og løber mod højre. Ved vendepunktet bliver den til en pakke, der løber tilbage
 // (højde √(1 - chancen)), og inde i bakken bliver den svagere (e^-θ), så pakken på den anden side har højden √chancen.
-// Når begge pakker er nået ind i fangerne, tændes én prik i den ene (trukket med chancen), og bølgen er væk.
+// Når begge pakker er nået ind i fangerne (i Solens bakke: protonen bag bakken), tændes én prik i den ene (trukket med
+// chancen), og bølgen er væk.
 export const PAKKE = { fart: 3, start: -KANT_X - 0.6, bredde: 0.45, λ: 0.42, højde: 0.26 };
 export const FANG_X = KANT_X + 0.35; // her er pakkens midte inde i fangeren
 export const PAKKE_EFTER = 0.35; // s, fra den sidste pakke er inde, til prikken tændes
 export const FLYVETID = 0.5; // s fra affyreren blinker, til prikken tændes (uden "Vis bølgen")
 // Tiderne for en pakke: hvornår den tilbagekastede og den, der slap igennem, er inde i fangerne, og hvornår prikken tændes
+// I Solens bakke er pakken, der slap igennem, fremme, når den når protonen bag bakken (så smelter de sammen).
 export function pakkeTider(valg = STANDARD) {
   const x1 = vendepunkt(valg);
-  const igennem = (FANG_X - PAKKE.start) / PAKKE.fart;
+  const igennem = ((valg.sol ? SOL.målX : FANG_X) - PAKKE.start) / PAKKE.fart;
   const tilbage = x1 == null ? null : (2 * x1 + FANG_X - PAKKE.start) / PAKKE.fart;
-  return { tilbage, igennem, prik: igennem + PAKKE_EFTER };
+  return { tilbage, igennem, prik: Math.max(igennem, tilbage ?? 0) + PAKKE_EFTER };
 }
 
 // ---------- Kuglen ----------
@@ -124,10 +147,12 @@ export const MÅLT_FØR_CHANCE = 20; // chancen står som "?", til så mange er 
 const SKILT_TITEL = { kugle: 'Kugler', proton: 'Protoner, én ad gangen', elektron: 'Elektroner, én ad gangen' };
 export function skiltTekst({ slags, ...valg }) {
   // (Om bølgen er tegnet, siger mærket under vejen. På telefonen står linjen om det ændrede i stedet for titlen.)
+  if (valg.sol) return { titel: 'Protoner i Solens midte', ekstra: '' };
   return { titel: SKILT_TITEL[slags] ?? '', ekstra: overToppen(valg) ? 'Bakken er lavere end linjen' : '' };
 }
 const tal = (n) => Math.round(n).toLocaleString('da-DK');
-export const tælTekst = (tilbage, igennem) => [{ tal: tal(tilbage), enhed: 'tilbage' }, { tal: tal(igennem), enhed: 'igennem' }];
+// I Solens bakke smelter dem, der slipper igennem, sammen med protonen bag bakken
+export const tælTekst = (tilbage, igennem, sol = false) => [{ tal: tal(tilbage), enhed: 'tilbage' }, { tal: tal(igennem), enhed: sol ? 'smeltet sammen' : 'igennem' }];
 
 // Mærkerne i scenen (stilguiden B9, B14 og B18): fangernes navne, linjen, bakken og det, der er på vej
 export const MÆRKER = {
@@ -135,7 +160,13 @@ export const MÆRKER = {
   igennem: 'Igennem',
   linje: 'Så højt kan den nå',
   bakke: 'Inde i bakken: bølgen bliver svagere',
+  // Turen (B2): greb, man trækker i ved den gule ring (trin 3), og Solens bakke (trin 4)
+  kant: 'Bakkens kant',
+  smelter: 'Smelter sammen her',
+  solBakke: 'Frastødningen: i Solen flere hundrede gange højere end linjen',
 };
+// Linjens mærke: i Solens bakke med temperaturen (så linjen er det, man skruer op for)
+export const linjeTekst = (valg) => (valg?.sol ? `Så højt kan den nå ved ${solTemp(E(valg))} mio. °C` : MÆRKER.linje);
 export function vejTekst({ slags, bølgen = false }) {
   if (slags === 'kugle') return { ikon: 'kugle', tekst: 'På vejen: en kugle' };
   return { ikon: 'bølge', tekst: bølgen ? 'På vejen: en bølge (tegnet)' : 'På vejen: en bølge (tegnes ikke)' };

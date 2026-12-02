@@ -7,7 +7,7 @@
 | Påstand | | Kilde | Rettet |
 |---|---|---|---|
 | Spillets tal: protonen ca. 1 ud af 20 ved standardbakken, ca. 1 ud af 400 ved dobbelt så tyk, elektronen ca. 93 ud af 100, kuglen aldrig | Spillets egne (siges i "Ærligt talt") | Chancen er e^(-2θ) med θ = ∫κ dx (faktagrundlaget afsnit 3, samme formel som Gamows), kalibreret, så protonen har 2θ = 3 (e⁻³ = 0,0498). Dobbelt så tyk: 2θ = 6 (e⁻⁶ = 1/403). Elektronen: 2θ = 3/√1836 = 0,070 (e^-0,07 = 0,932). Regnet i `js/data/kvante-bakke.js` og tjekket i `tests/kvante-bakke.mjs` | |
-| Formlen passer bedst, når bakken er tyk | OK | Formlen e^(-2κL) er tilnærmelsen for en tyk bakke (2κL ≫ 1). For elektronen her (2κL = 0,07) ville en nøjagtig regning give næsten alle igennem (over 99 %), så spillets 93 ud af 100 (panelets tal efter 20 skud) er for lavt. Derfor siger "Ærligt talt", at formlen er enkel og tallene spillets egne | "Ærligt talt" siger det |
+| Formlen passer bedst, når bakken er tyk | OK | Formlen e^(-2κL) er tilnærmelsen for en tyk bakke (2κL ≫ 1). For elektronen her (2κL = 0,07) ville en nøjagtig regning give næsten alle igennem (over 99 %), så spillets 93 ud af 100 (panelets tal efter 20 skud) er for lavt. Derfor siger "Ærligt talt", at formlen er enkel og tallene spillets egne | "Ærligt talt" siger det. **Rettet i B2:** Også protonen er ca. 2 gange for lav (se nedenfor) |
 | Fordi L står i potensen, bliver chancen ganget med sig selv, når bakken bliver dobbelt så tyk: 1 ud af 20 → ca. 1 ud af 400 | OK (regnet) | e^(-2κ·2L) = (e^(-2κL))², (1/20)² = 1/400 | |
 | κ = √(2m(V − E))/ħ, større jo tungere, og jo mere energi der mangler | OK | Wikipedia "Scanning tunneling microscope": κ = (1/ħ)·√(2mₑ(U − E)). Faktagrundlaget afsnit 3 | |
 | Elektronen er ca. 1.836 (ca. 1.800) gange lettere end protonen, så κ er ca. 43 gange mindre | OK | Wikipedia "Proton-to-electron mass ratio": 1836,152673426. √1836 = 42,85 | |
@@ -24,3 +24,38 @@
 | Har noget energi nok til at komme over toppen, kan en lille del af bølgen også prelle af | OK | Faktagrundlaget afsnit 8 og planen afsnit 2 (refleksion over bakken er almindelig kvantemekanik). Udeladt i spillet og sagt i "Ærligt talt" | |
 
 **Fælderne:** Ingen tekst siger "låner energi", "graver sig igennem", "for langsomme" eller "går hurtigere end lyset" (testen `kvante-bakke` søger efter de tre første). Kuglen "har for lidt fart", protonen og elektronen "har lige så meget energi" som kuglen, og panelet siger, at bølgen *rækker* ind i bakken. "Kan jeg gå gennem en væg?" står også i Ordbogens `tunneleffekt` (`mere`). Kortet her siger det med laboratoriet ("Prøv selv") og vægten i stedet for antallet af atomer, så det ikke er den samme tekst to steder.
+
+## Turen "Gennem bakken" (B2, 2. december 2026)
+*Opus med effort xhigh (`/faktatjek`, tjekket af sessionen selv). Teksterne står i `js/data/forloeb/kvante-bakken.js` (trinene og opsamlingen), `js/kvante-bakke.js` (`slutTekst`), `js/data/kvante-bakke.js` (mærkerne i Solens bakke) og `index.html` ("Ærligt talt" i bakken og i Stjerneovnens graf). Fælderne er læst først (fakta-faelder/tid.md under Kvantefysik og generelt.md under Solen). Wikipedia begrænsede API'et midt i tjekket, så flash-hukommelsen er slået op med en websøgning (patenter og artikler om NAND).*
+
+**Den nøjagtige regning (orkestratorens punkt):** Bølgen er regnet nøjagtigt med Schrödingers ligning (overføringsmatricer i 6.000 skridt, tjekket mod formlen for en firkantet bakke, fire tilfælde ens på 6 decimaler) for spillets egen bakke. Formlen e^(-2θ) giver for lidt for alle tre:
+
+| | Formlen (spillet) | Nøjagtigt |
+|---|---|---|
+| Protonen, standardbakken | 0,050 (1 ud af 20) | 0,099 (ca. 1 ud af 10) |
+| Protonen, dobbelt så tyk | 0,0025 (1 ud af 400) | 0,0036 (ca. 1 ud af 280) |
+| Elektronen, standardbakken | 0,93 | 0,998 |
+| Elektronen, dobbelt så tyk | 0,87 | 0,992 |
+
+Valgt (sessionen, kan ændres): Modellen beholdes, for reglen "dobbelt så tyk bakke giver chancen ganget med sig selv" er formlens og let at forstå. Turen siger ingen tal uden "I spillet", og "Ærligt talt" siger de nøjagtige tal for protonen (ca. 1 ud af 10) og elektronen (over 99 ud af 100, ikke ca. 93). Udregningen: `scratchpad/transmission.mjs` i sessionen (står ikke i repoet), K fra kalibreringen (θ = 1,5 for protonen), k(x) = K·√m·√(E − V(x)).
+
+| Påstand | | Kilde | Rettet |
+|---|---|---|---|
+| Trin 1: En kugle med for lidt fart vender ved linjen og kommer aldrig over | OK | Energibevarelse (spillets kugle triller uden gnidning) | |
+| Trin 2: En proton breder sig som en bølge, ligesom elektronen; bølgen bliver svagere inde i bakken, og lidt når igennem; energien er den samme bagefter | OK | Faktagrundlaget afsnit 3 ("Sådan siges det") og fælden "låner energi" | "er en bølge" → "breder sig som en bølge" (delens kernesætning) |
+| Trin 2: "Nogle få" af 100 | OK (spillet) | Frø 1 giver 9 af 100 (testen `kvante-bakken`) | |
+| Trin 3: Dobbelt så tyk giver ikke halvt så mange, men mange gange færre; "I spillet" 1 ud af 20 → 1 ud af 400, for 20 · 20 = 400 | OK | Regnet: e^(-2κ·2L) = (e^(-2κL))². Den nøjagtige regning giver 1/10 → 1/280, også mange gange færre | Tallet står kun med "I spillet" |
+| Trin 3: "Ingen af de 100 kom igennem" | OK (spillet) | Frø 1 giver 0 af de første 400 ved dobbelt tyk bakke (testen tjekker det). Ændres frøet eller bakken, skal Så rettes | |
+| Trin 4: Solens midte ca. 15 mio. °C | OK | fakta-ordbog.md: 15,7 mio. K ("Solar core") | |
+| Trin 4: Selv ved 15 mio. °C har protonerne flere hundrede gange for lidt energi | OK (regnet) | fakta-ordbog.md: frastødningen ca. 0,55 MeV mod kT ca. 1,35 keV, ca. 400 gange (mod den gennemsnitlige energi 3/2·kT ca. 270 gange). Ikke "for langsomme" (farten er kun ca. 20 gange for lille, E7 punkt 3) | |
+| Trin 4: Nogle slipper igennem og smelter sammen, og sådan får Solen sin energi | OK (RS) | Wikipedia "Proton–proton chain": "About 99% of the energy output of the sun comes from the various p–p chains" (resten fra CNO-kredsløbet, hvor protonerne også skal igennem en bakke) | |
+| Trin 4 mere: Den ene proton skal også blive til en neutron, ellers skilles de igen; det sker meget sjældent, og derfor kan Solen lyse i milliarder af år | OK (RS) | Samme: "extremely slow due to it being initiated by the weak nuclear force. More than 99.99% of the time, the two colliding protons scatter", "The average proton in the core of the Sun waits 9 billion years", omdannelsen af kernens hydrogen tager "more than ten billion years". Fælden om ventetiden er undgået | |
+| Opsamlingen: Et tunnelmikroskop kan se enkelte atomer | OK | B1 (Binnig og Rohrer, kortet `bakkeAtom`) | |
+| Opsamlingen: Telefonen gemmer billeder ved at lade elektroner slippe gennem et tyndt lag | OK (S, søgeresultat) | Faktagrundlaget afsnit 3 (Wikipedia "Flash memory") og websøgning 2. december 2026: NAND-flash skrives med Fowler-Nordheim-tunnelering, hvor elektroner "inject[ed] from the channel to the floating gate" gennem tunneloxiden (patenter og artikler, ikke en lærebog) | |
+| Opsamlingen: Solens lys og varme kommer fra protoner, der er sluppet gennem bakken | OK (RS) | Proton-proton-kæden (99 %) begynder med tunneleffekten, og CNO-kredsløbet kræver også, at protoner slipper gennem en bakke | |
+| slutTekst: I 1920'erne foreslog Eddington, at Solen laver helium af hydrogen, men man mente, at Solen var for kold; først kvantefysikken og tunneleffekten viste, at det kan lade sig gøre | OK (RS) | Wikipedia "Proton–proton chain": "advocated by Arthur Eddington in the 1920s. At the time, the temperature of the Sun was considered to be too low to overcome the Coulomb barrier. After the development of quantum mechanics, it was discovered that tunneling ... allows for fusion at a lower temperature" | "mange mente" → "man mente" (kilden er i passiv). Intet årstal for løsningen |
+| Mærket i Solens bakke: "Frastødningen: i Solen flere hundrede gange højere end linjen" | OK | Som trin 4 (ca. 400 gange). Den tegnede bakke er kun ca. 2,4 gange linjen | "end linjen" tilføjet: Uden det kunne det læses som "end tegningen" (ca. 170 gange) |
+| "Ærligt talt" (bakken): de nøjagtige tal, Solens bakke tegnet lavere, i Solen skilles de næsten altid igen, og Stjerneovnens bakke er sat ned | OK | Tabellen ovenfor, proton-proton-kæden og faktagrundlaget afsnit 3 og 8 ("I Stjerneovnen: I spillet er bakken sat ned, så nogle når over. I Solen når ingen over", andelen over bakken ca. 10⁻¹⁷⁶) | |
+| Stjerneovnens "Ærligt talt": I spillet er bakken sat langt ned, så nogle når over; i Solen er den flere hundrede gange højere end protonernes gennemsnitlige energi, og ingen når over; de kommer kun igennem med tunneleffekten | OK | Samme. Før stod "De kommer kun over med tunneleffekten" | "over" → "igennem" |
+
+**Spillets tal i Solens bakke** (`SOL` i `js/data/kvante-bakke.js`): ca. 1 ud af 16 ved 15 mio. °C og ca. 1 ud af 81 ved 2 mio. °C. I virkeligheden er chancen meget mindre og afhænger meget mere af temperaturen. Turen siger ingen af tallene, og "Ærligt talt" siger, at tallene er spillets egne.
