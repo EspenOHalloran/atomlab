@@ -26,10 +26,10 @@ M4 (fokus og mærkerne, 29. november 2026) er flyttet til [arkiv/historik/kvante
 **Rettelse 1 efter prøven 1. december 2026 (Opus høj, [svaret](../proeven-svar-2026-12.md) punkt 1):** Sønnen forstod ikke, at trin 3 giver striber, mens trin 5 (også én ad gangen) giver én bunke. Så i trin 5 siger nu hvorfor: Måleren finder elektronen ved én sprække, så den kommer kun videre derfra, og der er ingen anden bølge at slukke med. Det nye `mere` ("Hvorfor ikke to striber som kuglerne?") ser tilbage på trin 1 og 4: Hver kommer gennem én sprække som kuglerne, som da en sprække var lukket, men bølgen breder sig bag den smalle sprække, så de to bunker ligger oven i hinanden som én bred (E7: ikke to striber). Faktatjekket står i [faktatjek-rettelser.md](../fakta-kvantefysik/faktatjek-rettelser.md), og en ny fælde i [fakta-faelder/tid.md](../erfaringer/fakta-faelder/tid.md).
 
 ## Næste
-**Prøven 1. december 2026 er lavet** ("det hele var god og letforståeligt"), og den ene rettelse er med. Næste er et go til forløb 2 og 3 (drejebogen afsnit 2 og 4, med E7-noterne afsnit 3 punkt 4 og 5). Forløb 2 venter også på Lys' "Hvorfor?"-kort om elektronens trin (jeres svar 3).
+**Prøven 1. december 2026 er lavet** ("det hele var god og letforståeligt"), og den ene rettelse er med. **Planen for forløb 2 og 3 er skrevet 2. december 2026:** [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) (ingen kode). Fem PR'er: B1-B2 ("Gennem bakken") og T1-T3 ("Atomets toner"), prompterne står i planens afsnit 8. Forløb 2 kan bygges uden at vente på Lys: Kvantefysik bygger trappen (hydrogen) som et modul, Lys' kort kan genbruge (planens afsnit 4). **Venter på jeres svar** (nedenfor) og et go til planen.
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
 ## Spørgsmål til jer
-Ingen lige nu.
+Fem spørgsmål i [planen](../plan-kvante-forloeb-2-3.md) afsnit 9 (anbefalingen først): (1) forløb 2 nu, med trappen bygget i Kvantefysik, i stedet for at vente på Lys, (2) forløb 3 først, (3) den mindre kernesætning for forløb 2, (4) Værkstedets energistige ikke nu, (5) ultraviolet lys i trin 2.
