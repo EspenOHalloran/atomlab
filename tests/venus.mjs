@@ -48,6 +48,12 @@ const HORIZONS = [
     tjek(`Solens retning ${d.slice(0, 10)} passer med Horizons (under 0,05°), og afstanden`, v < 0.05 && Math.abs(solAfstand(dato) - l) < 1e-3, v);
     tjek(`punktet under Solen ${d.slice(0, 10)}: ${lon.toFixed(1)}° Ø, ${lat.toFixed(2)}° (Horizons, under 0,05°)`, forskel(u.længde, lon) < 0.05 && Math.abs(u.bredde - lat) < 0.05, JSON.stringify(u));
   }
+  // Punktet under Solen: farten skifter lidt med banen (3,064-3,106° pr. døgn), men efter et helt Venus-år er det flyttet
+  // præcis år/soldøgn omgange (testen i browseren starter på dagens dato og skal bestå hele året)
+  const fart = Array.from({ length: 23 }, (_, i) => { const t = Date.parse('2026-01-01T00:00:00Z') + i * 10 * 864e5; return forskel(underSolen(new Date(t + 20 * 864e5)).længde, underSolen(new Date(t)).længde) / 20; });
+  tjek('punktet under Solen flytter sig 3,06-3,11° pr. døgn hele Venus-året (højst 0,03 fra 360/116,75)', fart.every((f) => Math.abs(f - 360 / 116.75) < 0.03) && Math.max(...fart) - Math.min(...fart) > 0.03, JSON.stringify(fart.map((f) => +f.toFixed(4))));
+  const tÅ = Date.parse('2026-12-01T00:00:00Z'), rest = (VENUS.år * 360 / soldøgn()) % 360;
+  tjek('efter et helt Venus-år er punktet under Solen flyttet præcis år/soldøgn omgange (under 0,05°)', forskel(underSolen(new Date(tÅ + VENUS.år * 864e5)).længde, (underSolen(new Date(tÅ)).længde + rest) % 360) < 0.05);
   tjek('siden ved Venus har en kort tekst, Billederne og "Ærligt talt"', SIDE.kort.length > 50 && SIDE.billeder && SIDE.ærligt);
   // V2: vindene
   tjek('vinden ved ækvator er ca. 100 m/s mod vest (Venus Express: −105 ± 12 m/s)', vindVed(0) < -90 && vindVed(0) > -117, vindVed(0));
@@ -134,7 +140,12 @@ tjek(`${(20 * 24) / gange} sekunder med ⏩ er 20 døgn (${gange} timer i sekund
 const drej = await F('drejning');
 const dW = ((drej - d0) * GRAD + 540) % 360 - 180;
 tjek('Venus drejer baglæns: ca. −1,48° pr. døgn', Math.abs(dW / dag + 1.4814) < 0.01, dW / dag);
-tjek('punktet under Solen flytter sig mod øst med ca. 3,08° pr. døgn (soldøgn 116,75)', Math.abs(forskel(u2.længde, lU) / dag - 360 / 116.75) < 0.02 && ((u2.længde - lU + 360) % 360) < 180, [u2.længde, lU]);
+// Banen er lidt elliptisk (e = 0,0068), så punktet flytter sig 3,064-3,106° pr. døgn alt efter, hvor Venus er i banen
+// (hurtigst ved perihel). Testen starter på dagens dato, så grænsen skal tåle hele året: ±0,035° pr. døgn om 360/116,75.
+// Det præcise tal tjekkes mod js/data/venus.js for slutdatoen (og den mod Horizons ovenfor). Før 2. december 2026 var
+// grænsen 0,02, og testen fejlede i december og januar, hvor Venus er nær perihel.
+tjek('punktet under Solen i 3D-billedet passer stadig med datoen efter 20 døgn med ⏩ (under 0,05°)', forskel(u2.længde, u2.data.længde) < 0.05 && Math.abs(u2.bredde - u2.data.bredde) < 0.05, JSON.stringify(u2));
+tjek('punktet under Solen flytter sig mod øst med ca. 3,08° pr. døgn (soldøgn 116,75, ±0,035 for den elliptiske bane)', Math.abs(forskel(u2.længde, lU) / dag - 360 / 116.75) < 0.035 && ((u2.længde - lU + 360) % 360) < 180, [u2.længde, lU, dag]);
 tjek('Solen står op i vest: Solen står mod vest og kommer højere op', før.øst < 0 && efter.øst < 0 && efter.højde > før.højde && før.højde > 0 && før.højde < 10, JSON.stringify([før, efter]));
 
 // Skyerne kører samme vej som planeten (mod vest, baglæns) og en omgang på ca. 4 døgn ved ækvator
