@@ -8,6 +8,9 @@ export const KNALDGAS_1 = {
   titel: 'Hvor kommer varmen fra?',
   // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
   om: 'hvor varmen kommer fra, når hydrogen brænder',
+  // Bindinger, der brydes, og atomer, der bytter partnere, kommer fra "Hvad brænder egentlig?" (samme del: åbnForløb i
+  // js/gaa.js starter Ild forfra)
+  før: { id: 'ild', del: 'ild', tekst: 'Tag "Hvad brænder egentlig?" først' },
   kernesætning: 'Hydrogen og oxygen kan flyve rundt sammen uden at ske noget. En lille gnist river ét molekyle over, og så starter en kæde, hvor atomerne bytter partnere, til alt er blevet til vand.',
   // Opsamlingen (nr. 16): klodsen viser den i kortet "Det så du" midt i scenen i to sider (M3, js/forloeb.js)
   opsamling: {
