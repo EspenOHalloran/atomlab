@@ -400,4 +400,27 @@ export const HVORFOR = {
     svar: 'En bølge, der skal gennem en smal sprække, bliver klemt sammen på tværs. Så breder den sig mere bagefter. Jo mere præcist man ved, hvor elektronen gik igennem, jo mindre ved man om, hvilken retning den flyver. Det hedder usikkerhedsrelationen, og det skyldes ikke, at vi måler for groft: Ingen bølge kan både være samlet på ét sted og have én skarp retning.\n\nPrøv det: Gør sprækkerne smallere under "Flere indstillinger".',
     nørd: 'Werner Heisenberg skrev det i 1927: Usikkerheden på stedet gange usikkerheden på bevægelsesmængden er mindst ħ/2 (Δx · Δp ≥ ħ/2). Hans første forklaring var, at målingen skubber til partiklen. I dag ses det som en egenskab ved selve bølgen.',
   },
+  // Kvantefysik, Bakken (forløb 3 "Gennem bakken", B1, 2. december 2026). Kilder i docs/fakta-kvantefysik/faktatjek-bakken.md:
+  // Wikipedia "Quantum tunnelling" (Hund 1927, Gamow og Gurney og Condon 1928, "apparent speeds faster than light"),
+  // "Isotopes of polonium" (²¹²Po 294,4 ns) og "Uranium-238" (4,463 · 10⁹ år, NUBASE2020), "Scanning tunneling
+  // microscope" (1981, IBM Zürich, en faktor ca. 10 pr. 0,1 nm), nobelprize.org (fysik 1986) og Ramos m.fl.
+  // (arXiv:1907.13523, Nature 2020: ⁸⁷Rb, en 1,3 µm tyk bakke af lys, 0,62 ms).
+  bakkeHvordan: {
+    spørgsmål: 'Hvordan ved vi det?',
+    svar: 'I 1928 forklarede George Gamow og, hver for sig, Ronald Gurney og Edward Condon alfahenfald med tunneleffekten. En alfapartikel (to protoner og to neutroner) sidder fanget i en atomkerne bag en bakke, den ikke har energi nok til at komme over, men en sjælden gang slipper den igennem.\n\nDet forklarede også noget, der havde undret: Nogle kerner henfalder på en brøkdel af et sekund, andre først efter milliarder af år. Lidt mere energi gør bakken tyndere, og så slipper partiklen meget oftere igennem.',
+    nørd: 'Polonium-212 har en halveringstid på ca. 0,3 mikrosekunder, uran-238 på ca. 4,5 milliarder år, ca. 5 · 10²³ gange længere. Forskellen kommer af, at alfapartiklen fra uran-238 kun har ca. halvt så meget energi som den fra polonium-212, så bakken er meget tykkere for den. Året før, i 1927, havde Friedrich Hund regnet på, at bølgen i et molekyle kan gå gennem en bakke på samme måde.',
+  },
+  bakkeVaeg: {
+    spørgsmål: 'Kan jeg gå gennem en væg?',
+    svar: 'Nej. Chancen falder brat, både når bakken bliver tykkere, og når det, der skal igennem, bliver tungere. Prøv selv at gøre bakken dobbelt så tyk, og se, hvor få protoner der så slipper igennem.\n\nDu vejer milliarder af milliarder af milliarder gange mere end en proton, og en væg er tyk. Chancen er så lille, at det aldrig vil ske.',
+  },
+  bakkeAtom: {
+    spørgsmål: 'Hvordan ser man et atom med det?',
+    svar: 'I et tunnelmikroskop føres en meget skarp metalspids hen over en overflade uden at røre den. Elektroner slipper gennem det tynde mellemrum, og strømmen bliver ca. 10 gange mindre, hver gang spidsen kommer 0,1 nanometer (en ti-milliardtedel meter) længere væk. Det er mindre end et atom, så mikroskopet mærker hvert atom som en lille bule.\n\nGerd Binnig og Heinrich Rohrer byggede det første hos firmaet IBM i Zürich i 1981. De fik Nobelprisen i fysik for det i 1986.',
+  },
+  bakkeTid: {
+    spørgsmål: 'Hvor lang tid tager det?',
+    svar: 'Det diskuterer fysikerne stadig, for en bølge er ikke ét bestemt sted. I 2020 målte forskere, hvor længe meget kolde atomer var inde i en bakke af laserlys: under en tusindedel sekund.\n\nNogle målinger ser ud, som om toppen af bølgen kommer hurtigere igennem, end lyset kunne. Men på den måde kan man ikke sende en besked hurtigere end lyset.',
+    nørd: 'Atomerne var rubidium, kølet ned til næsten det absolutte nulpunkt, og bakken af lys var ca. 1,3 mikrometer tyk. Forskerne brugte atomernes egen lille magnet som et ur, der kun drejer, mens atomet er inde i bakken.',
+  },
 };

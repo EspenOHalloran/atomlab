@@ -1112,7 +1112,12 @@
       </div>
     </header>
     <aside class="panel side-panel venstre-panel">
-      <div class="kv-styr">
+      <!-- Scenerne i Kvantefysik (B1, docs/plan-kvante-forloeb-2-3.md): bænken og bakken. js/kvante.js skifter. -->
+      <div class="liv-forløb-liste kv-ture" role="group" aria-label="Forsøgene i Kvantefysik">
+        <button class="liv-forløb kv-tur" data-kv-scene="baenk"><span class="flueben">▶</span><span class="liv-forløb-navn">Prikker bliver til striber</span></button>
+        <button class="liv-forløb kv-tur" data-kv-scene="bakke"><span class="flueben">›</span><span class="liv-forløb-navn">Gennem bakken</span></button>
+      </div>
+      <div class="kv-styr kv-kun-baenk">
         <div class="kv-gruppe">
           <h4 class="panel-overskrift">Skyd med</h4>
           <div class="kv-valg" role="group" aria-label="Skyd med">
@@ -1162,6 +1167,30 @@
           <button id="kvBølgen">Vis bølgen</button>
         </details>
       </div>
+      <!-- Bakken (js/kvante-bakke.js) -->
+      <div class="kv-styr kv-kun-bakke">
+        <div class="kv-gruppe">
+          <h4 class="panel-overskrift">Skyd med</h4>
+          <div class="kv-valg tre" role="group" aria-label="Skyd med">
+            <button class="knap lille svag" data-kvb-slags="kugle">Kugle</button>
+            <button class="knap lille svag" data-kvb-slags="proton">Proton</button>
+            <button class="knap lille svag" data-kvb-slags="elektron">Elektron</button>
+          </div>
+        </div>
+        <label class="kv-skyder"><span>Bakkens tykkelse</span>
+          <input type="range" id="kvbTykkelse" min="0" max="100" step="1" value="33" aria-label="Bakkens tykkelse">
+          <span class="kv-skyder-ender" aria-hidden="true"><span>halvt så tyk</span><span>dobbelt så tyk</span></span>
+        </label>
+        <label class="kv-skyder"><span>Bakkens højde</span>
+          <input type="range" id="kvbHøjde" min="0" max="100" step="1" value="53" aria-label="Bakkens højde">
+          <span class="kv-skyder-ender" aria-hidden="true"><span>lav</span><span>høj</span></span>
+        </label>
+        <button id="kvbBølgen">Vis bølgen</button>
+        <div class="kv-knapper">
+          <button class="knap primær" id="kvbSkyd" title="Hold knappen nede">Skyd</button>
+          <button class="knap lille svag" id="kvbForfra">Forfra</button>
+        </div>
+      </div>
     </aside>
     <div class="vindue" id="kvanteVindue" data-log></div>
     <aside class="panel side-panel højre-panel">
@@ -1169,7 +1198,7 @@
       <p class="liv-tekst" id="kvTekst"></p>
       <dl class="liv-tal" id="kvTal"></dl>
       <div class="liv-hvorfor" id="kvHvorfor"></div>
-      <details class="forklaring-boks lag-boks lag-mere" data-lag="kv-nørd" name="kv-lag">
+      <details class="forklaring-boks lag-boks lag-mere kv-kun-baenk" data-lag="kv-nørd" name="kv-lag">
         <summary><strong>Vil du vide mere?</strong></summary>
         <p><strong>Dobbeltspalteforsøget</strong> hedder det, du laver her, og striberne kaldes et interferensmønster. Med elektroner én ad gangen blev det i 2002 kåret til fysikkens smukkeste forsøg af læserne af bladet Physics World.</p>
         <p><strong>Bølgelængden:</strong> Louis de Broglie regnede ud, at bølgelængden er Plancks konstant delt med massen gange farten: λ = h/(m·v). Jo tungere og hurtigere noget er, jo kortere er bølgen, og jo tættere ligger striberne.</p>
@@ -1177,7 +1206,7 @@
         <p><strong>Rekorden</strong> (Nature, januar 2026): Klumperne af natrium med over 7.000 atomer fløj med ca. 160 m/s, og deres bølgelængde var kun 10-22 femtometer, på størrelse med en atomkerne. Selve klumpen er ca. 8 nanometer, flere hundredtusinde gange større end sin egen bølge.</p>
         <p><strong>En fodbold</strong> (0,43 kg) på 30 m/s har en bølgelængde på ca. 5 · 10⁻³⁵ m, ca. 10¹⁹ gange mindre end en atomkerne. Striberne ville ligge alt for tæt til at kunne ses, og luften og lyset, der rammer bolden, røber hele tiden dens vej.</p>
       </details>
-      <details class="forklaring-boks lag-boks" data-lag="kv-ærligt" name="kv-lag">
+      <details class="forklaring-boks lag-boks kv-kun-baenk" data-lag="kv-ærligt" name="kv-lag">
         <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
         <p>Vi tegner ikke elektronen på vej. Ingen har set den dér: Man ser kun, hvor den lander. Bølgen under "Vis bølgen" kan heller ikke ses i virkeligheden. Man ser kun prikkerne, og bølgen fortæller, hvor chancen er stor. Skyder du mange, tegner vi kun bølgen for én ad gangen.</p>
         <p>Bænken er forstørret mange gange. Rigtige sprækker til elektroner er ca. 1.000 gange smallere end et hår, og i forsøget fra 1989 tog det ca. 20 minutter at bygge striberne op. Her går det hurtigere og hurtigere, mens du holder knappen nede.</p>
@@ -1189,6 +1218,19 @@
         <p>Vandets ringe har fået farver, så du kan se, hvilken sprække de kommer fra (grøn fra den ene, pink fra den anden), og de stille linjer er tegnet med streger. Rigtigt vand har ingen farver. Og i rigtigt vand er de to bølger ikke helt lige høje, så vandet står kun næsten stille.</p>
         <p>Molekylerne og klumperne er i de rigtige forsøg sendt gennem gitre, der virker som mange sprækker side om side (for klumperne gitre af laserlys), ikke gennem to sprækker. Deres rigtige striber ligger meget tættere end her, og fodbolden er tegnet lige så lille som kuglerne.</p>
       </details>
+      <!-- Bakken (faktatjek i docs/fakta-kvantefysik/faktatjek-bakken.md) -->
+      <details class="forklaring-boks lag-boks lag-mere kv-kun-bakke" data-lag="kvb-nørd" name="kvb-lag">
+        <summary><strong>Vil du vide mere?</strong></summary>
+        <p><strong>Formlen:</strong> Chancen for at slippe igennem er ca. e<sup>−2κL</sup>, hvor L er bakkens tykkelse. κ er større, jo tungere partiklen er, og jo mere energi den mangler: κ = √(2m(V − E))/ħ. Fordi L står oppe i potensen, giver en dobbelt så tyk bakke ikke halvt så mange igennem, men chancen ganget med sig selv: ca. 1 ud af 20 bliver til ca. 1 ud af 400.</p>
+        <p><strong>Elektronen</strong> vejer ca. 1.836 gange mindre end protonen. κ vokser med kvadratroden af massen, så for elektronen er κ ca. 43 gange mindre.</p>
+        <p><strong>Nobelprisen i fysik 2025</strong> gik til John Clarke, Michel Devoret og John Martinis. I 1984 og 1985 byggede de et lille kredsløb af superledere (metaller, der leder strøm helt uden modstand), hvor milliarder af elektronpar tilsammen slap gennem en bakke, som om de gik lige gennem en væg. Kredsløb som deres bruges i forsøg på at bygge kvantecomputere.</p>
+      </details>
+      <details class="forklaring-boks lag-boks kv-kun-bakke" data-lag="kvb-ærligt" name="kvb-lag">
+        <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <p>Kun kuglen triller på en rigtig bakke. For protonen og elektronen er bakken en tegning af det, de mangler i energi, fx frastødningen fra en anden proton, og den stiplede linje er den energi, de har.</p>
+        <p>Bølgen er tegnet efter en formel, ikke regnet ud med Schrödingers ligning, og ingen har set den: Man finder kun prikken i den ene fanger. Har noget energi nok til at komme over toppen, kan en lille del af bølgen også prelle af. Det er udeladt her.</p>
+        <p>Chancen er regnet med en enkel formel, der passer bedst, når bakken er tyk, og tallene er spillets egne. Her slipper ca. 1 ud af 20 protoner igennem. I Solens midte er det langt færre: ca. 1 ud af 200 millioner, når to protoner med typisk fart støder lige ind i hinanden.</p>
+      </details>
     </aside>
   </section>
 
@@ -1199,6 +1241,7 @@
         <p><strong>Skyd med:</strong> Vælg kugler, bølger i vand, elektroner eller lys. Hold <em>Skyd</em> nede, så går det hurtigere og hurtigere. Med bølger trykker du <em>Start bølgerne</em> (eller på det blå vand i karret). Når bølgerne er nået bagvæggen, viser de stiplede linjer, hvor vandet står stille.</p>
         <p><strong>Sprækker:</strong> Tryk på en sprække i billedet for at lukke eller åbne den, eller vælg i panelet. <em>Måler</em> viser, hvilken sprække elektronen blev fundet ved, og tæller dem over væggen.</p>
         <p><strong>Skyderne:</strong> <em>Afstand</em> og <em>Fart</em> (for lys <em>Farve</em>) ændrer striberne. Under <em>Flere indstillinger</em> kan du gøre sprækkerne smallere, skrue ned for målerens lys (så ser den kun nogle af elektronerne) og vise bølgen: Så går hver elektrons bølge gennem begge sprækker, før prikken lander. <em>Forfra</em> rydder bagvæggen.</p>
+        <p><strong>Gennem bakken:</strong> Vælg <em>Gennem bakken</em> øverst i panelet til venstre. Skyd med en kugle, en proton eller en elektron, og hold <em>Skyd</em> nede. Skyderne gør bakken tykkere eller højere. <em>Vis bølgen</em> tegner bølgen for én ad gangen, og fangerne til venstre og højre tæller, hvor mange der kom tilbage og igennem.</p>
         <p><strong>Billedet:</strong> Træk for at dreje lidt, og rul eller knib for at zoome.</p>
       </div>
     </div>

@@ -1,7 +1,8 @@
 // Skiltet øverst i midten af scenen i Kvantefysik (rettelse 1 efter prøven 28. november 2026, docs/proeven-svar-2026-11.md
 // afsnit 3: "den type beskeder burde stå mere centralt i billedet, så de ikke misser det"). Det siger, hvad der sendes nu
 // (fx "Bølger i vand"), en linje, når noget er ændret ("Måleren er tændt"), hvor mange der er landet, og i turens trin 4
-// tallet i den gule ring. Teksterne laves i js/data/kvante.js (skiltTekst, tælTekst, ringTekst).
+// tallet i den gule ring. Teksterne laves i js/data/kvante.js (skiltTekst, tælTekst, ringTekst). Bakken (forløb 3) bruger
+// samme skilt med to tællere ("95 tilbage" og "5 igennem", js/data/kvante-bakke.js).
 // Skifter det, man sender, eller det, der er ændret, kommer skiltet stort frem midt i scenen og glider op på sin plads
 // (stilguiden A10). Med "reducer bevægelse" står det straks på plads.
 import { ROLIG } from '../scene3d.js';
@@ -15,12 +16,12 @@ export function lavSkilt(vindue) {
   el.hidden = true;
   // Kun titlen og linjen om det ændrede læses op (tallet skifter for tit)
   el.innerHTML = '<div role="status"><p class="kv-skilt-titel"></p><p class="kv-skilt-ekstra"></p></div>'
-    + '<div class="kv-skilt-tal-række"><p class="kv-skilt-tal"><b></b> <span></span></p><p class="kv-skilt-ring"><span></span> <b></b> <small></small></p></div>';
+    + '<div class="kv-skilt-tal-række"><p class="kv-skilt-tal"><b></b> <span></span></p><p class="kv-skilt-tal"><b></b> <span></span></p><p class="kv-skilt-ring"><span></span> <b></b> <small></small></p></div>';
   vindue.append(el);
   const felt = {
     titel: el.querySelector('.kv-skilt-titel'),
     ekstra: el.querySelector('.kv-skilt-ekstra'),
-    tal: el.querySelector('.kv-skilt-tal'),
+    tal: el.querySelectorAll('.kv-skilt-tal'), // én eller to tællere
     ring: el.querySelector('.kv-skilt-ring'),
   };
   let nøgle = null; // titel og ekstra: Skifter de, kommer skiltet frem midt i scenen
@@ -47,17 +48,19 @@ export function lavSkilt(vindue) {
 
   return {
     el,
-    // { titel, ekstra, tal: { tal, enhed } eller null, ring: { navn, tal, før } eller null }
+    // { titel, ekstra, tal: { tal, enhed } (eller en liste med op til to) eller null, ring: { navn, tal, før } eller null }
     sæt({ titel, ekstra = '', tal = null, ring = null }) {
       el.hidden = false;
       skriv(felt.titel, titel);
       skriv(felt.ekstra, ekstra);
       vis(felt.ekstra, Boolean(ekstra));
-      vis(felt.tal, Boolean(tal));
-      if (tal) {
-        skriv(felt.tal.querySelector('b'), tal.tal);
-        skriv(felt.tal.querySelector('span'), tal.enhed);
-      }
+      const tællere = Array.isArray(tal) ? tal : tal ? [tal] : [];
+      felt.tal.forEach((p, i) => {
+        vis(p, Boolean(tællere[i]));
+        if (!tællere[i]) return;
+        skriv(p.querySelector('b'), tællere[i].tal);
+        skriv(p.querySelector('span'), tællere[i].enhed);
+      });
       vis(felt.ring, Boolean(ring));
       if (ring) {
         skriv(felt.ring.querySelector('span'), ring.navn);
@@ -82,7 +85,8 @@ export function lavSkilt(vindue) {
     læs: () => ({
       titel: felt.titel.textContent,
       ekstra: felt.ekstra.hidden ? '' : felt.ekstra.textContent,
-      tal: felt.tal.hidden ? '' : felt.tal.textContent.trim(),
+      tal: felt.tal[0].hidden ? '' : felt.tal[0].textContent.trim(),
+      tal2: felt.tal[1].hidden ? '' : felt.tal[1].textContent.trim(),
       ring: felt.ring.hidden ? '' : felt.ring.textContent.replace(/\s+/g, ' ').trim(),
       midt: el.classList.contains('midt'),
     }),
