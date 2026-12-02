@@ -1,0 +1,27 @@
+# Faktatjek: Ild, turen "Flammens form og farve" (Ild 2, PR 1)
+
+*2. december 2026, Opus (effort xhigh), `/faktatjek` før teksterne blev skrevet ind. Planen er [plan-ild-2.md](../plan-ild-2.md) (afsnit 3 og 5). Teksterne står i `js/data/forloeb/ild.js` (`ILD_2`, trinene `gul`, `luft` og `rum`), `js/ild.js` (skiltene og teksten midt i scenen) og `js/data/ordbog.js` (`sod`). Fælderne om Ild er læst først ([straom-lys-ild-venus.md](../erfaringer/fakta-faelder/straom-lys-ild-venus.md)): ikke "den gule del er varmest", ikke "blå, fordi den er varm", og "halvkugle", ikke "kugle".*
+
+*Kilderne er læst 2. december 2026: Wikipedia "Flame", "Candle", "Bunsen burner" og "Gas stove" i wikiteksten (`action=raw`), NASA "Candle Flame – 1g vs Microgravity" (nasa.gov, 30. april 2020), NTRS 20010074076, 20000005087 og 19970020585 (resuméerne), NTRS 20170007283 (Meyer, "Spacecraft Fire Safety Research", 2016, teksten) og NTRS 20210022143 (Fortenberry m.fl., "Research Questions and Challenges for Improved Spacecraft Fire Detection", 2021, pdf'en).*
+
+| Påstand | Kilde | Dom |
+|---|---|---|
+| Trin 1, Så: "Skeen blev sort af sod: bittesmå korn af kulstof. Inde i flammen gløder kornene gult, som tråden i en gammel glødepære." | W "Candle" ("the visible yellow color is due to radiative emission from hot soot particles"), W "Flame" ("the yellow parts in the middle produce soot", "incandescence of very fine soot particles"). Faraday 1861 | OK |
+| Trin 1, "Hvorfor ryger lyset ikke sort?": De fleste korn brænder i kanten. Bliver flammen for stor, slipper noget sod ud som sort røg | W "Candle" ("A candle flame that is longer than its laminar smoke point will emit soot", en væge, der ikke klippes, giver sort røg), [fakta-ild.md](../fakta-ild.md) afsnit 6 | OK |
+| Gættenes svar i trin 1: Varm luft lyser næsten ikke, og gassens eget lys er svagt og blåt | W "Flame" (det blå var "obscured by the bright yellow emissions"), W "Bunsen burner" (den blå flamme "can be nearly invisible"), W "Candle" ("The blue color is due to chemiluminescence") | OK |
+| Trin 2, Så: Med luft nok i gassen bliver der ingen sod, og flammen bliver blå | W "Flame" ("When enough air is supplied, no soot or carbon monoxide is produced and the flame becomes blue"), W "Bunsen burner" | OK |
+| Trin 2: Flammen bliver *mindre* | Ikke fundet i kilderne (W "Bunsen burner" siger kun, at mere *gas* giver en større flamme) | Fjernet fra teksterne. Tegningen bliver lidt kortere, men det står ingen steder |
+| Trin 2, "Hvor kommer det blå lys fra?": fra molekyler, der lige er dannet og har ekstra energi, ikke glød | W "Flame" ("excited molecular radicals", CH og C₂, under ca. 565 nm). CH og C₂ nævnes ikke (de er radikaler, "molekyler" er forenklet) | OK |
+| "Et gasblus i køkkenet er blåt af samme grund" | W "Gas stove" (billedteksten: "a blue flame colour, meaning complete combustion, as with other gas appliances"), W "Flame" (blandet med luft før, ingen sod) | OK |
+| Trin 3, Så: "Flammen blev en lille, blå halvkugle. Den brænder roligt og næsten uden sod." | NTRS 20010074076 ("small (approximately 1.5 cm diameter), dim blue, and hemispherical", "Near steady flames"), NASA 2020 ("soot-free and blue") | OK ("næsten", for de første sekunder var den gul, NTRS 20000005087) |
+| Svaret "Den går ud": "Ikke med det samme. På rumstationen Mir brændte stearinlys i op til 45 minutter." | NTRS 20000005087 ("The Mir flames burned for as long as 45 minutes"), NTRS 19970020585 (Shannon Lucid på Mir) | OK |
+| Svaret "rund og blå": kun en halvkugle, for lyset selv er i vejen forneden | NTRS 20010074076 (modellens kegle "produces the quenching effect of the candle wax") | OK (forenklet: Lyset køler flammen forneden) |
+| "Hvorfor bliver den rund?": På Jorden stiger den varme gas op og trækker flammen i en spids, frisk luft strømmer ind forneden. Uden op og ned kommer frisk luft kun langsomt ind fra alle sider | NASA 2020 ("gravity-driven buoyant convection causes a candle flame to be teardrop-shaped", "where convective flows are absent"), NTRS 19970020585 ("pure diffusion flame"), [fakta-ild.md](../fakta-ild.md) afsnit 5 og 10 | OK |
+| Opsamlingen: Formen kommer fra luften, der strømmer om flammen, og på Jorden sætter tyngdekraften strømmen i gang | NASA 2020, W "Flame" ("gravity plays an indirect role in flame formation") | OK |
+| Opsamlingen: To slags lys, glød fra noget meget varmt og lys fra molekyler, der lige er dannet ("flere måder", for der er også andre, fx natrium i Lys) | W "Flame" (black-body radiation og "spectral band emission", natriums linjer) | OK |
+| Opsamlingen: "På en rumstation stiger røg ikke op til loftet, så røgalarmerne sidder der, hvor luften suges ind til filtrene." | NTRS 20170007283 ("With the absence of gravity smoke does not rise"), NTRS 20210022143 ("on the International Space Station (ISS), smoke detectors are placed in the cabin air return vents in front of the filters") | OK |
+| Ordbogen `sod`: bittesmå korn af kulstof, dannes, hvor der er for lidt oxygen, gløder gult, ses som sort røg eller belægning | W "Flame" og "Bunsen burner" ("leaves a layer of carbon on whatever it is heating"), [fakta-ild.md](../fakta-ild.md) afsnit 6 | OK |
+
+**Ny fælde:** "På rumstationen sidder røgalarmerne i loftet." Der er intet loft: De sidder i luftens returkanaler foran filtrene, for røgen stiger ikke op (skrevet i fælderne om Ild).
+
+**Ikke i PR 1** (kommer i PR 2 med trin 3 og kortet): "ca. fem gange så let som luften" og "for lidt luft giver sod og kulilte".
