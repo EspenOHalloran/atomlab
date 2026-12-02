@@ -131,3 +131,21 @@ Op til ca. 15 påstande pr. PR tjekker sessionen selv (`/faktatjek`). Forløb 2 
 3. **Kernesætningen for forløb 2** (E7 punkt 4): (a) Den mindre: "En bølge, der er spærret inde, kan kun have bestemte former. Derfor har atomet energitrin, og elektronen falder ikke ind i kernen, fordi der ikke er noget trin under det nederste." Natrium er kun en linje i trin 3. (b) Drejebogens med tre "derfor" og natrium som eget trin.
 4. **Værkstedets energistige og "én orbital ad gangen"** (drejebogen kaldte det forløb 2's laboratorium): (a) Ikke nu. Forløb 2 får sit eget laboratorium i scenen og et link til Værkstedets elektronsky, og energistigen i Værkstedet bliver en idé i [ideer.md](ideer.md) (Værkstedets panel er fyldt, E7 punkt 8). (b) Byg den som en sjette PR efter T3.
 5. **Lyset i trin 2 (forløb 2):** Fra det nederste trin løfter kun ultraviolet lys elektronen i hydrogen, som ingen kan se. (a) Farveskyderen går ud i ultraviolet (tegnet lilla og mærket "kan ikke ses"), og trin 3 viser det røde fald 3 → 2. Det er ærligt og giver en god pointe: Op kræver meget energi, ned til trin 2 giver synlige farver. (b) Elektronen starter på trin 2 ("i en varm gas"), så synligt lys kan løfte den. Det er også rigtigt, men kræver en forklaring mere.
+
+## Jeres svar (2. december 2026)
+*Jeres go til planen 2. december 2026 (gennem orkestratoren) med alle anbefalingerne i afsnit 9. Effort xhigh er tilladt, fordi fakta, 3D og UI/UX skal være rigtige første gang.*
+1. **(a) Forløb 2 bygges nu.** Kvantefysik bygger trappen (kun hydrogen) som et modul (`js/kvante/trappe.js`), og Lys' "Hvorfor?"-kort genbruger den senere. Rettet i [drejebogen](drejebog-kvantefysik.md) (svar 3) og [drejebog-lys.md](drejebog-lys.md) (afsnit 6 og jeres svar).
+2. **(a) Forløb 3 først** (B1, B2, så T1-T3).
+3. **(a) Den korte kernesætning** for forløb 2 (afsnit 3), og natrium er kun en linje i trin 3.
+4. **(a) Ingen energistige i Værkstedet nu.** Den står i [ideer.md](ideer.md) under Atomer.
+5. **(a) Farveskyderen går ud i ultraviolet**, tegnet lilla og mærket "kan ikke ses", og trin 3 viser det røde fald 3 → 2.
+
+## Status
+- **B1 er lavet 2. december 2026** (scenen, modellen og laboratoriet, koden i [kode/kvante-2.md](kode/kvante-2.md), faktatjekket i [faktatjek-bakken.md](fakta-kvantefysik/faktatjek-bakken.md)). **Valgt af sessionen, kan ændres af jer:**
+  - **Listen øverst i venstre panel er scenerne**, opkaldt efter forløbene ("Prikker bliver til striber" og "Gennem bakken", to på en række, så bænkens styring ikke skubbes ned på tabletten). Et tryk skifter scene med en toning. Bakken har ingen tur endnu, så dens række går til laboratoriet. **Forslag til B2:** Første gang man kommer til bakken, starter dens tur af sig selv (som på bænken), rækken får ▶ og ✓, og "↻ Tur" får begge ture.
+  - **Skyderen er bakkens højde, ikke farten.** Så har kuglen, protonen og elektronen altid lige meget energi (med samme fart ville elektronen have 1.836 gange mindre energi, og så passer "√1836 gange mindre κ" ikke).
+  - **Den stiplede linje "Så højt kan den nå"** er det, der sendes af sted, har af energi. Kuglen triller op til den og vender, og bølgen tegnes langs den, så man kan se, at energien er den samme før og efter bakken (mod fælden "låner energi").
+  - **Bølgen deler sig, og fangerne lyser:** Når begge pakker er inde i fangerne, lyser fangernes skærme lige så stærkt, som chancen er, og så tændes én prik i den ene. Det er forløb 1's billede igen.
+  - **Chancen i panelet står som "?", til 20 er landet** (stilguiden A6), så panelet ikke siger elektronens svar, før man har prøvet (det, man selv finder).
+  - **Elektronen:** Formlen e^(-2κL) giver 93 ud af 100. En nøjagtig regning ville give over 99 %, fordi formlen kun passer for tykke bakker. "Ærligt talt" siger, at formlen er enkel.
+  - **Testen** hedder `tests/kvante-bakke.mjs` (laboratoriet, 10 tjek). Turens test i B2 kan være den samme fil eller `kvante-bakken.mjs` som i afsnit 6.

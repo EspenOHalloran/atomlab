@@ -5,6 +5,8 @@
 // "Skyd" virker, mens knappen holdes nede, og det går hurtigere og hurtigere. Et tryk på en sprække i billedet lukker
 // eller åbner den. Turen "Prikker bliver til striber" (Forløb-klodsen, teksterne i js/data/forloeb/kvante.js) starter
 // af sig selv første gang.
+// Scenen "Bakken" (forløb 3 "Gennem bakken", js/kvante-bakke.js) står i samme del: Listen øverst i venstre panel skifter
+// mellem bænken og bakken (en toning, stilguiden A10), og så får bakken opdateringen, skiltet og panelerne.
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -24,6 +26,8 @@ import {
 } from './data/kvante.js';
 import { lavBænk, KILDE_Y, VÆG_HØJDE } from './kvante/baenk.js';
 import { lavSkilt } from './kvante/skilt.js';
+import { lavBakkeDel } from './kvante-bakke.js';
+import * as fremgang from './fremgang.js';
 
 const $ = (id) => document.getElementById(id);
 const FARVE = { elektroner: [0.45, 0.9, 1.4], kugler: [1.1, 1.1, 1.15], molekyle: [1.4, 0.75, 0.3], klump: [1.45, 1.2, 0.35], fodbold: [1.15, 1.15, 1.15] };
@@ -59,6 +63,14 @@ let ikkeSet = 0; // elektroner, måleren ikke så (når "Målerens lys" er skrue
 let sete = []; // for hver landet prik: så måleren den? (til testen, i samme rækkefølge som bænk.zer())
 let serie = 0; // skud, der venter på, at bølgepakken foran er nået forbi bagvæggen ("Skyd én" i turens trin 6)
 const stråle = new THREE.Raycaster();
+// Scenerne i delen: bænken (forløb 1) og bakken (forløb 3). Listen øverst i venstre panel skifter mellem dem.
+const SCENER = ['baenk', 'bakke'];
+const STATUS = { baenk: 'Atomer: Prikker bliver til striber', bakke: 'Atomer: Gennem bakken' };
+const TONING = 260; // ms for hver halvdel af toningen mellem scenerne (som i Ild)
+let scene = 'baenk';
+let bakkeDel = null;
+let skiftNr = 0;
+let toningTimer = null;
 
 export function lav() {
   bænk = lavBænk();
@@ -98,6 +110,19 @@ export function lav() {
   måltSkilt.hidden = true;
   måltSkilt.innerHTML = '<span></span><strong></strong>';
   $('kvanteVindue').append(måltSkilt);
+  // Toningen mellem bænken og bakken, og bakken selv (js/kvante-bakke.js)
+  const toning = document.createElement('div');
+  toning.className = 'fl-toning';
+  toning.id = 'kvToning';
+  $('kvanteVindue').append(toning);
+  bakkeDel = lavBakkeDel({ vindue: $('kvanteVindue'), skilt, ikoner: IKON });
+  for (const b of document.querySelectorAll('[data-kv-scene]')) {
+    b.addEventListener('click', () => {
+      if (b.dataset.kvScene === scene) return;
+      lyd.klik();
+      vælgScene(b.dataset.kvScene);
+    });
+  }
 
   for (const b of document.querySelectorAll('[data-kv-slags]')) b.addEventListener('click', () => { lyd.klik(); vælgSlags(b.dataset.kvSlags); });
   $('kvStørre').addEventListener('click', () => { lyd.klik(); vælgSlags(størst); });
@@ -117,27 +142,110 @@ export function lav() {
   $('kvForfra').addEventListener('click', () => { lyd.klik(); forfra(); });
   lavSkydKnap($('kvSkyd'));
   $('kvanteHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpKvante').classList.remove('skjult'); });
-  $('kvHvorfor').innerHTML = KVANTE_KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
+  hvorforBænk();
   lavTryk();
   lavTurSkyd();
   lavTurKnap($('kvante'), [STRIBER], () => startTur());
-  // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen
+  // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen (for den scene, der er fremme)
   new ResizeObserver(() => {
     const r = $('kvanteVindue').getBoundingClientRect();
     const ny = `${Math.round(r.width / 40)}x${Math.round(r.height / 40)}`;
-    if (aktiv && ny !== størrelse) requestAnimationFrame(() => aktiv && kamera());
+    if (!aktiv || ny === størrelse) return;
+    størrelse = ny;
+    requestAnimationFrame(() => aktiv && (scene === 'bakke' ? bakkeDel.kamera() : kamera()));
   }).observe($('kvanteVindue'));
+}
+
+const hvorforBænk = () => { $('kvHvorfor').innerHTML = KVANTE_KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join(''); };
+
+// Kameraets grænser på bænken: Det må ikke komme under bordet, men gerne se ned på vandet
+function bænkStyring() {
+  verden.styring.autoRotate = false;
+  begrænsDrejning({ vandret: 0.7, lodret: 1 });
+  verden.styring.minPolarAngle = 0.32;
+  verden.styring.maxPolarAngle = Math.PI / 2 - 0.06;
+}
+
+// ---------- Scenerne: bænken og bakken ----------
+// Skifter scene med en kort toning (straks: uden). efter() kaldes, når den nye scene er fremme (fx at starte turen).
+function vælgScene(id, { straks = false, efter = null } = {}) {
+  if (!SCENER.includes(id)) id = 'baenk';
+  const nr = ++skiftNr;
+  clearTimeout(toningTimer);
+  const toning = $('kvToning');
+  const gør = () => {
+    toning.classList.remove('mørk');
+    if (id !== scene) {
+      scene = id;
+      stopKamera(); // (et fokus, der glider endnu, må ikke flytte den nye scenes kamera)
+      lukHvorfor();
+      holder = fingerHolder = false;
+      $('kvante').classList.toggle('bakke', id === 'bakke');
+      if (id === 'bakke') {
+        selvMål = 0;
+        kø = 0;
+        bænk.gruppe.visible = false;
+        skjulBænkMærker();
+        bakkeDel.start();
+      } else {
+        bakkeDel.stop();
+        bænk.gruppe.visible = true;
+        bænkStyring();
+        hvorforBænk();
+        // Bænken står, som man forlod den (prikkerne bliver), og panelerne og skiltet skrives igen
+        visStyring();
+        panel(true);
+        tegnSkilt();
+        kamera({ straks: true });
+      }
+      visTure();
+    }
+    efter?.();
+  };
+  if (straks || ROLIG || id === scene) return gør();
+  toning.classList.add('mørk');
+  toningTimer = setTimeout(() => { if (nr === skiftNr && aktiv) gør(); }, TONING);
+}
+
+// Bænkens mærker i scenen (skiltet deles, og bakken skriver selv på det)
+function skjulBænkMærker() {
+  $('kvPeg').hidden = true;
+  $('kvMålt').hidden = true;
+  måltTegnet = '';
+  bænk.mærke(false);
+  for (const el of document.querySelectorAll('#kvanteVindue .kv-forklar, #kvanteVindue .kv-vis')) el.hidden = true;
+  for (const k of Object.keys(visTegnet)) delete visTegnet[k];
+}
+
+// Listen øverst i venstre panel: den scene, man er i, er markeret, og en tur, man har taget, har ✓. Bakken har endnu ingen
+// tur (den kommer i B2), så dens række går bare til bakken.
+function visTure() {
+  for (const b of document.querySelectorAll('[data-kv-scene]')) {
+    const her = b.dataset.kvScene === scene;
+    b.classList.toggle('her', her);
+    if (her) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+    const taget = b.dataset.kvScene === 'baenk' && fremgang.forløbTaget(STRIBER.id);
+    b.classList.toggle('løst', taget);
+    b.querySelector('.flueben').textContent = taget ? '✓' : b.dataset.kvScene === 'baenk' ? '▶' : '›';
+    b.title = her ? 'Her er du nu' : b.dataset.kvScene === 'baenk' ? 'Bænken med de to sprækker' : 'Bakken: kan en partikel komme om på den anden side?';
+  }
+  const status = document.querySelector('#kvante .topbjælke .system-status');
+  if (status) status.textContent = STATUS[scene];
 }
 
 export function start() {
   aktiv = true;
   sætVindue($('kvanteVindue'));
-  verden.styring.autoRotate = false;
-  begrænsDrejning({ vandret: 0.7, lodret: 1 });
-  // Kameraet må ikke komme under bordet, men gerne se ned på vandet
-  verden.styring.minPolarAngle = 0.32;
-  verden.styring.maxPolarAngle = Math.PI / 2 - 0.06;
+  bænkStyring();
   verden.opdateringer.add(opdater);
+  // Delen starter altid ved bænken (et link med 'bakke' skifter bagefter)
+  scene = 'baenk';
+  $('kvante').classList.remove('bakke');
+  $('kvToning').classList.remove('mørk');
+  bakkeDel.nulstil();
+  hvorforBænk();
+  visTure();
   bænk.gruppe.visible = true;
   Object.assign(v, { slags: 'elektroner', sprækker: 'begge', måler: false, d: STANDARD.d, a: STANDARD.a, fart: STANDARD.fart, farve: STANDARD.farve, bølgen: false, syn: STANDARD.syn });
   forfra({ straks: true });
@@ -146,18 +254,26 @@ export function start() {
   // Ellers starter turen af sig selv første gang, og når man kommer fra "Din fremgang" eller turens link.
   const slags = tagVentKvante();
   if (tagVentForløb([STRIBER.id]) || (!slags && starterSelv(STRIBER))) startTur();
-  else if (slags) vis(slags);
+  else if (slags) vis(slags, { straks: true });
 }
 
-// Bænken med en slags fra et link (data-gaa="kvante:lys" eller "kvante:stor", js/gaa.js): 'stor' er "Større …"
-export function vis(slags) {
+// Bænken med en slags fra et link (data-gaa="kvante:lys" eller "kvante:stor", js/gaa.js): 'stor' er "Større …".
+// 'bakke' (data-gaa="kvante:bakke") åbner bakken.
+export function vis(slags, { straks = false } = {}) {
   if (!aktiv) return;
   if (kørerForløb()) stopForløb();
-  vælgSlags(slags === 'stor' ? størst : slags);
+  if (slags === 'bakke') return vælgScene('bakke', { straks });
+  vælgScene('baenk', { straks, efter: () => vælgSlags(slags === 'stor' ? størst : slags) });
 }
 
 export function stop() {
   stopForløb(); // kalder DEL.slut
+  clearTimeout(toningTimer);
+  skiftNr++;
+  if (scene === 'bakke') bakkeDel.stop();
+  scene = 'baenk';
+  $('kvante').classList.remove('bakke');
+  $('kvToning').classList.remove('mørk');
   aktiv = false;
   holder = false;
   fingerHolder = false;
@@ -368,6 +484,7 @@ function kugle(instant) {
 
 // ---------- Hvert billede ----------
 function opdater(dt, tid) {
+  if (scene === 'bakke') return bakkeDel.opdater(dt, tid);
   // Holdes knappen nede, går det hurtigere og hurtigere (kuglerne flyver, så de går langsommere)
   if (holder && v.slags !== 'boelger') {
     holdTid += dt;
@@ -713,6 +830,8 @@ const SKYD_MÅL = { kugler: 40, elektroner: 1000, maaler: 1000, boelgen: 3 };
 function startTur() {
   if (!aktiv) return;
   lukHvorfor();
+  // Fra bakken: først tilbage til bænken (turen hører til den)
+  if (scene !== 'baenk') return vælgScene('baenk', { efter: () => aktiv && startForløb(STRIBER, DEL) });
   startForløb(STRIBER, DEL);
 }
 
@@ -902,6 +1021,7 @@ const DEL = {
     { tekst: 'Er lys en bølge eller en partikel?', gør: () => { sætOrdTilOrdbog('foton'); location.hash = '#ordbog'; } },
   ],
   slut: () => {
+    visTure(); // ✓ ved turen, når den er taget
     turTrin = null;
     ringZ = null;
     ringFør = null;
@@ -926,10 +1046,16 @@ function tændMåler() {
 }
 
 // ---------- Til tests (?test) ----------
+let bakkeTest = null;
 export function testAdgang() {
   return {
     forløb: forløbTest(),
     startTur: () => startTur(),
+    // Scenerne: hvilken er fremme, skift (straks: uden toning), listen øverst i venstre panel og bakkens egen adgang
+    scene: () => scene,
+    vælgScene: (id, straks = true) => vælgScene(id, { straks }),
+    ture: () => [...document.querySelectorAll('[data-kv-scene]')].map((b) => ({ scene: b.dataset.kvScene, her: b.classList.contains('her'), tekst: b.textContent.trim() })),
+    get bakke() { return (bakkeTest ??= bakkeDel?.testAdgang()); },
     tur: () => ({ kører: kørerForløb(), trin: turTrin, ring: ringZ, her: ringTal, før: ringFør, kø, selvMål, vist: bænk.ringVist() }),
     // Skiltet øverst i midten: titlen, linjen om det ændrede, tallet og den gule ring (trin 4)
     skilt: () => skilt.læs(),

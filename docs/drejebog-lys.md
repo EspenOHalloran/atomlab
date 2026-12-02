@@ -45,6 +45,7 @@ En gasbrænder med en svag blå flamme, tre skåle med hvidt salt, en ske, en sp
 Lys viser, *at* hvert grundstof har en stregkode, og hvad den bruges til. Kvantefysik forløb 2 viser, *hvorfor* der er trin (bølgen, der er spærret inde), og hvorfor elektronen ikke falder ind i kernen. Dens wow er strengen og det nederste trin, så Lys' forløb bruger hverken trin, bølger eller fotoner.
 
 Imellem dem ligger ét "Hvorfor?"-kort i Lys (spørgsmål 2): Tryk på en af hydrogens fire streger, og kameraet dykker ind til ét atom tegnet som en trappe. Elektronen løftes og falder til trin 2, og et glimt i stregens farve lander på stregen. Kun hydrogen (dér er trin og skaller det samme, så fælden om natrium undgås). Kvantefysik forløb 2 genbruger scenen i sit trin 3, og dens trin 5 om natrium bliver et link til Lys. Værkstedet får kun et link.
+**Ændret 2. december 2026 (jeres go til [plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md), svar 1a):** Trappen bygges først i Kvantefysik forløb 2 (`js/kvante/trappe.js`, PR T1, kun hydrogen og med én fælles funktion fra bølgelængde til farve), og kortet her genbruger den. Natrium er kun en linje i forløb 2's trin 3, ikke et trin.
 
 ## 7. Ordene og links
 **Ordene:** prisme, spektrum og spektrallinje. I kortet: energitrin (deles med Kvantefysik). `foton` findes. Ingen af de nye står i Ordbogen.
@@ -76,4 +77,4 @@ Imellem dem ligger ét "Hvorfor?"-kort i Lys (spørgsmål 2): Tryk på en af hyd
 (Spørgsmål 3 og 4 handler om Strøm og står i [drejebog-strom.md](drejebog-strom.md).)
 
 ## Jeres svar (14. november 2026)
-Alle anbefalingerne: **Lys bygges før Strøm.** **"Elektronens trin" er et "Hvorfor?"-kort i Lys** (kun hydrogen), som Kvantefysik forløb 2 genbruger. Værkstedet får kun et link. Det erstatter jeres svar 3 i Kvantefysik fra 13. november ("Elektronens trin i Værkstedet"). Drejebogen er klar til at blive bygget, når I giver go.
+Alle anbefalingerne: **Lys bygges før Strøm.** **"Elektronens trin" er et "Hvorfor?"-kort i Lys** (kun hydrogen), som Kvantefysik forløb 2 genbruger. **Ændret 2. december 2026:** Kvantefysik forløb 2 bygger trappen først, og kortet genbruger den (afsnit 6). Værkstedet får kun et link. Det erstatter jeres svar 3 i Kvantefysik fra 13. november ("Elektronens trin i Værkstedet"). Drejebogen er klar til at blive bygget, når I giver go.

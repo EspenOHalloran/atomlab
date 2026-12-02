@@ -1,6 +1,13 @@
 # Historik: Kvantefysik
 
-Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter):
+Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 2. december 2026 (efter B1):
+
+**Rettelse 1 efter prøven 1. december 2026 (Opus høj, [svaret](../../proeven-svar-2026-12.md) punkt 1):** Sønnen forstod ikke, at trin 3 giver striber, mens trin 5 (også én ad gangen) giver én bunke. Så i trin 5 siger nu hvorfor: Måleren finder elektronen ved én sprække, så den kommer kun videre derfra, og der er ingen anden bølge at slukke med. Det nye `mere` ("Hvorfor ikke to striber som kuglerne?") ser tilbage på trin 1 og 4: Hver kommer gennem én sprække som kuglerne, som da en sprække var lukket, men bølgen breder sig bag den smalle sprække, så de to bunker ligger oven i hinanden som én bred (E7: ikke to striber). Faktatjekket står i [faktatjek-rettelser.md](../../fakta-kvantefysik/faktatjek-rettelser.md), og en ny fælde i [fakta-faelder/tid.md](../../erfaringer/fakta-faelder/tid.md).
+
+**"Er elektronen to steder på én gang?" (jeres ønske 21. november 2026)**
+Planen er [plan-kvante-to-steder.md](../../plan-kvante-to-steder.md) (valgt af sessionen 22. november 2026, kan ændres af jer). To PR'er:
+1. ✅ **PR 1 "Bølgen og prikken"** (22. november 2026): se nedenfor.
+2. ✅ **PR 2 "Målerens lys"** (22. november 2026): se nedenfor.
 
 1. ✅ **PR 1, delen og bænken med laboratoriet** (20. november 2026, status "prøve"): kilden, væggen med de to sprækker (et tryk lukker en sprække), bagvæggen med prikkerne, måleren med to lamper og vandet med bølgerne. Venstre panel med fem valg (Skyd med, Sprækker, Afstand, Fart og Måler), og under "Flere indstillinger" bredden og "Vis bølgen". Tre "Hvorfor?"-kort og tre nye ord. Faktatjekket står i [fakta-kvantefysik/faktatjek-baenk.md](../fakta-kvantefysik/faktatjek-baenk.md).
 
