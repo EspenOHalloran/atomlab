@@ -80,3 +80,79 @@ export const ILD_1 = {
     },
   ],
 };
+
+// Turen "Flammens form og farve" (Ild 2, docs/plan-ild-2.md, jeres go 2. december 2026). Faktatjekket står i
+// docs/fakta-ild/faktatjek-forloeb2.md. PR 1: trinene gul (skeen i den gule del), luft (gasbrænderens luftring) og rum
+// (vægtløshed). Trin 3 "Hvorfor peger flammen opad?" med luftstrømmen og NASA's foto kommer i PR 2 (planens afsnit 6),
+// og det rykker rum til trin 4. Det, der rører scenen, står i js/ild.js (DEL_2).
+export const ILD_2 = {
+  id: 'ild2',
+  del: 'ild',
+  titel: 'Flammens form og farve',
+  om: 'hvorfor en flamme er gul, blå og spids',
+  kernesætning: 'Det gule lys er glødende sod, og det blå kommer fra selve reaktionen. Flammen peger opad, fordi varm gas stiger op. I vægtløshed bliver den en lille blå halvkugle.',
+  // Stearin, damp og flammen kommer fra "Hvad brænder egentlig?" (samme del)
+  før: { id: 'ild', del: 'ild', tekst: 'Tag "Hvad brænder egentlig?" først' },
+  // Opsamlingen (B17): siger noget nyt. Røgalarmerne: NTRS 20210022143 (faktatjekket)
+  opsamling: {
+    hvorfor: 'Flammens form kommer ikke fra ilden selv, men fra luften, der strømmer rundt om den. På Jorden er det tyngdekraften, der sætter strømmen i gang og hele tiden giver flammen frisk luft.',
+    betydning: 'I det små: Lys kan opstå på flere måder. Her så du to: glød fra noget, der er meget varmt, og lys fra molekyler, der lige er dannet. I det store: På en rumstation stiger røg ikke op til loftet, så røgalarmerne sidder der, hvor luften suges ind til filtrene.',
+  },
+  trin: [
+    {
+      id: 'gul',
+      spørg: 'Lyset brænder med en gul flamme. Hvad er det gule lys?',
+      gæt: {
+        valg: [
+          { tekst: 'Lys fra varm luft', efter: 'Prøv det!', svar: 'Nej. Varm luft lyser næsten ikke. Det gule kommer fra glødende korn.' },
+          { tekst: 'Glødende korn', efter: 'Prøv det!', svar: 'Ja. Kornene er sod, og nu sidder de på skeen.' },
+          { tekst: 'Brændende gas', efter: 'Prøv det!', svar: 'Gassen brænder, men dens eget lys er svagt og blåt. Det gule kommer fra kornene.' },
+        ],
+      },
+      // Skiltene "Skeen" og "Den gule del" i scenen har samme ord (js/ild.js)
+      gør: 'Hold skeen ind i den gule del.',
+      fokus: 'ske', // flammen og skeen, der ligger klar (js/ild.js, FOKUS)
+      så: 'Skeen blev sort af sod: bittesmå korn af kulstof. Inde i flammen gløder kornene gult, som tråden i en gammel glødepære.',
+      mereSpørg: 'Hvorfor ryger lyset ikke sort?',
+      mere: 'Lyset ryger ikke sort, for de fleste korn når aldrig ud af flammen. Ude i kanten møder de oxygen nok og brænder til CO₂. Bliver flammen for stor, slipper noget sod ud som sort røg.',
+      ord: ['sod'],
+    },
+    {
+      id: 'luft',
+      spørg: 'Her er en gasbrænder. Luftringen forneden blander luft i gassen. Hvad sker der med mere luft?',
+      gæt: {
+        valg: [
+          { tekst: 'Flammen bliver større og gulere', efter: 'Prøv det!', svar: 'Nej. Det gule forsvandt, for der blev ingen sod.' },
+          { tekst: 'Flammen bliver blå', efter: 'Prøv det!', svar: 'Ja. Uden sod er der intet, der gløder gult.' },
+          { tekst: 'Flammen går ud', efter: 'Prøv det!', svar: 'Nej. Luften har oxygen, så gassen brænder bare helt.' },
+        ],
+      },
+      // Knappen "Mere luft" i linjen, eller et tryk på luftringen i scenen (skiltet "Luftringen"). Tre tryk: lidt, mere og helt åben
+      gør: 'Tryk tre gange på Mere luft, og se flammen.',
+      fokus: 'braender',
+      så: 'Flammen blev blå. Gassen fik oxygen nok, før den brændte, så der blev ingen sod til at gløde gult.',
+      mereSpørg: 'Hvor kommer det blå lys fra?',
+      mere: 'Det blå lys kommer fra molekyler, der lige er dannet i reaktionen og har fået ekstra energi. De sender den ud som blåt lys, ikke som glød. Et gasblus i køkkenet er blåt af samme grund.',
+      ord: [],
+    },
+    {
+      id: 'rum',
+      spørg: 'På en rumstation er der ingen op og ned. Hvad sker der med flammen?',
+      gæt: {
+        valg: [
+          { tekst: 'Den går ud', efter: 'Prøv det!', svar: 'Ikke med det samme. På rumstationen Mir brændte stearinlys i op til 45 minutter.' },
+          { tekst: 'Den bliver rund og blå', efter: 'Prøv det!', svar: 'Ja, men kun en halvkugle, for lyset selv er i vejen forneden.' },
+          { tekst: 'Den er som før', efter: 'Prøv det!', svar: 'Nej. Den spidse form kommer af, at varm gas stiger op, og uden op og ned stiger den ikke.' },
+        ],
+      },
+      // Knappen "Rumstation" i linjen (samme navn som kontakten i laboratoriet). Tyngden glider fra 1 til 0 over ca. 3-4 s
+      gør: 'Tryk på Rumstation, og se flammen.',
+      fokus: 'flamme',
+      så: 'Flammen blev en lille, blå halvkugle. Den brænder roligt og næsten uden sod.',
+      // PR 2: Trin 3 med luftstrømmen kommer før, og så kan mere bygge på prikkerne
+      mereSpørg: 'Hvorfor bliver den rund?',
+      mere: 'På Jorden er den varme gas lettere end luften og stiger op. Det trækker flammen op i en spids, og frisk luft strømmer ind forneden. Uden op og ned stiger intet, og frisk luft kommer kun langsomt ind fra alle sider.',
+      ord: [],
+    },
+  ],
+};
