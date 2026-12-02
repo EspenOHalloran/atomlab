@@ -3,6 +3,7 @@
 *Kun løse idéer, der **ikke er besluttet** endnu, sorteret efter verdenerne i menuen ([plan-verdener.md](plan-verdener.md)). Når en idé får et go eller en plads i rækkefølgen, flyttes den til [koereplan.md](koereplan.md). Sådan så filen ud før opdelingen 7. november 2026: [arkiv/ideer-til-2026-11-07.md](arkiv/ideer-til-2026-11-07.md). Nye idéer skrives under den verden, de hører til, med dato.*
 
 ## Atomer
+- **Energistigen i Værkstedet og "én orbital ad gangen"** (Kvantefysiks drejebog kaldte det forløb 2's laboratorium): en stige med elektronens trin ved siden af atomet i Værkstedet, hvor man kan se én orbital ad gangen. **Jeres svar 2. december 2026 (4a i [plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md)):** ikke nu. Forløb 2 får sit eget laboratorium i scenen og et link til Værkstedets elektronsky, og Værkstedets panel er fyldt (E7 punkt 8). Mellem.
 - **Rumfærgens blanding i knaldgassen** (8. november 2026, fra M3): en knap med 6 H₂ + 2 O₂ (for meget hydrogen, som RS-25-motoren kører med). Det ender med 4 H₂O og 2 H₂ tilbage, og en opgave "For meget hydrogen".
 
 ## Kernerne

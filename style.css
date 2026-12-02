@@ -1216,6 +1216,23 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
    ændrede står i stedet for titlen (tallet siger, hvad der sendes), og tælleren og ringen står på én linje. */
 @media (max-width: 560px), (max-height: 500px) { .kv-skilt { top: 6px; padding: 4px 12px 5px; } .kv-skilt p { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kv-skilt-tal-række { flex-wrap: nowrap; column-gap: 10px; } .kv-skilt:has(.kv-skilt-ekstra:not([hidden])) .kv-skilt-titel { display: none; } .kv-skilt-titel { font-size: 15px; } .kv-skilt-ekstra { font-size: 14px; } .kv-skilt-tal, .kv-skilt-ring, .kv-skilt-ring small { font-size: 13px; } .kv-skilt-tal b { font-size: 19px; } .kv-skilt-ring b { font-size: 18px; } .kv-skilt.midt { transform: translate(-50%, -50%) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .kv-skilt { transition: none; } }
+#kvante.bakke .kv-kun-baenk, #kvante:not(.bakke) .kv-kun-bakke { display: none; } /* Bakken (forløb 3, js/kvante-bakke.js): Klassen bakke viser bakkens styring og lag i stedet for bænkens */
+#kvante .kv-ture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; } /* Listen over scenerne (Livs liste), to på en række, så bænkens styring ikke skubbes ned. Den scene, man er i, er fyldt */
+#kvante .kv-tur { gap: 6px; padding: 4px 8px; font-size: 13.5px; line-height: 1.2; }
+#kvante .kv-tur.her { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); cursor: default; }
+#kvante .kv-tur.her .liv-forløb-navn { color: var(--tekst); }
+.kvb-mærke { position: absolute; z-index: 1; margin: 0; display: flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #e8eefc; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.kvb-mærke.tilbage, .kvb-mærke.igennem { font-weight: 700; color: #fff; } /* Mærkerne i bakkens scene (fangerne, linjen, bakken og vejen), stilles af js/kvante-bakke.js inden for scenen */
+.kvb-mærke.linje { color: #f2f6ff; font-weight: 500; }
+.kvb-mærke.bakke { color: #cfe0ff; animation: kv-ind 0.4s ease; }
+.kvb-mærke.vej { padding-left: 8px; }
+.kvb-mærke i { display: inline-flex; width: 26px; height: 14px; align-items: center; justify-content: center; }
+.kvb-mærke i svg { width: 100%; height: 100%; }
+.kvb-mærke.bølge i { color: #7cc7ff; }
+.kvb-mærke.prik i { color: #fff; width: 14px; }
+.kvb-mærke[hidden] { display: none; }
+@media (max-width: 560px), (max-height: 500px) { .kvb-mærke { font-size: 12px; padding: 2px 7px; gap: 5px; } .kvb-mærke i { width: 20px; } }
+@media (prefers-reduced-motion: reduce) { .kvb-mærke.bakke { animation: none; } }
 /* Ikonet i menuen: prikker, der ligger i lodrette striber */
 .ikon-kvante { background:
   radial-gradient(circle, #9fe8ff 0 1.6px, transparent 2.2px) 0 0 / 7px 7px,
