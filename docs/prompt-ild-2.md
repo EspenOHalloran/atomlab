@@ -1,5 +1,7 @@
 # Prompt: Ild, forløb 2 "Flammens form og farve"
 
+**Afløst af [plan-ild-2.md](plan-ild-2.md) (2. december 2026).** Planen er rettet efter Ild 1's rettelser (ét bytte ad gangen, PR #536), før-linket i samme del (PR #542) og prøven 1. december. Prompterne til byggesessionerne står i planens afsnit 6. Teksten nedenfor er den gamle prompt, gemt som historik.
+
 *Skrevet 19. november 2026, da Ild 1 var færdig (PR #337-#339: Kemi i ringen, flammen og laboratoriet, turen "Hvad brænder egentlig?" og knaldgassen i Ild). Start en ny session med "Læs docs/prompt-ild-2.md". **Model: Opus. Effort: høj** (tekster med fakta og en ny ting i flammen). **Først efter prøven med sønnen** (DESIGN.md, "Prøv før næste"): Står prøven af forløb 1 ikke i `docs/lige-nu/molekyler.md`, så spørg, før der bygges.*
 
 ---
