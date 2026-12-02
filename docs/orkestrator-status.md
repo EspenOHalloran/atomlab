@@ -4,7 +4,7 @@
 
 ## Hvad kører, og hvad venter
 - **Jeres go 2. december 2026** til tre ting: (1) linket i knaldgassen "Tag 'Hvad brænder egentlig?' først" (`js/gaa.js`/`js/forloeb.js`), (2) planlægning af Kvantefysik forløb 2-3 og Ild 2 (kun plan og spørgsmål, ingen kode før jeres go til planen; retningsvalg samles under "Venter på jer"), (3) den røde `venus`-test.
-- **Rækkefølgen (orkestratoren):** Først venus (Solsystemet) og linket (Molekyler) samtidig. Når linket er merget: planerne for Kvantefysik 2-3 og Ild 2 (hver sit spor, kun dokumenter).
+- **Lavet 2. december:** venus-testen (#540, testen var for stram nær perihel), linket i knaldgassen (#542), planen for Kvantefysik 2-3 (#541, [plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md)) og planen for Ild 2 (#543, [plan-ild-2.md](plan-ild-2.md)). **Intet kører.** Begge planer venter på jeres svar (se "Venter på jer").
 - **Åbne fund fra B20:** `docs/kode/tid.md` (ca. 20,4 KB) og `docs/kode/forloeb.md` (20,7 KB) er over 20 KB og skal deles op efter emne (Småting). "Massen bliver til energi" står stadig i Ordbogen og i Einsteins opslag (under Åbne punkter). Tjek `git log origin/main` og `list_events` (kinds result) ved hvert tjek, for en "færdig"-besked kan blive afvist af tilladelserne, og tjek fra `send_later` kan komme timer for sent.
 - **Ved tvivl vælger orkestratoren selv** (jeres go 29. november): følg sessionens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, stilguiden eller fakta, og skriv "valgt af orkestratoren <dato>, kan ændres af jer". Ingen nye dele, spor eller regler uden jer. Kvalitet er det vigtigste.
 - Ved 5-timers-grænsen: "Fortsæt, hvor du slap." efter nulstillingen. `send_later` virker (ét tjek ad gangen, 60 min), `create_trigger` med cron gør ikke.
@@ -29,6 +29,8 @@
 De tre rettelser er merget (#535-#538). Detaljerne står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Beskeder fra arbejdssessioner kan blive afvist af tilladelserne: tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`.
 
 ## Venter på jer
+- **Kvantefysik forløb 2-3 (5 spørgsmål, planens afsnit 9; anbefaling først):** 1) byg forløb 2 nu, Kvantefysik bygger trappen, Lys genbruger den (vender jeres svar 3 fra 14/11); 2) forløb 3 først; 3) den korte kernesætning; 4) ingen energistige i Værkstedet nu; 5) farveskyderen går ud i ultraviolet ("kan ikke ses"). Efter go: B1 (Opus, høj).
+- **Ild 2 (5 spørgsmål, [plan-ild-2.md](plan-ild-2.md); anbefaling først):** 1) luftstrømmen som trin 3, rumstationen og NASA-fotoet som trin 4; 2) knap "Se NASA's foto" under Så; 3) ingen nye ★; 4) ja til et roligt kort om luft og kulilte bagefter; 5) to PR'er. Efter go: PR 1 (Opus, høj).
 - **Prøven med sønnen** ([guide-proeven.md](guide-proeven.md), ca. 28 punkter i Ikke afprøvet). Blokerer Ild 2, Kvantefysik forløb 2-3, SF3 og Mørkt stof MS1-MS4.
 - **Prøver på enhederne:** pc og mobil i Gåderne (navne, swipe, knib og zoom), Enceladus' skyggegrænse, stenene ved Naukluft, Curiosity og Planet 9 på tabletten, 4k-højdekortet på pc'en. Hvilken gåde gav lange stop (180-610 ms) på pc?
 - **Rettighedslinjen** for Smithsonians skanning fra 1915 (biodiversitylibrary.org har robottjek, læses i en browser). Sagans sidetal kræver et lån på archive.org i en browser.
