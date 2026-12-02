@@ -159,6 +159,7 @@ for (const [w, h] of [[892, 412], [1024, 768]]) {
   await page.waitForTimeout(1800); // skiltet er gledet op på sin plads
   const r = await T(() => {
     const k = atomlabTest.kvante.bakke;
+    k.forfra(); // (en bølge fra den forrige størrelse kan stadig være på vej, og så får det nye skud ikke den tegnede)
     k.skydÉn();
     k.spol(1.2); // bølgen er ved bakken, så mærket "Inde i bakken" står fremme
     const v = document.getElementById('kvanteVindue').getBoundingClientRect();
