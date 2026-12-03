@@ -2,6 +2,8 @@
 
 *Skrevet 3. december 2026 af Opus i sporet Molekyler efter jeres fund på pc samme dag ("Der er gang i lidt for meget her. Har batteriet ikke fået en overhaul som de andre forløb?" og "Det, der sker, når spændingen falder og stiger igen, skal også kunne ses i animationen af batteriet"). Jeres valg: en plan for Batteriet som tur, skrevet i en ny session med Opus og effort xhigh, og go til planen, før noget bygges.*
 
+**Brugt 3. december 2026:** Planen er [plan-batteri-tur.md](plan-batteri-tur.md), status i [lige-nu/batteriet.md](lige-nu/batteriet.md).
+
 **Model og effort:** Opus, effort xhigh (jeres valg 3. december 2026).
 
 ## Prompt (kopiér)
