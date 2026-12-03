@@ -448,6 +448,7 @@ export function lavBord() {
     tændstik,
     tændstikFlamme,
     ske,
+    luftring, // gasbrænderens luftring (Ild 2, trin 2: et tryk på den lukker mere luft ind)
     visFlamme,
     røg,
     co2,

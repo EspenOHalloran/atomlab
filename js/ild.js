@@ -16,8 +16,8 @@ import { lavTidsknap } from './pause.js';
 import { tagVentForløb, tagVentIld } from './gaa.js';
 import { lavKnaldgas, startKnaldgas, stopKnaldgas, tagKnaldTur, testAdgang as knaldTest } from './knaldgas.js';
 import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
-import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbTest, lavTurKnap } from './forloeb.js';
-import { ILD_1 } from './data/forloeb/ild.js';
+import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbFase, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
+import { ILD_1, ILD_2 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, skeZone, skeSkridt } from './data/ild.js';
 import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE } from './ild/bord.js';
@@ -35,12 +35,19 @@ const FOKUS = {
   vaege: { mål: [1.1, 2.1, 0], kasse: [2.6, 2.5] },
   ske: { mål: [2.3, 2.45, 0], kasse: [3.4, 1.9] },
   flamme: { mål: [0, 1.3, 0], kasse: [1.9, 1.9] },
+  // Ild 2, trin 2: hele gasbrænderen fra luftringen (y ca. −2,8) til flammens spids (ca. 5,0 med lukket luftring) og
+  // plads over den til teksten øverst (#ildSkift)
+  braender: { mål: [0, 1.3, 0], kasse: [2.2, 4.6] },
   hele: { mål: BORD_MIDT, kasse: BORD_KASSE },
 };
 const LØB_TID = ROLIG ? 0.3 : 0.55; // sekunder om at løbe ned gennem røgen
 const FINGER_OP = 70; // px: med en finger står værktøjets spids så meget over fingeren, så den kan ses
 const PUST_EFTER = 1800; // ms: i turens trin 1 brænder lyset så længe, før det bliver pustet ud
 const VIS_O2 = ROLIG ? 300 : 800; // ms mellem O₂, når "Næste ›" viser trin 3
+// Ild 2 (stilguiden B10, prøven 1. december 2026: et skift, trinet handler om, skal kunne følges)
+const LUFT_FART = ROLIG ? 12 : 2.6; // pr. sekund: luftringen drejer, og gasbrænderens flamme bliver kortere (ca. 1 s pr. tryk)
+const RUM_FART = ROLIG ? 6 : 0.8; // pr. sekund: tyngden glider fra 1 til 0 (under 0,08 efter ca. 3,2 s)
+const LUFT_TRIN = ['lukket', 'lidt åben', 'mere åben', 'helt åben']; // luftringen i trin 2 (tre tryk)
 
 let bord = null;
 let atomScene = null;
@@ -50,7 +57,10 @@ let scene = 'bord'; // 'bord', 'atomer' eller 'knaldgas' (boksen med 4 H₂ og 2
 let flamme = 'lys'; // 'lys' eller 'brænder'
 let værktøj = null; // null, 'tændstik' eller 'ske'
 let tyngde = 1; // 1 Jorden, 0 rumstationen
-let luft = 0; // gasbrænderens luftring 0-1
+let luft = 0; // gasbrænderens luftring 0-1 (målet)
+let luftVist = 0; // luftringen og flammens længde, som de står nu (glider mod luft med dt, står stille under pause)
+let luftTrin = 0; // Ild 2, trin 2: antal tryk på "Mere luft" (0-3)
+let skiftTegnet = ''; // teksten øverst i scenen i Ild 2 (luftringen og "Ingen op og ned …")
 let gas = true;
 let tændstikTændt = true;
 let hændelse = null; // den sidste ting, der skete (en nøgle i PANEL), til noget andet sker
@@ -69,6 +79,8 @@ let trin = null; // turens trin, mens den kører
 let timere = [];
 let genTimer = false; // trin 1: lyset tændes og pustes ud igen, når røgen er væk
 let sodVinket = false;
+let skeUd = false; // Ild 2, trin 1: skeen er glidet ud af flammen, så soden kan ses
+const SKE_SET = new THREE.Vector3(1.2, FOD + 1.25, 0.4); // ved siden af flammen, foran den mørke himmel
 let tællerTegnet = '';
 const ske = { varme: 0, dug: 0, sod: 0, zone: 'ingen' };
 const værktøjMål = new THREE.Vector3();
@@ -79,10 +91,15 @@ const tV = new THREE.Vector3();
 const tV2 = new THREE.Vector3();
 
 const vent = (ms, f) => timere.push(setTimeout(() => { if (aktiv) f(); }, ms));
+let flammeToning = false; // Ild 2: lyset og gasbrænderen bytter plads bag en kort toning
 function rydTimere() {
   for (const t of timere) clearTimeout(t);
   timere = [];
   genTimer = false;
+  if (flammeToning) {
+    flammeToning = false;
+    $('ildToning').classList.remove('mørk');
+  }
 }
 const lysBrænder = () => bord.lysFlamme.brænder();
 const brænderBrænder = () => bord.brænderFlamme.brænder();
@@ -97,14 +114,22 @@ export function lav() {
   atomScene.gruppe.visible = false;
   verden.scene.add(atomScene.gruppe);
 
-  // To ture: "Hvad brænder egentlig?" ved bordet og "Hvor kommer varmen fra?" i knaldgassen (M2)
-  lavTurKnap($('ild'), [ILD_1, KNALDGAS_1], (t) => (t.id === KNALDGAS_1.id ? knaldTur() : startTur()));
+  // Tre ture: "Hvad brænder egentlig?" og "Flammens form og farve" (Ild 2) ved bordet og "Hvor kommer varmen fra?" i
+  // knaldgassen (M2)
+  lavTurKnap($('ild'), [ILD_1, ILD_2, KNALDGAS_1], (t) => (t.id === KNALDGAS_1.id ? knaldTur() : t.id === ILD_2.id ? startTur2() : startTur()));
   const vindue = $('ildVindue');
   const tæller = document.createElement('p');
   tæller.className = 'ild-tæller';
   tæller.id = 'ildTæller';
   tæller.hidden = true;
   vindue.append(tæller);
+  // Ild 2: det, der skifter i trinet, øverst i midten af scenen (stilguiden B10 og B12): luftringen i trin 2 og
+  // "Ingen op og ned …" på rumstationen
+  const skift = document.createElement('p');
+  skift.className = 'ild-skift';
+  skift.id = 'ildSkift';
+  skift.hidden = true;
+  vindue.append(skift);
   const toning = document.createElement('div');
   toning.className = 'fl-toning';
   toning.id = 'ildToning';
@@ -136,6 +161,11 @@ export function lav() {
     $('hjælpIld').classList.add('skjult');
     startTur();
   });
+  $('ildHjælpTur2').addEventListener('click', () => {
+    lyd.klik();
+    $('hjælpIld').classList.add('skjult');
+    startTur2();
+  });
   $('ildHvorfor').innerHTML = ILD_KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
   lavTræk();
 }
@@ -150,12 +180,15 @@ export function start() {
   vælgScene('bord', { straks: true });
   pause.sæt('spil');
   // Fra "Knaldgas i Ild ›" i Molekyler åbner knaldgassen. Ellers starter turen af sig selv første gang, og når man kommer
-  // fra dens link eller "Din fremgang".
+  // fra dens link eller "Din fremgang". Er "Hvad brænder egentlig?" taget, starter "Flammens form og farve" af sig selv
+  // (til den er taget eller sprunget over, valgt af Opus 2. december 2026)
   if (tagVentIld() === 'knaldgas') vis('knaldgas');
   else {
-    const vent = tagVentForløb([ILD_1.id, KNALDGAS_1.id]);
+    const vent = tagVentForløb([ILD_1.id, ILD_2.id, KNALDGAS_1.id]);
     if (vent === KNALDGAS_1.id) knaldTur(true);
+    else if (vent === ILD_2.id) startTur2();
     else if (vent || starterSelv(ILD_1)) startTur();
+    else if (starterSelv(ILD_2)) startTur2();
   }
 }
 
@@ -191,7 +224,8 @@ function nulstilBord() {
   flamme = 'lys';
   værktøj = null;
   tyngde = 1;
-  luft = 0;
+  luft = luftVist = 0;
+  luftTrin = 0;
   gas = true;
   tændstikTændt = true;
   hændelse = null;
@@ -226,6 +260,7 @@ function opdater(dt, tid) {
   if (scene === 'atomer') {
     atomScene.opdater(d, verden.kamera);
   } else {
+    luftenGlider(d);
     bord.opdater(d, verden.kamera);
     løberFlamme.opdater(d, verden.kamera);
     if (d > 0) {
@@ -240,6 +275,7 @@ function opdater(dt, tid) {
   // reagerer i luppen): Højre panel tones ned, til man rører det, eller den er færdig (F4, js/paneler.js)
   øvelse('ild', scene === 'atomer' ? atomScene.fase() === 'reagerer' : Boolean(slukning || løber || autoTænd));
   tegnTæller();
+  tegnSkift();
   const s = styringNøgle();
   if (s !== styringTegnet) visStyring();
   panel();
@@ -255,6 +291,42 @@ function tegnTæller() {
   if (el.hidden) return;
   const t = TÆLLER(atomScene.tal());
   el.innerHTML = `<span>Før: ${t}</span>${f === 'færdig' ? `<span>Efter: ${t}</span>` : ''}`;
+}
+
+// Ild 2: luftringen drejer, og gasbrænderens flamme bliver kortere, med dt (ca. 1 s pr. tryk, står stille under pause)
+function luftenGlider(d) {
+  if (luftVist !== luft && d > 0) {
+    luftVist += (luft - luftVist) * (1 - Math.exp(-d * LUFT_FART));
+    if (Math.abs(luft - luftVist) < 0.002) luftVist = luft;
+  }
+  bord.t.luft = luftVist;
+  bord.brænderFlamme.gruppe.scale.y = 1.45 - 0.45 * luftVist;
+}
+
+// Ild 2: teksten øverst i midten af scenen. Den siger, hvad der skifter i trinet, og "…", mens det sker (B10)
+function skiftTekst() {
+  if (scene !== 'bord' || forløbFase() === 'slut') return ''; // (kortet "Det så du" taler alene)
+  if (trin === 'luft') return `Luftringen: ${LUFT_TRIN[luftTrin]}`;
+  if (trin === 'rum') {
+    const nu = bord.lysFlamme.nu.tyngde;
+    if (tyngde < 0.5) return nu > 0.08 ? 'Ingen op og ned …' : 'Rumstation: ingen op og ned';
+    return nu < 0.92 ? 'Op og ned igen …' : 'På Jorden';
+  }
+  return '';
+}
+function tegnSkift() {
+  const t = skiftTekst();
+  if (t === skiftTegnet) return;
+  skiftTegnet = t;
+  const el = $('ildSkift');
+  el.hidden = !t;
+  el.textContent = t;
+  // Et nyt skift kommer frem og glider på plads (stilguiden B12, uden bevægelse med "reducer bevægelse", style.css)
+  el.classList.remove('ny');
+  if (t) {
+    void el.offsetWidth;
+    el.classList.add('ny');
+  }
 }
 
 // Trin 1: Er røgen væk, før tændstikken nåede den, tændes lyset og pustes ud igen
@@ -352,6 +424,17 @@ function skeen(d) {
     sodVinket = true;
     forløbVink('Det er sod. Det vender vi tilbage til. Hold skeen over flammen.');
   }
+  // Ild 2, trin 1: Skeen over flammen dugger (det var Ild 1), men det gule er længere nede
+  if (trin === 'gul' && ske.dug > 0.3 && ske.sod < 0.2 && !sodVinket) {
+    sodVinket = true;
+    forløbVink('Det er dug: vand fra flammen. Hold skeen længere nede, i den gule del.');
+  }
+  // Ild 2, trin 1: Inde i flammen kan man ikke se, at skeen er sort. Når den er sodet, glider den ud ved siden af
+  // flammen (som når man tager skeen ud og kigger på den), medmindre man selv holder den
+  if (trin === 'gul' && ske.sod > 0.9 && !skeUd) {
+    skeUd = true;
+    vent(ROLIG ? 0 : 500, () => { if (trin === 'gul' && værktøj === 'ske' && !træk) værktøjMål.copy(SKE_SET); });
+  }
   bord.t.dug = ske.dug;
   bord.t.sod = ske.sod;
 }
@@ -436,7 +519,7 @@ function vælgFlamme(id) {
   løberFlamme.straks({ lys: 0 });
   bord.nulstil();
   bord.t.tyngde = tyngde = 1;
-  bord.t.luft = luft;
+  bord.t.luft = luftVist = luft;
   bord.lysFlamme.straks({ tyngde: 1, lys: 1, bøj: 0 });
   bord.tændstikFlamme.straks({ tyngde: 1 });
   rumKontakt.sæt(false);
@@ -471,19 +554,37 @@ function vælgVærktøj(id) {
 
 function sætLuft(x) {
   luft = Math.min(1, Math.max(0, x));
-  bord.t.luft = luft;
-  // Med luft nok bliver der ingen sod: Flammen bliver blå, kortere og roligere
+  // Med luft nok bliver der ingen sod: Flammen bliver blå (sod glider i js/flamme.js), og luftringen og flammens længde
+  // glider i luftenGlider
   const sod = Math.min(1, Math.max(0, 1 - luft * 1.25));
   bord.brænderFlamme.sæt({ sod });
-  bord.brænderFlamme.gruppe.scale.y = 1.45 - 0.45 * luft;
   if (hændelse) hændelse = null;
 }
 
-function sætTyngde(t) {
+// Straks, uden at glide (når et trin i Ild 2 starter)
+function sætLuftStraks(x) {
+  sætLuft(x);
+  luftVist = luft;
+  bord.brænderFlamme.straks({ sod: Math.min(1, Math.max(0, 1 - luft * 1.25)) });
+  luftenGlider(0);
+  $('ildLuft').value = String(Math.round(luft * 100));
+}
+
+// Ild 2, trin 2: "Mere luft" (eller et tryk på luftringen) åbner ringen et trin mere: lidt, mere og helt åben
+function mereLuft() {
+  if (flamme !== 'brænder' || luftTrin >= 3) return;
+  luftTrin++;
+  lyd.klik();
+  sætLuft(luftTrin / 3);
+  $('ildLuft').value = String(Math.round(luft * 100));
+}
+
+// langsomt: Ild 2's rumtrin, hvor skiftet skal kunne følges (ca. 3-4 s, stilguiden B10)
+function sætTyngde(t, langsomt = false) {
   if (flamme !== 'lys') return;
   tyngde = t;
   bord.t.tyngde = t;
-  bord.lysFlamme.sæt({ tyngde: t });
+  bord.lysFlamme.sæt({ tyngde: t }, langsomt ? { tyngde: RUM_FART } : {});
   bord.tændstikFlamme.sæt({ tyngde: t });
   hændelse = null;
   rumKontakt.sæt(t < 0.5);
@@ -581,9 +682,9 @@ function lavTræk() {
   };
   lærred.addEventListener('pointerup', slip);
   lærred.addEventListener('pointercancel', slip);
-  // Trin 4: et kort tryk i scenen puster også til flammen
+  // Trin 4: et kort tryk i scenen puster også til flammen. Ild 2, trin 2: et kort tryk på luftringen lukker mere luft ind
   let ned = null;
-  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && trin === 'pust' ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
+  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && (trin === 'pust' || trin === 'luft') ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
   lærred.addEventListener('pointerup', (h) => {
     if (!ned || h.pointerId !== ned.id) return;
     const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
@@ -591,8 +692,20 @@ function lavTræk() {
     if (kort && trin === 'pust' && forløbVenter() && lysBrænder()) {
       forløbRørt();
       sluk('pust');
+    } else if (kort && trin === 'luft' && luftTrin < 3 && rammerRingen(h.clientX, h.clientY)) {
+      forløbRørt();
+      mereLuft();
+      tegnForløb();
     }
   });
+}
+
+// Rammer et tryk luftringen? Målet er rundt (stilguiden B5): tæt på ringen tæller også
+function rammerRingen(x, y) {
+  if (scene !== 'bord' || flamme !== 'brænder') return false;
+  const r = verden.renderer.domElement.getBoundingClientRect();
+  stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
+  return stråle.ray.distanceToPoint(bord.luftring.getWorldPosition(tV2)) < 0.75;
 }
 
 function flytTil(x, y) {
@@ -691,6 +804,13 @@ function startTur() {
   startForløb(ILD_1, DEL);
 }
 
+// Turen "Flammens form og farve" (Ild 2, docs/plan-ild-2.md)
+function startTur2() {
+  if (!aktiv) return;
+  lukHvorfor();
+  startForløb(ILD_2, DEL_2);
+}
+
 // Turen i knaldgassen (js/knaldgas.js): den starter, når boksen er åben
 function knaldTur(straks = false) {
   if (!aktiv) return;
@@ -698,15 +818,17 @@ function knaldTur(straks = false) {
   if (scene !== 'knaldgas') vælgScene('knaldgas', { straks });
 }
 
-// Et trin starter: rydder vink og timere fra det forrige og stiller bordet op med et stearinlys, der brænder
-function trinStart(id, opsæt) {
+// Et trin starter: rydder vink og timere fra det forrige og stiller bordet op med et stearinlys, der brænder (eller
+// gasbrænderen, hvilken: 'brænder', Ild 2 trin 2)
+function trinStart(id, opsæt, hvilken = 'lys') {
   rydTimere();
   rydBeskeder();
   trin = id;
   sodVinket = false;
+  skeUd = false;
   const gør = () => {
-    if (flamme !== 'lys') vælgFlamme('lys');
     if (tyngde < 0.5) sætTyngde(1);
+    if (flamme !== hvilken) vælgFlamme(hvilken);
     bord.t.glasMål = bord.t.slukkerMål = 0;
     bord.t.kredsløb = false;
     slukning = null;
@@ -719,6 +841,15 @@ function trinStart(id, opsæt) {
   if (scene !== 'bord' && id !== 'atomer') {
     vælgScene('bord');
     vent(ROLIG ? 0 : TONING + 20, gør);
+  } else if (flamme !== hvilken && !ROLIG) {
+    // Lyset og gasbrænderen bytter plads bag en kort toning, mens kameraet glider til trinets fokus (stilguiden A10)
+    flammeToning = true;
+    $('ildToning').classList.add('mørk');
+    vent(TONING + 20, () => {
+      gør();
+      flammeToning = false;
+      $('ildToning').classList.remove('mørk');
+    });
   } else gør();
 }
 
@@ -804,7 +935,8 @@ const DEL = {
   slutTekst: () => 'Et lys på 100 gram bliver til ca. 300 gram CO₂ og over 100 gram vand. Resten af vægten kom fra oxygenet i luften.',
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
-    { tekst: 'Hvorfor er flammen gul?', hvorfor: 'ildGul' },
+    // Ild 2 siger det samme som kortet ildGul og mere (plan-ild-2.md afsnit 1, B17)
+    { tekst: 'Næste tur: Flammens form og farve ›', gør: () => startTur2() },
     // Til forløb 4 findes: knaldgassen med måleren (brudt og dannet)
     { tekst: 'Se, hvor varmen kommer fra', gør: () => vælgScene('knaldgas') },
   ],
@@ -818,11 +950,100 @@ const DEL = {
   },
 };
 
+// ---------- Turen "Flammens form og farve" (Ild 2) ----------
+// Skiltene: samme ord som trinets gør ("Hold skeen ind i den gule del", "Mere luft" ved luftringen)
+const vedGul = (v) => bord.gruppe.localToWorld(v.set(0, FOD + LYS_FLAMME.højde * 0.62, 0));
+const vedRingen = (v) => bord.luftring.getWorldPosition(v);
+
+const DEL_2 = {
+  trin: {
+    gul: {
+      // Et gult stearinlys, og skeen ligger klar
+      start: () => trinStart('gul', () => tagVærktøj('ske')),
+      skilte: [
+        { tekst: 'Skeen', punkt: vedSkeen, når: 'gør' },
+        { tekst: 'Den gule del', punkt: vedGul, når: 'gør' },
+        { tekst: 'Sod: korn af kulstof', punkt: vedSkeen },
+      ],
+      // Skeen bliver sort over ca. 1,2 s i den gule del (skeSkridt i js/data/ild.js)
+      færdig: () => ske.sod > 0.9,
+      visMig: () => {
+        if (værktøj !== 'ske') tagVærktøj('ske');
+        værktøjMål.set(0, FOD + LYS_FLAMME.højde * 0.6, 0.4);
+      },
+    },
+    luft: {
+      // Gasbrænderen med lukket luftring: en gul flamme med sod
+      start: () => trinStart('luft', () => {
+        tagVærktøj(null);
+        luftTrin = 0;
+        if (!gas) sætGas(true);
+        sætLuftStraks(0);
+      }, 'brænder'),
+      skilte: [{ tekst: 'Luftringen', punkt: vedRingen, når: 'gør' }],
+      get knapper() {
+        return [{ id: 'luft', tekst: 'Mere luft', gør: () => mereLuft(), aktiv: () => luftTrin < 3 && gas }];
+      },
+      // Tre tryk, og flammen er blå (soden glider væk på ca. 1 s, js/flamme.js)
+      færdig: () => flamme === 'brænder' && luftTrin >= 3 && bord.brænderFlamme.nu.sod < 0.15,
+      visMig: () => {
+        const fra = luftTrin;
+        for (let i = fra; i < 3; i++) {
+          vent((i - fra) * (ROLIG ? 300 : 1100), () => {
+            if (trin !== 'luft') return;
+            mereLuft();
+            tegnForløb();
+          });
+        }
+      },
+    },
+    rum: {
+      // Et gult stearinlys på Jorden. "Rumstation" slår op og ned fra (og til igen)
+      start: () => trinStart('rum', () => tagVærktøj(null)),
+      knapper: [{
+        id: 'rum',
+        tekst: 'Rumstation',
+        gør: () => { lyd.klik(); sætTyngde(tyngde > 0.5 ? 0 : 1, true); },
+        aktiv: () => lysBrænder(),
+        valgt: () => tyngde < 0.5,
+      }],
+      // Halvkuglen er (næsten) færdig efter ca. 3,2 s, og Så kommer 0,7 s efter
+      færdig: () => flamme === 'lys' && tyngde < 0.5 && bord.lysFlamme.nu.tyngde < 0.08,
+      visMig: () => { if (tyngde > 0.5) sætTyngde(0, true); },
+    },
+  },
+  fokus: DEL.fokus,
+  layout: DEL.layout,
+  // Vej 2: ionerne kommer fra kemien, som det blå lys (trin 2). PR 2: kortet om luft og kulilte kommer til (plan-ild-2.md
+  // spørgsmål 4)
+  veje: [
+    { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
+    { tekst: 'Er ild plasma?', hvorfor: 'ildPlasma' },
+  ],
+  slut: () => {
+    trin = null;
+    rydTimere();
+    visStyring();
+    panelTegnet = '';
+    panel();
+  },
+};
+
 // ---------- Til tests (?test) ----------
 export function testAdgang() {
   return {
     forløb: forløbTest(),
     startTur: () => startTur(),
+    startTur2: () => startTur2(),
+    luftTrin: () => luftTrin,
+    luftVist: () => luftVist,
+    skift: () => ($('ildSkift').hidden ? '' : $('ildSkift').textContent),
+    // Luftringens plads på skærmen i px (et tryk på den i Ild 2, trin 2)
+    ringPåSkærm() {
+      bord.luftring.getWorldPosition(tV).project(verden.kamera);
+      const r = verden.renderer.domElement.getBoundingClientRect();
+      return { x: r.left + (tV.x + 1) / 2 * r.width, y: r.top + (1 - tV.y) / 2 * r.height };
+    },
     knaldgas: knaldTest(),
     vis: (id) => vis(id),
     scene: () => scene,

@@ -140,6 +140,12 @@ export const ORDBOG = [
     former: ['forbrænding', 'forbrændingen'],
     tekst: 'En kemisk reaktion, hvor et stof reagerer med oxygen (ilt) og giver varme, fx når et stearinlys eller et bål brænder. Det meste bliver til CO₂ og vand. Det er også det, folk mener med ild.',
   },
+  // Ild 2, turen "Flammens form og farve" (trin 1, 2. december 2026). Kilder: docs/fakta-ild/faktatjek-forloeb2.md
+  {
+    id: 'sod', ord: 'Sod',
+    former: ['sod', 'soden'],
+    tekst: 'Bittesmå korn af kulstof. De bliver dannet i en flamme, hvor der er for lidt oxygen (ilt), og inde i flammen gløder de gult. Kommer de ud af flammen, ses de som sort røg eller en sort belægning.',
+  },
   {
     id: 'kovalent-binding', ord: 'Kovalent binding',
     former: ['kovalent binding', 'kovalente bindinger', 'kovalent'],

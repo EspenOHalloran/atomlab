@@ -93,4 +93,11 @@ Kan også være én session med to PR'er efter hinanden, hvis I hellere vil det:
 5. **Antal PR'er:** (a) To, hver i sin session (afsnit 6). (b) Én stor PR i én session.
 
 ## Jeres svar
-*(skrives her, når I har svaret)*
+**Jeres go 2. december 2026 (gennem orkestratoren): ja til alle anbefalingerne i afsnit 7.**
+1. **(a)** Først "Hvorfor peger flammen opad?" med luftstrømmen som trin 3, så rumstationen og NASA's foto som trin 4.
+2. **(a)** En knap "Se NASA's foto ›" under Så i rumtrinnet, der åbner fotoet stort.
+3. **(a)** Ingen nye ★ i Ild 2.
+4. **(a)** Ja til et roligt kort om luft og kulilte bagefter, med link til kulilte i Molekyler.
+5. **(a)** To PR'er, hver i sin session. Effort xhigh er tilladt, fordi fakta, 3D (flammen) og UI/UX skal være rigtige første gang.
+
+**PR 1 er lavet (2. december 2026, Opus xhigh):** turen med trinene 1 (sod), 2 (luftringen) og rumstationen, der er trin 3, til PR 2 sætter luftstrømmen ind før den. Status og det, PR 2 skal vide, står i [lige-nu/molekyler.md](lige-nu/molekyler.md). Faktatjekket: [fakta-ild/faktatjek-forloeb2.md](fakta-ild/faktatjek-forloeb2.md). **Valgt af Opus (kan ændres):** Ild 2 starter af sig selv, når Ild 1 er taget (til den er taget eller sprunget over). Kortet `ildGul` står ikke i laboratoriet (det ville være et fjerde spørgsmål i panelet og sige det samme som panelerne "Sod" og "Luft nok"), men det findes stadig i `js/data/hvorfor.js`. Gasbrænderens knap hedder "Mere luft" (gør: "Tryk tre gange på Mere luft"), og et tryk på luftringen i scenen gør det samme.
