@@ -46,6 +46,13 @@ export const BEGYNDELSEN = {
       // Drejebogen: "Vandet farves." Et lyn her er et døgn eller to i forsøget (Ærligt talt)
       // B20 (29. november 2026): skiltet "Aminosyrer" står ved de gule prikker i vandet (js/begyndelsen.js)
       så: 'Vandet farves. I det er der aminosyrer, byggestenene i dine proteiner, lavet af gas og lyn. Stanley Miller gjorde det i 1953.',
+      // Hvad lynets stykker blev til (plan-begyndelsen-lyn.md afsnit 3, faktatjekket 3. december 2026): Miller, Biochim.
+      // Biophys. Acta 23: 480-489 (1957) via Wikipedia "Miller–Urey experiment": "Hydrogen cyanide (HCN) and aldehydes
+      // (e.g., formaldehyde, acetaldehyde) were demonstrated to form as intermediates early on in the experiment due to the
+      // electric discharge", og Strecker-syntesen ("the reaction of an aldehyde, ammonia, and HCN to a simple amino acid")
+      // "was occurring in the aqueous solution". Skal kunne læses uden spørgsmålet (på tablet og pc står mere alene).
+      mereSpørg: 'Hvad blev stykkerne til?',
+      mere: 'Lynets stykker blev først til små, nye molekyler som blåsyre (HCN) og formaldehyd. I vandet satte de sig sammen med ammoniak og blev til aminosyrer. Det fandt Miller selv ud af i 1957.',
       ord: ['aminosyre'],
     },
     {

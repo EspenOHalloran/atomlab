@@ -1,7 +1,8 @@
 // Liv L5: tegningerne til delen "Begyndelsen" (js/begyndelsen.js styrer dem, data i js/data/liv/begyndelsen.js).
 // Fire scener i én gruppe, og kun én er synlig ad gangen:
 // - kolbe: Millers kolbe med vand, der koger, gasserne som små molekyler (kemikernes farver fra js/molekyle3d.js), to
-//   elektroder og et lyn. Vandet skifter farve, og prikker (aminosyrerne) kommer frem i det.
+//   elektroder og et lyn. Lynet rammer et molekyle metan og et ammoniak: De brækker i stykker, stykkerne bliver til et
+//   nyt stof (HCN) og hydrogen, og det nye synker ned i vandet. Vandet skifter farve, og prikker (aminosyrerne) kommer frem.
 // - hinde: tæt på i vandet. Fedtstoffer (et hoved og en hale) drypper ned og samler sig selv til tre små bobler med et
 //   dobbelt lag. Hovederne og halerne er to InstancedMesh.
 // - rna: en kort RNA-kæde lige ud (kun én side), og en kopi, der bliver bygget et bogstav ad gangen nedenunder. En fejl
@@ -79,15 +80,36 @@ const GAS = { // atomernes pladser i hvert molekyle (enheder) og bindingerne
   vand: { atomer: [['O', 0, 0, 0], ['H', 0.37, 0.29, 0], ['H', -0.37, 0.29, 0]], bånd: [[0, 1], [0, 2]] },
   kuldioxid: { atomer: [['C', 0, 0, 0], ['O', 0.5, 0, 0], ['O', -0.5, 0, 0]], bånd: [[0, 1], [0, 2]] },
   nitrogen: { atomer: [['N', -0.28, 0, 0], ['N', 0.28, 0, 0]], bånd: [[0, 1]] },
+  // Det nye stof, lynet laver: H, C og N på en linje (blåsyre, HCN, som afstandene i metan: C-H 1,07 Å, C≡N 1,16 Å)
+  hcn: { atomer: [['H', -0.54, 0, 0], ['C', 0, 0, 0], ['N', 0.58, 0, 0]], bånd: [[0, 1], [1, 2]] },
 };
 const ATOM_R = { H: 0.13, C: 0.21, N: 0.2, O: 0.2 };
 const BLANDING = {
-  miller: ['metan', 'metan', 'metan', 'ammoniak', 'ammoniak', 'ammoniak', 'hydrogen', 'hydrogen', 'hydrogen', 'vand', 'vand'],
+  // Fire metan og fire ammoniak: Tre lyn rammer hver et par uden skilt, og skiltene bliver stående
+  miller: ['metan', 'metan', 'metan', 'metan', 'ammoniak', 'ammoniak', 'ammoniak', 'ammoniak', 'hydrogen', 'hydrogen', 'hydrogen', 'vand', 'vand'],
   co2: ['kuldioxid', 'kuldioxid', 'kuldioxid', 'kuldioxid', 'nitrogen', 'nitrogen', 'nitrogen', 'nitrogen', 'vand', 'vand'],
 };
 const LYN_TID = 0.35; // sekunder, lynet lyser
 const FARVE_FART = ROLIG ? 20 : 2.2; // så hurtigt skifter vandet farve
 const PRIKKER = LAV_KVALITET ? 40 : 70;
+// Lynet rammer et molekyle metan og et ammoniak (plan-begyndelsen-lyn.md afsnit 2, stilguiden B10): De brækker i stykker,
+// stykkerne samler sig til et nyt molekyle (HCN) og tre hydrogen (CH₄ + NH₃ → HCN + 3 H₂, atomerne går op), og det nye
+// synker ned i vandet. Ca. 3,8 s i alt, kortere med ROLIG.
+const TEMPO = ROLIG ? 0.35 : 1;
+const T_BRUD = 1.0 * TEMPO; // stykkerne glider fra hinanden
+const T_SAML = 0.8 * TEMPO; // stykkerne samler sig
+const T_SYNK = 2.0 * TEMPO; // det nye molekyle synker ned i vandet
+const T_GLØD = 0.5 * TEMPO;
+const NYT_STR = 1.3; // det nye molekyle tegnes lidt større, så man kan følge det ned
+const GNIST = new THREE.Vector3(0, 1.2, 0); // midt mellem elektroderne
+// Molekylerne med skilt bliver ved deres plads (en blød fjeder), to til venstre og to til højre, højt og lavt, så
+// skiltene kan læses og ikke dækker hinanden, også når kolben er lille på tabletten (B18)
+const NAVN_STED = {
+  miller: { metan: [-1.6, 1.0, 0.9], ammoniak: [1.6, 1.0, 0.9], hydrogen: [-1.75, -0.2, 1.1], vand: [1.75, -0.2, 1.1] },
+  co2: { kuldioxid: [-1.6, 1.0, 0.9], nitrogen: [1.6, 1.0, 0.9], vand: [1.75, -0.2, 1.1] },
+};
+const NAVN_FART = 0.3;
+const FJEDER = 0.5;
 
 function lavKolbe() {
   const g = new THREE.Group();
@@ -160,7 +182,7 @@ function lavKolbe() {
     kugle.position.copy(s);
     g.add(stang, kugle);
   }
-  const LYN_PUNKTER = 12;
+  const LYN_PUNKTER = 20;
   const lynGeo = new THREE.BufferGeometry();
   lynGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LYN_PUNKTER * 3), 3));
   const lynLinje = new THREE.Line(lynGeo, new THREE.LineBasicMaterial({ color: new THREE.Color(2.4, 2.6, 3.4), transparent: true }));
@@ -169,15 +191,38 @@ function lavKolbe() {
   lynLys.scale.setScalar(3.4);
   lynLinje.visible = lynLys.visible = false;
   g.add(lynLinje, lynLys);
+  // Lynets vej: fra den ene spids til den anden, eller hen over de to molekyler, det rammer
+  const lynVej = [spids[0].clone(), new THREE.Vector3(), new THREE.Vector3(), spids[1].clone()];
+  let vejAntal = 2;
+  const vejLængde = [0, 0, 0];
+  const sætVej = (punkter) => {
+    vejAntal = punkter.length;
+    punkter.forEach((p, i) => lynVej[i].copy(p));
+  };
+  sætVej(spids);
   const zigzag = () => {
     const a = lynGeo.attributes.position;
+    let ialt = 0;
+    for (let i = 0; i < vejAntal - 1; i++) ialt += vejLængde[i] = lynVej[i].distanceTo(lynVej[i + 1]);
     for (let i = 0; i < LYN_PUNKTER; i++) {
-      const t = i / (LYN_PUNKTER - 1);
+      let s = (i / (LYN_PUNKTER - 1)) * ialt;
+      let j = 0;
+      while (j < vejAntal - 2 && s > vejLængde[j]) s -= vejLængde[j++];
+      tV.lerpVectors(lynVej[j], lynVej[j + 1], vejLængde[j] ? Math.min(1, s / vejLængde[j]) : 0);
       const kant = i === 0 || i === LYN_PUNKTER - 1 ? 0 : 1;
-      a.setXYZ(i, -0.5 + t, 1.2 + kant * (Math.random() - 0.5) * 0.32, kant * (Math.random() - 0.5) * 0.2);
+      a.setXYZ(i, tV.x + kant * (Math.random() - 0.5) * 0.16, tV.y + kant * (Math.random() - 0.5) * 0.32, tV.z + kant * (Math.random() - 0.5) * 0.2);
     }
     a.needsUpdate = true;
   };
+  // Glimt ved de molekyler, lynet rammer (8 faste, så intet laves under brug)
+  const glødPulje = [];
+  for (let i = 0; i < 8; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: lavPrikTekstur(true), color: '#cfe0ff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    s.scale.setScalar(1.3);
+    s.visible = false;
+    glødPulje.push(s);
+    g.add(s);
+  }
 
   // Gasserne
   const atomGeo = new THREE.SphereGeometry(1, LAV_KVALITET ? 10 : 14, LAV_KVALITET ? 8 : 10);
@@ -195,6 +240,7 @@ function lavKolbe() {
       const a = new THREE.Mesh(atomGeo, atomMat[el]);
       a.position.set(x, y, z);
       a.scale.setScalar(ATOM_R[el]);
+      a.userData.el = el;
       m.add(a);
     }
     for (const [i, j] of d.bånd) {
@@ -204,13 +250,20 @@ function lavKolbe() {
       s.position.copy(a).add(b).multiplyScalar(0.5);
       s.scale.y = a.distanceTo(b);
       s.quaternion.setFromUnitVectors(Y, b.clone().sub(a).normalize());
+      s.userData.bånd = true;
       m.add(s);
     }
+    m.userData.navn = navn;
     return m;
   }
   function sætLuft(luft) {
     gasGruppe.clear();
+    hændelser = [];
+    for (const s of glødPulje) s.visible = false;
+    sætVej(spids);
+    nåetVand = 0;
     const t = lavTilfældig(luft === 'co2' ? 2008 : 1952);
+    const navngivet = new Set();
     molekyler = BLANDING[luft].map((navn) => {
       const m = lavMolekyle(navn);
       let p;
@@ -218,14 +271,185 @@ function lavKolbe() {
       while (p.length() > R - 0.55);
       m.position.copy(p);
       m.rotation.set(t() * 6, t() * 6, t() * 6);
-      m.userData = { v: new THREE.Vector3(t() - 0.5, t() - 0.5, t() - 0.5).multiplyScalar(0.5), drej: new THREE.Vector3(t() - 0.5, t() - 0.5, t() - 0.5) };
+      m.userData.v = new THREE.Vector3(t() - 0.5, t() - 0.5, t() - 0.5).multiplyScalar(0.5);
+      m.userData.drej = new THREE.Vector3(t() - 0.5, t() - 0.5, t() - 0.5);
+      // Det første molekyle af hver slags får et skilt: en fast plads og lav fart
+      if (!navngivet.has(navn)) {
+        navngivet.add(navn);
+        m.userData.skilt = true;
+        m.position.set(...NAVN_STED[luft][navn]);
+        m.userData.hjem = m.position.clone();
+        m.userData.v.multiplyScalar(NAVN_FART);
+        m.userData.drej.multiplyScalar(0.6);
+      }
       gasGruppe.add(m);
       return m;
     });
     luften = luft;
   }
 
+  // ---------- Lynet rammer ----------
+  // Det molekyle af slagsen, der er tættest på gnisten (helst et uden skilt)
+  function nærmeste(navn) {
+    const kandidater = molekyler.filter((m) => m.userData.navn === navn);
+    const uden = kandidater.filter((m) => !m.userData.skilt);
+    let bedst = null;
+    for (const m of uden.length ? uden : kandidater) {
+      if (!bedst || m.position.distanceTo(GNIST) < bedst.position.distanceTo(GNIST)) bedst = m;
+    }
+    return bedst;
+  }
+  // Starter en hændelse: De to molekyler brækker i stykker (atomerne flyttes over i gasGruppe), bindingerne bliver tynde
+  // og forsvinder, og et glimt lyser ved hvert molekyle
+  function ram(par, nyFarve) {
+    const h = { t: 0, fase: 'brud', stykker: [], gamle: par, glød: [], farve: nyFarve, punkt: new THREE.Vector3(), nyt: null, fra: new THREE.Vector3(), til: new THREE.Vector3(), iVand: false };
+    for (const m of par) {
+      molekyler.splice(molekyler.indexOf(m), 1);
+      for (const a of [...m.children]) {
+        if (!a.userData.el) continue;
+        const p = a.position.clone().applyQuaternion(m.quaternion).add(m.position);
+        const v = p.clone().sub(m.position);
+        v.multiplyScalar(v.lengthSq() > 1e-4 ? 0.9 / v.length() : 0).add(tV.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.25));
+        a.position.copy(p);
+        gasGruppe.add(a);
+        h.stykker.push({ mesh: a, el: a.userData.el, v, fra: new THREE.Vector3(), til: new THREE.Vector3() });
+      }
+      const s = glødPulje.find((x) => !x.visible);
+      if (s) {
+        s.visible = true;
+        s.position.copy(m.position);
+        h.glød.push(s);
+      }
+    }
+    for (const x of h.stykker) h.punkt.add(x.mesh.position);
+    h.punkt.divideScalar(h.stykker.length);
+    hændelser.push(h);
+  }
+  // Stykkerne samler sig: H, C og N på en linje (det nye stof), og de seks H to og to (hydrogen igen)
+  function startSaml(h) {
+    const C = h.stykker.find((x) => x.el === 'C');
+    const N = h.stykker.find((x) => x.el === 'N');
+    const H = h.stykker.filter((x) => x.el === 'H');
+    // Midten: mellem C og N, inde i kolben og over vandet
+    const c = tV2.copy(C.mesh.position).add(N.mesh.position).multiplyScalar(0.5);
+    if (c.length() > R - 1.2) c.setLength(R - 1.2);
+    c.y = Math.max(c.y, VAND_Y + 0.8);
+    h.fra.copy(c);
+    // Det H, der er tættest på C, går med i det nye molekyle
+    H.sort((a, b) => a.mesh.position.distanceTo(C.mesh.position) - b.mesh.position.distanceTo(C.mesh.position));
+    const [hH, ...rest] = H;
+    const [hx, cx, nx] = GAS.hcn.atomer.map((a) => a[1]);
+    hH.til.set(hx, 0, 0).add(c);
+    C.til.set(cx, 0, 0).add(c);
+    N.til.set(nx, 0, 0).add(c);
+    // De andre seks H to og to (den nærmeste makker)
+    h.par = [];
+    while (rest.length) {
+      const a = rest.shift();
+      rest.sort((x, y) => x.mesh.position.distanceTo(a.mesh.position) - y.mesh.position.distanceTo(a.mesh.position));
+      const b = rest.shift();
+      const m = a.mesh.position.clone().lerp(b.mesh.position, 0.5).lerp(c, 0.25);
+      if (m.length() > R - 0.8) m.setLength(R - 0.8);
+      m.y = Math.max(m.y, VAND_Y + 0.6);
+      a.til.set(-0.19, 0, 0).add(m);
+      b.til.set(0.19, 0, 0).add(m);
+      h.par.push(m);
+    }
+    for (const x of h.stykker) x.fra.copy(x.mesh.position);
+  }
+  // Stykkerne er samlet: Det nye molekyle og tre hydrogen bliver til rigtige molekyler med bindinger
+  function slutSaml(h) {
+    for (const x of h.stykker) gasGruppe.remove(x.mesh);
+    h.nyt = lavMolekyle('hcn');
+    h.nyt.position.copy(h.fra);
+    gasGruppe.add(h.nyt);
+    for (const p of h.par) {
+      const m = lavMolekyle('hydrogen');
+      m.position.copy(p);
+      m.userData.v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.5);
+      m.userData.drej = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5);
+      gasGruppe.add(m);
+      molekyler.push(m);
+    }
+    // Ned i vandet, et stykke under overfladen. Et blødt glimt følger det nye, så øjet kan finde det mellem de andre
+    h.til.set(h.fra.x * 0.6, VAND_Y - 0.75, h.fra.z * 0.6);
+    h.følg = glødPulje.find((x) => !x.visible) ?? null;
+    if (h.følg) h.følg.visible = true;
+  }
+  function opdaterHændelse(h, dt) {
+    h.t += dt;
+    if (h.fase === 'brud') {
+      const k = Math.min(1, h.t / 0.25);
+      for (const m of h.gamle) {
+        for (const s of m.children) s.scale.x = s.scale.z = 1 - k;
+        if (k >= 1 && m.parent) gasGruppe.remove(m);
+      }
+      const dæmp = Math.max(0, 1 - dt * 1.8);
+      h.punkt.set(0, 0, 0);
+      for (const x of h.stykker) {
+        x.mesh.position.addScaledVector(x.v, dt);
+        x.v.multiplyScalar(dæmp);
+        // Inde i kolben og over vandet
+        if (x.mesh.position.length() > R - 0.45) {
+          x.mesh.position.setLength(R - 0.45);
+          x.v.multiplyScalar(-0.3);
+        }
+        if (x.mesh.position.y < VAND_Y + 0.35) {
+          x.mesh.position.y = VAND_Y + 0.35;
+          x.v.y = Math.abs(x.v.y) * 0.3;
+        }
+        h.punkt.add(x.mesh.position);
+      }
+      h.punkt.divideScalar(h.stykker.length);
+      if (h.t >= T_BRUD) {
+        h.fase = 'saml';
+        h.t = 0;
+        startSaml(h);
+      }
+    } else if (h.fase === 'saml') {
+      const k = blød(h.t / T_SAML);
+      for (const x of h.stykker) x.mesh.position.lerpVectors(x.fra, x.til, k);
+      h.punkt.copy(h.fra);
+      if (h.t >= T_SAML) {
+        h.fase = 'synk';
+        h.t = 0;
+        slutSaml(h);
+      }
+    } else if (h.fase === 'synk') {
+      const t = Math.min(1, h.t / T_SYNK);
+      h.nyt.position.lerpVectors(h.fra, h.til, blød(t));
+      h.nyt.rotation.z = Math.sin(t * 3) * 0.4;
+      const str = (1 + (NYT_STR - 1) * blød(t / 0.15)) * (t < 0.7 ? 1 : 1 - 0.85 * blød((t - 0.7) / 0.3));
+      h.nyt.scale.setScalar(str);
+      h.punkt.copy(h.nyt.position);
+      if (h.følg) {
+        h.følg.position.copy(h.nyt.position);
+        h.følg.scale.setScalar(1.6 * str);
+        h.følg.material.opacity = (ROLIG ? 0.25 : 0.45) * Math.min(1, h.t / (0.3 * TEMPO));
+      }
+      // I vandet: Vandet farves lidt mere, og det nye molekyle bliver til en af de gule prikker
+      if (!h.iVand && h.nyt.position.y < VAND_Y) {
+        h.iVand = true;
+        nåetVand++;
+        mål = Math.max(mål, h.farve);
+      }
+      if (t >= 1) {
+        gasGruppe.remove(h.nyt);
+        if (h.følg) h.følg.visible = false;
+        h.fase = 'færdig';
+      }
+    }
+    const lys = Math.max(0, 1 - h.t / T_GLØD);
+    for (const s of h.glød) {
+      s.material.opacity = (h.fase === 'brud' ? lys : 0) * (ROLIG ? 0.4 : 0.9);
+      if (h.fase !== 'brud' || lys <= 0) s.visible = false;
+    }
+  }
+
   let luften = 'miller';
+  let hændelser = []; // lyn, der har ramt, og som stadig er i gang
+  let nåetVand = 0; // nye molekyler, der er nået ned i vandet
+  let ramte = false; // ramte det sidste lyn noget? (ellers farer gasserne rundt som før)
   let farve = 0; // vist farve (0-1)
   let mål = 0;
   let lynTid = 0;
@@ -241,10 +465,15 @@ function lavKolbe() {
   }
 
   function opdater(dt, tid) {
-    // Gasserne svæver rundt i kolben, hurtigere lige efter et lyn
-    const fart = 1 + (lynTid > 0 ? 4 : 0);
+    // Gasserne svæver rundt i kolben. Ramte lynet ikke noget, farer de hurtigere rundt lige efter (ellers står de roligt,
+    // så man kan følge stykkerne)
+    const fart = 1 + (lynTid > 0 && !ramte ? 4 : 0);
     for (const m of molekyler) {
       const u = m.userData;
+      if (u.hjem) {
+        // Molekylerne med skilt svinger lidt om deres plads
+        u.v.addScaledVector(tV.copy(u.hjem).sub(m.position), FJEDER * dt).multiplyScalar(Math.max(0, 1 - 0.15 * dt));
+      }
       m.position.addScaledVector(u.v, dt * fart);
       if (m.position.length() > R - 0.5 || m.position.y < VAND_Y + 0.45) {
         // Spring tilbage fra glasset eller vandet (normalen peger ud af rummet)
@@ -261,6 +490,8 @@ function lavKolbe() {
       const bund = -Math.sqrt(Math.max(0, (r - 0.25) ** 2 - u.x * u.x - u.z * u.z));
       b.position.set(u.x + Math.sin(tid * 3 + u.t * 9) * 0.05, bund + (VAND_Y - bund) * u.t, u.z);
     }
+    for (const h of hændelser) opdaterHændelse(h, dt);
+    if (hændelser.some((h) => h.fase === 'færdig')) hændelser = hændelser.filter((h) => h.fase !== 'færdig');
     if (Math.abs(mål - farve) > 0.001) {
       farve += (mål - farve) * Math.min(1, dt * FARVE_FART);
       if (Math.abs(mål - farve) < 0.002) farve = mål;
@@ -297,12 +528,43 @@ function lavKolbe() {
     },
     farve: () => farve,
     mål: () => mål,
-    lyn() {
+    // Et lyn. Er der et molekyle metan og et ammoniak, rammer det dem, og vandet farves mod nyFarve, når det nye stof
+    // når vandet. Ellers lyser det bare, og vandet farves med det samme.
+    lyn(nyFarve = mål) {
       lynTid = LYN_TID;
       zigTid = 0;
       lynLinje.visible = lynLys.visible = true;
+      const a = luften === 'miller' ? nærmeste('metan') : null;
+      const b = luften === 'miller' ? nærmeste('ammoniak') : null;
+      ramte = Boolean(a && b);
+      if (!ramte) {
+        sætVej(spids);
+        mål = Math.max(mål, nyFarve);
+        return false;
+      }
+      const [v, h] = a.position.x < b.position.x ? [a, b] : [b, a];
+      sætVej([spids[0], v.position, h.position, spids[1]]);
+      ram([v, h], nyFarve);
+      return true;
     },
     lyser: () => lynTid > 0,
+    arbejder: () => hændelser.length > 0,
+    // Skiltet ved det, lynet laver (det seneste lyn): 'stykker' eller 'nyt' og punktet i kolbens gruppe
+    skilt() {
+      const h = hændelser.at(-1);
+      return h ? { slags: h.fase === 'synk' ? 'nyt' : 'stykker', punkt: h.punkt } : null;
+    },
+    // Molekylerne med skilt: navnet på slagsen og punktet i kolbens gruppe
+    navne: () => molekyler.filter((m) => m.userData.skilt).map((m) => ({ navn: m.userData.navn, punkt: m.position })),
+    // Til tests: bindinger i gassen og i stykkerne lige nu, og nye molekyler, der er nået ned i vandet
+    bånd() {
+      let n = 0;
+      gasGruppe.traverse((o) => { if (o.userData.bånd && o.scale.x > 0.5) n++; });
+      return n;
+    },
+    nåetVand: () => nåetVand,
+    prikker: () => prikker.count,
+    antal: () => molekyler.length,
   };
 }
 

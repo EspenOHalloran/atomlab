@@ -13,17 +13,18 @@ import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor } from './lag.js';
 import { lavKontakt } from './kontakt.js';
 import { tagVentForløb } from './gaa.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { BEGYNDELSEN } from './data/forloeb/begyndelsen.js';
-import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT } from './data/liv/begyndelsen.js';
+import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT } from './data/liv/begyndelsen.js';
 import { lavBegyndelsenTegning } from './liv/begyndelsen.js';
 
 const $ = (id) => document.getElementById(id);
 const SCENER = ['kolbe', 'hinde', 'rna', 'trappe'];
 const TONING = 260; // ms for hver halvdel af toningen mellem to scener (stilguiden A10)
 const VIS_LYN = ROLIG ? 120 : 380; // ms mellem lynene, når "Næste ›" viser handlingen
-// Nøglen nederst i scenen: hvad prikkerne og kuglerne er
+// Nøglen midt under tegningen: hvad prikkerne og kuglerne er. I kolben står den kun i laboratoriet (i turen har gasserne
+// skilte, plan-begyndelsen-lyn.md afsnit 2)
 const NØGLE = {
   miller: 'Metan (CH₄) · ammoniak (NH₃) · hydrogen (H₂) · og damp fra vandet',
   co2: 'Kuldioxid (CO₂) · nitrogen (N₂) · og damp fra vandet',
@@ -116,11 +117,18 @@ export function stop() {
 
 function opdater(dt, tid) {
   tegning.opdater(dt, tid);
+  // Skiltet ved lynets stykker og det nye stof skifter: Klodsen tegner skiltene om
+  const lynSkilt = tegning.kolbe.skilt()?.slags ?? '';
+  if (lynSkilt !== sidsteLynSkilt) {
+    sidsteLynSkilt = lynSkilt;
+    if (kørerForløb()) tegnForløb();
+  }
   // Kopien er færdig, eller boblerne har samlet sig: knapperne til venstre skifter
   const nu = `${scene}${tegning.hinde.fase()}${tegning.rna.kopierer()}${tegning.rna.færdig()}`;
   if (nu !== styret) visStyring();
 }
 let styret = ''; // det, venstre panel sidst blev tegnet efter
+let sidsteLynSkilt = '';
 
 // ---------- Scenerne ----------
 // Skifter scene. Billedet toner kort ud og ind, og scenen sættes op, når det er mørkt (straks: uden toning).
@@ -171,8 +179,8 @@ function lyn() {
   if (scene !== 'kolbe') return;
   kolbe.lyn++;
   lyd.elektron();
-  tegning.kolbe.lyn();
-  tegning.kolbe.sætFarve(kolbeFarve(kolbe.luft, kolbe.kalk, kolbe.lyn));
+  // Rammer lynet et molekyle metan og et ammoniak, farves vandet først, når det nye stof når ned i det
+  tegning.kolbe.lyn(kolbeFarve(kolbe.luft, kolbe.kalk, kolbe.lyn));
   panel();
 }
 
@@ -231,7 +239,7 @@ function tryk(x, y) {
   if (scene === 'trappe') vælgTrin(tegning.trappe.trinVed(stråle.ray));
   else if (scene === 'kolbe') {
     if (trin === 'luften' && !kolbe.skiftet) forløbVink('Skift først luften.');
-    else lyn();
+    else if (!trin || kolbe.lyn < LYN_FULD) lyn(); // i turen er tre lyn nok (så de molekyler, der har skilte, bliver)
   } else if (scene === 'hinde') dryp();
   else if (scene === 'rna') kopiér();
 }
@@ -297,7 +305,8 @@ function panel() {
 }
 
 function nøgle() {
-  $('begNøgle').textContent = scene === 'kolbe' ? NØGLE[kolbe.luft] : NØGLE[scene];
+  const tekst = scene !== 'kolbe' ? NØGLE[scene] : kørerForløb() ? '' : NØGLE[kolbe.luft];
+  if ($('begNøgle').textContent !== tekst) $('begNøgle').textContent = tekst;
 }
 
 // ---------- Turen ----------
@@ -327,6 +336,15 @@ function gåTil(gaa) {
 
 // Skilte i scenen (klodsens skilte, stilguiden B20): et punkt i scenens egen gruppe, regnet om til verden
 const iScene = (id, x, y, z) => (v) => tegning[id].gruppe.localToWorld(v.set(x, y, z));
+// Skiltene i kolben, mens man gætter og prøver (plan-begyndelsen-lyn.md afsnit 2, B9 og B14): navnene på ét molekyle af
+// hver slags (lidt over det) og "Stykker" eller "Nyt stof" ved det, det seneste lyn laver
+function kolbeSkilte() {
+  const k = tegning.kolbe;
+  const ud = k.navne().map(({ navn, punkt }) => ({ tekst: GAS_NAVN[navn], når: 'gør', punkt: (v) => k.gruppe.localToWorld(v.copy(punkt).setY(punkt.y + 0.3)) }));
+  const s = k.skilt();
+  if (s) ud.push({ tekst: LYN_SKILT[s.slags], når: 'gør', punkt: (v) => k.gruppe.localToWorld(v.copy(s.punkt).setY(s.punkt.y + 0.3)) });
+  return ud;
+}
 
 const lynKnap = { id: 'lyn', tekst: 'Lyn', kugle: 'beg-lyn', gør: () => lyn(), tæller: () => `${Math.min(kolbe.lyn, LYN_FULD)}/${LYN_FULD}` };
 // "Næste ›" før handlingen: lynene en ad gangen, så man ser vandet skifte farve
@@ -339,9 +357,10 @@ const DEL = {
     kolbe: {
       start: () => trinStart('kolbe', 'kolbe', () => nyKolbe('miller', false)),
       knapper: [lynKnap],
-      // De gule prikker i vandet (aminosyrerne, PRIKKER i js/liv/begyndelsen.js)
-      skilte: [{ tekst: 'Aminosyrer', punkt: iScene('kolbe', 0.9, -1.7, 1.1) }],
-      færdig: () => scene === 'kolbe' && kolbe.luft === 'miller' && kolbe.lyn >= LYN_FULD,
+      // De gule prikker i vandet (aminosyrerne, PRIKKER i js/liv/begyndelsen.js) i Så, gassernes navne og lynets stykker før
+      skilte: () => [...kolbeSkilte(), { tekst: 'Aminosyrer', punkt: iScene('kolbe', 0.9, -1.7, 1.1) }],
+      // Så kommer, når det sidste nye stof er nået ned i vandet (B10: forvandlingen kan følges)
+      færdig: () => scene === 'kolbe' && kolbe.luft === 'miller' && kolbe.lyn >= LYN_FULD && !tegning.kolbe.arbejder(),
       visMig: () => visLyn(),
     },
     luften: {
@@ -359,9 +378,9 @@ const DEL = {
           { ...lynKnap, aktiv: () => kolbe.skiftet },
         ];
       },
-      // Kalken på bunden (inden for de 1,6, hvor kalken ligger)
-      skilte: [{ tekst: 'Kalk', punkt: iScene('kolbe', 0.2, -2.55, 0.9) }],
-      færdig: () => kolbe.skiftet && kolbe.luft === 'co2' && kolbe.lyn >= LYN_FULD,
+      // Kalken på bunden (inden for de 1,6, hvor kalken ligger) i Så, gassernes navne før (Millers, til luften er skiftet)
+      skilte: () => [...kolbeSkilte(), { tekst: 'Kalk', punkt: iScene('kolbe', 0.2, -2.55, 0.9) }],
+      færdig: () => kolbe.skiftet && kolbe.luft === 'co2' && kolbe.lyn >= LYN_FULD && !tegning.kolbe.arbejder(),
       visMig: () => {
         if (!kolbe.skiftet) skiftLuften();
         vent(VIS_LYN, () => visLyn());
@@ -426,6 +445,7 @@ function skiftLuften() {
   kolbe.skiftet = true;
   nyKolbe('co2', true);
   forløbVink('');
+  tegnForløb(); // de nye gassers skilte
 }
 
 // ---------- Til tests (?test) ----------
@@ -436,7 +456,9 @@ export function testAdgang() {
     scene: () => scene,
     trin: () => trin,
     vælgScene: (id) => vælgScene(id, { straks: true }),
-    kolbe: () => ({ ...kolbe, farve: tegning.kolbe.farve(), mål: tegning.kolbe.mål(), kalkVist: tegning.kolbe.kalk(), lyser: tegning.kolbe.lyser() }),
+    kolbe: () => ({ ...kolbe, farve: tegning.kolbe.farve(), mål: tegning.kolbe.mål(), kalkVist: tegning.kolbe.kalk(), lyser: tegning.kolbe.lyser(),
+      arbejder: tegning.kolbe.arbejder(), bånd: tegning.kolbe.bånd(), nåetVand: tegning.kolbe.nåetVand(), prikker: tegning.kolbe.prikker(), antal: tegning.kolbe.antal(),
+      skilt: tegning.kolbe.skilt()?.slags ?? null, nøgle: $('begNøgle').textContent, nøgleVist: $('begNøgle').offsetParent !== null }),
     hinde: () => ({ fase: tegning.hinde.fase(), antal: tegning.hinde.antal }),
     rna: () => ({ bygget: tegning.rna.bygget(), fejl: tegning.rna.fejl(), færdig: tegning.rna.færdig(), kopierer: tegning.rna.kopierer() }),
     trappe: () => ({ valgt: tegning.trappe.valgt(), forsøg: tegning.trappe.forsøg(), prøver: tegning.trappe.prøver(), topNået: tegning.trappe.topNået() }),
