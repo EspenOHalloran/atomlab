@@ -186,6 +186,20 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 | Telefoner, bærbare og elbiler, og strøm fra sol og vind | Ny | Nobelkomiteens pressemeddelelse 2019 |
 | Elektroderne er mange små korn med elektrolyt imellem | Afsnit 2 (Chen m.fl. 2020) | "Ærligt talt" |
 
+### 8b. Faktatjek af PR 1 (3. december 2026, Opus, hovedsessionen selv)
+| Påstand i teksten | Resultat | Kilde |
+|---|---|---|
+| Lithium sidder mellem lagene i grafit og bevæger sig langs lagene, ikke tværs igennem | OK (Ret sikker). Målt på HOPG: ca. 4,4 · 10⁻⁶ cm²/s langs lagene og ca. 8,7 · 10⁻¹² cm²/s tværs, og beregningerne giver også hurtig vandring i laget | Persson m.fl., J. Phys. Chem. Lett. 2010 ("Lithium Diffusion in Graphitic Carbon"), læst som resumé hos LBL (bestar.lbl.gov 2010/08), ikke hele artiklen |
+| Det samme i lithium-kobolt-oxid: lithium vandrer i sit eget lag (2D) | OK (Ret sikker). Van der Ven og Ceder 2000 (Electrochem. Solid-State Lett. 3(7)): hop mellem pladser i lithiumlaget (divacancy). Kanten ({104}) giver adgang til de hurtige lag (Takeuchis gruppe). Ingen direkte måling af "kun fra kanten" | Kun resuméer og søgeresultater (typeset.io, RSC 2015 og 2021) |
+| Under afladning hober ionerne sig op ved forsiden af metaloxidet (kornets overflade er fuld) | OK (Ret sikker) | Faktagrundlaget afsnit 2 og 5b punkt 3 |
+| Når lampen slukkes, glider de længere ind (udjævningen) | OK (Sikker) | Kirk m.fl. 2021 |
+| Elektroderne er **millioner** af små korn (udkastet sagde "tusindvis") | **Rettet**: En celle på 1.000 mAh har ca. 330 cm² elektrode (ca. 3 mAh/cm²), ca. 75 µm tyk og ca. 2/3 korn, altså ca. 1,6 cm³ korn med radius ca. 5 µm (5,9 · 10⁻¹⁰ cm³ hver): ca. 3 milliarder. "Millioner" er sandt under alle rimelige tal | Chen m.fl. 2020 (radius og tykkelse), egen udregning |
+| Ionerne i elektrolytten fordeler sig også skævt | OK (Sikker) | Kirk m.fl. 2021 |
+| Beskyttelsen måler spændingen, mens batteriet arbejder, og med stor strøm når den 3,0 V lidt før tom | OK (Ret sikker, som afsnit 4 i faktagrundlaget) | Faktagrundlaget afsnit 4 |
+| Efter en pause kryber spændingen op, og batteriet **kan** give lidt mere med lille strøm | OK med "kan" | Kirk m.fl. 2021, Teodorescu m.fl. 2026 |
+| 3,0 V som grænse | Spillets tal (beskyttelseskredse ligger typisk ca. 2,5-3,0 V). Stod der i forvejen | Uændret |
+| Kobberet kan opløses under ca. 3 V | Uændret tekst (stod der i forvejen) | |
+
 ## 9. Spørgsmål til jer (min anbefaling står først)
 *Ingen af dem er et retningsvalg. Turen følger skabelonen, Retningen og stilguiden, og planen bryder ingen regel. Spørgsmål 3 og 4 ændrer to af jeres tidligere valg (SF2's tone og SF3 "efter prøven").*
 1. **Kernesætningen og det første wow** (afsnit 2): (a) Ja, de passer. (b) Ret dem (skriv hvordan).

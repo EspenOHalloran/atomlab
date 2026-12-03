@@ -173,7 +173,7 @@ export const OPGAVER_BATTERI = [
   },
   {
     id: 'b-tom', titel: 'Aflad batteriet, til beskyttelsen slår fra', tip: 'Aflad, til spændingen når 3,0 V.',
-    fakta: 'Mange LiPo-batterier, fx i telefoner, har et lille beskyttelseskredsløb. I fx droner passer laderen og elektronikken på i stedet. Går en celle meget længere ned end 3 V, kan kobberet i den begynde at opløses, og cellen tager skade.',
+    fakta: 'Beskyttelsen måler spændingen, mens batteriet arbejder. Med stor strøm falder spændingen mere, så den når 3,0 V, lidt før batteriet er helt tomt. Efter en pause kryber spændingen op igen, og batteriet kan give lidt mere med lille strøm. Går en celle meget længere ned end 3 V, kan kobberet i den begynde at opløses, og cellen tager skade.',
   },
   {
     id: 'b-hurtig', titel: 'Lad hurtigt, og hold øje med varmen', tip: 'Vælg "Hurtig", og tryk "Oplad".',
