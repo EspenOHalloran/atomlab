@@ -23,7 +23,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Ikke prøvet endnu:** Videnskabsfolkene (Huygens, Tycho, Einstein), Gåderne på tabletten (Antistof, skinnen, Sort hul) og Måner.
 
 ## Rettelser efter jeres fund 3. december 2026 (go givet)
-- **Begyndelsen, lynet og molekylernes navne:** ny session i sporet Molekyler med prompten i [plan-begyndelsen-lyn.md](plan-begyndelsen-lyn.md) (Opus, effort høj).
+- **Begyndelsen, lynet og molekylernes navne:** lavet 3. december 2026 (spor Molekyler, [plan-begyndelsen-lyn.md](plan-begyndelsen-lyn.md) under "Lavet"). Venter på prøven.
 - **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: først en plan i en ny session (nyt spor Batteriet, Opus xhigh), prompten i [prompt-batteri-tur.md](prompt-batteri-tur.md). SF3 tages med i planen.
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
