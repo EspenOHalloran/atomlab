@@ -138,3 +138,18 @@ Drejebogens tre spørgsmål (afsnit 9): Hvilke tre ting skal en ild bruge? Hvorf
 3. **(a)** Gryden findes kun i turen, ikke i laboratoriet (bryder B7 med vilje, sikkerheden).
 4. **(a)** Knappen "Prøv med CO₂" under Så i trin 1.
 5. Ikke stillet i dialogen (højst fire spørgsmål). **Valgt af Opus (kan ændres):** to PR'er, hver i sin session (afsnit 6).
+
+## Lavet
+**PR 1 (3. december 2026, Opus, effort høj): turen og trekanten.** `ILD_3` (tre trin, til PR 2 giver gryden), `DEL_3` i `js/ild.js`, glasset ved siden af lyset med "Prøv med CO₂", gashanen på slangen, glasset med vand og dampen, trekanten `#ildTrekant`, `ildtrekant` i Ordbogen, starten (↻ Tur med fire ture, `?forloeb=ild3#ild`, "Din fremgang", hjælpen, af sig selv efter Ild 2), Ild 2's vej 2 og testen `ild-forloeb3` (12 tjek). Faktatjekket: [fakta-ild/faktatjek-forloeb3.md](fakta-ild/faktatjek-forloeb3.md). Kode: [kode/ild-ture.md](kode/ild-ture.md).
+
+**Valgt af Opus i PR 1 (kan ændres af jer):**
+- **Rettet efter faktatjekket:** Gashanen giver "Går hurtigt ud" (ikke "næsten med det samme", og ikke "kun den sidste gas i slangen", som ikke er fundet i en kilde). Svaret på "Oxygenet" i trin 3 er "Lidt, for vandet og dampen holder luften væk. Men det vigtigste er varmen". Brandbæltet er en stribe, "som ilden har svært ved at komme over".
+- **Kortere for telefonen (844×390):** Spørg i trin 1 er "Hvad sker der med flammen, når glasset kommer over lyset?" (skiltet "Glasset" viser glasset), gættene er korte ("Brænder videre", "Går straks ud", "Bliver mindre og går ud"), og gættene står `alene` i alle tre trin, så linjen ikke ruller.
+- **Knappen hedder "Luk gashanen"** (samme ord som skiltet og gør, B9), ikke "Luk for gassen". Under Så: "Åbn gashanen" (og luk igen), og i trin 3 "Ny tændstik".
+- **Et "Hvorfor …?" i trin 1 og 3** (B20), ikke i trin 2, som er let: "Hvorfor gik den ud med oxygen tilbage?" og "Hvorfor tager vand varmen?".
+- **Så i trin 3** er kortet til "Det sydede, og flammen gik ud: Vandet tog varmen. Ilden skal bruge brændstof, oxygen og varme. Det hedder ildtrekanten." Træet, der holder op med at lave gas, står bag "Hvorfor tager vand varmen?".
+- **Glasset går hurtigere ud** (også i laboratoriet): Målt tog det ca. 9 s fra glasset var nede, ikke ca. 3 s, som koden skrev. Nu ca. 3,3 s (`GLAS_SLUK`).
+- **Gashanen går ud over ca. 2,3 s**, også med kontakten "Gas" i laboratoriet (én funktion, `sætGas`). "Ærligt talt" siger, at det går hurtigere i virkeligheden.
+- **Glasset med vand står også i laboratoriet,** når tændstikken er fremme ved stearinlyset, og "Vand" sender tændstikken ned i det (B7).
+- **Skiltene peger, ingen ekstra ring:** Glasset, gashanen og vandet har skilte med samme ord som gør, som luftringen i Ild 2.
+- **Kernesætningen har to sætninger i PR 1.** Sætningen om gryden kommer med trin 4 i PR 2. Vejene efter turen er "Leg med flammen" og "Se, hvor varmen kommer fra" (knaldgassen, testen `forloeb` kræver to veje), til PR 2 giver kortet "Hvad må man ikke slukke med vand?".

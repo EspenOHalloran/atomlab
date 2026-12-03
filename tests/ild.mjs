@@ -96,7 +96,7 @@ await I(() => { const a = atomlabTest.ild; a.vælgFlamme('brænder'); a.spol(1);
 const gul = await T(() => ({ f: atomlabTest.ild.brænderFlamme(), titel: atomlabTest.ild.panel().titel }));
 await I(() => { const a = atomlabTest.ild; a.sætLuft(1); a.spol(3); });
 const blå = await T(() => ({ f: atomlabTest.ild.brænderFlamme(), titel: atomlabTest.ild.panel().titel }));
-await I(() => { const a = atomlabTest.ild; a.sætGas(false); a.spol(1); });
+await I(() => { const a = atomlabTest.ild; a.sætGas(false); a.spol(3); }); // (går ud over ca. 2,3 s fra Ild 3, GAS_FART)
 const lukket = await tilstand();
 tjek('gasbrænderen er gul med lidt luft, blå med luft nok, og den går ud, når gassen lukkes',
   gul.f.sod > 0.95 && gul.titel === PANEL.brænderLidt.titel && blå.f.sod < 0.05 && blå.titel === PANEL.brænderMeget.titel && !lukket.brænderBrænder,
