@@ -21,10 +21,10 @@
 ## 3. Fakta, der skal tjekkes (få, byggesessionen tjekker selv)
 | Påstand | Kilde | Status |
 |---|---|---|
-| Gnisterne laver først blåsyre (HCN) og aldehyder (fx formaldehyd) | W "Miller–Urey experiment" (Miller 1957, Biochim. Biophys. Acta 23: 480-489: "Hydrogen cyanide (HCN) and aldehydes (e.g., formaldehyde, acetaldehyde) were demonstrated to form as intermediates early on in the experiment due to the electric discharge") | Læst 3. december 2026, læs Miller 1957 eller Cleaves 2012, hvis muligt |
-| I vandet bliver de til aminosyrer med ammoniak (Strecker) | W "Miller–Urey experiment" ("Strecker synthesis describes the reaction of an aldehyde, ammonia, and HCN to a simple amino acid") | Læst 3. december 2026 |
-| Gnisterne gik i en uge | [fakta-liv/begyndelsen.md](fakta-liv/begyndelsen.md) afsnit 3 (Lazcano og Bada: "for a whole week") | Sikker |
-| "Resten bliver til hydrogen igen" | CH₄ + NH₃ → HCN + 3 H₂ (atomerne går op) | Regn efter |
+| Gnisterne laver først blåsyre (HCN) og aldehyder (fx formaldehyd) | W "Miller–Urey experiment" (Miller 1957, Biochim. Biophys. Acta 23: 480-489: "Hydrogen cyanide (HCN) and aldehydes (e.g., formaldehyde, acetaldehyde) were demonstrated to form as intermediates early on in the experiment due to the electric discharge") | **OK** (byggesessionen 3. december 2026: Wikipedias kildetekst læst igen. PubMed og Springer (Cleaves 2012) er lukket i miljøet, så Miller 1957 er ikke læst direkte) |
+| I vandet bliver de til aminosyrer med ammoniak (Strecker) | W "Miller–Urey experiment" ("Strecker synthesis describes the reaction of an aldehyde, ammonia, and HCN to a simple amino acid", og "strong evidence that Strecker amino acid synthesis was occurring in the aqueous solution", kilde Miller 1957) | **OK**. Teksten siger "Det fandt Miller selv ud af i 1957" (han målte stofferne undervejs) |
+| Gnisterne gik i en uge | [fakta-liv/begyndelsen.md](fakta-liv/begyndelsen.md) afsnit 3 (Lazcano og Bada: "for a whole week") | Sikker. Står allerede i "Ærligt talt" ("en uge er blevet til sekunder"), så den nye linje gentager det ikke |
+| "Resten bliver til hydrogen igen" | CH₄ + NH₃ → HCN + 3 H₂: C 1 = 1, N 1 = 1, H 4 + 3 = 7 = 1 + 6 | **OK** (regnet efter). Derfor rammer lynet et molekyle metan **og** et ammoniak (se "Lavet") |
 
 ## 4. Hvad der skal bygges (én PR, én session, Opus, effort høj)
 - `js/liv/begyndelsen.js`: `lyn()` vælger det nærmeste molekyle af metan eller ammoniak, bøjer stregen hen over det og sætter et lille forløb i gang (brud, stykker, nyt molekyle, ned i vandet, prik), kun med `dt` (står stille under pause), `ROLIG` kortere. Fire molekyler er "navnemolekyler" med lavere fart.
@@ -39,6 +39,13 @@
 
 ## Jeres svar (3. december 2026)
 **Go til planen med alle anbefalingerne:** (1a) skiltet ved det nye molekyle siger "Nyt stof", og navnene står under "Hvad blev stykkerne til?", (2a) skilte på ét molekyle af hver slags, mens man gætter og prøver, (3a) nøglen midt under tegningen i de tre andre scener, og (4) byggeriet i en ny session.
+
+## Lavet (3. december 2026, byggesessionen, Opus)
+Afsnit 2 og 4 er bygget i én PR. **Valgt af Opus (kan ændres):**
+- **Lynet rammer to molekyler, ikke ét:** Det nye stof (H, C og N) kræver C fra metan og N fra ammoniak. Lynet bøjer derfor hen over det molekyle metan og det ammoniak, der er tættest på gnisten, og de seks andre H bliver til tre hydrogen. Kolben har nu fire metan og fire ammoniak, så tre lyn rammer molekyler uden skilt. "Ærligt talt" siger: "Her rammer lynet ét molekyle metan og ét ammoniak og laver ét nyt (tegnet som blåsyre, HCN). I forsøget ramte gnisterne et utal af molekyler, og stofferne blev til gennem mange små skridt, som ikke er tegnet."
+- **Nøglen står i laboratoriet også i kolben** (midt under tegningen med gassernes navne): Klodsens skilte findes kun i turen, og uden nøglen ville laboratoriet ikke have navnene. I turen er den væk i kolben.
+- **Svaret står alene på tablet og pc** (erfaringen fra Ild 2), så `mere` begynder med "Lynets stykker blev først til …".
+- **Så kommer, når det sidste nye stof er nået ned i vandet** (B10), og vandet farves først dér.
 
 ## Prompt til byggesessionen (kopiér, Opus, effort høj)
 > Spor: Molekyler. Navngiv chatten "Molekyler · Begyndelsen: lynet og molekylernes navne". Tjek først i `origin/main`, at det ikke er bygget (`git log origin/main --oneline -20`, `git grep "Nyt stof" origin/main -- js`). Læs `docs/plan-begyndelsen-lyn.md` (hele, den er kort, med "Jeres svar"), `docs/lige-nu/molekyler.md`, linjerne om Begyndelsen i `docs/kode/begyndelsen.md`, stilguiden B9, B10, B14 og B18, tjekliste D, E og F og `docs/erfaringer/forloeb.md`. Byg planens afsnit 2 og 4 som én PR: lynet, der rammer et molekyle og laver et nyt stof (kun `dt`, `ROLIG` kortere), skiltene på gasserne i trin 1 og 2, nøglen væk i kolben og midt under tegningen i de andre scener, `mereSpørg` "Hvad blev stykkerne til?" og linjen i "Ærligt talt". `/faktatjek` af de nye tekster (planens afsnit 3) før de skrives ind. Nye tjek i `tests/begyndelsen.mjs`, `--ændret` i baggrunden, skærmbilleder af trin 1 på pc (1475×1075, som jeres), 892×412 og 768×1024, `/faerdig`, PR og merge.
