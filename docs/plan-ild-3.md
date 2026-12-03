@@ -132,4 +132,9 @@ Drejebogens tre spørgsmål (afsnit 9): Hvilke tre ting skal en ild bruge? Hvorf
 5. **Antal PR'er:** (a) To, hver i sin session (afsnit 6). (b) Én stor PR i én session.
 
 ## Jeres svar
-*(skrives ind, når I har svaret)*
+**3. december 2026 (dialogen efter planen): anbefalingen til spørgsmål 1-4.**
+1. **(a)** Titlen er "Sluk den!", og ildtrekanten er ordet, turen ender med i trin 3.
+2. **(a)** En lille tegnet trekant i scenen, der får én side pr. trin under Så og bliver hel med navnet i trin 3 (skjult, mens man gætter).
+3. **(a)** Gryden findes kun i turen, ikke i laboratoriet (bryder B7 med vilje, sikkerheden).
+4. **(a)** Knappen "Prøv med CO₂" under Så i trin 1.
+5. Ikke stillet i dialogen (højst fire spørgsmål). **Valgt af Opus (kan ændres):** to PR'er, hver i sin session (afsnit 6).
