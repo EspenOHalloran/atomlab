@@ -153,18 +153,21 @@ const undervejs = await T(() => {
 });
 await spol(3);
 await fase('så');
+// (Farten afhænger af, hvor på banen prikken er: 0,55 i den kolde luft og 1,6 i den varme. Derfor faste grænser, når
+// tyngden er helt nede: højst 1,6 · (0,03 + 0,97 · 0,01) · 0,6 ≈ 0,04 i vægtløshed, mindst 0,55 · 0,6 ≈ 0,33 på Jorden)
 const så4 = await T(() => {
   const a = atomlabTest.ild;
+  a.spol(2);
   const r0 = a.luft().ring;
   a.spol(0.6);
   const r1 = a.luft().ring;
   return { skift: a.skift(), tyngde: a.lysFlamme().tyngde, linje: document.querySelector('#ild .forløb-linje').textContent, valgt: document.querySelector('#ild .fl-handling[data-knap="rum"]')?.classList.contains('valgt'),
     flyt: Math.hypot(r1[0] - r0[0], r1[1] - r0[1]), skilte: a.forløb.skilte().map((x) => x.tekst), foto: document.querySelector('#ild .fl-handling[data-knap="foto"]')?.textContent };
 });
-tjek('trin 4: prikkerne bevæger sig på Jorden, "På Jorden" før, "Ingen op og ned …" undervejs (stadig halvvejs efter 1,2 s og stille under pause), og så en halvkugle med Mir i svaret på gættet, prikkerne står næsten stille (under en tiendedel af farten på Jorden) med skiltet "Luften står næsten stille", og "Se NASA\'s foto ›" står under Så',
+tjek('trin 4: prikkerne bevæger sig på Jorden, "På Jorden" før, "Ingen op og ned …" undervejs (stadig halvvejs efter 1,2 s og stille under pause), og så en halvkugle med Mir i svaret på gættet, prikkerne står næsten stille (under 0,06 enheder på 0,6 s mod mindst 0,33 på Jorden) med skiltet "Luften står næsten stille", og "Se NASA\'s foto ›" står under Så',
   jord.vist && jord.flyt > 0.2 && før3 === 'På Jorden' && undervejs.skift === 'Ingen op og ned …' && undervejs.tyngde > 0.15 && undervejs.tyngde < 0.6 && undervejs.fase !== 'så' && undervejs.iPause === undervejs.tyngde
   && så4.skift === 'Rumstation: ingen op og ned' && så4.tyngde < 0.08 && /blå halvkugle/.test(så4.linje) && /45 minutter/.test(så4.linje) && så4.valgt
-  && så4.flyt < jord.flyt / 10 && så4.skilte.join() === 'Luften står næsten stille' && så4.foto === 'Se NASA\'s foto ›',
+  && så4.flyt < 0.06 && så4.skilte.join() === 'Luften står næsten stille' && så4.foto === 'Se NASA\'s foto ›',
   JSON.stringify({ jord, før3, undervejs, så4: { ...så4, linje: så4.linje.slice(0, 160) } }));
 
 // NASA's foto: åbner stort over scenen med billedteksten, det store foto bliver hentet, og "Luk" og Esc lukker det

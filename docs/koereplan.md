@@ -22,6 +22,11 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Batteriet, spændingsfald:** SF3 efter prøven ([plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md)).
 - **Ikke prøvet endnu:** Videnskabsfolkene (Huygens, Tycho, Einstein), Gåderne på tabletten (Antistof, skinnen, Sort hul) og Måner.
 
+## Rettelser efter jeres fund 3. december 2026 (go givet)
+- **Begyndelsen, lynet og molekylernes navne:** ny session i sporet Molekyler med prompten i [plan-begyndelsen-lyn.md](plan-begyndelsen-lyn.md) (Opus, effort høj).
+- **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: først en plan i en ny session (nyt spor Batteriet, Opus xhigh), prompten i [prompt-batteri-tur.md](prompt-batteri-tur.md). SF3 tages med i planen.
+- **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
+
 ## Venter på et go
 - **Mørkt stof og oversigten "Mørkt, anti og ukendt"** (Kosmos): faktagrundlag og plan er skrevet, MS1-MS4, bygningen venter på go efter prøven ([plan-moerkt-stof.md](plan-moerkt-stof.md)).
 - **Mindre på skærmen ad gangen** (UI/UX): M1-M5, M7 og M8 er bygget. Næste: M6 (fokus i Liv, Molekyler, Begyndelsen og Dit første atom) ([plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md)).
