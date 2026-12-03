@@ -32,6 +32,7 @@ export const LINKS = {
   dendrit: { skærm: ['batteri', 'Batteriet'] },
   diffusion: { hvorfor: 'batterisag' },
   'indre-modstand': { hvorfor: 'batterisag' },
+  spaending: { hvorfor: 'batterisag' },
   horisont: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
   singularitet: { gaa: ['gaader:sorthul', 'Gåden: Hvad er der inde i et sort hul?'] },
   antistof: { gaa: ['gaader:antistof', 'Gåden: Hvor blev antistoffet af?'] },

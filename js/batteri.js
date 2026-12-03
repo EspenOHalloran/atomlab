@@ -4,14 +4,17 @@
 // Ledningen er fuld af elektroner hele tiden. Når der løber strøm, skubbes hele rækken frem på én gang.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, LAV_KVALITET, ROLIG } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, fokusPå, LAV_KVALITET, ROLIG } from './scene3d.js';
 import { Effekter, FARVER } from './effekter.js';
 import * as fremgang from './fremgang.js';
 import { lyd } from './lyd.js';
 import { visBesked } from './beskeder.js';
 import { forfraKnap } from './forfra.js';
-import { startGuide } from './guide.js';
-import { visLag, lavNæsteSkridt } from './lag.js';
+import { visLag, lavNæsteSkridt, lukHvorfor } from './lag.js';
+import { startForløb, stopForløb, starterSelv, forløbFase, forløbRørt, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
+import { tagVentForløb } from './gaa.js';
+import { hentSkærm } from './skaerme.js';
+import { BATTERI_1 } from './data/forloeb/batteri.js';
 import { lavKontakt } from './kontakt.js';
 import { OPGAVER_BATTERI } from './data/opgaver.js';
 
@@ -93,6 +96,19 @@ let tid = 0;
 let mission = null; // "Næste skridt"-kortet
 let demo = null; // "Vis mig": { landet } (ioner, der er nået frem, mens det kørte)
 let tidsFaktor = 1; // "Vis mig" kører i slowmotion
+// Turen "Hvor kommer strømmen fra?" (js/data/forloeb/batteri.js, docs/plan-batteri-tur.md afsnit 3)
+let turTrin = null; // trinets id, mens turen kører
+let frys = false; // trin 4: tiden står stille med køen fremme, til man gætter eller trykker "Sluk" (stilguiden B13)
+let følgIon = null; // trin 2: ionen med den gule ring
+let følgNæste = false; // den næste ion, der går fra grafitten, får ringen
+let skiltIon = null; // trin 1: ionen med skiltet "Li⁺: lithium-ion"
+let landetITrin = 0; // ioner, der er landet i metaloxidet, siden trinet startede
+let hvilTop = 0; // køen, da lampen blev slukket i trin 4
+let ring = null; // den gule ring (om afbryderen i trin 1, om ionen, man følger, i trin 2)
+const følgPos = new THREE.Vector3();
+const tP = new THREE.Vector3();
+const stråle = new THREE.Raycaster();
+const STIL_TID = 0.5; // sekunder: ionerne glider på plads, når et trin stiller batteriet (ikke et hop)
 const hjælpM = new THREE.Matrix4();
 const hjælpV = new THREE.Vector3();
 const hjælpF = new THREE.Color();
@@ -219,6 +235,14 @@ export function lavBatteri() {
   køSkilt.visible = false;
   rod.add(køSkilt);
 
+  // Den gule ring i turen (stilguiden B9): om afbryderen i trin 1 og om ionen, man følger, i trin 2. Den vender mod kameraet
+  ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 40), new THREE.MeshBasicMaterial({
+    color: 0xffd43b, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+  }));
+  ring.renderOrder = 4;
+  ring.visible = false;
+  rod.add(ring);
+
   // Lithium-ioner
   const liGeo = new THREE.SphereGeometry(0.34, 14, 10);
   liMesh = new THREE.InstancedMesh(liGeo, new THREE.MeshStandardMaterial({ color: 0xa98bff, emissive: 0x5a2dd8, emissiveIntensity: 0.45, roughness: 0.35 }), ANTAL_LI);
@@ -252,6 +276,9 @@ export function lavBatteri() {
 
   nulstil();
   lavPanel();
+  // Turen tages igen med "↻ Tur" i toplinjen og "Tag turen igen" i hjælpen
+  lavTurKnap($('batteri'), [BATTERI_1], () => startTur());
+  lavTryk();
 }
 
 // Grafitten: 7 lag grafen (sekskanter af carbon) mellem x = -10,4 og -4,4 og z = -2,2 og 2,2
@@ -398,10 +425,13 @@ export function startBatteri() {
   k.position.set(0, 2.5, 0).add(new THREE.Vector3(0.38, 0.32, 1).normalize().multiplyScalar(Math.max(k.position.length(), 45)));
   passerTilBoks(13.2, 10.8); // plads til skiltet over laderen øverst og skiltene forneden (som ses lidt oppefra)
   opdaterPanel();
-  startGuide('batteri', guideTrin());
+  // Turen starter af sig selv første gang, og når man kommer fra dens link eller "Din fremgang" (?forloeb=batteri).
+  // Den afløser guiden (docs/plan-batteri-tur.md afsnit 7)
+  if (tagVentForløb([BATTERI_1.id]) || starterSelv(BATTERI_1)) startTur();
 }
 
 export function stopBatteri() {
+  stopForløb(); // kalder DEL.slut
   aktiv = false;
   if (demo) {
     demo = null;
@@ -449,10 +479,7 @@ function lavPanel() {
     opdaterPanel();
   });
   $('batteriHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpBatteri').classList.remove('skjult'); });
-  $('batteriGuideIgen').addEventListener('click', () => {
-    $('hjælpBatteri').classList.add('skjult');
-    startGuide('batteri', guideTrin(), { igen: true });
-  });
+  $('batteriHjælpTur').addEventListener('click', () => { lyd.klik(); startTur(); });
   mission = lavNæsteSkridt($('batteriMission'), { visMig });
   lavOpgaveliste();
 }
@@ -461,8 +488,8 @@ function lavPanel() {
 function næsteSkridt() {
   const mangler = (id) => !fremgang.erLøst(id);
   if (mangler('b-fuld')) return { tekst: 'Tryk "Oplad", og lad batteriet helt op', vis: true };
-  if (mangler('b-lampe')) return { tekst: 'Tryk "Aflad (lampe)", og få lampen til at lyse', vis: true };
-  if (mangler('b-sag')) return { tekst: 'Aflad på "Hurtig", og tryk så "Pause". Se spændingen komme igen', vis: false };
+  if (mangler('b-lampe')) return { tekst: 'Tryk "Tænd lampen", og få lampen til at lyse', vis: true };
+  if (mangler('b-sag')) return { tekst: 'Tænd lampen på "Hurtig", og tryk så "Sluk". Se spændingen komme igen', vis: false };
   if (mangler('b-tom')) return { tekst: 'Aflad batteriet, til beskyttelsen slår fra ved 3,0 V', vis: true };
   if (mangler('b-hurtig')) return { tekst: 'Vælg "Hurtig", lad op, og hold øje med varmen', vis: true };
   if (mangler('b-overlad')) return { tekst: 'Slå "Snyd laderen" til, og lad videre efter 100 %', vis: false };
@@ -479,7 +506,7 @@ function opdaterMission() {
 function visMig() {
   if (demo || død) return;
   if (andel() >= 1) {
-    visBesked({ titel: 'Batteriet er fuldt', tekst: 'Tryk "Aflad (lampe)" for at se det modsatte, eller "Nyt batteri".' });
+    visBesked({ titel: 'Batteriet er fuldt', tekst: 'Tryk "Tænd lampen" for at se det modsatte, eller "Nyt batteri".' });
     return;
   }
   demo = { landet: 0, hastighed };
@@ -504,34 +531,6 @@ function slutDemo() {
   opdaterPanel();
 }
 
-// Guiden første gang
-function guideTrin() {
-  return [
-    {
-      titel: 'Et batteri skåret igennem',
-      tekst: 'Til venstre er grafit (minus), og til højre er metaloxid (plus). De lilla kugler er lithium-ioner. Lige nu hviler batteriet.',
-      knap: 'Næste',
-    },
-    {
-      mål: '[data-batteri-tilstand="oplad"]',
-      titel: 'Lad det op',
-      tekst: 'Tryk "Oplad".',
-      vent: () => tilstand === 'oplad',
-    },
-    {
-      titel: 'Se dem flytte sig',
-      tekst: 'Ionerne svømmer gennem elektrolytten over i grafitten, og elektronerne tager den lange vej gennem ledningen. Én elektron for hver ion.',
-      knap: 'Næste',
-    },
-    {
-      mål: '#batteriMission',
-      titel: 'Dit næste skridt',
-      tekst: 'Her står, hvad du kan prøve nu. "Vis mig" viser det i slowmotion.',
-      knap: 'Forstået',
-    },
-  ];
-}
-
 function lavOpgaveliste() {
   const liste = $('batteriOpgaver');
   liste.innerHTML = '';
@@ -551,6 +550,7 @@ function lavOpgaveliste() {
 
 function løs(id) {
   if (demo) return; // "Vis mig" klarer ikke opgaverne for en
+  if (turTrin && id !== 'b-lampe' && id !== 'b-sag') return; // turen tæller kun for de to (valg 2 i planen), b-tom finder man selv
   const o = OPGAVER_BATTERI.find((x) => x.id === id);
   if (!o || !fremgang.løs(id)) return;
   setTimeout(() => {
@@ -658,6 +658,7 @@ function opdaterPanel() {
 // Så trækker den sig væk igen (Mindre på skærmen, docs/plan-mindre-paa-skaermen.md).
 // Mens kortet fra pillen under grafen er åbent, bliver grafen stående, så kortet ikke mister sin plads.
 function grafSkalVises() {
+  if (turTrin) return turTrin === 'haardt' || turTrin === 'hvil'; // trinets vis i trin 3 og 4
   if (død) return false;
   if ($('batteriSagHvorfor').getAttribute('aria-expanded') === 'true') return true;
   return (tilstand === 'aflad' && strømMedFortegn() > 0) || kø > 0.01;
@@ -673,7 +674,8 @@ function opdaterGraf() {
   }
   if (!vis) return;
   const fald = graf.length ? graf[graf.length - 1][0] - graf[graf.length - 1][1] : 0;
-  const tekst = `Faldet: ${tal(Math.max(0, fald), 2)} V`;
+  // I turen er tallet spændingen ("Tallet ved grafen er spændingen"). "Faldet" ville sige svaret, mens man gætter (trin 3)
+  const tekst = turTrin ? `${tal(klemSpænding(), 2)} V` : `Faldet: ${tal(Math.max(0, fald), 2)} V`;
   if ($('batteriGrafFald').textContent !== tekst) $('batteriGrafFald').textContent = tekst;
   tegnGraf();
 }
@@ -772,7 +774,7 @@ function markérOptaget(sted) {
 // Diffusionen: Står der flere i en søjle end ønsket og færre i en anden, glider én ion langs sin række derhen.
 // Én ad gangen pr. elektrode, så man kan følge dem.
 function diffunder(sted) {
-  for (const ion of ioner) if (ion.sted === sted && ion.glid) return;
+  for (const ion of ioner) if (ion.sted === sted && (ion.glid || ion.stil)) return;
   const n = tælSøjler(sted, antalHer);
   if (n === 0) return;
   ønskeligt(sted, n, ønsket);
@@ -838,6 +840,11 @@ function forresteIon(sted) {
 // Hvor står ionen lige nu? (en ion, der glider, er et sted mellem de to pladser)
 function ionPos(ion, ud) {
   const pladser = ion.sted === 'anode' ? anodePladser : katodePladser;
+  if (ion.stil) {
+    // Et trin i turen har stillet batteriet: ionen glider fra der, hvor den var, til sin nye plads
+    const t = Math.min(1, ion.stil.t);
+    return ud.lerpVectors(ion.stil.fra, pladser[ion.plads], t * t * (3 - 2 * t));
+  }
   if (!ion.glid) return ud.copy(pladser[ion.plads]);
   const t = ion.glid.t;
   const blød = t * t * (3 - 2 * t);
@@ -845,6 +852,16 @@ function ionPos(ion, ud) {
   if (!ROLIG) ud.y += Math.sin(t * Math.PI) * 0.3; // en lille bue
   return ud;
 }
+
+// En ion på vej gennem elektrolytten: først hen til hullet i skillevæggen, så videre til den nye plads
+function rejsePos(ion, ud) {
+  const t = ion.t;
+  if (t < 0.5) ud.lerpVectors(ion.fra, ion.hul, t * 2);
+  else ud.lerpVectors(ion.hul, ion.til, (t - 0.5) * 2);
+  ud.y += Math.sin(t * Math.PI * 6) * 0.15;
+  return ud;
+}
+const nuPos = (ion, ud) => (ion.sted === 'rejser' ? rejsePos(ion, ud) : ionPos(ion, ud));
 
 // Skiltet "Kø ved forsiden" står over den forreste række, mens køen er stor (s over 0,4), og toner væk bagefter
 function opdaterKøSkilt(dt) {
@@ -867,6 +884,11 @@ function overfør(fraSted, tilSted) {
   if (tilPlads < 0) return false;
   const fraPos = ionPos(ion, new THREE.Vector3());
   ion.glid = null;
+  ion.stil = null;
+  if (følgNæste && fraSted === 'anode') {
+    følgIon = ion;
+    følgNæste = false;
+  }
   ion.sted = 'rejser';
   ion.mål = tilSted;
   ion.tilPlads = tilPlads;
@@ -925,6 +947,17 @@ function kortslutning(nål) {
 // ---------- Hvert billede ----------
 function opdater(dt) {
   dt *= tidsFaktor;
+  for (const ion of ioner) if (ion.stil && (ion.stil.t += dt / STIL_TID) >= 1) ion.stil = null;
+  // Trin 4: Tiden står stille, så længe man gætter (klodsen sætter fasen lige efter trinets start, så det første billede
+  // ser allerede 'gæt'). Et gæt eller et tryk på "Sluk" sætter den i gang
+  if (frys && forløbFase() !== 'gæt') frys = false;
+  // Trin 3 under Så: Tiden står også stille, så køen står fremme, mens man læser (på Hurtig ville beskyttelsen ellers
+  // slukke lampen efter ca. 6 s, midt i forklaringen)
+  if (frys || (turTrin === 'haardt' && forløbFase() === 'så')) {
+    opdaterKøSkilt(dt);
+    tegn(0);
+    return;
+  }
   tid += dt;
   const a = andel();
   // Hvor ofte flyttes en ion? Det følger strømmen: én ion pr. elektron, der løber gennem ledningen.
@@ -952,7 +985,7 @@ function opdater(dt) {
   diffunder('anode');
   diffunder('katode');
   opdaterKøSkilt(dt);
-  // Opgaven "Se spændingen komme igen": først mindst 5 s afladning på mindst 1 A, så Pause, til køen er under det halve.
+  // Opgaven "Se spændingen komme igen": først mindst 5 s afladning på mindst 1 A, så Sluk, til køen er under det halve.
   // Ikke når beskyttelsen har slukket ved 0 % (så kan spændingen ikke komme igen), og opladning starter forfra.
   if (tilstand === 'aflad' && strømMedFortegn() >= 1) {
     sagTid += dt;
@@ -981,6 +1014,7 @@ function opdater(dt) {
   // når den 3,0 V, lidt før batteriet er tomt, og efter en hvil kan det give lidt mere med lille strøm.
   if (tilstand === 'aflad' && spændingUdenGrænse() <= 3.0) {
     løs('b-tom');
+    if (turTrin === 'hvil') hvilTop = kø; // (så trinet også bliver færdigt, hvis beskyttelsen slukker lampen)
     tilstand = 'pause';
     visBesked({ titel: 'Beskyttelsen slår fra ved 3,0 V', tekst: 'Spændingen nåede 3,0 V, så beskyttelsen afbryder, før cellen tager skade.', varighed: 7000 });
   }
@@ -997,6 +1031,7 @@ function opdater(dt) {
     if (ion.t >= 1) {
       ion.sted = ion.mål;
       ion.plads = ion.tilPlads;
+      if (ion.sted === 'katode') landetITrin++;
       effekter.glimt(ion.til, 1.5, new THREE.Color(1.5, 1.6, 3.2), 0.5);
       if (demo && ++demo.landet >= 2) slutDemo();
     }
@@ -1030,11 +1065,7 @@ function tegn(dt) {
   ioner.forEach((ion, i) => {
     let lys = 1;
     if (ion.sted === 'rejser') {
-      const t = ion.t;
-      // Først hen til hullet i skillevæggen, så videre til den nye plads
-      if (t < 0.5) hjælpV.lerpVectors(ion.fra, ion.hul, t * 2);
-      else hjælpV.lerpVectors(ion.hul, ion.til, (t - 0.5) * 2);
-      hjælpV.y += Math.sin(t * Math.PI * 6) * 0.15;
+      rejsePos(ion, hjælpV);
     } else {
       ionPos(ion, hjælpV);
       // Ionerne i køen (forsiden af den elektrode, de skal ind i) ryster lidt mere: der er trængsel
@@ -1042,11 +1073,23 @@ function tegn(dt) {
       hjælpV.y += Math.sin(tid * (iKø ? 5 : 2) + i) * (iKø ? 0.05 + 0.07 * køS : 0.05);
       lys = iKø ? 1 + 1.2 * køS : 1;
     }
+    if (ion === følgIon) følgPos.copy(hjælpV);
     liMesh.setColorAt(i, hjælpF.setScalar(lys));
     liMesh.setMatrixAt(i, hjælpM.makeTranslation(hjælpV.x, hjælpV.y, hjælpV.z));
   });
   liMesh.instanceMatrix.needsUpdate = true;
   liMesh.instanceColor.needsUpdate = true;
+
+  // Den gule ring i turen: om afbryderen, til lampen er tændt (trin 1), og om ionen, man følger (trin 2)
+  let ringPå = null, ringR = 1;
+  if (turTrin === 'lampe' && tilstand !== 'aflad') { ringPå = tP.set(0, 9.25, 0); ringR = 2.1; }
+  else if (turTrin === 'omvej' && følgIon) { ringPå = følgPos; ringR = 0.62; }
+  ring.visible = Boolean(ringPå);
+  if (ringPå) {
+    ring.position.copy(ringPå);
+    ring.quaternion.copy(verden.kamera.quaternion);
+    ring.scale.setScalar(ringR * (ROLIG ? 1 : 1 + 0.07 * Math.sin(tid * 4)));
+  }
 
   // Elektron-kæden i ledningen (de, der står i hullet ved en slukket afbryder, skjules)
   const pos = elektronPunkter.geometry.attributes.position.array;
@@ -1091,6 +1134,255 @@ function tegn(dt) {
   if (død) rod.getObjectByName('kobber').material.color.setHex(0x5a3a2a);
 }
 
+// ---------- Turen "Hvor kommer strømmen fra?" ----------
+// Teksterne står i js/data/forloeb/batteri.js og planen i docs/plan-batteri-tur.md (afsnit 3). Hvert trin stiller batteriet
+// (lampen tømmer det), og ionerne glider på plads på ca. 0,5 s. Trin 1 og 2 ser hele batteriet, trin 3 og 4 køen.
+function startTur() {
+  if (!aktiv) return;
+  lukHvorfor();
+  $('hjælpBatteri').classList.add('skjult');
+  startForløb(BATTERI_1, DEL);
+  flytGraf(true); // (efter startForløb, for en tur, der allerede kørte, flytter grafen tilbage i sin slut)
+}
+
+// Grafen er trinets vis i trin 3 og 4 (B12). Den skal være et barn af skærmen, så den kan stå i kolonnen over linjen på
+// telefon på langs (.fl-vis) og øverst i scenen på tablet og pc (style.css). Efter turen står den i "Næste skridt" igen.
+function flytGraf(iTur) {
+  const g = $('batteriGraf');
+  if (iTur) $('batteriVindue').after(g);
+  else $('batteriVisMig').before(g);
+  grafVist = null; // (klassen væk sættes igen)
+  opdaterGraf();
+}
+
+function tændLampe(fart) {
+  if (død) return;
+  frys = false;
+  tilstand = 'aflad';
+  hastighed = fart;
+  lyd.klik();
+  opdaterPanel();
+}
+
+function slukLampe() {
+  frys = false;
+  if (tilstand === 'aflad') hvilTop = kø;
+  tilstand = 'pause';
+  lyd.klik();
+  opdaterPanel();
+}
+
+// Trin 2: Lampen tænder i slowmotion, og den første ion, der går, får den gule ring (den går med det samme, så ringen og
+// skiltene er der, når linjen tegnes)
+function følgEnIon() {
+  if (død) return;
+  frys = false;
+  tilstand = 'aflad';
+  hastighed = 1;
+  tidsFaktor = 0.3;
+  timer = 0;
+  følgNæste = true;
+  følgIon = null;
+  if (overfør('anode', 'katode')) afladet++;
+  følgNæste = false;
+  lyd.klik();
+  opdaterPanel();
+}
+
+// Pladserne til n ioner i en elektrode: så mange i hver søjle, som køen siger (ønskeligt), og tilfældige rækker
+function pladsOrden(sted, n) {
+  ønskeligt(sted, n, ønsket);
+  const antal = ønsket.map(Math.floor);
+  let rest = n - antal.reduce((a, b) => a + b, 0);
+  const brøk = [0, 1, 2, 3].sort((a, b) => (ønsket[b] - antal[b]) - (ønsket[a] - antal[a]));
+  for (const d of brøk) if (rest > 0 && antal[d] < RÆKKER) { antal[d]++; rest--; }
+  const ud = [];
+  for (let d = 0; d < SØJLER; d++) {
+    const her = [];
+    for (let p = 0; p < ANTAL_LI; p++) if (søjle(sted, p) === d) her.push(p);
+    her.sort(() => Math.random() - 0.5);
+    ud.push(...her.slice(0, antal[d]));
+  }
+  return ud;
+}
+
+// Stiller batteriet til et trin: andelen i grafitten, lampen (til og fart), køen og grafens historie. Ionerne glider på
+// plads fra der, hvor de er (helst de samme i grafitten, så færrest flytter sig). Intet tæller som en opgave her.
+function stilBatteri(mål, { til = 'pause', fart = 1, køNu = 0, historie = null } = {}) {
+  demo = null;
+  tidsFaktor = 1;
+  følgIon = null;
+  følgNæste = false;
+  skiltIon = null;
+  landetITrin = 0;
+  hvilTop = 0;
+  frys = false;
+  if (død || nåle.length) {
+    død = false;
+    nåle = [];
+    rod.getObjectByName('kobber').material.color.setHex(0xc8743a);
+    røg.material.opacity = 0;
+  }
+  varme = 0;
+  sagTid = 0;
+  sagTop = 0;
+  timer = 0;
+  tilstand = til;
+  hastighed = fart;
+  kø = køNu;
+  strøm = til === 'aflad' ? fart * IONER_PR_AMPERE : 0;
+  const n = Math.round(mål * ANTAL_LI);
+  const rang = (ion) => (ion.sted === 'anode' ? 0 : ion.sted === 'rejser' ? (ion.mål === 'anode' ? 1 : 2) : 3);
+  const orden = [...ioner].sort((a, b) => rang(a) - rang(b));
+  const fra = new Map(orden.map((ion) => [ion, nuPos(ion, new THREE.Vector3())]));
+  for (const [sted, hvem] of [['anode', orden.slice(0, n)], ['katode', orden.slice(n)]]) {
+    const pladser = pladsOrden(sted, hvem.length);
+    hvem.forEach((ion, i) => {
+      ion.sted = sted;
+      ion.plads = pladser[i];
+      ion.glid = null;
+      const p = fra.get(ion);
+      const til = (sted === 'anode' ? anodePladser : katodePladser)[ion.plads];
+      ion.stil = !ROLIG && p.distanceToSquared(til) > 1e-4 ? { fra: p, t: 0 } : null;
+    });
+  }
+  graf = historie ?? Array.from({ length: GRAF_PUNKTER }, () => { const v = spændingVed(n / ANTAL_LI); return [v, v]; });
+  grafTid = 0;
+  opdaterPanel();
+}
+
+// Trin 4 er ens for alle (planen afsnit 3): Lampen har lyst på Hurtig i 6 s fra 90 % og står nu ved 50 % med køen fremme.
+// Grafen får de sidste 20 s regnet med de samme tal som spillet (køen bygges op med KØ_TID). Fra 50 % er der ca. 6 s til
+// beskyttelsen, efter man har gættet.
+function stilEfterHårdt() {
+  const fart = 2, sek = 6, mål = 0.5;
+  const pr = (fart * IONER_PR_AMPERE) / ANTAL_LI; // andel pr. sekund
+  const før = mål + pr * sek;
+  const n = sek / GRAF_SKRIDT;
+  const køVed = (t) => MODSTAND_LANGSOM * fart * (1 - Math.exp(-t / KØ_TID));
+  const historie = [];
+  for (let i = 0; i < GRAF_PUNKTER; i++) {
+    const t = (i - (GRAF_PUNKTER - n) + 1) * GRAF_SKRIDT;
+    if (t <= 0) { const v = spændingVed(før); historie.push([v, v]); continue; }
+    const v = spændingVed(før - pr * t);
+    historie.push([v, Math.max(3.0, v - MODSTAND_STRAKS * fart - køVed(t))]);
+  }
+  stilBatteri(mål, { til: 'aflad', fart, køNu: køVed(sek), historie });
+  sagTop = kø; // turen tæller for opgaven "Se spændingen komme igen" (valg 2), når køen er under det halve
+}
+
+// Et kort tryk i scenen i turen: på afbryderen tænder lampen (trin 1), og på lampen slukker den (trin 4). Målene er
+// runde og store (stilguiden B5)
+function rammer(x, y, punkt, radius) {
+  const r = verden.renderer.domElement.getBoundingClientRect();
+  stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
+  return stråle.ray.distanceToPoint(punkt) < radius;
+}
+function lavTryk() {
+  const lærred = verden.renderer.domElement;
+  let ned = null;
+  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && turTrin ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
+  lærred.addEventListener('pointerup', (h) => {
+    if (!ned || h.pointerId !== ned.id) return;
+    const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
+    ned = null;
+    if (!kort || !aktiv) return;
+    if (turTrin === 'lampe' && tilstand !== 'aflad' && rammer(h.clientX, h.clientY, tP.set(0, 9.25, 0), 2.4)) {
+      forløbRørt();
+      tændLampe(1);
+      tegnForløb();
+    } else if (turTrin === 'hvil' && tilstand === 'aflad' && rammer(h.clientX, h.clientY, tP.set(0, 9.6, 0), 2)) {
+      forløbRørt();
+      slukLampe();
+      tegnForløb();
+    }
+  });
+}
+
+// Kameraet (F3, stilguiden B15): hele batteriet i trin 1 og 2 og "Det så du", og køen i trin 3 og 4: metaloxidet og
+// elektrolytten foran det, fra skiltet "Metaloxid +" forneden til "Kø ved forsiden" foroven, men kun så tæt, at en ion
+// bliver ca. ION_PX (et loft som ORD_PX i js/liv-ordene.js), så tablet og pc ikke zoomer unødigt. Ionens diameter er 0,68.
+// Midten ligger lidt under 0, fordi kameraet ser lidt oppefra (forkanten forneden kommer længere ned i billedet).
+const FOKUS_HELE = { mål: [0, 2.5, 0], kasse: [13.2, 10.8] };
+const ION_PX = 20;
+function fokusKø() {
+  const pr = ION_PX / 0.68; // px pr. enhed ved loftet
+  const b = Math.min(FOKUS_HELE.kasse[0], Math.max(6.5, verden.hul.width / (2 * pr)));
+  const h = Math.min(FOKUS_HELE.kasse[1], Math.max(6, verden.hul.height / (2 * pr)));
+  return { mål: [Math.min(5.5, FOKUS_HELE.kasse[0] - b), -0.6, 0], kasse: [b, h] };
+}
+
+// Skiltene (B9, B14, B18): trin 1 en ion på vej og ledningen, trin 2 ionen med ringen og ledningen med retningen (det er
+// ikke den samme elektron hele vejen, så skiltet står fast), trin 4 midt i metaloxidet. "Kø ved forsiden" står i scenen
+// (køSkilt fra PR 1).
+function vedIonPåVej(v) {
+  if (!skiltIon) skiltIon = ioner.find((x) => x.sted === 'rejser' && x.mål === 'katode') ?? null;
+  if (!skiltIon) return v.set(2, 2, 0);
+  nuPos(skiltIon, v);
+  v.y += 0.45;
+  return v;
+}
+const vedLedningen = (v) => v.set(-6.5, 9.2, 0);
+
+const DEL = {
+  trin: {
+    lampe: {
+      start: () => { turTrin = 'lampe'; stilBatteri(22 / ANTAL_LI); },
+      knapper: [{ id: 'tænd', tekst: 'Tænd lampen', gør: () => tændLampe(1), aktiv: () => tilstand !== 'aflad' }],
+      færdig: () => landetITrin >= 2,
+      visMig: () => tændLampe(1),
+      skilte: [{ tekst: 'Li⁺: lithium-ion', punkt: vedIonPåVej }, { tekst: 'e⁻: elektroner', punkt: vedLedningen }],
+    },
+    omvej: {
+      start: () => { turTrin = 'omvej'; stilBatteri(22 / ANTAL_LI); },
+      knapper: [{ id: 'følg', tekst: 'Følg én ion', gør: følgEnIon, aktiv: () => !følgIon || følgIon.sted !== 'rejser' }],
+      færdig: () => Boolean(følgIon && følgIon.sted === 'katode'),
+      visMig: følgEnIon,
+      // Først når man følger en ion (ellers ville skiltene sige svaret, mens man gætter)
+      skilte: () => (følgIon ? [
+        { tekst: 'Li⁺: den korte vej', punkt: (v) => v.copy(følgPos).setY(følgPos.y + 0.55), når: 'altid' },
+        { tekst: 'e⁻: den lange vej →', punkt: vedLedningen, når: 'altid' },
+      ] : []),
+    },
+    haardt: {
+      start: () => { turTrin = 'haardt'; stilBatteri(18 / ANTAL_LI); },
+      knapper: [{ id: 'hurtig', tekst: 'Tænd på Hurtig', gør: () => tændLampe(2), aktiv: () => !(tilstand === 'aflad' && hastighed === 2) }],
+      // Efter ca. 4 s på Hurtig er køen over 60 % af den fulde (KØ_TID 4 s: 1 − e^(−3,7/4) ≈ 0,6)
+      færdig: () => tilstand === 'aflad' && hastighed === 2 && køStyrke() > 0.6,
+      visMig: () => tændLampe(2),
+      vis: ['#batteriGraf'],
+    },
+    hvil: {
+      start: () => { turTrin = 'hvil'; stilEfterHårdt(); frys = true; },
+      knapper: [{ id: 'sluk', tekst: 'Sluk', gør: slukLampe, aktiv: () => tilstand === 'aflad' }],
+      // Når køen er under 30 % af det, den var (ca. 5 s med KØ_TID 4 s)
+      færdig: () => tilstand === 'pause' && hvilTop > 0 && kø < hvilTop * 0.3,
+      visMig: slukLampe,
+      vis: ['#batteriGraf'],
+      skilte: [{ tekst: 'Ionerne breder sig ind', punkt: (v) => v.set(8, 0.6, 0) }],
+    },
+  },
+  fokus: (navn) => (navn === 'kø' ? fokusKø() : navn === 'hele' ? FOKUS_HELE : null),
+  layout: () => fokusPå({ ...FOKUS_HELE, blødt: true }),
+  veje: [
+    { tekst: 'Leg frit', primær: true, her: true },
+    { tekst: 'Hvorfor falder spændingen?', hvorfor: 'batterisag' },
+    // Som linket "Byg natrium i værkstedet" i js/data/kategorier.js (Værkstedet hentes først, 10a)
+    { tekst: 'Byg lithium i Værkstedet', gør: () => hentSkærm('vaerksted').then((v) => { v.åbnGrundstof(3); location.hash = '#vaerksted'; }) },
+  ],
+  slut: () => {
+    turTrin = null;
+    frys = false;
+    følgIon = null;
+    følgNæste = false;
+    skiltIon = null;
+    if (!demo) tidsFaktor = 1;
+    ring.visible = false;
+    flytGraf(false);
+    opdaterPanel();
+  },
+};
+
 // Kun til automatiske tests
 export function testAdgang() {
   return {
@@ -1110,6 +1402,22 @@ export function testAdgang() {
     hastighed: (h) => { hastighed = h; },
     farveflader: () => rod.children.filter((o) => o.material?.vertexColors).length, // tonen fra SF2 er væk (0)
     snyd: (s) => { snyd = s; },
+    // Turen "Hvor kommer strømmen fra?"
+    forløb: forløbTest(),
+    startTur: () => startTur(),
+    tur: () => ({
+      trin: turTrin, frys, følg: følgIon ? følgIon.sted : null, landet: landetITrin, hvilTop, ring: ring.visible,
+      grafHer: $('batteriGraf').parentElement.id, grafTekst: $('batteriGrafFald').textContent, lampeLys: lampeLys.material.opacity,
+      stiller: ioner.filter((x) => x.stil).length,
+    }),
+    // Hvor mange px er en ion i metaloxidets forside på skærmen nu (diameteren 0,68)?
+    ionPx: () => {
+      const k = verden.kamera;
+      const op = new THREE.Vector3(0, 1, 0).applyQuaternion(k.quaternion).multiplyScalar(0.68);
+      const a = katodePladser[0].clone().project(k);
+      const b = katodePladser[0].clone().add(op).project(k);
+      return (Math.abs(a.y - b.y) / 2) * verden.renderer.domElement.clientHeight;
+    },
   };
 }
 
