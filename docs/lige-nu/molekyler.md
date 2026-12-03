@@ -16,7 +16,7 @@
 
 **Næste (venter på jeres go):**
 - **Molekyler (Serie 1 nr. 3) er bygget** (14. november 2026). Det næste er prøven med sønnen. Idéen om et kort forløb "Vand af en gnist" (knaldgassen) og et om vandets form står i drejebogens afsnit 3.
-1. **Luk-rettelsen** (jeres valg 3. december: lige efter Ild 2 PR 2, i samme session, spor Småting, se [aabne-punkter.md](aabne-punkter.md)).
+1. **Luk-rettelsen** er lavet 3. december (PR #551, spor Småting, se [smaating.md](smaating.md)).
 2. **Begyndelsen: lynet og molekylernes navne** (go 3. december): ny session med prompten i [plan-begyndelsen-lyn.md](../plan-begyndelsen-lyn.md) (Opus, effort høj).
 3. **Ild 3 "Sluk den!"**: plan først, prompten står i [prompt-ild-3.md](../prompt-ild-3.md) (Opus, effort høj).
 4. Idéen "Rumfærgens blanding" (for meget hydrogen) i knaldgassen står i [ideer.md](../ideer.md).
