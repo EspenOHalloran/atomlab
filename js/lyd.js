@@ -219,4 +219,8 @@ export const lyd = {
     osc.start(start);
     osc.stop(start + varighed + 0.02);
   },
+  // Kvantefysik, strengen og trappen (js/kvante-toner.js): strengens tone, når den svinger med n buer (n gange grundtonen),
+  // og elektronens spring op eller ned mellem to trin
+  streng: (n) => tone({ fra: 196 * n, varighed: 0.9, type: 'triangle', styrke: 0.07 }),
+  spring: (op) => tone({ fra: op ? 520 : 880, til: op ? 880 : 520, varighed: 0.16, type: 'sine', styrke: op ? 0.05 : 0.035 }),
 };
