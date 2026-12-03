@@ -19,12 +19,11 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Dit første atom og Forløb-klodsen** ([drejebog](drejebog-foerste-atom.md)), **Liv** (alle forløb, [drejebog-liv.md](drejebog-liv.md)), **Molekyler** ([drejebog](drejebog-molekyler.md)), **Tid** (begge forløb og Kosmos i fire grupper, [lige-nu/tid.md](lige-nu/tid.md)), **Solsystemets overblik** ([kode](kode/overblik.md)), **Merkur og Pluto**, **Venus**: lavet, venter på runden.
 - **Ild 1** (prøvet 1. december 2026. Ild 2: lavet 2.-3. december 2026 (PR 1 og 2, status prøve), [plan-ild-2.md](plan-ild-2.md), rettelser: [prompt-ild-rettelser.md](prompt-ild-rettelser.md)).
 - **Kvantefysik forløb 1** (rettelser: [prompt-kvante-rettelser.md](prompt-kvante-rettelser.md)). Forløb 2-3 venter på prøven.
-- **Batteriet, spændingsfald:** SF3 efter prøven ([plan-batteri-spaendingsfald.md](plan-batteri-spaendingsfald.md)). [plan-batteri-tur.md](plan-batteri-tur.md) foreslår at tage SF3 med i PR 1 nu (spørgsmål 4).
 - **Ikke prøvet endnu:** Videnskabsfolkene (Huygens, Tycho, Einstein), Gåderne på tabletten (Antistof, skinnen, Sort hul) og Måner.
 
 ## Rettelser efter jeres fund 3. december 2026 (go givet)
 - **Begyndelsen, lynet og molekylernes navne:** lavet 3. december 2026 (spor Molekyler, [plan-begyndelsen-lyn.md](plan-begyndelsen-lyn.md) under "Lavet"). Venter på prøven.
-- **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: **planen er skrevet 3. december 2026** ([plan-batteri-tur.md](plan-batteri-tur.md), spor Batteriet, [lige-nu/batteriet.md](lige-nu/batteriet.md)): turen i 4 trin, køen vist med ionerne i 3D og en tabel over hvert panel og hver knap. Spørgsmålene (afsnit 9) venter på jer. Så tre PR'er, hver i sin session med et go: PR 1 køen i 3D og SF3, PR 2 turen, PR 3 mindre på skærmen i laboratoriet (Opus, effort høj).
+- **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: **planen er skrevet 3. december 2026** ([plan-batteri-tur.md](plan-batteri-tur.md), spor Batteriet, [lige-nu/batteriet.md](lige-nu/batteriet.md)): turen i 4 trin, køen vist med ionerne i 3D og en tabel over hvert panel og hver knap. Jeres svar 3. december: "Go til dine anbefalinger" (4 trin, tonen ud, SF3 med i PR 1 nu). Tre PR'er, hver i sin session med et go: PR 1 køen i 3D og SF3, PR 2 turen, PR 3 mindre på skærmen i laboratoriet (Opus, effort høj).
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
 ## Venter på et go

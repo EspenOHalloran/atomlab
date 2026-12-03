@@ -201,4 +201,10 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 5. **Tre PR'er, hver i sin session** (afsnit 7). Kan også være to (PR 2 og 3 sammen), men så bliver én session lang.
 
 ## Jeres svar
-*Venter. Orkestratoren stiller spørgsmålene i afsnit 9 og skriver svarene her.*
+**3. december 2026, ordret: "Go til dine anbefalinger"** (til afsnit 9, stillet af orkestratoren):
+1. Kernesætningen og det første wow er godkendt, som de står i afsnit 2 (1a).
+2. Turen har **4 trin uden opladning** (2a).
+3. **SF2's lilla tone og skiltene "Mange Li⁺" og "Få Li⁺" går ud.** Køen i 3D afløser dem (3a).
+4. **SF3 kommer med i PR 1 nu** (4a).
+
+Valgene i afsnit 10 står, som de er. Brugeren har sagt go til PR 1.
