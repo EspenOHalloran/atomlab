@@ -1,6 +1,10 @@
 # Historik: Kvantefysik
 
-Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 2. december 2026 (efter B1):
+Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 2. december 2026 (efter B2):
+
+**B1 "Bakken" (2. december 2026, Opus xhigh, koden i [kode/kvante-2.md](../kode/kvante-2.md)):** Listen øverst i venstre panel skifter mellem bænken og bakken (en toning). Bakken: en skinne set fra siden med en glat bakke af glas, affyreren og fangeren "Tilbage" til venstre og "Igennem" til højre, og en stiplet linje "Så højt kan den nå". Kuglen triller op til linjen og vender. Protonen og elektronen er en bølge, der bliver svagere inde i bakken og deler sig. Fangernes skærme lyser lige så stærkt, som chancen er, og så tændes én prik i den ene. Spillets tal: protonen ca. 1 ud af 20, dobbelt så tyk bakke ca. 1 ud af 400, elektronen næsten altid. Laboratoriet: kugle, proton eller elektron, bakkens tykkelse og højde og "Vis bølgen". Højre panel med chancen og fire kort. Faktatjek i [faktatjek-bakken.md](../fakta-kvantefysik/faktatjek-bakken.md). Testen `kvante-bakke` (10 tjek). Valgene står i planens "Status".
+
+Flyttet 2. december 2026 (efter B1):
 
 **Rettelse 1 efter prøven 1. december 2026 (Opus høj, [svaret](../../proeven-svar-2026-12.md) punkt 1):** Sønnen forstod ikke, at trin 3 giver striber, mens trin 5 (også én ad gangen) giver én bunke. Så i trin 5 siger nu hvorfor: Måleren finder elektronen ved én sprække, så den kommer kun videre derfra, og der er ingen anden bølge at slukke med. Det nye `mere` ("Hvorfor ikke to striber som kuglerne?") ser tilbage på trin 1 og 4: Hver kommer gennem én sprække som kuglerne, som da en sprække var lukket, men bølgen breder sig bag den smalle sprække, så de to bunker ligger oven i hinanden som én bred (E7: ikke to striber). Faktatjekket står i [faktatjek-rettelser.md](../../fakta-kvantefysik/faktatjek-rettelser.md), og en ny fælde i [fakta-faelder/tid.md](../../erfaringer/fakta-faelder/tid.md).
 

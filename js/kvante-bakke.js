@@ -5,6 +5,9 @@
 // giver skiltet øverst i midten (js/kvante/skilt.js).
 // "Skyd" virker som på bænken: mens knappen holdes nede, og hurtigere og hurtigere. "Vis bølgen" tegner bølgen for én ad
 // gangen (de andre lander, når deres egen, usynlige bølge når frem).
+// Turen "Gennem bakken" (B2, teksterne i js/data/forloeb/kvante-bakken.js) står her med sin egen DEL, som knaldgassen i
+// Ild: trin 3 trækker i bakkens kant ved den gule ring, og trin 4 er Solens bakke, hvor linjen er temperaturen.
+// Kanten kan også trækkes i laboratoriet (det samme som skyderen "Bakkens tykkelse").
 
 import * as THREE from 'three';
 import { verden, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -12,10 +15,13 @@ import { lyd } from './lyd.js';
 import { lavKontakt } from './kontakt.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { øvelse } from './paneler.js';
-import { lavBakke } from './kvante/bakke.js';
+import { lavBakke, DYBDE } from './kvante/bakke.js';
+import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
+import { BAKKEN } from './data/forloeb/kvante-bakken.js';
 import {
   STANDARD, GRÆNSER, SLAGS, PANEL, panelNøgle, CHANCE_NAVN, MÅLT_FØR_CHANCE, chance, chanceTekst, skiltTekst, tælTekst, MÆRKER,
-  vejTekst, BAKKE_KORT, pakkeTider, FLYVETID, overToppen, tilfældig,
+  vejTekst, BAKKE_KORT, pakkeTider, FLYVETID, overToppen, tilfældig, ENERGI, BREDDE, SOL, solValg, solEnergi, solTemp, KANT_MÅL,
+  TEMP_MÅL, linjeTekst,
 } from './data/kvante-bakke.js';
 
 const $ = (id) => document.getElementById(id);
@@ -23,13 +29,18 @@ const FARVE = { kugle: [1.1, 1.1, 1.15], proton: [1.5, 0.55, 0.4], elektron: [0.
 const BØLGE = { proton: [1.05, 0.6, 0.42], elektron: [0.35, 0.82, 1.2] }; // bølgebåndet
 const HØJST_PR_SEK = 40;
 const KUGLER_PR_SEK = 4;
+// Turen: så mange skal være landet i trin 1, 2, 3 og 4 (i trin 4 også mindst én, der smeltede sammen)
+const TUR_MÅL = { kugle: 10, proton: 100, tyk: 100, solen: 40 };
+const GREB_PX = 46; // så tæt på ringen (i px på skærmen) kan man tage fat
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. ikoner: bølge, prik og kugle (som bænkens mærker).
-export function lavBakkeDel({ vindue, skilt, ikoner }) {
+// efterTur: kaldes, når turen slutter (listen får ✓). striber: { taget(), start() } til vejen "Prikker bliver til striber".
+export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, striber = null }) {
   const bakke = lavBakke();
   bakke.gruppe.visible = false;
   verden.scene.add(bakke.gruppe);
-  const v = { slags: 'proton', ...STANDARD, bølgen: true };
+  const LAB = { slags: 'proton', ...STANDARD, bølgen: true, energi: ENERGI, sol: false };
+  const v = { ...LAB };
   let aktiv = false;
   let rng = tilfældig(1);
   let holder = false;
@@ -43,16 +54,19 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
   let igennem = 0;
   let panelTegnet = '';
   let panelTid = 0;
+  let turTrin = null; // trinet i turen, der kører (eller null)
+  let træk = null; // { id, hvor: 'kant' | 'linje' } mens man trækker
+  let fingerHolder = false; // "Skyd" i turens linje holdes nede
 
   // ---------- Mærkerne i scenen: fangernes navne, linjen, bakken og det, der er på vej ----------
   const mærker = {};
-  for (const hvad of ['tilbage', 'igennem', 'linje', 'bakke', 'vej']) {
+  for (const hvad of ['tilbage', 'igennem', 'linje', 'bakke', 'vej', 'kant']) {
     const el = document.createElement('p');
     el.className = `kvb-mærke ${hvad}`;
     el.dataset.mærke = hvad;
     el.hidden = true;
     if (hvad === 'vej') el.innerHTML = '<i aria-hidden="true"></i><span></span>';
-    else el.textContent = MÆRKER[hvad];
+    else el.textContent = MÆRKER[hvad] ?? '';
     vindue.append(el);
     mærker[hvad] = el;
   }
@@ -69,6 +83,8 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
   });
   $('kvbForfra').addEventListener('click', () => { lyd.klik(); forfra(); });
   lavSkydKnap($('kvbSkyd'));
+  lavTræk();
+  lavTurSkyd();
 
   const skala = (x, [lav, høj]) => lav + ((høj - lav) * Number(x)) / 100;
   const tilSkyder = (x, [lav, høj]) => Math.round(((x - lav) / (høj - lav)) * 100);
@@ -88,18 +104,22 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
   function stop() {
     aktiv = false;
     holder = false;
+    fingerHolder = false;
     selvMål = 0;
     kø = 0;
     påVej = [];
+    slipTræk();
+    turTrin = null;
+    bakke.ring(null);
     bakke.ryd();
     bakke.gruppe.visible = false;
     for (const el of Object.values(mærker)) el.hidden = true;
     øvelse('kvante', false);
   }
 
-  // Til start: kugle, proton eller elektron, standardbakken og "Vis bølgen" slået til
+  // Til start: kugle, proton eller elektron, standardbakken og "Vis bølgen" slået til (og ikke Solens bakke fra turen)
   function nulstil() {
-    Object.assign(v, { slags: 'proton', ...STANDARD, bølgen: true });
+    Object.assign(v, LAB);
   }
 
   function vælgSlags(slags) {
@@ -187,6 +207,12 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
   function land({ side, r, glimt = false }) {
     if (side > 0) igennem++;
     else tilbage++;
+    // Solens bakke: Den, der slap igennem, smelter sammen med protonen bag bakken (et glimt, ingen prik)
+    if (side > 0 && v.sol) {
+      bakke.smelt();
+      lyd.fusion(0);
+      return;
+    }
     bakke.prik(side, FARVE[v.slags], r);
     if (glimt) bakke.glimt();
   }
@@ -243,7 +269,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
 
   function tegnSkilt() {
     if (!aktiv) return;
-    skilt.sæt({ ...skiltTekst(v), tal: tælTekst(tilbage, igennem) });
+    skilt.sæt({ ...skiltTekst(v), tal: tælTekst(tilbage, igennem, v.sol) });
   }
 
   // Mærkerne følger scenen. De holdes inden for scenen og rykker op over hinanden, hvis de dækker hinanden (stilguiden B18).
@@ -254,8 +280,13 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
     if (!aktiv) return;
     const vis = {
       tilbage: true, igennem: true, linje: true, vej: true,
-      bakke: bølgeNu() && bakke.pakkeIBakken(),
+      bakke: v.sol || (bølgeNu() && bakke.pakkeIBakken()),
+      kant: bakke.ringHvor() === 'kant',
     };
+    // Solens bakke (turens trin 4): bakken er frastødningen, "Smelter sammen her" over protonen bag bakken, og linjen
+    // siger temperaturen
+    const tekster = { igennem: v.sol ? MÆRKER.smelter : MÆRKER.igennem, bakke: v.sol ? MÆRKER.solBakke : MÆRKER.bakke, linje: linjeTekst(v) };
+    for (const [hvad, tekst] of Object.entries(tekster)) if (mærker[hvad].textContent !== tekst) mærker[hvad].textContent = tekst;
     const vej = vejTekst(v);
     const nøgle = `${vej.ikon}|${vej.tekst}`;
     if (vejTegnet.nøgle !== nøgle) {
@@ -267,7 +298,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
     const r = vindue.getBoundingClientRect();
     const c = verden.renderer.domElement.getBoundingClientRect();
     const sat = [];
-    for (const hvad of ['tilbage', 'igennem', 'vej', 'linje', 'bakke']) {
+    for (const hvad of ['tilbage', 'igennem', 'vej', 'linje', 'kant', 'bakke']) {
       const el = mærker[hvad];
       if (el.hidden === vis[hvad]) el.hidden = !vis[hvad];
       if (!vis[hvad]) continue;
@@ -275,8 +306,10 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
       const b = el.offsetWidth;
       const h = el.offsetHeight;
       const under = hvad === 'vej' || hvad === 'linje';
-      let x = c.left - r.left + ((tV.x + 1) / 2) * c.width - b / 2;
-      let y = c.top - r.top + ((1 - tV.y) / 2) * c.height + (under ? 8 : -h - 6);
+      // "Bakkens kant" står til højre for ringen, de andre midt over eller under det, de hører til
+      const ved = hvad === 'kant';
+      let x = c.left - r.left + ((tV.x + 1) / 2) * c.width - (ved ? 0 : b / 2);
+      let y = c.top - r.top + ((1 - tV.y) / 2) * c.height + (ved ? -h / 2 : under ? 8 : -h - 6);
       x = Math.min(r.width - b - 6, Math.max(6, x));
       y = Math.min(r.height - h - 14, Math.max(4, y));
       for (const [x2, y2, b2, h2] of sat) {
@@ -331,6 +364,232 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
     }
   }
 
+  // ---------- Træk i 3D: bakkens kant (tykkelsen) og, i Solens bakke, linjen (temperaturen) ----------
+  // Man tager fat inden for GREB_PX af grebet (ringen i turen). Kanten kan trækkes både i turen og i laboratoriet, linjen
+  // kun i turens trin 4. Fanges i pointerdown med capture, så kameraet ikke drejer imens (tjekliste D).
+  const stråle = new THREE.Raycaster();
+  const tG = new THREE.Vector3();
+  const tS = new THREE.Vector3();
+  const plan = new THREE.Plane();
+  const ind = new THREE.Matrix4();
+  const ray = new THREE.Ray();
+  let markør = false; // har bakken sat lærredets markør (musen over et greb)?
+  const grebNu = () => (v.sol ? (turTrin === 'solen' ? 'linje' : null) : 'kant');
+  // Grebets plads på skærmen (px), til at tage fat og til testen
+  function grebPå(hvor) {
+    bakke.gruppe.localToWorld(bakke.greb(hvor, tG)).project(verden.kamera);
+    const c = verden.renderer.domElement.getBoundingClientRect();
+    return { x: c.left + ((tG.x + 1) / 2) * c.width, y: c.top + ((1 - tG.y) / 2) * c.height };
+  }
+  // Punktet under fingeren i bakkens plan (gruppens koordinater): forsiden for kanten, midten for linjen
+  function iPlan(x, y, hvor, ud) {
+    const c = verden.renderer.domElement.getBoundingClientRect();
+    stråle.setFromCamera({ x: ((x - c.left) / c.width) * 2 - 1, y: -((y - c.top) / c.height) * 2 + 1 }, verden.kamera);
+    ray.copy(stråle.ray).applyMatrix4(ind.copy(bakke.gruppe.matrixWorld).invert());
+    plan.set(tG.set(0, 0, 1), hvor === 'kant' ? -(DYBDE / 2 + 0.02) : -0.05);
+    return ray.intersectPlane(plan, ud);
+  }
+  const nærGreb = (x, y, hvor) => { const g = grebPå(hvor); return Math.hypot(x - g.x, y - g.y) <= GREB_PX; };
+
+  function lavTræk() {
+    const lærred = verden.renderer.domElement;
+    lærred.addEventListener('pointerdown', (h) => {
+      if (!aktiv || træk || h.button > 0) return;
+      const hvor = grebNu();
+      if (!hvor || !nærGreb(h.clientX, h.clientY, hvor) || !iPlan(h.clientX, h.clientY, hvor, tS)) return;
+      // Hvor langt fra grebet man tog fat (så bakken ikke hopper under fingeren)
+      træk = { id: h.pointerId, hvor, d: hvor === 'kant' ? tS.x - (BREDDE * v.tykkelse) / 2 : tS.y - v.energi };
+      verden.styring.enabled = false;
+      lærred.setPointerCapture?.(h.pointerId);
+      h.stopImmediatePropagation();
+      h.preventDefault();
+      if (turTrin) {
+        forløbVink('');
+        if (forløbVenter()) forløbRørt();
+      }
+    }, { capture: true });
+    lærred.addEventListener('pointermove', (h) => {
+      if (træk && h.pointerId === træk.id) return flytTræk(h.clientX, h.clientY);
+      // Musen over et greb: markøren viser, at man kan trække (kun på pc)
+      if (!aktiv || træk || h.pointerType !== 'mouse') return;
+      const hvor = grebNu();
+      const nær = Boolean(hvor) && nærGreb(h.clientX, h.clientY, hvor);
+      if (nær || markør) lærred.style.cursor = nær ? (hvor === 'kant' ? 'ew-resize' : 'ns-resize') : '';
+      markør = nær;
+    });
+    const slip = (h) => { if (træk && h.pointerId === træk.id) slipTræk(true); };
+    lærred.addEventListener('pointerup', slip);
+    lærred.addEventListener('pointercancel', slip);
+  }
+
+  function flytTræk(x, y) {
+    if (!iPlan(x, y, træk.hvor, tS)) return;
+    if (træk.hvor === 'kant') {
+      // I turens trin 3 fra standardbakken op til dobbelt så tyk, ellers hele skyderens område
+      const [lav, høj] = turTrin === 'tyk' ? [STANDARD.tykkelse, KANT_MÅL.mål] : GRÆNSER.tykkelse;
+      const t = Math.round(THREE.MathUtils.clamp((2 * (tS.x - træk.d)) / BREDDE, lav, høj) * 100) / 100;
+      if (t !== v.tykkelse) sæt({ tykkelse: t });
+    } else {
+      const T = THREE.MathUtils.clamp(solTemp(tS.y - træk.d), SOL.temp[0], SOL.temp[1]);
+      if (T !== solTemp(v.energi)) sæt({ energi: solEnergi(T) });
+    }
+  }
+
+  // Fingeren slipper. fang: Er målet tæt nok på, falder det selv på plads (stilguiden B5), ellers kommer et vink.
+  function slipTræk(fang = false) {
+    if (!træk) return;
+    const { hvor } = træk;
+    træk = null;
+    verden.styring.enabled = true;
+    if (markør) {
+      verden.renderer.domElement.style.cursor = '';
+      markør = false;
+    }
+    if (!fang || !aktiv) return;
+    if (hvor === 'kant' && turTrin === 'tyk') {
+      if (v.tykkelse < KANT_MÅL.fang) return forløbVink('Lidt længere: til bakken er dobbelt så tyk.');
+      if (v.tykkelse !== KANT_MÅL.mål) sæt({ tykkelse: KANT_MÅL.mål });
+      tykNået();
+    } else if (hvor === 'linje' && turTrin === 'solen') {
+      if (solTemp(v.energi) < TEMP_MÅL.fang) return forløbVink('Højere op: til 15 mio. °C.');
+      if (solTemp(v.energi) !== TEMP_MÅL.mål) sæt({ energi: solEnergi(TEMP_MÅL.mål) });
+      lyd.klik();
+    }
+  }
+
+  // ---------- Turen "Gennem bakken" (Forløb-klodsen, teksterne i js/data/forloeb/kvante-bakken.js) ----------
+  function startTur() {
+    if (!aktiv) return;
+    startForløb(BAKKEN, DEL);
+  }
+
+  // Et trin starter: Intet skydes, før trinet selv siger det, og ringen er væk
+  function trinStart(id) {
+    turTrin = id;
+    holder = fingerHolder = false;
+    selvMål = 0;
+    kø = 0;
+    slipTræk();
+    bakke.ring(null);
+  }
+  // Scenen til et trin: laboratoriets standard med det, trinet ændrer. Fangerne tømmes.
+  function opstil(nyt) {
+    Object.assign(v, LAB, nyt);
+    ændret();
+  }
+  // Trin 3: Bakken er dobbelt så tyk. Ringen går væk, og programmet skyder 100 protoner (frø 1 fra ændringen).
+  function tykNået() {
+    lyd.klik();
+    forløbVink('');
+    bakke.ring(null);
+    tegnMærker();
+    holdSelv(TUR_MÅL.tyk);
+  }
+
+  // "Skyd" i turens linje holdes nede som knappen i panelet (som på bænken i js/kvante.js). Et klik fra musen eller en finger
+  // gør ingenting (trykket startede skuddene), men Enter og mellemrum (et klik uden finger) holder den nede til trinets mål.
+  let klikFraTastatur = false;
+  function lavTurSkyd() {
+    const skærm = document.getElementById('kvante');
+    skærm.addEventListener('pointerdown', (h) => {
+      const b = h.target.closest?.('.forløb-linje [data-knap="skyd"]');
+      if (!aktiv || !b || b.disabled || h.button > 0) return;
+      fingerHolder = true;
+      trykSkyd();
+    });
+    skærm.addEventListener('click', (h) => {
+      if (aktiv && h.target.closest?.('.forløb-linje [data-knap="skyd"]')) klikFraTastatur = h.detail === 0;
+    }, { capture: true });
+    const slip = () => {
+      if (!fingerHolder) return;
+      fingerHolder = false;
+      if (!selvMål) holder = false;
+    };
+    for (const navn of ['pointerup', 'pointercancel']) window.addEventListener(navn, slip);
+  }
+  const skydKnap = (mål) => ({
+    id: 'skyd',
+    tekst: 'Skyd',
+    gør: () => {
+      if (!klikFraTastatur) return;
+      klikFraTastatur = false;
+      holdSelv(mål);
+    },
+  });
+  const landet = () => tilbage + igennem;
+
+  const DEL = {
+    trin: {
+      kugle: {
+        start: () => { trinStart('kugle'); opstil({ slags: 'kugle' }); },
+        knapper: [skydKnap(TUR_MÅL.kugle)],
+        færdig: () => v.slags === 'kugle' && landet() >= TUR_MÅL.kugle,
+        visMig: () => holdSelv(TUR_MÅL.kugle),
+      },
+      proton: {
+        start: () => { trinStart('proton'); opstil({ slags: 'proton' }); },
+        knapper: [skydKnap(TUR_MÅL.proton)],
+        færdig: () => v.slags === 'proton' && !v.sol && v.tykkelse === STANDARD.tykkelse && landet() >= TUR_MÅL.proton,
+        visMig: () => holdSelv(TUR_MÅL.proton),
+      },
+      tyk: {
+        // Protonerne fra trin 2 bliver stående, til man trækker i kanten (kommer man direkte hertil, er bakken tom)
+        start: () => {
+          trinStart('tyk');
+          if (v.slags !== 'proton' || v.sol || v.tykkelse !== STANDARD.tykkelse || v.højde !== STANDARD.højde) opstil({ slags: 'proton' });
+          bakke.ring('kant');
+          tegnMærker();
+        },
+        færdig: () => !v.sol && v.tykkelse === KANT_MÅL.mål && landet() >= TUR_MÅL.tyk,
+        visMig: () => {
+          if (v.tykkelse !== KANT_MÅL.mål) sæt({ tykkelse: KANT_MÅL.mål });
+          tykNået();
+        },
+      },
+      solen: {
+        // Solens bakke ved 2 mio. °C, og ringen på linjen. Skyd virker ved alle temperaturer, men trinet er klaret ved 15.
+        start: () => {
+          trinStart('solen');
+          opstil({ slags: 'proton', ...solValg(SOL.start) });
+          bakke.ring('linje');
+        },
+        knapper: [skydKnap(TUR_MÅL.solen)],
+        færdig: () => v.sol && solTemp(v.energi) === TEMP_MÅL.mål && igennem >= 1 && landet() >= TUR_MÅL.solen,
+        visMig: () => {
+          if (solTemp(v.energi) !== TEMP_MÅL.mål) sæt({ energi: solEnergi(TEMP_MÅL.mål) });
+          holdSelv(TUR_MÅL.solen);
+        },
+      },
+    },
+    layout: () => kamera({ blødt: true }),
+    // Wikipedia "Proton–proton chain" (historien): Eddington i 1920'erne, Solen blev regnet for for kold, tunneleffekten
+    // forklarede det (docs/fakta-kvantefysik/faktatjek-bakken.md)
+    slutTekst: () => 'I 1920\'erne foreslog Arthur Eddington, at Solen laver helium af hydrogen, men man mente, at Solen var for kold til det. Først kvantefysikken og tunneleffekten viste, at det kan lade sig gøre.',
+    // Højst tre veje (A9: kun det, der findes). "Prikker bliver til striber", hvis den ikke er taget, ellers væggen.
+    get veje() {
+      const tredje = striber && !striber.taget()
+        ? { tekst: 'Prikker bliver til striber', gør: () => striber.start() }
+        : { tekst: HVORFOR.bakkeVaeg.spørgsmål, hvorfor: 'bakkeVaeg' };
+      return [
+        { tekst: 'Leg frit med bakken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+        { tekst: 'Se Solen lave helium', gør: () => { location.hash = '#fusion'; } },
+        tredje,
+      ];
+    },
+    // Laboratoriet bagefter: standardbakken med protoner (ikke Solens bakke fra trin 4)
+    slut: () => {
+      turTrin = null;
+      holder = fingerHolder = false;
+      selvMål = 0;
+      kø = 0;
+      slipTræk();
+      bakke.ring(null);
+      Object.assign(v, LAB);
+      if (aktiv) ændret();
+      efterTur();
+    },
+  };
+
   // ---------- Panelerne ----------
   function visStyring() {
     for (const b of document.querySelectorAll('[data-kvb-slags]')) {
@@ -369,6 +628,8 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
     opdater,
     kamera,
     aktiv: () => aktiv,
+    startTur,
+    turKører: () => kørerForløb() === BAKKEN.id,
     // Til tests (?test): atomlabTest.kvante.bakke
     testAdgang: () => ({
       valg: () => ({ ...v }),
@@ -391,6 +652,10 @@ export function lavBakkeDel({ vindue, skilt, ikoner }) {
       // Bølgen lige nu: kører den, hvor langt er den, hvor stor er den ved x, og hvor meget lyser fangernes skærme
       pakke: (x = null) => ({ kører: bakke.pakkeKører(), t: bakke.pakkeTid(), ved: x == null ? null : bakke.bølgeVed(x), skærme: bakke.skærmLys() }),
       kugleX: () => bakke.kugleX(),
+      // Turen: trinet, ringen, temperaturen i Solens bakke og grebets plads på skærmen (til et rigtigt træk med musen)
+      tur: () => ({ trin: turTrin, ring: bakke.ringHvor(), temp: v.sol ? solTemp(v.energi) : null, sol: v.sol, tykkelse: v.tykkelse, selvMål, træk: Boolean(træk), styring: verden.styring.enabled }),
+      greb: (hvor = grebNu()) => (hvor ? grebPå(hvor) : null),
+      målLys: () => bakke.målLys(),
       mærker: () => Object.fromEntries(Object.entries(mærker).map(([k, el]) => [k, el.hidden ? '' : el.textContent])),
       // Mærkernes kasser på skærmen (til at se, at de står inden for scenen og ikke oven i hinanden)
       mærkeKasser: () => Object.values(mærker).filter((el) => !el.hidden).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),

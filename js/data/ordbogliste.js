@@ -7,7 +7,7 @@ import { ORDBOG } from './ordbog.js';
 // hvorfor: id i HVORFOR, skærm: [adresse, navn], gaa: [skærm:id eller skærm:id:sted, navn] (åbnes af knapper
 // med data-gaa, også gaader:id til et kort i Gåderne).
 export const LINKS = {
-  tunneleffekt: { hvorfor: 'tunnel' },
+  tunneleffekt: { hvorfor: 'tunnel', gaa: ['kvante:bakke', 'Kvantefysik: Gennem bakken'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
