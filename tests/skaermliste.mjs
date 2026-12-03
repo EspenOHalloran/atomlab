@@ -1,6 +1,6 @@
 // Skærmlisten og hentning efter behov (10a, docs/arkiv/plan-skaermliste.md): menuen henter ingen skærme, fremgangen og ✓
 // passer uden dem, hver skærm hentes første gang, den åbnes, og knapper, der springer mellem skærmene, virker, også
-// før målet er hentet. Desuden "Henter …", tilbage under hentningen og en hentning, der fejler.
+// før målet er hentet. Desuden "Henter …", tilbage under hentningen, en hentning, der fejler, og "Luk" i hjælpen uden Værkstedet.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 
 const b = await chromium.launch({ args: ARGS, ventPåSkærme: false }); // testen ser selv hentningen undervejs
@@ -127,6 +127,21 @@ const vist = (p, id) => vent(p, (id) => window.atomlabTest?.aktiv() === id && do
     await vist(p, id);
   }
   tjek('hver skærm åbner som den første uden sidefejl', fejl.length === 0, fejl.join('\n'));
+  await luk();
+}
+
+// 6. "Luk" i hjælpen virker på en skærm, der er hentet uden Værkstedet (jeres fund i Batteriet 3. december 2026: lytteren
+// stod kun i Værkstedets lav(), nu i js/main.js)
+{
+  const { p, fejl, hentet, luk } = await nySide();
+  await p.goto(`${ADRESSE}/?test#batteri`);
+  await vist(p, 'batteri');
+  await p.click('#batteriHjælp');
+  const åben = await p.evaluate(() => !document.getElementById('hjælpBatteri').classList.contains('skjult'));
+  await p.click('#hjælpBatteri [data-luk]');
+  const lukket = await p.evaluate(() => document.getElementById('hjælpBatteri').classList.contains('skjult'));
+  tjek('"Luk" i Batteriets hjælp virker, når Værkstedet ikke er hentet', åben && lukket && !hentet.includes('vaerksted.js'), JSON.stringify({ åben, lukket, hentet }));
+  tjek('ingen sidefejl ved hjælpen', fejl.length === 0, fejl.join('\n'));
   await luk();
 }
 

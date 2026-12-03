@@ -85,6 +85,13 @@ function start() {
   addEventListener('keydown', (h) => {
     if (h.key === 'Escape') document.querySelectorAll('.overlag').forEach((o) => o.classList.add('skjult'));
   });
+  // "Luk" ([data-luk]) og et tryk ved siden af dialogen lukker hjælpen og de andre dialoger på alle skærme. Lytteren stod før
+  // i Værkstedets lav(), så siden skærmene hentes efter behov, virkede "Luk" ikke, hvis man ikke havde været i Værkstedet
+  // først (jeres fund i Batteriet 3. december 2026)
+  document.addEventListener('click', (h) => {
+    const overlag = h.target.closest?.('.overlag');
+    if (overlag && (h.target === overlag || h.target.closest('[data-luk]'))) overlag.classList.add('skjult');
+  });
   // Den første skærm (fx et link direkte til #solsystem) hentes, før bjælken "Henter AtomLab" forsvinder.
   // Adgangen for automatiske tests kommer først bagefter, så testene ved, at skærmen er klar.
   visSkærm().then(() => {

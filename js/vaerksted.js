@@ -645,12 +645,7 @@ function lavKnapper() {
     }
   });
 
-  // Luk dialoger
-  for (const overlag of document.querySelectorAll('.overlag')) {
-    overlag.addEventListener('click', (h) => {
-      if (h.target === overlag || h.target.closest('[data-luk]')) overlag.classList.add('skjult');
-    });
-  }
+  // (Dialogerne lukkes af lytteren i js/main.js, der virker på alle skærme)
 
   addEventListener('keydown', (h) => {
     if (!aktiv || h.ctrlKey || h.metaKey || h.altKey) return;
