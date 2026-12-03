@@ -164,3 +164,11 @@ Op til ca. 15 påstande pr. PR tjekker sessionen selv (`/faktatjek`). Forløb 2 
   - **Skyerne** er 1s, 2s, 3s … med ringene (som strengens knuder), tegnet med ∛r, så de store kan være der ("Ærligt talt": trin 3 er i virkeligheden ca. 9 gange så bred).
   - **Højre panel har fire kort** ("Hvordan ved vi det?", "Sker springet på ingen tid?", "Hvorfor har natrium andre farver?", "Hvad er et atomur?"). eV står kun i "Vil du vide mere?".
   - **Til T3:** Opsamlingens udkast siger "verdens mest præcise ure tæller et spring i cæsium". Det er ikke rigtigt mere (de optiske ure er mere præcise), så skriv "sekundet er bestemt af et spring mellem to trin i cæsium" (den nye fælde).
+- **T2 er lavet 3. december 2026** (dalen, koden i [kode/kvante-2.md](kode/kvante-2.md), faktatjekket nederst i [faktatjek-toner.md](fakta-kvantefysik/faktatjek-toner.md), testen `kvante-dal`). **Valgt af sessionen, kan ændres af jer:**
+  - **Mindre på skærmen, mens man klemmer skyen:** Strengen og hele lyset toner ud, og kameraet går tæt på atomet og trappen. Måleren står til venstre (bredt billede) eller øverst (smalt). Rører man ved tonen, farven, knapperne eller "Forfra", glider skyen tilbage til bunden, og strengen og lyset kommer igen.
+  - **Skyen klemmes kun på det nederste trin.** Står elektronen højere oppe, går den til trin 1, når man rører skyderen. Lyset løfter ikke, mens man klemmer skyen.
+  - **Måleren:** kurven i sin egen skala (så dalen er tydelig) med "Fri" (0) og "Trin 1" (bunden), og ved siden af to søjler fra en nullinje i deres egen skala (bevægelse op, kernens træk ned). En fælles skala ville gøre dalen næsten flad (søjlerne er op til 120 eV, dalen kun ca. 6 eV dyb inden for skyderen). Ingen eV på skærmen, kun i "Vil du vide mere?". Panelets tal er skyens størrelse i nm (0,053 nm ved bunden).
+  - **Skyderen** går fra a₀/3 til 3a₀ (lige i log, bunden i midten), og tæt på bunden falder den på plads med atomets dybeste tone (strengens grundtone).
+  - **"Ærligt talt"** siger, at en klemt sky ikke er et trin (måleren viser energien i gennemsnit, kun bunden er et rigtigt trin).
+  - **Til T3:** Turens trin 4 kan starte med skyen klemt (fx `sætSky(0.45)`) og bruge skyderen. Den gule ring og et træk i selve skyen i 3D er ikke lavet: Det kan T3 lave som bakkens kant (`lavTræk` i `js/kvante-bakke.js`), eller turen kan pege på skyderen.
+

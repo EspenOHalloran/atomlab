@@ -1246,6 +1246,36 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante .kvt-mærke.trin.her { color: #031018; background: #7cc7ff; }
 #kvante .kvt-mærke[hidden] { display: none; }
 @media (max-width: 560px), (max-height: 500px) { #kvante .kvt-mærke { font-size: 12px; padding: 2px 7px; } #kvante .kvt-mærke.trin, #kvante .kvt-mærke.fri { font-size: 11px; } }
+#kvante .kvt-dal { position: absolute; z-index: 1; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 56px; column-gap: 8px; padding: 6px 10px 6px; border-radius: 12px; background: rgba(8, 12, 28, 0.8); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); pointer-events: none; } /* Dalen (T2, js/kvante-toner.js): måleren "Elektronens energi" med kurven, prikken og de to søjler side om side og teksterne under dem. På et smalt billede står den øverst og er lavere */
+#kvante .kvt-dal[hidden] { display: none; }
+#kvante .kvt-dal p { margin: 0; }
+#kvante .kvt-dal-titel { grid-column: 1 / -1; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px !important; }
+#kvante .kvt-dal-graf { position: relative; aspect-ratio: 1.45; border-left: 1px solid rgba(185, 205, 245, 0.45); border-bottom: 1px solid rgba(185, 205, 245, 0.45); }
+#kvante .kvt-dal.smal .kvt-dal-graf { aspect-ratio: 2.3; }
+#kvante .kvt-dal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#kvante .kvt-dal svg line, #kvante .kvt-dal svg path { fill: none; vector-effect: non-scaling-stroke; }
+#kvante .kvt-dal svg .fri { stroke: rgba(230, 236, 255, 0.55); stroke-width: 1; stroke-dasharray: 4 4; }
+#kvante .kvt-dal svg .bund { stroke: #7cc7ff; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.8; }
+#kvante .kvt-dal svg .kurve { stroke: #ffd166; stroke-width: 2.5; stroke-linejoin: round; }
+#kvante .kvt-dal-linje { position: absolute; right: 3px; transform: translateY(-110%); font-size: 11px; font-weight: 600; line-height: 1; color: #c8d3ee; }
+#kvante .kvt-dal-linje.bund { color: #7cc7ff; }
+#kvante .kvt-dal-prik { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px #ffd166; }
+#kvante .kvt-dal-prik.bund { background: #7cc7ff; box-shadow: 0 0 12px 3px #7cc7ff; }
+#kvante .kvt-dal-prik.over { border-radius: 2px; clip-path: polygon(50% 0, 100% 100%, 0 100%); } /* over måleren: en pil op */
+#kvante .kvt-dal-søjler { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; background: linear-gradient(rgba(230, 236, 255, 0.55), rgba(230, 236, 255, 0.55)) center / 100% 1px no-repeat; }
+#kvante .kvt-søjle { position: relative; }
+#kvante .kvt-søjle i { position: absolute; left: 4px; right: 4px; border-radius: 3px; }
+#kvante .kvt-søjle.bevægelse i { bottom: 50%; background: #ff9f5a; }
+#kvante .kvt-søjle.træk i { top: 50%; background: #5aa8ff; }
+#kvante .kvt-søjle i.over::after { content: ''; position: absolute; left: 50%; margin-left: -8px; border: 8px solid transparent; }
+#kvante .kvt-søjle.bevægelse i.over::after { bottom: 100%; border-bottom-color: #ff9f5a; border-top-width: 0; }
+#kvante .kvt-søjle.træk i.over::after { top: 100%; border-top-color: #5aa8ff; border-bottom-width: 0; }
+#kvante .kvt-dal-akse, #kvante .kvt-dal-navne { display: flex; justify-content: space-between; gap: 4px; margin-top: 3px !important; font-size: 11px; line-height: 1.15; color: var(--svag); }
+#kvante .kvt-dal-akse { grid-column: 1; }
+#kvante .kvt-dal-navne { grid-column: 1 / -1; justify-content: flex-end; gap: 12px; font-weight: 600; }
+#kvante .kvt-dal-navne span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; background: currentColor; vertical-align: -1px; }
+#kvante .kvt-dal-navne .bevægelse { color: #ffbf8a; }
+#kvante .kvt-dal-navne .træk { color: #93c6ff; }
 /* Ikonet i menuen: prikker, der ligger i lodrette striber */
 .ikon-kvante { background:
   radial-gradient(circle, #9fe8ff 0 1.6px, transparent 2.2px) 0 0 / 7px 7px,
