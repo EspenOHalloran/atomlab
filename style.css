@@ -1092,6 +1092,18 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .ild-skift.ny { animation: fk-ind 0.5s ease-out; } /* kommer frem og vokser på plads (fk-ind fra forløbets blok) */
 @media (prefers-reduced-motion: reduce) { .ild-skift.ny { animation: none; } }
 @media (max-width: 560px), (max-height: 500px) { .ild-skift { font-size: 14px; top: 6px; } }
+.ild-trekant { position: absolute; left: 10px; top: 10px; z-index: 1; width: 124px; height: auto; padding: 4px; border-radius: 12px; background: rgba(8, 12, 28, 0.66); pointer-events: none; overflow: visible; } /* Ild 3: ildtrekanten øverst til venstre (B18: ikke oven i #ildSkift, linjen eller fokus) */
+.ild-trekant[hidden] { display: none; }
+.ild-trekant line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 3; stroke-dasharray: 4 6; stroke-linecap: round; transition: stroke 1s, stroke-width 1s; }
+.ild-trekant text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; opacity: 0; transition: fill 1s; }
+.ild-trekant .vist line { stroke: #fff; stroke-dasharray: none; }
+.ild-trekant .vist text { opacity: 1; }
+.ild-trekant .ny line { stroke: var(--gul); stroke-width: 5; } /* den nye side lyser gult et øjeblik (js/ild.js fjerner ny), ellers hvid: ikke orange (A7) */
+.ild-trekant .ny text { fill: var(--gul); }
+.ild-trekant .ild-trekant-navn { font-size: 12px; opacity: 0; }
+.ild-trekant.hel .ild-trekant-navn { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ild-trekant line, .ild-trekant text { transition: none; } }
+@media (max-width: 560px), (max-height: 500px) { .ild-trekant { width: 100px; left: 6px; top: 6px; } }
 /* Ikonet i menuen: en flamme med en gul kerne */
 .ikon-ild::before, .ikon-ild::after { content: ""; position: absolute; left: 50%; border-radius: 50% 0 50% 50%; transform: translateX(-50%) rotate(-45deg); }
 .ikon-ild::before { top: 13px; width: 24px; height: 24px; margin-left: 0; background: radial-gradient(circle at 60% 40%, #ffd43b 0 30%, #ff922b 60%, #e8590c 100%); box-shadow: 0 0 12px rgba(255, 146, 43, 0.6); }

@@ -15,11 +15,24 @@ export const LYS_FLAMME = { bredde: 0.48, højde: 2.5 }; // ca. 3 cm høj, når 
 export const BRÆNDER_TOP = 0.6; // gasbrænderens rør
 export const BRÆNDER_FLAMME = { bredde: 0.34, højde: 3.0 };
 export const HVILE = { tændstik: new THREE.Vector3(2.7, 1.4, 0.4), ske: new THREE.Vector3(2.8, 3.9, 0.4) }; // værktøjernes plads, når de tages frem
+// Ild 3: glasset med vand ved siden af lyset (trin 3 og laboratoriet med tændstikken fremme). Det står i værktøjernes plan
+// (z = 0,4), så tændstikkens hoved kan komme ned i vandet. VAND_Y er vandets overflade. Tændstikken ligger klar ved
+// HVILE_VAND, så pinden ikke stikker ned i glasset
+export const VAND_X = 3.0;
+export const VAND_Y = 0.25;
+export const VAND_R = 0.72;
+export const HVILE_VAND = new THREE.Vector3(1.6, 2.6, 0.4);
+// Ild 3, trin 1: glasset står på bordet ved siden af lyset og løftes over det (GLAS_LØFT, så glassets kant går fri af
+// flammen, der er ca. 2,9 høj). GLAS_TID: sekunder om turen derover
+const GLAS_VED_X = 3.3;
+const GLAS_LØFT = 6.6;
+const GLAS_TID = ROLIG ? 0.4 : 1.6;
 const SKE_HÆLD = -0.55; // skeen hælder mod kameraet (radianer om x), så undersiden med dugget kan ses
 const DRÅBER = LAV_KVALITET ? 36 : 60; // dugdråber under skeen
 const RØG_MAX = LAV_KVALITET ? 70 : 120;
 const LUFT_N = LAV_KVALITET ? 20 : 30; // luftens prikker (Ild 2, trin 3 og 4), halvdelen på hver side af flammen
 const CO2_MAX = LAV_KVALITET ? 50 : 90;
+const DAMP_MAX = LAV_KVALITET ? 30 : 50; // Ild 3, trin 3: dampen, når tændstikken dyppes
 
 // ---------- Partikler (røg og CO₂): punkter med en størrelse i verdensenheder og en alfa pr. punkt ----------
 function lavPartikler(max, farve, blanding = THREE.NormalBlending) {
@@ -178,7 +191,23 @@ export function lavBord() {
   const slange = net(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
     new THREE.Vector3(-0.7, BORD_Y + 0.18, 0), new THREE.Vector3(-2.2, BORD_Y + 0.2, -0.4), new THREE.Vector3(-5, BORD_Y + 0.2, -1.6), new THREE.Vector3(-9, BORD_Y + 0.2, -3),
   ]), 30, 0.12, 8), new THREE.MeshStandardMaterial({ color: 0xb4471f, roughness: 0.6 }));
-  brænder.add(fod, rør, luftring, slange);
+  // Gashanen på slangen (Ild 3, trin 2): et lille hus af messing og et gult håndtag, der drejer en kvart omgang. Åben:
+  // håndtaget ligger langs slangen. Lukket: på tværs (som en kuglehane). t.hane glider med dt (står stille under pause)
+  const hane = new THREE.Group();
+  const haneHus = net(new THREE.CylinderGeometry(0.2, 0.2, 0.6, 20), ringMat);
+  haneHus.rotation.z = Math.PI / 2;
+  const haneTap = net(new THREE.CylinderGeometry(0.07, 0.07, 0.22, 10), ringMat);
+  haneTap.position.y = 0.26;
+  const håndtag = new THREE.Group();
+  const greb = net(new THREE.BoxGeometry(1.0, 0.1, 0.18), new THREE.MeshStandardMaterial({ color: 0xe6b422, roughness: 0.5 }));
+  greb.position.x = -0.38;
+  håndtag.add(greb);
+  håndtag.position.y = 0.38;
+  hane.add(haneHus, haneTap, håndtag);
+  hane.scale.setScalar(1.5); // (stor nok til at ses og rammes i trinets fokus)
+  hane.position.set(-1.7, BORD_Y + 0.2, -0.25);
+  hane.rotation.y = -0.26; // langs slangen (mod −x og −z)
+  brænder.add(fod, rør, luftring, slange, hane);
   const brænderFlamme = lavFlamme({ ...BRÆNDER_FLAMME, lys: true });
   brænderFlamme.gruppe.position.set(0, BRÆNDER_TOP + 0.02, 0);
   brænder.add(brænderFlamme.gruppe);
@@ -287,10 +316,29 @@ export function lavBord() {
   const SLUKKER_NEDE = new THREE.Vector3(0, FOD + 0.55, 0);
   const SLUKKER_OPPE = new THREE.Vector3(1.2, FOD + 4.2, 0.3);
 
+  // Glasset med vand (Ild 3, trin 3): et lille glas med blåt vand ved siden af lyset
+  const vandglas = new THREE.Group();
+  const vgH = VAND_Y - BORD_Y + 0.85;
+  const vgMat = new THREE.MeshStandardMaterial({ color: 0xbfd8f2, roughness: 0.25, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+  const vgVæg = net(new THREE.CylinderGeometry(VAND_R, VAND_R * 0.9, vgH, 32, 1, true), vgMat);
+  vgVæg.position.y = BORD_Y + vgH / 2;
+  const vandH = VAND_Y - BORD_Y - 0.06;
+  const vandMat = new THREE.MeshStandardMaterial({ color: 0x2f78d0, roughness: 0.2, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false });
+  const vand = net(new THREE.CylinderGeometry(VAND_R * 0.97, VAND_R * 0.88, vandH, 32), vandMat);
+  vand.position.y = BORD_Y + 0.06 + vandH / 2;
+  const kant = net(new THREE.TorusGeometry(VAND_R, 0.025, 6, 40), vgMat);
+  kant.rotation.x = Math.PI / 2;
+  kant.position.y = BORD_Y + vgH;
+  vandglas.add(vand, vgVæg, kant);
+  vandglas.position.set(VAND_X, 0, 0.4);
+  vandglas.visible = false;
+  gruppe.add(vandglas);
+
   // Røgen og skyen af CO₂
   const røg = lavPartikler(RØG_MAX, 0xd8dde4);
   const co2 = lavPartikler(CO2_MAX, 0xdfe9ff);
-  gruppe.add(røg.punkter, co2.punkter);
+  const damp = lavPartikler(DAMP_MAX, 0xf4f8ff);
+  gruppe.add(røg.punkter, co2.punkter, damp.punkter);
 
   // Kredsløbet i flammen (turens trin 4): varme ned fra flammen (orange), stearinen smelter og kravler op i vægen (lys),
   // og øverst fordamper den ind i flammen (blå). Prikker, der løber rundt på begge sider af vægen.
@@ -460,6 +508,10 @@ export function lavBord() {
     tyngde: 1,
     gløder: 0, // vægens spids gløder lidt, efter at lyset er slukket
     glas: 0, glasMål: 0, // 0 oppe … 1 nede
+    glasVed: false, // Ild 3, trin 1: glasset står ved siden af lyset (0) og løftes over det (1)
+    hane: 0, haneMål: 0, // gashanen: 0 åben … 1 lukket
+    vandglas: false, // glasset med vand (Ild 3, trin 3, og laboratoriet med tændstikken fremme)
+    dampKilde: 0, dampX: 0, // sekunder, dampen stadig stiger fra vandet, og hvor
     slukker: 0, slukkerMål: 0,
     røgKilde: 0, // sekunder, røgen stadig stiger fra vægen
     co2Kilde: 0,
@@ -471,6 +523,7 @@ export function lavBord() {
   const tV2 = new THREE.Vector3();
   let røgTæller = 0;
   let co2Tæller = 0;
+  let dampTæller = 0;
 
   function visFlamme(hvilken) {
     t.flamme = hvilken;
@@ -500,10 +553,23 @@ export function lavBord() {
     for (const h of huller) h.scale.x = 0.15 + 0.85 * t.luft;
     // Glasset og lysslukkeren glider op og ned
     const glid = (nu, mål, fart) => nu + (mål - nu) * (1 - Math.exp(-dt * fart));
-    t.glas = glid(t.glas, t.glasMål, ROLIG ? 20 : 4.5);
-    glas.visible = t.glas > 0.01 || t.glasMål > 0;
-    glas.position.y = GLAS_OPPE + (GLAS_NEDE - GLAS_OPPE) * t.glas;
-    glasMat.opacity = 0.14 * Math.min(1, t.glas * 3);
+    if (t.glasVed) {
+      // Ild 3: op fra bordet, over til lyset og ned over det (med en jævn fart, så det kan følges)
+      const s = (t.glas = t.glasMål > t.glas ? Math.min(t.glasMål, t.glas + dt / GLAS_TID) : Math.max(t.glasMål, t.glas - dt / GLAS_TID));
+      const op = THREE.MathUtils.smoothstep(Math.min(s, 1 - s), 0, 0.3);
+      glas.position.set(GLAS_VED_X * (1 - THREE.MathUtils.smoothstep(s, 0.25, 0.75)), GLAS_NEDE + GLAS_LØFT * op, 0);
+      glas.visible = true;
+      glasMat.opacity = 0.2;
+    } else {
+      t.glas = glid(t.glas, t.glasMål, ROLIG ? 20 : 4.5);
+      glas.visible = t.glas > 0.01 || t.glasMål > 0;
+      glas.position.set(0, GLAS_OPPE + (GLAS_NEDE - GLAS_OPPE) * t.glas, 0);
+      glasMat.opacity = 0.14 * Math.min(1, t.glas * 3);
+    }
+    // Gashanen drejer en kvart omgang
+    t.hane = glid(t.hane, t.haneMål, ROLIG ? 20 : 4);
+    håndtag.rotation.y = t.hane * Math.PI / 2;
+    vandglas.visible = t.vandglas;
     t.slukker = glid(t.slukker, t.slukkerMål, ROLIG ? 20 : 5);
     slukker.visible = t.slukker > 0.01 || t.slukkerMål > 0;
     slukker.position.lerpVectors(SLUKKER_OPPE, SLUKKER_NEDE, t.slukker);
@@ -554,6 +620,20 @@ export function lavBord() {
       x.v.x *= 1 - d * 0.5;
       if (x.p.y < BORD_Y + 0.4) { x.p.y = BORD_Y + 0.4; x.v.y = 0; x.v.x += (Math.random() - 0.3) * d; }
     });
+    // Dampen stiger fra vandet, hvor tændstikken blev dyppet (kort og hvid)
+    if (t.dampKilde > 0) {
+      dampTæller += dt * 30 * (LAV_KVALITET ? 0.7 : 1);
+      t.dampKilde = Math.max(0, t.dampKilde - dt);
+      while (dampTæller > 1) {
+        dampTæller -= 1;
+        tV.set(t.dampX + (Math.random() - 0.5) * 0.35, VAND_Y + 0.08, 0.4 + (Math.random() - 0.5) * 0.3);
+        damp.ny(tV, tV2.set((Math.random() - 0.5) * 0.25, 0.9 + Math.random() * 0.5, (Math.random() - 0.5) * 0.15), 1.1, 0.12, 0.6, 0.6);
+      }
+    }
+    damp.opdater(dt, (x, d) => {
+      x.p.addScaledVector(x.v, d);
+      x.v.multiplyScalar(1 - d * 0.8);
+    });
   }
 
   // Hvor mange røgpartikler (fra et lys, der lige er slukket) der er tæt på punktet p
@@ -582,6 +662,10 @@ export function lavBord() {
     visFlamme,
     røg,
     co2,
+    damp,
+    hane, // gashanen (Ild 3, trin 2: et tryk på den lukker for gassen)
+    glas, // glasset (Ild 3, trin 1: et tryk på det sætter det over lyset)
+    vandglas,
     røgVed,
     opdater,
     // Røg fra vægen i sek sekunder (lyset er lige slukket)
@@ -590,10 +674,13 @@ export function lavBord() {
       t.gløder = 1;
     },
     co2Sky(sek = 1.1) { t.co2Kilde = sek; },
+    // Damp fra vandet ved x i sek sekunder (Ild 3: tændstikken dyppes)
+    dampFra(x, sek = 1.4) { t.dampX = x; t.dampKilde = sek; },
     nulstil() {
       røg.ryd();
       co2.ryd();
-      Object.assign(t, { gløder: 0, glas: 0, glasMål: 0, slukker: 0, slukkerMål: 0, røgKilde: 0, co2Kilde: 0, dug: 0, sod: 0, kredsløb: false, luftstrøm: false });
+      damp.ryd();
+      Object.assign(t, { gløder: 0, glas: 0, glasMål: 0, glasVed: false, slukker: 0, slukkerMål: 0, røgKilde: 0, co2Kilde: 0, dampKilde: 0, dug: 0, sod: 0, kredsløb: false, luftstrøm: false });
       nulstilLuft();
       glas.visible = false;
       slukker.visible = false;
@@ -606,6 +693,7 @@ export function lavBord() {
       tændstikFlamme.frigiv();
       røg.frigiv();
       co2.frigiv();
+      damp.frigiv();
       gruppe.removeFromParent();
     },
   };

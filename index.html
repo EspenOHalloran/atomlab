@@ -949,7 +949,15 @@
         <button class="knap lille svag" id="ildTilbage">‹ Tilbage til bordet</button>
       </div>
     </aside>
-    <div class="vindue" id="ildVindue" data-log></div>
+    <div class="vindue" id="ildVindue" data-log>
+      <!-- Ild 3: ildtrekanten (js/ild.js, tegnTrekant). Én side pr. trin under Så, og navnet, når den er hel -->
+      <svg class="ild-trekant" id="ildTrekant" viewBox="0 0 132 130" role="img" aria-label="Ildtrekanten: brændstof, oxygen og varme" hidden>
+        <g data-nr="1" data-side="oxygen"><line x1="66" y1="12" x2="112" y2="92"/><text x="102" y="44" transform="rotate(60 102 44)">Oxygen</text></g>
+        <g data-nr="2" data-side="brændstof"><line x1="112" y1="92" x2="20" y2="92"/><text x="66" y="108">Brændstof</text></g>
+        <g data-nr="3" data-side="varme"><line x1="20" y1="92" x2="66" y2="12"/><text x="30" y="44" transform="rotate(-60 30 44)">Varme</text></g>
+        <text class="ild-trekant-navn" x="66" y="125">Ildtrekanten</text>
+      </svg>
+    </div>
     <aside class="panel side-panel højre-panel ild-panel">
       <h3 class="liv-titel" id="ildTitel"></h3>
       <p class="liv-tekst" id="ildTekst"></p>
@@ -969,6 +977,7 @@
         <p>I luppen bytter atomerne partnere i fire bytter, ét nyt molekyle ad gangen. I virkeligheden sker det i hundredvis af små trin, og stykket med to kulstof er ét af mange stykker, kæderne går i stykker til.</p>
         <p>CO₂ kan ikke ses: Skyen er tegnet, så man kan se, hvor gassen er. Hvor længe lyset brænder under glasset, afhænger af, hvor stort glasset er. Rumstationen var Mir, og flammen er en halvkugle, fordi lyset selv er i vejen.</p>
         <p>Luftens prikker i turen "Flammens form og farve" er tegnet, så du kan følge strømmen. Den rigtige luft kan du ikke se.</p>
+        <p>Når gashanen lukkes, går flammen hurtigere ud end her, hvor du skal kunne se det. Og ildtrekanten forklarer ikke al slukning: Pulveret i mange ildslukkere stopper selve reaktionen.</p>
       </details>
     </aside>
     <!-- Knaldgassen (Molekyler M3, flyttet til Ild 19. november 2026, js/knaldgas.js). Vises i stedet for bordets paneler. -->
@@ -1012,9 +1021,10 @@
         <p><strong>Ilden her er tegnet. Rigtig ild er kun noget, du prøver sammen med en voksen.</strong></p>
         <p><strong>Turen "Hvad brænder egentlig?"</strong> viser i fire korte trin, hvad det er, der brænder i et stearinlys. <button class="knap lille" id="ildHjælpTur">Tag turen ›</button></p>
         <p><strong>Turen "Flammens form og farve"</strong> viser i fire korte trin, hvorfor en flamme er gul eller blå, hvorfor den peger opad, og hvad der sker med den på en rumstation. Fotoet af de to flammer til sidst er fra NASA. <button class="knap lille" id="ildHjælpTur2">Tag turen ›</button></p>
+        <p><strong>Turen "Sluk den!"</strong> viser i tre korte trin, hvad ild skal bruge, og hvordan man slukker den: med et glas, med gashanen og med vand. <button class="knap lille" id="ildHjælpTur3">Tag turen ›</button></p>
         <p><strong>Værktøjet:</strong> Tryk <em>Tændstik</em> eller <em>Ske</em>, og træk den rundt i billedet med fingeren eller musen. Et tryk på knappen igen lægger den væk. <em>Lup</em> viser atomerne i flammens kant: Træk oxygenmolekylerne hen til stykket af stearinen.</p>
         <p><strong>Knaldgassen:</strong> Tryk <em>Lup</em> og så <em>Hydrogen: knaldgassen</em>. Giv blandingen en gnist, og se kæden. <em>‹ Tilbage til bordet</em> fører dig tilbage.</p>
-        <p><strong>Sluk med:</strong> Pust, sæt et glas over, brug en lysslukker eller CO₂. <em>Tænd lyset</em> tænder det igen med en tændstik. Med gasbrænderen styrer du luften i gassen og slukker med kontakten <em>Gas</em>.</p>
+        <p><strong>Sluk med:</strong> Pust, sæt et glas over, brug en lysslukker eller CO₂. <em>Vand</em> slukker tændstikken i glasset med vand. <em>Tænd lyset</em> tænder det igen med en tændstik. Med gasbrænderen styrer du luften i gassen og slukker med kontakten <em>Gas</em> eller et tryk på gashanen.</p>
         <p><strong>Tiden:</strong> ⏸ stopper flammen, så du kan se den stå stille (mellemrum gør det samme). Træk uden værktøj for at dreje lidt, og rul eller knib for at zoome.</p>
         <p><strong>Med et rigtigt stearinlys</strong> kan du prøve røgen og skeen sammen med en voksen. Stil lyset på et underlag, der ikke kan brænde, og hold skeen med en grydelap, for den bliver varm.</p>
       </div>

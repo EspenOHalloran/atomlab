@@ -146,6 +146,12 @@ export const ORDBOG = [
     former: ['sod', 'soden'],
     tekst: 'Bittesmå korn af kulstof. De bliver dannet i en flamme, hvor der er for lidt oxygen (ilt), og inde i flammen gløder de gult. Kommer de ud af flammen, ses de som sort røg eller en sort belægning.',
   },
+  // Ild 3 "Sluk den!" (W "Fire triangle", lex.dk "Brandslukning", docs/fakta-ild/faktatjek-forloeb3.md)
+  {
+    id: 'ildtrekant', ord: 'Ildtrekant',
+    former: ['ildtrekant', 'ildtrekanten', 'ildtrekanter'],
+    tekst: 'De tre ting, en ild skal bruge på samme tid: brændstof, oxygen og varme. Tager man én af dem væk, går ilden ud.',
+  },
   {
     id: 'kovalent-binding', ord: 'Kovalent binding',
     former: ['kovalent binding', 'kovalente bindinger', 'kovalent'],

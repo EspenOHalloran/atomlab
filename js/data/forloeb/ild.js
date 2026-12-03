@@ -177,3 +177,84 @@ export const ILD_2 = {
     },
   ],
 };
+
+// Ild 3, turen "Sluk den!" (docs/plan-ild-3.md). PR 1: trin 1-3 og trekanten. PR 2 giver trin 4 (gryden), kortet om, hvad
+// man ikke må slukke med vand, og kernesætningens sætning om gryden. Faktatjekket: docs/fakta-ild/faktatjek-forloeb3.md
+export const ILD_3 = {
+  id: 'ild3',
+  del: 'ild',
+  titel: 'Sluk den!',
+  om: 'hvad ild skal bruge, og hvordan man slukker den',
+  kernesætning: 'Ilden skal bruge brændstof, oxygen og varme på samme tid. Man slukker den ved at tage én af dem væk.',
+  // Damp og oxygen kommer fra "Hvad brænder egentlig?" (samme del)
+  før: { id: 'ild', del: 'ild', tekst: 'Tag "Hvad brænder egentlig?" først' },
+  // Opsamlingen (B17): siger noget nyt. "Næsten" (krudt har sit eget oxygen) og "svært ved" (gløder kan springe over et
+  // brandbælte, W "Firebreak"), faktatjekket
+  opsamling: {
+    hvorfor: 'Et glas, en gashane og vand ser helt forskellige ud, men de gør det samme: De tager én af de tre ting væk, og så kan reaktionen ikke køre videre.',
+    betydning: 'I det små: Næsten al ild skal bruge de samme tre ting, fra en tændstik til et bål. I det store: Når en skov brænder, fjerner brandfolkene brændstoffet. De rydder en bred stribe uden træer, som ilden har svært ved at komme over.',
+  },
+  trin: [
+    {
+      id: 'glas',
+      // Glasset står ved siden af lyset med skiltet "Glasset", mens man gætter (scenen afslører ikke svaret, og skiltet
+      // siger, hvad der står der). Intet tal for oxygenet: Det er
+      // ikke målt i en kilde, vi har læst (fælden "al ilten er brugt")
+      spørg: 'Hvad sker der med flammen, når glasset kommer over lyset?',
+      gæt: {
+        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
+        valg: [
+          { tekst: 'Brænder videre', efter: 'Prøv det!', svar: 'Nej. Der kom ingen ny luft ind, og så gik den ud.' },
+          { tekst: 'Går straks ud', efter: 'Prøv det!', svar: 'Nej, den brændte lidt på luften i glasset først.' },
+          { tekst: 'Bliver mindre og går ud', efter: 'Prøv det!', svar: 'Ja. Og der var stadig en god del oxygen tilbage i glasset.' },
+        ],
+      },
+      // Skiltet "Glasset", et tryk på glasset eller knappen "Glas" (js/ild.js). Under Så: "Prøv med CO₂"
+      gør: 'Sæt glasset over lyset.',
+      fokus: 'glas',
+      så: 'Flammen blev mindre og gik ud. Der kom ingen frisk luft ind, så den fik for lidt oxygen. Lysslukkeren gør det samme.',
+      mereSpørg: 'Hvorfor gik den ud med oxygen tilbage?',
+      mere: 'En flamme kan kun brænde, når der er nok oxygen i luften omkring den. Under glasset blev der mindre og mindre, til der var for lidt. Så gik den ud, selv om der stadig var oxygen tilbage.',
+      ord: [],
+    },
+    {
+      id: 'gas',
+      // En blå gasflamme (luftringen åben). "Hurtigt", ikke "næsten med det samme" (ikke slået op). I scenen går den ud
+      // over ca. 2 s, så det kan ses ("Ærligt talt")
+      spørg: 'Gassen kommer gennem slangen. Hvad sker der, når du lukker gashanen?',
+      gæt: {
+        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
+        valg: [
+          { tekst: 'Går hurtigt ud', efter: 'Prøv det!', svar: 'Ja. Når der ikke kommer mere gas, er der intet at brænde.' },
+          { tekst: 'Brænder lidt endnu', efter: 'Prøv det!', svar: 'Nej. Brænderen har ikke sit eget lager af gas. Den skal hele tiden have ny gas gennem slangen.' },
+          { tekst: 'Bliver gul', efter: 'Prøv det!', svar: 'Nej, den blev mindre og gik ud. Gul bliver den med for lidt luft, ikke med for lidt gas.' },
+        ],
+      },
+      // Skiltet "Gashanen", et tryk på hanen eller knappen "Luk gashanen" (samme ord)
+      gør: 'Luk gashanen på slangen.',
+      fokus: 'hane',
+      så: 'Flammen blev mindre og gik ud. Uden brændstof er der intet at brænde. Sådan slukker man også et gasblus.',
+      ord: [],
+    },
+    {
+      id: 'vand',
+      // Vand slukker mest ved at køle (lex.dk "Brandslukning", W "Fire fighting"), og dampen holder også lidt luft væk
+      spørg: 'Tændstikken brænder. Vand slukker ild, men hvad tager vandet væk fra ilden?',
+      gæt: {
+        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
+        valg: [
+          { tekst: 'Oxygenet', efter: 'Prøv det!', svar: 'Lidt, for vandet og dampen holder luften væk. Men det vigtigste er varmen: Træet blev for koldt.' },
+          { tekst: 'Varmen', efter: 'Prøv det!', svar: 'Ja. Vandet blev til damp og tog varmen med sig.' },
+          { tekst: 'Brændstoffet', efter: 'Prøv det!', svar: 'Nej, træet er der stadig. Det er bare blevet for koldt til at lave gas, der kan brænde.' },
+        ],
+      },
+      // Træk tændstikken ned i glasset med vand (skiltet "Vand") eller knappen "Dyp i vandet"
+      gør: 'Dyp tændstikken i vandet.',
+      fokus: 'vand',
+      så: 'Det sydede, og flammen gik ud: Vandet tog varmen. Ilden skal bruge brændstof, oxygen og varme. Det hedder ildtrekanten.',
+      mereSpørg: 'Hvorfor tager vand varmen?',
+      mere: 'Vand skal bruge meget varme for at blive til damp. Den varme tog det fra træet, så træet blev for koldt til at lave gas. Uden gas er der intet, der kan brænde.',
+      ord: ['ildtrekant'],
+    },
+  ],
+};
