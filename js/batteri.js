@@ -56,7 +56,7 @@ let tilstand = 'pause'; // 'oplad', 'aflad' eller 'pause'
 let hastighed = 1; // 0.5 = langsom, 1 = normal, 2 = hurtig
 let snyd = false;
 let snydKontakt = null; // kontakten "Snyd laderen (farligt!)"
-let ioner = []; // { sted: 'anode' | 'katode' | 'rejser', plads, fra, til, t, glid: { fra, t } mens den glider langs rækken }
+let ioner = []; // { sted: 'anode' | 'katode' | 'rejser', plads, fra, til, t, glid: { fraPlads, t } mens den glider langs rækken }
 let anodePladser = [];
 let katodePladser = [];
 let timer = 0;
