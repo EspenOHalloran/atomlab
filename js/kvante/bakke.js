@@ -6,11 +6,14 @@
 // Bølgen tegnes efter formlen (faktagrundlaget afsnit 8), ikke regnet med Schrödingers ligning: et bånd, der løber mod
 // bakken, bliver svagere inde i den (e^-θ) og deler sig i en pakke tilbage og en pakke igennem. Når begge er inde i
 // fangerne, lyser fangernes skærme lige så stærkt, som chancen er, og så tændes én prik i den ene (det gør delen).
+// Turen (B2): en gul ring ved det, man skal trække i (bakkens kant eller linjen), og Solens bakke med en lysende proton
+// bag bakken. Dér stopper pakken, der slap igennem, og et glimt viser, at de smeltede sammen (smelt()). Linjen kan flytte
+// sig (valg.energi, Solens temperatur).
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { glød, prikTekstur, blødTekstur } from '../kosmos/faelles.js';
-import { KANT_X, ENERGI, BREDDE, KUGLE_R, TYNGDE, PAKKE, STANDARD, bakkeHøjde, hældning, vendepunkt, svækkelse, chance, startFart, pakkeTider } from '../data/kvante-bakke.js';
+import { KANT_X, ENERGI, BREDDE, KUGLE_R, TYNGDE, PAKKE, STANDARD, SOL, LINJE_GREB_X, kantX, bakkeHøjde, hældning, vendepunkt, svækkelse, chance, startFart, pakkeTider } from '../data/kvante-bakke.js';
 
 export const PRIKKER_HØJST = LAV_KVALITET ? 3000 : 6000;
 export const DYBDE = 1.4; // skinnens bredde (z)
@@ -32,7 +35,7 @@ function andel(x) {
 
 export function lavBakke() {
   const gruppe = new THREE.Group();
-  let valg = { ...STANDARD };
+  let valg = { ...STANDARD, energi: ENERGI, sol: false };
 
   // Bordet og skinnen
   const bordMat = new THREE.MeshStandardMaterial({ color: 0x1b2440, roughness: 0.85, metalness: 0.1 });
@@ -113,6 +116,7 @@ export function lavBakke() {
   }
   streger.renderOrder = 2;
   gruppe.add(streger);
+  const sætLinje = () => { streger.position.y = valg.energi - ENERGI; };
 
   // Fangerne: en kasse i hver ende med en mørk skærm på forsiden, hvor prikkerne tændes. Den venstre er også affyreren
   // (en sprække i siden mod bakken, hvor det hele sendes ud fra, og et lys, der blinker).
@@ -142,6 +146,24 @@ export function lavBakke() {
   const blinkLys = glød(0x9fe8ff, 0.9, 0);
   blinkLys.position.set(-KANT_X + 0.05, 0.2, 0);
   gruppe.add(blinkLys);
+
+  // Solens bakke (turens trin 4): protonen bag bakken, der lyser (stærkere, når en bølge når den)
+  const MÅL_R = 0.14;
+  const målProton = new THREE.Mesh(new THREE.SphereGeometry(MÅL_R, 24, 16), new THREE.MeshStandardMaterial({ color: 0xe0503a, emissive: 0x7a1a10, roughness: 0.4, metalness: 0.1 }));
+  målProton.position.set(SOL.målX, MÅL_R + 0.01, 0);
+  const målGlød = glød(0xff7a55, 1.1, 0.5);
+  målGlød.position.copy(målProton.position);
+  målProton.visible = målGlød.visible = false;
+  gruppe.add(målProton, målGlød);
+
+  // Den gule ring ved det, man skal trække i (stilguiden B9): bakkens kant eller linjen. Den pulserer, når den kommer frem.
+  // (depthTest: false: Ringen ses også, hvor linjen ligger lavt bag skinnens kant, ved 2 mio. °C)
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.215, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.05, 0.35), transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+  ring.renderOrder = 6;
+  ring.visible = false;
+  gruppe.add(ring);
+  let ringHvor = null;
+  let ringPuls = 0;
 
   // Prikkerne på fangernes skærme
   const prikGeo = new THREE.BufferGeometry();
@@ -260,11 +282,13 @@ export function lavBakke() {
   const amp = new Float32Array(N + 1); // bølgens størrelse lige nu (til testen)
   // p: { t, farve, x1, x2, R, T, θ (pr. x), tider, styrke, slut }
   let p = null;
+  let målLys = 0; // Solens bakke: hvor meget af bølgen der er nået hen til protonen bag bakken
   function pakke(farve, slags) {
     const x1 = vendepunkt(valg);
     const c = chance(slags, valg);
     p = {
-      t: 0, farve, x1, x2: x1 == null ? null : -x1, R: 1 - c, T: c, tider: pakkeTider(valg), styrke: 1,
+      t: 0, farve, x1, x2: x1 == null ? null : -x1, R: 1 - c, T: c, tider: pakkeTider(valg), styrke: 1, energi: valg.energi,
+      mål: valg.sol ? SOL.målX : null, // Solens bakke: pakken, der slap igennem, stopper ved protonen bag bakken
       θ: Float32Array.from(xs, (x) => (x1 == null ? 0 : svækkelse(x, valg, slags))),
     };
     bølgeLinje.visible = bølgeSkær.visible = true;
@@ -296,6 +320,9 @@ export function lavBakke() {
         // Inde i bakken: ingen bølgetoppe, kun et skær, der bliver svagere (e^-θ)
         a = env(x - c) * Math.exp(-θ[i]);
         re = 0;
+      } else if (p.mål != null && x > p.mål) {
+        a = 0;
+        re = 0;
       } else {
         a = rT * env(x - c);
         re = a * Math.cos(k * x - ϕ);
@@ -303,7 +330,7 @@ export function lavBakke() {
       a = Math.min(1.3, a) * styrke;
       re *= styrke;
       amp[i] = a;
-      const y = ENERGI + PAKKE.højde * re;
+      const y = p.energi + PAKKE.højde * re;
       // Inde i bakken er der ingen toppe, så skæret er kraftigere, og man kan se det tone ud
       const inde = x1 != null && x > x1 && x <= x2;
       const lys = Math.min(1.6, inde ? 1.5 * a : 0.35 * a + 1.1 * Math.abs(re));
@@ -311,7 +338,7 @@ export function lavBakke() {
       const lf = [farve[0] * lys, farve[1] * lys, farve[2] * lys];
       linjeFarve.set([...lf, ...lf], i * 6);
       const g = 0.08 + (inde ? 0.45 : 0.32) * a;
-      skærPos.set([x, ENERGI - g, -0.01, x, y, -0.01, x, ENERGI + g, -0.01], i * 9);
+      skærPos.set([x, p.energi - g, -0.01, x, y, -0.01, x, p.energi + g, -0.01], i * 9);
       const s = (inde ? 0.6 : 0.32) * a;
       skærFarve.set([0, 0, 0, farve[0] * s, farve[1] * s, farve[2] * s, 0, 0, 0], i * 9);
     }
@@ -322,11 +349,13 @@ export function lavBakke() {
     // Fangernes skærme lyser, når en pakke er nået ind (så stærkt, som pakken er stor)
     const σ = PAKKE.bredde;
     const venstre = x1 == null ? 0 : rR * andel((-KANT_X - (2 * x1 - c)) / σ);
-    const højre = (x1 == null ? 1 : rT) * andel((c - KANT_X) / σ);
+    const højre = p.mål != null ? 0 : (x1 == null ? 1 : rT) * andel((c - KANT_X) / σ);
     for (const [lys, styrkeNu] of [[skærmLys[0], venstre], [skærmLys[1], højre]]) {
       lys.material.opacity = Math.min(1, 0.85 * styrkeNu) * styrke;
       lys.material.color.setRGB(...farve.map((f) => Math.min(1, f * 0.8)));
     }
+    // Solens bakke: protonen bag bakken lyser op, så stærkt som bølgen, der er nået hen til den
+    if (p.mål != null) målLys = rT * andel((c - p.mål) / σ) * styrke;
     if (styrke <= 0) pakkeStop();
   }
   function pakkeStop() {
@@ -334,9 +363,10 @@ export function lavBakke() {
     bølgeLinje.visible = bølgeSkær.visible = false;
     amp.fill(0);
     for (const lys of skærmLys) lys.material.opacity = 0;
+    målLys = 0;
   }
 
-  const t = { blink: 0, glimt: 0 };
+  const t = { blink: 0, glimt: 0, glimtStor: 1 };
   function opdater(dt) {
     flytKugler(dt);
     if (p) tegnPakke(dt);
@@ -345,7 +375,15 @@ export function lavBakke() {
     t.glimt = Math.max(0, t.glimt - dt * 0.9);
     glimt.visible = t.glimt > 0.01;
     glimt.material.opacity = Math.min(1, t.glimt * 1.6);
-    glimt.scale.setScalar(0.35 + 0.7 * t.glimt);
+    glimt.scale.setScalar((0.35 + 0.7 * t.glimt) * t.glimtStor);
+    if (målProton.visible) målGlød.material.opacity = 0.45 + 0.5 * Math.min(1, målLys * 2.5) + 0.6 * t.glimt * (t.glimtStor > 1 ? 1 : 0);
+    // Ringen pulserer tre gange, når den kommer frem (ikke med "reducer bevægelse")
+    if (ring.visible) {
+      ringPuls = Math.max(0, ringPuls - dt / 2.4);
+      const puls = ROLIG || !ringPuls ? 0 : Math.max(0, Math.sin(ringPuls * Math.PI * 6)) * ringPuls;
+      ring.scale.setScalar(1 + 0.45 * puls);
+      sætRing();
+    }
     if (ændret) {
       ændret = false;
       prikGeo.attributes.position.needsUpdate = true;
@@ -362,6 +400,14 @@ export function lavBakke() {
     t.glimt = 0;
   }
 
+  // Ringen står ved bakkens kant (højre side, halv højde, på forsiden) eller på linjen, hvor man tager fat
+  const grebPunkt = (hvor, v) => (hvor === 'kant'
+    ? v.set(kantX(valg.tykkelse), valg.højde / 2, DYBDE / 2 + 0.02)
+    : v.set(LINJE_GREB_X, valg.energi, 0.05));
+  function sætRing() {
+    if (ringHvor) grebPunkt(ringHvor, ring.position);
+  }
+
   bygBakke();
   return {
     gruppe,
@@ -370,9 +416,31 @@ export function lavBakke() {
     ryd,
     // Bakkens tykkelse og højde (fra delen)
     sæt(nyt) {
-      valg = { tykkelse: nyt.tykkelse, højde: nyt.højde };
+      valg = { tykkelse: nyt.tykkelse, højde: nyt.højde, energi: nyt.energi ?? ENERGI, sol: Boolean(nyt.sol) };
       bygBakke();
+      sætLinje();
+      målProton.visible = målGlød.visible = valg.sol;
+      sætRing();
     },
+    // Den gule ring: 'kant', 'linje' eller null (væk)
+    ring(hvor) {
+      if (hvor && hvor !== ringHvor) ringPuls = 1;
+      ringHvor = hvor ?? null;
+      ring.visible = Boolean(ringHvor);
+      ring.scale.setScalar(1);
+      sætRing();
+    },
+    ringHvor: () => ringHvor,
+    // Grebets punkt i gruppens koordinater (til trækket og testen)
+    greb: (hvor, v) => grebPunkt(hvor, v),
+    // Solens bakke: en proton, der slap igennem, smelter sammen med protonen bag bakken (et stort, varmt glimt)
+    smelt() {
+      glimt.position.set(SOL.målX, målProton.position.y, 0.2);
+      glimt.material.color.setRGB(1, 0.75, 0.45);
+      t.glimtStor = 1.8;
+      t.glimt = 1;
+    },
+    målLys: () => (målProton.visible ? målLys : null),
     kugle,
     iLuften: () => kugler.filter((kk) => kk.levende).length,
     kugleX: () => kugler.filter((kk) => kk.levende).map((kk) => kk.x),
@@ -395,14 +463,19 @@ export function lavBakke() {
     glimt() {
       glimt.position.copy(sidste);
       glimt.position.z += 0.01;
+      glimt.material.color.setRGB(1, 1, 1);
+      t.glimtStor = 1;
       t.glimt = 1;
     },
     // Punkter til mærkerne (i gruppens koordinater): fangerens overkant, under linjen (under bølgens dale), bakkens top og
     // vejen (bordets forkant)
+    // I Solens bakke står "Smelter sammen her" over protonen bag bakken. "kant" står til højre for ringen ved kanten.
     punkt(hvad, v) {
+      if (hvad === 'igennem' && valg.sol) return v.set(SOL.målX, MÅL_R * 2 + 0.12, 0);
       if (hvad === 'tilbage' || hvad === 'igennem') return v.set(fangerX(hvad === 'tilbage' ? -1 : 1), BORD_TOP + FANGER.højde + 0.04, FANGER.dybde / 2);
-      if (hvad === 'linje') return v.set(-KANT_X + 1.25, ENERGI - PAKKE.højde - 0.06, 0);
-      if (hvad === 'bakke') return v.set(0, Math.max(valg.højde, ENERGI) + 0.08, 0);
+      if (hvad === 'linje') return v.set(LINJE_GREB_X, valg.energi - PAKKE.højde - 0.06, 0);
+      if (hvad === 'bakke') return v.set(0, Math.max(valg.højde, valg.energi) + 0.08, 0);
+      if (hvad === 'kant') return v.set(kantX(valg.tykkelse) + 0.3, valg.højde / 2 + 0.12, DYBDE / 2 + 0.02);
       return v.set(-KANT_X + 1.4, BORD_TOP - 0.16, DYBDE / 2 + 0.35);
     },
     // Til kameraet: hele scenen i gruppens koordinater (bakken højst ved den højeste højde)

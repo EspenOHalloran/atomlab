@@ -526,7 +526,7 @@
         <summary><strong>Hvorfor skal det være så varmt?</strong><span class="lag-kort">Se, hvor mange protoner der er hurtige nok.</span></summary>
         <canvas id="fusGraf" width="520" height="170" aria-label="Graf over protonernes fart og frastødningen"></canvas>
         <small id="fusGrafTekst"></small>
-        <small class="ærligt">Ærligt talt: I den rigtige Sol er bakken flere hundrede gange højere end protonernes gennemsnitlige energi. De kommer kun over med <button class="hvorfor" data-hvorfor="tunnel">tunneleffekten</button>.</small>
+        <small class="ærligt">Ærligt talt: I spillet er bakken sat langt ned, så nogle protoner når over. I den rigtige Sol er den flere hundrede gange højere end protonernes gennemsnitlige energi, og ingen når over: De kommer kun igennem med <button class="hvorfor" data-hvorfor="tunnel">tunneleffekten</button>.</small>
       </details>
       <div class="knap-række">
         <button class="knap lille" id="fusTilføj">+ 10 protoner</button>
@@ -1117,7 +1117,7 @@
       <!-- Scenerne i Kvantefysik (B1, docs/plan-kvante-forloeb-2-3.md): bænken og bakken. js/kvante.js skifter. -->
       <div class="liv-forløb-liste kv-ture" role="group" aria-label="Forsøgene i Kvantefysik">
         <button class="liv-forløb kv-tur" data-kv-scene="baenk"><span class="flueben">▶</span><span class="liv-forløb-navn">Prikker bliver til striber</span></button>
-        <button class="liv-forløb kv-tur" data-kv-scene="bakke"><span class="flueben">›</span><span class="liv-forløb-navn">Gennem bakken</span></button>
+        <button class="liv-forløb kv-tur" data-kv-scene="bakke"><span class="flueben">▶</span><span class="liv-forløb-navn">Gennem bakken</span></button>
       </div>
       <div class="kv-styr kv-kun-baenk">
         <div class="kv-gruppe">
@@ -1231,7 +1231,9 @@
         <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
         <p>Kun kuglen triller på en rigtig bakke. For protonen og elektronen er bakken en tegning af det, de mangler i energi, fx frastødningen fra en anden proton, og den stiplede linje er den energi, de har.</p>
         <p>Bølgen er tegnet efter en formel, ikke regnet ud med Schrödingers ligning, og ingen har set den: Man finder kun prikken i den ene fanger. Har noget energi nok til at komme over toppen, kan en lille del af bølgen også prelle af. Det er udeladt her.</p>
-        <p>Chancen er regnet med en enkel formel, der passer bedst, når bakken er tyk, og tallene er spillets egne. Her slipper ca. 1 ud af 20 protoner igennem. I Solens midte er det langt færre: ca. 1 ud af 200 millioner, når to protoner med typisk fart støder lige ind i hinanden.</p>
+        <p>Chancen er regnet med en enkel formel (se "Vil du vide mere?"), og tallene er spillets egne. Formlen viser rigtigt, at chancen falder brat, når bakken bliver tykkere, eller partiklen bliver tungere, men den giver for lidt. Regner man bølgen nøjagtigt ud med Schrödingers ligning for den samme bakke, slipper ca. 1 ud af 10 protoner igennem i stedet for 1 ud af 20, og elektronen kommer igennem næsten hver gang (over 99 ud af 100, ikke ca. 93).</p>
+        <p>Solens bakke i turen er tegnet meget lavere, end den er: I Solens midte har protonerne flere hundrede gange for lidt energi til at nå toppen, og ved typisk fart slipper kun ca. 1 ud af 200 millioner igennem, når to protoner støder lige ind i hinanden. Her smelter alle, der slipper igennem, sammen. I Solen skilles de næsten altid igen, for den ene skal også nå at blive til en neutron.</p>
+        <p>I Stjerneovnen er bakken sat langt ned i spillet, så nogle protoner når helt over den. I den rigtige Sol når ingen over: De kommer kun igennem med tunneleffekten.</p>
       </details>
     </aside>
   </section>
@@ -1243,7 +1245,7 @@
         <p><strong>Skyd med:</strong> Vælg kugler, bølger i vand, elektroner eller lys. Hold <em>Skyd</em> nede, så går det hurtigere og hurtigere. Med bølger trykker du <em>Start bølgerne</em> (eller på det blå vand i karret). Når bølgerne er nået bagvæggen, viser de stiplede linjer, hvor vandet står stille.</p>
         <p><strong>Sprækker:</strong> Tryk på en sprække i billedet for at lukke eller åbne den, eller vælg i panelet. <em>Måler</em> viser, hvilken sprække elektronen blev fundet ved, og tæller dem over væggen.</p>
         <p><strong>Skyderne:</strong> <em>Afstand</em> og <em>Fart</em> (for lys <em>Farve</em>) ændrer striberne. Under <em>Flere indstillinger</em> kan du gøre sprækkerne smallere, skrue ned for målerens lys (så ser den kun nogle af elektronerne) og vise bølgen: Så går hver elektrons bølge gennem begge sprækker, før prikken lander. <em>Forfra</em> rydder bagvæggen.</p>
-        <p><strong>Gennem bakken:</strong> Vælg <em>Gennem bakken</em> øverst i panelet til venstre. Skyd med en kugle, en proton eller en elektron, og hold <em>Skyd</em> nede. Skyderne gør bakken tykkere eller højere. <em>Vis bølgen</em> tegner bølgen for én ad gangen, og fangerne til venstre og højre tæller, hvor mange der kom tilbage og igennem.</p>
+        <p><strong>Gennem bakken:</strong> Vælg <em>Gennem bakken</em> øverst i panelet til venstre. Første gang starter turen af sig selv, og <em>↻ Tur</em> tager den igen. Skyd med en kugle, en proton eller en elektron, og hold <em>Skyd</em> nede. Skyderne gør bakken tykkere eller højere, og du kan også trække i bakkens kant. <em>Vis bølgen</em> tegner bølgen for én ad gangen, og fangerne til venstre og højre tæller, hvor mange der kom tilbage og igennem.</p>
         <p><strong>Billedet:</strong> Træk for at dreje lidt, og rul eller knib for at zoome.</p>
       </div>
     </div>

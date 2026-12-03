@@ -49,6 +49,8 @@ export const HVORFOR = {
   tunnel: {
     spørgsmål: 'Er 15 mio. °C så nok?',
     svar: 'Nej, faktisk ikke. Selv ved 15 mio. °C er protonerne i Solen langt fra hurtige nok til at komme over frastødningen. Men i kvantemekanikken kan en partikel en gang imellem slippe igennem "bakken", som gennem en tunnel. Det kaldes tunneleffekten. Uden den ville Solen ikke lyse.',
+    // Turen "Gennem bakken" i Kvantefysik (B2, docs/plan-kvante-forloeb-2-3.md afsnit 6)
+    link: { tekst: 'Prøv tunneleffekten selv ›', handling: () => import('../gaa.js').then((m) => m.åbnForløb('kvante', 'bakken')) },
   },
   energi: {
     spørgsmål: 'Hvor kommer energien fra?',

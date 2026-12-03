@@ -19,6 +19,7 @@ import { sætOrdTilOrdbog } from './ordforklaring.js';
 import { lukHvorfor } from './lag.js';
 import { øvelse } from './paneler.js';
 import { STRIBER } from './data/forloeb/kvante.js';
+import { BAKKEN } from './data/forloeb/kvante-bakken.js';
 import {
   STANDARD, GRÆNSER, SLAGS, SPRÆKKER, STRIBE_Y, SPRÆKKE_HØJDE, kugleForstørrelse, PANEL, PRIKKER, SKYDER, KVANTE_KORT,
   bølgelængde, nanometer, lysFarve, åbneSprækker, lavFordeling, tilfældig, histogram, toppe, mørkeStriber, panelNøgle, talTekst,
@@ -115,7 +116,12 @@ export function lav() {
   toning.className = 'fl-toning';
   toning.id = 'kvToning';
   $('kvanteVindue').append(toning);
-  bakkeDel = lavBakkeDel({ vindue: $('kvanteVindue'), skilt, ikoner: IKON });
+  // Bakkens tur (B2) har sin egen DEL i js/kvante-bakke.js. Når den slutter, får listen ✓, og dens vej til
+  // "Prikker bliver til striber" starter bænkens tur.
+  bakkeDel = lavBakkeDel({
+    vindue: $('kvanteVindue'), skilt, ikoner: IKON, efterTur: () => visTure(),
+    striber: { taget: () => fremgang.forløbTaget(STRIBER.id), start: () => startTur() },
+  });
   for (const b of document.querySelectorAll('[data-kv-scene]')) {
     b.addEventListener('click', () => {
       if (b.dataset.kvScene === scene) return;
@@ -145,7 +151,7 @@ export function lav() {
   hvorforBænk();
   lavTryk();
   lavTurSkyd();
-  lavTurKnap($('kvante'), [STRIBER], () => startTur());
+  lavTurKnap($('kvante'), [STRIBER, BAKKEN], (t) => (t.id === BAKKEN.id ? startBakkeTur() : startTur()));
   // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen (for den scene, der er fremme)
   new ResizeObserver(() => {
     const r = $('kvanteVindue').getBoundingClientRect();
@@ -168,6 +174,7 @@ function bænkStyring() {
 
 // ---------- Scenerne: bænken og bakken ----------
 // Skifter scene med en kort toning (straks: uden). efter() kaldes, når den nye scene er fremme (fx at starte turen).
+// Første gang man kommer til bakken (ikke taget og ikke sprunget over), starter dens tur af sig selv (B2), som på bænken.
 function vælgScene(id, { straks = false, efter = null } = {}) {
   if (!SCENER.includes(id)) id = 'baenk';
   const nr = ++skiftNr;
@@ -200,6 +207,7 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
       }
       visTure();
     }
+    if (id === 'bakke' && !efter && !kørerForløb() && starterSelv(BAKKEN)) return bakkeDel.startTur();
     efter?.();
   };
   if (straks || ROLIG || id === scene) return gør();
@@ -217,17 +225,17 @@ function skjulBænkMærker() {
   for (const k of Object.keys(visTegnet)) delete visTegnet[k];
 }
 
-// Listen øverst i venstre panel: den scene, man er i, er markeret, og en tur, man har taget, har ✓. Bakken har endnu ingen
-// tur (den kommer i B2), så dens række går bare til bakken.
+// Listen øverst i venstre panel: den scene, man er i, er markeret, og en tur, man har taget, har ✓ (ellers ▶). Hver
+// scene har sin tur: bænken "Prikker bliver til striber" og bakken "Gennem bakken" (B2).
 function visTure() {
   for (const b of document.querySelectorAll('[data-kv-scene]')) {
     const her = b.dataset.kvScene === scene;
     b.classList.toggle('her', her);
     if (her) b.setAttribute('aria-current', 'true');
     else b.removeAttribute('aria-current');
-    const taget = b.dataset.kvScene === 'baenk' && fremgang.forløbTaget(STRIBER.id);
+    const taget = fremgang.forløbTaget(b.dataset.kvScene === 'baenk' ? STRIBER.id : BAKKEN.id);
     b.classList.toggle('løst', taget);
-    b.querySelector('.flueben').textContent = taget ? '✓' : b.dataset.kvScene === 'baenk' ? '▶' : '›';
+    b.querySelector('.flueben').textContent = taget ? '✓' : '▶';
     b.title = her ? 'Her er du nu' : b.dataset.kvScene === 'baenk' ? 'Bænken med de to sprækker' : 'Bakken: kan en partikel komme om på den anden side?';
   }
   const status = document.querySelector('#kvante .topbjælke .system-status');
@@ -252,8 +260,11 @@ export function start() {
   kamera({ straks: true });
   // Et link med en slags (fx "Se det selv" i Gåderne eller fotonen i Ordbogen) åbner bænken med den, uden turen.
   // Ellers starter turen af sig selv første gang, og når man kommer fra "Din fremgang" eller turens link.
+  // Bakkens tur fra et link (?forloeb=bakken, "Din fremgang" eller kortet i Stjerneovnen) skifter først til bakken.
   const slags = tagVentKvante();
-  if (tagVentForløb([STRIBER.id]) || (!slags && starterSelv(STRIBER))) startTur();
+  const vent = tagVentForløb([STRIBER.id, BAKKEN.id]);
+  if (vent === BAKKEN.id) vælgScene('bakke', { straks: true, efter: () => bakkeDel.startTur() });
+  else if (vent || (!slags && starterSelv(STRIBER))) startTur();
   else if (slags) vis(slags, { straks: true });
 }
 
@@ -835,6 +846,14 @@ function startTur() {
   startForløb(STRIBER, DEL);
 }
 
+// Bakkens tur ("↻ Tur"): fra bænken først over til bakken
+function startBakkeTur() {
+  if (!aktiv) return;
+  lukHvorfor();
+  if (scene !== 'bakke') return vælgScene('bakke', { efter: () => aktiv && bakkeDel.startTur() });
+  bakkeDel.startTur();
+}
+
 // Bænken til et trin: slags, begge sprækker åbne, måleren slukket og standardmålene. Bagvæggen ryddes.
 function opstil(slags, { måler = false, bølgen = false } = {}) {
   const ny = slags !== v.slags;
@@ -920,12 +939,12 @@ function lavTurSkyd() {
   const skærm = $('kvante');
   skærm.addEventListener('pointerdown', (h) => {
     const b = h.target.closest?.('.forløb-linje [data-knap="skyd"]');
-    if (!b || b.disabled || h.button > 0) return;
+    if (scene !== 'baenk' || !b || b.disabled || h.button > 0) return; // bakkens tur har sin egen (js/kvante-bakke.js)
     fingerHolder = true;
     trykSkyd();
   });
   skærm.addEventListener('click', (h) => {
-    if (h.target.closest?.('.forløb-linje [data-knap="skyd"]')) klikFraTastatur = h.detail === 0;
+    if (scene === 'baenk' && h.target.closest?.('.forløb-linje [data-knap="skyd"]')) klikFraTastatur = h.detail === 0;
   }, { capture: true });
   const slip = () => {
     if (!fingerHolder) return;
