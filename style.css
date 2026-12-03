@@ -1123,7 +1123,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .kugle.beg-lyn { display: inline-block; width: 14px; height: 20px; flex: 0 0 auto; background: linear-gradient(160deg, #fff3bf, #ffd43b 45%, #fab005); clip-path: polygon(58% 4%, 22% 56%, 46% 56%, 38% 96%, 78% 40%, 54% 40%); }
 #begyndelsen .knap.primær .kugle.beg-lyn { background: #031018; }
 #begyndelsen .fl-handling .kugle.beg-lyn { width: 16px; height: 22px; border-radius: 0; box-shadow: none; }
-.beg-nøgle { position: absolute; left: 10px; bottom: 10px; z-index: 1; max-width: 70%; margin: 0; padding: 5px 9px; border-radius: 10px; background: rgba(8, 12, 28, 0.6); font-size: 13px; color: var(--svag); pointer-events: none; }
+.beg-nøgle { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1; width: max-content; max-width: min(90%, 560px); margin: 0; padding: 5px 9px; border-radius: 10px; background: rgba(8, 12, 28, 0.6); font-size: 13px; text-align: center; color: var(--svag); pointer-events: none; } /* midt under tegningen (plan-begyndelsen-lyn.md afsnit 2) */
 .beg-nøgle:empty { display: none; }
 #begyndelsenVindue:has(.undertekst) .beg-nøgle { display: none; }
 /* Ikonet i menuen: en rund kolbe med rødt vand og et lyn */

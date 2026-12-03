@@ -2,7 +2,8 @@
 // lagenes budget, de fire kort og de to ord findes, gåden og tur 4 peger hertil, delen åbner fra menuen, turen starter
 // første gang, lynet giver vandet farve, den nye luft får kalk, boblerne samler sig, kopien får en fejl, det øverste trin
 // kan ikke nås, "Det så du" har kernesætningen og tre veje, laboratoriet virker bagefter, "Næste ›" før handlingen fører
-// hvert trin til Så, et skærmskift rydder op, og panelerne får ingen rullebjælke ved 1150, 820 og 560 px.
+// hvert trin til Så, et skærmskift rydder op, og panelerne får ingen rullebjælke ved 1150, 820 og 560 px. Lynet bryder et
+// molekyle metan og et ammoniak til et nyt stof, gasserne har skilte i trin 1 og 2, og nøglen står midt under tegningen.
 import { readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
 import { BEGYNDELSEN } from '../js/data/forloeb/begyndelsen.js';
@@ -37,8 +38,9 @@ tjek('teksterne: fem trin inden for skabelonens grænser, mindst to gæt med sva
 // og højst tre sætninger (kalken, boblerne og RNA'et)
 const b20 = BEGYNDELSEN.trin.filter((t) => (t.gæt && t.gæt.valg.some((v) => !v.svar || v.efter === t.gør))
   || (t.mere && (!/\?$/.test(t.mereSpørg ?? '') || sætninger(t.mere) > 3))).map((t) => t.id);
-tjek('B20: alle gæt har et svar (efter gentager ikke gør), og trin 2, 3 og 4 har "Hvorfor …?" med højst tre sætninger',
-  !b20.length && ['luften', 'hinde', 'rna'].every((id) => BEGYNDELSEN.trin.find((t) => t.id === id).mere), JSON.stringify(b20));
+tjek('B20: alle gæt har et svar (efter gentager ikke gør), og trin 1, 2, 3 og 4 har "Hvorfor …?" med højst tre sætninger (trin 1: "Hvad blev stykkerne til?")',
+  !b20.length && ['kolbe', 'luften', 'hinde', 'rna'].every((id) => BEGYNDELSEN.trin.find((t) => t.id === id).mere)
+  && BEGYNDELSEN.trin[0].mereSpørg === 'Hvad blev stykkerne til?' && /blåsyre/.test(BEGYNDELSEN.trin[0].mere), JSON.stringify(b20));
 // Liv L6: kortet "Hvor sikkert er et spor?" står kun ved Cheyava Falls på Mars, og gåden og Begyndelsen linker dertil
 const medSpor = [];
 const find = (x) => { if (Array.isArray(x)) x.forEach(find); else if (x && typeof x === 'object') { if (x.hvorfor?.includes?.('livSpor')) medSpor.push(x); Object.values(x).forEach(find); } };
@@ -78,10 +80,34 @@ await page.waitForFunction(() => atomlabTest.aktiv() === 'begyndelsen' && atomla
 await page.waitForFunction(() => atomlabTest.begyndelsen.forløb.kører() === 'begyndelsen', null, { timeout: 20000 });
 tjek('delen er en knap i Livs kort i menuen, åbner derfra, og turen starter af sig selv første gang', link && (await T(() => atomlabTest.begyndelsen.synlig() && atomlabTest.begyndelsen.vist() === 'kolbe')));
 
-// Trin 1: tre lyn giver vandet farve
+// Trin 1: skiltene på gasserne, mens man gætter, og ingen nøgle i kolben (plan-begyndelsen-lyn.md afsnit 2)
+await page.waitForTimeout(600);
+const navne1 = await T(() => ({ s: atomlabTest.begyndelsen.forløb.skilte(), k: atomlabTest.begyndelsen.kolbe() }));
+tjek('trin 1: ét molekyle af hver slags har et skilt (metan, ammoniak, hydrogen og vand) inden for scenen og ikke oven i hinanden, og nøglen er væk i kolben',
+  navne1.s.map((x) => x.tekst).join() === 'Metan CH₄,Ammoniak NH₃,Hydrogen H₂,Vand H₂O' && navne1.s.every((x) => x.inden && x.fri) && !navne1.k.nøgleVist,
+  JSON.stringify(navne1));
+// Et lyn rammer et molekyle metan og et ammoniak: bindingerne forsvinder (skiltet "Stykker"), kommer igen i det nye stof og
+// tre hydrogen ("Nyt stof"), og det nye når vandet, så prikkerne kommer (spolet i én evaluate, tjekliste F)
+const lyn1 = await T(() => {
+  const B = atomlabTest.begyndelsen;
+  const ud = { før: B.kolbe() };
+  B.lyn();
+  B.spol(0.4);
+  ud.brud = B.kolbe();
+  B.spol(1.6);
+  ud.saml = B.kolbe();
+  B.spol(2.4);
+  ud.slut = B.kolbe();
+  return ud;
+});
+tjek('trin 1: et lyn bryder et molekyle metan og et ammoniak (bindingerne falder, "Stykker"), stykkerne bliver til et nyt stof og tre hydrogen (bindingerne kommer igen, "Nyt stof"), og det nye når vandet, så prikkerne vokser',
+  lyn1.brud.bånd < lyn1.før.bånd && lyn1.brud.skilt === 'stykker' && lyn1.saml.bånd > lyn1.brud.bånd && lyn1.saml.skilt === 'nyt'
+  && lyn1.slut.nåetVand === 1 && lyn1.slut.prikker > 0 && !lyn1.slut.arbejder && lyn1.slut.antal === lyn1.før.antal + 1 && lyn1.før.prikker === 0,
+  JSON.stringify(lyn1));
+// Tre lyn giver vandet farve
 await page.click('#begyndelsen .fl-gæt >> nth=2');
-for (let i = 0; i < 3; i++) await page.click('#begyndelsen .fl-handling[data-knap="lyn"]');
-await spol(2);
+for (let i = 0; i < 2; i++) await page.click('#begyndelsen .fl-handling[data-knap="lyn"]');
+await spol(5);
 await fase('så');
 let k = await T(() => atomlabTest.begyndelsen.kolbe());
 const svar1 = await T(() => document.querySelector('#begyndelsen .fl-svar')?.textContent ?? '');
@@ -95,14 +121,17 @@ await næste();
 await page.waitForFunction(() => ['gæt', 'gør'].includes(atomlabTest.begyndelsen.forløb.fase()), null, { timeout: 10000 });
 const førSkift = await T(() => document.querySelector('#begyndelsen .fl-handling[data-knap="lyn"]').disabled);
 await page.click('#begyndelsen .fl-handling[data-knap="luft"]');
+await page.waitForTimeout(400);
+const navne2 = await T(() => atomlabTest.begyndelsen.forløb.skilte());
 for (let i = 0; i < 3; i++) await page.click('#begyndelsen .fl-handling[data-knap="lyn"]');
 await spol(2);
 await fase('så');
 k = await T(() => atomlabTest.begyndelsen.kolbe());
 const skilte2 = await T(() => atomlabTest.begyndelsen.forløb.skilte());
 const mere2 = await T(() => document.querySelector('#begyndelsen .fl-mere, #begyndelsen .fl-mere-spørg')?.textContent ?? '');
-tjek('trin 2: lynet venter, til luften er skiftet, og den nye luft med kalk giver farve',
-  førSkift && k.luft === 'co2' && k.kalk && k.kalkVist && k.farve > 0.9, JSON.stringify({ førSkift, k }));
+tjek('trin 2: lynet venter, til luften er skiftet, den nye luft har skilte (kuldioxid, nitrogen og vand), og med kalk giver den farve',
+  førSkift && k.luft === 'co2' && k.kalk && k.kalkVist && k.farve > 0.9
+  && navne2.map((x) => x.tekst).join() === 'Kuldioxid CO₂,Nitrogen N₂,Vand H₂O' && navne2.every((x) => x.inden && x.fri), JSON.stringify({ førSkift, k, navne2 }));
 tjek('B20: skiltene "Aminosyrer" (trin 1) og "Kalk" (trin 2) står i scenen under Så, og trin 2 har "Hvorfor hjælper kalken?"',
   skilte1.map((x) => x.tekst).join() === 'Aminosyrer' && skilte2.map((x) => x.tekst).join() === 'Kalk' && [...skilte1, ...skilte2].every((x) => x.inden)
   && /ødelægger aminosyrerne|Hvorfor hjælper kalken/.test(mere2), JSON.stringify({ skilte1, skilte2, mere2 }));
@@ -161,6 +190,13 @@ await page.click('#begKalk');
 for (let i = 0; i < 3; i++) await page.click('#begLyn');
 await spol(2);
 const medKalk = await T(() => atomlabTest.begyndelsen.kolbe());
+// Nøglen står i laboratoriet midt under tegningen (i kolben og på trappen)
+const nøglen = async () => T(() => {
+  const n = document.getElementById('begNøgle').getBoundingClientRect();
+  const v = document.getElementById('begyndelsenVindue').getBoundingClientRect();
+  return { vist: n.width > 0, midt: Math.round(n.left + n.width / 2 - (v.left + v.width / 2)), bund: Math.round(v.bottom - n.bottom), tekst: document.getElementById('begNøgle').textContent };
+});
+const nøgleKolbe = await nøglen();
 const panel = await T(() => ({ titel: document.getElementById('begTitel').textContent, tal: document.querySelectorAll('#begTal > div').length, kort: [...document.querySelectorAll('#begHvorfor button')].map((x) => x.dataset.hvorfor).join() }));
 await page.screenshot({ path: `${UD}/5-laboratoriet.png` });
 tjek('"Det så du" er kortet midt i scenen med kernesætningen, opsamlingen, gåden og tre veje, og i laboratoriet giver den nye luft kun svag farve uden kalk og fuld med (panelet har to tal og de fire kort)',
@@ -173,6 +209,10 @@ await page.click('[data-beg-scene="trappe"]');
 await page.waitForFunction(() => atomlabTest.begyndelsen.vist() === 'trappe', null, { timeout: 10000 });
 await T(() => atomlabTest.begyndelsen.vælgTrin(2));
 const trinPanel = await T(() => ({ titel: document.getElementById('begTitel').textContent, tal: document.getElementById('begTal').textContent }));
+const nøgleTrappe = await nøglen();
+tjek('i laboratoriet står nøglen midt under tegningen i kolben (med gassernes navne) og på trappen',
+  [nøgleKolbe, nøgleTrappe].every((n) => n.vist && Math.abs(n.midt) <= 3 && n.bund >= 0 && n.bund < 40) && /Kuldioxid/.test(nøgleKolbe.tekst) && /nået/.test(nøgleTrappe.tekst),
+  JSON.stringify({ nøgleKolbe, nøgleTrappe }));
 tjek('på trappen viser et trin sit forsøg med årstal og hvem', trinPanel.titel === 'Kæder' && /1996/.test(trinPanel.tal) && /Ferris/.test(trinPanel.tal), JSON.stringify(trinPanel));
 
 // Ingen rullebjælke i panelerne

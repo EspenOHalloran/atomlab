@@ -36,6 +36,20 @@ export const VAND_FARVER = {
   co2: ['#5f8fd6', '#c9a866', '#9a6a2c'],
 };
 
+// Skiltene på gasserne i kolben (plan-begyndelsen-lyn.md afsnit 2, B9 og B14): ét molekyle af hver slags har et skilt,
+// mens man gætter og prøver i trin 1 og 2. Nøglen i laboratoriet bruger de samme navne.
+export const GAS_NAVN = {
+  metan: 'Metan CH₄',
+  ammoniak: 'Ammoniak NH₃',
+  hydrogen: 'Hydrogen H₂',
+  vand: 'Vand H₂O',
+  kuldioxid: 'Kuldioxid CO₂',
+  nitrogen: 'Nitrogen N₂',
+};
+// Det, lynet laver (stykkerne og det nye molekyle, der synker ned i vandet). Navnene (blåsyre og formaldehyd) står i
+// "Hvad blev stykkerne til?" (jeres svar 1a, 3. december 2026).
+export const LYN_SKILT = { stykker: 'Stykker', nyt: 'Nyt stof' };
+
 // ---------- RNA'et ----------
 // En kort RNA-kæde på 12 bogstaver. QT45 har 45, men 12 kan ses på tablet på højkant (som Kopien i Liv). Bogstaverne er
 // valgt af os, ikke QT45's.
