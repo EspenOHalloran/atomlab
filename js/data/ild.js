@@ -6,6 +6,15 @@
 
 // Flammens form i flammens egne mål: x i halve bredder, y i højder (0 ved foden, 1 i spidsen). Samme form som i
 // shaderen i js/flamme.js (uden flakken).
+// NASA's foto i Ild 2, trin 4 ("Se NASA's foto ›", billeder/ild/KILDER.md). Siden siger "spherical", men billedet viser
+// en halvkugle, og det højre billedes forsøg nævnes ikke (plan-ild-2.md afsnit 4). 1g og µg står på selve fotoet
+export const RUMFOTO = {
+  tekst: 'NASA: Et stearinlys på Jorden (1g) og i vægtløshed (µg, næsten ingen tyngde). Uden op og ned bliver flammen en lille, blå halvkugle.',
+  hjælp: 'Knib eller rul for at zoome. Træk for at flytte. Dobbelttryk for at zoome ind og ud.',
+  henter: 'Henter fotoet i fuld størrelse …',
+  luk: 'Luk',
+};
+
 export function flammeBredde(y) {
   const a = Math.sqrt(Math.min(1, Math.max(0, (y + 0.1) / 0.42)));
   const b = Math.min(1, Math.max(0, (1 - y) / 0.68)) ** 0.75;

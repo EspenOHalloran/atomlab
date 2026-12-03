@@ -19,10 +19,11 @@ import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
 import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbFase, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
 import { ILD_1, ILD_2 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
-import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, skeZone, skeSkridt } from './data/ild.js';
+import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, RUMFOTO, skeZone, skeSkridt } from './data/ild.js';
 import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE } from './ild/bord.js';
 import { lavAtomScene, ATOM_KASSE } from './ild/atomer.js';
 import { lavFlamme } from './flamme.js';
+import { visStorFoto, lukStorFoto, storFotoÅben, storFotoTest } from './gaader/storfoto.js';
 
 const $ = (id) => document.getElementById(id);
 const TONING = 260; // ms for hver halvdel af toningen mellem bordet og atomerne (stilguiden A10)
@@ -38,6 +39,9 @@ const FOKUS = {
   // Ild 2, trin 2: hele gasbrænderen fra luftringen (y ca. −2,8) til flammens spids (ca. 5,0 med lukket luftring) og
   // plads over den til teksten øverst (#ildSkift)
   braender: { mål: [0, 1.3, 0], kasse: [2.2, 4.6] },
+  // Ild 2, trin 3 og 4: luftens prikker fra lysets side (y ca. −0,75) til over spidsen (ca. 4,3, LUFT_BANE i
+  // js/ild/bord.js) og plads til teksten øverst (#ildSkift). Samme i begge trin, så prikkerne står samme sted
+  luft: { mål: [0, 1.75, 0], kasse: [2.0, 2.65] },
   hele: { mål: BORD_MIDT, kasse: BORD_KASSE },
 };
 const LØB_TID = ROLIG ? 0.3 : 0.55; // sekunder om at løbe ned gennem røgen
@@ -48,6 +52,7 @@ const VIS_O2 = ROLIG ? 300 : 800; // ms mellem O₂, når "Næste ›" viser tri
 const LUFT_FART = ROLIG ? 12 : 2.6; // pr. sekund: luftringen drejer, og gasbrænderens flamme bliver kortere (ca. 1 s pr. tryk)
 const RUM_FART = ROLIG ? 6 : 0.8; // pr. sekund: tyngden glider fra 1 til 0 (under 0,08 efter ca. 3,2 s)
 const LUFT_TRIN = ['lukket', 'lidt åben', 'mere åben', 'helt åben']; // luftringen i trin 2 (tre tryk)
+const BILLEDER = new URL('../billeder/', import.meta.url); // NASA's foto (billeder/ild/KILDER.md)
 
 let bord = null;
 let atomScene = null;
@@ -193,6 +198,7 @@ export function start() {
 }
 
 export function stop() {
+  lukStorFoto();
   stopForløb(); // kalder DEL.slut
   stopKnaldgas();
   øvelse('ild', false);
@@ -682,9 +688,10 @@ function lavTræk() {
   };
   lærred.addEventListener('pointerup', slip);
   lærred.addEventListener('pointercancel', slip);
-  // Trin 4: et kort tryk i scenen puster også til flammen. Ild 2, trin 2: et kort tryk på luftringen lukker mere luft ind
+  // Trin 4: et kort tryk i scenen puster også til flammen. Ild 2, trin 2: et kort tryk på luftringen lukker mere luft ind,
+  // og trin 3: et kort tryk på flammen viser luften
   let ned = null;
-  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && (trin === 'pust' || trin === 'luft') ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
+  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && (trin === 'pust' || trin === 'luft' || trin === 'op') ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
   lærred.addEventListener('pointerup', (h) => {
     if (!ned || h.pointerId !== ned.id) return;
     const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
@@ -696,8 +703,20 @@ function lavTræk() {
       forløbRørt();
       mereLuft();
       tegnForløb();
+    } else if (kort && trin === 'op' && !bord.t.luftstrøm && rammerFlammen(h.clientX, h.clientY)) {
+      forløbRørt();
+      visLuften();
+      tegnForløb();
     }
   });
+}
+
+// Rammer et tryk stearinlysets flamme (Ild 2, trin 3)? Målet er rundt og stort (stilguiden B5): tæt på tæller også
+function rammerFlammen(x, y) {
+  if (scene !== 'bord' || flamme !== 'lys') return false;
+  const r = verden.renderer.domElement.getBoundingClientRect();
+  stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
+  return stråle.ray.distanceToPoint(bord.gruppe.localToWorld(tV2.set(0, FOD + 1.1, 0))) < 1.4;
 }
 
 // Rammer et tryk luftringen? Målet er rundt (stilguiden B5): tæt på ringen tæller også
@@ -823,6 +842,7 @@ function knaldTur(straks = false) {
 function trinStart(id, opsæt, hvilken = 'lys') {
   rydTimere();
   rydBeskeder();
+  lukStorFoto();
   trin = id;
   sodVinket = false;
   skeUd = false;
@@ -831,6 +851,7 @@ function trinStart(id, opsæt, hvilken = 'lys') {
     if (flamme !== hvilken) vælgFlamme(hvilken);
     bord.t.glasMål = bord.t.slukkerMål = 0;
     bord.t.kredsløb = false;
+    bord.t.luftstrøm = false;
     slukning = null;
     løber = null;
     løberFlamme.straks({ lys: 0 });
@@ -954,6 +975,28 @@ const DEL = {
 // Skiltene: samme ord som trinets gør ("Hold skeen ind i den gule del", "Mere luft" ved luftringen)
 const vedGul = (v) => bord.gruppe.localToWorld(v.set(0, FOD + LYS_FLAMME.højde * 0.62, 0));
 const vedRingen = (v) => bord.luftring.getWorldPosition(v);
+// Luftens prikker (Ild 2, trin 3 og 4, LUFT_BANE i js/ild/bord.js): den kolde luft ude til venstre for lyset og den varme
+// gas over flammens spids
+const vedKoldLuft = (v) => bord.gruppe.localToWorld(v.set(-1.5, -0.35, 0));
+const vedVarmGas = (v) => bord.gruppe.localToWorld(v.set(0.3, FOD + 3.05, 0));
+
+// Ild 2, trin 3: luftens prikker kommer frem (en knap i linjen eller et tryk på flammen)
+function visLuften() {
+  if (flamme !== 'lys' || bord.t.luftstrøm) return;
+  lyd.klik();
+  bord.t.luftstrøm = true;
+}
+
+// Ild 2, trin 4: NASA's foto af en flamme på Jorden og i vægtløshed, stort (Gådernes fotovisning, man kan zoome)
+function visFoto() {
+  lyd.klik();
+  visStorFoto({
+    lille: new URL('ild/rumflamme-lille.jpg', BILLEDER).href,
+    stor: new URL('ild/rumflamme.jpg', BILLEDER).href,
+    ...RUMFOTO,
+    vært: 'ild',
+  });
+}
 
 const DEL_2 = {
   trin: {
@@ -997,16 +1040,34 @@ const DEL_2 = {
         }
       },
     },
+    op: {
+      // Et gult stearinlys på Jorden. Luftens prikker kommer først, når man trykker (scenen afslører ikke svaret)
+      start: () => trinStart('op', () => tagVærktøj(null)),
+      skilte: () => (bord.t.luftstrøm ? [{ tekst: 'Kold luft', punkt: vedKoldLuft, når: 'altid' }, { tekst: 'Varm gas', punkt: vedVarmGas, når: 'altid' }] : []),
+      knapper: [{ id: 'vis-luft', tekst: 'Vis luften', gør: () => visLuften(), aktiv: () => !bord.t.luftstrøm && lysBrænder() }],
+      // Prikken med ringen er nået op over spidsen (ca. 5 s efter tryk, js/ild/bord.js)
+      færdig: () => bord.t.luftstrøm && (bord.luft.fulgt() >= 1 || bord.luft.ringU() > 0.86),
+      visMig: () => { visLuften(); tegnForløb(); },
+    },
     rum: {
-      // Et gult stearinlys på Jorden. "Rumstation" slår op og ned fra (og til igen)
-      start: () => trinStart('rum', () => tagVærktøj(null)),
-      knapper: [{
-        id: 'rum',
-        tekst: 'Rumstation',
-        gør: () => { lyd.klik(); sætTyngde(tyngde > 0.5 ? 0 : 1, true); },
-        aktiv: () => lysBrænder(),
-        valgt: () => tyngde < 0.5,
-      }],
+      // Et gult stearinlys på Jorden med luftens prikker fra trin 3. "Rumstation" slår op og ned fra (og til igen), og
+      // under Så kommer "Se NASA's foto ›"
+      start: () => trinStart('rum', () => {
+        tagVærktøj(null);
+        bord.t.luftstrøm = true;
+      }),
+      skilte: () => (tyngde < 0.5 ? [{ tekst: 'Luften står næsten stille', punkt: vedKoldLuft }] : []),
+      get knapper() {
+        const k = [{
+          id: 'rum',
+          tekst: 'Rumstation',
+          gør: () => { lyd.klik(); sætTyngde(tyngde > 0.5 ? 0 : 1, true); },
+          aktiv: () => lysBrænder(),
+          valgt: () => tyngde < 0.5,
+        }];
+        if (forløbFase() === 'så') k.push({ id: 'foto', tekst: 'Se NASA\'s foto ›', gør: () => visFoto() });
+        return k;
+      },
       // Halvkuglen er (næsten) færdig efter ca. 3,2 s, og Så kommer 0,7 s efter
       færdig: () => flamme === 'lys' && tyngde < 0.5 && bord.lysFlamme.nu.tyngde < 0.08,
       visMig: () => { if (tyngde > 0.5) sætTyngde(0, true); },
@@ -1014,15 +1075,18 @@ const DEL_2 = {
   },
   fokus: DEL.fokus,
   layout: DEL.layout,
-  // Vej 2: ionerne kommer fra kemien, som det blå lys (trin 2). PR 2: kortet om luft og kulilte kommer til (plan-ild-2.md
-  // spørgsmål 4)
+  // Vej 2: ionerne kommer fra kemien, som det blå lys (trin 2). Vej 3: luft og kulilte (plan-ild-2.md spørgsmål 4, med
+  // et link til kulilte i Molekyler)
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
     { tekst: 'Er ild plasma?', hvorfor: 'ildPlasma' },
+    { tekst: 'Hvorfor skal en gasflamme have luft nok?', hvorfor: 'ildLuftNok' },
   ],
   slut: () => {
     trin = null;
     rydTimere();
+    lukStorFoto();
+    bord.t.luftstrøm = false;
     visStyring();
     panelTegnet = '';
     panel();
@@ -1038,6 +1102,16 @@ export function testAdgang() {
     luftTrin: () => luftTrin,
     luftVist: () => luftVist,
     skift: () => ($('ildSkift').hidden ? '' : $('ildSkift').textContent),
+    // Luftens prikker (Ild 2, trin 3 og 4): vist, hvor tit prikken med ringen er nået op, og dens plads i verden
+    luft: () => ({ vist: bord.t.luftstrøm, synlig: bord.t.luftstrøm && flamme === 'lys', fulgt: bord.luft.fulgt(), u: bord.luft.ringU(), ring: bord.luft.ringPrik(new THREE.Vector3()).toArray() }),
+    visLuften: () => visLuften(),
+    // Flammens midte på skærmen i px (et tryk på flammen i Ild 2, trin 3)
+    flammePåSkærm() {
+      bord.gruppe.localToWorld(tV.set(0, FOD + 1.1, 0)).project(verden.kamera);
+      const r = verden.renderer.domElement.getBoundingClientRect();
+      return { x: r.left + (tV.x + 1) / 2 * r.width, y: r.top + (1 - tV.y) / 2 * r.height };
+    },
+    foto: () => (storFotoÅben() ? { ...storFotoTest(), tekst: document.querySelector('#ild .gaade-storfoto-tekst')?.textContent ?? '' } : null),
     // Luftringens plads på skærmen i px (et tryk på den i Ild 2, trin 2)
     ringPåSkærm() {
       bord.luftring.getWorldPosition(tV).project(verden.kamera);

@@ -132,15 +132,7 @@ document.addEventListener('click', (h) => {
     }
     return;
   }
-  if (skærm === 'molekyler') {
-    lyd.klik();
-    if (location.hash === '#molekyler' && hentetSkærm('molekyler')) hentetSkærm('molekyler').sætMåde(id);
-    else {
-      ventMolekyler = id ?? null;
-      location.hash = '#molekyler';
-    }
-    return;
-  }
+  if (skærm === 'molekyler') return åbnMolekyler(id);
   // Ild i Kemi (data-gaa="ild" eller "ild:knaldgas", knaldgassen fra Molekyler)
   if (skærm === 'ild') {
     lyd.klik();
@@ -176,6 +168,17 @@ document.addEventListener('click', (h) => {
 // Et forløb, delen skal starte, når den starter: fra "Din fremgang" i menuen eller fra forløbets eget link
 // (?forloeb=foerste-atom#vaerksted, fx fra en lærer). Linket starter forløbet, også selvom man har taget det.
 let ventForløb = new URLSearchParams(location.search).get('forloeb');
+
+// Molekyler i måden id ('byg' eller 'bytte'), som data-gaa="molekyler:byg", også fra et "Hvorfor?"-kort (link.handling,
+// fx "Byg kulilte i Molekyler ›" efter Ild 2)
+export function åbnMolekyler(id) {
+  lyd.klik();
+  if (location.hash === '#molekyler' && hentetSkærm('molekyler')) hentetSkærm('molekyler').sætMåde(id);
+  else {
+    ventMolekyler = id ?? null;
+    location.hash = '#molekyler';
+  }
+}
 
 // Et kort i Gåderne fra et "Hvorfor?"-kort (link.handling), som data-gaa="gaader:id"
 export function åbnGåde(id) {
