@@ -15,7 +15,7 @@ export const BATTERI_1 = {
   // Li-ion ca. 100-270 Wh/kg, NiMH 60-120, NiCd 40-80, bly 30-50 (Wikipedia "Comparison of commercial battery types").
   // Nobelprisen og sol og vind: nobelprize.org, pressemeddelelsen 9. oktober 2019
   opsamling: {
-    hvorfor: 'Lithium er det letteste metal, og en lithium-ion-celle giver ca. 3,7 volt, hvor de fleste andre batterier giver 1,2-2 volt. Derfor kan den gemme mere energi pr. kilo end de fleste andre batterier, der kan lades op.',
+    hvorfor: 'Lithium er det letteste metal, og en lithium-ion-celle giver ca. 3,7 volt, hvor de fleste andre batterier giver 1,2-2 volt. Derfor kan den gemme mere energi for hvert kilo end de fleste andre batterier, der kan lades op.',
     betydning: 'Lithium-ion-batteriet var med til at gøre mobiltelefoner, bærbare computere og elbiler mulige, og de tre, der udviklede det, fik Nobelprisen i kemi i 2019. Fordi det kan lades op igen og igen, kan det også gemme strøm fra sol og vind til senere.',
   },
   trin: [
