@@ -152,4 +152,4 @@ Drejebogens tre spørgsmål (afsnit 9): Hvilke tre ting skal en ild bruge? Hvorf
 - **Gashanen går ud over ca. 2,3 s**, også med kontakten "Gas" i laboratoriet (én funktion, `sætGas`). "Ærligt talt" siger, at det går hurtigere i virkeligheden.
 - **Glasset med vand står også i laboratoriet,** når tændstikken er fremme ved stearinlyset, og "Vand" sender tændstikken ned i det (B7).
 - **Skiltene peger, ingen ekstra ring:** Glasset, gashanen og vandet har skilte med samme ord som gør, som luftringen i Ild 2.
-- **Kernesætningen har to sætninger i PR 1.** Sætningen om gryden kommer med trin 4 i PR 2. Vejen efter turen er kun "Leg med flammen", til PR 2 giver kortet "Hvad må man ikke slukke med vand?".
+- **Kernesætningen har to sætninger i PR 1.** Sætningen om gryden kommer med trin 4 i PR 2. Vejene efter turen er "Leg med flammen" og "Se, hvor varmen kommer fra" (knaldgassen, testen `forloeb` kræver to veje), til PR 2 giver kortet "Hvad må man ikke slukke med vand?".

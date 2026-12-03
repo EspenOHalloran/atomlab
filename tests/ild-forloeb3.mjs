@@ -162,9 +162,9 @@ const efterSlut = await T(async () => ({ tre: atomlabTest.ild.trekant(), skift: 
 await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 const lab = await T(() => ({ tre: atomlabTest.ild.trekant().vist, trin: atomlabTest.ild.trin() }));
-tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejen "Leg med flammen", trekanten er hel, teksten øverst væk, turen er taget, og i laboratoriet er trekanten væk',
+tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen" og "Se, hvor varmen kommer fra", trekanten er hel, teksten øverst væk, turen er taget, og i laboratoriet er trekanten væk',
   slut.ok && slut.side1.tekst.includes(ILD_3.kernesætning) && slut.side1.tekst.includes(ILD_3.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_3.opsamling.betydning)
-  && slut.veje.join() === 'Leg med flammen' && efterSlut.tre.hel && !efterSlut.skift && efterSlut.taget && !lab.tre && lab.trin === null && !kontakt,
+  && slut.veje.join() === 'Leg med flammen,Se, hvor varmen kommer fra ›' && efterSlut.tre.hel && !efterSlut.skift && efterSlut.taget && !lab.tre && lab.trin === null && !kontakt,
   JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje, rulles: slut.rulles }, efterSlut, lab, kontakt }));
 
 // Laboratoriet: Kontakten "Gas" drejer gashanen, og "Vand" med tændstikken fremme gør det samme som i turen

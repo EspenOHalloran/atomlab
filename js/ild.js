@@ -1296,9 +1296,11 @@ const DEL_3 = {
   },
   fokus: DEL.fokus,
   layout: DEL.layout,
-  // PR 2 giver kortet "Hvad må man ikke slukke med vand?" som vej 2
+  // Vej 2: kæden i knaldgassen (pulveret stopper den, "Ærligt talt"). PR 2 giver kortet "Hvad må man ikke slukke med
+  // vand?" som vej 2
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
+    { tekst: 'Se, hvor varmen kommer fra', gør: () => vælgScene('knaldgas') },
   ],
   slut: () => {
     trin = null;
