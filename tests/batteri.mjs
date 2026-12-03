@@ -237,9 +237,12 @@ await page.context().close();
   tjek('grafen bliver stående, mens kortet er åbent, og går væk, når det lukkes', åben && !lukket, `${åben} ${lukket}`);
   // 10 s afladning på Normal og så Pause (ovenfor) løser b-sag
   tjek('b-sag: afladning på mindst 1 A i 5 s og så Pause løser den', (await opg())['b-sag'], JSON.stringify(await opg()));
-  // Telefon på langs: højre panel ruller, og bjælken med procenten må ikke klemmes sammen
+  // Telefon på langs: højre panel (hentet med fanen) ruller, og bjælken med procenten må ikke klemmes sammen
   await s.setViewportSize({ width: 892, height: 412 });
   await s.waitForTimeout(400);
+  // (Højre panel er foldet første gang på telefon på langs, PR 3. Fanen "‹" henter det)
+  if (await s.evaluate(() => document.getElementById('batteri').classList.contains('skjul-højre'))) await s.click('#batteriVindue .panel-fane.højre');
+  await s.waitForTimeout(300);
   const bjælke = await s.evaluate(() => document.getElementById('batteriLadning').getBoundingClientRect().height);
   tjek('telefon på langs: ladebjælken er ikke klemt sammen', bjælke >= 18, bjælke);
   await s.context().close();

@@ -114,7 +114,7 @@ const lab = await T(() => ({
   ring: atomlabTest.batteri.tur().ring, trin: atomlabTest.batteri.tur().trin,
 }));
 tjek('efter turen: laboratoriet med knapperne "Oplad", "Tænd lampen" og "Sluk", grafen i "Næste skridt" igen, "↻ Tur" og ingen ring',
-  lab.tilstand.join('|') === '⚡ Oplad|💡 Tænd lampen|⏹ Sluk' && lab.graf === 'batteriMission' && lab.tur && !lab.ring && lab.trin === null, JSON.stringify(lab));
+  lab.tilstand.join('|') === 'Oplad|Tænd lampen|Sluk' && lab.graf === 'batteriMission' && lab.tur && !lab.ring && lab.trin === null, JSON.stringify(lab));
 
 // ---------- Trin 4 efter et tomt batteri (turen er taget, så prikkerne kan trykkes) ----------
 await page.click('#batteri [data-batteri-tilstand="aflad"]');
