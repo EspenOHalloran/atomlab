@@ -41,7 +41,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 6. **Lys og farver, så Strøm og magneter** ([drejebog-lys.md](drejebog-lys.md), [drejebog-strom.md](drejebog-strom.md)).
 7. **Antistof** (Kernerne).
 8. **Fotos af grundstofferne** fra Wikimedia Commons med navn og licens.
-9. **Ild 2-4** ([drejebog-ild.md](drejebog-ild.md)). Ild 2: go 2. december 2026, PR 1 (turen med sod, luftringen og rumstationen) og PR 2 (luftstrømmen, NASA's foto og kortet om kulilte) er lavet 2.-3. december ([plan-ild-2.md](plan-ild-2.md)). Ild 3 "Sluk den!": plan først ([prompt-ild-3.md](prompt-ild-3.md)).
+9. **Ild 2-4** ([drejebog-ild.md](drejebog-ild.md)). Ild 2: go 2. december 2026, PR 1 (turen med sod, luftringen og rumstationen) og PR 2 (luftstrømmen, NASA's foto og kortet om kulilte) er lavet 2.-3. december ([plan-ild-2.md](plan-ild-2.md)). Ild 3 "Sluk den!": planen er skrevet 3. december 2026 ([plan-ild-3.md](plan-ild-3.md), to PR'er), venter på jeres svar.
 
 ## Serie 2 og 3 (ikke startet)
 - **Byggeklodserne og budgettet for panelerne** (nr. 5): én udgave af hver klods, højst fire spørgsmål fremme, brødtekst mindst 15 px, tegnede ikoner, de syv hjælpetekster slanket. E20-fund 1, 5 og 7 hører med ([fable/E20-ux-nyt-noter.md](fable/E20-ux-nyt-noter.md), [prompt-e20-rettelser.md](prompt-e20-rettelser.md)). Fund 4 og 10 venter på tabletten.
