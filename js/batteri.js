@@ -95,6 +95,7 @@ let demo = null; // "Vis mig": { landet } (ioner, der er nået frem, mens det k�
 let tidsFaktor = 1; // "Vis mig" kører i slowmotion
 const hjælpM = new THREE.Matrix4();
 const hjælpV = new THREE.Vector3();
+const hjælpF = new THREE.Color();
 const antalHer = [0, 0, 0, 0]; // ioner i hver søjle (genbruges hvert billede)
 const ønsket = [0, 0, 0, 0]; // så mange skal der stå i hver søjle
 const optaget = new Array(ANTAL_LI).fill(false); // pladserne i én elektrode, der er taget (også af en ion på vej)
@@ -211,7 +212,7 @@ export function lavBatteri() {
   }
 
   // Skiltet over køen (det står over den forreste række i den elektrode, ionerne skal ind i)
-  køSkilt = lavSkilt('Kø ved forsiden', '#ece4ff', 1.1);
+  køSkilt = lavSkilt('Kø ved forsiden', '#ece4ff', 1.35);
   køSkilt.material.depthTest = false;
   køSkilt.material.opacity = 0;
   køSkilt.renderOrder = 3;
@@ -222,6 +223,7 @@ export function lavBatteri() {
   const liGeo = new THREE.SphereGeometry(0.34, 14, 10);
   liMesh = new THREE.InstancedMesh(liGeo, new THREE.MeshStandardMaterial({ color: 0xa98bff, emissive: 0x5a2dd8, emissiveIntensity: 0.45, roughness: 0.35 }), ANTAL_LI);
   liMesh.frustumCulled = false;
+  for (let i = 0; i < ANTAL_LI; i++) liMesh.setColorAt(i, hjælpF.setScalar(1)); // ionerne i køen lyser lidt mere (tegn)
   rod.add(liMesh);
 
   // Elektron-kæden: ledningen er fuld af elektroner med samme afstand hele vejen rundt
@@ -1026,6 +1028,7 @@ function tegn(dt) {
   const køSide = modtager();
   const køS = køStyrke();
   ioner.forEach((ion, i) => {
+    let lys = 1;
     if (ion.sted === 'rejser') {
       const t = ion.t;
       // Først hen til hullet i skillevæggen, så videre til den nye plads
@@ -1037,10 +1040,13 @@ function tegn(dt) {
       // Ionerne i køen (forsiden af den elektrode, de skal ind i) ryster lidt mere: der er trængsel
       const iKø = ion.sted === køSide && søjle(ion.sted, ion.plads) === 0;
       hjælpV.y += Math.sin(tid * (iKø ? 5 : 2) + i) * (iKø ? 0.05 + 0.07 * køS : 0.05);
+      lys = iKø ? 1 + 1.2 * køS : 1;
     }
+    liMesh.setColorAt(i, hjælpF.setScalar(lys));
     liMesh.setMatrixAt(i, hjælpM.makeTranslation(hjælpV.x, hjælpV.y, hjælpV.z));
   });
   liMesh.instanceMatrix.needsUpdate = true;
+  liMesh.instanceColor.needsUpdate = true;
 
   // Elektron-kæden i ledningen (de, der står i hullet ved en slukket afbryder, skjules)
   const pos = elektronPunkter.geometry.attributes.position.array;
