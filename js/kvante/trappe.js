@@ -34,6 +34,7 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
   let n = 1; // trinet
   let fra = 1; // trinet, skyen kommer fra
   let skift = 1; // 0-1 under skiftet
+  let skala = 1; // skyens størrelse ganges med skala (dalen i Kvantefysik: skyen klemmes eller bredes ud udefra)
   const varig = []; // ting, der toner ud: { obj, tid, længde, slags }
 
   // ---------- Skyen: de samme retninger og andele for alle trin, så den vokser og får sine ringe, når trinet skifter ----------
@@ -83,8 +84,12 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
       skyPos[i * 3 + 2] = retning[i * 3 + 2] * r;
     }
     skyGeo.attributes.position.needsUpdate = true;
-    // En lille sky har prikkerne tæt: Den gøres svagere, så den ikke bliver en hvid klat
-    skyMat.opacity = 0.6 * Math.min(1, Math.max(0.3, (gennemsnit(fra) + (gennemsnit(n) - gennemsnit(fra)) * e) / 0.5));
+    tegnStyrke();
+  }
+  // En lille sky har prikkerne tæt: Den gøres svagere, så den ikke bliver en hvid klat
+  function tegnStyrke() {
+    const e = skift * skift * (3 - 2 * skift);
+    skyMat.opacity = 0.6 * Math.min(1, Math.max(0.22, (skala * (gennemsnit(fra) + (gennemsnit(n) - gennemsnit(fra)) * e)) / 0.5));
   }
   const snit = new Map();
   function gennemsnit(trin) {
@@ -225,14 +230,22 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
       tegnMarkør();
     },
     opdater,
-    // Skyens radius lige nu (de fleste prikker er inden for den) og antal ringe af lys på vej (til testen)
+    // Skyens størrelse udefra: ganges med k (1 er skyen, som den er på trinet). Den, der bruger trappen, gør det blødt.
+    sætSkala(k) {
+      if (k === skala) return;
+      skala = k;
+      sky.scale.setScalar(k);
+      tegnStyrke();
+    },
+    skala: () => skala,
+    // Skyens radius lige nu (gennemsnittet af prikkernes afstand, med skalaen) og antal ringe af lys på vej (til testen)
     skyRadius() {
       const a = radius(fra);
       const b = radius(n);
       const e = skift * skift * (3 - 2 * skift);
       let s = 0;
       for (let i = 0; i < prikker; i++) s += a[i] + (b[i] - a[i]) * e;
-      return s / prikker;
+      return (skala * s) / prikker;
     },
     ringe: () => varig.filter((v) => v.slags === 'ring').length,
     // Punkter til mærkerne (i gruppens koordinater): 'atom' (under skyen), 'kerne', 'trappe' (under trappen), 'fri',

@@ -1,6 +1,6 @@
 # Faktatjek: Strengen og trappen (Kvantefysik forløb 2 "Atomets toner", T1)
 
-*3. december 2026, Opus med effort høj (`/faktatjek`, 22 påstande, tjekket af sessionen selv med websøgning; søgeresultaterne er læst, siderne er ikke åbnet hver for sig). Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) afsnit 3 og 5. Teksterne står i `js/data/kvante-toner.js` (panelet, skiltet og mærkerne), `js/data/hvorfor.js` (`tonerHvordan`, `tonerTid`, `tonerNatrium`, `tonerUr`) og `index.html` (`#kvante`: "Vil du vide mere?", "Ærligt talt" og hjælpen til Atomets toner). Fælderne er læst først ([fakta-faelder/tid.md](../erfaringer/fakta-faelder/tid.md) under Kvantefysik og [fakta-kvantefysik.md](../fakta-kvantefysik.md) afsnit 2, 7 og 8). Turens tekster (T3) og dalen (T2) tjekkes i deres egne PR'er.*
+*3. december 2026, Opus med effort høj (`/faktatjek`, 22 påstande, tjekket af sessionen selv med websøgning; søgeresultaterne er læst, siderne er ikke åbnet hver for sig). Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) afsnit 3 og 5. Teksterne står i `js/data/kvante-toner.js` (panelet, skiltet og mærkerne), `js/data/hvorfor.js` (`tonerHvordan`, `tonerTid`, `tonerNatrium`, `tonerUr`) og `index.html` (`#kvante`: "Vil du vide mere?", "Ærligt talt" og hjælpen til Atomets toner). Fælderne er læst først ([fakta-faelder/tid.md](../erfaringer/fakta-faelder/tid.md) under Kvantefysik og [fakta-kvantefysik.md](../fakta-kvantefysik.md) afsnit 2, 7 og 8). Turens tekster (T3) tjekkes i deres egen PR. Dalen (T2) står nederst.*
 
 | Påstand | | Kilde | Rettet |
 |---|---|---|---|
@@ -35,3 +35,24 @@
 - "Elektronen falder tilbage efter en milliardtedel sekund": For 2p er det 1,6 ns. Skriv "et par milliardtedele sekund".
 
 **Spillets egne tal (siges i "Ærligt talt"):** Elektronen venter ca. 1,6 s på et højere trin og falder altid via trin 2. Farven falder på plads inden for ca. 2 % af skyderen (rigtige linjer er langt smallere). Skyerne er tegnet med ∛r.
+
+## Dalen (T2, 3. december 2026)
+*Opus med effort høj (`/faktatjek`, 12 påstande, tjekket af sessionen selv: regnet efter og med websøgning, søgeresultaterne er læst). Teksterne står i `js/data/kvante-toner.js` (`panelTekst` 'klemt', 'bund' og 'bred', `skiltTekst` med `sidst: 'sky'`, `DAL_TEKST`) og `index.html` ("Vil du vide mere?": "Dalen" og "Hvorfor stiger bevægelsen?", "Ærligt talt" og hjælpen). Fælderne er læst først.*
+
+| Påstand | | Kilde | Rettet |
+|---|---|---|---|
+| For en sky med formen e^(−r/a) er bevægelsesenergien ħ²/(2ma²) = 13,6 eV · (a₀/a)² og kernens træk −e²/(4πε₀a) = −27,2 eV · a₀/a | OK (regnet) | Variationsregningen for hydrogen (fx MSU PHY491, opgavesæt 3, og [Wikipedia "Variational method"](https://en.wikipedia.org/wiki/Variational_method_(quantum_mechanics))). ħ²/(2ma₀²) = 13,6 eV og e²/(4πε₀a₀) = 27,2 eV (Hartree-energien 27,211 eV) | |
+| Tilsammen E(a) = 13,6 eV · ((a₀/a)² − 2a₀/a), bunden ved a = a₀ med −13,6 eV, præcis det nederste trin | OK (regnet) | dE/da = 0 giver a = 4πε₀ħ²/(me²) = a₀. Prøvefunktionen er den rigtige 1s, så bunden er den præcise energi. Tjekket i `tests/kvante-dal.mjs` | |
+| Skyens størrelse a er den afstand fra kernen, hvor elektronen oftest findes | OK | Den radiale tæthed r² e^(−2r/a) er størst ved r = a. For 1s er det Bohr-radius ([HyperPhysics "The Most Probable Radius"](https://hyperphysics.gsu.edu/hbase/quantum/hydr.html)). Middelafstanden er 1,5 a, så der står "oftest", ikke "i gennemsnit" | |
+| a₀ = 0,053 nm (Bohr-radius) | OK | CODATA 5,29177 · 10⁻¹¹ m ([Wikipedia "Bohr radius"](https://en.wikipedia.org/wiki/Bohr_radius)) | |
+| Halvt så stor sky giver fire gange så meget bevægelse, men kun dobbelt så stærkt træk | OK (regnet) | Følger af (a₀/a)² og a₀/a | |
+| Klemt: Bevægelsen stiger mere, end kernens træk giver, så energien går op | OK (regnet) | E(a) stiger, når a bliver mindre end a₀ | |
+| Bredt ud: Bevægelsen giver mindre, men trækket taber mest, så energien går op | OK (regnet) | Fra a₀ til 3a₀: bevægelsen falder 12,1 eV, trækket stiger 18,1 eV, energien går fra −13,6 til −7,6 eV | |
+| En bølge, der klemmes ind på et mindre sted, får en kortere bølgelængde og mere bevægelsesenergi | OK | De Broglie (p = h/λ) og faktagrundlaget afsnit 2 ("Hvorfor falder elektronen ikke ind?") | |
+| Bunden er det nederste trin, og der er intet lavere at falde ned til | OK | Faktagrundlaget afsnit 2 og 7 (Feynman III, kap. 2) | |
+| En klemt sky er ikke et trin: Måleren viser energien i gennemsnit, kun bunden er et rigtigt trin | OK | Kun 1s med a = a₀ er en tilstand med en bestemt energi. For andre a er E(a) middelværdien (variationsprincippet: altid over den laveste) | Sagt i "Ærligt talt" |
+| Skyen er klemt i de rigtige forhold | OK | Skyen ganges med a/a₀ (`trappe.sætSkala`), men prikkerne er tegnet med ∛r som de andre skyer | "Ærligt talt" |
+| Ingen eV på skærmen, kun i "Vil du vide mere?" | OK | Retningen punkt 5. Panelets tal er skyens størrelse i nm | |
+
+**Fælder, der er undgået:** "Elektronen kredser" (står ingen steder, testen tjekker "kredser" og "drejer rundt"), og "Den er for hurtig" som det forkerte svar (E7 punkt 5: teksten siger, at bevægelsen *stiger*, når skyen klemmes, ikke at farten holder den ude).
+**Spillets egne valg:** Skyderen går fra a₀/3 til 3a₀ (lige i log), og tæt på bunden falder den på plads. Måleren går fra +6 til −15 eV, søjlerne op til 60 eV (ellers en pil).

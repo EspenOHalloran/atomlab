@@ -1225,6 +1225,10 @@
             <button class="knap lille svag" data-kvt-trin="6" title="Giv elektronen energi uden lys, som et stød i en varm gas">6</button>
           </div>
         </div>
+        <label class="kv-skyder"><span>Skyens størrelse</span>
+          <input type="range" id="kvtSky" min="0" max="100" step="1" value="50" aria-label="Skyens størrelse på det nederste trin">
+          <span class="kv-skyder-ender" aria-hidden="true"><span>lille</span><span>stor</span></span>
+        </label>
         <div class="kv-knapper kvt-knapper">
           <button class="knap lille svag" id="kvtForfra">Forfra</button>
         </div>
@@ -1263,6 +1267,8 @@
         <p><strong>Energitrinene</strong> i hydrogen er −13,6 eV/n², hvor n er trinets nummer, og eV (elektronvolt) er en lille enhed for energi. Minus betyder, at elektronen er bundet til kernen: Fra det nederste trin skal den have 13,6 eV for at slippe helt fri.</p>
         <p><strong>Lysets energi</strong> er større, jo kortere bølgelængden er: energien i eV er ca. 1.240 delt med bølgelængden i nm. Faldet fra trin 3 til 2 giver 1,9 eV, og det er rødt lys med 656 nm. Fra trin 1 til 2 skal der 10,2 eV til, og det er ultraviolet lys med ca. 122 nm.</p>
         <p><strong>Lyman og Balmer:</strong> Faldene ned til trin 1 er alle ultraviolette (Lyman-serien, efter Theodore Lyman). Faldene ned til trin 2 hedder Balmer-serien, og fire af dem kan ses: 656, 486, 434 og 410 nm. Johann Balmer fandt i 1885 en formel, der passede med de fire, uden at vide hvorfor.</p>
+        <p><strong>Dalen:</strong> Skyens størrelse a er den afstand fra kernen, hvor elektronen oftest findes. Bevægelsesenergien er 13,6 eV · (a₀/a)², og kernens træk giver −27,2 eV · a₀/a. Tilsammen er energien 13,6 eV · ((a₀/a)² − 2a₀/a). Bunden ligger ved a₀ = 0,053 nm (Bohr-radius) og −13,6 eV, præcis det nederste trin.</p>
+        <p><strong>Hvorfor stiger bevægelsen?</strong> En bølge, der klemmes ind på et mindre sted, får en kortere bølgelængde, og en kortere bølgelængde betyder mere bevægelsesenergi. Halvt så stor sky giver fire gange så meget bevægelse, men kun dobbelt så stærkt træk.</p>
       </details>
       <details class="forklaring-boks lag-boks kv-kun-toner" data-lag="kvt-ærligt" name="kvt-lag">
         <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
@@ -1273,6 +1279,7 @@
         <p>I et rigtigt atom falder elektronen tilbage efter et par milliardtedele sekund. Her venter den lidt, så du kan nå at se det. Fra trin 3 og op kan den også springe direkte ned til trin 1, men her falder den altid via trin 2.</p>
         <p>Farven skal passe meget mere præcist end her. I spillet falder skyderen på plads, når du er tæt på.</p>
         <p>Knapperne under "Løft elektronen til trin" giver elektronen energi uden lys, som når atomerne i en varm gas støder ind i hinanden.</p>
+        <p>Klemmer du skyen eller breder den ud, er den ikke et trin mere. Måleren viser så elektronens energi i gennemsnit. Kun bunden er et rigtigt trin. Skyen er klemt i de rigtige forhold, men tegnet med de samme prikker, og måleren og søjlerne har hver sin skala.</p>
       </details>
       <!-- Bakken (faktatjek i docs/fakta-kvantefysik/faktatjek-bakken.md) -->
       <details class="forklaring-boks lag-boks lag-mere kv-kun-bakke" data-lag="kvb-nørd" name="kvb-lag">
@@ -1300,7 +1307,7 @@
         <p><strong>Sprækker:</strong> Tryk på en sprække i billedet for at lukke eller åbne den, eller vælg i panelet. <em>Måler</em> viser, hvilken sprække elektronen blev fundet ved, og tæller dem over væggen.</p>
         <p><strong>Skyderne:</strong> <em>Afstand</em> og <em>Fart</em> (for lys <em>Farve</em>) ændrer striberne. Under <em>Flere indstillinger</em> kan du gøre sprækkerne smallere, skrue ned for målerens lys (så ser den kun nogle af elektronerne) og vise bølgen: Så går hver elektrons bølge gennem begge sprækker, før prikken lander. <em>Forfra</em> rydder bagvæggen.</p>
         <p><strong>Gennem bakken:</strong> Vælg <em>Gennem bakken</em> øverst i panelet til venstre. Første gang starter turen af sig selv, og <em>↻ Tur</em> tager den igen. Skyd med en kugle, en proton eller en elektron, og hold <em>Skyd</em> nede. Skyderne gør bakken tykkere eller højere, og du kan også trække i bakkens kant. <em>Vis bølgen</em> tegner bølgen for én ad gangen, og fangerne til venstre og højre tæller, hvor mange der kom tilbage og igennem.</p>
-        <p><strong>Atomets toner:</strong> Vælg <em>Atomets toner</em> øverst i panelet til venstre. Træk i <em>Strengens tone</em>, og find de toner, hvor strengen svinger kraftigt. Træk i <em>Lysets farve</em> for at sende lys gennem hydrogenatomet: Kun de farver, der passer til et spring mellem to trin, løfter elektronen. Knapperne løfter elektronen uden lys, og tryk på atomet, så falder den med det samme.</p>
+        <p><strong>Atomets toner:</strong> Vælg <em>Atomets toner</em> øverst i panelet til venstre. Træk i <em>Strengens tone</em>, og find de toner, hvor strengen svinger kraftigt. Træk i <em>Lysets farve</em> for at sende lys gennem hydrogenatomet: Kun de farver, der passer til et spring mellem to trin, løfter elektronen. Knapperne løfter elektronen uden lys, og tryk på atomet, så falder den med det samme. Træk i <em>Skyens størrelse</em> for at klemme skyen på det nederste trin eller brede den ud, og find bunden af energien i måleren.</p>
         <p><strong>Billedet:</strong> Træk for at dreje lidt, og rul eller knib for at zoome.</p>
       </div>
     </div>
