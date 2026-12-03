@@ -1,9 +1,9 @@
 # Orkestratoren: status
 
-*Opdateret 3. december 2026 kl. ca. 13:50 UTC af orkestratoren session_01YQoBWLnqP3xFowqhAWr7Cc ved skift til en ny orkestrator (konteksten var for lang). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 3. december 2026 kl. ca. 19:50 UTC af orkestratoren session_01YQoBWKSahDdkypJPVUsR8S ved skift til en ny orkestrator (konteksten var for lang). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører (3. december kl. ca. 19:45 UTC):** Ild 3 PR 1 "turen og trekanten" (session_01YQoBWK9KMvb4PgFbt9zLz7, tests kører). Merget 3. december: Batteriet PR 2 (#559) og PR 3 (#562), Ild 3-planen (#560, #561), Kvantefysik T1 (#563) og T2 (#564).
+- **Kører (3. december kl. ca. 19:45 UTC):** Ild 3 PR 1 "turen og trekanten" (session_01YQoBWK9KMvb4PgFbt9zLz7, tests kører). Merget 3. december: Batteriet PR 2 (#559) og PR 3 (#562), Ild 3-planen (#560, #561), Kvantefysik T1 (#563) og T2 (#564). Tjek den med `gh api .../pulls?state=all` og `get_session`, og arkivér den, når den er merget. Det sidste spørgsmål til jer: skal wow-eftersynet startes nu (orkestratorens anbefaling: vent, til Ild 3 PR 1 er færdig, pga. ugegrænsen)?
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go: (1) Ild 3 PR 2 "gryden" (efter PR 1, [plan-ild-3.md](plan-ild-3.md) afsnit 6), (2) Kvantefysik T3 turen "Atomets toner" ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8, med wow-runden), (3) Wow-eftersynet ([prompt-wow-eftersyn.md](prompt-wow-eftersyn.md), Opus xhigh, kun en liste).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
 - **Røde tests på main (fra PR 1):** `ild` og `molekyler-forloeb` fejler også alene (under Åbne punkter). Kan blive en Småting-opgave.
