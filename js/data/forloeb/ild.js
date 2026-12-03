@@ -82,9 +82,8 @@ export const ILD_1 = {
 };
 
 // Turen "Flammens form og farve" (Ild 2, docs/plan-ild-2.md, jeres go 2. december 2026). Faktatjekket står i
-// docs/fakta-ild/faktatjek-forloeb2.md. PR 1: trinene gul (skeen i den gule del), luft (gasbrænderens luftring) og rum
-// (vægtløshed). Trin 3 "Hvorfor peger flammen opad?" med luftstrømmen og NASA's foto kommer i PR 2 (planens afsnit 6),
-// og det rykker rum til trin 4. Det, der rører scenen, står i js/ild.js (DEL_2).
+// docs/fakta-ild/faktatjek-forloeb2.md. Trinene: gul (skeen i den gule del), luft (gasbrænderens luftring), op (luftens
+// prikker, PR 2) og rum (vægtløshed og NASA's foto, PR 2). Det, der rører scenen, står i js/ild.js (DEL_2).
 export const ILD_2 = {
   id: 'ild2',
   del: 'ild',
@@ -136,6 +135,28 @@ export const ILD_2 = {
       ord: [],
     },
     {
+      id: 'op',
+      // Prikkerne kommer først efter tryk (scenen afslører ikke svaret, tjekliste D): hvide "Kold luft" ind forneden og
+      // orange "Varm gas" op over spidsen, og én prik har en ring (js/ild/bord.js, LUFT). Varm gas ved 1.100-1.400 °C
+      // er 4,7-5,7 gange så let som luft ved 20 °C (ideal gas, (T + 273) / 293), og forbrændingsgassen vejer pr. molekyle
+      // næsten det samme som luft (28,8 mod 29 g/mol): "ca. fem gange"
+      spørg: 'Flammen peger opad, som alle flammer gør på Jorden. Hvorfor?',
+      gæt: {
+        valg: [
+          { tekst: 'Varm gas er let og stiger op', efter: 'Prøv det!', svar: 'Ja. Det er det samme, der løfter en varmluftballon.' },
+          { tekst: 'Flammen søger op mod oxygen', efter: 'Prøv det!', svar: 'Nej. Der er oxygen hele vejen rundt om flammen. Det er den varme gas, der stiger op.' },
+          { tekst: 'Vægen peger opad', efter: 'Prøv det!', svar: 'Nej. Vægen bøjer tit lidt til siden, men flammen peger alligevel lige op.' },
+        ],
+      },
+      // Knappen "Vis luften" i linjen, eller et tryk på flammen
+      gør: 'Tryk på Vis luften, og følg prikken med ringen.',
+      fokus: 'luft',
+      så: 'Varm gas er lettere end luft og stiger op. Den trækker flammen op i en spids, og kold luft strømmer ind forneden.',
+      mereSpørg: 'Hvorfor er varm gas lettere?',
+      mere: 'I varm gas farer molekylerne hurtigere rundt og støder hårdere ind i hinanden, så gassen breder sig ud. I flammen er en liter gas derfor ca. fem gange så let som en liter kold luft. Den tungere, kolde luft skubber den op.',
+      ord: [],
+    },
+    {
       id: 'rum',
       spørg: 'På en rumstation er der ingen op og ned. Hvad sker der med flammen?',
       gæt: {
@@ -147,11 +168,11 @@ export const ILD_2 = {
       },
       // Knappen "Rumstation" i linjen (samme navn som kontakten i laboratoriet). Tyngden glider fra 1 til 0 over ca. 3-4 s
       gør: 'Tryk på Rumstation, og se flammen.',
-      fokus: 'flamme',
-      så: 'Flammen blev en lille, blå halvkugle. Den brænder roligt og næsten uden sod.',
-      // PR 2: Trin 3 med luftstrømmen kommer før, og så kan mere bygge på prikkerne
+      // Samme fokus som trin 3, så prikkerne og flammen står samme sted. Under Så: "Se NASA's foto ›" (js/ild.js)
+      fokus: 'luft',
+      så: 'Flammen blev en lille, blå halvkugle. Uden op og ned stiger den varme gas ikke, så prikkerne står næsten stille.',
       mereSpørg: 'Hvorfor bliver den rund?',
-      mere: 'På Jorden er den varme gas lettere end luften og stiger op. Det trækker flammen op i en spids, og frisk luft strømmer ind forneden. Uden op og ned stiger intet, og frisk luft kommer kun langsomt ind fra alle sider.',
+      mere: 'Uden strømmen kommer frisk luft kun langsomt ind, og lige meget fra alle sider. Så når flammen lige langt ud til alle sider og bliver rund. Den brænder roligt og næsten uden sod.',
       ord: [],
     },
   ],

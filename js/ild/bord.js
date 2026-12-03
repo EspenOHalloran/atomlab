@@ -18,6 +18,7 @@ export const HVILE = { tændstik: new THREE.Vector3(2.7, 1.4, 0.4), ske: new THR
 const SKE_HÆLD = -0.55; // skeen hælder mod kameraet (radianer om x), så undersiden med dugget kan ses
 const DRÅBER = LAV_KVALITET ? 36 : 60; // dugdråber under skeen
 const RØG_MAX = LAV_KVALITET ? 70 : 120;
+const LUFT_N = LAV_KVALITET ? 20 : 30; // luftens prikker (Ild 2, trin 3 og 4), halvdelen på hver side af flammen
 const CO2_MAX = LAV_KVALITET ? 50 : 90;
 
 // ---------- Partikler (røg og CO₂): punkter med en størrelse i verdensenheder og en alfa pr. punkt ----------
@@ -334,6 +335,124 @@ export function lavBord() {
     farve.needsUpdate = true;
   }
 
+  // Luftens prikker (Ild 2, trin 3 og 4, docs/plan-ild-2.md afsnit 4): Kold luft (hvid) strømmer ind forneden og fra
+  // siderne, bliver varm (orange) ved flammens fod og stiger op langs flammen og over spidsen. Hver prik følger sin bane
+  // (en kurve gennem LUFT_BANE) på sin side af flammen. Farten ganges med flammens tyngde (lysFlamme.nu.tyngde), så
+  // prikkerne står næsten stille i vægtløshed: Uden op og ned stiger den varme gas ikke (det er hele pointen). Prik nr. 0
+  // har en ring, så man kan følge den, og fulgt tæller, hvor mange gange den er nået helt op. Kun dt, så pause står stille.
+  // Banerne ligger uden for flammen (bredden fra flammeBredde i js/data/ild.js), så prikkerne ses mod den mørke luft.
+  // Flyttes de, så flyt også skiltene "Kold luft" og "Varm gas" (vedKoldLuft og vedVarmGas i js/ild.js).
+  const LUFT_BANE = (s, q) => [
+    [s * (1.75 - 0.3 * q), -0.75 + 0.45 * q], // ude ved siden af lyset
+    [s * (1.1 + 0.1 * q), LYS_TOP + 0.1 + 0.06 * q], // over lysets kant
+    [s * (0.46 + 0.05 * q), FOD + 0.06 + 0.1 * q], // flammens fod: her bliver luften varm
+    [s * (0.54 + 0.05 * q), FOD + 0.9],
+    [s * (0.3 + 0.06 * q), FOD + 1.95],
+    [s * (0.1 + 0.06 * q), FOD + 2.75], // lige over spidsen
+    [s * (0.08 + 0.35 * q), FOD + 3.5 + 0.35 * q], // og videre op, hvor prikken toner væk
+  ];
+  const LUFT_KOLD = new THREE.Color(0xf2f6ff); // hvid: kold luft (lyseblå betyder "det, du kan gøre", stilguiden A7)
+  const LUFT_VARM = new THREE.Color(0xff8a2a); // orange: varme (A7)
+  const LUFT_STR = 0.2; // prikkens bredde i verdensenheder (ca. 15 px på tablet i fokus "luft")
+  const LUFT_FART_KOLD = 0.55; // enheder pr. sekund på Jorden (tegnet langsomt, så den kan følges)
+  const LUFT_FART_VARM = 1.6;
+  const luftPrikker = Array.from({ length: LUFT_N }, (_, i) => {
+    const s = i % 2 ? 1 : -1; // nr. 0 (med ringen) starter til venstre
+    const q = i === 0 ? 0.35 : ((i * 0.618) % 1);
+    const z = i === 0 ? 0.1 : (((i * 0.37) % 1) - 0.5) * 0.5;
+    const kurve = new THREE.CatmullRomCurve3(LUFT_BANE(s, q).map(([x, y]) => new THREE.Vector3(x, y, z)));
+    const længde = kurve.getLength();
+    // Hvor langt (0-1) prikken er nået, når den kommer til flammens fod (tredje punkt)
+    const varm = new THREE.CatmullRomCurve3(LUFT_BANE(s, q).slice(0, 3).map(([x, y]) => new THREE.Vector3(x, y, z))).getLength() / længde;
+    return { kurve, længde, varm, u: i / LUFT_N };
+  });
+  // Fyldte prikker med en mørk kant, så de også ses ved den lyse flamme. Størrelsen er i verdensenheder (som røgen)
+  const luftGeo = new THREE.BufferGeometry();
+  luftGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LUFT_N * 3), 3));
+  luftGeo.setAttribute('aFarve', new THREE.BufferAttribute(new Float32Array(LUFT_N * 3), 3));
+  luftGeo.setAttribute('aAlfa', new THREE.BufferAttribute(new Float32Array(LUFT_N), 1));
+  const luftMat = new THREE.ShaderMaterial({
+    uniforms: { uH: { value: 800 }, uStr: { value: LUFT_STR } },
+    vertexShader: /* glsl */ `
+      uniform float uH;
+      uniform float uStr;
+      attribute vec3 aFarve;
+      attribute float aAlfa;
+      varying vec3 vFarve;
+      varying float vAlfa;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = uStr * projectionMatrix[1][1] * uH * 0.5 / max(-mv.z, 0.1);
+        vFarve = aFarve;
+        vAlfa = aAlfa;
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 vFarve;
+      varying float vAlfa;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        float kerne = 1.0 - smoothstep(0.58, 0.72, d);
+        float a = 1.0 - smoothstep(0.86, 1.0, d);
+        gl_FragColor = vec4(mix(vec3(0.02, 0.02, 0.04), vFarve, kerne), a * vAlfa);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+  });
+  const luft = new THREE.Points(luftGeo, luftMat);
+  luft.frustumCulled = false;
+  luft.renderOrder = 8;
+  luft.visible = false;
+  const luftRingGeo = new THREE.RingGeometry(0.15, 0.19, 40);
+  const luftRingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
+  const luftRing = new THREE.Mesh(luftRingGeo, luftRingMat);
+  luftRing.renderOrder = 9;
+  luftRing.visible = false;
+  geoer.push(luftGeo, luftRingGeo);
+  mater.push(luftMat, luftRingMat);
+  lys.add(luft, luftRing);
+  let luftLys = 0; // toner ind, når prikkerne kommer frem
+  let luftFulgt = 0;
+  const tFarve = new THREE.Color();
+  function nulstilLuft() {
+    luftPrikker.forEach((p, i) => { p.u = i / LUFT_N; });
+    luftLys = 0;
+    luftFulgt = 0;
+  }
+  function tegnLuft(dt, kamera) {
+    luftLys = Math.min(1, luftLys + dt / 0.5);
+    const fart = 0.03 + 0.97 * Math.min(1, Math.max(0, lysFlamme.nu.tyngde));
+    const pos = luftGeo.attributes.position;
+    const farve = luftGeo.attributes.aFarve;
+    const alfa = luftGeo.attributes.aAlfa;
+    luftPrikker.forEach((p, i) => {
+      const v = LUFT_FART_KOLD + (LUFT_FART_VARM - LUFT_FART_KOLD) * THREE.MathUtils.smoothstep(p.u, p.varm, p.varm + 0.3);
+      p.u += (dt * v * fart) / p.længde;
+      if (p.u >= 1) {
+        p.u -= 1;
+        if (i === 0) luftFulgt++;
+      }
+      p.kurve.getPointAt(p.u, tV);
+      pos.setXYZ(i, tV.x, tV.y, tV.z);
+      // Hvid ude i den kolde luft, orange fra flammens fod. Toner ind i starten og ud foroven
+      const lysnu = luftLys * THREE.MathUtils.smoothstep(p.u, 0, 0.08) * (1 - THREE.MathUtils.smoothstep(p.u, 0.82, 1));
+      tFarve.copy(LUFT_KOLD).lerp(LUFT_VARM, THREE.MathUtils.smoothstep(p.u, p.varm - 0.02, p.varm + 0.07));
+      farve.setXYZ(i, tFarve.r, tFarve.g, tFarve.b);
+      alfa.setX(i, lysnu);
+      if (i === 0) {
+        luftRing.position.copy(tV);
+        luftRingMat.opacity = 0.85 * lysnu;
+      }
+    });
+    pos.needsUpdate = true;
+    farve.needsUpdate = true;
+    alfa.needsUpdate = true;
+    luftMat.uniforms.uH.value = verden.renderer.getDrawingBufferSize(tPx).y;
+    luftRing.lookAt(kamera.position);
+  }
+
   // ---------- Tilstanden for tegningen (sættes af js/ild.js) ----------
   const t = {
     flamme: 'lys', // 'lys' eller 'brænder'
@@ -346,6 +465,7 @@ export function lavBord() {
     co2Kilde: 0,
     dug: 0, sod: 0, // skeens skål
     kredsløb: false, // prikkerne, der viser kredsløbet (turens trin 4)
+    luftstrøm: false, // luftens prikker (Ild 2, trin 3 og 4)
   };
   const tV = new THREE.Vector3();
   const tV2 = new THREE.Vector3();
@@ -362,6 +482,9 @@ export function lavBord() {
   function opdater(dt, kamera) {
     kreds.visible = t.kredsløb && t.flamme === 'lys';
     if (kreds.visible) tegnKreds(dt);
+    luft.visible = luftRing.visible = t.luftstrøm && t.flamme === 'lys';
+    if (luft.visible) tegnLuft(dt, kamera);
+    else if (luftLys > 0) nulstilLuft();
     // Flammerne
     lysFlamme.opdater(dt, kamera);
     brænderFlamme.opdater(dt, kamera);
@@ -449,6 +572,13 @@ export function lavBord() {
     tændstikFlamme,
     ske,
     luftring, // gasbrænderens luftring (Ild 2, trin 2: et tryk på den lukker mere luft ind)
+    // Luftens prikker (Ild 2): fulgt er antal gange, prikken med ringen er nået helt op, ringPrik(v) dens plads i verden
+    luft: {
+      fulgt: () => luftFulgt,
+      ringU: () => luftPrikker[0].u,
+      ringPrik: (v) => lys.localToWorld(luftPrikker[0].kurve.getPointAt(luftPrikker[0].u, v)),
+      nulstil: nulstilLuft,
+    },
     visFlamme,
     røg,
     co2,
@@ -463,7 +593,8 @@ export function lavBord() {
     nulstil() {
       røg.ryd();
       co2.ryd();
-      Object.assign(t, { gløder: 0, glas: 0, glasMål: 0, slukker: 0, slukkerMål: 0, røgKilde: 0, co2Kilde: 0, dug: 0, sod: 0, kredsløb: false });
+      Object.assign(t, { gløder: 0, glas: 0, glasMål: 0, slukker: 0, slukkerMål: 0, røgKilde: 0, co2Kilde: 0, dug: 0, sod: 0, kredsløb: false, luftstrøm: false });
+      nulstilLuft();
       glas.visible = false;
       slukker.visible = false;
     },

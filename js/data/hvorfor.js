@@ -359,6 +359,14 @@ export const HVORFOR = {
     svar: 'Lidt mere. Et stearinlys giver ca. 80 watt varme, og en person, der sidder stille, giver ca. 100 watt. Regnskabet er det samme: Brændstof og oxygen bliver til CO₂ og vand. Men i kroppen sker det i mange små trin ved 37 °C og uden flamme.',
     nørd: 'Maden i et døgn (ca. 2.000 kilokalorier) svarer til ca. 97 watt hele døgnet. Et stearinlys bruger ca. 0,1 gram stearin i minuttet. Det giver kun ca. 13 lumen lys, næsten hundrede gange mindre lys pr. watt end en gammel glødepære. Det meste er varme.',
   },
+  // Vej 3 efter turen "Flammens form og farve" (Ild 2, plan-ild-2.md spørgsmål 4, drejebog-ild.md afsnit 5), roligt
+  // skrevet (fakta-ild.md afsnit 13). Kilder: W "Flame", "Combustion", "Carbon monoxide" og "Carbon monoxide poisoning"
+  // (docs/fakta-ild/faktatjek-forloeb2.md). Hvorfor kulilte er giftig, står ved kulilte i Molekyler (linket)
+  ildLuftNok: {
+    spørgsmål: 'Hvorfor skal en gasflamme have luft nok?',
+    svar: 'Med luft nok bliver kulstoffet i gassen til CO₂, og flammen brænder blåt. Med for lidt luft bliver noget af kulstoffet til sod, og noget bliver til kulilte (CO), der kun har ét oxygen, hvor CO₂ har to. Kulilte er giftig at ånde ind. Derfor skal der være frisk luft, hvor et gasblus eller en brændeovn brænder.',
+    link: { tekst: 'Byg kulilte i Molekyler ›', handling: () => import('../gaa.js').then((m) => m.åbnMolekyler('byg')) },
+  },
   // Hvornår er noget opdaget? (Gåderne G3, fælles for kortene). Kilder: docs/fakta-gaader.md, "Fælles for alle kortene".
   // 5σ ensidet: p = ½·erfc(5/√2) = 2,87 · 10⁻⁷, altså 1 ud af 3,49 millioner. log₂(3,49 · 10⁶) = 21,7, så ca. 22 gange
   // plat i træk (2²² = 4,19 millioner). 3σ: 1 ud af 741 (ca. 10 gange plat). LIGO: "greater than 5.1σ" (arXiv:1602.03837).

@@ -2,7 +2,8 @@
 // af Cheyava Falls). Knib med to fingre eller rul med musen for at zoome om det sted, fingrene eller musen er. Træk for at
 // flytte. Dobbelttryk zoomer ind og ud igen. Det lille billede (det, scenen allerede har) vises med det samme, og det store
 // hentes med hentBillede fra js/hentning.js og lægges oven på, når det er klar. "Luk" og Esc lukker.
-// vis({ lille, stor, tekst, hjælp, henter, luk }) åbner, lukStorFoto() lukker (også når scenen ryddes).
+// vis({ lille, stor, tekst, hjælp, henter, luk, vært }) åbner, lukStorFoto() lukker (også når scenen ryddes). vært er den
+// skærm, fotoet lægges i (standard Gåderne, Ild 2 bruger 'ild' til NASA's foto af flammen i vægtløshed).
 
 import { hentBillede } from '../hentning.js';
 
@@ -21,9 +22,9 @@ export function lukStorFoto() {
 
 export const storFotoÅben = () => Boolean(åben);
 
-export function visStorFoto({ lille, stor, tekst = '', hjælp = '', henter = '', luk = 'Luk' }) {
+export function visStorFoto({ lille, stor, tekst = '', hjælp = '', henter = '', luk = 'Luk', vært = 'gaader' }) {
   lukStorFoto();
-  const skærm = document.getElementById('gaader') ?? document.body;
+  const skærm = document.getElementById(vært) ?? document.body;
   const boks = document.createElement('div');
   boks.className = 'gaade-storfoto';
   boks.setAttribute('role', 'dialog');
