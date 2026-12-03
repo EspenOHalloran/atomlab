@@ -4,7 +4,7 @@
 // Ledningen er fuld af elektroner hele tiden. Når der løber strøm, skubbes hele rækken frem på én gang.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, LAV_KVALITET } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, LAV_KVALITET, ROLIG } from './scene3d.js';
 import { Effekter, FARVER } from './effekter.js';
 import * as fremgang from './fremgang.js';
 import { lyd } from './lyd.js';
@@ -28,10 +28,12 @@ const MODSTAND_LANGSOM = 0.1; // volt pr. ampere, når køen er bygget op
 const KØ_TID = 4; // sekunder i spillets tid (i virkeligheden fortsætter det langsomme fald i minutter)
 const GRAF_SKRIDT = 0.2; // sekunder mellem grafens punkter
 const GRAF_PUNKTER = 100; // 100 · 0,2 s = de sidste 20 sekunder
-const TONE_FULD = MODSTAND_LANGSOM * 2; // køen ved 2 A (Hurtig) giver den fulde tone
-const TONE_LYS = new THREE.Color('#c4adff'); // mange ioner (ionernes egen lilla, som Li⁺ i farvefeltet)
-const TONE_MØRK = new THREE.Color('#3d2c7a'); // få ioner: mørk og svag, men stadig synlig mod den mørke baggrund
-const IONER_PR_AMPERE = 1.2; // så mange ioner flytter sig pr. sekund ved 1 A (i animationen)
+const KØ_FULD = MODSTAND_LANGSOM * 2; // køen ved 2 A (Hurtig) giver den fulde kø i 3D (s = 1)
+const SØJLER = 4; // pladserne i hver elektrode: 6 rækker (mellem lagene) og 4 søjler. Søjle 0 er forsiden ved elektrolytten
+const RÆKKER = 6;
+const GLID_TID = 0.8; // sekunder for en ion, der glider langs sin række (diffusionen i kornet)
+const GLID_GLIMT = new THREE.Color(0.7, 0.6, 1.5); // et svagt glimt, når den er fremme
+const IONER_PR_AMPERE = 0.8; // så mange ioner flytter sig pr. sekund ved 1 A (i animationen). 0,8 og ikke 1,2, så køen når at bygges op
 // Vi forestiller os en lille celle på 1.000 mAh. Ladestrømmen er "hastighed" ampere: 0,5 A, 1 A eller 2 A.
 
 // Spænding (V) som funktion af opladning, cirka som en rigtig LiPo-celle
@@ -54,7 +56,7 @@ let tilstand = 'pause'; // 'oplad', 'aflad' eller 'pause'
 let hastighed = 1; // 0.5 = langsom, 1 = normal, 2 = hurtig
 let snyd = false;
 let snydKontakt = null; // kontakten "Snyd laderen (farligt!)"
-let ioner = []; // { sted: 'anode' | 'katode' | 'rejser', plads, fra, til, t }
+let ioner = []; // { sted: 'anode' | 'katode' | 'rejser', plads, fra, til, t, glid: { fraPlads, t } mens den glider langs rækken }
 let anodePladser = [];
 let katodePladser = [];
 let timer = 0;
@@ -62,10 +64,7 @@ let kø = 0; // volt: det langsomme fald (plus ved afladning, minus ved opladnin
 let grafTid = 0;
 let graf = []; // [hvilespænding, klemspænding] hvert GRAF_SKRIDT
 let grafVist = false;
-let tone = null; // farvetonen over elektrolytten (SF2): lys, hvor der er mange ioner, mørk, hvor der er få
-let toneSkilte = null; // { mange, få }
-let toneVist = 0; // den tæthed (med fortegn), farverne sidst blev skrevet til
-let toneUr = 0; // sekunder siden farverne sidst blev skrevet
+let køSkilt = null; // "Kø ved forsiden" over den elektrode, ionerne skal ind i
 let sagTid = 0; // sekunder med afladning på mindst 1 A i træk (opgaven b-sag)
 let sagTop = 0; // køen efter mindst 5 s afladning på mindst 1 A (0 = opgaven er ikke i gang)
 let strøm = 0; // udglattet: hvor mange overførsler pr. sekund (strømmen i ampere er strøm / IONER_PR_AMPERE)
@@ -97,6 +96,9 @@ let tidsFaktor = 1; // "Vis mig" kører i slowmotion
 const hjælpM = new THREE.Matrix4();
 const hjælpV = new THREE.Vector3();
 const hjælpF = new THREE.Color();
+const antalHer = [0, 0, 0, 0]; // ioner i hver søjle (genbruges hvert billede)
+const ønsket = [0, 0, 0, 0]; // så mange skal der stå i hver søjle
+const optaget = new Array(ANTAL_LI).fill(false); // pladserne i én elektrode, der er taget (også af en ion på vej)
 
 function $(id) {
   return document.getElementById(id);
@@ -146,7 +148,6 @@ export function lavBatteri() {
   }));
   const kant = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(22.6, 10.4, 5.2)), new THREE.LineBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: 0.35 }));
   rod.add(elektrolyt, skillevæg, kant);
-  lavTone();
 
   // Ledningen: fra kobberet op over og ned til aluminiummet.
   // Røret er delt i tre, så midterstykket kan fjernes, når afbryderen er slukket.
@@ -210,10 +211,19 @@ export function lavBatteri() {
     rod.add(s);
   }
 
+  // Skiltet over køen (det står over den forreste række i den elektrode, ionerne skal ind i)
+  køSkilt = lavSkilt('Kø ved forsiden', '#ece4ff', 1.35);
+  køSkilt.material.depthTest = false;
+  køSkilt.material.opacity = 0;
+  køSkilt.renderOrder = 3;
+  køSkilt.visible = false;
+  rod.add(køSkilt);
+
   // Lithium-ioner
   const liGeo = new THREE.SphereGeometry(0.34, 14, 10);
   liMesh = new THREE.InstancedMesh(liGeo, new THREE.MeshStandardMaterial({ color: 0xa98bff, emissive: 0x5a2dd8, emissiveIntensity: 0.45, roughness: 0.35 }), ANTAL_LI);
   liMesh.frustumCulled = false;
+  for (let i = 0; i < ANTAL_LI; i++) liMesh.setColorAt(i, hjælpF.setScalar(1)); // ionerne i køen lyser lidt mere (tegn)
   rod.add(liMesh);
 
   // Elektron-kæden: ledningen er fuld af elektroner med samme afstand hele vejen rundt
@@ -327,64 +337,6 @@ function lavSkillevægTekstur() {
 }
 
 // Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 punkter).
-// Farvetonen: én flad flade bagerst i elektrolytten mellem de to elektroder med en farve pr. hjørne.
-// Den viser kun ionerne i elektrolytten (kornenes overflade går den modsatte vej, docs/erfaringer/fakta-faelder.md).
-// Den er usynlig, når ionerne er jævnt fordelt, og toner frem, når der bygges en forskel op (tæthed over 0,05).
-// To små skilte siger, hvad farven betyder (stilguiden B14), og de bytter plads ved opladning.
-function lavTone() {
-  const led = LAV_KVALITET ? 8 : 16;
-  const geo = new THREE.PlaneGeometry(8.8, 9.6, led, 1);
-  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 4), 4)); // med alfa
-  tone = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
-  tone.position.z = -2.3; // bag ionerne, så de stadig ses
-  tone.renderOrder = -1;
-  tone.visible = false;
-  toneSkilte = { mange: lavSkilt('Mange Li⁺', '#ece4ff', 1.15), få: lavSkilt('Få Li⁺', '#b6a8e6', 1.15) };
-  for (const sk of Object.values(toneSkilte)) {
-    sk.position.set(0, 4.35, 0.4);
-    sk.material.opacity = 0;
-    sk.visible = false;
-    rod.add(sk);
-  }
-  rod.add(tone);
-}
-
-// Tætheden går lineært fra den ene side til den anden. Ved afladning (kø plus) er der flest ioner ved grafitten
-// (de er ved at forlade den) og færrest ved metaloxidet, ved opladning omvendt.
-function opdaterTone(dt) {
-  toneUr += dt;
-  const tæthed = Math.min(1, Math.abs(kø) / TONE_FULD);
-  const vis = tæthed >= 0.05 && !død;
-  tone.visible = vis;
-  const synlighed = vis ? Math.min(1, (tæthed - 0.05) * 4) : 0;
-  for (const sk of Object.values(toneSkilte)) {
-    sk.visible = vis;
-    sk.material.opacity = synlighed;
-  }
-  if (!vis) {
-    toneVist = 0;
-    return;
-  }
-  const medFortegn = Math.sign(kø) * tæthed;
-  // Farverne skrives kun, når de har ændret sig, og højst ca. 10 gange i sekundet
-  if (Math.abs(medFortegn - toneVist) < 0.01 || (toneUr < 0.1 && Math.sign(medFortegn) === Math.sign(toneVist))) return;
-  toneVist = medFortegn;
-  toneUr = 0;
-  const retning = Math.sign(kø); // 1 = afladning
-  toneSkilte.mange.position.x = -2.4 * retning;
-  toneSkilte.få.position.x = 2.4 * retning;
-  const pos = tone.geometry.attributes.position;
-  const farve = tone.geometry.attributes.color;
-  const f = hjælpF;
-  for (let i = 0; i < pos.count; i++) {
-    const side = pos.getX(i) / 4.4; // -1 ved grafitten, 1 ved metaloxidet
-    const mange = (1 - side * retning) / 2; // 1 = mange ioner, 0 = få
-    f.copy(TONE_MØRK).lerp(TONE_LYS, mange);
-    farve.setXYZW(i, f.r, f.g, f.b, tæthed * (0.18 + 0.42 * mange));
-  }
-  farve.needsUpdate = true;
-}
-
 function lavSkilt(tekst, farve, højde = 1.2) {
   const c = document.createElement('canvas');
   const font = '700 30px system-ui, sans-serif';
@@ -534,6 +486,7 @@ function visMig() {
   tilstand = 'oplad';
   hastighed = 1;
   tidsFaktor = 0.3;
+  timer = 1; // den første ion går med det samme
   visBesked({
     titel: 'Se godt efter', type: 'info', varighed: 9000, log: false,
     tekst: 'Laderen skubber en elektron gennem ledningen, og en lithium-ion svømmer gennem elektrolytten. De mødes i grafitten.',
@@ -646,9 +599,12 @@ function strømMedFortegn() {
 
 // Spændingen mellem polerne: hvilespændingen minus faldet med det samme og køens langsomme fald
 // (ved opladning er begge negative, så spændingen bliver højere end hvilespændingen)
+function spændingUdenGrænse() {
+  return spændingVed(andel()) - MODSTAND_STRAKS * strømMedFortegn() - kø;
+}
+
 function klemSpænding() {
-  const u = spændingVed(andel()) - MODSTAND_STRAKS * strømMedFortegn() - kø;
-  return Math.max(3.0, Math.min(snyd ? 4.6 : MAX_SPÆNDING, u));
+  return Math.max(3.0, Math.min(snyd ? 4.6 : MAX_SPÆNDING, spændingUdenGrænse()));
 }
 
 const tal = (x, decimaler) => x.toLocaleString('da-DK', { minimumFractionDigits: decimaler, maximumFractionDigits: decimaler });
@@ -755,17 +711,162 @@ function tegnGraf() {
   g.stroke();
 }
 
+// ---------- Køen i 3D ----------
+// Under strøm hober ionerne sig op ved forsiden af den elektrode, de skal ind i, og forsiden af den anden bliver tømt.
+// Når strømmen stopper, glider de langs lagene ind (eller frem), til de er jævnt fordelt igen. Det eneste mål er `kø`,
+// så det, man ser, og spændingen følges ad (docs/plan-batteri-tur.md, afsnit 4).
+// Pladserne er nummereret række · 4 + k, og k går fra venstre mod højre. Søjle 0 er forsiden ved elektrolytten:
+// grafittens forside er k = 3 (x = −5,25), metaloxidets er k = 0 (x = 5,6). Søjle 3 ligger ved metalfolien.
+function søjle(sted, plads) {
+  const k = plads % SØJLER;
+  return sted === 'anode' ? SØJLER - 1 - k : k;
+}
+
+// Hvor stor er køen? 0 i ro og 1 ved Hurtig
+function køStyrke() {
+  return Math.min(1, Math.abs(kø) / KØ_FULD);
+}
+
+// Den elektrode, ionerne skal ind i (metaloxidet ved afladning, grafitten ved opladning), eller null i ro
+function modtager() {
+  if (køStyrke() < 0.05) return null;
+  return kø > 0 ? 'katode' : 'anode';
+}
+
+// Tæller ionerne i hver søjle (en ion, der glider, tæller i den søjle, den er på vej til)
+function tælSøjler(sted, ud) {
+  ud.fill(0);
+  let n = 0;
+  for (const ion of ioner) {
+    if (ion.sted !== sted) continue;
+    ud[søjle(sted, ion.plads)]++;
+    n++;
+  }
+  return n;
+}
+
+// Hvor mange ioner der skal stå i hver søjle (kommatal). I ro jævnt. Under en kø er forsiden fuld i den elektrode,
+// ionerne skal ind i, og tom i den anden. Resten fordeler sig jævnt på de bageste søjler (højst 6 i hver).
+function ønskeligt(sted, n, ud) {
+  const s = køStyrke();
+  const jævn = n / SØJLER;
+  const m = modtager();
+  let forside = jævn;
+  if (m === sted) forside = jævn + s * (Math.min(RÆKKER, n) - jævn);
+  else if (m) forside = jævn * (1 - s);
+  const resten = Math.min(RÆKKER, (n - forside) / (SØJLER - 1));
+  ud[0] = n - resten * (SØJLER - 1);
+  ud[1] = ud[2] = ud[3] = resten;
+  return ud;
+}
+
+// Hvilke pladser i elektroden er taget (også af en ion, der er på vej derhen gennem elektrolytten)?
+function markérOptaget(sted) {
+  optaget.fill(false);
+  for (const ion of ioner) {
+    if (ion.sted === sted) optaget[ion.plads] = true;
+    else if (ion.sted === 'rejser' && ion.mål === sted) optaget[ion.tilPlads] = true;
+  }
+}
+
+// Diffusionen: Står der flere i en søjle end ønsket og færre i en anden, glider én ion langs sin række derhen.
+// Én ad gangen pr. elektrode, så man kan følge dem.
+function diffunder(sted) {
+  for (const ion of ioner) if (ion.sted === sted && ion.glid) return;
+  const n = tælSøjler(sted, antalHer);
+  if (n === 0) return;
+  ønskeligt(sted, n, ønsket);
+  let fra = -1, til = -1, over = 0, under = 0;
+  for (let d = 0; d < SØJLER; d++) {
+    const e = antalHer[d] - ønsket[d];
+    if (e > over) { over = e; fra = d; }
+    if (e < under) { under = e; til = d; }
+  }
+  if (fra < 0 || til < 0) return;
+  // Flytter det fordelingen nærmere det ønskede? (summen af afvigelserne bliver mindre)
+  const gevinst = (over >= 1 ? 1 : 2 * over - 1) + (-under >= 1 ? 1 : -2 * under - 1);
+  if (gevinst < 0.25) return;
+  markérOptaget(sted);
+  const start = Math.floor(Math.random() * RÆKKER);
+  // Helst langs sin egen række (mellem de samme to lag), ellers til en ledig plads i en anden række
+  for (const sammeRække of [true, false]) {
+    for (let j = 0; j < RÆKKER; j++) {
+      const række = (start + j) % RÆKKER;
+      const ion = ioner.find((x) => x.sted === sted && !x.glid && søjle(sted, x.plads) === fra && Math.floor(x.plads / SØJLER) === række);
+      if (!ion) continue;
+      for (let r2 = 0; r2 < RÆKKER; r2++) {
+        const rTil = sammeRække ? række : (række + r2) % RÆKKER;
+        const k = sted === 'anode' ? SØJLER - 1 - til : til;
+        const nyPlads = rTil * SØJLER + k;
+        if (optaget[nyPlads]) {
+          if (sammeRække) break;
+          continue;
+        }
+        ion.glid = { fraPlads: ion.plads, t: 0 };
+        ion.plads = nyPlads;
+        return;
+      }
+    }
+  }
+}
+
+// En ion, der lander, tager den forreste ledige plads (den kommer ind fra kornets overflade)
+function forresteLedige(sted) {
+  markérOptaget(sted);
+  let bedst = Infinity;
+  const ledige = [];
+  for (let i = 0; i < ANTAL_LI; i++) {
+    if (optaget[i]) continue;
+    const d = søjle(sted, i);
+    if (d < bedst) { bedst = d; ledige.length = 0; }
+    if (d === bedst) ledige.push(i);
+  }
+  return ledige.length ? ledige[Math.floor(Math.random() * ledige.length)] : -1;
+}
+
+// En ion, der går, tages fra forsiden (en ion, der glider, kun hvis der ikke er andre)
+function forresteIon(sted) {
+  let bedst = null, bedstD = Infinity;
+  for (const ion of ioner) {
+    if (ion.sted !== sted) continue;
+    const d = søjle(sted, ion.plads) + (ion.glid ? SØJLER : 0);
+    if (d < bedstD || (d === bedstD && Math.random() < 0.5)) { bedst = ion; bedstD = d; }
+  }
+  return bedst;
+}
+
+// Hvor står ionen lige nu? (en ion, der glider, er et sted mellem de to pladser)
+function ionPos(ion, ud) {
+  const pladser = ion.sted === 'anode' ? anodePladser : katodePladser;
+  if (!ion.glid) return ud.copy(pladser[ion.plads]);
+  const t = ion.glid.t;
+  const blød = t * t * (3 - 2 * t);
+  ud.lerpVectors(pladser[ion.glid.fraPlads], pladser[ion.plads], blød);
+  if (!ROLIG) ud.y += Math.sin(t * Math.PI) * 0.3; // en lille bue
+  return ud;
+}
+
+// Skiltet "Kø ved forsiden" står over den forreste række, mens køen er stor (s over 0,4), og toner væk bagefter
+function opdaterKøSkilt(dt) {
+  const s = køStyrke();
+  const vis = s > 0.4 && !død;
+  if (vis) køSkilt.position.set(kø > 0 ? 5.6 : -5.25, 4.6, 0.4);
+  const o = køSkilt.material.opacity + ((vis ? 1 : 0) - køSkilt.material.opacity) * Math.min(1, dt * 3);
+  køSkilt.material.opacity = o;
+  køSkilt.visible = o > 0.02;
+}
+
 // ---------- Overførsler ----------
 // Flytter én lithium-ion fra den ene side til den anden.
 // Opladning: elektronerne går fra plus (aluminium) til minus (kobber). Afladning: den anden vej.
 function overfør(fraSted, tilSted) {
-  const ion = ioner.find((i) => i.sted === fraSted);
+  const ion = forresteIon(fraSted);
   if (!ion) return false;
   const pladser = tilSted === 'anode' ? anodePladser : katodePladser;
-  const ledige = pladser.map((_, i) => i).filter((i) => !ioner.some((x) => (x.sted === tilSted && x.plads === i) || (x.sted === 'rejser' && x.mål === tilSted && x.tilPlads === i)));
-  if (!ledige.length) return false;
-  const tilPlads = ledige[Math.floor(Math.random() * ledige.length)];
-  const fraPos = (fraSted === 'anode' ? anodePladser : katodePladser)[ion.plads].clone();
+  const tilPlads = forresteLedige(tilSted);
+  if (tilPlads < 0) return false;
+  const fraPos = ionPos(ion, new THREE.Vector3());
+  ion.glid = null;
   ion.sted = 'rejser';
   ion.mål = tilSted;
   ion.tilPlads = tilPlads;
@@ -848,7 +949,9 @@ function opdater(dt) {
     graf.push([spændingVed(andel()), klemSpænding()]);
     if (graf.length > GRAF_PUNKTER) graf.shift();
   }
-  opdaterTone(dt);
+  diffunder('anode');
+  diffunder('katode');
+  opdaterKøSkilt(dt);
   // Opgaven "Se spændingen komme igen": først mindst 5 s afladning på mindst 1 A, så Pause, til køen er under det halve.
   // Ikke når beskyttelsen har slukket ved 0 % (så kan spændingen ikke komme igen), og opladning starter forfra.
   if (tilstand === 'aflad' && strømMedFortegn() >= 1) {
@@ -864,7 +967,9 @@ function opdater(dt) {
   }
 
   // Varme: hurtig strøm giver varme, og batteriet køler langsomt af
-  if (!død) varme = Math.max(0, Math.min(1, varme + (strøm * strøm * 0.008 - 0.03 * varme) * dt * 4));
+  // (regnet i ampere, så varmen er den samme som før IONER_PR_AMPERE blev 0,8: 0,0115 · I² svarer til 0,008 · (1,2 · I)²)
+  const ampere = strøm / IONER_PR_AMPERE;
+  if (!død) varme = Math.max(0, Math.min(1, varme + (ampere * ampere * 0.0115 - 0.03 * varme) * dt * 4));
   if (tilstand === 'oplad' && hastighed >= 2 && varme > 0.45) løs('b-hurtig');
 
   // Opgaver og automatiske stop
@@ -872,10 +977,12 @@ function opdater(dt) {
     løs('b-fuld');
   }
   if (tilstand === 'aflad' && afladet >= 6) løs('b-lampe');
-  if (tilstand === 'aflad' && a <= 0 && !ioner.some((i) => i.sted === 'rejser')) {
+  // SF3: Beskyttelsen ser på spændingen, mens batteriet arbejder (ikke på hvor meget der er tilbage). Med stor strøm
+  // når den 3,0 V, lidt før batteriet er tomt, og efter en hvil kan det give lidt mere med lille strøm.
+  if (tilstand === 'aflad' && spændingUdenGrænse() <= 3.0) {
     løs('b-tom');
     tilstand = 'pause';
-    visBesked({ titel: 'Beskyttelsen slår fra ved 3,0 V', tekst: 'Batteriet er tomt. Beskyttelseskredsløbet afbryder, så cellen ikke tager skade.', varighed: 7000 });
+    visBesked({ titel: 'Beskyttelsen slår fra ved 3,0 V', tekst: 'Spændingen nåede 3,0 V, så beskyttelsen afbryder, før cellen tager skade.', varighed: 7000 });
   }
 
   // Ioner på vej gennem elektrolytten (via et hul i skillevæggen)
@@ -895,6 +1002,16 @@ function opdater(dt) {
     }
   }
 
+  // Ioner, der glider langs deres række inde i elektroden
+  for (const ion of ioner) {
+    if (!ion.glid || ion.sted === 'rejser') continue;
+    ion.glid.t += dt / GLID_TID;
+    if (ion.glid.t >= 1) {
+      ion.glid = null;
+      effekter.glimt((ion.sted === 'anode' ? anodePladser : katodePladser)[ion.plads], 0.9, GLID_GLIMT, 0.4);
+    }
+  }
+
   // Elektron-kæden: hele rækken flytter sig sammen. Der kommer lige så mange elektroner
   // ud af ledningen i den ene ende, som der går ind i den anden, og én pr. ion, der flytter sig.
   if (tilstand === 'oplad') kædeRetning = -1;
@@ -908,7 +1025,10 @@ function opdater(dt) {
 
 function tegn(dt) {
   // Lithium-ioner
+  const køSide = modtager();
+  const køS = køStyrke();
   ioner.forEach((ion, i) => {
+    let lys = 1;
     if (ion.sted === 'rejser') {
       const t = ion.t;
       // Først hen til hullet i skillevæggen, så videre til den nye plads
@@ -916,12 +1036,17 @@ function tegn(dt) {
       else hjælpV.lerpVectors(ion.hul, ion.til, (t - 0.5) * 2);
       hjælpV.y += Math.sin(t * Math.PI * 6) * 0.15;
     } else {
-      hjælpV.copy((ion.sted === 'anode' ? anodePladser : katodePladser)[ion.plads]);
-      hjælpV.y += Math.sin(tid * 2 + i) * 0.05;
+      ionPos(ion, hjælpV);
+      // Ionerne i køen (forsiden af den elektrode, de skal ind i) ryster lidt mere: der er trængsel
+      const iKø = ion.sted === køSide && søjle(ion.sted, ion.plads) === 0;
+      hjælpV.y += Math.sin(tid * (iKø ? 5 : 2) + i) * (iKø ? 0.05 + 0.07 * køS : 0.05);
+      lys = iKø ? 1 + 1.2 * køS : 1;
     }
+    liMesh.setColorAt(i, hjælpF.setScalar(lys));
     liMesh.setMatrixAt(i, hjælpM.makeTranslation(hjælpV.x, hjælpV.y, hjælpV.z));
   });
   liMesh.instanceMatrix.needsUpdate = true;
+  liMesh.instanceColor.needsUpdate = true;
 
   // Elektron-kæden i ledningen (de, der står i hullet ved en slukket afbryder, skjules)
   const pos = elektronPunkter.geometry.attributes.position.array;
@@ -937,7 +1062,7 @@ function tegn(dt) {
   elektronPunkter.material.color.copy(FARVER.elektron).multiplyScalar(0.3 + 0.18 * aktivitet);
 
   // Lampen lyser, når elektronerne løber gennem den
-  const lys = tilstand === 'aflad' ? Math.min(1, strøm / 1.5) : 0;
+  const lys = tilstand === 'aflad' ? Math.min(1, strøm / IONER_PR_AMPERE / 1.25) : 0; // fuldt lys fra 1,25 A
   lampe.visible = tilstand === 'aflad';
   lampe.material.emissiveIntensity = 0.2 + 2.5 * lys;
   lampeLys.material.opacity = lys * 0.6;
@@ -972,7 +1097,9 @@ export function testAdgang() {
     kør: (sek) => { for (let t = 0; t < sek; t += 0.05) opdater(0.05); return { andel: andel(), varme, død }; },
     info: () => ({
       andel: andel(), ampere: strøm / IONER_PR_AMPERE, cv: beregnStrøm(andel()).cv, spænding: klemSpænding(), kædeVej,
-      hvile: spændingVed(andel()), kø, tæthed: Math.min(1, Math.abs(kø) / TONE_FULD), tone: tone.visible, sag: sagTop,
+      hvile: spændingVed(andel()), kø, tæthed: køStyrke(), sag: sagTop, tilstand, uden: spændingUdenGrænse(),
+      søjler: { anode: [...(tælSøjler('anode', antalHer), antalHer)], katode: [...(tælSøjler('katode', antalHer), antalHer)] },
+      skilt: køSkilt.visible, glider: ioner.filter((x) => x.glid).length,
       graf: graf.length, grafVist,
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
@@ -981,6 +1108,7 @@ export function testAdgang() {
     gitter: () => rod.children.filter((o) => o.isInstancedMesh || o.isGroup).map((o) => (o.isGroup ? o.userData.antal ?? 0 : o.count)).filter((n) => n > 50),
     demo: () => Boolean(demo),
     hastighed: (h) => { hastighed = h; },
+    farveflader: () => rod.children.filter((o) => o.material?.vertexColors).length, // tonen fra SF2 er væk (0)
     snyd: (s) => { snyd = s; },
   };
 }

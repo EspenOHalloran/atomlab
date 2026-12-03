@@ -1,0 +1,3 @@
+# Historik: Batteriet
+
+**Flyttet fra sporets fil 3. december 2026 (PR 1):** **Planen** (3. december 2026, Opus xhigh, ingen kode, PR'en med planen): skærmbilleder af Batteriet i dag på pc, tablet og telefon (423-470 ord og 26-30 knapper fremme på pc under en afladning, scenen 349 px bred på telefon), turen "Hvor kommer strømmen fra?" i 4 trin (tænd lampen, følg én ion, Hurtig, sluk), køen vist med ionerne selv (de hober sig op ved metaloxidets forside og glider ind mellem lagene, når strømmen stopper), en tabel over hvert panel og hver knap (lag 1, ned i et lag eller ud), SF3 i PR 1 og tre PR'er med en prompt til hver.

@@ -150,7 +150,7 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 ## 7. PR'er og sessioner (én session hver, Opus, effort høj, et go pr. PR)
 *Effort høj er nok: Fysikken står i faktagrundlaget og her, og teksterne er korte og faktatjekkes. Xhigh er ikke nødvendig. Rækkefølgen er 1 → 2 → 3, fordi turen bruger køen, og laboratoriet bygges om sidst. De rører de samme filer og kan ikke køre samtidig.*
 
-**PR 1: Køen i 3D, tonen ud og SF3.** Køen (afsnit 4), skiltet "Kø ved forsiden", tonen og dens skilte ud (eller efter jeres svar 3), kortet `batterisag` rettet, SF3 (afsnit 6) med `b-tom` og tempoet (`IONER_PR_AMPERE` 0,8, valg 4). Faktatjek: lagene og kanten, forsiden som overflade, SF3's tekster. Tests i `tests/batteri.mjs` (5-8 nye tjek, ikke præcise tal): på Hurtig fra 75 % har metaloxidets forside efter 4 s mindst to ioner mere end gennemsnittet af de andre søjler, og grafittens forside har højst én, når strømmen stopper, er forsiden tilbage på højst én over gennemsnittet inden for 15 s, i ro er søjlerne jævne (højst én i forskel), beskyttelsen slår fra før 0 % på Hurtig, efter 20 s hvil er spændingen over 3,2 V, og Langsom kan flytte mindst én ion mere, og tonen findes ikke. Ejer: `js/batteri.js`, `js/data/hvorfor.js` (kun `batterisag`), `js/data/opgaver.js` (kun `b-tom`), `tests/batteri.mjs`.
+**PR 1: Køen i 3D, tonen ud og SF3.** **Lavet 3. december 2026** (se [lige-nu/batteriet.md](lige-nu/batteriet.md) og faktatjekket i afsnit 8b). Køen (afsnit 4), skiltet "Kø ved forsiden", tonen og dens skilte ud (eller efter jeres svar 3), kortet `batterisag` rettet, SF3 (afsnit 6) med `b-tom` og tempoet (`IONER_PR_AMPERE` 0,8, valg 4). Faktatjek: lagene og kanten, forsiden som overflade, SF3's tekster. Tests i `tests/batteri.mjs` (5-8 nye tjek, ikke præcise tal): på Hurtig fra 75 % har metaloxidets forside efter 4 s mindst to ioner mere end gennemsnittet af de andre søjler, og grafittens forside har højst én, når strømmen stopper, er forsiden tilbage på højst én over gennemsnittet inden for 15 s, i ro er søjlerne jævne (højst én i forskel), beskyttelsen slår fra før 0 % på Hurtig, efter 20 s hvil er spændingen over 3,2 V, og Langsom kan flytte mindst én ion mere, og tonen findes ikke. Ejer: `js/batteri.js`, `js/data/hvorfor.js` (kun `batterisag`), `js/data/opgaver.js` (kun `b-tom`), `tests/batteri.mjs`.
 
 **PR 2: Turen.** `js/data/forloeb/batteri.js` (`BATTERI_1`: `om`, kernesætning, de fire trin, gæt med `svar`, `mereSpørg` og `mere`, `opsamling` og veje), `DEL` i `js/batteri.js` (`start` stiller batteriet, `knapper`, `færdig`, `visMig`, `skilte`, `fokus` `kø` med loft, `vis` grafen), `starterSelv`, "↻ Tur", guiden ud ("Vis guiden igen" bliver "Tag turen igen"), knapnavnene "Oplad", "Tænd lampen" og "Sluk" (valg 1, også i opgaverne og "Næste skridt"), "spænding" i Ordbogen. Faktatjek af alle tekster (ca. 15 påstande, hovedsessionen selv, afsnit 8). Test `tests/batteri-forloeb.mjs` (6-8 tjek: starter første gang og ikke anden, hvert trins handling og "Næste ›" uden handling, køen i trin 3, spændingen stiger i trin 4, trin 4 virker også efter et tomt batteri, scenen står stille under gættet, "Det så du" med to sider og vejene) og turen i `forloeb` og `forloeb-plads`. Skærmbilleder af hvert trin i faserne gæt, gør og Så på 892×412, 844×390, 1024×768 og 768×1024.
 
@@ -186,6 +186,20 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 | Telefoner, bærbare og elbiler, og strøm fra sol og vind | Ny | Nobelkomiteens pressemeddelelse 2019 |
 | Elektroderne er mange små korn med elektrolyt imellem | Afsnit 2 (Chen m.fl. 2020) | "Ærligt talt" |
 
+### 8b. Faktatjek af PR 1 (3. december 2026, Opus, hovedsessionen selv)
+| Påstand i teksten | Resultat | Kilde |
+|---|---|---|
+| Lithium sidder mellem lagene i grafit og bevæger sig langs lagene, ikke tværs igennem | OK (Ret sikker). Målt på HOPG: ca. 4,4 · 10⁻⁶ cm²/s langs lagene og ca. 8,7 · 10⁻¹² cm²/s tværs, og beregningerne giver også hurtig vandring i laget | Persson m.fl., J. Phys. Chem. Lett. 2010 ("Lithium Diffusion in Graphitic Carbon"), læst som resumé hos LBL (bestar.lbl.gov 2010/08), ikke hele artiklen |
+| Det samme i lithium-kobolt-oxid: lithium vandrer i sit eget lag (2D) | OK (Ret sikker). Van der Ven og Ceder 2000 (Electrochem. Solid-State Lett. 3(7)): hop mellem pladser i lithiumlaget (divacancy). Kanten ({104}) giver adgang til de hurtige lag (Takeuchis gruppe). Ingen direkte måling af "kun fra kanten" | Kun resuméer og søgeresultater (typeset.io, RSC 2015 og 2021) |
+| Under afladning hober ionerne sig op ved forsiden af metaloxidet (kornets overflade er fuld) | OK (Ret sikker) | Faktagrundlaget afsnit 2 og 5b punkt 3 |
+| Når lampen slukkes, glider de længere ind (udjævningen) | OK (Sikker) | Kirk m.fl. 2021 |
+| Elektroderne er **millioner** af små korn (udkastet sagde "tusindvis") | **Rettet**: En celle på 1.000 mAh har ca. 330 cm² elektrode (ca. 3 mAh/cm²), ca. 75 µm tyk og ca. 2/3 korn, altså ca. 1,6 cm³ korn med radius ca. 5 µm (5,9 · 10⁻¹⁰ cm³ hver): ca. 3 milliarder. "Millioner" er sandt under alle rimelige tal | Chen m.fl. 2020 (radius og tykkelse), egen udregning |
+| Ionerne i elektrolytten fordeler sig også skævt | OK (Sikker) | Kirk m.fl. 2021 |
+| Beskyttelsen måler spændingen, mens batteriet arbejder, og med stor strøm når den 3,0 V lidt før tom | OK (Ret sikker, som afsnit 4 i faktagrundlaget) | Faktagrundlaget afsnit 4 |
+| Efter en pause kryber spændingen op, og batteriet **kan** give lidt mere med lille strøm | OK med "kan" | Kirk m.fl. 2021, Teodorescu m.fl. 2026 |
+| 3,0 V som grænse | Spillets tal (beskyttelseskredse ligger typisk ca. 2,5-3,0 V). Stod der i forvejen | Uændret |
+| Kobberet kan opløses under ca. 3 V | Uændret tekst (stod der i forvejen) | |
+
 ## 9. Spørgsmål til jer (min anbefaling står først)
 *Ingen af dem er et retningsvalg. Turen følger skabelonen, Retningen og stilguiden, og planen bryder ingen regel. Spørgsmål 3 og 4 ændrer to af jeres tidligere valg (SF2's tone og SF3 "efter prøven").*
 1. **Kernesætningen og det første wow** (afsnit 2): (a) Ja, de passer. (b) Ret dem (skriv hvordan).
@@ -201,4 +215,10 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 5. **Tre PR'er, hver i sin session** (afsnit 7). Kan også være to (PR 2 og 3 sammen), men så bliver én session lang.
 
 ## Jeres svar
-*Venter. Orkestratoren stiller spørgsmålene i afsnit 9 og skriver svarene her.*
+**3. december 2026, ordret: "Go til dine anbefalinger"** (til afsnit 9, stillet af orkestratoren):
+1. Kernesætningen og det første wow er godkendt, som de står i afsnit 2 (1a).
+2. Turen har **4 trin uden opladning** (2a).
+3. **SF2's lilla tone og skiltene "Mange Li⁺" og "Få Li⁺" går ud.** Køen i 3D afløser dem (3a).
+4. **SF3 kommer med i PR 1 nu** (4a).
+
+Valgene i afsnit 10 står, som de er. Brugeren har sagt go til PR 1.
