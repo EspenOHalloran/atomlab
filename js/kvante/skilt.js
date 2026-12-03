@@ -48,8 +48,9 @@ export function lavSkilt(vindue) {
 
   return {
     el,
-    // { titel, ekstra, tal: { tal, enhed } (eller en liste med op til to) eller null, ring: { navn, tal, før } eller null }
-    sæt({ titel, ekstra = '', tal = null, ring = null }) {
+    // { titel, ekstra, tal: { tal, enhed } (eller en liste med op til to) eller null, ring: { navn, tal, før } eller null }.
+    // stille: En ny titel kommer ikke frem midt i scenen (fx elektronens fald i strengen og trappen, der følger af sig selv).
+    sæt({ titel, ekstra = '', tal = null, ring = null, stille = false }) {
       el.hidden = false;
       skriv(felt.titel, titel);
       skriv(felt.ekstra, ekstra);
@@ -70,7 +71,7 @@ export function lavSkilt(vindue) {
       const ny = `${titel}|${ekstra}`;
       if (ny !== nøgle) {
         nøgle = ny;
-        midt();
+        if (!stille) midt();
       }
     },
     // Delen er lukket: Næste gang kommer skiltet frem midt i scenen igen

@@ -1,0 +1,197 @@
+// Strengen i scenen "Strengen og trappen" (Kvantefysik forløb 2 "Atomets toner", PR T1): en lysende streng spændt
+// mellem en motor og en stolpe. Motoren ryster den venstre ende lidt op og ned, og strengen regnes som en rigtig streng
+// (bølgeligningen med lidt dæmpning, punkt for punkt i små trin), så den selv finder sin form: Ved de rigtige toner
+// svinger den sig op til en stor, rolig bølge med 1, 2 eller 3 buer, ved alle andre rokker den kun lidt. Modellen og
+// tallene står i js/data/kvante-toner.js (STRENG og forstærkning til testen). Gruppen har sine egne enheder: Strengen
+// går fra x = 0 (motorens arm) til x = LÆNGDE (stolpen) i højden y = 0, og js/kvante-toner.js stiller den i scenen.
+
+import * as THREE from 'three';
+import { blødTekstur } from '../kosmos/faelles.js';
+import { STRENG } from '../data/kvante-toner.js';
+
+export const LÆNGDE = 5.0; // strengens længde i scenen
+export const HØJDE = 3.0; // strengens laveste højde over bordet (stolpen og motorens søjle går ned til bordet)
+const N = STRENG.punkter;
+const DT = 0.0125; // strengens tidsskridt (i dens egne enheder, under h/c = 1/64, så regningen er stabil)
+const A = STRENG.motor * LÆNGDE; // motorens udsving i scenen
+const BÅND = 0.028; // strengens halve tykkelse
+const GLØD = 0.16; // gløden om strengen (halv bredde)
+
+export function lavStreng() {
+  const gruppe = new THREE.Group();
+  const y = new Float32Array(N + 1); // udsving i strengens enheder (længden 1)
+  const v = new Float32Array(N + 1);
+  let t = 1.5; // tonen i grundtoner
+  let fase = 0; // motorens fase (radianer)
+  let rest = 0;
+  let top = 0; // det største udsving for nylig (falder langsomt), og formen, da det var størst (til testen)
+  const form = new Float32Array(N + 1);
+  let højde = HØJDE; // strengens højde over bordet (højere på et smalt billede, sætHøjde)
+
+  // Stolpen til højre og motoren til venstre (en kasse på en søjle, et hjul, der drejer, og en arm, der går op og ned)
+  const metal = new THREE.MeshStandardMaterial({ color: 0x5a6789, roughness: 0.55, metalness: 0.3 });
+  const stolpe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, HØJDE + 0.12, 16), metal);
+  stolpe.position.set(LÆNGDE, -HØJDE / 2 + 0.06, 0);
+  const knop = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), metal);
+  knop.position.set(LÆNGDE, 0, 0);
+  const søjle = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, HØJDE - 0.3, 16), metal);
+  søjle.position.set(-0.42, -HØJDE / 2 - 0.15, 0);
+  const motor = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.5, 0.5), new THREE.MeshStandardMaterial({ color: 0x31406e, roughness: 0.5, metalness: 0.3 }));
+  motor.position.set(-0.42, -0.3, 0);
+  const hjul = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0x9fb2dd, roughness: 0.35, metalness: 0.5 }));
+  hjul.rotation.x = Math.PI / 2;
+  hjul.position.set(-0.42, -0.3, 0.27);
+  const prik = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.06, 10), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
+  prik.rotation.x = Math.PI / 2;
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.06), metal);
+  gruppe.add(stolpe, knop, søjle, motor, hjul, prik, arm);
+
+  // Strengen: et lysende bånd og en blød glød, der følger punkterne (faste x, nye y hvert billede)
+  const kerneMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.05, 0.8), side: THREE.DoubleSide });
+  const glødMat = new THREE.MeshBasicMaterial({ map: lavGlødTekstur(), color: new THREE.Color(1, 0.75, 0.35), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const kerne = lavBånd(BÅND, kerneMat);
+  const glød = lavBånd(GLØD, glødMat);
+  glød.mesh.renderOrder = 2;
+  gruppe.add(glød.mesh, kerne.mesh);
+  // Et lille skær ved motorens arm (der, hvor strengen bliver rystet)
+  const skær = new THREE.Sprite(new THREE.SpriteMaterial({ map: blødTekstur(), color: 0xffc070, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
+  skær.scale.setScalar(0.5);
+  gruppe.add(skær);
+
+  function lavBånd(halv, mat) {
+    const pos = new Float32Array((N + 1) * 2 * 3);
+    const uv = new Float32Array((N + 1) * 2 * 2);
+    const idx = [];
+    for (let i = 0; i <= N; i++) {
+      uv.set([i / N, 0, i / N, 1], i * 4);
+      if (i < N) {
+        const a = i * 2;
+        idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    return { mesh, pos, halv };
+  }
+
+  // Båndene følger strengen: hvert punkt får en top og en bund vinkelret på strengen (så en stejl bue ikke bliver tynd)
+  function tegn() {
+    const h = LÆNGDE / N;
+    for (const bånd of [kerne, glød]) {
+      const p = bånd.pos;
+      for (let i = 0; i <= N; i++) {
+        const yi = y[i] * LÆNGDE;
+        const hæld = ((y[Math.min(N, i + 1)] - y[Math.max(0, i - 1)]) * LÆNGDE) / (h * (i === 0 || i === N ? 1 : 2));
+        const l = Math.hypot(1, hæld);
+        const nx = (-hæld / l) * bånd.halv;
+        const ny = (1 / l) * bånd.halv;
+        const x = i * h;
+        p.set([x - nx, yi - ny, 0, x + nx, yi + ny, 0], i * 6);
+      }
+      bånd.mesh.geometry.attributes.position.needsUpdate = true;
+    }
+    hjul.rotation.y = fase;
+    prik.position.set(-0.42 + 0.12 * Math.cos(fase), -0.3 + 0.12 * Math.sin(fase), 0.31);
+    arm.position.set(0, y[0] * LÆNGDE - 0.17, 0);
+    skær.position.set(0, y[0] * LÆNGDE, 0.02);
+  }
+
+  // Strengen regnes frem i små trin (strengens tid = rigtig tid · STRENG.tid). Motoren: y(0) = a · sin(ωt), ω = π · tonen.
+  function opdater(dt) {
+    rest += Math.min(dt, 0.1) * STRENG.tid;
+    const h = 1 / N;
+    const c2 = 1 / (h * h);
+    const β2 = 2 * STRENG.dæmpning;
+    const ω = Math.PI * t;
+    const a = STRENG.motor;
+    while (rest >= DT) {
+      rest -= DT;
+      fase = (fase + ω * DT) % (2 * Math.PI);
+      y[0] = a * Math.sin(fase);
+      for (let i = 1; i < N; i++) v[i] += DT * (c2 * (y[i + 1] - 2 * y[i] + y[i - 1]) - β2 * v[i]);
+      for (let i = 1; i < N; i++) y[i] += DT * v[i];
+      top *= 0.995; // (falder til det halve på ca. et halvt sekund)
+      let m = 0;
+      for (let i = 1; i < N; i++) m = Math.max(m, Math.abs(y[i]));
+      if (m >= top) {
+        top = m;
+        form.set(y);
+      }
+    }
+    tegn();
+  }
+
+  // Det største udsving for nylig, i forhold til motorens (til testen). En stående bølge går gennem hvilestillingen to
+  // gange i hver svingning, så det er toppen over den seneste tid, ikke udsvinget i netop dette øjeblik.
+  const udsving = () => top / STRENG.motor;
+  // Antal steder (ud over enderne), hvor strengen står stille (knuder): fortegnsskift langs strengen i formen, da den
+  // svingede mest. Til testen: Ved 3 buer er der 2 knuder.
+  function knuder() {
+    if (top < 1e-6) return 0;
+    let skift = 0;
+    let fortegn = 0;
+    for (let i = 2; i < N - 1; i++) {
+      if (Math.abs(form[i]) < top * 0.08) continue;
+      const f = Math.sign(form[i]);
+      if (fortegn && f !== fortegn) skift++;
+      fortegn = f;
+    }
+    return skift;
+  }
+
+  tegn();
+  return {
+    gruppe,
+    sætTone(ny) { t = ny; },
+    tone: () => t,
+    opdater,
+    udsving,
+    knuder,
+    // Strengen i ro igen (Forfra)
+    nulstil() {
+      y.fill(0);
+      v.fill(0);
+      form.fill(0);
+      top = 0;
+      fase = 0;
+      rest = 0;
+      tegn();
+    },
+    // Punkter til mærkerne (i gruppens koordinater): motoren og strengens midte
+    punkt(hvad, ud) {
+      if (hvad === 'motor') return ud.set(-0.42, -0.62, 0.25);
+      return ud.set(LÆNGDE / 2, 0, 0);
+    },
+    // Højden over bordet: stolpen og motorens søjle bliver længere, så de stadig står på bordet (gruppens y sættes udefra)
+    sætHøjde(h) {
+      højde = h;
+      stolpe.scale.y = (h + 0.12) / (HØJDE + 0.12);
+      stolpe.position.y = -h / 2 + 0.06;
+      søjle.scale.y = (h - 0.3) / (HØJDE - 0.3);
+      søjle.position.y = -h / 2 - 0.15;
+    },
+    kasse: () => new THREE.Box3(new THREE.Vector3(-0.75, -højde, -0.3), new THREE.Vector3(LÆNGDE + 0.1, 0.5, 0.3)),
+  };
+}
+
+// En glød på tværs af båndet (lys i midten, gennemsigtig ude ved kanterne)
+let glødTekstur = null;
+function lavGlødTekstur() {
+  if (glødTekstur) return glødTekstur;
+  const c = document.createElement('canvas');
+  c.width = 4;
+  c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 64);
+  grad.addColorStop(0, 'rgba(255,255,255,0)');
+  grad.addColorStop(0.5, 'rgba(255,255,255,1)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 64);
+  glødTekstur = new THREE.CanvasTexture(c);
+  return glødTekstur;
+}

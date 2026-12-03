@@ -51,19 +51,8 @@ export function bølgelængde(slags, { fart = STANDARD.fart, farve = STANDARD.fa
 const elektronλ = (fart) => λ_ELEKTRON[0] + (λ_ELEKTRON[1] - λ_ELEKTRON[0]) * fart;
 export const nanometer = (farve) => Math.round(450 + 230 * farve);
 
-// Lysets farve for en bølgelængde i nm (til prikkerne), som [r, g, b] fra 0 til 1
-export function lysFarve(nm) {
-  const stop = [[450, [0.35, 0.45, 1]], [490, [0.2, 0.85, 1]], [530, [0.35, 1, 0.4]], [580, [1, 0.95, 0.25]], [620, [1, 0.55, 0.15]], [680, [1, 0.2, 0.15]]];
-  for (let i = 1; i < stop.length; i++) {
-    if (nm <= stop[i][0]) {
-      const [n0, c0] = stop[i - 1];
-      const [n1, c1] = stop[i];
-      const t = Math.max(0, (nm - n0) / (n1 - n0));
-      return c0.map((c, j) => c + (c1[j] - c) * t);
-    }
-  }
-  return stop[stop.length - 1][1];
-}
+// Lysets farve for en bølgelængde i nm (til prikkerne) står i den fælles js/data/lysfarve.js (også trappen og Lys)
+export { lysFarve } from './lysfarve.js';
 
 // Midten af hver åben sprække (z)
 export function åbneSprækker(sprækker, d) {
