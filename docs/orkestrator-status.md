@@ -1,10 +1,11 @@
 # Orkestratoren: status
 
-*Opdateret 3. december 2026 kl. ca. 09:45 UTC af orkestratoren session_01YQoBWLnqP3xFowqhAWr7Cc (overtog fra den anden konto, som er løbet tør). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 3. december 2026 kl. ca. 13:50 UTC af orkestratoren session_01YQoBWLnqP3xFowqhAWr7Cc ved skift til en ny orkestrator (konteksten var for lang). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Intet kører.** Senest merget: Begyndelsen, lynet og molekylernes navne (#554, 3. december, Opus høj, jeres go). Før det 2.-3. december: venus (#540), linket i knaldgassen (#542), Kvantefysik forløb 3 (#546, #548), Ild 2 (#547, #549), "Luk" i hjælpen (#551), planerne (#541, #543, #552).
-- **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go: (1) planen for Batteriet som tur ([prompt-batteri-tur.md](prompt-batteri-tur.md), prompten siger xhigh), (2) Ild 3 "Sluk den!", kun plan ([prompt-ild-3.md](prompt-ild-3.md)), (3) Kvantefysik forløb 2 T1-T3 ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8).
+- **Intet kører.** Senest merget 3. december: Begyndelsen, lynet (#554), planen for Batteriet som tur (#556, Opus xhigh, jeres svar "Go til dine anbefalinger": 4 trin, lilla tone ud, SF3 med nu) og Batteriet PR 1 "Køen i 3D og SF3" (#557). Før det 2.-3. december: #540-#552.
+- **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go: (1) **Batteriet PR 2 "turen"** (prompten i [plan-batteri-tur.md](plan-batteri-tur.md) afsnit 7, Opus høj), så PR 3 (laboratoriet), (2) Ild 3 "Sluk den!", kun plan ([prompt-ild-3.md](prompt-ild-3.md)), (3) Kvantefysik forløb 2 T1-T3 ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8).
+- **Røde tests på main (fra PR 1):** `ild` og `molekyler-forloeb` fejler også alene (under Åbne punkter). Kan blive en Småting-opgave.
 - **Effort:** høj, hvor xhigh ikke er nødvendig (xhigh koster ca. 15-27 $ pr. PR).
 - **Prøven med sønnen:** en Sonnet-session på den anden konto guider jer; svarene skrives i `proeven-svar-2026-12.md`. Status "prøve": Ild 2, Kvantefysik forløb 3, Begyndelsens lyn.
 - **Småting, der kan tages:** `docs/kode/tid.md` og `docs/kode/forloeb.md` er over 20 KB. "Massen bliver til energi" i Ordbogen og Einsteins opslag (Åbne punkter). BepiColombo efter 10. december.
