@@ -1,5 +1,6 @@
 # Tjekliste E. Ny animation, effekt eller fælles funktion
 
+- [ ] **Wow-runden** (stilguiden C1, jeres ønske 3. december 2026): Wow-øjeblikket er skrevet ned, der er skærmbilleder før og efter, og det er forbedret mindst én gang (lys, glød, partikler, kamera eller timing). Det holder budgettet i retning.md og ser stadig godt ud med `LAV_KVALITET` og `ROLIG`.
 - [ ] "Reducer bevægelse" (`ROLIG`) er respekteret: kamerature, lysglimt og blød rulning.
 - [ ] Pause: alt bevægeligt bruger `dt` og `tid`, som det får, og ikke `performance.now()`. Søg efter `performance.now`, når noget skal kunne sættes på pause. Det gælder også uret i en kort rejse eller fortælling med faser: Med uret på væggen springer et langsomt første billede (shaderne laves) en fase over (Rejsen ind i Solen, rettet 29. november 2026).
 - [ ] Grafik, der laves under brug (geometri, materiale, tekstur), bliver frigivet eller genbrugt.
