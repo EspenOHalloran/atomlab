@@ -1,5 +1,5 @@
 // Batteriet: opladning (konstant strøm → konstant spænding), afladning, elektron-kæden, afbryderen, opgaver og kortslutning,
-// guiden første gang, "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
+// "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
 // spændingsfaldet med grafen (SF1), "Hvorfor?"-kortet ved grafen og opgaven b-sag (SF2), og køen i 3D og beskyttelsen
 // under belastning (SF3, PR 1 af turen, 3. december 2026)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
@@ -13,17 +13,10 @@ page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') 
 await page.goto(`${ADRESSE}/?test`);
 await page.waitForTimeout(800);
 await page.evaluate(() => { location.hash = '#batteri'; }); // delen står ikke forrest i ringen
-// Guiden kommer første gang (vent på boblen, for under belastning kan skærmen være længe om at starte)
-await page.waitForSelector('.guide-boble:not(.skjult)', { timeout: 20000 }).catch(() => {});
+// Guiden er væk: Turen "Hvor kommer strømmen fra?" afløser den (tests/batteri-forloeb.mjs). Med ?test starter turen ikke selv
+await page.waitForFunction(() => atomlabTest.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
 await page.waitForTimeout(500);
-const boble = () => page.evaluate(() => { const b = document.querySelector('.guide-boble:not(.skjult)'); return b ? b.querySelector('.guide-titel').textContent : null; });
-tjek('guiden starter første gang', (await boble()) === 'Et batteri skåret igennem', await boble());
-tjek('"Næste skridt" er skjult under guiden', await page.evaluate(() => getComputedStyle(document.getElementById('batteriMission')).visibility === 'hidden'));
-await page.click('.guide-næste');
-await page.waitForTimeout(300);
-tjek('guiden peger på "Oplad"', (await boble()) === 'Lad det op');
-await page.click('.guide-spring');
-await page.waitForTimeout(300);
+tjek('ingen guide og ingen tur (med ?test)', !(await page.evaluate(() => document.querySelector('.guide-boble:not(.skjult)'))) && !(await page.evaluate(() => atomlabTest.batteri.forløb.kører())));
 tjek('"Næste skridt": lad batteriet op', (await page.evaluate(() => atomlabTest.batteri.mission())).includes('Oplad'), await page.evaluate(() => atomlabTest.batteri.mission()));
 tjek('opgaverne er foldet sammen', await page.evaluate(() => !document.querySelector('[data-lag="batteri-opgaver"]').open && /af 6 ★/.test(document.getElementById('batteriOpgaveTal').textContent)));
 tjek('navnet: lithium-ion-batteri', /lithium-ion-batteri/.test(await page.textContent('#batteri .system-status')));

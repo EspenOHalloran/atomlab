@@ -509,6 +509,13 @@ export const ORDBOG = [
     former: ['indre modstand'],
     tekst: 'Det, der gør det svært for strømmen at komme gennem selve batteriet. Den koster lidt spænding, når batteriet arbejder, og den tabte energi bliver til varme.',
   },
+  // Batteriet, turen "Hvor kommer strømmen fra?" (3. december 2026, docs/plan-batteri-tur.md afsnit 8c). 1 V = 1 J pr.
+  // coulomb (SI): energien pr. ladning. "Skubber" er forenklingen, og den præcise sætning står bagefter
+  {
+    id: 'spaending', ord: 'Spænding',
+    former: ['spænding', 'spændingen', 'spændinger'],
+    tekst: 'Hvor hårdt et batteri skubber på elektronerne i ledningen. Den måles i volt (V). Mere præcist er det, hvor meget energi hver elektron får med sig på vejen rundt.',
+  },
   {
     id: 'lysaar', ord: 'Lysår',
     former: ['lysår', 'lysåret'],

@@ -162,17 +162,17 @@ export const OPGAVER_BATTERI = [
     fakta: 'Fuldt opladet er en LiPo-celle 4,2 V. Til sidst skifter laderen til konstant spænding, så strømmen falder, og cellen ikke bliver overladet.',
   },
   {
-    id: 'b-lampe', titel: 'Få lampen til at lyse med batteriet', tip: 'Lad batteriet lidt op, og tryk så "Aflad".',
+    id: 'b-lampe', titel: 'Få lampen til at lyse med batteriet', tip: 'Lad batteriet lidt op, og tryk så "Tænd lampen".',
     fakta: 'Elektronerne laver arbejde, når de løber gennem lampen. Det er den energi, du gemte, da du ladede batteriet op.',
   },
   {
     // Batteriet SF2 (docs/plan-batteri-spaendingsfald.md): løses, når køen er faldet til under halvdelen efter en afladning
-    // på mindst 1 A i mindst 5 s, og man selv har trykket Pause (ikke når beskyttelsen slår fra ved 0 %)
-    id: 'b-sag', titel: 'Se spændingen komme igen', tip: 'Aflad på Hurtig, og tryk så Pause. Se tallet og grafen.',
+    // på mindst 1 A i mindst 5 s, og man selv har trykket Sluk (eller turens trin 4) (ikke når beskyttelsen slår fra ved 0 %)
+    id: 'b-sag', titel: 'Se spændingen komme igen', tip: 'Tænd lampen på Hurtig, og tryk så Sluk. Se tallet og grafen.',
     fakta: 'Spændingen springer lidt op med det samme og kryber så videre op, mens ionerne fordeler sig igen.',
   },
   {
-    id: 'b-tom', titel: 'Aflad batteriet, til beskyttelsen slår fra', tip: 'Aflad, til spændingen når 3,0 V.',
+    id: 'b-tom', titel: 'Aflad batteriet, til beskyttelsen slår fra', tip: 'Tænd lampen, og lad den lyse, til spændingen når 3,0 V.',
     fakta: 'Beskyttelsen måler spændingen, mens batteriet arbejder. Med stor strøm falder spændingen mere, så den når 3,0 V, lidt før batteriet er helt tomt. Efter en pause kryber spændingen op igen, og batteriet kan give lidt mere med lille strøm. Går en celle meget længere ned end 3 V, kan kobberet i den begynde at opløses, og cellen tager skade.',
   },
   {

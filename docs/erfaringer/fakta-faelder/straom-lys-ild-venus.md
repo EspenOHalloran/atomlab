@@ -63,3 +63,4 @@
 - "Magellan kortlagde Venus 1990-1994." Radarkortet blev lavet 1990-1992 (98 %). Sonden blev ved til 1994. Og krateret, der voksede i 1991, er en åbning på Maat Mons' side, ikke toppen.
 - "Venus er varm, fordi den får meget sollys." Skyerne kaster så meget tilbage, at Venus optager mindre solvarme end Jorden (NSSDC: 226,6 K mod 254,0 K uden drivhuseffekt). Hele varmen skyldes luften.
 - "Linsedækslet lå under Venera 13's målearm." Det var Venera 14 (fra hukommelsen, slås op før brug).
+- "Lithium vil meget gerne af med sin elektron, derfor giver batteriet høj spænding" (udkastet til opsamlingen i Batteriets tur, 3. december 2026). For et frit atom koster det energi (ca. 5,4 eV, samme fælde som natrium og chlor i [generelt.md](generelt.md)). Spændingen kommer af, at lithium sidder meget bedre i metaloxidet end i grafitten. Skriv cellespændingen (ca. 3,7 V mod 1,2-2 V) i stedet.
