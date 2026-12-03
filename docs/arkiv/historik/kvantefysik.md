@@ -1,6 +1,10 @@
 # Historik: Kvantefysik
 
-Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 2. december 2026 (efter B2):
+Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 3. december 2026 (efter T1):
+
+**B2 turen "Gennem bakken" (2. december 2026, Opus xhigh, koden i [kode/kvante-2.md](../../kode/kvante-2.md)):** Fire trin: Kuglen kommer aldrig over, nogle få protoner dukker op bag bakken, en dobbelt så tyk bakke (træk i kanten ved den gule ring) giver ingen af 100, og i Solens bakke (træk linjen op til 15 mio. °C) kommer ingen over, men nogle slipper igennem og smelter sammen. Turen starter selv første gang, man åbner bakken, og "↻ Tur" har begge ture. Links fra Stjerneovnens kort og Ordbogen. **Tallene:** Schrödingers ligning for spillets bakke giver protonen ca. 1 ud af 10 (spillet 1 ud af 20) og elektronen 99,8 % (spillet 93 %), så turen siger kun tal "i spillet", og "Ærligt talt" siger de nøjagtige. Faktatjek i [faktatjek-bakken.md](../../fakta-kvantefysik/faktatjek-bakken.md). Test `kvante-bakken` (10 tjek). Valgene står i planens "Status".
+
+Flyttet 2. december 2026 (efter B2):
 
 **B1 "Bakken" (2. december 2026, Opus xhigh, koden i [kode/kvante-2.md](../kode/kvante-2.md)):** Listen øverst i venstre panel skifter mellem bænken og bakken (en toning). Bakken: en skinne set fra siden med en glat bakke af glas, affyreren og fangeren "Tilbage" til venstre og "Igennem" til højre, og en stiplet linje "Så højt kan den nå". Kuglen triller op til linjen og vender. Protonen og elektronen er en bølge, der bliver svagere inde i bakken og deler sig. Fangernes skærme lyser lige så stærkt, som chancen er, og så tændes én prik i den ene. Spillets tal: protonen ca. 1 ud af 20, dobbelt så tyk bakke ca. 1 ud af 400, elektronen næsten altid. Laboratoriet: kugle, proton eller elektron, bakkens tykkelse og højde og "Vis bølgen". Højre panel med chancen og fire kort. Faktatjek i [faktatjek-bakken.md](../fakta-kvantefysik/faktatjek-bakken.md). Testen `kvante-bakke` (10 tjek). Valgene står i planens "Status".
 

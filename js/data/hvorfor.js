@@ -440,4 +440,25 @@ export const HVORFOR = {
     svar: 'Det diskuterer fysikerne stadig, for en bølge er ikke ét bestemt sted. I 2020 målte forskere, hvor længe meget kolde atomer var inde i en bakke af laserlys: under en tusindedel sekund.\n\nNogle målinger ser ud, som om toppen af bølgen kommer hurtigere igennem, end lyset kunne. Men på den måde kan man ikke sende en besked hurtigere end lyset.',
     nørd: 'Atomerne var rubidium, kølet ned til næsten det absolutte nulpunkt, og bakken af lys var ca. 1,3 mikrometer tyk. Forskerne brugte atomernes egen lille magnet som et ur, der kun drejer, mens atomet er inde i bakken.',
   },
+  // Kvantefysik, strengen og trappen (forløb 2 "Atomets toner", T1). Faktatjek: docs/fakta-kvantefysik/faktatjek-toner.md
+  tonerHvordan: {
+    spørgsmål: 'Hvordan ved vi det?',
+    svar: 'I 1913 bestemte Niels Bohr, at elektronen i hydrogen kun kan have bestemte energier, og at lyset kommer, når den springer mellem dem. Det passede præcis med hydrogens farver, men han kunne ikke forklare hvorfor.\n\nForklaringen kom i 1925-26 fra Werner Heisenberg og Erwin Schrödinger: Elektronen er en bølge, der er spærret inde, og den kan kun have bestemte former. I 1986 så forskere for første gang ét enkelt atom springe: En fanget ion lyste og holdt pludselig pauser.',
+    nørd: 'Bohrs regel giver hydrogens trin som −13,6 eV/n², hvor n er trinets nummer, og eV (elektronvolt) er en lille enhed for energi. Faldet fra trin 3 til 2 giver 1,9 eV, og det er lys med bølgelængden 656 nm. Schrödingers ligning giver de samme trin uden Bohrs regel. Ionerne i 1986 var barium og kviksølv.',
+  },
+  tonerTid: {
+    spørgsmål: 'Sker springet på ingen tid?',
+    svar: 'Nej. I 2019 fulgte forskere ved Yale University i USA et spring i et kunstigt atom, mens det skete. De kunne se, når et spring var på vej, og endda vende det om undervejs.\n\nMen hvornår et spring begynder, er stadig tilfældigt. Det kan ingen forudsige.',
+    nørd: 'Det kunstige atom var et lille kredsløb af superledere (metaller, der leder strøm helt uden modstand), kølet ned til 0,015 grader over det absolutte nulpunkt. Det har energitrin ligesom et rigtigt atom. Forsøget står i Nature fra juni 2019 (Minev m.fl.).',
+  },
+  tonerNatrium: {
+    spørgsmål: 'Hvorfor har natrium andre farver?',
+    svar: 'Natrium har 11 protoner i kernen og 11 elektroner, så dens trin ligger andre steder end hydrogens. Når dens yderste elektron falder mellem to af trinene, sender den gult lys ud.\n\nHvert grundstof har sine egne trin og derfor sine egne farver. Derfor lyser gamle gadelamper med natrium gult.',
+    nørd: 'Natriums gule lys er to farver tæt sammen, 589,0 og 589,6 nm. Elektronen falder fra 3p til 3s, altså inden for den samme skal. Kun i hydrogen er trinene og skallerne det samme.',
+  },
+  tonerUr: {
+    spørgsmål: 'Hvad er et atomur?',
+    svar: 'Et atomur tæller svingningerne i de mikrobølger, der passer præcis til et spring mellem to trin i cæsium. Siden 1967 er ét sekund bestemt som 9.192.631.770 af de svingninger.\n\nAlle cæsiumatomer er ens, så urene går ens over hele verden. GPS i en telefon virker, fordi satellitterne har atomure om bord.',
+    nørd: 'De to trin ligger meget tæt: Springet er ca. 50.000 gange mindre end springet fra trin 3 til 2 i hydrogen. I dag findes ure, der er endnu mere præcise. De bruger lys i stedet for mikrobølger, fx fra strontium, og en dag kan de give sekundet en ny definition.',
+  },
 };
