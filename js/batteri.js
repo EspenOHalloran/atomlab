@@ -10,7 +10,8 @@ import * as fremgang from './fremgang.js';
 import { lyd } from './lyd.js';
 import { visBesked } from './beskeder.js';
 import { forfraKnap } from './forfra.js';
-import { visLag, lavNæsteSkridt, lukHvorfor } from './lag.js';
+import { lavNæsteSkridt, lukHvorfor } from './lag.js';
+import { øvelse } from './paneler.js';
 import { startForløb, stopForløb, starterSelv, forløbFase, forløbRørt, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
 import { tagVentForløb } from './gaa.js';
 import { hentSkærm } from './skaerme.js';
@@ -75,7 +76,7 @@ let varme = 0; // 0..1
 let nåle = []; // lithium-nåle (dendritter): { x, y, længde }
 let død = false;
 let afladet = 0; // overførsler i afladning (til lampe-opgaven)
-let forklaringVist = null; // den tilstand, forklaringen i panelet er skrevet til
+let sætningVist = null; // den sætning, der står under titlen i højre panel
 let liMesh = null;
 let elektronPunkter = null; // elektron-kæden i ledningen
 let kædeAntal = 0;
@@ -433,6 +434,7 @@ export function startBatteri() {
 export function stopBatteri() {
   stopForløb(); // kalder DEL.slut
   aktiv = false;
+  øvelse('batteri', false);
   if (demo) {
     demo = null;
     tidsFaktor = 1;
@@ -488,10 +490,11 @@ function lavPanel() {
 function næsteSkridt() {
   const mangler = (id) => !fremgang.erLøst(id);
   if (mangler('b-fuld')) return { tekst: 'Tryk "Oplad", og lad batteriet helt op', vis: true };
-  if (mangler('b-lampe')) return { tekst: 'Tryk "Tænd lampen", og få lampen til at lyse', vis: true };
+  // "Vis mig" lader op i slowmotion, så den står kun ved opgaven, der handler om at lade op (A8: den gør handlingen for én)
+  if (mangler('b-lampe')) return { tekst: 'Tryk "Tænd lampen", og få lampen til at lyse', vis: false };
   if (mangler('b-sag')) return { tekst: 'Tænd lampen på "Hurtig", og tryk så "Sluk". Se spændingen komme igen', vis: false };
-  if (mangler('b-tom')) return { tekst: 'Aflad batteriet, til beskyttelsen slår fra ved 3,0 V', vis: true };
-  if (mangler('b-hurtig')) return { tekst: 'Vælg "Hurtig", lad op, og hold øje med varmen', vis: true };
+  if (mangler('b-tom')) return { tekst: 'Aflad batteriet, til beskyttelsen slår fra ved 3,0 V', vis: false };
+  if (mangler('b-hurtig')) return { tekst: 'Vælg "Hurtig", lad op, og hold øje med varmen', vis: false };
   if (mangler('b-overlad')) return { tekst: 'Slå "Snyd laderen" til, og lad videre efter 100 %', vis: false };
   return { tekst: 'Alle opgaver er klaret ★ Prøv Reaktoren eller Kosmos', vis: false };
 }
@@ -562,15 +565,13 @@ function løs(id) {
   opdaterMission();
 }
 
-const FORKLARING_KORT = {
+// Højre panel: én kort sætning under titlen (Mindre på skærmen, docs/plan-batteri-tur.md afsnit 5). De lange forklaringer
+// står i "Vil du vide mere?" i index.html, og de folder sig ikke ud af sig selv
+const SÆTNING = {
   oplad: 'Laderen pumper lithium over i grafitten.',
   aflad: 'Lithium løber tilbage, og lampen lyser.',
   pause: 'Intet kan komme rundt, så energien bliver.',
-};
-const FORKLARING = {
-  oplad: ['Opladning', 'Laderen er en pumpe. Den trækker elektroner (de lyseblå prikker) ud af metaloxidet og skubber dem gennem ledningen over i grafitten. Så bliver grafitten minusladet og trækker i de plusladede lithium-ioner (Li⁺). De svømmer den korte vej gennem elektrolytten og møder elektronerne i grafitten: én ion for hver elektron. Lithium vil helst sidde i metaloxidet, så det kræver energi at tvinge det over i grafitten, ligesom at pumpe vand op i et højt bassin. Den energi er nu gemt.'],
-  aflad: ['Afladning', 'Nu vil lithium tilbage til metaloxidet, ligesom vand, der løber ned ad bakken. Men lithium må dele sig på turen: Ionen (Li⁺) svømmer den korte vej gennem elektrolytten. Elektronen kan ikke komme gennem elektrolytten, så den må tage den lange vej gennem ledningen og lampen. Det er den tur, der får lampen til at lyse. I metaloxidet mødes de igen. Når alt lithium er tilbage, er batteriet tomt.'],
-  pause: ['Batteriet hviler', 'Afbryderen er slukket, så elektronerne i ledningen kan ikke komme rundt. Og elektrolytten lukker kun ioner igennem, ikke elektroner. Når elektronerne ikke kan komme over, kan ionerne heller ikke. Derfor kan et batteri holde på energien i lang tid.'],
+  død: 'En lithium-nål stak hul i skillevæggen.',
 };
 
 // Hvor stor strøm (i ampere) skal der løbe nu, og er laderen nået til konstant spænding (cv)?
@@ -628,15 +629,11 @@ function opdaterPanel() {
     else fase = `Konstant strøm (${tal(hastighed, 1)} A)`;
   } else if (tilstand === 'aflad') fase = a <= 0 ? 'Beskyttelsen har slukket (3,0 V)' : 'Aflader gennem lampen';
   $('batteriFase').textContent = fase;
-  // Kun når teksten skifter (ellers bliver ordforklaringerne i den lavet om fire gange i sekundet)
-  if (forklaringVist !== tilstand) {
-    const først = forklaringVist === null;
-    forklaringVist = tilstand;
-    const [titel, tekst] = FORKLARING[tilstand];
-    $('batteriForklaringTitel').textContent = titel;
-    $('batteriForklaringKort').textContent = FORKLARING_KORT[tilstand];
-    $('batteriForklaring').textContent = tekst;
-    if (!først) visLag('batteri-nu'); // når man selv har trykket, folder forklaringen sig ud
+  // Kun når sætningen skifter (ellers bliver ordforklaringerne i den lavet om fire gange i sekundet)
+  const sætning = SÆTNING[død ? 'død' : tilstand];
+  if (sætningVist !== sætning) {
+    sætningVist = sætning;
+    $('batteriTekst').textContent = sætning;
   }
   opdaterMission();
   opdaterGraf();
@@ -951,6 +948,9 @@ function opdater(dt) {
   // Trin 4: Tiden står stille, så længe man gætter (klodsen sætter fasen lige efter trinets start, så det første billede
   // ser allerede 'gæt'). Et gæt eller et tryk på "Sluk" sætter den i gang
   if (frys && forløbFase() !== 'gæt') frys = false;
+  // Mens ionerne flytter sig (der løber strøm), står højre panel tonet ned, og belønningerne venter (stilguiden B19).
+  // Ikke i turen (panelerne er væk). Kun et skift gør noget i paneler.js
+  øvelse('batteri', !turTrin && strøm > 0.04);
   // Trin 3 under Så: Tiden står også stille, så køen står fremme, mens man læser (på Hurtig ville beskyttelsen ellers
   // slukke lampen efter ca. 6 s, midt i forklaringen)
   if (frys || (turTrin === 'haardt' && forløbFase() === 'så')) {
@@ -1396,6 +1396,8 @@ export function testAdgang() {
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
     tilstand: (t) => { tilstand = t; },
+    // Højre panel (Mindre på skærmen, PR 3): titlen, sætningen, og om panelet er tonet ned under en øvelse
+    panel: () => ({ titel: $('batteriFase').textContent, tekst: $('batteriTekst').textContent, tonet: $('batteri').classList.contains('højre-tonet') }),
     mission: () => $('batteriMissionTekst').textContent,
     gitter: () => rod.children.filter((o) => o.isInstancedMesh || o.isGroup).map((o) => (o.isGroup ? o.userData.antal ?? 0 : o.count)).filter((n) => n > 50),
     demo: () => Boolean(demo),

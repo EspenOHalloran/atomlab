@@ -1262,18 +1262,22 @@
         <button class="knap lille ikon knap-fuldskaerm" title="Fuld skærm"></button>
       </div>
     </header>
-    <aside class="panel side-panel venstre-panel">
-      <h4 class="panel-overskrift">Hvad skal batteriet?</h4>
-      <div class="valg-række">
-        <button class="chip filter" data-batteri-tilstand="oplad">⚡ Oplad</button>
-        <button class="chip filter" data-batteri-tilstand="aflad">💡 Tænd lampen</button>
-        <button class="chip filter" data-batteri-tilstand="pause">⏹ Sluk</button>
+    <aside class="panel side-panel venstre-panel batteri-styr">
+      <div class="batteri-gruppe">
+        <h4 class="panel-overskrift">Hvad skal batteriet?</h4>
+        <div class="batteri-valg tilstand" role="group" aria-label="Hvad skal batteriet?">
+          <button class="knap lille svag" data-batteri-tilstand="oplad"><svg class="batteri-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg>Oplad</button>
+          <button class="knap lille svag" data-batteri-tilstand="aflad"><svg class="batteri-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v1.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Tænd lampen</button>
+          <button class="knap lille svag" data-batteri-tilstand="pause"><svg class="batteri-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></svg>Sluk</button>
+        </div>
       </div>
-      <h4 class="panel-overskrift">Hastighed</h4>
-      <div class="valg-række">
-        <button class="chip filter" data-batteri-fart="0.5">Langsom</button>
-        <button class="chip filter" data-batteri-fart="1">Normal</button>
-        <button class="chip filter" data-batteri-fart="2">Hurtig</button>
+      <div class="batteri-gruppe">
+        <h4 class="panel-overskrift">Hastighed</h4>
+        <div class="batteri-valg" role="group" aria-label="Hastighed">
+          <button class="knap lille svag" data-batteri-fart="0.5">Langsom</button>
+          <button class="knap lille svag" data-batteri-fart="1">Normal</button>
+          <button class="knap lille svag" data-batteri-fart="2">Hurtig</button>
+        </div>
       </div>
       <button class="kontakt løs fare" id="batteriSnyd">Snyd laderen (farligt!)</button>
       <button class="knap lille svag" id="batteriNyt">Nyt batteri</button>
@@ -1294,62 +1298,61 @@
         <button class="knap lille mission-vis" id="batteriVisMig">▶ Vis mig</button>
       </div>
       <ul class="batteri-farver" aria-label="Farverne">
-        <li><span class="farveprik" style="background:#b79bff"></span>Li⁺</li>
-        <li><span class="farveprik" style="background:#6ff3ff"></span>e⁻</li>
-        <li><span class="farveprik" style="background:#6a7080"></span>carbon</li>
-        <li><span class="farveprik" style="background:#3a6fd8"></span>kobolt</li>
-        <li><span class="farveprik" style="background:#d84a3a"></span>oxygen</li>
+        <li><span class="farveprik" style="background:#b79bff"></span>Li⁺ lithium-ion</li>
+        <li><span class="farveprik" style="background:#6ff3ff"></span>e⁻ elektron</li>
       </ul>
     </div>
-    <aside class="panel side-panel højre-panel">
+    <!-- Højre panel efter Ilds skabelon (Mindre på skærmen, docs/plan-batteri-tur.md afsnit 5): titel, én sætning, to tal,
+         to bjælker, to spørgsmål og så "Vil du vide mere?" og "Ærligt talt" (lukkede) -->
+    <aside class="panel side-panel højre-panel batteri-info">
+      <h3 class="liv-titel" id="batteriFase"></h3>
+      <p class="liv-tekst" id="batteriTekst"></p>
       <div class="batteri-tal">
         <div><span>Spænding</span><strong id="batteriSpænding">3,00 V</strong></div>
         <div><span>Strøm</span><strong id="batteriStrøm">0,0 A</strong></div>
       </div>
       <div class="fremskridt stor" id="batteriLadning"><div></div><span id="batteriProcent">0 % opladet</span></div>
-      <small class="batteri-fase" id="batteriFase"></small>
-      <div class="effekt-boks">
-        <span>Varme <small id="batteriVarmeTekst"></small> <button class="hvorfor" data-hvorfor="batterivarme">Hvorfor?</button></span>
+      <div class="batteri-varme">
+        <span>Varme <small id="batteriVarmeTekst"></small></span>
         <div class="fremskridt varme" id="batteriVarme"><div></div></div>
       </div>
-      <details class="seneste-boks forklaring-batteri lag-boks" data-lag="batteri-nu" id="batteriForklaringBoks">
-        <summary><strong id="batteriForklaringTitel"></strong><span class="lag-kort" id="batteriForklaringKort"></span></summary>
-        <div id="batteriForklaring"></div>
+      <div class="liv-hvorfor">
+        <button class="hvorfor" data-hvorfor="batterivarme">Hvorfor bliver batteriet varmt?</button>
+        <button class="hvorfor" data-hvorfor="batteriomvej">Hvorfor flytter både ioner og elektroner?</button>
+      </div>
+      <details class="forklaring-boks lag-boks lag-mere" data-lag="batteri-mere" name="batteri-lag">
+        <summary><strong>Vil du vide mere?</strong></summary>
+        <p><strong>Opladning:</strong> Laderen er en pumpe. Den skubber elektroner fra metaloxidet gennem ledningen over i grafitten, og lithium-ionerne følger efter gennem elektrolytten. Lithium vil helst sidde i metaloxidet, så det kræver energi at tvinge det over, ligesom at pumpe vand op i et højt bassin. Laderen lader først med <em>konstant strøm</em>. Når spændingen når 4,2 V, skifter den til <em>konstant spænding</em>, og strømmen falder langsomt, til cellen er fuld.</p>
+        <p><strong>Afladning:</strong> Nu løber lithium tilbage til metaloxidet, ligesom vand ned ad en bakke, og elektronernes omvej gennem lampen får den til at lyse. En celle er ca. 4,2 V, når den er fuld, 3,7 V i gennemsnit og ca. 3,0 V, når den er tom.</p>
+        <p><strong>Når batteriet hviler:</strong> Afbryderen er slukket, så elektronerne kan ikke komme rundt. Og når elektronerne ikke kan komme over, kan ionerne heller ikke. Derfor kan et batteri holde på energien i lang tid.</p>
+        <p><strong>I ledningen:</strong> En metalledning er hele tiden fuld af frie elektroner. Når batteriet skubber, flytter hele rækken sig på én gang, ligesom vandet i en haveslange, der allerede er fuld. Hver elektron kryber langsommere end en snegl (typisk under en millimeter i sekundet), men skubbet når frem næsten med lysets fart. Man siger, at strømmen løber fra plus til minus uden om batteriet, men elektronerne løber den modsatte vej. Det er en gammel aftale fra før man kendte elektronen.</p>
+        <p><strong>Hvor meget energi?</strong> Strømmen måles i ampere (A): 1 A er ca. 6 milliarder milliarder elektroner i sekundet. Cellen her er en lille LiPo-celle på 1.000 mAh (som i en lille drone) og gemmer ca. 3,7 Wh (watt-timer). Det kan få en LED-pære på 1 watt til at lyse i næsten 4 timer. En mobil har 4-5 gange så meget. Et elbil-batteri (ca. 60 kWh) rummer lige så meget som 3.000-4.000 mobilopladninger. 1 kg batteri rummer omtrent lige så meget energi som 30 gram kul, men et batteri kan lades op hundredvis af gange, og det forurener ikke, mens det bruges.</p>
+        <p><strong>LiPo eller Li-ion?</strong> Batteriet her er et LiPo-batteri (lithium-polymer): en slags lithium-ion-batteri, hvor cellen sidder i en blød pose i stedet for en hård metaldåse, og mange telefoner har sådan et. Kemien indeni er den samme. Ordet "polymer" betød oprindelig, at elektrolytten var en slags plast, men i de fleste LiPo-batterier i dag er den flydende eller en gel. Elbiler bruger ofte andre metaloxider end kobolt.</p>
+        <p><strong>Grafit og metaloxid:</strong> Grafit er lag af carbonatomer i sekskanter på en tynd kobberfolie. Metaloxidet (her lithium-kobolt-oxid) er en krystal på en tynd aluminiumsfolie, hvor hvert lag er kobolt mellem to lag oxygen. Lithium gemmer sig mellem lagene. Skillevæggen er en tynd, porøs plast, der forhindrer de to sider i at røre hinanden.</p>
+        <p><strong>Pas på:</strong> Overlader man (over 4,2 V), eller lader man for hurtigt eller i kulde, kan lithium sætte sig som metal-nåle (dendritter). De kan stikke hul i skillevæggen og give kortslutning, varme og brand. Aflader man for dybt, kan kobberet opløses, og cellen tager skade. Derfor har mange LiPo-batterier (fx i telefoner) et lille beskyttelseskredsløb, og gode ladere stopper ved 4,2 V.</p>
+        <blockquote class="citat lille" data-citat="faraday"></blockquote>
       </details>
-      <details class="forklaring-boks lag-boks" data-lag="batteri-hvorfor">
-        <summary><strong>Hvorfor flytter både ioner og elektroner?</strong><span class="lag-kort">Elektrolytten lukker kun ioner igennem.</span></summary>
-        <p>Et lithiumatom er en lithium-ion (Li⁺) plus én elektron. Batteriet gemmer energi ved at flytte lithium fra den ene side til den anden. Men elektrolytten i midten lukker kun ioner igennem, ikke elektroner. Derfor må lithium dele sig på turen: Ionen tager den korte vej gennem elektrolytten, og elektronen tager den lange vej gennem ledningen. På den anden side mødes de igen.</p>
-        <p>De to følges ad: Kunne ionerne flytte sig alene, ville den ene side hurtigt blive plusladet og skubbe de næste ioner tilbage. Derfor flytter der lige så mange elektroner som ioner.</p>
-        <p><b>Hele tricket:</b> Elektronernes omvej gennem ledningen er den strøm, vi bruger. Sætter man en lampe på vejen, må elektronerne gå igennem den.</p>
+      <details class="forklaring-boks lag-boks" data-lag="batteri-ærligt" name="batteri-lag">
+        <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <p>I et rigtigt batteri flytter over 10.000 milliarder milliarder lithium-ioner sig, hver gang det lades op. Her viser vi 24, og i ledningen er der langt flere elektroner, end der er prikker. I en rigtig ledning kryber elektronerne også meget langsommere, end de gør her.</p>
+        <p>Atomerne i grafitten og metaloxidet er tegnet meget større og med større afstand end i virkeligheden. De grå kugler er carbon, de blå kobolt og de røde oxygen.</p>
+        <p>Inde i grafitten og metaloxidet sidder lithium som en ion, mens elektronen bliver i materialet lige omkring den. Men de hører sammen, ligesom i et atom.</p>
+        <p>Køen ved forsiden er tegnet med ionerne selv. Ionerne i elektrolytten fordeler sig også skævt, når batteriet arbejder, men det tegnes ikke.</p>
       </details>
-      <details class="forklaring-boks lag-boks" data-lag="batteri-energi">
-        <summary><strong>Hvor meget energi?</strong><span class="lag-kort">Cellen her gemmer ca. 3,7 Wh.</span></summary>
-        <p>Cellen her er på 1.000 mAh og gemmer ca. 3,7 Wh (watt-timer). Det kan få en LED-pære på 1 watt til at lyse i næsten 4 timer.</p>
-        <p>En mobil har 4-5 gange så meget. Et elbil-batteri (ca. 60 kWh) rummer lige så meget som 3.000-4.000 mobilopladninger.</p>
-        <p>Til sammenligning: 1 kg batteri rummer omtrent lige så meget energi som 30 gram kul. Til gengæld kan et batteri lades op hundredvis af gange, og det forurener ikke, mens det bruges.</p>
-      </details>
-      <blockquote class="citat lille" data-citat="faraday"></blockquote>
     </aside>
   </section>
 
   <div class="overlag skjult" id="hjælpBatteri" role="dialog" aria-label="Hjælp til Batteriet">
     <div class="dialog">
-      <header><h3>Sådan virker et lithium-ion-batteri</h3><button class="knap lille luk" data-luk>Luk</button></header>
+      <header><h3>Batteriet</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <div class="hjælp-indhold">
-        <p>Et <strong>lithium-ion-batteri</strong> gemmer energi ved at flytte lithium fra den ene side til den anden. Det er den slags, der sidder i telefoner, bærbare computere og elbiler.</p>
-        <p><strong>LiPo eller Li-ion?</strong> Det, du ser her, er et <strong>LiPo-batteri</strong> (lithium-polymer). Det er en slags lithium-ion-batteri, hvor cellen sidder i en blød pose i stedet for en hård metaldåse, og mange telefoner har sådan et. Kemien indeni er den samme: lithium, der vandrer mellem grafit og et metaloxid. Ordet "polymer" betød oprindelig, at elektrolytten var en slags plast, men i de fleste LiPo-batterier i dag er den flydende eller en gel. Elbiler bruger ofte andre metaloxider end kobolt.</p>
-        <p><strong>To parkeringspladser til lithium:</strong> På minussiden er der <em>grafit</em> (lag af carbon) på en tynd kobberfolie. På plussiden er der et <em>metaloxid</em> (her lithium-kobolt-oxid) på en tynd aluminiumsfolie. Imellem dem er en <em>elektrolyt</em> og en tynd, porøs <em>skillevæg</em> af plast, der forhindrer de to sider i at røre hinanden.</p>
-        <p><strong>Hvorfor vandrer både ioner og elektroner?</strong> Batteriet gemmer energi ved at flytte lithium fra den ene side til den anden. Et lithiumatom er en lithium-ion (Li⁺) plus én elektron. Men elektrolytten i midten lukker kun ioner igennem. Derfor må lithium dele sig på turen: Ionen svømmer den korte vej gennem elektrolytten, og elektronen går den lange vej gennem ledningen. På den anden side mødes de igen. Tænk på to venner, der skal over en flod: Den ene kan svømme lige over. Den anden kan ikke svømme og må gå over en bro længere nede ad floden. Lampen står på broen. De to følges ad, fordi plus og minus skal passe: Kunne ionerne flytte sig alene, ville den ene side hurtigt blive plusladet og skubbe de næste ioner tilbage.</p>
-        <p><strong>Opladning:</strong> Laderen pumper elektroner fra plussiden gennem ledningen over til minussiden. Minussiden bliver minusladet og trækker i lithium-ionerne (Li⁺), som følger efter gennem elektrolytten og sætter sig mellem grafitlagene. Energien er gemt, fordi lithium helst vil sidde i metaloxidet. Laderen lader først med <em>konstant strøm</em>. Når spændingen når 4,2 V, skifter den til <em>konstant spænding</em>, og strømmen falder langsomt, indtil cellen er fuld.</p>
-        <p><strong>Afladning:</strong> Lithium vil tilbage til metaloxidet. Ionerne svømmer gennem elektrolytten, og elektronerne løber udenom gennem ledningen og fx en motor eller en lampe. En celle er ca. 4,2 V, når den er fuld, 3,7 V i gennemsnit og ca. 3,0 V, når den er tom.</p>
-        <p><strong>Hvad løber i ledningen?</strong> En metalledning er fuld af frie elektroner hele tiden. Når laderen eller batteriet skubber, flytter hele rækken sig på én gang, ligesom vandet i en haveslange, der allerede er fuld. Hver elektron kryber faktisk langsommere end en snegl (typisk under en millimeter i sekundet), men skubbet når frem næsten med lysets fart. Derfor tænder lampen med det samme. Når en Li⁺ forlader den ene side, hopper en elektron ud i metalfolien, og når den lander på den anden side, hopper en elektron ind og møder den.</p>
-        <p><strong>Strøm og effekt:</strong> Strømmen måles i ampere (A). 1 A betyder, at ca. 6 milliarder milliarder elektroner passerer et punkt i ledningen hvert sekund. Her forestiller vi os en lille LiPo-celle på 1.000 mAh (som i en lille drone). For den kaldes 1 A for "1C": Den strøm ville fylde batteriet på en time, hvis den holdt sig konstant hele vejen (det gør den ikke, se nedenfor). Effekten i watt er spænding gange strøm: 3,7 V × 1 A ≈ 3,7 W.</p>
-        <p><strong>Hvorfor går spændingen op, når man lader?</strong> Mest fordi batteriet bliver mere og mere fyldt: Dets egen spænding stiger fra ca. 3,0 til 4,2 V. Desuden har batteriet en lille indre modstand. Mens der løber strøm ind, er spændingen derfor lidt højere end batteriets egen spænding, og jo større strøm, jo højere. Lader man hurtigt, når man 4,2 V tidligere, og så skal laderen skifte til konstant spænding før.</p>
-        <p><strong>Pas på:</strong> Overlader man (over 4,2 V), eller lader man for hurtigt eller i kulde, kan lithium sætte sig som metal-nåle (dendritter). De kan stikke hul i skillevæggen og give kortslutning, varme og brand. Aflader man for dybt, kan kobberet opløses, og cellen tager skade. Derfor har mange LiPo-batterier (fx i telefoner) et lille beskyttelseskredsløb. I fx droner passer laderen og elektronikken på i stedet: Gode ladere stopper ved 4,2 V og balancerer cellerne.</p>
-        <p><strong>Strømmens retning:</strong> Man siger, at strømmen løber fra plus til minus uden om batteriet. Men elektronerne løber faktisk den modsatte vej. Det er en gammel aftale fra før man kendte elektronen.</p>
-        <p><strong>Grafit og metaloxid:</strong> Grafit er lag af carbonatomer, der sidder i sekskanter. Lithium kan gemme sig mellem lagene. Metaloxidet her (lithium-kobolt-oxid) er en krystal, hvor hvert lag er kobolt mellem to lag oxygen, og lithium sidder mellem lagene.</p>
-        <p><strong>Ærligt talt:</strong> I et rigtigt batteri flytter over 10.000 milliarder milliarder lithium-ioner sig, hver gang det lades op. Her viser vi 24, og i ledningen er der langt flere elektroner, end der er prikker. Atomerne i grafitten og metaloxidet er tegnet meget større og med større afstand end i virkeligheden. I en rigtig ledning kryber elektronerne også meget langsommere, end de gør her. Og inde i grafitten og metaloxidet sidder lithium som en ion, mens elektronen bliver i materialet lige omkring den. Men de hører sammen, ligesom i et atom.</p>
-        <p class="nulstil-linje"><button class="knap lille" id="batteriHjælpTur">Tag turen igen</button></p>
+        <p><strong>Turen "Hvor kommer strømmen fra?"</strong> viser i fire korte trin, hvordan batteriet giver strøm. <button class="knap lille" id="batteriHjælpTur">Tag turen igen</button></p>
+        <p><strong>Hvad skal batteriet?</strong> <em>Oplad</em> sætter laderen på ledningen. <em>Tænd lampen</em> lader batteriet give strøm til lampen. <em>Sluk</em> slukker afbryderen, så batteriet hviler.</p>
+        <p><strong>Hastighed:</strong> <em>Langsom</em>, <em>Normal</em> og <em>Hurtig</em> bestemmer, hvor stor strømmen er, både når du lader op, og når lampen lyser.</p>
+        <p><strong>Snyd laderen (farligt!)</strong> får laderen til at blive ved efter 4,2 V. Det må man aldrig med et rigtigt batteri. <em>Nyt batteri</em> starter forfra med et næsten tomt batteri.</p>
+        <p><strong>Næste skridt</strong> øverst i scenen siger, hvad du kan prøve nu, og <em>Vis mig</em> lader op i slowmotion. <em>Opgaver</em> i venstre panel giver ★.</p>
+        <p><strong>Farverne:</strong> De lilla kugler er lithium-ioner. De svømmer gennem elektrolytten i midten. De lyseblå prikker i ledningen er elektroner.</p>
+        <p><strong>Scenen:</strong> Træk for at dreje, og rul eller knib for at zoome. Højre panel siger, hvad batteriet gør, og spørgsmålene og "Vil du vide mere?" forklarer resten.</p>
       </div>
     </div>
   </div>
