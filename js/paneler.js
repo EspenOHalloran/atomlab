@@ -39,7 +39,7 @@ const STABLET = matchMedia('(max-width: 820px) and (orientation: portrait), (max
 const TELEFON = matchMedia('(max-width: 560px) and (orientation: portrait) and (pointer: coarse)');
 // Samme grænse som kolonnen i forløbene (style.css): telefon på langs. Her starter højre panel foldet i laboratorierne (F4)
 const LAV = matchMedia('(max-height: 500px) and (orientation: landscape)');
-const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante']);
+const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante', 'batteri']);
 const SWIPE = 60; // px lodret, før et swipe tæller
 const GLID = 250; // ms, panelerne glider ned
 const IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg>';

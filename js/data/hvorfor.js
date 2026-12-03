@@ -93,6 +93,13 @@ export const HVORFOR = {
     svar: 'Batteriet har en lille indre modstand. Når strømmen løber igennem, bliver en del af energien til varme, ligesom i en elkedel. Varmen vokser hurtigt med strømmen: Dobbelt så stor strøm giver ca. fire gange så meget varme. Derfor bliver det varmere, når man lader hurtigt. Bliver det alt for varmt, kan stofferne indeni begynde at gå i stykker og give endnu mere varme. Så kan batteriet gå i brand.',
     nørd: 'Varmen er P = I² · R (Joules lov). Over ca. 100 °C begynder lagene inde i batteriet at gå i stykker. Det giver mere varme og så endnu mere. Det kaldes "thermal runaway" (løbsk opvarmning). Ærligt talt: I et rigtigt batteri kommer der også lidt varme fra kemien, ikke kun fra modstanden.',
   },
+  // Batteriet PR 3 (3. december 2026, Mindre på skærmen): flyttet fra den blågrønne boks i højre panel og hjælpens afsnit
+  // med floden og broen (teksten er den samme, kun samlet)
+  batteriomvej: {
+    spørgsmål: 'Hvorfor flytter både ioner og elektroner?',
+    svar: 'Et lithiumatom er en lithium-ion (Li⁺) plus én elektron. Batteriet gemmer energi ved at flytte lithium fra den ene side til den anden. Men elektrolytten i midten lukker kun ioner igennem, ikke elektroner. Derfor må lithium dele sig på turen: Ionen svømmer den korte vej gennem elektrolytten, og elektronen tager den lange vej gennem ledningen. På den anden side mødes de igen.\n\nTænk på to venner, der skal over en flod: Den ene kan svømme lige over. Den anden kan ikke svømme og må gå over en bro længere nede ad floden. Lampen står på broen.',
+    nørd: 'De to følges ad, fordi plus og minus skal passe: Kunne ionerne flytte sig alene, ville den ene side hurtigt blive plusladet og skubbe de næste ioner tilbage. Derfor flytter der lige så mange elektroner som ioner. Hele tricket er, at elektronernes omvej gennem ledningen er den strøm, vi bruger.',
+  },
   // Batteriet SF2 (28. november 2026): spændingsfaldet under belastning. Faktagrundlaget er docs/fakta-batteri-spaendingsfald.md
   // (afsnit 5a og faktatjekket i afsnit 8). Det gamle kort om kulde i panelet er lagt ind i nørd-teksten (planen, svar 1A).
   // PR 1 af turen (3. december 2026): Tonen fra SF2 er væk. Køen vises nu med ionerne selv ved elektrodens forside, og

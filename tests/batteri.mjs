@@ -1,7 +1,8 @@
 // Batteriet: opladning (konstant strøm → konstant spænding), afladning, elektron-kæden, afbryderen, opgaver og kortslutning,
 // "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
 // spændingsfaldet med grafen (SF1), "Hvorfor?"-kortet ved grafen og opgaven b-sag (SF2), og køen i 3D og beskyttelsen
-// under belastning (SF3, PR 1 af turen, 3. december 2026)
+// under belastning (SF3, PR 1 af turen, 3. december 2026) og Mindre på skærmen i laboratoriet (PR 3: panelerne, kortet batteriomvej,
+// øvelsen og FOLD_LAVT)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('batteri');
 const b = await chromium.launch({ args: ARGS });
@@ -128,8 +129,9 @@ await page.click('#batteriNyt');
 await page.click('#batteriHjælp');
 await page.waitForTimeout(400);
 tjek('hjælp', await page.isVisible('#hjælpBatteri'));
-tjek('hjælp: hvad løber i ledningen', (await tekst('#hjælpBatteri')).includes('Hvad løber i ledningen?'));
-tjek('hjælp: LiPo eller Li-ion', (await tekst('#hjælpBatteri')).includes('LiPo eller Li-ion?'));
+// Hjælpen siger kun, hvordan man styrer (PR 3): Forklaringerne står i "Vil du vide mere?" og kortene
+tjek('hjælp: styringen og "Tag turen igen", forklaringerne er flyttet til panelet', (await tekst('#hjælpBatteri')).includes('Hvad skal batteriet?') && (await tekst('#hjælpBatteri')).includes('Tag turen igen')
+  && !(await tekst('#hjælpBatteri')).includes('LiPo eller Li-ion?') && (await tekst('#batteri .højre-panel')).includes('LiPo eller Li-ion?') && (await tekst('#batteri .højre-panel')).includes('I ledningen:'));
 // Den første side lukkes, før den næste åbnes. Ellers tegner to batterier samtidig, og på en travl maskine tog det
 // over 30 sekunder at indlæse den nye side (TimeoutError i page.goto).
 await page.context().close();
@@ -299,6 +301,57 @@ await page.context().close();
   tjek('SF3: efter 20 s hvil er spændingen over 3,2 V', t3.hvilU > 3.2, JSON.stringify(t3));
   tjek('SF3: på Langsom kan batteriet give mindst én ion mere', t3.langsomAndel <= t3.hvilAndel - 1 / 24 + 1e-9, JSON.stringify(t3));
   await s.context().close();
+}
+
+// Mindre på skærmen i laboratoriet (PR 3, docs/plan-batteri-tur.md afsnit 5)
+{
+  const s = await (await b.newContext({ viewport: { width: 1920, height: 940 } })).newPage();
+  s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  s.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
+  await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
+  await s.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await s.waitForTimeout(300);
+  const v = await s.evaluate(() => {
+    const knapper = [...document.querySelectorAll('#batteri .venstre-panel :is(button, summary)')].filter((e) => e.offsetWidth);
+    const tilstand = [...document.querySelectorAll('[data-batteri-tilstand]')];
+    return { antal: knapper.length, mindst: Math.min(...knapper.map((e) => Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))),
+      navne: tilstand.map((e) => e.textContent.trim()), ikoner: tilstand.every((e) => e.querySelector('svg')),
+      emoji: /\p{Extended_Pictographic}/u.test(tilstand.map((e) => e.textContent).join('')),
+      farver: [...document.querySelectorAll('#batteri .batteri-farver li')].map((e) => e.textContent) };
+  });
+  tjek('venstre panel: "Oplad", "Tænd lampen" og "Sluk" med tegnede ikoner, ingen emoji, og alt er mindst 44 px', v.navne.join() === 'Oplad,Tænd lampen,Sluk' && v.ikoner && !v.emoji && v.mindst >= 44 && v.antal === 9, JSON.stringify(v));
+  tjek('farvefeltet har kun to farver (Li⁺ og e⁻)', v.farver.length === 2 && /Li⁺/.test(v.farver[0]) && /e⁻/.test(v.farver[1]), JSON.stringify(v.farver));
+  const h = await s.evaluate(() => {
+    const t = atomlabTest.batteri, k = (x) => document.querySelector(x).click();
+    const åbne = () => [...document.querySelectorAll('#batteri .højre-panel details')].filter((d) => d.open).length;
+    const før = t.panel();
+    k('[data-batteri-tilstand="oplad"]'); t.kør(2);
+    const oplad = { ...t.panel(), åbne: åbne() };
+    k('[data-batteri-tilstand="pause"]'); t.kør(4);
+    const sluk = { ...t.panel(), åbne: åbne() };
+    const p = document.querySelector('#batteri .højre-panel');
+    return { før, oplad, sluk, spørgsmål: [...p.querySelectorAll('.liv-hvorfor button.hvorfor')].map((b) => b.textContent),
+      tal: p.querySelectorAll('.batteri-tal strong').length, lag: [...p.querySelectorAll('details.lag-boks')].map((d) => d.querySelector('summary strong').textContent),
+      sætninger: (p.querySelector('#batteriTekst').textContent.match(/[.!?](\s|$)/g) || []).length };
+  });
+  tjek('højre panel: fasen er titlen, én sætning under den og to tal', h.oplad.titel === 'Konstant strøm (1,0 A)' && /grafitten/.test(h.oplad.tekst) && h.sætninger === 1 && h.tal === 2, JSON.stringify(h));
+  tjek('højre panel: to gule spørgsmål, så "Vil du vide mere?" og "Ærligt talt"', h.spørgsmål.join('|') === 'Hvorfor bliver batteriet varmt?|Hvorfor flytter både ioner og elektroner?' && h.lag.join('|') === 'Vil du vide mere?|Ærligt talt', JSON.stringify(h));
+  tjek('forklaringen folder sig ikke ud af sig selv, når man trykker', h.oplad.åbne === 0 && h.sluk.åbne === 0, JSON.stringify(h));
+  tjek('øvelse: højre panel er tonet, mens ionerne flytter sig, og helt frem igen efter "Sluk"', !h.før.tonet && h.oplad.tonet && !h.sluk.tonet, JSON.stringify(h));
+  await s.click('#batteri [data-hvorfor="batteriomvej"]');
+  const omvej = await s.evaluate(() => ({ titel: document.querySelector('#hvorforKort:not(.skjult) .hk-titel')?.textContent, tekst: document.querySelector('#hvorforKort .hk-tekst')?.textContent }));
+  tjek('spørgsmålet åbner kortet batteriomvej (teksten fra boksen og floden med broen)', omvej.titel === 'Hvorfor flytter både ioner og elektroner?' && /elektrolytten i midten lukker kun ioner/.test(omvej.tekst) && /bro/.test(omvej.tekst), JSON.stringify(omvej));
+  await s.keyboard.press('Escape');
+  await s.context().close();
+  // Telefon på langs: højre panel er foldet første gang (FOLD_LAVT), og scenen er mindst 560 px bred
+  const tlf = await (await b.newContext({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true })).newPage();
+  tlf.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await tlf.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
+  await tlf.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await tlf.waitForTimeout(500);
+  const f = await tlf.evaluate(() => ({ foldet: document.getElementById('batteri').classList.contains('skjul-højre'), bredde: document.getElementById('batteriVindue').getBoundingClientRect().width }));
+  tjek('telefon på langs: højre panel er foldet første gang, og scenen er mindst 560 px bred', f.foldet && f.bredde >= 560, JSON.stringify(f));
+  await tlf.context().close();
 }
 
 await b.close();

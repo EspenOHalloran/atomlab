@@ -1274,10 +1274,27 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #batteri > .batteri-graf .batteri-graf-nøgle b { font-size: 17px; color: #b79bff; } /* Tallet er spændingen i turen */
 @media (min-width: 561px) { #batteri.i-forløb > .batteri-graf.fl-vis { grid-area: vindue !important; position: relative; z-index: 3; align-self: start; justify-self: end; width: min(225px, 36%); margin: 10px 10px 0 0; } } /* Tablet, pc og telefon på langs: øverst i scenen (B12), så linjen har hele kolonnen. Telefon på højkant: under scenen (.fl-vis) */
 @media (max-height: 500px) and (orientation: landscape) { #batteri.i-forløb > .batteri-graf.fl-vis { justify-self: start; width: 210px; margin: 6px 0 0 6px; } #batteri > .batteri-graf { padding: 3px 8px 4px; } #batteri > .batteri-graf .hud-graf { height: 30px; } #batteri > .batteri-graf .batteri-graf-nøgle { font-size: 11.5px; } #batteri > .batteri-graf .batteri-graf-nøgle b { font-size: 15px; } } /* Telefon på langs: grafen lille øverst til venstre i scenen (over elektrolytten), så linjen ikke ruller */
+@media (max-height: 500px) and (orientation: landscape) { #batteriMission .batteri-graf .hud-graf { height: 30px; } #batteriMission .batteri-graf-nøgle { font-size: 11.5px; } #batteriMission .batteri-graf button.hvorfor { font-size: 12px; } } /* Telefon på langs i laboratoriet (PR 3): "Næste skridt" med grafen dækker mindre af grafitten */
 .fremskridt.stor { height: 16px; border-radius: 8px; }
 .fremskridt.stor div { background: linear-gradient(90deg, #ff6b6b, #ffd43b 30%, #8ce99a 70%); }
 .fremskridt.varme div { background: linear-gradient(90deg, #4dabf7, #ffd43b 50%, #ff6b6b); }
-.batteri-fase { color: var(--accent); font-size: 13px; font-weight: 600; }
+/* Batteriet, Mindre på skærmen (PR 3, docs/plan-batteri-tur.md afsnit 5): venstre panel med to valg i tre stillinger
+   (tegnede ikoner, ingen emoji, A7), og alt, man kan trykke på, er mindst 44 px (A4). Højre panel bruger Ilds skabelon (.liv-*) */
+.batteri-gruppe { display: flex; flex-direction: column; gap: 6px; }
+.batteri-gruppe .panel-overskrift { margin: 0; }
+.batteri-valg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.batteri-valg .knap { min-height: 44px; padding: 6px 4px; line-height: 1.2; }
+.batteri-valg.tilstand .knap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; }
+.batteri-valg .knap.valgt { background: rgba(95, 227, 255, 0.18); border-color: var(--accent); color: var(--tekst); }
+.batteri-ikon { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#batteriSnyd, #batteriNyt { min-height: 44px; flex-shrink: 0; }
+#batteri .opgave-boks > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; }
+#batteriMission .mission-vis { min-height: 44px; }
+#batteriMission .mission-fold { box-sizing: border-box; width: 44px; height: 44px; margin: -11px -11px -11px 0; border: 11px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); } /* samme ring på 22 px, men 44 px at ramme */
+#batteri .liv-hvorfor button.hvorfor { min-height: 44px; line-height: 1.3; }
+#batteri .højre-panel details.lag-boks:not(.lag-mere) > summary { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
+.batteri-varme { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; font-size: 13.5px; font-weight: 700; }
+.batteri-varme small { color: var(--svag); font-size: 12.5px; font-weight: 400; }
 .chip.filter.fare.valgt { background: rgba(255, 107, 107, 0.25); border-color: var(--rød); color: #ffd0d0; }
 .ikon-batteri { border-radius: 8px; width: 34px; flex-basis: 34px; margin: 0 9px; background: linear-gradient(0deg, #8ce99a 0 60%, rgba(255, 255, 255, 0.08) 60%); border: 3px solid #d6dcf5; }
 .ikon-batteri::before { content: ""; position: absolute; top: -8px; left: 9px; width: 10px; height: 5px; border-radius: 2px 2px 0 0; background: #d6dcf5; }

@@ -138,7 +138,18 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 
 **De fire, prompten nævner, og deres plads:** opgavelisten (venstre, foldet), "Næste skridt" med grafen (scenen, grafen kun under afladning og bagefter, og i turen som `vis`), citatet ("Vil du vide mere?") og de tre bokse (forklaringen: én sætning i lag 1 og resten i "Vil du vide mere?", "Hvorfor flytter …": et gult spørgsmål med kort, "Hvor meget energi?": "Vil du vide mere?").
 
-**Stilguidens tabel:** Batteriet går ud af rækkerne A1, A4 og A5, når PR 3 er merget.
+**Stilguidens tabel:** Batteriet går ud af rækkerne A1, A4 og A5, når PR 3 er merget (gjort i PR 3).
+
+**Målt efter PR 3 (3. december 2026)** med `tests/vaerktoejer/tael-batteri.mjs` (ord og knapper inden for skærmen, også inden for paneler, der ruller). Scriptet fra afsnit 1 lå ikke i repoet, og dets tal kunne ikke genskabes: Det nye script giver 214 ord på main under en afladning på pc, ikke 423-470. Derfor er før og efter målt med det samme script og den samme gang (fuld opladning, hvil, 6 s på Hurtig):
+
+| Pc 1920×940 under afladning | Før (main) | Efter PR 3 |
+|---|---|---|
+| Ord | 214 | 95 (målet: højst ca. 150) |
+| Ting at trykke på | 28 | 24 (målet: højst ca. 24) |
+| Under 44 px i Batteriets egne paneler og "Næste skridt" | ca. 15 | 0 (toplinjen, fanerne ‹ › og klokken er fælles og mindre) |
+| Scenen på telefon på langs 892×412 | 349 px | 628 px (målet: mindst 560) |
+
+På tablet på langs er det 185 → 95 ord og 28 → 24 knapper, på højkant 163 → 96 og 25 → 22.
 
 ## 6. SF3 "Tom under belastning"
 **I dag** stopper afladningen først ved 0 % (den sidste ion er flyttet), og klemspændingen holdes kunstigt på 3,0 V det sidste stykke. Derfor står "Faldet: 0,00 V" ved 0 %, mens køen stadig er der (fund 7 i afsnit 1b).
@@ -154,7 +165,7 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 
 **PR 2: Turen.** **Lavet 3. december 2026** (se [lige-nu/batteriet.md](lige-nu/batteriet.md) og faktatjekket i afsnit 8c). `js/data/forloeb/batteri.js` (`BATTERI_1`: `om`, kernesætning, de fire trin, gæt med `svar`, `mereSpørg` og `mere`, `opsamling` og veje), `DEL` i `js/batteri.js` (`start` stiller batteriet, `knapper`, `færdig`, `visMig`, `skilte`, `fokus` `kø` med loft, `vis` grafen), `starterSelv`, "↻ Tur", guiden ud ("Vis guiden igen" bliver "Tag turen igen"), knapnavnene "Oplad", "Tænd lampen" og "Sluk" (valg 1, også i opgaverne og "Næste skridt"), "spænding" i Ordbogen. Faktatjek af alle tekster (ca. 15 påstande, hovedsessionen selv, afsnit 8). Test `tests/batteri-forloeb.mjs` (6-8 tjek: starter første gang og ikke anden, hvert trins handling og "Næste ›" uden handling, køen i trin 3, spændingen stiger i trin 4, trin 4 virker også efter et tomt batteri, scenen står stille under gættet, "Det så du" med to sider og vejene) og turen i `forloeb` og `forloeb-plads`. Skærmbilleder af hvert trin i faserne gæt, gør og Så på 892×412, 844×390, 1024×768 og 768×1024.
 
-**PR 3: Mindre på skærmen i laboratoriet.** Tabellen i afsnit 5: venstre panel med 44 px og tegnede ikoner, højre panel efter Ilds skabelon (titel, sætning, tal, gule spørgsmål, "Vil du vide mere?" og "Ærligt talt"), kortet `batteriomvej` (flyttet tekst), forklaringen folder sig ikke selv ud, `FOLD_LAVT` og `øvelse`, farvefeltet med to farver og hjælpen med kun styringen. Skærmbilleder med samme tælling som afsnit 1 (målet i afsnit 5). Stilguidens tabel rettes. Tests: `batteri` (fasen, kortene, panelet), `lag` og `forloeb-plads`.
+**PR 3: Mindre på skærmen i laboratoriet.** **Lavet 3. december 2026** (se [lige-nu/batteriet.md](lige-nu/batteriet.md), tallene under tabellen i afsnit 5 og afsnit 8d). Tabellen i afsnit 5: venstre panel med 44 px og tegnede ikoner, højre panel efter Ilds skabelon (titel, sætning, tal, gule spørgsmål, "Vil du vide mere?" og "Ærligt talt"), kortet `batteriomvej` (flyttet tekst), forklaringen folder sig ikke selv ud, `FOLD_LAVT` og `øvelse`, farvefeltet med to farver og hjælpen med kun styringen. Skærmbilleder med samme tælling som afsnit 1 (målet i afsnit 5). Stilguidens tabel rettes. Tests: `batteri` (fasen, kortene, panelet), `lag` og `forloeb-plads`.
 
 ### Prompt til PR 1 (kopiér)
 > Spor Batteriet. Navngiv chatten "Batteriet · PR 1: køen i 3D og SF3". Læs `docs/plan-batteri-tur.md` afsnit 1b, 4, 6, 7 og "Jeres svar" og `docs/lige-nu/batteriet.md`. Tjek i `origin/main`, at det ikke er bygget. Læs `docs/fakta-batteri-spaendingsfald.md` afsnit 2, 4, 5 og 8, linjerne om `js/batteri.js` i `docs/kode/skaerme.md`, tjekliste C, E og F og fælderne om Batteriet i `docs/erfaringer/fakta-faelder.md`. Byg køen i 3D med `kø` som det eneste mål, skiltet "Kø ved forsiden", tonen ud (efter jeres svar 3), kortet `batterisag` rettet og SF3 med `b-tom`. Sæt `IONER_PR_AMPERE` til 0,8 (afsnit 4 og valg 4), og se på grafen, at faldet er det, øjet fanger. `/faktatjek` af de nye tekster og påstanden om lagene (slå den op). Tests i `tests/batteri.mjs` (afsnit 7), `node tests/koer-alle.mjs --ændret` i baggrunden, skærmbilleder af scenen på Hurtig og efter "Pause" på 892×412 og 1024×768. Til sidst `/faerdig`, sporets fil, en linje i "Ikke afprøvet", PR og merge. Model: Opus, effort høj.
@@ -223,6 +234,9 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 | I et rigtigt batteri tager det minutter, og helt i ro er det først efter flere timer | OK (Sikker), "flere timer" og ikke "24 timer" | Kirk m.fl. 2021 |
 | Hurtig er dobbelt så meget strøm | Spillets tal: 2 A mod 1 A på Normal | `hastighed` i `js/batteri.js` |
 | Spænding (Ordbogen): hvor hårdt batteriet skubber på elektronerne, målt i volt, og mere præcist energien pr. elektron | OK (Sikker): 1 V = 1 J pr. coulomb. "Skubber" er forenklingen, og den præcise sætning står bagefter | SI |
+
+### 8d. Faktatjek af PR 3 (3. december 2026, Opus, hovedsessionen selv)
+Ingen nye påstande. Teksterne i "Vil du vide mere?", "Ærligt talt" og kortet `batteriomvej` er flyttet fra den gamle forklaringsboks, de blågrønne bokse og hjælpen og kun forkortet. Hver forkortet sætning er sammenholdt med den gamle: laderen som pumpe, konstant strøm og konstant spænding ved 4,2 V, 4,2/3,7/3,0 V, elektronerne i ledningen (under 1 mm/s, skubbet næsten med lysets fart), strømmens retning, 1 A ≈ 6 milliarder milliarder elektroner pr. sekund, 1.000 mAh og 3,7 Wh, 4-5 gange i en mobil, 60 kWh og 3.000-4.000 mobilopladninger, 30 gram kul, LiPo og polymer, grafit og lithium-kobolt-oxid, dendritter og beskyttelsen. Nyt er kun farvernes navne i "Ærligt talt" (grå carbon, blå kobolt, rød oxygen, som i det gamle farvefelt) og sætningen om ionerne i elektrolytten (fra kortet `batterisag`). Det, der faldt ud: "1C", effekten 3,7 W og afsnittet om, hvorfor spændingen går op under opladning (det står i kortet `batterisag`).
 
 ## 9. Spørgsmål til jer (min anbefaling står først)
 *Ingen af dem er et retningsvalg. Turen følger skabelonen, Retningen og stilguiden, og planen bryder ingen regel. Spørgsmål 3 og 4 ændrer to af jeres tidligere valg (SF2's tone og SF3 "efter prøven").*
