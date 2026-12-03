@@ -19,9 +19,10 @@ import { KNALDGAS_1 } from './data/forloeb/knaldgas.js';
 import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, forløbVink, forløbFokus, forløbFase, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
 import { ILD_1, ILD_2, ILD_3 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
-import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, RUMFOTO, skeZone, skeSkridt } from './data/ild.js';
+import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, RUMFOTO, GRYDE_RÅD, VAND_DELE, skeZone, skeSkridt } from './data/ild.js';
 import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE, HVILE_VAND, VAND_X, VAND_Y, VAND_R } from './ild/bord.js';
 import { lavAtomScene, ATOM_KASSE } from './ild/atomer.js';
+import { lavGryde } from './ild/gryde.js';
 import { lavFlamme } from './flamme.js';
 import { visStorFoto, lukStorFoto, storFotoÅben, storFotoTest } from './gaader/storfoto.js';
 
@@ -49,6 +50,9 @@ const FOKUS = {
   hane: { mål: [-0.25, 0.4, 0], kasse: [2.4, 4.2] },
   // Ild 3, trin 3: lyset, tændstikken og glasset med vand (VAND_X ± VAND_R i js/ild/bord.js)
   vand: { mål: [1.2, 0.15, 0], kasse: [2.8, 3.6] },
+  // Ild 3, trin 4: kogepladen, gryden, låget ved siden af (x op til ca. 4,5, js/ild/gryde.js) og plads over flammerne til
+  // ildkuglen, koppen og teksten øverst (#ildSkift)
+  gryde: { mål: [1.3, -1.3, 0.4], kasse: [3.3, 2.65] },
   hele: { mål: BORD_MIDT, kasse: BORD_KASSE },
 };
 const LØB_TID = ROLIG ? 0.3 : 0.55; // sekunder om at løbe ned gennem røgen
@@ -68,6 +72,7 @@ const TREKANT = ['glas', 'gas', 'vand']; // Ild 3: trinet, der giver ildtrekante
 const BILLEDER = new URL('../billeder/', import.meta.url); // NASA's foto (billeder/ild/KILDER.md)
 
 let bord = null;
+let gryde = null; // Ild 3, trin 4 (js/ild/gryde.js): findes kun i turen
 let atomScene = null;
 let løberFlamme = null;
 let aktiv = false;
@@ -102,6 +107,9 @@ let tur3 = false; // Ild 3 "Sluk den!" kører (trekanten i scenen)
 let co2Prøvet = false; // Ild 3, trin 1: CO₂-skyen er kommet efter "Prøv med CO₂"
 let co2Venter = false; // … og imens glasset løftes, og lyset tænder igen
 let trekantTegnet = '';
+let rådTegnet = false; // Ild 3, trin 4: kortet med rådene står i scenen under Så
+let vandKlar = false; // … vandets tre dele er vist, og linjen er tegnet om (knappen "Læg låget på")
+let lågEfterVand = false; // … "Næste ›" før vandet: Låget lægges på, når vandet er vist
 const SKE_SET = new THREE.Vector3(1.2, FOD + 1.25, 0.4); // ved siden af flammen, foran den mørke himmel
 let tællerTegnet = '';
 const ske = { varme: 0, dug: 0, sod: 0, zone: 'ingen' };
@@ -130,6 +138,9 @@ export function lav() {
   bord = lavBord();
   bord.gruppe.visible = false;
   verden.scene.add(bord.gruppe);
+  gryde = lavGryde();
+  gryde.gruppe.visible = false;
+  bord.gruppe.add(gryde.gruppe);
   løberFlamme = lavFlamme({ bredde: 0.16, højde: 0.6 });
   bord.gruppe.add(løberFlamme.gruppe);
   atomScene = lavAtomScene();
@@ -152,6 +163,14 @@ export function lav() {
   skift.id = 'ildSkift';
   skift.hidden = true;
   vindue.append(skift);
+  // Ild 3, trin 4: rådene om brand i en gryde (et lille, roligt kort i scenen under Så, ikke oven i linjen, B18)
+  const råd = document.createElement('p');
+  råd.className = 'ild-råd';
+  råd.id = 'ildRåd';
+  råd.setAttribute('role', 'note');
+  råd.hidden = true;
+  råd.innerHTML = GRYDE_RÅD;
+  vindue.append(råd);
   const toning = document.createElement('div');
   toning.className = 'fl-toning';
   toning.id = 'ildToning';
@@ -266,6 +285,7 @@ function nulstilBord() {
   bord.nulstil();
   bord.t.hane = bord.t.haneMål = 0;
   bord.visFlamme('lys');
+  gryde.gruppe.visible = false;
   bord.t.tyngde = 1;
   bord.t.luft = 0;
   bord.lysFlamme.straks({ lys: 1, sod: 1, tyngde: 1, bøj: 0 });
@@ -295,6 +315,8 @@ function opdater(dt, tid) {
     bord.t.vandglas = flamme === 'lys' && (trin === 'vand' || (trin === null && værktøj === 'tændstik'));
     luftenGlider(d);
     bord.opdater(d, verden.kamera);
+    gryde.opdater(d, verden.kamera);
+    if (trin === 'gryde') grydeTrin();
     løberFlamme.opdater(d, verden.kamera);
     if (d > 0) {
       tændstik(d);
@@ -310,6 +332,7 @@ function opdater(dt, tid) {
   tegnTæller();
   tegnSkift();
   tegnTrekant();
+  tegnRåd();
   const s = styringNøgle();
   if (s !== styringTegnet) visStyring();
   panel();
@@ -350,6 +373,7 @@ function skiftTekst() {
   if (trin === 'glas' && co2Prøvet) return co2Venter || slukning?.slags === 'co2' ? 'CO₂ skubber luften væk …' : lysBrænder() ? '' : 'CO₂: lyset gik ud';
   if (trin === 'glas' && bord.t.glasMål > 0) return lysBrænder() ? 'Ingen ny luft …' : 'Under glasset: lyset gik ud';
   if (trin === 'gas') return gas ? 'Gashanen: åben' : brænderBrænder() ? 'Gassen lukkes …' : 'Gashanen: lukket';
+  if (trin === 'gryde') return grydeSkift();
   if (trin === 'vand' && hændelse === 'vandTændstik') return bord.t.dampKilde > 0 || bord.tændstikFlamme.brænder() ? 'Vandet tager varmen …' : 'Tændstikken: slukket';
   return '';
 }
@@ -358,10 +382,12 @@ function skiftTekst() {
 // sige svaret): én side pr. trin (Oxygen, Brændstof, Varme), og navnet, når den er hel. Den nye side lyser gult et øjeblik
 function tegnTrekant() {
   const f = tur3 && scene === 'bord' ? forløbFase() : null;
-  const n = f === 'slut' ? 3 : f === 'så' ? TREKANT.indexOf(trin) + 1 : 0;
-  const nøgle = `${n}`;
+  // (trin 4: hel under Så, og siden Oxygen lyser op, for låget lukkede for oxygenet)
+  const n = f === 'slut' || (f === 'så' && trin === 'gryde') ? 3 : f === 'så' ? TREKANT.indexOf(trin) + 1 : 0;
+  const ny = trin === 'gryde' && f === 'så' ? 1 : n;
+  const nøgle = `${n}${ny}`;
   if (nøgle === trekantTegnet) return;
-  const før = Number(trekantTegnet || 0);
+  const før = Number(trekantTegnet[0] || 0);
   trekantTegnet = nøgle;
   const el = $('ildTrekant');
   el.toggleAttribute('hidden', n < 1); // (et SVG-element har ikke egenskaben hidden)
@@ -369,7 +395,7 @@ function tegnTrekant() {
   for (const side of el.querySelectorAll('[data-nr]')) {
     const nr = Number(side.dataset.nr);
     side.classList.toggle('vist', nr <= n);
-    side.classList.toggle('ny', nr === n && n > før && f === 'så');
+    side.classList.toggle('ny', nr === ny && (n > før || ny !== n) && f === 'så');
   }
   // Den nye side bliver hvid igen (en blød overgang i style.css)
   if (el.querySelector('.ny')) vent(1400, () => { for (const x of el.querySelectorAll('.ny')) x.classList.remove('ny'); });
@@ -591,7 +617,7 @@ function tændSelv() {
 
 // ---------- Valgene til venstre ----------
 function vælgFlamme(id) {
-  if (id === flamme || !['lys', 'brænder'].includes(id)) return;
+  if (id === flamme || !['lys', 'brænder', 'gryde'].includes(id)) return;
   flamme = id;
   hændelse = null;
   slukning = null;
@@ -604,6 +630,8 @@ function vælgFlamme(id) {
   bord.tændstikFlamme.straks({ tyngde: 1 });
   rumKontakt.sæt(false);
   bord.visFlamme(id);
+  gryde.gruppe.visible = id === 'gryde';
+  if (id === 'gryde') gryde.nulstil();
   Object.assign(ske, { varme: 0, dug: 0, sod: 0, zone: 'ingen' });
   visStyring();
 }
@@ -770,7 +798,7 @@ function lavTræk() {
   // og trin 3: et kort tryk på flammen viser luften
   let ned = null;
   // Ild 3: et tryk på glasset (trin 1) eller gashanen (trin 2, og i laboratoriet)
-  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && scene === 'bord' && (['pust', 'luft', 'op', 'glas', 'gas'].includes(trin) || (!trin && flamme === 'brænder')) ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
+  lærred.addEventListener('pointerdown', (h) => { ned = aktiv && scene === 'bord' && (['pust', 'luft', 'op', 'glas', 'gas', 'gryde'].includes(trin) || (!trin && flamme === 'brænder')) ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null; });
   lærred.addEventListener('pointerup', (h) => {
     if (!ned || h.pointerId !== ned.id) return;
     const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
@@ -789,6 +817,12 @@ function lavTræk() {
     } else if (kort && trin === 'glas' && bord.t.glasMål === 0 && lysBrænder() && rammer(bord.glas, h.clientX, h.clientY, 1.6, 1.5)) {
       forløbRørt();
       sluk('glas');
+      tegnForløb();
+    } else if (kort && trin === 'gryde' && gryde.t.lågMål === 0 && rammer(gryde.låg, h.clientX, h.clientY, 1.5)) {
+      // Trin 4: Et tryk på låget, mens man gætter, starter vandets tre dele (de vises altid først). Bagefter lægger det låget på
+      if (forløbFase() === 'gæt') { forløbRørt(); return; }
+      if (!gryde.t.vandSet) return;
+      lægLåg();
       tegnForløb();
     } else if (kort && (trin === 'gas' || !trin) && flamme === 'brænder' && rammer(bord.hane, h.clientX, h.clientY, 0.85)) {
       if (trin === 'gas') {
@@ -1235,6 +1269,47 @@ function prøvCO2() {
   });
 }
 
+// Ild 3, trin 4: gryden (js/ild/gryde.js, plan-ild-3.md afsnit 3b). Vandets tre dele starter én gang, når gættet er
+// givet (eller man er gået i gang), for alle og uden en knap til det. Så kan låget lægges på. Under Så slukker kogepladen
+function grydeTrin() {
+  const f = forløbFase();
+  if (f && f !== 'gæt' && gryde.vandDel() === 0) gryde.startVand();
+  if (gryde.t.vandSet && !vandKlar) {
+    vandKlar = true;
+    if (lågEfterVand) lægLåg();
+    tegnForløb(); // (knappen "Læg låget på" kan bruges nu)
+  }
+  if (f === 'så' && gryde.t.pladeMål > 0) gryde.t.pladeMål = 0;
+}
+function grydeSkift() {
+  const del = gryde.vandDel();
+  if (del === 0) return '';
+  if (del < 4) return VAND_DELE[del - 1];
+  if (gryde.t.lågMål === 0) return 'Nu med et låg';
+  if (gryde.brænder()) return 'Låget lukker for luften …';
+  if (gryde.t.pladeMål > 0) return 'Ilden gik ud';
+  return gryde.t.plade > 0.05 ? 'Kogepladen slukkes …' : 'Kogepladen: slukket';
+}
+function lægLåg() {
+  if (!gryde.t.vandSet || gryde.t.lågMål > 0) return;
+  lyd.klik();
+  gryde.lægLåg();
+}
+// Kortet med rådene: under Så i trin 4, til man går videre
+function tegnRåd() {
+  const vis = trin === 'gryde' && scene === 'bord' && forløbFase() === 'så';
+  if (vis === rådTegnet) return;
+  rådTegnet = vis;
+  const el = $('ildRåd');
+  el.hidden = !vis;
+  el.classList.remove('ny');
+  if (vis) {
+    void el.offsetWidth;
+    el.classList.add('ny');
+  }
+}
+const vedLåget = (v) => { gryde.låg.getWorldPosition(v); v.y += 1.45; return v; };
+
 const DEL_3 = {
   trin: {
     glas: {
@@ -1293,14 +1368,35 @@ const DEL_3 = {
         dypNed();
       },
     },
+    gryde: {
+      // Kogepladen, gryden med olie, der brænder, og låget ved siden af (scenen afslører ikke svaret)
+      start: () => trinStart('gryde', () => {
+        tagVærktøj(null);
+        gryde.nulstil();
+        vandKlar = lågEfterVand = false;
+      }, 'gryde'),
+      skilte: [{ tekst: 'Låget', punkt: vedLåget, når: 'gør' }],
+      // Ingen knap til vandet (det vises, det trykkes ikke frem), og intet "Løft låget" under Så (låget bliver på)
+      get knapper() {
+        if (forløbFase() === 'så') return [];
+        return [{ id: 'låg', tekst: 'Læg låget på', gør: () => lægLåg(), aktiv: () => gryde.t.vandSet && gryde.t.lågMål === 0 }];
+      },
+      mærke: false, // roligt: intet "✓" i trinet (fakta-ild.md afsnit 13)
+      færdig: () => gryde.t.lågMål > 0 && !gryde.brænder(),
+      // "Næste ›": Er vandet ikke vist, vises det først, og så lægges låget på. Under vandet springer det til låget
+      visMig: () => {
+        if (gryde.vandDel() === 0) { lågEfterVand = true; gryde.startVand(); return; }
+        if (!gryde.t.vandSet) { gryde.springVand(); vent(ROLIG ? 0 : 450, () => lægLåg()); return; }
+        lægLåg();
+      },
+    },
   },
   fokus: DEL.fokus,
   layout: DEL.layout,
-  // Vej 2: kæden i knaldgassen (pulveret stopper den, "Ærligt talt"). PR 2 giver kortet "Hvad må man ikke slukke med
-  // vand?" som vej 2
+  // Vej 2: kortet "Hvad må man ikke slukke med vand?" (plan-ild-3.md afsnit 4, nr. 8)
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
-    { tekst: 'Se, hvor varmen kommer fra', gør: () => vælgScene('knaldgas') },
+    { tekst: 'Hvad må man ikke slukke med vand?', hvorfor: 'ildVand' },
   ],
   slut: () => {
     trin = null;
@@ -1308,6 +1404,9 @@ const DEL_3 = {
     co2Prøvet = co2Venter = false;
     trekantTegnet = '';
     $('ildTrekant').setAttribute('hidden', '');
+    rådTegnet = vandKlar = lågEfterVand = false;
+    $('ildRåd').hidden = true;
+    if (flamme === 'gryde') vælgFlamme('lys');
     rydTimere();
     bord.t.glasVed = false;
     bord.t.glas = bord.t.glasMål = 0;
@@ -1331,10 +1430,13 @@ export function testAdgang() {
       return { vist: !el.hasAttribute('hidden'), sider: sider.map((x) => x.dataset.side), ny: [...el.querySelectorAll('[data-nr].ny')].map((x) => x.dataset.side), hel: el.classList.contains('hel'), tekst: el.hasAttribute('hidden') ? '' : el.textContent.replace(/\s+/g, ' ').trim() };
     },
     hane: () => ({ hane: bord.t.hane, mål: bord.t.haneMål }),
+    // Ild 3, trin 4: gryden (låget, vandets dele, flammerne og kogepladen) og kortet med rådene
+    gryde: () => ({ ...gryde.tilstand(), synlig: gryde.gruppe.visible, del: gryde.vandDel(), brænder: gryde.brænder() }),
+    råd: () => ($('ildRåd').hidden ? '' : $('ildRåd').textContent),
     vandglas: () => bord.t.vandglas,
     damp: () => bord.damp.levende(),
     påSkærm(hvad) {
-      const ting = { glas: bord.glas, hane: bord.hane, tændstik: bord.tændstik, vandglas: bord.vandglas }[hvad];
+      const ting = { glas: bord.glas, hane: bord.hane, tændstik: bord.tændstik, vandglas: bord.vandglas, låg: gryde.låg }[hvad];
       ting.getWorldPosition(tV);
       if (hvad === 'glas') tV.y += 1.5;
       tV.project(verden.kamera);

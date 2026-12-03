@@ -24,6 +24,7 @@
 //                 fremme). Må være en getter, hvis knapperne skifter undervejs (linjen tegnes igen efter hvert tryk og
 //                 efter tegnForløb()). valgt() giver knappen klassen valgt.
 //   færdig()      er handlingen gjort?
+//   mærke         en kort tekst før trinets "✓" (eller en funktion), false: intet "✓" (et roligt trin, gryden i Ild 3)
 //   visMig()      gør handlingen for brugeren (når man trykker "Næste ›", før handlingen er gjort)
 //   vis           CSS-vælgere for det, der skal være fremme i trinet ud over scenen (fx det lille periodiske system)
 //   skilte        [{ tekst, punkt(v), når }] eller en funktion, der giver dem: små skilte i scenen, der forklarer det, man
@@ -289,6 +290,7 @@ function tilSå() {
 // "✓" midt i scenen, der glider ned til trinets prik (F6, stilguiden B12): Man ser, at trinet er gjort, der hvor man kiggede
 function visTrinMærke() {
   const d = delTrin();
+  if (d.mærke === false) return; // (et roligt trin uden "✓", fx gryden i Ild 3)
   const titel = (typeof d.mærke === 'function' ? d.mærke() : d.mærke) ?? '';
   visFærdig(k.skærm, { titel, til: k.linje.querySelectorAll('.fl-prikker i')[k.nr] });
 }
