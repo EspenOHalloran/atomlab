@@ -151,9 +151,9 @@ export const ILD_2 = {
       // Knappen "Vis luften" i linjen, eller et tryk på flammen
       gør: 'Tryk på Vis luften, og følg prikken med ringen.',
       fokus: 'luft',
-      så: 'Den varme gas er ca. fem gange så let som luften og stiger op. Kold luft med frisk oxygen strømmer ind forneden. Strømmen trækker flammen op i en spids.',
+      så: 'Varm gas er lettere end luft og stiger op. Den trækker flammen op i en spids, og kold luft strømmer ind forneden.',
       mereSpørg: 'Hvorfor er varm gas lettere?',
-      mere: 'I varm gas farer molekylerne hurtigere rundt og støder hårdere ind i hinanden, så gassen breder sig ud. En liter varm gas har derfor færre molekyler og vejer mindre end en liter kold luft. Den tungere, kolde luft skubber den op.',
+      mere: 'I varm gas farer molekylerne hurtigere rundt og støder hårdere ind i hinanden, så gassen breder sig ud. I flammen er en liter gas derfor ca. fem gange så let som en liter kold luft. Den tungere, kolde luft skubber den op.',
       ord: [],
     },
     {

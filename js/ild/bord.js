@@ -351,8 +351,9 @@ export function lavBord() {
     [s * (0.1 + 0.06 * q), FOD + 2.75], // lige over spidsen
     [s * (0.08 + 0.35 * q), FOD + 3.5 + 0.35 * q], // og videre op, hvor prikken toner væk
   ];
-  const LUFT_KOLD = new THREE.Color(1.25, 1.3, 1.4);
-  const LUFT_VARM = new THREE.Color(2.2, 0.85, 0.22);
+  const LUFT_KOLD = new THREE.Color(0xf2f6ff); // hvid: kold luft (lyseblå betyder "det, du kan gøre", stilguiden A7)
+  const LUFT_VARM = new THREE.Color(0xff8a2a); // orange: varme (A7)
+  const LUFT_STR = 0.2; // prikkens bredde i verdensenheder (ca. 15 px på tablet i fokus "luft")
   const LUFT_FART_KOLD = 0.55; // enheder pr. sekund på Jorden (tegnet langsomt, så den kan følges)
   const LUFT_FART_VARM = 1.6;
   const luftPrikker = Array.from({ length: LUFT_N }, (_, i) => {
@@ -365,10 +366,41 @@ export function lavBord() {
     const varm = new THREE.CatmullRomCurve3(LUFT_BANE(s, q).slice(0, 3).map(([x, y]) => new THREE.Vector3(x, y, z))).getLength() / længde;
     return { kurve, længde, varm, u: i / LUFT_N };
   });
+  // Fyldte prikker med en mørk kant, så de også ses ved den lyse flamme. Størrelsen er i verdensenheder (som røgen)
   const luftGeo = new THREE.BufferGeometry();
   luftGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LUFT_N * 3), 3));
-  luftGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(LUFT_N * 3), 3));
-  const luftMat = new THREE.PointsMaterial({ size: 0.17, map: lavPrikTekstur(true), vertexColors: true, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+  luftGeo.setAttribute('aFarve', new THREE.BufferAttribute(new Float32Array(LUFT_N * 3), 3));
+  luftGeo.setAttribute('aAlfa', new THREE.BufferAttribute(new Float32Array(LUFT_N), 1));
+  const luftMat = new THREE.ShaderMaterial({
+    uniforms: { uH: { value: 800 }, uStr: { value: LUFT_STR } },
+    vertexShader: /* glsl */ `
+      uniform float uH;
+      uniform float uStr;
+      attribute vec3 aFarve;
+      attribute float aAlfa;
+      varying vec3 vFarve;
+      varying float vAlfa;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = uStr * projectionMatrix[1][1] * uH * 0.5 / max(-mv.z, 0.1);
+        vFarve = aFarve;
+        vAlfa = aAlfa;
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 vFarve;
+      varying float vAlfa;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        float kerne = 1.0 - smoothstep(0.58, 0.72, d);
+        float a = 1.0 - smoothstep(0.86, 1.0, d);
+        gl_FragColor = vec4(mix(vec3(0.02, 0.02, 0.04), vFarve, kerne), a * vAlfa);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+  });
   const luft = new THREE.Points(luftGeo, luftMat);
   luft.frustumCulled = false;
   luft.renderOrder = 8;
@@ -393,7 +425,8 @@ export function lavBord() {
     luftLys = Math.min(1, luftLys + dt / 0.5);
     const fart = 0.03 + 0.97 * Math.min(1, Math.max(0, lysFlamme.nu.tyngde));
     const pos = luftGeo.attributes.position;
-    const farve = luftGeo.attributes.color;
+    const farve = luftGeo.attributes.aFarve;
+    const alfa = luftGeo.attributes.aAlfa;
     luftPrikker.forEach((p, i) => {
       const v = LUFT_FART_KOLD + (LUFT_FART_VARM - LUFT_FART_KOLD) * THREE.MathUtils.smoothstep(p.u, p.varm, p.varm + 0.3);
       p.u += (dt * v * fart) / p.længde;
@@ -403,10 +436,11 @@ export function lavBord() {
       }
       p.kurve.getPointAt(p.u, tV);
       pos.setXYZ(i, tV.x, tV.y, tV.z);
-      // Hvid ude i den kolde luft, orange fra flammens fod. Toner ind i starten og ud foroven (additiv: mørkere er mindre)
+      // Hvid ude i den kolde luft, orange fra flammens fod. Toner ind i starten og ud foroven
       const lysnu = luftLys * THREE.MathUtils.smoothstep(p.u, 0, 0.08) * (1 - THREE.MathUtils.smoothstep(p.u, 0.82, 1));
-      tFarve.copy(LUFT_KOLD).lerp(LUFT_VARM, THREE.MathUtils.smoothstep(p.u, p.varm - 0.02, p.varm + 0.07)).multiplyScalar(lysnu);
+      tFarve.copy(LUFT_KOLD).lerp(LUFT_VARM, THREE.MathUtils.smoothstep(p.u, p.varm - 0.02, p.varm + 0.07));
       farve.setXYZ(i, tFarve.r, tFarve.g, tFarve.b);
+      alfa.setX(i, lysnu);
       if (i === 0) {
         luftRing.position.copy(tV);
         luftRingMat.opacity = 0.85 * lysnu;
@@ -414,6 +448,8 @@ export function lavBord() {
     });
     pos.needsUpdate = true;
     farve.needsUpdate = true;
+    alfa.needsUpdate = true;
+    luftMat.uniforms.uH.value = verden.renderer.getDrawingBufferSize(tPx).y;
     luftRing.lookAt(kamera.position);
   }
 

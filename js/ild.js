@@ -1105,6 +1105,12 @@ export function testAdgang() {
     // Luftens prikker (Ild 2, trin 3 og 4): vist, hvor tit prikken med ringen er nået op, og dens plads i verden
     luft: () => ({ vist: bord.t.luftstrøm, synlig: bord.t.luftstrøm && flamme === 'lys', fulgt: bord.luft.fulgt(), u: bord.luft.ringU(), ring: bord.luft.ringPrik(new THREE.Vector3()).toArray() }),
     visLuften: () => visLuften(),
+    // Luftens prik med ringen på skærmen i px (står den inden for scenen hele vejen rundt?)
+    prikPåSkærm() {
+      bord.luft.ringPrik(tV).project(verden.kamera);
+      const r = verden.renderer.domElement.getBoundingClientRect();
+      return { x: r.left + (tV.x + 1) / 2 * r.width, y: r.top + (1 - tV.y) / 2 * r.height };
+    },
     // Flammens midte på skærmen i px (et tryk på flammen i Ild 2, trin 3)
     flammePåSkærm() {
       bord.gruppe.localToWorld(tV.set(0, FOD + 1.1, 0)).project(verden.kamera);

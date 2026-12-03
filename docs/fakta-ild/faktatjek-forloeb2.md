@@ -25,3 +25,28 @@
 **Ny fælde:** "På rumstationen sidder røgalarmerne i loftet." Der er intet loft: De sidder i luftens returkanaler foran filtrene, for røgen stiger ikke op (skrevet i fælderne om Ild).
 
 **Ikke i PR 1** (kommer i PR 2 med trin 3 og kortet): "ca. fem gange så let som luften" og "for lidt luft giver sod og kulilte".
+
+## PR 2: luftstrømmen, rumtrinnet, NASA's foto og kortet om kulilte
+
+*3. december 2026, Opus (effort xhigh), `/faktatjek` før teksterne blev skrevet ind. Fælderne om Ild er læst igen. Kilderne er læst 2.-3. december 2026: Wikipedia "Flame", "Combustion", "Carbon monoxide", "Carbon monoxide poisoning", "Candle wick" og "Hot air balloon" i wikiteksten (`action=raw`) og NASA "Candle Flame – 1g vs Microgravity" (nasa.gov, 30. april 2020, siden og filen). Teksterne står i `js/data/forloeb/ild.js` (trinene `op` og `rum`), `js/data/hvorfor.js` (`ildLuftNok`), `js/data/ild.js` (`RUMFOTO`), `js/ild.js` (skiltene) og `index.html` (hjælpen og "Ærligt talt").*
+
+| Påstand | Kilde | Dom |
+|---|---|---|
+| Trin 3, Så: "Varm gas er lettere end luft og stiger op. Den trækker flammen op i en spids, og kold luft strømmer ind forneden." | NASA 2020 ("gravity-driven buoyant convection causes a candle flame to be teardrop-shaped"), W "Flame" ("evaporation of the fuel which rises in a laminar flow of hot gas"), [fakta-ild.md](../fakta-ild.md) afsnit 5 | OK |
+| "Hvorfor er varm gas lettere?": Molekylerne farer hurtigere rundt og støder hårdere, gassen breder sig ud, og den tungere, kolde luft skubber den op | Idealgasloven ved samme tryk og Arkimedes' lov (W "Hot air balloon": "lower density than the colder air outside") | OK |
+| "I flammen er en liter gas ca. fem gange så let som en liter kold luft" | Egen udregning: (T + 273) / 293 er 4,7 ved 1.100 °C, 5,0 ved 1.200 °C og 5,7 ved 1.400 °C (flammens temperaturer i [fakta-ild.md](../fakta-ild.md) afsnit 5). Forbrændingsgassen fra stearinsyre i luft vejer 28,8 g/mol mod luftens 29,0, så tætheden følger temperaturen | OK ("ca.") |
+| Svaret "Varm gas er let …": "Det er det samme, der løfter en varmluftballon." | W "Hot air balloon" ("The heated air inside the envelope makes it buoyant, since it has a lower density than the colder air outside") | OK |
+| Svaret "Flammen søger op mod oxygen": "Der er oxygen hele vejen rundt om flammen. Det er den varme gas, der stiger op." | Luften omgiver flammen. W "Flame" (diffusionsflamme: oxygen og brændstof mødes, hvor flammen er) | OK |
+| Svaret "Vægen peger opad": "Vægen bøjer tit lidt til siden, men flammen peger alligevel lige op." | W "Candle wick" ("Wicks are sometimes braided flat, so that as they burn they also curl back into the flame"). At flammen alligevel peger op, er det, alle kan se, og følger af Så | OK |
+| Trin 4, Så: "Uden op og ned stiger den varme gas ikke, så prikkerne står næsten stille." | W "Flame" ("In zero-G, convection does not carry the hot combustion products away", "natural convection no longer occurs"), NASA 2020 ("convective flows are absent") | OK. "Prikkerne" er tegningen (Ærligt talt) |
+| Trin 4, "Hvorfor bliver den rund?": Frisk luft kommer kun langsomt ind, og lige meget fra alle sider, så flammen når lige langt ud til alle sider og bliver rund. Roligt og næsten uden sod | W "Flame" ("the flame becomes spherical, with a tendency to become bluer"), NTRS 19970020585 ("pure diffusion flame"), NTRS 20010074076 ("Near steady") | OK (forenklet: diffusion er "langsomt ind fra alle sider") |
+| Billedteksten: "NASA: Et stearinlys på Jorden (1g) og i vægtløshed (µg, næsten ingen tyngde). Uden op og ned bliver flammen en lille, blå halvkugle." | NASA 2020 (titlen "1g vs Microgravity", mærkerne 1g og µg står på fotoet), NTRS 20010074076 ("hemispherical"). Siden siger "spherical", men fotoet viser en halvkugle (fælden) | OK. Mir nævnes ikke, for siden siger ikke, hvilket forsøg det er |
+| Kortet `ildLuftNok`: Med luft nok bliver kulstoffet til CO₂, og flammen brænder blåt | W "Flame" ("When enough air is supplied, no soot or carbon monoxide is produced and the flame becomes blue"), W "Combustion" | OK |
+| Med for lidt luft bliver noget af kulstoffet til sod, og noget til kulilte (CO), der har ét oxygen, hvor CO₂ har to | W "Combustion" ("Incomplete combustion will occur when there is not enough oxygen", "carbon can produce toxic carbon monoxide"), W "Flame" (sod), formlerne | OK |
+| "Kulilte er giftig at ånde ind." | W "Carbon monoxide" ("Poisonous by inhalation", "a poisonous, flammable gas that is colorless, odorless"). Hvorfor (over 200 gange fastere i blodet) står ved kulilte i Molekyler, som kortet linker til | OK |
+| "Derfor skal der være frisk luft, hvor et gasblus eller en brændeovn brænder." | W "Carbon monoxide" ("generated from malfunctioning fuel-burning stoves (wood, kerosene, natural gas, propane) … and from blocked flues"), W "Carbon monoxide poisoning" ("proper venting of gas appliances, keeping chimneys clean") | OK. Roligt, ingen opskrift (fakta-ild.md afsnit 13) |
+| "Ærligt talt": "Luftens prikker … er tegnet, så du kan følge strømmen. Den rigtige luft kan du ikke se." | Om tegningen. Prikkernes fart er ikke sat til et rigtigt tal (en målt fart i en stearinlysflamme er ikke fundet, så teksten siger intet om farten) | OK |
+
+**Ændret undervejs:** Så i trin 3 var 29 ord (skabelonen siger højst ca. 20). Tallet "ca. fem gange" flyttede ned i "Hvorfor er varm gas lettere?". Planens linje til "Ærligt talt" ("Den rigtige luft strømmer i hvirvler") er droppet: W "Flame" siger, at gassen i en stearinlysflamme stiger i en jævn (laminar) strøm.
+
+**Ny fælde:** "Luften om et stearinlys strømmer i hvirvler." Tæt på flammen stiger gassen jævnt (laminart, W "Flame"). Først højere oppe kan røgen begynde at hvirvle. Skrevet i fælderne om Ild.

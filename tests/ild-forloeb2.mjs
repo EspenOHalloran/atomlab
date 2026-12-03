@@ -1,8 +1,10 @@
-// Ild, turen "Flammens form og farve" (Ild 2, PR 1, docs/plan-ild-2.md): teksterne holder skabelonens grænser og
+// Ild, turen "Flammens form og farve" (Ild 2, PR 1 og 2, docs/plan-ild-2.md): teksterne holder skabelonens grænser og
 // fælderne (halvkugle, ikke kugle), turen starter fra ?forloeb=ild2 og af sig selv, når Ild 1 er taget, trin 1 (skeen i
 // den gule del bliver sort og glider ud af flammen), trin 2 (gasbrænderen, et tryk på luftringen og "Mere luft" tre gange
-// giver en blå flamme, teksten øverst følger ringen), trin 3 (rumstationen: tyngden glider langsomt og står stille under
-// pause), "Det så du", Ild 1's vej til den nye tur, "Næste ›" før handlingen og et skærmskift, der rydder op.
+// giver en blå flamme, teksten øverst følger ringen), trin 3 (luftens prikker kommer først efter et tryk på flammen,
+// bevæger sig, står stille under pause og inden for scenen), trin 4 (rumstationen: tyngden glider langsomt, prikkerne står
+// næsten stille, og NASA's foto åbner og lukker), "Det så du" med kortet om kulilte, Ild 1's vej til den nye tur, "Næste ›"
+// før handlingen og et skærmskift, der rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { ILD_1, ILD_2 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
@@ -21,8 +23,8 @@ const b20 = ILD_2.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter
 // den er varm" og "mindre" om gasbrænderen (står ikke i kilderne, faktatjek-forloeb2.md)
 const alt = JSON.stringify(ILD_2);
 const fælder = [/(?<!halv)kugle/i, /gul\w* del\w* er varmest/i, /blå, fordi den er varm/i, /bliver mindre/i].filter((r) => r.test(alt)).map(String);
-tjek('teksterne: 3 trin (trin 3 kommer i PR 2), Spørg ≤ 16 ord, Så ≤ 22 ord, "sod" i Ordbogen, alle gæt med svar og "Prøv det!", et "Hvorfor …?" i hvert trin, og ingen af fælderne',
-  ILD_2.trin.map((t) => t.id).join() === 'gul,luft,rum' && !lange.length && !mangler.length && !b20.length && !fælder.length
+tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "sod" i Ordbogen, alle gæt med svar og "Prøv det!", et "Hvorfor …?" i hvert trin, og ingen af fælderne',
+  ILD_2.trin.map((t) => t.id).join() === 'gul,luft,op,rum' && !lange.length && !mangler.length && !b20.length && !fælder.length
   && ILD_2.trin[0].ord.includes('sod') && FORLØB.includes(ILD_2) && ILD_2.før?.id === ILD_1.id && /halvkugle/.test(ILD_2.kernesætning),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler, b20: b20.map((t) => t.id), fælder }));
 
@@ -53,7 +55,7 @@ await kører('ild2');
 await page.waitForFunction(() => atomlabTest.ild.forløb.skilte().length === 2, null, { timeout: 10000, polling: 100 });
 const skilte1 = await T(() => atomlabTest.ild.forløb.skilte());
 tjek('turen starter af sig selv, når Ild 1 er taget, og fra ?forloeb=ild2. Trin 1 har skiltene "Skeen" og "Den gule del" inden for scenen og ikke oven i hinanden',
-  !selv.før && /En tur i 3 trin/.test(selv.intro ?? '') && skilte1.map((x) => x.tekst).join() === 'Skeen,Den gule del' && skilte1.every((x) => x.inden && x.fri),
+  !selv.før && /En tur i 4 trin/.test(selv.intro ?? '') && skilte1.map((x) => x.tekst).join() === 'Skeen,Den gule del' && skilte1.every((x) => x.inden && x.fri),
   JSON.stringify({ selv, skilte1 }));
 
 // Trin 1: skeen i den gule del bliver sort, og bagefter glider den ud ved siden af flammen, så soden kan ses
@@ -91,10 +93,52 @@ tjek('trin 2: gasbrænderen står gul med "Luftringen: lukket" og skiltet "Luftr
   && så2.sod < 0.15 && så2.skift === 'Luftringen: helt åben' && !så2.knapper.includes('Mere luft') && så2.luft === 1,
   JSON.stringify({ før2, ring, tryk1, iPause, så2 }));
 
-// Trin 3: rumstationen. Tyngden glider fra 1 til 0 over ca. 3 s med "Ingen op og ned …" øverst og står stille under pause
+// Trin 3: luftens prikker. De står ikke fremme, mens man gætter (scenen afslører ikke svaret). Et tryk på flammen viser dem
+await næste();
+await page.waitForFunction(() => atomlabTest.ild.trin() === 'op' && atomlabTest.ild.tilstand().flamme === 'lys' && !document.querySelector('#ildToning').classList.contains('mørk'), null, { timeout: 10000, polling: 100 });
+await page.waitForFunction(() => !atomlabTest.ild.fokusKører(), null, { timeout: 5000, polling: 50 });
+const før4 = await T(() => ({ luft: atomlabTest.ild.luft(), skilte: atomlabTest.ild.forløb.skilte(), knap: document.querySelector('#ild .fl-handling[data-knap="vis-luft"]')?.textContent }));
+const flamme = await T(() => atomlabTest.ild.flammePåSkærm());
+await page.touchscreen.tap(flamme.x, flamme.y);
+await page.waitForFunction(() => atomlabTest.ild.luft().vist, null, { timeout: 5000, polling: 50 });
+// Prikkerne bevæger sig på Jorden og står stille under pause. Prikken med ringen står inden for scenen hele vejen rundt
+const bevæg = await T(() => {
+  const a = atomlabTest.ild;
+  a.spol(0.6);
+  const r0 = a.luft().ring;
+  a.spol(0.6);
+  const r1 = a.luft().ring;
+  a.sætPause('pause');
+  a.spol(1);
+  const r2 = a.luft().ring;
+  a.sætPause('spil');
+  return { flyt: Math.hypot(r1[0] - r0[0], r1[1] - r0[1]), iPause: Math.hypot(r2[0] - r1[0], r2[1] - r1[1]), fase: a.forløb.fase() };
+});
+const inden = await T(() => {
+  const a = atomlabTest.ild;
+  const c = document.querySelector('#ildVindue canvas, canvas').getBoundingClientRect();
+  const v = document.querySelector('#ildVindue').getBoundingClientRect();
+  let ude = 0;
+  for (let i = 0; i < 40; i++) {
+    a.spol(0.15);
+    const p = a.prikPåSkærm();
+    if (p.x < v.left || p.x > v.right || p.y < v.top || p.y > v.bottom) ude++;
+  }
+  return { ude, c: c.width > 0 };
+});
+await fase('så');
+const så3 = await T(() => ({ luft: atomlabTest.ild.luft(), skilte: atomlabTest.ild.forløb.skilte(), linje: document.querySelector('#ild .forløb-linje').textContent }));
+tjek('trin 3: ingen prikker og ingen skilte, mens man gætter. Et tryk på flammen viser prikkerne med skiltene "Kold luft" og "Varm gas", de bevæger sig, står stille under pause og inden for scenen, og Så kommer, når prikken med ringen er nået op',
+  !før4.luft.vist && !før4.skilte.length && før4.knap === 'Vis luften' && bevæg.flyt > 0.2 && bevæg.iPause === 0 && bevæg.fase !== 'så' && !inden.ude
+  && så3.skilte.map((x) => x.tekst).join() === 'Kold luft,Varm gas' && så3.skilte.every((x) => x.inden && x.fri) && /lettere end luft/.test(så3.linje),
+  JSON.stringify({ før4, flamme, bevæg, inden, så3: { ...så3, linje: så3.linje.slice(0, 160) } }));
+
+// Trin 4: rumstationen. Tyngden glider fra 1 til 0 over ca. 3 s med "Ingen op og ned …" øverst og står stille under pause
 await næste();
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'rum' && atomlabTest.ild.tilstand().flamme === 'lys', null, { timeout: 10000, polling: 100 });
 const før3 = await T(() => atomlabTest.ild.skift());
+// Prikkerne står fremme fra trin 3 og bevæger sig på Jorden
+const jord = await T(() => { const a = atomlabTest.ild; const r0 = a.luft().ring; a.spol(0.6); const r1 = a.luft().ring; return { vist: a.luft().vist, flyt: Math.hypot(r1[0] - r0[0], r1[1] - r0[1]) }; });
 await page.click('#ild .fl-gæt >> nth=0');
 const undervejs = await T(() => {
   const a = atomlabTest.ild;
@@ -109,11 +153,35 @@ const undervejs = await T(() => {
 });
 await spol(3);
 await fase('så');
-const så3 = await T(() => ({ skift: atomlabTest.ild.skift(), tyngde: atomlabTest.ild.lysFlamme().tyngde, linje: document.querySelector('#ild .forløb-linje').textContent, valgt: document.querySelector('#ild .fl-handling[data-knap="rum"]')?.classList.contains('valgt') }));
-tjek('trin 3: "På Jorden" før, "Ingen op og ned …" undervejs (stadig halvvejs efter 1,2 s og stille under pause), og så en halvkugle med Mir i svaret på gættet',
-  før3 === 'På Jorden' && undervejs.skift === 'Ingen op og ned …' && undervejs.tyngde > 0.15 && undervejs.tyngde < 0.6 && undervejs.fase !== 'så' && undervejs.iPause === undervejs.tyngde
-  && så3.skift === 'Rumstation: ingen op og ned' && så3.tyngde < 0.08 && /blå halvkugle/.test(så3.linje) && /45 minutter/.test(så3.linje) && så3.valgt,
-  JSON.stringify({ før3, undervejs, så3 }));
+const så4 = await T(() => {
+  const a = atomlabTest.ild;
+  const r0 = a.luft().ring;
+  a.spol(0.6);
+  const r1 = a.luft().ring;
+  return { skift: a.skift(), tyngde: a.lysFlamme().tyngde, linje: document.querySelector('#ild .forløb-linje').textContent, valgt: document.querySelector('#ild .fl-handling[data-knap="rum"]')?.classList.contains('valgt'),
+    flyt: Math.hypot(r1[0] - r0[0], r1[1] - r0[1]), skilte: a.forløb.skilte().map((x) => x.tekst), foto: document.querySelector('#ild .fl-handling[data-knap="foto"]')?.textContent };
+});
+tjek('trin 4: prikkerne bevæger sig på Jorden, "På Jorden" før, "Ingen op og ned …" undervejs (stadig halvvejs efter 1,2 s og stille under pause), og så en halvkugle med Mir i svaret på gættet, prikkerne står næsten stille (under en tiendedel af farten på Jorden) med skiltet "Luften står næsten stille", og "Se NASA\'s foto ›" står under Så',
+  jord.vist && jord.flyt > 0.2 && før3 === 'På Jorden' && undervejs.skift === 'Ingen op og ned …' && undervejs.tyngde > 0.15 && undervejs.tyngde < 0.6 && undervejs.fase !== 'så' && undervejs.iPause === undervejs.tyngde
+  && så4.skift === 'Rumstation: ingen op og ned' && så4.tyngde < 0.08 && /blå halvkugle/.test(så4.linje) && /45 minutter/.test(så4.linje) && så4.valgt
+  && så4.flyt < jord.flyt / 10 && så4.skilte.join() === 'Luften står næsten stille' && så4.foto === 'Se NASA\'s foto ›',
+  JSON.stringify({ jord, før3, undervejs, så4: { ...så4, linje: så4.linje.slice(0, 160) } }));
+
+// NASA's foto: åbner stort over scenen med billedteksten, det store foto bliver hentet, og "Luk" og Esc lukker det
+const hentet = [];
+page.on('request', (r) => { if (/billeder\/ild\//.test(r.url())) hentet.push(r.url().split('/').pop()); });
+await page.click('#ild .fl-handling[data-knap="foto"]');
+await page.waitForFunction(() => atomlabTest.ild.foto()?.stor, null, { timeout: 15000, polling: 100 });
+const foto = await T(() => atomlabTest.ild.foto());
+await page.click('#ild .gaade-storfoto-luk');
+const lukket = await T(() => atomlabTest.ild.foto());
+await page.click('#ild .fl-handling[data-knap="foto"]');
+await page.waitForFunction(() => atomlabTest.ild.foto(), null, { timeout: 5000, polling: 100 });
+await page.keyboard.press('Escape');
+const esc = await T(() => ({ foto: atomlabTest.ild.foto(), fase: atomlabTest.ild.forløb.fase(), kører: atomlabTest.ild.forløb.kører() }));
+tjek('NASA\'s foto åbner med billedteksten (NASA, halvkugle), det store foto (1041 punkter bredt) bliver hentet, og "Luk" og Esc lukker det uden at lukke turen',
+  foto.tekst.startsWith('NASA:') && /halvkugle/.test(foto.tekst) && foto.bredde === 1041 && hentet.includes('rumflamme.jpg') && lukket === null && esc.foto === null && esc.fase === 'så' && esc.kører === 'ild2',
+  JSON.stringify({ foto, hentet, lukket, esc }));
 
 // "Det så du": kortet midt i scenen med opsamlingen og to veje. Teksten øverst er væk
 await næste();
@@ -122,9 +190,15 @@ await page.waitForTimeout(400);
 const slut = await læsSlutKort(page, 'ild');
 const skiftSlut = await T(() => atomlabTest.ild.skift());
 const taget = await T(async () => (await import('./js/fremgang.js')).forløbTaget('ild2'));
-tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen" og "Er ild plasma?", teksten øverst er væk, og turen er husket som taget',
+// Vej 3: kortet om luft og kulilte med linket til Molekyler
+await page.click('#ild .tur-slut .fl-vej >> text=luft nok');
+await page.waitForFunction(() => !document.querySelector('.hvorfor-kort')?.classList.contains('skjult'), null, { timeout: 5000, polling: 100 });
+const kort = await T(() => ({ titel: document.querySelector('.hvorfor-kort h3, .hvorfor-kort .hk-titel')?.textContent ?? '', link: document.querySelector('.hvorfor-kort .hk-link')?.textContent ?? '', luft: atomlabTest.ild.luft().synlig }));
+await page.keyboard.press('Escape');
+tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen", "Er ild plasma?" og "Hvorfor skal en gasflamme have luft nok?" (kortet med linket "Byg kulilte i Molekyler ›"), teksten øverst og prikkerne er væk, og turen er husket som taget',
   slut.ok && slut.side1.tekst.includes(ILD_2.kernesætning) && slut.side1.tekst.includes(ILD_2.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_2.opsamling.betydning)
-  && slut.veje.join() === 'Leg med flammen,Er ild plasma?' && !skiftSlut && taget, JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje }, skiftSlut, taget }));
+  && slut.veje.join() === 'Leg med flammen,Er ild plasma?,Hvorfor skal en gasflamme have luft nok?' && /Byg kulilte i Molekyler/.test(kort.link) && !skiftSlut && taget,
+  JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje, rulles: slut.rulles }, kort, skiftSlut, taget }));
 await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 
@@ -149,7 +223,7 @@ tjek('Ild 1\'s slutkort fører til "Næste tur: Flammens form og farve ›", og 
 await T(() => atomlabTest.ild.startTur2());
 await kører('ild2');
 const vist = [];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 4; i++) {
   await page.waitForFunction(() => ['gæt', 'gør'].includes(atomlabTest.ild.forløb.fase()) && !document.querySelector('#ildToning').classList.contains('mørk'), null, { timeout: 10000, polling: 100 });
   await T(() => atomlabTest.ild.forløb.visMigNu());
   for (let t = 0; t < 40 && (await T(() => atomlabTest.ild.forløb.fase())) !== 'så'; t++) {
@@ -157,9 +231,9 @@ for (let i = 0; i < 3; i++) {
     await page.waitForTimeout(150);
   }
   vist.push(await T(() => atomlabTest.ild.forløb.fase()));
-  if (i < 2) await næste();
+  if (i < 3) await næste();
 }
-tjek('"Næste ›" før handlingen fører hvert af de tre trin helt til Så', vist.every((x) => x === 'så'), JSON.stringify(vist));
+tjek('"Næste ›" før handlingen fører hvert af de fire trin helt til Så', vist.length === 4 && vist.every((x) => x === 'så'), JSON.stringify(vist));
 
 // Et skærmskift midt i toningen fra lyset til gasbrænderen rydder op (ingen linje, intet trin, ingen toning)
 await T(() => atomlabTest.ild.startTur2());
@@ -170,6 +244,12 @@ await T(() => { document.querySelector('#ild .fl-næste').click(); location.hash
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000, polling: 100 });
 const ryddet = await T(() => ({ kører: atomlabTest.ild.forløb.kører(), trin: atomlabTest.ild.trin(), opdateres: atomlabTest.ild.opdateres(), linje: document.querySelectorAll('.forløb-linje').length, mørk: document.querySelector('#ildToning').classList.contains('mørk') }));
 tjek('et skærmskift midt i turen rydder op (ingen linje, intet trin, ingen toning, bordet ikke opdateret)', !ryddet.kører && !ryddet.trin && !ryddet.opdateres && !ryddet.linje && !ryddet.mørk, JSON.stringify(ryddet));
+
+// Linket i kortet om kulilte åbner "Del elektroner" i Molekyler (åbnMolekyler i js/gaa.js, som data-gaa="molekyler:byg")
+await T(async () => (await import('./js/gaa.js')).åbnMolekyler('byg'));
+await page.waitForFunction(() => atomlabTest.aktiv() === 'molekyler', null, { timeout: 20000, polling: 100 });
+const mol = await T(() => document.querySelector('#molekyler').classList.contains('del-elektroner'));
+tjek('linket "Byg kulilte i Molekyler ›" åbner Molekyler i "Del elektroner"', mol, String(mol));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
