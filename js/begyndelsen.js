@@ -239,7 +239,7 @@ function tryk(x, y) {
   if (scene === 'trappe') vælgTrin(tegning.trappe.trinVed(stråle.ray));
   else if (scene === 'kolbe') {
     if (trin === 'luften' && !kolbe.skiftet) forløbVink('Skift først luften.');
-    else lyn();
+    else if (!trin || kolbe.lyn < LYN_FULD) lyn(); // i turen er tre lyn nok (så de molekyler, der har skilte, bliver)
   } else if (scene === 'hinde') dryp();
   else if (scene === 'rna') kopiér();
 }
