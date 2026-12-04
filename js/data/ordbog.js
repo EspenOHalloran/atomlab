@@ -490,6 +490,17 @@ export const ORDBOG = [
     ],
   },
   {
+    id: 'energitrin', ord: 'Energitrin',
+    former: ['energitrin', 'energitrinet', 'energitrinene'],
+    // Kilder: docs/fakta-kvantefysik.md afsnit 2 ("Ord: Brug energitrin, lærebøgerne siger energiniveau") og
+    // docs/fakta-kvantefysik/faktatjek-toner.md (afsnittet om turen T3)
+    tekst: 'En af de bestemte energier, en elektron kan have i et atom, ligesom trinene på en trappe. Måler man elektronens energi, får man altid et af trinene, aldrig noget midt imellem. Lærebøger kalder det også et energiniveau.',
+    mere: [
+      ['Hvorfor har atomet trin?', 'Elektronen breder sig som en bølge, og kernens træk holder bølgen spærret inde. Ligesom en streng, der er spændt fast i begge ender, kan den så kun have bestemte former, og hver form har sin egen energi.'],
+      ['Hvad har trinene med lys at gøre?', 'Når elektronen falder til et lavere trin, sender atomet lys ud med præcis den energi, springet har, og derfor med én bestemt farve. Hvert grundstof har sine egne trin og derfor sine egne farver.'],
+    ],
+  },
+  {
     id: 'moderator', ord: 'Moderator',
     former: ['moderator', 'moderatoren', 'moderatorer'],
     tekst: 'Et stof (fx vand eller grafit), der bremser neutronerne i en reaktor. Langsomme neutroner spalter lettere uran-235.',

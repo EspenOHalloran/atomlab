@@ -21,6 +21,7 @@ import { lukHvorfor } from './lag.js';
 import { øvelse } from './paneler.js';
 import { STRIBER } from './data/forloeb/kvante.js';
 import { BAKKEN } from './data/forloeb/kvante-bakken.js';
+import { TONER } from './data/forloeb/kvante-toner.js';
 import {
   STANDARD, GRÆNSER, SLAGS, SPRÆKKER, STRIBE_Y, SPRÆKKE_HØJDE, kugleForstørrelse, PANEL, PRIKKER, SKYDER, KVANTE_KORT,
   bølgelængde, nanometer, lysFarve, åbneSprækker, lavFordeling, tilfældig, histogram, toppe, mørkeStriber, panelNøgle, talTekst,
@@ -129,13 +130,17 @@ export function lav() {
     vindue: $('kvanteVindue'), skilt, ikoner: IKON, efterTur: () => visTure(),
     striber: { taget: () => fremgang.forløbTaget(STRIBER.id), start: () => startTur() },
   });
-  tonerDel = lavTonerDel({ vindue: $('kvanteVindue'), skilt });
+  // Tonernes tur (T3) har også sin egen DEL (js/kvante-toner.js), og dens vej "Gennem bakken" starter bakkens tur
+  tonerDel = lavTonerDel({
+    vindue: $('kvanteVindue'), skilt, efterTur: () => visTure(),
+    bakken: { taget: () => fremgang.forløbTaget(BAKKEN.id), start: () => startAndenTur('bakke') },
+  });
   for (const b of document.querySelectorAll('[data-kv-scene]')) {
     b.addEventListener('click', () => {
       if (b.dataset.kvScene === scene) return;
       lyd.klik();
-      // Strengen og trappen har ingen tur endnu (T3): En tur, der kører, slutter
-      if (b.dataset.kvScene === 'toner' && kørerForløb()) stopForløb();
+      // En tur, der kører, slutter (hver scene har sin egen tur)
+      if (kørerForløb()) stopForløb();
       vælgScene(b.dataset.kvScene);
     });
   }
@@ -161,7 +166,7 @@ export function lav() {
   hvorforBænk();
   lavTryk();
   lavTurSkyd();
-  lavTurKnap($('kvante'), [STRIBER, BAKKEN], (t) => (t.id === BAKKEN.id ? startBakkeTur() : startTur()));
+  lavTurKnap($('kvante'), [STRIBER, TONER, BAKKEN], (t) => (t.id === BAKKEN.id ? startAndenTur('bakke') : t.id === TONER.id ? startAndenTur('toner') : startTur()));
   // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen (for den scene, der er fremme)
   new ResizeObserver(() => {
     const r = $('kvanteVindue').getBoundingClientRect();
@@ -219,6 +224,7 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
       visTure();
     }
     if (id === 'bakke' && !efter && !kørerForløb() && starterSelv(BAKKEN)) return bakkeDel.startTur();
+    if (id === 'toner' && !efter && !kørerForløb() && starterSelv(TONER)) return tonerDel.startTur();
     efter?.();
   };
   if (straks || ROLIG || id === scene) return gør();
@@ -244,8 +250,7 @@ function visTure() {
     b.classList.toggle('her', her);
     if (her) b.setAttribute('aria-current', 'true');
     else b.removeAttribute('aria-current');
-    // (Strengen og trappen har ingen tur endnu, T3)
-    const tur = { baenk: STRIBER.id, bakke: BAKKEN.id }[b.dataset.kvScene];
+    const tur = { baenk: STRIBER.id, toner: TONER.id, bakke: BAKKEN.id }[b.dataset.kvScene];
     const taget = Boolean(tur) && fremgang.forløbTaget(tur);
     b.classList.toggle('løst', taget);
     b.querySelector('.flueben').textContent = taget ? '✓' : '▶';
@@ -276,8 +281,9 @@ export function start() {
   // Ellers starter turen af sig selv første gang, og når man kommer fra "Din fremgang" eller turens link.
   // Bakkens tur fra et link (?forloeb=bakken, "Din fremgang" eller kortet i Stjerneovnen) skifter først til bakken.
   const slags = tagVentKvante();
-  const vent = tagVentForløb([STRIBER.id, BAKKEN.id]);
+  const vent = tagVentForløb([STRIBER.id, TONER.id, BAKKEN.id]);
   if (vent === BAKKEN.id) vælgScene('bakke', { straks: true, efter: () => bakkeDel.startTur() });
+  else if (vent === TONER.id) vælgScene('toner', { straks: true, efter: () => tonerDel.startTur() });
   else if (vent || (!slags && starterSelv(STRIBER))) startTur();
   else if (slags) vis(slags, { straks: true });
 }
@@ -860,12 +866,13 @@ function startTur() {
   startForløb(STRIBER, DEL);
 }
 
-// Bakkens tur ("↻ Tur"): fra bænken først over til bakken
-function startBakkeTur() {
+// Bakkens og tonernes tur ("↻ Tur" og vejene): først over til den scene, turen hører til
+function startAndenTur(id) {
   if (!aktiv) return;
   lukHvorfor();
-  if (scene !== 'bakke') return vælgScene('bakke', { efter: () => aktiv && bakkeDel.startTur() });
-  bakkeDel.startTur();
+  if (kørerForløb()) stopForløb();
+  if (scene !== id) return vælgScene(id, { efter: () => aktiv && andenDel(id).startTur() });
+  andenDel(id).startTur();
 }
 
 // Bænken til et trin: slags, begge sprækker åbne, måleren slukket og standardmålene. Bagvæggen ryddes.

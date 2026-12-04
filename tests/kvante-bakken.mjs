@@ -153,9 +153,9 @@ const lab = await T(() => ({ kører: atomlabTest.kvante.forløb.kører(), valg: 
 await page.click('#kvante .tur-knap');
 const turListe = await T(() => [...document.querySelectorAll('.tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('"Det så du" står i scenen uden at rulle (Eddington på side 2), og bagefter er laboratoriet standardbakken med protoner, listen har ✓, og "↻ Tur" har begge ture',
+tjek('"Det så du" står i scenen uden at rulle (Eddington på side 2), og bagefter er laboratoriet standardbakken med protoner, listen har ✓, og "↻ Tur" har alle tre ture (bænken, tonerne og bakken)',
   slut.ok && /Eddington/.test(slut.lille) && slut.veje.length === 3 && lab.kører === null && lab.valg.slags === 'proton' && !lab.valg.sol && lab.valg.tykkelse === STANDARD.tykkelse
-  && lab.valg.energi === 0.85 && lab.ring === null && lab.skyd && lab.ture.find((t) => t.scene === 'bakke')?.tekst.startsWith('✓') && turListe.length === 2,
+  && lab.valg.energi === 0.85 && lab.ring === null && lab.skyd && lab.ture.find((t) => t.scene === 'bakke')?.tekst.startsWith('✓') && turListe.length === 3,
   JSON.stringify({ slut: { ok: slut.ok, lille: slut.lille, veje: slut.veje }, lab, turListe }));
 
 // ---------- Telefon på langs og tablet på højkant: Solens bakke og mærkerne ----------

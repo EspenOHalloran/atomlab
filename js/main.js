@@ -245,7 +245,7 @@ function fremgangPrDel() {
   // Begyndelsen har ingen opgaver endnu, kun turen (L5)
   ud.begyndelsen = { løst: fremgang.forløbTaget('begyndelsen') ? 1 : 0, ialt: 1, slags: 'ture' };
   // Kvantefysik har ingen opgaver endnu, kun turen "Prikker bliver til striber"
-  ud.kvante = { løst: ['striber', 'bakken'].filter((id) => fremgang.forløbTaget(id)).length, ialt: 2, slags: 'ture' };
+  ud.kvante = { løst: ['striber', 'toner', 'bakken'].filter((id) => fremgang.forløbTaget(id)).length, ialt: 3, slags: 'ture' };
   for (const id of ['solsystem', 'kosmos']) {
     const set = setFænomener(id);
     const liste = FÆNOMEN_IDER[id];

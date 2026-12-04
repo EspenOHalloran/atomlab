@@ -172,3 +172,9 @@ Op til ca. 15 påstande pr. PR tjekker sessionen selv (`/faktatjek`). Forløb 2 
   - **"Ærligt talt"** siger, at en klemt sky ikke er et trin (måleren viser energien i gennemsnit, kun bunden er et rigtigt trin).
   - **Til T3:** Turens trin 4 kan starte med skyen klemt (fx `sætSky(0.45)`) og bruge skyderen. Den gule ring og et træk i selve skyen i 3D er ikke lavet: Det kan T3 lave som bakkens kant (`lavTræk` i `js/kvante-bakke.js`), eller turen kan pege på skyderen.
 
+- **T3 er lavet 4. december 2026** (turen "Atomets toner", ordet `energitrin`, linket fra Værkstedet, koden i [kode/kvante-3.md](kode/kvante-3.md), faktatjekket nederst i [faktatjek-toner.md](fakta-kvantefysik/faktatjek-toner.md), testen `kvante-toner`). **Valgt af orkestratoren 2026-12-04, kan ændres af jer:** Alle fire trin trækker eller trykker i 3D ved en gul ring (venstre panel er skjult i turen), og Værkstedets link åbner scenen, så turen starter selv første gang. **Valgt af sessionen, kan ændres af jer:**
+  - **Lampen er kun tændt i trin 2**, og strengen falder til ro uden for trin 1, så der er mindre på skærmen. Trin 1 ser tæt på strengen.
+  - **Trin 1 tæller tonerne** i skiltet ("2 af 3 toner fundet"). En tone tæller, når strengen svinger mindst 3,5 gange motoren.
+  - **Trin 3:** Elektronen venter på trin 3, til man trykker ("Ærligt talt" siger det), og det røde fald står 3,5 s, før den falder videre, så Så kommer, mens det røde mærke står der.
+  - **Opsamlingen** siger "Trinene er med til at give atomerne deres størrelse" (ikke "giver", fordi Pauli-princippet også er med i større atomer), og `slutTekst` nævner Bohr 1913 og Schrödinger 1926 (ikke Heisenberg, hvis matrixmekanik ikke bruger bølger).
+  - **Vejene:** "Leg frit med strengen og trappen", "Se skyerne i 3D" (Værkstedet med "Elektronsky") og "Gennem bakken" (eller kortet "Sker springet på ingen tid?", når bakken er taget).

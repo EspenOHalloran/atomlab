@@ -9,6 +9,7 @@ import { FEJLEN } from './fejlen.js';
 import { KOPIEN } from './kopien.js';
 import { STRIBER } from './kvante.js';
 import { BAKKEN } from './kvante-bakken.js';
+import { TONER } from './kvante-toner.js';
 import { KNALDGAS_1 } from './knaldgas.js';
 import { LAND_MED_HUYGENS } from './land-med-huygens.js';
 import { MØDES } from './molekyler.js';
@@ -20,7 +21,7 @@ import { REJSEN_I_TID, HVORDAN_KAN_DET_SKE } from './tid.js';
 import { DEN_NYE_STJERNE } from './tycho.js';
 import { UNDER_ISEN } from './under-isen.js';
 
-export const FORLØB = [FØRSTE_ATOM, STRIBER, BAKKEN, MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, BATTERI_1, OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, OVERBLIK, SATURNS_ØRER, DEN_NYE_STJERNE, HIMLENS_UR, LIGE_HURTIGT, UNDER_ISEN, LAND_MED_HUYGENS];
+export const FORLØB = [FØRSTE_ATOM, STRIBER, TONER, BAKKEN, MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, BATTERI_1, OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, OVERBLIK, SATURNS_ØRER, DEN_NYE_STJERNE, HIMLENS_UR, LIGE_HURTIGT, UNDER_ISEN, LAND_MED_HUYGENS];
 
 export const forløbMed = (id) => FORLØB.find((f) => f.id === id) ?? null;
 export const forløbI = (del) => FORLØB.filter((f) => f.del === del);

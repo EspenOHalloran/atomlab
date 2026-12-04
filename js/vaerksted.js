@@ -961,6 +961,8 @@ function opdaterInfo() {
         ? 'Orbitaler: Formerne viser, hvor de yderste elektroner sandsynligvis er (s blå, p lyserød, d grøn, f orange). De har ingen skarp kant og er regnet som for hydrogen.'
         : 'Orbitaler: Her er elektronerne sandsynligvis (s blå, p lyserød, d grøn, f orange). Formerne er regnet som for hydrogen og passer kun omtrent for større atomer.';
   if (p + n > 1) el.model.textContent += ' De gyldne lyspunkter i kernen viser, hvor kernekraften "limer" partiklerne sammen. Kraften selv kan man ikke se.';
+  // Med "Elektronsky" tændt: et link til Kvantefysiks "Atomets toner" (forløb 2, T3), hvor man ser, hvorfor skyen har trin
+  if (atom.visning === 'sky') el.model.insertAdjacentHTML('beforeend', ' <button class="link-knap" data-gaa="kvante:toner">Hvorfor har atomet trin? ›</button>');
 
   // Fanen "Fakta"
   el.fakta.textContent = faktaOm(p);
