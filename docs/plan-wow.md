@@ -44,7 +44,7 @@
 > Spor: (sporet i tabellen). Navngiv chatten "(Spor) · Wow W(n): (delen)". Læs CLAUDE.md, sporets fil, rækken for W(n) i `docs/plan-wow.md` (og afsnittet "Fysikken skal stadig være ærlig"), stilguiden C1, tjekliste E og den fil i `docs/kode/`, der beskriver delen. Tjek først i `origin/main`, at det ikke er lavet. Skriv wow-øjeblikket ned, tag skærmbilleder før (pc 1920×940 og tablet 1024×768), byg forbedringen, tag skærmbilleder efter, og forbedr mindst én gang til. Hold budgettet i `docs/retning.md` (Ydelse), og se efter med `LAV_KVALITET` og `ROLIG`. Snyder animationen mere end før, så skriv det i nørd-teksten eller "Ærligt talt". Nye tekster med fakta: `/faktatjek`. Afslut med `/faerdig` (tests `--ændret`, en linje i "Ikke afprøvet" om, hvad I skal se efter på tabletten), sæt kryds ved W(n) i `docs/plan-wow.md`, og lav commit, PR og merge.
 
 ## Status
-- [ ] W1 Tyngdebølger
+- [x] W1 Tyngdebølger (4. december 2026: lyse bølgetoppe, ringen fra sammensmeltningen, der rammer detektoren, et stærkere glimt og kameraet lavere)
 - [ ] W2 Kvantefysik
 - [ ] W3 Stjerneovnen
 - [ ] W4 Kilonova
