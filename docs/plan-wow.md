@@ -49,4 +49,4 @@
 - [x] W3 Stjerneovnen (4. december 2026: den første fusion af hver slags som et øjeblik, se docs/kode/skaerme.md)
 - [x] W4 Kilonova (4. december 2026: set fra siden med blåt mod polerne og et rødt bælte, guldglimt, hvert navn én gang, mindre overbelyst, se [kode/kosmos-2.md](kode/kosmos-2.md))
 - [x] W5 Reaktoren (4. december 2026: neutronerne med haler, brudstykkerne ved hver spaltning, vandet bliver blåt med effekten, og det blå skær samler sig om de spaltede kerner, se docs/kode/skaerme.md)
-- [ ] W6 Ny stjerne
+- [x] W6 Ny stjerne (4. december 2026: glødende gas, der lyses op indefra, en blød tænding uden glimt, og en glødende skal, der blæser skyen væk, så stjernen står klar, se [kode/kosmos-2.md](kode/kosmos-2.md))
