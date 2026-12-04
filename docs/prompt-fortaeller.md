@@ -1,0 +1,14 @@
+# Prompt: Fortælleren og indledningerne (løsningsforslag til fund fra pc-prøven)
+
+*Skrevet af Sonnet-sessionen "pc-prøver" 4. december 2026. Model: Opus, effort høj (UI/UX og danske tekster). Opgaven er først at foreslå, så få et "go", så bygge.*
+
+---
+
+Spor Småting (eller Forløb). Navngiv chatten "Småting · Fortælleren og indledningerne". Læs CLAUDE.md, DESIGN.md, `docs/stilguide.md` (A1, B11-B14, B18, B20), `docs/kode/faelles-2.md` (`beskeder.js`), tjeklisterne D og E og de fire punkter i `docs/lige-nu/aabne-punkter.md` under "Fejl i programmet", der er skrevet 4. december 2026 ud fra jeres pc-prøve (svarene står i `docs/proeven-svar-2026-12.md`). Tjek først i `origin/main`, at det ikke er bygget.
+
+1. **Underteksterne overses** (alle undertekster fra `js/beskeder.js`; set i Antistof og Mørkt stof): Teksten nederst er lille og kan skifte flere gange, før man ser den. Jeres ønske: én fælles standard, og den skal være rigtig god. Skriv først et forslag (placering, størrelse, hvor længe den står, hvordan man finder den igen, forholdet til Forløb-linjen og loggen), og få et go. Sonnet-sessionens ideer, ikke besluttet: fast plads højt i scenen, større skrift, bliver stående til noget nyt kommer med en glidende afløsning, tæller "2 af 5" eller loggen, et kort pulserende fokus ved ny tekst. Tilføj en regel i `docs/stilguide.md`.
+2. **Gådekort mangler en indledning** ("Hvor stopper kvanteverdenen?", `id: 'kvante'` i `js/data/gaader.js`): Den siger "hvor stopper det", før den har sagt, hvad kvanteverdenen er, og hvorfor det er spændende. Foreslået: et trin 0 "Hvad er kvanteverdenen?" (billedtekst, et gæt, "så" med hvorfor det er spændende), titlen evt. "Hvor stor kan en bølge være?". **Undersøg alle gådekort** for samme mangel, og skriv en regel i stilguiden ("hvert kort starter med, hvad emnet er, og hvorfor det er spændende"). Tekster med fakta: `/faktatjek` (fx at computere og lasere bygger på kvantefysik skal formuleres forsigtigt).
+3. **Batteriet: "forsiden" forstås ikke** (ingen af jer to forstod det): "forsiden" er vores eget ord (søjle 0 i `js/batteri.js`, rækken nærmest elektrolytten). Skil sig af med ordet i skilte, kortet `batterisag` og trinene, eller vis det i scenen (en markeret indgang, "længere inde"). Skriv sætningen som en kæde, man kan følge.
+4. **Batteriets tur, trin 2: "Nej" uden synligt spørgsmål** (`mere` i `js/data/forloeb/batteri.js`): Spørgsmålet forsvinder, når kortet åbnes, og "Ja, den lange vej udenom." står lige over som lille skrift. Foreslået: gentag spørgsmålet over svaret og start svaret uden Ja/Nej. Søg i `js/data/forloeb/` efter `mere`, der starter med Ja/Nej.
+
+Færdig, når: forslagene er godkendt, bygget, testet med `--ændret`, viser skærmbilleder i pc-, tablet- og telefonstørrelse, og dokumenterne er rettet (stilguiden, `docs/kode/`, de åbne punkter flyttes til arkivet med datoen).
