@@ -1,6 +1,6 @@
 // Beskeder. Hver slags har sin faste plads, så de ikke dækker det, man skal se på:
-// - Undertekster nederst i 3D-billedet fortæller, hvad der sker lige nu. Der er kun én ad gangen,
-//   og en ny afløser den gamle. Lange tekster bliver skåret af, og så kan man trykke "Mere".
+// - Undertekster nederst i 3D-billedet fortæller, hvad der sker lige nu (fortælleren, stilguiden A1). Der er kun én
+//   ad gangen. Lange tekster bliver skåret af, og så kan man trykke "Mere". Reglerne står ved visUndertekst.
 // - Belønninger (opgave klaret, nyt grundstof) er små piller øverst til højre i 3D-billedet.
 //   Tryk på en pille for at læse mere.
 // - Store advarsler (fast: true) bliver stående, til man lukker dem.
@@ -8,12 +8,13 @@
 //
 // visBesked({ titel, tekst, type, varighed, forsinkelse, fast, trin, vedTrin, log, hvorfor })
 //   type: 'info', 'reaktion', 'henfald', 'advarsel', 'fase' (undertekster) eller 'klaret', 'opdaget' (piller)
-//   varighed: mindste tid i ms (ellers regnes den ud fra tekstens længde). 0 = bliv stående, til noget nyt kommer.
+//   varighed: mindste tid i ms (ellers STÅ_TID). 0 = bliv stående, til noget nyt kommer.
 //   forsinkelse: vent så mange ms, før beskeden vises (så man når at se det, der sker).
 //   trin: [nr, ialt] viser små prikker, fx ved faserne i Kosmos. vedTrin(nr): et tryk på en prik går til trin nr.
 //   log: false = gem ikke beskeden i loggen.
 //   hvorfor: et id i data/hvorfor.js eller { spørgsmål, svar }. Så slutter underteksten med "Hvorfor?",
 //   som åbner forklaringen (underteksten selv er kort, se docs/plan-lag.md).
+//   iTur: true = vises også under en tur, false = aldrig under en tur (ellers afgør visUndertekst det).
 
 import { lyd } from './lyd.js';
 import { visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
@@ -29,6 +30,19 @@ let log = { sidstSet: 0, beskeder: [] };
 let undertekst = null; // den undertekst, der vises nu: { el, b, timer }
 let venter = null; // en undertekst, der venter på, at en stor advarsel bliver lukket
 let fuldTekst = false; // har man trykket "Mere", vises hele teksten også i de næste undertekster
+// Fortælleren (jeres valg 4. december 2026, forslag A efter pc-prøven: "teksten nederst … kan skifte flere gange,
+// før man ser den"). Se visUndertekst.
+const STÅ_TID = 30000; // en undertekst står, til noget nyt kommer, eller man lukker den, dog højst 30 s
+const HISTORIK_MAKS = 5; // "‹" henter de seneste 5 tekster på skærmen frem igen
+const KØ_MAKS = 2; // højst 2 tekster venter. Kommer der flere, springes de ældste over (de står i loggen)
+const SVAR_TID = 1500; // en tekst inden for 1,5 s efter et tryk er et svar på det, man lige gjorde
+const TEST = Boolean(globalThis.atomlabTestHurtig);
+let køITest = false; // med ?test er køen slået fra (testene venter ikke på læsetid), medmindre testen slår den til
+const historik = []; // de seneste tekster på denne skærm (ikke trin og faste advarsler)
+let bladret = 0; // hvor mange tekster man har bladret tilbage (0 = den nyeste)
+const ventende = []; // tekster, der venter på, at den forrige har stået længe nok til at blive læst
+let køTimer = null;
+let sidsteHandling = -1e9; // tidspunktet for det sidste tryk eller den sidste tast (performance.now())
 const piller = []; // { el, timer }
 const kø = []; // piller, der venter på plads
 const forsinkede = new Set();
@@ -41,6 +55,8 @@ function $(id) {
 }
 
 export function lavBeskeder() {
+  // Fortælleren skal vide, om en tekst er et svar på det, man lige gjorde (se iTur i visUndertekst)
+  for (const h of ['pointerdown', 'keydown']) addEventListener(h, () => { sidsteHandling = performance.now(); }, true);
   try {
     const gemt = JSON.parse(localStorage.getItem(LOG_NØGLE));
     if (gemt && Array.isArray(gemt.beskeder)) log = gemt;
@@ -102,6 +118,10 @@ export function rydBeskeder() {
   forsinkede.clear();
   venter = null;
   kø.length = 0;
+  ventende.length = 0;
+  clearTimeout(køTimer);
+  historik.length = 0;
+  bladret = 0;
   if (undertekst) {
     clearTimeout(undertekst.timer);
     undertekst.el.remove();
@@ -159,24 +179,87 @@ function pilleHolder() {
   return v ? lag(v).querySelector('.piller') : $('beskeder');
 }
 
-// ---------- Undertekster ----------
-// Tid til at læse teksten: ca. 15 tegn i sekundet plus lidt ekstra
-function læsetid({ titel, tekst }) {
-  return Math.min(20000, Math.max(6000, 3000 + 65 * (titel.length + tekst.length)));
+// ---------- Undertekster: fortælleren ----------
+// Fortælleren (stilguiden A1, jeres valg 4. december 2026):
+// - En ny tekst glider ind med en kort glød (ingen glød med "reducer bevægelse"), så man ser, at noget nyt er kommet.
+// - Den står, til noget nyt kommer, eller man lukker den med × (højst STÅ_TID, mens musen er over den, står den).
+// - En ny tekst venter, til den forrige har stået længe nok til at blive læst (minLæst), så teksterne ikke skifter
+//   flere gange, før man har set dem. Trin (prikker), advarsler og faste beskeder kommer med det samme.
+// - "‹" henter de seneste tekster på skærmen frem igen ("2 af 3"), og "›" går frem igen. Ikke tekster med trin.
+// - Under en tur er det turens linje, der fortæller. Så går teksterne kun til loggen, undtagen advarsler, faste
+//   beskeder og svar på det, man lige har trykket på (inden for SVAR_TID). iTur i beskeden kan bestemme det selv.
+
+// Tid til at læse teksten, før den næste må komme: 3 s plus 1 s pr. 15 tegn (højst 9 s)
+function minLæst({ titel, tekst }) {
+  return Math.min(9000, 3000 + (1000 * (titel.length + tekst.length)) / 15);
 }
 
+const iTur = () => Boolean(document.querySelector('.skærm.i-forløb:not(.skjult)'));
+
 function visUndertekst(b) {
+  // Under en tur: kun i loggen (den er allerede gemt i visBesked)
+  if (iTur() && !b.fast && b.type !== 'advarsel' && b.iTur !== true && (b.iTur === false || performance.now() - sidsteHandling > SVAR_TID)) return;
   // En stor advarsel bliver stående. Almindelige beskeder venter, til den er lukket (kun den nyeste huskes).
   if (undertekst?.b.fast && !b.fast) {
     venter = b;
     return;
   }
+  const straks = b.fast || b.type === 'advarsel' || b.trin || (TEST && !køITest);
+  if (b.trin) ventende.length = 0; // et nyt trin: det, der ventede, hører til det gamle
+  if (!straks && (ventende.length || (undertekst && restLæst() > 0))) {
+    ventende.push(b);
+    if (ventende.length > KØ_MAKS) ventende.shift();
+    planlægKø();
+    return;
+  }
+  vis(b);
+}
+
+// Hvor længe den viste tekst mangler at stå, før den næste må komme (ms)
+function restLæst() {
+  return undertekst ? undertekst.vist + minLæst(undertekst.b) - performance.now() : 0;
+}
+
+function planlægKø() {
+  clearTimeout(køTimer);
+  køTimer = setTimeout(næsteIKø, Math.max(50, restLæst()));
+}
+
+function næsteIKø() {
+  if (!ventende.length || undertekst?.b.fast) return;
+  if (restLæst() > 0) return planlægKø();
+  vis(ventende.shift());
+  if (ventende.length) planlægKø();
+}
+
+// fraHistorik: man har bladret med "‹" eller "›" (ingen glød, og historikken ændres ikke)
+function vis(b, fraHistorik = false) {
   fjernUndertekst(true);
+  if (!fraHistorik) {
+    bladret = 0;
+    if (!b.trin && !b.fast) {
+      historik.push(b);
+      if (historik.length > HISTORIK_MAKS) historik.shift();
+    }
+  }
   const el = document.createElement('div');
-  el.className = `undertekst ${b.type}${b.fast ? ' fast' : ''}`;
+  el.className = `undertekst ${b.type}${b.fast ? ' fast' : ''}${fraHistorik ? '' : ' ny'}`;
   el.setAttribute('role', b.type === 'advarsel' ? 'alert' : 'status');
   const tekst = document.createElement('p');
   tekst.className = 'ut-tekst';
+  // Bladring: den viste teksts plads i historikken (1 = den ældste)
+  const nr = historik.length - bladret;
+  const iHistorik = historik[nr - 1] === b;
+  const bladr = document.createElement('div');
+  bladr.className = 'ut-bladr';
+  if (iHistorik && nr > 1) bladr.append(bladrKnap('‹', 'Forrige tekst', 1));
+  if (iHistorik && bladret > 0) {
+    bladr.append(bladrKnap('›', 'Næste tekst', -1));
+    const tal = document.createElement('span');
+    tal.className = 'ut-tal';
+    tal.textContent = `${nr} af ${historik.length}`;
+    tekst.append(tal);
+  }
   if (b.trin) {
     const prikker = document.createElement('span');
     prikker.className = 'ut-trin';
@@ -218,10 +301,10 @@ function visUndertekst(b) {
   const knapper = document.createElement('div');
   knapper.className = 'ut-knapper';
   knapper.innerHTML = '<button class="ut-luk" title="Luk" aria-label="Luk">×</button><button class="ut-mere" hidden>Mere</button>';
-  el.append(tekst, knapper);
+  el.append(bladr, tekst, knapper);
   bundHolder().prepend(el);
 
-  const u = { el, b, timer: null };
+  const u = { el, b, timer: null, vist: performance.now() };
   undertekst = u;
   knapper.querySelector('.ut-luk').addEventListener('click', () => fjernUndertekst());
   const mere = knapper.querySelector('.ut-mere');
@@ -241,14 +324,28 @@ function visUndertekst(b) {
   // Mens musen er over teksten, bliver den stående
   el.addEventListener('mouseenter', () => clearTimeout(u.timer));
   el.addEventListener('mouseleave', () => tidtager(u, 0.5));
-  requestAnimationFrame(() => el.classList.add('vist'));
+  if (fraHistorik) el.classList.add('vist');
+  else requestAnimationFrame(() => el.classList.add('vist'));
   tidtager(u);
+}
+
+function bladrKnap(tegn, navn, skridt) {
+  const k = document.createElement('button');
+  k.textContent = tegn;
+  k.title = navn;
+  k.setAttribute('aria-label', navn);
+  k.addEventListener('click', () => {
+    lyd.klik();
+    bladret = Math.max(0, Math.min(historik.length - 1, bladret + skridt));
+    vis(historik[historik.length - 1 - bladret], true);
+  });
+  return k;
 }
 
 function tidtager(u, faktor = 1) {
   clearTimeout(u.timer);
   if (u.b.fast || u.b.varighed === 0) return; // bliver stående, til den lukkes, eller noget nyt kommer
-  const ms = Math.max(u.b.varighed ?? 0, læsetid(u.b) * (u.el.classList.contains('fuld') ? 1.3 : 1)) * faktor;
+  const ms = Math.max(u.b.varighed ?? 0, STÅ_TID) * (u.el.classList.contains('fuld') ? 1.3 : 1) * faktor;
   u.timer = setTimeout(() => {
     if (undertekst === u) fjernUndertekst();
   }, ms);
@@ -272,6 +369,9 @@ function fjernUndertekst(straks = false) {
     setTimeout(() => {
       if (!undertekst) visUndertekst(b);
     }, 300);
+  } else if (ventende.length) {
+    clearTimeout(køTimer);
+    køTimer = setTimeout(næsteIKø, 300); // man har lukket den, så den næste må komme
   }
 }
 
@@ -434,5 +534,9 @@ export function testAdgang() {
     spolPiller: () => [...piller].forEach(fjernPille), // tiden løber ud for de piller, der står nu
     piller: () => piller.length,
     kø: () => kø.length,
+    // Fortælleren: køen er slået fra med ?test, så testene ikke venter på læsetid. tændKø(true) slår den til.
+    tændKø(til) { køITest = til; },
+    undertekst: () => (undertekst ? { tekst: undertekst.b.tekst, titel: undertekst.b.titel, nr: historik.length - bladret, ialt: historik.length, ventende: ventende.length } : null),
+    spolLæsning() { if (undertekst) undertekst.vist = -1e9; næsteIKø(); }, // den viste tekst er læst
   };
 }

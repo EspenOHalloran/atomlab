@@ -115,6 +115,47 @@ for (const [navn, [w, h, mobil]] of Object.entries(enheder)) {
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${UD}/${navn}-8-tyngdebolger.png` });
   console.log(navn, 'dækning tyngdebølger', await dækning(), '%');
+  // Fortælleren (jeres valg 4. december 2026, stilguiden A1): større skrift, en glød, køen efter læsetid, "‹" og stille i en tur
+  const fort = await page.evaluate(async () => {
+    const m = await import('/js/beskeder.js');
+    const B = atomlabTest.beskeder;
+    m.visBesked({ titel: 'Test A', tekst: 'Den første tekst, som er lang nok til at fylde mere end én linje på en telefon, så den skal kunne læses helt.' });
+    const u = document.querySelector('.undertekst');
+    const r = { str: parseFloat(getComputedStyle(u).fontSize), ny: u.classList.contains('ny'), klemt: u.scrollHeight > u.clientHeight + 2 };
+    B.tændKø(true);
+    m.visBesked({ titel: 'Test B', tekst: 'Den anden tekst.' });
+    r.venter = B.undertekst()?.titel === 'Test A' && B.undertekst().ventende === 1;
+    B.spolLæsning();
+    r.næste = B.undertekst()?.titel === 'Test B';
+    B.tændKø(false);
+    return r;
+  });
+  console.log(navn, 'fortælleren', JSON.stringify(fort));
+  tjek(`${navn}: fortælleren har ${navn === 'pc' ? 16 : 15} px og lyser op, når en ny tekst kommer`, fort.str === (navn === 'pc' ? 16 : 15) && fort.ny, fort.str);
+  tjek(`${navn}: underteksten bliver ikke klemt`, !fort.klemt);
+  tjek(`${navn}: en ny tekst venter, til den forrige er læst, og kommer så`, fort.venter && fort.næste);
+  const ialt = await page.evaluate(() => atomlabTest.beskeder.undertekst()?.ialt ?? 0);
+  await page.click('.ut-bladr button');
+  await page.waitForTimeout(200);
+  const bladr = await page.evaluate(() => ({ u: atomlabTest.beskeder.undertekst(), tal: document.querySelector('.ut-tal')?.textContent, ny: document.querySelector('.undertekst').classList.contains('ny'), pile: [...document.querySelectorAll('.ut-bladr button')].map((k) => k.textContent).join('') }));
+  tjek(`${navn}: "‹" viser den forrige tekst med "${ialt - 1} af ${ialt}" (uden glød)`, bladr.u?.titel === 'Test A' && bladr.tal === `${ialt - 1} af ${ialt}` && bladr.pile.endsWith('›') && !bladr.ny, JSON.stringify(bladr));
+  await page.screenshot({ path: `${UD}/${navn}-8b-bladret.png` });
+  await page.click('.ut-bladr button');
+  await page.waitForTimeout(200);
+  tjek(`${navn}: "›" går tilbage til den nyeste`, await page.evaluate(() => atomlabTest.beskeder.undertekst()?.titel === 'Test B' && !document.querySelector('.ut-tal')));
+  // Under en tur fortæller turens linje: en almindelig tekst går kun til loggen, en advarsel vises (efter SVAR_TID uden tryk)
+  await page.waitForTimeout(1700);
+  const tur = await page.evaluate(async () => {
+    const m = await import('/js/beskeder.js');
+    document.getElementById('kosmos').classList.add('i-forløb');
+    m.visBesked({ titel: 'Test C', tekst: 'Kun i loggen.' });
+    const r = { stille: atomlabTest.beskeder.undertekst()?.titel === 'Test B' };
+    m.visBesked({ titel: 'Test D', tekst: 'En advarsel vises.', type: 'advarsel' });
+    r.advarsel = atomlabTest.beskeder.undertekst()?.titel === 'Test D';
+    document.getElementById('kosmos').classList.remove('i-forløb');
+    return r;
+  });
+  tjek(`${navn}: under en tur går en almindelig tekst kun til loggen, en advarsel vises`, tur.stille && tur.advarsel, JSON.stringify(tur));
   // Batteriet: kortslutning er en fast advarsel, der kommer lidt efter
   await page.evaluate(() => { location.hash = '#batteri'; });
   await page.waitForFunction(() => document.querySelector('#batteri:not(.skjult)'), null, { timeout: 10000 });

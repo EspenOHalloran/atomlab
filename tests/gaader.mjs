@@ -347,10 +347,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     knap: document.querySelector('#gaadeSceneKnapper [data-gaa]')?.dataset.gaa ?? null, prøv: atomlabTest.gaader.scene().scene()?.prøv ?? null }));
   await vent(page, () => atomlabTest.gaader.scene()?.klar(), null, 15000);
   const trinene = [];
+  let fortæller = null;
   for (let i = 0; i < 3; i++) {
     const før = await bund();
     await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
     trinene.push([før, await bund()]);
+    // Fortælleren (4. december 2026): linjen ser ud som underteksterne (16 px, blå kant) og lyser op, når den skifter
+    if (i === 0) fortæller = await T(() => { const el = document.getElementById('gaadeLinje'); const st = getComputedStyle(el); const p = document.createElement('i'); p.style.color = 'var(--accent)'; document.body.append(p); const blå = getComputedStyle(p).color; p.remove(); return { str: st.fontSize, blå: st.borderLeftColor === blå, ny: el.classList.contains('ny') }; });
     await page.click('#gaadeTrin .fl-næste');
   }
   const slut = await bund();
@@ -358,6 +361,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4e: før gættet ingen linje og ingen knap i billedet, efter gættet trinets linje og knappen til Begyndelsen',
     trinene.every(([før, efter], i) => !før.linje && !før.knap && efter.linje === prøv[i] && efter.prøv === prøv[i] && efter.knap === 'begyndelsen'), JSON.stringify(trinene));
   tjek('G4e: i "Det så du" står knappen kun i panelet ("Prøv det selv"), ikke også i billedet', !slut.linje && !slut.knap, JSON.stringify(slut));
+  tjek('fortælleren i Gåderne: linjen har 16 px og blå kant og lyser op, når den skifter', fortæller?.str === '16px' && fortæller.blå && fortæller.ny, JSON.stringify(fortæller));
   await page.click('#gaadeTrin [data-gaa="begyndelsen"]');
   tjek('"Prøv det selv" åbner Begyndelsen', await vent(page, () => location.hash === '#begyndelsen' && atomlabTest.aktiv() === 'begyndelsen', null, 20000));
   // Liv med "Se genet blive læst" (som fra en knap data-gaa="liv:protein")

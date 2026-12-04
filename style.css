@@ -679,28 +679,49 @@ button { font: inherit; color: inherit; }
 .piller { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
 .vindue-bund { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: calc(100% - 52px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
-/* Undertekster: hvad der sker lige nu (én ad gangen) */
+/* Undertekster: fortælleren, hvad der sker lige nu (én ad gangen, stilguiden A1, jeres valg 4. december 2026).
+   Større skrift end før (16 px, 15 på telefonen), en kort glød, når en ny tekst kommer, og "‹" til de seneste. */
 .undertekst {
   --farve: var(--accent);
   pointer-events: auto;
-  width: min(640px, 100%);
+  width: min(680px, 100%);
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0 4px;
-  padding: 7px 4px 7px 12px;
+  padding: 8px 4px 8px 12px;
   border-radius: 12px;
   background: rgba(8, 12, 30, 0.8);
   border: 1px solid var(--panel-kant);
   border-left: 3px solid var(--farve);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.45;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.25s, transform 0.25s;
+  transform: translateY(14px);
+  transition: opacity 0.3s, transform 0.3s;
 }
 .undertekst.vist { opacity: 1; transform: none; }
+/* Teksten bliver aldrig klemt (i Kosmos' oversigt på telefonen var den skåret over). Det, der står ved siden af i bunden, giver plads. */
+.undertekst:not(.fuld) { flex-shrink: 0; }
+/* En ny tekst lyser kort op i sin farve, så øjet finder den (ikke når man bladrer) */
+.undertekst.ny.vist { animation: ut-ny 0.9s ease-out; }
+@keyframes ut-ny {
+  0% { box-shadow: 0 0 0 1px var(--farve), 0 0 28px color-mix(in srgb, var(--farve) 65%, transparent); }
+  100% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .undertekst { transform: none; transition: opacity 0.2s; }
+  .undertekst.ny.vist { animation: none; }
+}
+.undertekst > .ut-bladr { grid-column: 1; }
+.undertekst > .ut-tekst { grid-column: 2; }
+.undertekst > .ut-knapper { grid-column: 3; }
+.ut-bladr { display: flex; align-items: center; margin-left: -6px; }
+.ut-bladr:empty { display: none; }
+.ut-bladr button { width: 30px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--farve); font-size: 24px; line-height: 1; cursor: pointer; }
+.ut-bladr button:hover { background: rgba(255, 255, 255, 0.08); }
+.ut-tal { margin-right: 7px; color: var(--svag); font-size: 0.8em; font-variant-numeric: tabular-nums; }
 .undertekst.fuld { overflow-y: auto; scrollbar-width: none; }
 .ut-tekst { margin: 0; align-self: center; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .undertekst.fuld .ut-tekst { display: block; -webkit-line-clamp: unset; line-clamp: none; }
@@ -718,7 +739,7 @@ button { font: inherit; color: inherit; }
 .ut-knapper { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .ut-luk { width: 30px; height: 26px; border: 0; border-radius: 8px; background: transparent; color: var(--svag); font-size: 20px; line-height: 1; cursor: pointer; }
 .ut-luk:hover { color: var(--tekst); background: rgba(255, 255, 255, 0.08); }
-.ut-mere { border: 0; padding: 2px 4px; background: none; color: var(--farve); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.ut-mere { border: 0; padding: 2px 4px; background: none; color: var(--farve); font-size: 13px; font-weight: 700; cursor: pointer; }
 .ut-mere[hidden] { display: none; }
 .undertekst.reaktion { --farve: #ffcf7a; }
 .undertekst.henfald { --farve: #ff9be0; }
@@ -1524,7 +1545,10 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #gaader.paa-kort { grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top" "vindue panel"; justify-content: stretch; }
 #gaader.paa-kort .gaader-panel { align-self: stretch; }
 #gaader .gaade-scene-bund { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
-#gaader .gaade-linje { margin: 0; max-width: min(560px, 100%); padding: 7px 14px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); border-left: 3px solid var(--gul); font-size: 15px; line-height: 1.4; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
+/* Linjen i scenen er fortælleren (samme udseende som .undertekst, 4. december 2026: blå kant, 16 px, kort glød ved ny tekst) */
+#gaader .gaade-linje { --farve: var(--accent); margin: 0; max-width: min(600px, 100%); padding: 8px 14px; border-radius: 12px; background: rgba(8, 12, 30, 0.8); border: 1px solid var(--panel-kant); border-left: 3px solid var(--farve); font-size: 16px; line-height: 1.45; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
+#gaader .gaade-linje.ny { animation: ut-ny 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) { #gaader .gaade-linje.ny { animation: none; } }
 #gaader .gaade-linje[hidden] { display: none; }
 #gaader .gaade-scene-knapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 #gaader .gaade-scene-knapper:empty { display: none; }
@@ -1543,7 +1567,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #gaader .gaade-storfoto-henter, #ild .gaade-storfoto-henter { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 #gaader .gaade-storfoto-henter[hidden], #ild .gaade-storfoto-henter[hidden] { display: none; }
 #ild.i-forløb > .gaade-storfoto { display: block !important; } /* NASA's foto i Ild 2 står over turen (turen skjuler ellers alt andet i skærmen) */
-@media (max-height: 500px) and (orientation: landscape) { #gaader.paa-kort { grid-template-columns: minmax(0, 1fr) 320px; } #gaader .gaade-linje { font-size: 14px; padding: 5px 10px; } }
+@media (max-height: 500px) and (orientation: landscape) { #gaader.paa-kort { grid-template-columns: minmax(0, 1fr) 320px; } #gaader .gaade-linje { font-size: 15px; padding: 5px 10px; } }
 @media (max-width: 820px) and (orientation: portrait) { #gaader.paa-kort { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "vindue" "panel"; } #gaader.paa-kort .gaader-panel { max-height: 45vh; padding: 12px; } }
 @media (max-width: 820px) and (orientation: portrait) { #gaader.gaetter .gaade-kort > :not(.gaade-trin), #gaader.gaetter .gaade-hoved { display: none; } #gaader.gaetter .gaade-trin { padding: 0; border: 0; background: none; } } /* Højkant: panelet forneden (højst ca. 45 %), og mens man gætter, kun spørgsmålet og valgene */
 #gaader .gaader-fokus { pointer-events: none; width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: center; gap: 8px; } /* Skinnen (G4b): gåden i fokus og "‹ mindre · større ›" nederst i billedet */
@@ -2343,13 +2367,13 @@ button.sol-gruppe-navn::after { content: " ›"; }
   #systemSøg { padding-top: 5px; padding-bottom: 5px; }
 }
 
-/* ---------- Beskeder på telefoner: mindre, og underteksten er højst to linjer ---------- */
+/* ---------- Beskeder på telefoner: lidt mindre, og på langs er underteksten højst to linjer ---------- */
 @media (max-width: 560px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
   .vindue-top { top: 6px; right: 6px; left: 6px; }
   .vindue-bund { left: 6px; right: 6px; bottom: 6px; max-height: calc(100% - 44px); }
-  .undertekst { font-size: 13px; line-height: 1.35; padding: 5px 2px 5px 10px; }
-  .ut-tekst { -webkit-line-clamp: 2; line-clamp: 2; }
+  .undertekst { font-size: 15px; line-height: 1.38; padding: 6px 2px 6px 10px; }
   .ut-luk { width: 28px; height: 24px; }
+  .ut-bladr button { width: 28px; min-height: 32px; font-size: 22px; }
   .pille-knap { font-size: 12.5px; padding: 4px 9px; }
   .logknap { width: 30px; height: 30px; font-size: 13px; }
   .kosmos-graf { padding: 5px 8px; font-size: 11px; }
@@ -2359,6 +2383,8 @@ button.sol-gruppe-navn::after { content: " ›"; }
   .hud-graf { height: 26px; }
   .guide-tekst { font-size: 13.5px; }
 }
+/* På en lav skærm på langs er underteksten højst to linjer (på højkant tre) */
+@media (max-height: 500px) and (orientation: landscape) { .ut-tekst { -webkit-line-clamp: 2; line-clamp: 2; } }
 
 /* ---------- Reducer bevægelse (indstilling i styresystemet) ---------- */
 @media (prefers-reduced-motion: reduce) {

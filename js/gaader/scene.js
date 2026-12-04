@@ -85,12 +85,18 @@ function punkt(h, v) {
 // ---------- Linjen og knapperne nederst i billedet ----------
 let sidsteLinje = '';
 let sidsteKnapper = '';
+// Linjen er fortælleren i Gåderne (samme udseende som underteksterne i js/beskeder.js): en ny tekst lyser kort op
 function linje(tekst) {
   if (tekst === sidsteLinje) return;
   sidsteLinje = tekst;
   const el = $('gaadeLinje');
   el.textContent = tekst ?? '';
   el.hidden = !tekst;
+  el.classList.remove('ny');
+  if (tekst) {
+    void el.offsetWidth; // start gløden forfra
+    el.classList.add('ny');
+  }
 }
 let knapGør = [];
 function knapper(liste = []) {
