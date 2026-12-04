@@ -33,7 +33,7 @@ const KØ_TID = 4; // sekunder i spillets tid (i virkeligheden fortsætter det l
 const GRAF_SKRIDT = 0.2; // sekunder mellem grafens punkter
 const GRAF_PUNKTER = 100; // 100 · 0,2 s = de sidste 20 sekunder
 const KØ_FULD = MODSTAND_LANGSOM * 2; // køen ved 2 A (Hurtig) giver den fulde kø i 3D (s = 1)
-const SØJLER = 4; // pladserne i hver elektrode: 6 rækker (mellem lagene) og 4 søjler. Søjle 0 er forsiden ved elektrolytten
+const SØJLER = 4; // pladserne i hver elektrode: 6 rækker (mellem lagene) og 4 søjler. Søjle 0 er kanten ved elektrolytten
 const RÆKKER = 6;
 const GLID_TID = 0.8; // sekunder for en ion, der glider langs sin række (diffusionen i kornet)
 const GLID_GLIMT = new THREE.Color(0.7, 0.6, 1.5); // et svagt glimt, når den er fremme
@@ -68,7 +68,10 @@ let kø = 0; // volt: det langsomme fald (plus ved afladning, minus ved opladnin
 let grafTid = 0;
 let graf = []; // [hvilespænding, klemspænding] hvert GRAF_SKRIDT
 let grafVist = false;
-let køSkilt = null; // "Kø ved forsiden" over den elektrode, ionerne skal ind i
+let køSkilt = null; // "Kø ved kanten" over kanten af den elektrode, ionerne skal ind i
+let pladsSkilte = null; // { katode, anode }: "Plads længere inde" over de bageste pladser
+let kantMærke = null; // stregen og fladen ved elektrodens kant mod elektrolytten (der, hvor ionerne går ind)
+const søjleTal = new Array(SØJLER).fill(0);
 let sagTid = 0; // sekunder med afladning på mindst 1 A i træk (opgaven b-sag)
 let sagTop = 0; // køen efter mindst 5 s afladning på mindst 1 A (0 = opgaven er ikke i gang)
 let strøm = 0; // udglattet: hvor mange overførsler pr. sekund (strømmen i ampere er strøm / IONER_PR_AMPERE)
@@ -228,13 +231,30 @@ export function lavBatteri() {
     rod.add(s);
   }
 
-  // Skiltet over køen (det står over den forreste række i den elektrode, ionerne skal ind i)
-  køSkilt = lavSkilt('Kø ved forsiden', '#ece4ff', 1.35);
-  køSkilt.material.depthTest = false;
-  køSkilt.material.opacity = 0;
-  køSkilt.renderOrder = 3;
-  køSkilt.visible = false;
-  rod.add(køSkilt);
+  // Skiltet over køen (det står over kanten af den elektrode, ionerne skal ind i). "Forsiden" forstod ingen af jer (jeres
+  // pc-prøve 4. december 2026), så kanten mod elektrolytten er tegnet: en lys streg og en svag flade (kantMærke), og
+  // "Plads længere inde" står over de bageste pladser, så længe der er plads dér (valgt af orkestratoren, kan ændres af jer)
+  køSkilt = lavSkilt('Kø ved kanten', '#ece4ff', 1.35);
+  pladsSkilte = { katode: lavSkilt('Plads længere inde →', '#c9d3f5', 0.9), anode: lavSkilt('← Plads længere inde', '#c9d3f5', 0.9) };
+  for (const s of [køSkilt, pladsSkilte.katode, pladsSkilte.anode]) {
+    s.material.depthTest = false;
+    s.material.opacity = 0;
+    s.renderOrder = 3;
+    s.visible = false;
+    rod.add(s);
+  }
+  pladsSkilte.katode.position.set(10, 4.4, 0.4);
+  pladsSkilte.anode.position.set(-10.3, 4.4, 0.4);
+  const kantMat = new THREE.MeshBasicMaterial({ color: 0xd9ccff, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+  const streg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 8.2, 0.12), kantMat);
+  streg.position.z = 2.5; // forkanten, så den ses foran atomerne
+  const flade = new THREE.Mesh(new THREE.PlaneGeometry(5, 8.2), kantMat.clone());
+  flade.rotation.y = Math.PI / 2;
+  kantMærke = new THREE.Group();
+  kantMærke.add(streg, flade);
+  for (const m of kantMærke.children) m.renderOrder = 3;
+  kantMærke.visible = false;
+  rod.add(kantMærke);
 
   // Den gule ring i turen (stilguiden B9): om afbryderen i trin 1 og om ionen, man følger, i trin 2. Den vender mod kameraet
   ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 40), new THREE.MeshBasicMaterial({
@@ -711,11 +731,11 @@ function tegnGraf() {
 }
 
 // ---------- Køen i 3D ----------
-// Under strøm hober ionerne sig op ved forsiden af den elektrode, de skal ind i, og forsiden af den anden bliver tømt.
+// Under strøm hober ionerne sig op ved kanten af den elektrode, de skal ind i, og kanten af den anden bliver tømt.
 // Når strømmen stopper, glider de langs lagene ind (eller frem), til de er jævnt fordelt igen. Det eneste mål er `kø`,
 // så det, man ser, og spændingen følges ad (docs/plan-batteri-tur.md, afsnit 4).
-// Pladserne er nummereret række · 4 + k, og k går fra venstre mod højre. Søjle 0 er forsiden ved elektrolytten:
-// grafittens forside er k = 3 (x = −5,25), metaloxidets er k = 0 (x = 5,6). Søjle 3 ligger ved metalfolien.
+// Pladserne er nummereret række · 4 + k, og k går fra venstre mod højre. Søjle 0 er kanten ved elektrolytten:
+// grafittens kant er k = 3 (x = −5,25), metaloxidets er k = 0 (x = 5,6). Søjle 3 ligger ved metalfolien.
 function søjle(sted, plads) {
   const k = plads % SØJLER;
   return sted === 'anode' ? SØJLER - 1 - k : k;
@@ -744,16 +764,16 @@ function tælSøjler(sted, ud) {
   return n;
 }
 
-// Hvor mange ioner der skal stå i hver søjle (kommatal). I ro jævnt. Under en kø er forsiden fuld i den elektrode,
+// Hvor mange ioner der skal stå i hver søjle (kommatal). I ro jævnt. Under en kø er kanten fuld i den elektrode,
 // ionerne skal ind i, og tom i den anden. Resten fordeler sig jævnt på de bageste søjler (højst 6 i hver).
 function ønskeligt(sted, n, ud) {
   const s = køStyrke();
   const jævn = n / SØJLER;
   const m = modtager();
-  let forside = jævn;
-  if (m === sted) forside = jævn + s * (Math.min(RÆKKER, n) - jævn);
-  else if (m) forside = jævn * (1 - s);
-  const resten = Math.min(RÆKKER, (n - forside) / (SØJLER - 1));
+  let kanten = jævn;
+  if (m === sted) kanten = jævn + s * (Math.min(RÆKKER, n) - jævn);
+  else if (m) kanten = jævn * (1 - s);
+  const resten = Math.min(RÆKKER, (n - kanten) / (SØJLER - 1));
   ud[0] = n - resten * (SØJLER - 1);
   ud[1] = ud[2] = ud[3] = resten;
   return ud;
@@ -823,7 +843,7 @@ function forresteLedige(sted) {
   return ledige.length ? ledige[Math.floor(Math.random() * ledige.length)] : -1;
 }
 
-// En ion, der går, tages fra forsiden (en ion, der glider, kun hvis der ikke er andre)
+// En ion, der går, tages fra kanten (en ion, der glider, kun hvis der ikke er andre)
 function forresteIon(sted) {
   let bedst = null, bedstD = Infinity;
   for (const ion of ioner) {
@@ -860,14 +880,30 @@ function rejsePos(ion, ud) {
 }
 const nuPos = (ion, ud) => (ion.sted === 'rejser' ? rejsePos(ion, ud) : ionPos(ion, ud));
 
-// Skiltet "Kø ved forsiden" står over den forreste række, mens køen er stor (s over 0,4), og toner væk bagefter
+// Skiltet "Kø ved kanten" og stregen ved kanten står, mens køen er stor (s over 0,4), og toner væk bagefter.
+// "Plads længere inde" står kun, mens der er mindst to ledige pladser i de bageste søjler.
+const tonTil = (m, mål, dt) => m.opacity + (mål - m.opacity) * Math.min(1, dt * 3);
 function opdaterKøSkilt(dt) {
   const s = køStyrke();
   const vis = s > 0.4 && !død;
-  if (vis) køSkilt.position.set(kø > 0 ? 5.6 : -5.25, 4.6, 0.4);
-  const o = køSkilt.material.opacity + ((vis ? 1 : 0) - køSkilt.material.opacity) * Math.min(1, dt * 3);
+  const sted = kø > 0 ? 'katode' : 'anode';
+  if (vis) {
+    køSkilt.position.set(kø > 0 ? 4.7 : -4.6, 4.6, 0.4);
+    kantMærke.position.x = kø > 0 ? 4.85 : -4.5; // mellem elektrolytten og den forreste søjle (5,6 og −5,25)
+  }
+  const o = tonTil(køSkilt.material, vis ? 1 : 0, dt);
   køSkilt.material.opacity = o;
   køSkilt.visible = o > 0.02;
+  kantMærke.children[0].material.opacity = o * 0.9;
+  kantMærke.children[1].material.opacity = o * 0.12;
+  kantMærke.visible = køSkilt.visible;
+  let ledige = 0;
+  if (vis) ledige = (SØJLER - 1) * RÆKKER - tælSøjler(sted, søjleTal) + søjleTal[0];
+  for (const [navn, skilt] of Object.entries(pladsSkilte)) {
+    const p = tonTil(skilt.material, vis && navn === sted && ledige >= 2 ? 1 : 0, dt);
+    skilt.material.opacity = p;
+    skilt.visible = p > 0.02;
+  }
 }
 
 // ---------- Overførsler ----------
@@ -1068,7 +1104,7 @@ function tegn(dt) {
       rejsePos(ion, hjælpV);
     } else {
       ionPos(ion, hjælpV);
-      // Ionerne i køen (forsiden af den elektrode, de skal ind i) ryster lidt mere: der er trængsel
+      // Ionerne i køen (kanten af den elektrode, de skal ind i) ryster lidt mere: der er trængsel
       const iKø = ion.sted === køSide && søjle(ion.sted, ion.plads) === 0;
       hjælpV.y += Math.sin(tid * (iKø ? 5 : 2) + i) * (iKø ? 0.05 + 0.07 * køS : 0.05);
       lys = iKø ? 1 + 1.2 * køS : 1;
@@ -1300,7 +1336,7 @@ function lavTryk() {
 }
 
 // Kameraet (F3, stilguiden B15): hele batteriet i trin 1 og 2 og "Det så du", og køen i trin 3 og 4: metaloxidet og
-// elektrolytten foran det, fra skiltet "Metaloxid +" forneden til "Kø ved forsiden" foroven, men kun så tæt, at en ion
+// elektrolytten foran det, fra skiltet "Metaloxid +" forneden til "Kø ved kanten" foroven, men kun så tæt, at en ion
 // bliver ca. ION_PX (et loft som ORD_PX i js/liv-ordene.js), så tablet og pc ikke zoomer unødigt. Ionens diameter er 0,68.
 // Midten ligger lidt under 0, fordi kameraet ser lidt oppefra (forkanten forneden kommer længere ned i billedet).
 const FOKUS_HELE = { mål: [0, 2.5, 0], kasse: [13.2, 10.8] };
@@ -1313,7 +1349,7 @@ function fokusKø() {
 }
 
 // Skiltene (B9, B14, B18): trin 1 en ion på vej og ledningen, trin 2 ionen med ringen og ledningen med retningen (det er
-// ikke den samme elektron hele vejen, så skiltet står fast), trin 4 midt i metaloxidet. "Kø ved forsiden" står i scenen
+// ikke den samme elektron hele vejen, så skiltet står fast), trin 4 midt i metaloxidet. "Kø ved kanten" står i scenen
 // (køSkilt fra PR 1).
 function vedIonPåVej(v) {
   if (!skiltIon) skiltIon = ioner.find((x) => x.sted === 'rejser' && x.mål === 'katode') ?? null;
@@ -1391,7 +1427,7 @@ export function testAdgang() {
       andel: andel(), ampere: strøm / IONER_PR_AMPERE, cv: beregnStrøm(andel()).cv, spænding: klemSpænding(), kædeVej,
       hvile: spændingVed(andel()), kø, tæthed: køStyrke(), sag: sagTop, tilstand, uden: spændingUdenGrænse(),
       søjler: { anode: [...(tælSøjler('anode', antalHer), antalHer)], katode: [...(tælSøjler('katode', antalHer), antalHer)] },
-      skilt: køSkilt.visible, glider: ioner.filter((x) => x.glid).length,
+      skilt: køSkilt.visible, kantStreg: kantMærke.visible, plads: pladsSkilte.katode.visible || pladsSkilte.anode.visible, glider: ioner.filter((x) => x.glid).length,
       graf: graf.length, grafVist,
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
@@ -1412,7 +1448,7 @@ export function testAdgang() {
       grafHer: $('batteriGraf').parentElement.id, grafTekst: $('batteriGrafFald').textContent, lampeLys: lampeLys.material.opacity,
       stiller: ioner.filter((x) => x.stil).length,
     }),
-    // Hvor mange px er en ion i metaloxidets forside på skærmen nu (diameteren 0,68)?
+    // Hvor mange px er en ion i metaloxidets kant på skærmen nu (diameteren 0,68)?
     ionPx: () => {
       const k = verden.kamera;
       const op = new THREE.Vector3(0, 1, 0).applyQuaternion(k.quaternion).multiplyScalar(0.68);

@@ -5,7 +5,9 @@
 // Et kort: { id, spørgsmål, linje (til oversigten), dato, trin: [{ overskrift, spørg, gæt: { valg: [{ tekst, efter }] }, så,
 // hvorfor (id i HVORFOR, en knap under Så) }],
 // slut (kernen i én-to sætninger), seDet: [data-gaa, tekst], nørd (HTML), ærligt (HTML), ord (fagord på kortet, id'er i
-// Ordbogen) }. Et kort uden trin er ikke bygget endnu og står gråt i oversigten ("Kommer senere").
+// Ordbogen) }.
+// om (4. december 2026, jeres pc-prøve): én til tre korte sætninger om, hvad emnet er, og hvorfor det er spændende. Står
+// øverst i trin 1, til man har gættet (stilguiden B20), og må ikke sige svaret på trin 1. Et kort uden trin er ikke bygget endnu og står gråt i oversigten ("Kommer senere").
 // Gåderne i 3D (G4a, docs/plan-gaader-3d.md) lægger til: ven ("Sig det til en ven: …", én sætning, vises på det sidste
 // billede), nyt ({ tekst, dato }: "Nyt siden sidst" øverst på kortet), løst (en dato: "Løst!") og scene (teksterne i
 // kortets scene i js/gaader/<id>.js, og scene.ærligt lægges under kortets "Ærligt talt").
@@ -29,6 +31,9 @@ export const GÅDER = [
     størrelse: 10, // Skyttens A*: horisonten er ca. 2,5 · 10¹⁰ m bred (4,3 mio. solmasser)
     spørgsmål: 'Hvad er der inde i et sort hul?',
     linje: 'Intet slipper ud, så hvordan kan man vide det?',
+    // Indledningen (om): hvad emnet er, og hvorfor det er spændende, uden svaret på trin 1 (jeres pc-prøve 4. december 2026,
+    // stilguiden B20). NASA "What Is a Black Hole?": tyngden er så stærk, at end ikke lys slipper ud
+    om: 'Et sort hul er et sted, hvor tyngdekraften er så stærk, at intet slipper ud, ikke engang lys. Så hvordan kan man vide, hvad der er inde i det?',
     // Datoerne er slået op 12. november 2026: LISA (efter planen 2035) og GW250114 (arXiv:2509.08054)
     dato: 'Sådan stod det i november 2026',
     ord: ['horisont', 'singularitet'],
@@ -122,6 +127,9 @@ export const GÅDER = [
     størrelse: 7, // planeter: Jorden er ca. 1,3 · 10⁷ m bred
     spørgsmål: 'Er der liv andre steder?',
     linje: 'På Mars, på en måne eller om en anden stjerne',
+    // Epikur (ca. 300 f.Kr., Brevet til Herodot) skrev om uendeligt mange verdener med levende væsner og planter. Perseverance
+    // leder efter spor af gammelt liv på Mars, og teleskoper (fx James Webb) ser på luften om planeter ved andre stjerner
+    om: 'Er vi alene i universet? Det har mennesker spurgt om i over 2.000 år. I dag leder forskerne efter svaret med rovere på Mars og med teleskoper.',
     // Datoerne er slået op 13. november 2026: over 6.000 exoplaneter (science.nasa.gov/exoplanets), Tianwen-3 (opsendes
     // 2028, prøverne hjem 2031), Europa Clipper (Jupiter april 2030, NASA), Dragonfly (NET juli 2028, Titan 2034),
     // Rosalind Franklin (2028), JUICE (juli 2031), ELT (første lys marts 2029) og HWO (2040'erne) på Wikipedia
@@ -231,10 +239,14 @@ export const GÅDER = [
     størrelse: -15, // partikler: en proton er ca. 10⁻¹⁵ m
     spørgsmål: 'Hvor blev antistoffet af?',
     linje: 'Alt omkring os er stof, næsten intet er antistof',
+    // Positronen: samme masse som elektronen, ladning +1. Ikke "modsat ladning" om alt antistof (fakta-faelder/generelt.md:
+    // også neutrale partikler har en antitvilling). PET: Sporstoffet sender positroner ud, som bliver til to gammafotoner
+    // med elektroner (Physics Today "Medical imaging with antimatter")
+    om: 'Antistof er stoffets spejlbillede: En positron er fx en elektron med plus i stedet for minus. Det er ikke science fiction, for hospitaler bruger antistof i PET-skannere.',
     // Datoerne er slået op 13. november 2026: Hyper-Kamiokande (måler fra 2028) og DUNE (strålen i begyndelsen af
     // 2030'erne) på Wikipedia, BASE's lastbil (home.cern 24. marts 2026) og Nobelprisen 2015 (nobelprize.org)
     dato: 'Sådan stod det i november 2026',
-    ord: ['antistof'],
+    ord: ['antistof', 'positron'],
     trin: [
       {
         overskrift: 'Hvad ved vi?',
@@ -341,6 +353,9 @@ export const GÅDER = [
     størrelse: -8, // molekyler og de første celler
     spørgsmål: 'Hvordan begyndte livet?',
     linje: 'Fra stoffer uden liv til den første celle',
+    // De ældste sikre spor af liv er ca. 3,5 milliarder år gamle (stromatolitter i Dresser-formationen, Australien, ca. 3,48
+    // mia. år). Ældre spor (Grønland 3,7, Canada) er omstridte, så "mere end 3,5 milliarder" er det forsigtige tal
+    om: 'For mere end 3,5 milliarder år siden levede der allerede noget på Jorden, men engang var der intet liv. Forstår vi, hvordan det gik til, ved vi også bedre, hvad vi skal lede efter på andre planeter.',
     // QT45 er slået op 13. november 2026: Gianni m.fl., Science 391:1022-1028 (12. februar 2026), læst af Fable i
     // forfatternes manuskript (PMC7618777). Wikipedia "RNA world" kalder det "a 2024 study" (fortrykket).
     dato: 'Sådan stod det i november 2026',
@@ -425,6 +440,9 @@ export const GÅDER = [
     størrelse: 21, // galakser: Mælkevejen er ca. 10²¹ m bred
     spørgsmål: 'Hvad er mørkt stof?',
     linje: 'Noget usynligt trækker i galakserne',
+    // Mælkevejen har ca. 100-400 milliarder stjerner. "Ikke passer med det, vi kan se" siger ikke, om svaret er usynligt stof
+    // eller en anden tyngdekraft (de to gæt i trin 1)
+    om: 'En galakse som Mælkevejen er et kæmpe hjul af milliarder af stjerner, der drejer rundt. Men den drejer på en måde, der ikke passer med det, vi kan se, og det er et af de største mysterier i rummet.',
     // Datoerne er slået op 13. november 2026: LZ's hændelse (arXiv:2609.02823, 2. september 2026; XENONnT og PandaX-4T
     // har ikke meldt noget om den på arXiv), Euclid DR1-Foundation (ESA 12. november 2026) og DR1 (midt 2027, ESA)
     dato: 'Sådan stod det i november 2026',
@@ -539,6 +557,9 @@ export const GÅDER = [
     størrelse: 7.5, // en planet: et bud er 2-4 gange Jordens bredde, ca. 3-5 · 10⁷ m (Liv andre steder er 7)
     spørgsmål: 'Er der en planet mere i Solsystemet?',
     linje: 'Noget trækker måske i de fjerneste småkloder',
+    // Le Verrier regnede ud fra Uranus' bane, hvor en ukendt planet måtte stå, og Galle fandt Neptun 23. september 1846,
+    // under 1° fra stedet (NASA "175 years ago, astronomers discover Neptune"). Ingen hentydning til svaret på trin 1
+    om: 'Neptun blev fundet i 1846 på en snedig måde: Noget trak i Uranus\' bane, og forskerne regnede ud, hvor de skulle kigge. Kan det ske igen?',
     dato: 'Sådan stod det i november 2026',
     ord: ['dvaergplanet', 'kuiperbaelte'],
     trin: [
@@ -621,6 +642,9 @@ export const GÅDER = [
     størrelse: -8.5, // grænsen i dag: klumperne er ca. 8 nm (10⁻⁸ m). Står før Livets begyndelse (-8)
     spørgsmål: 'Hvor stopper kvanteverdenen?',
     linje: 'Små ting kan opføre sig som bølger. Hvad med større ting?',
+    // Kun elektroner, for trin 1 spørger, om molekyler også giver striber. "Ingen har set en bold gøre det" er sandt (trin 2:
+    // det er et gæt, at en fodbold aldrig kan, se ærligt)
+    om: 'Kvanteverdenen er det allermindste, fx elektroner. Dér kan ting opføre sig som bølger og lave striber, noget ingen har set en bold gøre. Gælder de mærkelige regler for alt, også for dig, eller stopper de et sted?',
     // Rekorden er slået op 20. november 2026: Pedalino m.fl., Nature 649, 866-870, online 21. januar 2026 (PubMed),
     // arXiv:2507.21211 ("more than 7'000 atoms at masses greater than 170'000 dalton", ca. 8 nm, ca. 160 m/s)
     dato: 'Sådan stod det i november 2026',
@@ -675,7 +699,8 @@ export const GÅDER = [
     scene: {
       // Står under billedet, før man gætter, så kortet kan forstås uden bænken i Kvantefysik (jeres svar 21. november 2026:
       // "Jeg aner ikke, hvad der menes med striber"). Bølgen går gennem begge sprækker, elektronen findes ét sted (fakta-faelder.md).
-      start: 'Skyder man elektroner mod to smalle sprækker, lander de i mange striber, ikke i to bunker. Det sker, fordi de opfører sig som bølger. Det er det, du ser her.',
+      // (4. december 2026: Hvorfor det er bølger, står nu i kortets om, så linjen her siger kun, hvad billedet viser)
+      start: 'Her skyder man elektroner mod to smalle sprækker, og de lander i mange striber, ikke i to bunker.',
       prøv: [
         'På bænken i Kvantefysik kan du skyde med et molekyle med 2.000 atomer og en klump med over 7.000.',
         'På bænken i Kvantefysik kan du skyde med en fodbold og se, hvad der sker.',

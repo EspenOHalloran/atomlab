@@ -47,7 +47,7 @@ export const BAKKEN = {
       så: 'Nogle få dukkede op bag bakken. Bølgen stopper ikke brat, men bliver svagere inde i bakken, og lidt af den når igennem: Det hedder tunneleffekten.',
       // Fælden "låner energi": Energien er den samme før og efter (linjen er lige høj på begge sider)
       mereSpørg: 'Kom den over toppen?',
-      mere: 'Nej. Den har lige så meget energi bagefter, for den stiplede linje er lige høj på begge sider. Bølgen rækker gennem bakken, og så er der en lille chance for at finde protonen på den anden side.',
+      mere: 'Den kom ikke over toppen. Den har lige så meget energi bagefter, for den stiplede linje er lige høj på begge sider. Bølgen rækker gennem bakken, og så er der en lille chance for at finde protonen på den anden side.',
       ord: ['tunneleffekt'],
     },
     {

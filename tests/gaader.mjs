@@ -284,9 +284,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
 
   // Et kort fra start til slut: gæt, svar, Næste
   await T(() => atomlabTest.gaader.visGåde('sorthul'));
-  const før = await T(() => ({ spm: document.querySelector('.gaade-spørgsmål')?.textContent, gæt: document.querySelectorAll('#gaadeTrin .fl-gæt').length, næste: !!document.querySelector('#gaadeTrin .fl-næste'), nørd: !!document.querySelector('.gaade-lag details[data-lag="gaade-nørd"]') }));
+  const før = await T(() => ({ spm: document.querySelector('.gaade-spørgsmål')?.textContent, gæt: document.querySelectorAll('#gaadeTrin .fl-gæt').length, næste: !!document.querySelector('#gaadeTrin .fl-næste'), nørd: !!document.querySelector('.gaade-lag details[data-lag="gaade-nørd"]'), om: document.querySelector('#gaadeTrin .gaade-om')?.textContent ?? '' }));
   tjek('kortet åbner på trin 1 med to gæt, uden "Næste" før man har gættet, og med "Vil du vide mere?"', før.spm === 'Hvad er der inde i et sort hul?' && før.gæt === 2 && !før.næste && før.nørd, JSON.stringify(før));
+  // Indledningen (jeres pc-prøve 4. december 2026): Alle byggede kort siger først, hvad emnet er, og den står i trin 1, til man har gættet
+  const udenOm = GÅDER.filter((g) => bygget(g) && !(g.om && g.om.length <= 240)).map((g) => g.id);
+  tjek('alle byggede gådekort har en indledning (om, højst 240 tegn), og den står i trin 1 før gættet', !udenOm.length && før.om === GÅDER[0].om, JSON.stringify({ udenOm, om: før.om }));
   await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  tjek('indledningen går væk, når man har gættet', !(await T(() => document.querySelector('#gaadeTrin .gaade-om'))));
   const svar = await T(() => ({ efter: document.querySelector('.gaade-efter')?.textContent, så: document.querySelector('#gaadeTrin .fl-så')?.textContent, låst: [...document.querySelectorAll('#gaadeTrin .fl-gæt')].every((k) => k.disabled) }));
   tjek('et gæt viser sit svar og det, der er målt, og knapperne låses', svar.efter === GÅDER[0].trin[0].gæt.valg[1].efter && svar.så === GÅDER[0].trin[0].så && svar.låst, JSON.stringify(svar));
   for (let i = 1; i < 3; i++) {

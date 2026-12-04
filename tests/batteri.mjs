@@ -202,14 +202,16 @@ await page.context().close();
     const efter5 = t.info();
     t.kør(25);
     return { før: før.spænding, straks: straks.spænding, lige: lige.spænding, efter5: efter5.spænding, fald30: fald(), faldFør: før.hvile - før.spænding, vist, væk: !t.info().grafVist, graf: før.graf,
-      tæthedFør: før.tæthed, skiltFør: før.skilt, tæthed30: t.info().tæthed, skilt30: t.info().skilt };
+      tæthedFør: før.tæthed, skiltFør: før.skilt, stregFør: før.kantStreg, pladsFør: før.plads, tæthed30: t.info().tæthed, skilt30: t.info().skilt, streg30: t.info().kantStreg };
   });
   tjek('hurtig: faldet er mellem 0,25 og 0,45 V efter 4 s', p.faldFør > 0.25 && p.faldFør < 0.45, JSON.stringify(p));
   tjek('pause: spændingen springer mindst 0,1 V op med det samme', p.straks - p.før >= 0.1, JSON.stringify(p));
   tjek('pause: spændingen kryber videre op i de næste 5 s', p.efter5 - p.lige > 0.03, JSON.stringify(p));
   tjek('pause: efter 30 s er den inden for 0,01 V af hvilespændingen', Math.abs(p.fald30) < 0.01, JSON.stringify(p));
   tjek('grafen står fremme, mens spændingen kryber op, og trækker sig væk bagefter', p.vist && p.væk, JSON.stringify(p));
-  tjek('skiltet "Kø ved forsiden": fremme efter 4 s på Hurtig og væk efter 30 s Pause', p.tæthedFør > 0.4 && p.skiltFør && p.tæthed30 < 0.05 && !p.skilt30, JSON.stringify(p));
+  // "Forsiden" forstod ingen (jeres pc-prøve 4. december 2026): kanten er tegnet med en streg, og "Plads længere inde" står over de bageste pladser
+  tjek('skiltet "Kø ved kanten", stregen ved kanten og "Plads længere inde": fremme efter 4 s på Hurtig og væk efter 30 s Pause',
+    p.tæthedFør > 0.4 && p.skiltFør && p.stregFør && p.pladsFør && p.tæthed30 < 0.05 && !p.skilt30 && !p.streg30, JSON.stringify(p));
   tjek('b-sag: 4 s afladning er for kort', !(await opg())['b-sag']);
   // Lad op igen, hvil, og aflad på Normal: først ca. 0,1 V under, efter 10 s mere end 0,15 V under
   const n = await trin(() => {
@@ -257,7 +259,7 @@ await page.context().close();
 }
 
 // Køen i 3D og beskyttelsen under belastning (PR 1 af turen, docs/plan-batteri-tur.md afsnit 4, 6 og 7).
-// Søjle 0 er forsiden ved elektrolytten. Tryk, spoling og aflæsning sker i én evaluate.
+// Søjle 0 er kanten ved elektrolytten. Tryk, spoling og aflæsning sker i én evaluate.
 {
   const s = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
@@ -289,9 +291,9 @@ await page.context().close();
       forKat: kø4.katode[0] - snit(kø4.katode), forAn: kø4.anode[0] };
   });
   tjek('kø: i ro er søjlerne jævne (højst én i forskel)', q.jævnRo && q.jævnRo2, JSON.stringify(q));
-  tjek('kø: efter 4 s på Hurtig fra 75 % har metaloxidets forside mindst to ioner mere end de andre søjler', q.forKat >= 2, JSON.stringify(q));
-  tjek('kø: og grafittens forside har højst én', q.forAn <= 1, JSON.stringify(q));
-  tjek('kø: efter "Pause" glider ionerne ind, og forsiden er tilbage på højst én over inden for 15 s', q.tilbage !== null && q.tilbage <= 15 && q.glidSet >= 1, JSON.stringify(q));
+  tjek('kø: efter 4 s på Hurtig fra 75 % har metaloxidets kant mindst to ioner mere end de andre søjler', q.forKat >= 2, JSON.stringify(q));
+  tjek('kø: og grafittens kant har højst én', q.forAn <= 1, JSON.stringify(q));
+  tjek('kø: efter "Pause" glider ionerne ind, og kanten er tilbage på højst én over inden for 15 s', q.tilbage !== null && q.tilbage <= 15 && q.glidSet >= 1, JSON.stringify(q));
   // Fuldt op, hvil, og aflad på Hurtig, til beskyttelsen slår fra
   const t3 = await s.evaluate(() => {
     const t = atomlabTest.batteri, k = (x) => document.querySelector(x).click();

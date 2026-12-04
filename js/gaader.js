@@ -216,8 +216,12 @@ function visTrin() {
       <p class="fl-tekst gaade-efter" ${ord}>${tegn(t.gæt.valg[valgt].efter)}</p>
       <p class="fl-tekst fl-så" ${ord}>${tegn(t.så)}</p>
       ${t.hvorfor ? `<p class="hvorfor-linje"><button class="hvorfor" data-hvorfor="${t.hvorfor}">${tegn(HVORFOR[t.hvorfor].spørgsmål)}</button></p>` : ''}`;
+  // Indledningen (om): hvad emnet er, og hvorfor det er spændende, i trin 1, til man har gættet (jeres pc-prøve 4. december
+  // 2026, stilguiden B20). I trinets boks, så den også står på højkant, hvor resten af kortet er skjult, mens man gætter.
+  const om = trin === 0 && valgt === null && gåde.om ? `<p class="fl-tekst gaade-om" ${ord}>${tegn(gåde.om)}</p>` : '';
   boks.innerHTML = `
     <div class="gaade-hoved">${prikker()}<span class="gaade-overskrift">${trin + 1}. ${tegn(t.overskrift)}</span></div>
+    ${om}
     <p class="fl-tekst gaade-spørg" ${ord}>${tegn(t.spørg)}</p>
     <div class="fl-række gaade-gæt">${t.gæt.valg.map((v, i) => `<button class="fl-gæt${i === valgt ? ' valgt' : ''}" data-gaet="${i}"${valgt !== null ? ' disabled' : ''}>${tegn(v.tekst)}</button>`).join('')}</div>
     ${svar}

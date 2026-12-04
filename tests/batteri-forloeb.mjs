@@ -42,6 +42,8 @@ tjek('trin 1: "Tænd lampen" tænder lampen, to ioner lander i metaloxidet, Så 
   s.tilstand === 'aflad' && s.landet >= 2 && s.lampeLys > 0.2 && /Ja, over til metaloxidet/.test(await T(() => document.querySelector('#batteri .fl-svar')?.textContent ?? ''))
   && skilte1.length === 2 && skilte1.every((x) => x.inden && x.fri), JSON.stringify({ s, skilte1 }));
 
+tjek('trin 1: gættet står foran sit svar ("Dit gæt: Ionerne flytter sig.")', (await T(() => document.querySelector('#batteri .fl-dit-gæt')?.textContent)) === 'Dit gæt: Ionerne flytter sig.');
+
 // ---------- Trin 2: "Næste ›" uden handling viser den (Følg én ion), og ringen følger ionen ----------
 await page.click('#batteri .fl-næste');
 await trin('omvej');
@@ -54,6 +56,10 @@ await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' ||
 tjek('trin 2: ingen skilte under gættet, "Næste ›" følger én ion i slowmotion med ringen og skiltene, og Så kommer, når den er landet',
   førFølg === 0 && s.ring && s.tilstand === 'aflad' && skilte2.join('|') === 'Li⁺: den korte vej|e⁻: den lange vej →' && (await B()).følg === 'katode',
   JSON.stringify({ førFølg, s, skilte2 }));
+// Et svar står under sit spørgsmål (jeres pc-prøve 4. december 2026: "Nej." stod alene, stilguiden B20)
+const mere2 = await T(() => ({ hoved: document.querySelector('#batteri .fl-mere .fl-mere-hoved')?.textContent ?? '', mere: document.querySelector('#batteri .fl-mere')?.textContent ?? '' }));
+tjek('trin 2: forklaringen står under sit spørgsmål ("Er det den samme elektron, der kommer frem?") og starter ikke med "Nej"',
+  mere2.hoved === 'Er det den samme elektron, der kommer frem?' && /^Er det den samme elektron, der kommer frem\? Det er en anden\./.test(mere2.mere), JSON.stringify(mere2));
 
 // ---------- Trin 3: grafen er fremme, og køen bygges op på Hurtig ----------
 await page.click('#batteri .fl-næste');
@@ -70,7 +76,7 @@ await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' ||
 s = await B();
 const søjle = s.søjler.katode;
 const ionPx = await T(() => atomlabTest.batteri.ionPx());
-tjek('trin 3: på Hurtig falder spændingen, og metaloxidets forside har mindst to ioner mere end gennemsnittet af de andre søjler (køen)',
+tjek('trin 3: på Hurtig falder spændingen, og metaloxidets kant har mindst to ioner mere end gennemsnittet af de andre søjler (køen)',
   s.spænding < v3før - 0.2 && søjle[0] >= (søjle[1] + søjle[2] + søjle[3]) / 3 + 2 && s.skilt && (await T(() => atomlabTest.batteri.forløb.fokus())) === 'kø',
   JSON.stringify({ v3før, s: s.spænding, søjle, skilt: s.skilt, ionPx }));
 
@@ -103,7 +109,7 @@ await fase('slut');
 await page.waitForTimeout(600);
 const kort = await læsSlutKort(page, 'batteri');
 tjek('"Det så du": kortet midt i scenen i to sider med kernesætningen og vejene "Leg frit", "Hvorfor falder spændingen?" og "Byg lithium i Værkstedet ›"',
-  kort.ok && /ionerne i kø ved forsiden/.test(kort.side1?.tekst ?? '') && /Nobelprisen i kemi i 2019/.test(kort.side2?.tekst ?? '')
+  kort.ok && /ionerne i kø ved kanten/.test(kort.side1?.tekst ?? '') && /Nobelprisen i kemi i 2019/.test(kort.side2?.tekst ?? '')
   && kort.veje.join('|') === 'Leg frit|Hvorfor falder spændingen?|Byg lithium i Værkstedet ›', JSON.stringify({ ok: kort.ok, veje: kort.veje }));
 await page.click('#batteri .tur-slut .fl-vej >> nth=0');
 await page.waitForFunction(() => !atomlabTest.batteri.forløb.kører(), null, { timeout: 10000, polling: 100 });

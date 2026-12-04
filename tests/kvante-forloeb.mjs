@@ -356,10 +356,10 @@ await p3.setViewportSize({ width: 1024, height: 768 });
 await p3.click('#kvante .fl-prik[data-nr="1"]');
 await tilSå();
 const mt = await mærker();
-const mereT = await p3.evaluate(() => ({ spørg: Boolean(document.querySelector('#kvante .fl-mere-spørg')), mere: Boolean(document.querySelector('#kvante .fl-mere')) }));
+const mereT = await p3.evaluate(() => ({ spørg: Boolean(document.querySelector('#kvante .fl-mere-spørg')), mere: Boolean(document.querySelector('#kvante .fl-mere')), hoved: document.querySelector('#kvante .fl-mere-hoved')?.textContent ?? '' }));
 await p3.screenshot({ path: `${UD}/10-m4-trin2-tablet.png` });
-tjek('M4, trin 2 på 1024×768: mærkerne står inden for scenen og ikke oven i linjen, og forklaringen står fremme (ingen spørgsmål foran på tablet)',
-  mt.antal === 2 && mt.inden && !mt.linje && !mt.hinanden && mereT.mere && !mereT.spørg, JSON.stringify({ mt, mereT }));
+tjek('M4, trin 2 på 1024×768: mærkerne står inden for scenen og ikke oven i linjen, og forklaringen står fremme med sit spørgsmål forrest (ingen pille på tablet, B20 4. december 2026)',
+  mt.antal === 2 && mt.inden && !mt.linje && !mt.hinanden && mereT.mere && !mereT.spørg && mereT.hoved === 'Hvorfor bliver det til striber?', JSON.stringify({ mt, mereT }));
 await ctx3.close();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
