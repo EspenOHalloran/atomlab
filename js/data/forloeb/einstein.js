@@ -110,8 +110,10 @@ export const LIGE_HURTIGT = {
       // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen. B20 (30. november
       // 2026): hvorfor står i Så ("højden betyder mere end farten"), og tallene +45 og −7 står i scenen under tegningen.
       // Intet "Hvorfor …?" her: Med knappen blev bogens lærred 120 px højt på en telefon på højkant (testen opdagelser).
-      // "Uden rettelse" med knappens ord i scenen
-      så: 'Satellittens ur vinder ca. 38 milliontedele sekund om dagen, for højt oppe betyder højden mere end farten. Uden rettelse ville din GPS tage ca. 10 km fejl om dagen.',
+      // "Uden rettelse" med knappens ord i scenen. 4. december 2026 (Småting, "Dit gæt: …" foran svaret): "ca. 38
+      // milliontedele sekund om dagen" er taget ud, for tallet står i scenen lige over (A1), og ellers blev lærredet
+      // under 140 px på en telefon på højkant (testen opdagelser)
+      så: 'Satellittens ur går hurtigst, for højt oppe betyder højden mere end farten. Uden rettelse ville din GPS tage ca. 10 km fejl om dagen.',
       ord: ['rumtid'],
     },
   ],
