@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 4. december 2026 (wow-eftersynet).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 4. december 2026 (Wow W3).*
 
-**Senest lavet (4. december 2026): Wow-eftersynet af 3D-scenerne** (startet af orkestratoren efter jeres go 3. december). Alle dele og fænomener er set på pc og tablet, også i wow-øjeblikkene. Listen med de 6 steder, hvor wow'et kan løftes mest for mindst arbejde, og PR'erne W1-W6 med en fælles prompt står i [plan-wow.md](../plan-wow.md). Anbefalet først: W1 Tyngdebølger, W2 Kvantefysik (detektorskærmen) og W3 Stjerneovnen (den første fusion). Ingen kode.
+**Senest lavet (4. december 2026): Wow W3, Stjerneovnen** (startet af orkestratoren, jeres go til W1-W6). Den første fusion af hver slags (D, ³He, ⁴He, C), og den første, man selv laver, er nu et øjeblik: Tiden går næsten i stå i ca. 2 sekunder, et kraftigt glimt, to ringe, positronen, neutrinoen eller gammaglimtet farer væk med lang hale, disen lyser op, og pillen "Slowmotion: tiden er sat ned" siger det ærligt. Med "reducer bevægelse" kun et dæmpet glimt. Hjælpens "Ærligt talt" siger, at ringene er et tegn på energien, ikke en rigtig bølge. Detaljer i [kode/skaerme.md](../kode/skaerme.md), og hvad I skal se efter på tabletten, i [Ikke afprøvet](../ikke-afproevet.md). Wow-eftersynet før det står i historikken. Næste i wow: W5 Reaktoren (Småting), når W1-W3 er merget.
 
 **Næste i grafik (forslag, hver med sit eget go):** (a) og en del af (b) er lavet (se ovenfor). Tilbage: det, jeres måling af Stå på Mars viser, sænkes på touch, og (c) Solens granuler billigere på touch.
 

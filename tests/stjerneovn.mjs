@@ -21,6 +21,23 @@ await page.screenshot({ path: UD + '/f1-ovn.png' });
 // Ovnen starter med 40 protoner. To af dem kan nå at smelte sammen af sig selv, så vi tæller kernepartikler (nukleoner).
 const nukleoner = await T(() => atomlabTest.fusion.partikler().reduce((sum, p) => sum + { p: 1, d: 2, he3: 3, he4: 4 }[p.type], 0));
 tjek('40 protoner fra start (40 kernepartikler)', nukleoner === 40, nukleoner);
+// Wow W3: Den første fusion, man selv (eller "Vis mig") laver af en slags, bliver et øjeblik i slowmotion, og det står ærligt i billedet
+const øj = await page.evaluate(() => {
+  const f = atomlabTest.fusion;
+  const pille = () => document.getElementById('fusLangsom').classList.contains('vist');
+  f.visMig();
+  let ø = null;
+  for (let i = 0; i < 800 && !ø?.slags; i++) { f.spolAlt(0.02); ø = f.øjeblik(); }
+  f.spolAlt(0.3);
+  const midt = f.øjeblik();
+  const midtPille = pille();
+  f.spolAlt(2.5);
+  return { ø, midt, midtPille, slut: f.øjeblik(), slutPille: pille() };
+});
+tjek('W3: øjeblikket starter ved den første fusion', øj.ø?.slags === 'd', JSON.stringify(øj));
+tjek('W3: tiden er sat ned, og pillen siger det', øj.midt?.faktor < 0.2 && øj.midtPille, JSON.stringify(øj.midt));
+tjek('W3: øjeblikket slutter, og tiden går igen', øj.slut === null && !øj.slutPille, JSON.stringify(øj));
+await page.click('#fusRyd'); // forfra, så resten af testen starter med 40 protoner
 // For koldt: skyd proton mod proton ved 3 mio. grader
 await T(() => atomlabTest.fusion.temperatur(3));
 await page.click('#fusTid [data-tid="hurtig"]');
