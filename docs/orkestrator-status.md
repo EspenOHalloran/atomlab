@@ -1,9 +1,9 @@
 # Orkestratoren: status
 
-*Opdateret 3. december 2026 kl. ca. 20:00 UTC af orkestratoren session_01YQoBWHvXtw73z3c8e3co7h. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 4. december 2026 kl. ca. 07:30 UTC af orkestratoren session_01YQoBWHvXtw73z3c8e3co7h. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører (3. december kl. ca. 20:00 UTC):** Ild 3 PR 2 "gryden" (session_01YQoBWMTq9t9aDSjDJgRNnh, orkestrator session_01YQoBWHvXtw73z3c8e3co7h). Merget 3. december: Ild 3 PR 1 (#567). **Jeres go 3. december: først Ild 3 PR 2, så wow-eftersynet** ([prompt-wow-eftersyn.md](prompt-wow-eftersyn.md), Opus xhigh), når PR 2 er merget.
+- **Kører (4. december kl. ca. 07:30 UTC):** Wow W1 Tyngdebølger (session_01YQoBWL7qrLvcGrGQ41tWFk, orkestrator session_01YQoBWHvXtw73z3c8e3co7h). Merget: Ild 3 PR 1 (#567) og PR 2 (#569), wow-eftersynet (#570, [plan-wow.md](plan-wow.md)). **Jeres go 4. december: alle W1-W6.** Orkestratoren starter dem én ad gangen i rækkefølge (W1 → W6) med den fælles prompt i plan-wow.md (Opus, effort høj), pga. advarslen om ugegrænsen.
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go: Kvantefysik T3 turen "Atomets toner" ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8, med wow-runden).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
 - **Røde tests på main (fra PR 1):** `ild` og `molekyler-forloeb` fejler også alene (under Åbne punkter). Kan blive en Småting-opgave.
