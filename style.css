@@ -1094,6 +1094,12 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @media (max-width: 560px), (max-height: 500px) { .ild-skift { font-size: 14px; top: 6px; } }
 .ild-trekant { position: absolute; left: 10px; top: 10px; z-index: 1; width: 124px; height: auto; padding: 4px; border-radius: 12px; background: rgba(8, 12, 28, 0.66); pointer-events: none; overflow: visible; } /* Ild 3: ildtrekanten øverst til venstre (B18: ikke oven i #ildSkift, linjen eller fokus) */
 .ild-trekant[hidden] { display: none; }
+.ild-råd { position: absolute; right: 10px; bottom: 10px; z-index: 1; max-width: min(250px, 44%); margin: 0; padding: 8px 11px; border-radius: 12px; border-left: 3px solid #f2c14e; background: rgba(8, 12, 28, 0.8); font-size: 14px; line-height: 1.35; pointer-events: none; } /* Ild 3, trin 4: rådene om brand i en gryde, nederst til højre, hvor låget stod (B18: ikke oven i linjen, #ildSkift eller trekanten). Roligt: ingen rød farve */
+.ild-råd[hidden] { display: none; }
+.ild-råd b { display: block; color: #f2c14e; }
+.ild-råd.ny { animation: fk-ind 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ild-råd.ny { animation: none; } }
+@media (max-width: 560px), (max-height: 500px) { .ild-råd { font-size: 12.5px; padding: 6px 9px; right: 6px; bottom: 6px; max-width: min(230px, 48%); } }
 .ild-trekant line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 3; stroke-dasharray: 4 6; stroke-linecap: round; transition: stroke 1s, stroke-width 1s; }
 .ild-trekant text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; opacity: 0; transition: fill 1s; }
 .ild-trekant .vist line { stroke: #fff; stroke-dasharray: none; }

@@ -185,13 +185,13 @@ export const ILD_3 = {
   del: 'ild',
   titel: 'Sluk den!',
   om: 'hvad ild skal bruge, og hvordan man slukker den',
-  kernesætning: 'Ilden skal bruge brændstof, oxygen og varme på samme tid. Man slukker den ved at tage én af dem væk.',
+  kernesætning: 'Ilden skal bruge brændstof, oxygen og varme på samme tid. Man slukker den ved at tage én af dem væk. Brænder olien i en gryde, er det låget, der slukker, aldrig vand.',
   // Damp og oxygen kommer fra "Hvad brænder egentlig?" (samme del)
   før: { id: 'ild', del: 'ild', tekst: 'Tag "Hvad brænder egentlig?" først' },
   // Opsamlingen (B17): siger noget nyt. "Næsten" (krudt har sit eget oxygen) og "svært ved" (gløder kan springe over et
   // brandbælte, W "Firebreak"), faktatjekket
   opsamling: {
-    hvorfor: 'Et glas, en gashane og vand ser helt forskellige ud, men de gør det samme: De tager én af de tre ting væk, og så kan reaktionen ikke køre videre.',
+    hvorfor: 'Et glas, en gashane, vand og et låg ser helt forskellige ud, men de gør det samme: De tager én af de tre ting væk, og så kan reaktionen ikke køre videre.',
     betydning: 'I det små: Næsten al ild skal bruge de samme tre ting, fra en tændstik til et bål. I det store: Når en skov brænder, fjerner brandfolkene brændstoffet. De rydder en bred stribe uden træer, som ilden har svært ved at komme over.',
   },
   trin: [
@@ -255,6 +255,30 @@ export const ILD_3 = {
       mereSpørg: 'Hvorfor tager vand varmen?',
       mere: 'Vand skal bruge meget varme for at blive til damp. Den varme tog det fra træet, så træet blev for koldt til at lave gas. Uden gas er der intet, der kan brænde.',
       ord: ['ildtrekant'],
+    },
+    {
+      id: 'gryde',
+      // Roligt og altid fulgt af det rigtige (plan-ild-3.md afsnit 3b, fakta-ild.md afsnit 13). Efter gættet viser scenen
+      // én gang, hvad vand gør, uden en knap til det. Faktatjekket med effort xhigh (faktatjek-forloeb3.md): "lukker for"
+      // (låget fjerner ikke oxygenet, det stopper ny luft), "kølet helt af" (NFPA: "until it is completely cooled", og i den
+      // hollandske prøve blussede ilden op, da tæppet blev fjernet). Rådene står i kortet i scenen (GRYDE_RÅD i js/data/ild.js)
+      spørg: 'Olien i gryden er blevet så varm, at den er gået i brand. Hvad slukker den?',
+      gæt: {
+        alene: true,
+        valg: [
+          { tekst: 'Vand', efter: 'Se først, hvad vand gør.', svar: 'Nej, aldrig. Du så, hvad det gør.' },
+          { tekst: 'Et låg', efter: 'Se først, hvad vand gør.', svar: 'Ja. Låget lukker for oxygenet.' },
+        ],
+      },
+      // Et tryk på låget (skiltet "Låget") eller knappen "Læg låget på", når vandet er vist
+      gør: 'Læg låget på gryden.',
+      fokus: 'gryde',
+      så: 'Flammen gik ud. Låget lukkede for oxygenet. Sluk så for varmen, og lad låget blive på, til gryden er kølet helt af.',
+      mereSpørg: 'Hvorfor gør vand det værre?',
+      // Selvantændelse ca. 400 °C (stegning 160-180 °C). 1 L vand giver 1.670-1.700 L damp ved 100 °C (W "Boilover": "a
+      // factor of 1500 or more"). Ingen mængde vand eller olie (fakta-ild.md afsnit 13)
+      mere: 'Olien er flere hundrede grader varm. Vandet er tungere og synker ned under olien, og der koger det på et øjeblik. En liter vand bliver til ca. 1.700 liter damp, og dampen kaster olien op som små dråber, der brænder på én gang.',
+      ord: [],
     },
   ],
 };

@@ -1,13 +1,15 @@
-// Ild, turen "Sluk den!" (Ild 3, PR 1, docs/plan-ild-3.md): teksterne holder skabelonens grænser og fælderne (intet tal for
+// Ild, turen "Sluk den!" (Ild 3, PR 1 og 2, docs/plan-ild-3.md): teksterne holder skabelonens grænser og fælderne (intet tal for
 // oxygenet under glasset, ikke "al slukning"), turen starter af sig selv, når Ild 2 er taget, og fra ?forloeb=ild3, trin 1
 // (glasset står ved siden af lyset, et tryk på det sætter det over, lyset går ud, og "Prøv med CO₂" tænder og slukker igen),
 // trin 2 (et tryk på gashanen lukker for gassen, kontakten "Gas" følger med, og flammen går ud), trin 3 (tændstikken trukket
-// ned i vandet går ud med damp), trekanten (skjult i fasen gæt, én side pr. trin, hel med navnet i trin 3), "Det så du" med
+// ned i vandet går ud med damp), trin 4 (gryden: vandets tre dele efter gættet, låget, rådene, intet ✓), trekanten (skjult i fasen gæt, én side pr. trin, hel med navnet i trin 3), "Det så du" med
 // opsamlingen, Ild 2's vej til turen og "↻ Tur" med fire ture, "Næste ›" før handlingen og et skærmskift, der rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { ILD_2, ILD_3 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
+import { GRYDE_RÅD, ILD_KORT } from '../js/data/ild.js';
+import { HVORFOR } from '../js/data/hvorfor.js';
 const b = await chromium.launch({ args: ARGS });
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -17,13 +19,14 @@ const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const ider = new Set(ORDBOG.map((o) => o.id));
 const lange = ILD_3.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const mangler = ILD_3.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has(id));
-const b20 = ILD_3.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== 'Prøv det!') || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+const b20 = ILD_3.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== (t.id === 'gryde' ? 'Se først, hvad vand gør.' : 'Prøv det!')) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
 // Fælderne (docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md): et tal for oxygenet under glasset, "al ilten", "al
 // slukning", brandtæppe og "næsten med det samme" om gassen (ikke slået op, faktatjek-forloeb3.md)
-const alt = JSON.stringify(ILD_3) + ORDBOG.find((o) => o.id === 'ildtrekant')?.tekst;
-const fælder = [/\d+\s*%/, /al(?:t)? (?:ilten|oxygenet)/i, /al slukning/i, /brandtæppe/i, /næsten med det samme/i].filter((r) => r.test(alt)).map(String);
-tjek('teksterne: 3 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "ildtrekant" i Ordbogen, alle gæt med svar og "Prøv det!", og ingen af fælderne',
-  ILD_3.trin.map((t) => t.id).join() === 'glas,gas,vand' && !lange.length && !mangler.length && !b20.length && !fælder.length
+// (og i gryden: ingen mængder, ingen batterier, og rådene siger "låg", aldrig brandtæppe, fakta-ild.md afsnit 13)
+const alt = JSON.stringify(ILD_3) + ORDBOG.find((o) => o.id === 'ildtrekant')?.tekst + GRYDE_RÅD + JSON.stringify(HVORFOR.ildVand);
+const fælder = [/\d+\s*%/, /al(?:t)? (?:ilten|oxygenet)/i, /al slukning/i, /brandtæppe/i, /næsten med det samme/i, /\d\s*(?:dl|ml)\b/i, /batteri/i].filter((r) => r.test(alt)).map(String);
+tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "ildtrekant" i Ordbogen, alle gæt med svar og "Prøv det!" (gryden: "Se først, hvad vand gør."), rådene med låg og 112, kortet ildVand i laboratoriet, og ingen af fælderne',
+  ILD_3.trin.map((t) => t.id).join() === 'glas,gas,vand,gryde' && /låg/.test(GRYDE_RÅD) && /112/.test(GRYDE_RÅD) && /aldrig vand/.test(GRYDE_RÅD) && ILD_KORT.includes('ildVand') && ILD_KORT.length <= 4 && !lange.length && !mangler.length && !b20.length && !fælder.length
   && ILD_3.trin[2].ord.includes('ildtrekant') && FORLØB.includes(ILD_3) && ILD_3.før?.id === 'ild' && /ildtrekanten/i.test(ILD_3.trin[2].så),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler, b20: b20.map((t) => t.id), fælder }));
 
@@ -57,7 +60,7 @@ await kører('ild3');
 await klar('glas', 'lys');
 const før1 = await T(() => ({ skilte: atomlabTest.ild.forløb.skilte(), tre: atomlabTest.ild.trekant(), lys: atomlabTest.ild.tilstand().lysBrænder, glas: atomlabTest.ild.tilstand().glasNu, skift: atomlabTest.ild.skift() }));
 tjek('turen starter af sig selv, når Ild 2 er taget, og fra ?forloeb=ild3. Trin 1: lyset brænder, glasset står ved siden af med skiltet "Glasset", og hverken trekanten eller teksten øverst afslører svaret',
-  !selv.før && /En tur i 3 trin/.test(selv.intro ?? '') && før1.skilte.map((x) => x.tekst).join() === 'Glasset' && før1.skilte.every((x) => x.inden)
+  !selv.før && /En tur i 4 trin/.test(selv.intro ?? '') && før1.skilte.map((x) => x.tekst).join() === 'Glasset' && før1.skilte.every((x) => x.inden)
   && !før1.tre.vist && før1.lys && før1.glas === 0 && !før1.skift,
   JSON.stringify({ selv, før1 }));
 
@@ -153,18 +156,67 @@ tjek('trin 3: glasset med vand og skiltene "Tændstikken" og "Vand", ingen treka
   && så3.tre.hel && så3.tre.sider.join() === 'oxygen,brændstof,varme' && /Ildtrekanten/.test(så3.tre.tekst) && /Det hedder ildtrekanten/.test(så3.linje) && så3.ord.includes('ildtrekanten'),
   JSON.stringify({ før3, t, v, dyp, så3 }));
 
+// Trin 4: gryden. Mens man gætter, brænder olien, og låget står ved siden af (ingen trekant, ingen tekst øverst). Efter
+// gættet viser scenen vandets tre dele én gang uden en knap til det (står stille under pause), og så kan låget lægges på
+await næste();
+await page.waitForFunction(() => atomlabTest.ild.trin() === 'gryde' && atomlabTest.ild.tilstand().flamme === 'gryde' && !document.querySelector('#ildToning').classList.contains('mørk') && !atomlabTest.ild.fokusKører(), null, { timeout: 10000, polling: 100 });
+const før4 = await T(() => ({ g: atomlabTest.ild.gryde(), tre: atomlabTest.ild.trekant().vist, skift: atomlabTest.ild.skift(), råd: atomlabTest.ild.råd(), lys: atomlabTest.ild.tilstand().synlig, skilte: atomlabTest.ild.forløb.skilte().map((x) => x.tekst) }));
+await T(() => atomlabTest.ild.sætPause('pause'));
+await page.click('#ild .fl-gæt >> nth=0');
+const vandet = await T(() => {
+  const a = atomlabTest.ild;
+  const knapper = () => [...document.querySelectorAll('#ild .fl-handling')].map((x) => x.textContent + (x.disabled ? ' (grå)' : ''));
+  a.spol(0.5);
+  const iPause = a.gryde().vand;
+  a.sætPause('spil');
+  const dele = [];
+  let kugle = 0;
+  for (let i = 0; i < 100 && a.gryde().del < 4; i++) {
+    a.spol(0.1);
+    const g = a.gryde();
+    if (dele.at(-1)?.del !== g.del) dele.push({ del: g.del, skift: a.skift() });
+    kugle = Math.max(kugle, g.kugle);
+  }
+  return { iPause, dele, kugle, knapper: knapper(), skift: a.skift(), brænder: a.gryde().brænder };
+});
+await page.waitForFunction(() => !document.querySelector('#ild .fl-handling[data-knap="låg"]')?.disabled, null, { timeout: 5000, polling: 100 });
+const l = await T(() => atomlabTest.ild.påSkærm('låg'));
+await page.touchscreen.tap(l.x, l.y);
+const låg = await T(() => {
+  const a = atomlabTest.ild;
+  a.spol(1.2);
+  const midt = { skift: a.skift(), låg: a.gryde().låg };
+  a.spol(1.5);
+  return { midt, brænder: a.gryde().brænder };
+});
+await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'så' || (atomlabTest.ild.spol(0.2), false), null, { timeout: 15000, polling: 150 });
+const mærke4 = await T(() => atomlabTest.ild.forløb.færdigKort());
+await T(() => atomlabTest.ild.spol(3));
+await page.waitForTimeout(300);
+const så4 = await T(() => ({ g: atomlabTest.ild.gryde(), tre: atomlabTest.ild.trekant(), skift: atomlabTest.ild.skift(), råd: atomlabTest.ild.råd(), knapper: document.querySelectorAll('#ild .fl-handling').length, linje: document.querySelector('#ild .forløb-linje').textContent, stjerne: /★|✓/.test(document.querySelector('#ild .forløb-linje').textContent) }));
+tjek('trin 4: Olien brænder, og låget står ved siden af (ingen trekant, tekst eller råd, mens man gætter). Efter gættet viser scenen vandets tre dele i rækkefølge med en lille ildkugle (står stille under pause, ingen knap til vandet), så "Nu med et låg"',
+  før4.g.synlig && før4.g.brænder && før4.g.låg === 0 && !før4.tre && !før4.skift && !før4.råd && før4.skilte.join() === 'Låget'
+  && vandet.iPause === 0 && vandet.dele.map((x) => x.del).join() === '1,2,3,4' && /^1 · Vandet synker/.test(vandet.dele[0].skift) && /^3 · Dampen/.test(vandet.dele[2].skift) && vandet.kugle > 0
+  && vandet.skift === 'Nu med et låg' && vandet.brænder && !vandet.knapper.some((x) => /vand/i.test(x)) && vandet.knapper.length === 1,
+  JSON.stringify({ før4, vandet }));
+tjek('trin 4: Et tryk på låget lægger det på, ilden går ud ("Låget lukker for luften …"), og Så har intet "✓" eller ★, ingen knapper (låget bliver på), kogepladen slukker, trekanten er hel, og kortet med rådene står i scenen',
+  låg.midt.låg > 0.9 && låg.midt.skift === 'Låget lukker for luften …' && !låg.brænder && mærke4 === null
+  && !så4.stjerne && så4.knapper === 0 && så4.g.plade < 0.1 && så4.skift === 'Kogepladen: slukket' && så4.tre.hel && så4.tre.ny.join() === 'oxygen'
+  && /Brand i en gryde/.test(så4.råd) && /Læg et låg på/.test(så4.råd) && /ring 112/.test(så4.råd) && /Låget lukkede for oxygenet/.test(så4.linje),
+  JSON.stringify({ låg, mærke4, så4 }));
+
 // "Det så du": kortet med kernesætningen og opsamlingen, trekanten hel, og turen husket som taget
 await næste();
 await fase('slut');
 await page.waitForTimeout(400);
 const slut = await læsSlutKort(page, 'ild');
-const efterSlut = await T(async () => ({ tre: atomlabTest.ild.trekant(), skift: atomlabTest.ild.skift(), taget: (await import('./js/fremgang.js')).forløbTaget('ild3') }));
+const efterSlut = await T(async () => ({ tre: atomlabTest.ild.trekant(), skift: atomlabTest.ild.skift(), råd: atomlabTest.ild.råd(), taget: (await import('./js/fremgang.js')).forløbTaget('ild3') }));
 await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
-const lab = await T(() => ({ tre: atomlabTest.ild.trekant().vist, trin: atomlabTest.ild.trin() }));
-tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen" og "Se, hvor varmen kommer fra", trekanten er hel, teksten øverst væk, turen er taget, og i laboratoriet er trekanten væk',
+const lab = await T(() => ({ tre: atomlabTest.ild.trekant().vist, trin: atomlabTest.ild.trin(), flamme: atomlabTest.ild.tilstand().flamme, gryde: atomlabTest.ild.gryde().synlig }));
+tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen" og "Hvad må man ikke slukke med vand?", trekanten er hel, teksten øverst og rådene væk, turen er taget, og i laboratoriet er trekanten og gryden væk (stearinlyset igen)',
   slut.ok && slut.side1.tekst.includes(ILD_3.kernesætning) && slut.side1.tekst.includes(ILD_3.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_3.opsamling.betydning)
-  && slut.veje.join() === 'Leg med flammen,Se, hvor varmen kommer fra ›' && efterSlut.tre.hel && !efterSlut.skift && efterSlut.taget && !lab.tre && lab.trin === null && !kontakt,
+  && slut.veje.join() === 'Leg med flammen,Hvad må man ikke slukke med vand?' && efterSlut.tre.hel && !efterSlut.skift && !efterSlut.råd && efterSlut.taget && !lab.tre && lab.trin === null && lab.flamme === 'lys' && !lab.gryde && !kontakt,
   JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje, rulles: slut.rulles }, efterSlut, lab, kontakt }));
 
 // Laboratoriet: Kontakten "Gas" drejer gashanen, og "Vand" med tændstikken fremme gør det samme som i turen
@@ -209,7 +261,7 @@ tjek('Ild 2\'s slutkort fører til "Næste tur: Sluk den! ›", og "↻ Tur" har
 await T(() => atomlabTest.ild.startTur3());
 await kører('ild3');
 const vist = [];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 4; i++) {
   await page.waitForFunction(() => ['gæt', 'gør'].includes(atomlabTest.ild.forløb.fase()) && !document.querySelector('#ildToning').classList.contains('mørk'), null, { timeout: 10000, polling: 100 });
   await T(() => atomlabTest.ild.forløb.visMigNu());
   for (let n = 0; n < 40 && (await T(() => atomlabTest.ild.forløb.fase())) !== 'så'; n++) {
@@ -217,9 +269,9 @@ for (let i = 0; i < 3; i++) {
     await page.waitForTimeout(150);
   }
   vist.push(await T(() => atomlabTest.ild.forløb.fase()));
-  if (i < 2) await næste();
+  if (i < 3) await næste();
 }
-tjek('"Næste ›" før handlingen fører hvert af de tre trin helt til Så', vist.length === 3 && vist.every((x) => x === 'så'), JSON.stringify(vist));
+tjek('"Næste ›" før handlingen fører hvert af de fire trin helt til Så (gryden: vandet vises, og låget lægges på)', vist.length === 4 && vist.every((x) => x === 'så'), JSON.stringify(vist));
 
 // Et skærmskift midt i turen rydder op (ingen linje, intet trin, ingen trekant, glasset ikke ved siden af)
 await T(() => { atomlabTest.ild.startTur3(); });

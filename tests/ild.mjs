@@ -15,8 +15,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const sætninger = (s) => (s.match(/[.!?](\s|$)/g) ?? []).length;
 const forLange = Object.entries(PANEL).filter(([, p]) => sætninger(p.tekst) > 3 || (p.tal ?? []).length > 2).map(([id]) => id);
 const kemi = VERDENER.find((v) => v.id === 'kemi');
-tjek('teksterne: panelerne har højst tre sætninger og to tal, de tre kort findes, Ild og Molekyler er i verdenen Kemi mellem Atomer og Liv, og skeens zoner passer',
-  !forLange.length && ILD_KORT.length === 3 && ILD_KORT.every((id) => HVORFOR[id]?.svar) && SKÆRME.some((s) => s.id === 'ild' && s.verden === 'kemi')
+tjek('teksterne: panelerne har højst tre sætninger og to tal, de fire kort findes (budgettet, Ild 3 gav ildVand), Ild og Molekyler er i verdenen Kemi mellem Atomer og Liv, og skeens zoner passer',
+  !forLange.length && ILD_KORT.length === 4 && ILD_KORT.every((id) => HVORFOR[id]?.svar) && SKÆRME.some((s) => s.id === 'ild' && s.verden === 'kemi')
   && kemi?.dele.join() === 'molekyler,ild' && VERDENER.map((v) => v.id).join().includes('atomer,kemi,liv')
   && skeZone(0, 1.5) === 'over' && skeZone(0, 0.55) === 'gul' && skeZone(0, 0.2) === 'kerne' && skeZone(0, 0.55, { sod: 0 }) === 'blå' && skeZone(3, 0.5) === 'ingen',
   JSON.stringify({ forLange, kemi: kemi?.dele }));

@@ -180,7 +180,15 @@ export const PANEL = {
 };
 
 // "Hvorfor?"-kortene i laboratoriet (teksterne i js/data/hvorfor.js)
-export const ILD_KORT = ['ildPlasma', 'ildSolen', 'ildVarmer'];
+export const ILD_KORT = ['ildPlasma', 'ildSolen', 'ildVarmer', 'ildVand'];
+
+// Ild 3, trin 4 (docs/plan-ild-3.md afsnit 3b, faktatjekket med effort xhigh i docs/fakta-ild/faktatjek-forloeb3.md):
+// vandets tre dele (teksten øverst i scenen, mens scenen viser dem) og kortet med rådene under Så. "Låg", aldrig
+// brandtæppe (fælden), og ingen mængder (fakta-ild.md afsnit 13). Rådene: Bolius ("Læg låg på", "Sluk for varmen",
+// "Flyt aldrig gryden", "Du må aldrig bruge vand", "red mennesker og dyr ud og ring 112"). "Er ilden for stor": Man skal
+// ikke bruge minutter på at prøve (London Fire Brigade fraråder at slukke selv). "Luk døren": Falck og Domea
+export const VAND_DELE = ['1 · Vandet synker ned under olien', '2 · Det koger på et øjeblik og bliver til damp', '3 · Dampen kaster brændende olie op'];
+export const GRYDE_RÅD = '<b>Brand i en gryde:</b> Læg et låg på, og sluk for varmen. Flyt ikke gryden, og brug aldrig vand. Er ilden for stor, eller går den ikke ud: Få alle med ud, luk døren, og ring 112.';
 
 // Instruksen til venstre i luppen (laboratoriet har ingen linje under scenen)
 // Tælleren i scenen i luppen (atomerne talt før og efter)

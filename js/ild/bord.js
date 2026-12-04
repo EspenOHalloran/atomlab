@@ -34,8 +34,8 @@ const LUFT_N = LAV_KVALITET ? 20 : 30; // luftens prikker (Ild 2, trin 3 og 4), 
 const CO2_MAX = LAV_KVALITET ? 50 : 90;
 const DAMP_MAX = LAV_KVALITET ? 30 : 50; // Ild 3, trin 3: dampen, når tændstikken dyppes
 
-// ---------- Partikler (røg og CO₂): punkter med en størrelse i verdensenheder og en alfa pr. punkt ----------
-function lavPartikler(max, farve, blanding = THREE.NormalBlending) {
+// ---------- Partikler (røg og CO₂, og gryden i js/ild/gryde.js): punkter med en størrelse i verdensenheder og en alfa pr. punkt ----------
+export function lavPartikler(max, farve, blanding = THREE.NormalBlending) {
   const pos = new Float32Array(max * 3);
   const alfa = new Float32Array(max);
   const str = new Float32Array(max);

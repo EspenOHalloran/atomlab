@@ -374,6 +374,16 @@ export const HVORFOR = {
     svar: 'Med luft nok bliver kulstoffet i gassen til CO₂, og flammen brænder blåt. Med for lidt luft bliver noget af kulstoffet til sod, og noget bliver til kulilte (CO), der kun har ét oxygen, hvor CO₂ har to. Kulilte er giftig at ånde ind. Derfor skal der være frisk luft, hvor et gasblus eller en brændeovn brænder.',
     link: { tekst: 'Byg kulilte i Molekyler ›', handling: () => import('../gaa.js').then((m) => m.åbnMolekyler('byg')) },
   },
+  // Vej 2 efter turen "Sluk den!" (Ild 3, plan-ild-3.md afsnit 4, nr. 8) og det fjerde kort i laboratoriet. Faktatjekket
+  // med effort xhigh (docs/fakta-ild/faktatjek-forloeb3.md): W "Chip pan" og "Boilover" (vandet synker og bliver til damp),
+  // Bolius ("aldrig forsøge at slukke en elbrand med vand, før strømmen er afbrudt"), W "Magnesium" ("magnesium oxide and
+  // hydrogen, which also combusts") og W "Fire triangle" (tørt sand). "Vand fra hanen": Rent vand leder meget dårligt
+  // (Molekyler). Ingen batterier (fælden: ikke slået op) og ingen stearin (Bolius anbefaler vand til dekorationer)
+  ildVand: {
+    spørgsmål: 'Hvad må man ikke slukke med vand?',
+    svar: 'Olie og fedt: Vandet synker ned, koger og kaster den brændende olie op. Læg et låg på. Noget med strøm: Vand fra hanen leder strøm. Sluk for strømmen først, hvis du kan. Brændende metal, fx magnesium: Metallet tager oxygenet fra vandet og brænder videre, og hydrogenet, der bliver tilbage, brænder også.',
+    nørd: 'Brændende metal slukkes med tørt sand eller et særligt pulver. Og olie: En liter vand bliver til ca. 1.700 liter damp, når den koger.',
+  },
   // Hvornår er noget opdaget? (Gåderne G3, fælles for kortene). Kilder: docs/fakta-gaader.md, "Fælles for alle kortene".
   // 5σ ensidet: p = ½·erfc(5/√2) = 2,87 · 10⁻⁷, altså 1 ud af 3,49 millioner. log₂(3,49 · 10⁶) = 21,7, så ca. 22 gange
   // plat i træk (2²² = 4,19 millioner). 3σ: 1 ud af 741 (ca. 10 gange plat). LIGO: "greater than 5.1σ" (arXiv:1602.03837).
