@@ -47,6 +47,6 @@
 - [x] W1 Tyngdebølger (4. december 2026: lyse bølgetoppe, ringen fra sammensmeltningen, der rammer detektoren, et stærkere glimt og kameraet lavere)
 - [x] W2 Kvantefysik (4. december 2026, sporet Kvantefysik: glimtene, gløden efter de landede prikker, rammen om skærmen og kanonens skær, koden i [kode/kvante.md](kode/kvante.md))
 - [x] W3 Stjerneovnen (4. december 2026: den første fusion af hver slags som et øjeblik, se docs/kode/skaerme.md)
-- [ ] W4 Kilonova
+- [x] W4 Kilonova (4. december 2026: set fra siden med blåt mod polerne og et rødt bælte, guldglimt, hvert navn én gang, mindre overbelyst, se [kode/kosmos-2.md](kode/kosmos-2.md))
 - [ ] W5 Reaktoren
 - [ ] W6 Ny stjerne
