@@ -55,10 +55,15 @@ tjek('flammen står stille under pause og blafrer igen bagefter', t0 === t1 && t
 
 // Pust, og tændstikken i røgen: flammen løber ned og tænder lyset
 await I(() => { atomlabTest.ild.sætPause('pause'); atomlabTest.ild.sætPause('spil'); });
-await I(() => { atomlabTest.ild.sluk('pust'); atomlabTest.ild.spol(1); });
-const pust = await tilstand();
-await I(() => { const a = atomlabTest.ild; a.vælgVærktøj('tændstik'); a.flytVærktøj(0, 2.4); a.spol(0.2); });
-const løb = await tilstand();
+// Pust, læs, tændstik og læs i ét kald: løbet varer kun 0,55 s spiltid (og røgen letter), og imellem to kald
+// tegner siden videre (op til 0,05 s pr. billede, flere billeder på en travl maskine)
+const { pust, løb } = await I(() => {
+  const a = atomlabTest.ild;
+  a.sluk('pust'); a.spol(1);
+  const pust = a.tilstand();
+  a.vælgVærktøj('tændstik'); a.flytVærktøj(0, 2.4); a.spol(0.2);
+  return { pust, løb: a.tilstand() };
+});
 await spol(1);
 const tændt = await tilstand();
 tjek('et pust slukker lyset og giver røg, og tændstikken i røgen over vægen tænder lyset gennem røgen', !pust.lysBrænder && pust.røg > 5 && løb.løber && tændt.lysBrænder && tændt.hændelse === 'gennemRøgen', JSON.stringify({ pust, løb: løb.løber, tændt: tændt.hændelse }));
