@@ -16,3 +16,19 @@
 **Svar (ordret):** "den spiller. jeg synes det er rigtig godt."
 
 **Følge (lavet 1. december 2026, se [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)):** Rømers bog er gået fra status "prøve" til færdig. Ingen ændring i bogen.
+
+
+---
+# Prøverne på pc'en, 4. december 2026 (Iris Xe, Chrome 156, 1536×864)
+*Skrevet af Sonnet-sessionen "pc-prøver" ud fra jeres svar og målinger. Prompten: [prompt-pc-proever.md](prompt-pc-proever.md).*
+
+## 1. Lange stop i Gåderne
+**Svar (jeres ord):** "Det hele har kørt flydende so far. Hvis der er hak, er det nok fordi jeg er skiftet væk fra browseren." **Måling:** 547 s, 22.726 billeder, 95 % under 18 ms. Eneste ryk over 100 ms: 129 ms ved første åbning af "Det, ingen ved endnu" (5 nye shadere, 93 ms, lysbøjningen). De to ryk på 74 s og 93 s var baggrundsfanen. De gamle 183 og 611 ms er ikke genskabt. **Rettelse:** ingen. Valgfrit: byg lysbøjningens shadere på forhånd.
+**Input undervejs (se Åbne punkter):** underteksten nederst overses (Antistof og Mørkt stof), og kortet "Hvor stopper kvanteverdenen?" mangler en indledning om, hvad kvanteverdenen er.
+
+## 2. Batteriets tur, PR 1, med sønnen (delvist)
+**Svar (ordret):** Spørgsmålet i trin 2 ("Er det den samme elektron …?"): svaret starter med "Nej", og man kan ikke se, hvad det svarer på. Om "Ionerne kommer hurtigere, end de kan kravle ind mellem lagene, så forsiden bliver fyldt først, og det er forsiden, spændingen mærker": "jeg forstår simpelthen ikke hvad der menes … Forsiden af hvad? Jeg synes ikke det fremgår af hverken tekst eller grafik." Og: "ja, ingen af os forstod det."
+**Rettelse (venter, Opus):** "Forsiden" er et planlægningsord og skal ud eller forklares og vises i scenen (indgangen). Ja/Nej i trin 2 skal rettes (se Åbne punkter). **Mangler stadig:** kuglerne i køen, "Sluk", beskyttelsen ved 0 %, "Langsom", kortet "Hvorfor falder spændingen?" og tempoet (Normal helt op ca. 30 s). Linjen i Ikke afprøvet står derfor endnu.
+
+## 3. Mars ved Jezero
+**Svar (jeres ord):** Ingen frys. Højdekortet ses. De to lige streger blev ikke set. **Måling:** 606 MB efter første indlæsning, 738 MB efter fem skift, ryk op til 570 ms under indlæsningen af 8k-kortene (browserens afkodning). **Rettelse:** ingen. Hukommelsen holdes øje med. "Op i kredsløb" og tilbage er ikke prøvet endnu.
