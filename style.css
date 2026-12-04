@@ -1452,8 +1452,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .fus-blink { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(255, 245, 210, 0.95), rgba(255, 150, 50, 0.7) 55%, rgba(255, 90, 20, 0.4)); }
 .fus-blink.vist { animation: fusBlink 1s ease-out; }
 @keyframes fusBlink { from { opacity: 1; } to { opacity: 0; } }
-/* Wow W3: siger ærligt, at tiden er sat ned, mens den første fusion af en slags vises */
-.fus-langsom { position: absolute; left: 50%; top: 118px; transform: translateX(-50%); z-index: 2; pointer-events: none; padding: 4px 12px; border-radius: 999px; background: rgba(10, 14, 30, 0.7); border: 1px solid rgba(255, 224, 102, 0.45); color: #ffe9a8; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; opacity: 0; transition: opacity 0.25s; }
+.fus-langsom { /* Wow W3: siger ærligt, at tiden er sat ned */ position: absolute; left: 50%; top: 118px; transform: translateX(-50%); z-index: 2; pointer-events: none; padding: 4px 12px; border-radius: 999px; background: rgba(10, 14, 30, 0.7); border: 1px solid rgba(255, 224, 102, 0.45); color: #ffe9a8; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; opacity: 0; transition: opacity 0.25s; }
 .fus-langsom.vist { opacity: 1; }
 
 /* ---------- Ordbogen ---------- */
