@@ -72,12 +72,17 @@ if ((await page.getAttribute('#knapVisning', 'aria-checked')) !== 'true') await 
 await page.waitForTimeout(400);
 const værksted = await T(() => { const i = document.getElementById('infopanel'); return { navn: document.getElementById('infoNavn')?.textContent, link: document.querySelector('#infoModel [data-gaa="kvante:toner"]')?.textContent ?? '', rul: i.scrollHeight > i.clientHeight + 1 }; });
 await page.click('#infoModel [data-gaa="kvante:toner"]');
-await page.waitForFunction(() => atomlabTest.aktiv?.() === 'kvante' && atomlabTest.kvante?.forløb?.kører() === 'toner', null, { timeout: 30000, polling: 100 });
+// (I testene starter en tur kun af sig selv med ?forloebstart: Det tjekkes nederst. Her åbner linket scenen.)
+const åbnet = await page.waitForFunction(() => atomlabTest.aktiv?.() === 'kvante' && atomlabTest.kvante?.scene?.() === 'toner', null, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+const status = åbnet ? await T(() => document.querySelector('#kvante .system-status').textContent) : '';
+// Turen fra et link (som "Din fremgang")
+await page.goto(`${ADRESSE}/?test&forloeb=toner#kvante`);
+await page.waitForFunction(() => atomlabTest.kvante?.forløb?.kører() === 'toner', null, { timeout: 30000, polling: 100 });
 await page.waitForTimeout(800);
-const s1 = await T(() => ({ scene: atomlabTest.kvante.scene(), status: document.querySelector('#kvante .system-status').textContent, intro: document.querySelector('#kvante .fl-intro')?.textContent ?? '' }));
-tjek('Værkstedets link "Hvorfor har atomet trin? ›" står kun med Elektronsky tændt, infopanelet ruller ikke, og linket starter turen i strengen og trappen med introduktionen',
-  !førSky && /Hvorfor har atomet trin\?/.test(værksted.link) && !værksted.rul && s1.scene === 'toner' && s1.status === 'Atomer: Atomets toner' && s1.intro.startsWith('En tur i 4 trin om, hvorfor atomet har trin'),
-  JSON.stringify({ førSky, værksted, s1 }));
+const s1 = await T(() => ({ scene: atomlabTest.kvante.scene(), intro: document.querySelector('#kvante .fl-intro')?.textContent ?? '' }));
+tjek('Værkstedets link "Hvorfor har atomet trin? ›" står kun med Elektronsky tændt, infopanelet ruller ikke (uran), linket åbner strengen og trappen, og ?forloeb=toner starter turen med introduktionen',
+  !førSky && /Hvorfor har atomet trin\?/.test(værksted.link) && !værksted.rul && åbnet && status === 'Atomer: Atomets toner' && s1.scene === 'toner' && s1.intro.startsWith('En tur i 4 trin om, hvorfor atomet har trin'),
+  JSON.stringify({ førSky, værksted, åbnet, status, s1 }));
 
 // ---------- Trin 1: træk i tonen ved den gule ring ----------
 const t1a = await F();
@@ -101,7 +106,7 @@ tjek('trin 1: lampen er slukket, ringen og "Tonen" står ved motoren, et træk m
 await næste('loeft');
 const t2a = await F();
 const W2 = await bredde();
-await træk(((lysSkyder(420) - LYS.start) / 1000) * 0.6 * W2); // stadig synligt: et vink
+await træk(((lysSkyder(420) - lysSkyder(LYS.start)) / 1000) * 0.6 * W2); // stadig synligt: et vink
 const t2b = await F();
 await træk(((lysSkyder(springNm(1, 2)) - lysSkyder(420)) / 1000) * 0.6 * W2); // 121,6 nm
 await T(() => atomlabTest.kvante.toner.spol(1));
