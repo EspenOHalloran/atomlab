@@ -17,14 +17,16 @@
 Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle anbefalingerne (svarene står under "Jeres svar" dér): forløb 2 bygges nu, og Kvantefysik bygger trappen (hydrogen), som Lys' kort genbruger, forløb 3 først, den korte kernesætning for forløb 2, ingen energistige i Værkstedet nu ([ideer.md](../ideer.md)), og farveskyderen går ud i ultraviolet (lilla, "kan ikke ses"). Effort xhigh er tilladt. Fem PR'er:
 1. ✅ **B1 "Bakken"** (2. december 2026, [arkivet](../arkiv/historik/kvantefysik.md)).
 2. ✅ **B2 turen "Gennem bakken"** og linkene (2. december 2026): se "Senest lavet".
-3. **T1-T3 "Atomets toner"**: ✅ T1 strengen og trappen og ✅ T2 dalen (3. december 2026), så T3 turen.
+3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026).
 
 ## Senest lavet
-B1, B2, T1, T2, rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Wow W2 "Detektorskærmen" (4. december 2026, Opus høj, startet af orkestratoren, koden i [kode/kvante-3.md](../kode/kvante-3.md)):** Bænkens bagvæg er nu en detektorskærm: Hver elektron (foton, molekyle, klump) lander med et lille hvidt glimt, der falmer til den blivende prik, striberne gløder blødt frem efter, hvor mange prikker der er landet (aldrig bølgen, så de mørke striber er mørke), en svagt lysende ramme står om skærmen, og elektronkanonen får et skær, mens der skydes. Færre glimt på touch, svagere og kortere med `ROLIG`. "Ærligt talt" siger, at glimtet er tegnet større, og at gløden er tegnet ind (faktatjek i [faktatjek-detektor.md](../fakta-kvantefysik/faktatjek-detektor.md)). Testen `kvante` 26 tjek.
+B1, B2, T1, T2, W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
+**T3 turen "Atomets toner" (4. december 2026, Opus høj, koden i [kode/kvante-3.md](../kode/kvante-3.md)):** Fire trin, hvor man trækker i 3D ved en gul ring (tonen ved motoren, farven ved lampen ud i ultraviolet, et tryk på atomet, mens elektronen venter på trin 3, og skyen ned i bunden af dalen), opsamlingen (atomerne ville falde sammen uden trinene, og sekundet er bestemt af cæsium), ordet `energitrin` i Ordbogen og linket "Hvorfor har atomet trin? ›" i Værkstedets Atom-fane med "Elektronsky" tændt. Wow-runden: Strengens glød vokser med udsvinget, og et glimt løber langs den, når en ny tone findes. Faktatjek (20 påstande, Sonnet til kilderne, Opus vurderede) i [faktatjek-toner.md](../fakta-kvantefysik/faktatjek-toner.md): Heisenberg er taget ud af "elektronens bølge" (også i kortet "Hvordan ved vi det?"). Testen `kvante-toner` (10 tjek).
+- **Valgt af orkestratoren 2026-12-04, kan ændres af jer:** (1) Alle fire trin trækker eller trykker i 3D ved en gul ring, som bakken (ikke venstre panels skydere i turen). (2) Værkstedets link åbner scenen, og turen starter selv første gang.
 
 ## Næste
-**Prøven af forløb 3** med jeres søn (planen afsnit 7), og samtidig: **T3 turen "Atomets toner"** (forløb 2, ny session, Opus, effort høj). Prompten står i [planen](../plan-kvante-forloeb-2-3.md) afsnit 8. Turens trin 4 bruger dalen (`sætSky`, `dal()` i `js/kvante-toner.js`, se planens "Status" under T2: den gule ring og et træk i selve skyen er ikke lavet). Husk også ordet `energitrin`, linket fra Værkstedet og den nye fælde om cæsium i opsamlingen.
+**Prøven af forløb 2 og 3** med jeres søn (planen afsnit 7: tre spørgsmål pr. forløb). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).
+
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 

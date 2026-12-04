@@ -865,7 +865,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     trappe.nulstil();
     fald = null;
     løftetAfLys = 0;
-    vent = pause = absorber = 0;
+    vent = pause = absorber = faldTid = 0; // (også mærket fra det forrige trins fald, fx "3 → 2: rødt lys")
   }
   function visAlt() {
     visStyring();
