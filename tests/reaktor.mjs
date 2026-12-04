@@ -45,6 +45,25 @@ await page.screenshot({ path: UD + '/r3-kæde.png' });
 tjek('opgave start', (await fr())['r-start']);
 // Kædereaktionen går tilfældigt i stå lige efter start (8 af 500 gange inden for 4 s, 8. november 2026). Så startes den
 // igen, ellers er der ingen neutroner til et nødstop.
+// Wow W5: neutronerne får haler, hver spaltning sender brudstykker ud, og vandet lyser blåt, når effekten stiger
+const w = await page.evaluate(() => {
+  const t = atomlabTest.reaktor;
+  if (t.kør(0).neutroner === 0) t.start();
+  let stumper = 0, maxHaler = 0, over = false;
+  for (let i = 0; i < 60; i++) {
+    t.kør(0.05, 0.4);
+    const v = t.wow();
+    stumper = Math.max(stumper, v.stumper); maxHaler = Math.max(maxHaler, v.haler);
+    if (v.haler > v.pladser || v.stumper > v.maxStumper) over = true;
+  }
+  return { ...t.wow(), stumper, maxHaler, over, effekt: t.kør(0).effekt };
+});
+console.log('     wow:', JSON.stringify(w));
+tjek('neutronerne har haler', w.maxHaler > 0);
+tjek('brudstykker ved spaltning', w.stumper > 0);
+tjek('vandet lyser blåt, når effekten er oppe', w.effekt < 1 || w.blå > 0.1, JSON.stringify(w));
+tjek('det blå lys ved de spaltede kerner', w.blåKerne > 0);
+tjek('halerne løber ikke over', !w.over);
 const r = await page.evaluate(() => { const t = atomlabTest.reaktor; if (t.kør(0).neutroner === 0) t.start(); return t.kør(40, 0); });
 console.log('     stave 0 % i 40 s:', JSON.stringify(r));
 tjek('nødstop ved stave helt oppe', r.nødstop);
