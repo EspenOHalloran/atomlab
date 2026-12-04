@@ -157,7 +157,7 @@ export const HVORDAN_KAN_DET_SKE = {
       så: 'Dobbelt så lang. Lyset kan ikke skynde sig som bolden, så hvert tik tager dobbelt så lang tid set fra dig.',
       // Einsteins første regel: Med jævn fart er fysikkens love de samme som i hvile (fakta-faelder.md, E4 F7)
       mereSpørg: 'Gælder det kun lysure?',
-      mere: 'Nej. Gik kun lysuret langsommere, kunne man se forskellen i skibet og mærke farten. Men med jævn fart er alt om bord, som når skibet står stille, så alt i skibet går lige så langsomt som lysuret, også hjerter og planter.',
+      mere: 'Det gælder alle ure. Gik kun lysuret langsommere, kunne man se forskellen i skibet og mærke farten. Men med jævn fart er alt om bord, som når skibet står stille, så alt i skibet går lige så langsomt som lysuret, også hjerter og planter.',
       ord: [],
     },
     {

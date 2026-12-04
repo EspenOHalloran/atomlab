@@ -1510,6 +1510,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #gaader .gaade-overskrift { color: var(--accent); font-weight: 700; }
 #gaader .fl-tekst { line-height: 1.5; }
 #gaader .gaade-spørg { font-size: 16px; }
+#gaader .gaade-om { font-size: 15px; line-height: 1.45; color: #c9d6ee; } /* indledningen i trin 1 (om, jeres pc-prøve 4. december 2026) */
 #gaader .gaade-efter { color: var(--gul); }
 #gaader .fl-gæt:disabled { cursor: default; opacity: 0.45; }
 #gaader .fl-gæt.valgt:disabled { opacity: 1; background: rgba(95, 227, 255, 0.22); border-color: var(--accent); }
@@ -3149,6 +3150,15 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .fl-svag { color: var(--svag); }
 .fl-så { color: #dff7ff; }
 .fl-mere { font-size: 15px; color: #c4d8ee; } /* Hvorfor det skete (trinets mere), under Så */
+/* Et svar står altid under sit spørgsmål (stilguiden B20, jeres pc-prøve 4. december 2026): mereSpørg står forrest i
+   afsnittet, gul og med pæren som pillen, men uden kant, for den kan ikke trykkes (A4). Gættet står foran sit svar. */
+.fl-mere-hoved { color: #ffe08a; font-weight: 700; }
+.fl-mere-hoved::before {
+  content: ''; display: inline-block; width: 1.05em; height: 1.05em; margin: 0 0.25em 0 0; vertical-align: -0.17em;
+  background: currentColor; opacity: 0.9;
+  -webkit-mask: var(--pære) center / contain no-repeat; mask: var(--pære) center / contain no-repeat;
+}
+.fl-dit-gæt { color: #ffe08a; }
 .fl-lille { margin: -2px 0 0; font-size: 13px; color: var(--svag); }
 .fl-række { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fl-nøgle { display: inline-flex; gap: 8px; }

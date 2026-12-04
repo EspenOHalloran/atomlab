@@ -14,6 +14,9 @@
 // ud i pap", prøven 28. november 2026). Så siger, hvad man så, og mere hvorfor. mereSpørg (valgfri, F2): På en lav skærm på
 // langs står mere lukket bag det spørgsmål (en gul pille med pæren), så linjen ikke bliver for høj. Har delen
 // mereBagKnap (Opdagelserne), gælder det på alle telefoner, også på højkant (bogens lærred blev ellers 120 px, B20).
+// Et svar står altid under sit spørgsmål (stilguiden B20, jeres pc-prøve 4. december 2026: "Nej." stod alene i Batteriet):
+// Når mere står fremme, står mereSpørg med pæren forrest i samme afsnit (.fl-mere-hoved), og gættets svar har gættet
+// foran ("Dit gæt: Den tager ledningen. Ja, …").
 // fokus (valgfri, F3): et navn på det, trinet handler om (fx 'ske'). Delen giver navnet en plads og en størrelse i
 // fokus ({ ske: { mål: [x, y, z], kasse: [b, h] }, hele: {...} } eller en funktion navn => {...} | null), og klodsen
 // kalder fokusPå (js/scene3d.js), når trinet starter, når man går tilbage, og når skærmen får ny størrelse. Et trin uden
@@ -593,12 +596,17 @@ function tegn() {
     række = nøgle() + knapper();
   } else if (k.fase === 'så') {
     html += `<p class="fl-tekst fl-så" data-ord-kun="${ord}">${esc(t.så)}</p>`;
-    // Svaret på gættet står lige under Så og før hvorfor (stilguiden B20: resultatet, så hvorfor, 29. november 2026)
-    const svar = k.gæt != null ? t.gæt?.valg[k.gæt]?.svar : null;
-    if (svar) html += `<p class="fl-lille fl-svar">${esc(svar)}</p>`;
-    // På en lav skærm (og på telefonen, hvis delen har mereBagKnap) står mere bag sit spørgsmål, til man trykker (F2)
+    // Svaret på gættet står lige under Så og før hvorfor (stilguiden B20: resultatet, så hvorfor, 29. november 2026), med
+    // gættet foran, så et "Ja" eller "Nej" aldrig står uden det, det svarer på (jeres pc-prøve 4. december 2026)
+    const valg = k.gæt != null ? t.gæt?.valg[k.gæt] : null;
+    if (valg?.svar) {
+      const gæt = /[.!?…]$/.test(valg.tekst) ? valg.tekst : `${valg.tekst}.`;
+      html += `<p class="fl-lille fl-svar-linje"><span class="fl-dit-gæt">Dit gæt: ${esc(gæt)}</span> <span class="fl-svar">${esc(valg.svar)}</span></p>`;
+    }
+    // På en lav skærm (og på telefonen, hvis delen har mereBagKnap) står mere bag sit spørgsmål, til man trykker (F2).
+    // Ellers, og når man har trykket, står spørgsmålet forrest i afsnittet, så svaret aldrig står uden det.
     if (t.mere && t.mereSpørg && (LAV_SKÆRM.matches || (del.mereBagKnap && TELEFON.matches)) && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
-    else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${esc(t.mere)}</p>`;
+    else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${t.mereSpørg ? `<b class="fl-mere-hoved">${esc(t.mereSpørg)}</b> ` : ''}${esc(t.mere)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
     række = nøgle() + knapper();
   } else if (!data.opsamling) {

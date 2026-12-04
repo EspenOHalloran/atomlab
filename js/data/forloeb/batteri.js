@@ -9,7 +9,7 @@ export const BATTERI_1 = {
   titel: 'Hvor kommer strømmen fra?',
   // Introduktionen i trin 1 (første gang): "En tur i 4 trin om, hvad der sker …" (plan-b20-ture.md afsnit 1)
   om: 'hvad der sker inde i et batteri, når lampen lyser',
-  kernesætning: 'Et batteri giver strøm ved at flytte lithium fra den ene side til den anden. Ionerne svømmer gennem midten, og elektronerne må tage omvejen gennem lampen. Arbejder batteriet hårdt, står ionerne i kø ved forsiden, og spændingen falder, til de har bredt sig ind igen.',
+  kernesætning: 'Et batteri giver strøm ved at flytte lithium fra den ene side til den anden. Ionerne svømmer gennem midten, og elektronerne må tage omvejen gennem lampen. Arbejder batteriet hårdt, står ionerne i kø ved kanten, og spændingen falder, til de har bredt sig ind igen.',
   // Opsamlingen (B17): siger noget nyt. Ikke "lithium vil gerne af med sin elektron" (fælden om natrium og chlor: For et
   // frit atom koster det energi). Cellespændingen: Li-ion ca. 3,6-3,7 V, NiMH og NiCd 1,2 V, bly 2 V. Energi pr. kilo:
   // Li-ion ca. 100-270 Wh/kg, NiMH 60-120, NiCd 40-80, bly 30-50 (Wikipedia "Comparison of commercial battery types").
@@ -52,7 +52,7 @@ export const BATTERI_1 = {
       gør: 'Tryk "Følg én ion", og se godt efter.',
       så: 'Ionen tog den korte vej gennem elektrolytten. Elektronerne må tage omvejen gennem ledningen og lampen, og i metaloxidet møder ionen en elektron igen.',
       mereSpørg: 'Er det den samme elektron, der kommer frem?',
-      mere: 'Nej. Ledningen er fuld af elektroner. Når én hopper ind i den ene ende, flytter hele rækken sig et hak, og én hopper ud i den anden, ligesom vand i en haveslange, der allerede er fuld.',
+      mere: 'Det er en anden. Ledningen er fuld af elektroner. Når én hopper ind i den ene ende, flytter hele rækken sig et hak, og én hopper ud i den anden, ligesom vand i en haveslange, der allerede er fuld.',
       ord: ['elektrolyt'],
     },
     {
@@ -70,16 +70,18 @@ export const BATTERI_1 = {
       // Hurtig er dobbelt så meget strøm som Normal (2 A mod 1 A i spillet)
       gør: 'Tryk "Tænd på Hurtig": dobbelt så meget strøm.',
       fokus: 'kø', // metaloxidet og elektrolytten foran det (js/batteri.js, FOKUS_KØ)
-      så: 'Spændingen faldt: lidt med det samme og mere langsomt bagefter. Ionerne står i kø ved metaloxidets forside.',
+      så: 'Spændingen faldt: lidt med det samme og mere langsomt bagefter. Ionerne står i kø ved metaloxidets kant.',
       mereSpørg: 'Hvorfor står de i kø?',
       // Faktagrundlaget (docs/fakta-batteri-spaendingsfald.md) afsnit 0-2 og 5b punkt 3, som kortet batterisag
-      mere: 'Ionerne kommer hurtigere, end de kan kravle ind mellem lagene, så forsiden bliver fyldt først, og det er forsiden, spændingen mærker. Det første lille fald kom, fordi det koster lidt at skubbe ionerne gennem elektrolytten (batteriets indre modstand). Ved grafitten er det omvendt: Forsiden bliver tømt først.',
+      // Kæden i tre sætninger (jeres pc-prøve 4. december 2026: "forsiden" forstod ingen af jer). Den indre modstand står i kortet
+      // batterisag. "Kanten" er tegnet i scenen (stregen og skiltene "Kø ved kanten" og "Plads længere inde")
+      mere: 'Ionerne kommer hurtigere, end de kan kravle længere ind mellem lagene. Derfor bliver pladserne ved kanten fyldt først, mens der stadig er plads længere inde. Spændingen afhænger af, hvor fyldt der er ved kanten, så den falder.',
       ord: ['spaending'],
     },
     {
       id: 'hvil',
       // Tiden står stille med køen fremme og lampen tændt på Hurtig, til man gætter eller trykker "Sluk"
-      spørg: 'Lampen har lyst kraftigt, og køen står ved forsiden. Hvad sker der med spændingen, når du slukker lampen?',
+      spørg: 'Lampen har lyst kraftigt, og køen står ved kanten. Hvad sker der med spændingen, når du slukker lampen?',
       gæt: {
         alene: true, // (svarene alene i rækken, så linjen ikke ruller i kolonnen på 844×390, tjekliste D)
         valg: [
