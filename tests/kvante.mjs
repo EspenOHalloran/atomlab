@@ -118,10 +118,17 @@ tjek('delen er en knap i Atomers kort i menuen og åbner derfra', link);
 const r1 = await T((z) => {
   const k = atomlabTest.kvante;
   k.skyd(3000);
-  return { m: k.mønster(), ring: k.tæl(z, 0.06), top: k.tæl(0, 0.06), tæller: k.tæller(), panel: k.panel() };
+  return { m: k.mønster(), ring: k.tæl(z, 0.06), top: k.tæl(0, 0.06), tæller: k.tæller(), panel: k.panel(), d: k.detektor() };
 }, ring);
 await page.waitForTimeout(800);
 await page.screenshot({ path: `${UD}/1-striber.png` });
+// Detektorskærmen (Wow W2): hver elektron lander med et glimt, der falmer, og gløden følger de landede prikker, så
+// den er mørk, hvor ingen lander (ringen ved det første mørke sted), og vokser frem
+const d2 = await T(() => atomlabTest.kvante.detektor());
+const felt = (z) => Math.floor((z / 5 + 0.5) * r1.d.felter.length);
+tjek('detektorskærmen: glimt, når elektronerne lander, som falmer igen, og gløden følger prikkerne (mørk ved det mørke sted)',
+  r1.d.glimt > 0 && d2.glimt === 0 && r1.d.felter.reduce((a, x) => a + x, 0) === 3000 && d2.glød > 0.1
+  && r1.d.felter[felt(ring)] < 0.2 * r1.d.felter[felt(0)], JSON.stringify({ glimt: [r1.d.glimt, d2.glimt], glød: d2.glød, mørk: r1.d.felter[felt(ring)], top: r1.d.felter[felt(0)] }));
 // Én sprække: bagvæggen ryddes, og mønstret er én bred bunke
 const r2 = await T((z) => {
   const k = atomlabTest.kvante;
