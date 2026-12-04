@@ -163,6 +163,15 @@ for (const [navn, vp] of [['tablet', { width: 800, height: 1280 }], ['telefon', 
   const foldet = !(await side.evaluate(() => window.atomlabTest.kosmos.styrÅben()));
   await side.click('#kosmosStyr > summary');
   tjek(`${navn} på højkant: Styr-boksen er foldet sammen og kan foldes ud`, foldet && await side.evaluate(() => window.atomlabTest.kosmos.styrÅben()));
+  // Tyngdebølger: på telefonen står den lave graf øverst i billedet og ikke oven på dugen og underteksten; på tabletten står den nederst som før
+  await side.evaluate(() => { window.atomlabTest.kosmos.vælg('tyngdebolger'); window.atomlabTest.kosmos.trykPå('Lad dem smelte sammen'); });
+  await side.waitForFunction(() => document.querySelector('#kosmos .undertekst'), null, { timeout: 10000 }).catch(() => {});
+  const tbGraf = await side.evaluate(() => {
+    const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+    const v = r('#kosmosVindue') ?? r('#kosmos .vindue'), g = r('#kosmos .tb-graf'), u = r('#kosmos .undertekst');
+    return { øverst: (g.top - v.top) / v.height, højde: g.height, overUndertekst: !u || g.bottom <= u.top };
+  });
+  tjek(`${navn} på højkant: tyngdebølgernes graf`, navn === 'telefon' ? tbGraf.øverst < 0.2 && tbGraf.højde < 50 && tbGraf.overUndertekst : tbGraf.øverst > 0.6 && tbGraf.højde > 90, JSON.stringify(tbGraf));
   await side.context().close();
 }
 // Tyngdebølger (W1 i docs/plan-wow.md): bølgetoppene lyser, ringen fra sammensmeltningen rammer detektoren, og "Forfra" nulstiller

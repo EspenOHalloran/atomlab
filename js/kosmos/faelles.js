@@ -241,9 +241,9 @@ export function ryd(gruppe) {
 
 // En lille graf, der ruller hen over skærmen (fx de blink, et radioteleskop måler).
 // overlag er et HTML-element oven på 3D-billedet. Kald tilføj(værdi) hvert billede (værdi mellem -1 og 1).
-export function rullendeGraf(overlag, tekst, farve = '#6ff3ff', { punkter = 240, midt = false } = {}) {
+export function rullendeGraf(overlag, tekst, farve = '#6ff3ff', { punkter = 240, midt = false, klasse = '' } = {}) {
   const boks = document.createElement('div');
-  boks.className = 'kosmos-graf';
+  boks.className = `kosmos-graf ${klasse}`.trim(); // klasse: fx en lavere graf på telefon på højkant
   const navn = document.createElement('span');
   navn.textContent = tekst;
   const c = document.createElement('canvas');

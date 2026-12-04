@@ -2246,6 +2246,13 @@ button.sol-gruppe-navn::after { content: " ›"; }
     grid-template-areas: "top" "vindue" "venstre" "højre";
   }
   #kosmos:has(.tidh) { grid-template-rows: auto minmax(76vh, 1fr) auto auto; /* Hvorfor går tiden langsommere?: lærredet er hovedsagen */ }
+  /* Tyngdebølger: grafen står øverst i himlen under Indstillinger (ikke oven på dugen), er lav, og navnet står ved siden af, så bølgerne og ringen kan ses i det lille billede */
+  .vindue-bund:has(.tb-graf) { top: 44px; max-height: none; }
+  .kosmos-overlag:has(.tb-graf) { margin-bottom: auto; }
+  .vindue-lag:has(.tb-graf) .vindue-top { z-index: 1; /* Indstillinger folder ud oven på grafen */ }
+  .kosmos-graf.tb-graf { flex-direction: row; align-items: center; gap: 6px; padding: 3px 8px; font-size: 10.5px; line-height: 1.15; background: rgba(8, 12, 28, 0.55); }
+  .kosmos-graf.tb-graf span { flex: 0 0 62px; }
+  .kosmos-graf.tb-graf canvas { flex: 1 1 auto; min-width: 0; height: 26px; }
   #molekyler {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(44vh, 1fr) auto auto;

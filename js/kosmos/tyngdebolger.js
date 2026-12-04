@@ -83,7 +83,7 @@ export default {
     const tilDetektor = Math.hypot(DETEKTOR.x, DETEKTOR.z);
     const detVinkel = Math.atan2(DETEKTOR.z, DETEKTOR.x);
 
-    const graf = rullendeGraf(overlag(), 'Det, detektoren måler', '#ffd43b', { midt: true });
+    const graf = rullendeGraf(overlag(), 'Det, detektoren måler', '#ffd43b', { midt: true, klasse: 'tb-graf' }); // tb-graf: lav og på én linje på telefon på højkant (style.css)
 
     let T = 0; // tid siden starten af animationen
     let start = Infinity; // hvornår de begyndte at spirale indad
