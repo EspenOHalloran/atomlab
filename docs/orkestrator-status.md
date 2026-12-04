@@ -9,7 +9,7 @@
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
 - **Effort:** høj, hvor xhigh ikke er nødvendig (xhigh koster ca. 15-27 $ pr. PR).
 - **Prøven med sønnen:** en Sonnet-session på den anden konto guider jer; svarene skrives i `proeven-svar-2026-12.md`. Status "prøve": Ild 2, Kvantefysik forløb 3, Begyndelsens lyn.
-- **Småting, der kan tages:** `docs/kode/tid.md` og `docs/kode/forloeb.md` er over 20 KB. "Massen bliver til energi" i Ordbogen og Einsteins opslag (Åbne punkter). BepiColombo efter 10. december.
+- **Småting, der kan tages:** `docs/kode/tid.md` og `docs/kode/forloeb.md` er over 20 KB. BepiColombo efter 10. december.
 - Tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`; beskeder fra sessioner kan blive afvist af tilladelserne. `send_later` virker, cron gør ikke.
 
 ## Jeres beslutninger (gælder stadig)
