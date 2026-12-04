@@ -1,13 +1,11 @@
 # Orkestratoren: status
 
-*Opdateret 4. december 2026 kl. ca. 21:15 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 4. december 2026 kl. ca. 22:50 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Orkestrator nu:** session_01YQoBWHpcTCw1SuU8NhMU8a (startet af jer 4. december kl. 21:04 UTC). Den gamle (…Lo6zWTtpuowgAuhau) er arkiveret.
-- **Planen for natten 4.-5. december (jeres go, I sover):**
-  1. **Kører:** "Småting · Fortælleren og indledningerne" (session_01YQoBWLDcrTTFTV16YCx6oW, startet af jer kl. 21:01, effort xhigh efter jeres valg). Orkestratoren svarer og giver go til alle fire fund. Underteksterne: den forsigtige løsning, "valgt af orkestratoren 2026-12-05, kan ændres af jer".
-  2. **Bagefter:** del `docs/kode/tid.md` (20,5 KB) op efter emne (Sonnet, effort medium).
-  3. **Derefter intet nyt.** Mørkt stof, SF3 og nye spor venter på jer. Tablet-prøverne (`prompt-tablet-proever.md`) starter I selv. Hold det billigt (ugegrænsen har advaret).
+- **Natten 4.-5. december er færdig:** Fortælleren punkt 2-4 (#602) og underteksterne, jeres valg A (#603), og `docs/kode/tid.md` er delt op (#604). Intet kører, og der er intet tjek bestilt. Mørkt stof, SF3 og nye spor venter på jer. Tablet-prøverne starter I selv, og den session melder til denne orkestrator.
+- **Venter på jer:** forslaget om gættene ("ikke helt smidigt", under "Venter på jer" i `lige-nu/smaating.md`).
 - Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Næste forslag: tages fra køreplanen og Åbne punkter (spørg først).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
