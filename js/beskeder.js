@@ -30,8 +30,8 @@ let log = { sidstSet: 0, beskeder: [] };
 let undertekst = null; // den undertekst, der vises nu: { el, b, timer }
 let venter = null; // en undertekst, der venter på, at en stor advarsel bliver lukket
 let fuldTekst = false; // har man trykket "Mere", vises hele teksten også i de næste undertekster
-// Fortælleren (jeres valg 4. december 2026, forslag A efter pc-prøven: "teksten nederst … kan skifte flere gange,
-// før man ser den"). Se visUndertekst.
+// Fortælleren (jeres valg 4. december 2026, forslag A efter pc-prøven, hvor teksten nederst var lille og nåede at
+// skifte flere gange, før man så den). Se visUndertekst.
 const STÅ_TID = 30000; // en undertekst står, til noget nyt kommer, eller man lukker den, dog højst 30 s
 const HISTORIK_MAKS = 5; // "‹" henter de seneste 5 tekster på skærmen frem igen
 const KØ_MAKS = 2; // højst 2 tekster venter. Kommer der flere, springes de ældste over (de står i loggen)
