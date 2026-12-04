@@ -1,15 +1,19 @@
 # Orkestratoren: status
 
-*Opdateret 4. december 2026 kl. ca. 11:20 UTC af orkestratoren session_01YQoBWHvXtw73z3c8e3co7h ved skift til en ny orkestrator (jeres ønske). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 4. december 2026 kl. ca. 21:15 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører (4. december kl. ca. 14:10 UTC):** intet. Færdigt 4. december: Kvantefysik T3 "Atomets toner" (#584, prøves med sønnen sammen med forløb 3), de røde tests ild og molekyler-forloeb (#582, det var testene, ikke programmet). Færdigt 3.-4. december: Ild 3 PR 1 (#567) og PR 2 (#569), wow-eftersynet (#570), **wow-serien W1-W6** (#572-#578), grafen i Tyngdebølger på telefon på højkant (#580). Alle W1-W6 og grafen skal ses efter på tabletten/telefonen (linjer i Ikke afprøvet).
-- **Orkestratoren session_01YQoBWLo6zWTtpuowgAuhau er nået grænsen for kæden (dybde 8):** Den kan hverken starte sessioner eller bestille tjek. Næste orkestrator skal startes af jer fra jeres egen chat, så kæden starter forfra.
+- **Orkestrator nu:** session_01YQoBWHpcTCw1SuU8NhMU8a (startet af jer 4. december kl. 21:04 UTC). Den gamle (…Lo6zWTtpuowgAuhau) er arkiveret.
+- **Planen for natten 4.-5. december (jeres go, I sover):**
+  1. **Kører:** "Småting · Fortælleren og indledningerne" (session_01YQoBWLDcrTTFTV16YCx6oW, startet af jer kl. 21:01, effort xhigh efter jeres valg). Orkestratoren svarer og giver go til alle fire fund. Underteksterne: den forsigtige løsning, "valgt af orkestratoren 2026-12-05, kan ændres af jer".
+  2. **Bagefter:** del `docs/kode/tid.md` (20,5 KB) op efter emne (Sonnet, effort medium).
+  3. **Derefter intet nyt.** Mørkt stof, SF3 og nye spor venter på jer. Tablet-prøverne (`prompt-tablet-proever.md`) starter I selv. Hold det billigt (ugegrænsen har advaret).
+- Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Næste forslag: tages fra køreplanen og Åbne punkter (spørg først).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
 - **Effort:** høj, hvor xhigh ikke er nødvendig (xhigh koster ca. 15-27 $ pr. PR).
 - **Prøven med sønnen:** en Sonnet-session på den anden konto guider jer; svarene skrives i `proeven-svar-2026-12.md`. Status "prøve": Ild 2, Kvantefysik forløb 3, Begyndelsens lyn.
-- **Småting, der kan tages:** `docs/kode/tid.md` er 20,5 KB (deles, næste gang Tid-sporet rører den; `forloeb.md` er allerede delt). BepiColombo efter 10. december.
+- **Småting, der kan tages:** BepiColombo efter 10. december.
 - Tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`; beskeder fra sessioner kan blive afvist af tilladelserne. `send_later` virker, cron gør ikke.
 
 ## Jeres beslutninger (gælder stadig)
