@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 30. november 2026 (forløb-filerne og "massen bliver til energi").*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 4. december 2026 (wow-eftersynet).*
 
-**Senest lavet (3. december 2026): "Luk" i hjælpen virker på alle skærme** (lavet i sessionen "Molekyler · Ild 2 PR 2" efter jeres fund i Batteriet og jeres valg samme dag). Lytteren, der lukker `.overlag` med `[data-luk]` og et tryk ved siden af, er flyttet fra Værkstedets `lav()` til `js/main.js`. Før virkede "Luk" kun i hjælpen til Liv, eller hvis man havde været i Værkstedet først (siden 10a hentes skærmene efter behov). Testen `skaermliste` åbner nu Batteriets hjælp som den første skærm og lukker den (fejler uden rettelsen). Rodårsagen er den kendte fra 10a (rodårsagerne og tjekliste D er rettet).
+**Senest lavet (4. december 2026): Wow-eftersynet af 3D-scenerne** (startet af orkestratoren efter jeres go 3. december). Alle dele og fænomener er set på pc og tablet, også i wow-øjeblikkene. Listen med de 6 steder, hvor wow'et kan løftes mest for mindst arbejde, og PR'erne W1-W6 med en fælles prompt står i [plan-wow.md](../plan-wow.md). Anbefalet først: W1 Tyngdebølger, W2 Kvantefysik (detektorskærmen) og W3 Stjerneovnen (den første fusion). Ingen kode.
 
 **Næste i grafik (forslag, hver med sit eget go):** (a) og en del af (b) er lavet (se ovenfor). Tilbage: det, jeres måling af Stå på Mars viser, sænkes på touch, og (c) Solens granuler billigere på touch.
 
