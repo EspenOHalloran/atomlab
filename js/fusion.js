@@ -22,6 +22,11 @@ const MAX_PARTIKLER = 140;
 const FRASTØD = 5.6; // hvor kraftigt plusladede kerner skubber til hinanden
 const START_PROTONER = 40;
 const SIGTE_TEMPO = 0.15; // så langsomt går tiden, mens man sigter med en valgt kerne
+// Wow W3: Den første fusion af hver slags (D, ³He, ⁴He og C) i et besøg, og den første, man selv laver, bliver et øjeblik: Tiden går næsten i stå
+// (ØJEBLIK_TEMPO) et kort øjeblik, et kraftigt glimt, to ringe, partikler med lang hale, og disen lyser op.
+// Uret går i rigtig tid (ikke spillets), så det varer lige længe ved alle tempi. Ikke med ROLIG (kun et dæmpet glimt).
+const ØJEBLIK = { ned: 0.15, stille: 0.95, op: 1.9 }; // sekunder: tiden bremses, står næsten stille og går i gang igen
+const ØJEBLIK_TEMPO = 0.08;
 
 // ---------- Kernetyper ----------
 const T4 = 0.6 / (2 * Math.SQRT2);
@@ -85,6 +90,10 @@ let sigteFaktor = 1; // går mod SIGTE_TEMPO, mens man sigter
 let rejse = null; // "Rejsen ind i Solen", mens den kører: { tid, fase, retning, slut, blink }
 let sol = null; // Solen udefra (bruges kun på rejsen)
 let effekter = null;
+let øjeblik = null; // den første fusion af en slags: { t, slags }
+let øjeblikFaktor = 1; // ganges på tiden (går ned til ØJEBLIK_TEMPO i øjeblikket)
+let øjeblikLys = 0; // disen lyser op (1 lige efter fusionen, falmer)
+let sete = new Set(); // de slags kerner, der har fået deres øjeblik i dette besøg ('d', og 'selv:d', når man selv lavede den)
 let aktiv = false;
 let temperatur = 15; // millioner grader
 // Tempoet på tidsknappen: ▷ langsom 0,3, ▶ normal 0,6 og ⏩ hurtig 3 (ganges på tiden, så fysikken er den samme)
@@ -239,6 +248,7 @@ function tilfældigSted() {
 
 function startForfra() {
   partikler = [];
+  sete = new Set();
   valgt = null;
   energi = 0;
   tællere = [0, 0, 0, 0];
@@ -248,6 +258,7 @@ function startForfra() {
 // ---------- Skærmen ----------
 export function startFusion() {
   aktiv = true;
+  sete = new Set();
   rod.visible = true;
   lavOpgaveliste(); // opgaverne kan være startet forfra i værkstedet
   verden.opdateringer.add(opdater);
@@ -285,6 +296,7 @@ export function stopFusion() {
   verden.renderer.domElement.style.cursor = '';
   slutRejse({ husk: false, guide: false });
   slutDemo();
+  slutØjeblik();
   verden.opdateringer.delete(opdater);
   verden.styring.autoRotateSpeed = 0.5;
 }
@@ -358,8 +370,9 @@ function opdaterTemperatur() {
   $('fusZone').textContent = zone;
   // Plasmaet gløder mere og mere hvidt, jo varmere det er
   const t = Math.min(1, temperatur / 120);
-  plasma.material.color.setRGB(1, 0.35 + 0.5 * t, 0.12 + 0.7 * t);
-  plasma.material.opacity = 0.25 + 0.4 * t;
+  plasma.userData.farve = new THREE.Color(1, 0.35 + 0.5 * t, 0.12 + 0.7 * t);
+  plasma.userData.opacity = 0.25 + 0.4 * t;
+  tegnPlasma();
   tegnGraf();
 }
 
@@ -894,8 +907,9 @@ function opdater(dt) {
   const sigter = Boolean(valgt && !demo && partikler.includes(valgt));
   sigteFaktor += ((sigter ? SIGTE_TEMPO : 1) - sigteFaktor) * (1 - Math.exp(-dt * 6));
   if (aktiv && !rejse) verden.styring.autoRotate = !sigter && !pause.til;
+  if (!pause.til) opdaterØjeblik(dt);
   // Fysikken regnes i små delskridt, så hurtige kerner ikke springer forbi hinanden
-  const ialt = pause.til ? 0 : dt * tempo * sigteFaktor;
+  const ialt = pause.til ? 0 : dt * tempo * sigteFaktor * øjeblikFaktor;
   const skridt = Math.min(14, Math.ceil(ialt / 0.012));
   for (let i = 0; i < skridt; i++) fysik(ialt / skridt);
   partikler = partikler.filter((p) => !p.væk);
@@ -1030,10 +1044,17 @@ function udfør(a, b, r) {
     if (i === 1) retning.copy(partikler[partikler.length - 1].fart).normalize().negate();
     nyPartikel(type, sted.clone().addScaledVector(retning, 1.2), retning.multiplyScalar(10));
   });
-  for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 40 : 26);
-  effekter.glimt(sted, 2 + Math.max(0, r.Q) * 0.35);
-  effekter.bølge(sted, 3 + Math.max(0, r.Q) * 0.6);
-  if (r.Q > 0) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 1.4, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`);
+  const visning = a.demo || b.demo; // skudt af "Vis mig"
+  const egen = (a.kastet > 0 || b.kastet > 0) && !visning; // har man selv skudt en af kernerne?
+  // Øjeblikket: første gang en slags bliver lavet, og første gang man selv (eller "Vis mig") laver den
+  const selv = egen || visning;
+  if (!rejse && hoved !== 'be8' && (!sete.has(hoved) || (selv && !sete.has('selv:' + hoved)))) startØjeblik(sted, r, hoved, selv);
+  else {
+    for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 40 : 26);
+    effekter.glimt(sted, 2 + Math.max(0, r.Q) * 0.35);
+    effekter.bølge(sted, 3 + Math.max(0, r.Q) * 0.6);
+    if (r.Q > 0) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 1.4, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`);
+  }
   energi += r.Q; // med fortegn: beryllium-8 koster 0,09 MeV
   tællere[r.trin] += r.ud[0] === 'be8' ? 0 : 1;
   lyd.fusion?.(r.trin);
@@ -1041,8 +1062,6 @@ function udfør(a, b, r) {
   // Underteksten siger kort, hvad der skete. Forklaringen står i panelet og bag "Hvorfor?".
   const kort = r.Q > 0 ? `+${r.Q.toLocaleString('da-DK')} MeV` : `Det kostede ${(-r.Q).toLocaleString('da-DK')} MeV.`;
   visSeneste(titel, r.tekst, r.trin, kort);
-  const visning = a.demo || b.demo; // skudt af "Vis mig"
-  const egen = (a.kastet > 0 || b.kastet > 0) && !visning; // har man selv skudt en af kernerne?
   if (egen || visning || r.trin >= 2) besked(titel, kort, 'reaktion', { spørgsmål: titel, svar: r.tekst });
 
   // Opgaver. De første skridt tæller kun, når man selv har skudt kernerne sammen.
@@ -1098,6 +1117,57 @@ function besked(titel, tekst, type = 'info', hvorfor = null) {
   visBesked({ titel, tekst, type, hvorfor });
 }
 
+// ---------- Øjeblikket (Wow W3) ----------
+const HVID = new THREE.Color(4.2, 3.8, 3.1);
+const RING_FARVE = new THREE.Color(2.6, 2.1, 1.3);
+const RING_SVAG = new THREE.Color(1.1, 0.75, 0.45);
+const DIS_LYS = new THREE.Color(1, 0.93, 0.78);
+
+function startØjeblik(sted, r, hoved, selv) {
+  sete.add(hoved);
+  if (selv) sete.add('selv:' + hoved);
+  øjeblik = { t: 0, slags: hoved };
+  øjeblikLys = 1;
+  // Partiklerne farer langsommere ud end ellers, så man kan følge dem med øjnene i slowmotion
+  for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 16 : 11, 2.8);
+  effekter.glimt(sted, 7, HVID, 1.1);
+  effekter.glimt(sted, 4 + r.Q * 0.4, undefined, 2.2);
+  effekter.bølge(sted, 12 + r.Q * 0.5, RING_FARVE, 1.5);
+  effekter.bølge(sted, 26 + r.Q, RING_SVAG, 2.6);
+  effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
+  if (!ROLIG) $('fusLangsom').classList.add('vist');
+}
+
+function opdaterØjeblik(dt) {
+  øjeblikLys = Math.max(0, øjeblikLys - dt / 1.6);
+  if (øjeblik) {
+    øjeblik.t += dt;
+    const { ned, stille, op } = ØJEBLIK;
+    const t = øjeblik.t;
+    const glat = (x) => x * x * (3 - 2 * x);
+    const dyb = t < ned ? glat(t / ned) : t < stille ? 1 : 1 - glat(Math.min(1, (t - stille) / (op - stille)));
+    øjeblikFaktor = ROLIG ? 1 : 1 - (1 - ØJEBLIK_TEMPO) * dyb;
+    if (t > stille + 0.3) $('fusLangsom').classList.remove('vist');
+    if (t >= op) slutØjeblik();
+  }
+  tegnPlasma();
+}
+
+function slutØjeblik() {
+  øjeblik = null;
+  øjeblikFaktor = 1;
+  $('fusLangsom')?.classList.remove('vist');
+}
+
+// Plasmaets farve efter temperaturen, og et kort lys, når en ny slags kerne bliver lavet
+function tegnPlasma() {
+  const { farve, opacity } = plasma.userData;
+  if (!farve) return;
+  const lys = øjeblikLys * øjeblikLys * (ROLIG ? 0.4 : 1);
+  plasma.material.color.copy(farve).lerp(DIS_LYS, lys * 0.35);
+  plasma.material.opacity = opacity + 0.3 * lys;
+}
+
 // Kun til automatiske tests (bruges når adressen indeholder ?test)
 export function testAdgang() {
   return {
@@ -1107,6 +1177,8 @@ export function testAdgang() {
     energi: () => energi,
     valgt: () => valgt?.id ?? null,
     sigteFaktor: () => sigteFaktor,
+    // Øjeblikket ved den første fusion af en slags: { t, slags, faktor } eller null
+    øjeblik: () => øjeblik && { t: øjeblik.t, slags: øjeblik.slags, faktor: øjeblikFaktor },
     rejse: () => (rejse ? rejse.fase : null),
     // Frys rejsen på et bestemt tidspunkt (sekunder), så en test kan tage et billede. null: uret går videre derfra.
     rejseTid: (t) => { if (!rejse) return; if (t != null) rejse.tid = t; rejse.frossen = t != null; },
