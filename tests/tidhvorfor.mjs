@@ -298,7 +298,9 @@ for (const [navn, vp] of [['tablet', { width: 820, height: 1180 }], ['telefon', 
   // Vent på, at lærredet har fået den nye størrelse (ikke 400 ms): Under belastning havde det stadig pc'ens 560 px
   await page.waitForFunction((min) => atomlabTest.kosmos.fænomen().lærred().bredde >= min, Math.min(760, vp.width - 60), { timeout: 10000, polling: 100 }).catch(() => {});
   const l5 = await E(() => atomlabTest.kosmos.fænomen().lærred());
-  const ok5 = (await dækker()).length === 0 && l5.bredde >= Math.min(760, vp.width - 60) && l5.højde >= l5.bredde * 0.9;
+  // 0,85 (før 0,9): Fortælleren har 16 px siden 4. december 2026, så underteksten med prikkerne (tre linjer) er ca. 14 px
+  // højere, og lærredet blev 670 × 760 på tabletten
+  const ok5 = (await dækker()).length === 0 && l5.bredde >= Math.min(760, vp.width - 60) && l5.højde >= l5.bredde * 0.85;
   await page.screenshot({ path: `${UD}/scene5-${navn}.png` });
   await E(() => atomlabTest.kosmos.trykPå('‹'));
   await E(() => atomlabTest.kosmos.spol(1.2 * 3.2));
