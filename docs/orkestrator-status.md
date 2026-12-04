@@ -1,12 +1,11 @@
 # Orkestratoren: status
 
-*Opdateret 4. december 2026 kl. ca. 10:00 UTC af orkestratoren session_01YQoBWHvXtw73z3c8e3co7h. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 4. december 2026 kl. ca. 11:20 UTC af orkestratoren session_01YQoBWHvXtw73z3c8e3co7h ved skift til en ny orkestrator (jeres ønske). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører (4. december kl. ca. 10:00 UTC):** intet. **Wow-serien W1-W6 er færdig** (jeres go 4. december): W1 Tyngdebølger #573, W2 Kvantefysik #572, W3 Stjerneovnen #574, W4 Kilonova #576+#577, W5 Reaktoren #575, W6 Ny stjerne #578. Merget før: Ild 3 PR 1 (#567) og PR 2 (#569), wow-eftersynet (#570). Alle seks skal ses efter på tabletten (glød og farver; linjer i Ikke afprøvet). Nyt åbent punkt fra W1: grafen i Tyngdebølger dækker 3D-billedet på telefon på højkant (Småting).
-- **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go: Kvantefysik T3 turen "Atomets toner" ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8, med wow-runden).
+- **Kører (4. december kl. ca. 11:20 UTC):** Småting "De røde tests (ild og molekyler-forloeb)" (jeres go 4. december; startes af den nye orkestrator lige efter skiftet, se dens chat). Færdigt 3.-4. december: Ild 3 PR 1 (#567) og PR 2 (#569), wow-eftersynet (#570), **wow-serien W1-W6** (#572-#578), grafen i Tyngdebølger på telefon på højkant (#580). Alle W1-W6 og grafen skal ses efter på tabletten/telefonen (linjer i Ikke afprøvet).
+- **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Venter på go (næste forslag efter de røde tests): Kvantefysik T3 turen "Atomets toner" ([plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md) afsnit 8, med wow-runden).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
-- **Røde tests på main (fra PR 1):** `ild` og `molekyler-forloeb` fejler også alene (under Åbne punkter). Kan blive en Småting-opgave.
 - **Effort:** høj, hvor xhigh ikke er nødvendig (xhigh koster ca. 15-27 $ pr. PR).
 - **Prøven med sønnen:** en Sonnet-session på den anden konto guider jer; svarene skrives i `proeven-svar-2026-12.md`. Status "prøve": Ild 2, Kvantefysik forløb 3, Begyndelsens lyn.
 - **Småting, der kan tages:** `docs/kode/tid.md` og `docs/kode/forloeb.md` er over 20 KB. "Massen bliver til energi" i Ordbogen og Einsteins opslag (Åbne punkter). BepiColombo efter 10. december.
