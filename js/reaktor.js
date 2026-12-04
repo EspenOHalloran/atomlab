@@ -3,7 +3,7 @@
 // Del 2: En kædereaktion med brændsel, vand (moderator) og kontrolstave, der skal holdes stabil.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTil, passerTilBoks, begrænsDrejning, kameraSving, LAV_KVALITET, lavPrikTekstur } from './scene3d.js';
+import { verden, sætVindue, passerTil, passerTilBoks, begrænsDrejning, kameraSving, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { brugKrogskygge, KERNE_SKYGGE } from './krogskygge.js';
 import { Atom } from './atom.js';
 import { Effekter } from './effekter.js';
@@ -84,6 +84,16 @@ let brændselMesh = null;
 let neutronPunkter = null;
 let staveMesh = [];
 let tjerenkov = null;
+let vandMesh = null;
+// Wow W5: haler på neutronerne, brudstykkerne fra hver spaltning og det blå lys omkring de kerner, der spalter
+let halerMesh = null; // tynde trekanter (en hale pr. neutron og pr. brudstykke)
+let blåPunkter = null; // et blødt blåt skær ved hver urankerne
+const MAX_STUMPER = LAV_KVALITET ? 40 : 80;
+const stumpPulje = Array.from({ length: MAX_STUMPER }, () => ({ x: 0, y: 0, vx: 0, vy: 0, liv: 0, løb: 0 }));
+const STUMP_LIV = 0.45; // sekunder
+let blåNiveau = 0; // det blå lys i hele tanken (følger effekten blødt)
+const VAND_MØRK = new THREE.Color(0x0b3a6e);
+const VAND_LYS = new THREE.Color(0x0f4fd0); // mættet blåt, ikke blegt
 let tikTæller = 0;
 
 // Næste skridt, "Vis mig" og guiden
@@ -164,7 +174,7 @@ export function lavReaktor() {
     for (let k = 0; k < KOLONNER; k++) {
       const x = -KERNE_B / 2 + k * AFSTAND;
       const y = -KERNE_H / 2 + r * AFSTAND;
-      brændsel.push({ x, y, brugt: 0 });
+      brændsel.push({ x, y, brugt: 0, blå: 0 });
       brændselMesh.setMatrixAt(brændsel.length - 1, m.makeTranslation(x, y, 0));
       brændselMesh.setColorAt(brændsel.length - 1, new THREE.Color(0x7fae22));
     }
@@ -172,7 +182,7 @@ export function lavReaktor() {
   rodKæde.add(brændselMesh);
 
   // Vandet: en blålig flade bag kernen, og et blåt skær (Tjerenkov-lys), når reaktoren kører
-  const vandMesh = new THREE.Mesh(
+  vandMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(KERNE_B + 4, KERNE_H + 4),
     new THREE.MeshBasicMaterial({ color: 0x0b3a6e, transparent: true, opacity: 0.45, depthWrite: false }),
   );
@@ -207,6 +217,29 @@ export function lavReaktor() {
   }));
   neutronPunkter.frustumCulled = false;
   rodKæde.add(neutronPunkter);
+
+  // Halerne: en trekant pr. neutron og brudstykke (bred ved hovedet, spids bagud). Farven går mod sort, og med
+  // additiv blanding er sort usynligt, så halen falmer ud.
+  const hGeo = new THREE.BufferGeometry();
+  const hPladser = (MAX_NEUTRONER + MAX_STUMPER) * 3;
+  hGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(hPladser * 3), 3));
+  hGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(hPladser * 3), 3));
+  halerMesh = new THREE.Mesh(hGeo, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  }));
+  halerMesh.frustumCulled = false;
+  halerMesh.renderOrder = 2;
+  // Det blå lys (Tjerenkov-lyset) samler sig om de kerner, der lige er spaltet, og falmer langsomt
+  const bGeo = new THREE.BufferGeometry();
+  const bPos = new Float32Array(brændsel.length * 3);
+  brændsel.forEach((b, i) => { bPos[i * 3] = b.x; bPos[i * 3 + 1] = b.y; bPos[i * 3 + 2] = -0.3; });
+  bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+  bGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(brændsel.length * 3), 3));
+  blåPunkter = new THREE.Points(bGeo, new THREE.PointsMaterial({
+    size: AFSTAND * 2.4, map: lavPrikTekstur(true), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  blåPunkter.frustumCulled = false;
+  rodKæde.add(halerMesh, blåPunkter);
 
   lavPanel();
 }
@@ -812,12 +845,32 @@ function nyNeutron(x, y, gen = 0) {
   if (visKæde && gen > 0) visKæde.generationer[gen - 1] = (visKæde.generationer[gen - 1] || 0) + 1;
 }
 
+// To brudstykker farer ud til hver sin side og bremses næsten med det samme (deres fart bliver til varme)
+function nyeStumper(x, y) {
+  const vinkel = Math.random() * Math.PI * 2;
+  for (const fortegn of [1, -1]) {
+    const s = stumpPulje.find((p) => p.liv <= 0);
+    if (!s) return; // puljen er fuld: spring over (kan ikke løbe over)
+    s.x = x; s.y = y; s.løb = 0; s.liv = STUMP_LIV;
+    s.vx = Math.cos(vinkel) * 11 * fortegn;
+    s.vy = Math.sin(vinkel) * 11 * fortegn;
+  }
+}
+
 // Simulerer kædereaktionen et lille skridt (h sekunder)
 function kædeFysik(h) {
   stavVist += (stavDybde - stavVist) * Math.min(1, h * (nødstop ? 8 : 4));
   const stavBund = KERNE_H / 2 + 1 - stavVist * (KERNE_H + 2); // stavenes nederste kant
   const brugtTid = BRUGT_TID;
   for (const b of brændsel) if (b.brugt > 0) b.brugt = Math.max(0, b.brugt - h);
+  for (const s of stumpPulje) {
+    if (s.liv <= 0) continue;
+    s.liv -= h;
+    const bremse = Math.exp(-h * 10);
+    s.vx *= bremse; s.vy *= bremse;
+    s.x += s.vx * h; s.y += s.vy * h;
+    s.løb += Math.hypot(s.vx, s.vy) * h;
+  }
 
   const tilbage = [];
   for (const n of neutroner) {
@@ -830,6 +883,7 @@ function kædeFysik(h) {
     }
     n.x += n.vx * h;
     n.y += n.vy * h;
+    n.løb = (n.løb || 0) + Math.hypot(n.vx, n.vy) * h; // vejen siden sidste retningsskift (halens længste længde)
     // Ud af kernen: nogle bliver kastet tilbage af beholderen, resten forsvinder ("Vis mig"s sikre neutroner kommer altid tilbage)
     if (Math.abs(n.x) > KERNE_B / 2 + 1 || Math.abs(n.y) > KERNE_H / 2 + 1) {
       if (n.sikker || Math.random() < 0.45) {
@@ -837,6 +891,7 @@ function kædeFysik(h) {
         if (Math.abs(n.y) > KERNE_H / 2 + 1) n.vy = -n.vy;
         n.x = THREE.MathUtils.clamp(n.x, -KERNE_B / 2 - 1, KERNE_B / 2 + 1);
         n.y = THREE.MathUtils.clamp(n.y, -KERNE_H / 2 - 1, KERNE_H / 2 + 1);
+        n.løb = 0;
       } else continue;
     }
     // Kontrolstavene suger neutroner op (ikke "Vis mig"s sikre neutroner: Mistede den dem alle, døde demoen nu og da ud)
@@ -860,6 +915,8 @@ function kædeFysik(h) {
         const langsomNu = Math.hypot(n.vx, n.vy) < LANGSOM * 1.6;
         if (b.brugt === 0 && (n.sikker || Math.random() < (langsomNu ? SPALT_LANGSOM : 0.07))) {
           b.brugt = brugtTid;
+          b.blå = Math.min(1, b.blå + 0.8);
+          nyeStumper(b.x, b.y);
           væk = true;
           spaltningerDetteBillede++;
           spaltningerIalt++;
@@ -876,6 +933,7 @@ function kædeFysik(h) {
           const f = Math.hypot(n.vx, n.vy);
           n.vx = Math.cos(vinkel) * f;
           n.vy = Math.sin(vinkel) * f;
+          n.løb = 0;
         }
       } else if (!tæt && n.sidst === i) n.sidst = -1;
     }
@@ -916,10 +974,10 @@ function opdaterKæde(dt) {
     }
   }
   if (nødstop && neutroner.length === 0) startet = false;
-  tegnKæde();
+  tegnKæde(dt);
 }
 
-function tegnKæde() {
+function tegnKæde(dt = 0) {
   // Brændsel: frisk uran er gulgrønt, brugt er gråt
   const frisk = new THREE.Color(0x7fae22);
   const brugt = new THREE.Color(0x3a4050);
@@ -941,10 +999,64 @@ function tegnKæde() {
   neutronPunkter.geometry.setDrawRange(0, neutroner.length);
   neutronPunkter.geometry.attributes.position.needsUpdate = true;
   neutronPunkter.geometry.attributes.color.needsUpdate = true;
+  tegnHaler(farve);
 
   const stavBund = KERNE_H / 2 + 1 - stavVist * (KERNE_H + 2);
   for (const s of staveMesh) s.position.y = stavBund + (KERNE_H + 2) / 2;
-  tjerenkov.material.opacity = Math.min(0.7, effekt / MÅLER_MAX);
+  tegnBlåtLys(dt);
+}
+
+// En hale: en trekant fra hovedet (bredde b) og bagud langs farten (længde l). Farven går fra (r, g, bl) til sort.
+function hale(pos, farve, i, x, y, vx, vy, l, b, r, g, bl) {
+  const f = Math.hypot(vx, vy) || 1;
+  const ux = vx / f, uy = vy / f;
+  const o = i * 9;
+  pos[o] = x - uy * b; pos[o + 1] = y + ux * b; pos[o + 2] = 0.38;
+  pos[o + 3] = x + uy * b; pos[o + 4] = y - ux * b; pos[o + 5] = 0.38;
+  pos[o + 6] = x - ux * l; pos[o + 7] = y - uy * l; pos[o + 8] = 0.38;
+  farve[o] = r; farve[o + 1] = g; farve[o + 2] = bl;
+  farve[o + 3] = r; farve[o + 4] = g; farve[o + 5] = bl;
+  farve[o + 6] = 0; farve[o + 7] = 0; farve[o + 8] = 0;
+}
+
+function tegnHaler(nFarve) {
+  const pos = halerMesh.geometry.attributes.position.array;
+  const farve = halerMesh.geometry.attributes.color.array;
+  let i = 0;
+  for (let j = 0; j < neutroner.length; j++) {
+    const n = neutroner[j];
+    const fart = Math.hypot(n.vx, n.vy);
+    // Halen er højst så lang som vejen siden sidste retningsskift, så den starter i kernen, neutronen kom fra
+    const l = Math.min(n.løb || 0, 0.5 + fart * 0.12);
+    if (l < 0.05) continue;
+    hale(pos, farve, i++, n.x, n.y, n.vx, n.vy, l, 0.09, nFarve[j * 3] * 0.55, nFarve[j * 3 + 1] * 0.55, nFarve[j * 3 + 2] * 0.55);
+  }
+  for (const s of stumpPulje) {
+    if (s.liv <= 0) continue;
+    const k = s.liv / STUMP_LIV; // falmer ud
+    hale(pos, farve, i++, s.x, s.y, s.vx, s.vy, Math.min(s.løb, 1), 0.14, 1.7 * k, 1.3 * k, 0.6 * k);
+  }
+  halerMesh.geometry.setDrawRange(0, i * 3);
+  halerMesh.geometry.attributes.position.needsUpdate = true;
+  halerMesh.geometry.attributes.color.needsUpdate = true;
+}
+
+// Det blå lys: hele tanken lyser op, når effekten stiger, og mest omkring de kerner, der lige er spaltet
+function tegnBlåtLys(dt) {
+  const mål = Math.min(1, effekt / FELT[1]);
+  blåNiveau += (mål - blåNiveau) * Math.min(1, dt * 1.2);
+  vandMesh.material.color.copy(VAND_MØRK).lerp(VAND_LYS, blåNiveau);
+  vandMesh.material.opacity = 0.45 + 0.15 * blåNiveau;
+  tjerenkov.material.opacity = blåNiveau > 0.01 ? 0.1 + blåNiveau * 0.35 : 0;
+  const farve = blåPunkter.geometry.attributes.color.array;
+  const falm = Math.exp(-dt / 2);
+  const top = ROLIG ? 0.6 : 1;
+  brændsel.forEach((b, i) => {
+    b.blå *= falm;
+    const g = b.blå * top;
+    farve[i * 3] = 0.06 * g; farve[i * 3 + 1] = 0.4 * g; farve[i * 3 + 2] = 2.2 * g;
+  });
+  blåPunkter.geometry.attributes.color.needsUpdate = true;
 }
 
 // Skriv kun i siden, når noget har ændret sig, så browseren ikke skal regne layoutet om hele tiden
@@ -1034,6 +1146,15 @@ export function testAdgang() {
     tidsknap: () => pause.tilstand,
     neutronPos: () => neutroner.slice(0, 5).map((n) => Math.round(n.x * 100) / 100),
     stavVist: () => stavVist,
+    // Wow W5: antal haler (trekanter), brudstykker i luften, det blå lys i tanken og ved den mest lysende kerne
+    wow: () => ({
+      haler: halerMesh.geometry.drawRange.count / 3,
+      pladser: MAX_NEUTRONER + MAX_STUMPER,
+      stumper: stumpPulje.filter((p) => p.liv > 0).length,
+      maxStumper: MAX_STUMPER,
+      blå: blåNiveau,
+      blåKerne: Math.max(...brændsel.map((b) => b.blå)),
+    }),
   };
 }
 

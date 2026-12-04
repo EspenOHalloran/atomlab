@@ -48,5 +48,5 @@
 - [x] W2 Kvantefysik (4. december 2026, sporet Kvantefysik: glimtene, gløden efter de landede prikker, rammen om skærmen og kanonens skær, koden i [kode/kvante.md](kode/kvante.md))
 - [x] W3 Stjerneovnen (4. december 2026: den første fusion af hver slags som et øjeblik, se docs/kode/skaerme.md)
 - [ ] W4 Kilonova
-- [ ] W5 Reaktoren
+- [x] W5 Reaktoren (4. december 2026: neutronerne med haler, brudstykkerne ved hver spaltning, vandet bliver blåt med effekten, og det blå skær samler sig om de spaltede kerner, se docs/kode/skaerme.md)
 - [ ] W6 Ny stjerne

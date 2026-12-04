@@ -45,3 +45,4 @@
 - "Jordens ydre kerne koger." Det flydende metal strømmer rundt (konvektion) som suppe i en gryde, drevet af varme og af lette stoffer fra den faste indre kerne. Det koger ikke.
 - "Den dødelige stråledosis er 4-5 Sv." Kilderne siger ca. 3,5-4,5 Gy for halvdelen uden behandling. Skriv "omkring 4 Sv", og at behandling hjælper. En CT-skanning er ca. 2-10 mSv (hovedet ca. 1-2), ikke 5-10.
 - "En bombe bruger rent uran-235." Typisk ca. 90 %. Brændslet i et kraftværk har typisk 3-5 %.
+- Reaktoren (W5, 4. december 2026): Brudstykkerne fra en spaltning får ca. 80 % af energien (ca. 170 af 200 MeV), men stopper i brændslet inden for 4-10 µm. Skriv "inden for en hundrededel millimeter", ikke "efter en hundrededel". En hurtig neutron fra en spaltning (ca. 2 MeV) farer ca. 20.000 km/s (regnet med v = √(2E/m)). Tjerenkov-lyset i en reaktor kommer mest fra elektroner, som gammastråler slår løs (og betahenfald), ikke fra neutronerne selv.
