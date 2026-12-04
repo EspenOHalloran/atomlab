@@ -56,3 +56,32 @@
 
 **Fælder, der er undgået:** "Elektronen kredser" (står ingen steder, testen tjekker "kredser" og "drejer rundt"), og "Den er for hurtig" som det forkerte svar (E7 punkt 5: teksten siger, at bevægelsen *stiger*, når skyen klemmes, ikke at farten holder den ude).
 **Spillets egne valg:** Skyderen går fra a₀/3 til 3a₀ (lige i log), og tæt på bunden falder den på plads. Måleren går fra +6 til −15 eV, søjlerne op til 60 eV (ellers en pil).
+
+## Turen "Atomets toner" (T3, 4. december 2026)
+*Opus med effort høj (`/faktatjek`, 20 påstande): En Sonnet-hjælpeagent fandt kilderne (tre søgninger, resten lærebogsviden og Wikipedia), og Opus vurderede dem. Teksterne står i `js/data/forloeb/kvante-toner.js` (turen, kernesætningen og opsamlingen), `js/kvante-toner.js` (`slutTekst`) og `js/data/ordbog.js` (`energitrin`). Tal og påstande, der allerede er tjekket ovenfor (T1 og T2), er ikke gentaget.*
+
+| Påstand | | Kilde | Rettet |
+|---|---|---|---|
+| En streng, der er spændt fast og rystes, svinger kraftigt, når 1, 2 eller 3 hele buer passer (en bue er en halv bølgelængde) | OK | Wikipedia "Standing wave" (L = nλ/2), T1 ovenfor | |
+| Bølgen lægger sig oven i sig selv og vokser, som en gynge, man skubber i takt (resonans). Ved andre toner skubber den imod sig selv | OK (forenklet) | Wikipedia "Resonance". Strengen svinger stadig lidt imellem (scenen viser det) | |
+| Elektronens bølge er spærret inde af kernens træk, så den kan kun have bestemte former, hver med sin energi | OK | Wikipedia "Bound state", faktagrundlaget afsnit 2 | |
+| Fra det nederste trin har synligt lys for lidt energi, ultraviolet har mere | OK | Lyman-α 121,6 nm = 10,2 eV, synligt lys ca. 1,6-3,3 eV | |
+| Lys med en energi midt imellem går lige igennem | OK (forenklet) | Lys, der ikke passer, løftes ikke (en smule spredes, og lys over 13,6 eV slår elektronen fri). Spillets stråle gør det samme | |
+| Kun bestemte slags lys løftede elektronen fra det nederste trin, og de var ultraviolette | OK | Wikipedia "Lyman series" (alle linjer under 122 nm) | Skrevet "bestemte slags", ikke "to" (spillet viser kun to) |
+| Faldet 3 → 2 giver rødt lys, og natrium lyser gult | OK | T1 ovenfor (656,3 nm, 589,0 og 589,6 nm) | |
+| Faldet 2 → 1 er meget større og ultraviolet. I hydrogen er det kun faldene ned til trin 2, der giver lys, vi kan se | OK | Wikipedia "Hydrogen spectral series": Lyman ultraviolet, Paschen og højere infrarøde. De højeste Balmer-linjer er nær-ultraviolette, men alle synlige linjer er Balmer | |
+| I det nederste trin drejer elektronen slet ikke rundt om kernen | OK | 1s har l = 0 (Wikipedia "Atomic orbital"). Bohrs model havde fejlagtigt én omdrejning | "rundt om kernen" tilføjet, så det ikke lyder, som om den står stille |
+| En kredsende elektron ville sende lys ud, miste energi og falde ind. Uden trinene ville atomerne falde sammen på under en milliardtedel sekund | OK | Larmor-stråling: t = a₀³/(4r_e²c) ≈ 1,6 · 10⁻¹¹ s (Olsen og McDonald, "Classical Lifetime of a Bohr Atom"; Cole og Zou ca. 1,3 · 10⁻¹¹ s). Faktagrundlaget afsnit 2 | |
+| Trinene er med til at give atomerne deres størrelse | OK | For hydrogen sætter det nederste trin størrelsen (0,053 nm). For større atomer er Pauli-princippet også med (Wikipedia "Stability of matter") | Udkastet "Trinene giver atomerne deres størrelse": skrevet "er med til" |
+| Hvert grundstof har sine egne farver, en slags stregkode, der afslører, hvad fjerne stjerner er lavet af | OK | Spektroskopi, fx helium fundet i Solens spektrum i 1868 (Wikipedia "Helium"). Stjernernes stregkode er mest mørke linjer på de samme steder | |
+| Sekundet er bestemt af et spring mellem to trin i atomet cæsium | OK | BIPM, SI-sekundet: "the unperturbed ground-state hyperfine transition frequency of the caesium 133 atom", 9.192.631.770 Hz. De to trin ligger meget tæt (mikrobølger) | Fælden: ikke "de mest præcise ure" |
+| I 1913 bestemte Bohr, at elektronen kun kan have bestemte energier, uden at kunne sige hvorfor | OK | Wikipedia "Bohr model" og "Old quantum theory" | |
+| Forklaringen kom i 1926, da Schrödinger viste, at elektronens bølge kun kan have bestemte former | OK | Wikipedia "Schrödinger equation" (1926, bygget på de Broglie 1924) | Udkastet "1925-26 (Heisenberg og Schrödinger): elektronens bølge": Heisenbergs matrixmekanik (1925) bruger ingen bølger, så han er taget ud |
+| Energitrin: en af de bestemte energier, en elektron kan have i et atom. Måler man energien, får man altid et af trinene. Lærebøger siger energiniveau | OK | Wikipedia "Energy level", faktagrundlaget afsnit 2 ("Ord") | Udkastet "Den kan aldrig have en energi midt imellem": skrevet om målingen (en superposition har ingen bestemt energi) |
+| Et fald sender lys ud med præcis den energi, springet har, og derfor én bestemt farve | OK | E = hf (Wikipedia "Planck relation"). Linjen er meget smal | |
+| Klemmer man skyen, stiger bevægelsen mere, end kernens træk giver, og bunden er det nederste trin | OK | T2 ovenfor (E(a) med bunden ved a₀) | |
+| Kernesætningen: En bølge, der er spærret inde, kan kun have bestemte former. Derfor har atomet energitrin, og elektronen falder ikke ind, fordi der intet trin er under det nederste | OK | Faktagrundlaget afsnit 2 og E7 punkt 4 | |
+| (Til sammenligning) 1986: et spring i én fanget ion | OK | Står kun i T1's kort ("ionerne var barium og kviksølv"), ikke i turen | |
+
+**Fælder, der er undgået:** "kredser" (står kun i gættet om Månen, og svaret siger nej, testen tjekker Så og mere), "skaller" om natrium, "de mest præcise ure" om cæsium, og lys, der løfter elektronen fra det nederste trin uden at være ultraviolet.
+**Ny fælde** (skrevet i [fakta-faelder/tid.md](../erfaringer/fakta-faelder/tid.md)): "Heisenberg og Schrödinger viste, at elektronen er en bølge" (Heisenbergs matrixmekanik har ingen bølger).

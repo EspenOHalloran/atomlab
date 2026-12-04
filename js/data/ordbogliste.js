@@ -8,6 +8,7 @@ import { ORDBOG } from './ordbog.js';
 // med data-gaa, også gaader:id til et kort i Gåderne).
 export const LINKS = {
   tunneleffekt: { hvorfor: 'tunnel', gaa: ['kvante:bakke', 'Kvantefysik: Gennem bakken'] },
+  energitrin: { gaa: ['kvante:toner', 'Kvantefysik: Atomets toner'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },

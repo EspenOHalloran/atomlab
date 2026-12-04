@@ -453,7 +453,7 @@ export const HVORFOR = {
   // Kvantefysik, strengen og trappen (forløb 2 "Atomets toner", T1). Faktatjek: docs/fakta-kvantefysik/faktatjek-toner.md
   tonerHvordan: {
     spørgsmål: 'Hvordan ved vi det?',
-    svar: 'I 1913 bestemte Niels Bohr, at elektronen i hydrogen kun kan have bestemte energier, og at lyset kommer, når den springer mellem dem. Det passede præcis med hydrogens farver, men han kunne ikke forklare hvorfor.\n\nForklaringen kom i 1925-26 fra Werner Heisenberg og Erwin Schrödinger: Elektronen er en bølge, der er spærret inde, og den kan kun have bestemte former. I 1986 så forskere for første gang ét enkelt atom springe: En fanget ion lyste og holdt pludselig pauser.',
+    svar: 'I 1913 bestemte Niels Bohr, at elektronen i hydrogen kun kan have bestemte energier, og at lyset kommer, når den springer mellem dem. Det passede præcis med hydrogens farver, men han kunne ikke forklare hvorfor.\n\nForklaringen kom i 1925-26 med kvantemekanikken (Werner Heisenberg og Erwin Schrödinger). I Schrödingers udgave er elektronen en bølge, der er spærret inde, og den kan kun have bestemte former. I 1986 så forskere for første gang ét enkelt atom springe: En fanget ion lyste og holdt pludselig pauser.',
     nørd: 'Bohrs regel giver hydrogens trin som −13,6 eV/n², hvor n er trinets nummer, og eV (elektronvolt) er en lille enhed for energi. Faldet fra trin 3 til 2 giver 1,9 eV, og det er lys med bølgelængden 656 nm. Schrödingers ligning giver de samme trin uden Bohrs regel. Ionerne i 1986 var barium og kviksølv.',
   },
   tonerTid: {

@@ -7,6 +7,7 @@
 
 import * as THREE from 'three';
 import { blødTekstur } from '../kosmos/faelles.js';
+import { ROLIG } from '../scene3d.js';
 import { STRENG } from '../data/kvante-toner.js';
 
 export const LÆNGDE = 5.0; // strengens længde i scenen
@@ -16,6 +17,7 @@ const DT = 0.0125; // strengens tidsskridt (i dens egne enheder, under h/c = 1/6
 const A = STRENG.motor * LÆNGDE; // motorens udsving i scenen
 const BÅND = 0.028; // strengens halve tykkelse
 const GLØD = 0.16; // gløden om strengen (halv bredde)
+const BLINK_TID = 0.9; // s, glimtet langs strengen, når turen finder en ny tone (wow-runden i T3)
 
 export function lavStreng() {
   const gruppe = new THREE.Group();
@@ -27,6 +29,7 @@ export function lavStreng() {
   let top = 0; // det største udsving for nylig (falder langsomt), og formen, da det var størst (til testen)
   const form = new Float32Array(N + 1);
   let højde = HØJDE; // strengens højde over bordet (højere på et smalt billede, sætHøjde)
+  let blinkT = 0; // 1 → 0: glimtet langs strengen (blink())
 
   // Stolpen til højre og motoren til venstre (en kasse på en søjle, et hjul, der drejer, og en arm, der går op og ned)
   const metal = new THREE.MeshStandardMaterial({ color: 0x5a6789, roughness: 0.55, metalness: 0.3 });
@@ -122,6 +125,13 @@ export function lavStreng() {
         form.set(y);
       }
     }
+    // Gløden vokser og bliver stærkere, jo kraftigere strengen svinger (ved en resonans "vågner" den), og glimtet fra
+    // blink() løber ud på knap et sekund (svagere med "reducer bevægelse")
+    blinkT = Math.max(0, blinkT - Math.min(dt, 0.1) / BLINK_TID);
+    const styrke = Math.min(1, top / STRENG.motor / 5.6);
+    const b = blinkT * blinkT * (ROLIG ? 0.4 : 1);
+    glød.halv = GLØD * (1 + 0.55 * styrke + 1.4 * b);
+    glødMat.opacity = 0.42 + 0.3 * styrke + 0.3 * b;
     tegn();
   }
 
@@ -148,6 +158,8 @@ export function lavStreng() {
     gruppe,
     sætTone(ny) { t = ny; },
     tone: () => t,
+    // Et glimt langs strengen (turen har fundet en ny tone)
+    blink() { blinkT = 1; },
     opdater,
     udsving,
     knuder,
@@ -159,6 +171,7 @@ export function lavStreng() {
       top = 0;
       fase = 0;
       rest = 0;
+      blinkT = 0;
       tegn();
     },
     // Punkter til mærkerne (i gruppens koordinater): motoren og strengens midte
