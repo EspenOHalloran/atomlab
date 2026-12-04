@@ -8,11 +8,14 @@ const vp = process.env.VP ? process.env.VP.split('x').map(Number) : [1280, 800];
 const page = await (await b.newContext({ viewport: { width: vp[0], height: vp[1] } })).newPage();
 page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
-await page.goto(`${ADRESSE}/?test`);
-await page.waitForTimeout(1500);
-// Fænomenet ligger enten i Kosmos eller i Solsystemet
-const sk = await page.evaluate((id) => (window.atomlabTest.solsystem.fænomener.includes(id) ? 'solsystem' : 'kosmos'), id);
-await page.evaluate((sk) => { location.hash = `#${sk}`; }, sk);
+// Fænomenet ligger enten i Kosmos eller i Solsystemet (skærmene hentes først, når de åbnes)
+await page.goto(`${ADRESSE}/?test#kosmos`);
+await page.waitForFunction(() => window.atomlabTest?.kosmos, null, { timeout: 30000 });
+const sk = await page.evaluate((id) => (window.atomlabTest.kosmos.alle.includes(id) ? 'kosmos' : 'solsystem'), id);
+if (sk === 'solsystem') {
+  await page.evaluate(() => { location.hash = '#solsystem'; });
+  await page.waitForFunction(() => window.atomlabTest?.solsystem, null, { timeout: 30000 });
+}
 await page.waitForTimeout(1500);
 await page.evaluate(([id, sk]) => window.atomlabTest[sk].vælg(id), [id, sk]);
 await page.waitForTimeout(1500);

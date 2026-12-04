@@ -62,6 +62,19 @@ for (const [nr, forventet] of [[1, 'brun dværg'], [5, 'stjerne som Solen'], [9,
   const tekst = await panel();
   tjek(`Ny stjerne: masse nr. ${nr} giver ${forventet}`, tekst.toLowerCase().includes(forventet.toLowerCase()), tekst);
   if (nr === 5) await page.screenshot({ path: `${UD}/stjerne-sol.png` });
+  // W6: fusionen tænder blødt, og vinden blæser skyen væk (ikke for en brun dværg)
+  const st = () => T(() => atomlabTest.kosmos.fænomen().tilstand());
+  if (nr === 1) { await T(() => atomlabTest.kosmos.spol(12)); const s1 = await st(); tjek('Ny stjerne: en brun dværg blæser ikke skyen væk', s1.fase === 4 && s1.boble === 0 && s1.ude > 0.9, JSON.stringify(s1)); }
+  if (nr === 5) {
+    const s0 = await st();
+    tjek('Ny stjerne: gasskyerne findes, og stjernen er tændt helt (blødt, før vinden)', s0.gas >= 50 && s0.tændt > 0.99 && s0.fase === 5 && s0.boble < 3, JSON.stringify(s0));
+    await T(() => atomlabTest.kosmos.spol(3));
+    const s1 = await st();
+    tjek('Ny stjerne: boblen vokser, og skallen skubber gassen ud', s1.boble > 5 && s1.ude < s0.ude, JSON.stringify(s1));
+    await T(() => atomlabTest.kosmos.spol(10));
+    const s2 = await st();
+    tjek('Ny stjerne: til sidst er skyen om skiven blæst væk, og der står "Vinden blæser skyen væk" (5 af 5)', s2.ude < 0.05 && (await undertekst()).includes('Vinden blæser'), JSON.stringify(s2));
+  }
 }
 
 // ---------- Solens fremtid ----------

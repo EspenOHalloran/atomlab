@@ -861,6 +861,12 @@ export const ORDBOG = [
     tekst: 'Lys med kortere bølgelængde end det violette lys, vi kan se. Vores øjne kan ikke se det, men det er det, der giver solskoldning. Rumteleskopet Hubble kan se det, og Jupiters nordlys lyser kraftigt i ultraviolet lys.',
   },
   {
+    id: 'infrarod', ord: 'Infrarødt lys',
+    former: ['infrarødt', 'infrarød', 'infrarøde'],
+    // W6 (Ny stjerne). Bølgelængden fra ca. 700 nm til ca. 1 mm, længere end rødt lys. Varme ting lyser mest i infrarødt.
+    tekst: 'Lys med længere bølgelængde end det røde lys, vi kan se. Vores øjne kan ikke se det, men vi kan mærke det som varme. Rumteleskoper som James Webb kan se infrarødt lys, og det kommer igennem støvet i de kolde skyer, hvor stjerner bliver født.',
+  },
+  {
     id: 'superrotation', ord: 'Superrotation',
     former: ['superrotation', 'superrotationen'],
     // Venus V2. Kilder: fakta-solsystemet/del7, afsnit 3, og vindene målt i Akatsukis billeder (js/data/vinde-venus.js)
