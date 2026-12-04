@@ -47,16 +47,24 @@ await page.waitForTimeout(2500);
 await page.screenshot({ path: UD + '/b1-oplad.png' });
 
 // Kør til laderen skifter til konstant spænding
-// Konstant spænding varer kun ca. 1-2,5 s i spillets tid (de sidste 3 af 24 ioner), så fasen læses, lige når den
-// er opdaget, i små skridt. Panelet er opdateret efter kør(), for det skrives, hver gang en ion flytter sig.
-let cvAndelNormal = null, cvFase = null;
-for (let s = 0; s < 40 && cvAndelNormal === null; s += 0.25) {
-  await kør(0.25);
-  i = await info();
-  if (i.cv && i.andel < 1) { cvAndelNormal = i.andel; cvFase = await tekst('#batteriFase'); }
-}
-tjek('normal: konstant spænding omkring 85 %', cvAndelNormal !== null && cvAndelNormal > 0.8 && cvAndelNormal < 0.95, cvAndelNormal);
-tjek('konstant spænding: fasetekst', cvFase?.startsWith('Konstant spænding'), cvFase);
+// Konstant spænding varer kun et par sekunder i spillets tid, så det spoles og læses i ét kald (mellem to kald tegner
+// siden videre i rigtig tid). Panelet skrives kun 4 gange i sekundet i spiltid (eller når en ion flytter sig), så
+// fasetekst kan halte op til 0,25 s efter cv (målt 4. december 2026). Derfor spoles der højst 0,3 s mere, til panelet viser fasen.
+const cvMål = await page.evaluate(() => {
+  const B = atomlabTest.batteri, fase = () => document.getElementById('batteriFase').textContent;
+  for (let s = 0; s < 40; s += 0.05) {
+    B.kør(0.05);
+    const i = B.info();
+    if (!(i.cv && i.andel < 1)) continue;
+    let efter = 0;
+    while (!fase().startsWith('Konstant spænding') && efter < 0.3 && B.info().andel < 1) { B.kør(0.05); efter += 0.05; }
+    return { andel: i.andel, fase: fase(), efter: +efter.toFixed(2), s: +s.toFixed(2) };
+  }
+  return { andel: null, fase: fase() };
+});
+const cvAndelNormal = cvMål.andel, cvFase = cvMål.fase;
+tjek('normal: konstant spænding omkring 85 %', cvAndelNormal !== null && cvAndelNormal > 0.8 && cvAndelNormal < 0.95, JSON.stringify(cvMål));
+tjek('konstant spænding: fasetekst', cvFase?.startsWith('Konstant spænding'), JSON.stringify(cvMål));
 await kør(1.5);
 const cv1 = await info();
 await page.waitForTimeout(600);
