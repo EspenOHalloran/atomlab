@@ -45,7 +45,7 @@
 
 ## Status
 - [ ] W1 Tyngdebølger
-- [ ] W2 Kvantefysik
+- [x] W2 Kvantefysik (4. december 2026, sporet Kvantefysik: glimtene, gløden efter de landede prikker, rammen om skærmen og kanonens skær, koden i [kode/kvante.md](kode/kvante.md))
 - [ ] W3 Stjerneovnen
 - [ ] W4 Kilonova
 - [ ] W5 Reaktoren
