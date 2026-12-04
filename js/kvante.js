@@ -478,7 +478,7 @@ function land({ z, y, lampe, glimt = false, ikke = false }) {
   sete.push(lampe >= 0);
   // Med svagt lys får prikkerne, måleren så, lampens farve, så man kan se de to mønstre hver for sig
   const egen = v.slags === 'lys' ? lysNu : FARVE[v.slags] ?? FARVE.elektroner;
-  bænk.prik(z, y, lampe >= 0 && v.syn < 1 ? SET_FARVE : egen);
+  bænk.prik(z, y, lampe >= 0 && v.syn < 1 ? SET_FARVE : egen, 1, true);
 }
 
 // En kugle sigter mest mod en åben sprække, ellers et sted på væggen. Den flyver lige: gennem en åben sprække lander
@@ -1115,6 +1115,8 @@ export function testAdgang() {
       return bænk.antal();
     },
     antal: () => bænk.antal(),
+    // Detektorskærmen (Wow W2): glimt, der lyser lige nu, glødens styrke og antallet i hvert felt langs bagvæggen
+    detektor: () => bænk.detektor(),
     iLuften: () => bænk.iLuften(),
     holder: () => holder,
     // Mønstret på bagvæggen: felterne, antal toppe og mørke striber

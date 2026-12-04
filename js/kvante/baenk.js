@@ -19,6 +19,13 @@ const BØLGE_FART = 1.3; // vandets front, enheder pr. sekund
 const FASE_FART = 0.8; // vandets bølgetoppe, enheder pr. sekund (langsommere end fronten, så man kan følge dem)
 const TYNGDE = 9;
 const VAND_LYS = new THREE.Color(0.45, 0.85, 1); // lyset på bagvæggen fra vandets bølger
+// Detektorskærmen (Wow W2, 4. december 2026): Hver elektron lander med et glimt, der falmer til den blivende prik
+// (som på skærmen i Tonomuras forsøg fra 1989), og der, hvor mange er landet, gløder skærmen blødt
+const GLIMT_HØJST = LAV_KVALITET ? 48 : 128; // så mange glimt kan lyse på én gang (de ældste slukkes først)
+const GLIMT_TID = ROLIG ? 0.3 : 0.45; // sekunder, før et glimt er falmet
+const GLIMT_STYRKE = ROLIG ? 0.45 : 1;
+const FELTER = 128; // gløden følger, hvor mange prikker der er landet i hvert af disse felter langs bagvæggen
+const GLØD_FULD = 1200; // så mange prikker, før gløden står fuldt (den vokser frem med mønstret)
 
 // Vandet: plane bølger før væggen og ringe fra de åbne sprækker bagved. Højden h giver lys på toppene.
 // Med uBredde > 0 er det en bølgepakke ("Vis bølgen" for elektroner og lys): kun et bånd med længden uBredde bag fronten.
@@ -136,6 +143,18 @@ void main() {
   gl_FragColor = vec4(c, a);
 }`;
 
+// Gløden på detektorskærmen: kun det, der er målt (hvor mange prikker der er landet i hvert felt), ikke bølgen
+const TÆT_FRAG = `
+uniform sampler2D uTaet;
+uniform float uStyrke;
+uniform vec3 uFarve;
+varying vec2 vP;
+void main() {
+  float h = texture2D(uTaet, vec2(vP.x / ${(2 * BAG_HALV).toFixed(2)} + 0.5, 0.5)).r;
+  float kant = smoothstep(0.0, 0.35, vP.y + 0.75) * smoothstep(0.0, 0.35, 0.75 - vP.y);
+  gl_FragColor = vec4(uFarve * pow(h, 1.6) * uStyrke * kant, 1.0);
+}`;
+
 // Lyset på bagvæggen, hvor vandets bølger er høje (tidens gennemsnit af to bølger fra sprækkerne). For elektroner og
 // lys (uA > 0) ganges med sprækkernes egen bunke (sinc², som js/data/kvante.js), så lyset passer med prikkerne. Med en
 // bølgepakke (uBredde > 0) lyser hvert sted, når pakken når derhen, og toner ud bagefter.
@@ -183,7 +202,7 @@ void main() {
 
 export function lavBænk() {
   const gruppe = new THREE.Group();
-  const t = { blink: 0, lampe: [0, 0], lukket: [0, 0], lukMål: [0, 0], måler: 0, målerMål: 0, glimt: 0, ringPuls: 0, lamperFremme: false };
+  const t = { blink: 0, varm: 0, lampe: [0, 0], lukket: [0, 0], lukMål: [0, 0], måler: 0, målerMål: 0, glimt: 0, ringPuls: 0, lamperFremme: false };
 
   // Bordet
   const bordMat = new THREE.MeshStandardMaterial({ color: 0x1b2440, roughness: 0.85, metalness: 0.1 });
@@ -270,7 +289,7 @@ export function lavBænk() {
   }
 
   // Bagvæggen og lyset på den (vandets striber)
-  const bagMat = new THREE.MeshStandardMaterial({ color: 0x141a30, roughness: 0.95, metalness: 0 });
+  const bagMat = new THREE.MeshStandardMaterial({ color: 0x0f1a26, roughness: 0.9, metalness: 0, emissive: 0x050d14 });
   const bag = new THREE.Mesh(new THREE.BoxGeometry(0.1, VÆG_HØJDE, 2 * BAG_HALV + 0.2), bagMat);
   bag.position.set(L + 0.05, VÆG_HØJDE / 2, 0);
   gruppe.add(bag);
@@ -286,6 +305,27 @@ export function lavBænk() {
   bagFlade.rotation.y = -Math.PI / 2; // fladens x bliver bænkens z, og den vender mod kilden
   bagFlade.position.set(L - 0.006, 0.9, 0);
   gruppe.add(bagFlade);
+  // Detektorskærmen: en svagt lysende ramme om det sted, hvor prikkerne lander, og gløden, hvor mange er landet
+  const rammeY = [STRIBE_Y[0] - 0.12, STRIBE_Y[1] + 0.12];
+  const rammeGeo = new THREE.BufferGeometry().setFromPoints([[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([z, i]) => new THREE.Vector3(L - 0.008, rammeY[i], z * (BAG_HALV + 0.04))));
+  const ramme = new THREE.LineLoop(rammeGeo, new THREE.LineBasicMaterial({ color: 0x3f86b8, transparent: true, opacity: 0.55 }));
+  gruppe.add(ramme);
+  const tætData = new Uint8Array(FELTER * 4);
+  const tætTekstur = new THREE.DataTexture(tætData, FELTER, 1);
+  tætTekstur.magFilter = THREE.LinearFilter;
+  tætTekstur.minFilter = THREE.LinearFilter;
+  tætTekstur.needsUpdate = true;
+  const tælFelt = new Float32Array(FELTER);
+  const tætMat = new THREE.ShaderMaterial({
+    vertexShader: VAND_VERT, fragmentShader: TÆT_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTaet: { value: tætTekstur }, uStyrke: { value: 0 }, uFarve: { value: new THREE.Color(0.35, 0.7, 1) } },
+  });
+  const tæt = new THREE.Mesh(new THREE.PlaneGeometry(2 * BAG_HALV, 1.5), tætMat);
+  tæt.rotation.y = -Math.PI / 2;
+  tæt.position.set(L - 0.01, (STRIBE_Y[0] + STRIBE_Y[1]) / 2, 0);
+  tæt.visible = false;
+  gruppe.add(tæt);
+  const tætT = { mål: 0, ændret: false, vent: 0 };
 
   // Vandet: en flade over bordet fra kilden til bagvæggen
   const vandMat = new THREE.ShaderMaterial({
@@ -373,7 +413,55 @@ export function lavBænk() {
   let ændretFra = PRIKKER_HØJST;
   let ændretTil = -1;
 
-  function prik(z, y, farve, størrelse = 1) {
+  // Glimtene, hvor en elektron (eller foton, molekyle, klump) lige er landet: større, bløde og næsten hvide, falmer
+  const glimtGeo = new THREE.BufferGeometry();
+  const glimtPos = new Float32Array(GLIMT_HØJST * 3);
+  const glimtFarve = new Float32Array(GLIMT_HØJST * 3);
+  const glimtEgen = new Float32Array(GLIMT_HØJST * 3); // prikkens egen farve, som glimtet falmer mod
+  const glimtAlder = new Float64Array(GLIMT_HØJST).fill(GLIMT_TID); // Float64: ellers bliver 0,45 aldrig helt 0,45 (k > 0 for evigt)
+  glimtGeo.setAttribute('position', new THREE.BufferAttribute(glimtPos, 3).setUsage(THREE.DynamicDrawUsage));
+  glimtGeo.setAttribute('color', new THREE.BufferAttribute(glimtFarve, 3).setUsage(THREE.DynamicDrawUsage));
+  const glimtMat = new THREE.PointsMaterial({ size: LAV_KVALITET ? 0.42 : 0.36, map: blødTekstur(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const glimtPrikker = new THREE.Points(glimtGeo, glimtMat);
+  glimtPrikker.frustumCulled = false;
+  glimtPrikker.renderOrder = 2;
+  glimtPrikker.visible = false;
+  gruppe.add(glimtPrikker);
+  let glimtNr = 0;
+  let glimtLever = 0; // så mange glimt lyser lige nu (0: intet at regne på)
+  function lyn(z, y, farve) {
+    const i = glimtNr++ % GLIMT_HØJST;
+    glimtPos[i * 3] = L - 0.025;
+    glimtPos[i * 3 + 1] = y;
+    glimtPos[i * 3 + 2] = z;
+    glimtEgen.set(farve, i * 3);
+    glimtAlder[i] = 0;
+    glimtLever = GLIMT_HØJST;
+    glimtPrikker.visible = true;
+    glimtGeo.attributes.position.needsUpdate = true;
+  }
+  function falm(dt) {
+    if (!glimtLever) return;
+    let lever = 0;
+    for (let i = 0; i < GLIMT_HØJST; i++) {
+      glimtAlder[i] = Math.min(GLIMT_TID, glimtAlder[i] + dt);
+      const k = 1 - glimtAlder[i] / GLIMT_TID;
+      if (k > 0) lever++;
+      // Først hvidt, så prikkens egen farve, og så væk (k² falmer hurtigt i starten, som et lysglimt)
+      const lys = k * k * GLIMT_STYRKE * 1.6;
+      for (let c = 0; c < 3; c++) glimtFarve[i * 3 + c] = lys * (k + (1 - k) * glimtEgen[i * 3 + c]);
+    }
+    glimtGeo.attributes.color.needsUpdate = true;
+    glimtLever = lever;
+    glimtPrikker.visible = lever > 0;
+  }
+
+  // glimt: en kvanteprik (elektron, foton, molekyle, klump) lander med et glimt (kuglerne laver bare et mærke)
+  function prik(z, y, farve, størrelse = 1, glimt = false) {
+    if (glimt) lyn(z, y, farve);
+    const f = Math.floor((z / (2 * BAG_HALV) + 0.5) * FELTER);
+    if (f >= 0 && f < FELTER) { tælFelt[f]++; tætT.ændret = true; }
+    tætMat.uniforms.uFarve.value.setRGB(farve[0], farve[1], farve[2]);
     const i = antal % PRIKKER_HØJST;
     pos[i * 3] = L - 0.012;
     pos[i * 3 + 1] = y;
@@ -390,6 +478,11 @@ export function lavBænk() {
   function ryd() {
     antal = 0;
     zer.length = 0;
+    tælFelt.fill(0);
+    tætT.ændret = true;
+    tætMat.uniforms.uStyrke.value = 0;
+    glimtAlder.fill(GLIMT_TID);
+    glimtLever = GLIMT_HØJST;
     geo.setDrawRange(0, 0);
     for (const k of kugler) k.levende = false;
     kugleMesh.count = 0;
@@ -519,7 +612,12 @@ export function lavBænk() {
     const puls = ROLIG || !t.ringPuls ? 0 : Math.max(0, Math.sin(t.ringPuls * Math.PI * 6)) * t.ringPuls;
     ring.scale.set(1 + 0.9 * puls, 1 + 0.08 * puls, 1); // formens x er bænkens z (bredden), y er højden
     t.blink = Math.max(0, t.blink - dt * (ROLIG ? 3 : 7));
-    blinkLys.material.opacity = t.blink;
+    // Kanonen: et blink for hvert skud og et svagt skær, der bliver, mens der skydes
+    t.varm = Math.max(0, t.varm - dt * 0.8);
+    blinkLys.material.opacity = Math.max(t.blink, 0.4 * t.varm);
+    blinkLys.scale.setScalar(ROLIG ? 0.9 : 0.75 + 0.45 * Math.max(t.blink, 0.6 * t.varm));
+    falm(dt);
+    tegnTæt(dt);
     t.glimt = Math.max(0, t.glimt - dt * 0.9);
     glimt.visible = t.glimt > 0.01;
     glimt.material.opacity = Math.min(1, t.glimt * 1.6);
@@ -575,6 +673,27 @@ export function lavBænk() {
     }
   }
 
+  // Gløden: tallene i felterne (lidt udglattet) lægges i teksturen højst ca. 10 gange i sekundet, og styrken vokser
+  // med antallet af prikker, så man ser mønstret gløde frem
+  function tegnTæt(dt) {
+    tætT.vent -= dt;
+    if (tætT.ændret && tætT.vent <= 0) {
+      tætT.ændret = false;
+      tætT.vent = 0.1;
+      let størst = 0;
+      for (let i = 0; i < FELTER; i++) størst = Math.max(størst, tælFelt[i]);
+      for (let i = 0; i < FELTER; i++) {
+        const v = (tælFelt[Math.max(0, i - 1)] + 2 * tælFelt[i] + tælFelt[Math.min(FELTER - 1, i + 1)]) / 4;
+        tætData[i * 4] = størst ? Math.round(255 * Math.min(1, v / størst)) : 0;
+      }
+      tætTekstur.needsUpdate = true;
+      tætT.mål = 0.8 * Math.min(1, Math.max(0, antal - 60) / GLØD_FULD);
+    }
+    const u = tætMat.uniforms.uStyrke;
+    u.value += (tætT.mål - u.value) * (1 - Math.exp(-dt * 4));
+    tæt.visible = u.value > 0.005;
+  }
+
   // Sprækkerne, vandets bølgelængde og hvilke sprækker der er åbne (fra delen). kuvert: sprækkernes bredde, så lyset på
   // bagvæggen får den samme brede bunke som prikkerne (elektroner og lys), eller 0 (vandet)
   function sæt({ d, a, sprækker, λ, måler, kuvert = 0, straks = false }) {
@@ -612,7 +731,9 @@ export function lavBænk() {
     // Prikkernes størrelse (kuglernes mærker er større end elektronernes prikker)
     prikStørrelse: (x) => { prikMat.size = x; },
     zer: () => zer,
-    blink: () => { t.blink = 1; },
+    blink: () => { t.blink = 1; t.varm = Math.min(1, t.varm + 0.2); },
+    // Til testen: glimt, der lyser lige nu, og gløden på detektorskærmen (styrken og det højeste felt)
+    detektor: () => ({ glimt: glimtLever, glød: tætMat.uniforms.uStyrke.value, felter: [...tælFelt] }),
     glimt: (z, y) => {
       glimt.position.set(L - 0.02, y, z);
       t.glimt = 1;
