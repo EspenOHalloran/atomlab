@@ -160,6 +160,9 @@ await page.waitForTimeout(400);
 const igenSelv = (await F()).kører;
 await page.click('#molekylerHjælp');
 await page.click('#hjælpMolekylerForløb');
+// Forløbet skifter fra "Giv elektroner" til "Del elektroner" bag en toning (TONING, ca. 260 ms i rigtig tid, skiftTil),
+// så måden læses først, når den er skiftet (eller efter 10 s, og så fejler tjekket)
+await page.waitForFunction(() => window.atomlabTest?.molekyler?.måde() === 'byg', null, { timeout: 10000, polling: 100 }).catch(() => {});
 const hjælp = { ...(await F()), måde: await T(() => atomlabTest.molekyler.måde()), før: await synlig('#molekyler .fl-før') };
 await page.click('#molekyler .fl-spring');
 await page.waitForTimeout(400);
