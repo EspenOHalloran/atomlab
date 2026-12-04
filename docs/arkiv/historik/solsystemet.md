@@ -2,6 +2,8 @@
 
 Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter):
 
+**Lavet 2. december 2026: Den røde test `venus` er rettet** (orkestratorens go). Testen var skrøbelig, ikke fysikken: Venus' bane er lidt elliptisk, så punktet under Solen flytter sig 3,064-3,106° pr. døgn, og testen tillod kun ±0,02 om 3,08 fra dagens dato (rød nær perihel, december 2026). Nu ±0,035, og det præcise tal tjekkes mod `js/data/venus.js` og over et helt Venus-år. Se [erfaringer/venus.md](../erfaringer/venus.md).
+
 **Lavet 28. november 2026: Planen for Mørkt stof og "Mørkt, anti og ukendt"** (køreplanen nr. 8, startet af orkestratoren, kun dokumenter): [plan-moerkt-stof.md](../plan-moerkt-stof.md). Den følger jeres svar A til alle fire: kortet med tre begreber fremme og mærket Fundet / Virkningen er målt / Kun en idé og foldeboksen "Forveksles ofte med", linjen "Ikke det samme som …" i Ordbogen og fænomenet Mørkt stof i Kosmos, der genbruger gådens galakse og lysbøjning og får "Hvad er universet lavet af?" med 100 klodser. Fire trin (MS1-MS4), én session og én prompt pr. trin. **Bygningen venter på jeres go efter prøven med jeres søn.** Faktagrundlaget (27. november 2026) står i [historikken](../arkiv/historik/solsystemet.md).
 
 **Før det:** Saturn S3b (formen på Mimas, Tethys, Dione og Rhea), Saturn S3 (Enceladus' form), Mars ekstra 2 (stenene), Mars ekstra 1 (Nordpolen), Pluto MP4 (Merkur og Pluto er færdige), turen ned til Venera 13, Merkur MP1-MP2, Pluto MP3, Venus V1-V5, feedbacken fra prøven 16. november, overblikket trin 1-4, G1 trin 1-3 (måleren, frigivelsen og Stå på Mars lettere på tablet), Uranus og Neptun og Jupiter. Se [historikken](../arkiv/historik/solsystemet.md).

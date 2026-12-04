@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 2. december 2026 (den røde test `venus`).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 4. december 2026 (Wow W1 Tyngdebølger).*
 
-**Senest lavet (2. december 2026): Den røde test `venus` er rettet** (orkestratorens go). Testen var skrøbelig, ikke fysikken: Venus' bane er lidt elliptisk, så punktet under Solen flytter sig 3,064-3,106° pr. døgn, og testen tillod kun ±0,02 om 3,08 fra dagens dato (rød nær perihel, december 2026). Nu ±0,035, og det præcise tal tjekkes mod `js/data/venus.js` og over et helt Venus-år. Se [erfaringer/venus.md](../erfaringer/venus.md).
+**Senest lavet (4. december 2026): Wow W1 Tyngdebølger** (orkestratorens go, [plan-wow.md](../plan-wow.md)). Bølgetoppene lyser blågrønt (kun bølgen, ikke brøndene) og kan følges ud over dugen. Ved sammensmeltningen kommer et kraftigere glimt og én lys ring, der løber ud med lysets fart og rammer detektoren, når armene trækkes mest (et lille glimt ved detektoren). Kameraet står lavere og lidt foran midten, så grafen ikke dækker dugen på tabletten. "Ærligt talt" siger nu, at farverne og glimtet kun er tegnet, og at sammensmeltningen ikke lyser. `gitterDug.opdater(højde, lys)` i `js/kosmos/faelles.js` har fået den frivillige `lys`, og testen `kosmos` har fem nye tjek. Venter på jeres prøve (se "Ikke afprøvet").
 
 **Jeres beslutning (18. november 2026, jeres ønske via orkestratoren):** Mars gøres færdig nu, før Månen og ønskerne fra 17. november. Først rettelsen ovenfor, så "Mars ekstra" med et go pr. del: 1) Nordpolen tæt på (M7b-pol), 2) sten og terræn i Stå på Mars (M8c del 3), 3) Curiosity som 3D-model (M8c del 2) og 4) lyset (L2, kræver en session på jeres pc). Planen og en prompt pr. del står i [prompt-mars-ekstra.md](../prompt-mars-ekstra.md).
 

@@ -19,7 +19,7 @@ export default {
   ikon: '〰️',
   undertitel: 'Bølger i selve rumtiden',
   citat: 'reitze',
-  kamera: { retning: [0.15, 0.55, 1], radius: 18 },
+  kamera: { retning: [0.15, 0.42, 1], radius: 18, mål: [0, -1.5, 2.5] }, // lavt og lidt foran midten, så dugen ikke gemmer sig bag grafen
   tal: [
     ['Forudsagt', 'Einstein, 1916'],
     ['Første direkte måling', '14. september 2015'],
@@ -46,7 +46,8 @@ export default {
     ],
     videre: [gå('kosmos:kilonova', 'Kilonova'), gå('kosmos:sorthul', 'Sort hul'), gå('kosmos:rumtid', 'Rumtid')],
     nørd: '<p><b>Den første måling</b> (14. september 2015) kom fra to sorte huller, der smeltede sammen 1,3 milliarder lysår væk. Bølgerne havde været undervejs, siden livet på Jorden mest bestod af encellede organismer. På 0,2 sekunder blev 3 gange Solens masse lavet om til tyngdebølger (E = mc²). I det øjeblik var det mere kraftfuldt end alle stjerner i det synlige univers tilsammen.</p>',
-    ærligt: '<p>Bølgerne er tegnet enormt store. Og rumtiden har fire dimensioner (tre i rummet og én i tiden), så en flad dug er kun en tegning af en lille del af det.</p>',
+    ærligt: `<p>Bølgerne er tegnet enormt store. Og rumtiden har fire dimensioner (tre i rummet og én i tiden), så en flad dug er kun en tegning af en lille del af det.</p>
+      <p>Tyngdebølger kan ikke ses. De lyse bølgetoppe, ringen og glimtet er kun tegnet, så du kan se, hvor bølgerne er. Den lyse ring er den stærkeste bølge, den fra selve sammensmeltningen. To sorte huller, der smelter sammen, sender efter alt at dømme intet lys ud.</p>`,
   },
 
   lav(gruppe, { effekter, lyd, fase, overlag }) {
@@ -89,6 +90,7 @@ export default {
     let smeltet = Infinity; // hvornår de smeltede sammen
     let trin = 0;
     let chirpet = false;
+    let ramt = false; // om ringen fra sammensmeltningen har ramt detektoren
     let φSlut = 0;
 
     // Omløbsvinkel og afstand på tidspunktet tid. Efter start skrumper banen (Peters' formel).
@@ -113,6 +115,7 @@ export default {
 
     // Dugens højde: fordybninger under de sorte huller + bølger, der breder sig ud med lysets fart
     const brønde = [];
+    let bølgeNu = 0, rNu = 0; // bølgens del af højden i det punkt, højde() sidst regnede (bruges af lys())
     const højde = (x, z) => {
       let y = 0;
       for (const b of brønde) {
@@ -120,11 +123,23 @@ export default {
         y -= b.dybde / Math.sqrt(1 + d2 / (b.bredde * b.bredde));
       }
       const r = Math.hypot(x, z);
+      rNu = r;
+      bølgeNu = 0;
       if (r > 1.5) {
         const k = kilde(T - r / C);
-        if (k.styrke > 0.001) y += k.styrke * Math.min(1, (r - 1.5) / 3) * (10 / (10 + r)) * Math.cos(2 * Math.atan2(z, x) - 2 * k.φ);
+        if (k.styrke > 0.001) bølgeNu = k.styrke * Math.min(1, (r - 1.5) / 3) * (10 / (10 + r)) * Math.cos(2 * Math.atan2(z, x) - 2 * k.φ);
       }
-      return y;
+      return y + bølgeNu;
+    };
+    // Bølgetoppene lyser (kun bølgen, ikke brøndene), og efter sammensmeltningen lyser fronten af den stærkeste bølge
+    // som en ring, der farer ud over dugen med lysets fart.
+    const lys = () => {
+      let l = 1.5 * Math.max(0, bølgeNu) * Math.sqrt((10 + rNu) / 12); // bølgerne langt ude lyser også
+      if (T > smeltet) {
+        const d = (rNu - C * (T - smeltet)) / 1.3;
+        if (d > -4 && d < 4) l += 0.95 * Math.exp(-d * d);
+      }
+      return l;
     };
 
     function nulstil() {
@@ -133,13 +148,14 @@ export default {
       smeltet = Infinity;
       trin = 0;
       chirpet = false;
+      ramt = false;
       nytHul.visible = false;
       for (const h of huller) h.visible = true;
       graf.nulstil();
       fase(null);
     }
 
-    return {
+    const fænomen = {
       styring: [
         {
           tekst: '▶ Lad dem smelte sammen', handling: () => {
@@ -173,7 +189,8 @@ export default {
             trin = 2;
             for (const h of huller) h.visible = false;
             nytHul.visible = true;
-            effekter.glimt(new THREE.Vector3(0, -3, 0), 12, new THREE.Color(2.2, 1.8, 2.8), 1);
+            effekter.glimt(new THREE.Vector3(0, -4, 0), 20, new THREE.Color(2.4, 2.2, 3), 1.3);
+            effekter.glimt(new THREE.Vector3(0, -4, 0), 8, new THREE.Color(3, 3, 3), 0.5);
             fase('De smelter sammen', 'På en brøkdel af et sekund bliver de til ét større sort hul. Rumtiden "ringer" som en klokke, man har slået på, og falder så til ro.', [2, 3]);
           }
         } else {
@@ -185,7 +202,7 @@ export default {
             fase('Bølgerne rejser videre', 'De farer ud i universet med lysets fart. Når de når Jorden, er de så svage, at LIGOs 4 km lange arme kun bliver ændret mindre end en hundrededel af en protons bredde.', [3, 3]);
           }
         }
-        dug.opdater(højde);
+        dug.opdater(højde, lys);
 
         // Detektoren bliver strakt i den ene retning og presset i den anden
         const k = kilde(T - tilDetektor / C);
@@ -195,9 +212,26 @@ export default {
         spejlX.position.set(5 * armX.scale.x, 0, 0);
         spejlZ.position.set(0, 0, -5 * armZ.scale.z);
         detektor.position.y = højde(DETEKTOR.x, DETEKTOR.z) + 0.4;
+        laser.scale.setScalar(1.4 * (1 + 1.2 * Math.abs(h)));
+        if (!ramt && T - smeltet > tilDetektor / C) {
+          ramt = true; // ringen når detektoren: armene trækkes mest lige nu
+          if (detektor.visible) effekter.glimt(detektor.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(1.5, 0.3, -1.5)), 6, new THREE.Color(2.6, 1.6, 0.8), 0.8);
+        }
         graf.tilføj(Math.max(-1, Math.min(1, h * 1.4)));
         graf.tegn();
       },
+      // Kun til tests og skærmbilleder (?test): spol frem i skridt på 1/60 sekund
+      test: {
+        spol: (sek) => { for (let i = 0; i < Math.round(sek * 60); i++) fænomen.opdater(1 / 60); },
+        tilstand: () => ({ trin, T, ramt, tilSammen: start < Infinity ? start + SLUT - T : null, tilDetektor: tilDetektor / C }),
+        // Det stærkeste lys i bølgetoppene og ringen lige nu (0 = intet, 1 = helt lyst), målt i et gitter over dugen
+        lysMaks: () => {
+          let m = 0;
+          for (let x = -24; x <= 24; x += 0.5) for (let z = -24; z <= 24; z += 0.5) { højde(x, z); m = Math.max(m, Math.min(1, lys())); }
+          return m;
+        },
+      },
     };
+    return fænomen;
   },
 };

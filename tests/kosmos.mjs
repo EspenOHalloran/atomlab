@@ -165,6 +165,23 @@ for (const [navn, vp] of [['tablet', { width: 800, height: 1280 }], ['telefon', 
   tjek(`${navn} på højkant: Styr-boksen er foldet sammen og kan foldes ud`, foldet && await side.evaluate(() => window.atomlabTest.kosmos.styrÅben()));
   await side.context().close();
 }
+// Tyngdebølger (W1 i docs/plan-wow.md): bølgetoppene lyser, ringen fra sammensmeltningen rammer detektoren, og "Forfra" nulstiller
+await page.evaluate(() => { window.atomlabTest.kosmos.vælg('tyngdebolger'); window.atomlabTest.kosmos.sætTid('pause'); });
+const tb = (kode) => page.evaluate(kode);
+const lysFør = await tb(() => window.atomlabTest.kosmos.fænomen().lysMaks());
+await tb(() => { window.atomlabTest.kosmos.trykPå('Lad dem smelte sammen'); window.atomlabTest.kosmos.sætTid('pause'); });
+const tbFør = await tb(() => { const f = window.atomlabTest.kosmos.fænomen(); f.spol(f.tilstand().tilSammen - 0.3); return { ...f.tilstand(), lys: f.lysMaks() }; });
+tjek('tyngdebølger: bølgetoppene lyser lidt før starten og mere lige før sammensmeltningen', lysFør > 0.1 && tbFør.lys > lysFør && tbFør.trin === 1, JSON.stringify([lysFør, tbFør]));
+const tbEfter = await tb(() => { const f = window.atomlabTest.kosmos.fænomen(); f.spol(0.3 + f.tilstand().tilDetektor / 2); return { ...f.tilstand(), lys: f.lysMaks() }; });
+tjek('tyngdebølger: efter sammensmeltningen lyser ringen helt, og den har ikke nået detektoren endnu', tbEfter.trin === 2 && tbEfter.lys > 0.9 && !tbEfter.ramt, JSON.stringify(tbEfter));
+const tbRamt = await tb(() => { const f = window.atomlabTest.kosmos.fænomen(); f.spol(f.tilstand().tilDetektor / 2 + 0.1); return f.tilstand().ramt; });
+tjek("tyngdebølger: ringen rammer detektoren", tbRamt === true);
+await tb(() => { window.atomlabTest.kosmos.trykPå('Forfra'); window.atomlabTest.kosmos.sætTid('pause'); });
+const tbForfra = await tb(() => window.atomlabTest.kosmos.fænomen().tilstand());
+tjek('tyngdebølger: "Forfra" starter forfra', tbForfra.trin === 0 && !tbForfra.ramt && tbForfra.tilSammen === null, JSON.stringify(tbForfra));
+tjek('tyngdebølger: "Ærligt talt" siger, at bølgerne er tegnet store, og at sammensmeltningen ikke lyser',
+  await tb(() => { const t = document.querySelector('#kosmosTekst')?.textContent ?? ''; return /tegnet enormt store/.test(t) && /intet lys/.test(t); }));
+await tb(() => window.atomlabTest.kosmos.sætTid('spil'));
 console.log('objekter pr. fænomen', JSON.stringify(objekter));
 console.log(fejl.length ? 'Konsol: ' + fejl.join(' | ') : 'Konsol: ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);

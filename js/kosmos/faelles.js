@@ -150,18 +150,22 @@ export function gitterDug(størrelse = 60, linjer = 41, punkterPrLinje = 120) {
   mesh.frustumCulled = false;
   const grund = new THREE.Color(0.12, 0.38, 0.9);
   const dyb = new THREE.Color(0.75, 0.35, 1.6);
+  const top = new THREE.Color(0.75, 1.5, 1.9); // lyse bølgetoppe (kun når lys er givet)
   const c = new THREE.Color();
   return {
     mesh,
-    // højde(x, z) giver dugens højde (negativ = en fordybning)
-    opdater(højde) {
+    // højde(x, z) giver dugens højde (negativ = en fordybning).
+    // lys(x, z) (frivillig, kaldes lige efter højde for samme punkt) giver 0-1: hvor meget punktet lyser som en bølgetop.
+    opdater(højde, lys) {
       const p = geo.attributes.position.array;
       const f = geo.attributes.color.array;
       for (let i = 0; i < p.length; i += 3) {
         const y = højde(p[i], p[i + 2]);
         p[i + 1] = y;
         const kant = 1 - Math.min(1, Math.hypot(p[i], p[i + 2]) / halv) ** 2; // svagere ude ved kanten
-        c.copy(grund).lerp(dyb, Math.min(1, Math.abs(y) / 6)).multiplyScalar(0.35 + 0.9 * kant);
+        c.copy(grund).lerp(dyb, Math.min(1, Math.abs(y) / 6));
+        if (lys) c.lerp(top, Math.min(1, lys(p[i], p[i + 2])));
+        c.multiplyScalar(0.35 + 0.9 * kant);
         f[i] = c.r; f[i + 1] = c.g; f[i + 2] = c.b;
       }
       geo.attributes.position.needsUpdate = true;
