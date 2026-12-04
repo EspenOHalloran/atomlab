@@ -181,6 +181,20 @@ const tbForfra = await tb(() => window.atomlabTest.kosmos.fænomen().tilstand())
 tjek('tyngdebølger: "Forfra" starter forfra', tbForfra.trin === 0 && !tbForfra.ramt && tbForfra.tilSammen === null, JSON.stringify(tbForfra));
 tjek('tyngdebølger: "Ærligt talt" siger, at bølgerne er tegnet store, og at sammensmeltningen ikke lyser',
   await tb(() => { const t = document.querySelector('#kosmosTekst')?.textContent ?? ''; return /tegnet enormt store/.test(t) && /intet lys/.test(t); }));
+// Kilonova (W4 i docs/plan-wow.md): blåt stof mod polerne, rødt i et bælte om ækvator, guldglimt og hvert navn én gang
+await tb(() => { window.atomlabTest.kosmos.vælg('kilonova'); window.atomlabTest.kosmos.trykPå('Lad dem støde sammen'); window.atomlabTest.kosmos.sætTid('pause'); });
+const kn = await tb(() => { const f = window.atomlabTest.kosmos.fænomen(); f.spol(7 + 4); return f.tilstand(); });
+tjek('kilonova: efter sammenstødet ligger det blå stof mod polerne og det røde om ækvator', kn.fase >= 3 && kn.blåt.y > 2 * kn.rødt.y, JSON.stringify(kn));
+const mættet = ([r, g, b]) => Math.min(r, g, b) < 0.5 * Math.max(r, g, b);
+tjek('kilonova: det blå er blåt og det røde rødt (ikke hvidt)', kn.blåt.farve[2] > kn.blåt.farve[0] && kn.rødt.farve[0] > kn.rødt.farve[2] && mættet(kn.blåt.farve) && mættet(kn.rødt.farve), JSON.stringify([kn.blåt.farve, kn.rødt.farve]));
+tjek('kilonova: guldglimtene funkler', kn.glimt && kn.guldMaks > 1.5, kn.guldMaks);
+const kn2 = await tb(() => { const f = window.atomlabTest.kosmos.fænomen(); f.spol(8); return f.tilstand(); });
+tjek('kilonova: hvert grundstof får sit navn én gang, og det blå bliver rødere', kn2.navne === 6 && kn2.blåt.farve[0] / kn2.blåt.farve[2] > kn.blåt.farve[0] / kn.blåt.farve[2], JSON.stringify(kn2));
+await tb(() => { window.atomlabTest.kosmos.trykPå('Forfra'); window.atomlabTest.kosmos.sætTid('pause'); });
+const knForfra = await tb(() => window.atomlabTest.kosmos.fænomen().tilstand());
+tjek('kilonova: "Forfra" starter forfra', knForfra.fase === 0 && !knForfra.sky && !knForfra.glimt, JSON.stringify(knForfra));
+tjek('kilonova: "Ærligt talt" siger, at farverne er tegnet tydeligere og forklaringen diskuteres',
+  await tb(() => { const t = document.querySelector('#kosmosTekst')?.textContent ?? ''; return /tegnet tydeligere/.test(t) && /mest udbredte forklaring/.test(t); }));
 await tb(() => window.atomlabTest.kosmos.sætTid('spil'));
 console.log('objekter pr. fænomen', JSON.stringify(objekter));
 console.log(fejl.length ? 'Konsol: ' + fejl.join(' | ') : 'Konsol: ingen fejl');
