@@ -2,6 +2,11 @@
 
 Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 3. december 2026 (efter T2):
 
+Flyttet 4. december 2026 (efter Wow W2):
+
+**T2 "Dalen" (3. december 2026, Opus høj, koden i [kode/kvante-2.md](../kode/kvante-2.md)):** Skyderen "Skyens størrelse" nederst i venstre panel klemmer skyen på det nederste trin eller breder den ud. Imens toner strengen og lyset ud, kameraet går tæt på atomet og trappen, og måleren "Elektronens energi" står ved siden af (til venstre på et bredt billede, øverst på et smalt): kurven E(a) = 13,6 eV · ((a₀/a)² − 2a₀/a) med bunden ved "Trin 1", en prik for skyen lige nu og to søjler (bevægelse op, kernens træk ned). Tæt på bunden falder skyderen på plads (0,053 nm). Alt andet får skyen tilbage til bunden og strengen og lyset frem igen. "Ærligt talt": En klemt sky er ikke et trin, måleren viser energien i gennemsnit. Faktatjek nederst i [faktatjek-toner.md](../fakta-kvantefysik/faktatjek-toner.md). Test `kvante-dal` (9 tjek). Valgene står i planens "Status".
+
+
 **T1 "Strengen og trappen" (3. december 2026, Opus høj, koden i [kode/kvante-2.md](../../kode/kvante-2.md)):** Den tredje scene, "Atomets toner" i listen (uden tur før T3). Bagerst en lysende streng, som en motor ryster: Den regnes som en rigtig streng og svinger sig op ved 1, 2 og 3 buer (tonen falder på plads tæt på), ellers rokker den kun lidt. Forrest hydrogenatomet som en sky af prikker og trappen med trinene i de rigtige forhold (`js/kvante/trappe.js`, som Lys kan genbruge). Lampen med farveskyderen fra rødt ud i ultraviolet (lilla med streger, "kan ikke ses"): Kun 121,6 og 102,6 nm løfter fra trin 1, ellers går lyset igennem og rammer skærmen. Elektronen falder af sig selv via trin 2 og sender lys ud i springets farve (4 → 2 blågrønt, 5 → 2 blåt). Knapperne løfter uden lys, og et tryk på atomet får den til at falde. Én fælles farvefunktion `js/data/lysfarve.js` (bænken bruger den også). Faktatjek i [faktatjek-toner.md](../../fakta-kvantefysik/faktatjek-toner.md) (to nye fælder, bl.a. at cæsium bestemmer sekundet, men ikke er det mest præcise ur: vigtigt for T3's opsamling). Test `kvante-trappe` (11 tjek). Valgene står i planens "Status".
 
 Flyttet 3. december 2026 (efter T1):

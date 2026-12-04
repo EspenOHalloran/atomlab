@@ -418,7 +418,7 @@ export function lavBænk() {
   const glimtPos = new Float32Array(GLIMT_HØJST * 3);
   const glimtFarve = new Float32Array(GLIMT_HØJST * 3);
   const glimtEgen = new Float32Array(GLIMT_HØJST * 3); // prikkens egen farve, som glimtet falmer mod
-  const glimtAlder = new Float32Array(GLIMT_HØJST).fill(GLIMT_TID);
+  const glimtAlder = new Float64Array(GLIMT_HØJST).fill(GLIMT_TID); // Float64: ellers bliver 0,45 aldrig helt 0,45 (k > 0 for evigt)
   glimtGeo.setAttribute('position', new THREE.BufferAttribute(glimtPos, 3).setUsage(THREE.DynamicDrawUsage));
   glimtGeo.setAttribute('color', new THREE.BufferAttribute(glimtFarve, 3).setUsage(THREE.DynamicDrawUsage));
   const glimtMat = new THREE.PointsMaterial({ size: LAV_KVALITET ? 0.42 : 0.36, map: blødTekstur(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
