@@ -23,3 +23,23 @@
 **Spillets egne tider ("Ærligt talt"):** Gasbrænderens flamme går ud over ca. 2,3 s (`GAS_FART` i `js/ild.js`), så man kan se det. Lyset under glasset går ud ca. 3,3 s efter, at glasset er nede (`GLAS_SLUK`): Hvor længe det tager, afhænger af glassets størrelse, og det står allerede i "Ærligt talt".
 
 **Nye fælder** (skrevet i [straom-lys-ild-venus.md](../erfaringer/fakta-faelder/straom-lys-ild-venus.md)): "Gassen går ud næsten med det samme, kun gassen i slangen brænder" (ikke slået op) og "Et brandbælte kan ilden ikke komme over" (gløder kan springe over).
+
+## PR 2: gryden, rådene og kortet "Hvad må man ikke slukke med vand?" (3. december 2026)
+*Lavet af Opus med effort xhigh (en hjælpeagent) og vurderet af Opus i sessionen, før teksterne kom ind. Nogle sider kunne hjælpeagenten ikke åbne fra miljøet (nfpa.org, london-fire.gov.uk, falck.dk, domea.dk, nist.gov): Det, der hviler på dem, bygger på uddrag fra søgninger og er mærket "uddrag".*
+
+| Påstand | Kilde og citat | Resultat |
+|---|---|---|
+| Svaret på "Et låg": "Låget lukker for oxygenet" | Bolius ("Ild i gryden"): "Læg låg på gryden eller panden" | **Rettet** fra "tager oxygenet væk": Låget stopper ny luft, det fjerner ikke oxygenet (S) |
+| Vandets tre dele: vandet synker under olien, koger på et øjeblik, og dampen kaster brændende olie op | W "Boilover": "water ... will sink to the bottom", "expansion of water from liquid to steam". W "Chip pan": "the flaming oil is violently expelled from the container" | OK (S) |
+| Så: "Sluk så for varmen, og lad låget blive på, til gryden er kølet helt af" | Bolius: først låget, så "Sørg for at slukke for varmen". NFPA (uddrag): "Leave the pan covered until it is completely cooled". W "Fire blanket": ilden blussede op, da tæppet blev fjernet efter 17 minutter | **Rettet** fra "til gryden er kold" (RS: ingen dansk kilde nævner låget bagefter) |
+| Kortet i scenen: "Læg et låg på, og sluk for varmen. Flyt ikke gryden, og brug aldrig vand. Er ilden for stor, eller går den ikke ud: Få alle med ud, luk døren, og ring 112." | Bolius: "Du bør ikke flytte på en gryde", "Du må aldrig bruge vand", "red mennesker og dyr ud og ring 112". Falck og Domea (uddrag): luk dørene efter dig. London Fire Brigade (uddrag) fraråder at slukke selv, og Beredskabsstyrelsen ("Utilsigtede boligbrande", 2017): Folk bruger "to til tre minutter" på at finde noget at slukke med | **Rettet:** "Aldrig vand", "Er ilden for stor" (så ingen bruger minutter på at prøve) og "luk døren" kom med (S, døren RS). Brandtæppet nævnes ikke (fælden) |
+| "Hvorfor gør vand det værre?": Olien er flere hundrede grader. 1 liter vand bliver til ca. 1.700 liter damp | Madolie selvantænder ved ca. 400-435 °C (uddrag), stegning 160-180 °C (W "Smoke point"). 1 L vand: 1.697 L efter gasloven og 1.670 L efter damptabellen ved 100 °C. W "Boilover": "by a factor of 1500 or more" | OK (S, temperaturen RS) |
+| Kortet `ildVand`, olie: "Vandet synker ned, koger og kaster den brændende olie op. Læg et låg på." | Som ovenfor | OK (S) |
+| Kortet `ildVand`, strøm: "Vand fra hanen leder strøm. Sluk for strømmen først, hvis du kan." | Bolius ("Sluk en brand i dit elapparat"): "Du må aldrig forsøge at slukke en elbrand med vand, før strømmen er afbrudt". W "Fire triangle": "as water conducts electricity" | **Rettet** til "vand fra hanen": Rent vand leder meget dårligt (Molekyler, fakta-molekyler.md) |
+| Kortet `ildVand`, metal: "Metallet tager oxygenet fra vandet og brænder videre, og hydrogenet, der bliver tilbage, brænder også." Nørd: tørt sand eller et særligt pulver | W "Magnesium": "in water (forming magnesium oxide and hydrogen, which also combusts due to heat)". W "Fire triangle": tørt sand | **Rettet** (tydeligere). Magnesium er det bedste eksempel: Natrium reagerer med vand uden at brænde (S, sandet RS) |
+| En linje om brændende stearin i kortet | Bolius ("9 gode råd til at undgå brand i julen") anbefaler vand til adventskranse og dekorationer | **Ikke med:** Det ville modsige det danske råd |
+| Kernesætningen: "Brænder olien i en gryde, er det låget, der slukker, aldrig vand." | Bolius | OK (S). Brandtæppe og pulverslukker virker også, men er valgt fra (fælden) |
+
+**Ærligt talt** (index.html): Ildkuglen er mindre og langsommere end i virkeligheden, og grydens forreste halvdel er tegnet gennemsigtig.
+
+**Nye fælder** (skrevet i [straom-lys-ild-venus.md](../erfaringer/fakta-faelder/straom-lys-ild-venus.md)): "Brændende stearin er det samme som olie", "Vand leder strøm" (uden "fra hanen") og "Løft låget for at se, om ilden er gået ud".
