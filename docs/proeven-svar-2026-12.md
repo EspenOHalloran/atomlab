@@ -43,3 +43,8 @@
 **Rettelse (venter, Opus):** Trin 5 skal vise det periodiske system (eller knapperne H og He) på tabletten på langs, ellers kan intet barn komme videre. Teksten i panelet er for lille på tabletten (se Åbne punkter).
 **Spørgsmålet efter turen (neutroner):** "Han forstod det fint, ingen tegn på forvirring." Vinket om elektronen ved to tryk på Neutron: ikke svaret. "Næste dags" spørgsmål: ikke stillet.
 **Status:** Prøvet bortset fra trin 5 (fejl). Sporets fil er rettet.
+
+## 2. Kvantefysik forløb 2 "Atomets toner" (T3, turen) med sønnen, tablet
+**Svar (jeres ord, ordret i uddrag):** "Hvilke toner er der tale om? Der starter vi med at være lidt forvirrede. Vi kan heller ikke finde nogle toner, og det er uklart, hvor vi skal trække hen og hvorfra." Trin 2: "'Elektronens bølge er spærret inde af kernens træk' giver ingen mening og lyder som volapyk." "Vi kan heller ikke trække os frem til den rigtige farve. Det er fuldstændigt uklart, hvad der foregår. Hvorfor får lyset atomet til at tage et spring?" "Man er mere forvirret, når det slutter, end når det begynder. Animationen har gang i meget på én gang."
+**Dom (jeres):** Forløbet skal have en **stor ændring**, det er slet ikke pædagogisk nok. Hvis der skal Opus xhigh til for at gøre oplevelsen bedre, så gør vi det.
+**Rettelse (venter, Opus xhigh):** Prompten står i [prompt-kvante-toner-omarbejdning.md](prompt-kvante-toner-omarbejdning.md). Forløb 3 "Gennem bakken" prøves først efter omarbejdningen (eller alene, hvis I vil).
