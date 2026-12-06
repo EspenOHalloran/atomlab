@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 4. december 2026 (Fortælleren).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 6. december 2026 (Ustabile tests).*
 
-**Senest lavet (4. december 2026): Fortælleren, punkt 1** (jeres valg: forslag A, prompt [prompt-fortaeller.md](../prompt-fortaeller.md)). Én fortæller for alle undertekster (`js/beskeder.js`) og Gådernes linje: 16 px (15 på telefonen), en kort glød, når en ny tekst kommer (ingen med "reducer bevægelse"), den står, til noget nyt kommer (højst 30 s), en ny tekst venter, til den forrige er læst (3 s + 1 s pr. 15 tegn), "‹" og "›" henter de seneste fem frem igen ("2 af 3"), og under en tur går teksterne kun til loggen (advarsler og svar på et tryk vises stadig). Gådernes gule kant er blå. Underteksten bliver ikke længere klemt i Kosmos' oversigt på telefonen. Reglen står i stilguiden A1. Punkt 2-4 (PR #602) står i historikken.
+**Senest lavet (6. december 2026): Ustabile tests `stjerneovn-mus`, `stjerneovn` W3, `guide` og `forloeb-plads`** (startet af orkestratoren, jeres go: rettelser før nyt). Alle fejl lå i testene: et kamerafokus, der blev ventet færdigt, før det var startet (ny rodårsag i [rodaarsager-tests.md](../erfaringer/rodaarsager-tests.md) og tjekliste F), et øjeblik fra en fusion af sig selv, faste ventetider i rigtig tid og en undertekst over målet. De fire bestod 12 af 12 kørsler under belastning. Detaljer i [tests-under-belastning.md](../erfaringer/tests-under-belastning.md), som er delt op (de ældste punkter i `tests-under-belastning-okt-nov.md`).
 
 **Næste i grafik (forslag, hver med sit eget go):** (a) og en del af (b) er lavet (se ovenfor). Tilbage: det, jeres måling af Stå på Mars viser, sænkes på touch, og (c) Solens granuler billigere på touch.
 
