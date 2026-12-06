@@ -524,9 +524,11 @@
       </label>
       <details class="graf-boks lag-boks" data-lag="fus-graf">
         <summary><strong>Hvorfor skal det være så varmt?</strong><span class="lag-kort">Se, hvor mange protoner der er hurtige nok.</span></summary>
-        <canvas id="fusGraf" width="520" height="170" aria-label="Graf over protonernes fart og frastødningen"></canvas>
-        <small id="fusGrafTekst"></small>
-        <small class="ærligt">Ærligt talt: I spillet er bakken sat langt ned, så nogle protoner når over. I den rigtige Sol er den flere hundrede gange højere end protonernes gennemsnitlige energi, og ingen når over: De kommer kun igennem med <button class="hvorfor" data-hvorfor="tunnel">tunneleffekten</button>.</small>
+        <div class="graf-indhold">
+          <canvas id="fusGraf" width="520" height="170" aria-label="Graf over protonernes fart og frastødningen"></canvas>
+          <small id="fusGrafTekst"></small>
+          <small class="ærligt">Ærligt talt: I spillet er bakken sat langt ned, så nogle protoner når over. I den rigtige Sol er den flere hundrede gange højere end protonernes gennemsnitlige energi, og ingen når over: De kommer kun igennem med <button class="hvorfor" data-hvorfor="tunnel">tunneleffekten</button>.</small>
+        </div>
       </details>
       <div class="knap-række">
         <button class="knap lille" id="fusTilføj">+ 10 protoner</button>
@@ -539,6 +541,8 @@
       </details>
     </aside>
     <div class="vindue" id="fusionVindue" data-log>
+      <!-- Hullet, ovnen passes ind i (sætVindue i startFusion, js/fusion.js): scenen uden pladsen til "Næste skridt" -->
+      <div class="fusion-hul" id="fusionHul" aria-hidden="true"></div>
       <div class="mission" id="fusMission">
         <div class="mission-top"><span class="mission-mærke">Næste skridt</span><button class="mission-fold" id="fusMissionFold" title="Skjul næste skridt">–</button></div>
         <span class="mission-tekst" id="fusMissionTekst"></span>
