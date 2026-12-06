@@ -1,13 +1,14 @@
 # Orkestratoren: status
 
-*Opdateret 6. december kl. ca. 12:50 UTC af orkestratoren session_01YQoBWMc1HdSK2QuCgmACuQ. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 6. december kl. ca. 18:30 UTC af orkestratoren session_01YQoBWMc1HdSK2QuCgmACuQ. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Orkestrator nu:** session_01YQoBWMc1HdSK2QuCgmACuQ (overtog 6. december kl. 08:50 UTC fra …HpcTCw1SuU8NhMU8a). Intet tjek er bestilt, fordi intet kører.
 - **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
 - **Færdigt 6. december:** "Når atomer mødes" (#612), "Dit første atom" trin 5 ("Kun grafik" skjulte systemet, #613), rodaarsager.md delt op (#614) og de ustabile tests (#615).
-- **Færdigt 6. december (jeres go "go til alle"):** "Atomets toner" omarbejdet (#617), Batteriet større på tablet og telefon (#620), Gådernes lampe uden ryk ved åbningen (#619) og sømmene i Jezeros højdekort (#621, et par svage streger uden for krateret er tilbage). Alle sessioner er arkiveret. **Kører:** intet. Intet tjek er bestilt.
-- **Køen:** intet andet. Resten af Åbne punkter kræver jeres målinger. Køreplanens "M6" er allerede bygget (29. november). Start ikke nyt uden jer. Ugegrænsen har advaret.
+- **Færdigt 6. december:** #617 Atomets toner, #619 Gådernes lampe, #620 Batteriet, #621 Jezero, #627 Reaktoren, #628 Stjerneovnen (plads på tablet/telefon), #629-#630 drejebogen "Land og stå på månerne" (6 trin, L1-L5). **Kører:** intet.
+- **Jeres ønske 6. december: kun ÉN session ad gangen** (ugegrænsen 90 %, nulstilles 10. december kl. 08 UTC).
+- **Køen (jeres ønsker 6. december, kvalitet i top, xhigh):** (1) Måner L1-L5 efter [drejebog-maaner-landing.md](drejebog-maaner-landing.md) (L4 max), start af L1 er bestilt til 10. december kl. 08:15 UTC; (2) asteroidebæltet ([prompt-asteroidebaeltet.md](prompt-asteroidebaeltet.md)); (3) del `erfaringer/kamera-og-layout.md` (20,4 KB, lille).
 - **Næste prøve (jeres):** Batteriet på tablet (#620), `?maal#gaader` på pc og tablet (#619), trin 5 i Dit første atom, "Når atomer mødes", de nye "Atomets toner", forløb 3, gættene, underteksterne og W1-W6.
 - **Venter på jer:** Skal lampens UV i laboratoriet også være grå (den er lilla efter jeres svar 5)? Står i `lige-nu/kvantefysik.md`. Forslaget om gættene (`lige-nu/smaating.md`), som afgøres efter den næste prøve. Mørkt stof, SF3 og nye spor.
 - Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
