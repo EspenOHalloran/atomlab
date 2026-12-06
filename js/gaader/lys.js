@@ -217,6 +217,8 @@ const LYS = {
 // skridt) fra start. Går den tilbage, laves linsen om med touch-shaderen, og det huskes. Shaderne laves på forhånd.
 const LINSE_AFSTAND = 45; // kameraet i linsens rum (M = 0,75, skiven går ud til 15)
 const LINSE_HALV = 16.5; // så meget af linsens rum, billedet viser til hver side
+// Højst så mange sekunder venter lampen på sine shadere (kun med oversættelse i baggrunden). Testene ændrer den.
+export const VENT_LAMPE = { sek: 1 };
 const LAMPE_HALV = 3.2; // flade til hver side i lampens rum (lysene er bygget med radius ca. 3)
 const LINSE_HØJST = LAV_KVALITET ? 320 : 512;
 const LINSE_HYPPIGHED = LAV_KVALITET ? 1 / 30 : 0;
@@ -287,6 +289,8 @@ function lavSortHul() {
   // Linsen (laves om, hvis touch skifter mellem pc'ens og touch' shader)
   let linse = null;
   let fjernet = false;
+  let klar = true; // linsens og lampens shadere er klar (ellers tegnes lampen ikke endnu)
+  let linseNr = 0;
   const varmGeo = new THREE.PlaneGeometry(1, 1);
   function nyLinse() {
     if (linse) { linseScene.remove(linse.flade); linse.fjern(); }
@@ -295,12 +299,24 @@ function lavSortHul() {
     linseScene.add(linse.flade);
     mat.uniforms.tLinse.value = linse.tekstur;
     tilstand.størrelse = 0; // (laget får sin størrelse igen ved næste tegning)
-    // Shaderne på forhånd (målt på A56: 149 ms første gang hullet blev tegnet): linsens to i et lag, lampens i scenen
-    if (!verden.renderer) return;
+    // Shaderne på forhånd (målt på A56: 149 ms første gang hullet blev tegnet): linsens to i et lag, lampens i scenen.
+    // Kan browseren oversætte i baggrunden, tegnes lampen først, når de er klar (højst VENT_LAMPE.sek s). Ellers ventede
+    // hovedtråden på dem i det første billede, hvor lampen ses (Iris Xe 4. december 2026: 5 nye shadere på 93 ms, lige
+    // da Gåderne blev åbnet fra menuen). Uden (fx testbrowseren) tegnes den med det samme som før.
+    const { renderer } = verden;
+    if (!renderer) return;
+    const mit = ++linseNr;
+    const vis = () => { if (mit === linseNr) klar = true; };
+    let mangler = 2;
+    const færdig = () => { if (--mangler === 0) vis(); };
+    if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+      klar = false;
+      setTimeout(vis, VENT_LAMPE.sek * 1000);
+    }
     const iLaget = new THREE.Group();
     for (const m of linse.materialer) iLaget.add(new THREE.Mesh(varmGeo, m));
-    lavShadereFørst(iLaget, () => !fjernet, { mål });
-    lavShadereFørst(flade, () => !fjernet);
+    lavShadereFørst(iLaget, () => !fjernet && mit === linseNr, { mål, færdig });
+    lavShadereFørst(flade, () => !fjernet && mit === linseNr, { færdig });
   }
 
   const tilstand = { størrelse: 0, sidst: -1, tegnet: 0, frys: false, billeder: 0, målTid: 0, retning: new THREE.Vector3() };
@@ -363,6 +379,8 @@ function lavSortHul() {
       // Fladen vender altid mod kameraet
       g.getWorldQuaternion(q).invert();
       flade.quaternion.copy(q).multiply(kamera.quaternion);
+      flade.visible = klar;
+      if (!klar) return; // (shaderne oversættes stadig i baggrunden)
       const px = påSkærmen(kamera, renderer);
       if (!px) return;
       // Touch: skarp, almindelig eller stillbillede efter billeder/s (det måles kun, mens lampen ses, og ikke lige
@@ -401,7 +419,7 @@ function lavSortHul() {
       mål.dispose();
       varmGeo.dispose();
     },
-    test: () => ({ linse: true, størrelse: tilstand.størrelse, tegnet: tilstand.tegnet, frys: tilstand.frys, skarp: touchLinse.skarp, låst: touchLinse.låst, pc: linse.kvalitet === LINSE_PC }),
+    test: () => ({ linse: true, klar, størrelse: tilstand.størrelse, tegnet: tilstand.tegnet, frys: tilstand.frys, skarp: touchLinse.skarp, låst: touchLinse.låst, pc: linse.kvalitet === LINSE_PC }),
   };
 }
 
