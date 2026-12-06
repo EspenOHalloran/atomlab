@@ -11,7 +11,7 @@ s.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text().slice(0, 3
 await s.goto(`${ADRESSE}/?test#solsystem`);
 await s.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'));
 await s.evaluate(() => document.querySelector('#solsystem .kosmos-valg[data-id="mars"]').click());
-await s.waitForFunction(() => atomlabTest.solsystem.fænomen()?.billeder().hentet.kort, null, { timeout: 120000 });
+await s.waitForFunction(() => atomlabTest.solsystem.fænomen()?.billeder?.().hentet.kort, null, { timeout: 120000 });
 const f = (fn, a) => s.evaluate(fn, a);
 await f(() => atomlabTest.paneler.skiftKunGrafik('solsystem', true));
 for (const id of steder) {
