@@ -21,7 +21,22 @@
 #                                              (Mars 2020 Science Investigation CTX DEM Mosaic, F. Calef, PDS 2021, CTX:
 #                                              NASA/JPL-Caltech/MSSS), fylder mellemlaget ud, hvor HiRISE ikke når
 #   Mars/CTX_EZs/Jezero_CTX_BlockAdj_dd.tif    Foto over hele Jezero, ca. 5 m pr. pixel, gråt (CTX: NASA/JPL/MSSS)
+#   mars2020_trn/CTX/DTM_MOLAtopography_DeltaGeoid_20m_Jezero_<F05X|J03X|J21_J22X>_v7pt1_Eqc_latTs0_lon0.tif
+#                                              Tre af CTX-striberne bag JPL's mosaik (USGS, Mars 2020 TRN, 20 m), kun
+#                                              brugt til at fjerne sømmene i JPL's mosaik (se ret_søm nedenfor)
 #   Langt væk ../mars-jezero-hoejde-2k.png (HRSC+MOLA) som ved Gale.
+#
+# Sømmene i JPL's CTX-mosaik (6. december 2026): Mosaikken er sat sammen af striber. Hvor en af USGS' striber møder en
+# stribe, USGS ikke har, ligger der en tynd, lige streg: JPL har ladet højden glide ca. 3-35 m over ca. 500 m (en blød
+# S-kurve, der slutter ca. 200 m før kanten) og har et lille trin ved selve kanten. Tre steder i lag 2: ved F05X' østkant
+# (ca. 77,8° Ø, hen over kraterbunden), J21J22's vestkant (ca. 77,05° Ø) og J03X' vestkant nord for 18,57° N. USGS-striben
+# er ren helt ud til kanten, så ret_søm bruger striben i den sidste km før kanten og løfter JPL's anden side med den målte
+# forskel, der falder blødt til 0 over 8 km. Ved hjælp: python3 lav_landskab.py <ud-mappe> jezero lag2 [orig=mappe] laver
+# kun lag 2's højdekort, højderne i jezero.json og detaljekortene om (fotoene og lag 0 og 1 røres ikke: sømmene ligger
+# mere end 5 km uden for dem). Det kræver HiRISE-højderne (1,8 GB) i orig-mappen eller læst over nettet.
+# Tilbage (ingen USGS-stribe på den anden side): sømmen i det nordvestlige hjørne af lag 2 (ca. 77,0° Ø, 18,57-18,8° N),
+# kanten af et udglattet felt ved ca. 77,1° Ø (18,6-18,75° N), de sidste ca. 600 m af J21J22-sømmen ved lag 2's sydkant
+# og en svag søm syd for F05X (ca. 77,85° Ø, syd for 18,05° N). Ingen af dem ligger i krateret.
 #
 # Detaljekortet til stoppet på flybyen (M8b, resten af M7b): Lag 2 regnes i meter fra nulpunktet, og meterne er en
 # lige skalering af bredde og længde (se Retningerne nedenfor). Derfor er lag 2 også et kort i bredde og længde, og
@@ -91,6 +106,12 @@ KRATERE = {
         'fjern_fil': 'mars-jezero-hoejde-{}.png',
         'dem': 'mars2020_trn/HiRISE/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif',
         'dem2': 'mars2020_trn/CTX/ScienceInvestigationMaps_JPL/M20_JezeroCrater_CTXDEM_20m.tif',
+        # sømmene i dem2 (se øverst): stribe, kanten med sømmen, kun nord for (bredde) eller None
+        'sømme': [
+            ('mars2020_trn/CTX/DTM_MOLAtopography_DeltaGeoid_20m_Jezero_F05X_v7pt1_Eqc_latTs0_lon0.tif', 'øst', None),
+            ('mars2020_trn/CTX/DTM_MOLAtopography_DeltaGeoid_20m_Jezero_J21_J22X_v7pt1_Eqc_latTs0_lon0.tif', 'vest', None),
+            ('mars2020_trn/CTX/DTM_MOLAtopography_DeltaGeoid_20m_Jezero_J03X_v7pt1_Eqc_latTs0_lon0.tif', 'vest', 18.57),
+        ],
         'foto': 'mars2020_trn/HiRISE/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first.tif',
         'ctx': 'Mars/CTX_EZs/Jezero_CTX_BlockAdj_dd.tif',
     },
@@ -168,6 +189,76 @@ def fyld(fin, grov):
     v = np.clip(afstand / max(8, fin.shape[0] * 0.03), 0, 1)
     v = v * v * (3 - 2 * v)
     return np.where(mangler, grov, v * fin + (1 - v) * np.where(mangler, 0, grov))
+
+
+def glat(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def ret_søm(J, S, side, px, rækker=None):
+    # Fjerner JPL's søm ved den ene kant af en USGS-stribe (se øverst). J: JPL's mosaik, S: striben, begge i samme gitter
+    # (nord øverst, NaN uden data). side: 'øst' eller 'vest', den kant af S, hvor sømmen er. rækker: de rækker, der må
+    # rettes (eller None). Mål i meter regnes om til pixel med px (m pr. pixel).
+    if side == 'vest':
+        J, S = J[:, ::-1], S[:, ::-1]  # så sømmen altid er ved østkanten
+    n = J.shape[0]
+    h = J.copy()
+    bånd, glid = round(1000 / px), round(250 / px)  # S i stedet for J i den sidste km før kanten, J → S over 250 m
+    e = np.full(n, -1)
+    for y in range(n):
+        v = np.flatnonzero(~np.isnan(S[y]))
+        if len(v) >= 200:
+            e[y] = v[-1]
+    # Kun rækker, hvor kanten er stribens lange side (dér flytter den sig ca. 0,1 pixel pr. række, ved hjørnerne meget
+    # mere). Kanten er lidt ujævn, så korte huller lukkes.
+    ep = np.pad(e, 40, mode='edge')
+    ok = e > 0
+    for k in (10, 40):
+        ok &= np.abs(ep[40 + k:40 + k + n] - ep[40 - k:40 - k + n]) <= 0.5 * k + 3
+    if rækker is not None:
+        ok &= rækker
+    ok = ndimage.binary_closing(ok, np.ones(25), border_value=1) & (e > 0)
+    for y in np.flatnonzero(ok):
+        if e[y] < bånd + 6 or e[y] + 14 >= n or np.isnan(S[y, e[y] - bånd - 6:e[y] + 1]).any():
+            ok[y] = False
+    # Forskellen ved kanten: hver side forlænget med en ret linje (S fra de sidste 12 pixel, J fra pixel 2-13 efter kanten,
+    # for JPL's trin ligger i pixel −1 til 1)
+    u, u2 = np.arange(-12, 0), np.arange(2, 14)
+    o = np.full(n, np.nan)
+    for y in np.flatnonzero(ok):
+        a, b = S[y, e[y] + u], J[y, e[y] + u2]
+        if not (np.isnan(a).any() or np.isnan(b).any()):
+            o[y] = np.polyval(np.polyfit(u, a, 1), 0.5) - np.polyval(np.polyfit(u2, b, 1), 0.5)
+    m = ok & ~np.isnan(o)
+    if not m.any():
+        return h[:, ::-1] if side == 'vest' else h
+
+    def langs(s):  # glattet langs kanten
+        return ndimage.gaussian_filter1d(np.where(m, o, 0), s) / np.maximum(ndimage.gaussian_filter1d(m * 1.0, s), 1e-6)
+    o_bred = langs(640 / px)  # falder til 0 over 8 km
+    rest = langs(48 / px) - o_bred  # resten (hvad der skifter over få hundrede meter) falder til 0 over 500 m
+    vægt = glat(ndimage.distance_transform_edt(ok) * px / 1600)  # glider ud over 1,6 km ved enderne
+    print(f'   søm ved {side}kanten: {m.sum()} rækker, forskel {np.median(o[m]):.1f} m (5-95 %: '
+          f'{np.percentile(o[m], 5):.1f} til {np.percentile(o[m], 95):.1f} m)', flush=True)
+    xs = np.arange(n)
+    B = 4  # kort overgang hen over kanten (±B pixel): hver side forlænget med en ret linje og blandet
+    uu = np.arange(-B, B + 1)
+    t = glat((uu + B) / (2.0 * B))
+    for y in np.flatnonzero(vægt > 0):
+        x = e[y]
+        ws = glat((xs - (x - bånd)) / glid) * (xs <= x)
+        ny = np.where(ws > 0, ws * np.nan_to_num(S[y]) + (1 - ws) * J[y], J[y])
+        d = (xs - x) * px
+        ny = np.where(xs > x, J[y] + o_bred[y] * (1 - glat(d / 8000)) + rest[y] * (1 - glat(d / 500)), ny)
+        ls = np.polyval(np.polyfit(u, S[y, x + u], 1), uu)
+        lj = np.polyval(np.polyfit(u2, ny[x + u2], 1), uu)
+        vs = np.where(uu <= 0, S[y, np.minimum(x + uu, n - 1)], ls)
+        vj = np.where(uu >= 2, ny[np.minimum(x + uu, n - 1)], lj)
+        ny[x + uu] = (1 - t) * vs + t * vj
+        h[y] = vægt[y] * ny + (1 - vægt[y]) * J[y]
+    h[np.isnan(J)] = np.nan
+    return h[:, ::-1] if side == 'vest' else h
 
 
 def skaler(a, n):
@@ -283,6 +374,59 @@ def gem_detalje(kid, ref, h2):
     print(f'   detalje i LOKALE: {{ nord: {d_nord:.6f}, syd: {d_syd:.6f}, vest: {d_vest:.6f}, øst: {d_øst:.6f} }}', flush=True)
 
 
+def lag2_højde(K, ref, g3):
+    # Lag 2's højder (16 m): HiRISE, hvor det findes, ellers (Jezero) CTX med sømmene rettet, ellers g3 (lag 3)
+    L = LAG[2]
+    midt2 = (0.0, 0.0)
+    if 'dem2' in K:  # Jezero: CTX (20 m) mellem HiRISE og lag 3
+        ctx = læs(K['dem2'], ref, midt2, L['halv'], L['højde'], Resampling.bilinear)
+        px = 2 * L['halv'] / L['højde']
+        nord = L['halv'] - (np.arange(L['højde']) + 0.5) * px  # rækkernes meter mod nord
+        bredde = ref[0] + np.degrees(nord / R)
+        for fil, side, nord_for in K.get('sømme', []):
+            S = læs(fil, ref, midt2, L['halv'], L['højde'], Resampling.bilinear)
+            ctx = ret_søm(ctx, S, side, px, None if nord_for is None else bredde > nord_for)
+        g3 = fyld(ctx, g3)
+    return fyld(læs(K['dem'], ref, midt2, L['halv'], L['højde'], Resampling.average), g3)
+
+
+def lag3_kort(K, ref):
+    # Lag 3 (stedets kort fra lav_steder.py) og en funktion, der giver et kvadrat af det i lag 2's retninger
+    N, S, V, Ø = K['fjern']
+    mappe = os.path.dirname(os.path.abspath(__file__))
+    h3 = kort_fra_png(os.path.join(mappe, K['fjern_fil'].format('2k')))
+    øv, ns = meter(ref, S, V)
+    øø, nn = meter(ref, N, Ø)
+
+    def h3_ved(midt, halv, n):
+        i = (np.arange(n) + 0.5) / n * 2 * halv - halv
+        e = midt[0] + i
+        no = midt[1] - i
+        xs = (e - øv) / (øø - øv) * h3.shape[1] - 0.5
+        ys = (nn - no) / (nn - ns) * h3.shape[0] - 0.5
+        yy, xx = np.meshgrid(ys, xs, indexing='ij')
+        return ndimage.map_coordinates(h3, [yy, xx], order=1, mode='nearest')
+    return h3, (øv, øø, ns, nn), h3_ved
+
+
+# Kun lag 2's højder om (fx efter at sømmene ved Jezero er rettet), så fotoene og lag 0 og 1 ikke laves om:
+# python3 lav_landskab.py <ud-mappe> jezero lag2 [orig=mappe]. Skriver <krater>-h2.png og -lille.png, højderne i
+# <krater>.json og detaljekortene.
+if 'lag2' in sys.argv[3:]:
+    K = KRATERE[kun]
+    with open(os.path.join(ud, f'{kun}.json')) as fil:
+        data = json.load(fil)
+    ref = tuple(data['ref'])
+    assert ref == K['ref']
+    _, _, h3_ved = lag3_kort(K, ref)
+    h2 = lag2_højde(K, ref, h3_ved((0.0, 0.0), LAG[2]['halv'], LAG[2]['højde']))
+    data['lag']['2']['h'] = gem_højde(h2, f'{kun}-h2')
+    gem_detalje(kun, ref, h2)
+    with open(os.path.join(ud, f'{kun}.json'), 'w') as fil:
+        json.dump(data, fil, ensure_ascii=False, indent=1)
+    sys.exit(0)
+
+
 # Kun detaljekortet ud fra et færdigt lag 2 (<krater>-h2.png og <krater>.json i ud-mappen), fx ved Gale, så de andre
 # lag ikke laves om:  python3 lav_landskab.py <ud-mappe> gale detalje
 if 'detalje' in sys.argv[3:]:
@@ -303,22 +447,10 @@ for kid, K in KRATERE.items():
     print(kid, flush=True)
     data = {'ref': list(ref), 'R': R, 'lag': {}, 'steder': {}}
     # ---- Lag 3: stedets kort fra lav_steder.py (lat/lon-grænser) som et lag i samme retninger ----
-    N, S, V, Ø = K['fjern']
-    mappe = os.path.dirname(os.path.abspath(__file__))
-    h3 = kort_fra_png(os.path.join(mappe, K['fjern_fil'].format('2k')))
-    øv, ns = meter(ref, S, V)
-    øø, nn = meter(ref, N, Ø)
+    # Lag 3 som et kvadrat om nulpunktet (h3_ved, til at fylde huller i lag 2): resample fra lat/lon-kortet
+    h3, (øv, øø, ns, nn), h3_ved = lag3_kort(K, ref)
     data['lag']['3'] = {'højde': K['fjern_fil'], 'øst': [øv, øø], 'nord': [ns, nn], 'h': [HØJDE_MIN, HØJDE_MAX], 'global': True,
                         'foto': f'{kid}-f3.jpg'}
-    # Lag 3 som et kvadrat om nulpunktet (til at fylde huller i lag 2): resample fra lat/lon-kortet
-    def h3_ved(midt, halv, n):
-        i = (np.arange(n) + 0.5) / n * 2 * halv - halv
-        e = midt[0] + i
-        no = midt[1] - i
-        xs = (e - øv) / (øø - øv) * h3.shape[1] - 0.5
-        ys = (nn - no) / (nn - ns) * h3.shape[0] - 0.5
-        yy, xx = np.meshgrid(ys, xs, indexing='ij')
-        return ndimage.map_coordinates(h3, [yy, xx], order=1, mode='nearest')
 
     # Lag 3's foto: CTX over hele stedets kort (huller fyldes med middel og glider ud)
     print(' lag 3 foto', flush=True)
@@ -336,9 +468,7 @@ for kid, K in KRATERE.items():
     L = LAG[2]
     midt2 = (0.0, 0.0)
     g3 = h3_ved(midt2, L['halv'], L['højde'])
-    if 'dem2' in K:  # Jezero: CTX (20 m) mellem HiRISE og lag 3
-        g3 = fyld(læs(K['dem2'], ref, midt2, L['halv'], L['højde'], Resampling.bilinear), g3)
-    h2 = fyld(læs(K['dem'], ref, midt2, L['halv'], L['højde'], Resampling.average), g3)
+    h2 = lag2_højde(K, ref, g3)
     data['lag']['2'] = {'højde': f'{kid}-h2.png', 'foto': f'{kid}-f2.jpg', 'øst': [-L['halv'], L['halv']], 'nord': [-L['halv'], L['halv']],
                         'h': gem_højde(h2, f'{kid}-h2')}
     f2 = læs(K['foto'], ref, midt2, L['halv'], L['foto'], Resampling.average, ingen=0)
