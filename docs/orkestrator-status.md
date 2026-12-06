@@ -1,11 +1,13 @@
 # Orkestratoren: status
 
-*Opdateret 4. december 2026 kl. ca. 22:50 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 6. december kl. ca. 07:40 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Orkestrator nu:** session_01YQoBWHpcTCw1SuU8NhMU8a (startet af jer 4. december kl. 21:04 UTC). Den gamle (…Lo6zWTtpuowgAuhau) er arkiveret.
-- **Natten 4.-5. december er færdig:** Fortælleren punkt 2-4 (#602) og underteksterne, jeres valg A (#603), og `docs/kode/tid.md` er delt op (#604). Intet kører, og der er intet tjek bestilt. Mørkt stof, SF3 og nye spor venter på jer. Tablet-prøverne starter I selv, og den session melder til denne orkestrator.
-- **Venter på jer:** forslaget om gættene ("ikke helt smidigt", under "Venter på jer" i `lige-nu/smaating.md`).
+- **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
+- **Kører:** "Forløb · Dit første atom trin 5 på tabletten" (session_01YQoBWK2A1x6C8AEpkiJ9jV, Opus høj) og "Molekyler · Når atomer mødes: parret og den skjulte elektron" (session_01YQoBWLxV3zMkVs5hwSJ9yy, Opus høj).
+- **Køen:** 1) Kvantefysik "Atomets toner" omarbejdes (`prompt-kvante-toner-omarbejdning.md`, Opus xhigh, skitse først, orkestratoren godkender den forsigtigt). Den starter, når en af de to er færdig. 2) Derefter rettelser fra Åbne punkter (spørg ikke om nye dele). Ikke prøvet endnu: forløb 3, gættene, underteksterne og W1-W6.
+- **Venter på jer:** forslaget om gættene (`lige-nu/smaating.md`), som afgøres efter den næste prøve. Mørkt stof, SF3 og nye spor.
 - Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Næste forslag: tages fra køreplanen og Åbne punkter (spørg først).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
