@@ -350,4 +350,4 @@ Alt fra [fakta-maaner-liv.md](fakta-maaner-liv.md) bruges med dens sikkerhed. **
 5. **Kernesætningen:** A (anbefalet), B eller C.
 6. **Effort:** xhigh på L1, L2, L3 og L5 og max på L4 (anbefalet). Eller max også på L1 (isens overflade og fotoklinometrien).
 
-*Svarene skrives her med "valgt af orkestratoren, kan ændres af jer".*
+**Svarene (valgt af orkestratoren 2026-12-06, kan ændres af jer): "Ja til anbefalingerne (1-6)".** Det betyder: 1) ét forløb i 6 trin, to pr. måne, 2) et nyt fænomen "Stå på månerne" (`staamaaner`) under Saturn ("Forsøg") med knapper ved Europa, Enceladus og Titan, 3) L1 trækker den fælles del af `js/solsystem/landskab.js` ud til `js/solsystem/landskab-kerne.js`, og Mars skal være målt uændret byte for byte. Det er godkendt af orkestratoren, fordi Solsystemet-sporet ikke kører nu, 4) Conamara Chaos, Damascus Sulcus' ende mod Saturn og Vid Flumina ved Ligeia Mare, 5) kernesætning A, 6) effort xhigh til L1, L2, L3 og L5 og max til L4. **Go til L1**, men L1 starter først efter ugenulstillingen 10. december 2026 kl. 08 UTC i en ny session (brugeren er på 90 % af ugegrænsen).
