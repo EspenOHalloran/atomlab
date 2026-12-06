@@ -1213,11 +1213,8 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     for (const [fra, i] of Object.entries(farveLinje.linjer)) i.hidden = !farverFundet.has(Number(fra));
     farveLinje.uv.hidden = !uvSet;
     const el = ny === 'uv' ? farveLinje.uv : ny ? farveLinje.linjer[ny] : null;
-    if (el && !ROLIG) {
-      el.classList.remove('ny');
-      void el.offsetWidth; // (så glimtet starter forfra)
-      el.classList.add('ny');
-    }
+    // Et glimt, når en ny streg (eller ultraviolet) kommer frem (wow-runden, ikke med "reducer bevægelse")
+    if (el && !ROLIG) el.animate?.([{ transform: 'scaleY(1.5)', filter: 'brightness(2.2)' }, { transform: 'none', filter: 'none' }], { duration: 1000, easing: 'ease-out' });
   }
   // Øverst i midten under skiltet. Svarer med den del af scenens højde, linjen dækker (til kameraet).
   function placérFarver() {

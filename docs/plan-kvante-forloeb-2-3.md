@@ -45,6 +45,7 @@
 *Skyd med* (kugle, proton, elektron), *Bakkens tykkelse*, *Bakkens højde* (eller fart), kontakten *Vis bølgen* og *Skyd*/"Forfra". Højre panel: titel, ét tal ("Chance: ca. 1 ud af 20"), højst tre sætninger og højst fire spørgsmål: "Hvordan ved vi det?" (Gamow, Gurney og Condon 1928 og alfahenfald), "Kan jeg gå gennem en væg?" (nej, chancen er alt for lille for store ting), "Hvordan ser man et atom med det?" (tunnelmikroskopet, Binnig og Rohrer 1981) og "Hvor lang tid tager det?" (omstridt, ikke hurtigere end lyset).
 
 ## 3. Forløb 2: "Atomets toner"
+*Turen herunder blev lavet om fra bunden 6. december 2026 efter prøven på tabletten: se "Omarbejdningen" nederst. Scenen og laboratoriet er stadig som beskrevet.*
 **Kernesætningen** (gjort mindre efter E7 punkt 4, **kræver jeres go**, spørgsmål 3): "En bølge, der er spærret inde, kan kun have bestemte former. Derfor har atomet energitrin, og elektronen falder ikke ind i kernen, fordi der ikke er noget trin under det nederste."
 **Det første wow er:** Strengen står næsten stille ved de fleste toner, men ved bestemte toner svinger den pludselig kraftigt med 1, 2 eller 3 buer. Og atomet gør det samme med lys.
 **Noget, man selv finder:** I laboratoriet giver faldet fra trin 4 til 2 et blågrønt lys, og fra 5 til 2 et blåt.
@@ -105,7 +106,7 @@ Op til ca. 15 påstande pr. PR tjekker sessionen selv (`/faktatjek`). Forløb 2 
 
 ## 7. Prøven (tre spørgsmål pr. forløb)
 - **Forløb 3** (uændret fra drejebogen afsnit 7): Hvad gør en kugle ved en bakke, den ikke har fart nok til, og hvad gør en proton? Hvad sker der, når bakken bliver lidt tykkere? Hvorfor kunne Solen ikke lyse uden tunneleffekten?
-- **Forløb 2** (rettet, fordi natrium ikke er et trin mere): Hvorfor kan elektronen i et atom kun have bestemte energier? Hvorfor falder den ikke ind i kernen? Hvorfor sender hydrogen kun bestemte farver ud?
+- **Forløb 2** (skrevet om 6. december 2026 til den nye tur): (1) Hvorfor kan en guitarstreng kun give bestemte toner, og hvad har elektronen til fælles med den? (2) Hvad sker der, når elektronen falder et trin ned, og hvorfor er lyset kun bestemte farver? (3) Hvorfor falder elektronen ikke ind i kernen? Og et spørgsmål, hvor han skal *bruge* det: "Natrium har andre trin end hydrogen. Hvad betyder det for lyset fra natrium?" (andre farver, natrium lyser gult).
 
 ## 8. Prompterne til byggesessionerne
 *Start først, når I har sagt go til planen. Kopiér én ad gangen til en ny session (Opus, effort høj).*
@@ -178,3 +179,20 @@ Op til ca. 15 påstande pr. PR tjekker sessionen selv (`/faktatjek`). Forløb 2 
   - **Trin 3:** Elektronen venter på trin 3, til man trykker ("Ærligt talt" siger det), og det røde fald står 3,5 s, før den falder videre, så Så kommer, mens det røde mærke står der.
   - **Opsamlingen** siger "Trinene er med til at give atomerne deres størrelse" (ikke "giver", fordi Pauli-princippet også er med i større atomer), og `slutTekst` nævner Bohr 1913 og Schrödinger 1926 (ikke Heisenberg, hvis matrixmekanik ikke bruger bølger).
   - **Vejene:** "Leg frit med strengen og trappen", "Se skyerne i 3D" (Værkstedet med "Elektronsky") og "Gennem bakken" (eller kortet "Sker springet på ingen tid?", når bakken er taget).
+
+## Omarbejdningen af turen (6. december 2026)
+*Opus (effort xhigh) efter prøven på tabletten ([proeven-svar-2026-12.md](proeven-svar-2026-12.md), "Kvantefysik forløb 2") og prompten [prompt-kvante-toner-omarbejdning.md](prompt-kvante-toner-omarbejdning.md). Skitsen blev godkendt af orkestratoren samme dag (jeres go 6. december: "du kører bare nu").*
+
+**Kernesætningen (ny):** "Elektronen i et atom er en bølge, der holdes fast, ligesom en guitarstreng. Derfor kan den kun have bestemte energier (trin), og hvert fald ned ad trinene sender lys med én bestemt farve ud." Den gamle sagde det samme med "spærret inde" og "bestemte former", og det var for abstrakt. "Falder ikke ind i kernen" står i trin 5 og i opsamlingen.
+**Det første wow:** knipset (en stor bue, der gløder, og en tone) og farvelinjen, der tændes streg for streg. **Noget, man selv finder:** I laboratoriet løfter synligt lys ikke elektronen fra trin 1, kun ultraviolet.
+
+**Gennemgående:** Hvert trin viser kun sin ting, og lampen, strålen, skærmen og dalens måler er kun i laboratoriet. Hvert træk har en gul ring, hvor man tager fat, og et mål eller en pil, der viser hvorhen. Én handling pr. trin, og billedet kommer før ordet.
+1. **Knips på strengen** (kun strengen mellem to stolper). Intet gæt. Svarer på "hvad er en tone?".
+2. **Find strengens toner** (motoren og skinnen "Langsomt → Hurtigt" med knoppen i ringen). Han finder selv de tre steder, og hvert fund får et mærke på skinnen.
+3. **Elektronens trin** (atomet og trappen og strengen lille over skyen). Elektronen trækkes op til trin 3 og hopper fra trin til trin. Skyen får et lag mere, når strengen får en bue mere (skyen er et snit gennem kernen med farvede lag, så lagene kan ses). Ordet energitrin.
+4. **Lyset fra faldet** (farvelinjen "Lyset fra hydrogen"). Tryk, så elektronen falder (rødt), og træk den op på trin 4 og 5 (blågrønt og blåt). Faldet til trin 1 er en grå, stiplet ring med "ultraviolet: kan ikke ses" uden for linjen.
+5. **Bunden** (kun skyen og kernen). Klem skyen ind mod kernen: Prikkerne ryster mere, og sluppet breder den sig ud igen. Så bærer forklaringen (mere bevægelse, når bølgen klemmes, og trin 1 er den laveste samlede energi).
+
+**Valgt af orkestratoren 2026-12-06, kan ændres af jer:** (a) 5 trin (ikke 6). (b) Den nye kernesætning. (c) Dalen med måleren kun i laboratoriet. Og fire krav: Ultraviolet tegnes ikke lilla i faldet (gråt og stiplet), Gør siger trin 4 og 5, forstørrelsen får et mere præcist tal ("50-100 mio. gange", målt), og trin 5 må ikke være en cirkelslutning.
+**Valgt af sessionen, kan ændres af jer:** Atomet tegnes 1,5 gange større ved trappen og 2,4 gange, når skyen står alene (kameraet kommer ikke tættere). Skyen er et snit med farvede lag i trinet med trappen (i 3D står lagene bag hinanden og kan ikke ses). Elektronen bliver, hvor man slipper den i trin 3, og falder først i trin 4. Lampens ultraviolette lys er stadig lilla (jeres svar 5): Vil I have det gråt også, er det en lille rettelse.
+
