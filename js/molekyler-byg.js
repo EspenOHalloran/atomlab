@@ -1006,6 +1006,8 @@ function opdaterDrej(dt) {
     hjælpM2.multiply(hjælpM.transpose());
     drej.q.setFromRotationMatrix(hjælpM2);
     drej.p0 = drej.liste.map(v);
+    // Retningerne (frie par) drejes med, ellers skubber de bagefter vandet lidt tilbage
+    drej.r0 = drej.liste.map((i) => (form.retninger[i] ?? []).map((x) => [...x.v]));
     drej.c = drej.p0.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(drej.liste.length);
     drej.tid = 0;
   }
@@ -1015,6 +1017,10 @@ function opdaterDrej(dt) {
   drej.liste.forEach((i, k) => {
     hjælpV.subVectors(drej.p0[k], drej.c).applyQuaternion(hjælpQ).add(drej.c);
     hjælpV.toArray(form.pos[i]);
+    (form.retninger[i] ?? []).forEach((x, m) => {
+      const r = drej.r0[k][m];
+      if (r) hjælpV.set(r[0], r[1], r[2]).applyQuaternion(hjælpQ).toArray(x.v);
+    });
   });
   if (t >= 1) slutDrej();
   return true;

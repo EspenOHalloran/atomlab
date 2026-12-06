@@ -30,7 +30,7 @@ export const MØDES = {
         ],
       },
       gør: 'Træk det ene atom hen til det andet.',
-      så: 'De deler deres to elektroner. Begge kerner trækker i de to elektroner mellem dem, og det holder dem sammen. Det er et molekyle: H₂.',
+      så: 'De deler deres to elektroner. Begge kerner trækker i elektronerne mellem dem, og det holder dem sammen. Det er et molekyle: H₂.',
       // B20: det svære bag et spørgsmål (to plus-kerner, der burde skubbe). Ikke "træk og skub er lige store" som grunden
       // (fakta-faelder.md, 29. november 2026): Teksten siger kun, hvad der sker (afstanden 0,74 Å). Ikke "parret" uforklaret
       // (prøven 6. december 2026): "de to elektroner"
