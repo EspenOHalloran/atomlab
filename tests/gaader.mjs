@@ -768,6 +768,27 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await ctx.close();
 }
 
+// Skinnens lampe med det sorte hul (Småting, 6. december 2026): Med oversættelse i baggrunden tegnes lampen først, når
+// linsens shadere er klar (ellers ventede hovedtråden på dem, da Gåderne blev åbnet fra menuen). Som ovenfor lader vi,
+// som om testbrowseren kan, så ventetiden (her 3 s) løber ud.
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '');
+  await page.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const e = verden.renderer.extensions;
+    const har = e.has.bind(e);
+    e.has = (n) => n === 'KHR_parallel_shader_compile' || har(n);
+    (await import('/js/gaader/lys.js')).VENT_LAMPE.sek = 3;
+    location.hash = '#gaader';
+  });
+  await vent(page, () => atomlabTest.gaader.skinne()?.lampe('sorthul'), null, 15000);
+  const før = await page.evaluate(() => atomlabTest.gaader.skinne().lampe('sorthul'));
+  const klar = await vent(page, () => atomlabTest.gaader.skinne().lampe('sorthul').klar, null, 10000);
+  tjek('shaderne på forhånd: skinnens lampe med det sorte hul tegnes ikke, før linsens shadere er klar, og vises så',
+    før?.klar === false && før.tegnet === 0 && klar, JSON.stringify({ før, klar }));
+  await ctx.close();
+}
+
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.join('\n'));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);
