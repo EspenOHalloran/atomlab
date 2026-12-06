@@ -38,7 +38,7 @@ Taget med et script (Playwright, fuld grafik, `?test#batteri`) på pc 1920×940,
 2. **"Næste skridt" siger noget andet end det, man gør:** Under afladningen stod der "Tryk 'Oplad', og lad batteriet helt op", og grafen over spændingsfaldet stod lige under den sætning.
 3. **Forklaringsboksen folder sig ud ved hvert tryk** og fylder halvdelen af højre panel (80 ord).
 4. **På telefonen dækker "Næste skridt" med grafen det meste af batteriet**, og begge paneler står fremme (Batteriet er ikke i `FOLD_LAVT` i `js/paneler.js`), så scenen er 349 px bred.
-5. **På tablet på langs er batteriet ca. 400×220 px**, og skiltene i scenen er for små til at læse.
+5. **På tablet på langs er batteriet ca. 400×220 px**, og skiltene i scenen er for små til at læse. **Lavet 6. december 2026** (`pasBatteri`, skiltene vokser, bjælken på tablet på langs, se [lige-nu/batteriet.md](lige-nu/batteriet.md)). Det samme gælder "Næste skridt" med grafen på telefonen (fund 4).
 6. **Køen kan ikke ses i 3D:** En ion lander på en tilfældig ledig plads, så det eneste, der viser køen, er den lilla tone i elektrolytten og grafen. Og tonen siger "Få Li⁺" ved metaloxidet, lige der hvor køen står (se afsnit 4).
 7. **Ved 0 % står "Faldet: 0,00 V"**, mens tonen stadig viser køen: Klemspændingen holdes på 3,0 V, når batteriet er tomt. SF3 retter det (afsnit 6).
 8. "Mange Li⁺" står lige ved "Skillevæg", lampens skær dækker skiltet "Lampe", og belønningen står oven i scenen under afladningen.
