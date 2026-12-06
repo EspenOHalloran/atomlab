@@ -122,6 +122,64 @@ const del = await page.evaluate(() => ({
   synlige: [...document.querySelectorAll('[data-reaktor-del]')].filter((e) => !e.classList.contains('skjult')).length,
 }));
 tjek('Reaktoren har stadig en valgt del efter Kosmos', del.valgt.length === 1 && del.synlige >= 1, JSON.stringify(del));
+
+// Mere plads på tablet og telefon (6. december 2026, som Batteriet i PR #620): Kameraet passer kernen og brændslet ind i
+// hullet under eller ved siden af "Næste skridt" (pasReaktor), skiltene på stumperne vokser på små skærme, og på tablet
+// på langs står knapperne i en bjælke under scenen
+{
+  const mål = {};
+  for (const [navn, w, h] of [['pc', 1280, 800], ['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
+    const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: navn !== 'pc', isMobile: navn !== 'pc' })).newPage();
+    p.on('pageerror', (e) => fejl.push(`${navn} pageerror: ${e.message}`));
+    await p.goto(`${ADRESSE}/?test#reaktor`, { waitUntil: 'commit' });
+    await p.evaluate(() => localStorage.setItem('atomlabGuide', JSON.stringify({ 'reaktor-kerne': 1, 'reaktor-kæde': 1 })));
+    await p.reload({ waitUntil: 'commit' });
+    await p.waitForFunction(() => window.atomlabTest?.reaktor && document.querySelector('#reaktor:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    const foldet = await p.evaluate(() => document.getElementById('reaktor').classList.contains('skjul-højre'));
+    // Del 1: skyd, til kernen spalter (1 ud af 7 bliver fanget), og mål, mens stumperne flyver ud
+    let del1 = null;
+    for (let i = 0; i < 6 && !del1?.skrift; i++) {
+      await p.click('#reaktorIgen');
+      await p.click('#reaktorSkyd');
+      for (let j = 0; j < 40 && !del1?.skrift; j++) del1 = await p.evaluate(() => { atomlabTest.reaktor.spol(0.1); return atomlabTest.reaktor.plads(); });
+    }
+    await p.evaluate(() => atomlabTest.reaktor.spol(1));
+    del1 = { ...await p.evaluate(() => atomlabTest.reaktor.plads()), skrift: del1?.skrift };
+    // Del 2: kædereaktionen kører, så grafen står i "Næste skridt"
+    await p.click('#reaktor .del-knap[data-del="kæde"]');
+    await p.waitForTimeout(800);
+    await p.click('#reaktorStart');
+    await p.evaluate(() => atomlabTest.reaktor.spol(3));
+    await p.waitForTimeout(1000);
+    const del2 = await p.evaluate(() => ({ ...atomlabTest.reaktor.plads(), graf: !document.getElementById('reaktorHud').classList.contains('skjult') }));
+    const inde = (m) => m.kasse[0] >= m.hul[0] - 2 && m.kasse[2] <= m.hul[2] + 2 && m.kasse[1] >= m.hul[1] - 2 && m.kasse[3] <= m.hul[3] + 2;
+    mål[navn] = { del1, del2, foldet, inde: inde(del1) && inde(del2) };
+    if (navn === 'tablet-langs') {
+      // Knapperne står i en bjælke under scenen, og fanen folder bjælken væk (scenen bliver højere)
+      mål.bjælke = await p.evaluate(() => ({ under: document.querySelector('#reaktor > .venstre-panel').getBoundingClientRect().top >= document.getElementById('reaktorVindue').getBoundingClientRect().bottom - 1, før: document.getElementById('reaktorVindue').getBoundingClientRect().height }));
+      await p.click('#reaktor .panel-fane.venstre');
+      await p.waitForTimeout(800);
+      mål.bjælke.efter = await p.evaluate(() => ({ væk: !document.querySelector('#reaktor > .venstre-panel').offsetParent, højde: document.getElementById('reaktorVindue').getBoundingClientRect().height }));
+      await p.click('#reaktor .panel-fane.venstre');
+      // Tabletten drejes: brændslet passes ind i den nye scene
+      await p.setViewportSize({ width: 768, height: 1024 });
+      await p.waitForTimeout(1500);
+      mål.drejet = await p.evaluate(() => atomlabTest.reaktor.plads());
+    }
+    await p.context().close();
+  }
+  const alle = Object.entries(mål).filter(([, m]) => m.del1);
+  const vis = (felt) => alle.map(([n, m]) => `${n} ${JSON.stringify(m[felt])}`).join(' ');
+  tjek('plads: tablet på langs: brændslet er mindst 500 px bredt (før 399)', mål['tablet-langs'].del2.bredde >= 500, JSON.stringify(mål['tablet-langs'].del2));
+  tjek('plads: skiltene på stumperne er mindst 12,5 px høje i alle størrelser', alle.every(([, m]) => m.del1.skrift >= 12.5), alle.map(([n, m]) => `${n} ${m.del1.skrift}`).join(', '));
+  tjek('plads: kernen og brændslet står inden for scenen i alle størrelser', alle.every(([, m]) => m.inde), vis('del1') + ' ' + vis('del2'));
+  tjek('plads: "Næste skridt" dækker hverken kernen eller brændslet (med grafen) i nogen størrelse', alle.every(([, m]) => m.del1.missionDækker === 0 && m.del2.missionDækker === 0 && m.del2.graf), alle.map(([n, m]) => `${n} ${m.del1.missionDækker}/${m.del2.missionDækker} ${m.del2.graf}`).join(', '));
+  tjek('plads: tablet på langs: knapperne står i en bjælke under scenen, og fanen folder den væk', mål.bjælke.under && mål.bjælke.efter.væk && mål.bjælke.efter.højde > mål.bjælke.før + 80, JSON.stringify(mål.bjælke));
+  const d = mål.drejet;
+  tjek('plads: tabletten drejet: brændslet passes ind i den nye scene', d.kasse[0] >= d.hul[0] - 2 && d.kasse[2] <= d.hul[2] + 2 && d.bredde >= 600, JSON.stringify(d));
+  tjek('plads: telefon på langs: højre panel er foldet første gang', mål['tlf-langs'].foldet && !mål['tablet-langs'].foldet, `${mål['tlf-langs'].foldet} ${mål['tablet-langs'].foldet}`);
+}
 await b.close();
 console.log('\nKonsol:', fejl.length ? fejl.join('\n') : 'ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);
