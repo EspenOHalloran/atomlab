@@ -41,3 +41,5 @@
 **Svar (jeres ord):** Sønnen gik i stå i **trin 5** ("Tryk på H eller He"): hverken han eller faren kunne se, hvad der skulle trykkes på, det periodiske system manglede. Resten virkede fint: trin 2, gættet, de to neutroner og elektronen. Faren: "teksten er lidt lille, og noget af den kan overses."
 **Set på billederne:** Spørgsmålet står over svarene (trin 2), og "Dit gæt: En elektron. Ja." står foran svaret (rettelsen fra #602 virker). Trin 5 viser kun teksten og atomet, intet H/He at trykke på.
 **Rettelse (venter, Opus):** Trin 5 skal vise det periodiske system (eller knapperne H og He) på tabletten på langs, ellers kan intet barn komme videre. Teksten i panelet er for lille på tabletten (se Åbne punkter).
+**Spørgsmålet efter turen (neutroner):** "Han forstod det fint, ingen tegn på forvirring." Vinket om elektronen ved to tryk på Neutron: ikke svaret. "Næste dags" spørgsmål: ikke stillet.
+**Status:** Prøvet bortset fra trin 5 (fejl). Sporets fil er rettet.

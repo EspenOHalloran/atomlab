@@ -6,7 +6,7 @@
 - **Scenen afslørede svaret:** Under gættet "Hvor mange når ned?" kørte bygen "Uden Einstein", så man så myonerne gå i stykker foroven, før man havde gættet. Nu står bygen øverst med urene på 0, til man har gættet (eller trykket "Næste ›"), og først så falder den (`sc3.gæt` i `js/kosmos/tidhvorfor.js`). Teksterne og fysikken er ikke ændret.
 - Testen `tid-forloeb2` tjekker, at bygen venter under gættet. Set på 844×390 og 768×1024 (gæt og Så, linjen ruller ikke).
 
-**Status "prøve"** (venter på prøven med sønnen, [guide-proeven.md](../guide-proeven.md)): **"Dit første atom"**. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
+**Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker, men **trin 5 viser ikke H og He** (sønnen gik i stå, se Åbne punkter og [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)). Venter på en rettelse og en ny prøve af trin 5. Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
 **Næste:** Prøven med sønnen. Bagefter i en ny session: *"Her er prøven fra i aften: …"* (Opus, medium). Der må bygges videre imens: Klodsen findes nu, så Liv, Molekyler og Tid kan få deres forløb i deres egne spor. I dette spor er det næste Serie 2 nr. 5 (byggeklodserne og budgettet for panelerne), som først skal have en kort plan, når Serie 1 er prøvet.
 **Prøven 28. november 2026:** "Dit første atom" virker. Begge rettelser er lavet samme dag (se [historikken](../arkiv/historik/forloeb.md)).
