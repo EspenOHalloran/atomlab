@@ -2414,9 +2414,11 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .ordforklaring.skjult { display: none; }
 
 /* ---------- Vis eller skjul panelerne (js/paneler.js) ---------- */
-.skærm.skjul-venstre > .venstre-panel, #vaerksted.skjul-venstre > #byggepanel,
-.skærm.skjul-højre > .højre-panel, #vaerksted.skjul-højre > #infopanel,
-.skærm.kun-grafik > .side-panel, #vaerksted.kun-grafik > .panel { display: none; }
+/* Ikke det, et forløb viser (.fl-vis): "Kun grafik" huskes, og knappen er skjult under turen, så fx det lille periodiske
+   system i "Dit første atom" trin 5 ellers var væk (jeres prøve på tabletten 6. december 2026) */
+.skærm.skjul-venstre > .venstre-panel:not(.fl-vis), #vaerksted.skjul-venstre > #byggepanel:not(.fl-vis),
+.skærm.skjul-højre > .højre-panel:not(.fl-vis), #vaerksted.skjul-højre > #infopanel:not(.fl-vis),
+.skærm.kun-grafik > .side-panel:not(.fl-vis), #vaerksted.kun-grafik > .panel:not(.fl-vis) { display: none; }
 /* :is() med id'erne, så reglerne vinder over fx "#fusion .vindue { grid-area: vindue }" */
 :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #molekyler, #kosmos, #solsystem).skjul-venstre > .vindue { grid-column-start: 1; }
 :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #molekyler, #kosmos, #solsystem).skjul-højre > .vindue { grid-column-end: -1; }
@@ -3216,7 +3218,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .fl-næste.stille { background: rgba(255, 255, 255, 0.06); border-color: var(--panel-kant); color: var(--svag) !important; font-weight: 600; }
 .fl-næste.stille:hover { border-color: var(--accent); color: var(--tekst) !important; }
 .fl-næste[aria-busy="true"] { opacity: 0.55; cursor: progress; }
-.fl-spurgt { color: var(--svag); font-size: 14px; }
+.fl-spurgt { color: var(--svag); font-size: 15px; } /* brødtekst mindst 15 px på tablet og pc (prøven 6. december 2026), 13 px på telefonen (nedenfor) */
 .fl-gør { color: #fff; font-weight: 600; }
 .fl-svar { color: #dff7ff; }
 .fl-gætter { display: inline-flex; flex-wrap: wrap; gap: 8px; }
