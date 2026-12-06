@@ -46,6 +46,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Uranus og Neptun](erfaringer/uranus-neptun.md) | Kilderne til isgiganterne: grumsede kort, månernes kort, Horizons og domænerne. |
 | [Kameraet, rejsen og flybyen](erfaringer/kamera-rejse-flyby.md) | Saturn i skala, kameraet ned til et sted, flybyerne, hop ved stop, hent på forhånd. |
 | [Stå på Mars](erfaringer/staa-paa-mars.md) | Landskabet, lyset, Gale, Jezero og rovernes fotos. |
+| [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, og startblikket på en smal skærm. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
 | [Forløb og ture: klodsens kode og tilstand](erfaringer/forloeb.md) | Forløb-klodsen: skjul med en klasse, scener, der deles med laboratoriet, `layout()` og flyvninger, lytte på skærmen, sideeffekter og belønninger under en øvelse. |
