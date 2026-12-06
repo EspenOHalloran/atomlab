@@ -48,3 +48,7 @@
 **Svar (jeres ord, ordret i uddrag):** "Hvilke toner er der tale om? Der starter vi med at være lidt forvirrede. Vi kan heller ikke finde nogle toner, og det er uklart, hvor vi skal trække hen og hvorfra." Trin 2: "'Elektronens bølge er spærret inde af kernens træk' giver ingen mening og lyder som volapyk." "Vi kan heller ikke trække os frem til den rigtige farve. Det er fuldstændigt uklart, hvad der foregår. Hvorfor får lyset atomet til at tage et spring?" "Man er mere forvirret, når det slutter, end når det begynder. Animationen har gang i meget på én gang."
 **Dom (jeres):** Forløbet skal have en **stor ændring**, det er slet ikke pædagogisk nok. Hvis der skal Opus xhigh til for at gøre oplevelsen bedre, så gør vi det.
 **Rettelse (venter, Opus xhigh):** Prompten står i [prompt-kvante-toner-omarbejdning.md](prompt-kvante-toner-omarbejdning.md). Forløb 3 "Gennem bakken" prøves først efter omarbejdningen (eller alene, hvis I vil).
+
+## 3. "Når atomer mødes" (Molekyler) med sønnen, tablet (så langt)
+**Svar (jeres ord):** Trin 1: "men parret sidder mellem kernerne": hvad menes med "parret"? (Det er de to elektroner, ordet er ikke forklaret på skærmen.) Ellers ingen bemærkninger. En elektron ved oxygen kunne næsten ikke ses, fordi den var omme på den anden side (af atomet, set fra kameraet).
+**Rettelse (venter, Opus):** Skriv "de to elektroner" i stedet for "parret" (`js/data/forloeb/molekyler.js`, `mere`). Elektronerne skal kunne ses uanset kameravinklen (skilt, glød eller en lille drejning).
