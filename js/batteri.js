@@ -94,7 +94,8 @@ let afbryder = null;
 let ledningMidte = null;
 let skilte = {}; // skiltet over laderen, lampen og afbryderen
 const alleSkilte = []; // alle skilte i scenen, som vokser, når batteriet er lille på skærmen (skilteStørrelse)
-let skiltFaktor = 1;
+let skiltFaktor = 1; // (faktoren for de almindelige skilte, 1,2 høje)
+let skiltPr = 0; // px pr. enhed, sidst skiltene blev sat
 let nålMesh = null;
 let ledning = null;
 let røg = null;
@@ -424,14 +425,15 @@ function pxPrEnhed() {
   skiltB.set(0, 1, 0).applyQuaternion(k.quaternion).add(verden.styring.target).project(k);
   return (Math.abs(skiltA.y - skiltB.y) / 2) * h;
 }
+const faktor = (højde, pr) => Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (højde * pr * SKRIFT_ANDEL)));
 function skilteStørrelse() {
   const pr = pxPrEnhed();
-  if (!pr) return;
-  const f = Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (1.2 * pr * SKRIFT_ANDEL)));
-  if (Math.abs(f - skiltFaktor) < 0.01) return;
-  skiltFaktor = f;
+  if (!pr || Math.abs(pr - skiltPr) < 0.01 * pr) return;
+  skiltPr = pr;
+  skiltFaktor = faktor(1.2, pr);
   for (const s of alleSkilte) {
     const [sx, sy] = s.userData.grund;
+    const f = faktor(sy, pr); // (hvert skilt efter sin egen højde, så de små "Plads længere inde" også kan læses)
     s.scale.set(sx * f, sy * f, 1);
     skiltSted(s, f, s.position);
   }
@@ -1443,7 +1445,6 @@ function pasBatteri() {
     const [, a] = skærm(mål);
     const [, b] = skærm(pasPunkt.copy(mål).add(pasOp));
     const pr = Math.abs(a - b);
-    const f = Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (1.2 * pr * SKRIFT_ANDEL)));
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, top = Infinity;
     const med = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
     PAS_HJØRNER.forEach((h, i) => {
@@ -1454,6 +1455,7 @@ function pasBatteri() {
     for (const s of alleSkilte) {
       if (s === køSkilt || s === pladsSkilte.katode || s === pladsSkilte.anode) continue; // (de står inden for kassen)
       const [sx0, sy0] = s.userData.grund;
+      const f = faktor(sy0, pr);
       const [cx, cy] = skærm(skiltSted(s, f, pasPunkt));
       const hb = (s.userData.tekstBredde ?? sx0) * f * pr / 2;
       const hh = (sy0 * f * pr) / 2 * 0.7; // (teksten fylder ca. 70 % af lærredets højde)

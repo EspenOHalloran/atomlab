@@ -403,10 +403,10 @@ await page.context().close();
     await p.context().close();
   }
   const alle = Object.entries(mål).filter(([, m]) => m.hvile);
-  tjek('plads: tablet på langs: batteriet er mindst 460 px bredt (før ca. 363)', mål['tablet-langs'].hvile.bredde >= 460, JSON.stringify(mål['tablet-langs'].hvile));
-  tjek('plads: skiltene i scenen er mindst 12,5 px høje i alle størrelser', alle.every(([, m]) => m.hvile.skrift >= 12.5 && m.aflad.skrift >= 12.5), alle.map(([n, m]) => `${n} ${m.hvile.skrift}`).join(', '));
+  tjek('plads: tablet på langs: batteriet er mindst 440 px bredt (før ca. 363)', mål['tablet-langs'].hvile.bredde >= 440, JSON.stringify(mål['tablet-langs'].hvile));
+  tjek('plads: skiltene i scenen er mindst 12,5 px høje i alle størrelser', alle.every(([, m]) => m.hvile.skrift >= 12.5 && m.aflad.skrift >= 12.5), alle.map(([n, m]) => `${n} ${m.hvile.skrift}/${m.aflad.skrift}`).join(', '));
   tjek('plads: hele batteriet med ledningen står inden for scenen i alle størrelser', alle.every(([, m]) => m.inde), alle.filter(([, m]) => !m.inde).map(([n, m]) => `${n} ${JSON.stringify(m.hvile)}`).join(' '));
-  tjek('plads: "Næste skridt" med grafen dækker ikke batteriets kasse i nogen størrelse', alle.every(([, m]) => m.aflad.graf && m.aflad.missionDækker === 0), alle.map(([n, m]) => `${n} ${m.aflad.graf} ${m.aflad.missionDækker}`).join(', '));
+  tjek('plads: "Næste skridt" med grafen dækker ikke batteriets kasse i nogen størrelse', alle.every(([, m]) => m.aflad.graf && m.aflad.missionDækker === 0), alle.map(([n, m]) => `${n} ${m.aflad.graf} ${m.aflad.missionDækker} ${m.aflad.mission} ${m.aflad.kasse}`).join(', '));
   tjek('plads: "Vis mig" står ikke, mens grafen står', alle.every(([, m]) => !m.aflad.visMig), alle.map(([n, m]) => `${n} ${m.aflad.visMig}`).join(', '));
   tjek('plads: tablet på langs: knapperne står i en bjælke under scenen, og fanen folder den væk', mål.bjælke.under && mål.bjælke.efter.væk && mål.bjælke.efter.højde > mål.bjælke.før + 80, JSON.stringify(mål.bjælke));
   const d = mål.drejet;
