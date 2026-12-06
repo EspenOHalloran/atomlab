@@ -23,6 +23,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 
 ## 2. Rodårsager og fælder
 - [Rodårsager](erfaringer/rodaarsager.md): tabellen over, hvorfor fejlene opstod, og hvilken tjekliste der fanger dem.
+- [Rodårsager: tests, testværktøj og skærmbilleder](erfaringer/rodaarsager-tests.md): resten af tabellen (delt ud 6. december 2026).
 - [Kendte fælder i fakta](erfaringer/fakta-faelder.md): populære påstande, der er forkerte eller for skarpe. Læses ved alle tekster med fakta.
 - [Kendte fælder i fakta: Liv](erfaringer/fakta-faelder-liv.md): DNA, livets begyndelse og månerne med mulige betingelser for liv. Læses sammen med den forrige.
 - [Kendte fælder i fakta: Videnskabsfolkene](erfaringer/fakta-faelder-videnskabsfolk.md): videnskabsfolk, bogsider og rettigheder. Læses sammen med den forrige.
