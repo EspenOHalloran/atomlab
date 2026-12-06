@@ -3,7 +3,7 @@
 // Er de hurtige nok til at komme over frastødningen, smelter de sammen (pp-kæden), og forskellen i masse sendes ud som energi.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTil, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
+import { verden, sætVindue, centrerVindue, passerTil, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { tilføjKantlys } from './atom.js';
 import { Effekter, lavRingTekstur } from './effekter.js';
 import * as fremgang from './fremgang.js';
@@ -262,7 +262,8 @@ export function startFusion() {
   rod.visible = true;
   lavOpgaveliste(); // opgaverne kan være startet forfra i værkstedet
   verden.opdateringer.add(opdater);
-  sætVindue($('fusionVindue'));
+  sætVindue($('fusionHul')); // ovnen står i hullet, ikke under "Næste skridt" (style.css, .fusion-hul)
+  hulStørrelse.observe($('fusionHul'));
   verden.styring.target.set(0, 0, 0);
   verden.styring.autoRotate = true;
   verden.styring.autoRotateSpeed = 0.25;
@@ -274,6 +275,13 @@ export function startFusion() {
   if (!ROLIG && !harSetGuide('fusion-rejse')) startRejse();
   else ventPåGuide(1200);
 }
+
+// Hullet ændrer størrelse (tabletten drejes, et panel foldes, "Næste skridt" foldes): ovnen centreres og passes ind igen
+const hulStørrelse = new ResizeObserver(() => {
+  if (!aktiv) return;
+  centrerVindue();
+  if (!rejse) passerTil(R_OVN * 0.85);
+});
 
 // Guiden starter lidt efter. Kun én ventende start ad gangen, så den ikke starter to gange, hvis man skifter hurtigt frem og tilbage.
 let guideTimer = null;
@@ -288,6 +296,7 @@ function ventPåGuide(ms) {
 export function stopFusion() {
   aktiv = false;
   clearTimeout(guideTimer);
+  hulStørrelse.disconnect();
   rod.visible = false;
   etiket.classList.add('skjult');
   sigteEtiket.classList.add('skjult');
@@ -325,6 +334,14 @@ function lavPanel() {
     opdaterPanel();
   });
   $('fusHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpFusion').classList.remove('skjult'); });
+  // I bjælken på tablet på langs folder grafen og opgaverne sig ud på samme sted over bjælken: højst én ad gangen
+  const bjælke = matchMedia('(min-width: 821px) and (max-width: 1150px) and (min-height: 501px)'); // samme grænse som i style.css
+  const udfold = [document.querySelector('#fusion .graf-boks'), document.querySelector('#fusion .opgave-boks')];
+  for (const boks of udfold) {
+    boks.addEventListener('toggle', () => {
+      if (boks.open && bjælke.matches) for (const anden of udfold) if (anden !== boks) anden.open = false;
+    });
+  }
   // Tidsknappen nederst til højre i 3D-billedet (som i Kosmos): ⏸ ▷ ▶ ⏩. Mellemrum skifter pausen, men springer
   // rejsen ind i Solen over, mens den kører.
   const række = document.createElement('div');
@@ -1196,6 +1213,29 @@ export function testAdgang() {
     // Spol hele ovnen frem med tegning og "Vis mig" (testbrowseren tegner kun få billeder i sekundet)
     spolAlt: (sek) => { for (let t = 0; t < sek; t += 0.05) opdater(0.05); },
     mission: () => $('fusMissionTekst').textContent,
+    // Pladsen på skærmen: scenen (hullet), ovnens diameter, en protons diameter og skriften i "+… MeV" (px), og hvor stor en
+    // del af ovnen "Næste skridt" og tidsknappen dækker (dækket) og "Næste skridt" alene (kortDækker), 0-1, målt i et gitter over skiven, kernerne kan være i
+    plads: () => {
+      const { left, top, width, height } = verden.hul;
+      const afstand = verden.kamera.position.distanceTo(verden.styring.target);
+      const pxPrEnhed = innerHeight / (2 * afstand * Math.tan(THREE.MathUtils.degToRad(20)));
+      hjælpV.set(0, 0, 0).project(verden.kamera);
+      const cx = ((hjælpV.x + 1) / 2) * innerWidth, cy = ((1 - hjælpV.y) / 2) * innerHeight, r = R_OVN * pxPrEnhed;
+      const rKerner = (R_OVN - 1) * pxPrEnhed; // kernerne er inden for denne radius (tilfældigSted og kanten i fysik)
+      const kasser = ['fusMission', 'fusTid'].map((id) => $(id)).filter((el) => el && el.offsetWidth).map((el) => el.getBoundingClientRect());
+      let inde = 0, dækket = 0, kortDækket = 0;
+      for (let i = -20; i <= 20; i++) for (let j = -20; j <= 20; j++) {
+        if (i * i + j * j > 400) continue;
+        const x = cx + (i / 20) * rKerner, y = cy + (j / 20) * rKerner;
+        const under = kasser.map((k) => x >= k.left && x <= k.right && y >= k.top && y <= k.bottom);
+        inde++;
+        if (under.some(Boolean)) dækket++;
+        if (under[0]) kortDækket++;
+      }
+      const rund = (v) => Math.round(v * 10) / 10;
+      const sc = $('fusionVindue').getBoundingClientRect(), kort = $('fusMission').getBoundingClientRect();
+      return { scene: [Math.round(sc.width), Math.round(sc.height)], kort: [Math.round(kort.width), Math.round(kort.height)], hul: [Math.round(width), Math.round(height)], hulVenstre: Math.round(left), hulTop: Math.round(top), ovn: Math.round(2 * r), midte: [Math.round(cx), Math.round(cy)], proton: rund(2 * TYPER.p.radius * pxPrEnhed), mev: rund(pxPrEnhed), dækket: Math.round((dækket / inde) * 100) / 100, kortDækker: Math.round((kortDækket / inde) * 100) / 100 };
+    },
     // Hvor på skærmen en kerne er (så en test kan klikke på den)
     skærmPos: (id) => {
       const v = partikler.find((p) => p.id === id).pos.clone().project(verden.kamera);

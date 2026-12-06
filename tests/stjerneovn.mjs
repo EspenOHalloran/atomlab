@@ -116,6 +116,58 @@ const visMig = await page.evaluate(() => {
   return ingen;
 });
 tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig === 0, `${visMig} uden reaktion`);
+
+// Mere plads på tablet og telefon (6. december 2026): Ovnen passes ind i hullet (#fusionHul) uden for "Næste skridt", på
+// tablet på langs står knapperne i en bjælke under scenen, og på telefon på langs er højre panel foldet første gang
+{
+  const mål = {};
+  for (const [navn, w, h] of [['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
+    const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true })).newPage();
+    p.on('pageerror', (e) => fejl.push(`${navn} pageerror: ${e.message}`));
+    await p.goto(`${ADRESSE}/?test#fusion`, { waitUntil: 'commit' });
+    await p.evaluate(() => localStorage.setItem('atomlabGuide', JSON.stringify({ fusion: 1, 'fusion-rejse': 1 })));
+    await p.reload({ waitUntil: 'commit' });
+    await p.waitForFunction(() => window.atomlabTest?.fusion && document.querySelector('#fusion:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    // "Næste skridt" i sin højeste tilstand: den længste tekst med "Vis mig"
+    mål[navn] = await p.evaluate(() => {
+      document.getElementById('fusMissionTekst').textContent = 'Skyd en proton mod deuterium, den orange (D + p)';
+      document.getElementById('fusVisMig').hidden = false;
+      return { ...atomlabTest.fusion.plads(), foldet: document.getElementById('fusion').classList.contains('skjul-højre') };
+    });
+    if (navn === 'tablet-langs') {
+      const bjælke = () => p.evaluate(() => ({ under: document.querySelector('#fusion > .venstre-panel').getBoundingClientRect().top >= document.getElementById('fusionVindue').getBoundingClientRect().bottom - 1, højde: document.getElementById('fusionVindue').getBoundingClientRect().height, væk: !document.querySelector('#fusion > .venstre-panel').offsetParent }));
+      mål.bjælke = { før: await bjælke() };
+      // Grafen og opgaverne folder sig ud over bjælken, højst én ad gangen
+      await p.click('#fusion .graf-boks > summary');
+      await p.waitForTimeout(300); // ('toggle' kommer lidt efter klikket)
+      await p.click('#fusion .opgave-boks > summary');
+      await p.waitForTimeout(300);
+      mål.bjælke.åbne = await p.evaluate(() => [document.querySelector('#fusion .graf-boks').open, document.querySelector('#fusion .opgave-boks').open]);
+      await p.click('#fusion .opgave-boks > summary');
+      await p.click('#fusion .panel-fane.venstre');
+      await p.waitForTimeout(800);
+      mål.bjælke.efter = await bjælke();
+      await p.click('#fusion .panel-fane.venstre');
+      // Tabletten drejes: ovnen passes ind i det nye hul
+      await p.setViewportSize({ width: 768, height: 1024 });
+      await p.waitForTimeout(1500);
+      mål.drejet = await p.evaluate(() => atomlabTest.fusion.plads());
+    }
+    await p.context().close();
+  }
+  const alle = Object.entries(mål).filter(([, m]) => m.ovn);
+  tjek('plads: tablet på langs: ovnen er mindst 480 px (før 435)', mål['tablet-langs'].ovn >= 480, JSON.stringify(mål['tablet-langs']));
+  tjek('plads: tablet på højkant: ovnen er mindst 520 px (før 470)', mål['tablet-hoejkant'].ovn >= 520, JSON.stringify(mål['tablet-hoejkant']));
+  tjek('plads: "Næste skridt" dækker ikke kernerne i nogen størrelse (før 17-18 % på telefonen)', alle.every(([, m]) => m.kortDækker === 0), alle.map(([n, m]) => `${n} ${m.kortDækker}`).join(', '));
+  tjek('plads: "+… MeV" er mindst 13 px og ovnen mindst 330 px i alle størrelser', alle.every(([, m]) => m.mev >= 13 && m.ovn >= 330), alle.map(([n, m]) => `${n} ${m.mev}/${m.ovn}`).join(', '));
+  tjek('plads: telefon på langs: højre panel er foldet første gang, og scenen er mindst 560 px bred', mål['tlf-langs'].foldet && mål['tlf-langs'].scene[0] >= 560, JSON.stringify(mål['tlf-langs']));
+  const bj = mål.bjælke;
+  tjek('plads: tablet på langs: knapperne står i en bjælke under scenen, og fanen folder den væk', bj.før.under && bj.efter.væk && bj.efter.højde > bj.før.højde + 80, JSON.stringify(bj));
+  tjek('plads: tablet på langs: grafen og opgaverne er ikke åbne på samme tid', bj.åbne[0] === false && bj.åbne[1] === true, JSON.stringify(bj.åbne));
+  tjek('plads: tabletten drejet: ovnen passes ind i den nye scene', mål.drejet.ovn >= 520 && mål.drejet.kortDækker === 0, JSON.stringify(mål.drejet));
+}
+
 await b.close();
 console.log('\nKonsol:', fejl.length ? fejl.join('\n') : 'ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);

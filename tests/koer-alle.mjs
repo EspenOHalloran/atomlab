@@ -192,6 +192,9 @@ function skærmeForLinjer(fil, mod, git, jsFiler, importører, SKÆRME) {
       const navne = [...del.matchAll(/[#.]([\w\u00c0-\u024f-]+)/g)].map((m) => m[1]);
       // Snit af de skærme, navnene bruges på (et navn, der også bruges uden for skærmene, begrænser intet)
       let snit = null;
+      // Står en skærms id i vælgeren (fx #fusion.skærm.skjul-højre), gælder den kun den skærm
+      const id = navne.find((n) => SKÆRME_ID.has(n));
+      if (id) { alle.add(id); continue; }
       for (const n of navne) {
         const s = brugtPå(n);
         if (!s.size || s.has('*')) continue;
