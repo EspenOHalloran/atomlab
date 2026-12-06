@@ -1,15 +1,15 @@
 # Orkestratoren: status
 
-*Opdateret 6. december kl. ca. 08:55 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a ved skift til en ny orkestrator. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 6. december kl. ca. 09:35 UTC af orkestratoren session_01YQoBWMc1HdSK2QuCgmACuQ. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Orkestrator nu:** session_01YQoBWHpcTCw1SuU8NhMU8a (startet af jer 4. december kl. 21:04 UTC). Den gamle (…Lo6zWTtpuowgAuhau) er arkiveret.
+- **Orkestrator nu:** session_01YQoBWMc1HdSK2QuCgmACuQ (overtog 6. december kl. 08:50 UTC fra …HpcTCw1SuU8NhMU8a). Intet tjek er bestilt, fordi intet kører.
 - **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
 - **Færdigt 6. december:** "Når atomer mødes" (#612), "Dit første atom" trin 5 ("Kun grafik" skjulte systemet, #613), rodaarsager.md delt op (#614) og de ustabile tests (#615).
-- **Kører:** "Kvantefysik · Omarbejd \"Atomets toner\"" (session_01YQoBWMih7xHNPMyvK9tDra, Opus xhigh). Skitsen er godkendt af orkestratoren (5 trin, ny kernesætning, UV grå og ikke lilla, forstørrelsen præcis). Den bygger og melder "færdig".
+- **Færdigt 6. december kl. 09:30:** "Atomets toner" omarbejdet (#617, fem trin efter skitsen). Sessionen er arkiveret. **Kører:** intet.
 - **Køen:** intet andet. Resten af Åbne punkter kræver jeres målinger. Køreplanens "M6" er allerede bygget (29. november). Start ikke nyt uden jer. Ugegrænsen har advaret.
 - **Næste prøve (jeres):** trin 5 i Dit første atom, "Når atomer mødes", de nye "Atomets toner", forløb 3, gættene, underteksterne og W1-W6.
-- **Venter på jer:** forslaget om gættene (`lige-nu/smaating.md`), som afgøres efter den næste prøve. Mørkt stof, SF3 og nye spor.
+- **Venter på jer:** Skal lampens UV i laboratoriet også være grå (den er lilla efter jeres svar 5)? Står i `lige-nu/kvantefysik.md`. Forslaget om gættene (`lige-nu/smaating.md`), som afgøres efter den næste prøve. Mørkt stof, SF3 og nye spor.
 - Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Næste forslag: tages fra køreplanen og Åbne punkter (spørg først).
 - **Jeres ønske 3. december: mere wow i 3D.** Wow-runden i hver PR, der rører 3D (stilguiden C1, tjekliste E). Effort høj, xhigh kun til nye shadere og svær fysik. Skriv det i prompterne til nye byggesessioner. Ugegrænsen gav en advarsel 3. december.
