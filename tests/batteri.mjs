@@ -2,7 +2,7 @@
 // "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
 // spændingsfaldet med grafen (SF1), "Hvorfor?"-kortet ved grafen og opgaven b-sag (SF2), og køen i 3D og beskyttelsen
 // under belastning (SF3, PR 1 af turen, 3. december 2026) og Mindre på skærmen i laboratoriet (PR 3: panelerne, kortet batteriomvej,
-// øvelsen og FOLD_LAVT)
+// øvelsen og FOLD_LAVT) og mere plads på tablet og telefon (6. december 2026: pasBatteri, skiltene og bjælken)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('batteri');
 const b = await chromium.launch({ args: ARGS });
@@ -365,6 +365,52 @@ await page.context().close();
   const f = await tlf.evaluate(() => ({ foldet: document.getElementById('batteri').classList.contains('skjul-højre'), bredde: document.getElementById('batteriVindue').getBoundingClientRect().width }));
   tjek('telefon på langs: højre panel er foldet første gang, og scenen er mindst 560 px bred', f.foldet && f.bredde >= 560, JSON.stringify(f));
   await tlf.context().close();
+}
+
+// Mere plads på tablet og telefon (6. december 2026, fund 5 i docs/plan-batteri-tur.md afsnit 1b): batteriet passes ind i
+// hullet (pasBatteri), skiltene vokser på små skærme, og "Næste skridt" med grafen dækker ikke kassen
+{
+  const mål = {};
+  for (const [navn, w, h] of [['pc', 1280, 800], ['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
+    const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: navn !== 'pc', isMobile: navn !== 'pc' })).newPage();
+    p.on('pageerror', (e) => fejl.push(`${navn} pageerror: ${e.message}`));
+    await p.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
+    await p.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    const hvile = await p.evaluate(() => atomlabTest.batteri.plads());
+    // Ladet op, og så lampen på Hurtig, til grafen står i "Næste skridt"
+    await p.click('#batteri [data-batteri-tilstand="oplad"]');
+    await p.evaluate(() => atomlabTest.batteri.kør(40));
+    await p.click('#batteri [data-batteri-fart="2"]');
+    await p.click('#batteri [data-batteri-tilstand="aflad"]');
+    await p.evaluate(() => atomlabTest.batteri.kør(3));
+    await p.waitForTimeout(500);
+    const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null }));
+    const inde = (m) => m.kasse[0] >= m.hul[0] - 1 && m.kasse[2] <= m.hul[2] + 1 && m.ledningTop >= m.hul[1] - 1 && m.kasse[3] <= m.hul[3] + 1;
+    mål[navn] = { hvile, aflad, inde: inde(hvile) && inde(aflad) };
+    if (navn === 'tablet-langs') {
+      // Knapperne står i en bjælke under scenen, og fanen folder bjælken væk (scenen bliver højere)
+      mål.bjælke = await p.evaluate(() => ({ under: document.querySelector('#batteri .batteri-styr').getBoundingClientRect().top >= document.getElementById('batteriVindue').getBoundingClientRect().bottom - 1, før: document.getElementById('batteriVindue').getBoundingClientRect().height }));
+      await p.click('#batteri .panel-fane.venstre');
+      await p.waitForTimeout(800);
+      mål.bjælke.efter = await p.evaluate(() => ({ væk: !document.querySelector('#batteri .batteri-styr').offsetParent, højde: document.getElementById('batteriVindue').getBoundingClientRect().height }));
+      await p.click('#batteri .panel-fane.venstre');
+      // Tabletten drejes: batteriet passes ind i det nye hul
+      await p.setViewportSize({ width: 768, height: 1024 });
+      await p.waitForTimeout(1500);
+      mål.drejet = await p.evaluate(() => atomlabTest.batteri.plads());
+    }
+    await p.context().close();
+  }
+  const alle = Object.entries(mål).filter(([, m]) => m.hvile);
+  tjek('plads: tablet på langs: batteriet er mindst 460 px bredt (før ca. 363)', mål['tablet-langs'].hvile.bredde >= 460, JSON.stringify(mål['tablet-langs'].hvile));
+  tjek('plads: skiltene i scenen er mindst 12,5 px høje i alle størrelser', alle.every(([, m]) => m.hvile.skrift >= 12.5 && m.aflad.skrift >= 12.5), alle.map(([n, m]) => `${n} ${m.hvile.skrift}`).join(', '));
+  tjek('plads: hele batteriet med ledningen står inden for scenen i alle størrelser', alle.every(([, m]) => m.inde), alle.filter(([, m]) => !m.inde).map(([n, m]) => `${n} ${JSON.stringify(m.hvile)}`).join(' '));
+  tjek('plads: "Næste skridt" med grafen dækker ikke batteriets kasse i nogen størrelse', alle.every(([, m]) => m.aflad.graf && m.aflad.missionDækker === 0), alle.map(([n, m]) => `${n} ${m.aflad.graf} ${m.aflad.missionDækker}`).join(', '));
+  tjek('plads: "Vis mig" står ikke, mens grafen står', alle.every(([, m]) => !m.aflad.visMig), alle.map(([n, m]) => `${n} ${m.aflad.visMig}`).join(', '));
+  tjek('plads: tablet på langs: knapperne står i en bjælke under scenen, og fanen folder den væk', mål.bjælke.under && mål.bjælke.efter.væk && mål.bjælke.efter.højde > mål.bjælke.før + 80, JSON.stringify(mål.bjælke));
+  const d = mål.drejet;
+  tjek('plads: tabletten drejet: batteriet passes ind i den nye scene', d.kasse[0] >= d.hul[0] - 1 && d.kasse[2] <= d.hul[2] + 1 && d.bredde >= 500, JSON.stringify(d));
 }
 
 await b.close();

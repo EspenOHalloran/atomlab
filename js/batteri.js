@@ -93,7 +93,7 @@ let lader = null;
 let afbryder = null;
 let ledningMidte = null;
 let skilte = {}; // skiltet over laderen, lampen og afbryderen
-let alleSkilte = []; // alle skilte i scenen, som vokser, når batteriet er lille på skærmen (skilteStørrelse)
+const alleSkilte = []; // alle skilte i scenen, som vokser, når batteriet er lille på skærmen (skilteStørrelse)
 let skiltFaktor = 1;
 let nålMesh = null;
 let ledning = null;
@@ -1406,11 +1406,10 @@ const ION_PX = 20;
 // Hele batteriet så stort som muligt (6. december 2026, fund 5 i docs/plan-batteri-tur.md afsnit 1b: på tablet på langs
 // var det kun ca. 400 × 220 px). Før passede en fast kasse (13,2 × 10,8) i hullet med god margen. Nu regnes det ud med
 // kameraets egen projektion: kassen, ledningen og skiltene (i den størrelse, de får ved den afstand) skal stå inden for
-// hullet med HUL_MARGEN px til kanten, og målet flyttes, så det hele står midt i hullet. Hullet er #batteriHul, som CSS
-// gør mindre end scenen, hvor "Næste skridt" står (en stribe foroven, og på telefon på langs en kolonne til venstre), så
-// kortet ikke dækker batteriet. Og CSS-variablen --forbehold på hullet (højden på "Næste skridt" med grafen) holder
-// kassens top under kortet, mens ledningen og skiltet over den gerne må stå ved siden af kortet. Retningen er kameraets, som den er nu. Giver { mål, kasse } til fokusPå og passerTilBoks
-// (kassen er regnet, så passerTilBoks giver lige præcis den afstand).
+// hullet med HUL_MARGEN px til kanten, og målet flyttes, så det hele står midt i pladsen. Hullet er #batteriHul (et tomt
+// felt over hele scenen), og CSS-variablerne --kort-b og --kort-h på det siger, hvor stort "Næste skridt" med grafen er.
+// Retningen er kameraets, som den er nu. Giver { mål, kasse } til fokusPå og passerTilBoks (kassen er regnet, så
+// passerTilBoks giver lige præcis den afstand).
 const HUL_MARGEN = 10;
 const pasPunkt = new THREE.Vector3();
 const pasRetning = new THREE.Vector3();
