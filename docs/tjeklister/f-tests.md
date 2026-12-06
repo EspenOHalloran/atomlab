@@ -3,6 +3,7 @@
 - [ ] En kort tilstand (fx "ion i 1,6 sekunder") holdes der øje med hele tiden (`waitForFunction` med `polling`), i stedet for at kigge én gang.
 - [ ] Tjek noget, der altid gælder (fx antal kernepartikler), i stedet for et præcist antal, når der er tilfældighed.
 - [ ] Tilstanden nulstilles mellem forsøg, og mål vælges i et frit område (ikke under paneler).
+- [ ] Venter testen på, at noget er slut (et fokus, en toning), så vent først på, at det er startet (fx to billeder med `requestAnimationFrame`). Ellers er "det kører ikke" sandt, før det begynder.
 - [ ] Tekst søges uden forskel på store og små bogstaver.
 - [ ] En test af en rettet fejl skal først fejle uden rettelsen. Ellers ved vi ikke, om den tester noget.
 - [ ] Fejl, der kun sker ved mange billeder i sekundet (fx mange kugler på kort tid), testes ved at spole frem i små skridt (fx `atomlabTest.vaerksted.spol`). Testbrowseren tegner kun 3-6 billeder i sekundet.

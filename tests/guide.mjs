@@ -44,7 +44,11 @@ for (const [navn, [w, h, mobil]] of Object.entries({ pc: [1280, 800, false], tlf
   await T(() => atomlabTest.fusion.temperatur(1)); // så står kernerne næsten stille, mens testen trykker
   await page.waitForTimeout(500);
   // Protonen kan nå at flytte sig mellem målingen og trykket (især på en travl maskine), så prøv op til tre gange
+  // En undertekst kan ligge over protonen i ringen (telefonen, 6. december 2026 under belastning). Så venter testen, til
+  // stedet er frit (underteksten går væk af sig selv), ligesom man selv ville.
+  const fri = async () => { const q = await ring(); return q && (await T(([x, y]) => document.elementFromPoint(x, y)?.tagName === 'CANVAS', [q.x, q.y])) ? q : null; };
   for (let forsøg = 0; forsøg < 3 && (await boble()) === 'Vælg en proton'; forsøg++) {
+    await venTil(async () => Boolean(await fri()), 10000);
     r = await ring();
     if (r) await tryk(r.x, r.y);
     await venTil(async () => (await boble()) !== 'Vælg en proton', 2500);
@@ -59,6 +63,7 @@ for (const [navn, [w, h, mobil]] of Object.entries({ pc: [1280, 800, false], tlf
   await page.waitForTimeout(500);
   tjek(`${navn}: ringen bliver, selv om valget forsvinder`, (await ring()) !== null && (await boble()) === 'Skyd den mod en anden', await boble());
   for (let forsøg = 0; forsøg < 4 && (await boble()) === 'Skyd den mod en anden'; forsøg++) {
+    await venTil(async () => Boolean(await fri()), 10000);
     r = await ring();
     if (r) await tryk(r.x, r.y);
     await venTil(async () => (await boble()) !== 'Skyd den mod en anden', 2500);
@@ -164,10 +169,9 @@ for (const [navn, [w, h, mobil]] of Object.entries({ pc: [1280, 800, false], tlf
   await page.waitForTimeout(700);
   tjek(`${navn}: knappen Vis en kædereaktion`, (await page.isVisible('#reaktorVisMig')) && (await page.textContent('#reaktorVisMig')).includes('kædereaktion'));
   await page.click('#reaktorVisMig');
-  await page.waitForTimeout(500);
-  await T(() => atomlabTest.reaktor.spol(4));
-  await page.waitForTimeout(1000);
-  const v = await T(() => atomlabTest.reaktor.visning());
+  // Spol til den anden generation, og læs i samme kald. Før ventede testen 1,5 s i rigtig tid omkring spol(4), og under
+  // belastning kunne visningen nå sine 10 s eller 6 generationer og være slut, før den blev læst (2.-3. december 2026).
+  const v = await T(() => { const a = atomlabTest.reaktor; let v = a.visning(); for (let t = 0; t < 6 && !(v.kæde?.length >= 2); t += 0.05) { a.spol(0.05); v = a.visning(); } return v; });
   console.log(navn, 'generationer:', JSON.stringify(v));
   tjek(`${navn}: slowmotion med generationer`, v.kæde && v.kæde.length >= 2 && v.tidsFaktor < 1, JSON.stringify(v));
   await page.screenshot({ path: `${UD}/${navn}-r9-generationer.png` });
