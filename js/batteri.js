@@ -4,7 +4,7 @@
 // Ledningen er fuld af elektroner hele tiden. Når der løber strøm, skubbes hele rækken frem på én gang.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, fokusPå, LAV_KVALITET, ROLIG } from './scene3d.js';
+import { verden, sætVindue, centrerVindue, passerTilBoks, begrænsDrejning, lavPrikTekstur, fokusPå, LAV_KVALITET, ROLIG } from './scene3d.js';
 import { Effekter, FARVER } from './effekter.js';
 import * as fremgang from './fremgang.js';
 import { lyd } from './lyd.js';
@@ -93,6 +93,8 @@ let lader = null;
 let afbryder = null;
 let ledningMidte = null;
 let skilte = {}; // skiltet over laderen, lampen og afbryderen
+let alleSkilte = []; // alle skilte i scenen, som vokser, når batteriet er lille på skærmen (skilteStørrelse)
+let skiltFaktor = 1;
 let nålMesh = null;
 let ledning = null;
 let røg = null;
@@ -220,7 +222,9 @@ export function lavBatteri() {
     s.position.set(0, 10.9, 0);
     rod.add(s);
   }
-  skilte.lampe.position.y = 11.5; // over lampens skær
+  // Skiltet står til højre for laderen, lampen og afbryderen (venstre kant ved x = 3,2), så "Næste skridt" oppe til
+  // venstre i scenen ikke dækker det, heller ikke når skiltene er store på telefonen
+  for (const s of Object.values(skilte)) husk(s, 'op', 3.2);
 
   // Skilte. De nederste står foran og under kassens forkant, så kantlinjen ikke går gennem teksten.
   for (const [tekst, x, y, z, farve] of [['− Grafit', -7.4, -6.3, 2.7, '#c5cad6'], ['Elektrolyt', 0, -6.3, 2.7, '#8fd3ff'], ['Metaloxid +', 7.4, -6.3, 2.7, '#ff9f8f'], ['Skillevæg', 0, 5.8, 0, '#e8eeff']]) {
@@ -229,6 +233,7 @@ export function lavBatteri() {
     s.material.depthTest = false; // skiltene tegnes altid oven på kassen
     s.renderOrder = 3;
     rod.add(s);
+    husk(s, y < 0 ? 'ned' : 'op'); // forneden vokser de nedad (væk fra kassens forkant), "Skillevæg" opad
   }
 
   // Skiltet over køen (det står over kanten af den elektrode, ionerne skal ind i). "Forsiden" forstod ingen af jer (jeres
@@ -245,6 +250,9 @@ export function lavBatteri() {
   }
   pladsSkilte.katode.position.set(10, 4.4, 0.4);
   pladsSkilte.anode.position.set(-10.3, 4.4, 0.4);
+  husk(køSkilt, 'midt');
+  husk(pladsSkilte.katode, 'midt');
+  husk(pladsSkilte.anode, 'midt');
   const kantMat = new THREE.MeshBasicMaterial({ color: 0xd9ccff, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const streg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 8.2, 0.12), kantMat);
   streg.position.z = 2.5; // forkanten, så den ses foran atomerne
@@ -384,6 +392,51 @@ function lavSkillevægTekstur() {
   return t;
 }
 
+// Skiltene kan læses på tablet og telefon (6. december 2026, fund 5 i docs/plan-batteri-tur.md afsnit 1b): Er batteriet
+// lille på skærmen, vokser alle skilte, så skriften er mindst SKILT_PX høj (font-size), men højst SKILT_MAKS gange. På pc
+// står de som før (faktoren er 1). anker: 'op' vokser opad (over kassen), 'ned' nedad (under forkanten), 'midt' om midten
+// (køSkilt flyttes selv). Regnes hvert billede ud fra kameraet (det kan zoome), men det er kun et par projektioner.
+const SKILT_PX = 13;
+const SKILT_MAKS = 2.2;
+const SKRIFT_ANDEL = 30 / 64; // fontens højde i lærredet (lavSkilt)
+const skiltA = new THREE.Vector3();
+const skiltB = new THREE.Vector3();
+function husk(s, anker, venstreX = null) {
+  s.userData.grund = [s.scale.x, s.scale.y];
+  s.userData.y0 = s.position.y;
+  s.userData.anker = anker;
+  s.userData.venstreX = venstreX;
+  alleSkilte.push(s);
+  skiltSted(s, 1, s.position);
+}
+// Hvor skiltet står ved faktoren f (skrives i v)
+function skiltSted(s, f, v) {
+  const { grund, y0, anker, venstreX, tekstBredde } = s.userData;
+  const ekstra = ((f - 1) * grund[1]) / 2;
+  v.set(venstreX === null ? s.position.x : venstreX + (tekstBredde * f) / 2, anker === 'op' ? y0 + ekstra : anker === 'ned' ? y0 - ekstra : s.position.y, s.position.z);
+  return v;
+}
+function pxPrEnhed() {
+  const k = verden.kamera;
+  const h = verden.renderer?.domElement.clientHeight;
+  if (!k || !h) return 0;
+  skiltA.copy(verden.styring.target).project(k);
+  skiltB.set(0, 1, 0).applyQuaternion(k.quaternion).add(verden.styring.target).project(k);
+  return (Math.abs(skiltA.y - skiltB.y) / 2) * h;
+}
+function skilteStørrelse() {
+  const pr = pxPrEnhed();
+  if (!pr) return;
+  const f = Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (1.2 * pr * SKRIFT_ANDEL)));
+  if (Math.abs(f - skiltFaktor) < 0.01) return;
+  skiltFaktor = f;
+  for (const s of alleSkilte) {
+    const [sx, sy] = s.userData.grund;
+    s.scale.set(sx * f, sy * f, 1);
+    skiltSted(s, f, s.position);
+  }
+}
+
 // Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 punkter).
 function lavSkilt(tekst, farve, højde = 1.2) {
   const c = document.createElement('canvas');
@@ -402,6 +455,7 @@ function lavSkilt(tekst, farve, højde = 1.2) {
   t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
   s.scale.set((c.width / 64) * højde, højde, 1);
+  s.userData.tekstBredde = ((g.measureText(tekst).width + 8) / 64) * højde; // (pasBatteri regner med teksten, ikke lærredet)
   return s;
 }
 
@@ -437,14 +491,17 @@ export function startBatteri() {
   if (!fremgang.erLøst('b-lampe')) afladet = 0;
   lavOpgaveliste();
   verden.opdateringer.add(opdater);
-  sætVindue($('batteriVindue'));
+  sætVindue($('batteriHul'));
   verden.styring.target.set(0, 2.5, 0);
   verden.styring.autoRotate = false;
   begrænsDrejning({ vandret: 1.0, lodret: 0.7 });
   // Lidt fra siden og oppefra, så man kan se, at lagene går ind i dybden
   const k = verden.kamera;
   k.position.set(0, 2.5, 0).add(new THREE.Vector3(0.38, 0.32, 1).normalize().multiplyScalar(Math.max(k.position.length(), 45)));
-  passerTilBoks(13.2, 10.8); // plads til skiltet over laderen øverst og skiltene forneden (som ses lidt oppefra)
+  const p = pasBatteri(); // hele batteriet med ledningen og skiltene i hullet (ResizeObserver passer det igen bagefter)
+  verden.styring.target.fromArray(p.mål);
+  passerTilBoks(...p.kasse);
+  hulStørrelse.observe($('batteriHul'));
   opdaterPanel();
   // Turen starter af sig selv første gang, og når man kommer fra dens link eller "Din fremgang" (?forloeb=batteri).
   // Den afløser guiden (docs/plan-batteri-tur.md afsnit 7)
@@ -461,6 +518,7 @@ export function stopBatteri() {
     tilstand = 'pause';
   }
   rod.visible = false;
+  hulStørrelse.disconnect();
   verden.opdateringer.delete(opdater);
   begrænsDrejning(null);
   verden.styring.target.set(0, 0, 0);
@@ -522,7 +580,8 @@ function næsteSkridt() {
 function opdaterMission() {
   if (!mission) return;
   const { tekst, vis } = næsteSkridt();
-  mission.sæt({ tekst: demo ? 'Se godt efter (slowmotion) …' : tekst, kanVise: vis && !død, travl: Boolean(demo) });
+  // Mens grafen står, er "Vis mig" væk (den lader op, og kortet ville blive så højt, at det dækker grafitten på en tablet)
+  mission.sæt({ tekst: demo ? 'Se godt efter (slowmotion) …' : tekst, kanVise: vis && !død && !grafVist, travl: Boolean(demo) });
 }
 
 // "Vis mig": batteriet lader i slowmotion, til to ioner er nået over i grafitten. Det tæller ikke som en opgave.
@@ -688,6 +747,7 @@ function opdaterGraf() {
     $('batteriGraf').classList.toggle('væk', !vis);
     $('batteriGraf').setAttribute('aria-hidden', String(!vis));
     $('batteriGraf').inert = !vis; // pillen kan ikke nås med tasterne, mens grafen er væk
+    opdaterMission(); // "Vis mig" står ikke, mens grafen står (kortet bliver lavere)
   }
   if (!vis) return;
   const fald = graf.length ? graf[graf.length - 1][0] - graf[graf.length - 1][1] : 0;
@@ -980,6 +1040,7 @@ function kortslutning(nål) {
 // ---------- Hvert billede ----------
 function opdater(dt) {
   dt *= tidsFaktor;
+  skilteStørrelse();
   for (const ion of ioner) if (ion.stil && (ion.stil.t += dt / STIL_TID) >= 1) ion.stil = null;
   // Trin 4: Tiden står stille, så længe man gætter (klodsen sætter fasen lige efter trinets start, så det første billede
   // ser allerede 'gæt'). Et gæt eller et tryk på "Sluk" sætter den i gang
@@ -1341,6 +1402,113 @@ function lavTryk() {
 // Midten ligger lidt under 0, fordi kameraet ser lidt oppefra (forkanten forneden kommer længere ned i billedet).
 const FOKUS_HELE = { mål: [0, 2.5, 0], kasse: [13.2, 10.8] };
 const ION_PX = 20;
+
+// Hele batteriet så stort som muligt (6. december 2026, fund 5 i docs/plan-batteri-tur.md afsnit 1b: på tablet på langs
+// var det kun ca. 400 × 220 px). Før passede en fast kasse (13,2 × 10,8) i hullet med god margen. Nu regnes det ud med
+// kameraets egen projektion: kassen, ledningen og skiltene (i den størrelse, de får ved den afstand) skal stå inden for
+// hullet med HUL_MARGEN px til kanten, og målet flyttes, så det hele står midt i hullet. Hullet er #batteriHul, som CSS
+// gør mindre end scenen, hvor "Næste skridt" står (en stribe foroven, og på telefon på langs en kolonne til venstre), så
+// kortet ikke dækker batteriet. Og CSS-variablen --forbehold på hullet (højden på "Næste skridt" med grafen) holder
+// kassens top under kortet, mens ledningen og skiltet over den gerne må stå ved siden af kortet. Retningen er kameraets, som den er nu. Giver { mål, kasse } til fokusPå og passerTilBoks
+// (kassen er regnet, så passerTilBoks giver lige præcis den afstand).
+const HUL_MARGEN = 10;
+const pasPunkt = new THREE.Vector3();
+const pasRetning = new THREE.Vector3();
+const pasHøjre = new THREE.Vector3();
+const pasOp = new THREE.Vector3();
+let pasKamera = null;
+const PAS_HJØRNER = [];
+for (const x of [-11.3, 11.3]) for (const y of [-5.2, 5.2]) for (const z of [-2.6, 2.6]) PAS_HJØRNER.push([x, y, z]);
+PAS_HJØRNER.push([-11.2, 9.2, 0], [11.2, 9.2, 0]); // ledningens hjørner (røret er 0,2 tykt)
+function pasBatteri() {
+  const k = verden.kamera;
+  const hul = verden.hul;
+  if (!k || !hul?.width) return FOKUS_HELE;
+  pasKamera ??= k.clone();
+  pasKamera.copy(k);
+  const lær = verden.renderer.domElement.getBoundingClientRect();
+  pasRetning.subVectors(k.position, verden.styring.target);
+  if (pasRetning.lengthSq() < 1e-6) pasRetning.set(0.38, 0.32, 1);
+  pasRetning.normalize();
+  const skærm = (v) => {
+    pasPunkt.copy(v).project(pasKamera);
+    return [lær.left + ((pasPunkt.x + 1) / 2) * lær.width, lær.top + ((1 - pasPunkt.y) / 2) * lær.height];
+  };
+  // Kassen om alt på skærmen, når kameraet står i afstanden d fra målet
+  const kasse = (d, mål) => {
+    pasKamera.position.copy(mål).addScaledVector(pasRetning, d);
+    pasKamera.lookAt(mål);
+    pasKamera.updateMatrixWorld();
+    pasHøjre.set(1, 0, 0).applyQuaternion(pasKamera.quaternion);
+    pasOp.set(0, 1, 0).applyQuaternion(pasKamera.quaternion);
+    const [, a] = skærm(mål);
+    const [, b] = skærm(pasPunkt.copy(mål).add(pasOp));
+    const pr = Math.abs(a - b);
+    const f = Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (1.2 * pr * SKRIFT_ANDEL)));
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, top = Infinity;
+    const med = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+    PAS_HJØRNER.forEach((h, i) => {
+      const [x, y] = skærm(pasPunkt.fromArray(h));
+      med(x, y);
+      if (i < 8) top = Math.min(top, y); // kassens øverste hjørne (de 8 første er kassen)
+    });
+    for (const s of alleSkilte) {
+      if (s === køSkilt || s === pladsSkilte.katode || s === pladsSkilte.anode) continue; // (de står inden for kassen)
+      const [sx0, sy0] = s.userData.grund;
+      const [cx, cy] = skærm(skiltSted(s, f, pasPunkt));
+      const hb = (s.userData.tekstBredde ?? sx0) * f * pr / 2;
+      const hh = (sy0 * f * pr) / 2 * 0.7; // (teksten fylder ca. 70 % af lærredets højde)
+      med(cx - hb, cy - hh);
+      med(cx + hb, cy + hh);
+    }
+    return { x0, x1, y0, y1, pr, a: top - y0 };
+  };
+  // "Næste skridt" (med grafen) er --kort-b bredt og --kort-h højt (med margen). Batteriet står enten under kortet (kun
+  // kassen skal være under det, ledningen og skiltet over den må stå ved siden af) eller til højre for det. Det, der
+  // giver det største batteri, vælges
+  const stil = getComputedStyle($('batteriHul'));
+  const kortB = parseFloat(stil.getPropertyValue('--kort-b')) || 0;
+  const kortH = parseFloat(stil.getPropertyValue('--kort-h')) || 0;
+  const bund = hul.top + hul.height - HUL_MARGEN;
+  const højre = hul.left + hul.width - HUL_MARGEN;
+  const pas = (venstre, forbehold) => {
+    const mål = new THREE.Vector3(...FOKUS_HELE.mål);
+    // Det øverste, det hele må starte: margenen, eller så højt, at kassens top lige kommer under forbeholdet
+    const øverst = (r) => Math.max(hul.top + HUL_MARGEN, hul.top + forbehold - r.a);
+    let d = 40;
+    for (let gang = 0; gang < 3; gang++) {
+      // Den mindste afstand, hvor det hele kan være der (halvering mellem 8 og 300)
+      let lav = 8, høj = 300;
+      for (let i = 0; i < 24; i++) {
+        const m = (lav + høj) / 2;
+        const r = kasse(m, mål);
+        if (r.x1 - r.x0 <= højre - venstre && r.y1 - r.y0 <= bund - øverst(r)) høj = m; else lav = m;
+      }
+      d = høj;
+      // Flyt målet, så det hele står midt i den plads, det har
+      const r = kasse(d, mål);
+      const dx = (r.x0 + r.x1) / 2 - (venstre + højre) / 2;
+      const dy = (r.y0 + r.y1) / 2 - (øverst(r) + bund) / 2;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) break;
+      mål.addScaledVector(pasHøjre, dx / r.pr).addScaledVector(pasOp, -dy / r.pr);
+    }
+    return { d, mål };
+  };
+  const under = pas(hul.left + HUL_MARGEN, kortH);
+  const ved = kortB ? pas(hul.left + kortB, 0) : under;
+  const { d, mål } = ved.d < under.d ? ved : under;
+  // passerTilBoks regner med synsvinklen før centrerVindue (tan(fov/2) · H / den fulde højde)
+  const t = Math.tan(THREE.MathUtils.degToRad(k.fov / 2)) * (k.view?.enabled ? innerHeight / k.view.fullHeight : 1);
+  return { mål: mål.toArray(), kasse: [(d / 1.06) * t * (hul.width / innerHeight), 0.01] };
+}
+// Hullet skifter størrelse (en drejet tablet, et panel foldet væk): Batteriet passes igen, blødt. Ikke i turen (klodsen
+// kalder selv fokus eller layout)
+const hulStørrelse = new ResizeObserver(() => requestAnimationFrame(() => {
+  if (!aktiv || $('batteri').classList.contains('i-forløb')) return;
+  centrerVindue();
+  fokusPå({ ...pasBatteri(), blødt: true });
+}));
+
 function fokusKø() {
   const pr = ION_PX / 0.68; // px pr. enhed ved loftet
   const b = Math.min(FOKUS_HELE.kasse[0], Math.max(6.5, verden.hul.width / (2 * pr)));
@@ -1398,8 +1566,8 @@ const DEL = {
       skilte: [{ tekst: 'Ionerne breder sig ind', punkt: (v) => v.set(8, 0.6, 0) }],
     },
   },
-  fokus: (navn) => (navn === 'kø' ? fokusKø() : navn === 'hele' ? FOKUS_HELE : null),
-  layout: () => fokusPå({ ...FOKUS_HELE, blødt: true }),
+  fokus: (navn) => (navn === 'kø' ? fokusKø() : navn === 'hele' ? pasBatteri() : null),
+  layout: () => fokusPå({ ...pasBatteri(), blødt: true }),
   veje: [
     { tekst: 'Leg frit', primær: true, her: true },
     { tekst: 'Hvorfor falder spændingen?', hvorfor: 'batterisag' },
@@ -1448,6 +1616,40 @@ export function testAdgang() {
       grafHer: $('batteriGraf').parentElement.id, grafTekst: $('batteriGrafFald').textContent, lampeLys: lampeLys.material.opacity,
       stiller: ioner.filter((x) => x.stil).length,
     }),
+    // Batteriets plads på skærmen (6. december 2026): kassen (22,6 × 10,4 × 5,2) og ledningen (op til y = 9) i px,
+    // skiltenes skrifthøjde i px, og hvor meget af kassen og ledningen "Næste skridt" dækker (andel af firkantens areal)
+    plads: () => {
+      const k = verden.kamera;
+      const lær = verden.renderer.domElement.getBoundingClientRect();
+      const p = new THREE.Vector3();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, yLedning = Infinity;
+      for (const x of [-11.3, 11.3]) for (const y of [-5.2, 5.2, 9.2]) for (const z of [-2.6, 2.6]) {
+        p.set(x, y, z).project(k);
+        const sx = lær.left + ((p.x + 1) / 2) * lær.width;
+        const sy = lær.top + ((1 - p.y) / 2) * lær.height;
+        if (y === 9.2) { yLedning = Math.min(yLedning, sy); continue; }
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      }
+      const hul = verden.hul;
+      const m = $('batteriMission');
+      const mr = m && m.offsetParent ? m.getBoundingClientRect() : null;
+      const dækker = (r, a) => {
+        if (!r) return 0;
+        const b = Math.max(0, Math.min(r.right, a[2]) - Math.max(r.left, a[0]));
+        const h = Math.max(0, Math.min(r.bottom, a[3]) - Math.max(r.top, a[1]));
+        return (b * h) / ((a[2] - a[0]) * (a[3] - a[1]));
+      };
+      const kasse = [x0, y0, x1, y1];
+      const skrift = alleSkilte.filter((s) => s.visible && s.material.opacity > 0.5).map((s) => (s.scale.y / 1.2) * 1.2 * pxPrEnhed() * SKRIFT_ANDEL);
+      return {
+        kasse: kasse.map(Math.round), bredde: Math.round(x1 - x0), højde: Math.round(y1 - y0), ledningTop: Math.round(yLedning),
+        hul: [hul.left, hul.top, hul.left + hul.width, hul.top + hul.height].map(Math.round),
+        skrift: Math.round(Math.min(...skrift) * 10) / 10, faktor: Math.round(skiltFaktor * 100) / 100,
+        missionDækker: Math.round(dækker(mr, kasse) * 100) / 100,
+        missionDækkerAlt: Math.round(dækker(mr, [x0, Math.min(y0, yLedning), x1, y1]) * 100) / 100,
+        mission: mr ? [mr.left, mr.top, mr.right, mr.bottom].map(Math.round) : null,
+      };
+    },
     // Hvor mange px er en ion i metaloxidets kant på skærmen nu (diameteren 0,68)?
     ionPx: () => {
       const k = verden.kamera;
