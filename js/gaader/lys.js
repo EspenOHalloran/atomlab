@@ -310,7 +310,7 @@ function lavSortHul() {
     let mangler = 2;
     const færdig = () => { if (--mangler === 0) vis(); };
     if (renderer.extensions.has('KHR_parallel_shader_compile')) {
-      klar = false;
+      klar = flade.visible = false; // (også før næste opdater)
       setTimeout(vis, VENT_LAMPE.sek * 1000);
     }
     const iLaget = new THREE.Group();
