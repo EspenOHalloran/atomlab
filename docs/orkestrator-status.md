@@ -1,12 +1,14 @@
 # Orkestratoren: status
 
-*Opdateret 6. december kl. ca. 07:40 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 6. december kl. ca. 08:55 UTC af orkestratoren session_01YQoBWHpcTCw1SuU8NhMU8a ved skift til en ny orkestrator. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Orkestrator nu:** session_01YQoBWHpcTCw1SuU8NhMU8a (startet af jer 4. december kl. 21:04 UTC). Den gamle (…Lo6zWTtpuowgAuhau) er arkiveret.
 - **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
-- **Kører:** "Forløb · Dit første atom trin 5 på tabletten" (session_01YQoBWK2A1x6C8AEpkiJ9jV, Opus høj) og "Molekyler · Når atomer mødes: parret og den skjulte elektron" (session_01YQoBWLxV3zMkVs5hwSJ9yy, Opus høj).
-- **Køen:** 1) Kvantefysik "Atomets toner" omarbejdes (`prompt-kvante-toner-omarbejdning.md`, Opus xhigh, skitse først, orkestratoren godkender den forsigtigt). Den starter, når en af de to er færdig. 2) Derefter rettelser fra Åbne punkter (spørg ikke om nye dele). Ikke prøvet endnu: forløb 3, gættene, underteksterne og W1-W6.
+- **Færdigt 6. december:** "Når atomer mødes" (#612), "Dit første atom" trin 5 ("Kun grafik" skjulte systemet, #613), rodaarsager.md delt op (#614) og de ustabile tests (#615).
+- **Kører:** "Kvantefysik · Omarbejd \"Atomets toner\"" (session_01YQoBWMih7xHNPMyvK9tDra, Opus xhigh). Skitsen er godkendt af orkestratoren (5 trin, ny kernesætning, UV grå og ikke lilla, forstørrelsen præcis). Den bygger og melder "færdig".
+- **Køen:** intet andet. Resten af Åbne punkter kræver jeres målinger. Køreplanens "M6" er allerede bygget (29. november). Start ikke nyt uden jer. Ugegrænsen har advaret.
+- **Næste prøve (jeres):** trin 5 i Dit første atom, "Når atomer mødes", de nye "Atomets toner", forløb 3, gættene, underteksterne og W1-W6.
 - **Venter på jer:** forslaget om gættene (`lige-nu/smaating.md`), som afgøres efter den næste prøve. Mørkt stof, SF3 og nye spor.
 - Færdigt 4. december: Kvantefysik T3 (#584), de røde tests (#582), wow-serien W1-W6 (#572-#578), grafen i Tyngdebølger (#580), notaterne fra pc-prøven (#599) og prompten til tablet-prøverne (#600).
 - **Jeres ønske 2. december: ingen byggesessioner uden jeres go.** Spørg kort med anbefaling, én ting ad gangen. Næste forslag: tages fra køreplanen og Åbne punkter (spørg først).
