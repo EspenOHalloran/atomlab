@@ -232,6 +232,10 @@ export const MÆRKER = {
   atom: 'Hydrogenatom',
   trappe: 'Elektronens trin',
   fri: 'Fri',
+  // Turen (omarbejdet 6. december 2026): skinnens ender og kernen midt i skyen
+  langsomt: 'Langsomt',
+  hurtigt: 'Hurtigt',
+  kerne: 'I midten: kernen (plus)',
 };
 // Måleren i dalen
 export const DAL_TEKST = {
@@ -248,7 +252,8 @@ export function lampeTekst(nm) {
 }
 export function faldTekst(fra, til) {
   const nm = springNm(fra, til);
-  return `${fra} → ${til}: ${lysOrd(nm)}`;
+  // Ultraviolet er ikke en farve (orkestratoren 6. december 2026): mærket siger, at det ikke kan ses
+  return synlig(nm) ? `${fra} → ${til}: ${lysOrd(nm)}` : `${fra} → ${til}: ultraviolet, kan ikke ses`;
 }
 
 // "Hvorfor?"-kortene i højre panel (js/data/hvorfor.js)

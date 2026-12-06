@@ -4,6 +4,10 @@
 // svinger den sig op til en stor, rolig bølge med 1, 2 eller 3 buer, ved alle andre rokker den kun lidt. Modellen og
 // tallene står i js/data/kvante-toner.js (STRENG og forstærkning til testen). Gruppen har sine egne enheder: Strengen
 // går fra x = 0 (motorens arm) til x = LÆNGDE (stolpen) i højden y = 0, og js/kvante-toner.js stiller den i scenen.
+// Turen (omarbejdet 6. december 2026): Uden motor (visMotor(false)) er strengen spændt mellem to stolper, og knips() giver
+// den et knips (en spids form, der bliver blød, fordi de høje toner dør hurtigere ud, som på en rigtig streng). stående(n)
+// tegner en stående bølge med n buer (trinet "Elektronens trin" sammenligner med skyen), og skinnen med knoppen under
+// strengen er motorens fart ("Langsomt" til "Hurtigt", trinet "Find strengens toner").
 
 import * as THREE from 'three';
 import { blødTekstur } from '../kosmos/faelles.js';
@@ -18,6 +22,13 @@ const A = STRENG.motor * LÆNGDE; // motorens udsving i scenen
 const BÅND = 0.028; // strengens halve tykkelse
 const GLØD = 0.16; // gløden om strengen (halv bredde)
 const BLINK_TID = 0.9; // s, glimtet langs strengen, når turen finder en ny tone (wow-runden i T3)
+const KNIPS = 0.1; // knipsets udsving (af længden)
+const KNIPS_DÆMP = 0.06; // dæmpningen uden motor (et knips klinger i flere sekunder)
+const HØJ_DÆMP = 0.009; // uden motor: de høje toner dør hurtigere ud (v'' fra krumningen af v, stabil under h²/(2·DT))
+const STÅ = 0.05; // den stående bølges udsving (af længden)
+const STÅ_SKIFT = 0.45; // s, den stående bølge skifter antal buer
+export const SKINNE_Y = -0.95; // skinnen under strengen (gruppens enheder)
+const SKINNE_Z = 0.3;
 
 export function lavStreng() {
   const gruppe = new THREE.Group();
@@ -30,6 +41,8 @@ export function lavStreng() {
   const form = new Float32Array(N + 1);
   let højde = HØJDE; // strengens højde over bordet (højere på et smalt billede, sætHøjde)
   let blinkT = 0; // 1 → 0: glimtet langs strengen (blink())
+  let motorPå = true;
+  let stå = null; // { n, fra, e, t }: den stående bølge (stående(n)), ellers regnes strengen
 
   // Stolpen til højre og motoren til venstre (en kasse på en søjle, et hjul, der drejer, og en arm, der går op og ned)
   const metal = new THREE.MeshStandardMaterial({ color: 0x5a6789, roughness: 0.55, metalness: 0.3 });
@@ -48,6 +61,39 @@ export function lavStreng() {
   prik.rotation.x = Math.PI / 2;
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.06), metal);
   gruppe.add(stolpe, knop, søjle, motor, hjul, prik, arm);
+  // Uden motor: en stolpe i venstre ende også
+  const stolpeV = stolpe.clone();
+  stolpeV.position.x = 0;
+  const knopV = knop.clone();
+  knopV.position.x = 0;
+  stolpeV.visible = knopV.visible = false;
+  gruppe.add(stolpeV, knopV);
+  const motorDele = [søjle, motor, hjul, prik, arm];
+
+  // Skinnen under strengen: motorens fart fra "Langsomt" (venstre) til "Hurtigt" (højre, en pil), en knop og et mærke for
+  // hver tone, man har fundet
+  const skinne = new THREE.Group();
+  const skinneMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 0.68, 1.0) });
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(LÆNGDE, 0.035, 0.035), skinneMat);
+  bar.position.set(LÆNGDE / 2, 0, 0);
+  const spids = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 16), skinneMat);
+  spids.rotation.z = -Math.PI / 2;
+  spids.position.set(LÆNGDE + 0.1, 0, 0);
+  const knopMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.1, 0.6) });
+  const skinneKnop = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), knopMat);
+  const knopGlød = new THREE.Sprite(new THREE.SpriteMaterial({ map: blødTekstur(), color: 0xffd98a, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
+  knopGlød.scale.setScalar(0.5);
+  skinneKnop.add(knopGlød);
+  const streger = [1, 2, 3].map(() => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.24, 0.035), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.1, 0.5) }));
+    m.visible = false;
+    skinne.add(m);
+    return m;
+  });
+  skinne.add(bar, spids, skinneKnop);
+  skinne.position.set(0, SKINNE_Y, SKINNE_Z);
+  skinne.visible = false;
+  gruppe.add(skinne);
 
   // Strengen: et lysende bånd og en blød glød, der følger punkterne (faste x, nye y hvert billede)
   const kerneMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.05, 0.8), side: THREE.DoubleSide });
@@ -105,17 +151,20 @@ export function lavStreng() {
 
   // Strengen regnes frem i små trin (strengens tid = rigtig tid · STRENG.tid). Motoren: y(0) = a · sin(ωt), ω = π · tonen.
   function opdater(dt) {
+    if (stå) return opdaterStående(dt);
     rest += Math.min(dt, 0.1) * STRENG.tid;
     const h = 1 / N;
     const c2 = 1 / (h * h);
-    const β2 = 2 * STRENG.dæmpning;
+    const β2 = 2 * (motorPå ? STRENG.dæmpning : KNIPS_DÆMP); // (et knips klinger lidt længere)
     const ω = Math.PI * t;
-    const a = STRENG.motor;
+    const a = motorPå ? STRENG.motor : 0;
+    // Uden motor dør de høje toner hurtigere ud end grundtonen (som på en rigtig streng), så et knips bliver én blød bue
+    const η = motorPå ? 0 : HØJ_DÆMP * c2;
     while (rest >= DT) {
       rest -= DT;
       fase = (fase + ω * DT) % (2 * Math.PI);
       y[0] = a * Math.sin(fase);
-      for (let i = 1; i < N; i++) v[i] += DT * (c2 * (y[i + 1] - 2 * y[i] + y[i - 1]) - β2 * v[i]);
+      for (let i = 1; i < N; i++) v[i] += DT * (c2 * (y[i + 1] - 2 * y[i] + y[i - 1]) - β2 * v[i] + η * (v[i + 1] - 2 * v[i] + v[i - 1]));
       for (let i = 1; i < N; i++) y[i] += DT * v[i];
       top *= 0.995; // (falder til det halve på ca. et halvt sekund)
       let m = 0;
@@ -132,6 +181,22 @@ export function lavStreng() {
     const b = blinkT * blinkT * (ROLIG ? 0.4 : 1);
     glød.halv = GLØD * (1 + 0.55 * styrke + 1.4 * b);
     glødMat.opacity = 0.42 + 0.3 * styrke + 0.3 * b;
+    tegn();
+  }
+
+  // Den stående bølge med n buer: y = STÅ · sin(nπx) · sin(nπ · tid), og et blødt skift, når n ændres
+  function opdaterStående(dt) {
+    stå.t += Math.min(dt, 0.1) * STRENG.tid;
+    stå.e = ROLIG ? 1 : Math.min(1, stå.e + dt / STÅ_SKIFT);
+    const e = stå.e * stå.e * (3 - 2 * stå.e);
+    for (let i = 0; i <= N; i++) {
+      const x = i / N;
+      const ny = Math.sin(stå.n * Math.PI * x) * Math.sin(stå.n * Math.PI * stå.t);
+      const før = stå.fra ? Math.sin(stå.fra * Math.PI * x) * Math.sin(stå.fra * Math.PI * stå.t) : 0;
+      y[i] = STÅ * (før * (1 - e) + ny * e);
+    }
+    glød.halv = GLØD * 1.3;
+    glødMat.opacity = 0.6;
     tegn();
   }
 
@@ -163,8 +228,56 @@ export function lavStreng() {
     opdater,
     udsving,
     knuder,
+    // Motoren til venstre (laboratoriet og trinet med skinnen) eller en stolpe i begge ender (knipset)
+    visMotor(på) {
+      motorPå = på;
+      for (const d of motorDele) d.visible = på;
+      skær.visible = på;
+      stolpeV.visible = knopV.visible = !på;
+    },
+    // Et knips ved x (0-1 langs strengen): en spids form, der slippes
+    knips(x = 0.5) {
+      stå = null;
+      for (let i = 1; i < N; i++) {
+        const u = i / N;
+        y[i] += KNIPS * (u < x ? u / x : (1 - u) / (1 - x));
+        v[i] = 0;
+      }
+      top = 0;
+      tegn();
+    },
+    // Den stående bølge med n buer (null: strengen regnes igen, i ro)
+    stående(n) {
+      if (!n) {
+        if (stå) { stå = null; this.nulstil(); }
+        return;
+      }
+      if (stå?.n === n) return;
+      stå = { n, fra: stå ? stå.n : 0, e: stå ? 0 : 1, t: stå ? stå.t : 0 };
+      if (!stå.fra) stå.e = ROLIG ? 1 : 0;
+    },
+    buer: () => stå?.n ?? 0,
+    motor: () => motorPå,
+    // Stolperne og motorens søjle (væk, når strengen hænger lille over skyen i trinet "Elektronens trin")
+    visStolper(på) {
+      stolpe.visible = på;
+      stolpeV.visible = på && !motorPå;
+      søjle.visible = på && motorPå;
+    },
+    skinne: () => skinne.visible,
+    // Skinnen: synlig, knoppens plads (0-100 som tonens skyder) og mærket for en fundet tone
+    visSkinne(på) { skinne.visible = på; },
+    sætKnop(s) { skinneKnop.position.x = (s / 100) * LÆNGDE; },
+    markér(n, s) {
+      const m = streger[n - 1];
+      if (!m) return;
+      m.visible = true;
+      m.position.x = (s / 100) * LÆNGDE;
+    },
+    nulstilSkinne() { for (const m of streger) m.visible = false; },
     // Strengen i ro igen (Forfra)
     nulstil() {
+      stå = null;
       y.fill(0);
       v.fill(0);
       form.fill(0);
@@ -177,13 +290,22 @@ export function lavStreng() {
     // Punkter til mærkerne (i gruppens koordinater): motoren og strengens midte
     punkt(hvad, ud) {
       if (hvad === 'motor') return ud.set(-0.42, -0.62, 0.25);
+      if (hvad === 'knop') return ud.set(skinneKnop.position.x, SKINNE_Y, SKINNE_Z);
+      if (hvad === 'skinneStart') return ud.set(0, SKINNE_Y - 0.1, SKINNE_Z);
+      if (hvad === 'skinneSlut') return ud.set(LÆNGDE + 0.2, SKINNE_Y, SKINNE_Z);
+      if (hvad.startsWith('bue')) { const m = streger[Number(hvad.slice(3)) - 1]; return ud.set(m.position.x, SKINNE_Y - 0.14, SKINNE_Z); }
+      if (hvad === 'top') return ud.set(LÆNGDE / 2, STÅ * LÆNGDE + 0.15, 0);
       return ud.set(LÆNGDE / 2, 0, 0);
     },
+    // Et punkt på skinnen (0-1) i gruppens enheder (til trækket langs skinnen)
+    skinnePunkt: (u, ud) => ud.set(u * LÆNGDE, SKINNE_Y, SKINNE_Z),
     // Højden over bordet: stolpen og motorens søjle bliver længere, så de stadig står på bordet (gruppens y sættes udefra)
     sætHøjde(h) {
       højde = h;
-      stolpe.scale.y = (h + 0.12) / (HØJDE + 0.12);
-      stolpe.position.y = -h / 2 + 0.06;
+      for (const st of [stolpe, stolpeV]) {
+        st.scale.y = (h + 0.12) / (HØJDE + 0.12);
+        st.position.y = -h / 2 + 0.06;
+      }
       søjle.scale.y = (h - 0.3) / (HØJDE - 0.3);
       søjle.position.y = -h / 2 - 0.15;
     },

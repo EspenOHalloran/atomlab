@@ -2,6 +2,18 @@
 
 Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 3. december 2026 (efter T2):
 
+Flyttet 6. december 2026 (efter omarbejdningen af "Atomets toner"):
+
+**Valgene til forløb 1 (valgt af orkestratoren 2026-11-20, kan ændres af jer):**
+- Id `kvante`, titlen "Kvantefysik", tredje del i Atomer efter Det periodiske system, status "prøve", et tegnet ikon (prikker i striber).
+- "Skyd" virker, mens knappen holdes nede, og det går hurtigere og hurtigere. Et kort tryk skyder ét skud (tastaturet fem).
+- Modellen er cos²·sinc² med d = 4a (7 striber i den brede bunke), og prikkerne trækkes med et fast frø, så testen kan regne på mønstret.
+- Gåde-kortet får ingen egen 3D-scene: lyset på skinnen og en knap til bænken, som Livets begyndelse (G4e).
+- Sammenfiltring venter på forløb 4 (jeres svar 5 i drejebogen og E7 punkt 6), ikke et kort i forløb 1.
+
+**T3 turen "Atomets toner" (4. december 2026, Opus høj, koden i [kode/kvante-3.md](../kode/kvante-3.md)):** Fire trin, hvor man trækker i 3D ved en gul ring (tonen ved motoren, farven ved lampen ud i ultraviolet, et tryk på atomet, mens elektronen venter på trin 3, og skyen ned i bunden af dalen), opsamlingen (atomerne ville falde sammen uden trinene, og sekundet er bestemt af cæsium), ordet `energitrin` i Ordbogen og linket "Hvorfor har atomet trin? ›" i Værkstedets Atom-fane med "Elektronsky" tændt. Wow-runden: Strengens glød vokser med udsvinget, og et glimt løber langs den, når en ny tone findes. Faktatjek (20 påstande, Sonnet til kilderne, Opus vurderede) i [faktatjek-toner.md](../fakta-kvantefysik/faktatjek-toner.md): Heisenberg er taget ud af "elektronens bølge" (også i kortet "Hvordan ved vi det?"). Testen `kvante-toner` (10 tjek).
+- **Valgt af orkestratoren 2026-12-04, kan ændres af jer:** (1) Alle fire trin trækker eller trykker i 3D ved en gul ring, som bakken (ikke venstre panels skydere i turen). (2) Værkstedets link åbner scenen, og turen starter selv første gang.
+
 Flyttet 4. december 2026 (efter Wow W2):
 
 **T2 "Dalen" (3. december 2026, Opus høj, koden i [kode/kvante-2.md](../kode/kvante-2.md)):** Skyderen "Skyens størrelse" nederst i venstre panel klemmer skyen på det nederste trin eller breder den ud. Imens toner strengen og lyset ud, kameraet går tæt på atomet og trappen, og måleren "Elektronens energi" står ved siden af (til venstre på et bredt billede, øverst på et smalt): kurven E(a) = 13,6 eV · ((a₀/a)² − 2a₀/a) med bunden ved "Trin 1", en prik for skyen lige nu og to søjler (bevægelse op, kernens træk ned). Tæt på bunden falder skyderen på plads (0,053 nm). Alt andet får skyen tilbage til bunden og strengen og lyset frem igen. "Ærligt talt": En klemt sky er ikke et trin, måleren viser energien i gennemsnit. Faktatjek nederst i [faktatjek-toner.md](../fakta-kvantefysik/faktatjek-toner.md). Test `kvante-dal` (9 tjek). Valgene står i planens "Status".
