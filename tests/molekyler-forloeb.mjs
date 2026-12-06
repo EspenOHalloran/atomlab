@@ -77,6 +77,10 @@ await page.click('#molekyler .fl-næste');
 await gæt(1);
 await G('spol', 1);
 await stille();
+// Prøven 6. december 2026: én af oxygens elektroner lå bag kuglen. Nu vender alle elektroner uden partner mod kameraet
+await page.waitForFunction(() => atomlabTest.molekyler.byg.elektronerForan() > 0.3, null, { timeout: 5000, polling: 100 }).catch(() => {});
+const foran = await G('elektronerForan');
+tjek('trin 2: alle elektroner uden partner (O og de tre H) vender mod kameraet, ingen ligger bag kuglen', foran > 0.3, String(foran));
 await træk(await G('atomPå', 1), await G('atomPå', 2)); // H på H
 await page.waitForTimeout(500);
 const hh = { bånd: (await G('bånd')).length, linje: await linje() };
