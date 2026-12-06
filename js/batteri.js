@@ -1413,6 +1413,7 @@ const ION_PX = 20;
 // Retningen er kameraets, som den er nu. Giver { mål, kasse } til fokusPå og passerTilBoks (kassen er regnet, så
 // passerTilBoks giver lige præcis den afstand).
 const HUL_MARGEN = 10;
+const HUL_SIDE = 28; // (i siderne står fanerne ‹ og ›, 22 px brede)
 const pasPunkt = new THREE.Vector3();
 const pasRetning = new THREE.Vector3();
 const pasHøjre = new THREE.Vector3();
@@ -1471,7 +1472,7 @@ function pasBatteri() {
   const kortB = parseFloat(stil.getPropertyValue('--kort-b')) || 0;
   const kortH = parseFloat(stil.getPropertyValue('--kort-h')) || 0;
   const bund = hul.top + hul.height - HUL_MARGEN;
-  const højre = hul.left + hul.width - HUL_MARGEN;
+  const højre = hul.left + hul.width - HUL_SIDE;
   const pas = (venstre, forbehold) => {
     const mål = new THREE.Vector3(...FOKUS_HELE.mål);
     // Det øverste, det hele må starte: margenen, eller så højt, at kassens top lige kommer under forbeholdet
@@ -1495,7 +1496,7 @@ function pasBatteri() {
     }
     return { d, mål };
   };
-  const under = pas(hul.left + HUL_MARGEN, kortH);
+  const under = pas(hul.left + HUL_SIDE, kortH);
   const ved = kortB ? pas(hul.left + kortB, 0) : under;
   const { d, mål } = ved.d < under.d ? ved : under;
   // passerTilBoks regner med synsvinklen før centrerVindue (tan(fov/2) · H / den fulde højde)
