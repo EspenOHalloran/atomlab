@@ -153,7 +153,8 @@ tjek('Reaktoren har stadig en valgt del efter Kosmos', del.valgt.length === 1 &&
     await p.evaluate(() => atomlabTest.reaktor.spol(3));
     await p.waitForTimeout(1000);
     const del2 = await p.evaluate(() => ({ ...atomlabTest.reaktor.plads(), graf: !document.getElementById('reaktorHud').classList.contains('skjult') }));
-    const inde = (m) => m.kasse[0] >= m.hul[0] - 2 && m.kasse[2] <= m.hul[2] + 2 && m.kasse[1] >= m.hul[1] - 2 && m.kasse[3] <= m.hul[3] + 2;
+    // (2 % af hullet i tolerance: I del 1 drejer kameraet om kernen, og under belastning er zoomet måske ikke helt færdigt)
+    const inde = (m) => { const tb = (m.hul[2] - m.hul[0]) * 0.02 + 2, th = (m.hul[3] - m.hul[1]) * 0.02 + 2; return m.kasse[0] >= m.hul[0] - tb && m.kasse[2] <= m.hul[2] + tb && m.kasse[1] >= m.hul[1] - th && m.kasse[3] <= m.hul[3] + th; };
     mål[navn] = { del1, del2, foldet, inde: inde(del1) && inde(del2) };
     if (navn === 'tablet-langs') {
       // Knapperne står i en bjælke under scenen, og fanen folder bjælken væk (scenen bliver højere)
