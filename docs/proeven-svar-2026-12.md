@@ -32,3 +32,12 @@
 
 ## 3. Mars ved Jezero
 **Svar (jeres ord):** Ingen frys. Højdekortet ses. De to lige streger blev ikke set. **Måling:** 606 MB efter første indlæsning, 738 MB efter fem skift, ryk op til 570 ms under indlæsningen af 8k-kortene (browserens afkodning). **Rettelse:** ingen. Hukommelsen holdes øje med. "Op i kredsløb" og tilbage (21.58): 431 MB bagefter (højst 655), 60 billeder/s, 2 ryk på ca. 55 ms, ingen frys. Frysningen 13. november er **ikke genskabt**; hukommelsen frigives, når man forlader Mars.
+
+---
+# Prøverne på tabletten (Tab A11), 6. december 2026
+*Skrevet af Sonnet-sessionen "Prøver på tabletten" ud fra jeres svar og skærmbilleder. Prompten: [prompt-tablet-proever.md](prompt-tablet-proever.md).*
+
+## 1. "Dit første atom" med sønnen (på langs)
+**Svar (jeres ord):** Sønnen gik i stå i **trin 5** ("Tryk på H eller He"): hverken han eller faren kunne se, hvad der skulle trykkes på, det periodiske system manglede. Resten virkede fint: trin 2, gættet, de to neutroner og elektronen. Faren: "teksten er lidt lille, og noget af den kan overses."
+**Set på billederne:** Spørgsmålet står over svarene (trin 2), og "Dit gæt: En elektron. Ja." står foran svaret (rettelsen fra #602 virker). Trin 5 viser kun teksten og atomet, intet H/He at trykke på.
+**Rettelse (venter, Opus):** Trin 5 skal vise det periodiske system (eller knapperne H og He) på tabletten på langs, ellers kan intet barn komme videre. Teksten i panelet er for lille på tabletten (se Åbne punkter).
