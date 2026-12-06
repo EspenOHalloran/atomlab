@@ -1,6 +1,9 @@
 # Prompt: Solsystemet · Faktagrundlag og drejebog for asteroidebæltet
 
-*Skrevet af orkestratoren 6. december 2026 efter jeres ønske: asteroidebæltet opprioriteres sammen med landing på månerne, med flot 3D. Model: Opus. Effort: høj. Spor: Solsystemet.*
+*Skrevet af orkestratoren 6. december 2026 efter jeres ønske: asteroidebæltet opprioriteres sammen med landing på månerne, med flot 3D. Model: Opus. Effort: xhigh (jeres krav 6. december, se nedenfor). Spor: Solsystemet.*
+
+
+**Jeres krav (6. december 2026, ordret):** "Den skal sidde der. Altså fortælling, ui/ux og 3d skal være i top. Hvis de betyder xhigh eller max så er det sådan det skal være." Derfor: **effort xhigh** til drejebogen og til hvert byggetrin; **max** til et trin med en ny, svær shader (fx Titans dis eller isen på Europa), hvis drejebogen vurderer, at det løfter kvaliteten. Drejebogen skal have en wow-gennemgang pr. trin (stilguiden C1), en gennemgang af UI/UX på telefon, tablet og pc (tjekliste D) og en fortælling, der kan læses højt.
 
 ---
 
@@ -19,6 +22,6 @@ Ceres (dværgplanet, Occator og de lyse pletter, mulig saltvand under overfladen
 - **Wow i 3D, konkret:** flyvningen ind i bæltet (prikkerne bliver til klipper, men der er langt imellem), Ceres og Vesta som formmodeller med Dawns kort og højder, lyset, de første 5 sekunder. Hvad er nyt, og hvad genbruges?
 - **Data:** formmodeller og kort med fri licens (Dawn: PDS/SBN, USGS). Tjek med `curl`, om kilderne kan hentes. Et lukket domæne sendes til orkestratoren (brugeren åbner det).
 - **Ydelse** på Tab A11 (`LAV_KVALITET`).
-- **Byggetrin:** 2-4 trin, hver én PR, med effort og en prompt pr. trin.
+- **Byggetrin:** 2-4 trin, hver én PR, med effort (xhigh; max til en ny, svær shader, hvis det løfter kvaliteten) og en prompt pr. trin.
 
 **Rør ikke sporet Måner** (`js/maaner*`, `docs/lige-nu/maaner.md`), som kører samtidig. Ret sporets fil (planen), og merge. Bed så orkestratoren om go til trin 1 med din anbefaling.
