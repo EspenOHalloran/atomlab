@@ -27,7 +27,10 @@ const øj = await page.evaluate(() => {
   const pille = () => document.getElementById('fusLangsom').classList.contains('vist');
   f.visMig();
   let ø = null;
-  for (let i = 0; i < 800 && !ø?.slags; i++) { f.spolAlt(0.02); ø = f.øjeblik(); }
+  // Et øjeblik, der lige er startet (t under 0,1 s): En proton kan have smeltet sammen af sig selv i de rigtige billeder før
+  // dette kald, og så var dens øjeblik allerede 1,8 s gammelt og slut lige efter (4. december 2026 under belastning).
+  // "Vis mig" er den første, man selv laver, så den starter et nyt øjeblik.
+  for (let i = 0; i < 800 && !(ø?.slags && ø.t < 0.1); i++) { f.spolAlt(0.02); ø = f.øjeblik(); }
   f.spolAlt(0.3);
   const midt = f.øjeblik();
   const midtPille = pille();

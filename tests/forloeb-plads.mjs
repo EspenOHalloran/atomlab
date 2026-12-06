@@ -100,7 +100,13 @@ tjek('"Dit første atom" trin 5: det lille periodiske system står i kolonnen, o
 // ---------- Ild: fokus pr. trin ----------
 await page.goto(`${ADRESSE}/?test&forloeb=ild#ild`);
 await page.waitForFunction(() => atomlabTest.ild?.forløb.kører() === 'ild', null, { timeout: 20000 });
-const vent = () => page.waitForFunction(() => !atomlabTest.ild.fokusKører(), null, { timeout: 5000, polling: 50 });
+// Kameraets fokus startes først i næste billede (nytLayout i js/forloeb.js). Under belastning går der over et sekund mellem
+// to billeder, så testen så "intet fokus kører", før det var startet, og målte skeen fra hele bordet (6. december 2026).
+// Derfor ventes der først to billeder.
+const vent = async () => {
+  await T(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.waitForFunction(() => !atomlabTest.ild.fokusKører(), null, { timeout: 5000, polling: 50 });
+};
 const kameraNu = () => T(() => ({ fokus: atomlabTest.ild.forløb.fokus() }));
 await vent();
 const lille = await T(() => getComputedStyle(document.querySelector('#ild .fl-eller') ?? document.body).display);
