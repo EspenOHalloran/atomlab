@@ -10,9 +10,11 @@
 // "Elektronens energi" viser kurven E(a) med bunden ved det nederste trin og de to søjler (bevægelse og kernens træk).
 // Mens man arbejder med skyen, er strengen, lyset og lampen væk, og kameraet ser tæt på atomet og trappen ved siden af
 // måleren (mindre på skærmen ad gangen). Rører man ved noget andet, glider skyen tilbage til bunden.
-// Turen "Atomets toner" (T3, teksterne i js/data/forloeb/kvante-toner.js) står her med sin egen DEL, som bakkens: Venstre
-// panel er skjult i turen, så man trækker i tonen ved motoren, i farven ved lampen og i skyen ved den gule ring, og i
-// trin 3 trykker man på atomet (elektronen venter på trin 3, til man trykker).
+// Turen "Atomets toner" (teksterne i js/data/forloeb/kvante-toner.js, lavet om 6. december 2026 efter prøven) står her med
+// sin egen DEL, som bakkens: Venstre panel er skjult i turen, og hvert trin viser kun sin ting (strengen alene, strengen
+// med motoren og skinnen, atomet og trappen med strengen øverst, atomet og trappen med farvelinjen, og skyen alene).
+// Lampen, strålen, skærmen og dalens måler er kun i laboratoriet. Hvert træk har en gul ring (hvor man tager fat), et mål
+// og en prikket pil imellem: knoppen langs skinnen, elektronen op ad trappen og skyen ind mod kernen.
 
 import * as THREE from 'three';
 import { verden, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -23,10 +25,10 @@ import { blødTekstur } from './kosmos/faelles.js';
 import { gemVisning } from './atom.js';
 import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
 import { TONER } from './data/forloeb/kvante-toner.js';
-import { lavStreng, LÆNGDE, HØJDE } from './kvante/streng.js';
-import { lavTrappe, ATOM_Y } from './kvante/trappe.js';
+import { lavStreng, LÆNGDE, HØJDE, SKINNE_Y } from './kvante/streng.js';
+import { lavTrappe, ATOM_Y, SKY } from './kvante/trappe.js';
 import {
-  TONE, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
+  TONE, STRENG, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
   lysFarve, synlig, erLinje, skiltTekst, panelTekst, panelTal, MÆRKER, lampeTekst, faldTekst, nmTekst, TONER_KORT, TRIN_HØJST,
   skyStørrelse, skySkyder, dalSted, dalEnergi, dalX, dalY, dalKurve, søjler, DAL_TEKST,
 } from './data/kvante-toner.js';
@@ -43,15 +45,40 @@ const FALD_MÆRKE = 1.8; // s, mærket "3 → 2: rødt lys" står ved atomet
 const TRYK_PX = 60; // et tryk så tæt på atomet får elektronen til at falde
 const SKY_TID = 0.35; // s, skyen glider til den nye størrelse (eller tilbage til bunden)
 const DAL_TONING = 0.4; // s, strengen og lyset toner ud og ind, når dalen kommer frem og går væk
-// Turen: Ringen står ved motorens hjul (i strengens gruppe), ved lampen eller om atomet. Så tæt på (px) kan man tage fat.
-const HJUL = new THREE.Vector3(-0.42, -0.3, 0.3);
+// Turen: så tæt på (px) kan man tage fat i ringen, og så tæt på strengen giver et tryk et knips
 const GREB_PX = 46;
+const KNIPS_PX = 40;
 const FUNDET_UDSVING = 3.5; // strengen svinger så kraftigt (gange motoren) ved en resonans, før tonen tæller som fundet
-const TRÆK_BREDDE = { tone: 0.55, farve: 0.6, sky: 0.5 }; // så stor en del af scenens bredde er hele skyderen
-const KLEMT = 0.45; // skyens størrelse, når trin 4 starter
-const TUR_FALD_VENT = 3.5; // s, turens trin 3: så længe står elektronen på trin 2 efter det røde fald
-const VIS_MIG_TONE = 1.2; // s mellem tonerne, når "Næste ›" viser trin 1
-const GREB_MÆRKE = { tone: 'Tonen', farve: 'Farven', sky: 'Skyen' }; // mærket ved ringen (samme ord som turens tekst)
+const VIS_MIG_TONE = 1.2; // s mellem tonerne, når "Næste ›" viser trinet med skinnen
+const VIS_MIG_SPRING = 0.9; // s mellem trinene, når "Næste ›" løfter elektronen op til trin 3
+const VIS_MIG_FARVE = 2.8; // s mellem faldene, når "Næste ›" finder farverne
+const KNIPS_SE = 1.4; // s: så længe svinger strengen efter knipset, før Så kommer
+const FARVE_VENT = 0.45; // s: elektronen falder så længe efter, man har sluppet den i turen (i laboratoriet VENT)
+const FARVE_SE = 1.0; // s efter den tredje farve, før Så kommer
+const KLEM_MIN = 0.3; // så lille kan skyen klemmes (i forhold til trin 1)
+const KLEM_NÅET = 0.65; // klemt så meget tæller (stilguiden B5: tæt på tæller)
+const BREDER_TID = 0.9; // s, skyen breder sig ud igen, når man slipper
+const PIL_PRIKKER = 7; // prikkerne i pilen fra ringen til målet
+// Mærket ved ringen (samme ord som turens tekst)
+const GREB_MÆRKE = { streng: 'Strengen', knop: 'Knoppen', markør: 'Elektronen', sky: 'Skyen' };
+// Hvad hvert trin i turen viser: strengen, atomet (skyen og kernen) og trappen. Lampen og lyset er væk i hele turen.
+// atomSkala: Atomet tegnes så mange gange større, så skyens lag kan ses (kameraet kommer ikke tættere end afstand 6).
+const TUR_DELE = {
+  knips: { streng: 1, atom: 0, trappe: 0 },
+  toner: { streng: 1, atom: 0, trappe: 0 },
+  trin: { streng: 1, atom: 1, trappe: 1, atomSkala: 1.5, snit: true },
+  farver: { streng: 0, atom: 1, trappe: 1, atomSkala: 1.5 },
+  bund: { streng: 0, atom: 1, trappe: 0, atomSkala: 2.4 },
+};
+const TUR_SKILT = {
+  knips: 'En streng, spændt fast i begge ender',
+  toner: 'Motoren ryster strengen',
+  trin: 'Hydrogenatomet og elektronens trin',
+  farver: 'Lyset fra hydrogen',
+  bund: 'Kernen trækker i elektronen',
+};
+const LILLE_STRENG = 0.42; // strengens størrelse over skyen i trinet "Elektronens trin"
+const STOR = '50-100 mio. gange større'; // atomet i trinet "Elektronens trin" (målt på telefon, tablet og pc, se faktatjekket)
 
 // efterTur: kaldes, når turen slutter (listen får ✓). bakken: { taget(), start() } til vejen "Gennem bakken".
 export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null }) {
@@ -86,15 +113,21 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   let kVis = 1; // skyens størrelse, som den er tegnet (glider mod v.k)
   // Turen
   let turTrin = null; // trinet i turen, der kører (eller null)
-  let lysTil = true; // lampen er tændt (slukket i turens trin 1, 3 og 4)
-  const fundet = new Set(); // trin 1: tonerne (1, 2 og 3 buer), hvor strengen har svunget kraftigt
-  let løftetUv = false; // trin 2: lyset har løftet elektronen fra det nederste trin
-  let faldet = false; // trin 3: elektronen er faldet fra trin 3 til 2
-  let skyRørt = false; // trin 4: man har trukket i skyen
-  let venter = false; // trin 3: elektronen venter på trin 3, til man trykker
-  let trykSnart = false; // trin 3: "Næste ›" trykker på atomet, så snart elektronen står stille
-  let visMigToner = null; // trin 1: { kø: [1, 2, 3], tid } mens "Næste ›" viser tonerne
-  let træk = null; // { id, hvor, x0, s0 } mens man trækker
+  let lysTil = true; // lampen er tændt (slukket i hele turen)
+  const fundet = new Set(); // 'toner': tonerne (1, 2 og 3 buer), hvor strengen har svunget kraftigt
+  const farverFundet = new Set(); // 'farver': de trin, elektronen er faldet fra ned til trin 2 (3 rød, 4 blågrøn …)
+  let uvSet = false; // 'farver': et fald ned til trin 1 (ultraviolet) er sket
+  let knipsTid = -1; // 'knips': s siden knipset (-1: intet knips endnu)
+  let nåetTrin = false; // 'trin': elektronen er sluppet på trin 3 eller højere
+  let klemtMin = 1; // 'bund': den mindste størrelse, skyen er klemt til
+  let slippet = false; // 'bund': skyen er sluppet efter at være klemt nok
+  let farveTid = 0; // 'farver': s siden den tredje farve
+  let venter = false; // elektronen bliver, hvor den er, til man slipper den (eller trykker)
+  let visMigToner = null; // 'toner': { kø: [1, 2, 3], tid } mens "Næste ›" viser tonerne
+  let visMigKø = null; // 'trin' og 'farver': { kø, tid } mens "Næste ›" viser trinet
+  let visMigKlem = -1; // 'bund': s, mens "Næste ›" klemmer skyen (-1: nej)
+  let glide = SKY_TID; // s, skyen glider så hurtigt mod sin størrelse (langsommere, når den breder sig ud igen)
+  let træk = null; // { id, hvad, x0, y0, d0, flyttet } mens man trækker
   let markør = false;
 
   // ---------- Bordet, lampen, strålen og skærmen ----------
@@ -152,26 +185,51 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   plet.position.copy(skærmPunkt).addScaledVector(new THREE.Vector3(Math.sin(-0.6), 0, Math.cos(-0.6)), 0.05); // skærmens forside
   plet.renderOrder = 5;
   gruppe.add(skærm, skærmFod, plet);
-  // I dalen toner strengen og hele lyset (lampen, strålen og skærmen) ud
-  const toning = lavToning([streng.gruppe, lampe, skærm, skærmFod], [strålMat.kerne, strålMat.glød, strålMat.uvKerne, strålMat.uvGlød, plet.material]);
+  // Delene toner hver for sig: strengen og lyset ud i dalen, og i turen det, trinet ikke handler om. Atomet (skyen, hvis
+  // gennemsigtighed trappen selv styrer) skjules bare.
+  const toning = {
+    streng: lavToning([streng.gruppe]),
+    lys: lavToning([lampe, skærm, skærmFod], [strålMat.kerne, strålMat.glød, strålMat.uvKerne, strålMat.uvGlød, plet.material]),
+    trappe: lavToning([trappe.trappeDel]),
+  };
+  const styrke = { streng: 1, lys: 1, atom: 1, trappe: 1 };
+  let atomSkala = 1;
   // Turens gule ring ved det, man skal trække i eller trykke på (stilguiden B9). Den vender mod kameraet og pulserer tre
   // gange, når den kommer frem (som bakkens ring i js/kvante/bakke.js).
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.215, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.05, 0.35), transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.183, 0.215, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.05, 0.35), transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
   ring.renderOrder = 7;
   ring.visible = false;
   gruppe.add(ring);
-  let ringHvor = null; // 'tone', 'farve', 'atom', 'sky' eller null
+  let ringHvor = null; // 'streng', 'knop', 'markør', 'sky' eller null
   let ringPuls = 0;
+  // Målet (hvorhen) er en svagere ring, og prikkerne i pilen løber fra ringen hen til målet
+  const målRing = new THREE.Mesh(ring.geometry, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.05, 0.35), transparent: true, opacity: 0.55, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+  målRing.renderOrder = 7;
+  målRing.visible = false;
+  gruppe.add(målRing);
+  let målHvor = null; // 'mål3', 'mål5', 'kerne' eller null
+  const pil = new THREE.Group();
+  const pilPrikker = [];
+  for (let i = 0; i < PIL_PRIKKER; i++) {
+    const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: blødTekstur(), color: 0xffd166, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    p.renderOrder = 7;
+    pil.add(p);
+    pilPrikker.push(p);
+  }
+  pil.visible = false;
+  gruppe.add(pil);
+  let pilTil = null; // pilen går fra ringen til 'skinneSlut', 'mål3', 'mål5' eller 'kerne'
+  let pilTid = 0;
 
   // ---------- Mærkerne i scenen ----------
   const mærker = {};
-  for (const hvad of ['motor', 'lampe', 'atom', 'trappe', 'fri', 'greb', 'trin1', 'trin2', 'trin3', 'trin4', 'trin5', 'trin6']) {
+  for (const hvad of ['motor', 'lampe', 'atom', 'trappe', 'fri', 'greb', 'langsomt', 'hurtigt', 'bue1', 'bue2', 'bue3', 'form', 'lag', 'kerne', 'trin1', 'trin2', 'trin3', 'trin4', 'trin5', 'trin6']) {
     const el = document.createElement('p');
     el.className = `kvt-mærke ${hvad.startsWith('trin') ? 'trin' : hvad}`;
     el.dataset.mærke = hvad;
     el.hidden = true;
     if (hvad === 'lampe') el.innerHTML = '<b></b><small></small>';
-    else el.textContent = MÆRKER[hvad] ?? (hvad.startsWith('trin') ? hvad.slice(4) : '');
+    else el.textContent = MÆRKER[hvad] ?? (hvad.startsWith('trin') ? hvad.slice(4) : hvad.startsWith('bue') ? (hvad === 'bue1' ? '1 bue' : `${hvad.slice(3)} buer`) : '');
     vindue.append(el);
     mærker[hvad] = el;
   }
@@ -186,6 +244,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   const skySkyderEl = $('kvtSky');
   skySkyderEl.addEventListener('input', () => sætSky(skyStørrelse(skySkyderEl.value)));
   const måler = lavMåler();
+  const farveLinje = lavFarver();
   // Regnbuen under farveskyderen (fra rødt over violet til ultraviolet, tegnet lilla)
   const regnbue = [];
   for (let i = 0; i <= 20; i++) {
@@ -205,6 +264,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     verden.styring.maxPolarAngle = Math.PI / 2 - 0.04;
     $('kvHvorfor').innerHTML = TONER_KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
     visStyring();
+    tegnDele(0, true);
     tegnSkilt(true);
     panel(true);
     tegnStråle();
@@ -217,9 +277,12 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     slipTræk();
     turTrin = null;
     visRing(null);
+    visMål(null);
+    visPil(null);
     gruppe.visible = false;
     for (const el of Object.values(mærker)) el.hidden = true;
     måler.el.hidden = true;
+    farveLinje.el.hidden = true;
     øvelse('kvante', false);
   }
 
@@ -233,15 +296,20 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     vent = pause = absorber = faldTid = 0;
     resonansFør = 0;
     lysTil = true;
-    venter = trykSnart = false;
+    venter = false;
     visMigToner = null;
     dal = false;
     dalStyrke = 0;
     v.k = kVis = 1;
+    glide = SKY_TID;
     trappe.sætSkala(1);
+    trappe.sætUro(0);
     tegnDalStyrke();
     måler.el.hidden = true;
+    farveLinje.el.hidden = true;
     streng.sætTone(v.t);
+    streng.visMotor(true);
+    streng.visSkinne(false);
     streng.nulstil();
     trappe.nulstil();
   }
@@ -359,7 +427,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     const nm = springNm(n, m);
     if (!trappe.fald(m, nm)) return;
     lyd.spring(false);
-    if (turTrin === 'fald' && n === 3 && m === 2) faldet = true;
+    if (turTrin === 'farver') fundetFarve(n, m);
     if (sidst === 'trin') {
       fald = [n, m, nm];
       titel = skiltTekst({ sidst: 'trin', fald }).titel;
@@ -367,13 +435,11 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     }
     pause = PAUSE;
     vent = m > 1 ? VENT_PÅ_2 : 0;
-    // Turens trin 3: Det røde fald (og mærket "3 → 2: rødt lys") står længe nok til, at Så kommer, før den falder videre
-    const turFald = turTrin === 'fald' && n === 3;
-    if (turFald) vent = TUR_FALD_VENT;
     faldNu = faldTekst(n, m);
-    const [r, g, b] = lysFarve(nm).map((x) => Math.round(Math.min(1, 0.35 + 0.75 * x) * 255));
+    // (ultraviolet er ikke en farve: mærket er gråt)
+    const [r, g, b] = synlig(nm) ? lysFarve(nm).map((x) => Math.round(Math.min(1, 0.35 + 0.75 * x) * 255)) : [176, 182, 196];
     faldFarve = `rgb(${r} ${g} ${b})`;
-    faldTid = turFald ? TUR_FALD_VENT : FALD_MÆRKE;
+    faldTid = FALD_MÆRKE;
     panel(true);
   }
 
@@ -385,16 +451,19 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     pause = Math.max(0, pause - dt);
     // Skyen glider mod den størrelse, skyderen siger, og strengen og lyset toner ud, mens dalen er fremme
     if (kVis !== v.k) {
-      const e = Math.min(1, dt / SKY_TID * 3);
+      const e = Math.min(1, dt / glide * 3);
       kVis = Math.abs(v.k - kVis) < 0.002 || ROLIG ? v.k : kVis + (v.k - kVis) * e;
       trappe.sætSkala(kVis);
     }
+    // En klemt sky ryster: mere bevægelse, jo mindre den er (bevægelsen går som 1/k²)
+    trappe.sætUro(kVis < 1 ? Math.min(1, (1 / (kVis * kVis) - 1) / 8) : 0);
     const mål = dal ? 1 : 0;
     if (dalStyrke !== mål) {
       dalStyrke = ROLIG ? mål : mål > dalStyrke ? Math.min(1, dalStyrke + dt / DAL_TONING) : Math.max(0, dalStyrke - dt / DAL_TONING);
       tegnDalStyrke();
       if (!dal && dalStyrke === 0) måler.el.hidden = true;
     }
+    tegnDele(dt);
     if (dal) absorber = 0;
     else if (!trappe.springer()) {
       const op = løfterTil(n, v.nm);
@@ -405,7 +474,6 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
           if (op && trappe.løft(op, v.nm)) {
             lyd.spring(true);
             vent = VENT;
-            if (turTrin === 'loeft' && n === 1) løftetUv = true;
             if (sidst === 'lys') {
               løftetAfLys = op;
               løftetFra = n;
@@ -417,10 +485,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
       } else if (op && pause <= 0 && lysTil) {
         absorber = ABSORBER;
         trappe.absorber(v.nm);
-      } else if (trykSnart) {
-        trykSnart = false;
-        trykAtom();
-      } else if (n > 1 && !venter) {
+      } else if (n > 1 && !venter && træk?.hvad !== 'markør') {
         vent -= dt;
         if (vent <= 0) falder(faldTil(n));
       }
@@ -446,7 +511,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   function tegnStråle() {
     const iAtom = strålIAtom();
     const uv = !synlig(v.nm);
-    const væk = dalStyrke >= 1 || !lysTil;
+    const væk = styrke.lys <= 0.001 || !lysTil;
     const nøgle = `${v.nm}|${iAtom}|${væk}|${lysTil}`;
     if (strålTegnet.nøgle !== nøgle) {
       strålTegnet.nøgle = nøgle;
@@ -475,9 +540,14 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
       const løftNu = sidst === 'lys' ? løfterTil(trappe.trin(), v.nm) : 0;
       if (sidst === 'tone' || sidst === 'lys' || sidst === 'sky' || !titel) titel = skiltTekst({ sidst, t: v.t, nm: v.nm, løft: løftNu, k: v.k }).titel;
     }
-    // Turens trin 1 tæller tonerne, man har fundet
-    const tal = turTrin === 'streng' ? { tal: `${fundet.size} af 3`, enhed: 'toner fundet' } : null;
-    skilt.sæt({ titel, tal, stille: stilleTitel });
+    if (turTrin) titel = turTitel();
+    // Turen tæller tonerne og farverne, man har fundet
+    const tal = turTrin === 'toner' ? { tal: `${fundet.size} af 3`, enhed: 'toner fundet' }
+      : turTrin === 'farver' ? { tal: `${Math.min(3, farverFundet.size)} af 3`, enhed: 'farver fundet' } : null;
+    // I turen kommer kun et nyt trins titel frem midt i scenen, ikke de titler, der skifter undervejs
+    const stille = stilleTitel || Boolean(turTrin && !turSkiltNy);
+    turSkiltNy = false;
+    skilt.sæt({ titel, tal, stille });
     stilleTitel = false;
   }
 
@@ -486,14 +556,25 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   const lampeTegnet = { tekst: '' };
   function tegnMærker() {
     if (!aktiv) return;
-    // (I turens trin 1 ser kameraet tæt på strengen, og atomets og trappens mærker er væk)
-    const atomet = turTrin !== 'streng';
-    const vis = { motor: !dal, lampe: !dal && lysTil, atom: atomet, trappe: atomet, fri: atomet, greb: Boolean(GREB_MÆRKE[ringHvor]) };
+    // I turen står kun mærkerne til det, trinet viser
+    const del = turTrin ? TUR_DELE[turTrin] : null;
+    const atomet = !del || del.atom > 0;
+    const trinene = !del || del.trappe > 0;
+    const n = trappe.trin();
+    const vis = {
+      motor: !dal && (!turTrin || turTrin === 'toner'), lampe: !dal && lysTil && !turTrin, atom: atomet && turTrin !== 'bund', trappe: trinene, fri: trinene,
+      greb: Boolean(GREB_MÆRKE[ringHvor]), langsomt: turTrin === 'toner', hurtigt: turTrin === 'toner',
+      bue1: turTrin === 'toner' && fundet.has(1), bue2: turTrin === 'toner' && fundet.has(2), bue3: turTrin === 'toner' && fundet.has(3),
+      form: turTrin === 'trin', lag: turTrin === 'trin', kerne: turTrin === 'bund',
+    };
     if (vis.greb && mærker.greb.textContent !== GREB_MÆRKE[ringHvor]) mærker.greb.textContent = GREB_MÆRKE[ringHvor];
-    // Under et fald siger mærket under atomet springet og farven ("4 → 2: blågrønt lys")
-    const atomTekst = faldTid > 0 ? faldNu : MÆRKER.atom;
-    if (mærker.atom.textContent !== atomTekst) mærker.atom.textContent = atomTekst;
+    // Under et fald siger mærket under atomet springet og farven ("4 → 2: blågrønt lys"), og i trinet med trappen hvor
+    // meget atomet er forstørret
+    const atomTekst = faldTid > 0 ? faldNu : turTrin === 'trin' ? `${MÆRKER.atom}, ${STOR}` : MÆRKER.atom;
+    sætTekst(mærker.atom, atomTekst);
     mærker.atom.style.color = faldTid > 0 ? faldFarve : '';
+    sætTekst(mærker.form, `Strengen: ${n === 1 ? '1 bue' : `${n} buer`}`);
+    sætTekst(mærker.lag, `Skyen: ${n} lag`);
     const lt = lampeTekst(v.nm);
     if (lampeTegnet.tekst !== lt) {
       lampeTegnet.tekst = lt;
@@ -504,28 +585,33 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     }
     const r = vindue.getBoundingClientRect();
     const c = verden.renderer.domElement.getBoundingClientRect();
-    // Et punkt i obj's koordinater til en plads i scenen (px fra scenens hjørne)
-    const påSkærm = (obj, punkt) => {
-      obj.localToWorld(punkt).project(verden.kamera);
+    // Et punkt i gruppens koordinater til en plads i scenen (px fra scenens hjørne)
+    const påSkærm = (punkt) => {
+      gruppe.localToWorld(punkt).project(verden.kamera);
       return { x: c.left - r.left + ((punkt.x + 1) / 2) * c.width, y: c.top - r.top + ((1 - punkt.y) / 2) * c.height };
     };
     const sat = [];
-    for (const hvad of ['greb', 'atom', 'trappe', 'lampe', 'motor', 'fri']) {
+    // Pladsen: 'ved' til højre for punktet, 'venstre' til venstre, 'over' over det, ellers under det
+    const PLADS = { greb: 'ved', fri: 'ved', hurtigt: 'ved', lag: 'venstre', form: 'over', langsomt: 'venstre' };
+    for (const hvad of ['greb', 'atom', 'kerne', 'trappe', 'lampe', 'motor', 'fri', 'langsomt', 'hurtigt', 'bue1', 'bue2', 'bue3', 'form', 'lag']) {
       const el = mærker[hvad];
       if (el.hidden === vis[hvad]) el.hidden = !vis[hvad];
       if (!vis[hvad]) continue;
       let p;
-      if (hvad === 'greb') p = påSkærm(gruppe, ringPunkt(ringHvor, tV));
-      else if (hvad === 'motor') p = påSkærm(streng.gruppe, streng.punkt('motor', tV));
-      else if (hvad === 'lampe') p = påSkærm(gruppe, tV.copy(LAMPE).setY(0.02));
-      else p = påSkærm(trappe.gruppe, trappe.punkt(hvad, tV));
+      if (hvad === 'greb') p = påSkærm(ringPunkt(ringHvor, tV));
+      else if (hvad === 'motor' || hvad === 'langsomt' || hvad === 'hurtigt' || hvad.startsWith('bue') || hvad === 'form') {
+        const navn = { langsomt: 'skinneStart', hurtigt: 'skinneSlut', form: 'top' }[hvad] ?? hvad;
+        p = påSkærm(iStreng(streng.punkt(navn, tV)));
+      } else if (hvad === 'lampe') p = påSkærm(tV.copy(LAMPE).setY(0.02));
+      else if (hvad === 'lag') p = påSkærm(tV.copy(atomMidt).addScaledVector(kameraHøjre(tB), -(trappe.skyRadius() * 1.4 + 0.12)));
+      else if (hvad === 'kerne') p = påSkærm(trappe.punkt('atom', tV).add(ATOM));
+      else p = påSkærm(trappe.punkt(hvad, tV).add(ATOM));
       const b = el.offsetWidth;
       const h = el.offsetHeight;
-      // "Fri" og ringens mærke står til højre for det, de hører til, de andre under det
-      const ved = hvad === 'fri' || hvad === 'greb';
+      const plads = PLADS[hvad];
       if (hvad === 'greb') p.x += grebSkærm(ringHvor).r + 6;
-      let x = p.x - (ved ? 0 : b / 2);
-      let y = p.y + (ved ? -h / 2 : 6);
+      let x = plads === 'ved' ? p.x : plads === 'venstre' ? p.x - b - 6 : p.x - b / 2;
+      let y = plads === 'ved' || plads === 'venstre' ? p.y - h / 2 : plads === 'over' ? p.y - h - 6 : p.y + 6;
       x = Math.min(r.width - b - 6, Math.max(6, x));
       y = Math.min(r.height - h - 14, Math.max(4, y));
       for (const [x2, y2, b2, h2] of sat) {
@@ -536,26 +622,54 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
       el.style.top = `${y}px`;
     }
     // Trinenes numre: til venstre for trinets forkant (de øverste ligger tæt, men står forskudt som trappen)
-    const her = trappe.trin();
     for (let m = 1; m <= TRIN_HØJST; m++) {
       const el = mærker[`trin${m}`];
-      if (el.hidden === atomet) el.hidden = !atomet;
-      if (!atomet) continue;
-      const p = påSkærm(trappe.gruppe, trappe.punkt(`kant${m}`, tV));
+      if (el.hidden === trinene) el.hidden = !trinene;
+      if (!trinene) continue;
+      const p = påSkærm(trappe.punkt(`kant${m}`, tV).add(ATOM));
       el.style.left = `${p.x - el.offsetWidth - 3}px`;
       el.style.top = `${p.y - el.offsetHeight + 3}px`;
-      el.classList.toggle('her', m === her);
-      // 5 og 6 ligger så tæt på 4, at deres numre kun står der, når elektronen er på dem
-      if (m >= 5) el.style.visibility = m === her ? '' : 'hidden';
+      el.classList.toggle('her', m === n);
+      // 5 og 6 ligger så tæt på 4, at deres numre kun står der, når elektronen er på dem (eller målet er der)
+      if (m >= 5) el.style.visibility = m === n || målHvor === `mål${m}` ? '' : 'hidden';
     }
   }
+  function sætTekst(el, tekst) { if (el.textContent !== tekst) el.textContent = tekst; }
+  // Kameraets højre-retning (i gruppens koordinater, gruppen er ikke drejet)
+  const kameraHøjre = (ud) => ud.setFromMatrixColumn(verden.kamera.matrixWorld, 0);
 
   // ---------- Dalen: toningen og måleren "Elektronens energi" ----------
   function tegnDalStyrke() {
     const a = 1 - dalStyrke * dalStyrke * (3 - 2 * dalStyrke);
-    toning(a);
-    tegnStråle();
     måler.el.style.opacity = String(1 - a);
+  }
+  // Delene toner mod det, laboratoriet eller turens trin viser (strengen og lyset er væk i dalen)
+  function delMål() {
+    if (turTrin) return { ...TUR_DELE[turTrin], lys: 0 };
+    return { streng: dal ? 0 : 1, lys: dal ? 0 : 1, atom: 1, trappe: 1 };
+  }
+  function tegnDele(dt, straks = false) {
+    const mål = delMål();
+    let ændret = false;
+    for (const k of ['streng', 'lys', 'trappe']) {
+      const før = styrke[k];
+      styrke[k] = straks || ROLIG ? mål[k] : mål[k] > før ? Math.min(mål[k], før + dt / DAL_TONING) : Math.max(mål[k], før - dt / DAL_TONING);
+      if (styrke[k] !== før || straks) {
+        toning[k](styrke[k] * styrke[k] * (3 - 2 * styrke[k]));
+        ændret = true;
+      }
+    }
+    styrke.atom = mål.atom;
+    trappe.atomDel.visible = mål.atom > 0;
+    // (atomets størrelse glider på 0,4 s, som kameraet)
+    const sk = mål.atomSkala ?? 1;
+    atomSkala = straks || ROLIG ? sk : atomSkala + (sk - atomSkala) * Math.min(1, (dt / DAL_TONING) * 3);
+    if (Math.abs(atomSkala - sk) < 0.003) atomSkala = sk;
+    trappe.sætAtomSkala(atomSkala);
+    // I trinet med trappen er skyen et snit gennem kernen, så lagene står som ringe (ellers en sky i 3D)
+    trappe.sætSnit(Boolean(mål.snit));
+    trappe.vend(verden.kamera.quaternion);
+    if (ændret) tegnStråle();
   }
 
   // Måleren: kurven E(a) i sin egen skala med bunden ved trin 1, en prik for skyen lige nu, og to søjler fra en nullinje
@@ -626,16 +740,30 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     const t = THREE.MathUtils.clamp((forhold - 0.7) / 0.9, 0, 1);
     const e = THREE.MathUtils.degToRad(30 - 12 * t);
     if (dal) return dalUdsnit(e);
-    // På et smalt billede står strengen højere, så scenen fylder mere af højden (fra 3 op til 4,6 over bordet)
+    // På et smalt billede står strengen højere, så scenen fylder mere af højden (fra 3 op til 4,6 over bordet). I turens
+    // trin "Elektronens trin" hænger den lille lige over skyen uden stolper, så de kan sammenlignes tæt på.
     const h = HØJDE + 1.6 * (1 - t);
+    const lille = turTrin === 'trin';
     streng.sætHøjde(h);
-    streng.gruppe.position.y = h;
+    streng.visStolper(!lille);
+    streng.gruppe.scale.setScalar(lille ? LILLE_STRENG : 1);
+    if (lille) streng.gruppe.position.set(ATOM.x - (LÆNGDE * LILLE_STRENG) / 2, ATOM_Y + 1.5, ATOM.z);
+    else streng.gruppe.position.copy(STRENG_START).setY(h);
     ret.set(0, Math.sin(e), Math.cos(e));
     op.set(0, Math.cos(e), -Math.sin(e));
-    // Turens trin 1 handler om strengen: Kameraet ser tæt på strengen og motoren (stilguiden B15, wow-runden C1)
-    const kasse = turTrin === 'streng'
-      ? new THREE.Box3(new THREE.Vector3(-0.9, -0.8, -0.3), new THREE.Vector3(LÆNGDE + 0.2, 0.65, 0.3)).translate(streng.gruppe.position)
-      : new THREE.Box3(new THREE.Vector3(-3.9, 0, -1.8), new THREE.Vector3(3.8, h + 0.5, 1.7));
+    // I turen ser kameraet på det, trinet handler om (stilguiden B15): strengen, strengen med skinnen, atomet og trappen
+    // med strengen øverst, atomet og trappen under farvelinjen eller skyen alene
+    if (turTrin === 'farver') return udsnitMed(e, trappe.kasse().translate(ATOM), placérFarver());
+    if (turTrin === 'bund') {
+      const r = (TUR_DELE.bund.atomSkala * 0.27 * 1.25 + 0.15) * 1.15;
+      const b = new THREE.Box3(new THREE.Vector3(-r, -r, -r), new THREE.Vector3(r, r, r)).translate(atomMidt);
+      return udsnitMed(e, b, null);
+    }
+    const S = streng.gruppe.position;
+    const kasse = turTrin === 'knips' ? new THREE.Box3(new THREE.Vector3(-0.5, -0.8, -0.3), new THREE.Vector3(LÆNGDE + 0.5, 0.75, 0.3)).translate(S)
+      : turTrin === 'toner' ? new THREE.Box3(new THREE.Vector3(-1.0, SKINNE_Y - 0.5, -0.3), new THREE.Vector3(LÆNGDE + 0.6, 0.7, 0.4)).translate(S)
+        : turTrin === 'trin' ? trappe.kasse().translate(ATOM).expandByPoint(tV.set(ATOM.x, ATOM_Y + 1.85, ATOM.z))
+          : new THREE.Box3(new THREE.Vector3(-3.9, 0, -1.8), new THREE.Vector3(3.8, h + 0.5, 1.7));
     const midt = kasse.getCenter(new THREE.Vector3());
     const str = kasse.getSize(new THREE.Vector3());
     const hb = (str.x / 2) * 1.06;
@@ -646,10 +774,12 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   }
   // I dalen: atomet (med plads til den største sky) og trappen tæt på, ved siden af eller under måleren
   function dalUdsnit(e) {
-    const plads = placérMåler();
+    return udsnitMed(e, trappe.kasse().translate(ATOM), placérMåler());
+  }
+  // En kasse (i gruppens koordinater) tæt på, og plads: den del af scenen, en boks dækker ({ side, del }), eller null
+  function udsnitMed(e, kasse, plads) {
     ret.set(0, Math.sin(e), Math.cos(e));
     op.set(0, Math.cos(e), -Math.sin(e));
-    const kasse = trappe.kasse().translate(ATOM);
     const midt = kasse.getCenter(new THREE.Vector3());
     const str = kasse.getSize(new THREE.Vector3());
     let hb = (str.x / 2) * 1.04;
@@ -657,7 +787,9 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     gruppe.localToWorld(midt);
     hh *= 1.1;
     midt.addScaledVector(op, hh * 0.08); // plads øverst til skiltet
-    if (plads.side === 'venstre') {
+    if (!plads) {
+      // (ingen boks)
+    } else if (plads.side === 'venstre') {
       const ny = hb / (1 - plads.del);
       midt.x -= ny - hb;
       hb = ny;
@@ -705,13 +837,48 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
       if (!aktiv || !ned) return;
       const kort = Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 8 && performance.now() - ned.t < 500;
       ned = null;
+      if (!kort) return;
       const a = atomPåSkærm();
-      if (kort && Math.hypot(h.clientX - a.x, h.clientY - a.y) < TRYK_PX) trykAtom();
+      if (Math.hypot(h.clientX - a.x, h.clientY - a.y) < TRYK_PX) return trykAtom();
+      // Et tryk tæt på strengen giver et knips (turens første trin og laboratoriet)
+      const u = kanKnipse() ? strengVed(h.clientX, h.clientY) : null;
+      if (u != null) knips(u);
     });
+  }
+  const kanKnipse = () => !dal && (!turTrin || turTrin === 'knips');
+  // Hvor langs strengen (0-1) et tryk rammer, eller null, hvis det er længere end KNIPS_PX fra strengen
+  function strengVed(x, y) {
+    const a = påSiden(iStreng(tA.set(0, 0, 0)));
+    const b = påSiden(iStreng(tA.set(LÆNGDE, 0, 0)));
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const u = THREE.MathUtils.clamp(((x - a.x) * dx + (y - a.y) * dy) / Math.max(1, dx * dx + dy * dy), 0, 1);
+    return Math.hypot(x - (a.x + u * dx), y - (a.y + u * dy)) <= KNIPS_PX ? THREE.MathUtils.clamp(u, 0.15, 0.85) : null;
+  }
+  // Et punkt i gruppens koordinater på skærmen (px fra sidens hjørne)
+  function påSiden(punkt) {
+    const c = verden.renderer.domElement.getBoundingClientRect();
+    gruppe.localToWorld(tP.copy(punkt)).project(verden.kamera);
+    return { x: c.left + ((tP.x + 1) / 2) * c.width, y: c.top + ((1 - tP.y) / 2) * c.height };
+  }
+  const tP = new THREE.Vector3();
+  function knips(u = 0.5) {
+    if (!aktiv) return;
+    streng.knips(u);
+    streng.blink?.();
+    lyd.streng(1);
+    if (turTrin === 'knips' && knipsTid < 0) {
+      knipsTid = 0;
+      visRing(null);
+      forløbVink('');
+      if (forløbVenter()) forløbRørt();
+      tegnSkilt(true);
+    }
   }
   function trykAtom() {
     const n = trappe.trin();
-    if (n <= 1 || trappe.springer() || dal) return;
+    // (i turen kun i trinet med farverne: Før det handler turen ikke om lyset, og bagefter er trappen væk)
+    if (n <= 1 || trappe.springer() || dal || (turTrin && turTrin !== 'farver')) return;
     if (turTrin) {
       forløbVink('');
       if (forløbVenter()) forløbRørt();
@@ -723,30 +890,72 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
   }
 
   // ---------- Turen "Atomets toner" (Forløb-klodsen, teksterne i js/data/forloeb/kvante-toner.js) ----------
-  // Ringens plads (i gruppens koordinater) og størrelse: motorens hjul, lampen eller om skyen
+  // Pladserne for ringen (hvor man tager fat), målet og pilen i gruppens koordinater: midt på strengen, skinnens knop og
+  // ende, elektronen på trappen, trin 3 og 5 på trappen ('mål3', 'mål5'), kernen og skyen
+  // Et punkt i strengens gruppe til gruppens koordinater (strengen er mindre i trinet "Elektronens trin")
+  const iStreng = (p) => p.multiplyScalar(streng.gruppe.scale.x).add(streng.gruppe.position);
   function ringPunkt(hvor, ud) {
-    if (hvor === 'tone') return ud.copy(streng.gruppe.position).add(HJUL);
-    if (hvor === 'farve') return ud.copy(LAMPE);
-    return ud.copy(atomMidt);
+    if (hvor === 'streng') return iStreng(streng.punkt('midt', ud));
+    if (hvor === 'knop' || hvor === 'skinneSlut') return iStreng(streng.punkt(hvor, ud));
+    if (hvor === 'markør' || hvor?.startsWith('mål')) return trappe.punkt(hvor, ud).add(ATOM);
+    return ud.copy(atomMidt); // 'sky' og 'kerne'
   }
-  const ringRadius = (hvor) => (hvor === 'tone' ? 0.32 : hvor === 'farve' ? 0.36 : trappe.skyRadius() * 1.25 + 0.15);
+  const ringRadius = (hvor) => (hvor === 'streng' ? 0.42 : hvor === 'knop' ? 0.24 : hvor === 'markør' || hvor?.startsWith('mål') ? 0.2
+    : hvor === 'kerne' ? 0.13 : trappe.skyRadius() * 1.25 + 0.15);
   function visRing(hvor) {
     if (hvor && hvor !== ringHvor) ringPuls = 1;
     ringHvor = hvor ?? null;
     ring.visible = Boolean(ringHvor);
+    if (!ringHvor) {
+      visMål(null);
+      visPil(null);
+    }
     if (!ringHvor && markør) {
       verden.renderer.domElement.style.cursor = '';
       markør = false;
     }
     if (aktiv) tegnRing(0);
   }
+  function visMål(hvor) {
+    målHvor = hvor ?? null;
+    målRing.visible = Boolean(målHvor);
+  }
+  function visPil(til) {
+    pilTil = til ?? null;
+    pil.visible = Boolean(pilTil);
+    pilTid = 0;
+  }
+  const tC = new THREE.Vector3();
+  const tD = new THREE.Vector3();
   function tegnRing(dt) {
-    if (!ring.visible) return;
-    ringPunkt(ringHvor, ring.position);
-    ring.quaternion.copy(verden.kamera.quaternion);
-    ringPuls = Math.max(0, ringPuls - dt / 2.4);
-    const puls = ROLIG || !ringPuls ? 0 : Math.max(0, Math.sin(ringPuls * Math.PI * 6)) * ringPuls;
-    ring.scale.setScalar((ringRadius(ringHvor) / 0.215) * (1 + 0.45 * puls));
+    if (ring.visible) {
+      ringPunkt(ringHvor, ring.position);
+      ring.quaternion.copy(verden.kamera.quaternion);
+      ringPuls = Math.max(0, ringPuls - dt / 2.4);
+      const puls = ROLIG || !ringPuls ? 0 : Math.max(0, Math.sin(ringPuls * Math.PI * 6)) * ringPuls;
+      ring.scale.setScalar((ringRadius(ringHvor) / 0.215) * (1 + 0.45 * puls));
+    }
+    if (målRing.visible) {
+      ringPunkt(målHvor, målRing.position);
+      målRing.quaternion.copy(verden.kamera.quaternion);
+      målRing.scale.setScalar(ringRadius(målHvor) / 0.215);
+    }
+    if (pil.visible && ring.visible) {
+      // Prikkerne løber fra ringen hen mod målet (med "reducer bevægelse" står de stille)
+      pilTid += dt;
+      ringPunkt(ringHvor, tC);
+      if (ringHvor === 'sky') tC.addScaledVector(kameraHøjre(tD), ringRadius('sky'));
+      ringPunkt(pilTil, tD);
+      if (ringHvor === 'knop') { tC.y += 0.22; tD.y += 0.22; }
+      for (let i = 0; i < PIL_PRIKKER; i++) {
+        const f = 0.14 + (0.72 * i) / (PIL_PRIKKER - 1);
+        const p = pilPrikker[i];
+        p.position.lerpVectors(tC, tD, f);
+        const bølge = ROLIG ? 0.5 : Math.max(0, Math.cos(2 * Math.PI * (pilTid * 0.7 - f))) ** 6;
+        p.material.opacity = 0.35 + 0.65 * bølge;
+        p.scale.setScalar(0.1 + 0.07 * bølge);
+      }
+    }
   }
   // Ringens midte og radius på skærmen (px fra sidens hjørne)
   const tA = new THREE.Vector3();
@@ -761,111 +970,305 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     const y = c.top + ((1 - tA.y) / 2) * c.height;
     return { x, y, r: Math.abs(tB.x - tA.x) * c.width / 2 };
   }
-  const kanTrække = () => ['tone', 'farve', 'sky'].includes(ringHvor);
-  const nærGreb = (x, y) => { const g = grebSkærm(ringHvor); return Math.hypot(x - g.x, y - g.y) <= Math.max(GREB_PX, g.r + 14); };
+  const nærGreb = (hvor, x, y) => { const g = grebSkærm(hvor); return Math.hypot(x - g.x, y - g.y) <= Math.max(GREB_PX, g.r + 14); };
+  // Det, man kan tage fat i lige nu: knoppen (turens trin med skinnen), skyen (turens sidste trin) eller elektronen på
+  // trappen (laboratoriet og turens trin med trappen, også når trinet er gjort, stilguiden B1)
+  function grebVed(x, y) {
+    if (!aktiv || dal) return null;
+    if (turTrin === 'toner') return nærGreb('knop', x, y) ? 'knop' : null;
+    if (turTrin === 'bund') return nærGreb('sky', x, y) ? 'sky' : null;
+    if ((!turTrin || turTrin === 'trin' || turTrin === 'farver') && styrke.trappe > 0.5) return nærGreb('markør', x, y) ? 'markør' : null;
+    return null;
+  }
 
-  // Træk til siden ved ringen: tonen, farven eller skyens størrelse (højre er højere tone, mod ultraviolet og større sky)
+  // Trækket: knoppen langs skinnen, elektronen fra trin til trin (aldrig midt imellem) eller skyen ind mod kernen
   function lavTræk() {
     const lærred = verden.renderer.domElement;
     lærred.addEventListener('pointerdown', (h) => {
-      if (!aktiv || !turTrin || træk || h.button > 0 || !kanTrække() || !nærGreb(h.clientX, h.clientY)) return;
-      const s0 = ringHvor === 'tone' ? toneSkyder(v.t) : ringHvor === 'farve' ? v.s : skySkyder(v.k);
-      træk = { id: h.pointerId, hvor: ringHvor, x0: h.clientX, s0 };
+      if (træk || h.button > 0) return;
+      const hvad = grebVed(h.clientX, h.clientY);
+      if (!hvad) return;
+      const a = atomPåSkærm();
+      træk = { id: h.pointerId, hvad, x0: h.clientX, y0: h.clientY, flyttet: false, d0: Math.max(24, Math.hypot(h.clientX - a.x, h.clientY - a.y)) };
       verden.styring.enabled = false;
       lærred.setPointerCapture?.(h.pointerId);
       h.stopImmediatePropagation();
       h.preventDefault();
-      forløbVink('');
-      if (forløbVenter()) forløbRørt();
+      if (turTrin) {
+        turRørt = true;
+        forløbVink('');
+        if (forløbVenter()) forløbRørt();
+      }
+      visMigKø = null;
+      if (hvad === 'sky') { glide = SKY_TID; visMigKlem = -1; }
     }, { capture: true });
     lærred.addEventListener('pointermove', (h) => {
-      if (træk && h.pointerId === træk.id) return flytTræk(h.clientX);
-      // Musen over ringen: markøren viser, at man kan trække (kun på pc)
+      if (træk && h.pointerId === træk.id) return flytTræk(h.clientX, h.clientY);
+      // Musen over det, man kan tage fat i: markøren viser, hvordan det trækkes (kun på pc)
       if (!aktiv || træk || h.pointerType !== 'mouse') return;
-      const nær = Boolean(turTrin && kanTrække()) && nærGreb(h.clientX, h.clientY);
-      if (nær || markør) lærred.style.cursor = nær ? 'ew-resize' : '';
-      markør = nær;
+      const hvad = grebVed(h.clientX, h.clientY);
+      if (hvad || markør) lærred.style.cursor = hvad ? ({ knop: 'ew-resize', markør: 'ns-resize' }[hvad] ?? 'grab') : '';
+      markør = Boolean(hvad);
     });
     const slip = (h) => { if (træk && h.pointerId === træk.id) slipTræk(true); };
     lærred.addEventListener('pointerup', slip);
     lærred.addEventListener('pointercancel', slip);
   }
-  function flytTræk(x) {
-    const d = (x - træk.x0) / (TRÆK_BREDDE[træk.hvor] * Math.max(200, vindue.getBoundingClientRect().width));
-    if (træk.hvor === 'tone') {
-      const s = THREE.MathUtils.clamp(træk.s0 + d * 100, 0, 100);
-      toneSkyderEl.value = String(s);
-      sætTone(tone(s));
-    } else if (træk.hvor === 'farve') {
-      sætLys(Math.round(THREE.MathUtils.clamp(træk.s0 + d * 1000, 0, 1000)));
+  function flytTræk(x, y) {
+    if (Math.hypot(x - træk.x0, y - træk.y0) > 6) træk.flyttet = true;
+    if (træk.hvad === 'knop') {
+      // Fingeren projiceret på skinnen (på skærmen): 0 ved "Langsomt", 1 ved "Hurtigt"
+      const a = påSiden(iStreng(streng.skinnePunkt(0, tA)));
+      const b = påSiden(iStreng(streng.skinnePunkt(1, tA)));
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const u = THREE.MathUtils.clamp(((x - a.x) * dx + (y - a.y) * dy) / Math.max(1, dx * dx + dy * dy), 0, 1);
+      toneSkyderEl.value = String(u * 100);
+      sætTone(tone(u * 100));
+    } else if (træk.hvad === 'markør') {
+      // Det trin, hvis plads på skærmen er nærmest fingeren (trinene foroven ligger tæt i højden, men forskudt til siden)
+      let m = trappe.trin();
+      let bedst = Infinity;
+      let her = Infinity;
+      for (let n = 1; n <= TRIN_HØJST; n++) {
+        const p = påSiden(trappe.punkt(`mål${n}`, tA).add(ATOM));
+        const d = Math.hypot(x - p.x, y - p.y);
+        if (n === trappe.trin()) her = d;
+        if (d < bedst) { bedst = d; m = n; }
+      }
+      if (m !== trappe.trin() && bedst < her - 4) flytElektron(m);
     } else {
-      const s = THREE.MathUtils.clamp(træk.s0 + d * 100, 0, 100);
-      skySkyderEl.value = String(s);
-      skyRørt = true;
-      sætSky(skyStørrelse(s));
+      const a = atomPåSkærm();
+      klem(THREE.MathUtils.clamp(Math.hypot(x - a.x, y - a.y) / træk.d0, KLEM_MIN, 1));
     }
+  }
+  // Fingeren holder elektronen: op giver den energi (en hvid streg på trappen), ned tager den igen. Intet lys, før man slipper.
+  function flytElektron(m) {
+    const n = trappe.trin();
+    if (m === n) return;
+    if (m > n) {
+      trappe.løft(m, null);
+      lyd.spring(true);
+    } else trappe.sæt(m);
+    fald = null;
+    absorber = 0;
+    faldTid = 0;
+    venter = true;
+    sidst = 'trin';
+    titel = skiltTekst({ sidst: 'trin', løftTil: m }).titel;
+    if (turTrin === 'trin') streng.stående(m);
+    tegnSkilt();
+    panel(true);
+  }
+  function klem(k) {
+    v.k = k;
+    klemtMin = Math.min(klemtMin, k);
+    tegnSkilt();
   }
   // Fingeren slipper. fang: Er man ikke nået målet, kommer et vink med det samme (stilguiden B5)
   function slipTræk(fang = false) {
     if (!træk) return;
-    const { hvor } = træk;
+    const t = træk;
     træk = null;
     verden.styring.enabled = true;
-    if (!fang || !aktiv || !turTrin) return;
-    if (hvor === 'tone' && fundet.size < 3 && !buer(v.t)) forløbVink('Træk videre, til strengen svinger kraftigt.');
-    else if (hvor === 'farve' && !løftetUv && løfterTil(trappe.trin(), v.nm) === 0) {
-      forløbVink(synlig(v.nm) ? 'Længere ud: forbi violet.' : 'Lyset går igennem. Træk lidt frem eller tilbage.');
-    } else if (hvor === 'sky' && v.k !== 1) forløbVink(`Lidt ${v.k < 1 ? 'større' : 'mindre'}: Find bunden af kurven.`);
+    if (!fang || !aktiv) return;
+    if (t.hvad === 'knop') {
+      if (turTrin === 'toner' && fundet.size < 3 && !buer(v.t)) forløbVink('Træk videre, til strengen svinger kraftigt.');
+    } else if (t.hvad === 'markør') {
+      const n = trappe.trin();
+      if (turTrin === 'trin') {
+        // Elektronen bliver på trinet (turen handler om trinene, ikke om lyset endnu)
+        venter = true;
+        if (n >= 3) nåetTrin = true;
+        else forløbVink('Helt op til den gule ring på trin 3.');
+      } else if (!t.flyttet) {
+        // Et tryk på elektronen: Den falder med det samme
+        venter = false;
+        trykAtom();
+      } else {
+        venter = false;
+        vent = turTrin ? FARVE_VENT : VENT;
+      }
+    } else if (t.hvad === 'sky') {
+      v.k = 1;
+      glide = BREDER_TID;
+      if (klemtMin <= KLEM_NÅET) slippet = true;
+      else forløbVink('Klem mere: helt ind mod kernen.');
+      tegnSkilt();
+    }
   }
 
-  // Hvert billede, mens turen kører: ringen, tonerne, man finder, og "Næste ›" i trin 1
+  // Skiltet øverst i midten under turen: hvad scenen viser, og hvad der lige er sket
+  let turRørt = false;
+  let turSkiltNy = false;
+  function turTitel() {
+    if (turTrin === 'knips') return knipsTid >= 0 ? 'Strengen svinger i én bue' : TUR_SKILT.knips;
+    if (turTrin === 'toner') return turRørt || fundet.size ? skiltTekst({ sidst: 'tone', t: v.t }).titel : TUR_SKILT.toner;
+    if (turTrin === 'trin') return turRørt ? `Elektronen står på trin ${trappe.trin()}` : TUR_SKILT.trin;
+    if (turTrin === 'bund') return slippet ? 'Skyen breder sig ud igen' : klemtMin < 0.97 ? 'Skyen er klemt' : TUR_SKILT.bund;
+    return TUR_SKILT[turTrin] ?? titel;
+  }
+
+  // Hvert billede, mens turen kører: ringen, det, man finder, og "Næste ›"
   function opdaterTur(dt) {
     if (ring.visible && DEL.trin[turTrin]?.færdig()) visRing(null); // (som bakkens ring: væk, når trinet er gjort)
     tegnRing(dt);
-    if (turTrin !== 'streng') return;
-    if (visMigToner) {
-      visMigToner.tid -= dt;
-      if (visMigToner.tid <= 0) {
-        const n = visMigToner.kø.shift();
-        if (n == null) visMigToner = null;
-        else {
-          sætTone(n);
-          fundetTone(n);
-          visMigToner.tid = VIS_MIG_TONE;
+    if (knipsTid >= 0) knipsTid += dt;
+    if (farverFundet.size >= 3) farveTid += dt;
+    if (turTrin === 'toner') {
+      streng.sætKnop(toneSkyder(v.t));
+      if (visMigToner) {
+        visMigToner.tid -= dt;
+        if (visMigToner.tid <= 0) {
+          const n = visMigToner.kø.shift();
+          if (n == null) visMigToner = null;
+          else {
+            sætTone(n);
+            fundetTone(n);
+            visMigToner.tid = VIS_MIG_TONE;
+          }
         }
       }
+      const n = buer(v.t);
+      if (n && !fundet.has(n) && streng.udsving() >= FUNDET_UDSVING) fundetTone(n);
+    } else if (visMigKø) {
+      visMigKø.tid -= dt;
+      if (visMigKø.tid <= 0) {
+        const m = visMigKø.kø.shift();
+        if (m == null) visMigKø = null;
+        else if (turTrin === 'trin') {
+          visMigKø.tid = VIS_MIG_SPRING;
+          flytElektron(m);
+          if (m >= 3) nåetTrin = true;
+        } else {
+          visMigKø.tid = VIS_MIG_FARVE;
+          if (trappe.trin() === m && !trappe.springer()) trykAtom();
+          else {
+            flytElektron(m);
+            venter = false;
+            vent = FARVE_VENT;
+          }
+        }
+      }
+    } else if (visMigKlem >= 0) {
+      // "Næste ›" klemmer skyen til 0,45 på 0,8 s og slipper den
+      visMigKlem += dt;
+      if (visMigKlem < 0.8) klem(1 - 0.55 * (visMigKlem / 0.8));
+      else if (visMigKlem >= 1.1) {
+        visMigKlem = -1;
+        v.k = 1;
+        glide = BREDER_TID;
+        slippet = true;
+        tegnSkilt();
+      }
     }
-    const n = buer(v.t);
-    if (n && !fundet.has(n) && streng.udsving() >= FUNDET_UDSVING) fundetTone(n);
   }
   function fundetTone(n) {
     if (fundet.has(n)) return;
     fundet.add(n);
+    streng.markér(n, toneSkyder(n));
     streng.blink?.();
     if (fundet.size >= 3) visRing(null);
     tegnSkilt();
+  }
+  // Et fald i trinet med farverne: ned til trin 2 tænder en streg i farvelinjen, ned til trin 1 er ultraviolet
+  function fundetFarve(n, m) {
+    if (n === 2 && m === 1) {
+      const første = !uvSet;
+      uvSet = true;
+      tegnFarver(første ? 'uv' : null);
+      return;
+    }
+    if (m !== 2 || n < 3 || farverFundet.has(n)) return;
+    farverFundet.add(n);
+    tegnFarver(n);
+    tegnSkilt();
+    // Efter den første farve viser målet og pilen vejen højere op
+    if (farverFundet.size === 1 && ring.visible) {
+      visMål('mål5');
+      visPil('mål5');
+    }
+  }
+
+  // ---------- Farvelinjen "Lyset fra hydrogen" (turens trin med farverne) ----------
+  // En mørk linje med en svag farveskala forneden (rødt til venstre, violet til højre) og en streg for hver farve, man har
+  // fundet. Ultraviolet står uden for linjen, gråt og stiplet, for det er ikke en farve (orkestratoren 6. december 2026).
+  function lavFarver() {
+    const el = document.createElement('div');
+    el.className = 'kvt-farver';
+    el.hidden = true;
+    const rgb = (nm) => lysFarve(nm).map((c) => Math.round(Math.min(1, c) * 255)).join(' ');
+    const akse = [];
+    for (let i = 0; i <= 16; i++) akse.push(`rgb(${rgb(700 - i * 20)}) ${(i * 100) / 16}%`);
+    const linjer = [3, 4, 5, 6].map((n) => {
+      const nm = springNm(n, 2);
+      return `<i data-fra="${n}" style="left: ${((700 - nm) / 3.2).toFixed(1)}%; --farve: rgb(${rgb(nm)})" hidden></i>`;
+    }).join('');
+    el.innerHTML = `<span class="kvt-farver-linje"><b style="background: linear-gradient(to right, ${akse.join(', ')})"></b>${linjer}</span>`
+      + '<span class="kvt-farver-uv" hidden>ultraviolet: kan ikke ses</span>';
+    vindue.insertBefore(el, $('kvSkilt'));
+    return { el, linjer: Object.fromEntries([...el.querySelectorAll('i')].map((i) => [i.dataset.fra, i])), uv: el.querySelector('.kvt-farver-uv') };
+  }
+  function tegnFarver(ny = null) {
+    for (const [fra, i] of Object.entries(farveLinje.linjer)) i.hidden = !farverFundet.has(Number(fra));
+    farveLinje.uv.hidden = !uvSet;
+    const el = ny === 'uv' ? farveLinje.uv : ny ? farveLinje.linjer[ny] : null;
+    if (el && !ROLIG) {
+      el.classList.remove('ny');
+      void el.offsetWidth; // (så glimtet starter forfra)
+      el.classList.add('ny');
+    }
+  }
+  // Øverst i midten under skiltet. Svarer med den del af scenens højde, linjen dækker (til kameraet).
+  function placérFarver() {
+    const r = vindue.getBoundingClientRect();
+    const top = 18 + Math.max(30, $('kvSkilt')?.offsetHeight || 0);
+    const b = Math.min(r.width - 24, 400);
+    farveLinje.el.style.left = `${(r.width - b) / 2}px`;
+    farveLinje.el.style.top = `${top}px`;
+    farveLinje.el.style.width = `${b}px`;
+    const h = farveLinje.el.offsetHeight || 34;
+    return { side: 'top', del: (top + h + 8) / Math.max(1, r.height) };
   }
 
   function startTur() {
     if (!aktiv) return;
     startForløb(TONER, DEL);
   }
-  // Et trin starter: Ringen er væk, intet trækkes, og lampen er kun tændt i trin 2
+  // Et trin starter: Ringen er væk, intet trækkes, lampen er slukket, elektronen er på trin 1, og skyen har sin størrelse
   function trinStart(id) {
     turTrin = id;
     slipTræk();
     visRing(null);
     fundet.clear();
-    løftetUv = faldet = skyRørt = false;
-    venter = trykSnart = false;
-    visMigToner = null;
-    if (id !== 'bund') forladDal();
-    lysTil = id === 'loeft';
-    if (id !== 'streng' && v.t !== START.t) sætTone(START.t); // (strengen falder til ro, mens trinet handler om atomet)
+    farverFundet.clear();
+    uvSet = false;
+    knipsTid = -1;
+    nåetTrin = slippet = turRørt = false;
+    klemtMin = 1;
+    farveTid = 0;
+    venter = false;
+    visMigToner = visMigKø = null;
+    visMigKlem = -1;
+    forladDal();
+    v.k = kVis = 1;
+    glide = SKY_TID;
+    trappe.sætSkala(1);
+    lysTil = false;
+    // Strengen: motoren og skinnen kun i trinet med skinnen, og knoppen starter ved "Langsomt"
+    streng.visMotor(id === 'toner');
+    streng.visSkinne(id === 'toner');
+    streng.nulstilSkinne();
+    const t0 = id === 'toner' ? tone(0) : START.t;
+    if (v.t !== t0) sætTone(t0);
+    streng.nulstil();
     trappe.nulstil();
     fald = null;
     løftetAfLys = 0;
-    vent = pause = absorber = faldTid = 0; // (også mærket fra det forrige trins fald, fx "3 → 2: rødt lys")
+    vent = pause = absorber = faldTid = 0; // (også mærket fra det forrige trins fald)
+    farveLinje.el.hidden = id !== 'farver';
+    tegnFarver();
+    turSkiltNy = true;
   }
   function visAlt() {
     visStyring();
@@ -876,12 +1279,25 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
 
   const DEL = {
     trin: {
-      streng: {
+      knips: {
+        // Kun strengen mellem to stolper. Ringen står midt på strengen.
         start: () => {
-          trinStart('streng');
-          if (v.t !== START.t) sætTone(START.t);
-          sidst = 'tone';
-          visRing('tone');
+          trinStart('knips');
+          visRing('streng');
+          visAlt();
+          kamera({ blødt: true });
+        },
+        færdig: () => knipsTid >= KNIPS_SE,
+        mærke: 'Én bue',
+        visMig: () => knips(0.5),
+      },
+      toner: {
+        // Motoren og skinnen: knoppen i ringen ved "Langsomt" og pilen mod "Hurtigt"
+        start: () => {
+          trinStart('toner');
+          streng.sætKnop(toneSkyder(v.t));
+          visRing('knop');
+          visPil('skinneSlut');
           visAlt();
           kamera({ blødt: true });
         },
@@ -889,46 +1305,53 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
         mærke: '3 toner',
         visMig: () => { visMigToner = { kø: [1, 2, 3].filter((n) => !fundet.has(n)), tid: 0 }; },
       },
-      loeft: {
-        // Grønt lys, der går lige igennem, og elektronen på det nederste trin
+      trin: {
+        // Atomet og trappen, og strengen øverst med lige så mange buer, som elektronen har trin. Ringen om elektronen,
+        // målet på trin 3 og pilen imellem.
         start: () => {
-          trinStart('loeft');
-          sætLys(START.s);
-          visRing('farve');
+          trinStart('trin');
+          streng.stående(1);
+          venter = true;
+          visRing('markør');
+          visMål('mål3');
+          visPil('mål3');
           visAlt();
           kamera({ blødt: true });
         },
-        færdig: () => løftetUv,
-        mærke: 'Elektronen løftet',
-        visMig: () => sætLys(lysSkyder(springNm(1, 2))),
+        færdig: () => nåetTrin,
+        mærke: 'Energitrin',
+        visMig: () => { visMigKø = { kø: [2, 3].filter((n) => n > trappe.trin()), tid: 0 }; },
       },
-      fald: {
-        // Elektronen løftes til trin 3 (uden lys) og venter der, til man trykker på atomet
+      farver: {
+        // Elektronen venter på trin 3, og farvelinjen er tom
         start: () => {
-          trinStart('fald');
-          trappe.løft(3, null);
+          trinStart('farver');
+          trappe.sæt(3);
           venter = true;
-          sidst = 'trin';
-          titel = skiltTekst({ sidst: 'trin', løftTil: 3 }).titel;
-          visRing('atom');
+          visRing('markør');
           visAlt();
+          kamera({ blødt: true });
         },
-        færdig: () => faldet,
-        mærke: 'Rødt lys',
-        visMig: () => { trykSnart = true; },
+        færdig: () => farverFundet.size >= 3 && farveTid >= FARVE_SE,
+        mærke: '3 farver',
+        visMig: () => {
+          const mangler = [3, 4, 5, 6].filter((n) => !farverFundet.has(n)).slice(0, Math.max(0, 3 - farverFundet.size));
+          visMigKø = { kø: mangler, tid: 0 };
+        },
       },
       bund: {
-        // Skyen starter klemt, og måleren er fremme
+        // Kun skyen og kernen. Ringen om skyen, målet om kernen og pilen imellem.
         start: () => {
           trinStart('bund');
-          v.k = 1;
-          sætSky(KLEMT);
           visRing('sky');
+          visMål('kerne');
+          visPil('kerne');
           visAlt();
+          kamera({ blødt: true });
         },
-        færdig: () => skyRørt && dal && v.k === 1,
+        færdig: () => klemtMin <= KLEM_NÅET && slippet && kVis >= 0.97,
         mærke: 'Det nederste trin',
-        visMig: () => { skyRørt = true; sætSky(1); },
+        visMig: () => { visMigKlem = 0; },
       },
     },
     layout: () => kamera({ blødt: true }),
@@ -947,11 +1370,12 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
         tredje,
       ];
     },
-    // Laboratoriet bagefter: som efter "Forfra" (lampen tændt, elektronen på trin 1, skyen ved bunden)
+    // Laboratoriet bagefter: som efter "Forfra" (lampen tændt, motoren, elektronen på trin 1, skyen ved bunden)
     slut: () => {
       turTrin = null;
       slipTræk();
       visRing(null);
+      farveLinje.el.hidden = true;
       if (aktiv) {
         forfra();
         kamera({ blødt: true });
@@ -1021,11 +1445,18 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
       løft: (m) => løft(m),
       trykAtom: () => trykAtom(),
       atomPunkt: () => atomPåSkærm(),
+      // Skyens radius på skærmen (px) for en afstand i Bohr-radier (til målet "ca. 100 mio. gange større" i faktatjekket)
+      skyPx: (rBohr) => {
+        const a = påSiden(atomMidt);
+        const b = påSiden(tA.copy(atomMidt).addScaledVector(kameraHøjre(tB), SKY * Math.cbrt(rBohr) * atomSkala));
+        return Math.hypot(b.x - a.x, b.y - a.y);
+      },
       forfra: () => forfra(),
       streng: () => ({ udsving: streng.udsving(), knuder: streng.knuder(), buer: buer(v.t), tone: streng.tone() }),
       trappe: () => ({ trin: trappe.trin(), springer: trappe.springer(), ringe: trappe.ringe(), sky: trappe.skyRadius(), vent, pause, absorber }),
       stråle: () => ({ iAtom: strålIAtom(), uv: !synlig(v.nm), nm: v.nm, plet: plet.visible, farve: kerne.material.color.toArray() }),
       fald: () => fald && [...fald],
+      snit: () => trappe.snit(),
       // Dalen: skyderen for skyens størrelse (0-100) og direkte med k = a/a₀
       skySkyder: (x) => { skySkyderEl.value = String(x); skySkyderEl.dispatchEvent(new Event('input')); },
       sætSky: (k) => sætSky(k),
@@ -1040,8 +1471,20 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
         };
       },
       // Turen: trinet, ringen og grebets plads på skærmen (til et rigtigt træk med musen), og det, trinet tæller
-      tur: () => ({ trin: turTrin, ring: ringHvor, lys: lysTil, fundet: [...fundet].sort(), løftetUv, faldet, skyRørt, venter, træk: Boolean(træk), styring: verden.styring.enabled }),
+      tur: () => ({
+        trin: turTrin, ring: ringHvor, mål: målHvor, pil: pilTil, lys: lysTil, fundet: [...fundet].sort(), farver: [...farverFundet].sort(), uv: uvSet,
+        knips: knipsTid, nåetTrin, klemtMin, slippet, venter, træk: Boolean(træk), styring: verden.styring.enabled,
+        dele: { ...styrke }, motor: streng.motor(), skinne: streng.skinne(), buer: streng.buer(), uro: trappe.uro(), kVis,
+      }),
       greb: () => (ringHvor ? grebSkærm(ringHvor) : null),
+      // Pladser på skærmen (til rigtige træk og tryk med musen): et trin på trappen, et sted langs strengen eller skinnen
+      trinPunkt: (n) => påSiden(trappe.punkt(`mål${n}`, tA).add(ATOM)),
+      strengPunkt: (u) => påSiden(iStreng(tA.set(u * LÆNGDE, 0, 0))),
+      skinnePunkt: (u) => påSiden(iStreng(streng.skinnePunkt(u, tA))),
+      farvelinje: () => {
+        const b = farveLinje.el.getBoundingClientRect();
+        return { synlig: !farveLinje.el.hidden, linjer: Object.entries(farveLinje.linjer).filter(([, i]) => !i.hidden).map(([fra]) => Number(fra)), uv: !farveLinje.uv.hidden, left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+      },
       mærker: () => Object.fromEntries(Object.entries(mærker).map(([k, el]) => [k, el.hidden ? '' : el.textContent])),
       mærkeKasser: () => Object.values(mærker).filter((el) => !el.hidden).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),
       spol(sek) {

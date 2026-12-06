@@ -85,3 +85,23 @@
 
 **Fælder, der er undgået:** "kredser" (står kun i gættet om Månen, og svaret siger nej, testen tjekker Så og mere), "skaller" om natrium, "de mest præcise ure" om cæsium, og lys, der løfter elektronen fra det nederste trin uden at være ultraviolet.
 **Ny fælde** (skrevet i [fakta-faelder/tid.md](../erfaringer/fakta-faelder/tid.md)): "Heisenberg og Schrödinger viste, at elektronen er en bølge" (Heisenbergs matrixmekanik har ingen bølger).
+
+## Omarbejdningen af turen (6. december 2026)
+*Opus (effort xhigh) efter prøven på tabletten. Turen er lavet om fra bunden (5 trin: knips, toner, trin, farver, bund). De fleste påstande står allerede ovenfor (T1-T3). Her er de nye. 13 påstande, så hovedsessionen tjekkede selv (`/faktatjek`).*
+
+| Påstand | | Kilde | Rettet |
+|---|---|---|---|
+| Et knips: Strengen svinger i én bue og giver sin dybeste tone (grundtonen) | OK | [HyperPhysics "Vibrating String"](https://hyperphysics.gsu.edu/hbase/Waves/string.html): tonen er strengens resonansfrekvens, overtonerne er hele multipla af grundtonen | |
+| De høje toner i et knips dør hurtigere ud end den dybeste | OK (forsigtigt) | Det almindelige billede (fx [Stanford CCRMA REALSIMPLE](https://ccrma.stanford.edu/realsimple/vguitar/Other_harmonics.html), Cardiff-studiet af plukkede strenge), men der er undtagelser | "Ærligt talt": "dør som regel hurtigere ud" |
+| En tone er strengen, der svinger mange gange i sekundet og skubber til luften. Jo hurtigere, jo højere | OK | HyperPhysics (tonehøjde = frekvens) | |
+| Flere buer giver en højere tone (f = n · grundtonen) | OK | HyperPhysics og T1 ovenfor | |
+| En guitarstreng giver en højere tone, når den gøres kortere | OK | Mersennes love: grundtonen er omvendt proportional med længden ([Britannica "Sound: Overtones"](https://www.britannica.com/science/sound-physics/Overtones), Wikipedia "String vibration") | |
+| Skyen på trin n har n lag med n − 1 knuder imellem (ns), som strengen med n buer har n − 1 knuder | OK | Radiale knuder = n − l − 1 ([LibreTexts "Radial Nodes"](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Quantum_Mechanics/09._The_Hydrogen_Atom/Radial_Nodes): 3s har 2). Regnet i `trappe.js` (Laguerre L¹: 2s ved 2,00, 3s ved 1,91 og 7,10 Bohr-radier) | "Ærligt talt": kun de runde former (s), snittet og farverne |
+| Farverne i snittet viser, at bølgen skifter fortegn fra lag til lag | OK | R(r) skifter fortegn ved hver radial knude (samme kilde) | Tegnet ind, "En rigtig sky har ingen farver" |
+| Snittet viser den rigtige tæthed i et plan gennem kernen | OK (regnet) | I et plan er tætheden \|ψ\|², så afstanden trækkes med r · \|R(r)\|² (ikke r² · \|R(r)\|² som i 3D). Afstanden er tegnet med ∛r som de andre skyer | "Ærligt talt" siger, at de store skyer er tegnet for små |
+| Hydrogenatomet i trinet med trappen er 50-100 millioner gange større | OK (målt) | 95 % af snittets prikker på trin 1 ligger inden for 2,37 Bohr-radier = 0,125 nm. Testadgangen `skyPx(2,37)` målte 45 px (1280×800), 58 px (800×1280), 36 px (892×412) og 42 px (1024×768). Med ca. 0,0185 cm pr. px på Tab A11, 0,0165 på en telefon og 0,0265 på en pc giver det 0,59-1,1 cm, altså ca. 47-88 millioner gange | Orkestratoren bad om et mere præcist tal end "mange millioner". Skrevet "50-100 mio." (det afhænger af skærmen) |
+| Ultraviolet kan ikke ses og er ikke en farve | OK | UV er usynligt for øjet. En sortlyslampes violette skær er synligt lys, der slipper igennem filteret ([Wikipedia "Blacklight"](https://en.wikipedia.org/wiki/Blacklight), [UCAR "Ultraviolet (UV) Blacklight"](https://scied.ucar.edu/image/ultraviolet-uv-blacklight)) | Faldet til trin 1 er en grå, stiplet ring med "ultraviolet, kan ikke ses", ikke lilla (orkestratoren). Lampens UV er stadig lilla (jeres svar 5, 2. december) |
+| Fra trin 3 kommer kun rødt (til trin 2), så blågrønt og blåt kræver trin 4 og 5 | OK | Balmer (T1 ovenfor): 4 → 2 486,1 nm, 5 → 2 434,0 nm, 6 → 2 410,2 nm | Gør siger "trin 4 og 5" |
+| Klemmer man bølgen, får den mere bevægelse, og trin 1 er den størrelse, hvor den samlede energi er lavest. Kernens træk bliver stærkere tæt på, men bevægelsen vokser hurtigere | OK | T2 ovenfor (bevægelsen går som 1/a², trækket som 1/a, bunden ved a₀) | Så bærer forklaringen (orkestratoren: ingen cirkelslutning) |
+| Energien kommer fra lys med præcis den rigtige energi eller fra et stød mellem atomer i en varm gas | OK | T1 ovenfor (knapperne "som et stød i en varm gas") og Lyman-linjerne | |
+
