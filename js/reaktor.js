@@ -3,7 +3,7 @@
 // Del 2: En kædereaktion med brændsel, vand (moderator) og kontrolstave, der skal holdes stabil.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTil, passerTilBoks, begrænsDrejning, kameraSving, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, begrænsDrejning, kameraSving, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { brugKrogskygge, KERNE_SKYGGE } from './krogskygge.js';
 import { Atom } from './atom.js';
 import { Effekter } from './effekter.js';
@@ -253,7 +253,10 @@ export function startReaktor() {
   lavOpgaveliste();
   verden.opdateringer.add(opdater);
   verden.styring.autoRotate = false;
+  pasNøgle = '';
   sætTilstand(tilstand, true);
+  hulStørrelse.observe($('reaktorVindue'));
+  hulStørrelse.observe($('reaktorMission'));
 }
 
 // Guiden første gang man ser en del (kaldes lidt efter, at delen er vist)
@@ -265,6 +268,7 @@ function startDelGuide() {
 
 export function stopReaktor() {
   aktiv = false;
+  hulStørrelse.disconnect();
   brugKrogskygge(null);
   clearTimeout(guideTimer);
   rodKerne.visible = false;
@@ -292,24 +296,84 @@ function sætTilstand(ny, første = false) {
   rodKæde.visible = ny === 'kæde';
   for (const el of document.querySelectorAll('[data-reaktor-del]')) el.classList.toggle('skjult', el.dataset.reaktorDel !== ny);
   for (const b of document.querySelectorAll('.del-knap[data-del]')) b.classList.toggle('valgt', b.dataset.del === ny);
-  sætVindue($('reaktorVindue'));
   const k = verden.kamera;
   verden.styring.target.set(0, 0, 0);
   if (ny === 'kerne') {
     begrænsDrejning(null);
     verden.styring.autoRotate = true;
     if (første) k.position.setLength(Math.max(k.position.length(), 60));
-    passerTil(13);
   } else {
     begrænsDrejning({ vandret: 0.6, lodret: 0.45 });
     verden.styring.autoRotate = false;
     k.position.set(0, -2, Math.max(k.position.length(), 40));
-    passerTilBoks(KERNE_B / 2 + 1.5, KERNE_H / 2 + 1.5);
   }
+  pasNøgle = '';
+  pasReaktor();
   opdaterMission();
   // Kun én ventende guide ad gangen, så den ikke starter to gange, hvis man skifter hurtigt
   clearTimeout(guideTimer);
   guideTimer = setTimeout(startDelGuide, første ? 1200 : 600);
+}
+
+// Reaktoren så stor som muligt (6. december 2026, som Batteriet i PR #620): Kameraet ser på hullet #reaktorHul (et tomt
+// felt i scenen, sætVindue). Står kernen (del 1) eller brændslet (del 2) i hele scenen uden at nå op under "Næste skridt"
+// (som på pc), fylder hullet hele scenen. Ellers står hullet under kortet eller til højre for det (klassen 'ved'), det
+// der giver det største billede. Kortets plads står i CSS-variablerne --kort-b og --kort-h på hullet (målt i kortets
+// højeste tilstand, med grafen), og hullet holder --side px fra siderne og --margen fra toppen og bunden. Er kortet
+// foldet sammen, regnes med dets egen højde. Kameraet passes kun ind igen, når noget af det har ændret sig (pasNøgle),
+// så man ikke mister sin egen zoom, når kortets tekst skifter.
+const PAS_KERNE = [13, 8.2]; // (kernen og stumperne, der flyver ud til siderne, med skiltene over dem: den halve bredde og højde)
+const PAS_KÆDE = [KERNE_B / 2 + 1.5, KERNE_H / 2 + 1.5]; // (rammen om brændslet med lidt luft)
+const PAS_LUFT = 1.06; // (passerTilBoks' margen)
+let pasNøgle = '';
+const hulStørrelse = new ResizeObserver(() => { if (aktiv) pasReaktor(); });
+function pasReaktor() {
+  const hul = $('reaktorHul');
+  const v = $('reaktorVindue').getBoundingClientRect();
+  if (v.width < 10 || v.height < 10) return;
+  hul.classList.toggle('kerne', tilstand === 'kerne'); // (før målene: kortet er lavere i del 1)
+  const m = $('reaktorMission');
+  const stil = getComputedStyle(hul);
+  const tal = (navn) => parseFloat(stil.getPropertyValue(navn)) || 0;
+  const side = tal('--side');
+  const margen = tal('--margen');
+  const foldet = m.classList.contains('foldet') || !m.offsetParent;
+  const kortH = foldet ? (m.offsetParent ? m.getBoundingClientRect().bottom - v.top + 6 : 0) : tal('--kort-h');
+  const kortB = tal('--kort-b');
+  const [hb, hh] = tilstand === 'kæde' ? PAS_KÆDE : PAS_KERNE;
+  const skala = (b, h) => Math.min(b / (2 * hb), h / (2 * hh)) / PAS_LUFT; // px pr. enhed
+  // I hele scenen: Når kassens øverste venstre hjørne op under kortet?
+  const helB = v.width - 2 * side, helH = v.height - 2 * margen;
+  const hel = skala(helB, helH);
+  const fri = (v.width - 2 * hb * hel) / 2 >= kortB || margen + (helH - 2 * hh * hel) / 2 >= kortH;
+  const under = skala(helB, v.height - kortH - margen);
+  const ved = foldet ? 0 : skala(v.width - kortB - side, helH);
+  const plads = fri ? 'hel' : ved > under ? 'ved' : 'under';
+  const nøgle = [tilstand, Math.round(v.width), Math.round(v.height), plads, Math.round(kortH)].join(':');
+  if (nøgle === pasNøgle) return;
+  pasNøgle = nøgle;
+  hul.classList.toggle('ved', plads === 'ved');
+  hul.style.setProperty('--top', `${Math.round(plads === 'under' ? Math.max(margen, kortH) : margen)}px`);
+  sætVindue(hul);
+  passerTilBoks(hb, hh);
+}
+
+// Skiltene på stumperne kan læses på tablet og telefon (6. december 2026): Er kernen lille på skærmen, vokser de, så
+// skriften er mindst SKILT_PX høj, men højst SKILT_MAKS gange. På pc står de som før (faktoren er 1)
+const SKILT_PX = 13;
+const SKILT_MAKS = 2.2;
+const SKILT_H = 1.5; // (skiltets højde, lavEtiket)
+const SKRIFT_ANDEL = 30 / 64; // (fontens højde i lærredet, lavEtiket)
+const skiltA = new THREE.Vector3();
+const skiltB = new THREE.Vector3();
+function skiltFaktor() {
+  const k = verden.kamera;
+  const h = verden.renderer?.domElement.clientHeight;
+  if (!k || !h) return 1;
+  skiltA.copy(verden.styring.target).project(k);
+  skiltB.set(0, 1, 0).applyQuaternion(k.quaternion).add(verden.styring.target).project(k);
+  const pr = (Math.abs(skiltA.y - skiltB.y) / 2) * h;
+  return pr ? Math.min(SKILT_MAKS, Math.max(1, SKILT_PX / (SKILT_H * SKRIFT_ANDEL * pr))) : 1;
 }
 
 // ---------- Panel ----------
@@ -789,11 +853,14 @@ function opdaterKerne(dt) {
     }
     if (visDel1 && (forløb.fase === 'færdig' || (forløb.fase === 'flyver ud' && forløb.tid > 2.5))) slutVisning();
   }
+  const f = stumper.length ? skiltFaktor() : 1;
   for (const s of stumper) {
     s.atom.opdater(dt);
     s.fart.multiplyScalar(Math.exp(-dt * 0.9));
     s.atom.gruppe.position.addScaledVector(s.fart, dt);
-    s.etiket.position.copy(s.atom.gruppe.position).add(new THREE.Vector3(0, 5.5, 0));
+    s.etiket.scale.set(6 * f, SKILT_H * f, 1);
+    s.etiket.position.copy(s.atom.gruppe.position);
+    s.etiket.position.y += 5.5 + ((f - 1) * SKILT_H) / 2; // (vokser opad, væk fra kernen)
   }
 }
 
@@ -1146,6 +1213,41 @@ export function testAdgang() {
     tidsknap: () => pause.tilstand,
     neutronPos: () => neutroner.slice(0, 5).map((n) => Math.round(n.x * 100) / 100),
     stavVist: () => stavVist,
+    // Pladsen på skærmen (6. december 2026): kassen om det vigtige (rammen om brændslet i del 2, kernen og stumperne i
+    // del 1) i px, hullet, skiltenes skrifthøjde i px og hvor meget "Næste skridt" og tidsknappen dækker kassen
+    plads: () => {
+      const k = verden.kamera;
+      const lær = verden.renderer.domElement.getBoundingClientRect();
+      const p = new THREE.Vector3();
+      const skærm = (v) => { p.copy(v).project(k); return [lær.left + ((p.x + 1) / 2) * lær.width, lær.top + ((1 - p.y) / 2) * lær.height]; };
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      const med = (v) => { const [x, y] = skærm(v); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+      if (tilstand === 'kæde') {
+        for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-0.6, 0.6]) med(new THREE.Vector3(x * (KERNE_B / 2 + 1), y * (KERNE_H / 2 + 1), z));
+      } else {
+        for (const x of [-1, 1]) for (const y of [-1, 1]) med(new THREE.Vector3(x * PAS_KERNE[0], y * PAS_KERNE[1], 0));
+      }
+      const pxPrEnhed = (pos) => { const [, a] = skærm(pos); const [, b] = skærm(pos.clone().add(new THREE.Vector3(0, 1, 0))); return Math.abs(a - b); };
+      // Skriftens højde: teksten er 30 px på et lærred, der er 64 px højt (lavEtiket)
+      const skrift = tilstand === 'kerne' ? stumper.map((s) => s.etiket.scale.y * SKRIFT_ANDEL * pxPrEnhed(s.etiket.position)) : [];
+      const kasse = [x0, y0, x1, y1];
+      const dækker = (el) => {
+        if (!el || !el.offsetParent) return 0;
+        const r = el.getBoundingClientRect();
+        const b = Math.max(0, Math.min(r.right, x1) - Math.max(r.left, x0));
+        const h = Math.max(0, Math.min(r.bottom, y1) - Math.max(r.top, y0));
+        return Math.round(((b * h) / ((x1 - x0) * (y1 - y0))) * 100) / 100;
+      };
+      const hul = verden.hul;
+      const m = $('reaktorMission').getBoundingClientRect();
+      return {
+        del: tilstand, kasse: kasse.map(Math.round), bredde: Math.round(x1 - x0), højde: Math.round(y1 - y0),
+        hul: [hul.left, hul.top, hul.left + hul.width, hul.top + hul.height].map(Math.round),
+        skrift: skrift.length ? Math.round(Math.min(...skrift) * 10) / 10 : null,
+        missionDækker: dækker($('reaktorMission')), tidDækker: dækker($('reaktorTid')),
+        mission: [m.left, m.top, m.right, m.bottom].map(Math.round),
+      };
+    },
     // Wow W5: antal haler (trekanter), brudstykker i luften, det blå lys i tanken og ved den mest lysende kerne
     wow: () => ({
       haler: halerMesh.geometry.drawRange.count / 3,
