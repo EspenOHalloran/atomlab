@@ -251,11 +251,12 @@ def ret_søm(J, S, side, px, rækker=None):
         ny = np.where(ws > 0, ws * np.nan_to_num(S[y]) + (1 - ws) * J[y], J[y])
         d = (xs - x) * px
         ny = np.where(xs > x, J[y] + o_bred[y] * (1 - glat(d / 8000)) + rest[y] * (1 - glat(d / 500)), ny)
-        ls = np.polyval(np.polyfit(u, S[y, x + u], 1), uu)
-        lj = np.polyval(np.polyfit(u2, ny[x + u2], 1), uu)
-        vs = np.where(uu <= 0, S[y, np.minimum(x + uu, n - 1)], ls)
-        vj = np.where(uu >= 2, ny[np.minimum(x + uu, n - 1)], lj)
-        ny[x + uu] = (1 - t) * vs + t * vj
+        if not np.isnan(ny[x + u2]).any():  # (JPL uden data lige efter kanten: ingen overgang)
+            ls = np.polyval(np.polyfit(u, S[y, x + u], 1), uu)
+            lj = np.polyval(np.polyfit(u2, ny[x + u2], 1), uu)
+            vs = np.where(uu <= 0, S[y, np.minimum(x + uu, n - 1)], ls)
+            vj = np.where(uu >= 2, ny[np.minimum(x + uu, n - 1)], lj)
+            ny[x + uu] = (1 - t) * vs + t * vj
         h[y] = vægt[y] * ny + (1 - vægt[y]) * J[y]
     h[np.isnan(J)] = np.nan
     return h[:, ::-1] if side == 'vest' else h
