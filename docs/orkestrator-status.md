@@ -1,9 +1,10 @@
 # Orkestratoren: status
 
-*Opdateret 6. december kl. ca. 18:30 UTC af orkestratoren session_01YQoBWMc1HdSK2QuCgmACuQ. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 6. december kl. ca. 20:30 UTC af orkestratoren session_01VDmQuAAsEdCFE9BweHJCAV (Måner og asteroidebæltet). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Orkestrator nu:** session_01YQoBWMc1HdSK2QuCgmACuQ (overtog 6. december kl. 08:50 UTC fra …HpcTCw1SuU8NhMU8a). Intet tjek er bestilt, fordi intet kører.
+- **Orkestrator nu:** session_01VDmQuAAsEdCFE9BweHJCAV, "Orkestrator · Måner og asteroidebæltet", startet 6. december kl. 20:28 UTC med [prompt-maaner-orkestrator.md](prompt-maaner-orkestrator.md) (jeres go: "Bare kør hele natten"). Tjek bestilt med `send_later` ca. hver time.
+- **Kører (6. december kl. 20:29 UTC):** Måner · L2: Landingen og Europa-turen (session_01VDmQu89iDzj1UJuWhhN4Jk, xhigh) og Solsystemet · Asteroidebæltet: fakta og drejebog (session_01VDmQu92cd95ZHtDGRTdmuc, xhigh, kun dokumenter). Køen derefter: L3, asteroidebæltets byggetrin, L4 (max), L5. L1 er merget (#632).
 - **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
 - **Færdigt 6. december:** "Når atomer mødes" (#612), "Dit første atom" trin 5 ("Kun grafik" skjulte systemet, #613), rodaarsager.md delt op (#614) og de ustabile tests (#615).
 - **Færdigt 6. december:** #617 Atomets toner, #619 Gådernes lampe, #620 Batteriet, #621 Jezero, #627 Reaktoren, #628 Stjerneovnen (plads på tablet/telefon), #629-#630 drejebogen "Land og stå på månerne" (6 trin, L1-L5). **Kører:** intet.
@@ -34,6 +35,7 @@
 - **Gennemgangen i Småting (jeres go 20. november):** Orkestratoren må fortsætte automatisk (hver time, højst to tunge ad gangen, én pr. spor). Stjerneovnen (G3) venter på go efter prøven, så Mars ekstra 4 (L2, en session på jeres pc). Grafik: G2 først, så Værkstedet (G3). L2 efter G2.
 
 ## Venter på jer
+- **Den bestilte start af L1 10. december kl. 08:15 UTC på den gamle konto** skal slettes af jer (L1 er merget, og L2 kører allerede). Den ses ikke fra denne konto.
 - **Prøven med sønnen** ([guide-proeven.md](guide-proeven.md)). Blokerer SF3 og Mørkt stof MS1-MS4.
 - **Prøver på enhederne:** pc og mobil i Gåderne (navne, swipe, knib og zoom), Enceladus' skyggegrænse, stenene ved Naukluft, Curiosity og Planet 9 på tabletten, 4k-højdekortet på pc'en. Hvilken gåde gav lange stop (180-610 ms) på pc?
 - **Rettighedslinjen** for Smithsonians skanning fra 1915 (biodiversitylibrary.org har robottjek, læses i en browser). Sagans sidetal kræver et lån på archive.org i en browser.
