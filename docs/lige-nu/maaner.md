@@ -15,9 +15,9 @@
 **6. december 2026: Drejebogen til "Stå på månerne"** (Opus xhigh, [prompten](../arkiv/prompt-maaner-landing.md)). **Kernesætning A (anbefalet):** "På Europa ligger havet langt under isen, på Enceladus sprøjter det op gennem revner, og på Titan ligger der søer på overfladen, men af flydende metan." Den røde tråd er "Hvor er havet?". Det første wow: Jupiter, ca. 23 gange så bred som fuldmånen, rejser sig over isflagerne, når kameraet lander. Det, man selv finder: Solen går ned bag Jupiter, et hop på ca. 40 m på Enceladus, og is synker i Titans sø. Data tjekket med `curl`: USGS' Galileo-mosaikker af Conamara (ned til 9 m pr. punkt), Cassinis polkort af Enceladus (100 m) og radarkortet over Titan (351 m), alle frie og åbne i miljøet. Kun `opus.pds-rings.seti.org` (søgningen i Cassinis billeder) er lukket og skal kun åbnes, hvis L3 får brug for den. Faktatjekket (afsnit 15) gav fem nye fælder i [fakta-faelder-liv.md](../erfaringer/fakta-faelder-liv.md).
 
 ## Næste
-- **L1: Kernen og isen på Europa** (Opus, effort xhigh, ny session), når orkestratoren har svaret på de seks spørgsmål i drejebogens afsnit 18 og givet go. Prompten står i drejebogens afsnit 17. L1 kræver Solsystemets go til at trække den fælles del af `js/solsystem/landskab.js` ud (spørgsmål 3).
+- **L1: Kernen og isen på Europa** (Opus, effort xhigh, ny session): **go fra orkestratoren 6. december 2026** ("ja til anbefalingerne", svarene i drejebogens afsnit 18, også go til at trække kernen ud af `js/solsystem/landskab.js`). Starter først efter ugenulstillingen **10. december 2026 kl. 08 UTC**. Prompten står i drejebogens afsnit 17.
 - **Prøven** af "Under isen" (med flyveturen) og "Land med Huygens" med jeres søn (status **prøve**, [guide-proeven.md](../guide-proeven.md)). Det er jeres, ikke en session.
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 
 ## Spørgsmål til jer
-De seks spørgsmål til drejebogen står i dens afsnit 18 (anbefalingen først). Orkestratoren svarer, og svaret skrives dér.
+Ingen lige nu (drejebogens seks spørgsmål er besvaret af orkestratoren 6. december 2026, afsnit 18).
