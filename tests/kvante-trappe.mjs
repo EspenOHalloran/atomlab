@@ -48,7 +48,7 @@ const alt = [...tekster.map((p) => p.tekst), ...TONER_KORT.map((id) => `${HVORFO
 const fælder = [/kredser/, /øjeblikkelig/, /mellem (to )?skaller/, /hopper mellem skal/].filter((r) => r.test(alt)).map(String);
 tjek('teksterne: panelet højst tre sætninger, de fire kort findes (højst seks sætninger), ingen fælder, og faldene siger farven',
   !lange.length && !kort.length && TONER_KORT.length === 4 && !fælder.length && Object.values(MÆRKER).every(Boolean)
-  && faldTekst(3, 2) === '3 → 2: rødt lys' && faldTekst(4, 2) === '4 → 2: blågrønt lys' && faldTekst(2, 1) === '2 → 1: ultraviolet lys',
+  && faldTekst(3, 2) === '3 → 2: rødt lys' && faldTekst(4, 2) === '4 → 2: blågrønt lys' && faldTekst(2, 1) === '2 → 1: ultraviolet, kan ikke ses',
   JSON.stringify({ lange, kort, fælder }));
 
 // ---------- I browseren ----------

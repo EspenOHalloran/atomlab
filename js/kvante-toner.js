@@ -28,7 +28,7 @@ import { TONER } from './data/forloeb/kvante-toner.js';
 import { lavStreng, LÆNGDE, HØJDE, SKINNE_Y } from './kvante/streng.js';
 import { lavTrappe, ATOM_Y, SKY } from './kvante/trappe.js';
 import {
-  TONE, STRENG, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
+  TONE, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
   lysFarve, synlig, erLinje, skiltTekst, panelTekst, panelTal, MÆRKER, lampeTekst, faldTekst, nmTekst, TONER_KORT, TRIN_HØJST,
   skyStørrelse, skySkyder, dalSted, dalEnergi, dalX, dalY, dalKurve, søjler, DAL_TEKST,
 } from './data/kvante-toner.js';
@@ -305,6 +305,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     trappe.sætSkala(1);
     trappe.sætUro(0);
     tegnDalStyrke();
+    tegnDele(0, true); // ("Forfra" sætter strengen, lyset og trappen på plads med det samme)
     måler.el.hidden = true;
     farveLinje.el.hidden = true;
     streng.sætTone(v.t);
