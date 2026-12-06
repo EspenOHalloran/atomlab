@@ -1,0 +1,80 @@
+{
+ "R": 1560800.0,
+ "sted": {
+  "bredde": 8.9157,
+  "længde": 86.1342
+ },
+ "lag": {
+  "3": {
+   "højde": "europa-h3.png",
+   "foto": "europa-f3.jpg",
+   "øst": [
+    -262144,
+    262144
+   ],
+   "nord": [
+    -262144,
+    262144
+   ],
+   "h": [
+    -65.0,
+    121.0
+   ],
+   "px": 1024
+  },
+  "2": {
+   "højde": "europa-h2.png",
+   "foto": "europa-f2.jpg",
+   "øst": [
+    -32768,
+    32768
+   ],
+   "nord": [
+    -32768,
+    32768
+   ],
+   "h": [
+    -69.0,
+    92.0
+   ],
+   "px": 1024
+  },
+  "1": {
+   "højde": "europa-h1.png",
+   "foto": "europa-f1.jpg",
+   "øst": [
+    -4096,
+    4096
+   ],
+   "nord": [
+    -4096,
+    4096
+   ],
+   "h": [
+    -60.0,
+    83.0
+   ],
+   "px": 1024
+  },
+  "0": {
+   "højde": "europa-h0.png",
+   "foto": "europa-f0.jpg",
+   "øst": [
+    -1024,
+    1024
+   ],
+   "nord": [
+    -1024,
+    1024
+   ],
+   "h": [
+    -41.0,
+    70.0
+   ],
+   "px": 1024
+  }
+ },
+ "hMaks": 110.4333841473705,
+ "kilder": "USGS (Bland 2021, doi 10.5066/P9VKKK7C): 12ESCHAOS_01 og E6ESBRTPLN01, NASA/JPL/Galileo SSI. Højderne regnet ud fra skyggerne (fotoklinometri) og tegnet af os.",
+ "e6Skala": 0.304
+}

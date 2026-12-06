@@ -16,6 +16,7 @@ import jupiter from './kosmos/jupiter.js';
 import saturn from './kosmos/saturn.js';
 import underisen from './maaner/underisen.js'; // spor Måner (docs/drejebog-maaner.md): under Saturn
 import landhuygens from './maaner/landhuygens.js'; // spor Måner (M5a): under Saturn
+import staamaaner from './maaner/staamaaner.js'; // spor Måner (L1): under Saturn
 import uranus from './kosmos/uranus.js';
 import neptun from './kosmos/neptun.js';
 import pluto from './kosmos/pluto.js';
@@ -34,7 +35,7 @@ const skærm = lavFænomenSkærm({
     { navn: 'Jorden', ikon: '🌍', f: jordkloden, under: [aarstider, formoerkelser] },
     mars,
     jupiter,
-    { navn: saturn.navn, ikon: saturn.ikon, f: saturn, under: [underisen, landhuygens] }, // "Under isen" og "Land med Huygens" står under Saturn ("Forsøg"), så kloderne er de samme
+    { navn: saturn.navn, ikon: saturn.ikon, f: saturn, under: [underisen, landhuygens, staamaaner] }, // "Under isen", "Land med Huygens" og "Stå på månerne" står under Saturn ("Forsøg"), så kloderne er de samme
     uranus,
     neptun,
     pluto,
