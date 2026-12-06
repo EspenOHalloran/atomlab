@@ -52,3 +52,10 @@
 ## 3. "Når atomer mødes" (Molekyler) med sønnen, tablet (så langt)
 **Svar (jeres ord):** Trin 1: "men parret sidder mellem kernerne": hvad menes med "parret"? (Det er de to elektroner, ordet er ikke forklaret på skærmen.) Ellers ingen bemærkninger. En elektron ved oxygen kunne næsten ikke ses, fordi den var omme på den anden side (af atomet, set fra kameraet).
 **Rettelse (venter, Opus):** Skriv "de to elektroner" i stedet for "parret" (`js/data/forloeb/molekyler.js`, `mere`). Elektronerne skal kunne ses uanset kameravinklen (skilt, glød eller en lille drejning).
+**Resten af turen (trin 2-4):** "Ikke andre observationer." Spørgsmålene bagefter (to hydrogen i vand, vand og salt, kernesætningen) er ikke noteret: stilles næste gang, sammen med trin 5 i "Dit første atom" og "næste dags" spørgsmål.
+
+## Samlet, 6. december 2026
+1. "Dit første atom": virker, **trin 5 mangler H og He** (stoppede ham), tekst lidt lille.
+2. "Atomets toner": **skal laves om** (prompt til Opus xhigh).
+3. "Når atomer mødes": "parret" uforklaret, en elektron skjult bag oxygen.
+4. Ikke prøvet: forløb 3 "Gennem bakken", gættene som helhed, underteksterne, wow-serien W1-W6 og grafen i Tyngdebølger.
