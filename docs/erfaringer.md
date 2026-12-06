@@ -23,6 +23,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 
 ## 2. Rodårsager og fælder
 - [Rodårsager](erfaringer/rodaarsager.md): tabellen over, hvorfor fejlene opstod, og hvilken tjekliste der fanger dem.
+- [Rodårsager: tests, testværktøj og skærmbilleder](erfaringer/rodaarsager-tests.md): resten af tabellen (delt ud 6. december 2026).
 - [Kendte fælder i fakta](erfaringer/fakta-faelder.md): populære påstande, der er forkerte eller for skarpe. Læses ved alle tekster med fakta.
 - [Kendte fælder i fakta: Liv](erfaringer/fakta-faelder-liv.md): DNA, livets begyndelse og månerne med mulige betingelser for liv. Læses sammen med den forrige.
 - [Kendte fælder i fakta: Videnskabsfolkene](erfaringer/fakta-faelder-videnskabsfolk.md): videnskabsfolk, bogsider og rettigheder. Læses sammen med den forrige.
@@ -35,7 +36,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Faldgruber: tid, timere og tilstand](erfaringer/tid-timere-tilstand.md) | Pause, `dt`, timere, tilstand ved skærmskift. |
 | [Faldgruber: tests og værktøjer](erfaringer/tests-og-vaerktoejer.md) | Playwright, `koer-alle.mjs`, ventetider, processer. Også "Testsamlingen". |
 | [Faldgruber: testværktøjet](erfaringer/testvaerktoejet.md) | `koer-alle.mjs` og `--ændret`: hvilke tests der vælges (style.css, index.html, hjælpedialogerne og `ALLE`). |
-| [Faldgruber: tests under belastning](erfaringer/tests-under-belastning.md) | Tests, der kun fejler, når maskinen er travl: hvordan de genskabes, og hvad der var galt (spiltid mod rigtig tid, `polling`, sider, der ikke lukkes). |
+| [Faldgruber: tests under belastning](erfaringer/tests-under-belastning.md) | Tests, der kun fejler, når maskinen er travl: hvordan de genskabes, og hvad der var galt (spiltid mod rigtig tid, `polling`, sider, der ikke lukkes). De ældste punkter står i [tests-under-belastning-okt-nov.md](erfaringer/tests-under-belastning-okt-nov.md). |
 | [Planeter og måner](erfaringer/planeter-og-maaner.md) | Billeder, højdekort, net, luft, skyer, Phobos og Deimos. |
 | [Jupiter](erfaringer/jupiter.md) | Kortet (OPAL og Cassini), vindene, pletten, månerne og skyggerne. |
 | [Venus](erfaringer/venus.md) | Magellans kort: huller med mørke kanter, sømme, springet ved 180°, tifffile i stedet for rasterio og drejningen efter datoen mod Horizons. Akatsukis skyer (DARTS i PDS4), FITS uden astropy, vindene målt med krydskorrelation og et kort af skyer, der flytter sig. V3: .cub-filer i fliser (brug tif-filen), 225 m-kortet række for række, lysstyrken mellem to radarkort, gløden gennem skyerne i jordens retninger, datoen vælger lyset ved et sted og flyvninger i tests. Flybyen og turen ned (V5): en kuppel om kameraet farver panelerne, en tur i to flyvninger og datoen, `bane` lodret ned. Turen ned efter feedback: billeder hele vejen, trin og søjle, rejsens bløde tid og telefonen på langs. |

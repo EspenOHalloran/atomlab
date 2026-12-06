@@ -145,8 +145,12 @@ tjek('trin 3 er helium uden neutroner ("to protoner" løst), trin 4 giver et vin
   && viser.trin === 'neutroner' && viser.viser && viser.efter === 'neutroner', JSON.stringify({ toProtoner, f, opdaget, knapper, vink, viser }));
 
 // Trin 5: det lille periodiske system med H og He, og til sidst kernesætningen
+// "Kun grafik" huskes for hver skærm (atomlabPaneler), og knappen er skjult under turen. Tabellen skal stadig stå (jeres prøve på
+// tabletten 6. december 2026: sønnen gik i stå, fordi #vaerksted.kun-grafik > .panel skjulte den)
+await T(() => document.getElementById('vaerksted').classList.add('kun-grafik'));
 await page.click('.fl-næste');
 const tabel = await synlig('#minitabelPanel') && await T(() => document.querySelectorAll('#minitabel .forløb-mål').length === 2);
+await T(() => document.getElementById('vaerksted').classList.remove('kun-grafik'));
 await page.click('#minitabel .felt[data-nr="1"]');
 await fase('slut');
 await page.waitForTimeout(400); // kortet glider ind
@@ -155,7 +159,7 @@ const slut = await læsSlutKort(page, 'vaerksted');
 await page.screenshot({ path: `${UD}/slut-2.png` });
 const vejKnapper = await T(() => ({ spm: document.querySelector('#vaerksted .tur-slut .fl-vej.hvorfor')?.textContent ?? '',
   pil: [...document.querySelectorAll('#vaerksted .tur-slut .fl-vej')].filter((v) => v.textContent.includes('›')).length }));
-tjek('trin 5 viser det periodiske system med H og He lyst op, og "Det så du" er kortet midt i scenen i to sider: kernesætningen og "Hvorfor er det spændende?", så "Hvad betød det?", antallet af opdagede og tre veje (spørgsmålet er en gul pille, vejen til Solen har "›")',
+tjek('trin 5 viser det periodiske system med H og He lyst op (også med "Kun grafik" gemt), og "Det så du" er kortet midt i scenen i to sider: kernesætningen og "Hvorfor er det spændende?", så "Hvad betød det?", antallet af opdagede og tre veje (spørgsmålet er en gul pille, vejen til Solen har "›")',
   tabel && slut.ok && slut.side1.tekst.includes(FØRSTE_ATOM.kernesætning) && slut.side1.tekst.includes(FØRSTE_ATOM.opsamling.hvorfor)
   && slut.side2.tekst.includes(FØRSTE_ATOM.opsamling.betydning) && /Opdaget: 2 af 118/.test(slut.lille) && slut.veje.length === 3
   && /kernen/.test(vejKnapper.spm) && vejKnapper.pil === 1, JSON.stringify({ tabel, slut, vejKnapper }));
