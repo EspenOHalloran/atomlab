@@ -630,6 +630,7 @@ function opdater(dt) {
     s.target.add(hjælpV);
     verden.kamera.position.add(hjælpV);
   }
+  vendElektroner(tiden);
   følgDrejning();
   tegn();
   if (træk) træk.mål = findMål(træk);
@@ -638,6 +639,62 @@ function opdater(dt) {
     panelTid = 0;
     opdaterPanel();
     zoomEfterBehov(); // også når formen er faldet på plads
+  }
+}
+
+// Elektronerne uden partner må ikke gemme sig bag kuglen (prøven 6. december 2026: én lå bag oxygen). Et atom alene kan
+// drejes frit, og et atom med kun én nabo kan drejes om bindingen, uden at vinklerne (formen) ændrer sig. Så drejes
+// dets retninger blødt, så elektronerne uden partner vender mod kameraet. Atomer med flere naboer drejes ikke.
+const VEND_SKRÅ = (55 * Math.PI) / 180; // én elektron alene på et atom: så skråt op fra retningen mod kameraet
+const vendM = new THREE.Vector3();
+const vendMål = new THREE.Vector3();
+const vendAkse = new THREE.Vector3();
+const vendQ = new THREE.Quaternion();
+const vendHel = new THREE.Quaternion();
+const vendIngen = new THREE.Quaternion();
+const vendV = new THREE.Vector3();
+function vendElektroner(tiden) {
+  const s = form.struktur;
+  if (!s || tiden <= 0) return;
+  const andel = 1 - Math.exp(-tiden * 3);
+  tSyn.subVectors(verden.kamera.position, verden.styring.target).normalize();
+  const op = hjælpV2.setFromMatrixColumn(verden.kamera.matrixWorld, 1).normalize();
+  for (let i = 0; i < atomer.length; i++) {
+    const ret = form.retninger[i];
+    const nb = s.nb[i];
+    if (!ret || !nb || nb.length > 1) continue;
+    let n = 0;
+    vendM.set(0, 0, 0);
+    for (const x of ret) if (x.slags === 'enlig') { vendM.x += x.v[0]; vendM.y += x.v[1]; vendM.z += x.v[2]; n++; }
+    if (!n || n > 3 || vendM.lengthSq() < 1e-6) continue; // fire (kulstof) står altid med én bagud
+    vendM.normalize();
+    if (!nb.length) {
+      // To eller tre: midten lige mod kameraet, så de står skråt ud til siderne. Én: skråt op, ikke lige foran kernen
+      vendMål.copy(tSyn);
+      if (n === 1) vendMål.multiplyScalar(Math.cos(VEND_SKRÅ)).addScaledVector(op, Math.sin(VEND_SKRÅ)).normalize();
+      vendHel.setFromUnitVectors(vendM, vendMål);
+    } else {
+      // Om bindingen: midten af elektronerne drejes hen mod den side, der vender mod kameraet
+      const p = form.pos[i];
+      const q = form.pos[nb[0]];
+      vendAkse.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
+      if (vendAkse.lengthSq() < 1e-8) continue;
+      vendAkse.normalize();
+      vendM.addScaledVector(vendAkse, -vendM.dot(vendAkse));
+      vendMål.copy(tSyn).addScaledVector(vendAkse, -tSyn.dot(vendAkse));
+      if (vendM.lengthSq() < 1e-6 || vendMål.lengthSq() < 1e-6) continue;
+      vendM.normalize();
+      vendMål.normalize();
+      const vinkel = Math.atan2(vendV.crossVectors(vendM, vendMål).dot(vendAkse), vendM.dot(vendMål));
+      vendHel.setFromAxisAngle(vendAkse, vinkel);
+    }
+    vendQ.slerpQuaternions(vendIngen, vendHel, andel);
+    for (const x of ret) {
+      vendV.set(x.v[0], x.v[1], x.v[2]).applyQuaternion(vendQ);
+      x.v[0] = vendV.x;
+      x.v[1] = vendV.y;
+      x.v[2] = vendV.z;
+    }
   }
 }
 
@@ -949,6 +1006,8 @@ function opdaterDrej(dt) {
     hjælpM2.multiply(hjælpM.transpose());
     drej.q.setFromRotationMatrix(hjælpM2);
     drej.p0 = drej.liste.map(v);
+    // Retningerne (frie par) drejes med, ellers skubber de bagefter vandet lidt tilbage
+    drej.r0 = drej.liste.map((i) => (form.retninger[i] ?? []).map((x) => [...x.v]));
     drej.c = drej.p0.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(drej.liste.length);
     drej.tid = 0;
   }
@@ -958,6 +1017,10 @@ function opdaterDrej(dt) {
   drej.liste.forEach((i, k) => {
     hjælpV.subVectors(drej.p0[k], drej.c).applyQuaternion(hjælpQ).add(drej.c);
     hjælpV.toArray(form.pos[i]);
+    (form.retninger[i] ?? []).forEach((x, m) => {
+      const r = drej.r0[k][m];
+      if (r) hjælpV.set(r[0], r[1], r[2]).applyQuaternion(hjælpQ).toArray(x.v);
+    });
   });
   if (t >= 1) slutDrej();
   return true;
@@ -1069,6 +1132,21 @@ export function testAdgang() {
       return verden.målAfstand == null && (!atomer.length || verden.styring.target.distanceTo(hjælpV.set(c[0] * S, c[1] * S, c[2] * S)) < 0.03);
     },
     tid: () => tid,
+    // Prøven 6. december 2026: den mindste cos mellem en elektron uden partner (på atomer med højst én nabo) og retningen
+    // mod kameraet. Over 0: alle står foran kuglens midte (null, hvis der ingen er)
+    elektronerForan: () => {
+      const syn = new THREE.Vector3().subVectors(verden.kamera.position, verden.styring.target).normalize();
+      let mindst = null;
+      form.retninger.forEach((ret, i) => {
+        if ((form.struktur?.nb[i]?.length ?? 0) > 1) return;
+        for (const x of ret ?? []) {
+          if (x.slags !== 'enlig') continue;
+          const d = x.v[0] * syn.x + x.v[1] * syn.y + x.v[2] * syn.z;
+          mindst = mindst == null ? d : Math.min(mindst, d);
+        }
+      });
+      return mindst;
+    },
     // M2b: ladningerne (plus = δ+), om gruppen med atom i er polær (det, panelet siger), pilene og opgaverne
     ladninger: () => [...(form.struktur?.q ?? [])],
     polær: () => panelPolær,

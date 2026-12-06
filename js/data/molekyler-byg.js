@@ -134,7 +134,7 @@ export function elektroner(atomer, bånd, { ordener, dativ }) {
 const KENDTE_LISTE = [
   { id: 'h2', navn: 'Hydrogen', formel: 'H₂', tunge: ['H'], bånd: [], h: [1], form: 'To atomer ligger altid på en lige linje.',
     polær: false, kort: 'Den letteste gas. Flydende hydrogen og flydende oxygen var brændstoffet i rumfærgens hovedmotorer.',
-    ladning: 'De to atomer trækker lige hårdt, så parret ligger midt imellem. Molekylet er ikke polært.' },
+    ladning: 'De to atomer trækker lige hårdt, så de to delte elektroner ligger midt imellem. Molekylet er ikke polært.' },
   { id: 'o2', navn: 'Oxygen', formel: 'O₂', tunge: ['O', 'O'], bånd: [[0, 1]], h: [0, 0], form: 'To atomer ligger altid på en lige linje. Her deler de to par (en dobbeltbinding).',
     polær: false, kort: 'Ca. 21 % af luften. Du ånder den ind, og planterne laver den, når de bruger sollys (fotosyntese).',
     ladning: 'De to atomer trækker lige hårdt, så molekylet er ikke polært.' },
