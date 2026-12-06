@@ -4,8 +4,6 @@
 *Ét punkt pr. problem (ryddet op 29. november 2026, den gamle liste med alle testlogs står i [arkiv/aabne-punkter-nov-2026.md](../arkiv/aabne-punkter-nov-2026.md)). Fejler en test, der allerede står her, så skriv ikke en ny "Set under …"-linje: Ret tallet og datoen i dens linje ("set N gange, senest …"). Står linjen to gange efter en merge, så behold den nyeste. Et løst punkt flyttes til arkivet med datoen.*
 
 ## Fejl i programmet
-- **Kvantefysik forløb 2 "Atomets toner" er uforståeligt og skal laves om** (6. december 2026, jeres prøve med sønnen på tabletten): Hvilke "toner" der tales om, er uklart fra start. De kan ikke finde dem og ved ikke, hvad der skal trækkes hvorfra og hvortil. Trin 2 ("Elektronens bølge er spærret inde af kernens træk") lyder som volapyk. De kan ikke trække farven på plads, og det er uklart, hvorfor lyset får atomet til at springe. For meget i gang på én gang, og de er mere forvirrede til sidst end først. Prompt til omarbejdningen (Opus xhigh): [prompt-kvante-toner-omarbejdning.md](../prompt-kvante-toner-omarbejdning.md). Hører til Kvantefysik-sporet.
-- **Højdekortet over Jezero-krateret** har to tynde, lige streger fra sømmene mellem striberne. Fejlen er i kilden (se plan-mars.md).
 
 ## Røde eller ustabile tests
 - **Set én eller to gange under belastning, bestod alene:** `henter` (8. november), `stjerneovn` "for koldt" (7. november, testen skriver nu skuddene), `landskab` (12. og 14. november), `grafik` (dynamisk opløsning, 13. november), `reaktor` (nødstop, 19. november), `guide` (Reaktorens kædereaktion, 22. november), `begyndelsen` (19. november) og `kosmos-nye` ("Hvid dværg …": 105 dage, 22. november).
