@@ -27,6 +27,8 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
 ## Venter på et go
+- **Land på månerne, opprioriteret (jeres ønske 6. december 2026):** "opprioritere at lande på månerne. Og virkelig give den gas med flot 3d." Punkt 5 i sporet Måner ([lige-nu/maaner.md](lige-nu/maaner.md)): drejebog først, så byggetrin. Går foran de andre nye dele (Mørkt stof venter stadig på prøven).
+- **Asteroidebæltet, opprioriteret (jeres ønske 6. december 2026, sammen med månerne):** faktagrundlag og drejebog først ([prompt-asteroidebaeltet.md](prompt-asteroidebaeltet.md), spor Solsystemet), så byggetrin med flot 3D.
 - **Mørkt stof og oversigten "Mørkt, anti og ukendt"** (Kosmos): faktagrundlag og plan er skrevet, MS1-MS4, bygningen venter på go efter prøven ([plan-moerkt-stof.md](plan-moerkt-stof.md)).
 - **Mindre på skærmen ad gangen** (UI/UX): M1-M5, M7 og M8 er bygget. Næste: M6 (fokus i Liv, Molekyler, Begyndelsen og Dit første atom) ([plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md)).
 - **Mars ekstra** med et go pr. del: næste er sten og terræn i Stå på Mars (M8c del 3), Curiosity som 3D-model (M8c del 2) og lyset (L2, på jeres pc) ([prompt-mars-ekstra.md](prompt-mars-ekstra.md)).
