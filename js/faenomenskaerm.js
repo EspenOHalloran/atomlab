@@ -509,7 +509,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     const tur = kørende?.tur;
     // Træet tegnes også igen, når flybyen starter eller er klar, og når et forløb starter, slutter eller bliver taget
     const ture = TURE.map((fl) => (forløbTaget(fl.id) ? 1 : 0)).join('');
-    const nøgle = `${sted}|${tur?.kører()}|${tur?.klar()}|${tur?.skjul?.()}|${kørerForløb()}|${ture}`;
+    const nøgle = `${sted}|${tur?.kører()}|${tur?.klar()}|${tur?.skjul?.()}|${kørerForløb()}|${ture}|${kørende?.side?.()?.nøgle ?? ''}`;
     if (nøgle === stedVist) return;
     stedVist = nøgle;
     tegnTræ(sted);
@@ -566,6 +566,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
   let sideVist = null; // nøglen på den side, der står i panelet
   function sideNu() {
     const sted = stedNu();
+    // Et fænomen kan selv skifte side (fx Stå på månerne: én side pr. måne): kørende.side() giver { nøgle, side, tal }
+    const skiftet = kørende?.side?.();
+    if (skiftet) return { nøgle: `${valgt?.id}:${skiftet.nøgle}`, side: skiftet.side, tal: skiftet.tal };
     const egen = valgt?.træ && sted && sted !== valgt.træ.rod ? valgt.sider?.[sted] : null;
     return egen ? { nøgle: `${valgt.id}:${sted}`, side: egen, tal: egen.tal } : { nøgle: valgt?.id, side: valgt?.side ?? {}, tal: valgt?.tal };
   }

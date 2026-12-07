@@ -3565,6 +3565,16 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-pusle-tekst { position: absolute; left: 6px; top: 6px; margin: 0; padding: 2px 8px; border-radius: 7px; background: rgba(8, 12, 28, 0.78); color: var(--tekst); font-size: 12px; pointer-events: none; max-width: calc(100% - 12px); }
 #solsystem .maane-pusle-flage { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 @media (prefers-reduced-motion: reduce) { #solsystem .maane-pusle { transition: none; } }
+/* Stå på månerne L3: banetegningen på Enceladus (øverst i midten, dækker ikke fontænerne) */
+#solsystem .maane-bane { position: absolute; top: 6px; left: 50%; z-index: 2; transform: translateX(-50%); width: 176px; margin: 0; padding: 6px 8px 5px; border-radius: 12px; background: rgba(8, 12, 28, 0.74); pointer-events: none; color: var(--tekst); }
+#solsystem .maane-bane[hidden] { display: none; }
+#solsystem .maane-bane svg { display: block; width: 100%; height: auto; }
+#solsystem .maane-maaler { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 12px; font-weight: 700; }
+#solsystem .maane-maaler b { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+#solsystem .maane-maaler i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #7fb6ff, #e9f4ff); transition: width 0.25s linear; }
+#solsystem .maane-bane figcaption { margin-top: 2px; font-size: 10.5px; color: rgba(220, 230, 245, 0.8); text-align: center; }
+@media (max-height: 500px) { #solsystem .maane-bane { width: 132px; padding: 4px 6px 3px; } #solsystem .maane-bane figcaption { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { #solsystem .maane-maaler i { transition: none; } }
 #solsystem .lh-taeller { margin: 0; color: var(--svag); font-size: 14px; }
 #solsystem .lh-taeller strong { color: var(--tekst); font-size: 20px; font-variant-numeric: tabular-nums; }
 #solsystem .lh-strimmel { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; width: min(400px, 100%); }

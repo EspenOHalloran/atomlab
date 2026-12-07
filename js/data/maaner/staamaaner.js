@@ -2,39 +2,65 @@
 // og teksterne. Uden Three.js, så himlen kan testes i Node (tests/maaner-staa.mjs). Retningerne er [øst, nord, op]
 // (enhedsvektorer i stedets vandrette plan og lodret op).
 //
-// Himlen regnes i Europas egne retninger (Europa vender altid samme side mod Jupiter): x mod Jupiter (0° bredde, 0°
-// længde), z mod nordpolen og y mod 90° Ø (Europas bagside i banen). Jupiter står altid samme sted. Solen går rundt i
-// Europas ækvatorplan (deklination 0: den ændrer sig højst ca. 3,6° i løbet af Jupiters år, se SOL_DEKLINATION) én gang
-// pr. døgn på Europa. Ved formørkelsen står Solen lige bag Jupiter.
-// Kilderne: NSSDC og JPL (radius, afstand, omløb), IAU's navneliste (Conamara) og regnet (drejebogens afsnit 15).
+// Himlen regnes i månens egne retninger (månen vender altid samme side mod sin planet): x mod planeten (0° bredde, 0°
+// længde), z mod nordpolen og y mod 90° Ø (månens bagside i banen). Planeten står altid samme sted. Solen går rundt i en
+// fast højde over månens ækvator (deklination, se MÅNER) én gang pr. døgn på månen. Ved formørkelsen står Solen bag
+// planeten.
+// Kilderne: NSSDC og JPL (radius, afstand, omløb), IAU's navneliste (Conamara og Damascus Sulcus) og regnet (drejebogens
+// afsnit 15).
+// L3 (Enceladus, 7. december 2026): Enceladus kredser i Saturns ækvatorplan (ringenes plan, JPL: i = 0,0°). Solen
+// krydsede ringenes plan i maj 2025 (Saturns jævndøgn), og i december 2026 står den ca. 8,8° syd for det (regnet: Saturn
+// har flyttet sig ca. 20° i sin bane siden jævndøgnet, og aksen hælder 26,7°: asin(sin 26,7° · sin 20°) ≈ 8,8°). Derfor
+// står Solen lidt højere ved sydpolen end ved nordpolen, og ringene kaster deres skygge på Saturns nordlige halvkugle.
 
 import { gå, handling, kontakt } from '../../sideknap.js';
 
 const GRAD = Math.PI / 180;
 
-export const EUROPA = {
-  r: 1560.8, // km (NSSDC)
-  afstand: 671100, // km fra Jupiters midte (NSSDC, middel)
-  omløb: 3.551181, // jorddøgn (NSSDC)
-  g: 1.315, // m/s² (JPL's GM 3.202,7 km³/s² og radius)
+// Planeterne på himlen: radius ved ækvator og polerne (km, 1 bar, NSSDC), et døgn (timer, System III), et år (jorddøgn)
+// og afstanden til Solen (AU, middel)
+export const PLANETER = {
+  jupiter: { id: 'jupiter', navn: 'Jupiter', r: 71492, pol: 66854, døgn: 9.925, år: 4332.589, au: 5.2 },
+  saturn: { id: 'saturn', navn: 'Saturn', r: 60268, pol: 54364, døgn: 10.656, år: 10759.22, au: 9.54 },
 };
-export const JUPITER = { r: 71492, pol: 66854, døgn: 9.925 }; // km ved ækvator og polerne (1 bar), timer (System III)
-// Et døgn på Europa (fra solopgang til solopgang): omløbet set fra Solen, ca. 3,554 jorddøgn
-export const DØGN = 1 / (1 / EUROPA.omløb - 1 / 4332.589);
-export const SOL_BREDDE = 0.533 / 5.2; // grader: Solen er ca. 0,53° bred set fra Jorden, og Jupiter er ca. 5,2 gange længere væk
-export const SOL_DEKLINATION = 0; // grader over Europas ækvator (se øverst)
+export const JUPITER = PLANETER.jupiter;
+export const SATURN = PLANETER.saturn;
+// Månerne: radius (km), afstand fra planetens midte (km, middel), omløb (jorddøgn), tyngden (m/s²), planeten og Solens
+// deklination (grader over månens ækvator, se øverst). Europa: NSSDC, g af JPL's GM 3.202,7 km³/s². Enceladus: JPL
+// (radius 252,1 km, a = 238.400 km), NSSDC (omløb), g af JPL's GM 7,21037 km³/s² (0,1135 m/s²), e = 0,0047 (JPL).
+export const MÅNER = {
+  europa: { id: 'europa', navn: 'Europa', r: 1560.8, afstand: 671100, omløb: 3.551181, g: 1.315, planet: 'jupiter', deklination: 0 },
+  enceladus: { id: 'enceladus', navn: 'Enceladus', r: 252.1, afstand: 238400, omløb: 1.370218, g: 0.1135, planet: 'saturn', deklination: -8.8, e: 0.0047 },
+};
+export const EUROPA = MÅNER.europa;
+export const ENCELADUS = MÅNER.enceladus;
+// Et døgn på månen (fra solopgang til solopgang): omløbet set fra Solen (Europa ca. 3,554 jorddøgn, Enceladus ca. 1,370)
+export const døgnPå = (m) => 1 / (1 / m.omløb - 1 / PLANETER[m.planet].år);
+export const DØGN = døgnPå(EUROPA);
+// Solens bredde (grader): ca. 0,53° set fra Jorden, delt med planetens afstand til Solen (AU)
+export const solBredde = (m) => 0.533 / PLANETER[m.planet].au;
+export const SOL_BREDDE = solBredde(EUROPA);
+export const SOL_DEKLINATION = EUROPA.deklination;
 
-// Stederne (L1: kun Europa). bredde og længde: grader (planetocentrisk, Positive East, som lav_isverden.py) for midten
-// af lagene. øst og nord: hvor man står (m fra midten, på kanten af en flage med en klint på ca. 35 m mod vest). blik:
-// kompas (grader fra nord mod øst), man kigger i fra start, vinkel: grader over vandret. klokke: Europas klokke fra start
-// (kl. 6,6: Solen ca. 9° oppe i øst, så klinten kaster en lang skygge mod Jupiter). json: lagene fra
-// billeder/solsystem/lav_isverden.py.
+// Stederne. måne: id i MÅNER. bredde og længde: grader (planetocentrisk, Positive East) for midten af lagene. øst og
+// nord: hvor man står (m fra midten). blik: kompas (grader fra nord mod øst), man kigger i fra start, vinkel: grader over
+// vandret. klokke: månens klokke fra start. json: lagene (billeder/solsystem/lav_isverden.py og lav_enceladus.py).
+// Europa: på kanten af en flage med en klint på ca. 35 m mod vest, kl. 6,6: Solen ca. 9° oppe i øst, så klinten kaster en
+// lang skygge mod Jupiter.
+// Enceladus (L3): på den sydlige vold af Damascus Sulcus, lige ved kanten og ca. 5 km fra revnens ende mod Saturn
+// (billeder/solsystem/lav_enceladus.py). Saturn står ca. 16° oppe mod nordnordvest (kompas 337°) lige over revnens anden
+// kant. Kl. 10 står Solen ca. 23° oppe mod nordøst (kompas 32°), ca. 52° til højre for Saturn og på tværs af revnen
+// (revnen løber mod 112° og 292°): Revnens fjerne væg ligger i dyb skygge, fontænerne foran den står i modlys, og Saturn
+// er en segl (ca. 20 % oplyst). Kl. 16,25 (første forsøg) skinnede Solen langs revnen, så væggene ikke fik skygger.
 export const STEDER = {
-  europa: { id: 'europa', måne: 'Europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -446, nord: 140, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
+  europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -446, nord: 140, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
+  enceladus: { id: 'enceladus', måne: 'enceladus', navn: 'Damascus Sulcus', bredde: -73.1644, længde: 21.919, øst: 0, nord: 0, blik: 350, vinkel: 2, klokke: 10, json: 'enceladus.json' },
 };
+export const månenAf = (st) => MÅNER[st.måne];
+export const planetenAf = (st) => PLANETER[MÅNER[st.måne].planet];
 
 const enhed = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
-// Fra Europas retninger til stedets [øst, nord, op] (eksporteret til kloden i js/maaner/maaneklode.js)
+// Fra månens retninger til stedets [øst, nord, op] (eksporteret til kloden i js/maaner/maaneklode.js)
 export function lokalt(st, v) {
   const φ = st.bredde * GRAD, λ = st.længde * GRAD;
   const øst = [-Math.sin(λ), Math.cos(λ), 0];
@@ -43,28 +69,29 @@ export function lokalt(st, v) {
   const prik = (a) => a[0] * v[0] + a[1] * v[1] + a[2] * v[2];
   return [prik(øst), prik(nord), prik(op)];
 }
-// Stedet i Europas retninger (km fra midten)
+// Stedet i månens retninger (km fra midten)
 function stedPunkt(st) {
-  const φ = st.bredde * GRAD, λ = st.længde * GRAD;
-  return [EUROPA.r * Math.cos(φ) * Math.cos(λ), EUROPA.r * Math.cos(φ) * Math.sin(λ), EUROPA.r * Math.sin(φ)];
+  const φ = st.bredde * GRAD, λ = st.længde * GRAD, r = månenAf(st).r;
+  return [r * Math.cos(φ) * Math.cos(λ), r * Math.cos(φ) * Math.sin(λ), r * Math.sin(φ)];
 }
 
-// Solen ved klokken (Europas klokke: 24 lige store dele af et døgn, kl. 12 står Solen højest). Giver [øst, nord, op].
+// Solen ved klokken (månens klokke: 24 lige store dele af et døgn, kl. 12 står Solen højest). Giver [øst, nord, op].
 export function solRetning(st, klokke) {
   const H = ((klokke - 12) / 24) * Math.PI * 2; // timevinklen
-  const α = st.længde * GRAD - H; // det punkt på Europa, hvor Solen står lodret over (længde)
-  const δ = SOL_DEKLINATION * GRAD;
+  const α = st.længde * GRAD - H; // den længde på månen, hvor Solen står lodret over (når deklinationen er 0)
+  const δ = månenAf(st).deklination * GRAD;
   return lokalt(st, [Math.cos(δ) * Math.cos(α), Math.cos(δ) * Math.sin(α), Math.sin(δ)]);
 }
 
-// Jupiter set fra stedet: retningen til midten [øst, nord, op], afstanden (km), den halve bredde (radianer, ved
-// ækvator) og aksen (mod Jupiters nordpol, parallel med Europas).
-export function jupiterSet(st) {
+// Planeten set fra stedet: retningen til midten [øst, nord, op], afstanden (km), den halve bredde (radianer, ved
+// ækvator) og aksen (mod planetens nordpol, parallel med månens).
+export function planetSet(st) {
   const p = stedPunkt(st);
-  const J = [EUROPA.afstand - p[0], -p[1], -p[2]];
+  const J = [månenAf(st).afstand - p[0], -p[1], -p[2]];
   const d = Math.hypot(...J);
-  return { retning: lokalt(st, enhed(J)), afstand: d, halv: Math.asin(JUPITER.r / d), akse: lokalt(st, [0, 0, 1]) };
+  return { retning: lokalt(st, enhed(J)), afstand: d, halv: Math.asin(planetenAf(st).r / d), akse: lokalt(st, [0, 0, 1]) };
 }
+export const jupiterSet = planetSet;
 
 // Højde over horisonten og kompas (grader) for en retning [øst, nord, op]
 export function højdeOgKompas([ø, n, o]) {
@@ -74,32 +101,33 @@ export function højdeOgKompas([ø, n, o]) {
 // Vinklen mellem to retninger (grader)
 export const vinkel = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) / GRAD;
 
-// Hvor meget af Solen, Jupiter dækker (0 til 1, Solen som en skive med jævn lysstyrke)
+// Hvor meget af Solen, planeten dækker (0 til 1, Solen som en skive med jævn lysstyrke)
 export function dækket(st, klokke) {
-  const j = jupiterSet(st);
+  const j = planetSet(st);
   const d = vinkel(solRetning(st, klokke), j.retning) * GRAD;
-  const s = (SOL_BREDDE / 2) * GRAD, J = j.halv;
+  const s = (solBredde(månenAf(st)) / 2) * GRAD, J = j.halv;
   if (d >= J + s) return 0;
   if (d <= J - s) return 1;
-  // Den del af Solens skive, der ligger inde i Jupiters (lige kant, Solen er meget mindre end Jupiter)
+  // Den del af Solens skive, der ligger inde i planetens (lige kant, Solen er meget mindre end planeten)
   const x = (J - d) / s; // -1 til 1
   return 0.5 + (x * Math.sqrt(1 - x * x) + Math.asin(x)) / Math.PI;
 }
 
-// Klokken, hvor Solen begynder at gå bag Jupiter (ved ca. kl. 17 på Europas klokke): søges i små skridt
+// Klokken, hvor Solen begynder at gå bag planeten (Europa: ved ca. kl. 17): søges i små skridt fra middag
 export function formørkelsenStarter(st) {
-  let t = 12;
-  while (t < 24 && dækket(st, t) <= 0) t += 0.002;
+  let t = 12 - 6;
+  while (t < 30 && dækket(st, t) <= 0) t += 0.002;
   return t;
 }
 
-// Jupiters fase: hvor stor en del af skiven, Solen lyser på (0 ny, 1 fuld)
-export function jupiterFase(st, klokke) {
-  const j = jupiterSet(st);
-  const fra = j.retning.map((x) => -x); // fra Jupiter mod stedet
+// Planetens fase: hvor stor en del af skiven, Solen lyser på (0 ny, 1 fuld)
+export function planetFase(st, klokke) {
+  const j = planetSet(st);
+  const fra = j.retning.map((x) => -x); // fra planeten mod stedet
   const cosv = vinkel(solRetning(st, klokke), fra);
   return (1 + Math.cos(cosv * GRAD)) / 2;
 }
+export const jupiterFase = planetFase;
 
 // Klokken som tekst (Europas klokke, kl. 12 er middag)
 export const klokken = (t) => `${String(Math.floor(t)).padStart(2, '0')}:${String(Math.floor((t % 1) * 60)).padStart(2, '0')}`;
@@ -112,6 +140,9 @@ export const klokken = (t) => `${String(Math.floor(t)).padStart(2, '0')}:${Strin
 // vest for stedet). Jupiter (ca. 0° Ø) står uden for billedet. Flyvningen ned kommer nordfra, drejer blikket mod vest
 // under ca. 40 km og ender med Jupiter over horisonten.
 export const KREDSLØB = { bredde: 30, længde: 94 };
+// Enceladus (L3): kameraet står over Saturns side af månen (35° S, 15° Ø), så Saturn står bag det, og stedet ved
+// sydpolen ses ca. 38° fra midten i lys fra siden. KREDSLØB_PÅ giver punktet for hver måne.
+export const KREDSLØB_PÅ = { europa: KREDSLØB, enceladus: { bredde: -35, længde: 15 } };
 // Landingen: hele flyvningen fra kredsløb til øjenhøjde (sekunder), og op igen
 export const FLYV_TID = { ned: 10, op: 5, pusle: 2.2 };
 
@@ -221,6 +252,108 @@ export const TEKST = {
   billede: 'Galileos billede fra 1997',
   flyttet: 'Galileos billede fra 1997. De tre gule stykker har vi flyttet.',
   højde: (km) => (km >= 10 ? `${Math.round(km).toLocaleString('da-DK')} km` : km >= 1 ? `${km.toFixed(1).replace('.', ',')} km` : `${Math.max(2, Math.round(km * 1000))} m`),
+};
+
+// ---------- Enceladus (L3) ----------
+// Faktatjekket 7. december 2026 (L3) mod drejebogens afsnit 15: tigerstriberne (fire, i gennemsnit ca. 130 km lange, 2 km
+// brede og 500 m dybe med volde på ca. 100 m, Porco m.fl. 2006 via Wikipedia, RS), over 100 fontæner (NASA/JPL 28. juli
+// 2014), det meste falder ned som sne (NASA "Enceladus"), "several times greater" længst fra Saturn (Hedman m.fl. 2013,
+// Nature 500:182, resuméet), mindst ca. −100 °C ved Damascus (NASA PIA12082: 170 K), den mest reflekterende klode (NASA),
+// sprøjtet laver E-ringen (NASA), et par hundrede kg i sekundet (RS), Saturn 29,3° bred set fra stedet (regnet:
+// 2 · asin(60.268 / 238.330 km), ca. 56 fuldmåner på 0,52°, ikke 2 · atan = 28,4°, ny fælde), Enceladus kredser i
+// ringenes plan (JPL: i = 0,0°), tyngden 0,1135 m/s² (JPL's GM og radius), hoppet (regnet nedenfor) og ringenes tykkelse
+// (mange steder ca. 10 m, som Saturns tal).
+export const HOP = (() => {
+  const fart = Math.sqrt(2 * 9.81 * 0.45); // m/s: et hop, der letter én ca. 45 cm på Jorden
+  return { fart, højde: (fart * fart) / (2 * ENCELADUS.g), tid: (2 * fart) / ENCELADUS.g };
+})();
+
+// Fontænernes styrke efter banen (Hedman m.fl. 2013: "several times greater" længst fra Saturn end tættest på). Banen er
+// næsten rund (e = 0,0047), så Saturns træk ændrer sig kun lidt, men nok til at åbne og lukke revnerne. Her er forskellen
+// fire gange (fra 0,25 til 1), og den er gjort tydeligere i tegningen ("Ærligt talt"). middelAnomali: 0 tættest på Saturn,
+// π længst væk (radianer).
+export const fontæneStyrke = (middelAnomali) => 0.25 + 0.75 * ((1 - Math.cos(middelAnomali)) / 2) ** 1.5;
+// Hvor i banen Enceladus er ved klokken: Et døgn på Enceladus er næsten præcis ét omløb, og ved ankomsten (stedets klokke)
+// er den længst fra Saturn (valgt, så fontænerne er kraftigst, når man lander). Pericentret drejer langsomt (over flere
+// år), og det er udeladt.
+export const BANE_KLOKKE = STEDER.enceladus.klokke;
+export const middelAnomali = (klokke) => Math.PI + ((klokke - BANE_KLOKKE) / 24) * Math.PI * 2;
+
+export const KNAP_ENCELADUS = {
+  formørkelse: '🌑 Solen bag Saturn',
+  klokke: 'Klokken på Enceladus',
+  land: '🧍 Land ved revnen',
+  hop: '⤒ Hop',
+  fontæner: 'Fontæner',
+};
+export const MÅNE_KNAP = { europa: 'Europa', enceladus: 'Enceladus' };
+
+export const HVORFOR_ENCELADUS = {
+  skifter: {
+    spørg: 'Hvordan ved vi, at fontænerne skifter med banen?',
+    svar: 'Rumsonden Cassini målte, hvor meget fontænerne lyste, mange gange gennem flere år. Længst fra Saturn lyste de flere gange stærkere end tættest på. Forskerne tror, at Saturn trækker lidt forskelligt i månen hele vejen rundt, så revnerne åbner sig lidt mere længst ude.',
+  },
+  varm: {
+    spørg: 'Hvor varm er revnen?',
+    svar: 'Cassini målte varmen fra revnerne. Ved Damascus Sulcus var der mindst ca. −100 °C. Det er over 100 grader varmere end isen omkring, men stadig langt under frysepunktet. Varmen kommer indefra.',
+  },
+  ringe: {
+    spørg: 'Hvorfor er ringene bare en streg?',
+    svar: 'Enceladus kredser næsten præcis i ringenes plan, så du ser dem fra kanten. Ringene er meget brede, men mange steder kun ca. 10 m tykke. Det mørke bånd på Saturn er ringenes skygge.',
+  },
+  hop: {
+    spørg: 'Hvorfor kan man hoppe så højt?',
+    svar: 'Enceladus er lille, så tyngden er kun ca. 1/86 af Jordens. Et hop, der letter dig ca. 45 cm på Jorden, bærer dig ca. 40 m op her, og du er næsten et minut om at lande. Hop med dobbelttryk eller mellemrum.',
+  },
+};
+
+export const TAL_ENCELADUS = [
+  ['Saturn på himlen', 'ca. 29° bred'],
+  ['Et døgn', '1,37 jorddøgn'],
+  ['Revnen', 'ca. 500 m dyb'],
+  ['Tyngde', '0,11 m/s²'],
+];
+
+export const SIDE_ENCELADUS = {
+  kort: 'Ved Enceladus\' sydpol er isen revnet i fire lange revner, "tigerstriberne". Op af dem sprøjter fontæner af vanddamp og iskorn fra et hav under isen. Det meste falder ned igen som sne.',
+  emner: [emne(HVORFOR_ENCELADUS.skifter), emne(HVORFOR_ENCELADUS.varm), emne(HVORFOR_ENCELADUS.ringe), emne(HVORFOR_ENCELADUS.hop)],
+  videre: [gå('solsystem:underisen', 'Under isen: havet under Enceladus'), gå('solsystem:saturn:enceladus', 'Se Enceladus fra rummet')],
+  nørd: `<p><b>Himlen:</b> Saturn står ca. 16° over horisonten mod nordnordvest og er 29° bred set herfra, ca. 56 gange så bred som fuldmånen. Den står altid samme sted, for Enceladus vender altid samme side mod Saturn. Solen står lidt syd for ringenes plan (i 2026), og derfor kaster ringene en skygge på Saturn.</p><p><b>Solen bag Saturn:</b> Et døgn på Enceladus varer 1,37 af vores døgn, og Solen går bag Saturn i hvert omløb. ${handling(KNAP_ENCELADUS.formørkelse)}</p><p><b>Fontænerne:</b> Cassini fandt over 100 fontæner langs de fire revner. De sprøjter et par hundrede kg vand i sekundet ud i rummet. Det meste falder ned igen som sne, og resten bliver til Saturns tynde E-ring.</p><p><b>Hoppet:</b> Med samme fart som et hop på ca. 45 cm på Jorden kommer du ca. ${Math.round(HOP.højde)} m op og lander efter ca. ${Math.round(HOP.tid)} s (uden luft, med tyngden 0,1135 m/s²). ${handling(KNAP_ENCELADUS.hop)}</p>`,
+  billeder: '<p>Isen er Cassinis kort over sydpolen (100 m pr. punkt, Schenk og McKinnon 2024) og Enceladus\' form (Bland m.fl. 2020) fra USGS, og fra rummet Cassinis kort over hele Enceladus. Credit: NASA/JPL/Space Science Institute. Saturns kort er det samme som ved Saturn (se Billederne der).</p>',
+  ærligt: '<p>Kortet er Cassinis (100 m pr. punkt). Revnens form er tegnet efter målte gennemsnit (500 m dyb, 2 km bred), højderne omkring er gættet ud fra skyggerne i kortet, og isblokkene er tegnet efter Cassinis skarpeste billede. Fontænerne er tegnet langs revnen efter billeder fra rummet, for ingen har set dem nedefra, og ikke præcis dér, hvor Cassini fandt dem. Sneen er tegnet tættere, end den er. Banen er tegnet mere aflang, og forskellen på fontænerne er gjort tydeligere. Ringene er tegnet som en tynd, lys streg. Ingen har stået på Enceladus, og ingen rumsonde er landet der.</p>',
+};
+
+// Teksterne pr. måne (fortælleren og skiltene). TEKST ovenfor er Europas.
+export const TEKST_ENCELADUS = {
+  ...TEKST,
+  sted: (navn) => `${navn} på Enceladus`,
+  kredsløb: 'Enceladus fra kredsløb. Tryk på den gule ring for at lande ved revnen Damascus Sulcus.',
+  stå: 'Træk for at se dig omkring. Dobbelttryk (eller mellemrum) for at hoppe. ▶ lader dagen gå.',
+  formørkelse: 'Solen glider ind bag Saturn.',
+  ring: 'Damascus Sulcus',
+  jupiter: 'Saturn: ca. 56 × Månen',
+  modJupiter: 'Saturn',
+  fontæner: 'Fontæner fra havet',
+  hopper: 'Du hopper. Tyngden er så svag, at du er næsten et minut om at lande.',
+  landet: 'Du er landet igen.',
+};
+// Banetegningen (trin 4 og laboratoriet)
+export const BANE_TEKST = {
+  titel: 'Enceladus\' bane om Saturn og fontænernes styrke',
+  nær: 'tættest på',
+  fjern: 'længst væk',
+  måler: 'Fontænerne',
+  note: 'Banen er tegnet meget mere aflang, end den er.',
+};
+export const REJSE = {
+  enceladus: 'Vi flyver til Saturns måne Enceladus …',
+  europa: 'Vi flyver til Jupiters måne Europa …',
+};
+
+// Én samling pr. måne (bruges af js/maaner/staamaaner.js)
+export const PÅ_MÅNEN = {
+  europa: { knap: KNAP, tekst: TEKST, side: SIDE, tal: TAL, undertitel: 'Land på isen på Europa med Jupiter på himlen' },
+  enceladus: { knap: { ...KNAP, ...KNAP_ENCELADUS }, tekst: TEKST_ENCELADUS, side: SIDE_ENCELADUS, tal: TAL_ENCELADUS, undertitel: 'Stå ved fontænerne på Enceladus med Saturn på himlen' },
 };
 
 export { kontakt };
