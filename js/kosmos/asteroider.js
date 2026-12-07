@@ -28,7 +28,7 @@ import {
   hentBaner, ALLE, H14, DELE, dagFraEpoke, pladsAf, KENDTE, KUGLE, MÅNEN_KM, TAKT_A, N_JUPITER, banePlads, takt as taktTal,
 } from '../data/asteroider/baner.js';
 import { lavBælte, SAML_DELE, KEPLER_GLSL, SORTER_GLSL } from '../asteroider/baelte.js';
-import { lavDyk } from '../asteroider/dyk.js';
+import { lavDyk, MAKS_PX } from '../asteroider/dyk.js';
 import { AU_KM } from '../data/asteroider/klipper.js';
 const ÅR_DØGN = 365.25;
 import { SIDE, SIDER, TAL, TEKST } from '../data/sider/asteroider.js';
@@ -346,6 +346,7 @@ export default {
       // Lysstyrken følger, hvor stort bæltet er på skærmen (ellers bliver midten hvid på små skærme, hvor prikkerne ligger
       // oven i hinanden), og en tablet har en tredjedel så mange prikker
       const bæltePx = 2.8 / pxPr(kamera.position.distanceTo(orbit.target));
+      u.uMaksPx.value = dyk.aktiv() ? MAKS_PX : LAV_KVALITET ? 2.5 : 3;
       u.uLys.value = (dyk.aktiv() ? 0.55 : 0.4 * THREE.MathUtils.clamp((bæltePx / 200) ** 0.8, 0.3, 1.3)) * (ANTAL < 30000 ? 1.4 : 1);
       u.uBaelteLys.value = bælteLys;
       u.uTrojanLys.value = trojanLys;

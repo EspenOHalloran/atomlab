@@ -9,16 +9,16 @@
 //   mod JPL's ca. 64.000 med H under 15) giver det ca. 0,03 klipper pr. (mio. km)³, og afstanden til den nærmeste nabo
 //   er i snit 0,554 · tætheden^(-1/3) = ca. 1,8 mio. km (tilfældigt fordelt).
 // - Størrelserne følger en potenslov (antallet over D falder som 1/D²): de fleste 1-3 km, få over 10 km.
-// - Målet for dykket er klippe 0 midt i feltet (3 km bred). Frøet er valgt, så dens nærmeste nabo er ca. 2,4 mio. km
-//   væk (testen kræver 1,5-3 mio. km), lidt over middel (ca. 1,7 mio. km i feltet, 1,8 i teorien).
+// - Målet for dykket er klippe 0 midt i feltet (3 km bred). Frøet er valgt, så dens nærmeste nabo er ca. 2,3 mio. km
+//   væk (testen kræver 1,5-3 mio. km), lidt over middel (ca. 1,8 mio. km i feltet og i teorien).
 
 export const AU_KM = 149597870.7;
 export const MÅNEN_AFSTAND_KM = 384400; // middelafstanden fra Jorden til Månen
 export const TÆTHED = 0.03; // klipper over 1 km pr. (mio. km)³ i den tætteste del af bæltet (regnet, fakta B6)
-export const FELT_MKM = 15; // nærfeltets radius (mio. km)
+export const FELT_MKM = 45; // nærfeltets radius (mio. km, 0,3 AU): man er inde i det, når klipperne toner ind
 export const MÅL_D = 3; // km: klippen, man dykker ned til
 export const MAKS_D = 20; // km: den største klippe i feltet
-export const FRØ = 27; // valgt blandt de første 40 frø: målets nabo er 2,39 mio. km væk og 4,2 km bred
+export const FRØ = 20; // valgt blandt de første 60 frø: målets nabo er 2,34 mio. km væk og 3,0 km bred
 export const FORMER = 6; // antal forskellige former (kantede klumper med kratere)
 
 // En lille tilfældighedsmaskine med fast frø (mulberry32), så feltet er det samme hver gang

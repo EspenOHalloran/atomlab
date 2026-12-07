@@ -3609,7 +3609,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .ab-afstand[hidden], #solsystem .ab-dyk[hidden], #solsystem .ab-naeste[hidden] { display: none; }
 #solsystem .ab-naeste { z-index: 2; color: rgba(235, 240, 255, 0.95); font-size: 14px; }
 #solsystem .ab-naeste .ob-ring { border-color: rgba(200, 220, 255, 0.85); border-style: dashed; }
-#solsystem .ab-naeste .ob-tekst { display: flex; flex-direction: column; line-height: 1.25; font-weight: 600; }
+#solsystem .ab-naeste .ob-tekst { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-weight: 600; text-align: center; }
 #solsystem .ab-naeste .ob-tekst small { font-size: 13px; font-weight: 400; color: var(--svag); }
 #solsystem .ab-naeste .ab-pil { display: none; position: absolute; left: -9px; top: -11px; width: 18px; text-align: center; font-size: 18px; line-height: 22px; color: rgba(200, 220, 255, 0.95); }
 #solsystem .ab-naeste.kant .ab-pil { display: block; }

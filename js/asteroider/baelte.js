@@ -85,10 +85,13 @@ export function samleTider(b, antal = b.antal) {
 export const DYK_GLSL = /* glsl */ `
 uniform float uDyk, uOeje, uK, uDref, uHimmel;
 vec2 dykPrik(float base, float lys, float f1, float H, float r, float d, vec3 mvp, vec3 solV) {
-  float f2 = min(uDref / max(d, 1e-12), 1.5);
-  float s = base * mix(f1, f2, uDyk);
-  // under 0.75 px: fainter instead of smaller (the dots fade out far from the camera)
-  lys *= mix(1.0, min(1.0, s * s / 0.5625), uDyk);
+  // dive: q > 1 nearer than the target (larger and up to 2x brighter, so they rush past), q < 1 farther away
+  // (smaller, and under 0.75 px fainter instead of smaller, so the far dots fade out)
+  float q = uDref / max(d, 1e-12);
+  float s2 = max(base, 1.2) * min(pow(q, 0.85), 5.0);
+  float l2 = max(lys, 0.45) * min(1.0, s2 * s2 / 0.5625) * clamp(q, 1.0, 2.0);
+  float s = mix(base * f1, s2, uDyk);
+  lys = mix(lys, l2, uDyk);
   if (uOeje > 0.0) {
     float D = d / uK;
     float ca = dot(normalize(solV - mvp), normalize(-mvp));
