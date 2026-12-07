@@ -94,7 +94,7 @@ const HOP_TID = 60; // s: længere end hoppet (ca. 52 s)
     try { const st = statSync(new URL(fil, mappe)).size; if (!fil.includes('-lille')) bytesE += st; } catch { findesE = false; }
   }
   tjek('Enceladus\' lag: fire lag (og -lille), stedet passer, under 8 MB, revnens midte 1 km fra stedet og over 100 kilder til fontænerne', Object.keys(dataE.lag).join() === '0,1,2,3' && findesE && bytesE < 8e6 && dataE.sted.bredde === SE.bredde && dataE.sted.længde === SE.længde
-    && Math.abs(Math.hypot(...dataE.revne.midte) - 1000) < 2 && dataE.kilder.length > 100 && dataE.kilder.every((k) => k.length === 4), `${bytesE} ${findesE}`);
+    && Math.abs(Math.hypot(...dataE.revne.midte) - 1000) < 2 && dataE.fontæner.length > 100 && dataE.fontæner.every((k) => k.length === 4), `${bytesE} ${findesE}`);
   tjek('KILDER.md har rækken for Enceladus\' lag (polkortet og Bland)', /maaner-landskab\/enceladus[\s\S]*SPole30S[\s\S]*Bland/.test(kilder));
   tjek('Enceladus\' side: Kort højst tre sætninger, fire spørgsmål fra HVORFOR_ENCELADUS, "Solen bag Saturn" og hoppet i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE_ENCELADUS.kort) <= 3 && SIDE_ENCELADUS.emner.length === 4
     && SIDE_ENCELADUS.emner.every((e) => Object.values(HVORFOR_ENCELADUS).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar))) && SIDE_ENCELADUS.nørd.includes(KNAP_ENCELADUS.formørkelse) && SIDE_ENCELADUS.nørd.includes(KNAP_ENCELADUS.hop)
@@ -230,7 +230,7 @@ if (!process.argv.includes('--uden-browser')) {
   const hoppet = await f((t) => t.hopTil(26));
   await side.waitForTimeout(200);
   const ihop = await f((t) => t.hopNu());
-  await f((t) => t.hopTil(HOP_TID));
+  await f((t, a) => t.hopTil(a), HOP_TID);
   await vent((t) => !t.hopNu() && t.stillet(), null, 10000);
   const efterHop = await f((t) => t.kamera());
   tjek('hoppet: ca. 40 m op efter 26 s og ned igen til 1,7 m', ihop && Math.abs(ihop.højde - 40.5) < 1.5 && Math.abs(efterHop.højde - 1.7) < 0.05, JSON.stringify([hoppet, ihop, efterHop]));

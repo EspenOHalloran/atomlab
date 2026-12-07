@@ -2,7 +2,8 @@
 # kant af revnen Damascus Sulcus, ca. 5 km fra dens ende mod Saturn.
 #
 # Kilderne (NASA/JPL/Space Science Institute, Cassini ISS, via USGS Astrogeology, "please cite authors"):
-#   Polkortet: Enceladus_Cassini_ISS_SPole30S_100m_HPF.tif (Schenk og McKinnon 2024), 100 m pr. punkt, polar
+#   Polkortet: Enceladus_Cassini_ISS_SPole30S_100m_HPF.tif (Bland m.fl. 2018, "A new Enceladus global control network,
+#   image mosaic, and updated pointing kernels"; ikke Schenk og McKinnon 2024, som er det ufiltrerede globale kort), 100 m pr. punkt, polar
 #   stereografisk om sydpolen (Positive East, kuglen 252,1 km). "HPF": højpasfiltreret, så det viser formerne (lys og
 #   skygge), ikke isens farve.
 #   Formen: enceladus_2019pm_sps_radius.tif (Bland m.fl. 2020, ISPRS Annals), radius − 251,5 km i meter, 2,2 km pr.
@@ -431,7 +432,7 @@ for k in (3, 2, 1, 0):
     if KIG:
         Image.fromarray((skygge_billede(h, px, az=300, e=16) * 255).astype(np.uint8)).save(os.path.join(kilde, f'kig-skygge{k}.png'))
 data['hMaks'] = round(hmaks + 20, 1)
-# Fontænernes kilder (til js/maaner/fontaener-naer.js): punkter langs revnens bund hver 100 m inden for ca. 14 km af stedet
+# Fontænernes kilder ("fontæner", til js/maaner/fontaener-naer.js): punkter langs revnens bund hver 100 m inden for ca. 14 km af stedet
 # (øst, nord og højden i m fra stedet og lagenes nulpunkt) og hvor dyb revnen er dér (0 ved enden, 1 efter SPIDS m).
 L, accM = polylinje(MIDT)
 tt = np.arange(200.0, accM[-1], 100.0)
@@ -441,10 +442,10 @@ nær = np.hypot(*fra_sted.T) < 14000
 ø_k, n_k = fra_sted[nær, 0], fra_sted[nær, 1]
 h_k, _, _ = punkter(ø_k, n_k)
 _, _, dyb_k = revnen(pp[nær, 0], pp[nær, 1])
-data['kilder'] = [[round(float(a), 1), round(float(b), 1), round(float(c), 1), round(float(d), 2)] for a, b, c, d in zip(ø_k, n_k, h_k, dyb_k)]
-print(f'{len(data["kilder"])} kilder langs revnen', flush=True)
+data['fontæner'] = [[round(float(a), 1), round(float(b), 1), round(float(c), 1), round(float(d), 2)] for a, b, c, d in zip(ø_k, n_k, h_k, dyb_k)]
+print(f'{len(data["fontæner"])} kilder til fontænerne langs revnen', flush=True)
 data['revne'] = {'retning': round(retning, 1), 'midte': [round(float(x), 1) for x in (p[0] - sted_en)]}
-data['kilde'] = 'USGS: Cassini ISS, polkortet ved sydpolen (100 m, Schenk og McKinnon 2024) og Enceladus\' form (Bland m.fl. 2020). Revnen efter Porco m.fl. 2006. Højderne regnet ud fra skyggerne (fotoklinometri) og tegnet af os.'
+data['kilder'] = 'USGS: Cassini ISS, polkortet ved sydpolen (100 m, Bland m.fl. 2018) og Enceladus\' form (Bland m.fl. 2020). Revnen efter Porco m.fl. 2006. Højderne regnet ud fra skyggerne (fotoklinometri) og tegnet af os.'
 data['fotoklinometri'] = {'solen': AZ_SOL, 'skala': round(SKALA, 4)}
 with open(os.path.join(ud, 'enceladus.json'), 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=1)

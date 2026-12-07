@@ -75,7 +75,19 @@
   }
  },
  "hMaks": 397.0,
- "kilder": [
+ "revne": {
+  "retning": 112.0,
+  "midte": [
+   373.8,
+   927.5
+  ]
+ },
+ "fotoklinometri": {
+  "solen": 195.0,
+  "skala": 0.364
+ },
+ "kilder": "USGS: Cassini ISS, polkortet ved sydpolen (100 m, Bland m.fl. 2018) og Enceladus' form (Bland m.fl. 2020). Revnen efter Porco m.fl. 2006. Højderne regnet ud fra skyggerne (fotoklinometri) og tegnet af os.",
+ "fontæner": [
   [
    -3963.9,
    2962.9,
@@ -1192,17 +1204,5 @@
    -503.5,
    1.0
   ]
- ],
- "revne": {
-  "retning": 112.0,
-  "midte": [
-   373.8,
-   927.5
-  ]
- },
- "kilde": "USGS: Cassini ISS, polkortet ved sydpolen (100 m, Schenk og McKinnon 2024) og Enceladus' form (Bland m.fl. 2020). Revnen efter Porco m.fl. 2006. Højderne regnet ud fra skyggerne (fotoklinometri) og tegnet af os.",
- "fotoklinometri": {
-  "solen": 195.0,
-  "skala": 0.364
- }
+ ]
 }

@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**6.-7. december 2026: L2, landingen og turen på Europa** (Opus xhigh, status **prøve**). "Stå på månerne" åbner i kredsløb: Europa i halvlys med en gul ring over Conamara. Et tryk flyver hele vejen ned uden toning (kloden og landskabet i samme verden, med "reducer bevægelse" en toning), og Jupiter rejser sig over isen til sidst.
+- **Turen trin 1-2:** Gæt Jupiters størrelse og land. Puslespillet: Galileos billede af Conamara fra 1997, tre gule flager trækkes tilbage, og ryggene lyser op. Flagerne er skåret ud af én flage og flyttet af os (står i billedet og i "Ærligt talt"). Begge afvigelser fra drejebogen er godkendt af orkestratoren 7. december 2026 (kan ændres af jer). Slutningen er midlertidig, L4 skriver den for alle tre måner.
+- **Laboratoriet og links:** "↑ Op i kredsløb", "🧩 Puslespillet", "🌑 Solen bag Jupiter", klokken og "Navne". "🧍 Stå på Europa ›" ved Europa og i "Under isen".
+- Detaljer: [kode/maaner-staa.md](../kode/maaner-staa.md), [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md). Det forrige: [historikken](../arkiv/historik/maaner.md).
+
 **6. december 2026: L1, "Stå på månerne" på Europa** (Opus xhigh, startet før ugenulstillingen på en ny konto, status **prøve**). Fænomenet `staamaaner` står under Saturn efter "Land med Huygens" og åbner direkte på kanten af en isflage i Conamara Chaos. Klinten under en er ca. 35 m høj.
 - **Himlen:** Jupiter står ca. 3,7° oppe mod vest, er 12,2° bred og har den rigtige fase. Europas klokke går med ▶ og ⏩. "🌑 Solen bag Jupiter" viser formørkelsen ved ca. kl. 17,3, og før solopgang (ca. kl. 5,75) ses Europas skygge som en prik på en fuld Jupiter.
 - **Lagene:** De kommer fra Galileos mosaikker (USGS), og højderne er regnet ud fra skyggerne (tjekket ved at lyse dem op igen).

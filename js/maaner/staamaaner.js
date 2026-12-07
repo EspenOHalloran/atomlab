@@ -177,8 +177,8 @@ export default {
         måne.add(land.gruppe);
         gruppe.add(land.himmelGruppe);
         land.tid = ST.klokke;
-        if (d.kilder) {
-          fontæner = lavFontæner({ st: ST, R: RK, kilder: d.kilder });
+        if (d.fontæner) {
+          fontæner = lavFontæner({ st: ST, R: RK, kilder: d.fontæner });
           fontæner.vis = fontæneKontakt;
           måne.add(fontæner.gruppe);
         }
@@ -192,7 +192,7 @@ export default {
           midt.set(0, -Rc(), 0);
           if (kortHentet) bjælke.færdig();
         }, læg);
-      }).catch(() => {});
+      }).catch((e) => { if (aktiv) console.warn('Stå på månerne: lagene kunne ikke hentes', e); });
     }
     function fjernMåne() {
       måneNr++;
@@ -597,6 +597,7 @@ export default {
         if (r.t < REJSE_TID.ton + 0.05) return;
         fjernMåne();
         sætMåne(r.ny);
+        tiden('pause'); // (klokken står stille, når man kommer til en ny måne, som ved ankomsten)
         skrivNavne();
         opdaterForklaring();
         r.fase = 'venter';
@@ -1197,6 +1198,8 @@ export default {
         ...forløbTest(),
         start: startTur,
         måne: () => id,
+        // Hentningen indefra (til at finde fejl): lagene hentet, shaderne, køen, isverdenen klar, klodens kort
+        indre: () => ({ hentet, shadere, læg: lægKø ? lægKø.teksturer.length : null, landKlar: land?.klar ?? null, kortHentet, rejse: rejse?.fase ?? null }),
         tilstand: () => tilstand,
         vist: () => vist,
         klar: () => klar,
