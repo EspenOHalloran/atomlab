@@ -82,7 +82,7 @@ const fragment = (sne, kortSkala) => /* glsl */ `
     // Den gule ring over Conamara (pulserer blødt, tegnes også på natsiden)
     if (uRingA > 0.0) {
       float vinkel = acos(clamp(dot(p, uSted), -1.0, 1.0));
-      float b = max(fwidth(vinkel) * 1.4, uRingR * 0.06);
+      float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35); // (loft: ved klodens kant springer vinklen)
       float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
       float puls = 0.75 + 0.25 * sin(uTid * 3.0);
       ud = mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);

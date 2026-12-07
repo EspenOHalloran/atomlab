@@ -757,10 +757,20 @@ export default {
       return v.copy(kamera.position).addScaledVector(tilJ, 300).addScaledVector(jupOp, 300 * Math.tan((JUP_R + 0.5) * GRAD));
     }
     const jupiterKant = (v) => v.copy(kamera.position).addScaledVector(tilJ, 300).addScaledVector(jupVenstre, 300 * Math.tan(JUP_R * GRAD));
-    // Fontænerne (skiltet i trin 3): et punkt over revnen ca. 1,3 km foran stedet mod Saturn
+    // Fontænerne (skiltet i trin 3): et punkt ca. 0,35 km over revnens midte dér, hvor blikket rammer den (revnen er her
+    // en ret linje gennem midte i retningen revne.retning)
     const fontænePunkt = (v) => {
-      const ret = data?.revne?.midte ?? [0, 1000];
-      return v.set(ret[0] / 1000, 0.9, -ret[1] / 1000).sub(off).multiplyScalar(k);
+      const r = data?.revne;
+      if (!r) return v.set(0, 0.35, -1).sub(off).multiplyScalar(k);
+      const [kompas] = nuBlik();
+      const bx = Math.sin(kompas * GRAD), by = Math.cos(kompas * GRAD);
+      const lx = Math.sin(r.retning * GRAD), ly = Math.cos(r.retning * GRAD);
+      const mx = r.midte[0] / 1000, my = r.midte[1] / 1000;
+      // stedet + t·b = midte + u·l (km, øst og nord)
+      const det = bx * -ly - by * -lx;
+      let t = Math.abs(det) > 1e-3 ? (mx * -ly - my * -lx) / det : Math.hypot(mx, my);
+      t = klem(t, 0.6, 6);
+      return v.set(bx * t, 0.35, -by * t).sub(off).multiplyScalar(k);
     };
     let modJupiterT = 0;
     function opdaterScenen(dt) {
@@ -1127,7 +1137,7 @@ export default {
             styrke, højde: h, px: f * k, kamM, k,
           });
           // Banetegningen: i trin 4 efter gættet, og i laboratoriet, mens tiden går, og man står
-          const visBane = tilstand === 'står' && (kører() ? trinNu === 'banen' && forløbFase() !== 'gæt' : tidKører);
+          const visBane = tilstand === 'står' && (kører() ? trinNu === 'banen' && forløbFase() !== 'gæt' && forløbFase() !== 'slut' : tidKører);
           bane.vis(visBane);
           if (visBane) bane.sæt(middelAnomali(land.dage * 24) % (Math.PI * 2), styrke);
         }
