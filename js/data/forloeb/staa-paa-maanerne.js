@@ -28,7 +28,7 @@ export const STÅ_PÅ_MÅNERNE = {
   // Opsamlingen (stilguiden B17): siger noget nyt i forhold til "Under isen" (varme kilder, Clipper og Juice) og "Land
   // med Huygens" (regn, floder og søer, Dragonfly). Midlertidig (L3), L4 skriver den for alle tre måner.
   opsamling: {
-    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men Jupiter og Saturn ælter dem med deres tyngde og holder dem varme indeni. Det er derfor, der er hav under isen på Europa og Enceladus.',
+    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men Jupiter og Saturn ælter dem med deres tyngde og holder dem varme indeni, så der kan være et hav under isen.',
     betydning: 'Man har længe ledt efter vand og liv på planeter i den rigtige afstand fra deres stjerne, hvor havene ikke fryser. Europa viser, at tidevand kan holde et hav flydende under isen langt ude i kulden. Så kan der være mange flere have i universet, end man troede.',
   },
   slut: 'Ingen har stået på Europa eller Enceladus. Det, du så, er tegnet ud fra billeder fra rumsonderne Galileo og Cassini.',

@@ -31,9 +31,11 @@ const AFSTAND_J = 300; // enheder: så langt væk står planeten i tegningen (sk
 // Europa: Jupiters albedo ca. 0,54 · (71.492 / 671.100)² ≈ 0,0061. Enceladus: Saturns albedo ca. 0,50 · (60.268 /
 // 238.400)² ≈ 0,032, og isen er den mest reflekterende i solsystemet (NASA), så den er lysere end Europas og lyser mere
 // op i skyggerne.
+// eksSkala: Enceladus' is er lysere end Europas, så øjet (eksponeringen) skruer ned (lidt mere end forholdet 0,6 / 0,82 =
+// 0,73, så sneen i sol ikke bliver helt hvid).
 const MÅNE_LYS = {
-  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32 },
-  enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.42 },
+  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32, eksSkala: 1 },
+  enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, eksSkala: 0.62 },
 };
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
@@ -45,7 +47,8 @@ const lysPåIsenMed = (skær) => (solY, solSynlig, fase) => SOLLYS * Math.max(so
 export function lavEksponering(m = EUROPA) {
   const lysPåIsen = lysPåIsenMed(skærAf(m));
   const ref = lysPåIsen(Math.sin(THREE.MathUtils.degToRad(15)), 1, 1);
-  return (solY, solSynlig = 1, fase = 1) => THREE.MathUtils.clamp(EKSPONERING * (ref / lysPåIsen(solY, solSynlig, fase)) ** 0.55, 0.3, 6);
+  const e0 = EKSPONERING * MÅNE_LYS[m.id].eksSkala;
+  return (solY, solSynlig = 1, fase = 1) => THREE.MathUtils.clamp(e0 * (ref / lysPåIsen(solY, solSynlig, fase)) ** 0.55, 0.3 * MÅNE_LYS[m.id].eksSkala, 6);
 }
 export const eksponering = lavEksponering(EUROPA);
 
@@ -362,6 +365,31 @@ const RINGSTREG_FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(lys, min(daek, 1.0));
   }`;
 
+// Ringskæret på Saturns natside (se lavIsverden): strålen mod Saturn (fladtrykt langs aksen), normalen dér, natsiden og
+// den halvkugle, der vender mod ringenes belyste side.
+const SKÆR_FRAGMENT = /* glsl */ `
+  uniform vec3 uMidt, uAkse, uSol;
+  uniform float uSkala, uFlad, uLysS;
+  varying vec3 vVerden;
+  void main() {
+    vec3 ro = (cameraPosition - uMidt) / uSkala;
+    vec3 rd = normalize(vVerden - cameraPosition);
+    float on = dot(ro, uAkse), rn = dot(rd, uAkse);
+    vec3 o2 = ro + (on / uFlad - on) * uAkse, d2 = rd + (rn / uFlad - rn) * uAkse;
+    float A = dot(d2, d2), B = dot(o2, d2), C = dot(o2, o2) - 1.0;
+    float disk = B * B - A * C;
+    if (disk <= 0.0) discard;
+    vec3 q = ro + rd * ((-B - sqrt(disk)) / A);
+    float qn = dot(q, uAkse);
+    vec3 n = normalize(q + (qn / (uFlad * uFlad) - qn) * uAkse);
+    float nat = smoothstep(0.08, -0.25, dot(n, uSol));
+    float sn = dot(uSol, uAkse);
+    float side = sn < 0.0 ? -dot(n, uAkse) : dot(n, uAkse);
+    float ring = pow(max(side, 0.0), 1.2) * smoothstep(0.0, 0.05, abs(sn));
+    float kant = smoothstep(0.0, 0.004, disk / A); // (blødt mod kanten)
+    gl_FragColor = vec4(vec3(1.0, 0.88, 0.66) * uLysS * ring * nat * kant, 1.0);
+  }`;
+
 // data: stedets JSON fra lav_isverden.py eller lav_enceladus.py. hent(navn, færdig, valg) fra js/solsystem/hent.js. st:
 // stedet fra STEDER (st.måne er månen).
 export function lavIsverden({ renderer, data, hent, st }) {
@@ -429,63 +457,46 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const måneSkygge = { midt: new THREE.Vector3(0, -MÅ.r * skala, 0), r: MÅ.r * skala };
   u.uJup.value.set(tilJ.x, tilJ.y, tilJ.z, 0);
 
-  // Ringene som en streg (kun Saturn): en smal flade om planetens midte, vinkelret på synslinjen (i planetens retninger,
-  // hvor radius er 1), der dækker ringene fra kant til kant og lidt over og under
-  let ringStreg = null;
+  // Ringene som en streg og ringskæret (kun Saturn), begge tegnet på flader, der vender mod kameraet og står lidt foran
+  // Saturn (1,15 radier ud mod kameraet, gjort mindre, så de dækker de samme vinkler). Hver pixel regner selv strålen mod
+  // planeten og ringene (RINGSTREG_FRAGMENT og SKÆR_FRAGMENT), og terrænet foran dækker dem stadig (dybden). (To net oven
+  // i hinanden 300 enheder væk kan ikke skilles ad af dybdebufferen, når kameraet står med near = 0,3 m: et første forsøg
+  // med en kugle lige uden på Saturn gav sorte pletter.)
+  let ringStreg = null, ringSkær = null;
   const ru = saturn ? {
     tRing: { value: ring }, uRingInd: { value: RING_IND / PL.r }, uRingUd: { value: RING_UD / PL.r },
     uMidt: { value: new THREE.Vector3() }, uAkse: { value: new THREE.Vector3() }, uSol: { value: new THREE.Vector3() },
     uSkala: { value: 1 }, uFlad: { value: PL.pol / PL.r }, uLys: { value: 1.1 }, uKant: { value: new THREE.Vector2(74658 / PL.r, 136775 / PL.r) },
+    uLysS: { value: 0 },
   } : null;
   if (saturn) {
-    const ringMat = new THREE.ShaderMaterial({
-      uniforms: ru, vertexShader: RINGSTREG_VERTEX, fragmentShader: RINGSTREG_FRAGMENT,
-      transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
-    });
-    ringMat.extensions = { derivatives: true };
-    // Fladen: bred som ringene (2,35 radier ud til hver side) og lav (±0,12 radier), vendt mod kameraet. Kameraet står i
-    // retningen -tilJ fra planeten, og i planetens retninger er det en fast retning.
-    const geo = new THREE.PlaneGeometry(2 * (RING_UD / PL.r + 0.05), 0.24, 64, 1);
-    ringStreg = new THREE.Mesh(geo, ringMat);
     const iPlanet = jupG.quaternion.clone().invert();
     const mod = tilJ.clone().negate().applyQuaternion(iPlanet); // fra planeten mod kameraet (planetens retninger)
     const vandret = new THREE.Vector3(0, 1, 0).cross(mod).normalize(); // i ringenes plan, på tværs af synslinjen
     const op = mod.clone().cross(vandret).normalize();
-    ringStreg.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(vandret, op, mod));
+    const basis = new THREE.Matrix4().makeBasis(vandret, op, mod);
+    const D = AFSTAND_J / jupG.scale.x; // kameraets afstand i planetradier
+    const FREM = 1.15;
+    const flade = (b, h, fragmentShader, valg) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h, 1, 1), new THREE.ShaderMaterial({
+        uniforms: ru, vertexShader: RINGSTREG_VERTEX, fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...valg,
+      }));
+      m.material.extensions = { derivatives: true };
+      m.quaternion.setFromRotationMatrix(basis);
+      m.position.copy(mod).multiplyScalar(FREM);
+      m.scale.setScalar((D - FREM) / D);
+      m.frustumCulled = false;
+      jupG.add(m);
+      return m;
+    };
+    // Stregen: bred som ringene (2,35 radier ud til hver side) og lav (±0,12 radier)
+    ringStreg = flade(2 * (RING_UD / PL.r + 0.05), 0.24, RINGSTREG_FRAGMENT, {});
     ringStreg.renderOrder = 11;
-    ringStreg.frustumCulled = false;
-    jupG.add(ringStreg);
-  }
-
-  // Ringskæret (kun Saturn): Ringenes belyste side lyser svagt op på Saturns natside på den halvkugle, der vender mod den
-  // (i 2026 er det den sydlige, for Solen står syd for ringenes plan). Et net lige uden på Saturn, der lægger lyset til.
-  // Styrken er et skøn (et par procent af dagsiden), så natsiden kan anes mod den sorte himmel, som på Cassinis billeder.
-  let ringSkær = null;
-  const gu = saturn ? { uSolL: { value: new THREE.Vector3() }, uLys: { value: 0 } } : null;
-  if (saturn) {
-    const skærMat = new THREE.ShaderMaterial({
-      uniforms: gu,
-      vertexShader: /* glsl */ `
-        varying vec3 vN;
-        void main() { vN = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: /* glsl */ `
-        uniform vec3 uSolL;   // mod Solen i planetens retninger (y er aksen)
-        uniform float uLys;
-        varying vec3 vN;
-        void main() {
-          vec3 n = normalize(vN);
-          float nat = smoothstep(0.08, -0.25, dot(n, uSolL));
-          // Den halvkugle, der vender mod ringenes belyste side (samme side som Solen)
-          float side = uSolL.y < 0.0 ? -n.y : n.y;
-          float ring = pow(max(side, 0.0), 0.6) * smoothstep(0.0, 0.05, abs(uSolL.y));
-          gl_FragColor = vec4(vec3(1.0, 0.88, 0.66) * uLys * ring * nat, 1.0);
-        }`,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    ringSkær = new THREE.Mesh(new THREE.SphereGeometry(1.003, TEST_HURTIG ? 32 : 64, TEST_HURTIG ? 16 : 32), skærMat);
-    ringSkær.scale.y = PL.pol / PL.r;
-    ringSkær.renderOrder = 1;
-    jupG.add(ringSkær);
+    // Ringskæret: Ringenes belyste side lyser svagt op på Saturns natside på den halvkugle, der vender mod den (i 2026 er
+    // det den sydlige, for Solen står syd for ringenes plan). Styrken er et skøn (et par procent af dagsiden), så natsiden
+    // kan anes mod den sorte himmel, som på Cassinis billeder.
+    ringSkær = flade(2.3, 2.3, SKÆR_FRAGMENT, { blending: THREE.AdditiveBlending });
+    ringSkær.renderOrder = 10;
   }
 
   // ---------- Lagene ----------
@@ -591,8 +602,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
         ru.uSol.value.copy(u.uSol.value);
         ru.uSkala.value = jupG.scale.x;
         ru.uLys.value = 1.1 * Math.pow(EKSPONERING / eks, 0.8);
-        gu.uSolL.value.copy(u.uSol.value).applyQuaternion(hjælpQ.invert());
-        gu.uLys.value = 0.045 * ML.eks * Math.pow(EKSPONERING / eks, 0.8) * (u.uSolLys.value / SOLLYS);
+        ru.uLysS.value = 0.016 * ML.eks * Math.pow(EKSPONERING / eks, 0.8) * (u.uSolLys.value / SOLLYS);
       }
       kerne.opdater(kamM);
     },
@@ -633,8 +643,8 @@ export function lavIsverden({ renderer, data, hent, st }) {
       himmelMat.dispose();
       jupiter.mesh.geometry.dispose();
       jupiter.mesh.material.dispose();
-      if (ringStreg) { ringStreg.geometry.dispose(); ringStreg.material.dispose(); ring.dispose(); }
-      if (ringSkær) { ringSkær.geometry.dispose(); ringSkær.material.dispose(); }
+      for (const m of [ringStreg, ringSkær]) if (m) { m.geometry.dispose(); m.material.dispose(); }
+      ring?.dispose();
       kerne.stop();
     },
   };

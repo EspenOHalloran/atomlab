@@ -40,7 +40,7 @@ C0 = (-72.5, 21.0)
 AZ_SOL = 195.0  # grader: Solens retning i polkortet ved revnen (se øverst)
 # Revnen (Porco m.fl. 2006): dybde, halv bredde (fra midten til kanten af fordybningen), voldenes højde og plads
 DYB, HALV, VOLD_H, VOLD_S, VOLD_B = 500.0, 1000.0, 100.0, 1000.0, 450.0
-KANT = 1008.0  # m fra midten: stedet står lige ved kanten (på volden), så man kan se ned i revnen
+KANT = 1000.0  # m fra midten: stedet står på kanten (voldens top), så man kan se ned i revnen
 SPIDS = 3000.0  # m: så langt fra enden bliver revnen gradvis dybere
 # Midterlinjen groft (km fra C0, øst og nord), aflæst i polkortet. Den rettes i fotoklinometrien.
 GROV = [(-4, 0.2), (0, -1.2), (4, -2.6), (8, -3.0), (12, -3.2), (16, -3.4), (20, -3.5)]
@@ -348,7 +348,9 @@ def punkter(øst, nord):
     # tredjedel bliver, så væggene er ru som resten.
     s, t, dyb = revnen(e0, n0)
     w_rev = (1.0 - smooth(1800.0, 3000.0, np.abs(s))) * np.clip(dyb * 1.5, 0, 1)
-    h = hpc * (1 - 0.67 * w_rev) + revne_model(s, dyb)
+    # Ved stedet (inden for ca. 150 m) er der kun modellen, så intet lille bump står mellem øjet og revnen
+    w_sted = smooth(30.0, 150.0, np.hypot(øst, nord))
+    h = hpc * (1 - 0.67 * w_rev) * w_sted + revne_model(s, dyb)
     # Det store fra Blands form, tonet ud mod kanten
     d = np.hypot(øst, nord)
     h = h + (det_store(φ, λ) - r_sted) * (1 - smooth(*STORT_UD, d))

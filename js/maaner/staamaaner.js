@@ -539,14 +539,14 @@ export default {
     // Europa: stedets blik, men drejet og løftet, så hele Jupiter står i hullet mellem panelerne med lidt luft (ellers står
     // Jupiter i kanten og under knapperne på en smal skærm, fx en tablet på højkant).
     // Enceladus: Saturn er 29° bred og kan ikke altid stå helt i billedet (en tablet på højkant er ca. 25° bred). Saturn
-    // står i venstre side (så meget af den, der kan være der), revnen og fontænerne foran og til højre (mod stedets blik),
-    // og blikket løftes, til Saturns top næsten er med.
+    // står i højre side af billedet (eller i midten, hvis den ikke kan være der), og til venstre løber revnen og den
+    // solbeskinnede vold mod revnens ende. Blikket løftes, til Saturns top næsten er med.
     function startBlik() {
       const s = synsfelt();
       const halvB = s.b / GRAD, halvH = s.h / GRAD;
       if (id === 'enceladus') {
         const bred = JUP_R / Math.cos(JUP.højde * GRAD) + 1; // Saturns halve bredde i kompasgrader
-        const kompas = halvB <= bred ? JUP.kompas : Math.min(ST.blik, JUP.kompas - bred + halvB);
+        const kompas = halvB <= bred ? JUP.kompas : JUP.kompas + bred - halvB + 1.5;
         return [kompas, klem(JUP.højde + 0.85 * JUP_R - halvH, ST.vinkel - 4, ST.vinkel + 6)];
       }
       const pladsB = JUP_R + 1.5, pladsH = JUP_R + 2.5; // (knapperne foroven)
@@ -1226,6 +1226,7 @@ export default {
         hopTil: (t) => { if (!hop) hopp(); if (hop && !hop.rolig) hop.t = t; return kamera.position.y * 1000; },
         hopNu: () => (hop ? { t: hop.t, højde: kamera.position.y * 1000 } : null),
         fontæner: () => fontæner?.test() ?? null,
+        fontænerTil: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; },
         bane: () => bane.test(),
         pusle: () => pusle.test(),
         pusleFlyt: (nr, x, y) => pusle.flytTil(nr, x, y),
