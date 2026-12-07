@@ -197,6 +197,7 @@ export default {
     function fjernMåne() {
       måneNr++;
       lægKø = null;
+      efterKlar = null;
       if (land) {
         land.frigiv();
         land.stop();
@@ -294,7 +295,9 @@ export default {
       klar = true;
       bjælke.færdig();
       if (ventLand) { ventLand = false; land1(); }
+      if (efterKlar) { const f = efterKlar; efterKlar = null; f(); }
     }
+    let efterKlar = null; // det, der skal ske, når landskabet er klar (fx at stå på stedet efter "‹" i turen)
 
     // ---------- Kameraet ----------
     const fwd = new THREE.Vector3();
@@ -913,14 +916,15 @@ export default {
       b.click();
       b.remove();
     }
-    // Stå på stedet nu (uden flyvning, fx efter "‹" til et trin, der begynder stående)
-    function ståNu() {
-      if (tilstand !== 'kredsløb' || !land) return false;
+    // Stå på stedet nu (uden flyvning, fx efter "‹" til et trin, der begynder stående), eller så snart landskabet er klar
+    function ståNu(færdig) {
+      if (tilstand !== 'kredsløb' || !land) return;
+      if (!klar) { efterKlar = () => ståNu(færdig); return; }
       const [kompas, vinkel] = startBlik();
       qFra(kompas, vinkel, kamQ);
       påIsen();
       landetT = 3;
-      return true;
+      færdig?.();
     }
     const FL_DEL = {
       trin: {
@@ -944,10 +948,10 @@ export default {
             trinNu = 'pusle';
             ventVink = 12;
             bane.vis(false);
-            if (id !== 'europa') { rejsTil('europa', () => { if (ståNu()) pusleOp(); }); return; }
+            if (id !== 'europa') { rejsTil('europa', () => ståNu(() => pusleOp())); return; }
             if (tilstand === 'står') pusleOp();
             else if (tilstand === 'pusle') { pusle.nulstil(); pusle.vis(true); }
-            else if (tilstand === 'kredsløb' && ståNu()) pusleOp();
+            else if (tilstand === 'kredsløb') ståNu(() => pusleOp());
           },
           knapper: [],
           mærke: 'Puslespillet',
