@@ -1,20 +1,28 @@
-// "Stå på månerne" i Solsystemet (spor Måner, docs/drejebog-maaner-landing.md afsnit 5-8, 10 og 12): Europa fra
-// kredsløb med en gul ring over Conamara Chaos, flyvningen ned og landingen på en isflage med Jupiter stor og stille på
-// himlen mod vest, puslespillet med Galileos billede og turen "Stå på månerne" (trin 1-2 i L2). Landskabet og himlen er
-// isverdenen (js/maaner/isverden.js), kloden er js/maaner/maaneklode.js og puslespillet js/maaner/puslespil.js. Tallene
-// og teksterne står i js/data/maaner/staamaaner.js og turens tekster i js/data/forloeb/staa-paa-maanerne.js.
-// Står under Saturn ("Forsøg") som "Under isen" og "Land med Huygens" (drejebogens afsnit 18, svar 2).
+// "Stå på månerne" i Solsystemet (spor Måner, docs/drejebog-maaner-landing.md afsnit 5-8, 10 og 12): en måne fra
+// kredsløb med en gul ring over stedet, flyvningen ned og landingen, og turen "Stå på månerne".
+// - Europa (L1-L2): landingen på en isflage i Conamara Chaos med Jupiter stor og stille på himlen mod vest, og
+//   puslespillet med Galileos billede (trin 1-2).
+// - Enceladus (L3): landingen på kanten af revnen Damascus Sulcus med Saturn over revnens anden kant, fontænerne og sneen
+//   (js/maaner/fontaener-naer.js), hoppet (dobbelttryk eller mellemrum) og banetegningen (js/maaner/banetegning.js) med
+//   fontænerne kraftigst længst fra Saturn (trin 3-4).
+// Landskabet og himlen er isverdenen (js/maaner/isverden.js), kloden er js/maaner/maaneklode.js og puslespillet
+// js/maaner/puslespil.js. Tallene og teksterne står i js/data/maaner/staamaaner.js og turens tekster i
+// js/data/forloeb/staa-paa-maanerne.js. Står under Saturn ("Forsøg") som "Under isen" og "Land med Huygens"
+// (drejebogens afsnit 18, svar 2), og "🧍 Stå på Europa" ved Europa og "🧍 Stå på Enceladus" ved Enceladus åbner det
+// (data-maane på knappen vælger månen).
 //
 // Én verden hele vejen ned (L2): Kloden og landskabet står i stedets egne retninger (1 enhed = 1 km, x mod øst, y op, z
 // mod syd, stedet i 0), så kameraet kan flyve fra kredsløb til øjenhøjde uden at skifte verden og uden en toning. Højt
 // oppe skaleres månen ned med k, og kameraet holdes i verdens midte (som js/solsystem/rejse.js), så kloden står inden for
-// himlen (kuplen 500 enheder ude, Jupiter 300 og stjernerne fra 700), og stjernerne ikke flytter sig, når man drejer.
+// himlen (kuplen 500 enheder ude, planeten 300 og stjernerne fra 700), og stjernerne ikke flytter sig, når man drejer.
 // Stående er k = 1, og kameraet står i (0, 1,7 m, 0) som i L1.
 //
-// Tilstandene: 'kredsløb' (man drejer om kloden) → 'ned' (flyvningen og landingen, FLYV_TID.ned s) → 'står' (L1: man
-// drejer hovedet, kikkerten og klokken) ⇄ 'pusleOp'/'pusle'/'pusleNed' (kameraet stiger op og ser lige ned på Galileos
-// billede) og 'op' (op i kredsløb igen). Kortene lægges i grafikkortet, og skyggerne regnes, mens man er i kredsløb
-// (kameraet står stille). Flyvningen starter først, når landskabet er klar, og landskabet vises fra ca. 900 km.
+// Tilstandene: 'kredsløb' (man drejer om kloden) → 'ned' (flyvningen og landingen, FLYV_TID.ned s) → 'står' (man drejer
+// hovedet, kikkerten, klokken og på Enceladus hoppet) ⇄ 'pusleOp'/'pusle'/'pusleNed' (Europa: kameraet stiger op og ser
+// lige ned på Galileos billede) og 'op' (op i kredsløb igen). 'rejse' (L3): fra kredsløb om én måne til kredsløb om den
+// anden (kameraet trækker sig væk, toner til sort, mens den nye måne hentes, og flyver ind til den). Kortene lægges i
+// grafikkortet, og skyggerne regnes, mens man er i kredsløb (kameraet står stille). Flyvningen starter først, når
+// landskabet er klar. Kun én måne ad gangen: Den forriges billeder frigives (sin egen ejer pr. måne), når man rejser.
 
 import * as THREE from 'three';
 import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue } from '../scene3d.js';
@@ -22,40 +30,51 @@ import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
 import { navneKnap, navneTil } from '../solsystem/navne.js';
-import { lavHentebjælke } from '../hentning.js';
+import { lavHentebjælke, frigivBilleder } from '../hentning.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, visFærdig, lukFærdig } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import * as fremgang from '../fremgang.js';
 import { lavIsverden, ØJE } from './isverden.js';
 import { lavMåneklode } from './maaneklode.js';
 import { lavPuslespil } from './puslespil.js';
+import { lavFontæner } from './fontaener-naer.js';
+import { lavBanetegning } from './banetegning.js';
 import { STÅ_PÅ_MÅNERNE } from '../data/forloeb/staa-paa-maanerne.js';
 import { UNDER_ISEN } from '../data/forloeb/under-isen.js';
-import { STEDER, EUROPA, DØGN, TAL, SIDE, KNAP, TEKST, KREDSLØB, FLYV_TID, PUSLE, klokken, formørkelsenStarter, jupiterSet, højdeOgKompas, lokalt } from '../data/maaner/staamaaner.js';
+import {
+  STEDER, MÅNER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
+  klokken, formørkelsenStarter, planetSet, højdeOgKompas, lokalt, døgnPå, fontæneStyrke, middelAnomali,
+} from '../data/maaner/staamaaner.js';
 
-// Sekunder for et døgn på Europa, når dagen går (▶) og går hurtigt (⏩)
-const DAG_TID = { spil: 600, hurtig: 100 };
-const GANGE = (s) => Math.round((DØGN * 86400) / s / 100) * 100; // så mange gange hurtigere end i virkeligheden
+// Sekunder for et døgn på månen, når dagen går (▶) og går hurtigt (⏩). Enceladus: et omløb på ca. 20 s med ⏩
+// (drejebogens afsnit 6, trin 4).
+const DAG_TIDER = { europa: { spil: 600, hurtig: 100 }, enceladus: { spil: 240, hurtig: 20 } };
 const GRAD = Math.PI / 180;
-const ST = STEDER.europa;
-const RK = EUROPA.r; // km
-const JUP = højdeOgKompas(jupiterSet(ST).retning); // Jupiters midte set fra stedet (højde og kompas, grader)
-const JUP_R = THREE.MathUtils.radToDeg(jupiterSet(ST).halv); // Jupiters halve bredde (grader)
-const HIMMEL = 250; // enheder: så langt væk må det synlige af månen højst være (kuplen står 500 ude, Jupiter 300)
+const HIMMEL = 250; // enheder: så langt væk må det synlige af månen højst være (kuplen står 500 ude, planeten 300)
 const LANDSKAB_FRA = 900; // km: under denne højde vises landskabet over kloden
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
-const KORT = `europa-${TEST_HURTIG ? '2k' : LAV_KVALITET ? '4k' : '8k'}.jpg`;
+const KORT_KVALITET = TEST_HURTIG ? '2k' : LAV_KVALITET ? '4k' : '8k';
 const Y = new THREE.Vector3(0, 1, 0);
 const glat = (t) => t * t * (3 - 2 * t);
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const blødt = (s) => s - Math.sin(2 * Math.PI * s) / (2 * Math.PI); // blød start og slutning (0 til 1)
+const REJSE_TID = { væk: 1.6, mod: 2.4, ton: 0.35 }; // s: fra den ene måne og ind til den anden
+
+// Den måne, man står ved (til panelets side og undertitlen), og den måne, en knap med data-maane har valgt (fx "🧍 Stå
+// på Enceladus" ved Enceladus): sat, før knappens data-gaa vælger fænomenet
+let aktivMåne = 'europa';
+let ventMåne = null;
+document.addEventListener('click', (h) => {
+  const b = h.target.closest?.('[data-maane]');
+  if (b && MÅNER[b.dataset.maane]) ventMåne = b.dataset.maane;
+}, true);
 
 export default {
   id: 'staamaaner',
   navn: 'Stå på månerne',
   ikon: '🧍',
-  undertitel: 'Land på isen på Europa med Jupiter på himlen',
+  get undertitel() { return PÅ_MÅNEN[aktivMåne].undertitel; },
   kamera: { retning: [0, 0, 1], radius: 1, mål: [0, ØJE_KM, 0], drej: false },
   tal: TAL,
   side: SIDE,
@@ -68,31 +87,35 @@ export default {
     const vindue = document.getElementById('solsystemVindue');
     let aktiv = true;
     let tempo = 'spil';
-    let land = null; // isverdenen (landskabet, himlen og Jupiter)
-    let data = null;
-    let hentet = false; // landskabets lag og Jupiters kort er hentet
-    let shadere = null; // null, 'i gang' eller 'klar'
-    let klar = false; // landskabet er klar til at blive vist (kortene i grafikkortet, shaderne og de første skygger)
-    let kortHentet = false; // klodens kort
-    let vist = false; // tæppet er tonet ud
-    let startet = false; // kameraet er stillet i kredsløb (første billede)
+    let tidKører = false; // tiden går (▶ eller ⏩): opdater er kaldt inden for de sidste 0,25 s
+    let opdaterT = -1;
+    const startMåne = ventMåne ?? 'europa';
+    ventMåne = null;
     let tilstand = 'kredsløb';
     let kikkert = 1;
-    let tid = 0; // sekunder (til ringens puls og vinkene, også under pause)
+    let tid = 0; // sekunder (til ringens puls, fontænerne og vinkene, også under pause)
     let landetT = -1; // sekunder siden kameraet nåede isen
     let ventLand = false; // man trykkede på ringen, før landskabet var klar
+    let vist = false; // tæppet er tonet ud
+    let startet = false; // kameraet er stillet i kredsløb (første billede)
     const gemt = {};
     const bjælke = lavHentebjælke();
-    bjælke.vent('Henter Europa …', () => aktiv);
     const skarpVagt = lavSkarphedVagt(); // skarpheden efter behov på touch, mens man står (som Stå på Mars)
 
     // ---------- Månen: kloden og landskabet i stedets retninger ----------
+    // Alt, der hører til én måne, sættes i sætMåne og fjernes i fjernMåne (rejsen mellem månerne)
     const måne = new THREE.Group();
     gruppe.add(måne);
-    const klode = lavMåneklode({ st: ST, R: RK });
-    måne.add(klode.gruppe);
+    let id, ST, MÅ, RK, PM, KNAP_M, TEKST_M, JUP, JUP_R, DØGN_M, DAG_TID;
+    let klode = null, land = null, data = null, fontæner = null;
+    let hentet = false; // landskabets lag og planetens kort er hentet
+    let shadere = null; // null, 'i gang' eller 'klar'
+    let klar = false; // landskabet er klar til at blive vist (kortene i grafikkortet, shaderne og de første skygger)
+    let kortHentet = false; // klodens kort
+    let måneNr = 0; // tæller op ved hvert skift, så svar fra en forladt måne ignoreres
+    let ejer = null; // månens billeder (frigives, når man rejser videre)
     let h0km = 0; // højden lige under stedet (km), når lagene er hentet
-    const midt = new THREE.Vector3(0, -RK, 0); // klodens midte (km, stedets retninger)
+    const midt = new THREE.Vector3(); // klodens midte (km, stedets retninger)
     const Rc = () => RK + h0km; // afstanden fra midten til isen ved stedet
     const kamM = new THREE.Vector3(0, ØJE_KM, 0); // kameraet (km, stedets retninger)
     const kamQ = new THREE.Quaternion();
@@ -100,6 +123,95 @@ export default {
     let k = 1; // enheder pr. km
     const højdeAf = (p) => p.distanceTo(midt) - Rc();
     const skalaVed = (h) => Math.min(1, HIMMEL / Math.sqrt(Math.max(1e-9, 2 * Rc() * h + h * h)));
+    const lokal = (v, ud) => ud.set(v[0], v[2], -v[1]); // fra [øst, nord, op] til verden
+    const tilM = (v) => { const [ø, n, o] = lokalt(ST, v); return new THREE.Vector3(ø, o, -n); };
+    const tilJ = new THREE.Vector3(); // mod planetens midte (verden)
+    const jupOp = new THREE.Vector3(); // lodret op fra planetens midte, vinkelret på retningen mod den
+    const jupVenstre = new THREE.Vector3();
+    const retningKredsløb = new THREE.Vector3();
+
+    function sætMåne(nyId) {
+      id = nyId;
+      aktivMåne = nyId;
+      ST = STEDER[id];
+      MÅ = MÅNER[id];
+      RK = MÅ.r;
+      PM = PÅ_MÅNEN[id];
+      KNAP_M = PM.knap;
+      TEKST_M = PM.tekst;
+      const js = planetSet(ST);
+      JUP = højdeOgKompas(js.retning); // planetens midte set fra stedet (højde og kompas, grader)
+      JUP_R = THREE.MathUtils.radToDeg(js.halv); // planetens halve bredde (grader)
+      lokal(js.retning, tilJ);
+      jupOp.copy(Y).addScaledVector(tilJ, -tilJ.y).normalize();
+      jupVenstre.crossVectors(Y, tilJ).normalize();
+      const kr = KREDSLØB_PÅ[id];
+      const φ = kr.bredde * GRAD, λ = kr.længde * GRAD;
+      retningKredsløb.copy(tilM([Math.cos(φ) * Math.cos(λ), Math.cos(φ) * Math.sin(λ), Math.sin(φ)])).normalize();
+      DØGN_M = døgnPå(MÅ);
+      DAG_TID = DAG_TIDER[id];
+      hentet = false;
+      shadere = null;
+      klar = false;
+      kortHentet = false;
+      h0km = 0;
+      midt.set(0, -RK, 0);
+      const mit = ++måneNr;
+      const nu = () => aktiv && mit === måneNr;
+      ejer = { navn: `staamaaner-${id}-${mit}` };
+      const hentM = (navn, f, valg = {}) => hent(navn, f, { ...valg, ejer });
+      klode = lavMåneklode({ st: ST, R: RK });
+      måne.add(klode.gruppe);
+      bjælke.vent(`Henter ${MÅ.navn} …`, () => aktiv);
+      hentM(`${id}-${KORT_KVALITET}.jpg`, (t) => {
+        if (!nu()) return;
+        klode.sætKort(t);
+        kortHentet = true;
+        if (!land) bjælke.vent(`Henter isen på ${MÅ.navn} …`, () => aktiv);
+      }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; } });
+      fetch(new URL(`maaner-landskab/${ST.json}`, MAPPE)).then((s) => s.json()).then((d) => {
+        if (!nu()) return;
+        data = d;
+        land = lavIsverden({ renderer: verden.renderer, data, hent: hentM, st: ST });
+        land.gruppe.visible = false;
+        måne.add(land.gruppe);
+        gruppe.add(land.himmelGruppe);
+        land.tid = ST.klokke;
+        if (d.fontæner) {
+          fontæner = lavFontæner({ st: ST, R: RK, kilder: d.fontæner });
+          fontæner.vis = fontæneKontakt;
+          måne.add(fontæner.gruppe);
+        }
+        lavShadereFørst(land.gruppe, () => nu(), { hovedtråd: false });
+        land.gåTil(() => {
+          if (!nu()) return;
+          hentet = true;
+          h0km = land.højde / 1000;
+          klode.sætH0(h0km);
+          fontæner?.sætH0(land.højde);
+          midt.set(0, -Rc(), 0);
+          if (kortHentet) bjælke.færdig();
+        }, læg);
+      }).catch((e) => { if (aktiv) console.warn('Stå på månerne: lagene kunne ikke hentes', e); });
+    }
+    function fjernMåne() {
+      måneNr++;
+      lægKø = null;
+      efterKlar = null;
+      if (land) {
+        land.frigiv();
+        land.stop();
+        måne.remove(land.gruppe);
+        gruppe.remove(land.himmelGruppe);
+      }
+      if (fontæner) { måne.remove(fontæner.gruppe); fontæner.stop(); }
+      if (klode) { måne.remove(klode.gruppe); klode.stop(); }
+      land = klode = data = fontæner = null;
+      if (ejer) frigivBilleder(ejer);
+      ejer = null;
+      pusle.vis(false);
+      bane.vis(false);
+    }
 
     // Tæppet: sort, til kloden er hentet (så man ikke ser den blive bygget), og toner så ud
     const tæppe = document.createElement('div');
@@ -112,13 +224,12 @@ export default {
     }
     dækHul();
 
-    // ---------- Det, der står i scenen: ringens knap, navnene, højden og "Jupiter ›" ----------
+    // ---------- Det, der står i scenen: ringens knap, navnene, højden og "Jupiter ›" (planeten ›) ----------
     const ringKnap = document.createElement('button');
     ringKnap.className = 'maane-ring';
     ringKnap.type = 'button';
     ringKnap.hidden = true;
-    ringKnap.setAttribute('aria-label', `${TEKST.ring}: land her`);
-    ringKnap.innerHTML = `<span class="maane-ring-navn">${TEKST.ring}</span>`;
+    ringKnap.innerHTML = '<span class="maane-ring-navn"></span>';
     ringKnap.addEventListener('click', () => trykRing());
     const højdeSkilt = document.createElement('p');
     højdeSkilt.className = 'maane-hoejde';
@@ -130,17 +241,22 @@ export default {
     modJupiter.addEventListener('click', () => drejMod(...startBlik()));
     const navneLag = document.createElement('div');
     navneLag.className = 'maane-navne';
-    const navneSkilte = [TEKST.modJupiter, TEKST.solen].map((t, i) => {
+    const navneSkilte = [0, 1].map((i) => {
       const p = document.createElement('p');
-      p.className = i === 0 ? 'maane-navn' : 'fl-skilt'; // (Jupiters navn står ved dens venstre kant, ikke over den)
-      p.textContent = t;
+      p.className = i === 0 ? 'maane-navn' : 'fl-skilt'; // (planetens navn står ved dens venstre kant, ikke over den)
       p.hidden = true;
       navneLag.append(p);
       return p;
     });
     vindue.append(ringKnap, højdeSkilt, modJupiter, navneLag);
+    function skrivNavne() {
+      ringKnap.setAttribute('aria-label', `${TEKST_M.ring}: land her`);
+      ringKnap.firstChild.textContent = TEKST_M.ring;
+      navneSkilte[0].textContent = TEKST_M.modJupiter;
+      navneSkilte[1].textContent = TEKST_M.solen;
+    }
 
-    // Puslespillet (trin 2 og i laboratoriet)
+    // Puslespillet (Europa, trin 2 og i laboratoriet)
     const pusle = lavPuslespil({
       forælder: vindue, mappe: new URL('maaner-landskab/', MAPPE), rolig: ROLIG,
       vedLagt: () => {},
@@ -150,6 +266,8 @@ export default {
       // Et tryk på billedet, mens man gætter, er det samme som at gå i gang (stilguiden B4)
       if (kører() && trinNu === 'pusle' && forløbFase() === 'gæt') forløbRørt();
     });
+    // Banetegningen (Enceladus, trin 4 og i laboratoriet, mens tiden går)
+    const bane = lavBanetegning({ forælder: vindue, tekst: BANE_TEKST });
 
     // ---------- Hentningen ----------
     // Kortene lægges i grafikkortet ét pr. billede (som ved Mars, G1 trin 3)
@@ -162,24 +280,6 @@ export default {
       lægKø = null;
       kø.videre();
     }
-    hent(KORT, (t) => {
-      if (!aktiv) return;
-      klode.sætKort(t);
-      kortHentet = true;
-      if (!land) bjælke.vent('Henter isen på Europa …', () => aktiv);
-    }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; } });
-    fetch(new URL(`maaner-landskab/${ST.json}`, MAPPE)).then((s) => s.json()).then((d) => {
-      if (!aktiv) return;
-      data = d;
-      land = lavIsverden({ renderer: verden.renderer, data, hent, st: ST });
-      land.gruppe.visible = false;
-      måne.add(land.gruppe);
-      gruppe.add(land.himmelGruppe);
-      land.tid = ST.klokke;
-      lavShadereFørst(land.gruppe, () => aktiv, { hovedtråd: false });
-      land.gåTil(() => { hentet = true; h0km = land.højde / 1000; klode.sætH0(h0km); midt.set(0, -Rc(), 0); if (kortHentet) bjælke.færdig(); }, læg);
-    }).catch(() => {});
-
     // Før landskabet kan vises: kortene i grafikkortet, shaderne og de første skygger, ét skridt pr. billede (som ved
     // Mars). Det sker i kredsløb, hvor kameraet står stille.
     function forbered() {
@@ -187,14 +287,17 @@ export default {
       if (!hentet || klar) return;
       if (!shadere) {
         shadere = 'i gang';
-        lavShadereFørst(land.gruppe, () => aktiv, { færdig: () => { shadere = 'klar'; } });
+        const mit = måneNr;
+        lavShadereFørst(land.gruppe, () => aktiv && mit === måneNr, { færdig: () => { if (mit === måneNr) shadere = 'klar'; } });
         return;
       }
       if (shadere !== 'klar' || !land.forbered()) return;
       klar = true;
       bjælke.færdig();
       if (ventLand) { ventLand = false; land1(); }
+      if (efterKlar) { const f = efterKlar; efterKlar = null; f(); }
     }
+    let efterKlar = null; // det, der skal ske, når landskabet er klar (fx at stå på stedet efter "‹" i turen)
 
     // ---------- Kameraet ----------
     const fwd = new THREE.Vector3();
@@ -221,21 +324,16 @@ export default {
       const f = innerHeight / 2 / Math.tan(THREE.MathUtils.degToRad(20));
       return { f, b: Math.atan(hul.width / 2 / f), h: Math.atan(hul.height / 2 / f), hul };
     }
-    // Kredsløbet: kameraet over KREDSLØB-punktet, så Europa fylder ca. 86 % af hullet
-    const tilM = (v) => { const [ø, n, o] = lokalt(ST, v); return new THREE.Vector3(ø, o, -n); };
-    const retningKredsløb = (() => {
-      const φ = KREDSLØB.bredde * GRAD, λ = KREDSLØB.længde * GRAD;
-      return tilM([Math.cos(φ) * Math.cos(λ), Math.cos(φ) * Math.sin(λ), Math.sin(φ)]).normalize();
-    })();
+    // Kredsløbet: kameraet over KREDSLØB-punktet, så månen fylder ca. 86 % af hullet
     const afstandKredsløb = () => { const s = synsfelt(); return Rc() / Math.sin(0.86 * Math.min(s.b, s.h)); };
-    const D_MAKS = 9000; // km: så langt væk kan man zoome i kredsløb
+    const dMaks = () => 9000 * (RK / 1560.8) ** 0.5; // km: så langt væk kan man zoome i kredsløb
     let kKredsløb = 1;
     let flyttet = false; // man har selv drejet eller zoomet i kredsløb
-    function tilKredsløb(D = afstandKredsløb(), retning = retningKredsløb) {
-      tilstand = 'kredsløb';
-      flyvning = null;
-      kKredsløb = HIMMEL / Math.sqrt(D_MAKS * D_MAKS - Rc() * Rc());
-      k = kKredsløb;
+    // Kameraet i kredsløb D km fra midten i retningen og med blikket mod midten (også under rejsen)
+    function stilKredsløb(D, retning = retningKredsløb) {
+      const DM = dMaks();
+      kKredsløb = HIMMEL / Math.sqrt(DM * DM - Rc() * Rc());
+      k = Math.min(kKredsløb, (0.95 * HIMMEL) / Math.sqrt(Math.max(1, D * D - Rc() * Rc())));
       kamM.copy(midt).addScaledVector(retning, D);
       off.copy(kamM);
       måne.scale.setScalar(k);
@@ -243,12 +341,20 @@ export default {
       kamera.position.set(0, 0, 0);
       kamera.up.copy(Y);
       orbit.target.copy(midt).sub(off).multiplyScalar(k);
-      Object.assign(orbit, { minDistance: (Rc() + 250) * k, maxDistance: D_MAKS * k, enableZoom: true, rotateSpeed: 0.6, enabled: true });
-      orbit.minPolarAngle = 0;
-      orbit.maxPolarAngle = Math.PI;
       kamera.lookAt(orbit.target);
       kamQ.copy(kamera.quaternion);
       kamera.near = klem(0.3 * (D - Rc()) * k, 0.0003, 40);
+      kamera.updateProjectionMatrix();
+    }
+    function tilKredsløb(D = afstandKredsløb(), retning = retningKredsløb) {
+      tilstand = 'kredsløb';
+      flyvning = null;
+      stilKredsløb(D, retning);
+      k = kKredsløb;
+      stilKredsløb(D, retning);
+      Object.assign(orbit, { minDistance: (Rc() + 0.16 * RK) * k, maxDistance: dMaks() * k, enableZoom: true, rotateSpeed: 0.6, enabled: true });
+      orbit.minPolarAngle = 0;
+      orbit.maxPolarAngle = Math.PI;
       kamera.zoom = 1;
       kikkert = 1;
       kamera.updateProjectionMatrix();
@@ -276,13 +382,15 @@ export default {
     // ---------- Flyvningerne ----------
     let flyvning = null; // { pose(s, pos, q), t, T, op, færdig }
     // Fra kredsløb til isen (og omvendt): Højden falder jævnt i logaritmer (som en zoom), kameraet glider hen over stedet
-    // (a: helt over det under ca. 40 km), og blikket går fra midten af kloden til lige ned og så op mod horisonten
-    // (stedets blik og vinkel). Skærmens "op" peger først mod stedet (som i kredsløb, kompas ret0) og drejer så langsomt
-    // mod blikket på jorden mellem ca. 60 og 3 km.
+    // (a: helt over det under ca. 40 km på Europa, ca. 8 km på Enceladus), og blikket går fra midten af kloden til lige
+    // ned og så op mod horisonten (stedets blik og vinkel). Skærmens "op" peger først mod stedet (som i kredsløb, kompas
+    // ret0) og drejer så langsomt mod blikket på jorden mellem ca. 60 og 3 km (Enceladus: 15 og 1 km).
     function vejNed({ fra, ret, kompas, vinkel, hSlut = ØJE_KM }) {
+      const lille = RK / 1560.8; // (Enceladus er ca. 6 gange mindre: alt sker lavere)
+      const hA = 40 * Math.max(0.2, lille), hB = 60 * Math.max(0.25, lille), hC = 3 * Math.max(0.33, lille);
       const u0 = fra.clone().sub(midt).normalize();
       const h0 = Math.max(1, fra.distanceTo(midt) - Rc());
-      const l0 = Math.log(h0), l1 = Math.log(hSlut), l40 = Math.log(40);
+      const l0 = Math.log(h0), l1 = Math.log(hSlut), lA = Math.log(hA);
       const qOrb = ret.clone();
       const qJord = new THREE.Quaternion();
       const dir = new THREE.Vector3();
@@ -295,16 +403,16 @@ export default {
       return (s, pos, q) => {
         const l = l0 + (l1 - l0) * blødt(s);
         const h = Math.exp(l);
-        const a = glat(klem((l0 - l) / Math.max(1e-6, l0 - l40)));
+        const a = glat(klem((l0 - l) / Math.max(1e-6, l0 - lA)));
         qT.slerpQuaternions(qId, qHen, a);
         dir.copy(u0).applyQuaternion(qT);
         pos.copy(midt).addScaledVector(dir, Rc() + h);
-        // Blikket på jorden: lige ned over 40 km, -32° ved 1,2 km og stedets vinkel i øjenhøjde
+        // Blikket på jorden: lige ned over hA, -32° ved 1,2 km og stedets vinkel i øjenhøjde
         let v;
-        if (h >= 40) v = -90;
-        else if (h >= 1.2) v = -90 + 58 * glat(klem((l40 - l) / (l40 - Math.log(1.2))));
+        if (h >= hA) v = -90;
+        else if (h >= 1.2) v = -90 + 58 * glat(klem((lA - l) / (lA - Math.log(1.2))));
         else { const t = klem((Math.log(1.2) - l) / (Math.log(1.2) - l1)); v = -32 + (vinkel + 32) * (1 - (1 - t) ** 2); }
-        qFra(ret0 + dRet * glat(klem((Math.log(60) - l) / (Math.log(60) - Math.log(3)))), v, qJord);
+        qFra(ret0 + dRet * glat(klem((Math.log(hB) - l) / (Math.log(hB) - Math.log(hC)))), v, qJord);
         // Højt oppe: mod klodens midte (med stedets "op" opad, som styringen i kredsløb)
         if (a < 0.999) qOrb.setFromRotationMatrix(m.lookAt(pos, midt, Y));
         q.slerpQuaternions(qOrb, qJord, glat(klem((a - 0.3) / 0.45)));
@@ -363,16 +471,16 @@ export default {
       }
     }
 
-    // Landingen: fra kredsløb (eller hvor kameraet er) ned på flagen med blikket mod Jupiter
+    // Landingen: fra kredsløb (eller hvor kameraet er) ned på stedet med blikket mod planeten
     function land1() {
       if (tilstand !== 'kredsløb') return;
-      if (!klar) { ventLand = true; bjælke.vent('Henter isen på Europa …', () => aktiv); return; }
+      if (!klar) { ventLand = true; bjælke.vent(`Henter isen på ${MÅ.navn} …`, () => aktiv); return; }
       const [kompas, vinkel] = startBlik();
       tilstand = 'ned';
       landetT = -1;
       tiden('pause');
       skærm.classList.add('maane-flyver');
-      fase(TEKST.sted(ST.navn), TEKST.flyver);
+      fase(TEKST_M.sted(ST.navn), TEKST_M.flyver);
       flyv(vejNed({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), FLYV_TID.ned, { færdig: påIsen });
     }
     function trykRing() {
@@ -395,7 +503,7 @@ export default {
       if (land) land.gruppe.visible = true;
       landetT = 0;
       skarpVagt.start();
-      fase(TEKST.sted(ST.navn), TEKST.stå);
+      fase(TEKST_M.sted(ST.navn), TEKST_M.stå);
       visTilstand();
     }
     function sætBlik(kompas, vinkel) {
@@ -409,10 +517,11 @@ export default {
     function op1(færdig) {
       if (tilstand === 'pusle' || tilstand === 'pusleOp') { pusleNed(() => op1(færdig)); return; }
       if (tilstand !== 'står') return;
+      stopHop();
       const [kompas, vinkel] = nuBlik();
       tilstand = 'op';
       skarpVagt.slip();
-      fase('Europa', TEKST.op);
+      fase(MÅ.navn, TEKST_M.op);
       // Vejen ned fra kredsløb, kørt baglæns (kompas og vinkel er blikket nu)
       const fraOrb = midt.clone().addScaledVector(retningKredsløb, afstandKredsløb());
       const mOrb = new THREE.Matrix4().lookAt(fraOrb, midt, Y);
@@ -429,11 +538,20 @@ export default {
       fwd.set(0, 0, -1).applyQuaternion(kamera.quaternion);
       return [(Math.atan2(fwd.x, -fwd.z) / GRAD + 360) % 360, Math.asin(klem(fwd.y, -1, 1)) / GRAD];
     }
-    // Blikket ved ankomsten: stedets blik, men drejet og løftet, så hele Jupiter står i hullet mellem panelerne med lidt
-    // luft (ellers står Jupiter i kanten og under knapperne på en smal skærm, fx en tablet på højkant)
+    // Blikket ved ankomsten.
+    // Europa: stedets blik, men drejet og løftet, så hele Jupiter står i hullet mellem panelerne med lidt luft (ellers står
+    // Jupiter i kanten og under knapperne på en smal skærm, fx en tablet på højkant).
+    // Enceladus: Saturn er 29° bred og kan ikke altid stå helt i billedet (en tablet på højkant er ca. 25° bred). Saturn
+    // står i højre side af billedet (eller i midten, hvis den ikke kan være der), og til venstre løber revnen og den
+    // solbeskinnede vold mod revnens ende. Blikket løftes, til Saturns top næsten er med.
     function startBlik() {
       const s = synsfelt();
       const halvB = s.b / GRAD, halvH = s.h / GRAD;
+      if (id === 'enceladus') {
+        const bred = JUP_R / Math.cos(JUP.højde * GRAD) + 1; // Saturns halve bredde i kompasgrader
+        const kompas = halvB <= bred ? JUP.kompas : JUP.kompas + bred - halvB + 1.5;
+        return [kompas, klem(JUP.højde + 0.85 * JUP_R - halvH, ST.vinkel - 4, ST.vinkel + 6)];
+      }
       const pladsB = JUP_R + 1.5, pladsH = JUP_R + 2.5; // (knapperne foroven)
       const kompas = halvB <= pladsB ? JUP.kompas : THREE.MathUtils.clamp(ST.blik, JUP.kompas + pladsB - halvB, JUP.kompas - pladsB + halvB);
       return [kompas, Math.max(ST.vinkel, JUP.højde + pladsH - halvH)];
@@ -447,7 +565,125 @@ export default {
       orbit.enabled = false;
     }
 
-    // ---------- Puslespillet ----------
+    // ---------- Rejsen mellem månerne (L3) ----------
+    // Fra kredsløb om én måne til kredsløb om den anden: Kameraet trækker sig væk (REJSE_TID.væk), tæppet toner ind, den
+    // forrige måne fjernes og den næste hentes (bag tæppet), og når dens kort og landskab er hentet, toner tæppet ud, og
+    // kameraet flyver ind til kredsløbet (REJSE_TID.mod). Med ROLIG er det kun toningen.
+    let rejse = null; // { fase, t, D0, dir, ny, færdig }
+    function rejsTil(nyId, færdig) {
+      if (nyId === id || rejse) return;
+      if (tilstand === 'står' || tilstand.startsWith('pusle')) { op1(() => rejsTil(nyId, færdig)); return; }
+      if (tilstand !== 'kredsløb') return;
+      tilstand = 'rejse';
+      lukFærdig();
+      skarpVagt.slip();
+      ventLand = false;
+      fase(MÅNER[nyId].navn, REJSE[nyId]);
+      rejse = { fase: ROLIG ? 'mørk' : 'væk', t: 0, D0: kamM.distanceTo(midt), dir: kamM.clone().sub(midt).normalize(), ny: nyId, færdig };
+      orbit.enabled = false;
+      if (ROLIG) { tæppe.style.transition = `opacity ${REJSE_TID.ton}s ease`; tæppe.style.opacity = '1'; }
+      visTilstand();
+    }
+    function kørRejse(dt) {
+      const r = rejse;
+      r.t += dt;
+      if (r.fase === 'væk') {
+        const s = klem(r.t / REJSE_TID.væk);
+        stilKredsløb(r.D0 * (1 + 5 * s * s), r.dir);
+        if (s >= 1) {
+          r.fase = 'mørk';
+          r.t = 0;
+          tæppe.style.transition = `opacity ${REJSE_TID.ton}s ease`;
+          tæppe.style.opacity = '1';
+        }
+      } else if (r.fase === 'mørk') {
+        if (r.t < REJSE_TID.ton + 0.05) return;
+        fjernMåne();
+        sætMåne(r.ny);
+        tiden('pause'); // (klokken står stille, når man kommer til en ny måne, som ved ankomsten)
+        skrivNavne();
+        opdaterForklaring();
+        r.fase = 'venter';
+        r.t = 0;
+        sidstTilstand = null;
+        visTilstand();
+      } else if (r.fase === 'venter') {
+        if (!kortHentet || !land) return;
+        r.fase = 'mod';
+        r.t = 0;
+        r.D1 = afstandKredsløb();
+        stilKredsløb(r.D1 * (ROLIG ? 1 : 6));
+        requestAnimationFrame(() => { if (aktiv) { tæppe.style.transition = `opacity ${REJSE_TID.ton}s ease`; tæppe.style.opacity = '0'; } });
+      } else if (r.fase === 'mod') {
+        const s = ROLIG ? 1 : klem(r.t / REJSE_TID.mod);
+        const e = 1 - (1 - s) ** 3;
+        stilKredsløb(r.D1 * (1 + 5 * (1 - e)));
+        if (s >= 1) {
+          rejse = null;
+          tilKredsløb();
+          fase(MÅ.navn, TEKST_M.kredsløb);
+          r.færdig?.();
+        }
+      }
+    }
+
+    // ---------- Hoppet på Enceladus (dobbelttryk, mellemrum eller knappen) ----------
+    // Lodret op med farten fra et hop på ca. 45 cm på Jorden (HOP): ca. 39 m op og ca. 52 s i luften, regnet med
+    // Enceladus' tyngde. Man kan dreje hovedet undervejs. Med ROLIG: en toning op til toppen, 5 s dér og en toning ned.
+    let hop = null; // { t, rolig }
+    function hopp() {
+      if (id !== 'enceladus' || tilstand !== 'står' || hop || drej || flyvning) return;
+      hop = { t: 0, rolig: ROLIG, fase: ROLIG ? 'ud' : 'luft' };
+      fase(TEKST_M.sted(ST.navn), TEKST_M.hopper);
+      if (ROLIG) { tæppe.style.transition = `opacity ${TON}s ease`; tæppe.style.opacity = '1'; }
+      visTilstand();
+    }
+    function sætØjeHøjde(m) {
+      const dy = m / 1000 - kamera.position.y;
+      kamera.position.y += dy;
+      orbit.target.y += dy;
+      kamM.y = kamera.position.y;
+    }
+    function kørHop(dt) {
+      hop.t += dt;
+      if (!hop.rolig) {
+        const t = Math.min(hop.t, HOP.tid);
+        sætØjeHøjde(ØJE + HOP.fart * t - 0.5 * MÅ.g * t * t);
+        if (hop.t >= HOP.tid) landet();
+        return;
+      }
+      // ROLIG: toning til toppen, vent, toning ned
+      if (hop.fase === 'ud' && hop.t > TON + 0.05) { sætØjeHøjde(ØJE + HOP.højde); hop.fase = 'top'; hop.t = 0; tæppe.style.opacity = '0'; }
+      else if (hop.fase === 'top' && hop.t > 5) { hop.fase = 'ned'; hop.t = 0; tæppe.style.opacity = '1'; }
+      else if (hop.fase === 'ned' && hop.t > TON + 0.05) { landet(); requestAnimationFrame(() => { if (aktiv) tæppe.style.opacity = '0'; }); }
+    }
+    function landet() {
+      sætØjeHøjde(ØJE);
+      hop = null;
+      fase(TEKST_M.sted(ST.navn), TEKST_M.landet);
+      visTilstand();
+    }
+    function stopHop() { if (hop) { const r = hop.rolig; hop = null; sætØjeHøjde(ØJE); if (r) tæppe.style.opacity = '0'; } }
+    // Dobbelttryk (to tryk inden for 0,35 s og 30 px uden at trække) og mellemrum
+    let sidsteTryk = null;
+    let trykNed = null;
+    const vedTrykNed = (h) => { trykNed = { x: h.clientX, y: h.clientY, t: performance.now() }; };
+    const vedTrykOp = (h) => {
+      if (!trykNed || Math.hypot(h.clientX - trykNed.x, h.clientY - trykNed.y) > 10 || performance.now() - trykNed.t > 300) { trykNed = null; return; }
+      const nu = { x: h.clientX, y: h.clientY, t: performance.now() };
+      if (sidsteTryk && nu.t - sidsteTryk.t < 350 && Math.hypot(nu.x - sidsteTryk.x, nu.y - sidsteTryk.y) < 30) { sidsteTryk = null; hopp(); }
+      else sidsteTryk = nu;
+      trykNed = null;
+    };
+    const vedTast = (h) => {
+      if (h.key !== ' ' || h.repeat || !aktiv || location.hash !== '#solsystem') return;
+      if (h.target.closest?.('input, textarea, button, select, [contenteditable]')) return;
+      if (id !== 'enceladus' || tilstand !== 'står') return;
+      h.preventDefault();
+      hopp();
+    };
+
+    // ---------- Puslespillet (Europa) ----------
     let pusleHøjde = 40;
     function pusleTop() {
       // Så højt, at billedet fylder scenen (telefonen) eller er højst ca. 760 px bredt (tablet og pc)
@@ -460,7 +696,7 @@ export default {
     let pusleBlik = null; // blikket på isen, før kameraet steg op
     let labFærdig = false; // kortet "Puslespillet ✓" er vist (laboratoriet)
     function pusleOp(færdig) {
-      if (tilstand !== 'står') return;
+      if (tilstand !== 'står' || id !== 'europa') return;
       pusleBlik = nuBlik();
       tilstand = 'pusleOp';
       skarpVagt.slip();
@@ -473,7 +709,7 @@ export default {
       flyv(vejPusle({ kompas: pusleBlik[0], vinkel: pusleBlik[1], hTop: pusleHøjde }), FLYV_TID.pusle, { færdig: () => {
         tilstand = 'pusle';
         pusle.vis(true);
-        fase(TEKST.sted(ST.navn), TEKST.pusle);
+        fase(TEKST_M.sted(ST.navn), TEKST_M.pusle);
         visTilstand();
         færdig?.();
       } });
@@ -516,21 +752,32 @@ export default {
       if (x < -margen || y < -margen || x > v.width + margen || y > v.height + margen) return null;
       return [x, y, v];
     }
-    const lokal = (v, ud) => ud.set(v[0], v[2], -v[1]); // fra [øst, nord, op] til verden
-    const tilJ = lokal(jupiterSet(ST).retning, new THREE.Vector3());
-    // Jupiters top i verden (skiltet står over den): lodret op fra midten, vinkelret på retningen mod Jupiter
-    const jupOp = Y.clone().addScaledVector(tilJ, -tilJ.y).normalize();
+    // Planetens top i verden (skiltet står over den): lodret op fra midten, vinkelret på retningen mod planeten
     function jupiterTop(v) {
       return v.copy(kamera.position).addScaledVector(tilJ, 300).addScaledVector(jupOp, 300 * Math.tan((JUP_R + 0.5) * GRAD));
     }
-    const jupVenstre = new THREE.Vector3().crossVectors(Y, tilJ).normalize();
     const jupiterKant = (v) => v.copy(kamera.position).addScaledVector(tilJ, 300).addScaledVector(jupVenstre, 300 * Math.tan(JUP_R * GRAD));
+    // Fontænerne (skiltet i trin 3): et punkt ca. 0,35 km over revnens midte dér, hvor blikket rammer den (revnen er her
+    // en ret linje gennem midte i retningen revne.retning)
+    const fontænePunkt = (v) => {
+      const r = data?.revne;
+      if (!r) return v.set(0, 0.35, -1).sub(off).multiplyScalar(k);
+      const [kompas] = nuBlik();
+      const bx = Math.sin(kompas * GRAD), by = Math.cos(kompas * GRAD);
+      const lx = Math.sin(r.retning * GRAD), ly = Math.cos(r.retning * GRAD);
+      const mx = r.midte[0] / 1000, my = r.midte[1] / 1000;
+      // stedet + t·b = midte + u·l (km, øst og nord)
+      const det = bx * -ly - by * -lx;
+      let t = Math.abs(det) > 1e-3 ? (mx * -ly - my * -lx) / det : Math.hypot(mx, my);
+      t = klem(t, 0.6, 6);
+      return v.set(bx * t, 0.35, -by * t).sub(off).multiplyScalar(k);
+    };
     let modJupiterT = 0;
     function opdaterScenen(dt) {
       // Ringen og dens knap (kun i kredsløb, når stedet vender mod kameraet)
       const iKredsløb = tilstand === 'kredsløb';
       let ringA = 0;
-      if (iKredsløb && vist) {
+      if (iKredsløb && vist && klode) {
         const D = kamM.distanceTo(midt);
         const s = synsfelt();
         const r = klem((30 * (D - Rc())) / (s.f * Rc()), 0.02, 0.14);
@@ -545,16 +792,17 @@ export default {
         }
       } else {
         ringKnap.hidden = true;
-        klode.ring(0.05, flyvning && tilstand === 'ned' ? Math.max(0, 1 - flyvning.t * 4) : 0, tid);
+        klode?.ring(0.05, flyvning && tilstand === 'ned' ? Math.max(0, 1 - flyvning.t * 4) : 0, tid);
       }
-      // Højden under flyvningerne (øverst i midten)
-      const flyver = Boolean(flyvning) && højdeNu > 0.004;
+      // Højden under flyvningerne og hoppet (øverst i midten)
+      const hopH = hop && !hop.rolig ? kamera.position.y * 1000 : 0;
+      const flyver = (Boolean(flyvning) && højdeNu > 0.004) || hopH > 4;
       if (flyver) {
-        const t = TEKST.højde(højdeNu);
+        const t = TEKST_M.højde(flyvning ? højdeNu : hopH / 1000);
         if (højdeSkilt.textContent !== t) højdeSkilt.textContent = t;
       }
       if (højdeSkilt.hidden === flyver) højdeSkilt.hidden = !flyver;
-      // Navnene (Jupiter og Solen), mens man står (kun i laboratoriet med "Navne", turen har sine egne skilte)
+      // Navnene (planeten og Solen), mens man står (kun i laboratoriet med "Navne", turen har sine egne skilte)
       const navne = tilstand === 'står' && !drej && navneTil() && !kørerForløb() && land;
       const ps = [navne ? påSkærm(jupiterKant(jupTop)) : null, navne && land.solSynlig > 0.5 ? påSkærm(tP.copy(land.sol).multiplyScalar(300).add(kamera.position)) : null];
       navneSkilte.forEach((el, i) => {
@@ -562,7 +810,7 @@ export default {
         if (el.hidden !== !p) el.hidden = !p;
         if (p) Object.assign(el.style, { left: `${p[0]}px`, top: `${p[1] - (i === 1 ? 12 : 0)}px` });
       });
-      // "Jupiter ›": når Jupiter har været helt uden for billedet et øjeblik, mens man står
+      // "Jupiter ›" ("Saturn ›"): når planeten har været helt uden for billedet et øjeblik, mens man står
       if (tilstand === 'står' && !drej && landetT > 3) {
         const p = påSkærm(tP.copy(kamera.position).addScaledVector(tilJ, 300), 40);
         modJupiterT = p ? 0 : modJupiterT + dt;
@@ -572,7 +820,7 @@ export default {
       if (vis) {
         const [kompas] = nuBlik();
         const venstre = ((((JUP.kompas - kompas) % 360) + 540) % 360) - 180 < 0;
-        const t = venstre ? `‹ ${TEKST.modJupiter}` : `${TEKST.modJupiter} ›`;
+        const t = venstre ? `‹ ${TEKST_M.modJupiter}` : `${TEKST_M.modJupiter} ›`;
         if (modJupiter.textContent !== t) { modJupiter.textContent = t; modJupiter.classList.toggle('venstre', venstre); }
       }
     }
@@ -581,12 +829,13 @@ export default {
     const styring = [];
     let tidsSkyder = null;
     let sidstTilstand = null;
+    let fontæneKontakt = true;
     function solenBagJupiter() {
       if (!land) return;
-      land.tid = formørkelsenStarter(ST) - 0.25; // ca. 3,8° før Solen rører Jupiter
+      land.tid = formørkelsenStarter(ST) - 0.25; // ca. 3,8° før Solen rører planeten
       tidsSkyder?.sæt?.(land.tid);
       tiden('spil');
-      fase(TEKST.sted(ST.navn), TEKST.formørkelse);
+      fase(TEKST_M.sted(ST.navn), TEKST_M.formørkelse);
     }
     function knap1() {
       if (tilstand === 'kredsløb') land1();
@@ -594,30 +843,39 @@ export default {
       else if (tilstand === 'pusle') pusleNed();
     }
     function visTilstand() {
-      skærm.classList.toggle('maane-flyver', tilstand === 'ned' || (tilstand === 'står' && landetT >= 0 && landetT < 2.2));
-      if (tilstand === sidstTilstand) return;
-      sidstTilstand = tilstand;
-      const t1 = tilstand === 'kredsløb' || tilstand === 'ned' ? KNAP.land : tilstand === 'pusle' || tilstand === 'pusleOp' || tilstand === 'pusleNed' ? KNAP.ned : KNAP.op;
-      tidsSkyder = { skyder: true, navn: KNAP.klokke, min: 0, max: 24, trin: 0.02, værdi: land?.tid ?? ST.klokke, vis: klokken, ændring: (t) => { if (land) land.tid = t; } };
+      skærm.classList.toggle('maane-flyver', tilstand === 'ned' || tilstand === 'rejse' || (tilstand === 'står' && landetT >= 0 && landetT < 2.2));
+      const nøgle = `${id}|${tilstand}`;
+      if (nøgle === sidstTilstand) return;
+      sidstTilstand = nøgle;
+      const t1 = tilstand === 'kredsløb' || tilstand === 'ned' || tilstand === 'rejse' ? KNAP_M.land : tilstand === 'pusle' || tilstand === 'pusleOp' || tilstand === 'pusleNed' ? KNAP_M.ned : KNAP_M.op;
+      tidsSkyder = { skyder: true, navn: KNAP_M.klokke, min: 0, max: 24, trin: 0.02, værdi: land?.tid ?? ST.klokke, vis: klokken, ændring: (t) => { if (land) land.tid = t; } };
+      const enc = id === 'enceladus';
+      const ingen = () => Boolean(flyvning) || Boolean(rejse) || !vist;
       styring.splice(0, styring.length,
-        { tekst: t1, handling: knap1, deaktiv: () => Boolean(flyvning) || !vist },
-        { tekst: KNAP.pusle, handling: lavPusleLab, deaktiv: () => tilstand !== 'står' || Boolean(drej) },
-        { tekst: KNAP.formørkelse, handling: solenBagJupiter, deaktiv: () => tilstand !== 'står' },
+        { tekst: t1, handling: knap1, deaktiv: ingen },
+        enc
+          ? { tekst: KNAP_M.hop, handling: hopp, deaktiv: () => tilstand !== 'står' || Boolean(hop) || Boolean(drej) }
+          : { tekst: KNAP_M.pusle, handling: lavPusleLab, deaktiv: () => tilstand !== 'står' || Boolean(drej) },
+        { tekst: KNAP_M.formørkelse, handling: solenBagJupiter, deaktiv: () => tilstand !== 'står' },
+        ...Object.keys(MÅNE_KNAP).map((m) => ({ tekst: MÅNE_KNAP[m], handling: () => rejsTil(m), deaktiv: () => m === id || ingen() || kørerForløb() === STÅ_PÅ_MÅNERNE.id })),
         tidsSkyder,
+        ...(enc ? [{ tekst: KNAP_M.fontæner, til: fontæneKontakt, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } }] : []),
         navneKnap(() => {}),
       );
       opdaterKnapper();
-      if (tilstand === 'kredsløb' && vist) fase('Europa', TEKST.kredsløb);
+      if (tilstand === 'kredsløb' && vist) fase(MÅ.navn, TEKST_M.kredsløb);
     }
     // Kun med ?maal: kontakter i måleren, så en måling på tabletten kan skille delene ad
     function måleKontakter() {
       globalThis.atomlabMålerKontakter?.('Stå på månerne', [
         { navn: 'Isklumper og rimfrost', til: true, skift: (til) => land?.nærTest(til) },
         { navn: 'Skarphed 1,0', til: false, skift: (til) => skarpVagt.manuel(til ? 1 : null) },
+        { navn: 'Fontæner og sne', til: true, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } },
       ]);
     }
     function opdaterForklaring() {
-      forklaring(`<p>Klokken på Europa er delt i 24 lige store dele af et døgn, som varer 3,55 af vores døgn. ▶ lader dagen gå (ca. ${GANGE(DAG_TID.spil)} gange hurtigere end i virkeligheden).</p>`);
+      const gange = Math.round((DØGN_M * 86400) / DAG_TID.spil / 100) * 100;
+      forklaring(`<p>Klokken på ${MÅ.navn} er delt i 24 lige store dele af et døgn, som varer ${DØGN_M.toFixed(2).replace('.', ',')} af vores døgn. ▶ lader dagen gå (ca. ${gange} gange hurtigere end i virkeligheden).</p>`);
     }
 
     // ---------- Kikkerten (mens man står): rul med musen eller knib med to fingre ----------
@@ -638,25 +896,27 @@ export default {
       const [a, b] = [...fingre.values()];
       return Math.max(10, Math.hypot(a.x - b.x, a.y - b.y));
     };
-    const vedFingerNed = (h) => { fingre.set(h.pointerId, { x: h.clientX, y: h.clientY }); if (fingre.size === 2) knibStart = { d: knibAfstand(), z: kikkert }; };
+    const vedFingerNed = (h) => { fingre.set(h.pointerId, { x: h.clientX, y: h.clientY }); if (fingre.size === 2) knibStart = { d: knibAfstand(), z: kikkert }; vedTrykNed(h); };
     const vedFingerFlyt = (h) => {
       if (!fingre.has(h.pointerId)) return;
       fingre.set(h.pointerId, { x: h.clientX, y: h.clientY });
       if (tilstand === 'står' && fingre.size === 2 && knibStart) zoom((knibStart.z * knibAfstand()) / knibStart.d / kikkert);
     };
-    const vedFingerOp = (h) => { fingre.delete(h.pointerId); if (fingre.size < 2) knibStart = null; };
+    const vedFingerOp = (h) => { const én = fingre.size === 1; fingre.delete(h.pointerId); if (fingre.size < 2) knibStart = null; if (én && h.type === 'pointerup') vedTrykOp(h); };
     const lærred = verden.renderer.domElement;
     lærred.addEventListener('wheel', vedHjul, { passive: false });
     lærred.addEventListener('pointerdown', vedFingerNed);
     addEventListener('pointermove', vedFingerFlyt);
     addEventListener('pointerup', vedFingerOp);
     addEventListener('pointercancel', vedFingerOp);
+    addEventListener('keydown', vedTast);
 
-    // ---------- Turen "Stå på månerne" (L2: trin 1-2 på Europa) ----------
+    // ---------- Turen "Stå på månerne" (L2: trin 1-2 på Europa, L3: trin 3-4 på Enceladus) ----------
     const kører = () => kørerForløb() === STÅ_PÅ_MÅNERNE.id;
     let trinNu = null;
     let ventVink = 0;
     let tilLab = false;
+    let baneStart = null; // land.dage, da ⏩ blev trykket i trin 4
     function gåTil(mål) {
       // En knap med data-gaa: gaa.js' lytter på hele siden tager den (som Land med Huygens)
       const b = document.createElement('button');
@@ -666,6 +926,16 @@ export default {
       b.click();
       b.remove();
     }
+    // Stå på stedet nu (uden flyvning, fx efter "‹" til et trin, der begynder stående), eller så snart landskabet er klar
+    function ståNu(færdig) {
+      if (tilstand !== 'kredsløb' || !land) return;
+      if (!klar) { efterKlar = () => ståNu(færdig); return; }
+      const [kompas, vinkel] = startBlik();
+      qFra(kompas, vinkel, kamQ);
+      påIsen();
+      landetT = 3;
+      færdig?.();
+    }
     const FL_DEL = {
       trin: {
         land: {
@@ -673,22 +943,25 @@ export default {
             trinNu = 'land';
             ventVink = 10;
             pusle.vis(false);
+            if (id !== 'europa') { rejsTil('europa'); return; }
             if (tilstand === 'kredsløb') { if (!flyttet) tilKredsløb(); }
             else if (tilstand === 'står' || tilstand.startsWith('pusle')) op1();
           },
           knapper: [],
           // Billedet først (stilguiden A6): Så kommer ca. 2 s efter, at kameraet står på isen
-          færdig: () => tilstand === 'står' && landetT >= 2.2,
-          visMig: () => { if (tilstand === 'kredsløb') land1(); else if (flyvning && !flyvning.op && !flyvning.rolig) flyvning.T = Math.min(flyvning.T, 3); },
-          skilte: () => (tilstand === 'står' ? [{ tekst: TEKST.jupiter, punkt: (v) => jupiterTop(v), når: 'så' }] : []),
+          færdig: () => id === 'europa' && tilstand === 'står' && landetT >= 2.2,
+          visMig: () => { if (tilstand === 'kredsløb' && id === 'europa') land1(); else if (flyvning && !flyvning.op && !flyvning.rolig) flyvning.T = Math.min(flyvning.T, 3); },
+          skilte: () => (tilstand === 'står' && id === 'europa' ? [{ tekst: TEKST_M.jupiter, punkt: (v) => jupiterTop(v), når: 'så' }] : []),
         },
         pusle: {
           start: () => {
             trinNu = 'pusle';
             ventVink = 12;
+            bane.vis(false);
+            if (id !== 'europa') { rejsTil('europa', () => ståNu(() => pusleOp())); return; }
             if (tilstand === 'står') pusleOp();
             else if (tilstand === 'pusle') { pusle.nulstil(); pusle.vis(true); }
-            else if (tilstand === 'kredsløb') { tilstand = 'står'; påIsen(); pusleOp(); }
+            else if (tilstand === 'kredsløb') ståNu(() => pusleOp());
           },
           knapper: [],
           mærke: 'Puslespillet',
@@ -699,6 +972,42 @@ export default {
             else if (tilstand === 'pusle') pusle.løs();
             else if (flyvning) flyvning.færdig = ((f) => () => { f?.(); pusle.løs(); })(flyvning.færdig);
           },
+        },
+        revne: {
+          start: () => {
+            trinNu = 'revne';
+            ventVink = 12;
+            bane.vis(false);
+            pusle.vis(false);
+            if (id !== 'enceladus') rejsTil('enceladus');
+            else if (tilstand === 'står') op1();
+            else if (tilstand === 'kredsløb' && !flyttet) tilKredsløb();
+          },
+          knapper: [],
+          færdig: () => id === 'enceladus' && tilstand === 'står' && landetT >= 2.2,
+          visMig: () => {
+            if (tilstand === 'kredsløb' && id === 'enceladus') land1();
+            else if (rejse) rejse.færdig = () => land1();
+            else if (flyvning && !flyvning.op && !flyvning.rolig) flyvning.T = Math.min(flyvning.T, 3);
+          },
+          skilte: () => (tilstand === 'står' && id === 'enceladus' ? [
+            { tekst: TEKST_M.jupiter, punkt: (v) => jupiterTop(v), når: 'så' },
+            { tekst: TEKST_M.fontæner, punkt: (v) => fontænePunkt(v), når: 'så' },
+          ] : []),
+        },
+        banen: {
+          start: () => {
+            trinNu = 'banen';
+            ventVink = 12;
+            baneStart = null;
+            pusle.vis(false);
+            if (id !== 'enceladus') { rejsTil('enceladus', () => ståNu()); return; }
+            if (tilstand === 'kredsløb') ståNu();
+          },
+          knapper: [],
+          // En hel omgang med tiden gående (et døgn på Enceladus er næsten præcis ét omløb)
+          færdig: () => baneStart !== null && land && land.dage - baneStart >= 1,
+          visMig: () => { tiden('hurtig'); },
         },
       },
       slutTekst: () => STÅ_PÅ_MÅNERNE.slut,
@@ -729,7 +1038,8 @@ export default {
       if (!aktiv) return;
       startForløb(STÅ_PÅ_MÅNERNE, FL_DEL);
     }
-    if (tagVentForløb([STÅ_PÅ_MÅNERNE.id]) || starterSelv(STÅ_PÅ_MÅNERNE)) requestAnimationFrame(() => requestAnimationFrame(startTur));
+    // Turen starter selv første gang, men ikke, når man er kommet fra knappen ved Enceladus (så starter man dér)
+    if (tagVentForløb([STÅ_PÅ_MÅNERNE.id]) || (startMåne === 'europa' && starterSelv(STÅ_PÅ_MÅNERNE))) requestAnimationFrame(() => requestAnimationFrame(startTur));
 
     // ---------- Hvert billede (også under pause) ----------
     const qPol = new THREE.Quaternion();
@@ -740,6 +1050,7 @@ export default {
     function hvertBillede(dt) {
       if (!aktiv) return;
       tid += dt;
+      tidKører = opdaterT >= 0 && tid - opdaterT < 0.25;
       if (!startet) {
         startet = true;
         verden.målAfstand = null;
@@ -754,7 +1065,7 @@ export default {
         tilKredsløb();
       }
       dækHul();
-      if (land && !klar) forbered();
+      if (land && !klar && (!rejse || rejse.fase === 'venter')) forbered();
       // Tæppet toner ud, når kloden er hentet
       if (!vist && kortHentet && land) {
         vist = true;
@@ -768,7 +1079,8 @@ export default {
         });
       }
       // Kameraet
-      if (flyvning) kørFlyvning(dt);
+      if (rejse) kørRejse(dt);
+      else if (flyvning) kørFlyvning(dt);
       else if (tilstand === 'kredsløb') følgKredsløb();
       else if (drej) {
         drej.t = klem(drej.t + dt / 0.8);
@@ -776,6 +1088,7 @@ export default {
         sætBlik(drej.k0 + drej.dk * e, drej.v0 + drej.dv * e);
         if (drej.t >= 1) { drej = null; orbit.enabled = true; }
       } else if (tilstand === 'står') { kamM.copy(kamera.position); kamQ.copy(kamera.quaternion); }
+      if (hop && tilstand === 'står') kørHop(dt);
       if (tilstand === 'står' && landetT >= 0) {
         landetT += dt;
         if (landetT > 2.2 && landetT - dt <= 2.2) visTilstand();
@@ -794,38 +1107,63 @@ export default {
       if (kører() && trinNu === 'pusle' && tilstand === 'pusle' && pusle.fase === 'billede' && forløbFase() !== 'gæt') pusle.start();
       // "Det så du": kameraet sænker sig ned på isen igen bag kortet (drejebogens afsnit 6, trin 2: "Bagefter")
       if (kører() && forløbFase() === 'slut' && tilstand === 'pusle') pusleNed();
+      // Trin 4: Omgangen tælles fra, når tiden går hurtigt (⏩)
+      if (kører() && trinNu === 'banen' && baneStart === null && tidKører && tempo === 'hurtig' && land && forløbFase() !== 'gæt') baneStart = land.dage;
       // Lyset, himlen og stjernerne
       if (land) {
         if (tilstand === 'står' && !drej) skarpVagt.opdater();
         const h = Math.max(ØJE_KM, højdeAf(kamM));
-        const w = tilstand === 'kredsløb' ? 1 : glat(klem((Math.log(h) - Math.log(3)) / (Math.log(400) - Math.log(3))));
+        const lille = RK / 1560.8;
+        const w = tilstand === 'kredsløb' || tilstand === 'rejse' ? 1 : glat(klem((Math.log(h) - Math.log(3 * lille)) / (Math.log(400 * lille) - Math.log(3 * lille))));
         const eks = land.eksponering() * (1 - w) + EKS_KREDSLØB * w;
         verden.renderer.toneMappingExposure = eks;
         midtFraKam.copy(midt).sub(kamM);
         land.opdater(kamera, eks, kamProxy, midtFraKam);
-        klode.lys(land.sol, land.solLys, land.jupLys);
-        // Stjernerne: himlens nordpol står over den nordlige horisont i en vinkel lig med bredden, og himlen drejer om den
+        klode.lys(land.sol, land.solLys, land.jupLys, land.jupFarve);
+        klode.visKappe(!land.gruppe.visible);
+        // Stjernerne: himlens pol står over horisonten i en vinkel lig med bredden, og himlen drejer om den
         const b = ST.bredde * GRAD;
         polRet.set(0, Math.sin(b), -Math.cos(b));
         qPol.setFromUnitVectors(Y, polRet);
         qDrej.setFromAxisAngle(Y, -(land.tid / 24) * Math.PI * 2);
         drejHimmel(qPol.multiply(qDrej));
+        // Fontænerne og sneen (Enceladus): slukket, mens man gætter i trin 3 (svaret må ikke ses)
+        if (fontæner) {
+          const styrke = fontæneStyrke(middelAnomali(land.dage * 24));
+          fontæner.vis = fontæneKontakt && !(kører() && trinNu === 'revne' && forløbFase() === 'gæt');
+          const f = (verden.renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2))) * kamera.zoom;
+          fontæner.opdater({
+            tid, kamera, sol: land.sol, solH: Math.asin(klem(land.sol.y, -1, 1)), lys: (land.solLys / 3.2) * 2.2,
+            styrke, højde: h, px: f * k, kamM, k,
+          });
+          // Banetegningen: i trin 4 efter gættet, og i laboratoriet, mens tiden går, og man står
+          const visBane = tilstand === 'står' && (kører() ? trinNu === 'banen' && forløbFase() !== 'gæt' && forløbFase() !== 'slut' : tidKører);
+          bane.vis(visBane);
+          if (visBane) bane.sæt(middelAnomali(land.dage * 24) % (Math.PI * 2), styrke);
+        }
       }
       if (vist) opdaterScenen(dt);
       // Vinkene, mens trinet venter
       if (kører() && forløbVenter() && ventVink > 0 && (ventVink -= dt) <= 0) {
-        if (trinNu === 'land' && tilstand === 'kredsløb') forløbVink(STÅ_PÅ_MÅNERNE.vink.land);
+        if ((trinNu === 'land' || trinNu === 'revne') && tilstand === 'kredsløb') forløbVink(STÅ_PÅ_MÅNERNE.vink.land);
         else if (trinNu === 'pusle' && pusle.fase === 'spil') forløbVink(STÅ_PÅ_MÅNERNE.vink.pusle);
+        else if (trinNu === 'banen' && baneStart === null) forløbVink(STÅ_PÅ_MÅNERNE.vink.banen);
       }
     }
 
+    sætMåne(startMåne);
+    skrivNavne();
+
     return {
       styring,
-      hurtig: `ca. ${GANGE(DAG_TID.hurtig)} gange hurtigere end i virkeligheden`,
+      hurtig: 'mange tusind gange hurtigere end i virkeligheden',
       tempo(t) { tempo = t; },
+      // Panelets side følger månen (js/faenomenskaerm.js)
+      side: () => ({ nøgle: id, side: PM.side, tal: PM.tal }),
       altid: hvertBillede,
       // Kaldes kun, når tiden går: dagen går (et døgn på DAG_TID sekunder)
       opdater(dt) {
+        opdaterT = tid;
         if (!land) return;
         land.tid += (dt * 24) / (tempo === 'hurtig' ? DAG_TID.hurtig : DAG_TID.spil);
         tidsSkyder?.sæt?.(land.tid);
@@ -841,6 +1179,7 @@ export default {
         modJupiter.remove();
         navneLag.remove();
         pusle.stop();
+        bane.stop();
         skærm.classList.remove('maane-flyver');
         skarpVagt.slip();
         globalThis.atomlabMålerKontakter?.('', null);
@@ -850,6 +1189,7 @@ export default {
         removeEventListener('pointermove', vedFingerFlyt);
         removeEventListener('pointerup', vedFingerOp);
         removeEventListener('pointercancel', vedFingerOp);
+        removeEventListener('keydown', vedTast);
         if (startet) {
           Object.assign(orbit, { minDistance: gemt.min, maxDistance: gemt.max, enableZoom: gemt.zoom, rotateSpeed: gemt.drej, autoRotate: gemt.auto, enabled: true });
           orbit.minPolarAngle = gemt.polMin;
@@ -862,12 +1202,8 @@ export default {
           if (verden.glød) verden.glød.enabled = gemt.glød;
         }
         drejHimmel(null);
-        if (land) {
-          land.frigiv();
-          land.stop();
-          gruppe.remove(land.himmelGruppe);
-        }
-        klode.stop();
+        fjernMåne();
+        aktivMåne = 'europa';
         fase(null);
         forklaring('');
       },
@@ -875,10 +1211,13 @@ export default {
       test: {
         ...forløbTest(),
         start: startTur,
+        måne: () => id,
+        // Hentningen indefra (til at finde fejl): lagene hentet, shaderne, køen, isverdenen klar, klodens kort
+        indre: () => ({ hentet, shadere, læg: lægKø ? lægKø.teksturer.length : null, landKlar: land?.klar ?? null, kortHentet, rejse: rejse?.fase ?? null }),
         tilstand: () => tilstand,
         vist: () => vist,
         klar: () => klar,
-        stillet: () => tilstand === 'står' && !flyvning,
+        stillet: () => tilstand === 'står' && !flyvning && !hop,
         land: () => (land && land.klar ? land.test() : null),
         kamera: () => {
           fwd.set(0, 0, -1).applyQuaternion(kamera.quaternion);
@@ -889,15 +1228,23 @@ export default {
           };
         },
         // Landskabet vises, ringen og dens knap, og højden
-        scenen: () => ({ landskab: Boolean(land?.gruppe.visible), ring: !ringKnap.hidden, højde: højdeSkilt.hidden ? null : højdeSkilt.textContent, modJupiter: !modJupiter.hidden, navne: navneSkilte.map((e) => !e.hidden), flyver: Boolean(flyvning) }),
-        // Står Jupiters midte inden for hullet mellem panelerne?
+        scenen: () => ({ landskab: Boolean(land?.gruppe.visible), ring: !ringKnap.hidden, højde: højdeSkilt.hidden ? null : højdeSkilt.textContent, modJupiter: !modJupiter.hidden, navne: navneSkilte.map((e) => !e.hidden), flyver: Boolean(flyvning), rejse: rejse?.fase ?? null, kappe: klode ? !land?.gruppe.visible : null }),
+        // Står planetens midte inden for hullet mellem panelerne?
         jupiterSes: () => Boolean(påSkærm(tP.copy(kamera.position).addScaledVector(tilJ, 300))),
         ringPå: () => { const r = ringKnap.getBoundingClientRect(); return ringKnap.hidden ? null : [r.left + r.width / 2, r.top + r.height / 2, r.width]; },
         land1, op1, trykRing, pusleOp: lavPusleLab, pusleNed,
-        // Gør den igangværende flyvning færdig
-        hop: () => { if (flyvning) flyvning.T = 1e-6; },
+        rejsTil: (m) => rejsTil(m),
+        // Gør den igangværende flyvning (eller rejse) færdig
+        hop: () => { if (flyvning) flyvning.T = 1e-6; if (rejse && rejse.fase === 'væk') rejse.t = 1e3; if (rejse && rejse.fase === 'mod') rejse.t = 1e3; },
         // Stil flyvningen ned på et bestemt sted (0-1) og hold den dér (til billeder af nedstigningen)
         flyvTil: (s) => { if (tilstand === 'kredsløb') land1(); if (flyvning) { flyvning.t = s; flyvning.T = 1e9; } },
+        // Hoppet: start det, og (til billeder) stil det på t sekunder
+        hopp: () => { hopp(); return Boolean(hop); },
+        hopTil: (t) => { if (!hop) hopp(); if (hop && !hop.rolig) hop.t = t; return kamera.position.y * 1000; },
+        hopNu: () => (hop ? { t: hop.t, højde: kamera.position.y * 1000 } : null),
+        fontæner: () => fontæner?.test() ?? null,
+        fontænerTil: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; },
+        bane: () => bane.test(),
         pusle: () => pusle.test(),
         pusleFlyt: (nr, x, y) => pusle.flytTil(nr, x, y),
         pusleSkærm: (nr) => pusle.påSkærm(nr),

@@ -1,6 +1,6 @@
 # Koden: Stå på månerne (spor Måner, L1-L5)
 
-*Lavet i L1 (6. december 2026) og L2 (6.-7. december 2026: kredsløbet, landingen, puslespillet og turen). Drejebogen er [docs/drejebog-maaner-landing.md](../drejebog-maaner-landing.md). Stå på Mars står i [staa-paa-mars.md](staa-paa-mars.md).*
+*Lavet i L1 (6. december 2026), L2 (6.-7. december 2026: kredsløbet, landingen, puslespillet og turen) og L3 (7. december 2026: Enceladus, se afsnittet nedenfor). Drejebogen er [docs/drejebog-maaner-landing.md](../drejebog-maaner-landing.md). Stå på Mars står i [staa-paa-mars.md](staa-paa-mars.md).*
 
 ## Filerne
 - `js/maaner/staamaaner.js`: fænomenet "Stå på månerne" (id `staamaaner`, ikon 🧍). Det står under Saturn ("Forsøg") efter "Land med Huygens" (`js/solsystem.js` og `FÆNOMEN_IDER` i `js/data/faenomener.js`, drejebogens afsnit 18, svar 2), og "🧍 Stå på Europa ›" ved Europa i `js/data/sider/jupiter.js` og vejen "Stå på Europa ›" i "Under isen" åbner det.
@@ -29,6 +29,21 @@
 - `js/solsystem/landskab-kerne.js`: den fælles motor med Stå på Mars (se nedenfor).
 - `billeder/solsystem/lav_isverden.py` laver lagene i `billeder/solsystem/maaner-landskab/` (kilder og licens står i `KILDER.md`), og `lav_pusle.py` laver `europa-pusle.jpg` (et udsnit af E6ESBRTPLN01 i mosaikkens egne punkter) og skriver dets kanter ud til `PUSLE`.
 - `tests/maaner-staa.mjs` er testen. `tests/vaerktoejer/maane-kig.mjs` tager prøvebilleder med fuld grafik (til wow-runden).
+
+## Enceladus (L3)
+- **Flere måner i ét fænomen:** `staamaaner.js` har alt, der hører til én måne, i variabler, som `sætMåne(id)` sætter (stedet, månen, planeten, kloden, isverdenen, fontænerne og en egen billedejer) og `fjernMåne()` fjerner og frigiver (`frigivBilleder(ejer)`, også i `stop()`). Teksterne, knapperne, siden og tallene pr. måne står i `PÅ_MÅNEN` (`js/data/maaner/staamaaner.js`).
+  - **Rejsen** (`'rejse'`, `rejsTil(id)`): fra kredsløb (eller op fra isen først) trækker kameraet sig væk (`REJSE_TID.væk` 1,6 s), tæppet toner ind, månen skiftes bag tæppet, og når den nye klodes kort og landskab er hentet, flyver kameraet ind (`REJSE_TID.mod` 2,4 s). Med `ROLIG` kun toningen. Bjælken har "Europa" og "Enceladus" (den, man er ved, er grå, og de er grå under turen).
+  - **Knappen ved Enceladus** (`js/data/sider/saturn.js`): `data-gaa="solsystem:staamaaner"` og `data-maane="enceladus"`. En lytter i `staamaaner.js` (capture, på hele siden) husker `data-maane`, før fænomenet vælges, og `lav()` starter dér. Så starter turen ikke selv.
+  - **Panelets side følger månen:** Fænomenets `side()` giver `{ nøgle, side, tal }`, og `js/faenomenskaerm.js` bruger den i `sideNu()` og i nøglen i `visSted()` (to linjer, L3). Undertitlen er en getter.
+- **Himlen** (`js/data/maaner/staamaaner.js`): `MÅNER` (radius, afstand, omløb, tyngde, planet og Solens deklination: Europa 0, Enceladus −8,8° i december 2026) og `PLANETER` (Jupiter og Saturn). `planetSet` (før `jupiterSet`, som stadig findes), `planetFase`, `døgnPå(m)` og `solBredde(m)`. Stedet: `STEDER.enceladus` (73,1627° S, 21,9212° Ø, `klokke` 10, `blik` 350, `vinkel` 2) og `KREDSLØB_PÅ.enceladus` (35° S, 15° Ø, Saturn bag kameraet).
+- **Isverdenen** (`isverden.js`) er fælles: `MÅNE_LYS` pr. måne (nettets rækkevidde, planetens albedo og farve, isens lysstyrke `is`, lyset fra isen omkring `omkring` og `eksSkala`), `fragment(sne)` med `#define SNE` (hvid sne, blåt i skyggerne, få runde klumper) og `lavEksponering(m)`. Europas shader og tal er uændrede.
+  - **Saturn:** `lavGasplanet` med `ringTekstur` (ringenes skygge på Saturn). **Ringstregen** (`RINGSTREG_FRAGMENT`) og **ringskæret** på natsiden (`SKÆR_FRAGMENT`) tegnes på flader, der står 1,15 radier foran Saturn (gjort mindre, så de dækker de samme vinkler), og hver pixel regner selv strålen mod ringene og planeten. Stregens dækning regnes i pixlens vinkel mod ringenes plan (`fwidth(dn)`), så en ellipse på ca. 2 pixel er glat. Se erfaringerne om dybdebufferen.
+- **Kloden** (`maaneklode.js`): `MÅNE_KLODE` pr. måne (`kortSkala`: Europa 2,46, Enceladus 2,29, isens lysstyrke og kappen). Kuglen er delt i to net: **kappen** under landskabet (Europa 75 km, Enceladus 48 km fra stedet), som skjules, mens landskabet vises (`visKappe`), for revnen er dybere end `SÆNK`.
+- **Fontænerne** (`js/maaner/fontaener-naer.js`, `lavFontæner`): søjler (flader, der vender mod kameraet, 6 km høje, 60 m brede forneden og 0,11 bredere pr. km), et gardin langs revnen (0,9 km højt, pletvis), korn (gnister i strålerne, `ANTAL.korn` 6.000 / 2.500 på tablet / 600 i tests) og sne i en kasse om kameraet (3.000 / 1.000 / 300). Fra kredsløb søjler op til 250 km fra alle fire revner (over 40 km oppe). Lyset: Henyey-Greenstein (g 0,62), skyggen i revnen (`uSkyggeH` efter Solens højde) og Enceladus' skygge efter solnedgang. Styrken følger banen (`fontæneStyrke(middelAnomali(klokke))`, 0,25-1, kraftigst ved ankomsten). Kontakten "Fontæner" og målerens "Fontæner og sne". Slukket, mens man gætter i trin 3.
+- **Hoppet** (`hopp()`, dobbelttryk, mellemrum eller "⤒ Hop"): lodret med `HOP.fart` (2,97 m/s) og Enceladus' tyngde, ca. 39 m og 52 s. Man kan dreje hovedet imens. Med `ROLIG` en toning op, 5 s og en toning ned.
+- **Banetegningen** (`js/maaner/banetegning.js`, `.maane-bane` i style.css): øverst i midten, i trin 4 efter gættet og i laboratoriet, mens tiden går. Banen er tegnet med e = 0,5 (står under tegningen).
+- **Turen** trin 3 (`revne`: rejsen, kredsløbet, gættet, landingen og skiltene ved Saturn og fontænerne) og trin 4 (`banen`: ⏩ og en hel omgang, `baneStart`). `DAG_TIDER.enceladus`: ▶ 240 s og ⏩ 20 s pr. døgn.
+- **Lagene:** `billeder/solsystem/lav_enceladus.py` (fotoklinometri med Solen fra syd, revnens model, isblokke, fontænernes kilder `fontæner` og `revne`). Se konstanterne nedenfor.
 
 ## Den fælles motor (`landskab-kerne.js`)
 Den blev trukket ud af `landskab.js` i L1, mens Mars var uændret (de samme billeder byte for byte, og tablettens tider i `staa-tid.mjs` var ens inden for støjen).
@@ -62,6 +77,8 @@ Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. 
 - `MAKS` 90 km: så langt ud går nettet.
 - Lagenes størrelser (`LAG` i `lav_isverden.py`) står i `europa.json`, og koden læser dem derfra.
 
+- **Enceladus:** `KANT` (1000 m, stedet på voldens top lige ved kanten), `VOLD_S` (1000), `STÅ` (5000 m fra enden) og `AZ_SOL` (195°) i `lav_enceladus.py` hænger sammen med `STEDER.enceladus` (bredde og længde står i `enceladus.json`, og testen tjekker dem) og med startblikket: Laves lagene om, så tjek, at revnen kan ses fra øjenhøjde (kanten må ikke skjule den), og at Saturns underkant står over den anden kant. `klokke` 10 og `BANE_KLOKKE` (= stedets klokke) hænger sammen: ved ankomsten er fontænerne kraftigst.
+
 ## Testadgang (`atomlabTest.solsystem.fænomen()`)
 Turens (`forløbTest()`) og desuden:
 | Navn | Hvad den gør |
@@ -79,3 +96,6 @@ Turens (`forløbTest()`) og desuden:
 | `kig(kompas, vinkel, zoom)` | Drejer blikket og stiller kikkerten |
 | `klokke(t)`, `solenBagJupiter()`, `formørkelse()` | Klokken, knappen og klokken, hvor formørkelsen starter |
 | `veje()` | Vejene i "Det så du" |
+| `måne()`, `rejsTil(id)` | Månen nu, og rejsen til en anden måne (L3) |
+| `hopp()`, `hopTil(t)`, `hopNu()` | Hoppet: start det, stil det på t sekunder, og hvor højt man er |
+| `fontæner()`, `fontænerTil(til)`, `bane()` | Fontænerne (antal, stråler, synlig nær/fjern/sne, styrke), slå dem til og fra, og banetegningen (vist, prikken, måleren) |

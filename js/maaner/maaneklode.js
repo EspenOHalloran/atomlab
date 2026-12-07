@@ -1,5 +1,5 @@
-// Kloden til "Stå på månerne" (spor Måner L2, docs/drejebog-maaner-landing.md afsnit 6, trin 1): Europa set fra
-// kredsløb og under flyvningen ned, med den gule ring over Conamara. Den står i stedets egne retninger (1 enhed = 1 km,
+// Kloden til "Stå på månerne" (spor Måner L2 og L3, docs/drejebog-maaner-landing.md afsnit 6, trin 1 og 3): månen set
+// fra kredsløb og under flyvningen ned, med den gule ring over stedet (Conamara på Europa, Damascus Sulcus på Enceladus). Den står i stedets egne retninger (1 enhed = 1 km,
 // x mod øst, y op og z mod syd på stedet, som landskabet i js/maaner/isverden.js), så kloden og landskabet ligger oven i
 // hinanden, og kameraet kan flyve hele vejen fra kredsløb til isen uden at skifte verden.
 //
@@ -7,13 +7,21 @@
 // fra europa-8k.jpg og europa-f3.jpg: korrelation 0,999), samme brune tone i det mørke og samme lys (Solen, Jupiters skær
 // og ingen luft). Så kan man ikke se, hvor landskabet holder op, og kloden tager over (ca. 90 km fra stedet). Kloden står
 // SÆNK under landskabet, så de ikke kæmper om de samme pixel.
+// Enceladus (L3): kortet ganges med 2,29 (kortets middel er 0,436 inden for 60 km af stedet), sneen er hvid med et strejf
+// af blåt, og revnen er 500 m dyb, altså dybere end SÆNK. Derfor har kloden et hul under landskabet (kappen, et net for
+// sig), som skjules, mens landskabet vises.
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { lokalt } from '../data/maaner/staamaaner.js';
 
-const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (lagenes højder er −69 til 121 m)
-const KORT_SKALA = 1.23 * 2; // kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js)
+const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
+// Pr. måne: kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js), isens lysstyrke (som uIs i isverden.js)
+// og kappens vinkel (hullet under landskabet, lidt mindre end nettets rækkevidde)
+const MÅNE_KLODE = {
+  europa: { kortSkala: 1.23 * 2, is: 0.6, kappe: 75 / 1560.8 },
+  enceladus: { kortSkala: 2.29, is: 0.82, kappe: 48 / 252.1 },
+};
 
 const VERTEX = /* glsl */ `
   varying vec3 vP;       // punktet i Europas retninger (x mod 0° længde, y mod 90° Ø, z mod nord)
@@ -27,7 +35,8 @@ const VERTEX = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * v;
   }`;
 
-const FRAGMENT = /* glsl */ `
+const fragment = (sne, kortSkala) => /* glsl */ `
+  ${sne ? '#define SNE' : ''}
   uniform sampler2D tKort;
   uniform float uHarKort, uSrgb;
   uniform vec3 uSol;          // mod Solen (verden)
@@ -35,7 +44,7 @@ const FRAGMENT = /* glsl */ `
   uniform vec4 uJup;          // mod Jupiter (xyz) og Jupiters lys (w)
   uniform vec3 uJupFarve;
   uniform vec3 uSted;         // stedet (Europas retninger)
-  uniform float uRingR, uRingA, uTid;
+  uniform float uRingR, uRingA, uTid, uIs;
   varying vec3 vP;
   varying vec3 vN;
   varying vec3 vVerden;
@@ -53,9 +62,14 @@ const FRAGMENT = /* glsl */ `
       g = texture2D(tKort, vec2(u, v)).r;
       if (uSrgb > 0.5) g = g <= 0.0031308 ? g * 12.92 : 1.055 * pow(g, 1.0 / 2.4) - 0.055; // (kortet var hentet i farver)
     }
-    float rel = ${KORT_SKALA.toFixed(3)} * g;
-    float A = clamp(0.6 * rel, 0.1, 0.92);
+    float rel = ${kortSkala.toFixed(3)} * g;
+    #ifdef SNE
+    float A = clamp(uIs * rel, 0.1, 0.97);
+    vec3 tone = mix(vec3(0.84, 0.9, 0.98), vec3(0.97, 0.98, 1.0), smoothstep(0.8, 1.1, rel));
+    #else
+    float A = clamp(uIs * rel, 0.1, 0.92);
     vec3 tone = mix(vec3(0.80, 0.64, 0.49), vec3(0.95, 0.96, 1.0), smoothstep(0.6, 1.25, rel));
+    #endif
     vec3 c = A * tone;
     vec3 n = normalize(vN);
     float i = max(dot(n, uSol), 0.0);
@@ -68,7 +82,7 @@ const FRAGMENT = /* glsl */ `
     // Den gule ring over Conamara (pulserer blødt, tegnes også på natsiden)
     if (uRingA > 0.0) {
       float vinkel = acos(clamp(dot(p, uSted), -1.0, 1.0));
-      float b = max(fwidth(vinkel) * 1.4, uRingR * 0.06);
+      float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35); // (loft: ved klodens kant springer vinklen)
       float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
       float puls = 0.75 + 0.25 * sin(uTid * 3.0);
       ud = mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);
@@ -76,25 +90,38 @@ const FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(ud, 1.0);
   }`;
 
-// st: stedet (STEDER.europa). R: Europas radius (km). Giver gruppen (i stedets retninger) og det, staamaaner.js styrer.
+// st: stedet (fra STEDER). R: månens radius (km). Giver gruppen (i stedets retninger) og det, staamaaner.js styrer.
 export function lavMåneklode({ st, R }) {
   const seg = TEST_HURTIG ? 64 : LAV_KVALITET ? 112 : 192;
+  const MK = MÅNE_KLODE[st.måne];
   const u = {
     tKort: { value: null }, uHarKort: { value: 0 }, uSrgb: { value: 0 },
     uSol: { value: new THREE.Vector3(1, 0, 0) }, uSolLys: { value: 3.2 },
     uJup: { value: new THREE.Vector4() }, uJupFarve: { value: new THREE.Vector3(1, 0.86, 0.68) },
-    uSted: { value: new THREE.Vector3() }, uRingR: { value: 0.05 }, uRingA: { value: 0 }, uTid: { value: 0 },
+    uSted: { value: new THREE.Vector3() }, uRingR: { value: 0.05 }, uRingA: { value: 0 }, uTid: { value: 0 }, uIs: { value: MK.is },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, fragmentShader: FRAGMENT });
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, fragmentShader: fragment(st.måne === 'enceladus', MK.kortSkala) });
   mat.extensions = { derivatives: true };
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(R - SÆNK, seg, Math.round(seg * 0.6)), mat);
+  // Kuglen delt i to net: kappen (trekanterne inden for MK.kappe fra stedet, under landskabet) og resten
+  const φ = THREE.MathUtils.degToRad(st.bredde), λ = THREE.MathUtils.degToRad(st.længde);
+  u.uSted.value.set(Math.cos(φ) * Math.cos(λ), Math.cos(φ) * Math.sin(λ), Math.sin(φ));
+  const kugle = new THREE.SphereGeometry(R - SÆNK, seg, Math.round(seg * 0.6));
+  const pos = kugle.attributes.position;
+  const ind = kugle.index.array;
+  const cosK = Math.cos(MK.kappe);
+  const inde = (i) => (pos.getX(i) * u.uSted.value.x + pos.getY(i) * u.uSted.value.y + pos.getZ(i) * u.uSted.value.z) / (R - SÆNK) > cosK;
+  const iKappe = [], iRest = [];
+  for (let i = 0; i < ind.length; i += 3) (inde(ind[i]) && inde(ind[i + 1]) && inde(ind[i + 2]) ? iKappe : iRest).push(ind[i], ind[i + 1], ind[i + 2]);
+  const geoRest = kugle.clone().setIndex(iRest);
+  const geoKappe = kugle.clone().setIndex(iKappe);
+  kugle.dispose();
+  const mesh = new THREE.Mesh(geoRest, mat);
+  const kappe = new THREE.Mesh(geoKappe, mat);
   const gruppe = new THREE.Group();
-  gruppe.add(mesh);
+  gruppe.add(mesh, kappe);
   // Fra Europas retninger til stedets (øst, op, syd)
   const tilVerden = (v) => { const [ø, n, o] = lokalt(st, v); return new THREE.Vector3(ø, o, -n); };
   gruppe.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tilVerden([1, 0, 0]), tilVerden([0, 1, 0]), tilVerden([0, 0, 1])));
-  const φ = THREE.MathUtils.degToRad(st.bredde), λ = THREE.MathUtils.degToRad(st.længde);
-  u.uSted.value.set(Math.cos(φ) * Math.cos(λ), Math.cos(φ) * Math.sin(λ), Math.sin(φ));
   // Midten står R (og højden under stedet) under stedet
   const sætH0 = (h0km) => gruppe.position.set(0, -(R + h0km), 0);
   sætH0(0);
@@ -108,12 +135,15 @@ export function lavMåneklode({ st, R }) {
       u.uHarKort.value = t ? 1 : 0;
       u.uSrgb.value = t?.colorSpace === THREE.SRGBColorSpace ? 1 : 0;
     },
-    // Lyset som på isen: Solens retning og styrke og Jupiters retning og lys (fra isverden.js)
-    lys(sol, solLys, jup) {
+    // Lyset som på isen: Solens retning og styrke og planetens retning, lys og farve (fra isverden.js)
+    lys(sol, solLys, jup, farve) {
       u.uSol.value.copy(sol);
       u.uSolLys.value = solLys;
       u.uJup.value.copy(jup);
+      if (farve) u.uJupFarve.value.copy(farve);
     },
+    // Kappen under landskabet vises kun, når landskabet ikke vises
+    visKappe(til) { if (kappe.visible !== til) kappe.visible = til; },
     // Ringen: vinkelradius (radianer fra stedet), synlighed (0-1) og tiden (til pulsen)
     ring(r, a, tid) {
       u.uRingR.value = r;
@@ -122,7 +152,8 @@ export function lavMåneklode({ st, R }) {
     },
     get harKort() { return u.uHarKort.value > 0.5; },
     stop() {
-      mesh.geometry.dispose();
+      geoRest.dispose();
+      geoKappe.dispose();
       mat.dispose();
     },
   };

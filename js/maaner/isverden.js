@@ -1,58 +1,73 @@
-// Isverdenen (spor Måner L1, docs/drejebog-maaner-landing.md afsnit 6 og 10): at stå på isen på en måne. Landskabet
+// Isverdenen (spor Måner L1 og L3, docs/drejebog-maaner-landing.md afsnit 6 og 10): at stå på isen på en måne. Landskabet
 // er den fælles motor (js/solsystem/landskab-kerne.js: nettet i ringe, lagene, skyggerne i strimler og AO), og her er
-// det, der er nyt: isens overflade, himlen uden luft (sort, stjernerne, Solen som en lille prik) og Jupiter på himlen i
-// den rigtige størrelse, plads og fase (lavGasplanet fra js/solsystem/planet.js med Jupiters kort). Tallene og himlens
-// retninger står i js/data/maaner/staamaaner.js (testes i Node).
+// det, der er nyt: isens overflade, himlen uden luft (sort, stjernerne, Solen som en lille prik) og planeten på himlen i
+// den rigtige størrelse, plads og fase (lavGasplanet fra js/solsystem/planet.js): Jupiter over Europa (L1) og Saturn med
+// ringene set fra kanten og ringenes skygge over Enceladus (L3). Tallene og himlens retninger står i
+// js/data/maaner/staamaaner.js (testes i Node).
 //
-// Lyset: Solen (skyggekortene), Jupiters skær (lyset fra Jupiter, varmt og svagt, ca. 0,6 % af sollyset, når Jupiter er
-// fuld) og lyset fra den solbeskinnede is omkring (det, der gør skyggerne grå i stedet for sorte). Ingen dis. Tæt på
-// tegnes isklumper og rimfrost, for Galileos billeder viser kun ting over ca. 20 m.
+// Lyset: Solen (skyggekortene), planetens skær (lyset fra planeten, varmt og svagt: ca. 0,6 % af sollyset fra en fuld
+// Jupiter på Europa og ca. 3 % fra en fuld Saturn på Enceladus) og lyset fra den solbeskinnede is omkring (det, der gør
+// skyggerne grå i stedet for sorte). Ingen dis. Tæt på tegnes isklumper og rimfrost (Europa) eller sneens korn
+// (Enceladus), for billederne viser kun ting over ca. 20-100 m.
 // Landskabet regnes i meter omkring stedet (1 enhed = 1 km i verden), som Stå på Mars.
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
-import { EUROPA, JUPITER, DØGN, SOL_BREDDE, solRetning, jupiterSet, dækket, jupiterFase } from '../data/maaner/staamaaner.js';
+import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
+import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
 
 export { ØJE };
-const R = EUROPA.r * 1000; // m (som lav_isverden.py)
-const MAKS = 90000; // m: så langt ud går nettet (fra 1,2 km oppe er horisonten ca. 60 km væk, de højeste flager ses fra ca. 25 km)
-const SOL_RADIUS = THREE.MathUtils.degToRad(SOL_BREDDE / 2);
-const SOL_TAN = Math.tan(THREE.MathUtils.degToRad(SOL_BREDDE)).toFixed(5); // Solens bredde i tangens (skyggernes kant)
-// Lyset (linært, før eksponeringen). Eksponeringen tilpasser sig lyset på isen, som et kamera eller øjet (som ved Mars):
+// Lyset (lineært, før eksponeringen). Eksponeringen tilpasser sig lyset på isen, som et kamera eller øjet (som ved Mars):
 // EKSPONERING gælder ved Solen 15° over horisonten (som i Galileos billede). Om natten vænner øjet sig til mørket (op til
-// ca. 11 gange), så isen i Jupiters skær kan ses, og ved middag er den lidt lysere end om morgenen.
+// ca. 11 gange), så isen i planetens skær kan ses, og ved middag er den lidt lysere end om morgenen.
 const SOLLYS = 3.2;
 const EKSPONERING = 0.55;
-// Jupiters lys på en flade, der vender lige mod en fuld Jupiter: Jupiters geometriske albedo (ca. 0,54) gange (Jupiters
-// radius / afstanden)² ≈ 0,0061 af sollyset (regnet, L1)
-const JUPITER_SKÆR = 0.538 * (JUPITER.r / EUROPA.afstand) ** 2;
-const JUPITER_FARVE = new THREE.Vector3(1.0, 0.86, 0.68); // Jupiters gennemsnitlige farve (varm, beige)
-const AFSTAND_J = 300; // enheder: så langt væk står Jupiter i tegningen (skaleret, så den har den rigtige vinkelstørrelse)
-const JUPITER_EKS = 2.4; // Jupiters lysstyrke (kortets farver gange Solens lys), ved EKSPONERING
+const AFSTAND_J = 300; // enheder: så langt væk står planeten i tegningen (skaleret, så den har den rigtige vinkelstørrelse)
+// Pr. måne: hvor langt nettet går (m), planetens lys på en flade, der vender lige mod den fulde planet (planetens
+// geometriske albedo gange (radius / afstanden)², regnet), planetens farve og lysstyrke (kortets farver gange Solens lys,
+// ved EKSPONERING), isens lysstyrke (albedo i shaderen) og lyset fra isen omkring.
+// Europa: Jupiters albedo ca. 0,54 · (71.492 / 671.100)² ≈ 0,0061. Enceladus: Saturns albedo ca. 0,50 · (60.268 /
+// 238.400)² ≈ 0,032, og isen er den mest reflekterende i solsystemet (NASA), så den er lysere end Europas og lyser mere
+// op i skyggerne.
+// eksSkala: Enceladus' is er lysere end Europas, så øjet (eksponeringen) skruer ned (lidt mere end forholdet 0,6 / 0,82 =
+// 0,73, så sneen i sol ikke bliver helt hvid).
+const MÅNE_LYS = {
+  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32, eksSkala: 1 },
+  enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, eksSkala: 0.62 },
+};
+const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
 const KLUMPER_FULD = !LAV_KVALITET;
 
-const lysPåIsen = (solY, solSynlig, fase) => SOLLYS * Math.max(solY, 0) * THREE.MathUtils.smoothstep(solY, -0.01, 0.02) * solSynlig + SOLLYS * JUPITER_SKÆR * fase * 0.12 + 0.004;
-const LYS_REF = lysPåIsen(Math.sin(THREE.MathUtils.degToRad(15)), 1, 1);
-export function eksponering(solY, solSynlig = 1, fase = 1) {
-  return THREE.MathUtils.clamp(EKSPONERING * (LYS_REF / lysPåIsen(solY, solSynlig, fase)) ** 0.55, 0.3, 6);
+const lysPåIsenMed = (skær) => (solY, solSynlig, fase) => SOLLYS * Math.max(solY, 0) * THREE.MathUtils.smoothstep(solY, -0.01, 0.02) * solSynlig + SOLLYS * skær * fase * 0.12 + 0.004;
+// Eksponeringen ud fra Solens højde (solY), hvor meget af Solen der ses, og planetens fase (Europa, hvis måne ikke er
+// givet; eksporteret til tests)
+export function lavEksponering(m = EUROPA) {
+  const lysPåIsen = lysPåIsenMed(skærAf(m));
+  const ref = lysPåIsen(Math.sin(THREE.MathUtils.degToRad(15)), 1, 1);
+  const e0 = EKSPONERING * MÅNE_LYS[m.id].eksSkala;
+  return (solY, solSynlig = 1, fase = 1) => THREE.MathUtils.clamp(e0 * (ref / lysPåIsen(solY, solSynlig, fase)) ** 0.55, 0.3 * MÅNE_LYS[m.id].eksSkala, 6);
 }
+export const eksponering = lavEksponering(EUROPA);
 
 // ---------- Isens shadere ----------
-const VERTEX = netVertex({ R });
-
-const FRAGMENT = /* glsl */ `
+// sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
+// kantede isklumper.
+function fragment(sne) {
+  return /* glsl */ `
+  ${sne ? '#define SNE' : ''}
   uniform sampler2D tF0, tF1, tF2, tF3;   // isens lysstyrke (grå, 0,5 = lagets middel, uden skyggerne)
   uniform sampler2D tS0, tS1, tS2, tS3;   // skyggekort (1 = i sol)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (ambient occlusion)
   uniform float uAO, uSkygger;
   uniform vec3 uSol;                       // mod Solen (verden: øst, op, syd)
-  uniform float uSolLys;                   // sollyset på en flade vinkelret på Solen (0, når Solen er bag Jupiter)
-  uniform vec4 uJup;                       // mod Jupiters midte (xyz) og Jupiters lys på en flade vinkelret på den (w)
+  uniform float uSolLys;                   // sollyset på en flade vinkelret på Solen (0, når Solen er bag planeten)
+  uniform vec4 uJup;                       // mod planetens midte (xyz) og planetens lys på en flade vinkelret på den (w)
   uniform vec3 uJupFarve;
   uniform float uNaer;                     // 1: isklumper og rimfrost tæt på (0 kun til målinger)
+  uniform float uIs, uOmkring;             // isens lysstyrke og lyset fra isen omkring (pr. måne)
   uniform vec2 uSted;                      // stedet (m, i lagenes retninger)
   uniform vec3 uKam;                       // kameraet (m fra stedet: øst, op, syd), fra landskab-kerne.js
   varying vec2 vEN;
@@ -94,15 +109,21 @@ const FRAGMENT = /* glsl */ `
     vec3 w = vec3(kantV(u0), kantV(u1), kantV(u2));
     vec3 n = normalize(vN);
     float rel = 2.0 * lagLaes(tF0, tF1, tF2, tF3, u0, u1, u2, u3, w);
-    // Isklumper tæt på (tegnet, Galileo ser kun ting over ca. 20 m): to lag af celler med højst én klump hver, store
-    // (1,4 m celler) og små (0,45 m). Kantede og lyse, flest i det mørke, rodede felt mellem flagerne. Skyggen falder
-    // væk fra Solen og kan kun komme fra cellen og de tre naboer mod Solen (som stenene på Mars).
+    // Isklumper tæt på (tegnet, billederne ser kun ting over ca. 20 m): to lag af celler med højst én klump hver, store
+    // (1,4 m celler) og små (0,45 m). Europa: kantede og lyse, flest i det mørke, rodede felt mellem flagerne. Enceladus:
+    // få og runde (sneen dækker dem). Skyggen falder væk fra Solen og kan kun komme fra cellen og de tre naboer mod Solen
+    // (som stenene på Mars).
     float klAlb = 1.0, klSk = 1.0, klBlaa = 0.0;
     vec2 klN = vec2(0.0);
     float naer = 1.0 - smoothstep(0.015, 0.1, fod);
     if (uNaer > 0.5 && fod < 0.2) {
+      #ifdef SNE
+      float felt = 0.0;
+      float klynge = smoothstep(0.45, 0.95, stoej(en * 0.06) * 0.7 + stoej(en * 0.23 + 4.0) * 0.3) * 0.5;
+      #else
       float felt = smoothstep(1.25, 0.7, rel); // det mørke felt
       float klynge = smoothstep(0.25, 0.85, stoej(en * 0.06) * 0.7 + stoej(en * 0.23 + 4.0) * 0.3 + felt * 0.35);
+      #endif
       vec2 solV = vec2(uSol.x, -uSol.z);
       float cotSol = length(solV) / max(uSol.y, 0.06);
       vec2 vaek = -solV / max(length(solV), 1e-4);
@@ -128,11 +149,21 @@ const FRAGMENT = /* glsl */ `
             vec2 rv = normalize(b.zw - 0.5 + 1e-3);
             mat2 Rm = mat2(rv.x, -rv.y, rv.y, rv.x);
             vec3 m = kant(Rm * d, b);
+            #ifdef SNE
+            m = vec3(length(d), d / max(length(d), 1e-4)); // runde (sneen har udglattet dem)
+            #endif
             float t = 1.0 - m.x / r;
             if (t > 0.0 && t * hM > klH) {
+              #ifdef SNE
+              float k2 = sqrt(t); // rund top
+              #else
               float k2 = pow(t, 0.35); // flad top, stejle sider
+              #endif
               klH = max(k2 * hM, 1e-4);
               vec2 g = (m.yz * Rm) * (0.35 * pow(max(t, 0.04), -0.65)) * hM / (r * str);
+              #ifdef SNE
+              g = m.yz * (0.5 * pow(max(t, 0.04), -0.5)) * hM / (r * str);
+              #endif
               klN = clamp(g, -3.0, 3.0) * vis;
               klAlb = mix(1.0, 0.95 + 0.15 * a.w, vis); // lidt lysere eller mørkere end isen omkring
               klBlaa = vis * 0.25;
@@ -155,33 +186,51 @@ const FRAGMENT = /* glsl */ `
     if (m1 > 0.0 && mellem > 0.0) {
       vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
       float d = (stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2;
+      #ifdef SNE
+      rel *= 1.0 + 0.12 * mellem * d; // sneen er jævnere
+      #else
       rel *= 1.0 + 0.32 * mellem * d;
+      #endif
       vec2 hd = vec2(stoej(q1 + 1.7) - 0.5, stoej(q1 + 9.3) - 0.5) * m1;
       n = normalize(n + 0.18 * mellem * vec3(hd.x, 0.0, hd.y));
     }
     // Rimfrost og korn: fin uro i lysstyrken og hældningen helt tæt på
     float korn = stoej(en * 37.0) * 0.6 + stoej(en * 121.0) * 0.4;
+    #ifdef SNE
+    rel *= mix(1.0, 0.93 + 0.14 * korn, naer);
+    #else
     rel *= mix(1.0, 0.86 + 0.28 * korn, naer);
+    #endif
     n = normalize(n + naer * 0.1 * vec3(korn - 0.5, 0.0, stoej(en * 37.0 + 5.0) - 0.5));
+    #ifdef SNE
+    // Farven: hvid sne, lidt blålig, hvor isen er grovere og mørkere (i revnen og i det, der ligger i skygge)
+    float A = clamp(uIs * rel, 0.1, 0.97) * klAlb;
+    vec3 tone = mix(vec3(0.84, 0.9, 0.98), vec3(0.97, 0.98, 1.0), smoothstep(0.8, 1.1, rel));
+    #else
     // Farven: lys is er hvid med et strejf af blå, det mørke felt er brunligt (efter Galileos billeder i naturlige farver)
-    float A = clamp(0.6 * rel, 0.1, 0.92) * klAlb;
+    float A = clamp(uIs * rel, 0.1, 0.92) * klAlb;
     vec3 tone = mix(vec3(0.80, 0.64, 0.49), vec3(0.95, 0.96, 1.0), smoothstep(0.6, 1.25, rel));
+    #endif
     tone = mix(tone, vec3(0.9, 0.95, 1.0), klBlaa);
     vec3 c = A * tone;
-    // Skygger fra flagerne og klumperne, og hvor meget af himlen og den lyse is omkring der ses
+    // Skygger fra landskabet og klumperne, og hvor meget af himlen og den lyse is omkring der ses
     float sk = mix(1.0, lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w), uSkygger) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
-    // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), Jupiters skær og lyset fra isen omkring (den
+    // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), planetens skær og lyset fra isen omkring (den
     // solbeskinnede jord lyser op på skrænter, der vender væk fra Solen)
     float i = max(dot(n, uSol), 0.0);
     vec3 V = normalize(uKam - vRel); // (mod kameraet, også når det er højt oppe eller flyttet, L2)
     float ev = max(dot(n, V), 0.0);
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
     float jord = uSolLys * max(uSol.y, 0.0) * 0.55; // den solbeskinnede is
-    float omkring = jord * (0.32 * (1.0 - n.y) + 0.2) * ao;
+    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.2) * ao;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
+    #ifdef SNE
+    // Det, der ligger i skygge på sne, er blåligt (lyset fra den lyse is omkring)
+    ud *= mix(vec3(0.86, 0.93, 1.06), vec3(1.0), smoothstep(0.1, 0.6, sk * max(i, 0.0) * 2.0));
+    #endif
     // Glimt i rimfrosten: små krystaller, der spejler Solen (kun helt tæt på, hvor de er store nok på skærmen)
     if (naer > 0.0 && sk > 0.5) {
       vec2 g = en * 22.0;
@@ -196,6 +245,7 @@ const FRAGMENT = /* glsl */ `
     }
     gl_FragColor = vec4(ud, 1.0);
   }`;
+}
 
 // Himlen uden luft: en kuppel om kameraet, sort, med Solen som en lille, hvid prik og et skær, som et kamera ser det. Den
 // lægges over stjernerne (scene3d.js) og gør dem svagere, når Solen er oppe (øjet vænner sig til den lyse is).
@@ -205,45 +255,178 @@ const HIMMEL_VERTEX = /* glsl */ `
     vRet = position;
     gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
   }`;
-const HIMMEL_FRAGMENT = /* glsl */ `
+const himmelFragment = (solRadius) => /* glsl */ `
   uniform vec3 uSol;
-  uniform float uSolSynlig;   // 1 - den del af Solen, Jupiter dækker
+  uniform float uSolSynlig;   // 1 - den del af Solen, planeten dækker
   uniform float uMoerk;       // hvor meget stjernerne dæmpes (0 om natten)
   varying vec3 vRet;
   void main() {
     vec3 v = normalize(vRet);
     float vinkel = acos(clamp(dot(v, uSol), -1.0, 1.0));
     float bred = max(fwidth(vinkel), 1e-6);
-    float r = max(${SOL_RADIUS.toFixed(6)}, bred * 1.2); // mindst ca. 2 pixel bred
+    float r = max(${solRadius.toFixed(6)}, bred * 1.2); // mindst ca. 2 pixel bred
     float skive = 1.0 - smoothstep(r - bred, r + bred, vinkel);
     vec3 solFarve = vec3(1.0, 0.98, 0.95);
     vec3 c = solFarve * (skive * 30.0 + 0.9 * exp(-vinkel * 160.0) + 0.05 * exp(-vinkel * 20.0)) * uSolSynlig;
     gl_FragColor = vec4(c, max(uMoerk, skive * uSolSynlig));
   }`;
 
-// data: stedets JSON fra lav_isverden.py. hent(navn, færdig, valg) fra js/solsystem/hent.js. st: stedet fra STEDER.
+// Saturns ringe set fra Enceladus (L3): Enceladus kredser i ringenes plan, og man står ca. 241 km syd for det (ved 73° S),
+// så ringene ses ca. 0,06° fra kanten: en ellipse, der kun er ca. 2 pixel høj. Den tegnes på en smal flade om planetens
+// midte, der vender mod kameraet, og hver pixel regner selv, hvor strålen rammer ringenes plan (radius og τ fra
+// ringe.js), om Saturn står foran, og om punktet ligger i Saturns skygge. Pixlens dækning regnes ud fra, hvor meget
+// radius ændrer sig over pixlen (fwidth), så stregen er glat. Set fra kanten og fra den belyste side ser alle ringe med
+// τ over ca. 0,02 lige lyse ud (lyset spredes én gang), og lysstyrken følger fasen (store isklumper kaster mest lys
+// tilbage mod Solen).
+const RINGSTREG_VERTEX = /* glsl */ `
+  varying vec3 vVerden;
+  void main() {
+    vec4 v = modelMatrix * vec4(position, 1.0);
+    vVerden = v.xyz;
+    gl_Position = projectionMatrix * viewMatrix * v;
+  }`;
+const RINGSTREG_FRAGMENT = /* glsl */ `
+  ${RING_GLSL}
+  uniform vec3 uMidt, uAkse, uSol;
+  uniform float uSkala;      // verdens enheder pr. planetradius
+  uniform float uFlad;       // polradius / ækvatorradius
+  uniform float uLys;
+  uniform vec2 uKant;        // ringenes indre og ydre kant, der kan ses (planetradier)
+  varying vec3 vVerden;
+  // Den del af [a, b] (i dn), som pixlens interval [p0, p1] dækker
+  float overlap(float a, float b, float p0, float p1) { return max(0.0, min(max(a, b), p1) - max(min(a, b), p0)); }
+  void main() {
+    // Alt i planetradier med planetens midte i 0. dn: hvor meget strålen peger mod ringenes plan (op langs aksen), on:
+    // kameraets højde over planet. Strålen rammer planet i den vandrette afstand s = -on · hl / dn, så pixlens interval i
+    // dn (fwidth, lineært på skærmen) kan sammenlignes med de dn, hvor strålen rammer ringenes kanter.
+    vec3 ro = (cameraPosition - uMidt) / uSkala;
+    vec3 rd = normalize(vVerden - cameraPosition);
+    float dn = dot(rd, uAkse);
+    float on = dot(ro, uAkse);
+    vec3 oip = ro - on * uAkse;
+    vec3 h = rd - dn * uAkse;
+    float hl = length(h);
+    if (hl < 1e-6) discard;
+    h /= hl;
+    float dd = max(fwidth(dn), 1e-9);
+    float p0 = dn - 0.5 * dd, p1 = dn + 0.5 * dd;
+    float b = dot(oip, h), c = dot(oip, oip);
+    float k = -on * hl; // dn = k / s
+    float dIn = b * b - c + uKant.x * uKant.x, dUd = b * b - c + uKant.y * uKant.y;
+    if (dUd <= 0.0) discard;
+    float s1o = -b - sqrt(dUd), s2o = -b + sqrt(dUd);
+    // Intervallerne i s, hvor strålen rammer ringene (nær og fjern side), lavet om til dn (kun s > 0)
+    float daek = 0.0, dnMidt = 0.0, vaegt = 0.0;
+    vec2 iv[2];
+    int n = 0;
+    if (dIn > 0.0) {
+      float s1i = -b - sqrt(dIn), s2i = -b + sqrt(dIn);
+      iv[0] = vec2(s1o, s1i); iv[1] = vec2(s2i, s2o); n = 2;
+    } else { iv[0] = vec2(s1o, s2o); n = 1; }
+    for (int i = 0; i < 2; i++) {
+      if (i >= n) break;
+      vec2 sv = vec2(max(iv[i].x, 1e-4), max(iv[i].y, 1e-4));
+      if (iv[i].y <= 1e-4) continue;
+      float a = k / sv.x, bb = k / sv.y;
+      float o = overlap(a, bb, p0, p1);
+      if (o > 0.0) {
+        daek += o;
+        float lo = max(min(a, bb), p0), hi = min(max(a, bb), p1);
+        dnMidt += 0.5 * (lo + hi) * o;
+        vaegt += o;
+      }
+    }
+    daek /= dd;
+    if (daek <= 0.002) discard;
+    dnMidt /= vaegt;
+    // Det punkt på ringene, pixlen mest viser: radius, τ og farve
+    float sRep = k / dnMidt;
+    vec3 q = oip + h * sRep;
+    vec4 rg = ringData(length(q));
+    daek *= smoothstep(0.0, 0.02, rg.a);
+    if (daek <= 0.002) discard;
+    // Står planeten foran ringen? (Saturn trykkes sammen langs aksen)
+    float on2 = on / uFlad, rn2 = dn / uFlad;
+    vec3 oc2 = oip + on2 * uAkse, rd2 = h * hl + rn2 * uAkse;
+    float A = dot(rd2, rd2), B = dot(oc2, rd2), C = dot(oc2, oc2) - 1.0;
+    float disk = B * B - A * C;
+    float tRing = -on / dnMidt;
+    if (disk > 0.0 && (-B - sqrt(disk)) / A < tRing) discard;
+    // Saturns skygge på ringen (bag planeten set fra Solen)
+    float bag = dot(q, uSol);
+    float tvaers = length(q - bag * uSol);
+    float skygge = bag < 0.0 ? smoothstep(0.97, 1.03, tvaers) : 1.0;
+    // Den belyste side ses, når kameraet og Solen står på samme side af ringene
+    float sammeSide = on * dot(uSol, uAkse) > 0.0 ? 1.0 : 0.15;
+    // Fasen: Lambert-kugler (store isklumper)
+    float al = acos(clamp(dot(-rd, uSol), -1.0, 1.0));
+    float fase = (sin(al) + (3.14159265 - al) * cos(al)) / 3.14159265;
+    vec3 lys = rg.rgb * uLys * (0.12 + 0.88 * fase) * skygge * sammeSide;
+    gl_FragColor = vec4(lys, min(daek, 1.0));
+  }`;
+
+// Ringskæret på Saturns natside (se lavIsverden): strålen mod Saturn (fladtrykt langs aksen), normalen dér, natsiden og
+// den halvkugle, der vender mod ringenes belyste side.
+const SKÆR_FRAGMENT = /* glsl */ `
+  uniform vec3 uMidt, uAkse, uSol;
+  uniform float uSkala, uFlad, uLysS;
+  varying vec3 vVerden;
+  void main() {
+    vec3 ro = (cameraPosition - uMidt) / uSkala;
+    vec3 rd = normalize(vVerden - cameraPosition);
+    float on = dot(ro, uAkse), rn = dot(rd, uAkse);
+    vec3 o2 = ro + (on / uFlad - on) * uAkse, d2 = rd + (rn / uFlad - rn) * uAkse;
+    float A = dot(d2, d2), B = dot(o2, d2), C = dot(o2, o2) - 1.0;
+    float disk = B * B - A * C;
+    if (disk <= 0.0) discard;
+    vec3 q = ro + rd * ((-B - sqrt(disk)) / A);
+    float qn = dot(q, uAkse);
+    vec3 n = normalize(q + (qn / (uFlad * uFlad) - qn) * uAkse);
+    float nat = smoothstep(0.08, -0.25, dot(n, uSol));
+    float sn = dot(uSol, uAkse);
+    float side = sn < 0.0 ? -dot(n, uAkse) : dot(n, uAkse);
+    float ring = pow(max(side, 0.0), 1.2) * smoothstep(0.0, 0.05, abs(sn));
+    float kant = smoothstep(0.0, 0.004, disk / A); // (blødt mod kanten)
+    gl_FragColor = vec4(vec3(1.0, 0.88, 0.66) * uLysS * ring * nat * kant, 1.0);
+  }`;
+
+// data: stedets JSON fra lav_isverden.py eller lav_enceladus.py. hent(navn, færdig, valg) fra js/solsystem/hent.js. st:
+// stedet fra STEDER (st.måne er månen).
 export function lavIsverden({ renderer, data, hent, st }) {
+  const MÅ = månenAf(st);
+  const PL = planetenAf(st);
+  const ML = MÅNE_LYS[MÅ.id];
+  const saturn = PL.id === 'saturn';
+  const R = MÅ.r * 1000; // m (som lagene)
+  const SOL_RADIUS = THREE.MathUtils.degToRad(solBredde(MÅ) / 2);
+  const SOL_TAN = Math.tan(THREE.MathUtils.degToRad(solBredde(MÅ))).toFixed(5); // Solens bredde i tangens (skyggernes kant)
+  const PLANET_SKÆR = skærAf(MÅ);
+  const DØGN_M = døgnPå(MÅ);
+  const ekspo = lavEksponering(MÅ);
+
   const gruppe = new THREE.Group(); // landskabet (i stedets retninger, 1 enhed = 1 km)
-  // Himlen og Jupiter følger kameraet og står i verden (L2: landskabet og kloden kan være skaleret, når man er højt oppe,
-  // se js/maaner/staamaaner.js, men himlen må ikke)
+  // Himlen og planeten følger kameraet og står i verden (L2: landskabet og kloden kan være skaleret, når man er højt
+  // oppe, se js/maaner/staamaaner.js, men himlen må ikke)
   const himmelGruppe = new THREE.Group();
   const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const kerne = lavKerne({ renderer, R, bred: SOL_TAN, maks: MAKS, hMaks: () => data.hMaks });
+  const kerne = lavKerne({ renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks });
   const u = {
     ...kerne.u,
     uSolLys: { value: SOLLYS },
     uJup: { value: new THREE.Vector4() },
-    uJupFarve: { value: JUPITER_FARVE },
+    uJupFarve: { value: new THREE.Vector3(...ML.farve) },
     uNaer: { value: 1 },
+    uIs: { value: ML.is },
+    uOmkring: { value: ML.omkring },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, fragmentShader: FRAGMENT });
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus') });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
 
   // Himlen
   const hu = { uSol: u.uSol, uSolSynlig: { value: 1 }, uMoerk: { value: 0.8 } };
   const himmelMat = new THREE.ShaderMaterial({
-    uniforms: hu, vertexShader: HIMMEL_VERTEX, fragmentShader: HIMMEL_FRAGMENT,
+    uniforms: hu, vertexShader: HIMMEL_VERTEX, fragmentShader: himmelFragment(SOL_RADIUS),
     side: THREE.BackSide, transparent: true, depthWrite: false,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
   });
@@ -253,31 +436,77 @@ export function lavIsverden({ renderer, data, hent, st }) {
   himmel.frustumCulled = false;
   himmelGruppe.add(himmel);
 
-  // Jupiter: lavGasplanet med Jupiters kort, i en gruppe, der står i retningen mod Jupiter og har Jupiters akse som y.
-  // Den er skaleret ned (AFSTAND_J), så den har den rigtige vinkelstørrelse. Europas skygge på Jupiter (månens skygge i
-  // planet.js) regnes i den samme skala.
-  const jupiter = lavGasplanet({ skala: 1, radius: 1, polRadius: JUPITER.pol / JUPITER.r, segmenter: TEST_HURTIG ? 48 : LAV_KVALITET ? 64 : 128, måner: 1 });
+  // Planeten: lavGasplanet med planetens kort, i en gruppe, der står i retningen mod planeten og har planetens akse som
+  // y. Den er skaleret ned (AFSTAND_J), så den har den rigtige vinkelstørrelse. Månens skygge på planeten (månens skygge i
+  // planet.js) regnes i den samme skala. Saturn får ringenes skygge (ringTekstur fra ringe.js) og ringene som en streg.
+  const ring = saturn ? ringTekstur() : null;
+  const jupiter = lavGasplanet({
+    skala: 1, radius: 1, polRadius: PL.pol / PL.r, segmenter: TEST_HURTIG ? 48 : LAV_KVALITET ? 64 : 128, måner: 1,
+    ...(saturn ? { ringTekstur: ring, ringInd: RING_IND / PL.r, ringUd: RING_UD / PL.r } : {}),
+  });
   const jupG = new THREE.Group();
   jupG.add(jupiter.mesh);
   himmelGruppe.add(jupG);
   const lokal = (v, ud = new THREE.Vector3()) => ud.set(v[0], v[2], -v[1]); // fra [øst, nord, op] til verden
-  const js = jupiterSet(st);
+  const js = planetSet(st);
   const tilJ = lokal(js.retning);
   jupG.position.copy(tilJ).multiplyScalar(AFSTAND_J);
   jupG.scale.setScalar(AFSTAND_J * Math.sin(js.halv));
   jupG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), lokal(js.akse).normalize());
-  const skala = AFSTAND_J / js.afstand; // enheder pr. km for Jupiter og Europas skygge
-  const europaSkygge = { midt: new THREE.Vector3(0, -EUROPA.r * skala, 0), r: EUROPA.r * skala };
+  const skala = AFSTAND_J / js.afstand; // enheder pr. km for planeten og månens skygge
+  const måneSkygge = { midt: new THREE.Vector3(0, -MÅ.r * skala, 0), r: MÅ.r * skala };
   u.uJup.value.set(tilJ.x, tilJ.y, tilJ.z, 0);
+
+  // Ringene som en streg og ringskæret (kun Saturn), begge tegnet på flader, der vender mod kameraet og står lidt foran
+  // Saturn (1,15 radier ud mod kameraet, gjort mindre, så de dækker de samme vinkler). Hver pixel regner selv strålen mod
+  // planeten og ringene (RINGSTREG_FRAGMENT og SKÆR_FRAGMENT), og terrænet foran dækker dem stadig (dybden). (To net oven
+  // i hinanden 300 enheder væk kan ikke skilles ad af dybdebufferen, når kameraet står med near = 0,3 m: et første forsøg
+  // med en kugle lige uden på Saturn gav sorte pletter.)
+  let ringStreg = null, ringSkær = null;
+  const ru = saturn ? {
+    tRing: { value: ring }, uRingInd: { value: RING_IND / PL.r }, uRingUd: { value: RING_UD / PL.r },
+    uMidt: { value: new THREE.Vector3() }, uAkse: { value: new THREE.Vector3() }, uSol: { value: new THREE.Vector3() },
+    uSkala: { value: 1 }, uFlad: { value: PL.pol / PL.r }, uLys: { value: 1.1 }, uKant: { value: new THREE.Vector2(74658 / PL.r, 136775 / PL.r) },
+    uLysS: { value: 0 },
+  } : null;
+  if (saturn) {
+    const iPlanet = jupG.quaternion.clone().invert();
+    const mod = tilJ.clone().negate().applyQuaternion(iPlanet); // fra planeten mod kameraet (planetens retninger)
+    const vandret = new THREE.Vector3(0, 1, 0).cross(mod).normalize(); // i ringenes plan, på tværs af synslinjen
+    const op = mod.clone().cross(vandret).normalize();
+    const basis = new THREE.Matrix4().makeBasis(vandret, op, mod);
+    const D = AFSTAND_J / jupG.scale.x; // kameraets afstand i planetradier
+    const FREM = 1.15;
+    const flade = (b, h, fragmentShader, valg) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h, 1, 1), new THREE.ShaderMaterial({
+        uniforms: ru, vertexShader: RINGSTREG_VERTEX, fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...valg,
+      }));
+      m.material.extensions = { derivatives: true };
+      m.quaternion.setFromRotationMatrix(basis);
+      m.position.copy(mod).multiplyScalar(FREM);
+      m.scale.setScalar((D - FREM) / D);
+      m.frustumCulled = false;
+      jupG.add(m);
+      return m;
+    };
+    // Stregen: bred som ringene (2,35 radier ud til hver side) og lav (±0,12 radier)
+    ringStreg = flade(2 * (RING_UD / PL.r + 0.05), 0.24, RINGSTREG_FRAGMENT, {});
+    ringStreg.renderOrder = 11;
+    // Ringskæret: Ringenes belyste side lyser svagt op på Saturns natside på den halvkugle, der vender mod den (i 2026 er
+    // det den sydlige, for Solen står syd for ringenes plan). Styrken er et skøn (et par procent af dagsiden), så natsiden
+    // kan anes mod den sorte himmel, som på Cassinis billeder.
+    ringSkær = flade(2.3, 2.3, SKÆR_FRAGMENT, { blending: THREE.AdditiveBlending });
+    ringSkær.renderOrder = 10;
+  }
 
   // ---------- Lagene ----------
   const { sætLag, højdeVedSted } = kerne;
   const fotoNavn = (navn) => (TEST_HURTIG ? navn.replace('.jpg', '-lille.jpg') : navn);
   const højdeNavn = (navn) => (TEST_HURTIG ? navn.replace('.png', '-lille.png') : navn);
-  const JUPITER_KORT = `jupiter-${TEST_HURTIG ? '1k' : LAV_KVALITET ? '2k' : '4k'}.jpg`;
+  const PLANET_KORT = `${PL.id}-${TEST_HURTIG ? '1k' : LAV_KVALITET ? '2k' : '4k'}.jpg`;
   let hentId = 0;
   let klar = false;
-  // Hent lagene og Jupiters kort, og kald færdig, når alle er hentet og lagt i grafikkortet (læg, som ved Mars)
+  // Hent lagene og planetens kort, og kald færdig, når alle er hentet og lagt i grafikkortet (læg, som ved Mars)
   function gåTil(færdig, læg = (teksturer, videre) => videre()) {
     const mit = ++hentId;
     const lag = [0, 1, 2, 3].map((k) => data.lag[k]);
@@ -309,35 +538,36 @@ export function lavIsverden({ renderer, data, hent, st }) {
       hent(`maaner-landskab/${fotoNavn(L.foto)}`, (t) => { ny[`tF${k}`] = t; ét(); }, { farve: false, kanaler: 1, anisotropi, rundt: false, fejl: ét, vendt: true });
     });
     mangler++;
-    hent(JUPITER_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: LAV_KVALITET ? 2 : 4, fejl: ét });
+    hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: LAV_KVALITET ? 2 : 4, fejl: ét });
     ét();
   }
 
-  // ---------- Tiden, Solen og Jupiter ----------
-  let klokke = st.klokke; // Europas klokke (kl. 12 er middag)
-  let dag = 0; // hele døgn siden start (Jupiter drejer videre fra døgn til døgn)
+  // ---------- Tiden, Solen og planeten ----------
+  let klokke = st.klokke; // månens klokke (kl. 12 er middag)
+  let dag = 0; // hele døgn siden start (planeten drejer videre fra døgn til døgn)
   let solSynlig = 1;
   let fase = 1;
   function opdaterHimmel() {
     lokal(solRetning(st, klokke), u.uSol.value).normalize();
     solSynlig = 1 - dækket(st, klokke);
-    fase = jupiterFase(st, klokke);
+    fase = planetFase(st, klokke);
     u.uSolLys.value = SOLLYS * solSynlig;
     hu.uSolSynlig.value = solSynlig;
     // Stjernerne dæmpes, når Solen lyser på isen (øjet vænner sig til den lyse is), og står klart om natten
     hu.uMoerk.value = 0.82 * THREE.MathUtils.smoothstep(u.uSol.value.y, -0.04, 0.12) * solSynlig;
-    // Jupiters skær på isen: den del af Jupiter, Solen lyser på (en kugle, der spreder som Lambert)
+    // Planetens skær på isen: den del af planeten, Solen lyser på (en kugle, der spreder som Lambert)
     const α = Math.acos(THREE.MathUtils.clamp(1 - 2 * (1 - fase), -1, 1)); // fasevinklen
     const lamb = (Math.sin(α) + (Math.PI - α) * Math.cos(α)) / Math.PI;
-    u.uJup.value.w = SOLLYS * JUPITER_SKÆR * lamb;
-    // Jupiter drejer én gang på 9,925 timer (i takt med klokken)
-    const timer = (dag + klokke / 24) * DØGN * 24;
-    jupiter.mesh.rotation.y = ((timer / JUPITER.døgn) % 1) * Math.PI * 2;
+    u.uJup.value.w = SOLLYS * PLANET_SKÆR * lamb;
+    // Planeten drejer én gang på sit døgn (i takt med klokken)
+    const timer = (dag + klokke / 24) * DØGN_M * 24;
+    jupiter.mesh.rotation.y = ((timer / PL.døgn) % 1) * Math.PI * 2;
     kerne.følgSol(klar);
   }
   opdaterHimmel();
 
   const hjælp = new THREE.Vector3();
+  const hjælpQ = new THREE.Quaternion();
   return {
     gruppe,
     himmelGruppe,
@@ -346,28 +576,40 @@ export function lavIsverden({ renderer, data, hent, st }) {
     get tid() { return klokke; },
     // Over 24 tæller et nyt døgn. Under 24 er det klokken i samme døgn (skyderen).
     set tid(t) { dag += Math.floor(t / 24); klokke = ((t % 24) + 24) % 24; opdaterHimmel(); },
+    // Dage og klokke i alt (til fontænernes bane, L3)
+    get dage() { return dag + klokke / 24; },
     sol: u.uSol.value,
     get solSynlig() { return solSynlig; },
     get fase() { return fase; },
     // Eksponeringen nu (kameraet tilpasser sig lyset på isen)
-    eksponering: () => eksponering(u.uSol.value.y, solSynlig, fase),
-    // Hvert billede: himlen og Jupiter følger kameraet, ét skyggekort ad gangen. kamM: kameraet i stedets retninger (km fra
-    // stedet, standard: kameraet selv), og midtM: Europas midte set fra kameraet (km, til Europas skygge på Jupiter).
+    eksponering: () => ekspo(u.uSol.value.y, solSynlig, fase),
+    // Hvert billede: himlen og planeten følger kameraet, ét skyggekort ad gangen. kamM: kameraet i stedets retninger (km fra
+    // stedet, standard: kameraet selv), og midtM: månens midte set fra kameraet (km, til månens skygge på planeten).
     opdater(kamera, eks = 1, kamM = kamera, midtM = null) {
       himmel.position.copy(kamera.position);
       jupG.position.copy(kamera.position).addScaledVector(tilJ, AFSTAND_J);
-      // Jupiter i samme lys som isen, men lidt mindre lys om natten, når eksponeringen er høj (ellers er en fuld Jupiter
+      // Planeten i samme lys som isen, men lidt mindre lys om natten, når eksponeringen er høj (ellers er en fuld planet
       // helt hvid)
-      jupiter.sætEksponering(JUPITER_EKS * Math.pow(EKSPONERING / eks, 0.8));
-      if (midtM) europaSkygge.midt.copy(kamera.position).addScaledVector(midtM, skala);
-      else europaSkygge.midt.copy(kamera.position).y -= EUROPA.r * skala;
-      jupiter.sætMåner([europaSkygge]);
+      jupiter.sætEksponering(ML.eks * Math.pow(EKSPONERING / eks, 0.8));
+      if (midtM) måneSkygge.midt.copy(kamera.position).addScaledVector(midtM, skala);
+      else måneSkygge.midt.copy(kamera.position).y -= MÅ.r * skala;
+      jupiter.sætMåner([måneSkygge]);
       jupiter.sæt(u.uSol.value, 0);
+      if (ringStreg) {
+        jupG.updateMatrixWorld();
+        ru.uMidt.value.copy(jupG.position);
+        ru.uAkse.value.set(0, 1, 0).applyQuaternion(jupG.getWorldQuaternion(hjælpQ));
+        ru.uSol.value.copy(u.uSol.value);
+        ru.uSkala.value = jupG.scale.x;
+        ru.uLys.value = 1.1 * Math.pow(EKSPONERING / eks, 0.8);
+        ru.uLysS.value = 0.016 * ML.eks * Math.pow(EKSPONERING / eks, 0.8) * (u.uSolLys.value / SOLLYS);
+      }
       kerne.opdater(kamM);
     },
-    // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og Jupiters retning og lys
+    // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og planetens retning og lys
     get solLys() { return u.uSolLys.value; },
     get jupLys() { return u.uJup.value; },
+    jupFarve: u.uJupFarve.value,
     forbered: kerne.forbered,
     get højde() { return u.uH0.value; },
     højdeVed: kerne.højdeVed,
@@ -376,12 +618,16 @@ export function lavIsverden({ renderer, data, hent, st }) {
     test: () => {
       const k = kerne.test();
       const sol = hjælp.copy(u.uSol.value);
-      return {
-        klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, regner: k.regner,
-        solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
-        solSynlig, fase, jupiterKort: Boolean(jupiter.mesh.material.uniforms.tKort.value),
+      const planet = {
+        jupiterKort: Boolean(jupiter.mesh.material.uniforms.tKort.value),
         jupiterHøjde: THREE.MathUtils.radToDeg(Math.asin(tilJ.y)), jupiterKompas: (THREE.MathUtils.radToDeg(Math.atan2(tilJ.x, -tilJ.z)) + 360) % 360,
         jupiterBredde: THREE.MathUtils.radToDeg(2 * js.halv),
+      };
+      return {
+        måne: MÅ.id, planet: PL.id, ringe: Boolean(ringStreg),
+        klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, regner: k.regner,
+        solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
+        solSynlig, fase, ...planet,
       };
     },
     // Billederne bruges ikke mere: slip dem (nettet og shaderne bliver)
@@ -397,7 +643,12 @@ export function lavIsverden({ renderer, data, hent, st }) {
       himmelMat.dispose();
       jupiter.mesh.geometry.dispose();
       jupiter.mesh.material.dispose();
+      for (const m of [ringStreg, ringSkær]) if (m) { m.geometry.dispose(); m.material.dispose(); }
+      ring?.dispose();
       kerne.stop();
     },
   };
 }
+
+// (JUPITER bruges af tests og den gamle Europa-kode)
+export { JUPITER };

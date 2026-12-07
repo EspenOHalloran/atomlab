@@ -1,21 +1,28 @@
-// "Stå på månerne" (spor Måner, L1-L2, docs/drejebog-maaner-landing.md): himlen over Conamara i Node (Jupiter lavt mod
+// "Stå på månerne" (spor Måner, L1-L3, docs/drejebog-maaner-landing.md): himlen over Conamara i Node (Jupiter lavt mod
 // vest og 12,2° bred, Solen bag Jupiter ved ca. kl. 17, Jupiters fase), lagene og puslespillets billede, teksterne, turen
 // og knappen ved Europa, og i browseren: fænomenet åbner i kredsløb med den gule ring (Jupiter ses ikke), flyvningen ned
 // og landingen på isen (near 0,3 m, gløden slået fra, Jupiter i billedet), knapperne, formørkelsen, Europas skygge på
 // Jupiter før solopgang, kikkerten, puslespillet i laboratoriet (trækket med musen og "✓"), op i kredsløb igen, turen
 // (trin 1-2, Så først ca. 2 s efter landingen, skiltet ved Jupiter, flagerne gule først efter gættet, "Det så du"), at
 // kameraet sættes tilbage bagefter, og at konsollen er uden fejl.
+// L3 (Enceladus): himlen over Damascus Sulcus i Node (Saturn ca. 15,5° oppe mod nordnordvest og 29,3° bred, Solen kl. 10
+// mod nordøst, Solen bag Saturn ved ca. kl. 12,7, hoppet og fontænernes styrke efter banen), lagene og kilderne, teksterne og
+// knappen ved Enceladus, og i browseren: rejsen fra Europa, kredsløbet, landingen ved kanten (Saturn med ringene, fontænerne
+// og sneen), panelets side for Enceladus, hoppet, banetegningen og turens trin 3-4.
 import { statSync, readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
-import { STEDER, DØGN, EUROPA, SIDE, KNAP, TAL, PUSLE, HVORFOR, solRetning, jupiterSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, klokken } from '../js/data/maaner/staamaaner.js';
+import { STEDER, DØGN, EUROPA, ENCELADUS, SIDE, KNAP, TAL, PUSLE, HVORFOR, HVORFOR_ENCELADUS, SIDE_ENCELADUS, TAL_ENCELADUS, KNAP_ENCELADUS, HOP, solRetning, jupiterSet, planetSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, planetFase, klokken, døgnPå, fontæneStyrke, middelAnomali } from '../js/data/maaner/staamaaner.js';
 import { STÅ_PÅ_MÅNERNE } from '../js/data/forloeb/staa-paa-maanerne.js';
 import { forløbMed } from '../js/data/forloeb/liste.js';
 import { FÆNOMEN_IDER } from '../js/data/faenomener.js';
 import { SIDER } from '../js/data/sider/jupiter.js';
+import { SIDER as SATURN_SIDER } from '../js/data/sider/saturn.js';
 const UD = billedmappe('maaner');
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
 const ST = STEDER.europa;
+const SE = STEDER.enceladus;
+const HOP_TID = 60; // s: længere end hoppet (ca. 52 s)
 
 // ---------- Uden browser ----------
 {
@@ -62,10 +69,37 @@ const ST = STEDER.europa;
   // Turen: i listen, to trin med tre gæt, Så under ca. 160 tegn og højst to sætninger, "Hvorfor …?" i trin 1 er det samme
   // som i panelet, opsamlingen er kort, og knappen "Stå på Europa" står ved Europa
   const f = STÅ_PÅ_MÅNERNE;
-  tjek('turen: i listen, trin "land" og "pusle" med tre gæt, Så kort, trin 1s "Hvorfor …?" fra HVORFOR og opsamlingen højst tre sætninger', forløbMed(f.id) === f && f.fænomen === 'staamaaner' && f.trin.map((t) => t.id).join() === 'land,pusle'
+  tjek('turen: i listen, fire trin med tre gæt, Så kort, trin 1s og 3s "Hvorfor …?" fra HVORFOR og opsamlingen højst tre sætninger', forløbMed(f.id) === f && f.fænomen === 'staamaaner' && f.trin.map((t) => t.id).join() === 'land,pusle,revne,banen' && f.trin[2].mere === HVORFOR_ENCELADUS.ringe.svar
     && f.trin.every((t) => t.gæt.valg.length === 3 && t.så.length < 165 && sætningerI(t.så) <= 2 && t.mereSpørg && sætningerI(t.mere) <= 3) && f.trin[0].mere === HVORFOR.højkant.svar
     && sætningerI(f.opsamling.hvorfor) <= 2 && sætningerI(f.opsamling.betydning) <= 3);
   tjek('knappen "🧍 Stå på Europa" står ved Europa i Jupiters side', SIDER.europa.videre.some((v) => v.includes('data-gaa="solsystem:staamaaner"') && v.includes('Stå på Europa')));
+
+  // ---------- Enceladus (L3) ----------
+  // Saturn: ca. 15,5° oppe mod nordnordvest (kompas ca. 337°) og 29,3° bred set fra stedet (2 · asin, ikke 2 · atan)
+  const s = planetSet(SE);
+  const sh = højdeOgKompas(s.retning);
+  const sb = (2 * s.halv * 180) / Math.PI;
+  tjek('Enceladus: Saturn står ca. 15,5° oppe mod nordnordvest og er 29,3° bred (ca. 56 fuldmåner), et døgn er 1,37 jorddøgn', Math.abs(sh.højde - 15.5) < 0.3 && Math.abs(sh.kompas - 337.2) < 0.5 && Math.abs(sb - 29.3) < 0.05 && Math.abs(døgnPå(ENCELADUS) - 1.3704) < 0.001, JSON.stringify([sh, sb]));
+  // Solen kl. 10: ca. 23° oppe mod nordøst, på tværs af revnen (112°/292°) og over 45° fra Saturn, og Saturn er en segl.
+  // Solen går bag Saturn ved ca. kl. 12,7 over horisonten. Solen står syd for ringenes plan (deklination −8,8°).
+  const so = (t) => højdeOgKompas(solRetning(SE, t));
+  const fsE = formørkelsenStarter(SE);
+  tjek('Enceladus: kl. 10 står Solen ca. 23° oppe mod nordøst (på tværs af revnen) og Saturn er en segl, og Solen går bag Saturn ved ca. kl. 12,7 over horisonten', Math.abs(so(10).højde - 23.2) < 0.5 && Math.abs(so(10).kompas - 32.5) < 2 && planetFase(SE, 10) > 0.15 && planetFase(SE, 10) < 0.25
+    && fsE > 12.5 && fsE < 12.9 && so(fsE).højde > 20 && dækket(SE, fsE + 0.2) === 1 && ENCELADUS.deklination === -8.8, JSON.stringify([so(10), planetFase(SE, 10), fsE, so(fsE)]));
+  tjek('hoppet: med farten fra et hop på 45 cm på Jorden ca. 39 m op og ca. 52 s i luften (g = 0,1135 m/s²)', Math.abs(HOP.højde - 38.9) < 0.2 && Math.abs(HOP.tid - 52.4) < 0.3 && ENCELADUS.g === 0.1135, JSON.stringify(HOP));
+  tjek('fontænerne: kraftigst længst fra Saturn (styrke 1) og fire gange svagere tættest på, og ved ankomsten er Enceladus længst ude', fontæneStyrke(Math.PI) === 1 && Math.abs(fontæneStyrke(0) - 0.25) < 1e-9 && fontæneStyrke(Math.PI / 2) < fontæneStyrke(Math.PI) && Math.abs(middelAnomali(SE.klokke) - Math.PI) < 1e-9);
+  const dataE = JSON.parse(readFileSync(new URL(SE.json, mappe), 'utf8'));
+  let bytesE = 0, findesE = true;
+  for (const L of Object.values(dataE.lag)) for (const fil of [L.højde, L.foto, L.højde.replace('.png', '-lille.png'), L.foto.replace('.jpg', '-lille.jpg')]) {
+    try { const st = statSync(new URL(fil, mappe)).size; if (!fil.includes('-lille')) bytesE += st; } catch { findesE = false; }
+  }
+  tjek('Enceladus\' lag: fire lag (og -lille), stedet passer, under 8 MB, revnens midte 1 km fra stedet og over 100 kilder til fontænerne', Object.keys(dataE.lag).join() === '0,1,2,3' && findesE && bytesE < 8e6 && dataE.sted.bredde === SE.bredde && dataE.sted.længde === SE.længde
+    && Math.abs(Math.hypot(...dataE.revne.midte) - 1000) < 2 && dataE.fontæner.length > 100 && dataE.fontæner.every((k) => k.length === 4), `${bytesE} ${findesE}`);
+  tjek('KILDER.md har rækken for Enceladus\' lag (polkortet og Bland)', /maaner-landskab\/enceladus[\s\S]*SPole30S[\s\S]*Bland/.test(kilder));
+  tjek('Enceladus\' side: Kort højst tre sætninger, fire spørgsmål fra HVORFOR_ENCELADUS, "Solen bag Saturn" og hoppet i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE_ENCELADUS.kort) <= 3 && SIDE_ENCELADUS.emner.length === 4
+    && SIDE_ENCELADUS.emner.every((e) => Object.values(HVORFOR_ENCELADUS).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar))) && SIDE_ENCELADUS.nørd.includes(KNAP_ENCELADUS.formørkelse) && SIDE_ENCELADUS.nørd.includes(KNAP_ENCELADUS.hop)
+    && TAL_ENCELADUS.length === 4 && /Space Science Institute/.test(SIDE_ENCELADUS.billeder) && /Ingen har stået på Enceladus/.test(SIDE_ENCELADUS.ærligt) && /tættere, end den er/.test(SIDE_ENCELADUS.ærligt));
+  tjek('knappen "🧍 Stå på Enceladus" står ved Enceladus i Saturns side og vælger månen (data-maane)', SATURN_SIDER.enceladus.videre.some((v) => v.includes('data-gaa="solsystem:staamaaner"') && v.includes('data-maane="enceladus"') && v.includes('Stå på Enceladus')));
 }
 
 // ---------- I browseren ----------
@@ -165,6 +199,51 @@ if (!process.argv.includes('--uden-browser')) {
   const igen = await f((t) => ({ s: t.scenen(), k: t.kamera() }));
   tjek('"↑ Op i kredsløb": tilbage over kloden med ringen, landskabet skjult og near over 0,3 m', igen.s.ring && !igen.s.landskab && igen.k.near > 0.01, JSON.stringify(igen));
 
+  // ---------- Enceladus i laboratoriet (L3) ----------
+  // Rejsen: "Enceladus" i bjælken, kameraet trækker sig væk, tæppet toner ind, og Enceladus hentes. Bagefter står man i
+  // kredsløb om Enceladus med ringen ved Damascus Sulcus, og panelet har Enceladus' side
+  await f((t) => t.rejsTil('enceladus'));
+  const rejse = await f((t) => t.scenen().rejse);
+  await vent((t) => t.måne() === 'enceladus' && t.tilstand() === 'kredsløb' && t.vist() && t.klar(), null, 240000);
+  const ek = await f((t) => ({ s: t.scenen(), r: t.ringPå(), k: t.kamera() }));
+  const eside = await side.evaluate(() => window.atomlabTest.solsystem.side());
+  tjek('rejsen til Enceladus: kameraet trækker sig væk, og bagefter står man i kredsløb om Enceladus med ringen, og panelet har Enceladus\' side', rejse === 'væk' && ek.s.ring && ek.r[2] >= 56 && !ek.s.landskab && ek.k.afstand < 2000
+    && eside.kort.includes('tigerstriberne') && eside.tal.includes('Saturn på himlen') && eside.emner.length === 4, JSON.stringify([rejse, ek, eside.kort, eside.tal]));
+  await side.screenshot({ path: `${UD}/staa-enceladus-kredsloeb.png` });
+  // Landingen på kanten af revnen: Saturn (29,3° bred, ca. 15,5° oppe mod 337°) med ringene, Solen ca. 23° oppe mod
+  // nordøst, fontænerne og sneen ses, og Saturns midte står i hullet
+  await f((t) => t.land1());
+  await f((t) => t.hop());
+  await vent((t) => t.stillet() && t.land()?.skygger === 1 && !t.land().regner);
+  const el = await f((t) => ({ l: t.land(), k: t.kamera(), j: t.jupiterSes(), fo: t.fontæner() }));
+  tjek('Enceladus: på kanten i 1,7 m med Saturn og ringene (29,3° bred, ca. 15,5° oppe mod 337°) i billedet, Solen ca. 23° oppe mod nordøst, og fontænerne og sneen ses', el.l.måne === 'enceladus' && el.l.planet === 'saturn' && el.l.ringe && Math.abs(el.k.højde - 1.7) < 0.05
+    && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
+    && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
+  await side.screenshot({ path: `${UD}/staa-enceladus.png` });
+  // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
+  // Indstillinger
+  const eknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
+  const estyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
+  tjek('knapperne ved Enceladus: op i kredsløb, hop, "Solen bag Saturn", Europa og Enceladus, klokken og "Fontæner"', [KNAP.op, KNAP_ENCELADUS.hop, KNAP_ENCELADUS.formørkelse, 'Europa', 'Enceladus'].every((x) => eknap.includes(x)) && !eknap.includes(KNAP.pusle)
+    && estyr.some((x) => x.navn === KNAP_ENCELADUS.klokke) && estyr.some((x) => x.navn === KNAP_ENCELADUS.fontæner), JSON.stringify([eknap, estyr]));
+  // Hoppet: efter 26 s er man ca. 40 m oppe (v · t − ½ g t²), og bagefter står man i 1,7 m igen
+  const hoppet = await f((t) => t.hopTil(26));
+  await side.waitForTimeout(200);
+  const ihop = await f((t) => t.hopNu());
+  await f((t, a) => t.hopTil(a), HOP_TID);
+  await vent((t) => !t.hopNu() && t.stillet(), null, 10000);
+  const efterHop = await f((t) => t.kamera());
+  tjek('hoppet: ca. 40 m op efter 26 s og ned igen til 1,7 m', ihop && Math.abs(ihop.højde - 40.5) < 1.5 && Math.abs(efterHop.højde - 1.7) < 0.05, JSON.stringify([hoppet, ihop, efterHop]));
+  // Banetegningen i laboratoriet: kommer, når tiden går, og prikken bevæger sig
+  await side.evaluate(() => window.atomlabTest.solsystem.sætTid('hurtig'));
+  await vent((t) => t.bane().vist, null, 10000);
+  const b1 = await f((t) => t.bane());
+  await side.waitForTimeout(1500);
+  const b2 = await f((t) => t.bane());
+  await side.evaluate(() => window.atomlabTest.solsystem.sætTid('pause'));
+  tjek('banetegningen: kommer, når tiden går (⏩), og prikken flytter sig', b1.vist && (b1.prik[0] !== b2.prik[0] || b1.prik[1] !== b2.prik[1]) && b2.måler >= 25 && b2.måler <= 100, JSON.stringify([b1, b2]));
+  await side.screenshot({ path: `${UD}/staa-enceladus-bane.png` });
+
   // Videre til et andet fænomen: kameraets near, "op", gløden og styringen er sat tilbage
   await side.evaluate(() => atomlabTest.solsystem.vælg('aarstider'));
   await side.waitForTimeout(800);
@@ -202,11 +281,37 @@ if (!process.argv.includes('--uden-browser')) {
   await ft((t) => t.visMigNu());
   await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 30000 });
   await tur.click('#solsystem .fl-næste');
+  // Trin 3: rejsen til Enceladus, kredsløbet med ringen, og fontænerne er slukket, mens man gætter
+  await fvent((t) => t.trin() === 'revne' && t.måne() === 'enceladus' && t.tilstand() === 'kredsløb' && t.klar(), null, 240000);
+  const t3 = await ft((t) => ({ fase: t.fase(), ring: t.scenen().ring, fo: t.fontæner() }));
+  tjek('turen, trin 3: rejsen til Enceladus, gættet står, ringen er fremme, og fontænerne er slukket, mens man gætter', t3.fase === 'gæt' && t3.ring && !t3.fo.synlig.fjern && !t3.fo.synlig.nær, JSON.stringify(t3));
+  await tur.click('#solsystem .fl-gæt >> nth=2');
+  await ft((t) => t.visMigNu());
+  await fvent((t) => t.scenen().flyver);
+  await ft((t) => t.hop());
+  await fvent((t) => t.stillet());
+  await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 30000 });
+  const skilte3 = await ft((t) => ({ s: t.skilte(), fo: t.fontæner() }));
+  tjek('turen, trin 3: efter landingen ses fontænerne, og skiltene ved Saturn ("ca. 56 × Månen") og fontænerne står inden for scenen', skilte3.fo.synlig.nær && skilte3.s.some((x) => /Saturn: ca\. 56/.test(x.tekst) && x.inden) && skilte3.s.some((x) => /Fontæner/.test(x.tekst)), JSON.stringify(skilte3));
+  await tur.screenshot({ path: `${UD}/staa-tur-3.png` });
+  // Trin 4: banetegningen kommer først efter gættet, ⏩ lader Enceladus kredse, og Så kommer efter en hel omgang
+  await tur.click('#solsystem .fl-næste');
+  await fvent((t) => t.trin() === 'banen');
+  const b0 = await ft((t) => t.bane().vist);
+  await tur.click('#solsystem .fl-gæt >> nth=1');
+  await fvent((t) => t.bane().vist, null, 10000);
+  await ft((t) => t.visMigNu());
+  const tid4 = await tur.evaluate(() => window.atomlabTest.solsystem.tidsknap());
+  await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 90000 });
+  tjek('turen, trin 4: banetegningen kommer først efter gættet, "Vis mig" trykker ⏩, og Så kommer efter en omgang', !b0 && tid4 === 'hurtig', JSON.stringify([b0, tid4]));
+  await tur.screenshot({ path: `${UD}/staa-tur-4.png` });
+  await tur.evaluate(() => window.atomlabTest.solsystem.sætTid('pause'));
+  await tur.click('#solsystem .fl-næste');
   await tur.waitForFunction(() => document.querySelector('#solsystem .tur-slut'), null, { timeout: 30000 });
   const kort = await læsSlutKort(tur, 'solsystem');
   tjek('turen: "Det så du" med kernesætningen og opsamlingen kan læses uden at rulle, og vejene er "Under isen", "Leg frit" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut) && kort.veje.join('|') === 'Under isen ›|Leg frit|Tag turen igen', JSON.stringify(kort.veje));
   await fvent((t) => t.stillet(), null, 30000);
-  tjek('turen: kameraet er sænket ned på isen igen bag kortet', await ft((t) => t.tilstand()) === 'står');
+  tjek('turen: man står stadig på Enceladus bag kortet', await ft((t) => t.tilstand()) === 'står' && await ft((t) => t.måne()) === 'enceladus');
   // "Reducer bevægelse" (ROLIG): Flyvningen ned er en toning (tæppet toner ind, kameraet hopper, og tæppet toner ud)
   {
     const rc = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
