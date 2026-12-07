@@ -8,8 +8,11 @@
 //   "Drej med Jupiter" (kameraet drejer med Jupiter, så trojanerne og Hilda-trekanten står stille: det, man selv finder).
 // - Handlingerne: "Saml dem alle" (alle klipperne i bæltet flyver ind til én kugle i en ramme med Månen i samme skala)
 //   og "Jupiters takt" (en klippe i 3:1-hullet, de samme to mødesteder med Jupiter og banen, der strækkes ud).
-// - Stederne i træet: Hullerne (oppefra, sorteret) og Jupiters følge (trojanerne). Inde i bæltet (A2) og Vesta og
-//   Ceres (A3) kommer senere.
+// - Stederne i træet: Hullerne (oppefra, sorteret), Inde i bæltet (A2: dykket ned til én klippe, js/asteroider/dyk.js)
+//   og Jupiters følge (trojanerne). Vesta og Ceres (A3) kommer senere.
+// - Alt i AU (bæltet, banerne, ringen og takten) står i gruppen system. Ude ved bæltet er den uden flytning og skala, så
+//   scenens enhed er 1 AU med Solen i midten. Under dykket og ved klippen flytter og skalerer dyk.js den (den flydende
+//   midte), og Solen, Mars og Jupiter stilles med dyk.tilVerden (stil).
 // - Teksterne står i js/data/sider/asteroider.js. Detaljerne står i docs/kode/asteroider.md.
 
 import * as THREE from 'three';
@@ -25,6 +28,8 @@ import {
   hentBaner, ALLE, H14, DELE, dagFraEpoke, pladsAf, KENDTE, KUGLE, MÅNEN_KM, TAKT_A, N_JUPITER, banePlads, takt as taktTal,
 } from '../data/asteroider/baner.js';
 import { lavBælte, SAML_DELE, KEPLER_GLSL, SORTER_GLSL } from '../asteroider/baelte.js';
+import { lavDyk } from '../asteroider/dyk.js';
+import { AU_KM } from '../data/asteroider/klipper.js';
 const ÅR_DØGN = 365.25;
 import { SIDE, SIDER, TAL, TEKST } from '../data/sider/asteroider.js';
 
@@ -77,6 +82,7 @@ export const TRÆ = {
   grupper: [
     { navn: 'Steder', punkter: [
       { id: 'hullerne', navn: 'Hullerne', undertitel: 'Klipperne sorteret efter banens størrelse' },
+      { id: 'inde', navn: 'Inde i bæltet', undertitel: 'Ved én klippe' },
       { id: 'trojanerne', navn: 'Jupiters følge', undertitel: 'To sværme i Jupiters bane' },
     ] },
   ],
@@ -115,6 +121,12 @@ export default {
     const sol = stjerne(SOL_R, 0xfff1c4, 0xff8a1c, 0xffb347, 2.4, { styrke: 1.3 });
     const solLys = glød(0xffd27a, SOL_R * 9, 0.55);
     gruppe.add(sol, solLys);
+    // Alt i AU (se øverst)
+    const system = new THREE.Group();
+    gruppe.add(system);
+    // Solens farver ude ved bæltet og inde ved klippen (en lille hvid sol)
+    const SOL_FARVER = [[sol.userData.materiale.uniforms.farveLys.value, 0xfff1c4, 0xffffff], [sol.userData.materiale.uniforms.farveMork.value, 0xff8a1c, 0xfff2e0],
+      [sol.userData.glorie.material.color, 0xffb347, 0xfff4e6], [solLys.material.color, 0xffd27a, 0xfff6ec]].map(([c, a, b]) => [c, new THREE.Color(a), new THREE.Color(b)]);
     const kugleGeo = new THREE.SphereGeometry(1, TEST_HURTIG ? 24 : 48, TEST_HURTIG ? 12 : 24);
     const lavPlanet = (id, r) => {
       const p = planet(id);
@@ -123,8 +135,17 @@ export default {
         vertexShader: KUGLE_V, fragmentShader: KUGLE_F,
       });
       const kugle = new THREE.Mesh(kugleGeo, mat);
-      kugle.onBeforeRender = (r2, s, kam) => { mat.uniforms.uSol.value.setFromMatrixPosition(kam.matrixWorldInverse); };
+      const pos = new THREE.Vector3(); // AU
+      const tilSol = new THREE.Vector3();
+      // Lyset kommer fra Solens retning (AU), regnet i kameraets retninger (planeten kan være lagt ind på himlen, se stil)
+      kugle.onBeforeRender = (r2, s, kam) => {
+        tilSol.copy(pos).negate().normalize().transformDirection(kam.matrixWorldInverse);
+        mat.uniforms.uSol.value.setFromMatrixPosition(kugle.matrixWorld).applyMatrix4(kam.matrixWorldInverse).addScaledVector(tilSol, 1e6);
+      };
       gruppe.add(kugle);
+      // En lille lysende prik, når planeten er langt væk inde i bæltet (som en klar stjerne)
+      const prik = glød(id === 'mars' ? 0xffb497 : 0xfff0d6, 1, 0);
+      gruppe.add(prik);
       hent(p.kort, (t) => { mat.uniforms.uKort.value = t; mat.uniforms.uHarKort.value = 1; });
       // Banen: én omgang omkring startdatoen
       const N = 256, punkter = new Float32Array(N * 3);
@@ -135,8 +156,8 @@ export default {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(punkter, 3));
       const linje = new THREE.LineLoop(geo, new THREE.LineBasicMaterial({ color: 0x7d8fb8, transparent: true, opacity: 0.5, depthWrite: false }));
-      gruppe.add(linje);
-      return { p, kugle, linje, r, pos: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } };
+      system.add(linje);
+      return { p, kugle, linje, prik, r, sand: p.radius / AU_KM, pos, skærm: { x: 0, y: 0, synlig: false } };
     };
     const mars = lavPlanet('mars', MARS_R);
     const jupiter = lavPlanet('jupiter', JUPITER_R);
@@ -148,8 +169,9 @@ export default {
       if (!aktiv) return;
       baner = b;
       bælte = lavBælte(b, { antal: b.antal, maksPx: LAV_KVALITET ? 2.5 : 3 });
+      Object.assign(bælte.u, dyk.u); // (dykkets uniforms deles med de nære klipper)
       bælte.punkter.renderOrder = 1;
-      gruppe.add(bælte.punkter);
+      system.add(bælte.punkter);
       sætUniforms();
     }).catch(() => { /* uden net: Solen og planeterne står der stadig */ });
 
@@ -161,7 +183,7 @@ export default {
       ringGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
     }
     const ring31 = new THREE.LineLoop(ringGeo, new THREE.LineBasicMaterial({ color: GUL, transparent: true, opacity: 0, depthWrite: false }));
-    gruppe.add(ring31);
+    system.add(ring31);
 
     // ---------- Navnene (HTML oven på 3D-billedet, som overblikket) ----------
     const navneLag = document.createElement('div');
@@ -190,9 +212,15 @@ export default {
     overlag().append(tidLag);
     const datoLinje = tidLag.firstChild;
     let datoVist = '';
+    const noteLinje = tidLag.lastChild;
+    let noteVist = TEKST.note;
     const visDato = () => {
-      const tekst = takt.kører && takt.del > 0 ? TEKST.senere : `${månedTekst(dato)} · ${takt.kører ? `ca. ${Math.round(TAKT_FART)} år i sekundet` : TEKST.tidFrem[hurtig ? 1 : 0]}`;
+      const inde = dyk.aktiv();
+      const tekst = inde ? `${månedTekst(dato)} · ${TEKST.tidenStår}`
+        : takt.kører && takt.del > 0 ? TEKST.senere : `${månedTekst(dato)} · ${takt.kører ? `ca. ${Math.round(TAKT_FART)} år i sekundet` : TEKST.tidFrem[hurtig ? 1 : 0]}`;
       if (tekst !== datoVist) { datoVist = tekst; datoLinje.textContent = tekst; }
+      const note = !inde ? TEKST.note : dyk.øje > 0.5 ? TEKST.noteØje : TEKST.noteInde;
+      if (note !== noteVist) { noteVist = note; noteLinje.textContent = note; }
     };
 
     // ---------- Tællerne øverst (Jupiters takt) og rammen (Saml dem alle) ----------
@@ -284,6 +312,22 @@ export default {
       return { mål: new THREE.Vector3(), retning: r, afstand: afstandForBoks(5.75, 3.7) };
     }
 
+    // ---------- Dykket (A2, js/asteroider/dyk.js) ----------
+    // Den gule ring står forrest i bæltet set fra hjemblikket (2,8 AU fra Solen i Jordens baneplan)
+    const ringAU = blik('asteroider').retning.setY(0).normalize().multiplyScalar(2.8);
+    const dyk = lavDyk({
+      verden, system, gruppe, vindue, tekst: TEKST, ringAU,
+      kanDykke: () => Boolean(bælte) && stedNu === 'asteroider' && !flyvning && !takt.kører && samle === 0 && samleMål === 0 && sorter < 0.02 && sorterMål === 0,
+      vedTryk: () => gåTil('inde'),
+    });
+    // Solen, Mars og Jupiter i scenen: pladsen (AU) med dyk.tilVerden (er den for langt væk, lægges den ind på himlen i
+    // samme retning) og radius rAU, mindst minPx pixel. r0: kuglens egen radius.
+    function stil(obj, au, rAU, minPx, r0 = 1) {
+      const d = dyk.tilVerden(au, obj.position);
+      obj.scale.setScalar(Math.max(rAU * dyk.k * dyk.faktor, minPx * pxPr(d)) / r0);
+      return d;
+    }
+
     // ---------- Sortér, saml og fremhæv ----------
     let sorter = 0, sorterMål = 0;
     let samle = 0, samleMål = 0; // 0-1
@@ -302,7 +346,7 @@ export default {
       // Lysstyrken følger, hvor stort bæltet er på skærmen (ellers bliver midten hvid på små skærme, hvor prikkerne ligger
       // oven i hinanden), og en tablet har en tredjedel så mange prikker
       const bæltePx = 2.8 / pxPr(kamera.position.distanceTo(orbit.target));
-      u.uLys.value = 0.4 * THREE.MathUtils.clamp((bæltePx / 200) ** 0.8, 0.3, 1.3) * (ANTAL < 30000 ? 1.4 : 1);
+      u.uLys.value = (dyk.aktiv() ? 0.55 : 0.4 * THREE.MathUtils.clamp((bæltePx / 200) ** 0.8, 0.3, 1.3)) * (ANTAL < 30000 ? 1.4 : 1);
       u.uBaelteLys.value = bælteLys;
       u.uTrojanLys.value = trojanLys;
       u.uKugle.value.copy(kuglePos);
@@ -341,21 +385,58 @@ export default {
 
     // Kontakten "Drej med Jupiter" (det, man selv finder: trojanerne og Hilda-trekanten står stille)
     const drejKnap = { tekst: 'Drej med Jupiter', til: false, skift: (til) => { drej = til; jupiterVinkel = null; } };
-    const styring = [navneKnap((til) => { navneTil = til; }), skyder, drejKnap, samlKnap, taktKnap];
-    void opdaterKnapper;
+    const navneK = navneKnap((til) => { navneTil = til; });
+    // Inde i bæltet: "Som øjet ser" og vejen ud
+    const øjeKnap = { tekst: TEKST.somØjet, til: false, skift: (til) => dyk.somØjet(til) };
+    const udKnap = { tekst: TEKST.udAf, handling: () => gåTil('asteroider') };
+    const UDE = [navneK, skyder, drejKnap, samlKnap, taktKnap], INDE = [navneK, øjeKnap, udKnap];
+    const styring = [...UDE];
+    let styringInde = false;
+    function sætStyring(inde) {
+      if (inde === styringInde) return;
+      styringInde = inde;
+      if (!inde) { øjeKnap.til = false; dyk.somØjet(false); }
+      styring.splice(0, styring.length, ...(inde ? INDE : UDE));
+      opdaterKnapper();
+    }
     void sætKontakt;
 
     // ---------- Stederne ----------
     function gåTil(id, hop = false) {
-      if (!['asteroider', 'hullerne', 'trojanerne'].includes(id)) return;
+      if (!['asteroider', 'hullerne', 'inde', 'trojanerne'].includes(id)) return;
       stopTakt();
-      stedNu = id;
       samleMål = 0;
+      if (id === 'inde') {
+        // Dykket: bæltet står stille på datoen, usorteret og ikke samlet
+        if (!baner || !bælte || dyk.tilstand === 'ned' || dyk.tilstand === 'inde') return;
+        stedNu = 'inde';
+        flyvning = null;
+        samle = 0;
+        sætSorter(0, false);
+        skyder.sæt?.(0);
+        bælteLysMål = bælteLys = 1;
+        trojanLysMål = trojanLys = 0.8;
+        dyk.start(baner, dato);
+        if (hop) dyk.test.hop();
+        sætStyring(true);
+        return;
+      }
+      stedNu = id;
       const b = blik(id);
+      const indstil = () => {
+        sætSorter(id === 'hullerne' ? 1 : 0);
+        bælteLysMål = id === 'trojanerne' ? 0.3 : 1;
+        trojanLysMål = id === 'trojanerne' ? 1.5 : 0.8;
+      };
+      if (dyk.aktiv()) {
+        // Ud af bæltet først (ned i skala), så til stedet
+        sætStyring(false);
+        dyk.ud(b, () => { jupiterVinkel = null; indstil(); });
+        if (hop) dyk.test.hop();
+        return;
+      }
       flyvTil({ ...b, varighed: hop ? 0.0001 : null });
-      sætSorter(id === 'hullerne' ? 1 : 0);
-      bælteLysMål = id === 'trojanerne' ? 0.3 : 1;
-      trojanLysMål = id === 'trojanerne' ? 1.5 : 0.8;
+      indstil();
     }
 
     // ---------- Jupiters takt ----------
@@ -363,7 +444,7 @@ export default {
     // så det første møde kommer efter ca. 1,2 s. Møderne sker de samme to steder (180° fra hinanden).
     const taktGruppe = new THREE.Group();
     taktGruppe.visible = false;
-    gruppe.add(taktGruppe);
+    system.add(taktGruppe);
     // Klippen og Jupiter skal kunne ses på en tablet uden at kigge efter (orkestratorens ønske 7. december 2026): et skær
     // om begge, en lys kerne i klippen og et kort spor bag dem (klippen ca. et år, Jupiter ca. to år)
     const klippe = glød(0xfff0b0, 1, 1);
@@ -516,8 +597,10 @@ export default {
     const kuglePos = new THREE.Vector3();
     const kameraAkse = new THREE.Vector3();
     const v = new THREE.Vector3();
+    // p i AU (scenens plads regnes af dyk.tilVerden, også når det er lagt ind på himlen)
     const skærmPunkt = (p, ud) => {
-      v.copy(p).project(kamera);
+      dyk.tilVerden(p, v);
+      v.project(kamera);
       ud.x = ((v.x + 1) / 2) * innerWidth;
       ud.y = ((1 - v.y) / 2) * innerHeight;
       ud.synlig = v.z < 1 && v.z > -1;
@@ -572,9 +655,11 @@ export default {
       if (!aktiv) return;
       vr = vindue.getBoundingClientRect();
       flyv(dt);
+      dyk.opdater(dt); // dykket: kameraet, den flydende midte, tælleren og mærket
+      const inde = dyk.aktiv();
       // Drej med Jupiter: kameraet (og målet) drejer om Solen lige så meget, som Jupiter har flyttet sig
       const lJ = jupiterLængde(dato);
-      if (drej && jupiterVinkel != null && !flyvning) {
+      if (drej && jupiterVinkel != null && !flyvning && !inde) {
         const dv = vinkelForskel(lJ, jupiterVinkel);
         if (dv) {
           kamera.position.applyAxisAngle(OP, dv);
@@ -596,20 +681,33 @@ export default {
       kamera.updateMatrixWorld();
       kameraAkse.set(0, 0, 1).applyQuaternion(kamera.quaternion);
 
-      // Planeterne: pladsen på datoen, mindst MIN_PX i radius
+      // Planeterne: pladsen på datoen, mindst MIN_PX i radius. Under dykket bliver de (og Solen) tegnet mindre og mindre,
+      // til de inde ved klippen har deres rigtige størrelse (g: 1 ude, 0 inde), og banerne toner væk.
+      const g = dyk.overdriv();
       for (const p of [mars, jupiter]) {
         p.pos.set(...tilProgram(plads(p.p, new Date(dato))));
-        p.kugle.position.copy(p.pos);
         // Under "Jupiters takt" er Jupiter mindst 9 pixel i radius, så den kan ses på en tablet
-        const minPx = takt.kører && p === jupiter ? 9 : MIN_PX;
-        p.kugle.scale.setScalar(Math.max(p.r, minPx * pxPr(kamera.position.distanceTo(p.pos))));
+        const minPx = takt.kører && p === jupiter ? 9 : 1.2 + (MIN_PX - 1.2) * g;
+        const d = stil(p.kugle, p.pos, p.sand * (p.r / p.sand) ** g, minPx);
         skærmPunkt(p.pos, p.skærm);
+        p.prik.visible = g < 0.999;
+        if (p.prik.visible) {
+          p.prik.position.copy(p.kugle.position);
+          p.prik.scale.setScalar((p === jupiter ? 13 : 9) * pxPr(d));
+          p.prik.material.opacity = (1 - g) * (p === jupiter ? 0.8 : 0.45);
+        }
+        if (inde) {
+          p.linje.material.opacity = 0.5 * g;
+          p.linje.visible = g > 0.02;
+        } else p.linje.visible = true;
       }
-      sol.scale.setScalar(Math.max(1, (2.5 * pxPr(kamera.position.length())) / SOL_R));
-      solLys.scale.setScalar(Math.max(SOL_R * 9, 34 * pxPr(kamera.position.length())));
+      const dSol = stil(sol, hjælp.set(0, 0, 0), SOL_R * (0.00465 / SOL_R) ** (1 - g), 2.5, SOL_R);
+      solLys.position.copy(sol.position);
+      solLys.scale.setScalar(Math.max(sol.scale.x * SOL_R * 9 * (0.45 + 0.55 * g), 34 * pxPr(dSol)));
+      for (const [c, a, b] of SOL_FARVER) c.lerpColors(a, b, 1 - g);
 
       // Rammen med Månen og kuglen
-      const visRamme = samle > 0 || samleMål > 0;
+      const visRamme = !inde && (samle > 0 || samleMål > 0);
       ramme.hidden = !visRamme;
       hud.visible = visRamme;
       const rm = rammeMål();
@@ -656,14 +754,14 @@ export default {
 
       // Navnene
       skærmPunkt(hjælp.set(0, 0, 0), solSkærm);
-      const vis = navneTil && !flyvning;
+      const vis = navneTil && !flyvning && !dyk.flyver();
       sæt(navne.solen, solSkærm, vis && solSkærm.synlig);
       sæt(navne.mars, mars.skærm, vis && mars.skærm.synlig);
       sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig);
       // Bæltets navn: på den side af bæltet, der vender mod kameraet, lidt til siden
       const az = Math.atan2(kamera.position.x - orbit.target.x, kamera.position.z - orbit.target.z) + 0.55;
       skærmPunkt(hjælp.set(Math.sin(az) * 2.75, 0, Math.cos(az) * 2.75), bælteSkærm);
-      sæt(navne.bæltet, bælteSkærm, vis && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne');
+      sæt(navne.bæltet, bælteSkærm, vis && !inde && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne');
       // Skiltet ved 3:1-hullet: det punkt på ringen, der står lavest på skærmen
       if (hulLys > 0.6 && !takt.kører) {
         let fundet = false;
@@ -732,6 +830,8 @@ export default {
       },
       opdater(dt, tid) {
         tidNu = tid;
+        dyk.drej(tid); // klippen drejer langsomt
+        if (dyk.aktiv()) return; // inde i bæltet står tiden stille
         if (takt.kører) {
           dato += dt * TAKT_FART * ÅR_MS;
           kørTakt(dt);
@@ -743,6 +843,7 @@ export default {
       },
       stop() {
         aktiv = false;
+        dyk.stop();
         navneLag.remove();
         tæller.remove();
         ramme.remove();
@@ -785,6 +886,10 @@ export default {
         // køres for hvert punkt og skriver pladsen i et billede med flydende tal (tests/asteroider.mjs sammenligner med Node)
         shaderPladser: (ider, dag) => shaderPladser(verden.renderer, bælte, ider, dag),
         baneTal: (k) => (baner ? { a: baner.a[k], e: baner.e[k], i: baner.i[k], Ω: baner.Ω[k], ω: baner.ω[k], M: baner.M[k], trojaner: baner.trojaner[k] } : null),
+        // Dykket (js/asteroider/dyk.js): tilstand, hop, mål, tæller, mærke, kamera, klippe, bane, fri, ring og uniforms
+        dyk: dyk.test,
+        sted: () => stedNu,
+        solSkala: () => ({ sol: sol.scale.x * SOL_R, k: dyk.k }),
       },
     };
   },

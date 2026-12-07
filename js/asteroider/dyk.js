@@ -606,6 +606,9 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     } else if (klippe) klippe.m.gruppe.visible = false;
     prikMat.uniforms.uMaalLys.value = ind * (1 - THREE.MathUtils.smoothstep(rPx, 0.8, 2.2)) * 2.2;
 
+    // Skiltene regnes med kameraet, som det står i dette billede (asteroider.js gør det samme bagefter)
+    kamera.lookAt(orbit.target);
+    kamera.updateMatrixWorld();
     // Tælleren: under dykket og 3 s ved klippen (så går den væk, og mærket kommer)
     const visTæller = tilstand === 'ned' || (tilstand === 'inde' && tInde < 3.4);
     if (visTæller && baner) {
