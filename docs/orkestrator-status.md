@@ -4,7 +4,7 @@
 
 ## Hvad kører, og hvad venter
 - **Orkestrator nu:** session_01VDmQuAAsEdCFE9BweHJCAV, "Orkestrator · Måner og asteroidebæltet", startet 6. december kl. 20:28 UTC med [prompt-maaner-orkestrator.md](prompt-maaner-orkestrator.md) (jeres go: "Bare kør hele natten"). Tjek bestilt med `send_later` ca. hver time.
-- **Kører (6. december kl. 20:29 UTC):** Måner · L2: Landingen og Europa-turen (session_01VDmQu89iDzj1UJuWhhN4Jk, xhigh) og Solsystemet · Asteroidebæltet: fakta og drejebog (session_01VDmQu92cd95ZHtDGRTdmuc, xhigh, kun dokumenter). Køen derefter: L3, asteroidebæltets byggetrin, L4 (max), L5. L1 er merget (#632).
+- **Kører (7. december kl. 10 UTC):** Måner · L3: Enceladus (session_01VDmQuBSoDUgqdviEPcNVfD, xhigh). **Jeres ønske 7. december: kun én session ad gangen** (to samtidig ramte 5-timersgrænsen kl. 05:25). Køen derefter: asteroidebæltet A2 (Dykket), L4 (max), A3, L5, A4. Merget: L2 (#636), asteroidebæltets drejebog (#634-#635) og A1 (#637).
 - **Jeres go 6. december: "du kører bare nu", gå med anbefalingerne.** Tablet-prøverne 6. december er merget (#606-#610).
 - **Færdigt 6. december:** "Når atomer mødes" (#612), "Dit første atom" trin 5 ("Kun grafik" skjulte systemet, #613), rodaarsager.md delt op (#614) og de ustabile tests (#615).
 - **Færdigt 6. december:** #617 Atomets toner, #619 Gådernes lampe, #620 Batteriet, #621 Jezero, #627 Reaktoren, #628 Stjerneovnen (plads på tablet/telefon), #629-#630 drejebogen "Land og stå på månerne" (6 trin, L1-L5). **Kører:** intet.
