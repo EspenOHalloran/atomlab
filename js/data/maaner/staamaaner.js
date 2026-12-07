@@ -34,8 +34,8 @@ export const STEDER = {
 };
 
 const enhed = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
-// Fra Europas retninger til stedets [øst, nord, op]
-function lokalt(st, v) {
+// Fra Europas retninger til stedets [øst, nord, op] (eksporteret til kloden i js/maaner/maaneklode.js)
+export function lokalt(st, v) {
   const φ = st.bredde * GRAD, λ = st.længde * GRAD;
   const øst = [-Math.sin(λ), Math.cos(λ), 0];
   const nord = [-Math.sin(φ) * Math.cos(λ), -Math.sin(φ) * Math.sin(λ), Math.cos(φ)];
@@ -104,6 +104,46 @@ export function jupiterFase(st, klokke) {
 // Klokken som tekst (Europas klokke, kl. 12 er middag)
 export const klokken = (t) => `${String(Math.floor(t)).padStart(2, '0')}:${String(Math.floor((t % 1) * 60)).padStart(2, '0')}`;
 
+
+// ---------- Kredsløbet og landingen (L2) ----------
+// Kameraet i kredsløb står over dette punkt på Europa (grader) og kigger ind mod midten. Det står nord for Conamara, og
+// skærmens "op" peger mod stedet (mod syd), så øst er til venstre: Solen lyser fra venstre, og grænsen mellem dag og nat
+// står på højkant lige til højre for ringen (kl. 6,6 står Solen lodret over ca. 167° Ø, så grænsen går ved ca. 77° Ø, 9°
+// vest for stedet). Jupiter (ca. 0° Ø) står uden for billedet. Flyvningen ned kommer nordfra, drejer blikket mod vest
+// under ca. 40 km og ender med Jupiter over horisonten.
+export const KREDSLØB = { bredde: 30, længde: 94 };
+// Landingen: hele flyvningen fra kredsløb til øjenhøjde (sekunder), og op igen
+export const FLYV_TID = { ned: 10, op: 5, pusle: 2.2 };
+
+// ---------- Puslespillet (trin 2) ----------
+// Galileos billede (europa-pusle.jpg fra billeder/solsystem/lav_pusle.py): E6ESBRTPLN01 fra 20. februar 1997, 640 × 420
+// punkter (53 m pr. punkt) lige nord for stedet. øst og nord: billedets kanter (m fra stedet, som lagene). Solen stod
+// lavt i øst.
+// Flagerne (punkter i billedet, x mod højre og y nedad) er tre stykker af den store, stribede flage til venstre i
+// billedet, hvor en dobbeltryg på langs og to på skrå krydser hinanden. I puslespillet er de flyttet ud i det rodede felt
+// mod øst og drejet (fra: midten og vinklen i grader), og hullerne efter dem er fyldt med det rodede felt længere mod øst
+// (fyld: hvor langt væk det hentes). Det er tegnet af os, og det står i billedet og i "Ærligt talt". rygge: de gamle
+// dobbeltrygge, der lyser op hen over flagerne, når puslespillet er lagt.
+export const PUSLE = {
+  fil: 'europa-pusle.jpg',
+  px: [640, 420],
+  øst: [-20503, 13007],
+  nord: [-1352, 20908],
+  km: 53 * Math.cos(STEDER.europa.bredde * GRAD) / 1000, // km pr. punkt mod øst (og ca. mod nord)
+  flager: [
+    { poly: [[70, 92], [130, 86], [168, 110], [170, 160], [120, 176], [76, 166], [60, 128]], fra: [498, 96, 38] },
+    { poly: [[76, 166], [120, 176], [116, 226], [78, 244], [30, 228], [26, 184]], fra: [482, 292, -32] },
+    { poly: [[120, 176], [170, 160], [182, 214], [166, 262], [118, 250], [116, 226]], fra: [584, 196, 52] },
+  ],
+  fyld: [420, 0],
+  rygge: [
+    [[118, 75], [117, 140], [115, 195], [117, 245], [125, 300]],
+    [[0, 140], [33, 157], [110, 192], [160, 213], [207, 235]],
+    [[50, 297], [100, 262], [147, 223]],
+  ],
+  fang: 26, // px på skærmen: så tæt på pladsen falder flagen selv på plads (stilguiden B5)
+};
+
 // ---------- Teksterne ----------
 // Faktatjekket 6. december 2026 (L1) mod drejebogens afsnit 15 og fakta-maaner-liv.md: havet ("nok", målt indirekte med
 // magnetfeltet), flagerne (NASA PIA00591: "nogle store som en by", "måske vand eller blød is"), bunden rotation, Jupiter
@@ -111,9 +151,40 @@ export const klokken = (t) => `${String(Math.floor(t)).padStart(2, '0')}:${Strin
 // ingen luft (NASA: "a tenuous atmosphere of oxygen"), ca. −160 °C (RS), 1,31 m/s² (regnet), strålingen dødelig for et
 // menneske (NASA, uden tal), et døgn 3,55 jorddøgn og formørkelsen en kort stund i hvert omløb (regnet, RS). "Måske kun
 // ca. 3 km nede" (Schmidt m.fl. 2011, Nature 479: linser af vand "as shallow as 3 kilometres", drejebogens afsnit 15).
+// L2 (6.-7. december 2026): flagerne er "flyttet og drejet" (NASA/JPL PIA01177: "broken into many separate plates that have
+// moved laterally and rotated"), forskerne har lagt dem tilbage ud fra rygge, der går igennem (Spaun m.fl. 1998, GRL 25,
+// 4277-4280: "through-trending linear features", flyttet 1-5 km, 81 % drejet, ca. 11° i snit, læst i resuméet), striberne
+// på højkant (regnet: Jupiters akse er parallel med Europas og vandret mod nord set fra ækvator), og at tidevandet holder
+// havet flydende (NASA, "Europa Tide Movie": "tidal heating is what keeps Europa's ocean liquid").
 export const KNAP = {
   formørkelse: '🌑 Solen bag Jupiter',
   klokke: 'Klokken på Europa',
+  land: '🧍 Land i Conamara',
+  op: '↑ Op i kredsløb',
+  ned: '↓ Ned på isen',
+  pusle: '🧩 Puslespillet',
+  navne: 'Navne',
+};
+
+// Svarene på spørgsmålene (bruges både i turens "Hvorfor …?" og i panelet, så de ikke kan sige noget forskelligt,
+// drejebogens afsnit 8)
+export const HVORFOR = {
+  flagerne: {
+    spørg: 'Hvordan ved vi, at flagerne har flyttet sig?',
+    svar: 'Flagerne passer sammen som et puslespil: Lægger man dem tilbage, fortsætter de gamle rygge i isen fra flage til flage. Sådan har forskerne lagt flagerne i Conamara tilbage på Galileos billeder. Nogle er flyttet flere kilometer, og de fleste er drejet.',
+  },
+  stille: {
+    spørg: 'Hvorfor står Jupiter stille på himlen?',
+    svar: 'Europa vender altid den samme side mod Jupiter, ligesom Månen gør mod Jorden. Derfor står Jupiter altid det samme sted, set herfra lavt over horisonten mod vest. Jupiter er ca. 12° bred på himlen, ca. 23 gange så bred som fuldmånen set fra Jorden.',
+  },
+  højkant: {
+    spørg: 'Hvorfor står Jupiters striber på højkant?',
+    svar: 'Du står ved Europas ækvator og ser Jupiter ude ved horisonten. Jupiters akse peger mod nord ligesom Europas, og nord er til højre for dig, når du ser mod Jupiter. Derfor står striberne lodret.',
+  },
+  sort: {
+    spørg: 'Hvorfor er himlen sort om dagen?',
+    svar: 'Europa har næsten ingen luft. På Jorden spreder luften sollyset, så himlen bliver blå. Uden luft er himlen sort, også når Solen skinner, og skyggerne er skarpe. Solen er kun en lille, hvid prik, og lyset er ca. 25 gange svagere end hos os, for Jupiter og dens måner er ca. fem gange så langt fra Solen som Jorden.',
+  },
 };
 
 export const TAL = [
@@ -123,37 +194,33 @@ export const TAL = [
   ['Tyngde', '1,31 m/s²'],
 ];
 
+const emne = (h) => ({ titel: h.spørg, tekst: `<p>${h.svar}</p>` });
 export const SIDE = {
-  kort: 'Du står på isen på Europa, en af Jupiters store måner. Her i Conamara er isen brækket i flager, der har flyttet sig og er frosset fast igen. Under isen er der nok et hav, større end alle Jordens have tilsammen.',
-  emner: [
-    {
-      titel: 'Hvorfor står Jupiter stille på himlen?',
-      tekst: '<p>Europa vender altid den samme side mod Jupiter, ligesom Månen gør mod Jorden. Derfor står Jupiter altid det samme sted, set herfra lavt over horisonten mod vest. Jupiter er ca. 12° bred på himlen, ca. 23 gange så bred som fuldmånen set fra Jorden. Striberne står på højkant, for Jupiters akse peger mod nord, ligesom Europas.</p>',
-    },
-    {
-      titel: 'Hvorfor går Solen bag Jupiter?',
-      tekst: `<p>Et døgn på Europa varer 3,55 af vores døgn, for så lang tid tager én tur rundt om Jupiter. Klokken her er delt i 24 lige store dele, så kl. 12 er middag, men hver "time" varer ca. 3,5 af vores timer. Hver eftermiddag glider Solen ind bag Jupiter, og så står Europa i Jupiters skygge i et par timer. ${handling(KNAP.formørkelse)}</p>`,
-    },
-    {
-      titel: 'Hvorfor er himlen sort om dagen?',
-      tekst: '<p>Europa har næsten ingen luft. På Jorden spreder luften sollyset, så himlen bliver blå. Uden luft er himlen sort, også når Solen skinner, og skyggerne er skarpe. Solen er kun en lille, hvid prik, og lyset er ca. 25 gange svagere end hos os, for Jupiter og dens måner er ca. fem gange så langt fra Solen som Jorden.</p>',
-    },
-    {
-      titel: 'Kunne man stå her?',
-      tekst: '<p>Det er ca. −160 °C, og tyngden er 1,31 m/s², lidt mindre end på Månen. Men strålingen fra Jupiter er dødelig for et menneske på kort tid, og der er ingen luft at trække vejret i. Ingen har stået her, og ingen rumsonde er landet på Europa.</p>',
-    },
-  ],
+  kort: 'I Conamara på Europa, en af Jupiters store måner, er isen brækket i flager, der har flyttet sig og er frosset fast igen. Under isen er der nok et hav, større end alle Jordens have tilsammen.',
+  emner: [emne(HVORFOR.flagerne), emne(HVORFOR.stille), emne(HVORFOR.højkant), emne(HVORFOR.sort)],
   videre: [gå('solsystem:underisen', 'Under isen: havet under Europa'), gå('solsystem:jupiter:europa', 'Se Europa fra rummet')],
-  nørd: '<p><b>Himlen:</b> Solen, Jupiter og stjernerne står, hvor de ville stå set fra Conamara (ca. 9° N og 86° Ø på Europa). Jupiters midte står ca. 4° over horisonten mod vest, og Jupiter er 12,2° bred (Jupiters radius 71.492 km og Europas afstand 671.100 km). Solen flytter sig ca. 4,2° i timen. Den glider ind bag Jupiter ca. 10° over horisonten og kommer først frem igen, når den er under horisonten.</p><p><b>Europas skygge:</b> Lige før solopgang står Solen bag Europa, og Jupiter er fuld. Så kan man se Europas egen skygge som en lille sort prik på Jupiter.</p><p><b>Flagerne:</b> Nogle af flagerne i Conamara er store som en by. Forskerne tror, at isen brækkede op og flyttede sig, fordi der var vand eller blød is lige under, måske kun ca. 3 km nede.</p>',
-  billeder: '<p>Isen er Galileos billeder af Conamara fra 1997 (12ESCHAOS_01 fra 16. december og E6ESBRTPLN01 fra 20. februar) i USGS\' mosaikker (Bland 2021), og længere væk Europas kort fra Voyager og Galileo. Credit: NASA/JPL/USGS, Galileo SSI-holdet. Jupiters kort er det samme som ved Jupiter (se Billederne der).</p>',
-  ærligt: '<p>Billedet af isen er Galileos fra 1997. Højderne er gættet ud fra skyggerne i billedet og tegnet af os, også hvor høje flagerne er, og alt mindre end ca. 20 m er tegnet. Isens svage brune tone er lagt på efter Galileos billeder i naturlige farver. Jupiter står det rigtige sted, er den rigtige størrelse og har den rigtige fase, men skyerne er fra et kort, ikke fra den dag. Solens højde over Europas ækvator ændrer sig lidt i løbet af Jupiters år, her står den lige over den. Skæret om Solen er tegnet, som et kamera ville se det. Ingen har stået på Europa. Strålingen ville dræbe et menneske på kort tid, og der er ingen luft.</p>',
+  nørd: `<p><b>Himlen:</b> Solen, Jupiter og stjernerne står, hvor de ville stå set fra Conamara (ca. 9° N og 86° Ø på Europa). Jupiters midte står ca. 4° over horisonten mod vest, og Jupiter er 12,2° bred (Jupiters radius 71.492 km og Europas afstand 671.100 km).</p><p><b>Solen bag Jupiter:</b> Klokken på Europa er delt i 24 lige store dele af et døgn, som varer 3,55 af vores døgn. Solen flytter sig ca. 4,2° i timen. Hver eftermiddag glider den ind bag Jupiter ca. 10° over horisonten, og Europa står i Jupiters skygge, til Solen er gået ned. ${handling(KNAP.formørkelse)}</p><p><b>Europas skygge:</b> Lige før solopgang står Solen bag Europa, og Jupiter er fuld. Så kan man se Europas egen skygge som en lille sort prik på Jupiter.</p><p><b>Flagerne:</b> Nogle af flagerne i Conamara er store som en by. Forskerne tror, at isen brækkede op og flyttede sig, fordi der var vand eller blød is lige under, måske kun ca. 3 km nede.</p>`,
+  billeder: '<p>Isen er Galileos billeder af Conamara fra 1997 (12ESCHAOS_01 fra 16. december og E6ESBRTPLN01 fra 20. februar) i USGS\' mosaikker (Bland 2021), og længere væk og fra rummet Europas kort fra Voyager og Galileo. Puslespillet er E6ESBRTPLN01, som det blev taget. Credit: NASA/JPL/USGS, Galileo SSI-holdet. Jupiters kort er det samme som ved Jupiter (se Billederne der).</p>',
+  ærligt: '<p>Billedet af isen er Galileos fra 1997. Højderne er gættet ud fra skyggerne i billedet og tegnet af os, også hvor høje flagerne er, og alt mindre end ca. 20 m er tegnet. Isens svage brune tone er lagt på efter Galileos billeder i naturlige farver. I puslespillet har vi selv flyttet tre stykker af en flage, så du kan lægge dem tilbage, og længere og mere drejet end i Conamara, hvor flagerne er flyttet 1-5 km og drejet ca. 11° i snit. Jupiter står det rigtige sted, er den rigtige størrelse og har den rigtige fase, men skyerne er fra et kort, ikke fra den dag. Solens højde over Europas ækvator ændrer sig lidt i løbet af Jupiters år, her står den lige over den. Skæret om Solen er tegnet, som et kamera ville se det. Ingen har stået på Europa, og ingen rumsonde er landet der. Strålingen ville dræbe et menneske på kort tid, og der er ingen luft.</p>',
 };
 
-// Kort forklaring under billedet, mens man står (klokken og formørkelsen)
+// Kort forklaring under billedet (fortælleren) og skiltene i scenen
 export const TEKST = {
   sted: (navn) => `${navn} på Europa`,
+  kredsløb: 'Europa fra kredsløb. Tryk på den gule ring for at lande i Conamara.',
+  flyver: 'Vi flyver ned og lander …',
+  op: 'Vi flyver op i kredsløb …',
   stå: 'Træk for at se dig omkring. Rul eller knib for at bruge kikkerten. ▶ lader dagen gå.',
   formørkelse: 'Solen glider ind bag Jupiter. Se kanten af Jupiter lyse op.',
+  pusle: 'Galileos billede af Conamara set ovenfra. Træk de gule flager på plads.',
+  lagt: 'Stregerne fortsætter fra flage til flage.',
+  ring: 'Conamara Chaos',
+  jupiter: 'Jupiter: ca. 23 × Månen',
+  solen: 'Solen',
+  modJupiter: 'Jupiter',
+  billede: 'Galileos billede fra 1997',
+  flyttet: 'Galileos billede fra 1997. De tre gule stykker har vi flyttet.',
+  højde: (km) => (km >= 10 ? `${Math.round(km).toLocaleString('da-DK')} km` : km >= 1 ? `${km.toFixed(1).replace('.', ',')} km` : `${Math.max(2, Math.round(km * 1000))} m`),
 };
 
 export { kontakt };
