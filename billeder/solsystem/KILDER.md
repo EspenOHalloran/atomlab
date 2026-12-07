@@ -123,3 +123,12 @@ NASA's billeder er offentligt ejede (public domain), men NASA skal nævnes som k
 | Fil | Hvad | Kilde | Licens |
 |---|---|---|---|
 | `maaner-landskab/europa-h0` … `-h3` (PNG) og `europa-f0` … `-f3` (JPEG), `-lille` og `europa.json` (i alt ca. 4,4 MB uden `-lille`) | Lagene ved Conamara (8,9° N, 86,1° Ø): højdekort (16 bit i rød og grøn som Mars' lag: `h0` 2 × 2 km med 2 m, `h1` 8 × 8 km med 8 m, `h2` 64 × 64 km med 64 m og `h3` ca. 524 × 524 km med 512 m) og isens lysstyrke uden skyggerne. **Der findes ingen fri højdemodel af Conamara**, så højderne er regnet ud fra skyggerne i Galileos billeder (fotoklinometri med Solen 15° over horisonten i øst) og tegnet af os: alt under ca. 20 m er tegnet, og de sorte skygger er lagt som stejle klinter (afprøvet ved at lyse højderne op igen som i billedet: samme mønster, 2,0 % skygge i billedet og 1,8 % i tegningen) | USGS Astrogeology: Bland, M.T., 2021, "Photogrammetrically Controlled, Equirectangular Galileo Image Mosaics of Europa" (doi 10.5066/P9VKKK7C), mosaikkerne `12ESCHAOS_01` (16. december 1997, ca. 9 m pr. punkt, til lag 0 og 1) og `E6ESBRTPLN01` (20. februar 1997, ca. 53 m, til lag 1 og 2). Lag 3: `europa-8k.jpg` (se ovenfor). Galileo: NASA/JPL/USGS, Galileo SSI-holdet | USGS-siden: "Access Constraints: None", "Use Constraints: None" (NASA/USGS: public domain). Kilden nævnes |
+
+## Asteroidebæltet (spor Solsystemet, A1, 7. december 2026)
+
+`asteroider/lav_asteroider.py` laver banefilerne til Asteroidebæltet og overblikket (`js/data/asteroider/baner.js`). Kør `python3 -I lav_asteroider.py` (henter ca. 14 MB JSON fra JPL).
+
+| Fil | Hvad | Kilde | Licens |
+|---|---|---|---|
+| `asteroider/baner-0.bin`, `-1.bin` og `-2.bin` (63, 248 og 649 KB) og `js/data/asteroider/banefil.js` | Banerne (a, e, i, Ω, ω og M på epoken 9. juni 2026 som 16 bit og H) for de 75.647 asteroider med H under 15 i hovedbæltet (63.995) og blandt Jupiters trojanere (11.652), sorteret efter H. Hentet 6. december 2026 | NASA/JPL Solar System Dynamics, Small-Body Database Query API (`ssd-api.jpl.nasa.gov/sbdb_query.api`, klasserne IMB, MBA, OMB og TJN, `full-prec`) | Offentlige data fra NASA/JPL. Krediteres "NASA/JPL Solar System Dynamics" (i panelets "Ærligt talt": "NASA's JPL") |
+| `maanen-2k.jpg` (findes) | Månen i rammen "Samme skala: Månen og kuglen" | Se Månen ovenfor | Public domain (NASA) |

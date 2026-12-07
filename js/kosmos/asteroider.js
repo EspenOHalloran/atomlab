@@ -42,6 +42,8 @@ const SORTER_S = 2; // sorteringen glider fra 0 til 1
 const TAKT_S = [6, 3.2, 2.4];
 const TAKT_FART = (2 * 11.862) / TAKT_S[0]; // år i sekundet i første del
 const GUL = 0xffd54a;
+const OP = new THREE.Vector3(0, 1, 0);
+const MÅNE_DREJ = new THREE.Quaternion().setFromAxisAngle(OP, -Math.PI / 2); // Månens forside (kortets midte, +x) mod kameraet
 const ANTAL = TEST_HURTIG ? DELE[0].antal : LAV_KVALITET ? H14 : ALLE;
 
 // Kuglerne (Mars og Jupiter): kort og lys fra Solen, regnet i kameraets retninger (som overblikket)
@@ -268,10 +270,11 @@ export default {
     const jupiterRetning = () => hjælp2.set(...tilProgram(plads('jupiter', new Date(dato)))).setY(0).normalize();
     function blik(id) {
       const j = jupiterRetning().clone();
-      if (id === 'hullerne') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(3.55, 3.55) };
+      if (id === 'hullerne') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(3.75, 3.75) };
       if (id === 'trojanerne') {
-        // Oppefra og lidt fra den modsatte side af Jupiter, så Jupiter står øverst og de to sværme til hver side
-        return { mål: j.clone().multiplyScalar(2.4), retning: new THREE.Vector3(0, 1, 0).addScaledVector(j, -0.32), afstand: afstandForBoks(5.9, 4.2) };
+        // Hele Jupiters bane næsten oppefra med Solen i midten: Jupiter går rundt på et år i sekundet, så et blik, der
+        // følger Jupiter, ville være forkert efter et par sekunder (og det at følge Jupiter er kontakten "Drej med Jupiter")
+        return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0).addScaledVector(j, -0.22), afstand: afstandForBoks(6.1, 5.9) };
       }
       // Hjemblikket: skråt oppefra, Jupiter på den fjerne side lidt til højre
       const az = Math.atan2(j.x, j.z) + Math.PI + 40 * GRAD;
@@ -294,6 +297,10 @@ export default {
       u.uSving.value = ROLIG ? 0 : 2.4 * Math.PI;
       u.uPx.value = verden.renderer.getPixelRatio();
       u.uAfstand0.value = afstandForBoks(5.75, 3.7);
+      // Lysstyrken følger, hvor stort bæltet er på skærmen (ellers bliver midten hvid på små skærme, hvor prikkerne ligger
+      // oven i hinanden), og en tablet har en tredjedel så mange prikker
+      const bæltePx = 2.8 / pxPr(kamera.position.distanceTo(orbit.target));
+      u.uLys.value = 0.4 * THREE.MathUtils.clamp((bæltePx / 200) ** 0.8, 0.3, 1.3) * (ANTAL < 30000 ? 1.4 : 1);
       u.uBaelteLys.value = bælteLys;
       u.uTrojanLys.value = trojanLys;
       u.uKugle.value.copy(kuglePos);
@@ -320,7 +327,6 @@ export default {
         if (samleMål > 0) { samleMål = 0; return; }
         samleMål = 1;
         samle = Math.min(samle, 0.0001);
-        forklaring(`<p>${TEKST.samletSlut}. Alt i bæltet vejer kun ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.</p>`);
       },
       deaktiv: () => !bælte,
     };
@@ -482,6 +488,7 @@ export default {
     };
     const solSkærm = { x: 0, y: 0, synlig: false };
     const bælteSkærm = { x: 0, y: 0, synlig: false };
+    const ringPunkt = { x: 0, y: 0, synlig: false }, hulSkærm = { x: 0, y: 0, synlig: false };
     let vr = vindue.getBoundingClientRect(); // vinduets plads (måles én gang pr. billede)
     const sæt = (e, p, vis) => {
       e.hidden = !vis;
@@ -533,9 +540,8 @@ export default {
       if (drej && jupiterVinkel != null && !flyvning) {
         const dv = vinkelForskel(lJ, jupiterVinkel);
         if (dv) {
-          const y = new THREE.Vector3(0, 1, 0);
-          kamera.position.applyAxisAngle(y, dv);
-          orbit.target.applyAxisAngle(y, dv);
+          kamera.position.applyAxisAngle(OP, dv);
+          orbit.target.applyAxisAngle(OP, dv);
         }
       }
       jupiterVinkel = lJ;
@@ -590,20 +596,24 @@ export default {
         const lys = hjælp.set(-0.75, 0.3, 0.6).applyQuaternion(kamera.quaternion).normalize();
         månen.sæt(lys);
         kuglen.sæt(lys);
-        const rot = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2);
-        månen.gruppe.quaternion.copy(kamera.quaternion).multiply(rot);
+        månen.gruppe.quaternion.copy(kamera.quaternion).multiply(MÅNE_DREJ);
         kuglen.gruppe.quaternion.copy(kamera.quaternion);
         const del = samle >= 0.999 && samleMål === 1 ? TEKST.samletSlut
           : samle < SAML_DELE.tre[0] ? TEKST.samleDele[0] : samle < SAML_DELE.andre[0] ? TEKST.samleDele[1] : TEKST.samleDele[2];
-        if (del !== rammeDelVist) { rammeDelVist = del; rammeDel.textContent = del; }
-      }
+        if (del !== rammeDelVist) {
+          rammeDelVist = del;
+          rammeDel.textContent = del;
+          // "Lige nu" i panelet først, når kuglen er samlet (ellers står svaret der, før man har set det)
+          forklaring(del === TEKST.samletSlut ? `<p>${TEKST.samletSlut}. Alt i bæltet vejer kun ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.</p>` : '');
+        }
+      } else if (rammeDelVist) { rammeDelVist = ''; forklaring(''); }
       sætUniforms();
       if (bælte) bælte.u.uTid.value = tidNu;
 
       // Ringen ved 3:1 lyser op, når klipperne er sorteret
       const hulLys = THREE.MathUtils.smoothstep(sorter, 0.85, 1) * (samle > 0 ? 0 : 1);
       ring31.material.opacity = 0.75 * hulLys;
-      ring31.visible = hulLys > 0;
+      ring31.visible = hulLys > 0 && !takt.kører;
 
       // Navnene
       skærmPunkt(hjælp.set(0, 0, 0), solSkærm);
@@ -617,13 +627,13 @@ export default {
       sæt(navne.bæltet, bælteSkærm, vis && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne');
       // Skiltet ved 3:1-hullet: det punkt på ringen, der står lavest på skærmen
       if (hulLys > 0.6 && !takt.kører) {
-        let bedst = null;
+        let fundet = false;
         for (let i = 0; i < 48; i++) {
           const w = (i / 48) * Math.PI * 2;
-          const q = skærmPunkt(hjælp.set(TAKT_A * Math.sin(w), 0, TAKT_A * Math.cos(w)), { x: 0, y: 0, synlig: false });
-          if (q.synlig && (!bedst || q.y > bedst.y)) bedst = q;
+          const q = skærmPunkt(hjælp.set(TAKT_A * Math.sin(w), 0, TAKT_A * Math.cos(w)), ringPunkt);
+          if (q.synlig && (!fundet || q.y > hulSkærm.y)) { fundet = true; Object.assign(hulSkærm, q); }
         }
-        sæt(hulMærke, bedst ?? solSkærm, Boolean(bedst));
+        sæt(hulMærke, hulSkærm, fundet);
       } else hulMærke.hidden = true;
       // Navnene på de fire største, mens de flyver ind til kuglen
       for (const f of flyveNavne) {
@@ -635,8 +645,12 @@ export default {
         }
         sæt(f.e, flyverSkærm, synlig && flyverSkærm.synlig);
       }
-      // Jupiters takt: klippen er mindst 5 pixel
-      if (takt.kører) klippe.scale.setScalar(14 * pxPr(kamera.position.distanceTo(klippe.position)));
+      // Jupiters takt: klippen er mindst 5 pixel, og tællerne står øverst til venstre i hullet (Styr-boksen er til højre)
+      if (takt.kører) {
+        klippe.scale.setScalar(14 * pxPr(kamera.position.distanceTo(klippe.position)));
+        const rm2 = rammeMål();
+        tæller.style.transform = `translate(${rm2.x - vr.left}px, ${rm2.y - vr.top}px)`;
+      }
       visDato();
     }
     let tidNu = 0;

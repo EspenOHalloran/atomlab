@@ -13,7 +13,7 @@ export const TAL = [
 ];
 
 const ÆRLIGT = '<p><b>Prikkerne</b> er de klareste af de ca. 1,5 millioner kendte asteroider, med deres rigtige baner fra NASA\'s JPL. Hver prik er tegnet mange tusind gange større end klippen. Banerne er regnet uden planeternes træk, så de passer bedst omkring 2026, og tiden løber derfor kun 100 år frem. Nogle asteroider går i takt med Jupiter, og dem tegner vi, så de holder takten.</p>'
-  + '<p><b>Farverne</b> er et forsigtigt bud: Inderst i bæltet er der flest lyse asteroider af sten, yderst flest mørke med kulstof. Solen, Mars og Jupiter er tegnet meget større, end de er.</p>'
+  + '<p><b>Farverne</b> er et forsigtigt bud: Blandt de store asteroider er der flest lyse af sten inderst i bæltet og flest mørke med kulstof yderst. Blandt de små er det mere blandet. Solen, Mars og Jupiter er tegnet meget større, end de er.</p>'
   + '<p><b>Kuglen</b> i "Saml dem alle" er regnet ud fra bæltets masse og et skøn over, hvor tætte stenene er (2-3 g/cm³). Den bliver ca. 1.200-1.300 km bred.</p>'
   + '<p><b>Hullerne:</b> Når klipperne er sorteret, er banerne tegnet som cirkler. I "Jupiters takt" bliver klippens bane strakt meget hurtigere ud, end det sker: Det tager nogle millioner år.</p>';
 
@@ -45,7 +45,7 @@ export const SIDE = {
     },
   ],
   videre: [gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
-  nørd: '<p><b>Prikkerne:</b> På en pc er det de ca. 64.000 klareste asteroider i bæltet (på en tablet ca. 20.000). De er alle mindst et par km brede. Over en million mindre er for svage til at være med.</p>'
+  nørd: '<p><b>Prikkerne:</b> På en pc er det de ca. 64.000 klareste asteroider i bæltet (på en tablet ca. 20.000). De er alle ca. 2 km brede eller større. Over en million mindre er for svage til at være med.</p>'
     + '<p><b>Den første måne om en asteroide:</b> Rumsonden Galileo fløj forbi asteroiden Ida i 1993 og fandt en lille måne om den. Den hedder Dactyl.</p>'
     + '<p><b>Kuiperbæltet:</b> Langt ude bag Neptun er der et andet bælte, af is og sten. Pluto er en af de største kloder derude. ' + gå('solsystem:pluto', 'Besøg Pluto') + '</p>',
   ærligt: ÆRLIGT,

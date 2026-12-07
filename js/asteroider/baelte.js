@@ -99,7 +99,8 @@ void main() {
   float lys = mix(1.0, 0.3, smoothstep(5.0, 13.5, H));
   float s = mix(2.8, 1.0, smoothstep(4.0, 12.0, H)) * clamp(uAfstand0 / max(-mv.z, 1e-4), 0.75, 1.5);
   float f = fract(sin(el2.y * 91.7 + el1.x * 437.3) * 43758.5);
-  lys *= 0.82 + 0.18 * sin(uTid * (0.7 + 1.6 * f) + f * 6.2832);
+  float glimt = mix(0.4, 0.12, smoothstep(6.0, 12.0, H));
+  lys *= 1.0 - glimt + glimt * sin(uTid * (0.7 + 1.6 * f) + f * 6.2832);
   vec3 farve = mix(vec3(1.0, 0.76, 0.56), vec3(0.6, 0.72, 1.0), smoothstep(2.3, 3.2, el1.x));
   if (troj > 0.5) { farve = vec3(0.95, 0.62, 0.48); lys *= uTrojanLys; } else lys *= uBaelteLys;
   vStr = clamp(s, 1.0, uMaksPx) * uPx * synlig;
