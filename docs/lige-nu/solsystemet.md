@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 6. december 2026 (Sømmene i Jezeros højdekort).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 6. december 2026 (drejebogen til asteroidebæltet).*
 
-**Senest lavet (6. december 2026): Sømmene i Jezeros højdekort** (brugerens go via orkestratoren). De to lige streger i JPL's CTX-højdekort (77,8° Ø hen over kraterbunden og 77,05° Ø vest for randen) og en tredje, svagere (77,12° Ø) er rettet med USGS' CTX-striber (F05X, J21J22, J03X), som JPL's mosaik er lavet af: Stregerne lå, hvor en USGS-stribe møder en stribe, USGS ikke har, og striben er ren helt ud til kanten. `ret_søm` i `lav_landskab.py` bruger striben den sidste km før kanten og løfter JPL's anden side med den målte forskel, faldet blødt ud over 8 km. Kun lag 2's højdekort, `jezero.json` og detaljekortene er lavet om (`… jezero lag2`, uden rettelsen byte for byte som før). Fotoene og lag 0 og 1 er uændrede. Ved Jezero-stoppet ses stregerne ikke længere. Tilbage er et par svage streger uden for krateret (ingen USGS-stribe dér). Detaljer i [plan-mars.md](../plan-mars.md) under "Kendt fejl i kilden". Venter på jeres prøve (se "Ikke afprøvet").
+**Senest lavet (6. december 2026): Faktagrundlag og drejebog for asteroidebæltet** (Opus xhigh, PR #634): [fakta-asteroidebaeltet.md](../fakta-asteroidebaeltet.md) og [drejebog-asteroidebaeltet.md](../drejebog-asteroidebaeltet.md) (kernesætning A, én tur i 5 trin, "Drej med Jupiter" som det, man selv finder, byggetrin A1-A4). Alle kilder er åbne. Intet er bygget. **Svarene på afsnit 18: ja til anbefalingerne 1-7, valgt af orkestratoren 2026-12-06, kan ændres af jer. Go til A1.**
 
 **Jeres beslutning (18. november 2026, jeres ønske via orkestratoren):** Mars gøres færdig nu, før Månen og ønskerne fra 17. november. Først rettelsen ovenfor, så "Mars ekstra" med et go pr. del: 1) Nordpolen tæt på (M7b-pol), 2) sten og terræn i Stå på Mars (M8c del 3), 3) Curiosity som 3D-model (M8c del 2) og 4) lyset (L2, kræver en session på jeres pc). Planen og en prompt pr. del står i [prompt-mars-ekstra.md](../prompt-mars-ekstra.md).
 
@@ -16,6 +16,6 @@
 4. **Tabletrunden** (6. november 2026): Fund 2-4 hører til G1 i [plan-grafik.md](../plan-grafik.md), M8c del 3 og L2 i [plan-mars.md](../plan-mars.md).
 
 4b. **Mørkt stof (køreplanen nr. 8):** MS1-MS4 i [plan-moerkt-stof.md](../plan-moerkt-stof.md), start med MS1 efter jeres go (efter prøven).
-5. **Jeres ønsker 17. november 2026 (ikke planlagt endnu):** Rumrejsen (tyngdekraftsspillet, den oprindelige idé), Planet X/9, et stop ved asteroidebæltet og landing og udforskning på månerne med betingelser for liv. Står i [ideer.md](../ideer.md). Venter på rækkefølge og go.
+5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner. **Asteroidebæltet** (opprioriteret 6. december 2026): drejebogen er skrevet og besvaret (go til A1, valgt af orkestratoren 2026-12-06), A1 "Bæltet med rigtige baner" er næste (prompten står i drejebogens afsnit 17, og A1 må først røre `js/solsystem.js` og `js/data/faenomener.js`, når sporet Måner ikke ejer dem).
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).
