@@ -6,11 +6,15 @@
 // sorteringen og skiltet ved 3:1, "Saml dem alle" med Månen i samme skala, "Drej med Jupiter" holder Jupiter stille,
 // "Jupiters takt" (6 omgange mod 2 og de samme to mødesteder), stederne, overblikkets rigtige bælte og trykket ind,
 // og ingen fejl i konsollen.
+// Dykket (A2): nærfeltet (tætheden, fast frø, målets nabo 1,5-3 mio. km), afstandsteksterne, den gule ring, tælleren
+// passer med afstanden, kameraet kommer aldrig ind i en klippe (vejen og zoom), den flydende midte (små tal tæt på),
+// mærket for den næste klippe, "Som øjet ser", vejen ud, ROLIG (en toning) og oprydningen.
 import { readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import * as B from '../js/data/asteroider/baner.js';
 import { plads } from '../js/data/planeter.js';
 import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
+import * as K from '../js/data/asteroider/klipper.js';
 
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -80,6 +84,20 @@ const b = B.saml(dele);
   const rodTekst = [SIDE.kort, ...SIDE.emner.map((e) => e.titel + e.tekst), SIDE.nørd, SIDE.ærligt].join(' ');
   tjek('trojanerne nævnes ikke ved hele bæltet (kun ved Jupiters følge)', !/trojan/i.test(rodTekst) && /trojan/i.test(SIDER.trojanerne.kort));
   tjek('tællerne i "Jupiters takt" bøjer omgang og omgange', TEKST.klippen(1) === 'Klippen: 1 omgang' && TEKST.jupiter(3) === 'Jupiter: 3 omgange');
+
+  // Dykket (A2): nærfeltet med den rigtige tæthed og fast frø
+  const felt = K.lavNærfelt(), felt2 = K.lavNærfelt();
+  const forventet = 1 + Math.round(K.TÆTHED * (4 / 3) * Math.PI * K.FELT_MKM ** 3);
+  tjek(`nærfeltet: ${felt.antal} klipper over 1 km (0,03 pr. (mio. km)³ i en kugle på ${K.FELT_MKM} mio. km), det samme hver gang`,
+    felt.antal === forventet && felt.x[100] === felt2.x[100] && felt.D[200] === felt2.D[200] && felt.D.every((d) => d >= 1 && d <= K.MAKS_D));
+  const nn = K.nærmeste(felt, 0).km / 1e6, middel = K.middelNabo(felt) / 1e6;
+  tjek('målets nærmeste nabo i feltet er 1,5-3 mio. km væk, og middelafstanden er ca. 1,6-2,0 mio. km (fakta B6)', nn >= 1.5 && nn <= 3 && middel > 1.6 && middel < 2.0, `${nn.toFixed(2)} og ${middel.toFixed(2)}`);
+  const halv = [...felt.D].sort((a, c) => a - c)[felt.antal >> 1];
+  tjek('størrelserne: de fleste 1-3 km (medianen ca. 1,4 km), få over 10 km', halv > 1.2 && halv < 1.6 && felt.D.filter((d) => d > 10).length < felt.antal * 0.02, halv.toFixed(2));
+  tjek('afstandene som tekst: 12 km, 48.000 km, 2,1 mio. km, 1,9 mia. km', K.afstandTekst(12.3) === '12 km' && K.afstandTekst(48123) === '48.000 km' && K.afstandTekst(2.13e6) === '2,1 mio. km' && K.afstandTekst(1.94e9) === '1,9 mia. km', [12.3, 48123, 2.13e6, 1.94e9].map(K.afstandTekst).join(' / '));
+  // B17: en klippe på 1 km 1 mio. km væk har lysstyrke ca. 9-11 (øjet ser ned til ca. 6)
+  const m1 = K.lysstyrke(K.hFraD(1), 2.8, 1e6 / K.AU_KM, 0), m60 = K.lysstyrke(K.hFraD(1), 2.8, 1e6 / K.AU_KM, Math.PI / 3);
+  tjek('en klippe på 1 km 1 mio. km væk har lysstyrke ca. 9-11 (kan ikke ses med øjet)', m1 > 8.5 && m60 < 11.5 && m1 > K.ØJETS_GRÆNSE, `${m1.toFixed(1)}-${m60.toFixed(1)}`);
 }
 
 // ---------- I browseren ----------
@@ -176,11 +194,70 @@ if (!process.argv.includes('--uden-browser')) {
   const år = await f((t, s) => { const d0 = t.dato(); s.spol(1); return (t.dato() - d0) / (365.25 * 864e5); });
   tjek('▶ et år i sekundet', Math.abs(år - 1) < 0.08, år);
 
+  // ---------- Dykket (A2) ----------
+  await f((t, s) => { s.gåTil('asteroider'); t.hop(); s.spol(0.5); });
+  const ring = await f((t) => t.dyk.ring());
+  const ringKnap = await side.evaluate(() => { const b = document.querySelector('#solsystem .ab-dyk'); return b && !b.hidden ? { tag: b.tagName, bredde: b.getBoundingClientRect().width, tekst: b.textContent } : null; });
+  tjek('den gule ring står i bæltet som en knap (mindst 44 px) med navnet "Dyk ind her"', ring && ringKnap?.tag === 'BUTTON' && ringKnap.bredde >= 44 && ringKnap.tekst === TEKST.dykRing, JSON.stringify([ring, ringKnap]));
+  await side.mouse.click(ring.x, ring.y);
+  const ned = await f((t) => { t.dyk.frys(true); return { tilstand: t.dyk.tilstand(), sted: t.sted() }; });
+  tjek('et tryk på ringen starter dykket (stedet Inde i bæltet)', ned.tilstand === 'ned' && ned.sted === 'inde', JSON.stringify(ned));
+  // Tælleren passer med afstanden til den nærmeste klippe (de samme tal, som tegnes), midt i dykket
+  const midt2 = await f((t, s) => { t.dyk.sætTid(4.2); s.spol(0.05); return { tæller: t.dyk.tæller(), km: t.dyk.nærmesteKm() }; });
+  tjek('tælleren øverst viser afstanden til den nærmeste klippe (midt i dykket)', midt2.tæller === TEKST.nærmeste(K.afstandTekst(midt2.km)), JSON.stringify(midt2));
+  const bane = await f((t) => t.dyk.bane(1500));
+  tjek('kameraet kommer aldrig ind i en klippe på vejen ned (mindst 5 km fra overfladen)', bane.fri > 5, JSON.stringify(bane));
+  // Ved klippen: den næste klippe 1,5-3 mio. km væk (alt, der tegnes: feltet og bæltets prikker)
+  await f((t, s) => { t.dyk.sætTid(30); t.dyk.frys(false); s.spol(1.2); });
+  const mål = await f((t) => t.dyk.mål());
+  tjek('ved målet er den nærmeste anden klippe 1,5-3 mio. km væk', mål.næste.km > 1.5e6 && mål.næste.km < 3e6 && Math.abs(mål.fraSolen - 2.8) < 0.05, JSON.stringify(mål));
+  const inde = await f((t) => ({ tilstand: t.dyk.tilstand(), kamera: t.dyk.kamera(), klippe: t.dyk.klippe(), mærke: t.dyk.mærke() }));
+  tjek('den flydende midte: ved klippen står kameraet højst 4 enheder fra midten, og klippen er ca. en halv enhed (32 bit er nok)',
+    inde.tilstand === 'inde' && Math.hypot(...inde.kamera.verden) <= 4.001 && inde.klippe.synlig && inde.klippe.verdenR > 0.05 && inde.klippe.verdenR < 2 && inde.kamera.fraMål > 8 && inde.kamera.fraMål < 30, JSON.stringify(inde.kamera));
+  tjek('mærket for den næste klippe står i billedet: "Næste klippe: … mio. km (kan ikke ses)"', inde.mærke?.inde && inde.mærke.tekst.includes(TEKST.næste(K.afstandTekst(mål.næste.km))) && inde.mærke.tekst.includes(TEKST.kanIkkeSes), JSON.stringify(inde.mærke));
+  // Zoomer man helt ind, holder kameraet sig uden for klippen
+  const tæt = await side.evaluate(async () => {
+    const t = window.atomlabTest.solsystem.fænomen();
+    for (let i = 0; i < 60; i++) { await new Promise((r) => requestAnimationFrame(r)); document.querySelector('canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -400, bubbles: true, cancelable: true, clientX: innerWidth / 2, clientY: innerHeight / 2 })); }
+    await new Promise((r) => setTimeout(r, 400));
+    return { fri: t.dyk.fri(), km: t.dyk.kamera().fraMål };
+  });
+  tjek('zoomer man helt ind, er kameraet stadig uden for klippen (2,8 km fra midten)', tæt.fri > 0.5 && tæt.km < 4, JSON.stringify(tæt));
+  // Som øjet ser
+  const øje = await f(async (t, s) => {
+    const k = [...document.querySelectorAll('#solsystemStyr .kontakt')].find((x) => x.textContent.includes('Som øjet ser'));
+    k.click();
+    s.spol(1);
+    const ud = { u: t.dyk.uniforms().uOeje, note: document.querySelector('#solsystem .ab-note')?.textContent };
+    k.click();
+    s.spol(1);
+    ud.efter = t.dyk.uniforms().uOeje;
+    return ud;
+  });
+  tjek('"Som øjet ser" tænder lysstyrken, som øjet ser den, og slukker igen', øje.u === 1 && øje.note === TEKST.noteØje && øje.efter === 0, JSON.stringify(øje));
+  const styrInde = await f((t, s) => s.styr().map((x) => x.navn));
+  tjek('inde i bæltet: kun "Navne" og "Som øjet ser" i Styr-boksen og "↩ Ud af bæltet" i bjælken', styrInde.join() === 'Navne,Som øjet ser' && (await f((t, s) => s.knapper())).includes(TEKST.udAf), styrInde.join());
+  // Vejen ud
+  await f((t, s) => s.trykPå('Ud af bæltet'));
+  await f((t, s) => { t.dyk.hop(); s.spol(0.3); });
+  const ude = await f((t) => ({ tilstand: t.dyk.tilstand(), sted: t.sted(), kamera: t.dyk.kamera(), u: t.dyk.uniforms(), ring: Boolean(t.dyk.ring()), tæller: t.dyk.tæller(), mærke: t.dyk.mærke() }));
+  tjek('"↩ Ud af bæltet" flyver ud til hele bæltet: skala 1, Solen i midten, prikkerne som i A1, ringen tilbage', ude.tilstand === 'ude' && ude.sted === 'asteroider' && ude.kamera.k === 1 && ude.kamera.F.every((x) => x === 0) && ude.u.uDyk === 0 && ude.u.uHimmel === 0 && ude.ring && !ude.tæller && !ude.mærke, JSON.stringify(ude));
+  tjek('ude igen: "Sortér efter banens størrelse" og "Drej med Jupiter" er tilbage', (await f((t, s) => s.styr().map((x) => x.navn))).includes('Drej med Jupiter'));
+
   // Tilbage til overblikket, og alt er ryddet
   await side.click('#solsystem .sol-hjem');
   await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'overblik', null, { timeout: 30000, polling: 100 });
-  tjek('tilbage til overblikket, og Asteroidebæltets navne og ramme er væk', await side.evaluate(() => !document.querySelector('#solsystem .ab-ramme, #solsystem .ab-navne, #solsystem .ab-taeller')));
+  tjek('tilbage til overblikket, og Asteroidebæltets navne, ramme, tæller, mærke og ring er væk', await side.evaluate(() => !document.querySelector('#solsystem .ab-ramme, #solsystem .ab-navne, #solsystem .ab-taeller, #solsystem .ab-afstand, #solsystem .ab-naeste, #solsystem .ab-dyk')));
   tjek('ingen fejl i konsollen', konsol.length === 0, konsol.join('\n'));
+
+  // ROLIG ("reducer bevægelse"): dykket er en toning, ikke en flyvning på 11 s
+  const rolig = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+  await rolig.goto(`${ADRESSE}?test#solsystem`);
+  await rolig.waitForFunction(() => window.atomlabTest?.solsystem?.valgt?.(), null, { timeout: 60000 });
+  await rolig.evaluate(() => window.atomlabTest.solsystem.vælg('asteroider'));
+  await rolig.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.hentet?.(), null, { timeout: 60000, polling: 100 });
+  const r = await rolig.evaluate(() => { const s = window.atomlabTest.solsystem, t = s.fænomen(); t.hop(); s.spol(0.3); s.gåTil('inde'); s.spol(0.6); return t.dyk.tilstand(); });
+  tjek('med "reducer bevægelse" er man ved klippen efter en toning på under 1 s', r === 'inde', r);
   await browser.close();
 }
 
