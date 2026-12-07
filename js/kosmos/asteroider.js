@@ -3,7 +3,7 @@
 // Keplers ligning i shaderen (js/asteroider/baelte.js). Står i Solsystemet mellem Mars og Jupiter.
 //
 // - 1 enhed = 1 AU. Programmets retninger er (x, y, z) = (Y, Z, X) i ekliptikkens, så Jordens baneplan er y = 0.
-// - Tiden: ▶ et år i sekundet, ⏩ ti år. Den løber 100 år frem fra startdatoen og starter så forfra (en kort toning).
+// - Tiden: ▶ en måned i sekundet, ⏩ et år (jeres fund 7. december 2026: før et år og ti år, "hvorfor flyver de så hurtigt?"). Den løber 100 år frem fra startdatoen og starter så forfra (en kort toning).
 // - Indstillinger: "Navne", skyderen "Sortér efter banens størrelse" (Kirkwood-hullerne kommer frem) og kontakten
 //   "Drej med Jupiter" (kameraet drejer med Jupiter, så trojanerne og Hilda-trekanten står stille: det, man selv finder).
 // - Handlingerne: "Saml dem alle" (alle klipperne i bæltet flyver ind til én kugle i en ramme med Månen i samme skala)
@@ -36,6 +36,7 @@ import { SIDE, SIDER, TAL, TEKST } from '../data/sider/asteroider.js';
 const GRAD = Math.PI / 180;
 const ÅR_MS = 365.25 * 864e5;
 const PERIODE_ÅR = 100; // tiden løber så langt frem og starter forfra
+const FART = 1 / 12, FART_HURTIG = 1; // år i sekundet med ▶ og ⏩
 const JUPITER_R = 0.2; // AU: Jupiters radius i tegningen (ca. 430 gange for stor)
 const MARS_R = JUPITER_R * (3389.5 / 69911); // samme forstørrelse (så Mars er mindst MIN_PX)
 const MIN_PX = 4; // mindste radius i pixel for Mars og Jupiter
@@ -45,9 +46,14 @@ const HØJDE = 35; // grader: hjemblikket står så højt over Jordens baneplan
 const SAML_S = ROLIG ? 9 : 4.6; // "Saml dem alle"
 const TILBAGE_S = 2;
 const SORTER_S = 2; // sorteringen glider fra 0 til 1
-// "Jupiters takt": to omgange for Jupiter (fire møder: de samme to steder to gange), så banen strækkes og klippen slynges
-const TAKT_S = [6, 3.2, 2.4];
-const TAKT_FART = (2 * 11.862) / TAKT_S[0]; // år i sekundet i første del
+// "Jupiters takt" i fem dele, der hver står stille til "Næste ›" (jeres fund 7. december 2026: før var det 4 år i sekundet
+// uden stop, og det var kaotisk). Del 0 og 1 går 1½ år i sekundet (en omgang for klippen på 2,6 s), og ved hvert
+// møde holder tiden en pause på TAKT_FRYS. Del 2 og 3: e vokser til TAKT_E på TAKT_S sekunder.
+const TAKT_DELE = 5;
+const TAKT_FART = 1.5; // år i sekundet
+const TAKT_FRYS = 1.2;
+const TAKT_S = [4, 2.4];
+const TAKT_E = [0.05, 0.45, 0.93];
 const GUL = 0xffd54a;
 const OP = new THREE.Vector3(0, 1, 0);
 const MÅNE_DREJ = new THREE.Quaternion().setFromAxisAngle(OP, -Math.PI / 2); // Månens forside (kortets midte, +x) mod kameraet
@@ -101,7 +107,7 @@ export default {
   side: SIDE,
   sider: SIDER,
 
-  lav(gruppe, { opdaterKnapper, verden, overlag, fase, forklaring, sætKontakt }) {
+  lav(gruppe, { opdaterKnapper, verden, overlag, fase, forklaring, sætKontakt, tiden }) {
     const { kamera } = verden;
     const orbit = verden.styring;
     const gammelt = { min: orbit.minDistance, max: orbit.maxDistance, nær: kamera.near, fjern: kamera.far, zoom: orbit.zoomSpeed };
@@ -208,18 +214,25 @@ export default {
     // ---------- Datoen nederst ----------
     const tidLag = document.createElement('div');
     tidLag.className = 'ab-tid';
-    tidLag.innerHTML = '<div class="ab-dato"></div><div class="ab-note"></div>';
+    tidLag.innerHTML = '<div class="ab-dato"><span class="ab-maaned"></span><span></span></div><div class="ab-note"></div>';
     tidLag.lastChild.textContent = TEKST.note;
     overlag().append(tidLag);
-    const datoLinje = tidLag.firstChild;
+    const [datoMåned, datoRest] = tidLag.firstChild.children;
     let datoVist = '';
     const noteLinje = tidLag.lastChild;
     let noteVist = TEKST.note;
     const visDato = () => {
       const inde = dyk.aktiv();
-      const tekst = inde ? `${månedTekst(dato)} · ${TEKST.tidenStår}`
-        : takt.kører && takt.del > 0 ? TEKST.senere : `${månedTekst(dato)} · ${takt.kører ? `ca. ${Math.round(TAKT_FART)} år i sekundet` : TEKST.tidFrem[hurtig ? 1 : 0]}`;
-      if (tekst !== datoVist) { datoVist = tekst; datoLinje.textContent = tekst; }
+      // Måneden står i sit eget felt med fast bredde, så resten ikke flytter sig, når måneden skifter (jeres fund 7. dec.)
+      const [måned, rest] = takt.kører && takt.del > 1 ? ['', TEKST.senere]
+        : [månedTekst(dato), inde || (takt.kører && (!takt.løber || takt.frys > 0)) ? TEKST.tidenStår : takt.kører ? TEKST.taktFart : TEKST.tidFrem[hurtig ? 1 : 0]];
+      const tekst = `${måned}|${rest}`;
+      if (tekst !== datoVist) {
+        datoVist = tekst;
+        datoMåned.textContent = måned;
+        datoMåned.hidden = !måned;
+        datoRest.textContent = måned ? ` · ${rest}` : rest;
+      }
       const note = !inde ? TEKST.note : dyk.øje > 0.5 ? TEKST.noteØje : TEKST.noteInde;
       if (note !== noteVist) { noteVist = note; noteLinje.textContent = note; }
     };
@@ -303,7 +316,7 @@ export default {
       if (id === 'takt') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(5.75, 5.75) };
       if (id === 'hullerne') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(3.75, 3.75) };
       if (id === 'trojanerne') {
-        // Hele Jupiters bane næsten oppefra med Solen i midten: Jupiter går rundt på et år i sekundet, så et blik, der
+        // Hele Jupiters bane næsten oppefra med Solen i midten: Jupiter flytter sig hele tiden (30° om året), så et blik, der
         // følger Jupiter, ville være forkert efter et par sekunder (og det at følge Jupiter er kontakten "Drej med Jupiter")
         return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0).addScaledVector(j, -0.22), afstand: afstandForBoks(6.1, 5.9) };
       }
@@ -377,13 +390,15 @@ export default {
         samle = Math.min(samle, 0.0001);
       },
       deaktiv: () => !bælte,
+      skjul: () => takt.kører,
     };
     // "Jupiters takt" (drejebogens trin 3)
-    const takt = { kører: false, del: 0, t: 0, klippeM0: 0, møder: [], e: 0.05, e0: 0.05, omgangeK: 0, omgangeJ: 0, vejK: 0, vejJ: 0, forrigeK: 0, forrigeJ: 0 };
-    const taktKnap = {
-      get tekst() { return takt.kører ? TEKST.taktStop : TEKST.takt; },
-      handling: () => { if (takt.kører) stopTakt(); else startTakt(); },
+    const takt = {
+      kører: false, del: 0, t: 0, løber: false, pauset: false, frys: 0, efter: 0, dato0: 0, klippeM0: 0, møder: [], e: 0.05, e0: 0.05,
+      omgangeK: 0, omgangeJ: 0, vejK: 0, vejJ: 0, forrigeK: 0, forrigeJ: 0,
     };
+    // Mens takten kører, står den i bjælken som trin (‹, "Næste ›" og ✕), så knapperne er væk imens
+    const taktKnap = { tekst: TEKST.takt, handling: () => startTakt(), skjul: () => takt.kører };
 
     // Kontakten "Drej med Jupiter" (det, man selv finder: trojanerne og Hilda-trekanten står stille)
     const drejKnap = { tekst: 'Drej med Jupiter', til: false, skift: (til) => { drej = til; jupiterVinkel = null; } };
@@ -506,84 +521,137 @@ export default {
       }
       taktBaneGeo.attributes.position.needsUpdate = true;
     }
+    // Delene (stilguidens regel B10, jeres fund 7. december 2026): hver del kører og står så stille med sin tekst, til
+    // man trykker "Næste ›" eller ▶. 0: klippen 3 omgange, Jupiter 1. 1: de mødes de samme to steder (tre møder, tiden
+    // holder en pause ved hvert). 2: Jupiter trækker (banen strækkes, nogle millioner år). 3: slynget ud. 4: hullet.
+    const P_J = (2 * Math.PI) / N_JUPITER; // døgn: én omgang for Jupiter
     function startTakt() {
       samleMål = 0;
       // Til Hullerne, men så langt ude, at Jupiters bane er med
       if (stedNu !== 'hullerne') gåTil('hullerne');
       flyvTil({ ...blik('takt') });
       sætSorter(1);
-      bælteLysMål = 0.35;
-      // Klippen 60° foran Jupiter (ω = 0, så M = længden): det første møde efter 300° / (2 · Jupiters fart)
-      const lJ = jupiterLængde(dato);
-      takt.klippeM0 = lJ + 60 * GRAD - N_KLIPPE * dagFraEpoke(dato);
-      Object.assign(takt, { kører: true, del: 0, t: 0, e: 0.05, møder: [], omgangeK: 0, omgangeJ: 0, vejK: 0, vejJ: 0, forrigeK: lJ + 60 * GRAD, forrigeJ: lJ });
-      for (const m of mødeSteder) { m.userData.sat = false; m.userData.lys = 0; m.material.opacity = 0; }
+      takt.dato0 = dato;
+      takt.kører = true;
+      takt.løber = false;
+      taktDel(0);
+    }
+    // Start del n. Del 0 og 1 starter på faste datoer (én omgang for Jupiter fra hinanden), så klippen og Jupiter står
+    // det samme sted i forhold til hinanden i starten af begge (klippen 45° bag Jupiter: det første møde efter ca. et år).
+    function taktDel(n) {
+      if (!takt.kører) return;
+      // "Næste ›" sætter tiden i gang (og ▶ går videre): kommer begge på én gang, startes delen kun én gang
+      if (n === takt.del && takt.løber && takt.t === 0) return;
+      n = THREE.MathUtils.clamp(n, 0, TAKT_DELE - 1);
+      takt.del = n;
+      takt.t = 0;
+      takt.frys = 0;
+      takt.løber = n < TAKT_DELE - 1;
+      takt.pauset = false;
+      takt.efter = 0;
+      if (n <= 1) {
+        dato = takt.dato0 + n * P_J * 864e5;
+        const lJ = jupiterLængde(dato);
+        takt.klippeM0 = lJ - 45 * GRAD - N_KLIPPE * dagFraEpoke(dato);
+        Object.assign(takt, { e: 0.05, møder: [], omgangeK: 3 * n, omgangeJ: n, vejK: 6 * Math.PI * n, vejJ: 2 * Math.PI * n, forrigeK: lJ - 45 * GRAD, forrigeJ: lJ });
+        for (const m of mødeSteder) { m.userData.sat = false; m.userData.lys = 0; }
+      } else takt.e = TAKT_E[n - 2];
+      takt.e0 = takt.e;
+      træk.material.opacity = 0;
       tegnTaktBane();
-      taktGruppe.visible = true;
-      tæller.hidden = false;
-      fase(...TEKST.taktDele[0], [1, 3]);
+      taktGruppe.visible = n < TAKT_DELE - 1;
+      tæller.hidden = n > 1;
+      bælteLysMål = n === TAKT_DELE - 1 ? 1 : 0.35;
+      mars.linje.material.opacity = n === 2 || n === 3 ? 0.9 : 0.5;
+      fase(...TEKST.taktDele[n], [n + 1, TAKT_DELE]);
+      tegnTakt(0);
+    }
+    function taktFærdig() {
+      takt.løber = false;
+      takt.pauset = true;
+      tiden('pause'); // ▶ går videre til næste del (tempo nedenfor)
     }
     function stopTakt() {
       if (!takt.kører) return;
       takt.kører = false;
+      takt.løber = false;
       taktGruppe.visible = false;
       tæller.hidden = true;
       bælteLysMål = stedNu === 'trojanerne' ? 0.3 : 1;
       mars.linje.material.opacity = 0.5;
       fase(null);
+      if (takt.pauset) tiden('spil');
+      takt.pauset = false;
     }
     const vinkelForskel = (a, b) => { let d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
     function kørTakt(dt) {
+      if (!takt.løber) return;
+      const n = takt.del;
+      // Ved et møde holder tiden en pause (del 1), så man kan se, hvor det sker
+      if (takt.frys > 0) {
+        takt.frys = Math.max(0, takt.frys - dt);
+        tegnTakt(dt);
+        return;
+      }
       takt.t += dt;
+      if (n <= 1) {
+        dato += dt * TAKT_FART * (hurtig ? 2 : 1) * ÅR_MS;
+        // Del 0 slutter præcis efter én omgang for Jupiter
+        const slut = takt.dato0 + P_J * 864e5;
+        if (n === 0 && dato >= slut) dato = slut;
+        const dag = dagFraEpoke(dato);
+        klippePlads(dag, kx);
+        const lK = Math.atan2(kx[1], kx[0]);
+        const lJ = jupiterLængde(dato);
+        // Omgangene: hele omgange, siden takten startede (vejen lagt sammen, mod uret)
+        takt.vejK += vinkelForskel(lK, takt.forrigeK);
+        takt.vejJ += vinkelForskel(lJ, takt.forrigeJ);
+        // (0,01 omgang i overskud: efter del 0 står de præcis, hvor de startede, og afrundingen må ikke give 2,9999)
+        takt.omgangeK = Math.floor(takt.vejK / (2 * Math.PI) + 0.01);
+        takt.omgangeJ = Math.floor(takt.vejJ / (2 * Math.PI) + 0.01);
+        // Et møde: klippen kommer forbi Jupiter (forskellen i længde skifter fortegn fra minus til plus)
+        const d = vinkelForskel(lK, lJ), dFør = vinkelForskel(takt.forrigeK, takt.forrigeJ);
+        if (n === 1 && dFør < 0 && d >= 0 && Math.abs(d) < 0.5) {
+          const p = new THREE.Vector3(...tilProgram(kx));
+          // Samme sted som et tidligere møde (inden for 25°)? Så lyser det samme sted op igen
+          let m = mødeSteder.find((x) => x.userData.sat && x.position.angleTo(p) < 25 * GRAD);
+          if (!m) { m = mødeSteder.find((x) => !x.userData.sat); if (m) { m.userData.sat = true; m.position.copy(p); } }
+          if (m) m.userData.lys = 1;
+          takt.møder.push(lK);
+          const a = trækGeo.attributes.position.array;
+          a.set(p.toArray(), 0);
+          a.set(tilProgram(plads('jupiter', new Date(dato))), 3);
+          trækGeo.attributes.position.needsUpdate = true;
+          træk.material.opacity = 1;
+          takt.frys = TAKT_FRYS;
+        }
+        takt.forrigeK = lK;
+        takt.forrigeJ = lJ;
+        if (n === 0 && dato >= slut) taktFærdig();
+        else if (n === 1 && takt.møder.length >= 3) { takt.efter += dt; if (takt.efter > 0.6) taktFærdig(); }
+      } else if (n === 2 || n === 3) {
+        // Banen strækkes (del 2, nogle millioner år på 4 s), og klippen slynges ud (del 3). Klippen går rundt imens.
+        dato += dt * TAKT_FART * ÅR_MS;
+        const T = TAKT_S[n - 2];
+        takt.e = takt.e0 + (TAKT_E[n - 1] - takt.e0) * glat(Math.min(1, takt.t / T));
+        tegnTaktBane();
+        if (takt.t >= T + (n === 3 ? 0.6 : 0)) taktFærdig();
+      }
+      tegnTakt(dt);
+    }
+    // Klippen, sporene, mødestederne og den gule streg til Jupiter
+    function tegnTakt(dt) {
+      const n = takt.del;
       const dag = dagFraEpoke(dato);
       klippePlads(dag, kx);
-      const lK = Math.atan2(kx[1], kx[0]);
-      const lJ = jupiterLængde(dato);
-      // Omgangene: hele omgange, siden takten startede (vejen lagt sammen, mod uret)
-      takt.vejK += vinkelForskel(lK, takt.forrigeK);
-      takt.vejJ += vinkelForskel(lJ, takt.forrigeJ);
-      if (takt.del === 0) {
-        takt.omgangeK = Math.floor(takt.vejK / (2 * Math.PI) + 1e-9);
-        takt.omgangeJ = Math.floor(takt.vejJ / (2 * Math.PI) + 1e-9);
-      }
-      // Et møde: klippen kommer forbi Jupiter (forskellen i længde skifter fortegn fra minus til plus)
-      const d = vinkelForskel(lK, lJ), dFør = vinkelForskel(takt.forrigeK, takt.forrigeJ);
-      if (takt.del === 0 && dFør < 0 && d >= 0 && Math.abs(d) < 0.5) {
-        const p = new THREE.Vector3(...tilProgram(kx));
-        // Samme sted som et tidligere møde (inden for 25°)? Så lyser det samme sted op igen
-        let m = mødeSteder.find((x) => x.userData.sat && x.position.angleTo(p) < 25 * GRAD);
-        if (!m) { m = mødeSteder.find((x) => !x.userData.sat); if (m) { m.userData.sat = true; m.position.copy(p); } }
-        if (m) m.userData.lys = 1;
-        takt.møder.push(lK);
-        const a = trækGeo.attributes.position.array;
-        a.set(p.toArray(), 0);
-        a.set(tilProgram(plads('jupiter', new Date(dato))), 3);
-        trækGeo.attributes.position.needsUpdate = true;
-        træk.material.opacity = 1;
-      }
-      takt.forrigeK = lK;
-      takt.forrigeJ = lJ;
-      træk.material.opacity = Math.max(0, træk.material.opacity - dt * 1.6);
+      træk.material.opacity = takt.frys > 0 ? 1 : Math.max(0, træk.material.opacity - dt * 1.6);
       for (const m of mødeSteder) {
-        m.userData.lys = Math.max(0, m.userData.lys - dt * 1.2);
-        m.material.opacity = m.userData.sat ? 0.35 + 0.65 * m.userData.lys : 0;
-        m.scale.setScalar(0.11 * (1 + 0.6 * m.userData.lys));
+        if (takt.frys === 0) m.userData.lys = Math.max(0, m.userData.lys - dt * 1.2);
+        m.material.opacity = m.userData.sat ? (n >= 2 ? 0.3 : 0.35 + 0.65 * m.userData.lys) : 0;
       }
       tæller.firstChild.textContent = TEKST.klippen(takt.omgangeK);
       tæller.lastChild.textContent = TEKST.jupiter(takt.omgangeJ);
-      // Delene: 1. takten, 2. banen strækkes (nogle millioner år), 3. slynget ud
-      if (takt.del === 0 && takt.t >= TAKT_S[0]) { takt.del = 1; takt.t = 0; fase(...TEKST.taktDele[1], [2, 3]); }
-      else if (takt.del === 1) {
-        takt.e = 0.05 + 0.4 * glat(Math.min(1, takt.t / TAKT_S[1]));
-        tegnTaktBane();
-        mars.linje.material.opacity = 0.5 + 0.4 * Math.min(1, takt.t / TAKT_S[1]);
-        if (takt.t >= TAKT_S[1]) { takt.del = 2; takt.t = 0; takt.e0 = takt.e; fase(...TEKST.taktDele[2], [3, 3]); }
-      } else if (takt.del === 2) {
-        takt.e = takt.e0 + (0.93 - takt.e0) * glat(Math.min(1, takt.t / TAKT_S[2]));
-        tegnTaktBane();
-        if (takt.t >= TAKT_S[2] + 1.2) { stopTakt(); return; }
-      }
-      const fald = takt.del === 2 ? Math.max(0, 1 - takt.t / TAKT_S[2]) : 1;
+      const fald = n === 3 ? Math.max(0, 1 - takt.t / TAKT_S[1]) : 1;
       klippe.position.set(...tilProgram(kx));
       klippeKerne.position.copy(klippe.position);
       klippe.material.opacity = fald;
@@ -752,7 +820,8 @@ export default {
       // Ringen ved 3:1 lyser op, når klipperne er sorteret
       const hulLys = THREE.MathUtils.smoothstep(sorter, 0.85, 1) * (samle > 0 ? 0 : 1);
       ring31.material.opacity = 0.75 * hulLys;
-      ring31.visible = hulLys > 0 && !takt.kører;
+      const hulVist = !takt.kører || takt.del === TAKT_DELE - 1; // takten slutter med hullet
+      ring31.visible = hulLys > 0 && hulVist;
 
       // Navnene
       skærmPunkt(hjælp.set(0, 0, 0), solSkærm);
@@ -765,7 +834,7 @@ export default {
       skærmPunkt(hjælp.set(Math.sin(az) * 2.75, 0, Math.cos(az) * 2.75), bælteSkærm);
       sæt(navne.bæltet, bælteSkærm, vis && !inde && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne');
       // Skiltet ved 3:1-hullet: det punkt på ringen, der står lavest på skærmen
-      if (hulLys > 0.6 && !takt.kører) {
+      if (hulLys > 0.6 && hulVist) {
         let fundet = false;
         for (let i = 0; i < 48; i++) {
           const w = (i / 48) * Math.PI * 2;
@@ -789,7 +858,8 @@ export default {
         const pp = pxPr(kamera.position.distanceTo(klippe.position));
         klippe.scale.setScalar(34 * pp);
         klippeKerne.scale.setScalar(11 * pp);
-        jupiterSkær.position.copy(jupiter.pos);
+        // Mødestederne er ringe på mindst 24 pixel i radius, så de kan ses uden om klippens skær
+        for (const m of mødeSteder) m.scale.setScalar(Math.max(0.11, 24 * pp) * (1 + 0.6 * m.userData.lys));        jupiterSkær.position.copy(jupiter.pos);
         jupiterSkær.scale.setScalar(Math.max(jupiter.kugle.scale.x * 6, 52 * pp));
         const rm2 = rammeMål();
         tæller.style.transform = `translate(${rm2.x - vr.left}px, ${rm2.y - vr.top}px)`;
@@ -811,7 +881,12 @@ export default {
       gåTil,
       sted: () => stedNu,
       hurtig: TEKST.tidFrem[1],
-      tempo: (t) => { hurtig = t === 'hurtig'; },
+      tempo: (t) => {
+        hurtig = t === 'hurtig';
+        if (takt.kører && takt.pauset && t !== 'pause') taktDel(takt.del + 1); // ▶ går videre til næste del af takten
+      },
+      // Jupiters takt står som trin i bjælken: ‹, "Næste ›" (eller ↺ Forfra til sidst) og ✕
+      trin: () => (takt.kører ? { nr: takt.del, ialt: TAKT_DELE, næste: '', gå: taktDel, forfra: () => taktDel(0), stop: stopTakt } : null),
       altid(dt) {
         if (første) {
           // Kameraet glider ind skråt oppefra (skallen har stillet det langt væk)
@@ -835,12 +910,11 @@ export default {
         dyk.drej(tid); // klippen drejer langsomt
         if (dyk.aktiv()) return; // inde i bæltet står tiden stille
         if (takt.kører) {
-          dato += dt * TAKT_FART * ÅR_MS;
           kørTakt(dt);
           return;
         }
         if (forfra) return;
-        dato += dt * (hurtig ? 10 : 1) * ÅR_MS;
+        dato += dt * (hurtig ? FART_HURTIG : FART) * ÅR_MS;
         if (dato > start + PERIODE_ÅR * ÅR_MS) { forfra = 0.5; nulstillet = false; }
       },
       stop() {
@@ -882,7 +956,7 @@ export default {
         hulMærke: () => !hulMærke.hidden,
         bælteLys: () => bælteLys,
         // Jupiters takt: tilstand og spol (game-tid i små skridt)
-        takt: () => ({ kører: takt.kører, del: takt.del, møder: takt.møder.slice(), omgangeK: takt.omgangeK, omgangeJ: takt.omgangeJ, e: takt.e, tæller: tæller.textContent, tal: taktTal() }),
+        takt: () => ({ kører: takt.kører, del: takt.del, løber: takt.løber, møder: takt.møder.slice(), omgangeK: takt.omgangeK, omgangeJ: takt.omgangeJ, e: takt.e, tæller: tæller.textContent, tal: taktTal() }),
         startTakt,
         // Shaderens plads for asteroiderne ider på dagen dag (AU, ekliptikkens retninger): Bæltets egen vertex-kode
         // køres for hvert punkt og skriver pladsen i et billede med flydende tal (tests/asteroider.mjs sammenligner med Node)

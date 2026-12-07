@@ -66,9 +66,10 @@ const kloder = await fm(() => [...document.querySelectorAll('#solsystem .sol-klo
 // Ti kloder (Uranus og Neptun kom med i UN1, Venus 9. november 2026, Merkur og Pluto 17. november 2026). "Solsystemet" har to
 // felter (E14, 16. november 2026), så første række er Solsystemet, Sol, Merkur og Venus, Jorden starter den næste med
 // Mars, Jupiter, Saturn og Uranus, og Neptun og Pluto står i den sidste. Asteroidebæltet (A1, 7. december 2026) står mellem
-// Mars og Jupiter og har også to felter, så anden række er Jorden, Mars, Asteroidebæltet og Jupiter, og Saturn starter den tredje
+// Mars og Jupiter og har tre felter (7. december 2026, så navnet kan være der), så anden række er Jorden, Mars og
+// Asteroidebæltet, og Jupiter starter den tredje med Saturn, Uranus, Neptun og Pluto (tre hele rækker)
 const række = (fra, til) => new Set(kloder.slice(fra, til).map((k) => k.y)).size === 1;
-tjek('kloderne: Solsystemet, Sol, Merkur og Venus på første række, Jorden starter den næste, og Jupiter står i den', kloder.length === 12 && række(0, 4) && kloder[4].id === 'jorden' && kloder[4].y > kloder[3].y && række(4, 8) && kloder[7].id === 'jupiter' && kloder[8].y > kloder[7].y && række(8, 12) && kloder.every((k) => k.synlig), JSON.stringify(kloder));
+tjek('kloderne: Solsystemet, Sol, Merkur og Venus på første række, Jorden starter den næste, og Jupiter starter den tredje', kloder.length === 12 && række(0, 4) && kloder[4].id === 'jorden' && kloder[4].y > kloder[3].y && række(4, 7) && kloder[7].id === 'jupiter' && kloder[7].y > kloder[6].y && række(7, 12) && kloder.every((k) => k.synlig), JSON.stringify(kloder));
 await s.click('#solsystem .sol-klode[data-id="jupiter"]');
 await s.waitForFunction(() => atomlabTest.solsystem.valgt() === 'jupiter' && atomlabTest.solsystem.fænomen()?.hentet(), null, { timeout: 30000, polling: 200 }).catch(() => {});
 tjek('Jupiter åbner, og kortet er hentet (1k i tests, i farver)', (await fm(() => atomlabTest.solsystem.fænomen().hentet())) && (await fm(() => atomlabTest.solsystem.fænomen().billeder()))['jupiter-1k.jpg'] === 'farver', JSON.stringify(await fm(() => atomlabTest.solsystem.fænomen().billeder())));

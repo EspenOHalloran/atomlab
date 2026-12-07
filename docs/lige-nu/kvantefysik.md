@@ -27,5 +27,7 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
+**Elektronen i "Gennem bakken" (jeres go 7. december 2026):** I spurgte, hvorfor elektronen altid kommer igennem, også når bakken er dobbelt så tyk, men protonen ikke gør. Tilføj én kort linje (i "Mere" ved trinet med den tykke bakke eller ved elektronen i laboratoriet), fx: "Elektronen er 1.836 gange lettere, så dens bølge dør meget langsommere ud inde i bakken. Derfor slipper næsten alle elektroner igennem, også når bakken er dobbelt så tyk." `/faktatjek` (tallene i `js/data/kvante-bakke.js`: protonen ca. 1 ud af 20 og 1 ud af 400, elektronen ca. 93 % og 87 %). Lille opgave, kan tages i Småting.
+
 ## Spørgsmål til jer
 Ingen lige nu. Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

@@ -133,7 +133,7 @@ export const SIDER = {
 export const TEKST = {
   navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet' },
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
-  tidFrem: ['et år i sekundet', 'ti år i sekundet'],
+  tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
   ramme: 'Samme skala: Månen og kuglen',
   månen: 'Månen',
@@ -144,15 +144,17 @@ export const TEKST = {
   tilbage: '↩ Sæt dem tilbage',
   // Ved hullerne, når klipperne er sorteret (B10, B11)
   hul31: 'Her går en klippe 3 gange rundt, mens Jupiter går 1',
-  // "Jupiters takt" (drejebogens trin 3, B11): tre dele
+  // "Jupiters takt" (drejebogens trin 3, B10-B12): fem dele, der hver står stille til "Næste ›" (jeres fund 7. december 2026)
   takt: '🪐 Jupiters takt',
-  taktStop: '✕ Stop',
+  taktFart: '1½ år i sekundet',
   klippen: (n) => `Klippen: ${n} ${n === 1 ? 'omgang' : 'omgange'}`,
   jupiter: (n) => `Jupiter: ${n} ${n === 1 ? 'omgang' : 'omgange'}`,
   taktDele: [
-    ['Klippen går 3 gange rundt, mens Jupiter går 1', 'Hver gang klippen kommer forbi Jupiter, trækker Jupiter lidt i den. Det sker altid de samme to steder i banen.'],
-    ['Nogle millioner år senere', 'Jupiter har trukket de samme steder igen og igen, som når man skubber en gynge i takt. Banen er blevet mere og mere aflang.'],
-    ['Slynget ud af bæltet', 'Nu krydser banen Mars\' bane, og klippen bliver slynget væk. Derfor er der et hul i bæltet her.'],
+    ['1. Klippen går 3 gange rundt', 'Følg den lyse klippe og tællerne øverst: 3 omgange for klippen, mens Jupiter går 1.'],
+    ['2. De mødes de samme to steder', 'Klippen indhenter Jupiter to gange pr. omgang for Jupiter. Altid ved de to gule ringe.'],
+    ['3. Samme træk hver gang', 'Hvert møde giver klippen et lille træk, som skub på en gynge i takt. Banen bliver mere aflang.'],
+    ['4. Slynget ud af bæltet', 'Nu krydser banen Mars\' bane. Før eller siden kommer klippen tæt på en planet og slynges væk.'],
+    ['5. Derfor er der et hul', 'Alle klipper med den takt bliver slynget væk. Derfor er der næsten ingen ved den gule ring. De andre huller er andre takter med Jupiter.'],
   ],
   senere: 'Nogle millioner år senere …',
   // Dykket (A2): ringen, tælleren, mærket for den næste klippe og kontakterne inde i bæltet
