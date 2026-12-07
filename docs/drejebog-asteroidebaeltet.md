@@ -36,7 +36,7 @@ Delen spænder over 12 størrelsesordener: fra Jupiters bane (1,6 mia. km bred) 
 | **Hvad** | Solen, Mars, Jupiter og 64.000 asteroider med rigtige baner (pc), set skråt oppefra | Et sted ved 2,8 AU tæt ved Jordens baneplan, hvor bæltet er tættest | Hele Vesta med formen fra Dawns højdekort, stederne Rheasilvia, Toppen og Snemanden | Hele Ceres med Dawns kort, stederne Occator (Cerealia Facula) og Ahuna Mons |
 | **Data** | JPL SBDB (H < 15, epoke 9. juni 2026) | Klipperne tæt på er tegnet med den rigtige tæthed (fakta B6), de fjerne prikker er de rigtige | USGS/DLR: radius 93 m pr. punkt, billedet 60 m | USGS/DLR: højder 137 m, billedet 140 m |
 | **Lys** | Solen med glød, prikkerne i en svag farve efter afstanden (inderst lidt rødlige, yderst blågrå), som et forsigtigt bud på de to slags (S og C) | Solen 0,19° bred og ca. 13 % af lyset hos os (fakta C15). Sort himmel og stjerner | Lav sol ved sydpolen, Solen 0,23° | Halvlys fra siden, så Occators pletter lyser i det mørke |
-| **Tiden** | Tidsknappen: et år i sekundet (▶), 10 år (⏩) | Står stille (klippen drejer langsomt) | Vesta drejer på 5,3 timer (en omgang på ca. 30 s) | Ceres drejer på 9,1 timer (ca. 50 s) |
+| **Tiden** | Tidsknappen: en måned i sekundet (▶), et år (⏩) (rettet efter jeres afprøvning 7. december 2026, før et år og 10 år) | Står stille (klippen drejer langsomt) | Vesta drejer på 5,3 timer (en omgang på ca. 30 s) | Ceres drejer på 9,1 timer (ca. 50 s) |
 
 *Valgt fra:* Pallas og Hygiea (kun i "Vil du vide mere?", der er ingen tætte billeder), Psyche (ingen billeder før 2029, kun tekst), at stå på Ceres eller Vesta (en idé til senere, se afsnit 12), og Kuiperbæltet (bor i overblikket og ved Pluto).
 
