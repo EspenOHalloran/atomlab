@@ -19,7 +19,7 @@
 - Detaljer: [kode/maaner-staa.md](../kode/maaner-staa.md), [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md). Det forrige: [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
-- **Til L5 (fra L2's wow-runde, orkestratoren 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (kortet er 1,2 km pr. punkt, og ingen regional Galileo-mosaik dækker Conamara), skyggerne er kantede set ovenfra (puslespillet og vejen ned igen), og klintens skygge fylder den nederste halvdel, når man står (L1's klokkeslæt 6,6).
+- **Til L5 (fra L2's wow-runde, orkestratoren 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (kortet er 1,2 km pr. punkt, og ingen regional Galileo-mosaik dækker Conamara), skyggerne er kantede set ovenfra (puslespillet og vejen ned igen; skyggekortene gemmer nu afstanden til kanten og er glattere, Småting 7. december 2026, se om det er nok), og klintens skygge fylder den nederste halvdel, når man står (L1's klokkeslæt 6,6).
 - **L4: Titan** (Opus, effort **max**, ny session): Prompten står i drejebogens afsnit 17. L4 skriver kernesætning A og opsamlingen for alle tre måner og lægger "Titan" i bjælken (`MÅNE_KNAP`, `PÅ_MÅNEN`).
 - **Til L5 (fra L3's wow-runde, godkendt af orkestratoren 7. december 2026):** isblokkene er runde og bløde (Cassini viser kantede), søjlerne ligner hinanden, sneen ligner stjerner på et stillbillede, Tab A11 er ikke målt ved Enceladus, og Porcos kildetabel (2014) bruges, hvis den kan læses. Saturn er bredere end billedet på tablet på højkant.
 - **Prøven** af "Under isen" (med flyveturen) og "Land med Huygens" med jeres søn (status **prøve**, [guide-proeven.md](../guide-proeven.md)). Det er jeres, ikke en session.

@@ -36,7 +36,7 @@ export const STÅ_PÅ_MÅNERNE = {
   vink: {
     land: 'Tryk på den gule ring.',
     pusle: 'Træk en gul flage hen til den stiplede kant.',
-    banen: 'Tryk ⏩ øverst, og hold øje med fontænerne.',
+    banen: 'Tryk ⏩ ved den gule ring nederst til højre.',
   },
   trin: [
     {
@@ -106,7 +106,7 @@ export const STÅ_PÅ_MÅNERNE = {
           { tekst: 'Altid ens', svar: 'Nej, de skifter med banen.' },
         ],
       },
-      gør: 'Tryk ⏩ øverst, og se fontænerne, mens Enceladus kredser om Saturn.',
+      gør: 'Tryk ⏩ ved den gule ring nederst til højre, og se fontænerne, mens Enceladus kredser om Saturn.',
       så: 'Længst fra Saturn er fontænerne flere gange kraftigere. Forskerne tror, at Saturns tidevandskraft åbner revnerne lidt dér.',
       mereSpørg: 'Hvordan kan Saturn åbne en revne?',
       mere: 'Banen er ikke helt rund, så Saturn strækker månen lidt forskelligt hele vejen rundt, og isen bøjer. Det ælter også månen og holder havet flydende.',

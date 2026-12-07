@@ -13,7 +13,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
-import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne } from '../solsystem/landskab-kerne.js';
+import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
 import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
@@ -55,7 +55,7 @@ export const eksponering = lavEksponering(EUROPA);
 // ---------- Isens shadere ----------
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
 // kantede isklumper.
-function fragment(sne) {
+function fragment(sne, solTan) {
   return /* glsl */ `
   ${sne ? '#define SNE' : ''}
   uniform sampler2D tF0, tF1, tF2, tF3;   // isens lysstyrke (grå, 0,5 = lagets middel, uden skyggerne)
@@ -75,6 +75,7 @@ function fragment(sne) {
   varying vec3 vN;
   ${LAG_GLSL}
   ${LAG_LÆS_GLSL}
+  ${skyggeKantGlsl(Number(solTan))}
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float stoej(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -83,6 +84,20 @@ function fragment(sne) {
   }
   vec4 hash4(vec2 p) {
     return fract(sin(vec4(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)), dot(p, vec2(97.3, 53.1)))) * 43758.5453);
+  }
+  // Celler (Voronoi): afstanden til det nærmeste og det næstnærmeste punkt og cellens nummer (Europa tæt på: krystaller
+  // og revner i isen)
+  vec4 celle(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    float d1 = 8.0, d2 = 8.0;
+    vec2 id = i;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+      vec2 g = vec2(float(x), float(y));
+      vec2 r = g + hash4(i + g).xy - f;
+      float d = dot(r, r);
+      if (d < d1) { d2 = d1; d1 = d; id = i + g; } else if (d < d2) d2 = d;
+    }
+    return vec4(sqrt(d1), sqrt(d2), id);
   }
   // En klumps omrids (som stenene på Mars): et uregelmæssigt ottekantet felt. Giver afstanden (1 ved kanten for r = 1) og
   // retningen ud gennem den side, der danner kanten (så klumpen får facetter).
@@ -165,8 +180,13 @@ function fragment(sne) {
               g = m.yz * (0.5 * pow(max(t, 0.04), -0.5)) * hM / (r * str);
               #endif
               klN = clamp(g, -3.0, 3.0) * vis;
+              #ifdef SNE
               klAlb = mix(1.0, 0.95 + 0.15 * a.w, vis); // lidt lysere eller mørkere end isen omkring
               klBlaa = vis * 0.25;
+              #else
+              klAlb = mix(1.0, 1.06 + 0.12 * a.w, vis); // isklumper: lyse og blålige med glans (ikke grå sten)
+              klBlaa = vis * 0.6;
+              #endif
             }
           }
           float L = min(hM * cotSol / str, 1.0);
@@ -186,6 +206,11 @@ function fragment(sne) {
     if (m1 > 0.0 && mellem > 0.0) {
       vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
       float d = (stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2;
+      #ifndef SNE
+      // Europa: skarpe rygge og kanter i isen i stedet for bløde klitter (jeres fund 7. december 2026: "blød beige sand")
+      float r1 = 1.0 - abs(2.0 * stoej(q1) - 1.0), r2 = 1.0 - abs(2.0 * stoej(q2 + 7.0) - 1.0);
+      d = (r1 * r1 - 0.42) * m1 + (r2 * r2 - 0.42) * 0.55 * m2;
+      #endif
       #ifdef SNE
       rel *= 1.0 + 0.12 * mellem * d; // sneen er jævnere
       #else
@@ -194,14 +219,56 @@ function fragment(sne) {
       vec2 hd = vec2(stoej(q1 + 1.7) - 0.5, stoej(q1 + 9.3) - 0.5) * m1;
       n = normalize(n + 0.18 * mellem * vec3(hd.x, 0.0, hd.y));
     }
+    float mellemSkarp = 1.0;
     // Rimfrost og korn: fin uro i lysstyrken og hældningen helt tæt på
     float korn = stoej(en * 37.0) * 0.6 + stoej(en * 121.0) * 0.4;
     #ifdef SNE
     rel *= mix(1.0, 0.93 + 0.14 * korn, naer);
-    #else
-    rel *= mix(1.0, 0.86 + 0.28 * korn, naer);
-    #endif
     n = normalize(n + naer * 0.1 * vec3(korn - 0.5, 0.0, stoej(en * 37.0 + 5.0) - 0.5));
+    #else
+    // Europa helt tæt på (jeres fund 7. december 2026: "blød beige sand i klumper, ikke is"): isen er krystaller med
+    // flade facetter (celler på ca. 0,5 m, hver vippet lidt, så lyset skifter skarpt fra krystal til krystal), tynde revner
+    // (kanterne af celler på ca. 2,5 m, kun nogle af dem), rim på toppene og glimt. Farven er hvid is med et strejf af blå
+    // og pletter af brunligt salt, mest i det mørke, rodede felt. Det er tegnet: Ingen har set Europas is tættere på end
+    // ca. 6 m pr. punkt (Galileo).
+    float taet = 1.0 - smoothstep(0.02, 0.2, fod);
+    float revne = 0.0, facetLys = 1.0, rim = 0.0;
+    if (uNaer > 0.5 && fod < 0.6) {
+      // Skarpe rygge og kanter (ca. 4 m og 1,3 m): hældningen af en "kam"-støj (1 - |2s - 1|), så toppene er spidse og
+      // lyset skifter skarpt over dem, i stedet for bløde klitter
+      float e4 = 0.35;
+      vec2 qa = mat2(0.8, -0.6, 0.6, 0.8) * en / 4.0, qb = mat2(0.36, 0.93, -0.93, 0.36) * en / 1.3;
+      #define KAM(q) (1.0 - abs(2.0 * stoej(q) - 1.0))
+      // (kun på mellemafstand: helt tæt på er en rygge større end billedet og gav en mørk rende)
+      float va = smoothstep(0.006, 0.03, fod) * (1.0 - smoothstep(0.25, 0.6, fod));
+      float vb = smoothstep(0.002, 0.01, fod) * (1.0 - smoothstep(0.08, 0.2, fod));
+      float ha = KAM(qa), hb = KAM(qb + 5.0);
+      vec2 ga = vec2(KAM(qa + vec2(e4 / 4.0, 0.0)) - ha, KAM(qa + vec2(0.0, e4 / 4.0)) - ha) / e4;
+      vec2 gb = vec2(KAM(qb + 5.0 + vec2(e4 / 1.3, 0.0)) - hb, KAM(qb + 5.0 + vec2(0.0, e4 / 1.3)) - hb) / e4;
+      vec2 gk = ga * va * 1.1 + gb * vb * 0.6;
+      n = normalize(n + vec3(-gk.x, 0.0, gk.y) * mellemSkarp);
+      rel *= 1.0 + 0.1 * (ha * va + hb * vb - 0.6);
+      if (taet > 0.0) {
+        // Krystaller: små celler (ca. 12 cm), kun som lidt forskellig lysstyrke (vippede flader lignede fliser)
+        vec4 c1 = celle(en / 0.12);
+        vec4 h1 = hash4(c1.zw + 3.1);
+        float v1 = 1.0 - smoothstep(0.008, 0.02, fod);
+        facetLys = mix(1.0, 1.02 + 0.08 * h1.z, v1); // (is tæt på er lidt lysere end gennemsnittet i billederne)
+        // Revnerne: kanten af celler på ca. 3 m (takket med lidt støj), kun nogle af dem, ca. 1 cm brede
+        vec2 ew = en + (vec2(stoej(en * 2.1), stoej(en * 2.1 + 9.0)) - 0.5) * 0.5;
+        vec4 c2 = celle(ew / 3.0 + 11.0);
+        float kantM = (c2.y - c2.x) * 0.5 * 3.0;
+        float vis2 = (1.0 - smoothstep(0.008, 0.03, fod)) * step(0.55, hash4(c2.zw).w);
+        revne = vis2 * (1.0 - smoothstep(0.006, 0.006 + 1.2 * fod, kantM));
+        // Rim: lyse korn på toppene af krystallerne
+        rim = v1 * smoothstep(0.62, 0.95, korn) * (0.6 + 0.4 * (1.0 - smoothstep(0.0, 0.1, c1.x - 0.25)));
+      }
+    }
+    rel *= mix(1.0, (0.93 + 0.14 * korn) * facetLys, naer);
+    rel *= 1.0 + 0.25 * rim;
+    rel *= 1.0 - 0.45 * revne;
+    n = normalize(n + naer * 0.06 * vec3(korn - 0.5, 0.0, stoej(en * 37.0 + 5.0) - 0.5));
+    #endif
     #ifdef SNE
     // Farven: hvid sne, lidt blålig, hvor isen er grovere og mørkere (i revnen og i det, der ligger i skygge)
     float A = clamp(uIs * rel, 0.1, 0.97) * klAlb;
@@ -210,11 +277,19 @@ function fragment(sne) {
     // Farven: lys is er hvid med et strejf af blå, det mørke felt er brunligt (efter Galileos billeder i naturlige farver)
     float A = clamp(uIs * rel, 0.1, 0.92) * klAlb;
     vec3 tone = mix(vec3(0.80, 0.64, 0.49), vec3(0.95, 0.96, 1.0), smoothstep(0.6, 1.25, rel));
+    // Tæt på: is med pletter af salt i stedet for en jævn beige tone (langt væk er farven den samme som kloden)
+    // Flagerne (lyse) er hvid is med et strejf af blå, feltet imellem (mørkt) er brunt af salt, og der er pletter af salt
+    // på flagerne. Fra ca. 1 km og ud er farven den samme som kloden (maaneklode.js), så man ikke ser, hvor de mødes.
+    float saltPlet = smoothstep(0.55, 0.85, stoej(en * 0.12) * 0.6 + stoej(en * 0.5 + 3.0) * 0.4);
+    vec3 isTone = mix(vec3(0.85, 0.8, 0.75), vec3(0.92, 0.95, 1.0), smoothstep(0.72, 0.98, rel));
+    isTone = mix(isTone, vec3(0.8, 0.66, 0.55), saltPlet * 0.6);
+    isTone = mix(isTone, vec3(0.62, 0.72, 0.84), revne * 0.6); // dybt i revnerne er isen blålig
+    tone = mix(tone, isTone, (1.0 - smoothstep(0.4, 2.0, fod)) * 0.9);
     #endif
     tone = mix(tone, vec3(0.9, 0.95, 1.0), klBlaa);
     vec3 c = A * tone;
     // Skygger fra landskabet og klumperne, og hvor meget af himlen og den lyse is omkring der ses
-    float sk = mix(1.0, lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w), uSkygger) * klSk;
+    float sk = mix(1.0, skyggeAf(lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w)), uSkygger) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
     // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), planetens skær og lyset fra isen omkring (den
@@ -227,6 +302,11 @@ function fragment(sne) {
     float omkring = jord * (uOmkring * (1.0 - n.y) + 0.2) * ao;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
+    #ifndef SNE
+    // Glans: isen og isklumperne spejler Solen lidt (blødt), så de ser glatte og hårde ud tæt på
+    float glans = pow(max(dot(reflect(-uSol, n), V), 0.0), 36.0) * (taet * 0.1 + klBlaa * 0.35);
+    ud += vec3(1.0, 0.99, 0.97) * uSolLys * sk * glans * step(0.0, uSol.y);
+    #endif
     #ifdef SNE
     // Det, der ligger i skygge på sne, er blåligt (lyset fra den lyse is omkring)
     ud *= mix(vec3(0.86, 0.93, 1.06), vec3(1.0), smoothstep(0.1, 0.6, sk * max(i, 0.0) * 2.0));
@@ -236,7 +316,11 @@ function fragment(sne) {
       vec2 g = en * 22.0;
       vec2 gi = floor(g);
       vec4 h = hash4(gi + 7.0);
+      #ifdef SNE
       if (h.x > 0.965) {
+      #else
+      if (h.x > 0.94) {
+      #endif
         vec3 nf = normalize(vec3(h.y - 0.5, 1.2, h.z - 0.5));
         float sp = pow(max(dot(reflect(-uSol, nf), V), 0.0), 900.0);
         float pr = 1.0 - smoothstep(0.08, 0.2, length(fract(g) - 0.5 - (h.yz - 0.5) * 0.4));
@@ -409,7 +493,12 @@ export function lavIsverden({ renderer, data, hent, st }) {
   // oppe, se js/maaner/staamaaner.js, men himlen må ikke)
   const himmelGruppe = new THREE.Group();
   const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const kerne = lavKerne({ renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks });
+  // Skyggerne som afstand til kanten (glatte, skarpe kanter), og lag 0 (2 km) i 2048 × 2048 på pc, ca. 1 m pr. pixel
+  // (jeres fund 7. december 2026: kantede, sorte klatter, når lyset gled ind over skrænten ved Damascus Sulcus)
+  const kerne = lavKerne({
+    renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks, kant: true,
+    skyggeStr: TEST_HURTIG || LAV_KVALITET ? null : [2048, 1024, 1024, 1024],
+  });
   const u = {
     ...kerne.u,
     uSolLys: { value: SOLLYS },
@@ -419,7 +508,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus') });
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN) });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
 

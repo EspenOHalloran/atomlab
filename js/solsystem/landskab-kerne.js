@@ -107,7 +107,12 @@ export const SKYGGE_VERTEX = /* glsl */ `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 // R: klodens radius (m). bred: Solens bredde i tangens (Mars 0,35°: 0,0062).
-export function skyggeFragment({ R, bred }) {
+// kant: kortet gemmer ikke lys eller skygge (0-1), men hvor langt pixlen er fra skyggens kant (tangens til Solen minus
+// tangens til den højeste top, gange KANT_SKALA, om 0,5). Mellem to pixel glider kanten så jævnt (som tekst tegnet med
+// et afstandskort), og overfladen gør den skarp med skyggeAf (SKYGGE_KANT_GLSL). Med kort, der kun er 0 eller 1, blev
+// kanten en trappe af 2 m store klatter tæt på (Enceladus, jeres fund 7. december 2026). Mars bruger det ikke.
+export const KANT_SKALA = 4.0;
+export function skyggeFragment({ R, bred, kant = false }) {
   return /* glsl */ `
   uniform vec4 bLag;        // lagets grænser (som bH)
   uniform float uPx;        // lagets m pr. pixel
@@ -132,7 +137,16 @@ export function skyggeFragment({ R, bred }) {
       if (h0 + t * tanSol > uHMaks || t > 120000.0) break;
     }
     float bred = ${bred}; // Solens bredde i tangens
-    gl_FragColor = vec4(smoothstep(-bred, bred, tanSol - maks));
+    ${kant ? `gl_FragColor = vec4(clamp(0.5 + (tanSol - maks) * ${KANT_SKALA.toFixed(1)}, 0.0, 1.0));` : 'gl_FragColor = vec4(smoothstep(-bred, bred, tanSol - maks));'}
+  }`;
+}
+// Til overfladens fragment-shader (kant: true): lys (1) eller skygge (0) fra kortets værdi. Kanten er Solens bredde, men
+// mindst ca. én skærmpixel bred (fwidth), så den ikke flimrer langt væk.
+export function skyggeKantGlsl(bred) {
+  return /* glsl */ `
+  float skyggeAf(float v) {
+    float b = max(${(bred * KANT_SKALA).toFixed(5)}, 0.7 * fwidth(v)) + 0.002;
+    return smoothstep(0.5 - b, 0.5 + b, v);
   }`;
 }
 
@@ -203,9 +217,10 @@ export function lavStykker(retninger, ringe, maks) {
 
 // Motoren til ét landskab. R: klodens radius (m). bred: Solens bredde i tangens (til skyggernes kant). maks: så langt
 // ud går nettet (m). hMaks(): den højeste højde i landskabet (m), så strålen mod Solen kan stoppe. net: [retninger,
-// ringe] (standard som Mars). skyggeStr: skyggekortenes størrelse pr. lag.
+// ringe] (standard som Mars). skyggeStr: skyggekortenes størrelse pr. lag. kant: skyggekortene som afstand til kanten
+// (se skyggeFragment, månerne).
 // Giver uniforms (u) til overfladens materiale og det, der skal til for at lægge lag, regne skygger og tegne nettet.
-export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null }) {
+export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false }) {
   const [retninger, ringe] = net ?? (TEST_HURTIG ? [256, 300] : LAV_KVALITET ? [640, 640] : [1024, 900]);
   const stykker = lavStykker(retninger, ringe, maks);
   const tom = new THREE.DataTexture(new Uint8Array([128, 0, 0, 255]), 1, 1);
@@ -346,7 +361,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   const su = { bLag: { value: new THREE.Vector4() }, uPx: { value: 1 }, uSolL: { value: new THREE.Vector3() }, uHMaks: { value: 2000 } };
   for (let k = 0; k < 4; k++) Object.assign(su, { [`tH${k}`]: u[`tH${k}`], [`bH${k}`]: u[`bH${k}`], [`rH${k}`]: u[`rH${k}`] });
   su.pxH = u.pxH;
-  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: skyggeFragment({ R, bred }), depthTest: false, depthWrite: false });
+  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: skyggeFragment({ R, bred, kant }), depthTest: false, depthWrite: false });
   const skyggeScene = new THREE.Scene();
   skyggeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), skyggeMat));
   const skyggeKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
