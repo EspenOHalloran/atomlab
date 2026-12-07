@@ -12,6 +12,7 @@ import solensfremtid from './kosmos/solensfremtid.js';
 import merkur from './kosmos/merkur.js';
 import venus from './kosmos/venus.js';
 import mars from './kosmos/mars.js';
+import asteroider from './kosmos/asteroider.js'; // Asteroidebæltet (docs/drejebog-asteroidebaeltet.md, A1)
 import jupiter from './kosmos/jupiter.js';
 import saturn from './kosmos/saturn.js';
 import underisen from './maaner/underisen.js'; // spor Måner (docs/drejebog-maaner.md): under Saturn
@@ -34,6 +35,7 @@ const skærm = lavFænomenSkærm({
     venus,
     { navn: 'Jorden', ikon: '🌍', f: jordkloden, under: [aarstider, formoerkelser] },
     mars,
+    asteroider,
     jupiter,
     { navn: saturn.navn, ikon: saturn.ikon, f: saturn, under: [underisen, landhuygens, staamaaner] }, // "Under isen", "Land med Huygens" og "Stå på månerne" står under Saturn ("Forsøg"), så kloderne er de samme
     uranus,

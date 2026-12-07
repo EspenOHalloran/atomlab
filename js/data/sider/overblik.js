@@ -41,7 +41,7 @@ export const SIDE = {
     + '<p><b>Formlerne:</b> Pladserne regnes med JPL\'s tabel 1 ("Approximate Positions of the Planets"), der gælder 1800-2050 med en fejl på højst ca. 0,2° (Saturn). Efter 2050 bliver de lidt mindre præcise, men i 2100 er fejlen stadig kun et par tiendedele af en grad. Pluto er ikke med i tabellen længere, så dens plads kommer fra JPL Horizons.</p>',
   ærligt: '<p><b>To skalaer.</b> I "Pustet op og rykket sammen" er afstandene presset sammen: Afstanden fra Solen er tegnet som kvadratroden af den rigtige. Derfor ser banerne lidt rundere ud, end de er (Merkurs ser kun halvt så aflang ud), og Solen er tegnet alt for lille. Planeterne er forstørret lige meget, så Jupiter er 11 gange så bred som Jorden, men de mindste er tegnet som prikker, selv om de egentlig ville være mindre end en pixel.</p>'
     + '<p>I "Rigtig størrelse og afstand" er alt i samme skala, og så kan man ikke se planeterne. De får en tynd ring med navnet, og Solen er tegnet som sit lys.</p>'
-    + '<p><b>Bælterne</b> ser tætte ud, men er næsten tomme. Rumsonder er fløjet gennem asteroidebæltet mange gange uden at ramme noget. Solens glød er også større end Solen.</p>',
+    + '<p><b>Bælterne</b> ser tætte ud, men er næsten tomme. Rumsonder er fløjet gennem asteroidebæltet mange gange uden at ramme noget. Prikkerne i asteroidebæltet og ved Jupiters bane er de 5.000 klareste rigtige asteroider med deres baner fra NASA\'s JPL (2.000 på en tablet). Kuiperbæltet er tegnet med tilfældige prikker. Solens glød er også større end Solen. ' + gå('solsystem:asteroider', 'Besøg asteroidebæltet') + '</p>',
 };
 
 // Merkur og Pluto havde et kort panel her (jeres ønske 13. november 2026), til de fik deres eget besøg (MP1 og MP3)

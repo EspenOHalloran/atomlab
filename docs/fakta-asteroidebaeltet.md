@@ -146,3 +146,16 @@
 - Occator er ca. 3 km dyb i Wikipedia, ikke 4. Fra randens top til bunden er der ca. 5 km.
 - Psyche er "måske" en jernkerne. Tætheden er ca. 4 g/cm³ (ikke 7-8 som jern), så den er ikke rent metal.
 - Ceres er ikke "den eneste dværgplanet i det indre solsystem" i kilderne. Skriv "den eneste i asteroidebæltet".
+
+## 9. Faktatjek af A1's tekster (7. december 2026)
+*`/faktatjek` på `js/data/sider/asteroider.js` og overblikkets "Ærligt talt" (Opus xhigh). Påstandene med et nummer ovenfor er tjekket mod dette grundlag. Fem nye påstande er tjekket med søgning (kun søgeresultater med uddrag, ikke åbnet i fuld længde).*
+
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Inderst flest lyse stenasteroider (S), yderst flest mørke med kulstof (C) | **Rettet:** gælder især de store. Blandt de små er det mere blandet (DeMeo og Carry 2013). Teksten siger nu "blandt de store … blandt de små er det mere blandet" | arXiv 1506.04805, 1408.2787, 2403.18553 (Gradie og Tedesco 1982 er den klassiske kilde) |
+| Daniel Kirkwood var amerikansk astronom og så hullerne i 1866 og forklarede dem selv med Jupiter | OK (Britannica siger "omkring 1860", de fleste 1866) | Wikipedia "Daniel Kirkwood" og "Kirkwood gap", Britannica |
+| De fleste sten fra rummet, der falder ned, er stumper af asteroider | OK: 99,8 % af de over 50.000 fundne meteoritter kommer fra asteroider | NASA, science.nasa.gov/solar-system/meteors-meteorites/facts/ |
+| Prikkerne (H under 15) er alle ca. 2 km brede eller større | OK, **regnet:** D = 1.329 km · 10^(−H/5) / √p. H = 15 giver 2,0 km med p = 0,45 og 3,0 km med p = 0,2 | Formlen: CNEOS (JPL) og NASA's NEO Properties |
+| Ingen rumsonde er ramt af noget af betydning i bæltet | OK: Pioneer 10 og 11, Voyager 1 og 2, Galileo, Ulysses, Cassini, New Horizons og Juno er fløjet igennem, kun ramt af støvkorn. Ingen kilde om skader | NASA (Pioneer 10 crosses the asteroid belt), Scientific American |
+
+**Tallene i afsnit 6 fra værktøjet** (`lav_asteroider.py`, 63.995 i bæltet, epoken): afstanden 1 % 1,90, 5 % 2,12, 50 % 2,88 og 95 % 3,62 AU (afsnit 6 sagde 1,88, 2,10, 2,85 og 3,57 AU fra et lidt andet udtræk), højden 0,25 og 0,69 AU (samme). Hullerne (antal i 0,01 AU om resonansen, naboerne 0,03-0,08 AU væk): 3:1 3 (343 og 714), 5:2 21 (654 og 278), 7:3 226 (271 og 707), 2:1 7 (658 indenfor). Ingen af tallene står i teksterne, så de små forskelle betyder intet.
