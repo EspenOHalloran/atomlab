@@ -3592,8 +3592,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-height: 500px) { #solsystem .lh-foto-tekst small { display: none; } #solsystem .lh-strimmel { width: min(320px, 100%); } }
 @media (prefers-reduced-motion: reduce) { #solsystem .ui-lh-jorden { transition: none; } #solsystem .lh-sten, #solsystem .lh-modtager .lh-lampe { animation: none; } }
 #solsystem .ab-tid { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 12px; border-radius: 12px; background: rgba(8, 12, 28, 0.72); border: 1px solid var(--panel-kant); pointer-events: none; margin-bottom: 6px; box-sizing: border-box; width: 410px; max-width: calc(100% - 16px); text-align: center; }
-/* Fast bredde: Boksen og " · …" flytter sig ikke, når måneden skifter (jeres fund 7. december 2026) */
-#solsystem .ab-maaned { display: inline-block; min-width: 8.6em; text-align: right; }
+#solsystem .ab-maaned { display: inline-block; min-width: 8.6em; text-align: right; } /* Fast bredde: Boksen og " · …" flytter sig ikke, når måneden skifter (jeres fund 7. december 2026) */
 #solsystem .ab-maaned[hidden] { display: none; } /* Asteroidebæltet (js/kosmos/asteroider.js, A1): datoen, tællerne, rammen med Månen og skiltene */
 #solsystem .ab-dato { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
 #solsystem .ab-note { font-size: 12px; color: var(--svag); }
@@ -3624,7 +3623,5 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @keyframes abDyk { from { transform: scale(0.85); opacity: 0.75; } to { transform: scale(1.12); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #solsystem .ab-dyk-ring { animation: none; } }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-afstand { font-size: 15px; padding: 4px 10px; } #solsystem .ab-dyk { width: 44px; height: 44px; margin: -22px 0 0 -22px; } }
-/* Asteroidebæltet fylder tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker
-   (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
-#solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; }
+#solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; } /* Tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
 @media (max-height: 500px) and (orientation: landscape) { #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 2; } }
