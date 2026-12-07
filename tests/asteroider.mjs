@@ -184,5 +184,5 @@ if (!process.argv.includes('--uden-browser')) {
   await browser.close();
 }
 
-console.log(`\n${ok} ok, ${dårlig} fejl`);
+console.log(`\n${ok} OK, ${dårlig} fejl`);
 process.exit(dårlig ? 1 : 0);
