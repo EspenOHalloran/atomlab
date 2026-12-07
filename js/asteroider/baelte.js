@@ -10,6 +10,12 @@
 // - Størrelsen følger H (de klareste er lidt større, så bæltet glitrer) og afstanden, 1-3 pixel. Farven følger a som et
 //   forsigtigt bud på de to slags: inderst lidt rødlige (S), yderst blågrå (C). Trojanerne er rødbrune og svagere.
 // - Programmets retninger er (x, y, z) = (Y, Z, X) i ekliptikkens (som planeter.js).
+// - Inde i bæltet (A2, js/asteroider/dyk.js): DYK_GLSL. uDyk (0-1) gør prikkerne lige så meget større, som kameraet er
+//   langt fra sit mål (uDref), så prikker ved målet har samme størrelse i alle skalaer, og de fjerne toner ud under en
+//   pixel. Så bliver prikkerne færre og færre, når man dykker ind. uOeje (0-1, "Som øjet ser") giver hver prik den
+//   lysstyrke, den har på himlen (H, afstanden til Solen og til kameraet i AU = afstanden / uK og fasevinklen), og kun
+//   det, øjet kan se (størrelsesklasse under ca. 6), lyser. uHimmel (> 0) lægger prikker, der er længere væk end uHimmel,
+//   ind på en kugle med den radius i samme retning (ellers ville de være bag kameraets fjerneste grænse).
 
 import * as THREE from 'three';
 import { bevægelse, KENDTE } from '../data/asteroider/baner.js';
@@ -72,6 +78,37 @@ export function samleTider(b, antal = b.antal) {
   return tider;
 }
 
+// Prikkernes størrelse og lys inde i bæltet (A2): bruges af bæltet og de nære klipper (js/asteroider/dyk.js).
+// base: størrelsen efter H (pixel), lys: lysstyrken efter H, f1: A1's faktor efter afstanden, r: AU fra Solen,
+// d: afstanden fra kameraet (scenens enheder), mvp: pladsen i kameraets retninger, solV: Solen i kameraets retninger.
+// Giver (størrelse i pixel, lysstyrke). Kun ASCII.
+export const DYK_GLSL = /* glsl */ `
+uniform float uDyk, uOeje, uK, uDref, uHimmel;
+vec2 dykPrik(float base, float lys, float f1, float H, float r, float d, vec3 mvp, vec3 solV) {
+  float f2 = min(uDref / max(d, 1e-12), 1.5);
+  float s = base * mix(f1, f2, uDyk);
+  // under 0.75 px: fainter instead of smaller (the dots fade out far from the camera)
+  lys *= mix(1.0, min(1.0, s * s / 0.5625), uDyk);
+  if (uOeje > 0.0) {
+    float D = d / uK;
+    float ca = dot(normalize(solV - mvp), normalize(-mvp));
+    float t = max(tan(0.5 * acos(clamp(ca, -1.0, 1.0))), 1e-4);
+    float phi = 0.85 * exp(-3.33 * pow(t, 0.63)) + 0.15 * exp(-1.87 * pow(t, 1.22));
+    float m = H + 2.1715 * log(max(r * D, 1e-20)) - 1.0857 * log(max(phi, 1e-6));
+    float lo = clamp(exp(-0.921 * (m - 3.5)), 0.0, 1.6) * smoothstep(6.6, 5.6, m);
+    float so = mix(1.3, 2.6, smoothstep(5.0, 0.0, m));
+    s = mix(s, so, uOeje);
+    lys = mix(lys, lo, uOeje);
+  }
+  return vec2(s, lys);
+}
+// far away: onto a sphere with radius uHimmel in the same direction (inside the camera's far limit)
+vec4 himmel(vec4 mv) {
+  float d = length(mv.xyz);
+  if (uHimmel > 0.0 && d > uHimmel) mv.xyz *= uHimmel / d;
+  return mv;
+}`;
+
 const VERTEX = /* glsl */ `
 attribute vec4 el1; attribute vec4 el2; attribute vec2 samle;
 uniform float uDag, uSorter, uSamle, uSving, uPx, uMaksPx, uAfstand0, uTid, uLys, uBaelteLys, uTrojanLys;
@@ -79,6 +116,7 @@ uniform vec3 uKugle, uAkse;
 varying vec3 vFarve; varying float vStr;
 ${KEPLER_GLSL}
 ${SORTER_GLSL}
+${DYK_GLSL}
 vec3 drej(vec3 v, vec3 k, float t) { float c = cos(t), s = sin(t); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
 void main() {
   float H = el2.w;
@@ -94,14 +132,15 @@ void main() {
     if (u >= 1.0) synlig = 0.0;
   }
   vec4 mv = modelViewMatrix * vec4(P, 1.0);
-  gl_Position = projectionMatrix * mv;
+  gl_Position = projectionMatrix * himmel(mv);
   // brightest (low H) a little larger and brighter, a faint twinkle
-  float lys = mix(1.0, 0.3, smoothstep(5.0, 13.5, H));
-  float s = mix(2.8, 1.0, smoothstep(4.0, 12.0, H)) * clamp(uAfstand0 / max(-mv.z, 1e-4), 0.75, 1.5);
+  vec2 sl = dykPrik(mix(2.8, 1.0, smoothstep(4.0, 12.0, H)), mix(1.0, 0.3, smoothstep(5.0, 13.5, H)),
+    clamp(uAfstand0 / max(-mv.z, 1e-4), 0.75, 1.5), H, length(X), length(mv.xyz), mv.xyz, modelViewMatrix[3].xyz);
+  float s = sl.x, lys = sl.y;
   float f = fract(sin(el2.y * 91.7 + el1.x * 437.3) * 43758.5);
   float glimt = mix(0.4, 0.12, smoothstep(6.0, 12.0, H));
   lys *= 1.0 - glimt + glimt * sin(uTid * (0.7 + 1.6 * f) + f * 6.2832);
-  vec3 farve = mix(vec3(1.0, 0.76, 0.56), vec3(0.6, 0.72, 1.0), smoothstep(2.3, 3.2, el1.x));
+  vec3 farve = mix(mix(vec3(1.0, 0.76, 0.56), vec3(0.6, 0.72, 1.0), smoothstep(2.3, 3.2, el1.x)), vec3(1.0), 0.5 * uOeje);
   if (troj > 0.5) { farve = vec3(0.95, 0.62, 0.48); lys *= uTrojanLys; } else lys *= uBaelteLys;
   vStr = clamp(s, 1.0, uMaksPx) * uPx * synlig;
   gl_PointSize = vStr;
@@ -123,6 +162,9 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// Uniforms til DYK_GLSL (0 = som i A1)
+export const dykUniforms = () => ({ uDyk: { value: 0 }, uOeje: { value: 0 }, uK: { value: 1 }, uDref: { value: 1 }, uHimmel: { value: 0 } });
+
 // I shaderen: De klareste (lav H) er lidt større og lysere, så bæltet glitrer, og de blinker svagt (de er kantede og
 // drejer). Kun ASCII i shaderkoden (også kommentarerne).
 // Bæltet med de første antal asteroider i b. maksPx: den største prik i CSS-pixel (pc 3, tablet 2,5).
@@ -140,6 +182,7 @@ export function lavBælte(b, { antal = b.antal, maksPx = 3, lys = 0.4 } = {}) {
       uPx: { value: 1 }, uMaksPx: { value: maksPx }, uAfstand0: { value: 15 }, uTid: { value: 0 },
       uLys: { value: lys }, uBaelteLys: { value: 1 }, uTrojanLys: { value: 0.8 },
       uKugle: { value: new THREE.Vector3() }, uAkse: { value: new THREE.Vector3(0, 0, 1) },
+      ...dykUniforms(),
     },
     vertexShader: VERTEX, fragmentShader: FRAGMENT,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
