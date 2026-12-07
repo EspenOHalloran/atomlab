@@ -207,6 +207,22 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('turen: "Det så du" med kernesætningen og opsamlingen kan læses uden at rulle, og vejene er "Under isen", "Leg frit" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut) && kort.veje.join('|') === 'Under isen ›|Leg frit|Tag turen igen', JSON.stringify(kort.veje));
   await fvent((t) => t.stillet(), null, 30000);
   tjek('turen: kameraet er sænket ned på isen igen bag kortet', await ft((t) => t.tilstand()) === 'står');
+  // "Reducer bevægelse" (ROLIG): Flyvningen ned er en toning (tæppet toner ind, kameraet hopper, og tæppet toner ud)
+  {
+    const rc = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+    const r = await rc.newPage();
+    r.on('pageerror', (e) => konsol.push(e.message));
+    await r.goto(`${ADRESSE}?test#solsystem`);
+    await r.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'), null, { timeout: 60000 });
+    await r.evaluate(() => atomlabTest.solsystem.vælg('staamaaner'));
+    await r.waitForFunction(() => { const t = atomlabTest.solsystem.fænomen(); return t.vist() && t.klar(); }, null, { timeout: 120000, polling: 100 });
+    await r.evaluate(() => atomlabTest.solsystem.fænomen().trykRing());
+    const ind = await r.evaluate(() => ({ tæppe: document.querySelector('.maane-taeppe')?.style.opacity, tilstand: atomlabTest.solsystem.fænomen().tilstand() }));
+    await r.waitForFunction(() => atomlabTest.solsystem.fænomen().stillet() && document.querySelector('.maane-taeppe')?.style.opacity === '0', null, { timeout: 30000, polling: 50 });
+    const ude = await r.evaluate(() => atomlabTest.solsystem.fænomen().kamera());
+    tjek('"reducer bevægelse": flyvningen ned er en toning (tæppet toner ind, og bagefter står man på isen, og tæppet er væk)', ind.tæppe === '1' && ind.tilstand === 'ned' && Math.abs(ude.højde - 1.7) < 0.05, JSON.stringify([ind, ude]));
+    await rc.close();
+  }
   tjek('konsollen er uden fejl', konsol.length === 0, konsol.join(' | '));
   await browser.close();
 }

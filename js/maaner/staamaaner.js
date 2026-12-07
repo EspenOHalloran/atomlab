@@ -327,8 +327,17 @@ export default {
         return h;
       };
     }
+    // Med "reducer bevægelse" (ROLIG) er flyvningen en toning (drejebogens afsnit 6): Tæppet toner ind, kameraet står
+    // stille imens, hopper så til målet, og tæppet toner ud igen.
+    const TON = 0.3;
     function flyv(pose, T, { op = false, færdig } = {}) {
-      flyvning = { pose, t: op ? 1 : 0, T: ROLIG ? 1e-6 : T, op, færdig };
+      const f = { pose, t: op ? 1 : 0, T: ROLIG ? 1e9 : T, op, færdig, rolig: ROLIG };
+      flyvning = f;
+      if (ROLIG) {
+        tæppe.style.transition = `opacity ${TON}s ease`;
+        tæppe.style.opacity = '1';
+        setTimeout(() => { if (aktiv && flyvning === f) f.T = 1e-6; }, TON * 1000 + 30);
+      }
       orbit.enabled = false;
       Object.assign(orbit, { minDistance: 1e-4, maxDistance: 1e-4, enableZoom: false });
       lukFærdig();
@@ -350,6 +359,7 @@ export default {
       if ((f.op && f.t <= 0) || (!f.op && f.t >= 1)) {
         flyvning = null;
         f.færdig?.();
+        if (f.rolig) requestAnimationFrame(() => { if (aktiv && !flyvning) tæppe.style.opacity = '0'; });
       }
     }
 
@@ -669,7 +679,7 @@ export default {
           knapper: [],
           // Billedet først (stilguiden A6): Så kommer ca. 2 s efter, at kameraet står på isen
           færdig: () => tilstand === 'står' && landetT >= 2.2,
-          visMig: () => { if (tilstand === 'kredsløb') land1(); else if (flyvning && !flyvning.op) flyvning.T = Math.min(flyvning.T, 3); },
+          visMig: () => { if (tilstand === 'kredsløb') land1(); else if (flyvning && !flyvning.op && !flyvning.rolig) flyvning.T = Math.min(flyvning.T, 3); },
           skilte: () => (tilstand === 'står' ? [{ tekst: TEKST.jupiter, punkt: (v) => jupiterTop(v), når: 'så' }] : []),
         },
         pusle: {
