@@ -159,3 +159,17 @@
 | Ingen rumsonde er ramt af noget af betydning i bæltet | OK: Pioneer 10 og 11, Voyager 1 og 2, Galileo, Ulysses, Cassini, New Horizons og Juno er fløjet igennem, kun ramt af støvkorn. Ingen kilde om skader | NASA (Pioneer 10 crosses the asteroid belt), Scientific American |
 
 **Tallene i afsnit 6 fra værktøjet** (`lav_asteroider.py`, 63.995 i bæltet, epoken): afstanden 1 % 1,90, 5 % 2,12, 50 % 2,88 og 95 % 3,62 AU (afsnit 6 sagde 1,88, 2,10, 2,85 og 3,57 AU fra et lidt andet udtræk), højden 0,25 og 0,69 AU (samme). Hullerne (antal i 0,01 AU om resonansen, naboerne 0,03-0,08 AU væk): 3:1 3 (343 og 714), 5:2 21 (654 og 278), 7:3 226 (271 og 707), 2:1 7 (658 indenfor). Ingen af tallene står i teksterne, så de små forskelle betyder intet.
+
+## 10. Faktatjek af A2's tekster (7. december 2026)
+*`/faktatjek` på stedet "Inde i bæltet" i `js/data/sider/asteroider.js`, tælleren og mærket (Opus xhigh). Alle tal kommer fra afsnit 1 og 6 eller er regnet her (metoden står ved dem). Ingen nye kilder var nødvendige.*
+
+| Påstand | Resultat | Kilde eller udregning |
+|---|---|---|
+| Klipper over 1 km ligger i snit ca. 2 mio. km fra hinanden, ca. fem gange så langt som til Månen | OK (2,0 mio. / 384.400 km = 5,2) | B6 (regnet) |
+| Nærfeltet: 0,03 klipper over 1 km pr. (mio. km)³, en terning på ca. 3 mio. km pr. klippe, nærmeste nabo ca. 1,8 mio. km | OK: (1/0,03)^(1/3) = 3,2 mio. km, 0,554 · 0,03^(-1/3) = 1,78 mio. km. Feltet med frø 20 har 1,85 i middel | B6, afsnit 6, `js/data/asteroider/klipper.js` (testen) |
+| "Næste klippe: 2,3 mio. km (kan ikke ses)" | OK: Klippen er 3 km (H = 15,3 med albedo 0,15) og får lysstyrken m ≈ 8,5 set fra 2,34 mio. km (øjet ser ned til ca. 6) | Regnet med H-G (G = 0,15), B17 |
+| En klippe på 1 km kan kun ses inden for nogle hundrede tusind km | **Rettet** fra "100.000-250.000 km": Med albedo 0,15 er grænsen ca. 90.000-250.000 km (fasevinkel 60-0°), men lysere klipper og et mørkere syn i rummet (ingen luft) skubber den ud. Teksten siger nu "nogle hundrede tusind km" | Regnet, B17 |
+| Fra nogle steder i bæltet kan Ceres og Vesta ses som svage stjerner | OK: m under 6 inden for ca. 1,2 AU fra Ceres (H = 3,3) eller Vesta (H = 3,2) | Regnet, B17 (RS) |
+| "Ingen kender banerne for de små klipper" | **Fjernet:** JPL kender ca. 1,5 mio. baner i bæltet, også mange over 1 km. Det rigtige er, at vi kun tegner de ca. 64.000 klareste med deres baner, og at klipperne tæt på er vores | B5 |
+| Klippen drejer meget hurtigere, end den ville | OK: I spillet en omgang på 1-2,5 minutter. Klipper over ca. 200 m drejer næsten aldrig hurtigere end ca. 2,2 timer | Pravec og Harris (2000), "spin barrier" (kun som grænse, ikke i teksten) |
+| Pioneer 10 var den første, der fløj gennem bæltet (1972) | OK | B7 |

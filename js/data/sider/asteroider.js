@@ -5,7 +5,7 @@
 //
 // Trojanerne nævnes kun ved deres eget sted (drejebogen, afsnit 1: "Drej med Jupiter" er det, man selv finder).
 
-import { gå, sted, handling } from '../../sideknap.js';
+import { gå, sted, handling, kontakt } from '../../sideknap.js';
 
 export const TAL = [
   ['Kendte i bæltet', 'ca. 1,5 millioner'], // B5 (december 2026)
@@ -51,7 +51,41 @@ export const SIDE = {
   ærligt: ÆRLIGT,
 };
 
+// Inde i bæltet (A2, dykket): ved én klippe i den tætteste del af bæltet. Tallene er regnet i faktagrundlaget (B4, B6, B17)
+// og i js/data/asteroider/klipper.js.
+const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så langt imellem som i den tætteste del af bæltet (regnet ud fra NASA\'s skøn på 1,1-1,9 millioner klipper over 1 km). Kun de største klipper, prikkerne langt væk, har deres rigtige baner her. Formen på klippen er gættet.</p>'
+  + '<p><b>Prikkerne</b> er tegnet langt større, end klipperne er, så du kan se dem. Jo tættere du kommer, jo mindre bliver de tegnet, til klippen til sidst har sin rigtige størrelse. "Som øjet ser" viser kun det, der er lyst nok til, at øjet kan se det.</p>'
+  + '<p><b>Tiden</b> står stille, og klippen drejer meget hurtigere, end den ville.</p>';
+
 export const SIDER = {
+  inde: {
+    tal: [['Klipper over 1 km i bæltet', '1,1-1,9 millioner'], ['Til den nærmeste', 'ca. 2 mio. km']], // B4, B6 (regnet)
+    kort: 'Du er inde i den tætteste del af asteroidebæltet ved en klippe på ca. 3 km. Klipper over 1 km ligger i snit ca. 2 millioner km fra hinanden, ca. fem gange så langt som fra Jorden til Månen. Derfor kan du ikke se den næste klippe herfra.',
+    emner: [
+      {
+        titel: 'Hvorfor ser bæltet så tæt ud udefra?',
+        // B4, B13 (prikkerne er tegnet større)
+        tekst: '<p>Udefra ser du hele bæltet på én gang, og der er over en million klipper over 1 km. Hver prik er desuden tegnet mange tusind gange større, end klippen er. Herinde er klipperne små, og rummet imellem dem er kæmpestort.</p>',
+      },
+      {
+        titel: 'Kan man se andre klipper herfra?',
+        // B17 (regnet med H-G: en klippe på 1 km kan ses ud til ca. 90.000-250.000 km, alt efter fasevinklen 0-60°, og
+        // lidt længere med en lysere overflade eller et mørkere syn ude i rummet). Ceres og Vesta: m under 6 inden for ca. 1,2 AU
+        tekst: '<p>Næsten aldrig med øjnene. En klippe på 1 km skal være nærmere end nogle hundrede tusind km, før øjet kan ane den. Fra nogle steder i bæltet kan de største, Ceres og Vesta, ses som svage stjerner. ' + kontakt('Som øjet ser') + '</p>',
+        kontakt: 'Som øjet ser',
+      },
+      {
+        titel: 'Hvordan regnede vi afstanden ud?',
+        // B4, B6 og afsnit 6 (regnet)
+        tekst: '<p>NASA skønner, at der er 1,1-1,9 millioner klipper over 1 km i bæltet. Banerne for de største viser, hvor i rummet bæltet er tættest. Fordeler man klipperne tilfældigt dér, får hver klippe i snit en terning på ca. 3 millioner km på hver led for sig selv, og den nærmeste nabo er ca. 2 millioner km væk.</p>',
+      },
+    ],
+    videre: [sted('asteroider', 'Hele bæltet')],
+    // B7 (Pioneer 10), regnet: 0,554 · n^(-1/3)
+    nørd: '<p><b>Udregningen:</b> Ligger klipperne tilfældigt med n klipper pr. rumfang, er den nærmeste nabo i snit 0,55 · n<sup>-1/3</sup> væk. I den tætteste del af bæltet er n ca. 0,03 klipper over 1 km pr. (million km)³, og det giver ca. 1,8 millioner km.</p>'
+      + '<p><b>Rumsonderne</b> flyver gennem bæltet uden at styre udenom. Den første var Pioneer 10 i 1972.</p>',
+    ærligt: ÆRLIGT_INDE,
+  },
   hullerne: {
     tal: [['Det største hul', '2,5 AU fra Solen'], ['Takten dér', '3 omgange for hver af Jupiters']], // B10, B11
     kort: 'Her er klipperne sorteret efter, hvor store deres baner er. Så kommer der mørke ringe frem, hvor der næsten ingen klipper er. Ved det største hul går en klippe 3 gange rundt om Solen, mens Jupiter går 1 gang.',
@@ -121,4 +155,14 @@ export const TEKST = {
     ['Slynget ud af bæltet', 'Nu krydser banen Mars\' bane, og klippen bliver slynget væk. Derfor er der et hul i bæltet her.'],
   ],
   senere: 'Nogle millioner år senere …',
+  // Dykket (A2): ringen, tælleren, mærket for den næste klippe og kontakterne inde i bæltet
+  dykRing: 'Dyk ind her',
+  nærmeste: (afstand) => `Nærmeste klippe: ${afstand}`,
+  næste: (afstand) => `Næste klippe: ${afstand}`,
+  kanIkkeSes: '(kan ikke ses)',
+  somØjet: 'Som øjet ser',
+  udAf: '↩ Ud af bæltet',
+  tidenStår: 'tiden står stille',
+  noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
+  noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };
