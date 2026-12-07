@@ -40,6 +40,7 @@ const JUPITER_R = 0.2; // AU: Jupiters radius i tegningen (ca. 430 gange for sto
 const MARS_R = JUPITER_R * (3389.5 / 69911); // samme forstørrelse (så Mars er mindst MIN_PX)
 const MIN_PX = 4; // mindste radius i pixel for Mars og Jupiter
 const SOL_R = 0.09; // AU (ca. 19 gange for stor)
+const SOL_SAND = 695700 / AU_KM; // AU: Solens rigtige radius (inde i bæltet, A2)
 const HØJDE = 35; // grader: hjemblikket står så højt over Jordens baneplan
 const SAML_S = ROLIG ? 9 : 4.6; // "Saml dem alle"
 const TILBAGE_S = 2;
@@ -702,7 +703,7 @@ export default {
           p.linje.visible = g > 0.02;
         } else p.linje.visible = true;
       }
-      const dSol = stil(sol, hjælp.set(0, 0, 0), SOL_R * (0.00465 / SOL_R) ** (1 - g), 2.5, SOL_R);
+      const dSol = stil(sol, hjælp.set(0, 0, 0), SOL_R * (SOL_SAND / SOL_R) ** (1 - g), 2.5, SOL_R);
       solLys.position.copy(sol.position);
       solLys.scale.setScalar(Math.max(sol.scale.x * SOL_R * 9 * (0.45 + 0.55 * g), 34 * pxPr(dSol)));
       for (const [c, a, b] of SOL_FARVER) c.lerpColors(a, b, 1 - g);

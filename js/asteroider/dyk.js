@@ -221,7 +221,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   let tInde = 0;
   let frossen = false; // (testene: dykket står stille, til sætTid flytter det)
   let baner = null, dato = 0; // sættes af start()
-  const hv = new THREE.Vector3(), hv2 = new THREE.Vector3(), hv3 = new THREE.Vector3(), hq = new THREE.Quaternion();
+  const hv = new THREE.Vector3(), hv2 = new THREE.Vector3(), hq = new THREE.Quaternion();
   const ID = new THREE.Quaternion();
 
   // ---------- De nære klipper ----------
