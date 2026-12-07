@@ -339,10 +339,13 @@ export const TEKST_ENCELADUS = {
   fontæner: 'Fontæner fra havet',
   hopper: 'Du hopper. Tyngden er så svag, at du er næsten et minut om at lande.',
   landet: 'Du er landet igen.',
+  // Højden under hoppet (fødderne over isen, med en pil ned mod isen i style.css, jeres fund 7. december 2026)
+  hopHøjde: (m) => `${Math.round(m)} m over isen`,
 };
 // Banetegningen (trin 4 og laboratoriet)
 export const BANE_TEKST = {
   titel: 'Enceladus\' bane om Saturn og fontænernes styrke',
+  knap: 'Banen og fontænerne',
   nær: 'tættest på',
   fjern: 'længst væk',
   måler: 'Fontænerne',

@@ -267,7 +267,10 @@ export default {
       if (kører() && trinNu === 'pusle' && forløbFase() === 'gæt') forløbRørt();
     });
     // Banetegningen (Enceladus, trin 4 og i laboratoriet, mens tiden går)
-    const bane = lavBanetegning({ forælder: vindue, tekst: BANE_TEKST });
+    // I laboratoriet står den foldet sammen, til man folder den ud (det huskes, mens man er her). I turens trin 4 står
+    // den foldet ud (jeres fund 7. december 2026: den stod der hele tiden og forstyrrede).
+    let baneÅben = false, baneVist = false;
+    const bane = lavBanetegning({ forælder: vindue, tekst: BANE_TEKST, vedFold: (f) => { if (!kører()) baneÅben = !f; } });
 
     // ---------- Hentningen ----------
     // Kortene lægges i grafikkortet ét pr. billede (som ved Mars, G1 trin 3)
@@ -627,6 +630,14 @@ export default {
       }
     }
 
+    // Den gule ring om ⏩ i tidsknappen (trin 4)
+    let pegVist = false;
+    function pegPåHurtig(til) {
+      if (til === pegVist) return;
+      pegVist = til;
+      document.querySelector(`#${skærm.id}Tid button[data-tid="hurtig"]`)?.classList.toggle('gul-ring', til);
+    }
+
     // ---------- Hoppet på Enceladus (dobbelttryk, mellemrum eller knappen) ----------
     // Lodret op med farten fra et hop på ca. 45 cm på Jorden (HOP): ca. 39 m op og ca. 52 s i luften, regnet med
     // Enceladus' tyngde. Man kan dreje hovedet undervejs. Med ROLIG: en toning op til toppen, 5 s dér og en toning ned.
@@ -794,13 +805,18 @@ export default {
         ringKnap.hidden = true;
         klode?.ring(0.05, flyvning && tilstand === 'ned' ? Math.max(0, 1 - flyvning.t * 4) : 0, tid);
       }
-      // Højden under flyvningerne og hoppet (øverst i midten)
-      const hopH = hop && !hop.rolig ? kamera.position.y * 1000 : 0;
-      const flyver = (Boolean(flyvning) && højdeNu > 0.004) || hopH > 4;
+      // Højden under flyvningerne og hoppet (øverst i midten). Under hoppet: fødderne over isen med en pil ned, og under
+      // banetegningen, hvis den står der (jeres fund 7. december 2026)
+      const hopH = hop && !hop.rolig ? kamera.position.y * 1000 - ØJE : 0;
+      const hopper = !flyvning && hopH > 2;
+      const flyver = (Boolean(flyvning) && højdeNu > 0.004) || hopper;
       if (flyver) {
-        const t = TEKST_M.højde(flyvning ? højdeNu : hopH / 1000);
+        const t = hopper ? TEKST_M.hopHøjde(hopH) : TEKST_M.højde(højdeNu);
         if (højdeSkilt.textContent !== t) højdeSkilt.textContent = t;
+        const top = hopper && !bane.el.hidden ? `${bane.el.offsetTop + bane.el.offsetHeight + 6}px` : '';
+        if (højdeSkilt.style.top !== top) højdeSkilt.style.top = top;
       }
+      højdeSkilt.classList.toggle('hop', hopper);
       if (højdeSkilt.hidden === flyver) højdeSkilt.hidden = !flyver;
       // Navnene (planeten og Solen), mens man står (kun i laboratoriet med "Navne", turen har sine egne skilte)
       const navne = tilstand === 'står' && !drej && navneTil() && !kørerForløb() && land;
@@ -909,7 +925,7 @@ export default {
     addEventListener('pointermove', vedFingerFlyt);
     addEventListener('pointerup', vedFingerOp);
     addEventListener('pointercancel', vedFingerOp);
-    addEventListener('keydown', vedTast);
+    addEventListener('keydown', vedTast, true); // capture: før tidsknappens mellemrum (js/pause.js)
 
     // ---------- Turen "Stå på månerne" (L2: trin 1-2 på Europa, L3: trin 3-4 på Enceladus) ----------
     const kører = () => kørerForløb() === STÅ_PÅ_MÅNERNE.id;
@@ -1005,6 +1021,9 @@ export default {
             if (tilstand === 'kredsløb') ståNu();
           },
           knapper: [],
+          // Tidsknappen står i dette trin (turen skjuler den ellers), og ⏩ har en gul ring, til man har trykket på den
+          // (stilguiden B9, jeres fund 7. december 2026: "Tryk ⏩ øverst" kunne ikke findes)
+          vis: ['.bjælke-række'],
           // En hel omgang med tiden gående (et døgn på Enceladus er næsten præcis ét omløb)
           færdig: () => baneStart !== null && land && land.dage - baneStart >= 1,
           visMig: () => { tiden('hurtig'); },
@@ -1107,8 +1126,9 @@ export default {
       if (kører() && trinNu === 'pusle' && tilstand === 'pusle' && pusle.fase === 'billede' && forløbFase() !== 'gæt') pusle.start();
       // "Det så du": kameraet sænker sig ned på isen igen bag kortet (drejebogens afsnit 6, trin 2: "Bagefter")
       if (kører() && forløbFase() === 'slut' && tilstand === 'pusle') pusleNed();
-      // Trin 4: Omgangen tælles fra, når tiden går hurtigt (⏩)
+      // Trin 4: Omgangen tælles fra, når tiden går hurtigt (⏩). Indtil da har ⏩ en gul ring.
       if (kører() && trinNu === 'banen' && baneStart === null && tidKører && tempo === 'hurtig' && land && forløbFase() !== 'gæt') baneStart = land.dage;
+      pegPåHurtig(kører() && trinNu === 'banen' && baneStart === null && forløbFase() === 'gør');
       // Lyset, himlen og stjernerne
       if (land) {
         if (tilstand === 'står' && !drej) skarpVagt.opdater();
@@ -1138,6 +1158,8 @@ export default {
           });
           // Banetegningen: i trin 4 efter gættet, og i laboratoriet, mens tiden går, og man står
           const visBane = tilstand === 'står' && (kører() ? trinNu === 'banen' && forløbFase() !== 'gæt' && forløbFase() !== 'slut' : tidKører);
+          if (visBane && !baneVist) bane.fold(kører() ? false : !baneÅben); // (når den kommer frem)
+          baneVist = visBane;
           bane.vis(visBane);
           if (visBane) bane.sæt(middelAnomali(land.dage * 24) % (Math.PI * 2), styrke);
         }
@@ -1170,6 +1192,7 @@ export default {
       },
       stop() {
         aktiv = false;
+        pegPåHurtig(false);
         if (kører()) stopForløb();
         lukFærdig();
         bjælke.fjern();
@@ -1189,7 +1212,7 @@ export default {
         removeEventListener('pointermove', vedFingerFlyt);
         removeEventListener('pointerup', vedFingerOp);
         removeEventListener('pointercancel', vedFingerOp);
-        removeEventListener('keydown', vedTast);
+        removeEventListener('keydown', vedTast, true);
         if (startet) {
           Object.assign(orbit, { minDistance: gemt.min, maxDistance: gemt.max, enableZoom: gemt.zoom, rotateSpeed: gemt.drej, autoRotate: gemt.auto, enabled: true });
           orbit.minPolarAngle = gemt.polMin;

@@ -3,10 +3,11 @@
 import { lyd } from './lyd.js';
 
 // Mellemrumstasten. Ikke når en dialog er åben, eller man skriver. Står man på en knap, trykker mellemrum på knappen
-// som normalt.
+// som normalt. Har et fænomen allerede brugt tasten (preventDefault, fx hoppet på Enceladus, der lytter i capture), gør
+// den ikke også noget med tiden (jeres fund 7. december 2026: mellemrum hoppede og startede tiden på samme tid).
 function vedMellemrum(aktiv, gør) {
   addEventListener('keydown', (h) => {
-    if (h.key !== ' ' || !aktiv() || h.ctrlKey || h.metaKey || h.altKey) return;
+    if (h.key !== ' ' || h.defaultPrevented || !aktiv() || h.ctrlKey || h.metaKey || h.altKey) return;
     if (document.querySelector('.overlag:not(.skjult)') || h.target.closest?.('input, textarea, select, button, a')) return;
     h.preventDefault();
     gør();

@@ -2727,6 +2727,8 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .tidsknap button:hover { color: var(--tekst); background: rgba(255, 255, 255, 0.08); }
 .tidsknap button.valgt { background: rgba(95, 227, 255, 0.28); color: var(--tekst); box-shadow: inset 0 0 0 1px var(--accent); }
 .tidsknap button[hidden] { display: none; }
+.tidsknap button.gul-ring { color: var(--tekst); box-shadow: 0 0 0 2px var(--gul), 0 0 12px rgba(255, 212, 59, 0.7); animation: guide-puls 1.6s ease-in-out infinite; } /* Turen peger på knappen (stilguiden B9): "ved den gule ring" */
+@media (prefers-reduced-motion: reduce) { .tidsknap button.gul-ring { animation: none; } }
 /* Styr-boksen øverst til højre: kontakter og skydere */
 .styr { pointer-events: auto; width: 228px; max-width: calc(100% - 4px); max-height: calc(100% - 4px); overflow-y: auto; scrollbar-width: none; border-radius: 12px; background: rgba(10, 16, 38, 0.86); border: 1px solid var(--panel-kant); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4); font-size: 13.5px; }
 .styr[hidden] { display: none; }
@@ -3112,6 +3114,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 }
 /* Kosmos (forløbet "Rejsen i tid"): Styr-boksen og underteksten er skjult, for forløbets linje fortæller, hvad der sker */
 #kosmos.i-forløb .vindue :is(.styr, .undertekst.fase), #solsystem.i-forløb .vindue :is(.styr, .undertekst.fase) { display: none !important; }
+#solsystem.i-forløb .vindue .bjælke-række.fl-vis { display: flex !important; } /* Et trin i turen, der bruger tidsknappen (Stå på månerne trin 4): kun tidsknappen, ikke bjælkens knapper */
+#solsystem.i-forløb .vindue .bjælke-række.fl-vis > .bjælke { visibility: hidden; }
 /* Lav skærm på langs (telefonen, F1 i docs/plan-mindre-paa-skaermen.md, 28. november 2026): forløbets linje står i en
    kolonne til højre i alle dele, og scenen får resten af højden (før kun Kosmos, Solsystemet og Opdagelserne, og scenen
    var 81-208 px høj i de andre). Det, trinet viser (.fl-vis, fx det lille periodiske system i "Dit første atom"), står
@@ -3551,6 +3555,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-ring:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #solsystem .maane-ring-navn { position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #ffe9a8; font-size: 14px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 #solsystem .maane-hoejde { pointer-events: none; position: absolute; top: 8px; left: 50%; z-index: 2; transform: translateX(-50%); margin: 0; padding: 3px 12px; border-radius: 9px; background: rgba(8, 12, 28, 0.72); color: var(--tekst); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#solsystem .maane-hoejde.hop { text-align: center; } /* Hoppet på Enceladus: "36 m over isen" og en pil ned mod isen (jeres fund 7. december 2026) */
+#solsystem .maane-hoejde.hop::after { content: "↓"; display: block; margin-top: -1px; font-size: 20px; line-height: 1; color: var(--accent); }
 #solsystem .maane-mod { pointer-events: auto; position: absolute; top: 50%; right: 8px; z-index: 2; transform: translateY(-50%); min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(8, 12, 28, 0.78); color: var(--tekst); font: inherit; font-weight: 700; cursor: pointer; }
 #solsystem .maane-mod.venstre { right: auto; left: 8px; }
 #solsystem .maane-mod:hover, #solsystem .maane-mod:focus-visible { background: rgba(40, 50, 80, 0.9); }
@@ -3573,6 +3579,12 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-maaler b { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
 #solsystem .maane-maaler i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #7fb6ff, #e9f4ff); transition: width 0.25s linear; }
 #solsystem .maane-bane figcaption { margin-top: 2px; font-size: 10.5px; color: rgba(220, 230, 245, 0.8); text-align: center; }
+#solsystem .maane-bane-fold { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 30px; margin: -2px 0 2px; padding: 2px 4px; border: 0; border-radius: 8px; background: none; color: var(--tekst); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; } /* Stå på månerne: knappen, der folder banetegningen sammen (jeres fund 7. december 2026) */
+#solsystem .maane-bane-fold:hover { background: rgba(255, 255, 255, 0.08); }
+#solsystem .maane-bane-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#solsystem .maane-bane.foldet { width: auto; padding: 3px 8px; }
+#solsystem .maane-bane.foldet > :not(.maane-bane-fold) { display: none; }
+#solsystem .maane-bane.foldet .maane-bane-fold { margin: 0; }
 @media (max-height: 500px) { #solsystem .maane-bane { width: 132px; padding: 4px 6px 3px; } #solsystem .maane-bane figcaption { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { #solsystem .maane-maaler i { transition: none; } }
 #solsystem .lh-taeller { margin: 0; color: var(--svag); font-size: 14px; }

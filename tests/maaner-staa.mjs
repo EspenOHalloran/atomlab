@@ -226,10 +226,19 @@ if (!process.argv.includes('--uden-browser')) {
   const estyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
   tjek('knapperne ved Enceladus: op i kredsløb, hop, "Solen bag Saturn", Europa og Enceladus, klokken og "Fontæner"', [KNAP.op, KNAP_ENCELADUS.hop, KNAP_ENCELADUS.formørkelse, 'Europa', 'Enceladus'].every((x) => eknap.includes(x)) && !eknap.includes(KNAP.pusle)
     && estyr.some((x) => x.navn === KNAP_ENCELADUS.klokke) && estyr.some((x) => x.navn === KNAP_ENCELADUS.fontæner), JSON.stringify([eknap, estyr]));
+  // Mellemrum hopper og rører ikke tiden (jeres fund 7. december 2026: den startede også tiden, og banetegningen kom frem)
+  const tidFør = await side.evaluate(() => window.atomlabTest.solsystem.tidsknap());
+  await side.evaluate(() => document.activeElement?.blur?.());
+  await side.keyboard.press(' ');
+  await side.waitForTimeout(300);
+  const mr = await f((t) => ({ hop: t.hopNu(), tid: window.atomlabTest.solsystem.tidsknap() }));
+  tjek('mellemrum hopper, og tiden står stadig, som den stod', Boolean(mr.hop) && mr.tid === tidFør, JSON.stringify([tidFør, mr]));
   // Hoppet: efter 26 s er man ca. 40 m oppe (v · t − ½ g t²), og bagefter står man i 1,7 m igen
   const hoppet = await f((t) => t.hopTil(26));
   await side.waitForTimeout(200);
   const ihop = await f((t) => t.hopNu());
+  const hopSkilt = await f((t) => t.scenen().højde);
+  tjek('under hoppet siger skiltet øverst, hvor højt fødderne er over isen ("… m over isen")', /^(3[6-9]|4[0-2]) m over isen$/.test(hopSkilt ?? ''), hopSkilt);
   await f((t, a) => t.hopTil(a), HOP_TID);
   await vent((t) => !t.hopNu() && t.stillet(), null, 10000);
   const efterHop = await f((t) => t.kamera());
@@ -242,6 +251,15 @@ if (!process.argv.includes('--uden-browser')) {
   const b2 = await f((t) => t.bane());
   await side.evaluate(() => window.atomlabTest.solsystem.sætTid('pause'));
   tjek('banetegningen: kommer, når tiden går (⏩), og prikken flytter sig', b1.vist && (b1.prik[0] !== b2.prik[0] || b1.prik[1] !== b2.prik[1]) && b2.måler >= 25 && b2.måler <= 100, JSON.stringify([b1, b2]));
+  // I laboratoriet står den foldet sammen til en lille knap, og et tryk folder den ud (jeres fund 7. december 2026)
+  await side.evaluate(() => window.atomlabTest.solsystem.sætTid('spil'));
+  await vent((t) => t.bane().vist, null, 10000);
+  const foldMål = await side.evaluate(() => { const e = document.querySelector('#solsystem .maane-bane'); return { h: e.getBoundingClientRect().height, b: e.getBoundingClientRect().width }; });
+  await side.click('#solsystem .maane-bane-fold');
+  const udfoldet = await f((t) => t.bane());
+  const udMål = await side.evaluate(() => document.querySelector('#solsystem .maane-bane').getBoundingClientRect().height);
+  tjek('banetegningen står foldet sammen i laboratoriet (en knap under 44 px høj), og et tryk folder den ud', b1.foldet && foldMål.h < 44 && !udfoldet.foldet && udMål > 90 && udMål < 200, JSON.stringify([b1.foldet, foldMål, udfoldet.foldet, udMål]));
+  await side.evaluate(() => window.atomlabTest.solsystem.sætTid('pause'));
   await side.screenshot({ path: `${UD}/staa-enceladus-bane.png` });
 
   // Videre til et andet fænomen: kameraets near, "op", gløden og styringen er sat tilbage
@@ -300,6 +318,9 @@ if (!process.argv.includes('--uden-browser')) {
   const b0 = await ft((t) => t.bane().vist);
   await tur.click('#solsystem .fl-gæt >> nth=1');
   await fvent((t) => t.bane().vist, null, 10000);
+  const peg = await tur.evaluate(() => { const b = document.querySelector('#solsystemTid button[data-tid="hurtig"]'); const r = b.getBoundingClientRect(); return { ring: b.classList.contains('gul-ring'), synlig: r.width > 0 && r.height > 0 && getComputedStyle(b.closest('.bjælke-række')).display !== 'none', tekst: document.querySelector('#solsystem > .forløb-linje')?.textContent ?? '' }; });
+  const bane4 = await ft((t) => t.bane());
+  tjek('turen, trin 4: tidsknappen kan ses, ⏩ har den gule ring, teksten siger "ved den gule ring nederst til højre", og banetegningen er foldet ud', peg.ring && peg.synlig && /gule ring nederst til højre/.test(peg.tekst) && !bane4.foldet, JSON.stringify([peg, bane4]));
   await ft((t) => t.visMigNu());
   const tid4 = await tur.evaluate(() => window.atomlabTest.solsystem.tidsknap());
   await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 90000 });

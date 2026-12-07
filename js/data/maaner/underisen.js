@@ -44,18 +44,21 @@ export function lagGrænser(m = EUROPA) {
 export const isBundSyd = (m = EUROPA) => (m.r - (m.isSyd ?? m.is)) / m.r;
 
 // Lagene med farve og mærke (snittets forklaring). Farverne er de samme som i shaderen (js/maaner/snit.js).
+// "beregnet": regnet ud fra målinger (tyngden, Galileos og Cassinis baner og libration) med en model. "skønnet": Europas is
+// er et spænd fra flere metoder (kraterne, modeller af varmen), ikke én beregning (jeres fund 7. december 2026: "regnet"
+// alene lød som en fejl).
 export const LAG = [
-  { id: 'is', navn: 'Is', farve: '#eef4ff', mærke: 'ca. 15-25 km (regnet)' },
-  { id: 'hav', navn: 'Hav', farve: '#2f86e8', mærke: '60-150 km (målt, dybden regnet)' },
-  { id: 'sten', navn: 'Sten', farve: '#8a6a4c', mærke: 'regnet' },
-  { id: 'jern', navn: 'Jern', farve: '#9aa0a8', mærke: 'regnet' },
+  { id: 'is', navn: 'Is', farve: '#eef4ff', mærke: 'ca. 15-25 km (skønnet)' },
+  { id: 'hav', navn: 'Hav', farve: '#2f86e8', mærke: '60-150 km (målt, dybden beregnet)' },
+  { id: 'sten', navn: 'Sten', farve: '#8a6a4c', mærke: 'beregnet' },
+  { id: 'jern', navn: 'Jern', farve: '#9aa0a8', mærke: 'beregnet' },
 ];
 
 // Lagene i snittet gennem Enceladus (trin 3). Her er lagene tykke nok til at ses uden lup.
 export const LAG_ENCELADUS = [
-  { id: 'is', navn: 'Is', farve: '#eef4ff', mærke: 'ca. 20 km, under 5 km ved sydpolen (regnet)' },
-  { id: 'hav', navn: 'Hav', farve: '#2f86e8', mærke: 'ca. 45 km (målt, dybden regnet)' },
-  { id: 'sten', navn: 'Sten', farve: '#8a6a4c', mærke: 'ca. 185 km i radius (regnet)' },
+  { id: 'is', navn: 'Is', farve: '#eef4ff', mærke: 'ca. 20 km, under 5 km ved sydpolen (beregnet)' },
+  { id: 'hav', navn: 'Hav', farve: '#2f86e8', mærke: 'ca. 45 km (målt, dybden beregnet)' },
+  { id: 'sten', navn: 'Sten', farve: '#8a6a4c', mærke: 'ca. 185 km i radius (beregnet)' },
 ];
 
 // ---------- Magnetfeltet ved Europa (trin 2) ----------
