@@ -212,7 +212,7 @@ if (!process.argv.includes('--uden-browser')) {
   await side.waitForTimeout(400);
   const kort = await læsSlutKort(side, 'solsystem');
   const veje = kort.veje;
-  tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og fire veje (Flyv gennem fontænen, fontænerne ved Saturn, Leg frit, Tag turen igen)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 4 && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Leg frit')), veje.join());
+  tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og fire veje (Flyv gennem fontænen, Stå på Europa, Leg frit, Tag turen igen)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 4 && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Stå på Europa')) && veje.some((v) => v.startsWith('Leg frit')), veje.join());
   await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
   await spol(1);

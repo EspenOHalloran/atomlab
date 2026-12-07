@@ -3543,6 +3543,28 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .lh-modtager.mørk { border-color: rgba(255, 120, 100, 0.5); }
 #solsystem .lh-modtager.mørk .lh-k-status { color: #ff9c8a; }
 @keyframes lh-blink { 50% { opacity: 0.25; } }
+/* Stå på månerne (L2, js/maaner/staamaaner.js og puslespil.js): ringens knap over Conamara med navnet, højden øverst i
+   midten under flyvningen, "Jupiter ›" ved kanten, navnene (fl-skilt) og puslespillet over scenen. Under flyvningen og
+   ca. 2 s efter landingen er turens linje tonet ned (billedet først, stilguiden A6), men højden skifter ikke (B15). */
+#solsystem .maane-ring { pointer-events: auto; position: absolute; z-index: 2; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+#solsystem .maane-ring[hidden], #solsystem .maane-hoejde[hidden], #solsystem .maane-mod[hidden], #solsystem .maane-pusle[hidden] { display: none; }
+#solsystem .maane-ring:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#solsystem .maane-ring-navn { position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #ffe9a8; font-size: 14px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+#solsystem .maane-hoejde { pointer-events: none; position: absolute; top: 8px; left: 50%; z-index: 2; transform: translateX(-50%); margin: 0; padding: 3px 12px; border-radius: 9px; background: rgba(8, 12, 28, 0.72); color: var(--tekst); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#solsystem .maane-mod { pointer-events: auto; position: absolute; top: 50%; right: 8px; z-index: 2; transform: translateY(-50%); min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(8, 12, 28, 0.78); color: var(--tekst); font: inherit; font-weight: 700; cursor: pointer; }
+#solsystem .maane-mod.venstre { right: auto; left: 8px; }
+#solsystem .maane-mod:hover, #solsystem .maane-mod:focus-visible { background: rgba(40, 50, 80, 0.9); }
+#solsystem .maane-navne { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+#solsystem .maane-navne :is(.fl-skilt, .maane-navn)[hidden] { display: none; }
+#solsystem .maane-navn { position: absolute; margin: 0; transform: translate(calc(-100% - 10px), -50%); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #dff7ff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+#solsystem.maane-flyver.i-forløb > .forløb-linje { opacity: 0.3; transition: opacity 0.5s; }
+#solsystem .maane-pusle { position: absolute; z-index: 2; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 30px rgba(0, 0, 0, 0.6); }
+#solsystem .maane-pusle.vist { opacity: 1; pointer-events: auto; }
+#solsystem .maane-pusle canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#solsystem .maane-pusle.spiller canvas { cursor: grab; }
+#solsystem .maane-pusle-tekst { position: absolute; left: 6px; top: 6px; margin: 0; padding: 2px 8px; border-radius: 7px; background: rgba(8, 12, 28, 0.78); color: var(--tekst); font-size: 12px; pointer-events: none; max-width: calc(100% - 12px); }
+#solsystem .maane-pusle-flage { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+@media (prefers-reduced-motion: reduce) { #solsystem .maane-pusle { transition: none; } }
 #solsystem .lh-taeller { margin: 0; color: var(--svag); font-size: 14px; }
 #solsystem .lh-taeller strong { color: var(--tekst); font-size: 20px; font-variant-numeric: tabular-nums; }
 #solsystem .lh-strimmel { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; width: min(400px, 100%); }

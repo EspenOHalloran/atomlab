@@ -1,21 +1,33 @@
 # Koden: Stå på månerne (spor Måner, L1-L5)
 
-*Lavet i L1 (6. december 2026). Drejebogen er [docs/drejebog-maaner-landing.md](../drejebog-maaner-landing.md). Stå på Mars står i [staa-paa-mars.md](staa-paa-mars.md).*
+*Lavet i L1 (6. december 2026) og L2 (6.-7. december 2026: kredsløbet, landingen, puslespillet og turen). Drejebogen er [docs/drejebog-maaner-landing.md](../drejebog-maaner-landing.md). Stå på Mars står i [staa-paa-mars.md](staa-paa-mars.md).*
 
 ## Filerne
-- `js/maaner/staamaaner.js`: fænomenet "Stå på månerne" (id `staamaaner`, ikon 🧍). Det står under Saturn ("Forsøg") efter "Land med Huygens" (`js/solsystem.js` og `FÆNOMEN_IDER` i `js/data/faenomener.js`, drejebogens afsnit 18, svar 2). **L1:** Fænomenet åbner direkte på flagen i Conamara. Landingen fra kredsløb, turen og knapperne ved månerne kommer i L2.
-  - **Ankomsten:** Et sort tæppe (`.maane-taeppe`) dækker, mens lagene hentes, shaderne laves (`lavShadereFørst`) og skyggerne regnes (`land.forbered()` i `altid`). Så toner det ud på 0,8 s (0,01 s med `ROLIG`). Kameraet stilles på jorden i det første billede i `altid` (`stilPåJorden`): near 0,3 m, gløden slået fra, og orbit-styringen bruges til at dreje hovedet (`rotateSpeed` −0,35 / kikkert). Alt sættes tilbage i `stop()` (`gemt`).
-  - **Kikkerten:** hjulet eller to fingre, 1-6 gange (`kamera.zoom`).
-  - **Klokken:** Europas klokke er 24 lige store dele af et døgn (`DØGN` = 3,554 jorddøgn). Ved ankomsten står klokken stille (`tiden('pause')`). ▶ lader dagen gå på 600 s, og ⏩ på 100 s (`DAG_TID`). Skyderen "Klokken på Europa" står i Styr-boksen, og knappen "🌑 Solen bag Jupiter" står i bjælken (`solenBagJupiter()` stiller klokken 0,25 før `formørkelsenStarter` og lader dagen gå).
-  - **Skarpheden:** efter behov på touch (`lavSkarphedVagt`, som Stå på Mars). Med `?maal` kan isklumperne og rimfrosten slås fra i måleren.
+- `js/maaner/staamaaner.js`: fænomenet "Stå på månerne" (id `staamaaner`, ikon 🧍). Det står under Saturn ("Forsøg") efter "Land med Huygens" (`js/solsystem.js` og `FÆNOMEN_IDER` i `js/data/faenomener.js`, drejebogens afsnit 18, svar 2), og "🧍 Stå på Europa ›" ved Europa i `js/data/sider/jupiter.js` og vejen "Stå på Europa ›" i "Under isen" åbner det.
+  - **Tilstandene** (`tilstand`): `'kredsløb'` → `'ned'` (flyvningen og landingen, `FLYV_TID.ned` 10 s) → `'står'` (L1) ⇄ `'pusleOp'`/`'pusle'`/`'pusleNed'` (`FLYV_TID.pusle` 2,2 s) og `'op'` (op i kredsløb igen, 5 s). Med `ROLIG` er flyvningerne et hop.
+  - **Én verden hele vejen ned (L2):** Kloden (`maaneklode.js`) og landskabet står i stedets retninger (1 enhed = 1 km, x mod øst, y op, z mod syd, stedet i 0), i gruppen `måne`. Kameraet er `kamM` og `kamQ` i de retninger. Højt oppe skaleres `måne` ned med `k` (`skalaVed(h)` = højst 1, så det synlige af kloden står inden for `HIMMEL` = 250 enheder), og verden flyttes, så kameraet står i verdens midte (`off`), som `rejse.js`. Så står kloden foran kuplen (500), Jupiter (300) og stjernerne (700+), og stjernerne flytter sig ikke. Stående er `k` = 1, `off` = 0 og kameraet i (0, 1,7 m, 0) som i L1.
+  - **Kredsløbet:** Kameraet står over `KREDSLØB` (30° N, 94° Ø), nord for stedet, så skærmens "op" peger mod syd, Solen lyser fra venstre, og ringen står ved grænsen mellem dag og nat (`tilKredsløb`). Styringen drejer om kloden, og `følgKredsløb` flytter verden tilbage hvert billede. Ringens knap (`.maane-ring`, mindst 56 px, med navnet) står over ringen, når stedet vender mod kameraet. `EKS_KREDSLØB` 0,3.
+  - **Flyvningen ned** (`vejNed`): Højden falder jævnt i logaritmer (en blød start og slutning, `blødt`), kameraet glider hen over stedet under ca. 40 km (`a`), og blikket går fra klodens midte (`qOrb`) til lige ned og så op til stedets blik (-90° over 40 km, -32° ved 1,2 km og `startBlik()` i 1,7 m). Skærmens "op" peger først mod stedet og drejer mod blikket mellem 60 og 3 km. Højden står øverst i midten (`.maane-hoejde`). Landskabet vises under `LANDSKAB_FRA` (900 km), og eksponeringen glider fra kredsløbets til isens mellem 400 og 3 km. Flyvningen starter først, når landskabet er klar (`klar`: kortene i grafikkortet, shaderne og de første skygger, regnet i kredsløb, mens kameraet står stille). Baglæns (`op: true`) er det vejen op.
+  - **Puslespillet** (`vejPusle`, `pusleTop`): Kameraet stiger lige op og glider hen over billedets midte, til det ser lige ned med nord opad så højt, at billedet fylder scenen (telefonen) eller er højst ca. 760 px bredt. `placerPusle` lægger laget præcis over landskabet (billedets hjørner regnet om til skærmen hvert billede).
+  - **Billedet først (A6):** Under flyvningen og 2,2 s efter landingen har skærmen klassen `maane-flyver` (turens linje tonet ned), og trin 1 er først færdigt bagefter.
+  - **Navnene** ("Navne" i Indstillinger, kun i laboratoriet): Jupiter (ved dens venstre kant, `.maane-navn`) og Solen (`.fl-skilt`). Turen har sit eget skilt "Jupiter: ca. 23 × Månen" (`skilte` i trin 1). **"Jupiter ›"** (`.maane-mod`) kommer ved kanten, når Jupiter har været uden for billedet i 1,2 s, og drejer hovedet tilbage (`drejMod`, 0,8 s).
+  - **Bjælken:** "🧍 Land i Conamara" / "↑ Op i kredsløb" / "↓ Ned på isen" (samme knap), "🧩 Puslespillet" og "🌑 Solen bag Jupiter" (grå, når de ikke kan bruges, så bjælken ikke skifter højde). Indstillinger: "Klokken på Europa" og "Navne".
+  - **Ankomsten (L1):** Et sort tæppe (`.maane-taeppe`) dækker, til klodens kort er hentet, og toner så ud på 0,8 s. Gløden er slået fra, og alt sættes tilbage i `stop()` (`gemt`, også `kamera.up` og polvinklerne).
+  - **Kikkerten:** hjulet eller to fingre, 1-6 gange (`kamera.zoom`), kun mens man står.
+  - **Klokken:** Europas klokke er 24 lige store dele af et døgn (`DØGN` = 3,554 jorddøgn). Ved ankomsten står klokken stille (`tiden('pause')`). ▶ lader dagen gå på 600 s, og ⏩ på 100 s (`DAG_TID`), også i kredsløb (grænsen mellem dag og nat flytter sig). `solenBagJupiter()` stiller klokken 0,25 før `formørkelsenStarter` og lader dagen gå.
+  - **Skarpheden:** efter behov på touch (`lavSkarphedVagt`), kun mens man står. Med `?maal` kan isklumperne og rimfrosten slås fra i måleren.
+- `js/maaner/maaneklode.js` (`lavMåneklode({ st, R })`, L2): Europa som en kugle i stedets retninger med samme lys og farver som isen i `isverden.js` (kortet ganges med 1,23 · 2, regnet ud fra `europa-8k.jpg` og `europa-f3.jpg`, korrelation 0,999, og samme brune tone i det mørke), så man ikke kan se, hvor landskabet holder op. Kloden står `SÆNK` (0,25 km) under landskabet. Den gule ring tegnes i shaderen (vinkelradius så ca. 30 px, pulserer). Kortet hentes gråt (`farve: false`, 2k/4k/8k), og er det hentet i farver før (ved Jupiter), regnes det tilbage i shaderen (`uSrgb`).
+- `js/maaner/puslespil.js` (`lavPuslespil`, L2): Galileos billede i et `<canvas>` over scenen. Faserne `'billede'` → `'ud'` (1,4 s) → `'spil'` → `'lagt'` (ryggene lyser op over 1,6 s). Flagerne drejer tilbage, jo tættere de kommer (`vinkelVed`), og falder på plads inden for `PUSLE.fang` (26 px). Hullerne fyldes med det rodede felt længere mod øst (`PUSLE.fyld`) med skygge og lys kant efter Solen i billedet. Tastatur: en usynlig knap pr. flage (Tab, pilene, Enter).
 - `js/maaner/isverden.js` (`lavIsverden({ renderer, data, hent, st })`): isverdenen, dvs. isens shader, himlen og Jupiter.
-  - Den giver `gruppe`, `gåTil(færdig, læg)`, `klar`, `tid` (get/set, Europas klokke), `sol`, `solSynlig`, `fase`, `eksponering()`, `opdater(kamera, eks)`, `forbered()`, `højde`, `højdeVed`, `nærTest(til)`, `test()`, `frigiv()` og `stop()`.
+  - Den giver `gruppe` (landskabet, skaleres med månen), `himmelGruppe` (kuplen og Jupiter, følger kameraet i verden, L2), `gåTil(færdig, læg)`, `klar`, `tid` (get/set, Europas klokke), `sol`, `solSynlig`, `solLys`, `jupLys`, `fase`, `eksponering()`, `opdater(kamera, eks, kamM, midtM)` (kamM: kameraet i stedets retninger, midtM: Europas midte set fra kameraet, til Europas skygge på Jupiter), `forbered()`, `højde`, `højdeVed`, `nærTest(til)`, `test()`, `frigiv()` og `stop()`.
+  - **Mellemskalaen (L2):** Fra ca. 50 m til 2 km væk tegnes svag uro i isen (ca. 25 og 8 m, hver kun så længe den er over ca. 4 skærmpixel), så isen ikke ser slørret ud under landingen. Blikket til lyset regnes mod kameraet (`uKam`), også når det er højt oppe.
   - `eksponering(solY, solSynlig, fase)` er eksporteret til tests.
-- `js/data/maaner/staamaaner.js` (uden Three.js, kan testes i Node): tallene (`EUROPA`, `JUPITER`, `DØGN`, `SOL_BREDDE`, `SOL_DEKLINATION`), stederne (`STEDER`), himlens geometri, `KNAP`, `TAL`, `SIDE` og `TEKST`.
+- `js/data/maaner/staamaaner.js` (uden Three.js, kan testes i Node): tallene (`EUROPA`, `JUPITER`, `DØGN`, `SOL_BREDDE`, `SOL_DEKLINATION`), stederne (`STEDER`), himlens geometri, `KREDSLØB`, `FLYV_TID`, `PUSLE` (billedet, kanterne i m, flagerne, `fyld` og `rygge`), `KNAP`, `HVORFOR` (svarene, der bruges både i turens "Hvorfor …?" og i panelet), `TAL`, `SIDE` og `TEKST`.
+- `js/data/forloeb/staa-paa-maanerne.js` (L2): turen "Stå på månerne", trin `land` og `pusle`, en midlertidig kernesætning og opsamling om Europa (L4 skriver dem for alle tre måner).
   - Himlens geometri: `solRetning`, `jupiterSet`, `højdeOgKompas`, `vinkel`, `dækket`, `formørkelsenStarter`, `jupiterFase` og `klokken`.
   - Faktatjekket står i kommentaren over teksterne.
 - `js/solsystem/landskab-kerne.js`: den fælles motor med Stå på Mars (se nedenfor).
-- `billeder/solsystem/lav_isverden.py` laver lagene i `billeder/solsystem/maaner-landskab/` (kilder og licens står i `KILDER.md`).
+- `billeder/solsystem/lav_isverden.py` laver lagene i `billeder/solsystem/maaner-landskab/` (kilder og licens står i `KILDER.md`), og `lav_pusle.py` laver `europa-pusle.jpg` (et udsnit af E6ESBRTPLN01 i mosaikkens egne punkter) og skriver dets kanter ud til `PUSLE`.
 - `tests/maaner-staa.mjs` er testen. `tests/vaerktoejer/maane-kig.mjs` tager prøvebilleder med fuld grafik (til wow-runden).
 
 ## Den fælles motor (`landskab-kerne.js`)
@@ -51,13 +63,19 @@ Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. 
 - Lagenes størrelser (`LAG` i `lav_isverden.py`) står i `europa.json`, og koden læser dem derfra.
 
 ## Testadgang (`atomlabTest.solsystem.fænomen()`)
+Turens (`forløbTest()`) og desuden:
 | Navn | Hvad den gør |
 |---|---|
-| `vist()` | Om tæppet er tonet ud |
-| `stillet()` | Om kameraet står på jorden |
+| `tilstand()` | `'kredsløb'`, `'ned'`, `'står'`, `'op'`, `'pusleOp'`, `'pusle'` eller `'pusleNed'` |
+| `vist()`, `klar()` | Tæppet er tonet ud, og landskabet er klar til at blive vist |
+| `stillet()` | Kameraet står på isen (ingen flyvning) |
 | `land()` | `isverden.test()`: klokke, højde, net, stykker, skygger, ao, regner, solHøjde/solKompas, solSynlig, fase, jupiterKort, jupiterHøjde/jupiterKompas og jupiterBredde |
-| `kamera()` | højde (m), near, zoom, eksponering, glød, kompas og vinkel |
+| `kamera()` | højde (m), near, zoom, eksponering, glød, kompas, vinkel, k, ret og afstand (km fra midten) |
+| `scenen()` | landskab, ring, højde (teksten), modJupiter, navne og flyver |
+| `ringPå()`, `jupiterSes()` | Ringens knap på skærmen ([x, y, bredde]) og om Jupiters midte er i hullet |
+| `land1()`, `op1()`, `trykRing()`, `pusleOp()`, `pusleNed()` | Landingen, op i kredsløb, ringen og puslespillet (som knapperne) |
+| `hop()`, `flyvTil(s)` | Gør flyvningen færdig, eller stil flyvningen ned på et sted (0-1) og hold den dér (billeder) |
+| `pusle()`, `pusleFlyt(nr, x, y)`, `pusleSkærm(nr)`, `pusleLøs()` | Puslespillets fase, flagerne (lagt, afstand, vinkel), laget, ryggene, flyt en flage, dens ring og plads på skærmen, og "Vis mig" |
 | `kig(kompas, vinkel, zoom)` | Drejer blikket og stiller kikkerten |
-| `klokke(t)` | Stiller klokken (og skyderen) |
-| `solenBagJupiter()` | Det samme som knappen |
-| `formørkelse()` | Klokken, hvor formørkelsen starter |
+| `klokke(t)`, `solenBagJupiter()`, `formørkelse()` | Klokken, knappen og klokken, hvor formørkelsen starter |
+| `veje()` | Vejene i "Det så du" |
