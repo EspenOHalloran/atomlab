@@ -16,8 +16,8 @@ export function lavBanetegning({ forælder, tekst, vedFold }) {
   el.className = 'maane-bane';
   el.hidden = true;
   el.setAttribute('aria-label', tekst.titel);
-  // Uden style.css: lille og øverst i midten alligevel (se øverst)
-  Object.assign(el.style, { position: 'absolute', top: '6px', left: '50%', transform: 'translateX(-50%)', maxWidth: '176px', margin: '0' });
+  // Uden style.css: lille og øverst til venstre alligevel (se øverst)
+  Object.assign(el.style, { position: 'absolute', top: '6px', left: '8px', maxWidth: '176px', margin: '0' });
   // Knappen, der folder tegningen sammen og ud
   const foldKnap = document.createElement('button');
   foldKnap.type = 'button';
