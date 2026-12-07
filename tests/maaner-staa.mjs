@@ -1,12 +1,17 @@
-// "Stå på månerne" (spor Måner, L1, docs/drejebog-maaner-landing.md): himlen over Conamara i Node (Jupiter lavt mod vest
-// og 12,2° bred, Solen bag Jupiter ved ca. kl. 17, Jupiters fase), lagene (findes og er små), teksterne og listen, og i
-// browseren: fænomenet åbner på isen (near 0,3 m, gløden slået fra, Jupiters kort hentet), knapperne (klokken og "Solen
-// bag Jupiter"), formørkelsen, Europas skygge på Jupiter før solopgang, kikkerten, at kameraet sættes tilbage bagefter,
-// og at konsollen er uden fejl.
+// "Stå på månerne" (spor Måner, L1-L2, docs/drejebog-maaner-landing.md): himlen over Conamara i Node (Jupiter lavt mod
+// vest og 12,2° bred, Solen bag Jupiter ved ca. kl. 17, Jupiters fase), lagene og puslespillets billede, teksterne, turen
+// og knappen ved Europa, og i browseren: fænomenet åbner i kredsløb med den gule ring (Jupiter ses ikke), flyvningen ned
+// og landingen på isen (near 0,3 m, gløden slået fra, Jupiter i billedet), knapperne, formørkelsen, Europas skygge på
+// Jupiter før solopgang, kikkerten, puslespillet i laboratoriet (trækket med musen og "✓"), op i kredsløb igen, turen
+// (trin 1-2, Så først ca. 2 s efter landingen, skiltet ved Jupiter, flagerne gule først efter gættet, "Det så du"), at
+// kameraet sættes tilbage bagefter, og at konsollen er uden fejl.
 import { statSync, readFileSync } from 'node:fs';
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
-import { STEDER, DØGN, EUROPA, SIDE, KNAP, TAL, solRetning, jupiterSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, klokken } from '../js/data/maaner/staamaaner.js';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
+import { STEDER, DØGN, EUROPA, SIDE, KNAP, TAL, PUSLE, HVORFOR, solRetning, jupiterSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, klokken } from '../js/data/maaner/staamaaner.js';
+import { STÅ_PÅ_MÅNERNE } from '../js/data/forloeb/staa-paa-maanerne.js';
+import { forløbMed } from '../js/data/forloeb/liste.js';
 import { FÆNOMEN_IDER } from '../js/data/faenomener.js';
+import { SIDER } from '../js/data/sider/jupiter.js';
 const UD = billedmappe('maaner');
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -31,7 +36,6 @@ const ST = STEDER.europa;
   let fremIgen = false;
   for (let t = fs + 0.3; t < 18.5; t += 0.01) if (dækket(ST, t) < 1 && sol(t).højde > 0) fremIgen = true;
   tjek('Solen går bag Jupiter ved ca. kl. 17,3 ca. 10° oppe, er helt væk lidt efter og kommer ikke frem igen, før den er gået ned', fs > 17 && fs < 17.6 && sol(fs).højde > 8 && sol(fs).højde < 12 && dækket(ST, fs + 0.1) === 1 && !fremIgen, JSON.stringify([fs, sol(fs)]));
-  // Jupiters fase: næsten fuld om morgenen (Solen bag os), en tynd segl lige før formørkelsen, fuld lige før solopgang
   tjek('Jupiters fase: næsten fuld kl. 7, tynd før formørkelsen og fuld ved ca. kl. 5,75 (Europas skygge midt på)', jupiterFase(ST, 7) > 0.95 && jupiterFase(ST, fs - 0.2) < 0.05 && jupiterFase(ST, 5.75) > 0.999, [7, fs - 0.2, 5.75].map((t) => jupiterFase(ST, t).toFixed(4)).join());
   tjek('klokken som tekst: 07:00, 17:30 og 05:45', klokken(7) === '07:00' && klokken(17.5) === '17:30' && klokken(5.75) === '05:45');
   // Lagene: findes, JSON'en passer, og alle fire lag (uden -lille) fylder under 6 MB (højst ca. 15 MB pr. måne)
@@ -43,10 +47,25 @@ const ST = STEDER.europa;
   }
   tjek('lagene: fire lag med højder og fotos (og -lille), stedet er Conamara, og de fylder under 6 MB', Object.keys(data.lag).join() === '0,1,2,3' && findes && bytes < 6e6 && data.sted.bredde === ST.bredde && data.sted.længde === ST.længde && data.hMaks > 50 && data.hMaks < 200, `${bytes} ${findes}`);
   const kilder = readFileSync(new URL('../billeder/solsystem/KILDER.md', import.meta.url), 'utf8');
-  tjek('KILDER.md har rækken for lagene på Europa (Bland 2021 og de to mosaikker)', /maaner-landskab\/europa[\s\S]*Bland[\s\S]*12ESCHAOS_01[\s\S]*E6ESBRTPLN01/.test(kilder));
-  // Teksterne: Kort højst tre sætninger, fire spørgsmål, knappen i spørgsmålet om formørkelsen og Ærligt talt om tegningen
-  tjek('siden: Kort højst tre sætninger, fire spørgsmål (et med knappen "Solen bag Jupiter"), fire tal, credit og Ærligt talt om højderne og strålingen', SIDE.kort.split(/\.\s/).length <= 3 && SIDE.emner.length === 4 && SIDE.emner.some((e) => e.tekst.includes(KNAP.formørkelse))
-    && TAL.length === 4 && /NASA\/JPL\/USGS/.test(SIDE.billeder) && /tegnet af os/.test(SIDE.ærligt) && /Strålingen/.test(SIDE.ærligt) && SIDE.videre.length === 2);
+  tjek('KILDER.md har rækkerne for lagene og puslespillet på Europa (Bland 2021, de to mosaikker og europa-pusle.jpg)', /maaner-landskab\/europa[\s\S]*Bland[\s\S]*12ESCHAOS_01[\s\S]*E6ESBRTPLN01/.test(kilder) && /europa-pusle\.jpg/.test(kilder));
+  // Puslespillet (L2): billedet findes og er lille, flagerne, deres startpladser og hullernes fyld ligger inde i billedet,
+  // og billedets kanter passer med 53 m pr. punkt
+  const [B, H] = PUSLE.px;
+  const inde = ([x, y]) => x >= 0 && y >= 0 && x <= B && y <= H;
+  const fyldInde = PUSLE.flager.every((f) => f.poly.every(([x, y]) => inde([x + PUSLE.fyld[0], y + PUSLE.fyld[1]])));
+  tjek('puslespillet: billedet (under 200 kB), tre flager, start og fyld inde i billedet, og kanterne passer med 640 × 53 m', statSync(new URL(PUSLE.fil, mappe)).size < 2e5 && PUSLE.flager.length === 3 && PUSLE.flager.every((f) => f.poly.every(inde) && inde(f.fra)) && fyldInde
+    && Math.abs((PUSLE.øst[1] - PUSLE.øst[0]) / 1000 - B * PUSLE.km) < 0.05 && Math.abs((PUSLE.nord[1] - PUSLE.nord[0]) - H * 53) < 60);
+  // Teksterne: Kort højst tre sætninger, fire spørgsmål (svarene står ét sted, HVORFOR), knappen "Solen bag Jupiter" i
+  // "Vil du vide mere?", credit og Ærligt talt om højderne, puslespillet og strålingen
+  tjek('siden: Kort højst tre sætninger, fire spørgsmål fra HVORFOR, knappen "Solen bag Jupiter" i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE.kort) <= 3 && SIDE.emner.length === 4 && SIDE.emner.every((e) => Object.values(HVORFOR).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar))) && SIDE.nørd.includes(KNAP.formørkelse)
+    && TAL.length === 4 && /NASA\/JPL\/USGS/.test(SIDE.billeder) && /tegnet af os/.test(SIDE.ærligt) && /puslespillet/i.test(SIDE.ærligt) && /Strålingen/.test(SIDE.ærligt) && SIDE.videre.length === 2);
+  // Turen: i listen, to trin med tre gæt, Så under ca. 160 tegn og højst to sætninger, "Hvorfor …?" i trin 1 er det samme
+  // som i panelet, opsamlingen er kort, og knappen "Stå på Europa" står ved Europa
+  const f = STÅ_PÅ_MÅNERNE;
+  tjek('turen: i listen, trin "land" og "pusle" med tre gæt, Så kort, trin 1s "Hvorfor …?" fra HVORFOR og opsamlingen højst tre sætninger', forløbMed(f.id) === f && f.fænomen === 'staamaaner' && f.trin.map((t) => t.id).join() === 'land,pusle'
+    && f.trin.every((t) => t.gæt.valg.length === 3 && t.så.length < 165 && sætningerI(t.så) <= 2 && t.mereSpørg && sætningerI(t.mere) <= 3) && f.trin[0].mere === HVORFOR.højkant.svar
+    && sætningerI(f.opsamling.hvorfor) <= 2 && sætningerI(f.opsamling.betydning) <= 3);
+  tjek('knappen "🧍 Stå på Europa" står ved Europa i Jupiters side', SIDER.europa.videre.some((v) => v.includes('data-gaa="solsystem:staamaaner"') && v.includes('Stå på Europa')));
 }
 
 // ---------- I browseren ----------
@@ -58,28 +77,37 @@ if (!process.argv.includes('--uden-browser')) {
   side.on('pageerror', (e) => konsol.push(e.message));
   await side.goto(`${ADRESSE}?test#solsystem`);
   await side.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'), null, { timeout: 60000 });
-  const før = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { near: verden.kamera.near, glød: verden.glød?.enabled ?? null }; });
+  const før = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { near: verden.kamera.near, glød: verden.glød?.enabled ?? null, up: verden.kamera.up.toArray() }; });
   await side.evaluate(() => atomlabTest.solsystem.vælg('staamaaner'));
   const f = (kode, a) => side.evaluate(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a]);
-  const vent = (kode, a, ms = 60000) => side.waitForFunction(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a], { timeout: ms, polling: 100 });
-  await vent((t) => t.vist?.() && t.land()?.skygger === 1 && !t.land().regner, null, 120000);
+  const vent = (kode, a, ms = 120000) => side.waitForFunction(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a], { timeout: ms, polling: 100 });
+  await vent((t) => t.vist?.() && t.klar());
 
-  // Ankomsten: på isen i øjenhøjde, near 0,3 m, gløden slået fra, klokken står stille (kl. 6,6), Jupiters kort er hentet
+  // Kredsløbet: kloden med den gule ring (knappen er fremme), landskabet er skjult, og Jupiter ses ikke (svaret i trin 1)
+  const kr = await f((t) => ({ tilstand: t.tilstand(), s: t.scenen(), k: t.kamera(), jup: t.jupiterSes(), ring: t.ringPå() }));
+  tjek('kredsløb: kloden med ringen over Conamara (knappen mindst 56 px), landskabet skjult, Jupiter uden for billedet og gløden slået fra', kr.tilstand === 'kredsløb' && kr.s.ring && !kr.s.landskab && !kr.jup && kr.ring[2] >= 56 && kr.k.glød === false && kr.k.afstand > 2500, JSON.stringify(kr));
+  await side.screenshot({ path: `${UD}/staa-kredsloeb.png` });
+
+  // Landingen: et tryk på ringen, højden står øverst i midten, landskabet kommer frem undervejs, og kameraet ender på isen
+  await side.mouse.click(kr.ring[0], kr.ring[1]);
+  await vent((t) => t.scenen().flyver && t.scenen().højde);
+  const undervejs = await f((t) => t.scenen());
+  await f((t) => t.hop());
+  await vent((t) => t.stillet() && t.land()?.skygger === 1 && !t.land().regner);
   const k = await f((t) => t.kamera());
   const l = await f((t) => t.land());
   const tid = await side.evaluate(() => window.atomlabTest.solsystem.tidsknap());
-  tjek('ankomsten: på isen i 1,7 m, near 0,3 m, gløden slået fra, eksponeringen tilpasset, og klokken står stille', t0(k) && Math.abs(k.near - 0.0003) < 1e-9 && k.glød === false && k.eksponering > 0.3 && k.eksponering < 1.5 && tid === 'pause', JSON.stringify([k, tid]));
-  function t0(k) { return Math.abs(k.højde - 1.7) < 0.05 && Math.abs(k.kompas - ST.blik) < 3 && Math.abs(k.vinkel - ST.vinkel) < 2; }
+  tjek('landingen: højden står øverst under flyvningen, og bagefter står man på isen i 1,7 m (near 0,3 m, k = 1), med klokken i pause og Jupiter i billedet', /km|m$/.test(undervejs.højde) && Math.abs(k.højde - 1.7) < 0.05 && Math.abs(k.near - 0.0003) < 1e-9 && k.k === 1 && k.glød === false && tid === 'pause' && Math.abs(k.vinkel - ST.vinkel) < 2 && await f((t) => t.jupiterSes()) && (await f((t) => t.scenen())).landskab, JSON.stringify([undervejs, k, tid]));
   tjek('himlen: kl. 6,6, Solen ca. 9° oppe i øst, Jupiter (kortet hentet) ca. 3,7° oppe mod vest og 12,2° bred og næsten fuld', Math.abs(l.klokke - ST.klokke) < 1e-6 && Math.abs(l.solHøjde - 8.9) < 1 && Math.abs(l.solKompas - 91.4) < 3 && l.jupiterKort
     && Math.abs(l.jupiterHøjde - 3.7) < 0.3 && Math.abs(l.jupiterKompas - 269.4) < 1 && Math.abs(l.jupiterBredde - 12.2) < 0.1 && l.fase > 0.95 && l.solSynlig === 1, JSON.stringify(l));
   await side.screenshot({ path: `${UD}/staa-europa.png` });
 
-  // Knapperne: klokken i Styr-boksen og "Solen bag Jupiter" i bjælken
+  // Knapperne: "↑ Op i kredsløb", "🧩 Puslespillet" og "🌑 Solen bag Jupiter" i bjælken, klokken og "Navne" i Indstillinger
   const knapper = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
   const styr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
-  tjek('knapperne: "🌑 Solen bag Jupiter" i bjælken og skyderen "Klokken på Europa" i Styr-boksen', knapper.includes(KNAP.formørkelse) && styr.some((s) => s.navn === KNAP.klokke), JSON.stringify([knapper, styr]));
+  tjek('knapperne: op i kredsløb, puslespillet og "Solen bag Jupiter" i bjælken, klokken og Navne i Indstillinger', [KNAP.op, KNAP.pusle, KNAP.formørkelse].every((x) => knapper.includes(x)) && styr.some((s) => s.navn === KNAP.klokke) && styr.some((s) => s.navn === KNAP.navne), JSON.stringify([knapper, styr]));
 
-  // Kikkerten: zoom 4 gør Jupiter større på skærmen (zoom), og blikket kan drejes mod Jupiter
+  // Kikkerten: zoom 4 og blikket mod Jupiter
   await f((t) => t.kig(269.4, 3.7, 4));
   const kik = await f((t) => t.kamera());
   tjek('kikkerten: blikket mod Jupiter med zoom 4', Math.abs(kik.zoom - 4) < 0.01 && Math.abs(kik.kompas - 269.4) < 1, JSON.stringify(kik));
@@ -97,22 +125,88 @@ if (!process.argv.includes('--uden-browser')) {
   await side.waitForTimeout(800);
   const mørk = await f((t) => ({ l: t.land(), k: t.kamera() }));
   tjek('under formørkelsen: Solen er dækket og stadig over horisonten, og eksponeringen er gået op', mørk.l.solSynlig === 0 && mørk.l.solHøjde > 5 && mørk.k.eksponering > k.eksponering * 2, JSON.stringify(mørk));
-  await side.screenshot({ path: `${UD}/staa-formoerkelse.png` });
-
   // Før solopgang (ca. kl. 5,75): Jupiter er fuld, og Europas skygge står midt på (sætMåner i gasplaneten)
   await f((t) => t.klokke(5.75));
   await vent((t) => !t.land().regner);
   const nat = await f((t) => t.land());
   tjek('før solopgang: Solen er under horisonten, og Jupiter er fuld', nat.solHøjde < 0 && nat.fase > 0.999, JSON.stringify(nat));
-  await f((t) => t.kig(269.4, 3.7, 6));
-  await side.waitForTimeout(600);
-  await side.screenshot({ path: `${UD}/staa-skyggen.png` });
+  await f((t, a) => t.klokke(a), ST.klokke);
+  await vent((t) => !t.land().regner);
 
-  // Videre til et andet fænomen: kameraets near, gløden og styringen er sat tilbage
+  // Puslespillet i laboratoriet: kameraet stiger op og ser lige ned med nord opad, billedet står præcis over landskabet
+  // (samme form som udsnittet), flagerne glider ud, en flage trækkes på plads med musen, resten med "løs", og kortet
+  // "Puslespillet ✓" kommer
+  await side.click(`#solsystem button:has-text("${KNAP.pusle}")`);
+  await vent((t) => t.tilstand() === 'pusle' && t.pusle().fase === 'spil');
+  const p0 = await f((t) => ({ k: t.kamera(), p: t.pusle() }));
+  const form = (PUSLE.øst[1] - PUSLE.øst[0]) / (PUSLE.nord[1] - PUSLE.nord[0]);
+  tjek('puslespillet: kameraet ser lige ned med nord opad over billedet, som har udsnittets form, og flagerne er ude og drejet', p0.k.vinkel < -89 && (p0.k.kompas < 1 || p0.k.kompas > 359) && Math.abs(p0.p.rect.width / p0.p.rect.height - form) < 0.03
+    && p0.p.lagt.every((x) => !x) && p0.p.afstand.every((d) => d > 100) && p0.p.vinkel.every((v) => Math.abs(v) > 20), JSON.stringify(p0));
+  await side.screenshot({ path: `${UD}/staa-pusle.png` });
+  const s0 = await f((t) => t.pusleSkærm(0));
+  await side.mouse.move(s0.ring[0], s0.ring[1]);
+  await side.mouse.down();
+  for (let i = 1; i <= 10; i++) await side.mouse.move(s0.ring[0] + ((s0.plads[0] - s0.ring[0] + 8) * i) / 10, s0.ring[1] + ((s0.plads[1] - s0.ring[1] - 6) * i) / 10);
+  await side.mouse.up();
+  await vent((t) => t.pusle().lagt[0]);
+  await f((t) => t.pusleLøs());
+  await vent(() => window.atomlabTest.solsystem.fænomen().pusle().fase === 'lagt' && document.querySelector('#solsystem .færdig-kort'), null, 30000);
+  const kortTekst = await side.evaluate(() => document.querySelector('#solsystem .færdig-kort')?.textContent ?? '');
+  tjek('puslespillet: en flage trukket med musen falder på plads, og når alle er lagt, lyser ryggene, og "Puslespillet ✓" kommer med vejen ned', /Puslespillet ✓/.test(kortTekst) && kortTekst.includes('Ned på isen'), kortTekst);
+  await side.screenshot({ path: `${UD}/staa-pusle-lagt.png` });
+  await side.click('#solsystem .færdig-kort button.primær');
+  await vent((t) => t.stillet());
+
+  // Op i kredsløb igen: kloden og ringen
+  await side.click(`#solsystem button:has-text("${KNAP.op}")`);
+  await vent((t) => t.scenen().flyver);
+  await f((t) => t.hop());
+  await vent((t) => t.tilstand() === 'kredsløb');
+  const igen = await f((t) => ({ s: t.scenen(), k: t.kamera() }));
+  tjek('"↑ Op i kredsløb": tilbage over kloden med ringen, landskabet skjult og near over 0,3 m', igen.s.ring && !igen.s.landskab && igen.k.near > 0.01, JSON.stringify(igen));
+
+  // Videre til et andet fænomen: kameraets near, "op", gløden og styringen er sat tilbage
   await side.evaluate(() => atomlabTest.solsystem.vælg('aarstider'));
   await side.waitForTimeout(800);
-  const efter = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { near: verden.kamera.near, glød: verden.glød?.enabled ?? null, styring: verden.styring.enabled, drej: verden.styring.rotateSpeed, zoom: verden.kamera.zoom }; });
-  tjek('bagefter: near, gløden, styringen, drejningen og zoom er sat tilbage', efter.near === før.near && efter.glød === før.glød && efter.styring && efter.drej === 1 && efter.zoom === 1, JSON.stringify([før, efter]));
+  const efter = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { near: verden.kamera.near, glød: verden.glød?.enabled ?? null, up: verden.kamera.up.toArray(), styring: verden.styring.enabled, drej: verden.styring.rotateSpeed, zoom: verden.kamera.zoom, pusle: Boolean(document.querySelector('.maane-pusle, .maane-ring')) }; });
+  tjek('bagefter: near, "op", gløden, styringen, drejningen og zoom er sat tilbage, og lagene i scenen er væk', efter.near === før.near && efter.glød === før.glød && efter.up.join() === før.up.join() && efter.styring && efter.drej === 1 && efter.zoom === 1 && !efter.pusle, JSON.stringify([før, efter]));
+
+  // ---------- Turen "Stå på månerne" (trin 1-2) ----------
+  const tur = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  tur.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text()); });
+  tur.on('pageerror', (e) => konsol.push(e.message));
+  await tur.goto(`${ADRESSE}?test&forloeb=${STÅ_PÅ_MÅNERNE.id}#solsystem`);
+  await tur.waitForFunction(() => document.querySelector('#solsystem.i-forløb > .forløb-linje'), null, { timeout: 60000 });
+  const ft = (kode, a) => tur.evaluate(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a]);
+  const fvent = (kode, a, ms = 120000) => tur.waitForFunction(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a], { timeout: ms, polling: 100 });
+  const fase = () => tur.evaluate(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase);
+  await fvent((t) => t.vist() && t.klar());
+  const t1 = await ft((t) => ({ trin: t.trin(), fase: t.fase(), ring: t.scenen().ring, jup: t.jupiterSes(), gæt: document.querySelectorAll('#solsystem .fl-gæt').length }));
+  tjek('turen, trin 1: gættet står, ringen er fremme, og Jupiter ses ikke, mens man gætter', t1.trin === 'land' && t1.fase === 'gæt' && t1.ring && !t1.jup && t1.gæt === 3, JSON.stringify(t1));
+  await tur.click('#solsystem .fl-gæt >> nth=2');
+  await ft((t) => t.visMigNu()); // ("Næste ›" før handlingen lander)
+  await fvent((t) => t.scenen().flyver);
+  await ft((t) => t.hop());
+  await fvent((t) => t.stillet());
+  const lige = await fase();
+  await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 30000 });
+  const skilte = await ft((t) => t.skilte());
+  tjek('turen, trin 1: Så kommer først et par sekunder efter landingen (billedet først), og skiltet ved Jupiter står inden for scenen', lige !== 'så' && skilte.some((s) => /Jupiter: ca\. 23/.test(s.tekst) && s.inden), JSON.stringify([lige, skilte]));
+  await tur.click('#solsystem .fl-næste');
+  await fvent((t) => t.trin() === 'pusle' && t.tilstand() === 'pusle');
+  await tur.waitForTimeout(400);
+  const t2 = await ft((t) => t.pusle());
+  await tur.click('#solsystem .fl-gæt >> nth=2');
+  await fvent((t) => t.pusle().fase === 'spil');
+  tjek('turen, trin 2: Galileos billede står fremme, mens man gætter, og flagerne bliver først gule og flyttes, når man har gættet', t2.fase === 'billede' && t2.lagt.every(Boolean), JSON.stringify(t2));
+  await ft((t) => t.visMigNu());
+  await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 30000 });
+  await tur.click('#solsystem .fl-næste');
+  await tur.waitForFunction(() => document.querySelector('#solsystem .tur-slut'), null, { timeout: 30000 });
+  const kort = await læsSlutKort(tur, 'solsystem');
+  tjek('turen: "Det så du" med kernesætningen og opsamlingen kan læses uden at rulle, og vejene er "Under isen", "Leg frit" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut) && kort.veje.join('|') === 'Under isen ›|Leg frit|Tag turen igen', JSON.stringify(kort.veje));
+  await fvent((t) => t.stillet(), null, 30000);
+  tjek('turen: kameraet er sænket ned på isen igen bag kortet', await ft((t) => t.tilstand()) === 'står');
   tjek('konsollen er uden fejl', konsol.length === 0, konsol.join(' | '));
   await browser.close();
 }

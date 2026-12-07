@@ -553,11 +553,9 @@ export default {
       },
       veje: [
         { tekst: 'Flyv gennem fontænen ›', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; flyvLab(); } }) },
-        // (den samme knap som under "Gå videre" i panelet, så skallen flyver til stedet i Saturns træ)
-        { tekst: 'Se fontænerne ved Saturn', gør: () => {
-          const knap = skærm.querySelector('.højre-panel [data-gaa="solsystem:saturn:enceladus"]');
-          if (knap) knap.click(); else ctx.vælgFænomen('saturn');
-        } },
+        // Stå på isen på Europa (spor Måner L2, drejebogen til "Stå på månerne" afsnit 12). Fontænerne ved Saturn står
+        // stadig under "Gå videre" i panelet.
+        { tekst: 'Stå på Europa', gør: () => ctx.vælgFænomen('staamaaner') },
         { tekst: 'Leg frit', her: true, gør: () => efterForløb() },
         { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) },
       ],

@@ -54,6 +54,7 @@ const FRAGMENT = /* glsl */ `
   uniform vec3 uJupFarve;
   uniform float uNaer;                     // 1: isklumper og rimfrost tæt på (0 kun til målinger)
   uniform vec2 uSted;                      // stedet (m, i lagenes retninger)
+  uniform vec3 uKam;                       // kameraet (m fra stedet: øst, op, syd), fra landskab-kerne.js
   varying vec2 vEN;
   varying vec3 vRel;
   varying vec3 vN;
@@ -146,6 +147,18 @@ const FRAGMENT = /* glsl */ `
       if (klH <= 0.0) klSk = 1.0 - 0.95 * skygge * smoothstep(0.0, 0.06, uSol.y);
       n = normalize(n + vec3(klN.x, 0.0, -klN.y));
     }
+    // Mellemskalaen (L2, landingen fra 1,2 km): Lagenes billeder er 8-64 m pr. punkt og ser bløde ud fra ca. 50 m til
+    // 2 km væk. Her tegnes svag uro i isen i to størrelser (ca. 25 og 8 m, drejet i forhold til hinanden og tegnet som
+    // klumperne), hver kun så længe den er større end ca. 4 skærmpixel (ellers flimrer den). Mest i det mørke, rodede felt.
+    float m1 = 1.0 - smoothstep(4.0, 7.0, fod), m2 = 1.0 - smoothstep(1.4, 2.4, fod);
+    float mellem = (1.0 - naer) * (0.5 + 0.5 * smoothstep(1.3, 0.8, rel));
+    if (m1 > 0.0 && mellem > 0.0) {
+      vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
+      float d = (stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2;
+      rel *= 1.0 + 0.32 * mellem * d;
+      vec2 hd = vec2(stoej(q1 + 1.7) - 0.5, stoej(q1 + 9.3) - 0.5) * m1;
+      n = normalize(n + 0.18 * mellem * vec3(hd.x, 0.0, hd.y));
+    }
     // Rimfrost og korn: fin uro i lysstyrken og hældningen helt tæt på
     float korn = stoej(en * 37.0) * 0.6 + stoej(en * 121.0) * 0.4;
     rel *= mix(1.0, 0.86 + 0.28 * korn, naer);
@@ -162,7 +175,7 @@ const FRAGMENT = /* glsl */ `
     // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), Jupiters skær og lyset fra isen omkring (den
     // solbeskinnede jord lyser op på skrænter, der vender væk fra Solen)
     float i = max(dot(n, uSol), 0.0);
-    vec3 V = normalize(-vRel);
+    vec3 V = normalize(uKam - vRel); // (mod kameraet, også når det er højt oppe eller flyttet, L2)
     float ev = max(dot(n, V), 0.0);
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
     float jord = uSolLys * max(uSol.y, 0.0) * 0.55; // den solbeskinnede is
@@ -210,7 +223,10 @@ const HIMMEL_FRAGMENT = /* glsl */ `
 
 // data: stedets JSON fra lav_isverden.py. hent(navn, færdig, valg) fra js/solsystem/hent.js. st: stedet fra STEDER.
 export function lavIsverden({ renderer, data, hent, st }) {
-  const gruppe = new THREE.Group();
+  const gruppe = new THREE.Group(); // landskabet (i stedets retninger, 1 enhed = 1 km)
+  // Himlen og Jupiter følger kameraet og står i verden (L2: landskabet og kloden kan være skaleret, når man er højt oppe,
+  // se js/maaner/staamaaner.js, men himlen må ikke)
+  const himmelGruppe = new THREE.Group();
   const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const kerne = lavKerne({ renderer, R, bred: SOL_TAN, maks: MAKS, hMaks: () => data.hMaks });
   const u = {
@@ -235,7 +251,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const himmel = new THREE.Mesh(new THREE.SphereGeometry(500, 96, 48), himmelMat);
   himmel.renderOrder = 10; // efter stjernerne
   himmel.frustumCulled = false;
-  gruppe.add(himmel);
+  himmelGruppe.add(himmel);
 
   // Jupiter: lavGasplanet med Jupiters kort, i en gruppe, der står i retningen mod Jupiter og har Jupiters akse som y.
   // Den er skaleret ned (AFSTAND_J), så den har den rigtige vinkelstørrelse. Europas skygge på Jupiter (månens skygge i
@@ -243,7 +259,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const jupiter = lavGasplanet({ skala: 1, radius: 1, polRadius: JUPITER.pol / JUPITER.r, segmenter: TEST_HURTIG ? 48 : LAV_KVALITET ? 64 : 128, måner: 1 });
   const jupG = new THREE.Group();
   jupG.add(jupiter.mesh);
-  gruppe.add(jupG);
+  himmelGruppe.add(jupG);
   const lokal = (v, ud = new THREE.Vector3()) => ud.set(v[0], v[2], -v[1]); // fra [øst, nord, op] til verden
   const js = jupiterSet(st);
   const tilJ = lokal(js.retning);
@@ -324,6 +340,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const hjælp = new THREE.Vector3();
   return {
     gruppe,
+    himmelGruppe,
     gåTil,
     get klar() { return klar; },
     get tid() { return klokke; },
@@ -334,18 +351,23 @@ export function lavIsverden({ renderer, data, hent, st }) {
     get fase() { return fase; },
     // Eksponeringen nu (kameraet tilpasser sig lyset på isen)
     eksponering: () => eksponering(u.uSol.value.y, solSynlig, fase),
-    // Hvert billede: himlen og Jupiter følger kameraet, ét skyggekort ad gangen
-    opdater(kamera, eks = 1) {
+    // Hvert billede: himlen og Jupiter følger kameraet, ét skyggekort ad gangen. kamM: kameraet i stedets retninger (km fra
+    // stedet, standard: kameraet selv), og midtM: Europas midte set fra kameraet (km, til Europas skygge på Jupiter).
+    opdater(kamera, eks = 1, kamM = kamera, midtM = null) {
       himmel.position.copy(kamera.position);
       jupG.position.copy(kamera.position).addScaledVector(tilJ, AFSTAND_J);
       // Jupiter i samme lys som isen, men lidt mindre lys om natten, når eksponeringen er høj (ellers er en fuld Jupiter
       // helt hvid)
       jupiter.sætEksponering(JUPITER_EKS * Math.pow(EKSPONERING / eks, 0.8));
-      europaSkygge.midt.copy(kamera.position).y -= EUROPA.r * skala;
+      if (midtM) europaSkygge.midt.copy(kamera.position).addScaledVector(midtM, skala);
+      else europaSkygge.midt.copy(kamera.position).y -= EUROPA.r * skala;
       jupiter.sætMåner([europaSkygge]);
       jupiter.sæt(u.uSol.value, 0);
-      kerne.opdater(kamera);
+      kerne.opdater(kamM);
     },
+    // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og Jupiters retning og lys
+    get solLys() { return u.uSolLys.value; },
+    get jupLys() { return u.uJup.value; },
     forbered: kerne.forbered,
     get højde() { return u.uH0.value; },
     højdeVed: kerne.højdeVed,

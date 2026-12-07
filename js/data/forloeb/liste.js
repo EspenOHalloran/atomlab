@@ -20,8 +20,9 @@ import { HIMLENS_UR } from './roemer.js';
 import { REJSEN_I_TID, HVORDAN_KAN_DET_SKE } from './tid.js';
 import { DEN_NYE_STJERNE } from './tycho.js';
 import { UNDER_ISEN } from './under-isen.js';
+import { STÅ_PÅ_MÅNERNE } from './staa-paa-maanerne.js';
 
-export const FORLØB = [FØRSTE_ATOM, STRIBER, TONER, BAKKEN, MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, BATTERI_1, OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, OVERBLIK, SATURNS_ØRER, DEN_NYE_STJERNE, HIMLENS_UR, LIGE_HURTIGT, UNDER_ISEN, LAND_MED_HUYGENS];
+export const FORLØB = [FØRSTE_ATOM, STRIBER, TONER, BAKKEN, MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, BATTERI_1, OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, OVERBLIK, SATURNS_ØRER, DEN_NYE_STJERNE, HIMLENS_UR, LIGE_HURTIGT, UNDER_ISEN, LAND_MED_HUYGENS, STÅ_PÅ_MÅNERNE];
 
 export const forløbMed = (id) => FORLØB.find((f) => f.id === id) ?? null;
 export const forløbI = (del) => FORLØB.filter((f) => f.del === del);
