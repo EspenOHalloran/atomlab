@@ -13,15 +13,15 @@
 
 ## Senest lavet
 **7. december 2026: L3, Enceladus** (Opus xhigh, status **prøve**). "Stå på månerne" kan nu rejse mellem Europa og Enceladus (bjælken "Europa" og "Enceladus", og turens trin 3), og "🧍 Stå på Enceladus ›" ved Enceladus åbner direkte dér.
-- **Stedet:** på kanten af revnen Damascus Sulcus, ca. 5 km fra enden mod Saturn (Cassinis polkort på 100 m, Blands form, revnen efter Porco m.fl. 2006, fotoklinometri og isblokke, `lav_enceladus.py`). Kl. 10 står Solen på tværs af revnen: den fjerne væg i skygge, fontænerne i modlys.
+- **Stedet:** på kanten af Damascus Sulcus, ca. 5 km fra enden mod Saturn (`lav_enceladus.py`). Kl. 10 står Solen på tværs af revnen: den fjerne væg i skygge, fontænerne i modlys.
 - **Himlen:** Saturn 29,3° bred (ca. 56 fuldmåner) ca. 15,5° oppe mod 337° med ringene som en tynd streg, ringenes skygge og svagt ringskær på natsiden. Solen bag Saturn ved ca. kl. 12,7 (2026).
-- **Fontænerne og sneen:** søjler, et gardin og gnister, kraftigst længst fra Saturn (Hedman m.fl. 2013, gjort tydeligere), banetegningen øverst i midten, hoppet (ca. 39 m og 52 s) og turens trin 3-4.
+- **Fontænerne:** søjler, et gardin og gnister, kraftigst længst fra Saturn (Hedman m.fl. 2013), banetegningen, hoppet (ca. 39 m og 52 s) og trin 3-4.
 - Detaljer: [kode/maaner-staa.md](../kode/maaner-staa.md), [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md). Det forrige: [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
 - **Til L5 (fra L2's wow-runde, orkestratoren 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (kortet er 1,2 km pr. punkt, og ingen regional Galileo-mosaik dækker Conamara), skyggerne er kantede set ovenfra (puslespillet og vejen ned igen), og klintens skygge fylder den nederste halvdel, når man står (L1's klokkeslæt 6,6).
 - **L4: Titan** (Opus, effort **max**, ny session): Prompten står i drejebogens afsnit 17. L4 skriver kernesætning A og opsamlingen for alle tre måner og lægger "Titan" i bjælken (`MÅNE_KNAP`, `PÅ_MÅNEN`).
-- **Til L5 (fra L3's wow-runde):** se punkterne i [kode/maaner-staa.md](../kode/maaner-staa.md) under Enceladus og beskeden til orkestratoren (blokkene er runde, og fontænernes søjler er ens, se "Ikke afprøvet").
+- **Til L5 (fra L3's wow-runde):** Isblokkene er runde og bløde (Cassinis billede viser kantede), fontænernes søjler ligner hinanden (samme bredde og striber), sneen ligner stjerner på et stillbillede, og på en tablet på højkant er Saturn (29°) bredere end billedet. Landingen ved Enceladus er kun set i testgrafik.
 - **Prøven** af "Under isen" (med flyveturen) og "Land med Huygens" med jeres søn (status **prøve**, [guide-proeven.md](../guide-proeven.md)). Det er jeres, ikke en session.
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 
