@@ -639,10 +639,14 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
       // Øverst i midten af hullet, men til venstre for Styr-boksen, hvis de ellers rører hinanden
       const { hul } = verden;
       const b = tæller.offsetWidth;
-      let x = hul.left + hul.width / 2;
+      let x = hul.left + hul.width / 2, y = hul.top + 10;
       const styr = styrBoks.getBoundingClientRect();
-      if (styr.width > 0 && styr.top < hul.top + 60) x = Math.max(hul.left + 8 + b / 2, Math.min(x, styr.left - 10 - b / 2));
-      tæller.style.transform = `translate(${(x - b / 2 - vr.left).toFixed(1)}px, ${(hul.top + 10 - vr.top).toFixed(1)}px)`;
+      if (styr.width > 0 && styr.top < hul.top + 60 && x + b / 2 > styr.left - 10) {
+        // Er der ikke plads til venstre for Styr-boksen (telefonen på langs), står tælleren under den
+        if (styr.left - 10 - (hul.left + 8) >= b) x = styr.left - 10 - b / 2;
+        else y = styr.bottom + 8;
+      }
+      tæller.style.transform = `translate(${(x - b / 2 - vr.left).toFixed(1)}px, ${(y - vr.top).toFixed(1)}px)`;
       tæller.style.opacity = String(tilstand === 'inde' ? klem((3.4 - tInde) / 0.6) : 1);
     }
     tæller.hidden = !visTæller;

@@ -53,7 +53,7 @@ export const SIDE = {
 
 // Inde i bæltet (A2, dykket): ved én klippe i den tætteste del af bæltet. Tallene er regnet i faktagrundlaget (B4, B6, B17)
 // og i js/data/asteroider/klipper.js.
-const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så langt imellem som i den tætteste del af bæltet (regnet ud fra NASA\'s skøn på 1,1-1,9 millioner klipper over 1 km). Ingen kender banerne for de små klipper. Formen på klippen er gættet.</p>'
+const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så langt imellem som i den tætteste del af bæltet (regnet ud fra NASA\'s skøn på 1,1-1,9 millioner klipper over 1 km). Kun de største klipper, prikkerne langt væk, har deres rigtige baner her. Formen på klippen er gættet.</p>'
   + '<p><b>Prikkerne</b> er tegnet langt større, end klipperne er, så du kan se dem. Jo tættere du kommer, jo mindre bliver de tegnet, til klippen til sidst har sin rigtige størrelse. "Som øjet ser" viser kun det, der er lyst nok til, at øjet kan se det.</p>'
   + '<p><b>Tiden</b> står stille, og klippen drejer meget hurtigere, end den ville.</p>';
 
@@ -69,8 +69,9 @@ export const SIDER = {
       },
       {
         titel: 'Kan man se andre klipper herfra?',
-        // B17 (regnet med H-G og H for 1 km: 100.000-250.000 km, alt efter fasevinklen 0-60°)
-        tekst: '<p>Næsten aldrig med øjnene. En klippe på 1 km skal være nærmere end ca. 100.000-250.000 km, før øjet kan ane den. Fra nogle steder i bæltet kan de største, Ceres og Vesta, ses som svage stjerner. ' + kontakt('Som øjet ser') + '</p>',
+        // B17 (regnet med H-G: en klippe på 1 km kan ses ud til ca. 90.000-250.000 km, alt efter fasevinklen 0-60°, og
+        // lidt længere med en lysere overflade eller et mørkere syn ude i rummet). Ceres og Vesta: m under 6 inden for ca. 1,2 AU
+        tekst: '<p>Næsten aldrig med øjnene. En klippe på 1 km skal være nærmere end nogle hundrede tusind km, før øjet kan ane den. Fra nogle steder i bæltet kan de største, Ceres og Vesta, ses som svage stjerner. ' + kontakt('Som øjet ser') + '</p>',
         kontakt: 'Som øjet ser',
       },
       {

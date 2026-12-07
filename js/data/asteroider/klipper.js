@@ -2,8 +2,8 @@
 // så det kan testes i Node (tests/asteroider.mjs).
 //
 // - Bæltets prikker er de klareste rigtige asteroider (H under 15, ca. 2 km og derover). Tæt på målet for dykket tegner
-//   vi også de mindre klipper over 1 km, som ingen kender banerne for: et "nærfelt" med fast frø (det er det samme hver
-//   gang), klipperne spredt tilfældigt med den rigtige tæthed.
+//   vi også de mindre klipper over 1 km (dem har vi ikke baner for her): et "nærfelt" med fast frø (det er det samme
+//   hver gang), klipperne spredt tilfældigt med den rigtige tæthed.
 // - Tætheden (fakta B6 og afsnit 6, regnet): I den tætteste del af bæltet (ca. 2,8 AU tæt ved Jordens baneplan) er der
 //   ca. 4.400 asteroider med H under 15 pr. AU³. Ganget op til NASA's 1,1-1,9 millioner over 1 km (midten 1,5 mio.
 //   mod JPL's ca. 64.000 med H under 15) giver det ca. 0,03 klipper pr. (mio. km)³, og afstanden til den nærmeste nabo
