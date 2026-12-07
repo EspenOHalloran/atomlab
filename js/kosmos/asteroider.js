@@ -14,7 +14,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG, ROLIG } from '../scene3d.js';
-import { glød, stjerne } from './faelles.js';
+import { glød, stjerne, blødTekstur } from './faelles.js';
 import { glatVej } from '../solsystem/rejse.js';
 import { hent } from '../solsystem/hent.js';
 import { navneKnap, navneTil as navneTilFra } from '../solsystem/navne.js';
@@ -25,6 +25,7 @@ import {
   hentBaner, ALLE, H14, DELE, dagFraEpoke, pladsAf, KENDTE, KUGLE, MÅNEN_KM, TAKT_A, N_JUPITER, banePlads, takt as taktTal,
 } from '../data/asteroider/baner.js';
 import { lavBælte, SAML_DELE, KEPLER_GLSL, SORTER_GLSL } from '../asteroider/baelte.js';
+const ÅR_DØGN = 365.25;
 import { SIDE, SIDER, TAL, TEKST } from '../data/sider/asteroider.js';
 
 const GRAD = Math.PI / 180;
@@ -270,6 +271,7 @@ export default {
     const jupiterRetning = () => hjælp2.set(...tilProgram(plads('jupiter', new Date(dato)))).setY(0).normalize();
     function blik(id) {
       const j = jupiterRetning().clone();
+      if (id === 'takt') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(5.75, 5.75) };
       if (id === 'hullerne') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(3.75, 3.75) };
       if (id === 'trojanerne') {
         // Hele Jupiters bane næsten oppefra med Solen i midten: Jupiter går rundt på et år i sekundet, så et blik, der
@@ -362,8 +364,35 @@ export default {
     const taktGruppe = new THREE.Group();
     taktGruppe.visible = false;
     gruppe.add(taktGruppe);
+    // Klippen og Jupiter skal kunne ses på en tablet uden at kigge efter (orkestratorens ønske 7. december 2026): et skær
+    // om begge, en lys kerne i klippen og et kort spor bag dem (klippen ca. et år, Jupiter ca. to år)
     const klippe = glød(0xfff0b0, 1, 1);
-    taktGruppe.add(klippe);
+    const klippeKerne = glød(0xffffff, 1, 1);
+    const jupiterSkær = glød(0xffc870, 1, 0.55);
+    taktGruppe.add(klippe, klippeKerne, jupiterSkær);
+    // Sporet er bløde prikker (en streg på 1 pixel kunne ikke ses), der bliver svagere bagud
+    const lavSpor = (farve, n = 40, px = 7) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      const c = new Float32Array(n * 3), f = new THREE.Color(farve);
+      for (let i = 0; i < n; i++) { const t = (1 - i / (n - 1)) ** 1.3; c.set([f.r * t, f.g * t, f.b * t], i * 3); }
+      geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+      const prikker = new THREE.Points(geo, new THREE.PointsMaterial({
+        size: px * verden.renderer.getPixelRatio(), sizeAttenuation: false, map: blødTekstur(), vertexColors: true,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      }));
+      prikker.frustumCulled = false;
+      taktGruppe.add(prikker);
+      return prikker;
+    };
+    const klippeSpor = lavSpor(0xffe27a), jupiterSpor = lavSpor(0xffb050, 40, 9);
+    const sporP = [0, 0, 0];
+    // Sporet: pladserne fra nu og bagud (spænd i døgn), regnet med plads(dag) → [X, Y, Z] i ekliptikken
+    function tegnSpor(spor, spænd, plads) {
+      const a = spor.geometry.attributes.position.array, n = a.length / 3;
+      for (let i = 0; i < n; i++) a.set(tilProgram(plads(-spænd * (i / (n - 1)))), i * 3);
+      spor.geometry.attributes.position.needsUpdate = true;
+    }
     const taktBaneGeo = new THREE.BufferGeometry();
     taktBaneGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(160 * 3), 3));
     const taktBane = new THREE.LineLoop(taktBaneGeo, new THREE.LineBasicMaterial({ color: GUL, transparent: true, opacity: 0.85, depthWrite: false }));
@@ -396,7 +425,9 @@ export default {
     }
     function startTakt() {
       samleMål = 0;
+      // Til Hullerne, men så langt ude, at Jupiters bane er med
       if (stedNu !== 'hullerne') gåTil('hullerne');
+      flyvTil({ ...blik('takt') });
       sætSorter(1);
       bælteLysMål = 0.35;
       // Klippen 60° foran Jupiter (ω = 0, så M = længden): det første møde efter 300° / (2 · Jupiters fart)
@@ -471,7 +502,13 @@ export default {
       }
       const fald = takt.del === 2 ? Math.max(0, 1 - takt.t / TAKT_S[2]) : 1;
       klippe.position.set(...tilProgram(kx));
+      klippeKerne.position.copy(klippe.position);
       klippe.material.opacity = fald;
+      klippeKerne.material.opacity = fald;
+      // Sporene bag klippen (ca. et år) og Jupiter (ca. to år)
+      tegnSpor(klippeSpor, ÅR_DØGN, (d) => klippePlads(dag + d, sporP));
+      tegnSpor(jupiterSpor, 2 * ÅR_DØGN, (d) => plads('jupiter', new Date(dato + d * 864e5)));
+      klippeSpor.material.opacity = fald;
       taktBane.material.opacity = 0.85 * fald;
     }
 
@@ -563,7 +600,9 @@ export default {
       for (const p of [mars, jupiter]) {
         p.pos.set(...tilProgram(plads(p.p, new Date(dato))));
         p.kugle.position.copy(p.pos);
-        p.kugle.scale.setScalar(Math.max(p.r, MIN_PX * pxPr(kamera.position.distanceTo(p.pos))));
+        // Under "Jupiters takt" er Jupiter mindst 9 pixel i radius, så den kan ses på en tablet
+        const minPx = takt.kører && p === jupiter ? 9 : MIN_PX;
+        p.kugle.scale.setScalar(Math.max(p.r, minPx * pxPr(kamera.position.distanceTo(p.pos))));
         skærmPunkt(p.pos, p.skærm);
       }
       sol.scale.setScalar(Math.max(1, (2.5 * pxPr(kamera.position.length())) / SOL_R));
@@ -647,7 +686,11 @@ export default {
       }
       // Jupiters takt: klippen er mindst 5 pixel, og tællerne står øverst til venstre i hullet (Styr-boksen er til højre)
       if (takt.kører) {
-        klippe.scale.setScalar(14 * pxPr(kamera.position.distanceTo(klippe.position)));
+        const pp = pxPr(kamera.position.distanceTo(klippe.position));
+        klippe.scale.setScalar(34 * pp);
+        klippeKerne.scale.setScalar(11 * pp);
+        jupiterSkær.position.copy(jupiter.pos);
+        jupiterSkær.scale.setScalar(Math.max(jupiter.kugle.scale.x * 6, 52 * pp));
         const rm2 = rammeMål();
         tæller.style.transform = `translate(${rm2.x - vr.left}px, ${rm2.y - vr.top}px)`;
       }

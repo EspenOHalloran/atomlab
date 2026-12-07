@@ -12,7 +12,7 @@ export const TAL = [
   ['Alt i bæltet vejer', 'ca. 3 % af Månen'], // B2
 ];
 
-const ÆRLIGT = '<p><b>Prikkerne</b> er de klareste af de ca. 1,5 millioner kendte asteroider, med deres rigtige baner fra NASA\'s JPL. Hver prik er tegnet mange tusind gange større end klippen. Banerne er regnet uden planeternes træk, så de passer bedst omkring 2026, og tiden løber derfor kun 100 år frem. Nogle asteroider går i takt med Jupiter, og dem tegner vi, så de holder takten.</p>'
+const ÆRLIGT = '<p><b>Prikkerne</b> er de klareste af de ca. 1,5 millioner kendte asteroider, med deres rigtige baner fra NASA\'s JPL. Hver prik er tegnet mange tusind gange større end klippen. Banerne er regnet uden planeternes træk, så de passer bedst omkring 2026, og tiden løber derfor kun 100 år frem. Nogle asteroider går i takt med Jupiter: i middel præcis så hurtigt som Jupiter eller 3 gange rundt for hver 2 af Jupiters. Lige nu svinger de lidt frem og tilbage om takten, men her er de tegnet, så de går præcis i takt.</p>'
   + '<p><b>Farverne</b> er et forsigtigt bud: Blandt de store asteroider er der flest lyse af sten inderst i bæltet og flest mørke med kulstof yderst. Blandt de små er det mere blandet. Solen, Mars og Jupiter er tegnet meget større, end de er.</p>'
   + '<p><b>Kuglen</b> i "Saml dem alle" er regnet ud fra bæltets masse og et skøn over, hvor tætte stenene er (2-3 g/cm³). Den bliver ca. 1.200-1.300 km bred.</p>'
   + '<p><b>Hullerne:</b> Når klipperne er sorteret, er banerne tegnet som cirkler. I "Jupiters takt" bliver klippens bane strakt meget hurtigere ud, end det sker: Det tager nogle millioner år.</p>';
@@ -89,6 +89,8 @@ export const SIDER = {
       },
     ],
     videre: [sted('asteroider', 'Hele bæltet'), gå('solsystem:jupiter', 'Besøg Jupiter')],
+    // Wikipedia "Jupiter trojan" (svingningen tager i middel ca. 150 år)
+    nørd: '<p><b>I takt med Jupiter:</b> Trojanerne går i middel præcis så hurtigt rundt om Solen som Jupiter. De svinger langsomt frem og tilbage om deres plads, i middel én gang på ca. 150 år. Her er de tegnet, som om de går præcis i takt, uden at svinge.</p>',
     ærligt: ÆRLIGT,
   },
 };
