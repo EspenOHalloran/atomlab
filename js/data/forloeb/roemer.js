@@ -16,7 +16,7 @@ export const HIMLENS_UR = {
   om: 'hvordan Rømer opdagede, at lyset tager tid',
   bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning A (jeres svar 21. november 2026, drejebogen afsnit 1 og 16)
-  kernesætning: 'Io kom for sent, når Jorden var langt fra Jupiter, for så skulle lyset rejse længere. Lyset bruger altså tid. Det viste Rømer i 1676, og jeg har selv set Io forsvinde i Jupiters skygge.',
+  kernesætning: 'Io kom for sent, når Jorden var langt fra Jupiter, for så skulle lyset rejse længere. Lyset bruger altså tid. Det viste Rømer i 1676, og du har selv set Io forsvinde i Jupiters skygge.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {

@@ -10,7 +10,7 @@ export const KOPIEN = {
   titel: 'Kopien',
   // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
   om: 'hvordan en celle kopierer opskriften',
-  kernesætning: 'Før en celle deler sig, lyner den stigen op og bygger en ny side på hver halvdel. Næsten alle fejl bliver rettet. De få, der bliver, er mutationer, og jeg har selv nogle, som mine forældre ikke har.',
+  kernesætning: 'Før en celle deler sig, lyner den stigen op og bygger en ny side på hver halvdel. Næsten alle fejl bliver rettet. De få, der bliver, er mutationer, og du har selv nogle, som dine forældre ikke har.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {

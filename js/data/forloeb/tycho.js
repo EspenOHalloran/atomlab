@@ -16,7 +16,7 @@ export const DEN_NYE_STJERNE = {
   om: 'stjernen, der dukkede op i 1572',
   bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning A (jeres valg 19. november 2026, drejebogen afsnit 1 og 16)
-  kernesætning: 'Den nye stjerne i 1572 flyttede sig ikke mod de andre stjerner, selv når den stod højt og lavt. Så var den langt bag Månen, og himlen kan forandre sig. Det målte Tycho, og jeg har selv set sådan en stjerne eksplodere.',
+  kernesætning: 'Den nye stjerne i 1572 flyttede sig ikke mod de andre stjerner, selv når den stod højt og lavt. Så var den langt bag Månen, og himlen kan forandre sig. Det målte Tycho, og du har selv set sådan en stjerne eksplodere.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {

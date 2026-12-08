@@ -12,7 +12,7 @@ export const OPSKRIFTEN = {
   om: 'opskriften, der ligger i dine celler',
   // Ikke "I hver af mine celler" (drejebogens udkast): Røde blodlegemer har hverken cellekerne eller mitokondrier, altså
   // intet DNA, og de er ca. 84 % af cellerne (Sender m.fl. 2016, OpenStax 40-2, docs/fakta-liv/dna-stigen.md).
-  kernesætning: 'I mine celler ligger DNA. Det er en lang, snoet stige, og trinene er fire bogstaver, der altid passer sammen to og to.',
+  kernesætning: 'I dine celler ligger DNA. Det er en lang, snoet stige, og trinene er fire bogstaver, der altid passer sammen to og to.',
   // Opsamlingen (nr. 16, M7 i docs/plan-mindre-paa-skaermen.md afsnit 3e, faktatjekket i 3f): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {
