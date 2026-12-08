@@ -150,7 +150,7 @@ Linjen er Forløb-klodsen (`js/forloeb.js`). Hver Så har højst to sætninger o
 | Fase | Telefon på langs (844×390) | Tablet på langs og pc | Tablet på højkant (800×1280) |
 |---|---|---|---|
 | **I kredsløb** | Linjen i kolonnen til højre (260 px, B15), scenen 584 × 390. Ringen er mindst 44 px at trykke på, navnet står ved den | Linjen under scenen (tablet) eller i bunden (pc) | Linjen under scenen, månen fylder bredden |
-| **Landingen** | Intet skifter højde (B15). Højden står lille øverst i midten ("12 km") | Som telefonen | Som telefonen |
+| **Landingen** | Intet skifter højde (B15). Højden står lille øverst til venstre ("12 km", i midten lå den oven i Indstillinger, L4) | Som telefonen | Som telefonen |
 | **Stående** | Billedet først (A6): 2-3 s uden linje efter landingen. Skilte "Jupiter: ca. 23 × Månen", "Solen" og "Mod Jupiter ›" inden for scenen (B18), mindst 13 px. Træk drejer hovedet, knib er kikkerten | Som telefonen, skiltene kan stå større | Jupiter skal ses: kameraets lodrette vinkel og retning regnes, så Jupiter og flagernes kant står i den høje, smalle scene |
 | **Puslespillet** | Billedet fylder scenen (584 × 390). Flagerne er mindst 64 px, målet stiplet, en ring på flagen, man skal tage fat i. Linjen bliver i kolonnen | Billedet højst ca. 700 px bredt midt i scenen | Billedet i scenens bredde |
 | **Banetegningen** | 120 × 80 px øverst i midten, dækker ikke fontænerne (de står i midten og nederst) | 160 × 100 px | 160 × 100 px |
