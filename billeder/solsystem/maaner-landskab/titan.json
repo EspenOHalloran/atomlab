@@ -1,0 +1,96 @@
+{
+ "R": 2575000.0,
+ "sted": {
+  "bredde": 74.06132,
+  "længde": 114.18282
+ },
+ "lag": {
+  "3": {
+   "højde": "titan-h3.png",
+   "foto": "titan-f3.jpg",
+   "øst": [
+    -131072,
+    131072
+   ],
+   "nord": [
+    -131072,
+    131072
+   ],
+   "h": [
+    -178.0,
+    594.0
+   ],
+   "px": 1024
+  },
+  "2": {
+   "højde": "titan-h2.png",
+   "foto": "titan-f2.jpg",
+   "øst": [
+    -16384,
+    16384
+   ],
+   "nord": [
+    -16384,
+    16384
+   ],
+   "h": [
+    -68.0,
+    440.0
+   ],
+   "px": 1024
+  },
+  "1": {
+   "højde": "titan-h1.png",
+   "foto": "titan-f1.jpg",
+   "øst": [
+    -4096,
+    4096
+   ],
+   "nord": [
+    -4096,
+    4096
+   ],
+   "h": [
+    -43.0,
+    337.0
+   ],
+   "px": 1024
+  },
+  "0": {
+   "højde": "titan-h0.png",
+   "foto": "titan-f0.jpg",
+   "øst": [
+    -1024,
+    1024
+   ],
+   "nord": [
+    -1024,
+    1024
+   ],
+   "h": [
+    -24.0,
+    310.0
+   ],
+   "px": 1024
+  }
+ },
+ "hav": 0.0,
+ "kant": {
+  "øst": 508.7,
+  "nord": -439.6,
+  "h": 301.56,
+  "blik": 289.3
+ },
+ "strand": {
+  "øst": -508.7,
+  "nord": 439.6,
+  "h": 1.05,
+  "blik": 291.3
+ },
+ "hMaks": 1260.0,
+ "flod": {
+  "ned": 289.3,
+  "ud": 291.3
+ },
+ "kilder": "USGS: Cassinis radar (SAR-mosaikken til og med januar 2015, 351 m pr. punkt). Kløftens dybde efter Poggiali m.fl. 2016 og havbunden efter Mastrogiuseppe m.fl. 2014. Højderne og jordens lysstyrke er tegnet af os."
+}
