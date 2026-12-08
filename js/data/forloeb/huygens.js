@@ -13,7 +13,7 @@ export const SATURNS_ØRER = {
   om: 'hvordan Huygens fandt Saturns ring',
   bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning D (jeres valg 16. november 2026, drejebogen afsnit 1)
-  kernesætning: 'Saturns "ører" er en tynd, flad ring, som vi ser fra skiftende vinkler. Fra kanten forsvinder den næsten. Det så Huygens, og det kan jeg også se.',
+  kernesætning: 'Saturns "ører" er en tynd, flad ring, som vi ser fra skiftende vinkler. Fra kanten forsvinder den næsten. Det så Huygens, og det kan du også se.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {

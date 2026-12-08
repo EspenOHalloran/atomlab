@@ -59,7 +59,7 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 1. **Ét "wow" i det første minut.** Hver del har et øjeblik, hvor noget stort eller uventet sker, før der er læst mere end én linje. Det skrives i planen ved siden af kernesætningen: "Det første wow er: …". **Wow'et poleres i hver PR, der rører 3D** (jeres ønske 3. december 2026: "Generelt må der gerne skrues lidt op for wow i 3D-animationerne"): Sessionen skriver, hvad wow-øjeblikket er, tager skærmbilleder (eller en kort optagelse) før og efter, spørger "ville en 13-årig sige wow?" og forbedrer mindst én gang med lys, glød, partikler, kamerabevægelse eller timing, inden for budgettet i [retning.md](retning.md#ydelse), med `LAV_KVALITET` og `ROLIG`. Effort høj er nok. Xhigh kun til nye shadere, store partikelsystemer og svær fysik, der skal se rigtig ud.
 2. **Belønningen ses, hvor den sker.** Et nyt grundstof, et klaret forløb og en løst gåde fejres i scenen, med lyd og bevægelse, og ikke kun i en liste.
 3. **Noget, man selv finder.** Hver del har mindst én ting, ingen tekst fortæller om, og som man opdager ved at lege.
-4. **Det, man har lært, kan man tage frem igen.** Kernesætningerne fra de forløb, man har taget, samles ét sted ("Det ved jeg nu").
+4. **Det, man har lært, kan man tage frem igen.** Kernesætningerne fra de forløb, man har taget, samles ét sted ("Det ved jeg nu"). Kernesætningen skrives i planen i barnets stemme, men vises i programmet i du-form (jeres ønske 8. december 2026).
 
 ## Sådan bruges den
 - **Før noget nyt bygges:** Gå A, B og C igennem (tjekliste [D](tjeklister/d-ny-del.md)). Bryder planen en regel, så sig det i planen, og få jeres go.

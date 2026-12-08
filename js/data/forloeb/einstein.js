@@ -16,7 +16,7 @@ export const LIGE_HURTIGT = {
   bagefter: 'Bagefter bladrer du selv i bogen.',
   // Kernesætning A (jeres valg 21. november 2026, drejebogen afsnit 1 og 17). Den sidste sætning kom med i E4 (22. november
   // 2026), da alle tre sider med ligningerne var bygget
-  kernesætning: 'Fordi lyset er lige hurtigt for alle, går et ur, der farer af sted, langsommere, og masse er energi (E = mc²). Ti år senere viste Einstein, at tunge ting også får tiden til at gå langsommere, og det skal GPS\'en i min telefon regne med. Jeg har selv læst de tre ligninger på hans egne sider.',
+  kernesætning: 'Fordi lyset er lige hurtigt for alle, går et ur, der farer af sted, langsommere, og masse er energi (E = mc²). Ti år senere viste Einstein, at tunge ting også får tiden til at gå langsommere, og det skal GPS\'en i din telefon regne med. Du har selv læst de tre ligninger på hans egne sider.',
   // Opsamlingen (nr. 16, M8 i docs/plan-mindre-paa-skaermen.md afsnit 3g, faktatjekket i 3h): klodsens kort "Det så du"
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {
@@ -68,7 +68,8 @@ export const LIGE_HURTIGT = {
       // kunne man mærke farten (Einsteins første regel)
       mereSpørg: 'Hvorfor går det ur langsommere?',
       mere: 'Tænk på et lysur: et lysglimt, der hopper op og ned mellem to spejle. Farer uret af sted, løber glimtet set fra perronen på skrå, en længere vej, og lyset kan ikke løbe hurtigere. Så hvert tik tager længere tid, og alle andre ure, der farer med, går lige så langsomt.',
-      ord: ['relativitetsteori'],
+      // "lysur" prikket i mere (brugerens fund 8. december 2026: man kan ikke vide, hvad et lysur er)
+      ord: ['relativitetsteori', 'lysur'],
     },
     {
       id: 'vaegten',

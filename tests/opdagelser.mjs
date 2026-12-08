@@ -239,13 +239,15 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const fejlE = [];
   if (!fl || fl.del !== 'opdagelser' || !forløbI('opdagelser').includes(fl)) fejlE.push('forløbet');
   if (fl?.trin.map((x) => x.id).join() !== 'toget,rundtur,vaegten,gps') fejlE.push('trinene');
+  // Lysuret i rundturens forklaring er prikket (brugerens fund 8. december 2026)
+  if (!fl?.trin[1]?.ord.includes('lysur') || !/lysur/.test(fl?.trin[1]?.mere ?? '')) fejlE.push('lysuret i trin 2');
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.spørg || !x.gør || !x.så) fejlE.push(`${x.id}: teksterne`);
     if ((x.så.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 2) fejlE.push(`${x.id}: Så er over to sætninger`);
     if (x.gæt && (x.gæt.valg.length !== 3 || x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length !== 1 || x.gæt.valg.some((v) => v.tekst.length > 22))) fejlE.push(`${x.id}: gættet`);
     for (const o of x.ord) {
       const ord = ORDBOG.find((y) => y.id === o);
-      if (!ord || !ord.kunI?.split(',').map((y) => y.trim()).includes('.fl-tekst') || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`);
+      if (!ord || (ord.kunI && !ord.kunI.split(',').map((y) => y.trim()).includes('.fl-tekst')) || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så} ${x.mere ?? ''}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`); // (mere: lysuret, 8. december 2026)
     }
   }
   if ((fl?.trin.filter((x) => x.gæt).length ?? 0) !== 3 || fl?.trin[0].gæt) fejlE.push('gæt i de tre sidste trin');
