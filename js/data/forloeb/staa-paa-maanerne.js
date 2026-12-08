@@ -22,6 +22,7 @@
 // shells", tjekket i L4).
 
 import { HVORFOR, HVORFOR_ENCELADUS } from '../maaner/staamaaner.js';
+import { HVORFOR_TITAN } from '../maaner/titan.js';
 
 export const STÅ_PÅ_MÅNERNE = {
   id: 'staa-paa-maanerne',
@@ -134,8 +135,10 @@ export const STÅ_PÅ_MÅNERNE = {
       },
       gør: 'Tryk på den gule ring ved Ligeia Mare, og fald ned gennem disen.',
       så: 'Ved ca. −180 °C er metan flydende. Floden her løber i en kløft, der er flere hundrede meter dyb.',
-      mereSpørg: 'Hvorfor ses jorden først langt nede?',
-      mere: 'Disen er tæt hele vejen ned. Huygens\' kamera kunne først se jorden ca. 30 km oppe.',
+      // Jeres søns spørgsmål ved Titan 8. december 2026 (før: "Hvorfor ses jorden først langt nede?", som "Land med
+      // Huygens" også siger)
+      mereSpørg: HVORFOR_TITAN.liv.spørg,
+      mere: HVORFOR_TITAN.liv.svar,
       ord: ['metan'],
     },
     {
