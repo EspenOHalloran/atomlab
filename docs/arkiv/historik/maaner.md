@@ -1,5 +1,12 @@
 # Historik: Måner
 
+**8. december 2026: L4, Titan** (Opus max, status **prøve**). Turen har nu alle seks trin og tre måner, og "🧍 Stå ved Titans søer ›" ved Titan og i "Land med Huygens" åbner direkte ved Titan.
+- **Stedet:** kanten af kløften Vid Flumina (ca. 300 m dyb), ca. 1 km før floden løber ud i en bugt af havet Ligeia Mare, lagt efter Cassinis radarkort (USGS, 351 m) og de målte dybder (`lav_titan.py`). "🌊 Ned til søen" går ned til stranden ved bugten.
+- **Faldet** (14 s) gennem disen med lag, man falder igennem, og jorden dukker frem ca. 30 km oppe. Disen regnes langs synslinjen. Med "reducer bevægelse" tones der over.
+- **Søen af metan** i landskabets shader: Fresnel, himlen og kysten spejlet (kysten kun på pc), bunden svagt i lavt vand og ringe fra plask og regn. Isklumpen synker (ca. 0,6 m/s), og lupen viser den på bunden. Regnen kun i laboratoriet.
+- **Turen:** trin 5 (hvad er søerne lavet af?) og 6 (hvad sker der med is i søen?), "Det så du" med kernesætning A og opsamlingen for alle tre måner.
+- Detaljer: [kode/maaner-titan.md](../kode/maaner-titan.md), [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md). Det forrige: [historikken](../arkiv/historik/maaner.md).
+
 **7. december 2026: L3, Enceladus** (Opus xhigh, status **prøve**). "Stå på månerne" kan nu rejse mellem Europa og Enceladus (bjælken "Europa" og "Enceladus", og turens trin 3), og "🧍 Stå på Enceladus ›" ved Enceladus åbner direkte dér.
 - **Stedet:** på kanten af Damascus Sulcus, ca. 5 km fra enden mod Saturn (`lav_enceladus.py`). Kl. 10 står Solen på tværs af revnen: den fjerne væg i skygge, fontænerne i modlys.
 - **Himlen:** Saturn 29,3° bred (ca. 56 fuldmåner) ca. 15,5° oppe mod 337° med ringene som en tynd streg, ringenes skygge og svagt ringskær på natsiden. Solen bag Saturn ved ca. kl. 12,7 (2026).
