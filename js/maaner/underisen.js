@@ -36,7 +36,7 @@ import { lavMagnetfelt } from './magnetfelt.js';
 import { lavTavle } from './tavle.js';
 import { lavFlyvetur } from './flyvetur.js';
 import { UNDER_ISEN } from '../data/forloeb/under-isen.js';
-import { KM_PR_ENHED, EUROPA, ENCELADUS, JORDENS_DYBESTE, LAG, LAG_ENCELADUS, lagGrænser, isBundSyd, TAL, SIDE } from '../data/maaner/underisen.js';
+import { KM_PR_ENHED, EUROPA, ENCELADUS, JORDENS_DYBESTE, LAG, LAG_ENCELADUS, lagGrænser, isBundSyd, TAL, SIDE, TEKST_STØRRELSE } from '../data/maaner/underisen.js';
 import { KORT, SELV, kortEfter } from '../data/maaner/tavle.js';
 import { TEKST as FLYV } from '../data/maaner/flyvetur.js';
 
@@ -721,6 +721,7 @@ export default {
         else if (felt.vist) tekst = `<p>Jupiters magnetfelt vipper. ${hav ? 'Med havet bøjer feltlinjerne uden om Europa, og Galileo måler et ekstra felt.' : 'Uden hav går feltlinjerne lige igennem, og Galileo måler intet ekstra felt.'}</p>`;
         else if (fokus === 'enceladus') tekst = modlysNu() > MODLYS_GRÆNSE || modlysKontakt ? '<p>Solen står bag Enceladus. De små iskorn i fontænerne spreder lyset fremad, så de lyser.</p>' : '<p>Drej rundt om Enceladus, til Solen står bag sydpolen. Så lyser fontænerne.</p>';
         else if (snit >= 1) tekst = '<p>Snittet er helt igennem. Træk lupen hen over havet.</p>';
+        else if (fokus === 'begge') tekst = `<p>${TEKST_STØRRELSE}</p>`; // (jeres søns spørgsmål 8. december 2026)
         if (tekst !== sidsteForklaring) { sidsteForklaring = tekst; forklaring(tekst); }
       },
       altid,
@@ -771,8 +772,10 @@ export default {
         },
         enceladusSkærm: () => {
           const c = lærred.getBoundingClientRect();
-          const p = enceladus.gruppe.getWorldPosition(new THREE.Vector3()).project(verden.kamera);
-          return { x: c.left + (p.x * 0.5 + 0.5) * c.width, y: c.top + (-p.y * 0.5 + 0.5) * c.height };
+          const midtN = enceladus.gruppe.getWorldPosition(new THREE.Vector3());
+          const p = midtN.clone().project(verden.kamera);
+          const t = verden.kamera.up.clone().multiplyScalar(RN).add(midtN).project(verden.kamera);
+          return { x: c.left + (p.x * 0.5 + 0.5) * c.width, y: c.top + (-p.y * 0.5 + 0.5) * c.height, r: Math.abs(t.y - p.y) * 0.5 * c.height };
         },
         kameraFrem: () => altid(10),
         flyver: () => Boolean(flyvning),

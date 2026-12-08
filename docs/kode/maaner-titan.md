@@ -16,7 +16,7 @@
 - `js/maaner/isklump.js` (`lavIsklump`): klumpen (20 cm, kantet is), banen (tyngden og luftens modstand, `KLUMP.luft`, farten findes ved halvering, ca. 5 s for 18 m), plasket (dråber, der falder højst ca. 1,7 m/s, og ringene via `vedPlask`), synkningen (`KLUMP.synk`) og lupen (`.maane-lupe`, et lærred med snittet ned i søen, boblerne, dybden og "Isen synker", når den ligger på bunden). Lupens størrelse står også i elementet (rodårsagen med det gamle style.css).
 - `js/maaner/staamaaner.js` (Titan-delene):
   - **Faldet** (`vejNedTitan`, `FLYV_TID_TITAN.ned` 14 s): højden i logaritmer gennem knudepunkterne `TITAN_K` (420 km ved 17 %, 35 km ved 44 %, 1,2 km ved 74 %, glattet monotont), blikket skråt ned i disen (−48° ved 60 km), stejlere, hvor jorden dukker frem (−62° ved 30 km), og op til stedets blik. Landskabet vises under `LANDSKAB_FRA_TITAN` (60 km). Dislagene ses under faldet mellem ca. 2 og 400 km (helt fra 6 til 250 km), ikke med `ROLIG` (der toner faldet over).
-  - **Stranden** (`tilStrand`, `tilKant`, `påStrand`, `vejStrand`, `STRAND_TID` 4,5 s): kameraet går i en bue ud over kløften og ned til stranden (`data.strand`) og op igen. `stedNu` er `'kant'` eller `'strand'`. "↑ Op i kredsløb" fra stranden går først op på kanten.
+  - **Stranden** (`tilStrand`, `tilKant`, `påStrand`, `vejStrand`, `STRAND_TID` 4,5 s): kameraet går i en bue ud over kløften og ned til stranden (`data.strand`) og op igen. **Vejen løftes over landskabet** (`løftLangs`, jeres fund 8. december 2026: den fløj gennem klippen, op til ca. 140 m inde): Kurven måles i 120 punkter mod `jordUnder` (den højeste jord i punktet og 30 m rundt om), midt på mindst `STRAND_FRI` (40 m) over, i enderne øjenhøjden, og løftet glattes over 0,2 af vejen. Testen (`strandVej()`) kræver mindst 1 m hele vejen og 30 m midt på. `stedNu` er `'kant'` eller `'strand'`. "↑ Op i kredsløb" fra stranden går først op på kanten.
   - **Kastet** (`kastVed(x, y)`): et tryk (uden at trække) på søen ved stranden, eller "🧊 Kast en isklump" (ca. 18 m frem). Kun på søen 3-45 m væk og dybere end 0,25 m.
   - Bjælken på Titan: land/op, "🌊 Ned til søen"/"↑ Op på kanten", "🧊 Kast en isklump", månerne, klokken og "Regn (sjælden)" (kun i laboratoriet). Ingen "Saturn ›" og intet navn ved Saturn (den står under horisonten).
   - **Turen** trin 5 `disen` (rejsen, gættet, faldet og skiltene ved søen og floden, `titanPunkt`, `flodPunkt`) og trin 6 `isklump` (ned til stranden, gættet, kastet, mærket "Isen synker" og Så, når klumpen har ligget lidt på bunden).
@@ -36,6 +36,7 @@
 | `kast(x, y)` | Kast en isklump mod skærmpunktet (uden x og y: ca. 18 m frem). Giver true, hvis den blev kastet |
 | `isklump()` | `{ fase ('klar', 'luft', 'synker', 'bund'), under, dybde, plaskT, lupe, synk, klump, buen (s), x, z }` |
 | `regn(til)` | Kontakten "Regn (sjælden)" (uden til: regnens styrke 0-1 nu). Sætter ikke fluebenet i Indstillinger |
+| `strandVej()` | Den laveste højde over landskabet (m) på vejen ned til søen og op igen: `{ ned: { min, midt }, op: { min, midt } }` (midt: s 0,35-0,65) |
 | `skærmPunkt(øst, nord, h)` | Et punkt (m fra lagenes midte, h km over havet) på skærmen |
 | `land()` | Som isverdenen, og `kamH` (kameraets højde over havet, km), `regn`, `dislag` og `spejl` |
 
