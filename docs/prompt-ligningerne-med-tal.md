@@ -1,4 +1,4 @@
-# Prompt: Tallene sat ind i Einsteins ligninger
+# Prompt: Tallene sat ind i Einsteins ligninger, og at bogen fortsætter efter turen
 
 *Skrevet af orkestratoren 8. december 2026 efter jeres ønske: "kan vi her sætte værdierne ind i ligningen, så det bliver endnu mere tydeligt? … noget lækkert, så man ser tallene inde i ligningen og forstår, hvad der sker." Gælder Einsteins bog i Opdagelserne (`js/data/opdagelser/einstein.js`, regnestykket under ligningen, fx "Med 99 % af lysets fart: 0,99 · 0,99 = 0,98 …"). **Venter, til ugegrænsen er nulstillet, og I har sagt go** (jeres ønske 8. december: "tænk godt over det, brug de ressourcer, der skal til"). Model: Opus. Effort: høj. Spor: Videnskabsfolkene.*
 
@@ -28,3 +28,13 @@ Længere nede på siden står allerede "Regn selv: Hvor meget bagud?" (et ur med
 - **Ens udseende i begge:** samme farver for *v/V*, *t* og svaret, samme skrift (bogens serif til ligningerne, i dag er "Regn selv" blandet), og samme måde at gå et trin frem på.
 - **Tjek hele siden igennem** for andre steder, hvor det samme regnes to gange (fx E = mc² og tyngdens tid), og saml dem efter samme princip: ét sted, hvor programmet viser, og højst ét sted, hvor barnet selv regner.
 - **Effort:** høj. Skift til xhigh, hvis animationen af ligningen (bogstaver, der glider over i tal, rødder og brøker, der skifter størrelse) viser sig svær at få pæn på telefon.
+
+## Del 2: Man skal kunne se, at bogen fortsætter (jeres fund 8. december 2026)
+Efter turen "Lige hurtigt for alle" kan man tro, at Einsteins bog er slut, og overse de resterende sider: Beskeden "Udforsk selv: Du kan tage turen … igen med ↻ øverst" ligger oven i bladringen nederst ("‹ 2 / 6 ›"), og selv uden den er bladringen let at overse. Rettes for alle bøgerne i Opdagelserne (fælles kode, ikke kun Einstein):
+
+1. **Beskeder må aldrig dække navigationen.** Beskeden flyttes op over bladringen (eller forsvinder af sig selv efter få sekunder), på alle størrelser. Skriv det som en regel i `docs/stilguide.md` og et tjek i tjekliste D.
+2. **Slutningen af turen peger videre:** Når turen er færdig, siger den sidste tekst, at bogen har flere sider, med en tydelig knap til den næste: "Bladr videre: Side 3, E = mc² ›" (sidens rigtige navn).
+3. **Hver side slutter med "Næste side: <navn> ›"** nederst i selve siden (ikke kun pilene i bjælken), som at vende bladet i en bog. Den sidste side siger "Tilbage til hylden".
+4. **Bladringen bliver tydeligere:** "Side 2 af 6" i ord, større pile, og gerne de næste siders navne som små prikker eller faner, man kan trykke på.
+
+Skærmbilleder før og efter (lige efter turen, på 844×390, 1024×768 og 1920×1080), tjek, at beskeden aldrig dækker bladringen, og at "Næste side" findes på hver side.
