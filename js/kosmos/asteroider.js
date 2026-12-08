@@ -47,10 +47,11 @@ const SAML_S = ROLIG ? 9 : 4.6; // "Saml dem alle"
 const TILBAGE_S = 2;
 const SORTER_S = 2; // sorteringen glider fra 0 til 1
 // "Jupiters takt" i fem dele, der hver står stille til "Næste ›" (jeres fund 7. december 2026: før var det 4 år i sekundet
-// uden stop, og det var kaotisk). Del 0 og 1 går 1½ år i sekundet (en omgang for klippen på 2,6 s), og ved hvert
-// møde holder tiden en pause på TAKT_FRYS. Del 2 og 3: e vokser til TAKT_E på TAKT_S sekunder.
+// uden stop, og det var kaotisk). Del 0 og 1 går et halvt år i sekundet med ▶ og et år med ⏩ (jeres fund 8. december
+// 2026: 1½ år i sekundet var stadig for hurtigt, og barnet må selv vælge farten), og ved hvert møde holder tiden en pause
+// på TAKT_FRYS. Del 2 og 3: e vokser til TAKT_E på TAKT_S sekunder.
 const TAKT_DELE = 5;
-const TAKT_FART = 1.5; // år i sekundet
+const TAKT_FART = [0.5, 1]; // år i sekundet med ▶ og ⏩
 const TAKT_FRYS = 1.2;
 const TAKT_S = [4, 2.4];
 const TAKT_E = [0.05, 0.45, 0.93];
@@ -225,7 +226,7 @@ export default {
       const inde = dyk.aktiv();
       // Måneden står i sit eget felt med fast bredde, så resten ikke flytter sig, når måneden skifter (jeres fund 7. dec.)
       const [måned, rest] = takt.kører && takt.del > 1 ? ['', TEKST.senere]
-        : [månedTekst(dato), inde || (takt.kører && (!takt.løber || takt.frys > 0)) ? TEKST.tidenStår : takt.kører ? TEKST.taktFart : TEKST.tidFrem[hurtig ? 1 : 0]];
+        : [månedTekst(dato), inde || (takt.kører && (!takt.løber || takt.frys > 0)) ? TEKST.tidenStår : takt.kører ? TEKST.taktFart[hurtig ? 1 : 0] : TEKST.tidFrem[hurtig ? 1 : 0]];
       const tekst = `${måned}|${rest}`;
       if (tekst !== datoVist) {
         datoVist = tekst;
@@ -595,7 +596,7 @@ export default {
       }
       takt.t += dt;
       if (n <= 1) {
-        dato += dt * TAKT_FART * (hurtig ? 2 : 1) * ÅR_MS;
+        dato += dt * TAKT_FART[hurtig ? 1 : 0] * ÅR_MS;
         // Del 0 slutter præcis efter én omgang for Jupiter
         const slut = takt.dato0 + P_J * 864e5;
         if (n === 0 && dato >= slut) dato = slut;
@@ -631,7 +632,7 @@ export default {
         else if (n === 1 && takt.møder.length >= 3) { takt.efter += dt; if (takt.efter > 0.6) taktFærdig(); }
       } else if (n === 2 || n === 3) {
         // Banen strækkes (del 2, nogle millioner år på 4 s), og klippen slynges ud (del 3). Klippen går rundt imens.
-        dato += dt * TAKT_FART * ÅR_MS;
+        dato += dt * TAKT_FART[hurtig ? 1 : 0] * ÅR_MS;
         const T = TAKT_S[n - 2];
         takt.e = takt.e0 + (TAKT_E[n - 1] - takt.e0) * glat(Math.min(1, takt.t / T));
         tegnTaktBane();

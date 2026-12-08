@@ -564,11 +564,14 @@ export default {
       const au = auFra(Math.hypot(p.x, p.z));
       return au >= BÆLTE_AU[0] && au <= BÆLTE_AU[1];
     }
-    // Flyver ind mod bæltet, hvor man trykkede (2,8 AU ude i den retning), og toner over til Asteroidebæltet
+    // Flyver ind mod bæltet, hvor man trykkede (2,8 AU ude i den retning), og toner over til Asteroidebæltet. Uden x og y
+    // (knappen "Asteroidebæltet" i "Vælg et sted") flyves mod den side af bæltet, der vender mod kameraet.
     function besøgBæltet(x, y, hop = false) {
       if (flyvning?.slags === 'ind') return;
       lys.stop();
-      const p = bæltePunkt(x, y, new THREE.Vector3()) ?? new THREE.Vector3(0, 0, 1);
+      flyvning = null; // en anden flyvning (fx hjem fra Pluto) afbrydes
+      const p = (x != null && bæltePunkt(x, y, new THREE.Vector3())) || kamera.position.clone().setY(0);
+      if (p.lengthSq() < 1e-12) p.set(0, 0, 1);
       const mål = new THREE.Vector3(p.x, 0, p.z).setLength(afstandVed(2.8, t));
       gem();
       fokus = null;
@@ -630,6 +633,8 @@ export default {
     // Besøg en klode: Alle kloderne (og Solen) har deres egen visning (Merkur fra MP1, Pluto fra MP3)
     function besøg(id, hop = false) {
       if (flyvning?.slags === 'ind') return;
+      // Asteroidebæltet er ingen klode (jeres fund 8. december 2026: knappen i "Vælg et sted" gjorde ingenting herfra)
+      if (id === 'asteroider') { besøgBæltet(null, null, hop); return; }
       lys.stop();
       flyvning = null; // en anden flyvning (fx hjem fra Pluto) afbrydes
       const k = klode(id);

@@ -185,13 +185,19 @@ if (!process.argv.includes('--uden-browser')) {
   // Jupiters takt i fem dele, der hver står stille til "Næste ›" (jeres fund 7. december 2026)
   await f((t, s) => s.sætTid('spil'));
   const næste = () => side.evaluate(() => document.querySelector('#solsystemBjælke .bjælke-næste')?.click());
-  const del1 = await f((t, s) => { t.startTakt(); s.spol(4); const midt = t.takt(); s.spol(5); return { midt, slut: t.takt(), tid: s.tidsknap(), trin: s.trin() }; });
-  tjek('del 1 går langsomt (efter 4 s: klippen 1-2 omgange, Jupiter 0)', del1.midt.omgangeK >= 1 && del1.midt.omgangeK <= 2 && del1.midt.omgangeJ === 0 && del1.midt.løber, JSON.stringify(del1.midt));
+  // Farten (jeres fund 8. december 2026): ▶ et halvt år i sekundet, ⏩ et år, og pillen siger det
+  const del1 = await f((t, s) => {
+    t.startTakt(); const d0 = t.dato(); s.spol(2); const d1 = t.dato(); const pille = document.querySelector('#solsystem .ab-tid')?.textContent;
+    s.sætTid('hurtig'); s.spol(2); const d2 = t.dato(); const pilleH = document.querySelector('#solsystem .ab-tid')?.textContent; s.sætTid('spil');
+    s.spol(4); const midt = t.takt(); s.spol(30); return { år: (d1 - d0) / 31557600000, årH: (d2 - d1) / 31557600000, pille, pilleH, midt, slut: t.takt(), tid: s.tidsknap(), trin: s.trin() };
+  });
+  tjek('takten går et halvt år i sekundet med ▶ og et år med ⏩, og pillen siger farten', Math.abs(del1.år - 1) < 0.1 && Math.abs(del1.årH - 2) < 0.15 && del1.pille?.includes(TEKST.taktFart[0]) && del1.pilleH?.includes(TEKST.taktFart[1]), JSON.stringify([del1.år, del1.årH, del1.pille, del1.pilleH]));
+  tjek('del 1 går langsomt (efter 8 s: klippen 1-2 omgange, Jupiter 0)', del1.midt.omgangeK >= 1 && del1.midt.omgangeK <= 2 && del1.midt.omgangeJ === 0 && del1.midt.løber, JSON.stringify(del1.midt));
   tjek('del 1 står stille efter 3 omgange for klippen og 1 for Jupiter, tiden er sat på pause', del1.slut.omgangeK === 3 && del1.slut.omgangeJ === 1 && !del1.slut.løber && del1.tid === 'pause' && del1.trin?.nr === 0 && del1.trin.ialt === 5, JSON.stringify(del1));
   const bjælke = await side.evaluate(() => [...document.querySelectorAll('#solsystemBjælke button')].map((b) => b.textContent));
   tjek('bjælken har "Næste ›" og ✕, og "Jupiters takt" og "Saml dem alle" er væk imens', bjælke.includes('Næste ›') && bjælke.includes('✕') && !bjælke.some((x) => /takt|Saml/.test(x)), bjælke.join(' | '));
   await næste();
-  const del2 = await f((t, s) => { const start = t.takt(); s.spol(14); return { start, slut: t.takt(), tid: s.tidsknap() }; });
+  const del2 = await f((t, s) => { const start = t.takt(); s.spol(40); return { start, slut: t.takt(), tid: s.tidsknap() }; });
   const mf = (a, c) => Math.abs((((a - c) / GRAD) % 360 + 540) % 360 - 180);
   const m = del2.slut.møder;
   tjek('del 2: tre møder, de samme to steder (under 10°), ca. 180° fra hinanden (Jupiters bane er lidt aflang), og så står den stille', del2.start.del === 1 && m.length === 3 && mf(m[0], m[2]) < 10 && Math.abs(mf(m[0], m[1]) - 180) < 15 && !del2.slut.løber && del2.tid === 'pause', `${m.map((x) => (x / GRAD).toFixed(1)).join(' ')} ${JSON.stringify(del2.start)}`);
