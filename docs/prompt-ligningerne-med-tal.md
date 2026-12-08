@@ -15,7 +15,7 @@ Navngiv chatten "Videnskabsfolkene · Tallene i Einsteins ligninger". Læs CLAUD
 5. τ = **2,8 s**  (svaret lyser op og passer med uret "Fløjet")
 
 - Hvert trin står ca. 1 s, så man kan følge det (ROLIG: alle trin på én gang, uden bevægelse). Man kan trykke sig igennem med "Næste trin ›" eller se det køre.
-- Samme idé i de to andre ligninger på hans sider (E = mc² og den om tyngdens tid), hvis de har et regnestykke.
+- **Det samme ved E = mc² (jeres ønske 8. december 2026: "de samme ændringer ved E = mc² som ved relativitet"):** tallene glider ind i ligningen trin for trin, med de samme farver og den samme opdeling mellem "programmet viser" og "Regn selv". Tyngdens tid (den tredje ligning) får det samme, hvis den har et regnestykke.
 - Tallene afrundes, som teksten gør i dag (0,99² ≈ 0,98), og det står ærligt et sted (fx "afrundet").
 - I samme typografi som bogen (serif, som siden), ikke som en app-knap.
 - Skærmbilleder før og efter på 844×390, 1024×768 og 1920×1080, 5-10 tjek (trinene kommer i rækkefølge, svaret passer med uret, ROLIG), `/faerdig`, PR og merge.
