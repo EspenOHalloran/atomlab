@@ -323,7 +323,7 @@ export const TAL_ENCELADUS = [
 ];
 
 export const SIDE_ENCELADUS = {
-  kort: 'Ved Enceladus\' sydpol er isen revnet i fire lange revner, "tigerstriberne". Op af dem sprøjter fontæner af vanddamp og iskorn fra et hav under isen. Det meste falder ned igen som sne.',
+  kort: 'Ved Enceladus\' sydpol er isen revnet i fire lange revner, "tigerstriberne", og du står ved en af dem, Damascus Sulcus. Op af dem sprøjter fontæner af vanddamp og iskorn fra et hav under isen. Det meste falder ned igen som sne.',
   emner: [emne(HVORFOR_ENCELADUS.skifter), emne(HVORFOR_ENCELADUS.varm), emne(HVORFOR_ENCELADUS.ringe), emne(HVORFOR_ENCELADUS.hop)],
   videre: [gå('solsystem:underisen', 'Under isen: havet under Enceladus'), gå('solsystem:saturn:enceladus', 'Se Enceladus fra rummet')],
   nørd: `<p><b>Himlen:</b> Saturn står ca. 16° over horisonten mod nordnordvest og er 29° bred set herfra, ca. 56 gange så bred som fuldmånen. Den står altid samme sted, for Enceladus vender altid samme side mod Saturn. Solen står lidt syd for ringenes plan (i 2026), og derfor kaster ringene en skygge på Saturn.</p><p><b>Solen bag Saturn:</b> Et døgn på Enceladus varer 1,37 af vores døgn, og i 2026 går Solen bag Saturn i hvert omløb. ${handling(KNAP_ENCELADUS.formørkelse)}</p><p><b>Fontænerne:</b> Cassini fandt over 100 fontæner langs de fire revner. De sprøjter et par hundrede kg vand i sekundet ud i rummet. Det meste falder ned igen som sne, og resten bliver til Saturns tynde E-ring.</p><p><b>Hoppet:</b> Med samme fart som et hop på ca. 45 cm på Jorden kommer du ca. ${Math.round(HOP.højde)} m op og lander efter ca. ${Math.round(HOP.tid)} s (uden luft, med tyngden 0,1135 m/s²). ${handling(KNAP_ENCELADUS.hop)}</p>`,

@@ -621,18 +621,57 @@ export default {
       return v.set((sd.øst - ST.øst) / 1000, (h - land.højde) / 1000 + ØJE_KM, -(sd.nord - ST.nord) / 1000);
     }
     const strandBlik = () => [data.strand.blik, -12];
+    // Landskabets højde (verden, km) under punktet p: den højeste af punktet og fire punkter r km rundt om det, så vejen
+    // heller ikke går tæt forbi en stejl væg
+    function jordUnder(p, r = 0) {
+      let h = -Infinity;
+      for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) h = Math.max(h, land.højdeVed(ST.øst + (p.x + dx) * 1000, ST.nord - (p.z + dz) * 1000));
+      return (h - land.højde) / 1000;
+    }
+    // Vejen løftes, hvor kurven ville gå ind i landskabet (jeres fund 8. december 2026: "Ned til søen" fløj gennem
+    // klippen). Midt på mindst STRAND_FRI over jorden (og over alt inden for STRAND_R), i enderne øjenhøjden. Løftet
+    // glattes over 0,2 af vejen, så kameraet glider op over klippen i stedet for at hoppe.
+    const STRAND_FRI = 0.04, STRAND_R = 0.03, LØFT_N = 120, LØFT_BRED = 0.2;
+    function løftLangs(kurve) {
+      const p = new THREE.Vector3();
+      const behov = new Float64Array(LØFT_N + 1);
+      for (let i = 0; i <= LØFT_N; i++) {
+        const t = i / LØFT_N;
+        kurve(t, p);
+        const kant = glat(klem(Math.min(t, 1 - t) / 0.2));
+        behov[i] = Math.max(0, jordUnder(p, STRAND_R * kant) + ØJE_KM + (STRAND_FRI - ØJE_KM) * kant - p.y);
+      }
+      const løft = new Float64Array(LØFT_N + 1);
+      for (let i = 0; i <= LØFT_N; i++) {
+        let m = 0;
+        for (let j = 0; j <= LØFT_N; j++) {
+          const d = Math.abs(i - j) / LØFT_N;
+          if (d < LØFT_BRED) m = Math.max(m, behov[j] * glat(1 - d / LØFT_BRED));
+        }
+        løft[i] = m;
+      }
+      return (t) => {
+        const x = klem(t) * LØFT_N, i = Math.min(LØFT_N - 1, Math.floor(x)), f = x - i;
+        return løft[i] + (løft[i + 1] - løft[i]) * f;
+      };
+    }
     function vejStrand({ fra, til, b0, b1 }) {
-      // En kubisk kurve: op og ud fra kanten, hen over kløften og ned på stranden bagfra
+      // En kubisk kurve: op og ud fra kanten, hen over kløften og ned på stranden bagfra, løftet over landskabet
       const P0 = fra.clone(), P3 = til.clone();
       const vandret = P3.clone().sub(P0).setY(0);
       const P1 = P0.clone().addScaledVector(vandret, 0.3).add(new THREE.Vector3(0, 0.07, 0));
       const P2 = P3.clone().addScaledVector(vandret, -0.3).add(new THREE.Vector3(0, 0.09, 0));
+      const kurve = (t, ud) => {
+        const m = 1 - t;
+        return ud.set(0, 0, 0).addScaledVector(P0, m * m * m).addScaledVector(P1, 3 * m * m * t).addScaledVector(P2, 3 * m * t * t).addScaledVector(P3, t * t * t);
+      };
+      const løft = løftLangs(kurve);
       const qa = qFra(...b0), qb = qFra(...b1);
       const qv = new THREE.Quaternion();
       const tmp = new THREE.Vector3();
       return (s, pos, q) => {
         const t = blødt(s), m = 1 - t;
-        pos.set(0, 0, 0).addScaledVector(P0, m * m * m).addScaledVector(P1, 3 * m * m * t).addScaledVector(P2, 3 * m * t * t).addScaledVector(P3, t * t * t);
+        kurve(t, pos).y += løft(t);
         // Blikket: fremad langs vejen midt på (lidt nedad), og stedernes blik i enderne
         tmp.set(0, 0, 0).addScaledVector(P0, -3 * m * m).addScaledVector(P1, 3 * m * m - 6 * m * t).addScaledVector(P2, 6 * m * t - 3 * t * t).addScaledVector(P3, 3 * t * t);
         qFra((Math.atan2(tmp.x, -tmp.z) / GRAD + 360) % 360, -16, qv);
@@ -1526,6 +1565,25 @@ export default {
         // Titan (L4): ned til søen og op igen, kast en isklump (mod skærmpunktet eller ca. 14 m frem), isklumpen og lupen,
         // regnen og hvor man står
         tilStrand: () => tilStrand(), tilKant: () => tilKant(),
+        // Vejen ned til søen og op igen: den laveste højde over landskabet (m) undervejs (jeres fund 8. december 2026)
+        strandVej: () => {
+          if (id !== 'titan' || !land) return null;
+          const kant = new THREE.Vector3(0, ØJE_KM, 0), strand = strandPunkt();
+          const ud = {};
+          for (const [navn, vej] of [['ned', vejStrand({ fra: kant, til: strand, b0: startBlik(), b1: strandBlik() })], ['op', vejStrand({ fra: strand, til: kant, b0: strandBlik(), b1: startBlik() })]]) {
+            const p = new THREE.Vector3(), q = new THREE.Quaternion();
+            let min = Infinity, midt = Infinity;
+            for (let i = 0; i <= 400; i++) {
+              const s = i / 400;
+              vej(s, p, q);
+              const over = (p.y - jordUnder(p)) * 1000;
+              min = Math.min(min, over);
+              if (s > 0.35 && s < 0.65) midt = Math.min(midt, over);
+            }
+            ud[navn] = { min, midt };
+          }
+          return ud;
+        },
         kast: (x, y) => kastVed(x, y),
         isklump: () => klumpen?.test() ?? null,
         regn: (til) => { if (til !== undefined) regnKontakt = til; return regnNu; },

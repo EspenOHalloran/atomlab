@@ -1035,4 +1035,33 @@ export const ORDBOG = [
     former: ['metan', 'metanen', 'metans'],
     tekst: 'En gas af carbon og hydrogen (CH₄). Det meste af naturgassen er metan. På Titan er det så koldt (ca. −179 °C), at metan kan være flydende: Det regner med metan, og der er søer af metan og ethan.',
   },
+  // Navnene i "Stå på månerne" (jeres ønske 8. december 2026: navnene skal forklares i programmet). Hvert navn er tjekket
+  // mod IAU's navneliste (planetarynames.wr.usgs.gov, 8. december 2026): Conamara Chaos (Feature 1282, "Rugged part of
+  // western Ireland", keltisk; Europas chaos-områder: "Places associated with Celtic myths"), Damascus Sulcus (14252,
+  // byen i "Tusind og én nat" i Burtons oversættelse; Enceladus: "People and places from Burton's Arabian Nights"),
+  // Vid Flumina (15088, "In Norse mythology, a broad river of the ice-cold poisonous Elivagar system"; Titans flumina:
+  // "Names of mythical or imaginary rivers") og Ligeia Mare (14400, "One of the sirens in Greek mythology"; Titans maria:
+  // "Sea creatures from myth and literature"). De latinske ord efter IAU's ordliste (Descriptor Terms): chaos "broken
+  // terrain", sulcus "furrows and ridges", flumen "channel on Titan that might carry liquid", mare "sea". De fire
+  // tigerstriber: Alexandria, Cairo, Baghdad og Damascus Sulcus (IAU).
+  {
+    id: 'conamara', ord: 'Conamara Chaos',
+    former: ['conamara chaos', 'conamara'],
+    tekst: 'Et område på Europa, hvor isen er brudt op i flager. Det er opkaldt efter Connemara (på irsk Conamara), et vildt og klippefyldt landskab i det vestlige Irland. Den slags steder på Europa har keltiske navne, og "chaos" betyder her opbrudt, rodet jord.',
+  },
+  {
+    id: 'damascus', ord: 'Damascus Sulcus',
+    former: ['damascus sulcus'],
+    tekst: 'En af de fire lange revner ved Enceladus\' sydpol. De hedder Alexandria, Cairo, Baghdad og Damascus (Damaskus) efter byer i eventyrene "Tusind og én nat", som alle navnene på Enceladus kommer fra. "Sulcus" er latin for fure.',
+  },
+  {
+    id: 'vid-flumina', ord: 'Vid Flumina',
+    former: ['vid flumina'],
+    tekst: 'Floderne ved Titans hav Ligeia Mare. Vid er en bred flod i nordisk mytologi, en af de iskolde, giftige floder Élivågar. "Flumina" er latin for floder, og Titans floder er opkaldt efter floder fra myter og fortællinger.',
+  },
+  {
+    id: 'ligeia-mare', ord: 'Ligeia Mare',
+    former: ['ligeia mare'],
+    tekst: 'Titans næststørste hav, mest af flydende metan. Ligeia er en af sirenerne i græsk mytologi, som lokkede sømænd til sig med deres sang. "Mare" er latin for hav, og Titans have er opkaldt efter havvæsner fra myter og bøger.',
+  },
 ];

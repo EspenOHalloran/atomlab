@@ -123,7 +123,7 @@ const HOP_TID = 60; // s: længere end hoppet (ca. 52 s)
   tjek('Titans lag: fire lag (og -lille), stedet passer, under 8 MB, kanten ca. 300 m over havet og stranden lige over havet', Object.keys(dataT.lag).join() === '0,1,2,3' && findesT && bytesT < 8e6 && dataT.sted.bredde === STT.bredde && dataT.sted.længde === STT.længde
     && dataT.kant.øst === STT.øst && dataT.kant.nord === STT.nord && dataT.kant.h > 240 && dataT.kant.h < 340 && dataT.strand.h > 0.3 && dataT.strand.h < 3 && dataT.hav === 0 && dataT.flod.linje.length > 30, `${bytesT} ${findesT}`);
   tjek('KILDER.md har rækken for Titans lag (radarkortet og Poggiali)', /maaner-landskab\/titan[\s\S]*Poggiali[\s\S]*HiSAR/.test(kilder));
-  tjek('Titans side: Kort højst tre sætninger, fire spørgsmål fra HVORFOR_TITAN, regnen og "Ned til søen" i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE_TITAN.kort) <= 3 && SIDE_TITAN.emner.length === 4 && SIDE_TITAN.emner.every((e) => Object.values(HVORFOR_TITAN).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar)))
+  tjek('Titans side: Kort højst tre sætninger, fem spørgsmål fra HVORFOR_TITAN (også "Kan der være liv …?"), regnen og "Ned til søen" i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE_TITAN.kort) <= 3 && SIDE_TITAN.emner.length === 5 && SIDE_TITAN.emner.every((e) => Object.values(HVORFOR_TITAN).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar)))
     && SIDE_TITAN.nørd.includes(KNAP_TITAN.regn) && SIDE_TITAN.nørd.includes(KNAP_TITAN.tilSøen) && TAL_TITAN.length === 4 && /Cassini RADAR/.test(SIDE_TITAN.billeder) && /tegnet af os/.test(SIDE_TITAN.ærligt) && /Huygens/.test(SIDE_TITAN.ærligt) && /2017/.test(SIDE_TITAN.ærligt));
   tjek('knappen "🧍 Stå ved Titans søer" står ved Titan i Saturns side og vælger månen (data-maane)', SATURN_SIDER.titan.videre.some((v) => v.includes('data-gaa="solsystem:staamaaner"') && v.includes('data-maane="titan"') && v.includes('Stå ved Titans søer')));
   tjek('vejen "Stå ved Titans søer" i "Det så du" i "Land med Huygens" vælger Titan', /tekst: 'Stå ved Titans søer', gør: \(\) => gåTil\('solsystem:staamaaner', 'titan'\)/.test(readFileSync(new URL('../js/maaner/landhuygens.js', import.meta.url), 'utf8')));
@@ -296,7 +296,7 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => { t.hop(); return t.måne() === 'titan' && t.tilstand() === 'kredsløb' && t.vist() && t.klar(); }, null, 240000);
   const tk = await f((t) => ({ s: t.scenen(), r: t.ringPå(), k: t.kamera() }));
   const tside = await side.evaluate(() => window.atomlabTest.solsystem.side());
-  tjek('rejsen til Titan: kredsløbet med ringen ved Ligeia Mare, landskabet skjult, og panelet har Titans side', tk.s.ring && tk.r[2] >= 56 && !tk.s.landskab && tside.kort.includes('Ligeia Mare') && tside.tal.includes('Kløften') && tside.emner.length === 4, JSON.stringify([tk, tside.kort]));
+  tjek('rejsen til Titan: kredsløbet med ringen ved Ligeia Mare, landskabet skjult, og panelet har Titans side', tk.s.ring && tk.r[2] >= 56 && !tk.s.landskab && tside.kort.includes('Ligeia Mare') && tside.tal.includes('Kløften') && tside.emner.length === 5, JSON.stringify([tk, tside.kort]));
   // Faldet gennem disen: højden står øverst, lagene af dis ses midt i disen, landskabet ses først langt nede, og man
   // står på kanten af kløften i 1,7 m, ca. 300 m over havet, med Solen ca. 26° oppe (kl. 18)
   await f((t) => t.flyvTil(0.3));
@@ -320,6 +320,10 @@ if (!process.argv.includes('--uden-browser')) {
     && tstyr.some((x) => x.navn === KNAP_TITAN.klokke) && tstyr.some((x) => x.navn === KNAP_TITAN.regn), JSON.stringify([tknap, tstyr]));
   // Ned til søen: kameraet går ned på stranden (ca. 300 m lavere) og ser ud over bugten. Et kast: klumpen flyver i en
   // langsom bue (flere sekunder), plasker og synker, og lupen viser den synke, til den ligger på bunden
+  // Vejen ned til søen og op igen går over landskabet, ikke gennem klippen (jeres fund 8. december 2026): mindst 1 m over
+  // jorden hele vejen (i enderne står man i øjenhøjde) og mindst 30 m midt på
+  const vejS = await f((t) => t.strandVej());
+  tjek('"Ned til søen" og "Op på kanten": kameraet er aldrig inde i landskabet (mindst 1 m over jorden, midt på mindst 30 m)', vejS && ['ned', 'op'].every((n) => vejS[n].min > 1 && vejS[n].midt > 30), JSON.stringify(vejS));
   await f((t) => t.tilStrand());
   await vent((t) => { t.hop(); return t.stillet() && t.sted() === 'strand'; });
   const strand = await f((t) => t.kamera());

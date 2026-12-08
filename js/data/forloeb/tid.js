@@ -25,7 +25,8 @@ export const REJSEN_I_TID = {
       id: 'flyv',
       // Længere end skabelonens ca. 15 ord (Fables drejebog har 22): Opgaven skal stå der, før man gætter. "Du og din
       // tvilling er 13" er det, scenen viser (de to figurer og urene), og stjernen hedder som skiltet og knappen (B20)
-      spørg: 'Du og din tvilling er 13. Du flyver næsten med lysets fart til TRAPPIST-1, 41 lysår væk, og hjem. Hvor gammel er din tvilling?',
+      // (Brugerens ønske 8. december 2026: Det skal være klart, at alderen gælder, når du kommer hjem.)
+      spørg: 'Du og din tvilling er 13. Du flyver næsten med lysets fart til TRAPPIST-1, 41 lysår væk, og hjem igen. Hvor gammel er din tvilling, når du kommer hjem?',
       gæt: {
         // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
         alene: true,

@@ -83,7 +83,19 @@ export const KNAP_TITAN = {
   opKredsløb: '↑ Op i kredsløb',
 };
 
+// Jeres søns spørgsmål ved Titan (8. december 2026): "Hvordan kan der måske være liv, når der er metan?" Fakta: mikrober,
+// der laver metan (metanogener) og lever af den (metanotrofer), lærebogsstof; stoffer med kulstof dannes i disen og
+// falder ned (NASA, Huygens' målinger); vand under isen: Cassinis tyngdemålinger tydede på et hav (Iess m.fl. 2012), men
+// Petricca m.fl. 2025 (Nature 648:556) mener, det er sjap med lommer af vand (NASA/JPL 17. december 2025: "may not have
+// global ocean", ikke alle er enige); liv i flydende metan er en idé (McKay og Smith 2005), ingen har set noget, og
+// hinderne fra 2015 holder nok ikke (fælden i fakta-faelder-liv.md); Dragonfly: NASA "NET July 2028", ankomst 2034, skal
+// undersøge kemien (prebiotic chemistry og habitability), ikke lede efter liv (fælden). Ved mikrober: "levende væsner"
+// er bredt nok (bakterier og arkæer).
 export const HVORFOR_TITAN = {
+  liv: {
+    spørg: 'Kan der være liv, når søerne er metan?',
+    svar: 'Metan er ikke gift for alt liv: På Jorden lever der mikrober (bittesmå levende væsner), som laver metan, og andre, som spiser den. Fra disen falder der stoffer med kulstof ned, den slags livet er bygget af, og under isen er der nok vand, måske et hav (forskerne er uenige). Om noget kan leve i selve metanen, er kun en idé, og NASA\'s drone Dragonfly skal efter planen undersøge kemien fra 2034.',
+  },
   dyb: {
     spørg: 'Hvordan ved vi, hvor dyb søen er?',
     svar: 'I maj 2013 sendte Cassini radarsignaler ned i havet Ligeia Mare. Noget af ekkoet kom fra overfladen og noget fra bunden, for flydende metan er klart for radar. Tiden mellem de to ekkoer viste dybden: op til ca. 160 m.',
@@ -112,7 +124,7 @@ export const TAL_TITAN = [
 const emne = (h) => ({ titel: h.spørg, tekst: `<p>${h.svar}</p>` });
 export const SIDE_TITAN = {
   kort: 'Ved Titans nordpol ligger have og søer af flydende metan. Her løber floden Vid Flumina gennem en dyb kløft ud i havet Ligeia Mare. Der er ca. −180 °C, og luften er tyk og orange af dis.',
-  emner: [emne(HVORFOR_TITAN.dyb), emne(HVORFOR_TITAN.kløft), emne(HVORFOR_TITAN.saturn), emne(HVORFOR_TITAN.regn)],
+  emner: [emne(HVORFOR_TITAN.liv), emne(HVORFOR_TITAN.dyb), emne(HVORFOR_TITAN.kløft), emne(HVORFOR_TITAN.saturn), emne(HVORFOR_TITAN.regn)],
   videre: [gå('solsystem:landhuygens', 'Land med Huygens'), gå('solsystem:saturn:titan', 'Se Titan fra rummet')],
   nørd: `<p><b>Stedet:</b> Kanten af kløften Vid Flumina ca. 74° N og 114° Ø, lige før floden løber ud i en bugt af Ligeia Mare. Bugten er en floddal, der er løbet fuld af metan. Ligeia Mare er Titans næststørste hav, ca. 126.000 km², mest metan og op til ca. 160 m dybt.</p><p><b>Lyset:</b> Ved jorden er lyset ca. 1.000 gange svagere end sollys hos os, som i tusmørke. Disen spreder lyset, så skyggerne er bløde, og Solen ses næsten ikke som en skive, kun som en lysere del af himlen. Solen står her, som den gjorde i 2017 (sommer ved Titans nordpol), og så går den ikke ned. Et døgn på Titan varer ca. 16 af vores døgn.</p><p><b>Isen synker:</b> Flydende metan vejer ca. 0,45 g pr. cm³, og vandis ca. 0,92 g. Isen er altså ca. dobbelt så tung som søen og synker, ca. ${(KLUMP.synk).toFixed(1).replace('.', ',')} m i sekundet for en klump på 20 cm (regnet). ${handling(KNAP_TITAN.tilSøen)}</p><p><b>Regnen:</b> Dråberne kan blive op til ca. 9,5 mm, og de falder ca. 6 gange langsommere end regn hos os, for tyngden er svag (1/7 af Jordens), og luften er ca. 4 gange så tæt. ${handling(KNAP_TITAN.regn)}</p>`,
   billeder: '<p>Kysten, bugten og floden er Cassinis radarbilleder (USGS\' mosaik af radarbillederne fra januar 2015, 351 m pr. punkt). Credit: NASA/JPL-Caltech/ASI (Cassini RADAR), USGS.</p>',
