@@ -1,6 +1,6 @@
 # Prompt: Grafiktrinene (Tablet, Normal, Høj) og jorden tæt på
 
-*Skrevet om af orkestratoren 8. december 2026 efter jeres ønske samme dag: ét trin, der udnytter Tab A11 næsten fuldt, ét til jeres Iris Xe og ét til jeres søns RTX 4060-laptop, og et landskab på Europa, Enceladus og Titan, der ser realistisk ud de første 30-50 m. Jeres go: "ja - go". **Startes, når ugegrænsen er nulstillet** (jeres ønske 8. december). To sessioner, i rækkefølge, hver med Opus. Den første afløser den tidligere prompt til "Høj" (session_01VDmQuAS3YnMg1ji65ZLSHP nåede ikke at lave noget og arkiveres).*
+*Skrevet om af orkestratoren 8. december 2026 efter jeres ønske samme dag: ét trin, der udnytter Tab A11 næsten fuldt, ét til jeres Iris Xe og ét til jeres søns RTX 4060-laptop, og et landskab på Europa, Enceladus og Titan (og Mars: Jezero og Gale), der ser realistisk ud de første 30-50 m. Jeres go: "ja - go". **Startes, når ugegrænsen er nulstillet** (jeres ønske 8. december). To sessioner, i rækkefølge, hver med Opus. Den første afløser den tidligere prompt til "Høj" (session_01VDmQuAS3YnMg1ji65ZLSHP nåede ikke at lave noget og arkiveres).*
 
 ---
 
@@ -35,6 +35,8 @@ Startes, når session 1 er merget, og helst efter jeres tre målinger. Læs drej
 **Det, vi ved, og det, vi laver (ærligt i "Ærligt talt"):**
 - **Titan:** Huygens landede 14. januar 2005 og tog rigtige billeder af jorden: rundede "sten" af is på ca. 10-15 cm og en orange, diset himmel (tjek tallene, `/faktatjek`). Brug dem som forbillede. Det er det tætteste, nogen har set en flade så langt væk.
 - **Europa og Enceladus:** Ingen billeder tættere på end ca. nogle meter pr. punkt. Detaljen tæt på er lavet ud fra, hvad forskerne mener (is, salte, frost, måske isspir), og det skal stå.
+
+**Også Mars (jeres ønske 8. december 2026): Jezero og Gale i Stå på Mars, og andre steder, hvor man står på jorden** (spor Solsystemet, `docs/kode/staa-paa-mars.md`, `docs/erfaringer/staa-paa-mars.md`). Her er der meget mere at gå efter: rovernes egne billeder (Perseverance i Jezero, Curiosity i Gale) viser sten, sand, grus og lagdelt klippe tæt på, og HiRISE-kortene er ca. 25 cm-1 m pr. punkt. Brug dem som forbillede (fri licens fra NASA/JPL). Kan tages som en egen session ("Solsystemet · Jorden tæt på Mars") efter månerne, så Mars' billeder og tests kan måles uændrede før og efter i hver sin PR. Spørg orkestratoren, hvilke andre steder det giver mening (fx Huygens' landingssted).
 
 **Krav:** skærmbilleder før og efter af de første 30-50 m på alle tre måner på Normal og Høj, med lavt sollys og i modlys, ydelsen på Normal må højst stige ca. 2 ms pr. billede (Iris Xe), Tablet-trinet skal have en let udgave, wow-runde med det ærlige svar på "ville en 13-årig sige wow?", `/faktatjek`, `/faerdig`, PR og merge.
 
