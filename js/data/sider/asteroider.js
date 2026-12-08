@@ -146,7 +146,7 @@ export const TEKST = {
   hul31: 'Her går en klippe 3 gange rundt, mens Jupiter går 1',
   // "Jupiters takt" (drejebogens trin 3, B10-B12): fem dele, der hver står stille til "Næste ›" (jeres fund 7. december 2026)
   takt: '🪐 Jupiters takt',
-  taktFart: '1½ år i sekundet',
+  taktFart: ['et halvt år i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 8. december 2026: 1½ år var for hurtigt)
   klippen: (n) => `Klippen: ${n} ${n === 1 ? 'omgang' : 'omgange'}`,
   jupiter: (n) => `Jupiter: ${n} ${n === 1 ? 'omgang' : 'omgange'}`,
   taktDele: [

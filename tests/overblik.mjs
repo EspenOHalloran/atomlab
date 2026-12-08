@@ -134,6 +134,14 @@ if (!process.argv.includes('--uden-browser')) {
   await side.evaluate(() => document.querySelector('#solsystem .sol-klode[data-id="overblik"]').click());
   await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'overblik', null, { timeout: 20000 });
   await side.waitForFunction(() => !window.atomlabTest.solsystem.fænomen().flyver(), null, { timeout: 20000, polling: 200 });
+  // Asteroidebæltet er ingen klode: Knappen i "Vælg et sted" kalder besøg('asteroider') og skal flyve ind og skifte
+  // visning (jeres fund 8. december 2026: knappen gjorde ingenting fra overblikket)
+  await f((t) => t.besøg('asteroider', true));
+  const tilBæltet = await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'asteroider', null, { timeout: 20000 }).then(() => true, () => false);
+  tjek('"Asteroidebæltet" fra overblikket (som knappen i "Vælg et sted"): flyver ind til Asteroidebæltets egen visning', tilBæltet);
+  await side.evaluate(() => document.querySelector('#solsystem .sol-klode[data-id="overblik"]').click());
+  await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'overblik', null, { timeout: 20000 });
+  await side.waitForFunction(() => !window.atomlabTest.solsystem.fænomen().flyver(), null, { timeout: 20000, polling: 200 });
   // Ind til Jorden med datoen
   await f((t) => t.sætDato(Date.UTC(2030, 5, 21, 12)));
   await f((t) => t.sætSkala(1)); // (i den rigtige skala, som efter "Rejs med lyset")
