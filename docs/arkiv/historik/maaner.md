@@ -1,5 +1,11 @@
 # Historik: Måner
 
+**7. december 2026: L3, Enceladus** (Opus xhigh, status **prøve**). "Stå på månerne" kan nu rejse mellem Europa og Enceladus (bjælken "Europa" og "Enceladus", og turens trin 3), og "🧍 Stå på Enceladus ›" ved Enceladus åbner direkte dér.
+- **Stedet:** på kanten af Damascus Sulcus, ca. 5 km fra enden mod Saturn (`lav_enceladus.py`). Kl. 10 står Solen på tværs af revnen: den fjerne væg i skygge, fontænerne i modlys.
+- **Himlen:** Saturn 29,3° bred (ca. 56 fuldmåner) ca. 15,5° oppe mod 337° med ringene som en tynd streg, ringenes skygge og svagt ringskær på natsiden. Solen bag Saturn ved ca. kl. 12,7 (2026).
+- **Fontænerne:** søjler, et gardin og gnister, kraftigst længst fra Saturn (Hedman m.fl. 2013), banetegningen, hoppet (ca. 39 m og 52 s) og trin 3-4.
+- Detaljer: [kode/maaner-staa.md](../kode/maaner-staa.md), [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md). Det forrige: [historikken](../arkiv/historik/maaner.md).
+
 **6.-7. december 2026: L2, landingen og turen på Europa** (Opus xhigh, status **prøve**). "Stå på månerne" åbner i kredsløb: Europa i halvlys med en gul ring over Conamara. Et tryk flyver hele vejen ned uden toning (kloden og landskabet i samme verden, med "reducer bevægelse" en toning), og Jupiter rejser sig over isen til sidst.
 - **Turen trin 1-2:** Gæt Jupiters størrelse og land. Puslespillet: Galileos billede af Conamara fra 1997, tre gule flager trækkes tilbage, og ryggene lyser op. Flagerne er skåret ud af én flage og flyttet af os (står i billedet og i "Ærligt talt"). Begge afvigelser fra drejebogen er godkendt af orkestratoren 7. december 2026 (kan ændres af jer). Slutningen er midlertidig, L4 skriver den for alle tre måner.
 - **Laboratoriet og links:** "↑ Op i kredsløb", "🧩 Puslespillet", "🌑 Solen bag Jupiter", klokken og "Navne". "🧍 Stå på Europa ›" ved Europa og i "Under isen".

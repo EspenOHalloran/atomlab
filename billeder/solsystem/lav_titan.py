@@ -2,7 +2,7 @@
 # kanten af kløften Vid Flumina, lige før floden løber ud i en bugt af havet, og nede ved bugtens bred.
 #
 # Kilden (NASA/JPL/Caltech, Cassini RADAR, via USGS Astrogeology):
-#   Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif: Cassinis radarbilleder til og med januar 2015, 351 m pr.
+#   Titan_SAR_HiSAR_MosaicThru_T104_Jan2015_clon180_128ppd.tif: Cassinis radarbilleder til og med forbiflyvningen T104 (mosaikken er fra januar 2015), 351 m pr.
 #   punkt (128 punkter pr. grad), 46080 × 23040, 8 bit, ukomprimeret i rækker. Ækvidistant cylindrisk om 180° med
 #   længden mod øst (Positive East: søjle 0 er 0° Ø), kuglen 2575 km. Kun de rækker, der skal bruges (69-79° N), hentes
 #   (række r ligger fra byte 184959 + r · 46080, tjekket i filens StripOffsets 7. december 2026).
@@ -523,7 +523,7 @@ fø, fn = øst_nord(SENTER, *bredde_længde(C0, fl[:, 0], fl[:, 1]))
 bp, _, _ = på_floden(HOVED - 2.0)
 bø, bn = øst_nord(SENTER, *bredde_længde(C0, np.array([bp[0]]), np.array([bp[1]])))
 data['flod'] = {'ned': round(NED_KOMPAS, 1), 'ud': round(UD_KOMPAS, 1), 'linje': [[round(float(a), 1), round(float(b), 1)] for a, b in zip(fø, fn)], 'bugt': [round(float(bø[0]), 1), round(float(bn[0]), 1)]}
-data['kilder'] = 'USGS: Cassinis radar (SAR-mosaikken til og med januar 2015, 351 m pr. punkt). Kløftens dybde efter Poggiali m.fl. 2016 og havbunden efter Mastrogiuseppe m.fl. 2014. Højderne og jordens lysstyrke er tegnet af os.'
+data['kilder'] = 'USGS: Cassinis radar (SAR-mosaikken til og med forbiflyvningen T104, januar 2015, 351 m pr. punkt). Kløftens dybde efter Poggiali m.fl. 2016 og havbunden efter Mastrogiuseppe m.fl. 2014. Højderne og jordens lysstyrke er tegnet af os.'
 with open(os.path.join(ud, 'titan.json'), 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 print('titan.json:', data['sted'], data['kant'], data['strand'], flush=True)

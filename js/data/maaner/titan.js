@@ -94,11 +94,11 @@ export const HVORFOR_TITAN = {
   },
   saturn: {
     spørg: 'Hvor er Saturn?',
-    svar: 'Lige under horisonten. Titan vender altid samme side mod Saturn, og Ligeia Mare ligger lige uden for den halvdel. Om dagen kunne du alligevel ikke se Saturn gennem disen.',
+    svar: 'Lige under horisonten. Titan vender altid samme side mod Saturn, og stedet her ligger lige uden for den halvdel. Om dagen kunne du alligevel ikke se Saturn gennem disen.',
   },
   regn: {
     spørg: 'Regner det tit?',
-    svar: 'Nej, men når det regner, kan det regne kraftigt. Ingen har set regnen direkte. I 2010 blev et stort område mørkere efter en storm, og forskerne tror, at metanregn gjorde jorden våd. Slå Regn til i Indstillinger.',
+    svar: 'Nej, det regner sjældent, og ingen har set regnen direkte. Men i 2010 så Cassini en stor storm, og bagefter var et stort område blevet mørkere. Forskerne tror, at metanregn gjorde jorden våd. Slå Regn til i Indstillinger.',
   },
 };
 
@@ -114,8 +114,8 @@ export const SIDE_TITAN = {
   kort: 'Ved Titans nordpol ligger have og søer af flydende metan. Her løber floden Vid Flumina gennem en dyb kløft ud i havet Ligeia Mare. Der er ca. −180 °C, og luften er tyk og orange af dis.',
   emner: [emne(HVORFOR_TITAN.dyb), emne(HVORFOR_TITAN.kløft), emne(HVORFOR_TITAN.saturn), emne(HVORFOR_TITAN.regn)],
   videre: [gå('solsystem:landhuygens', 'Land med Huygens'), gå('solsystem:saturn:titan', 'Se Titan fra rummet')],
-  nørd: `<p><b>Stedet:</b> Kanten af kløften Vid Flumina ca. 74° N og 114° Ø, lige før floden løber ud i en bugt af Ligeia Mare. Bugten er en floddal, der er løbet fuld af metan. Ligeia Mare er Titans næststørste hav, ca. 126.000 km², mest metan og op til ca. 160 m dybt.</p><p><b>Lyset:</b> Ved jorden er lyset ca. 1.000 gange svagere end sollys hos os, som i tusmørke. Disen spreder lyset, så skyggerne er bløde, og Solen ses næsten ikke som en skive, kun som en lysere del af himlen. Solen står her, som den gjorde i 2017 (sommer ved Titans nordpol), og så går den ikke ned. Et døgn på Titan varer ca. 16 af vores døgn.</p><p><b>Isen synker:</b> Flydende metan vejer ca. 0,45 g pr. cm³, og vandis ca. 0,92 g. Isen er altså dobbelt så tung som søen og synker, ca. ${(KLUMP.synk).toFixed(1).replace('.', ',')} m i sekundet for en klump på 20 cm (regnet). ${handling(KNAP_TITAN.tilSøen)}</p><p><b>Regnen:</b> Dråberne kan blive op til ca. 9,5 mm, og de falder ca. 6 gange langsommere end regn hos os, for tyngden er svag (1/7 af Jordens), og luften er ca. 4 gange så tæt. ${handling(KNAP_TITAN.regn)}</p>`,
-  billeder: '<p>Kysten, bugten og floden er Cassinis radarbilleder (USGS\' mosaik af alle radarbilleder til og med januar 2015, 351 m pr. punkt). Credit: NASA/JPL-Caltech/ASI (Cassini RADAR), USGS.</p>',
+  nørd: `<p><b>Stedet:</b> Kanten af kløften Vid Flumina ca. 74° N og 114° Ø, lige før floden løber ud i en bugt af Ligeia Mare. Bugten er en floddal, der er løbet fuld af metan. Ligeia Mare er Titans næststørste hav, ca. 126.000 km², mest metan og op til ca. 160 m dybt.</p><p><b>Lyset:</b> Ved jorden er lyset ca. 1.000 gange svagere end sollys hos os, som i tusmørke. Disen spreder lyset, så skyggerne er bløde, og Solen ses næsten ikke som en skive, kun som en lysere del af himlen. Solen står her, som den gjorde i 2017 (sommer ved Titans nordpol), og så går den ikke ned. Et døgn på Titan varer ca. 16 af vores døgn.</p><p><b>Isen synker:</b> Flydende metan vejer ca. 0,45 g pr. cm³, og vandis ca. 0,92 g. Isen er altså ca. dobbelt så tung som søen og synker, ca. ${(KLUMP.synk).toFixed(1).replace('.', ',')} m i sekundet for en klump på 20 cm (regnet). ${handling(KNAP_TITAN.tilSøen)}</p><p><b>Regnen:</b> Dråberne kan blive op til ca. 9,5 mm, og de falder ca. 6 gange langsommere end regn hos os, for tyngden er svag (1/7 af Jordens), og luften er ca. 4 gange så tæt. ${handling(KNAP_TITAN.regn)}</p>`,
+  billeder: '<p>Kysten, bugten og floden er Cassinis radarbilleder (USGS\' mosaik af radarbillederne fra januar 2015, 351 m pr. punkt). Credit: NASA/JPL-Caltech/ASI (Cassini RADAR), USGS.</p>',
   ærligt: '<p>Kysten, bugten og floden er fra Cassinis radar (351 m pr. punkt), og kløftens dybde er målt. Bakkerne, farverne og lyset er gættet, farverne ud fra Huygens\' målinger ved ækvator, langt fra søerne. Væggenes render og lag, stranden og hvor dyb bugten er, er tegnet af os, og hvor langt man kan se i disen, er et skøn. Solen står, som den gjorde i 2017. Kun Huygens er landet på Titan, i 2005 og ikke her. Regn er sjælden og kun set indirekte.</p>',
 };
 

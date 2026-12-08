@@ -8,7 +8,8 @@ const [navn = 'titan', B = '1280', H = '800', kun = ''] = process.argv.slice(2);
 const UD = billedmappe('maaner') + '/kig';
 mkdirSync(UD, { recursive: true });
 const b = await chromium.launch({ args: ARGS, fuldGrafik: process.env.HURTIG !== '1' });
-const p = await (await b.newContext({ viewport: { width: +B, height: +H } })).newPage();
+// ROLIG=1: som "reducer bevægelse" i styresystemet (ROLIG i scene3d.js)
+const p = await (await b.newContext({ viewport: { width: +B, height: +H }, reducedMotion: process.env.ROLIG === '1' ? 'reduce' : 'no-preference' })).newPage();
 const fejl = [];
 p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });

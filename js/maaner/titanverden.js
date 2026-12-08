@@ -358,16 +358,17 @@ function fragment() {
           if (dl < 1.0) {
             float t = sqrt(1.0 - dl * dl);
             n = normalize(mix(n, normalize(vec3(dd.x, t * 0.9, -dd.y)), vis));
-            // (runde sten: lysest på toppen, mørkere ud mod kanten)
-            rel = mix(rel, (1.05 + 0.35 * a.w) * (0.55 + 0.45 * t), vis * smoothstep(1.0, 0.85, dl));
-          } else stenSk = min(stenSk, mix(1.0, 0.82 + 0.18 * smoothstep(1.0, 1.1, dl), vis));
+            // (runde sten: lysest på toppen, lidt mørkere ud mod kanten. En mørk ring om dem lignede kratere)
+            rel = mix(rel, (1.12 + 0.35 * a.w) * (0.72 + 0.28 * t), vis * smoothstep(1.0, 0.85, dl));
+          } else stenSk = min(stenSk, mix(1.0, 0.9 + 0.1 * smoothstep(1.0, 1.06, dl), vis));
         }
         float korn = stoej(en * 41.0) * 0.6 + stoej(en * 130.0) * 0.4;
         rel *= mix(1.0, 0.86 + 0.28 * korn, naer);
       }
       // Våd jord lige over væsken: mørkere og lidt blank
-      float vaad = 1.0 - smoothstep(0.15, 1.1, vHoej - uHav);
-      rel *= 1.0 - 0.4 * vaad;
+      // (svagere langt væk, hvor en pixel er over ca. 0,3 m, og nettets trekanter gjorde kanten takket)
+      float vaad = (1.0 - smoothstep(0.15, 1.1, vHoej - uHav)) * mix(1.0, 0.5, smoothstep(0.3, 2.0, fod));
+      rel *= 1.0 - 0.32 * vaad;
       ud = jordFarve(rel) * himmelLys(n, ao * stenSk);
       float Fj = 0.04 + 0.4 * pow(1.0 - max(dot(n, V), 0.0), 5.0);
       ud += disLys(reflect(dir, n), vec3(0.0, 1.0, 0.0), 0.0) * Fj * vaad * 0.6;

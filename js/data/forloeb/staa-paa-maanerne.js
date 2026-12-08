@@ -136,7 +136,7 @@ export const STÅ_PÅ_MÅNERNE = {
       så: 'Ved ca. −180 °C er metan flydende. Floden her løber i en kløft, der er flere hundrede meter dyb.',
       mereSpørg: 'Hvorfor ses jorden først langt nede?',
       mere: 'Disen er tæt hele vejen ned. Huygens\' kamera kunne først se jorden ca. 30 km oppe.',
-      ord: [],
+      ord: ['metan'],
     },
     {
       id: 'isklump',
@@ -153,7 +153,7 @@ export const STÅ_PÅ_MÅNERNE = {
       så: 'Den synker. Flydende metan vejer kun ca. halvt så meget som vand, så isen er tungere end søen.',
       mereSpørg: 'Hvorfor flyder isen så på Europa?',
       mere: 'Is vejer ca. 9/10 af vand, så i vand flyder den. Derfor ligger Europas is oven på havet. I metan er isen den tunge.',
-      ord: [],
+      ord: ['metan'],
     },
   ],
 };
