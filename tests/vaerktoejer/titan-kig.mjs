@@ -27,10 +27,12 @@ const trin = JSON.parse(process.env.TRIN ?? '["kredsløb","fald:0.12","fald:0.25
 for (const t of trin) {
   const [hvad, a, v, z] = t.split(':');
   if (hvad === 'fald') { await fm((s) => atomlabTest.solsystem.fænomen().flyvTil(s), +a); await p.waitForTimeout(2500); }
-  if (hvad === 'står') { await fm(() => atomlabTest.solsystem.fænomen().hop()); await vent(() => atomlabTest.solsystem.fænomen().stillet()); await p.waitForTimeout(3000); }
+  if (hvad === 'står') { await fm(() => { const f = atomlabTest.solsystem.fænomen(); if (f.tilstand() === 'kredsløb') f.land1(); }); await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.stillet(); }); await p.waitForTimeout(3000); }
   if (hvad === 'kig') { await fm(([a, v, z]) => atomlabTest.solsystem.fænomen().kig(a, v, z), [+a, +v, +(z ?? 1)]); await p.waitForTimeout(1500); }
   if (hvad === 'klokke') { await fm((k) => atomlabTest.solsystem.fænomen().klokke(k), +a); await p.waitForTimeout(1500); }
-  if (hvad === 'strand') { await fm(() => atomlabTest.solsystem.fænomen().tilStrand?.()); await vent(() => atomlabTest.solsystem.fænomen().stillet()); await p.waitForTimeout(2500); }
+  if (hvad === 'strand') { await fm(() => atomlabTest.solsystem.fænomen().tilStrand()); await p.waitForTimeout(500); await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.stillet(); }); await p.waitForTimeout(2500); }
+  if (hvad === 'kast') { await fm(() => atomlabTest.solsystem.fænomen().kast()); await p.waitForTimeout(+(a ?? 3) * 1000); }
+  if (hvad === 'regn') { await fm(() => atomlabTest.solsystem.fænomen().regn(true)); await p.waitForTimeout(3000); }
   await p.screenshot({ path: `${UD}/${navn}-${t.replace(/[:.]/g, '_')}.png` });
   const k = await fm(() => ({ k: atomlabTest.solsystem.fænomen().kamera(), l: atomlabTest.solsystem.fænomen().land() }));
   console.log(t, `højde ${(k.k.højde / 1000).toFixed(2)} km, eksponering ${k.k.eksponering.toFixed(2)}, kompas ${k.k.kompas.toFixed(0)}, vinkel ${k.k.vinkel.toFixed(0)}`, k.l ? `Solen ${k.l.solHøjde.toFixed(1)}°` : '');

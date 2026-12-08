@@ -320,6 +320,7 @@ def højder_c0(e0, n0):
     a_flod = np.abs(s) - fb  # m fra flodens bred (negativ i floden)
     # Væsken: floden (hvor den findes, t > 0) og havet og bugten
     d = np.minimum(np.where(t > 1000.0, a_flod, 1e9), kyst)
+    sd = np.hypot(e0 - STRAND_C0[0], n0 - STRAND_C0[1])
     # Væggene er ikke glatte: render ned ad væggen (smalle, skarpe kløfter, der skærer sig dybest ind ved kanten, ca. hver
     # 150-250 m langs floden) og brede nicher og fremspring (støj i flodens retninger t og s), så kanten bugter sig
     q = 0.7 * støj(t, s * 0.3 + 5000.0 * np.sign(s), 230.0, 7) + 0.3 * støj(t, s * 0.3 + 7000.0 * np.sign(s), 97.0, 8)
@@ -344,11 +345,12 @@ def højder_c0(e0, n0):
     bakker = bakker * smooth(BRED_B + VÆG_B * 1.1, BRED_B + VÆG_B * 3.5, d)
     h_land = h_land + bakker
     # Stranden, hvor floden løber ud (tegnet): en lav, flad tange på nordsiden
-    sd = np.hypot(e0 - STRAND_C0[0], n0 - STRAND_C0[1])
     tange = TANGE * 2.6 * np.exp(-(sd / 85.0) ** 2) * smooth(-40.0, 20.0, -a_flod)
     # Væsken: bunden falder fra bredden, langsomt nogle steder (lavt vand langs kysten) og hurtigt andre
     hurtig = 0.5 + 0.5 * fbm(e0, n0, 2500.0, 2, 41)
     L_bund = 120.0 + 900.0 * (1 - hurtig) ** 2
+    # Ved stranden (hvor isklumpen kastes, trin 6) falder bunden jævnt: ca. 2-4 m dybt 10-20 m ude
+    L_bund = L_bund + (70.0 - L_bund) * (1 - smooth(150.0, 320.0, sd)) * TANGE
     dyb_hav = np.where(kyst < 0, np.minimum(160.0, 25.0 + 0.004 * np.maximum(-kyst - 3000.0, 0.0)), 0.0)
     D = np.where(a_flod < kyst, 4.0 + 7.0 * np.clip(-a_flod / fb, 0, 1) ** 0.6, 12.0 + dyb_hav + 30.0 * smooth(300, 1500, -kyst))
     h_vand = -D * (1.0 - np.exp(np.minimum(d, 0.0) / L_bund))  # (d < 0 i væsken)
@@ -368,7 +370,7 @@ def højder_c0(e0, n0):
 # Kanten: Fra flodens midte ved KANT_T ud mod nord, til jorden holder op med at stige (klintens kant), og så KANT_TILBAGE
 # m længere ud, så man står lige ved kanten (fra 1,7 m kan man ellers ikke se ned i kløften, erfaringen fra Enceladus).
 # Stranden: ved STRAND_T ud mod nord til det første sted, der er tørt (over 0,6 m), og så STRAND_IND m ind på land.
-KANT_TILBAGE, STRAND_IND = -1.0, 9.0
+KANT_TILBAGE, STRAND_IND = -1.0, 2.5
 
 
 def langs(t, side, fra, til, skridt):

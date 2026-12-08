@@ -56,7 +56,7 @@ const DAG_TIDER = { europa: { spil: 600, hurtig: 100 }, enceladus: { spil: 240, 
 const GRAD = Math.PI / 180;
 const HIMMEL = 250; // enheder: så langt væk må det synlige af månen højst være (kuplen står 500 ude, planeten 300)
 const LANDSKAB_FRA = 900; // km: under denne højde vises landskabet over kloden
-const LANDSKAB_FRA_TITAN = 160; // km: (højere oppe skjuler disen det helt)
+const LANDSKAB_FRA_TITAN = 60; // km: (højere oppe skjuler disen det helt: under 5 % af lyset fra jorden når op)
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
 const KORT_KVALITET = TEST_HURTIG ? '2k' : LAV_KVALITET ? '4k' : '8k';
@@ -593,6 +593,7 @@ export default {
     // Op i kredsløb igen (fra isen eller puslespillet)
     function op1(færdig) {
       if (tilstand === 'pusle' || tilstand === 'pusleOp') { pusleNed(() => op1(færdig)); return; }
+      if (id === 'titan' && tilstand === 'står' && stedNu === 'strand') { tilKant(() => op1(færdig)); return; } // (først op på kanten)
       if (tilstand !== 'står') return;
       stopHop();
       const [kompas, vinkel] = nuBlik();
@@ -619,7 +620,7 @@ export default {
       const h = land.højdeVed(sd.øst, sd.nord);
       return v.set((sd.øst - ST.øst) / 1000, (h - land.højde) / 1000 + ØJE_KM, -(sd.nord - ST.nord) / 1000);
     }
-    const strandBlik = () => [data.strand.blik, -9];
+    const strandBlik = () => [data.strand.blik, -12];
     function vejStrand({ fra, til, b0, b1 }) {
       // En kubisk kurve: op og ud fra kanten, hen over kløften og ned på stranden bagfra
       const P0 = fra.clone(), P3 = til.clone();
@@ -668,7 +669,7 @@ export default {
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.strand);
       visTilstand();
     }
-    // Kast en isklump: mod punktet på søen under skærmpunktet (x, y), eller (uden x og y) ca. 14 m frem
+    // Kast en isklump: mod punktet på søen under skærmpunktet (x, y), eller (uden x og y) ca. 18 m frem
     const stråle = new THREE.Raycaster();
     const plan = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     const ramt = new THREE.Vector3();
@@ -680,7 +681,7 @@ export default {
       if (x === undefined) {
         const [kompas] = nuBlik();
         const a = kompas * GRAD;
-        ramt.set(kamM.x + Math.sin(a) * 0.014, hav, kamM.z - Math.cos(a) * 0.014);
+        ramt.set(kamM.x + Math.sin(a) * 0.018, hav, kamM.z - Math.cos(a) * 0.018);
       } else {
         const c = verden.renderer.domElement.getBoundingClientRect();
         stråle.setFromCamera(new THREE.Vector2(((x - c.left) / c.width) * 2 - 1, -((y - c.top) / c.height) * 2 + 1), kamera);
@@ -690,7 +691,7 @@ export default {
       const afst = Math.hypot(ramt.x - kamM.x, ramt.z - kamM.z) * 1000;
       if (afst < 3 || afst > 45) return false;
       const dyb = data.hav - land.højdeVed(ST.øst + ramt.x * 1000, ST.nord - ramt.z * 1000);
-      if (dyb < 0.4) return false;
+      if (dyb < 0.25) return false;
       fwd.set(0, 0, -1).applyQuaternion(kamera.quaternion);
       const hånd = kamM.clone().addScaledVector(fwd, 0.0004).add(new THREE.Vector3(0, -0.0003, 0));
       klumpen.kast(hånd, ramt, dyb);
@@ -1048,7 +1049,7 @@ export default {
       styring.splice(0, styring.length,
         { tekst: t1, handling: knap1, deaktiv: ingen },
         ...(tit ? [
-          { tekst: stedNu === 'strand' ? KNAP_TITAN.op : KNAP_TITAN.ned, handling: () => (stedNu === 'strand' ? tilKant() : tilStrand()), deaktiv: () => tilstand !== 'står' || Boolean(drej) || Boolean(flyvning) },
+          { tekst: stedNu === 'strand' ? KNAP_TITAN.tilKant : KNAP_TITAN.tilSøen, handling: () => (stedNu === 'strand' ? tilKant() : tilStrand()), deaktiv: () => tilstand !== 'står' || Boolean(drej) || Boolean(flyvning) },
           { tekst: KNAP_TITAN.kast, handling: () => kastVed(), deaktiv: () => tilstand !== 'står' || stedNu !== 'strand' || (klumpen && (klumpen.fase === 'luft' || klumpen.fase === 'synker')) },
         ] : [
           enc

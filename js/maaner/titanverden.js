@@ -281,17 +281,17 @@ function fragment() {
       r.y = max(r.y, 0.002);
       vec3 spejl = disLys(r, vec3(0.0, 1.0, 0.0), 0.0);
       #ifdef SPEJL
-      // Kysten spejlet: følg den spejlede stråle hen over landskabet (2 m til ca. 2 km), og tegn jorden, hvor den rammer
-      if (fod < 6.0) {
+      // Kysten spejlet: følg den spejlede stråle hen over landskabet (2 m til ca. 6,6 km), og tegn jorden, hvor den rammer
+      {
         float t = 2.0, ram = -1.0;
         vec2 rv = vec2(r.x, -r.z);
         for (int i = 0; i < 20; i++) {
           float hG = hoejde(en + rv * t, max(t * 0.02, 1.0));
           if (hG > uHav + r.y * t) { ram = t; break; }
-          t *= 1.42;
+          t *= 1.5;
         }
         if (ram > 0.0) {
-          float t0 = ram / 1.42, t1 = ram;
+          float t0 = ram / 1.5, t1 = ram;
           for (int i = 0; i < 4; i++) {
             float tm = 0.5 * (t0 + t1);
             if (hoejde(en + rv * tm, max(tm * 0.02, 1.0)) > uHav + r.y * tm) t1 = tm; else t0 = tm;
@@ -349,16 +349,17 @@ function fragment() {
           vec2 q = en / str + float(lag) * 17.3;
           vec2 ci = floor(q);
           vec4 a = hash4(ci);
-          if (a.z > mix(0.08, 0.42, plet)) continue;
+          if (a.z > mix(0.05, 0.3, plet)) continue;
           vec2 c0 = ci + 0.3 + 0.4 * a.xy;
           float rr = 0.1 + 0.16 * a.w;
           vec2 dd = (q - c0) * vec2(1.0, 1.0 + 0.5 * a.x);
           float dl = length(dd) / rr;
           if (dl < 1.0) {
             float t = sqrt(1.0 - dl * dl);
-            n = normalize(mix(n, normalize(vec3(dd.x, t * 1.1, -dd.y)), vis));
-            rel = mix(rel, 1.25 + 0.6 * a.w, vis * smoothstep(1.0, 0.8, dl));
-          } else stenSk = min(stenSk, mix(1.0, 0.8 + 0.2 * smoothstep(1.0, 1.12, dl), vis));
+            n = normalize(mix(n, normalize(vec3(dd.x, t * 0.9, -dd.y)), vis));
+            // (runde sten: lysest på toppen, mørkere ud mod kanten)
+            rel = mix(rel, (1.05 + 0.35 * a.w) * (0.55 + 0.45 * t), vis * smoothstep(1.0, 0.85, dl));
+          } else stenSk = min(stenSk, mix(1.0, 0.82 + 0.18 * smoothstep(1.0, 1.1, dl), vis));
         }
         float korn = stoej(en * 41.0) * 0.6 + stoej(en * 130.0) * 0.4;
         rel *= mix(1.0, 0.86 + 0.28 * korn, naer);

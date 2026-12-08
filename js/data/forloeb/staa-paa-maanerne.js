@@ -35,7 +35,7 @@ export const STÅ_PÅ_MÅNERNE = {
   // Opsamlingen (stilguiden B17): siger noget nyt i forhold til "Under isen" (varme kilder, Clipper og Juice) og "Land
   // med Huygens" (regn, floder og søer, Dragonfly)
   opsamling: {
-    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men kæmpeplaneterne ælter dem med tidevandskraft og holder dem varme indeni. Det er derfor, der er hav under isen på Europa og Enceladus.',
+    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men kæmpeplaneterne ælter dem med tidevandskraft, så de er varme nok indeni til et hav under isen på Europa og Enceladus.',
     betydning: 'Før rumsonderne ledte man efter flydende vand på planeter tæt nok på en stjerne. Månerne viste, at tidevand kan holde et hav flydende under isen langt ude i kulden. Så kan der være mange flere have i universet, end man troede.',
   },
   slut: 'Af de tre måner er der kun landet en rumsonde på Titan. Resten er tegnet ud fra billeder fra rumsonder i kredsløb.',
