@@ -27,12 +27,12 @@ const GRAD = Math.PI / 180;
 export const TITAN = { id: 'titan', navn: 'Titan', r: 2574.73, afstand: 1221870, omløb: 15.945421, g: 1.3543, planet: 'saturn', deklination: 26.7 };
 
 // Stedet: lagenes midte (bredde og længde fra titan.json) og kanten (øst og nord i m fra lagenes midte). blik og vinkel:
-// skråt ned i kløften og ned ad floden mod bugten (floden løber mod ca. 293°, kløften ligger mod ca. 203°). klokke 18:
-// Solen står ca. 26° oppe mod vest (278°), så disen er lysest over bugten, og floden spejler den lyse himmel (modlys,
+// ned ad kløften mod bugten (floden løber mod ca. 290°, kløften ligger til venstre). klokke 18: Solen står ca. 26° oppe
+// mod vest (278°), næsten lige frem, så disen er lysest over bugten, og floden i bunden spejler den lyse himmel (modlys,
 // drejebogens afsnit 6).
 export const STED_TITAN = {
   id: 'titan', måne: 'titan', navn: 'Ligeia Mare', bredde: 74.0612, længde: 114.18252, øst: 509.1, nord: -439.6,
-  blik: 252, vinkel: -14, klokke: 18, json: 'titan.json',
+  blik: 282, vinkel: -11, klokke: 18, json: 'titan.json',
 };
 // Kredsløbet: over 40° N, 105° Ø. Kl. 18 står Solen lodret over ca. 27° N, 24° Ø, så Titan er oplyst fra venstre (ca.
 // 66° fra fuld) med en blød grænse til natten, og ringen ved Ligeia ligger ca. 34° fra midten af skiven

@@ -31,10 +31,14 @@ for (const t of trin) {
   if (hvad === 'kig') { await fm(([a, v, z]) => atomlabTest.solsystem.fænomen().kig(a, v, z), [+a, +v, +(z ?? 1)]); await p.waitForTimeout(1500); }
   if (hvad === 'klokke') { await fm((k) => atomlabTest.solsystem.fænomen().klokke(k), +a); await p.waitForTimeout(1500); }
   if (hvad === 'strand') { await fm(() => atomlabTest.solsystem.fænomen().tilStrand()); await p.waitForTimeout(500); await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.stillet(); }); await p.waitForTimeout(2500); }
-  if (hvad === 'kast') { await fm(() => atomlabTest.solsystem.fænomen().kast()); await p.waitForTimeout(+(a ?? 3) * 1000); }
+  if (hvad === 'kast') { console.log('kastet', await fm(() => atomlabTest.solsystem.fænomen().kast())); await p.waitForTimeout(+(a ?? 3) * 1000); }
+  if (hvad === 'vent') { await p.waitForTimeout(+(a ?? 1) * 1000); }
+  // (i fuld grafik går tiden langsomt i testbrowseren: vent på isklumpens fase og tid efter plasket)
+  if (hvad === 'klump') { await vent(([f, pt]) => { const k = atomlabTest.solsystem.fænomen().isklump(); return k && k.fase === f && k.plaskT >= pt; }, [a, +(v ?? 0)]); await p.waitForTimeout(800); }
   if (hvad === 'regn') { await fm(() => atomlabTest.solsystem.fænomen().regn(true)); await p.waitForTimeout(3000); }
   await p.screenshot({ path: `${UD}/${navn}-${t.replace(/[:.]/g, '_')}.png` });
   const k = await fm(() => ({ k: atomlabTest.solsystem.fænomen().kamera(), l: atomlabTest.solsystem.fænomen().land() }));
+  if (hvad === 'kast' || hvad === 'vent') console.log(JSON.stringify(await fm(() => atomlabTest.solsystem.fænomen().isklump())));
   console.log(t, `højde ${(k.k.højde / 1000).toFixed(2)} km, eksponering ${k.k.eksponering.toFixed(2)}, kompas ${k.k.kompas.toFixed(0)}, vinkel ${k.k.vinkel.toFixed(0)}`, k.l ? `Solen ${k.l.solHøjde.toFixed(1)}°` : '');
 }
 console.log(fejl.slice(0, 20).join('\n') || 'ingen fejl i konsollen');

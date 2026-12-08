@@ -11,7 +11,7 @@ import { TITAN, KLUMP } from '../data/maaner/titan.js';
 import { LUFT_GLSL } from './titanverden.js';
 
 const KM = 0.001;
-const DRÅBER = LAV_KVALITET ? 60 : 110;
+const DRÅBER = LAV_KVALITET ? 40 : 70;
 const VINKEL = 38 * Math.PI / 180; // kastets vinkel over vandret
 
 // Klumpen: lys, lidt blålig is i disens lys, og under overfladen svagere og brunere jo dybere (metan er klar, men lidt brun)
@@ -50,7 +50,7 @@ const DRÅBE_VERTEX = /* glsl */ `
   varying float vA;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = clamp(0.004 / max(-mv.z, 1e-5) * uPx, 1.5, 7.0);
+    gl_PointSize = clamp(0.0025 / max(-mv.z, 1e-5) * uPx, 1.0, 4.0);
     vA = liv;
     gl_Position = projectionMatrix * mv;
   }`;
@@ -59,8 +59,9 @@ const DRÅBE_FRAGMENT = /* glsl */ `
   varying float vA;
   void main() {
     float r = length(gl_PointCoord - 0.5) * 2.0;
-    float a = (1.0 - smoothstep(0.5, 1.0, r)) * vA;
-    vec3 c = vec3(0.42, 0.22, 0.085) * uLys * dagslys(vec3(0.0, 1.0, 0.0)) * (1.0 + (1.0 - r));
+    float a = (1.0 - smoothstep(0.4, 1.0, r)) * vA * 0.8;
+    // (dråber af metan: klare, så de spejler disen og er kun lidt lysere end den)
+    vec3 c = vec3(0.30, 0.15, 0.055) * uLys * dagslys(vec3(0.0, 1.0, 0.0)) * (1.0 + 0.6 * (1.0 - r));
     gl_FragColor = vec4(c * a, a);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -182,9 +183,10 @@ export function lavIsklump({ forælder, lu, tekst, vedPlask, vedBund }) {
     lupe.setAttribute('aria-label', `${tekst.lupe}: isklumpen synker ${tekst.dybde(dybde)} ned til bunden`);
     // Dråberne: op og ud fra plasket (2-3,5 m/s op, ud til siden), de falder langsomt (tyngden og luften)
     for (let k = 0; k < DRÅBER; k++) {
-      const a = Math.random() * Math.PI * 2, ud = 0.3 + Math.random() * 1.3;
+      // (en krone: de fleste dråber flyver skråt ud til siden, nogle få lige op)
+      const a = Math.random() * Math.PI * 2, op = Math.random() < 0.2, ud = op ? Math.random() * 0.3 : 0.5 + Math.random() * 1.1;
       dV[k * 3] = Math.cos(a) * ud;
-      dV[k * 3 + 1] = 1.6 + Math.random() * 2.2;
+      dV[k * 3 + 1] = op ? 2.2 + Math.random() * 1.2 : 1.0 + Math.random() * 1.4;
       dV[k * 3 + 2] = Math.sin(a) * ud;
       dPos[k * 3] = mål.x * KM;
       dPos[k * 3 + 1] = mål.y * KM;

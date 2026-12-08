@@ -158,16 +158,16 @@ const DISLAG_FRAGMENT = /* glsl */ `
     float h = uKamH;
     vec3 c = vec3(0.0);
     float a = 0.0;
-    for (int k = 0; k < 16; k++) {
+    for (int k = 0; k < 17; k++) {
       float A = 3.0 * pow(1.35, float(k));
       float s = (A - h) / (abs(mu) > 1e-3 ? mu : (mu < 0.0 ? -1e-3 : 1e-3));
       if (s <= 0.0 || s > 2.5 * A) continue;
       vec3 p = uKamKm + d * s;
-      vec2 q = vec2(p.x, p.z) / (0.9 * A) + float(k) * 7.31;
+      vec2 q = vec2(p.x, p.z) / (0.08 * A) + float(k) * 7.31;
       float n = 0.62 * stoej(q) + 0.28 * stoej(q * 2.7 + 3.1) + 0.1 * stoej(q * 7.3 + 9.0);
       float taet = smoothstep(0.46, 0.8, n) * (1.0 - smoothstep(0.6 * A, 2.5 * A, s)) * smoothstep(0.02 * A, 0.15 * A, s);
-      taet *= smoothstep(330.0, 200.0, A) * 0.42;
-      vec3 f = disLys(d, uOpKam, A) * 1.35;
+      taet *= smoothstep(400.0, 250.0, A) * 0.55;
+      vec3 f = disLys(d, uOpKam, A) * 1.55;
       c += (1.0 - a) * f * taet;
       a += (1.0 - a) * taet;
     }
@@ -238,8 +238,9 @@ function fragment() {
       float t = uPlask.z;
       float front = t * 0.26;
       float x = r - front;
-      float bolge = sin(x * 38.0) * exp(-x * x * 18.0) * exp(-t * 0.25) * uPlask.w / (1.0 + r * 2.0);
-      g += (r > 1e-3 ? dd / r : vec2(0.0)) * bolge * 0.9;
+      // (flere ringe efter hinanden: bølgerne bag fronten)
+      float bolge = sin(x * 34.0) * exp(-x * x * 6.0) * step(x, 0.05) * exp(-t * 0.16) * uPlask.w / (1.0 + r * 1.2);
+      g += (r > 1e-3 ? dd / r : vec2(0.0)) * bolge * 1.6;
     }
     // Regnen: ringe i et gitter af celler, hver med sin egen tid
     if (uRegn > 0.0) {
@@ -456,7 +457,8 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   himmel.frustumCulled = false;
   himmelGruppe.add(himmel);
 
-  // Lagene af dis under faldet: en kugle tæt om kameraet, tegnet sidst og oven i alt
+  // Lagene af dis under faldet: en kugle om kameraet (inden for himlen, men uden for kameraets near, som er op til 40
+  // enheder højt oppe), tegnet sidst og oven i alt
   const kamKm = { value: new THREE.Vector3() };
   const du = { ...lu, uKamH: kamH, uOpKam: opKam, uKamKm: kamKm, uStyrke: { value: 0 } };
   const dislagMat = new THREE.ShaderMaterial({
@@ -464,7 +466,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
     side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: false,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
   });
-  const dislag = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), dislagMat);
+  const dislag = new THREE.Mesh(new THREE.SphereGeometry(450, 48, 24), dislagMat);
   dislag.renderOrder = 30;
   dislag.frustumCulled = false;
   dislag.visible = false;
