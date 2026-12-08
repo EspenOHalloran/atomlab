@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { lokalt } from '../data/maaner/staamaaner.js';
+import { LUFT_GLSL } from './titanverden.js';
 
 const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
 // Pr. måne: kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js), isens lysstyrke (som uIs i isverden.js)
@@ -21,7 +22,66 @@ const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag
 const MÅNE_KLODE = {
   europa: { kortSkala: 1.23 * 2, is: 0.6, kappe: 75 / 1560.8 },
   enceladus: { kortSkala: 2.29, is: 0.82, kappe: 48 / 252.1 },
+  // Titan (L4): Jorden ses aldrig gennem disen herfra, så kloden har intet kort. Kappen er lidt mindre end nettets 130 km.
+  titan: { kortSkala: 1, is: 0.2, kappe: 125 / 2574.73 },
 };
+
+// Titan (L4): kloden set gennem disen. Punktet og normalen regnes i stedets retninger (km), og tågen langs synslinjen
+// fra kameraet er den samme som i landskabet og himlen (LUFT_GLSL i js/maaner/titanverden.js). Fra rummet er hele
+// kloden dis (toppen af disen set udefra, lys på dagsiden, en blød grænse til natten), og ringen ved Ligeia Mare
+// tegnes oven på.
+const TITAN_VERTEX = /* glsl */ `
+  uniform mat4 uTilSted;
+  varying vec3 vP;
+  varying vec3 vSted;
+  varying vec3 vNs;
+  void main() {
+    vP = position;
+    vSted = (uTilSted * vec4(position, 1.0)).xyz;
+    vNs = mat3(uTilSted) * normal;
+    gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+  }`;
+const TITAN_FRAGMENT = /* glsl */ `
+  ${LUFT_GLSL}
+  uniform vec3 uKamKm;     // kameraet (stedets retninger, km)
+  uniform float uKamH;     // kameraets højde over havet (km)
+  uniform vec3 uOpKam;     // lodret op ved kameraet
+  uniform vec3 uSted;      // stedet (Titans retninger)
+  uniform float uRingR, uRingA, uTid;
+  varying vec3 vP;
+  varying vec3 vSted;
+  varying vec3 vNs;
+  float hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+  float stoej3(vec3 p) {
+    vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+               mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }
+  void main() {
+    vec3 p = normalize(vP);
+    vec3 n = normalize(vNs);
+    vec3 dir = normalize(vSted - uKamKm);
+    float L = length(vSted - uKamKm);
+    // Jorden under disen (ses ikke herfra): mørk
+    vec3 jord = vec3(0.05, 0.028, 0.014) * uLys;
+    float T = exp(-disVej(uKamH, 0.0, L));
+    vec3 dis = disFarve(dir, uOpKam, uKamH, n);
+    // Toppen af disen er ikke helt ens: svage bånd efter bredden og lidt pletter (kun set udefra)
+    float baand = 0.94 + 0.06 * sin(asin(clamp(p.z, -1.0, 1.0)) * 9.0) + 0.05 * (stoej3(p * 5.0) - 0.5);
+    dis *= mix(1.0, baand, smoothstep(150.0, 600.0, uKamH));
+    vec3 ud = jord * T + dis * (1.0 - T);
+    // Den gule ring over stedet (pulserer blødt)
+    if (uRingA > 0.0) {
+      float vinkel = acos(clamp(dot(p, uSted), -1.0, 1.0));
+      float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35);
+      float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
+      float puls = 0.75 + 0.25 * sin(uTid * 3.0);
+      ud = mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);
+    }
+    gl_FragColor = vec4(ud, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`;
 
 const VERTEX = /* glsl */ `
   varying vec3 vP;       // punktet i Europas retninger (x mod 0° længde, y mod 90° Ø, z mod nord)
@@ -100,7 +160,9 @@ export function lavMåneklode({ st, R }) {
     uJup: { value: new THREE.Vector4() }, uJupFarve: { value: new THREE.Vector3(1, 0.86, 0.68) },
     uSted: { value: new THREE.Vector3() }, uRingR: { value: 0.05 }, uRingA: { value: 0 }, uTid: { value: 0 }, uIs: { value: MK.is },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, fragmentShader: fragment(st.måne === 'enceladus', MK.kortSkala) });
+  const titan = st.måne === 'titan';
+  if (titan) Object.assign(u, { uTilSted: { value: new THREE.Matrix4() }, uKamKm: { value: new THREE.Vector3() }, uKamH: { value: 1e4 }, uOpKam: { value: new THREE.Vector3(0, 1, 0) }, uLys: { value: 1 } });
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: titan ? TITAN_VERTEX : VERTEX, fragmentShader: titan ? TITAN_FRAGMENT : fragment(st.måne === 'enceladus', MK.kortSkala) });
   mat.extensions = { derivatives: true };
   // Kuglen delt i to net: kappen (trekanterne inden for MK.kappe fra stedet, under landskabet) og resten
   const φ = THREE.MathUtils.degToRad(st.bredde), λ = THREE.MathUtils.degToRad(st.længde);
@@ -144,6 +206,18 @@ export function lavMåneklode({ st, R }) {
     },
     // Kappen under landskabet vises kun, når landskabet ikke vises
     visKappe(til) { if (kappe.visible !== til) kappe.visible = til; },
+    // Titan (L4): de fælles uniforms for disen (uSol og uLys fra titanverden.js), kameraet i stedets retninger (km), dets
+    // højde over havet (km) og lodret op ved det
+    luft(lu, kamKm, kamH, op) {
+      if (!titan) return;
+      u.uSol.value.copy(lu.uSol.value);
+      u.uLys.value = lu.uLys.value;
+      gruppe.updateMatrix();
+      u.uTilSted.value.copy(gruppe.matrix);
+      u.uKamKm.value.copy(kamKm);
+      u.uKamH.value = kamH;
+      u.uOpKam.value.copy(op);
+    },
     // Ringen: vinkelradius (radianer fra stedet), synlighed (0-1) og tiden (til pulsen)
     ring(r, a, tid) {
       u.uRingR.value = r;

@@ -313,9 +313,10 @@ export default {
     let ventVink = 0;
     let trinNu = null; // forløbets trin, mens det kører
     // En knap med data-gaa (fx Christiaan Huygens' bog i Opdagelserne): gaa.js' lytter på hele siden tager den
-    function gåTil(mål) {
+    function gåTil(mål, måne) {
       const b = document.createElement('button');
       b.dataset.gaa = mål;
+      if (måne) b.dataset.maane = måne; // (Stå på månerne: månen, den starter ved)
       b.hidden = true;
       skærm.append(b);
       b.click();
@@ -408,11 +409,9 @@ export default {
       get veje() {
         return [
           { tekst: 'Læs om ham, der fandt Titan', primær: true, gør: () => gåTil('opdagelser:huygens') },
-          // (den samme knap som under "Gå videre" i panelet, så skallen flyver til stedet i Saturns træ)
-          { tekst: 'Se Titan ved Saturn', gør: () => {
-            const knap = skærm.querySelector('.højre-panel [data-gaa="solsystem:saturn:titan-ir"]');
-            if (knap) knap.click(); else ctx.vælgFænomen('saturn');
-          } },
+          // Stå ved Titans søer (spor Måner L4, drejebogens afsnit 12: links begge veje): en knap med data-maane="titan",
+          // så Stå på månerne starter ved Titan
+          { tekst: 'Stå ved Titans søer', gør: () => gåTil('solsystem:staamaaner', 'titan') },
           { tekst: 'Leg frit', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; visFoto(nedtur.stille); } }) },
           fremgang.forløbTaget(UNDER_ISEN.id)
             ? { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) }

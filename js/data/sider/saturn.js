@@ -160,7 +160,7 @@ export const SIDER = {
         tekst: `<p>Ja. Sonden Huygens landede på Titan 14. januar 2005. Den havde fløjet med Cassini hele vejen til Saturn. ${gå('solsystem:landhuygens', 'Land med Huygens')}</p>`, // (spor Måner, M5b)
       },
     ],
-    videre: [sted('rhea', 'Rhea'), sted('maaner', 'Alle månerne')],
+    videre: [sted('rhea', 'Rhea'), sted('maaner', 'Alle månerne'), '<button class="side-knap" data-gaa="solsystem:staamaaner" data-maane="titan">🧍 Stå ved Titans søer ›</button>'], // (spor Måner L4: data-maane vælger månen i Stå på månerne, drejebogens afsnit 18, svar 2)
     billeder: '<p>Titans overflade er Cassinis kort i nær-infrarødt lys, hvor man kan se gennem disen (PIA19658).</p>',
     ærligt: '<p>"Under disen" viser Titan, som et kamera med infrarødt lys ser den. Med øjnene ser man kun den orange dis.</p>' + MÅNE_ÆRLIGT,
   },
