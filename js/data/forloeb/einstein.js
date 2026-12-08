@@ -68,7 +68,8 @@ export const LIGE_HURTIGT = {
       // kunne man mærke farten (Einsteins første regel)
       mereSpørg: 'Hvorfor går det ur langsommere?',
       mere: 'Tænk på et lysur: et lysglimt, der hopper op og ned mellem to spejle. Farer uret af sted, løber glimtet set fra perronen på skrå, en længere vej, og lyset kan ikke løbe hurtigere. Så hvert tik tager længere tid, og alle andre ure, der farer med, går lige så langsomt.',
-      ord: ['relativitetsteori'],
+      // "lysur" prikket i mere (brugerens fund 8. december 2026: man kan ikke vide, hvad et lysur er)
+      ord: ['relativitetsteori', 'lysur'],
     },
     {
       id: 'vaegten',

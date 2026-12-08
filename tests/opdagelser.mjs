@@ -239,6 +239,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const fejlE = [];
   if (!fl || fl.del !== 'opdagelser' || !forløbI('opdagelser').includes(fl)) fejlE.push('forløbet');
   if (fl?.trin.map((x) => x.id).join() !== 'toget,rundtur,vaegten,gps') fejlE.push('trinene');
+  // Lysuret i rundturens forklaring er prikket (brugerens fund 8. december 2026)
+  if (!fl?.trin[1]?.ord.includes('lysur') || !/lysur/.test(fl?.trin[1]?.mere ?? '')) fejlE.push('lysuret i trin 2');
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.spørg || !x.gør || !x.så) fejlE.push(`${x.id}: teksterne`);
     if ((x.så.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 2) fejlE.push(`${x.id}: Så er over to sætninger`);
