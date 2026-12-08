@@ -7,3 +7,4 @@
 - [ ] Ændres et tempo eller en hastighed: find alt med en flyvetid, en tidsgrænse eller en "Vis mig", og tjek det igen.
 - [ ] "Vis mig" og andre automatiske handlinger vælger kun ting, som brugeren ikke allerede er i gang med (fx en kerne, der flyver).
 - [ ] Et guidetrin, der venter på noget, kan ikke gå i stå: Tjek, hvad der sker, hvis det, ringen peger på, forsvinder (et tryk ved siden af, en kerne, der smelter sammen af sig selv).
+- [ ] Objekter, der flettes (`{ ...A, ...B }`), eller felter i den samme JSON har forskellige nøgler, medmindre den ene med vilje skal vinde. Tjek fx i testen, at bjælkens knapper er forskellige (Stå på månerne L3 og L4, se [rodårsagerne](../erfaringer/rodaarsager.md)).
