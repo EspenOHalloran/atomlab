@@ -315,7 +315,8 @@ if (!process.argv.includes('--uden-browser')) {
   await side.screenshot({ path: `${UD}/staa-titan.png` });
   const tknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
   const tstyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
-  tjek('knapperne ved Titan: op i kredsløb, "Ned til søen", "Kast en isklump", Europa, Enceladus og Titan, klokken og "Regn (sjælden)"', [KNAP.op, KNAP_TITAN.tilSøen, KNAP_TITAN.kast, 'Europa', 'Enceladus', 'Titan'].every((x) => tknap.includes(x)) && !tknap.includes(KNAP.pusle) && !tknap.includes(KNAP.formørkelse)
+  // (ingen tekst to gange: KNAP_TITAN flettes oven i KNAP, og en nøgle med samme navn gav engang to "↑ Op på kanten")
+  tjek('knapperne ved Titan: op i kredsløb, "Ned til søen", "Kast en isklump", Europa, Enceladus og Titan, klokken og "Regn (sjælden)", og ingen knap to gange', [KNAP.op, KNAP_TITAN.tilSøen, KNAP_TITAN.kast, 'Europa', 'Enceladus', 'Titan'].every((x) => tknap.includes(x)) && !tknap.includes(KNAP.pusle) && !tknap.includes(KNAP.formørkelse) && new Set(tknap).size === tknap.length
     && tstyr.some((x) => x.navn === KNAP_TITAN.klokke) && tstyr.some((x) => x.navn === KNAP_TITAN.regn), JSON.stringify([tknap, tstyr]));
   // Ned til søen: kameraet går ned på stranden (ca. 300 m lavere) og ser ud over bugten. Et kast: klumpen flyver i en
   // langsom bue (flere sekunder), plasker og synker, og lupen viser den synke, til den ligger på bunden
