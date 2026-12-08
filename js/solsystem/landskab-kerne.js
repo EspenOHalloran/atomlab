@@ -218,9 +218,9 @@ export function lavStykker(retninger, ringe, maks) {
 // Motoren til ét landskab. R: klodens radius (m). bred: Solens bredde i tangens (til skyggernes kant). maks: så langt
 // ud går nettet (m). hMaks(): den højeste højde i landskabet (m), så strålen mod Solen kan stoppe. net: [retninger,
 // ringe] (standard som Mars). skyggeStr: skyggekortenes størrelse pr. lag. kant: skyggekortene som afstand til kanten
-// (se skyggeFragment, månerne).
+// (se skyggeFragment, månerne). skygger: false regner ingen skyggekort, kun AO (Titan, L4: lyset er diffust).
 // Giver uniforms (u) til overfladens materiale og det, der skal til for at lægge lag, regne skygger og tegne nettet.
-export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false }) {
+export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true }) {
   const [retninger, ringe] = net ?? (TEST_HURTIG ? [256, 300] : LAV_KVALITET ? [640, 640] : [1024, 900]);
   const stykker = lavStykker(retninger, ringe, maks);
   const tom = new THREE.DataTexture(new Uint8Array([128, 0, 0, 255]), 1, 1);
@@ -339,7 +339,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   const højdeVedSted = () => højdeVed(u.uSted.value.x, u.uSted.value.y);
 
   // ---------- Skyggekortene ----------
-  const str = skyggeStr ?? (TEST_HURTIG ? [256, 256, 256, 256] : LAV_KVALITET ? [1024, 512, 1024, 512] : [1024, 1024, 1024, 1024]);
+  const str = !skygger ? [1, 1, 1, 1] : skyggeStr ?? (TEST_HURTIG ? [256, 256, 256, 256] : LAV_KVALITET ? [1024, 512, 1024, 512] : [1024, 1024, 1024, 1024]);
   const lavMål = (n) => new THREE.WebGLRenderTarget(n, n, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false });
   // To kort pr. lag (G1 trin 3, del 3): Skyggerne regnes i det ene, mens det andet vises, og de byttes, når laget er
   // regnet færdigt (i strimler, se regnTrin).
@@ -349,7 +349,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   // regnes skyggerne igen hele tiden. Det kostede ca. en tredjedel ekstra pr. billede, når Solen står lavt. På tablet
   // regnes de da i halv opløsning (en fjerdedel af prisen, lidt blødere kanter), og når Solen har stået stille i
   // SKARP_EFTER billeder, regnes de skarpt igen.
-  const grovMål = LAV_KVALITET ? str.map((n) => lavPar(n / 2)) : null;
+  const grovMål = LAV_KVALITET && skygger ? str.map((n) => lavPar(n / 2)) : null;
   const GROV_INDEN = 60; // billeder: flytter Solen sig igen inden da, efter skyggerne sidst blev regnet færdig, bliver de grove
   const SKARP_EFTER = 20; // billeder uden at Solen flytter sig, før de grove skygger regnes skarpt igen
   // Skyggerne i strimler (G1 trin 3, del 3, jeres valg 14. november 2026): Et helt lag i ét billede kostede 50-90 ms
@@ -399,6 +399,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   let billederSiden = Infinity; // billeder, siden en runde med skygger startede eller blev færdig
   let heleLag = false; // et nyt sted: hele lag ad gangen (det sker under tonen, og skyggerne skal passe med det samme)
   function nyeSkygger(g = false, hele = false) {
+    if (!skygger) return;
     skyggeKø = [3, 2, 1, 0];
     heleLag = hele;
     igang = null; // (en halvt regnet runde smides væk: dens kort vises ikke)

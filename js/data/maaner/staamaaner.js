@@ -14,6 +14,7 @@
 // står Solen lidt højere ved sydpolen end ved nordpolen, og ringene kaster deres skygge på Saturns nordlige halvkugle.
 
 import { gå, handling, kontakt } from '../../sideknap.js';
+import { TITAN, STED_TITAN, KREDSLØB_TITAN, KNAP_TITAN, TEKST_TITAN, SIDE_TITAN, TAL_TITAN, REJSE_TITAN } from './titan.js';
 
 const GRAD = Math.PI / 180;
 
@@ -31,6 +32,8 @@ export const SATURN = PLANETER.saturn;
 export const MÅNER = {
   europa: { id: 'europa', navn: 'Europa', r: 1560.8, afstand: 671100, omløb: 3.551181, g: 1.315, planet: 'jupiter', deklination: 0 },
   enceladus: { id: 'enceladus', navn: 'Enceladus', r: 252.1, afstand: 238400, omløb: 1.370218, g: 0.1135, planet: 'saturn', deklination: -8.8, e: 0.0047 },
+  // Titan (L4): Solen som i 2017 (nordlig sommer, js/data/maaner/titan.js)
+  titan: TITAN,
 };
 export const EUROPA = MÅNER.europa;
 export const ENCELADUS = MÅNER.enceladus;
@@ -55,6 +58,8 @@ export const SOL_DEKLINATION = EUROPA.deklination;
 export const STEDER = {
   europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -446, nord: 140, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
   enceladus: { id: 'enceladus', måne: 'enceladus', navn: 'Damascus Sulcus', bredde: -73.1627, længde: 21.9212, øst: 0, nord: 0, blik: 350, vinkel: 2, klokke: 10, json: 'enceladus.json' },
+  // Titan (L4): kanten af kløften Vid Flumina ved havet Ligeia Mare (js/data/maaner/titan.js)
+  titan: STED_TITAN,
 };
 export const månenAf = (st) => MÅNER[st.måne];
 export const planetenAf = (st) => PLANETER[MÅNER[st.måne].planet];
@@ -142,7 +147,7 @@ export const klokken = (t) => `${String(Math.floor(t)).padStart(2, '0')}:${Strin
 export const KREDSLØB = { bredde: 30, længde: 94 };
 // Enceladus (L3): kameraet står over Saturns side af månen (35° S, 15° Ø), så Saturn står bag det, og stedet ved
 // sydpolen ses ca. 38° fra midten i lys fra siden. KREDSLØB_PÅ giver punktet for hver måne.
-export const KREDSLØB_PÅ = { europa: KREDSLØB, enceladus: { bredde: -35, længde: 15 } };
+export const KREDSLØB_PÅ = { europa: KREDSLØB, enceladus: { bredde: -35, længde: 15 }, titan: KREDSLØB_TITAN };
 // Landingen: hele flyvningen fra kredsløb til øjenhøjde (sekunder), og op igen
 export const FLYV_TID = { ned: 10, op: 5, pusle: 2.2 };
 
@@ -289,7 +294,7 @@ export const KNAP_ENCELADUS = {
   hop: '⤒ Hop',
   fontæner: 'Fontæner',
 };
-export const MÅNE_KNAP = { europa: 'Europa', enceladus: 'Enceladus' };
+export const MÅNE_KNAP = { europa: 'Europa', enceladus: 'Enceladus', titan: 'Titan' };
 
 export const HVORFOR_ENCELADUS = {
   skifter: {
@@ -354,12 +359,14 @@ export const BANE_TEKST = {
 export const REJSE = {
   enceladus: 'Vi flyver til Saturns måne Enceladus …',
   europa: 'Vi flyver til Jupiters måne Europa …',
+  titan: REJSE_TITAN,
 };
 
 // Én samling pr. måne (bruges af js/maaner/staamaaner.js)
 export const PÅ_MÅNEN = {
   europa: { knap: KNAP, tekst: TEKST, side: SIDE, tal: TAL, undertitel: 'Land på isen på Europa med Jupiter på himlen' },
   enceladus: { knap: { ...KNAP, ...KNAP_ENCELADUS }, tekst: TEKST_ENCELADUS, side: SIDE_ENCELADUS, tal: TAL_ENCELADUS, undertitel: 'Stå ved fontænerne på Enceladus med Saturn på himlen' },
+  titan: { knap: { ...KNAP, ...KNAP_TITAN }, tekst: { ...TEKST, ...TEKST_TITAN }, side: SIDE_TITAN, tal: TAL_TITAN, undertitel: 'Fald ned gennem disen til et hav af metan på Titan' },
 };
 
 export { kontakt };

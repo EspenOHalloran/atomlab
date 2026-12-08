@@ -3587,6 +3587,12 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-bane.foldet .maane-bane-fold { margin: 0; }
 @media (max-height: 500px) { #solsystem .maane-bane { width: 132px; padding: 4px 6px 3px; } #solsystem .maane-bane figcaption { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { #solsystem .maane-maaler i { transition: none; } }
+/* Stå på månerne, Titan (spor Måner L4): lupen med snittet ned i søen, nederst til venstre over fortælleren */
+#solsystem .maane-lupe { position: absolute; left: 10px; bottom: 120px; z-index: 2; width: 150px; max-width: 170px; margin: 0; pointer-events: none; text-align: center; }
+#solsystem .maane-lupe[hidden] { display: none; }
+#solsystem .maane-lupe canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 233, 168, 0.85), 0 6px 22px rgba(0, 0, 0, 0.55); }
+#solsystem .maane-lupe figcaption { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 8px; background: rgba(8, 12, 28, 0.78); color: var(--tekst); font-size: 12px; font-weight: 700; }
+@media (max-height: 500px), (max-width: 560px) { #solsystem .maane-lupe { width: 120px; bottom: 96px; } }
 #solsystem .lh-taeller { margin: 0; color: var(--svag); font-size: 14px; }
 #solsystem .lh-taeller strong { color: var(--tekst); font-size: 20px; font-variant-numeric: tabular-nums; }
 #solsystem .lh-strimmel { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; width: min(400px, 100%); }

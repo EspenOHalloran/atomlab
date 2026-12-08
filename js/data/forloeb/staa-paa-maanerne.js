@@ -14,6 +14,13 @@
 // "forskerne tror"), revnen over 100 grader varmere end isen omkring, men under frysepunktet (NASA PIA12082), og at
 // tidevandet ælter månerne og holder havene flydende (NASA).
 
+// L4 (Titan, 8. december 2026): trin 5-6, kernesætning A og opsamlingen for hele turen (drejebogens afsnit 1 og 5).
+// Fakta: metan er flydende ved ca. −180 °C (Fulchignoni m.fl. 2005), kløfterne flere hundrede meter dybe (240-570 m,
+// Poggiali m.fl. 2016), Huygens' kamera så først jorden ca. 30 km oppe (ESA), flydende metan ca. 0,45 g/cm³ og vandis ca.
+// 0,92 (NIST og Wikipedia "Ice"), is ca. 9/10 af vand, kun Huygens er landet (2005, Titan), og at tidevandet holder
+// havene flydende under isen langt fra Solen (NASA "Ocean Worlds": "tidal heating", "liquid water oceans beneath icy
+// shells", tjekket i L4).
+
 import { HVORFOR, HVORFOR_ENCELADUS } from '../maaner/staamaaner.js';
 
 export const STÅ_PÅ_MÅNERNE = {
@@ -22,21 +29,22 @@ export const STÅ_PÅ_MÅNERNE = {
   fænomen: 'staamaaner', // fænomenet i Solsystemet, der viser turen (js/faenomenskaerm.js vælger det)
   titel: 'Stå på månerne',
   // Introduktionen i trin 1 (første gang): "En tur i N trin om …" (plan-b20-ture.md afsnit 1)
-  om: 'at lande på Jupiters måne Europa og Saturns måne Enceladus',
-  // Midlertidig (L3): Europa og Enceladus. L4 skriver kernesætning A for hele turen (drejebogens afsnit 1).
-  kernesætning: 'På Europa ligger havet langt under isen, som er brudt op i flager. På Enceladus sprøjter det op gennem revner i isen.',
+  om: 'at stå på tre måner: Jupiters måne Europa og Saturns måner Enceladus og Titan',
+  // Kernesætning A (drejebogens afsnit 1, valgt af orkestratoren 6. december 2026)
+  kernesætning: 'På Europa ligger havet langt under isen, på Enceladus sprøjter det op gennem revner, og på Titan ligger der søer på overfladen, men af flydende metan.',
   // Opsamlingen (stilguiden B17): siger noget nyt i forhold til "Under isen" (varme kilder, Clipper og Juice) og "Land
-  // med Huygens" (regn, floder og søer, Dragonfly). Midlertidig (L3), L4 skriver den for alle tre måner.
+  // med Huygens" (regn, floder og søer, Dragonfly)
   opsamling: {
-    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men Jupiter og Saturn ælter dem med deres tyngde og holder dem varme indeni, så der kan være et hav under isen.',
-    betydning: 'Man har længe ledt efter vand og liv på planeter i den rigtige afstand fra deres stjerne, hvor havene ikke fryser. Europa viser, at tidevand kan holde et hav flydende under isen langt ude i kulden. Så kan der være mange flere have i universet, end man troede.',
+    hvorfor: 'Så langt fra Solen burde månerne være frosset helt igennem. Men kæmpeplaneterne ælter dem med tidevandskraft og holder dem varme indeni. Det er derfor, der er hav under isen på Europa og Enceladus.',
+    betydning: 'Før rumsonderne ledte man efter flydende vand på planeter tæt nok på en stjerne. Månerne viste, at tidevand kan holde et hav flydende under isen langt ude i kulden. Så kan der være mange flere have i universet, end man troede.',
   },
-  slut: 'Ingen har stået på Europa eller Enceladus. Det, du så, er tegnet ud fra billeder fra rumsonderne Galileo og Cassini.',
+  slut: 'Af de tre måner er der kun landet en rumsonde på Titan. Resten er tegnet ud fra billeder fra rumsonder i kredsløb.',
   // Vinkene (stilguiden B5), kun mens trinet venter
   vink: {
     land: 'Tryk på den gule ring.',
     pusle: 'Træk en gul flage hen til den stiplede kant.',
     banen: 'Tryk ⏩ ved den gule ring nederst til højre.',
+    isklump: 'Tryk på søen foran dig.',
   },
   trin: [
     {
@@ -110,6 +118,41 @@ export const STÅ_PÅ_MÅNERNE = {
       så: 'Længst fra Saturn er fontænerne flere gange kraftigere. Forskerne tror, at Saturns tidevandskraft åbner revnerne lidt dér.',
       mereSpørg: 'Hvordan kan Saturn åbne en revne?',
       mere: 'Banen er ikke helt rund, så Saturn strækker månen lidt forskelligt hele vejen rundt, og isen bøjer. Det ælter også månen og holder havet flydende.',
+      ord: [],
+    },
+    {
+      id: 'disen',
+      // Titan fra kredsløb: en glat, orange kugle med den gule ring ved Ligeia Mare. Søerne ses ikke gennem disen, så
+      // svaret ses ikke, mens man gætter.
+      spørg: 'Titan har tyk luft og store søer ved nordpolen. Hvad tror du, søerne er lavet af?',
+      gæt: {
+        valg: [
+          { tekst: 'Vand', svar: 'Vand er frosset til is her.' },
+          { tekst: 'Lava', svar: 'Nej, det er alt for koldt.' },
+          { tekst: 'Flydende metan', svar: 'Ja.' },
+        ],
+      },
+      gør: 'Tryk på den gule ring ved Ligeia Mare, og fald ned gennem disen.',
+      så: 'Ved ca. −180 °C er metan flydende. Floden her løber i en kløft, der er flere hundrede meter dyb.',
+      mereSpørg: 'Hvorfor ses jorden først langt nede?',
+      mere: 'Disen er tæt hele vejen ned. Huygens\' kamera kunne først se jorden ca. 30 km oppe.',
+      ord: [],
+    },
+    {
+      id: 'isklump',
+      // Nede ved bugtens bred. Søen ligger foran, og et tryk på den kaster en isklump. Lupen viser den synke.
+      spørg: 'På Jorden flyder is på vand. Hvad tror du, der sker med en klump is i Titans sø?',
+      gæt: {
+        valg: [
+          { tekst: 'Den flyder', svar: 'Det gør den i vand, men ikke her.' },
+          { tekst: 'Den smelter', svar: 'Nej, det er alt for koldt.' },
+          { tekst: 'Den synker', svar: 'Ja.' },
+        ],
+      },
+      gør: 'Tryk på søen for at kaste en isklump.',
+      så: 'Den synker. Flydende metan vejer kun ca. halvt så meget som vand, så isen er tungere end søen.',
+      mereSpørg: 'Hvorfor flyder isen så på Europa?',
+      mere: 'Is vejer ca. 9/10 af vand, så i vand flyder den. Derfor ligger Europas is oven på havet. I metan er isen den tunge.',
       ord: [],
     },
   ],

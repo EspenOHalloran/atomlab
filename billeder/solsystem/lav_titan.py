@@ -332,6 +332,9 @@ def højder_c0(e0, n0):
     bred = 3.5 * np.clip(d / BRED_B, 0.0, 1.0) ** 0.7
     w_u = (d - BRED_B) / væg
     h_land = np.where(d < BRED_B, bred, 3.5 + (P - 3.5) * væg_profil(w_u))
+    # Kanten er rund (ca. 2,5 m lavere ude ved klinten), så jorden falder lidt ud mod kanten og ikke stiger: Fra 1,7 m
+    # kan man så se ud over den (ellers skjuler en lille bule lige foran hele kløften)
+    h_land = h_land - 2.5 * smooth(1.18, 0.97, w_u) * (w_u > 0.9)
     # Klippen på væggene: fremspring og blokke (skarpe kamme i støjen, 10-80 m), mest midt på væggen
     klippe = 1.0 - np.abs(fbm(e0, n0, 85.0, 3, 77))
     h_land = h_land + 7.0 * (klippe ** 2 - 0.45) * smooth(0.0, 0.25, w_u) * (1 - smooth(0.85, 1.0, w_u))
@@ -365,7 +368,7 @@ def højder_c0(e0, n0):
 # Kanten: Fra flodens midte ved KANT_T ud mod nord, til jorden holder op med at stige (klintens kant), og så KANT_TILBAGE
 # m længere ud, så man står lige ved kanten (fra 1,7 m kan man ellers ikke se ned i kløften, erfaringen fra Enceladus).
 # Stranden: ved STRAND_T ud mod nord til det første sted, der er tørt (over 0,6 m), og så STRAND_IND m ind på land.
-KANT_TILBAGE, STRAND_IND = 5.0, 9.0
+KANT_TILBAGE, STRAND_IND = -1.0, 9.0
 
 
 def langs(t, side, fra, til, skridt):
@@ -483,8 +486,10 @@ for k in (3, 2, 1, 0):
     øst, nord = gitter(half, n)
     h, lys, d, s, t = højder(øst, nord)
     if k <= 1:
-        # Det fine (under lagets punkter): småbakker og sten på land, ikke under væsken
-        h = h + detalje(n, px, 0.5 if k == 0 else 1.5, 70 + k) * (d > 2.0)
+        # Det fine (under lagets punkter): småbakker og sten på land, ikke under væsken, og næsten intet lige omkring
+        # kanten og stranden (så ingen bule står foran øjet)
+        ro = np.minimum(np.hypot(øst - kant[0], nord - kant[1]), np.hypot(øst - strand[0], nord - strand[1]))
+        h = h + detalje(n, px, 0.5 if k == 0 else 1.5, 70 + k) * (d > 2.0) * (0.15 + 0.85 * smooth(15.0, 60.0, ro))
     lohi = gem_højde(h, f'titan-h{k}')
     gem_foto(lys if FOTO_PX[k] == n else ndimage.zoom(lys, FOTO_PX[k] / n, order=1), f'titan-f{k}', FOTO_PX[k])
     data['lag'][str(k)] = {'højde': f'titan-h{k}.png', 'foto': f'titan-f{k}.jpg', 'øst': [-half, half], 'nord': [-half, half], 'h': lohi, 'px': n}
@@ -508,7 +513,14 @@ for k in (3, 2, 1, 0):
                 kort[i_ - 3:i_ + 4, j_ - 3:j_ + 4] = [255, 40, 40]
         Image.fromarray(kort).save(os.path.join(kilde, f'kig-kort{k}.png'))
 data['hMaks'] = round(float(PLATEAU + STIGNING * 140 + 120), 1)
-data['flod'] = {'ned': round(NED_KOMPAS, 1), 'ud': round(UD_KOMPAS, 1)}
+# Floden (til skiltene i scenen): punkter langs flodens midte fra ca. 4 km nedstrøms til 1,5 km opstrøms for stedet
+# (m fra lagenes midte), og et punkt midt i bugten ca. 2 km nede
+tt = np.arange(KANT_T - 4.0, KANT_T + 1.5, 0.1)
+fl = np.array([på_floden(x)[0] for x in tt])
+fø, fn = øst_nord(SENTER, *bredde_længde(C0, fl[:, 0], fl[:, 1]))
+bp, _, _ = på_floden(HOVED - 2.0)
+bø, bn = øst_nord(SENTER, *bredde_længde(C0, np.array([bp[0]]), np.array([bp[1]])))
+data['flod'] = {'ned': round(NED_KOMPAS, 1), 'ud': round(UD_KOMPAS, 1), 'linje': [[round(float(a), 1), round(float(b), 1)] for a, b in zip(fø, fn)], 'bugt': [round(float(bø[0]), 1), round(float(bn[0]), 1)]}
 data['kilder'] = 'USGS: Cassinis radar (SAR-mosaikken til og med januar 2015, 351 m pr. punkt). Kløftens dybde efter Poggiali m.fl. 2016 og havbunden efter Mastrogiuseppe m.fl. 2014. Højderne og jordens lysstyrke er tegnet af os.'
 with open(os.path.join(ud, 'titan.json'), 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=1)

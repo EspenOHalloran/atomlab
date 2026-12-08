@@ -35,11 +35,14 @@ import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, f
 import { tagVentForløb } from '../gaa.js';
 import * as fremgang from '../fremgang.js';
 import { lavIsverden, ØJE } from './isverden.js';
+import { lavTitanverden } from './titanverden.js';
 import { lavMåneklode } from './maaneklode.js';
 import { lavPuslespil } from './puslespil.js';
 import { lavFontæner } from './fontaener-naer.js';
 import { lavBanetegning } from './banetegning.js';
+import { lavIsklump } from './isklump.js';
 import { STÅ_PÅ_MÅNERNE } from '../data/forloeb/staa-paa-maanerne.js';
+import { TEKST_TITAN, KNAP_TITAN } from '../data/maaner/titan.js';
 import { UNDER_ISEN } from '../data/forloeb/under-isen.js';
 import {
   STEDER, MÅNER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
@@ -48,10 +51,12 @@ import {
 
 // Sekunder for et døgn på månen, når dagen går (▶) og går hurtigt (⏩). Enceladus: et omløb på ca. 20 s med ⏩
 // (drejebogens afsnit 6, trin 4).
-const DAG_TIDER = { europa: { spil: 600, hurtig: 100 }, enceladus: { spil: 240, hurtig: 20 } };
+// Titan (L4): et døgn på ca. 4 min (drejebogens afsnit 8).
+const DAG_TIDER = { europa: { spil: 600, hurtig: 100 }, enceladus: { spil: 240, hurtig: 20 }, titan: { spil: 240, hurtig: 40 } };
 const GRAD = Math.PI / 180;
 const HIMMEL = 250; // enheder: så langt væk må det synlige af månen højst være (kuplen står 500 ude, planeten 300)
 const LANDSKAB_FRA = 900; // km: under denne højde vises landskabet over kloden
+const LANDSKAB_FRA_TITAN = 160; // km: (højere oppe skjuler disen det helt)
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
 const KORT_KVALITET = TEST_HURTIG ? '2k' : LAV_KVALITET ? '4k' : '8k';
@@ -107,7 +112,9 @@ export default {
     const måne = new THREE.Group();
     gruppe.add(måne);
     let id, ST, MÅ, RK, PM, KNAP_M, TEKST_M, JUP, JUP_R, DØGN_M, DAG_TID;
-    let klode = null, land = null, data = null, fontæner = null;
+    let klode = null, land = null, data = null, fontæner = null, klumpen = null;
+    let stedNu = 'kant'; // Titan: 'kant' (kløftens kant) eller 'strand' (nede ved bugten)
+    let plaskVed = -1; // (tid, da isklumpen ramte søen)
     let hentet = false; // landskabets lag og planetens kort er hentet
     let shadere = null; // null, 'i gang' eller 'klar'
     let klar = false; // landskabet er klar til at blive vist (kortene i grafikkortet, shaderne og de første skygger)
@@ -163,7 +170,8 @@ export default {
       klode = lavMåneklode({ st: ST, R: RK });
       måne.add(klode.gruppe);
       bjælke.vent(`Henter ${MÅ.navn} …`, () => aktiv);
-      hentM(`${id}-${KORT_KVALITET}.jpg`, (t) => {
+      if (id === 'titan') kortHentet = true; // (Titan: jorden ses ikke gennem disen fra rummet, så kloden har intet kort)
+      else hentM(`${id}-${KORT_KVALITET}.jpg`, (t) => {
         if (!nu()) return;
         klode.sætKort(t);
         kortHentet = true;
@@ -172,11 +180,20 @@ export default {
       fetch(new URL(`maaner-landskab/${ST.json}`, MAPPE)).then((s) => s.json()).then((d) => {
         if (!nu()) return;
         data = d;
-        land = lavIsverden({ renderer: verden.renderer, data, hent: hentM, st: ST });
+        land = (id === 'titan' ? lavTitanverden : lavIsverden)({ renderer: verden.renderer, data, hent: hentM, st: ST });
         land.gruppe.visible = false;
         måne.add(land.gruppe);
         gruppe.add(land.himmelGruppe);
+        if (land.regn) gruppe.add(land.regn);
         land.tid = ST.klokke;
+        if (land.titan) {
+          klumpen = lavIsklump({
+            forælder: vindue, lu: land.luft, tekst: TEKST_TITAN,
+            vedPlask: () => { plaskVed = tid; },
+            vedBund: () => {},
+          });
+          gruppe.add(klumpen.gruppe);
+        }
         if (d.fontæner) {
           fontæner = lavFontæner({ st: ST, R: RK, kilder: d.fontæner });
           fontæner.vis = fontæneKontakt;
@@ -203,8 +220,11 @@ export default {
         land.stop();
         måne.remove(land.gruppe);
         gruppe.remove(land.himmelGruppe);
+        if (land.regn) gruppe.remove(land.regn);
       }
       if (fontæner) { måne.remove(fontæner.gruppe); fontæner.stop(); }
+      if (klumpen) { gruppe.remove(klumpen.gruppe); klumpen.stop(); klumpen = null; }
+      stedNu = 'kant';
       if (klode) { måne.remove(klode.gruppe); klode.stop(); }
       land = klode = data = fontæner = null;
       if (ejer) frigivBilleder(ejer);
@@ -422,6 +442,59 @@ export default {
         return h;
       };
     }
+    // Titan (L4, drejebogens afsnit 6, trin 5): faldet gennem disen. Højden falder i logaritmer, men langsommere gennem
+    // disen og der, hvor jorden dukker frem (knudepunkterne K, glattet med en monoton kurve), så det føles som at dykke i
+    // tåge: ca. 2,5 s ind mod disen, ca. 4 s i disen (420 til 35 km, intet at se), ca. 4 s, hvor jorden dukker frem, og
+    // ca. 3,5 s ned på kanten. Blikket: mod klodens midte i kredsløb, så skråt ned i disen (-48°, så den lyse horisont
+    // ses foroven), stejlere ned, hvor jorden dukker frem (-62° ved 30 km), og op mod stedets blik til sidst.
+    const TITAN_K = [[0, null], [0.17, Math.log(420)], [0.44, Math.log(35)], [0.74, Math.log(1.2)], [1, null]];
+    function vejNedTitan({ fra, ret, kompas, vinkel, hSlut = ØJE_KM }) {
+      const u0 = fra.clone().sub(midt).normalize();
+      const h0 = Math.max(1, fra.distanceTo(midt) - Rc());
+      const K = TITAN_K.map(([t, l], i) => [t, l ?? (i === 0 ? Math.log(h0) : Math.log(hSlut))]);
+      // Hældningerne i knudepunkterne (Fritsch-Carlson, så kurven ikke slår bugter), 0 i enderne
+      const d = K.slice(1).map((k, i) => (k[1] - K[i][1]) / (k[0] - K[i][0]));
+      const m = K.map((k, i) => (i === 0 || i === K.length - 1 ? 0 : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+      const lAf = (s) => {
+        let i = 0;
+        while (i < K.length - 2 && s > K[i + 1][0]) i++;
+        const [t0, y0] = K[i], [t1, y1] = K[i + 1];
+        const hh = t1 - t0, t = klem((s - t0) / hh), t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * hh * m[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * hh * m[i + 1];
+      };
+      const l0 = Math.log(h0), lA = Math.log(66);
+      const qOrb = ret.clone();
+      const qJord = new THREE.Quaternion();
+      const dir = new THREE.Vector3();
+      const qHen = new THREE.Quaternion().setFromUnitVectors(u0, Y);
+      const ret0 = (Math.atan2(-u0.x, u0.z) / GRAD + 360) % 360;
+      const dRet = ((((kompas - ret0) % 360) + 540) % 360) - 180;
+      const qId = new THREE.Quaternion();
+      const qT = new THREE.Quaternion();
+      const mm = new THREE.Matrix4();
+      const vVed = (h) => {
+        if (h >= 400) return -90;
+        if (h >= 60) return -90 + 42 * glat(klem((Math.log(400) - Math.log(h)) / (Math.log(400) - Math.log(60))));
+        if (h >= 30) return -48 - 14 * glat(klem((Math.log(60) - Math.log(h)) / Math.log(2)));
+        if (h >= 1.2) return -62 + 30 * glat(klem((Math.log(30) - Math.log(h)) / (Math.log(30) - Math.log(1.2))));
+        const t = klem((Math.log(1.2) - Math.log(h)) / (Math.log(1.2) - Math.log(hSlut)));
+        return -32 + (vinkel + 32) * (1 - (1 - t) ** 2);
+      };
+      return (s, pos, q) => {
+        const l = lAf(s);
+        const h = Math.exp(l);
+        const a = glat(klem((l0 - l) / Math.max(1e-6, l0 - lA)));
+        qT.slerpQuaternions(qId, qHen, a);
+        dir.copy(u0).applyQuaternion(qT);
+        pos.copy(midt).addScaledVector(dir, Rc() + h);
+        qFra(ret0 + dRet * glat(klem((Math.log(60) - l) / (Math.log(60) - Math.log(3)))), vVed(h), qJord);
+        if (a < 0.999) qOrb.setFromRotationMatrix(mm.lookAt(pos, midt, Y));
+        q.slerpQuaternions(qOrb, qJord, glat(klem((a - 0.25) / 0.5)));
+        return h;
+      };
+    }
+    const vejNedFor = (valg) => (id === 'titan' ? vejNedTitan(valg) : vejNed(valg));
+    const FLYV_TID_TITAN = { ned: 14, op: 6 };
     // Fra isen op over puslespillet (og ned igen): Højden stiger jævnt i logaritmer, og over ca. 300 m glider kameraet
     // hen over billedets midte, mens blikket drejer, til nord er opad og det ser lige ned.
     function vejPusle({ kompas, vinkel, hTop }) {
@@ -465,7 +538,7 @@ export default {
       kamQ.copy(qNy);
       k = skalaVed(Math.max(højdeNu, ØJE_KM));
       off.copy(kamM);
-      if (land) land.gruppe.visible = klar && højdeNu < LANDSKAB_FRA;
+      if (land) land.gruppe.visible = klar && højdeNu < (id === 'titan' ? LANDSKAB_FRA_TITAN : LANDSKAB_FRA);
       anvend();
       if ((f.op && f.t <= 0) || (!f.op && f.t >= 1)) {
         flyvning = null;
@@ -484,7 +557,7 @@ export default {
       tiden('pause');
       skærm.classList.add('maane-flyver');
       fase(TEKST_M.sted(ST.navn), TEKST_M.flyver);
-      flyv(vejNed({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), FLYV_TID.ned, { færdig: påIsen });
+      flyv(vejNedFor({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.ned : FLYV_TID.ned, { færdig: påIsen });
     }
     function trykRing() {
       if (tilstand !== 'kredsløb') return;
@@ -494,6 +567,7 @@ export default {
     // På isen: k = 1, kameraet står i (0, 1,7 m, 0), og man drejer hovedet (som L1)
     function påIsen() {
       tilstand = 'står';
+      stedNu = 'kant';
       k = 1;
       off.set(0, 0, 0);
       kamM.set(0, ØJE_KM, 0);
@@ -528,7 +602,7 @@ export default {
       // Vejen ned fra kredsløb, kørt baglæns (kompas og vinkel er blikket nu)
       const fraOrb = midt.clone().addScaledVector(retningKredsløb, afstandKredsløb());
       const mOrb = new THREE.Matrix4().lookAt(fraOrb, midt, Y);
-      flyv(vejNed({ fra: fraOrb, ret: new THREE.Quaternion().setFromRotationMatrix(mOrb), kompas, vinkel }), FLYV_TID.op, { op: true, færdig: () => {
+      flyv(vejNedFor({ fra: fraOrb, ret: new THREE.Quaternion().setFromRotationMatrix(mOrb), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.op : FLYV_TID.op, { op: true, færdig: () => {
         tilKredsløb();
         færdig?.();
       } });
@@ -536,6 +610,94 @@ export default {
       kikkert = 1;
       kamera.updateProjectionMatrix();
     }
+    // ---------- Titan: ned til søen og op på kanten igen (L4) ----------
+    // Stranden (titan.json): nede ved bugten, hvor kløften åbner sig, ca. 1,3 km fra kanten og 300 m lavere. Kameraet går
+    // i en bue ud over kløften og ned (4,5 s, en toning med ROLIG) og ser ud over bugten.
+    const STRAND_TID = 4.5;
+    function strandPunkt(v = new THREE.Vector3()) {
+      const sd = data.strand;
+      const h = land.højdeVed(sd.øst, sd.nord);
+      return v.set((sd.øst - ST.øst) / 1000, (h - land.højde) / 1000 + ØJE_KM, -(sd.nord - ST.nord) / 1000);
+    }
+    const strandBlik = () => [data.strand.blik, -9];
+    function vejStrand({ fra, til, b0, b1 }) {
+      // En kubisk kurve: op og ud fra kanten, hen over kløften og ned på stranden bagfra
+      const P0 = fra.clone(), P3 = til.clone();
+      const vandret = P3.clone().sub(P0).setY(0);
+      const P1 = P0.clone().addScaledVector(vandret, 0.3).add(new THREE.Vector3(0, 0.07, 0));
+      const P2 = P3.clone().addScaledVector(vandret, -0.3).add(new THREE.Vector3(0, 0.09, 0));
+      const qa = qFra(...b0), qb = qFra(...b1);
+      const qv = new THREE.Quaternion();
+      const tmp = new THREE.Vector3();
+      return (s, pos, q) => {
+        const t = blødt(s), m = 1 - t;
+        pos.set(0, 0, 0).addScaledVector(P0, m * m * m).addScaledVector(P1, 3 * m * m * t).addScaledVector(P2, 3 * m * t * t).addScaledVector(P3, t * t * t);
+        // Blikket: fremad langs vejen midt på (lidt nedad), og stedernes blik i enderne
+        tmp.set(0, 0, 0).addScaledVector(P0, -3 * m * m).addScaledVector(P1, 3 * m * m - 6 * m * t).addScaledVector(P2, 6 * m * t - 3 * t * t).addScaledVector(P3, 3 * t * t);
+        qFra((Math.atan2(tmp.x, -tmp.z) / GRAD + 360) % 360, -16, qv);
+        const midt_ = Math.sin(Math.PI * t);
+        q.slerpQuaternions(qa, qb, glat(t));
+        q.slerp(qv, 0.55 * midt_);
+        return 0.003; // (ingen højde øverst)
+      };
+    }
+    function tilStrand(færdig) {
+      if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'kant' || !land || flyvning) return;
+      tilstand = 'gåNed';
+      skarpVagt.slip();
+      fase(TEKST_M.sted(ST.navn), TEKST_TITAN.nedTil);
+      kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
+      flyv(vejStrand({ fra: kamM.clone(), til: strandPunkt(), b0: nuBlik(), b1: strandBlik() }), STRAND_TID, { færdig: () => { påStrand(); færdig?.(); } });
+    }
+    function tilKant(færdig) {
+      if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'strand' || flyvning) return;
+      klumpen?.nulstil();
+      tilstand = 'gåOp';
+      skarpVagt.slip();
+      fase(TEKST_M.sted(ST.navn), TEKST_TITAN.opTil);
+      kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
+      flyv(vejStrand({ fra: kamM.clone(), til: new THREE.Vector3(0, ØJE_KM, 0), b0: nuBlik(), b1: startBlik() }), STRAND_TID, { færdig: () => { påIsen(); landetT = 3; færdig?.(); } });
+    }
+    function påStrand() {
+      påIsen();
+      stedNu = 'strand';
+      strandPunkt(kamM);
+      kamera.position.copy(kamM);
+      sætBlik(...strandBlik());
+      landetT = 3;
+      fase(TEKST_M.sted(ST.navn), TEKST_TITAN.strand);
+      visTilstand();
+    }
+    // Kast en isklump: mod punktet på søen under skærmpunktet (x, y), eller (uden x og y) ca. 14 m frem
+    const stråle = new THREE.Raycaster();
+    const plan = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const ramt = new THREE.Vector3();
+    function kastVed(x, y) {
+      if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'strand' || !klumpen || flyvning) return false;
+      if (klumpen.fase === 'luft' || klumpen.fase === 'synker') return false;
+      const hav = (data.hav - land.højde) / 1000; // søens overflade i verden (km)
+      plan.constant = -hav;
+      if (x === undefined) {
+        const [kompas] = nuBlik();
+        const a = kompas * GRAD;
+        ramt.set(kamM.x + Math.sin(a) * 0.014, hav, kamM.z - Math.cos(a) * 0.014);
+      } else {
+        const c = verden.renderer.domElement.getBoundingClientRect();
+        stråle.setFromCamera(new THREE.Vector2(((x - c.left) / c.width) * 2 - 1, -((y - c.top) / c.height) * 2 + 1), kamera);
+        if (!stråle.ray.intersectPlane(plan, ramt)) return false;
+      }
+      // Ikke for tæt på, ikke for langt væk, og kun på søen (dybere end ca. 0,4 m)
+      const afst = Math.hypot(ramt.x - kamM.x, ramt.z - kamM.z) * 1000;
+      if (afst < 3 || afst > 45) return false;
+      const dyb = data.hav - land.højdeVed(ST.øst + ramt.x * 1000, ST.nord - ramt.z * 1000);
+      if (dyb < 0.4) return false;
+      fwd.set(0, 0, -1).applyQuaternion(kamera.quaternion);
+      const hånd = kamM.clone().addScaledVector(fwd, 0.0004).add(new THREE.Vector3(0, -0.0003, 0));
+      klumpen.kast(hånd, ramt, dyb);
+      if (kører() && forløbVenter() && forløbFase() === 'gæt') forløbRørt();
+      return true;
+    }
+
     // Blikket nu (kompas og vinkel over vandret, grader)
     function nuBlik() {
       fwd.set(0, 0, -1).applyQuaternion(kamera.quaternion);
@@ -550,6 +712,7 @@ export default {
     function startBlik() {
       const s = synsfelt();
       const halvB = s.b / GRAD, halvH = s.h / GRAD;
+      if (id === 'titan') return [ST.blik, ST.vinkel];
       if (id === 'enceladus') {
         const bred = JUP_R / Math.cos(JUP.højde * GRAD) + 1; // Saturns halve bredde i kompasgrader
         const kompas = halvB <= bred ? JUP.kompas : JUP.kompas + bred - halvB + 1.5;
@@ -682,6 +845,7 @@ export default {
     const vedTrykOp = (h) => {
       if (!trykNed || Math.hypot(h.clientX - trykNed.x, h.clientY - trykNed.y) > 10 || performance.now() - trykNed.t > 300) { trykNed = null; return; }
       const nu = { x: h.clientX, y: h.clientY, t: performance.now() };
+      if (id === 'titan') { if (!kastVed(h.clientX, h.clientY) && stedNu === 'strand' && kører() && trinNu === 'isklump') forløbVink(STÅ_PÅ_MÅNERNE.vink.isklump); trykNed = null; return; }
       if (sidsteTryk && nu.t - sidsteTryk.t < 350 && Math.hypot(nu.x - sidsteTryk.x, nu.y - sidsteTryk.y) < 30) { sidsteTryk = null; hopp(); }
       else sidsteTryk = nu;
       trykNed = null;
@@ -783,6 +947,17 @@ export default {
       t = klem(t, 0.6, 6);
       return v.set(bx * t, 0.35, -by * t).sub(off).multiplyScalar(k);
     };
+    // Titan: et punkt (øst og nord i m fra lagenes midte) i højden h km over havet, i verden
+    const titanPunkt = ([ø, n], h, v) => v.set((ø - ST.øst) / 1000, (data.hav - land.højde) / 1000 + h, -(n - ST.nord) / 1000).sub(off).multiplyScalar(k);
+    // Det punkt på floden ca. 650 m fra stedet nedstrøms, der ses fra kanten (linjen begynder 4 km nedstrøms)
+    function flodPunkt() {
+      let bedst = null;
+      for (const p of data.flod.linje.slice(0, 40)) {
+        const d = Math.abs(Math.hypot(p[0] - ST.øst, p[1] - ST.nord) - 650);
+        if (!bedst || d < bedst[0]) bedst = [d, p];
+      }
+      return bedst[1];
+    }
     let modJupiterT = 0;
     function opdaterScenen(dt) {
       // Ringen og dens knap (kun i kredsløb, når stedet vender mod kameraet)
@@ -820,14 +995,14 @@ export default {
       if (højdeSkilt.hidden === flyver) højdeSkilt.hidden = !flyver;
       // Navnene (planeten og Solen), mens man står (kun i laboratoriet med "Navne", turen har sine egne skilte)
       const navne = tilstand === 'står' && !drej && navneTil() && !kørerForløb() && land;
-      const ps = [navne ? påSkærm(jupiterKant(jupTop)) : null, navne && land.solSynlig > 0.5 ? påSkærm(tP.copy(land.sol).multiplyScalar(300).add(kamera.position)) : null];
+      const ps = [navne && id !== 'titan' ? påSkærm(jupiterKant(jupTop)) : null, navne && land.solSynlig > 0.5 ? påSkærm(tP.copy(land.sol).multiplyScalar(300).add(kamera.position)) : null];
       navneSkilte.forEach((el, i) => {
         const p = ps[i];
         if (el.hidden !== !p) el.hidden = !p;
         if (p) Object.assign(el.style, { left: `${p[0]}px`, top: `${p[1] - (i === 1 ? 12 : 0)}px` });
       });
       // "Jupiter ›" ("Saturn ›"): når planeten har været helt uden for billedet et øjeblik, mens man står
-      if (tilstand === 'står' && !drej && landetT > 3) {
+      if (tilstand === 'står' && !drej && landetT > 3 && id !== 'titan') {
         const p = påSkærm(tP.copy(kamera.position).addScaledVector(tilJ, 300), 40);
         modJupiterT = p ? 0 : modJupiterT + dt;
       } else modJupiterT = 0;
@@ -846,6 +1021,8 @@ export default {
     let tidsSkyder = null;
     let sidstTilstand = null;
     let fontæneKontakt = true;
+    let regnKontakt = false; // Titan: "Regn (sjælden)" (kun i laboratoriet)
+    let regnNu = 0;
     function solenBagJupiter() {
       if (!land) return;
       land.tid = formørkelsenStarter(ST) - 0.25; // ca. 3,8° før Solen rører planeten
@@ -860,22 +1037,29 @@ export default {
     }
     function visTilstand() {
       skærm.classList.toggle('maane-flyver', tilstand === 'ned' || tilstand === 'rejse' || (tilstand === 'står' && landetT >= 0 && landetT < 2.2));
-      const nøgle = `${id}|${tilstand}`;
+      const nøgle = `${id}|${tilstand}|${stedNu}`;
       if (nøgle === sidstTilstand) return;
       sidstTilstand = nøgle;
       const t1 = tilstand === 'kredsløb' || tilstand === 'ned' || tilstand === 'rejse' ? KNAP_M.land : tilstand === 'pusle' || tilstand === 'pusleOp' || tilstand === 'pusleNed' ? KNAP_M.ned : KNAP_M.op;
       tidsSkyder = { skyder: true, navn: KNAP_M.klokke, min: 0, max: 24, trin: 0.02, værdi: land?.tid ?? ST.klokke, vis: klokken, ændring: (t) => { if (land) land.tid = t; } };
       const enc = id === 'enceladus';
+      const tit = id === 'titan';
       const ingen = () => Boolean(flyvning) || Boolean(rejse) || !vist;
       styring.splice(0, styring.length,
         { tekst: t1, handling: knap1, deaktiv: ingen },
-        enc
-          ? { tekst: KNAP_M.hop, handling: hopp, deaktiv: () => tilstand !== 'står' || Boolean(hop) || Boolean(drej) }
-          : { tekst: KNAP_M.pusle, handling: lavPusleLab, deaktiv: () => tilstand !== 'står' || Boolean(drej) },
-        { tekst: KNAP_M.formørkelse, handling: solenBagJupiter, deaktiv: () => tilstand !== 'står' },
+        ...(tit ? [
+          { tekst: stedNu === 'strand' ? KNAP_TITAN.op : KNAP_TITAN.ned, handling: () => (stedNu === 'strand' ? tilKant() : tilStrand()), deaktiv: () => tilstand !== 'står' || Boolean(drej) || Boolean(flyvning) },
+          { tekst: KNAP_TITAN.kast, handling: () => kastVed(), deaktiv: () => tilstand !== 'står' || stedNu !== 'strand' || (klumpen && (klumpen.fase === 'luft' || klumpen.fase === 'synker')) },
+        ] : [
+          enc
+            ? { tekst: KNAP_M.hop, handling: hopp, deaktiv: () => tilstand !== 'står' || Boolean(hop) || Boolean(drej) }
+            : { tekst: KNAP_M.pusle, handling: lavPusleLab, deaktiv: () => tilstand !== 'står' || Boolean(drej) },
+          { tekst: KNAP_M.formørkelse, handling: solenBagJupiter, deaktiv: () => tilstand !== 'står' },
+        ]),
         ...Object.keys(MÅNE_KNAP).map((m) => ({ tekst: MÅNE_KNAP[m], handling: () => rejsTil(m), deaktiv: () => m === id || ingen() || kørerForløb() === STÅ_PÅ_MÅNERNE.id })),
         tidsSkyder,
         ...(enc ? [{ tekst: KNAP_M.fontæner, til: fontæneKontakt, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } }] : []),
+        ...(tit ? [{ tekst: KNAP_TITAN.regn, til: regnKontakt, skift: (til) => { regnKontakt = til; } }] : []),
         navneKnap(() => {}),
       );
       opdaterKnapper();
@@ -1028,6 +1212,49 @@ export default {
           færdig: () => baneStart !== null && land && land.dage - baneStart >= 1,
           visMig: () => { tiden('hurtig'); },
         },
+        // Titan (L4): faldet gennem disen og landingen på kløftens kant (trin 5)
+        disen: {
+          start: () => {
+            trinNu = 'disen';
+            ventVink = 12;
+            bane.vis(false);
+            pusle.vis(false);
+            if (id !== 'titan') rejsTil('titan');
+            else if (tilstand === 'står') { if (stedNu === 'strand') tilKant(() => op1()); else op1(); }
+            else if (tilstand === 'kredsløb' && !flyttet) tilKredsløb();
+          },
+          knapper: [],
+          færdig: () => id === 'titan' && tilstand === 'står' && stedNu === 'kant' && landetT >= 2.2,
+          visMig: () => {
+            if (tilstand === 'kredsløb' && id === 'titan') land1();
+            else if (rejse) rejse.færdig = () => land1();
+            else if (flyvning && !flyvning.op && !flyvning.rolig) flyvning.T = Math.min(flyvning.T, 4);
+          },
+          skilte: () => (tilstand === 'står' && id === 'titan' && stedNu === 'kant' && data?.flod ? [
+            { tekst: TEKST_TITAN.søen, punkt: (v) => titanPunkt(data.flod.bugt, 0.02, v), når: 'så' },
+            { tekst: TEKST_TITAN.floden, punkt: (v) => titanPunkt(flodPunkt(), 0.004, v), når: 'så' },
+          ] : []),
+        },
+        // Titan (L4): nede ved bugten, isklumpen og lupen (trin 6)
+        isklump: {
+          start: () => {
+            trinNu = 'isklump';
+            ventVink = 12;
+            klumpen?.nulstil();
+            if (id !== 'titan') { rejsTil('titan', () => ståNu(() => tilStrand())); return; }
+            if (tilstand === 'kredsløb') ståNu(() => tilStrand());
+            else if (tilstand === 'står' && stedNu === 'kant') tilStrand();
+          },
+          knapper: [],
+          mærke: 'Isen synker',
+          // Så kommer, når klumpen har ligget lidt på bunden i lupen
+          færdig: () => Boolean(klumpen) && klumpen.fase === 'bund' && klumpen.bundT > 1.2,
+          visMig: () => {
+            if (tilstand === 'står' && stedNu === 'strand') kastVed();
+            else if (tilstand === 'står') tilStrand(() => kastVed());
+            else if (flyvning && flyvning.færdig) flyvning.færdig = ((f) => () => { f?.(); kastVed(); })(flyvning.færdig);
+          },
+        },
       },
       slutTekst: () => STÅ_PÅ_MÅNERNE.slut,
       // Vejene videre (drejebogens afsnit 5): "Under isen" (eller Europa ved Jupiter, hvis den tur er taget), Leg frit og
@@ -1035,8 +1262,9 @@ export default {
       get veje() {
         return [
           fremgang.forløbTaget(UNDER_ISEN.id)
-            ? { tekst: 'Se Europa ved Jupiter', primær: true, gør: () => gåTil('solsystem:jupiter:europa') }
+            ? { tekst: 'Land med Huygens', primær: true, gør: () => ctx.vælgFænomen('landhuygens') }
             : { tekst: 'Under isen', primær: true, gør: () => ctx.vælgFænomen('underisen') },
+          { tekst: 'Se Europa ved Jupiter', gør: () => gåTil('solsystem:jupiter:europa') },
           { tekst: 'Leg frit', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; } }) },
           { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) },
         ];
@@ -1065,6 +1293,7 @@ export default {
     const qDrej = new THREE.Quaternion();
     const polRet = new THREE.Vector3();
     const midtFraKam = new THREE.Vector3();
+    const opVed = new THREE.Vector3();
     const kamProxy = { position: kamM };
     function hvertBillede(dt) {
       if (!aktiv) return;
@@ -1135,11 +1364,25 @@ export default {
         const h = Math.max(ØJE_KM, højdeAf(kamM));
         const lille = RK / 1560.8;
         const w = tilstand === 'kredsløb' || tilstand === 'rejse' ? 1 : glat(klem((Math.log(h) - Math.log(3 * lille)) / (Math.log(400 * lille) - Math.log(3 * lille))));
-        const eks = land.eksponering() * (1 - w) + EKS_KREDSLØB * w;
+        const eks = land.titan ? land.eksponering() : land.eksponering() * (1 - w) + EKS_KREDSLØB * w;
         verden.renderer.toneMappingExposure = eks;
         midtFraKam.copy(midt).sub(kamM);
-        land.opdater(kamera, eks, kamProxy, midtFraKam);
+        land.opdater(kamera, eks, kamProxy, midtFraKam, tid);
         klode.lys(land.sol, land.solLys, land.jupLys, land.jupFarve);
+        if (land.titan) {
+          // Titan: isklumpen og plasket, regnen (kun når man står, og den toner ind og ud)
+          if (klumpen) {
+            klumpen.opdater(dt, kamera, verden.renderer);
+            const pk = klumpen.plaskT;
+            if (pk >= 0) land.plask(klumpen.x, klumpen.z, pk, Math.max(0, 1 - pk / 14));
+          }
+          regnNu = klem(regnNu + (regnKontakt && tilstand === 'står' && !kører() ? dt : -dt) / 1.5);
+          land.regnStyrke = regnNu;
+          // Titan: kloden får disen fra kameraet, og lagene af dis ses kun under faldet (mellem ca. 2 og 330 km)
+          klode.luft(land.luft, kamM, land.højdeKm, opVed.copy(midtFraKam).negate().normalize());
+          const hk = land.højdeKm;
+          land.dislag = flyvning && !flyvning.rolig ? glat(klem((hk - 1.5) / 4.5)) * (1 - glat(klem((hk - 250) / 150))) : 0;
+        }
         klode.visKappe(!land.gruppe.visible);
         // Stjernerne: himlens pol står over horisonten i en vinkel lig med bredden, og himlen drejer om den
         const b = ST.bredde * GRAD;
@@ -1167,7 +1410,8 @@ export default {
       if (vist) opdaterScenen(dt);
       // Vinkene, mens trinet venter
       if (kører() && forløbVenter() && ventVink > 0 && (ventVink -= dt) <= 0) {
-        if ((trinNu === 'land' || trinNu === 'revne') && tilstand === 'kredsløb') forløbVink(STÅ_PÅ_MÅNERNE.vink.land);
+        if ((trinNu === 'land' || trinNu === 'revne' || trinNu === 'disen') && tilstand === 'kredsløb') forløbVink(STÅ_PÅ_MÅNERNE.vink.land);
+        else if (trinNu === 'isklump' && stedNu === 'strand' && tilstand === 'står' && klumpen?.fase === 'klar') forløbVink(STÅ_PÅ_MÅNERNE.vink.isklump);
         else if (trinNu === 'pusle' && pusle.fase === 'spil') forløbVink(STÅ_PÅ_MÅNERNE.vink.pusle);
         else if (trinNu === 'banen' && baneStart === null) forløbVink(STÅ_PÅ_MÅNERNE.vink.banen);
       }
@@ -1278,6 +1522,14 @@ export default {
         solenBagJupiter,
         formørkelse: () => formørkelsenStarter(ST),
         veje: () => FL_DEL.veje.map((v) => v.tekst),
+        // Titan (L4): ned til søen og op igen, kast en isklump (mod skærmpunktet eller ca. 14 m frem), isklumpen og lupen,
+        // regnen og hvor man står
+        tilStrand: () => tilStrand(), tilKant: () => tilKant(),
+        kast: (x, y) => kastVed(x, y),
+        isklump: () => klumpen?.test() ?? null,
+        regn: (til) => { if (til !== undefined) regnKontakt = til; return regnNu; },
+        sted: () => (id === 'titan' ? stedNu : null),
+        skærmPunkt: (ø, n, h) => { const p = påSkærm(titanPunkt([ø, n], h, new THREE.Vector3())); return p && [p[0], p[1]]; },
       },
     };
   },
