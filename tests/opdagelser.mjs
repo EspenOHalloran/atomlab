@@ -247,7 +247,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     if (x.gæt && (x.gæt.valg.length !== 3 || x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length !== 1 || x.gæt.valg.some((v) => v.tekst.length > 22))) fejlE.push(`${x.id}: gættet`);
     for (const o of x.ord) {
       const ord = ORDBOG.find((y) => y.id === o);
-      if (!ord || !ord.kunI?.split(',').map((y) => y.trim()).includes('.fl-tekst') || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`);
+      if (!ord || (ord.kunI && !ord.kunI.split(',').map((y) => y.trim()).includes('.fl-tekst')) || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så} ${x.mere ?? ''}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`); // (mere: lysuret, 8. december 2026)
     }
   }
   if ((fl?.trin.filter((x) => x.gæt).length ?? 0) !== 3 || fl?.trin[0].gæt) fejlE.push('gæt i de tre sidste trin');
