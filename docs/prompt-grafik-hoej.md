@@ -11,6 +11,7 @@ Navngiv chatten "Småting · Grafikindstillingen Høj". Læs CLAUDE.md-læsekort
 **Først (i denne rækkefølge):**
 1. **Skarpere og blødere skygger** i Stå på månerne (og Stå på Mars, hvis det er billigt): højere opløsning i skyggekortet, tættere udsnit om kameraet, blød kant (PCF). Retter også de pixelerede skygger på skrænten ved Enceladus.
 2. **Mere detalje tæt på jorden:** finere højder og is-detaljer, der hvor man står (Europa, Enceladus, Titan), så isen ikke ligner sand.
+3. **Titan (L4, orkestratoren 8. december 2026):** Kanten ved Vid Flumina må gerne få mere dybde og detalje med "Høj": kløftens vægge, den nære skråning og stenene på plateauet. Knapperne til at skrue op står i `docs/kode/maaner-titan.md` under "Til grafikindstillingen Høj" (spejlingen af kysten, nettet, regnens dråber, dislagene og AO).
 
 **Bagefter, hvis der er luft:** højere pixelRatio på pc-skærme, flere partikler i fontænerne og sneen og skygger i kroge og revner (SSAO).
 
