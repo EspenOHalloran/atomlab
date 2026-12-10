@@ -1,5 +1,7 @@
 # Kode: kvalitetstrinnet på touch
 
+*Fra 10. december 2026 er Basis og Høj undertrin i grafiktrinnet Tablet ([grafiktrin.md](grafiktrin.md)). Måleren kalder dem Basis og Skarp, så de ikke forveksles med grafiktrinnet Høj. Med Normal eller Høj valgt på touch gælder de ikke.*
+
 *Lavet 20. november 2026 (G1 del 2, [plan-kvalitetstrin.md](../plan-kvalitetstrin.md), status prøve), de tunge skærme 21. november 2026. Koden står i `js/scene3d.js` lige efter kantudglatningen (G2).*
 
 - **To trin på touch** (`LAV_KVALITET`): *Basis* (skarphed højst 1,5, `FXAAPass`, gløden sat til en fjerdedel af lærredet i `tilpasStørrelse`) og *Høj* (skarphed højst 2, `SMAAPass` og gløden i halv opløsning som på pc). Pc'en har kun ét trin, og `sætTrin` gør intet dér.

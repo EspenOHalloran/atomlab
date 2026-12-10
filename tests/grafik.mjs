@@ -259,6 +259,88 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   tjek('tablet: ingen fejl i konsollen med kvalitetstrinnet', fejl.length === 0, fejl.join('\n'));
   await page.context().close();
 }
+// Grafiktrinene (Småting, 10. december 2026, js/grafiktrin.js): Tablet, Normal og Høj, kontakten i hjælpen og automatikken
+{
+  const tilstand = (page) => page.evaluate(async () => {
+    const s = await import('/js/scene3d.js');
+    const g = await import('/js/grafiktrin.js');
+    const c = s.verden.renderer.domElement;
+    return { ...g.grafikTilstand(), pr: s.verden.renderer.getPixelRatio(), kanter: s.kanterSlags(), lærred: c.width, glød: s.verden.glød.renderTargetsHorizontal[0].width, gemt: localStorage.getItem('atomlabGrafik') };
+  });
+  const fejl = [];
+  const pc = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  pc.setDefaultTimeout(120000);
+  pc.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  pc.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
+  await pc.goto(`${ADRESSE}/?test#menu`);
+  await pc.waitForFunction(() => window.atomlabTest?.klar(), null, { timeout: 30000 });
+  const regler = await pc.evaluate(async () => {
+    const g = await import('/js/grafiktrin.js');
+    return {
+      start: [g.startTrin('auto', true, 'hoej'), g.startTrin('auto', false, null), g.startTrin('auto', false, 'hoej'), g.startTrin('auto', false, 'normal'), g.startTrin('hoej', true, null), g.startTrin('tablet', false, 'hoej')],
+      vurder: [
+        g.vurder({ gpuMs: 11, fps: 60, loft: 60, trin: 'normal' }), // Iris Xe på månerne (10-12 ms)
+        g.vurder({ gpuMs: 3, fps: 60, loft: 60, trin: 'normal' }), // en stærk pc
+        g.vurder({ gpuMs: null, fps: 60, loft: 60, trin: 'normal' }), // uden grafikkortets tid
+        g.vurder({ gpuMs: 4, fps: 40, loft: 60, trin: 'hoej' }), // det hakker
+        g.vurder({ gpuMs: 16, fps: 60, loft: 60, trin: 'hoej' }), // grafikkortet er tæt på loftet
+        g.vurder({ gpuMs: 8, fps: 59, loft: 60, trin: 'hoej' }),
+      ],
+    };
+  });
+  tjek('grafik: Automatisk starter i Tablet på touch (også når pc\'en målte Høj) og ellers i Normal eller det målte', regler.start.join() === 'tablet,normal,hoej,normal,hoej,tablet', regler.start.join());
+  tjek('grafik: Iris Xe (11 ms) bliver i Normal, 3 ms går til Høj, uden grafikkortets tid går den ikke op, Høj går ned, når det hakker', regler.vurder.map(String).join() === 'null,op,null,ned,ned,null', regler.vurder.join());
+  // Kontakten i menuens hjælp
+  await pc.click('#menuHjælpKnap');
+  const knapper = await pc.$$eval('[data-grafik]', (k) => k.map((x) => [x.dataset.grafik, x.getAttribute('role'), x.getAttribute('aria-checked'), Math.round(x.getBoundingClientRect().height)]));
+  tjek('grafik: fire valg i hjælpen som radioknapper (mindst 44 px), Automatisk valgt og "Lige nu: Normal" på pc', knapper.map((k) => k[0]).join() === 'auto,tablet,normal,hoej' && knapper.every((k) => k[1] === 'radio' && k[3] >= 44) && knapper[0][2] === 'true' && (await pc.textContent('#grafikNu')).includes('Normal'), JSON.stringify(knapper));
+  await pc.click('[data-grafik="hoej"]');
+  const høj = await tilstand(pc);
+  await pc.click('[data-grafik="tablet"]');
+  const tablet = await tilstand(pc);
+  await pc.click('[data-grafik="normal"]');
+  const normal = await tilstand(pc);
+  tjek('grafik: Høj gemmes og giver pixelRatio 1,5 på en skærm med 1 og SMAA', høj.trin === 'hoej' && høj.gemt === 'hoej' && høj.pr === 1.5 && høj.kanter === 'SMAA', JSON.stringify(høj));
+  tjek('grafik: Tablet på pc giver pixelRatio 1, FXAA og gløden i en fjerdedel, Normal som før (1 og SMAA)', tablet.pr === 1 && tablet.kanter === 'FXAA' && Math.abs(tablet.glød - tablet.lærred / 4) <= 1 && normal.pr === 1 && normal.kanter === 'SMAA' && Math.abs(normal.glød - normal.lærred / 2) <= 1, JSON.stringify({ tablet, normal }));
+  await pc.click('[data-grafik="auto"]');
+  tjek('grafik: Automatisk sletter valget og går til Normal', (await tilstand(pc)).gemt === null && (await tilstand(pc)).trin === 'normal');
+  await pc.context().close();
+  // Automatikken: Pc'en målte Høj sidst, men testbrowseren hakker (under 45 billeder/s), så den går ned og husker det
+  const auto = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  auto.setDefaultTimeout(120000);
+  auto.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await auto.addInitScript(() => { if (!sessionStorage.getItem('sat')) { localStorage.setItem('atomlabGrafikMaalt', 'hoej'); sessionStorage.setItem('sat', '1'); } });
+  await auto.goto(`${ADRESSE}/?test#vaerksted`);
+  await auto.waitForFunction(() => window.atomlabTest?.klar(), null, { timeout: 30000 });
+  const førAuto = await tilstand(auto);
+  await auto.evaluate(async () => { window.grafikModul = await import('/js/grafiktrin.js'); grafikModul.autoGrafik(true, false); });
+  await auto.waitForFunction(() => grafikModul.grafiktrin() === 'normal', null, { timeout: 60000, polling: 500 }).catch(() => {});
+  const efterAuto = await tilstand(auto);
+  const måler = await auto.evaluate(() => grafikModul.maalGrafik());
+  tjek('grafik: Automatisk starter i Høj, når pc\'en målte det, går ned, når det hakker, husker faldet og måler ikke igen', førAuto.trin === 'hoej' && efterAuto.trin === 'normal' && efterAuto.målt === 'normal' && efterAuto.pr === 1 && !måler, JSON.stringify({ førAuto, efterAuto, måler }));
+  await auto.context().close();
+  // Tablet: som i dag (Basis på 1,5 og FXAA), månerne bygges med tablettens tal, og automatikken går ikke op
+  const tab = await (await b.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 })).newPage();
+  tab.setDefaultTimeout(120000);
+  tab.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await tab.goto(`${ADRESSE}/?test#vaerksted`);
+  await tab.waitForFunction(() => window.atomlabTest?.klar(), null, { timeout: 30000 });
+  const t0 = await tilstand(tab);
+  const måner = await tab.evaluate(async () => {
+    const g = await import('/js/grafiktrin.js');
+    g.autoGrafik(true); // (på touch bliver den slukket)
+    const f = await import('/js/maaner/fontaener-naer.js');
+    return { antal: f.ANTAL(), måler: g.maalGrafik(), auto: g.grafikTilstand().auto };
+  });
+  tjek('grafik: tabletten starter i Tablet som i dag (pixelRatio 1,5, FXAA), fontænerne har 2.500 korn, og automatikken går ikke op', t0.trin === 'tablet' && t0.pr === 1.5 && t0.kanter === 'FXAA' && måner.antal.korn === 2500 && måner.antal.sne === 1000 && !måner.måler && !måner.auto, JSON.stringify({ t0, måner }));
+  await tab.evaluate(async () => (await import('/js/grafiktrin.js')).vælgGrafik('normal'));
+  const t1 = await tilstand(tab);
+  await tab.evaluate(async () => (await import('/js/grafiktrin.js')).vælgGrafik('auto'));
+  const t2 = await tilstand(tab);
+  tjek('grafik: Normal valgt på tabletten giver pixelRatio 2 og SMAA, Automatisk tilbage til Tablet (1,5 og FXAA)', t1.trin === 'normal' && t1.pr === 2 && t1.kanter === 'SMAA' && t2.trin === 'tablet' && t2.pr === 1.5 && t2.kanter === 'FXAA', JSON.stringify({ t1, t2 }));
+  tjek('grafik: ingen fejl i konsollen med grafiktrinene', fejl.length === 0, fejl.join('\n'));
+  await tab.context().close();
+}
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} FEJL`);
 process.exit(dårlig ? 1 : 0);
