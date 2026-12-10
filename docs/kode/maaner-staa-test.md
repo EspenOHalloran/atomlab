@@ -1,0 +1,24 @@
+# Koden: Stå på månerne, testadgang (`atomlabTest.solsystem.fænomen()`)
+
+*Flyttet fra [maaner-staa.md](maaner-staa.md) 10. december 2026 (filen var over 20 KB).*
+
+Turens (`forløbTest()`) og desuden:
+| Navn | Hvad den gør |
+|---|---|
+| `tilstand()` | `'kredsløb'`, `'ned'`, `'står'`, `'op'`, `'pusleOp'`, `'pusle'` eller `'pusleNed'` |
+| `vist()`, `klar()` | Tæppet er tonet ud, og landskabet er klar til at blive vist |
+| `stillet()` | Kameraet står på isen (ingen flyvning) |
+| `land()` | `isverden.test()`: klokke, højde, net, stykker, skygger, ao, regner, solHøjde/solKompas, solSynlig, fase, jupiterKort, jupiterHøjde/jupiterKompas og jupiterBredde |
+| `kamera()` | højde (m), near, zoom, eksponering, glød, kompas, vinkel, k, ret og afstand (km fra midten) |
+| `scenen()` | landskab, ring, højde (teksten), modJupiter, navne og flyver |
+| `ringPå()`, `jupiterSes()` | Ringens knap på skærmen ([x, y, bredde]) og om Jupiters midte er i hullet |
+| `land1()`, `op1()`, `trykRing()`, `pusleOp()`, `pusleNed()` | Landingen, op i kredsløb, ringen og puslespillet (som knapperne) |
+| `hop()`, `flyvTil(s)` | Gør flyvningen færdig, eller stil flyvningen ned på et sted (0-1) og hold den dér (billeder) |
+| `hulPrøve()` | Tegner billedet og læser pixlerne i et gitter (9 × 9) over hullet i kloden under landskabet, der vender mod kameraet og er i billedet: `{ mørkest, antal, landskab, kappe }`. Sort (`mørkest` under ca. 12) betyder, at man ser gennem hullet. Vent et helt billede efter `flyvTil` (to `requestAnimationFrame`) |
+| `pusle()`, `pusleFlyt(nr, x, y)`, `pusleSkærm(nr)`, `pusleLøs()` | Puslespillets fase, flagerne (lagt, afstand, vinkel), laget, ryggene, flyt en flage, dens ring og plads på skærmen, og "Vis mig" |
+| `kig(kompas, vinkel, zoom)` | Drejer blikket og stiller kikkerten |
+| `klokke(t)`, `solenBagJupiter()`, `formørkelse()` | Klokken, knappen og klokken, hvor formørkelsen starter |
+| `veje()` | Vejene i "Det så du" |
+| `måne()`, `rejsTil(id)` | Månen nu, og rejsen til en anden måne (L3) |
+| `hopp()`, `hopTil(t)`, `hopNu()` | Hoppet: start det, stil det på t sekunder, og hvor højt man er |
+| `fontæner()`, `fontænerTil(til)`, `bane()` | Fontænerne (antal, stråler, synlig nær/fjern/sne, styrke), slå dem til og fra, og banetegningen (vist, foldet, bund, prikken, måleren) |

@@ -19,7 +19,7 @@ import { LUFT_GLSL } from './titanverden.js';
 const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
 // Pr. måne: kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js), isens lysstyrke (som uIs i isverden.js)
 // og kappens vinkel (hullet under landskabet, lidt mindre end nettets rækkevidde)
-const MÅNE_KLODE = {
+export const MÅNE_KLODE = {
   europa: { kortSkala: 1.23 * 2, is: 0.6, kappe: 75 / 1560.8 },
   enceladus: { kortSkala: 2.29, is: 0.82, kappe: 48 / 252.1 },
   // Titan (L4): Jorden ses aldrig gennem disen herfra, så kloden har intet kort. Kappen er lidt mindre end nettets 130 km.
@@ -191,6 +191,11 @@ export function lavMåneklode({ st, R }) {
   return {
     gruppe,
     sætH0,
+    kappe: MK.kappe, // kappens vinkel (radianer fra stedet, til testen af hullet)
+    // Fra stedets retninger til månens (til landskabets overgang ved kanten, isverden.js)
+    tilMåne: new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(gruppe.quaternion)).transpose(),
+    get kort() { return u.tKort.value; },
+    get kortSrgb() { return u.uSrgb.value > 0.5; },
     // Kortet (en grå udgave: hent med farve: false; er det hentet i farver før, regnes det tilbage i shaderen)
     sætKort(t) {
       u.tKort.value = t;

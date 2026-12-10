@@ -176,6 +176,7 @@ export default {
       else hentM(`${id}-${KORT_KVALITET()}.jpg`, (t) => {
         if (!nu()) return;
         klode.sætKort(t);
+        land?.klodeKort?.(t, klode.kortSrgb, klode.tilMåne); // (overgangen ved landskabets kant, isverden.js)
         kortHentet = true;
         if (!land) bjælke.vent(`Henter isen på ${MÅ.navn} …`, () => aktiv);
       }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; } });
@@ -184,6 +185,7 @@ export default {
         data = d;
         land = (id === 'titan' ? lavTitanverden : lavIsverden)({ renderer: verden.renderer, data, hent: hentM, st: ST });
         land.gruppe.visible = false;
+        if (klode.harKort) land.klodeKort?.(klode.kort, klode.kortSrgb, klode.tilMåne);
         måne.add(land.gruppe);
         gruppe.add(land.himmelGruppe);
         if (land.regn) gruppe.add(land.regn);
@@ -1549,6 +1551,34 @@ export default {
         rejsTil: (m) => rejsTil(m),
         // Gør den igangværende flyvning (eller rejse) færdig
         hop: () => { if (flyvning) flyvning.T = 1e-6; if (rejse && rejse.fase === 'væk') rejse.t = 1e3; if (rejse && rejse.fase === 'mod') rejse.t = 1e3; },
+        // Hullet i kloden under landskabet (Måner, 10. december 2026): tegner billedet og læser pixlerne i et gitter af
+        // punkter over hullet (ud til 90 % af kappens kant), der vender mod kameraet og er i billedet. Giver den mørkeste
+        // (0-255) og antal punkter. Sort betyder, at man ser gennem hullet (hverken kappen eller landskabet er tegnet dér).
+        hulPrøve: () => {
+          if (!land || !klode) return null;
+          const r = verden.renderer, gl = r.getContext();
+          kamera.updateMatrixWorld();
+          r.render(verden.scene, kamera);
+          const rk = klode.kappe * 0.9 * RK, px = new Uint8Array(4), v = new THREE.Vector3(), n = new THREE.Vector3(), tilKam = new THREE.Vector3();
+          const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+          let mørkest = 255, antal = 0;
+          for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+            const ø = (i / 4) * rk, s = (j / 4) * rk, d2 = ø * ø + s * s;
+            if (d2 > rk * rk) continue;
+            const fald = RK - Math.sqrt(RK * RK - d2); // (klodens krumning)
+            v.set(ø, -fald, s);
+            n.set(ø, RK - fald, s).normalize(); // (lodret op i punktet)
+            land.gruppe.localToWorld(v);
+            n.transformDirection(land.gruppe.matrixWorld);
+            if (n.dot(tilKam.copy(kamera.position).sub(v)) <= 0) continue; // (bag kloden)
+            v.project(kamera);
+            if (Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95 || v.z > 1) continue;
+            gl.readPixels(Math.round((v.x * 0.5 + 0.5) * W), Math.round((v.y * 0.5 + 0.5) * H), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+            mørkest = Math.min(mørkest, Math.max(px[0], px[1], px[2]));
+            antal++;
+          }
+          return { mørkest, antal, landskab: land.gruppe.visible, kappe: !land.gruppe.visible };
+        },
         // Stil flyvningen ned på et bestemt sted (0-1) og hold den dér (til billeder af nedstigningen)
         flyvTil: (s) => { if (tilstand === 'kredsløb') land1(); if (flyvning) { flyvning.t = s; flyvning.T = 1e9; } },
         // Hoppet: start det, og (til billeder) stil det på t sekunder
