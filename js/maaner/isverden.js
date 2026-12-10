@@ -13,6 +13,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
+import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
@@ -40,7 +41,7 @@ const MÅNE_LYS = {
 };
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
-const KLUMPER_FULD = !LAV_KVALITET;
+const KLUMPER_FULD = () => efterTrin(false, true); // (grafiktrinnet, læst når shaderen bygges)
 
 const lysPåIsenMed = (skær) => (solY, solSynlig, fase) => SOLLYS * Math.max(solY, 0) * THREE.MathUtils.smoothstep(solY, -0.01, 0.02) * solSynlig + SOLLYS * skær * fase * 0.12 + 0.004;
 // Eksponeringen ud fra Solens højde (solY), hvor meget af Solen der ses, og planetens fase (Europa, hvis måne ikke er
@@ -165,7 +166,7 @@ function fragment(sne, solTan, maks, R, kortSkala) {
       vec2 vaek = -solV / max(length(solV), 1e-4);
       vec2 mot = vec2(solV.x >= 0.0 ? 1.0 : -1.0, solV.y >= 0.0 ? 1.0 : -1.0);
       float klH = 0.0, skygge = 0.0;
-      for (int lag = 0; lag < ${KLUMPER_FULD ? 2 : 1}; lag++) {
+      for (int lag = 0; lag < ${KLUMPER_FULD() ? 2 : 1}; lag++) {
         float str = lag == 0 ? 1.4 : 0.45;
         float vis = 1.0 - smoothstep(0.05, 0.14, fod / str);
         if (vis <= 0.0) continue;
@@ -517,12 +518,14 @@ export function lavIsverden({ renderer, data, hent, st }) {
   // Himlen og planeten følger kameraet og står i verden (L2: landskabet og kloden kan være skaleret, når man er højt
   // oppe, se js/maaner/staamaaner.js, men himlen må ikke)
   const himmelGruppe = new THREE.Group();
-  const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const anisotropi = Math.min(efterTrin(8, 8, 16), renderer.capabilities.getMaxAnisotropy());
   // Skyggerne som afstand til kanten (glatte, skarpe kanter), og lag 0 (2 km) i 2048 × 2048 på pc, ca. 1 m pr. pixel
-  // (jeres fund 7. december 2026: kantede, sorte klatter, når lyset gled ind over skrænten ved Damascus Sulcus)
+  // (jeres fund 7. december 2026: kantede, sorte klatter, når lyset gled ind over skrænten ved Damascus Sulcus).
+  // Grafiktrinnet Høj (10. december 2026): lag 0 i 4096 (ca. 0,5 m pr. pixel) og et finere net tæt på (1536 × 1200).
   const kerne = lavKerne({
     renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks, kant: true,
-    skyggeStr: TEST_HURTIG || LAV_KVALITET ? null : [2048, 1024, 1024, 1024],
+    skyggeStr: TEST_HURTIG ? null : efterTrin([1024, 512, 1024, 512], [2048, 1024, 1024, 1024], [4096, 2048, 2048, 1024]),
+    net: TEST_HURTIG ? null : efterTrin([640, 640], [1024, 900], [1536, 1200]),
   });
   const u = {
     ...kerne.u,
@@ -556,7 +559,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   // planet.js) regnes i den samme skala. Saturn får ringenes skygge (ringTekstur fra ringe.js) og ringene som en streg.
   const ring = saturn ? ringTekstur() : null;
   const jupiter = lavGasplanet({
-    skala: 1, radius: 1, polRadius: PL.pol / PL.r, segmenter: TEST_HURTIG ? 48 : LAV_KVALITET ? 64 : 128, måner: 1,
+    skala: 1, radius: 1, polRadius: PL.pol / PL.r, segmenter: TEST_HURTIG ? 48 : efterTrin(64, 128, 192), måner: 1,
     ...(saturn ? { ringTekstur: ring, ringInd: RING_IND / PL.r, ringUd: RING_UD / PL.r } : {}),
   });
   const jupG = new THREE.Group();
@@ -618,7 +621,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const { sætLag, højdeVedSted } = kerne;
   const fotoNavn = (navn) => (TEST_HURTIG ? navn.replace('.jpg', '-lille.jpg') : navn);
   const højdeNavn = (navn) => (TEST_HURTIG ? navn.replace('.png', '-lille.png') : navn);
-  const PLANET_KORT = `${PL.id}-${TEST_HURTIG ? '1k' : LAV_KVALITET ? '2k' : '4k'}.jpg`;
+  const PLANET_KORT = `${PL.id}-${TEST_HURTIG ? '1k' : efterTrin('2k', '4k')}.jpg`;
   let hentId = 0;
   let klar = false;
   // Hent lagene og planetens kort, og kald færdig, når alle er hentet og lagt i grafikkortet (læg, som ved Mars)
@@ -653,7 +656,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       hent(`maaner-landskab/${fotoNavn(L.foto)}`, (t) => { ny[`tF${k}`] = t; ét(); }, { farve: false, kanaler: 1, anisotropi, rundt: false, fejl: ét, vendt: true });
     });
     mangler++;
-    hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: LAV_KVALITET ? 2 : 4, fejl: ét });
+    hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: efterTrin(2, 4, 8), fejl: ét });
     ét();
   }
 

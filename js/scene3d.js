@@ -10,6 +10,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { grafiktrin, vedTrinskift, vogtGrafik, vilHaveGpu } from './grafiktrin.js';
 
 // Tablets og telefoner (fingre i stedet for mus) får lidt færre effekter, så det kører glat
 export const LAV_KVALITET = matchMedia('(pointer: coarse)').matches;
@@ -96,12 +97,19 @@ export function lavVerden(lærred) {
   komponist.addPass(new OutputPass());
   // Kantudglatning (G2, 20. november 2026): efter tonemappingen, for begge virker på det færdige billede. Pc'en får SMAA
   // (tre trin, finder kanterne og blander langs dem, pænest), touch FXAA (ét trin, billigst, lidt blødere billede).
-  const kanter = LAV_KVALITET ? (gemteKanter.FXAA = new FXAAPass()) : lavSMAA();
+  // Grafiktrinnet Tablet (og touch i undertrinnet Basis) får FXAA, Normal og Høj SMAA (js/grafiktrin.js).
+  const kanter = basis() ? (gemteKanter.FXAA = new FXAAPass()) : (gemteKanter.SMAA = lavSMAA());
   komponist.addPass(kanter);
 
   Object.assign(verden, { renderer, scene, kamera, styring, komponist, glød, kanter });
 
   if (LAV_KVALITET && !TEST_HURTIG) setTimeout(forvarmSMAA, 2500); // (når den første skærm er i gang)
+  // Grafiktrinnet skifter (kontakten i hjælpen eller automatikken): skarphed, kanter og glød med det samme. Resten
+  // (skygger, net og partikler) følger, næste gang en del bygges.
+  vedTrinskift(() => {
+    brugSkarphed();
+    skiftKanter(basis() ? 'FXAA' : 'SMAA');
+  });
 
   addEventListener('resize', tilpasStørrelse);
   // Mobiler ændrer størrelse lidt efter, at skærmen drejes
@@ -109,6 +117,7 @@ export function lavVerden(lærred) {
   tilpasStørrelse();
 
   let sidst = performance.now();
+  let forrigeNu = sidst;
   renderer.setAnimationLoop((nu) => {
     noterBillede(nu - sidst);
     const dt = Math.min(0.05, (nu - sidst) / 1000);
@@ -121,7 +130,14 @@ export function lavVerden(lærred) {
     if (ROLIG) styring.autoRotate = false;
     styring.update(dt);
     if (TEST_HURTIG) renderer.render(scene, kamera);
-    else { komponist.render(dt); vogtKanter(nu); vogtTrin(nu); }
+    else {
+      const måler = gpuStart();
+      komponist.render(dt);
+      if (måler) gpuSlut();
+      vogtKanter(nu); vogtTrin(nu);
+      vogtGrafik({ ms: nu - forrigeNu, gpuMs: gpuSidst(), loft: skærmLoft(), ro: nyeShadere(nu) || nu < grafikRo });
+    }
+    forrigeNu = nu;
     noterShadere(nu);
   });
   return true;
@@ -218,9 +234,10 @@ export function skiftKanter(slags) {
   const { komponist, kanter } = verden;
   if (!komponist || kanterSlags() === slags) return;
   const lav = () => (slags === 'SMAA' ? lavSMAA() : slags === 'FXAA' ? new FXAAPass() : null);
-  const ny = LAV_KVALITET && slags ? (gemteKanter[slags] ??= lav()) : lav();
+  // (Begge gemmes også på pc, for grafiktrinnet kan skifte frem og tilbage. Kun en ukendt frigives.)
+  const ny = slags ? (gemteKanter[slags] ??= lav()) : lav();
   const i = komponist.passes.indexOf(kanter);
-  if (kanter) { komponist.removePass(kanter); if (!LAV_KVALITET) kanter.dispose(); }
+  if (kanter) { komponist.removePass(kanter); if (!Object.values(gemteKanter).includes(kanter)) kanter.dispose(); }
   if (ny) {
     ny.enabled = kanter?.enabled ?? true; // holder Gåderne pause (MSAA), gør den nye det også
     komponist.insertPass(ny, i < 0 ? komponist.passes.length : i);
@@ -288,10 +305,18 @@ const grænse = (navn) => (trin.tung ? TRIN_GRÆNSER_TUNG : TRIN_GRÆNSER)[navn]
 // Et loft for skarpheden, som en skærm kan sætte for en tid (null = intet). Bruges af Stå på Mars på touch, når
 // grafikkortet ikke kan følge med (js/solsystem/skarphed.js).
 let skarpLoft = null;
+// Grafiktrinnene (js/grafiktrin.js): Tablet som touch før (1,5 i Basis, 2 i Skarp, og 1 på pc), Normal som pc før (op
+// til 2), Høj mindst 1,5 (også på en skærm med devicePixelRatio 1-1,25: billedet tegnes større og skaleres ned, så
+// kanter og fine detaljer bliver skarpere) og højst 2.
 function skarphed() {
   if (TEST_HURTIG) return 0.5;
-  return Math.min(devicePixelRatio, LAV_KVALITET && trin.navn !== 'høj' ? 1.5 : 2, skarpLoft ?? Infinity);
+  const g = grafiktrin();
+  const pr = g === 'hoej' ? Math.max(devicePixelRatio, 1.5) : devicePixelRatio;
+  const loft = g !== 'tablet' ? 2 : !LAV_KVALITET ? 1 : trin.navn === 'høj' ? 2 : 1.5;
+  return Math.min(pr, loft, skarpLoft ?? Infinity);
 }
+// Billedet tegnes som i trinnet Tablet i undertrinnet Basis: FXAA og gløden i en fjerdedel af opløsningen
+const basis = () => grafiktrin() === 'tablet' && !(LAV_KVALITET && trin.navn === 'høj');
 // Skarpheden ændres: lærredet og komponistens mål får den nye størrelse (koster et kort ryk, så det sker sjældent)
 function brugSkarphed() {
   const { renderer, komponist } = verden;
@@ -315,7 +340,7 @@ export function sætTrin(navn) {
   trin.navn = navn;
   trin.tungHøj = navn === 'høj' && trin.tung;
   nulstilTrinMåling();
-  if (!verden.renderer) return;
+  if (!verden.renderer || grafiktrin() !== 'tablet') return; // (undertrinnene gælder kun i grafiktrinnet Tablet)
   brugSkarphed();
   skiftKanter(navn === 'høj' ? 'SMAA' : 'FXAA');
 }
@@ -331,7 +356,36 @@ export function vælgKvalitet(tilladt, id = null) {
   trin.låst = faldet.has(id);
   if (!tilladt || trin.låst || (trin.tung && !trin.tungHøj)) sætTrin('basis');
   nulstilTrinMåling();
+  grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000; // (grafiktrinnenes værn måler heller ikke lige efter et skift)
 }
+let grafikRo = 0;
+
+// Grafikkortets tid pr. billede (til grafiktrinnenes automatik på pc, js/grafiktrin.js): EXT_disjoint_timer_query_webgl2
+// (fx Chrome på pc). Måles kun, mens automatikken bruger det. Med ?maal måler måleren selv (kun én måling ad gangen
+// kan være i gang), og så bruges dens tal.
+const gpu = { ext: undefined, venter: [], sidst: null };
+function gpuStart() {
+  if (!vilHaveGpu()) { gpu.sidst = null; return false; }
+  if (globalThis.atomlabMålerGpuMs) return false;
+  const gl = verden.renderer.getContext();
+  if (gpu.ext === undefined) gpu.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  if (!gpu.ext) return false;
+  while (gpu.venter.length && gl.getQueryParameter(gpu.venter[0], gl.QUERY_RESULT_AVAILABLE)) {
+    const q = gpu.venter.shift();
+    const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
+    gl.deleteQuery(q);
+    gpu.sidst = gl.getParameter(gpu.ext.GPU_DISJOINT_EXT) ? null : ns / 1e6;
+  }
+  if (gpu.venter.length > 6) return false;
+  const q = gl.createQuery();
+  gl.beginQuery(gpu.ext.TIME_ELAPSED_EXT, q);
+  gpu.venter.push(q);
+  return true;
+}
+function gpuSlut() {
+  verden.renderer.getContext().endQuery(gpu.ext.TIME_ELAPSED_EXT);
+}
+const gpuSidst = () => (globalThis.atomlabMålerGpuMs ? globalThis.atomlabMålerGpuMs() : gpu.sidst);
 
 // Kun til testene: slår den automatiske måling til eller fra
 export function autoTrin(til) { trinAuto = LAV_KVALITET && til; faldet.clear(); trin.låst = false; nulstilTrinMåling(); }
@@ -343,7 +397,7 @@ function nulstilTrinMåling() {
 }
 
 function vogtTrin(nu) {
-  if (!trinAuto || !trin.tilladt || trin.låst) return;
+  if (!trinAuto || !trin.tilladt || trin.låst || grafiktrin() !== 'tablet') return;
   const dt = (nu - trin.sidst) / 1000;
   trin.sidst = nu;
   // Et ryk, en skjult fane og billederne lige efter nye shadere tæller ikke (de siger intet om, hvad grafikkortet kan)
@@ -506,7 +560,7 @@ export function tilpasStørrelse() {
   komponist.setSize(innerWidth, innerHeight);
   // Gløden regner selv i halv opløsning. På telefoner og tablets halverer vi den en gang til (den er sløret alligevel),
   // undtagen i kvalitetstrinnet Høj.
-  if (LAV_KVALITET && trin.navn !== 'høj') {
+  if (basis()) {
     const pr = renderer.getPixelRatio();
     verden.glød.setSize(innerWidth * pr * 0.5, innerHeight * pr * 0.5);
   }

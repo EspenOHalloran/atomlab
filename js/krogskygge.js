@@ -10,11 +10,12 @@
 import * as THREE from 'three';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { verden, LAV_KVALITET, TEST_HURTIG, kvalitetstrin } from './scene3d.js';
+import { grafiktrin } from './grafiktrin.js';
 
 // Skyggen regnes i halv bredde og højde (en fjerdedel af punkterne). atomlabAOSkala: kun til at prøve andre i et værktøj.
 const SKALA = globalThis.atomlabAOSkala ?? 0.5;
 const PRØVER = LAV_KVALITET ? 8 : 16; // retninger pr. punkt (GTAO) og punkter i udglatningen bagefter
-const VÆRN = !LAV_KVALITET && !new URLSearchParams(location.search).has('test');
+const VÆRN = !new URLSearchParams(location.search).has('test'); // (også på touch, når man selv har valgt Normal eller Høj)
 const VÆRN_FPS = 40;
 // Touch (22. november 2026, efter målingen på Tab A11): I Høj kostede skyggen så meget på tabletten (Mali-G615, lærred
 // 1920 × 1200), at Værkstedets kerne faldt fra Høj til Basis (32 billeder/s, ryk på 50-77 ms, mens tegningen på
@@ -111,7 +112,8 @@ function lavPas() {
 // den giver sand) eller null = slukket.
 export function brugKrogskygge(nyt) {
   const { komponist } = verden;
-  if (!komponist || TEST_HURTIG || (LAV_KVALITET && !PÅ_TOUCH)) return; // (touch: intet trin, ingen lag og ingen shadere)
+  // (touch i grafiktrinnet Tablet: intet trin, ingen lag og ingen shadere. Valgt man selv Normal eller Høj, er den med)
+  if (!komponist || TEST_HURTIG || (LAV_KVALITET && !PÅ_TOUCH && grafiktrin() === 'tablet')) return;
   valg = nyt;
   værn.tid = værn.billeder = værn.sidst = 0;
   værn.slukket = false;
@@ -132,7 +134,8 @@ export function brugKrogskygge(nyt) {
   verden.opdateringer.add(vogt);
 }
 
-const må = () => !værn.slukket && (!LAV_KVALITET || kvalitetstrin() === 'høj');
+// Grafiktrinnet Tablet: ingen skygge i krogene (heller ikke på pc). På touch i Tablet kun i undertrinnet Skarp (PÅ_TOUCH).
+const må = () => !værn.slukket && (grafiktrin() !== 'tablet' || (LAV_KVALITET && PÅ_TOUCH && kvalitetstrin() === 'høj'));
 
 // Hvert billede: Slår skyggen til og fra med kvalitetstrinnet (touch), værnet (pc) og skærmens når() (fx kun, mens
 // saltkrystallen vises)

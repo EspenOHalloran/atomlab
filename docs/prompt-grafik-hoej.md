@@ -5,6 +5,8 @@
 ---
 
 ## Session 1: "Småting · Grafiktrinene" (Opus, effort høj)
+**Lavet 10. december 2026** (koden i [kode/grafiktrin.md](kode/grafiktrin.md), status i [lige-nu/smaating.md](lige-nu/smaating.md)). Jeres tre målinger står i Ikke afprøvet. Mars er ikke med endnu.
+
 Læs CLAUDE.md-læsekortet, `docs/retning.md` (budget og ydelse), tjekliste E, `docs/kode/` om `scene3d.js` (`LAV_KVALITET`, `TEST_HURTIG`) og `docs/kode/maaner-staa.md`.
 
 **Tre trin, valgt ud fra målinger, ikke ud fra grafikkortets navn:**

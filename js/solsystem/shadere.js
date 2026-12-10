@@ -13,7 +13,9 @@ import { verden, TEST_HURTIG } from '../scene3d.js';
 // landingen, hvor billedet er tonet ned, til flyvningen).
 // færdig() kaldes, når alle programmerne er klar (eller ikke kunne laves her).
 // mål: et andet mål at tegne i end scenens (fx Gådernes sorte hul, der tegnes i et lag for sig).
-export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true, færdig = () => {}, mål } = {}) {
+// alle: også det, der er skjult lige nu (fx regnen, fontænerne og isklumpen i Stå på månerne, som ellers lavede deres
+// shadere, første gang de blev vist: 25-66 ms i jeres målinger 7.-8. december 2026). Gøres synligt kun under compile.
+export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true, færdig = () => {}, mål, alle = false } = {}) {
   const { renderer, komponist, kamera, scene } = verden;
   const baggrund = renderer.extensions.has('KHR_parallel_shader_compile');
   if (!baggrund && !hovedtråd) { færdig(); return; }
@@ -22,12 +24,15 @@ export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true
   // Samme mål som tegningen: Gløden tegner scenen i et billede uden tonemapping (komponistens buffer), testene direkte
   // på skærmen. Ellers bliver det andre udgaver af shaderne, end dem der bruges.
   renderer.setRenderTarget(mål !== undefined ? mål : TEST_HURTIG ? null : komponist.readBuffer);
+  const skjulte = [];
+  if (alle) objekt.traverse((o) => { if (!o.visible) { skjulte.push(o); o.visible = true; } });
   try {
     materialer = [...renderer.compile(objekt, kamera, scene)];
   } catch {
     færdig();
     return;
   } finally {
+    for (const o of skjulte) o.visible = false;
     renderer.setRenderTarget(før);
   }
   const færdige = new Set();
