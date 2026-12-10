@@ -26,6 +26,7 @@
 
 import * as THREE from 'three';
 import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue } from '../scene3d.js';
+import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
@@ -59,7 +60,7 @@ const LANDSKAB_FRA = 900; // km: under denne højde vises landskabet over kloden
 const LANDSKAB_FRA_TITAN = 60; // km: (højere oppe skjuler disen det helt: under 5 % af lyset fra jorden når op)
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
-const KORT_KVALITET = TEST_HURTIG ? '2k' : LAV_KVALITET ? '4k' : '8k';
+const KORT_KVALITET = () => (TEST_HURTIG ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes)
 const Y = new THREE.Vector3(0, 1, 0);
 const glat = (t) => t * t * (3 - 2 * t);
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -103,6 +104,7 @@ export default {
     let ventLand = false; // man trykkede på ringen, før landskabet var klar
     let vist = false; // tæppet er tonet ud
     let startet = false; // kameraet er stillet i kredsløb (første billede)
+    let grafikMålt = false; // grafiktrinnet er målt (eller skulle ikke måles) i dette besøg
     const gemt = {};
     const bjælke = lavHentebjælke();
     const skarpVagt = lavSkarphedVagt(); // skarpheden efter behov på touch, mens man står (som Stå på Mars)
@@ -171,7 +173,7 @@ export default {
       måne.add(klode.gruppe);
       bjælke.vent(`Henter ${MÅ.navn} …`, () => aktiv);
       if (id === 'titan') kortHentet = true; // (Titan: jorden ses ikke gennem disen fra rummet, så kloden har intet kort)
-      else hentM(`${id}-${KORT_KVALITET}.jpg`, (t) => {
+      else hentM(`${id}-${KORT_KVALITET()}.jpg`, (t) => {
         if (!nu()) return;
         klode.sætKort(t);
         kortHentet = true;
@@ -311,7 +313,8 @@ export default {
       if (!shadere) {
         shadere = 'i gang';
         const mit = måneNr;
-        lavShadereFørst(land.gruppe, () => aktiv && mit === måneNr, { færdig: () => { if (mit === måneNr) shadere = 'klar'; } });
+        // Hele månens scene, også det, der er skjult (regnen, fontænerne, isklumpen), så landingen ikke laver nye shadere
+        lavShadereFørst(gruppe, () => aktiv && mit === måneNr, { alle: true, færdig: () => { if (mit === måneNr) shadere = 'klar'; } });
         return;
       }
       if (shadere !== 'klar' || !land.forbered()) return;
@@ -1354,6 +1357,9 @@ export default {
       }
       dækHul();
       if (land && !klar && (!rejse || rejse.fase === 'venter')) forbered();
+      // Grafiktrinnene (pc, Automatisk): Første gang man står stille på en måne i dette besøg, måles grafikkortet i ca. 3 s
+      // (js/grafiktrin.js). Er der masser af luft i Normal, går den til Høj.
+      if (!grafikMålt && tilstand === 'står' && !flyvning && !hop && klar) grafikMålt = maalGrafik() || true;
       // Tæppet toner ud, når kloden er hentet
       if (!vist && kortHentet && land) {
         vist = true;

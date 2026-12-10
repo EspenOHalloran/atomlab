@@ -34,6 +34,8 @@ const billeder = (n) => fm((n) => new Promise((ok) => {
   requestAnimationFrame(f);
 }), n);
 await vent(() => atomlabTest.solsystem.fænomen()?.vist?.());
+await fm(() => { window.verdenPr = () => document.querySelector('canvas').width / innerWidth; });
+if (process.env.KUN === '1') await fm(() => atomlabTest.paneler.skiftKunGrafik('solsystem', true));
 const ud = { trin, enhed, måner: {} };
 for (const måne of MÅNER) {
   if (måne !== 'europa') {
@@ -54,9 +56,11 @@ for (const måne of MÅNER) {
     median: +sorteret[sorteret.length >> 1].toFixed(1),
     kald: tal.kald, trekanter: tal.trekanter, teksturer: tal.teksturer,
     nyeShadereVedLanding: tal.programmer - shadereFør,
-    skarphed: await fm(() => atomlabTest.grafik?.skarphed?.() ?? null),
-    trin: await fm(() => atomlabTest.grafik?.trin?.() ?? null),
+    skarphed: await fm(() => verdenPr()),
+    trin: await fm(async () => (await import('/js/grafiktrin.js').catch(() => null))?.grafiktrin?.() ?? null),
+    shadere: (await fm(() => atomlabMålerTest.tekst())).split('\n').filter((l) => /shader/.test(l)).slice(-6),
   };
+  await p.addStyleTag({ content: '.maaler { display: none !important; }' });
   await p.screenshot({ path: `${UD}/${navn}-${måne}.png` });
   console.log(måne, JSON.stringify(ud.måner[måne]));
 }

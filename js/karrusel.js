@@ -11,6 +11,7 @@ import { ROLIG, LAV_KVALITET, centrerVindue, passerTil } from './scene3d.js';
 import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } from './menubaggrund.js';
 import { VERDENER } from './skaerme.js';
 import { forløbTaget, nulstilFremgang } from './fremgang.js';
+import { lavGrafikvalg } from './grafikvalg.js';
 import { forløbI } from './data/forloeb/liste.js';
 import { åbnForløb } from './gaa.js';
 
@@ -237,6 +238,7 @@ export function lavKarrusel({ fremgang, radius }) {
     hjælp.classList.add('skjult');
     visDinFremgang();
   });
+  lavGrafikvalg(); // kontakten for grafiktrinnene (Automatisk, Tablet, Normal, Høj)
 }
 
 // Træk med finger eller mus: ringen følger, og når man slipper, fortsætter den med farten og falder på plads

@@ -3023,6 +3023,11 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .fremgang-verden .fremgang-ikon { width: 24px; height: 24px; }
 .fremgang-verden .fremgang-ikon .kort-ikon { transform: scale(0.36); }
 .fremgang-ialt { margin: 12px 0 0; text-align: right; color: var(--svag); font-size: 14px; }
+/* Grafiktrinnene i menuens hjælp (js/grafikvalg.js, 10. december 2026): fire knapper som en radiogruppe */
+.grafik-valg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.grafik-valg .knap { min-height: 44px; flex: 1 1 auto; }
+.grafik-valg .knap[aria-checked="true"] { background: rgba(95, 227, 255, 0.22); border-color: var(--accent); color: #fff; }
+.grafik-nu { color: var(--svag); font-size: 14px; margin: 0 0 6px; }
 /* Telefon på højkant: mindre kort og ikoner */
 @media (max-width: 560px) and (orientation: portrait) {
   .karrusel { --kb: 236px; }

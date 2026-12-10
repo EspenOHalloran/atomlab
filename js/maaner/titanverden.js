@@ -16,13 +16,15 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
+import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne } from '../solsystem/landskab-kerne.js';
 import { døgnPå, solRetning, solBredde, månenAf } from '../data/maaner/staamaaner.js';
 import { DIS, REGN } from '../data/maaner/titan.js';
 
 export { ØJE };
-const SPEJL = !LAV_KVALITET && !TEST_HURTIG; // kysten spejlet i søen (pc)
-const REGN_ANTAL = TEST_HURTIG ? 300 : LAV_KVALITET ? 1000 : 3200;
+// Efter grafiktrinnet, når Titan bygges (10. december 2026): kysten spejlet i søen (Normal og Høj) og regndråberne
+const SPEJL = () => !TEST_HURTIG && efterTrin(false, true);
+const REGN_ANTAL = () => (TEST_HURTIG ? 300 : efterTrin(1000, 3200, 6400));
 
 // ---------- Disen (fælles GLSL) ----------
 // Afstande og højder i km. op: lodret op ved kameraet (verden). Farverne fra Huygens (lineære, som kuplen i nedtur.js):
@@ -189,7 +191,7 @@ const NET_EKSTRA = /* glsl */ `
 
 function fragment() {
   return /* glsl */ `
-  ${SPEJL ? '#define SPEJL' : ''}
+  ${SPEJL() ? '#define SPEJL' : ''}
   ${LUFT_GLSL}
   uniform sampler2D tF0, tF1, tF2, tF3;   // jordens lysstyrke (grå, 0,5 = middel)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (AO)
@@ -427,7 +429,8 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   // Kernen uden skyggekort (diffust lys), et lavere net på tablet (drejebogens afsnit 11: 512 × 512)
   const kerne = lavKerne({
     renderer, R, bred: '0.0', maks: 130000, hMaks: () => data.hMaks, skygger: false,
-    net: TEST_HURTIG ? null : LAV_KVALITET ? [512, 512] : null,
+    // Høj: et finere net, så kanten ved Vid Flumina får mere dybde og detalje tæt på
+    net: TEST_HURTIG ? null : efterTrin([512, 512], [1024, 900], [1536, 1200]),
   });
   const lu = { uSol: kerne.u.uSol, uLys: { value: 1 } }; // (de fælles uniforms for disen)
   const kamH = { value: 0 };
@@ -475,10 +478,11 @@ export function lavTitanverden({ renderer, data, hent, st }) {
 
   // Regnen (i laboratoriet): punkter i verden om kameraet (kun når man står, k = 1)
   const regnGeo = new THREE.BufferGeometry();
-  const frø = new Float32Array(REGN_ANTAL * 4);
-  for (let i = 0; i < REGN_ANTAL * 4; i++) frø[i] = Math.random();
+  const regnN = REGN_ANTAL();
+  const frø = new Float32Array(regnN * 4);
+  for (let i = 0; i < regnN * 4; i++) frø[i] = Math.random();
   regnGeo.setAttribute('froe', new THREE.BufferAttribute(frø, 4));
-  regnGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(REGN_ANTAL * 3), 3));
+  regnGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(regnN * 3), 3));
   const ru = { ...lu, uTid: u.uTid, uKam: { value: new THREE.Vector3() }, uPx: { value: 800 } };
   const regnMat = new THREE.ShaderMaterial({
     uniforms: ru, vertexShader: REGN_VERTEX, fragmentShader: REGN_FRAGMENT, transparent: true, depthWrite: false,
@@ -600,7 +604,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
         måne: MÅ.id, planet: 'saturn', ringe: false,
         klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.ao, ao: k.ao, regner: kerne.venterAO(),
         solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
-        solSynlig: 1, fase: 0, kamH: højdeKm, regn: u.uRegn.value, dislag: du.uStyrke.value, spejl: SPEJL,
+        solSynlig: 1, fase: 0, kamH: højdeKm, regn: u.uRegn.value, dislag: du.uStyrke.value, spejl: SPEJL(),
       };
     },
     frigiv() {

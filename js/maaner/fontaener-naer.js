@@ -22,11 +22,13 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG, ROLIG } from '../scene3d.js';
+import { efterTrin } from '../grafiktrin.js';
 import { lokalt } from '../data/maaner/staamaaner.js';
 
 const GRAD = Math.PI / 180;
 // Antal korn (drejebogens afsnit 11: højst ca. 12.000 punkter på tablet i alt)
-export const ANTAL = TEST_HURTIG ? { korn: 600, sne: 300 } : LAV_KVALITET ? { korn: 2500, sne: 1000 } : { korn: 6000, sne: 3000 };
+// Efter grafiktrinnet, når fontænerne bygges (Høj: dobbelt så mange)
+export const ANTAL = () => (TEST_HURTIG ? { korn: 600, sne: 300 } : efterTrin({ korn: 2500, sne: 1000 }, { korn: 6000, sne: 3000 }, { korn: 12000, sne: 6000 }));
 const MAKS_PX = LAV_KVALITET ? 2.2 : 2.8; // kornene er små gnister på skærmen
 
 // Fælles GLSL: lyset på et punkt i fontænerne (fremadspredning, skyggen i revnen og Enceladus' skygge)
@@ -317,7 +319,7 @@ export function lavFontæner({ st, R, kilder }) {
 
   // Kornene: små gnister nederst i strålerne (smal kegle, ca. ±6°), der flyver op og toner ud efter 8-16 s (højst ca. 2 km
   // oppe), så man ser bevægelsen uden at himlen fyldes af prikker
-  const n = ANTAL.korn;
+  const n = ANTAL().korn;
   const kilde = new Float32Array(n * 3), ret = new Float32Array(n * 3), data = new Float32Array(n * 4);
   const op = new THREE.Vector3(), tværs = new THREE.Vector3(), l = new THREE.Vector3(), v = new THREE.Vector3();
   for (let j = 0; j < n; j++) {
@@ -366,7 +368,7 @@ export function lavFontæner({ st, R, kilder }) {
   gruppe.add(fjern.mesh);
 
   // ---------- Sneen ----------
-  const sn = ANTAL.sne;
+  const sn = ANTAL().sne;
   const sP = new Float32Array(sn * 3), sD = new Float32Array(sn * 4);
   for (let j = 0; j < sn; j++) {
     sP.set([rnd(), rnd(), rnd()], j * 3);
