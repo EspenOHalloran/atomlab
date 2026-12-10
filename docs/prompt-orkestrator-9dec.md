@@ -18,7 +18,7 @@ Navngiv chatten "Orkestrator · Grafik, Einstein og navigation". Du starter sess
 - **Hver opgave starter kun med jeres go** (8. december: "vente på go for resten"). Spørg kort med anbefaling først, én ting ad gangen.
 
 ## 3. Det, der var i gang 8. december
-- "Småting · Rettelser efter afprøvningen 8. december" (session_01VDmQu8R3U8bNjRcH8qhyp5, [prompt-rettelser-8dec.md](prompt-rettelser-8dec.md) + tvillingen i `tid.js`, lysuret i Einsteins tur og du-form i kernesætningerne). Asteroidebæltet er merget (#653). Tjek, om Måner-PR'en og den lille PR (lysuret og du-formen) er merget; hvis ja, arkivér sessionen. Hvis den står stille ved en grænse: "Fortsæt, hvor du slap."
+- "Småting · Rettelser efter afprøvningen 8. december" (session_01VDmQu8R3U8bNjRcH8qhyp5, [prompt-rettelser-8dec.md](prompt-rettelser-8dec.md) + tvillingen i `tid.js`, lysuret i Einsteins tur og du-form i kernesætningerne). Asteroidebæltet er merget (#653). Alt er merget (#659, #660), og sessionen er arkiveret (8. december). Rest: linket "Se lysuret ›" (`lige-nu/smaating.md`). Hvis den står stille ved en grænse: "Fortsæt, hvor du slap."
 
 ## 4. Køen (hver med jeres go, i den rækkefølge medmindre I siger andet)
 | # | Opgave | Prompt | Model og effort |
@@ -31,6 +31,7 @@ Navngiv chatten "Orkestrator · Grafik, Einstein og navigation". Du starter sess
 | 6 | Asteroidebæltet A3 (Vesta og Ceres) | `docs/drejebog-asteroidebaeltet.md` afsnit 17 | Opus, xhigh |
 | 7 | Måner L5 (eftersyn, Opus xhigh i stedet for Fable) | `docs/drejebog-maaner-landing.md` afsnit 17 + punkterne til L5 i `lige-nu/maaner.md` | Opus, xhigh |
 | 8 | Asteroidebæltet A4 (turen og eftersynet) | drejebogen afsnit 17 + punktet om bevægelsesstriber og whoosh-lyd | Opus, xhigh |
+| 9 | Jupiters måner i flybyen + knapperne til landing i flybyen (Europa, Enceladus, Titan). Jeres go 10. december. Lille, kan rykkes frem, hvis I vil | [prompt-flyby-maaner.md](prompt-flyby-maaner.md) | Opus, høj |
 
 Nr. 4 og 5 rører begge fælles navigation og må ikke køre samtidig (det gør de heller ikke med én ad gangen). Efter nr. 1 og 2: bed jer måle med `?maal` på Tab A11, jeres Iris Xe og jeres søns RTX 4060-laptop (guiden står i `ikke-afproevet.md`).
 
