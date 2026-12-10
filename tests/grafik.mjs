@@ -313,7 +313,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await auto.goto(`${ADRESSE}/?test#vaerksted`);
   await auto.waitForFunction(() => window.atomlabTest?.klar(), null, { timeout: 30000 });
   const førAuto = await tilstand(auto);
-  await auto.evaluate(async () => { window.grafikModul = await import('/js/grafiktrin.js'); grafikModul.autoGrafik(true, false); });
+  await auto.evaluate(async () => { window.grafikModul = await import('/js/grafiktrin.js'); grafikModul.HØJ_GRÆNSE.ryk = 30; grafikModul.autoGrafik(true, false); });
   await auto.waitForFunction(() => grafikModul.grafiktrin() === 'normal', null, { timeout: 60000, polling: 500 }).catch(() => {});
   const efterAuto = await tilstand(auto);
   const måler = await auto.evaluate(() => grafikModul.maalGrafik());

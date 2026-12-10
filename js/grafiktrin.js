@@ -19,7 +19,8 @@ export const TRIN_NAVN = { auto: 'Automatisk', tablet: 'Tablet', normal: 'Normal
 // op: grafikkortet under gpuMs (gennemsnit) i opTid sekunder, mens billederne følger skærmens loft (mindst opAndel).
 //   Iris Xe bruger 10-12 ms på månerne (jeres målinger 7.-8. december 2026), så den bliver i Normal.
 // ned: under nedAndel af loftet (dog mindst nedFps) i nedTid sekunder, eller grafikkortet over nedGpuMs.
-export const HØJ_GRÆNSE = { gpuMs: 6, opAndel: 0.92, opTid: 3, nedAndel: 0.75, nedFps: 45, nedGpuMs: 14, nedTid: 2 };
+// ryk: billeder over så mange sekunder tæller ikke (testene sætter den højere, for testbrowseren er langsom).
+export const HØJ_GRÆNSE = { gpuMs: 6, opAndel: 0.92, opTid: 3, nedAndel: 0.75, nedFps: 45, nedGpuMs: 14, nedTid: 2, ryk: 0.5 };
 
 const læs = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const skriv = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* (privat vindue) */ } };
@@ -96,7 +97,7 @@ export function vogtGrafik({ ms, gpuMs, loft, ro }) {
   if (!autoTil || valg !== 'auto') return;
   const m = nu === 'normal' ? måling : nu === 'hoej' ? høj : null;
   if (!m) return;
-  if (ro || ms > 500) { m.tid = m.billeder = 0; m.gpu.length = 0; return; }
+  if (ro || ms > HØJ_GRÆNSE.ryk * 1000) { m.tid = m.billeder = 0; m.gpu.length = 0; return; }
   m.tid += ms / 1000;
   m.billeder++;
   if (gpuMs !== null && gpuMs !== undefined) m.gpu.push(gpuMs);
