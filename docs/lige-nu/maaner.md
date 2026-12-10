@@ -9,12 +9,11 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d", og "fortælling, ui/ux og 3d skal være i top"). ✓ **Drejebogen** (lavet 6. december 2026, Opus xhigh, [drejebog-maaner-landing.md](../drejebog-maaner-landing.md)): én tur i 6 trin på Europa (Conamara Chaos), Enceladus (Damascus Sulcus) og ved Titans sø Ligeia Mare (Vid Flumina). Byggetrinene (et go pr. trin): ✓ **L1** kernen og isen på Europa (xhigh, 6. december 2026), ✓ **L2** landingen og Europa-turen (xhigh, 6.-7. december 2026), ✓ **L3** Enceladus (xhigh, 7. december 2026), ✓ **L4** Titan (max, 7.-8. december 2026), **L5** eftersyn og ydelse (xhigh, Opus i stedet for Fable).
 
 ## Senest lavet
-**8. december 2026: Rettelser efter jeres afprøvning** ([prompt-rettelser-8dec.md](../prompt-rettelser-8dec.md) punkt 1-4, status **prøve**).
-- **Liv og metan** (jeres søns spørgsmål): "Kan der være liv, når søerne er metan?" i Titans panel og i trin 5 (mikrober, stofferne fra disen, vand under isen er omstridt, liv i metan kun en idé, Dragonfly fra 2034).
-- **"Ned til søen"** gik op til ca. 143 m gennem klippen. Vejen løftes nu over landskabet (mindst 40 m midt på), og testen tjekker det.
-- **Navnene** Conamara Chaos, Damascus Sulcus, Vid Flumina og Ligeia Mare står i Ordbogen (tjekket mod IAU) og kan trykkes på i panelerne.
-- **Under isen** var i rigtig størrelse (6,3 på skærmen mod 6,2). Nu siger panelet det, når begge måner ses.
-- Før det: L4 Titan (8. december 2026, status prøve), nu i [historikken](../arkiv/historik/maaner.md).
+**10. december 2026: Rettelse, hullet i Enceladus under landingen** (jeres fund på telefonen, status **prøve**).
+- **Fejlen:** Ca. 400 km oppe stod et sort felt over Damascus Sulcus. Landskabets motor (`landskab-kerne.js`) tegnede kun 7 af 16 stykker, fordi den gik ud fra, at kameraet står over stedet. Nu kommer kameraets retning med, og alle stykker, der ses, tegnes hele vejen ned (Europa, Enceladus og Titan tjekket, pc og telefon).
+- **Sømmen ved landskabets kant** (en skarp bue ca. 50 km oppe på Enceladus): Landskabets yderste ring bruger nu klodens kort og lys, så man ikke ser, hvor de mødes.
+- **Testen:** `hulPrøve()` i `maaner-staa` læser pixlerne over hullet under faldet mod Europa og Enceladus. Detaljer: [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md).
+- Før det: Rettelserne 8. december 2026 (liv og metan, vejen ned til søen, navnene), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17.

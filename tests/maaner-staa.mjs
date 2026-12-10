@@ -13,6 +13,8 @@
 // rummet), metan, is og synkefarten i Node, lagene, teksterne, knappen ved Titan og vejen fra "Land med Huygens", og i
 // browseren: rejsen, faldet gennem disen til kanten af kløften, stranden, isklumpen og lupen, regnen, knapperne og turens
 // trin 5-6 med kernesætning A og vejene.
+// Rettelsen 10. december 2026: under faldet mod Europa og Enceladus ses der aldrig gennem hullet i kloden under
+// landskabet (pixlerne over hullet er ikke sorte).
 import { statSync, readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { STEDER, DØGN, EUROPA, ENCELADUS, SIDE, KNAP, TAL, PUSLE, HVORFOR, HVORFOR_ENCELADUS, SIDE_ENCELADUS, TAL_ENCELADUS, KNAP_ENCELADUS, HOP, solRetning, jupiterSet, planetSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, planetFase, klokken, døgnPå, fontæneStyrke, middelAnomali } from '../js/data/maaner/staamaaner.js';
@@ -226,6 +228,24 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => t.tilstand() === 'kredsløb');
   const igen = await f((t) => ({ s: t.scenen(), k: t.kamera() }));
   tjek('"↑ Op i kredsløb": tilbage over kloden med ringen, landskabet skjult og near over 0,3 m', igen.s.ring && !igen.s.landskab && igen.k.near > 0.01, JSON.stringify(igen));
+  // Hullet i kloden under landskabet (rettelsen 10. december 2026: på telefonen sås et sort felt over Damascus Sulcus ca.
+  // 400 km oppe, for landskabets stykker blev sorteret fra, når kameraet ikke stod over stedet). Flyvningen ned stilles
+  // på nogle steder, og pixlerne over hullet må ikke være sorte. Bagefter landes der, og man flyver op i kredsløb igen.
+  const hulIFaldet = async (navn) => {
+    const prøver = [];
+    for (const s of [0.05, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]) {
+      await f((t, s) => t.flyvTil(s), s);
+      await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // (et helt billede)
+      prøver.push(await f((t) => ({ ...t.hulPrøve(), km: Math.round(t.kamera().højde / 1000) })));
+    }
+    tjek(`faldet mod ${navn}: hullet i kloden under landskabet er dækket hele vejen (pixlerne over det er ikke sorte)`, prøver.filter((p) => p.antal >= 5).length >= 2 && prøver.every((p) => p.antal === 0 || p.mørkest > 12), JSON.stringify(prøver));
+    await f((t) => t.hop());
+    await vent((t) => t.stillet());
+    await f((t) => t.op1());
+    await f((t) => t.hop());
+    await vent((t) => t.tilstand() === 'kredsløb');
+  };
+  await hulIFaldet('Europa');
 
   // ---------- Enceladus i laboratoriet (L3) ----------
   // Rejsen: "Enceladus" i bjælken, kameraet trækker sig væk, tæppet toner ind, og Enceladus hentes. Bagefter står man i
@@ -238,6 +258,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('rejsen til Enceladus: kameraet trækker sig væk, og bagefter står man i kredsløb om Enceladus med ringen, og panelet har Enceladus\' side', rejse === 'væk' && ek.s.ring && ek.r[2] >= 56 && !ek.s.landskab && ek.k.afstand < 2000
     && eside.kort.includes('tigerstriberne') && eside.tal.includes('Saturn på himlen') && eside.emner.length === 4, JSON.stringify([rejse, ek, eside.kort, eside.tal]));
   await side.screenshot({ path: `${UD}/staa-enceladus-kredsloeb.png` });
+  await hulIFaldet('Enceladus');
   // Landingen på kanten af revnen: Saturn (29,3° bred, ca. 15,5° oppe mod 337°) med ringene, Solen ca. 23° oppe mod
   // nordøst, fontænerne og sneen ses, og Saturns midte står i hullet
   await f((t) => t.land1());

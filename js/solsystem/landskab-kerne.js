@@ -244,10 +244,10 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
 
   // ---------- Nettet ----------
   // Jorden: ét net pr. stykke med samme materiale. Lige før et stykke tegnes, tjekkes det, om stykkets retninger (set
-  // ovenfra) ligger uden for de retninger, billedet dækker. Så tegnes det ikke (drawRange). Kameraet står lige over
-  // midten (højst ca. 10 cm ved siden af, for man drejer om et punkt foran det), så det er nok at se på retningerne
-  // til billedets fire hjørner. Kigger man næsten lodret ned eller op, tegnes alle. Det sker i onBeforeRender, for her
-  // er kameraet flyttet færdigt i dette billede.
+  // ovenfra) ligger uden for de retninger, billedet dækker. Så tegnes det ikke (drawRange). Står man på stedet, er
+  // kameraet lige over midten (højst ca. 10 cm ved siden af, for man drejer om et punkt foran det), så det er nok at se
+  // på retningerne til billedets fire hjørner. Ellers kommer kameraets retning fra midten med (se regnSynlige). Kigger
+  // man næsten lodret ned eller op, tegnes alle. Det sker i onBeforeRender, for her er kameraet flyttet færdigt.
   const mat4 = new THREE.Matrix4();
   const kamLok = new THREE.Vector3();
   const hj = new THREE.Vector3();
@@ -269,19 +269,26 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
       if (hj.y < -NED) alle = true;
       vinkler[i] = Math.atan2(hj.x, -hj.z); // fra nord mod øst
     }
-    // Det mindste udsnit af cirklen, der rummer de fire retninger: det modsatte af det største hul mellem dem. Er
-    // hullet under en halv omgang, står lodret op eller ned inde i billedet, og så ses alle retninger.
+    // Står kameraet ikke over midten (under flyvningen ned, på stranden ved Titan, puslespillet), ligger et punkt, man
+    // ser, i en retning fra midten mellem kameraets egen retning fra midten og blikkets retning. Så kommer kameraets
+    // retning med blandt vinklerne (Måner, 10. december 2026: ellers manglede stykker højt oppe over Enceladus, og man
+    // så gennem hullet i kloden). Under 0,5 m ved siden af er margenen HALV nok.
+    const n = Math.hypot(kamLok.x, kamLok.z) > 0.0005 ? 5 : 4;
+    vinkler.length = n;
+    if (n === 5) vinkler[4] = Math.atan2(kamLok.x, -kamLok.z);
+    // Det mindste udsnit af cirklen, der rummer vinklerne: det modsatte af det største hul mellem dem. Er hullet under
+    // en halv omgang, står lodret op eller ned inde i billedet (eller kameraet ser ind over midten), og så ses alle.
     const v = vinkler.sort(stigende);
     let hul = 0, efter = 0;
-    for (let i = 0; i < 4; i++) {
-      const g = i < 3 ? v[i + 1] - v[i] : v[0] + 2 * Math.PI - v[3];
+    for (let i = 0; i < n; i++) {
+      const g = i < n - 1 ? v[i + 1] - v[i] : v[0] + 2 * Math.PI - v[n - 1];
       if (g > hul) { hul = g; efter = i; }
     }
     if (alle || hul < Math.PI) {
       synlige.halv = Math.PI;
       return;
     }
-    const start = v[(efter + 1) % 4];
+    const start = v[(efter + 1) % n];
     const bredde = 2 * Math.PI - hul;
     synlige.midt = start + bredde / 2;
     synlige.halv = bredde / 2;

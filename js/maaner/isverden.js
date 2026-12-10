@@ -16,6 +16,7 @@ import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
+import { MÅNE_KLODE } from './maaneklode.js';
 import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
 
 export { ØJE };
@@ -54,8 +55,9 @@ export const eksponering = lavEksponering(EUROPA);
 
 // ---------- Isens shadere ----------
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
-// kantede isklumper.
-function fragment(sne, solTan) {
+// kantede isklumper. maks: nettets rækkevidde (m), R: månens radius (m) og kortSkala (klodens kort til isens "rel",
+// maaneklode.js): til overgangen til kloden ved kanten.
+function fragment(sne, solTan, maks, R, kortSkala) {
   return /* glsl */ `
   ${sne ? '#define SNE' : ''}
   uniform sampler2D tF0, tF1, tF2, tF3;   // isens lysstyrke (grå, 0,5 = lagets middel, uden skyggerne)
@@ -70,6 +72,9 @@ function fragment(sne, solTan) {
   uniform float uIs, uOmkring;             // isens lysstyrke og lyset fra isen omkring (pr. måne)
   uniform vec2 uSted;                      // stedet (m, i lagenes retninger)
   uniform vec3 uKam;                       // kameraet (m fra stedet: øst, op, syd), fra landskab-kerne.js
+  uniform sampler2D tKlode;                // klodens kort (maaneklode.js) og om det er hentet, og hentet i farver
+  uniform float uKlodeKort, uKlodeSrgb;
+  uniform mat3 uTilMaane;                  // fra stedets retninger (øst, op, syd) til månens (som klodens kort)
   varying vec2 vEN;
   varying vec3 vRel;
   varying vec3 vN;
@@ -124,6 +129,22 @@ function fragment(sne, solTan) {
     vec3 w = vec3(kantV(u0), kantV(u1), kantV(u2));
     vec3 n = normalize(vN);
     float rel = 2.0 * lagLaes(tF0, tF1, tF2, tF3, u0, u1, u2, u3, w);
+    // Ud mod nettets kant glider landskabet over i kloden (maaneklode.js): isens lysstyrke fra klodens kort (med
+    // Cassinis og Galileos skygger i billedet), og længere nede ingen højder i lyset, skygger eller AO, ligesom kloden.
+    // Under flyvningen ned står kameraet op til ca. 65 km fra stedet, og så ses kanten (Måner, 10. december 2026:
+    // ellers en skarp bue mellem landskab og klode).
+    float tilKlode = smoothstep(${(0.6 * maks).toFixed(1)}, ${(0.97 * maks).toFixed(1)}, length(vRel.xz));
+    // Lodret op på kloden lige under punktet (også retningen fra månens midte)
+    vec3 nKlode = vec3(vRel.x, sqrt(max(${(R * R).toExponential(6)} - dot(vRel.xz, vRel.xz), 0.0)), vRel.z) / ${R.toFixed(1)};
+    if (tilKlode > 0.0 && uKlodeKort > 0.5) {
+      vec3 p = uTilMaane * nKlode;
+      float ku1 = 0.5 + atan(p.y, p.x) / 6.2831853;
+      float ku2 = fract(ku1 + 0.5) - 0.5;
+      float ku = fwidth(ku1) < fwidth(ku2) + 1e-6 ? ku1 : ku2;
+      float g = texture2D(tKlode, vec2(ku, 0.5 + asin(clamp(p.z, -1.0, 1.0)) / 3.14159265)).r;
+      if (uKlodeSrgb > 0.5) g = g <= 0.0031308 ? g * 12.92 : 1.055 * pow(g, 1.0 / 2.4) - 0.055;
+      rel = mix(rel, ${kortSkala.toFixed(3)} * g, tilKlode);
+    }
     // Isklumper tæt på (tegnet, billederne ser kun ting over ca. 20 m): to lag af celler med højst én klump hver, store
     // (1,4 m celler) og små (0,45 m). Europa: kantede og lyse, flest i det mørke, rodede felt mellem flagerne. Enceladus:
     // få og runde (sneen dækker dem). Skyggen falder væk fra Solen og kan kun komme fra cellen og de tre naboer mod Solen
@@ -292,14 +313,18 @@ function fragment(sne, solTan) {
     float sk = mix(1.0, skyggeAf(lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w)), uSkygger) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
+    n = normalize(mix(n, nKlode, tilKlode));
+    sk = mix(sk, 1.0, tilKlode);
+    ao = mix(ao, 1.0, tilKlode);
     // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), planetens skær og lyset fra isen omkring (den
     // solbeskinnede jord lyser op på skrænter, der vender væk fra Solen)
     float i = max(dot(n, uSol), 0.0);
     vec3 V = normalize(uKam - vRel); // (mod kameraet, også når det er højt oppe eller flyttet, L2)
     float ev = max(dot(n, V), 0.0);
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
-    float jord = uSolLys * max(uSol.y, 0.0) * 0.55; // den solbeskinnede is
-    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.2) * ao;
+    // (lodret er nKlode: 60 km fra stedet hælder jorden 2-14°, og så står Solen et andet sted på himlen)
+    float jord = uSolLys * max(dot(nKlode, uSol), 0.0) * 0.55; // den solbeskinnede is
+    float omkring = jord * (uOmkring * (1.0 - dot(n, nKlode)) + 0.2) * ao;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
     #ifndef SNE
@@ -309,7 +334,7 @@ function fragment(sne, solTan) {
     #endif
     #ifdef SNE
     // Det, der ligger i skygge på sne, er blåligt (lyset fra den lyse is omkring)
-    ud *= mix(vec3(0.86, 0.93, 1.06), vec3(1.0), smoothstep(0.1, 0.6, sk * max(i, 0.0) * 2.0));
+    ud *= mix(vec3(0.86, 0.93, 1.06), vec3(1.0), max(smoothstep(0.1, 0.6, sk * max(i, 0.0) * 2.0), tilKlode)); // (ikke på kloden)
     #endif
     // Glimt i rimfrosten: små krystaller, der spejler Solen (kun helt tæt på, hvor de er store nok på skærmen)
     if (naer > 0.0 && sk > 0.5) {
@@ -507,8 +532,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uNaer: { value: 1 },
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
+    tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN) });
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN, ML.maks, R, MÅNE_KLODE[MÅ.id].kortSkala) });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
 
@@ -661,6 +687,13 @@ export function lavIsverden({ renderer, data, hent, st }) {
     gruppe,
     himmelGruppe,
     gåTil,
+    // Klodens kort og retninger (fra maaneklode.js), til overgangen ved nettets kant
+    klodeKort(kort, srgb, tilMåne) {
+      u.tKlode.value = kort;
+      u.uKlodeKort.value = kort ? 1 : 0;
+      u.uKlodeSrgb.value = srgb ? 1 : 0;
+      u.uTilMaane.value.copy(tilMåne);
+    },
     get klar() { return klar; },
     get tid() { return klokke; },
     // Over 24 tæller et nyt døgn. Under 24 er det klokken i samme døgn (skyderen).
