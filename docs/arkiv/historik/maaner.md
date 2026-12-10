@@ -1,5 +1,11 @@
 # Historik: Måner
 
+**8. december 2026: Rettelser efter jeres afprøvning** ([prompt-rettelser-8dec.md](../prompt-rettelser-8dec.md) punkt 1-4, status **prøve**).
+- **Liv og metan** (jeres søns spørgsmål): "Kan der være liv, når søerne er metan?" i Titans panel og i trin 5 (mikrober, stofferne fra disen, vand under isen er omstridt, liv i metan kun en idé, Dragonfly fra 2034).
+- **"Ned til søen"** gik op til ca. 143 m gennem klippen. Vejen løftes nu over landskabet (mindst 40 m midt på), og testen tjekker det.
+- **Navnene** Conamara Chaos, Damascus Sulcus, Vid Flumina og Ligeia Mare står i Ordbogen (tjekket mod IAU) og kan trykkes på i panelerne.
+- **Under isen** var i rigtig størrelse (6,3 på skærmen mod 6,2). Nu siger panelet det, når begge måner ses.
+
 **8. december 2026: L4, Titan** (Opus max, status **prøve**). Turen har nu alle seks trin og tre måner, og "🧍 Stå ved Titans søer ›" ved Titan og i "Land med Huygens" åbner direkte ved Titan.
 - **Stedet:** kanten af kløften Vid Flumina (ca. 300 m dyb), ca. 1 km før floden løber ud i en bugt af havet Ligeia Mare, lagt efter Cassinis radarkort (USGS, 351 m) og de målte dybder (`lav_titan.py`). "🌊 Ned til søen" går ned til stranden ved bugten.
 - **Faldet** (14 s) gennem disen med lag, man falder igennem, og jorden dukker frem ca. 30 km oppe. Disen regnes langs synslinjen. Med "reducer bevægelse" tones der over.

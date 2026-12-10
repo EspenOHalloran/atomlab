@@ -40,7 +40,7 @@
 - **Europa tæt på** (7. december 2026, `#ifndef SNE` i `fragment`): revner (`celle`, celler på 3 m), krystallernes lysstyrke (12 cm), rim, glimt og glans, kam-støj på 4 og 1,3 m og farven hvid-blå is med brunt salt ud til ca. 1 km (`fod` under 2 m pr. pixel). Isklumperne er lysere og blålige med glans.
 - **Isverdenen** (`isverden.js`) er fælles: `MÅNE_LYS` pr. måne (nettets rækkevidde, planetens albedo og farve, isens lysstyrke `is`, lyset fra isen omkring `omkring` og `eksSkala`), `fragment(sne)` med `#define SNE` (hvid sne, blåt i skyggerne, få runde klumper) og `lavEksponering(m)`. Europas shader og tal er uændrede.
   - **Saturn:** `lavGasplanet` med `ringTekstur` (ringenes skygge på Saturn). **Ringstregen** (`RINGSTREG_FRAGMENT`) og **ringskæret** på natsiden (`SKÆR_FRAGMENT`) tegnes på flader, der står 1,15 radier foran Saturn (gjort mindre, så de dækker de samme vinkler), og hver pixel regner selv strålen mod ringene og planeten. Stregens dækning regnes i pixlens vinkel mod ringenes plan (`fwidth(dn)`), så en ellipse på ca. 2 pixel er glat. Se erfaringerne om dybdebufferen.
-- **Kloden** (`maaneklode.js`): `MÅNE_KLODE` pr. måne (`kortSkala`: Europa 2,46, Enceladus 2,29, isens lysstyrke og kappen). Kuglen er delt i to net: **kappen** under landskabet (Europa 75 km, Enceladus 48 km fra stedet), som skjules, mens landskabet vises (`visKappe`), for revnen er dybere end `SÆNK`.
+- **Kloden** (`maaneklode.js`): `MÅNE_KLODE` pr. måne (`kortSkala`: Europa 2,46, Enceladus 2,29, isens lysstyrke og kappen). Kuglen er delt i to net: **kappen** under landskabet (Europa 75 km, Enceladus 48 km fra stedet), som skjules, mens landskabet vises (`visKappe`), for revnen er dybere end `SÆNK`. Kloden giver også `kappe` (vinklen), `tilMåne` (Matrix3 fra stedets retninger til månens), `kort` og `kortSrgb`, som `staamaaner.js` giver videre til landskabet med `land.klodeKort(kort, srgb, tilMåne)` (overgangen ved kanten, se nedenfor).
 - **Fontænerne** (`js/maaner/fontaener-naer.js`, `lavFontæner`): søjler (flader, der vender mod kameraet, 6 km høje, 60 m brede forneden og 0,11 bredere pr. km), et gardin langs revnen (0,9 km højt, pletvis), korn (gnister i strålerne, `ANTAL.korn` 6.000 / 2.500 på tablet / 600 i tests) og sne i en kasse om kameraet (3.000 / 1.000 / 300). Fra kredsløb søjler op til 250 km fra alle fire revner (over 40 km oppe). Lyset: Henyey-Greenstein (g 0,62), skyggen i revnen (`uSkyggeH` efter Solens højde) og Enceladus' skygge efter solnedgang. Styrken følger banen (`fontæneStyrke(middelAnomali(klokke))`, 0,25-1, kraftigst ved ankomsten). Kontakten "Fontæner" og målerens "Fontæner og sne". Slukket, mens man gætter i trin 3.
 - **Hoppet** (`hopp()`, dobbelttryk, mellemrum eller "⤒ Hop"): lodret med `HOP.fart` (2,97 m/s) og Enceladus' tyngde, ca. 39 m og 52 s. Man kan dreje hovedet imens. Skiltet øverst siger fødderne over isen ("39 m over isen", `hopHøjde`, med en pil ned, `.maane-hoejde.hop`) og står øverst til venstre under banetegningen, hvis den er der. Mellemrum lytter i capture og kalder `preventDefault`, så tidsknappen (`js/pause.js`) ikke også skifter. Med `ROLIG` en toning op, 5 s og en toning ned.
 - **Banetegningen** (`js/maaner/banetegning.js`, `.maane-bane` i style.css): øverst til venstre (i midten lå den oven i Indstillinger på tablet og telefon), i trin 4 efter gættet (foldet ud) og i laboratoriet, mens tiden går (foldet sammen til knappen "Banen og fontænerne", `fold`, valget huskes, mens man er der, `baneÅben`). Banen er tegnet med e = 0,5 (står under tegningen). SVG'en har også `width`/`height` og figuren `max-width` i sig selv, så den aldrig bliver kæmpestor med et ældre style.css i cachen (rodårsagen 7. december 2026).
@@ -55,6 +55,8 @@ Den blev trukket ud af `landskab.js` i L1, mens Mars var uændret (de samme bill
 - Desuden: `lavNet`, `sætLag(k, L)`, `højdeVed`, `højdeVedSted`, `hentet.h0`, `nytSted()`, `følgSol(aktiv)`, `opdater(kamera)`, `forbered()`, `test()`, `venterAO()`, `frigiv()` og `stop()`.
 - GLSL: `LAG_GLSL` (lagene i vertex-shaderen), `LAG_LÆS_GLSL` (`lagLaes` i fragment-shaderen) og `netVertex({ R, hoved, ekstra })`. Desuden `ØJE` = 1,7 m.
 - Det, der er nyt pr. klode, er overfladens fragment-shader, himlen og det, der står på jorden. Mars har det i `landskab.js`, og månerne har det i `isverden.js`.
+- **Stykkerne, der sorteres fra** (`regnSynlige`): Et stykke af nettet tegnes kun, hvis dets retninger fra midten ligger inden for billedets retninger (plus et halvt stykke og 8°). Står kameraet mere end 0,5 m fra midten (under flyvningen ned, på stranden ved Titan, puslespillet), kommer kameraets egen retning fra midten med, for et punkt, man ser, ligger i en retning mellem den og blikkets (rettelsen 10. december 2026: før manglede stykker højt oppe over Enceladus, og man så gennem hullet i kloden). `land().stykker` er [tegnet, 16].
+- **Overgangen til kloden ved nettets kant** (`isverden.js`, 10. december 2026): Fra 60 % til 97 % af `maks` glider isens lysstyrke over i klodens kort (`tKlode`, `uTilMaane`, `kortSkala` fra `MÅNE_KLODE`), normalen over i kuglens (`nKlode`, punktet på kuglen lige under), og skygger, AO og sneens blå skygge forsvinder. Lyset fra isen omkring bruger `nKlode` som lodret (60 km fra stedet på Enceladus hælder jorden 14°). Ændres lyset i `maaneklode.js`, skal overgangen følge med.
 
 ## Himlen over Europa
 Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. Stedets øst, nord og op kommer fra bredde og længde. Jupiter ses fra stedet (ikke fra midten). Solen står lodret over længden λ − H, hvor timevinklen H = (klokke − 12) / 24 · 360°, og deklinationen er 0.
@@ -81,23 +83,5 @@ Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. 
 
 - **Enceladus:** `KANT` (1000 m, stedet på voldens top lige ved kanten), `VOLD_S` (1000), `STÅ` (5000 m fra enden) og `AZ_SOL` (195°) i `lav_enceladus.py` hænger sammen med `STEDER.enceladus` (bredde og længde står i `enceladus.json`, og testen tjekker dem) og med startblikket: Laves lagene om, så tjek, at revnen kan ses fra øjenhøjde (kanten må ikke skjule den), og at Saturns underkant står over den anden kant. `klokke` 10 og `BANE_KLOKKE` (= stedets klokke) hænger sammen: ved ankomsten er fontænerne kraftigst.
 
-## Testadgang (`atomlabTest.solsystem.fænomen()`)
-Turens (`forløbTest()`) og desuden:
-| Navn | Hvad den gør |
-|---|---|
-| `tilstand()` | `'kredsløb'`, `'ned'`, `'står'`, `'op'`, `'pusleOp'`, `'pusle'` eller `'pusleNed'` |
-| `vist()`, `klar()` | Tæppet er tonet ud, og landskabet er klar til at blive vist |
-| `stillet()` | Kameraet står på isen (ingen flyvning) |
-| `land()` | `isverden.test()`: klokke, højde, net, stykker, skygger, ao, regner, solHøjde/solKompas, solSynlig, fase, jupiterKort, jupiterHøjde/jupiterKompas og jupiterBredde |
-| `kamera()` | højde (m), near, zoom, eksponering, glød, kompas, vinkel, k, ret og afstand (km fra midten) |
-| `scenen()` | landskab, ring, højde (teksten), modJupiter, navne og flyver |
-| `ringPå()`, `jupiterSes()` | Ringens knap på skærmen ([x, y, bredde]) og om Jupiters midte er i hullet |
-| `land1()`, `op1()`, `trykRing()`, `pusleOp()`, `pusleNed()` | Landingen, op i kredsløb, ringen og puslespillet (som knapperne) |
-| `hop()`, `flyvTil(s)` | Gør flyvningen færdig, eller stil flyvningen ned på et sted (0-1) og hold den dér (billeder) |
-| `pusle()`, `pusleFlyt(nr, x, y)`, `pusleSkærm(nr)`, `pusleLøs()` | Puslespillets fase, flagerne (lagt, afstand, vinkel), laget, ryggene, flyt en flage, dens ring og plads på skærmen, og "Vis mig" |
-| `kig(kompas, vinkel, zoom)` | Drejer blikket og stiller kikkerten |
-| `klokke(t)`, `solenBagJupiter()`, `formørkelse()` | Klokken, knappen og klokken, hvor formørkelsen starter |
-| `veje()` | Vejene i "Det så du" |
-| `måne()`, `rejsTil(id)` | Månen nu, og rejsen til en anden måne (L3) |
-| `hopp()`, `hopTil(t)`, `hopNu()` | Hoppet: start det, stil det på t sekunder, og hvor højt man er |
-| `fontæner()`, `fontænerTil(til)`, `bane()` | Fontænerne (antal, stråler, synlig nær/fjern/sne, styrke), slå dem til og fra, og banetegningen (vist, foldet, bund, prikken, måleren) |
+## Testadgang
+Flyttet til [maaner-staa-test.md](maaner-staa-test.md) (10. december 2026, da filen blev over 20 KB).
