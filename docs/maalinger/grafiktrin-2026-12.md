@@ -78,3 +78,15 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Ryk (7 over 50 ms):** De store er upload af kortene, ikke shadere: europa-8k.jpg 307 ms, enceladus-8k.jpg 317 ms, jupiter-4k.jpg 90 ms, saturn-4k.jpg 79 ms (når månen vælges, i kredsløb). Shaderne koster under 0,1 ms. Tre ryk på 88-102 ms ved valget af månen (lange opgaver, små kort og shadere).
 - **Forslag:** Læg 8k-kortene op i stykker (eller som ImageBitmap i en worker / i flere bidder over flere billeder), så de 300 ms-ryk forsvinder. Kan tages med i "Jorden tæt på", som alligevel rører teksturerne.
 - Iris Xe og Tab A11 er ikke målt igen endnu.
+
+## Måling 3: Tab A11 efter Grafiktrin 2 (11. december 2026 kl. 21:20, jeres måling)
+*Chrome 158, Mali-G615 MC2, 1280×800 (devicePixelRatio 1,5), lærred 1280×800 (pixelRatio 1), Tablet (Automatisk), undertrin Basis. Europa (to gange), Enceladus og sandsynligvis Titan.*
+
+- **Trinet er rigtigt:** Automatisk → Tablet. Skarpheden faldt én gang (21.19.01 på Europa: 1,5 → 1, 39 → 60 billeder/s) og skulle ikke falde igen på Enceladus. Rettelsen fra #669 virker.
+- **Samlet:** gennemsnit 68 billeder/s (loft 60-90), median 11 ms, men 95 % under 32 ms, 99 % under 38 ms og **53 ryk over 50 ms** på 130 s. Teksturer højst 117 MB (grænsen er ca. 150 MB).
+- **Rykkene, efter årsag:**
+  1. **Shadere på Mali ved landingen:** 269 ms, 183 ms, 136 ms og 133 ms (`tF0, tS0, tA0` = skyggernes/AO's regneshadere, og `farveLys…`). På pc koster de under 0,1 ms; på tabletten laves de ikke i baggrunden, men i ét stræk. **"0 shadere ved landingen" holder ikke på tabletten.**
+  2. **Kortene:** europa-4k.jpg 111-120 ms, enceladus-4k.jpg 131 ms (samme rettelse som 8k på pc: læg dem op i bidder).
+  3. **Skyggerne regnes igen, når Solen flytter sig** ("grove"): klynger af ryk på 51-77 ms (21.19.09-12 og 21.19.46-47), og mange "ingen kendt årsag" omkring dem.
+  4. **Undertrinnet vipper:** 21.18.27 Basis → Høj, 21.18.30 Høj → Basis (3 s senere), med en klynge af ryk på 51-67 ms imens.
+- **Forslag:** (a) lav skyggernes/AO's regneshadere på tabletten, før man vælger månen (eller del dem op), (b) læg 4k/8k-kortene op i bidder, (c) regn de grove skygger i mindre bidder eller sjældnere på Tablet, (d) lad Basis/Høj-undertrinnet ikke prøve Høj på "Stå på månerne" på tabletten.
