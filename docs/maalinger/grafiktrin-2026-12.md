@@ -90,3 +90,11 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
   3. **Skyggerne regnes igen, når Solen flytter sig** ("grove"): klynger af ryk på 51-77 ms (21.19.09-12 og 21.19.46-47), og mange "ingen kendt årsag" omkring dem.
   4. **Undertrinnet vipper:** 21.18.27 Basis → Høj, 21.18.30 Høj → Basis (3 s senere), med en klynge af ryk på 51-67 ms imens.
 - **Forslag:** (a) lav skyggernes/AO's regneshadere på tabletten, før man vælger månen (eller del dem op), (b) læg 4k/8k-kortene op i bidder, (c) regn de grove skygger i mindre bidder eller sjældnere på Tablet, (d) lad Basis/Høj-undertrinnet ikke prøve Høj på "Stå på månerne" på tabletten.
+
+## Måling 4: Iris Xe efter Grafiktrin 2 (11. december 2026 kl. 21:34, jeres måling)
+*Chrome 159, Intel Iris Xe, 1536×864 (devicePixelRatio 1,25), lærred 1920×1080, Automatisk. Europa, Enceladus og Titan.*
+
+- **Trinet er rigtigt:** 21.32.20 "Grafik: bliver i Normal (60 billeder/s, loft 60, grafikkortet 12,0 ms)". Ingen prøve på Høj, intet vip.
+- **Normal:** 60 billeder/s (loft 60), median 17 ms, 95 % under 17 ms, 99 % under 23 ms, grafikkortet 12-13 ms af 16,7 ms. 0,51 mio. trekanter, teksturer højst 232 MB.
+- **Luft:** kun ca. 3-4 ms i Normal. "Jorden tæt på" må derfor lægge meget lidt oven i Normal (det meste skal være Høj).
+- **Ryk (13 over 50 ms):** igen kortene, og værre end på RTX'en: europa-8k.jpg 475 ms, enceladus-8k.jpg 410 ms, jupiter-4k.jpg 194 ms, saturn-4k.jpg 114 ms (ved valget af månen). Shaderne koster højst 58 ms samlet (fire på én gang ved Enceladus), ellers 0-15 ms.
