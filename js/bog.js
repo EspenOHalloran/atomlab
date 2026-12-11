@@ -23,7 +23,7 @@
 //              første gang opslaget åbnes, og toner ind
 //   'ligning'  en side med en ligning (Einstein, E3 22. november 2026, js/bog-ligning.js): forordet, siden som skanning
 //              eller sat tekst (kontakten), de glødende steder, ligningen stor med "Led for led", "Regn selv" og de lukkede
-//              lag. Teksterne står i tekster.LIGNINGER[opslag.ligning]. Knappen videre kun, når der er et opslag efter
+//              lag. Teksterne står i tekster.LIGNINGER[opslag.ligning]. Spørgsmålet videre kun, når der er et opslag efter
 //   'om'       bogens sidste opslag "Om …" (H4, tekster.OM): navnet, højst to tal, højst tre sætninger, sidens vigtige
 //              knap (OM.knap med data-gaa, fx Saturn fra kanten, den røde tråd 18. november 2026), evt. et stille link
 //              (OM.ekstra med data-gaa og linje, fx Betelgeuse hos Tycho), højst fire
@@ -224,7 +224,8 @@ function forsideHTML(bog, f, harNæste = true) {
 function næsteSideHTML(opslag, nr) {
   if (nr === 0) return '';
   const n = opslag[nr + 1];
-  return `<div class="bog-næste">${n
+  // data-nav-bund: en besked står over knappen, ikke oven i den (stilguiden B21)
+  return `<div class="bog-næste" data-nav-bund>${n
     ? `<button class="knap bog-næste-knap" data-bladr="1"><span class="bn-lille">Næste side</span> <span class="bn-titel">${esc(n.titel)} ›</span></button>`
     : '<button class="knap bog-næste-knap" data-hylden><span class="bn-titel">Tilbage til hylden ›</span></button>'}</div>`;
 }
@@ -456,7 +457,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     ramme.scrollTop = 0;
     if (o.slags === 'scene' && lavScene) scene = lavScene(o, ramme.querySelector('.bog-scene'));
     else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1));
-    else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig, bladrVidere: () => bladr(1) });
+    else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig });
     else if (o.slags === 'om') scene = lavOm(ramme.querySelector('.bog-om-opslag'), tekster.OM);
     // Portrættet toner ind, når det er hentet (ingen tom ramme, der blinker)
     const img = ramme.querySelector('.bog-portræt img');

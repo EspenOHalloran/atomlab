@@ -13,6 +13,7 @@ import { bogMed, byggede, påHylden, rygLinje, HYLDE_LINJE } from './data/opdage
 import { forløbMed, forløbI } from './data/forloeb/liste.js';
 import { sætVindue, verden, ROLIG, LAV_KVALITET } from './scene3d.js';
 import { lyd } from './lyd.js';
+import { skjulUndertekst } from './beskeder.js';
 import { lavBog } from './bog.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbTest, lavTurKnap } from './forloeb.js';
 import { tagVentForløb, åbnFænomen, tagVentBog } from './gaa.js';
@@ -88,7 +89,8 @@ function startFortælling() {
   const tilbage = bog.antal() - nr - 1;
   const bladrVidere = næste ? `Bladr videre: Side ${nr + 2}, ${næste.titel}` : null;
   del.slutTekst = () => (tilbage > 0 ? `${v.sætning} Bogen har ${tilbage} ${tilbage === 1 ? 'side' : 'sider'} mere.` : v.sætning);
-  del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ↻ øverst.` } : null;
+  // Beskeden står kun 6 s (den dækker ellers laboratoriets knap på telefonen), og den forsvinder, når man bladrer
+  del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ↻ øverst.`, højst: 6000 } : null;
   // "Hvorfor …?" står bag sit spørgsmål på alle telefoner, ikke kun på langs: Bogens lærred blev ellers 120 px højt på en
   // telefon på højkant, når forklaringen stod fremme under Så (B20, 30. november 2026)
   del.mereBagKnap = true;
@@ -134,7 +136,7 @@ async function åbnBog(id, { fortælling = false } = {}) {
   bog = lavBog($('opdBog'), b, tekster, {
     rolig: ROLIG,
     lav: LAV_KVALITET,
-    påBladr: () => lyd.klik(),
+    påBladr: () => { lyd.klik(); skjulUndertekst(); },
     påHylden: () => { lyd.klik(); visHylde(); },
     // Første gang: "Begynd" starter fortællingen som et forløb. Ellers bladrer den bare til fortællingen.
     påBegynd: () => {

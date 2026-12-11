@@ -9,6 +9,7 @@
 // visBesked({ titel, tekst, type, varighed, forsinkelse, fast, trin, vedTrin, log, hvorfor })
 //   type: 'info', 'reaktion', 'henfald', 'advarsel', 'fase' (undertekster) eller 'klaret', 'opdaget' (piller)
 //   varighed: mindste tid i ms (ellers STÅ_TID). 0 = bliv stående, til noget nyt kommer.
+//   højst: står kun så mange ms (fx beskeden i en bog efter "Udforsk selv", der ellers dækker laboratoriets knap, B21).
 //   forsinkelse: vent så mange ms, før beskeden vises (så man når at se det, der sker).
 //   trin: [nr, ialt] viser små prikker, fx ved faserne i Kosmos. vedTrin(nr): et tryk på en prik går til trin nr.
 //   log: false = gem ikke beskeden i loggen.
@@ -361,7 +362,7 @@ function bladrKnap(tegn, navn, skridt) {
 function tidtager(u, faktor = 1) {
   clearTimeout(u.timer);
   if (u.b.fast || u.b.varighed === 0) return; // bliver stående, til den lukkes, eller noget nyt kommer
-  const ms = Math.max(u.b.varighed ?? 0, STÅ_TID) * (u.el.classList.contains('fuld') ? 1.3 : 1) * faktor;
+  const ms = (u.b.højst ?? Math.max(u.b.varighed ?? 0, STÅ_TID)) * (u.el.classList.contains('fuld') ? 1.3 : 1) * faktor;
   u.timer = setTimeout(() => {
     if (undertekst === u) fjernUndertekst();
   }, ms);

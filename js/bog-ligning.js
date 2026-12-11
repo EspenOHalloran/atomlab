@@ -21,7 +21,7 @@
 //          bevægelse og farver, når barnet trykker. Kun trinet, man er ved, står i listen, og det forrige resultat (res)
 //          står under formlen.
 //
-// ligningHTML(o, L, { harNæste, visning }) giver opslagets HTML, og lavLigning(felt, bogId, L, { rolig, bladrVidere })
+// ligningHTML(o, L, { harNæste, visning }) giver opslagets HTML, og lavLigning(felt, bogId, L, { rolig })
 // styrer det og giver { fjern(), test }.
 
 import { hentBillede } from './hentning.js';
@@ -229,7 +229,7 @@ function ryst(el, rolig) {
   el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 320 });
 }
 
-export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null } = {}) {
+export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
   let levende = true;
   let sted = null;
   let led = -1; // indekset i L.ligning.led, -1 før "Led for led"
@@ -538,7 +538,7 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
       fart(v) { vælgValg(v); },
       valgt: () => valgt,
       // Regnestykket i ligningen: trinet (0 er bogstaverne), antallet, om det kører af sig selv, og linjen, som den står
-      regnestykke: () => (rs && regnVist ? { nr: afspiller?.nr() ?? rs.linjer.length - 1, antal: rs.linjer.length, kører: Boolean(afspiller?.kører()), linje: stor.textContent.replace(/\s+/g, ' ').trim(), tekst: felt.querySelector('.lg-trin-tekst')?.textContent ?? '' } : null),
+      regnestykke: () => (rs && regnVist ? { nr: afspiller?.nr() ?? rs.linjer.length - 1, antal: rs.linjer.length, kører: Boolean(afspiller?.kører()), linje: [...stor.childNodes].filter((n) => !n.classList?.contains('lg-morf-kopi')).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim(), tekst: felt.querySelector('.lg-trin-tekst')?.textContent ?? '' } : null),
       næsteTrin: () => næsteLed(),
       sætTalInd,
       regnFormel: () => regnFormel?.textContent.replace(/\s+/g, ' ').trim() ?? null,
