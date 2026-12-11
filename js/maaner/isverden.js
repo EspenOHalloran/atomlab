@@ -522,10 +522,14 @@ export function lavIsverden({ renderer, data, hent, st }) {
   // Skyggerne som afstand til kanten (glatte, skarpe kanter), og lag 0 (2 km) i 2048 × 2048 på pc, ca. 1 m pr. pixel
   // (jeres fund 7. december 2026: kantede, sorte klatter, når lyset gled ind over skrænten ved Damascus Sulcus).
   // Grafiktrinnet Høj (10. december 2026): lag 0 i 4096 (ca. 0,5 m pr. pixel) og et finere net tæt på (1536 × 1200).
+  // Højs løft (jeres go 11. december 2026): alle fire lag i 4096 (skarpere skygger 1-60 km væk). Kortene har kun én
+  // kanal i Normal og Høj (R8: 4 × 2 × 16 MB i stedet for 4 × 2 × 64 MB), og der regnes dobbelt så mange pixel pr.
+  // billede i Høj, så en runde, mens Solen flytter sig, ikke tager længere end før (ca. 128 billeder). Tablet er uændret.
   const kerne = lavKerne({
     renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks, kant: true,
-    skyggeStr: TEST_HURTIG ? null : efterTrin([1024, 512, 1024, 512], [2048, 1024, 1024, 1024], [4096, 2048, 2048, 1024]),
+    skyggeStr: TEST_HURTIG ? null : efterTrin([1024, 512, 1024, 512], [2048, 1024, 1024, 1024], [4096, 4096, 4096, 4096]),
     net: TEST_HURTIG ? null : efterTrin([640, 640], [1024, 900], [1536, 1200]),
+    rød: efterTrin(false, true), strimmel: TEST_HURTIG ? null : efterTrin(null, null, 1024 * 512),
   });
   const u = {
     ...kerne.u,

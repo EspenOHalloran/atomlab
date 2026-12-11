@@ -23,8 +23,9 @@ import { DIS, REGN } from '../data/maaner/titan.js';
 
 export { ØJE };
 // Efter grafiktrinnet, når Titan bygges (10. december 2026): kysten spejlet i søen (Normal og Høj) og regndråberne
+// (Høj: tre gange så mange som Normal, Højs løft 11. december 2026)
 const SPEJL = () => !TEST_HURTIG && efterTrin(false, true);
-const REGN_ANTAL = () => (TEST_HURTIG ? 300 : efterTrin(1000, 3200, 6400));
+const REGN_ANTAL = () => (TEST_HURTIG ? 300 : efterTrin(1000, 3200, 9600));
 
 // ---------- Disen (fælles GLSL) ----------
 // Afstande og højder i km. op: lodret op ved kameraet (verden). Farverne fra Huygens (lineære, som kuplen i nedtur.js):
