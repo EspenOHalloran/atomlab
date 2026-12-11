@@ -211,7 +211,9 @@ export function lavOpdagelser() {
       lyd.klik();
       visHylde();
     } else if ((h.key === 'ArrowRight' || h.key === 'ArrowLeft') && !h.target.closest?.('input, textarea')) {
-      if (bog.bladr(h.key === 'ArrowRight' ? 1 : -1)) h.preventDefault();
+      const retning = h.key === 'ArrowRight' ? 1 : -1;
+      // Regnestykket i Einsteins ligning tager piletasterne først (et trin frem eller tilbage)
+      if (bog.scene()?.tast?.(retning, h.target) || bog.bladr(retning)) h.preventDefault();
     }
   }, true);
 }
@@ -255,6 +257,8 @@ export function testAdgang() {
     hylde: () => [...document.querySelectorAll('#opdHylde [data-bog]')].map((k) => ({ id: k.dataset.bog, bygget: k.classList.contains('opd-omslag') })),
     fortælling: () => startFortælling(),
     scene: () => bog?.scene()?.test ?? null,
+    // Den smarte rullebjælke: de elementer i bogen, der kan rulle nu ({ hvor, ned, op, mere, tommel })
+    rulning: () => bog?.rulning() ?? [],
     låst: () => $('opdBog').classList.contains('bog-låst'),
     forløb: forløbTest(),
   };

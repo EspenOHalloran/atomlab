@@ -7,10 +7,14 @@
 // Kun transform og opacity, så det kører glat på tabletten. Med ROLIG skifter det med det samme (stilguiden A10).
 //
 // pasInd(el) gør skriften mindre, til linjen kan være i sin kasse (de lange tal i E = mc² på telefonen).
-// lavAfspiller({ antal, vis, tid, først }) kører trinene af sig selv (ca. 1,2 s hver, bogstaverne 0,9 s) eller ét ad gangen
-// med næste().
+// lavAfspiller({ antal, vis, tid, først, svar }) kører trinene af sig selv (ca. 2,5 s hver, bogstaverne 2 s, og svaret står
+// 4 s, før afspilningen er slut) eller ét ad gangen med næste() og forrige().
+// Tempoet er jeres valg 11. december 2026 ("når du udfylder tallene i Einsteins ligninger, så går du for hurtigt frem").
 
-const TID = 450; // ms for ét skift
+const TID = 600; // ms for ét skift (450 før 11. december 2026)
+export const TRIN_TID = 2500; // ms hvert trin står, når regnestykket kører af sig selv (1200 før)
+export const BOGSTAV_TID = 2000; // bogstaverne (trin 0) står lidt kortere: dem har man lige set (900 før)
+export const SVAR_TID = 4000; // svaret står 4 s, før afspilningen er slut (så kommer "Se det igen" frem som slut)
 const STRÆK = '0.45em'; // så langt et nyt tal glider ind nedefra
 
 // Et leds "tekst" til sammenligning: det, der står, uden mellemrum
@@ -83,20 +87,22 @@ export function lysSvar(el, rolig = false) {
     { boxShadow: '0 0 0 2px transparent, 0 0 0 transparent', backgroundColor: 'transparent' },
     { boxShadow: '0 0 0 3px #c9a24a, 0 0 32px rgba(240, 180, 50, 0.95)', backgroundColor: 'rgba(255, 196, 70, 0.55)', offset: 0.45 },
     { boxShadow: '0 0 0 2px #c9a24a, 0 0 18px rgba(240, 180, 50, 0.7)', backgroundColor: 'rgba(255, 196, 70, 0.4)' },
-  ], { duration: 800, delay: TID * 0.5, easing: 'ease-out', fill: 'backwards' });
+  ], { duration: 1400, delay: TID * 0.5, easing: 'ease-out', fill: 'backwards' });
 }
 
-// Kører trinene 0 … antal − 1. vis(i) viser trin i. Af sig selv står hvert trin tid ms. næste() går ét trin frem med det
-// samme og stopper den automatiske kørsel (man trykker sig igennem)
-export function lavAfspiller({ antal, vis, tid = 1200, først = 900 }) {
+// Kører trinene 0 … antal − 1. vis(i) viser trin i. Af sig selv står hvert trin tid ms og svaret (det sidste) svar ms, før
+// kørslen er slut (vedSkift kaldes, når den er slut, så knapperne kan følge med). næste() og forrige() går ét trin frem
+// eller tilbage med det samme og stopper den automatiske kørsel (man trykker sig igennem i sit eget tempo)
+export function lavAfspiller({ antal, vis, tid = TRIN_TID, først = BOGSTAV_TID, svar = SVAR_TID, vedSkift = null }) {
   let nr = -1, timer = null, auto = false;
   const stop = () => { clearTimeout(timer); timer = null; auto = false; };
   function gå(i) {
     nr = Math.max(0, Math.min(i, antal - 1));
     vis(nr);
-    // Bogstaverne (trin 0) står lidt længere, så man ser, hvad tallene glider ind i
-    if (auto && nr < antal - 1) timer = setTimeout(() => gå(nr + 1), nr === 0 ? først : tid);
-    else auto = false;
+    if (!auto) return;
+    // Bogstaverne (trin 0) står lidt kortere, så man ser, hvad tallene glider ind i. Svaret står længst
+    if (nr < antal - 1) timer = setTimeout(() => gå(nr + 1), nr === 0 ? først : tid);
+    else timer = setTimeout(() => { timer = null; auto = false; vedSkift?.(); }, svar);
   }
   return {
     // Fra trin fra (standard 0, bogstaverne). Med af kører den selv videre
@@ -105,10 +111,12 @@ export function lavAfspiller({ antal, vis, tid = 1200, først = 900 }) {
       auto = af;
       gå(fra);
     },
-    næste() { stop(); if (nr < antal - 1) gå(nr + 1); },
+    næste() { stop(); if (nr < antal - 1) gå(nr + 1); else vedSkift?.(); },
+    forrige() { stop(); if (nr > 0) gå(nr - 1); else vedSkift?.(); },
     alle() { stop(); gå(antal - 1); },
     stop,
     nr: () => nr,
+    antal: () => antal,
     kører: () => auto,
     færdig: () => nr === antal - 1,
   };

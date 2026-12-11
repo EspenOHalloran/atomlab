@@ -50,6 +50,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, og startblikket på en smal skærm. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
+| [Rulning og rullebjælker](erfaringer/rulning.md) | Den smarte rullebjælke i bøgerne (et lag efter elementet, ikke en maske på papiret), piletasterne med to opgaver. |
 | [Forløb og ture: klodsens kode og tilstand](erfaringer/forloeb.md) | Forløb-klodsen: skjul med en klasse, scener, der deles med laboratoriet, `layout()` og flyvninger, lytte på skærmen, sideeffekter og belønninger under en øvelse. |
 | [Forløb og ture: plads og layout](erfaringer/forloeb-plads.md) | Smalle og lave skærme: tekst i 3D, linjen i en kolonne, plads mod zoom, kort, der skal kunne læses på telefonen, og at måle Så på højkant. |
 | [Forløb og ture: prøverne, gæt og svar](erfaringer/forloeb-proever.md) | Det, prøverne har lært: ventetid, ét trin og én idé, turene, man skal kunne finde, gættet, der ikke må afsløres (skilte, tal og scenen selv), og slutningen. |
