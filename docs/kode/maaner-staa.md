@@ -73,7 +73,7 @@ Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. 
 - Ændres `SOLLYS`, `EKSPONERING` eller "omkring", så tag billeder igen med `maane-kig.mjs` (ankomsten, ned mod klinten, formørkelsen kl. 17,25 og natten kl. 5,75).
 
 ## Konstanter, der hænger sammen med noget andet
-- `STEDER.europa.øst/nord` (−446, 140) står på kanten af en flage med en klint på ca. 35 m mod vest. Den er fundet i lagene fra `lav_isverden.py`, så laves lagene om, skal stedet tjekkes igen (højden og udsigten).
+- `STEDER.europa.øst/nord` (−404, 148, før −446, 140) står på toppen af en flage ca. 40 m øst for en klint på ca. 35 m mod vest, i solen ved ankomsten ([maaner-jorden.md](maaner-jorden.md)). Den er fundet i lagene fra `lav_isverden.py`, så laves lagene om, skal stedet tjekkes igen (højden og udsigten).
 - `blik` 262° og `vinkel` −3° ved ankomsten, og `klokke` 6,6: Solen står ca. 9° oppe i øst, og klinten kaster en lang skygge mod Jupiter. Testen tjekker Solens højde.
 - I `lav_isverden.py` hænger tre ting sammen: `E_SOL` (15°, Solens højde i Galileos billede), `RELIEF` = 1,0 og klint-modellen (`SKYGGE_Q` 0,22, `KLINT` tan 68°).
   - De er afprøvet ved at lyse højderne op igen som i billedet: korrelationen var 0,909, og skyggen var 2,0 % i billedet mod 1,8 % i tegningen.
@@ -82,6 +82,9 @@ Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. 
 - Lagenes størrelser (`LAG` i `lav_isverden.py`) står i `europa.json`, og koden læser dem derfra.
 
 - **Enceladus:** `KANT` (1000 m, stedet på voldens top lige ved kanten), `VOLD_S` (1000), `STÅ` (5000 m fra enden) og `AZ_SOL` (195°) i `lav_enceladus.py` hænger sammen med `STEDER.enceladus` (bredde og længde står i `enceladus.json`, og testen tjekker dem) og med startblikket: Laves lagene om, så tjek, at revnen kan ses fra øjenhøjde (kanten må ikke skjule den), og at Saturns underkant står over den anden kant. `klokke` 10 og `BANE_KLOKKE` (= stedets klokke) hænger sammen: ved ankomsten er fontænerne kraftigst.
+
+## Jorden tæt på
+Detaljerne i de første 0-50 m, blokkene i 3D og kortene i strimler: [maaner-jorden.md](maaner-jorden.md) (11. december 2026).
 
 ## Testadgang
 Flyttet til [maaner-staa-test.md](maaner-staa-test.md) (10. december 2026, da filen blev over 20 KB).

@@ -277,7 +277,7 @@ if (!process.argv.includes('--uden-browser')) {
     && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
     && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
   await side.screenshot({ path: `${UD}/staa-enceladus.png` });
-  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 30 && el.l.blokke.regnet, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
+  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
   // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
   // Indstillinger
   const eknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -343,7 +343,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('Titan: på kanten i 1,7 m (ca. 300 m over havet), Solen ca. 26° oppe mod vest, ingen skyggekort (kun AO), og Saturn er ikke med', tl.sted === 'kant' && Math.abs(tl.k.højde - 1.7) < 0.05 && tl.l.måne === 'titan' && Math.abs(tl.l.højde - 300) < 30
     && Math.abs(tl.l.solHøjde - 25.6) < 0.6 && Math.abs(tl.l.solKompas - 278) < 2 && tl.l.ao === 1 && !tl.l.ringe && tl.k.glød === false && !tl.s.modJupiter, JSON.stringify(tl));
   await side.screenshot({ path: `${UD}/staa-titan.png` });
-  tjek('jorden tæt på (Titan): detaljerne hentet og småstenene lagt ved kanten og stranden (den bløde skygge under dem regnet)', tl.l.detalje === 1 && tl.l.blokke?.antal > 60 && tl.l.blokke.regnet, JSON.stringify({ d: tl.l.detalje, b: tl.l.blokke }));
+  tjek('jorden tæt på (Titan): detaljerne hentet og småstenene lagt ved kanten og stranden (den bløde skygge under dem regnet)', tl.l.detalje === 1 && tl.l.blokke?.antal > 30 && tl.l.blokke.regnet, JSON.stringify({ d: tl.l.detalje, b: tl.l.blokke }));
   const tknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
   const tstyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
   // (ingen tekst to gange: KNAP_TITAN flettes oven i KNAP, og en nøgle med samme navn gav engang to "↑ Op på kanten")

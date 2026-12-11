@@ -19,8 +19,8 @@
 #
 # Brug: python3 -I lav_detalje.py [ud-mappe] [--kig]
 # Kræver numpy, scipy og Pillow. Skriver <måne>-detalje.png (1024), <måne>-detalje-512.png (tablet) og
-# <måne>-detalje-lille.png (256, testene) i maaner-landskab/. Med --kig også et skyggebillede af hver flise (Solen 12°
-# oppe fra øst) og et af fire fliser ved siden af hinanden, så man kan se, om der er kanter.
+# <måne>-detalje-lille.png (256, testene) i maaner-landskab/. Med --kig også et skyggebillede af fire fliser ved siden
+# af hinanden (Solen 12° oppe fra øst), kig-<måne>-detalje.png i den mappe, man står i, så man kan se, om der er kanter.
 
 import os, sys
 import numpy as np
@@ -205,7 +205,7 @@ def gem(navn, h, px, ud, kig):
         nl /= np.linalg.norm(nl, axis=-1, keepdims=True)
         lys = np.clip(nl @ sol, 0, 1) * 0.85 + 0.15 * ao
         b = np.clip(lys / max(np.percentile(lys, 99.5), 1e-6) * 235, 0, 255).astype(np.uint8)
-        Image.fromarray(np.tile(b, (2, 2))[::2, ::2], 'L').save(os.path.join(ud, f'kig-{navn}-detalje.png'))
+        Image.fromarray(np.tile(b, (2, 2))[::2, ::2], 'L').save(f'kig-{navn}-detalje.png')  # (i den mappe, man står i)
 
 
 if __name__ == '__main__':

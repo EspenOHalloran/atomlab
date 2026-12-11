@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 import { detaljeHoved } from './detalje.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 
 // Pr. måne: antal (Normal, Høj), hvor langt ud (m), diametre (m, mindst og størst), hvor stejl fordelingen er (flere små
 // end store: antal større end d ∝ d^-hæld), hvor flade (højde/bredde), kantede (flad skygning) og farven (lineær)
@@ -250,6 +251,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     skyggeScene.add(skygge);
     return { mesh, skygge };
   });
+  // Skyggekortets shader laves i baggrunden med det samme (ellers blev den lavet første gang under ca. 400 m, midt i
+  // landingen). Blokkenes egen shader laves med månens gruppe i kredsløb (staamaaner.js).
+  lavShadereFørst(skyggeScene, () => true, { hovedtråd: false, mål, scene: skyggeScene, kamera: skyggeKamera });
 
   // Læg blokkene om stederne ([øst, nord] m fra lagenes midte, det første er midten af nettet, uSted). img og L: lag 0's
   // højdekort og data (kernens hentet.h0 og lagData[0]), h0: højden under kameraet (uH0).

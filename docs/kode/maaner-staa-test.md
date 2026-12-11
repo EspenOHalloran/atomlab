@@ -8,7 +8,7 @@ Turens (`forløbTest()`) og desuden:
 | `tilstand()` | `'kredsløb'`, `'ned'`, `'står'`, `'op'`, `'pusleOp'`, `'pusle'` eller `'pusleNed'` |
 | `vist()`, `klar()` | Tæppet er tonet ud, og landskabet er klar til at blive vist |
 | `stillet()` | Kameraet står på isen (ingen flyvning) |
-| `land()` | `isverden.test()`: klokke, højde, net, stykker, skygger, ao, regner, solHøjde/solKompas, solSynlig, fase, jupiterKort, jupiterHøjde/jupiterKompas og jupiterBredde |
+| `land()` | `isverden.test()`: klokke, højde, net, stykker, skygger, ao, regner, solHøjde/solKompas, solSynlig, fase, jupiterKort, jupiterHøjde/jupiterKompas, jupiterBredde, `detalje` (1, når flisen tæt på er hentet) og `blokke` (`{ antal, kort, regnet }`, blokkene i 3D, [maaner-jorden.md](maaner-jorden.md)) |
 | `kamera()` | højde (m), near, zoom, eksponering, glød, kompas, vinkel, k, ret og afstand (km fra midten) |
 | `scenen()` | landskab, ring, højde (teksten), modJupiter, navne og flyver |
 | `ringPå()`, `jupiterSes()` | Ringens knap på skærmen ([x, y, bredde]) og om Jupiters midte er i hullet |
