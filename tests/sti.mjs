@@ -2,7 +2,8 @@
 // paneler foldet sammen og på telefon på langs (844×390) viser stien delen og stedet i én skærm pr. del, i Kosmos også
 // emnet og scenen ("Kosmos › Tid og rum › Hvordan kan det ske?" og "Scene 1 af 5: Den mærkelige regel"). Stien skubber
 // ikke knapperne i toplinjen og gør den ikke højere, og stedet står helt. Under en tur står stien, men scenelinjen er væk
-// (turens linje siger trinet). Et tryk på delens navn går ét niveau op (Solsystemet og Gåderne).
+// (turens linje siger trinet). Et tryk på delens navn går ét niveau op (Solsystemet og Gåderne). På telefon på højkant
+// skubber "Opdagelserne › Einstein" ikke knapperne ned (bogen blev lavere).
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 
 const b = await chromium.launch({ args: ARGS });
@@ -121,6 +122,14 @@ for (const [w, h] of [[1024, 768], [1920, 1080]]) {
     && await page.isHidden('#kosmos .topbjælke .system-status'), JSON.stringify(s));
   await page.context().close();
 }
+
+// ---------- Telefon på højkant (375×667): stien skubber ikke knapperne ned i bogen (stedet står under delens navn) ----------
+page = await nySide(375, 667);
+s = await til(page, 'opdagelser', () => window.atomlabTest.opdagelser.åbn('einstein'));
+for (let i = 0; i < 20 && s.vej !== 'Opdagelserne › Einstein'; i++) { await page.waitForTimeout(250); s = await læs(page, 'opdagelser'); }
+const høj = await page.evaluate(() => Math.round(document.querySelector('#opdagelser .topbjælke').getBoundingClientRect().height));
+tjek('375×667: "Opdagelserne › Einstein" står ved siden af knapperne, og toplinjen er én række (højst 48 px)', s.vej === 'Opdagelserne › Einstein' && s.plads && høj <= 48, `${høj} px ${JSON.stringify(s)}`);
+await page.context().close();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

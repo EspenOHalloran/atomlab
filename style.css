@@ -208,8 +208,14 @@ button { font: inherit; color: inherit; }
 .sti-linje { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--svag); }
 .sti-linje[hidden], .skærm.i-forløb .sti-linje { display: none; }
 .topbjælke.har-sti > .system-status { display: none; }
-/* Telefon på højkant: Toplinjen brydes. Stien deler række med "‹ Menu" (og kortes), og knapperne står på rækken under */
-@media (max-width: 560px) and (orientation: portrait) { .topbjælke h2.sti { flex: 1 1 200px; } }
+/* Telefon på højkant: Stien deler række med "‹ Menu" og står ved siden af knapperne, hvis den kan få mindst 110 px. Ellers står
+   knapperne på rækken under (Kosmos). Er der ikke plads til stedet efter delens navn, står det på en linje under navnet
+   (fx "Opdagelserne" / "› Einstein"), så knapperne ikke skubbes ned, og bogen ikke bliver lavere */
+@media (max-width: 560px) and (orientation: portrait) {
+  .topbjælke h2.sti { flex: 1 1 110px; }
+  .sti-vej { flex-wrap: wrap; row-gap: 0; }
+  .sti-led { flex: 1 1 5em; } /* bliver på linjen, når der er mindst 5em, og kortes så (Kosmos) */
+}
 /* Udgaver af atomet (kun med ?udgaver i adressen) */
 .udgave-vælger { display: flex; align-items: center; gap: 4px; }
 .udgave-vælger .chip { white-space: nowrap; padding: 4px 8px; font-size: 12px; }
