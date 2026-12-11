@@ -56,7 +56,7 @@ export const SOL_DEKLINATION = EUROPA.deklination;
 // (revnen løber mod 112° og 292°): Revnens fjerne væg ligger i dyb skygge, fontænerne foran den står i modlys, og Saturn
 // er en segl (ca. 20 % oplyst). Kl. 16,25 (første forsøg) skinnede Solen langs revnen, så væggene ikke fik skygger.
 export const STEDER = {
-  europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -446, nord: 140, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
+  europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -404, nord: 148, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
   enceladus: { id: 'enceladus', måne: 'enceladus', navn: 'Damascus Sulcus', bredde: -73.1627, længde: 21.9212, øst: 0, nord: 0, blik: 350, vinkel: 2, klokke: 10, json: 'enceladus.json' },
   // Titan (L4): kanten af kløften Vid Flumina ved havet Ligeia Mare (js/data/maaner/titan.js)
   titan: STED_TITAN,

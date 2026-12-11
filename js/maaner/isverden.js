@@ -18,6 +18,8 @@ import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } fr
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
 import { MÅNE_KLODE } from './maaneklode.js';
+import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
+import { lavBlokke } from './blokke.js';
 import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
 
 export { ØJE };
@@ -57,10 +59,12 @@ export const eksponering = lavEksponering(EUROPA);
 // ---------- Isens shadere ----------
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
 // kantede isklumper. maks: nettets rækkevidde (m), R: månens radius (m) og kortSkala (klodens kort til isens "rel",
-// maaneklode.js): til overgangen til kloden ved kanten.
-function fragment(sne, solTan, maks, R, kortSkala) {
+// maaneklode.js): til overgangen til kloden ved kanten. måne: til detaljerne tæt på (js/maaner/detalje.js).
+function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
+  const dTrin = detaljeTrin(måne);
   return /* glsl */ `
   ${sne ? '#define SNE' : ''}
+  ${detaljeHoved(måne, dTrin)}
   uniform sampler2D tF0, tF1, tF2, tF3;   // isens lysstyrke (grå, 0,5 = lagets middel, uden skyggerne)
   uniform sampler2D tS0, tS1, tS2, tS3;   // skyggekort (1 = i sol)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (ambient occlusion)
@@ -82,6 +86,8 @@ function fragment(sne, solTan, maks, R, kortSkala) {
   ${LAG_GLSL}
   ${LAG_LÆS_GLSL}
   ${skyggeKantGlsl(Number(solTan))}
+  ${detaljeFragment(dTrin)}
+  ${blokGlsl}
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float stoej(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -146,6 +152,11 @@ function fragment(sne, solTan, maks, R, kortSkala) {
       if (uKlodeSrgb > 0.5) g = g <= 0.0031308 ? g * 12.92 : 1.055 * pow(g, 1.0 / 2.4) - 0.055;
       rel = mix(rel, ${kortSkala.toFixed(3)} * g, tilKlode);
     }
+    #ifdef DETALJE
+    // Detaljerne tæt på (js/maaner/detalje.js, Jorden tæt på, 11. december 2026): hældningen, krogene og skyggerne i det
+    // små fra flisen i to størrelser (ikke ude ved kloden). Erstatter det, der før var tegnet med støj helt tæt på.
+    detaljer(en, fod, length(uKam - vRel), uSol, (1.0 - tilKlode) * uNaer);
+    #endif
     // Isklumper tæt på (tegnet, billederne ser kun ting over ca. 20 m): to lag af celler med højst én klump hver, store
     // (1,4 m celler) og små (0,45 m). Europa: kantede og lyse, flest i det mørke, rodede felt mellem flagerne. Enceladus:
     // få og runde (sneen dækker dem). Skyggen falder væk fra Solen og kan kun komme fra cellen og de tre naboer mod Solen
@@ -153,6 +164,8 @@ function fragment(sne, solTan, maks, R, kortSkala) {
     float klAlb = 1.0, klSk = 1.0, klBlaa = 0.0;
     vec2 klN = vec2(0.0);
     float naer = 1.0 - smoothstep(0.015, 0.1, fod);
+    // (Med blokkene i 3D (js/maaner/blokke.js, Normal og Høj) tegnes klumperne ikke her)
+    #ifndef BLOKKE
     if (uNaer > 0.5 && fod < 0.2) {
       #ifdef SNE
       float felt = 0.0;
@@ -220,6 +233,7 @@ function fragment(sne, solTan, maks, R, kortSkala) {
       if (klH <= 0.0) klSk = 1.0 - 0.95 * skygge * smoothstep(0.0, 0.06, uSol.y);
       n = normalize(n + vec3(klN.x, 0.0, -klN.y));
     }
+    #endif
     // Mellemskalaen (L2, landingen fra 1,2 km): Lagenes billeder er 8-64 m pr. punkt og ser bløde ud fra ca. 50 m til
     // 2 km væk. Her tegnes svag uro i isen i to størrelser (ca. 25 og 8 m, drejet i forhold til hinanden og tegnet som
     // klumperne), hver kun så længe den er større end ca. 4 skærmpixel (ellers flimrer den). Mest i det mørke, rodede felt.
@@ -242,6 +256,18 @@ function fragment(sne, solTan, maks, R, kortSkala) {
       n = normalize(n + 0.18 * mellem * vec3(hd.x, 0.0, hd.y));
     }
     float mellemSkarp = 1.0;
+    #ifdef DETALJE
+    n = normalize(n + vec3(-dG.x, 0.0, dG.y));
+    #ifdef SNE
+    // Sneen: lidt mørkere i krogene og lysere på bulerne
+    rel *= mix(1.0, 0.9 + 0.1 * dAO, dW) * (1.0 + 0.04 * dB);
+    #else
+    // Isen: rim på toppene (lysere), revnerne og krogene mørkere og blålige (dybt i revnerne)
+    float taet = dW;
+    float revne = (1.0 - smoothstep(0.3, 0.7, dAO)) * dW;
+    rel *= mix(1.0, 0.88 + 0.12 * dAO, dW) * (1.0 + 0.12 * smoothstep(0.1, 0.8, dB) * dW);
+    #endif
+    #else
     // Rimfrost og korn: fin uro i lysstyrken og hældningen helt tæt på
     float korn = stoej(en * 37.0) * 0.6 + stoej(en * 121.0) * 0.4;
     #ifdef SNE
@@ -291,6 +317,7 @@ function fragment(sne, solTan, maks, R, kortSkala) {
     rel *= 1.0 - 0.45 * revne;
     n = normalize(n + naer * 0.06 * vec3(korn - 0.5, 0.0, stoej(en * 37.0 + 5.0) - 0.5));
     #endif
+    #endif
     #ifdef SNE
     // Farven: hvid sne, lidt blålig, hvor isen er grovere og mørkere (i revnen og i det, der ligger i skygge)
     float A = clamp(uIs * rel, 0.1, 0.97) * klAlb;
@@ -314,6 +341,14 @@ function fragment(sne, solTan, maks, R, kortSkala) {
     float sk = mix(1.0, skyggeAf(lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w)), uSkygger) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
+    #ifdef DETALJE
+    // (skyggerne i det små får lys fra den solbeskinnede is lige ved siden af: ca. en tredjedel)
+    sk *= mix(0.35, 1.0, dSk);
+    ao *= mix(1.0, dAO, 0.5);
+    #endif
+    #ifdef BLOKKE
+    sk *= blokSkygge(vRel, 0.00002); // (blokkenes skygger på isen)
+    #endif
     n = normalize(mix(n, nKlode, tilKlode));
     sk = mix(sk, 1.0, tilKlode);
     ao = mix(ao, 1.0, tilKlode);
@@ -356,6 +391,42 @@ function fragment(sne, solTan, maks, R, kortSkala) {
     gl_FragColor = vec4(ud, 1.0);
   }`;
 }
+
+// Blokkene tæt på (js/maaner/blokke.js): det, deres shader skal bruge af landskabets, og lyset på dem (som på isen:
+// Solen med landskabets skygge i lag 0 og blokkenes egen, planetens skær, lyset fra isen omkring og lidt glans)
+const blokHoved = (sne, solTan) => /* glsl */ `
+  ${sne ? '#define SNE' : ''}
+  ${LAG_GLSL}
+  ${skyggeKantGlsl(Number(solTan))}
+  uniform sampler2D tS0, tA0;
+  uniform float uAO, uSkygger;
+  uniform vec3 uSol;
+  uniform float uSolLys;
+  uniform vec4 uJup;
+  uniform vec3 uJupFarve;
+  uniform float uIs, uOmkring;
+  uniform vec2 uSted;`;
+const BLOK_LYS = /* glsl */ `
+  vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
+    vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
+    float skL = mix(1.0, skyggeAf(texture2D(tS0, u0).r), uSkygger) * sk;
+    float ao = uAO > 0.0 ? texture2D(tA0, u0).r : 1.0;
+    ao = mix(1.0, ao * ao, uAO) * (0.75 + 0.25 * max(n.y, 0.0));
+    float i = max(dot(n, uSol), 0.0);
+    float ev = max(dot(n, V), 0.0);
+    float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
+    float jord = uSolLys * max(uSol.y, 0.0) * 0.55;
+    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.2) * ao;
+    float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
+    vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
+    #ifdef SNE
+    ud *= mix(vec3(0.86, 0.93, 1.06), vec3(1.0), smoothstep(0.1, 0.6, skL * i * 2.0));
+    #else
+    // Glans: isen spejler Solen lidt, så blokkene ser hårde og glatte ud
+    ud += vec3(1.0, 0.99, 0.97) * uSolLys * skL * pow(max(dot(reflect(-uSol, n), V), 0.0), 40.0) * 0.3 * step(0.0, uSol.y);
+    #endif
+    return ud;
+  }`;
 
 // Himlen uden luft: en kuppel om kameraet, sort, med Solen som en lille, hvid prik og et skær, som et kamera ser det. Den
 // lægges over stjernerne (scene3d.js) og gør dem svagere, når Solen er oppe (øjet vænner sig til den lyse is).
@@ -540,10 +611,20 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
+    tDetalje: { value: null }, uDetalje: { value: 0 },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: netVertex({ R }), fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN, ML.maks, R, MÅNE_KLODE[MÅ.id].kortSkala) });
+  // Blokkene tæt på i 3D (js/maaner/blokke.js, Normal og Høj): de deler landskabets lys og skygger, og landskabet læser
+  // deres skyggekort
+  const blokke = lavBlokke({ renderer, m: MÅ.id, u, R, hoved: blokHoved(MÅ.id === 'enceladus', SOL_TAN), lys: BLOK_LYS });
+  Object.assign(u, blokke.uniforms);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: u,
+    vertexShader: netVertex({ R, hoved: detaljeHoved(MÅ.id) + DETALJE_VERTEX_HOVED, ekstra: DETALJE_VERTEX }),
+    fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN, ML.maks, R, MÅNE_KLODE[MÅ.id].kortSkala, MÅ.id, blokke.glsl),
+  });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
+  gruppe.add(blokke.gruppe);
 
   // Himlen
   const hu = { uSol: u.uSol, uSolSynlig: { value: 1 }, uMoerk: { value: 0.8 } };
@@ -643,8 +724,10 @@ export function lavIsverden({ renderer, data, hent, st }) {
       lag.forEach((L, k) => sætLag(k, { ...L, px: TEST_HURTIG ? 256 : L.px }));
       for (const [n, t] of Object.entries(ny)) if (t && u[n]) u[n].value = t;
       if (ny.jupiter) jupiter.sætKort(ny.jupiter);
+      u.uDetalje.value = u.tDetalje.value ? 1 : 0;
       kerne.hentet.h0 = ny.h0Billede;
       u.uH0.value = højdeVedSted();
+      blokke.læg(kerne.hentet.h0, kerne.lagData[0], [[st.øst ?? 0, st.nord ?? 0]], u.uH0.value);
       klar = true;
       opdaterHimmel();
       kerne.nytSted();
@@ -662,6 +745,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
     mangler++;
     // (vendt: i strimler i kortkøen, som månens kort i staamaaner.js. Som et <img> kostede 4k-kortet ca. 80-90 ms på en RTX 4060)
     hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: efterTrin(2, 4, 8), fejl: ét, vendt: true });
+    // Detaljerne tæt på (js/maaner/detalje.js): en flise, der gentages i begge retninger (vendt: uden at gange alfa ind)
+    mangler++;
+    hent(detaljeFil(MÅ.id), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi, rundt: 'begge', fejl: ét, vendt: true });
     ét();
   }
 
@@ -737,6 +823,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
       // kredsløb og på rejsen, når dagen gik, og det gav billeder på 55-80 ms). Ses det igen, regnes de efter Solen nu.
       kerne.følgSol(klar && gruppe.visible);
       kerne.opdater(kamM);
+      // Blokkene kun tæt på jorden (under ca. 400 m), og deres skyggekort følger Solen og kameraet
+      blokke.gruppe.visible = kamM.position.y < 0.4;
+      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position);
     },
     // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og planetens retning og lys
     get solLys() { return u.uSolLys.value; },
@@ -759,7 +848,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
         måne: MÅ.id, planet: PL.id, ringe: Boolean(ringStreg),
         klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, regner: k.regner,
         solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
-        solSynlig, fase, ...planet,
+        solSynlig, fase, ...planet, blokke: blokke.test(), detalje: u.uDetalje.value,
       };
     },
     // Billederne bruges ikke mere: slip dem (nettet og shaderne bliver)
@@ -768,6 +857,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
       klar = false;
       kerne.frigiv();
       jupiter.sætKort(null);
+      u.tDetalje.value = null;
+      u.uDetalje.value = 0;
+      blokke.frigiv();
     },
     stop() {
       mat.dispose();
@@ -777,6 +869,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       jupiter.mesh.material.dispose();
       for (const m of [ringStreg, ringSkær]) if (m) { m.geometry.dispose(); m.material.dispose(); }
       ring?.dispose();
+      blokke.stop();
       kerne.stop();
     },
   };

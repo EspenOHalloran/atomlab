@@ -13,7 +13,8 @@ export const lager = new Map(); // filnavn → { tekstur, fejlet, venter, fejlVe
 
 // hent(navn, færdig, valg): færdig(tekstur) kaldes, når billedet er klar (med det samme, hvis det allerede er hentet).
 // farve: et farvefoto (sRGB), ellers målinger, der bruges, som de er. kanaler: 1 (gråtoner, RedFormat) eller 2 (højden i
-// rød og grøn, RGFormat) sparer hukommelse i grafikkortet. rundt: kortet går hele vejen rundt (de lokale kort gør ikke).
+// rød og grøn, RGFormat) sparer hukommelse i grafikkortet. rundt: kortet går hele vejen rundt (de lokale kort gør ikke),
+// 'begge': også op og ned (en flise, der gentages, fx detaljerne tæt på i Stå på månerne).
 // fejl kaldes, hvis billedet ikke kan hentes (så bruges det tegnede). vendt: billedet pakkes ud som et ImageBitmap, der
 // er vendt (hentBillede), så det går hurtigere at lægge det i grafikkortet. Kun til billeder, der ikke læses som et
 // <img> bagefter (lavTabel i klippeplanet.js kender billede.vendt). ejer: hvem billedet hører til (standard: det valgte
@@ -34,6 +35,7 @@ export function hent(navn, færdig, { farve = true, kanaler = 4, anisotropi = 1,
       if (kanaler === 2) t.format = THREE.RGFormat;
       if (kanaler === 1) t.format = THREE.RedFormat;
       if (rundt) t.wrapS = THREE.RepeatWrapping;
+      if (rundt === 'begge') t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = anisotropi;
       iGrafikkort(t, () => {
         if (b.glemt) return;

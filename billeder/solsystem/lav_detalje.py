@@ -1,0 +1,218 @@
+# Jorden tæt på (spor Måner, 11. december 2026): detaljeteksturerne til de første 0-50 m i "Stå på månerne".
+#
+# Ingen rumsonde har set Europa eller Enceladus tættere på end nogle meter pr. punkt, så alt det mindste er lavet her med
+# støj (ingen kilde og ingen licens) ud fra det, forskerne mener (det står i "Ærligt talt"):
+#   Europa: hård is med revner, flager og kanter, rim og korn (is og salte, revnet af tidevandet).
+#   Enceladus: fin, frisk sne fra fontænerne (meget små iskorn) med bløde buler og små klumper.
+#   Titan: våd, mørk jord med rundede småsten af is, tegnet efter Huygens' billede fra jorden (14. januar 2005: "more
+#     pebble-sized", ca. 4-15 cm, ESA). Huygens landede ved ækvator, langt fra søerne, så stenene her er et gæt.
+#
+# Hver tekstur er en flise på 1 × 1 m (N × N punkter), der går i ét i begge retninger (ingen kant), med højder i meter.
+# Kanalerne (8 bit):
+#   R og G: hældningen mod øst og mod nord (dh/døst, dh/dnord), 0,5 + hældning / (2 · HÆLDNING)
+#   B: højden h / HØJ[måne] (0-1)
+#   A: hvor meget af himlen der ses fra punktet (ambient occlusion, regnet i 16 retninger ud fra højderne)
+# Programmet (js/maaner/detalje.js) lægger fliserne i to størrelser, drejet i forhold til hinanden, og ganger højderne
+# med flisens størrelse (så hældningen er den samme i begge). HÆLDNING og HØJ hænger sammen med DETALJE i
+# js/maaner/detalje.js: Ændres de her, skal de også ændres dér.
+# Billedets række 0 er mod nord (øverst), søjle 0 mod vest.
+#
+# Brug: python3 -I lav_detalje.py [ud-mappe] [--kig]
+# Kræver numpy, scipy og Pillow. Skriver <måne>-detalje.png (1024), <måne>-detalje-512.png (tablet) og
+# <måne>-detalje-lille.png (256, testene) i maaner-landskab/. Med --kig også et skyggebillede af hver flise (Solen 12°
+# oppe fra øst) og et af fire fliser ved siden af hinanden, så man kan se, om der er kanter.
+
+import os, sys
+import numpy as np
+from PIL import Image
+from scipy.spatial import cKDTree
+
+N = 1024
+HÆLDNING = 2.0  # hældninger fra -2 til 2 (63°) kan gemmes, de stejleste vægge (revnerne) skæres af
+HØJ = {'europa': 0.10, 'enceladus': 0.04, 'titan': 0.06}  # m pr. flise på 1 m: den højeste højde, B = 1
+
+
+def fraktal(n, beta, frø, kmin=1.0, kmax=None):
+    # Periodisk støj med effektspektret k^-beta (lavet i Fourier-rummet, så den går i ét), middel 0 og spredning 1
+    r = np.random.default_rng(frø)
+    k1 = np.fft.fftfreq(n) * n
+    k = np.hypot(k1[None, :], k1[:, None])
+    a = np.zeros_like(k)
+    m = (k >= kmin) & (k <= (kmax if kmax else n / 2))
+    a[m] = k[m] ** (-beta / 2)
+    x = np.fft.ifft2((r.standard_normal((n, n)) + 1j * r.standard_normal((n, n))) * a).real
+    return (x - x.mean()) / max(x.std(), 1e-12)
+
+
+def gitter(n):
+    # Punkternes plads i flisen (x mod øst, y mod nord, 0-1), række 0 øverst (nord)
+    s = (np.arange(n) + 0.5) / n
+    x, y = np.meshgrid(s, 1.0 - s)
+    return np.stack([x.ravel(), y.ravel()], 1)
+
+
+def celler(p, antal, frø):
+    # Celler (Voronoi) på flisen, der går i ét: afstanden til det nærmeste og det næstnærmeste punkt, punktets nummer og
+    # vektoren fra det nærmeste punkt (med flisen rundt)
+    r = np.random.default_rng(frø)
+    c = r.random((antal, 2))
+    d, i = cKDTree(c, boxsize=1.0).query(p, k=2)
+    v = (p - c[i[:, 0]] + 0.5) % 1.0 - 0.5
+    return d[:, 0], d[:, 1], i[:, 0], v
+
+
+def hældning(h, px):
+    # dh/døst og dh/dnord (rækkerne går mod syd), med flisen rundt
+    gø = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * px)
+    gn = (np.roll(h, 1, 0) - np.roll(h, -1, 0)) / (2 * px)
+    return gø, gn
+
+
+def himmel(h, px):
+    # Ambient occlusion: horisonten i 16 retninger, 1-27 punkter ud (kun krogene, de store former har landskabets AO), og
+    # 1 - middel af sinus til horisontens højde
+    sum_ = np.zeros_like(h)
+    for j in range(16):
+        a = (j + 0.5) / 16 * 2 * np.pi
+        maks = np.zeros_like(h)
+        for t in (1, 2, 3, 5, 8, 12, 18, 27):
+            dx, dy = int(round(np.cos(a) * t)), int(round(np.sin(a) * t))
+            nabo = np.roll(np.roll(h, -dx, 1), dy, 0)
+            maks = np.maximum(maks, (nabo - h) / (np.hypot(dx, dy) * px))
+        sum_ += maks / np.sqrt(1 + maks * maks)
+    return np.clip(1 - sum_ / 16, 0, 1)
+
+
+def europa(n):
+    px = 1.0 / n
+    p = gitter(n)
+    # Lidt uro i pladsen, så revnerne ikke er lige linjer (takket som i is)
+    uro = np.stack([fraktal(n, 3.0, 11, kmax=40).ravel(), fraktal(n, 3.0, 12, kmax=40).ravel()], 1) * 0.008
+    q = (p + uro) % 1.0
+    # Flager: større celler (ca. 30 cm), hver lidt højere eller lavere end naboerne (trin med kanter)
+    f1, f2, i2, v2 = celler(q, 11, 21)
+    r = np.random.default_rng(22)
+    trin = r.normal(0, 0.004, 11)
+    hæld = r.normal(0, 0.03, (11, 2))
+    h = trin[i2] + (v2 * hæld[i2]).sum(1)
+    # Knust is: små celler (ca. 12 cm), hver en skrå, flad facet, så lyset skifter skarpt fra facet til facet (som
+    # sukkerknalder og skruis). Facetterne mødes i skarpe kanter (den højeste af de to nærmeste flader vinder).
+    g1, g2, i1, v1 = celler(q, 70, 23)
+    hk = r.normal(0, 0.32, (70, 2))
+    o1 = r.normal(0, 0.004, 70)
+    c70 = np.random.default_rng(23).random((70, 2))  # (de samme punkter som i celler(q, 70, 23))
+    _, ii = cKDTree(c70, boxsize=1.0).query(q, k=2)
+    fl = []
+    for j in range(2):
+        v = (q - c70[ii[:, j]] + 0.5) % 1.0 - 0.5
+        fl.append((v * hk[ii[:, j]]).sum(1) * 0.35 + o1[ii[:, j]])
+    h += np.maximum(fl[0], fl[1] - 0.004)
+    # Revnerne: langs nogle af flagernes kanter (2-3 mm brede, under 1 cm dybe, takkede) og få af krystallernes. Langs de
+    # andre kanter er isen presset lidt op i en lav ryg (som skruis).
+    kant2 = (f2 - f1) * 0.5
+    kant1 = (g2 - g1) * 0.5
+    nabo = np.random.default_rng(27).random(11)
+    revne = nabo[i2] < 0.4
+    h -= 0.005 * np.clip(1 - kant2 / 0.0025, 0, 1) ** 1.5 * revne
+    h += 0.006 * np.clip(1 - kant2 / 0.02, 0, 1) ** 2 * ~revne
+    med = r.random(70)[i1] < 0.12
+    h -= 0.002 * np.clip(1 - kant1 / 0.0015, 0, 1) ** 1.5 * med
+    h = h.reshape(n, n)
+    # Bløde former i flere størrelser (ingen spidse kamme: de lignede orme)
+    h += 0.006 * fraktal(n, 3.0, 25, kmin=2, kmax=8)
+    # Rim og korn: fin, ru is helt nede ved millimeter
+    h += 0.0004 * fraktal(n, 2.0, 26, kmin=40)
+    return h - h.min(), px
+
+
+def enceladus(n):
+    px = 1.0 / n
+    p = gitter(n)
+    # Bløde buler i sneen (ingen vind på Enceladus: sneen falder fra fontænerne og lægger sig blødt)
+    h = 0.006 * fraktal(n, 3.6, 31, kmin=2, kmax=10) + 0.0015 * fraktal(n, 3.0, 32, kmin=6, kmax=30)
+    # Små klumper af sne (1-4 cm), der er faldet sammen
+    r = np.random.default_rng(33)
+    c = r.random((40, 2))
+    rr = 0.015 + 0.03 * r.random(40) ** 2
+    d, i = cKDTree(c, boxsize=1.0).query(p, k=4)
+    hk = np.zeros(len(p))
+    for j in range(4):
+        hk = np.maximum(hk, 0.25 * rr[i[:, j]] * np.exp(-(d[:, j] / rr[i[:, j]]) ** 2 * 1.6))
+    h += hk.reshape(n, n)
+    # Korn: meget fin uro, der får sneen til at glimte (normalerne skifter fra punkt til punkt)
+    h += 0.00015 * fraktal(n, 1.2, 34, kmin=60)
+    return h - h.min(), px
+
+
+def titan(n):
+    px = 1.0 / n
+    p = gitter(n)
+    # Sand: fint korn og lave buler
+    h = 0.0006 * fraktal(n, 2.2, 41, kmin=20) + 0.004 * fraktal(n, 3.4, 42, kmin=2, kmax=8)
+    # Småsten: runde, lidt aflange og halvt begravede, mange små og få store (radius 0,5-3 cm på en flise på 1 m),
+    # flest i pletter
+    r = np.random.default_rng(43)
+    plet = fraktal(n, 3.5, 44, kmax=5).ravel()
+    antal = 1100
+    c = r.random((antal, 2))
+    rr = 0.005 * (1 + 5 * r.random(antal) ** 3)
+    ci = np.clip((c * n).astype(int), 0, n - 1)
+    tæt = plet[(n - 1 - ci[:, 1]) * n + ci[:, 0]]
+    behold = r.random(antal) < 0.25 + 0.75 / (1 + np.exp(-(tæt - 0.2) * 2.2))
+    c, rr = c[behold], rr[behold]
+    vinkel = r.random(len(c)) * np.pi
+    lang = 1 + 0.5 * r.random(len(c))
+    hs = np.zeros((n, n))
+    for j in range(len(c)):
+        # Stenen tegnes i sin egen kasse (med flisen rundt), og den højeste vinder, hvor to rører hinanden
+        R_ = rr[j] * lang[j]
+        k = int(np.ceil(R_ / px)) + 1
+        cx, cy = c[j, 0] / px - 0.5, (1 - c[j, 1]) / px - 0.5
+        søjler = np.arange(int(cx) - k, int(cx) + k + 1)
+        rækker = np.arange(int(cy) - k, int(cy) + k + 1)
+        X, Y = np.meshgrid((søjler - cx) * px, (cy - rækker) * px)
+        ca, sa = np.cos(vinkel[j]), np.sin(vinkel[j])
+        x = (X * ca + Y * sa) / lang[j]
+        y = -X * sa + Y * ca
+        t = 1 - (x * x + y * y) / rr[j] ** 2
+        sten = np.where(t > 0, rr[j] * 0.75 * np.sqrt(np.clip(t, 0, 1)) - 0.2 * rr[j], 0.0)
+        iy, ix = np.ix_(rækker % n, søjler % n)
+        hs[iy, ix] = np.maximum(hs[iy, ix], sten)
+    h += hs
+    return h - h.min(), px
+
+
+def gem(navn, h, px, ud, kig):
+    høj = HØJ[navn]
+    if h.max() > høj:
+        print(f'  {navn}: højden {h.max():.4f} m er over {høj} m, skaleres ned')
+        h = h * (høj / h.max())
+    gø, gn = hældning(h, px)
+    ao = himmel(h, px)
+    for m, fil in [(N, f'{navn}-detalje.png'), (512, f'{navn}-detalje-512.png'), (256, f'{navn}-detalje-lille.png')]:
+        s = N // m
+        ned = lambda a: a.reshape(m, s, m, s).mean((1, 3))
+        rgba = np.stack([
+            0.5 + ned(gø) / (2 * HÆLDNING), 0.5 + ned(gn) / (2 * HÆLDNING), ned(h) / høj, ned(ao),
+        ], -1)
+        Image.fromarray(np.clip(np.round(rgba * 255), 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(ud, fil), optimize=True)
+        print(f'  {fil}: {os.path.getsize(os.path.join(ud, fil)) / 1e6:.2f} MB, hældning over {HÆLDNING}: '
+              f'{np.mean((np.abs(gø) > HÆLDNING) | (np.abs(gn) > HÆLDNING)) * 100:.2f} %, AO {ao.min():.2f}-{ao.mean():.2f}', flush=True)
+    if kig:
+        # Skyggebillede: Solen 12° oppe fra øst, hældningen ganget på (Lambert) og AO, og fire fliser ved siden af hinanden
+        sol = np.array([np.cos(np.radians(12)), 0.0, np.sin(np.radians(12))])
+        nl = np.stack([-gø, -gn, np.ones_like(gø)], -1)
+        nl /= np.linalg.norm(nl, axis=-1, keepdims=True)
+        lys = np.clip(nl @ sol, 0, 1) * 0.85 + 0.15 * ao
+        b = np.clip(lys / max(np.percentile(lys, 99.5), 1e-6) * 235, 0, 255).astype(np.uint8)
+        Image.fromarray(np.tile(b, (2, 2))[::2, ::2], 'L').save(os.path.join(ud, f'kig-{navn}-detalje.png'))
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    ud = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maaner-landskab')
+    kig = '--kig' in sys.argv
+    for navn, f in [('europa', europa), ('enceladus', enceladus), ('titan', titan)]:
+        print(navn, flush=True)
+        h, px = f(N)
+        gem(navn, h, px, ud, kig)
