@@ -68,3 +68,13 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 4. **Teksten "Stå på Mars: skarphed 1,50 → 1"** vises også på månerne og i Normal. Ret teksten, og vis kun skiftet, når det rent faktisk ændrer noget (Normal på tabletten har allerede pixelRatio 1).
 5. **Hjælpen, "Ærligt talt":** Kort teksten ned.
 6. **Tablet kunne måske gå op i Normal?** Nej. Målingen viser det modsatte: Normal er dårligere på Tab A11. Det er ikke noget at ændre.
+
+## Måling 2: RTX 4060 efter Grafiktrin 2 (11. december 2026 kl. 20, jeres måling)
+*Med det rigtige ur (PR #669). Edge 158, 3440×1440, lærred 5160×2160 (pixelRatio 1,5), Automatisk.*
+
+- **Automatikken virker:** 19.58.44 "Normal → Høj (prøver Høj, grafikkortet 3,4 ms i Normal)", 19.58.49 "Høj holder (grafikkortet 7,9 ms), bliver i Høj".
+- **Høj:** 100 billeder/s (skærmens loft), median 10 ms, 99 % under 11 ms, grafikkortet 4,5 ms pr. billede stående (7,9 ms under prøven). 1,43 mio. trekanter, 25 kald, teksturer 287 MB nu, højst 586 MB.
+- **Luft:** ca. 5 ms af 10 ms (100 Hz) står stille, når man står på isen. Det er budgettet til "Jorden tæt på" og Højs løft (skyggekort 4096, fontæner og regn ×1,5).
+- **Ryk (7 over 50 ms):** De store er upload af kortene, ikke shadere: europa-8k.jpg 307 ms, enceladus-8k.jpg 317 ms, jupiter-4k.jpg 90 ms, saturn-4k.jpg 79 ms (når månen vælges, i kredsløb). Shaderne koster under 0,1 ms. Tre ryk på 88-102 ms ved valget af månen (lange opgaver, små kort og shadere).
+- **Forslag:** Læg 8k-kortene op i stykker (eller som ImageBitmap i en worker / i flere bidder over flere billeder), så de 300 ms-ryk forsvinder. Kan tages med i "Jorden tæt på", som alligevel rører teksturerne.
+- Iris Xe og Tab A11 er ikke målt igen endnu.
