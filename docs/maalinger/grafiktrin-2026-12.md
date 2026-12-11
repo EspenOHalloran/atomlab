@@ -1,0 +1,70 @@
+# Målinger af grafiktrinene (11. december 2026)
+
+*Jeres tre målinger med `?maal` på GitHub Pages, tur: Solsystemet → Saturn → Stå på månerne → Europa, Enceladus og Titan (10 s stille på hver). Trinene (Tablet, Normal, Høj, Automatisk) kom med PR #665 (10. december). Spor Småting. **Intet er ændret i koden. Forslagene sidst er til Opus/jer at vurdere.** Alle tal er fra måleren. Tab A11 blev også set med øjnene (Tablet mod Normal).*
+
+## Tab A11 (Mali-G615, Chrome 158, devicePixelRatio 1,5, med fingre)
+| | Tablet, 1. tur | Tablet, 2. tur | Normal |
+|---|---|---|---|
+| Valgt | Automatisk → Tablet | Automatisk → Tablet | Normal (valgt selv) |
+| Lærred | 1920×1200 | 1920×1200 | 1280×800 |
+| Skærmens loft | 90 | 60 | 60 |
+| Billeder/s, gennemsnit | 64 | 59 | 54 |
+| 99 % under | 40 ms | 52 ms | 55 ms |
+| Ryk over 50 ms | 52 | 78 | 114 |
+| Trekanter | 285.000 | 155.000 | 484.000 |
+
+- **Automatisk valgte Tablet** og skiftede ikke. Normal er **dårligere**, ikke bedre: flere ryk, flere trekanter og et 8192×4096-kort til Enceladus (451 ms at lægge i grafikkortet).
+- **Øjnene:** "det hakker lidt, ikke helt smooth" i Tablet. Normal hakkede **betydeligt mere**. Fontænerne var måske lidt pænere i Normal, ellers næsten ingen forskel. Altså er Tablet det rigtige valg her.
+- **Hakket er striber, ikke engangsregninger:** Europa (08.21.09-.17), Enceladus (08.21.29-.32) og Titan (Normal: ca. 40 ryk à 50-55 ms på 5 s, ca. 19 billeder/s). "Tegn" er ca. 1 ms, så det er sandsynligvis grafikkortet (gæt). Stå på månerne sænker skarpheden (1,50 → 1) efter en stribe, og striberne forsvinder bagefter.
+- **Linjen i måleren hedder "Stå på Mars: skarphed 1,50 → 1"**, også på en måne og også i Normal, hvor lærredet allerede er pixelRatio 1. Teksten er sandsynligvis forkert (fejl i teksten, ikke målt hvorfor).
+- **Engangsregninger ved landing er stadig der:** nye shadere (`tF0, tS0, tA0` 222-269 ms første gang, 4 nye `uSol…` 103 ms ved Enceladus), 4k-kort 112-141 ms. Det passer ikke med "0 nye shadere ved landingen" i kodedokumentet (se forslag 3).
+- Titan blev ikke besøgt på 1. tur.
+
+## Iris Xe (pc, Chrome 159, 1536×864, devicePixelRatio 1,25)
+| | Normal (Automatisk) | Høj (valgt selv) |
+|---|---|---|
+| Lærred | 1920×1080 | 2304×1296 (pixelRatio 1,5) |
+| Skærmens loft | 60 | 60 |
+| Billeder/s nu / gennemsnit | 60 / 58 | **51** / 52 |
+| Grafikkortet pr. billede | **14 ms** | **18 ms** |
+| 99 % under | 30 ms | 39 ms |
+| Trekanter | 513.000 | 974.000 |
+| Ryk over 50 ms | 32 | 30 |
+
+- **Automatisk endte i Normal**, som forventet. Normal holder 60 billeder/s med kun 2-3 ms luft.
+- **Høj er for tung** (18 ms er over de 16,7 ms, der skal til for 60). Ved 15.53.25 skiftede værnet kantudglatning fra SMAA til FXAA ("36 billeder/s", ryk 76 ms).
+- **Øjnene:** Normal kører rimeligt flydende og ser pænt ud. Høj har pænere skygger og fontæner, men **hakker mærkbart mere**. Altså er Normal det rigtige valg her.
+- Engangsregninger ved landing: 8k-kort 417-748 ms (Europa, Enceladus), shadere op til 234 ms. Målerens "Grafik: bliver i Normal"-linje stod ikke i kopien.
+
+## RTX 4060-laptoppen (Edge 158, 3440×1440, devicePixelRatio 1, loft 100)
+| | Normal (Automatisk) | Høj (valgt selv) |
+|---|---|---|
+| Lærred | 3440×1440 | **5160×2160** (pixelRatio 1,5) |
+| Billeder/s, gennemsnit | 99 | 99 |
+| 99 % under | 11 ms | 11 ms |
+| Grafikkortet pr. billede (måleren) | 9,8 ms | 10 ms |
+| Trekanter | 744.000 | 1.434.000 |
+| Ryk over 50 ms | 18 | 7 |
+
+- **Automatisk gik IKKE til Høj** (forventet efter ca. 3 s: "Normal → Høj"). Der står ingen linje om skift. Det passer med reglen i `docs/kode/grafiktrin.md`: Høj kræver grafikkortet **under 6 ms** pr. billede, og måleren viste 9,8 ms.
+- **Men Høj kører fint**: 100 billeder/s, 99 % under 11 ms, 7 ryk, og målerens tid er stadig ca. 10 ms, selvom Høj tegner over dobbelt så mange punkter og trekanter. Det tyder på, at "grafikkortets ms" på en hurtig maskine ender på billedtakten (kortet venter på skærmen, 100 billeder/s = 10 ms), og så kan den aldrig komme under 6 ms (min mistanke, ikke bevist).
+- **Øjnene:** Høj er synligt pænere, men ikke voldsomt. Ingen hak.
+- Engangsregninger ved landing: 8k-kort ca. 290-312 ms, Høj-turen lavede færre shadere (65 ms i alt mod 838 ms i Normal-turen, sandsynligvis fordi mange allerede var lavet, ikke undersøgt).
+
+## Hjælpeteksten under "Grafik"
+Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den er længere, end det behøver** (brugerens ord: "behøver vi ikke så meget under ærligt talt").
+
+## Konklusion
+| Maskine | Valgte trin | Rigtigt? |
+|---|---|---|
+| Tab A11 | Tablet | Ja, Normal er dårligere. Men der er stadig striber med 15-19 billeder/s på månerne. |
+| Iris Xe | Normal | Ja. Høj er pænere, men for tung. |
+| RTX 4060 | Normal | **Nej, burde være Høj.** Høj holder 100 billeder/s. |
+
+## Forslag (ikke bygget, skal vurderes af Opus/jer)
+1. **Automatisk til Høj på RTX (fejl i reglen, vigtigst):** Målingen af grafikkortets tid bør ikke ende på billedtakten. Enten (a) mål luften i forhold til loftet (fx billeder/s i Høj prøvet i et par sekunder og tilbage ved fald, som Høj allerede overvåges), eller (b) skaler grænsen med antal punkter. En lille prøve i Høj med faldet til Normal bagefter findes allerede (under 75 % af loftet eller over 14 ms). Hvad der bedst: Opus afgør.
+2. **Tab A11, striberne på månerne:** Europa, Enceladus og Titan har 15-19 billeder/s i 3-8 s. Tegn ca. 1 ms (grafikkortet, sandsynligvis). Find først årsagen (opløsning, skyggekort, nettet, fontænerne) som med Stå på Mars (`docs/maalinger/tab-a11-2026-11-22.md` afsnit 7), og sæt dynamisk opløsning ind, så skarpheden går ned, før det hakker.
+3. **Shadere ved landingen:** Der laves stadig nye shadere (`tF0, tS0, tA0` op til 269 ms på tabletten, `bLag, uPx, uSolL` op til 237 ms på Iris Xe), også i Høj. Kodedokumentet siger 0 nye. Se efter, om de nye kommer fra en anden måne eller en anden indstilling end den, der lavedes i forvejen.
+4. **Teksten "Stå på Mars: skarphed 1,50 → 1"** vises også på månerne og i Normal. Ret teksten, og vis kun skiftet, når det rent faktisk ændrer noget (Normal på tabletten har allerede pixelRatio 1).
+5. **Hjælpen, "Ærligt talt":** Kort teksten ned.
+6. **Tablet kunne måske gå op i Normal?** Nej. Målingen viser det modsatte: Normal er dårligere på Tab A11. Det er ikke noget at ændre.
