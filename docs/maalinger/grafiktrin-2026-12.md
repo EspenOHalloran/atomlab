@@ -78,3 +78,23 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Ryk (7 over 50 ms):** De store er upload af kortene, ikke shadere: europa-8k.jpg 307 ms, enceladus-8k.jpg 317 ms, jupiter-4k.jpg 90 ms, saturn-4k.jpg 79 ms (når månen vælges, i kredsløb). Shaderne koster under 0,1 ms. Tre ryk på 88-102 ms ved valget af månen (lange opgaver, små kort og shadere).
 - **Forslag:** Læg 8k-kortene op i stykker (eller som ImageBitmap i en worker / i flere bidder over flere billeder), så de 300 ms-ryk forsvinder. Kan tages med i "Jorden tæt på", som alligevel rører teksturerne.
 - Iris Xe og Tab A11 er ikke målt igen endnu.
+
+## Måling 3: Jorden tæt på i testbrowseren (11. december 2026, spor Måner)
+*Målt af sessionen med `tests/vaerktoejer/maal-grafiktrin.mjs` (stående på hver måne, 40 billeder efter 4 s, 1280 × 800) i testbrowseren uden grafikkort (SwiftShader), `main` og grenen skiftevis og uden andet kørende. **Tallene er ikke et grafikkorts:** Software-grafikken gør opslag i teksturer (især anisotrop filtrering) meget dyrere i forhold til regning end et rigtigt grafikkort, og den gamle kode regnede meget (støj), mens den nye slår op i en flise. Brug dem til at sammenligne, og jeres måling på de tre maskiner til at afgøre det (guiden i Ikke afprøvet).*
+
+| ms pr. billede | Europa | Enceladus | Titan |
+|---|---|---|---|
+| Normal, `main` | 367 | 342 | 504 |
+| Normal, `main` fra det nye sted på Europa | 452 | | |
+| Normal, grenen | 614 | 332 | 606 |
+| Tablet, `main` | 319 | 285 | 334 |
+| Tablet, `main` fra det nye sted på Europa | 405 | | |
+| Tablet, grenen | 387 | 275 | 351 |
+| Høj, `main` | 752 | 616 | 997 |
+| Høj, grenen | 1.604 | 638 | 1.431 |
+
+- **Europas nye sted** koster i sig selv mere (`main`: Normal 367 → 452, Tablet 319 → 405), fordi flagens solbeskinnede top nu fylder den nederste halvdel tæt på. Fra samme sted er **Tablet lettere end før** (405 → 387): flisen i 512 uden anisotropi erstatter de tegnede revner, krystaller og klumper.
+- **Normal** er 36 % langsommere end `main` fra samme sted i testbrowseren. Med kontakter (fem målinger, se erfaringerne) var næsten hele forskellen opslagene i flisen med anisotrop filtrering (med anisotropi 1 i stedet for 4: 515 mod 452). Normal har nu anisotropi 2 og 2 skridt mod Solen. Skønnet for Iris Xe er +0,5-1 ms, men det er **ikke målt**. Er det over ca. 2 ms, kan Normal få én størrelse af flisen og ingen skridt (`DETALJE_TRIN` i `js/maaner/detalje.js`).
+- **Høj** er den tungeste (skyggekort i 4096 i alle lag, 8 + 4 skridt mod Solen, anisotropi 8 og forskydning tæt på, 1.800 blokke og 2.400 sten). RTX 4060 havde ca. 5 ms luft (måling 2), og automatikken går selv til Normal, hvis Høj ikke holder loftet. Det er heller ikke målt på et grafikkort.
+- **Titan** på Normal: stenene i 3D (1.200 med 320 trekanter hver) var det meste. De har nu 80 trekanter (efter målingen).
+- **Kortene i grafikkortet** (`tests/vaerktoejer/maal-kort-op.mjs`): Det længste kald fra 431 til 9 ms (europa-8k), fra 496 til 11 ms (enceladus-8k) og fra 145 til under 8 ms (jupiter-4k), summen fra ca. 610 til ca. 150 ms (ImageBitmap i strimler i stedet for et `<img>` i ét stykke).

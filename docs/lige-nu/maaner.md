@@ -19,8 +19,9 @@
 - **Jeres måling** af Jorden tæt på (RTX 4060, Iris Xe og Tab A11, guiden i [Ikke afprøvet](../ikke-afproevet.md)).
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17. Fra L2's og L4's wow-runder er klintens skygge over den nederste halvdel (Europa) og plateauets sten, der lignede kratere (Titan), løst med Jorden tæt på.
 - **Til L5 (fra L2's wow-runde, 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (og ca. 48 km oppe ses en bue, hvor lagene går fra skarpt til blødt), og skyggerne er kantede set ovenfra (glattere siden 7. december 2026).
-- **Til L5 (fra L4's wow-runde, godkendt af orkestratoren 8. december 2026):** den nære skråning til højre ved kanten (lys og glat), plateauets sten set skråt (ligner små kratere, når man vender sig om), væggenes tekstur tæt på (lidt "pelset") og Tab A11 ved Titan (ikke målt, spejlingen er slået fra på tabletten). Laves lagene om, skal `STED_TITAN` rettes (kode/maaner-titan.md).
-- **Til L5 (fra L3's wow-runde, godkendt af orkestratoren 7. december 2026):** isblokkene er runde og bløde (Cassini viser kantede), søjlerne ligner hinanden, sneen ligner stjerner på et stillbillede, Tab A11 er ikke målt ved Enceladus, og Porcos kildetabel (2014) bruges, hvis den kan læses. Saturn er bredere end billedet på tablet på højkant.
+- **Til L5 (fra L4's wow-runde, 8. december 2026):** den nære skråning til højre ved kanten (lys og glat) og væggenes tekstur tæt på (lidt "pelset"). Laves lagene om, skal `STED_TITAN` rettes.
+- **Til L5 (fra Jorden tæt på, 11. december 2026):** Søen ved Titans strand er en flad, lys kile på Tablet (også på `main`: kun himlen spejles, og nettet er groft dér). Enceladus tæt på er stadig mest hvid sne.
+- **Til L5 (fra L3's wow-runde, 7. december 2026):** søjlerne ligner hinanden, sneen ligner stjerner på et stillbillede, og Porcos kildetabel (2014) bruges, hvis den kan læses. Saturn er bredere end billedet på tablet på højkant.
 - **Prøven** af "Under isen" (med flyveturen) og "Land med Huygens" med jeres søn (status **prøve**, [guide-proeven.md](../guide-proeven.md)). Det er jeres, ikke en session.
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 

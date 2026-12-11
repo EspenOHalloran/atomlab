@@ -67,9 +67,9 @@ function støj2(x, y) {
 }
 
 // Én form: en kugle (icosaeder), skåret til af nogle planer (kantede flader) eller bulet (runde), og vendt med flad
-// eller glat skygning. Højden er 1 (fra -0,5 til 0,5 før blokken gøres flad).
-function lavForm(r, kantet) {
-  const g = new THREE.IcosahedronGeometry(1, kantet ? 1 : 2);
+// eller glat skygning. fin: icosaederets underdeling for de runde (Titans små sten: 1 = 80 trekanter, ellers 2 = 320). Højden er 1 (fra -0,5 til 0,5 før blokken gøres flad).
+function lavForm(r, kantet, fin = 2) {
+  const g = new THREE.IcosahedronGeometry(1, kantet ? 1 : fin);
   const p = g.attributes.position;
   const planer = [];
   if (kantet) for (let k = 0; k < 6; k++) {
@@ -178,7 +178,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const titan = m === 'titan';
   const r = frø(m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303);
   const VARIANTER = 4;
-  const former = Array.from({ length: VARIANTER }, () => lavForm(r, B.kantet));
+  const former = Array.from({ length: VARIANTER }, () => lavForm(r, B.kantet, titan ? 1 : 2));
   const maks = TEST_HURTIG ? 120 : B.antal[T.n];
   // Skyggekortet fra Solen (dybden af blokkene), lineært filtreret med sammenligning (PCF)
   const STR = T.kort;

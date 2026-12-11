@@ -13,9 +13,9 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 ## Detaljerne (shaderen)
 - **To størrelser:** Europa 1,7 og 6,1 m, Enceladus 1,9 og 6,7 m, Titan 1,3 og 4,6 m, drejet hhv. ca. 20° og 110-140°. Forholdet er ikke et helt tal, og den store fylder mest i bløde pletter på 15-30 m (`skift`), så mønstret ikke ses gentaget. Hældningen drejes tilbage med matricen (`g * D_M`), og højden ganges med flisens størrelse (samme hældning i begge).
 - **Tones ind og ud:** efter `fod / S` (m pr. skærmpixel i forhold til flisen, 0,025-0,09) og ud mellem 35 og 70 m fra kameraet. Ikke ude ved kloden (`tilKlode`) og ikke i Titans sø.
-- **Skygger i det små:** strålen mod Solen følges 4 skridt hen over den lille flise (Normal) eller 8 + 4 i begge (Høj). Skyggen får ca. 40 % lys fra isen lige ved siden af (`mix(0.42, 1.0, dSk)`), ellers blev revnerne helt sorte. Krogene (`dAO`) gør lyset fra isen omkring og planetens skær svagere (halvdelen).
+- **Skygger i det små:** strålen mod Solen følges 2 skridt hen over den lille flise (Normal) eller 8 + 4 i begge (Høj). Skridtene slår op med et fast niveau efter pixlens størrelse (`textureLod`), ikke med `textureGrad` og anisotropi: Det var det dyreste i hele landskabet (målt med kontakter, se nedenfor). Flisens middelhøjde er et tal (`middel` i `DETALJE`, målt i billedet), ikke et opslag. Skyggen får ca. 40 % lys fra isen lige ved siden af (`mix(0.42, 1.0, dSk)`), ellers blev revnerne helt sorte. Krogene (`dAO`) gør lyset fra isen omkring og planetens skær svagere (halvdelen).
 - **Farven:** Europa: toppene lidt lysere (rim), krogene mørkere og blålige. Enceladus: lidt mørkere i krogene. Titan: flisens sten lysere end sandet (som på Huygens' billede) og mørkere mellem dem.
-- **Med detaljerne** er det, der før var tegnet med støj helt tæt på (Europas kamme, krystaller og revner, korn og rim, Titans sten), slået fra (`#ifdef DETALJE`). Klumperne i isens shader tegnes kun, hvor der ikke er blokke i 3D (`#ifndef BLOKKE`, dvs. Tablet).
+- **Med detaljerne** er det, der før var tegnet med støj helt tæt på (Europas kamme, krystaller og revner, korn og rim, Titans sten, og klumperne i isens shader), slået fra (`#ifdef DETALJE`), også i Tablet.
 - **Høj (`D_FLYT`):** nettet løftes tæt på kameraet (op til ca. 25 m, kun hvor nettets punkter ligger tæt nok) med flisens højder om dens middel (det groveste niveau), så kanten af isen er ujævn.
 
 ## Blokkene og stenene (3D)
@@ -28,13 +28,13 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 ## Grafiktrinnet
 | | Tablet | Normal | Høj |
 |---|---|---|---|
-| Flisen | 512, én størrelse | 1024, to | 1024, to |
-| Skygger i det små | ingen | 4 skridt | 8 + 4 skridt |
+| Flisen | 512, én størrelse, ingen anisotropi | 1024, to, anisotropi 2 | 1024, to, anisotropi 8 |
+| Skygger i det små | ingen | 2 skridt | 8 + 4 skridt |
 | Forskydning tæt på | nej | nej | ja |
-| Blokke i 3D | ingen (klumperne i shaderen) | Europa 900, Enceladus 500, Titan 1.200 | 1.800, 1.000, 2.400 |
-| Blokkenes skyggekort | – | 2048 | 4096 |
+| Blokke i 3D | ingen (heller ikke klumperne i shaderen) | Europa 900, Enceladus 500, Titan 1.200 | 1.800, 1.000, 2.400 |
+| Blokkenes skyggekort | – | 2048, ét opslag (2 × 2) | 4096, fem opslag |
 
-Tablet er gjort lettere end før: Én flise i 512 erstatter det tegnede med støj tæt på (Europas krystaller og revner var to løkker med 9 celler pr. pixel). Målingerne står i [maalinger/grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md).
+Tablet er gjort lettere end før fra samme sted: Én flise i 512 uden anisotropi erstatter det tegnede med støj tæt på (Europas krystaller og revner var to løkker med 9 celler pr. pixel, og klumperne fire celler). Målingerne står i [maalinger/grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md) (måling 3).
 
 ## Kortene i grafikkortet (rykket)
 Månens kort (`europa-8k.jpg`, `enceladus-8k.jpg`) i `staamaaner.js` og planetens kort (`jupiter-4k.jpg`, `saturn-4k.jpg`) i `isverden.js` hentes nu med `vendt: true`: Et vendt ImageBitmap pakkes ud uden for hovedtråden, og kortkøen (`js/solsystem/kortkoe.js`) lægger det i grafikkortet i strimler, ét stykke pr. billede. Før var de et `<img>` i ét stykke (RTX 4060: ca. 300 ms og 80-90 ms). Testbrowseren (`tests/vaerktoejer/maal-kort-op.mjs`): det længste kald fra 431 til 9 ms (europa-8k) og fra 496 til 11 ms (enceladus-8k).
