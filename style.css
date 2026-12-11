@@ -2117,6 +2117,11 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .lg-afrundet { margin-top: 4px !important; font-size: 13px; opacity: 0.75; }
 #opdagelser .lg-led-knapper { display: flex; flex-wrap: wrap; gap: 8px; }
 #opdagelser .lg-led-knapper [hidden], #opdagelser .lg-afrundet[hidden] { display: none; }
+#opdagelser .lg-led-knapper .lg-led-næste { background: var(--bog-blaek); color: var(--bog-papir); border-color: transparent; } /* Én vigtig knap: "Led for led", "Næste led" og "Næste trin" (11. december 2026) */
+#opdagelser .lg-led-knapper .lg-led-næste:hover { background: color-mix(in srgb, var(--bog-blaek) 85%, var(--bog-papir)); }
+#opdagelser .lg-trin-igen { transition: background-color 0.3s, box-shadow 0.3s; }
+#opdagelser .lg-trin-igen.lg-klar { background: color-mix(in srgb, var(--bog-blaek) 9%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bog-blaek) 45%, transparent); } /* Afspilningen er slut: "Se det igen" står lidt frem */
+#opdagelser .lg-regn-trin .lg-regn-forrige { margin-left: 4px; }
 #opdagelser .lg-ligning, #opdagelser .lg-regn-krop { grid-template-columns: minmax(0, 1fr); } /* Kassen vokser ikke med en lang linje (så kan pasInd gøre skriften mindre) */
 #opdagelser .lg-regnestykke.lg-regn-formel { padding: 8px 4px 4px; font: 30px/1.25 var(--bog-skrift); text-align: center; white-space: nowrap; }
 #opdagelser .lg-regn-tekst { min-height: 1.4em; text-align: center; font: 400 17px/1.4 var(--bog-skrift); opacity: 0.85; }

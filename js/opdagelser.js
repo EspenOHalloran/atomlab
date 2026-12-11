@@ -211,7 +211,9 @@ export function lavOpdagelser() {
       lyd.klik();
       visHylde();
     } else if ((h.key === 'ArrowRight' || h.key === 'ArrowLeft') && !h.target.closest?.('input, textarea')) {
-      if (bog.bladr(h.key === 'ArrowRight' ? 1 : -1)) h.preventDefault();
+      const retning = h.key === 'ArrowRight' ? 1 : -1;
+      // Regnestykket i Einsteins ligning tager piletasterne først (et trin frem eller tilbage)
+      if (bog.scene()?.tast?.(retning, h.target) || bog.bladr(retning)) h.preventDefault();
     }
   }, true);
 }

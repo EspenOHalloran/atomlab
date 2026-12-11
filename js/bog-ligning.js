@@ -26,7 +26,7 @@
 
 import { hentBillede } from './hentning.js';
 import { lavLagBokse } from './lag.js';
-import { morf, pasInd, lavAfspiller, lysSvar } from './bog-regnestykke.js';
+import { morf, pasInd, lavAfspiller, lysSvar, BOGSTAV_TID } from './bog-regnestykke.js';
 
 const NØGLE = 'atomlabBogSide'; // { bog: 'sat' } (skanning er standard)
 const billeder = new Map(); // fil → Promise med et hentet <img>
@@ -204,8 +204,13 @@ export function ligningHTML(o, L, { bogId, harNæste = false, visning = 'skannin
     + '<div class="bs-tekst lg-tekst" data-naeste-plads>'
     + `<div class="lg-forord"><p class="lg-forord-sted">${esc(L.forord.sted)}</p><p class="lg-forord-tekst" data-ord-kun="${esc((L.ord ?? []).join(' '))}">${esc(L.forord.tekst)}</p></div>`
     + `<div class="lg-ligning"><div class="lg-stor" lang="de" data-ligning="${esc(o.ligning)}" aria-label="${esc(L.ligning.alt)}">${STORE[o.ligning]?.() ?? matte(L.ligning.navn)}</div>`
-    + `<div class="lg-led" aria-live="polite"></div><div class="lg-led-knapper"><button class="knap lille lg-led-næste">${esc(L.ligning.start)} ›</button>`
-    + (L.ligning.slut?.regnestykke ? `<button class="knap lille svag lg-tal-knap">${esc(L.ligning.slut.tal)} ›</button>` : '') + '</div></div>'
+    + `<div class="lg-led" aria-live="polite"></div><div class="lg-led-knapper">`
+    // Regnestykket: "‹ Forrige trin", "Næste trin ›" og "↻ Se det igen" (jeres ønske 11. december 2026). De to stille
+    // knapper står kun, mens regnestykket står
+    + (L.ligning.slut?.regnestykke ? `<button class="knap lille svag lg-trin-forrige" hidden>‹ ${esc(L.ligning.forrigeTrin ?? 'Forrige trin')}</button>` : '')
+    + `<button class="knap lille lg-led-næste">${esc(L.ligning.start)} ›</button>`
+    + (L.ligning.slut?.regnestykke ? `<button class="knap lille svag lg-trin-igen" hidden>↻ ${esc(L.ligning.igen ?? 'Se det igen')}</button>`
+      + `<button class="knap lille svag lg-tal-knap">${esc(L.ligning.slut.tal)} ›</button>` : '') + '</div></div>'
     + `<div class="bs-steder">${L.steder.map((x) => `<button class="bs-sted-knap" data-sted="${x.id}" aria-pressed="false">${esc(x.navn)}</button>`).join('')}</div>`
     + '<div class="bs-forklaring" aria-live="polite"></div>'
     + regnHTML(L.regn) + bokse(L, bogId)
@@ -306,21 +311,33 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
     if (i === rs.linjer.length - 1) lysSvar(stor, rolig);
     ledKnapTekst();
   }
+  const forrigeKnap = felt.querySelector('.lg-trin-forrige'), igenKnap = felt.querySelector('.lg-trin-igen');
   function ledKnapTekst() {
     ledKnap.textContent = `${afspiller && !afspiller.færdig() ? (L.ligning.næsteTrin ?? 'Næste trin') : L.ligning.forfra} ›`;
+    // Frem og tilbage og "Se det igen" står, mens regnestykket står (ikke med ROLIG, hvor alle trin står på én gang)
+    const trinvis = Boolean(afspiller) && !rolig;
+    forrigeKnap?.toggleAttribute('hidden', !trinvis);
+    igenKnap?.toggleAttribute('hidden', !trinvis);
+    if (forrigeKnap) forrigeKnap.disabled = !trinvis || afspiller.nr() <= 0;
+    // Mens det kører af sig selv, er "Se det igen" stille. Når det er slut (eller man trykker selv), lyser den lidt op
+    igenKnap?.classList.toggle('lg-klar', trinvis && !afspiller.kører());
   }
+  // Et trin tilbage eller frem (knapperne og piletasterne). Stopper den automatiske kørsel
+  function forrigeTrin() { if (afspiller && !rolig) afspiller.forrige(); }
+  function seIgen() { if (afspiller && !rolig) afspiller.start(); ledKnapTekst(); }
   function startRegnestykke() {
     afspiller?.stop();
     rs = slut.regnestykke(valgt);
     regnVist = true;
     stor.classList.add('lg-regner');
-    afspiller = lavAfspiller({ antal: rs.linjer.length, vis: visTrin });
+    afspiller = lavAfspiller({ antal: rs.linjer.length, vis: visTrin, vedSkift: ledKnapTekst });
     if (rolig) afspiller.alle();
     else afspiller.start();
   }
   function stopRegnestykke() {
     afspiller?.stop();
     afspiller = null;
+    ledKnapTekst();
     if (!regnVist) return;
     regnVist = false;
     stor.classList.remove('lg-regner', 'lg-svaret');
@@ -408,7 +425,7 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
     if (!regnFormel) return;
     sætFormel(R.formelStart, false);
     if (rolig) { sætFormel(R.trin[0].formel, false); return; }
-    regnFormelTimer = setTimeout(() => { if (levende && regn.trin === 0 && regn.svar === null) sætFormel(R.trin[0].formel); }, 700);
+    regnFormelTimer = setTimeout(() => { if (levende && regn.trin === 0 && regn.svar === null) sætFormel(R.trin[0].formel); }, BOGSTAV_TID);
   }
   const nøgle = (i, m) => `${Math.min(i, m)}-${Math.max(i, m)}`;
   const antalDobbelte = R.skema ? (R.skema.n * (R.skema.n - 1)) / 2 : 0;
@@ -429,7 +446,9 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
     if (regnFormel) {
       // Med formel står kun trinet, man er ved (nummeret i value), og det forrige resultat står under formlen
       const t = R.trin[regn.trin];
-      regnTrin.innerHTML = `<li value="${regn.trin + 1}"><span>${prosa(t.tekst)}</span>${t.knap ? ` <button class="knap lille lg-regn-knap">${esc(t.knap)}</button>` : ''}</li>`;
+      // "‹ Forrige trin" går ét trin tilbage, så man kan se formlen fra før igen (jeres ønske 11. december 2026)
+      const tilbage = regn.trin > 0 && regn.svar === null ? ` <button class="knap lille svag lg-regn-forrige">‹ ${esc(R.forrige ?? 'Forrige trin')}</button>` : '';
+      regnTrin.innerHTML = `<li value="${regn.trin + 1}"><span>${prosa(t.tekst)}</span>${t.knap ? ` <button class="knap lille lg-regn-knap">${esc(t.knap)}</button>` : ''}${tilbage}</li>`;
       regnTekst.textContent = regn.svar !== null ? '' : regn.trin > 0 ? R.trin[regn.trin - 1].res : '';
       if (formelVist !== R.formelStart || regn.trin > 0 || regn.svar !== null) sætFormel(regn.svar !== null ? R.formelSvar : t.formel);
     } else regnTrin.innerHTML = R.trin.slice(0, regn.trin + 1).map((t, i) => `<li><span>${prosa(t.tekst)}</span>`
@@ -451,6 +470,7 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
     visSkema();
   }
   function regnKnap() { if (regn.trin < R.trin.length - 1 && regn.trin !== R.skema?.fold) { regn.trin++; visRegn(); } }
+  function regnForrige() { if (regnFormel && regn.trin > 0 && regn.svar === null) { regn.trin--; regn.forkert = null; visRegn(); } }
   function vælgSvar(i) {
     if (regn.svar !== null || regn.trin !== R.trin.length - 1) return;
     if (R.valg[i].rigtig) { regn.svar = i; regn.forkert = null; }
@@ -497,6 +517,9 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
       if (sted && på) forklaring.scrollIntoView({ block: 'nearest', behavior: rolig ? 'auto' : 'smooth' });
     }
     else if (k.classList.contains('lg-led-næste')) næsteLed();
+    else if (k.classList.contains('lg-trin-forrige')) forrigeTrin();
+    else if (k.classList.contains('lg-trin-igen')) seIgen();
+    else if (k.classList.contains('lg-regn-forrige')) regnForrige();
     else if (k.classList.contains('lg-regn-knap')) regnKnap();
     else if (k.dataset.svar) vælgSvar(Number(k.dataset.svar));
     else if (k.classList.contains('lg-regn-del2')) { regn.efter = true; visRegn(); }
@@ -525,6 +548,14 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
   if (felt.dataset.visning === 'skanning') visSkanning();
 
   return {
+    // Piletasterne (js/opdagelser.js): Mens regnestykket står, går ← og → et trin tilbage eller frem. Ved det sidste trin
+    // (eller bogstaverne) bladrer de videre i bogen, ligesom før. Står fokus på bladringen, bladrer de altid
+    tast(retning, mål) {
+      if (!afspiller || rolig || !regnVist || mål?.closest?.('.bog-bund')) return false;
+      if (retning > 0 ? afspiller.færdig() : afspiller.nr() <= 0) return false;
+      if (retning > 0) afspiller.næste(); else afspiller.forrige();
+      return true;
+    },
     fjern() { levende = false; afspiller?.stop(); clearTimeout(regnFormelTimer); størrelse?.disconnect(); felt.removeEventListener('click', klik); },
     test: {
       visning: () => felt.dataset.visning,
@@ -540,6 +571,9 @@ export function lavLigning(felt, bogId, L, { rolig = false } = {}) {
       // Regnestykket i ligningen: trinet (0 er bogstaverne), antallet, om det kører af sig selv, og linjen, som den står
       regnestykke: () => (rs && regnVist ? { nr: afspiller?.nr() ?? rs.linjer.length - 1, antal: rs.linjer.length, kører: Boolean(afspiller?.kører()), linje: [...stor.childNodes].filter((n) => !n.classList?.contains('lg-morf-kopi')).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim(), tekst: felt.querySelector('.lg-trin-tekst')?.textContent ?? '' } : null),
       næsteTrin: () => næsteLed(),
+      forrigeTrin,
+      seIgen,
+      regnForrige,
       sætTalInd,
       regnFormel: () => regnFormel?.textContent.replace(/\s+/g, ' ').trim() ?? null,
       vælgLed,
