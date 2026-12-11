@@ -680,7 +680,6 @@ export function lavIsverden({ renderer, data, hent, st }) {
     // Planeten drejer én gang på sit døgn (i takt med klokken)
     const timer = (dag + klokke / 24) * DØGN_M * 24;
     jupiter.mesh.rotation.y = ((timer / PL.døgn) % 1) * Math.PI * 2;
-    kerne.følgSol(klar);
   }
   opdaterHimmel();
 
@@ -729,6 +728,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
         ru.uLys.value = 1.1 * Math.pow(EKSPONERING / eks, 0.8);
         ru.uLysS.value = 0.016 * ML.eks * Math.pow(EKSPONERING / eks, 0.8) * (u.uSolLys.value / SOLLYS);
       }
+      // Skyggerne følger Solen kun, mens landskabet ses (11. december 2026: på Tab A11 blev de regnet igen og igen i
+      // kredsløb og på rejsen, når dagen gik, og det gav billeder på 55-80 ms). Ses det igen, regnes de efter Solen nu.
+      kerne.følgSol(klar && gruppe.visible);
       kerne.opdater(kamM);
     },
     // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og planetens retning og lys

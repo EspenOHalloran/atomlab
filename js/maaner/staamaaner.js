@@ -561,6 +561,7 @@ export default {
       landetT = -1;
       tiden('pause');
       skærm.classList.add('maane-flyver');
+      skarpVagt.forud(); // (hjalp den lave skarphed før, bruges den også under flyvningen ned)
       fase(TEKST_M.sted(ST.navn), TEKST_M.flyver);
       flyv(vejNedFor({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.ned : FLYV_TID.ned, { færdig: påIsen });
     }
@@ -690,6 +691,7 @@ export default {
       if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'kant' || !land || flyvning) return;
       tilstand = 'gåNed';
       skarpVagt.slip();
+      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.nedTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: strandPunkt(), b0: nuBlik(), b1: strandBlik() }), STRAND_TID, { færdig: () => { påStrand(); færdig?.(); } });
@@ -699,6 +701,7 @@ export default {
       klumpen?.nulstil();
       tilstand = 'gåOp';
       skarpVagt.slip();
+      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.opTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: new THREE.Vector3(0, ØJE_KM, 0), b0: nuBlik(), b1: startBlik() }), STRAND_TID, { færdig: () => { påIsen(); landetT = 3; færdig?.(); } });

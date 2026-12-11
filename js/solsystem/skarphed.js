@@ -8,12 +8,24 @@
 //   det ikke opløsningen, der kostede: Skarpheden går tilbage, og vagten prøver ikke igen, før siden lukkes.
 // - Måleren (?maal) skriver begge tal, så næste måling på tabletten også viser, om opløsningen var årsagen.
 // Ryk, en skjult fane og tiden lige efter nye shadere tæller ikke (som kvalitetstrinnet i scene3d.js).
+// - Husket (11. december 2026, jeres måling på Tab A11 med striber på Europa, Enceladus og Titan, docs/maalinger/
+//   grafiktrin-2026-12.md): Hjalp den lave skarphed ét sted, starter det næste sted af samme slags (fx månerne) med den
+//   med det samme, også under flyvningen ned, i stedet for at hakke 3-10 s først. Det huskes i localStorage
+//   (atomlabSkarphedLav), så tabletten heller ikke hakker næste gang siden åbnes. Tablet bliver aldrig tungere af det.
 // Valgt af orkestratoren 2026-11-29, kan ændres af jer (tallene i SKARP).
 import { LAV_KVALITET, skærmLoft, nyeShadere, sætSkarpLoft, skarphedNu } from '../scene3d.js';
 
 export const SKARP = { lav: 1, ned: 0.6, nedFps: 45, hjalp: 1.2, tid: 2, ro: 1.5, ryk: 0.5 };
 const AUTO = LAV_KVALITET && !new URLSearchParams(location.search).has('test');
 let hjalpIkke = false; // opløsningen hjalp ikke i dette besøg af AtomLab: prøv ikke igen, før siden lukkes
+// Stederne, hvor den lave skarphed hjalp (navnene, fx "Stå på månerne"), også fra tidligere besøg
+const NØGLE = 'atomlabSkarphedLav';
+const husket = new Set();
+try { for (const n of JSON.parse(localStorage.getItem(NØGLE)) ?? []) husket.add(n); } catch { /* (intet gemt eller privat vindue) */ }
+function husk(navn, til) {
+  if (til) husket.add(navn); else husket.delete(navn);
+  try { localStorage.setItem(NØGLE, JSON.stringify([...husket])); } catch { /* (privat vindue) */ }
+}
 
 // Næste skridt ud fra en måling: 'ned', 'behold', 'tilbage' eller null (ingen ændring). Ren funktion (til testene).
 export function skarpSkift(tilstand, fps, loft, før = 0) {
@@ -28,6 +40,12 @@ export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
   // (kan ikke gå lavere, eller den hjalp ikke) eller 'manuel' (måleruden har sat den)
   const v = { tilstand: 'måler', før: 0, efter: 0, tid: 0, billeder: 0, sidst: 0, fra: 0 };
   const melde = (t) => globalThis.atomlabMåler?.(`Skarphed (${navn}): ${t}`);
+  function forud() {
+    if (!husket.has(navn) || v.tilstand === 'manuel') return false; // (husket kan kun blive sat af målingen)
+    sætSkarpLoft(SKARP.lav);
+    v.tilstand = 'lav';
+    return true;
+  }
   function nulstilMåling(ro = 0) {
     v.tid = v.billeder = v.sidst = 0;
     v.fra = performance.now() + ro * 1000;
@@ -45,6 +63,7 @@ export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
     } else if (skift === 'behold') {
       v.efter = fps;
       v.tilstand = 'lav';
+      husk(navn, true);
       melde(`skarphed ${SKARP.lav} hjalp (${v.før.toFixed(0)} → ${fps.toFixed(0)} billeder/s), bliver til man letter`);
     } else if (skift === 'tilbage') {
       v.efter = fps;
@@ -70,8 +89,13 @@ export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
       v.tid = v.billeder = 0;
       beslut(fps);
     },
-    // Man er landet: målingen starter efter en kort pause
-    start() { if (v.tilstand === 'måler' || v.tilstand === 'prøver') nulstilMåling(SKARP.ro); },
+    // Man er landet: målingen starter efter en kort pause. Hjalp den lave skarphed her før, bruges den med det samme.
+    start() {
+      if (forud()) return;
+      if (v.tilstand === 'måler' || v.tilstand === 'prøver') nulstilMåling(SKARP.ro);
+    },
+    // Lige før landskabet ses (fx når flyvningen ned starter): den lave skarphed med det samme, hvis den hjalp her før
+    forud,
     // Måleruden (?maal): en fast skarphed (null = fuld skarphed og automatisk igen)
     manuel(x) {
       sætSkarpLoft(x);
@@ -86,6 +110,7 @@ export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
     },
     beslut, // (til testene)
     glemHjalpIkke: () => { hjalpIkke = false; }, // (til testene)
-    test: () => ({ tilstand: v.tilstand, før: v.før, efter: v.efter, hjalpIkke, auto }),
+    glemHusket: () => husk(navn, false), // (til testene)
+    test: () => ({ tilstand: v.tilstand, før: v.før, efter: v.efter, hjalpIkke, auto, husket: husket.has(navn) }),
   };
 }
