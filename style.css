@@ -1694,6 +1694,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog-ramme::-webkit-scrollbar { display: none; }
 #opdagelser .bog-rul { --rul-papir: var(--bog-papir); position: absolute; z-index: 2; pointer-events: none; border-radius: inherit; } /* Den smarte rullebjælke i bøgerne (js/bog-rulning.js, jeres ønske 11. december 2026): et lag lige efter det, der ruller, kun når der er mere at se: en tynd bjælke i bogens blæk, en blød toning nederst med "mere ↓" og en toning øverst, når man har rullet */
 #opdagelser .bog-rul[hidden] { display: none; }
+#opdagelser :is(.bs-tekst, .tg-side).bog-rul-plads { padding-right: 14px; } /* plads til bjælken ved siden af kasserne */
 #opdagelser .bog-rul[data-rul-for="ramme"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 55%, var(--bog-papir-mork)); border-radius: 6px; overflow: hidden; }
 #opdagelser .bog-rul[data-rul-for="lg-sat"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 70%, #fff); }
 #opdagelser :is(.bog-rul-op, .bog-rul-ned) { position: absolute; left: 0; right: 0; height: 46px; opacity: 0; transition: opacity 0.25s; }

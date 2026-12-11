@@ -74,6 +74,7 @@ export function lavRulning(rod, { rolig = false } = {}) {
     clearTimeout(x.hvile);
     størrelse?.unobserve(x.el);
     x.lag.remove();
+    x.el.classList.remove('bog-rul-plads');
     lag.delete(x.el);
   }
 
@@ -81,7 +82,12 @@ export function lavRulning(rod, { rolig = false } = {}) {
   function placer(x, mål = true) {
     const { el, lag: l } = x;
     const ja = el.isConnected && kanRulle(el);
-    if (ja !== x.vises) { x.vises = ja; l.hidden = !ja; }
+    if (ja !== x.vises) {
+      x.vises = ja;
+      l.hidden = !ja;
+      // Tekstsøjlen får en smal margen til højre, så bjælken ikke står oven i kasserne (CSS: .bog-rul-plads)
+      el.classList.toggle('bog-rul-plads', ja);
+    }
     if (!ja) return;
     if (mål) {
       // Samme offsetParent som elementet (laget står lige efter det), så tallene passer direkte
