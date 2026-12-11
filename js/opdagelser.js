@@ -13,6 +13,7 @@ import { bogMed, byggede, påHylden, rygLinje, HYLDE_LINJE } from './data/opdage
 import { forløbMed, forløbI } from './data/forloeb/liste.js';
 import { sætVindue, verden, ROLIG, LAV_KVALITET } from './scene3d.js';
 import { lyd } from './lyd.js';
+import { skjulUndertekst } from './beskeder.js';
 import { lavBog } from './bog.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbTest, lavTurKnap } from './forloeb.js';
 import { tagVentForløb, åbnFænomen, tagVentBog } from './gaa.js';
@@ -81,14 +82,23 @@ function startFortælling() {
   // Den røde tråd (18. november 2026): Hos Huygens er den vigtige vej hemmeligheden på næste opslag, og sætningen fra
   // 1659 står ikke her, for den er svaret dér. Saturn står også som den vigtige knap i "Om Huygens".
   const v = åben.tekster.VEJE;
-  del.slutTekst = () => v.sætning;
+  // Bogen fortsætter (jeres fund 8. december 2026: efter turen troede man, at bogen var slut): "Det så du" siger, hvor mange
+  // sider der er tilbage, og vejen til næste opslag hedder "Bladr videre: Side 3, 1905: Tiden". Springer man turen over,
+  // siger beskeden det samme (del.udforsk i js/forloeb.js)
+  const næste = åben.tekster.OPSLAG[nr + 1];
+  const tilbage = bog.antal() - nr - 1;
+  const bladrVidere = næste ? `Bladr videre: Side ${nr + 2}, ${næste.titel}` : null;
+  del.slutTekst = () => (tilbage > 0 ? `${v.sætning} Bogen har ${tilbage} ${tilbage === 1 ? 'side' : 'sider'} mere.` : v.sætning);
+  // Beskeden står kun 6 s (den dækker ellers laboratoriets knap på telefonen), og den forsvinder, når man bladrer
+  del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ↻ øverst.`, højst: 6000 } : null;
   // "Hvorfor …?" står bag sit spørgsmål på alle telefoner, ikke kun på langs: Bogens lærred blev ellers 120 px højt på en
   // telefon på højkant, når forklaringen stod fremme under Så (B20, 30. november 2026)
   del.mereBagKnap = true;
   const veje = (v.veje ?? []).filter((x) => !x.opslag || bog.find(x.opslag) >= 0);
+  if (næste && !veje.some((x) => x.opslag === næste.id)) veje.unshift({ opslag: næste.id, primær: true });
   const primær = veje.some((x) => x.primær);
   del.veje = veje.map((x, i) => ({
-    tekst: x.tekst,
+    tekst: x.opslag === næste?.id ? bladrVidere : x.tekst,
     primær: primær ? Boolean(x.primær) : i === 0,
     gør: x.opslag ? () => visOpslag(x.opslag)
       : x.fænomen ? () => åbnFænomen(...x.fænomen)
@@ -126,7 +136,8 @@ async function åbnBog(id, { fortælling = false } = {}) {
   bog = lavBog($('opdBog'), b, tekster, {
     rolig: ROLIG,
     lav: LAV_KVALITET,
-    påBladr: () => lyd.klik(),
+    påBladr: () => { lyd.klik(); skjulUndertekst(); },
+    påHylden: () => { lyd.klik(); visHylde(); },
     // Første gang: "Begynd" starter fortællingen som et forløb. Ellers bladrer den bare til fortællingen.
     påBegynd: () => {
       if (fl && starterSelv(fl)) { lyd.klik(); return startFortælling(); }

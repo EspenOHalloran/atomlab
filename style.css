@@ -1748,12 +1748,21 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog-tekst { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.5; }
 #opdagelser .bog-bund { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); align-items: center; gap: 14px; }
 #opdagelser .bog-pil[data-bladr="-1"] { grid-column: 2; }
-#opdagelser .bog-sidetal { grid-column: 3; }
+#opdagelser .bog-midt { grid-column: 3; }
 #opdagelser .bog-pil[data-bladr="1"] { grid-column: 4; }
-#opdagelser .bog-pil { min-width: 56px; min-height: 44px; border-radius: 22px; border: 1px solid var(--panel-kant); background: var(--panel); color: var(--tekst); font-size: 26px; line-height: 1; cursor: pointer; }
+#opdagelser .bog-pil { min-width: 64px; min-height: 48px; border-radius: 24px; border: 1px solid var(--panel-kant); background: var(--panel); color: var(--tekst); font-size: 32px; line-height: 1; cursor: pointer; }
 #opdagelser .bog-pil:disabled { opacity: 0.3; cursor: default; }
-#opdagelser .bog-sidetal { min-width: 4em; text-align: center; color: var(--svag); font-size: 15px; font-variant-numeric: tabular-nums; }
-#opdagelser .bog-scene-opslag { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; height: 100%; min-height: 0; } /* Fortællingen (H2): kapitlets titel og tegningen fra js/bog/<id>.js */
+#opdagelser .bog-sidetal { min-width: 6em; text-align: center; color: var(--tekst); font-size: 15px; font-variant-numeric: tabular-nums; }
+#opdagelser .bog-midt { display: grid; justify-items: center; gap: 0; } /* Bladringen tydeligere (jeres fund 8. december 2026): "Side 2 af 6" i ord og prikkerne under som siderne med navn (title). Den viste side er en lyseblå pille (A7: det, du har valgt). Prikkerne rækker 8 px længere ud for fingeren */
+#opdagelser .bog-prikker { display: flex; }
+#opdagelser .bog-prik { position: relative; width: 34px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+#opdagelser .bog-prik::after { content: ''; position: absolute; inset: -8px 0; }
+#opdagelser .bog-prik i { width: 9px; height: 9px; border-radius: 5px; border: 1.5px solid var(--svag); transition: width 0.25s, background-color 0.25s, border-color 0.25s; }
+#opdagelser .bog-prik:hover i { border-color: var(--tekst); }
+#opdagelser .bog-prik.her i { width: 22px; background: var(--accent); border-color: var(--accent); }
+#opdagelser .bog-prik:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { #opdagelser .bog-prik i { transition: none; } }
+#opdagelser .bog-scene-opslag { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; height: 100%; min-height: 0; } /* "Næste side" (.bog-næste) er en tredje række, kun når den vises (så tager den ikke 6 px fra tegningen under turen) */ /* Fortællingen (H2): kapitlets titel og tegningen fra js/bog/<id>.js */
 #opdagelser .bog-kapitel { margin: 0; text-align: center; font-family: var(--bog-skrift); font-weight: 400; font-size: clamp(22px, 3vw, 32px); line-height: 1.1; }
 #opdagelser .bog-scene { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 #opdagelser .hs-lærred { position: relative; min-height: 120px; }
@@ -1959,7 +1968,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
    bladringen er væk */
 #opdagelser.i-forløb .bog { position: relative; }
 #opdagelser.i-forløb .bog-bund { position: absolute; top: 6px; left: 6px; z-index: 2; display: block; }
-#opdagelser.i-forløb .bog-bund :is(.bog-pil, .bog-sidetal) { display: none; }
+#opdagelser.i-forløb .bog-bund :is(.bog-pil, .bog-midt) { display: none; }
 #opdagelser.i-forløb .opd-tilbage { background: color-mix(in srgb, var(--bog-blaek) 88%, transparent); color: var(--bog-papir); border-color: transparent; }
 #opdagelser.i-forløb .forløb-linje { margin-bottom: 8px; }
 #opdagelser .bog-sider-opslag { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; height: 100%; min-height: 0; } /* "Bogen fra 1659" (H4): siderne fra bogen med de glødende steder (js/bog.js, slags 'sider') */
@@ -2048,7 +2057,6 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .lg-fart[aria-pressed="true"] { background: var(--bog-blaek); color: var(--bog-papir); }
 #opdagelser .bog-ligning-opslag .knap { min-height: 44px; background: transparent; color: var(--bog-blaek); border-color: rgba(60, 40, 20, 0.45); }
 #opdagelser .bog-ligning-opslag .knap:hover { background: rgba(60, 40, 20, 0.08); }
-#opdagelser .bog-ligning-opslag .lg-videre { justify-self: start; background: var(--bog-blaek); color: var(--bog-papir); }
 #opdagelser .lg-se { justify-self: start; }
 #opdagelser .lg-regn { padding: 10px 12px; border-radius: 8px; border: 1px solid #c9a24a; box-shadow: 0 0 8px rgba(201, 162, 74, 0.3); font-size: 16px; line-height: 1.45; }
 #opdagelser .lg-regn > summary strong, #opdagelser .bog-ligning-opslag .bo-lag summary strong { font-family: var(--bog-skrift); font-weight: 400; font-size: 18px; }
@@ -2087,6 +2095,47 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .lg-slut-intro { margin-bottom: 6px !important; }
 #opdagelser .lg-ikke { margin: 0; font-size: 15px; line-height: 1.45; font-style: italic; }
 #opdagelser .lg-regn-efter { display: block; margin-top: 8px; }
+#opdagelser .bog-ligning-opslag { --lg-t: #1c56a3; --lg-v: #24713a; --lg-m: #74378a; } /* Regnestykket i ligningen (jeres ønske 8. december 2026, js/bog-regnestykke.js): tre farver i blæk på papiret (ikke rød og orange, A7): t (tiden) blå, v/V og c (farten) grøn og m (massen) lilla. Svaret lyser op i guld som urets visere. Leddene (.lg-l) er inline-block, så de kan glide (transform), og kopien af den gamle linje toner væk ovenpå */
+#opdagelser .lg-f-t { color: var(--lg-t); }
+#opdagelser .lg-f-v { color: var(--lg-v); }
+#opdagelser .lg-f-m { color: var(--lg-m); }
+#opdagelser :is(.lg-stor, .lg-regnestykke) { position: relative; }
+#opdagelser :is(.lg-stor, .lg-regnestykke) .lg-l { display: inline-block; }
+#opdagelser :is(.lg-stor, .lg-regnestykke) .lg-op { margin: 0 0.22em; }
+#opdagelser .lg-rod .lg-op { margin: 0 0.18em; }
+#opdagelser .lg-morf-kopi { position: absolute; inset: 0; padding: inherit; text-align: inherit; white-space: nowrap; pointer-events: none; }
+#opdagelser .lg-stor.lg-regner { cursor: default; }
+#opdagelser .lg-f-svar { display: inline-block; border-radius: 6px; padding: 0 0.12em; }
+#opdagelser .lg-svaret .lg-f-svar { background: rgba(255, 196, 70, 0.4); box-shadow: 0 0 0 2px #c9a24a, 0 0 18px rgba(240, 180, 50, 0.7); } /* lyser op med lysSvar() i js/bog-regnestykke.js */
+#opdagelser .lg-trinliste { display: grid; gap: 4px; justify-items: center; font-size: 0.62em; }
+#opdagelser .lg-trin { min-height: 52px; font-size: 15px; } /* (to linjer, så kassen ikke hopper, når teksten under linjen skifter) */
+#opdagelser .bs-videre[hidden] { display: none; }
+#opdagelser .lg-trin > b { font: italic 400 18px/1.4 var(--bog-skrift); }
+#opdagelser .lg-trin-nr { display: inline-block; margin: 0 4px; padding: 0 7px; border-radius: 10px; background: color-mix(in srgb, var(--bog-blaek) 10%, transparent); font-size: 12px; font-variant-numeric: tabular-nums; vertical-align: 2px; }
+#opdagelser .lg-trin-nr:empty { display: none; }
+#opdagelser .lg-trin-tekst { font: 400 18px/1.4 var(--bog-skrift); }
+#opdagelser .lg-afrundet { margin-top: 4px !important; font-size: 13px; opacity: 0.75; }
+#opdagelser .lg-led-knapper { display: flex; flex-wrap: wrap; gap: 8px; }
+#opdagelser .lg-led-knapper [hidden], #opdagelser .lg-afrundet[hidden] { display: none; }
+#opdagelser .lg-ligning, #opdagelser .lg-regn-krop { grid-template-columns: minmax(0, 1fr); } /* Kassen vokser ikke med en lang linje (så kan pasInd gøre skriften mindre) */
+#opdagelser .lg-regnestykke.lg-regn-formel { padding: 8px 4px 4px; font: 30px/1.25 var(--bog-skrift); text-align: center; white-space: nowrap; }
+#opdagelser .lg-regn-tekst { min-height: 1.4em; text-align: center; font: 400 17px/1.4 var(--bog-skrift); opacity: 0.85; }
+#opdagelser .lg-regn-tekst:empty { visibility: hidden; }
+#opdagelser .lg-et-trin { padding-left: 1.6em; }
+#opdagelser .lg-regn-trin .lg-regn-knap { margin-left: 4px; }
+#opdagelser p.lg-videre { margin: 14px 0 0; font: italic 400 18px/1.35 var(--bog-skrift); }
+#opdagelser .bog-næste { display: flex; justify-content: flex-end; margin-top: 8px; }
+#opdagelser .bog-næste-knap { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 1px; min-height: 52px; padding: 6px 18px 7px; border-radius: 12px; border: 1.5px solid var(--bog-blaek); background: color-mix(in srgb, var(--bog-papir) 70%, #fff); color: var(--bog-blaek); text-align: right; cursor: pointer; box-shadow: 2px 2px 0 color-mix(in srgb, var(--bog-blaek) 25%, transparent); }
+@media (hover: hover) { #opdagelser .bog-næste-knap:hover { background: var(--bog-blaek); color: var(--bog-papir); } }
+#opdagelser .bn-lille { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+#opdagelser .bn-titel { font: 400 19px/1.2 var(--bog-skrift); }
+#opdagelser .bog-låst .bog-næste, #opdagelser .bog-scene-opslag:has(.ag-videre, .tg-videre) .bog-næste, #opdagelser .bog-sider-opslag:not(.bs-sidste-side) .bog-næste { display: none; }
+#opdagelser .bog-scene-opslag > .bog-næste { margin-top: 0; }
+#opdagelser .bog-scene-opslag > .bog-kapitel { grid-row: 1; grid-column: 1; }
+#opdagelser .bog-scene-opslag > .bog-scene { grid-row: 2; grid-column: 1; }
+#opdagelser .lg-tekst > .bog-næste { justify-self: end; }
+@media (max-height: 500px) and (orientation: landscape) { #opdagelser .bog-midt .bog-prikker { display: none; } #opdagelser .bog-pil { min-height: 44px; } #opdagelser .bog-scene-opslag > .bog-næste { grid-row: 1; grid-column: 1; justify-self: end; align-self: center; } #opdagelser .bog-scene-opslag > .bog-næste .bog-næste-knap { flex-direction: row; align-items: baseline; gap: 6px; min-height: 44px; padding: 4px 12px; } #opdagelser .bog-scene-opslag > .bog-næste .bn-titel { font-size: 15px; } #opdagelser .bog-scene-opslag > .bog-kapitel { padding-right: 0; } #opdagelser .bog-ramme[data-opslag="gaaden"] .bog-scene-opslag > .bog-næste { display: none; } #opdagelser .lg-regnestykke.lg-regn-formel { font-size: 24px; } #opdagelser .lg-trin-tekst { font-size: 16px; } } /* Lav skærm på langs: kun "Side 2 af 6" og pilene, og "Næste side" står på kapitlets linje, så tegningen beholder højden. I gåderne er der ikke plads (Rømers tegning skal være mindst 180 px), så dér er vejen gådens egen knap, når den er løst, og pilene */
+@media (max-width: 560px) { #opdagelser .lg-regnestykke.lg-regn-formel { font-size: 24px; } #opdagelser .bog-prik { width: 22px; } #opdagelser .bog-bund { grid-template-columns: auto auto auto auto; justify-content: space-between; } #opdagelser .bog-pil { min-width: 50px; font-size: 28px; } #opdagelser .bog-sidetal { min-width: 0; font-size: 14px; } } /* Telefon på højkant: "‹ Hylden", pilene og "Side 2 af 6" med prikkerne fordelt over bredden (i midten var der ikke plads til dem ved siden af "‹ Hylden") */
 #opdagelser .lg-skema { --celle: 54px; display: grid; grid-template-columns: repeat(var(--n), var(--celle)); grid-auto-rows: 44px; gap: 6px; }
 #opdagelser .lg-felt { position: relative; border: 1px solid color-mix(in srgb, var(--bog-blaek) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--bog-papir) 70%, #fff); color: var(--bog-blaek); font: 17px/1 var(--bog-skrift); cursor: pointer; transition: transform 0.55s ease-in-out, opacity 0.25s 0.45s, box-shadow 0.3s; }
 #opdagelser .lg-felt:disabled { cursor: default; }

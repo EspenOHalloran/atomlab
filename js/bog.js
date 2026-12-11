@@ -23,13 +23,21 @@
 //              første gang opslaget åbnes, og toner ind
 //   'ligning'  en side med en ligning (Einstein, E3 22. november 2026, js/bog-ligning.js): forordet, siden som skanning
 //              eller sat tekst (kontakten), de glødende steder, ligningen stor med "Led for led", "Regn selv" og de lukkede
-//              lag. Teksterne står i tekster.LIGNINGER[opslag.ligning]. Knappen videre kun, når der er et opslag efter
+//              lag. Teksterne står i tekster.LIGNINGER[opslag.ligning]. Spørgsmålet videre kun, når der er et opslag efter
 //   'om'       bogens sidste opslag "Om …" (H4, tekster.OM): navnet, højst to tal, højst tre sætninger, sidens vigtige
 //              knap (OM.knap med data-gaa, fx Saturn fra kanten, den røde tråd 18. november 2026), evt. et stille link
 //              (OM.ekstra med data-gaa og linje, fx Betelgeuse hos Tycho), højst fire
 //              "Hvorfor?"-kort (visHvorfor fra js/lag.js) og "Vil du vide mere?" og "Ærligt talt" som lukkede foldebokse
 // påBegynd() kaldes ved "Begynd" (giver den true, bladrer bogen ikke selv). lås(true) slår bladringen fra (knapperne,
-// stryget og bladr()), mens et forløb kører i bogen.
+// stryget og bladr()), mens et forløb kører i bogen. påHylden() kaldes af "Tilbage til hylden" på det sidste opslag.
+//
+// Man skal kunne se, at bogen fortsætter (jeres fund 8. december 2026: efter turen troede man, at bogen var slut):
+//   - Hvert opslag efter forsiden slutter med "Næste side" og næste opslags navn (.bog-næste, som at vende bladet), og
+//     det sidste med "Tilbage til hylden". Opslaget kan selv sige, hvor knappen skal stå ([data-naeste-plads]). En gåde,
+//     der selv viser sin vej videre, når den er løst, skjuler knappen imens (CSS :has), og i "Bogen fra 1659" står den
+//     først på den sidste side (før går "Næste side ›" gennem bogens egne sider).
+//   - Bladringen siger "Side 2 af 6" i ord, pilene er større, og prikkerne under er siderne med navn (tryk for at gå
+//     dertil). På en lav skærm på langs står kun ordene og pilene.
 
 import { hentBillede } from './hentning.js';
 import { lavLagBokse, visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
@@ -212,6 +220,16 @@ function forsideHTML(bog, f, harNæste = true) {
     + `</div></div>`;
 }
 
+// "Næste side" nederst i opslaget (eller "Tilbage til hylden" på det sidste). Forsiden har "Begynd" i stedet
+function næsteSideHTML(opslag, nr) {
+  if (nr === 0) return '';
+  const n = opslag[nr + 1];
+  // data-nav-bund: en besked står over knappen, ikke oven i den (stilguiden B21)
+  return `<div class="bog-næste" data-nav-bund>${n
+    ? `<button class="knap bog-næste-knap" data-bladr="1"><span class="bn-lille">Næste side</span> <span class="bn-titel">${esc(n.titel)} ›</span></button>`
+    : '<button class="knap bog-næste-knap" data-hylden><span class="bn-titel">Tilbage til hylden ›</span></button>'}</div>`;
+}
+
 function sceneHTML(o) {
   return `<div class="bog-opslag bog-scene-opslag"><h3 class="bog-kapitel">${esc(o.titel)}</h3>`
     + '<div class="bog-scene" data-ingen-stryg></div></div>';
@@ -223,8 +241,8 @@ function siderHTML(o, b) {
   return `<div class="bog-opslag bog-sider-opslag"><h3 class="bog-kapitel">${esc(o.titel)}</h3>`
     + `<div class="bs-faner" role="group" aria-label="Siderne">${b.sider.map((s, i) => `<button class="bs-fane" data-side="${i}" aria-pressed="false">${esc(s.fane)}</button>`).join('')}</div>`
     + '<div class="bs-krop"><div class="bs-billede"><p class="bs-henter">Henter siden …</p></div>'
-    + `<div class="bs-tekst">${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p><div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
-    + `${b.næste ? '<button class="knap bs-videre"></button>' : ''}</div></div></div>`;
+    + `<div class="bs-tekst" data-naeste-plads>${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p><div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
+    + `${b.næste ? '<button class="knap bs-videre"></button>' : ''}${b.sidst ? `<p class="bs-sidst lg-videre" hidden>${esc(b.sidst)}</p>` : ''}</div></div></div>`;
 }
 
 function linjerHTML(b, side) {
@@ -261,9 +279,13 @@ function lavSider(felt, bogId, b, rolig, bladrVidere) {
     const s = b.sider[nr];
     for (const k of felt.querySelectorAll('.bs-fane')) k.setAttribute('aria-pressed', String(Number(k.dataset.side) === nr));
     felt.querySelector('.bs-om').textContent = s.om;
-    // Stien gennem siderne (den røde tråd, 18. november 2026): "Næste side ›", og på den sidste side bladrer den videre
+    // Stien gennem siderne (den røde tråd, 18. november 2026): "Næste side ›" gennem bogens egne sider. På den sidste side
+    // står spørgsmålet (b.sidst, fx "Havde han ret?") og bogens fælles "Næste side" med næste opslags navn (8. december 2026)
     const videre = felt.querySelector('.bs-videre');
-    if (videre) videre.textContent = `${nr < b.sider.length - 1 ? b.næste : (b.sidst ?? b.næste)} ›`;
+    const sidste = nr === b.sider.length - 1;
+    if (videre) { videre.textContent = `${b.næste} ›`; videre.hidden = sidste; }
+    felt.querySelector('.bs-sidst')?.toggleAttribute('hidden', !sidste);
+    felt.classList.toggle('bs-sidste-side', sidste);
     steder.innerHTML = s.steder.map((x) => `<button class="bs-sted-knap" data-sted="${x.id}" aria-pressed="false">${esc(x.navn)}</button>`).join('');
     felt.querySelector('.bs-linjer')?.remove();
     forklaring.insertAdjacentHTML('afterend', linjerHTML(b, s));
@@ -390,7 +412,7 @@ function lavBlad(ramme) {
   return blad;
 }
 
-export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr = null, påBegynd = null, lavScene = null } = {}) {
+export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr = null, påBegynd = null, påHylden = null, lavScene = null } = {}) {
   const opslag = tekster.OPSLAG;
   let nr = 0;
   let låst = false;
@@ -404,10 +426,12 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
   rod.dataset.bog = bog.id;
   rod.setAttribute('aria-label', `${bog.navn}: ${bog.titel ?? ''}`);
   rod.innerHTML = '<div class="bog-ramme" aria-live="polite"></div>'
-    + '<nav class="bog-bund" aria-label="Bladr i bogen">'
-    + '<button class="bog-pil" data-bladr="-1" aria-label="Forrige opslag">‹</button>'
-    + '<span class="bog-sidetal"></span>'
-    + '<button class="bog-pil" data-bladr="1" aria-label="Næste opslag">›</button></nav>';
+    + '<nav class="bog-bund" aria-label="Bladr i bogen" data-nav-bund>'
+    + '<button class="bog-pil" data-bladr="-1" aria-label="Forrige side">‹</button>'
+    + '<span class="bog-midt"><span class="bog-sidetal"></span><span class="bog-prikker">'
+    + opslag.map((o, i) => `<button class="bog-prik" data-side="${i}" title="${esc(o.titel ?? 'Forsiden')}" aria-label="Side ${i + 1}: ${esc(o.titel ?? 'Forsiden')}"><i></i></button>`).join('')
+    + '</span></span>'
+    + '<button class="bog-pil" data-bladr="1" aria-label="Næste side">›</button></nav>';
   const ramme = rod.querySelector('.bog-ramme');
   const sidetal = rod.querySelector('.bog-sidetal');
   const [forrige, næste] = rod.querySelectorAll('.bog-pil');
@@ -426,11 +450,14 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
         : o.slags === 'ligning' ? ligningHTML(o, tekster.LIGNINGER[o.ligning], { bogId: bog.id, harNæste: nr < opslag.length - 1, visning: læsVisning(bog.id), navne: tekster.SIDE_VISNING })
           : o.slags === 'om' ? omHTML(o, tekster.OM, bog.id) : sceneHTML(o);
     ramme.dataset.opslag = o.id;
+    // "Næste side" nederst (efter forsiden): i opslagets egen plads, ellers sidst i opslaget
+    const næsteSide = næsteSideHTML(opslag, nr);
+    if (næsteSide) (ramme.querySelector('[data-naeste-plads]') ?? ramme.querySelector('.bog-opslag')).insertAdjacentHTML('beforeend', næsteSide);
     if (o.slags === 'forside' && !rolig) animerVignet(ramme);
     ramme.scrollTop = 0;
     if (o.slags === 'scene' && lavScene) scene = lavScene(o, ramme.querySelector('.bog-scene'));
     else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1));
-    else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig, bladrVidere: () => bladr(1) });
+    else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig });
     else if (o.slags === 'om') scene = lavOm(ramme.querySelector('.bog-om-opslag'), tekster.OM);
     // Portrættet toner ind, når det er hentet (ingen tom ramme, der blinker)
     const img = ramme.querySelector('.bog-portræt img');
@@ -440,7 +467,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
       img.addEventListener('error', () => img.classList.remove('henter'), { once: true });
     }
     if (blad) vend(blad, retning, gammelTop);
-    sidetal.textContent = `${nr + 1} / ${opslag.length}`;
+    sidetal.textContent = `Side ${nr + 1} af ${opslag.length}`;
     pile();
   }
 
@@ -465,6 +492,19 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
   function pile() {
     forrige.disabled = låst || nr === 0;
     næste.disabled = låst || nr === opslag.length - 1;
+    for (const p of rod.querySelectorAll('.bog-prik')) {
+      const her = Number(p.dataset.side) === nr;
+      p.disabled = låst;
+      p.classList.toggle('her', her);
+      if (her) p.setAttribute('aria-current', 'page'); else p.removeAttribute('aria-current');
+    }
+  }
+  // Et tryk på en prik: direkte til den side (bladet vendes én gang, frem eller tilbage)
+  function gåTilSide(ny) {
+    if (låst || ny === nr || ny < 0 || ny >= opslag.length) return false;
+    vis(ny, ny - nr);
+    påBladr?.(nr);
+    return true;
   }
 
   function bladr(retning) {
@@ -480,6 +520,8 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     const b = h.target.closest('button');
     if (!b || b.disabled) return;
     if (b.dataset.bladr) bladr(Number(b.dataset.bladr));
+    else if (b.classList.contains('bog-prik')) gåTilSide(Number(b.dataset.side));
+    else if (b.hasAttribute('data-hylden')) påHylden?.();
     else if (b.hasAttribute('data-begynd') && !påBegynd?.()) bladr(1);
   };
   rod.addEventListener('click', klik);

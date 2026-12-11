@@ -290,7 +290,16 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (t.dansk(t.bagudLet(0.87), 2) !== '0,38' || t.dansk(t.bagudRigtig(0.87), 2) !== '0,51') fejlL.push('87 %');
   if (t.småGram(t.bagudPrDøgn(100 / 3.6 / t.LYSETS_FART), 11) !== '0,000 000 000 37') fejlL.push('100 km/t');
   if (L.regn.valg.find((v) => v.rigtig)?.tekst !== `${t.dansk(døgn, 1)} sekunder` || !L.regn.nørd.tekst.includes('0,38') || !L.regn.nørd.tekst.includes('0,51')) fejlL.push('svaret og nørd-teksten');
-  if (!/9,9\.$/.test(t.ledForLedEksempel())) fejlL.push('led for led: uret fra turen');
+  // Regnestykket i ligningen (8. december 2026): svaret passer med uret "Fløjet" i turen ved alle fire farter, og tallene
+  // på skærmen regner rigtigt (t · den afrundede rod giver det samme svar med én decimal)
+  for (const β of t.URETS_FARTER) {
+    const r = t.tidRegnestykke(β), ur = t.dansk(t.egentid(t.HJEMME, β), 1);
+    const rod = Number(r.tekster[4].match(/Ca\. ([\d,]+)/)[1].replace(',', '.'));
+    if (r.linjer.length !== 6 || r.svar !== ur || t.dansk(t.HJEMME * rod, 1) !== ur || !r.linjer[5].includes(`${ur} s`)) fejlL.push(`regnestykket ved ${β}: ${r.svar}, ${ur}, ${rod}`);
+  }
+  const r99 = t.tidRegnestykke(0.99);
+  if (!r99.tekster[2].endsWith('= 0,9801') || !r99.tekster[3].endsWith('= 0,0199') || !/0,141/.test(r99.tekster[4]) || r99.svar !== '2,8' || !/afrundet/.test(r99.tekster[4])) fejlL.push('regnestykket ved 99 %');
+  if (!L.regn.formelStart || L.regn.trin.some((x) => !x.formel) || !/4,3 s/.test(L.regn.formelSvar) || !/0,0001/.test(L.regn.trin[1].formel)) fejlL.push('formlen i "Regn selv"');
   const tekst = L.side.linjer.filter((l) => !l.f);
   const linjeNr = (id) => tekst.map((l, i) => (l.sted === id ? i + 1 : 0)).filter(Boolean);
   if (tekst.length !== 33 || L.side.linjer.filter((l) => l.f).length !== 3) fejlL.push('linjerne på s. 904');
@@ -316,7 +325,12 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const sol = t.SOLEN_W / t.LYSETS_FART ** 2;
   if (Math.abs(sol - 4.26e9) > 0.01e9 || !/4,3 milliarder kg/.test(E.regn.efter.res) || !/over 4 millioner ton/.test(E.regn.efter.res)) fejl4.push(`Solen: ${sol}`);
   if (E.regn.valg.find((v) => v.rigtig)?.tekst !== '4 milliardtedele gram' || !E.regn.trin[1].res.endsWith('0,000 000 000 004 kg')) fejl4.push('svaret i "Hvor meget lettere?"');
-  if (!/28\.500 år/.test(t.energiEksempel(0.001)) || !/28 millioner år/.test(t.energiEksempel(1)) || !/i en time/.test(t.energiEksempel(t.massetab()))) fejl4.push('E = mc² med de tre masser');
+  if (!/28\.500 år/.test(t.energiEksempel(0.001)) || !/28,5 millioner år/.test(t.energiEksempel(1)) || !/28,5 år/.test(t.energiEksempel(1e-6)) || !/i en time/.test(t.energiEksempel(t.massetab()))) fejl4.push('E = mc² med de tre masser');
+  // Regnestykket i E = mc² (8. december 2026): c afrundet til 300.000.000, så E = m · 9 · 10¹⁶ passer med tallene på skærmen,
+  // og batteriets masse er ikke et af valgene (det er svaret i "Regn selv" regnet baglæns)
+  const e1 = t.energiRegnestykke(0.001);
+  if (e1.linjer.length !== 4 || e1.svar !== '90.000.000.000.000' || !/28\.500 år/.test(e1.tekster[3]) || !/afrundet/.test(e1.tekster[1])) fejl4.push('regnestykket i E = mc²');
+  if (E.ligning.slut.valg.map((x) => x.v).join() !== '0.000001,0.001,1' || !E.regn.formelStart || E.regn.trin.some((x) => !x.formel) || !/0,000 000 004 g/.test(E.regn.formelSvar)) fejl4.push('valgene og formlen i energien');
   if (t.felterIAlt() !== 16 || t.dobbelte() !== 6 || t.forskellige() !== 10 || G.regn.valg.find((v) => v.rigtig)?.tekst !== '10' || !/zehn Gleichungen/.test(G.regn.svar) || G.regn.skema?.n !== 4) fejl4.push('16, 6 og 10');
   const nr = (L, id) => L.side.linjer.filter((l) => !l.f).map((l, i) => (l.sted === id ? i + 1 : 0)).filter(Boolean).join();
   if (E.side.linjer.filter((l) => !l.f).length !== 29 || E.side.linjer.filter((l) => l.f).length !== 4 || nr(E, 'massen') !== '12,13,14,15,16,17,18,19,20,21' || nr(E, 'radium') !== '22,23,24') fejl4.push('linjerne på s. 641');
@@ -536,10 +550,28 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const antal = await page.evaluate(() => atomlabTest.opdagelser.vist().antal);
   for (let i = 0; i < antal + 2; i++) await page.evaluate(() => atomlabTest.opdagelser.bladr(1));
   const sidst = await page.evaluate(() => ({ nr: atomlabTest.opdagelser.vist().nr, næste: document.querySelector('#opdBog .bog-pil[data-bladr="1"]').disabled, tal: document.querySelector('#opdBog .bog-sidetal').textContent }));
+  // Bogen fortsætter (8. december 2026): hvert opslag efter forsiden slutter med "Næste side" og næste opslags navn, og det
+  // sidste med "Tilbage til hylden". Prikkerne er siderne (et tryk går dertil)
+  const næsteSider = [];
+  for (let i = antal - 1; i >= 1; i--) {
+    næsteSider.unshift(await page.evaluate(() => [...document.querySelectorAll('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap')].map((k) => k.textContent).join('|')));
+    await page.evaluate(() => atomlabTest.opdagelser.bladr(-1));
+  }
+  const titler = await page.evaluate(async () => (await import('./js/data/opdagelser/huygens.js')).OPSLAG.map((o) => o.titel));
+  await page.click('#opdBog .bog-prik[data-side="2"]');
+  const prik = await page.evaluate(() => ({ nr: atomlabTest.opdagelser.vist().nr, prikker: document.querySelectorAll('#opdBog .bog-prik').length, her: document.querySelector('#opdBog .bog-prik.her')?.dataset.side }));
+  for (let i = 0; i < antal; i++) await page.evaluate(() => atomlabTest.opdagelser.bladr(1));
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap[data-hylden]');
+  const tilHylden = await vent(page, påHylden);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('huygens'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
   await page.keyboard.press('Escape');
   const tilbage = await vent(page, påHylden);
-  tjek('bladring: "Begynd", "›" og piletasterne går frem og tilbage, den sidste side stopper (› grå), og Esc går til hylden',
-    n1 === 1 && n0 === 0 && n2 === Math.min(2, antal - 1) && sidst.nr === antal - 1 && sidst.næste && sidst.tal === `${antal} / ${antal}` && tilbage, JSON.stringify({ n0, n1, n2, sidst, tilbage }));
+  const forventet = titler.slice(2).map((t) => `Næste side ${t} ›`).concat('Tilbage til hylden ›');
+  tjek('bladring: "Begynd", "›" og piletasterne går frem og tilbage, den sidste side stopper (› grå, "Side 5 af 5"), hvert opslag slutter med "Næste side" og navnet (det sidste med "Tilbage til hylden", der går til hylden), en prik går til sin side, og Esc går til hylden',
+    n1 === 1 && n0 === 0 && n2 === Math.min(2, antal - 1) && sidst.nr === antal - 1 && sidst.næste && sidst.tal === `Side ${antal} af ${antal}`
+    && næsteSider.every((x, i) => x === forventet[i] || (x === '' && i === 1)) && prik.nr === 2 && prik.prikker === antal && prik.her === '2' && tilHylden && tilbage,
+    JSON.stringify({ n0, n1, n2, sidst, næsteSider, forventet, prik, tilHylden, tilbage }));
   await ctx.close();
 }
 
@@ -564,6 +596,15 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.click('.forløb-linje .fl-spring');
   await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
   const sprunget = await O(() => ({ låst: atomlabTest.opdagelser.låst(), scene: atomlabTest.opdagelser.scene()?.tilstand().trin, igen: !!document.querySelector('#opdBog .hs-igen'), kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent }));
+  // Beskeden dækker ikke bladringen, og den siger, at bogen fortsætter (8. december 2026). "Næste side" står i opslaget
+  await vent(page, () => document.querySelector('#beskeder .undertekst.vist'), null, 3000);
+  const besked = await O(() => {
+    const u = document.getElementById('beskeder').getBoundingClientRect(), n = document.querySelector('#opdBog .bog-bund').getBoundingClientRect();
+    const k = document.querySelector('#opdBog .bog-næste-knap');
+    return { tekst: document.querySelector('#beskeder .undertekst .ut-tekst')?.textContent, over: u.bottom <= n.top + 1, knap: k?.textContent, synlig: !!k && getComputedStyle(k).display !== 'none' && k.getBoundingClientRect().height >= 44 };
+  });
+  tjek('"Udforsk selv" i en bog: beskeden siger, at bogen fortsætter på side 3, "Hemmeligheden", og står over bladringen, og opslaget har "Næste side: Hemmeligheden ›"',
+    /fortsætter på side 3, "Hemmeligheden"/.test(besked.tekst) && besked.over && besked.knap === 'Næste side Hemmeligheden ›' && besked.synlig, JSON.stringify(besked));
   // Næste gang bladrer "Begynd" bare til fortællingen
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('huygens'));
@@ -654,7 +695,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('trinene: linsen bliver skarp, Titan er tilbage efter 16 nætter (10. april 1655), og ringen løfter sig ved kanten efter tavlens tegninger',
     linse && nætter && kanten, JSON.stringify({ linse, halv, nætter, ikkeEndnu, kanten, lyser }));
   tjek('"Det så du" viser kernesætningen, linjen om ANNULO og tre veje (hemmeligheden først), og "Bladr i bogen fra 1659" åbner bogen selv med bladringen låst op (tilbage i fortællingen står ringen)',
-    slut.tekst?.includes('tynd, flad ring') && slut.lille?.startsWith('Men ANNULO') && slut.veje.length === 3 && slut.veje[0].startsWith('Hele hemmeligheden') && slut.vej?.startsWith('Se ringen forsvinde ved Saturn') && videre.opslag === 'bogen' && videre.lab === 'ringen' && !videre.låst && videre.kører === null, JSON.stringify({ slut, videre }));
+    slut.tekst?.includes('tynd, flad ring') && slut.lille?.startsWith('Men ANNULO') && slut.veje.length === 3 && slut.veje[0] === 'Bladr videre: Side 3, Hemmeligheden ›' && /Bogen har 3 sider mere\./.test(slut.lille) && slut.vej?.startsWith('Se ringen forsvinde ved Saturn') && videre.opslag === 'bogen' && videre.lab === 'ringen' && !videre.låst && videre.kører === null, JSON.stringify({ slut, videre }));
   // Esc midt i forløbet går til hylden og stopper det
   await page.click('#opdBog .hs-igen');
   await vent(page, () => atomlabTest.opdagelser.forløb.kører());
@@ -730,7 +771,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     trin3 && høj.højde > 80 && høj.fase !== 'så' && /ned, så den står lavt/.test(høj.vink) && høj.afstand === '7° 55′' && lav.højde < 31 && lav.afstand === '7° 55′' && lav.spøgelse === '7° 07′' && /7°\s07′/.test(lav.tal) && lav.svar === 'Rigtigt gættet!',
     JSON.stringify({ høj, lav }));
   tjek('Tychos tur: stjernen falmer til begyndelsen af 1574 (maj lyser ved anden størrelse og Saturn), og "Det så du" har kernesætningen, linjen om de tre stjerner og tre veje med gåden først (T3)',
-    trin4 && /langt bag Månen/.test(slut.tekst) && /tre stjerner/.test(slut.lille) && slut.veje.join('|') === 'Find stjernen med Tychos tal ›|Bladr i bogen fra 1573 ›|Tag turen igen ›', JSON.stringify({ maj, slut }));
+    trin4 && /langt bag Månen/.test(slut.tekst) && /tre stjerner/.test(slut.lille) && slut.veje.join('|') === 'Bladr videre: Side 3, Tychos tal ›|Bladr i bogen fra 1573 ›|Tag turen igen ›', JSON.stringify({ maj, slut }));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler (standard "Højt og lavt")
   await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'stjernen');
@@ -825,7 +866,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     trin4 && !venter.kører && venter.ur === '17.20.00' && /Nu skulle den komme/.test(nu.vink) && forTidligt.forTidligt === 1 && !forTidligt.set && /Ikke endnu/.test(forTidligt.vink)
     && io.set && io.ur === '17.35.45' && io.svar === 'Rigtigt gættet!' && /halv seks/.test(io.så), JSON.stringify({ venter, nu, forTidligt, io }));
   tjek('Rømers tur: "Det så du" har kernesætningen, linjen om Rømers tegning og vejene til gåden og tidsskriftet (R3)',
-    /Lyset bruger altså tid/.test(slut.tekst) && /Rømer tegnede det/.test(slut.lille) && slut.veje.join('|') === 'Tæl lysets minutter ›|Bladr i tidsskriftet fra 1677 ›|Tag turen igen ›', JSON.stringify(slut));
+    /Lyset bruger altså tid/.test(slut.tekst) && /Rømer tegnede det/.test(slut.lille) && slut.veje.join('|') === 'Bladr videre: Side 3, Tæl lysets minutter ›|Bladr i tidsskriftet fra 1677 ›|Tag turen igen ›', JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler
   await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'skyggen');
@@ -908,7 +949,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     && midt.fase !== 'så' && /helt op/.test(midt.vink) && !midt.uden && trin4 && høj.gps.iAlt === 38 && /38 milliontedele sekund foran/.test(høj.tekst) && uden,
     JSON.stringify({ vægt: vægt.lettere, lav: lav.gps, midt: { fase: midt.fase, vink: midt.vink, uden: midt.uden }, høj: høj.gps, uden }));
   tjek('Einsteins tur: "Det så du" har kernesætningen med GPS, "Men hvordan skrev han det?" og ligningerne som den første vej (E3), Rejsen i tid og turen igen',
-    /GPS/.test(slut.tekst) && /hvordan skrev han det/.test(slut.lille) && slut.veje.join('|') === 'Læs ligningerne på hans egne sider ›|Send et ur på rejse ›|Tag turen igen ›', JSON.stringify(slut));
+    /GPS/.test(slut.tekst) && /hvordan skrev han det/.test(slut.lille) && slut.veje.join('|') === 'Bladr videre: Side 3, 1905: Tiden ›|Send et ur på rejse ›|Tag turen igen ›' && /Bogen har 4 sider mere\./.test(slut.lille), JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler
   await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'toget');
@@ -1179,12 +1220,12 @@ for (const [navn, opsætning] of [
   await page.click('#opdBog .bs-fane >> text=Tavlen');
   const sti = [];
   for (let i = 0; i < 4; i++) {
-    sti.push(await O(() => `${atomlabTest.opdagelser.scene()?.side?.()}:${document.querySelector('#opdBog .bs-videre')?.textContent}`));
-    await page.click('#opdBog .bs-videre');
+    sti.push(await O(() => `${atomlabTest.opdagelser.scene()?.side?.()}:${(() => { const r = document.querySelector('#opdBog > .bog-ramme:not(.bog-blad)'); const v = r.querySelector('.bs-videre'); return v && !v.hidden ? v.textContent : `${r.querySelector('.bs-sidst')?.textContent} ${r.querySelector('.bog-næste-knap')?.textContent}`; })()}`));
+    await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-videre:not([hidden]), #opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
   }
   const slutOm = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && document.querySelector('#opdBog .bo-knap[data-gaa="solsystem:saturn:kanten"]'));
   tjek('"Næste side ›" går gennem de fire sider, og "Havde han ret? ›" bladrer til "Om Huygens" med "Se ringen forsvinde ved Saturn ›"',
-    sti.join() === 'tavle:Næste side ›,s16:Næste side ›,s47:Næste side ›,s48:Havde han ret? ›' && slutOm, JSON.stringify(sti));
+    sti.join() === 'tavle:Næste side ›,s16:Næste side ›,s47:Næste side ›,s48:Havde han ret? Næste side Om Huygens ›' && slutOm, JSON.stringify(sti));
   await ctx.close();
 }
 
@@ -1234,13 +1275,13 @@ for (const [navn, opsætning] of [
   await page.click('#opdBog .bs-fane >> text=Aftenen');
   const sti = [];
   for (let i = 0; i < 4; i++) {
-    sti.push(await O(() => `${atomlabTest.opdagelser.scene()?.side?.()}:${document.querySelector('#opdBog .bs-videre')?.textContent}`));
-    await page.click('#opdBog .bs-videre');
+    sti.push(await O(() => `${atomlabTest.opdagelser.scene()?.side?.()}:${(() => { const r = document.querySelector('#opdBog > .bog-ramme:not(.bog-blad)'); const v = r.querySelector('.bs-videre'); return v && !v.hidden ? v.textContent : `${r.querySelector('.bs-sidst')?.textContent} ${r.querySelector('.bog-næste-knap')?.textContent}`; })()}`));
+    await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-videre:not([hidden]), #opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
   }
   const om = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && document.querySelector('#opdBog .bo-knap[data-gaa="kosmos:hviddvaerg"]') && document.querySelector('#opdBog .bo-knap-linje'));
   tjek('Tychos bog fra 1573: fire faner, brevet viser "O crassa ingenia" med dansk, og "Næste side ›" går til "Havde han ret? ›" og "Om Tycho" med "Se en stjerne eksplodere ›"',
     hentet && faner.join('|') === 'Aftenen|Kortet|Brevet|Farven' && brev.sted === 'tykhoveder' && /O crassa ingenia/.test(brev.latin) && /tykke hoveder/.test(brev.dansk)
-    && sti.join() === 'a:Næste side ›,b1b:Næste side ›,brevet:Næste side ›,d2:Havde han ret? ›' && om, JSON.stringify({ faner, brev, sti }));
+    && sti.join() === 'a:Næste side ›,b1b:Næste side ›,brevet:Næste side ›,d2:Havde han ret? Næste side Om Tycho ›' && om, JSON.stringify({ faner, brev, sti }));
   // Gør det selv: Hvid dværg i Kosmos med Tychos citat og "Læs Tychos bog ›" (begge veje)
   await page.click('#opdBog .bo-knap');
   const iKosmos = await vent(page, () => location.hash === '#kosmos' && atomlabTest.kosmos?.valgt?.() === 'hviddvaerg', null, 30000);
@@ -1311,12 +1352,12 @@ for (const [navn, opsætning] of [
   await page.click('#opdBog .bs-fane >> text=Listen');
   await vent(page, () => atomlabTest.opdagelser.scene()?.side() === 'liste' && atomlabTest.opdagelser.scene().hentet(), null, 15000);
   await page.click('#opdBog .bs-sted-knap[data-sted="nov9"]');
-  const liste = await O(() => ({ mærke: document.querySelector('#opdBog .bs-forklaring .bs-mærke')?.textContent, lang: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.lang, videre: document.querySelector('#opdBog .bs-videre')?.textContent }));
-  await page.click('#opdBog .bs-videre');
+  const liste = await O(() => ({ mærke: document.querySelector('#opdBog .bs-forklaring .bs-mærke')?.textContent, lang: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.lang, videre: (() => { const r = document.querySelector('#opdBog > .bog-ramme:not(.bog-blad)'); const v = r.querySelector('.bs-videre'); return v && !v.hidden ? v.textContent : `${r.querySelector('.bs-sidst')?.textContent} ${r.querySelector('.bog-næste-knap')?.textContent}`; })() }));
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-videre:not([hidden]), #opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
   const om = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && document.querySelector('#opdBog .bo-knap[data-gaa="solsystem:jupiter:maaner"]') && document.querySelector('#opdBog .bo-knap-linje'));
   tjek('Rømers tidsskrift fra 1677: fire faner, s. 894 viser 9. november på engelsk med dansk, listen er latin, og "Men troede de ham? ›" går til "Om Rømer" med "Se Io forsvinde i Jupiters skygge ›"',
     hentet && faner.join('|') === 'Spørgsmålet|Tegningen|Beviset|Listen' && /9th of November/.test(bevis.engelsk) && bevis.lang === 'en' && /10 minutter senere/.test(bevis.dansk)
-    && liste.mærke === 'Latin' && liste.lang === 'la' && liste.videre === 'Men troede de ham? ›' && om, JSON.stringify({ faner, bevis, liste }));
+    && liste.mærke === 'Latin' && liste.lang === 'la' && liste.videre === 'Men troede de ham? Næste side Om Rømer ›' && om, JSON.stringify({ faner, bevis, liste }));
   // Gør det selv: Jupiter → Månerne, hvor kameraet står ude ved månerne (ikke tæt på Jupiter), og kortet fører tilbage
   await page.click('#opdBog .bo-knap');
   const iSolsystem = await vent(page, () => location.hash === '#solsystem' && atomlabTest.solsystem?.valgt?.() === 'jupiter' && atomlabTest.solsystem.sted?.() === 'maaner', null, 30000);
@@ -1396,27 +1437,52 @@ for (const [navn, opsætning] of [
   tjek('Einsteins ligning: "Sat tekst" viser s. 904 med 33 linjer, tre formler og de samme to steder (et tryk vælger stedet), og valget huskes, når bogen åbnes igen',
     sat.vist && sat.linjer === 33 && sat.formler === 3 && sat.steder.join() === 'formlen,rundturen' && sat.valgt === 'true' && satSted === 'formlen'
     && JSON.parse(sat.gemt ?? '{}').einstein === 'sat' && igen === 'sat', JSON.stringify({ sat, satSted, igen }));
-  // Led for led og et tryk på V i ligningen
+  // Led for led, så regnestykket (8. december 2026): Ligningen bliver selv til regnestykket med 87 % (standard). Det kører af
+  // sig selv, og "Næste trin ›" går ét trin frem. Trinene kommer i rækkefølge, og svaret passer med uret "Fløjet" (9,9 s)
   const led = [];
   for (let i = 0; i < 9; i++) { await page.click('#opdBog .lg-led-næste'); led.push(await O(() => atomlabTest.opdagelser.scene().led())); }
-  const slutTekst = await O(() => document.querySelector('#opdBog .lg-led')?.textContent);
+  const r0 = await O(() => atomlabTest.opdagelser.scene().regnestykke());
+  const kørteSelv = await vent(page, () => atomlabTest.opdagelser.scene().regnestykke()?.nr >= 1, null, 4000);
+  const linjer = [];
+  for (let i = 0; i < 6 && !(await O(() => atomlabTest.opdagelser.scene().regnestykke().nr === 5)); i++) {
+    linjer.push(await O(() => atomlabTest.opdagelser.scene().regnestykke()));
+    await page.click('#opdBog .lg-led-næste');
+  }
+  const r5 = await O(() => ({ ...atomlabTest.opdagelser.scene().regnestykke(), knap: document.querySelector('#opdBog .lg-led-næste').textContent, lyser: !!document.querySelector('#opdBog .lg-stor.lg-svaret .lg-f-svar'), farver: [document.querySelector('#opdBog .lg-stor .lg-f-t'), document.querySelector('#opdBog .lg-stor .lg-f-svar')].map((e) => e && getComputedStyle(e).color) }));
+  const iRækkefølge = linjer.map((x) => x.nr).every((n, i, a) => i === 0 || n === a[i - 1] + 1);
+  tjek('Einsteins ligning: "Led for led" går gennem t, τ, v, V, v/V, (v/V)², 1 − (v/V)² og √, og så bliver ligningen selv til regnestykket: det kører af sig selv, "Næste trin ›" går frem i rækkefølge, og svaret 9,9 s lyser op og passer med uret fra turen',
+    led.join() === 't,tau,v,V,brok,kvadrat,enminus,rod,slut' && r0?.nr === 0 && r0.antal === 6 && r0.kører && kørteSelv && iRækkefølge
+    && r5.nr === 5 && /9,9 s/.test(r5.linje) && /Fløjet/.test(r5.tekst) && r5.knap === 'Forfra ›' && r5.lyser && r5.farver[0] !== r5.farver[1], JSON.stringify({ led, r0, linjer, r5 }));
+  // En anden fart (50 %), trin for trin: 0,25, 0,75, 0,866 og 17,3 s
   await page.click('#opdBog .lg-fart[data-fart="0.5"]');
-  const halv = await O(() => document.querySelector('#opdBog .lg-led')?.textContent);
+  const halv = [];
+  for (let i = 0; i < 5; i++) { await O(() => atomlabTest.opdagelser.scene().næsteTrin()); halv.push(await O(() => atomlabTest.opdagelser.scene().regnestykke().linje)); }
+  await page.waitForTimeout(600);
+  const overKant = await O(() => { const s = document.querySelector('#opdBog .lg-stor'); return s.scrollWidth > s.clientWidth + 1; });
+  // Forfra: tilbage til bogstaverne og Led for led, og et tryk på V lyser V op med "I dag skriver man c"
+  await page.click('#opdBog .lg-led-næste');
+  await page.waitForTimeout(500);
   await page.click('#opdBog .lg-stor [data-led="V"]');
-  const v = await O(() => ({ led: atomlabTest.opdagelser.scene().led(), lyser: [...document.querySelectorAll('#opdBog .lg-stor .lg-lyser')].map((e) => e.dataset.led), tekst: document.querySelector('#opdBog .lg-led')?.textContent }));
-  tjek('Einsteins ligning: "Led for led" går gennem t, τ, v, V, v/V, (v/V)², 1 − (v/V)² og √ til uret fra turen (9,9 sekunder), en anden fart (50 %: 17,3) kan sættes ind, og et tryk på V lyser V op med "I dag skriver man c"',
-    led.join() === 't,tau,v,V,brok,kvadrat,enminus,rod,slut' && /9,9/.test(slutTekst) && /0,5 · 0,5 = 0,25/.test(halv) && /17,3/.test(halv) && v.led === 'V' && v.lyser.join() === 'V' && /Lysets fart/.test(v.tekst) && /skriver man c/.test(v.tekst), JSON.stringify({ led, slutTekst, halv, v }));
-  // Regn selv
+  const v = await O(() => ({ led: atomlabTest.opdagelser.scene().led(), regn: atomlabTest.opdagelser.scene().regnestykke(), lyser: [...document.querySelectorAll('#opdBog .lg-stor .lg-lyser')].map((e) => e.dataset.led), tekst: document.querySelector('#opdBog .lg-led')?.textContent }));
+  tjek('Einsteins ligning: 50 % giver 0,5 i ligningen, så 0,25, 0,75, ca. 0,866 og 17,3 s, linjen går ikke ud over kassen, og "Forfra ›" giver bogstaverne igen, hvor et tryk på V lyser V op med "I dag skriver man c"',
+    /0,5\)/.test(halv[0]) && /0,25/.test(halv[1]) && /0,75/.test(halv[2]) && /≈.*0,866/.test(halv[3]) && /≈ ?17,3 s/.test(halv[4]) && !overKant
+    && v.led === 'V' && v.regn === null && v.lyser.join() === 'V' && /Lysets fart/.test(v.tekst) && /skriver man c/.test(v.tekst), JSON.stringify({ halv, overKant, v }));
+  // Regn selv: tallene står inde i formlen og skifter, når man trykker
   await page.click('#opdBog .lg-regn > summary');
+  await vent(page, () => /0,01/.test(atomlabTest.opdagelser.scene().regnFormel()), null, 3000);
+  const f0 = await O(() => atomlabTest.opdagelser.scene().regnFormel());
   await page.click('#opdBog .lg-regn-knap');
+  const f1 = await O(() => atomlabTest.opdagelser.scene().regnFormel());
   await page.click('#opdBog .lg-regn-knap');
+  const f2 = await O(() => ({ formel: atomlabTest.opdagelser.scene().regnFormel(), under: document.querySelector('#opdBog .lg-regn-tekst')?.textContent }));
   await page.click('#opdBog .lg-svar >> text=43 sekunder');
-  const forkert = await O(() => ({ vink: document.querySelector('#opdBog .lg-regn-svar')?.textContent, trin: document.querySelectorAll('#opdBog .lg-regn-res').length }));
+  const forkert = await O(() => ({ vink: document.querySelector('#opdBog .lg-regn-svar')?.textContent, trin: document.querySelectorAll('#opdBog .lg-regn-trin li').length }));
   await page.click('#opdBog .lg-svar >> text=4,3 sekunder');
-  const rigtigt = await O(() => ({ svar: document.querySelector('#opdBog .lg-regn-svar')?.textContent, låst: [...document.querySelectorAll('#opdBog .lg-svar')].every((k) => k.disabled) }));
-  tjek('Einsteins ligning: "Regn selv" går trin for trin (0,0001 og 0,00005), "43 sekunder" giver "For meget" og et vink, og "4,3 sekunder" giver svaret med 100 km/t',
-    forkert.trin === 2 && /For meget/.test(forkert.vink) && /86\.400/.test(forkert.vink) && /4,3 sekunder om dagen/.test(rigtigt.svar) && /0,000 000 000 37/.test(rigtigt.svar) && rigtigt.låst,
-    JSON.stringify({ forkert, rigtigt }));
+  const rigtigt = await O(() => ({ svar: document.querySelector('#opdBog .lg-regn-svar')?.textContent, låst: [...document.querySelectorAll('#opdBog .lg-svar')].every((k) => k.disabled), formel: atomlabTest.opdagelser.scene().regnFormel() }));
+  tjek('Einsteins ligning: "Regn selv" har tallene inde i formlen (½ · (0,01)² → ½ · 0,0001 → 0,00005 · 86.400 s = ?), "43 sekunder" giver "For meget" og et vink, og "4,3 sekunder" sætter ≈ 4,3 s ind i formlen og giver svaret med 100 km/t',
+    /½·\(0,01\)2/.test(f0.replace(/\s/g, '')) && /½·0,0001/.test(f1.replace(/\s/g, '')) && /0,00005·86\.400s=\?/.test(f2.formel.replace(/\s/g, '')) && /0,00005/.test(f2.under)
+    && forkert.trin === 1 && /For meget/.test(forkert.vink) && /86\.400/.test(forkert.vink) && /4,3 sekunder om dagen/.test(rigtigt.svar) && /0,000 000 000 37/.test(rigtigt.svar) && rigtigt.låst && /≈4,3s/.test(rigtigt.formel.replace(/\s/g, '')),
+    JSON.stringify({ f0, f1, f2, forkert, rigtigt }));
   await ctx.close();
 }
 
@@ -1435,37 +1501,43 @@ for (const [navn, opsætning] of [
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
   await O(() => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== 'tiden' && v.bladr(1)); });
   await vent(page, () => atomlabTest.opdagelser.scene()?.hentet?.(), null, 15000);
-  const videreTekst = await O(() => document.querySelector('#opdBog .lg-videre')?.textContent);
-  await page.click('#opdBog .lg-videre');
+  const videreTekst = await O(() => `${document.querySelector('#opdBog .lg-videre')?.textContent} ${document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap')?.textContent}`);
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap');
   const energi = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'energien' && atomlabTest.opdagelser.scene()?.hentet?.() && !document.querySelector('#opdBog .bog-blad'), null, 15000);
   await page.click('#opdBog .bs-glød[data-sted="radium"]');
   const radium = await O(() => ({ tysk: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.textContent, dansk: document.querySelector('#opdBog .bs-forklaring .bs-dansk')?.textContent, fagord: [...document.querySelectorAll('#opdBog .lg-forord-tekst .fagord')].map((f) => f.dataset.ord) }));
-  tjek('Einsteins energi: "Tre måneder senere … Hvad med massen? ›" i "1905: Tiden" fører til "1905: Energien", hvor s. 641 hentes, radium-stedet viser tysk og dansk, og forordet forklarer ordet masse',
-    /Hvad med massen\?/.test(videreTekst) && energi && sider.includes('s641') && sider.indexOf('s641') > sider.indexOf('s904') && /Radiumsalzen/.test(radium.tysk) && /radiumsalte/.test(radium.dansk) && radium.fagord.join() === 'masse',
+  tjek('Einsteins energi: "Tre måneder senere … Hvad med massen?" og "Næste side: 1905: Energien ›" i "1905: Tiden" fører til "1905: Energien", hvor s. 641 hentes, radium-stedet viser tysk og dansk, og forordet forklarer ordet masse',
+    /Hvad med massen\?/.test(videreTekst) && /Næste side 1905: Energien ›/.test(videreTekst) && energi && sider.includes('s641') && sider.indexOf('s641') > sider.indexOf('s904') && /Radiumsalzen/.test(radium.tysk) && /radiumsalte/.test(radium.dansk) && radium.fagord.join() === 'masse',
     JSON.stringify({ videreTekst, sider, radium }));
   const led = [];
   for (let i = 0; i < 6; i++) { await page.click('#opdBog .lg-led-næste'); led.push(await O(() => atomlabTest.opdagelser.scene().led())); }
-  const slut1 = await O(() => document.querySelector('#opdBog .lg-led')?.textContent);
+  const intro = await O(() => document.querySelector('#opdBog .lg-led')?.textContent);
+  for (let i = 0; i < 3; i++) await O(() => atomlabTest.opdagelser.scene().næsteTrin());
+  const slut1 = await O(() => atomlabTest.opdagelser.scene().regnestykke());
   await page.click('#opdBog .lg-fart[data-valg="2"]');
-  const slutKg = await O(() => document.querySelector('#opdBog .lg-led')?.textContent);
+  for (let i = 0; i < 3; i++) await O(() => atomlabTest.opdagelser.scene().næsteTrin());
+  const slutKg = await O(() => atomlabTest.opdagelser.scene().regnestykke());
+  await page.click('#opdBog .lg-led-næste'); // Forfra: bogstaverne igen
+  await page.waitForTimeout(500);
   await page.click('#opdBog .lg-stor [data-led="L"]');
   const l = await O(() => ({ led: atomlabTest.opdagelser.scene().led(), lyser: [...document.querySelectorAll('#opdBog .lg-stor .lg-lyser')].map((e) => e.dataset.led) }));
-  tjek('Einsteins energi: "Led for led" går gennem L, V², L/V², Masse og 9 · 10²⁰ til E = mc² med 1 gram (ca. 28.500 år for lampen), 1 kg giver 28 millioner år, og et tryk på L lyser L op',
-    led.join() === 'L,V2,brok,masse,tal,slut' && /E = mc/.test(slut1) && /28\.500 år/.test(slut1) && /28 millioner år/.test(slutKg) && l.led === 'L' && l.lyser.join() === 'L', JSON.stringify({ led, slut1, slutKg, l }));
+  tjek('Einsteins energi: "Led for led" går gennem L, V², L/V², Masse og 9 · 10²⁰ til E = mc², der bliver til regnestykket med 1 gram (90.000.000.000.000 J, ca. 28.500 år for lampen), 1 kg giver 28,5 millioner år, og efter "Forfra" lyser et tryk på L op',
+    led.join() === 'L,V2,brok,masse,tal,slut' && /E = mc/.test(intro) && slut1.nr === 3 && /90\.000\.000\.000\.000 J/.test(slut1.linje) && /28\.500 år/.test(slut1.tekst) && /28,5 millioner år/.test(slutKg.tekst) && l.led === 'L' && l.lyser.join() === 'L', JSON.stringify({ led, intro, slut1, slutKg, l }));
   await page.click('#opdBog .lg-regn > summary');
   await page.click('#opdBog .lg-regn-knap');
   await page.click('#opdBog .lg-regn-knap');
+  const under = await O(() => ({ tekst: document.querySelector('#opdBog .lg-regn-tekst')?.textContent, formel: atomlabTest.opdagelser.scene().regnFormel() }));
   await page.click('#opdBog .lg-svar >> text=4 gram');
-  const forkert = await O(() => ({ vink: document.querySelector('#opdBog .lg-regn-svar')?.textContent, res: [...document.querySelectorAll('#opdBog .lg-regn-res')].map((e) => e.textContent) }));
+  const forkert = { vink: await O(() => document.querySelector('#opdBog .lg-regn-svar')?.textContent), res: [under.tekst, under.formel] };
   await page.click('#opdBog .lg-svar >> text=4 milliardtedele gram');
   const rigtigt = await O(() => document.querySelector('#opdBog .lg-regn-svar')?.textContent);
   await page.click('#opdBog .lg-regn-del2');
   const sol = await O(() => document.querySelector('#opdBog .lg-regn-svar')?.textContent);
   tjek('Einsteins energi: "Regn selv" giver 360.000 joule og 0,000 000 000 004 kg, "4 gram" er for meget, "4 milliardtedele gram" giver radium, og del to giver Solens 4,3 milliarder kg i sekundet',
-    /360\.000 joule/.test(forkert.res[0]) && /0,000 000 000 004 kg/.test(forkert.res[1]) && /For meget/.test(forkert.vink) && /4 milliardtedele gram/.test(rigtigt) && /radium/.test(rigtigt) && /4,3 milliarder kg/.test(sol),
+    /360\.000 ÷ 90/.test(forkert.res[0]) && /0,000 000 000 004 kg/.test(forkert.res[1]) && /For meget/.test(forkert.vink) && /4 milliardtedele gram/.test(rigtigt) && /radium/.test(rigtigt) && /4,3 milliarder kg/.test(sol),
     JSON.stringify({ forkert, rigtigt, sol }));
   // Tyngden: den sætte side, skemaet og svaret
-  await page.click('#opdBog .lg-videre');
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap');
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'tyngden' && atomlabTest.opdagelser.scene()?.sætVisning && !document.querySelector('#opdBog .bog-blad'), null, 5000);
   await O(() => atomlabTest.opdagelser.scene().sætVisning('sat'));
   const sat = await O(() => ({
@@ -1473,12 +1545,12 @@ for (const [navn, opsætning] of [
     formler: document.querySelectorAll('#opdBog .lg-sat .lg-formel').length,
     numre: [...document.querySelectorAll('#opdBog .lg-sat .lg-fnr')].map((e) => e.textContent).join(),
     steder: [...document.querySelectorAll('#opdBog .lg-sat-sted')].map((k) => k.dataset.sted).join(),
-    videre: document.querySelector('#opdBog .lg-videre')?.textContent ?? '',
+    videre: `${document.querySelector('#opdBog .lg-videre')?.textContent} ${document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap')?.textContent}`,
     ikke: getComputedStyle(document.querySelector('#opdBog .lg-ikke')).display !== 'none' && /universitetet/.test(document.querySelector('#opdBog .lg-ikke').textContent),
     fagord: [...document.querySelectorAll('#opdBog .lg-forord-tekst .fagord')].map((f) => f.dataset.ord).join(),
   }));
-  tjek('Einsteins tyngde: "Sat tekst" viser s. 845 med 21 linjer, ti formler med Einsteins numre og stederne "ti" og "stof", knappen videre er "Havde han ret? ›" (E5), linjen om universitetsmatematikken står fremme, og forordet forklarer feltligningen',
-    sat.linjer === 21 && sat.formler === 10 && sat.numre === '(2),(3),(3a),(4),(2a),(5),(6),(3a),(7),(7a)' && sat.steder === 'ti,stof' && sat.videre === 'Havde han ret? ›' && sat.ikke && sat.fagord === 'feltligning', JSON.stringify(sat));
+  tjek('Einsteins tyngde: "Sat tekst" viser s. 845 med 21 linjer, ti formler med Einsteins numre og stederne "ti" og "stof", spørgsmålet videre er "Havde han ret?" med "Næste side: Om Einstein ›" (E5), linjen om universitetsmatematikken står fremme, og forordet forklarer feltligningen',
+    sat.linjer === 21 && sat.formler === 10 && sat.numre === '(2),(3),(3a),(4),(2a),(5),(6),(3a),(7),(7a)' && sat.steder === 'ti,stof' && sat.videre === 'Havde han ret? Næste side Om Einstein ›' && sat.ikke && sat.fagord === 'feltligning', JSON.stringify(sat));
   await page.click('#opdBog .lg-regn > summary');
   const felter = await O(() => document.querySelectorAll('#opdBog .lg-felt').length);
   await page.click('#opdBog .lg-regn-knap');
@@ -1497,7 +1569,7 @@ for (const [navn, opsætning] of [
     JSON.stringify({ felter, skrå, foldet, for16, svar }));
   // "Om Einstein" (E5, test 7): "Havde han ret? ›" fører til bogens sidste opslag med to tal, de fire spørgsmål, Gør det
   // selv (Rejsen i tid) og det stille link til Sort hul. Et "Hvorfor?" åbner sit kort, og den vigtige knap åbner Rejsen i tid
-  await page.click('#opdBog .lg-videre');
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap');
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && !document.querySelector('#opdBog .bog-blad'), null, 5000);
   const om = await O(() => ({
     nr: atomlabTest.opdagelser.vist().nr, antal: atomlabTest.opdagelser.vist().antal, sidste: document.querySelector('#opdBog .bog-pil[data-bladr="1"]').disabled,
@@ -1565,12 +1637,15 @@ for (const [navn, opsætning] of [
   const bog = await page.evaluate(() => {
     const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
     const knap = document.querySelector('#opdBog .bog-begynd').getBoundingClientRect();
-    const knapper = [...document.querySelectorAll('#opdBog .bog-bund button')].map((e) => e.getBoundingClientRect());
+    const knapper = [...document.querySelectorAll('#opdBog .bog-bund :is(.opd-tilbage, .bog-pil)')].map((e) => e.getBoundingClientRect());
+    // Prikkerne (8. december 2026) står mellem pilene, hvor der er plads (ellers er de skjult)
+    const prikker = [...document.querySelectorAll('#opdBog .bog-prik')].map((e) => e.getBoundingClientRect()).filter((x) => x.width);
     const inde = (x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.bottom <= innerHeight + 0.5;
+    const alle = knapper.concat(prikker);
     return {
       begyndSes: knap.top >= ramme.top && knap.bottom <= ramme.bottom + 0.5,
-      knapper: knapper.length === 3 && knapper.every((k) => inde(k) && k.height >= 44),
-      overlap: knapper.some((a, i) => knapper.some((c, j) => i < j && a.right > c.left + 0.5 && c.right > a.left + 0.5 && a.bottom > c.top && c.bottom > a.top)),
+      knapper: knapper.length === 3 && knapper.every((k) => inde(k) && k.height >= 44) && prikker.every(inde),
+      overlap: alle.some((a, i) => alle.some((c, j) => i < j && a.right > c.left + 0.5 && c.right > a.left + 0.5 && a.bottom > c.top && c.bottom > a.top)),
       bred: document.documentElement.scrollWidth > innerWidth + 1,
     };
   });
@@ -1709,6 +1784,24 @@ for (const [navn, opsætning] of [['bladet', { viewport: { width: 1280, height: 
   const rolig = navn.includes('reduceret');
   tjek(`${navn}: ${rolig ? 'ingen side vendes, og det nye opslag står der med det samme' : 'et blad med forsiden vendes væk og forsvinder, og det nye opslag står der med det samme'}`,
     under.nyt === 'fortaelling' && væk && (rolig ? !under.blad : under.blad && under.portræt && under.skjult), JSON.stringify(under));
+  await ctx.close();
+}
+
+// Regnestykket med reduceret bevægelse (ROLIG, 8. december 2026): alle trin står på én gang uden bevægelse, og svaret lyser
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('einstein'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.evaluate(() => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== 'tiden' && v.bladr(1)); });
+  await page.click('#opdBog .lg-tal-knap');
+  const r = await page.evaluate(() => ({
+    regn: atomlabTest.opdagelser.scene().regnestykke(),
+    linjer: [...document.querySelectorAll('#opdBog .lg-stor .lg-trinlinje')].map((e) => e.textContent.replace(/\s+/g, ' ')),
+    kopi: !!document.querySelector('#opdBog .lg-morf-kopi'), knap: document.querySelector('#opdBog .lg-led-næste').textContent,
+  }));
+  tjek('regnestykket med reduceret bevægelse: alle fem trin står på én gang (ingen kopi, der toner), med svaret 9,9 s og "Forfra ›"',
+    r.linjer.length === 5 && /9,9 s/.test(r.linjer[4]) && /0,7569/.test(r.linjer[1]) && !r.kopi && !r.regn.kører && r.knap === 'Forfra ›', JSON.stringify(r));
   await ctx.close();
 }
 

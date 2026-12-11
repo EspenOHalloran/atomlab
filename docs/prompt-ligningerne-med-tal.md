@@ -1,5 +1,7 @@
 # Prompt: Tallene sat ind i Einsteins ligninger, og at bogen fortsætter efter turen
 
+**Lavet 11. december 2026** (se [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md) og [kode/opdagelser-2.md](kode/opdagelser-2.md)). Afvigelser: kvadratet står præcist (0,9801), så svaret passer med uret ved alle fire farter, "4 milliardtedele g" er taget ud af E = mc², og tyngden har intet regnestykke.
+
 *Skrevet af orkestratoren 8. december 2026 efter jeres ønske: "kan vi her sætte værdierne ind i ligningen, så det bliver endnu mere tydeligt? … noget lækkert, så man ser tallene inde i ligningen og forstår, hvad der sker." Gælder Einsteins bog i Opdagelserne (`js/data/opdagelser/einstein.js`, regnestykket under ligningen, fx "Med 99 % af lysets fart: 0,99 · 0,99 = 0,98 …"). **Venter, til ugegrænsen er nulstillet, og I har sagt go** (jeres ønske 8. december: "tænk godt over det, brug de ressourcer, der skal til"). Model: Opus. Effort: høj. Spor: Videnskabsfolkene.*
 
 ---

@@ -202,8 +202,9 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
       del.layout?.();
     });
   }
+  // En del kan selv sige, hvad beskeden skal sige (Opdagelserne: at bogen fortsætter på næste side, 8. december 2026)
   if (sprunget && !stille) {
-    visBesked({ titel: 'Udforsk selv', tekst: `Du kan tage turen "${data.titel}" igen med ↻ øverst.`, varighed: 7000 });
+    visBesked({ varighed: 7000, ...(del.udforsk ?? { titel: 'Udforsk selv', tekst: `Du kan tage turen "${data.titel}" igen med ↻ øverst.` }) });
   }
 }
 
