@@ -95,7 +95,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
   const skridt = (n, t0, q) => {
     if (!n) return '';
     const linjer = [];
-    for (let i = 0, t = t0; i < n; i++, t *= q) linjer.push(`t = ${tal(t)}; o = max(o, ((textureGrad(tDetalje, q + r * t, gx, gy).b - b0) * D_HOEJ - t * tanS) / (t * 0.25 + 0.001));`);
+    for (let i = 0, t = t0; i < n; i++, t *= q) linjer.push(`t = ${tal(t)}; o = max(o, ((textureGrad(tDetalje, q + r * t, gx, gy).b - b0) * D_HOEJ - t * tanS) / (t * 0.4 + 0.0015));`);
     return linjer.join('\n        ');
   };
   return /* glsl */ `
@@ -135,8 +135,8 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     w2 *= 0.5 + 0.5 * skift;
     if (w2 > 0.0) {
       vec4 d2 = textureGrad(tDetalje, q2, gx2, gy2);
-      dG += ((d2.rg - 0.5) * 2.0 * D_HAELD * D_M2) * w2 * 0.8;
-      dAO *= mix(1.0, d2.a, w2 * 0.8);
+      dG += ((d2.rg - 0.5) * 2.0 * D_HAELD * D_M2) * w2 * 0.5;
+      dAO *= mix(1.0, d2.a, w2 * 0.35);
       dB += (d2.b - textureLod(tDetalje, q2, 10.0).b) * 2.0 * w2 * 0.6;
       dW = max(dW, w2);
       ${n2 ? `if (sol.y > 0.0) dSk *= mix(1.0, dSkygge(q2, gx2, gy2, normalize(D_M2 * solV + 1e-6), tanS, d2.b, 1), w2);` : ''}

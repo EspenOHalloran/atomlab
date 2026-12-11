@@ -342,8 +342,8 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
     #ifdef DETALJE
-    // (skyggerne i det små får lys fra den solbeskinnede is lige ved siden af: ca. en tredjedel)
-    sk *= mix(0.35, 1.0, dSk);
+    // (skyggerne i det små får lys fra den solbeskinnede is lige ved siden af: ca. 40 %)
+    sk *= mix(0.42, 1.0, dSk);
     ao *= mix(1.0, dAO, 0.5);
     #endif
     #ifdef BLOKKE
@@ -416,7 +416,8 @@ const BLOK_LYS = /* glsl */ `
     float ev = max(dot(n, V), 0.0);
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
     float jord = uSolLys * max(uSol.y, 0.0) * 0.55;
-    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.2) * ao;
+    // (en side af en blok ser halvt ned på den solbeskinnede is: mere lys fra isen omkring end en flade på jorden)
+    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.35) * ao;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
     #ifdef SNE

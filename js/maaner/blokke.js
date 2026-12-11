@@ -15,13 +15,14 @@
 import * as THREE from 'three';
 import { TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
+import { detaljeHoved } from './detalje.js';
 
 // Pr. måne: antal (Normal, Høj), hvor langt ud (m), diametre (m, mindst og størst), hvor stejl fordelingen er (flere små
 // end store: antal større end d ∝ d^-hæld), hvor flade (højde/bredde), kantede (flad skygning) og farven (lineær)
 export const BLOKKE = {
-  europa: { antal: [700, 1500], r: 55, d: [0.12, 2.0], hæld: 1.8, flad: [0.3, 0.7], kantet: true, farve: [0.93, 0.95, 1.0], lys: 1.08 },
-  enceladus: { antal: [320, 700], r: 55, d: [0.2, 1.6], hæld: 1.7, flad: [0.28, 0.5], kantet: false, farve: [0.97, 0.98, 1.0], lys: 1.0 },
-  titan: { antal: [900, 2000], r: 14, d: [0.04, 0.15], hæld: 2.2, flad: [0.5, 0.75], kantet: false, farve: [1, 1, 1], lys: 1.0 },
+  europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.3, 0.7], kantet: true, farve: [0.86, 0.91, 1.0], lys: 0.9 },
+  enceladus: { antal: [400, 800], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.28, 0.5], kantet: false, farve: [0.95, 0.97, 1.0], lys: 0.95 },
+  titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 2.0, flad: [0.5, 0.75], kantet: false, farve: [1, 1, 1], lys: 1.0 },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -179,6 +180,14 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   mål.depthTexture = new THREE.DepthTexture(STR, STR, THREE.UnsignedIntType);
   mål.depthTexture.compareFunction = THREE.LessEqualCompare;
   mål.depthTexture.minFilter = mål.depthTexture.magFilter = THREE.LinearFilter;
+  // (kortet laves i grafikkortet med det samme og tømmes: En sampler2DShadow uden en dybdetekstur bag sig får WebGL til at
+  // afvise hele tegningen, så landskabet manglede under landingen, til kortet var regnet første gang)
+  {
+    const før = renderer.getRenderTarget();
+    renderer.setRenderTarget(mål);
+    renderer.clear(false, true, false);
+    renderer.setRenderTarget(før);
+  }
   const su = { uLysMat: { value: new THREE.Matrix4() } };
   const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide });
   const skyggeScene = new THREE.Scene();
@@ -190,10 +199,13 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   };
   const glsl = blokSkyggeGlsl(STR);
   const bu = { ...u, ...uniforms, uBlokFarve: { value: new THREE.Vector3(...B.farve) } };
+  // Isens (eller stenens) overflade på blokkene: flisen fra detaljerne (js/maaner/detalje.js) lagt på fra tre sider
+  // (x, y og z), halvt så stor som på jorden, så blokkene ikke er glatte
   const mat = new THREE.ShaderMaterial({
     uniforms: bu,
     vertexShader: BLOK_VERTEX,
     fragmentShader: /* glsl */ `
+      ${detaljeHoved(m)}
       ${hoved}
       ${glsl}
       uniform vec3 uBlokFarve;
@@ -206,8 +218,21 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         vec3 n = normalize(vNb);
         vec3 V = normalize(uKam - vRel);
         if (dot(n, V) < 0.0) n = -n; // (begge sider: de flade blokke kan ses fra kanten)
-        float sk = ${titan ? '1.0' : 'blokSkygge(vRel + n * 0.015, 0.0002)'};
-        gl_FragColor = vec4(blokLys(n, vRel, V, sk, uBlokFarve * vLys), 1.0);
+        float aoB = 1.0;
+        #ifdef DETALJE
+        if (uDetalje > 0.0) {
+          vec3 bw = pow(abs(n), vec3(4.0));
+          bw /= bw.x + bw.y + bw.z;
+          vec3 q = vRel / (D_S.x * 0.5);
+          vec4 tx = texture2D(tDetalje, q.zy), ty = texture2D(tDetalje, q.xz), tz = texture2D(tDetalje, q.xy);
+          vec2 gx = (tx.rg - 0.5) * 2.0 * D_HAELD, gy = (ty.rg - 0.5) * 2.0 * D_HAELD, gz = (tz.rg - 0.5) * 2.0 * D_HAELD;
+          n = normalize(n + 0.35 * (bw.x * vec3(0.0, -gx.y, -gx.x) + bw.y * vec3(-gy.x, 0.0, -gy.y) + bw.z * vec3(-gz.x, -gz.y, 0.0)));
+          aoB = mix(1.0, dot(bw, vec3(tx.a, ty.a, tz.a)), 0.6);
+        }
+        #endif
+        // (blokkens egen skygge kun på de sider, der vender mod Solen, og med god afstand, ellers en takket kant)
+        float sk = ${titan ? '1.0' : 'mix(1.0, blokSkygge(vRel + n * 0.05, 0.0008), smoothstep(0.02, 0.25, dot(n, uSol)))'};
+        gl_FragColor = vec4(blokLys(n, vRel, V, sk, uBlokFarve * vLys * mix(1.0, aoB, 0.6)), 1.0);
         ${slut}
       }`,
   });
@@ -243,8 +268,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     for (const [sø, sn] of steder) {
       let lagtHer = 0;
       for (let forsøg = 0; forsøg < pr * 6 && lagtHer < pr; forsøg++) {
-        // Pladsen (jævnt over arealet, ikke helt hvor man står) og størrelsen (mange små, få store; de små kun tæt på)
-        const a = rr() * Math.PI * 2, rad = Math.sqrt(rr()) * B.r;
+        // Pladsen (flere tæt på end langt væk, ikke helt hvor man står) og størrelsen (mange små, få store; de små kun
+        // tæt på)
+        const a = rr() * Math.PI * 2, rad = Math.pow(rr(), 0.85) * B.r;
         const d = B.d[0] * Math.pow(1 - rr() * (1 - Math.pow(B.d[0] / B.d[1], B.hæld)), -1 / B.hæld);
         if (rad < 1.2 + d || d < rad * (titan ? 0.004 : 0.0022)) continue;
         const ø = sø + Math.sin(a) * rad, no = sn + Math.cos(a) * rad;
