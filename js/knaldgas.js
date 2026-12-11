@@ -58,7 +58,6 @@ let vinduesId = 'ildVindue';
 let turVenter = false; // turen skal starte, når boksen åbner (fra "↻ Tur" eller ?forloeb=knaldgas)
 let hurtig = false;
 let regnskab = null; // turens trin 3: { t: 0..1, kører }. null: måleren viser tallene, som de er
-let stiTekst = '';
 const glimt = [];
 const tegneAtomer = [];
 const tegneBånd = [];
@@ -434,7 +433,6 @@ export function startKnaldgas() {
   rod.visible = true;
   verden.opdateringer.add(opdater);
   $(vært).classList.add('knaldgas');
-  visSti(true);
   // Første gang på telefon på langs står højre panel foldet (F4). Fanen ved kanten henter det, og valget huskes
   if (LAV.matches) foldFørsteGang(vært, 'højre', 'knaldgas');
   opdaterStjerner();
@@ -465,26 +463,9 @@ export function stopKnaldgas() {
   verden.opdateringer.delete(opdater);
   $(vært).classList.remove('knaldgas');
   øvelse(vært, false);
-  visSti(false);
   lukFærdig();
   if (!kørerForløb()) dæmpPiller(false);
   pause.sæt('spil');
-}
-
-// Stien i toplinjen (stilguiden A2): "Ild › Knaldgas", og et tryk på "Ild" går til bordet. Undertitlen er turens spørgsmål.
-function visSti(til) {
-  const skærm = $(vært);
-  const h2 = skærm.querySelector('.topbjælke h2');
-  const status = skærm.querySelector('.topbjælke .system-status');
-  if (til) {
-    if (!stiTekst) stiTekst = h2.textContent;
-    h2.replaceChildren(Object.assign(document.createElement('button'), { className: 'link-knap sti-op', textContent: stiTekst, title: 'Tilbage til bordet' }), Object.assign(document.createElement('span'), { className: 'sti-her', textContent: ' › Knaldgas' }));
-    h2.firstChild.addEventListener('click', () => { lyd.klik(); tilbage(); });
-    if (status) { status.dataset.før ??= status.textContent; status.textContent = `Kemi: ${KNALDGAS_1.titel}`; }
-  } else if (stiTekst) {
-    h2.textContent = stiTekst;
-    if (status?.dataset.før) status.textContent = status.dataset.før;
-  }
 }
 
 // ---------- Turen "Hvor kommer varmen fra?" (M2, js/data/forloeb/knaldgas.js) ----------

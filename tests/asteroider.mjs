@@ -284,7 +284,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('ude igen: "Sortér efter banens størrelse" og "Drej med Jupiter" er tilbage', (await f((t, s) => s.styr().map((x) => x.navn))).includes('Drej med Jupiter'));
 
   // Tilbage til overblikket, og alt er ryddet
-  await side.click('#solsystem .sol-hjem');
+  await side.click('#solsystem .topbjælke .sti-op');
   await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'overblik', null, { timeout: 30000, polling: 100 });
   tjek('tilbage til overblikket, og Asteroidebæltets navne, ramme, tæller, mærke og ring er væk', await side.evaluate(() => !document.querySelector('#solsystem .ab-ramme, #solsystem .ab-navne, #solsystem .ab-taeller, #solsystem .ab-afstand, #solsystem .ab-naeste, #solsystem .ab-dyk')));
   tjek('ingen fejl i konsollen', konsol.length === 0, konsol.join('\n'));

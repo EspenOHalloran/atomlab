@@ -392,7 +392,7 @@ export default {
 
     return {
       styring,
-      trin: () => (trin < 0 ? null : { nr: trin, ialt: TRIN.length, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
+      trin: () => (trin < 0 ? null : { nr: trin, ialt: TRIN.length, navn: TRIN[trin].titel, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
       opdater(dt, tid) {
         if (trin < 0) {
           // Før start: et lille, varmt lyspunkt, der venter

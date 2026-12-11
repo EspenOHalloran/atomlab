@@ -76,9 +76,9 @@ await page.click('#fusion button[data-hvorfor="tunnel"]');
 await page.click('text=Prøv tunneleffekten selv ›');
 await page.waitForFunction(() => atomlabTest.aktiv?.() === 'kvante' && atomlabTest.kvante?.forløb?.kører() === 'bakken', null, { timeout: 30000, polling: 100 });
 await page.waitForTimeout(600);
-const s1 = await T(() => ({ scene: atomlabTest.kvante.scene(), status: document.querySelector('#kvante .system-status').textContent, intro: document.querySelector('#kvante .fl-intro')?.textContent ?? '', ærligt: document.querySelector('#fusion [data-lag="fus-graf"] .ærligt').textContent }));
+const s1 = await T(() => ({ scene: atomlabTest.kvante.scene(), status: document.getElementById('kvanteVej').textContent, intro: document.querySelector('#kvante .fl-intro')?.textContent ?? '', ærligt: document.querySelector('#fusion [data-lag="fus-graf"] .ærligt').textContent }));
 tjek('linket "Prøv tunneleffekten selv ›" i Stjerneovnens kort starter turen på bakken (med introduktionen), Ordbogen har et link til bakken, og Stjerneovnens "Ærligt talt" siger, at bakken er sat ned',
-  kort.link && kort.ordbog?.gaa?.[0] === 'kvante:bakke' && s1.scene === 'bakke' && s1.status === 'Atomer: Gennem bakken' && s1.intro.startsWith('En tur i 4 trin om, hvordan')
+  kort.link && kort.ordbog?.gaa?.[0] === 'kvante:bakke' && s1.scene === 'bakke' && s1.status === '› Gennem bakken' && s1.intro.startsWith('En tur i 4 trin om, hvordan')
   && /sat langt ned/.test(s1.ærligt) && /igennem med/.test(s1.ærligt), JSON.stringify({ kort, s1 }));
 
 // ---------- Trin 1 og 2: Skyd holdt nede i turens linje ----------

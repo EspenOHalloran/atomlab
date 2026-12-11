@@ -30,6 +30,7 @@ import { NØGLER } from './data/faenomener.js';
 import { tagVentSted, tagVentFænomen, ventendeForløb, sætVentForløb } from './gaa.js';
 import { forløbMed, forløbI } from './data/forloeb/liste.js';
 import { lavTurKnap, kørerForløb } from './forloeb.js';
+import { visSti, trinLinje } from './sti.js';
 import { forløbTaget } from './fremgang.js';
 import { sætBilledEjer, frigivBilleder } from './hentning.js';
 import { skjulTilKlar, lavShadereFørst } from './solsystem/shadere.js';
@@ -148,8 +149,6 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
         } else if (b.dataset.klode) gåTilKlode(g);
       });
       boks.append(kloder, træ);
-      // Vejen i toplinjen (Solsystemet › Mars › Olympus Mons): et tryk på kloden går tilbage til den
-      $('Vej')?.addEventListener('click', (h) => { if (h.target.closest('button')) gåTilKlode(åbenGruppe()); });
     }
     // Knapperne i teksterne (js/sideknap.js)
     sektion.querySelector('.højre-panel').addEventListener('click', brugSideKnap);
@@ -510,7 +509,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     // Træet tegnes også igen, når flybyen starter eller er klar, og når et forløb starter, slutter eller bliver taget
     const ture = TURE.map((fl) => (forløbTaget(fl.id) ? 1 : 0)).join('');
     const nøgle = `${sted}|${tur?.kører()}|${tur?.klar()}|${tur?.skjul?.()}|${kørerForløb()}|${ture}|${kørende?.side?.()?.nøgle ?? ''}`;
-    if (nøgle === stedVist) return;
+    if (nøgle === stedVist) { visStien(); return; }
     stedVist = nøgle;
     tegnTræ(sted);
     const træ = valgt.træ;
@@ -528,33 +527,30 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
       $('Undertitel').textContent = valgt.undertitel;
     }
     visSide();
-    // Vejen: › Mars › Olympus Mons (kloden er en knap, når man er et andet sted end ved hele kloden)
-    const vej = $('Vej');
-    if (vej) {
-      const g = åbenGruppe();
-      const klode = g.f ?? valgt;
-      const herunder = fundet ? (fundet.p.titel ?? fundet.p.navn) : valgt !== klode ? valgt.navn : null;
-      vej.replaceChildren(klode.id === forside && !herunder ? '' : '› ');
-      if (klode.id === forside) {
-        if (herunder) vej.append(herunder); // ved forsiden er titlen knappen tilbage
-      } else if (herunder) {
-        vej.append(Object.assign(document.createElement('button'), { className: 'link-knap', textContent: klode.navn }), ` › ${herunder}`);
-      } else vej.append(klode.navn);
-    }
-    // Titlen i toplinjen (fx "Solsystemet") er en knap tilbage til forsiden, når man ikke står på den
-    if (forside) {
-      const h2 = sektion.querySelector('.topbjælke h2');
-      const hjemme = valgt.id === forside && (!fundet);
-      if (h2.dataset.hjemme !== String(hjemme)) {
-        h2.dataset.hjemme = String(hjemme);
-        const navn = FÆNOMENER.find((x) => x.id === forside).navn;
-        if (hjemme) h2.textContent = navn;
-        else {
-          h2.replaceChildren(Object.assign(document.createElement('button'), { className: 'link-knap sol-hjem', textContent: navn, title: `Tilbage til ${navn.toLowerCase()}s overblik` }));
-          h2.firstChild.addEventListener('click', () => gåTilKlode(grupper.find((x) => x.f?.id === forside)));
-        }
-      }
-    }
+    visStien();
+  }
+
+  // Stien i toplinjen (js/sti.js, stilguiden A2): "Solsystemet › Mars › Olympus Mons" og "Kosmos › Tid og rum › Hvordan kan
+  // det ske?" med "Scene 1 af 5: Den mærkelige regel" under, når fænomenet har trin. Kloden er et link, når man er et andet
+  // sted end ved hele kloden, og delens navn fører til forsiden (overblikket). Kaldes fire gange i sekundet (trinene kan skifte).
+  function visStien() {
+    if (!grupperet || !valgt) return;
+    const sted = stedNu();
+    const træ = valgt.træ;
+    const fundet = træ && sted !== træ.rod ? findPunkt(træ, sted) : null;
+    const g = åbenGruppe();
+    const klode = g?.f ?? valgt;
+    const herunder = fundet ? (fundet.p.titel ?? fundet.p.navn) : valgt !== klode ? valgt.navn : null;
+    const led = [];
+    // En gruppe uden klode (Kosmos): gruppens navn er emnet (fx "Tid og rum")
+    if (g && !g.f && g.navn) led.push({ tekst: g.navn });
+    if (klode.id !== forside) led.push({ tekst: klode.navn, op: herunder ? () => gåTilKlode(åbenGruppe()) : null });
+    if (herunder) led.push({ tekst: herunder });
+    visSti(skærm, led, {
+      op: forside ? () => gåTilKlode(grupper.find((x) => x.f?.id === forside)) : null,
+      opTitel: skærm === 'solsystem' ? 'Tilbage til overblikket' : 'Tilbage til forsiden',
+      linje: trinLinje(kørende?.trin?.()),
+    });
   }
 
   // ---------- Siden i højre panel (U3 i docs/plan-ux.md) ----------
@@ -842,8 +838,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     tjekKnapper();
   }
 
-  // Bjælken i 3D-billedet. Fænomenets trin() giver { nr, ialt, næste, gå(nr), forfra?, stop? } (nr starter ved 0, og
-  // næste er navnet på det næste trin eller ''), eller null, når der ikke er trin lige nu. Uden trin står
+  // Bjælken i 3D-billedet. Fænomenets trin() giver { nr, ialt, næste, gå(nr), forfra?, stop?, navn?, ord? } (nr starter
+  // ved 0, og næste er navnet på det næste trin eller ''), eller null, når der ikke er trin lige nu. navn (trinets eget
+  // navn) og ord ('Scene', ellers 'Trin') bruger stien i toplinjen: "Scene 1 af 5: Den mærkelige regel" (js/sti.js). Uden trin står
   // handlingerne og turens start ("▶ Start flyby"). Bjælken bygges kun om, når den har ændret sig.
   let bjælkeNøgle = null;
   function tegnBjælke() {

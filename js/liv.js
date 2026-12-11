@@ -37,6 +37,7 @@ import { HVORFOR } from './data/hvorfor.js';
 import { tagVentLiv, tagVentForløb } from './gaa.js';
 import { SKRIDT } from './data/liv/stige.js';
 import { NIVEAUER, NIVEAU_IDER, OPGAVER_LIV, HBB_START, BYG_TRIN, nyByggestreng, parGrund, PAR_TEKST } from './data/liv/opskriften.js';
+import { visSti } from './sti.js';
 
 export { OPGAVER_LIV };
 
@@ -518,6 +519,8 @@ function opdaterPanel(kunTal = false) {
   if (nøgle !== panelNøgle) {
     panelNøgle = nøgle;
     $('livTitel').textContent = n.titel;
+    // Stien i toplinjen (js/sti.js): "Liv › Stigen" (knappens korte navn) eller panelets titel (fx "Kopien")
+    visSti('liv', [{ tekst: n.knap ?? n.titel, titel: n.titel }]);
     $('livTekst').textContent = n.tekst;
     $('livTal').innerHTML = tal();
     $('livEkstra').textContent = n.ekstra ?? '';

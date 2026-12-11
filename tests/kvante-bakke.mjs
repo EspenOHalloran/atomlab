@@ -52,7 +52,7 @@ await page.waitForTimeout(400);
 const s1 = await T(() => {
   const k = atomlabTest.kvante;
   return {
-    klasse: document.getElementById('kvante').classList.contains('bakke'), status: document.querySelector('#kvante .system-status').textContent,
+    klasse: document.getElementById('kvante').classList.contains('bakke'), status: document.getElementById('kvanteVej').textContent,
     bænk: k.synlig(), bakke: k.bakke.synlig(), ture: k.ture(), skilt: k.skilt(), panel: k.panel(),
     kort: [...document.querySelectorAll('#kvHvorfor button')].map((x) => x.dataset.hvorfor),
   };
@@ -60,7 +60,7 @@ const s1 = await T(() => {
 const styr = { bakke: await vist('#kvbSkyd'), bænk: await vist('#kvSkyd'), lag: await vist('[data-lag="kvb-ærligt"]'), bænkLag: await vist('[data-lag="kv-ærligt"]') };
 await page.screenshot({ path: `${UD}/1-bakken.png` });
 tjek('listen: "Gennem bakken" skifter til bakken (status, bakkens styring og lag, panelet med "?" og de fire kort, skiltet), og bænken er skjult',
-  s1.klasse && s1.status === 'Atomer: Gennem bakken' && !s1.bænk && s1.bakke && s1.ture.find((t) => t.scene === 'bakke')?.her
+  s1.klasse && s1.status === '› Gennem bakken' && !s1.bænk && s1.bakke && s1.ture.find((t) => t.scene === 'bakke')?.her
   && styr.bakke && !styr.bænk && styr.lag && !styr.bænkLag && s1.panel.titel === 'En proton' && s1.panel.tal.endsWith('?')
   && s1.kort.join() === BAKKE_KORT.join() && s1.skilt.titel === 'Protoner, én ad gangen' && s1.skilt.tal === '0 tilbage' && s1.skilt.tal2 === '0 igennem',
   JSON.stringify({ s1, styr }));
@@ -180,7 +180,7 @@ await page.click('#kvante [data-kv-scene="baenk"]');
 await page.waitForFunction(() => atomlabTest.kvante.scene() === 'baenk', null, { timeout: 10000, polling: 100 });
 const s5 = await T(() => {
   const k = atomlabTest.kvante;
-  return { bænk: k.synlig(), bakke: k.bakke.synlig(), skyd: k.skyd(100), skilt: k.skilt().titel, status: document.querySelector('#kvante .system-status').textContent };
+  return { bænk: k.synlig(), bakke: k.bakke.synlig(), skyd: k.skyd(100), skilt: k.skilt().titel, status: document.getElementById('kvanteVej').textContent };
 });
 s5.styr = await vist('#kvSkyd');
 await T(() => atomlabTest.kvante.vis('bakke')); // som et link (data-gaa="kvante:bakke")
@@ -193,7 +193,7 @@ await T(() => { location.hash = '#kvante'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'kvante', null, { timeout: 20000, polling: 100 });
 const igen = await T(() => atomlabTest.kvante.scene());
 tjek('tilbage til bænken virker (100 prikker, skiltet og styringen), linket åbner bakken, og et skærmskift rydder op, så delen starter ved bænken igen',
-  s5.bænk && !s5.bakke && s5.skyd === 100 && s5.skilt === 'Elektroner, én ad gangen' && s5.status === 'Atomer: Prikker bliver til striber' && s5.styr
+  s5.bænk && !s5.bakke && s5.skyd === 100 && s5.skilt === 'Elektroner, én ad gangen' && s5.status === '› Prikker bliver til striber' && s5.styr
   && !ryddet.bakke && !ryddet.opdateres && !ryddet.mærker && !ryddet.klasse && igen === 'baenk', JSON.stringify({ s5, ryddet, igen }));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));

@@ -14,6 +14,7 @@ import { lyd } from './lyd.js';
 import { lavLagBokse } from './lag.js';
 import { tagVentGåde } from './gaa.js';
 import { udglat, prøver } from './gaader/kanter.js';
+import { visSti } from './sti.js';
 
 const NØGLE = 'atomlabGaader'; // { id: tidspunkt } for de kort, man har gjort færdige
 const NØGLE_SKINNE = 'atomlabGaaderSkinne'; // '1', når man har set lysene på skinnen tænde (første gang er forbi)
@@ -95,6 +96,7 @@ let linjeTekst = ''; // linjen over knappen ("Videnskaben er ikke færdig …" o
 function visOversigt(valg = {}) {
   const fraKort = Boolean(gåde);
   gåde = null;
+  visSti('gaader');
   sætLayout(false);
   scene?.skjul();
   const række = påSkinnen();
@@ -162,6 +164,8 @@ export function visGåde(id) {
   if (!bygget(g)) { visOversigt(); return; }
   gåde = g;
   fokusId = g.id;
+  // Stien i toplinjen (js/sti.js): "Gåderne › Antistof", og "Gåderne" går til skinnen som "‹ Alle gåder"
+  visSti('gaader', [{ tekst: g.navn, titel: g.spørgsmål }], { op: () => { lyd.klik(); tilSkinnen(); }, opTitel: 'Alle gåder' });
   skinne?.skjul();
   trin = 0;
   valgt = null;

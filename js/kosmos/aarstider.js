@@ -288,7 +288,7 @@ export default {
     return {
       styring,
       test: { jordPlads: () => jord.position.toArray() }, // kun til tests
-      trin: () => ({ nr: trin, ialt: TRIN.length, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
+      trin: () => ({ nr: trin, ialt: TRIN.length, navn: TRIN[trin].titel, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
       // Når tiden går: Jorden drejer, og i første trin kører den rundt om Solen
       opdater(dt) {
         // I første trin kører Jorden rundt om Solen (et år på ca. 24 sekunder), så man kan se, at aksen peger samme vej hele året.
