@@ -1563,7 +1563,9 @@ export default {
           if (!land || !klode) return null;
           const r = verden.renderer, gl = r.getContext();
           kamera.updateMatrixWorld();
+          land.udenSkygger?.(true); // (ellers er dyb skygge på isen lige så mørk som hullet)
           r.render(verden.scene, kamera);
+          land.udenSkygger?.(false);
           const rk = klode.kappe * 0.9 * RK, px = new Uint8Array(4), v = new THREE.Vector3(), n = new THREE.Vector3(), tilKam = new THREE.Vector3();
           const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
           let mørkest = 255, antal = 0;

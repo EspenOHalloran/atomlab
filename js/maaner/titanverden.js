@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne } from '../solsystem/landskab-kerne.js';
-import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
+import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
 import { lavBlokke } from './blokke.js';
 import { døgnPå, solRetning, solBredde, månenAf } from '../data/maaner/staamaaner.js';
 import { DIS, REGN } from '../data/maaner/titan.js';
@@ -585,7 +585,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
     });
     // Detaljerne tæt på (js/maaner/detalje.js): en flise, der gentages i begge retninger (vendt: uden at gange alfa ind)
     mangler++;
-    hent(detaljeFil('titan'), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi, rundt: 'begge', fejl: ét, vendt: true });
+    hent(detaljeFil('titan'), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi: Math.min(DETALJE_TRIN().aniso, renderer.capabilities.getMaxAnisotropy()), rundt: 'begge', fejl: ét, vendt: true });
     ét();
   }
 

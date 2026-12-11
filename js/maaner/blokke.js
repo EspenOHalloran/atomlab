@@ -22,7 +22,7 @@ import { lavShadereFørst } from '../solsystem/shadere.js';
 // end store: antal større end d ∝ d^-hæld), hvor flade (højde/bredde), kantede (flad skygning) og farven (lineær)
 export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.3, 0.7], kantet: true, farve: [0.86, 0.91, 1.0], lys: 0.9 },
-  enceladus: { antal: [400, 800], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.28, 0.5], kantet: false, farve: [0.95, 0.97, 1.0], lys: 0.95 },
+  enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.28, 0.5], kantet: false, farve: [0.95, 0.97, 1.0], lys: 0.95 },
   titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 2.0, flad: [0.5, 0.75], kantet: false, farve: [1, 1, 1], lys: 1.0 },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
@@ -122,9 +122,10 @@ const SKYGGE_FRAGMENT = /* glsl */ `void main() { gl_FragColor = vec4(1.0); }`;
 // Til landskabets fragment-shader og blokkenes: blokSkygge(rel, bias) er 1 i sol og 0 i skyggen af en blok (rel: m fra
 // stedet, øst, op, syd, bias: i kortets dybde, 1 = 120 m). Kortets kant (kortet dækker ca. 116 m) og punkter uden for det
 // giver 1. PCF med 5 opslag (kortet er lineært filtreret, så hvert opslag er 2 × 2).
-export function blokSkyggeGlsl(str) {
+export function blokSkyggeGlsl(str, tap = 5) {
   return /* glsl */ `
   #define BLOKKE
+  #define BLOK_TAP ${tap}
   uniform sampler2DShadow tBlokke;
   uniform mat4 uBlokMat;
   uniform float uBlokke;      // 0, til kortet er regnet, og styrken
@@ -136,11 +137,15 @@ export function blokSkyggeGlsl(str) {
     if (q.x <= 0.01 || q.x >= 0.99 || q.y <= 0.01 || q.y >= 0.99 || q.z >= 1.0) return 1.0;
     float d = q.z - bias;
     vec2 o = vec2(uBlokBlod);
+    #if BLOK_TAP == 1
+    float s = texture(tBlokke, vec3(q.xy, d)); // (Normal: ét opslag, kortet er lineært filtreret, så det er 2 × 2)
+    #else
     float s = texture(tBlokke, vec3(q.xy, d)) * 0.36
       + texture(tBlokke, vec3(q.xy + vec2(o.x, o.y * 0.3), d)) * 0.16
       + texture(tBlokke, vec3(q.xy - vec2(o.x, o.y * 0.3), d)) * 0.16
       + texture(tBlokke, vec3(q.xy + vec2(-o.x * 0.3, o.y), d)) * 0.16
       + texture(tBlokke, vec3(q.xy - vec2(-o.x * 0.3, o.y), d)) * 0.16;
+    #endif
     return mix(1.0, s, uBlokke);
   }`;
 }
@@ -198,7 +203,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     // (kantens bredde i kortet: Titan ca. 3,5 cm, den bløde skygge under stenene; ellers ca. 1,5 cm, mindst én pixel)
     uBlokBlod: { value: Math.max(titan ? 0.035 : 0.015, (1.2 * 2 * (titan ? 22 : 58)) / STR) / (2 * (titan ? 22 : 58)) },
   };
-  const glsl = blokSkyggeGlsl(STR);
+  const glsl = blokSkyggeGlsl(STR, T.n ? 5 : 1); // (Høj: fem opslag, blødere kant)
   const bu = { ...u, ...uniforms, uBlokFarve: { value: new THREE.Vector3(...B.farve) } };
   // Isens (eller stenens) overflade på blokkene: flisen fra detaljerne (js/maaner/detalje.js) lagt på fra tre sider
   // (x, y og z), halvt så stor som på jorden, så blokkene ikke er glatte
@@ -284,7 +289,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         const h = højdeVed(ø, no);
         const e = 0.6;
         const hx = (højdeVed(ø + e, no) - højdeVed(ø - e, no)) / (2 * e), hy = (højdeVed(ø, no + e) - højdeVed(ø, no - e)) / (2 * e);
-        if (Math.hypot(hx, hy) > (titan ? 0.5 : 0.7)) continue; // (ikke på de stejleste vægge)
+        if (Math.hypot(hx, hy) > (titan ? 0.5 : m === 'enceladus' ? 0.95 : 0.7)) continue; // (ikke på de stejleste vægge; Enceladus står på en skrå vold)
         if (titan && h < 0.08) continue; // (ikke i søen)
         const de = ø - midt.x, dn = no - midt.y;
         const flad = B.flad[0] + (B.flad[1] - B.flad[0]) * rr();

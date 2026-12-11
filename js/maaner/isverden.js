@@ -18,7 +18,7 @@ import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } fr
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
 import { MÅNE_KLODE } from './maaneklode.js';
-import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
+import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
 import { lavBlokke } from './blokke.js';
 import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
 
@@ -164,8 +164,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     float klAlb = 1.0, klSk = 1.0, klBlaa = 0.0;
     vec2 klN = vec2(0.0);
     float naer = 1.0 - smoothstep(0.015, 0.1, fod);
-    // (Med blokkene i 3D (js/maaner/blokke.js, Normal og Høj) tegnes klumperne ikke her)
-    #ifndef BLOKKE
+    // (Med detaljerne tæt på tegnes klumperne ikke her: i Normal og Høj er de blokke i 3D (js/maaner/blokke.js), og i
+    // Tablet erstatter flisen dem, så Tablet ikke bliver tungere, målt 11. december 2026)
+    #ifndef DETALJE
     if (uNaer > 0.5 && fod < 0.2) {
       #ifdef SNE
       float felt = 0.0;
@@ -748,7 +749,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: efterTrin(2, 4, 8), fejl: ét, vendt: true });
     // Detaljerne tæt på (js/maaner/detalje.js): en flise, der gentages i begge retninger (vendt: uden at gange alfa ind)
     mangler++;
-    hent(detaljeFil(MÅ.id), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi, rundt: 'begge', fejl: ét, vendt: true });
+    hent(detaljeFil(MÅ.id), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi: Math.min(DETALJE_TRIN().aniso, renderer.capabilities.getMaxAnisotropy()), rundt: 'begge', fejl: ét, vendt: true });
     ét();
   }
 
@@ -777,6 +778,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
 
   const hjælp = new THREE.Vector3();
   const hjælpQ = new THREE.Quaternion();
+  let udenSkyggerGemt = null;
   return {
     gruppe,
     himmelGruppe,
@@ -837,6 +839,12 @@ export function lavIsverden({ renderer, data, hent, st }) {
     højdeVed: kerne.højdeVed,
     // Kun til målinger (?maal): klumperne og rimfrosten tæt på til og fra
     nærTest(til) { u.uNaer.value = til ? 1 : 0; },
+    // Kun til testen af hullet i kloden (hulPrøve i staamaaner.js): uden skygger, så kun et hul er sort (dyb skygge på isen
+    // i lav sol er næsten lige så mørk, og blokkenes skygger kunne ramme et prøvepunkt)
+    udenSkygger(til) {
+      if (til) { udenSkyggerGemt = [u.uSkygger.value, u.uBlokke?.value ?? 0]; u.uSkygger.value = 0; if (u.uBlokke) u.uBlokke.value = 0; }
+      else if (udenSkyggerGemt) { [u.uSkygger.value] = udenSkyggerGemt; if (u.uBlokke) u.uBlokke.value = udenSkyggerGemt[1]; udenSkyggerGemt = null; }
+    },
     test: () => {
       const k = kerne.test();
       const sol = hjælp.copy(u.uSol.value);

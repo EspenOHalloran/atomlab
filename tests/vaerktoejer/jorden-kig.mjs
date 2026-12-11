@@ -55,6 +55,9 @@ for (const måne of MÅNER) {
     await kig(k2, -12); await billede(måne, 'strand-soe');
   } else {
     await kig(sol, -12); await billede(måne, 'modlys');
+    // (UDEN_LAVSOL=1: Høj i testbrowseren regner alle fire skyggekort i 4096 forfra, når klokken stilles, og det tager
+    // ca. 20 min uden grafikkort)
+    if (process.env.UDEN_LAVSOL === '1') continue;
     // Lav sol: Solen ca. 4° oppe (klokken lige efter solopgang), set på tværs, så skyggerne er lange
     await fm((k) => atomlabTest.solsystem.fænomen().klokke(k), måne === 'europa' ? 6.25 : 7.2);
     await roligt();

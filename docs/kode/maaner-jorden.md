@@ -31,7 +31,7 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 | Flisen | 512, én størrelse | 1024, to | 1024, to |
 | Skygger i det små | ingen | 4 skridt | 8 + 4 skridt |
 | Forskydning tæt på | nej | nej | ja |
-| Blokke i 3D | ingen (klumperne i shaderen) | Europa 900, Enceladus 400, Titan 1.200 | 1.800, 800, 2.400 |
+| Blokke i 3D | ingen (klumperne i shaderen) | Europa 900, Enceladus 500, Titan 1.200 | 1.800, 1.000, 2.400 |
 | Blokkenes skyggekort | – | 2048 | 4096 |
 
 Tablet er gjort lettere end før: Én flise i 512 erstatter det tegnede med støj tæt på (Europas krystaller og revner var to løkker med 9 celler pr. pixel). Målingerne står i [maalinger/grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md).

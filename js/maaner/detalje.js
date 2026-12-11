@@ -16,22 +16,24 @@ import { TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 
 // Hænger sammen med lav_detalje.py: hældningen gemmes fra -HÆLDNING til HÆLDNING, og højden (B) går fra 0 til høj m på
-// en flise på 1 m. s: flisens to størrelser (m), drejet a grader. Forholdet mellem størrelserne er ikke et helt tal,
+// en flise på 1 m. s: flisens to størrelser (m), drejet a grader. middel: flisens middelhøjde (B), målt i billedet (ét
+// opslag mindre pr. pixel end det groveste niveau). Forholdet mellem størrelserne er ikke et helt tal,
 // så de ikke går i takt.
 export const HÆLDNING = 2.0;
 export const DETALJE = {
-  europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131] },
-  enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109] },
-  titan: { høj: 0.06, s: [1.3, 4.6], a: [31, 143] },
+  europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131], middel: 0.4628 },
+  enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109], middel: 0.4322 },
+  titan: { høj: 0.06, s: [1.3, 4.6], a: [31, 143], middel: 0.254 },
 };
 
-// Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning og flisens punkter
+// Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning, flisens punkter og
+// anisotropien (flisens egen: opslagene med anisotropi koster mest, Tablet ingen)
 export const DETALJE_TRIN = () => (TEST_HURTIG
-  ? { skalaer: 2, skridt: [4, 0], flyt: false, str: 'lille' }
+  ? { skalaer: 2, skridt: [4, 0], flyt: false, str: 'lille', aniso: 1 }
   : efterTrin(
-    { skalaer: 1, skridt: [0, 0], flyt: false, str: 512 },
-    { skalaer: 2, skridt: [4, 0], flyt: false, str: 1024 },
-    { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024 },
+    { skalaer: 1, skridt: [0, 0], flyt: false, str: 512, aniso: 1 },
+    { skalaer: 2, skridt: [2, 0], flyt: false, str: 1024, aniso: 2 },
+    { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024, aniso: 8 },
   ));
 
 // Titan: ingen skygger i det små (lyset kommer fra hele den disede himmel, L4)
@@ -55,7 +57,8 @@ export function detaljeHoved(måne, trin = DETALJE_TRIN()) {
   const float D_HOEJ = ${D.høj.toFixed(4)};
   const vec2 D_S = vec2(${D.s[0].toFixed(3)}, ${D.s[1].toFixed(3)});
   const mat2 D_M1 = ${drej(D.a[0])};
-  const mat2 D_M2 = ${drej(D.a[1])};`;
+  const mat2 D_M2 = ${drej(D.a[1])};
+  const float D_MIDDEL = ${D.middel.toFixed(4)};`;
 }
 
 // Til nettets vertex-shader (som 'ekstra' i netVertex): Høj løfter nettet tæt på kameraet (op til ca. 25 m) med flisens
@@ -73,11 +76,11 @@ export const DETALJE_VERTEX = /* glsl */ `
     if (wv > 0.0) {
       vec2 q1 = D_M1 * en / D_S.x;
       float l1 = max(0.0, log2(max(s, 1e-3) * 1024.0 / D_S.x));
-      float b = (textureLod(tDetalje, q1, l1).b - textureLod(tDetalje, q1, 10.0).b) * D_S.x;
+      float b = (textureLod(tDetalje, q1, l1).b - D_MIDDEL) * D_S.x;
       #ifdef D_TO
       vec2 q2 = D_M2 * en / D_S.y;
       float l2 = max(0.0, log2(max(s, 1e-3) * 1024.0 / D_S.y));
-      b += (textureLod(tDetalje, q2, l2).b - textureLod(tDetalje, q2, 10.0).b) * D_S.y * 0.5;
+      b += (textureLod(tDetalje, q2, l2).b - D_MIDDEL) * D_S.y * 0.5;
       #endif
       p.y += b * D_HOEJ * wv;
       vRel = p;
@@ -91,18 +94,22 @@ export const DETALJE_VERTEX = /* glsl */ `
 // mod Solen (øst, op, syd), w: en ekstra vægt (fx 0 ude ved kloden). Kaldes uden for if-sætninger (dFdx).
 export function detaljeFragment(trin = DETALJE_TRIN()) {
   const [n1, n2] = trin.skridt;
+  const STR = trin.str === 'lille' ? 256 : trin.str;
   // Skridtene mod Solen i flisens enheder (en flise = 1), ganget op (de små skygger er korte, de lange få)
   const skridt = (n, t0, q) => {
     if (!n) return '';
     const linjer = [];
-    for (let i = 0, t = t0; i < n; i++, t *= q) linjer.push(`t = ${tal(t)}; o = max(o, ((textureGrad(tDetalje, q + r * t, gx, gy).b - b0) * D_HOEJ - t * tanS) / (t * 0.4 + 0.0015));`);
+    for (let i = 0, t = t0; i < n; i++, t *= q) linjer.push(`t = ${tal(t)}; o = max(o, ((textureLod(tDetalje, q + r * t, l).b - b0) * D_HOEJ - t * tanS) / (t * 0.4 + 0.0015));`);
     return linjer.join('\n        ');
   };
   return /* glsl */ `
   vec2 dG;
   float dAO, dB, dSk, dW;
+  // (skridtene slår op med et fast niveau efter pixlens størrelse, uden anisotropi: med textureGrad og anisotropi 8 var
+  // de det dyreste i hele landskabet, målt 11. december 2026)
   float dSkygge(vec2 q, vec2 gx, vec2 gy, vec2 r, float tanS, float b0, int lag) {
     float o = 0.0, t;
+    float l = max(0.0, log2(max(length(gx), length(gy)) * ${STR}.0));
     if (lag == 0) {
       ${skridt(n1, 0.0025, 1.55) || ''}
     } else {
@@ -123,7 +130,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
       vec4 d1 = textureGrad(tDetalje, q1, gx1, gy1);
       dG = ((d1.rg - 0.5) * 2.0 * D_HAELD * D_M1) * w1; // (rækkevektor gange matricen: flisens hældning drejet tilbage)
       dAO = mix(1.0, d1.a, w1);
-      dB = (d1.b - textureLod(tDetalje, q1, 10.0).b) * 2.0 * w1;
+      dB = (d1.b - D_MIDDEL) * 2.0 * w1;
       ${n1 ? `if (sol.y > 0.0) dSk = mix(1.0, dSkygge(q1, gx1, gy1, normalize(D_M1 * solV + 1e-6), tanS, d1.b, 0), w1);` : ''}
     }
     #ifdef D_TO
@@ -137,7 +144,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
       vec4 d2 = textureGrad(tDetalje, q2, gx2, gy2);
       dG += ((d2.rg - 0.5) * 2.0 * D_HAELD * D_M2) * w2 * 0.5;
       dAO *= mix(1.0, d2.a, w2 * 0.35);
-      dB += (d2.b - textureLod(tDetalje, q2, 10.0).b) * 2.0 * w2 * 0.6;
+      dB += (d2.b - D_MIDDEL) * 2.0 * w2 * 0.6;
       dW = max(dW, w2);
       ${n2 ? `if (sol.y > 0.0) dSk *= mix(1.0, dSkygge(q2, gx2, gy2, normalize(D_M2 * solV + 1e-6), tanS, d2.b, 1), w2);` : ''}
     }
