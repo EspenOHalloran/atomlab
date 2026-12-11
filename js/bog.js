@@ -42,6 +42,7 @@
 import { hentBillede } from './hentning.js';
 import { lavLagBokse, visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
 import { ligningHTML, lavLigning, læsVisning } from './bog-ligning.js';
+import { lavRulning } from './bog-rulning.js';
 
 const STRYG = 50; // px vandret, før et stryg bladrer
 const sideBilleder = new Map(); // fil → Promise med et hentet <img> (siderne hentes kun én gang)
@@ -435,6 +436,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
   const ramme = rod.querySelector('.bog-ramme');
   const sidetal = rod.querySelector('.bog-sidetal');
   const [forrige, næste] = rod.querySelectorAll('.bog-pil');
+  const rulning = lavRulning(rod, { rolig }); // den smarte rullebjælke (js/bog-rulning.js)
 
   function vis(ny, retning = 0) {
     nr = Math.max(0, Math.min(ny, opslag.length - 1));
@@ -550,6 +552,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     opslag: () => opslag[nr].id,
     find: (id) => opslag.findIndex((o) => o.id === id),
     scene: () => scene,
+    rulning: () => rulning.tilstand(),
     lås(ja) {
       låst = Boolean(ja);
       rod.classList.toggle('bog-låst', låst);
@@ -559,6 +562,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
       rod.querySelector('.bog-blad')?.remove();
       scene?.fjern();
       scene = null;
+      rulning.fjern();
       rod.removeEventListener('click', klik);
       ramme.removeEventListener('pointerdown', ned);
       ramme.removeEventListener('pointerup', op);

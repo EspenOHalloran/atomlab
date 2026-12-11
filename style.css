@@ -1692,6 +1692,25 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog { width: min(1040px, 100%); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 #opdagelser .bog-ramme { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: clamp(14px, 3vw, 34px); border-radius: 6px; background: radial-gradient(ellipse at 50% 42%, var(--bog-papir) 55%, var(--bog-papir-mork)); color: var(--bog-blaek); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 50px rgba(120, 80, 30, 0.25); touch-action: pan-y; }
 #opdagelser .bog-ramme::-webkit-scrollbar { display: none; }
+/* Den smarte rullebjælke i bøgerne (js/bog-rulning.js, jeres ønske 11. december 2026): et lag lige efter det, der ruller.
+   Kun når der er mere at se: en tynd bjælke i bogens blæk, en blød toning nederst med "mere ↓" og en toning øverst, når man har rullet */
+#opdagelser .bog-rul { --rul-papir: var(--bog-papir); position: absolute; z-index: 2; pointer-events: none; border-radius: inherit; }
+#opdagelser .bog-rul[hidden] { display: none; }
+#opdagelser .bog-rul[data-rul-for="ramme"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 55%, var(--bog-papir-mork)); border-radius: 6px; overflow: hidden; }
+#opdagelser .bog-rul[data-rul-for="lg-sat"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 70%, #fff); }
+#opdagelser :is(.bog-rul-op, .bog-rul-ned) { position: absolute; left: 0; right: 0; height: 46px; opacity: 0; transition: opacity 0.25s; }
+#opdagelser .bog-rul-op { top: 0; background: linear-gradient(to bottom, var(--rul-papir), color-mix(in srgb, var(--rul-papir) 70%, transparent) 35%, transparent); }
+#opdagelser .bog-rul-ned { bottom: 0; background: linear-gradient(to top, var(--rul-papir), color-mix(in srgb, var(--rul-papir) 80%, transparent) 40%, transparent); }
+#opdagelser .bog-rul-har-op .bog-rul-op, #opdagelser .bog-rul-har-ned .bog-rul-ned { opacity: 1; }
+#opdagelser .bog-rul-spor { position: absolute; top: 6px; bottom: 6px; right: 1px; width: 12px; }
+#opdagelser .bog-rul-tommel { position: absolute; top: 0; right: 0; width: 12px; pointer-events: auto; touch-action: none; cursor: grab; }
+#opdagelser .bog-rul-tommel::before { content: ""; position: absolute; top: 0; bottom: 0; right: 2px; width: 4px; border-radius: 2px; background: var(--bog-blaek); opacity: 0.28; transition: opacity 0.2s, width 0.15s; }
+#opdagelser .bog-rul-rører .bog-rul-tommel::before, #opdagelser .bog-rul-tommel:hover::before { opacity: 0.5; }
+#opdagelser .bog-rul-træk .bog-rul-tommel { cursor: grabbing; }
+#opdagelser .bog-rul-træk .bog-rul-tommel::before, #opdagelser .bog-rul-tommel:hover::before { width: 6px; opacity: 0.6; }
+#opdagelser .bog-rul-mere { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); padding: 1px 10px 2px; border-radius: 10px; background: var(--rul-papir); box-shadow: 0 0 10px 4px var(--rul-papir); color: color-mix(in srgb, var(--bog-blaek) 75%, transparent); font: italic 14px/1.3 var(--bog-skrift); white-space: nowrap; opacity: 0; transition: opacity 0.3s; }
+#opdagelser .bog-rul-har-ned .bog-rul-mere { opacity: 1; }
+#opdagelser .bog-rul-rolig :is(.bog-rul-op, .bog-rul-ned, .bog-rul-mere), #opdagelser .bog-rul-rolig .bog-rul-tommel::before { transition: none; }
 #opdagelser .bog-ramme { background: linear-gradient(90deg, rgba(70, 40, 12, 0.3), rgba(70, 40, 12, 0.08) 2.5%, transparent 7%), radial-gradient(ellipse 60% 45% at 30% 20%, rgba(255, 248, 228, 0.45), transparent 70%), radial-gradient(circle at 88% 82%, rgba(140, 95, 40, 0.1), transparent 9%), radial-gradient(circle at 14% 74%, rgba(140, 95, 40, 0.08), transparent 6%), var(--papir-korn), radial-gradient(ellipse at 50% 42%, var(--bog-papir) 55%, var(--bog-papir-mork)); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 2px 0 0 -1px #e8dcbf, 3px 1px 0 -1px rgba(60, 35, 10, 0.35), 5px 1px 0 -2px #e3d4b2, 6px 2px 0 -2px rgba(60, 35, 10, 0.35), 8px 2px 0 -3px #ddcca6, inset 0 0 50px rgba(120, 80, 30, 0.25), inset 0 0 3px rgba(90, 55, 20, 0.5); --papir-korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.1 0.5 0 0 0 -0.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"); } /* Gammelt papir (18. november 2026): skygge ved ryggen, et varmt skær, et par pletter, korn (ét SVG-mønster, tegnes én gang) og en stak sidekanter til højre */
 #opdagelser .bog-blad { position: absolute; z-index: 3; margin: 0; overflow: hidden; pointer-events: none; backface-visibility: hidden; will-change: transform; } /* Bladet, der vendes (js/bog.js, vend) */
 #opdagelser .bog-blad-skygge { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(40, 22, 6, 0.15), rgba(40, 22, 6, 0.75)); opacity: 0; pointer-events: none; }
@@ -2020,7 +2039,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .lg-skanning { height: min(calc(100cqh - 24px), 58cqw / var(--r, 0.593)); aspect-ratio: var(--forhold, 1000 / 1686); }
 #opdagelser .bog-ligning-opslag[data-visning="sat"] .lg-skanning, #opdagelser .bog-ligning-opslag[data-visning="skanning"] .lg-sat { display: none; }
 #opdagelser .lg-hvor { margin: 0; font-size: 12px; opacity: 0.7; text-align: center; }
-#opdagelser .lg-sat { box-sizing: border-box; height: calc(100cqh - 24px); width: min(58cqw, 33em); overflow-y: auto; scrollbar-width: thin; padding: 14px 16px 14px 30px; border-radius: 2px; background: color-mix(in srgb, var(--bog-papir) 70%, #fff); box-shadow: 0 4px 18px rgba(60, 35, 10, 0.35); font: 15px/1.5 var(--bog-skrift); hyphens: none; }
+#opdagelser .lg-sat { box-sizing: border-box; height: calc(100cqh - 24px); width: min(58cqw, 33em); overflow-y: auto; scrollbar-width: none; padding: 14px 16px 14px 30px; border-radius: 2px; background: color-mix(in srgb, var(--bog-papir) 70%, #fff); box-shadow: 0 4px 18px rgba(60, 35, 10, 0.35); font: 15px/1.5 var(--bog-skrift); hyphens: none; }
 #opdagelser .lg-sat-hoved { display: grid; grid-template-columns: 1fr auto 1fr; margin-bottom: 6px; }
 #opdagelser .lg-linje { position: relative; display: block; text-align: justify; text-align-last: justify; }
 #opdagelser .lg-linje.lg-kortlinje { text-align-last: auto; }

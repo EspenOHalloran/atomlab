@@ -257,6 +257,8 @@ export function testAdgang() {
     hylde: () => [...document.querySelectorAll('#opdHylde [data-bog]')].map((k) => ({ id: k.dataset.bog, bygget: k.classList.contains('opd-omslag') })),
     fortælling: () => startFortælling(),
     scene: () => bog?.scene()?.test ?? null,
+    // Den smarte rullebjælke: de elementer i bogen, der kan rulle nu ({ hvor, ned, op, mere, tommel })
+    rulning: () => bog?.rulning() ?? [],
     låst: () => $('opdBog').classList.contains('bog-låst'),
     forløb: forløbTest(),
   };
