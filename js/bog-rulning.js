@@ -26,6 +26,7 @@ export function lavRulning(rod, { rolig = false } = {}) {
     const l = document.createElement('div');
     l.className = 'bog-rul';
     l.setAttribute('aria-hidden', 'true');
+    l.hidden = true; // til placer() har målt, at der er mere at se
     l.dataset.rulFor = el.classList.contains('bog-ramme') ? 'ramme' : [...el.classList][0];
     l.innerHTML = '<div class="bog-rul-op"></div><div class="bog-rul-ned"></div><div class="bog-rul-spor"><div class="bog-rul-tommel"></div></div><span class="bog-rul-mere">mere ↓</span>';
     el.after(l);
