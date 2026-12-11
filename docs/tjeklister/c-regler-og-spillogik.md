@@ -8,3 +8,4 @@
 - [ ] "Vis mig" og andre automatiske handlinger vælger kun ting, som brugeren ikke allerede er i gang med (fx en kerne, der flyver).
 - [ ] Et guidetrin, der venter på noget, kan ikke gå i stå: Tjek, hvad der sker, hvis det, ringen peger på, forsvinder (et tryk ved siden af, en kerne, der smelter sammen af sig selv).
 - [ ] Objekter, der flettes (`{ ...A, ...B }`), eller felter i den samme JSON har forskellige nøgler, medmindre den ene med vilje skal vinde. Tjek fx i testen, at bjælkens knapper er forskellige (Stå på månerne L3 og L4, se [rodårsagerne](../erfaringer/rodaarsager.md)).
+- [ ] En tekst, der beskriver en tilstand "lige nu" (fx en fase i fortælleren), må ikke vente i en kø, til den er forældet: Den nyeste vinder, og et skift (ny måne, nyt sted) rydder det, der venter. Test med hurtige skift (Stå på månerne, 11. december 2026, se [rodårsagerne](../erfaringer/rodaarsager.md)).

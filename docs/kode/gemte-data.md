@@ -6,7 +6,8 @@
 - `atomlabGaaderSkinne`: `'1'`, når man har fløjet ud af et kort i Gåderne første gang og set lysene på skinnen tænde (G4b 14. november 2026). Uden den (og uden færdige kort) står man første gang foran det første kort. "Nulstil al fremgang" rører det ikke.
 - `atomlabLinseSkarp` (22. november 2026, kun touch, `js/gaader/lys.js`): `'1'`, når det sorte hul i Gåderne har klaret skarp (mindst 90 % af skærmens loft), så linsen får pc'ens shader fra start næste gang, og `'0'`, når den måtte gå tilbage. Slettes den, måles der forfra.
 - `atomlabGrafik` (10. december 2026, `js/grafiktrin.js`): kontakten i menuens hjælp, `'tablet'`, `'normal'` eller `'hoej'`. Uden den er det Automatisk. Se [grafiktrin.md](grafiktrin.md).
-- `atomlabGrafikMaalt` (10. december 2026, kun pc med Automatisk): `'hoej'`, når grafikkortet havde masser af luft på månerne (siden starter i Høj næste gang), og `'normal'`, når Høj hakkede (prøver ikke igen). Slettes den, måles der forfra.
+- `atomlabGrafikMaalt` (10. december 2026, kun pc med Automatisk): `'hoej'`, når prøven i Høj holdt skærmens loft (siden starter i Høj næste gang, fra 11. december 2026 først efter prøven), og `'normal'`, når Høj hakkede (prøver ikke igen). Slettes den, måles der forfra.
+- `atomlabSkarphedLav` (11. december 2026, `js/solsystem/skarphed.js`, kun touch): en liste med de steder (fx `"Stå på månerne"`), hvor den lave skarphed hjalp. Der starter landingen med den med det samme. Slettes den, måles der forfra.
 - `atomlabLyd`: `'til'` eller `'fra'`
 - `atomlabFane`: den valgte fane i infopanelet (`atom`, `kerne`, `fakta` eller `nørd`)
 - `atomlabOpgaveFoldet`: `'ja'` hvis opgavepillen i toplinjen er foldet sammen
