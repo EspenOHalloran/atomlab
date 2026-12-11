@@ -32,6 +32,7 @@ import { lavSkilt } from './kvante/skilt.js';
 import { lavBakkeDel } from './kvante-bakke.js';
 import { lavTonerDel } from './kvante-toner.js';
 import * as fremgang from './fremgang.js';
+import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 const FARVE = { elektroner: [0.45, 0.9, 1.4], kugler: [1.1, 1.1, 1.15], molekyle: [1.4, 0.75, 0.3], klump: [1.45, 1.2, 0.35], fodbold: [1.15, 1.15, 1.15] };
@@ -70,7 +71,7 @@ const stråle = new THREE.Raycaster();
 // Scenerne i delen: bænken (forløb 1), strengen og trappen (forløb 2) og bakken (forløb 3). Listen øverst i venstre panel
 // skifter mellem dem.
 const SCENER = ['baenk', 'toner', 'bakke'];
-const STATUS = { baenk: 'Atomer: Prikker bliver til striber', toner: 'Atomer: Atomets toner', bakke: 'Atomer: Gennem bakken' };
+const STI = { baenk: 'Prikker bliver til striber', toner: 'Atomets toner', bakke: 'Gennem bakken' };
 const TITLER = { baenk: 'Bænken med de to sprækker', toner: 'Strengen og trappen: hvorfor atomet har trin', bakke: 'Bakken: kan en partikel komme om på den anden side?' };
 const TONING = 260; // ms for hver halvdel af toningen mellem scenerne (som i Ild)
 let scene = 'baenk';
@@ -256,8 +257,8 @@ function visTure() {
     b.querySelector('.flueben').textContent = taget ? '✓' : '▶';
     b.title = her ? 'Her er du nu' : TITLER[b.dataset.kvScene];
   }
-  const status = document.querySelector('#kvante .topbjælke .system-status');
-  if (status) status.textContent = STATUS[scene];
+  // Stien i toplinjen (js/sti.js): "Kvantefysik › Gennem bakken", også på telefonen og med foldede paneler
+  visSti('kvante', [{ tekst: STI[scene], titel: TITLER[scene] }]);
 }
 
 export function start() {

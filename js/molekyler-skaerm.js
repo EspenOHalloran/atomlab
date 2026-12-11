@@ -19,6 +19,7 @@ import { centrerVindue, ROLIG } from './scene3d.js';
 import { brugKrogskygge } from './krogskygge.js';
 import { MØDES } from './data/forloeb/molekyler.js';
 import { startForløb, stopForløb, starterSelv, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
+import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,6 +27,7 @@ const $ = (id) => document.getElementById(id);
 const MÅDER = ['byg', 'bytte'];
 const START = { byg: () => startBygMolekyler(), bytte: () => startByttebørs() };
 const STOP = { byg: () => stopBygMolekyler(), bytte: () => stopByttebørs() };
+const NAVNE = { byg: 'Del elektroner', bytte: 'Giv elektroner' }; // som knapperne i venstre panel
 let måde = 'byg';
 let aktiv = false;
 const HÅND_EFTER = 8000; // ms uden træk, før hånden viser trækket i trin 1
@@ -95,6 +97,8 @@ function visMåde() {
     b.classList.toggle('valgt', b.dataset.molekyleMaade === måde);
     b.setAttribute('aria-pressed', String(b.dataset.molekyleMaade === måde));
   }
+  // Stien i toplinjen (js/sti.js): "Molekyler › Del elektroner", også når venstre panel med valget er foldet sammen
+  visSti('molekyler', [{ tekst: NAVNE[måde] }]);
 }
 
 export function start() {
@@ -102,10 +106,8 @@ export function start() {
   // Skygge i krogene (G4) kun i saltkrystallen: Atomerne og molekylerne ellers står ikke tæt nok til, at den ses
   brugKrogskygge({ radius: 1.2, styrke: 1, når: krystalVises });
   const vent = tagVentMolekyler();
-  if (MÅDER.includes(vent) && vent !== måde) {
-    måde = vent;
-    visMåde();
-  }
+  if (MÅDER.includes(vent)) måde = vent;
+  visMåde();
   START[måde]();
   // Forløbet starter af sig selv første gang, og når man kommer fra dets link eller "Din fremgang"
   if (tagVentForløb([MØDES.id]) || starterSelv(MØDES)) startMødes();

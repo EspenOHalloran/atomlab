@@ -57,7 +57,7 @@ export function lavFlyby({ stop, fase, forklaring, flyvTil, skift, slut = '' }) 
       if (trin === null || trin < 0) return null;
       const n = stop[trin + 1];
       return {
-        nr: trin, ialt: stop.length, næste: n ? (n.knap ?? n.titel) : '', gå,
+        nr: trin, ialt: stop.length, navn: stop[trin]?.titel ?? '', næste: n ? (n.knap ?? n.titel) : '', gå,
         stop: () => { afslut(); skift(); },
       };
     },

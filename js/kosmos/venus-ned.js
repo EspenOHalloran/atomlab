@@ -364,7 +364,7 @@ export function lavNedtur({ gruppe, kamera, rejse, S, kortKm, sted, jordKm, over
     bjælke() {
       if (fase === null || fase === 'hen' || trinNr < 0) return null;
       const n = NED_TRIN.find((t) => t.id === TRIN[trinNr + 1]?.[0]);
-      return { nr: trinNr, ialt: TRIN.length, næste: n ? (n.knap ?? n.titel) : '', gå: spring, forfra: () => spring(0) };
+      return { nr: trinNr, ialt: TRIN.length, navn: NED_TRIN.find((t) => t.id === TRIN[trinNr]?.[0])?.titel ?? '', næste: n ? (n.knap ?? n.titel) : '', gå: spring, forfra: () => spring(0) };
     },
     // Er kameraet under skyernes top? (så tager venus.js skyerne væk)
     iSkyerne: () => fase !== null && hMiddelNu < SKYER.top,

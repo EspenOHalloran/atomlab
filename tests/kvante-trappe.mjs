@@ -69,7 +69,7 @@ await page.waitForTimeout(400);
 const s1 = await T(() => {
   const k = atomlabTest.kvante;
   return {
-    klasse: document.getElementById('kvante').classList.contains('toner'), status: document.querySelector('#kvante .system-status').textContent,
+    klasse: document.getElementById('kvante').classList.contains('toner'), status: document.getElementById('kvanteVej').textContent,
     bænk: k.synlig(), toner: k.toner.synlig(), tur: k.forløb?.kører?.() ?? null, ture: k.ture(), panel: k.panel(), skilt: k.skilt().titel,
     kort: [...document.querySelectorAll('#kvHvorfor button')].map((x) => x.dataset.hvorfor), trin: k.toner.trappe().trin,
   };
@@ -77,7 +77,7 @@ const s1 = await T(() => {
 const styr = { toner: await vist('#kvtFarve'), bænk: await vist('#kvSkyd'), bakke: await vist('#kvbSkyd'), lag: await vist('[data-lag="kvt-ærligt"]'), bænkLag: await vist('[data-lag="kv-ærligt"]') };
 await page.screenshot({ path: `${UD}/1-scenen.png` });
 tjek('listen: "Atomets toner" skifter til strengen og trappen (status, styringen og lagene, panelet og de fire kort), bænken er skjult, og elektronen er på trin 1',
-  s1.klasse && s1.status === 'Atomer: Atomets toner' && !s1.bænk && s1.toner && s1.ture.find((t) => t.scene === 'toner')?.her
+  s1.klasse && s1.status === '› Atomets toner' && !s1.bænk && s1.toner && s1.ture.find((t) => t.scene === 'toner')?.her
   && styr.toner && !styr.bænk && !styr.bakke && styr.lag && !styr.bænkLag && s1.panel.titel === 'Strengen og trappen' && s1.kort.join() === TONER_KORT.join() && s1.trin === 1
   && s1.skilt === 'Strengen rokker kun lidt',
   JSON.stringify({ s1, styr }));

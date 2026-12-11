@@ -1,6 +1,6 @@
 # Prompt: "Man skal altid kunne se, hvor man er i AtomLab"
 
-*Skrevet af orkestratoren 8. december 2026 efter jeres fund samme dag. I stod i Kosmos i scenen "Den mærkelige regel" (bolden og toget) og kunne ikke se, hvor I var: Øverst stod kun "Kosmos › Vilde fænomener i rummet", og panelet til venstre var foldet sammen. Det er fænomenet "Hvordan kan det ske?" (`js/kosmos/tidhvorfor.js`, under "Tid og rum"), scene 1 af 5, frit (ikke turen). Jeres ord: "man skal altid kunne se hvor man er i Atomlab." **Venter på jeres go.** Model: Opus. Effort: høj. Spor: Småting (fælles navigation; rører `index.html`, `style.css`, `js/kosmos.js` og evt. `js/main.js` i egne blokke).*
+*Skrevet af orkestratoren 8. december 2026 efter jeres fund samme dag. I stod i Kosmos i scenen "Den mærkelige regel" (bolden og toget) og kunne ikke se, hvor I var: Øverst stod kun "Kosmos › Vilde fænomener i rummet", og panelet til venstre var foldet sammen. Det er fænomenet "Hvordan kan det ske?" (`js/kosmos/tidhvorfor.js`, under "Tid og rum"), scene 1 af 5, frit (ikke turen). Jeres ord: "man skal altid kunne se hvor man er i Atomlab." **Lavet 11. december 2026** (se [lige-nu/smaating.md](lige-nu/smaating.md) og [kode/sti.md](kode/sti.md)). Model: Opus. Effort: høj. Spor: Småting (fælles navigation; rører `index.html`, `style.css`, `js/kosmos.js` og evt. `js/main.js` i egne blokke).*
 
 ---
 

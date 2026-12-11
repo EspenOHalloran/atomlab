@@ -18,6 +18,7 @@ import { HVORFOR } from './data/hvorfor.js';
 import { BEGYNDELSEN } from './data/forloeb/begyndelsen.js';
 import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT } from './data/liv/begyndelsen.js';
 import { lavBegyndelsenTegning } from './liv/begyndelsen.js';
+import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 const SCENER = ['kolbe', 'hinde', 'rna', 'trappe'];
@@ -253,6 +254,8 @@ function visStyring() {
     b.setAttribute('aria-pressed', String(b.dataset.begScene === scene));
   }
   for (const id of SCENER) $(`beg-${id}`).hidden = id !== scene;
+  // Stien i toplinjen (js/sti.js): "Begyndelsen › RNA'et" med scenens navn fra knappen i venstre panel
+  visSti('begyndelsen', [{ tekst: document.querySelector(`[data-beg-scene="${scene}"]`)?.textContent ?? '' }]);
   for (const b of document.querySelectorAll('[data-beg-luft]')) {
     b.classList.toggle('valgt', b.dataset.begLuft === kolbe.luft);
     b.setAttribute('aria-pressed', String(b.dataset.begLuft === kolbe.luft));

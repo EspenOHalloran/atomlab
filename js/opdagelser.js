@@ -17,6 +17,7 @@ import { skjulUndertekst } from './beskeder.js';
 import { lavBog } from './bog.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbTest, lavTurKnap } from './forloeb.js';
 import { tagVentForløb, åbnFænomen, tagVentBog } from './gaa.js';
+import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -62,6 +63,7 @@ function visHylde() {
   $('opdBogSide').hidden = true;
   $('opdHyldeSide').hidden = false;
   $('opdagelser').classList.remove('bog-åben');
+  visSti('opdagelser');
 }
 
 // Fortællingens forløb i den åbne bog: bladrer til opslaget med tegningen, låser bladringen og starter forløbet. Når det
@@ -132,6 +134,8 @@ async function åbnBog(id, { fortælling = false } = {}) {
   if (nr !== åbnerNr || !aktiv) return false;
   bog?.fjern();
   åben = { b, tekster, scenemodul };
+  // Stien i toplinjen (js/sti.js): "Opdagelserne › Einstein", og "Opdagelserne" går til hylden. Siden står i bladringen.
+  visSti('opdagelser', [{ tekst: b.kort ?? b.navn, titel: b.navn }], { op: () => { lyd.klik(); visHylde(); }, opTitel: 'Tilbage til hylden' });
   const fl = forløbMed(b.forløb);
   bog = lavBog($('opdBog'), b, tekster, {
     rolig: ROLIG,

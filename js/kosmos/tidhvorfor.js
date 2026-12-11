@@ -1,6 +1,6 @@
 // "Hvorfor går tiden langsommere?" (T5, drejebogen er docs/plan-tid-t5.md, faktagrundlaget
 // docs/fakta-tid/hvorfor-langsommere.md, skitsen docs/skitser/tid-t5.html). Fem små scener, der går frem med "Næste" i
-// bjælken (fænomenets trin()): 1 bolden og lyset, 2 lysuret med trekanten, 3 myonernes kapløb, 4 "nu" er ikke det
+// bjælken (fænomenets trin(), og stien i toplinjen siger "Scene 1 af 5: …"): 1 bolden og lyset, 2 lysuret med trekanten, 3 myonernes kapløb, 4 "nu" er ikke det
 // samme for alle og 5 rumtidskortet. T5a lavede scene 1 og 2, T5b scene 3 og T5c scene 4 og 5.
 // Fra 14. november 2026 hedder fænomenet "Hvordan kan det ske?", står ikke i listen (det hører til punktet "Tid"), og
 // forløb B af samme navn (afsnittet "Forløbet" nederst) bruger scene 1-3 som de er.
@@ -1315,7 +1315,7 @@ export default {
       // Lærredet tegnes hvert billede, også under pause (fx når trekanten slås til, eller skærmen skifter størrelse)
       altid: () => tegn(),
       trin: () => ({
-        nr: aktiv, ialt: SCENER.length, næste: SCENER[aktiv + 1]?.navn ?? '',
+        nr: aktiv, ialt: SCENER.length, ord: 'Scene', navn: SCENER[aktiv].titel, næste: SCENER[aktiv + 1]?.navn ?? '',
         gå: gåTil, forfra: () => gåTil(0),
       }),
       // Knapperne i siden (og ordbogen) går til en scene: gå('kosmos:tidhvorfor:myonen') osv.

@@ -49,6 +49,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Stå på Mars](erfaringer/staa-paa-mars.md) | Landskabet, lyset, Gale, Jezero og rovernes fotos. |
 | [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, og startblikket på en smal skærm. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
+| [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
 | [Rulning og rullebjælker](erfaringer/rulning.md) | Den smarte rullebjælke i bøgerne (et lag efter elementet, ikke en maske på papiret), piletasterne med to opgaver. |
 | [Forløb og ture: klodsens kode og tilstand](erfaringer/forloeb.md) | Forløb-klodsen: skjul med en klasse, scener, der deles med laboratoriet, `layout()` og flyvninger, lytte på skærmen, sideeffekter og belønninger under en øvelse. |

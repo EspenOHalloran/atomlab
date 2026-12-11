@@ -687,7 +687,7 @@ export default {
           jord: jordKerne.visible && jordHalv.visible, måne: måneKerne.visible && måneHalv.visible, glimt: glimt.visible && GLIMT,
         }),
       },
-      trin: () => ({ nr: trin, ialt: TRIN.length, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
+      trin: () => ({ nr: trin, ialt: TRIN.length, navn: TRIN[trin].titel, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
       opdater(dt) {
         // I første trin kredser Månen hele tiden (en måned på ca. 20 sekunder)
         if (trin === 0) {

@@ -492,7 +492,8 @@ function gemILog(b) {
     sidste.t = Date.now();
     sidste.gange = (sidste.gange || 1) + 1;
   } else {
-    const skærm = document.querySelector('.skærm:not(.skjult) .topbjælke h2')?.textContent ?? '';
+    const h2 = document.querySelector('.skærm:not(.skjult) .topbjælke h2');
+    const skærm = h2?.dataset.del ?? h2?.textContent ?? ''; // delens navn (stien i h2 har også stedet, js/sti.js)
     log.beskeder.unshift({ t: Date.now(), titel: b.titel, tekst, type: b.type, skærm, vigtig });
     log.beskeder.length = Math.min(log.beskeder.length, LOG_MAKS);
   }

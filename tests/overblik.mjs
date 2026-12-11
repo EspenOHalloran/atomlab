@@ -149,8 +149,8 @@ if (!process.argv.includes('--uden-browser')) {
   await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'jorden', null, { timeout: 20000 });
   const tidJ = await side.evaluate(() => window.atomlabTest.solsystem.fænomen().tid());
   tjek('Jorden får overblikkets dato (21. juni 2030)', Math.abs(tidJ - Date.UTC(2030, 5, 21, 12)) < 3 * 864e5, new Date(tidJ).toISOString());
-  tjek('titlen "Solsystemet" i toplinjen er en knap tilbage, og vejen viser Jorden', await side.evaluate(() => document.querySelector('#solsystem .topbjælke h2 button.sol-hjem')?.textContent === 'Solsystemet' && document.getElementById('solsystemVej').textContent.includes('Jorden')));
-  await side.evaluate(() => document.querySelector('#solsystem .topbjælke h2 button.sol-hjem').click());
+  tjek('titlen "Solsystemet" i toplinjen er en knap tilbage, og vejen viser Jorden', await side.evaluate(() => document.querySelector('#solsystem .topbjælke h2 button.sti-op')?.textContent === 'Solsystemet' && document.getElementById('solsystemVej').textContent.includes('Jorden')));
+  await side.evaluate(() => document.querySelector('#solsystem .topbjælke h2 button.sti-op').click());
   await side.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'overblik', null, { timeout: 20000 });
   tjek('tilbage i overblikket står datoen, som man forlod den', new Date(await f((t) => t.dato())).getUTCFullYear() === 2030);
   // Kameraet flyver ud fra Jorden til hjemblikket i "Pustet op", ikke tilbage til Jorden (feedback 16. november 2026)

@@ -24,6 +24,7 @@ import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME
 import { lavAtomScene, ATOM_KASSE } from './ild/atomer.js';
 import { lavGryde } from './ild/gryde.js';
 import { lavFlamme } from './flamme.js';
+import { visSti } from './sti.js';
 import { visStorFoto, lukStorFoto, storFotoÅben, storFotoTest } from './gaader/storfoto.js';
 
 const $ = (id) => document.getElementById(id);
@@ -246,6 +247,7 @@ export function stop() {
   stopKnaldgas();
   øvelse('ild', false);
   scene = 'bord';
+  visIldSti();
   $('ild').classList.remove('knaldgas');
   aktiv = false;
   rydTimere();
@@ -735,6 +737,7 @@ function vælgScene(id, { straks = false } = {}) {
       kamera();
     }
     visStyring();
+    visIldSti();
     toning.classList.remove('mørk');
   };
   if (straks || ROLIG || id === scene) return gør();
@@ -745,6 +748,13 @@ function vælgScene(id, { straks = false } = {}) {
   }
   toning.classList.add('mørk');
   toningTimer = setTimeout(() => { if (nr === skiftNr && aktiv) gør(); }, id === 'atomer' ? TONING + 200 : TONING);
+}
+
+// Stien i toplinjen (js/sti.js, stilguiden A2): "Ild" ved bordet, "Ild › Atomerne" og "Ild › Knaldgas", og et tryk på
+// "Ild" går til bordet
+const STI = { atomer: 'Atomerne', knaldgas: 'Knaldgas' };
+function visIldSti() {
+  visSti('ild', STI[scene] ? [{ tekst: STI[scene] }] : [], { op: () => { lyd.klik(); vælgScene('bord'); }, opTitel: 'Tilbage til bordet' });
 }
 
 // Kameraet står forfra og lidt over, og bordet (eller atomerne) passer i billedet. Under turen ser det på trinets fokus
