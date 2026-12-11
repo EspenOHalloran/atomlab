@@ -1692,9 +1692,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog { width: min(1040px, 100%); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 #opdagelser .bog-ramme { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: clamp(14px, 3vw, 34px); border-radius: 6px; background: radial-gradient(ellipse at 50% 42%, var(--bog-papir) 55%, var(--bog-papir-mork)); color: var(--bog-blaek); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 50px rgba(120, 80, 30, 0.25); touch-action: pan-y; }
 #opdagelser .bog-ramme::-webkit-scrollbar { display: none; }
-/* Den smarte rullebjælke i bøgerne (js/bog-rulning.js, jeres ønske 11. december 2026): et lag lige efter det, der ruller.
-   Kun når der er mere at se: en tynd bjælke i bogens blæk, en blød toning nederst med "mere ↓" og en toning øverst, når man har rullet */
-#opdagelser .bog-rul { --rul-papir: var(--bog-papir); position: absolute; z-index: 2; pointer-events: none; border-radius: inherit; }
+#opdagelser .bog-rul { --rul-papir: var(--bog-papir); position: absolute; z-index: 2; pointer-events: none; border-radius: inherit; } /* Den smarte rullebjælke i bøgerne (js/bog-rulning.js, jeres ønske 11. december 2026): et lag lige efter det, der ruller, kun når der er mere at se: en tynd bjælke i bogens blæk, en blød toning nederst med "mere ↓" og en toning øverst, når man har rullet */
 #opdagelser .bog-rul[hidden] { display: none; }
 #opdagelser .bog-rul[data-rul-for="ramme"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 55%, var(--bog-papir-mork)); border-radius: 6px; overflow: hidden; }
 #opdagelser .bog-rul[data-rul-for="lg-sat"] { --rul-papir: color-mix(in srgb, var(--bog-papir) 70%, #fff); }
