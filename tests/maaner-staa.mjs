@@ -366,6 +366,30 @@ if (!process.argv.includes('--uden-browser')) {
   await f((t) => t.tilKant());
   await vent((t) => { t.hop(); return t.stillet() && t.sted() === 'kant'; });
 
+  // Underteksterne ved hurtige skift mellem månerne (jeres fund 11. december 2026): Med køen efter læsetid (som uden ?test)
+  // venter teksterne om Titan, når man går op i kredsløb. Rejsen til en ny måne vises med det samme, og intet om den
+  // forrige måne står eller venter bagefter, heller ikke når man rejser videre lige efter ankomsten.
+  {
+    const ut = () => side.evaluate(() => window.atomlabTest.beskeder.undertekst());
+    await side.evaluate(() => window.atomlabTest.beskeder.tændKø(true));
+    await f((t) => t.op1());
+    await f((t) => t.hop());
+    await vent((t) => t.tilstand() === 'kredsløb');
+    const før = await ut();
+    await f((t) => t.rejsTil('enceladus'));
+    const rejs1 = await ut();
+    await vent((t) => { t.hop(); return t.måne() === 'enceladus' && t.tilstand() === 'kredsløb' && t.vist() && t.klar(); }, null, 240000);
+    const frem1 = await ut();
+    await f((t) => t.rejsTil('europa'));
+    const rejs2 = await ut();
+    await vent((t) => { t.hop(); return t.måne() === 'europa' && t.tilstand() === 'kredsløb' && t.vist() && t.klar(); }, null, 240000);
+    const frem2 = await ut();
+    await side.evaluate(() => window.atomlabTest.beskeder.tændKø(false));
+    const om = (u, navn) => u && `${u.titel} ${u.tekst}`.includes(navn);
+    tjek('underteksterne: rejsen til en ny måne vises med det samme (Titans tekster, der ventede, glemmes), og ved ankomsten og en ny rejse lige efter handler teksten om den nye måne', før?.ventende >= 1 && om(rejs1, 'Enceladus') && rejs1.ventende === 0
+      && om(frem1, 'Enceladus') && !om(frem1, 'Titan') && om(rejs2, 'Europa') && rejs2.ventende === 0 && !om(rejs2, 'Enceladus') && om(frem2, 'Europa') && !om(frem2, 'Enceladus'), JSON.stringify({ før, rejs1, frem1, rejs2, frem2 }));
+  }
+
   // Videre til et andet fænomen: kameraets near, "op", gløden og styringen er sat tilbage
   await side.evaluate(() => atomlabTest.solsystem.vælg('aarstider'));
   await side.waitForTimeout(800);

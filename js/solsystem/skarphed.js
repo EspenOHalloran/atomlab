@@ -22,11 +22,12 @@ export function skarpSkift(tilstand, fps, loft, før = 0) {
   return null;
 }
 
-export function lavSkarphedVagt({ auto = AUTO } = {}) {
+// navn: stedet i målerens linjer (før stod der altid "Stå på Mars", også på månerne, rettet 11. december 2026)
+export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
   // tilstand: 'måler' (alt er fint indtil videre), 'prøver' (lav skarphed, måler igen), 'lav' (den hjalp), 'slut'
   // (kan ikke gå lavere, eller den hjalp ikke) eller 'manuel' (måleruden har sat den)
   const v = { tilstand: 'måler', før: 0, efter: 0, tid: 0, billeder: 0, sidst: 0, fra: 0 };
-  const melde = (t) => globalThis.atomlabMåler?.(`Stå på Mars: ${t}`);
+  const melde = (t) => globalThis.atomlabMåler?.(`Skarphed (${navn}): ${t}`);
   function nulstilMåling(ro = 0) {
     v.tid = v.billeder = v.sidst = 0;
     v.fra = performance.now() + ro * 1000;
