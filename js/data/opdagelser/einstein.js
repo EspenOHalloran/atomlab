@@ -146,13 +146,41 @@ export function småGram(gram, decimaler = 9) {
 export const bagudLet = (β) => (β * β) / 2;
 export const bagudRigtig = (β) => (β * β) / (1 + Math.sqrt(1 - β * β));
 export const bagudPrDøgn = (β, let_ = true) => (let_ ? bagudLet(β) : bagudRigtig(β)) * DØGN;
-// Led for led: tallene for uret fra turen (87 %, 20 sekunder hjemme)
-export function ledForLedEksempel(β = 0.87, t = HJEMME) {
-  const k = β * β, rest = 1 - k, rod = Math.sqrt(rest);
-  const b = dansk(β, Math.round(β * 100) % 10 ? 2 : 1); // 0,1 og 0,87
-  return `${b} · ${b} = ${dansk(k, 2)}. 1 − ${dansk(k, 2)} = ${dansk(rest, 2)}, og √${dansk(rest, 2)} = ${dansk(rod, 2)}. Når uret hjemme viser ${t} sekunder, viser det ${dansk(t * rod, 1)}.`;
-}
 const procent = (β) => `${dansk(β * 100)} %`;
+// Regnestykket i ligningen (jeres ønske 8. december 2026: "så man ser tallene inde i ligningen og forstår, hvad der sker"):
+// τ = t√(1 − (v/V)²) bliver selv til regnestykket for uret fra turen (20 sekunder hjemme), ét trin ad gangen
+// (js/bog-regnestykke.js). Kvadratet og 1 minus det står præcist (0,87 · 0,87 = 0,7569), for med 0,76 ville svaret blive 9,8
+// og ikke passe med uret "Fløjet" (9,9). Kun roden afrundes (tre cifre, ≈), og svaret står med én decimal som uret.
+// linjer[0] er ligningen med bogstaverne (samme nøgler som ligningTiden i js/bog-ligning.js), tekster står under linjen
+export function tidRegnestykke(β = 0.87, t = HJEMME) {
+  const d = Math.round(β * 100) % 10 ? 2 : 1; // 0,1 og 0,87
+  const b = dansk(β, d);
+  const n = 10 ** (2 * d), kN = Math.round(β * β * n); // 0,87² = 7569 / 10.000, præcist
+  const kvadrat = dansk(kN / n, 2 * d), rest = dansk((n - kN) / n, 2 * d);
+  const rod = treCifre(Math.sqrt((n - kN) / n));
+  const svar = dansk(egentid(t, β), 1);
+  const tid = `\\f{t}{${t} s}`, v = `\\f{v}{${b}}`;
+  const start = '\\l{tau}{*τ*}\\l{lig}{=}';
+  return {
+    linjer: [
+      `${start}\\l{t}{\\f{t}{*t*}}\\r{\\l{en}{1}\\l{minus}{−}\\l{kv}{\\p{\\b{\\f{v}{*v*}}{\\f{v}{*V*}}}^{2}}}`,
+      `${start}\\l{t}{${tid}}\\l{gange}{·}\\r{\\l{en}{1}\\l{minus}{−}\\l{kv}{\\p{${v}}^{2}}}`,
+      `${start}\\l{t}{${tid}}\\l{gange}{·}\\r{\\l{en}{1}\\l{minus}{−}\\l{kv}{${kvadrat}}}`,
+      `${start}\\l{t}{${tid}}\\l{gange}{·}\\r{\\l{rest}{${rest}}}`,
+      '\\l{tau}{*τ*}\\l{lig}{≈}' + `\\l{t}{${tid}}\\l{gange}{·}\\l{rod}{${rod}}`,
+      '\\l{tau}{*τ*}\\l{lig}{≈}' + `\\l{svar}{\\f{svar}{${svar} s}}`,
+    ],
+    tekster: [
+      'Ligningen fra side 904.',
+      `Sæt tallene ind: \\f{t}{*t*} = ${t} s (uret hjemme) og \\f{v}{*v*/*V*} = ${b} (${procent(β)} af lysets fart).`,
+      `${b} · ${b} = ${kvadrat}`,
+      `1 − ${kvadrat} = ${rest}`,
+      `Kvadratroden: Hvilket tal ganget med sig selv giver ${rest}? Ca. ${rod} (afrundet).`,
+      `${t} s · ${rod} ≈ ${svar} s. Det viste uret "Fløjet" i turen, mens uret hjemme viste ${t} s.`,
+    ],
+    svar,
+  };
+}
 // Tre betydende cifre på dansk (0,00501 og 0,134). Tallene her er alle over 0,00001, så ingen e-notation
 export const treCifre = (x) => Number(x.toPrecision(3)).toString().replace('.', ',');
 
@@ -166,12 +194,41 @@ export const energiAfMasse = (kg) => kg * LYSETS_FART ** 2; // joule (E = mc²)
 export const lampeTid = (kg, watt = LAMPE_W) => energiAfMasse(kg) / watt;
 const ÅR = 365.25 * DØGN;
 // Led for led i energien: massen vendt om til energi (E = mc²) og lampens tid. Tallene afrundes, så de kan læses: c² som
-// 90.000.000.000.000.000 og årene til tre cifre (1 g: ca. 28.500 år, 1 kg: ca. 28 millioner år, regnet i Node)
+// 90.000.000.000.000.000 og årene til tre cifre (1 mg: ca. 28,5 år, 1 g: ca. 28.500 år, 1 kg: ca. 28,5 millioner år, regnet
+// i Node. Med c = 300.000.000 m/s giver det de samme tal, så regnestykket på skærmen passer)
 export function energiEksempel(kg) {
   const E = energiAfMasse(kg), s = lampeTid(kg), år = s / ÅR;
   const masse = kg >= 1 ? `${dansk(kg)} kg` : kg >= 1e-3 ? `${småGram(kg, 3)} kg` : `${småGram(kg, 12)} kg`;
-  const tid = s < 2 * 3600 ? 'i en time' : år < 1e6 ? `i ca. ${dansk(Math.round(år / 100) * 100)} år` : `i ca. ${dansk(Math.round(år / 1e6))} millioner år`;
+  const tid = s < 2 * 3600 ? 'i en time' : år < 1000 ? `i ca. ${dansk(år, 1)} år` : år < 1e6 ? `i ca. ${dansk(Math.round(år / 100) * 100)} år` : `i ca. ${dansk(år / 1e6, 1)} millioner år`;
   return `E = ${masse} · 90.000.000.000.000.000 = ca. ${dansk(Number(E.toPrecision(2)))} joule. Det kunne holde lampen på 100 watt tændt ${tid}.`;
+}
+// Lampens tid som en sætning (den sidste del af energiEksempel)
+export const lampeSætning = (kg) => energiEksempel(kg).replace(/^.* joule\. /, '');
+// En masse på dansk, som den står i regnestykket: 1 kg, 0,001 kg og 0,000 001 kg
+const masseTekst = (kg) => (kg >= 1 ? `${dansk(kg)} kg` : `${småGram(kg, Math.max(3, Math.ceil(-Math.log10(kg) - 1e-9)))} kg`.replace(/(,\d*?[1-9])[ 0]*(?= kg)/, '$1'));
+export const masseNavn = (kg) => (kg >= 1 ? '1 kg' : kg >= 1e-3 ? '1 gram' : '1 milligram');
+// Regnestykket i E = mc² (jeres ønske 8. december 2026: "de samme ændringer ved E = mc² som ved relativitet"): massen og
+// lysets fart glider ind, c² regnes ud, og svaret lyser op. Lysets fart afrundes til 300.000.000 m/s (det står i teksten),
+// så c² er præcis 90.000.000.000.000.000, og E = m · 9 · 10¹⁶ passer med tallene på skærmen. Lampens tid regnes med den
+// rigtige c (energiEksempel: 1 g giver ca. 28.500 år)
+export function energiRegnestykke(kg = 0.001) {
+  const m = masseTekst(kg), E = dansk(kg * 9e16);
+  const start = '\\l{E}{*E*}\\l{lig}{=}';
+  return {
+    linjer: [
+      `${start}\\l{m}{\\f{m}{*m*}}\\l{gange}{·}\\l{c}{\\f{v}{*c*}^{2}}`,
+      `${start}\\l{m}{\\f{m}{${m}}}\\l{gange}{·}\\l{c}{\\p{\\f{v}{300.000.000 m/s}}^{2}}`,
+      `${start}\\l{m}{\\f{m}{${m}}}\\l{gange}{·}\\l{c}{\\f{v}{90.000.000.000.000.000}}`,
+      `${start}\\l{svar}{\\f{svar}{${E} J}}`,
+    ],
+    tekster: [
+      'I dag skriver man ligningen sådan.',
+      `Sæt tallene ind: \\f{m}{*m*} = ${m} og \\f{v}{*c*} = ca. 300.000.000 meter i sekundet (lysets fart, afrundet).`,
+      '300.000.000 · 300.000.000 = 90.000.000.000.000.000',
+      `${masseNavn(kg)} svarer til ${E} joule. ${lampeSætning(kg)}`,
+    ],
+    svar: E,
+  };
 }
 
 // Tyngden (s. 845): i og m går fra 1 til n (n = 4: tre retninger i rummet og tiden). Skemaet har n · n felter, men G_im er
@@ -285,12 +342,15 @@ export const LIGNINGER = {
         { id: 'enminus', navn: '1 − (*v*/*V*)^{2}', linje: 'Altid mindre end 1, når uret bevæger sig.' },
         { id: 'rod', navn: '√', linje: 'Kvadratroden. Den er også mindre end 1, så τ bliver mindre end t: Uret viser mindre tid.' },
       ],
-      // Efter det sidste led (slut): uret fra turen regnet med ligningen (0,87² = 0,7569, 1 − 0,7569 = 0,2431, √0,2431 =
-      // 0,493, og 20 · 0,493 = 9,86 s), og man kan selv vælge en af turens farter (det ekstra lag, jeres ønske 21. november
-      // 2026). Tallene laves af ledForLedEksempel(), så de passer. titel og tekst får det valgte (v)
+      // Efter det sidste led (slut): Ligningen bliver selv til regnestykket for uret fra turen (tidRegnestykke, jeres ønske
+      // 8. december 2026), og man kan selv vælge en af turens farter (det ekstra lag, jeres ønske 21. november 2026).
+      // "Sæt tallene ind ›" springer direkte hertil. titel og regnestykke får det valgte (v)
       slut: {
         titel: (β) => `Med ${procent(β)} af lysets fart:`,
-        tekst: (β) => ledForLedEksempel(β),
+        regnestykke: (β) => tidRegnestykke(β),
+        tal: 'Sæt tallene ind',
+        afrundet: '≈ betyder "cirka": Tallet er afrundet.',
+        afrundetFra: 4, // fra trinet med roden (≈)
         vælg: 'Sæt en anden fart ind:',
         valg: URETS_FARTER.map((β) => ({ v: β, knap: procent(β) })),
         standard: 0.87,
@@ -302,12 +362,20 @@ export const LIGNINGER = {
       titel: 'Regn selv: Hvor meget bagud?',
       intro: 'Et ur flyver med 1 % af lysets fart (ca. 10,8 millioner km/t) i et døgn. Hvor meget kommer det bagud? Brug Einsteins lette udgave fra siden: ½(v/V)².',
       β: 0.01,
-      // Trinene (res er det, der står, når knappen er trykket), svaret og nørd-tabellen regnes i bagudLet/bagudRigtig
-      // (testet i Node). Ved 100 km/t er det kun 0,000 000 000 37 sekund om dagen
+      // Formlen med tallene inde i (jeres ønske 8. december 2026, samme farver og samme skift som regnestykket i ligningen):
+      // formelStart er bogstaverne, trin[i].formel står, mens man er ved trin i, og formelSvar, når svaret er fundet.
+      // ½ · (0,01)² → ½ · 0,0001 → 0,00005 · 86.400 s = ? → ≈ 4,3 s
+      formelStart: '\\l{halv}{½}\\l{g}{·}\\l{kv}{\\p{\\b{\\f{v}{*v*}}{\\f{v}{*V*}}}^{2}}',
+      formelSvar: `\\l{pr}{${dansk(bagudLet(0.01), 5)}}\\l{g2}{·}\\l{døgn}{\\f{t}{86.400 s}}\\l{lig}{≈}\\l{svar}{\\f{svar}{${dansk(bagudPrDøgn(0.01), 1)} s}}`,
+      // Trinene (res er det, der står under formlen, når knappen er trykket), svaret og nørd-tabellen regnes i
+      // bagudLet/bagudRigtig (testet i Node). Ved 100 km/t er det kun 0,000 000 000 37 sekund om dagen
       trin: [
-        { tekst: 'v/V er 0,01. Gang det med sig selv.', knap: '× sig selv', res: `0,01 · 0,01 = ${dansk(0.01 * 0.01, 4)}` },
-        { tekst: 'Tag halvdelen.', knap: '½ ·', res: `½ · ${dansk(0.01 * 0.01, 4)} = ${dansk(bagudLet(0.01), 5)}. Uret kommer ${dansk(bagudLet(0.01), 5)} sekund bagud for hvert sekund.` },
-        { tekst: 'Et døgn har 86.400 sekunder. Hvor meget er uret bagud efter et døgn?' },
+        { tekst: 'v/V er 0,01. Gang det med sig selv.', knap: '× sig selv', res: `0,01 · 0,01 = ${dansk(0.01 * 0.01, 4)}`,
+          formel: '\\l{halv}{½}\\l{g}{·}\\l{kv}{\\p{\\f{v}{0,01}}^{2}}' },
+        { tekst: 'Tag halvdelen.', knap: '½ ·', res: `½ · ${dansk(0.01 * 0.01, 4)} = ${dansk(bagudLet(0.01), 5)}. Uret kommer ${dansk(bagudLet(0.01), 5)} sekund bagud for hvert sekund.`,
+          formel: `\\l{halv}{½}\\l{g}{·}\\l{kv}{${dansk(0.01 * 0.01, 4)}}` },
+        { tekst: 'Et døgn har 86.400 sekunder. Hvor meget er uret bagud efter et døgn?',
+          formel: `\\l{pr}{${dansk(bagudLet(0.01), 5)}}\\l{g2}{·}\\l{døgn}{\\f{t}{86.400 s}}\\l{lig}{=}\\l{svar}{\\f{svar}{?}}` },
       ],
       valg: [{ tekst: '0,4 sekund', for: 'lidt' }, { tekst: '4,3 sekunder', rigtig: true }, { tekst: '43 sekunder', for: 'meget' }],
       vink: { lidt: 'For lidt.', meget: 'For meget.', fælles: 'Gang 0,00005 med 86.400. Det er det samme som 86.400 delt med 20.000.' },
@@ -451,14 +519,18 @@ export const LIGNINGER = {
         { id: 'masse', navn: 'Masse', linje: 'Hvor svært noget er at sætte i gang eller standse. Einstein spørger i titlen, om "Trägheit" (træghed) afhænger af energien.' },
         { id: 'tal', navn: '9 · 10^{20}', linje: 'Einsteins eget tal for V²: lysets fart, 30 milliarder centimeter i sekundet, ganget med sig selv.' },
       ],
-      // Efter det sidste led: ligningen vendt om (m = L/V² er det samme som L = mV², i dag E = mc²) med tre masser. Tallene
-      // laves af energiEksempel() (1 g: ca. 90.000.000.000.000 J og ca. 28.500 år for lampen, testet i Node)
+      // Efter det sidste led: ligningen vendt om (m = L/V² er det samme som L = mV², i dag E = mc²), og den bliver selv til
+      // regnestykket (energiRegnestykke, jeres ønske 8. december 2026) med tre masser (1 g: 90.000.000.000.000 J og ca.
+      // 28.500 år for lampen, testet i Node). Ikke batteriets 4 milliardtedele gram: Det er svaret i "Regn selv" regnet
+      // baglæns (intet dobbelt, 8. december 2026). 1 mg, 1 g og 1 kg giver tusind gange mere for hver
       slut: {
         // Ikke "bliver til energi" (fælden fra B20): E = mc² er energien i noget, der ligger stille, så massen "svarer til" den
-        titel: (kg) => `${kg >= 1 ? '1 kg' : kg >= 1e-3 ? '1 gram' : '4 milliardtedele gram'} svarer til:`,
-        tekst: (kg) => energiEksempel(kg),
+        titel: (kg) => `Med ${masseNavn(kg)}:`,
+        regnestykke: (kg) => energiRegnestykke(kg),
+        tal: 'Sæt tallene ind',
+        afrundet: 'Lysets fart er afrundet til 300.000.000 m/s. Den rigtige er 299.792.458 m/s.',
         vælg: 'Prøv en anden masse:',
-        valg: [{ v: massetab(), knap: '4 milliardtedele g' }, { v: 0.001, knap: '1 gram' }, { v: 1, knap: '1 kg' }],
+        valg: [{ v: 1e-6, knap: '1 milligram' }, { v: 0.001, knap: '1 gram' }, { v: 1, knap: '1 kg' }],
         standard: 0.001,
         // intro står før eksemplet (det, eksemplet regner med)
         intro: 'Vend den om: Massen *m* = *L*/*V*^{2} er det samme som *L* = *m* · *V*^{2}. I dag skriver man *E* = *mc*^{2}: Energien er massen gange lysets fart ganget med sig selv.',
@@ -470,10 +542,17 @@ export const LIGNINGER = {
     regn: {
       titel: 'Regn selv: Hvor meget lettere?',
       intro: 'Et batteri får en lampe på 100 watt til at lyse i en time. Al energien forsvinder ud som lys og varme. Hvor meget lettere bliver batteriet og lampen? Brug Einsteins L/V².',
+      // Formlen med tallene inde i (som i "Hvor meget bagud?"): m = L/V², så L = 100 · 3.600, så massen i kg og til sidst i
+      // gram. V² er grøn som farten, tiden blå og svaret lyser op
+      formelStart: '\\l{m}{*m*}\\l{lig}{=}\\l{br}{\\b{*L*}{\\f{v}{*V*}^{2}}}',
+      formelSvar: `\\l{m}{*m*}\\l{lig}{=}\\l{svar}{\\f{svar}{${småGram(massetab() * 1000, 9)} g}}`,
       trin: [
-        { tekst: '100 watt er 100 joule hvert sekund, og en time har 3.600 sekunder.', knap: '100 · 3.600', res: `${dansk(LAMPE_W * TIME)} joule. Det er L.` },
-        { tekst: 'Lysets fart er ca. 300.000.000 meter i sekundet. Ganget med sig selv er det ca. 90.000.000.000.000.000. Del L med det.', knap: '÷ V²', res: `${dansk(LAMPE_W * TIME)} ÷ 90.000.000.000.000.000 = ${småGram(massetab(), 12)} kg` },
-        { tekst: 'Et kilogram er 1.000 gram. Hvor meget lettere bliver de?' },
+        { tekst: '100 watt er 100 joule hvert sekund, og en time har 3.600 sekunder.', knap: '100 · 3.600', res: `${dansk(LAMPE_W * TIME)} joule. Det er L.`,
+          formel: '\\l{m}{*m*}\\l{lig}{=}\\l{br}{\\b{100 W · \\f{t}{3.600 s}}{\\f{v}{*V*}^{2}}}' },
+        { tekst: 'Lysets fart er ca. 300.000.000 meter i sekundet. Ganget med sig selv er det ca. 90.000.000.000.000.000. Del L med det.', knap: '÷ V²', res: `${dansk(LAMPE_W * TIME)} ÷ 90.000.000.000.000.000 = ${småGram(massetab(), 12)} kg`,
+          formel: `\\l{m}{*m*}\\l{lig}{=}\\l{br}{\\b{${dansk(LAMPE_W * TIME)} J}{\\f{v}{*V*}^{2}}}` },
+        { tekst: 'Et kilogram er 1.000 gram. Hvor meget lettere bliver de?',
+          formel: `\\l{m}{*m*}\\l{lig}{=}\\l{kg}{${småGram(massetab(), 12)} kg}\\l{lig2}{=}\\l{svar}{\\f{svar}{? g}}` },
       ],
       valg: [{ tekst: '4 gram', for: 'meget' }, { tekst: '4 milligram', for: 'meget' }, { tekst: '4 milliardtedele gram', rigtig: true }],
       vink: { meget: 'For meget.', fælles: `Gang ${småGram(massetab(), 12)} kg med 1.000, og tæl nullerne: Et milligram er 0,001 gram, og en milliardtedel gram er 0,000 000 001 gram.` },

@@ -13,13 +13,20 @@
 //          Alt står i dataene (E4): trinenes resultater (res), svaret, en del to efter svaret (efter), en linje, der står
 //          fremme under boksen (ikke), nørd-tabellen og et skema (tyngden: 4 · 4 felter, hvor man trykker de dobbelte væk).
 //   Efter det sidste led: L.ligning.slut (tiden: uret fra turen med turens farter, energien: E = mc² med tre masser,
-//          tyngden: John Wheelers korte udgave). titel og tekst kan være funktioner af det valgte.
+//          tyngden: John Wheelers korte udgave). titel og tekst kan være funktioner af det valgte. Har slut et
+//          regnestykke (jeres ønske 8. december 2026), bliver den store ligning selv til regnestykket, trin for trin
+//          (js/bog-regnestykke.js): ca. 1,2 s pr. trin af sig selv, "Næste trin ›" ét ad gangen, med ROLIG alle trin på
+//          én gang. "Sæt tallene ind ›" springer direkte dertil.
+//   Regn selv med formel (formelStart, trin[i].formel og formelSvar): Tallene står inde i formlen og skifter med samme
+//          bevægelse og farver, når barnet trykker. Kun trinet, man er ved, står i listen, og det forrige resultat (res)
+//          står under formlen.
 //
 // ligningHTML(o, L, { harNæste, visning }) giver opslagets HTML, og lavLigning(felt, bogId, L, { rolig, bladrVidere })
 // styrer det og giver { fjern(), test }.
 
 import { hentBillede } from './hentning.js';
 import { lavLagBokse } from './lag.js';
+import { morf, pasInd, lavAfspiller, lysSvar } from './bog-regnestykke.js';
 
 const NØGLE = 'atomlabBogSide'; // { bog: 'sat' } (skanning er standard)
 const billeder = new Map(); // fil → Promise med et hentet <img>
@@ -51,6 +58,7 @@ const rod = (indhold, attr = '') => `<span class="lg-rod"${attr}>${RODTEGN}<span
 // lille tal foroven, _{…} lille tal forneden. Fra E4 (s. 641 og s. 845): \h{…} høj krøllet parentes, \i{op}{ned} to små
 // indekser over hinanden (Γ med l foroven og im forneden), \s{…} et summetegn med indekset under, \c{a}{b} Christoffels
 // krøllede parentes med a over b og \k{…} kapitæler (EINSTEIN i sidehovedet). Alt andet skrives, som det står (escaped)
+const OPERATORER = new Set(['=', '≈', '·', '−', '+', '÷']);
 export function matte(s) {
   let i = 0;
   function gruppe() {
@@ -77,6 +85,10 @@ export function matte(s) {
         else if (k === 's') ud += `<span class="lg-sum">Σ<span>${gruppe()}</span></span>`;
         else if (k === 'c') { const a = gruppe(); const b = gruppe(); ud += `<span class="lg-hoj"><span class="lg-par">{</span><span class="lg-brok lg-uden"><span>${a}</span><span>${b}</span></span><span class="lg-par">}</span></span>`; }
         else if (k === 'k') ud += `<span class="lg-kap">${gruppe()}</span>`;
+        // Regnestykket (8. december 2026, js/bog-regnestykke.js): \l{nøgle}{…} er et led, der kan glide og skifte tal,
+        // og \f{farve}{…} giver bogstavet eller tallet sin farve (t: tiden, v: farten, m: massen, svar: svaret)
+        else if (k === 'l') { const nøgle = s.slice(i + 1, s.indexOf('}', i)); i = s.indexOf('}', i) + 1; const indhold = gruppe(); ud += `<span class="lg-l${OPERATORER.has(indhold) ? ' lg-op' : ''}" data-k="${esc(nøgle)}">${indhold}</span>`; }
+        else if (k === 'f') { const farve = s.slice(i + 1, s.indexOf('}', i)); i = s.indexOf('}', i) + 1; ud += `<span class="lg-f-${esc(farve)}">${gruppe()}</span>`; }
         continue;
       }
       if (c === '^') { i++; ud += `<sup>${gruppe()}</sup>`; continue; }
@@ -96,11 +108,13 @@ export function matte(s) {
 }
 
 // Den store ligning τ = t√(1 − (v/V)²) med et data-led om hvert led (drejebogen afsnit 7)
+// Leddene har også en nøgle (data-k), så regnestykket kan lade dem glide over i tallene (js/bog-regnestykke.js). t og v/V
+// har hver sin farve, som i regnestykket og "Regn selv"
 function ligningTiden() {
-  const g = (led, t) => `<span class="lg-g" data-led="${led}">${t}</span>`;
-  const brøk = `<span class="lg-brok" data-led="brok">${g('v', '<i>v</i>')}${g('V', '<i>V</i>')}</span>`;
-  const kvadrat = `<span class="lg-hoj" data-led="kvadrat"><span class="lg-par">(</span>${brøk}<span class="lg-par">)</span><sup>2</sup></span>`;
-  return `${g('tau', '<i>τ</i>')}<span class="lg-lig"> = </span>${g('t', '<i>t</i>')}${rod(`<span data-led="enminus">1 − ${kvadrat}</span>`, ' data-led="rod"')}`;
+  const g = (led, t, k = led) => `<span class="lg-g lg-l" data-led="${led}" data-k="${k}">${t}</span>`;
+  const brøk = `<span class="lg-brok" data-led="brok"><span class="lg-g lg-f-v" data-led="v"><i>v</i></span><span class="lg-g lg-f-v" data-led="V"><i>V</i></span></span>`;
+  const kvadrat = `<span class="lg-hoj lg-l" data-led="kvadrat" data-k="kv"><span class="lg-par">(</span>${brøk}<span class="lg-par">)</span><sup>2</sup></span>`;
+  return `${g('tau', '<i>τ</i>')}<span class="lg-l lg-op" data-k="lig">=</span>${g('t', '<i class="lg-f-t">t</i>')}${rod(`<span class="lg-enminus" data-led="enminus"><span class="lg-l" data-k="en">1</span><span class="lg-l lg-op" data-k="minus">−</span>${kvadrat}</span>`, ' data-led="rod"')}`;
 }
 // Energien (drejebogen afsnit 8): massen bliver L/V² mindre (s. 641, l. 14), og under den Einsteins eget tal for V² (l. 20)
 function ligningEnergien() {
@@ -160,11 +174,12 @@ function skemaHTML(n) {
   return `${ud}</div>`;
 }
 function regnHTML(r) {
+  const formel = r.formelStart ? '<div class="lg-regnestykke lg-regn-formel" lang="de" aria-live="polite"></div><p class="lg-regn-tekst"></p>' : '';
   const n = r.nørd;
   const tabel = n.tabel ? `<table class="lg-tabel"><thead><tr>${n.tabel.kolonner.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>`
     + n.tabel.rækker.map((række) => `<tr>${række.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</tbody></table>' : '';
   return `<details class="lag-boks lg-regn"><summary><strong>${esc(r.titel)}</strong></summary>`
-    + `<div class="lg-regn-krop"><p class="lg-regn-intro">${prosa(r.intro)}</p>${r.skema ? skemaHTML(r.skema.n) : ''}<ol class="lg-regn-trin"></ol>`
+    + `<div class="lg-regn-krop"><p class="lg-regn-intro">${prosa(r.intro)}</p>${formel}${r.skema ? skemaHTML(r.skema.n) : ''}<ol class="lg-regn-trin${r.formelStart ? ' lg-et-trin' : ''}"></ol>`
     + '<div class="lg-regn-valg" role="group"></div><p class="lg-regn-svar" aria-live="polite"></p></div>'
     + `<details class="lg-regn-nørd"><summary>${esc(n.titel)}</summary><p>${prosa(n.tekst)}</p>${tabel}</details></details>`
     + (r.ikke ? `<p class="lg-ikke">${esc(r.ikke)}</p>` : '');
@@ -186,15 +201,17 @@ export function ligningHTML(o, L, { bogId, harNæste = false, visning = 'skannin
     + `<div class="lg-top"><h3 class="bog-kapitel">${esc(o.titel)}</h3><div class="lg-kontakt" role="group" aria-label="${esc(navne.navn)}">${k('skanning')}${k('sat')}</div></div>`
     + '<div class="bs-krop lg-krop">'
     + `<div class="lg-side"><div class="bs-billede lg-skanning"><p class="bs-henter">Henter siden …</p></div>${satHTML(L.side)}<p class="lg-hvor">${esc(L.side.hvor)}</p></div>`
-    + '<div class="bs-tekst lg-tekst">'
+    + '<div class="bs-tekst lg-tekst" data-naeste-plads>'
     + `<div class="lg-forord"><p class="lg-forord-sted">${esc(L.forord.sted)}</p><p class="lg-forord-tekst" data-ord-kun="${esc((L.ord ?? []).join(' '))}">${esc(L.forord.tekst)}</p></div>`
     + `<div class="lg-ligning"><div class="lg-stor" lang="de" data-ligning="${esc(o.ligning)}" aria-label="${esc(L.ligning.alt)}">${STORE[o.ligning]?.() ?? matte(L.ligning.navn)}</div>`
-    + `<div class="lg-led" aria-live="polite"></div><div class="lg-led-knapper"><button class="knap lille lg-led-næste">${esc(L.ligning.start)} ›</button></div></div>`
+    + `<div class="lg-led" aria-live="polite"></div><div class="lg-led-knapper"><button class="knap lille lg-led-næste">${esc(L.ligning.start)} ›</button>`
+    + (L.ligning.slut?.regnestykke ? `<button class="knap lille svag lg-tal-knap">${esc(L.ligning.slut.tal)} ›</button>` : '') + '</div></div>'
     + `<div class="bs-steder">${L.steder.map((x) => `<button class="bs-sted-knap" data-sted="${x.id}" aria-pressed="false">${esc(x.navn)}</button>`).join('')}</div>`
     + '<div class="bs-forklaring" aria-live="polite"></div>'
     + regnHTML(L.regn) + bokse(L, bogId)
     + `<button class="knap lille svag lg-se" data-gaa="${esc(L.seSelv.gaa)}">${esc(L.seSelv.tekst)} ›</button>`
-    + (harNæste ? `<button class="knap lg-videre">${esc(L.videre)} ›</button>` : '')
+    // Spørgsmålet, der fører videre (fx "Havde han ret?"). Knappen "Næste side" sætter bog.js ind efter det (alle opslag)
+    + (harNæste && L.videre ? `<p class="lg-videre">${esc(L.videre)}</p>` : '')
     + '</div></div></div>';
 }
 
@@ -224,6 +241,8 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
   const forklaring = felt.querySelector('.bs-forklaring');
   const ledFelt = felt.querySelector('.lg-led');
   const ledKnap = felt.querySelector('.lg-led-næste');
+  const stor = felt.querySelector('.lg-stor');
+  const storHTML = stor.innerHTML; // den store ligning med bogstaverne (regnestykket vender tilbage til den)
   const S = L.side;
 
   // ---------- Kontakten og siden ----------
@@ -265,16 +284,64 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
   }
 
   // ---------- Led for led ----------
+  // Regnestykket efter det sidste led: rs er linjerne og teksterne for det valgte, afspiller kører trinene
+  let rs = null, afspiller = null, regnVist = false;
+  function trinTekst(i) {
+    const t = felt.querySelector('.lg-trin-tekst'), n = felt.querySelector('.lg-trin-nr');
+    if (t) t.innerHTML = matte(rs.tekster[i]);
+    if (n) n.textContent = i > 0 ? `${i} af ${rs.linjer.length - 1}` : '';
+    felt.querySelector('.lg-afrundet')?.toggleAttribute('hidden', i < (slut.afrundetFra ?? 1));
+  }
+  function visTrin(i) {
+    // Med ROLIG står alle trin på én gang uden bevægelse (stilguiden A10)
+    if (rolig) {
+      stor.innerHTML = `<span class="lg-trinliste">${rs.linjer.slice(1).map((l) => `<span class="lg-trinlinje">${matte(l)}</span>`).join('')}</span>`;
+      stor.style.fontSize = '';
+      trinTekst(rs.linjer.length - 1);
+    } else {
+      morf(stor, matte(rs.linjer[i]));
+      trinTekst(i);
+    }
+    stor.classList.toggle('lg-svaret', i === rs.linjer.length - 1);
+    if (i === rs.linjer.length - 1) lysSvar(stor, rolig);
+    ledKnapTekst();
+  }
+  function ledKnapTekst() {
+    ledKnap.textContent = `${afspiller && !afspiller.færdig() ? (L.ligning.næsteTrin ?? 'Næste trin') : L.ligning.forfra} ›`;
+  }
+  function startRegnestykke() {
+    afspiller?.stop();
+    rs = slut.regnestykke(valgt);
+    regnVist = true;
+    stor.classList.add('lg-regner');
+    afspiller = lavAfspiller({ antal: rs.linjer.length, vis: visTrin });
+    if (rolig) afspiller.alle();
+    else afspiller.start();
+  }
+  function stopRegnestykke() {
+    afspiller?.stop();
+    afspiller = null;
+    if (!regnVist) return;
+    regnVist = false;
+    stor.classList.remove('lg-regner', 'lg-svaret');
+    morf(stor, storHTML, { rolig, pas: false });
+    stor.style.fontSize = '';
+  }
   function visLed() {
     const lg = L.ligning;
     for (const e of felt.querySelectorAll('.lg-stor [data-led]')) e.classList.toggle('lg-lyser', led >= 0 && !ledSlut && e.dataset.led === lg.led[led].id);
+    felt.querySelector('.lg-tal-knap')?.toggleAttribute('hidden', ledSlut);
     if (ledSlut) {
       const hent = (x) => (typeof x === 'function' ? x(valgt) : x);
       ledFelt.innerHTML = (slut.intro ? `<p class="lg-slut-intro">${matte(slut.intro)}</p>` : '')
-        + `<p><b>${esc(hent(slut.titel))}</b> ${esc(hent(slut.tekst))}</p>`
+        + (slut.regnestykke
+          ? `<p class="lg-trin"><b>${esc(hent(slut.titel))}</b> <span class="lg-trin-nr"></span> <span class="lg-trin-tekst"></span></p>`
+          : `<p><b>${esc(hent(slut.titel))}</b> ${esc(hent(slut.tekst))}</p>`)
         + (slut.valg ? `<p class="lg-farter"><span>${esc(slut.vælg)}</span> ${slut.valg.map((x, i) => `<button class="lg-fart" data-fart="${x.v}" data-valg="${i}" aria-pressed="${x.v === valgt}">${esc(x.knap)}</button>`).join('')}</p>` : '')
+        + (slut.afrundet ? `<p class="lg-afrundet"${rolig ? '' : ' hidden'}>${esc(slut.afrundet)}</p>` : '')
         + (slut.idag ? `<p class="lg-idag">${matte(slut.idag)}</p>` : '');
       ledKnap.textContent = `${lg.forfra} ›`;
+      if (slut.regnestykke) startRegnestykke();
     } else if (led < 0) {
       ledFelt.innerHTML = `<p class="bs-vælg">${esc(lg.hjælp)}</p>`;
       ledKnap.textContent = `${lg.start} ›`;
@@ -285,7 +352,8 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
     }
   }
   function næsteLed() {
-    if (ledSlut) { ledSlut = false; led = 0; }
+    if (ledSlut && afspiller && !afspiller.færdig()) { afspiller.næste(); return; }
+    if (ledSlut) { ledSlut = false; led = 0; stopRegnestykke(); }
     else if (led >= L.ligning.led.length - 1) ledSlut = true;
     else led++;
     visLed();
@@ -295,7 +363,25 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
     if (n < 0) return;
     led = n;
     ledSlut = false;
+    stopRegnestykke();
     visLed();
+  }
+  // "Sæt tallene ind ›": direkte til regnestykket (uden at gå led for led først)
+  function sætTalInd() {
+    if (!slut.regnestykke) return;
+    ledSlut = true;
+    visLed();
+  }
+  function vælgValg(v) {
+    valgt = v;
+    if (!ledSlut) return;
+    const hent = (x) => (typeof x === 'function' ? x(valgt) : x);
+    const titel = felt.querySelector('.lg-trin > b');
+    if (titel && slut.regnestykke) {
+      titel.textContent = hent(slut.titel);
+      for (const k of felt.querySelectorAll('.lg-fart')) k.setAttribute('aria-pressed', String(Number(k.dataset.fart) === valgt));
+      startRegnestykke();
+    } else visLed();
   }
 
   // ---------- Regn selv ----------
@@ -304,6 +390,26 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
   const regnValg = felt.querySelector('.lg-regn-valg');
   const regnSvar = felt.querySelector('.lg-regn-svar');
   const skema = felt.querySelector('.lg-skema');
+  const regnFormel = felt.querySelector('.lg-regn-formel');
+  const regnTekst = felt.querySelector('.lg-regn-tekst');
+  let formelVist = null, regnFormelTimer = null;
+  // Formlen i "Regn selv" (formelStart, trin[i].formel og formelSvar): skifter med samme bevægelse som regnestykket
+  function sætFormel(m, animer = true) {
+    if (!regnFormel || m === formelVist) return;
+    formelVist = m;
+    clearTimeout(regnFormelTimer);
+    if (animer && !rolig && regnFormel.offsetParent) morf(regnFormel, matte(m));
+    else { regnFormel.innerHTML = matte(m); pasInd(regnFormel); }
+    regnFormel.classList.toggle('lg-svaret', m === R.formelSvar);
+    if (m === R.formelSvar) lysSvar(regnFormel, rolig);
+  }
+  // Når boksen åbnes første gang (eller efter "Regn igen"), står bogstaverne et øjeblik og glider så over i tallene
+  function formelFraStart() {
+    if (!regnFormel) return;
+    sætFormel(R.formelStart, false);
+    if (rolig) { sætFormel(R.trin[0].formel, false); return; }
+    regnFormelTimer = setTimeout(() => { if (levende && regn.trin === 0 && regn.svar === null) sætFormel(R.trin[0].formel); }, 700);
+  }
   const nøgle = (i, m) => `${Math.min(i, m)}-${Math.max(i, m)}`;
   const antalDobbelte = R.skema ? (R.skema.n * (R.skema.n - 1)) / 2 : 0;
   function visSkema() {
@@ -320,9 +426,16 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
     }
   }
   function visRegn() {
-    regnTrin.innerHTML = R.trin.slice(0, regn.trin + 1).map((t, i) => `<li><span>${prosa(t.tekst)}</span>`
+    if (regnFormel) {
+      // Med formel står kun trinet, man er ved (nummeret i value), og det forrige resultat står under formlen
+      const t = R.trin[regn.trin];
+      regnTrin.innerHTML = `<li value="${regn.trin + 1}"><span>${prosa(t.tekst)}</span>${t.knap ? ` <button class="knap lille lg-regn-knap">${esc(t.knap)}</button>` : ''}</li>`;
+      regnTekst.textContent = regn.svar !== null ? '' : regn.trin > 0 ? R.trin[regn.trin - 1].res : '';
+      if (formelVist !== R.formelStart || regn.trin > 0 || regn.svar !== null) sætFormel(regn.svar !== null ? R.formelSvar : t.formel);
+    } else regnTrin.innerHTML = R.trin.slice(0, regn.trin + 1).map((t, i) => `<li><span>${prosa(t.tekst)}</span>`
       + (i < regn.trin ? ` <b class="lg-regn-res">${esc(t.res)}</b>` : t.knap ? ` <button class="knap lille lg-regn-knap">${esc(t.knap)}</button>` : '')
       + '</li>').join('');
+    regnTrin.closest('.lg-regn')?.classList.toggle('lg-regn-svaret', regn.svar !== null);
     const sidste = regn.trin === R.trin.length - 1;
     regnValg.innerHTML = sidste ? R.valg.map((v, i) => `<button class="knap lille lg-svar" data-svar="${i}"${regn.svar !== null ? ' disabled' : ''}${regn.svar === i ? ' aria-pressed="true"' : ''}>${esc(v.tekst)}</button>`).join('') : '';
     if (regn.svar !== null) {
@@ -362,6 +475,7 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
   }
   function regnForfra() {
     Object.assign(regn, { trin: 0, svar: null, forkert: null, foldet: new Set(), efter: false, skrå: false });
+    formelFraStart();
     visRegn();
   }
 
@@ -373,7 +487,8 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
     const k = h.target.closest('button');
     if (!k) return;
     if (k.dataset.visning) sætVisning(k.dataset.visning);
-    else if (k.dataset.valg) { valgt = slut.valg[Number(k.dataset.valg)].v; visLed(); }
+    else if (k.dataset.valg) vælgValg(slut.valg[Number(k.dataset.valg)].v);
+    else if (k.classList.contains('lg-tal-knap')) sætTalInd();
     else if (k.dataset.sted) {
       const på = k.classList.contains('bs-glød') || k.classList.contains('lg-sat-sted');
       sted = sted === k.dataset.sted && på ? null : k.dataset.sted;
@@ -386,17 +501,31 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
     else if (k.dataset.svar) vælgSvar(Number(k.dataset.svar));
     else if (k.classList.contains('lg-regn-del2')) { regn.efter = true; visRegn(); }
     else if (k.classList.contains('lg-regn-igen')) regnForfra();
-    else if (k.classList.contains('lg-videre')) bladrVidere?.();
   };
   felt.addEventListener('click', klik);
   lavLagBokse(felt);
   forklar();
   visLed();
+  if (regnFormel) {
+    formelVist = R.formelStart;
+    regnFormel.innerHTML = matte(R.formelStart);
+    // Første gang boksen åbnes, glider bogstaverne over i tallene
+    regnFormel.closest('details').addEventListener('toggle', (h) => {
+      if (h.target.open && regn.trin === 0 && regn.svar === null && formelVist === R.formelStart) formelFraStart();
+      else if (h.target.open) pasInd(regnFormel);
+    });
+  }
   visRegn();
+  // Skriften i regnestykket følger kassens bredde (telefonen vendes)
+  const størrelse = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    if (regnVist && !rolig) pasInd(stor);
+    if (regnFormel?.offsetParent) pasInd(regnFormel);
+  }) : null;
+  størrelse?.observe(felt.querySelector('.lg-ligning'));
   if (felt.dataset.visning === 'skanning') visSkanning();
 
   return {
-    fjern() { levende = false; felt.removeEventListener('click', klik); },
+    fjern() { levende = false; afspiller?.stop(); clearTimeout(regnFormelTimer); størrelse?.disconnect(); felt.removeEventListener('click', klik); },
     test: {
       visning: () => felt.dataset.visning,
       sætVisning,
@@ -406,8 +535,13 @@ export function lavLigning(felt, bogId, L, { rolig = false, bladrVidere = null }
       led: () => (ledSlut ? 'slut' : L.ligning.led[led]?.id ?? null),
       næsteLed,
       // Det valgte efter det sidste led (tiden: farten, energien: massen). fart() er det gamle navn fra E3
-      fart(v) { valgt = v; visLed(); },
+      fart(v) { vælgValg(v); },
       valgt: () => valgt,
+      // Regnestykket i ligningen: trinet (0 er bogstaverne), antallet, om det kører af sig selv, og linjen, som den står
+      regnestykke: () => (rs && regnVist ? { nr: afspiller?.nr() ?? rs.linjer.length - 1, antal: rs.linjer.length, kører: Boolean(afspiller?.kører()), linje: stor.textContent.replace(/\s+/g, ' ').trim(), tekst: felt.querySelector('.lg-trin-tekst')?.textContent ?? '' } : null),
+      næsteTrin: () => næsteLed(),
+      sætTalInd,
+      regnFormel: () => regnFormel?.textContent.replace(/\s+/g, ' ').trim() ?? null,
       vælgLed,
       regn: () => ({ ...regn, foldet: regn.foldet.size }),
       regnKnap,

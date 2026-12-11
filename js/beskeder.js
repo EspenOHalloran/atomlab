@@ -171,13 +171,29 @@ export function bundIVindue(v) {
 
 function bundHolder() {
   const v = aktivtVindue();
-  return v ? lag(v).querySelector('.vindue-bund') : $('beskeder');
+  return v ? lag(v).querySelector('.vindue-bund') : løftOverNav();
 }
 
 function pilleHolder() {
   const v = aktivtVindue();
-  return v ? lag(v).querySelector('.piller') : $('beskeder');
+  return v ? lag(v).querySelector('.piller') : løftOverNav();
 }
+
+// Beskeder dækker aldrig navigationen (stilguiden B21, jeres fund 8. december 2026: "Udforsk selv" lå oven i bogens
+// bladring). Står der en bjælke nederst på skærmen, der er mærket [data-nav-bund] (fx bogens "‹ Side 2 af 6 ›"), står
+// beskederne over den. Giver holderen nederst på skærmen
+function løftOverNav() {
+  const holder = $('beskeder');
+  let bund = 0;
+  for (const n of document.querySelectorAll('.skærm:not(.skjult) [data-nav-bund]')) {
+    const r = n.getBoundingClientRect();
+    if (r.height && r.bottom > innerHeight - 200) bund = Math.max(bund, Math.ceil(innerHeight - r.top) + 8);
+  }
+  holder.style.bottom = bund ? `${bund}px` : '';
+  return holder;
+}
+// Når skærmen vendes, flyttes de beskeder, der står fremme
+addEventListener('resize', () => { if ($('beskeder')?.childElementCount) løftOverNav(); });
 
 // ---------- Undertekster: fortælleren ----------
 // Fortælleren (stilguiden A1, jeres valg 4. december 2026):
