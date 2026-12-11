@@ -173,13 +173,15 @@ export default {
       måne.add(klode.gruppe);
       bjælke.vent(`Henter ${MÅ.navn} …`, () => aktiv);
       if (id === 'titan') kortHentet = true; // (Titan: jorden ses ikke gennem disen fra rummet, så kloden har intet kort)
+      // (vendt: pakket ud uden for hovedtråden og lagt i grafikkortet i strimler, ét stykke pr. billede, js/solsystem/kortkoe.js.
+      // Som et <img> i ét stykke gav 8k-kortet et ryk på ca. 300 ms på en RTX 4060 og 400-750 ms på Iris Xe, 11. december 2026)
       else hentM(`${id}-${KORT_KVALITET()}.jpg`, (t) => {
         if (!nu()) return;
         klode.sætKort(t);
         land?.klodeKort?.(t, klode.kortSrgb, klode.tilMåne); // (overgangen ved landskabets kant, isverden.js)
         kortHentet = true;
         if (!land) bjælke.vent(`Henter isen på ${MÅ.navn} …`, () => aktiv);
-      }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; } });
+      }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; }, vendt: true });
       fetch(new URL(`maaner-landskab/${ST.json}`, MAPPE)).then((s) => s.json()).then((d) => {
         if (!nu()) return;
         data = d;

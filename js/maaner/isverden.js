@@ -656,7 +656,8 @@ export function lavIsverden({ renderer, data, hent, st }) {
       hent(`maaner-landskab/${fotoNavn(L.foto)}`, (t) => { ny[`tF${k}`] = t; ét(); }, { farve: false, kanaler: 1, anisotropi, rundt: false, fejl: ét, vendt: true });
     });
     mangler++;
-    hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: efterTrin(2, 4, 8), fejl: ét });
+    // (vendt: i strimler i kortkøen, som månens kort i staamaaner.js. Som et <img> kostede 4k-kortet ca. 80-90 ms på en RTX 4060)
+    hent(PLANET_KORT, (t) => { ny.jupiter = t; ét(); }, { anisotropi: efterTrin(2, 4, 8), fejl: ét, vendt: true });
     ét();
   }
 
