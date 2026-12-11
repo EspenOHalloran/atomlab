@@ -5,8 +5,11 @@
 //   partikler) i de dele, der læser trinnet, når de bygges (først Stå på månerne).
 // - Automatisk: Touch starter i Tablet og går ikke selv op (Tablet bliver ikke tungere uden en måling på Tab A11).
 //   Pc'en starter i Normal (eller det, den målte sidst) og måler grafikkortets tid i de første ca. 3 sekunder på en skærm,
-//   der beder om det (maalGrafik, fx når man står på en måne): Bruger grafikkortet under HØJ_GRÆNSE.gpuMs pr. billede,
-//   går den til Høj. Hakker det i Høj, går den ned igen og bliver i Normal (huskes, så den ikke vipper).
+//   der beder om det (maalGrafik, fx når man står på en måne): Er grafikkortet travlt under HØJ_GRÆNSE.opTravl af tiden
+//   mellem to billeder, prøver den Høj i 3 sekunder. Holder Høj skærmens loft, bliver den (huskes). Hakker det, går den
+//   ned igen og bliver i Normal (huskes, så den ikke vipper). Rettet 11. december 2026 (docs/maalinger/grafiktrin-2026-12.md):
+//   Før var grænsen fast (6 ms), og med ?maal brugte den målerens tal, der gik fra ét billede til det næste og derfor
+//   også talte ventetiden på skærmen med (på RTX 4060 med loftet 100 altid ca. 10 ms, så den kom aldrig op).
 // Uden Three.js, så logikken kan testes i Node.
 
 const NØGLE = 'atomlabGrafik'; // valget: auto, tablet, normal eller hoej
@@ -15,12 +18,22 @@ export const TRIN = ['tablet', 'normal', 'hoej'];
 export const VALG = ['auto', ...TRIN];
 export const TRIN_NAVN = { auto: 'Automatisk', tablet: 'Tablet', normal: 'Normal', hoej: 'Høj' };
 
-// Grænserne for automatikken på pc (valgt af sessionen 10. december 2026, kan ændres af jer):
-// op: grafikkortet under gpuMs (gennemsnit) i opTid sekunder, mens billederne følger skærmens loft (mindst opAndel).
-//   Iris Xe bruger 10-12 ms på månerne (jeres målinger 7.-8. december 2026), så den bliver i Normal.
-// ned: under nedAndel af loftet (dog mindst nedFps) i nedTid sekunder, eller grafikkortet over nedGpuMs.
+// Grænserne for automatikken på pc (valgt af sessionen 10. december 2026, rettet 11. december 2026, kan ændres af jer).
+// Grafikkortets tid regnes i forhold til tiden mellem to billeder ved loftet (travlhed), og loftet regnes højst som
+// målLoft (en skærm med 144 skal ikke holde 144 i Høj, 100 er glat nok):
+// op: travlhed under opTravl (gennemsnit over opTid sekunder), mens billederne følger loftet (mindst opAndel). Så prøves
+//   Høj i prøveTid sekunder: Høj bliver, hvis billederne følger loftet (mindst prøveAndel) og travlheden ikke er over
+//   nedTravl. RTX 4060 (loft 100) holdt 100 billeder/s i Høj med dobbelt så mange punkter, så Normal bruger højst
+//   ca. 5 ms af de 10. Iris Xe (loft 60) holdt kun 51 billeder/s i Høj (jeres målinger 11. december 2026).
+// ned (hele tiden i Høj): under nedAndel af loftet (dog mindst nedFps) i nedTid sekunder, eller travlhed over nedTravl.
 // ryk: billeder over så mange sekunder tæller ikke (testene sætter den højere, for testbrowseren er langsom).
-export const HØJ_GRÆNSE = { gpuMs: 6, opAndel: 0.92, opTid: 3, nedAndel: 0.75, nedFps: 45, nedGpuMs: 14, nedTid: 2, ryk: 0.5 };
+export const HØJ_GRÆNSE = {
+  opTravl: 0.6, opAndel: 0.92, opTid: 3, prøveAndel: 0.92, prøveTid: 3,
+  nedAndel: 0.75, nedFps: 45, nedTravl: 0.95, nedTid: 2, målLoft: 100, ryk: 0.5,
+};
+// Loftet, som Høj skal holde, og tiden mellem to billeder ved det (ms)
+export const målLoft = (loft) => Math.min(loft, HØJ_GRÆNSE.målLoft);
+const periode = (loft) => 1000 / målLoft(loft);
 
 const læs = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const skriv = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* (privat vindue) */ } };
@@ -30,6 +43,8 @@ const TEST = typeof location !== 'undefined' && new URLSearchParams(location.sea
 let valg = VALG.includes(læs(NØGLE)) ? læs(NØGLE) : 'auto';
 let nu = startTrin(valg, TOUCH, læs(NØGLE_MÅLT));
 const lyttere = new Set();
+const høj = { tid: 0, billeder: 0, gpu: [], sidst: 0 }; // vagten i Høj (vogtGrafik)
+let prøve = false; // Høj prøves (efter et automatisk skift op), til prøven er bestået eller faldet
 
 // Trinnet, når siden åbnes: det valgte, ellers Tablet på touch og på pc Normal eller det, automatikken målte sidst
 export function startTrin(v, touch, målt) {
@@ -50,6 +65,8 @@ function sæt(nyt, grund = '') {
   if (nyt === nu || !TRIN.includes(nyt)) return;
   const gammelt = nu;
   nu = nyt;
+  høj.tid = høj.billeder = 0; // (vagten i Høj starter forfra, så prøven kun tæller billeder i Høj)
+  høj.gpu.length = 0;
   for (const f of lyttere) f(nyt, gammelt);
   globalThis.atomlabMåler?.(`Grafik: ${TRIN_NAVN[gammelt]} → ${TRIN_NAVN[nyt]}${grund ? ` (${grund})` : ''}`);
 }
@@ -58,24 +75,30 @@ function sæt(nyt, grund = '') {
 export function vælgGrafik(v) {
   if (!VALG.includes(v)) return;
   valg = v;
+  prøve = false;
   skriv(NØGLE, v === 'auto' ? null : v);
   sæt(startTrin(v, TOUCH, læs(NØGLE_MÅLT)), v === 'auto' ? 'automatisk' : 'valgt');
 }
 
 // ---------- Automatikken (kun pc, kun med valget Automatisk og ikke i testene, medmindre de slår den til) ----------
 let autoTil = !TOUCH && !TEST;
-export function autoGrafik(til, touch = TOUCH) { autoTil = !touch && til; måling = null; } // (til testene)
+export function autoGrafik(til, touch = TOUCH) { autoTil = !touch && til; måling = null; prøve = false; } // (til testene)
 
-// Vurderer en måling: 'op', 'ned' eller null. gpuMs: grafikkortets tid pr. billede (null = kan ikke måles), fps og loft
-// i billeder/s, trin det nuværende.
-export function vurder({ gpuMs, fps, loft, trin }) {
+// Vurderer en måling: 'op', 'ned', 'bliv' eller null. gpuMs: grafikkortets tid pr. billede (null = kan ikke måles), fps og
+// loft i billeder/s, trin det nuværende, prøve: Høj prøves lige nu (efter et automatisk skift op). 'bliv': prøven bestod.
+export function vurder({ gpuMs, fps, loft, trin, prøve = false }) {
   const g = HØJ_GRÆNSE;
+  const mål = målLoft(loft);
+  const travl = gpuMs === null || gpuMs === undefined ? null : gpuMs / periode(loft);
   if (trin === 'normal') {
     // Op kun med grafikkortets tid: Billeder/s alene siger intet om luften, når skærmen sætter loftet (Iris Xe når 60)
-    return gpuMs !== null && gpuMs < g.gpuMs && fps >= g.opAndel * loft ? 'op' : null;
+    return travl !== null && travl < g.opTravl && fps >= g.opAndel * mål ? 'op' : null;
+  }
+  if (trin === 'hoej' && prøve) {
+    return fps >= g.prøveAndel * mål && (travl === null || travl <= g.nedTravl) ? 'bliv' : 'ned';
   }
   if (trin === 'hoej') {
-    return fps < Math.max(g.nedFps, g.nedAndel * loft) || (gpuMs !== null && gpuMs > g.nedGpuMs) ? 'ned' : null;
+    return fps < Math.max(g.nedFps, g.nedAndel * mål) || (travl !== null && travl > g.nedTravl) ? 'ned' : null;
   }
   return null;
 }
@@ -89,7 +112,6 @@ export function maalGrafik() {
   return true;
 }
 export const målerGrafik = () => måling !== null;
-let høj = { tid: 0, billeder: 0, gpu: [], sidst: 0 };
 
 // Kaldes hvert billede fra billedløkken i scene3d.js. ms: tiden mellem billederne, gpuMs: grafikkortets tid for det
 // forrige billede (eller null), loft: skærmens loft, ro: sand lige efter nye shadere, et skærmskift eller et ryk.
@@ -101,19 +123,24 @@ export function vogtGrafik({ ms, gpuMs, loft, ro }) {
   m.tid += ms / 1000;
   m.billeder++;
   if (gpuMs !== null && gpuMs !== undefined) m.gpu.push(gpuMs);
-  const nødvendig = nu === 'normal' ? HØJ_GRÆNSE.opTid : HØJ_GRÆNSE.nedTid;
+  const nødvendig = nu === 'normal' ? HØJ_GRÆNSE.opTid : prøve ? HØJ_GRÆNSE.prøveTid : HØJ_GRÆNSE.nedTid;
   if (m.tid < nødvendig) return;
   const fps = m.billeder / m.tid;
   const gpu = m.gpu.length >= 10 ? m.gpu.reduce((s, x) => s + x, 0) / m.gpu.length : null;
   m.tid = m.billeder = 0;
   m.gpu.length = 0;
-  const svar = vurder({ gpuMs: gpu, fps, loft, trin: nu });
-  const tal = `${fps.toFixed(0)} billeder/s, loft ${loft}${gpu !== null ? `, grafikkortet ${gpu.toFixed(1)} ms` : ''}`;
+  const svar = vurder({ gpuMs: gpu, fps, loft, trin: nu, prøve });
+  const tal = `${fps.toFixed(0)} billeder/s, loft ${loft}${gpu !== null ? `, grafikkortet ${gpu.toFixed(1)} ms` : ', grafikkortets tid kan ikke måles'}`;
   if (nu === 'normal') {
     måling = null; // én måling pr. anmodning
-    if (svar === 'op') { skriv(NØGLE_MÅLT, 'hoej'); sæt('hoej', `målt: ${tal}`); }
+    if (svar === 'op') { prøve = true; sæt('hoej', `prøver Høj, målt i Normal: ${tal}`); }
     else globalThis.atomlabMåler?.(`Grafik: bliver i Normal (${tal})`);
+  } else if (svar === 'bliv') {
+    prøve = false;
+    skriv(NØGLE_MÅLT, 'hoej');
+    globalThis.atomlabMåler?.(`Grafik: Høj holder (${tal}), bliver i Høj`);
   } else if (svar === 'ned') {
+    prøve = false;
     skriv(NØGLE_MÅLT, 'normal'); // prøv ikke Høj igen (heller ikke næste gang siden åbnes)
     sæt('normal', `det hakkede: ${tal}`);
   }
@@ -122,4 +149,4 @@ export function vogtGrafik({ ms, gpuMs, loft, ro }) {
 export const vilHaveGpu = () => autoTil && valg === 'auto' && ((nu === 'normal' && måling !== null) || nu === 'hoej');
 
 // Til testene: hele tilstanden
-export const grafikTilstand = () => ({ trin: nu, valg, målt: læs(NØGLE_MÅLT), auto: autoTil, måler: måling !== null });
+export const grafikTilstand = () => ({ trin: nu, valg, målt: læs(NØGLE_MÅLT), auto: autoTil, måler: måling !== null, prøve });

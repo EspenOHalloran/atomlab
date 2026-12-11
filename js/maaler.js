@@ -5,7 +5,7 @@
 // Hentes kun med ?maal (main.js), så starten ikke bliver større. Hænger sig på verden (scene3d.js) udefra: et punkt
 // forrest i verden.opdateringer, en indpakning af komponist.render og renderer.render og af nogle få kald på
 // WebGL-konteksten (teksturer og shadere). Den virker også under pause, for billederne tegnes stadig.
-import { verden, LAV_KVALITET, tilpasStørrelse, kvalitetstrin, skærmLoft } from './scene3d.js';
+import { verden, LAV_KVALITET, tilpasStørrelse, kvalitetstrin, skærmLoft, gpuTilMåleren, gpuMsGennemsnit } from './scene3d.js';
 import { grafiktrin, grafikValg, TRIN_NAVN } from './grafiktrin.js';
 
 // Skærmens loft og berøring (målingen på Tab A11, 22. november 2026): Tablettens skærm går til ca. 90 billeder/s, mens
@@ -41,7 +41,6 @@ const total = { billeder: 0, tid: 0, ryk: 0, upload: 0, uploads: 0, shader: 0, s
 const shaderListe = []; // hvert shaderprogram: { navn, ms, t } (ms: den tid, der blev ventet på det)
 const kortListe = []; // hvert kort lagt i grafikkortet (over 2 ms): { navn, dt, forhånd, t }
 const hukommelse = { nu: 0, højst: 0, pr: new Map() }; // teksturerne i grafikkortet (skøn i byte), pr. tekstur pr. niveau
-let gpu = null; // måling af tiden på grafikkortet (kun hvis browseren kan: EXT_disjoint_timer_query_webgl2)
 
 // Det, der sker i det billede, der tegnes nu (nulstilles, når et nyt billede starter)
 let akt = nytBillede(0);
@@ -54,7 +53,12 @@ let sidsteHeap = 0;
 let iTegning = 0; // dybden af render-kald (komponisten kalder selv renderer.render)
 let iForhånd = false; // inde i renderer.initTexture
 
+// Skift af grafikken (trin, skarphed, kanter, skygger) står også i "Kopiér", selvom de ikke faldt sammen med et ryk
+// (før forsvandt fx "Grafik: bliver i Normal" i målingerne 11. december 2026)
+const skift = [];
+const SKIFT = /^(Grafik|Kvalitet|Kantudglatning|Skygge i krogene|Gåderne: kant|Skarphed|Stå på)/;
 function hændelse(tekst, t = nu()) {
+  if (SKIFT.test(tekst)) { skift.push({ t, tekst }); if (skift.length > 30) skift.shift(); }
   hændelser.push({ t, tekst });
   while (hændelser.length && nu() - hændelser[0].t > 5000) hændelser.shift();
 }
@@ -178,11 +182,9 @@ function hægtPå() {
     return link.call(gl, pr);
   };
 
-  // Tiden på grafikkortet (kun nogle browsere, fx Chrome på pc)
-  const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
-  if (ext) gpu = { gl, ext, venter: [], aktiv: null, sidste: [] };
-  // (grafiktrinnenes automatik i scene3d.js bruger målerens tal, for kun én måling kan være i gang ad gangen)
-  if (ext) globalThis.atomlabMålerGpuMs = () => gpu.sidste.at(-1) ?? null;
+  // Tiden på grafikkortet (kun nogle browsere, fx Chrome på pc): scene3d.js måler den om selve tegningen (før målte
+  // måleren selv fra ét billede til det næste, og så kom ventetiden på skærmen med, se docs/kode/grafiktrin.md)
+  gpuTilMåleren(true);
 }
 
 // Lægger noget i en af listerne (højst 200, de ældste smides ud)
@@ -276,38 +278,10 @@ function hægtHukommelsePå(gl) {
   });
 }
 
-function gpuStart() {
-  if (!gpu) return;
-  const { gl, ext } = gpu;
-  // Færdige målinger fra tidligere billeder
-  while (gpu.venter.length) {
-    const q = gpu.venter[0];
-    if (!gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) break;
-    gpu.venter.shift();
-    const forstyrret = gl.getParameter(ext.GPU_DISJOINT_EXT);
-    const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
-    gl.deleteQuery(q);
-    if (!forstyrret) {
-      gpu.sidste.push(ns / 1e6);
-      if (gpu.sidste.length > 60) gpu.sidste.shift();
-    }
-  }
-  if (gpu.aktiv || gpu.venter.length > 8) return;
-  gpu.aktiv = gl.createQuery();
-  gl.beginQuery(ext.TIME_ELAPSED_EXT, gpu.aktiv);
-}
-function gpuSlut() {
-  if (!gpu?.aktiv) return;
-  gpu.gl.endQuery(gpu.ext.TIME_ELAPSED_EXT);
-  gpu.venter.push(gpu.aktiv);
-  gpu.aktiv = null;
-}
-
 // Et nyt billede starter: det forrige gøres op
 function billedStart() {
   const t = nu();
   verden.renderer.info.reset(); // (kald og trekanter for hele billedet, se hægtPå)
-  gpuSlut(); // grafikkortets tid måles fra et billede starter til det næste
   if (forrigeStart && !skjult) gørOp(t);
   gørRykFærdige(t);
   skjult = false;
@@ -319,7 +293,6 @@ function billedStart() {
     if (sidsteHeap - heap > 4e6) hændelse(`oprydning i hukommelsen (−${tal((sidsteHeap - heap) / 1e6)} MB)`);
     sidsteHeap = heap;
   }
-  gpuStart();
 }
 
 function gørOp(t) {
@@ -417,7 +390,7 @@ function tallene() {
   const værst = billeder.reduce((m, b) => Math.max(m, b.interval), 0);
   const info = verden.renderer.info;
   const lærred = verden.renderer.domElement;
-  const gpuMs = gpu?.sidste.length ? gpu.sidste.reduce((s, x) => s + x, 0) / gpu.sidste.length : null;
+  const gpuMs = gpuMsGennemsnit();
   return {
     fps: sum ? (sidste.length * 1000) / sum : 0,
     prBillede: sidste.length ? sum / sidste.length : 0,
@@ -477,6 +450,7 @@ export function tekst() {
     `Kort lagt i grafikkortet: ${total.uploads} (${tal(total.upload)} ms i alt). Shaderprogrammer lavet: ${total.shadere} (${tal(total.shader)} ms i alt)`,
     `De dyreste shadere: ${dyreste(shaderListe, (p) => p.ms, (p) => `${p.navn} ${ms(p.ms)} ms (${ur(p.t)})`)}`,
     `De dyreste kort: ${dyreste(kortListe, (k) => k.dt, (k) => `${k.navn}${k.forhånd ? ' på forhånd' : ''} ${ms(k.dt)} ms (${ur(k.t)})`)}`,
+    `Skift af grafikken: ${skift.length ? skift.map((h) => `${ur(h.t)} ${h.tekst}`).join('; ') : '(ingen)'}`,
     '',
     `Ryk (de sidste ${Math.min(ryk.length, MAKS_RYK)}): klokken, længden, tid i opdater og tegn, og hvad der skete lige før`,
   ];
