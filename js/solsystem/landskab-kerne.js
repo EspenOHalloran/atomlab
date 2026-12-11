@@ -13,6 +13,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
+import { lavShadereFørst } from './shadere.js';
 
 export const ØJE = 1.7; // m over jorden (en voksen; rovernes kameraer sidder ca. 2 m oppe)
 
@@ -382,6 +383,11 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   const aoMat = new THREE.ShaderMaterial({ uniforms: aoU, vertexShader: SKYGGE_VERTEX, fragmentShader: AO_FRAGMENT, depthTest: false, depthWrite: false });
   const aoScene = new THREE.Scene();
   aoScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), aoMat));
+  // Shaderne, der regner skyggerne og AO, laves i baggrunden med det samme, mens kortene hentes (jeres målinger
+  // 11. december 2026: "bLag, uPx, uSolL" og "bLag, uPx, tH0" kostede 50-240 ms, første gang skyggerne blev regnet i
+  // kredsløb). Kun hvor browseren kan oversætte i baggrunden. Samme mål og scene som tegningen (et skyggekort).
+  if (skygger) lavShadereFørst(skyggeScene, () => true, { hovedtråd: false, mål: mål[0][0], scene: skyggeScene, kamera: skyggeKamera });
+  lavShadereFørst(aoScene, () => true, { hovedtråd: false, mål: aoMål[0], scene: aoScene, kamera: skyggeKamera });
   let aoKø = [];
   function regnAO() {
     const k = aoKø.pop();

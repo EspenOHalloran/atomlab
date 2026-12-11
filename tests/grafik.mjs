@@ -285,11 +285,17 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
         g.vurder({ gpuMs: 4, fps: 40, loft: 60, trin: 'hoej' }), // det hakker
         g.vurder({ gpuMs: 16, fps: 60, loft: 60, trin: 'hoej' }), // grafikkortet er tæt på loftet
         g.vurder({ gpuMs: 8, fps: 59, loft: 60, trin: 'hoej' }),
+        g.vurder({ gpuMs: 4.5, fps: 99, loft: 100, trin: 'normal' }), // RTX 4060 med loftet 100 (11. december 2026)
+        g.vurder({ gpuMs: 9.8, fps: 99, loft: 100, trin: 'normal' }), // (målerens gamle tal: ventetiden med)
+        g.vurder({ gpuMs: 9, fps: 99, loft: 100, trin: 'hoej', prøve: true }), // RTX i Høj: holder loftet
+        g.vurder({ gpuMs: 18, fps: 51, loft: 60, trin: 'hoej', prøve: true }), // Iris Xe i Høj: hakker
+        g.vurder({ gpuMs: 5, fps: 100, loft: 144, trin: 'hoej', prøve: true }), // 144: 100 er nok
       ],
     };
   });
   tjek('grafik: Automatisk starter i Tablet på touch (også når pc\'en målte Høj) og ellers i Normal eller det målte', regler.start.join() === 'tablet,normal,hoej,normal,hoej,tablet', regler.start.join());
-  tjek('grafik: Iris Xe (11 ms) bliver i Normal, 3 ms går til Høj, uden grafikkortets tid går den ikke op, Høj går ned, når det hakker', regler.vurder.map(String).join() === 'null,op,null,ned,ned,null', regler.vurder.join());
+  tjek('grafik: Iris Xe (11 ms) bliver i Normal, 3 ms går til Høj, uden grafikkortets tid går den ikke op, Høj går ned, når det hakker', regler.vurder.slice(0, 6).map(String).join() === 'null,op,null,ned,ned,null', regler.vurder.join());
+  tjek('grafik: RTX 4060 (4,5 ms af 10) prøver Høj og bliver, men ikke med ventetiden med (9,8 ms), Iris Xe falder i prøven, loftet 144 regnes som 100', regler.vurder.slice(6).map(String).join() === 'op,null,bliv,ned,bliv', regler.vurder.slice(6).join());
   // Kontakten i menuens hjælp
   await pc.click('#menuHjælpKnap');
   const knapper = await pc.$$eval('[data-grafik]', (k) => k.map((x) => [x.dataset.grafik, x.getAttribute('role'), x.getAttribute('aria-checked'), Math.round(x.getBoundingClientRect().height)]));
@@ -304,6 +310,34 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   tjek('grafik: Tablet på pc giver pixelRatio 1, FXAA og gløden i en fjerdedel, Normal som før (1 og SMAA)', tablet.pr === 1 && tablet.kanter === 'FXAA' && Math.abs(tablet.glød - tablet.lærred / 4) <= 1 && normal.pr === 1 && normal.kanter === 'SMAA' && Math.abs(normal.glød - normal.lærred / 2) <= 1, JSON.stringify({ tablet, normal }));
   await pc.click('[data-grafik="auto"]');
   tjek('grafik: Automatisk sletter valget og går til Normal', (await tilstand(pc)).gemt === null && (await tilstand(pc)).trin === 'normal');
+  // Automatikken med grafikkortets tid (testbrowseren har ikke uret, så billederne gives her): RTX 4060 og Iris Xe
+  const simuleret = await pc.evaluate(async () => {
+    const g = await import('/js/grafiktrin.js');
+    const billeder = (n, ms, gpuMs, loft) => { for (let i = 0; i < n; i++) g.vogtGrafik({ ms, gpuMs, loft, ro: false }); };
+    const ud = {};
+    g.autoGrafik(true, false);
+    localStorage.removeItem('atomlabGrafikMaalt');
+    g.maalGrafik();
+    billeder(350, 10, 4.5, 100); // Normal: 3,5 s med 4,5 ms af 10
+    ud.rtxOp = g.grafikTilstand();
+    billeder(350, 10.1, 9.2, 100); // Høj prøves: 99 billeder/s
+    ud.rtxProeve = g.grafikTilstand();
+    localStorage.removeItem('atomlabGrafikMaalt');
+    g.vælgGrafik('normal'); g.vælgGrafik('auto'); // (tilbage til Normal, som en anden pc)
+    g.maalGrafik();
+    billeder(200, 16.7, 12, 60); // Iris Xe: 12 ms af 16,7
+    ud.iris = g.grafikTilstand();
+    g.maalGrafik();
+    billeder(200, 16.7, 9, 60); // en Iris Xe, der lige når op: prøven i Høj hakker (51 billeder/s)
+    ud.irisOp = g.grafikTilstand().trin;
+    billeder(200, 19.6, 18, 60);
+    ud.irisNed = g.grafikTilstand();
+    g.autoGrafik(false);
+    localStorage.removeItem('atomlabGrafikMaalt');
+    g.vælgGrafik('auto');
+    return ud;
+  });
+  tjek('grafik: automatikken går til Høj på RTX 4060 (prøven holder, huskes), Iris Xe bliver i Normal, og en prøve, der hakker, går ned og huskes', simuleret.rtxOp.trin === 'hoej' && simuleret.rtxOp.prøve && simuleret.rtxProeve.trin === 'hoej' && !simuleret.rtxProeve.prøve && simuleret.rtxProeve.målt === 'hoej' && simuleret.iris.trin === 'normal' && simuleret.irisOp === 'hoej' && simuleret.irisNed.trin === 'normal' && simuleret.irisNed.målt === 'normal', JSON.stringify(simuleret));
   await pc.context().close();
   // Automatikken: Pc'en målte Høj sidst, men testbrowseren hakker (under 45 billeder/s), så den går ned og husker det
   const auto = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();

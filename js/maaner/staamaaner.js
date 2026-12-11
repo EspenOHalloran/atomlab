@@ -107,7 +107,7 @@ export default {
     let grafikMålt = false; // grafiktrinnet er målt (eller skulle ikke måles) i dette besøg
     const gemt = {};
     const bjælke = lavHentebjælke();
-    const skarpVagt = lavSkarphedVagt(); // skarpheden efter behov på touch, mens man står (som Stå på Mars)
+    const skarpVagt = lavSkarphedVagt({ navn: 'Stå på månerne' }); // skarpheden efter behov på touch, mens man står (som Stå på Mars)
 
     // ---------- Månen: kloden og landskabet i stedets retninger ----------
     // Alt, der hører til én måne, sættes i sætMåne og fjernes i fjernMåne (rejsen mellem månerne)
@@ -561,6 +561,7 @@ export default {
       landetT = -1;
       tiden('pause');
       skærm.classList.add('maane-flyver');
+      skarpVagt.forud(); // (hjalp den lave skarphed før, bruges den også under flyvningen ned)
       fase(TEKST_M.sted(ST.navn), TEKST_M.flyver);
       flyv(vejNedFor({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.ned : FLYV_TID.ned, { færdig: påIsen });
     }
@@ -690,6 +691,7 @@ export default {
       if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'kant' || !land || flyvning) return;
       tilstand = 'gåNed';
       skarpVagt.slip();
+      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.nedTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: strandPunkt(), b0: nuBlik(), b1: strandBlik() }), STRAND_TID, { færdig: () => { påStrand(); færdig?.(); } });
@@ -699,6 +701,7 @@ export default {
       klumpen?.nulstil();
       tilstand = 'gåOp';
       skarpVagt.slip();
+      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.opTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: new THREE.Vector3(0, ØJE_KM, 0), b0: nuBlik(), b1: startBlik() }), STRAND_TID, { færdig: () => { påIsen(); landetT = 3; færdig?.(); } });
@@ -789,7 +792,7 @@ export default {
       lukFærdig();
       skarpVagt.slip();
       ventLand = false;
-      fase(MÅNER[nyId].navn, REJSE[nyId]);
+      fase(MÅNER[nyId].navn, REJSE[nyId], null, { skift: true }); // (det, der venter om den forrige måne, glemmes)
       rejse = { fase: ROLIG ? 'mørk' : 'væk', t: 0, D0: kamM.distanceTo(midt), dir: kamM.clone().sub(midt).normalize(), ny: nyId, færdig };
       orbit.enabled = false;
       if (ROLIG) { tæppe.style.transition = `opacity ${REJSE_TID.ton}s ease`; tæppe.style.opacity = '1'; }

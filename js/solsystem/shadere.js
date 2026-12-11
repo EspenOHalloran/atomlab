@@ -15,8 +15,11 @@ import { verden, TEST_HURTIG } from '../scene3d.js';
 // mål: et andet mål at tegne i end scenens (fx Gådernes sorte hul, der tegnes i et lag for sig).
 // alle: også det, der er skjult lige nu (fx regnen, fontænerne og isklumpen i Stå på månerne, som ellers lavede deres
 // shadere, første gang de blev vist: 25-66 ms i jeres målinger 7.-8. december 2026). Gøres synligt kun under compile.
-export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true, færdig = () => {}, mål, alle = false } = {}) {
-  const { renderer, komponist, kamera, scene } = verden;
+// scene, kamera: en anden scene og et andet kamera end verdens (fx skyggernes regnescene i landskab-kerne.js, hvor
+// verdens lys ellers ville give en anden udgave af shaderen).
+export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true, færdig = () => {}, mål, alle = false, scene: sc, kamera: ka } = {}) {
+  const { renderer, komponist } = verden;
+  const kamera = ka ?? verden.kamera, scene = sc ?? verden.scene;
   const baggrund = renderer.extensions.has('KHR_parallel_shader_compile');
   if (!baggrund && !hovedtråd) { færdig(); return; }
   const før = renderer.getRenderTarget();

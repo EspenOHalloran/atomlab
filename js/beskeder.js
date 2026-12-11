@@ -16,6 +16,7 @@
 //   hvorfor: et id i data/hvorfor.js eller { spørgsmål, svar }. Så slutter underteksten med "Hvorfor?",
 //   som åbner forklaringen (underteksten selv er kort, se docs/plan-lag.md).
 //   iTur: true = vises også under en tur, false = aldrig under en tur (ellers afgør visUndertekst det).
+//   skift: true = noget nyt begynder (fx en ny måne): teksten vises med det samme, og det, der venter, glemmes.
 
 import { lyd } from './lyd.js';
 import { visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
@@ -221,8 +222,14 @@ function visUndertekst(b) {
     venter = b;
     return;
   }
-  const straks = b.fast || b.type === 'advarsel' || b.trin || (TEST && !køITest);
-  if (b.trin) ventende.length = 0; // et nyt trin: det, der ventede, hører til det gamle
+  // En fase fortæller, hvordan det står til lige nu (fx "Du flyver ned mod Europa"), så den nyeste vinder (rettet
+  // 11. december 2026, jeres fund: teksterne ved landingen på månerne kom for sent, stod i kø og handlede om den forrige
+  // måne): En ny fase skubber de faser ud, der venter. Er den et svar på et tryk (inden for SVAR_TID), eller er den et
+  // skift (skift: true, fx rejsen til en ny måne), vises den med det samme, og ved et skift glemmes alt, der venter.
+  const nyFase = b.type === 'fase' && (b.skift || performance.now() - sidsteHandling <= SVAR_TID);
+  const straks = b.fast || b.type === 'advarsel' || b.trin || nyFase || (TEST && !køITest);
+  if (b.trin || b.skift) ventende.length = 0; // et nyt trin eller skift: det, der ventede, hører til det gamle
+  if (b.type === 'fase') for (let i = ventende.length - 1; i >= 0; i--) if (ventende[i].type === 'fase') ventende.splice(i, 1);
   if (!straks && (ventende.length || (undertekst && restLæst() > 0))) {
     ventende.push(b);
     if (ventende.length > KØ_MAKS) ventende.shift();

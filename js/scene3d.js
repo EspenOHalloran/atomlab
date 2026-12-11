@@ -107,6 +107,7 @@ export function lavVerden(lærred) {
   // Grafiktrinnet skifter (kontakten i hjælpen eller automatikken): skarphed, kanter og glød med det samme. Resten
   // (skygger, net og partikler) følger, næste gang en del bygges.
   vedTrinskift(() => {
+    grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000; // (lærredet får en ny størrelse: de første billeder tæller ikke)
     brugSkarphed();
     skiftKanter(basis() ? 'FXAA' : 'SMAA');
   });
@@ -360,13 +361,16 @@ export function vælgKvalitet(tilladt, id = null) {
 }
 let grafikRo = 0;
 
-// Grafikkortets tid pr. billede (til grafiktrinnenes automatik på pc, js/grafiktrin.js): EXT_disjoint_timer_query_webgl2
-// (fx Chrome på pc). Måles kun, mens automatikken bruger det. Med ?maal måler måleren selv (kun én måling ad gangen
-// kan være i gang), og så bruges dens tal.
-const gpu = { ext: undefined, venter: [], sidst: null };
+// Grafikkortets tid pr. billede (til grafiktrinnenes automatik på pc, js/grafiktrin.js, og måleren ?maal):
+// EXT_disjoint_timer_query_webgl2 (fx Chrome og Edge på pc) om komponist.render, så kun tegningen tælles. Måles kun, mens
+// automatikken eller måleren bruger det. Før (til 11. december 2026) målte måleren selv fra ét billede til det næste, så
+// ventetiden på skærmen kom med (RTX 4060 med loftet 100: altid ca. 10 ms), og automatikken brugte dens tal med ?maal.
+const gpu = { ext: undefined, venter: [], sidst: null, sidste: [], måler: false };
+export function gpuTilMåleren(til) { gpu.måler = til; } // (måleren beder om tiden)
+// Gennemsnittet af de sidste (op til 60) målinger, eller null (til måleren)
+export const gpuMsGennemsnit = () => (gpu.sidste.length ? gpu.sidste.reduce((s, x) => s + x, 0) / gpu.sidste.length : null);
 function gpuStart() {
-  if (!vilHaveGpu()) { gpu.sidst = null; return false; }
-  if (globalThis.atomlabMålerGpuMs) return false;
+  if (!vilHaveGpu() && !gpu.måler) { gpu.sidst = null; gpu.sidste.length = 0; return false; }
   const gl = verden.renderer.getContext();
   if (gpu.ext === undefined) gpu.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
   if (!gpu.ext) return false;
@@ -375,6 +379,7 @@ function gpuStart() {
     const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
     gl.deleteQuery(q);
     gpu.sidst = gl.getParameter(gpu.ext.GPU_DISJOINT_EXT) ? null : ns / 1e6;
+    if (gpu.sidst !== null) { gpu.sidste.push(gpu.sidst); if (gpu.sidste.length > 60) gpu.sidste.shift(); }
   }
   if (gpu.venter.length > 6) return false;
   const q = gl.createQuery();
@@ -385,7 +390,7 @@ function gpuStart() {
 function gpuSlut() {
   verden.renderer.getContext().endQuery(gpu.ext.TIME_ELAPSED_EXT);
 }
-const gpuSidst = () => (globalThis.atomlabMålerGpuMs ? globalThis.atomlabMålerGpuMs() : gpu.sidst);
+const gpuSidst = () => gpu.sidst;
 
 // Kun til testene: slår den automatiske måling til eller fra
 export function autoTrin(til) { trinAuto = LAV_KVALITET && til; faldet.clear(); trin.låst = false; nulstilTrinMåling(); }

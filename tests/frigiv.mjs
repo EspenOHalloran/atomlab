@@ -57,15 +57,17 @@ const vagt = await fm(() => {
   const t = [];
   v.beslut(80, 90, 1.5); t.push(v.test().tilstand); // fint: ingen ændring
   v.beslut(20, 90, 1.5); t.push(v.test().tilstand); // for langsomt: skarphed 1
-  v.beslut(30, 90); t.push(v.test().tilstand); // 50 % hurtigere: den bliver
+  v.beslut(30, 90); t.push(v.test().tilstand, v.test().husket); // 50 % hurtigere: den bliver og huskes
   v.slip(); t.push(v.test().tilstand);
+  v.start(); t.push(v.test().tilstand); // næste landing: den lave skarphed med det samme (11. december 2026)
+  v.slip(); v.glemHusket();
   v.beslut(20, 90, 1.5); v.beslut(21, 90); t.push(v.test().tilstand, v.test().hjalpIkke); // hjalp ikke: tilbage
   v.slip(); v.beslut(20, 90, 1.5); t.push(v.test().tilstand); // prøver ikke igen
   v.slip(); v.glemHjalpIkke();
   return t;
 });
-tjek('skarpheden efter behov: ned ved for få billeder/s, bliver, når det hjælper, og tilbage (og ikke igen), når det ikke gør',
-  JSON.stringify(vagt) === JSON.stringify(['måler', 'prøver', 'lav', 'måler', 'slut', true, 'slut']), JSON.stringify(vagt));
+tjek('skarpheden efter behov: ned ved for få billeder/s, bliver og huskes til næste landing, når det hjælper, og tilbage (og ikke igen), når det ikke gør',
+  JSON.stringify(vagt) === JSON.stringify(['måler', 'prøver', 'lav', true, 'måler', 'lav', 'slut', true, 'slut']), JSON.stringify(vagt));
 // Det mindste tal, mens man letter: Landskabets billeder frigives med det samme, men Mars' egne kort lægges i grafikkortet
 // igen et par billeder efter, så efter få sekunder er tallet det samme som før (testbrowserens kort er små). Ét tal i et
 // tilfældigt øjeblik afhang af, hvor hurtigt billederne kom (fejlede, da Kosmos og Solsystemet lavede shadere på forhånd).

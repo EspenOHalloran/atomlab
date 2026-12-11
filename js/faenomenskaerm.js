@@ -691,8 +691,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
   // Den bliver stående, til den næste fase kommer. trin = [nr, ialt] viser prikker. titel = null fjerner den.
   // Har fænomenet trin i bjælken (trin()), kan man trykke på prikkerne og gå til et trin.
   let faseNu = null; // { titel, tekst, trin, klikbar } den fase, der står nu
-  // log: true gemmer underteksten i loggen 🔔 (ellers gemmes faser ikke, fx på turen ned på Venus)
-  function visFase(titel, tekst = '', trin = null, { log = false } = {}) {
+  // log: true gemmer underteksten i loggen 🔔 (ellers gemmes faser ikke, fx på turen ned på Venus). skift: true = noget nyt
+  // begynder (fx en ny måne): teksten kommer med det samme, og det, der venter i køen, glemmes (js/beskeder.js).
+  function visFase(titel, tekst = '', trin = null, { log = false, skift = false } = {}) {
     if (!titel) {
       faseNu = null;
       skjulUndertekst('fase');
@@ -702,7 +703,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     const klikbar = Boolean(t && trin && trin[1] === t.ialt);
     faseNu = { titel, tekst, trin, klikbar };
     const vedTrin = klikbar ? (nr) => brugTrin((x) => x.gå(nr - 1)) : null;
-    visBesked({ titel, tekst, type: 'fase', varighed: 0, trin, vedTrin, log });
+    visBesked({ titel, tekst, type: 'fase', varighed: 0, trin, vedTrin, log, skift });
   }
 
   // Kameraet: retning (hvorfra vi kigger), radius (hvor stort det, vi skal se, er) og mål (midten).
