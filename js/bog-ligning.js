@@ -15,8 +15,8 @@
 //   Efter det sidste led: L.ligning.slut (tiden: uret fra turen med turens farter, energien: E = mc² med tre masser,
 //          tyngden: John Wheelers korte udgave). titel og tekst kan være funktioner af det valgte. Har slut et
 //          regnestykke (jeres ønske 8. december 2026), bliver den store ligning selv til regnestykket, trin for trin
-//          (js/bog-regnestykke.js): ca. 1,2 s pr. trin af sig selv, "Næste trin ›" ét ad gangen, med ROLIG alle trin på
-//          én gang. "Sæt tallene ind ›" springer direkte dertil.
+//          (js/bog-regnestykke.js): ca. 2,5 s pr. trin af sig selv (svaret står 4 s), "‹ Forrige trin" og "Næste trin ›"
+//          ét ad gangen, "↻ Se det igen" forfra, med ROLIG alle trin på én gang. "Sæt tallene ind ›" springer direkte dertil.
 //   Regn selv med formel (formelStart, trin[i].formel og formelSvar): Tallene står inde i formlen og skifter med samme
 //          bevægelse og farver, når barnet trykker. Kun trinet, man er ved, står i listen, og det forrige resultat (res)
 //          står under formlen.
