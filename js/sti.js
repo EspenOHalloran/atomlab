@@ -63,9 +63,3 @@ export function trinLinje(t) {
   if (!t || !(t.ialt > 1)) return '';
   return `${t.ord ?? 'Trin'} ${t.nr + 1} af ${t.ialt}${t.navn ? `: ${t.navn}` : ''}`;
 }
-
-// Kun til tests: det, stien siger nu
-export function læsSti(skærm) {
-  const h2 = document.querySelector(`#${skærm} .topbjælke h2`);
-  return { vej: h2?.querySelector('.sti-vej')?.textContent ?? h2?.textContent ?? '', linje: h2?.querySelector('.sti-linje')?.textContent ?? '' };
-}
