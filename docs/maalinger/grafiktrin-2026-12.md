@@ -79,7 +79,28 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Forslag:** Læg 8k-kortene op i stykker (eller som ImageBitmap i en worker / i flere bidder over flere billeder), så de 300 ms-ryk forsvinder. Kan tages med i "Jorden tæt på", som alligevel rører teksturerne.
 - Iris Xe og Tab A11 er ikke målt igen endnu.
 
-## Måling 3: Jorden tæt på i testbrowseren (11. december 2026, spor Måner)
+## Måling 3: Tab A11 efter Grafiktrin 2 (11. december 2026 kl. 21:20, jeres måling)
+*Chrome 158, Mali-G615 MC2, 1280×800 (devicePixelRatio 1,5), lærred 1280×800 (pixelRatio 1), Tablet (Automatisk), undertrin Basis. Europa (to gange), Enceladus og sandsynligvis Titan.*
+
+- **Trinet er rigtigt:** Automatisk → Tablet. Skarpheden faldt én gang (21.19.01 på Europa: 1,5 → 1, 39 → 60 billeder/s) og skulle ikke falde igen på Enceladus. Rettelsen fra #669 virker.
+- **Samlet:** gennemsnit 68 billeder/s (loft 60-90), median 11 ms, men 95 % under 32 ms, 99 % under 38 ms og **53 ryk over 50 ms** på 130 s. Teksturer højst 117 MB (grænsen er ca. 150 MB).
+- **Rykkene, efter årsag:**
+  1. **Shadere på Mali ved landingen:** 269 ms, 183 ms, 136 ms og 133 ms (`tF0, tS0, tA0` = skyggernes/AO's regneshadere, og `farveLys…`). På pc koster de under 0,1 ms; på tabletten laves de ikke i baggrunden, men i ét stræk. **"0 shadere ved landingen" holder ikke på tabletten.**
+  2. **Kortene:** europa-4k.jpg 111-120 ms, enceladus-4k.jpg 131 ms (samme rettelse som 8k på pc: læg dem op i bidder).
+  3. **Skyggerne regnes igen, når Solen flytter sig** ("grove"): klynger af ryk på 51-77 ms (21.19.09-12 og 21.19.46-47), og mange "ingen kendt årsag" omkring dem.
+  4. **Undertrinnet vipper:** 21.18.27 Basis → Høj, 21.18.30 Høj → Basis (3 s senere), med en klynge af ryk på 51-67 ms imens.
+- **Forslag:** (a) lav skyggernes/AO's regneshadere på tabletten, før man vælger månen (eller del dem op), (b) læg 4k/8k-kortene op i bidder, (c) regn de grove skygger i mindre bidder eller sjældnere på Tablet, (d) lad Basis/Høj-undertrinnet ikke prøve Høj på "Stå på månerne" på tabletten.
+
+## Måling 4: Iris Xe efter Grafiktrin 2 (11. december 2026 kl. 21:34, jeres måling)
+*Chrome 159, Intel Iris Xe, 1536×864 (devicePixelRatio 1,25), lærred 1920×1080, Automatisk. Europa, Enceladus og Titan.*
+
+- **Trinet er rigtigt:** 21.32.20 "Grafik: bliver i Normal (60 billeder/s, loft 60, grafikkortet 12,0 ms)". Ingen prøve på Høj, intet vip.
+- **Normal:** 60 billeder/s (loft 60), median 17 ms, 95 % under 17 ms, 99 % under 23 ms, grafikkortet 12-13 ms af 16,7 ms. 0,51 mio. trekanter, teksturer højst 232 MB.
+- **Luft:** kun ca. 3-4 ms i Normal. "Jorden tæt på" må derfor lægge meget lidt oven i Normal (det meste skal være Høj).
+- **Ryk (13 over 50 ms):** igen kortene, og værre end på RTX'en: europa-8k.jpg 475 ms, enceladus-8k.jpg 410 ms, jupiter-4k.jpg 194 ms, saturn-4k.jpg 114 ms (ved valget af månen). Shaderne koster højst 58 ms samlet (fire på én gang ved Enceladus), ellers 0-15 ms.
+- **Iris Xe med Høj valgt selv (21:37):** lærred 2304×1296, 0,97 mio. trekanter, teksturer højst 412 MB. Gennemsnit 55 billeder/s, median 17 ms, men 95 % under 29 ms og 99 % under 37 ms, 17 ryk. Vagten skiftede SMAA → FXAA ved 40 billeder/s. **Konklusion:** Høj er for tungt til Iris Xe; Automatisk → Normal er rigtigt. Kortene giver de samme ryk (europa-8k 472 ms, enceladus-8k 460 ms), og "skyggerne regnes" giver 157-191 ms.
+
+## Måling 5: Jorden tæt på i testbrowseren (11. december 2026, spor Måner)
 *Målt af sessionen med `tests/vaerktoejer/maal-grafiktrin.mjs` (stående på hver måne, 40 billeder efter 4 s, 1280 × 800) i testbrowseren uden grafikkort (SwiftShader), `main` og grenen skiftevis og uden andet kørende. **Tallene er ikke et grafikkorts:** Software-grafikken gør opslag i teksturer (især anisotrop filtrering) meget dyrere i forhold til regning end et rigtigt grafikkort, og den gamle kode regnede meget (støj), mens den nye slår op i en flise. Brug dem til at sammenligne, og jeres måling på de tre maskiner til at afgøre det (guiden i Ikke afprøvet).*
 
 | ms pr. billede | Europa | Enceladus | Titan |

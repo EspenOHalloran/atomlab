@@ -9,7 +9,7 @@
 // Grafiktrinnet (efterTrin, læst når shaderen bygges): Tablet én størrelse, ingen skygger i det små, ingen anisotropi og
 // flisen i 512 (det gamle, tegnede i shaderen er slået fra, så det ikke bliver tungere), Normal to størrelser, 2 skridt
 // mod Solen og anisotropi 2, Høj to størrelser, 8 + 4 skridt, anisotropi 8 og forskydningen (målingerne i
-// docs/maalinger/grafiktrin-2026-12.md, måling 3).
+// docs/maalinger/grafiktrin-2026-12.md, måling 5).
 // Det er tegnet af os, ikke målt: Ingen rumsonde har set Europa eller Enceladus tættere på end nogle meter pr. punkt.
 // Titans småsten er tegnet efter Huygens' billede (det står i "Ærligt talt").
 

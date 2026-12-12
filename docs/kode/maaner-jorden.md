@@ -34,7 +34,7 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 | Blokke i 3D | ingen (heller ikke klumperne i shaderen) | Europa 900, Enceladus 500, Titan 1.200 | 1.800, 1.000, 2.400 |
 | Blokkenes skyggekort | – | 2048, ét opslag (2 × 2) | 4096, fem opslag |
 
-Tablet er gjort lettere end før fra samme sted: Én flise i 512 uden anisotropi erstatter det tegnede med støj tæt på (Europas krystaller og revner var to løkker med 9 celler pr. pixel, og klumperne fire celler). Målingerne står i [maalinger/grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md) (måling 3).
+Tablet er gjort lettere end før fra samme sted: Én flise i 512 uden anisotropi erstatter det tegnede med støj tæt på (Europas krystaller og revner var to løkker med 9 celler pr. pixel, og klumperne fire celler). Målingerne står i [maalinger/grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md) (måling 5).
 
 ## Kortene i grafikkortet (rykket)
 Månens kort (`europa-8k.jpg`, `enceladus-8k.jpg`) i `staamaaner.js` og planetens kort (`jupiter-4k.jpg`, `saturn-4k.jpg`) i `isverden.js` hentes nu med `vendt: true`: Et vendt ImageBitmap pakkes ud uden for hovedtråden, og kortkøen (`js/solsystem/kortkoe.js`) lægger det i grafikkortet i strimler, ét stykke pr. billede. Før var de et `<img>` i ét stykke (RTX 4060: ca. 300 ms og 80-90 ms). Testbrowseren (`tests/vaerktoejer/maal-kort-op.mjs`): det længste kald fra 431 til 9 ms (europa-8k) og fra 496 til 11 ms (enceladus-8k).
