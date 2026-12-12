@@ -16,7 +16,8 @@
 | Liv | `opdaterPanel()` i `liv.js` | "Liv › Stigen" (niveauets `knap`, ellers panelets titel, fx "Kopien") |
 | Begyndelsen | `visStyring()` i `begyndelsen.js` | "Begyndelsen › RNA'et" (scenens knap) |
 | Ild | `visIldSti()` i `ild.js` (efter `vælgScene` og i `stop`) | "Ild", "Ild › Atomerne" og "Ild › Knaldgas" ("Ild" går til bordet). Knaldgassens egen sti i `knaldgas.js` er fjernet |
-| Gåderne | `visGåde` og `visOversigt` i `gaader.js` | "Gåderne › Antistof" (`g.navn`, "Gåderne" går til skinnen som "‹ Alle gåder") |
-| Opdagelserne | `åbnBog` og `visHylde` i `opdagelser.js` | "Opdagelserne › Einstein" (`b.kort`, "Opdagelserne" går til hylden). Siden står i bladringen ("Side 2 af 6") |
+| Gåderne | `visGåde` og `visOversigt` i `gaader.js` | "Gåderne › Antistof" (`g.navn`, "Gåderne" går til skinnen. Kortets "‹ Alle gåder" er væk, A2 12. december 2026) |
+| Opdagelserne | `åbnBog` og `visHylde` i `opdagelser.js` | "Opdagelserne › Einstein" (`b.kort`, "Opdagelserne" går til hylden, også under turen, hvor bladringen er væk). Siden står i bladringen ("Side 2 af 6"). "‹ Hylden" er væk (A2, 12. december 2026) |
+| Det periodiske system | `visSystemSti()` i `system.js` (i `visDetalje`, `lukDetalje` og `startSystem`) | "Det periodiske system › Hydrogen" (grundstoffets navn), når et kort er åbent. "Det periodiske system" lukker kortet som Esc og telefonens tilbage-knap (`lukDetalje`). Kortets "‹ Tilbage" (`#systemLuk`) er væk (A2, 12. december 2026). Uden kort står kun delens navn, og "Opdaget: … af 118" er skjult, mens kortet er åbent (`har-sti`) |
 
-Værkstedet, Det periodiske system, Stjerneovnen, Reaktoren (del-knapperne står i toplinjen), Batteriet og Ordbogen har ét sted og bruger ikke modulet. **En ny del med flere steder** kalder `visSti` dér, hvor stedet skifter (tjekliste D).
+Værkstedet, Stjerneovnen, Reaktoren (del-knapperne står i toplinjen), Batteriet og Ordbogen har ét sted og bruger ikke modulet. **En ny del med flere steder** kalder `visSti` dér, hvor stedet skifter (tjekliste D).
