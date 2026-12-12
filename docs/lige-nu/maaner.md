@@ -6,18 +6,19 @@
 
 ## Planen (et go før hvert trin)
 1. ✓ **Drejebogen** ([drejebog-maaner.md](../drejebog-maaner.md), 20. november 2026), **"Under isen"** (M2-M3), **flyveturen gennem fontænen** (M4) og **"Land med Huygens"** (M5a-b), alle lavet 20.-21. november 2026.
-2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d", og "fortælling, ui/ux og 3d skal være i top"). ✓ **Drejebogen** (lavet 6. december 2026, Opus xhigh, [drejebog-maaner-landing.md](../drejebog-maaner-landing.md)): én tur i 6 trin på Europa (Conamara Chaos), Enceladus (Damascus Sulcus) og ved Titans sø Ligeia Mare (Vid Flumina). Byggetrinene (et go pr. trin): ✓ **L1** kernen og isen på Europa (xhigh, 6. december 2026), ✓ **L2** landingen og Europa-turen (xhigh, 6.-7. december 2026), ✓ **L3** Enceladus (xhigh, 7. december 2026), ✓ **L4** Titan (max, 7.-8. december 2026), **L5** eftersyn og ydelse (xhigh, Opus i stedet for Fable).
+2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), **L5** eftersyn og ydelse (xhigh, Opus i stedet for Fable).
 
 ## Senest lavet
 **11. december 2026: Jorden tæt på (Europa, Enceladus og Titan) og Højs løft** (Opus xhigh, [prompten](../prompt-grafik-hoej.md) session 2, status **prøve**, koden i [kode/maaner-jorden.md](../kode/maaner-jorden.md)).
-- **Detaljerne i de første 0-50 m:** en flise pr. måne (lavet med støj i `lav_detalje.py`: kantet, revnet is, fin sne, sand og småsten) i to størrelser, med skygger i det små i lavt sollys og mørkere krogene. **Blokke og sten i 3D** (isblokke på Europa, blokke under sne på Enceladus, rundede sten på 4-15 cm ved Titans kant og strand) med deres eget skyggekort fra Solen. Tablet har en let udgave (én flise i 512, ingen blokke i 3D).
+- **Detaljerne i de første 0-50 m:** en flise pr. måne (lavet med støj: revnet is, fin sne, sand og småsten) i to størrelser med skygger i det små, og **blokke og sten i 3D** med deres eget skyggekort. Tablet har en let udgave (én flise i 512, ingen blokke).
 - **Europas sted** er flyttet 42 m mod øst (før landede man på klintens kant i skygge, valgt af sessionen, kan ændres af jer). **"Ærligt talt"** siger, at det tæt på er tegnet (faktatjekket).
-- **Lagskiftet ved Enceladus** (jeres fund 11. december): Landskabet sprang frem, når flyvningen startede, for kredsløbet ligger under grænsen på 900 km. Nu ligner det kloden, når det slås til, og detaljerne toner frem (test: `skiftPrøve`).
+- **Lagskiftet ved Enceladus** (jeres fund): Kredsløbet ligger under grænsen på 900 km, så landskabet sprang frem ved flyvningens start. Nu ligner det kloden, når det slås til (test: `skiftPrøve`).
 - **Højs løft:** skyggekort i 4096 i alle fire lag, fontænekorn, sne og regn ×1,5. **Rykket fra 8k-kortene** (ca. 300 ms på RTX 4060) er væk: kortene lægges i grafikkortet i strimler.
 - Før det: Rettelsen af hullet i Enceladus 10. december 2026, nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
 - **Jeres måling** af Jorden tæt på (RTX 4060, Iris Xe og Tab A11, guiden i [Ikke afprøvet](../ikke-afproevet.md)).
+- **Tab A11's ryk (måling 3 i [grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md)), ikke taget i Jorden tæt på:** (1) skyggernes og AO's regneshadere (`tF0, tS0, tA0`) laves på Mali ved landingen (136-269 ms), (3) de grove skygger, når Solen flytter sig, i mindre bidder på Tablet (klynger af 51-77 ms), og (4) undertrinnet Basis/Høj, der vipper. (2) kortene i strimler er lavet.
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17. Fra L2's og L4's wow-runder er klintens skygge over den nederste halvdel (Europa) og plateauets sten, der lignede kratere (Titan), løst med Jorden tæt på.
 - **Til L5 (fra L2's wow-runde, 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (og ca. 48 km oppe ses en bue, hvor lagene går fra skarpt til blødt), og skyggerne er kantede set ovenfra (glattere siden 7. december 2026).
 - **Til L5 (fra L4's wow-runde, 8. december 2026):** den nære skråning til højre ved kanten (lys og glat) og væggenes tekstur tæt på (lidt "pelset"). Laves lagene om, skal `STED_TITAN` rettes.
