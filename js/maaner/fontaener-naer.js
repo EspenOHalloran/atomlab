@@ -27,8 +27,8 @@ import { lokalt } from '../data/maaner/staamaaner.js';
 
 const GRAD = Math.PI / 180;
 // Antal korn (drejebogens afsnit 11: højst ca. 12.000 punkter på tablet i alt)
-// Efter grafiktrinnet, når fontænerne bygges (Høj: dobbelt så mange)
-export const ANTAL = () => (TEST_HURTIG ? { korn: 600, sne: 300 } : efterTrin({ korn: 2500, sne: 1000 }, { korn: 6000, sne: 3000 }, { korn: 12000, sne: 6000 }));
+// Efter grafiktrinnet, når fontænerne bygges (Høj: tre gange så mange som Normal, Højs løft 11. december 2026)
+export const ANTAL = () => (TEST_HURTIG ? { korn: 600, sne: 300 } : efterTrin({ korn: 2500, sne: 1000 }, { korn: 6000, sne: 3000 }, { korn: 18000, sne: 9000 }));
 const MAKS_PX = LAV_KVALITET ? 2.2 : 2.8; // kornene er små gnister på skærmen
 
 // Fælles GLSL: lyset på et punkt i fontænerne (fremadspredning, skyggen i revnen og Enceladus' skygge)

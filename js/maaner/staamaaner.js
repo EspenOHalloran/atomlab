@@ -58,6 +58,12 @@ const GRAD = Math.PI / 180;
 const HIMMEL = 250; // enheder: så langt væk må det synlige af månen højst være (kuplen står 500 ude, planeten 300)
 const LANDSKAB_FRA = 900; // km: under denne højde vises landskabet over kloden
 const LANDSKAB_FRA_TITAN = 60; // km: (højere oppe skjuler disen det helt: under 5 % af lyset fra jorden når op)
+// Hvor meget landskabet ser ud som kloden under flyvningen fra og til kredsløb (1 = helt): over ca. 800 km og i
+// begyndelsen af flyvningen (t under ca. 0,2), så det ikke springer frem, når det slås til. Enceladus' kredsløb ligger
+// under LANDSKAB_FRA (ca. 690 km), og skiftet sås, når flyvningen startede (brugerens fund 11. december 2026).
+const KLODE_VÆGT = { fra: 250, til: 800, t0: 0.03, t1: 0.22 };
+const glatTrin = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const klodeVægt = (h, t) => Math.max(glatTrin(h, KLODE_VÆGT.fra, KLODE_VÆGT.til), 1 - glatTrin(t, KLODE_VÆGT.t0, KLODE_VÆGT.t1));
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
 const KORT_KVALITET = () => (TEST_HURTIG ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes)
@@ -173,13 +179,15 @@ export default {
       måne.add(klode.gruppe);
       bjælke.vent(`Henter ${MÅ.navn} …`, () => aktiv);
       if (id === 'titan') kortHentet = true; // (Titan: jorden ses ikke gennem disen fra rummet, så kloden har intet kort)
+      // (vendt: pakket ud uden for hovedtråden og lagt i grafikkortet i strimler, ét stykke pr. billede, js/solsystem/kortkoe.js.
+      // Som et <img> i ét stykke gav 8k-kortet et ryk på ca. 300 ms på en RTX 4060 og 400-750 ms på Iris Xe, 11. december 2026)
       else hentM(`${id}-${KORT_KVALITET()}.jpg`, (t) => {
         if (!nu()) return;
         klode.sætKort(t);
         land?.klodeKort?.(t, klode.kortSrgb, klode.tilMåne); // (overgangen ved landskabets kant, isverden.js)
         kortHentet = true;
         if (!land) bjælke.vent(`Henter isen på ${MÅ.navn} …`, () => aktiv);
-      }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; } });
+      }, { farve: false, kanaler: 1, anisotropi: Math.min(8, verden.renderer.capabilities.getMaxAnisotropy()), fejl: () => { kortHentet = true; }, vendt: true });
       fetch(new URL(`maaner-landskab/${ST.json}`, MAPPE)).then((s) => s.json()).then((d) => {
         if (!nu()) return;
         data = d;
@@ -519,8 +527,8 @@ export default {
     // Med "reducer bevægelse" (ROLIG) er flyvningen en toning (drejebogens afsnit 6): Tæppet toner ind, kameraet står
     // stille imens, hopper så til målet, og tæppet toner ud igen.
     const TON = 0.3;
-    function flyv(pose, T, { op = false, færdig } = {}) {
-      const f = { pose, t: op ? 1 : 0, T: ROLIG ? 1e9 : T, op, færdig, rolig: ROLIG };
+    function flyv(pose, T, { op = false, færdig, kredsløb = false } = {}) {
+      const f = { pose, t: op ? 1 : 0, T: ROLIG ? 1e9 : T, op, færdig, rolig: ROLIG, kredsløb };
       flyvning = f;
       if (ROLIG) {
         tæppe.style.transition = `opacity ${TON}s ease`;
@@ -543,7 +551,12 @@ export default {
       kamQ.copy(qNy);
       k = skalaVed(Math.max(højdeNu, ØJE_KM));
       off.copy(kamM);
-      if (land) land.gruppe.visible = klar && højdeNu < (id === 'titan' ? LANDSKAB_FRA_TITAN : LANDSKAB_FRA);
+      if (land) {
+        land.gruppe.visible = klar && højdeNu < (id === 'titan' ? LANDSKAB_FRA_TITAN : LANDSKAB_FRA);
+        // Fra og til kredsløb ser landskabet ud som kloden, når det slås til, og får sine detaljer i løbet af de første ca.
+        // 20 % af flyvningen eller under 800 km (rettelsen 12. december 2026, KLODE_VÆGT). Op igen omvendt.
+        land.klodeVægt?.(f.kredsløb ? klodeVægt(højdeNu, f.t) : 0);
+      }
       anvend();
       if ((f.op && f.t <= 0) || (!f.op && f.t >= 1)) {
         flyvning = null;
@@ -563,7 +576,7 @@ export default {
       skærm.classList.add('maane-flyver');
       skarpVagt.forud(); // (hjalp den lave skarphed før, bruges den også under flyvningen ned)
       fase(TEKST_M.sted(ST.navn), TEKST_M.flyver);
-      flyv(vejNedFor({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.ned : FLYV_TID.ned, { færdig: påIsen });
+      flyv(vejNedFor({ fra: kamM.clone(), ret: kamQ.clone(), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.ned : FLYV_TID.ned, { færdig: påIsen, kredsløb: true });
     }
     function trykRing() {
       if (tilstand !== 'kredsløb') return;
@@ -583,7 +596,7 @@ export default {
       kamera.up.copy(Y);
       kamera.near = 0.0003;
       kamera.updateProjectionMatrix();
-      if (land) land.gruppe.visible = true;
+      if (land) { land.gruppe.visible = true; land.klodeVægt?.(0); }
       landetT = 0;
       skarpVagt.start();
       fase(TEKST_M.sted(ST.navn), TEKST_M.stå);
@@ -609,7 +622,7 @@ export default {
       // Vejen ned fra kredsløb, kørt baglæns (kompas og vinkel er blikket nu)
       const fraOrb = midt.clone().addScaledVector(retningKredsløb, afstandKredsløb());
       const mOrb = new THREE.Matrix4().lookAt(fraOrb, midt, Y);
-      flyv(vejNedFor({ fra: fraOrb, ret: new THREE.Quaternion().setFromRotationMatrix(mOrb), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.op : FLYV_TID.op, { op: true, færdig: () => {
+      flyv(vejNedFor({ fra: fraOrb, ret: new THREE.Quaternion().setFromRotationMatrix(mOrb), kompas, vinkel }), id === 'titan' ? FLYV_TID_TITAN.op : FLYV_TID.op, { op: true, kredsløb: true, færdig: () => {
         tilKredsløb();
         færdig?.();
       } });
@@ -1561,7 +1574,9 @@ export default {
           if (!land || !klode) return null;
           const r = verden.renderer, gl = r.getContext();
           kamera.updateMatrixWorld();
+          land.udenSkygger?.(true); // (ellers er dyb skygge på isen lige så mørk som hullet)
           r.render(verden.scene, kamera);
+          land.udenSkygger?.(false);
           const rk = klode.kappe * 0.9 * RK, px = new Uint8Array(4), v = new THREE.Vector3(), n = new THREE.Vector3(), tilKam = new THREE.Vector3();
           const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
           let mørkest = 255, antal = 0;
@@ -1581,6 +1596,46 @@ export default {
             antal++;
           }
           return { mørkest, antal, landskab: land.gruppe.visible, kappe: !land.gruppe.visible };
+        },
+        // Skiftet mellem kloden og landskabet (rettelsen 12. december 2026): tegner billedet to gange, med kloden (kappen)
+        // og med landskabet, som det ser ud nu (vægt: en anden klodevægt end den nuværende), og giver den gennemsnitlige og
+        // største forskel (0-255) i et gitter over stedet (de punkter, der vender mod kameraet og er i billedet)
+        skiftPrøve: (vægt, billeder = false) => {
+          if (!land || !klode) return null;
+          const r = verden.renderer, gl = r.getContext();
+          const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+          const rk = klode.kappe * 0.6 * RK, px = new Uint8Array(4), v = new THREE.Vector3(), n = new THREE.Vector3(), tilKam = new THREE.Vector3();
+          const punkter = [];
+          kamera.updateMatrixWorld();
+          for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+            const ø = (i / 4) * rk, s2 = (j / 4) * rk, d2 = ø * ø + s2 * s2;
+            if (d2 > rk * rk) continue;
+            const fald = RK - Math.sqrt(RK * RK - d2);
+            v.set(ø, -fald, s2);
+            n.set(ø, RK - fald, s2).normalize();
+            land.gruppe.localToWorld(v);
+            n.transformDirection(land.gruppe.matrixWorld);
+            if (n.dot(tilKam.copy(kamera.position).sub(v)) <= 0) continue;
+            v.project(kamera);
+            if (Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95 || v.z > 1) continue;
+            punkter.push([Math.round((v.x * 0.5 + 0.5) * W), Math.round((v.y * 0.5 + 0.5) * H)]);
+          }
+          const læs = () => punkter.map(([x, y]) => { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return [px[0], px[1], px[2]]; });
+          const før = land.gruppe.visible;
+          klode.ring(0.05, 0, 0); // (uden den gule ring, som kun tegnes på kloden; næste billede sætter den igen)
+          land.gruppe.visible = false; klode.visKappe(true);
+          r.render(verden.scene, kamera);
+          const a = læs();
+          const billedeA = billeder ? r.domElement.toDataURL() : null;
+          land.gruppe.visible = true; klode.visKappe(false);
+          if (vægt !== undefined) land.klodeVægt?.(vægt);
+          r.render(verden.scene, kamera);
+          const b = læs();
+          const billedeB = billeder ? r.domElement.toDataURL() : null;
+          land.gruppe.visible = før; klode.visKappe(!før);
+          let sum = 0, maks = 0;
+          a.forEach((p, k) => { const d = (Math.abs(p[0] - b[k][0]) + Math.abs(p[1] - b[k][1]) + Math.abs(p[2] - b[k][2])) / 3; sum += d; maks = Math.max(maks, d); });
+          return { forskel: punkter.length ? sum / punkter.length : 0, maks, antal: punkter.length, km: højdeNu, ...(billeder ? { billedeA, billedeB } : {}) };
         },
         // Stil flyvningen ned på et bestemt sted (0-1) og hold den dér (til billeder af nedstigningen)
         flyvTil: (s) => { if (tilstand === 'kredsløb') land1(); if (flyvning) { flyvning.t = s; flyvning.T = 1e9; } },

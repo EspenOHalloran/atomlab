@@ -165,6 +165,14 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('himlen: kl. 6,6, Solen ca. 9° oppe i øst, Jupiter (kortet hentet) ca. 3,7° oppe mod vest og 12,2° bred og næsten fuld', Math.abs(l.klokke - ST.klokke) < 1e-6 && Math.abs(l.solHøjde - 8.9) < 1 && Math.abs(l.solKompas - 91.4) < 3 && l.jupiterKort
     && Math.abs(l.jupiterHøjde - 3.7) < 0.3 && Math.abs(l.jupiterKompas - 269.4) < 1 && Math.abs(l.jupiterBredde - 12.2) < 0.1 && l.fase > 0.95 && l.solSynlig === 1, JSON.stringify(l));
   await side.screenshot({ path: `${UD}/staa-europa.png` });
+  // Jorden tæt på (11. december 2026): detaljerne er hentet, blokkene ligger om stedet med deres skyggekort, og månens
+  // kort er pakket ud som et ImageBitmap (så kortkøen lægger det i grafikkortet i strimler, ikke i ét ryk)
+  const nær = await side.evaluate(async () => {
+    const { lager } = await import('/js/solsystem/hent.js');
+    const kort = [...lager].find(([n]) => /^europa-\d+k\.jpg$/.test(n));
+    return { navn: kort?.[0], bitmap: kort ? kort[1].tekstur?.image instanceof ImageBitmap : null };
+  });
+  tjek('jorden tæt på (Europa): detaljerne hentet, blokkene lagt om stedet med skyggekortet regnet, og månens kort som ImageBitmap', l.detalje === 1 && l.blokke?.antal > 50 && l.blokke.regnet && nær.bitmap === true, JSON.stringify({ d: l.detalje, b: l.blokke, nær }));
 
   // Knapperne: "↑ Op i kredsløb", "🧩 Puslespillet" og "🌑 Solen bag Jupiter" i bjælken, klokken og "Navne" i Indstillinger
   const knapper = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -231,7 +239,14 @@ if (!process.argv.includes('--uden-browser')) {
   // Hullet i kloden under landskabet (rettelsen 10. december 2026: på telefonen sås et sort felt over Damascus Sulcus ca.
   // 400 km oppe, for landskabets stykker blev sorteret fra, når kameraet ikke stod over stedet). Flyvningen ned stilles
   // på nogle steder, og pixlerne over hullet må ikke være sorte. Bagefter landes der, og man flyver op i kredsløb igen.
-  const hulIFaldet = async (navn) => {
+  // Og skiftet mellem kloden og landskabet (rettelsen 12. december 2026, brugerens fund: på Enceladus sprang landskabet
+  // frem, når flyvningen startede, for kredsløbet ligger under grænsen på 900 km): Lige når landskabet slås til, ser det
+  // ud som kloden (sSkift: Europa ca. 2.000 km oppe, Enceladus ved flyvningens start).
+  const hulIFaldet = async (navn, sSkift) => {
+    await f((t, s) => t.flyvTil(s), sSkift);
+    await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const skift = await f((t) => ({ med: t.skiftPrøve(), uden: t.skiftPrøve(0) }));
+    tjek(`skiftet mod ${navn}: lige når landskabet slås til, ligner det kloden (intet synligt spring)`, skift.med.antal >= 5 && skift.med.maks < 16 && skift.med.forskel < 2.5 && skift.uden.maks > skift.med.maks * 1.5, JSON.stringify(skift));
     const prøver = [];
     for (const s of [0.05, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]) {
       await f((t, s) => t.flyvTil(s), s);
@@ -245,7 +260,7 @@ if (!process.argv.includes('--uden-browser')) {
     await f((t) => t.hop());
     await vent((t) => t.tilstand() === 'kredsløb');
   };
-  await hulIFaldet('Europa');
+  await hulIFaldet('Europa', 0.22);
 
   // ---------- Enceladus i laboratoriet (L3) ----------
   // Rejsen: "Enceladus" i bjælken, kameraet trækker sig væk, tæppet toner ind, og Enceladus hentes. Bagefter står man i
@@ -258,7 +273,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('rejsen til Enceladus: kameraet trækker sig væk, og bagefter står man i kredsløb om Enceladus med ringen, og panelet har Enceladus\' side', rejse === 'væk' && ek.s.ring && ek.r[2] >= 56 && !ek.s.landskab && ek.k.afstand < 2000
     && eside.kort.includes('tigerstriberne') && eside.tal.includes('Saturn på himlen') && eside.emner.length === 4, JSON.stringify([rejse, ek, eside.kort, eside.tal]));
   await side.screenshot({ path: `${UD}/staa-enceladus-kredsloeb.png` });
-  await hulIFaldet('Enceladus');
+  await hulIFaldet('Enceladus', 0);
   // Landingen på kanten af revnen: Saturn (29,3° bred, ca. 15,5° oppe mod 337°) med ringene, Solen ca. 23° oppe mod
   // nordøst, fontænerne og sneen ses, og Saturns midte står i hullet
   await f((t) => t.land1());
@@ -269,6 +284,7 @@ if (!process.argv.includes('--uden-browser')) {
     && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
     && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
   await side.screenshot({ path: `${UD}/staa-enceladus.png` });
+  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
   // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
   // Indstillinger
   const eknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -334,6 +350,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('Titan: på kanten i 1,7 m (ca. 300 m over havet), Solen ca. 26° oppe mod vest, ingen skyggekort (kun AO), og Saturn er ikke med', tl.sted === 'kant' && Math.abs(tl.k.højde - 1.7) < 0.05 && tl.l.måne === 'titan' && Math.abs(tl.l.højde - 300) < 30
     && Math.abs(tl.l.solHøjde - 25.6) < 0.6 && Math.abs(tl.l.solKompas - 278) < 2 && tl.l.ao === 1 && !tl.l.ringe && tl.k.glød === false && !tl.s.modJupiter, JSON.stringify(tl));
   await side.screenshot({ path: `${UD}/staa-titan.png` });
+  tjek('jorden tæt på (Titan): detaljerne hentet og småstenene lagt ved kanten og stranden (den bløde skygge under dem regnet)', tl.l.detalje === 1 && tl.l.blokke?.antal > 30 && tl.l.blokke.regnet, JSON.stringify({ d: tl.l.detalje, b: tl.l.blokke }));
   const tknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
   const tstyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
   // (ingen tekst to gange: KNAP_TITAN flettes oven i KNAP, og en nøgle med samme navn gav engang to "↑ Op på kanten")

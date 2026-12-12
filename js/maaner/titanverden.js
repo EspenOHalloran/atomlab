@@ -18,13 +18,16 @@ import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne } from '../solsystem/landskab-kerne.js';
+import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
+import { lavBlokke } from './blokke.js';
 import { døgnPå, solRetning, solBredde, månenAf } from '../data/maaner/staamaaner.js';
 import { DIS, REGN } from '../data/maaner/titan.js';
 
 export { ØJE };
 // Efter grafiktrinnet, når Titan bygges (10. december 2026): kysten spejlet i søen (Normal og Høj) og regndråberne
+// (Høj: tre gange så mange som Normal, Højs løft 11. december 2026)
 const SPEJL = () => !TEST_HURTIG && efterTrin(false, true);
-const REGN_ANTAL = () => (TEST_HURTIG ? 300 : efterTrin(1000, 3200, 6400));
+const REGN_ANTAL = () => (TEST_HURTIG ? 300 : efterTrin(1000, 3200, 9600));
 
 // ---------- Disen (fælles GLSL) ----------
 // Afstande og højder i km. op: lodret op ved kameraet (verden). Farverne fra Huygens (lineære, som kuplen i nedtur.js):
@@ -189,9 +192,42 @@ const NET_EKSTRA = /* glsl */ `
     vHoej = h;
     if (h < uHav) { p.y = uHav - uH0 - krum; vRel = p; vN = vec3(0.0, 1.0, 0.0); }`;
 
-function fragment() {
+// Jordens farve og lyset fra disen (også stenene i js/maaner/blokke.js)
+const JORD_GLSL = /* glsl */ `
+  // Jordens farve ved lysstyrken rel (1 = middel): mørk, brun og orange som på Huygens' billede (lineært)
+  vec3 jordFarve(float rel) {
+    return mix(vec3(0.105, 0.056, 0.026), vec3(0.15, 0.092, 0.05), smoothstep(0.8, 1.5, rel)) * rel;
+  }
+  // Lyset fra disen på en flade med normalen n (en skyet himmel: mest oppefra og lidt mere fra Solens side)
+  float himmelLys(vec3 n, float ao) {
+    vec3 solSide = normalize(uSol + vec3(0.0, 1.3, 0.0));
+    return dagslys(vec3(0.0, 1.0, 0.0)) * uLys * ao * (0.62 * (0.55 + 0.45 * n.y) + 0.42 * max(dot(n, solSide), 0.0));
+  }`;
+// Småstenene (js/maaner/blokke.js): lysere end sandet som på Huygens' billede, mørkere forneden (lyset kommer fra
+// himlen), lyset og tågen som på jorden
+const BLOK_HOVED_TITAN = /* glsl */ `
+  ${LUFT_GLSL}
+  ${LAG_GLSL}
+  uniform sampler2D tA0;
+  uniform float uAO, uKamH, uH0;
+  uniform vec2 uSted;
+  uniform vec3 uOpKam;
+  ${JORD_GLSL}`;
+const BLOK_LYS_TITAN = /* glsl */ `
+  vec3 blokLys(vec3 n, vec3 p, vec3 V, float sk, vec3 farve) {
+    vec2 u0 = lagUV(bH0, uSted + vec2(p.x, -p.z));
+    float ao = uAO > 0.0 ? texture2D(tA0, u0).r : 1.0;
+    ao = mix(1.0, ao * ao, uAO) * (0.45 + 0.55 * smoothstep(-0.4, 0.7, n.y));
+    vec3 ud = jordFarve(1.5 * farve.x) * himmelLys(n, ao);
+    float T = exp(-disVej(uKamH, (p.y + uH0) / 1000.0, length(uKam - p) / 1000.0));
+    return ud * T + disLys(-V, uOpKam, uKamH) * (1.0 - T);
+  }`;
+
+function fragment(blokGlsl = '') {
+  const dTrin = detaljeTrin('titan');
   return /* glsl */ `
   ${SPEJL() ? '#define SPEJL' : ''}
+  ${detaljeHoved('titan', dTrin)}
   ${LUFT_GLSL}
   uniform sampler2D tF0, tF1, tF2, tF3;   // jordens lysstyrke (grå, 0,5 = middel)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (AO)
@@ -212,6 +248,8 @@ function fragment() {
   varying float vHoej;
   ${LAG_GLSL}
   ${LAG_LÆS_GLSL}
+  ${detaljeFragment(dTrin)}
+  ${blokGlsl}
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   vec4 hash4(vec2 p) {
     return fract(sin(vec4(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)), dot(p, vec2(97.3, 53.1)))) * 43758.5453);
@@ -221,15 +259,7 @@ function fragment() {
     vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
   }
-  // Jordens farve ved lysstyrken rel (1 = middel): mørk, brun og orange som på Huygens' billede (lineært)
-  vec3 jordFarve(float rel) {
-    return mix(vec3(0.105, 0.056, 0.026), vec3(0.15, 0.092, 0.05), smoothstep(0.8, 1.5, rel)) * rel;
-  }
-  // Lyset fra disen på en flade med normalen n (en skyet himmel: mest oppefra og lidt mere fra Solens side)
-  float himmelLys(vec3 n, float ao) {
-    vec3 solSide = normalize(uSol + vec3(0.0, 1.3, 0.0));
-    return dagslys(vec3(0.0, 1.0, 0.0)) * uLys * ao * (0.62 * (0.55 + 0.45 * n.y) + 0.42 * max(dot(n, solSide), 0.0));
-  }
+  ${JORD_GLSL}
   // Ringe på søen fra plask og regn: hældningen af overfladen (x og z)
   vec2 ringe(vec2 xz) {
     vec2 g = vec2(0.0);
@@ -271,6 +301,11 @@ function fragment() {
     vec3 V = normalize(uKam - vRel);   // mod kameraet
     vec3 dir = -V;                     // fra kameraet mod punktet
     float L = length(uKam - vRel) / 1000.0;
+    #ifdef DETALJE
+    // Detaljerne tæt på (js/maaner/detalje.js, Jorden tæt på, 11. december 2026): sand og småsten fra flisen i to
+    // størrelser (ikke i søen)
+    detaljer(en, fod, L * 1000.0, uSol, uNaer * step(vDyb, 0.0));
+    #endif
     vec3 ud;
     if (vDyb > 0.0) {
       // ---------- Søen ----------
@@ -342,6 +377,16 @@ function fragment() {
       }
       // Sten tæt på (som på Huygens' billede: runde, 4-15 cm, lysere end sandet), og sandets korn
       float stenSk = 1.0;
+      #ifdef DETALJE
+      // Flisens småsten (de høje dele) er lysere end sandet, som på Huygens' billede, og jorden er mørkere i krogene
+      // mellem dem (lyset kommer fra hele himlen). De største sten (5-15 cm) står i 3D (js/maaner/blokke.js).
+      n = normalize(n + vec3(-dG.x, 0.0, dG.y));
+      rel *= 1.0 + 0.22 * smoothstep(0.2, 0.6, dB) * dW;
+      stenSk = mix(1.0, dAO, 0.85);
+      #ifdef BLOKKE
+      stenSk *= blokSkygge(vRel, 0.0); // (en blød skygge under og om stenene i 3D)
+      #endif
+      #else
       if (uNaer > 0.5 && fod < 0.05) {
         // (flest i pletter, så jorden ikke er et jævnt mønster)
         float plet = smoothstep(0.35, 0.75, stoej(en * 0.21) * 0.7 + stoej(en * 0.9 + 3.0) * 0.3);
@@ -367,6 +412,7 @@ function fragment() {
         float korn = stoej(en * 41.0) * 0.6 + stoej(en * 130.0) * 0.4;
         rel *= mix(1.0, 0.86 + 0.28 * korn, naer);
       }
+      #endif
       // Våd jord lige over væsken: mørkere og lidt blank
       // (svagere langt væk, hvor en pixel er over ca. 0,3 m, og nettets trekanter gjorde kanten takket)
       float vaad = (1.0 - smoothstep(0.15, 1.1, vHoej - uHav)) * mix(1.0, 0.5, smoothstep(0.3, 2.0, fod));
@@ -439,14 +485,20 @@ export function lavTitanverden({ renderer, data, hent, st }) {
     ...kerne.u, ...lu,
     uNaer: { value: 1 }, uHav: { value: data.hav ?? 0 }, uKamH: kamH, uOpKam: opKam, uTid: { value: 0 },
     uPlask: { value: new THREE.Vector4(0, 0, 0, 0) }, uRegn: { value: 0 },
+    tDetalje: { value: null }, uDetalje: { value: 0 },
   };
+  // Småstenene i 3D (js/maaner/blokke.js, Normal og Høj), ved kanten og ved stranden
+  const blokke = lavBlokke({ renderer, m: 'titan', u, R, hoved: BLOK_HOVED_TITAN, lys: BLOK_LYS_TITAN, slut: '#include <tonemapping_fragment>\n#include <colorspace_fragment>' });
+  Object.assign(u, blokke.uniforms);
   const mat = new THREE.ShaderMaterial({
     uniforms: u,
-    vertexShader: netVertex({ R, hoved: NET_HOVED, ekstra: NET_EKSTRA }),
-    fragmentShader: fragment(),
+    // (forskydningen tæt på før søen lægges fladt)
+    vertexShader: netVertex({ R, hoved: NET_HOVED + detaljeHoved('titan') + DETALJE_VERTEX_HOVED, ekstra: DETALJE_VERTEX + NET_EKSTRA }),
+    fragmentShader: fragment(blokke.glsl),
   });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
+  gruppe.add(blokke.gruppe);
 
   // Himlen
   const hu = { ...lu, uKamH: kamH, uOpKam: opKam };
@@ -513,8 +565,10 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       u.uSted.value.set(st.øst ?? 0, st.nord ?? 0);
       lag.forEach((L, k) => sætLag(k, { ...L, px: TEST_HURTIG ? 256 : L.px }));
       for (const [n, t] of Object.entries(ny)) if (t && u[n]) u[n].value = t;
+      u.uDetalje.value = u.tDetalje.value ? 1 : 0;
       kerne.hentet.h0 = ny.h0Billede;
       u.uH0.value = højdeVedSted();
+      blokke.læg(kerne.hentet.h0, kerne.lagData[0], [[st.øst ?? 0, st.nord ?? 0], [data.strand?.øst ?? 0, data.strand?.nord ?? 0]], u.uH0.value);
       klar = true;
       opdaterHimmel();
       kerne.nytSted();
@@ -529,6 +583,9 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       }, { farve: false, kanaler: 2, rundt: false, fejl: ét, vendt: true });
       hent(`maaner-landskab/${fotoNavn(L.foto)}`, (t) => { ny[`tF${k}`] = t; ét(); }, { farve: false, kanaler: 1, anisotropi, rundt: false, fejl: ét, vendt: true });
     });
+    // Detaljerne tæt på (js/maaner/detalje.js): en flise, der gentages i begge retninger (vendt: uden at gange alfa ind)
+    mangler++;
+    hent(detaljeFil('titan'), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi: Math.min(DETALJE_TRIN().aniso, renderer.capabilities.getMaxAnisotropy()), rundt: 'begge', fejl: ét, vendt: true });
     ét();
   }
 
@@ -586,6 +643,9 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       ru.uKam.value.copy(kamera.position);
       ru.uPx.value = renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) * kamera.zoom;
       kerne.opdater(kamM);
+      // Stenene kun tæt på jorden (under ca. 400 m over kanten), og den bløde skygge under dem følger kameraet
+      blokke.gruppe.visible = kamM.position.y < 0.4;
+      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position);
     },
     // Lagene af dis under faldet (0-1)
     set dislag(s) { du.uStyrke.value = s; dislag.visible = s > 0.002; },
@@ -604,13 +664,16 @@ export function lavTitanverden({ renderer, data, hent, st }) {
         måne: MÅ.id, planet: 'saturn', ringe: false,
         klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.ao, ao: k.ao, regner: kerne.venterAO(),
         solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
-        solSynlig: 1, fase: 0, kamH: højdeKm, regn: u.uRegn.value, dislag: du.uStyrke.value, spejl: SPEJL(),
+        solSynlig: 1, fase: 0, kamH: højdeKm, regn: u.uRegn.value, dislag: du.uStyrke.value, spejl: SPEJL(), blokke: blokke.test(), detalje: u.uDetalje.value,
       };
     },
     frigiv() {
       hentId++;
       klar = false;
       kerne.frigiv();
+      u.tDetalje.value = null;
+      u.uDetalje.value = 0;
+      blokke.frigiv();
     },
     stop() {
       mat.dispose();
@@ -620,6 +683,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       dislagMat.dispose();
       regnGeo.dispose();
       regnMat.dispose();
+      blokke.stop();
       kerne.stop();
     },
   };

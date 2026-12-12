@@ -40,6 +40,7 @@
 | `skærmPunkt(øst, nord, h)` | Et punkt (m fra lagenes midte, h km over havet) på skærmen |
 | `land()` | Som isverdenen, og `kamH` (kameraets højde over havet, km), `regn`, `dislag` og `spejl` |
 
-## Til grafikindstillingen "Høj" (senere, en egen session)
+## Til grafikindstillingen "Høj"
+*Jorden tæt på (11. december 2026) har givet Titan sand og småsten i en flise, rundede sten i 3D ved kanten og stranden, forskydning tæt på i Høj og regn ×1,5 i Høj ([maaner-jorden.md](maaner-jorden.md)). Det følgende står tilbage.*
 Titan er bygget, så den kan skrues op uden at blive bygget om: `SPEJL` (spejlingen af kysten, kun på pc: 20 skridt, ×1,5, 4 halveringer), nettet (`lavKerne({ net })`, på tablet 640 × 640), regnens dråber (3.200 / 1.000 / 300), dislagene (17 lag, 3 lag støj) og AO's opløsning. Tab A11 er ikke målt ved Titan endnu (L5, [ikke-afproevet.md](../ikke-afproevet.md)).
 

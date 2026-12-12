@@ -220,8 +220,10 @@ export function lavStykker(retninger, ringe, maks) {
 // ud går nettet (m). hMaks(): den højeste højde i landskabet (m), så strålen mod Solen kan stoppe. net: [retninger,
 // ringe] (standard som Mars). skyggeStr: skyggekortenes størrelse pr. lag. kant: skyggekortene som afstand til kanten
 // (se skyggeFragment, månerne). skygger: false regner ingen skyggekort, kun AO (Titan, L4: lyset er diffust).
+// rød: skyggekortene har kun én kanal (R8, en fjerdedel af hukommelsen, overfladen læser kun .r). strimmel: pixel pr.
+// billede, når skyggerne regnes i strimler (standard som Mars). Mars bruger ingen af dem.
 // Giver uniforms (u) til overfladens materiale og det, der skal til for at lægge lag, regne skygger og tegne nettet.
-export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true }) {
+export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true, rød = false, strimmel = null }) {
   const [retninger, ringe] = net ?? (TEST_HURTIG ? [256, 300] : LAV_KVALITET ? [640, 640] : [1024, 900]);
   const stykker = lavStykker(retninger, ringe, maks);
   const tom = new THREE.DataTexture(new Uint8Array([128, 0, 0, 255]), 1, 1);
@@ -348,10 +350,10 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
 
   // ---------- Skyggekortene ----------
   const str = !skygger ? [1, 1, 1, 1] : skyggeStr ?? (TEST_HURTIG ? [256, 256, 256, 256] : LAV_KVALITET ? [1024, 512, 1024, 512] : [1024, 1024, 1024, 1024]);
-  const lavMål = (n) => new THREE.WebGLRenderTarget(n, n, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false });
+  const lavMål = (n, r1 = false) => new THREE.WebGLRenderTarget(n, n, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false, ...(r1 ? { format: THREE.RedFormat } : {}) });
   // To kort pr. lag (G1 trin 3, del 3): Skyggerne regnes i det ene, mens det andet vises, og de byttes, når laget er
   // regnet færdigt (i strimler, se regnTrin).
-  const lavPar = (n) => [lavMål(n), lavMål(n)];
+  const lavPar = (n) => [lavMål(n, rød), lavMål(n, rød)];
   const mål = str.map(lavPar);
   // Grove skygger på tablet (G1 trin 3, forslag H): Mens Solen flytter sig (dagen går, skyderen eller "Solnedgang"),
   // regnes skyggerne igen hele tiden. Det kostede ca. en tredjedel ekstra pr. billede, når Solen står lavt. På tablet
@@ -365,7 +367,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   // STRIMMEL pixel pr. billede, og laget skiftes ind, når alle strimlerne er regnet. Skyggerne er de samme, men følger
   // Solen i små trin (en runde med alle fire lag tager ca. 20 billeder med de grove skygger på tablet, 80 med de
   // skarpe og 16 på pc).
-  const STRIMMEL = TEST_HURTIG ? 128 * 128 : LAV_KVALITET ? 128 * 256 : 512 * 512;
+  const STRIMMEL = strimmel ?? (TEST_HURTIG ? 128 * 128 : LAV_KVALITET ? 128 * 256 : 512 * 512);
   const su = { bLag: { value: new THREE.Vector4() }, uPx: { value: 1 }, uSolL: { value: new THREE.Vector3() }, uHMaks: { value: 2000 } };
   for (let k = 0; k < 4; k++) Object.assign(su, { [`tH${k}`]: u[`tH${k}`], [`bH${k}`]: u[`bH${k}`], [`rH${k}`]: u[`rH${k}`] });
   su.pxH = u.pxH;

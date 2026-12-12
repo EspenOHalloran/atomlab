@@ -48,15 +48,17 @@ export const SOL_DEKLINATION = EUROPA.deklination;
 // Stederne. måne: id i MÅNER. bredde og længde: grader (planetocentrisk, Positive East) for midten af lagene. øst og
 // nord: hvor man står (m fra midten). blik: kompas (grader fra nord mod øst), man kigger i fra start, vinkel: grader over
 // vandret. klokke: månens klokke fra start. json: lagene (billeder/solsystem/lav_isverden.py og lav_enceladus.py).
-// Europa: på kanten af en flage med en klint på ca. 35 m mod vest, kl. 6,6: Solen ca. 9° oppe i øst, så klinten kaster en
-// lang skygge mod Jupiter.
+// Europa: på toppen af en flage ca. 40 m øst for en klint på ca. 35 m mod vest, kl. 6,6: Solen ca. 9° oppe i øst, så
+// klinten kaster en lang skygge mod Jupiter. (Jorden tæt på, 11. december 2026: Før stod man på selve kanten, hvor jorden
+// hælder mod vest, og så lå de første 30 m i skygge. 42 m mod øst og 8 m mod nord står man i solen, og ca. 70 % af jorden
+// 2-20 m foran er belyst, regnet i lagene med Solen 8,9° oppe. Laves lagene om, så tjek det igen.)
 // Enceladus (L3): på den sydlige vold af Damascus Sulcus, lige ved kanten og ca. 5 km fra revnens ende mod Saturn
 // (billeder/solsystem/lav_enceladus.py). Saturn står ca. 16° oppe mod nordnordvest (kompas 337°) lige over revnens anden
 // kant. Kl. 10 står Solen ca. 23° oppe mod nordøst (kompas 32°), ca. 52° til højre for Saturn og på tværs af revnen
 // (revnen løber mod 112° og 292°): Revnens fjerne væg ligger i dyb skygge, fontænerne foran den står i modlys, og Saturn
 // er en segl (ca. 20 % oplyst). Kl. 16,25 (første forsøg) skinnede Solen langs revnen, så væggene ikke fik skygger.
 export const STEDER = {
-  europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -446, nord: 140, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
+  europa: { id: 'europa', måne: 'europa', navn: 'Conamara Chaos', bredde: 8.9157, længde: 86.1342, øst: -404, nord: 148, blik: 262, vinkel: -3, klokke: 6.6, json: 'europa.json' },
   enceladus: { id: 'enceladus', måne: 'enceladus', navn: 'Damascus Sulcus', bredde: -73.1627, længde: 21.9212, øst: 0, nord: 0, blik: 350, vinkel: 2, klokke: 10, json: 'enceladus.json' },
   // Titan (L4): kanten af kløften Vid Flumina ved havet Ligeia Mare (js/data/maaner/titan.js)
   titan: STED_TITAN,
@@ -181,6 +183,10 @@ export const PUSLE = {
 };
 
 // ---------- Teksterne ----------
+// Jorden tæt på (11. december 2026, /faktatjek): Galileos skarpeste billede af Europa ca. 6 m pr. punkt (NASA PIA01180,
+// 16. december 1997), salt på overfladen (Trumbo m.fl. 2019, Science Advances: NaCl i kaosterræn, og sulfater fra
+// Galileo), Cassinis skarpeste af Enceladus ca. 4 m pr. punkt med isblokke på 10-100 m (NASA PIA06252, 14. juli 2005),
+// og sneen fra fontænerne ligger på jorden om sydpolen (Schenk m.fl. 2011, EPSC-DPS: ca. 100 m tykke lag ét sted).
 // Faktatjekket 6. december 2026 (L1) mod drejebogens afsnit 15 og fakta-maaner-liv.md: havet ("nok", målt indirekte med
 // magnetfeltet), flagerne (NASA PIA00591: "nogle store som en by", "måske vand eller blød is"), bunden rotation, Jupiter
 // 12,2° og ca. 23 fuldmåner (regnet), Solen 25 gange svagere (NASA), ca. 5,2 gange så langt fra Solen (NSSDC), næsten
@@ -237,7 +243,7 @@ export const SIDE = {
   videre: [gå('solsystem:underisen', 'Under isen: havet under Europa'), gå('solsystem:jupiter:europa', 'Se Europa fra rummet')],
   nørd: `<p><b>Himlen:</b> Solen, Jupiter og stjernerne står, hvor de ville stå set fra Conamara (ca. 9° N og 86° Ø på Europa). Jupiters midte står ca. 4° over horisonten mod vest, og Jupiter er 12,2° bred (Jupiters radius 71.492 km og Europas afstand 671.100 km).</p><p><b>Solen bag Jupiter:</b> Klokken på Europa er delt i 24 lige store dele af et døgn, som varer 3,55 af vores døgn. Solen flytter sig ca. 4,2° i timen. Hver eftermiddag glider den ind bag Jupiter ca. 10° over horisonten, og Europa står i Jupiters skygge, til Solen er gået ned. ${handling(KNAP.formørkelse)}</p><p><b>Europas skygge:</b> Lige før solopgang står Solen bag Europa, og Jupiter er fuld. Så kan man se Europas egen skygge som en lille sort prik på Jupiter.</p><p><b>Flagerne:</b> Nogle af flagerne i Conamara er store som en by. Forskerne tror, at isen brækkede op og flyttede sig, fordi der var vand eller blød is lige under, måske kun ca. 3 km nede.</p>`,
   billeder: '<p>Isen er Galileos billeder af Conamara fra 1997 (12ESCHAOS_01 fra 16. december og E6ESBRTPLN01 fra 20. februar) i USGS\' mosaikker (Bland 2021), og længere væk og fra rummet Europas kort fra Voyager og Galileo. Puslespillet er E6ESBRTPLN01, som det blev taget. Credit: NASA/JPL/USGS, Galileo SSI-holdet. Jupiters kort er det samme som ved Jupiter (se Billederne der).</p>',
-  ærligt: '<p>Billedet af isen er Galileos fra 1997. Højderne er gættet ud fra skyggerne i billedet og tegnet af os, også hvor høje flagerne er, og alt mindre end ca. 20 m er tegnet. Isens svage brune tone er lagt på efter Galileos billeder i naturlige farver. I puslespillet har vi selv flyttet tre stykker af en flage, så du kan lægge dem tilbage, og længere og mere drejet end i Conamara, hvor flagerne er flyttet 1-5 km og drejet ca. 11° i snit. Jupiter står det rigtige sted, er den rigtige størrelse og har den rigtige fase, men skyerne er fra et kort, ikke fra den dag. Solens højde over Europas ækvator ændrer sig lidt i løbet af Jupiters år, her står den lige over den. Skæret om Solen er tegnet, som et kamera ville se det. Ingen har stået på Europa, og ingen rumsonde er landet der. Strålingen ville dræbe et menneske på kort tid, og der er ingen luft.</p>',
+  ærligt: '<p>Billedet af isen er Galileos fra 1997. Højderne er gættet ud fra skyggerne i billedet og tegnet af os, også hvor høje flagerne er, og alt mindre end ca. 20 m er tegnet. Tæt på har vi tegnet isen med revner, kanter og rim og isblokkene ud fra det, forskerne tror: hård is med salte, revnet og brudt i stykker. Galileos skarpeste billede af Europa har ca. 6 m pr. punkt. Isens svage brune tone er lagt på efter Galileos billeder i naturlige farver. I puslespillet har vi selv flyttet tre stykker af en flage, så du kan lægge dem tilbage, og længere og mere drejet end i Conamara, hvor flagerne er flyttet 1-5 km og drejet ca. 11° i snit. Jupiter står det rigtige sted, er den rigtige størrelse og har den rigtige fase, men skyerne er fra et kort, ikke fra den dag. Solens højde over Europas ækvator ændrer sig lidt i løbet af Jupiters år, her står den lige over den. Skæret om Solen er tegnet, som et kamera ville se det. Ingen har stået på Europa, og ingen rumsonde er landet der. Strålingen ville dræbe et menneske på kort tid, og der er ingen luft.</p>',
 };
 
 // Kort forklaring under billedet (fortælleren) og skiltene i scenen
@@ -328,7 +334,7 @@ export const SIDE_ENCELADUS = {
   videre: [gå('solsystem:underisen', 'Under isen: havet under Enceladus'), gå('solsystem:saturn:enceladus', 'Se Enceladus fra rummet')],
   nørd: `<p><b>Himlen:</b> Saturn står ca. 16° over horisonten mod nordnordvest og er 29° bred set herfra, ca. 56 gange så bred som fuldmånen. Den står altid samme sted, for Enceladus vender altid samme side mod Saturn. Solen står lidt syd for ringenes plan (i 2026), og derfor kaster ringene en skygge på Saturn.</p><p><b>Solen bag Saturn:</b> Et døgn på Enceladus varer 1,37 af vores døgn, og i 2026 går Solen bag Saturn i hvert omløb. ${handling(KNAP_ENCELADUS.formørkelse)}</p><p><b>Fontænerne:</b> Cassini fandt over 100 fontæner langs de fire revner. De sprøjter et par hundrede kg vand i sekundet ud i rummet. Det meste falder ned igen som sne, og resten bliver til Saturns tynde E-ring.</p><p><b>Hoppet:</b> Med samme fart som et hop på ca. 45 cm på Jorden kommer du ca. ${Math.round(HOP.højde)} m op og lander efter ca. ${Math.round(HOP.tid)} s (uden luft, med tyngden 0,1135 m/s²). ${handling(KNAP_ENCELADUS.hop)}</p>`,
   billeder: '<p>Isen er Cassinis kort over sydpolen (100 m pr. punkt, Bland m.fl. 2018) og Enceladus\' form (Bland m.fl. 2020) fra USGS, og fra rummet Cassinis kort over hele Enceladus. Credit: NASA/JPL/Space Science Institute. Saturns kort er det samme som ved Saturn (se Billederne der).</p>',
-  ærligt: '<p>Kortet er Cassinis (100 m pr. punkt). Revnens form er tegnet efter målte gennemsnit (500 m dyb, 2 km bred), højderne omkring er gættet ud fra skyggerne i kortet, og isblokkene er tegnet efter Cassinis skarpeste billede. Fontænerne er tegnet langs revnen efter billeder fra rummet, for ingen har set dem nedefra. De står tættere end i virkeligheden og ikke præcis dér, hvor Cassini fandt dem. Sneen er tegnet tættere, end den er. Banen er tegnet mere aflang, og forskellen på fontænerne er gjort tydeligere. Ringene er tegnet som en tynd, lys streg, og hvor meget ringene lyser Saturns natside op, er et skøn. Ingen har stået på Enceladus, og ingen rumsonde er landet der.</p>',
+  ærligt: '<p>Kortet er Cassinis (100 m pr. punkt). Revnens form er tegnet efter målte gennemsnit (500 m dyb, 2 km bred), højderne omkring er gættet ud fra skyggerne i kortet, og isblokkene er tegnet efter Cassinis skarpeste billede (ca. 4 m pr. punkt). Sneen og de små blokke tæt på er tegnet af os, men forskerne mener, at fin sne fra fontænerne ligger på jorden omkring revnerne. Fontænerne er tegnet langs revnen efter billeder fra rummet, for ingen har set dem nedefra. De står tættere end i virkeligheden og ikke præcis dér, hvor Cassini fandt dem. Sneen er tegnet tættere, end den er. Banen er tegnet mere aflang, og forskellen på fontænerne er gjort tydeligere. Ringene er tegnet som en tynd, lys streg, og hvor meget ringene lyser Saturns natside op, er et skøn. Ingen har stået på Enceladus, og ingen rumsonde er landet der.</p>',
 };
 
 // Teksterne pr. måne (fortælleren og skiltene). TEKST ovenfor er Europas.

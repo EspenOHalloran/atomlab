@@ -8,6 +8,9 @@
 // Solen står som i 2017, Cassinis sidste år ved Saturn (nordlig sommer på Titan, drejebogens afsnit 2): ca. 26,7° nord
 // for Titans ækvator. Ved 74° N går Solen så ikke ned om sommeren, men står mellem ca. 11° (midnat) og 43° (middag).
 //
+// Jorden tæt på (11. december 2026, /faktatjek): Huygens' billede fra jorden (ESA "First colour view of Titan's surface",
+// 14. januar 2005): de to sten midt i billedet er ca. 15 og 4 cm, ca. 85 cm fra sonden, og jorden er en blanding af is af
+// vand og kulbrinter (ESA; NASA: "consistent with dirty water ice", så "sandsynligvis af is").
 // Faktatjekket 8. december 2026 (L4, /faktatjek) mod drejebogens afsnit 15: radius og tyngde (JPL: GM 8.978,14 km³/s²,
 // radius 2.574,73 km giver 1,354 m/s²), omløbet (NSSDC 15,945 døgn), ca. −180 °C og lufttrykket ca. 1,5 gange Jordens
 // (Fulchignoni m.fl. 2005), lyset ca. 1.000 gange svagere end sollys hos os (ESA), Solen ses næsten ikke som en skive
@@ -128,7 +131,7 @@ export const SIDE_TITAN = {
   videre: [gå('solsystem:landhuygens', 'Land med Huygens'), gå('solsystem:saturn:titan', 'Se Titan fra rummet')],
   nørd: `<p><b>Stedet:</b> Kanten af kløften Vid Flumina ca. 74° N og 114° Ø, lige før floden løber ud i en bugt af Ligeia Mare. Bugten er en floddal, der er løbet fuld af metan. Ligeia Mare er Titans næststørste hav, ca. 126.000 km², mest metan og op til ca. 160 m dybt.</p><p><b>Lyset:</b> Ved jorden er lyset ca. 1.000 gange svagere end sollys hos os, som i tusmørke. Disen spreder lyset, så skyggerne er bløde, og Solen ses næsten ikke som en skive, kun som en lysere del af himlen. Solen står her, som den gjorde i 2017 (sommer ved Titans nordpol), og så går den ikke ned. Et døgn på Titan varer ca. 16 af vores døgn.</p><p><b>Isen synker:</b> Flydende metan vejer ca. 0,45 g pr. cm³, og vandis ca. 0,92 g. Isen er altså ca. dobbelt så tung som søen og synker, ca. ${(KLUMP.synk).toFixed(1).replace('.', ',')} m i sekundet for en klump på 20 cm (regnet). ${handling(KNAP_TITAN.tilSøen)}</p><p><b>Regnen:</b> Dråberne kan blive op til ca. 9,5 mm, og de falder ca. 6 gange langsommere end regn hos os, for tyngden er svag (1/7 af Jordens), og luften er ca. 4 gange så tæt. ${handling(KNAP_TITAN.regn)}</p>`,
   billeder: '<p>Kysten, bugten og floden er Cassinis radarbilleder (USGS\' mosaik af radarbillederne fra januar 2015, 351 m pr. punkt). Credit: NASA/JPL-Caltech/ASI (Cassini RADAR), USGS.</p>',
-  ærligt: '<p>Kysten, bugten og floden er fra Cassinis radar (351 m pr. punkt), og kløftens dybde er målt. Bakkerne, farverne og lyset er gættet, farverne ud fra Huygens\' målinger ved ækvator, langt fra søerne. Væggenes render og lag, stranden og hvor dyb bugten er, er tegnet af os, og hvor langt man kan se i disen, er et skøn. Solen står, som den gjorde i 2017. Kun Huygens er landet på Titan, i 2005 og ikke her. Regn er sjælden og kun set indirekte.</p>',
+  ærligt: '<p>Kysten, bugten og floden er fra Cassinis radar (351 m pr. punkt), og kløftens dybde er målt. Bakkerne, farverne og lyset er gættet, farverne ud fra Huygens\' målinger ved ækvator, langt fra søerne. Væggenes render og lag, stranden og hvor dyb bugten er, er tegnet af os, og hvor langt man kan se i disen, er et skøn. Småstenene tæt på er tegnet efter Huygens\' billede fra jorden: runde sten, sandsynligvis af is, de største ca. 15 cm. Solen står, som den gjorde i 2017. Kun Huygens er landet på Titan, i 2005 og ikke her. Regn er sjælden og kun set indirekte.</p>',
 };
 
 export const TEKST_TITAN = {

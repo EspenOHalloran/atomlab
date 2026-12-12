@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**10. december 2026: Rettelse, hullet i Enceladus under landingen** (jeres fund på telefonen, status **prøve**).
+- **Fejlen:** Ca. 400 km oppe stod et sort felt over Damascus Sulcus. Landskabets motor (`landskab-kerne.js`) tegnede kun 7 af 16 stykker, fordi den gik ud fra, at kameraet står over stedet. Nu kommer kameraets retning med, og alle stykker, der ses, tegnes hele vejen ned (Europa, Enceladus og Titan tjekket, pc og telefon).
+- **Sømmen ved landskabets kant** (en skarp bue ca. 50 km oppe på Enceladus): Landskabets yderste ring bruger nu klodens kort og lys, så man ikke ser, hvor de mødes.
+- **Testen:** `hulPrøve()` i `maaner-staa` læser pixlerne over hullet under faldet mod Europa og Enceladus. Detaljer: [erfaringer/staa-paa-maaner.md](../erfaringer/staa-paa-maaner.md).
+
 **8. december 2026: Rettelser efter jeres afprøvning** ([prompt-rettelser-8dec.md](../prompt-rettelser-8dec.md) punkt 1-4, status **prøve**).
 - **Liv og metan** (jeres søns spørgsmål): "Kan der være liv, når søerne er metan?" i Titans panel og i trin 5 (mikrober, stofferne fra disen, vand under isen er omstridt, liv i metan kun en idé, Dragonfly fra 2034).
 - **"Ned til søen"** gik op til ca. 143 m gennem klippen. Vejen løftes nu over landskabet (mindst 40 m midt på), og testen tjekker det.

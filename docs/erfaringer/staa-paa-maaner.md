@@ -54,3 +54,7 @@
 - **Tablettens striber var opløsningen, og den blev glemt ved hver landing:** På Tab A11 kostede månerne ved skarphed 1,5 mere, end grafikkortet kan (55-80 ms pr. billede), og vagten sænkede den først efter 3-10 s. Bagefter gik den tilbage til 1,5 ved hver ny landing, hver gåtur på Titan og hver ny måne, så striben kom igen. Nu huskes det (`atomlabSkarphedLav`). I testbrowseren: 333 ms ved 1,5, 250 ved 1,25 og 183 ved 1,0 på Europa, altså næsten kun pixel.
 - **Arbejde for noget, der ikke ses:** Skyggekortene blev regnet igen og igen i kredsløb og under rejsen, når dagen gik, selvom landskabet var skjult (billeder på 55-80 ms med "skyggerne regnes (grove)" på Tab A11). Tjek, om et løbende arbejde stadig er synligt.
 - **Tekster om "lige nu" må ikke stå i kø:** Fortællerens kø efter læsetid (4. december 2026) gjaldt også faserne ved landingen, så teksterne om den forrige måne kom, mens man var på vej til den næste. En fase er en tilstand: den nyeste vinder, et svar på et tryk kommer med det samme, og et skift (ny måne) glemmer køen.
+
+
+## Jorden tæt på
+Flyttet til [maaner-jorden.md](maaner-jorden.md) (12. december 2026, da filen blev over 20 KB).
