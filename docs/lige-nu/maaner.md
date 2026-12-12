@@ -18,7 +18,7 @@
 
 ## Næste
 - **Jeres måling** af Jorden tæt på (RTX 4060, Iris Xe og Tab A11, guiden i [Ikke afprøvet](../ikke-afproevet.md)).
-- **Tab A11's ryk (måling 3 i [grafiktrin-2026-12.md](../maalinger/grafiktrin-2026-12.md)), ikke taget i Jorden tæt på:** (1) skyggernes og AO's regneshadere (`tF0, tS0, tA0`) laves på Mali ved landingen (136-269 ms), (3) de grove skygger, når Solen flytter sig, i mindre bidder på Tablet (klynger af 51-77 ms), og (4) undertrinnet Basis/Høj, der vipper. (2) kortene i strimler er lavet.
+- **Tab A11's ryk (måling 3):** lavet i Småting 12. december 2026 (shaderne bag tæppet, mindre skyggestrimler på Tablet, undertrinnet holdt i Basis, [lige-nu/smaating.md](smaating.md)). Venter på jeres måling (Ikke afprøvet).
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17. Fra L2's og L4's wow-runder er klintens skygge over den nederste halvdel (Europa) og plateauets sten, der lignede kratere (Titan), løst med Jorden tæt på.
 - **Til L5 (fra L2's wow-runde, 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (og ca. 48 km oppe ses en bue, hvor lagene går fra skarpt til blødt), og skyggerne er kantede set ovenfra (glattere siden 7. december 2026).
 - **Til L5 (fra L4's wow-runde, 8. december 2026):** den nære skråning til højre ved kanten (lys og glat) og væggenes tekstur tæt på (lidt "pelset"). Laves lagene om, skal `STED_TITAN` rettes.

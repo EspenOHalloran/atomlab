@@ -47,7 +47,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Uranus og Neptun](erfaringer/uranus-neptun.md) | Kilderne til isgiganterne: grumsede kort, månernes kort, Horizons og domænerne. |
 | [Kameraet, rejsen og flybyen](erfaringer/kamera-rejse-flyby.md) | Saturn i skala, kameraet ned til et sted, flybyerne, hop ved stop, hent på forhånd. |
 | [Stå på Mars](erfaringer/staa-paa-mars.md) | Landskabet, lyset, Gale, Jezero og rovernes fotos. |
-| [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, og startblikket på en smal skærm. |
+| [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, startblikket på en smal skærm, og rykkene på tabletten (målerens navne, shaderne bag tæppet, strimlens størrelse ud fra målingerne). |
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. |

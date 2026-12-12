@@ -604,6 +604,8 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   let højdeKm = 0;
   return {
     gruppe,
+    // Skyggekortenes og AO's regneshadere på bestilling (staamaaner.js laver dem, mens tæppet er sort)
+    regneShadere: [kerne.lavRegneShadere, blokke.lavRegneShadere],
     himmelGruppe,
     regn,
     gåTil,

@@ -56,5 +56,10 @@
 - **Tekster om "lige nu" må ikke stå i kø:** Fortællerens kø efter læsetid (4. december 2026) gjaldt også faserne ved landingen, så teksterne om den forrige måne kom, mens man var på vej til den næste. En fase er en tilstand: den nyeste vinder, et svar på et tryk kommer med det samme, og et skift (ny måne) glemmer køen.
 
 
+## Ryk på tabletten (Småting, 12. december 2026)
+- **Læs målerens navn i koden, før der rettes:** "`tF0, tS0, tA0` = skyggernes/AO's regneshadere" i måling 3 var forkert. Navnet er de første uniforms i fragment-shaderen, og det var landskabets egen shader (regneshaderne hedder `bLag, uPx, …`). Søg navnet frem (`grep`), eller skriv shaderens kilde ud, før planen lægges.
+- **På Mali er "i baggrunden" ikke gratis:** Hver shader kostede 133-269 ms i ét stræk, også med `KHR_parallel_shader_compile`. Det, der ikke må hakke, er det, man kan se. Lav derfor alle shaderne bag et sort tæppe, og lad tæppet vente på dem (med en frist, så det aldrig bliver ved med at være sort). Testbrowseren kan lade som om, den kan oversætte i baggrunden (`getExtension` og `COMPLETION_STATUS_KHR` i et `addInitScript`), og så tælles `renderer.info.programs.length` efter tæppet (`tests/maaner-tablet.mjs`). Prøv begge veje: Uden baggrund sprang `lavShadereFørst(…, { hovedtråd: false })` blokkenes skyggekort over, og det blev lavet ved landingen.
+- **Strimlens størrelse regnes ud fra målingerne, ikke testbrowseren:** Prisen pr. pixel passede på to maskiner (Iris Xe ca. 0,33 µs, Mali ca. 1,5-1,8 µs, ca. 5 gange langsommere som grafikkortene), mens software-grafikken næsten ikke kunne se strimlen. På et langsomt grafikkort tager en runde i mindre strimler lige så lang tid som før (grafikkortet skal regne det samme), men billederne imens bliver jævne.
+
 ## Jorden tæt på
 Flyttet til [maaner-jorden.md](maaner-jorden.md) (12. december 2026, da filen blev over 20 KB).

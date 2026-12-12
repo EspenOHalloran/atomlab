@@ -119,3 +119,20 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Høj** er den tungeste (skyggekort i 4096 i alle lag, 8 + 4 skridt mod Solen, anisotropi 8 og forskydning tæt på, 1.800 blokke og 2.400 sten). RTX 4060 havde ca. 5 ms luft (måling 2), og automatikken går selv til Normal, hvis Høj ikke holder loftet. Det er heller ikke målt på et grafikkort.
 - **Titan** på Normal: stenene i 3D (1.200 med 320 trekanter hver) var det meste. De har nu 80 trekanter (efter målingen).
 - **Kortene i grafikkortet** (`tests/vaerktoejer/maal-kort-op.mjs`): Det længste kald fra 431 til 9 ms (europa-8k), fra 496 til 11 ms (enceladus-8k) og fra 145 til under 8 ms (jupiter-4k), summen fra ca. 610 til ca. 150 ms (ImageBitmap i strimler i stedet for et `<img>` i ét stykke).
+
+## Måling 6: Ryk på tabletten i testbrowseren (12. december 2026, spor Småting)
+*Målt af sessionen i testbrowseren (SwiftShader, intet grafikkort, **ikke en Mali-GPU**) på en tablet (1024 × 768, touch), `main` og grenen. Værktøjerne: et skript, der skriver hvert shaderprogram med tid og tilstand, og `tests/vaerktoejer/maal-skyggestrimler.mjs`.*
+
+- **Rettelse af måling 3:** `tF0, tS0, tA0` er **landskabets egen shader** (de første uniforms i isens shader før Jorden tæt på), ikke skyggernes og AO's regneshadere (de hedder `bLag, uPx, uSolL` og `bLag, uPx, tH0`).
+- **Shadere lavet, efter tæppet er tonet ud** (i kredsløb, kloden ses), Tablet, med oversættelse i baggrunden (som Chrome på Tab A11, lavet som om) / uden:
+
+| | Europa | Enceladus (rejsen) | Titan (rejsen) |
+|---|---|---|---|
+| `main` med baggrund | 1 (ringen) | 4 (himlen, fontænerne, ringen) | 4 (disen) |
+| `main` uden baggrund | 4 (landskabet, regneshaderne, ringen) | 7 | 6 |
+| Grenen, begge | 0 | 0 | 0 |
+
+  På tabletten laves shaderne ikke rigtigt i baggrunden (133-269 ms hver i måling 3), og testbrowseren kan ikke vise, hvornår de var færdige. Derfor venter tæppet nu, til de er lavet. Prisen er, at tæppet er sort lidt længere: Europa på pc 10,9 → 11,8 s (det er 8k-kortet, der tager tiden), Titan uden baggrund 2,6 → 4,2 s, ellers ens inden for et halvt sekund. På Tab A11 skønnes det til ca. 1-1,5 s mere sort (summen af ryk i måling 3), **ikke målt**.
+- **Skyggernes strimler:** Testbrowseren kan næsten ikke se dem (32.768 pixel: +6 ms på et billede på ca. 385 ms, 8.192 pixel: inden for støjen), fordi software-grafikken bruger tiden på helt andre ting end et grafikkort. Skønnet for Tab A11 bygger derfor på målingerne: Iris Xe 524.288 pixel → 157-191 ms (ca. 0,33 µs pr. pixel) og Mali 32.768 → ca. 40-60 ms ekstra (ca. 1,5-1,8 µs pr. pixel), ca. 5 gange langsommere, som forskellen på de to grafikkort. Med 8.192 pixel bliver det ca. 10-16 ms ekstra pr. billede på Tab A11. En runde med de grove skygger tager nu ca. 80 billeder (før 20 på ca. 60 ms, altså lige så lang tid på Tab A11).
+- **Undertrinnet:** holdt i Basis på Stå på månerne (`holdBasis`), så det ikke kan vippe.
+
