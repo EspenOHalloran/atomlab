@@ -39,6 +39,9 @@ Tablet er gjort lettere end før fra samme sted: Én flise i 512 uden anisotropi
 ## Kortene i grafikkortet (rykket)
 Månens kort (`europa-8k.jpg`, `enceladus-8k.jpg`) i `staamaaner.js` og planetens kort (`jupiter-4k.jpg`, `saturn-4k.jpg`) i `isverden.js` hentes nu med `vendt: true`: Et vendt ImageBitmap pakkes ud uden for hovedtråden, og kortkøen (`js/solsystem/kortkoe.js`) lægger det i grafikkortet i strimler, ét stykke pr. billede. Før var de et `<img>` i ét stykke (RTX 4060: ca. 300 ms og 80-90 ms). Testbrowseren (`tests/vaerktoejer/maal-kort-op.mjs`): det længste kald fra 431 til 9 ms (europa-8k) og fra 496 til 11 ms (enceladus-8k).
 
+## Skiftet mellem kloden og landskabet (rettelsen 12. december 2026)
+Landskabet slås til under `LANDSKAB_FRA` (900 km), men Enceladus' kredsløb ligger ca. 690 km oppe, så det sprang frem, når flyvningen startede (brugerens fund). Nu ser landskabet ud som kloden, når det slås til: `uKlodeVaegt` i isens shader (`tilKlode = max(…, uKlodeVaegt)`, samme overgang som ved kanten) sættes af `kørFlyvning` med `klodeVægt(højde, t)` (`KLODE_VÆGT` i `staamaaner.js`: 1 over 800 km og i de første ca. 3 % af flyvningen, 0 under 250 km og efter ca. 22 %), kun for flyvningerne fra og til kredsløb (`flyv(…, { kredsløb: true })`), og 0, når man står. Titan skifter først 60 km oppe i disen og har ingen klodevægt. Testen: `skiftPrøve(vægt)` (maaner-staa-test.md).
+
 ## Konstanter, der hænger sammen
 - `HÆLDNING` og `HØJ` i `lav_detalje.py` og `detalje.js` (`DETALJE[måne].høj`).
 - `STEDER.europa.øst/nord` (−404, 148): 42 m øst og 8 m nord for kanten af klinten, i solen ved ankomsten (kl. 6,6, Solen 8,9° oppe), med ca. 70 % af jorden 2-20 m foran belyst (regnet i lagene). Laves lagene om, så tjek det igen.

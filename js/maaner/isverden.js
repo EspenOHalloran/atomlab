@@ -80,6 +80,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   uniform sampler2D tKlode;                // klodens kort (maaneklode.js) og om det er hentet, og hentet i farver
   uniform float uKlodeKort, uKlodeSrgb;
   uniform mat3 uTilMaane;                  // fra stedets retninger (øst, op, syd) til månens (som klodens kort)
+  uniform float uKlodeVaegt;               // 1: hele landskabet ser ud som kloden (lige når det slås til under flyvningen)
   varying vec2 vEN;
   varying vec3 vRel;
   varying vec3 vN;
@@ -141,6 +142,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // Under flyvningen ned står kameraet op til ca. 65 km fra stedet, og så ses kanten (Måner, 10. december 2026:
     // ellers en skarp bue mellem landskab og klode).
     float tilKlode = smoothstep(${(0.6 * maks).toFixed(1)}, ${(0.97 * maks).toFixed(1)}, length(vRel.xz));
+    // Højt oppe ser hele landskabet ud som kloden og får sine detaljer gradvist (rettelsen 12. december 2026: Enceladus'
+    // kredsløb ligger under grænsen, hvor landskabet slås til, så det sprang frem, når flyvningen startede)
+    tilKlode = max(tilKlode, uKlodeVaegt);
     // Lodret op på kloden lige under punktet (også retningen fra månens midte)
     vec3 nKlode = vec3(vRel.x, sqrt(max(${(R * R).toExponential(6)} - dot(vRel.xz, vRel.xz), 0.0)), vRel.z) / ${R.toFixed(1)};
     if (tilKlode > 0.0 && uKlodeKort > 0.5) {
@@ -613,7 +617,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
-    tDetalje: { value: null }, uDetalje: { value: 0 },
+    tDetalje: { value: null }, uDetalje: { value: 0 }, uKlodeVaegt: { value: 0 },
   };
   // Blokkene tæt på i 3D (js/maaner/blokke.js, Normal og Høj): de deler landskabets lys og skygger, og landskabet læser
   // deres skyggekort
@@ -791,6 +795,8 @@ export function lavIsverden({ renderer, data, hent, st }) {
       u.uTilMaane.value.copy(tilMåne);
     },
     get klar() { return klar; },
+    // Hvor meget landskabet ser ud som kloden (0-1, sat af staamaaner.js under flyvningen)
+    klodeVægt(v) { u.uKlodeVaegt.value = v; },
     get tid() { return klokke; },
     // Over 24 tæller et nyt døgn. Under 24 er det klokken i samme døgn (skyderen).
     set tid(t) { dag += Math.floor(t / 24); klokke = ((t % 24) + 24) % 24; opdaterHimmel(); },

@@ -12,6 +12,7 @@
 **11. december 2026: Jorden tæt på (Europa, Enceladus og Titan) og Højs løft** (Opus xhigh, [prompten](../prompt-grafik-hoej.md) session 2, status **prøve**, koden i [kode/maaner-jorden.md](../kode/maaner-jorden.md)).
 - **Detaljerne i de første 0-50 m:** en flise pr. måne (lavet med støj i `lav_detalje.py`: kantet, revnet is, fin sne, sand og småsten) i to størrelser, med skygger i det små i lavt sollys og mørkere krogene. **Blokke og sten i 3D** (isblokke på Europa, blokke under sne på Enceladus, rundede sten på 4-15 cm ved Titans kant og strand) med deres eget skyggekort fra Solen. Tablet har en let udgave (én flise i 512, ingen blokke i 3D).
 - **Europas sted** er flyttet 42 m mod øst (før landede man på klintens kant i skygge, valgt af sessionen, kan ændres af jer). **"Ærligt talt"** siger, at det tæt på er tegnet (faktatjekket).
+- **Lagskiftet ved Enceladus** (jeres fund 11. december): Landskabet sprang frem, når flyvningen startede, for kredsløbet ligger under grænsen på 900 km. Nu ligner det kloden, når det slås til, og detaljerne toner frem (test: `skiftPrøve`).
 - **Højs løft:** skyggekort i 4096 i alle fire lag, fontænekorn, sne og regn ×1,5. **Rykket fra 8k-kortene** (ca. 300 ms på RTX 4060) er væk: kortene lægges i grafikkortet i strimler.
 - Før det: Rettelsen af hullet i Enceladus 10. december 2026, nu i [historikken](../arkiv/historik/maaner.md).
 

@@ -15,6 +15,7 @@ Turens (`forløbTest()`) og desuden:
 | `land1()`, `op1()`, `trykRing()`, `pusleOp()`, `pusleNed()` | Landingen, op i kredsløb, ringen og puslespillet (som knapperne) |
 | `hop()`, `flyvTil(s)` | Gør flyvningen færdig, eller stil flyvningen ned på et sted (0-1) og hold den dér (billeder) |
 | `hulPrøve()` | Tegner billedet (uden skygger, `land().udenSkygger`, så kun et hul er sort, Jorden tæt på 11. december 2026) og læser pixlerne i et gitter (9 × 9) over hullet i kloden under landskabet, der vender mod kameraet og er i billedet: `{ mørkest, antal, landskab, kappe }`. Sort (`mørkest` under ca. 12) betyder, at man ser gennem hullet. Vent et helt billede efter `flyvTil` (to `requestAnimationFrame`) |
+| `skiftPrøve(vægt)` | Tegner billedet med kloden (kappen, uden den gule ring) og med landskabet (med `vægt` i stedet for den nuværende klodevægt) og giver `{ forskel, maks, antal, km }`: middel og største forskel (0-255) i et gitter over stedet. Lille, når landskabet slås til (rettelsen 12. december 2026) |
 | `pusle()`, `pusleFlyt(nr, x, y)`, `pusleSkærm(nr)`, `pusleLøs()` | Puslespillets fase, flagerne (lagt, afstand, vinkel), laget, ryggene, flyt en flage, dens ring og plads på skærmen, og "Vis mig" |
 | `kig(kompas, vinkel, zoom)` | Drejer blikket og stiller kikkerten |
 | `klokke(t)`, `solenBagJupiter()`, `formørkelse()` | Klokken, knappen og klokken, hvor formørkelsen starter |
