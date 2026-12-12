@@ -388,8 +388,15 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   // Shaderne, der regner skyggerne og AO, laves i baggrunden med det samme, mens kortene hentes (jeres målinger
   // 11. december 2026: "bLag, uPx, uSolL" og "bLag, uPx, tH0" kostede 50-240 ms, første gang skyggerne blev regnet i
   // kredsløb). Kun hvor browseren kan oversætte i baggrunden. Samme mål og scene som tegningen (et skyggekort).
-  if (skygger) lavShadereFørst(skyggeScene, () => true, { hovedtråd: false, mål: mål[0][0], scene: skyggeScene, kamera: skyggeKamera });
-  lavShadereFørst(aoScene, () => true, { hovedtråd: false, mål: aoMål[0], scene: aoScene, kamera: skyggeKamera });
+  // lavRegneShadere: de samme to shadere på bestilling, også på hovedtråden, og færdig(), når de er klar (Stå på månerne
+  // laver dem, mens tæppet er sort: på Tab A11 kostede hver shader 133-269 ms i ét stræk, Småting · Ryk på tabletten).
+  function lavRegneShadere({ hovedtråd = false, aktiv = () => true, færdig = () => {} } = {}) {
+    let mangler = skygger ? 2 : 1;
+    const én = () => { if (--mangler === 0) færdig(); };
+    if (skygger) lavShadereFørst(skyggeScene, aktiv, { hovedtråd, færdig: én, mål: mål[0][0], scene: skyggeScene, kamera: skyggeKamera });
+    lavShadereFørst(aoScene, aktiv, { hovedtråd, færdig: én, mål: aoMål[0], scene: aoScene, kamera: skyggeKamera });
+  }
+  lavRegneShadere();
   let aoKø = [];
   function regnAO() {
     const k = aoKø.pop();
@@ -468,6 +475,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
     højdeVed,
     højdeVedSted,
     nyeSkygger,
+    lavRegneShadere,
     // Et nyt sted er lagt ind: hele skyggelag ad gangen og ambient occlusion forfra
     nytSted() {
       nyeSkygger(false, true);
@@ -499,7 +507,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
       return !regner();
     },
     // Til tests
-    test: () => ({ net: [retninger, ringe], stykker: [tegnet, STYKKER], skygger: u.uSkygger.value, ao: u.uAO.value, groveSkygger: grov, strimler: sidstStrimler, regner: regner() }),
+    test: () => ({ net: [retninger, ringe], stykker: [tegnet, STYKKER], skygger: u.uSkygger.value, ao: u.uAO.value, groveSkygger: grov, strimler: sidstStrimler, strimmel: STRIMMEL, regner: regner() }),
     venterAO: () => aoKø.length > 0,
     // Billederne bruges ikke mere: slip dem, så de kan slettes fra grafikkortet. Nettet og shaderne bliver.
     frigiv() {

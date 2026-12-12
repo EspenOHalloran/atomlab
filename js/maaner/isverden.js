@@ -55,6 +55,13 @@ export function lavEksponering(m = EUROPA) {
   return (solY, solSynlig = 1, fase = 1) => THREE.MathUtils.clamp(e0 * (ref / lysPåIsen(solY, solSynlig, fase)) ** 0.55, 0.3 * MÅNE_LYS[m.id].eksSkala, 6);
 }
 export const eksponering = lavEksponering(EUROPA);
+// Pixel pr. billede, når skyggerne regnes i strimler i trinnet Tablet (Småting · Ryk på tabletten, 12. december 2026).
+// Med 128 × 256 (som Mars) gav hver strimmel klynger af ryk på 51-77 ms på Tab A11 (måling 3 i
+// docs/maalinger/grafiktrin-2026-12.md), altså ca. 40-60 ms ekstra. En fjerdedel er ca. 10-16 ms. En runde med de grove
+// skygger tager så ca. 80 billeder i stedet for 20, men på Tab A11 tog de 20 billeder lige så lang tid (ca. 1,2 s).
+export const SKYGGE_STRIMMEL = { tablet: 128 * 64 };
+// Strimlen efter grafiktrinnet (null: kernens standard, 512 × 512 på pc). Høj regner dobbelt så mange pixel pr. billede.
+export const skyggeStrimmel = () => efterTrin(SKYGGE_STRIMMEL.tablet, null, 1024 * 512);
 
 // ---------- Isens shadere ----------
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
@@ -606,7 +613,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks, kant: true,
     skyggeStr: TEST_HURTIG ? null : efterTrin([1024, 512, 1024, 512], [2048, 1024, 1024, 1024], [4096, 4096, 4096, 4096]),
     net: TEST_HURTIG ? null : efterTrin([640, 640], [1024, 900], [1536, 1200]),
-    rød: efterTrin(false, true), strimmel: TEST_HURTIG ? null : efterTrin(null, null, 1024 * 512),
+    rød: efterTrin(false, true), strimmel: TEST_HURTIG ? null : skyggeStrimmel(),
   });
   const u = {
     ...kerne.u,
@@ -785,6 +792,8 @@ export function lavIsverden({ renderer, data, hent, st }) {
   let udenSkyggerGemt = null;
   return {
     gruppe,
+    // Skyggekortenes og AO's regneshadere på bestilling (staamaaner.js laver dem, mens tæppet er sort)
+    regneShadere: [kerne.lavRegneShadere, blokke.lavRegneShadere],
     himmelGruppe,
     gåTil,
     // Klodens kort og retninger (fra maaneklode.js), til overgangen ved nettets kant
@@ -862,6 +871,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       return {
         måne: MÅ.id, planet: PL.id, ringe: Boolean(ringStreg),
         klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, regner: k.regner,
+        groveSkygger: k.groveSkygger, strimler: k.strimler, strimmel: k.strimmel,
         solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
         solSynlig, fase, ...planet, blokke: blokke.test(), detalje: u.uDetalje.value,
       };

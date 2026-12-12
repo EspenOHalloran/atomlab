@@ -174,7 +174,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const T = BLOKKE_TRIN();
   const gruppe = new THREE.Group();
   gruppe.scale.setScalar(0.001); // (blokkene i m, landskabet i km)
-  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
+  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
   const titan = m === 'titan';
   const r = frø(m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303);
   const VARIANTER = 4;
@@ -257,8 +257,12 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     return { mesh, skygge };
   });
   // Skyggekortets shader laves i baggrunden med det samme (ellers blev den lavet første gang under ca. 400 m, midt i
-  // landingen). Blokkenes egen shader laves med månens gruppe i kredsløb (staamaaner.js).
-  lavShadereFørst(skyggeScene, () => true, { hovedtråd: false, mål, scene: skyggeScene, kamera: skyggeKamera });
+  // landingen). Blokkenes egen shader laves med månens gruppe (staamaaner.js). lavRegneShadere: den samme på bestilling,
+  // også på hovedtråden (staamaaner.js laver den, mens tæppet er sort, Småting · Ryk på tabletten).
+  function lavRegneShadere({ hovedtråd = false, aktiv = () => true, færdig = () => {} } = {}) {
+    lavShadereFørst(skyggeScene, aktiv, { hovedtråd, færdig, mål, scene: skyggeScene, kamera: skyggeKamera });
+  }
+  lavRegneShadere();
 
   // Læg blokkene om stederne ([øst, nord] m fra lagenes midte, det første er midten af nettet, uSted). img og L: lag 0's
   // højdekort og data (kernens hentet.h0 og lagData[0]), h0: højden under kameraet (uH0).
@@ -355,7 +359,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   }
 
   return {
-    gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål,
+    gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
     test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0 }),
     frigiv() { lagt = 0; uniforms.uBlokke.value = 0; for (const { mesh, skygge } of net) mesh.count = skygge.count = 0; },
     stop() {

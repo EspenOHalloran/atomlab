@@ -25,7 +25,7 @@
 // landskabet er klar. Kun én måne ad gangen: Den forriges billeder frigives (sin egen ejer pr. måne), når man rejser.
 
 import * as THREE from 'three';
-import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue } from '../scene3d.js';
+import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis } from '../scene3d.js';
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
@@ -124,7 +124,15 @@ export default {
     let stedNu = 'kant'; // Titan: 'kant' (kløftens kant) eller 'strand' (nede ved bugten)
     let plaskVed = -1; // (tid, da isklumpen ramte søen)
     let hentet = false; // landskabets lag og planetens kort er hentet
-    let shadere = null; // null, 'i gang' eller 'klar'
+    let shadere = null; // null, 'i gang' eller 'klar' (anden runde, når lagene er hentet)
+    // Første runde: alle månens shadere (også skyggernes og AO's regneshadere), lavet så snart landskabet er bygget, mens
+    // tæppet er sort. På Tab A11 (Mali) kostede hver 133-269 ms i ét stræk på hovedtråden (måling 3 i
+    // docs/maalinger/grafiktrin-2026-12.md), og det skete i kredsløb, hvor kloden kunne ses. Tæppet venter på dem, dog
+    // højst SHADER_FRIST s (så det aldrig bliver ved med at være sort, hvis en browser ikke siger, at de er klar).
+    let shadereFørst = null; // null, 'i gang' eller 'klar'
+    let landT = 0; // (tid, da landskabet blev bygget)
+    const SHADER_FRIST = 8;
+    const shadereKlar = () => shadereFørst === 'klar' || tid - landT > SHADER_FRIST;
     let klar = false; // landskabet er klar til at blive vist (kortene i grafikkortet, shaderne og de første skygger)
     let kortHentet = false; // klodens kort
     let måneNr = 0; // tæller op ved hvert skift, så svar fra en forladt måne ignoreres
@@ -167,6 +175,7 @@ export default {
       DAG_TID = DAG_TIDER[id];
       hentet = false;
       shadere = null;
+      shadereFørst = null;
       klar = false;
       kortHentet = false;
       h0km = 0;
@@ -211,7 +220,15 @@ export default {
           fontæner.vis = fontæneKontakt;
           måne.add(fontæner.gruppe);
         }
-        lavShadereFørst(land.gruppe, () => nu(), { hovedtråd: false });
+        // Hele månens scene (også det skjulte: regnen, fontænerne, isklumpen og landskabet) og regneshaderne, før tæppet
+        // toner ud (se shadereFørst). Lagenes billeder ændrer ikke shaderne, så det behøver ikke vente på dem.
+        shadereFørst = 'i gang';
+        landT = tid;
+        const regne = land.regneShadere ?? [];
+        let mangler = 1 + regne.length;
+        const én = () => { if (nu() && --mangler === 0) shadereFørst = 'klar'; };
+        lavShadereFørst(gruppe, () => nu(), { alle: true, færdig: én });
+        for (const lav of regne) lav({ hovedtråd: true, aktiv: () => nu(), færdig: én });
         land.gåTil(() => {
           if (!nu()) return;
           hentet = true;
@@ -835,7 +852,7 @@ export default {
         sidstTilstand = null;
         visTilstand();
       } else if (r.fase === 'venter') {
-        if (!kortHentet || !land) return;
+        if (!kortHentet || !land || !shadereKlar()) return;
         r.fase = 'mod';
         r.t = 0;
         r.D1 = afstandKredsløb();
@@ -1378,8 +1395,8 @@ export default {
       // Grafiktrinnene (pc, Automatisk): Første gang man står stille på en måne i dette besøg, måles grafikkortet i ca. 3 s
       // (js/grafiktrin.js). Er der masser af luft i Normal, går den til Høj.
       if (!grafikMålt && tilstand === 'står' && !flyvning && !hop && klar) grafikMålt = maalGrafik() || true;
-      // Tæppet toner ud, når kloden er hentet
-      if (!vist && kortHentet && land) {
+      // Tæppet toner ud, når kloden er hentet, og månens shadere er lavet (shadereFørst)
+      if (!vist && kortHentet && land && shadereKlar()) {
         vist = true;
         opdaterForklaring();
         måleKontakter();
@@ -1483,6 +1500,7 @@ export default {
 
     sætMåne(startMåne);
     skrivNavne();
+    holdBasis(true); // undertrinnet på touch (Tablet) prøver ikke Høj her (js/scene3d.js)
 
     return {
       styring,
@@ -1500,6 +1518,7 @@ export default {
       },
       stop() {
         aktiv = false;
+        holdBasis(false);
         pegPåHurtig(false);
         if (kører()) stopForløb();
         lukFærdig();
@@ -1544,7 +1563,7 @@ export default {
         start: startTur,
         måne: () => id,
         // Hentningen indefra (til at finde fejl): lagene hentet, shaderne, køen, isverdenen klar, klodens kort
-        indre: () => ({ hentet, shadere, læg: lægKø ? lægKø.teksturer.length : null, landKlar: land?.klar ?? null, kortHentet, rejse: rejse?.fase ?? null }),
+        indre: () => ({ hentet, shadere, shadereFørst, læg: lægKø ? lægKø.teksturer.length : null, landKlar: land?.klar ?? null, kortHentet, rejse: rejse?.fase ?? null }),
         tilstand: () => tilstand,
         vist: () => vist,
         klar: () => klar,

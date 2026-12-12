@@ -295,12 +295,12 @@ export function trinGrænser(tung, loft) {
 }
 let trinAuto = LAV_KVALITET && !new URLSearchParams(location.search).has('test'); // ikke i testene, medmindre de slår det til
 // tung: skærmen er tung (strengere grænser). tungHøj: Høj er nået på en tung skærm (så må den beholdes på en anden tung).
-const trin = { navn: 'basis', tilladt: false, tung: false, tungHøj: false, id: null, låst: false, tid: 0, billeder: 0, sidst: 0, fra: 0 };
+const trin = { navn: 'basis', tilladt: false, tung: false, tungHøj: false, id: null, låst: false, holdt: false, tid: 0, billeder: 0, sidst: 0, fra: 0 };
 // Skærme, hvor Høj er faldet tilbage i dette besøg af AtomLab (til siden lukkes): De prøver ikke igen, når man kommer
 // tilbage (ingen vippen frem og tilbage, heller ikke mellem skærmene, og en varm tablet får ro).
 const faldet = new Set();
 export const kvalitetstrin = () => trin.navn;
-export const trinTilstand = () => ({ navn: trin.navn, tung: trin.tung, låst: trin.låst }); // (til testene)
+export const trinTilstand = () => ({ navn: trin.navn, tung: trin.tung, låst: trin.låst, holdt: trin.holdt }); // (til testene)
 const grænse = (navn) => (trin.tung ? TRIN_GRÆNSER_TUNG : TRIN_GRÆNSER)[navn];
 
 // Et loft for skarpheden, som en skærm kan sætte for en tid (null = intet). Bruges af Stå på Mars på touch, når
@@ -346,6 +346,15 @@ export function sætTrin(navn) {
   skiftKanter(navn === 'høj' ? 'SMAA' : 'FXAA');
 }
 
+// En del holder undertrinnet i Basis, mens den er åben (til: true), og slipper det igen (false). Stå på månerne gør det
+// (Småting · Ryk på tabletten, 12. december 2026): På Tab A11 gik den Basis → Høj → Basis på 3 s med en klynge af ryk på
+// 51-67 ms imens, og dens egen vagt sænker alligevel skarpheden til 1, når det hakker (js/solsystem/skarphed.js).
+export function holdBasis(til) {
+  trin.holdt = !!til;
+  if (til) sætTrin('basis');
+  nulstilTrinMåling();
+}
+
 // Kaldes ved hvert skærmskift (main.js), før skærmen starter. tilladt: false, true eller 'tung' (høj i SKÆRME), id: skærmen.
 // Måtte den forrige skærm få Høj, og må den nye også, beholdes trinnet (så billedet ikke springer). En tung skærm beholder
 // det kun, hvis det er nået på en tung skærm (ellers kunne Tab A11 tage Høj med fra Værkstedet til Solsystemet). Er Høj
@@ -355,6 +364,7 @@ export function vælgKvalitet(tilladt, id = null) {
   trin.tung = tilladt === 'tung';
   trin.id = id;
   trin.låst = faldet.has(id);
+  trin.holdt = false; // (en del, der holder Basis, sætter det igen i sin start)
   if (!tilladt || trin.låst || (trin.tung && !trin.tungHøj)) sætTrin('basis');
   nulstilTrinMåling();
   grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000; // (grafiktrinnenes værn måler heller ikke lige efter et skift)
@@ -402,7 +412,7 @@ function nulstilTrinMåling() {
 }
 
 function vogtTrin(nu) {
-  if (!trinAuto || !trin.tilladt || trin.låst || grafiktrin() !== 'tablet') return;
+  if (!trinAuto || !trin.tilladt || trin.låst || trin.holdt || grafiktrin() !== 'tablet') return;
   const dt = (nu - trin.sidst) / 1000;
   trin.sidst = nu;
   // Et ryk, en skjult fane og billederne lige efter nye shadere tæller ikke (de siger intet om, hvad grafikkortet kan)
