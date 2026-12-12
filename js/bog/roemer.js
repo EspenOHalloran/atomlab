@@ -315,7 +315,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (io.z <= 0) måne(cx + io.x * k, cy, 0.9, 'Io');
     g.restore();
     // Det lille ur i hjørnet: timerne siden start (en viser for timerne på en skive med 12)
-    // (ikke på et lille lærred: "‹ Hylden" står i hjørnet, og skyderen siger det samme)
+    // (ikke på et lille lærred: skyderen siger det samme. Før A2, 12. december 2026, stod "‹ Hylden" også i hjørnet)
     const lille = Math.min(W, H) < 300;
     const cr = klem(rc * 0.17, 20, 38);
     if (!lille) {
@@ -359,7 +359,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   function ovenfra() {
     const a = rolig ? 1 : glat(0, 0.6, ur - insetFra);
     const b = klem(Math.min(W, H) * 0.55, 120, 230), h = b * 0.52;
-    // På et lille lærred står den nederst (øverst står "‹ Hylden")
+    // På et lille lærred står den nederst (der stod "‹ Hylden" øverst før A2, 12. december 2026)
     const x0 = W - b - 8, y0 = Math.min(W, H) < 300 ? H - h - 8 : 8;
     g.globalAlpha = a;
     g.fillStyle = 'rgba(3, 5, 10, 0.9)';

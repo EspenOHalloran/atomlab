@@ -95,7 +95,7 @@ tjek('laboratoriet: kortet "4 vandmolekyler ✓" står midt i scenen med "Forfra
   && (await page.textContent('#ild .topbjælke h2')) === 'Ild › Knaldgas', JSON.stringify(await KG('færdigKort')));
 await page.click('#ild .topbjælke h2 .sti-op');
 await page.waitForTimeout(500);
-tjek('"Ild" i stien viser bordet med stearinlyset og dets paneler igen (og stien siger "Ild")', !(await KG('aktiv')) && (await page.evaluate(() => atomlabTest.ild.scene())) === 'bord' && await page.isVisible('#ild-bord') && !(await page.isVisible('#knaldPanel')) && (await page.evaluate(() => atomlabTest.ild.tilstand().synlig)) && (await page.textContent('#ild .topbjælke h2')) === 'Ild');
+tjek('"Ild" i stien viser bordet med stearinlyset og dets paneler igen (og stien siger "Ild › Bordet")', !(await KG('aktiv')) && (await page.evaluate(() => atomlabTest.ild.scene())) === 'bord' && await page.isVisible('#ild-bord') && !(await page.isVisible('#knaldPanel')) && (await page.evaluate(() => atomlabTest.ild.tilstand().synlig)) && (await page.textContent('#ild .topbjælke h2')) === 'Ild › Bordet');
 // Luppens knap åbner knaldgassen, og linket i kortet om Jordens vand åbner "Ny stjerne" i Kosmos
 await page.evaluate(() => atomlabTest.ild.vælgScene('atomer'));
 await page.click('#ildKnaldgas');

@@ -73,6 +73,7 @@ const DELE = [
   ['ild', () => document.getElementById('ildKnaldgas').click(), 'Ild › Knaldgas'],
   ['gaader', () => document.getElementById('gaaderInd').click(), 'Gåderne › Antistof'],
   ['opdagelser', () => window.atomlabTest.opdagelser.åbn('einstein'), 'Opdagelserne › Einstein'],
+  ['system', () => window.atomlabTest.system.åbn(1), 'Det periodiske system › Hydrogen'],
 ];
 const målt = [];
 for (const [hash, gør, vej] of DELE) {
@@ -83,7 +84,7 @@ for (const [hash, gør, vej] of DELE) {
   tjek(`844×390, paneler foldet: ${vej}`, s.vej === vej && s.synlig, JSON.stringify(s));
 }
 const dårligPlads = målt.filter(([, s]) => !s.plads || !s.helt);
-tjek('stien står til venstre for knapperne, toplinjen bliver ikke højere, og stedet står helt (alle ni)', !dårligPlads.length, JSON.stringify(dårligPlads));
+tjek('stien står til venstre for knapperne, toplinjen bliver ikke højere, og stedet står helt (alle ti)', !dårligPlads.length, JSON.stringify(dårligPlads));
 
 // Kosmos: scenen står under stien og følger "Næste"
 await til(page, 'kosmos:tidhvorfor');
@@ -111,7 +112,32 @@ await til(page, 'gaader', () => document.getElementById('gaaderInd').click());
 await page.waitForFunction(() => document.querySelector('#gaader .sti-op'));
 await page.click('#gaader .topbjælke .sti-op');
 await page.waitForFunction(() => document.querySelector('#gaader .topbjælke h2').textContent === 'Gåderne');
-tjek('"Gåderne" i stien fører til skinnen (som "‹ Alle gåder")', await page.isHidden('#gaadeKort'));
+tjek('"Gåderne" i stien fører til skinnen (kortets "‹ Alle gåder" er væk)', await page.isHidden('#gaadeKort'));
+
+// A2 (12. december 2026): Stien er den ene vej op. De ekstra tilbage-knapper er væk, og delens navn fører tilbage
+await til(page, 'gaader', () => document.getElementById('gaaderInd').click());
+await page.waitForFunction(() => document.querySelector('#gaadeKort .gaade-spørgsmål'));
+const ekstra = await page.evaluate(() => ['#systemLuk', '#gaadeKort .gaade-tilbage', '#opdTilHylden', '#ildTilbage'].filter((v) => document.querySelector(v)));
+tjek('ingen ekstra tilbage-knapper ved siden af stien (Det periodiske system, Gåderne, Opdagelserne, Ild)', !ekstra.length, ekstra.join());
+await til(page, 'system', () => window.atomlabTest.system.åbn(26));
+await page.waitForFunction(() => document.querySelector('#system .sti-her')?.textContent === 'Jern');
+await page.click('#system .topbjælke .sti-op');
+await page.waitForFunction(() => !window.atomlabTest.system.valgt(), null, { timeout: 5000 });
+s = await læs(page, 'system');
+tjek('"Det periodiske system" i stien lukker kortet og går til tabellen, og stien siger kun delens navn', s.vej === 'Det periodiske system' && !(await page.evaluate(() => document.getElementById('system').classList.contains('detalje'))), JSON.stringify(s));
+await til(page, 'opdagelser', () => window.atomlabTest.opdagelser.åbn('huygens'));
+await page.waitForFunction(() => document.querySelector('#opdagelser .sti-op'));
+await page.click('#opdagelser .topbjælke .sti-op');
+await page.waitForFunction(() => !document.getElementById('opdHyldeSide').hidden, null, { timeout: 5000 });
+tjek('"Opdagelserne" i stien fører fra bogen til hylden', (await læs(page, 'opdagelser')).vej === 'Opdagelserne');
+// Ild: ved bordet siger stien "Ild › Bordet" (ikke den faste undertekst), og fra atomerne fører "Ild" til bordet
+await til(page, 'ild', () => window.atomlabTest.ild.vælgScene('atomer'));
+await page.waitForFunction(() => document.querySelector('#ild .sti-her')?.textContent === 'Atomerne');
+await page.click('#ild .topbjælke .sti-op');
+await page.waitForFunction(() => window.atomlabTest.ild.scene() === 'bord', null, { timeout: 5000 });
+await page.waitForTimeout(300);
+s = await læs(page, 'ild');
+tjek('"Ild" i stien fører fra atomerne til bordet, og stien siger "Ild › Bordet" uden link', s.vej === 'Ild › Bordet' && !(await page.$('#ild .sti-op')), JSON.stringify(s));
 await page.context().close();
 
 // ---------- Tablet og pc: Kosmos' sti og scene ----------
@@ -120,8 +146,32 @@ for (const [w, h] of [[1024, 768], [1920, 1080]]) {
   s = await til(page, 'kosmos:tidhvorfor');
   tjek(`${w}×${h}: Kosmos-stien og scenen, og "Vilde fænomener i rummet" er væk`, s.vej === 'Kosmos › Tid og rum › Hvordan kan det ske?' && s.linje.startsWith('Scene 1 af 5') && s.plads
     && await page.isHidden('#kosmos .topbjælke .system-status'), JSON.stringify(s));
+  // Ild ved bordet: stien står, og den faste undertekst "Kemi: Hvad brænder egentlig?" er skjult
+  s = await til(page, 'ild');
+  tjek(`${w}×${h}: Ild ved bordet siger "Ild › Bordet", og den faste undertekst er væk`, s.vej === 'Ild › Bordet' && s.plads && await page.isHidden('#ild .topbjælke .system-status'), JSON.stringify(s));
+  // Det periodiske system med et kort åbent: stien står inden for toplinjen
+  s = await til(page, 'system', () => window.atomlabTest.system.åbn(79));
+  for (let i = 0; i < 20 && s.vej !== 'Det periodiske system › Guld'; i++) { await page.waitForTimeout(250); s = await læs(page, 'system'); }
+  tjek(`${w}×${h}: "Det periodiske system › Guld" står helt ved siden af knapperne`, s.vej === 'Det periodiske system › Guld' && s.plads && s.helt, JSON.stringify(s));
   await page.context().close();
 }
+
+// ---------- Tablet (1024×768): under Huygens' tur i bogen er stien vejen op, og den fører til hylden ----------
+page = await nySide(1024, 768);
+await page.evaluate(() => { const f = JSON.parse(localStorage.getItem('atomlabFremgang')); delete f.forløb['saturns-oerer']; localStorage.setItem('atomlabFremgang', JSON.stringify(f)); });
+await page.goto(`${ADRESSE}/?test&forloebstart#opdagelser`);
+await page.waitForFunction(() => window.atomlabTest?.opdagelser);
+await page.evaluate(() => window.atomlabTest.opdagelser.åbn('huygens'));
+await page.waitForFunction(() => document.querySelector('#opdBog .bog-begynd'));
+await page.click('#opdBog .bog-begynd');
+await page.waitForFunction(() => window.atomlabTest.opdagelser.forløb.kører() === 'saturns-oerer', null, { timeout: 10000 });
+s = await læs(page, 'opdagelser');
+tjek('1024×768, under turen i bogen: "Opdagelserne › Huygens" står, og bladringen er væk', s.vej === 'Opdagelserne › Huygens' && s.synlig && s.plads
+  && await page.isHidden('#opdBog .bog-bund'), JSON.stringify(s));
+await page.click('#opdagelser .topbjælke .sti-op');
+await page.waitForFunction(() => !document.getElementById('opdHyldeSide').hidden, null, { timeout: 5000 });
+tjek('under turen fører "Opdagelserne" til hylden, og turen stopper', (await page.evaluate(() => window.atomlabTest.opdagelser.forløb.kører())) === null);
+await page.context().close();
 
 // ---------- Telefon på højkant (375×667): stien skubber ikke knapperne ned i bogen (stedet står under delens navn) ----------
 page = await nySide(375, 667);

@@ -1064,8 +1064,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.moveTo(bx + bw / 2, by + bh * 0.8);
     g.bezierCurveTo(bx + bw, by + bh, lx - 10 * k, m.ySkål - 4 * k, lx - 6 * k, m.ySkål - 6 * k);
     g.stroke();
-    // Uret, der viser timen (klokken 7 til 8, som Einsteins tog på s. 893). Under "‹ Hylden" (44 px høj i hjørnet), ikke
-    // bag den: Før dækkede knappen bøjlen på telefonen (B18, 30. november 2026)
+    // Uret, der viser timen (klokken 7 til 8, som Einsteins tog på s. 893). Står 56 px nede, hvor "‹ Hylden" stod i hjørnet
+    // før A2 (12. december 2026). Før det dækkede knappen bøjlen på telefonen (B18, 30. november 2026)
     const urX = m.rUr + 10, uy = m.rUr * 1.45 + 56;
     lommeur(urX, uy, m.rUr, { timer: 7 + s.timer, minutter: s.timer * 60 });
     tekst(`${dansk(s.timer * 60)} min`, urX, uy + m.rUr + 13, { str: 12 * k + 2, kursiv: true });

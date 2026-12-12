@@ -72,7 +72,7 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 | Regel | Bryder den i dag |
 |---|---|
 | A1 Én stemme | Værkstedet (opgavebjælke og pille), Molekyler ("Næste skridt" og panelet siger det samme), Stjerneovnen og Reaktoren (guide-kort og "Næste skridt"-boks). **Batteriet rettet 3. december 2026** (turen og Mindre på skærmen), Gåderne og Det periodiske system (egen linje) |
-| A2 Stien | Det periodiske system ("‹ Tilbage" i kortet), Gåderne ("‹ Alle gåder" i kortet), Opdagelserne ("‹ Hylden" nederst, og under turen i bogens hjørne). **Stedet i stien er fælles fra 11. december 2026** (`js/sti.js`) i alle dele med flere steder, også på telefonen; de ekstra tilbage-knapper er der stadig |
+| A2 Stien | **Rettet 12. december 2026.** Stedet i stien er fælles fra 11. december 2026 (`js/sti.js`) i alle dele med flere steder, også på telefonen, og de ekstra tilbage-knapper ved siden af stien er væk (Det periodiske system "‹ Tilbage", Gåderne "‹ Alle gåder", Opdagelserne "‹ Hylden" og Ild "‹ Tilbage til bordet"). Det periodiske system har fået stien ("Det periodiske system › Hydrogen"), og Ild siger "Ild › Bordet" i stedet for en fast undertekst |
 | A3 Én vigtig knap | De gamle paneler: "Skyd neutron", "+ 10 protoner", "Knaldgas" og "Byg stigen" ligner hinanden og alt andet |
 | A4 Kant og 44 px | Værkstedet, Stjerneovnen og Reaktoren (piller på 24-33 px, og status-piller, der ligner knapper). Batteriet rettet 3. december 2026 |
 | A5 Lagene | Spørgsmål ser ud på fire måder: gul pille, blågrøn boks (Stjerneovnen, Reaktoren), mørk linje (Solsystemet, Kosmos) og orange overskrift. "Ærligt talt" har tre farver |

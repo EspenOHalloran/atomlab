@@ -45,7 +45,7 @@ await page.click('#systemNæste');
 await page.waitForTimeout(3000);
 tjek('næste er cobalt', (await page.textContent('#sysNavn')).includes('Cobalt'));
 tjek('cobalt: stadig elektronsky', (await sky('#systemVisning')).til);
-await page.click('#systemLuk');
+await page.click('#system .sti-op');
 await page.waitForTimeout(3000);
 await page.click('#systemFiltre .filter[data-værdi="aedelgas"]');
 await page.waitForTimeout(2500);

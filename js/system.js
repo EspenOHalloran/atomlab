@@ -18,6 +18,7 @@ import { KATEGORI_INFO } from './data/kategorier.js';
 import { visHvorfor, lukHvorfor } from './lag.js';
 import { åbnFænomen, tagVentGrundstof } from './gaa.js';
 import { hentSkærm } from './skaerme.js';
+import { visSti } from './sti.js';
 
 const AFSTAND = 1.07; // afstand mellem felterne
 const BUE = 26; // radius på væggens bue
@@ -238,6 +239,7 @@ export function startSystem() {
     valgt = null;
     $('system').classList.remove('detalje');
   }
+  visSystemSti();
   væg.visible = true;
   verden.opdateringer.add(opdater);
   verden.styring.autoRotate = false;
@@ -572,7 +574,6 @@ function passerFilter(nr) {
 let skyKontakt = null; // kontakten "Elektronsky" (samme valg som i værkstedet)
 function lavKnapper() {
   skyKontakt = lavKontakt($('systemVisning'), 'Elektronsky');
-  $('systemLuk').addEventListener('click', () => lukDetalje());
   // Ringe eller elektronsky (samme knap og samme valg som i værkstedet)
   $('systemVisning').addEventListener('click', () => {
     const visning = atom.visning !== 'sky' ? 'sky' : 'ringe';
@@ -625,6 +626,7 @@ function visDetalje(nr, medLyd = true) {
   vægStyring(false);
   verden.styring.autoRotate = true;
   udfyldKort(nr);
+  visSystemSti();
   if (atom.visning !== gemtVisning()) atom.sætVisning(gemtVisning());
   skyKontakt.sæt(atom.visning === 'sky');
   atom.sætStraks(nr, typiskeNeutroner(nr), nr);
@@ -645,6 +647,7 @@ function lukDetalje(fraHistorik = false) {
   lyd.klik();
   valgt = null;
   $('system').classList.remove('detalje');
+  visSystemSti();
   atom.gruppe.visible = false;
   sætVindue($('systemVindue'));
   begrænsDrejning({ vandret: 0.55, lodret: 0.4 });
@@ -656,6 +659,12 @@ function lukDetalje(fraHistorik = false) {
   verden.styring.target.set(0, 0, 0);
   k.position.set(0, 0.6, afstand);
   passerTilBoks(VÆG_HALV_BREDDE, VÆG_HALV_HØJDE);
+}
+
+// Stien i toplinjen (js/sti.js, stilguiden A2): "Det periodiske system › Hydrogen", når et kort er åbent. Et tryk på
+// "Det periodiske system" lukker kortet (som Esc og telefonens tilbage-knap), så kortet ikke behøver sin egen tilbage-knap
+function visSystemSti() {
+  visSti('system', valgt ? [{ tekst: grundstof(valgt).navn }] : [], { op: () => lukDetalje(), opTitel: 'Tilbage til tabellen (Esc)' });
 }
 
 function udfyldKort(nr) {

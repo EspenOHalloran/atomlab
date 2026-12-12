@@ -191,9 +191,8 @@ export function lav() {
   gasKontakt = lavKontakt($('ildGas'));
   gasKontakt.knap.addEventListener('click', () => { lyd.klik(); sætGas(!gas); });
   $('ildTænd').addEventListener('click', () => { lyd.klik(); tændSelv(); });
-  $('ildTilbage').addEventListener('click', () => { lyd.klik(); vælgScene('bord'); });
   $('ildKnaldgas').addEventListener('click', () => { lyd.klik(); vælgScene('knaldgas'); });
-  // Knaldgassen (flyttet fra Molekyler): "‹ Tilbage til bordet" i dens panel
+  // Knaldgassen (flyttet fra Molekyler): "Til bordet" i kortet, når kæden er færdig
   lavKnaldgas({ tilbage: () => vælgScene('bord'), vært: 'ild', vindue: 'ildVindue' });
   $('ildAtomIgen').addEventListener('click', () => { lyd.klik(); atomScene.igen(); visStyring(); });
   $('ildAtomForfra').addEventListener('click', () => { lyd.klik(); atomScene.nulstil(); visStyring(); });
@@ -750,11 +749,13 @@ function vælgScene(id, { straks = false } = {}) {
   toningTimer = setTimeout(() => { if (nr === skiftNr && aktiv) gør(); }, id === 'atomer' ? TONING + 200 : TONING);
 }
 
-// Stien i toplinjen (js/sti.js, stilguiden A2): "Ild" ved bordet, "Ild › Atomerne" og "Ild › Knaldgas", og et tryk på
-// "Ild" går til bordet
-const STI = { atomer: 'Atomerne', knaldgas: 'Knaldgas' };
+// Stien i toplinjen (js/sti.js, stilguiden A2): "Ild › Bordet", "Ild › Atomerne" og "Ild › Knaldgas". Ved bordet er "Ild"
+// almindelig tekst, og den faste undertekst ("Kemi: Hvad brænder egentlig?") er skjult (har-sti). Ellers går et tryk på
+// "Ild" til bordet (panelets "‹ Tilbage til bordet" er væk, A2 12. december 2026)
+const STI = { bord: 'Bordet', atomer: 'Atomerne', knaldgas: 'Knaldgas' };
 function visIldSti() {
-  visSti('ild', STI[scene] ? [{ tekst: STI[scene] }] : [], { op: () => { lyd.klik(); vælgScene('bord'); }, opTitel: 'Tilbage til bordet' });
+  const op = scene === 'bord' ? null : () => { lyd.klik(); vælgScene('bord'); };
+  visSti('ild', [{ tekst: STI[scene] ?? 'Bordet' }], { op, opTitel: 'Tilbage til bordet' });
 }
 
 // Kameraet står forfra og lidt over, og bordet (eller atomerne) passer i billedet. Under turen ser det på trinets fokus

@@ -150,7 +150,7 @@ function flyvInd(id) {
   }
 }
 
-// Fra et kort tilbage til skinnen (‹ Alle gåder, Esc og "Alle gåder" under "Det så du")
+// Fra et kort tilbage til skinnen ("Gåderne" i stien, Esc og "Alle gåder" under "Det så du")
 function tilSkinnen(valg = {}) {
   if (!gåde) return;
   visOversigt({ ud: true, ...valg });
@@ -164,7 +164,8 @@ export function visGåde(id) {
   if (!bygget(g)) { visOversigt(); return; }
   gåde = g;
   fokusId = g.id;
-  // Stien i toplinjen (js/sti.js): "Gåderne › Antistof", og "Gåderne" går til skinnen som "‹ Alle gåder"
+  // Stien i toplinjen (js/sti.js): "Gåderne › Antistof", og "Gåderne" går til skinnen (kortets egen "‹ Alle gåder" er
+  // væk, A2 12. december 2026)
   visSti('gaader', [{ tekst: g.navn, titel: g.spørgsmål }], { op: () => { lyd.klik(); tilSkinnen(); }, opTitel: 'Alle gåder' });
   skinne?.skjul();
   trin = 0;
@@ -173,7 +174,6 @@ export function visGåde(id) {
   const kort = $('gaadeKort');
   kort.hidden = false;
   kort.innerHTML = `
-    <button class="knap lille gaade-tilbage" data-alle>‹ Alle gåder</button>
     <h3 class="gaade-spørgsmål">${tegn(g.spørgsmål)}</h3>
     <p class="gaade-dato">${tegn(g.dato)}</p>
     ${g.løst ? `<p class="gaade-løst">Løst! (${tegn(g.løst)})</p>` : ''}
