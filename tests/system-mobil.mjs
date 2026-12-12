@@ -64,7 +64,7 @@ for (const [navn, [w, h, mobil]] of Object.entries(enheder)) {
     await page.waitForTimeout(1200);
     tjek(`${navn}: andet tryk åbner jern`, (await T(() => atomlabTest.system.valgt())) === 26);
     tjek(`${navn}: ved atomet drejer én finger`, (await T(() => atomlabTest.system.styring())).én === 0);
-    await page.evaluate(() => document.getElementById('systemLuk').click());
+    await page.evaluate(() => document.querySelector('#system .sti-op').click());
     await page.waitForTimeout(1200);
     await snap();
     tjek(`${navn}: tilbage på væggen kan man flytte igen`, (await T(() => atomlabTest.system.styring())).pan);
@@ -99,7 +99,7 @@ for (const [navn, [w, h, mobil]] of Object.entries(enheder)) {
     tjek(`${navn}: væggen bliver i billedet`, mål[0] <= 9.61 && mål[1] <= 5.91, JSON.stringify(mål));
   }
   // Søgning
-  await page.evaluate(() => { document.getElementById('systemLuk').click(); });
+  await page.evaluate(() => { document.querySelector('#system .sti-op').click(); });
   const forslag = await T(() => ({
     jern: atomlabTest.system.søg('jern'), fe: atomlabTest.system.søg('fe'), tal: atomlabTest.system.søg('26'), kul: atomlabTest.system.søg('kul'), ingen: atomlabTest.system.søg('xyz'),
   }));
@@ -121,7 +121,7 @@ for (const [navn, [w, h, mobil]] of Object.entries(enheder)) {
   const åbnet = await T(() => document.getElementById('sysNavn').textContent);
   tjek(`${navn}: Enter åbner det første forslag`, (await T(() => atomlabTest.system.valgt())) && åbnet.includes('Guld'), åbnet);
   tjek(`${navn}: søgningen er ryddet`, (await page.inputValue('#systemSøg')) === '');
-  await page.evaluate(() => document.getElementById('systemLuk').click());
+  await page.evaluate(() => document.querySelector('#system .sti-op').click());
   await page.waitForTimeout(1200);
   // Filtre
   const chipsSynlige = await page.isVisible('#systemChips .filter');

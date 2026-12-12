@@ -611,7 +611,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.keyboard.press('ArrowRight');
   const første = await O(() => ({
     kører: atomlabTest.opdagelser.forløb.kører(), trin: atomlabTest.opdagelser.forløb.trin(), opslag: atomlabTest.opdagelser.vist().opslag,
-    låst: atomlabTest.opdagelser.låst(), bund: [getComputedStyle(document.getElementById('opdTilHylden')).display, getComputedStyle(document.querySelector('#opdBog .bog-pil')).display].join(),
+    låst: atomlabTest.opdagelser.låst(), bund: [getComputedStyle(document.querySelector('#opdagelser .topbjælke .sti-op')).display, getComputedStyle(document.querySelector('#opdBog .bog-bund')).display].join(), hylden: !!document.getElementById('opdTilHylden'),
     kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent, scene: atomlabTest.opdagelser.scene()?.tilstand().trin,
   }));
   // "Spring over": opslaget bliver et laboratorium, og bladringen virker igen
@@ -634,8 +634,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.click('#opdBog .bog-begynd');
   await page.waitForTimeout(300);
   const anden = await O(() => ({ kører: atomlabTest.opdagelser.forløb.kører(), opslag: atomlabTest.opdagelser.vist().opslag, scene: atomlabTest.opdagelser.scene()?.tilstand().trin }));
-  tjek('fortællingen starter efter "Begynd" første gang (låst bladring, "‹ Hylden" fremme, kapitlet "Haag, 1655"), "Udforsk selv" giver laboratoriet, og anden gang starter den ikke',
-    første.kører === 'saturns-oerer' && første.trin === 'linse' && første.opslag === 'fortaelling' && første.låst && /^(?!none).*,none$/.test(første.bund) && første.kapitel === 'Haag, 1655' && første.scene === 'linse'
+  tjek('fortællingen starter efter "Begynd" første gang (låst bladring, stien "Opdagelserne" fremme og ingen "‹ Hylden", kapitlet "Haag, 1655"), "Udforsk selv" giver laboratoriet, og anden gang starter den ikke',
+    første.kører === 'saturns-oerer' && første.trin === 'linse' && første.opslag === 'fortaelling' && første.låst && /^(?!none).*,none$/.test(første.bund) && !første.hylden && første.kapitel === 'Haag, 1655' && første.scene === 'linse'
     && !sprunget.låst && sprunget.scene === 'fri' && sprunget.igen && sprunget.kapitel === 'Saturns ører'
     && anden.kører === null && anden.opslag === 'fortaelling' && anden.scene === 'fri', JSON.stringify({ første, sprunget, anden }));
 
@@ -1013,7 +1013,7 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i fortællingen har lærredet plads (mindst 140 px), og lærredet, skyderen, tavlens tegninger og knapperne er inden for skærmen`,
     mål.length === 3 && mål.every((m) => m.lærred >= 140 && m.inde && !m.bred), JSON.stringify(mål));
-  // Tychos tur (T2): i alle fem trin har lærredet plads, alt er inden for skærmen, og "‹ Hylden" dækker ikke kapitlets titel
+  // Tychos tur (T2): i alle fem trin har lærredet plads, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('tycho'));
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
@@ -1027,7 +1027,7 @@ for (const [navn, opsætning] of [
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
       const c = document.querySelector('#opdBog canvas').getBoundingClientRect();
       const ting = [...document.querySelectorAll('#opdBog .hs-nat input, #opdBog .ts-sammen, #opdBog .ts-maal, .forløb-linje button')].map((e) => e.getBoundingClientRect());
-      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.getElementById('opdTilHylden').getBoundingClientRect();
+      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.querySelector('#opdagelser .topbjælke .sti-op').getBoundingClientRect();
       const r = document.createRange();
       r.selectNodeContents(kap);
       const tk = r.getBoundingClientRect();
@@ -1036,9 +1036,9 @@ for (const [navn, opsætning] of [
     }));
     if (trin !== 'falmer') { await O(() => atomlabTest.opdagelser.forløb.visMigNu()); await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 12000); await page.click('.forløb-linje .fl-næste'); }
   }
-  tjek(`${navn}: i Tychos tur har lærredet plads (mindst 140 px) i alle fem trin, alt er inden for skærmen, og "‹ Hylden" dækker ikke kapitlets titel`,
+  tjek(`${navn}: i Tychos tur har lærredet plads (mindst 140 px) i alle fem trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målT.length === 5 && målT.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målT));
-  // Rømers tur (R2): i alle fire trin har lærredet plads, alt er inden for skærmen, og "‹ Hylden" dækker ikke kapitlets titel
+  // Rømers tur (R2): i alle fire trin har lærredet plads, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
@@ -1054,7 +1054,7 @@ for (const [navn, opsætning] of [
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
       const c = document.querySelector('#opdBog canvas').getBoundingClientRect();
       const ting = [...document.querySelectorAll('#opdBog .hs-under input, #opdBog .hs-under .ts-maal, .forløb-linje button')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect());
-      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.getElementById('opdTilHylden').getBoundingClientRect();
+      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.querySelector('#opdagelser .topbjælke .sti-op').getBoundingClientRect();
       const r = document.createRange();
       r.selectNodeContents(kap);
       const tk = r.getBoundingClientRect();
@@ -1063,7 +1063,7 @@ for (const [navn, opsætning] of [
     }));
     if (trin !== 'november') await page.click('.forløb-linje .fl-næste');
   }
-  tjek(`${navn}: i Rømers tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og "‹ Hylden" dækker ikke kapitlets titel`,
+  tjek(`${navn}: i Rømers tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målR.length === 4 && målR.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målR));
   // Rømers gåde (R3): tegningen har plads, Jorden (mindst 44 px) er inden for skærmen, og efter november kan "Svar" nås
   await O(() => atomlabTest.opdagelser.hylden());
@@ -1104,7 +1104,7 @@ for (const [navn, opsætning] of [
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
       const c = document.querySelector('#opdBog canvas').getBoundingClientRect();
       const ting = [...document.querySelectorAll('#opdBog .hs-under button, #opdBog .hs-under input, #opdBog .es-maal, .forløb-linje button')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect());
-      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.getElementById('opdTilHylden').getBoundingClientRect();
+      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.querySelector('#opdagelser .topbjælke .sti-op').getBoundingClientRect();
       const r = document.createRange();
       r.selectNodeContents(kap);
       const tk = r.getBoundingClientRect();
@@ -1113,7 +1113,7 @@ for (const [navn, opsætning] of [
     }));
     if (trin !== 'gps') await page.click('.forløb-linje .fl-næste');
   }
-  tjek(`${navn}: i Einsteins tur har lærredet plads (mindst 140 px) i alle fire trin, knapperne, skyderen og tallene er inden for skærmen, og "‹ Hylden" dækker ikke kapitlets titel`,
+  tjek(`${navn}: i Einsteins tur har lærredet plads (mindst 140 px) i alle fire trin, knapperne, skyderen og tallene er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målE.length === 4 && målE.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målE));
   await ctx.close();
 }

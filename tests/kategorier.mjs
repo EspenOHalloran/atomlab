@@ -63,7 +63,7 @@ tjek('forsøget kan skifte metal (cæsium)', await T(() => document.querySelecto
 await page.click('#katMedlemmer .kat-medlem:has-text("Na")');
 await page.waitForTimeout(300);
 tjek('et medlem åbner grundstoffet (natrium), og kategorikortet skjules', (await T(() => atomlabTest.system.valgt())) === 11 && !(await kortVist()));
-await page.click('#systemLuk');
+await page.click('#system .sti-op');
 await page.waitForFunction(() => !atomlabTest.system.valgt(), null, { timeout: 5000 });
 tjek('kortet kommer igen, når grundstoffet lukkes', await kortVist());
 // Søgning skjuler kortet
@@ -114,7 +114,9 @@ const plutonium = await page.isVisible('#sysLag');
 await T(() => atomlabTest.system.åbn(112));
 const cn = await page.evaluate(() => ({ lag: getComputedStyle(document.getElementById('sysLag')).display, mere: getComputedStyle(document.getElementById('sysMere')).display }));
 tjek('copernicium viser ikke plutoniums linjer', plutonium && cn.lag === 'none' && cn.mere === 'none', JSON.stringify(cn));
-tjek('knappen hedder "‹ Tilbage"', (await page.textContent('#systemLuk')).trim() === '‹ Tilbage');
+// A2 (12. december 2026): Stien er den ene vej tilbage. Kortet har ingen egen tilbage-knap, og stien siger, hvor man er
+const sti = await page.evaluate(() => ({ tekst: document.querySelector('#system .topbjælke h2').textContent.replace(/\s+/g, ' ').trim(), op: document.querySelector('#system .sti-op')?.title, luk: !!document.getElementById('systemLuk') }));
+tjek('stien siger "Det periodiske system › Copernicium", navnet fører tilbage til tabellen, og "‹ Tilbage" er væk', sti.tekst === 'Det periodiske system › Copernicium' && /tabellen/.test(sti.op) && !sti.luk, JSON.stringify(sti));
 // Fra værkstedet (et andet grundstof er åbent i Det periodiske system, når man kommer tilbage)
 await T(() => atomlabTest.system.åbn(10));
 await page.click('#systemByg');

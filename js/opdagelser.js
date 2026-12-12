@@ -36,7 +36,6 @@ let aktiv = false;
 let bog = null; // den åbne bog fra lavBog (eller null på hylden)
 let åbnerNr = 0; // så en langsom hentning af teksterne ikke åbner en bog, man allerede har forladt
 let åben = null; // { b, tekster, scenemodul } for den åbne bog
-let tilbageKnap = null; // "‹ Hylden", som flyttes ind i bogens række med "‹" og "›" (så bogen får hele højden)
 
 function rygHTML(b) {
   if (b.bygget) {
@@ -158,7 +157,6 @@ async function åbnBog(id, { fortælling = false } = {}) {
       return scene;
     },
   });
-  $('opdBog').querySelector('.bog-bund').prepend(tilbageKnap);
   $('opdHyldeSide').hidden = true;
   $('opdBogSide').hidden = false;
   $('opdagelser').classList.add('bog-åben');
@@ -202,8 +200,6 @@ export function lavOpdagelser() {
     if (b.bygget) åbnBog(b.id);
     else $('opdLinje').textContent = rygLinje(b);
   });
-  tilbageKnap = $('opdTilHylden');
-  tilbageKnap.addEventListener('click', () => { lyd.klik(); visHylde(); });
   // Esc går fra bogen til hylden, og piletasterne bladrer. Esc lytter i capture-fasen, så en åben dialog ses, før
   // main.js lukker den.
   addEventListener('keydown', (h) => {

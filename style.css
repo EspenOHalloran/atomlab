@@ -902,7 +902,6 @@ button { font: inherit; color: inherit; }
 .system-kort::-webkit-scrollbar { display: none; }
 /* Knapperne øverst i kortet bliver stående, når man ruller */
 .kort-styring { position: sticky; top: -14px; z-index: 1; display: flex; gap: 6px; justify-content: flex-end; margin: -14px -14px 0; padding: 10px 14px 6px; background: linear-gradient(rgba(12, 18, 38, 0.97) 75%, rgba(12, 18, 38, 0)); border-radius: var(--radius) var(--radius) 0 0; }
-.kort-styring #systemLuk { margin-left: 6px; }
 .kort-styring #systemVisning { margin-right: auto; }
 #system.detalje .system-kort { display: flex; }
 #system.detalje .system-filtre { display: none; }
@@ -1618,7 +1617,6 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #gaader:not(.paa-kort) .gaader-panel { display: none; }
 #gaader .gaade-kort[hidden] { display: none; }
 #gaader .gaade-kort { display: flex; flex-direction: column; gap: 10px; }
-#gaader .gaade-tilbage { align-self: flex-start; }
 #gaader .gaade-spørgsmål { margin: 2px 0 0; font-size: 21px; line-height: 1.25; color: var(--tekst); }
 #gaader .gaade-dato { margin: -6px 0 0; font-size: 13px; color: var(--svag); }
 #gaader .gaade-nyt { margin: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 212, 59, 0.45); background: rgba(255, 212, 59, 0.07); font-size: 14px; line-height: 1.45; }
@@ -1711,7 +1709,6 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .opd-omslag-navn { max-width: 100%; overflow: hidden; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; opacity: 0.85; } /* Én linje, så navnet aldrig skubbes ned over årstallet (Tycho, T3) */
 #opdagelser .opd-linje { margin: 0; padding: 9px 16px; max-width: 40em; border-radius: 18px; background: var(--panel); border: 1px solid var(--panel-kant); text-align: center; font-size: 16px; line-height: 1.4; }
 #opdagelser .opd-bog-side { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: center; }
-#opdagelser .opd-tilbage { grid-column: 1; justify-self: start; min-height: 44px; white-space: nowrap; }
 #opdagelser .bog { width: min(1040px, 100%); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 #opdagelser .bog-ramme { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: clamp(14px, 3vw, 34px); border-radius: 6px; background: radial-gradient(ellipse at 50% 42%, var(--bog-papir) 55%, var(--bog-papir-mork)); color: var(--bog-blaek); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 50px rgba(120, 80, 30, 0.25); touch-action: pan-y; }
 #opdagelser .bog-ramme::-webkit-scrollbar { display: none; }
@@ -1788,6 +1785,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog-intro-tekst::first-letter { float: left; margin: 5px 7px 0 0; padding: 2px 7px 0; font-size: 50px; line-height: 0.85; color: var(--bog-papir); background: var(--bog-blaek); border-radius: 2px; box-shadow: inset 0 0 0 2px var(--bog-papir), inset 0 0 0 3px var(--bog-blaek); }
 #opdagelser .bog-tekst { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.5; }
 #opdagelser .bog-bund { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); align-items: center; gap: 14px; }
+#opdagelser .bog-bund > :first-child { grid-column: 2; } /* "‹", sidetallet og "›" i midten ("‹ Hylden" stod i kolonne 1 før A2, 12. december 2026) */
 #opdagelser .bog-pil[data-bladr="-1"] { grid-column: 2; }
 #opdagelser .bog-midt { grid-column: 3; }
 #opdagelser .bog-pil[data-bladr="1"] { grid-column: 4; }
@@ -2005,12 +2003,8 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .ag-eget-række { font-size: 20px; opacity: 1; overflow-wrap: anywhere; }
 #opdagelser .ag-eget-småt { margin: 0; font-size: 13px; opacity: 0.7; }
 #opdagelser.i-forløb > .opd-rum { display: grid !important; grid-area: vindue !important; } /* Forløbet i bogen: bogen er scenen, og bladringen er væk imens */
-/* Under turen: "‹ Hylden" er fremme (stilguiden B3) i bogens øverste hjørne, så tegningen beholder sin plads, og
-   bladringen er væk */
-#opdagelser.i-forløb .bog { position: relative; }
-#opdagelser.i-forløb .bog-bund { position: absolute; top: 6px; left: 6px; z-index: 2; display: block; }
-#opdagelser.i-forløb .bog-bund :is(.bog-pil, .bog-midt) { display: none; }
-#opdagelser.i-forløb .opd-tilbage { background: color-mix(in srgb, var(--bog-blaek) 88%, transparent); color: var(--bog-papir); border-color: transparent; }
+/* Under turen er bladringen væk. Vejen op er stien i toplinjen ("Opdagelserne" går til hylden, stilguiden A2 og B3) */
+#opdagelser.i-forløb .bog-bund { display: none; }
 #opdagelser.i-forløb .forløb-linje { margin-bottom: 8px; }
 #opdagelser .bog-sider-opslag { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; height: 100%; min-height: 0; } /* "Bogen fra 1659" (H4): siderne fra bogen med de glødende steder (js/bog.js, slags 'sider') */
 #opdagelser .bs-faner, #opdagelser .bs-steder { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -2181,7 +2175,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .bog-scene-opslag > .bog-scene { grid-row: 2; grid-column: 1; }
 #opdagelser .lg-tekst > .bog-næste { justify-self: end; }
 @media (max-height: 500px) and (orientation: landscape) { #opdagelser .bog-midt .bog-prikker { display: none; } #opdagelser .bog-pil { min-height: 44px; } #opdagelser .bog-scene-opslag > .bog-næste { grid-row: 1; grid-column: 1; justify-self: end; align-self: center; } #opdagelser .bog-scene-opslag > .bog-næste .bog-næste-knap { flex-direction: row; align-items: baseline; gap: 6px; min-height: 44px; padding: 4px 12px; } #opdagelser .bog-scene-opslag > .bog-næste .bn-titel { font-size: 15px; } #opdagelser .bog-scene-opslag > .bog-kapitel { padding-right: 0; } #opdagelser .bog-ramme[data-opslag="gaaden"] .bog-scene-opslag > .bog-næste { display: none; } #opdagelser .lg-regnestykke.lg-regn-formel { font-size: 24px; } #opdagelser .lg-trin-tekst { font-size: 16px; } } /* Lav skærm på langs: kun "Side 2 af 6" og pilene, og "Næste side" står på kapitlets linje, så tegningen beholder højden. I gåderne er der ikke plads (Rømers tegning skal være mindst 180 px), så dér er vejen gådens egen knap, når den er løst, og pilene */
-@media (max-width: 560px) { #opdagelser .lg-regnestykke.lg-regn-formel { font-size: 24px; } #opdagelser .bog-prik { width: 22px; } #opdagelser .bog-bund { grid-template-columns: auto auto auto auto; justify-content: space-between; } #opdagelser .bog-pil { min-width: 50px; font-size: 28px; } #opdagelser .bog-sidetal { min-width: 0; font-size: 14px; } } /* Telefon på højkant: "‹ Hylden", pilene og "Side 2 af 6" med prikkerne fordelt over bredden (i midten var der ikke plads til dem ved siden af "‹ Hylden") */
+@media (max-width: 560px) { #opdagelser .lg-regnestykke.lg-regn-formel { font-size: 24px; } #opdagelser .bog-prik { width: 22px; } #opdagelser .bog-bund { grid-template-columns: auto auto auto; justify-content: space-between; } #opdagelser .bog-bund > :first-child { grid-column: auto; } #opdagelser .bog-pil { min-width: 50px; font-size: 28px; } #opdagelser .bog-sidetal { min-width: 0; font-size: 14px; } } /* Telefon på højkant: pilene og "Side 2 af 6" med prikkerne fordelt over bredden */
 #opdagelser .lg-skema { --celle: 54px; display: grid; grid-template-columns: repeat(var(--n), var(--celle)); grid-auto-rows: 44px; gap: 6px; }
 #opdagelser .lg-felt { position: relative; border: 1px solid color-mix(in srgb, var(--bog-blaek) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--bog-papir) 70%, #fff); color: var(--bog-blaek); font: 17px/1 var(--bog-skrift); cursor: pointer; transition: transform 0.55s ease-in-out, opacity 0.25s 0.45s, box-shadow 0.3s; }
 #opdagelser .lg-felt:disabled { cursor: default; }
