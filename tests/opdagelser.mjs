@@ -1686,14 +1686,14 @@ for (const [navn, opsætning] of [
   const bog = await page.evaluate(() => {
     const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
     const knap = document.querySelector('#opdBog .bog-begynd').getBoundingClientRect();
-    const knapper = [...document.querySelectorAll('#opdBog .bog-bund :is(.opd-tilbage, .bog-pil)')].map((e) => e.getBoundingClientRect());
+    const knapper = [...document.querySelectorAll('#opdBog .bog-bund .bog-pil')].map((e) => e.getBoundingClientRect());
     // Prikkerne (8. december 2026) står mellem pilene, hvor der er plads (ellers er de skjult)
     const prikker = [...document.querySelectorAll('#opdBog .bog-prik')].map((e) => e.getBoundingClientRect()).filter((x) => x.width);
     const inde = (x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.bottom <= innerHeight + 0.5;
     const alle = knapper.concat(prikker);
     return {
       begyndSes: knap.top >= ramme.top && knap.bottom <= ramme.bottom + 0.5,
-      knapper: knapper.length === 3 && knapper.every((k) => inde(k) && k.height >= 44) && prikker.every(inde),
+      knapper: knapper.length === 2 && knapper.every((k) => inde(k) && k.height >= 44) && prikker.every(inde),
       overlap: alle.some((a, i) => alle.some((c, j) => i < j && a.right > c.left + 0.5 && c.right > a.left + 0.5 && a.bottom > c.top && c.bottom > a.top)),
       bred: document.documentElement.scrollWidth > innerWidth + 1,
     };
