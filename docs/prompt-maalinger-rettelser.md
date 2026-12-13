@@ -27,6 +27,8 @@ Spor: Måner. Navngiv chatten "Måner · Skyggerne glider". Tjek først i `origi
 
 ## 2. Små fejl: Høj-reglen, Titans atmosfære og søen
 
+**Lavet 13. december 2026** (Småting, se [lige-nu/smaating.md](lige-nu/smaating.md)): 1-3 rettet, 4 ikke fundet (under Åbne punkter).
+
 Spor: Småting. Navngiv chatten "Småting · Høj-reglen og Titans atmosfære". Tjek først i `origin/main`. Model Opus, effort medium.
 
 **Læs først:** `docs/lige-nu/smaating.md`, `docs/kode/grafiktrin.md`, `js/grafiktrin.js` (`vurder` og `vogtGrafik`), `docs/maalinger/grafiktrin-2026-12.md` (måling 7-9) og tjekliste C og E.
