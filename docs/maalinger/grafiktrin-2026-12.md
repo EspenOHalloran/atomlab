@@ -159,3 +159,11 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Mens dagen går:** ingen ryk ved "skyggerne regnes".
 - **Shadere ved valget af månen:** stadig 63-92 ms ("shadere" i tegn) og en ny shader på 23-43 ms ved Enceladus og Titan (`tKort, uHarKort, uSol` og `uSol, uLys, uKamKm`), samme mønster som på Iris Xe. 410 ms ved starten af Solsystemet (382 ms shadere) og 87-135 ms ved "‹ Menu".
 - **Øjnene, jeres skærmbillede af Europa (13. december):** Blokkene ser for kantede ud (som slebne ædelsten), og mønsteret skifter fra flade til flade på den samme sten. Set i koden (`js/maaner/blokke.js`): blokkene er en icosaeder (80 trekanter) skåret af 6 planer med flad skygning, og detaljen lægges på fra tre retninger i rummet (`vRel`, vægtet med `pow(abs(n), 4)`), så hver flade får sin egen retning, og mønsteret springer ved kanten. Mønsteret er isens eget (revnerne i jorden), så blokkene ligner jorden "malet på". Fladerne er ens hvide uden variation, og blokkene møder jorden uden en overgang. Skyggerne fra bakkerne er helt sorte og har en takket kant på højre side.
+
+## Måling 9: RTX 4060 i Høj valgt selv (13. december 2026 kl. 09:35, jeres måling)
+*Samme maskine som måling 8, Høj valgt i hjælpen (så automatikken ikke kan gå ned). Lærred 5160×2160 (pixelRatio 1,5). Europa, Enceladus og Titan, 141 s.*
+
+- **Høj kører perfekt:** 100 billeder/s, median 10 ms, **99 % under 10 ms**, kun 5 ryk (alle ved valget af månen, 68-102 ms). 1,62 mio. trekanter, teksturer højst 682 MB. Shaderne højst 4 ms (de var lavet i forvejen), kortene højst 13 ms pr. strimmel.
+- **Men grafikkortet bruger 9,6 af 10 ms** (100 Hz). Det er den samme tid, som fik automatikken til at gå ned i måling 8. **Reglen er altså for streng:** den faldt fra et Høj, der ikke hakkede. Billeder/s bør afgøre faldet. Grafikkortets tid er kun brug for, når der skal gås op.
+- **Der er ingen luft tilbage i Høj ved 5160×2160.** Den største post er opløsningen (1,5 × 1,5 = 2,25 gange skærmens pixel). Det er den dyreste form for kantudglatning.
+- **Øjnene (jeres ord):** "Det kører super flydende." Ønske: Høj må gerne være ægte høj og lækker på et rigtigt grafikkort (RTX 4060 mobile): skru op for skygger, teksturer, kantudglatning mv.
