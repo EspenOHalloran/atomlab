@@ -45,8 +45,9 @@ const hukommelse = { nu: 0, højst: 0, pr: new Map() }; // teksturerne i grafikk
 // Det, der sker i det billede, der tegnes nu (nulstilles, når et nyt billede starter)
 let akt = nytBillede(0);
 function nytBillede(t) {
-  return { start: t, slut: t, tegn: 0, upload: 0, uploads: [], shader: 0, programmer: [], mipmap: 0 };
+  return { start: t, slut: t, tegn: 0, upload: 0, uploads: [], shader: 0, programmer: [], mipmap: 0, noter: [] };
 }
+let forrigeNoter = []; // (noterne fra billedet før: et ryk kan vise sig ét billede efter det arbejde, der gav det)
 let forrigeStart = 0;
 let skjult = false; // fanen var skjult: billedet efter tæller ikke
 let sidsteHeap = 0;
@@ -67,6 +68,10 @@ export function start() {
   if (!verden.renderer || globalThis.atomlabMåler) return;
   globalThis.atomlabMåler = hændelse; // andre moduler kan melde noget (fx en kamerarejse): atomlabMåler?.('…')
   globalThis.atomlabMålerKontakter = sætKontakter; // og lægge kontakter i feltet (fx Stå på Mars)
+  // En note til det billede, der tegnes nu (fx "skygge: lag 2 grov 3/32"): står ved rykket, hvis billedet bliver et
+  globalThis.atomlabMålerBillede = (tekst) => { if (akt.noter.length < 4) akt.noter.push(tekst); };
+  // Ekstra linjer i "Kopiér" fra en skærm (fx skyggernes strimler): fn giver en liste af linjer, null fjerner dem
+  globalThis.atomlabMålerLinjer = (navn, fn) => { if (fn) ekstraLinjer.set(navn, fn); else ekstraLinjer.delete(navn); };
   hægtPå();
   // Gløden laver sine billeder forfra (ved en anden størrelse), så de kommer med i hukommelsen
   verden.komponist.setSize(2, 2);
@@ -286,6 +291,7 @@ function billedStart() {
   gørRykFærdige(t);
   skjult = false;
   forrigeStart = t;
+  forrigeNoter = akt.noter;
   akt = nytBillede(t);
   // Oprydning i hukommelsen (kun Chrome kan se det): heapen falder pludselig
   const heap = performance.memory?.usedJSHeapSize;
@@ -305,7 +311,7 @@ function gørOp(t) {
   if (interval < RYK) return;
   total.ryk++;
   const opdater = Math.max(0, akt.slut - akt.start - akt.tegn);
-  ryk.push({ t: forrigeStart, til: t, interval, opdater, tegn: akt.tegn, årsager: årsager(akt), færdig: false });
+  ryk.push({ t: forrigeStart, til: t, interval, opdater, tegn: akt.tegn, årsager: [...årsager(akt), ...noterAf(akt)], færdig: false });
   if (ryk.length > MAKS_RYK) {
     // Fuld liste: et ryk uden kendt årsag smides ud før et med (så de vigtige bliver, også når alt er langsomt)
     const i = ryk.findIndex((r) => r.færdig && !r.årsager.length);
@@ -324,6 +330,14 @@ function gørRykFærdige(t) {
     }
     r.færdig = true;
   }
+}
+
+// Noterne fra billedet (og billedet før, hvis de er andre), fx hvad skyggerne regnede
+function noterAf(b) {
+  const ud = [...b.noter];
+  const før = forrigeNoter.filter((n) => !b.noter.includes(n));
+  if (før.length) ud.push(`billedet før: ${før.join(', ')}`);
+  return ud;
 }
 
 // Hvad skete der i billedet og lige før? (de største først)
@@ -456,6 +470,10 @@ export function tekst() {
   ];
   for (const r of ryk) linjer.push(rykLinje(r));
   if (!ryk.length) linjer.push('(ingen)');
+  for (const [navn, fn] of ekstraLinjer) {
+    linjer.push('', `${navn}:`);
+    try { linjer.push(...fn()); } catch { linjer.push('(kunne ikke læses)'); }
+  }
   return linjer.join('\n');
 }
 
@@ -474,6 +492,7 @@ function rykLinje(r) {
 // liste: [{ navn, til, skift(til) }], eller null for at fjerne dem. Står i feltet og i "Kopiér".
 let kontakter = null;
 let kontaktBoks = null;
+const ekstraLinjer = new Map(); // navn → fn (atomlabMålerLinjer)
 function sætKontakter(navn, liste) {
   kontakter = liste ? { navn, liste } : null;
   tegnKontakter();

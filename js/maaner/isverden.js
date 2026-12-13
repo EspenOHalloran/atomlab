@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
-import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl } from '../solsystem/landskab-kerne.js';
+import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl, SKYGGE_GLID_GLSL, SKYGGE_GLID_HOVED } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
 import { MÅNE_KLODE } from './maaneklode.js';
@@ -73,8 +73,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   ${sne ? '#define SNE' : ''}
   ${detaljeHoved(måne, dTrin)}
   uniform sampler2D tF0, tF1, tF2, tF3;   // isens lysstyrke (grå, 0,5 = lagets middel, uden skyggerne)
-  uniform sampler2D tS0, tS1, tS2, tS3;   // skyggekort (1 = i sol)
+  uniform sampler2D tS0, tS1, tS2, tS3;   // skyggekort (afstanden til kanten, i fire kanaler, se SKYGGE_GLID_GLSL)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (ambient occlusion)
+  ${SKYGGE_GLID_GLSL}
   uniform float uAO, uSkygger;
   uniform vec3 uSol;                       // mod Solen (verden: øst, op, syd)
   uniform float uSolLys;                   // sollyset på en flade vinkelret på Solen (0, når Solen er bag planeten)
@@ -350,7 +351,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     tone = mix(tone, vec3(0.9, 0.95, 1.0), klBlaa);
     vec3 c = A * tone;
     // Skygger fra landskabet og klumperne, og hvor meget af himlen og den lyse is omkring der ses
-    float sk = mix(1.0, skyggeAf(lagLaes(tS0, tS1, tS2, tS3, u0, u1, u2, u3, w)), uSkygger) * klSk;
+    float sk = mix(1.0, skyggeAf(skyggeLaes(u0, u1, u2, u3, w)), uSkygger) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
     #ifdef DETALJE
@@ -411,6 +412,7 @@ const blokHoved = (sne, solTan) => /* glsl */ `
   ${LAG_GLSL}
   ${skyggeKantGlsl(Number(solTan))}
   uniform sampler2D tS0, tA0;
+  ${SKYGGE_GLID_HOVED}
   uniform float uAO, uSkygger;
   uniform vec3 uSol;
   uniform float uSolLys;
@@ -421,7 +423,7 @@ const blokHoved = (sne, solTan) => /* glsl */ `
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
-    float skL = mix(1.0, skyggeAf(texture2D(tS0, u0).r), uSkygger) * sk;
+    float skL = mix(1.0, skyggeAf(dot(texture2D(tS0, u0), uSkV[0]) + uSkS.x), uSkygger) * sk;
     float ao = uAO > 0.0 ? texture2D(tA0, u0).r : 1.0;
     ao = mix(1.0, ao * ao, uAO) * (0.75 + 0.25 * max(n.y, 0.0));
     float i = max(dot(n, uSol), 0.0);
@@ -606,14 +608,15 @@ export function lavIsverden({ renderer, data, hent, st }) {
   // Skyggerne som afstand til kanten (glatte, skarpe kanter), og lag 0 (2 km) i 2048 × 2048 på pc, ca. 1 m pr. pixel
   // (jeres fund 7. december 2026: kantede, sorte klatter, når lyset gled ind over skrænten ved Damascus Sulcus).
   // Grafiktrinnet Høj (10. december 2026): lag 0 i 4096 (ca. 0,5 m pr. pixel) og et finere net tæt på (1536 × 1200).
-  // Højs løft (jeres go 11. december 2026): alle fire lag i 4096 (skarpere skygger 1-60 km væk). Kortene har kun én
-  // kanal i Normal og Høj (R8: 4 × 2 × 16 MB i stedet for 4 × 2 × 64 MB), og der regnes dobbelt så mange pixel pr.
-  // billede i Høj, så en runde, mens Solen flytter sig, ikke tager længere end før (ca. 128 billeder). Tablet er uændret.
+  // Højs løft (jeres go 11. december 2026): alle fire lag i 4096 (skarpere skygger 1-60 km væk), og der regnes dobbelt
+  // så mange pixel pr. billede i Høj, så en runde, mens Solen flytter sig, ikke tager længere end før (ca. 128 billeder).
+  // Skyggerne glider (glid, 13. december 2026): ét kort med fire kanaler pr. lag (før to kort med én kanal i Normal og
+  // Høj, så Høj bruger 4 × 64 MB i stedet for 4 × 2 × 16 MB, Normal 28 i stedet for 14 MB og Tablet 12,5 i stedet for 25 MB).
   const kerne = lavKerne({
     renderer, R, bred: SOL_TAN, maks: ML.maks, hMaks: () => data.hMaks, kant: true,
     skyggeStr: TEST_HURTIG ? null : efterTrin([1024, 512, 1024, 512], [2048, 1024, 1024, 1024], [4096, 4096, 4096, 4096]),
     net: TEST_HURTIG ? null : efterTrin([640, 640], [1024, 900], [1536, 1200]),
-    rød: efterTrin(false, true), strimmel: TEST_HURTIG ? null : skyggeStrimmel(),
+    rød: efterTrin(false, true), strimmel: TEST_HURTIG ? null : skyggeStrimmel(), glid: true,
   });
   const u = {
     ...kerne.u,
@@ -871,7 +874,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       return {
         måne: MÅ.id, planet: PL.id, ringe: Boolean(ringStreg),
         klokke, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, regner: k.regner,
-        groveSkygger: k.groveSkygger, strimler: k.strimler, strimmel: k.strimmel,
+        groveSkygger: k.groveSkygger, strimler: k.strimler, strimmel: k.strimmel, glid: k.glid,
         solHøjde: THREE.MathUtils.radToDeg(Math.asin(sol.y)), solKompas: (THREE.MathUtils.radToDeg(Math.atan2(sol.x, -sol.z)) + 360) % 360,
         solSynlig, fase, ...planet, blokke: blokke.test(), detalje: u.uDetalje.value,
       };

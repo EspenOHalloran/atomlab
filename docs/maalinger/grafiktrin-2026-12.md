@@ -178,3 +178,11 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Kortene i strimler virker:** europa-4k højst 12 ms pr. strimmel (før 111-120 ms), enceladus-4k ses ikke blandt de dyreste (før 131 ms).
 - Skarpheden faldt ikke (lærredet var allerede pixelRatio 1, og der var ingen linje). Ingen striber i tallene på månerne ud over dagen, der går.
 - **Øjnene (jeres ord):** Skærmen er højst ca. 1 s sort, før kloden kommer (skønnet var 1-1,5 s mere). Skyggerne hoppede, mens dagen gik (som på pc'en). Landskabet er fint på tabletten. Underteksten passer til månen, også ved hurtige skift.
+
+## Måling 11: Skyggerne, mens dagen går, i testbrowseren (13. december 2026, spor Måner)
+*Målt af "Måner · Skyggerne glider" i testbrowseren (SwiftShader, TEST_HURTIG, 1280 × 800). Europa kl. 6,15 (Solen ca. 3° oppe), blikket mod syd, Solen 0,002 time frem pr. billede, hvert billede tegnet med og uden skyggerne, så forskellen er selve skyggerne.*
+
+- **Før (`main`):** 1.653-5.273 pixel skiftede mellem skygge og sol på ét billede, ca. hvert 16. billede (når et lag blev skiftet ind), og 4-100 imellem. Skyggen halter efter Solen: 4.518 pixel i skygge, mens Solen flyttede sig, mod 2.302 bagefter, når alt var regnet færdigt.
+- **Efter (glidningen):** højst 964 pixel pr. billede, jævnt faldende (964 → 36, mens Solen steg), ingen spring. 2.326 pixel i skygge, mens Solen flyttede sig, mod 2.297 bagefter (ca. 1 %). I ro er de to udgaver ens (2.297 og 2.302).
+- **Tab A11, de rå linjer fra måling 10:** I de otte ryk mens dagen gik var opdater 0,7-1,5 ms og tegn 1,5-2,0 ms (hovedtråden), og to ryk kom før linjen "skyggerne regnes (grove …)" (den skarpe runde var startet). Tiden går i grafikkortet eller grafikprocessen. Mulige årsager (ikke målt): (a) et kort, der bruges første gang (laves i grafikkortet), (b) grafikkortet sætter farten op, når der pludselig er mere at lave, (c) en strimmel koster mere end skønnet i lav sol. Måleren kan nu skille dem ad (se Ikke afprøvet): noterne ved hvert ryk, kontakten "Skygger følger Solen" og tiden pr. strimmel med "Skygger: vent på grafikkortet".
+

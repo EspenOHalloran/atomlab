@@ -29,6 +29,7 @@ import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, ho
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
+import { skyggeMåling, skyggeMålingLinjer } from '../solsystem/landskab-kerne.js';
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
 import { navneKnap, navneTil } from '../solsystem/navne.js';
 import { lavHentebjælke, frigivBilleder } from '../hentning.js';
@@ -1149,7 +1150,11 @@ export default {
         { navn: 'Isklumper og rimfrost', til: true, skift: (til) => land?.nærTest(til) },
         { navn: 'Skarphed 1,0', til: false, skift: (til) => skarpVagt.manuel(til ? 1 : null) },
         { navn: 'Fontæner og sne', til: true, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } },
+        // (skyggerne, mens dagen går: følger de Solen, og hvad koster hver strimmel på grafikkortet, Måner · Skyggerne glider)
+        { navn: 'Skygger følger Solen', til: skyggeMåling.følg, skift: (til) => { skyggeMåling.følg = til; } },
+        { navn: 'Skygger: vent på grafikkortet', til: skyggeMåling.vent, skift: (til) => { skyggeMåling.vent = til; } },
       ]);
+      globalThis.atomlabMålerLinjer?.('Skyggernes strimler (med "Skygger: vent på grafikkortet")', skyggeMålingLinjer);
     }
     function opdaterForklaring() {
       const gange = Math.round((DØGN_M * 86400) / DAG_TID.spil / 100) * 100;
@@ -1533,6 +1538,8 @@ export default {
         skærm.classList.remove('maane-flyver');
         skarpVagt.slip();
         globalThis.atomlabMålerKontakter?.('', null);
+        globalThis.atomlabMålerLinjer?.('Skyggernes strimler (med "Skygger: vent på grafikkortet")', null);
+        Object.assign(skyggeMåling, { følg: true, vent: false });
         orbit.removeEventListener('start', vedStart);
         lærred.removeEventListener('wheel', vedHjul);
         lærred.removeEventListener('pointerdown', vedFingerNed);

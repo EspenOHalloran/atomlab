@@ -1,5 +1,11 @@
 # Historik: Måner
 
+**11. december 2026: Jorden tæt på (Europa, Enceladus og Titan) og Højs løft** (Opus xhigh, [prompten](../prompt-grafik-hoej.md) session 2, status **prøve**, koden i [kode/maaner-jorden.md](../kode/maaner-jorden.md)).
+- **Detaljerne i de første 0-50 m:** en flise pr. måne (lavet med støj: revnet is, fin sne, sand og småsten) i to størrelser med skygger i det små, og **blokke og sten i 3D** med deres eget skyggekort. Tablet har en let udgave (én flise i 512, ingen blokke).
+- **Europas sted** er flyttet 42 m mod øst (før landede man på klintens kant i skygge, valgt af sessionen, kan ændres af jer). **"Ærligt talt"** siger, at det tæt på er tegnet (faktatjekket).
+- **Lagskiftet ved Enceladus** (jeres fund): Kredsløbet ligger under grænsen på 900 km, så landskabet sprang frem ved flyvningens start. Nu ligner det kloden, når det slås til (test: `skiftPrøve`).
+- **Højs løft:** skyggekort i 4096 i alle fire lag, fontænekorn, sne og regn ×1,5. **Rykket fra 8k-kortene** (ca. 300 ms på RTX 4060) er væk: kortene lægges i grafikkortet i strimler.
+
 **10. december 2026: Rettelse, hullet i Enceladus under landingen** (jeres fund på telefonen, status **prøve**).
 - **Fejlen:** Ca. 400 km oppe stod et sort felt over Damascus Sulcus. Landskabets motor (`landskab-kerne.js`) tegnede kun 7 af 16 stykker, fordi den gik ud fra, at kameraet står over stedet. Nu kommer kameraets retning med, og alle stykker, der ses, tegnes hele vejen ned (Europa, Enceladus og Titan tjekket, pc og telefon).
 - **Sømmen ved landskabets kant** (en skarp bue ca. 50 km oppe på Enceladus): Landskabets yderste ring bruger nu klodens kort og lys, så man ikke ser, hvor de mødes.
