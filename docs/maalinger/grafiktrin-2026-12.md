@@ -177,3 +177,4 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **(3) Undertrinnet:** "Basis → Høj" kom 10.54.00 i Solsystemets overblik, før Stå på månerne, og på månerne stod det i Basis. Rigtigt.
 - **Kortene i strimler virker:** europa-4k højst 12 ms pr. strimmel (før 111-120 ms), enceladus-4k ses ikke blandt de dyreste (før 131 ms).
 - Skarpheden faldt ikke (lærredet var allerede pixelRatio 1, og der var ingen linje). Ingen striber i tallene på månerne ud over dagen, der går.
+- **Øjnene (jeres ord):** Skærmen er højst ca. 1 s sort, før kloden kommer (skønnet var 1-1,5 s mere). Skyggerne hoppede, mens dagen gik (som på pc'en). Landskabet er fint på tabletten. Underteksten passer til månen, også ved hurtige skift.
