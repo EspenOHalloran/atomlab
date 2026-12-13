@@ -5,6 +5,36 @@ const UD = billedmappe('grafik');
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
+// Høj-reglen i Node (Småting, 13. december 2026, måling 8 og 9): I Høj afgør billederne faldet, grafikkortets tid bruges
+// kun til at gå op, og et fald under de gamle regler glemmes (REGLER i nøglen), så RTX 4060 prøver Høj igen
+{
+  const gemt = new Map();
+  globalThis.localStorage = { getItem: (k) => gemt.get(k) ?? null, setItem: (k, v) => gemt.set(k, String(v)), removeItem: (k) => gemt.delete(k) };
+  gemt.set('atomlabGrafikMaalt', 'normal'); // faldet under de gamle regler (RTX 4060, måling 8)
+  const g = await import('../js/grafiktrin.js');
+  const v = (x) => String(g.vurder(x));
+  tjek('grafik (Node): RTX 4060 i Høj med 100 billeder/s og grafikkortet 9,6 af 10 ms bliver, også i prøven', v({ gpuMs: 9.6, fps: 100, loft: 100, trin: 'hoej' }) === 'null' && v({ gpuMs: 9.6, fps: 100, loft: 100, trin: 'hoej', prøve: true }) === 'bliv');
+  tjek('grafik (Node): Høj falder stadig, når billederne falder (60 af 100, 40 af 60), og prøven, når den ikke følger loftet', v({ gpuMs: 5, fps: 60, loft: 100, trin: 'hoej' }) === 'ned' && v({ gpuMs: null, fps: 40, loft: 60, trin: 'hoej' }) === 'ned' && v({ gpuMs: 9, fps: 51, loft: 60, trin: 'hoej', prøve: true }) === 'ned');
+  tjek('grafik (Node): op kræver stadig grafikkortets tid (under 0,6 af tiden mellem billederne)', v({ gpuMs: 9.6, fps: 100, loft: 100, trin: 'normal' }) === 'null' && v({ gpuMs: 4.2, fps: 100, loft: 100, trin: 'normal' }) === 'op' && v({ gpuMs: null, fps: 100, loft: 100, trin: 'normal' }) === 'null');
+  tjek('grafik (Node): et gammelt fald (\'normal\') glemmes, et fald under de nuværende regler huskes', g.måltSom('normal') === null && g.måltSom(`normal:${g.REGLER}`) === 'normal' && g.måltSom('hoej') === 'hoej' && g.måltSom(null) === null && g.grafikTilstand().trin === 'normal');
+  // Hele vejen med billederne: måling i Normal (4,2 ms), prøven og 30 s i Høj med 9,6 ms, så et fald i billederne
+  const meldt = [];
+  globalThis.atomlabMåler = (t) => meldt.push(t);
+  const billeder = (n, ms, gpuMs) => { for (let i = 0; i < n; i++) g.vogtGrafik({ ms, gpuMs, loft: 100, ro: false }); };
+  const måler = g.maalGrafik();
+  billeder(350, 10, 4.2);
+  billeder(350, 10, 9.6);
+  const efterPrøve = g.grafikTilstand();
+  billeder(3000, 10, 9.6);
+  const efter30 = g.grafikTilstand().trin;
+  billeder(300, 16, 9.9); // 62 billeder/s
+  const faldet = g.grafikTilstand();
+  const tekst = meldt.at(-1) ?? '';
+  tjek('grafik (Node): RTX 4060 måler igen, går til Høj, består prøven og bliver i 30 s med grafikkortet 9,6 af 10 ms', måler && efterPrøve.trin === 'hoej' && efterPrøve.målt === 'hoej' && !efterPrøve.prøve && efter30 === 'hoej', JSON.stringify({ måler, efterPrøve, efter30, meldt }));
+  tjek('grafik (Node): faldet på billederne huskes med reglernes udgave, og teksten siger, hvad der skete (ikke "det hakkede")', faldet.trin === 'normal' && gemt.get('atomlabGrafikMaalt') === `normal:${g.REGLER}` && tekst.includes('for få billeder, under 75 billeder/s') && tekst.includes('næsten fuldt') && !meldt.join().includes('hakkede'), tekst);
+  delete globalThis.atomlabMåler;
+  delete globalThis.localStorage;
+}
 for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], ['tablet', { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }]]) {
   const fejl = [];
   const page = await (await b.newContext(opts)).newPage();
@@ -283,7 +313,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
         g.vurder({ gpuMs: 3, fps: 60, loft: 60, trin: 'normal' }), // en stærk pc
         g.vurder({ gpuMs: null, fps: 60, loft: 60, trin: 'normal' }), // uden grafikkortets tid
         g.vurder({ gpuMs: 4, fps: 40, loft: 60, trin: 'hoej' }), // det hakker
-        g.vurder({ gpuMs: 16, fps: 60, loft: 60, trin: 'hoej' }), // grafikkortet er tæt på loftet
+        g.vurder({ gpuMs: 16, fps: 60, loft: 60, trin: 'hoej' }), // grafikkortet er tæt på loftet, men billederne holder
         g.vurder({ gpuMs: 8, fps: 59, loft: 60, trin: 'hoej' }),
         g.vurder({ gpuMs: 4.5, fps: 99, loft: 100, trin: 'normal' }), // RTX 4060 med loftet 100 (11. december 2026)
         g.vurder({ gpuMs: 9.8, fps: 99, loft: 100, trin: 'normal' }), // (målerens gamle tal: ventetiden med)
@@ -294,7 +324,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     };
   });
   tjek('grafik: Automatisk starter i Tablet på touch (også når pc\'en målte Høj) og ellers i Normal eller det målte', regler.start.join() === 'tablet,normal,hoej,normal,hoej,tablet', regler.start.join());
-  tjek('grafik: Iris Xe (11 ms) bliver i Normal, 3 ms går til Høj, uden grafikkortets tid går den ikke op, Høj går ned, når det hakker', regler.vurder.slice(0, 6).map(String).join() === 'null,op,null,ned,ned,null', regler.vurder.join());
+  tjek('grafik: Iris Xe (11 ms) bliver i Normal, 3 ms går til Høj, uden grafikkortets tid går den ikke op, Høj går ned, når det hakker, men ikke, når kun grafikkortet er travlt', regler.vurder.slice(0, 6).map(String).join() === 'null,op,null,ned,null,null', regler.vurder.join());
   tjek('grafik: RTX 4060 (4,5 ms af 10) prøver Høj og bliver, men ikke med ventetiden med (9,8 ms), Iris Xe falder i prøven, loftet 144 regnes som 100', regler.vurder.slice(6).map(String).join() === 'op,null,bliv,ned,bliv', regler.vurder.slice(6).join());
   // Kontakten i menuens hjælp
   await pc.click('#menuHjælpKnap');

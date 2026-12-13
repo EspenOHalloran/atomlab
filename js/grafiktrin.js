@@ -13,7 +13,17 @@
 // Uden Three.js, så logikken kan testes i Node.
 
 const NØGLE = 'atomlabGrafik'; // valget: auto, tablet, normal eller hoej
-const NØGLE_MÅLT = 'atomlabGrafikMaalt'; // automatikken på pc: 'hoej' (målt op) eller 'normal' (faldet, prøv ikke igen)
+const NØGLE_MÅLT = 'atomlabGrafikMaalt'; // automatikken på pc: 'hoej' (målt op) eller 'normal:<REGLER>' (faldet, prøv ikke igen)
+// Reglernes udgave. Et fald huskes kun med den udgave, det skete under: Får reglerne eller Høj et nyt løft, tælles REGLER
+// op, så en pc, der faldt før, prøver Høj igen. 2 (13. december 2026): Høj falder kun på billederne, ikke på
+// grafikkortets tid (RTX 4060 faldt fra et Høj med 100 billeder/s, fordi grafikkortet brugte 9,6 af 10 ms).
+export const REGLER = 2;
+// Det gemte resultat: 'hoej', 'normal' (faldet under de nuværende regler) eller null (ikke målt, eller faldet før)
+export function måltSom(gemt) {
+  if (gemt === 'hoej') return 'hoej';
+  return gemt === `normal:${REGLER}` ? 'normal' : null;
+}
+const målt = () => måltSom(læs(NØGLE_MÅLT));
 export const TRIN = ['tablet', 'normal', 'hoej'];
 export const VALG = ['auto', ...TRIN];
 export const TRIN_NAVN = { auto: 'Automatisk', tablet: 'Tablet', normal: 'Normal', hoej: 'Høj' };
@@ -22,10 +32,11 @@ export const TRIN_NAVN = { auto: 'Automatisk', tablet: 'Tablet', normal: 'Normal
 // Grafikkortets tid regnes i forhold til tiden mellem to billeder ved loftet (travlhed), og loftet regnes højst som
 // målLoft (en skærm med 144 skal ikke holde 144 i Høj, 100 er glat nok):
 // op: travlhed under opTravl (gennemsnit over opTid sekunder), mens billederne følger loftet (mindst opAndel). Så prøves
-//   Høj i prøveTid sekunder: Høj bliver, hvis billederne følger loftet (mindst prøveAndel) og travlheden ikke er over
-//   nedTravl. RTX 4060 (loft 100) holdt 100 billeder/s i Høj med dobbelt så mange punkter, så Normal bruger højst
+//   Høj i prøveTid sekunder: Høj bliver, hvis billederne følger loftet (mindst prøveAndel). RTX 4060 (loft 100) holdt 100 billeder/s i Høj med dobbelt så mange punkter, så Normal bruger højst
 //   ca. 5 ms af de 10. Iris Xe (loft 60) holdt kun 51 billeder/s i Høj (jeres målinger 11. december 2026).
-// ned (hele tiden i Høj): under nedAndel af loftet (dog mindst nedFps) i nedTid sekunder, eller travlhed over nedTravl.
+// ned (hele tiden i Høj): under nedAndel af loftet (dog mindst nedFps) i nedTid sekunder. Kun billederne afgør faldet
+//   (13. december 2026): RTX 4060 kørte Høj med 100 billeder/s og 99 % under 10 ms, men grafikkortet brugte 9,6 af 10 ms
+//   (måling 8 og 9). Travlheden over næsten (nedTravl) skrives kun i måleren som "grafikkortet næsten fuldt".
 // ryk: billeder over så mange sekunder tæller ikke (testene sætter den højere, for testbrowseren er langsom).
 export const HØJ_GRÆNSE = {
   opTravl: 0.6, opAndel: 0.92, opTid: 3, prøveAndel: 0.92, prøveTid: 3,
@@ -41,7 +52,7 @@ const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)'
 const TEST = typeof location !== 'undefined' && new URLSearchParams(location.search).has('test');
 
 let valg = VALG.includes(læs(NØGLE)) ? læs(NØGLE) : 'auto';
-let nu = startTrin(valg, TOUCH, læs(NØGLE_MÅLT));
+let nu = startTrin(valg, TOUCH, målt());
 const lyttere = new Set();
 const høj = { tid: 0, billeder: 0, gpu: [], sidst: 0 }; // vagten i Høj (vogtGrafik)
 let prøve = false; // Høj prøves (efter et automatisk skift op), til prøven er bestået eller faldet
@@ -77,7 +88,7 @@ export function vælgGrafik(v) {
   valg = v;
   prøve = false;
   skriv(NØGLE, v === 'auto' ? null : v);
-  sæt(startTrin(v, TOUCH, læs(NØGLE_MÅLT)), v === 'auto' ? 'automatisk' : 'valgt');
+  sæt(startTrin(v, TOUCH, målt()), v === 'auto' ? 'automatisk' : 'valgt');
 }
 
 // ---------- Automatikken (kun pc, kun med valget Automatisk og ikke i testene, medmindre de slår den til) ----------
@@ -86,6 +97,7 @@ export function autoGrafik(til, touch = TOUCH) { autoTil = !touch && til; målin
 
 // Vurderer en måling: 'op', 'ned', 'bliv' eller null. gpuMs: grafikkortets tid pr. billede (null = kan ikke måles), fps og
 // loft i billeder/s, trin det nuværende, prøve: Høj prøves lige nu (efter et automatisk skift op). 'bliv': prøven bestod.
+// Grafikkortets tid bruges kun til at gå op. I Høj (prøven og bagefter) afgør billederne alene.
 export function vurder({ gpuMs, fps, loft, trin, prøve = false }) {
   const g = HØJ_GRÆNSE;
   const mål = målLoft(loft);
@@ -95,10 +107,10 @@ export function vurder({ gpuMs, fps, loft, trin, prøve = false }) {
     return travl !== null && travl < g.opTravl && fps >= g.opAndel * mål ? 'op' : null;
   }
   if (trin === 'hoej' && prøve) {
-    return fps >= g.prøveAndel * mål && (travl === null || travl <= g.nedTravl) ? 'bliv' : 'ned';
+    return fps >= g.prøveAndel * mål ? 'bliv' : 'ned';
   }
   if (trin === 'hoej') {
-    return fps < Math.max(g.nedFps, g.nedAndel * mål) || (travl !== null && travl > g.nedTravl) ? 'ned' : null;
+    return fps < Math.max(g.nedFps, g.nedAndel * mål) ? 'ned' : null;
   }
   return null;
 }
@@ -107,7 +119,7 @@ export function vurder({ gpuMs, fps, loft, trin, prøve = false }) {
 // og et grafikkort, der ikke er faldet før. Høj vogtes hele tiden (vogtGrafik).
 let måling = null; // { tid, billeder, gpu: [], sidst }
 export function maalGrafik() {
-  if (!autoTil || valg !== 'auto' || nu !== 'normal' || læs(NØGLE_MÅLT) === 'normal') return false;
+  if (!autoTil || valg !== 'auto' || nu !== 'normal' || målt() === 'normal') return false;
   måling = { tid: 0, billeder: 0, gpu: [], sidst: 0 };
   return true;
 }
@@ -130,7 +142,8 @@ export function vogtGrafik({ ms, gpuMs, loft, ro }) {
   m.tid = m.billeder = 0;
   m.gpu.length = 0;
   const svar = vurder({ gpuMs: gpu, fps, loft, trin: nu, prøve });
-  const tal = `${fps.toFixed(0)} billeder/s, loft ${loft}${gpu !== null ? `, grafikkortet ${gpu.toFixed(1)} ms` : ', grafikkortets tid kan ikke måles'}`;
+  const fuldt = gpu !== null && gpu / periode(loft) > HØJ_GRÆNSE.nedTravl ? ' (næsten fuldt)' : '';
+  const tal = `${fps.toFixed(0)} billeder/s, loft ${loft}${gpu !== null ? `, grafikkortet ${gpu.toFixed(1)} ms${fuldt}` : ', grafikkortets tid kan ikke måles'}`;
   if (nu === 'normal') {
     måling = null; // én måling pr. anmodning
     if (svar === 'op') { prøve = true; sæt('hoej', `prøver Høj, målt i Normal: ${tal}`); }
@@ -140,13 +153,16 @@ export function vogtGrafik({ ms, gpuMs, loft, ro }) {
     skriv(NØGLE_MÅLT, 'hoej');
     globalThis.atomlabMåler?.(`Grafik: Høj holder (${tal}), bliver i Høj`);
   } else if (svar === 'ned') {
+    const iPrøve = prøve;
     prøve = false;
-    skriv(NØGLE_MÅLT, 'normal'); // prøv ikke Høj igen (heller ikke næste gang siden åbnes)
-    sæt('normal', `det hakkede: ${tal}`);
+    skriv(NØGLE_MÅLT, `normal:${REGLER}`); // prøv ikke Høj igen (heller ikke næste gang siden åbnes) under disse regler
+    const g = HØJ_GRÆNSE, mål = målLoft(loft);
+    const grænse = Math.round(iPrøve ? g.prøveAndel * mål : Math.max(g.nedFps, g.nedAndel * mål));
+    sæt('normal', `${iPrøve ? 'prøven holdt ikke' : 'for få billeder'}, under ${grænse} billeder/s: ${tal}`);
   }
 }
 // Grafikkortets tid måles kun, mens det bruges (en måling i Normal eller i Høj)
 export const vilHaveGpu = () => autoTil && valg === 'auto' && ((nu === 'normal' && måling !== null) || nu === 'hoej');
 
 // Til testene: hele tilstanden
-export const grafikTilstand = () => ({ trin: nu, valg, målt: læs(NØGLE_MÅLT), auto: autoTil, måler: måling !== null, prøve });
+export const grafikTilstand = () => ({ trin: nu, valg, målt: målt(), auto: autoTil, måler: måling !== null, prøve });

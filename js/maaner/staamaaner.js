@@ -1584,6 +1584,15 @@ export default {
             ret: kamM.clone().sub(midt).normalize().toArray(), afstand: kamM.distanceTo(midt),
           };
         },
+        // Titan: kameraet, som kloden sidst tegnede disen med, og hvor kameraet står nu (km, stedets retninger). Lige
+        // efter et billede skal de være ens (disen følger kloden, også mens man trækker).
+        disKamera: () => {
+          if (!klode?.luftKamera()) return null;
+          kamera.updateMatrixWorld();
+          måne.updateMatrixWorld();
+          const nu = måne.worldToLocal(new THREE.Vector3().setFromMatrixPosition(kamera.matrixWorld));
+          return { dis: klode.luftKamera(), nu: nu.toArray(), midt: midt.toArray() };
+        },
         // Landskabet vises, ringen og dens knap, og højden
         scenen: () => ({ landskab: Boolean(land?.gruppe.visible), ring: !ringKnap.hidden, højde: højdeSkilt.hidden ? null : højdeSkilt.textContent, modJupiter: !modJupiter.hidden, navne: navneSkilte.map((e) => !e.hidden), flyver: Boolean(flyvning), rejse: rejse?.fase ?? null, kappe: klode ? !land?.gruppe.visible : null }),
         // Står planetens midte inden for hullet mellem panelerne?
