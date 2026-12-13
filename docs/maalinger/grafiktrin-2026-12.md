@@ -148,3 +148,13 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Nyt ryk ved "Ned til søen" på Titan:** 87 ms og 130 ms ("ingen kendt årsag").
 - Resten af de 26 ryk er menuen, fuld skærm, hjælpen og oprydning i hukommelsen før turen.
 - **Øjnene (jeres ord, kort):** Ingen hak, da månen blev valgt (rykkene i kredsløb ses ikke). **Europa:** Jorden ser rigtig godt ud, men bakkerne lidt længere væk har ingen detaljer, og det ser mærkeligt ud, når man drejer rundt (ønske: detaljerne længere ud). **Skyggerne, mens dagen går, flytter sig i hak og ser ikke naturlige ud** (Europa og Enceladus). **Enceladus:** isen ser fin ud, men stenene er for ens. **Titan:** stenene er lidt bedre, men gerne flere størrelser og former. **Titan udefra:** atmosfæren og kloden hænger ikke sammen. Trækker man i Titan, kommer atmosfæren lidt efter.
+
+## Måling 8: RTX 4060 efter natten (13. december 2026 kl. 09:29, jeres måling)
+*Edge 159, 3440×1440 (devicePixelRatio 1), loft 100, Automatisk. Siden huskede Høj fra måling 2. Europa, Enceladus og Titan, 240 s.*
+
+- **Høj holdt ikke:** 09.26.31 "Høj → Normal (det hakkede: 100 billeder/s, loft 100, grafikkortet 9,6 ms)", ca. 30 s efter valget af Europa. Billedtakten var på loftet, men grafikkortet brugte 9,6 af 10 ms (reglen falder over 95 %, `nedTravl` i `js/grafiktrin.js`). Før Jorden tæt på brugte Høj 4,5 ms stående (måling 2), så **Højs løft koster ca. 5 ms** på 5160×2160 (målet var under ca. 8 ms). Faldet huskes (`NØGLE_MÅLT = 'normal'`), så Høj prøves ikke igen på denne maskine.
+- **Teksten "det hakkede" er forkert her:** det hakkede ikke (100 billeder/s), grafikkortet var bare næsten fuldt. Bør hedde fx "grafikkortet er næsten fuldt".
+- **Normal efter faldet:** 100 billeder/s, median 10 ms, 99 % under 11 ms, grafikkortet 4,2 ms, 0,72 mio. trekanter. Masser af luft.
+- **Kortene i strimler virker:** dyreste strimmel 12 ms (jupiter-4k), europa-8k og enceladus-8k højst 9 ms. Før 307-317 ms.
+- **Mens dagen går:** ingen ryk ved "skyggerne regnes".
+- **Shadere ved valget af månen:** stadig 63-92 ms ("shadere" i tegn) og en ny shader på 23-43 ms ved Enceladus og Titan (`tKort, uHarKort, uSol` og `uSol, uLys, uKamKm`), samme mønster som på Iris Xe. 410 ms ved starten af Solsystemet (382 ms shadere) og 87-135 ms ved "‹ Menu".
