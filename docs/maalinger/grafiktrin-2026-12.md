@@ -136,3 +136,14 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Skyggernes strimler:** Testbrowseren kan næsten ikke se dem (32.768 pixel: +6 ms på et billede på ca. 385 ms, 8.192 pixel: inden for støjen), fordi software-grafikken bruger tiden på helt andre ting end et grafikkort. Skønnet for Tab A11 bygger derfor på målingerne: Iris Xe 524.288 pixel → 157-191 ms (ca. 0,33 µs pr. pixel) og Mali 32.768 → ca. 40-60 ms ekstra (ca. 1,5-1,8 µs pr. pixel), ca. 5 gange langsommere, som forskellen på de to grafikkort. Med 8.192 pixel bliver det ca. 10-16 ms ekstra pr. billede på Tab A11. En runde med de grove skygger tager nu ca. 80 billeder (før 20 på ca. 60 ms, altså lige så lang tid på Tab A11).
 - **Undertrinnet:** holdt i Basis på Stå på månerne (`holdBasis`), så det ikke kan vippe.
 
+
+## Måling 7: Iris Xe efter natten (13. december 2026 kl. 08:25, jeres måling)
+*Efter #678 (Jorden tæt på), #679 (Ryk på tabletten) og #680. Chrome 159, Intel Iris Xe, 1536×864 (devicePixelRatio 1,25), lærred 1920×1080, Automatisk. Europa, Enceladus og Titan med søen, 273 s. "Nu"-tallene er taget til sidst ved Titans sø.*
+
+- **Trinet er rigtigt:** 08.22.29 "bliver i Normal (60 billeder/s, loft 60, grafikkortet 12,3 ms)". Ingen prøve på Høj. ("Høj → Normal" 08.21.27 var skiftet fra Høj til Automatisk.)
+- **Normal holder 60, men kun lige:** grafikkortet **15 ms** af 16,7 ms ved Titans sø (før 12-13 ms, måling 4), altså ca. +2-3 ms. Skønnet var +0,5-1 ms, målet højst ca. +2 ms. 60 billeder/s, median 17 ms, 95 % under 19 ms, 99 % under 25 ms (før 17/23 ms). 0,61 mio. trekanter (før 0,51), teksturer højst 215 MB (før 232).
+- **Kortene i strimler virker:** det dyreste kort er nu 35 ms (en strimmel af saturn-4k og jupiter-4k), europa-8k højst 18 ms og enceladus-8k 12 ms pr. strimmel. Før 410-475 ms. 566 ms i alt for 173 kort, men spredt.
+- **Mens dagen går:** kun ét ryk ved "skyggerne regnes" (08.23.19, 53 ms, tegn 37 ms). De udledte 80-95 ms holdt ikke, det er bedre.
+- **Stadig ryk ved valget af månen (i kredsløb):** 89-116 ms ved Europa, 104 ms ved Enceladus ("shadere 87 ms" i tegn, 13 nye), 87 ms ved Titan (9 nye) og 173 ms "skyggerne regnes" lige efter Enceladus (lang opgave 156 ms). Om tæppet var sort imens, ved måleren ikke.
+- **Nyt ryk ved "Ned til søen" på Titan:** 87 ms og 130 ms ("ingen kendt årsag").
+- Resten af de 26 ryk er menuen, fuld skærm, hjælpen og oprydning i hukommelsen før turen.
