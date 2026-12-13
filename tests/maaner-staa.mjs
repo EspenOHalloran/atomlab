@@ -202,6 +202,63 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => !t.land().regner);
   const nat = await f((t) => t.land());
   tjek('før solopgang: Solen er under horisonten, og Jupiter er fuld', nat.solHøjde < 0 && nat.fase > 0.999, JSON.stringify(nat));
+
+  // Skyggerne glider (Måner · Skyggerne glider, 13. december 2026): Solen flyttes et lille trin pr. billede i lav sol.
+  // Vægten af hver kanal ændrer sig højst 1 / periode pr. billede (intet spring), kortene blandes undervejs, Solens højde
+  // nu lægges til (højst 0,48), og skyggen halter ikke efter Solen: Den dækker næsten det samme som bagefter, når alt er
+  // regnet færdigt (før glidningen ca. dobbelt så meget her). skyggeDække: pixel i skygge (billedet tegnes med og uden).
+  const skyggeDække = () => side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const r = verden.renderer, org = r.render.bind(r);
+    return await new Promise((ok) => {
+      r.render = (sc, ka) => {
+        org(sc, ka);
+        if (r.getRenderTarget() !== null || sc !== verden.scene) return;
+        const gl = r.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+        const læs = () => { const p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+        const A = læs();
+        const u = [];
+        sc.traverse((o) => { if (o.material?.uniforms?.tS0 && o.material.uniforms.uSkygger) u.push(o.material.uniforms.uSkygger); });
+        const gemt = u.map((x) => x.value);
+        u.forEach((x) => { x.value = 0; });
+        org(sc, ka);
+        u.forEach((x, i) => { x.value = gemt[i]; });
+        const B = læs();
+        let n = 0;
+        for (let i = 1; i < A.length; i += 16) if (B[i] - A[i] > 10) n++;
+        r.render = org;
+        ok(n);
+      };
+    });
+  });
+  await f((t) => { t.klokke(6.15); t.kig(180, -5, 1); });
+  await vent((t) => !t.land().regner);
+  const glid = await side.evaluate(() => new Promise((ok) => {
+    const t = window.atomlabTest.solsystem.fænomen();
+    const ud = [];
+    const trin = () => {
+      const l = t.land();
+      ud.push(l.glid);
+      if (ud.length < 48) { t.klokke(l.klokke + 0.002); requestAnimationFrame(trin); } else ok(ud);
+    };
+    requestAnimationFrame(trin);
+  }));
+  const iBevægelse = await skyggeDække();
+  await vent((t) => !t.land().regner && t.land().glid.lag.every((x) => x.f === 1));
+  await side.waitForTimeout(500);
+  const iRo = await skyggeDække();
+  const ro = await f((t) => t.land().glid);
+  let spring = 0, blandet = false, skiftOk = true;
+  for (let i = 1; i < glid.length; i++) {
+    for (let k = 0; k < 4; k++) {
+      if (glid[i].lag[k].kort !== glid[i - 1].lag[k].kort) continue;
+      spring = Math.max(spring, ...glid[i].vægte[k].map((v, j) => Math.abs(v - glid[i - 1].vægte[k][j]) - 1 / glid[i].periode));
+      blandet ||= glid[i].vægte[k].some((v) => v > 0.2 && v < 0.8);
+    }
+    skiftOk &&= glid[i].skift.every((s) => Math.abs(s) <= 0.48 + 1e-9);
+  }
+  tjek('skyggerne glider: vægtene ændrer sig højst 1/periode pr. billede, to kort blandes undervejs, og Solens højde nu lægges til (højst 0,48)', spring < 1e-6 && blandet && skiftOk && glid.at(-1).skift.some((s) => Math.abs(s) > 0.005), JSON.stringify({ spring, blandet, sidst: glid.at(-1) }));
+  tjek('skyggerne halter ikke efter Solen (det, der er i skygge, mens Solen flytter sig, er inden for 15 % af det bagefter), og i ro vises ét kort uden tillæg', iRo > 300 && Math.abs(iBevægelse - iRo) / iRo < 0.15 && ro.vægte.every((v) => v.filter((x) => x === 1).length === 1) && ro.skift.every((s) => Math.abs(s) < 1e-6), JSON.stringify({ iBevægelse, iRo, ro }));
   await f((t, a) => t.klokke(a), ST.klokke);
   await vent((t) => !t.land().regner);
 

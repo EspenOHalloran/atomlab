@@ -4,7 +4,7 @@
 
 | # | Hvad | Spor | Model, effort | Hvorfor i den rækkefølge |
 |---|---|---|---|---|
-| 1 | Skyggerne glider, mens dagen går | Måner | Opus, høj | Set på alle tre maskiner, og tabletten hakker stadig. Rodårsagen er ukendt |
+| 1 | Skyggerne glider, mens dagen går (**lavet 13. december 2026**: glidningen og målerens værktøj. Rodårsagen til rykkene venter på jeres måling, se Ikke afprøvet) | Måner | Opus, høj | Set på alle tre maskiner, og tabletten hakker stadig. Rodårsagen er ukendt |
 | 2 | Små fejl: Høj-reglen, Titans atmosfære, søen | Småting | Opus, medium | Små og sikre. Reglen skal rettes før 3, ellers falder Høj igen |
 | 3 | Høj som ægte Høj | Småting | Opus, høj | Jeres ønske. Kræver måling på RTX bagefter |
 | 4 | Sten og blokke på alle tre måner | Måner | Opus, medium | Udseende, koster lidt ydelse. Efter 3, så Høj har luft |

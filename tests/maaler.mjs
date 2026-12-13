@@ -55,6 +55,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   const førRyk = await p.evaluate(() => atomlabMålerTest.antalRyk());
   await p.evaluate(() => new Promise((klar) => requestAnimationFrame(() => {
     atomlabMåler('prøve-hændelse');
+    atomlabMålerBillede('prøve-note'); // (en note til billedet, fx hvad skyggerne regnede)
     const t0 = performance.now();
     while (performance.now() - t0 < 150) { /* et langt billede */ }
     klar();
@@ -62,6 +63,12 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await p.waitForTimeout(1500); // hændelserne tages med 1 sekund efter rykket
   const tekst = await p.evaluate(() => atomlabMålerTest.tekst());
   tjek(`${navn}: et langt billede kommer i listen over ryk med det, der skete lige før`, (await p.evaluate(() => atomlabMålerTest.antalRyk())) > førRyk && /ms \(opdater [\d,]+, tegn [\d,]+\): .*prøve-hændelse/.test(tekst), tekst.split('\n').slice(-5).join('\n'));
+  tjek(`${navn}: billedets noter står ved rykket (atomlabMålerBillede), og en skærm kan lægge linjer i "Kopiér" (atomlabMålerLinjer)`, /: .*prøve-note.*prøve-hændelse/.test(tekst) && await p.evaluate(() => {
+    atomlabMålerLinjer('Prøven', () => ['linje 1']);
+    const med = /\nPrøven:\nlinje 1/.test(atomlabMålerTest.tekst());
+    atomlabMålerLinjer('Prøven', null);
+    return med && !/Prøven:/.test(atomlabMålerTest.tekst());
+  }), tekst.split('\n').slice(-3).join('\n'));
 
   // "Kopiér" lægger teksten i udklipsholderen
   await p.click('.maaler-kopier');

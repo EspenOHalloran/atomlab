@@ -48,15 +48,7 @@
 - **Lagene:** `billeder/solsystem/lav_enceladus.py` (fotoklinometri med Solen fra syd, revnens model, isblokke, fontænernes kilder `fontæner` og `revne`). Se konstanterne nedenfor.
 
 ## Den fælles motor (`landskab-kerne.js`)
-Den blev trukket ud af `landskab.js` i L1, mens Mars var uændret (de samme billeder byte for byte, og tablettens tider i `staa-tid.mjs` var ens inden for støjen).
-- `lavKerne({ renderer, R, bred, maks, hMaks, net, skyggeStr })` giver uniforms `u` til overfladens materiale:
-  - `uSted`, `uH0`, `uSkridt`, `pxH`, `uKamH`, `uSol`, `uSkygger`, `uAO`, `uKam` og `uKamOp`
-  - lagene `tH/tF/tS/tA/bH/rH` for k = 0-3
-- Desuden: `lavNet`, `sætLag(k, L)`, `højdeVed`, `højdeVedSted`, `hentet.h0`, `nytSted()`, `følgSol(aktiv)`, `opdater(kamera)`, `forbered()`, `lavRegneShadere({ hovedtråd, aktiv, færdig })`, `test()`, `venterAO()`, `frigiv()` og `stop()`.
-- GLSL: `LAG_GLSL` (lagene i vertex-shaderen), `LAG_LÆS_GLSL` (`lagLaes` i fragment-shaderen) og `netVertex({ R, hoved, ekstra })`. Desuden `ØJE` = 1,7 m.
-- Det, der er nyt pr. klode, er overfladens fragment-shader, himlen og det, der står på jorden. Mars har det i `landskab.js`, og månerne har det i `isverden.js`.
-- **Stykkerne, der sorteres fra** (`regnSynlige`): Et stykke af nettet tegnes kun, hvis dets retninger fra midten ligger inden for billedets retninger (plus et halvt stykke og 8°). Står kameraet mere end 0,5 m fra midten (under flyvningen ned, på stranden ved Titan, puslespillet), kommer kameraets egen retning fra midten med, for et punkt, man ser, ligger i en retning mellem den og blikkets (rettelsen 10. december 2026: før manglede stykker højt oppe over Enceladus, og man så gennem hullet i kloden). `land().stykker` er [tegnet, 16].
-- **Overgangen til kloden ved nettets kant** (`isverden.js`, 10. december 2026): Fra 60 % til 97 % af `maks` glider isens lysstyrke over i klodens kort (`tKlode`, `uTilMaane`, `kortSkala` fra `MÅNE_KLODE`), normalen over i kuglens (`nKlode`, punktet på kuglen lige under), og skygger, AO og sneens blå skygge forsvinder. Lyset fra isen omkring bruger `nKlode` som lodret (60 km fra stedet på Enceladus hælder jorden 14°). Ændres lyset i `maaneklode.js`, skal overgangen følge med.
+Flyttet til [landskab-kerne.md](landskab-kerne.md) (13. december 2026, da filen blev over 20 KB), med skyggerne, der glider.
 
 ## Himlen over Europa
 Retningerne regnes i Europas ramme: x mod Jupiter, z mod nord og y mod 90° Ø. Stedets øst, nord og op kommer fra bredde og længde. Jupiter ses fra stedet (ikke fra midten). Solen står lodret over længden λ − H, hvor timevinklen H = (klokke − 12) / 24 · 360°, og deklinationen er 0.
