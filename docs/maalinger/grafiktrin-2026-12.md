@@ -167,3 +167,13 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Men grafikkortet bruger 9,6 af 10 ms** (100 Hz). Det er den samme tid, som fik automatikken til at gå ned i måling 8. **Reglen er altså for streng:** den faldt fra et Høj, der ikke hakkede. Billeder/s bør afgøre faldet. Grafikkortets tid er kun brug for, når der skal gås op.
 - **Der er ingen luft tilbage i Høj ved 5160×2160.** Den største post er opløsningen (1,5 × 1,5 = 2,25 gange skærmens pixel). Det er den dyreste form for kantudglatning.
 - **Øjnene (jeres ord):** "Det kører super flydende." Ønske: Høj må gerne være ægte høj og lækker på et rigtigt grafikkort (RTX 4060 mobile): skru op for skygger, teksturer, kantudglatning mv.
+
+## Måling 10: Tab A11 efter natten (13. december 2026 kl. 10:56, jeres måling)
+*Chrome 158, Mali-G615 MC2, 1280×800 (devicePixelRatio 1,5), lærred 1280×800 (pixelRatio 1), Tablet (Automatisk), undertrin Basis. Europa (med ▶ dagen går), Enceladus (med ▶) og Titan med søen, 147 s.*
+
+- **Samlet meget bedre end måling 3:** gennemsnit 75 billeder/s (loft 90), median 11 ms, **95 % under 18 ms (før 32), 99 % under 26 ms (før 38)**, 27 ryk på 147 s (før 53 på 130 s). Teksturer højst 118 MB.
+- **(1) Landskabets shader ved landingen er væk:** `tDetalje, uDetalje, tF0` koster nu 0,2 ms (før `tF0, tS0, tA0` 133-269 ms). **Men der er stadig en dyr shader, når månen vælges:** "shadere 192 ms" ved Europa (`uSol, uSolSynlig, uMoerk` 183 ms), 141 ms ved Enceladus (119 ms) og 120 ms ved Titan (`uSol, uLys, uKamH` 116 ms). Om tæppet var sort imens: se øjnene.
+- **(2) Skyggerne, mens dagen går, er ikke rettet:** Europa 10.54.40-42 fem ryk på 51-69 ms (én "skyggerne regnes (grove …)", fire "ingen kendt årsag" omkring den), Enceladus 10.55.32 tre ryk på 54-61 ms. Før klynger på 51-77 ms. Strimlen på 8.192 pixel skulle give 10-16 ms ekstra. Det holder ikke, så skønnet (ca. 1,5-1,8 µs pr. pixel) eller årsagen er forkert. Noget andet end strimlen koster ca. 40-50 ms i de billeder.
+- **(3) Undertrinnet:** "Basis → Høj" kom 10.54.00 i Solsystemets overblik, før Stå på månerne, og på månerne stod det i Basis. Rigtigt.
+- **Kortene i strimler virker:** europa-4k højst 12 ms pr. strimmel (før 111-120 ms), enceladus-4k ses ikke blandt de dyreste (før 131 ms).
+- Skarpheden faldt ikke (lærredet var allerede pixelRatio 1, og der var ingen linje). Ingen striber i tallene på månerne ud over dagen, der går.
