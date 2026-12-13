@@ -17,8 +17,7 @@
 - Før det: Rettelsen af hullet i Enceladus 10. december 2026, nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
-- **Jeres måling** af Jorden tæt på (RTX 4060, Iris Xe og Tab A11, guiden i [Ikke afprøvet](../ikke-afproevet.md)).
-- **Tab A11's ryk (måling 3):** lavet i Småting 12. december 2026 (shaderne bag tæppet, mindre skyggestrimler på Tablet, undertrinnet holdt i Basis, [lige-nu/smaating.md](smaating.md)). Venter på jeres måling (Ikke afprøvet).
+- **Jeres måling 13. december 2026** ([måling 7-10](../maalinger/grafiktrin-2026-12.md)): Jorden tæt på ser godt ud og holder på alle tre maskiner (Iris Xe i Normal kun lige: 15 af 16,7 ms), kortene i strimler virker. Til Måner fra jeres øjne: **skyggerne hopper, mens dagen går** (og Tab A11 hakker stadig dér), Europas blokke er for kantede, Enceladus' sten for ens, Titans sten gerne mere forskellige. Prompterne 1 (skyggerne glider) og 4 (sten og blokke) i [prompt-maalinger-rettelser.md](../prompt-maalinger-rettelser.md).
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17. Fra L2's og L4's wow-runder er klintens skygge over den nederste halvdel (Europa) og plateauets sten, der lignede kratere (Titan), løst med Jorden tæt på.
 - **Til L5 (fra L2's wow-runde, 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (og ca. 48 km oppe ses en bue, hvor lagene går fra skarpt til blødt), og skyggerne er kantede set ovenfra (glattere siden 7. december 2026).
 - **Til L5 (fra L4's wow-runde, 8. december 2026):** den nære skråning til højre ved kanten (lys og glat) og væggenes tekstur tæt på (lidt "pelset"). Laves lagene om, skal `STED_TITAN` rettes.

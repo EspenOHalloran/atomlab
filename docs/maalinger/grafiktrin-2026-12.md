@@ -136,3 +136,45 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Skyggernes strimler:** Testbrowseren kan næsten ikke se dem (32.768 pixel: +6 ms på et billede på ca. 385 ms, 8.192 pixel: inden for støjen), fordi software-grafikken bruger tiden på helt andre ting end et grafikkort. Skønnet for Tab A11 bygger derfor på målingerne: Iris Xe 524.288 pixel → 157-191 ms (ca. 0,33 µs pr. pixel) og Mali 32.768 → ca. 40-60 ms ekstra (ca. 1,5-1,8 µs pr. pixel), ca. 5 gange langsommere, som forskellen på de to grafikkort. Med 8.192 pixel bliver det ca. 10-16 ms ekstra pr. billede på Tab A11. En runde med de grove skygger tager nu ca. 80 billeder (før 20 på ca. 60 ms, altså lige så lang tid på Tab A11).
 - **Undertrinnet:** holdt i Basis på Stå på månerne (`holdBasis`), så det ikke kan vippe.
 
+
+## Måling 7: Iris Xe efter natten (13. december 2026 kl. 08:25, jeres måling)
+*Efter #678 (Jorden tæt på), #679 (Ryk på tabletten) og #680. Chrome 159, Intel Iris Xe, 1536×864 (devicePixelRatio 1,25), lærred 1920×1080, Automatisk. Europa, Enceladus og Titan med søen, 273 s. "Nu"-tallene er taget til sidst ved Titans sø.*
+
+- **Trinet er rigtigt:** 08.22.29 "bliver i Normal (60 billeder/s, loft 60, grafikkortet 12,3 ms)". Ingen prøve på Høj. ("Høj → Normal" 08.21.27 var skiftet fra Høj til Automatisk.)
+- **Normal holder 60, men kun lige:** grafikkortet **15 ms** af 16,7 ms ved Titans sø (før 12-13 ms, måling 4), altså ca. +2-3 ms. Skønnet var +0,5-1 ms, målet højst ca. +2 ms. 60 billeder/s, median 17 ms, 95 % under 19 ms, 99 % under 25 ms (før 17/23 ms). 0,61 mio. trekanter (før 0,51), teksturer højst 215 MB (før 232).
+- **Kortene i strimler virker:** det dyreste kort er nu 35 ms (en strimmel af saturn-4k og jupiter-4k), europa-8k højst 18 ms og enceladus-8k 12 ms pr. strimmel. Før 410-475 ms. 566 ms i alt for 173 kort, men spredt.
+- **Mens dagen går:** kun ét ryk ved "skyggerne regnes" (08.23.19, 53 ms, tegn 37 ms). De udledte 80-95 ms holdt ikke, det er bedre.
+- **Stadig ryk ved valget af månen (i kredsløb):** 89-116 ms ved Europa, 104 ms ved Enceladus ("shadere 87 ms" i tegn, 13 nye), 87 ms ved Titan (9 nye) og 173 ms "skyggerne regnes" lige efter Enceladus (lang opgave 156 ms). Om tæppet var sort imens, ved måleren ikke.
+- **Nyt ryk ved "Ned til søen" på Titan:** 87 ms og 130 ms ("ingen kendt årsag").
+- Resten af de 26 ryk er menuen, fuld skærm, hjælpen og oprydning i hukommelsen før turen.
+- **Øjnene (jeres ord, kort):** Ingen hak, da månen blev valgt (rykkene i kredsløb ses ikke). **Europa:** Jorden ser rigtig godt ud, men bakkerne lidt længere væk har ingen detaljer, og det ser mærkeligt ud, når man drejer rundt (ønske: detaljerne længere ud). **Skyggerne, mens dagen går, flytter sig i hak og ser ikke naturlige ud** (Europa og Enceladus). **Enceladus:** isen ser fin ud, men stenene er for ens. **Titan:** stenene er lidt bedre, men gerne flere størrelser og former. **Titan udefra:** atmosfæren og kloden hænger ikke sammen. Trækker man i Titan, kommer atmosfæren lidt efter.
+
+## Måling 8: RTX 4060 efter natten (13. december 2026 kl. 09:29, jeres måling)
+*Edge 159, 3440×1440 (devicePixelRatio 1), loft 100, Automatisk. Siden huskede Høj fra måling 2. Europa, Enceladus og Titan, 240 s.*
+
+- **Høj holdt ikke:** 09.26.31 "Høj → Normal (det hakkede: 100 billeder/s, loft 100, grafikkortet 9,6 ms)", ca. 30 s efter valget af Europa. Billedtakten var på loftet, men grafikkortet brugte 9,6 af 10 ms (reglen falder over 95 %, `nedTravl` i `js/grafiktrin.js`). Før Jorden tæt på brugte Høj 4,5 ms stående (måling 2), så **Højs løft koster ca. 5 ms** på 5160×2160 (målet var under ca. 8 ms). Faldet huskes (`NØGLE_MÅLT = 'normal'`), så Høj prøves ikke igen på denne maskine.
+- **Teksten "det hakkede" er forkert her:** det hakkede ikke (100 billeder/s), grafikkortet var bare næsten fuldt. Bør hedde fx "grafikkortet er næsten fuldt".
+- **Normal efter faldet:** 100 billeder/s, median 10 ms, 99 % under 11 ms, grafikkortet 4,2 ms, 0,72 mio. trekanter. Masser af luft.
+- **Kortene i strimler virker:** dyreste strimmel 12 ms (jupiter-4k), europa-8k og enceladus-8k højst 9 ms. Før 307-317 ms.
+- **Mens dagen går:** ingen ryk ved "skyggerne regnes".
+- **Shadere ved valget af månen:** stadig 63-92 ms ("shadere" i tegn) og en ny shader på 23-43 ms ved Enceladus og Titan (`tKort, uHarKort, uSol` og `uSol, uLys, uKamKm`), samme mønster som på Iris Xe. 410 ms ved starten af Solsystemet (382 ms shadere) og 87-135 ms ved "‹ Menu".
+- **Øjnene, jeres skærmbillede af Europa (13. december):** Blokkene ser for kantede ud (som slebne ædelsten), og mønsteret skifter fra flade til flade på den samme sten. Set i koden (`js/maaner/blokke.js`): blokkene er en icosaeder (80 trekanter) skåret af 6 planer med flad skygning, og detaljen lægges på fra tre retninger i rummet (`vRel`, vægtet med `pow(abs(n), 4)`), så hver flade får sin egen retning, og mønsteret springer ved kanten. Mønsteret er isens eget (revnerne i jorden), så blokkene ligner jorden "malet på". Fladerne er ens hvide uden variation, og blokkene møder jorden uden en overgang. Skyggerne fra bakkerne er helt sorte og har en takket kant på højre side.
+
+## Måling 9: RTX 4060 i Høj valgt selv (13. december 2026 kl. 09:35, jeres måling)
+*Samme maskine som måling 8, Høj valgt i hjælpen (så automatikken ikke kan gå ned). Lærred 5160×2160 (pixelRatio 1,5). Europa, Enceladus og Titan, 141 s.*
+
+- **Høj kører perfekt:** 100 billeder/s, median 10 ms, **99 % under 10 ms**, kun 5 ryk (alle ved valget af månen, 68-102 ms). 1,62 mio. trekanter, teksturer højst 682 MB. Shaderne højst 4 ms (de var lavet i forvejen), kortene højst 13 ms pr. strimmel.
+- **Men grafikkortet bruger 9,6 af 10 ms** (100 Hz). Det er den samme tid, som fik automatikken til at gå ned i måling 8. **Reglen er altså for streng:** den faldt fra et Høj, der ikke hakkede. Billeder/s bør afgøre faldet. Grafikkortets tid er kun brug for, når der skal gås op.
+- **Der er ingen luft tilbage i Høj ved 5160×2160.** Den største post er opløsningen (1,5 × 1,5 = 2,25 gange skærmens pixel). Det er den dyreste form for kantudglatning.
+- **Øjnene (jeres ord):** "Det kører super flydende." Ønske: Høj må gerne være ægte høj og lækker på et rigtigt grafikkort (RTX 4060 mobile): skru op for skygger, teksturer, kantudglatning mv.
+
+## Måling 10: Tab A11 efter natten (13. december 2026 kl. 10:56, jeres måling)
+*Chrome 158, Mali-G615 MC2, 1280×800 (devicePixelRatio 1,5), lærred 1280×800 (pixelRatio 1), Tablet (Automatisk), undertrin Basis. Europa (med ▶ dagen går), Enceladus (med ▶) og Titan med søen, 147 s.*
+
+- **Samlet meget bedre end måling 3:** gennemsnit 75 billeder/s (loft 90), median 11 ms, **95 % under 18 ms (før 32), 99 % under 26 ms (før 38)**, 27 ryk på 147 s (før 53 på 130 s). Teksturer højst 118 MB.
+- **(1) Landskabets shader ved landingen er væk:** `tDetalje, uDetalje, tF0` koster nu 0,2 ms (før `tF0, tS0, tA0` 133-269 ms). **Men der er stadig en dyr shader, når månen vælges:** "shadere 192 ms" ved Europa (`uSol, uSolSynlig, uMoerk` 183 ms), 141 ms ved Enceladus (119 ms) og 120 ms ved Titan (`uSol, uLys, uKamH` 116 ms). Om tæppet var sort imens: se øjnene.
+- **(2) Skyggerne, mens dagen går, er ikke rettet:** Europa 10.54.40-42 fem ryk på 51-69 ms (én "skyggerne regnes (grove …)", fire "ingen kendt årsag" omkring den), Enceladus 10.55.32 tre ryk på 54-61 ms. Før klynger på 51-77 ms. Strimlen på 8.192 pixel skulle give 10-16 ms ekstra. Det holder ikke, så skønnet (ca. 1,5-1,8 µs pr. pixel) eller årsagen er forkert. Noget andet end strimlen koster ca. 40-50 ms i de billeder.
+- **(3) Undertrinnet:** "Basis → Høj" kom 10.54.00 i Solsystemets overblik, før Stå på månerne, og på månerne stod det i Basis. Rigtigt.
+- **Kortene i strimler virker:** europa-4k højst 12 ms pr. strimmel (før 111-120 ms), enceladus-4k ses ikke blandt de dyreste (før 131 ms).
+- Skarpheden faldt ikke (lærredet var allerede pixelRatio 1, og der var ingen linje). Ingen striber i tallene på månerne ud over dagen, der går.
+- **Øjnene (jeres ord):** Skærmen er højst ca. 1 s sort, før kloden kommer (skønnet var 1-1,5 s mere). Skyggerne hoppede, mens dagen gik (som på pc'en). Landskabet er fint på tabletten. Underteksten passer til månen, også ved hurtige skift.
