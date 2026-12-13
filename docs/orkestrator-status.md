@@ -1,9 +1,9 @@
 # Orkestratoren: status
 
-*Opdateret 12. december kl. ca. 09:05 UTC af orkestratoren session_01VDmQuAKrirC7mL7BrrCXiz. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 13. december kl. ca. 21:05 UTC af orkestratoren session_01VDmQuAKrirC7mL7BrrCXiz. Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md) og [arkiv/orkestrator-status-nov-2026.md](arkiv/orkestrator-status-nov-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører:** intet. Nattens kø (jeres go 11. december) er tom. Orkestratoren (session_01VDmQuAKrirC7mL7BrrCXiz) har intet tjek bestilt.
+- **Kører (jeres go 13. december kl. ca. 21 UTC: "go, start skyggerne glider og tag resten i rækkefølge"):** "Måner · Skyggerne glider" (session_01VDmQu8j4gQRRgJwqFThFhH, Opus høj). **Køen bagefter, én ad gangen** ([prompt-maalinger-rettelser.md](prompt-maalinger-rettelser.md)): 2 "Småting · Høj-reglen og Titans atmosfære" (Opus medium), 3 "Småting · Høj som ægte Høj" (Opus høj, laver en plan og spørger om go først), 4 "Måner · Sten og blokke" (Opus medium). Merget 13. december: #682 jeres målinger (måling 7-10).
 - **Merget 10.-11. december:** #663-#667, #669, #671-#676 (bl.a. Grafiktrinene, Einsteins tempo, jeres målinger, #673 Hvor er jeg?).
 - **Merget i nat (11.-12. december):** #678 Måner · Jorden tæt på (detaljerne tæt på, blokke og sten i 3D, Europas sted flyttet ind i solen, Højs løft 1+2, kortene i strimler, lagskiftet ved Enceladus rettet); #679 Småting · Ryk på tabletten (alle månens shadere laves bag tæppet, skyggestrimler 128×64 på Tablet, undertrinnet holdes i Basis); #680 Småting · Tilbage-knapperne (A2) (stien er den ene vej op i Det periodiske system, Gåderne, Opdagelserne og Ild; "Ild > Bordet", valgt af orkestratoren 2026-12-12, kan ændres af jer).
 - **Uheld i nat:** Jorden tæt på ramte grænsen for forbruget kl. 23:04 UTC og stod stille til ca. 06:00 (orkestratorens tjek kom først i gang igen, da I skrev "Genoptag"). Intet gik tabt.
