@@ -391,6 +391,23 @@ if (!process.argv.includes('--uden-browser')) {
   const tk = await f((t) => ({ s: t.scenen(), r: t.ringPå(), k: t.kamera() }));
   const tside = await side.evaluate(() => window.atomlabTest.solsystem.side());
   tjek('rejsen til Titan: kredsløbet med ringen ved Ligeia Mare, landskabet skjult, og panelet har Titans side', tk.s.ring && tk.r[2] >= 56 && !tk.s.landskab && tside.kort.includes('Ligeia Mare') && tside.tal.includes('Kløften') && tside.emner.length === 5, JSON.stringify([tk, tside.kort]));
+  // Disen følger kloden, mens man trækker i Titan udefra (jeres fund på Iris Xe 13. december 2026: disen kom ét billede
+  // for sent, i testbrowseren 54-160 km bagud). Efter hvert billede er disens kamera det, der blev tegnet med.
+  {
+    const c = await side.evaluate(() => { const r = document.querySelector('#solsystemVindue canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    await side.mouse.move(c.x, c.y);
+    await side.mouse.down();
+    const måling = [];
+    for (let i = 1; i <= 8; i++) {
+      await side.mouse.move(c.x + i * 25, c.y + i * 6);
+      await side.evaluate(() => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))));
+      const d = await f((t) => t.disKamera());
+      måling.push({ fejl: Math.hypot(...d.dis.map((x, j) => x - d.nu[j])), nu: d.nu });
+    }
+    await side.mouse.up();
+    const flyttet = Math.hypot(...måling[0].nu.map((x, j) => x - måling.at(-1).nu[j]));
+    tjek('Titan udefra: disen følger kloden, mens man trækker (disens kamera højst 0,5 km fra det tegnede, og kameraet flyttede sig over 500 km)', flyttet > 500 && måling.every((m) => m.fejl < 0.5), JSON.stringify({ flyttet, fejl: måling.map((m) => +m.fejl.toFixed(2)) }));
+  }
   // Faldet gennem disen: højden står øverst, lagene af dis ses midt i disen, landskabet ses først langt nede, og man
   // står på kanten af kløften i 1,7 m, ca. 300 m over havet, med Solen ca. 26° oppe (kl. 18)
   await f((t) => t.flyvTil(0.3));

@@ -187,6 +187,23 @@ export function lavMåneklode({ st, R }) {
   // Midten står R (og højden under stedet) under stedet
   const sætH0 = (h0km) => gruppe.position.set(0, -(R + h0km), 0);
   sætH0(0);
+  // Titan: Disen skal følge kameraet, som det tegnes. luft() kaldes fra månens billede (staamaaner.js), før styringen
+  // flytter kameraet (styring.update i scene3d.js, med efterløb), så disen kom ét billede for sent, når man trak i Titan
+  // udefra (jeres fund på Iris Xe, 13. december 2026). Lige før tegningen regnes kameraets sted igen fra det rigtige
+  // kamera, og højden og "op" rettes med forskellen.
+  const luftKam = new THREE.Vector3(), kamNu = new THREE.Vector3();
+  let luftH = 0, harLuft = false;
+  const rettiKamera = (r, sc, kam) => {
+    if (!harLuft || !gruppe.parent) return;
+    kamNu.setFromMatrixPosition(kam.matrixWorld);
+    gruppe.parent.worldToLocal(kamNu); // (månens gruppe: stedets retninger i km)
+    const før = luftKam.distanceTo(gruppe.position);
+    const nu = kamNu.distanceTo(gruppe.position);
+    u.uKamKm.value.copy(kamNu);
+    u.uKamH.value = luftH + (nu - før);
+    u.uOpKam.value.copy(kamNu).sub(gruppe.position).normalize();
+  };
+  if (titan) mesh.onBeforeRender = kappe.onBeforeRender = rettiKamera;
 
   return {
     gruppe,
@@ -212,7 +229,7 @@ export function lavMåneklode({ st, R }) {
     // Kappen under landskabet vises kun, når landskabet ikke vises
     visKappe(til) { if (kappe.visible !== til) kappe.visible = til; },
     // Titan (L4): de fælles uniforms for disen (uSol og uLys fra titanverden.js), kameraet i stedets retninger (km), dets
-    // højde over havet (km) og lodret op ved det
+    // højde over havet (km) og lodret op ved det. Kameraet rettes lige før tegningen (rettiKamera).
     luft(lu, kamKm, kamH, op) {
       if (!titan) return;
       u.uSol.value.copy(lu.uSol.value);
@@ -222,6 +239,9 @@ export function lavMåneklode({ st, R }) {
       u.uKamKm.value.copy(kamKm);
       u.uKamH.value = kamH;
       u.uOpKam.value.copy(op);
+      luftKam.copy(kamKm);
+      luftH = kamH;
+      harLuft = true;
     },
     // Ringen: vinkelradius (radianer fra stedet), synlighed (0-1) og tiden (til pulsen)
     ring(r, a, tid) {
@@ -230,6 +250,8 @@ export function lavMåneklode({ st, R }) {
       u.uTid.value = tid;
     },
     get harKort() { return u.uHarKort.value > 0.5; },
+    // (til testene) Titan: kameraet, som disen sidst blev tegnet med (km, stedets retninger)
+    luftKamera: () => (titan ? u.uKamKm.value.toArray() : null),
     stop() {
       geoRest.dispose();
       geoKappe.dispose();
