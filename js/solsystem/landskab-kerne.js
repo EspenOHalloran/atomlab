@@ -570,7 +570,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
     }
     renderer.autoClear = autoClear;
     renderer.setRenderTarget(før);
-    globalThis.atomlabMålerBillede?.(`skygge: lag ${k} ${grov ? 'grov' : 'skarp'} ${igang.i + 1}/${n}${igang.første && igang.i === 0 ? ', nyt kort' : ''}`);
+    if (globalThis.atomlabMålerBillede) globalThis.atomlabMålerBillede(`skygge: lag ${k} ${grov ? 'grov' : 'skarp'} ${igang.i + 1}/${n}${igang.første && igang.i === 0 ? ', nyt kort' : ''}`);
     if (++igang.i < n) return;
     if (glid) {
       // Det nye kort vises: Det forrige glider ud (samme kort: f fra 0), eller det nye vises med det samme (et nyt sted,
