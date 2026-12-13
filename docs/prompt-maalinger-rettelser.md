@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 1 | Skyggerne glider, mens dagen går (**lavet 13. december 2026**: glidningen og målerens værktøj. Rodårsagen til rykkene venter på jeres måling, se Ikke afprøvet) | Måner | Opus, høj | Set på alle tre maskiner, og tabletten hakker stadig. Rodårsagen er ukendt |
 | 2 | Små fejl: Høj-reglen, Titans atmosfære, søen | Småting | Opus, medium | Små og sikre. Reglen skal rettes før 3, ellers falder Høj igen |
-| 3 | Høj som ægte Høj | Småting | Opus, høj | Jeres ønske. Kræver måling på RTX bagefter |
+| 3 | Høj som ægte Høj (**planen skrevet 13. december 2026**, [plan-hoej-2.md](plan-hoej-2.md), venter på go) | Småting | Opus, høj | Jeres ønske. Kræver måling på RTX bagefter |
 | 4 | Sten og blokke på alle tre måner | Måner | Opus, medium | Udseende, koster lidt ydelse. Efter 3, så Høj har luft |
 
 **Ikke med (bevidst):** Normal på Iris Xe holder 60 billeder/s (grafikkortet 15 af 16,7 ms). Der er ikke brug for en rettelse nu, men intet nyt må lægges oven i Normal uden at blive målt på Iris Xe. Shaderne, når månen vælges (63-192 ms), ses ikke (tæppet er sort, jeres øjne på alle tre maskiner), så de venter.
