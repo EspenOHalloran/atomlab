@@ -195,8 +195,8 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
         sum3 += vk;
         p3 = mat2(0.8, 0.6, -0.6, 0.8) * p3;
       }
-      dG += (g3 * D_M3) * w3 * 2.0;
-      if (sum3 > 0.0) dAO *= mix(1.0, 0.72 + 0.28 * (r3 / sum3), w3 * 0.6);
+      dG += (g3 * D_M3) * w3 * 3.5;
+      if (sum3 > 0.0) dAO *= mix(1.0, 0.55 + 0.45 * smoothstep(0.2, 0.9, r3 / sum3), w3 * 0.8);
     }
     #endif
   }`;
