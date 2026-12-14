@@ -338,7 +338,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   let gange = 0; // (til tests: hvor mange gange kortet er regnet)
   const regnetSol = new THREE.Vector3();
   const regnetMidt = new THREE.Vector3(1e9, 0, 0);
-  const L = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), V = new THREE.Matrix4(), P = new THREE.Matrix4(), T = new THREE.Matrix4();
+  const L = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), V = new THREE.Matrix4(), P = new THREE.Matrix4(), flyt = new THREE.Matrix4();
   const OP = new THREE.Vector3(0, 1, 0), midtNu = new THREE.Vector3();
   const BOKS = titan ? 22 : 58; // m: halv bredde
   function opdater(sol, kamM) {
@@ -355,7 +355,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     y.crossVectors(L, x);
     // Fra m (stedets retninger) til lysets: x, y på tværs af strålen, z langs den (mod Solen)
     V.makeBasis(x, y, L).transpose();
-    V.multiply(T.makeTranslation(-midtNu.x, -midtNu.y, -midtNu.z));
+    V.multiply(flyt.makeTranslation(-midtNu.x, -midtNu.y, -midtNu.z));
     // (z i lysets retninger peger mod Solen, og et ortografisk kamera ser mod -z: det nærmeste Solen får den mindste dybde)
     P.makeOrthographic(-BOKS, BOKS, BOKS, -BOKS, -60, 60);
     su.uLysMat.value.multiplyMatrices(P, V);
