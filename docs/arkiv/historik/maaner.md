@@ -1,5 +1,9 @@
 # Historik: Måner
 
+**13. december 2026: Skyggerne glider, mens dagen går** (Opus høj, [prompten](../prompt-maalinger-rettelser.md) nr. 1, koden i [kode/landskab-kerne.md](../kode/landskab-kerne.md)).
+- **Glidningen (opgave 2):** Hvert lag har nu ét skyggekort med fire kanaler. Det forrige og det nyeste blandes, mens det næste regnes, og Solens højde nu lægges til hvert billede. Målt i testbrowseren (måling 11): før sprang 1.600-5.300 pixel på én gang ca. hvert 16. billede, nu højst ca. 960 pr. billede og jævnt, og skyggen følger Solen inden for ca. 1 % (før dobbelt så meget skygge i lav sol). Mars er uændret (`glid` kun på månerne).
+- **Rodårsagen til rykkene på Tab A11 (opgave 1) er ikke fundet:** I de rå linjer brugte hovedtråden kun 1-2 ms, så tiden går i grafikkortet. Måleren skriver nu ved hvert ryk, hvad skyggerne lavede i billedet, og har kontakterne "Skygger følger Solen" og "Skygger: vent på grafikkortet" (tiden pr. strimmel). Venter på jeres måling (Ikke afprøvet).
+
 **11. december 2026: Jorden tæt på (Europa, Enceladus og Titan) og Højs løft** (Opus xhigh, [prompten](../prompt-grafik-hoej.md) session 2, status **prøve**, koden i [kode/maaner-jorden.md](../kode/maaner-jorden.md)).
 - **Detaljerne i de første 0-50 m:** en flise pr. måne (lavet med støj: revnet is, fin sne, sand og småsten) i to størrelser med skygger i det små, og **blokke og sten i 3D** med deres eget skyggekort. Tablet har en let udgave (én flise i 512, ingen blokke).
 - **Europas sted** er flyttet 42 m mod øst (før landede man på klintens kant i skygge, valgt af sessionen, kan ændres af jer). **"Ærligt talt"** siger, at det tæt på er tegnet (faktatjekket).
