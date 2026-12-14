@@ -173,6 +173,8 @@ if (!process.argv.includes('--uden-browser')) {
     return { navn: kort?.[0], bitmap: kort ? kort[1].tekstur?.image instanceof ImageBitmap : null };
   });
   tjek('jorden tæt på (Europa): detaljerne hentet, blokkene lagt om stedet med skyggekortet regnet, og månens kort som ImageBitmap', l.detalje === 1 && l.blokke?.antal > 50 && l.blokke.regnet && nær.bitmap === true, JSON.stringify({ d: l.detalje, b: l.blokke, nær }));
+  // (Sten og blokke, 14. december 2026: mange former i brug, og en plet på jorden under hver blok)
+  tjek('blokkene (Europa): mindst 6 forskellige former i brug og en mørk plet under hver', l.blokke?.former >= 6 && l.blokke.pletter === l.blokke.antal, JSON.stringify(l.blokke));
 
   // Knapperne: "↑ Op i kredsløb", "🧩 Puslespillet" og "🌑 Solen bag Jupiter" i bjælken, klokken og "Navne" i Indstillinger
   const knapper = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -347,7 +349,7 @@ if (!process.argv.includes('--uden-browser')) {
     && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
     && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
   await side.screenshot({ path: `${UD}/staa-enceladus.png` });
-  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
+  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet && el.l.blokke.former >= 6, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
   // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
   // Indstillinger
   const eknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
