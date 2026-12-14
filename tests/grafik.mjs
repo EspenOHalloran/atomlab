@@ -34,12 +34,12 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   tjek('grafik (Node): faldet på billederne huskes med reglernes udgave, og teksten siger, hvad der skete (ikke "det hakkede")', faldet.trin === 'normal' && gemt.get('atomlabGrafikMaalt') === `normal:${g.REGLER}` && tekst.includes('for få billeder, under 75 billeder/s') && tekst.includes('næsten fuldt') && !meldt.join().includes('hakkede'), tekst);
   delete globalThis.atomlabMåler;
   delete globalThis.localStorage;
-  // Høj som ægte Høj (14. december 2026, docs/plan-hoej-2.md punkt 1): højst ca. 5 mio. pixel, aldrig under skærmens egne
+  // Høj som ægte Høj (14. december 2026, docs/plan-hoej-2.md punkt 1): højst ca. 8 mio. pixel (PR 2, før 5), aldrig under skærmens egne
   const hs = (d, w, h) => g.højSkarphed(d, w, h);
   const skærme = [hs(1, 1920, 1080), hs(1, 2560, 1440), hs(1, 3440, 1440), hs(1.5, 2560, 1440), hs(2, 1280, 800), hs(1.25, 1536, 864)];
-  tjek('grafik (Node): skarpheden i Høj: 1920×1080 1,5, 2560×1440 1,15, 3440×1440 og 4K skærmens egen, devicePixelRatio 2 som før, Iris Xe 1,5', skærme.join() === '1.5,1.15,1,1.5,2,1.5', skærme.join());
-  const pixel = [[1920, 1080], [2200, 1300], [2560, 1440], [3440, 1440]].map(([w, h]) => w * h * hs(1, w, h) ** 2);
-  tjek('grafik (Node): Høj tegner højst ca. 5 mio. pixel, når skærmen selv har færre, og REGLER er 3', pixel.every((p) => p <= g.PIXEL_LOFT) && g.REGLER === 3, pixel.map(Math.round).join());
+  tjek('grafik (Node): skarpheden i Høj: 1920×1080 1,5, 2560×1440 1,45, 3440×1440 1,25, 4K skærmens egen, devicePixelRatio 2 som før, Iris Xe 1,5', skærme.join() === '1.5,1.45,1.25,1.5,2,1.5', skærme.join());
+  const pixel = [[1920, 1080], [2600, 1400], [2560, 1440], [3440, 1440]].map(([w, h]) => w * h * hs(1, w, h) ** 2);
+  tjek('grafik (Node): Høj tegner højst ca. 8 mio. pixel, når skærmen selv har færre, og REGLER er 3', pixel.every((p) => p <= g.PIXEL_LOFT) && g.REGLER === 3, pixel.map(Math.round).join());
 }
 for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], ['tablet', { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }]]) {
   const fejl = [];
@@ -339,8 +339,8 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await pc.click('[data-grafik="hoej"]');
   const høj = await tilstand(pc);
   // Høj som ægte Høj (punkt 1 og 2): skarpheden følger vinduets størrelse, MSAA 4× med SMAA, Gådernes MSAA, kontakterne
-  await pc.setViewportSize({ width: 2200, height: 1300 });
-  await pc.waitForFunction(() => innerWidth === 2200);
+  await pc.setViewportSize({ width: 2600, height: 1400 });
+  await pc.waitForFunction(() => innerWidth === 2600);
   await pc.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const stor = await tilstand(pc);
   await pc.setViewportSize({ width: 1280, height: 800 });
@@ -357,7 +357,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     s.sætHøjPrøve({ skarp: null, msaa: true }); r.igen = [s.verden.renderer.getPixelRatio(), s.komponistPrøver()];
     return r;
   });
-  tjek('grafik: Høj får MSAA 4× og beholder SMAA, og skarpheden følger vinduet (2200×1300: 1,3, 1280×800: 1,5)', høj.prøver === 4 && høj.kanterTil && stor.pr === 1.3 && stor.lærred === 2860 && stor.prøver === 4 && lille.pr === 1.5 && lille.prøver === 4, JSON.stringify({ høj, stor, lille }));
+  tjek('grafik: Høj får MSAA 4× og beholder SMAA, og skarpheden følger vinduet (2600×1400: 1,45, 1280×800: 1,5)', høj.prøver === 4 && høj.kanterTil && stor.pr === 1.45 && stor.lærred === 3770 && stor.prøver === 4 && lille.pr === 1.5 && lille.prøver === 4, JSON.stringify({ høj, stor, lille }));
   tjek('grafik: Gådernes MSAA i Høj holder SMAA på pause, bagefter MSAA 4× og SMAA igen, og målerens kontakter virker og glemmes', prøve.gåder.join() === '4,false' && prøve.efter.join() === '4,true' && prøve.kontakt.join() === '1.25,0' && prøve.igen.join() === '1.5,4', JSON.stringify(prøve));
   await pc.click('[data-grafik="tablet"]');
   const tablet = await tilstand(pc);

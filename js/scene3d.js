@@ -309,8 +309,8 @@ const grænse = (navn) => (trin.tung ? TRIN_GRÆNSER_TUNG : TRIN_GRÆNSER)[navn]
 // grafikkortet ikke kan følge med (js/solsystem/skarphed.js).
 let skarpLoft = null;
 // Grafiktrinnene (js/grafiktrin.js): Tablet som touch før (1,5 i Basis, 2 i Skarp, og 1 på pc), Normal som pc før (op
-// til 2), Høj højst ca. 5 mio. pixel og højst 1,5 gange skærmens egne (højSkarphed, 14. december 2026: 1920 × 1080
-// tegnes stadig 1,5 gange større og skaleres ned, 3440 × 1440 i skærmens egen opløsning med MSAA, se brugPrøver).
+// til 2), Høj højst ca. 8 mio. pixel og højst 1,5 gange skærmens egne (højSkarphed, 14. december 2026: 1920 × 1080
+// tegnes stadig 1,5 gange større og skaleres ned, 3440 × 1440 1,25 gange, begge med MSAA, se brugPrøver).
 function skarphed() {
   if (TEST_HURTIG) return 0.5;
   const g = grafiktrin();
