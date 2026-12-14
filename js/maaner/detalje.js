@@ -126,6 +126,17 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     }
     return 1.0 - smoothstep(0.0, 1.0, o);
   }
+  #ifdef D_TRE
+  // Værdistøj med hældning (x: 0-1, yz: hældningen pr. celle)
+  float dHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  vec3 dStoej(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+    float a = dHash(i), b = dHash(i + vec2(1.0, 0.0)), c = dHash(i + vec2(0.0, 1.0)), d = dHash(i + vec2(1.0, 1.0));
+    float k1 = b - a, k2 = c - a, k3 = a - b - c + d;
+    return vec3(a + k1 * u.x + k2 * u.y + k3 * u.x * u.y, du * vec2(k1 + k3 * u.y, k2 + k3 * u.x));
+  }
+  #endif
   void detaljer(vec2 en, float fod, float afst, vec3 sol, float w) {
     vec2 q1 = D_M1 * en / D_S.x;
     vec2 gx1 = dFdx(q1), gy1 = dFdy(q1);
@@ -164,18 +175,28 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     }
     #endif
     #ifdef D_TRE
-    // Høj: den tredje udgave (ca. 22 m) giver bakkerne 30-1.000 m væk et mønster af lys og krogene, toner ind fra 20-60 m
-    // (tæt på er det de to små), og fylder mest i bløde pletter på ca. 100 m. Ingen skygger i det små og ingen farve (dW
-    // røres ikke), så isens rim og revner bliver ved de to små.
-    vec2 q3 = D_M3 * en / D_S3;
-    vec2 gx3 = dFdx(q3), gy3 = dFdy(q3);
-    float w3 = (1.0 - smoothstep(0.025, 0.09, fod / D_S3)) * smoothstep(20.0, 60.0, afst) * (1.0 - smoothstep(600.0, 1000.0, afst)) * w * uDetalje;
-    w3 *= 0.4 + 0.6 * (0.5 + 0.5 * sin(en.x * 0.043 + 1.7 * sin(en.y * 0.029) + 0.9 * sin(en.y * 0.061 + en.x * 0.017)));
+    // Høj: bakkerne 30-1.000 m væk (jeres fund, måling 7). Flisen hjælper ikke derude: Dens mønster er fint, og det grove
+    // mipmap-niveau, der bruges langt væk, er næsten fladt. I stedet en kantet støj (rygge og render som isens revner)
+    // i tre størrelser (24, 9 og 3,5 m bølger, 1,2, 0,4 og 0,15 m høje), hver tonet ud, når den bliver under et par
+    // skærmpixel (fod). Kun lyset (hældningen) og krogene, toner ind fra 20-60 m (tæt på er det flisen). Tegnet af os.
+    float w3 = smoothstep(20.0, 60.0, afst) * (1.0 - smoothstep(600.0, 1000.0, afst)) * w * uDetalje;
     if (w3 > 0.0) {
-      vec4 d3 = textureGrad(tDetalje, q3, gx3, gy3);
-      dG += ((d3.rg - 0.5) * 2.0 * D_HAELD * D_M3) * w3 * 0.35;
-      dAO *= mix(1.0, d3.a, w3 * 0.3);
-      dB += (d3.b - D_MIDDEL) * 2.0 * w3 * 0.3;
+      vec2 g3 = vec2(0.0);
+      float r3 = 0.0, sum3 = 0.0;
+      vec2 p3 = D_M3 * en;
+      for (int k = 0; k < 3; k++) {
+        float lam = k == 0 ? D_S3 * 1.1 : k == 1 ? D_S3 * 0.41 : D_S3 * 0.16;
+        float amp = lam * 0.05;
+        float vk = (1.0 - smoothstep(lam / 8.0, lam / 3.0, fod));
+        vec3 v = dStoej(p3 / lam + float(k) * 17.3);
+        float sg = sign(v.x - 0.5);
+        g3 += -2.0 * sg * v.yz / lam * amp * vk;
+        r3 += (1.0 - abs(2.0 * v.x - 1.0)) * vk;
+        sum3 += vk;
+        p3 = mat2(0.8, 0.6, -0.6, 0.8) * p3;
+      }
+      dG += (g3 * D_M3) * w3 * 2.0;
+      if (sum3 > 0.0) dAO *= mix(1.0, 0.72 + 0.28 * (r3 / sum3), w3 * 0.6);
     }
     #endif
   }`;
