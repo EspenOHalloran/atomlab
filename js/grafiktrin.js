@@ -16,14 +16,25 @@ const NØGLE = 'atomlabGrafik'; // valget: auto, tablet, normal eller hoej
 const NØGLE_MÅLT = 'atomlabGrafikMaalt'; // automatikken på pc: 'hoej' (målt op) eller 'normal:<REGLER>' (faldet, prøv ikke igen)
 // Reglernes udgave. Et fald huskes kun med den udgave, det skete under: Får reglerne eller Høj et nyt løft, tælles REGLER
 // op, så en pc, der faldt før, prøver Høj igen. 2 (13. december 2026): Høj falder kun på billederne, ikke på
-// grafikkortets tid (RTX 4060 faldt fra et Høj med 100 billeder/s, fordi grafikkortet brugte 9,6 af 10 ms).
-export const REGLER = 2;
+// grafikkortets tid (RTX 4060 faldt fra et Høj med 100 billeder/s, fordi grafikkortet brugte 9,6 af 10 ms). 3 (14. december
+// 2026, docs/plan-hoej-2.md): Høj tegner højst PIXEL_LOFT pixel og får MSAA, så en pc, der faldt fra det gamle Høj, prøver.
+export const REGLER = 3;
 // Det gemte resultat: 'hoej', 'normal' (faldet under de nuværende regler) eller null (ikke målt, eller faldet før)
 export function måltSom(gemt) {
   if (gemt === 'hoej') return 'hoej';
   return gemt === `normal:${REGLER}` ? 'normal' : null;
 }
 const målt = () => måltSom(læs(NØGLE_MÅLT));
+// Skarpheden i Høj (14. december 2026, docs/plan-hoej-2.md punkt 1): Før var den altid mindst 1,5, så RTX 4060 på 3440 ×
+// 1440 tegnede 5160 × 2160 (2,25 gange skærmens pixel, grafikkortet 9,6 af 10 ms). Nu tegnes højst PIXEL_LOFT pixel, men
+// aldrig færre end skærmens egne (devicePixelRatio) og højst 1,5 gange: 1920 × 1080 beholder 1,5, 2560 × 1440 får 1,15,
+// 3440 × 1440 og 4K skærmens egen. Kanterne glattes i stedet med MSAA (scene3d.js). Rundet ned til 0,05.
+// bredde, højde: lærredet i CSS-pixel (innerWidth, innerHeight).
+export const PIXEL_LOFT = 5e6;
+export function højSkarphed(dpr, bredde, højde, loft = PIXEL_LOFT) {
+  const fyld = Math.floor(Math.sqrt(loft / Math.max(1, bredde * højde)) * 20) / 20;
+  return Math.min(2, Math.max(dpr, Math.min(1.5, fyld)));
+}
 export const TRIN = ['tablet', 'normal', 'hoej'];
 export const VALG = ['auto', ...TRIN];
 export const TRIN_NAVN = { auto: 'Automatisk', tablet: 'Tablet', normal: 'Normal', hoej: 'Høj' };

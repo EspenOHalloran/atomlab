@@ -9,8 +9,7 @@
 // de første RO sekunder efter start og efter nye shadere (nyeShadere i scene3d.js), og har det slået udglatningen fra,
 // prøves den igen én gang, når billedet bagefter følger skærmens loft (mindst 90 % i 5 s). Falder den igen, er det
 // grafikkortet, og så bliver den slukket, til Gåderne lukkes.
-import * as THREE from 'three';
-import { verden, LAV_KVALITET, TEST_HURTIG, nyeShadere, skærmLoft, SHADER_RO } from '../scene3d.js';
+import { verden, LAV_KVALITET, TEST_HURTIG, nyeShadere, skærmLoft, SHADER_RO, holdPrøver, komponistPrøver } from '../scene3d.js';
 
 export const PRØVER = LAV_KVALITET ? 2 : 4;
 // fps: grænsen, ro: sekunder efter start, ryk: længere billeder tæller ikke, igen: andel af loftet for at prøve igen.
@@ -44,21 +43,13 @@ function mål(nu) {
   }
 }
 
-function nytLag(samples) {
-  const { renderer } = verden;
-  const s = renderer.getSize(new THREE.Vector2());
-  const pr = renderer.getPixelRatio();
-  const lag = new THREE.WebGLRenderTarget(s.x * pr, s.y * pr, { type: THREE.HalfFloatType, samples });
-  lag.texture.name = 'EffectComposer.rt1';
-  return lag;
-}
-
 // Gåderne kalder udglat(true) i start og udglat(false) i stop
 export function udglat(tænd) {
   if (!verden.komponist || TEST_HURTIG || tænd === ønsket) return;
   ønsket = tænd;
   Object.assign(måling, { tid: 0, billeder: 0, sidst: 0, slukket: false, prøvetIgen: false });
   skift(tænd);
+  if (!tænd) { holdPrøver(null); if (verden.kanter) verden.kanter.enabled = true; } // (Høj har selv MSAA, js/scene3d.js)
   if (tænd && VÆRN.til) verden.opdateringer.add(målNu);
   else verden.opdateringer.delete(målNu);
 }
@@ -67,7 +58,8 @@ function skift(tænd) {
   const { komponist } = verden;
   if (tænd === til) return;
   til = tænd;
-  komponist.reset(nytLag(tænd ? PRØVER : 0)); // reset frigiver de gamle lag og laver to nye som det givne
+  if (!komponist) return;
+  holdPrøver(tænd ? PRØVER : ønsket ? 0 : null); // komponistens lag (scene3d.js): Gådernes, mens de er åbne, ellers Højs
   // Med MSAA er kanterne glatte i forvejen, så den fælles udglatning bagefter (SMAA/FXAA, G2) holder pause imens
   if (verden.kanter) verden.kanter.enabled = !tænd;
   måling.fra = performance.now() + VÆRN.ro * 1000; // (nye lag, og billedet skal falde til ro)
@@ -79,4 +71,4 @@ const målNu = () => mål(performance.now());
 export const værnTilstand = () => ({ ønsket, til, slukket: måling.slukket, prøvetIgen: måling.prøvetIgen });
 export const målBillede = (nu) => mål(nu);
 
-export const prøver = () => verden.komponist?.renderTarget1.samples ?? 0;
+export const prøver = komponistPrøver;

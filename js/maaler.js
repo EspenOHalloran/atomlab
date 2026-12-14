@@ -5,7 +5,7 @@
 // Hentes kun med ?maal (main.js), så starten ikke bliver større. Hænger sig på verden (scene3d.js) udefra: et punkt
 // forrest i verden.opdateringer, en indpakning af komponist.render og renderer.render og af nogle få kald på
 // WebGL-konteksten (teksturer og shadere). Den virker også under pause, for billederne tegnes stadig.
-import { verden, LAV_KVALITET, tilpasStørrelse, kvalitetstrin, skærmLoft, gpuTilMåleren, gpuMsGennemsnit } from './scene3d.js';
+import { verden, LAV_KVALITET, tilpasStørrelse, kvalitetstrin, skærmLoft, gpuTilMåleren, gpuMsGennemsnit, komponistPrøver } from './scene3d.js';
 import { grafiktrin, grafikValg, TRIN_NAVN } from './grafiktrin.js';
 
 // Skærmens loft og berøring (målingen på Tab A11, 22. november 2026): Tablettens skærm går til ca. 90 billeder/s, mens
@@ -454,7 +454,7 @@ export function tekst() {
     `Browser: ${navigator.userAgent}`,
     `Grafikkort: ${grafikkort()}`,
     `Skærm ${screen.width}×${screen.height}, vindue ${innerWidth}×${innerHeight}, devicePixelRatio ${devicePixelRatio}, touch (LAV_KVALITET): ${LAV_KVALITET ? 'ja' : 'nej'}`,
-    `Lærred ${t.bredde}×${t.højde} (pixelRatio ${t.pixelRatio}), grafik ${TRIN_NAVN[grafiktrin()]} (valgt: ${TRIN_NAVN[grafikValg()]})${LAV_KVALITET && grafiktrin() === 'tablet' ? `, undertrin ${kvalitetstrin() === 'høj' ? 'Skarp' : 'Basis'}` : ''}`,
+    `Lærred ${t.bredde}×${t.højde} (pixelRatio ${t.pixelRatio}${komponistPrøver() ? `, MSAA ${komponistPrøver()}×` : ''}), grafik ${TRIN_NAVN[grafiktrin()]} (valgt: ${TRIN_NAVN[grafikValg()]})${LAV_KVALITET && grafiktrin() === 'tablet' ? `, undertrin ${kvalitetstrin() === 'høj' ? 'Skarp' : 'Basis'}` : ''}`,
     ...(kontakter ? [`${kontakter.navn}: ${kontakter.liste.map((k) => `${k.navn} ${k.til ? 'til' : 'fra'}`).join(', ')}`] : []),
     '',
     `Nu: ${ms(t.fps)} billeder/s, ${ms(t.prBillede)} ms pr. billede, værst (5 s) ${ms(t.værst)} ms${t.gpu != null ? `, grafikkortet ${ms(t.gpu)} ms pr. billede` : ''}, ${loftTekst()}`,
@@ -583,7 +583,7 @@ function lavFelt() {
       `Kald ${t.kald} · trekanter ${tal(t.trekanter)}<br>` +
       `Geometrier ${t.geometrier} · teksturer ${t.teksturer} · shadere ${t.programmer}<br>` +
       `Teksturer i grafikkortet ca. ${tal(t.teksturMB)} MB (højst ${tal(t.teksturMBHøjst)})<br>` +
-      `Lærred ${t.bredde}×${t.højde} · pixelRatio ${t.pixelRatio} · grafik ${TRIN_NAVN[grafiktrin()]}${LAV_KVALITET && grafiktrin() === 'tablet' ? ` (${kvalitetstrin() === 'høj' ? 'Skarp' : 'Basis'})` : ''}<br>` +
+      `Lærred ${t.bredde}×${t.højde} · pixelRatio ${t.pixelRatio}${komponistPrøver() ? ` · MSAA ${komponistPrøver()}×` : ''} · grafik ${TRIN_NAVN[grafiktrin()]}${LAV_KVALITET && grafiktrin() === 'tablet' ? ` (${kvalitetstrin() === 'høj' ? 'Skarp' : 'Basis'})` : ''}<br>` +
       loftTekst().replace(/^s/, 'S');
     const kasse = $('.maaler-ryk');
     kasse.textContent = '';

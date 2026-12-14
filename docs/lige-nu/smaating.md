@@ -8,7 +8,7 @@
 
 **Næste (fra orkestratoren 8. december 2026, ikke lavet):** Et link "Se lysuret ›" fra Einsteins rundtur (trin 2, `mere`) til scene 2 (Lysuret) i "Hvordan kan det ske?" (`js/kosmos/tidhvorfor.js`). Det kræver to ting, der ikke findes: et felt pr. trin i Forløb-klodsen (`js/forloeb.js`, i dag findes kun `før` for hele turen) og en adresse til scene 2 (fx `#kosmos:tidhvorfor:lysur`). Lysuret er allerede prikket og forklaret i Ordbogen. Model: Opus, effort medium.
 
-**Næste i grafik:** Høj som ægte Høj: planen [plan-hoej-2.md](../plan-hoej-2.md) er skrevet 13. december 2026 og venter på jeres go (PR 1 opløsningen og MSAA, så jeres måling på RTX'en, PR 2 detaljerne længere ud og anisotropi 16, PR 3 skyggekanterne). Resten i prompterne ([prompt-maalinger-rettelser.md](../prompt-maalinger-rettelser.md)). Ældre forslag, der stadig står åbne: det, jeres måling af Stå på Mars viser, sænkes på touch, og (c) Solens granuler billigere på touch.
+**Næste i grafik: Høj som ægte Høj** ([plan-hoej-2.md](../plan-hoej-2.md), jeres go 14. december 2026: "Go med dine anbefalinger", glatte skyggekanter, ikke blødere). **PR 1 er lavet 14. december 2026:** Høj tegner højst ca. 5 mio. pixel (3440×1440 i skærmens egen opløsning, 1920×1080 stadig 1,5) og får MSAA 4× med SMAA, `REGLER` 3, og kontakter i måleren ([koden](../kode/grafiktrin.md)). **Venter på jeres måling på RTX'en** (Ikke afprøvet), så PR 2 (detaljerne længere ud og anisotropi 16) og PR 3 (skyggekanterne). Resten i prompterne ([prompt-maalinger-rettelser.md](../prompt-maalinger-rettelser.md)).
 
 **Derefter i grafik:** G3 del 2 (Stjerneovnen, Jorden eller Kosmos), hver med sit eget go. Prompten til Stjerneovnen står øverst i [historikken](../arkiv/historik/smaating.md).
 
