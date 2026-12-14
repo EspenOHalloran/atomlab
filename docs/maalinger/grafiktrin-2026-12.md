@@ -186,3 +186,11 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - **Efter (glidningen):** højst 964 pixel pr. billede, jævnt faldende (964 → 36, mens Solen steg), ingen spring. 2.326 pixel i skygge, mens Solen flyttede sig, mod 2.297 bagefter (ca. 1 %). I ro er de to udgaver ens (2.297 og 2.302).
 - **Tab A11, de rå linjer fra måling 10:** I de otte ryk mens dagen gik var opdater 0,7-1,5 ms og tegn 1,5-2,0 ms (hovedtråden), og to ryk kom før linjen "skyggerne regnes (grove …)" (den skarpe runde var startet). Tiden går i grafikkortet eller grafikprocessen. Mulige årsager (ikke målt): (a) et kort, der bruges første gang (laves i grafikkortet), (b) grafikkortet sætter farten op, når der pludselig er mere at lave, (c) en strimmel koster mere end skønnet i lav sol. Måleren kan nu skille dem ad (se Ikke afprøvet): noterne ved hvert ryk, kontakten "Skygger følger Solen" og tiden pr. strimmel med "Skygger: vent på grafikkortet".
 
+
+## Måling 12: RTX 4060 efter Høj som ægte Høj PR 1 (14. december 2026 kl. 16:28, jeres måling)
+*Edge 159, 3440×1440 (devicePixelRatio 1), Høj valgt selv, Europa stående, 80 s. Kun (a) "som den er" fra [plan-hoej-2.md](../plan-hoej-2.md); (b)-(e), øjnene og Automatisk mangler.*
+
+- **Lærred 3440×1440 (pixelRatio 1, MSAA 4×)**, før 5160×2160 uden MSAA.
+- **Grafikkortet 4,0 ms pr. billede** (før 9,6 ms i måling 9). Skønnet var ca. 6,8 ms (−4 til −5 ms for opløsningen, +1-2 ms for MSAA), så PR 1 sparede mere end skønnet: ca. 6 ms luft af 10 til PR 2 og 3.
+- 100 billeder/s, median 10 ms, 95 % under 10 ms, 99 % under 11 ms, 3 ryk over 50 ms (fanen vises igen 125 ms med shadere 100 ms, valget af Europa 89 ms med 7 nye shadere, og "skygge: lag 0 skarp 1/1" 78 ms). 1,38 mio. trekanter, teksturer højst 622 MB (før 682 MB; lagene med MSAA tælles ikke med).
+- **Det betyder:** PR 2 (detaljerne længere ud, anisotropi 16) går i gang (orkestratorens go efter anbefalingen). (b)-(e) og øjnene ("flimrer kanterne mindre?") er stadig gode at få, men de afgør kun, om MSAA eller ×1,25 skal være standard.

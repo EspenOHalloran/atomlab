@@ -21,20 +21,25 @@ import { efterTrin } from '../grafiktrin.js';
 // opslag mindre pr. pixel end det groveste niveau). Forholdet mellem størrelserne er ikke et helt tal,
 // så de ikke går i takt.
 export const HÆLDNING = 2.0;
+// s3, a3 (kun Høj, Høj som ægte Høj PR 2, 14. december 2026): en tredje, større udgave af flisen til bakkerne 30-1.000 m
+// væk (kun lyset og krogene), forholdet ca. 3,6 til den store. Titan har ingen (disen skjuler det, der er langt væk).
 export const DETALJE = {
-  europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131], middel: 0.4628 },
-  enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109], middel: 0.4322 },
+  europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131], s3: 21.7, a3: 67, middel: 0.4628 },
+  enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109], s3: 23.9, a3: 53, middel: 0.4322 },
   titan: { høj: 0.06, s: [1.3, 4.6], a: [31, 143], middel: 0.254 },
 };
 
 // Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning, flisens punkter og
-// anisotropien (flisens egen: opslagene med anisotropi koster mest, Tablet ingen)
+// anisotropien (flisens egen: opslagene med anisotropi koster mest, Tablet ingen). langt (kun Høj, PR 2 i
+// docs/plan-hoej-2.md): den store udgave ud til ca. 260 m i stedet for 70 m og den tredje (s3) ud til ca. 1 km, så
+// bakkerne lidt væk også har detaljer (jeres fund, måling 7). Høj har anisotropi 16 (før 8; RTX 4060: 4,0 af 10 ms efter
+// PR 1, måling 12).
 export const DETALJE_TRIN = () => (TEST_HURTIG
   ? { skalaer: 2, skridt: [4, 0], flyt: false, str: 'lille', aniso: 1 }
   : efterTrin(
-    { skalaer: 1, skridt: [0, 0], flyt: false, str: 512, aniso: 1 },
-    { skalaer: 2, skridt: [2, 0], flyt: false, str: 1024, aniso: 2 },
-    { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024, aniso: 8 },
+    { skalaer: 1, skridt: [0, 0], flyt: false, str: 512, aniso: 1, langt: false },
+    { skalaer: 2, skridt: [2, 0], flyt: false, str: 1024, aniso: 2, langt: false },
+    { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024, aniso: 16, langt: true },
   ));
 
 // Titan: ingen skygger i det små (lyset kommer fra hele den disede himmel, L4)
@@ -52,6 +57,9 @@ export function detaljeHoved(måne, trin = DETALJE_TRIN()) {
   #define DETALJE
   ${trin.skalaer > 1 ? '#define D_TO' : ''}
   ${trin.flyt ? '#define D_FLYT' : ''}
+  ${trin.langt && D.s3 ? `#define D_TRE
+  const float D_S3 = ${D.s3.toFixed(3)};
+  const mat2 D_M3 = ${drej(D.a3)};` : ''}
   uniform sampler2D tDetalje;   // flisen: hældning (rg), højde (b) og krogene (a)
   uniform float uDetalje;       // 0, til flisen er hentet, så 1
   const float D_HAELD = ${HÆLDNING.toFixed(2)};
@@ -137,7 +145,12 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     #ifdef D_TO
     vec2 q2 = D_M2 * en / D_S.y;
     vec2 gx2 = dFdx(q2), gy2 = dFdy(q2);
-    float w2 = (1.0 - smoothstep(0.025, 0.09, fod / D_S.y)) * afstand * w * uDetalje;
+    #ifdef D_TRE
+    float afstand2 = 1.0 - smoothstep(140.0, 260.0, afst); // (Høj: den store ud til ca. 260 m)
+    #else
+    float afstand2 = afstand;
+    #endif
+    float w2 = (1.0 - smoothstep(0.025, 0.09, fod / D_S.y)) * afstand2 * w * uDetalje;
     // (de to størrelser fylder skiftevis mest i bløde pletter på ca. 15-30 m, så mønstret ikke går igen)
     float skift = 0.5 + 0.5 * sin(en.x * 0.21 + 1.3 * sin(en.y * 0.13) + 0.7 * sin(en.y * 0.31 - en.x * 0.07));
     w2 *= 0.5 + 0.5 * skift;
@@ -148,6 +161,21 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
       dB += (d2.b - D_MIDDEL) * 2.0 * w2 * 0.6;
       dW = max(dW, w2);
       ${n2 ? `if (sol.y > 0.0) dSk *= mix(1.0, dSkygge(q2, gx2, gy2, normalize(D_M2 * solV + 1e-6), tanS, d2.b, 1), w2);` : ''}
+    }
+    #endif
+    #ifdef D_TRE
+    // Høj: den tredje udgave (ca. 22 m) giver bakkerne 30-1.000 m væk et mønster af lys og krogene, toner ind fra 20-60 m
+    // (tæt på er det de to små), og fylder mest i bløde pletter på ca. 100 m. Ingen skygger i det små og ingen farve (dW
+    // røres ikke), så isens rim og revner bliver ved de to små.
+    vec2 q3 = D_M3 * en / D_S3;
+    vec2 gx3 = dFdx(q3), gy3 = dFdy(q3);
+    float w3 = (1.0 - smoothstep(0.025, 0.09, fod / D_S3)) * smoothstep(20.0, 60.0, afst) * (1.0 - smoothstep(600.0, 1000.0, afst)) * w * uDetalje;
+    w3 *= 0.4 + 0.6 * (0.5 + 0.5 * sin(en.x * 0.043 + 1.7 * sin(en.y * 0.029) + 0.9 * sin(en.y * 0.061 + en.x * 0.017)));
+    if (w3 > 0.0) {
+      vec4 d3 = textureGrad(tDetalje, q3, gx3, gy3);
+      dG += ((d3.rg - 0.5) * 2.0 * D_HAELD * D_M3) * w3 * 0.35;
+      dAO *= mix(1.0, d3.a, w3 * 0.3);
+      dB += (d3.b - D_MIDDEL) * 2.0 * w3 * 0.3;
     }
     #endif
   }`;

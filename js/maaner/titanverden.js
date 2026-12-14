@@ -549,7 +549,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   const { sætLag, højdeVedSted } = kerne;
   const fotoNavn = (navn) => (TEST_HURTIG ? navn.replace('.jpg', '-lille.jpg') : navn);
   const højdeNavn = (navn) => (TEST_HURTIG ? navn.replace('.png', '-lille.png') : navn);
-  const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const anisotropi = Math.min(efterTrin(8, 8, 16), renderer.capabilities.getMaxAnisotropy()); // (Høj 16, som isen)
   let hentId = 0;
   let klar = false;
   function gåTil(færdig, læg = (teksturer, videre) => videre()) {
