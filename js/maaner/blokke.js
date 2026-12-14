@@ -195,7 +195,8 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     renderer.setRenderTarget(før);
   }
   const su = { uLysMat: { value: new THREE.Matrix4() } };
-  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide });
+  // (kun dybden bruges: ingen farve skrives, for kortet regnes ofte, mens dagen går)
+  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: false });
   const skyggeScene = new THREE.Scene();
   const skyggeKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
@@ -326,17 +327,26 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   }
 
   // Skyggekortet: et ortografisk kamera langs Solen (Titan: lige oppefra) om kameraet, regnet igen, når Solen eller
-  // kameraet har flyttet sig
+  // kameraet har flyttet sig.
+  // Solen: højst SOL_SKRIDT rad ad gangen (Måner · Skyggerne hopper, 14. december 2026). Før 0,002 rad: Med ▶ på Europa
+  // blev kortet regnet ca. 5 gange i sekundet, og hver gang lå kortets pixel (2,8-5,7 cm) i en ny vinkel, så alle
+  // blokkenes skyggekanter sprang op til en pixel i tilfældige retninger (jeres fund på RTX 4060: "bevæger sig lidt frem
+  // og tilbage ... 3-4 gange i sekundet"). Med 0,0002 rad flytter kortets pixel sig højst ca. 1 cm (58 m ude) pr. gang,
+  // og kanterne glider. Det koster at tegne blokkenes dybde, mens dagen går: ca. 50 gange i sekundet på Europa med ▶,
+  // i hvert billede på Enceladus (Tablet har ingen blokke).
+  const SOL_SKRIDT = 0.0002;
+  let gange = 0; // (til tests: hvor mange gange kortet er regnet)
   const regnetSol = new THREE.Vector3();
   const regnetMidt = new THREE.Vector3(1e9, 0, 0);
-  const L = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), V = new THREE.Matrix4(), P = new THREE.Matrix4();
+  const L = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), V = new THREE.Matrix4(), P = new THREE.Matrix4(), T = new THREE.Matrix4();
+  const OP = new THREE.Vector3(0, 1, 0), midtNu = new THREE.Vector3();
   const BOKS = titan ? 22 : 58; // m: halv bredde
   function opdater(sol, kamM) {
     if (!lagt) return;
-    L.copy(titan ? new THREE.Vector3(0, 1, 0) : sol);
+    L.copy(titan ? OP : sol);
     if (L.y < 0.005) { uniforms.uBlokke.value = 0; return; }
-    const midtNu = new THREE.Vector3(kamM.x * 1000, 0, kamM.z * 1000);
-    if (regnetSol.angleTo(L) < 0.002 && regnetMidt.distanceTo(midtNu) < 8 && regnetSol.lengthSq() > 0) return;
+    midtNu.set(kamM.x * 1000, 0, kamM.z * 1000);
+    if (regnetSol.angleTo(L) < SOL_SKRIDT && regnetMidt.distanceTo(midtNu) < 8 && regnetSol.lengthSq() > 0) return;
     regnetSol.copy(L);
     regnetMidt.copy(midtNu);
     x.set(0, 1, 0).cross(L);
@@ -345,7 +355,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     y.crossVectors(L, x);
     // Fra m (stedets retninger) til lysets: x, y på tværs af strålen, z langs den (mod Solen)
     V.makeBasis(x, y, L).transpose();
-    V.multiply(new THREE.Matrix4().makeTranslation(-midtNu.x, -midtNu.y, -midtNu.z));
+    V.multiply(T.makeTranslation(-midtNu.x, -midtNu.y, -midtNu.z));
     // (z i lysets retninger peger mod Solen, og et ortografisk kamera ser mod -z: det nærmeste Solen får den mindste dybde)
     P.makeOrthographic(-BOKS, BOKS, BOKS, -BOKS, -60, 60);
     su.uLysMat.value.multiplyMatrices(P, V);
@@ -356,11 +366,12 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     renderer.render(skyggeScene, skyggeKamera);
     renderer.setRenderTarget(før);
     uniforms.uBlokke.value = titan ? 0.75 : 1;
+    gange++;
   }
 
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
-    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0 }),
+    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange }),
     frigiv() { lagt = 0; uniforms.uBlokke.value = 0; for (const { mesh, skygge } of net) mesh.count = skygge.count = 0; },
     stop() {
       for (const g of former) g.dispose();

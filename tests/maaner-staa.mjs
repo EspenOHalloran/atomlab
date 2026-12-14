@@ -233,12 +233,13 @@ if (!process.argv.includes('--uden-browser')) {
   });
   await f((t) => { t.klokke(6.15); t.kig(180, -5, 1); });
   await vent((t) => !t.land().regner);
+  const blokkeFør = await f((t) => t.land().blokke);
   const glid = await side.evaluate(() => new Promise((ok) => {
     const t = window.atomlabTest.solsystem.fænomen();
     const ud = [];
     const trin = () => {
       const l = t.land();
-      ud.push(l.glid);
+      ud.push({ ...l.glid, blokke: l.blokke.gange });
       if (ud.length < 48) { t.klokke(l.klokke + 0.002); requestAnimationFrame(trin); } else ok(ud);
     };
     requestAnimationFrame(trin);
@@ -258,6 +259,11 @@ if (!process.argv.includes('--uden-browser')) {
     skiftOk &&= glid[i].skift.every((s) => Math.abs(s) <= 0.48 + 1e-9);
   }
   tjek('skyggerne glider: vægtene ændrer sig højst 1/periode pr. billede, to kort blandes undervejs, og Solens højde nu lægges til (højst 0,48)', spring < 1e-6 && blandet && skiftOk && glid.at(-1).skift.some((s) => Math.abs(s) > 0.005), JSON.stringify({ spring, blandet, sidst: glid.at(-1) }));
+  // Skyggerne hopper (Måner · Skyggerne hopper, 14. december 2026): Blokkenes skyggekort regnes igen, hver gang Solen
+  // har flyttet sig 0,0002 rad (her ca. 0,0005 rad pr. billede, så i hvert billede). Før kun ved 0,002 rad (ca. hvert
+  // 4. billede her, ca. 5 gange i sekundet med ▶), og hver gang sprang kanterne i tilfældige retninger.
+  const blokGange = glid.at(-1).blokke - glid[0].blokke;
+  tjek('blokkenes skyggekort følger Solen i små skridt (regnet i mindst 90 % af billederne, mens Solen flytter sig)', blokkeFør.antal > 0 && blokGange >= 0.9 * (glid.length - 1), JSON.stringify({ blokGange, billeder: glid.length, blokkeFør }));
   tjek('skyggerne halter ikke efter Solen (det, der er i skygge, mens Solen flytter sig, er inden for 15 % af det bagefter), og i ro vises ét kort uden tillæg', iRo > 300 && Math.abs(iBevægelse - iRo) / iRo < 0.15 && ro.vægte.every((v) => v.filter((x) => x === 1).length === 1) && ro.skift.every((s) => Math.abs(s) < 1e-6), JSON.stringify({ iBevægelse, iRo, ro }));
   await f((t, a) => t.klokke(a), ST.klokke);
   await vent((t) => !t.land().regner);
