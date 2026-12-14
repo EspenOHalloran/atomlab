@@ -423,7 +423,8 @@ const blokHoved = (sne, solTan) => /* glsl */ `
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
-    float skL = mix(1.0, skyggeAf(dot(texture2D(tS0, u0), uSkV[0]) + uSkS.x), uSkygger) * sk;
+    float skJ = mix(1.0, skyggeAf(dot(texture2D(tS0, u0), uSkV[0]) + uSkS.x), uSkygger);
+    float skL = skJ * sk;
     float ao = uAO > 0.0 ? texture2D(tA0, u0).r : 1.0;
     ao = mix(1.0, ao * ao, uAO) * (0.75 + 0.25 * max(n.y, 0.0));
     float i = max(dot(n, uSol), 0.0);
@@ -431,7 +432,9 @@ const BLOK_LYS = /* glsl */ `
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
     float jord = uSolLys * max(uSol.y, 0.0) * 0.55;
     // (en side af en blok ser halvt ned på den solbeskinnede is: mere lys fra isen omkring end en flade på jorden)
-    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.35) * ao;
+    // (står blokken selv i en bakkes skygge, ligger det meste omkring den også i skygge: mindre lys fra isen, ellers lyste
+    // blokkene gråt i den mørke skygge, Måner · Sten og blokke)
+    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.35) * ao * mix(0.45, 1.0, skJ);
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
     #ifdef SNE
