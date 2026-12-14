@@ -16,6 +16,7 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 - **Skygger i det små:** strålen mod Solen følges 2 skridt hen over den lille flise (Normal) eller 8 + 4 i begge (Høj). Skridtene slår op med et fast niveau efter pixlens størrelse (`textureLod`), ikke med `textureGrad` og anisotropi: Det var det dyreste i hele landskabet (målt med kontakter, se nedenfor). Flisens middelhøjde er et tal (`middel` i `DETALJE`, målt i billedet), ikke et opslag. Skyggen får ca. 40 % lys fra isen lige ved siden af (`mix(0.42, 1.0, dSk)`), ellers blev revnerne helt sorte. Krogene (`dAO`) gør lyset fra isen omkring og planetens skær svagere (halvdelen).
 - **Farven:** Europa: toppene lidt lysere (rim), krogene mørkere og blålige. Enceladus: lidt mørkere i krogene. Titan: flisens sten lysere end sandet (som på Huygens' billede) og mørkere mellem dem.
 - **Med detaljerne** er det, der før var tegnet med støj helt tæt på (Europas kamme, krystaller og revner, korn og rim, Titans sten, og klumperne i isens shader), slået fra (`#ifdef DETALJE`), også i Tablet.
+- **Høj langt ude (`D_TRE`, Høj som ægte Høj PR 2, 14. december 2026, [plan-hoej-2.md](../plan-hoej-2.md)):** Jeres fund (måling 7): bakkerne lidt væk havde ingen detaljer, og det så mærkeligt ud, når man drejede rundt. I Høj går den store udgave af flisen ud til 140-260 m (før 35-70 m). Længere ude hjælper flisen ikke: Dens mønster er fint, og det grove mipmap-niveau, der bruges langt væk, er næsten fladt (først prøvet med en tredje, større udgave af flisen: forskellen var 0,26 gråtone af 255). I stedet giver en kantet værdistøj (`dStoej`, med hældningen regnet ud) i tre størrelser (bølger på 1,1, 0,41 og 0,16 gange `s3`, dvs. ca. 24, 9 og 3,5 m på Europa, 5 % høje) hældningen (×3,5) og krogene (ned til 55 % i renderne) 20-60 m ind og 600-1.000 m ud. Hver størrelse toner ud, når den bliver under ca. 3-8 skærmpixel (`fod`). Ikke skygger i det små og ikke `dW`, så rim og revner bliver ved flisen. Styrken er valgt med billeder i testbrowseren (×10 og ×3 lignede bølger på vand). `s3`/`a3` i `DETALJE`: Europa 21,7 m drejet 67°, Enceladus 23,9 m drejet 53°, Titan ingen (disen). Normal og Tablet er uændrede. Pris: tre gange støj (fire opslag i en tabel af tal hver) pr. pixel langt ude (skøn +0,5-1 ms på RTX 4060, ikke målt). Tegnet af os, som resten af detaljerne.
 - **Høj (`D_FLYT`):** nettet løftes tæt på kameraet (op til ca. 25 m, kun hvor nettets punkter ligger tæt nok) med flisens højder om dens middel (det groveste niveau), så kanten af isen er ujævn.
 
 ## Blokkene og stenene (3D)
@@ -28,7 +29,8 @@ Lagene er 2 m pr. punkt i højderne og 2-4 m i billederne, så de første 30-50 
 ## Grafiktrinnet
 | | Tablet | Normal | Høj |
 |---|---|---|---|
-| Flisen | 512, én størrelse, ingen anisotropi | 1024, to, anisotropi 2 | 1024, to, anisotropi 8 |
+| Flisen | 512, én størrelse, ingen anisotropi | 1024, to, anisotropi 2 | 1024, to, anisotropi 16, og en kantet støj langt ude (Europa og Enceladus) |
+| Hvor langt ud | 35-70 m | 35-70 m | den lille 35-70 m, den store 140-260 m, støjen 20-60 m ind og 600-1.000 m ud |
 | Skygger i det små | ingen | 2 skridt | 8 + 4 skridt |
 | Forskydning tæt på | nej | nej | ja |
 | Blokke i 3D | ingen (heller ikke klumperne i shaderen) | Europa 900, Enceladus 500, Titan 1.200 | 1.800, 1.000, 2.400 |

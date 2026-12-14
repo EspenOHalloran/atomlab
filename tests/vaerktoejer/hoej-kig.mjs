@@ -25,7 +25,7 @@ await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f
 await vent(() => { const l = atomlabTest.solsystem.fænomen().land(); return l?.skygger === 1 && !l.regner; });
 const kompas = (await fm(() => atomlabTest.solsystem.fænomen().kamera())).kompas;
 await fm((a) => atomlabTest.solsystem.fænomen().kig(a, -10, 1), kompas + 20);
-for (const [navn, prøve] of [['foer', { skarp: 1.5, msaa: false }], ['efter', { skarp: 1, msaa: true }]]) {
+for (const [navn, prøve] of (process.env.KUN ? [[process.env.KUN, { skarp: null, msaa: true }]] : [['foer', { skarp: 1.5, msaa: false }], ['efter', { skarp: 1, msaa: true }]])) {
   const r = await fm(async (x) => { const s = await import('/js/scene3d.js'); s.sætHøjPrøve(x); return [s.skarphedNu(), s.komponistPrøver()]; }, prøve);
   await p.waitForTimeout(3000);
   await p.screenshot({ path: `${UD}/hoej-${navn}.png` });

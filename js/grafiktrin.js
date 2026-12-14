@@ -26,11 +26,12 @@ export function måltSom(gemt) {
 }
 const målt = () => måltSom(læs(NØGLE_MÅLT));
 // Skarpheden i Høj (14. december 2026, docs/plan-hoej-2.md punkt 1): Før var den altid mindst 1,5, så RTX 4060 på 3440 ×
-// 1440 tegnede 5160 × 2160 (2,25 gange skærmens pixel, grafikkortet 9,6 af 10 ms). Nu tegnes højst PIXEL_LOFT pixel, men
-// aldrig færre end skærmens egne (devicePixelRatio) og højst 1,5 gange: 1920 × 1080 beholder 1,5, 2560 × 1440 får 1,15,
-// 3440 × 1440 og 4K skærmens egen. Kanterne glattes i stedet med MSAA (scene3d.js). Rundet ned til 0,05.
+// 1440 tegnede 5160 × 2160 (2,25 gange skærmens pixel). Nu tegnes højst PIXEL_LOFT pixel, men aldrig færre end skærmens
+// egne (devicePixelRatio) og højst 1,5 gange, og kanterne glattes også med MSAA (scene3d.js). Rundet ned til 0,05.
+// PIXEL_LOFT 8 mio. (PR 2, efter jeres måling 12 og øjne: "MSAA giver mest, men høj kan også ses"): 3440 × 1440 får 1,25
+// med MSAA (6,3 ms på RTX 4060, ×1,5 med MSAA 9,4 ms), 2560 × 1440 1,45, 1920 × 1080 1,5. Før 5 mio. (PR 1).
 // bredde, højde: lærredet i CSS-pixel (innerWidth, innerHeight).
-export const PIXEL_LOFT = 5e6;
+export const PIXEL_LOFT = 8e6;
 export function højSkarphed(dpr, bredde, højde, loft = PIXEL_LOFT) {
   const fyld = Math.floor(Math.sqrt(loft / Math.max(1, bredde * højde)) * 20) / 20;
   return Math.min(2, Math.max(dpr, Math.min(1.5, fyld)));
