@@ -24,6 +24,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 ## 2. Rodårsager og fælder
 - [Rodårsager](erfaringer/rodaarsager.md): tabellen over, hvorfor fejlene opstod, og hvilken tjekliste der fanger dem.
 - [Rodårsager: tests, testværktøj og skærmbilleder](erfaringer/rodaarsager-tests.md): resten af tabellen (delt ud 6. december 2026).
+- [Rodårsager: 3D, grafik, skygger og ydelse](erfaringer/rodaarsager-grafik.md): rækkerne fra december om kameraet, målingerne, værnene og skyggerne (delt ud 14. december 2026).
 - [Kendte fælder i fakta](erfaringer/fakta-faelder.md): populære påstande, der er forkerte eller for skarpe. Læses ved alle tekster med fakta.
 - [Kendte fælder i fakta: Liv](erfaringer/fakta-faelder-liv.md): DNA, livets begyndelse og månerne med mulige betingelser for liv. Læses sammen med den forrige.
 - [Kendte fælder i fakta: Videnskabsfolkene](erfaringer/fakta-faelder-videnskabsfolk.md): videnskabsfolk, bogsider og rettigheder. Læses sammen med den forrige.
@@ -48,6 +49,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Kameraet, rejsen og flybyen](erfaringer/kamera-rejse-flyby.md) | Saturn i skala, kameraet ned til et sted, flybyerne, hop ved stop, hent på forhånd. |
 | [Stå på Mars](erfaringer/staa-paa-mars.md) | Landskabet, lyset, Gale, Jezero og rovernes fotos. |
 | [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, startblikket på en smal skærm, og rykkene på tabletten (målerens navne, shaderne bag tæppet, strimlens størrelse ud fra målingerne). |
+| [Skyggerne på månerne](erfaringer/staa-paa-maaner-skygger.md) | Skyggerne glider (bland det gamle og det nye kort, Solens højde lagt til hvert billede) og hopper ikke (blokkenes kort i små skridt), og hvordan skyggerne måles hver for sig med billedet tegnet med og uden. |
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. |
