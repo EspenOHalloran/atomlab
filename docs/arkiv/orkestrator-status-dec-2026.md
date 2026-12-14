@@ -51,3 +51,10 @@ De tre rettelser er merget (#535-#538). Detaljerne står i [arkiv/orkestrator-st
 - **Prøven med sønnen:** en Sonnet-session på den anden konto guider jer; svarene skrives i `proeven-svar-2026-12.md`. Status "prøve": Ild 2, Kvantefysik forløb 3, Begyndelsens lyn.
 - **Småting, der kan tages:** BepiColombo efter 10. december.
 - Tjek altid PR'en med `gh api .../pulls/<n> --jq .merged`; beskeder fra sessioner kan blive afvist af tilladelserne. `send_later` virker, cron gør ikke.
+
+## Flyttet fra status 14. december (orkestrator 2)
+- **Merget 11.-12. december:** #678 Jorden tæt på, #679 Ryk på tabletten, #680 Tilbage-knapperne (A2), #681 status.
+- **Merget 14. december:** #687 Høj PR 1, #689 status, #690 Høj PR 2 (pixelloft 8 mio., bakker med rygge langt ude, anisotropi 16), #692 PR 3 i bero, #693 Skyggerne hopper (blokkenes skyggekort sprang ca. 5 gange i sekundet; nu små skridt ca. 50 gange i sekundet), #695 Sten og blokke (8 former pr. måne, Europa/Enceladus/Titan; wow-svar: "nej, ikke alene, men klart mere troværdigt"; testbrowser: inden for støjen).
+- **RTX-runden for Høj 14. december:** (a) 4,0 · (b) 3,3 · (c) 6,3 · (d) 9,4 · (e) 4,7 ms; I foretrak (d), orkestratoren valgte (c) (PIXEL_LOFT 8 mio., kan ændres af jer). Automatisk: Normal → Høj, Høj holder på alle tre måner.
+- **Gamle beslutninger:** rækkefølgen fra 19. november (T3, Einstein, overblik, Planet 9, Kvantefysik forløb 1 før Lys og farver, se `docs/koereplan.md`); introduktion til ture (29. november, én kort linje i trin 1); S3b (I henter selv formmodellerne fra sbn.psi.edu); Tycho trin 2 og Betelgeuse som egen tur (20. november); Gennemgangen i Småting (20. november: G2, så G3 efter prøven, så L2).
+- **Gamle regler for skift:** cron-skema virker ikke; brug `send_later` (se `prompt-orkestrator.md` afsnit 3 og 6).
