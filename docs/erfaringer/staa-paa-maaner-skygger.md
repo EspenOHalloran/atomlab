@@ -1,0 +1,11 @@
+# Erfaringer: skyggerne på månerne (Stå på månerne)
+
+*Delt ud af [staa-paa-maaner.md](staa-paa-maaner.md) 14. december 2026, da filen nåede 20 KB. Koden står i [kode/landskab-kerne.md](../kode/landskab-kerne.md) (landskabets skygger) og [kode/maaner-jorden.md](../kode/maaner-jorden.md) (blokkenes).*
+
+## Skyggerne glider (13. december 2026)
+- **Et kort, der regnes i runder, må ikke skiftes ind på én gang, mens det ses:** Skyggerne blev regnet i strimler og skiftet ind et lag ad gangen. Hvert skift flyttede 1.600-5.300 pixel på én gang (testbrowseren, lav sol), og imellem stod de stille. Det ser ud som hak, selv ved 100 billeder/s. Bland det gamle og det nye, mens det næste regnes (to kanaler i ét kort, en tredje til det, der regnes), og lad runderne komme lige efter hinanden, så overgangen er færdig, præcis når det næste kort er.
+- **Gem det, der kan regnes om billigt, i forhold til det, der ændrer sig:** Skyggekortet gemmer afstanden til kanten i forhold til Solens højde. Så kan overfladen lægge forskellen i Solens højde til hvert billede (én uniform), og skyggerne bliver længere og kortere uden et nyt kort. Kun Solens retning kræver et nyt kort.
+- **Et WebGL-lærred kan ikke tegnes over i et andet lærred bagefter:** `drawImage(lærred)` gav det forrige billede (to billeder var ens, selvom skyggerne var slået fra i det ene). Læs pixlerne med `gl.readPixels` lige efter `renderer.render` i en indpakning, og flyt Solen ét trin pr. billede i den samme indpakning (ellers når testbrowseren at tegne mange billeder mellem to skærmbilleder, og alt ser ens ud).
+- **Skil det, der skal måles, fra resten:** Forskellen fra billede til billede var den samme før og efter (Jupiter drejer, isen glimter). Tegn billedet to gange, med og uden skyggerne (`uSkygger` 0), så er forskellen selve skyggerne. Prøv i lav sol (kl. 6,15 på Europa), hvor der er skygger at se.
+- **Rykkene på Tab A11 (måling 10, de rå linjer):** I rykkene mens dagen gik, brugte hovedtråden kun ca. 1 ms (opdater) og 1,5-2 ms (tegn), og to ryk kom før linjen "skyggerne regnes (grove …)". Tiden går altså i grafikkortet eller browserens grafikproces, ikke i JavaScript. Rodårsagen er ikke fundet: måleren skriver nu pr. ryk, hvad skyggerne lavede i billedet, og kan måle hver strimmel på grafikkortet (`skyggeMåling.vent`).
+
