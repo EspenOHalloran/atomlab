@@ -34,6 +34,12 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   tjek('grafik (Node): faldet på billederne huskes med reglernes udgave, og teksten siger, hvad der skete (ikke "det hakkede")', faldet.trin === 'normal' && gemt.get('atomlabGrafikMaalt') === `normal:${g.REGLER}` && tekst.includes('for få billeder, under 75 billeder/s') && tekst.includes('næsten fuldt') && !meldt.join().includes('hakkede'), tekst);
   delete globalThis.atomlabMåler;
   delete globalThis.localStorage;
+  // Høj som ægte Høj (14. december 2026, docs/plan-hoej-2.md punkt 1): højst ca. 5 mio. pixel, aldrig under skærmens egne
+  const hs = (d, w, h) => g.højSkarphed(d, w, h);
+  const skærme = [hs(1, 1920, 1080), hs(1, 2560, 1440), hs(1, 3440, 1440), hs(1.5, 2560, 1440), hs(2, 1280, 800), hs(1.25, 1536, 864)];
+  tjek('grafik (Node): skarpheden i Høj: 1920×1080 1,5, 2560×1440 1,15, 3440×1440 og 4K skærmens egen, devicePixelRatio 2 som før, Iris Xe 1,5', skærme.join() === '1.5,1.15,1,1.5,2,1.5', skærme.join());
+  const pixel = [[1920, 1080], [2200, 1300], [2560, 1440], [3440, 1440]].map(([w, h]) => w * h * hs(1, w, h) ** 2);
+  tjek('grafik (Node): Høj tegner højst ca. 5 mio. pixel, når skærmen selv har færre, og REGLER er 3', pixel.every((p) => p <= g.PIXEL_LOFT) && g.REGLER === 3, pixel.map(Math.round).join());
 }
 for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], ['tablet', { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }]]) {
   const fejl = [];
@@ -295,7 +301,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     const s = await import('/js/scene3d.js');
     const g = await import('/js/grafiktrin.js');
     const c = s.verden.renderer.domElement;
-    return { ...g.grafikTilstand(), pr: s.verden.renderer.getPixelRatio(), kanter: s.kanterSlags(), lærred: c.width, glød: s.verden.glød.renderTargetsHorizontal[0].width, gemt: localStorage.getItem('atomlabGrafik') };
+    return { ...g.grafikTilstand(), pr: s.verden.renderer.getPixelRatio(), kanter: s.kanterSlags(), prøver: s.komponistPrøver(), kanterTil: s.verden.kanter?.enabled, lærred: c.width, glød: s.verden.glød.renderTargetsHorizontal[0].width, gemt: localStorage.getItem('atomlabGrafik') };
   });
   const fejl = [];
   const pc = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
@@ -332,12 +338,32 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   tjek('grafik: fire valg i hjælpen som radioknapper (mindst 44 px), Automatisk valgt og "Lige nu: Normal" på pc', knapper.map((k) => k[0]).join() === 'auto,tablet,normal,hoej' && knapper.every((k) => k[1] === 'radio' && k[3] >= 44) && knapper[0][2] === 'true' && (await pc.textContent('#grafikNu')).includes('Normal'), JSON.stringify(knapper));
   await pc.click('[data-grafik="hoej"]');
   const høj = await tilstand(pc);
+  // Høj som ægte Høj (punkt 1 og 2): skarpheden følger vinduets størrelse, MSAA 4× med SMAA, Gådernes MSAA, kontakterne
+  await pc.setViewportSize({ width: 2200, height: 1300 });
+  await pc.waitForFunction(() => innerWidth === 2200);
+  await pc.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const stor = await tilstand(pc);
+  await pc.setViewportSize({ width: 1280, height: 800 });
+  await pc.waitForFunction(() => innerWidth === 1280);
+  const lille = await tilstand(pc);
+  const prøve = await pc.evaluate(async () => {
+    const s = await import('/js/scene3d.js');
+    const k = await import('/js/gaader/kanter.js');
+    const r = {};
+    k.udglat(true); r.gåder = [s.komponistPrøver(), s.verden.kanter.enabled];
+    k.udglat(false); r.efter = [s.komponistPrøver(), s.verden.kanter.enabled];
+    s.sætHøjPrøve({ skarp: 1.25, msaa: false }); r.kontakt = [s.verden.renderer.getPixelRatio(), s.komponistPrøver()];
+    s.sætHøjPrøve({ skarp: null, msaa: true }); r.igen = [s.verden.renderer.getPixelRatio(), s.komponistPrøver()];
+    return r;
+  });
+  tjek('grafik: Høj får MSAA 4× og beholder SMAA, og skarpheden følger vinduet (2200×1300: 1,3, 1280×800: 1,5)', høj.prøver === 4 && høj.kanterTil && stor.pr === 1.3 && stor.lærred === 2860 && stor.prøver === 4 && lille.pr === 1.5 && lille.prøver === 4, JSON.stringify({ høj, stor, lille }));
+  tjek('grafik: Gådernes MSAA i Høj holder SMAA på pause, bagefter MSAA 4× og SMAA igen, og målerens kontakter virker og glemmes', prøve.gåder.join() === '4,false' && prøve.efter.join() === '4,true' && prøve.kontakt.join() === '1.25,0' && prøve.igen.join() === '1.5,4', JSON.stringify(prøve));
   await pc.click('[data-grafik="tablet"]');
   const tablet = await tilstand(pc);
   await pc.click('[data-grafik="normal"]');
   const normal = await tilstand(pc);
   tjek('grafik: Høj gemmes og giver pixelRatio 1,5 på en skærm med 1 og SMAA', høj.trin === 'hoej' && høj.gemt === 'hoej' && høj.pr === 1.5 && høj.kanter === 'SMAA', JSON.stringify(høj));
-  tjek('grafik: Tablet på pc giver pixelRatio 1, FXAA og gløden i en fjerdedel, Normal som før (1 og SMAA)', tablet.pr === 1 && tablet.kanter === 'FXAA' && Math.abs(tablet.glød - tablet.lærred / 4) <= 1 && normal.pr === 1 && normal.kanter === 'SMAA' && Math.abs(normal.glød - normal.lærred / 2) <= 1, JSON.stringify({ tablet, normal }));
+  tjek('grafik: Tablet på pc giver pixelRatio 1, FXAA og gløden i en fjerdedel, Normal som før (1 og SMAA), begge uden MSAA', tablet.prøver === 0 && normal.prøver === 0 && tablet.pr === 1 && tablet.kanter === 'FXAA' && Math.abs(tablet.glød - tablet.lærred / 4) <= 1 && normal.pr === 1 && normal.kanter === 'SMAA' && Math.abs(normal.glød - normal.lærred / 2) <= 1, JSON.stringify({ tablet, normal }));
   await pc.click('[data-grafik="auto"]');
   tjek('grafik: Automatisk sletter valget og går til Normal', (await tilstand(pc)).gemt === null && (await tilstand(pc)).trin === 'normal');
   // Automatikken med grafikkortets tid (testbrowseren har ikke uret, så billederne gives her): RTX 4060 og Iris Xe
@@ -401,7 +427,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   const t1 = await tilstand(tab);
   await tab.evaluate(async () => (await import('/js/grafiktrin.js')).vælgGrafik('auto'));
   const t2 = await tilstand(tab);
-  tjek('grafik: Normal valgt på tabletten giver pixelRatio 2 og SMAA, Automatisk tilbage til Tablet (1,5 og FXAA)', t1.trin === 'normal' && t1.pr === 2 && t1.kanter === 'SMAA' && t2.trin === 'tablet' && t2.pr === 1.5 && t2.kanter === 'FXAA', JSON.stringify({ t1, t2 }));
+  tjek('grafik: Normal valgt på tabletten giver pixelRatio 2 og SMAA, Automatisk tilbage til Tablet (1,5 og FXAA)', t1.trin === 'normal' && t1.pr === 2 && t1.kanter === 'SMAA' && t1.prøver === 0 && t0.prøver === 0 && t2.trin === 'tablet' && t2.pr === 1.5 && t2.kanter === 'FXAA', JSON.stringify({ t1, t2 }));
   tjek('grafik: ingen fejl i konsollen med grafiktrinene', fejl.length === 0, fejl.join('\n'));
   await tab.context().close();
 }

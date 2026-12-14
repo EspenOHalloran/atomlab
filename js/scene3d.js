@@ -10,7 +10,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { grafiktrin, vedTrinskift, vogtGrafik, vilHaveGpu } from './grafiktrin.js';
+import { grafiktrin, vedTrinskift, vogtGrafik, vilHaveGpu, højSkarphed } from './grafiktrin.js';
 
 // Tablets og telefoner (fingre i stedet for mus) får lidt færre effekter, så det kører glat
 export const LAV_KVALITET = matchMedia('(pointer: coarse)').matches;
@@ -102,6 +102,7 @@ export function lavVerden(lærred) {
   komponist.addPass(kanter);
 
   Object.assign(verden, { renderer, scene, kamera, styring, komponist, glød, kanter });
+  brugPrøver(); // (MSAA i Høj)
 
   if (LAV_KVALITET && !TEST_HURTIG) setTimeout(forvarmSMAA, 2500); // (når den første skærm er i gang)
   // Grafiktrinnet skifter (kontakten i hjælpen eller automatikken): skarphed, kanter og glød med det samme. Resten
@@ -110,6 +111,7 @@ export function lavVerden(lærred) {
     grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000; // (lærredet får en ny størrelse: de første billeder tæller ikke)
     brugSkarphed();
     skiftKanter(basis() ? 'FXAA' : 'SMAA');
+    brugPrøver();
   });
 
   addEventListener('resize', tilpasStørrelse);
@@ -307,12 +309,12 @@ const grænse = (navn) => (trin.tung ? TRIN_GRÆNSER_TUNG : TRIN_GRÆNSER)[navn]
 // grafikkortet ikke kan følge med (js/solsystem/skarphed.js).
 let skarpLoft = null;
 // Grafiktrinnene (js/grafiktrin.js): Tablet som touch før (1,5 i Basis, 2 i Skarp, og 1 på pc), Normal som pc før (op
-// til 2), Høj mindst 1,5 (også på en skærm med devicePixelRatio 1-1,25: billedet tegnes større og skaleres ned, så
-// kanter og fine detaljer bliver skarpere) og højst 2.
+// til 2), Høj højst ca. 5 mio. pixel og højst 1,5 gange skærmens egne (højSkarphed, 14. december 2026: 1920 × 1080
+// tegnes stadig 1,5 gange større og skaleres ned, 3440 × 1440 i skærmens egen opløsning med MSAA, se brugPrøver).
 function skarphed() {
   if (TEST_HURTIG) return 0.5;
   const g = grafiktrin();
-  const pr = g === 'hoej' ? Math.max(devicePixelRatio, 1.5) : devicePixelRatio;
+  const pr = g === 'hoej' ? (højPrøve.skarp ?? højSkarphed(devicePixelRatio, innerWidth, innerHeight)) : devicePixelRatio;
   const loft = g !== 'tablet' ? 2 : !LAV_KVALITET ? 1 : trin.navn === 'høj' ? 2 : 1.5;
   return Math.min(pr, loft, skarpLoft ?? Infinity);
 }
@@ -334,6 +336,46 @@ export function sætSkarpLoft(x = null) {
   if (skarphed() !== før) brugSkarphed();
 }
 export const skarphedNu = () => skarphed(); // den skarphed, der bruges nu (devicePixelRatio med lofterne)
+
+// MSAA i Høj (14. december 2026, docs/plan-hoej-2.md punkt 2): Komponistens lag får fire prøver pr. pixel, så kanterne på
+// blokke, sten og bakker ikke flimrer, når man drejer. SMAA bliver bagefter (den tager kanterne inde i shaderne, fx
+// skyggerne). Det gør Høj i skærmens egen opløsning pænere end 2,25 gange så mange pixel og billigere (skønnet: −4 til −5
+// ms for opløsningen, +1-2 ms for MSAA på RTX 4060 i 3440 × 1440, ikke målt). Gåderne har deres egen MSAA
+// (js/gaader/kanter.js) og holder lagene, mens de er åbne (holdPrøver). Normal og Tablet: ingen prøver, som før.
+export const HØJ_PRØVER = 4;
+// Kun til målingen (kontakterne i måleren, ?maal): skarp = en fast skarphed i Høj (null = højSkarphed), msaa = til/fra
+const højPrøve = { skarp: null, msaa: true };
+let gåderPrøver = null; // Gådernes prøver, mens de er åbne (null = Høj bestemmer)
+const ønskedePrøver = () => gåderPrøver ?? (grafiktrin() === 'hoej' && højPrøve.msaa ? HØJ_PRØVER : 0);
+function nytLag(samples) {
+  const { renderer } = verden;
+  const s = renderer.getSize(new THREE.Vector2());
+  const pr = renderer.getPixelRatio();
+  const lag = new THREE.WebGLRenderTarget(s.x * pr, s.y * pr, { type: THREE.HalfFloatType, samples });
+  lag.texture.name = 'EffectComposer.rt1';
+  return lag;
+}
+// Komponistens lag får det antal prøver, der ønskes nu (reset frigiver de gamle lag og laver to nye som det givne)
+function brugPrøver() {
+  const { komponist } = verden;
+  if (!komponist) return;
+  const n = ønskedePrøver();
+  if (komponist.renderTarget1.samples === n) return;
+  komponist.reset(nytLag(n));
+  grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000; // (nye lag: de første billeder tæller ikke)
+}
+export function holdPrøver(n = null) {
+  gåderPrøver = n;
+  brugPrøver();
+}
+export const komponistPrøver = () => verden.komponist?.renderTarget1.samples ?? 0;
+// Kontakterne i måleren (Stå på månerne, kun med ?maal): fast skarphed i Høj og MSAA til/fra
+export function sætHøjPrøve({ skarp = højPrøve.skarp, msaa = højPrøve.msaa } = {}) {
+  Object.assign(højPrøve, { skarp, msaa });
+  brugSkarphed();
+  brugPrøver();
+}
+export const højPrøveNu = () => ({ ...højPrøve });
 
 // Skifter trinnet ('basis' eller 'høj'). Kun på touch: Pc'en har altid det, der svarer til Høj.
 export function sætTrin(navn) {
@@ -571,6 +613,9 @@ export function sætVindue(element) {
 export function tilpasStørrelse() {
   const { renderer, komponist } = verden;
   if (!renderer) return;
+  // Skarpheden i Høj afhænger af vinduets størrelse (højSkarphed), og devicePixelRatio skifter med skærmen
+  const pr = skarphed();
+  if (renderer.getPixelRatio() !== pr) { renderer.setPixelRatio(pr); komponist.setPixelRatio(pr); }
   renderer.setSize(innerWidth, innerHeight);
   komponist.setSize(innerWidth, innerHeight);
   // Gløden regner selv i halv opløsning. På telefoner og tablets halverer vi den en gang til (den er sløret alligevel),

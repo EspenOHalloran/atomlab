@@ -47,4 +47,6 @@ I bad om "bløde kanter, der bliver blødere med afstanden". **Det gør de aller
 2. **Skyggerne:** Er I enige i, at de skal være glatte, men ikke blødere (se ovenfor)?
 
 ## Jeres svar
-*(tomt)*
+**14. december 2026 (via orkestratoren): "Go med dine anbefalinger".** (1) Ja, go til PR 1 (punkt 1 og 2, `REGLER` 2 → 3, kontakter i måleren, hele testsamlingen). (2) Ja, glatte skyggekanter, ikke blødere. PR 2 og 3 venter på jeres måling på RTX'en efter PR 1.
+
+**PR 1 er lavet 14. december 2026** (koden i [kode/grafiktrin.md](kode/grafiktrin.md)). Én rettelse til skønnet: MSAA i begge komponistens lag med dybde fylder mere end skønnet i tabellen, ca. +475 MB i 3440×1440, så netto ca. +200 MB i forhold til før (ikke −200 MB). Det er ingen sag på et kort med 8 GB, og målerens "teksturer" tæller den ikke med (den tæller kun teksturer, ikke lagene med flere prøver).

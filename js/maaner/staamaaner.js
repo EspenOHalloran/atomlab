@@ -25,7 +25,7 @@
 // landskabet er klar. Kun én måne ad gangen: Den forriges billeder frigives (sin egen ejer pr. måne), når man rejser.
 
 import * as THREE from 'three';
-import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis } from '../scene3d.js';
+import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis, sætHøjPrøve, højPrøveNu } from '../scene3d.js';
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
@@ -1145,7 +1145,9 @@ export default {
       if (tilstand === 'kredsløb' && vist) fase(MÅ.navn, TEKST_M.kredsløb);
     }
     // Kun med ?maal: kontakter i måleren, så en måling på tabletten kan skille delene ad
+    const højPixel = []; // (de to kontakter for skarpheden i Høj)
     function måleKontakter() {
+      højPixel.length = 0;
       globalThis.atomlabMålerKontakter?.('Stå på månerne', [
         { navn: 'Isklumper og rimfrost', til: true, skift: (til) => land?.nærTest(til) },
         { navn: 'Skarphed 1,0', til: false, skift: (til) => skarpVagt.manuel(til ? 1 : null) },
@@ -1153,7 +1155,13 @@ export default {
         // (skyggerne, mens dagen går: følger de Solen, og hvad koster hver strimmel på grafikkortet, Måner · Skyggerne glider)
         { navn: 'Skygger følger Solen', til: skyggeMåling.følg, skift: (til) => { skyggeMåling.følg = til; } },
         { navn: 'Skygger: vent på grafikkortet', til: skyggeMåling.vent, skift: (til) => { skyggeMåling.vent = til; } },
-      ]);
+        // (Høj som ægte Høj, docs/plan-hoej-2.md: virker kun i Høj. Pixel ×1,25 og ×1,5 udelukker hinanden)
+        { navn: 'Høj: MSAA 4×', til: højPrøveNu().msaa, skift: (til) => sætHøjPrøve({ msaa: til }) },
+        ...[1.25, 1.5].map((x) => ({
+          navn: `Høj: pixel ×${String(x).replace('.', ',')}`, til: højPrøveNu().skarp === x,
+          skift(til) { if (til) for (const k of højPixel) if (k !== this) k.til = false; sætHøjPrøve({ skarp: til ? x : null }); },
+        })),
+      ].map((k) => { if (k.navn.startsWith('Høj: pixel')) højPixel.push(k); return k; }));
       globalThis.atomlabMålerLinjer?.('Skyggernes strimler (med "Skygger: vent på grafikkortet")', skyggeMålingLinjer);
     }
     function opdaterForklaring() {
@@ -1538,6 +1546,7 @@ export default {
         skærm.classList.remove('maane-flyver');
         skarpVagt.slip();
         globalThis.atomlabMålerKontakter?.('', null);
+        if (højPrøveNu().skarp !== null || !højPrøveNu().msaa) sætHøjPrøve({ skarp: null, msaa: true }); // (kontakterne glemmes)
         globalThis.atomlabMålerLinjer?.('Skyggernes strimler (med "Skygger: vent på grafikkortet")', null);
         Object.assign(skyggeMåling, { følg: true, vent: false });
         orbit.removeEventListener('start', vedStart);
