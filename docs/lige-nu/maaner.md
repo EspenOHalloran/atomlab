@@ -16,6 +16,7 @@
 - Før det: Skyggerne hopper ikke mere (14. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
+- **Forslag (kræver jeres go): fyldlyset i bakkernes skygge** (fra Sten og blokke, 14. december 2026). Skyggerne på Europa er næsten sorte. Fyldlyset fra isen omkring er i dag ca. 10 % af den solbeskinnede jord, og sessionens skøn er 5-20 % (isens albedo ca. 0,6 gange den del af omgivelserne, der ses og er i sol). En lille session (Opus høj) med `/faktatjek` og kilder, før `0.2` i `omkring` i isverden.js ændres. Det er nok det, der giver mest synligt wow på Europa.
 - **Jeres måling af skyggerne** (to linjer i [Ikke afprøvet](../ikke-afproevet.md)): RTX 4060 efter "Skyggerne hopper" (glider de nu kun én vej, og hvad koster blokkenes kort?) og Tab A11 (rykkene, linjen "skyggerne glider"). Ud fra den rettes rykkene på tabletten (en ny lille session). Prompt 4 (sten og blokke) er lavet.
 - **L5: Eftersyn og ydelse** (Opus xhigh i stedet for Fable, ny session): Prompten står i drejebogens afsnit 17. Fra L2's og L4's wow-runder er klintens skygge over den nederste halvdel (Europa) og plateauets sten, der lignede kratere (Titan), løst med Jorden tæt på.
 - **Til L5 (fra L2's wow-runde, 7. december 2026):** kloden er blød mellem ca. 600 og 100 km under landingen (og ca. 48 km oppe ses en bue, hvor lagene går fra skarpt til blødt), og skyggerne er kantede set ovenfra (glattere siden 7. december 2026).
