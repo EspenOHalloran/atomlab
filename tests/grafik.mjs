@@ -345,6 +345,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   const stor = await tilstand(pc);
   await pc.setViewportSize({ width: 1280, height: 800 });
   await pc.waitForFunction(() => innerWidth === 1280);
+  await pc.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const lille = await tilstand(pc);
   const prøve = await pc.evaluate(async () => {
     const s = await import('/js/scene3d.js');
