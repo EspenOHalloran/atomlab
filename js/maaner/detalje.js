@@ -21,8 +21,8 @@ import { efterTrin } from '../grafiktrin.js';
 // opslag mindre pr. pixel end det groveste niveau). Forholdet mellem størrelserne er ikke et helt tal,
 // så de ikke går i takt.
 export const HÆLDNING = 2.0;
-// s3, a3 (kun Høj, Høj som ægte Høj PR 2, 14. december 2026): en tredje, større udgave af flisen til bakkerne 30-1.000 m
-// væk (kun lyset og krogene), forholdet ca. 3,6 til den store. Titan har ingen (disen skjuler det, der er langt væk).
+// s3, a3 (kun Høj, Høj som ægte Høj PR 2, 14. december 2026): størrelsen (m) og drejningen af den kantede støj, der giver
+// bakkerne 30-1.000 m væk rygge og render (se D_TRE nedenfor). Titan har ingen (disen skjuler det, der er langt væk).
 export const DETALJE = {
   europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131], s3: 21.7, a3: 67, middel: 0.4628 },
   enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109], s3: 23.9, a3: 53, middel: 0.4322 },
@@ -31,7 +31,7 @@ export const DETALJE = {
 
 // Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning, flisens punkter og
 // anisotropien (flisens egen: opslagene med anisotropi koster mest, Tablet ingen). langt (kun Høj, PR 2 i
-// docs/plan-hoej-2.md): den store udgave ud til ca. 260 m i stedet for 70 m og den tredje (s3) ud til ca. 1 km, så
+// docs/plan-hoej-2.md): den store udgave ud til ca. 260 m i stedet for 70 m og en kantet støj (s3) ud til ca. 1 km, så
 // bakkerne lidt væk også har detaljer (jeres fund, måling 7). Høj har anisotropi 16 (før 8; RTX 4060: 4,0 af 10 ms efter
 // PR 1, måling 12).
 export const DETALJE_TRIN = () => (TEST_HURTIG
