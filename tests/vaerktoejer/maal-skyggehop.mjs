@@ -9,7 +9,7 @@
 // (serveren startes ikke her, se tests/README.md). Testbrowseren tegner uden grafikkort, så kun forskellene tæller.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 
-const HZ = Number(process.argv[2]) || 100;
+const HZ = process.argv[2] === "0" ? 0 : Number(process.argv[2]) || 100; // (0: Solen står stille, støjen i målingen)
 const N = Number(process.argv[3]) || 60;
 const KLOKKE = Number(process.argv[4]) || 7.5;
 const DAG_TID = 600; // s for et døgn på Europa med ▶ (DAG_TIDER i js/maaner/staamaaner.js)
@@ -109,7 +109,7 @@ const ud = await p.evaluate(({ dk, N, vindue }) => new Promise(async (ok) => {
     if (n++ < N) { t.klokke(l.klokke + dk); requestAnimationFrame(trin); } else { r.render = org; ok({ spor: globalThis.spor ?? [], billeder: globalThis.billeder ?? [], grupper: grupper.map(({ navn, ind, ud, vend, linjer }) => ({ navn, ind, ud, vend, linjer })), periode: l.glid?.periode, blokkeKort: l.blokke?.kort }); }
   };
   requestAnimationFrame(trin);
-}), { dk: 24 / DAG_TID / HZ, N, vindue: Math.round(0.4 * HZ) });
+}), { dk: HZ ? 24 / DAG_TID / HZ : 0, N, vindue: Math.round(0.4 * (HZ || 100)) });
 const fs = await import('node:fs');
 for (const [i, url] of ud.billeder) { const f = `${process.env.UD ?? '.'}/skyggehop-${i}.png`; fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64')); console.log('gemt', f); }
 for (const x of ud.spor) console.log('punkt', x.join(' '));
