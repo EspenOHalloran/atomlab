@@ -195,4 +195,5 @@ Den er til at forstå (Tab A11 og RTX), men **afsnittet "Ærligt talt" under den
 - 100 billeder/s, median 10 ms, 95 % under 10 ms, 99 % under 11 ms, 3 ryk over 50 ms (fanen vises igen 125 ms med shadere 100 ms, valget af Europa 89 ms med 7 nye shadere, og "skygge: lag 0 skarp 1/1" 78 ms). 1,38 mio. trekanter, teksturer højst 622 MB (før 682 MB; lagene med MSAA tælles ikke med).
 - **(b) MSAA fra (16:29):** grafikkortet 3,3 ms, 0 ryk. **MSAA 4× koster altså ca. 0,7 ms** (skønnet 1-2 ms).
 - **(c) MSAA til og pixel ×1,25 (16:32, lærred 4300×1800):** grafikkortet 6,3 ms, 0 ryk. 1,56 gange så mange pixel koster ca. 2,3 ms mere end (a).
+- **(d) MSAA til og pixel ×1,5 (16:33, lærred 5160×2160):** grafikkortet 9,4 ms, 0 ryk.
 - **Det betyder:** PR 2 (detaljerne længere ud, anisotropi 16) går i gang (orkestratorens go efter anbefalingen). (b)-(e) og øjnene ("flimrer kanterne mindre?") er stadig gode at få, men de afgør kun, om MSAA eller ×1,25 skal være standard.
