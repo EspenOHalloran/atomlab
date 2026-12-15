@@ -11,8 +11,8 @@
 ## Senest lavet
 **15. december 2026: Skyggerne glider jævnt, og kanterne er glatte** (Opus høj, koden i [kode/maaner-jorden.md](../kode/maaner-jorden.md) under "Skyggekortet", [erfaringen](../erfaringer/staa-paa-maaner-skygger.md)).
 - **Rodårsagen til jeres målinger 14. december** (blink og klatter i bevægelse, takkede kanter, fint i stilstand): blokkenes skyggekort, ikke landskabets. Kortet stod vinkelret på Solen, så jorden gled hen over kortets pixel, mens Solen flyttede sig, og trappen langs kanterne gik forbi hver pixel. De små sten var kun få pixel store. Landskabets skygger stod stille under ▶ (målt), og 16 bit i stedet for 8 ændrede intet.
-- **Rettelsen:** Kortet ligger nu på jorden (strålen følges ned til landskabet), så pixlerne står fast, og et skarpt felt tæt på (±12 m: Normal 1,2 cm, Høj 0,6 cm pr. pixel) og bløde opslag. Testbrowseren (Europa kl. 8, ▶, forstørret 4 gange): skyggerne bliver nu kortere om morgenen, som de skal (før voksede de), og det største hop på ét billede er 344 pixel mod 2.866. Ny test i `maaner-staa`.
-- **Pris (skøn):** ca. +0,5-1 ms på Iris Xe, hukommelse Normal 24 MB og Høj 96 MB (før 20 og 80). Reserven i Normal (skygger, der står stille under ▶) var ikke nødvendig.
+- **Rettelsen:** Kortet ligger nu på jorden (strålen følges ned til landskabet), så pixlerne står fast, og et skarpt felt tæt på (±12 m: Normal 1,2 cm, Høj 0,6 cm pr. pixel) og bløde opslag. Stenenes egne flader har deres eget lille kort vinkelret på Solen (ellers fik store blokke en takket side). Testbrowseren (Europa kl. 8, ▶, forstørret 4 gange): skyggerne bliver nu kortere om morgenen, som de skal (før voksede de), og det største hop på ét billede er 344 pixel mod 2.866. Ny test i `maaner-staa`.
+- **Pris (skøn):** ca. +0,5-1 ms på Iris Xe, hukommelse Normal 36 MB og Høj 108 MB (før 20 og 80). Reserven i Normal (skygger, der står stille under ▶) var ikke nødvendig.
 - **Testværktøjet:** `--ændret` kørte ikke måne-testene for ændringer i `js/maaner/` (rettet).
 - Før det: Sten og blokke (14. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 ## Næste

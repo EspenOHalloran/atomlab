@@ -419,8 +419,7 @@ const blokHoved = (sne, solTan) => /* glsl */ `
   uniform vec4 uJup;
   uniform vec3 uJupFarve;
   uniform float uIs, uOmkring;
-  uniform vec2 uSted;
-  uniform float uH0;`;
+  uniform vec2 uSted;`;
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
