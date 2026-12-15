@@ -585,7 +585,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
 
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
-    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, former: net.filter(({ mesh }) => mesh.count > 0).length, pletter: pletter.count, trekanter: net.reduce((t, { mesh }) => t + mesh.count * mesh.geometry.attributes.position.count / 3, 0) }),
+    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: net.filter(({ mesh }) => mesh.count > 0).length, pletter: pletter.count, trekanter: net.reduce((t, { mesh }) => t + mesh.count * mesh.geometry.attributes.position.count / 3, 0) }),
     frigiv() { lagt = 0; uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge } of net) mesh.count = skygge.count = 0; },
     stop() {
       for (const g of former) g.dispose();
