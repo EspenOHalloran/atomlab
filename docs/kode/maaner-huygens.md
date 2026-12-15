@@ -1,6 +1,6 @@
 # Koden: "Land med Huygens" (spor Måner)
 
-*Drejebogen: [drejebog-maaner.md](../drejebog-maaner.md) afsnit 7-8, 10-11 og 13. Sporets øvrige filer: [maaner.md](maaner.md). Sporet læser og bruger `js/solsystem/atmosfaere.js` (`lavTitan`) og `hent.js`, men ændrer dem ikke.*
+*Drejebogen: [drejebog-maaner.md](../drejebog-maaner.md) afsnit 7-8, 10-11 og 13. Sporets øvrige filer: [maaner.md](maaner.md). Sporet læser og bruger `js/solsystem/atmosfaere.js` (`lavTitan`) og `hent.js` (disen udefra blev lavet om 15. december 2026, se [maaner-titan.md](maaner-titan.md)).*
 
 ## M5a (trin 1-2, nedstigningen og Huygens' kamera, 21. november 2026)
 - `js/maaner/landhuygens.js`: fænomenet `landhuygens` i Solsystemet, under Saturn lige efter `underisen` (linjen `{ f: saturn, under: [underisen, landhuygens] }` i `js/solsystem.js` og `FÆNOMEN_IDER` i `js/data/faenomener.js`, testene `solsystem` og `isgiganter` har fået id'et). Rummet: 1 enhed = 100 km (`KM_PR_ENHED`), Titan i midten (`lavTitan` fra `atmosfaere.js`, brugt, ikke ændret), Cassini (`lavCassini`, tegnet, samme form som i underisen.js) står ved `CASSINI` (ca. 11.000 km fra Titan, meget tættere end i virkeligheden), Huygens (`lavHuygens` fra nedtur.js, skaleret `HUYGENS_RUM` 0,22) sidder på siden (`SIDE_UD`, `VED_SIDEN`) med varmeskjoldet mod Titan.

@@ -22,6 +22,7 @@ import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, D
 import { lavBlokke } from './blokke.js';
 import { døgnPå, solRetning, solBredde, månenAf } from '../data/maaner/staamaaner.js';
 import { DIS, REGN } from '../data/maaner/titan.js';
+import { TITAN_UDE_GLSL } from '../solsystem/atmosfaere.js';
 
 export { ØJE };
 // Efter grafiktrinnet, når Titan bygges (10. december 2026): kysten spejlet i søen (Normal og Høj) og regndråberne
@@ -78,6 +79,8 @@ export const LUFT_GLSL = /* glsl */ `
     float fremad = 1.0 + 1.6 * pow(max(dot(d, uSol), 0.0), 6.0) * smoothstep(-0.3, 0.1, i);
     return vec3(0.62, 0.30, 0.085) * lys * fremad * uLys;
   }
+  // Disens farve i fuldt lys set udefra (til titanUde)
+  const vec3 DU_FARVE = vec3(0.65, 0.315, 0.09);
   // Disens farve set fra højden h: inde i disen eller (højt oppe) toppen af disen udefra
   vec3 disFarve(vec3 d, vec3 op, float h, vec3 n) {
     return mix(disLys(d, op, h), disUde(n, d), smoothstep(120.0, 350.0, h));
@@ -92,6 +95,7 @@ const HIMMEL_VERTEX = /* glsl */ `
   }`;
 const himmelFragment = (solRadius) => /* glsl */ `
   ${LUFT_GLSL}
+  ${TITAN_UDE_GLSL}
   uniform float uKamH;   // kameraets højde over havet (km)
   uniform vec3 uOpKam;   // lodret op ved kameraet
   varying vec3 vRet;
@@ -118,15 +122,16 @@ const himmelFragment = (solRadius) => /* glsl */ `
       float T = exp(-tau);
       c = mix(disLys(d, uOpKam, hs), disUde(nT, d), ude) * (1.0 - T);
       a = 1.0 - T;
-      // Det løse dislag ca. 500 km oppe (blåligt), som en tynd ring om kanten set udefra
-      if (mu < 0.0) {
-        float ht = sqrt(max(r0 * r0 * (1.0 - mu * mu), 0.0)) - RT;
-        float lag = exp(-pow((ht - 500.0) / 35.0, 2.0)) * smoothstep(-0.25, 0.4, dot(nT, uSol));
-        c += vec3(0.16, 0.22, 0.34) * 0.35 * lag * ude * uLys;
-      }
     } else {
       c = disFarve(d, uOpKam, h, uOpKam);
       a = 1.0;
+    }
+    // Højt oppe: disen set udefra, den samme som kloden og flybyen (titanUde fra js/solsystem/atmosfaere.js), med det
+    // løse, blålige lag ca. 500 km oppe
+    if (ude > 0.0) {
+      vec4 t = titanUde(vec3(0.0), d, -uOpKam * r0, RT, 1.0, uSol, DU_FARVE * uLys, 0.0);
+      c = mix(c, t.rgb, ude);
+      a = mix(a, t.a, ude);
     }
     // Solen: en lille, hvid skive og et skær, set gennem disen (ses kun højt oppe: ved jorden er disen for tyk)
     float vinkel = acos(clamp(dot(d, uSol), -1.0, 1.0));

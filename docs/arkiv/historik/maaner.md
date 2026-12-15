@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**15. december 2026: Fyldlyset i skyggerne** (Opus høj, `/faktatjek` i [fakta-maaner-lys.md](../../fakta-maaner-lys.md), koden i [kode/maaner-staa.md](../../kode/maaner-staa.md) under "Lyset").
+- **Rodårsagen:** Fyldlyset fulgte Solens lys på vandret is (sin(højden)) og blev gjort mørkere i krogene med ao i anden potens. Ved lav sol er vandret is mørk, men de skrænter, man ser fra skyggen, får 3-4 gange så meget lys. Målt i før-billedet (ankomsten, 9° sol): skyggen ca. 10/255, isen i sol ca. 172/255.
+- **Rettelsen:** `fyldLys` = sollyset · `fyld` · √sin(Solens højde) · √ao, hvor `fyld` = isens Bond-albedo · ca. 0,15 (Europa 0,08, Enceladus 0,12, for Enceladus' is er lysere). Blokkene får det samme fyld, så de ikke står som sorte huller. Titan er ikke ændret (lyset er allerede diffust, kun AO).
+- **Efter:** skyggen ca. 25/255 i samme billede. Skyggerne er stadig mørke (ingen luft), men isen, bakkernes form og blokkene kan ses i dem, især i modlys. Teksterne under "Ærligt talt" på Europa og Enceladus siger, at det er et skøn.
+
 **15. december 2026: Rundere sten** (Opus høj, jeres fund 14. december "stadig for kantede, både på Iris Xe og RTX", koden i [kode/maaner-jorden.md](../../kode/maaner-jorden.md) under "Formerne" og "Opløsningen").
 - **Rodårsagen:** formerne havde kun 80 eller 180 trekanter (dokumentet sagde 320), snittene var skarpe og fulgte trekanternes kanter, og Europa blev skygget 80 % fladt pr. flade med ±7 % lys pr. flade. Så lignede de polyedre tæt på, og Titans småsten havde et omrids med ca. 12 kanter.
 - **Rettelsen:** Formen regnes nu af retningen med bløde snit (kanterne rundes over 7-16 % af stenen på Europa, to brud skarpere, 18-30 % på Enceladus, 20-32 % på Titan), normalen af selve formen, og hver form findes i 4 opløsninger (Høj 5: 80 til 8.000 trekanter). Hver blok får sin efter størrelsen på skærmen (kikkerten med, kun i synsfeltet), og skyggekortet regnes med de samme net.

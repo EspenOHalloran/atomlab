@@ -159,6 +159,8 @@ const side = async (adresse) => {
     await hop();
     tjek(`${navn}: teksten skifter`, ord.test(await s.textContent('#solsystemTekst')));
     if (navn === 'Titan') tjek('Titan: knappen "Under disen"', (await knapper()).some((k) => k.startsWith('Under disen')));
+    // (Titans dis udefra, 15. december 2026: brugeren spurgte, hvad den blå ring er)
+    if (navn === 'Titan') tjek('Titan: emnet "Hvad er den blå ring?" forklarer det løse lag ca. 500 km oppe', /Hvad er den blå ring\?[\s\S]*500 km/.test(await s.textContent('#solsystemTekst')));
     if (navn === 'Titan') {
       // Knappen i teksten slår kontakten til, og emnet om overfladen folder sig ud
       await s.evaluate(() => { for (const d of document.querySelectorAll('#solsystemTekst details')) d.open = false; });
