@@ -64,5 +64,10 @@
 ## Skyggerne glider og hopper (13.-14. december 2026)
 Flyttet til [staa-paa-maaner-skygger.md](staa-paa-maaner-skygger.md) (14. december 2026, da filen nåede 20 KB).
 
+## Titans dis set fra rummet (15. december 2026)
+- **Den faste kugle skal ikke kunne ses udefra:** Disen er uigennemsigtig langs kanten op til et par hundrede km, så Titan ser større ud end månen. Regn dækningen langs strålen (tangenthøjden), og lad den samme funktion tegne skiven og ringen udenom, så der ikke er nogen kant ved den faste kugle. Et lys- eller farveskift, der bruger to forskellige normaler (kameraets lodrette og punktets), giver en streg præcis dér, hvor de to tegninger mødes.
+- **Blandes noget med uendelig dækning (disen over jorden) mod lidt dækning ("Under disen")**, så bland den optiske dybde i logaritmer. Lineært dækker disen stadig jorden ved 99,9 % af overgangen.
+- **Modlys fra kredsløb i "Stå på månerne"** kan stilles med klokken (`klokke(0)` eller `klokke(3)`), for kameraet står fast over stedet. Musehjulet zoomer næsten ikke (`minDistance`).
+
 ## Jorden tæt på
 Flyttet til [maaner-jorden.md](maaner-jorden.md) (12. december 2026, da filen blev over 20 KB).

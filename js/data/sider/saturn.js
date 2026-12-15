@@ -157,9 +157,10 @@ export const SIDER = {
       },
       {
         // West m.fl. 2018 (Cassini): det løse lag ca. 500 km oppe 2005-2007, væk 2012, igen fra 2016. Seignovert m.fl. 2021:
-        // langs kanten kan man ikke se gennem disen op til ca. 300 km i ultraviolet lys (i synligt lys lidt lavere, tegnet 250 km)
+        // langs kanten kan man ikke se gennem disen op til ca. 300 km i ultraviolet lys (i synligt lys lidt lavere, tegnet 250 km).
+        // NASA PIA21625 (2017): det høje lag er blåt, sikkert fordi kornene er mindre ("likely consists of smaller particles")
         titel: 'Hvad er den blå ring?',
-        tekst: '<p>Disen er så tæt, at man ikke kan se gennem den langs kanten op til et par hundrede km over jorden. Derfor ser Titan større ud end den faste måne. Yderst, ca. 500 km oppe, ligger et tyndt, løst lag af meget fine korn af dis. Fine korn spreder mest blåt lys, så laget ses som en svag, blålig ring med en smal, mørk stribe indenfor.</p>',
+        tekst: '<p>Disen er så tæt, at man ikke kan se gennem den langs kanten op til et par hundrede km over jorden. Derfor ser Titan større ud end den faste måne. Yderst, ca. 500 km oppe, ligger et tyndt, løst lag af dis med en smal, mørk stribe indenfor. Det ses som en svag, blålig ring. Forskerne tror, at det er blåt, fordi kornene dér er mindre end i resten af disen.</p>',
       },
       {
         titel: 'Har nogen været der?',
