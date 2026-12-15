@@ -4,6 +4,7 @@
 *Ét punkt pr. problem (ryddet op 29. november 2026, den gamle liste med alle testlogs står i [arkiv/aabne-punkter-nov-2026.md](../arkiv/aabne-punkter-nov-2026.md)). Fejler en test, der allerede står her, så skriv ikke en ny "Set under …"-linje: Ret tallet og datoen i dens linje ("set N gange, senest …"). Står linjen to gange efter en merge, så behold den nyeste. Et løst punkt flyttes til arkivet med datoen.*
 
 ## Fejl i programmet
+- **Titan fra kredsløb ligner to ting (jeres fund 15. december 2026, skærmbillede fra "Stå på månerne" ved Ligeia Mare):** Disen er en lysere skal uden om, og inde i den ses månens kugle som en skarp, mørkere skive med en tydelig kant. I virkeligheden er Titan i synligt lys en ensartet orange kugle af dis, hvor jorden ikke kan ses, og disen bliver tættere og blødt mørkere ud mod kanten, med en tynd blålig kant yderst. Hører til sporet Måner (L5 eller en lille session), disen i `js/solsystem/atmosfaere.js` og Titans kugle i Stå på månerne. Venter på jeres go.
 
 ## Røde eller ustabile tests
 - **Set én eller to gange under belastning, bestod alene:** `henter` (8. november), `stjerneovn` "for koldt" (7. november, testen skriver nu skuddene), `landskab` (12. og 14. november), `grafik` (dynamisk opløsning, 13. november), `reaktor` (nødstop, 19. november), `guide` (Reaktorens kædereaktion, 22. november), `begyndelsen` (19. november) og `kosmos-nye` ("Hvid dværg …": 105 dage, 22. november).
