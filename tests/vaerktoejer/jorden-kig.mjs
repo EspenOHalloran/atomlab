@@ -27,6 +27,8 @@ await vent(() => atomlabTest.solsystem.fænomen()?.vist?.());
 await fm(() => atomlabTest.paneler.skiftKunGrafik('solsystem', true));
 const roligt = () => vent(() => { const l = atomlabTest.solsystem.fænomen().land(); return l?.skygger === 1 && !l.regner; });
 async function billede(måne, id) {
+  // (KUN_STEN=1: kun billederne af den nærmeste blok, til den gamle kode med STEN_KIG)
+  if (process.env.KUN_STEN === '1' && !/sten2?$/.test(id)) return;
   await p.waitForTimeout(2500);
   await p.screenshot({ path: `${UD}/${navn}-${måne}-${id}.png` });
   // (trekanter i ét helt billede og blokkenes egne, til før og efter: Måner · Rundere sten)
@@ -42,7 +44,7 @@ async function billede(måne, id) {
   console.log(måne, id, JSON.stringify(info));
 }
 // Den blok, der fylder mest (tæt på), set med kikkerten, så den er ca. 380 pixel (Måner · Rundere sten). Vinklerne gemmes
-// i STEN_KIG (JSON), så den samme blok kan ses med den gamle kode (blokkene ligger de samme steder): STEN_KIG='{"europa":
+// i STEN_KIG (JSON), så den samme blok kan ses med den gamle kode (blokkene ligger de samme steder): STEN_KIG='{"europasten":
 // [kompas, vinkel, zoom], …}' bruger dem i stedet.
 const STEN = JSON.parse(process.env.STEN_KIG ?? '{}');
 async function stenKig(måne, id) {
