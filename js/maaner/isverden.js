@@ -37,9 +37,12 @@ const AFSTAND_J = 300; // enheder: så langt væk står planeten i tegningen (sk
 // op i skyggerne.
 // eksSkala: Enceladus' is er lysere end Europas, så øjet (eksponeringen) skruer ned (lidt mere end forholdet 0,6 / 0,82 =
 // 0,73, så sneen i sol ikke bliver helt hvid).
+// fyld: lyset i skyggerne fra de solbeskinnede skrænter, flager og blokke, man ser fra skyggen (docs/fakta-maaner-lys.md):
+// isens Bond-albedo gange den del af udsynet, de fylder (skøn F ≈ 0,15). Europa ca. 0,55 · 0,15 ≈ 0,08, Enceladus ca.
+// 0,78 · 0,15 ≈ 0,12 (Bond-albedo 0,76-0,8: dens skygger er lysere).
 const MÅNE_LYS = {
-  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32, eksSkala: 1 },
-  enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, eksSkala: 0.62 },
+  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32, fyld: 0.08, eksSkala: 1 },
+  enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, fyld: 0.12, eksSkala: 0.62 },
 };
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
@@ -82,8 +85,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   uniform vec4 uJup;                       // mod planetens midte (xyz) og planetens lys på en flade vinkelret på den (w)
   uniform vec3 uJupFarve;
   uniform float uNaer;                     // 1: isklumper og rimfrost tæt på (0 kun til målinger)
-  uniform float uIs, uOmkring;             // isens lysstyrke og lyset fra isen omkring (pr. måne)
+  uniform float uIs, uOmkring, uFyld;      // isens lysstyrke og lyset fra isen omkring (pr. måne)
   uniform vec2 uSted;                      // stedet (m, i lagenes retninger)
+  ${FYLD_GLSL}
   uniform vec3 uKam;                       // kameraet (m fra stedet: øst, op, syd), fra landskab-kerne.js
   uniform sampler2D tKlode;                // klodens kort (maaneklode.js) og om det er hentet, og hentet i farver
   uniform float uKlodeKort, uKlodeSrgb;
@@ -373,7 +377,8 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
     // (lodret er nKlode: 60 km fra stedet hælder jorden 2-14°, og så står Solen et andet sted på himlen)
     float jord = uSolLys * max(dot(nKlode, uSol), 0.0) * 0.55; // den solbeskinnede is
-    float omkring = jord * (uOmkring * (1.0 - dot(n, nKlode)) + 0.2) * ao;
+    // (fyldlyset med √ao: krogene skjuler lidt af det, men ikke så meget som himlen, for bakken ved siden af er selv lys)
+    float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyldLys(dot(nKlode, uSol)) * sqrt(ao);
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
     #ifndef SNE
@@ -405,6 +410,15 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   }`;
 }
 
+// Fyldlyset i skyggerne (docs/fakta-maaner-lys.md): lyset fra de solbeskinnede skrænter, flager og blokke, man ser fra
+// en skygge (sollyset · uFyld · √sin(Solens højde)). Skrænterne mod Solen får mere lys end vandret is (ved 9° ca. 3,5
+// gange), men jo lavere Solen står, jo mere af landskabet ligger i skygge: √ er et enkelt skøn over de to tilsammen. Før
+// fulgte det vandret is (sin), og så blev skyggerne næsten sorte ved lav sol. Tænder blødt, når Solen står op.
+const FYLD_GLSL = /* glsl */ `
+  float fyldLys(float solH) {
+    return uSolLys * uFyld * sqrt(max(solH, 0.0)) * smoothstep(-0.01, 0.02, solH);
+  }`;
+
 // Blokkene tæt på (js/maaner/blokke.js): det, deres shader skal bruge af landskabets, og lyset på dem (som på isen:
 // Solen med landskabets skygge i lag 0 og blokkenes egen, planetens skær, lyset fra isen omkring og lidt glans)
 const blokHoved = (sne, solTan) => /* glsl */ `
@@ -418,8 +432,9 @@ const blokHoved = (sne, solTan) => /* glsl */ `
   uniform float uSolLys;
   uniform vec4 uJup;
   uniform vec3 uJupFarve;
-  uniform float uIs, uOmkring;
-  uniform vec2 uSted;`;
+  uniform float uIs, uOmkring, uFyld;
+  uniform vec2 uSted;
+  ${FYLD_GLSL}`;
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
@@ -434,7 +449,7 @@ const BLOK_LYS = /* glsl */ `
     // (en side af en blok ser halvt ned på den solbeskinnede is: mere lys fra isen omkring end en flade på jorden)
     // (står blokken selv i en bakkes skygge, ligger det meste omkring den også i skygge: mindre lys fra isen, ellers lyste
     // blokkene gråt i den mørke skygge, Måner · Sten og blokke)
-    float omkring = jord * (uOmkring * (1.0 - n.y) + 0.35) * ao * mix(0.45, 1.0, skJ);
+    float omkring = (jord * uOmkring * (1.0 - n.y) + fyldLys(uSol.y) * 1.75) * ao * mix(0.45, 1.0, skJ);
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
     #ifdef SNE
@@ -629,6 +644,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uNaer: { value: 1 },
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
+    uFyld: { value: ML.fyld },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
     tDetalje: { value: null }, uDetalje: { value: 0 }, uKlodeVaegt: { value: 0 },
   };
