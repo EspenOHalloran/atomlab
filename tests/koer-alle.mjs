@@ -57,7 +57,10 @@ function vælgÆndrede(givne) {
     return [];
   }
   // Hvem importerer hvem (js/…)
-  const jsFiler = ['js', 'js/data', 'js/kosmos', 'js/solsystem', 'js/liv', 'js/data/liv', 'js/data/forloeb', 'js/data/opdagelser', 'js/ild', 'js/kvante'].flatMap((m) => readdirSync(PROJEKT + m).filter((f) => f.endsWith('.js')).map((f) => `${m}/${f}`));
+  // Alle .js under js/ (Måner · Skyggerne glider jævnt, 15. december 2026: før kun en fast liste af mapper, så en ændring i
+  // fx js/maaner/ kun kørte røgtesten og ikke maaner-staa)
+  const mapper = (m) => [m, ...readdirSync(PROJEKT + m, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => mapper(`${m}/${d.name}`))];
+  const jsFiler = mapper('js').flatMap((m) => readdirSync(PROJEKT + m).filter((f) => f.endsWith('.js')).map((f) => `${m}/${f}`));
   const importører = new Map(jsFiler.map((f) => [f, []]));
   for (const f of jsFiler) {
     for (const [, sti] of readFileSync(PROJEKT + f, 'utf8').matchAll(/from '(\.[^']+)'/g)) {

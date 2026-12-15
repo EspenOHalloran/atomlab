@@ -26,7 +26,9 @@ const vent = (f) => p.waitForFunction(f, null, { timeout: 600000, polling: 250 }
 await vent(() => atomlabTest.solsystem.fænomen()?.klar?.());
 await p.evaluate(() => atomlabTest.solsystem.fænomen().land1());
 await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.stillet() && f.land() && !f.land().regner; });
-await p.evaluate((k) => { const f = atomlabTest.solsystem.fænomen(); f.klokke(k); f.kig(300, -40, 1); }, KLOKKE);
+// (KIG=kompas,vinkel,zoom: zoom 4 er som en skærm 4 gange så bred, fx 4300 px)
+const KIG = (process.env.KIG ?? '300,-40,1').split(',').map(Number);
+await p.evaluate(([k, kig]) => { const f = atomlabTest.solsystem.fænomen(); f.klokke(k); f.kig(...kig); }, [KLOKKE, KIG]);
 await vent(() => !atomlabTest.solsystem.fænomen().land().regner);
 await p.waitForTimeout(1500);
 

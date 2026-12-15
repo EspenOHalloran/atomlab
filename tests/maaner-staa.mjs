@@ -267,6 +267,63 @@ if (!process.argv.includes('--uden-browser')) {
   const blokGange = glid.at(-1).blokke - glid[0].blokke;
   tjek('blokkenes skyggekort følger Solen i små skridt (regnet i mindst 90 % af billederne, mens Solen flytter sig)', blokkeFør.antal > 0 && blokGange >= 0.9 * (glid.length - 1), JSON.stringify({ blokGange, billeder: glid.length, blokkeFør }));
   tjek('skyggerne halter ikke efter Solen (det, der er i skygge, mens Solen flytter sig, er inden for 15 % af det bagefter), og i ro vises ét kort uden tillæg', iRo > 300 && Math.abs(iBevægelse - iRo) / iRo < 0.15 && ro.vægte.every((v) => v.filter((x) => x === 1).length === 1) && ro.skift.every((s) => Math.abs(s) < 1e-6), JSON.stringify({ iBevægelse, iRo, ro }));
+  // Skyggerne glider jævnt (Måner · Skyggerne glider jævnt, 14. december 2026): Blokkenes skyggekort ligger på jorden
+  // med et fast gitter, så en kant kun flytter sig, når skyggen gør. Før stod kortet vinkelret på Solen, jorden gled hen
+  // over kortets pixel, og kanterne blinkede (pixel, der gik ind og ud af skygge igen). Om morgenen bliver skyggerne
+  // kortere: Næsten alle pixel går ud af skygge, og næsten ingen vender inden for 12 billeder. Billedet tegnes med og
+  // uden blokkenes skygger (stenenes egne skygger og landskabets slået fra), så forskellen er skyggerne på jorden.
+  await f((t) => { t.klokke(7.2); t.kig(200, -25, 1); });
+  await vent((t) => !t.land().regner);
+  const jordSkygge = await side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const t = window.atomlabTest.solsystem.fænomen();
+    const r = verden.renderer, gl = r.getContext(), org = r.render.bind(r);
+    const mats = [];
+    verden.scene.traverse((o) => { const u = o.material?.uniforms; if (u?.uSkygger || u?.uBlokke) mats.push(u); });
+    const felterFør = t.land().blokke.felter;
+    let kam = null;
+    const tegn = (blokke) => {
+      const gemt = mats.map((u) => [u.uSkygger?.value, u.uBlokke?.value, u.uBlokEgen?.value]);
+      for (const u of mats) { if (u.uSkygger) u.uSkygger.value = 0; if (u.uBlokEgen) u.uBlokEgen.value = 0; if (u.uBlokke && !blokke) u.uBlokke.value = 0; }
+      r.setRenderTarget(null);
+      org(verden.scene, kam);
+      mats.forEach((u, i) => { if (u.uSkygger) u.uSkygger.value = gemt[i][0]; if (u.uBlokke) u.uBlokke.value = gemt[i][1]; if (u.uBlokEgen) u.uBlokEgen.value = gemt[i][2]; });
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, p = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p);
+      const L = new Uint8Array(w * h);
+      for (let i = 0; i < L.length; i++) L[i] = Math.max(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]);
+      return L;
+    };
+    return await new Promise((ok) => {
+      r.render = (sc, ka) => { if (sc === verden.scene) kam = ka; org(sc, ka); };
+      let før = null, ret = null, da = null, n = 0;
+      const tæl = { ind: 0, ud: 0, vend: 0, pixel: 0 };
+      const trin = () => {
+        if (kam) {
+          const A = tegn(true), C = tegn(false);
+          const S = new Uint8Array(A.length);
+          for (let i = 0; i < S.length; i++) { S[i] = C[i] > 40 ? Math.round(255 * Math.max(0, 1 - A[i] / C[i])) : 0; if (S[i] > 128) tæl.pixel++; }
+          if (før) {
+            ret ??= new Int8Array(S.length); da ??= new Int32Array(S.length);
+            for (let j = 0; j < S.length; j++) {
+              const d = S[j] - før[j];
+              if (Math.abs(d) < 38) continue;
+              const sg = d > 0 ? 1 : -1;
+              if (sg > 0) tæl.ind++; else tæl.ud++;
+              if (ret[j] && ret[j] !== sg && n - da[j] <= 12) tæl.vend++;
+              ret[j] = sg; da[j] = n;
+            }
+          }
+          før = S;
+          n++;
+        }
+        if (n < 30) { t.klokke(t.land().klokke + 0.004); requestAnimationFrame(trin); } else { r.render = org; ok({ ...tæl, felterFør, felter: t.land().blokke.felter, kort: t.land().blokke.kort }); }
+      };
+      requestAnimationFrame(trin);
+    });
+  });
+  const gitterFast = jordSkygge.felter.every((v, i) => v.every((x, j) => x === jordSkygge.felterFør[i][j]) && [0, 1].every((j) => Math.abs(v[j] * v[2] * jordSkygge.kort / 2 - Math.round(v[j] * v[2] * jordSkygge.kort / 2)) < 1e-6));
+  tjek('blokkenes skygger på jorden glider kun én vej om morgenen (kortere, næsten ingen pixel vender), og kortets felter står fast på jorden i hele pixel', gitterFast && jordSkygge.pixel > 200 && jordSkygge.ud > 20 && jordSkygge.ud > 4 * jordSkygge.ind && jordSkygge.vend <= 0.05 * (jordSkygge.ind + jordSkygge.ud), JSON.stringify(jordSkygge));
   await f((t, a) => t.klokke(a), ST.klokke);
   await vent((t) => !t.land().regner);
 

@@ -360,7 +360,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     ao *= mix(1.0, dAO, 0.5);
     #endif
     #ifdef BLOKKE
-    sk *= blokSkygge(vRel, 0.00002); // (blokkenes skygger på isen)
+    sk *= blokSkygge(vRel, 0.01); // (blokkenes skygger på isen, 1 cm bias)
     #endif
     n = normalize(mix(n, nKlode, tilKlode));
     sk = mix(sk, 1.0, tilKlode);
