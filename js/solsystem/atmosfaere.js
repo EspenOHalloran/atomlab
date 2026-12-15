@@ -1,30 +1,78 @@
-// Titan: en måne gemt i tyk orange dis. I almindeligt lys ser man ikke overfladen, kun toppen af disen.
-// Uden om ligger en skal af dis, der bliver tyndere opad (skalahøjde) og lyser som en ring i modlys,
-// og længst ude et tyndt, blåligt lag (det "løse" dislag, som Cassini så ca. 500 km oppe).
+// Titan: en måne gemt i tyk orange dis. I almindeligt lys ser man ikke overfladen, kun disen: en ensartet orange kugle,
+// der er større end den faste måne, og som bliver blødt tyndere ud mod kanten. Længst ude ligger et tyndt, blåligt lag
+// (det "løse" dislag, som Cassini så ca. 500 km oppe) med en smal stribe med mindre dis indenfor.
+// Disen udefra (TITAN_UDE_GLSL) er den samme i flybyen (lavTitan) og i "Stå på månerne" (kloden og himlen i
+// js/maaner/maaneklode.js og js/maaner/titanverden.js), så Titan ser ens ud begge steder.
 
 import * as THREE from 'three';
 
+// Højderne i km over jorden (West m.fl. 2018 og Seignovert m.fl. 2021, Cassinis billeder af kanten, se nørd-teksten):
+// top: Her er disen så tæt langs synslinjen, at man ikke kan se igennem den (optisk dybde 3). Målt i ultraviolet lys ca.
+// 300 km; i synligt lys er disen lidt tyndere, så toppen ligger lidt lavere (skøn). H: skalahøjden over toppen (tegnet).
+// lag og lagB: det løse lag (ca. 500 km i 2005-2007 og igen i 2017) og dets halve tykkelse. hul: midten af striben med
+// mindre dis under det (målt ca. 400-480 km i 2016).
+export const TITAN_DIS_UDE = { top: 250, H: 60, lag: 500, lagB: 18, hul: 455, skal: 700 };
+
+export const TITAN_UDE_GLSL = /* glsl */ `
+  const float DU_TOP = ${TITAN_DIS_UDE.top.toFixed(1)};
+  const float DU_H = ${TITAN_DIS_UDE.H.toFixed(1)};
+  const float DU_LAG = ${TITAN_DIS_UDE.lag.toFixed(1)};
+  const float DU_LAGB = ${TITAN_DIS_UDE.lagB.toFixed(1)};
+  const float DU_HUL = ${TITAN_DIS_UDE.hul.toFixed(1)};
+  // Titans dis set udefra langs strålen fra kameraet c i retningen d (enhed). m: Titans midte, R: radius (jorden),
+  // K: km pr. enhed, sol: mod Solen, farve: disens farve i fuldt lys, ir: 0-1 ("Under disen": disen næsten
+  // gennemsigtig over jorden). Giver lyset ganget med dækningen (rgb) og dækningen (a).
+  vec4 titanUde(vec3 c, vec3 d, vec3 m, float R, float K, vec3 sol, vec3 farve, float ir) {
+    float tc = dot(m - c, d);                 // hvor langt fremme strålen er tættest på midten
+    vec3 ud = c + d * tc - m;
+    float lu = max(length(ud), 1e-6);
+    vec3 nq = ud / lu;
+    float p = lu * K, Rk = R * K;             // (km)
+    float ht = p - Rk;
+    // Hvor meget af disen langs strålen der ligger foran kameraet (1 set langt væk, ca. 0,5 inde ved tangentpunktet)
+    float foran = 0.5 + 0.5 * tanh(1.2 * tc * K / sqrt(2.0 * max(p, Rk) * DU_H));
+    // Hovedisen: optisk dybde langs strålen (3 ved toppen, tyndere opad) og en smal stribe med mindre dis
+    float hul = 1.0 - 0.8 * exp(-pow((ht - DU_HUL) / 30.0, 2.0));
+    float tau = 3.0 * exp((DU_TOP - max(ht, -150.0)) / DU_H) * hul;
+    // "Under disen" (infrarødt): igennem disen ned til jorden er den kun lidt dækkende
+    float ej = sqrt(max(1.0 - (p * p) / (Rk * Rk), 0.0));
+    float tauIR = p < Rk ? 0.15 / max(ej, 0.04) : tau * 0.02;
+    tau = exp(mix(log(max(tau, 1e-6)), log(max(tauIR, 1e-6)), ir)) * foran; // (i logaritmer, så overgangen er jævn)
+    float a = 1.0 - exp(-tau);
+    // Lyset: normalen der, hvor strålen rammer toppen af disen (forbi den: ved tangentpunktet), og Titans skygge på
+    // disen højere oppe (den når længere ind på natsiden)
+    float R0 = Rk + DU_TOP;
+    float ind = sqrt(max(R0 * R0 - p * p, 0.0));
+    vec3 n = normalize(nq * p - d * ind);
+    float e = ind / R0;                       // (1 midt på, 0 ved kanten af toppen)
+    float over = sqrt(max(1.0 - (R0 * R0) / (p * p), 0.0));
+    float lys = smoothstep(-0.25, 0.6, dot(n, sol) + over);
+    // Disen spreder lyset mest fremad, så kanten lyser som en ring i modlys
+    float mod = max(dot(d, sol), 0.0);
+    float fremad = 0.75 + 6.0 * pow(mod, 4.0) * (1.0 - 0.5 * a);
+    vec3 blaa = vec3(0.45, 0.6, 1.0) * farve.r;
+    vec3 f = mix(farve, blaa, 0.45 * smoothstep(320.0, 470.0, ht)); // (den tynde dis øverst er blålig)
+    vec3 c0 = f * lys * fremad * (0.88 + 0.12 * sqrt(e)) * a;
+    // Det løse lag: en tynd skal. Lyset følger, hvor lang vejen gennem skallen er (mest ved dens yderkant)
+    float r1 = Rk + DU_LAG - DU_LAGB, r2 = Rk + DU_LAG + DU_LAGB;
+    float vej = (sqrt(max(r2 * r2 - p * p, 0.0)) - sqrt(max(r1 * r1 - p * p, 0.0))) / sqrt(r2 * r2 - r1 * r1);
+    vej *= p < R0 ? 0.5 : 1.0;                // (foran disen ses kun den forreste halvdel)
+    float lagLys = smoothstep(-0.25, 0.6, dot(nq, sol) + sqrt(max(1.0 - (R0 * R0) / (p * p), 0.0)));
+    c0 += blaa * 0.12 * vej * lagLys * (0.75 + 3.0 * pow(mod, 4.0)) * foran * (1.0 - 0.6 * ir);
+    return vec4(c0, a);
+  }`;
+
+// Disens skal i flybyen: dækker hele Titan (også kuglen) i almindeligt lys. Udefra tegnes kun forsiden, indefra (tæt
+// på) bagsiden uden dybdetest.
 const DIS_FRAGMENT = /* glsl */ `
+  ${TITAN_UDE_GLSL}
   uniform vec3 uMidt, uSol;
-  uniform float uR, uH, uStyrke, uLag;
+  uniform float uR, uK, uIR, uInde;
   varying vec3 vPos;
   void main() {
+    if (uInde < 0.5 && !gl_FrontFacing) discard;
     vec3 d = normalize(vPos - cameraPosition);
-    vec3 q = cameraPosition + d * dot(uMidt - cameraPosition, d); // hvor strålen er tættest på Titan
-    vec3 ud = q - uMidt;
-    float p = length(ud);
-    float h = max(p - uR, 0.0);
-    float taethed = exp(-h / uH) + 0.35 * exp(-pow((h - uLag) / (uH * 0.35), 2.0)); // disen og det løse lag
-    float vinkel = dot(ud / p, uSol);
-    float belyst = smoothstep(-0.45, 0.15, vinkel);
-    // Disen spreder lyset mest fremad, så den lyser kraftigt som en ring, når Solen står bag Titan
-    float fremad = 0.7 + 5.0 * pow(max(dot(d, uSol), 0.0), 4.0);
-    vec3 orange = vec3(1.0, 0.58, 0.22);
-    vec3 blaa = vec3(0.45, 0.6, 1.0);
-    vec3 farve = mix(orange, blaa, smoothstep(uLag * 0.6, uLag * 1.1, h));
-    // Bag Titan selv er der ingen dis at se
-    float bag = step(uR * 0.995, p);
-    gl_FragColor = vec4(farve * taethed * belyst * fremad * uStyrke * bag, 1.0);
+    gl_FragColor = titanUde(cameraPosition, d, uMidt, uR, uK, uSol, vec3(0.74, 0.46, 0.19), uIR);
   }`;
 
 const TITAN_FRAGMENT = /* glsl */ `
@@ -69,7 +117,8 @@ const VERTEX = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * v;
   }`;
 
-// radius: Titans radius i scene-enheder (inkl. disens top). km: km pr. scene-enhed (til dislagets højde)
+// radius: Titans radius i scene-enheder (den faste måne, disen ligger uden på). km: km pr. scene-enhed (til disens højder).
+// Kuglen ses kun med "Under disen" (i almindeligt lys dækker disen den helt), men tegnes altid, så dens shader er klar.
 export function lavTitan(radius, km) {
   const gruppe = new THREE.Group();
   const kugle = new THREE.Mesh(
@@ -85,9 +134,9 @@ export function lavTitan(radius, km) {
       uMidt: { value: new THREE.Vector3() },
       uSol: { value: new THREE.Vector3(1, 0, 0) },
       uR: { value: radius },
-      uH: { value: 60 / km }, // disen bliver tyndere opad med en skalahøjde på ca. 60 km i tegningen
-      uLag: { value: 500 / km }, // det løse dislag ca. 500 km oppe
-      uStyrke: { value: 0.9 },
+      uK: { value: km },
+      uIR: { value: 0 },
+      uInde: { value: 0 },
     },
     vertexShader: /* glsl */ `
       varying vec3 vPos;
@@ -95,13 +144,22 @@ export function lavTitan(radius, km) {
     fragmentShader: DIS_FRAGMENT,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.BackSide,
+    premultipliedAlpha: true, // (lyset er allerede ganget med dækningen)
+    side: THREE.DoubleSide,
   });
-  const dis = new THREE.Mesh(new THREE.SphereGeometry(radius + 700 / km, 96, 64), disMat);
+  const dis = new THREE.Mesh(new THREE.SphereGeometry(radius + TITAN_DIS_UDE.skal / km, 96, 64), disMat);
+  dis.renderOrder = 1; // (efter kuglen)
   gruppe.add(kugle, dis);
   const midt = new THREE.Vector3();
   const skala = new THREE.Vector3();
+  // Står kameraet inde i skallen (tæt på Titan), tegnes bagsiden uden dybdetest, så disen også dækker kuglen
+  const kamP = new THREE.Vector3();
+  dis.onBeforeRender = (r, sc, kam) => {
+    kamP.setFromMatrixPosition(kam.matrixWorld);
+    const inde = kamP.distanceTo(disMat.uniforms.uMidt.value) < (radius + TITAN_DIS_UDE.skal / km) * gruppe.getWorldScale(skala).x * 1.02;
+    disMat.uniforms.uInde.value = inde ? 1 : 0;
+    disMat.depthTest = !inde;
+  };
   let ir = 0; // 0 = almindeligt lys, 1 = infrarødt (glider blødt imellem)
   let irMål = 0;
   return {
@@ -110,8 +168,9 @@ export function lavTitan(radius, km) {
     sætIR(til) { irMål = til ? 1 : 0; },
     sæt(solRetning, dt = 0) {
       ir += (irMål - ir) * Math.min(1, dt * 3);
+      if (Math.abs(irMål - ir) < 0.002) ir = irMål;
       kugle.material.uniforms.uIR.value = ir;
-      disMat.uniforms.uStyrke.value = 0.9 * (1 - 0.6 * ir); // i infrarødt lys er disen mere gennemsigtig
+      disMat.uniforms.uIR.value = ir;
       kugle.material.uniforms.uSol.value.copy(solRetning);
       disMat.uniforms.uSol.value.copy(solRetning);
       gruppe.getWorldPosition(midt);
@@ -119,8 +178,7 @@ export function lavTitan(radius, km) {
       // Disen regnes i verdens enheder (Saturn-systemet kan være skaleret)
       const s = gruppe.getWorldScale(skala).x;
       disMat.uniforms.uR.value = radius * s;
-      disMat.uniforms.uH.value = (60 / km) * s;
-      disMat.uniforms.uLag.value = (500 / km) * s;
+      disMat.uniforms.uK.value = km / s;
     },
   };
 }

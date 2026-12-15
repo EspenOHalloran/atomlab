@@ -156,13 +156,19 @@ export const SIDER = {
         tekst: `<p>Slå ${kontakt('Modlys')} til, så står Solen bag Titan, og disen lyser som en ring rundt om månen.</p>`,
       },
       {
+        // West m.fl. 2018 (Cassini): det løse lag ca. 500 km oppe 2005-2007, væk 2012, igen fra 2016. Seignovert m.fl. 2021:
+        // langs kanten kan man ikke se gennem disen op til ca. 300 km i ultraviolet lys (i synligt lys lidt lavere, tegnet 250 km)
+        titel: 'Hvad er den blå ring?',
+        tekst: '<p>Disen er så tæt, at man ikke kan se gennem den langs kanten op til et par hundrede km over jorden. Derfor ser Titan større ud end den faste måne. Yderst, ca. 500 km oppe, ligger et tyndt, løst lag af meget fine korn af dis. Fine korn spreder mest blåt lys, så laget ses som en svag, blålig ring med en smal, mørk stribe indenfor.</p>',
+      },
+      {
         titel: 'Har nogen været der?',
         tekst: `<p>Ja. Sonden Huygens landede på Titan 14. januar 2005. Den havde fløjet med Cassini hele vejen til Saturn. ${gå('solsystem:landhuygens', 'Land med Huygens')}</p>`, // (spor Måner, M5b)
       },
     ],
     videre: [sted('rhea', 'Rhea'), sted('maaner', 'Alle månerne'), '<button class="side-knap" data-gaa="solsystem:staamaaner" data-maane="titan">🧍 Stå ved Titans søer ›</button>'], // (spor Måner L4: data-maane vælger månen i Stå på månerne, drejebogens afsnit 18, svar 2)
     billeder: '<p>Titans overflade er Cassinis kort i nær-infrarødt lys, hvor man kan se gennem disen (PIA19658).</p>',
-    ærligt: '<p>"Under disen" viser Titan, som et kamera med infrarødt lys ser den. Med øjnene ser man kun den orange dis.</p>' + MÅNE_ÆRLIGT,
+    ærligt: '<p>"Under disen" viser Titan, som et kamera med infrarødt lys ser den. Med øjnene ser man kun den orange dis. Disens højder er målt af Cassini, men hvor hurtigt den bliver tyndere opad, og farverne er tegnet. Det løse lag flytter sig med årstiderne: Det lå ca. 500 km oppe i 2005-2007, var væk i 2012-2015 og kom igen i 2016.</p>' + MÅNE_ÆRLIGT,
   },
 };
 
