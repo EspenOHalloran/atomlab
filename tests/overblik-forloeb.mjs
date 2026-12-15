@@ -85,10 +85,16 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((fl) => /km/.test(fl.afstand() ?? ''));
   const start = await f((fl) => fl.afstand());
   await side.screenshot({ path: `${UD}/dyk-start.png` });
+  // Levende tal (stilguiden A10): tælleren står stille (venstre kant og bredde), mens tallet skifter under dykket
+  const boksen = () => side.evaluate(() => { const e = document.querySelector('.ob-afstand'), r = e.getBoundingClientRect(); return { t: e.textContent, v: Math.round(r.left), b: Math.round(r.width) }; });
+  const prøver = [];
+  for (let i = 0; i < 8; i++) { prøver.push(await boksen()); await side.waitForTimeout(250); }
   await f((fl, t) => t.hop());
   await vent((fl) => fl.dyk() === 'nede');
   const nede = await f((fl, t) => ({ ...t.kugleInfo('jorden'), afstand: fl.afstand() }));
-  tjek('trin 4: dykket starter langt ude med tælleren og ender ved Jorden fra den belyste side', /milliarder km/.test(start) && /^Til Jorden: [\d.]+ km$/.test(nede.afstand) && nede.dagside > 0.3 && nede.harKort === 1, `${start} → ${nede.afstand}, dagside ${nede.dagside}`);
+  prøver.push(await boksen());
+  tjek('trin 4: "Til Jorden" står stille, mens tallet skifter (venstre kant og bredde)', new Set(prøver.map((x) => x.t)).size >= 3 && new Set(prøver.map((x) => `${x.v} ${x.b}`)).size === 1, JSON.stringify(prøver.map((x) => `${x.t} ${x.v} ${x.b}`)));
+  tjek('trin 4: dykket starter langt ude med tælleren og ender ved Jorden fra den belyste side', /mia\. km/.test(start) && /^Til Jorden: [\d.]+ km$/.test(nede.afstand) && nede.dagside > 0.3 && nede.harKort === 1, `${start} → ${nede.afstand}, dagside ${nede.dagside}`);
   await vent((fl) => fl.fase() === 'så');
   await side.screenshot({ path: `${UD}/dyk-nede.png` });
   await klik('.fl-næste');

@@ -15,6 +15,7 @@ import * as B from '../js/data/asteroider/baner.js';
 import { plads } from '../js/data/planeter.js';
 import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
 import * as K from '../js/data/asteroider/klipper.js';
+import * as LT from '../js/data/levende-tal.js';
 
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -95,6 +96,11 @@ const b = B.saml(dele);
   const halv = [...felt.D].sort((a, c) => a - c)[felt.antal >> 1];
   tjek('størrelserne: de fleste 1-3 km (medianen ca. 1,4 km), få over 10 km', halv > 1.2 && halv < 1.6 && felt.D.filter((d) => d > 10).length < felt.antal * 0.02, halv.toFixed(2));
   tjek('afstandene som tekst: 12 km, 48.000 km, 2,1 mio. km, 1,9 mia. km', K.afstandTekst(12.3) === '12 km' && K.afstandTekst(48123) === '48.000 km' && K.afstandTekst(2.13e6) === '2,1 mio. km' && K.afstandTekst(1.94e9) === '1,9 mia. km', [12.3, 48123, 2.13e6, 1.94e9].map(K.afstandTekst).join(' / '));
+  // Levende tal (stilguiden A10): fast form inden for en enhed, og enheden skifter med hysterese
+  const h = [K.afstandDele(12e6), K.afstandDele(0.95e6, 1), K.afstandDele(0.85e6, 1), K.afstandDele(0.995e6)];
+  tjek('mio. km altid med én decimal (12,0), km-enheden holder til under 0,9 mio. km, og højst 990.000 km', h[0].tal === '12,0' && h[1].enhed === 'mio. km' && h[2].enhed === 'km' && h[3].tal === '990.000', JSON.stringify(h));
+  const rytme = LT.lavRytme(4), skift = Array.from({ length: 60 }, () => rytme(1 / 60)).filter(Boolean).length;
+  tjek('et levende tal skifter højst 4 gange i sekundet (60 billeder)', skift === 4, skift);
   // B17: en klippe på 1 km 1 mio. km væk har lysstyrke ca. 9-11 (øjet ser ned til ca. 6)
   const m1 = K.lysstyrke(K.hFraD(1), 2.8, 1e6 / K.AU_KM, 0), m60 = K.lysstyrke(K.hFraD(1), 2.8, 1e6 / K.AU_KM, Math.PI / 3);
   tjek('en klippe på 1 km 1 mio. km væk har lysstyrke ca. 9-11 (kan ikke ses med øjet)', m1 > 8.5 && m60 < 11.5 && m1 > K.ØJETS_GRÆNSE, `${m1.toFixed(1)}-${m60.toFixed(1)}`);
@@ -243,7 +249,21 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('et tryk på ringen starter dykket (stedet Inde i bæltet)', ned.tilstand === 'ned' && ned.sted === 'inde', JSON.stringify(ned));
   // Tælleren passer med afstanden til den nærmeste klippe (de samme tal, som tegnes), midt i dykket
   const midt2 = await f((t, s) => { t.dyk.sætTid(4.2); s.spol(0.05); return { tæller: t.dyk.tæller(), km: t.dyk.nærmesteKm() }; });
-  tjek('tælleren øverst viser afstanden til den nærmeste klippe (midt i dykket)', midt2.tæller === TEKST.nærmeste(K.afstandTekst(midt2.km)), JSON.stringify(midt2));
+  tjek('tælleren øverst viser afstanden til den nærmeste klippe (midt i dykket)', midt2.tæller === `${TEKST.nærmeste} ${K.afstandTekst(midt2.km)}`, JSON.stringify(midt2));
+  // Levende tal (stilguiden A10): Boksen står stille, mens tallet skifter mellem 1 og 6 cifre og mellem km og mio. km
+  const stille = await f((t, s) => {
+    const e = document.querySelector('#solsystem .ab-afstand'), ud = [];
+    for (let tid = 0; tid <= 10.6; tid += 0.4) {
+      t.dyk.sætTid(tid); s.spol(0.05);
+      if (e.hidden) continue;
+      const r = e.getBoundingClientRect(), en = e.querySelector('.lt-enhed').getBoundingClientRect();
+      ud.push({ tal: e.querySelector('.lt-tal').textContent, enhed: e.querySelector('.lt-enhed').textContent, v: Math.round(r.left), b: Math.round(r.width), en: Math.round(en.right) });
+    }
+    return ud;
+  });
+  const former = new Set(stille.map((x) => `${x.tal.replace(/\d/g, '0')} ${x.enhed}`));
+  tjek('tællerens venstre kant, bredde og enhedens højre kant står stille, mens tallet skifter (1-6 cifre, km og mio. km)',
+    stille.length > 5 && former.size >= 3 && new Set(stille.map((x) => `${x.v} ${x.b} ${x.en}`)).size === 1, JSON.stringify([...former, stille[0], stille.at(-1)]));
   const bane = await f((t) => t.dyk.bane(1500));
   tjek('kameraet kommer aldrig ind i en klippe på vejen ned (mindst 5 km fra overfladen)', bane.fri > 5, JSON.stringify(bane));
   // Ved klippen: den næste klippe 1,5-3 mio. km væk (alt, der tegnes: feltet og bæltets prikker)

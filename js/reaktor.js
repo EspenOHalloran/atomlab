@@ -17,6 +17,7 @@ import { lavTidsknap } from './pause.js';
 import { lavKontakt } from './kontakt.js';
 import { visLag, lavNæsteSkridt } from './lag.js';
 import { OPGAVER_REAKTOR } from './data/opgaver.js';
+import { sætLevende } from './data/levende-tal.js';
 
 // De tre måder, uran-235 spaltes på her (rigtige par; tæl efter: protoner 92, nukleoner 236)
 const PAR = [
@@ -1146,7 +1147,7 @@ function opdaterKædePanel() {
   let tekst = 'Slukket';
   if (startet) tekst = effekt < FELT[0] ? 'For lav' : effekt <= FELT[1] ? 'Stabil' : 'For høj!';
   if (nødstop) tekst = 'Nødstop';
-  sætTekst('reaktorEffektTekst', `${Math.round(effekt)} spaltninger pr. sekund · ${tekst}`);
+  sætLevende($('reaktorEffektTekst'), '', String(Math.round(effekt)), `spaltninger pr. sekund · ${tekst}`); // (levende tal, stilguiden A10)
   sætTekst('reaktorNeutroner', String(neutroner.length));
   sætStil('reaktorStabil', '--niveau', `${Math.round(Math.min(100, (stabilTid / 30) * 100))}%`);
   sætTekst('reaktorStabilTekst', fremgang.erLøst('r-stabil') ? 'Klaret ★' : `${Math.floor(stabilTid)} af 30 sekunder i det grønne felt`);

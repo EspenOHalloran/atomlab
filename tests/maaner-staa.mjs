@@ -156,6 +156,22 @@ if (!process.argv.includes('--uden-browser')) {
   await side.mouse.click(kr.ring[0], kr.ring[1]);
   await vent((t) => t.scenen().flyver && t.scenen().højde);
   const undervejs = await f((t) => t.scenen());
+  // Levende tal (stilguiden A10): enheden står samme sted, og teksten skifter højst ca. 4-5 gange i sekundet
+  const højdeSkift = await side.evaluate(() => new Promise((ok) => {
+    const e = document.querySelector('#solsystem .maane-hoejde'), ud = { skift: 0, tekster: new Set(), enhed: new Set() };
+    let sidst = e.textContent;
+    const t0 = performance.now();
+    const se = () => {
+      if (e.textContent !== sidst) { ud.skift++; sidst = e.textContent; }
+      ud.tekster.add(e.textContent);
+      const en = e.querySelector('.lt-enhed');
+      if (en && !e.hidden && en.textContent === 'km') ud.enhed.add(Math.round(en.getBoundingClientRect().left));
+      if (performance.now() - t0 < 1500) requestAnimationFrame(se);
+      else ok({ skiftPrS: ud.skift / 1.5, tekster: ud.tekster.size, enhed: [...ud.enhed] });
+    };
+    se();
+  }));
+  tjek('landingen: højden skifter højst 5 gange i sekundet, og "km" står samme sted', højdeSkift.skiftPrS <= 5.4 && højdeSkift.enhed.length <= 1, JSON.stringify(højdeSkift));
   await f((t) => t.hop());
   await vent((t) => t.stillet() && t.land()?.skygger === 1 && !t.land().regner);
   const k = await f((t) => t.kamera());

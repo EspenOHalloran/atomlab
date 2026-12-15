@@ -23,7 +23,7 @@ import { ROLIG, centrerVindue } from '../scene3d.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbVenter, forløbRørt, forløbVink, forløbTest } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { OVERBLIK } from '../data/forloeb/overblik.js';
-import { kmTekst } from '../data/planeter.js';
+import { afstandDele, lavRytme, sætLevende } from '../data/levende-tal.js';
 
 // Det, kameraet skal have i billedet (halv bredde og halv højde i enheder, set skråt oppefra som overblikkets hjem):
 // trin 1 Mars' bane (aphel ca. 4,7 enheder ude i "Pustet op"), ellers Neptuns bane (20 enheder) med plads til
@@ -120,15 +120,18 @@ export function lavOverblikForløb(api) {
 
   // ---------- Tælleren for afstanden under dykket (trin 4) ----------
   const afstandLag = document.createElement('div');
-  afstandLag.className = 'ob-afstand';
+  afstandLag.className = 'ob-afstand lt-hoejre';
   afstandLag.hidden = true;
   afstandLag.setAttribute('aria-live', 'off');
   api.overlag.append(afstandLag);
-  let afstandVist = '';
-  function visAfstand() {
-    const km = Math.max(0, kamera.position.distanceTo(jorden.pos) - jorden.r) * KM;
-    const tekst = `Til Jorden: ${kmTekst(km)}`;
-    if (tekst !== afstandVist) afstandLag.textContent = afstandVist = tekst;
+  // Et levende tal (stilguiden A10): "Til Jorden:" og enheden står stille, kun tallet skifter, højst 4 gange i sekundet
+  const afstandRytme = lavRytme();
+  let afstandTrin = -1;
+  function visAfstand(dt = Infinity) {
+    if (!afstandRytme(dt)) return;
+    const d = afstandDele(Math.max(0, kamera.position.distanceTo(jorden.pos) - jorden.r) * KM, afstandTrin);
+    afstandTrin = d.trin;
+    sætLevende(afstandLag, 'Til Jorden:', d.tal, d.enhed);
   }
 
   // ---------- Vejen "Besøg en planet" (efter forløbet) ----------
@@ -224,6 +227,8 @@ export function lavOverblikForløb(api) {
     dyk = 'flyver';
     kameraBoks = null;
     afstandLag.hidden = false;
+    afstandTrin = -1;
+    afstandRytme.nulstil();
     const mål = { mål: () => jorden.pos, afstand: api.afstandFor(jorden.r), retning: api.indRetning(jorden), slags: 'dyk' };
     const nede = () => { dyk = 'nede'; nedeTid = 0; api.sætFokus(jorden); visAfstand(); };
     if (ROLIG) ton(() => { api.flyvTil({ ...mål, færdig: nede }); });
@@ -409,7 +414,7 @@ export function lavOverblikForløb(api) {
       }
       tegnTællere(trin === 'rundt' && fase !== 'gæt');
       if (trin === 'dyk') {
-        if (dyk) visAfstand();
+        if (dyk) visAfstand(dt);
         if (dyk === 'nede' && (nedeTid += dt) > AFSTAND_S) afstandLag.hidden = true; // (den dækker Jordens underkant)
         // Ringen følger Jorden, til Jorden selv er stor nok at se
         if (dyk && !udTrukket) vis.ringKun = jorden.r / api.pxPr(kamera.position.distanceTo(jorden.pos)) > RING_PX ? null : 'jorden';

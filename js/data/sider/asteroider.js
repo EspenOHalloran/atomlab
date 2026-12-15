@@ -159,7 +159,7 @@ export const TEKST = {
   senere: 'Nogle millioner år senere …',
   // Dykket (A2): ringen, tælleren, mærket for den næste klippe og kontakterne inde i bæltet
   dykRing: 'Dyk ind her',
-  nærmeste: (afstand) => `Nærmeste klippe: ${afstand}`,
+  nærmeste: 'Nærmeste klippe:', // (tallet og enheden står i hver sit felt, stilguiden A10)
   næste: (afstand) => `Næste klippe: ${afstand}`,
   kanIkkeSes: '(kan ikke ses)',
   somØjet: 'Som øjet ser',
