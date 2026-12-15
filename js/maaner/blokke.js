@@ -762,7 +762,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   }
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
-    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, nærmest: nærmest() }),
+    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
     frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; },
     stop() {
       for (const geos of former) for (const g of geos) g.dispose();

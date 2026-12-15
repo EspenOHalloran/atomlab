@@ -1,5 +1,11 @@
 # Historik: Måner
 
+**15. december 2026: Skyggerne glider jævnt, og kanterne er glatte** (Opus høj, koden i [kode/maaner-jorden.md](../../kode/maaner-jorden.md) under "Skyggekortet", [erfaringen](../../erfaringer/staa-paa-maaner-skygger.md)).
+- **Rodårsagen til jeres målinger 14. december** (blink og klatter i bevægelse): blokkenes skyggekort, ikke landskabets. Kortet stod vinkelret på Solen, så jorden gled hen over dets pixel, mens Solen flyttede sig, og trappen langs kanterne gik forbi hver pixel. Landskabets skygger stod stille under ▶ (målt).
+- **Rettelsen:** Kortet ligger nu på jorden (strålen følges ned til landskabet), så pixlerne står fast, og et skarpt felt tæt på (±12 m: Normal 1,2 cm, Høj 0,6 cm pr. pixel) og bløde opslag. Stenenes egne flader har deres eget lille kort vinkelret på Solen (ellers fik store blokke en takket side). Testbrowseren (Europa kl. 8, ▶, forstørret 4 gange): skyggerne bliver nu kortere om morgenen, som de skal (før voksede de), og det største hop på ét billede er 344 pixel mod 2.866. Ny test i `maaner-staa`.
+- **Pris (skøn):** ca. +0,5-1 ms på Iris Xe, hukommelse Normal 36 MB og Høj 108 MB (før 20 og 80). Reserven i Normal (skygger, der står stille under ▶) var ikke nødvendig.
+- **Testværktøjet:** `--ændret` kørte ikke måne-testene for ændringer i `js/maaner/` (rettet).
+
 **14. december 2026: Sten og blokke på alle tre måner** (Opus medium, [prompten](../../prompt-maalinger-rettelser.md) nr. 4, koden i [kode/maaner-jorden.md](../../kode/maaner-jorden.md) under "Blokkene og stenene").
 - **Jeres fund:** Europas blokke lignede slebne ædelsten, Enceladus' sten var for ens, Titans gerne mere forskellige. Nu otte former pr. måne (fine til de store, grove til de små), flere snit, buler og ruhed, slidte kanter, vippede og strakte for sig. Detaljen ligger i stenens egne koordinater og glider over kanterne. Lidt farve og lys pr. blok og flade, mørkere, hvor stenen møder jorden (og en plet på jorden). Titan: flere mellemstore, flade og aflange sten, lysere end sandet som på Huygens' billede.
 - **Pris:** trekanter i hele billedet (Normal) Europa +2,4 %, Enceladus −6 %, Titan +0,4 %. Testbrowseren: se Ikke afprøvet (Iris Xe og RTX ikke målt).
