@@ -449,7 +449,9 @@ const BLOK_LYS = /* glsl */ `
     // (en side af en blok ser halvt ned på den solbeskinnede is: mere lys fra isen omkring end en flade på jorden)
     // (står blokken selv i en bakkes skygge, ligger det meste omkring den også i skygge: mindre lys fra isen, ellers lyste
     // blokkene gråt i den mørke skygge, Måner · Sten og blokke)
-    float omkring = (jord * uOmkring * (1.0 - n.y) + fyldLys(uSol.y) * 1.75) * ao * mix(0.45, 1.0, skJ);
+    // (fyldlyset fra de lyse skrænter langt væk: en lodret side ser dem lige så godt som jorden, så kun √ao, ellers stod
+    // blokkene i skygge som sorte huller, Måner · Fyldlyset)
+    float omkring = jord * uOmkring * (1.0 - n.y) * ao * mix(0.45, 1.0, skJ) + fyldLys(uSol.y) * sqrt(ao);
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
     #ifdef SNE
