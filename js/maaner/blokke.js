@@ -17,6 +17,7 @@ import { TEST_HURTIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 import { detaljeHoved } from './detalje.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
+import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 
 // Pr. måne: antal (Normal, Høj), hvor langt ud (m), diametre (m, mindst og størst), hvor stejl fordelingen er (flere små
 // end store: antal større end d ∝ d^-hæld), hvor flade (højde/bredde), slags form (se lavForm), farven (lineær), den
@@ -166,40 +167,98 @@ function lavForm(r, type, fin) {
   return g;
 }
 
-const SKYGGE_VERTEX = /* glsl */ `
-  uniform mat4 uLysMat;
-  void main() { gl_Position = uLysMat * instanceMatrix * vec4(position, 1.0); }`;
+// Skyggekortet ligger på jorden (Måner · Skyggerne glider jævnt, 14. december 2026): Hvert punkt på blokken følges langs
+// strålen fra Solen ned til jorden under blokken (planet gennem foden med jordens hældning, aPlan), og kortets pixel er
+// stedet, hvor strålen rammer (øst, syd i m). Dybden er afstanden langs strålen (t), så den nærmeste Solen vinder. Kortets
+// pixel står fast på jorden, så en skyggekant kun flytter sig, når skyggen gør (før stod kortet vinkelret på Solen, og
+// jorden gled hen over pixlerne, mens Solen flyttede sig: kanterne blinkede).
+// Strålen følges ned til landskabet (jordRel: højden i rel, som nettet), først til planet og så tre skridt (Newton med
+// planets hældning), så skyggen falder rigtigt over kanter og lavninger. Det samme bruges for et punkt på en blok
+// (blokSkyggeP), så de to passer sammen. R: månens radius (m), til krumningen.
+// medUniforms: false, hvor uSted og uH0 allerede er erklæret (blokkenes hoved fra isverden.js og titanverden.js)
+const jordStraaleGlsl = (R, medUniforms = true) => /* glsl */ `
+  ${medUniforms ? 'uniform vec2 uSted;\n  uniform float uH0;' : ''}
+  float jordRel(vec2 q) { return hoejde(uSted + vec2(q.x, -q.y), 0.05) - uH0 - dot(q, q) / ${(2 * R).toFixed(1)}; }
+  // p: punktet (rel, m), plan og fod: jorden under blokken, L: mod Solen. Giver afstanden langs strålen ned til jorden.
+  float jordStraale(vec3 p, vec3 plan, vec2 fod, vec3 L) {
+    float ned = max(L.y - dot(plan.yz, L.xz), 0.02);
+    float t = max(p.y - plan.x - dot(plan.yz, p.xz - fod), 0.0) / ned;
+    for (int i = 0; i < 3; i++) t = max(t + (p.y - t * L.y - jordRel(p.xz - t * L.xz)) / ned, 0.0);
+    return t;
+  }`;
+const skyggeVertex = (R) => /* glsl */ `
+  ${LAG_GLSL}
+  ${jordStraaleGlsl(R)}
+  uniform vec4 uFelt;   // feltets midte (øst, syd i m) og 1 / den halve bredde
+  uniform vec3 uL;      // retningen mod Solen (øst, op, syd)
+  uniform float uT;     // m langs strålen for hele dybden
+  attribute vec3 aPlan; // jorden under blokken: højden ved foden og hældningen (op pr. m mod øst og syd)
+  void main() {
+    vec4 b = instanceMatrix * vec4(position, 1.0);
+    float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);
+    gl_Position = vec4((b.xz - t * uL.xz - uFelt.xy) * uFelt.z, 1.0 - 2.0 * min(t / uT, 1.0), 1.0);
+  }`;
 const SKYGGE_FRAGMENT = /* glsl */ `void main() { gl_FragColor = vec4(1.0); }`;
 
-// Til landskabets fragment-shader og blokkenes: blokSkygge(rel, bias) er 1 i sol og 0 i skyggen af en blok (rel: m fra
-// stedet, øst, op, syd, bias: i kortets dybde, 1 = 120 m). Kortets kant (kortet dækker ca. 116 m) og punkter uden for det
-// giver 1. PCF med 5 opslag (kortet er lineært filtreret, så hvert opslag er 2 × 2).
-export function blokSkyggeGlsl(str, tap = 5) {
+// Til landskabets fragment-shader og blokkenes: blokSkygge(rel, bias) er 1 i sol og 0 i skyggen af en blok for et punkt
+// på jorden (rel: m fra stedet, øst, op, syd; bias: m langs strålen). blokSkyggeP(p, plan, fod, bias) er det samme for et
+// punkt på en blok (plan og fod: blokkens jord, se SKYGGE_VERTEX). Kortet har to felter side om side: det store (ca.
+// 116 m om kameraet) og det nære (ca. 24 m, fem gange så skarpt), og det nære bruges, hvor punktet ligger i det (de to
+// blandes i en smal kant). Kortets kant og punkter uden for det giver 1.
+// tap: 4 eller 9 opslag (se blokOpslag): Kanten bliver blød over et par pixel i kortet i stedet for en trappe.
+export function blokSkyggeGlsl(tap = 4) {
   return /* glsl */ `
   #define BLOKKE
   #define BLOK_TAP ${tap}
   uniform sampler2DShadow tBlokke;
-  uniform mat4 uBlokMat;
+  uniform vec4 uBlokFelt[2];  // feltets midte (øst, syd i m) og 1 / den halve bredde: det store og det nære
+  uniform vec3 uBlokL;        // retningen mod Solen, som kortet er regnet med
+  uniform float uBlokT;       // m langs strålen for hele dybden
+  uniform vec2 uBlokO;        // opslagenes afstand i kortet (uv): det store og det nære felt
   uniform float uBlokke;      // 0, til kortet er regnet, og styrken
-  uniform float uBlokBlod;    // hvor bred kanten er (i kortets enheder, 1 = hele kortet)
-  float blokSkygge(vec3 rel, float bias) {
-    if (uBlokke <= 0.0) return 1.0;
-    vec4 l = uBlokMat * vec4(rel, 1.0);
-    vec3 q = l.xyz * 0.5 + 0.5;
-    if (q.x <= 0.01 || q.x >= 0.99 || q.y <= 0.01 || q.y >= 0.99 || q.z >= 1.0) return 1.0;
-    float d = q.z - bias;
-    vec2 o = vec2(uBlokBlod);
-    #if BLOK_TAP == 1
-    float s = texture(tBlokke, vec3(q.xy, d)); // (Normal: ét opslag, kortet er lineært filtreret, så det er 2 × 2)
+  // Opslagene: 2 × 2 i en halv pixels afstand (Normal) eller 3 × 3 i én pixels afstand med vægtene 1-2-1 (Høj). Hvert
+  // opslag er lineært (2 × 2 pixel), så kernen bliver glat og har ingen huller: Kanten glider, når den flytter sig hen
+  // over kortets pixel, i stedet for at lave tænder (fire opslag i en cirkel på én pixel gav tænder, 14. december 2026).
+  float blokOpslag(vec3 q, float x0, float o) {
+    vec3 p = vec3(x0 + q.x * 0.5, q.y, q.z);
+    #if BLOK_TAP == 4
+    float h = 0.5 * o;
+    return 0.25 * (texture(tBlokke, p + vec3(-h, -h, 0.0)) + texture(tBlokke, p + vec3(h, -h, 0.0))
+      + texture(tBlokke, p + vec3(-h, h, 0.0)) + texture(tBlokke, p + vec3(h, h, 0.0)));
     #else
-    float s = texture(tBlokke, vec3(q.xy, d)) * 0.36
-      + texture(tBlokke, vec3(q.xy + vec2(o.x, o.y * 0.3), d)) * 0.16
-      + texture(tBlokke, vec3(q.xy - vec2(o.x, o.y * 0.3), d)) * 0.16
-      + texture(tBlokke, vec3(q.xy + vec2(-o.x * 0.3, o.y), d)) * 0.16
-      + texture(tBlokke, vec3(q.xy - vec2(-o.x * 0.3, o.y), d)) * 0.16;
+    float s = 4.0 * texture(tBlokke, p);
+    s += 2.0 * (texture(tBlokke, p + vec3(o, 0.0, 0.0)) + texture(tBlokke, p - vec3(o, 0.0, 0.0))
+      + texture(tBlokke, p + vec3(0.0, o, 0.0)) + texture(tBlokke, p - vec3(0.0, o, 0.0)));
+    s += texture(tBlokke, p + vec3(o, o, 0.0)) + texture(tBlokke, p + vec3(-o, o, 0.0))
+      + texture(tBlokke, p + vec3(o, -o, 0.0)) + texture(tBlokke, p + vec3(-o, -o, 0.0));
+    return s / 16.0;
     #endif
+  }
+  // Q: hvor strålen fra punktet rammer jorden (øst, syd i m), t: hvor langt punktet er oppe ad strålen (m, med bias)
+  float blokSkyggeQ(vec2 Q, float t) {
+    if (uBlokke <= 0.0) return 1.0;
+    float z = 1.0 - min(t / uBlokT, 1.0);
+    vec2 qs = (Q - uBlokFelt[0].xy) * uBlokFelt[0].z * 0.5 + 0.5;
+    vec2 qn = (Q - uBlokFelt[1].xy) * uBlokFelt[1].z * 0.5 + 0.5;
+    // (det nære felt fra midten ud til 0,40 og blandet over i det store ud til 0,47)
+    float e = max(abs(qn.x - 0.5), abs(qn.y - 0.5));
+    float wN = 1.0 - smoothstep(0.40, 0.47, e);
+    float s = 1.0;
+    if (wN > 0.0) s = blokOpslag(vec3(qn, z), 0.5, uBlokO.y);
+    if (wN < 1.0) {
+      float sS = 1.0;
+      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) sS = blokOpslag(vec3(qs, z), 0.0, uBlokO.x);
+      s = mix(sS, s, wN);
+    }
     return mix(1.0, s, uBlokke);
-  }`;
+  }
+  float blokSkygge(vec3 rel, float bias) { return blokSkyggeQ(rel.xz, bias); }
+  #ifdef BLOK_STRAALE
+  float blokSkyggeP(vec3 p, vec3 plan, vec2 fod, float bias) {
+    float t = jordStraale(p, plan, fod, uBlokL);
+    return blokSkyggeQ(p.xz - t * uBlokL.xz, t + bias);
+  }
+  #endif`;
 }
 
 // Blokkenes vertex-shader: rel (m fra stedet), normalen og det, der hører til stenen selv: punktet i stenens egne
@@ -211,6 +270,9 @@ const BLOK_VERTEX = /* glsl */ `
   varying vec3 vNo;
   varying vec3 vInfo;
   varying mat3 vDrej;
+  varying vec3 vPlan;    // jorden under blokken (til skyggen, se SKYGGE_VERTEX)
+  varying vec2 vFod;
+  attribute vec3 aPlan;
   attribute vec3 aInfo;  // lysstyrke, hvor dybt den er sunket (0-1 af højden) og farvetonen (0-1)
   attribute vec3 aGlat;
   attribute float aFlade;
@@ -223,6 +285,8 @@ const BLOK_VERTEX = /* glsl */ `
     vObj = position * sk + aInfo.x * 31.0 + aInfo.z * 17.0; // (hver sten sit eget udsnit af flisen)
     vNo = normalize(aGlat / sk);
     vDrej = drej;
+    vPlan = aPlan;
+    vFod = instanceMatrix[3].xz;
     // (højden over jorden i forhold til stenens størrelse: 0 ved jorden, 1 ca. 5-25 cm oppe)
     vInfo = vec3(aInfo.x * aFlade, aInfo.z, (position.y - aInfo.y) * sk.y / (0.05 + 0.2 * sk.y));
     gl_Position = projectionMatrix * modelViewMatrix * m;
@@ -248,8 +312,8 @@ const PLET_FRAGMENT = /* glsl */ `
 // m: månens id. u: landskabets uniforms (kerne.u og isverdenens/Titans egne: lyset), som blokkene deler. lys: GLSL, der
 // regner lyset på blokken (funktionen blokLys(n, rel, V, sk, a) giver farven før eksponeringen). hoved: det, lys skal bruge.
 // Giver gruppe (blokkene, læg den i landskabets gruppe), læg(højdeVed, steder) (læg blokkene om stederne: [øst, nord] m
-// fra lagenes midte, og højdeVed(øst, nord) fra kernen), uniforms (til landskabets shader: tBlokke, uBlokMat, uBlokke,
-// uBlokBlod), opdater(sol, kamM) og frigiv/stop.
+// fra lagenes midte, og højdeVed(øst, nord) fra kernen), uniforms (til landskabets shader: tBlokke, uBlokFelt, uBlokke,
+// uBlokO), opdater(sol, kamM) og frigiv/stop.
 export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const B = BLOKKE[m];
   const T = BLOKKE_TRIN();
@@ -263,10 +327,12 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const VARIANTER = 8, FINE = 4;
   const former = Array.from({ length: VARIANTER }, (_, k) => lavForm(r, B.form, k < FINE && !titan ? 2 : 1));
   const maks = TEST_HURTIG ? 120 : B.antal[T.n];
-  // Skyggekortet fra Solen (dybden af blokkene), lineært filtreret med sammenligning (PCF)
+  // Skyggekortet fra Solen (dybden af blokkene), lineært filtreret med sammenligning (PCF). To felter side om side: det
+  // store og det nære (se blokSkyggeGlsl), hvert STR × STR. Dybden i 16 bit (1,8 mm over de 120 m), så hukommelsen er
+  // 2 × STR² × 3 byte med den røde farve, som WebGL kræver (Normal 24 MB, Høj 96 MB).
   const STR = T.kort;
-  const mål = new THREE.WebGLRenderTarget(STR, STR, { depthBuffer: true, format: THREE.RedFormat, generateMipmaps: false });
-  mål.depthTexture = new THREE.DepthTexture(STR, STR, THREE.UnsignedIntType);
+  const mål = new THREE.WebGLRenderTarget(2 * STR, STR, { depthBuffer: true, format: THREE.RedFormat, generateMipmaps: false });
+  mål.depthTexture = new THREE.DepthTexture(2 * STR, STR, THREE.UnsignedShortType);
   mål.depthTexture.compareFunction = THREE.LessEqualCompare;
   mål.depthTexture.minFilter = mål.depthTexture.magFilter = THREE.LinearFilter;
   // (kortet laves i grafikkortet med det samme og tømmes: En sampler2DShadow uden en dybdetekstur bag sig får WebGL til at
@@ -277,18 +343,26 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     renderer.clear(false, true, false);
     renderer.setRenderTarget(før);
   }
-  const su = { uLysMat: { value: new THREE.Matrix4() } };
+  const BOKS = titan ? 22 : 58; // m: halv bredde af det store felt
+  const DYBDE = 60; // m langs strålen for hele dybden (16 bit: ca. 1 mm)
+  const NÆR = titan ? 5 : 12; // m: halv bredde af det nære felt (Normal 1,2 cm pr. pixel, Høj 0,6 cm)
+  const su = { uFelt: { value: new THREE.Vector4() }, uL: { value: new THREE.Vector3() }, uT: { value: DYBDE } };
+  // (landskabets højder og stedet, delt med landskabet: strålen følges ned til jorden)
+  for (const n of ['uSted', 'uH0', 'pxH', ...[0, 1, 2, 3].flatMap((k) => [`tH${k}`, `bH${k}`, `rH${k}`])]) su[n] = u[n];
   // (kun dybden bruges: ingen farve skrives, for kortet regnes ofte, mens dagen går)
-  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: SKYGGE_VERTEX, fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: false });
+  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: skyggeVertex(R), fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: false });
   const skyggeScene = new THREE.Scene();
   const skyggeKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
-    tBlokke: { value: mål.depthTexture }, uBlokMat: { value: new THREE.Matrix4() }, uBlokke: { value: 0 },
-    // (kantens bredde i kortet: Titan ca. 3,5 cm, den bløde skygge under stenene; ellers ca. 1,5 cm, mindst én pixel)
-    uBlokBlod: { value: Math.max(titan ? 0.035 : 0.015, (1.2 * 2 * (titan ? 22 : 58)) / STR) / (2 * (titan ? 22 : 58)) },
+    tBlokke: { value: mål.depthTexture }, uBlokFelt: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uBlokke: { value: 0 },
+    uBlokL: { value: new THREE.Vector3(0, 1, 0) }, uBlokT: { value: DYBDE },
+    // Opslagenes afstand (uv i hele kortet, der er 2 × STR bredt) i det store og det nære felt: ca. én pixel, men Titan
+    // mindst 3,5 cm (den bløde skygge under stenene)
+    uBlokO: { value: new THREE.Vector2(...[BOKS, NÆR].map((b) => Math.max(1, ((titan ? 0.035 : 0) / (2 * b)) * STR) / (2 * STR))) },
   };
-  const glsl = blokSkyggeGlsl(STR, T.n ? 5 : 1); // (Høj: fem opslag, blødere kant)
-  const bu = { ...u, ...uniforms, uBlokFarve: { value: new THREE.Vector3(...B.farve) }, uBlokFarve2: { value: new THREE.Vector3(...B.farve2) }, uKontakt: { value: B.kontakt }, uTekstur: { value: B.tekstur } };
+  const glsl = blokSkyggeGlsl(T.n ? 9 : 4); // (Høj: ni opslag, blødere kant)
+  // (uBlokEgen: blokkene læser selv kortet; 0 kun til målingen i tests/vaerktoejer/skygge-tidsbillede.mjs)
+  const bu = { ...u, ...uniforms, uBlokEgen: { value: 1 }, uBlokFarve: { value: new THREE.Vector3(...B.farve) }, uBlokFarve2: { value: new THREE.Vector3(...B.farve2) }, uKontakt: { value: B.kontakt }, uTekstur: { value: B.tekstur } };
   // Isens (eller stenens) overflade på blokkene: flisen fra detaljerne (js/maaner/detalje.js) lagt på fra tre sider
   // (x, y og z), halvt så stor som på jorden, så blokkene ikke er glatte
   const mat = new THREE.ShaderMaterial({
@@ -297,9 +371,11 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     fragmentShader: /* glsl */ `
       ${detaljeHoved(m)}
       ${hoved}
+      #define BLOK_STRAALE
+      ${jordStraaleGlsl(R, false)}
       ${glsl}
       uniform vec3 uBlokFarve, uBlokFarve2;
-      uniform float uKontakt, uTekstur;
+      uniform float uKontakt, uTekstur, uBlokEgen;
       uniform vec3 uKam;
       varying vec3 vRel;
       varying vec3 vNb;
@@ -307,6 +383,8 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       varying vec3 vNo;
       varying vec3 vInfo;
       varying mat3 vDrej;
+      varying vec3 vPlan;
+      varying vec2 vFod;
       ${lys}
       void main() {
         vec3 n = normalize(vNb);
@@ -334,7 +412,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         float kontakt = mix(1.0 - uKontakt, 1.0, smoothstep(0.0, 1.0, vInfo.z));
         vec3 farve = mix(uBlokFarve, uBlokFarve2, vInfo.y) * vInfo.x * mix(1.0, aoB, 0.7 * uTekstur) * kontakt;
         // (blokkens egen skygge kun på de sider, der vender mod Solen, og med god afstand, ellers en takket kant)
-        float sk = ${titan ? '1.0' : 'mix(1.0, blokSkygge(vRel + n * 0.05, 0.0008), smoothstep(0.02, 0.25, dot(n, uSol)))'};
+        float sk = ${titan ? '1.0' : 'mix(1.0, blokSkyggeP(vRel + n * 0.05, vPlan, vFod, 0.05), smoothstep(0.02, 0.25, dot(n, uSol)) * uBlokEgen)'};
         gl_FragColor = vec4(blokLys(n, vRel, V, sk, farve), 1.0);
         ${slut}
       }`,
@@ -345,6 +423,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     mesh.count = 0;
     mesh.frustumCulled = false;
     mesh.geometry.setAttribute('aInfo', new THREE.InstancedBufferAttribute(new Float32Array(maks * 3), 3));
+    mesh.geometry.setAttribute('aPlan', new THREE.InstancedBufferAttribute(new Float32Array(maks * 3), 3)); // (også skyggens)
     gruppe.add(mesh);
     const skygge = new THREE.InstancedMesh(g, skyggeMat, maks);
     skygge.count = 0;
@@ -431,6 +510,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         net[k].mesh.setMatrixAt(tæller[k], M);
         // Lysstyrken og farvetonen pr. blok (de fleste tæt på den første farve, nogle få trukket mod den anden)
         const tone = Math.pow(rt(), 2.2);
+        net[k].mesh.geometry.attributes.aPlan.array.set([jord, hx, -hy], tæller[k] * 3); // (nord er -z)
         net[k].mesh.geometry.attributes.aInfo.array.set([B.lys * (0.9 + 0.2 * rr()) * (0.94 + 0.12 * rt()) * (titan ? 1 - 0.25 * tone : 1), sænk + ekstra / højde, titan ? 0 : tone], tæller[k] * 3);
         tæller[k]++;
         lagtHer++;
@@ -448,6 +528,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       mesh.count = skygge.count = tæller[k];
       mesh.instanceMatrix.needsUpdate = true;
       mesh.geometry.attributes.aInfo.needsUpdate = true;
+      mesh.geometry.attributes.aPlan.needsUpdate = true;
       lagt += tæller[k];
     }
     pletter.count = pletN;
@@ -456,43 +537,47 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   }
 
   // Skyggekortet: et ortografisk kamera langs Solen (Titan: lige oppefra) om kameraet, regnet igen, når Solen eller
-  // kameraet har flyttet sig.
+  // kameraet har flyttet sig. Begge felter har samme retninger, og midten (kameraet) flyttes i hele pixel, så pixlerne
+  // ligger samme sted, når man går rundt.
   // Solen: højst SOL_SKRIDT rad ad gangen (Måner · Skyggerne hopper, 14. december 2026). Før 0,002 rad: Med ▶ på Europa
-  // blev kortet regnet ca. 5 gange i sekundet, og hver gang lå kortets pixel (2,8-5,7 cm) i en ny vinkel, så alle
-  // blokkenes skyggekanter sprang op til en pixel i tilfældige retninger (jeres fund på RTX 4060: "bevæger sig lidt frem
-  // og tilbage ... 3-4 gange i sekundet"). Med 0,0002 rad flytter kortets pixel sig højst ca. 1 cm (58 m ude) pr. gang,
-  // og kanterne glider. Det koster at tegne blokkenes dybde, mens dagen går: ca. 50 gange i sekundet på Europa med ▶,
-  // i hvert billede på Enceladus (Tablet har ingen blokke).
+  // blev kortet regnet ca. 5 gange i sekundet, og hver gang lå kortets pixel i en ny vinkel, så alle blokkenes
+  // skyggekanter sprang op til en pixel i tilfældige retninger (jeres fund på RTX 4060: "bevæger sig lidt frem og
+  // tilbage ... 3-4 gange i sekundet"). Med 0,0002 rad flytter kortets pixel sig højst ca. 1 cm (58 m ude) pr. gang. Det
+  // koster at tegne blokkenes dybde, mens dagen går: ca. 50 gange i sekundet på Europa med ▶, i hvert billede på
+  // Enceladus (Tablet har ingen blokke). Hver gang drejes kortets pixel en anelse, så trappen langs en skrå kant glider
+  // langs kanten. Det er det nære felt og de bløde opslag, der gør trappen så lille, at det ikke ses (Måner · Skyggerne
+  // glider jævnt, 14. december 2026: med ét felt på 5,7 cm pr. pixel og ét opslag blinkede kanterne og de små stens
+  // skygger, mens dagen gik).
   const SOL_SKRIDT = 0.0002;
   let gange = 0; // (til tests: hvor mange gange kortet er regnet)
   const regnetSol = new THREE.Vector3();
   const regnetMidt = new THREE.Vector3(1e9, 0, 0);
-  const L = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), V = new THREE.Matrix4(), P = new THREE.Matrix4(), flyt = new THREE.Matrix4();
+  const L = new THREE.Vector3();
   const OP = new THREE.Vector3(0, 1, 0), midtNu = new THREE.Vector3();
-  const BOKS = titan ? 22 : 58; // m: halv bredde
+  const FELTER = [[BOKS, 0], [NÆR, STR]]; // (halv bredde i m og feltets x i kortet)
   function opdater(sol, kamM) {
     if (!lagt) return;
     L.copy(titan ? OP : sol);
     if (L.y < 0.005) { uniforms.uBlokke.value = 0; return; }
     midtNu.set(kamM.x * 1000, 0, kamM.z * 1000);
-    if (regnetSol.angleTo(L) < SOL_SKRIDT && regnetMidt.distanceTo(midtNu) < 8 && regnetSol.lengthSq() > 0) return;
+    if (regnetSol.angleTo(L) < SOL_SKRIDT && regnetMidt.distanceTo(midtNu) < 2 && regnetSol.lengthSq() > 0) return;
     regnetSol.copy(L);
     regnetMidt.copy(midtNu);
-    x.set(0, 1, 0).cross(L);
-    if (x.lengthSq() < 1e-6) x.set(1, 0, 0);
-    x.normalize();
-    y.crossVectors(L, x);
-    // Fra m (stedets retninger) til lysets: x, y på tværs af strålen, z langs den (mod Solen)
-    V.makeBasis(x, y, L).transpose();
-    V.multiply(flyt.makeTranslation(-midtNu.x, -midtNu.y, -midtNu.z));
-    // (z i lysets retninger peger mod Solen, og et ortografisk kamera ser mod -z: det nærmeste Solen får den mindste dybde)
-    P.makeOrthographic(-BOKS, BOKS, BOKS, -BOKS, -60, 60);
-    su.uLysMat.value.multiplyMatrices(P, V);
-    uniforms.uBlokMat.value.copy(su.uLysMat.value);
+    su.uL.value.copy(L);
+    uniforms.uBlokL.value.copy(L);
     const før = renderer.getRenderTarget();
     renderer.setRenderTarget(mål);
     renderer.clear(false, true, false);
-    renderer.render(skyggeScene, skyggeKamera);
+    FELTER.forEach(([b, x0], i) => {
+      // Midten: kameraet, rundet til hele pixel i feltet (så pixlerne står samme sted på jorden, når man går)
+      const px = (2 * b) / STR;
+      uniforms.uBlokFelt.value[i].set(Math.round(midtNu.x / px) * px, Math.round(midtNu.z / px) * px, 1 / b, 0);
+      su.uFelt.value.copy(uniforms.uBlokFelt.value[i]);
+      mål.viewport.set(x0, 0, STR, STR);
+      renderer.setRenderTarget(mål);
+      renderer.render(skyggeScene, skyggeKamera);
+    });
+    mål.viewport.set(0, 0, 2 * STR, STR);
     renderer.setRenderTarget(før);
     uniforms.uBlokke.value = titan ? 0.75 : 1;
     gange++;

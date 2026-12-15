@@ -360,7 +360,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     ao *= mix(1.0, dAO, 0.5);
     #endif
     #ifdef BLOKKE
-    sk *= blokSkygge(vRel, 0.00002); // (blokkenes skygger på isen)
+    sk *= blokSkygge(vRel, 0.01); // (blokkenes skygger på isen, 1 cm bias)
     #endif
     n = normalize(mix(n, nKlode, tilKlode));
     sk = mix(sk, 1.0, tilKlode);
@@ -419,7 +419,8 @@ const blokHoved = (sne, solTan) => /* glsl */ `
   uniform vec4 uJup;
   uniform vec3 uJupFarve;
   uniform float uIs, uOmkring;
-  uniform vec2 uSted;`;
+  uniform vec2 uSted;
+  uniform float uH0;`;
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));

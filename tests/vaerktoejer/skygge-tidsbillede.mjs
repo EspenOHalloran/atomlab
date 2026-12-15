@@ -19,6 +19,7 @@ const B = 960, H = 600;
 const b = await chromium.launch({ args: ARGS });
 const p = await (await b.newContext({ viewport: { width: B, height: H } })).newPage();
 await p.addInitScript((g) => localStorage.setItem('atomlabGrafik', g), process.env.GRAFIK ?? 'normal');
+if (process.env.PUNKTER) await p.addInitScript((pk) => { globalThis.PUNKTER = pk; }, process.env.PUNKTER.split(';').map((x) => x.split(',').map(Number)));
 p.setDefaultTimeout(900000);
 p.on('pageerror', (e) => console.log('pageerror:', e.message));
 await p.goto(`${ADRESSE}/?test#solsystem`);
@@ -35,7 +36,7 @@ await vent(() => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f
 await p.evaluate(([k, ko, v, z]) => { const f = atomlabTest.solsystem.fænomen(); f.klokke(k); f.kig(ko, v, z); }, [KLOKKE, KOMPAS, VINKEL, Number(process.env.ZOOM ?? 1)]);
 await vent(() => !atomlabTest.solsystem.fænomen().land().regner);
 await p.waitForTimeout(1500);
-const ud = await p.evaluate(({ dk, N, rækker, hvilke, gem }) => new Promise(async (ok) => {
+const ud = await p.evaluate(({ dk, N, rækker, hvilke, gem, hz }) => new Promise(async (ok) => {
   const { verden } = await import('/js/scene3d.js');
   const t = atomlabTest.solsystem.fænomen();
   const r = verden.renderer, gl = r.getContext();
@@ -44,17 +45,19 @@ const ud = await p.evaluate(({ dk, N, rækker, hvilke, gem }) => new Promise(asy
   r.render = (sc, ka) => { if (sc === verden.scene) kam = ka; org(sc, ka); };
   const mats = [];
   verden.scene.traverse((o) => { const u = o.material?.uniforms; if (u?.uSkygger || u?.uBlokke) mats.push(u); });
-  // hvilke: 'alle', 'land' (kun landskabets skygger) eller 'blok' (kun blokkenes) eller 'ingen'
+  // hvilke: 'alle', 'land' (kun landskabets skygger), 'blok' (kun blokkenes), 'jord' (blokkenes skygger på jorden, ikke
+  // på stenene selv), 'sten' (kun stenenes skygger på sig selv og hinanden), 'ingen' og 'jordBase' (grundbilledet til 'sten')
   const tegn = (hvilke) => {
-    const gemt = mats.map((u) => [u.uSkygger?.value, u.uBlokke?.value]);
+    const gemt = mats.map((u) => [u.uSkygger?.value, u.uBlokke?.value, u.uBlokEgen?.value]);
     for (const u of mats) {
-      if (u.uSkygger && (hvilke === 'ingen' || hvilke === 'blok')) u.uSkygger.value = 0;
+      if (u.uSkygger && hvilke !== 'alle' && hvilke !== 'land') u.uSkygger.value = 0;
       if (u.uBlokke && (hvilke === 'ingen' || hvilke === 'land')) u.uBlokke.value = 0;
+      if (u.uBlokEgen && (hvilke === 'jord' || hvilke === 'jordBase')) u.uBlokEgen.value = 0;
     }
     const tm = r.getRenderTarget();
     r.setRenderTarget(null);
     org(verden.scene, kam);
-    mats.forEach((u, i) => { if (u.uSkygger) u.uSkygger.value = gemt[i][0]; if (u.uBlokke) u.uBlokke.value = gemt[i][1]; });
+    mats.forEach((u, i) => { if (u.uSkygger) u.uSkygger.value = gemt[i][0]; if (u.uBlokke) u.uBlokke.value = gemt[i][1]; if (u.uBlokEgen) u.uBlokEgen.value = gemt[i][2]; });
     const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
     const px = new Uint8Array(w * h * 4);
     gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
@@ -64,12 +67,15 @@ const ud = await p.evaluate(({ dk, N, rækker, hvilke, gem }) => new Promise(asy
     return { L, w, h };
   };
   const tid = rækker.map(() => []);
+  let før = null, ret = null, da = null;
+  const tæl = { ind: 0, ud: 0, vend: 0, størst: 0 };
+  const vindue = Math.round(0.4 * (hz || 60));
   const log = [];
   const hele = [];
   let n = 0;
   const trin = () => {
     if (n > 0 && kam) {
-      const A = tegn(hvilke), C = tegn('ingen');
+      const A = tegn(hvilke), C = tegn(hvilke === 'sten' ? 'jordBase' : 'ingen');
       const { w, h } = A;
       const S = new Uint8Array(w * h); // skyggen 0-255 (255: helt i skygge), billedet med nord op
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -77,15 +83,31 @@ const ud = await p.evaluate(({ dk, N, rækker, hvilke, gem }) => new Promise(asy
         S[y * w + x] = c > 20 ? Math.round(255 * Math.max(0, Math.min(1, 1 - A.L[j] / c))) : 0;
       }
       rækker.forEach((y, i) => tid[i].push(Array.from(S.subarray(y * w, y * w + w))));
+      // Pixel, der går mindst 15 % i skygge (ind) eller ud af den på ét billede, og dem, der vender inden for 0,4 s
+      if (før) {
+        ret ??= new Int8Array(S.length); da ??= new Int32Array(S.length);
+        let i1 = 0, u1 = 0, v1 = 0;
+        for (let j = 0; j < S.length; j++) {
+          const d = S[j] - før[j];
+          if (Math.abs(d) < 38) continue;
+          const sg = d > 0 ? 1 : -1;
+          if (sg > 0) i1++; else u1++;
+          if (ret[j] && ret[j] !== sg && n - da[j] <= vindue) v1++;
+          ret[j] = sg; da[j] = n;
+        }
+        tæl.ind += i1; tæl.ud += u1; tæl.vend += v1; tæl.størst = Math.max(tæl.størst, i1 + u1);
+      }
+      før = S;
       const l = t.land();
-      log.push([n, l.glid?.lag.map((x) => `${x.ny}${x.gl}:${x.f.toFixed(2)}`).join(' '), l.glid?.skift.map((x) => x.toFixed(3)).join(' '), l.blokke?.gange]);
+      const pk = (globalThis.PUNKTER ?? []).map(([x, y]) => S[y * w + x]).join(',');
+      log.push([n, pk, l.glid?.lag.map((x) => `${x.ny}${x.gl}:${x.f.toFixed(2)}`).join(' '), l.glid?.skift.map((x) => x.toFixed(3)).join(' '), l.blokke?.gange]);
       if (n === 1 || n === N || gem.includes(n)) hele.push({ n, w, h, S: Array.from(S), A: Array.from(A.L) });
     }
     const l = t.land();
-    if (n++ < N) { t.klokke(l.klokke + dk); requestAnimationFrame(trin); } else { r.render = org; ok({ tid, hele, log, glid: l.glid?.periode }); }
+    if (n++ < N) { t.klokke(l.klokke + dk); requestAnimationFrame(trin); } else { r.render = org; ok({ tid, hele, log, tæl, glid: l.glid?.periode }); }
   };
   requestAnimationFrame(trin);
-}), { dk: HZ ? 24 / DAG_TID / HZ : 0, N, rækker: RÆKKER, gem: (process.env.GEM ?? '').split(',').filter(Boolean).map(Number), hvilke: process.env.HVILKE ?? 'alle' });
+}), { hz: HZ, dk: HZ ? 24 / DAG_TID / HZ : 0, N, rækker: RÆKKER, gem: (process.env.GEM ?? '').split(',').filter(Boolean).map(Number), hvilke: process.env.HVILKE ?? 'alle' });
 // PNG uden pakker: gråtoner, ukomprimeret zlib (deflate "stored")
 import zlib from 'node:zlib';
 function png(w, h, g) {
@@ -104,4 +126,5 @@ for (const x of ud.hele) {
 }
 for (const x of ud.log) console.log(x.join(' | '));
 console.log('periode', ud.glid, 'gemt i', UD);
+console.log(JSON.stringify({ HVILKE: process.env.HVILKE ?? 'alle', GRAFIK: process.env.GRAFIK ?? 'normal', ...ud.tæl }));
 await b.close();
