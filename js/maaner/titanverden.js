@@ -647,7 +647,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       kerne.opdater(kamM);
       // Stenene kun tæt på jorden (under ca. 400 m over kanten), og den bløde skygge under dem følger kameraet
       blokke.gruppe.visible = kamM.position.y < 0.4;
-      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position);
+      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position, kamera);
     },
     // Lagene af dis under faldet (0-1)
     set dislag(s) { du.uStyrke.value = s; dislag.visible = s > 0.002; },

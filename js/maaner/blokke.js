@@ -21,15 +21,15 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 
 // Pr. måne: antal (Normal, Høj), hvor langt ud (m), diametre (m, mindst og størst), hvor stejl fordelingen er (flere små
 // end store: antal større end d ∝ d^-hæld), hvor flade (højde/bredde), slags form (se lavForm), farven (lineær), den
-// anden farve, som nogle blokke trækker mod (farve2), og hvor lyse. fin: fra den diameter (m) får blokken den fine form
-// (320 trekanter i stedet for 80). kontakt: hvor mørk stenen og jorden er, hvor de mødes (0-1). tekstur: hvor meget af
+// anden farve, som nogle blokke trækker mod (farve2), og hvor lyse (formens opløsning vælges efter størrelsen på skærmen,
+// se NIVEAUER i lavBlokke). kontakt: hvor mørk stenen og jorden er, hvor de mødes (0-1). tekstur: hvor meget af
 // flisens kroge der lægges på (Titans flise er sand og småsten, så kun lidt på stenene, de er lysere end sandet).
 // Europa: nogle blokke lidt grå og brunlige som isen i Galileos billede i naturlige farver, andre friske og blålige.
 // Enceladus: sne og is, kun lidt forskel. Titan: kun lysstyrken (stenens farve er jordens, BLOK_LYS_TITAN).
 export const BLOKKE = {
-  europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', fin: 0.45, farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1 },
-  enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', fin: 0.45, farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8 },
-  titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', fin: 0.1, farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35 },
+  europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1 },
+  enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8 },
+  titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35 },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -79,32 +79,62 @@ function bølger(r, antal, f) {
     f: f * (1 + k * 0.8) * (0.8 + 0.4 * r()), p: r() * 6.283, a: 1 / (1 + k),
   }));
   const sum = b.reduce((s, x) => s + x.a, 0);
-  return (v) => b.reduce((s, x) => s + x.a * Math.sin(x.f * v.dot(x.n) + x.p), 0) / sum;
+  // (som tal, ikke vektorer: formerne regner den mange tusind gange)
+  const t = b.flatMap((x) => [x.n.x * x.f, x.n.y * x.f, x.n.z * x.f, x.p, x.a / sum]);
+  return (v) => {
+    let s = 0;
+    for (let i = 0; i < t.length; i += 5) s += t[i + 4] * Math.sin(t[i] * v.x + t[i + 1] * v.y + t[i + 2] * v.z + t[i + 3]);
+    return s;
+  };
 }
 
 // Én form, ét af tre slags (Måner · Sten og blokke, 14. december 2026, jeres fund: Europas blokke lignede slebne
 // ædelsten, Enceladus' sten var for ens, og Titans gerne mere forskellige):
 //   'kantet' (Europa): knust is. Buler først, så skåret af 6-9 planer (nogle dybe, så der kommer flager og skæve
-//     klodser), lidt ruhed på fladerne, og kanterne lidt slidte (normalen er 20 % glat).
-//   'rund' (Enceladus): is under sne. Nogle er bulede klumper, de fleste kantede blokke med sneen lagt over (4-7 snit,
-//     kanterne runde, 85 % glat skygning), nogle aflange.
-//   'sten' (Titan): rundede småsten, nogle med et par flade sider (slebet af floden), glat skygning.
-// fin: icosaederets underdeling (1 = 80 trekanter, 2 = 320). Højden er 1, bunden i 0. Giver også aGlat (den glatte
-// normal, til detaljen fra tre sider, så mønstret ikke springer fra flade til flade) og aFlade (lidt lysere eller mørkere
-// pr. flade, kun de kantede).
-function lavForm(r, type, fin) {
-  const g = new THREE.IcosahedronGeometry(1, fin);
-  const p = g.attributes.position;
+//     klodser), lidt ruhed på fladerne. Kanterne er slidte (runde over 7-16 % af stenens radius), et par brud skarpere.
+//   'rund' (Enceladus): is under sne. Nogle er bulede klumper, de fleste blokke med sneen lagt over (4-7 snit, kanterne
+//     runde over 18-30 %), nogle aflange.
+//   'sten' (Titan): rundslebne småsten (af flydende metan, som på Huygens' billede), nogle med 1-3 flade sider.
+// Rundere sten (Måner · Rundere sten, 15. december 2026, jeres fund: "stadig for kantede, både på Iris Xe og RTX"):
+// Formen er en funktion af retningen (punktet på en kugle), og snittene er bløde (smin: kanten rundes over k), så den
+// samme form kan laves i flere opløsninger (niveauerne til LOD), og normalen regnes af selve formen i hvert punkt (før:
+// 80 eller 180 trekanter, skarpe snit, der fulgte trekanternes kanter, Europa 80 % flad normal og ±7 % lys pr. flade).
+// Giver geometrier for hver underdeling i detaljer (IcosahedronGeometry: 20 · (d + 1)² trekanter), alle skaleret ens
+// (højden 1, bunden i 0, målt på den fineste), med aGlat (en glattere normal til detaljen fra tre sider) og aFlade (lidt
+// lysere eller mørkere pr. snitflade, glidende over kanten, kun de kantede).
+// Kuglens punkter og trekanter for underdelingen d (samlet til ét indeks, delt af alle formerne)
+const KUGLER = new Map();
+function kugle(d) {
+  if (KUGLER.has(d)) return KUGLER.get(d);
+  const ico = new THREE.IcosahedronGeometry(1, d), p = ico.attributes.position;
+  const nr = new Map(), idx = new Uint32Array(p.count), u = [];
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = `${x.toFixed(5)},${y.toFixed(5)},${z.toFixed(5)}`;
+    let j = nr.get(k);
+    if (j === undefined) { j = u.length; nr.set(k, j); u.push(new THREE.Vector3(x, y, z).normalize()); }
+    idx[i] = j;
+  }
+  ico.dispose();
+  const k = { idx, u };
+  KUGLER.set(d, k);
+  return k;
+}
+function smin(a, b, k) {
+  const h = Math.min(Math.max(0.5 + (0.5 * (b - a)) / k, 0), 1);
+  return b + (a - b) * h - k * h * (1 - h);
+}
+function lavForm(r, type, detaljer) {
   const kantet = type === 'kantet';
   // Hvilken slags af slagsen (Enceladus: klump, blok under sne eller aflang; Titan: rund eller med flade sider)
   const art = r();
-  let buleA, buleF, snit, snitD, ru, glat;
-  if (kantet) { buleA = 0.1; buleF = 1.6; snit = 6 + Math.floor(r() * 4); snitD = [0.45, 0.88]; ru = 0.025; glat = 0.2; }
+  let buleA, buleF, snit, snitD, ru, kS;
+  if (kantet) { buleA = 0.1; buleF = 1.6; snit = 6 + Math.floor(r() * 4); snitD = [0.45, 0.88]; ru = 0.025; kS = [0.07, 0.16]; }
   else if (type === 'rund') {
-    if (art < 0.3) { buleA = 0.2; buleF = 1.8; snit = 0; ru = 0.015; glat = 1; }
-    else { buleA = 0.08; buleF = 1.5; snit = 4 + Math.floor(r() * 4); snitD = [0.45, 0.8]; ru = 0.012; glat = 0.85; }
+    if (art < 0.3) { buleA = 0.2; buleF = 1.8; snit = 0; ru = 0.015; }
+    else { buleA = 0.08; buleF = 1.5; snit = 4 + Math.floor(r() * 4); snitD = [0.45, 0.8]; ru = 0.012; }
+    kS = [0.18, 0.3];
   } else {
-    buleA = 0.12; buleF = 1.7; snit = art < 0.5 ? 0 : 1 + Math.floor(r() * 3); snitD = [0.6, 0.85]; ru = 0.01; glat = 1;
+    buleA = 0.12; buleF = 1.7; snit = art < 0.5 ? 0 : 1 + Math.floor(r() * 3); snitD = [0.6, 0.85]; ru = 0.01; kS = [0.2, 0.32];
   }
   const bule = bølger(r, 4, buleF), ruhed = bølger(r, 5, 7);
   // (aflang: strakt lidt langs én retning før snittene)
@@ -112,59 +142,73 @@ function lavForm(r, type, fin) {
   const planer = [];
   for (let k = 0; k < snit; k++) {
     const n = new THREE.Vector3(r() * 2 - 1, (r() * 2 - 1) * (kantet ? 1 : 0.6), r() * 2 - 1).normalize();
-    planer.push([n, snitD[0] + (snitD[1] - snitD[0]) * r()]);
+    // (Europa: de to første brud er skarpere, ellers slidte; tone: lidt lysere eller mørkere snitflade)
+    const k0 = kantet && k < 2 ? 0.035 : kS[0] + (kS[1] - kS[0]) * r();
+    planer.push({ n, d: snitD[0] + (snitD[1] - snitD[0]) * r(), k: k0, tone: kantet ? (r() - 0.5) * 0.12 : 0 });
   }
-  const v = new THREE.Vector3(), u = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    u.copy(v);
-    v.multiplyScalar(1 + buleA * bule(u));
+  // Punktet for retningen u (enhedsvektor). blød: snittenes runding ganget med (til aGlat). flade: lysets faktor ud.
+  const v = new THREE.Vector3();
+  function punkt(u, ud, blød = 1, flade = null) {
+    v.copy(u).multiplyScalar(1 + buleA * bule(u));
     v.x *= stræk;
-    for (const [n, d] of planer) { const s = v.dot(n); if (s > d) v.addScaledVector(n, d - s); }
-    v.multiplyScalar(1 + ru * ruhed(u));
-    p.setXYZ(i, v.x, v.y, v.z);
-  }
-  // (den nederste del flades lidt, så den ligger på jorden)
-  for (let i = 0; i < p.count; i++) p.setY(i, Math.max(p.getY(i), -0.75));
-  // Normalerne: flad (fladerne, punkterne er ikke delte i icosaederet) og glat (middel af fladerne om hvert punkt)
-  g.computeVertexNormals();
-  const n = g.attributes.normal, sum = new Map();
-  const nøgle = (i) => `${p.getX(i).toFixed(4)},${p.getY(i).toFixed(4)},${p.getZ(i).toFixed(4)}`;
-  for (let i = 0; i < p.count; i++) {
-    const k = nøgle(i), s = sum.get(k) ?? [0, 0, 0];
-    s[0] += n.getX(i); s[1] += n.getY(i); s[2] += n.getZ(i);
-    sum.set(k, s);
-  }
-  const aGlat = new Float32Array(p.count * 3), aFlade = new Float32Array(p.count);
-  for (let i = 0; i < p.count; i++) {
-    const s = sum.get(nøgle(i)), l = Math.hypot(...s) || 1;
-    aGlat[i * 3] = s[0] / l; aGlat[i * 3 + 1] = s[1] / l; aGlat[i * 3 + 2] = s[2] / l;
-  }
-  for (let i = 0; i < p.count; i += 3) {
-    // Fladen: lidt lysere eller mørkere efter dens retning (trekanterne på det samme snit får den samme)
-    const fx = n.getX(i), fy = n.getY(i), fz = n.getZ(i);
-    const h = Math.sin(Math.round(fx * 12) * 12.9898 + Math.round(fy * 12) * 78.233 + Math.round(fz * 12) * 37.719) * 43758.5453;
-    const f = kantet ? 0.93 + 0.14 * (h - Math.floor(h)) : 1;
-    for (let j = 0; j < 3; j++) {
-      aFlade[i + j] = f;
-      const a = new THREE.Vector3(aGlat[(i + j) * 3], aGlat[(i + j) * 3 + 1], aGlat[(i + j) * 3 + 2]);
-      const nn = new THREE.Vector3(fx, fy, fz).lerp(a, glat).normalize();
-      n.setXYZ(i + j, nn.x, nn.y, nn.z);
+    let f = 1;
+    for (const { n, d, k, tone } of planer) {
+      const s = v.dot(n), s2 = smin(s, d, k * blød);
+      if (flade) f *= 1 + tone * Math.min(Math.max((s - d + k) / (2 * k), 0), 1);
+      v.addScaledVector(n, s2 - s);
     }
+    v.multiplyScalar(1 + ru * ruhed(u));
+    // (den nederste del flades lidt, så den ligger på jorden)
+    v.y = -smin(-v.y, 0.75, 0.08 * blød);
+    if (flade) flade.f = f;
+    return ud.copy(v);
   }
-  g.setAttribute('aGlat', new THREE.BufferAttribute(aGlat, 3));
-  g.setAttribute('aFlade', new THREE.BufferAttribute(aFlade, 1));
-  g.computeBoundingBox();
-  const bb = g.boundingBox;
-  g.translate(0, -bb.min.y, 0); // (bunden i 0)
-  const hø = bb.max.y - bb.min.y;
-  g.scale(1, 1 / hø, 1); // (normalen rettes af three.js, aGlat her: en normal skaleres med det omvendte)
-  for (let i = 0; i < p.count; i++) {
-    const x = aGlat[i * 3], y = aGlat[i * 3 + 1] * hø, z = aGlat[i * 3 + 2], l = Math.hypot(x, y, z) || 1;
-    aGlat[i * 3] = x / l; aGlat[i * 3 + 1] = y / l; aGlat[i * 3 + 2] = z / l;
+  // Normalen af formen i u (et lille skridt hver vej på tværs af retningen fra punktet p0)
+  const t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), e = new THREE.Vector3();
+  const E = 1e-3;
+  function normal(u, p0, ud, blød) {
+    t1.set(Math.abs(u.y) < 0.9 ? 0 : 1, Math.abs(u.y) < 0.9 ? 1 : 0, 0).cross(u).normalize();
+    t2.crossVectors(u, t1);
+    punkt(e.copy(u).addScaledVector(t1, E).normalize(), a, blød).sub(p0);
+    punkt(e.copy(u).addScaledVector(t2, E).normalize(), b, blød).sub(p0);
+    ud.crossVectors(a, b).normalize();
+    if (ud.dot(p0) < 0) ud.negate();
+    return ud;
   }
-  g.computeBoundingSphere();
-  return g;
+  // Hver opløsning: icosaederets punkter samlet (et indeks, så hvert punkt regnes én gang og deles af trekanterne)
+  const geos = detaljer.map((dt) => {
+    const { idx, u } = kugle(dt);
+    const pos = new Float32Array(u.length * 3), nor = new Float32Array(u.length * 3), glat = new Float32Array(u.length * 3), fl = new Float32Array(u.length);
+    const p0 = new THREE.Vector3(), p3 = new THREE.Vector3(), q = new THREE.Vector3(), fo = { f: 1 };
+    u.forEach((uu, i) => {
+      punkt(uu, p0, 1, fo).toArray(pos, i * 3);
+      fl[i] = fo.f;
+      normal(uu, p0, q, 1).toArray(nor, i * 3);
+      normal(uu, punkt(uu, p3, 3), q, 3).toArray(glat, i * 3);
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('aGlat', new THREE.BufferAttribute(glat, 3));
+    g.setAttribute('aFlade', new THREE.BufferAttribute(fl, 1));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    return g;
+  });
+  // Alle skaleret som den fineste (ellers hoppede højden lidt, når en sten skifter niveau)
+  const fin = geos.at(-1);
+  fin.computeBoundingBox();
+  const bb = fin.boundingBox, hø = bb.max.y - bb.min.y, y0 = bb.min.y;
+  for (const g of geos) {
+    g.translate(0, -y0, 0); // (bunden i 0)
+    g.scale(1, 1 / hø, 1); // (normalen rettes af three.js, aGlat her: en normal skaleres med det omvendte)
+    const gl = g.attributes.aGlat.array;
+    for (let i = 0; i < gl.length; i += 3) {
+      const x = gl[i], y = gl[i + 1] * hø, z = gl[i + 2], l = Math.hypot(x, y, z) || 1;
+      gl[i] = x / l; gl[i + 1] = y / l; gl[i + 2] = z / l;
+    }
+    g.computeBoundingSphere();
+  }
+  return geos;
 }
 
 // Skyggekortet ligger på jorden (Måner · Skyggerne glider jævnt, 14. december 2026): Hvert punkt på blokken følges langs
@@ -332,10 +376,15 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
   const titan = m === 'titan';
   const r = frø(m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303);
-  // Former: fire fine (320 trekanter) til de store blokke og fire grove (80) til de mange små (Titan: alle grove, de er
-  // højst 15 cm). Hver blok strækkes, gøres flad og drejes for sig, så ingen to er ens.
-  const VARIANTER = 8, FINE = 4;
-  const former = Array.from({ length: VARIANTER }, (_, k) => lavForm(r, B.form, k < FINE && !titan ? 2 : 1));
+  // Former: otte pr. måne, hver i flere opløsninger (NIVEAUER, LOD: Måner · Rundere sten, 15. december 2026). Hver blok
+  // strækkes, gøres flad og drejes for sig, så ingen to er ens, og får det niveau, der passer til, hvor stor den er på
+  // skærmen (fordel): Trekanternes kanter på omridset højst ca. KANT_PX skærmpixel (omkredsen π · P er ca. 5 · (d + 1)
+  // kanter, så niveauet med underdelingen d holder til P = 5 · KANT_PX · (d + 1) / π pixel). Høj har et ekstra, finere.
+  const VARIANTER = 8;
+  const NIVEAUER = T.n ? [1, 3, 7, 13, 19] : [1, 3, 7, 12];
+  const KANT_PX = T.n ? 6 : 8;
+  const NIV_PX = NIVEAUER.map((d, i) => (i === NIVEAUER.length - 1 ? Infinity : (5 * KANT_PX * (d + 1)) / Math.PI));
+  const former = Array.from({ length: VARIANTER }, () => lavForm(r, B.form, NIVEAUER));
   const maks = TEST_HURTIG ? 120 : B.antal[T.n];
   // Skyggekortet fra Solen (dybden af blokkene), lineært filtreret med sammenligning (PCF). To felter side om side: det
   // store og det nære (se blokSkyggeGlsl), hvert STR × STR. Dybden i 16 bit (1,8 mm over de 120 m), så hukommelsen er
@@ -442,25 +491,29 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       }`,
   });
   mat.extensions = { derivatives: true };
-  const net = former.map((g) => {
-    const mesh = new THREE.InstancedMesh(g, mat, maks);
+  // (hvert net har plads til lidt flere end en ottendedel af blokkene: formen vælges tilfældigt)
+  const plads = Math.ceil((maks / VARIANTER) * 1.6) + 20;
+  const net = former.flatMap((geos, k) => geos.map((g, niv) => {
+    const mesh = new THREE.InstancedMesh(g, mat, plads);
     mesh.count = 0;
+    mesh.visible = false;
     mesh.frustumCulled = false;
-    mesh.geometry.setAttribute('aInfo', new THREE.InstancedBufferAttribute(new Float32Array(maks * 3), 3));
-    mesh.geometry.setAttribute('aPlan', new THREE.InstancedBufferAttribute(new Float32Array(maks * 3), 3)); // (også skyggens)
+    mesh.geometry.setAttribute('aInfo', new THREE.InstancedBufferAttribute(new Float32Array(plads * 3), 3));
+    mesh.geometry.setAttribute('aPlan', new THREE.InstancedBufferAttribute(new Float32Array(plads * 3), 3)); // (også skyggens)
     gruppe.add(mesh);
-    const skygge = new THREE.InstancedMesh(g, skyggeMat, maks);
+    const skygge = new THREE.InstancedMesh(g, skyggeMat, plads);
     skygge.count = 0;
     skygge.frustumCulled = false;
     skygge.instanceMatrix = mesh.instanceMatrix; // (de samme pladser)
     skyggeScene.add(skygge);
-    const sten = new THREE.InstancedMesh(g, skyggeStenMat, maks);
+    const sten = new THREE.InstancedMesh(g, skyggeStenMat, plads);
     sten.count = 0;
     sten.frustumCulled = false;
     sten.instanceMatrix = mesh.instanceMatrix;
     stenScene.add(sten);
-    return { mesh, skygge, sten };
-  });
+    return { mesh, skygge, sten, k, niv, tri: g.index.count / 3 };
+  }));
+  const netFor = (k, niv) => net[k * NIVEAUER.length + niv];
   // Pletterne under stenene (én flad firkant pr. sten, ganget på jorden: ingen ekstra lys, kun lidt mørkere)
   const pletMat = new THREE.ShaderMaterial({
     uniforms: { uPlet: { value: B.kontakt * 0.7 } }, vertexShader: PLET_VERTEX, fragmentShader: PLET_FRAGMENT,
@@ -487,6 +540,52 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   // højdekort og data (kernens hentet.h0 og lagData[0]), h0: højden under kameraet (uH0).
   const midt = new THREE.Vector2();
   let lagt = 0;
+  // Alle blokke (matricen, aPlan, aInfo, formen, niveauet nu, største mål i m og midten), fordelt på nettene i fordel
+  const alle = { M: new Float32Array(maks * 16), plan: new Float32Array(maks * 3), info: new Float32Array(maks * 3), k: new Uint8Array(maks), niv: new Int8Array(maks), str: new Float32Array(maks), c: new Float32Array(maks * 3) };
+  // Fordel blokkene på niveauerne efter deres størrelse på skærmen (P pixel: største mål / afstand · pixel pr. radian).
+  // kam: { x, y, z } i m og pxRad (skærmens højde i pixel / (2 · tan(fov / 2)) · zoom), null: fra stedets midte, 1.000
+  // pixel pr. radian. Et niveau ned (grovere) først, når den er 20 % under grænsen, så den ikke skifter frem og tilbage.
+  // Giver true, hvis en blok har skiftet niveau (så regnes skyggekortet igen med de nye net).
+  const brug = new Int32Array(VARIANTER * NIVEAUER.length);
+  function fordel(kam) {
+    const cx = kam?.x ?? 0, cy = kam?.y ?? 1.7, cz = kam?.z ?? 0, pr = kam?.pxRad ?? 1000;
+    // (uden for billedet, med lidt margen: som uden kikkerten, ellers fik alle blokke fine net med kikkerten ×6)
+    const ret = kam?.ret, kegle = kam?.kegle ?? Math.PI, prUd = pr / (kam?.zoom ?? 1);
+    let skift = false;
+    brug.fill(0);
+    const nivFør = [];
+    for (let i = 0; i < lagt; i++) {
+      const dx = alle.c[i * 3] - cx, dy = alle.c[i * 3 + 1] - cy, dz = alle.c[i * 3 + 2] - cz;
+      const af = Math.max(Math.hypot(dx, dy, dz), 0.3), vinkel = alle.str[i] / af;
+      const inde = !ret || Math.acos(Math.min(Math.max((dx * ret.x + dy * ret.y + dz * ret.z) / af, -1), 1)) < kegle + vinkel;
+      const P = vinkel * (inde ? pr : prUd);
+      let op = 0;
+      while (P > NIV_PX[op]) op++;
+      let ned = 0;
+      while (P * 1.2 > NIV_PX[ned]) ned++;
+      const før = alle.niv[i];
+      const niv = før < 0 ? op : op > før ? op : ned < før ? ned : før;
+      if (niv !== før) skift = true;
+      nivFør.push(niv);
+    }
+    if (!skift && kam) return false;
+    for (let i = 0; i < lagt; i++) {
+      const niv = nivFør[i], ni = alle.k[i] * NIVEAUER.length + niv, { mesh } = net[ni], j = brug[ni]++;
+      alle.niv[i] = niv;
+      mesh.instanceMatrix.array.set(alle.M.subarray(i * 16, i * 16 + 16), j * 16);
+      mesh.geometry.attributes.aPlan.array.set(alle.plan.subarray(i * 3, i * 3 + 3), j * 3);
+      mesh.geometry.attributes.aInfo.array.set(alle.info.subarray(i * 3, i * 3 + 3), j * 3);
+    }
+    for (const [ni, { mesh, skygge, sten }] of net.entries()) {
+      mesh.count = skygge.count = sten.count = brug[ni];
+      mesh.visible = skygge.visible = sten.visible = brug[ni] > 0;
+      if (!brug[ni]) continue;
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.geometry.attributes.aInfo.needsUpdate = true;
+      mesh.geometry.attributes.aPlan.needsUpdate = true;
+    }
+    return true;
+  }
   function læg(img, Ldata, steder, h0) {
     if (!img || !Ldata) return;
     const højdeVed = højdeTabel(img, Ldata);
@@ -495,6 +594,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), pos = new THREE.Vector3();
     const qp = new THREE.Quaternion(), drejJ = new THREE.Quaternion(), vip = new THREE.Quaternion(), akse = new THREE.Vector3();
     let pletN = 0;
+    lagt = 0;
     const op = new THREE.Vector3(0, 1, 0), nn = new THREE.Vector3(), drej = new THREE.Quaternion();
     const tæller = new Array(VARIANTER).fill(0);
     const rr = frø(m === 'europa' ? 7 : m === 'enceladus' ? 8 : 9);
@@ -536,15 +636,21 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         pos.set(de, jord - højde * sænk - ekstra, -dn);
         s.set(bred, højde, dyb);
         M.compose(pos, q, s);
-        // (de store får de fine former, de små de grove)
-        const k = (d > B.fin ? 0 : FINE) + Math.floor(rr() * FINE);
-        if (tæller[k] >= maks) continue;
-        net[k].mesh.setMatrixAt(tæller[k], M);
+        // (formen; niveauet vælges efter størrelsen på skærmen i fordel)
+        const k = Math.floor(rr() * VARIANTER);
+        if (tæller[k] >= plads || lagt >= maks) continue;
+        const i = lagt;
+        M.toArray(alle.M, i * 16);
         // Lysstyrken og farvetonen pr. blok (de fleste tæt på den første farve, nogle få trukket mod den anden)
         const tone = Math.pow(rt(), 2.2);
-        net[k].mesh.geometry.attributes.aPlan.array.set([jord, hx, -hy], tæller[k] * 3); // (nord er -z)
-        net[k].mesh.geometry.attributes.aInfo.array.set([B.lys * (0.9 + 0.2 * rr()) * (0.94 + 0.12 * rt()) * (titan ? 1 - 0.25 * tone : 1), sænk + ekstra / højde, titan ? 0 : tone], tæller[k] * 3);
+        alle.plan.set([jord, hx, -hy], i * 3); // (nord er -z)
+        alle.info.set([B.lys * (0.9 + 0.2 * rr()) * (0.94 + 0.12 * rt()) * (titan ? 1 - 0.25 * tone : 1), sænk + ekstra / højde, titan ? 0 : tone], i * 3);
+        alle.k[i] = k;
+        alle.niv[i] = -1;
+        alle.str[i] = Math.max(bred, dyb, højde);
+        alle.c.set([de, jord + højde * (0.5 - sænk), -dn], i * 3);
         tæller[k]++;
+        lagt++;
         lagtHer++;
         // Pletten under den: lagt fladt på jorden (helt som jorden hælder), lidt større end blokken
         drejJ.setFromUnitVectors(op, nn);
@@ -555,14 +661,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         pletter.setMatrixAt(pletN++, M);
       }
     }
-    lagt = 0;
-    for (const [k, { mesh, skygge }] of net.entries()) {
-      mesh.count = skygge.count = net[k].sten.count = tæller[k];
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.geometry.attributes.aInfo.needsUpdate = true;
-      mesh.geometry.attributes.aPlan.needsUpdate = true;
-      lagt += tæller[k];
-    }
+    fordel(null);
     pletter.count = pletN;
     pletter.instanceMatrix.needsUpdate = true;
     regnetSol.set(0, 0, 0); // (skyggekortet regnes forfra)
@@ -588,8 +687,26 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const OP = new THREE.Vector3(0, 1, 0), midtNu = new THREE.Vector3();
   const FELTER = [[BOKS, 0], [NÆR, STR]];
   const stX = new THREE.Vector3(), stY = new THREE.Vector3(), stV = new THREE.Matrix4(), stP = new THREE.Matrix4(), stFlyt = new THREE.Matrix4(); // (halv bredde i m og feltets x i kortet)
-  function opdater(sol, kamM) {
+  // LOD (Måner · Rundere sten): blokkene fordeles igen, når kameraet har flyttet sig over 0,3 m, eller kikkerten eller
+  // skærmen er ændret (kam: kameraet med fov og zoom). Har en blok skiftet niveau, regnes skyggekortet med de nye net.
+  const lodSidst = new THREE.Vector3(1e9, 0, 0), lodNu = new THREE.Vector3(), lodRet = new THREE.Vector3(), retNu = new THREE.Vector3();
+  let lodPx = 0;
+  function opdater(sol, kamM, kam = null) {
     if (!lagt) return;
+    if (kam) {
+      const pxRad = (renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(kam.fov ?? 50) / 2))) * (kam.zoom ?? 1);
+      lodNu.copy(kamM).multiplyScalar(1000);
+      kam.getWorldDirection(retNu);
+      // (synsfeltets halve diagonal plus 6°; med kikkerten fordeles de også igen, når blikket har drejet over en tredjedel af den)
+      const zoom = kam.zoom ?? 1, tanH = Math.tan(THREE.MathUtils.degToRad(kam.fov ?? 50) / 2) / zoom;
+      const kegle = Math.atan(tanH * Math.hypot(1, kam.aspect ?? 1.6)) + 0.1;
+      if (lodNu.distanceTo(lodSidst) > 0.3 || Math.abs(pxRad - lodPx) > 0.02 * lodPx || (zoom > 1.05 && retNu.angleTo(lodRet) > kegle / 3)) {
+        lodSidst.copy(lodNu);
+        lodRet.copy(retNu);
+        lodPx = pxRad;
+        if (fordel({ x: lodNu.x, y: lodNu.y, z: lodNu.z, pxRad, ret: retNu, kegle, zoom })) regnetSol.set(0, 0, 0);
+      }
+    }
     L.copy(titan ? OP : sol);
     if (L.y < 0.005) { uniforms.uBlokke.value = 0; return; }
     midtNu.set(kamM.x * 1000, 0, kamM.z * 1000);
@@ -630,12 +747,25 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     gange++;
   }
 
+  // (til tests: den blok, der fylder mest på skærmen: afstand i m, største mål, niveau og pixel)
+  function nærmest() {
+    let bedst = null;
+    for (let i = 0; i < lagt; i++) {
+      const d = Math.hypot(alle.c[i * 3] - lodSidst.x, alle.c[i * 3 + 1] - lodSidst.y, alle.c[i * 3 + 2] - lodSidst.z), P = (alle.str[i] / Math.max(d, 0.3)) * lodPx;
+      if (!bedst || P > bedst.px) {
+        const dx = alle.c[i * 3] - lodSidst.x, dy = alle.c[i * 3 + 1] - lodSidst.y, dz = alle.c[i * 3 + 2] - lodSidst.z;
+        // (kompas: 0 mod nord, 90 mod øst; vinkel: op over vandret, i grader)
+        bedst = { afstand: +d.toFixed(2), str: +alle.str[i].toFixed(2), niv: alle.niv[i], px: Math.round(P), kompas: +(((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360).toFixed(1), vinkel: +((Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI).toFixed(1) };
+      }
+    }
+    return bedst;
+  }
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
-    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: net.filter(({ mesh }) => mesh.count > 0).length, pletter: pletter.count, trekanter: net.reduce((t, { mesh }) => t + mesh.count * mesh.geometry.attributes.position.count / 3, 0) }),
-    frigiv() { lagt = 0; uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; },
+    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
+    frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; },
     stop() {
-      for (const g of former) g.dispose();
+      for (const geos of former) for (const g of geos) g.dispose();
       pletGeo.dispose();
       pletMat.dispose();
       mat.dispose();

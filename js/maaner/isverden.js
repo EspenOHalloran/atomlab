@@ -849,7 +849,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       kerne.opdater(kamM);
       // Blokkene kun tæt på jorden (under ca. 400 m), og deres skyggekort følger Solen og kameraet
       blokke.gruppe.visible = kamM.position.y < 0.4;
-      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position);
+      if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position, kamera);
     },
     // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og planetens retning og lys
     get solLys() { return u.uSolLys.value; },

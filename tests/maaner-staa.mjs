@@ -191,6 +191,21 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('jorden tæt på (Europa): detaljerne hentet, blokkene lagt om stedet med skyggekortet regnet, og månens kort som ImageBitmap', l.detalje === 1 && l.blokke?.antal > 50 && l.blokke.regnet && nær.bitmap === true, JSON.stringify({ d: l.detalje, b: l.blokke, nær }));
   // (Sten og blokke, 14. december 2026: mange former i brug, og en plet på jorden under hver blok)
   tjek('blokkene (Europa): mindst 6 forskellige former i brug og en mørk plet under hver', l.blokke?.former >= 6 && l.blokke.pletter === l.blokke.antal, JSON.stringify(l.blokke));
+  // (Rundere sten, 15. december 2026: hver form i flere opløsninger, og hver blok får sin efter størrelsen på skærmen.
+  // Med kikkerten ×4 på den blok, der fylder mest, får den et finere niveau, og skyggekortet regnes med de nye net;
+  // uden kikkerten et grovere igen. Alle blokke er på et niveau, og trekanterne holder sig under budgettet.)
+  const lod1 = await f((t) => t.land().blokke);
+  const nb = lod1.nærmest;
+  await f((t, n) => t.kig(n.kompas, n.vinkel, 4), nb);
+  await vent((t, px) => t.land().blokke.lodPx > 3 * px, lod1.lodPx);
+  const lod4 = await f((t) => t.land().blokke);
+  await f((t, n) => t.kig(n.kompas, n.vinkel, 1), nb);
+  await vent((t, px) => t.land().blokke.lodPx < 1.1 * px, lod1.lodPx);
+  const lodTil = await f((t) => t.land().blokke);
+  const sum = (b) => b.niveauer.reduce((a, x) => a + x, 0);
+  tjek('blokkene (Europa): alle på et niveau efter størrelsen på skærmen, den største får et finere med kikkerten ×4 (og skyggekortet regnes igen) og et grovere uden, og trekanterne under budgettet',
+    nb && sum(lod1) === lod1.antal && sum(lod4) === lod1.antal && lod4.nærmest.niv > nb.niv && lod4.gange > lod1.gange && lodTil.nærmest.niv < lod4.nærmest.niv && lod1.trekanter < lod1.antal * 1000 && lod4.trekanter < lod1.antal * 1500,
+    JSON.stringify({ lod1, lod4: { n: lod4.niveauer, t: lod4.trekanter, b: lod4.nærmest, g: lod4.gange }, lodTil: { n: lodTil.niveauer, b: lodTil.nærmest } }));
 
   // Knapperne: "↑ Op i kredsløb", "🧩 Puslespillet" og "🌑 Solen bag Jupiter" i bjælken, klokken og "Navne" i Indstillinger
   const knapper = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -422,7 +437,7 @@ if (!process.argv.includes('--uden-browser')) {
     && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
     && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
   await side.screenshot({ path: `${UD}/staa-enceladus.png` });
-  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet && el.l.blokke.former >= 6, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
+  tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet (alle på et niveau efter størrelsen på skærmen)', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet && el.l.blokke.former >= 6 && el.l.blokke.niveauer.reduce((a, x) => a + x, 0) === el.l.blokke.antal, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
   // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
   // Indstillinger
   const eknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
@@ -505,7 +520,9 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('Titan: på kanten i 1,7 m (ca. 300 m over havet), Solen ca. 26° oppe mod vest, ingen skyggekort (kun AO), og Saturn er ikke med', tl.sted === 'kant' && Math.abs(tl.k.højde - 1.7) < 0.05 && tl.l.måne === 'titan' && Math.abs(tl.l.højde - 300) < 30
     && Math.abs(tl.l.solHøjde - 25.6) < 0.6 && Math.abs(tl.l.solKompas - 278) < 2 && tl.l.ao === 1 && !tl.l.ringe && tl.k.glød === false && !tl.s.modJupiter, JSON.stringify(tl));
   await side.screenshot({ path: `${UD}/staa-titan.png` });
-  tjek('jorden tæt på (Titan): detaljerne hentet og småstenene lagt ved kanten og stranden (den bløde skygge under dem regnet)', tl.l.detalje === 1 && tl.l.blokke?.antal > 30 && tl.l.blokke.regnet, JSON.stringify({ d: tl.l.detalje, b: tl.l.blokke }));
+  // (Rundere sten: alle sten på et niveau, og den, der fylder mest, på et, der er fint nok til dens størrelse på skærmen)
+  const tb = tl.l.blokke, tg = tb?.grænser?.[tb.nærmest?.niv];
+  tjek('jorden tæt på (Titan): detaljerne hentet og småstenene lagt ved kanten og stranden (den bløde skygge under dem regnet), og den største på skærmen har et niveau, der er fint nok', tl.l.detalje === 1 && tb?.antal > 30 && tb.regnet && tb.niveauer.reduce((a, x) => a + x, 0) === tb.antal && (tg === null || tb.nærmest.px <= tg), JSON.stringify({ d: tl.l.detalje, b: tb }));
   const tknap = await side.evaluate(() => window.atomlabTest.solsystem.knapper());
   const tstyr = await side.evaluate(() => window.atomlabTest.solsystem.styr());
   // (ingen tekst to gange: KNAP_TITAN flettes oven i KNAP, og en nøgle med samme navn gav engang to "↑ Op på kanten")
