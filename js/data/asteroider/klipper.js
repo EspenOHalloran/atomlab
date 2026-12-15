@@ -12,6 +12,10 @@
 // - Målet for dykket er klippe 0 midt i feltet (3 km bred). Frøet er valgt, så dens nærmeste nabo er ca. 2,3 mio. km
 //   væk (testen kræver 1,5-3 mio. km), lidt over middel (ca. 1,8 mio. km i feltet og i teorien).
 
+import { afstandDele } from '../levende-tal.js';
+
+export { afstandDele };
+
 export const AU_KM = 149597870.7;
 export const MÅNEN_AFSTAND_KM = 384400; // middelafstanden fra Jorden til Månen
 export const TÆTHED = 0.03; // klipper over 1 km pr. (mio. km)³ i den tætteste del af bæltet (regnet, fakta B6)
@@ -95,14 +99,8 @@ export function middelNabo(felt) {
   return sum / n;
 }
 
-// En afstand i km som tekst (dansk, to betydende cifre): "12 km", "48.000 km", "2,1 mio. km", "1,9 mia. km"
+// Den samme afstand som én tekst: "12 km", "48.000 km", "2,1 mio. km", "1,9 mia. km"
 export function afstandTekst(km) {
-  const to = (x) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString('da-DK');
-  if (km >= 1e9) return `${to(km / 1e9)} mia. km`;
-  if (km >= 1e6) return `${to(km / 1e6)} mio. km`;
-  if (km >= 100) {
-    const e = 10 ** (Math.floor(Math.log10(km)) - 1); // to betydende cifre
-    return `${(Math.round(km / e) * e).toLocaleString('da-DK')} km`;
-  }
-  return `${Math.max(1, Math.round(km))} km`;
+  const { tal, enhed } = afstandDele(km);
+  return `${tal} ${enhed}`;
 }

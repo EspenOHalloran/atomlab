@@ -26,7 +26,8 @@ import { glatVej } from '../solsystem/rejse.js';
 import { lavIsmåne } from '../solsystem/maane.js';
 import { DYK_GLSL, dykUniforms } from './baelte.js';
 import { pladsAf, dagFraEpoke } from '../data/asteroider/baner.js';
-import { lavNærfelt, nærmeste as nærmesteIFelt, AU_KM, afstandTekst, tilfældig, dFraH } from '../data/asteroider/klipper.js';
+import { lavNærfelt, nærmeste as nærmesteIFelt, AU_KM, afstandTekst, afstandDele, tilfældig, dFraH } from '../data/asteroider/klipper.js';
+import { lavRytme, sætLevende } from '../data/levende-tal.js';
 
 const GRAD = Math.PI / 180;
 export const HIMMEL = 1500; // scenens enheder: længere væk tegnes på en kugle med denne radius
@@ -381,8 +382,11 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
 
   // ---------- Tælleren, mærket for den næste klippe og ringen (HTML oven på 3D-billedet) ----------
   const tæller = document.createElement('div');
-  tæller.className = 'ab-afstand';
+  tæller.className = 'ab-afstand lt-hoejre';
   tæller.hidden = true;
+  // Levende tal (stilguiden A10): den faste tekst og enheden står stille, kun tallet skifter, højst 4 gange i sekundet
+  const tællerRytme = lavRytme();
+  let tællerTrin = -1;
   const mærke = document.createElement('div');
   mærke.className = 'ob-navn med-ring ab-naeste';
   mærke.hidden = true;
@@ -404,7 +408,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   mørke.className = 'ob-mørke';
   vindue.append(tæller, mærke, ring, mørke);
   const styrBoks = document.getElementById('solsystemStyr') ?? vindue;
-  let tællerVist = '', mærkeVist = '';
+  let mærkeVist = '';
   const vr = { left: 0, top: 0 };
   const sp = new THREE.Vector3();
   // Et punkt i scenen på skærmen (side-pixel). foran: foran kameraet.
@@ -523,7 +527,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     tInde = 0;
     orbit.enabled = false;
     nær.visible = true;
-    tællerVist = '';
+    tællerRytme.nulstil(); tællerTrin = -1;
     if (ROLIG) tonTil(() => { ned.t = ned.T; kørNed(0); });
   }
   function kørNed(dt) {
@@ -634,8 +638,11 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     // Tælleren: under dykket og 3 s ved klippen (så går den væk, og mærket kommer)
     const visTæller = tilstand === 'ned' || (tilstand === 'inde' && tInde < 3.4);
     if (visTæller && baner) {
-      const t = tekst.nærmeste(afstandTekst(nærmesteKlippe(kamAU(hv)).km));
-      if (t !== tællerVist) { tællerVist = t; tæller.textContent = t; }
+      if (tællerRytme(dt)) {
+        const d = afstandDele(nærmesteKlippe(kamAU(hv)).km, tællerTrin);
+        tællerTrin = d.trin;
+        sætLevende(tæller, tekst.nærmeste, d.tal, d.enhed);
+      }
       // Øverst i midten af hullet, men til venstre for Styr-boksen, hvis de ellers rører hinanden
       const { hul } = verden;
       const b = tæller.offsetWidth;
@@ -758,6 +765,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
       frys: (til) => { frossen = til; },
       sætTid: (t) => {
         dykLys = 1;
+        tællerRytme.nulstil();
         if (tilstand === 'ned' && t < ned.T) { ned.t = t; kørNed(0); }
         else if (tilstand === 'ned') { const T = ned.T; ned.t = T; kørNed(0); tInde = t - T; }
         else if (tilstand === 'inde' && sidsteVej) tInde = t - sidsteVej.T;

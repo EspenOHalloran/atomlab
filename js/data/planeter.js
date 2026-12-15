@@ -13,6 +13,7 @@
 //   (x, y, z) = (Y, Z, X) som i jordkloden.js og isgiganter.js.
 
 import { JD0, DAG, XYZ } from './pluto-bane.js';
+import { fyld } from './levende-tal.js';
 
 const RAD = Math.PI / 180;
 const ε = 23.4392911 * RAD; // ekliptikkens hældning (J2000)
@@ -160,6 +161,15 @@ export function lysTekst(sek) {
   if (s < 60) return `${s} s`;
   if (s < 3600) return `${Math.floor(s / 60)} min ${s % 60} s`;
   return `${Math.floor(s / 3600)} t ${Math.floor((s % 3600) / 60)} min`;
+}
+
+// Den samme tid i en fast form til et levende tal (stilguiden A10): minutter og sekunder fyldt op til to cifre med et
+// tal-mellemrum, så enhederne står samme sted ("8 min  4 s", " 45 s"). Enheden skifter kun opad (s, min, t).
+export function lysTekstFast(sek) {
+  const s = Math.floor(sek);
+  if (s < 60) return `${fyld(s, 2)} s`;
+  if (s < 3600) return `${fyld(Math.floor(s / 60), 2)} min ${fyld(s % 60, 2)} s`;
+  return `${Math.floor(s / 3600)} t ${fyld(Math.floor((s % 3600) / 60), 2)} min`;
 }
 
 // "Rejs med lyset" er spolet frem og går hurtigere og hurtigere: Efter w sekunder har lyset rejst A · w^P sekunder, så

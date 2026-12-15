@@ -22,6 +22,7 @@ import { ROLIG } from '../scene3d.js';
 import { MAPPE } from '../solsystem/hent.js';
 import { VIRA, SKYER, luftVed, målerTekst } from '../data/luft-venus.js';
 import { NED_TRIN } from '../data/sider/venus.js';
+import { lavRytme } from '../data/levende-tal.js';
 
 const MIDDEL_KM = 6051.8; // VIRA's højder er over middelradius (NSSDC)
 const START_KM = 320; // så højt over stedet starter turen ned
@@ -201,13 +202,15 @@ export function lavNedtur({ gruppe, kamera, rejse, S, kortKm, sted, jordKm, over
   const vist = { højde: '', temperatur: '', tryk: '' };
   const kold = new THREE.Color(0.75, 0.86, 1), varm = new THREE.Color(1, 0.55, 0.25);
   let tempFarve = '';
-  function visMåler(hJord, hMiddel) {
+  const målerRytme = lavRytme();
+  function visMåler(hJord, hMiddel, dt) {
     const synlig = fase !== null && hMiddel <= 100.5;
     if (måler.hidden === synlig) måler.hidden = !synlig;
-    if (!synlig) return;
+    if (!synlig) { vist.højde = ''; return; }
     const luft = luftVed(hMiddel);
+    // Levende tal (stilguiden A10): tallene skifter højst 4 gange i sekundet (lige efter, at måleren kommer frem, med det samme)
     const tekst = målerTekst(hJord, luft);
-    for (const k of Object.keys(vist)) if (tekst[k] !== vist[k]) felter[k].textContent = vist[k] = tekst[k];
+    if (målerRytme(dt) || !vist.højde) for (const k of Object.keys(vist)) if (tekst[k] !== vist[k]) felter[k].textContent = vist[k] = tekst[k];
     // Temperaturens tal bliver varmere i farven (rød og orange bruges kun om varme, stilguiden)
     const f = THREE.MathUtils.clamp((luft.temperatur + 40) / 500, 0, 1);
     const c = `#${farve.copy(kold).lerp(varm, f).getHexString()}`;
@@ -344,7 +347,7 @@ export function lavNedtur({ gruppe, kamera, rejse, S, kortKm, sted, jordKm, over
       hVist = Math.max(0, hMiddelNu - jord - SLUT_KM);
     } else hVist = Math.max(0, hMiddelNu - jord);
     // Måleren viser luften, hvor "sonden" er (under landingen længere nede end kameraet)
-    visMåler(hVist, jord + hVist);
+    visMåler(hVist, jord + hVist, dt);
     tjekTrin(jord + hVist);
     sætKuppel(fase === 'lander' || fase === 'landet' ? Math.min(hMiddelNu, jord + hVist + 0.5) : hMiddelNu);
     if (kuppelFra) kuppel.visible = false;

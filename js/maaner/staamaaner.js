@@ -36,6 +36,7 @@ import { lavHentebjælke, frigivBilleder } from '../hentning.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, visFærdig, lukFærdig } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import * as fremgang from '../fremgang.js';
+import { lavRytme, sætLevende, delTal } from '../data/levende-tal.js';
 import { lavIsverden, ØJE } from './isverden.js';
 import { lavTitanverden } from './titanverden.js';
 import { lavMåneklode } from './maaneklode.js';
@@ -283,6 +284,7 @@ export default {
     ringKnap.addEventListener('click', () => trykRing());
     const højdeSkilt = document.createElement('p');
     højdeSkilt.className = 'maane-hoejde';
+    const højdeRytme = lavRytme();
     højdeSkilt.hidden = true;
     const modJupiter = document.createElement('button');
     modJupiter.className = 'maane-mod';
@@ -1065,8 +1067,11 @@ export default {
       const hopper = !flyvning && hopH > 2;
       const flyver = (Boolean(flyvning) && højdeNu > 0.004) || hopper;
       if (flyver) {
-        const t = hopper ? TEKST_M.hopHøjde(hopH) : TEKST_M.højde(højdeNu);
-        if (højdeSkilt.textContent !== t) højdeSkilt.textContent = t;
+        // Et levende tal (stilguiden A10): tallet i sit eget felt, og teksten skifter højst 4 gange i sekundet
+        if (højdeRytme(dt) || højdeSkilt.hidden) {
+          const { tal, enhed } = delTal(hopper ? TEKST_M.hopHøjde(hopH) : TEKST_M.højde(højdeNu));
+          sætLevende(højdeSkilt, '', tal, enhed);
+        }
         const top = hopper && !bane.el.hidden ? `${bane.el.offsetTop + bane.el.offsetHeight + 6}px` : '';
         if (højdeSkilt.style.top !== top) højdeSkilt.style.top = top;
       }

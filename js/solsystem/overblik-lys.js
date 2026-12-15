@@ -8,7 +8,8 @@
 
 import * as THREE from 'three';
 import { ROLIG } from '../scene3d.js';
-import { lysTid, lysTekst, lysRejseTid, LYS } from '../data/planeter.js';
+import { lysTid, lysTekst, lysTekstFast, lysRejseTid, LYS } from '../data/planeter.js';
+import { lavRytme, sætLevende } from '../data/levende-tal.js';
 
 const START_R = 0.55; // enheder, kameraet viser først (Venus' bane, 0,48 enheder i den rigtige skala)
 const MAKS_R = 24; // enheder, kameraet viser højst (Pluto i dag ca. 23 enheder ude)
@@ -69,14 +70,15 @@ export function lavLysRejse(api) {
   const mærker = new Map(); // planetens id → { k, e }
 
   let rejse = null; // { fase: 'skala' | 'lys' | 'efter', w, efter, R }
-  let urVist = '';
+  const urRytme = lavRytme(); // (levende tal, stilguiden A10: højst 4 gange i sekundet)
 
   function start() {
     stop();
     api.stopTempo();
     rejse = { fase: 'skala', w: 0, efter: 0, R: 0 };
     ur.hidden = false;
-    visUr();
+    urRytme.nulstil();
+    visUr(0);
     api.stopFlyvning();
     if (api.t() < 1) api.sætSkala(1, !ROLIG, 1.2);
     // Kameraet til start (over Solen, så Venus' bane fylder billedet)
@@ -92,15 +94,14 @@ export function lavLysRejse(api) {
     rejse = null;
     lys.visible = false;
     ur.hidden = true;
-    urVist = '';
     for (const m of mærker.values()) m.e.remove();
     mærker.clear();
   }
 
-  function visUr() {
-    const T = lysRejseTid(rejse.w);
-    const tekst = `Lyset har rejst i ${lysTekst(T)} · spolet frem`;
-    if (tekst !== urVist) ur.textContent = urVist = tekst;
+  // Uret er et levende tal: "Lyset har rejst i" og "· spolet frem" står stille, kun tiden skifter
+  function visUr(dt) {
+    if (!urRytme(dt)) return;
+    sætLevende(ur, 'Lyset har rejst i', lysTekstFast(lysRejseTid(rejse.w)), '· spolet frem');
   }
 
   // Tiden går (kaldes fra overblikkets opdater, så den står stille i pause)
@@ -133,9 +134,9 @@ export function lavLysRejse(api) {
     }
     if (rejse.fase === 'lys' && rejse.R > yderst.pos.length() * 1.15) {
       rejse.fase = 'efter';
-      ur.textContent = urVist = `Lyset nåede ${yderst.p.navn} efter ${lysTekst(lysTid(yderst.p.id, nu))} · spolet frem`;
+      sætLevende(ur, `Lyset nåede ${yderst.p.navn} efter`, lysTekstFast(lysTid(yderst.p.id, nu)), '· spolet frem');
     }
-    if (rejse.fase === 'lys') visUr();
+    if (rejse.fase === 'lys') visUr(dt);
   }
 
   // Hvert billede: skallen, kameraet og tiderne ved planeterne

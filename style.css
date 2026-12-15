@@ -127,6 +127,10 @@ button { font: inherit; color: inherit; }
   background: rgba(8, 12, 28, 0.78); border: 1px solid var(--panel-kant); pointer-events: none; opacity: 0; transition: opacity 0.3s; text-align: center; }
 .hentebjaelke.vist { opacity: 1; }
 .hentebjaelke-tekst { margin: 0 0 8px; color: var(--tekst, #e8ecff); font-size: 14px; font-variant-numeric: tabular-nums; }
+.levende-tal { font-variant-numeric: tabular-nums; white-space: nowrap; } /* Levende tal (stilguiden A10, js/data/levende-tal.js): tallet står højrestillet i et felt med fast bredde, så den faste tekst og enheden ikke flytter sig. Bredderne pr. boks med --lt-tal og --lt-enhed */
+.levende-tal .lt-tal { display: inline-block; min-width: var(--lt-tal, 0); text-align: right; }
+.levende-tal .lt-enhed { display: inline-block; min-width: var(--lt-enhed, 0); text-align: left; }
+.levende-tal.lt-hoejre { display: flex; align-items: baseline; box-sizing: content-box; width: var(--lt-bredde); } .lt-hoejre .lt-fast { margin-right: 0.28em; } .lt-hoejre .lt-tal { min-width: 0; margin-left: auto; } .lt-hoejre .lt-enhed { min-width: 0; margin-left: 0.28em; } /* Etiketten til venstre, tal og enhed sammen til højre i en fast bredde (--lt-bredde) */
 .hentebjaelke-spor { height: 5px; border-radius: 3px; background: var(--panel-kant); overflow: hidden; }
 .hentebjaelke-fyld { width: 4%; height: 100%; background: linear-gradient(90deg, #7ff7ff, #8c7bff 55%, #ff7bc0); transition: width 0.25s; }
 
@@ -1476,7 +1480,8 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .forklaring-reaktor .tæl { display: block; margin: 4px 0 6px; color: var(--grøn); font-size: 12.5px; }
 .effekt-boks, .stabil-boks { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
 .effekt-boks > span, .stabil-boks strong { font-weight: 700; }
-.effekt-boks small, .stabil-boks small { color: var(--svag); font-size: 12.5px; }
+.effekt-boks small, .stabil-boks small { color: var(--svag); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#reaktorEffektTekst { --lt-tal: 1.3em; } /* (levende tal: to cifre, stilguiden A10) */
 .måler { position: relative; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .måler-felt { position: absolute; left: var(--felt-fra, 20%); width: var(--felt-bredde, 30%); top: 0; bottom: 0; background: rgba(140, 233, 154, 0.25); border-left: 1px solid rgba(140, 233, 154, 0.7); border-right: 1px solid rgba(140, 233, 154, 0.7); }
 .måler-niveau { position: absolute; left: 0; top: 0; bottom: 0; width: var(--niveau, 0%); background: linear-gradient(90deg, #4dabf7, #ffd43b 60%, #ff6b6b); opacity: 0.85; transition: width 0.2s; }
@@ -2664,6 +2669,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
 @keyframes obPuls { to { transform: scale(1.6); opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .ob-navn.puls .ob-ring { animation: none; } }
 .ob-afstand { padding: 6px 14px; border-radius: 12px; background: rgba(8, 12, 28, 0.78); border: 1px solid var(--panel-kant); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; }
+.ob-afstand { --lt-bredde: 12.4em; } /* (levende tal: "Til Jorden:" 5,11 em og "999,9 mio. km" 6,91 em, målt) */
 .ob-afstand[hidden] { display: none; }
 .ob-besøg { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tekst, #e8eeff); }
 .ob-besøg[hidden] { display: none; }
@@ -2674,6 +2680,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .ob-navn.stor-ring .ob-ring { left: -13px; top: -13px; width: 26px; height: 26px; }
 /* "Rejs med lyset" (js/solsystem/overblik-lys.js): uret over datoen og tiderne ved planeterne */
 .ob-lysur { font-size: 15px; font-weight: 600; color: #ffe7a0; font-variant-numeric: tabular-nums; text-align: center; }
+.ob-lysur { --lt-tal: 5.8em; } /* (levende tal: "00 min 00 s" er 5,72 em, målt) */
 .ob-lysur[hidden] { display: none; }
 .ob-lystid { color: #ffe7a0; border-color: rgba(255, 231, 160, 0.5); }
 @media (max-width: 560px) {
@@ -3647,6 +3654,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-ring:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #solsystem .maane-ring-navn { position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #ffe9a8; font-size: 14px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 #solsystem .maane-hoejde { pointer-events: none; position: absolute; top: 8px; left: 8px; z-index: 2; margin: 0; padding: 3px 12px; border-radius: 9px; background: rgba(8, 12, 28, 0.72); color: var(--tekst); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#solsystem .maane-hoejde { --lt-tal: 3.3em; } #solsystem .maane-hoejde.hop { --lt-tal: 1.3em; } /* (levende tal: "12.345" og "42", stilguiden A10) */
 #solsystem .maane-hoejde.hop { text-align: center; } /* Hoppet på Enceladus: "36 m over isen" og en pil ned mod isen (jeres fund 7. december 2026). Højden står øverst til venstre: i midten lå den under faldet oven i Indstillinger på telefonen med panelerne åbne (L4, 8. december 2026) */
 #solsystem .maane-hoejde.hop::after { content: "↓"; display: block; margin-top: -1px; font-size: 20px; line-height: 1; color: var(--accent); }
 #solsystem .maane-mod { pointer-events: auto; position: absolute; top: 50%; right: 8px; z-index: 2; transform: translateY(-50%); min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(8, 12, 28, 0.78); color: var(--tekst); font: inherit; font-weight: 700; cursor: pointer; }
@@ -3718,6 +3726,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-note { display: none; } #solsystem .ab-taeller { font-size: 14px; padding: 4px 10px; } #solsystem .ab-dato { font-size: 14px; } #solsystem .ab-tid { width: 310px; } }
 /* Dykket ind i bæltet (js/asteroider/dyk.js, A2): tælleren øverst i midten, mærket for den næste klippe og den gule ring */
 #solsystem .ab-afstand { position: absolute; left: 0; top: 0; z-index: 2; padding: 6px 14px; border-radius: 12px; background: rgba(8, 12, 28, 0.8); border: 1px solid var(--panel-kant); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; pointer-events: none; will-change: transform; }
+#solsystem .ab-afstand { --lt-bredde: 15.8em; } /* målt: "Nærmeste klippe:" 8,52 em og det længste tal "999,9 mio. km" 6,91 em ved 16 px fed */
 #solsystem .ab-afstand[hidden], #solsystem .ab-dyk[hidden], #solsystem .ab-naeste[hidden] { display: none; }
 #solsystem .ab-naeste { z-index: 2; color: rgba(235, 240, 255, 0.95); font-size: 14px; }
 #solsystem .ab-naeste .ob-ring { border-color: rgba(200, 220, 255, 0.85); border-style: dashed; }
