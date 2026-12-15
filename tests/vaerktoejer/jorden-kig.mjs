@@ -29,7 +29,35 @@ const roligt = () => vent(() => { const l = atomlabTest.solsystem.fænomen().lan
 async function billede(måne, id) {
   await p.waitForTimeout(2500);
   await p.screenshot({ path: `${UD}/${navn}-${måne}-${id}.png` });
-  console.log(måne, id);
+  // (trekanter i ét helt billede og blokkenes egne, til før og efter: Måner · Rundere sten)
+  const info = await p.evaluate(async () => {
+    const r = (await import('/js/scene3d.js')).verden.renderer;
+    r.info.autoReset = false;
+    await new Promise((f) => requestAnimationFrame(() => { r.info.reset(); requestAnimationFrame(f); }));
+    const t = r.info.render.triangles, kald = r.info.render.calls;
+    r.info.autoReset = true;
+    const b = atomlabTest.solsystem.fænomen().land().blokke ?? {};
+    return { trekanter: t, kald, blokke: b.trekanter, niveauer: b.niveauer };
+  });
+  console.log(måne, id, JSON.stringify(info));
+}
+// Den blok, der fylder mest (tæt på), set med kikkerten, så den er ca. 380 pixel (Måner · Rundere sten). Vinklerne gemmes
+// i STEN_KIG (JSON), så den samme blok kan ses med den gamle kode (blokkene ligger de samme steder): STEN_KIG='{"europa":
+// [kompas, vinkel, zoom], …}' bruger dem i stedet.
+const STEN = JSON.parse(process.env.STEN_KIG ?? '{}');
+async function stenKig(måne, id) {
+  let v = STEN[måne + id];
+  if (!v) {
+    await fm(() => atomlabTest.solsystem.fænomen().kig(atomlabTest.solsystem.fænomen().kamera().kompas, -20, 1));
+    await p.waitForTimeout(800);
+    const n = await fm(() => atomlabTest.solsystem.fænomen().land().blokke.nærmest);
+    if (!n) return;
+    v = [n.kompas, n.vinkel, Math.min(Math.max(380 / n.px, 1), 6)];
+    console.log(måne, id, 'blokken', JSON.stringify(n));
+  }
+  STEN[måne + id] = v;
+  await fm(([a, b, z]) => atomlabTest.solsystem.fænomen().kig(a, b, z), v);
+  await billede(måne, id);
 }
 for (const måne of MÅNER) {
   if (måne !== 'europa') {
@@ -45,6 +73,9 @@ for (const måne of MÅNER) {
   await billede(måne, 'ankomst');
   await kig(kompas, -22); await billede(måne, 'skraat');
   await kig(kompas + 30, -55); await billede(måne, 'foedder');
+  // Tæt på (Måner · Rundere sten): kikkerten på stenene ca. 3-8 m foran (som at stå ca. 1-3 m fra dem)
+  await kig(kompas, -24, 3.5); await billede(måne, 'naer');
+  await stenKig(måne, 'sten');
   if (måne === 'titan') {
     await kig(sol, -14); await billede(måne, 'modlys');
     await fm(() => atomlabTest.solsystem.fænomen().tilStrand());
@@ -52,6 +83,7 @@ for (const måne of MÅNER) {
     await roligt();
     const k2 = (await fm(() => atomlabTest.solsystem.fænomen().kamera())).kompas;
     await kig(k2 + 180, -30); await billede(måne, 'strand-sten');
+    await stenKig(måne, 'strand-sten2');
     await kig(k2, -12); await billede(måne, 'strand-soe');
   } else {
     await kig(sol, -12); await billede(måne, 'modlys');
@@ -66,5 +98,6 @@ for (const måne of MÅNER) {
     console.log(måne, `lav sol: ${l2.solHøjde.toFixed(1)}° oppe mod ${l2.solKompas.toFixed(0)}°`);
   }
 }
+console.log('STEN_KIG=' + JSON.stringify(STEN));
 console.log(fejl.slice(0, 20).join('\n') || 'ingen fejl i konsollen');
 await b.close();
