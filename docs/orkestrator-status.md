@@ -1,6 +1,6 @@
 # Orkestratoren: status
 
-*Opdateret 14. december 15. december kl. ca. 19:15 UTC af orkestratoren session_01VDmQu78gSgyrJB4bq5357n. Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 15. december kl. ca. 19:30 UTC af orkestratoren session_01VDmQu78gSgyrJB4bq5357n ved skift til en ny orkestrator ([prompt-orkestrator-15dec.md](prompt-orkestrator-15dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Ingen arbejdssession kører** (15. december kl. ca. 19:15 UTC). Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
