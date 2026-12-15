@@ -549,12 +549,16 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const brug = new Int32Array(VARIANTER * NIVEAUER.length);
   function fordel(kam) {
     const cx = kam?.x ?? 0, cy = kam?.y ?? 1.7, cz = kam?.z ?? 0, pr = kam?.pxRad ?? 1000;
+    // (uden for billedet, med lidt margen: som uden kikkerten, ellers fik alle blokke fine net med kikkerten ×6)
+    const ret = kam?.ret, kegle = kam?.kegle ?? Math.PI, prUd = pr / (kam?.zoom ?? 1);
     let skift = false;
     brug.fill(0);
     const nivFør = [];
     for (let i = 0; i < lagt; i++) {
       const dx = alle.c[i * 3] - cx, dy = alle.c[i * 3 + 1] - cy, dz = alle.c[i * 3 + 2] - cz;
-      const P = (alle.str[i] / Math.max(Math.hypot(dx, dy, dz), 0.3)) * pr;
+      const af = Math.max(Math.hypot(dx, dy, dz), 0.3), vinkel = alle.str[i] / af;
+      const inde = !ret || Math.acos(Math.min(Math.max((dx * ret.x + dy * ret.y + dz * ret.z) / af, -1), 1)) < kegle + vinkel;
+      const P = vinkel * (inde ? pr : prUd);
       let op = 0;
       while (P > NIV_PX[op]) op++;
       let ned = 0;
@@ -685,17 +689,22 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const stX = new THREE.Vector3(), stY = new THREE.Vector3(), stV = new THREE.Matrix4(), stP = new THREE.Matrix4(), stFlyt = new THREE.Matrix4(); // (halv bredde i m og feltets x i kortet)
   // LOD (Måner · Rundere sten): blokkene fordeles igen, når kameraet har flyttet sig over 0,3 m, eller kikkerten eller
   // skærmen er ændret (kam: kameraet med fov og zoom). Har en blok skiftet niveau, regnes skyggekortet med de nye net.
-  const lodSidst = new THREE.Vector3(1e9, 0, 0), lodNu = new THREE.Vector3();
+  const lodSidst = new THREE.Vector3(1e9, 0, 0), lodNu = new THREE.Vector3(), lodRet = new THREE.Vector3(), retNu = new THREE.Vector3();
   let lodPx = 0;
   function opdater(sol, kamM, kam = null) {
     if (!lagt) return;
     if (kam) {
       const pxRad = (renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(kam.fov ?? 50) / 2))) * (kam.zoom ?? 1);
       lodNu.copy(kamM).multiplyScalar(1000);
-      if (lodNu.distanceTo(lodSidst) > 0.3 || Math.abs(pxRad - lodPx) > 0.02 * lodPx) {
+      kam.getWorldDirection(retNu);
+      // (synsfeltets halve diagonal plus 6°; med kikkerten fordeles de også igen, når blikket har drejet over en tredjedel af den)
+      const zoom = kam.zoom ?? 1, tanH = Math.tan(THREE.MathUtils.degToRad(kam.fov ?? 50) / 2) / zoom;
+      const kegle = Math.atan(tanH * Math.hypot(1, kam.aspect ?? 1.6)) + 0.1;
+      if (lodNu.distanceTo(lodSidst) > 0.3 || Math.abs(pxRad - lodPx) > 0.02 * lodPx || (zoom > 1.05 && retNu.angleTo(lodRet) > kegle / 3)) {
         lodSidst.copy(lodNu);
+        lodRet.copy(retNu);
         lodPx = pxRad;
-        if (fordel({ x: lodNu.x, y: lodNu.y, z: lodNu.z, pxRad })) regnetSol.set(0, 0, 0);
+        if (fordel({ x: lodNu.x, y: lodNu.y, z: lodNu.z, pxRad, ret: retNu, kegle, zoom })) regnetSol.set(0, 0, 0);
       }
     }
     L.copy(titan ? OP : sol);
