@@ -378,7 +378,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // (lodret er nKlode: 60 km fra stedet hælder jorden 2-14°, og så står Solen et andet sted på himlen)
     float jord = uSolLys * max(dot(nKlode, uSol), 0.0) * 0.55; // den solbeskinnede is
     // (fyldlyset med √ao: krogene skjuler lidt af det, men ikke så meget som himlen, for bakken ved siden af er selv lys)
-    float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyldLys(dot(nKlode, uSol)) * sqrt(ao);
+    // (langt væk og lige når landskabet slås til, som kloden: 0,11 · vandret is i maaneklode.js, ellers et spring)
+    float fyld = mix(fyldLys(dot(nKlode, uSol)) * sqrt(ao), jord * 0.2, tilKlode);
+    float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
     #ifndef SNE
