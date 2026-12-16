@@ -134,7 +134,7 @@ export default {
   side: SIDE, // teksten i højre panel (js/data/sider/saturn.js)
   sider: SIDER,
 
-  lav(gruppe, { opdaterKnapper, forklaring, fase, verden }) {
+  lav(gruppe, { opdaterKnapper, forklaring, fase, verden, vælgFænomen }) {
     const ring = ringTekstur();
     const { kamera } = verden;
     const orbit = verden.styring; // kameraets styring med mus og fingre
@@ -394,6 +394,9 @@ export default {
     const styring = [];
     function lavKnapper() {
       styring.length = 0; // flybyen står i træet og bjælken (tur og trin nedenfor)
+      // Ved Enceladus og Titan: landingen står som den vigtige knap i bjælken, også med panelet foldet (som ved Europa)
+      const land = { enceladus: 'Enceladus', titan: 'Titan' }[visning];
+      if (land) styring.push({ tekst: `🧍 Stå på ${land}`, vigtig: true, data: { maane: visning }, skjul: () => flyby.kører || rejse.flyver, handling: () => vælgFænomen('staamaaner') });
       styring.push({ tekst: 'Modlys', til: modlys, skift: (til) => { modlys = til; } });
       // Uden navne kan man stadig trykke på selve månerne
       styring.push(navneKnap((til) => { if (!til) for (const m of måner) m.etiket.visible = false; }));

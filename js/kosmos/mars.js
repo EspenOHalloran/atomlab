@@ -1244,7 +1244,8 @@ export default {
       // Stå på Mars ved et krater med et landskab (ikke under flyvningen derhen). Midt på flybyen sættes flybyen på
       // pause, så dens "Næste" ikke står i bjælken, mens man står på jorden.
       const krater = LANDSKAB[visning] && !rejse.flyver ? visning : null;
-      if (krater) knapper.push({ tekst: '🧍 Stå på Mars', handling: () => {
+      // Den vigtige knap (som landingen på månerne), men ikke midt på flybyen, hvor "Næste" er den vigtige
+      if (krater) knapper.push({ tekst: '🧍 Stå på Mars', vigtig: !flyby.kører, handling: () => {
         fraFlyby = flyby.kører ? flyby.trin : null;
         flyby.afslut();
         ståPå(krater, LANDSKAB[krater][0]);

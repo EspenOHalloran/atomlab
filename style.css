@@ -2812,6 +2812,9 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .bjælke .knap:hover { background: rgba(40, 64, 130, 0.92); }
 .bjælke .knap:disabled { opacity: 0.6; }
 .bjælke-næste, .bjælke-tur { border-color: rgba(95, 227, 255, 0.6); }
+:is(#kosmos, #solsystem) .bjælke .knap.bjælke-vigtig { min-height: 44px; padding: 8px 18px; border-radius: 22px; background: var(--accent); border-color: var(--accent); color: #031018; font-weight: 700; animation: forløbPuls 1.4s ease-in-out 2; } /* Den ene vigtige knap i bjælken (stilguiden A3): en fyldt, lyseblå pille på 44 px, fx "🧍 Stå på Europa" ved et sted med en landing. Den gløder kort, når den kommer frem, så man ser, at man kan lande */
+:is(#kosmos, #solsystem) .bjælke .knap.bjælke-vigtig:hover { background: #8aeeff; border-color: #8aeeff; }
+@media (prefers-reduced-motion: reduce) { :is(#kosmos, #solsystem) .bjælke .knap.bjælke-vigtig { animation: none; } }
 .bjælke-tilbage, .bjælke-stop { min-width: 34px; }
 .bjælke-tilbage { font-size: 17px; line-height: 1; }
 /* Tidsknappen: ⏸ ▶ (⏩). Den valgte er fyldt. */

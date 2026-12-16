@@ -10,7 +10,7 @@
 ## Hvem kalder den
 | Del | Hvor | Stien |
 |---|---|---|
-| Kosmos og Solsystemet | `visStien()` i `faenomenskaerm.js` (fire gange i sekundet, efter `visSted`) | "Kosmos › Tid og rum › Hvordan kan det ske?" (gruppen er emnet), "Solsystemet › Mars › Olympus Mons" (kloden er et link, når man er et andet sted end ved hele kloden). Delens navn fører til forsiden. Linjen fra `trin()` |
+| Kosmos og Solsystemet | `visStien()` i `faenomenskaerm.js` (fire gange i sekundet, efter `visSted`) | "Kosmos › Tid og rum › Hvordan kan det ske?" (gruppen er emnet), "Solsystemet › Mars › Olympus Mons" (kloden er et link, når man er et andet sted end ved hele kloden). Delens navn fører til forsiden. Linjen fra `trin()`. Et fænomen kan selv give kloden og stedet med `sti()` (`{ klode, her }`): Stå på månerne giver "Solsystemet › Jupiter › Stå på Europa" og "… › Saturn › Stå på Titan", selv om fænomenet står under Saturn i træet, og kloden er et link til kloden (16. december 2026, `tests/maaner-land.mjs`) |
 | Kvantefysik | `visTure()` i `kvante.js` | "Kvantefysik › Gennem bakken" (`STI[scene]`) |
 | Molekyler | `visMåde()` i `molekyler-skaerm.js` | "Molekyler › Del elektroner" eller "Giv elektroner" |
 | Liv | `opdaterPanel()` i `liv.js` | "Liv › Stigen" (niveauets `knap`, ellers panelets titel, fx "Kopien") |

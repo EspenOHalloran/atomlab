@@ -1526,6 +1526,8 @@ export default {
       tempo(t) { tempo = t; },
       // Panelets side følger månen (js/faenomenskaerm.js)
       side: () => ({ nøgle: id, side: PM.side, tal: PM.tal }),
+      // Stien i toplinjen følger også månen: "Solsystemet › Jupiter › Stå på Europa" (et tryk på planeten fører dertil)
+      sti: () => ({ klode: MÅ.planet, her: `Stå på ${MÅ.navn}` }),
       altid: hvertBillede,
       // Kaldes kun, når tiden går: dagen går (et døgn på DAG_TID sekunder)
       opdater(dt) {
