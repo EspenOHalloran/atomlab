@@ -538,13 +538,17 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     const sted = stedNu();
     const træ = valgt.træ;
     const fundet = træ && sted !== træ.rod ? findPunkt(træ, sted) : null;
-    const g = åbenGruppe();
+    // Et fænomen kan selv sige, hvilken klode det hører til lige nu (Stå på månerne: "Jupiter › Stå på Europa", selv om
+    // fænomenet står under Saturn i træet): sti() giver { klode: id, her: tekst }
+    const egen = kørende?.sti?.();
+    const egenG = egen && grupper.find((x) => x.f?.id === egen.klode);
+    const g = egenG ?? åbenGruppe();
     const klode = g?.f ?? valgt;
-    const herunder = fundet ? (fundet.p.titel ?? fundet.p.navn) : valgt !== klode ? valgt.navn : null;
+    const herunder = egenG ? egen.her : fundet ? (fundet.p.titel ?? fundet.p.navn) : valgt !== klode ? valgt.navn : null;
     const led = [];
     // En gruppe uden klode (Kosmos): gruppens navn er emnet (fx "Tid og rum")
     if (g && !g.f && g.navn) led.push({ tekst: g.navn });
-    if (klode.id !== forside) led.push({ tekst: klode.navn, op: herunder ? () => gåTilKlode(åbenGruppe()) : null });
+    if (klode.id !== forside) led.push({ tekst: klode.navn, op: herunder ? () => gåTilKlode(egenG ?? åbenGruppe()) : null });
     if (herunder) led.push({ tekst: herunder });
     visSti(skærm, led, {
       op: forside ? () => gåTilKlode(grupper.find((x) => x.f?.id === forside)) : null,
@@ -849,7 +853,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     const tur = kørende?.tur;
     const handlinger = (kørende?.styring ?? []).filter((s) => s.handling && !s.skjul?.());
     const turStart = tur && !tur.kører() && !tur.skjul?.() ? (tur.klar() ? `▶ Start ${tur.navn.toLowerCase()}` : `▶ Start ${tur.navn.toLowerCase()} (henter kort …)`) : null;
-    const nøgle = JSON.stringify([t && [t.nr, t.ialt, t.næste, !!t.forfra, !!t.stop], handlinger.map((s) => s.tekst), turStart]);
+    const nøgle = JSON.stringify([t && [t.nr, t.ialt, t.næste, !!t.forfra, !!t.stop], handlinger.map((s) => [s.tekst, !!s.vigtig]), turStart]);
     if (nøgle !== bjælkeNøgle) {
       bjælkeNøgle = nøgle;
       bjælke.replaceChildren();
@@ -872,13 +876,16 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
           stop.setAttribute('aria-label', stop.title);
         }
       }
+      // vigtig: den ene vigtige knap (stilguiden A3, fx "🧍 Stå på Europa" ved et sted med en landing). data: knappens
+      // data-felter (fx { maane: 'europa' }: data-maane vælger månen i Stå på månerne, som knappen i panelet)
       for (const s of handlinger) {
-        s.knap = knap(s.tekst, 'bjælke-handling', () => {
+        s.knap = knap(s.tekst, s.vigtig ? 'bjælke-handling bjælke-vigtig' : 'bjælke-handling', () => {
           lyd.klik();
           fortsæt(); // en handling (fx "Lad stjernen eksplodere") skal kunne ses
           s.handling();
           tjekKnapper();
         });
+        if (s.data) Object.assign(s.knap.dataset, s.data);
       }
       if (turStart) {
         const b = knap(turStart, 'bjælke-handling bjælke-tur', startTur);

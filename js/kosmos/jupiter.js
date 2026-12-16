@@ -227,7 +227,7 @@ export default {
   side: SIDE, // teksten i højre panel (js/data/sider/jupiter.js)
   sider: SIDER,
 
-  lav(gruppe, { opdaterKnapper, forklaring, fase, verden }) {
+  lav(gruppe, { opdaterKnapper, forklaring, fase, verden, vælgFænomen }) {
     const { kamera } = verden;
     const orbit = verden.styring; // kameraets styring med mus og fingre
     const gammelt = { min: orbit.minDistance, max: orbit.maxDistance, nær: kamera.near, fjern: kamera.far };
@@ -589,6 +589,9 @@ export default {
     const styring = [];
     function lavKnapper() {
       styring.length = 0;
+      // Ved Europa: landingen står som den vigtige knap i bjælken, også med panelet foldet (brugerens fund 15. december
+      // 2026). Ikke under flybyen eller flyvningen derhen. data-maane vælger månen (som knappen i panelet)
+      if (visning === 'europa') styring.push({ tekst: '🧍 Stå på Europa', vigtig: true, data: { maane: 'europa' }, skjul: () => flyby.kører || rejse.flyver, handling: () => vælgFænomen('staamaaner') });
       styring.push({ tekst: 'Vindene', til: vinde, skift: (til) => { vinde = til; } });
       styring.push({ tekst: 'Modlys', til: modlys, skift: (til) => { modlys = til; } });
       styring.push({ tekst: 'Ultraviolet', til: uv, skift: (til) => { uv = til; } });
