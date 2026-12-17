@@ -20,6 +20,13 @@ const vent = (f) => p.waitForFunction(f, null, { timeout: 600000, polling: 250 }
 const fm = (f, a) => p.evaluate(f, a);
 await vent(() => atomlabTest.solsystem.fænomen()?.vist?.());
 if (kun) await fm(() => atomlabTest.paneler.skiftKunGrafik('solsystem', true));
+// (fænomenet starter i kredsløb siden L2: land først, og gør flyvningen færdig)
+if (await fm(() => atomlabTest.solsystem.fænomen().tilstand()) === 'kredsløb') {
+  await fm(() => atomlabTest.solsystem.fænomen().land1());
+  await vent(() => atomlabTest.solsystem.fænomen().tilstand() !== 'kredsløb');
+  await fm(() => atomlabTest.solsystem.fænomen().hop());
+  await vent(() => atomlabTest.solsystem.fænomen().stillet());
+}
 await vent(() => atomlabTest.solsystem.fænomen().land()?.skygger === 1 && !atomlabTest.solsystem.fænomen().land().regner);
 await p.waitForTimeout(1500);
 for (const [id, kompas, vinkel, z, klokke] of JSON.parse(process.env.KIG ?? '[["start"]]')) {

@@ -38,12 +38,21 @@ const AFSTAND_J = 300; // enheder: så langt væk står planeten i tegningen (sk
 // eksSkala: Enceladus' is er lysere end Europas, så øjet (eksponeringen) skruer ned (lidt mere end forholdet 0,6 / 0,82 =
 // 0,73, så sneen i sol ikke bliver helt hvid).
 // fyld: lyset i skyggerne fra de solbeskinnede skrænter, flager og blokke, man ser fra skyggen (docs/fakta-maaner-lys.md):
-// isens Bond-albedo gange den del af udsynet, de fylder (skøn F ≈ 0,15). Europa ca. 0,55 · 0,15 ≈ 0,08, Enceladus ca.
-// 0,78 · 0,15 ≈ 0,12 (Bond-albedo 0,76-0,8: dens skygger er lysere).
+// isens Bond-albedo gange den del af udsynet, de fylder (skøn F ≈ 0,15). Enceladus ca. 0,78 · 0,15 ≈ 0,12 (Bond-albedo
+// 0,76-0,8: dens skygger er lysere). Europa (Måner · Europas skygger, 17. december 2026): Galileos måling 0,64 (synligt
+// lys, som det, øjet ser), F ca. 0,18 i det rodede felt og ca. 13 % mere for lyset, der kastes frem og tilbage mellem
+// isfladerne (1 / (1 − 0,64 · 0,18)): ca. 0,13 (før 0,55 · 0,15 ≈ 0,08, og skyggerne var kulsorte). omkring: en skrå
+// flade ser isen nedenfor (view factor (1 − cos)/2), så omkring ≈ albedoen / (2 · 0,55) for den del, der er i sol (ca.
+// 85 %): Europa 0,64 · 0,85 / 1,1 ≈ 0,5 (før 0,32).
 const MÅNE_LYS = {
-  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.32, fyld: 0.08, eksSkala: 1 },
+  europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.5, fyld: 0.13, eksSkala: 1 },
   enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, fyld: 0.12, eksSkala: 0.62 },
 };
+// Kanten af landskabets skygger på Europa (i tangens, se skyggeKantGlsl): kanten bliver ca. 0,75° bred i alt (før ca.
+// 0,26°, Solen selv er 0,1°), så trappen fra højdekortet (2 m pr. punkt) bliver en blød kant (ca. 5 m bred 100 m fra
+// klinten ved 16° sol, en rigtig ca. 0,7 m) i stedet for takker. En snyd for at skjule kortets punkter (Måner · Europas
+// skygger, 17. december 2026). Enceladus er uændret.
+const KANT_BLØD_EUROPA = 0.006;
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
 const KLUMPER_FULD = () => efterTrin(false, true); // (grafiktrinnet, læst når shaderen bygges)
@@ -98,7 +107,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   varying vec3 vN;
   ${LAG_GLSL}
   ${LAG_LÆS_GLSL}
-  ${skyggeKantGlsl(Number(solTan))}
+  ${skyggeKantGlsl(Number(solTan), sne ? 0 : KANT_BLØD_EUROPA)}
   ${detaljeFragment(dTrin)}
   ${blokGlsl}
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -274,7 +283,17 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     }
     float mellemSkarp = 1.0;
     #ifdef DETALJE
+    #ifdef SNE
     n = normalize(n + vec3(-dG.x, 0.0, dG.y));
+    #else
+    // Europa (Måner · Europas skygger, 17. december 2026): Jo lavere Solen står på fladen, jo mere ændrer en lille hældning
+    // lyset (forholdet vokser med cot af Solens højde), så ved lav sol blev de tegnede sprækker et tæt net af sorte og
+    // hvide striber. Hældningen og skyggerne i det små skrues ned, så kontrasten er nogenlunde som ved middag:
+    // dRo = 1,6 · tan(Solens højde over fladen), mellem 0,35 og 1 (1 fra ca. 32°, 0,43 ved 15°). Flisen er tegnet af os.
+    float iGrov = dot(normalize(vN), uSol);
+    float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
+    n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
+    #endif
     #ifdef SNE
     // Sneen: lidt mørkere i krogene og lysere på bulerne
     rel *= mix(1.0, 0.9 + 0.1 * dAO, dW) * (1.0 + 0.04 * dB);
@@ -359,8 +378,12 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
     #ifdef DETALJE
-    // (skyggerne i det små får lys fra den solbeskinnede is lige ved siden af: ca. 40 %)
+    // (skyggerne i det små får lys fra den solbeskinnede is lige ved siden af: ca. 40 %, og på Europa mindre ved lav sol, dRo)
+    #ifdef SNE
     sk *= mix(0.42, 1.0, dSk);
+    #else
+    sk *= mix(1.0 - 0.58 * dRo, 1.0, dSk);
+    #endif
     ao *= mix(1.0, dAO, 0.5);
     #endif
     #ifdef BLOKKE
@@ -426,7 +449,7 @@ const FYLD_GLSL = /* glsl */ `
 const blokHoved = (sne, solTan) => /* glsl */ `
   ${sne ? '#define SNE' : ''}
   ${LAG_GLSL}
-  ${skyggeKantGlsl(Number(solTan))}
+  ${skyggeKantGlsl(Number(solTan), sne ? 0 : KANT_BLØD_EUROPA)}
   uniform sampler2D tS0, tA0;
   ${SKYGGE_GLID_HOVED}
   uniform float uAO, uSkygger;

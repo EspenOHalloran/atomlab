@@ -21,6 +21,8 @@ Den blev trukket ud af `landskab.js` i L1, mens Mars var uændret (de samme bill
 - **Hukommelsen:** Høj 4 × 64 MB (før 4 × 2 × 16 MB i R8), Normal 28 MB (før 14), Tablet 12,5 MB (før 25, to kort pr. lag i RGBA og to grove).
 - **Til tests:** `kerne.test().glid` (`vægte` pr. lag, `skift`, `periode` og `lag` med `kort`, `ny`, `gl`, `f`), i `land().glid`.
 
+- **Kanten** (`skyggeKantGlsl(bred, blød = 0)`, 17. december 2026): `blød` er en bredere kant i tangens end Solens (`bred`). Europa bruger 0,006 (`KANT_BLØD_EUROPA` i `isverden.js`), så trappen fra højdekortet (2 m pr. punkt) bliver en blød kant. Mars og Enceladus er uændrede.
+
 ## Målingen af skyggerne (kun med `?maal`)
 - `skyggeMåling` (`følg`, `vent`, `strimler`) og `skyggeMålingLinjer()`. Stå på månerne lægger kontakterne "Skygger følger Solen" og "Skygger: vent på grafikkortet" i måleren og linjerne i "Kopiér" (`atomlabMålerLinjer`). De nulstilles, når man går ud.
 - **vent:** `gl.finish()` før hver strimmel (det, grafikkortet var bagud) og én pixel læst efter (`readRenderTargetPixels`, så der ventes, til strimlen er tegnet). Linjerne giver pr. lag og slags (grov/skarp) antal, median og højst, ms pr. 1.000 px, ventetiden og første brug af et kort (`__webglFramebuffer` fandtes ikke: kortet laves i grafikkortet nu). Kun til målingen: billederne bliver langsommere.

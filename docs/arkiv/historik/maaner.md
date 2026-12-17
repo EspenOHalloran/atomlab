@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**15. december 2026: Titans dis set fra rummet** (Opus høj, jeres fund samme dag på Iris Xe, koden i [kode/maaner-titan.md](../../kode/maaner-titan.md) under "Disen udefra").
+- **Rodårsagen:** Flybyen og "Stå på månerne" tegnede disen hver for sig. I flybyen var kuglen en skarp skive, og den løse dis udenom faldt med 60 km's skalahøjde fra jorden, så den var næsten væk ved 150 km, og det blå lag ved 500 km stod alene med en bred sort ring imellem. Fra kredsløb regnede kloden og himlen med forskellige normaler lige ved den faste kant, så kuglen sås som en skive inde i disen.
+- **Rettelsen:** Én fælles funktion, `titanUde` i `js/solsystem/atmosfaere.js`, bruges af flybyens skal, kloden og himlen. Disen er uigennemsigtig langs kanten op til 250 km (tegnet: ca. 300 km målt i ultraviolet lys, lidt lavere i synligt), bliver blødt tyndere opad (60 km), har en smal stribe med mindre dis ved ca. 455 km og det tynde, svage, blålige lag ved 500 km (West m.fl. 2018). Jorden ses kun med "Under disen".
+- Ny tekst i Saturn › Titan: "Hvad er den blå ring?" og Ærligt talt. Værktøjet `tests/vaerktoejer/titan-dis.mjs` tager billederne før og efter.
+
 **15. december 2026: Fyldlyset i skyggerne** (Opus høj, `/faktatjek` i [fakta-maaner-lys.md](../../fakta-maaner-lys.md), koden i [kode/maaner-staa.md](../../kode/maaner-staa.md) under "Lyset").
 - **Rodårsagen:** Fyldlyset fulgte Solens lys på vandret is (sin(højden)) og blev gjort mørkere i krogene med ao i anden potens. Ved lav sol er vandret is mørk, men de skrænter, man ser fra skyggen, får 3-4 gange så meget lys. Målt i før-billedet (ankomsten, 9° sol): skyggen ca. 10/255, isen i sol ca. 172/255.
 - **Rettelsen:** `fyldLys` = sollyset · `fyld` · √sin(Solens højde) · √ao, hvor `fyld` = isens Bond-albedo · ca. 0,15 (Europa 0,08, Enceladus 0,12, for Enceladus' is er lysere). Blokkene får det samme fyld, så de ikke står som sorte huller. Titan er ikke ændret (lyset er allerede diffust, kun AO).

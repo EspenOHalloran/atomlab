@@ -94,10 +94,16 @@ await s.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'staamaan
 const påEuropa = await s.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.måne?.() === 'europa', null, { timeout: 30000 }).then(() => true, () => false);
 const europaSti = await ventSti(s, 'Solsystemet › Jupiter › Stå på Europa');
 tjek('knappen fører til Stå på månerne på Europa, og stien siger "Solsystemet › Jupiter › Stå på Europa" (ikke Saturn)', påEuropa && europaSti, await sti(s));
+// Træet til venstre følger også månen (Måner · Europas skygger, 17. december 2026): Jupiter åben, og Stå på månerne valgt under Forsøg
+const træ = (s) => s.evaluate(() => ({ klode: document.querySelector('#solsystem .sol-klode.valgt')?.textContent.trim() ?? '', valgt: document.querySelector('#solsystemTræ .valgt')?.textContent.trim() ?? '', europa: [...document.querySelectorAll('#solsystemTræ .sol-sted')].some((b) => b.textContent.trim() === 'Europa') }));
+const træE = await træ(s);
+tjek('træet på Europa: Jupiter er åben, Europa står i træet, og "Stå på månerne" er valgt', træE.klode.endsWith('Jupiter') && træE.europa && træE.valgt.includes('Stå på månerne'), JSON.stringify(træE));
 // Skift måne: stien skifter med
 await s.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.klar?.(), null, { timeout: 120000, polling: 200 }).catch(() => {});
 await s.evaluate(() => window.atomlabTest.solsystem.fænomen().rejsTil('enceladus'));
 tjek('skift til Enceladus: stien siger "Solsystemet › Saturn › Stå på Enceladus"', await ventSti(s, 'Solsystemet › Saturn › Stå på Enceladus', 60000), await sti(s));
+const træS = await træ(s);
+tjek('træet på Enceladus: Saturn er åben', træS.klode.endsWith('Saturn') && træS.valgt.includes('Stå på månerne'), JSON.stringify(træS));
 // Et tryk på planeten i stien fører til planeten
 await s.click('#solsystem .topbjælke .sti-mellem');
 tjek('et tryk på "Saturn" i stien fører til Saturn', await s.waitForFunction(() => window.atomlabTest.solsystem.valgt() === 'saturn', null, { timeout: 30000 }).then(() => true, () => false)

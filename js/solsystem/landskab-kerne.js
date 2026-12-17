@@ -143,11 +143,12 @@ export function skyggeFragment({ R, bred, kant = false }) {
   }`;
 }
 // Til overfladens fragment-shader (kant: true): lys (1) eller skygge (0) fra kortets værdi. Kanten er Solens bredde, men
-// mindst ca. én skærmpixel bred (fwidth), så den ikke flimrer langt væk.
-export function skyggeKantGlsl(bred) {
+// mindst ca. én skærmpixel bred (fwidth), så den ikke flimrer langt væk. blød: en bredere kant i tangens (0: kun Solens
+// bredde). Europa bruger den, for højdekortet har kun 2 m pr. punkt, og en kant så skarp som Solen viste trappen.
+export function skyggeKantGlsl(bred, blød = 0) {
   return /* glsl */ `
   float skyggeAf(float v) {
-    float b = max(${(bred * KANT_SKALA).toFixed(5)}, 0.7 * fwidth(v)) + 0.002;
+    float b = max(${(Math.max(bred, blød) * KANT_SKALA).toFixed(5)}, 0.7 * fwidth(v)) + 0.002;
     return smoothstep(0.5 - b, 0.5 + b, v);
   }`;
 }
