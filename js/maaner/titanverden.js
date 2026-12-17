@@ -237,6 +237,7 @@ function fragment(blokGlsl = '') {
   uniform sampler2D tF0, tF1, tF2, tF3;   // jordens lysstyrke (grå, 0,5 = middel)
   uniform sampler2D tA0, tA1, tA2, tA3;   // hvor meget af himlen der ses (AO)
   uniform float uAO, uNaer;
+  uniform float uSpejl;                   // 1: kysten spejles (kun med SPEJL, 0 kun til målinger)
   uniform float uHav;                     // havets højde (m)
   uniform vec2 uSted;
   uniform vec3 uKam;                      // kameraet (m fra stedet: øst, op, syd)
@@ -325,7 +326,7 @@ function fragment(blokGlsl = '') {
       vec3 spejl = disLys(r, vec3(0.0, 1.0, 0.0), 0.0);
       #ifdef SPEJL
       // Kysten spejlet: følg den spejlede stråle hen over landskabet (2 m til ca. 6,6 km), og tegn jorden, hvor den rammer
-      {
+      if (uSpejl > 0.5) {
         float t = 2.0, ram = -1.0;
         vec2 rv = vec2(r.x, -r.z);
         for (int i = 0; i < 20; i++) {
@@ -488,7 +489,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   const opKam = { value: new THREE.Vector3(0, 1, 0) };
   const u = {
     ...kerne.u, ...lu,
-    uNaer: { value: 1 }, uHav: { value: data.hav ?? 0 }, uKamH: kamH, uOpKam: opKam, uTid: { value: 0 },
+    uNaer: { value: 1 }, uSpejl: { value: 1 }, uHav: { value: data.hav ?? 0 }, uKamH: kamH, uOpKam: opKam, uTid: { value: 0 },
     uPlask: { value: new THREE.Vector4(0, 0, 0, 0) }, uRegn: { value: 0 },
     tDetalje: { value: null }, uDetalje: { value: 0 },
   };
@@ -607,6 +608,8 @@ export function lavTitanverden({ renderer, data, hent, st }) {
 
   const hjælp = new THREE.Vector3();
   let højdeKm = 0;
+  const målDele = { blokke: true, spejl: true }; // (kun til målinger, se målDel)
+  let blokkeGemt = 0;
   return {
     gruppe,
     // Skyggekortenes og AO's regneshadere på bestilling (staamaaner.js laver dem, mens tæppet er sort)
@@ -651,7 +654,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       ru.uPx.value = renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) * kamera.zoom;
       kerne.opdater(kamM);
       // Stenene kun tæt på jorden (under ca. 400 m over kanten), og den bløde skygge under dem følger kameraet
-      blokke.gruppe.visible = kamM.position.y < 0.4;
+      blokke.gruppe.visible = målDele.blokke && kamM.position.y < 0.4;
       if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position, kamera);
     },
     // Lagene af dis under faldet (0-1)
@@ -664,6 +667,15 @@ export function lavTitanverden({ renderer, data, hent, st }) {
     højdeVed: kerne.højdeVed,
     get højdeKm() { return højdeKm; },
     nærTest(til) { u.uNaer.value = til ? 1 : 0; },
+    // Kun til målinger (?maal og maane-tid.mjs, Måner L5): 'blokke' (stenene i 3D og deres skygge) og 'spejl' (kysten
+    // spejlet i søen, kun med SPEJL) til og fra
+    målDel(navn, til) {
+      if (!(navn in målDele) || målDele[navn] === til) return;
+      målDele[navn] = til;
+      if (navn === 'spejl') u.uSpejl.value = til ? 1 : 0;
+      if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
+    },
+    målDele: () => ({ ...målDele }),
     test: () => {
       const k = kerne.test();
       const sol = hjælp.copy(u.uSol.value);

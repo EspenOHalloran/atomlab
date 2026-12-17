@@ -374,7 +374,8 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     tone = mix(tone, vec3(0.9, 0.95, 1.0), klBlaa);
     vec3 c = A * tone;
     // Skygger fra landskabet og klumperne, og hvor meget af himlen og den lyse is omkring der ses
-    float sk = mix(1.0, skyggeAf(skyggeLaes(u0, u1, u2, u3, w)), uSkygger) * klSk;
+    // (uSkygger er 0 eller 1: med 0 springes opslagene over, så kontakten "Skygger" i måleren måler det, de koster)
+    float sk = (uSkygger > 0.0 ? mix(1.0, skyggeAf(skyggeLaes(u0, u1, u2, u3, w)), uSkygger) : 1.0) * klSk;
     float ao = uAO > 0.0 ? lagLaes(tA0, tA1, tA2, tA3, u0, u1, u2, u3, w) : 1.0;
     ao = mix(1.0, ao * ao, uAO);
     #ifdef DETALJE
@@ -463,7 +464,7 @@ const blokHoved = (sne, solTan) => /* glsl */ `
 const BLOK_LYS = /* glsl */ `
   vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
     vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
-    float skJ = mix(1.0, skyggeAf(dot(texture2D(tS0, u0), uSkV[0]) + uSkS.x), uSkygger);
+    float skJ = uSkygger > 0.0 ? mix(1.0, skyggeAf(dot(texture2D(tS0, u0), uSkV[0]) + uSkS.x), uSkygger) : 1.0;
     float skL = skJ * sk;
     float ao = uAO > 0.0 ? texture2D(tA0, u0).r : 1.0;
     ao = mix(1.0, ao * ao, uAO) * (0.75 + 0.25 * max(n.y, 0.0));
@@ -839,6 +840,10 @@ export function lavIsverden({ renderer, data, hent, st }) {
   const hjælp = new THREE.Vector3();
   const hjælpQ = new THREE.Quaternion();
   let udenSkyggerGemt = null;
+  // Kun til målinger (?maal og tests/vaerktoejer/maane-tid.mjs, Måner L5): skyggerne, blokkene i 3D og planeten på himlen
+  // til og fra, så en måling på tabletten kan skille delene ad. Alt står til, når månen laves.
+  const målDele = { skygger: true, blokke: true, planet: true };
+  let blokkeGemt = 0;
   return {
     gruppe,
     // Skyggekortenes og AO's regneshadere på bestilling (staamaaner.js laver dem, mens tæppet er sort)
@@ -888,10 +893,11 @@ export function lavIsverden({ renderer, data, hent, st }) {
       }
       // Skyggerne følger Solen kun, mens landskabet ses (11. december 2026: på Tab A11 blev de regnet igen og igen i
       // kredsløb og på rejsen, når dagen gik, og det gav billeder på 55-80 ms). Ses det igen, regnes de efter Solen nu.
-      kerne.følgSol(klar && gruppe.visible);
+      kerne.følgSol(klar && gruppe.visible && målDele.skygger);
       kerne.opdater(kamM);
+      if (!målDele.skygger) u.uSkygger.value = 0; // (en runde, der var i gang, sætter den ellers til 1)
       // Blokkene kun tæt på jorden (under ca. 400 m), og deres skyggekort følger Solen og kameraet
-      blokke.gruppe.visible = kamM.position.y < 0.4;
+      blokke.gruppe.visible = målDele.blokke && kamM.position.y < 0.4;
       if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position, kamera);
     },
     // Lyset til kloden (js/maaner/maaneklode.js): Solens retning og styrke og planetens retning og lys
@@ -903,6 +909,16 @@ export function lavIsverden({ renderer, data, hent, st }) {
     højdeVed: kerne.højdeVed,
     // Kun til målinger (?maal): klumperne og rimfrosten tæt på til og fra
     nærTest(til) { u.uNaer.value = til ? 1 : 0; },
+    // Kun til målinger: 'skygger' (kortene regnes ikke, og shaderen springer opslagene over), 'blokke' (blokkene i 3D og
+    // deres skygger) og 'planet' (Jupiter eller Saturn med ringene) til og fra
+    målDel(navn, til) {
+      if (!(navn in målDele) || målDele[navn] === til) return;
+      målDele[navn] = til;
+      if (navn === 'planet') jupG.visible = til;
+      if (navn === 'skygger') u.uSkygger.value = til && u.tS0.value ? 1 : 0;
+      if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
+    },
+    målDele: () => ({ ...målDele }),
     // Kun til testen af hullet i kloden (hulPrøve i staamaaner.js): uden skygger, så kun et hul er sort (dyb skygge på isen
     // i lav sol er næsten lige så mørk, og blokkenes skygger kunne ramme et prøvepunkt)
     udenSkygger(til) {
@@ -915,7 +931,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       const planet = {
         jupiterKort: Boolean(jupiter.mesh.material.uniforms.tKort.value),
         jupiterHøjde: THREE.MathUtils.radToDeg(Math.asin(tilJ.y)), jupiterKompas: (THREE.MathUtils.radToDeg(Math.atan2(tilJ.x, -tilJ.z)) + 360) % 360,
-        jupiterBredde: THREE.MathUtils.radToDeg(2 * js.halv),
+        jupiterBredde: THREE.MathUtils.radToDeg(2 * js.halv), planetVist: jupG.visible,
       };
       return {
         måne: MÅ.id, planet: PL.id, ringe: Boolean(ringStreg),

@@ -27,6 +27,7 @@
 import * as THREE from 'three';
 import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis, sætHøjPrøve, højPrøveNu } from '../scene3d.js';
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
+import { BLOKKE_TRIN } from './blokke.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { skyggeMåling, skyggeMålingLinjer } from '../solsystem/landskab-kerne.js';
@@ -48,7 +49,7 @@ import { STÅ_PÅ_MÅNERNE } from '../data/forloeb/staa-paa-maanerne.js';
 import { TEKST_TITAN, KNAP_TITAN } from '../data/maaner/titan.js';
 import { UNDER_ISEN } from '../data/forloeb/under-isen.js';
 import {
-  STEDER, MÅNER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
+  STEDER, MÅNER, PLANETER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
   klokken, formørkelsenStarter, planetSet, højdeOgKompas, lokalt, døgnPå, fontæneStyrke, middelAnomali,
 } from '../data/maaner/staamaaner.js';
 
@@ -1151,15 +1152,29 @@ export default {
     }
     // Kun med ?maal: kontakter i måleren, så en måling på tabletten kan skille delene ad
     const højPixel = []; // (de to kontakter for skarpheden i Høj)
+    const blokkeFindes = () => BLOKKE_TRIN().til; // (blokkene i 3D findes kun i Normal og Høj)
     function måleKontakter() {
       højPixel.length = 0;
-      globalThis.atomlabMålerKontakter?.('Stå på månerne', [
-        { navn: 'Isklumper og rimfrost', til: true, skift: (til) => land?.nærTest(til) },
+      // (L5, målepakken til Tab A11 og Iris Xe: kun de kontakter, der gør noget på denne måne. De står til igen ved en ny
+      // måne, for den nye måne laves med alt til)
+      const tit = id === 'titan';
+      globalThis.atomlabMålerKontakter?.(`Stå på månerne (${MÅ.navn})`, [
+        // ("Detaljerne tæt på" hed "Isklumper og rimfrost" før Jorden tæt på: nu er det flisen med hældningen, krogene og
+        // skyggerne i det små, og uden flisen de tegnede klumper, revner og rim)
+        { navn: 'Detaljerne tæt på', til: true, skift: (til) => land?.nærTest(til) },
+        ...(blokkeFindes() ? [{ navn: tit ? 'Sten i 3D' : 'Blokke i 3D', til: true, skift: (til) => land?.målDel?.('blokke', til) }] : []),
+        ...(tit ? [] : [
+          { navn: 'Skygger', til: true, skift: (til) => land?.målDel?.('skygger', til) },
+          { navn: `${PLANETER[MÅ.planet].navn} på himlen`, til: true, skift: (til) => land?.målDel?.('planet', til) },
+        ]),
+        ...(tit && land?.test().spejl ? [{ navn: 'Spejling af kysten', til: true, skift: (til) => land?.målDel?.('spejl', til) }] : []),
+        ...(id === 'enceladus' ? [{ navn: 'Fontæner og sne', til: fontæneKontakt, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } }] : []),
         { navn: 'Skarphed 1,0', til: false, skift: (til) => skarpVagt.manuel(til ? 1 : null) },
-        { navn: 'Fontæner og sne', til: true, skift: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; } },
         // (skyggerne, mens dagen går: følger de Solen, og hvad koster hver strimmel på grafikkortet, Måner · Skyggerne glider)
-        { navn: 'Skygger følger Solen', til: skyggeMåling.følg, skift: (til) => { skyggeMåling.følg = til; } },
-        { navn: 'Skygger: vent på grafikkortet', til: skyggeMåling.vent, skift: (til) => { skyggeMåling.vent = til; } },
+        ...(tit ? [] : [
+          { navn: 'Skygger følger Solen', til: skyggeMåling.følg, skift: (til) => { skyggeMåling.følg = til; } },
+          { navn: 'Skygger: vent på grafikkortet', til: skyggeMåling.vent, skift: (til) => { skyggeMåling.vent = til; } },
+        ]),
         // (Høj som ægte Høj, docs/plan-hoej-2.md: virker kun i Høj. Pixel ×1,25 og ×1,5 udelukker hinanden)
         { navn: 'Høj: MSAA 4×', til: højPrøveNu().msaa, skift: (til) => sætHøjPrøve({ msaa: til }) },
         ...[1.25, 1.5].map((x) => ({
@@ -1696,6 +1711,14 @@ export default {
         hopNu: () => (hop ? { t: hop.t, højde: kamera.position.y * 1000 } : null),
         fontæner: () => fontæner?.test() ?? null,
         fontænerTil: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; },
+        // Målepakken (L5, som kontakterne i måleren): 'nær' (isklumper, rimfrost og småsten), 'blokke', 'skygger',
+        // 'planet', 'spejl' (Titan) og 'fontæner' til og fra. Giver delenes tilstand.
+        målDel: (navn, til) => {
+          if (navn === 'nær') land?.nærTest(til);
+          else if (navn === 'fontæner') { fontæneKontakt = til; if (fontæner) fontæner.vis = til; }
+          else land?.målDel?.(navn, til);
+          return land?.målDele?.() ?? null;
+        },
         bane: () => bane.test(),
         pusle: () => pusle.test(),
         pusleFlyt: (nr, x, y) => pusle.flytTil(nr, x, y),
