@@ -12,7 +12,7 @@
 **17. december 2026: L5, eftersyn og ydelse** (Opus xhigh i stedet for Fable, tre PR'er: #716, #717 og PR 3; drejebogens afsnit 16).
 - **Målepakken (#716):** `tests/vaerktoejer/maane-tid.mjs` og kontakter i måleren ("Detaljerne tæt på", "Skygger", "Jupiter/Saturn på himlen", "Blokke i 3D", "Fontæner og sne", "Spejling af kysten", [kode/maaner-staa-test.md](../kode/maaner-staa-test.md)). Testbrowseren: dyrest er spejlingen ved Titans sø (Normal, 46 %) og detaljerne tæt på Europa (30-37 %, nok overvurderet). Ingen kvalitet er ændret før jeres måling.
 - **Eftersynet (#717,** `maane-eftersyn.mjs`): højre panel foldet første gang på telefon på langs (scenen 593 i stedet for 329 px), navnene inden for scenen og banetegningens knap med kant og 44 px. Wow-runde 2: Europas rygge i mellemafstanden strakt ud (før lys i en pool). Wow ved alle tre ankomster.
-- **Faktatjekket (PR 3):** alle tekster mod afsnit 15: to rettet (havet "måske dobbelt så meget vand", Solens fart "i en af vores timer"). Hele testsamlingen.
+- **Faktatjekket (PR 3):** alle tekster mod afsnit 15: to rettet (havet "måske dobbelt så meget vand", Solens fart "i en af vores timer"). Hele testsamlingen: alle 86 bestod (38,5 min).
 - Før det: Europas skygger (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 ## Næste
 - **Jeres målinger:** "Stå på månerne, målepakken til Tab A11 og Iris Xe" og "Europas skygger" i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
