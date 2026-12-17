@@ -138,7 +138,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
       træ.addEventListener('click', (h) => {
         const b = h.target.closest('button');
         if (!b) return;
-        const g = åbenGruppe();
+        const g = visGruppe();
         if (b.dataset.forloeb) startForløbFraListe(forløbMed(b.dataset.forloeb));
         else if (b.dataset.tur) {
           if (!kørende?.tur?.kører()) startTur();
@@ -340,6 +340,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
   // Forsøgene (fx Årstiderne) er gruppens andre fænomener (under i listen).
   let stedVist; // det sted, træet sidst blev tegnet for (undefined = tegn igen)
   const åbenGruppe = () => grupper.find((g) => g.f === valgt || g.under.includes(valgt));
+  // Den klode, træet viser: den, fænomenet selv siger, det hører til lige nu (sti(), Stå på månerne på Europa: Jupiter),
+  // ellers gruppen, fænomenet står i (Måner · Europas skygger, 17. december 2026: træet viste Saturn åben på Europa)
+  const visGruppe = () => { const k = kørende?.sti?.()?.klode; return (k && grupper.find((x) => x.f?.id === k)) ?? åbenGruppe(); };
   const stedNu = () => (kørende?.sted ? kørende.sted() : null);
   const SLAGS = { Steder: { ikon: '📍', tekst: 'Et sted på' }, Måner: { ikon: '🌑', tekst: 'En måne ved' } };
 
@@ -439,8 +442,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
   // Tegner træet for den åbne klode. Det tredje niveau (fx Calderaen) står kun under det sted, man er ved.
   function tegnTræ(sted) {
     const boks = $('Træ');
-    const g = åbenGruppe();
+    const g = visGruppe();
     boks.replaceChildren();
+    for (const b of sektion.querySelectorAll('.sol-klode')) b.classList.toggle('valgt', grupper[b.dataset.gruppe] === g);
     if (!g) return;
     const træ = g.f?.træ;
     // Turen (fx flybyen) står øverst: ▶ Flyby · 13 stop. Den lyser, mens den kører.
@@ -485,9 +489,12 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
         }
       }
     }
-    if (g.under.length) {
+    const forsøg = g.under.filter((x) => !x.hørerTil);
+    // (et fænomen, der står under en anden klode, men hører til denne lige nu, står med her: Stå på månerne ved Jupiter)
+    if (valgt && valgt !== g.f && !g.under.includes(valgt) && !valgt.hørerTil) forsøg.push(valgt);
+    if (forsøg.length) {
       if (g.f) overskrift('Forsøg');
-      for (const f of g.under.filter((x) => !x.hørerTil)) {
+      for (const f of forsøg) {
         const k = stedKnap('', f.navn, 1, f.ikon);
         delete k.dataset.sted;
         k.dataset.id = f.id;
