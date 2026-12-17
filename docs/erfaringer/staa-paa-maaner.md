@@ -71,3 +71,4 @@ Flyttet til [staa-paa-maaner-skygger.md](staa-paa-maaner-skygger.md) (14. decemb
 
 ## Jorden tæt på
 Flyttet til [maaner-jorden.md](maaner-jorden.md) (12. december 2026, da filen blev over 20 KB).
+- **Målepakken (L5, 17. december 2026): testbrowserens procenter er en rangering, ikke grafikkortets.** `maane-tid.mjs` tegner hele billeder selv (billedløkken stoppes, `renderer.info.autoReset = false`, så kald og trekanter tæller hele billedet). SwiftShader regner på processoren, og opslag i billeder (`textureGrad`, anisotropi) koster dér meget mere end på et grafikkort, så "Detaljerne tæt på" (30-37 %) er nok overvurderet. Spejlingen af Titans kyst (46 % på Normal) er derimod regning (20 skridt i højderne pr. pixel) og koster nok også på Iris Xe. Skru først ned efter en måling på enheden, med kontakterne i måleren.
