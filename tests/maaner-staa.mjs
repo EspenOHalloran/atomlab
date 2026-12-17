@@ -218,6 +218,17 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('kikkerten: blikket mod Jupiter med zoom 4', Math.abs(kik.zoom - 4) < 0.01 && Math.abs(kik.kompas - 269.4) < 1, JSON.stringify(kik));
   await f((t) => t.kig(269.4, 3.7, 1));
 
+  // Målepakken (L5): kontakterne i måleren slår skyggerne, Jupiter og blokkene fra og til igen, og bagefter er alt som før
+  const førDele = await f((t) => ({ l: t.land(), d: t.målDel('planet', true) }));
+  const fraDele = await f((t) => { for (const d of ['skygger', 'planet', 'blokke']) t.målDel(d, false); return t.land(); });
+  await side.waitForTimeout(300);
+  const fraEfter = await f((t) => t.land());
+  const tilDele = await f((t) => { for (const d of ['skygger', 'planet', 'blokke']) t.målDel(d, true); return { l: t.land(), d: t.målDel('nær', true) }; });
+  tjek('målepakken: "Skygger", "Jupiter på himlen" og "Blokke i 3D" kan slås fra (også efter nogle billeder) og til igen, og bagefter er de som før',
+    førDele.l.skygger === 1 && førDele.l.planetVist && fraDele.skygger === 0 && !fraDele.planetVist && !fraDele.blokke.regnet && fraEfter.skygger === 0 && !fraEfter.planetVist
+      && tilDele.l.skygger === 1 && tilDele.l.planetVist && tilDele.l.blokke.regnet === førDele.l.blokke.regnet && Object.values(tilDele.d).every(Boolean),
+    JSON.stringify([førDele.d, fraEfter.skygger, tilDele.d]));
+
   // Formørkelsen: knappen stiller klokken lidt før og lader dagen gå (▶). Lidt efter starten er Solen dækket, og
   // eksponeringen går op (isen lyses kun af stjernerne og Jupiters kant)
   await side.click(`#solsystem .ui-knap:has-text("${KNAP.formørkelse}"), #solsystem button:has-text("${KNAP.formørkelse}")`);
