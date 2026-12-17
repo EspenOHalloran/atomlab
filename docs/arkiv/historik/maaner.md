@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**17. december 2026: Europas skygger** (Opus høj, jeres video 15. december, Iris Xe; koden i [kode/maaner-staa.md](../../kode/maaner-staa.md) under "Lyset", tallene i [fakta-maaner-lys.md](../../fakta-maaner-lys.md) under "Europa efter jeres video").
+- **Regnet efter:** Skyggernes længde og retning er rigtige (kl. 16:56 står Solen 15,9° oppe, og højderne er lavet ud fra skyggerne i Galileos billede ved ca. 15°). Det, der var galt, var lyset og kontrasten.
+- **Rettelsen (kun Europa):** mere lys fra den lyse is i skyggerne (`fyld` 0,08 → 0,13 med Galileos albedo 0,64, `omkring` 0,32 → 0,5 som view factor), de tegnede sprækker skrues ned ved lav sol (`dRo`, kontrasten vokser ellers med cot af Solens højde) og en blødere skyggekant (`KANT_BLØD_EUROPA`). Målt (Normal, 1280×800): skyggen kl. 16:56 ca. 30 → 47/255, stribe-nettet kl. 7 er væk, kl. 10 næsten uændret. Ingen målbar pris (få regneoperationer pr. pixel).
+- **Træet** viser nu Jupiter åben med "Stå på månerne" under Forsøg på Europa (`visGruppe()` i `faenomenskaerm.js`). `maane-kig.mjs` lander nu selv.
+
 **15. december 2026: Titans dis set fra rummet** (Opus høj, jeres fund samme dag på Iris Xe, koden i [kode/maaner-titan.md](../../kode/maaner-titan.md) under "Disen udefra").
 - **Rodårsagen:** Flybyen og "Stå på månerne" tegnede disen hver for sig. I flybyen var kuglen en skarp skive, og den løse dis udenom faldt med 60 km's skalahøjde fra jorden, så den var næsten væk ved 150 km, og det blå lag ved 500 km stod alene med en bred sort ring imellem. Fra kredsløb regnede kloden og himlen med forskellige normaler lige ved den faste kant, så kuglen sås som en skive inde i disen.
 - **Rettelsen:** Én fælles funktion, `titanUde` i `js/solsystem/atmosfaere.js`, bruges af flybyens skal, kloden og himlen. Disen er uigennemsigtig langs kanten op til 250 km (tegnet: ca. 300 km målt i ultraviolet lys, lidt lavere i synligt), bliver blødt tyndere opad (60 km), har en smal stribe med mindre dis ved ca. 455 km og det tynde, svage, blålige lag ved 500 km (West m.fl. 2018). Jorden ses kun med "Under disen".
