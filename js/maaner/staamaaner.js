@@ -34,6 +34,7 @@ import { skyggeMåling, skyggeMålingLinjer } from '../solsystem/landskab-kerne.
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
 import { navneKnap, navneTil } from '../solsystem/navne.js';
 import { lavHentebjælke, frigivBilleder } from '../hentning.js';
+import { foldFørsteGang } from '../paneler.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, visFærdig, lukFærdig } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import * as fremgang from '../fremgang.js';
@@ -117,6 +118,9 @@ export default {
     const gemt = {};
     const bjælke = lavHentebjælke();
     const skarpVagt = lavSkarphedVagt({ navn: 'Stå på månerne' }); // skarpheden efter behov på touch, mens man står (som Stå på Mars)
+    // Telefon på langs (drejebogens afsnit 7 og stilguiden B19, L5): højre panel står foldet første gang, så scenen har
+    // pladsen (før var scenen 329 px bred i laboratoriet). Fanen "‹" henter det, og valget huskes (js/paneler.js).
+    if (matchMedia('(max-height: 500px) and (orientation: landscape)').matches) foldFørsteGang('solsystem', 'højre', 'staamaaner');
 
     // ---------- Månen: kloden og landskabet i stedets retninger ----------
     // Alt, der hører til én måne, sættes i sætMåne og fjernes i fjernMåne (rejsen mellem månerne)
@@ -307,6 +311,7 @@ export default {
       ringKnap.firstChild.textContent = TEKST_M.ring;
       navneSkilte[0].textContent = TEKST_M.modJupiter;
       navneSkilte[1].textContent = TEKST_M.solen;
+      for (const el of navneSkilte) el.mål = null; // (bredden måles igen med det nye navn)
     }
 
     // Puslespillet (Europa, trin 2 og i laboratoriet)
@@ -1084,7 +1089,15 @@ export default {
       navneSkilte.forEach((el, i) => {
         const p = ps[i];
         if (el.hidden !== !p) el.hidden = !p;
-        if (p) Object.assign(el.style, { left: `${p[0]}px`, top: `${p[1] - (i === 1 ? 12 : 0)}px` });
+        if (!p) return;
+        // Inden for scenen (stilguiden B18, L5: Saturns navn stod over panelet på telefonen, for Saturn er 29° bred).
+        // Planetens navn står til venstre for kanten (transform -100 % - 10 px), Solens over prikken (-50 %, -100 % - 6 px).
+        // Bredden måles, når navnet vises første gang (teksten skifter kun med månen, sætMåne nulstiller den).
+        const [b, h] = el.mål ??= [el.offsetWidth, el.offsetHeight];
+        const v = p[2], kl = THREE.MathUtils.clamp;
+        const x = i === 0 ? kl(p[0], b + 16, v.width - 6) : kl(p[0], b / 2 + 6, v.width - b / 2 - 6);
+        const y = i === 0 ? kl(p[1], h / 2 + 6, v.height - h / 2 - 6) : kl(p[1] - 12, h + 12, v.height - 6);
+        Object.assign(el.style, { left: `${x}px`, top: `${y}px` });
       });
       // "Jupiter ›" ("Saturn ›"): når planeten har været helt uden for billedet et øjeblik, mens man står
       if (tilstand === 'står' && !drej && landetT > 3 && id !== 'titan') {
