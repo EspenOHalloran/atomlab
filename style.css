@@ -3685,7 +3685,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-bane-fold { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; margin: -2px 0 2px; padding: 2px 8px; border: 1px solid rgba(130, 170, 255, 0.25); border-radius: 8px; background: none; color: var(--tekst); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; } /* Stå på månerne: knappen, der folder banetegningen sammen (jeres fund 7. december 2026). Kant og 44 px (stilguiden A4, L5) */
 #solsystem .maane-bane-fold:hover { background: rgba(255, 255, 255, 0.08); }
 #solsystem .maane-bane-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-#solsystem .maane-bane.foldet { width: auto; padding: 3px 8px; }
+#solsystem .maane-bane.foldet { width: auto; padding: 0; }
 #solsystem .maane-bane.foldet > :not(.maane-bane-fold) { display: none; }
 #solsystem .maane-bane.foldet .maane-bane-fold { margin: 0; }
 @media (max-height: 500px) { #solsystem .maane-bane { width: 132px; padding: 4px 6px 3px; } #solsystem .maane-bane figcaption { font-size: 10px; } }
