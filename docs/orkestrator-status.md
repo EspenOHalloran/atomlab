@@ -3,6 +3,7 @@
 *Opdateret 15. december kl. ca. 19:30 UTC af orkestratoren session_01VDmQu78gSgyrJB4bq5357n ved skift til en ny orkestrator ([prompt-orkestrator-15dec.md](prompt-orkestrator-15dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
+- **17. december (orkestratoren session_01VDmQu9ghKnCarxJoP7rTsi):** Merget siden sidst: #711 Titans dis, #712 landeknap og stien. **Kører:** "Måner · Europas skygger" (session_01VDmQu9jWzxGMErgPJqgWqo, Opus høj). **Jeres go 17. december:** bagefter startes hele **L5** (Opus xhigh, drejebogens afsnit 17), også selv om den rammer ugegrænsen; den fortsætter efter nulstillingen. L5 bruger få kræfter på Enceladus og Titan (jeres ønske).
 - **Ingen arbejdssession kører** (15. december kl. ca. 19:15 UTC). Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
 - **Åbent fra #699:** Den takkede kant langs bakkens store skygge på Enceladus (terrænets 2 m pr. højdepixel) er ikke rettet. Kræver jeres go (blødere aflæsning i lag 0 eller fine detaljer tæt på).
 - **Modtageren af målinger** (session_01VDmQuBQ1Y83krbuGHhVP8H) er inaktiv. Målinger sendes direkte til orkestratoren.
