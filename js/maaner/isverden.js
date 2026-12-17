@@ -269,8 +269,11 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
       vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
       float d = (stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2;
       #ifndef SNE
-      // Europa: skarpe rygge og kanter i isen i stedet for bløde klitter (jeres fund 7. december 2026: "blød beige sand")
-      float r1 = 1.0 - abs(2.0 * stoej(q1) - 1.0), r2 = 1.0 - abs(2.0 * stoej(q2 + 7.0) - 1.0);
+      // Europa: skarpe rygge og kanter i isen i stedet for bløde klitter (jeres fund 7. december 2026: "blød beige sand").
+      // Ryggene er strakt ud ca. 3:1 i to retninger, der krydser hinanden som Europas riflede sletter (L5, wow-runde 2:
+      // ens i alle retninger lukkede de sig til ringe, der lignede lys på bunden af en pool set fra 100-500 m). Tegnet af os.
+      vec2 s1 = vec2(q1.x * 0.33, q1.y), s2 = vec2(q2.x * 0.33, q2.y);
+      float r1 = 1.0 - abs(2.0 * stoej(s1) - 1.0), r2 = 1.0 - abs(2.0 * stoej(s2 + 7.0) - 1.0);
       d = (r1 * r1 - 0.42) * m1 + (r2 * r2 - 0.42) * 0.55 * m2;
       #endif
       #ifdef SNE

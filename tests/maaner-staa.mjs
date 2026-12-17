@@ -487,7 +487,7 @@ if (!process.argv.includes('--uden-browser')) {
   await side.click('#solsystem .maane-bane-fold');
   const udfoldet = await f((t) => t.bane());
   const udMål = await side.evaluate(() => document.querySelector('#solsystem .maane-bane').getBoundingClientRect().height);
-  tjek('banetegningen står foldet sammen i laboratoriet (en knap under 44 px høj), og et tryk folder den ud', b1.foldet && foldMål.h < 44 && !udfoldet.foldet && udMål > 90 && udMål < 200, JSON.stringify([b1.foldet, foldMål, udfoldet.foldet, udMål]));
+  tjek('banetegningen står foldet sammen i laboratoriet (kun knappen, 44 px høj med kant, stilguiden A4), og et tryk folder den ud', b1.foldet && foldMål.h >= 44 && foldMål.h < 52 && !udfoldet.foldet && udMål > 90 && udMål < 200, JSON.stringify([b1.foldet, foldMål, udfoldet.foldet, udMål]));
   await side.evaluate(() => window.atomlabTest.solsystem.sætTid('pause'));
   await side.screenshot({ path: `${UD}/staa-enceladus-bane.png` });
 
