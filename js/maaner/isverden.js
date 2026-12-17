@@ -48,9 +48,10 @@ const MÅNE_LYS = {
   europa: { maks: 90000, albedo: 0.538, farve: [1.0, 0.86, 0.68], eks: 2.4, is: 0.6, omkring: 0.5, fyld: 0.13, eksSkala: 1 },
   enceladus: { maks: 60000, albedo: 0.499, farve: [1.0, 0.9, 0.72], eks: 2.4, is: 0.82, omkring: 0.62, fyld: 0.12, eksSkala: 0.62 },
 };
-// Kanten af landskabets skygger på Europa (i tangens, se skyggeKantGlsl): ca. 0,35°, godt tre gange Solens bredde
-// (0,1°), så trappen fra højdekortet (2 m pr. punkt) bliver en blød kant (et par meter bred 100 m fra klinten) i stedet
-// for takker (Måner · Europas skygger, 17. december 2026). Enceladus er uændret.
+// Kanten af landskabets skygger på Europa (i tangens, se skyggeKantGlsl): kanten bliver ca. 0,75° bred i alt (før ca.
+// 0,26°, Solen selv er 0,1°), så trappen fra højdekortet (2 m pr. punkt) bliver en blød kant (ca. 5 m bred 100 m fra
+// klinten ved 16° sol, en rigtig ca. 0,7 m) i stedet for takker. En snyd for at skjule kortets punkter (Måner · Europas
+// skygger, 17. december 2026). Enceladus er uændret.
 const KANT_BLØD_EUROPA = 0.006;
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
