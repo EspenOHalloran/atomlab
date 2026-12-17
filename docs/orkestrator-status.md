@@ -1,18 +1,19 @@
 # Orkestratoren: status
 
-*Opdateret 15. december kl. ca. 19:30 UTC af orkestratoren session_01VDmQu78gSgyrJB4bq5357n ved skift til en ny orkestrator ([prompt-orkestrator-15dec.md](prompt-orkestrator-15dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 17. december kl. ca. 22:00 UTC af orkestratoren session_01VDmQu8ByQEGMwJswsPQVKA ([prompt-orkestrator-17dec.md](prompt-orkestrator-17dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **17. december kl. ca. 16:50 UTC (skift til ny orkestrator, [prompt-orkestrator-17dec.md](prompt-orkestrator-17dec.md)):** Merget: #711 Titans dis, #712 landeknap og stien, #714 Europas skygger. **Kører:** "Måner · L5: Eftersyn og ydelse" (session_01VDmQuBUjZPre3MboEKvcvC, Opus xhigh, jeres go 17. december; må ramme ugegrænsen kl. 21:00 UTC og fortsætter bagefter). Plan godkendt: målepakken først, så eftersyn og wow-runde 2, så faktatjek.
-- **Ingen arbejdssession kører** (15. december kl. ca. 19:15 UTC). Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
+- **Ingen arbejdssession kører** (17. december kl. ca. 22:00 UTC). L5 "Måner · Eftersyn og ydelse" er færdig og arkiveret: #716 målepakken (`maane-tid.mjs`, nye kontakter i måleren), #717 eftersyn og wow-runde 2 (laboratoriet på telefon, Europas is riflet), #718 faktatjek (to Europa-formuleringer), hele samlingen 86/86. Ikke rettet: Europas klode blød 600-100 km (ca. 1 s, kræver nyt detaljekort), blokkenes skygger som sorte klatter fra 100-200 m. Solsystemets små knapper (toplinje 28-32 px, tidsknappen, to paneler på tablet) står som ét Småting-punkt.
+- 15. december: Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
 - **Åbent fra #699:** Den takkede kant langs bakkens store skygge på Enceladus (terrænets 2 m pr. højdepixel) er ikke rettet. Kræver jeres go (blødere aflæsning i lag 0 eller fine detaljer tæt på).
 - **Modtageren af målinger** (session_01VDmQuBQ1Y83krbuGHhVP8H) er inaktiv. Målinger sendes direkte til orkestratoren.
-- Sidst merget: #702.
+- Sidst merget: #718.
 - **"Småting · Høj som ægte Høj"** (session_01VDmQu8rLV4aRXvb7rmsKQY, [plan-hoej-2.md](plan-hoej-2.md)): PR 1 og 2 merget. PR 3 (skyggekanterne) i bero: kun hvis I bekræfter, at kanten stadig er takket (skærmbillede, Kopiér, måne, sted, klokken, afstand). Ellers droppes den, og luften går til 9 mio. pixel eller stenene.
-- **Næste forslag (kræver jeres go):** L5 (eftersyn og ydelse for månerne, Opus xhigh), Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
+- **Næste forslag (kræver jeres go):** Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
 - **Små ting til senere:** `docs/erfaringer/rodaarsager.md` er 20,7 KB og skal deles op.
 
 ## Venter på jer
+- **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
 - **Jeres målinger** (trinene i Ikke afprøvet): skyggerne (#699), stenene tæt på (#701: runde eller for bløde?) og fyldlyset (#702) på RTX og Iris Xe, og Tab A11.
 - **Den bestilte start af L1 10. december kl. 08:15 UTC på den gamle konto** skal slettes af jer.
 - **Prøven med sønnen** ([guide-proeven.md](guide-proeven.md)). Blokerer SF3 og Mørkt stof MS1-MS4.
