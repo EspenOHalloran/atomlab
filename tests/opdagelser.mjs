@@ -1723,7 +1723,9 @@ for (const [navn, opsætning] of [
       const n = p.querySelector('.opd-omslag-navn, .opd-ryg-navn')?.getBoundingClientRect(), å = p.querySelector('.opd-år').getBoundingClientRect();
       return !n || n.bottom <= å.top + 0.5;
     });
-    return navneOverÅret && r.every((x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.top >= 0 && x.bottom <= innerHeight + 0.5)
+    // Navnet på omslaget står helt (Galilei G1: "HUYGE…" på et omslag på 100 px)
+    const helNavn = [...document.querySelectorAll('#opdHylde .opd-omslag-navn')].every((e) => e.scrollWidth <= e.clientWidth + 0.5);
+    return navneOverÅret && helNavn && r.every((x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.top >= 0 && x.bottom <= innerHeight + 0.5)
       && [...document.querySelectorAll('#opdHylde [data-bog]')].every((e) => e.getBoundingClientRect().width >= 44);
   });
   await page.evaluate(() => atomlabTest.opdagelser.åbn('huygens'));
