@@ -12,7 +12,8 @@
 // OPSLAG. Bogen har kun de opslag, der er bygget (E20 fund 6, stilguiden A9). Opslagets slags:
 //   'forside'  portrættet, spørgsmålet, introduktionen (FORSIDE.intro: sted og en bogtekst med stort forbogstav, den røde
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
-//              FORSIDE.vignet, Einsteins lommeur med lysglimtet, eller FORSIDE.kikkert, Rømers Jupiter med de fire måner),
+//              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner, eller
+//              FORSIDE.nat, Galileis første nat i blæk),
 //              navnet og "Begynd" (kun, når bogen har flere opslag)
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
 //              lavScene(opslag, felt) fylder (bogens egen fil i js/bog/). lavScene giver et objekt med fjern(), som
@@ -205,6 +206,27 @@ export function kikkertTegning(k) {
     + '</svg>';
 }
 
+// Bogens vignet på forsiden (Galilei, G1): den første nat, 7. januar 1610, i stilen fra hans bog (docs/drejebog-galilei.md
+// afsnit 3 og 4): brunsort blæk på papiret, Jupiter som en lille ring, stjernerne som små stjernetegn med seks arme på en
+// lige linje og "Ori." (øst) og "Occ." (vest) ved enderne. n.prikker har øst i bueminutter fra Jupiters midte (+ er øst,
+// og øst er til venstre). Afstandene er de rigtige (NAT: 1 bueminut = 6,8 px), Jupiter og stjernerne er større end i
+// virkeligheden. Ingen bevægelse: Prikkerne, der flytter sig fra nat til nat, er turens wow (G2)
+const NAT = { b: 200, h: 40, bueminut: 6.8, jupiter: 5.4, stjerne: 4.4 }; // viewBox 200 × 40. Callisto (+9,1) står 62 px til venstre for Jupiter
+const stjernetegn = (x, y, r) => [0, 60, 120].map((v) => {
+  const dx = r * Math.sin(v * Math.PI / 180), dy = r * Math.cos(v * Math.PI / 180);
+  return `<line x1="${tal(x - dx)}" y1="${tal(y - dy)}" x2="${tal(x + dx)}" y2="${tal(y + dy)}"/>`;
+}).join('');
+export function natTegning(n) {
+  const { b, h, bueminut, jupiter, stjerne } = NAT, cx = b / 2, cy = h / 2;
+  const prikker = n.prikker.map((p) => `<g class="bog-nat-stjerne" data-ost="${p.øst}">${stjernetegn(cx - p.øst * bueminut, cy, stjerne)}</g>`).join('');
+  return `<svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(n.alt)}">`
+    + `<text x="4" y="${cy}" class="bog-nat-retning">${esc(n.øst)}</text>`
+    + `<text x="${b - 4}" y="${cy}" class="bog-nat-retning slut">${esc(n.vest)}</text>`
+    + `<circle cx="${cx}" cy="${cy}" r="${jupiter}" class="bog-nat-jupiter"/>`
+    + prikker
+    + '</svg>';
+}
+
 function forsideHTML(bog, f, harNæste = true) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
@@ -214,6 +236,7 @@ function forsideHTML(bog, f, harNæste = true) {
     + (f.vignet ? `<figure class="bog-galilei bog-vignet">${lommeurTegning(f.vignet)}<figcaption>${esc(f.vignet.tekst)}</figcaption></figure>`
       : f.kort ? `<figure class="bog-galilei bog-kort">${kortTegning(f.kort)}<figcaption>${esc(f.kort.tekst)}</figcaption></figure>`
       : f.kikkert ? `<figure class="bog-galilei bog-kikkert">${kikkertTegning(f.kikkert)}<figcaption>${esc(f.kikkert.tekst)}</figcaption></figure>`
+      : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`
     // "Begynd" kun, når der er noget at begynde på (stilguiden A9: kun det, der findes)
