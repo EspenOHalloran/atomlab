@@ -1005,7 +1005,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
 // og kikkerten zoomer ind på tre stjerner, men rækken på papiret kommer først efter gættet. Trin 2 starter den 8. (med den 7.
 // som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",
 // skyerne den 9., kun to den 10., og "Næste nat" giver den 11. Trin 4 lægger nætterne under hinanden og vipper dem, så man ser
-// ringene. "Det så du" har kun de veje, der er bygget, og laboratoriet har fire kapitler med "Nætterne" som standard
+// ringene. "Det så du" har kun de veje, der er bygget (og Jupiters måner), og laboratoriet har fire kapitler med "Nætterne" som standard
 {
   const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '&forloebstart#opdagelser');
   const O = (f, a) => page.evaluate(f, a);
@@ -1080,8 +1080,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Galileis tur: trin 4 lægger nætterne 7.-15. under hinanden, tiden kan stå halvvejs, og ved enden vippes nætterne, så man ser ringene fra oven',
     trin4 && knapper4.join('|') === 'Læg nætterne under hinanden' && halv.rækker.length === 9 && halv.tid > 0.45 && halv.tid < 0.55 && !halv.nået && så4.nået && så4.vip >= 1 && /måner/.test(så4.så),
     JSON.stringify({ knapper4, halv, så4 }));
-  tjek('Galileis tur: "Det så du" har kernesætningen og kun vejen "Tag turen igen" (gåden og bogen er ikke bygget endnu)',
-    /fire måner/.test(slut.tekst) && slut.veje.join('|') === 'Tag turen igen ›', JSON.stringify(slut));
+  tjek('Galileis tur: "Det så du" har kernesætningen og vejene til Jupiters måner og "Tag turen igen" (gåden og bogen er ikke bygget endnu)',
+    /fire måner/.test(slut.tekst) && slut.veje.join('|') === 'Se Jupiters måner gå rundt ›|Tag turen igen ›', JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Spring over" giver laboratoriet med de fire kapitler
   await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'kikkert');

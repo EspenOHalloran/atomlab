@@ -64,6 +64,8 @@ export const VEJE = {
   veje: [
     { tekst: 'Hvem er hvem? Sæt navne på prikkerne', opslag: 'gaaden', primær: true },
     { tekst: 'Bladr i bogen fra 1610', opslag: 'bogen' },
+    // Gør det selv (drejebogen afsnit 9): indtil G3 bygger gåden, er den den vigtige vej
+    { tekst: 'Se Jupiters måner gå rundt', fænomen: ['solsystem', 'jupiter', 'maaner'] },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
