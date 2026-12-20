@@ -99,7 +99,8 @@ function startFortælling() {
   if (næste && !veje.some((x) => x.opslag === næste.id)) veje.unshift({ opslag: næste.id, primær: true });
   const primær = veje.some((x) => x.primær);
   del.veje = veje.map((x, i) => ({
-    tekst: x.opslag === næste?.id ? bladrVidere : x.tekst,
+    // Er turen bogens sidste opslag (Galilei i G2), er næste tom, og så må vejen uden opslag ikke blive "Bladr videre"
+    tekst: næste && x.opslag === næste.id ? bladrVidere : x.tekst,
     primær: primær ? Boolean(x.primær) : i === 0,
     gør: x.opslag ? () => visOpslag(x.opslag)
       : x.fænomen ? () => åbnFænomen(...x.fænomen)
