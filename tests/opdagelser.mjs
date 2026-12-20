@@ -2,7 +2,7 @@
 // at delen åbner fra menuen og som første skærm uden fejl (test 3), hylden med Huygens og to grå rygge (et tryk stiller bogens spørgsmål),
 // forsiden og bladringen (knapper, piletaster, stryg og Esc), og at telefon og tablet på højkant ikke får noget, der
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
-// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
+// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
 import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
@@ -65,8 +65,8 @@ for (const b of byggede()) {
   }
 }
 tjek('listen: ti bøger i årets rækkefølge med navn og år, hylden har højst to grå rygge med et spørgsmål, og en bygget bog har titel, stil, portræt, forside og kun byggede opslag', !fejlListe.length, fejlListe.join('; '));
-tjek('Tycho, Huygens, Rømer og Einstein er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
-  byggede().map((b) => b.id).join() === 'tycho,huygens,roemer,einstein' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
+tjek('Tycho, Galilei, Huygens, Rømer og Einstein er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
+  byggede().map((b) => b.id).join() === 'tycho,galilei,huygens,roemer,einstein' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
   && SKÆRME.findIndex((s) => s.id === 'opdagelser') === SKÆRME.findIndex((s) => s.id === 'gaader') + 1
   && SKÆRME.find((s) => s.id === 'opdagelser')?.status === 'prøve' && SKÆRME.find((s) => s.id === 'opdagelser')?.verden === 'biblioteket');
 // Fortællingens forløb (H2, test 4 i planen): tre trin med kapitel, gæt og korte tekster, og fagordene findes i Ordbogen
@@ -387,6 +387,29 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     r.stil.ryg === '#23402f' && r.stil.rygKant === '#c9a24a' && /AtomLab Fell/.test(r.stil.skrift) && r.titel === 'Himlens ur'
     && /`roemer\.webp`.*Coning/.test(læs('billeder/biblioteket/KILDER.md')) && /'roemer':/.test(læs('billeder/biblioteket/lav_portraet.py')));
 }
+// Galileis forside (G1, docs/drejebog-galilei.md afsnit 3, 4 og 11): spørgsmålet er bogens røde tråd, introduktionen (Padova,
+// januar 1610, 45 år, nederlænderen, tre små stjerner på en linje, fem sætninger og et spørgsmål til sidst, ikke "opdagede"),
+// den første nats tegning (to stjerner mod øst og én mod vest som på blad 17, "* * O *", Io og Europa i én prik og afstandene
+// fra JPL), portrættet "omkring 70", den violette ryg og Sustermans i KILDER.md
+{
+  const g = bogMed('galilei');
+  const t = await g.tekster();
+  const i = t.FORSIDE.intro;
+  const n = t.FORSIDE.nat;
+  const sætninger = (i?.tekst.match(/[.!?](\s|$)/g) ?? []).length;
+  const læs = (f) => (existsSync(PROJEKT + f) ? readFileSync(PROJEKT + f, 'utf8') : '');
+  const tegning = n?.prikker.map((p) => p.øst).sort((a, c) => c - a).map((x) => (x > 0 ? '*' : null)).filter(Boolean).join(' ') + ' O ' + n?.prikker.filter((p) => p.øst < 0).map(() => '*').join(' ');
+  tjek('Galileis forside: spørgsmålet "Hvad var de små stjerner ved Jupiter?", introduktionen (Padova januar 1610, 45 år, nederlænderen, tre små stjerner på en linje, fem sætninger og et spørgsmål til sidst) og den første nat som "* * O *" med Io og Europa i én prik',
+    g.spørgsmål === 'Hvad var de små stjerner ved Jupiter?' && t.FORSIDE.spørgsmål === g.spørgsmål && /Padova/.test(i?.sted) && /januar 1610/.test(i?.sted)
+    && /\b45 år\b/.test(i?.tekst) && /nederlænder/.test(i?.tekst) && /tre små/.test(i?.tekst) && /lige linje/.test(i?.tekst) && !/opdag/i.test(i?.tekst) && sætninger === 5 && i.tekst.endsWith('?')
+    && tegning === '* * O *' && n.prikker.find((p) => p.facit.includes('Io'))?.facit.includes('Europa') && n.prikker.find((p) => p.facit.includes('Callisto'))?.øst === 9.1
+    && n.øst === 'Ori.' && n.vest === 'Occ.' && n.alt && !/Io|Europa|Ganymedes|Callisto|måne/i.test(n.tekst + n.alt)
+    && /omkring 70/.test(t.FORSIDE.portrætTekst) && /1635/.test(t.FORSIDE.portrætTekst) && t.FORSIDE.liv === '1564-1642' && t.OPSLAG.length === 1 && t.OPSLAG[0].slags === 'forside',
+    JSON.stringify({ sætninger, tegning }));
+  tjek('Galileis bog: ryggen er violet med guld, skriften er Fell, titlen er turens navn, og Sustermans\' portræt fra 1635 står i KILDER.md og lav_portraet.py',
+    g.stil.ryg === '#3a2645' && g.stil.rygKant === '#c9a24a' && /AtomLab Fell/.test(g.stil.skrift) && g.titel === 'Tre små stjerner' && !g.forløb && !g.scene
+    && /`galilei\.webp`.*Sustermans.*1635/.test(læs('billeder/biblioteket/KILDER.md')) && /'galilei':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
 // Rømers tur (R2, drejebogen afsnit 5, test 4): fire trin med kapitel og gæt i de tre sidste (det rigtige ikke samme sted),
 // højst to sætninger i hver Så og tre i hvert Spørg, ordet formørkelse i Ordbogen, kernesætning A, og ingen af fælderne
 // (16. november, "Rømer så"). Tallene: Lyset er ca. 36 minutter om vejen 14. august og 46 den 9. november (Horizons), Io
@@ -481,8 +504,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.evaluate(() => { location.hash = '#opdagelser'; });
   const hylde = await vent(page, påHylden, null, 15000);
   const ryg = await page.evaluate(() => atomlabTest.opdagelser.hylde());
-  tjek('fra menuen: hentes først, når delen åbnes, og hylden har Tycho, Huygens, Rømer og Einstein med omslaget frem og kun to grå rygge (Ørsted og Curie)',
-    !førHentet && hylde && ryg.map((r) => r.id).join() === 'tycho,huygens,roemer,oersted,curie,einstein' && ryg.filter((r) => r.bygget).map((r) => r.id).join() === 'tycho,huygens,roemer,einstein', JSON.stringify(ryg));
+  tjek('fra menuen: hentes først, når delen åbnes, og hylden har Tycho, Galilei, Huygens, Rømer og Einstein med omslaget frem og kun to grå rygge (Ørsted og Curie)',
+    !førHentet && hylde && ryg.map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,oersted,curie,einstein' && ryg.filter((r) => r.bygget).map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,einstein', JSON.stringify(ryg));
   // Omslagene: titlen og navnet står inden for omslaget (Tychos titel fylder to linjer, T1)
   const omslag = await page.evaluate(() => [...document.querySelectorAll('#opdHylde .opd-omslag')].every((o) => {
     const r = o.getBoundingClientRect();
@@ -544,6 +567,29 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Rømers omslag åbner forsiden med spørgsmålet, Conings portræt og kikkerten med Jupiter, fire måner og navnet Io, og uden "Begynd", når der kun er forsiden',
     roemerÅben && roemer.titel === 'Hvorfor kom Io for sent?' && roemer.portræt?.endsWith('roemer.webp') && roemer.jupiter && roemer.måner === 4 && roemer.navn === 'Io'
     && roemer.begynd === (roemer.antal > 1) && roemer.ryg === '#23402f', JSON.stringify(roemer));
+  await page.keyboard.press('Escape');
+  await vent(page, påHylden);
+  // Galileis omslag (G1) åbner forsiden med spørgsmålet, Sustermans' portræt og den første nat i blæk: Jupiter som en ring,
+  // to stjerner til venstre (øst) og én til højre, "Ori." og "Occ.". Bogen har kun forsiden, så "Begynd" er der ikke (A9)
+  await page.click('#opdHylde [data-bog="galilei"]');
+  const galileiÅben = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'galilei');
+  const galilei = await page.evaluate(() => {
+    const j = document.querySelector('#opdBog .bog-nat .bog-nat-jupiter')?.getBoundingClientRect();
+    const st = [...document.querySelectorAll('#opdBog .bog-nat .bog-nat-stjerne')].map((e) => e.getBoundingClientRect());
+    return {
+      titel: document.querySelector('#opdBog .bog-titel')?.textContent,
+      portræt: document.querySelector('#opdBog .bog-portræt img')?.getAttribute('src'),
+      venstre: st.filter((x) => j && x.right < j.left).length, højre: st.filter((x) => j && x.left > j.right).length,
+      linje: st.every((x) => j && Math.abs((x.top + x.bottom) / 2 - (j.top + j.bottom) / 2) < 1),
+      retning: [...document.querySelectorAll('#opdBog .bog-nat .bog-nat-retning')].map((e) => e.textContent).join(),
+      begynd: !!document.querySelector('#opdBog .bog-begynd'),
+      antal: atomlabTest.opdagelser.vist().antal,
+      ryg: document.querySelector('#opdHylde [data-bog="galilei"]')?.style.getPropertyValue('--ryg'),
+    };
+  });
+  tjek('Galileis omslag åbner forsiden med spørgsmålet, Sustermans\' portræt og den første nat (to stjerner mod øst, én mod vest, på en linje, "Ori." og "Occ."), og uden "Begynd", når der kun er forsiden',
+    galileiÅben && galilei.titel === 'Hvad var de små stjerner ved Jupiter?' && galilei.portræt?.endsWith('galilei.webp') && galilei.venstre === 2 && galilei.højre === 1 && galilei.linje
+    && galilei.retning === 'Ori.,Occ.' && galilei.begynd === (galilei.antal > 1) && galilei.ryg === '#3a2645', JSON.stringify(galilei));
   await page.keyboard.press('Escape');
   await vent(page, påHylden);
   // En grå ryg åbner ingen bog, men stiller bogens spørgsmål
@@ -1677,7 +1723,9 @@ for (const [navn, opsætning] of [
       const n = p.querySelector('.opd-omslag-navn, .opd-ryg-navn')?.getBoundingClientRect(), å = p.querySelector('.opd-år').getBoundingClientRect();
       return !n || n.bottom <= å.top + 0.5;
     });
-    return navneOverÅret && r.every((x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.top >= 0 && x.bottom <= innerHeight + 0.5)
+    // Navnet på omslaget står helt (Galilei G1: "HUYGE…" på et omslag på 100 px)
+    const helNavn = [...document.querySelectorAll('#opdHylde .opd-omslag-navn')].every((e) => e.scrollWidth <= e.clientWidth + 0.5);
+    return navneOverÅret && helNavn && r.every((x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.top >= 0 && x.bottom <= innerHeight + 0.5)
       && [...document.querySelectorAll('#opdHylde [data-bog]')].every((e) => e.getBoundingClientRect().width >= 44);
   });
   await page.evaluate(() => atomlabTest.opdagelser.åbn('huygens'));
@@ -1731,6 +1779,17 @@ for (const [navn, opsætning] of [
     return { portræt: ses('#opdBog .bog-portræt img'), titel: ses('#opdBog .bog-titel'), intro: ses('#opdBog .bog-intro-tekst'), kikkert: !k?.offsetWidth || (k.getBoundingClientRect().right <= innerWidth + 0.5 && k.getBoundingClientRect().left >= 0), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   tjek(`${navn}: Rømers forside har portrættet, spørgsmålet og introduktionen fremme uden at rulle, kikkerten er inden for skærmen, og intet går ud til siden`, rf.portræt && rf.titel && rf.intro && rf.kikkert && !rf.bred, JSON.stringify(rf));
+  // Galileis forside (G1): portrættet, spørgsmålet og introduktionen ses uden at rulle, tegningen af den første nat er inden for
+  // skærmen (eller skjult på en lille telefon og en lav skærm på langs), og intet går ud til siden
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('galilei'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'galilei');
+  const gf = await page.evaluate(() => {
+    const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
+    const ses = (s) => { const x = document.querySelector(s)?.getBoundingClientRect(); return !!x && x.top >= ramme.top - 0.5 && x.top < ramme.bottom && x.left >= 0 && x.right <= innerWidth + 0.5; };
+    const n = document.querySelector('#opdBog .bog-nat');
+    return { portræt: ses('#opdBog .bog-portræt img'), titel: ses('#opdBog .bog-titel'), intro: ses('#opdBog .bog-intro-tekst'), nat: !n?.offsetWidth || (n.getBoundingClientRect().right <= innerWidth + 0.5 && n.getBoundingClientRect().left >= 0), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  tjek(`${navn}: Galileis forside har portrættet, spørgsmålet og introduktionen fremme uden at rulle, tegningen af den første nat er inden for skærmen, og intet går ud til siden`, gf.portræt && gf.titel && gf.intro && gf.nat && !gf.bred, JSON.stringify(gf));
   // Einsteins forside (E1): portrættet, spørgsmålet og introduktionens første linje ses uden at rulle, vignetten er inden for
   // skærmen (eller skjult på en lille telefon), og intet går ud til siden
   await page.evaluate(() => atomlabTest.opdagelser.åbn('einstein'));

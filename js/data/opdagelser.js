@@ -31,7 +31,17 @@ export const BØGER = [
     forløb: 'den-nye-stjerne',
     scene: () => import('../bog/tycho.js'),
   },
-  { id: 'galilei', navn: 'Galileo Galilei', kort: 'Galilei', år: 1610, ejefald: 'Galileis', om: 'Jupiters måner' },
+  {
+    id: 'galilei', navn: 'Galileo Galilei', kort: 'Galilei', år: 1610, ejefald: 'Galileis', om: 'Jupiters måner', spørgsmål: 'Hvad var de små stjerner ved Jupiter?',
+    // Titlen er navnet på turen (drejebogen afsnit 2, opslag 2)
+    titel: 'Tre små stjerner', bygget: true,
+    portræt: 'billeder/biblioteket/galilei.webp',
+    // Et lille trykt hæfte fra Venedig i 1610 (docs/drejebog-galilei.md afsnit 3): varmt, lidt gulligt papir, brunsort
+    // blæk og en dyb violet ryg med guld, så den ikke ligner Huygens' røde, Tychos blå, Rømers grønne eller Einsteins
+    // vinrøde. Ingen forløb og scene endnu (G1, som Rømer i R1): Turen kommer i G2
+    stil: { papir: '#f1e3c2', papirMørk: '#dcc89c', blæk: '#2a1c12', ryg: '#3a2645', rygKant: '#c9a24a', skrift: SKRIFT_1600 },
+    tekster: () => import('./opdagelser/galilei.js'),
+  },
   {
     id: 'huygens', navn: 'Christiaan Huygens', kort: 'Huygens', år: 1656, ejefald: 'Huygens\'', om: 'Saturns ring', titel: 'Saturns ører', bygget: true,
     portræt: 'billeder/biblioteket/huygens.webp',

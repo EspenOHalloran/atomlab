@@ -80,6 +80,20 @@ PERSONER = {
         'baggrund': 0.5,
         'detalje': 1.6,
     },
+    'galilei': {
+        # Justus Sustermans, 1635 (Uffizi). Commons: "Justus Sustermans - Portrait of Galileo Galilei (Uffizi).jpg",
+        # 2.113 x 2.500 px, Public domain (Sustermans døde 1681). Et foto af et maleri, hvis beskyttelse er udløbet, har
+        # ingen egen ret i Danmark (§ 70 stk. 4). Ikke filen med "1636" i navnet (Greenwich, et andet maleri,
+        # docs/drejebog-galilei.md afsnit 11). Udsnittet er hovedet, skægget og kraven
+        'fil': 'galilei.jpg',
+        'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/'
+               'Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29.jpg/'
+               '960px-Justus_Sustermans_-_Portrait_of_Galileo_Galilei_%28Uffizi%29.jpg',
+        'udsnit': (140, 0, 800, 825),    # i kilden (960 x 1136), 4:5
+        'gamma': 0.6,                    # mørk baggrund og mørk dragt: lyst nok til, at skægget og panden står frem
+        'baggrund': 0.45,
+        'detalje': 1.6,
+    },
 }
 
 
