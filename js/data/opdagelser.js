@@ -38,9 +38,12 @@ export const BØGER = [
     portræt: 'billeder/biblioteket/galilei.webp',
     // Et lille trykt hæfte fra Venedig i 1610 (docs/drejebog-galilei.md afsnit 3): varmt, lidt gulligt papir, brunsort
     // blæk og en dyb violet ryg med guld, så den ikke ligner Huygens' røde, Tychos blå, Rømers grønne eller Einsteins
-    // vinrøde. Ingen forløb og scene endnu (G1, som Rømer i R1): Turen kommer i G2
+    // vinrøde
     stil: { papir: '#f1e3c2', papirMørk: '#dcc89c', blæk: '#2a1c12', ryg: '#3a2645', rygKant: '#c9a24a', skrift: SKRIFT_1600 },
     tekster: () => import('./opdagelser/galilei.js'),
+    // Turen (G2): forløbet i js/data/forloeb/galilei.js og tegningerne i js/bog/galilei.js (hentes, når bogen åbnes)
+    forløb: 'tre-smaa-stjerner',
+    scene: () => import('../bog/galilei.js'),
   },
   {
     id: 'huygens', navn: 'Christiaan Huygens', kort: 'Huygens', år: 1656, ejefald: 'Huygens\'', om: 'Saturns ring', titel: 'Saturns ører', bygget: true,

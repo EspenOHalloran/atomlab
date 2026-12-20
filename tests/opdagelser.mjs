@@ -2,7 +2,7 @@
 // at delen åbner fra menuen og som første skærm uden fejl (test 3), hylden med Huygens og to grå rygge (et tryk stiller bogens spørgsmål),
 // forsiden og bladringen (knapper, piletaster, stryg og Esc), og at telefon og tablet på højkant ikke får noget, der
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
-// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
+// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
 import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
@@ -74,7 +74,7 @@ tjek('Tycho, Galilei, Huygens, Rømer og Einstein er de byggede bøger, og delen
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 4) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2) og Einstein
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 5) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein og Galilei (G2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -404,11 +404,61 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && /\b45 år\b/.test(i?.tekst) && /nederlænder/.test(i?.tekst) && /tre små/.test(i?.tekst) && /lige linje/.test(i?.tekst) && !/opdag/i.test(i?.tekst) && sætninger === 5 && i.tekst.endsWith('?')
     && tegning === '* * O *' && n.prikker.find((p) => p.facit.includes('Io'))?.facit.includes('Europa') && n.prikker.find((p) => p.facit.includes('Callisto'))?.øst === 9.1
     && n.øst === 'Ori.' && n.vest === 'Occ.' && n.alt && !/Io|Europa|Ganymedes|Callisto|måne/i.test(n.tekst + n.alt)
-    && /omkring 70/.test(t.FORSIDE.portrætTekst) && /1635/.test(t.FORSIDE.portrætTekst) && t.FORSIDE.liv === '1564-1642' && t.OPSLAG.length === 1 && t.OPSLAG[0].slags === 'forside',
+    && /omkring 70/.test(t.FORSIDE.portrætTekst) && /1635/.test(t.FORSIDE.portrætTekst) && t.FORSIDE.liv === '1564-1642' && t.OPSLAG[0].slags === 'forside',
     JSON.stringify({ sætninger, tegning }));
   tjek('Galileis bog: ryggen er violet med guld, skriften er Fell, titlen er turens navn, og Sustermans\' portræt fra 1635 står i KILDER.md og lav_portraet.py',
-    g.stil.ryg === '#3a2645' && g.stil.rygKant === '#c9a24a' && /AtomLab Fell/.test(g.stil.skrift) && g.titel === 'Tre små stjerner' && !g.forløb && !g.scene
+    g.stil.ryg === '#3a2645' && g.stil.rygKant === '#c9a24a' && /AtomLab Fell/.test(g.stil.skrift) && g.titel === 'Tre små stjerner' && g.forløb === 'tre-smaa-stjerner' && typeof g.scene === 'function'
     && /`galilei\.webp`.*Sustermans.*1635/.test(læs('billeder/biblioteket/KILDER.md')) && /'galilei':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
+// Galileis tur (G2, docs/drejebog-galilei.md afsnit 5 og 14, test 4): fire trin med kapitel, gæt i de tre første (hvert valg
+// har sit svar), højst to sætninger i Så, og ingen fælde ("opdagede" den 7. januar). Prikkerne nat for nat står, hvor JPL
+// Horizons har månerne på Galileis time (højst 0,05′ fra tallene, to måner i én prik er tættere end ÉN_PRIK), skjulte måner
+// er tæt ved Jupiter, og månerne uden for tegningen er uden for synsfeltet. Rækkerne ligner Galileis: "* * O *" den 7.,
+// "O * * *" den 8. osv. Månerne går mod uret set fra nord: Foran Jupiter (z < 0) går de mod vest
+{
+  const g = bogMed('galilei');
+  const fl = forløbMed(g.forløb);
+  const t = await g.tekster();
+  const sætn = (x) => ((x ?? '').replace(/\b(ca|fx)\. /g, '').replace(/\d\. /g, '').match(/[.!?](\s|$)/g) ?? []).length;
+  const fejlG = [];
+  if (!fl || fl.del !== 'opdagelser' || fl.trin.map((x) => x.id).join() !== 'kikkert,flytter,skyer,fire') fejlG.push('trinene');
+  for (const x of fl?.trin ?? []) {
+    if (!x.kapitel || !x.gør || !x.så || sætn(x.så) > 2 || !x.spørg?.endsWith('?')) fejlG.push(`${x.id}: teksterne`);
+    if (x.id !== 'fire' && !(x.gæt?.valg.length >= 2 && x.gæt.valg.every((v) => v.tekst && v.svar))) fejlG.push(`${x.id}: gættet`);
+    for (const o of x.ord ?? []) if (!ORDBOG.some((y) => y.id === o)) fejlG.push(`${x.id}: ordet ${o}`);
+  }
+  const alt = JSON.stringify({ ...fl, del: '' }) + JSON.stringify(t.VEJE) + JSON.stringify(t.FRI);
+  if (fl?.trin[0].kapitel !== 'Padova, 7. januar 1610' || /opdag/i.test(alt) || /\b(Io|Europa|Ganymedes|Callisto)\b/.test(JSON.stringify(fl?.trin.slice(0, 3)))
+    || !/fire måner/.test(fl?.kernesætning) || !/Venus og Merkur/.test(fl?.trin[2].så) || !fl?.opsamling?.hvorfor || !fl?.opsamling?.betydning) fejlG.push('kernesætningen eller fælderne');
+  if (t.OPSLAG.find((o) => o.id === 'fortaelling')?.slags !== 'scene' || t.FRI.kapitler.map((k) => k.id).join() !== 'kikkert,flytter,skyer,fire'
+    || !t.VEJE.veje.find((v) => v.igen) || !t.VEJE.veje.find((v) => v.primær)?.opslag) fejlG.push('opslaget');
+  // Prikkerne mod JPL-tallene
+  const tegninger = [];
+  for (const nat of t.NÆTTER) {
+    if (nat.skyer) { tegninger.push('skyer'); continue; }
+    const h = t.nattensTimer(nat);
+    for (const p of nat.prikker) {
+      const xs = p.facit.map((m) => t.måneSted(m, h).x);
+      const midt = xs.reduce((a, b) => a + b, 0) / xs.length;
+      if (Math.abs(midt - p.øst) > 0.05 || Math.max(...xs) - Math.min(...xs) >= t.ÉN_PRIK || Math.abs(p.øst) > t.SYNSFELT) fejlG.push(`${nat.dag}. jan.: prikken ${p.facit} ${midt.toFixed(2)}`);
+    }
+    for (const m of nat.skjult ?? []) if (Math.abs(t.måneSted(m, h).x) >= t.SKJULT_INDEN) fejlG.push(`${nat.dag}. jan.: ${m} er ikke skjult`);
+    for (const m of nat.ude ?? []) if (Math.abs(t.måneSted(m, h).x) <= t.SYNSFELT) fejlG.push(`${nat.dag}. jan.: ${m} er ikke ude`);
+    const alle = [...nat.prikker.flatMap((p) => p.facit), ...(nat.skjult ?? []), ...(nat.ude ?? [])].sort().join();
+    if (alle !== [...t.NAVNE].sort().join()) fejlG.push(`${nat.dag}. jan.: ikke alle fire måner`);
+    const øst = nat.prikker.filter((p) => p.øst > 0).length, vest = nat.prikker.length - øst;
+    tegninger.push([...Array(øst).fill('*'), 'O', ...Array(vest).fill('*')].join(' '));
+  }
+  if (tegninger.join('|') !== '* * O *|O * * *|skyer|* * O|* * O|* * O *|* O * * *|skyer|O * * * *') fejlG.push(`tegningerne ${tegninger.join('|')}`);
+  if (t.NÆTTER.find((n) => n.dag === 15)?.time !== 19 || !t.NÆTTER.find((n) => n.dag === 13)?.fire || !t.NÆTTER.find((n) => n.dag === 11)?.prikker[0].stor) fejlG.push('15., 13. eller 11. januar');
+  // Retningen: foran Jupiter (z < 0) bliver x mindre (mod vest), bagved bliver den større
+  for (const m of t.NAVNE) for (let h = 3; h < t.SIDSTE_TIME - 2; h += 6) {
+    const a = t.måneSted(m, h), b = t.måneSted(m, h + 2);
+    if (Math.abs(a.x) < 1 && Math.abs(a.z) > 1 && Math.sign(b.x - a.x) !== Math.sign(a.z)) { fejlG.push(`retningen for ${m}`); break; }
+  }
+  if (t.datoKort(t.NÆTTER[0]) !== '7. jan.' || Math.abs(t.måneSted('Callisto', 17).x - 9.07) > 0.02) fejlG.push('datoen eller Callisto den 7.');
+  tjek('Galileis tur: fire trin (7. januar, 8. januar, skyer og fire) med korte tekster og gæt, ingen navne på månerne før trin 4, og prikkerne nat for nat står, hvor JPL har månerne ("* * O *", "O * * *" … "O * * * *")',
+    !fejlG.length, fejlG.join('; '));
 }
 // Rømers tur (R2, drejebogen afsnit 5, test 4): fire trin med kapitel og gæt i de tre sidste (det rigtige ikke samme sted),
 // højst to sætninger i hver Så og tre i hvert Spørg, ordet formørkelse i Ordbogen, kernesætning A, og ingen af fælderne
@@ -951,6 +1001,104 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await ctx.close();
 }
 
+// Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,
+// og kikkerten zoomer ind på tre stjerner, men rækken på papiret kommer først efter gættet. Trin 2 starter den 8. (med den 7.
+// som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",
+// skyerne den 9., kun to den 10., og "Næste nat" giver den 11. Trin 4 lægger nætterne under hinanden og vipper dem, så man ser
+// ringene. "Det så du" har kun de veje, der er bygget (og Jupiters måner), og laboratoriet har fire kapitler med "Nætterne" som standard
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '&forloebstart#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  const T = () => O(() => atomlabTest.opdagelser.scene().tilstand());
+  const fase = (f) => vent(page, (f) => atomlabTest.opdagelser.forløb.fase() === f, f, 15000);
+  const linje = () => O(() => ({ så: document.querySelector('.forløb-linje .fl-så')?.textContent ?? '', fase: atomlabTest.opdagelser.forløb.fase(), gæt: document.querySelectorAll('.forløb-linje .fl-gæt').length }));
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('galilei'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'tre-smaa-stjerner' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'kikkert');
+  const kapitel = await O(() => document.querySelector('#opdBog .bog-kapitel')?.textContent);
+  // Trin 1: træk ringen med musen hen over Jupiter
+  const før1 = await T();
+  const l = await O(() => atomlabTest.opdagelser.scene().lærred());
+  await page.mouse.move(l.x + før1.ring.x, l.y + før1.ring.y);
+  await page.mouse.down();
+  await page.mouse.move(l.x + (før1.ring.x + før1.jupiter.x) / 2, l.y + (før1.ring.y + før1.jupiter.y) / 2, { steps: 5 });
+  await page.mouse.move(l.x + før1.jupiter.x - 10, l.y + før1.jupiter.y, { steps: 5 });
+  await page.mouse.up();
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().stjerner, null, 6000);
+  await page.waitForTimeout(400);
+  const zoom = { ...(await T()), ...(await linje()) };
+  await page.click('.forløb-linje .fl-gæt >> nth=1');
+  const trin1 = await fase('så');
+  const så1 = { ...(await T()), ...(await linje()) };
+  await page.click('.forløb-linje .fl-næste');
+  // Trin 2: 8. og 7. januar
+  await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'flytter');
+  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  const knapper2 = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
+  const nat8 = await T();
+  await page.click('.forløb-linje .fl-handling >> text=7. jan.');
+  await page.waitForTimeout(700);
+  const nat7 = await T();
+  await page.click('.forløb-linje .fl-handling >> text=8. jan.');
+  const trin2 = await fase('så');
+  const så2 = { ...(await T()), ...(await linje()) };
+  await page.click('.forløb-linje .fl-næste');
+  // Trin 3: skyerne den 9., to stjerner den 10., og "Næste nat" giver den 11.
+  await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'skyer');
+  const sky9 = await vent(page, () => { const x = atomlabTest.opdagelser.scene().tilstand(); return x.nat === 9 && x.sky > 0.3; }, null, 5000);
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().nat === 10, null, 8000);
+  const nat10 = await T();
+  await page.click('.forløb-linje .fl-gæt >> nth=2');
+  await page.click('.forløb-linje .fl-handling >> text=Næste nat');
+  const trin3 = await fase('så');
+  const så3 = { ...(await T()), ...(await linje()) };
+  await page.click('.forløb-linje .fl-næste');
+  // Trin 4: nætterne under hinanden (spolet frem), tiden halvvejs og til enden, og så vippes de af sig selv
+  await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'fire');
+  const knapper4 = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
+  await O(() => atomlabTest.opdagelser.scene().spol());
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().strimmel === 1, null, 6000);
+  await O(() => atomlabTest.opdagelser.scene().tid(0.5));
+  await page.waitForTimeout(1500);
+  const halv = await T();
+  await O(() => atomlabTest.opdagelser.scene().tid(1));
+  const trin4 = await fase('så');
+  const så4 = { ...(await T()), ...(await linje()) };
+  await page.click('.forløb-linje .fl-næste');
+  await fase('slut');
+  const slut = await læsSlutBog(page);
+  tjek('Galileis tur starter efter "Begynd" med "Padova, 7. januar 1610", ringen trækkes med musen hen over Jupiter, og kikkerten zoomer ind på tre stjerner, mens gættet står',
+    startet && kapitel === 'Padova, 7. januar 1610' && før1.zoom === 0 && zoom.zoom === 1 && zoom.prikker === 3 && zoom.øst === 2 && zoom.fase !== 'så' && zoom.gæt === 2 && !zoom.rækker.length,
+    JSON.stringify({ kapitel, før1, zoom }));
+  tjek('Galileis tur: efter gættet kommer rækken den 7. på papiret, og 8. januar har tre stjerner vest for Jupiter (rækken "O * * *")',
+    trin1 && så1.rækker.join() === '7' && /lige linje/.test(så1.så) && trin2 && knapper2.join('|') === '7. jan.|8. jan.' && nat8.nat === 8 && nat8.prikker === 3 && nat8.øst === 0
+    && nat7.nat === 7 && nat7.øst === 2 && så2.nat === 8 && så2.rækker.join() === '7,8' && /forkerte vej/.test(så2.så), JSON.stringify({ så1, knapper2, nat8, nat7, så2 }));
+  tjek('Galileis tur: skyer den 9., kun to stjerner den 10. (mod øst), og "Næste nat" giver den 11. med en række til (dagene uden række er tomme rækker)',
+    sky9 && nat10.prikker === 2 && nat10.øst === 2 && trin3 && så3.nat === 11 && så3.rækker.join() === '7,8,9,10,11' && /Venus og Merkur/.test(så3.så), JSON.stringify({ nat10, så3 }));
+  tjek('Galileis tur: trin 4 lægger nætterne 7.-15. under hinanden, tiden kan stå halvvejs, og ved enden vippes nætterne, så man ser ringene fra oven',
+    trin4 && knapper4.join('|') === 'Læg nætterne under hinanden' && halv.rækker.length === 9 && halv.tid > 0.45 && halv.tid < 0.55 && !halv.nået && så4.nået && så4.vip >= 1 && /måner/.test(så4.så),
+    JSON.stringify({ knapper4, halv, så4 }));
+  tjek('Galileis tur: "Det så du" har kernesætningen og vejene til Jupiters måner og "Tag turen igen" (gåden og bogen er ikke bygget endnu)',
+    /fire måner/.test(slut.tekst) && slut.veje.join('|') === 'Se Jupiters måner gå rundt ›|Tag turen igen ›', JSON.stringify(slut));
+  // "Tag turen igen" starter forfra, og "Spring over" giver laboratoriet med de fire kapitler
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
+  const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'kikkert');
+  await page.click('.forløb-linje .fl-spring');
+  await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
+  const lab = await O(() => ({ kapitler: [...document.querySelectorAll('#opdBog .hs-kapitler .hs-kapitel')].map((k) => k.textContent), knapper: [...document.querySelectorAll('#opdBog .ts-knapper .hs-kapitel')].map((k) => k.textContent), t: atomlabTest.opdagelser.scene().tilstand(), låst: atomlabTest.opdagelser.låst() }));
+  await page.click('#opdBog .hs-kapitler .hs-kapitel >> text=Nat for nat');
+  const labNat = await O(() => ({ t: atomlabTest.opdagelser.scene().tilstand(), knapper: [...document.querySelectorAll('#opdBog .ts-knapper .hs-kapitel')].map((k) => k.textContent) }));
+  await page.click('#opdBog .ts-knapper .hs-kapitel >> text=Næste nat');
+  await page.waitForTimeout(300);
+  const labNæste = await T();
+  tjek('Galileis tur: "Tag turen igen" starter forfra, og laboratoriet har fire kapitler med "Nætterne" som standard ("Lad tiden gå" og "Fra oven") og "Nat for nat" med knapperne',
+    igen && lab.kapitler.join('|') === '7. januar|7. og 8. januar|Nat for nat|Nætterne' && lab.t.lab === 'fire' && !lab.låst && lab.knapper.join('|') === 'Lad tiden gå|Fra oven'
+    && labNat.t.lab === 'skyer' && labNat.knapper.join('|') === '‹ Natten før|Næste nat ›' && labNæste.nat !== labNat.t.nat, JSON.stringify({ lab, labNat, labNæste }));
+  await ctx.close();
+}
+
 // Einsteins tur (E2, test 5): starter efter "Begynd" med "Bern, 1905". Lygterne tænder, når de står ud for hinanden, og
 // glimtene når målet samtidig. Fartknapperne kommer først bagefter. Rundturen ved 87 % giver 9,9 af 20 sekunder, timen
 // giver 0,000 000 004 g, og GPS-uret er bagud ved rumstationen og 38 foran ved GPS-højden. "Det så du" har kun de veje, der
@@ -1111,6 +1259,34 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Rømers tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målR.length === 4 && målR.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målR));
+  // Galileis tur (G2): i alle fire trin har lærredet plads, alt er inden for skærmen, og vejen op dækker ikke kapitlets titel
+  await O(() => atomlabTest.opdagelser.hylden());
+  await O(() => atomlabTest.opdagelser.åbn('galilei'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const målG = [];
+  for (const trin of ['kikkert', 'flytter', 'skyer', 'fire']) {
+    await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
+    if (trin !== 'fire') await page.click('.forløb-linje .fl-gæt >> nth=0');
+    await O(() => atomlabTest.opdagelser.forløb.visMigNu());
+    if (trin === 'fire') await O(() => atomlabTest.opdagelser.scene().vip(1));
+    await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+    await page.waitForTimeout(250);
+    målG.push(await O(() => {
+      const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
+      const c = document.querySelector('#opdBog canvas').getBoundingClientRect();
+      const ting = [...document.querySelectorAll('.forløb-linje button')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect());
+      const kap = document.querySelector('#opdBog .bog-kapitel'), hylde = document.querySelector('#opdagelser .topbjælke .sti-op').getBoundingClientRect();
+      const r = document.createRange();
+      r.selectNodeContents(kap);
+      const tk = r.getBoundingClientRect();
+      const dækker = tk.left < hylde.right && tk.right > hylde.left && tk.top < hylde.bottom && tk.bottom > hylde.top;
+      return { trin: atomlabTest.opdagelser.forløb.trin(), lærred: Math.round(Math.min(c.width, c.height)), inde: inde(c) && ting.every(inde), bred: document.documentElement.scrollWidth > innerWidth + 1, dækker };
+    }));
+    if (trin !== 'fire') await page.click('.forløb-linje .fl-næste');
+  }
+  tjek(`${navn}: i Galileis tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
+    målG.length === 4 && målG.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målG));
   // Rømers gåde (R3): tegningen har plads, Jorden (mindst 44 px) er inden for skærmen, og efter november kan "Svar" nås
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));
