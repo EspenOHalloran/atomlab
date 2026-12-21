@@ -15,6 +15,7 @@
 - **"Småting · Høj som ægte Høj"** (session_01VDmQu8rLV4aRXvb7rmsKQY, [plan-hoej-2.md](plan-hoej-2.md)): PR 1 og 2 merget. PR 3 (skyggekanterne) i bero: kun hvis I bekræfter, at kanten stadig er takket (skærmbillede, Kopiér, måne, sted, klokken, afstand). Ellers droppes den, og luften går til 9 mio. pixel eller stenene.
 - **Næste forslag (kræver jeres go):** Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
 - **Oprydning i dokumenterne (jeres go 21. december), når de tre sessioner er færdige:** `docs/ikke-afproevet.md` (49 KB) ned på ca. 10 punkter, resten flyttes til arkivet. `tests/README.md` (74 KB) deles efter emne med en kort oversigt. Intet slettes.
+- **Advarsel om tokens (jeres go 21. december):** [prompt-token-advarsel.md](prompt-token-advarsel.md), laves af Småting-sessionen efter dens egen PR. Grænserne vurderes igen, når connectors er slået fra og målt.
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
@@ -30,4 +31,4 @@
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
 - Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
 - Start altid sessioner med `source_url: https://github.com/EspenOHalloran/atomlab`. `send_later` til tjek (cron virker ikke); orkestratoren må selv oprette og slette sine påmindelser.
-- Skift orkestrator ved 250.000 tokens eller ca. 6 timer, tjek i hver tur, forbered ved 200.000 (se [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 6). Sessioner ved forbrugsgrænsen får "Fortsæt, hvor du slap." efter nulstillingen, store sessioner erstattes af en ny (jeres go 21. december).
+- Skift orkestrator ved 250.000 tokens (tiden tæller ikke), tjek i hver tur, forbered ved 200.000 (se [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 6). Sessioner ved forbrugsgrænsen får "Fortsæt, hvor du slap." efter nulstillingen, store sessioner erstattes af en ny (jeres go 21. december).
