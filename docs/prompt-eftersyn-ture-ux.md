@@ -1,4 +1,4 @@
-# Prompt: Eftersyn af turenes plads og UX/UI
+# Prompt: Eftersyn af turenes plads, sidepanelerne og UX/UI
 
 *Skrevet af orkestratoren 21. december 2026 efter jeres ønske samme dag. Spor: Forløb. **Model: Opus. Effort: xhigh** (I skriver, at UX/UI er noget af det vigtigste i AtomLab). **Kun et dokument, ingen kode.** Go givet 21. december 2026 (i nat, før Asteroidebæltet A4).*
 
@@ -13,10 +13,21 @@
    *Orkestratorens bud, som eftersynet skal be- eller afkræfte (skrevet uden at have set skærmene igennem):* en synlig indgang på forsiden og turen som det tydeligste valg, når man åbner en del. Den udvalgte tur fremhæves, og den tilfældige er en ekstra knap.
 4. Turene foreslår og spærrer ikke (stilguiden), og forsiden må ikke blive fyldt igen.
 
-## Del 2: UX/UI generelt
+## Del 2: Sidepanelerne
+**Jeres ønske 21. december 2026, ordret:** "i forhold til ui / ux må du også gerne tage et kig på sidepanelerne. fungerer de? Skal de kunne vises automatisk ved mouse over? Skal der laves noget grundlæggende om? Brug din ekspertise til at vurdere det. Det er også ok at komme frem til at det er ok som det er, evt. med mindre justeringer. giv din ærlige mening."
+
+**Læs først:** [kode/paneler.md](kode/paneler.md) (sådan virker de i dag: foldning, fanen ved kanten, toning), budgettet for lagene i [retning.md](retning.md), regel 6, 15 og 19 i [stilguide.md](stilguide.md) og afsnit 2 (F4-F6) i [plan-mindre-paa-skaermen.md](plan-mindre-paa-skaermen.md).
+1. **Mål dem** på pc, tablet og telefon i de vigtigste dele: hvor meget af scenen de dækker, hvor mange valg, tal og ord der er fremme, og om budgettet i Retningen er overholdt.
+2. **Virker foldningen?** Ser man fanen, forstår man den, og kan man finde det foldede igen? Er venstre og højre panel ens i alle dele?
+3. **Mouse over:** Vurder det ærligt mod det, der er nu, og mod en mellemvej (fanen reagerer på musen og viser, hvad der er i panelet, men et klik åbner). Husk, at det ikke findes på touch, at musen tit kører ud til kanten, når man drejer scenen, og at et panel, der åbner af sig selv, kan dække det, man ser på.
+4. **Konklusion:** behold, justér eller lav grundlæggende om, med grunden til den. "Det er godt, som det er" er et fuldt gyldigt svar. Foreslås noget stort, så vis det i én del først.
+
+*Orkestratorens bud, som eftersynet skal be- eller afkræfte (skrevet ud fra dokumenterne, ikke skærmene):* ingen automatisk åbning ved mouse over og ingen grundlæggende ændring. Gevinsten ligger nok i mindre indhold i panelerne og en tydeligere fane.
+
+## Del 3: UX/UI generelt
 Gå de vigtigste skærme igennem i de samme størrelser. Højst **ti fund**, sorteret efter hvor meget de betyder for en 13-årig. Hvert fund: skærmbillede, hvad der er galt, forslag, størrelse (lille, mellem, stor) og hvilke filer det rører. Skriv også, hvad der fungerer og ikke skal røres.
 
 ## Resultatet
-- `docs/eftersyn-ture-ux.md` (højst ca. 15 KB): anbefalingen først, så fundene og en kort liste med valg til jer (ja/nej, med anbefaling). Skitser af de to bedste forslag til forsiden, så I kan se dem.
+- `docs/eftersyn-ture-ux.md` (højst ca. 20 KB): anbefalingen først, så fundene og en kort liste med valg til jer (ja/nej, med anbefaling). Skitser af de to bedste forslag til forsiden, så I kan se dem.
 - Skriv ærligt, hvad skærmbilleder ikke kan vise, og hvad der skal prøves med jeres søn.
 - PR og merge, og skriv til orkestratoren. Intet bygges, før I har valgt.
