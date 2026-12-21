@@ -43,7 +43,7 @@ export const SIDE = {
       tekst: '<p>Om eftermiddagen stiger varm luft op ad vulkanernes sider og bliver kold, så vanddampen fryser til iskrystaller. Skyerne kommer især om foråret og sommeren på den nordlige halvkugle. Før rumsonderne kunne man i kikkerter fra Jorden se en hvid sky formet som et "W" over Tharsis. Det var skyerne over fire af vulkanerne.</p>',
     },
   ],
-  videre: [sted('olympus', 'Olympus Mons'), sted('valles', 'Valles Marineris'), sted('gale', 'Gale og Curiosity'), sted('måner', 'Månerne'), tur('▶ Start flybyen')],
+  videre: [sted('olympus', 'Olympus Mons'), sted('valles', 'Valles Marineris'), sted('gale', 'Gale og Curiosity'), sted('måner', 'Månerne'), gå('solsystem:asteroider:vesta', 'Vesta i asteroidebæltet'), tur('▶ Start flybyen')],
   nørd: `<p><b>Nulpunktet:</b> Mars har intet hav, så højderne er regnet fra en flade, hvor tyngden er lige stærk overalt (areoiden). Den er lidt fladere ved polerne, ligesom Mars selv: ca. 20 km fra pol til pol i forhold til ækvator.</p>
     <p><b>Luften</b> bliver ca. 2,7 gange tyndere for hver 11 km, man kommer op (skalahøjden er 11 km, på Jorden ca. 8,5 km). Set fra rummet er den derfor kun et tyndt, støvet lag i kanten.</p>
     <p><b>Skyen ved Arsia Mons:</b> Hvert år i det sydlige forår vokser der en ca. 1.800 km lang sky ud fra vulkanen Arsia Mons om morgenen. Den er ikke med her, for på tegningen er det forår i nord.</p>`,
