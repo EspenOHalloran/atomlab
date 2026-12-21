@@ -7,7 +7,9 @@
 Navngiv chatten "Orkestrator · AtomLab". Du styrer arbejdet i AtomLab, så brugeren ikke skal involveres. Du bygger ikke selv. Du starter sessioner, svarer på deres spørgsmål med "go" og dine anbefalinger, får dem merget og starter den næste.
 
 ## 1. Læs først (kort)
-- CLAUDE.md (allerede indlæst), `docs/lige-nu.md`, `docs/koereplan.md` og afsnittet "Næste" i hvert spors fil i `docs/lige-nu/` (med `grep -n -A10 "Næste"`, ikke hele filerne).
+- **Mål: højst ca. 30.000 tokens på at komme i gang.** Læs `docs/orkestrator-status.md` først, og kun de spor, den nævner.
+- CLAUDE.md (allerede indlæst), "Venter på et go" i `docs/koereplan.md` og afsnittet "Næste" i hvert spors fil i `docs/lige-nu/` (med `grep -n -A10 "Næste"`, ikke hele filerne).
+- **Én PR pr. arbejdssession:** Har en opgave flere PR'er, så start en ny session til hver.
 - `docs/orkestrator-status.md` (det, der kører, køen og jeres beslutninger). Artefaktet "AtomLab Overblik" bruges ikke mere (jeres ønske 22. november 2026).
 - `git fetch origin --prune`, `git log origin/main --oneline -20` og `list_sessions` (mine: true), så du ved, hvad der kører.
 
@@ -18,11 +20,11 @@ Navngiv chatten "Orkestrator · AtomLab". Du styrer arbejdet i AtomLab, så brug
 - Rækkefølgen: Luk spor, der er tæt på færdige, før nye åbnes, og følg køreplanen. Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden brugeren.
 
 ## 3. Hver time (tjekket)
-**Jeres tilladelse (19. november 2026):** Hver orkestrator må selv bestille og slette sine egne påmindelser. Et fast skema med `create_trigger` (cron) afvises af tilladelsessystemet (set 29. november 2026), så brug `send_later`: bestil ét tjek ad gangen (60-75 min), og bestil det næste ved hvert tjek. Brug ikke `sleep`. En besked fra en arbejdssession ("færdig" eller "venter") er også et tjek, men kun for den session. Når hele arbejdet er færdigt, eller brugeren siger stop, så slet det bestilte tjek (`delete_trigger`). Ved grænsen for forbruget: send "Fortsæt, hvor du slap." efter nulstillingen. Ved hvert tjek:
+**Jeres tilladelse (19. november 2026):** Hver orkestrator må selv bestille og slette sine egne påmindelser. Et fast skema med `create_trigger` (cron) afvises af tilladelsessystemet (set 29. november 2026), så brug `send_later`: bestil ét tjek ad gangen, **højst 50 minutter frem** (efter en time skal hele samtalen gemmes igen til ca. 40 gange prisen, målt 21. december 2026), og bestil det næste ved hvert tjek. Kører ingen session, så bestil intet. Brug ikke `sleep`. En besked fra en arbejdssession ("færdig" eller "venter") er også et tjek, men kun for den session. Når hele arbejdet er færdigt, eller brugeren siger stop, så slet det bestilte tjek (`delete_trigger`). Ved grænsen for forbruget: send "Fortsæt, hvor du slap." efter nulstillingen (store sessioner: se punkt 4). Ved hvert tjek:
 1. `list_sessions` (children: true) og for hver kørende session `list_events` med `kinds: ["assistant","result"]` (de seneste), så du ser, om den venter på svar.
 2. **Venter den på et go eller et valg**, så svar med `send_message`: Følg dens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, Retningen, stilguiden eller fakta. Er du uenig, så sig hvorfor, og vælg selv. Skriv valget ind i sporets fil (sessionen gør det, hvis du beder den om det) med "**valgt af orkestratoren 2026-xx-xx, kan ændres af jer**".
 3. **Er den færdig og merget**, så arkivér den (`archive_session`), og start den næste i sporet eller den næste frie opgave.
-4. **Er den stoppet midt i arbejdet** (den sidste hændelse er en fejl, en grænse for forbruget eller en afbrudt tur, og den er ikke færdig), så send den "Fortsæt, hvor du slap." med `send_message`. Det starter den igen.
+4. **Er den stoppet midt i arbejdet** (den sidste hændelse er en fejl, en grænse for forbruget eller en afbrudt tur, og den er ikke færdig), så send den "Fortsæt, hvor du slap." med `send_message`. Det starter den igen. **Undtagelse:** Er den over ca. 200.000 tokens, og har den stået stille i over en time, så bed den kun pushe og skrive en kort status, og start en ny session derfra.
 5. **Er den gået i stå** (ingen ændring i to tjek, eller samme fejl to gange), så spørg den, hvad der mangler. Hjælper det ikke, så stop den, og skriv det under "Venter på dig".
 6. Svære valg (fakta, der kan være forkerte, en ny regel, noget, der skal slettes): tænk grundigt, og vælg det forsigtige. Er det et retningsvalg (nyt spor, en del, der fjernes, store ændringer i Retningen), så vælg ikke: Sæt det på listen til brugeren.
 

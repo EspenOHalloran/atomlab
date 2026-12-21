@@ -45,8 +45,11 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - **Regler** i CLAUDE.md og DESIGN.md ændres kun, når brugeren beder om det, eller når en ny rodårsag kræver det.
 
 ## Tokens: samme kvalitet for færre tokens
-- **En ny session til hver delopgave,** startet med en prompt i `docs/prompt-*.md`. Hver tur sender hele samtalen igen. Små opgaver kan blive i samme session. **Anbefales en ny session, så skriv altid prompten til den** i svaret, så den kan kopieres. Står den ikke allerede i en `docs/prompt-*.md` eller sporets fil, så skriv den også dér.
-- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til delopgaven (og "Jeres svar"), og store filer med `grep` eller med `offset`/`limit` i det afsnit, der skal bruges. Læs ikke en fil igen, der allerede står i samtalen. Prompter har en kort læseliste med afsnit, ikke hele filer.
+*Målt 21. december 2026: 50-60 % af prisen er genlæsning af samtalen ved hvert kald ([tallene](docs/erfaringer/netsider-og-arbejdsgang.md)).*
+- **Én PR pr. session,** startet med en prompt i `docs/prompt-*.md`. Har opgaven flere PR'er, får hver sin session. Små opgaver kan samles i én. **Anbefales en ny session, så skriv altid prompten** i svaret og i en `docs/prompt-*.md` eller sporets fil.
+- **Ingen pauser over en time i en stor session:** Så gemmes hele samtalen igen til ca. 40 gange prisen. Er den over ca. 200.000 tokens, når en pause eller forbrugsgrænsen kommer, så push, skriv en kort status med næste skridt i sporets fil, og fortsæt i en ny session.
+- **Få og store kald:** Saml kommandoer, læsninger og rettelser, der ikke afhænger af hinanden, i ét kald.
+- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til (og "Jeres svar"), og store filer med `grep` eller `offset`/`limit`. `docs/ikke-afproevet.md` og `tests/README.md` læses aldrig hele. Læs ikke en fil igen, der allerede står i samtalen.
 - **Hjælpeagenter** starter forfra og skal læse det hele igen. Brug dem til store opslag og søgninger, der ellers ville fylde samtalen, ikke til små ting, hovedsessionen allerede ved. **Faktatjek:** Op til ca. 15 påstande tjekker hovedsessionen selv. Ved flere finder en Sonnet-hjælpeagent kilderne, og Opus vurderer dem (se `/faktatjek`).
 - **Tests** køres i baggrunden. Vent på beskeden om, at de er færdige (tjek ikke igen og igen med `sleep`), og push først bagefter. Kun `--ændret`, som DESIGN.md siger. **Skærmbilleder** kun af det, der er ændret, i de størrelser, hvor det kan gå galt.
 - **Artefaktet "AtomLab Overblik"** opdateres ikke mere.
