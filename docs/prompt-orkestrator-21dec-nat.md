@@ -16,7 +16,7 @@ Navngiv chatten "Orkestrator · natten til 22. december". Læs [orkestrator-stat
 3. **Oprydningen** af `docs/ikke-afproevet.md` og `tests/README.md` (Småting, Opus medium), når alle tre ovenfor og nr. 1 er færdige.
 4. **Asteroidebæltet A3** (Solsystemet, Opus xhigh, [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)), når højst én anden session kører. Nattens hovedopgave: start den så tidligt, reglen tillader, også før nr. 3. Mind den om grænserne for tokens og om at dele i flere PR'er, hvis den bliver for stor.
 
-**Kun med brugerens go (spurgt 21. december, svar ikke kommet endnu):**
+**Go givet 21. december ("Go til alle tre"), efter nr. 1-4 og på samme betingelser:**
 5. **Reaktorens ustabile pladstjek** (Småting, Opus medium): fejlet tre gange i hele samlingen, består alene ([aabne-punkter.md](lige-nu/aabne-punkter.md)). Find årsagen, slap ikke bare grænsen.
 6. **Plan for færre gæt i turene** (Forløb, Opus høj, kun et dokument): alle gæt i turene med et forslag til, hvilke 1-2 pr. tur der bliver. Brugeren vælger bagefter.
 7. **Asteroidebæltet A4** (Opus xhigh), kun hvis A3 er merget og ser godt ud, og der er forbrug tilbage.
