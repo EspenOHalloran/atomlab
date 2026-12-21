@@ -5,7 +5,7 @@
 ## Hvad kører, og hvad venter
 - **Natten til 22. december:** Ny orkestrator og natplanen står i [prompt-orkestrator-21dec-nat.md](prompt-orkestrator-21dec-nat.md). Artefaktet "AtomLab Overblik" er opdateret 21. december efter jeres ønske.
 - **Go til de tre ekstra opgaver (jeres svar 21. december: "Go til alle tre"):** nr. 5-7 i natplanen (Reaktorens ustabile test, planen for færre gæt og Asteroidebæltet A4). Højst to sessioner ad gangen, og A4 kun, hvis A3 er merget og ser godt ud, og der er forbrug tilbage.
-- **Eftersyn af turenes plads og UX/UI (jeres ønske 21. december):** [prompt-eftersyn-ture-ux.md](prompt-eftersyn-ture-ux.md), kun et dokument (Opus xhigh). Venter på jeres go til tidspunktet.
+- **Eftersyn af turenes plads og UX/UI (jeres ønske 21. december):** [prompt-eftersyn-ture-ux.md](prompt-eftersyn-ture-ux.md), kun et dokument (Opus xhigh). Go 21. december: i nat, før Asteroidebæltet A4. Køres efter A3 og før Reaktorens test og planen for færre gæt.
 - **Småting (PR #734) er merget og arkiveret 21. december.** "Småting · Advarslen om tokens" (session_01VDmQu7npdZwEJTW6zzMJC3) er startet.
 - **Startet 21. december (jeres go samme dag):** "Videnskabsfolkene · Galilei G3" (Opus høj) og "Småting · Tre små rester" (Opus medium: BepiColombo, elektronen i "Gennem bakken" og linket til lysuret). Småting ejer `js/forloeb.js`, G3 ejer `js/opdagelser.js`.
 - **Startet 21. december som tredje session (jeres go, gælder kun den):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.

@@ -1,6 +1,6 @@
 # Prompt: Eftersyn af turenes plads og UX/UI
 
-*Skrevet af orkestratoren 21. december 2026 efter jeres ønske samme dag. Spor: Forløb. **Model: Opus. Effort: xhigh** (I skriver, at UX/UI er noget af det vigtigste i AtomLab). **Kun et dokument, ingen kode.** Starter først med jeres go.*
+*Skrevet af orkestratoren 21. december 2026 efter jeres ønske samme dag. Spor: Forløb. **Model: Opus. Effort: xhigh** (I skriver, at UX/UI er noget af det vigtigste i AtomLab). **Kun et dokument, ingen kode.** Go givet 21. december 2026 (i nat, før Asteroidebæltet A4).*
 
 **Jeres ønske, ordret:** "jeg gerne vil have et eftersyn af om "turene" ligger det rigtige sted i ui. min pointe er, at vi har brugt rigtig meget krudt på dem, og det nok er noget af det mest wow i atomlab, og derfor skal man ikke overse dem. hvad tænker du? Skal de have en mere fremtrædende plads? Skal brugeren gøres mere opmærksom på dem? Skal man kunne tage en "tilfældig" tur fra forsiden? [...] generelt må du gerne anbefale steder, hvor ux / ui kan blive bedre. Det er noget af det vigtigste for mig i atomlab."
 
