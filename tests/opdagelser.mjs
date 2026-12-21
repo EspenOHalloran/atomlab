@@ -2,7 +2,7 @@
 // at delen åbner fra menuen og som første skærm uden fejl (test 3), hylden med Huygens og to grå rygge (et tryk stiller bogens spørgsmål),
 // forsiden og bladringen (knapper, piletaster, stryg og Esc), og at telefon og tablet på højkant ikke får noget, der
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
-// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
+// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Galileis gåde, bogen og "Om Galilei" (G3, 21. december 2026) i test 6 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
 import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
@@ -531,6 +531,62 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (!JUPITER.maaner.emner.some((x) => /lyset bruger tid/.test(x.titel) && /data-gaa="opdagelser:roemer"/.test(x.tekst))) fejlR.push('kortet ved Jupiters måner');
   tjek('Rømers gåde, tidsskriftet og "Om Rømer": 36 og 46 perler (10 nye) og 16,6 minutter for hele banen, fire sider med seks steder, Gør det selv ved Jupiters måner og links fra Einstein og Jupiter',
     !fejlR.length, fejlR.join('; '));
+}
+// Galileis gåde, bogen fra 1610 og "Om Galilei" (G3, drejebogen afsnit 6-9, test 6): Alle måder at lægge månerne på er prøvet
+// med snorene, og hver nat har præcis ét rigtigt svar (det samme som facit). Den 15. giver snorene svaret alene. Bogen har fem
+// sider med otte steder inden for siden, og fælderne står ikke i teksterne (navnene er ikke Galileis, månerne er ikke et bevis,
+// og han opfandt ikke kikkerten). Citatet og kortet ved Jupiters måner har links til bogen
+{
+  const t = await bogMed('galilei').tekster();
+  const læs = (f) => (existsSync(PROJEKT + f) ? readFileSync(PROJEKT + f, 'utf8') : '');
+  const fejlG = [];
+  if (t.OPSLAG.map((o) => o.id).join() !== 'forside,fortaelling,gaaden,bogen,om') fejlG.push('opslagene');
+  if (t.GÅDE_NÆTTER.map((n) => n.dag).join() !== '15,7,10') fejlG.push('nætterne');
+  for (const q of t.GÅDE_NÆTTER) {
+    const nat = t.NÆTTER.find((n) => n.dag === q.dag);
+    const rigtige = [];
+    let fyldte = 0;
+    const prøv = (i, valg) => {
+      if (i === t.NAVNE.length) {
+        const svar = t.tjekNat(nat, valg);
+        if (!svar.tom) fyldte++;
+        if (svar.rigtigt) rigtige.push(valg);
+        return;
+      }
+      for (const s of [...nat.prikker.keys(), 'jupiter']) if (s === 'jupiter' || t.kanNå(t.NAVNE[i], nat.prikker[s].øst)) prøv(i + 1, { ...valg, [t.NAVNE[i]]: s });
+    };
+    prøv(0, {});
+    const facit = Object.fromEntries(t.NAVNE.map((n) => { const i = nat.prikker.findIndex((p) => p.facit.includes(n)); return [n, i < 0 ? 'jupiter' : i]; }));
+    if (rigtige.length !== 1 || JSON.stringify(rigtige[0]) !== JSON.stringify(facit)) fejlG.push(`${q.dag}. jan.: ${rigtige.length} svar`);
+    if (q.dag === 15 && fyldte !== 1) fejlG.push('den 15. har mere end ét svar med snorene alene');
+    if (!t.GÅDE.linjer[q.dag] || !t.GÅDE.løst[q.dag] || !existsSync(PROJEKT + q.billede)) fejlG.push(`${q.dag}. jan.: teksten eller tegningen`);
+    // Luppen passer med prikken: de to måner står dér, og de er tættere end ÉN_PRIK
+    if (q.lup) {
+      const p = nat.prikker.find((x) => x.facit.length > 1), [a, b] = q.lup.måner;
+      if (p.facit.join() !== `${a.navn},${b.navn}` || Math.abs((a.x + b.x) / 120 - p.øst) > 0.05 || Math.hypot(a.x - b.x, a.y - b.y) / 60 >= t.ÉN_PRIK) fejlG.push(`${q.dag}. jan.: luppen`);
+    }
+  }
+  if (t.kanNå('Io', t.NÆTTER.find((n) => n.dag === 10).prikker[1].øst)) fejlG.push('Io kan nå en prik den 10.');
+  for (const n of t.NAVNE) if (Math.abs(t.RÆKKEVIDDE[n] - t.OMLØB[n].r) > 0.15) fejlG.push(`snoren for ${n}`);
+  const sider = t.BOGEN.sider;
+  if (sider.map((x) => x.id).join() !== 's17f,s17b,s18f,s18b,s28f' || sider.flatMap((x) => x.steder).length !== 8 || t.BOGEN.sidst !== 'Men hvad betød det?'
+    || !sider.flatMap((x) => x.steder.flatMap((y) => y.felter)).every(([v, o, b, h]) => v >= 0 && o >= 0 && v + b <= 100 && o + h <= 100)
+    || !sider.every((x) => existsSync(PROJEKT + x.fil) && t.BOGEN.linjer.rækker.some((q) => q.side === x.id)) || !t.BOGEN.linjer.rækker.every((q) => q.latin && q.dansk && sider.some((x) => x.id === q.side))) fejlG.push('bogen');
+  const kilder = læs('billeder/biblioteket/KILDER.md');
+  if (!sider.every((x) => kilder.includes(x.fil.split('/').pop())) || !/`galilei-gaade-7\.webp`/.test(kilder) || !/'galilei':/.test(læs('billeder/biblioteket/lav_bogsider.py'))) fejlG.push('KILDER.md eller lav_bogsider.py');
+  const sætn = (x) => (x.match(/[.!?](\s|$)/g) ?? []).length;
+  if (t.OM.tal.length > 2 || sætn(t.OM.sætninger) > 3 || t.OM.hvorfor.length > 4 || t.OM.knap.gaa !== 'solsystem:jupiter:maaner' || !/^Nej/.test(t.OM.hvorfor[0].svar) || !/Marius/.test(t.OM.hvorfor[1].svar) || !/1757/.test(t.OM.hvorfor[2].svar)
+    || !t.OM.nørd.punkter.some((x) => x.gaa === 'opdagelser:huygens')) fejlG.push('"Om Galilei"');
+  // Det, turen og gåden snyder med, står i Ærligt talt: synsfeltet, prikkernes størrelse, cirklerne og oversættelsen
+  const ærligt = t.OM.ærligt.punkter.join(' ');
+  for (const [navn, m] of [['synsfeltet', /19 bueminutter/], ['prikkerne', /større end i virkeligheden/], ['cirklerne', /15\. januar.*runde cirkler/], ['snorene', /Snorene findes ikke/], ['oversættelsen', /oversættelsen fra latin er vores egen/]]) if (!m.test(ærligt)) fejlG.push(`Ærligt talt mangler ${navn}`);
+  const alt = JSON.stringify([t.GÅDE, t.BOGEN.intro, sider.map((x) => [x.om, x.steder.map((y) => y.dansk)]), t.OM]);
+  if (/beviste/.test(alt) || /opdagede.{0,30}7\. januar/.test(alt) || /Galilei opfandt kikkerten/.test(alt) || /1636/.test(alt)) fejlG.push('en fælde');
+  const { SIDER: JUPITER } = await import('../js/data/sider/jupiter.js');
+  const { CITATER } = await import('../js/data/citater.js');
+  if (!JUPITER.maaner.emner.some((x) => x.titel === 'Hvem fandt dem?' && /data-gaa="opdagelser:galilei"/.test(x.tekst)) || CITATER.galileiJupiter?.bog?.id !== 'galilei') fejlG.push('linkene fra Jupiter og citatet');
+  tjek('Galileis gåde, bogen og "Om Galilei": hver nat har præcis ét svar (facit fra JPL), luppen passer, fem sider med otte steder, Ærligt talt siger, hvad turen og gåden snyder med, og links fra Jupiters måner og citatet',
+    !fejlG.length, fejlG.join('; '));
 }
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -1080,8 +1136,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Galileis tur: trin 4 lægger nætterne 7.-15. under hinanden, tiden kan stå halvvejs, og ved enden vippes nætterne, så man ser ringene fra oven',
     trin4 && knapper4.join('|') === 'Læg nætterne under hinanden' && halv.rækker.length === 9 && halv.tid > 0.45 && halv.tid < 0.55 && !halv.nået && så4.nået && så4.vip >= 1 && /måner/.test(så4.så),
     JSON.stringify({ knapper4, halv, så4 }));
-  tjek('Galileis tur: "Det så du" har kernesætningen og vejene til Jupiters måner og "Tag turen igen" (gåden og bogen er ikke bygget endnu)',
-    /fire måner/.test(slut.tekst) && slut.veje.join('|') === 'Se Jupiters måner gå rundt ›|Tag turen igen ›', JSON.stringify(slut));
+  tjek('Galileis tur: "Det så du" har kernesætningen, gåden som den første vej, bogen fra 1610 og "Tag turen igen" (G3)',
+    /fire måner/.test(slut.tekst) && slut.veje.join('|') === 'Bladr videre: Side 3, Hvem er hvem? ›|Bladr i bogen fra 1610 ›|Tag turen igen ›' && /Bogen har 3 sider mere\./.test(slut.lille), JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Spring over" giver laboratoriet med de fire kapitler
   await page.click('#opdagelser .tur-slut .fl-vej >> text=Tag turen igen');
   const igen = await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'kikkert');
@@ -1287,6 +1343,27 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Galileis tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målG.length === 4 && målG.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målG));
+  // Galileis gåde (G3): himlen har plads, brikkerne (mindst 44 px) og linjen er inden for skærmen, og himlen skifter ikke højde,
+  // når natten er løst
+  await O(() => atomlabTest.opdagelser.hylden());
+  await O(() => atomlabTest.opdagelser.åbn('galilei'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
+  await O(() => atomlabTest.opdagelser.scene().visGåden());
+  await page.waitForTimeout(400);
+  const ggMål = () => O(() => {
+    const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
+    const r = (e) => e.getBoundingClientRect();
+    const ting = [...document.querySelectorAll('#opdBog .gg-brik, #opdBog .gg-næste')].filter((e) => e.offsetWidth).map(r);
+    return { højde: Math.round(r(document.querySelector('#opdBog .gg-himmel')).height), knapper: ting.length, inde: ting.every((x) => inde(x) && x.height >= 44) && inde(r(document.querySelector('#opdBog .gg .tg-linje'))), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const gg1 = await ggMål();
+  await O(() => { const s = atomlabTest.opdagelser.scene(); ['Io', 'Europa', 'Ganymedes', 'Callisto'].forEach((n, i) => s.læg(n, i)); });
+  await page.waitForTimeout(300);
+  const gg2 = await ggMål();
+  tjek(`${navn}: i Galileis gåde har himlen plads (mindst 110 px), brikkerne er mindst 44 px, linjen og "Næste nat" er inden for skærmen, og himlen skifter ikke højde, når natten er løst`,
+    gg1.højde >= 110 && gg1.knapper === 4 && gg1.inde && !gg1.bred && gg2.knapper === 1 && gg2.inde && gg2.højde === gg1.højde, JSON.stringify({ gg1, gg2 }));
   // Rømers gåde (R3): tegningen har plads, Jorden (mindst 44 px) er inden for skærmen, og efter november kan "Svar" nås
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));
@@ -1611,6 +1688,89 @@ for (const [navn, opsætning] of [
   const tilbage = await vent(page, () => location.hash === '#opdagelser' && atomlabTest.opdagelser?.vist()?.bog === 'roemer', null, 15000);
   tjek('Gør det selv: "Se Io forsvinde i Jupiters skygge" åbner Jupiter → Månerne med kameraet ude ved månerne, og kortet "Hvordan ved man, at lyset bruger tid?" åbner Rømers bog igen',
     iSolsystem && ude && kort.includes('Hvordan ved man, at lyset bruger tid?') && tilbage, JSON.stringify({ iSolsystem, ude, kort }));
+  await ctx.close();
+}
+
+// Galileis gåde, bogen fra 1610 og "Om Galilei" (G3, test 6): forordet, Io trækkes med musen for langt ud (snoren er for kort, og
+// den ryger hjem) og så hen på sin prik, Callisto lægges med to tryk, en prik uden måne siges, og den 15. løses. Den 7. er
+// Europa ikke ved Jupiter, men deler prik med Io. Den 10. kan Io ikke nå nogen prik og lægges på Jupiter. "Slip dem løs" lader
+// månerne gå rundt. Så bogen (fem faner) og "Om Galilei", hvor Gør det selv åbner Jupiter → Månerne, og kortet fører tilbage
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('galilei'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
+  const g = () => O(() => atomlabTest.opdagelser.scene().tilstand());
+  const læg = (navn, s) => O(([n, x]) => atomlabTest.opdagelser.scene().læg(n, x), [navn, s]);
+  const sted = (s) => O((x) => atomlabTest.opdagelser.scene().sted(x), s);
+  const trækTil = async (navn, s) => {
+    const b = await page.locator(`#opdBog .gg-brik[data-maane="${navn}"]`).boundingBox(), p = await sted(s);
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y + 60, { steps: 4 });
+    await page.mouse.move(p.x, p.y, { steps: 4 });
+    await page.mouse.up();
+  };
+  const forord = await g();
+  await page.click('#opdBog .ag-forord-knap');
+  await page.waitForTimeout(500);
+  const start = await g();
+  await trækTil('Io', 3);
+  const kort = await g();
+  const hjemme = await vent(page, () => atomlabTest.opdagelser.scene().tilstand().steder.Io === 'brik', null, 6000);
+  await trækTil('Io', 0);
+  const io = await g();
+  await page.click('#opdBog .gg-brik[data-maane="Callisto"]');
+  const valgt = await g();
+  const c = await sted(3);
+  await page.mouse.click(c.x, c.y);
+  await læg('Ganymedes', 0);
+  await læg('Europa', 1);
+  const tom = await g();
+  await læg('Ganymedes', 2);
+  const nat15 = await g();
+  tjek('Galileis gåde: forordet, Io\'s snor er for kort til den yderste prik, og den ryger hjem, men når den inderste. Et tryk på Callisto og på prikken virker også, en prik uden måne siges, og den 15. løses',
+    forord.forord && !start.forord && start.dag === 15 && kort.valg.Io === undefined && /for kort/.test(kort.linje) && hjemme && io.valg.Io === 0 && valgt.valgt === 'Callisto'
+    && tom.valg.Callisto === 3 && tom.fase === 'spil' && /prik uden måne/.test(tom.linje) && nat15.fase === 'løst' && /kun være Callisto/.test(nat15.linje), JSON.stringify({ start, kort, hjemme, io, valgt, tom, nat15 }));
+  await page.click('#opdBog .gg-næste');
+  for (const [n, s] of [['Callisto', 0], ['Ganymedes', 2], ['Io', 1], ['Europa', 'jupiter']]) await læg(n, s);
+  const vedJ = await g();
+  await læg('Europa', 1);
+  const nat7 = await g();
+  await page.click('#opdBog .gg-næste');
+  for (const [n, s] of [['Io', 1], ['Io', 1], ['Callisto', 0], ['Ganymedes', 1], ['Europa', 1]]) { await læg(n, s); if (n === 'Io') await page.waitForTimeout(50); }
+  const før10 = await g();
+  await læg('Io', 1);
+  const vink = await g();
+  await læg('Io', 'jupiter');
+  const nat10 = { ...(await g()), knap: await O(() => document.querySelector('#opdBog .gg-næste').textContent), gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')) };
+  await page.click('#opdBog .gg-næste');
+  const går = await vent(page, () => atomlabTest.opdagelser.scene().tilstand().fase === 'fri' && atomlabTest.opdagelser.scene().tilstand().timer > 5, null, 8000);
+  const idag = await O(() => document.querySelector('#opdBog .tg-idag')?.textContent ?? '');
+  tjek('Galileis gåde: den 7. deler Io og Europa en prik (Europa er ikke ved Jupiter), den 10. kan Io kun være ved Jupiter, løsningen gemmes, og "Slip dem løs" lader månerne gå rundt med "Kan man se det i dag?"',
+    vedJ.dag === 7 && vedJ.fase === 'spil' && /Europa var ikke ved Jupiter/.test(vedJ.linje) && nat7.fase === 'løst' && /To måner i én prik/.test(nat7.linje)
+    && før10.dag === 10 && før10.fase === 'spil' && /Læg den på Jupiter/.test(vink.linje) && nat10.fase === 'løst' && nat10.løst && nat10.knap === 'Slip dem løs ›' && /galilei/.test(nat10.gemt ?? '') && går && /håndkikkert/.test(idag),
+    JSON.stringify({ vedJ, nat7, før10, vink, nat10, går, idag }));
+  await page.click('#opdBog .tg-videre');
+  const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);
+  const faner = await O(() => [...document.querySelectorAll('#opdBog .bs-fane')].map((f) => f.textContent));
+  await page.click('#opdBog .bs-sted-knap[data-sted="stjerner"]');
+  const latin = await O(() => ({ latin: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.textContent ?? '', lang: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.lang, dansk: document.querySelector('#opdBog .bs-forklaring .bs-dansk')?.textContent ?? '' }));
+  await page.click('#opdBog .bs-fane >> text=Slutningen');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.side() === 's28f' && atomlabTest.opdagelser.scene().hentet(), null, 15000);
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
+  const om = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && document.querySelector('#opdBog .bo-knap[data-gaa="solsystem:jupiter:maaner"]'));
+  await page.click('#opdBog .bo-knap');
+  const iSolsystem = await vent(page, () => location.hash === '#solsystem' && atomlabTest.solsystem?.valgt?.() === 'jupiter' && atomlabTest.solsystem.sted?.() === 'maaner', null, 30000);
+  const links = await O(() => document.querySelectorAll('#solsystem [data-gaa="opdagelser:galilei"]').length);
+  await O(() => document.querySelector('#solsystem [data-gaa="opdagelser:galilei"]').click());
+  const tilbage = await vent(page, () => location.hash === '#opdagelser' && atomlabTest.opdagelser?.vist()?.bog === 'galilei', null, 15000);
+  tjek('Bogen fra 1610: fem faner, den første nat på latin og dansk, slutningen fører til "Om Galilei", Gør det selv åbner Jupiter → Månerne, og kortet og citatet dér fører tilbage til bogen',
+    hentet && faner.join('|') === '7. januar|8.-10. januar|11. januar|13. januar|Slutningen' && /septima Ianuarii/.test(latin.latin) && latin.lang === 'la' && /tre små stjerner/.test(latin.dansk) && om && iSolsystem && links === 2 && tilbage,
+    JSON.stringify({ hentet, faner, latin, om, iSolsystem, links, tilbage }));
   await ctx.close();
 }
 

@@ -249,7 +249,7 @@ export const kanNå = (navn, øst) => Math.abs(øst) <= RÆKKEVIDDE[navn] + MARG
 
 // De tre nætter fra let til svær. dag peger på NÆTTER (prikkerne og facit). lup: de to måner i den delte prik, som de stod
 // målt fra Jupiters midte i buesekunder (Horizons quantity 6, x + er øst, y + er nord) og med den rigtige bredde (quantity
-// 13), hentet 21. december 2026. Luppen er tegnet i rigtigt forhold. 7. januar: 5,7″ fra hinanden, 10. januar: 23″
+// 13), hentet 21. december 2026. Afstanden i luppen er i rigtigt forhold (måner under ca. 2 px tegnes større). 7. januar: 5,7″ fra hinanden, 10. januar: 23″
 export const GÅDE_NÆTTER = [
   { dag: 15, billede: 'billeder/biblioteket/galilei-gaade-15.webp' },
   {
@@ -288,7 +288,7 @@ export const GÅDE = {
   målt: 'Samme nat, regnet ud i dag',
   øst: 'øst',
   vest: 'vest',
-  nat: (nr, dag) => `Nat ${nr} af 3: ${dag}. januar`,
+  nat: (nr) => `Nat ${nr} af 3`,
   linjer: {
     15: 'Træk hver måne hen på en prik. Hver prik skal have mindst én måne.',
     7: 'Den første nat så Galilei kun tre prikker. Hvem er hvem?',
@@ -306,8 +306,9 @@ export const GÅDE = {
     10: 'Io stod helt tæt ved Jupiter, og Europa og Ganymedes delte en prik.',
   },
   // Slutningen: månerne går videre på deres baner (Horizons til 15. januar, derefter cirkler)
-  fri: 'Nu kender du dem alle fire. Snoren er månens bane, og vi så den fra kanten.',
+  fri: 'Nu ser du banerne lidt fra oven. Hver snor når lige ud til sin månes bane.',
   næste: 'Næste nat',
+  slip: 'Slip dem løs',
   prik: (nr, retning) => `Prik ${nr} mod ${retning}`,
   // "op til fire": NASA (science.nasa.gov, Night Sky Network, oktober 2024) skriver, at de ses i "modest binoculars"
   iDag: {
@@ -463,7 +464,7 @@ export const OM = {
   sætninger: 'Galilei mente, ligesom Kopernikus, at Jorden går rundt om Solen, og Jupiters måner var et af hans argumenter. Det kom til at koste ham dyrt: I 1633 dømte kirkens domstol ham, efter at han havde skrevet en bog om det, og han levede resten af livet i husarrest. I dag kender vi over 100 måner om Jupiter, men de fire store kaldes stadig de galileiske måner.',
   knap: {
     tekst: 'Se Jupiters måner gå rundt', gaa: 'solsystem:jupiter:maaner',
-    linje: 'Drej, til du ser banerne helt fra kanten. Så står månerne på en linje, som i Galileis tegninger. Tryk ⏩, og se dem skifte side.',
+    linje: 'Træk opad i billedet, til du ser banerne helt fra kanten. Så står månerne på en linje, som i Galileis tegninger. Tryk ⏩, og se dem skifte side.',
   },
   hvorfor: [
     {
@@ -505,7 +506,7 @@ export const OM = {
     punkter: [
       'Galileis tegninger er ikke målfaste. Prikkernes pladser i turen og gåden er regnet ud i dag (NASA\'s JPL Horizons), ikke målt af ham.',
       'Kikkerten i turen viser et rundt stykke himmel, der er 19 bueminutter bredt (9,5 til hver side). De kikkerter, vi har fra ham, viser kun ca. 15. Vi valgte 19, fordi han tegnede Callisto 9 bueminutter ude den første nat.',
-      'Prikkerne er tegnet meget større end i virkeligheden. Månerne var kun 1-2 buesekunder brede, og Jupiter under ét bueminut. I turen er Jupiter også tegnet lidt for stor. Kun i gådens lup er månernes størrelse og afstand rigtige.',
+      'Prikkerne er tegnet meget større end i virkeligheden. Månerne var kun 1-2 buesekunder brede, og Jupiter under ét bueminut. Jupiter er også tegnet lidt for stor, især på en lille skærm. I gådens lup er afstanden mellem de to måner rigtig.',
       'Sporene og ringene er regnet ud i dag. Galilei så kun prikkerne, og han skriver selv, at han endnu ikke kunne regne omløbstiderne ud. Efter den 15. januar går månerne i turen og gåden i helt runde cirkler. De rigtige baner er næsten runde.',
       'Snorene findes ikke. De viser, hvor langt månens bane når ud. Det er Jupiters tyngdekraft, der holder på månerne.',
       'Den 7. januar stod der ingen måne ved Jupiter. Det kunne Galilei ikke vide, men det kan vi regne ud, så gåden siger det.',

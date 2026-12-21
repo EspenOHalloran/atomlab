@@ -10,10 +10,10 @@
 //   10. januar  kun to prikker: Io kan ikke nå nogen af dem og må være ved Jupiter
 // Snorene og reglen "hver prik skal have mindst én måne" giver næsten svaret alene. Ligger en måne forkert ved Jupiter,
 // siger linjen, at den ikke var dér den nat (tjekNat i js/data/opdagelser/galilei.js, facit fra Horizons).
-// Slutningen (wow): Alle fire bliver sluppet løs, himlen vipper lidt, og de går rundt om Jupiter i hver sin farve, så man
+// Slutningen (wow): "Slip dem løs ›", og alle fire går rundt: himlen vipper lidt, og de går rundt om Jupiter i hver sin farve, så man
 // ser, at snoren er banens radius. Så kommer "Kan man se det i dag?" og "Se nætterne i bogen fra 1610 ›".
 //
-// Snyd, der skal stå i "Ærligt talt": Prikkerne er større end i virkeligheden (luppen er i rigtigt forhold), snorene
+// Snyd, der skal stå i "Ærligt talt": Prikkerne er større end i virkeligheden (i luppen er afstanden rigtig), snorene
 // findes ikke, og efter 15. januar går månerne i runde cirkler.
 //
 // lavGåde(felt, _, { rolig, tekster, løst, påLøst, påVidere, medForord }) fylder opslagets felt (.bog-scene fra js/bog.js)
@@ -38,8 +38,7 @@ const RAM = 40; // px: så tæt på et sted tæller et slip eller et tryk (minds
 const FJEDER = 210, DÆMP = 19; // månernes flugt til en prik eller tilbage til brikken
 const KORT_TID = 0.75; // sekunder, en for kort snor dirrer ved Jupiter, før månen ryger hjem
 const LUP_FRA = 0.55, LUP_TID = 0.8; // sekunder efter løsningen, før luppen vokser frem, og hvor længe det tager
-const FRI_FRA = 3.6; // sekunder efter den sidste nat, før månerne slippes løs (så luppen kan ses)
-const FRI_FART = 9; // timer pr. sekund, når månerne går rundt til sidst
+const FRI_FART = 10; // timer pr. sekund, når månerne går rundt til sidst
 const VIP_TID = 2.6; // sekunder, himlen vipper
 // Stjernerne på himlen: faste tilfældige pladser
 const STJERNER = (() => {
@@ -63,7 +62,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   let løstVed = -99, friVed = -99, natVed = -99;
   let friTimer = 0;
   let mål = null; // lærredets mål i px (måltagning)
-  let glimt = []; // [{ x, y, farve, fra }]: gnisterne, når en måne sidder på plads
+  let glimt = []; // [{ s (stedet), farve, fra, stor }]: gnisterne, når en måne sidder på plads
   // Månerne: sted er 'brik' (ligger i rækken), 'træk', 'kort' (for kort snor), 'hjem' (på vej tilbage) eller 'plads'
   const måner = Object.fromEntries(NAVNE.map((navn) => [navn, { navn, sted: 'brik', x: 0, y: 0, vx: 0, vy: 0, dirr: -9 }]));
 
@@ -77,9 +76,9 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     + '<div class="gg-spil">'
     + `<div class="gg-himmel" role="group" aria-label="${esc(T.alt ?? '')}"></div>`
     + `<div class="gg-brikker" role="group">${NAVNE.map((n) => `<button class="gg-brik" data-maane="${n}" aria-pressed="false" style="--måne:${FARVER[n]}"><i aria-hidden="true"></i><span>${n}</span></button>`).join('')}</div>`
+    + '<button class="knap gg-næste" hidden></button>'
     + '<canvas class="gg-lærred" aria-hidden="true"></canvas></div>'
     + '<div class="tg-side"><p class="gg-nat"></p><p class="hs-linje tg-linje" aria-live="polite"></p>'
-    + `<button class="knap gg-næste" hidden>${esc(T.næste ?? '')} ›</button>`
     + '<div class="tg-efter" hidden></div></div></div>';
   const gg = felt.querySelector('.gg');
   const spil = felt.querySelector('.gg-spil');
@@ -89,6 +88,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   const linje = felt.querySelector('.tg-linje');
   const næste = felt.querySelector('.gg-næste');
   const efter = felt.querySelector('.tg-efter');
+  const brikker = felt.querySelector('.gg-brikker');
   const brik = (navn) => felt.querySelector(`.gg-brik[data-maane="${navn}"]`);
   const skrift = getComputedStyle(felt).getPropertyValue('--bog-skrift').trim() || 'Georgia, serif';
 
@@ -212,7 +212,9 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function tegnJupiter() {
     const { jx, jy, rj } = mål;
     const skær = g.createRadialGradient(jx, jy, rj * 0.8, jx, jy, rj * 4.2);
-    skær.addColorStop(0, 'rgba(255, 226, 168, 0.42)');
+    skær.addColorStop(0, 'rgba(255, 226, 168, 0.4)');
+    skær.addColorStop(0.3, 'rgba(255, 214, 150, 0.13)');
+    skær.addColorStop(0.65, 'rgba(255, 206, 140, 0.035)');
     skær.addColorStop(1, 'rgba(255, 226, 168, 0)');
     g.fillStyle = skær;
     g.beginPath(); g.arc(jx, jy, rj * 4.2, 0, 7); g.fill();
@@ -296,20 +298,21 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function tegnGlimt() {
     glimt = glimt.filter((x) => ur - x.fra < 0.9);
     for (const x of glimt) {
-      const t = (ur - x.fra) / 0.9, e = 1 - (1 - t) ** 3;
+      if (ur < x.fra) continue;
+      const t = (ur - x.fra) / 0.9, e = 1 - (1 - t) ** 3, q = sted(x.s);
       g.globalAlpha = 1 - t;
       g.strokeStyle = x.farve;
       g.lineWidth = 2 * (1 - t) + 0.4;
-      g.beginPath(); g.arc(x.x, x.y, 5 + 26 * e * mål.p * x.stor, 0, 7); g.stroke();
+      g.beginPath(); g.arc(q.x, q.y, 5 + 26 * e * mål.p * x.stor, 0, 7); g.stroke();
       g.fillStyle = x.farve;
       for (let i = 0; i < 12; i++) {
         const v = i * 0.5236 + x.fra, r = (8 + (18 + (i % 3) * 9) * e) * mål.p * x.stor;
-        g.beginPath(); g.arc(x.x + Math.cos(v) * r, x.y + Math.sin(v) * r, 1.7 * (1 - t) + 0.3, 0, 7); g.fill();
+        g.beginPath(); g.arc(q.x + Math.cos(v) * r, q.y + Math.sin(v) * r, 1.7 * (1 - t) + 0.3, 0, 7); g.fill();
       }
       g.globalAlpha = 1;
     }
   }
-  // Luppen (7. og 10. januar): Prikken vokser til et rundt felt, hvor de to måner står hver for sig i rigtigt forhold
+  // Luppen (7. og 10. januar): Prikken vokser til et rundt felt, hvor de to måner står hver for sig i den rigtige afstand
   function tegnLup(t) {
     const l = punkt().lup;
     if (!l || t <= 0) return;
@@ -335,7 +338,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       if (e > 0.6) {
         g.globalAlpha = glat(0.6, 1, e);
         const over = m.y > my;
-        skriv(m.navn, x, y + (over ? -11 : 20) * mål.p, Math.round(13 * mål.p), LYSE[m.navn]);
+        skriv(m.navn, x + (cx - x) * 0.45, y + (over ? -11 : 20) * mål.p, Math.round(13 * mål.p), LYSE[m.navn]);
         g.globalAlpha = 1;
       }
     }
@@ -408,7 +411,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     tegnHimmel();
     const { jx, jy, k, hh, p } = mål;
     const v = rolig ? 1 : glat(0, VIP_TID, ur - friVed);
-    const vip = v * klem((hh * 0.4) / (OMLØB.Callisto.r * k), 0.12, 0.42);
+    const vip = v * klem((hh * 0.37) / (OMLØB.Callisto.r * k), 0.12, 0.42);
     const start = nattensTimer(nat());
     const nu = NAVNE.map((navn) => {
       const q = månePlads(navn, start + friTimer);
@@ -471,9 +474,9 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
         if (ur - m.kortVed > KORT_TID) { m.sted = 'hjem'; m.løs = true; }
       } else til = hjemme(m.navn);
       if (rolig) { Object.assign(m, til, { vx: 0, vy: 0 }); if (m.sted === 'kort') m.sted = 'hjem'; } else {
-        // To halve skridt, så fjederen er rolig også ved et langsomt billede
-        for (let i = 0; i < 2; i++) {
-          const h = dt / 2;
+        // Små skridt (højst 1/100 s), så fjederen er rolig også ved et langsomt billede
+        const antal = Math.max(1, Math.ceil(dt * 100)), h = dt / antal;
+        for (let i = 0; i < antal; i++) {
           m.vx += ((til.x - m.x) * FJEDER - m.vx * DÆMP) * h;
           m.vy += ((til.y - m.y) * FJEDER - m.vy * DÆMP) * h;
           m.x += m.vx * h;
@@ -488,16 +491,12 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function billede(t) {
     ramme = 0;
     if (!levende || !mål || gg.hidden) return;
-    const dt = sidst ? Math.min(0.05, (t - sidst) / 1000) : 0;
+    const dt = sidst ? Math.min(0.25, (t - sidst) / 1000) : 0;
     sidst = t;
     ur += dt;
     let igen = skridt(dt);
     if (fase === 'løst') {
       if (!rolig && ur - løstVed < LUP_FRA + LUP_TID + 0.1) igen = true;
-      if (nr === GÅDE_NÆTTER.length - 1) {
-        igen = true;
-        if (rolig || ur - løstVed > FRI_FRA) slipLøs();
-      }
     }
     if (fase === 'fri') { if (!rolig) { friTimer += dt * FRI_FART; igen = true; } else igen = false; }
     g.clearRect(0, 0, mål.b, mål.h);
@@ -554,7 +553,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     m.løs = false;
     m.dirr = ur;
     if (rolig) Object.assign(m, sted(s));
-    glimt.push({ ...sted(s), farve: LYSE[navn], fra: ur, stor: 1 });
+    glimt.push({ s, farve: LYSE[navn], fra: ur, stor: 1 });
     lyd.streng(1 + NAVNE.length - NAVNE.indexOf(navn)); // den korteste snor klinger højest
     opdaterBrikker();
     bedøm();
@@ -602,30 +601,34 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function natLøst() {
     fase = 'løst';
     løstVed = ur;
-    // Alle fire prikker lyser op på én gang
-    nat().prikker.forEach((_, i) => glimt.push({ ...sted(i), farve: '#ffe2a0', fra: ur + 0.12 * i, stor: 1.5 }));
-    glimt = glimt.map((x) => ({ ...x, fra: Math.min(x.fra, ur) }));
+    // Prikkerne lyser op én efter én
+    nat().prikker.forEach((_, i) => glimt.push({ s: i, farve: '#ffe2a0', fra: ur + 0.1 + 0.12 * i, stor: 1.5 }));
     sætLinje(T.løst[punkt().dag]);
     opdaterBrikker();
     const sidste = nr === GÅDE_NÆTTER.length - 1;
-    næste.hidden = sidste;
+    // Knappen overtager brikkernes plads, så himlen ikke skifter højde
+    brikker.hidden = true;
+    næste.hidden = false;
+    næste.textContent = `${sidste ? T.slip : T.næste} ›`;
     if (sidste) {
-      gg.classList.add('fundet');
       if (!erLøst) påLøst?.(); else lyd.klik();
       erLøst = true;
     } else {
       lyd.opdaget();
-      næste.focus({ preventScroll: true });
     }
+    næste.focus({ preventScroll: true });
     tegnIgen();
   }
   function slipLøs() {
     fase = 'fri';
+    gg.classList.add('fundet');
+    næste.hidden = true;
+    lyd.klaret();
     friVed = ur;
     friTimer = 0;
     sætLinje(T.fri);
     visEfter();
-    felt.dataset.fri = 'ja';
+    tegnIgen();
   }
   function startNat(ny) {
     nr = ny;
@@ -633,17 +636,20 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     valgt = null;
     træk = null;
     jupiterVink = 0;
+    glimt = []; // stederne hører til natten før
     natVed = ur;
     const d = punkt().dag;
-    felt.querySelector('.gg-nat').textContent = T.nat(nr + 1, d) + (erLøst && nr === 0 ? ` · ${T.løstFør}` : '');
+    const hvilken = T.nat(nr + 1);
+    felt.querySelector('.gg-nat').textContent = `${hvilken}: ${d}. januar`; // kun på en lav skærm på langs, hvor billedteksten er væk
     const img = felt.querySelector('.gg-tegning img');
     img.src = punkt().billede;
     img.alt = T.tegningAlt(d);
     if (!rolig && img.animate) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
-    felt.querySelector('.gg-tegning figcaption').textContent = T.tegning(d);
+    felt.querySelector('.gg-tegning figcaption').textContent = `${hvilken} · ${T.tegning(d)}${erLøst && nr === 0 ? ` · ${T.løstFør}` : ''}`;
     for (const navn of NAVNE) hjem(navn);
     valg = {};
     næste.hidden = true;
+    brikker.hidden = false;
     lavMål();
     sætLinje(L[d]);
     opdaterBrikker();
@@ -654,8 +660,8 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     efter.innerHTML = `<div class="tg-idag"><p class="tg-idag-titel">${esc(D.titel)}</p><p>${esc(D.tekst)}</p></div>`
       + `<div class="tg-videre-række">${påVidere && T.videre ? `<button class="knap tg-videre">${esc(T.videre)} ›</button>` : ''}`
       + `<button class="knap tg-igen">${esc(T.igen)}</button></div>`;
+    // Rulles ikke frem: Månerne, der går rundt, skal kunne ses, og rullebjælken viser, at der er mere
     efter.hidden = false;
-    requestAnimationFrame(() => { if (levende) efter.scrollIntoView({ block: 'nearest', behavior: rolig ? 'auto' : 'smooth' }); });
   }
 
   // ---------- Træk, tryk og tastatur ----------
@@ -728,7 +734,11 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     // Tastaturet: Enter og mellemrum giver et klik uden pointerdown (detail 0)
     if (k.classList.contains('gg-brik')) { if (h.detail === 0 && fase === 'spil') vælg(k.dataset.maane); }
     else if (k.classList.contains('gg-mål')) { if (h.detail === 0 && valgt && fase === 'spil') læg(valgt, k.dataset.sted === 'jupiter' ? 'jupiter' : Number(k.dataset.sted)); }
-    else if (k.classList.contains('gg-næste')) { lyd.klik(); startNat(nr + 1); brik('Io').focus({ preventScroll: true }); }
+    else if (k.classList.contains('gg-næste')) {
+      if (fase !== 'løst') return;
+      if (nr === GÅDE_NÆTTER.length - 1) slipLøs();
+      else { lyd.klik(); startNat(nr + 1); brik('Io').focus({ preventScroll: true }); }
+    }
     else if (k.classList.contains('tg-videre')) påVidere?.();
     else if (k.classList.contains('tg-igen')) {
       fjern();
@@ -740,13 +750,13 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
 
   const iagttager = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (levende && !gg.hidden) tilpas(); }) : null;
   iagttager?.observe(spil);
+  iagttager?.observe(himmel); // himlen vokser, når knappen forsvinder til sidst
 
   function fjern() {
     levende = false;
     cancelAnimationFrame(ramme);
     iagttager?.disconnect();
     felt.removeEventListener('click', klik);
-    delete felt.dataset.fri;
     felt.replaceChildren();
   }
 
@@ -766,7 +776,6 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       næste: () => næste.click(),
       // Stedet i vinduets px, så en test kan trække med musen
       sted: (s) => { const r = spil.getBoundingClientRect(), p = sted(s); return { x: r.left + p.x, y: r.top + p.y }; },
-      slipLøs: () => { if (fase === 'løst' && nr === GÅDE_NÆTTER.length - 1) slipLøs(); },
     },
   };
   return api;
