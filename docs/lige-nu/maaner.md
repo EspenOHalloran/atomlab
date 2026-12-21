@@ -12,9 +12,9 @@
 **21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december, to sessioner: [prompten](../prompt-europa-skygger.md) og [fortsættelsen](../prompt-europa-skygger-2.md)). Status: **venter på jeres øjne.**
 - **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte skråninger, der vender væk fra Solen, ikke en kastet skygge.
 - **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
-- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36, den sorte kant bag sten på skråninger, og flossede skygger, der flimrede med ▶.
+- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36 og den sorte kant bag sten på skråninger. Skyggerne springer heller ikke længere med ▶ (pixel, der vender, på 40 billeder: 171 mod 35.182 på main). Prisen er, at skyggens længde er mindre præcis på ujævn jord.
 - **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)). De to er uændrede (alle shadere sammenlignet).
-- **Pris:** PRISEN Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
+- **Pris:** ens på pc med ▶ (3.160 mod 3.213 ms for to billeder i testbrowseren). Skyggekortet fylder 13 MB mere på Normal og 53 MB mere på Høj. Tablet lige ned ca. 4-6 % mere (målt i den første session: flere synlige kanter, ikke lyset). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
 - Før det: L5, eftersyn og ydelse (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
