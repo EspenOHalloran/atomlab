@@ -3,6 +3,7 @@
 *Opdateret 21. december 2026 af orkestratoren session_01VDmQu7Hr6Dd1Sx6ZUdeHb4, afløst samme dag ([prompt-orkestrator-21dec.md](prompt-orkestrator-21dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
+- **Natten til 22. december:** Ny orkestrator og natplanen står i [prompt-orkestrator-21dec-nat.md](prompt-orkestrator-21dec-nat.md). Artefaktet "AtomLab Overblik" er opdateret 21. december efter jeres ønske.
 - **Startet 21. december (jeres go samme dag):** "Videnskabsfolkene · Galilei G3" (Opus høj) og "Småting · Tre små rester" (Opus medium: BepiColombo, elektronen i "Gennem bakken" og linket til lysuret). Småting ejer `js/forloeb.js`, G3 ejer `js/opdagelser.js`.
 - **Startet 21. december som tredje session (jeres go, gælder kun den):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.
 - **Derefter (jeres go 21. december):** Asteroidebæltet A3 "Vesta og Ceres" (Opus xhigh, prompten i [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)) starter, når en plads bliver ledig. A4 kræver et nyt go.
