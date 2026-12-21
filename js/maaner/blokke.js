@@ -254,7 +254,7 @@ const SKYGGE_FRAGMENT = /* glsl */ `void main() { gl_FragColor = vec4(1.0); }`;
 // er tom, får afstanden langs strålen fra jorden op til blokken (0: ingen skygge, HALV_M m: 1). Med den bliver skyggen
 // blødere og lysere, jo længere væk den falder fra blokken. Dybdetesten vælger den, der er nærmest Solen.
 const HALV_M = 8;
-const HALV_BRED = 0.05; // kantens halve bredde pr. m fra blokken (Solen selv giver ca. 0,001: snyd, se "Ærligt talt")
+const HALV_BRED = 0.025; // kantens halve bredde pr. m fra blokken (Solen selv giver ca. 0,001: snyd, se "Ærligt talt")
 const HALV_LYS = 0.35; // så meget lysere bliver skyggen langt fra blokken (snyd)
 const HALV_FRAGMENT = /* glsl */ `
   varying float vT;
@@ -298,20 +298,16 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
   }
   #ifdef BLOK_HALV
   uniform sampler2D tBlokT;   // afstanden langs strålen op til blokken (r, gange HALV_M m), i det samme kort
-  // Halvskyggen: fire opslag i en drejet firkant, der vokser med afstanden til blokken (bl: m), i stedet for de fire i en
-  // halv pixel. Drejet tilfældigt pr. 1,5 cm jord (fast på jorden, så den ikke flimrer), så kanten bliver kornet som rim
-  // og ikke fire kopier af kanten. felt: 1 / feltets halve bredde.
-  float blokHalv(vec3 q, float x0, float felt, vec2 Q, float t) {
+  // Halvskyggen: de fire opslag spredt på tværs af lyset (skyggernes lange sider følger det) og lidt langs det, jo
+  // længere fra blokken, jo bredere (bl: m). Faste retninger og intet tilfældigt, så kanten hverken er kornet eller
+  // flimrer. felt: 1 / feltets halve bredde.
+  float blokHalv(vec3 q, float x0, float felt, float bl) {
     vec3 p = vec3(x0 + q.x * 0.5, q.y, q.z);
-    float d = texture2D(tBlokT, p.xy).r * ${HALV_M.toFixed(1)};
-    vec2 c = floor(Q / 0.015);
-    float a = fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
-    float bl = max(${HALV_BRED.toFixed(3)} * d, 0.012);
-    vec2 r = vec2(cos(a), sin(a)) * bl * felt * 0.5, r2 = vec2(-r.y, r.x);
-    r.x *= 0.5; r2.x *= 0.5; // (kortet er dobbelt så bredt som højt)
-    float s = 0.25 * (texture(tBlokke, p + vec3(r, 0.0)) + texture(tBlokke, p - vec3(r, 0.0))
-      + texture(tBlokke, p + vec3(r2, 0.0)) + texture(tBlokke, p - vec3(r2, 0.0)));
-    return mix(s, 1.0, ${HALV_LYS.toFixed(2)} * smoothstep(0.3, ${HALV_M.toFixed(1)} * 0.7, d));
+    vec2 l = normalize(uBlokL.xz + 1e-5) * bl * felt * 0.5, n = vec2(-l.y, l.x);
+    vec2 a = 0.9 * n + 0.4 * l, b = 0.3 * n - 0.8 * l;
+    a.x *= 0.5; b.x *= 0.5; // (kortet er dobbelt så bredt som højt)
+    return 0.25 * (texture(tBlokke, p + vec3(a, 0.0)) + texture(tBlokke, p - vec3(a, 0.0))
+      + texture(tBlokke, p + vec3(b, 0.0)) + texture(tBlokke, p - vec3(b, 0.0)));
   }
   #endif
   // Q: hvor strålen fra punktet rammer jorden (øst, syd i m), t: hvor langt punktet er oppe ad strålen (m, med bias)
@@ -325,21 +321,32 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
     float wN = 1.0 - smoothstep(0.40, 0.47, e);
     float s = 1.0;
     #ifdef BLOK_HALV
-    // (ét felt ad gangen: kun i den smalle kant mellem dem læses begge)
-    if (wN > 0.0) s = blokHalv(vec3(qn, z), 0.5, uBlokFelt[1].z, Q, t);
+    // Afstanden op til blokken (det ene ekstra opslag). Er kanten bred, bruges det store felt, hvis grovere pixel (5,7 cm)
+    // selv glatter mellem opslagene
+    float d = texture2D(tBlokT, vec2(qs.x * 0.5, qs.y)).r * ${HALV_M.toFixed(1)};
+    float bl = ${HALV_BRED.toFixed(3)} * d;
+    if (bl > 0.05) wN = 0.0;
+    if (wN > 0.0) s = blokHalv(vec3(qn, z), 0.5, uBlokFelt[1].z, max(bl, 0.012));
     #else
     if (wN > 0.0) s = blokOpslag(vec3(qn, z), 0.5, uBlokO.y);
     #endif
     if (wN < 1.0) {
       float sS = 1.0;
-      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) 
+      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) {
         #ifdef BLOK_HALV
-        sS = blokHalv(vec3(qs, z), 0.0, uBlokFelt[0].z, Q, t);
+        sS = blokHalv(vec3(qs, z), 0.0, uBlokFelt[0].z, max(bl, 0.04));
         #else
         sS = blokOpslag(vec3(qs, z), 0.0, uBlokO.x);
         #endif
+      }
       s = mix(sS, s, wN);
     }
+    #ifdef BLOK_HALV
+    // (afstanden kendes kun inde i skyggen, og ved kanten er s 0,5 dér: gang op, så kanten går jævnt fra lys til mørk.
+    // Længere væk bliver skyggen også lysere)
+    s = mix(s, min(2.0 * s, 1.0), smoothstep(0.0, 0.4, d));
+    s = mix(s, 1.0, ${HALV_LYS.toFixed(2)} * smoothstep(0.3, ${(HALV_M * 0.7).toFixed(1)}, d));
+    #endif
     return mix(1.0, s, uBlokke);
   }
   float blokSkygge(vec3 rel, float bias) { return blokSkyggeQ(rel.xz, bias); }
@@ -759,7 +766,11 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     uniforms.uBlokL.value.copy(L);
     const før = renderer.getRenderTarget();
     renderer.setRenderTarget(mål);
-    renderer.clear(false, true, false);
+    renderer.clear(Boolean(B.halv), true, false);
+    // (autoClear tømmer hele kortet, ikke kun feltets halvdel: Det nære felt slettede det store, så sten over ca. 10 m væk
+    // kastede ingen skygge. Rettet for Europa 21. december 2026. Enceladus og Titan er som før, se åbne punkter)
+    const autoClear = renderer.autoClear;
+    if (B.halv) renderer.autoClear = false;
     FELTER.forEach(([b, x0], i) => {
       // Midten: kameraet, rundet til hele pixel i feltet (så pixlerne står samme sted på jorden, når man går)
       const px = (2 * b) / STR;
@@ -770,6 +781,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       renderer.render(skyggeScene, skyggeKamera);
     });
     mål.viewport.set(0, 0, 2 * STR, STR);
+    renderer.autoClear = autoClear;
     if (!titan) {
       // Stenkortet: x, y på tværs af strålen, z langs den (mod Solen), om kameraet
       stX.set(0, 1, 0).cross(L);

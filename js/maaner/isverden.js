@@ -511,7 +511,9 @@ const BLOK_LYS = /* glsl */ `
     // blokkene i skygge som sorte huller, Måner · Fyldlyset)
     float fyld = fyldLys(uSol.y) * sqrt(ao);
     #ifndef SNE
-    fyld *= fyldRet(n) * skyggeLoeft(lys * skL);
+    // (blokkene står frit og ser is hele vejen rundt, så retningen betyder mindre her. Skyggesiden af en blok i sol løftes
+    // mindre end en blok, der selv står i skygge: Ellers blev den næsten lige så lys som solsiden og mistede sin form)
+    fyld *= mix(0.9, fyldRet(n), 0.5) * mix(1.0, skyggeLoeft(lys * skL), mix(1.0, 0.65, skL));
     #endif
     float omkring = jord * uOmkring * (1.0 - n.y) * ao * mix(0.45, 1.0, skJ) + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
