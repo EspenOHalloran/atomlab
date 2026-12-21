@@ -9,7 +9,7 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, [prompten](../prompt-europa-skygger.md), plan A valgt af orkestratoren, kan ændres af jer). **Venter på jeres øjne.**
+**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, [prompten](../prompt-europa-skygger.md), plan A, jeres go samme dag). **Venter på jeres øjne.**
 - **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte slet ikke en kastet skygge, men skråninger, der vender væk fra Solen.
 - **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, sprækkerne roligere (kl. 7 og ved skyggegrænsen), og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
 - **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)).

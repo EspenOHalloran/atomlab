@@ -294,12 +294,13 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     #else
     // Europa (Måner · Europas skygger, 17. december 2026): Jo lavere Solen står på fladen, jo mere ændrer en lille hældning
     // lyset (forholdet vokser med cot af Solens højde), så ved lav sol blev de tegnede sprækker et tæt net af sorte og
-    // hvide striber. Hældningen og skyggerne i det små skrues ned, så kontrasten er nogenlunde som ved middag:
-    // dRo = 1,6 · tan(Solens højde over fladen), mellem 0,35 og 1 (1 fra ca. 32°, 0,43 ved 15°). Flisen er tegnet af os.
+    // hvide striber. Skyggerne i det små skrues ned, så kontrasten er nogenlunde som ved middag: dRo = 1,8 · sinus til
+    // Solens højde over fladen, mellem 0,35 og 1 (1 fra ca. 34°, 0,46 ved 15°). Hældningen tegnes med mindst 0,65, for i
+    // skyggen er det den, der viser sprækkerne (fyldRet), og i solen holder iS nedenfor kontrasten nede. Flisen er tegnet
+    // af os.
     float iGrov = dot(normalize(vN), uSol);
-    float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
-    vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.65); // (sprækkerne i skyggen: lyset er blødt, så de tegnes ens, uanset hvor lavt Solen står)
-    n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
+    float dRo = clamp(1.8 * iGrov, 0.35, 1.0);
+    n = normalize(n + vec3(-dG.x, 0.0, dG.y) * max(dRo, 0.65));
     #endif
     #ifdef SNE
     // Sneen: lidt mørkere i krogene og lysere på bulerne
@@ -419,7 +420,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // (langt væk og lige når landskabet slås til, som kloden: 0,11 · vandret is i maaneklode.js, ellers et spring)
     float fyld = mix(fyldLys(dot(nKlode, uSol)) * sqrt(ao), jord * 0.2, tilKlode);
     #ifndef SNE
-    fyld *= mix(fyldRet(nF) * skyggeLoeft(lys * sk), 1.0, tilKlode);
+    fyld *= mix(fyldRet(n) * skyggeLoeft(lys * sk), 1.0, tilKlode);
     #endif
     float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
@@ -467,14 +468,13 @@ const FYLD_GLSL = /* glsl */ `
   // hælder væk fra Solen, får derfor mest, og en, der hælder mod Solen, mindst (retningen er vandret væk fra Solen og ca.
   // 22° op). Før fik alle flader det samme, så skyggen var én flad farve uden form og lignede et hul. En vandret flade får
   // ca. 0,9 gange fyldLys, så styrken er den samme som før.
+  uniform vec3 uFraSol; // retningen gange ret (regnes én gang pr. billede i opdaterHimmel)
   float fyldRet(vec3 n) {
-    float v = max(length(uSol.xz), 1e-3);
-    vec3 fra = normalize(vec3(-uSol.x / v, 0.4, -uSol.z / v));
-    return ${SKYGGE_LYS.jævn.toFixed(2)} + ${SKYGGE_LYS.ret.toFixed(2)} * max(dot(n, fra) + 0.15, 0.0);
+    return max(dot(n, uFraSol) + ${(SKYGGE_LYS.jævn + 0.15 * SKYGGE_LYS.ret).toFixed(3)}, ${SKYGGE_LYS.jævn.toFixed(2)});
   }
   // Snyd ("Ærligt talt"): skyggerne løftes, som når øjet vænner sig til det mørke, kun hvor Solen ikke når hen (sollys:
   // lyset fra Solen på fladen, 0-1), så isen i sol er uændret (kl. 10 ser ud som før).
-  float skyggeLoeft(float sollys) { return 1.0 + ${SKYGGE_LYS.løft.toFixed(2)} * (1.0 - smoothstep(0.0, 0.35, sollys)); }
+  float skyggeLoeft(float sollys) { return 1.0 + ${SKYGGE_LYS.løft.toFixed(2)} * clamp(1.0 - 3.0 * sollys, 0.0, 1.0); }
   #endif`;
 
 // Blokkene tæt på (js/maaner/blokke.js): det, deres shader skal bruge af landskabets, og lyset på dem (som på isen:
@@ -711,6 +711,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uIs: { value: ML.is },
     uOmkring: { value: ML.omkring },
     uFyld: { value: ML.fyld },
+    uFraSol: { value: new THREE.Vector3() },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
     tDetalje: { value: null }, uDetalje: { value: 0 }, uKlodeVaegt: { value: 0 },
   };
@@ -859,6 +860,9 @@ export function lavIsverden({ renderer, data, hent, st }) {
   let fase = 1;
   function opdaterHimmel() {
     lokal(solRetning(st, klokke), u.uSol.value).normalize();
+    // (mod den solbeskinnede is på den anden side: væk fra Solen og ca. 22° op, gange SKYGGE_LYS.ret, til fyldRet)
+    const s = u.uSol.value, v = Math.max(Math.hypot(s.x, s.z), 1e-3);
+    u.uFraSol.value.set(-s.x / v, 0.4, -s.z / v).normalize().multiplyScalar(SKYGGE_LYS.ret);
     solSynlig = 1 - dækket(st, klokke);
     fase = planetFase(st, klokke);
     u.uSolLys.value = SOLLYS * solSynlig;
