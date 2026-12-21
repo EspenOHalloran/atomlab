@@ -33,9 +33,13 @@ const T2 = 4.5, T3 = 3; // s: Dawns vej, og det sidste stykke ned
 const W_VEJ = 0.35; // AU: afstanden, når Dawn er fremme
 
 // tone: kortets gråtoner ganges med den (Vesta er en af de lyseste asteroider). omgang: s pr. omgang. fra: Dawns start
+// net: de skarpere kort (lokalt i klippeplanet.js) over sydpolen (syd) og stederne, med kanten i km
 const VALG = {
-  vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START },
+  vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START, net: [{ fil: 'syd', pol: true, kant: 14 }, { fil: 'snemand', kant: 12 }] },
 };
+// Skyggekortene (klippeskygge.js) og nettenes punkter
+const SKYGGE = TEST_HURTIG ? { størrelse: [512, 256], lokal: 256, skridt: 32 } : LAV_KVALITET ? { størrelse: [512, 256], lokal: 512, skridt: 32 } : { størrelse: [2048, 1024], lokal: 1024, skridt: 48 };
+const NET = TEST_HURTIG ? 64 : LAV_KVALITET ? 160 : 320;
 // Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen
 const BLIKKE = {
   rheasilvia: { afstand: 560, højde: 42, sol: 20, side: 80 },
@@ -54,7 +58,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   let fase = 0; // grader, kloden har drejet, siden Dawn kom
   let dato = 0; // datoen under flyvningen (ms)
   let påVej = false; // Dawns vej vises
-  const hent2 = { kort: false, højde: false };
+  const hent2 = { kort: false, højde: false, net: 0 };
   const rod = new THREE.Group(); // 1 enhed = 1 km
   rod.visible = false;
   gruppe.add(rod);
@@ -101,7 +105,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     id = ny;
     const d = KLODER[id], v = VALG[id];
     const net = TEST_HURTIG ? [256, 128] : LAV_KVALITET ? [640, 320] : [1024, 512];
-    const klode = lavKlippeplanet({ skala: 1, radius: d.radius, højdeMin: d.højdeMin, højdeMax: d.højdeMax, net, farve: [0.02, 0.02, 0.02], midte: d.midte, tone: v.tone });
+    const klode = lavKlippeplanet({ skala: 1, radius: d.radius, højdeMin: d.højdeMin, højdeMax: d.højdeMax, net, farve: [0.02, 0.02, 0.02], midte: d.midte, tone: v.tone, skygge: SKYGGE });
     // Aksen mod nordpolen og længde 0° mod knuden (som Merkur), og omdrejningen om polen
     const akse = new THREE.Vector3(...pol(id)), nul = new THREE.Vector3(...knude(id)), øst = new THREE.Vector3().crossVectors(akse, nul);
     const hæld = new THREE.Group(), omdrejning = new THREE.Group();
@@ -120,6 +124,13 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     const min = id;
     hent(`asteroider/${id}-kort-${str}.jpg`, (t) => { if (id === min) { klode.sætKort(t); hent2.kort = true; } }, { farve: false, kanaler: 1, anisotropi: 8, ejer: EJER });
     hent(`asteroider/${id}-hoejde-${str}.png`, (t) => { if (id === min) { klode.sætHøjde(t); hent2.højde = true; } }, { farve: false, kanaler: 2, ejer: EJER });
+    // De skarpere net (sydpolen i 2k på pc, ellers 1k). Kuglen er der, til de er hentet
+    for (const { fil, pol: overPol, kant } of v.net) {
+      const n = klode.lokalt(overPol ? { pol: d.syd, net: [NET], kant } : { ...d.lokale[fil], net: [NET, NET], kant });
+      const s2 = overPol && str === '4k' ? '2k' : '1k';
+      hent(`asteroider/${id}-${fil}-kort-${s2}.jpg`, (t) => { if (id === min) n.sætKort(t); }, { farve: false, kanaler: 1, anisotropi: 8, rundt: false, ejer: EJER });
+      hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (id === min) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, ejer: EJER });
+    }
   }
   function ryd() {
     if (!id) return;
@@ -128,6 +139,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     k = null;
     id = sted = næste = null;
     hent2.kort = hent2.højde = false;
+    hent2.net = 0;
     rod.visible = false;
     frigivBilleder(EJER);
   }
@@ -290,7 +302,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       dyk.tilVerden(k.V, rod.position);
       rod.scale.setScalar(dyk.k / AU_KM);
       rod.quaternion.copy(dyk.Q);
-      sætDrejning();
+      k.klode.regnSkygge(verden.renderer, h.copy(k.S).applyQuaternion(q3.copy(sætDrejning()).invert()));
       k.klode.sæt(h.copy(k.S).applyQuaternion(dyk.Q));
     }
   }
