@@ -263,6 +263,8 @@ const LYS_GLSL = /* glsl */ `
   // Slagskyggerne (klippeskygge.js): iSol er 1 i sol og 0 i skygge. Uden luft er det eneste lys i skyggen det, den
   // solbeskinnede jord omkring kaster tilbage: mest på skrå sider, som ser mere jord og mindre himmel.
   uniform sampler2D skyggeKort;
+  uniform sampler2D skyggeSkarp; // det skarpe kort, og hvor meget det bruges (glider ind, når Solen står stille)
+  uniform float skyggeGlid;
   uniform float harSkygge;
   uniform float fyld;
   float iSol = 1.0;
@@ -360,7 +362,7 @@ const FRAGMENT = /* glsl */ `
     polBland(n0, g, c);
     #endif
     #ifdef SKYGGE
-    iSol = texture2D(skyggeKort, vUv).r;
+    iSol = mix(texture2D(skyggeKort, vUv).r, texture2D(skyggeSkarp, vUv).r, skyggeGlid);
     g /= 1.0 + hMin + hSpan * hoejdeAf(hoejde, vUv); // (højderne er en stor del af radius, så skråningen er mindre)
     #endif
     gl_FragColor = vec4(belys(n0, normalize(n0 - g.x * oest - g.y * nord), c), 1.0);
@@ -386,7 +388,7 @@ const FRAGMENT_LOKAL = /* glsl */ `
   uniform vec2 lokalSpaend;  // hvor mange radianer stedet dækker mod øst og nord
   #ifdef SKYGGE
   uniform sampler2D lokalSkygge;
-  uniform float harLokalSkygge;
+  uniform sampler2D lokalSkarp;
   #endif
   #ifdef DETALJE
   uniform vec2 detaljeTexel;
@@ -441,7 +443,7 @@ const FRAGMENT_LOKAL = /* glsl */ `
       c = mix(cK, c, vVaegt);
     }
     #ifdef SKYGGE
-    iSol = mix(texture2D(skyggeKort, vUv).r, texture2D(lokalSkygge, vLok).r, harLokalSkygge * vVaegt);
+    iSol = mix(mix(texture2D(skyggeKort, vUv).r, texture2D(skyggeSkarp, vUv).r, skyggeGlid), mix(texture2D(lokalSkygge, vLok).r, texture2D(lokalSkarp, vLok).r, skyggeGlid), vVaegt);
     g /= 1.0 + hMin + hSpan * hoejdeAf(lokalHoejde, vLok);
     #endif
     gl_FragColor = vec4(belys(n0, normalize(n0 - g.x * oest - g.y * nord), c), 1.0);
@@ -546,8 +548,8 @@ const glidende = (x) => { const t = THREE.MathUtils.clamp(x, 0, 1); return t * t
 // midte (Pluto, MP3): den længde (grader øst), kortene har i midten. Pluto har 180° i midten som kilden, så hjertet ikke
 // ligger på kortets kant. Kuglen drejes så midte grader om sin akse, og sted, punkt, overflade og lokalt tager stadig
 // den rigtige længde (længde 0° mod +x i kuglens forælder). Uden midte (0) er alt som før.
-// skygge: { størrelse: [bredde, højde], lokal, skridt, fyld } (Vesta, A3b): slagskygger i kort (klippeskygge.js), regnet med
-// regnSkygge(renderer, sol). lokal: kortet til hvert lokalt net (pixel på hver led). fyld: lyset fra jorden i skyggerne.
+// skygge: { grov, skarp, skridt, fyld } (Vesta, A3b): slagskygger i kort (klippeskygge.js), regnet med regnSkygge(renderer,
+// sol) i hvert billede. grov og skarp: { hele: [bredde, højde], lokal } i pixel. fyld: lyset fra jorden i skyggerne.
 export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, højdeMax, net = [1024, 512], farve = [0.6, 0.35, 0.2], luft = null, is = false, skyer = null, tone = null, glød = null, pol = null, midte = 0, skygge = null }) {
   const R = radius / skala;
   const defines = { ...(luft && { LUFT: '' }), ...(is && { IS: '' }), ...(skyer && { SKYER: '' }), ...(tone && { TONE: '' }), ...(glød && { GLOED: '' }), ...(pol && { POL: '' }), ...(pol?.is && { POLIS: '' }), ...(skygge && { SKYGGE: '' }) };
@@ -588,7 +590,7 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
         polTexel: { value: 1 },
         ...(pol.is && { polIs: { value: null }, polIsStyrke: { value: 0 }, polIsFarve: { value: new THREE.Vector3(1, 0.85, 0.1) } }),
       }),
-      ...(skygge && { skyggeKort: { value: null }, harSkygge: { value: 0 }, fyld: { value: skygge.fyld ?? 0.1 } }),
+      ...(skygge && { skyggeKort: { value: null }, skyggeSkarp: { value: null }, skyggeGlid: { value: 0 }, harSkygge: { value: 0 }, fyld: { value: skygge.fyld ?? 0.4 } }),
     },
     defines: { ...defines, HULLER: 0 },
     vertexShader: VERTEX,
@@ -613,8 +615,8 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
     u.skala.value = mesh.matrixWorld.getMaxScaleOnAxis();
   };
   const flad = polRadius / radius;
-  const skygger = skygge ? lavKlippeskygge(u, skygge.størrelse, skygge.skridt) : null;
-  if (skygger) u.skyggeKort.value = skygger.hele.mål.texture;
+  const skygger = skygge ? lavKlippeskygge(u, skygge) : null;
+  if (skygger) { u.skyggeKort.value = skygger.hele.grov.texture; u.skyggeSkarp.value = skygger.hele.skarp.texture; u.skyggeGlid = skygger.glid; }
   const solKugle = new THREE.Vector3();
   let tabel = null;
   const lokale = []; // de lokale net (lokalt)
@@ -959,7 +961,7 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
             detaljeLod: { value: 0 },
           }),
           ...(pol !== null && { polR: { value: l.pol.r }, polKant: { value: l.pol.kant } }),
-          ...(skygge && { lokalSkygge: { value: null }, harLokalSkygge: { value: 0 } }),
+          ...(skygge && { lokalSkygge: { value: null }, lokalSkarp: { value: null } }),
         },
         defines: { ...defines, ...(detalje && { DETALJE: '' }), ...(pol !== null && { POLNET: '' }), ...(sydpol && { POLSYD: '' }) },
         vertexShader: VERTEX_LOKAL,
@@ -967,8 +969,8 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
       });
       const lu = lm.uniforms;
       // Nettets eget skyggekort (samme udsnit som højderne)
-      const ls = skygger?.lokalt(skygge.lokal, new THREE.Vector4(l.vest, l.syd, l.øst, l.nord), l.pol ? l.pol.r * (sydpol ? -1 : 1) : 0);
-      if (ls) { ls.aktiv = false; lu.lokalSkygge.value = ls.mål.texture; lu.harLokalSkygge.value = 1; }
+      const ls = skygger?.lokalt(new THREE.Vector4(l.vest, l.syd, l.øst, l.nord), l.pol ? l.pol.r * (sydpol ? -1 : 1) : 0);
+      if (ls) { ls.aktiv = false; lu.lokalSkygge.value = ls.grov.texture; lu.lokalSkarp.value = ls.skarp.texture; }
       const lmesh = new THREE.Mesh(geo, lm);
       lmesh.visible = false; // indtil højdekortet er hentet
       lmesh.renderOrder = -1; // før kuglen, så kuglens punkter bag nettet kan springes over

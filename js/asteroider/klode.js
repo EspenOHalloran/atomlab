@@ -38,13 +38,17 @@ const VALG = {
   vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START, net: [{ fil: 'syd', pol: true, kant: 14 }, { fil: 'snemand', kant: 12 }] },
 };
 // Skyggekortene (klippeskygge.js) og nettenes punkter
-const SKYGGE = TEST_HURTIG ? { størrelse: [512, 256], lokal: 256, skridt: 32 } : LAV_KVALITET ? { størrelse: [512, 256], lokal: 512, skridt: 32 } : { størrelse: [2048, 1024], lokal: 1024, skridt: 48 };
+const SKYGGE = TEST_HURTIG ? { grov: { hele: [256, 128], lokal: 128 }, skarp: { hele: [512, 256], lokal: 256 }, skridt: 32 }
+  : LAV_KVALITET ? { grov: { hele: [512, 256], lokal: 256 }, skarp: { hele: [1024, 512], lokal: 1024 }, skridt: 32 }
+    : { grov: { hele: [1024, 512], lokal: 512 }, skarp: { hele: [2048, 1024], lokal: 1536 }, skridt: 48 };
 const NET = TEST_HURTIG ? 64 : LAV_KVALITET ? 160 : 320;
-// Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen
+// Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen.
+// ned: så mange km under stedet ser kameraet. morgen: Solen i øst (ellers i vest). Snemanden ses fra vestsydvest, så den står
+// op med Marcia nederst og Minucia som hoved
 const BLIKKE = {
-  rheasilvia: { afstand: 560, højde: 42, sol: 20, side: 80 },
-  toppen: { afstand: 150, højde: 15, sol: 13, side: 75 },
-  snemanden: { afstand: 260, højde: 40, sol: 20, side: 75 },
+  rheasilvia: { afstand: 700, højde: 52, sol: 18, side: 100 },
+  toppen: { afstand: 225, højde: 14, sol: 13, side: 102, ned: 18 },
+  snemanden: { afstand: 330, højde: 66, sol: 27, side: -98, morgen: true },
 };
 export const ER_KLODE = (id) => id in VALG;
 export const klodeFor = (id) => (id in VALG ? id : id in BLIKKE ? STEDER[id].klode : null);
@@ -115,8 +119,9 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     rod.add(hæld);
     const V = new THREE.Vector3(...tilProgram(MØDER[id].plads)), S = V.clone().negate().normalize();
     // Solen i klodens retninger: bredden under Solen, og hvor langt den står øst for knuden
+    const net_ = v.net.map((x) => ({ fil: x.fil, net: klode.lokalt(x.pol ? { pol: d.syd, net: [NET], kant: x.kant } : { ...d.lokale[x.fil], net: [NET, NET], kant: x.kant }) }));
     k = {
-      klode, hæld, omdrejning, V, S, M0: meridian(id, new Date(MØDER[id].dato)) % 360,
+      klode, net: net_, hæld, omdrejning, V, S, M0: meridian(id, new Date(MØDER[id].dato)) % 360,
       solB: Math.asin(S.dot(akse)), solL: Math.atan2(S.dot(øst), S.dot(nul)) / GRAD,
     };
     fase = 0;
@@ -125,8 +130,8 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     hent(`asteroider/${id}-kort-${str}.jpg`, (t) => { if (id === min) { klode.sætKort(t); hent2.kort = true; } }, { farve: false, kanaler: 1, anisotropi: 8, ejer: EJER });
     hent(`asteroider/${id}-hoejde-${str}.png`, (t) => { if (id === min) { klode.sætHøjde(t); hent2.højde = true; } }, { farve: false, kanaler: 2, ejer: EJER });
     // De skarpere net (sydpolen i 2k på pc, ellers 1k). Kuglen er der, til de er hentet
-    for (const { fil, pol: overPol, kant } of v.net) {
-      const n = klode.lokalt(overPol ? { pol: d.syd, net: [NET], kant } : { ...d.lokale[fil], net: [NET, NET], kant });
+    for (const [i, { fil, pol: overPol }] of v.net.entries()) {
+      const n = net_[i].net;
       const s2 = overPol && str === '4k' ? '2k' : '1k';
       hent(`asteroider/${id}-${fil}-kort-${s2}.jpg`, (t) => { if (id === min) n.sætKort(t); }, { farve: false, kanaler: 1, anisotropi: 8, rundt: false, ejer: EJER });
       hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (id === min) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, ejer: EJER });
@@ -152,6 +157,9 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   const p3 = new THREE.Vector3(), q3 = new THREE.Quaternion();
   const punktKm = (s, ud) => k.klode.punkt(k.klode.sted(s.bredde, s.længde).retning, ud).multiplyScalar(KLODER[id].radius).applyQuaternion(sætDrejning());
 
+  // Det, kameraet ser på ved et sted: stedet eller lidt nede i jorden under det (ned, km), så et bjerg står midt i billedet
+  const målKm = (id2, ud) => { const l = punktKm(STEDER[id2], ud).length(); return ud.multiplyScalar(1 - (BLIKKE[id2].ned ?? 0) / l); };
+
   // Besøget (dyk.js): grænserne for zoom (AU), kameraet over jorden og punktet, det ser på
   const besøg = {
     grænser: () => (sted ? [14 / AU_KM, 1500 / AU_KM] : [330 * KLODER[id].radius / 255 / AU_KM, 4500 / AU_KM]),
@@ -163,7 +171,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       p.sub(k.V).multiplyScalar(mindst / Math.max(l, 1e-6)).add(k.V);
       return true;
     },
-    fokus(ud) { if (sted) punktKm(STEDER[sted], ud).divideScalar(AU_KM).add(k.V); else ud.copy(k.V); },
+    fokus(ud) { if (sted) målKm(sted, ud).divideScalar(AU_KM).add(k.V); else ud.copy(k.V); },
   };
 
   // ---------- Vejene ----------
@@ -210,7 +218,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     if (nyt) {
       const b = BLIKKE[nyt], s = STEDER[nyt], bb = s.bredde * GRAD;
       // Solens højde over stedet vælges med klodens drejning (så lavt, som Solen kan stå den dag)
-      const H = Math.acos(klem((Math.sin(b.sol * GRAD) - Math.sin(bb) * Math.sin(k.solB)) / (Math.cos(bb) * Math.cos(k.solB)), -1, 1)) / GRAD;
+      const H = (b.morgen ? -1 : 1) * Math.acos(klem((Math.sin(b.sol * GRAD) - Math.sin(bb) * Math.sin(k.solB)) / (Math.cos(bb) * Math.cos(k.solB)), -1, 1)) / GRAD;
       fase1 = fase + THREE.MathUtils.euclideanModulo(k.solL - (s.længde - H) - k.M0 - fase + 180, 360) - 180;
       fase = fase1;
       const op = k.klode.sted(s.bredde, s.længde).op.applyQuaternion(sætDrejning());
@@ -227,7 +235,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       stilling(t, ud) {
         const x = klem(t / T), e = glat(x), eD = glat(klem(x / 0.85));
         fase = fase0 + (fase1 - fase0) * eD;
-        if (nyt) punktKm(STEDER[nyt], f1); else f1.set(0, 0, 0);
+        if (nyt) målKm(nyt, f1); else f1.set(0, 0, 0);
         ud.Q.slerpQuaternions(fra.Q, Q1, eD);
         drejMod(fra.r, r1, vr * eD, ud.r);
         const f = h.lerpVectors(f0, f1, e);
@@ -302,6 +310,8 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       dyk.tilVerden(k.V, rod.position);
       rod.scale.setScalar(dyk.k / AU_KM);
       rod.quaternion.copy(dyk.Q);
+      // Nettet over sydpolen tegnes, undtagen ved Snemanden, og Snemandens kun dér (hvert net koster billeder i sekundet)
+      for (const n of k.net) n.net.aktiv = (n.fil === 'snemand') === (sted === 'snemanden');
       k.klode.regnSkygge(verden.renderer, h.copy(k.S).applyQuaternion(q3.copy(sætDrejning()).invert()));
       k.klode.sæt(h.copy(k.S).applyQuaternion(dyk.Q));
     }
@@ -323,6 +333,20 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       tilstand: () => ({ id, sted, næste, påVej, dato, fase, ...hent2, tabel: Boolean(k?.klode.harTabel), skilt: skilt.hidden ? null : skilt.textContent }),
       // Solens højde (grader) over et sted, som det er tegnet
       sol: (s) => { const op = k.klode.sted(STEDER[s].bredde, STEDER[s].længde).op.applyQuaternion(sætDrejning()); return Math.asin(op.dot(k.S)) / GRAD; },
+      // Jordens afstand fra midten ved et sted (km), og sol (1) eller skygge (0) km kilometer fra stedet, væk fra Solen
+      radius: (s) => punktKm(STEDER[s], h).length(),
+      iSol(s, km) {
+        const n = k.klode.sted(STEDER[s].bredde, STEDER[s].længde).retning, sol = h.copy(k.S).applyQuaternion(q3.copy(sætDrejning()).invert());
+        const v = sol.addScaledVector(n, -sol.dot(n)).normalize(), a = -km / KLODER[id].radius;
+        n.multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)).applyAxisAngle(Y, -KLODER[id].midte * GRAD);
+        const m = k.klode.skygger.hele.skarp, ud = new Uint8Array(4);
+        verden.renderer.readRenderTargetPixels(m, Math.floor((Math.atan2(-n.z, n.x) / (2 * Math.PI) + 0.5) * m.width), Math.floor((Math.asin(n.y) / Math.PI + 0.5) * m.height), 1, 1, ud);
+        return ud[0] / 255;
+      },
+      blik: (s, ny) => Object.assign(BLIKKE[s], ny), // (til at prøve andre blikke med)
+      // Drejer kloden d grader og regner skyggerne (og de skarpe kort færdige med skarp)
+      regn: (d, skarp = false) => { fase += d; do k.klode.regnSkygge(verden.renderer, h.copy(k.S).applyQuaternion(q3.copy(sætDrejning()).invert())); while (skarp && k.klode.skygger.glid.value < 1); },
+      skygger: () => ({ regnet: k.klode.skygger.regnet, glid: k.klode.skygger.glid.value, net: k.net.filter((n) => n.net.klar).map((n) => n.fil) }),
       // Kameraets højde over jorden (km)
       højde: () => { const r = KLODER[id].radius; p3.copy(dyk.kamAU(h)).sub(k.V).multiplyScalar(AU_KM / r).applyQuaternion(q3.copy(sætDrejning()).invert()); return (p3.length() - k.klode.overflade(p3, false)) * r; },
     },

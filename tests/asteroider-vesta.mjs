@@ -31,7 +31,7 @@ const hele = await f((t) => ({ ...t.klode.tilstand(), til: t.dyk.tilstand(), hø
 tjek('fremme ved hele Vesta i juli 2011, uden klippens tæller og mærke', hele.til === 'inde' && !hele.sted && hele.dato === Date.UTC(2011, 6, 16) && hele.høj > 300 && hele.høj < 4000 && !hele.tæller && !hele.mærke && !hele.ring && !hele.skilt, JSON.stringify(hele));
 
 // Stederne: kameraet er aldrig under jorden på vejen, og Solen står lavt, når man er der
-for (const [id, maksSol] of [['toppen', 16], ['snemanden', 21], ['rheasilvia', 21]]) {
+for (const [id, maksSol] of [['toppen', 16], ['snemanden', 28], ['rheasilvia', 21]]) {
   await f((t, s, a) => { t.gå(a); t.dyk.frys(true); }, id);
   let lavest = Infinity;
   for (let x = 0; x <= 4.2; x += 0.3) { await f((t, s, a) => t.dyk.sætTid(a), x); lavest = Math.min(lavest, await f((t) => t.klode.højde())); }
@@ -39,8 +39,14 @@ for (const [id, maksSol] of [['toppen', 16], ['snemanden', 21], ['rheasilvia', 2
   const r = await f((t, s, a) => ({ sted: t.sted(), til: t.dyk.tilstand(), høj: t.klode.højde(), sol: t.klode.sol(a) }), id);
   tjek(`${id}: over jorden på hele vejen, og Solen står lavt`, r.sted === id && r.til === 'inde' && lavest > 2 && r.høj > 2 && r.sol > 5 && r.sol < maksSol, JSON.stringify({ lavest, ...r }));
 }
-// Man kan ikke selv trække kameraet ned i jorden
+// Slagskyggerne og de skarpe net (klippeskygge.js)
+const netSne = await f((t) => t.klode.skygger().net.join()).catch(() => ''); // (ved Rheasilvia)
 await f((t) => { t.gå('toppen'); t.dyk.hop(); });
+await side.waitForTimeout(300);
+const sk = await f((t) => { t.klode.regn(0, true); return { ...t.klode.skygger(), top: t.klode.radius('toppen'), skygge: [50, 80, 100, 120].map((x) => t.klode.iSol('toppen', x)), sol: [-15, -30, -45].map((x) => t.klode.iSol('toppen', x)) }; });
+tjek('Toppen kaster en skygge på over 100 km væk fra Solen, og siden mod Solen er lys (som regnet i Python fra højdekortet)', sk.glid === 1 && sk.skygge.every((x) => x < 0.25) && sk.sol.every((x) => x > 0.9), JSON.stringify(sk));
+tjek('sydpolens net er på, og Toppen har højdekortets højde (237,6 km fra midten)', netSne === 'syd' && sk.net.join() === 'syd' && Math.abs(sk.top - 237.6) < 0.8, JSON.stringify([netSne, sk.net, sk.top]));
+// Man kan ikke selv trække kameraet ned i jorden
 await side.mouse.move(640, 300); await side.mouse.down(); await side.mouse.move(640, 60, { steps: 8 }); await side.mouse.up();
 for (let i = 0; i < 12; i++) await side.mouse.wheel(0, -400);
 await side.waitForTimeout(500);

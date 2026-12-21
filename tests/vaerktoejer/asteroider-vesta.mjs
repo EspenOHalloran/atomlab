@@ -12,8 +12,8 @@ await s.evaluate(`window.atomlabTest.solsystem.vælg('asteroider')`);
 const F = 'window.atomlabTest?.solsystem?.fænomen?.()';
 await s.waitForFunction(`${F}?.hentet?.()`, null, { timeout: 90000 }).catch(async () => { console.log('ikke klar', await s.evaluate('location.hash + " " + Object.keys(window.atomlabTest ?? {}).join() + " " + Object.keys(window.atomlabTest?.solsystem ?? {}).join()')); });
 await s.waitForTimeout(3000);
-const vis = async (n) => { await s.waitForTimeout(700); await s.screenshot({ path: `${ud}/${str}-${n}.png` }); };
-const G = async (id, hop) => { await s.evaluate(`${F}.dyk && ${F}.gå('${id}')`); if (hop) { for (let i = 0; i < 3; i++) { await s.waitForTimeout(500); await s.evaluate(`${F}.dyk.hop()`); } } };
+const vis = async (n) => { await s.evaluate(`${F}.klode?.tilstand?.().id && ${F}.klode.regn(0, true)`); await s.waitForTimeout(500); await s.screenshot({ path: `${ud}/${str}-${n}.png` }); };
+const G = async (id, hop) => { await s.evaluate(`window.atomlabTest.solsystem.sætTid('pause'); ${F}.dyk && ${F}.gå('${id}')`); if (hop) { for (let i = 0; i < 3; i++) { await s.waitForTimeout(500); await s.evaluate(`${F}.dyk.hop()`); } } };
 for (const t of trin.split(',')) {
   if (t === 'vej') {
     await G('vesta', false); await s.evaluate(`${F}.dyk.frys(true)`);
