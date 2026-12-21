@@ -25,6 +25,12 @@ tjek('modellen: protonen ca. 1 ud af 20, dobbelt så tyk bakke ca. 1 ud af 400, 
   Math.abs(m.proton - 1 / 20) < 0.005 && Math.abs(m.tyk - Math.exp(-6)) < 3e-4 && m.elektron > 0.9 && m.kugle === 0 && m.lav.every((c) => c === 1)
   && m.tekst.join() === 'ca. 1 ud af 20,ca. 1 ud af 400' && Math.abs(m.efter - m.rod) < 0.002, JSON.stringify(m));
 
+// Elektronens panel (jeres go 7. december 2026): ved dobbelt så tyk bakke kommer de fleste elektroner igennem (ca. 87 ud af
+// 100), men næsten ingen protoner, også når bakken samtidig er gjort højest
+const tykkest = [STANDARD.højde, 2.2].map((højde) => ['elektron', 'proton'].map((x) => chance(x, { tykkelse: 2, højde })));
+tjek('elektronens panel siger det samme som modellen: dobbelt så tyk bakke, de fleste elektroner og næsten ingen protoner igennem',
+  /dobbelt så tyk: De fleste elektroner/.test(PANEL.elektron.tekst) && /næsten ingen protoner/.test(PANEL.elektron.tekst) && tykkest.every(([e, p]) => e > 0.75 && p < 0.01), JSON.stringify(tykkest));
+
 const lange = Object.entries(PANEL).filter(([, p]) => sætningerI(p.tekst) > 3).map(([k]) => k);
 const kort = BAKKE_KORT.filter((id) => !HVORFOR[id]?.svar || sætningerI(HVORFOR[id].svar) > 6);
 const alt = [...Object.values(PANEL).map((p) => p.tekst), ...BAKKE_KORT.map((id) => `${HVORFOR[id].svar} ${HVORFOR[id].nørd ?? ''}`)].join(' ');

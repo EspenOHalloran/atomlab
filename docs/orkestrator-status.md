@@ -3,6 +3,10 @@
 *Opdateret 21. december 2026 af orkestratoren session_01VDmQu7Hr6Dd1Sx6ZUdeHb4, afløst samme dag ([prompt-orkestrator-21dec.md](prompt-orkestrator-21dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
+- **Natten til 22. december:** Ny orkestrator og natplanen står i [prompt-orkestrator-21dec-nat.md](prompt-orkestrator-21dec-nat.md). Artefaktet "AtomLab Overblik" er opdateret 21. december efter jeres ønske.
+- **Go til de tre ekstra opgaver (jeres svar 21. december: "Go til alle tre"):** nr. 5-7 i natplanen (Reaktorens ustabile test, planen for færre gæt og Asteroidebæltet A4). Højst to sessioner ad gangen, og A4 kun, hvis A3 er merget og ser godt ud, og der er forbrug tilbage.
+- **Eftersyn af turenes plads og UX/UI (jeres ønske 21. december):** [prompt-eftersyn-ture-ux.md](prompt-eftersyn-ture-ux.md), kun et dokument (Opus xhigh). Go 21. december: i nat, før Asteroidebæltet A4. Køres efter A3 og før Reaktorens test og planen for færre gæt.
+- **Småting (PR #734) er merget og arkiveret 21. december.** "Småting · Advarslen om tokens" (session_01VDmQu7npdZwEJTW6zzMJC3) er startet.
 - **Startet 21. december (jeres go samme dag):** "Videnskabsfolkene · Galilei G3" (Opus høj) og "Småting · Tre små rester" (Opus medium: BepiColombo, elektronen i "Gennem bakken" og linket til lysuret). Småting ejer `js/forloeb.js`, G3 ejer `js/opdagelser.js`.
 - **Startet 21. december som tredje session (jeres go, gælder kun den):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.
 - **Derefter (jeres go 21. december):** Asteroidebæltet A3 "Vesta og Ceres" (Opus xhigh, prompten i [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)) starter, når en plads bliver ledig. A4 kræver et nyt go.
@@ -15,7 +19,8 @@
 - **"Småting · Høj som ægte Høj"** (session_01VDmQu8rLV4aRXvb7rmsKQY, [plan-hoej-2.md](plan-hoej-2.md)): PR 1 og 2 merget. PR 3 (skyggekanterne) i bero: kun hvis I bekræfter, at kanten stadig er takket (skærmbillede, Kopiér, måne, sted, klokken, afstand). Ellers droppes den, og luften går til 9 mio. pixel eller stenene.
 - **Næste forslag (kræver jeres go):** Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
 - **Oprydning i dokumenterne (jeres go 21. december), når de tre sessioner er færdige:** `docs/ikke-afproevet.md` (49 KB) ned på ca. 10 punkter, resten flyttes til arkivet. `tests/README.md` (74 KB) deles efter emne med en kort oversigt. Intet slettes.
-- **Advarsel om tokens (jeres go 21. december):** [prompt-token-advarsel.md](prompt-token-advarsel.md), laves af Småting-sessionen efter dens egen PR. Grænserne vurderes igen, når connectors er slået fra og målt.
+- **Advarsel om tokens (jeres go 21. december):** [prompt-token-advarsel.md](prompt-token-advarsel.md), bygget på grenen `claude/token-advarsel`, gøres færdig af en ny lille session fra den gren, når Småting er merget. Grænserne vurderes igen, når connectors er slået fra og målt.
+- **Galileis oversættelse (jeres feedback 21. december):** [prompt-galilei-oversaettelse.md](prompt-galilei-oversaettelse.md) startes i en ny session, når G3 er merget.
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
