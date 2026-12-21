@@ -1,0 +1,66 @@
+// Vesta i Asteroidebæltet (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden, stederne og vejen ud.
+import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+
+let fejl = 0;
+const tjek = (navn, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn}${ok || info === '' ? '' : ` (${info})`}`); if (!ok) fejl++; };
+const browser = await chromium.launch({ args: ARGS });
+const konsol = [];
+async function åbn(valg = {}) {
+  const side = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...valg });
+  side.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text()); });
+  side.on('pageerror', (e) => konsol.push(e.message));
+  await side.goto(`${ADRESSE}?test#solsystem`);
+  await side.waitForFunction(() => window.atomlabTest?.solsystem?.valgt?.(), null, { timeout: 60000 });
+  await side.evaluate(() => window.atomlabTest.solsystem.vælg('asteroider'));
+  await side.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.hentet?.(), null, { timeout: 60000 });
+  return { side, f: (kode, a) => side.evaluate(([k, x]) => new Function('t', 's', 'a', `return (${k})(t, s, a)`)(window.atomlabTest.solsystem.fænomen(), window.atomlabTest.solsystem, x), [kode.toString(), a]) };
+}
+const { side, f } = await åbn();
+const billeder = () => side.evaluate(async () => { const { lager } = await import('./js/solsystem/hent.js'); return [...lager.keys()].filter((n) => /^asteroider\/(vesta|ceres)/.test(n)); });
+
+await f((t) => { t.hop(); t.sætDato(Date.UTC(2026, 11, 21)); });
+await f((t, s) => { s.sætTid('pause'); t.gå('vesta'); t.dyk.frys(true); });
+// Dawns vej: datoen og Dawn, og Vesta bliver i billedet, mens kameraet zoomer ind
+const vej = [];
+for (const x of [2, 4, 5.8]) { await f((t, s, a) => t.dyk.sætTid(a), x); await side.waitForTimeout(150); vej.push(await f((t) => ({ ...t.klode.tilstand(), w: t.dyk.kamera().wKm, vesta: t.navne().includes('vesta') }))); }
+tjek('på vej: datoen går fra 2007 mod juli 2011, og skiltet viser den', vej[0].dato > Date.UTC(2007, 8, 28) && vej[0].dato < vej[1].dato && vej[1].dato < vej[2].dato && vej[2].dato <= Date.UTC(2011, 6, 17) && /^Dawn: \S+ 20\d\d$/.test(vej[1].skilt), JSON.stringify(vej));
+tjek('kameraet zoomer ind hele vejen, og Vesta har sit navn', vej[0].w > vej[1].w && vej[1].w > vej[2].w && vej[1].vesta, JSON.stringify(vej.map((v) => v.w)));
+await f((t) => { t.dyk.frys(false); t.dyk.hop(); });
+await side.waitForFunction(() => { const k = window.atomlabTest.solsystem.fænomen().klode.tilstand(); return k.kort && k.tabel && !k.påVej; }, null, { timeout: 60000 });
+const hele = await f((t) => ({ ...t.klode.tilstand(), til: t.dyk.tilstand(), høj: t.klode.højde(), dato: t.dato(), tæller: t.dyk.tæller(), mærke: t.dyk.mærke(), ring: t.dyk.ring() }));
+tjek('fremme ved hele Vesta i juli 2011, uden klippens tæller og mærke', hele.til === 'inde' && !hele.sted && hele.dato === Date.UTC(2011, 6, 16) && hele.høj > 300 && hele.høj < 4000 && !hele.tæller && !hele.mærke && !hele.ring && !hele.skilt, JSON.stringify(hele));
+
+// Stederne: kameraet er aldrig under jorden på vejen, og Solen står lavt, når man er der
+for (const [id, maksSol] of [['toppen', 16], ['snemanden', 21], ['rheasilvia', 21]]) {
+  await f((t, s, a) => { t.gå(a); t.dyk.frys(true); }, id);
+  let lavest = Infinity;
+  for (let x = 0; x <= 4.2; x += 0.3) { await f((t, s, a) => t.dyk.sætTid(a), x); lavest = Math.min(lavest, await f((t) => t.klode.højde())); }
+  await f((t) => { t.dyk.frys(false); t.dyk.hop(); });
+  const r = await f((t, s, a) => ({ sted: t.sted(), til: t.dyk.tilstand(), høj: t.klode.højde(), sol: t.klode.sol(a) }), id);
+  tjek(`${id}: over jorden på hele vejen, og Solen står lavt`, r.sted === id && r.til === 'inde' && lavest > 2 && r.høj > 2 && r.sol > 5 && r.sol < maksSol, JSON.stringify({ lavest, ...r }));
+}
+// Man kan ikke selv trække kameraet ned i jorden
+await f((t) => { t.gå('toppen'); t.dyk.hop(); });
+await side.mouse.move(640, 300); await side.mouse.down(); await side.mouse.move(640, 60, { steps: 8 }); await side.mouse.up();
+for (let i = 0; i < 12; i++) await side.mouse.wheel(0, -400);
+await side.waitForTimeout(500);
+const ned = await f((t) => t.klode.højde());
+tjek('trækker og zoomer man ned, bliver kameraet over jorden', ned > 1 && ned < 80, ned);
+
+// Ud igen: datoen er den samme som før, scenen står i AU, og kortene er frigivet
+const før = await billeder();
+await f((t) => { t.gå('asteroider'); t.dyk.hop(); });
+await side.waitForTimeout(300);
+const ude = await f((t) => ({ til: t.dyk.tilstand(), klode: t.klode.tilstand().id, dato: t.dato(), k: t.solSkala().k, sted: t.sted() }));
+const efter = await billeder();
+tjek('ud igen: hele bæltet på den samme dato som før', ude.til === 'ude' && !ude.klode && ude.k === 1 && ude.dato === Date.UTC(2026, 11, 21), JSON.stringify(ude));
+tjek('Vestas kort er frigivet', før.length >= 2 && efter.length === 0, `${før.length} → ${efter.join()}`);
+
+// Reducer bevægelse: en toning i stedet for flyvningen
+const rolig = await åbn({ reducedMotion: 'reduce' });
+const r = await rolig.f((t, s) => { t.hop(); s.spol(0.3); s.gåTil('vesta'); s.spol(0.6); return t.dyk.tilstand(); });
+tjek('med "reducer bevægelse" er man ved Vesta efter en toning på under 1 s', r === 'inde', r);
+tjek('ingen fejl i konsollen', konsol.length === 0, konsol.slice(0, 3).join(' | '));
+await browser.close();
+console.log(fejl ? `\n${fejl} fejl` : '\nAlt i orden');
+process.exit(fejl ? 1 : 0);

@@ -131,7 +131,7 @@ export const SIDER = {
 
 // Det, scenen skriver
 export const TEKST = {
-  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet' },
+  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet', jorden: 'Jorden', vesta: 'Vesta' },
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
   tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
@@ -165,6 +165,16 @@ export const TEKST = {
   somØjet: 'Som øjet ser',
   udAf: '↩ Ud af bæltet',
   tidenStår: 'tiden står stille',
+  // Vesta (A3b): Dawns vej, kloden og stederne (D1-D3, V5-V7, V14)
+  dawn: 'Dawn:', // (måneden står bagefter)
+  dawnsVej: 'Rumsonden Dawns rigtige vej',
+  tilIDag: 'tilbage til i dag',
+  dawnIgen: '🛰️ Se Dawns vej igen',
+  klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer' },
+  noteKlode: 'Her drejer den én gang på ca. 30 sekunder',
+  noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
+  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km bredt', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: ca. 68 km', calpurnia: 'Calpurnia: ca. 50 km', minucia: 'Minucia: ca. 23 km' },
+  skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'] },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };
