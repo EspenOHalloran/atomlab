@@ -50,5 +50,14 @@
 - `js/data/asteroider/kloder.js` (uden Three.js): `KLODER` (radius 255 og 470 km, `højdeMin`/`højdeMax` som i værktøjet, `midte` 0 og 180, polen og W fra NAIF pck00011, `syd` og `lokale` med grænserne), `STEDER`, `døgnTimer`, `meridian`, `pol`, `knude`, `underSolen(id, dato, au)`, `solHøjde(sted, u)`, `MØDER` (datoen og pladsen, da Dawn gik i bane, fra Horizons) og `dawnPlads(ms)` (Catmull-Rom gennem `dawn-vej-tal.js`, hver 10. dag 2007-2015).
 - **Solen på Vesta i juli 2011** stod over 26° S, så den gik ikke ned ved Toppen (78,7° S): 12-40° oppe. Lavest, når Toppens længde er på natsiden.
 
+## Vesta i scenen (A3b, del 1, 21. december 2026)
+*Skyggerne, sydpolens net og siderne mangler (del 2 i [prompt-asteroider-a3.md](../prompt-asteroider-a3.md)).*
+- **`dyk.js`, valgfrit mål:** `flyv(lavVej, besøg)` kører en anden vej med den samme flydende midte. `lavVej({ w, F, r, Q })` får stillingen nu og giver `{ T, stilling(t, ud) }`. `besøg` er `grænser()` (zoom i AU), `hold(p)` (kameraet over jorden) og `fokus(ud)` (det, kameraet ser på). `Q` er systemets drejning (ved et sted er "op" væk fra jorden, og stjernehimlen drejes med `drejHimmel`). Med et besøg er de nære klipper, tælleren og mærket væk. Uden er alt som før (samme tal som `main` i dykket, målt på tre tider).
+- **`js/asteroider/klode.js`** (`lavKloder`): `rod` er i km. `VALG` (tone, sekunder pr. omgang, Dawns start), `BLIKKE` (kameraets afstand og højde, Solens højde og siden i forhold til Solen for hvert sted).
+  - `vejTilKlode`: datoen spoler tilbage (1,2-3 s, bæltet tones ned imens), Dawn flyver sin rigtige vej (`T2` = 4,5 s), og det sidste stykke ned (`T3` = 3 s). **Kameraet følger kloden, hvor den er på datoen** (`klodePlads`: fra Keplers plads til Horizons'), ikke dens plads i 2011, ellers er den ude af billedet på halvvejen.
+  - `vejTilSted`: kloden drejes (`fase`), til Solen står så lavt som ønsket. Blikkets retning og `Q` glider i scenens retninger, og afstanden regnes af kameraets højde over klodens midte (med en bue uden om), så det aldrig går gennem kloden.
+  - Kortene har ejeren `asteroider-klode` og frigives i `ryd()`.
+- **`js/kosmos/asteroider.js`:** `gåTil('vesta' | 'rheasilvia' | 'toppen' | 'snemanden')`. Datoen følger Dawn og glider tilbage til den gamle dato på vejen ud. Jorden (`lavPlanet`) vises kun på Dawns vej. Vestas egen prik i bæltet er væk imens (`setDrawRange`). Testadgang: `klode` (`tilstand`, `sol(sted)`, `højde()`) og `gå(id)`.
+
 ## Testen
 `tests/asteroider.mjs` (58 tjek, dykket fra 7. december 2026): tallene uden browser (`--uden-browser`) og i browseren. **SwiftShader** (testbrowserens grafik) regner `sin` og `cos` af tal, der først kendes, mens shaderen kører, med ca. 2 · 10⁻⁴ i fejl (konstanter regnes præcist), så shaderens plads afviger op til ca. 0,002 AU fra Node. Grænsen er 0,005 AU.
