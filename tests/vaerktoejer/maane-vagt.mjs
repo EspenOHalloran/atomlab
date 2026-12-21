@@ -77,7 +77,10 @@ async function skyd({ mappe = 'x', skud = [], js }) {
     const url = await fm(async () => {
       const v = globalThis.__verden, pr = globalThis.__pr; let ud;
       const f = () => { pr(); v.komponist.render(1 / 60); ud = v.renderer.domElement.toDataURL('image/png'); pr(0.08); };
-      await new Promise((r) => requestAnimationFrame(() => { f(); r(); }));
+      // (først ét rigtigt billede i fuld størrelse: Stenenes former vælges efter størrelsen på skærmen, så i lav opløsning er
+      // de de groveste, og så ser både sten og skygger anderledes ud end hos brugeren)
+      pr();
+      await new Promise((r) => { let i = 0; const n = () => (++i > 1 ? (f(), r()) : requestAnimationFrame(n)); requestAnimationFrame(n); });
       return ud;
     });
     writeFileSync(`${UD}/${navn}.png`, Buffer.from(url.split(',')[1], 'base64'));

@@ -563,7 +563,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     skygge.count = 0;
     skygge.frustumCulled = false;
     skygge.instanceMatrix = mesh.instanceMatrix; // (de samme pladser)
-    skyggeScene.add(skygge);
+    if (!B.halv) skyggeScene.add(skygge);
     const sten = new THREE.InstancedMesh(g, skyggeStenMat, plads);
     sten.count = 0;
     sten.frustumCulled = false;
@@ -571,6 +571,31 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     stenScene.add(sten);
     return { mesh, skygge, sten, k, niv, tri: g.index.count / 3 };
   }));
+  // Europa (halv): skyggen på jorden tegnes altid med den groveste form, uanset hvor stor stenen er på skærmen. Strålen
+  // følges ned for hvert hjørne, så på ujævn jord og med lav sol blev de fine formers små trekanter til lange, tynde
+  // striber, som kortet kun ramte her og der: flossede skygger, der flimrede med ▶ (21. december 2026). Skyggen er blød,
+  // så formen ses ikke, og kortet får halvt så mange trekanter.
+  const skyggeNet = B.halv ? former.map(([g]) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setIndex(g.index);
+    geo.setAttribute('position', g.attributes.position);
+    geo.setAttribute('aPlan', new THREE.InstancedBufferAttribute(new Float32Array(plads * 3), 3));
+    const sk = new THREE.InstancedMesh(geo, skyggeMat, plads);
+    sk.count = 0;
+    sk.frustumCulled = false;
+    skyggeScene.add(sk);
+    return sk;
+  }) : [];
+  function fyldSkygger() {
+    for (const sk of skyggeNet) sk.count = 0;
+    if (!skyggeNet.length) return;
+    for (let i = 0; i < lagt; i++) {
+      const sk = skyggeNet[alle.k[i]], j = sk.count++;
+      sk.instanceMatrix.array.set(alle.M.subarray(i * 16, i * 16 + 16), j * 16);
+      sk.geometry.attributes.aPlan.array.set(alle.plan.subarray(i * 3, i * 3 + 3), j * 3);
+    }
+    for (const sk of skyggeNet) { sk.visible = sk.count > 0; sk.instanceMatrix.needsUpdate = true; sk.geometry.attributes.aPlan.needsUpdate = true; }
+  }
   const netFor = (k, niv) => net[k * NIVEAUER.length + niv];
   // Pletterne under stenene (én flad firkant pr. sten, ganget på jorden: ingen ekstra lys, kun lidt mørkere)
   const pletMat = new THREE.ShaderMaterial({
@@ -720,6 +745,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       }
     }
     fordel(null);
+    fyldSkygger();
     pletter.count = pletN;
     pletter.instanceMatrix.needsUpdate = true;
     regnetSol.set(0, 0, 0); // (skyggekortet regnes forfra)
@@ -836,9 +862,10 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         return px.reduce((n, v, i) => n + (i % 2 && v > 0 ? 1 : 0), 0);
       });
     },
-    frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; },
+    frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; for (const sk of skyggeNet) sk.count = 0; },
     stop() {
       for (const geos of former) for (const g of geos) g.dispose();
+      for (const sk of skyggeNet) { sk.geometry.dispose(); sk.dispose(); }
       pletGeo.dispose();
       pletMat.dispose();
       mat.dispose();
