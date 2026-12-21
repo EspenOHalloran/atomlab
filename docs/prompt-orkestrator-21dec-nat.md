@@ -1,5 +1,7 @@
 # Prompt: Orkestrator natten til 22. december 2026
 
+> **Afløst samme aften af [prompt-orkestrator-22dec.md](prompt-orkestrator-22dec.md).** Brug den.
+
 *Skrevet af orkestratoren session_01VDmQu9194xgh5kHiEDCuGT ved ca. 250.000 tokens. **Model: Opus. Effort: medium.** Orkestratoren bygger ikke selv.*
 
 Navngiv chatten "Orkestrator · natten til 22. december". Læs [orkestrator-status.md](orkestrator-status.md) og [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-7. Tjek din egen størrelse i hver tur: `context_usage` viser tit 0, så læs den sidste `usage` i din egen log (`~/.claude/projects/*/*.jsonl`: `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`). Forbered ved 200.000, skift ved 250.000. Bestil det første tjek med det samme (højst 50 minutter frem).
