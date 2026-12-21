@@ -15,7 +15,8 @@
 - **"Småting · Høj som ægte Høj"** (session_01VDmQu8rLV4aRXvb7rmsKQY, [plan-hoej-2.md](plan-hoej-2.md)): PR 1 og 2 merget. PR 3 (skyggekanterne) i bero: kun hvis I bekræfter, at kanten stadig er takket (skærmbillede, Kopiér, måne, sted, klokken, afstand). Ellers droppes den, og luften går til 9 mio. pixel eller stenene.
 - **Næste forslag (kræver jeres go):** Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
 - **Oprydning i dokumenterne (jeres go 21. december), når de tre sessioner er færdige:** `docs/ikke-afproevet.md` (49 KB) ned på ca. 10 punkter, resten flyttes til arkivet. `tests/README.md` (74 KB) deles efter emne med en kort oversigt. Intet slettes.
-- **Advarsel om tokens (jeres go 21. december):** [prompt-token-advarsel.md](prompt-token-advarsel.md), laves af Småting-sessionen efter dens egen PR. Grænserne vurderes igen, når connectors er slået fra og målt.
+- **Advarsel om tokens (jeres go 21. december):** [prompt-token-advarsel.md](prompt-token-advarsel.md), bygget på grenen `claude/token-advarsel`, gøres færdig af en ny lille session fra den gren, når Småting er merget. Grænserne vurderes igen, når connectors er slået fra og målt.
+- **Galileis oversættelse (jeres feedback 21. december):** [prompt-galilei-oversaettelse.md](prompt-galilei-oversaettelse.md) startes i en ny session, når G3 er merget.
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
