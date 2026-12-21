@@ -13,7 +13,7 @@
 - **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte slet ikke en kastet skygge, men skråninger, der vender væk fra Solen.
 - **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, sprækkerne roligere (kl. 7 og ved skyggegrænsen), og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
 - **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)).
-- **Pris (testbrowseren):** ingen målbar forskel. Enceladus og Titan er uændrede (shaderne sammenlignet). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
+- **Pris (testbrowseren):** ens på pc (757 mod 757 ms) og ved ankomsten på Tablet. Lige ned på Tablet ca. 4-6 % mere, men ikke fra lyset (uden kantudglatning 555 mod 565 ms): Sprækkerne i skyggen ses nu, så FXAA har flere kanter. Enceladus og Titan er uændrede (shaderne sammenlignet). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
 - Før det: L5, eftersyn og ydelse (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 ## Næste
 - **Jeres målinger:** "Stå på månerne, målepakken til Tab A11 og Iris Xe" og "Europas skygger" i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
