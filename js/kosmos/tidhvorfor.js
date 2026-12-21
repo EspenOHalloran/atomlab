@@ -13,7 +13,7 @@ import { gå } from '../sideknap.js';
 import { ROLIG, centrerVindue } from '../scene3d.js';
 import * as T from '../data/tid.js';
 import * as Lys from './lysur.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, tegnForløb, forløbTest, forløbVink, forløbFase } from '../forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, tegnForløb, forløbTest, forløbVink, forløbFase, forløbRetur, tilbageTilTuren, glemRetur } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { HVORDAN_KAN_DET_SKE } from '../data/forloeb/tid.js'; // forløbet "Hvordan kan det ske?" (E4, forløb B)
 
@@ -1067,6 +1067,8 @@ export default {
       deaktiv: () => Math.abs(sc5.p.x - START5.x) < 1e-9 && Math.abs(sc5.p.t - START5.t) < 1e-9,
     };
     const nuKontakt = { tekst: "Vis den rejsendes 'nu'", til: sc5.nu, skift: (til) => { sc5.nu = til; } };
+    // Kom man fra et link i en tur (fx "Se lysuret ›" i Einsteins rundtur), er vejen tilbage den vigtige knap i bjælken
+    const tilTuren = { tekst: '‹ Tilbage til turen', vigtig: true, handling: tilbageTilTuren, skjul: () => !forløbRetur() };
     const styring = [];
     function byg() {
       const liste = [
@@ -1076,7 +1078,7 @@ export default {
         [...togKontakter, blinkIgen],
         [spilRejsen, vendTilbage, nuKontakt],
       ][aktiv];
-      styring.splice(0, styring.length, ...liste);
+      styring.splice(0, styring.length, tilTuren, ...liste);
     }
 
     // ---------- Scenerne som trin i bjælken ----------
@@ -1322,6 +1324,7 @@ export default {
       gåTil: gåTilSted,
       stop() {
         stoppet = true;
+        glemRetur();
         stopForløb();
         iagt?.disconnect();
         holder.remove();

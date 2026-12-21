@@ -44,17 +44,20 @@ export const SIDE = {
       // NASA: opsendt 19. januar 2006, forbi 14. juli 2015 12.500 km over overfladen med ca. 49.600 km/t, data hjemme 25.
       // oktober 2016 (over 15 måneder). Disen: trykket ca. 10 mikrobar (NSSDC 10-13), ca. 20 lag op til mindst 150 km
       // (Wikipedia, Photojournal PIA19948)
-      titel: 'Hvordan ved vi det?',
-      tekst: '<p>Kun én rumsonde har været her: New Horizons. Den var over ni år undervejs og fløj forbi 14. juli 2015 med ca. 50.000 km/t, 12.500 km over overfladen. Selve forbiflyvningen tog kun få timer. Sonden kunne kun sende langsomt, så det tog over 15 måneder at få alle billederne hjem.</p>'
+      // Spørgsmålet afløste "Hvordan ved vi det?" (jeres go 21. december 2026), så der stadig er højst fire (retning.md).
+      // Det stod før gemt i "Ærligt talt".
+      titel: 'Hvorfor ser Pluto ikke ens ud hele vejen rundt?',
+      tekst: '<p>Kun én rumsonde har været her: New Horizons. Den var over ni år undervejs og fløj forbi 14. juli 2015 med ca. 50.000 km/t, 12.500 km over overfladen. På de få timer så den kun den ene side tæt på, den med hjertet. Den anden side er set langt væk og er uskarp, og det sydligste lå i mørke og er aldrig set: Det er mørkt på kloden.</p>'
+        + '<p>Sonden kunne kun sende langsomt, så det tog over 15 måneder at få alle billederne hjem.</p>'
         + '<p>Da sonden var fløjet forbi og så sig tilbage mod Solen, lyste en blå ring om Pluto. Det var dis i mange tynde lag i en luft af mest kvælstof, der er ca. 100.000 gange tyndere end Jordens. Prøv ' + MODLYS + '.</p>',
     },
   ],
   videre: [gå('solsystem:overblik', 'Hvorfor er Pluto ikke en planet?'), gå('solsystem:neptun', 'Neptun og Triton'), gå('system:7', 'Kvælstof')],
   nørd: '<p><b>Døgnet:</b> Pluto drejer én gang på 6,387 jorddøgn, og Charon går rundt på præcis samme tid. Pluto og Charon er bundet til hinanden begge veje. Plutos akse hælder ca. 120°, så den ligger næsten ned og drejer baglæns.</p>'
     + '<p><b>Tyngdepunktet:</b> Charon vejer ca. 12 % af Pluto. Tyngdepunktet ligger derfor 19.596 km · 1,586 / 14,62 ≈ 2.126 km fra Plutos midte. Pluto er 1.188 km i radius, så punktet ligger ca. 940 km over overfladen. Fra Pluto ser Charon ca. 3,8° bred ud, ca. syv gange så bred som vores måne fra Jorden.</p>'
-    + '<p><b>Solens retning</b> og hvor langt Pluto har drejet, regnes for dagens dato ud fra banen fra NASA\'s JPL Horizons og den internationale astronomiske unions (IAU) formel for drejningen. Punktet under Solen passer med Horizons inden for ca. 0,1°. Længde 0° er den side, der vender mod Charon.</p>',
+    + '<p><b>Solens retning</b> og hvor langt Pluto har drejet, regnes for datoen ud fra banen fra NASA\'s JPL Horizons og den internationale astronomiske unions (IAU) formel for drejningen. Punktet under Solen passer med Horizons inden for ca. 0,1°. Længde 0° er den side, der vender mod Charon.</p>',
   billeder: '<p>Kortene og højderne er fra New Horizons (NASA/JHUAPL/SwRI), sat sammen af USGS (ca. 300 m pr. pixel, mest langt grovere). Farverne er fra New Horizons\' farvekort (2017).</p>',
-  ærligt: '<p>New Horizons fløj forbi på få timer og så kun den ene side tæt på. Den anden side er set langt væk og er uskarp. Det sydligste lå i mørke og er aldrig set: Det er mørkt på kloden. Højderne findes kun på den side, sonden så, så bagsiden er glat, fordi vi ikke ved bedre.</p>'
+  ærligt: '<p>Højderne findes kun på den side, New Horizons så tæt på, så bagsiden er glat, fordi vi ikke ved bedre. Når du kommer til Pluto, er tiden spolet højst ca. tre døgn, så Solen skinner på hjertet.</p>'
     + '<p>Farverne er lagt på fra et groft farvekort og gjort lidt svagere, for det er uvist, om kortet er forstærket. Disens lag er tegnet efter New Horizons\' billeder, ikke målt lag for lag. Størrelserne og afstanden mellem Pluto og Charon er ægte. Tiden går meget hurtigere end i virkeligheden.</p>',
 };
 

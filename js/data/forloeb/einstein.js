@@ -70,6 +70,8 @@ export const LIGE_HURTIGT = {
       mere: 'Tænk på et lysur: et lysglimt, der hopper op og ned mellem to spejle. Farer uret af sted, løber glimtet set fra perronen på skrå, en længere vej, og lyset kan ikke løbe hurtigere. Så hvert tik tager længere tid, og alle andre ure, der farer med, går lige så langsomt.',
       // "lysur" prikket i mere (brugerens fund 8. december 2026: man kan ikke vide, hvad et lysur er)
       ord: ['relativitetsteori', 'lysur'],
+      // Scene 2 i "Hvordan kan det ske?" (Kosmos, js/kosmos/tidhvorfor.js). Dér fører "‹ Tilbage til turen" hertil igen
+      link: { tekst: 'Se lysuret ›', gaa: 'kosmos:tidhvorfor:lysur' },
     },
     {
       id: 'vaegten',

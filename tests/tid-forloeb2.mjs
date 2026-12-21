@@ -177,6 +177,59 @@ await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.kørerForløb?.(
 tjek('hjælpen starter forløbet igen fra B1', (await F()).trin === 'kast');
 await page.click('#kosmos .forløb-linje [data-nav="spring"]');
 
+// ---------- "Se lysuret ›" i Einsteins rundtur (klodsens link, 21. december 2026): til scene 2 og tilbage til trinets Så ----------
+await page.close();
+for (const [bredde, højde] of [[1366, 768], [375, 667], [844, 390]]) {
+  const p = await b.newPage({ viewport: { width: bredde, height: højde } });
+  p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  p.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text()); });
+  const linje = '#opdagelser .forløb-linje';
+  const iTrin2 = () => p.waitForFunction(() => { const l = document.querySelector('#opdagelser .forløb-linje'); return l?.dataset.nr === '1' && l.dataset.fase === 'så'; }, null, { timeout: 40000, polling: 100 });
+  const frem = () => p.click(`${linje} [data-nav="næste"]`);
+  await p.goto(`${ADRESSE}/?test&forloebstart&forloeb=lige-hurtigt#opdagelser`);
+  await p.waitForSelector(linje, { timeout: 30000 });
+  await frem(); // trin 1: vis mig
+  await p.waitForFunction(() => document.querySelector('#opdagelser .forløb-linje')?.dataset.fase === 'så', null, { timeout: 40000, polling: 100 });
+  const iTrin1 = await p.locator(`${linje} .fl-link`).count();
+  await frem();
+  await p.waitForFunction(() => document.querySelector('#opdagelser .forløb-linje')?.dataset.nr === '1', null, { timeout: 20000, polling: 100 });
+  const førSå = await p.locator(`${linje} .fl-link`).count();
+  await frem();
+  await iTrin2();
+  const spørg = p.locator(`${linje} .fl-mere-spørg`);
+  const lukket = (await spørg.count()) > 0;
+  const skjult = lukket && (await p.locator(`${linje} .fl-link`).count()) === 0;
+  if (lukket) await spørg.click();
+  await p.screenshot({ path: `${UD}/link-tur-${bredde}.png` });
+  await p.click(`${linje} .fl-link`);
+  await p.waitForFunction(() => atomlabTest.aktiv?.() === 'kosmos' && atomlabTest.kosmos?.fænomen()?.scene?.() === 1, null, { timeout: 30000, polling: 100 });
+  await p.waitForTimeout(800); // (forløbet i "Hvordan kan det ske?" må ikke starte af sig selv)
+  const dér = await p.evaluate(() => ({ kører: atomlabTest.kosmos.fænomen().kørerForløb(), sti: document.querySelector('#kosmos .sti-her')?.textContent }));
+  const knappen = p.locator('#kosmos .bjælke-vigtig');
+  await knappen.waitFor({ timeout: 10000 });
+  const boks = await knappen.boundingBox();
+  await p.screenshot({ path: `${UD}/link-lysur-${bredde}.png` });
+  await knappen.click();
+  await iTrin2();
+  const igen = await p.evaluate(() => ({ mere: Boolean(document.querySelector('#opdagelser .fl-mere')), link: Boolean(document.querySelector('#opdagelser .fl-link')) }));
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: `${UD}/link-tilbage-${bredde}.png` });
+  tjek(`${bredde}×${højde}: "Se lysuret ›" kun i trin 2 med forklaringen fremme, fører til Lysuret uden at starte turen dér, og "‹ Tilbage til turen" fører til trin 2 igen`,
+    iTrin1 === 0 && førSå === 0 && (bredde > 1000 ? !lukket : skjult) && dér.kører === null && dér.sti === 'Hvordan kan det ske?' && boks.height >= 44 && boks.x >= 0 && boks.x + boks.width <= bredde && boks.y + boks.height <= højde && igen.mere && igen.link,
+    JSON.stringify({ iTrin1, førSå, lukket, skjult, dér, boks, igen }));
+  if (bredde > 1000) {
+    // Går man videre selv, er vejen tilbage væk, og turen starter forfra næste gang
+    await p.click(`${linje} .fl-link`);
+    await knappen.waitFor({ timeout: 20000 });
+    await p.evaluate(() => atomlabTest.kosmos.vælg('rumtid'));
+    await p.waitForTimeout(500);
+    await p.evaluate(() => atomlabTest.kosmos.vælg('tidhvorfor'));
+    await p.waitForTimeout(1000);
+    tjek('vejen tilbage er væk, når man har forladt "Hvordan kan det ske?"', (await knappen.count()) === 0);
+  }
+  await p.close();
+}
+
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} FEJL`);
