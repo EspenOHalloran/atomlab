@@ -157,8 +157,9 @@ export const SIDER = {
         tekst: `<p>Hver gang Ganymedes går én tur om Jupiter, går Europa næsten præcis to og Io fire. De giver hinanden små ryk med tyngdekraften igen og igen på de samme steder, og derfor kan banerne ikke blive helt runde. Det kaldes en resonans. ${tid('hurtig', 'Se det med ⏩')}</p>`,
       },
       {
+        // Link til Galileis bog i Opdagelserne (G3 21. december 2026, docs/drejebog-galilei.md afsnit 9)
         titel: 'Hvem fandt dem?',
-        tekst: '<p>Den 7. januar 1610 så Galileo Galilei tre små prikker ved Jupiter gennem sin kikkert. Nætterne efter flyttede de sig, og den 13. januar så han fire. Det var de første måner, man fandt om en anden planet end Jorden.</p>',
+        tekst: '<p>Den 7. januar 1610 så Galileo Galilei tre små prikker ved Jupiter gennem sin kikkert. Nætterne efter flyttede de sig, og den 13. januar så han fire. Det var de første måner, man fandt om en anden planet end Jorden.</p><p><button class="link-knap" data-gaa="opdagelser:galilei">Læs Galileis bog ›</button></p>',
       },
       {
         // Link til Rømers bog i Opdagelserne (R3 28. november 2026, docs/drejebog-roemer.md afsnit 9, aftalt med sporet

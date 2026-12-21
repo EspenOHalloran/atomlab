@@ -1,9 +1,10 @@
 """Siderne fra bøgerne til Videnskabsfolkene i Biblioteket (docs/plan-videnskabsfolk.md, afsnit 6, og drejebogens
-afsnit "Bogen selv"). Højst fire sider pr. bog.
+afsnit "Bogen selv"). Højst fire sider pr. bog (Galilei har fem, jeres svar
+20. december 2026).
 
 Siderne hentes fra en frigivet skanning på archive.org (licensen står i SIDER og i KILDER.md) og gøres mindre:
-1000 px brede og WebP med den kvalitet, der lige holder filen under MAKS (ca. 150-200 KB). Siden klippes ikke (kun
-Einsteins mikrofilm klippes til papiret, se 'udsnit'), så de
+1000 px brede og WebP med den kvalitet, der lige holder filen under MAKS (ca. 150-200 KB). Huygens' og Tychos sider
+klippes ikke (Einsteins, Rømers og Galileis gør, se 'udsnit'), så de
 glødende steder i js/data/opdagelser/<bog>.js (i % af siden) passer til billedet. Laves en side om med et andet
 udsnit, skal stederne måles igen.
 
@@ -71,6 +72,25 @@ BØGER = {
                              'Ole_R%C3%B8mer_-_Obser._Primi_Jovialium_Parisiis_-_pp1%2B4.jpg/'
                              '3840px-Ole_R%C3%B8mer_-_Obser._Primi_Jovialium_Parisiis_-_pp1%2B4.jpg',
                       'fil': 'roemer-liste-3840.jpg', 'udsnit': (1920, 0, 3840, 2826)},
+        },
+    },
+    'galilei': {
+        # Sidereus Nuncius (Venedig 1610), Smithsonian Libraries' eksemplar: "CC0 ... public domain (free of copyright
+        # restrictions)" på library.si.edu (docs/fakta-videnskabsfolk/galilei.md afsnit 5). Bladene har kun ét tal, på
+        # forsiden: Forsiden af blad N er n(2N+6) for blad 17-28, og bagsiden er ét højere. w1200 giver her ca. 2100 px.
+        # Bogen har brede, tomme margener, så siden klippes ind til teksten med lidt papir om ('udsnit'), ellers bliver
+        # skriften for lille på en telefon. gaade-* er Galileis egne tegninger af de tre nætter i gåden, klippet ud af de
+        # samme sider (én linje: "Ori.", stjernerne, Jupiter og "Occ.").
+        'arkiv': 'Sidereusnuncius00Gali',
+        'sider': {
+            's17f': {'n': 40, 'udsnit': (170, 130, 1590, 2470)},
+            's17b': {'n': 41, 'udsnit': (490, 110, 1910, 2450)},
+            's18f': {'n': 42, 'udsnit': (200, 110, 1620, 2450)},
+            's18b': {'n': 43, 'udsnit': (470, 110, 1890, 2450)},
+            's28f': {'n': 62, 'udsnit': (150, 120, 1570, 2460)},
+            'gaade-7': {'n': 40, 'udsnit': (240, 2163, 1540, 2303), 'bredde': 900},
+            'gaade-10': {'n': 41, 'udsnit': (590, 1933, 1890, 2073), 'bredde': 900},
+            'gaade-15': {'n': 43, 'udsnit': (560, 2042, 1860, 2182), 'bredde': 900},
         },
     },
 }
