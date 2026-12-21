@@ -27,8 +27,9 @@ const { side, f } = await åbn();
 const panel = () => side.evaluate(() => document.querySelector('#solsystem .højre-panel').textContent);
 const billeder = () => side.evaluate(async () => { const { lager } = await import('./js/solsystem/hent.js'); return [...lager.keys()].filter((n) => /^asteroider\/(vesta|ceres)/.test(n)); });
 
-await f((t) => { t.hop(); t.sætDato(Date.UTC(2026, 11, 21)); });
-await f((t, s) => { s.sætTid('pause'); t.gå('vesta'); t.dyk.frys(true); });
+// Tiden på pause før datoen sættes: Ellers kan ét billede imellem flytte datoen 1,5 døgn (under belastning)
+await f((t, s) => { s.sætTid('pause'); t.hop(); t.sætDato(Date.UTC(2026, 11, 21)); });
+await f((t) => { t.gå('vesta'); t.dyk.frys(true); });
 // Dawns vej: datoen og Dawn, og Vesta bliver i billedet, mens kameraet zoomer ind
 const vej = [];
 for (const x of [2, 4, 5.8]) { await f((t, s, a) => t.dyk.sætTid(a), x); await side.waitForTimeout(150); vej.push(await f((t) => ({ ...t.klode.tilstand(), w: t.dyk.kamera().wKm, vesta: t.navne().includes('vesta') }))); }
