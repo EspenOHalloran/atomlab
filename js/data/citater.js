@@ -157,7 +157,8 @@ export const CITATER = {
     person: 'Galileo Galilei',
     kilde: 'Sidereus Nuncius (Stjernebudbringeren), 1610 (forkortet)',
     original: 'Die itaque septima Ianuarij instantis anni millesimi sexcentesimi decimi, hora sequentis noctis prima, cum cęlestia sydera per Perspicillum spectarem, Iuppiter se se obuiam fecit, cumque admodum excellens mihi parassem instrumentum, (…) tres illi adstare stellulas, exiguas quidem, veruntamen clarissimas, cognoui.',
-    kommentar: 'Galilei troede først, at prikkerne var stjerner langt ude i rummet. Men de flyttede sig fra nat til nat og fulgte med Jupiter. Den 13. januar så han fire, og snart forstod han, at de kredser om Jupiter. Han kaldte dem de mediceiske stjerner efter fyrstefamilien Medici i Firenze. Navnene Io, Europa, Ganymedes og Callisto kom senere.',
+    bog: { id: 'galilei', tekst: 'Læs Galileis bog' }, // knappen til bogen i Opdagelserne (Videnskabsfolkene G3)
+    kommentar: 'Galilei troede først, at prikkerne var stjerner langt ude i rummet. Men de flyttede sig fra nat til nat og fulgte med Jupiter. Den 11. januar forstod han, at de kredser om Jupiter, og den 13. så han fire. Han kaldte dem de mediceiske stjerner efter fyrstefamilien Medici i Firenze. Navnene Io, Europa, Ganymedes og Callisto kom senere.',
   },
   huygensSaturn: {
     tekst: 'Den er omgivet af en tynd, flad ring, der ingen steder hænger fast i den og hælder i forhold til Jordens baneplan.',

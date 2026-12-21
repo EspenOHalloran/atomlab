@@ -31,9 +31,11 @@
 // (Horizons) og var ikke noget, Galilei kunne se. Ringene fra oven er drejet, så tiden bliver til dybde: Det er en tegning
 // af tallene, ikke et billede. Efter den 15. januar går månerne videre i rene cirkler. Tegner kun, når noget bevæger sig.
 
+// Gåden "Hvem er hvem?" (G3) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
+export { lavGåde } from './galilei-gaade.js';
 import { forløbFase, forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import {
-  NÆTTER, NAVNE, FARVER, OMLØB_DØGN, SYNSFELT, JUPITER_RADIUS, SIDSTE_TIME, måneSted, nattensTimer, datoKort,
+  NÆTTER, NAVNE, FARVER, OMLØB, SYNSFELT, JUPITER_RADIUS, måneSted, månePlads, nattensTimer, datoKort,
 } from '../data/opdagelser/galilei.js';
 
 const BLÆK = '#2a1c12';
@@ -82,22 +84,6 @@ const TAGE = (() => {
   }
   return ud;
 })();
-// Månernes radius og retning til ringene fra oven, når tallene slipper op (efter 15. januar kl. 23 UT): cirkler med
-// den største afstand i tallene og vinklen, der passer med den sidste plads
-const OMLØB = Object.fromEntries(NAVNE.map((navn) => {
-  let r = 0;
-  for (let h = 1; h <= SIDSTE_TIME; h += 2) { const p = måneSted(navn, h); r = Math.max(r, Math.hypot(p.x, p.z)); }
-  const a = måneSted(navn, SIDSTE_TIME - 2), b = måneSted(navn, SIDSTE_TIME);
-  const θa = Math.atan2(a.z, a.x), θb = Math.atan2(b.z, b.x);
-  const retning = Math.sign(Math.atan2(Math.sin(θb - θa), Math.cos(θb - θa)));
-  return [navn, { r, θ: θb, retning, timer: OMLØB_DØGN[navn] * 24 }];
-}));
-function månePlads(navn, h) {
-  if (h <= SIDSTE_TIME) return måneSted(navn, h);
-  const o = OMLØB[navn], θ = o.θ + o.retning * 2 * Math.PI * (h - SIDSTE_TIME) / o.timer;
-  return { x: o.r * Math.cos(θ), z: o.r * Math.sin(θ) };
-}
-
 export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = null } = {}) {
   let fl = null; // forløbets data (vinkene), når forløbet kører
   felt.innerHTML = '<div class="hs-lærred"><canvas role="img"></canvas></div><div class="hs-under"></div>';

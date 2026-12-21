@@ -166,6 +166,51 @@ await s.waitForTimeout(300);
 const sb5 = await F('solBag');
 tjek('flybyens sidste stop er modlys med Solen bag Pluto, og turen er slut', (await F('modlys')) && sb5.vinkel < sb5.plutoRadius && (await F('tur')).trin === null, JSON.stringify(sb5));
 
+// ---------- Alle veje ind ender på siden med hjertet i lys (21. december 2026) ----------
+// Længden under kameraet er højst 60° fra hjertet (kloden drejer videre, mens tiden går), og Solen står over horisonten dér
+const pæn = (f) => forskel(f.længde, 176) < 60 && f.bredde > 0 && f.sol > 15 && f.nordOp > 0.8; // (og nord er op, så hjertet ikke står på hovedet)
+const veje = {};
+const ankom = async (navn) => {
+  await s.waitForFunction(() => atomlabTest.solsystem.valgt() === 'pluto' && atomlabTest.solsystem.fænomen()?.forside && atomlabTest.solsystem.fænomen().visning() === 'pluto', null, { timeout: 30000, polling: 100 });
+  await s.waitForTimeout(100);
+  // hop, et par billeder og aflæsning, så snart flyvningen er slut
+  await F('hop');
+  await flyvFærdig();
+  veje[navn] = await F('forside');
+};
+// "Modlys" slået fra efter flybyen, og "Hele Pluto" fra Charon (bagsiden) og fra et sted på siden
+await fm(() => atomlabTest.solsystem.trykPå('Modlys'));
+await ankom('efter flybyen');
+for (const id of ['charon', 'belton', 'tartarus']) {
+  await fm((id) => atomlabTest.solsystem.gåTil(id), id);
+  await F('hop');
+  await flyvFærdig();
+  await fm(() => atomlabTest.solsystem.gåTil('pluto'));
+  await ankom(`hele Pluto fra ${id}`);
+}
+// Fra Neptun i listen, og med de rigtige links i teksterne (asteroiderne og overblikkets "dværgplanet")
+for (const [fra, vej, knap] of [
+  ['neptun', 'listen', '#solsystem .sol-klode[data-id="pluto"]'],
+  ['asteroider', 'link fra asteroiderne', '#solsystem .højre-panel [data-gaa="solsystem:pluto"]'],
+  ['overblik', 'overblikket', '#solsystem .højre-panel [data-gaa="solsystem:pluto"]'],
+]) {
+  await fm((id) => atomlabTest.solsystem.vælg(id), fra);
+  await s.waitForFunction(([id, k]) => atomlabTest.solsystem.valgt() === id && document.querySelector(k), [fra, knap], { timeout: 30000, polling: 100 });
+  await fm((k) => document.querySelector(k).click(), knap); // (linket ligger i et lukket spørgsmål)
+  await ankom(vej);
+}
+await s.screenshot({ path: `${UD}/pluto-start.png` });
+tjek('alle veje ind (listen, links, overblikket, "Hele Pluto" og efter flybyen) ender på siden med hjertet, og Solen lyser på den', Object.values(veje).every(pæn), JSON.stringify(veje));
+const datoer = {};
+for (let i = 0; i < 4; i++) {
+  await fm(async (ms) => (await import('/js/solsystem/dato.js')).sætOverblikDato(ms), Date.parse('2026-12-21T00:00:00Z') + i * 1.6 * 864e5);
+  await fm(() => { atomlabTest.solsystem.vælg('neptun'); atomlabTest.solsystem.vælg('pluto'); });
+  await ankom('dato');
+  datoer[i] = { ...(await F('forside')), dato: new Date(await F('dato')).toISOString() };
+}
+await fm(async () => (await import('/js/solsystem/dato.js')).sætOverblikDato(null));
+tjek('også når Pluto står anderledes (fire datoer over en omgang)', Object.values(datoer).every(pæn), JSON.stringify(datoer));
+
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.join('\n'));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

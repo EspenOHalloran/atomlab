@@ -69,6 +69,9 @@ export const STEDER = [
   { id: 'belton', navn: 'Belton Regio', skilt: 'Belton Regio', bredde: -9.21, længde: 91.42, sol: 100, kompas: 180, vinkel: 60, størrelse: 0.8, kunNavn: true },
   { id: 'tartarus', navn: 'Tartarus Dorsa', skilt: 'Tartarus Dorsa', bredde: 8.5, længde: 233.09, sol: 205, kompas: 200, vinkel: 50, størrelse: 0.35, kunNavn: true },
 ];
+// Hele Pluto ses fra hjertets side (bredde, længde), når man kommer til Pluto, og Solen står som ved hjertet
+const HJERTE_SIDE = [22, 176];
+const HJERTE_SOL = STEDER[0].sol;
 // Det lokale net over hjertet og bjergene: New Horizons' kort med 300 m pr. pixel, gjort til ca. 400 m (pc), 810 m
 // (tablet) og 1,6 km (tests), og højderne med ca. 1,6 km (billeder/solsystem/lav_pluto_steder.py: grænserne skal være
 // de samme som GRÆNSER dér). Ca. 1.190 × 1.660 km.
@@ -114,7 +117,9 @@ export default {
     let aktiv = true;
 
     // ---------- Datoen og Solen ----------
-    const nu = new Date(startDato()); // overblikkets dato (js/solsystem/dato.js)
+    // Overblikkets dato (js/solsystem/dato.js), rykket højst 3,2 døgn, så Solen står over hjertets side fra start (jeres go
+    // 21. december 2026: "at vi starter på den pæne side"). Uden det afhang siden af datoen.
+    const nu = new Date(datoMedSolOver(startDato(), HJERTE_SOL));
     let dato = nu.getTime(); // programmets dato (ms), går, når tiden går
     const sol = new THREE.Vector3(...solRetning(nu)); // Solens retning i systemet (ekliptikkens retninger)
 
@@ -242,18 +247,16 @@ export default {
       const f = modlys ? 0 : THREE.MathUtils.smoothstep(rejse.afstand / R, 3, 8);
       return tyngdePunkt(fokusPunkt).multiplyScalar(f);
     };
-    // Startbilledet: set fra Solens side, så det oplyste ses, ca. 25° over ækvator ved længden under Solen
     const Y = new THREE.Vector3(0, 1, 0);
-    function startRetning() {
-      const u = underSolen(new Date(dato));
-      const st = pluto.sted(25, u.længde);
-      return st.retning.clone().applyQuaternion(planetDrejning()).normalize();
-    }
-    const helPlanet = (retning, færdig, afstand = R) => rejse.flyv({ fokus: fokusHel, afstand: passer(afstand), retning, min: minOverblik(), max: R * 60, færdig });
     const kamPos = new THREE.Vector3();
-    function kameraRetning() {
-      rejse.kameraPunkt(kamPos);
-      return kamPos.lengthSq() < 1e-9 ? startRetning() : kamPos.normalize();
+    // Alle veje til hele Pluto (start, træet, "Hele Pluto" og Modlys slået fra) ender på siden med hjertet, og datoen
+    // glider med flyvningen, så Solen lyser på den. Bagefter drejer kloden videre, når tiden går.
+    function tilHjerteSiden(færdig) {
+      const til = datoMedSolOver(dato, HJERTE_SOL);
+      datoTur = { fra: dato, til };
+      const retning = pluto.sted(...HJERTE_SIDE).retning.clone().applyQuaternion(drejningVed(til)).normalize();
+      // Nord er op (op: aksen), ellers står hjertet på hovedet, for Plutos akse ligger næsten ned
+      rejse.flyv({ fokus: fokusHel, op: () => akse, afstand: passer(R), retning, min: minOverblik(), max: R * 60, færdig });
     }
     // 'pluto' (hele kloden), 'charon', et steds id eller 'test' (kigPå)
     let visning = 'pluto';
@@ -353,10 +356,9 @@ export default {
       if (id === 'charon') tilCharon(færdig);
       else if (id === 'pluto') {
         visning = 'pluto';
-        datoTur = null;
         tiden?.('spil');
         if (modlys) tilModlys();
-        else helPlanet(kameraRetning(), () => { if (visning === 'pluto') aktivér(false); færdig?.(); });
+        else tilHjerteSiden(() => { if (visning === 'pluto') aktivér(false); færdig?.(); });
       } else {
         const st = stedMed(id);
         if (st) besøg(st, færdig);
@@ -377,7 +379,7 @@ export default {
           tekst: 'Modlys', til: modlys, skift: (til) => {
             modlys = til;
             if (til) tilModlys();
-            else helPlanet(startRetning());
+            else tilHjerteSiden();
           },
         },
         navneKnap(() => opdaterNavne()),
@@ -556,7 +558,7 @@ export default {
     function hvertBillede(dt) {
       if (første) {
         første = false;
-        helPlanet(startRetning());
+        tilHjerteSiden();
         rejse.hop();
       }
       // Datoen glider hen til tidspunktet ved stedet i takt med flyvningen
@@ -678,6 +680,8 @@ export default {
         steder: () => STEDER.map((st) => ({ id: st.id, bredde: st.bredde, længde: st.længde, kunNavn: !!st.kunNavn })),
         lokalt: () => ({ aktiv: lok.net.aktiv, klar: lok.net.klar, tabel: lok.net.harTabel, kort: lok.kort, ...lok.hentet }),
         // Bredde og længde (grader øst, −180 til 180) af et punkt i verden, og af det punkt, kameraet kigger på
+        // Den side, kameraet ser på (bredde og længde under kameraet), og Solens højde ved hjertet (grader) og hvor meget nord er op (1 = helt)
+        forside() { return { ...this.blVerden(kamera.position), sol: this.solVed('hjertet').højde, nordOp: akse.clone().applyQuaternion(rejse.drejning).dot(hjælp.set(0, 1, 0).applyQuaternion(kamera.quaternion)) }; },
         blVerden(p) { return bl(omdrejning.worldToLocal(lokal.copy(p)).normalize()); },
         midte() { return this.blVerden(orbit.target); },
         // Solens højde over horisonten (grader), og om den står mod nord og vest, ved et sted (id)
