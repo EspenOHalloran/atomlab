@@ -35,6 +35,9 @@ export const STEDER = {
   rheasilvia: { klode: 'vesta', bredde: -71.95, længde: 86.3 },
   toppen: { klode: 'vesta', bredde: -78.7, længde: 81.5 },
   snemanden: { klode: 'vesta', bredde: 13, længde: 345 }, // mellem Marcia (8,98° N, 339,55° Ø) og Calpurnia (16,72° N, 349,1° Ø)
+  marcia: { klode: 'vesta', bredde: 8.98, længde: 339.55 }, // Snemandens tre kratere (skiltene)
+  calpurnia: { klode: 'vesta', bredde: 16.72, længde: 349.1 },
+  minucia: { klode: 'vesta', bredde: 20.2, længde: 357.2 },
   occator: { klode: 'ceres', bredde: 19.82, længde: 239.33 },
   ahuna: { klode: 'ceres', bredde: -10.48, længde: 316.2 },
 };

@@ -58,7 +58,7 @@ export const SIDE = {
     + '<p><b>Grænserne:</b> Brint smelter sammen ved ca. 75-80 gange Jupiters masse (en stjerne), deuterium ved ca. 13 gange (en brun dværg). Beregningerne om kometerne er fra Horner og Jones (2008-2012).</p>'
     + '<p><b>Kortet ligger på en fladtrykt kugle.</b> Hubbles kort bruger "planetografisk" bredde (vinklen mellem lodret og ækvator), Cassinis "planetocentrisk" (vinklen fra Jupiters midte). Ved 45° er forskellen næsten 4°, så begge kort er regnet om, før de lægges på kloden.</p>',
   billeder: '<p>Kortet er Hubbles foto fra 11.-12. december 2025 (OPAL: NASA, ESA, A. Simon, CC BY 4.0). Farverne er justeret efter Cassinis kort fra december 2000 (NASA/JPL/Space Science Institute), som har farver tæt på dem, øjet ville se. Nær polerne, hvor Hubble ikke kan se, er kortet fra Cassini. Cyklonerne ved polerne, nordlyset og ringene er tegnet af programmet efter målinger fra Juno, Hubble og NASA.</p>',
-  videre: [sted('plet', 'Den Store Røde Plet'), sted('sydpol', 'Sydpolen'), sted('ringe', 'Ringene'), sted('maaner', 'Månerne'), sted('io', 'Io')],
+  videre: [sted('plet', 'Den Store Røde Plet'), sted('sydpol', 'Sydpolen'), sted('ringe', 'Ringene'), sted('maaner', 'Månerne'), sted('io', 'Io'), gå('solsystem:asteroider:vesta', 'Vesta i asteroidebæltet')],
   ærligt: '<p>Båndene glider med den fart, vi har målt, men skyerne i dem ændrer sig ikke, som de gør i virkeligheden: De toner langsomt ud og kommer igen, hvor de stod på Hubbles foto. Nær polerne er vindene ikke målt, så der står skyerne stille. Hubbles farver er justeret efter Cassinis, og skyerne ved polerne er fra år 2000. Cyklonerne ved polerne er tegnet, nordlyset vises i en falsk farve, og ringene er gjort meget lysere, end de er.</p>',
 };
 

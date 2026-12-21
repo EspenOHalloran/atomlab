@@ -18,10 +18,13 @@
 // - Tælleren "Nærmeste klippe" øverst i midten regnes af de samme tal, som tegnes: bæltets prikker (Kepler i JS for
 //   dagen, hvor man dykkede) og de nære klipper. Ved klippen: mærket for den næste klippe ("kan ikke ses").
 // - "Som øjet ser" (uOeje i bæltets shader og her): kun det, der er lyst nok til øjet.
+// - En klode som mål (A3b, js/asteroider/klode.js): flyv(vej, besøg) kører en anden vej med den samme flydende midte.
+//   Så er de nære klipper, tælleren og mærket væk, systemet kan være drejet (Q: ved et sted er "op" væk fra jorden),
+//   og besøg siger, hvor tæt og langt væk man må zoome, og holder kameraet over jorden. Uden et besøg er alt som før.
 // - ROLIG: en toning (0,45 s) i stedet for flyvningerne. Detaljerne står i docs/kode/asteroider.md.
 
 import * as THREE from 'three';
-import { LAV_KVALITET, TEST_HURTIG, ROLIG } from '../scene3d.js';
+import { LAV_KVALITET, TEST_HURTIG, ROLIG, drejHimmel } from '../scene3d.js';
 import { glatVej } from '../solsystem/rejse.js';
 import { lavIsmåne } from '../solsystem/maane.js';
 import { DYK_GLSL, dykUniforms } from './baelte.js';
@@ -52,7 +55,7 @@ const glat = (t) => t * t * (3 - 2 * t);
 const Y = new THREE.Vector3(0, 1, 0);
 
 // En blød, voksende kurve gennem punkterne (Fritsch og Carlson), vandret i begge ender
-function blødKurve(xs, ys) {
+export function blødKurve(xs, ys) {
   const n = xs.length, h = [], δ = [], m = new Array(n).fill(0);
   for (let i = 0; i < n - 1; i++) { h.push(xs[i + 1] - xs[i]); δ.push((ys[i + 1] - ys[i]) / h[i]); }
   for (let i = 1; i < n - 1; i++) {
@@ -71,7 +74,7 @@ function blødKurve(xs, ys) {
 }
 
 // Drejer enhedsvektoren a mod b med vinklen v (langs storcirklen), ud = resultatet (ud må ikke være a)
-function drejMod(a, b, v, ud) {
+export function drejMod(a, b, v, ud) {
   const p = ud.copy(b).addScaledVector(a, -a.dot(b));
   if (p.lengthSq() < 1e-12) return ud.copy(a);
   p.normalize();
@@ -222,8 +225,11 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   let tInde = 0;
   let frossen = false; // (testene: dykket står stille, til sætTid flytter det)
   let baner = null, dato = 0; // sættes af start()
-  const hv = new THREE.Vector3(), hv2 = new THREE.Vector3(), hq = new THREE.Quaternion();
+  const hv = new THREE.Vector3(), hv2 = new THREE.Vector3(), hq = new THREE.Quaternion(), hv4 = new THREE.Quaternion();
   const ID = new THREE.Quaternion();
+  let besøg = null; // ved en klode: { grænser(), hold(p), fokus(ud) } (klode.js), ellers null
+  const Q = new THREE.Quaternion(), Qi = new THREE.Quaternion(); // systemets drejning og den modsatte (kun ved en klode)
+  const sætQ = (q) => { Q.copy(q); Qi.copy(q).invert(); drejHimmel(besøg ? Q : null); };
 
   // ---------- De nære klipper ----------
   const felt = lavNærfelt();
@@ -357,7 +363,8 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     orbit.target.set(0, 0, 0);
   }
   function sætSystem() {
-    system.position.copy(F).multiplyScalar(-k);
+    system.position.copy(F).multiplyScalar(-k).applyQuaternion(Q);
+    system.quaternion.copy(Q);
     system.scale.setScalar(k);
     nær.position.copy(målT).sub(F).multiplyScalar(k);
     nær.scale.setScalar(k / AU_KM);
@@ -367,7 +374,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   // Giver afstanden fra kameraet (efter flytningen). faktor: hvor meget det blev flyttet ind (1 = ikke flyttet).
   let faktor = 1;
   function tilVerden(au, ud) {
-    ud.copy(au).sub(F).multiplyScalar(k);
+    ud.copy(au).sub(F).multiplyScalar(k).applyQuaternion(Q);
     const d = ud.distanceTo(kamera.position);
     faktor = 1;
     if (d > HIMMEL) {
@@ -378,7 +385,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     return d;
   }
   // Kameraets plads (AU)
-  const kamAU = (ud) => ud.copy(kamera.position).divideScalar(k).add(F);
+  const kamAU = (ud) => ud.copy(kamera.position).applyQuaternion(Qi).divideScalar(k).add(F);
 
   // ---------- Tælleren, mærket for den næste klippe og ringen (HTML oven på 3D-billedet) ----------
   const tæller = document.createElement('div');
@@ -499,13 +506,10 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     }
     return { T, TZ, stilling, w2, r2 };
   }
-  const st = { w: 0, F: new THREE.Vector3(), r: new THREE.Vector3() };
+  const st = { w: 0, F: new THREE.Vector3(), r: new THREE.Vector3(), Q: new THREE.Quaternion() };
 
-  // Dyk ned fra der, hvor kameraet er nu. b: banerne (bæltets prikker), d: datoen (ms), som bæltet står stille på.
-  function start(b, d) {
-    if (tilstand === 'ned' || tilstand === 'inde') return;
-    baner = b;
-    dato = d;
+  // Går over til den flydende midte fra der, hvor kameraet er nu
+  function flydende() {
     if (tilstand === 'ude') {
       // Fra bæltets blik: scenen står i AU, så F og w kommer fra kameraet nu
       F.copy(orbit.target);
@@ -517,6 +521,35 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
       // (midt på vejen op: videre derfra)
       wNu = kamAU(hv).distanceTo(F);
     }
+  }
+  // Flyv til en klode eller et sted på den (klode.js). lavVej(fra) får { w, F, r, Q } nu og giver { T, stilling(t, ud) }.
+  function flyv(lavVej, nytBesøg) {
+    flydende();
+    besøg = nytBesøg;
+    op = null;
+    ned = { ...lavVej({ w: wNu, F: F.clone(), r: kamera.position.clone().normalize(), Q: Q.clone() }), t: 0 };
+    tilstand = 'ned';
+    tInde = 0;
+    orbit.enabled = false;
+    nær.visible = false;
+    if (ROLIG) tonTil(() => { ned.t = ned.T; kørNed(0); });
+  }
+  // Ved en klode: kameraet holdes over jorden
+  function holdOver() {
+    if (!besøg?.hold(kamAU(hv))) return;
+    kamera.position.copy(hv).sub(F).multiplyScalar(k).applyQuaternion(Q);
+    wNu = kamera.position.length() / k;
+  }
+
+  // Dyk ned fra der, hvor kameraet er nu. b: banerne (bæltets prikker), d: datoen (ms), som bæltet står stille på.
+  function start(b, d) {
+    if (tilstand === 'ned' || tilstand === 'inde') return;
+    baner = b;
+    dato = d;
+    flydende();
+    besøg = null;
+    st.Q.identity();
+    sætQ(ID);
     regnÆgte();
     bygKlippe();
     vælgMål();
@@ -534,7 +567,9 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     ned.t = Math.min(ned.T, ned.t + dt);
     ned.stilling(ned.t, st);
     F.copy(st.F);
+    if (besøg) sætQ(st.Q);
     sætKamera(st.w, st.r);
+    holdOver();
     if (ned.t >= ned.T) {
       tilstand = 'inde';
       tInde = 0;
@@ -550,6 +585,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     const vej = glatVej(d, w0, b.afstand);
     op = { F0, F1: b.mål.clone(), r0, r1: b.retning.clone().normalize(), vej, d, t: 0, T: klem(vej.S * 0.28, 3, 4.5), færdig };
     op.q = new THREE.Quaternion().setFromUnitVectors(op.r0, op.r1);
+    op.Q0 = Q.clone();
     ned = null;
     tilstand = 'op';
     orbit.enabled = false;
@@ -561,6 +597,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     const s = e * op.vej.S;
     F.lerpVectors(op.F0, op.F1, op.d > 1e-12 ? Math.min(1, op.vej.u(s) / op.d) : 1);
     hq.slerpQuaternions(ID, op.q, glat(klem((op.t / op.T - 0.2) / 0.8)));
+    if (besøg) sætQ(hv4.slerpQuaternions(op.Q0, ID, glat(klem((op.t / op.T - 0.2) / 0.8))));
     sætKamera(op.vej.w(s), hv.copy(op.r0).applyQuaternion(hq));
     if (op.t >= op.T) {
       // Ude: scenen står i AU igen med Solen i midten (som i A1)
@@ -569,6 +606,8 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
       F.set(0, 0, 0);
       k = 1;
       tilstand = 'ude';
+      besøg = null;
+      sætQ(ID);
       nær.visible = false;
       orbit.enabled = true;
       dykLys = 0;
@@ -590,9 +629,28 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   function følgInde() {
     const D = kamera.position.length();
     if (D < 1e-12) return;
-    wNu = klem(D / k, W_MIN, W_MAKS);
+    const [min, maks] = besøg ? besøg.grænser() : [W_MIN, W_MAKS];
+    wNu = klem(D / k, min, maks);
+    if (besøg) {
+      kamera.position.setLength(wNu * k);
+      besøg.fokus(F); // (stedet på jorden, når højderne er hentet)
+      holdOver();
+    }
     k = D_KAM / wNu;
     kamera.position.setLength(D_KAM);
+  }
+
+  // Et skilt øverst i midten af hullet, men til venstre for Styr-boksen, hvis de ellers rører hinanden
+  function øverst(e) {
+    const { hul } = verden, b = e.offsetWidth;
+    let x = hul.left + hul.width / 2, y = hul.top + 10;
+    const styr = styrBoks.getBoundingClientRect();
+    if (styr.width > 0 && styr.top < hul.top + 60 && x + b / 2 > styr.left - 10) {
+      // Er der ikke plads til venstre for Styr-boksen (telefonen på langs), står skiltet under den
+      if (styr.left - 10 - (hul.left + 8) >= b) x = styr.left - 10 - b / 2;
+      else y = styr.bottom + 8;
+    }
+    e.style.transform = `translate(${(x - b / 2 - vr.left).toFixed(1)}px, ${(y - vr.top).toFixed(1)}px)`;
   }
 
   // ---------- Hvert billede (også i pause) ----------
@@ -612,18 +670,18 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     dykLys = aktiv ? Math.min(1, dykLys + dt * 3) : 0;
     øjeLys = klem(øjeLys + (øje && tilstand === 'inde' ? dt : -dt) * 2.5);
     if (aktiv) sætSystem();
-    else { system.position.set(0, 0, 0); system.scale.setScalar(1); }
+    else { system.position.set(0, 0, 0); system.quaternion.identity(); system.scale.setScalar(1); }
     u.uDyk.value = aktiv ? dykLys : 0;
     u.uOeje.value = øjeLys;
     u.uK.value = k;
     u.uDref.value = wNu * k;
     u.uHimmel.value = aktiv ? HIMMEL : 0;
     // De nære klipper toner ind, når kameraet er inde i feltet (under ca. 0,3 AU fra målet)
-    const ind = aktiv ? 1 - THREE.MathUtils.smoothstep(wNu, 0.2, 0.32) : 0;
+    const ind = aktiv && !besøg ? 1 - THREE.MathUtils.smoothstep(wNu, 0.2, 0.32) : 0;
     prikMat.uniforms.uFelt.value = ind;
     // Klippen: en form, når den er over ca. 0,6 pixel i radius, og prikken toner væk, når formen er over 2 pixel
     let rPx = 0;
-    if (aktiv && klippe) {
+    if (aktiv && klippe && !besøg) {
       const dKm = kamAU(hv).distanceTo(målT) * AU_KM;
       rPx = ((klippe.R / Math.max(dKm, 1e-6)) * innerHeight) / (2 * Math.tan(20 * GRAD));
       klippe.m.gruppe.visible = rPx > 0.6;
@@ -636,30 +694,20 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     kamera.lookAt(orbit.target);
     kamera.updateMatrixWorld();
     // Tælleren: under dykket og 3 s ved klippen (så går den væk, og mærket kommer)
-    const visTæller = tilstand === 'ned' || (tilstand === 'inde' && tInde < 3.4);
+    const visTæller = besøg ? false : tilstand === 'ned' || (tilstand === 'inde' && tInde < 3.4);
     if (visTæller && baner) {
       if (tællerRytme(dt)) {
         const d = afstandDele(nærmesteKlippe(kamAU(hv)).km, tællerTrin);
         tællerTrin = d.trin;
         sætLevende(tæller, tekst.nærmeste, d.tal, d.enhed);
       }
-      // Øverst i midten af hullet, men til venstre for Styr-boksen, hvis de ellers rører hinanden
-      const { hul } = verden;
-      const b = tæller.offsetWidth;
-      let x = hul.left + hul.width / 2, y = hul.top + 10;
-      const styr = styrBoks.getBoundingClientRect();
-      if (styr.width > 0 && styr.top < hul.top + 60 && x + b / 2 > styr.left - 10) {
-        // Er der ikke plads til venstre for Styr-boksen (telefonen på langs), står tælleren under den
-        if (styr.left - 10 - (hul.left + 8) >= b) x = styr.left - 10 - b / 2;
-        else y = styr.bottom + 8;
-      }
-      tæller.style.transform = `translate(${(x - b / 2 - vr.left).toFixed(1)}px, ${(y - vr.top).toFixed(1)}px)`;
+      øverst(tæller);
       tæller.style.opacity = String(tilstand === 'inde' ? klem((3.4 - tInde) / 0.6) : 1);
     }
     tæller.hidden = !visTæller;
 
     // Mærket for den næste klippe: ved klippen efter 0,6 s, i klippens retning eller ved kanten af hullet med en pil
-    const visMærke = Boolean(tilstand === 'inde' && tInde > 0.6 && næste);
+    const visMærke = Boolean(tilstand === 'inde' && tInde > 0.6 && næste && !besøg);
     mærke.hidden = !visMærke;
     if (visMærke) {
       const t = tekst.næste(afstandTekst(næste.km));
@@ -722,13 +770,19 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     // Hvor meget Solen, Mars og Jupiter er tegnet større (1 ved bæltet, 0 inde ved klippen)
     overdriv: () => (tilstand === 'ude' ? 1 : THREE.MathUtils.smoothstep(Math.log(wNu), Math.log(0.03), Math.log(1.5))),
     start,
+    flyv,
     ud,
     opdater,
+    øverst,
+    kamAU,
+    Q, // systemets drejning (ved et sted på en klode)
+    fremdrift: () => (op ? op.t / op.T : ned ? ned.t / ned.T : 1), // hvor langt flyvningen er (0-1)
     drej,
     somØjet: (til) => { øje = til; },
     get øje() { return øjeLys; },
     stop() {
       clearTimeout(bygTid);
+      drejHimmel(null);
       tæller.remove(); mærke.remove(); ring.remove(); mørke.remove();
       klippe?.tekstur.dispose();
     },
