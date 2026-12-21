@@ -53,6 +53,9 @@ const MÅNE_LYS = {
 // klinten ved 16° sol, en rigtig ca. 0,7 m) i stedet for takker. En snyd for at skjule kortets punkter (Måner · Europas
 // skygger, 17. december 2026). Enceladus er uændret.
 const KANT_BLØD_EUROPA = 0.006;
+// Lyset i skyggerne på Europa (fyldRet og skyggeLoeft i FYLD_GLSL): jævn er det, alle flader får, ret det, der kommer fra
+// den solbeskinnede is på den anden side (gange cosinus), og løft hvor meget lysere skyggen tegnes, end den er (snyd).
+const SKYGGE_LYS = { jævn: 0.4, ret: 1.0, løft: 1.4 };
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
 const KLUMPER_FULD = () => efterTrin(false, true); // (grafiktrinnet, læst når shaderen bygges)
@@ -295,6 +298,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // dRo = 1,6 · tan(Solens højde over fladen), mellem 0,35 og 1 (1 fra ca. 32°, 0,43 ved 15°). Flisen er tegnet af os.
     float iGrov = dot(normalize(vN), uSol);
     float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
+    vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.5); // (sprækkerne i skyggen: lyset er blødt, så de tegnes ens, uanset hvor lavt Solen står)
     n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
     #endif
     #ifdef SNE
@@ -399,6 +403,13 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // Lyset: Solen (is uden luft spreder som Lambert og Lommel-Seeliger), planetens skær og lyset fra isen omkring (den
     // solbeskinnede jord lyser op på skrænter, der vender væk fra Solen)
     float i = max(dot(n, uSol), 0.0);
+    #ifndef SNE
+    // (Europa: sprækkernes sider får mellem 0,45 og 2,5 gange så meget sol som selve skråningen. Ellers lyste kanterne op
+    // som et net af hvide streger, hvor skråningen lige akkurat vender væk fra Solen, kl. 16-17, og siderne væk fra Solen
+    // stod som sorte streger ved lav sol, kl. 7)
+    float iS = max(iGrov, 0.0);
+    i = mix(clamp(i, 0.45 * iS, 2.5 * iS), i, tilKlode);
+    #endif
     vec3 V = normalize(uKam - vRel); // (mod kameraet, også når det er højt oppe eller flyttet, L2)
     float ev = max(dot(n, V), 0.0);
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
@@ -407,6 +418,9 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // (fyldlyset med √ao: krogene skjuler lidt af det, men ikke så meget som himlen, for bakken ved siden af er selv lys)
     // (langt væk og lige når landskabet slås til, som kloden: 0,11 · vandret is i maaneklode.js, ellers et spring)
     float fyld = mix(fyldLys(dot(nKlode, uSol)) * sqrt(ao), jord * 0.2, tilKlode);
+    #ifndef SNE
+    fyld *= mix(fyldRet(nF) * skyggeLoeft(lys * sk), 1.0, tilKlode);
+    #endif
     float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = c * (uSolLys * lys * sk + omkring + uJupFarve * jup);
@@ -446,7 +460,22 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
 const FYLD_GLSL = /* glsl */ `
   float fyldLys(float solH) {
     return uSolLys * uFyld * sqrt(max(solH, 0.0)) * smoothstep(-0.01, 0.02, solH);
-  }`;
+  }
+  #ifndef SNE
+  // Europa (Måner · Europas skygger, sidste forsøg, 21. december 2026): Lyset i en skygge kommer ikke fra alle sider. Det,
+  // der skygger, står mod Solen, og den solbeskinnede is, man ser fra skyggen, ligger på den modsatte side. En flade, der
+  // hælder væk fra Solen, får derfor mest, og en, der hælder mod Solen, mindst (retningen er vandret væk fra Solen og ca.
+  // 22° op). Før fik alle flader det samme, så skyggen var én flad farve uden form og lignede et hul. En vandret flade får
+  // ca. 0,9 gange fyldLys, så styrken er den samme som før.
+  float fyldRet(vec3 n) {
+    float v = max(length(uSol.xz), 1e-3);
+    vec3 fra = normalize(vec3(-uSol.x / v, 0.4, -uSol.z / v));
+    return ${SKYGGE_LYS.jævn.toFixed(2)} + ${SKYGGE_LYS.ret.toFixed(2)} * max(dot(n, fra) + 0.15, 0.0);
+  }
+  // Snyd ("Ærligt talt"): skyggerne løftes, som når øjet vænner sig til det mørke, kun hvor Solen ikke når hen (sollys:
+  // lyset fra Solen på fladen, 0-1), så isen i sol er uændret (kl. 10 ser ud som før).
+  float skyggeLoeft(float sollys) { return 1.0 + ${SKYGGE_LYS.løft.toFixed(2)} * (1.0 - smoothstep(0.0, 0.35, sollys)); }
+  #endif`;
 
 // Blokkene tæt på (js/maaner/blokke.js): det, deres shader skal bruge af landskabets, og lyset på dem (som på isen:
 // Solen med landskabets skygge i lag 0 og blokkenes egen, planetens skær, lyset fra isen omkring og lidt glans)
@@ -480,7 +509,11 @@ const BLOK_LYS = /* glsl */ `
     // blokkene gråt i den mørke skygge, Måner · Sten og blokke)
     // (fyldlyset fra de lyse skrænter langt væk: en lodret side ser dem lige så godt som jorden, så kun √ao, ellers stod
     // blokkene i skygge som sorte huller, Måner · Fyldlyset)
-    float omkring = jord * uOmkring * (1.0 - n.y) * ao * mix(0.45, 1.0, skJ) + fyldLys(uSol.y) * sqrt(ao);
+    float fyld = fyldLys(uSol.y) * sqrt(ao);
+    #ifndef SNE
+    fyld *= fyldRet(n) * skyggeLoeft(lys * skL);
+    #endif
+    float omkring = jord * uOmkring * (1.0 - n.y) * ao * mix(0.45, 1.0, skJ) + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
     vec3 ud = clamp(uIs, 0.1, 0.92) * farve * (uSolLys * lys * skL + omkring + uJupFarve * jup);
     #ifdef SNE
