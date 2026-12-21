@@ -1,11 +1,12 @@
 // Hurtige billeder af Ceres og Vesta (A3c), ét kald pr. gruppe, så flere kan køre samtidig: node
 // tests/vaerktoejer/asteroider-ceres.mjs <b>x<h> <udmappe> <trin,...>, trin: et sted (ceres, occator, ahuna, vesta …) eller et
-// tal: så mange sekunder inde i flyvningen til KLODE (standard ceres) fra FRA (standard bæltet). Server på port 8765.
+// tal: så mange sekunder inde i flyvningen til KLODE (standard ceres) fra FRA (standard bæltet). DPR=2 skarpere, TOUCH=1 lav
+// kvalitet, ROLIG=1 uden bevægelse. Server på port 8765.
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [str, ud, trin] = process.argv.slice(2), [w, h] = str.split('x').map(Number); mkdirSync(ud, { recursive: true });
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const s = await b.newPage({ viewport: { width: w, height: h } });
+const s = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: Number(process.env.DPR ?? 1), ...(process.env.ROLIG && { reducedMotion: 'reduce' }), ...(process.env.TOUCH && { hasTouch: true, isMobile: true }) });
 s.on('pageerror', (e) => console.log('FEJL', e.message)); s.on('console', (m) => { if (m.type() === 'error') console.log('KONSOL', m.text().slice(0, 300)); });
 await s.goto('http://localhost:8765/?test#solsystem'); await s.waitForFunction('window.atomlabTest?.solsystem?.valgt?.()', null, { timeout: 60000 });
 await s.evaluate(`window.atomlabTest.solsystem.sætTid('pause'); window.atomlabTest.solsystem.vælg('asteroider')`);

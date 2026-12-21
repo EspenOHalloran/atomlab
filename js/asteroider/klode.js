@@ -350,8 +350,10 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       const set = dyk.kamAU(h).sub(k.V).normalize().dot(mod); // (1: lige under kameraet, 0: ved kanten)
       const styrke = langt * THREE.MathUtils.smoothstep(sol, 0.02, 0.2) * THREE.MathUtils.smoothstep(set, 0.08, 0.35) * THREE.MathUtils.smoothstep(rPx, 6, 40);
       e.visible = styrke > 0.01;
-      e.material.opacity = 0.85 * styrke;
-      e.scale.setScalar(stor * klem(rPx * 0.11, 7, 24) * pxPr(afst));
+      // Langt fra er de ét lysende punkt. Når kloden fylder mere, bliver gløden mindre end afstanden mellem dem, så man ser to
+      const tæt = THREE.MathUtils.smoothstep(rPx, 40, 100);
+      e.material.opacity = (0.85 - 0.5 * tæt) * styrke;
+      e.scale.setScalar(stor * klem(rPx * (0.11 - 0.06 * tæt), 5, 24) * pxPr(afst));
     }
   }
   function opdater(månedTekst) {
