@@ -59,8 +59,10 @@ for (const b of byggede()) {
   if (t.OPSLAG.some((o) => o.slags === 'sider')) {
     const sider = t.BOGEN?.sider ?? [];
     const steder = sider.flatMap((s) => s.steder);
-    if (!sider.length || sider.length > 4 || sider.some((s) => !existsSync(PROJEKT + s.fil) || !s.alt || !s.b || !s.h)) fejlListe.push(`${b.id}: siderne`);
-    if (!steder.length || steder.length > 6 || steder.some((x) => !x.latin || !x.dansk || !x.felter.length
+    // Højst fire sider og seks steder. Galilei har fem sider (jeres svar 20. december 2026) og otte steder (tabellen i drejebogen afsnit 7)
+    const [højstSider, højstSteder] = b.id === 'galilei' ? [5, 8] : [4, 6];
+    if (!sider.length || sider.length > højstSider || sider.some((s) => !existsSync(PROJEKT + s.fil) || !s.alt || !s.b || !s.h)) fejlListe.push(`${b.id}: siderne`);
+    if (!steder.length || steder.length > højstSteder || steder.some((x) => !x.latin || !x.dansk || !x.felter.length
       || x.felter.some(([v, o, br, h]) => v < 0 || o < 0 || br <= 0 || h <= 0 || v + br > 100 || o + h > 100))) fejlListe.push(`${b.id}: de glødende steder`);
   }
 }
