@@ -17,5 +17,7 @@
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Næste bog** venter på jeres go: Ørsted, Curie, Bohr og Lehmann (faktagrundlaget findes), og Newton, som får sin drejebog, når den skal bygges. Newtons bog bruger de samme fire måner som Galileis.
 
+6. **Galileis oversættelse fra latin** bliver tjekket af en anden, som brugeren finder (21. december 2026). Rettelserne (i `BOGEN` i `js/data/opdagelser/galilei.js` og citatet `galileiJupiter`) kommer som en lille opgave bagefter.
+
 ## Spørgsmål til jer
 Ingen lige nu. **Jeres svar 21. november 2026: "Ja til alle anbefalinger"** til både Rømers (afsnit 16) og Einsteins drejebog (afsnit 17), og ønsket om, at Einstein skal være "fedt" og gerne stor ("hellere en side mere end en for lidt"), står i Einsteins drejebog afsnit 17.

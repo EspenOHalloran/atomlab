@@ -4,10 +4,10 @@
 
 ## 1. Oversættelsen fra latin
 Sessionen, der skrev drejebogen, meldte, at oversættelsen ikke var kontrolleret. Det er den nu, så langt vi kan:
-- **Latinen** er læst på sidebillederne `n40`-`n43`, `n62` og toppen af `n63` (archive.org, ca. 2.100 px), ikke i OCR'en. Forkortelserne er skrevet ud, og bogens egne trykfejl er bevaret (pararellam, apparabant, sollicicus).
+- **Latinen** er læst på sidebillederne `n40`-`n43`, `n62` og toppen af `n63` (archive.org, ca. 2.100 px), ikke i OCR'en. Forkortelserne er skrevet ud, og bogens egne trykfejl og stavemåder er bevaret og set igen i fuld opløsning: pararellam (parallelam), apparabant (apparebant), sollicicus (sollicitus), exitare (excitare), utra quae (utraque), proxim (proxime, der er et tomt hul efter ordet) og auriuntur (hauriuntur).
 - **Kontrollen:** Hver sætning er holdt op mod Edward Stafford Carlos' engelske oversættelse (*The Sidereal Messenger*, London 1880, archive.org `siderealmessenge80gali`, s. 44-50 og 68-70, fri). Meningen er den samme i alle 33 rækker.
 - **Rettet:** "de stjerner, jeg havde tegnet" → "lagt mærke til" (*in Stellis adnotatis*; Carlos: "the stars to which my attention had been drawn"). "De stod på en helt lige linje" → "så ud til at stå" (*videbantur*).
-- **Ikke gjort:** Ingen, der er uddannet i latin, har læst den. Det står i "Ærligt talt". Kan tjekkes af Fable senere ([plan-fable.md](../plan-fable.md)).
+- **Ikke gjort:** Ingen, der er uddannet i latin, har læst den. Det står i "Ærligt talt". Brugeren får en anden til at tjekke den (orkestratoren, 21. december 2026). Rettelserne kommer som en lille opgave bagefter.
 
 ## 2. De påstande, der manglede en kilde
 Drejebogen afsnit 14 havde tre rækker med "tjekkes i G3". Alle tre er tjekket:
