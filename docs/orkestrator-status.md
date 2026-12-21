@@ -4,7 +4,8 @@
 
 ## Hvad kører, og hvad venter
 - **Startet 21. december (jeres go samme dag):** "Videnskabsfolkene · Galilei G3" (Opus høj) og "Småting · Tre små rester" (Opus medium: BepiColombo, elektronen i "Gennem bakken" og linket til lysuret). Småting ejer `js/forloeb.js`, G3 ejer `js/opdagelser.js`.
-- **I kø (jeres go 21. december):** Asteroidebæltet A3 "Vesta og Ceres" (Opus xhigh, prompten i [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)) starter, når en plads bliver ledig. A4 kræver et nyt go.
+- **Først i kø (jeres go 21. december):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.
+- **Derefter (jeres go 21. december):** Asteroidebæltet A3 "Vesta og Ceres" (Opus xhigh, prompten i [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)) starter, når en plads bliver ledig. A4 kræver et nyt go.
 - **Pluto (jeres fund 20. december: ser dårlig ud fra nogle sider), ikke valgt til køen 21. december:** forslag A glat bagside, B kontakt med, hvor sonden så skarpt, C "Forstærkede farver".
 - **17. december:** L5 (#716-#718) er færdig. **20. december:** Galileis drejebog, G1 og G2 (#720-#722).
 - 15. december: Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
