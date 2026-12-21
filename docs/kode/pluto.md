@@ -30,3 +30,9 @@
 - **Siden:** fire spørgsmål (ingen kratere i hjertet, is som bjerg, Charon stille på himlen, hvordan ved vi det, som også har den blå ring), "Gå videre" til overblikket (dværgplanet), Neptun og Triton og kvælstof i Det periodiske system, og siderne for stederne. Ordet "Isvulkan" i Ordbogen. Faktatjek i [del 8b, afsnit 13](../fakta-solsystemet/del8b-faktatjek-merkur-og-pluto.md).
 - **Testadgang** (nyt): `steder()`, `lokalt()`, `blVerden(p)`, `midte()`, `solVed(id)` (Solens højde og om den står mod nord og vest), `navne()`, `navnPlads(id)`, `flybyStop()`, `flybyTil(nr)`, og `tur()` har `trin`.
 - Test: `tests/pluto.mjs` (33 tjek, 10 nye). Billeder: `node tests/vaerktoejer/pluto.mjs pc tur1 tur2 tur3 tur4 tur5 træ:Hjertet navne`.
+
+## Start på siden med hjertet (21. december 2026, Småting)
+- **Før:** Kameraet startede over den længde, Solen tilfældigvis stod over (21. december 2026: 28° Ø, den uskarpe bagside), og fra Charon kom man tilbage til bagsiden. Hjertet stod også på hovedet, fordi Plutos akse næsten ligger ned.
+- **`tilHjerteSiden()`** bruges nu af alle veje til hele Pluto (første billede, `vis('pluto')` fra træet og "Hele Pluto", og "Modlys" slået fra, også efter flybyen): kameraet over `HJERTE_SIDE` (22° N, 176° Ø), nord er op (`op: () => akse`, som ved stederne), og datoen glider til den nærmeste, hvor Solen står over `HJERTE_SOL` (145° Ø, som ved hjertet). Startdatoen er rykket på samme måde, højst 3,2 døgn, og det står i "Ærligt talt". Kloden drejer videre bagefter.
+- **Siden:** "Hvordan ved vi det?" blev til "Hvorfor ser Pluto ikke ens ud hele vejen rundt?" (samme fakta, flyttet fra "Ærligt talt"), så der stadig er fire spørgsmål.
+- **Testadgang:** `forside()` (bredde og længde under kameraet, Solens højde ved hjertet, `nordOp`). `tests/pluto.mjs` prøver listen, de to links, "Hele Pluto" fra Charon, Belton Regio og Tartarus Dorsa, efter flybyen og fire startdatoer.

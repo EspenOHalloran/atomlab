@@ -59,3 +59,5 @@ Valgt (sessionen, kan ændres): Modellen beholdes, for reglen "dobbelt så tyk b
 | Stjerneovnens "Ærligt talt": I spillet er bakken sat langt ned, så nogle når over; i Solen er den flere hundrede gange højere end protonernes gennemsnitlige energi, og ingen når over; de kommer kun igennem med tunneleffekten | OK | Samme. Før stod "De kommer kun over med tunneleffekten" | "over" → "igennem" |
 
 **Spillets tal i Solens bakke** (`SOL` i `js/data/kvante-bakke.js`): ca. 1 ud af 16 ved 15 mio. °C og ca. 1 ud af 81 ved 2 mio. °C. I virkeligheden er chancen meget mindre og afhænger meget mere af temperaturen. Turen siger ingen af tallene, og "Ærligt talt" siger, at tallene er spillets egne.
+
+**Elektronens panel (21. december 2026, Småting):** "Gør bakken dobbelt så tyk: De fleste elektroner slipper stadig igennem, men næsten ingen protoner gør." OK (regnet i `js/data/kvante-bakke.js`): elektronen 87 ud af 100 og protonen ca. 1 ud af 400. Med den højeste bakke samtidig er det 79 ud af 100 og ca. 1 ud af 28.000. Nøjagtigt regnet er elektronens tal 0,992 (tabellen ovenfor), så sætningen passer begge veje.
