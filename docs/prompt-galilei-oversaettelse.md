@@ -2,7 +2,7 @@
 
 *Skrevet af orkestratoren 21. december 2026. Spor: Videnskabsfolkene. Model: Opus. Effort: høj. Startes, når G3 (`claude/galilei-g3`) er merget. Navngiv chatten "Videnskabsfolkene · Galileis oversættelse".*
 
-Brugeren har fået latinen og det danske tjekket af to andre (feedbacken kom 21. december). Dommen fra begge: god og tro mod teksten, ret kun disse steder, og behold det enkle sprog. Numrene er rækkerne i `BOGEN.linjer` i `js/data/opdagelser/galilei.js` (33 i alt). Er en sætning også et glødende sted, et citat (`galileiJupiter` i `js/data/citater.js`) eller med i turen, så ret begge steder ens.
+Brugeren har fået latinen og det danske tjekket af to andre AI'er (feedbacken kom 21. december). Dommen fra begge: god og tro mod teksten, ret kun disse steder, og behold det enkle sprog. Numrene er rækkerne i `BOGEN.linjer` i `js/data/opdagelser/galilei.js` (33 i alt). Er en sætning også et glødende sted, et citat (`galileiJupiter` i `js/data/citater.js`) eller med i turen, så ret begge steder ens.
 
 ## Skal rettes
 | Nr. | Nu | Ret til (ordene må finpudses, meningen ikke) |
@@ -29,8 +29,8 @@ Brugeren har fået latinen og det danske tjekket af to andre (feedbacken kom 21.
 - Den ene nævner en tekstkritisk udgave, der retter nr. 9 til *haesitare … coepi*. Kilden er ikke set af os. Skriv det kun, hvis du selv finder den (fx Favaros udgave).
 
 ## "Ærligt talt" og dokumenterne
-Ret linjen om, at ingen latinkyndig har læst oversættelsen: Skriv kun det, brugeren har bekræftet om, hvem der tjekkede den (se nederst). Opdater `docs/fakta-videnskabsfolk/galilei-tekster.md` med, hvad der blev ændret og hvorfor, og sporets fil.
+Ret linjen om, at ingen latinkyndig har læst oversættelsen: Se nederst, hvem der tjekkede den. Opdater `docs/fakta-videnskabsfolk/galilei-tekster.md` med, hvad der blev ændret og hvorfor, og sporets fil.
 
 Kør `/faktatjek` på de ændrede linjer og testen af opdagelserne. Se bogens foldeboks og de glødende steder på telefon, hvis en tekst er blevet længere. PR og merge, og skriv til orkestratoren.
 
-**Hvem tjekkede den:** ikke bekræftet endnu. Indtil da bliver linjen i "Ærligt talt" stående, som den er.
+**Hvem tjekkede den (jeres svar 21. december):** to andre AI'er. Skriv det ærligt i "Ærligt talt", fx: "Oversættelsen er vores egen. To andre AI'er har tjekket den, men ingen, der er uddannet i latin, har læst den." Hold den på samme længde som nu.
