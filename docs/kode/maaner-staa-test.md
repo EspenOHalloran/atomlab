@@ -24,6 +24,7 @@ Turens (`forløbTest()`) og desuden:
 | `måne()`, `rejsTil(id)` | Månen nu, og rejsen til en anden måne (L3) |
 | `hopp()`, `hopTil(t)`, `hopNu()` | Hoppet: start det, stil det på t sekunder, og hvor højt man er |
 | `fontæner()`, `fontænerTil(til)`, `bane()` | Fontænerne (antal, stråler, synlig nær/fjern/sne, styrke), slå dem til og fra, og banetegningen (vist, foldet, bund, prikken, måleren) |
+| `skyggeFelter()` | Europa: antal pixel med skygge i blokkenes store og nære felt (`[store, nære]`), `null` på de andre og på Tablet |
 | `målDel(navn, til)` | Målepakken (L5): en del til og fra som kontakterne i måleren (`'nær'`, `'blokke'`, `'skygger'`, `'planet'`, `'spejl'` og `'fontæner'`). Giver delenes tilstand (`land.målDele()`) |
 
 ## Målepakken (Måner L5, 17. december 2026)

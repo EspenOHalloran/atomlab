@@ -34,3 +34,13 @@
 - **Tonekurven tæller med:** Mål pixlerne i skyggen og i sol, og regn tilbage gennem ACES: 30/255 mod 180/255 svarer til ca. 7 % af lyset før kurven, ikke 3 %. Fyldlyset i den øvre ende af skønnet (0,13, albedo 0,64 fra Galileo) og `omkring` som view factor (0,5) gav ca. 47/255 i samme billede.
 - **Tegnede detaljer skal ikke blive vildere ved lav sol:** Kontrasten fra en hældning vokser med cot af Solens højde. `dRo` = 1,6 · tan(højden), 0,35-1, skruer flisens hældning og små skygger ned, så kontrasten ved 15° er nogenlunde som ved middag. Ved 10 blev billedet næsten uændret (det, I kaldte fint).
 - **Værktøjet `maane-kig.mjs` landede ikke:** Fænomenet starter i kredsløb siden L2, så billederne var sorte. Det lander nu selv (`land1()`, `hop()`, `stillet()`).
+
+## Europas skygger, sidste forsøg (21. december 2026)
+*Jeres dom efter tre rettelser: stadig grimme. Denne gang blev årsagen fundet, før noget blev skruet på.*
+- **Slå delene fra én ad gangen, også alle på én gang:** Kl. 17 var skråningen lige så sort med skyggekortene slået fra. Det meste af det sorte var altså ikke kastede skygger, men skråninger, der vender væk fra Solen, med et fyldlys, der var ens på alle flader. Uden variation (spredning 3 af 255) læses det som et hul. Tre rettelser af styrke, kanter og længde kunne ikke løse det.
+- **Lys i en skygge skal have en retning,** ellers er der ingen form. Det gjorde mere end styrken: Løftet kunne bagefter skrues ned fra 2,4 til 2 gange.
+- **Løft kun det, der er i skygge** (`skyggeLoeft` efter sollyset på fladen), så det, I var glade for (kl. 10), er uændret.
+- **Kig den anden vej:** Alle billeder i de tidligere runder var mod Jupiter. Mod øst kl. 17 lå blokkenes skygger som sorte bjælker hen over jorden, og det havde ingen set. Tag altid et billede med Solen i ryggen og på tværs.
+- **Tilfældig drejning af opslagene** (den sædvanlige måde at få bløde skygger på) gav en kornet kant tæt på. Faste opslag på tværs af lyset i et grovere kort gav en glat kant for det samme antal.
+- **En prøve, der regner kortet igen, kan snyde:** Jeg slog det nære felt fra for at se det store, men kortet blev regnet om i mellemtiden, så prøven viste det nære igen. Først da pixlerne blev talt (`skyggeFelter`), var det tydeligt, at det store var tomt.
+- **Værktøjet:** En browser, der bliver stående på månen og tager imod "klokke, retning, uniforms", gør hvert billede 5-10 gange hurtigere: lav opløsning (pixelRatio 0,08), mens der ventes, og kun ét billede i fuld størrelse, læst med `toDataURL` lige efter `komponist.render`. (Ikke i repoet.)
