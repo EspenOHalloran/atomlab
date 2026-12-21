@@ -26,7 +26,7 @@
 - **Kendte røde tests:** `frigiv` og `overblik` (kun under belastning).
 
 ## Jeres beslutninger (gælder stadig)
-- Kvalitet i top (fortælling, UI/UX, 3D), wow-svar før merge, **højst to arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres svar 21. december 2026, før kun én)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
+- Kvalitet i top (fortælling, UI/UX, 3D), aldrig på kompromis for at spare tokens, i tvivl mellem high og xhigh: xhigh (21. december), wow-svar før merge, **højst to arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres svar 21. december 2026, før kun én)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
 - Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
 - Start altid sessioner med `source_url: https://github.com/EspenOHalloran/atomlab`. `send_later` til tjek (cron virker ikke); orkestratoren må selv oprette og slette sine påmindelser.

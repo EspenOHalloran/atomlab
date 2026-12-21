@@ -29,7 +29,7 @@ Dokumenterne er delt op i små filer så en ny session ikke bruger sin plads på
 **Valg af model:** Sig til, før en opgave går i gang, hvis en anden model vil løse den bedre eller lige så godt, men billigere. Begrund det kort. Kvaliteten må ikke blive dårligere.
 - **Opus** (standard): kode, der kommer med i programmet, fysik og fakta, faktatjek, danske tekster og eftersyn.
 - **Billigere hjælpeagenter**, når det ikke koster kvalitet: **Haiku** til at finde ting i filerne og opsummere lange testlogs, **Sonnet** til at læse kode og svare på spørgsmål om den og til rutinetjek.
-- **Effort** (hvor grundigt modellen tænker): Sig til, hvis en anden indstilling passer bedre til opgaven. Lav effort til opslag, simple rettelser og hjælpeagenter, der søger eller læser. Medium eller høj til almindelig kode og tekster. Høj til svær fysik, svære fejl og faktatjek, hvor en fejl koster meget. **Xhigh (ekstra høj)** kun der, hvor en fejl er dyr, eller hvor problemet er svært at ramme første gang: det sorte hul (lysbøjning i en shader), faktagrundlaget for Liv og Kvantefysik. Ikke til små opgaver. Effort sættes kun på hjælpeagenter, når det står her, eller brugeren beder om det. Sessionens egen effort skifter brugeren selv.
+- **Effort** (hvor grundigt modellen tænker): Sig til, hvis en anden indstilling passer bedre til opgaven. Lav effort til opslag, simple rettelser og hjælpeagenter, der søger eller læser. Medium eller høj til almindelig kode og tekster. Høj til svær fysik, svære fejl og faktatjek, hvor en fejl koster meget. **Xhigh (ekstra høj)**, hvor en fejl er dyr, eller problemet er svært at ramme første gang (svære shadere, faktagrundlag, drejebøger). **Er du i tvivl mellem høj og xhigh, så vælg xhigh** (jeres regel 21. december 2026). Ikke til små opgaver. Effort sættes kun på hjælpeagenter, når det står her, eller brugeren beder om det. Sessionens egen effort skifter brugeren selv.
 - **Fable er ikke til rådighed:** De opgaver, Fable skulle lave (faktagrundlag og drejebøger for omstridt stof, kritisk tjek af Opus' udkast og eftersyn før en udgivelse, se [docs/plan-fable.md](docs/plan-fable.md)), laver **Opus med effort xhigh** i stedet, i sin egen session. Skriv i dokumentet "lavet af Opus xhigh i stedet for Fable" og en linje i [docs/plan-fable.md](docs/plan-fable.md) under "Kan tjekkes af Fable senere".
 
 ## Parallelle sessioner
@@ -45,6 +45,7 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - **Regler** i CLAUDE.md og DESIGN.md ændres kun, når brugeren beder om det, eller når en ny rodårsag kræver det.
 
 ## Tokens: samme kvalitet for færre tokens
+**Kvaliteten går altid forud for at spare tokens** (jeres regel 21. december 2026).
 *Målt 21. december 2026: 50-60 % af prisen er genlæsning af samtalen ved hvert kald ([tallene](docs/erfaringer/netsider-og-arbejdsgang.md)).*
 - **Én PR pr. session,** startet med en prompt i `docs/prompt-*.md`. Har opgaven flere PR'er, får hver sin session. Små opgaver kan samles i én. **Anbefales en ny session, så skriv altid prompten** i svaret og i repoet.
 - **Ingen pauser over en time i en stor session:** Så gemmes hele samtalen igen til ca. 40 gange prisen. Er den over ca. 200.000 tokens, når en pause eller forbrugsgrænsen kommer, så push, skriv status i sporets fil, og fortsæt i en ny session.
