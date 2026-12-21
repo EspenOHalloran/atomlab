@@ -256,7 +256,7 @@ Object.assign(SIDER, {
 
 // Det, scenen skriver
 export const TEKST = {
-  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet', jorden: 'Jorden', vesta: 'Vesta' },
+  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet', jorden: 'Jorden', vesta: 'Vesta', ceres: 'Ceres' },
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
   tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
@@ -295,11 +295,11 @@ export const TEKST = {
   dawnsVej: 'Rumsonden Dawns rigtige vej',
   tilIDag: 'tilbage til i dag',
   dawnIgen: '🛰️ Se Dawns vej igen',
-  klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer' },
-  noteKlode: 'Her drejer den én gang på ca. 30 sekunder',
+  klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer', ceres: 'Ceres drejer på 9 timer' },
+  noteKlode: { vesta: 'Her drejer den én gang på ca. 30 sekunder', ceres: 'Her drejer den én gang på ca. 50 sekunder' },
   noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
-  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km' },
-  skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'] },
+  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km', occator: 'Occator: 92 km', cerealia: 'Salt', ahuna: 'Ahuna Mons: ca. 4 km højt' },
+  skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'], occator: ['cerealia'], ahuna: ['ahuna'] },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };

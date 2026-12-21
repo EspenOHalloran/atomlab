@@ -1,4 +1,4 @@
-// Vesta (og senere Ceres) i asteroidebæltet (docs/drejebog-asteroidebaeltet.md, byggetrin A3b): flyvningen langs Dawns
+// Vesta (A3b) og Ceres (A3c) i asteroidebæltet (docs/drejebog-asteroidebaeltet.md, byggetrin A3): flyvningen langs Dawns
 // rigtige vej, kloden med Dawns højder og kort, og stederne på den.
 //
 // - Kloden står i dykkets flydende midte (dyk.js): Klodens gruppe har 1 enhed = 1 km og skaleres med k / AU_KM, så bæltets
@@ -9,6 +9,8 @@
 //   flyver langs sin vej forbi Mars, mens kameraet zoomer ind mod kloden, og 3) det sidste stykke ned.
 // - Et sted (vejTilSted): Kloden drejes, til Solen står lavt over stedet, hele systemet drejes, så "op" er væk fra jorden,
 //   og kameraet flyver uden om kloden (højden over midten går aldrig under jordens). Tiden står stille ved et sted.
+// - Fra den ene klode til den anden: Den gamle bliver, til den er for lille til at ses (gammel), og datoen venter så længe.
+// - De lyse pletter på Ceres er lysere og har en glød set langt fra, som på Dawns første billeder. Tæt på ligner de salt.
 // - Kortene har deres egen ejer og frigives, når man forlader kloden (ryd).
 
 import * as THREE from 'three';
@@ -21,28 +23,35 @@ import { lavShadereFørst } from '../solsystem/shadere.js';
 import { tilProgram } from '../data/planeter.js';
 import { AU_KM } from '../data/asteroider/klipper.js';
 import { kendtPlads, dagFraEpoke } from '../data/asteroider/baner.js';
-import { KLODER, STEDER, MØDER, DAWN_START, dawnPlads, dawnPunkt, meridian, pol, knude } from '../data/asteroider/kloder.js';
+import { KLODER, STEDER, MØDER, DAWN_START, VÆK_FRA_VESTA, dawnPlads, dawnPunkt, meridian, pol, knude } from '../data/asteroider/kloder.js';
 import { blødKurve, drejMod } from './dyk.js';
 
 const GRAD = Math.PI / 180;
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const glat = (t) => t * t * (3 - 2 * t);
 const Y = new THREE.Vector3(0, 1, 0), ID = new THREE.Quaternion();
-const EJER = 'asteroider-klode'; // billedernes ejer
 const MARGEN_KM = 2.5; // kameraet er mindst så højt over jorden
 const T2 = 4.5, T3 = 3; // s: Dawns vej, og det sidste stykke ned
 const W_VEJ = 0.35; // AU: afstanden, når Dawn er fremme
 
 // tone: kortets gråtoner ganges med den (Vesta er en af de lyseste asteroider). omgang: s pr. omgang. fra: Dawns start
-// net: de skarpere kort (lokalt i klippeplanet.js) over sydpolen (syd) og stederne, med kanten i km
+// net: de skarpere kort (lokalt i klippeplanet.js) over sydpolen (syd) og stederne, med kanten i km, og ved(sted): hvor de
+// tegnes (hvert net koster billeder i sekundet). fyld: lyset fra jorden omkring i skyggerne (Vesta er lys, Ceres mørk).
+// pletter: kortet over de lyse pletter. vend: [stedet, grader efter middag], der vender mod kameraet, når man kommer frem
 const VALG = {
-  vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START, net: [{ fil: 'syd', pol: true, kant: 14 }, { fil: 'snemand', kant: 12 }] },
+  vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START, fyld: 0.6, net: [{ fil: 'syd', pol: true, kant: 14, ved: (s) => s !== 'snemanden' }, { fil: 'snemand', kant: 12, ved: (s) => s === 'snemanden' }] },
+  ceres: {
+    tone: [0.5, 0.49, 0.475], omgang: 50, fra: VÆK_FRA_VESTA, fyld: 0.4, pletter: 'occator', vend: ['cerealia', 8],
+    net: [{ fil: 'occator', kant: 14, ved: (s) => s === 'occator' }, { fil: 'ahuna', kant: 12, ved: (s) => s === 'ahuna' }],
+  },
 };
 // Skyggekortene (klippeskygge.js) og nettenes punkter
 const SKYGGE = TEST_HURTIG ? { grov: { hele: [256, 128], lokal: 128 }, skarp: { hele: [512, 256], lokal: 256 }, skridt: 32 }
   : LAV_KVALITET ? { grov: { hele: [512, 256], lokal: 256 }, skarp: { hele: [1024, 512], lokal: 1024 }, skridt: 32 }
     : { grov: { hele: [1024, 512], lokal: 512 }, skarp: { hele: [2048, 1024], lokal: 1536 }, skridt: 48 };
-SKYGGE.fyld = 0.6; // lyset fra jorden omkring i skyggerne (Vesta er lys), så de er mørke, men ikke kulsorte
+// Pletterne på Ceres: så meget lysere er de ud over kortet, set langt fra (som på Dawns første billeder) og tæt på (i alt ca.
+// 6 gange så lyse som resten, for i kortet er de allerede dobbelt så lyse). Gløden går væk mellem de to afstande (km)
+const PLET = { langt: 8, tæt: 2, fra: 1500, til: 450 };
 const NET = TEST_HURTIG ? 64 : LAV_KVALITET ? 160 : 320;
 // Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen.
 // ned: så mange km under stedet ser kameraet. morgen: Solen i øst (ellers i vest). Snemanden ses fra vestsydvest, så den står
@@ -51,6 +60,8 @@ const BLIKKE = {
   rheasilvia: { afstand: 700, højde: 52, sol: 18, side: 100 },
   toppen: { afstand: 225, højde: 14, sol: 13, side: 102, ned: 18 },
   snemanden: { afstand: 330, højde: 66, sol: 27, side: -98, morgen: true },
+  occator: { afstand: 190, højde: 36, sol: 24, side: 100 },
+  ahuna: { afstand: 62, højde: 13, sol: 14, side: 100, ned: 3 },
 };
 export const ER_KLODE = (id) => id in VALG;
 export const klodeFor = (id) => (id in VALG ? id : id in BLIKKE ? STEDER[id].klode : null);
@@ -60,26 +71,28 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   let id = null; // kloden, man er ved
   let sted = null; // stedet på den, eller null (hele kloden)
   let næste = null; // stedet, man flyver videre til, når man er fremme ved kloden
+  let netSted = null; // (Ceres) stedet, man kommer fra: dets net tegnes den første halvdel af vejen, så det ikke ses skifte
   let k = null; // { klode, hæld, omdrejning, V (AU), S (mod Solen), akse, M0 }
   let fase = 0; // grader, kloden har drejet, siden Dawn kom
   let dato = 0; // datoen under flyvningen (ms)
   let påVej = false; // Dawns vej vises
   const hent2 = { kort: false, højde: false, net: 0 };
-  const rod = new THREE.Group(); // 1 enhed = 1 km
-  rod.visible = false;
-  gruppe.add(rod);
+  let gammel = null; // kloden, man kommer fra (som k), til den er for lille til at ses
+  let nr = 0; // hver klode har sin egen ejer til billederne
 
   // ---------- Dawns vej (AU, i system) og Dawn ----------
-  const HALE = 260;
+  const HALE = 290; // (hver 10. dag fra 2007 til 2015)
   const vejGeo = new THREE.BufferGeometry();
   vejGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(HALE * 3), 3));
   const vejMat = new THREE.LineBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0, depthWrite: false });
   const vejLinje = new THREE.Line(vejGeo, vejMat);
   vejLinje.frustumCulled = false;
   system.add(vejLinje);
-  const dawn = glød(0x9fd8ff, 1, 0), dawnKerne = glød(0xffffff, 1, 0), prik = glød(0xfff0dc, 1, 0);
-  gruppe.add(dawn, dawnKerne, prik);
-  const dawnAU = new THREE.Vector3(), prikAU = new THREE.Vector3(), h = new THREE.Vector3(), h2 = new THREE.Vector3();
+  const dawn = glød(0x9fd8ff, 1, 0), dawnKerne = glød(0xffffff, 1, 0), prik = glød(0xfff0dc, 1, 0), fraPrik = glød(0xfff0dc, 1, 0);
+  gruppe.add(dawn, dawnKerne, prik, fraPrik);
+  // Gløden om de to lyse pletter på Ceres (kun langt fra)
+  const pletGlød = [['cerealia', 1], ['vinalia', 0.75]].map(([s, stor]) => { const e = glød(0xf4f8ff, 1, 0); e.material.depthTest = false; e.renderOrder = 5; e.visible = false; gruppe.add(e); return { s, stor, e }; });
+  const dawnAU = new THREE.Vector3(), prikAU = new THREE.Vector3(), fraAU = new THREE.Vector3(), h = new THREE.Vector3(), h2 = new THREE.Vector3();
   const skilt = document.createElement('div');
   skilt.className = 'ab-afstand ab-dawn';
   skilt.hidden = true;
@@ -103,27 +116,36 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     h2.set(...tilProgram(kendtPlads(id, dagFraEpoke(slut))));
     return prikAU.copy(k.V).sub(h2).multiplyScalar(e).add(h);
   }
+  // På vej til Ceres: Vestas plads på datoen (Keplers bane, flyttet så den passer med Horizons, da Dawn kom til Vesta)
+  const vestaFejl = new THREE.Vector3(...tilProgram(MØDER.vesta.plads)).sub(new THREE.Vector3(...tilProgram(kendtPlads('vesta', dagFraEpoke(MØDER.vesta.dato)))));
+  const vestaPlads = (ms) => fraAU.set(...tilProgram(kendtPlads('vesta', dagFraEpoke(ms)))).add(vestaFejl);
 
   // ---------- Kloden ----------
   function byg(ny) {
     if (id === ny) return;
-    ryd();
+    rydGammel();
+    if (k) { gammel = k; k = null; } // (den gamle bliver, til man er langt væk)
+    hent2.kort = hent2.højde = false;
+    hent2.net = 0;
     id = ny;
     const d = KLODER[id], v = VALG[id];
     const net = TEST_HURTIG ? [256, 128] : LAV_KVALITET ? [640, 320] : [1024, 512];
-    const klode = lavKlippeplanet({ skala: 1, radius: d.radius, højdeMin: d.højdeMin, højdeMax: d.højdeMax, net, farve: [0.02, 0.02, 0.02], midte: d.midte, tone: v.tone, skygge: SKYGGE });
+    const klode = lavKlippeplanet({ skala: 1, radius: d.radius, højdeMin: d.højdeMin, højdeMax: d.højdeMax, net, farve: [0.02, 0.02, 0.02], midte: d.midte, tone: v.tone, skygge: { ...SKYGGE, fyld: v.fyld }, pletter: v.pletter ? d.lokale[v.pletter] : null });
     // Aksen mod nordpolen og længde 0° mod knuden (som Merkur), og omdrejningen om polen
     const akse = new THREE.Vector3(...pol(id)), nul = new THREE.Vector3(...knude(id)), øst = new THREE.Vector3().crossVectors(akse, nul);
     const hæld = new THREE.Group(), omdrejning = new THREE.Group();
     hæld.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(nul, akse, øst.clone().negate()));
     omdrejning.add(klode.mesh);
     hæld.add(omdrejning);
+    const rod = new THREE.Group(), ejer = `asteroider-klode-${++nr}`; // 1 enhed = 1 km
+    rod.visible = false;
     rod.add(hæld);
+    gruppe.add(rod);
     const V = new THREE.Vector3(...tilProgram(MØDER[id].plads)), S = V.clone().negate().normalize();
     // Solen i klodens retninger: bredden under Solen, og hvor langt den står øst for knuden
-    const net_ = v.net.map((x) => ({ fil: x.fil, net: klode.lokalt(x.pol ? { pol: d.syd, net: [NET], kant: x.kant } : { ...d.lokale[x.fil], net: [NET, NET], kant: x.kant }) }));
+    const net_ = v.net.map((x) => ({ fil: x.fil, ved: x.ved, net: klode.lokalt(x.pol ? { pol: d.syd, net: [NET], kant: x.kant } : { ...d.lokale[x.fil], net: [NET, NET], kant: x.kant }) }));
     k = {
-      klode, net: net_, hæld, omdrejning, V, S, M0: meridian(id, new Date(MØDER[id].dato)) % 360,
+      id, ejer, rod, klode, net: net_, hæld, omdrejning, V, S, M0: meridian(id, new Date(MØDER[id].dato)) % 360,
       solB: Math.asin(S.dot(akse)), solL: Math.atan2(S.dot(øst), S.dot(nul)) / GRAD,
     };
     fase = 0;
@@ -132,27 +154,27 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     lavShadereFørst(hæld, aktiv, { hovedtråd: false, alle: true });
     klode.skygger.shadereFørst(aktiv);
     const str = LAV_KVALITET || TEST_HURTIG ? '2k' : '4k';
-    const min = id;
-    hent(`asteroider/${id}-kort-${str}.jpg`, (t) => { if (id === min) { klode.sætKort(t); hent2.kort = true; } }, { farve: false, kanaler: 1, anisotropi: 8, ejer: EJER });
-    hent(`asteroider/${id}-hoejde-${str}.png`, (t) => { if (id === min) { klode.sætHøjde(t); hent2.højde = true; } }, { farve: false, kanaler: 2, ejer: EJER });
+    hent(`asteroider/${id}-kort-${str}.jpg`, (t) => { if (aktiv()) { klode.sætKort(t); hent2.kort = true; } }, { farve: false, kanaler: 1, anisotropi: 8, ejer });
+    hent(`asteroider/${id}-hoejde-${str}.png`, (t) => { if (aktiv()) { klode.sætHøjde(t); hent2.højde = true; } }, { farve: false, kanaler: 2, ejer });
+    if (v.pletter) hent(`asteroider/${id}-pletter-1k.png`, (t) => { if (aktiv()) klode.sætPletter(t); }, { farve: false, kanaler: 1, anisotropi: 4, rundt: false, ejer });
     // De skarpere net (sydpolen i 2k på pc, ellers 1k). Kuglen er der, til de er hentet
     for (const [i, { fil, pol: overPol }] of v.net.entries()) {
       const n = net_[i].net;
       const s2 = overPol && str === '4k' ? '2k' : '1k';
-      hent(`asteroider/${id}-${fil}-kort-${s2}.jpg`, (t) => { if (id === min) n.sætKort(t); }, { farve: false, kanaler: 1, anisotropi: 8, rundt: false, ejer: EJER });
-      hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (id === min) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, ejer: EJER });
+      hent(`asteroider/${id}-${fil}-kort-${s2}.jpg`, (t) => { if (aktiv()) n.sætKort(t); }, { farve: false, kanaler: 1, anisotropi: 8, rundt: false, ejer });
+      hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (aktiv()) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, ejer });
     }
   }
+  function rydKlode(x) { x.rod.removeFromParent(); x.klode.stop(); frigivBilleder(x.ejer); }
+  function rydGammel() { if (gammel) { rydKlode(gammel); gammel = null; } }
   function ryd() {
+    rydGammel();
     if (!id) return;
-    k.hæld.removeFromParent();
-    k.klode.stop();
+    rydKlode(k);
     k = null;
-    id = sted = næste = null;
+    id = sted = næste = netSted = null;
     hent2.kort = hent2.højde = false;
     hent2.net = 0;
-    rod.visible = false;
-    frigivBilleder(EJER);
   }
   const drejning = new THREE.Quaternion(); // kuglen → systemet (uden Q)
   function sætDrejning() {
@@ -171,7 +193,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   // i 24 skridt (kloden er skæv, og ved Toppen står kameraet lavt, så en kugle er ikke nok)
   const STØRST = 1.16; // radier: højere når jorden ikke
   function skjuler(au) {
-    if (!id || !rod.visible) return false;
+    if (!id || !k.rod.visible) return false;
     const r = KLODER[id].radius, fra = dyk.kamAU(h), mod = h2.copy(au).sub(fra).normalize();
     fra.sub(k.V).multiplyScalar(AU_KM / r);
     q3.copy(sætDrejning()).invert();
@@ -188,7 +210,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   }
 
   const besøg = {
-    grænser: () => (sted ? [14 / AU_KM, 1500 / AU_KM] : [330 * KLODER[id].radius / 255 / AU_KM, 4500 / AU_KM]),
+    grænser: () => (sted ? [14 / AU_KM, 1500 / AU_KM] : [330 * KLODER[id].radius / 255 / AU_KM, 4500 * KLODER[id].radius / 255 / AU_KM]),
     hold(p) {
       const r = KLODER[id].radius;
       p3.copy(p).sub(k.V).multiplyScalar(AU_KM / r).applyQuaternion(q3.copy(sætDrejning()).invert());
@@ -212,17 +234,22 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     // Først skråt oppefra (55°) med Vesta på den nære side, så hele vejen kan ses
     const rA = V.clone().setY(0).normalize().applyAxisAngle(Y, -0.5).multiplyScalar(Math.cos(55 * GRAD)).addScaledVector(Y, Math.sin(55 * GRAD));
     const rS = rHele(), v1 = fra.r.angleTo(rA), v2 = rA.angleTo(rS);
-    const { fra: start } = VALG[id], slut = MØDER[id].dato;
+    const { fra: start, vend, omgang } = VALG[id], slut = MØDER[id].dato;
+    // Fra en anden klode: Datoen venter, til den gamle klode er for lille til at ses (den står på sin plads fra dengang)
+    const vent = gammel ? 0.6 : 0;
+    // Pletterne på Ceres vender mod kameraet i sollys, når man kommer frem
+    const faseSlut = vend ? k.solL + vend[1] - STEDER[vend[0]].længde - k.M0 : 0;
     return {
       T,
       stilling(t, ud) {
         ud.w = Math.exp(lw(t));
+        if (vend) fase = faseSlut - (360 / omgang) * (T - Math.min(t, T));
         ud.Q.slerpQuaternions(fra.Q, ID, glat(klem(t / T1)));
         if (t < T1) {
           const e = glat(t / T1);
           ud.F.copy(fra.F).multiplyScalar(1 - (w0 < W1 ? klem((ud.w - w0) / (W1 - w0)) : e));
           drejMod(fra.r, rA, v1 * e, ud.r);
-          dato = datoFra + (start - datoFra) * e;
+          dato = datoFra + (start - datoFra) * glat(klem((t / T1 - vent) / (1 - vent)));
         } else {
           drejMod(rA, rS, v2 * glat(klem((t - T1 - 0.7 * T2) / (T - T1 - 0.7 * T2))), ud.r);
           const x = klem((t - T1) / T2);
@@ -281,6 +308,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   function gåTil(til, datoFra, forfra = false) {
     const kl = klodeFor(til), punkt = til in VALG ? null : til;
     if (id === kl && dyk.aktiv() && dyk.tilstand !== 'op' && !påVej && !forfra) {
+      netSted = VALG[id].pletter ? sted : null;
       sted = punkt;
       næste = null;
       dyk.flyv((fra) => vejTilSted(fra, punkt), besøg);
@@ -297,6 +325,35 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   // ---------- Hvert billede (efter dyk.opdater) ----------
   const pxPr = (afstand) => (2 * afstand * Math.tan(20 * GRAD)) / innerHeight;
   let månedVist = '';
+  // En klode (k eller gammel) på sin plads i scenen: AU → km, og lyset fra Solen
+  function placér(x) {
+    dyk.tilVerden(x.V, x.rod.position);
+    x.rod.scale.setScalar(dyk.k / AU_KM);
+    x.rod.quaternion.copy(dyk.Q);
+    x.klode.sæt(h.copy(x.S).applyQuaternion(dyk.Q));
+  }
+  // Klodens prik, når den er for lille til at ses som en klode. Giver radius i pixel
+  function sætPrik(p, au, kl) {
+    const afst = dyk.tilVerden(au, p.position), rPx = (KLODER[kl].radius / AU_KM) * dyk.k * dyk.faktor / pxPr(afst);
+    p.visible = rPx < 3;
+    p.scale.setScalar(12 * pxPr(afst));
+    p.material.opacity = 1 - THREE.MathUtils.smoothstep(rPx, 1, 3);
+    return rPx;
+  }
+  // De lyse pletter: lysere og med en glød langt fra, og væk igen tæt på, så saltet ligner salt
+  function tegnPletter(rPx) {
+    const langt = THREE.MathUtils.smoothstep(dyk.w * AU_KM, PLET.til, PLET.fra);
+    k.klode.sætPletLys(PLET.tæt + (PLET.langt - PLET.tæt) * langt);
+    for (const { s, stor, e } of pletGlød) {
+      const mod = h2.copy(punktKm(STEDER[s], h)).normalize(), sol = mod.dot(k.S);
+      const afst = dyk.tilVerden(h.divideScalar(AU_KM).add(k.V), e.position);
+      const set = dyk.kamAU(h).sub(k.V).normalize().dot(mod); // (1: lige under kameraet, 0: ved kanten)
+      const styrke = langt * THREE.MathUtils.smoothstep(sol, 0.02, 0.2) * THREE.MathUtils.smoothstep(set, 0.08, 0.35) * THREE.MathUtils.smoothstep(rPx, 6, 40);
+      e.visible = styrke > 0.01;
+      e.material.opacity = 0.85 * styrke;
+      e.scale.setScalar(stor * klem(rPx * 0.22, 7, 46) * pxPr(afst));
+    }
+  }
   function opdater(månedTekst) {
     if (!id) return;
     if (dyk.tilstand === 'ude') { påVej = false; ryd(); }
@@ -309,7 +366,8 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     const flyver = påVej && dato <= MØDER[id ?? 'vesta'].dato && dyk.fremdrift() > 0.02;
     skilt.hidden = !id || !flyver;
     vejLinje.visible = dawn.visible = dawnKerne.visible = Boolean(id) && lys > 0;
-    if (!id) { prik.visible = false; return; }
+    if (!id || !k.klode || !VALG[id].pletter) for (const { e } of pletGlød) e.visible = false;
+    if (!id) { prik.visible = fraPrik.visible = false; return; }
     if (flyver) {
       const m = månedTekst(dato);
       if (m !== månedVist) { månedVist = m; skilt.lastChild.textContent = m.toLowerCase(); }
@@ -318,7 +376,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     if (lys > 0) {
       const ms = Math.max(dato, VALG[id].fra), ind = lys * klem((dyk.fremdrift() - 0.08) / 0.06);
       dawnAU.set(...tilProgram(dawnPlads(ms)));
-      tegnVej(VALG[id].fra, ms);
+      tegnVej(DAWN_START, ms); // (hele vejen fra Jorden, også på vej til Ceres)
       vejMat.opacity = 0.75 * ind;
       const px = pxPr(dyk.tilVerden(dawnAU, dawn.position));
       dawnKerne.position.copy(dawn.position);
@@ -327,19 +385,22 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     }
     // Kloden: en prik langt væk (fra Keplers plads til Horizons' på vej derhen), og formen, når den er over en halv pixel
     if (påVej) klodePlads(dato); else prikAU.copy(k.V);
-    const afst = dyk.tilVerden(prikAU, prik.position), rPx = (KLODER[id].radius / AU_KM) * dyk.k * dyk.faktor / pxPr(afst);
-    prik.visible = rPx < 3;
-    prik.scale.setScalar(12 * pxPr(afst));
-    prik.material.opacity = 1 - THREE.MathUtils.smoothstep(rPx, 1, 3);
-    rod.visible = rPx > 0.5;
-    if (rod.visible) {
-      dyk.tilVerden(k.V, rod.position);
-      rod.scale.setScalar(dyk.k / AU_KM);
-      rod.quaternion.copy(dyk.Q);
-      // Nettet over sydpolen tegnes, undtagen ved Snemanden, og Snemandens kun dér (hvert net koster billeder i sekundet)
-      for (const n of k.net) n.net.aktiv = (n.fil === 'snemand') === (sted === 'snemanden');
+    const rPx = sætPrik(prik, prikAU, id);
+    k.rod.visible = rPx > 0.5;
+    if (k.rod.visible) {
+      const nu = netSted && dyk.flyver() && dyk.fremdrift() < 0.5 ? netSted : sted;
+      for (const n of k.net) n.net.aktiv = n.ved(nu);
       k.klode.regnSkygge(verden.renderer, h.copy(k.S).applyQuaternion(q3.copy(sætDrejning()).invert()));
-      k.klode.sæt(h.copy(k.S).applyQuaternion(dyk.Q));
+      placér(k);
+      if (VALG[id].pletter) tegnPletter(rPx);
+    }
+    // På vej til Ceres: Vesta, som Dawn kommer fra. Og kloden, kameraet selv kommer fra, til den er for lille til at ses
+    fraPrik.visible = false;
+    if (påVej && id === 'ceres') sætPrik(fraPrik, vestaPlads(dato), 'vesta');
+    if (gammel) {
+      const d = dyk.tilVerden(gammel.V, gammel.rod.position);
+      if (dyk.tilstand === 'inde' || (KLODER[gammel.id].radius / AU_KM) * dyk.k * dyk.faktor / pxPr(d) < 0.5) rydGammel();
+      else { gammel.rod.visible = true; placér(gammel); }
     }
   }
 
@@ -350,13 +411,14 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     get påVej() { return påVej; },
     get dato() { return dato; },
     prikAU,
+    fraAU, // Vestas plads på vej til Ceres
     // Kloden drejer, når tiden går (ikke ved et sted eller på vej til et)
-    drej(dt) { if (id && !sted && !næste) fase += (360 / VALG[id].omgang) * dt; },
+    drej(dt) { if (id && !sted && !næste && !(påVej && VALG[id].vend)) fase += (360 / VALG[id].omgang) * dt; },
     // Et sted på kloden (AU), og om det vender mod kameraet
     stedAU(s, ud) { punktKm(STEDER[s], ud); const mod = h2.copy(ud).normalize(), v = dyk.kamAU(h).sub(k.V).multiplyScalar(AU_KM).sub(ud).normalize().dot(mod); ud.divideScalar(AU_KM).add(k.V); return v > 0.05; },
     stop() { ryd(); skilt.remove(); },
     test: {
-      tilstand: () => ({ id, sted, næste, påVej, dato, fase, ...hent2, tabel: Boolean(k?.klode.harTabel), skilt: skilt.hidden ? null : skilt.textContent }),
+      tilstand: () => ({ id, sted, næste, påVej, dato, fase, ...hent2, tabel: Boolean(k?.klode.harTabel), skilt: skilt.hidden ? null : skilt.textContent, gammel: gammel?.id ?? null, pletter: pletGlød.filter((x) => x.e.visible).map((x) => x.s) }),
       // Solens højde (grader) over et sted, som det er tegnet
       sol: (s) => { const op = k.klode.sted(STEDER[s].bredde, STEDER[s].længde).op.applyQuaternion(sætDrejning()); return Math.asin(op.dot(k.S)) / GRAD; },
       // Jordens afstand fra midten ved et sted (km), og sol (1) eller skygge (0) km kilometer fra stedet, væk fra Solen

@@ -9,7 +9,7 @@
 // - Handlingerne: "Saml dem alle" (alle klipperne i bæltet flyver ind til én kugle i en ramme med Månen i samme skala)
 //   og "Jupiters takt" (en klippe i 3:1-hullet, de samme to mødesteder med Jupiter og banen, der strækkes ud).
 // - Stederne i træet: Hullerne (oppefra, sorteret), Inde i bæltet (A2: dykket ned til én klippe, js/asteroider/dyk.js)
-//   og Jupiters følge (trojanerne), og kloden Vesta med tre steder (A3b, js/asteroider/klode.js). Ceres (A3c) kommer senere.
+//   og Jupiters følge (trojanerne), og kloderne Vesta (tre steder, A3b) og Ceres (to steder, A3c) i js/asteroider/klode.js.
 // - Alt i AU (bæltet, banerne, ringen og takten) står i gruppen system. Ude ved bæltet er den uden flytning og skala, så
 //   scenens enhed er 1 AU med Solen i midten. Under dykket og ved klippen flytter og skalerer dyk.js den (den flydende
 //   midte), og Solen, Mars og Jupiter stilles med dyk.tilVerden (stil).
@@ -100,6 +100,10 @@ export const TRÆ = {
         { id: 'rheasilvia', navn: 'Rheasilvia', undertitel: 'Krateret, der er næsten så bredt som Vesta' },
         { id: 'toppen', navn: 'Toppen', undertitel: 'Bjerget midt i krateret' },
         { id: 'snemanden', navn: 'Snemanden', undertitel: 'Tre kratere i række' },
+      ] },
+      { id: 'ceres', navn: 'Ceres', undertitel: 'Dværgplaneten, Dawn besøgte bagefter', under: [
+        { id: 'occator', navn: 'Occator', undertitel: 'Krateret med de lyse pletter' },
+        { id: 'ahuna', navn: 'Ahuna Mons', undertitel: 'Det ensomme bjerg' },
       ] },
     ] },
   ],
@@ -219,7 +223,7 @@ export default {
     };
     const navne = {
       solen: mærke(TEKST.navne.solen), mars: mærke(TEKST.navne.mars, 'med-ring'), jupiter: mærke(TEKST.navne.jupiter), bæltet: mærke(TEKST.navne.bæltet, 'ab-baeltet'),
-      jorden: mærke(TEKST.navne.jorden, 'med-ring'), vesta: mærke(TEKST.navne.vesta, 'med-ring'),
+      jorden: mærke(TEKST.navne.jorden, 'med-ring'), vesta: mærke(TEKST.navne.vesta, 'med-ring'), ceres: mærke(TEKST.navne.ceres, 'med-ring'),
     };
     // Skiltene ved stederne på kloden
     const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, 'med-ring ab-sted'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
@@ -249,7 +253,7 @@ export default {
         datoMåned.hidden = !måned;
         datoRest.textContent = måned ? ` · ${rest}` : rest;
       }
-      const note = !inde || kloder.påVej ? TEKST.note : kloder.id ? (kloder.sted ? TEKST.noteSted : TEKST.noteKlode) : dyk.øje > 0.5 ? TEKST.noteØje : TEKST.noteInde;
+      const note = !inde || kloder.påVej ? TEKST.note : kloder.id ? (kloder.sted ? TEKST.noteSted : TEKST.noteKlode[kloder.id]) : dyk.øje > 0.5 ? TEKST.noteØje : TEKST.noteInde;
       // Ved en klode står datoen stille, så boksen kan være smallere (og ved et sted er den væk på telefonen)
       const fremme = Boolean(kloder.id) && !kloder.påVej && dyk.tilstand !== 'op';
       tidLag.classList.toggle('ved-klode', fremme);
@@ -726,7 +730,7 @@ export default {
       ud.synlig = v.z < 1 && v.z > -1;
       return ud;
     };
-    const vestaSkærm = { x: 0, y: 0, synlig: false };
+    const vestaSkærm = { x: 0, y: 0, synlig: false }, ceresSkærm = { x: 0, y: 0, synlig: false };
     const solSkærm = { x: 0, y: 0, synlig: false };
     const bælteSkærm = { x: 0, y: 0, synlig: false };
     const ringPunkt = { x: 0, y: 0, synlig: false }, hulSkærm = { x: 0, y: 0, synlig: false };
@@ -900,7 +904,8 @@ export default {
       const vejNavne = kloder.påVej && dyk.fremdrift() > 0.08 && dyk.w > 0.05;
       sæt(navne.jorden, jorden?.skærm, vejNavne && jorden.skærm.synlig);
       if (vejNavne) sæt(navne.mars, mars.skærm, mars.skærm.synlig);
-      sæt(navne.vesta, skærmPunkt(kloder.prikAU, vestaSkærm), vejNavne && kloder.id === 'vesta' && vestaSkærm.synlig);
+      sæt(navne.vesta, skærmPunkt(kloder.id === 'ceres' ? kloder.fraAU : kloder.prikAU, vestaSkærm), vejNavne && vestaSkærm.synlig);
+      sæt(navne.ceres, skærmPunkt(kloder.prikAU, ceresSkærm), vejNavne && kloder.id === 'ceres' && ceresSkærm.synlig);
       for (const x of stedSkilte) {
         const vis2 = navneTil && kloder.sted && !dyk.flyver() && TEKST.skilteVed[kloder.sted]?.includes(x.id) && kloder.stedAU(x.id, x.au);
         sæt(x.e, vis2 ? skærmPunkt(x.au, x.skærm) : x.skærm, Boolean(vis2) && x.skærm.synlig);
