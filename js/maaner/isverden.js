@@ -957,6 +957,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
       if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
     },
     målDele: () => ({ ...målDele }),
+    skyggeFelter: () => blokke.skyggeFelter?.() ?? null, // (kun til tests, blokke.js)
     // Kun til testen af hullet i kloden (hulPrøve i staamaaner.js): uden skygger, så kun et hul er sort (dyb skygge på isen
     // i lav sol er næsten lige så mørk, og blokkenes skygger kunne ramme et prøvepunkt)
     udenSkygger(til) {

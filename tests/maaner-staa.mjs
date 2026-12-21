@@ -191,6 +191,10 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('jorden tæt på (Europa): detaljerne hentet, blokkene lagt om stedet med skyggekortet regnet, og månens kort som ImageBitmap', l.detalje === 1 && l.blokke?.antal > 50 && l.blokke.regnet && nær.bitmap === true, JSON.stringify({ d: l.detalje, b: l.blokke, nær }));
   // (Sten og blokke, 14. december 2026: mange former i brug, og en plet på jorden under hver blok)
   tjek('blokkene (Europa): mindst 6 forskellige former i brug og en mørk plet under hver', l.blokke?.former >= 6 && l.blokke.pletter === l.blokke.antal, JSON.stringify(l.blokke));
+  // (Europas skygger, 21. december 2026: det nære felt slettede det store, så sten over ca. 10 m væk ingen skygge kastede)
+  const felter = await f((t) => t.skyggeFelter());
+  tjek('blokkenes skyggekort (Europa): både det store felt (±58 m) og det nære (±12 m) har skygger', felter?.length === 2 && felter.every((n) => n > 20), JSON.stringify(felter));
+  tjek('"Ærligt talt" (Europa) siger, at skyggerne er tegnet lysere og blødere, end de er', /snyder vi/.test(SIDE.ærligt) && /lyse/.test(SIDE.ærligt) && /blødere kanter/.test(SIDE.ærligt));
   // (Rundere sten, 15. december 2026: hver form i flere opløsninger, og hver blok får sin efter størrelsen på skærmen.
   // Med kikkerten ×4 på den blok, der fylder mest, får den et finere niveau, og skyggekortet regnes med de nye net;
   // uden kikkerten et grovere igen. Alle blokke er på et niveau, og trekanterne holder sig under budgettet.)
