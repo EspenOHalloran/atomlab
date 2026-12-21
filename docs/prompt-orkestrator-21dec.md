@@ -19,4 +19,4 @@ De har fået besked om at skrive til dig. Bestil et tjek højst 50 minutter frem
 3. **Mål connectors** på den første nye session, efter brugeren siger, de er slået fra (før: ca. 97.000 tokens).
 
 ## Venter på brugerens svar
-- **Automatisk advarsel om tokens** (foreslået 21. december): et lille hook i `.claude/settings.json`, der læser sessionens log og skriver en advarsel ved 200.000 og 250.000 tokens. Bygges kun med et go.
+- **Automatisk advarsel om tokens** (foreslået 21. december): et lille hook i `.claude/settings.json`, der læser sessionens log og skriver en advarsel ved 200.000 og 250.000 tokens. **Go givet 21. december** ([prompten](prompt-token-advarsel.md)).
