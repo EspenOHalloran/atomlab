@@ -245,10 +245,12 @@ const skyggeVertex = (R, halv = false) => /* glsl */ `
   varying float vT;     // (Europa: afstanden langs strålen, til den blødere skygge længere væk, HALV_GLSL)
   void main() {
     vec4 b = instanceMatrix * vec4(position, 1.0);
-    float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);
-    ${halv ? `// Det, der ligger begravet i jorden, får en negativ afstand, så det klippes væk lige ved jorden. Med 0 blev der trukket
-    // en falsk, næsten sort skygge fra kanten og ind til det begravede hjørne (sten på en skråning, 21. december 2026)
-    if (t <= 0.0) t = min((b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), 0.02), 0.0);` : ''}
+    ${halv ? `// Europa: afstanden er højden over jorden lige under hjørnet, delt med lysets fald mod jordens hældning ved stenen.
+    // Strålen følges ikke ned til den ujævne jord: Så sprang et hjørne fra en bakketop til dalen bagved, når Solen flyttede
+    // sig lidt, og hele stykker af skyggen kom og gik med ▶. Højden afhænger ikke af Solen, så den kan ikke springe (men
+    // længden er mindre præcis på ujævn jord). Det, der ligger begravet, får en negativ afstand og klippes væk ved jorden
+    // (med 0 kom der en falsk, sort kant bag sten på en skråning).
+    float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), 0.06);` : 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);'}
     vT = t;
     gl_Position = vec4((b.xz - t * uL.xz - uFelt.xy) * uFelt.z, 1.0 - 2.0 * min(t / uT, 1.0), 1.0);
   }`;
