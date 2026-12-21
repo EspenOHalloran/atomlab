@@ -9,12 +9,14 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, [prompten](../prompt-europa-skygger.md), plan A, jeres go samme dag). **Ikke merget endnu: tre fejl mangler,** se [prompten til fortsættelsen](../prompt-europa-skygger-2.md) (gren `claude/europa-skygger-sidste`). Derefter venter den på jeres øjne.
-- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte slet ikke en kastet skygge, men skråninger, der vender væk fra Solen.
-- **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, sprækkerne roligere (kl. 7 og ved skyggegrænsen), og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
-- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)).
-- **Pris (testbrowseren):** ens på pc (757 mod 757 ms) og ved ankomsten på Tablet. Lige ned på Tablet ca. 4-6 % mere, men ikke fra lyset (uden kantudglatning 555 mod 565 ms): Sprækkerne i skyggen ses nu, så FXAA har flere kanter. Enceladus og Titan er uændrede (shaderne sammenlignet). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
+**21.-22. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december, to sessioner: [prompten](../prompt-europa-skygger.md) og [fortsættelsen](../prompt-europa-skygger-2.md)). Status: **venter på jeres øjne.**
+- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte skråninger, der vender væk fra Solen, ikke en kastet skygge.
+- **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
+- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36, den sorte kant bag sten på skråninger, og flossede skygger, der flimrede med ▶.
+- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)). De to er uændrede (alle shadere sammenlignet).
+- **Pris:** PRISEN Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
 - Før det: L5, eftersyn og ydelse (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
+
 ## Næste
 - **Jeres målinger:** "Stå på månerne, målepakken til Tab A11 og Iris Xe" og "Europas skygger" i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, linjen "øjnene og prøven"). Det er jeres, ikke en session.

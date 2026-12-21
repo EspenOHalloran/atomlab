@@ -1,5 +1,7 @@
 # Prompt: Europas skygger, de sidste tre fejl og merge
 
+**Færdig 22. december 2026** (alle tre fejl rettet, se "Senest lavet" i [lige-nu/maaner.md](lige-nu/maaner.md)). Prompten gemmes som historie.
+
 *Skrevet 21. december 2026 af sessionen "Måner · Europas skygger, sidste forsøg", som stoppede ved ca. 484.000 tokens (reglen i CLAUDE.md). **Spor: Måner. Model: den nyeste Opus. Effort: xhigh.** Én PR.*
 
 ---

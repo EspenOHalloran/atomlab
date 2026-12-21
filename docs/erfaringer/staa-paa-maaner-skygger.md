@@ -50,3 +50,5 @@
 - **Bløde skygger skal kende afstanden i omegnen, ikke i punktet:** Slås afstanden op i ét punkt, mangler den lige uden for skyggen. Det blev lappet med en fordobling, som gav prikkede linjer og lyse striber. To farver (afstand og dækning) med mipmaps gav gennemsnittet i omegnen for det samme ene opslag.
 - **En hurtigere shader skal ses på billeder, før den gemmes:** De to normaler blev slået sammen for at spare tid, der slet ikke lå dér, og det gav pletterne kl. 16.
 - **`skygge-tidsbillede.mjs` uden `FULD_GRAFIK=1`** har kun 120 sten og et lille kort (og 300 rækker, ikke 600), så det siger ikke noget om de lange skygger.
+- **Et hurtigt værktøj kan vise noget andet end programmet:** `maane-vagt.mjs` ventede i lav opløsning, og stenenes former vælges efter størrelsen på skærmen, så alle billeder havde de groveste former. De flossede, flimrende skygger sås først i `skygge-tidsbillede.mjs` med `FULD_GRAFIK=1`. Vagten tegner nu to rigtige billeder i fuld størrelse først. Se altid bevægelsen, før noget kaldes færdigt.
+- **`pkill` uden `-9` lukker ikke en vagt:** Syv gamle browsere kørte videre og fik de næste til at gå ned.
