@@ -41,7 +41,7 @@ const W_VEJ = 0.35; // AU: afstanden, når Dawn er fremme
 const VALG = {
   vesta: { tone: [0.74, 0.7, 0.64], omgang: 30, fra: DAWN_START, fyld: 0.6, net: [{ fil: 'syd', pol: true, kant: 14, ved: (s) => s !== 'snemanden' }, { fil: 'snemand', kant: 12, ved: (s) => s === 'snemanden' }] },
   ceres: {
-    tone: [0.5, 0.49, 0.475], omgang: 50, fra: VÆK_FRA_VESTA, fyld: 0.4, pletter: 'occator', vend: ['cerealia', 8],
+    tone: [0.38, 0.373, 0.362], omgang: 50, fra: VÆK_FRA_VESTA, fyld: 0.4, pletter: 'occator', vend: ['cerealia', 8],
     net: [{ fil: 'occator', kant: 14, ved: (s) => s === 'occator' }, { fil: 'ahuna', kant: 12, ved: (s) => s === 'ahuna' }],
   },
 };
@@ -51,7 +51,7 @@ const SKYGGE = TEST_HURTIG ? { grov: { hele: [256, 128], lokal: 128 }, skarp: { 
     : { grov: { hele: [1024, 512], lokal: 512 }, skarp: { hele: [2048, 1024], lokal: 1536 }, skridt: 48 };
 // Pletterne på Ceres: så meget lysere er de ud over kortet, set langt fra (som på Dawns første billeder) og tæt på (i alt ca.
 // 6 gange så lyse som resten, for i kortet er de allerede dobbelt så lyse). Gløden går væk mellem de to afstande (km)
-const PLET = { langt: 8, tæt: 2, fra: 1500, til: 450 };
+const PLET = { langt: 6, tæt: 2, fra: 1500, til: 450 };
 const NET = TEST_HURTIG ? 64 : LAV_KVALITET ? 160 : 320;
 // Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen.
 // ned: så mange km under stedet ser kameraet. morgen: Solen i øst (ellers i vest). Snemanden ses fra vestsydvest, så den står
@@ -61,7 +61,7 @@ const BLIKKE = {
   toppen: { afstand: 225, højde: 14, sol: 13, side: 102, ned: 18 },
   snemanden: { afstand: 330, højde: 66, sol: 27, side: -98, morgen: true },
   occator: { afstand: 190, højde: 36, sol: 24, side: 100 },
-  ahuna: { afstand: 62, højde: 13, sol: 14, side: 100, ned: 3 },
+  ahuna: { afstand: 74, højde: 19, sol: 18, side: -95 }, // den stribede side mod kameraet i sollys
 };
 export const ER_KLODE = (id) => id in VALG;
 export const klodeFor = (id) => (id in VALG ? id : id in BLIKKE ? STEDER[id].klode : null);
@@ -91,7 +91,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   const dawn = glød(0x9fd8ff, 1, 0), dawnKerne = glød(0xffffff, 1, 0), prik = glød(0xfff0dc, 1, 0), fraPrik = glød(0xfff0dc, 1, 0);
   gruppe.add(dawn, dawnKerne, prik, fraPrik);
   // Gløden om de to lyse pletter på Ceres (kun langt fra)
-  const pletGlød = [['cerealia', 1], ['vinalia', 0.75]].map(([s, stor]) => { const e = glød(0xf4f8ff, 1, 0); e.material.depthTest = false; e.renderOrder = 5; e.visible = false; gruppe.add(e); return { s, stor, e }; });
+  const pletGlød = [['cerealia', 1], ['vinalia', 0.7]].map(([s, stor]) => { const e = glød(0xf4f8ff, 1, 0); e.material.depthTest = false; e.renderOrder = 5; e.visible = false; gruppe.add(e); return { s, stor, e }; });
   const dawnAU = new THREE.Vector3(), prikAU = new THREE.Vector3(), fraAU = new THREE.Vector3(), h = new THREE.Vector3(), h2 = new THREE.Vector3();
   const skilt = document.createElement('div');
   skilt.className = 'ab-afstand ab-dawn';
@@ -351,7 +351,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       const styrke = langt * THREE.MathUtils.smoothstep(sol, 0.02, 0.2) * THREE.MathUtils.smoothstep(set, 0.08, 0.35) * THREE.MathUtils.smoothstep(rPx, 6, 40);
       e.visible = styrke > 0.01;
       e.material.opacity = 0.85 * styrke;
-      e.scale.setScalar(stor * klem(rPx * 0.22, 7, 46) * pxPr(afst));
+      e.scale.setScalar(stor * klem(rPx * 0.11, 7, 24) * pxPr(afst));
     }
   }
   function opdater(månedTekst) {

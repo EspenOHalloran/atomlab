@@ -1,0 +1,26 @@
+// Hurtige billeder af Ceres og Vesta (A3c), ét kald pr. gruppe, så flere kan køre samtidig: node
+// tests/vaerktoejer/asteroider-ceres.mjs <b>x<h> <udmappe> <trin,...>, trin: et sted (ceres, occator, ahuna, vesta …) eller et
+// tal: så mange sekunder inde i flyvningen til KLODE (standard ceres) fra FRA (standard bæltet). Server på port 8765.
+import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [str, ud, trin] = process.argv.slice(2), [w, h] = str.split('x').map(Number); mkdirSync(ud, { recursive: true });
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const s = await b.newPage({ viewport: { width: w, height: h } });
+s.on('pageerror', (e) => console.log('FEJL', e.message)); s.on('console', (m) => { if (m.type() === 'error') console.log('KONSOL', m.text().slice(0, 300)); });
+await s.goto('http://localhost:8765/?test#solsystem'); await s.waitForFunction('window.atomlabTest?.solsystem?.valgt?.()', null, { timeout: 60000 });
+await s.evaluate(`window.atomlabTest.solsystem.sætTid('pause'); window.atomlabTest.solsystem.vælg('asteroider')`);
+const F = 'window.atomlabTest?.solsystem?.fænomen?.()', kør = (k) => s.evaluate(k), klar = () => s.waitForFunction(`${F}.klode.tilstand().tabel && ${F}.klode.tilstand().kort && ${F}.klode.tilstand().net === 2`, null, { timeout: 40000 }).catch(() => console.log('kortene kom ikke'));
+await s.waitForFunction(`${F}?.hentet?.()`, null, { timeout: 60000 });
+const KLODE = process.env.KLODE ?? 'ceres'; let flyver = false;
+for (const t of trin.split(',')) {
+  if (/^[\d.]+$/.test(t)) {
+    if (!flyver) { if (process.env.FRA) { await kør(`${F}.gå('${process.env.FRA}')`); for (let i = 0; i < 2; i++) { await kør(`${F}.dyk.hop()`); await s.waitForTimeout(200); } await klar(); } await kør(`${F}.gå('${KLODE}'); ${F}.dyk.frys(true)`); flyver = true; await s.waitForTimeout(1500); }
+    await kør(`${F}.dyk.sætTid(${t})`);
+  } else {
+    await kør(`${F}.dyk.frys(false); ${F}.gå('${t}')`); for (let i = 0; i < 3; i++) { await kør(`${F}.dyk.hop()`); await s.waitForTimeout(150); }
+    await klar(); await kør(`${F}.klode.regn(0, true)`);
+  }
+  await s.waitForTimeout(300); await s.screenshot({ path: `${ud}/${str}-${t}.png` });
+  console.log(t, await kør(`(()=>{const f=${F}, k=f.klode.tilstand();return JSON.stringify([k.id, k.sted, new Date(k.dato).toISOString().slice(0,7), k.gammel, k.pletter, k.skilt, f.navne().join(), f.dyk.kamera().wKm/1.496e8, k.id && f.klode.højde()])})()`));
+}
+await b.close();
