@@ -29,7 +29,7 @@ Dokumenterne er delt op i små filer så en ny session ikke bruger sin plads på
 **Valg af model:** Sig til, før en opgave går i gang, hvis en anden model vil løse den bedre eller lige så godt, men billigere. Begrund det kort. Kvaliteten må ikke blive dårligere.
 - **Opus** (standard): kode, der kommer med i programmet, fysik og fakta, faktatjek, danske tekster og eftersyn.
 - **Billigere hjælpeagenter**, når det ikke koster kvalitet: **Haiku** til at finde ting i filerne og opsummere lange testlogs, **Sonnet** til at læse kode og svare på spørgsmål om den og til rutinetjek.
-- **Effort** (hvor grundigt modellen tænker): Sig til, hvis en anden indstilling passer bedre til opgaven. Lav effort til opslag, simple rettelser og hjælpeagenter, der søger eller læser. Medium eller høj til almindelig kode og tekster. Høj til svær fysik, svære fejl og faktatjek, hvor en fejl koster meget. **Xhigh (ekstra høj)** kun der, hvor en fejl er dyr, eller hvor problemet er svært at ramme første gang: det sorte hul (lysbøjning i en shader), faktagrundlaget for Liv og Kvantefysik. Ikke til små opgaver. Effort sættes kun på hjælpeagenter, når det står her, eller brugeren beder om det. Sessionens egen effort skifter brugeren selv.
+- **Effort** (hvor grundigt modellen tænker): Sig til, hvis en anden indstilling passer bedre til opgaven. Lav effort til opslag, simple rettelser og hjælpeagenter, der søger eller læser. Medium eller høj til almindelig kode og tekster. Høj til svær fysik, svære fejl og faktatjek, hvor en fejl koster meget. **Xhigh (ekstra høj)**, hvor en fejl er dyr, eller problemet er svært at ramme første gang (svære shadere, faktagrundlag, drejebøger). **Er du i tvivl mellem høj og xhigh, så vælg xhigh** (jeres regel 21. december 2026). Ikke til små opgaver. Effort sættes kun på hjælpeagenter, når det står her, eller brugeren beder om det. Sessionens egen effort skifter brugeren selv.
 - **Fable er ikke til rådighed:** De opgaver, Fable skulle lave (faktagrundlag og drejebøger for omstridt stof, kritisk tjek af Opus' udkast og eftersyn før en udgivelse, se [docs/plan-fable.md](docs/plan-fable.md)), laver **Opus med effort xhigh** i stedet, i sin egen session. Skriv i dokumentet "lavet af Opus xhigh i stedet for Fable" og en linje i [docs/plan-fable.md](docs/plan-fable.md) under "Kan tjekkes af Fable senere".
 
 ## Parallelle sessioner
@@ -45,11 +45,15 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - **Regler** i CLAUDE.md og DESIGN.md ændres kun, når brugeren beder om det, eller når en ny rodårsag kræver det.
 
 ## Tokens: samme kvalitet for færre tokens
-- **En ny session til hver delopgave,** startet med en prompt i `docs/prompt-*.md`. Hver tur sender hele samtalen igen. Små opgaver kan blive i samme session. **Anbefales en ny session, så skriv altid prompten til den** i svaret, så den kan kopieres. Står den ikke allerede i en `docs/prompt-*.md` eller sporets fil, så skriv den også dér.
-- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til delopgaven (og "Jeres svar"), og store filer med `grep` eller med `offset`/`limit` i det afsnit, der skal bruges. Læs ikke en fil igen, der allerede står i samtalen. Prompter har en kort læseliste med afsnit, ikke hele filer.
-- **Hjælpeagenter** starter forfra og skal læse det hele igen. Brug dem til store opslag og søgninger, der ellers ville fylde samtalen, ikke til små ting, hovedsessionen allerede ved. **Faktatjek:** Op til ca. 15 påstande tjekker hovedsessionen selv. Ved flere finder en Sonnet-hjælpeagent kilderne, og Opus vurderer dem (se `/faktatjek`).
-- **Tests** køres i baggrunden. Vent på beskeden om, at de er færdige (tjek ikke igen og igen med `sleep`), og push først bagefter. Kun `--ændret`, som DESIGN.md siger. **Skærmbilleder** kun af det, der er ændret, i de størrelser, hvor det kan gå galt.
-- **Artefaktet "AtomLab Overblik"** opdateres ikke mere.
+**Kvaliteten går altid forud for at spare tokens** (jeres regel 21. december 2026).
+*Målt 21. december 2026: 50-60 % af prisen er genlæsning af samtalen ved hvert kald ([tallene](docs/erfaringer/netsider-og-arbejdsgang.md)).*
+- **Én PR pr. session,** startet med en prompt i `docs/prompt-*.md`. Har opgaven flere PR'er, får hver sin session. Små opgaver kan samles i én. **Anbefales en ny session, så skriv altid prompten** i svaret og i repoet.
+- **Ingen pauser over en time i en stor session:** Så gemmes hele samtalen igen til ca. 40 gange prisen. Er den over ca. 200.000 tokens, når en pause eller forbrugsgrænsen kommer, så push, skriv status i sporets fil, og fortsæt i en ny session.
+- **Grænser for samtalens størrelse** (jeres go 21. december 2026): Arbejdssessioner gør delopgaven færdig og pusher ved ca. 250.000 tokens og fortsætter så i en ny session. Ved ca. 350.000 stopper de ved det første sted, hvor arbejdet kan pushes. Orkestratoren forbereder skiftet ved 200.000 og skifter ved 250.000. Skift aldrig midt i en delopgave, hvis det koster kvalitet.
+- **Få og store kald:** Saml kommandoer, læsninger og rettelser, der ikke afhænger af hinanden, i ét kald.
+- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til (og "Jeres svar"), og store filer med `grep` eller `offset`/`limit`. `docs/ikke-afproevet.md` og `tests/README.md` læses aldrig hele. Læs ikke en fil igen, der allerede står i samtalen.
+- **Hjælpeagenter** starter forfra. Brug dem kun til store opslag, der ellers ville fylde samtalen. **Faktatjek:** Op til ca. 15 påstande tjekker hovedsessionen selv. Ved flere finder en Sonnet-hjælpeagent kilderne, og Opus vurderer dem (se `/faktatjek`).
+- **Tests** køres i baggrunden. Vent på beskeden om, at de er færdige (ikke `sleep`), og push først bagefter. Kun `--ændret`. **Skærmbilleder** kun af det, der er ændret, i de størrelser, hvor det kan gå galt.
 
 ## Hvem bruger det
 - Programmet laves af en far til hans 13-årige søn. Sønnen bruger det, han koder det ikke selv.
