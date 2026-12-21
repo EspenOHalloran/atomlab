@@ -332,13 +332,11 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
     #endif
     if (wN < 1.0) {
       float sS = 1.0;
-      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) {
-        #ifdef BLOK_HALV
-        sS = blokHalv(vec3(qs, z), 0.0, uBlokFelt[0].z, max(bl, 0.04));
-        #else
-        sS = blokOpslag(vec3(qs, z), 0.0, uBlokO.x);
-        #endif
-      }
+      #ifdef BLOK_HALV
+      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) sS = blokHalv(vec3(qs, z), 0.0, uBlokFelt[0].z, max(bl, 0.04));
+      #else
+      if (qs.x > 0.01 && qs.x < 0.99 && qs.y > 0.01 && qs.y < 0.99) sS = blokOpslag(vec3(qs, z), 0.0, uBlokO.x);
+      #endif
       s = mix(sS, s, wN);
     }
     #ifdef BLOK_HALV

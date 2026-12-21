@@ -55,7 +55,7 @@ const MÅNE_LYS = {
 const KANT_BLØD_EUROPA = 0.006;
 // Lyset i skyggerne på Europa (fyldRet og skyggeLoeft i FYLD_GLSL): jævn er det, alle flader får, ret det, der kommer fra
 // den solbeskinnede is på den anden side (gange cosinus), og løft hvor meget lysere skyggen tegnes, end den er (snyd).
-const SKYGGE_LYS = { jævn: 0.4, ret: 1.0, løft: 1.4 };
+const SKYGGE_LYS = { jævn: 0.35, ret: 1.1, løft: 1.0 };
 const skærAf = (m) => MÅNE_LYS[m.id].albedo * (planetenAf({ måne: m.id }).r / m.afstand) ** 2;
 // Isklumperne tæt på (efter mønstret fra Mars' sten): på tablet uden det mindste lag
 const KLUMPER_FULD = () => efterTrin(false, true); // (grafiktrinnet, læst når shaderen bygges)
@@ -298,7 +298,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // dRo = 1,6 · tan(Solens højde over fladen), mellem 0,35 og 1 (1 fra ca. 32°, 0,43 ved 15°). Flisen er tegnet af os.
     float iGrov = dot(normalize(vN), uSol);
     float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
-    vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.5); // (sprækkerne i skyggen: lyset er blødt, så de tegnes ens, uanset hvor lavt Solen står)
+    vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.65); // (sprækkerne i skyggen: lyset er blødt, så de tegnes ens, uanset hvor lavt Solen står)
     n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
     #endif
     #ifdef SNE
