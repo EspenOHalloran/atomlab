@@ -4,9 +4,9 @@
 
 ## Hvad kører, og hvad venter
 - **Startet 21. december (jeres go samme dag):** "Videnskabsfolkene · Galilei G3" (Opus høj) og "Småting · Tre små rester" (Opus medium: BepiColombo, elektronen i "Gennem bakken" og linket til lysuret). Småting ejer `js/forloeb.js`, G3 ejer `js/opdagelser.js`.
-- **Først i kø (jeres go 21. december):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.
+- **Startet 21. december som tredje session (jeres go, gælder kun den):** "Måner · Europas skygger, sidste forsøg" ([prompt-europa-skygger.md](prompt-europa-skygger.md), nyeste Opus, xhigh): ret dem ordentligt, ellers ton dem ned.
 - **Derefter (jeres go 21. december):** Asteroidebæltet A3 "Vesta og Ceres" (Opus xhigh, prompten i [drejebogens afsnit 17](drejebog-asteroidebaeltet.md)) starter, når en plads bliver ledig. A4 kræver et nyt go.
-- **Pluto (jeres fund 20. december: ser dårlig ud fra nogle sider), ikke valgt til køen 21. december:** forslag A glat bagside, B kontakt med, hvor sonden så skarpt, C "Forstærkede farver".
+- **Pluto (jeres valg 21. december):** kun start på hjertesiden og en forklaring af bagsiden, ligger i Småting-sessionen. Resten er fravalgt.
 - **17. december:** L5 (#716-#718) er færdig. **20. december:** Galileis drejebog, G1 og G2 (#720-#722).
 - 15. december: Køen fra jeres go 14. december er færdig: #699 Skyggerne glider jævnt (blokkenes skyggekort ligger nu på jorden), #700 Tal, der står stille (stilguiden A10, `js/data/levende-tal.js`), #701 Rundere sten (bløde snit, LOD), #702 Fyldlyset i skyggerne (efter fakta, `fakta-maaner-lys.md`). Alle fire sessioner er arkiveret.
 - **Åbent fra #699:** Den takkede kant langs bakkens store skygge på Enceladus (terrænets 2 m pr. højdepixel) er ikke rettet. Kræver jeres go (blødere aflæsning i lag 0 eller fine detaljer tæt på).
@@ -14,7 +14,7 @@
 - Sidst merget: #722.
 - **"Småting · Høj som ægte Høj"** (session_01VDmQu8rLV4aRXvb7rmsKQY, [plan-hoej-2.md](plan-hoej-2.md)): PR 1 og 2 merget. PR 3 (skyggekanterne) i bero: kun hvis I bekræfter, at kanten stadig er takket (skærmbillede, Kopiér, måne, sted, klokken, afstand). Ellers droppes den, og luften går til 9 mio. pixel eller stenene.
 - **Næste forslag (kræver jeres go):** Enceladus' bakkekant, færre gæt i turene, Jorden tæt på Mars, A3 (én vigtig knap), A4 (kant og 44 px), Newton-bogen (bog nr. 10, faktagrundlag klar).
-- **Små ting til senere:** `docs/erfaringer/rodaarsager.md` er 20,7 KB og skal deles op.
+- **Oprydning i dokumenterne (jeres go 21. december), når de tre sessioner er færdige:** `docs/ikke-afproevet.md` (49 KB) ned på ca. 10 punkter, resten flyttes til arkivet. `tests/README.md` (74 KB) deles efter emne med en kort oversigt. Intet slettes.
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
@@ -30,4 +30,4 @@
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
 - Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
 - Start altid sessioner med `source_url: https://github.com/EspenOHalloran/atomlab`. `send_later` til tjek (cron virker ikke); orkestratoren må selv oprette og slette sine påmindelser.
-- Skift orkestrator ved ca. 250.000 tokens eller ca. 6 timer (se [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 6). Sessioner ved forbrugsgrænsen får "Fortsæt, hvor du slap." efter nulstillingen.
+- Skift orkestrator ved ca. 250.000 tokens eller ca. 6 timer (se [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 6). Sessioner ved forbrugsgrænsen får "Fortsæt, hvor du slap." efter nulstillingen, store sessioner erstattes af en ny (jeres go 21. december).
