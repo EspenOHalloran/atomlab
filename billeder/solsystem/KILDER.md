@@ -136,3 +136,15 @@ NASA's billeder er offentligt ejede (public domain), men NASA skal nævnes som k
 |---|---|---|---|
 | `asteroider/baner-0.bin`, `-1.bin` og `-2.bin` (63, 248 og 649 KB) og `js/data/asteroider/banefil.js` | Banerne (a, e, i, Ω, ω og M på epoken 9. juni 2026 som 16 bit og H) for de 75.647 asteroider med H under 15 i hovedbæltet (63.995) og blandt Jupiters trojanere (11.652), sorteret efter H. Hentet 6. december 2026 | NASA/JPL Solar System Dynamics, Small-Body Database Query API (`ssd-api.jpl.nasa.gov/sbdb_query.api`, klasserne IMB, MBA, OMB og TJN, `full-prec`) | Offentlige data fra NASA/JPL. Krediteres "NASA/JPL Solar System Dynamics" (i panelets "Ærligt talt": "NASA's JPL") |
 | `maanen-2k.jpg` (findes) | Månen i rammen "Samme skala: Månen og kuglen" | Se Månen ovenfor | Public domain (NASA) |
+
+## Vesta og Ceres (spor Solsystemet, A3a, 21. december 2026)
+
+`asteroider/lav_kloder.py` laver kortene og højderne til Vesta og Ceres og Dawns vej. Kilderne og rettelserne står øverst i filen. Kræver numpy, scipy og Pillow. Kør `python3 -I lav_kloder.py <kilde-mappe> <ud-mappe>`.
+
+| Fil | Hvad | Kilde | Licens |
+|---|---|---|---|
+| `asteroider/vesta-hoejde-4k.png`, `-2k`, `vesta-syd-hoejde-2k.png`, `-1k` og `vesta-snemand-hoejde-1k.png` | Vestas højder (16 bit i rød og grøn, -43,2 til 38,1 km fra en kugle på 255 km). En søm ved 150° Ø er rettet, og nord for ca. 76° N, hvor der ingen målinger er, er de glattet | Dawn, HAMO DTM 48 ppd (DLR: Preusker, Roatsch m.fl.) via USGS Astrogeology | Public domain (NASA PDS), kredit NASA/JPL-Caltech/UCLA/MPS/DLR/IDA |
+| `asteroider/vesta-kort-4k.jpg`, `-2k`, `vesta-syd-kort-2k.jpg`, `-1k` og `vesta-snemand-kort-1k.jpg` | Hvor lys jorden er på Vesta (gråtoner). Fotoets skygger er regnet væk med højderne, og nord for 50-64° N er farven jævn (gættet, vintermørke) | Dawn FC HAMO-mosaik 74 ppd (DLR) via USGS | Som ovenfor |
+| `asteroider/ceres-hoejde-4k.png`, `-2k`, `ceres-occator-hoejde-1k.png` og `ceres-ahuna-hoejde-1k.png` | Ceres' højder (16 bit, -30 til 20 km fra en kugle på 470 km) | Dawn FC HAMO DTM 60 ppd, oktober 2016 (DLR) via USGS | Som ovenfor |
+| `asteroider/ceres-kort-4k.jpg`, `-2k`, `ceres-occator-kort-1k.jpg`, `ceres-ahuna-kort-1k.jpg` og `ceres-pletter-1k.png` | Hvor lys jorden er på Ceres, uden fotoets skygger. Mod polerne er forskellene dæmpet, og syd for ca. 80° S er farven jævn (intet billede). Pletterne er de lyse steder midt i Occator | Dawn FC-mosaik 59 ppd, februar 2016 (DLR) via USGS | Som ovenfor |
+| `js/data/asteroider/dawn-vej-tal.js` | Dawns plads hver 10. dag 2007-2015, og Vesta og Ceres, da Dawn kom | NASA/JPL Solar System Dynamics, Horizons (hentet 21. december 2026) | Krediteres |
