@@ -181,7 +181,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     g.globalAlpha = 1;
   }
   function tegnHimmel() {
-    const { hx, hy, hb, hh, jx, jy, rj } = mål;
+    const { hx, hy, hb, hh, jx, jy } = mål;
     g.beginPath();
     g.roundRect(hx, hy, hb, hh, 10);
     const v = g.createRadialGradient(jx, jy, 10, jx, jy, hb * 0.6);
@@ -199,7 +199,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       g.beginPath(); g.arc(hx + s.x * hb, hy + s.y * hh, s.r, 0, 7); g.fill();
     }
     g.restore();
-    // Øst og vest ved kanten og datoen, som i turen
+    // Øst og vest ved kanten, som i turen
     g.font = `italic ${Math.round(13 * mål.p)}px ${skrift}`;
     g.fillStyle = `rgba(243, 223, 166, 0.8)`;
     g.textBaseline = 'alphabetic';
@@ -207,7 +207,13 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     g.fillText(T.øst, hx + 12, hy + hh - 11);
     g.textAlign = 'right';
     g.fillText(T.vest, hx + hb - 12, hy + hh - 11);
-    return { jx, jy, rj };
+    // Hvad himlen viser (stilguiden B14), til luppen skal bruge pladsen
+    if (fase === 'spil') {
+      g.textAlign = 'center';
+      g.globalAlpha = 0.75;
+      g.fillText(T.målt, jx, hy + hh - 11);
+      g.globalAlpha = 1;
+    }
   }
   function tegnJupiter() {
     const { jx, jy, rj } = mål;
@@ -623,7 +629,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     fase = 'fri';
     gg.classList.add('fundet');
     næste.hidden = true;
-    lyd.klaret();
+    lyd.sus(1.4);
     friVed = ur;
     friTimer = 0;
     sætLinje(T.fri);
