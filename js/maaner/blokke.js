@@ -235,7 +235,7 @@ const STEN_BOKS = 30; // m: halv bredde (2,9 cm pr. pixel)
 const STEN_VERTEX = /* glsl */ `
   uniform mat4 uLysMat;
   void main() { gl_Position = uLysMat * instanceMatrix * vec4(position, 1.0); }`;
-const skyggeVertex = (R) => /* glsl */ `
+const skyggeVertex = (R, halv = false) => /* glsl */ `
   ${LAG_GLSL}
   ${jordStraaleGlsl(R)}
   uniform vec4 uFelt;   // feltets midte (øst, syd i m) og 1 / den halve bredde
@@ -246,28 +246,36 @@ const skyggeVertex = (R) => /* glsl */ `
   void main() {
     vec4 b = instanceMatrix * vec4(position, 1.0);
     float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);
+    ${halv ? `// Det, der ligger begravet i jorden, får en negativ afstand, så det klippes væk lige ved jorden. Med 0 blev der trukket
+    // en falsk, næsten sort skygge fra kanten og ind til det begravede hjørne (sten på en skråning, 21. december 2026)
+    if (t <= 0.0) t = min((b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), 0.02), 0.0);` : ''}
     vT = t;
     gl_Position = vec4((b.xz - t * uL.xz - uFelt.xy) * uFelt.z, 1.0 - 2.0 * min(t / uT, 1.0), 1.0);
   }`;
 const SKYGGE_FRAGMENT = /* glsl */ `void main() { gl_FragColor = vec4(1.0); }`;
 // Europa (halv i BLOKKE, Måner · Europas skygger, 21. december 2026): Kortets røde kanal, som WebGL kræver, og som ellers
-// er tom, får afstanden langs strålen fra jorden op til blokken (0: ingen skygge, HALV_M m: 1). Med den bliver skyggen
-// blødere og lysere, jo længere væk den falder fra blokken. Dybdetesten vælger den, der er nærmest Solen.
+// er tom, får afstanden langs strålen fra jorden op til blokken (HALV_M m: 1), og den grønne er 1, hvor der er en skygge.
+// Med afstanden bliver skyggen blødere og lysere, jo længere væk den falder fra blokken. Dybdetesten vælger den, der er
+// nærmest Solen. Kortet får mipmaps, og landskabet læser et groft niveau (pixel på ca. HALV_CELLE): rød / grøn er så
+// den gennemsnitlige afstand for skyggerne i omegnen, også lige uden for dem og i smalle mellemrum. Læst i ét punkt var
+// den 0 dér, og så blev kanten pludselig hård: sorte pinde, prikkede linjer og lyse striber (21. december 2026).
 const HALV_M = 8;
-const HALV_BRED = 0.025; // kantens halve bredde pr. m fra blokken (Solen selv giver ca. 0,001: snyd, se "Ærligt talt")
+const HALV_CELLE = 0.4; // m: hvor stort et område den gennemsnitlige afstand dækker (bredere end den bredeste kant)
+const HALV_BRED = 0.014; // kantens halve bredde pr. m fra blokken (Solen selv giver ca. 0,001: snyd, se "Ærligt talt")
 const HALV_LYS = 0.35; // så meget lysere bliver skyggen langt fra blokken (snyd)
 const HALV_FRAGMENT = /* glsl */ `
   varying float vT;
-  void main() { gl_FragColor = vec4(min(vT / ${HALV_M.toFixed(1)}, 1.0), 0.0, 0.0, 1.0); }`;
+  void main() { gl_FragColor = vec4(min(vT / ${HALV_M.toFixed(1)}, 1.0), 1.0, 0.0, 1.0); }`;
 
 // Til landskabets fragment-shader og blokkenes: blokSkygge(rel, bias) er 1 i sol og 0 i skyggen af en blok for et punkt
 // på jorden (rel: m fra stedet, øst, op, syd; bias: m langs strålen). blokSkyggeP(p, bias) er det samme for et
 // punkt på en blok (fra stenkortet, vinkelret på Solen, kun i blokkenes egen shader). Kortet har to felter side om side: det store (ca.
 // 116 m om kameraet) og det nære (ca. 24 m, fem gange så skarpt), og det nære bruges, hvor punktet ligger i det (de to
 // blandes i en smal kant). Kortets kant og punkter uden for det giver 1.
-// halv (Europa): skyggen bliver blødere og lysere længere væk fra blokken (blokHalv, ét opslag mere).
+// halv (Europa): skyggen bliver blødere og lysere længere væk fra blokken (blokHalv, ét opslag mere). Det er niveauerne i
+// kortets mipmaps, hvor en pixel er ca. HALV_CELLE: [det store felt, det nære].
 // tap: 4 eller 9 opslag (se blokOpslag): Kanten bliver blød over et par pixel i kortet i stedet for en trappe.
-export function blokSkyggeGlsl(tap = 4, halv = false) {
+export function blokSkyggeGlsl(tap = 4, halv = null) {
   return /* glsl */ `
   ${halv ? '#define BLOK_HALV' : ''}
   #define BLOKKE
@@ -297,7 +305,7 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
     #endif
   }
   #ifdef BLOK_HALV
-  uniform sampler2D tBlokT;   // afstanden langs strålen op til blokken (r, gange HALV_M m), i det samme kort
+  uniform sampler2D tBlokT;   // afstanden op til blokken (r, gange HALV_M m) og 1 i skygge (g), i det samme kort, med mipmaps
   // Halvskyggen: de fire opslag spredt på tværs af lyset (skyggernes lange sider følger det) og lidt langs det, jo
   // længere fra blokken, jo bredere (bl: m). Faste retninger og intet tilfældigt, så kanten hverken er kornet eller
   // flimrer. felt: 1 / feltets halve bredde.
@@ -321,9 +329,11 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
     float wN = 1.0 - smoothstep(0.40, 0.47, e);
     float s = 1.0;
     #ifdef BLOK_HALV
-    // Afstanden op til blokken (det ene ekstra opslag). Er kanten bred, bruges det store felt, hvis grovere pixel (5,7 cm)
-    // selv glatter mellem opslagene
-    float d = texture2D(tBlokT, vec2(qs.x * 0.5, qs.y)).r * ${HALV_M.toFixed(1)};
+    // Den gennemsnitlige afstand op til blokkene i omegnen (det ene ekstra opslag, i det felt, der bruges: det store
+    // fanger ikke de tynde skygger). Er kanten bred, bruges det store felt, hvis grovere pixel (5,7 cm) selv glatter
+    // mellem opslagene
+    vec2 dg = (wN > 0.5 ? textureLod(tBlokT, vec2(qn.x * 0.5 + 0.5, qn.y), ${(halv?.[1] ?? 0).toFixed(1)}) : textureLod(tBlokT, vec2(qs.x * 0.5, qs.y), ${(halv?.[0] ?? 0).toFixed(1)})).rg;
+    float d = dg.r / max(dg.g, 0.004) * ${HALV_M.toFixed(1)};
     float bl = ${HALV_BRED.toFixed(3)} * d;
     if (bl > 0.05) wN = 0.0;
     if (wN > 0.0) s = blokHalv(vec3(qn, z), 0.5, uBlokFelt[1].z, max(bl, 0.012));
@@ -340,9 +350,7 @@ export function blokSkyggeGlsl(tap = 4, halv = false) {
       s = mix(sS, s, wN);
     }
     #ifdef BLOK_HALV
-    // (afstanden kendes kun inde i skyggen, og ved kanten er s 0,5 dér: gang op, så kanten går jævnt fra lys til mørk.
-    // Længere væk bliver skyggen også lysere)
-    s = mix(s, min(2.0 * s, 1.0), smoothstep(0.0, 0.4, d));
+    // (længere væk bliver skyggen også lysere)
     s = mix(s, 1.0, ${HALV_LYS.toFixed(2)} * smoothstep(0.3, ${(HALV_M * 0.7).toFixed(1)}, d));
     #endif
     return mix(1.0, s, uBlokke);
@@ -434,9 +442,12 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const maks = TEST_HURTIG ? 120 : B.antal[T.n];
   // Skyggekortet fra Solen (dybden af blokkene), lineært filtreret med sammenligning (PCF). To felter side om side: det
   // store og det nære (se blokSkyggeGlsl), hvert STR × STR. Dybden i 16 bit (1,8 mm over de 120 m), så hukommelsen er
-  // 2 × STR² × 3 byte med den røde farve, som WebGL kræver (Normal 24 MB, Høj 96 MB).
+  // 2 × STR² × 3 byte med den røde farve, som WebGL kræver (Normal 24 MB, Høj 96 MB; Europa med to farver og mipmaps 37 og
+  // 149 MB).
   const STR = T.kort;
-  const mål = new THREE.WebGLRenderTarget(2 * STR, STR, { depthBuffer: true, format: THREE.RedFormat, generateMipmaps: false });
+  const mål = new THREE.WebGLRenderTarget(2 * STR, STR, B.halv
+    ? { depthBuffer: true, format: THREE.RGFormat, generateMipmaps: true, minFilter: THREE.LinearMipmapNearestFilter } // (HALV_FRAGMENT)
+    : { depthBuffer: true, format: THREE.RedFormat, generateMipmaps: false });
   mål.depthTexture = new THREE.DepthTexture(2 * STR, STR, THREE.UnsignedShortType);
   mål.depthTexture.compareFunction = THREE.LessEqualCompare;
   mål.depthTexture.minFilter = mål.depthTexture.magFilter = THREE.LinearFilter;
@@ -470,7 +481,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   // (landskabets højder og stedet, delt med landskabet: strålen følges ned til jorden)
   for (const n of ['uSted', 'uH0', 'pxH', ...[0, 1, 2, 3].flatMap((k) => [`tH${k}`, `bH${k}`, `rH${k}`])]) su[n] = u[n];
   // (kun dybden bruges: ingen farve skrives, for kortet regnes ofte, mens dagen går)
-  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: skyggeVertex(R), fragmentShader: B.halv ? HALV_FRAGMENT : SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: Boolean(B.halv) });
+  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: skyggeVertex(R, B.halv), fragmentShader: B.halv ? HALV_FRAGMENT : SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: Boolean(B.halv) });
   const skyggeScene = new THREE.Scene();
   const skyggeKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
@@ -482,7 +493,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     uBlokO: { value: new THREE.Vector2(...[BOKS, NÆR].map((b) => Math.max(1, ((titan ? 0.035 : 0) / (2 * b)) * STR) / (2 * STR))) },
   };
   if (B.halv) uniforms.tBlokT = { value: mål.texture };
-  const glsl = blokSkyggeGlsl(T.n ? 9 : 4, B.halv); // (Høj: ni opslag, blødere kant)
+  const glsl = blokSkyggeGlsl(T.n ? 9 : 4, B.halv ? [BOKS, NÆR].map((b) => Math.max(0, Math.round(Math.log2((HALV_CELLE * STR) / (2 * b))))) : null); // (Høj: ni opslag, blødere kant)
   // (uBlokEgen: blokkene læser selv kortet; 0 kun til målingen i tests/vaerktoejer/skygge-tidsbillede.mjs)
   const bu = { ...u, ...uniforms, uBlokEgen: { value: 1 }, uBlokFarve: { value: new THREE.Vector3(...B.farve) }, uBlokFarve2: { value: new THREE.Vector3(...B.farve2) }, uKontakt: { value: B.kontakt }, uTekstur: { value: B.tekstur } };
   // Isens (eller stenens) overflade på blokkene: flisen fra detaljerne (js/maaner/detalje.js) lagt på fra tre sider
@@ -774,6 +785,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       const px = (2 * b) / STR;
       uniforms.uBlokFelt.value[i].set(Math.round(midtNu.x / px) * px, Math.round(midtNu.z / px) * px, 1 / b, 0);
       su.uFelt.value.copy(uniforms.uBlokFelt.value[i]);
+      if (B.halv) mål.texture.generateMipmaps = i === 1; // (kun én gang, når begge felter er tegnet)
       mål.viewport.set(x0, 0, STR, STR);
       renderer.setRenderTarget(mål);
       renderer.render(skyggeScene, skyggeKamera);
@@ -818,10 +830,10 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     // Kun til tests (Europa): hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt)
     skyggeFelter() {
       if (!B.halv || !lagt) return null;
-      const px = new Uint8Array(STR * STR);
+      const px = new Uint8Array(2 * STR * STR); // (afstanden og 1 i skygge)
       return FELTER.map(([, x0]) => {
         renderer.readRenderTargetPixels(mål, x0, 0, STR, STR, px);
-        return px.reduce((n, v) => n + (v > 0 ? 1 : 0), 0);
+        return px.reduce((n, v, i) => n + (i % 2 && v > 0 ? 1 : 0), 0);
       });
     },
     frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; },

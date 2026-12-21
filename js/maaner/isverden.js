@@ -294,13 +294,14 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     #else
     // Europa (Måner · Europas skygger, 17. december 2026): Jo lavere Solen står på fladen, jo mere ændrer en lille hældning
     // lyset (forholdet vokser med cot af Solens højde), så ved lav sol blev de tegnede sprækker et tæt net af sorte og
-    // hvide striber. Skyggerne i det små skrues ned, så kontrasten er nogenlunde som ved middag: dRo = 1,8 · sinus til
-    // Solens højde over fladen, mellem 0,35 og 1 (1 fra ca. 34°, 0,46 ved 15°). Hældningen tegnes med mindst 0,65, for i
-    // skyggen er det den, der viser sprækkerne (fyldRet), og i solen holder iS nedenfor kontrasten nede. Flisen er tegnet
-    // af os.
+    // hvide striber. Hældningen og skyggerne i det små skrues ned, så kontrasten er nogenlunde som ved middag:
+    // dRo = 1,6 · tan(Solens højde over fladen), mellem 0,35 og 1 (1 fra ca. 32°, 0,43 ved 15°). Flisen er tegnet af os.
     float iGrov = dot(normalize(vN), uSol);
-    float dRo = clamp(1.8 * iGrov, 0.35, 1.0);
-    n = normalize(n + vec3(-dG.x, 0.0, dG.y) * max(dRo, 0.65));
+    float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
+    // (to normaler: nF til lyset i skyggen, som er blødt, så sprækkerne tegnes ens, uanset hvor lavt Solen står, og n til
+    // Solen. Med 0,65 til begge blev skråningen plettet kl. 16 og fik hvide prikker ved skyggegrænsen kl. 17)
+    vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.65);
+    n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
     #endif
     #ifdef SNE
     // Sneen: lidt mørkere i krogene og lysere på bulerne
@@ -420,7 +421,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // (langt væk og lige når landskabet slås til, som kloden: 0,11 · vandret is i maaneklode.js, ellers et spring)
     float fyld = mix(fyldLys(dot(nKlode, uSol)) * sqrt(ao), jord * 0.2, tilKlode);
     #ifndef SNE
-    fyld *= mix(fyldRet(n) * skyggeLoeft(lys * sk), 1.0, tilKlode);
+    fyld *= mix(fyldRet(nF) * skyggeLoeft(lys * sk), 1.0, tilKlode);
     #endif
     float omkring = jord * uOmkring * (1.0 - dot(n, nKlode)) * ao + fyld;
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08 * mix(0.6, 1.0, ao);
