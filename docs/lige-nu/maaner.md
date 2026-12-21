@@ -9,16 +9,17 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**17. december 2026: L5, eftersyn og ydelse** (Opus xhigh i stedet for Fable, tre PR'er: #716, #717 og PR 3; drejebogens afsnit 16).
-- **Målepakken (#716):** `tests/vaerktoejer/maane-tid.mjs` og kontakter i måleren ("Detaljerne tæt på", "Skygger", "Jupiter/Saturn på himlen", "Blokke i 3D", "Fontæner og sne", "Spejling af kysten", [kode/maaner-staa-test.md](../kode/maaner-staa-test.md)). Testbrowseren: dyrest er spejlingen ved Titans sø (Normal, 46 %) og detaljerne tæt på Europa (30-37 %, nok overvurderet). Ingen kvalitet er ændret før jeres måling.
-- **Eftersynet (#717,** `maane-eftersyn.mjs`): højre panel foldet første gang på telefon på langs (scenen 593 i stedet for 329 px), navnene inden for scenen og banetegningens knap med kant og 44 px. Wow-runde 2: Europas rygge i mellemafstanden strakt ud (før lys i en pool). Wow ved alle tre ankomster.
-- **Faktatjekket (PR 3):** alle tekster mod afsnit 15: to rettet (havet "måske dobbelt så meget vand", Solens fart "i en af vores timer"). Hele testsamlingen: alle 86 bestod (38,5 min).
-- Før det: Europas skygger (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
+**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, [prompten](../prompt-europa-skygger.md), plan A valgt af orkestratoren, kan ændres af jer). **Venter på jeres øjne.**
+- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte slet ikke en kastet skygge, men skråninger, der vender væk fra Solen.
+- **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, sprækkerne roligere (kl. 7 og ved skyggegrænsen), og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
+- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)).
+- **Pris (testbrowseren):** ingen målbar forskel. Enceladus og Titan er uændrede (shaderne sammenlignet). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
+- Før det: L5, eftersyn og ydelse (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 ## Næste
 - **Jeres målinger:** "Stå på månerne, målepakken til Tab A11 og Iris Xe" og "Europas skygger" i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, linjen "øjnene og prøven"). Det er jeres, ikke en session.
 - **Åbent punkt: den takkede kant langs bakkens store skygge på Enceladus** (landskabets skygge). Mulige rettelser (jeres go, Opus høj): en blødere aflæsning i lag 0 eller fine detaljer på højden tæt på. Jeres måling afgør det.
-- **Ikke rettet i L5 (vurderet):** kloden blød 600-100 km under Europas landing (ca. 1 s, kræver et detaljekort fra Galileos regionale mosaik), blokkenes skygger som sorte klatter set fra 100-200 m (Europas skygger er godkendt), og L3/L4-punkterne (søjlerne, sneen, Titans skråning og vægge, jeres "ok"). Det fælles i Solsystemet (knapperne i toplinjen, tidsknappen på telefonen, begge paneler på tablet og emoji i bjælken) står i [Småting](smaating.md).
+- **Ikke rettet i L5 (vurderet):** kloden blød 600-100 km under Europas landing (ca. 1 s, kræver et detaljekort fra Galileos regionale mosaik), og L3/L4-punkterne (søjlerne, sneen, Titans skråning og vægge, jeres "ok"). Det fælles i Solsystemet (knapperne i toplinjen, tidsknappen på telefonen, begge paneler på tablet og emoji i bjælken) står i [Småting](smaating.md).
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 
 ## Spørgsmål til jer
