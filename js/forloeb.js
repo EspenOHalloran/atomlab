@@ -17,6 +17,9 @@
 // Et svar står altid under sit spørgsmål (stilguiden B20, jeres pc-prøve 4. december 2026: "Nej." stod alene i Batteriet):
 // Når mere står fremme, står mereSpørg med pæren forrest i samme afsnit (.fl-mere-hoved), og gættets svar har gættet
 // foran ("Dit gæt: Den tager ledningen. Ja, …").
+// link (valgfri, 21. december 2026): { tekst: 'Se lysuret ›', gaa: 'kosmos:tidhvorfor:lysur' }: en knap i rækken, når mere står
+// fremme, til et fænomen på en anden skærm (skærm:id:sted). Klodsen husker trinet, og fænomenet viser "‹ Tilbage til turen"
+// (forløbRetur, tilbageTilTuren og glemRetur), som åbner turen igen ved trinets Så.
 // fokus (valgfri, F3): et navn på det, trinet handler om (fx 'ske'). Delen giver navnet en plads og en størrelse i
 // fokus ({ ske: { mål: [x, y, z], kasse: [b, h] }, hele: {...} } eller en funktion navn => {...} | null), og klodsen
 // kalder fokusPå (js/scene3d.js), når trinet starter, når man går tilbage, og når skærmen får ny størrelse. Et trin uden
@@ -57,7 +60,7 @@ import { centrerVindue, fokusPå, ROLIG, verden } from './scene3d.js';
 import { dæmpPiller, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
-import { åbnForløb } from './gaa.js';
+import { åbnForløb, åbnFænomen } from './gaa.js';
 
 const SÅ_EFTER = 700; // ms efter handlingen, før Så kommer (man skal nå at se det ske)
 const VISER_I = 6000; // ms, "Næste ›" venter på delens visMig, før et nyt tryk går videre uden (hvis den ikke blev færdig)
@@ -115,6 +118,22 @@ export function forløbRørt() {
   tegn();
 }
 
+// Et trins link til et fænomen (link): turen, man kom fra, til man går tilbage (tilbageTilTuren) eller forlader fænomenet
+// (glemRetur i fænomenets stop). genoptag: det trin, startForløb skal åbne turen ved.
+let retur = null; // { del, id, nr }
+let genoptag = null; // { id, nr }
+export const forløbRetur = () => retur;
+export function glemRetur() {
+  retur = null;
+}
+export function tilbageTilTuren() {
+  if (!retur) return;
+  const { del, id, nr } = retur;
+  retur = null;
+  genoptag = { id, nr };
+  åbnForløb(del, id);
+}
+
 export function startForløb(data, del) {
   if (k) afslut({ stille: true });
   const skærm = document.getElementById(data.del);
@@ -134,7 +153,19 @@ export function startForløb(data, del) {
   // billedet tegnes (ingen løkke i ResizeObserver).
   k.størrelse = new ResizeObserver(() => tilpasIntro());
   k.størrelse.observe(skærm);
-  gåTil(0);
+  const fra = genoptag?.id === data.id ? genoptag.nr : null;
+  genoptag = null;
+  gåTil(fra ?? 0);
+  if (fra != null) genoptagTrin();
+}
+
+// Tilbage fra trinets link: Så og mere står fremme, som da man gik, og delen viser handlingen igen, så scenen passer til Så
+function genoptagTrin() {
+  ryd();
+  k.fase = 'så';
+  k.mereÅben = true;
+  tegn();
+  delTrin().visMig?.();
 }
 
 // Skærmen har fået en ny størrelse (drejet, fuld skærm): Linjen må gerne blive lavere igen, og kameraet ser på trinets
@@ -434,6 +465,11 @@ function klik(h) {
     k.mereÅben = true;
     tegn();
     k.linje.querySelector('.fl-mere')?.focus?.({ preventScroll: true });
+  } else if (b.dataset.nav === 'link') {
+    // Til et fænomen på en anden skærm (delens stop slutter turen uden at huske den som taget eller sprunget over)
+    lyd.klik();
+    retur = { del: k.data.del, id: k.data.id, nr: k.nr };
+    åbnFænomen(...trin().link.gaa.split(':'));
   } else if (b.dataset.nav === 'side') {
     // Kortet "Det så du": side 1 eller 2
     lyd.klik();
@@ -606,10 +642,11 @@ function tegn() {
     }
     // På en lav skærm (og på telefonen, hvis delen har mereBagKnap) står mere bag sit spørgsmål, til man trykker (F2).
     // Ellers, og når man har trykket, står spørgsmålet forrest i afsnittet, så svaret aldrig står uden det.
-    if (t.mere && t.mereSpørg && (LAV_SKÆRM.matches || (del.mereBagKnap && TELEFON.matches)) && !k.mereÅben) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
+    const mereLukket = t.mere && t.mereSpørg && (LAV_SKÆRM.matches || (del.mereBagKnap && TELEFON.matches)) && !k.mereÅben;
+    if (mereLukket) html += `<p class="fl-tekst"><button class="hvorfor fl-mere-spørg" data-nav="mere">${esc(t.mereSpørg)}</button></p>`;
     else if (t.mere) html += `<p class="fl-tekst fl-mere" tabindex="-1" data-ord-kun="${ord}">${t.mereSpørg ? `<b class="fl-mere-hoved">${esc(t.mereSpørg)}</b> ` : ''}${esc(t.mere)}</p>`;
     // Knapperne bliver: Det, man lige har forstået, må man lege videre med (stilguiden B1)
-    række = nøgle() + knapper();
+    række = nøgle() + knapper() + (t.link && !mereLukket ? `<button class="fl-vej fl-link" data-nav="link">${esc(t.link.tekst)}</button>` : '');
   } else if (!data.opsamling) {
     html += `<p class="fl-tekst fl-så" data-ord-kun="">${esc(data.kernesætning)}</p>`;
     if (del.slutTekst) html += `<p class="fl-lille">${esc(del.slutTekst())}</p>`;

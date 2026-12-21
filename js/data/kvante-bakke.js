@@ -134,7 +134,7 @@ export const startFart = () => Math.sqrt(2 * TYNGDE * ENERGI); // så højt kan 
 export const PANEL = {
   kugle: { titel: 'En kugle', tekst: 'Kuglen triller op ad bakken, bliver langsommere og vender, før den når toppen. Den stiplede linje viser, hvor højt den kan nå med sin fart.' },
   proton: { titel: 'En proton', tekst: 'Protonen breder sig som en bølge, ligesom elektronen på bænken. Inde i bakken bliver bølgen hurtigt svagere, men lidt af den når om på den anden side, så der er en lille chance for at finde protonen dér. Det hedder tunneleffekten.' },
-  elektron: { titel: 'En elektron', tekst: 'Elektronen har lige så meget energi som protonen, men den er ca. 1.800 gange lettere. Jo lettere noget er, jo længere rækker bølgen ind i bakken, før den bliver svag.' },
+  elektron: { titel: 'En elektron', tekst: 'Elektronen har lige så meget energi som protonen, men den er ca. 1.800 gange lettere. Jo lettere noget er, jo længere rækker bølgen ind i bakken, før den bliver svag. Gør bakken dobbelt så tyk: De fleste elektroner slipper stadig igennem, men næsten ingen protoner gør.' },
   'kugle-over': { titel: 'Over toppen', tekst: 'Nu er bakken lavere end den stiplede linje. Så har kuglen fart nok til at komme over.' },
   'proton-over': { titel: 'Over toppen', tekst: 'Nu er bakken lavere end den stiplede linje. Så har protonen energi nok til at komme over, ligesom kuglen.' },
   'elektron-over': { titel: 'Over toppen', tekst: 'Nu er bakken lavere end den stiplede linje. Så har elektronen energi nok til at komme over, ligesom kuglen.' },
