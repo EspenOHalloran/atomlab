@@ -41,10 +41,10 @@ export const SIDE = {
     {
       titel: 'Falder der sten fra bæltet ned på Jorden?',
       // Ordene (Meteorit), V: ca. 6 % af de meteoritter, man ser falde, er fra Vesta (NASA)
-      tekst: '<p>Ja. De fleste sten fra rummet, der falder ned på Jorden, er små stumper af asteroider. Ca. 6 % af dem, man ser falde, kommer fra Vesta, en af de største klipper i bæltet.</p>',
+      tekst: '<p>Ja. De fleste sten fra rummet, der falder ned på Jorden, er små stumper af asteroider. Ca. 6 % af dem, man ser falde, kommer fra Vesta, en af de største klipper i bæltet. ' + sted('vesta', 'Flyv til Vesta') + '</p>',
     },
   ],
-  videre: [gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
+  videre: [sted('vesta', 'Vesta'), gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
   nørd: '<p><b>Prikkerne:</b> På en pc er det de ca. 64.000 klareste asteroider i bæltet (på en tablet ca. 20.000). De er alle ca. 2 km brede eller større. Over en million mindre er for svage til at være med.</p>'
     + '<p><b>Den første måne om en asteroide:</b> Rumsonden Galileo fløj forbi asteroiden Ida i 1993 og fandt en lille måne om den. Den hedder Dactyl.</p>'
     + '<p><b>Kuiperbæltet:</b> Langt ude bag Neptun er der et andet bælte, af is og sten. Pluto er en af de største kloder derude. ' + gå('solsystem:pluto', 'Besøg Pluto') + '</p>',
@@ -56,6 +56,13 @@ export const SIDE = {
 const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så langt imellem som i den tætteste del af bæltet (regnet ud fra NASA\'s skøn på 1,1-1,9 millioner klipper over 1 km). Kun de største klipper, prikkerne langt væk, har deres rigtige baner her. Formen på klippen er gættet.</p>'
   + '<p><b>Prikkerne</b> er tegnet langt større, end klipperne er, så du kan se dem. Jo tættere du kommer, jo mindre bliver de tegnet, til klippen til sidst har sin rigtige størrelse. "Som øjet ser" viser kun det, der er lyst nok til, at øjet kan se det.</p>'
   + '<p><b>Tiden</b> står stille, og klippen drejer meget hurtigere, end den ville.</p>';
+
+// Vesta og stederne på den (A3b). Tallene står i docs/fakta-asteroidebaeltet.md, afsnit 3, 4 og 11 (V, D og F).
+const KORTET = '<p><b>Kortet</b> er lavet af Dawns billeder og målinger af højderne, og bjergene er ikke gjort højere. Skyggerne i billederne er regnet væk, og programmet lægger selv lys og skygge ud fra højderne. Kortet er i gråtoner, og den svagt brune tone er vores.</p>';
+const ÆRLIGT_VESTA = KORTET
+  + '<p><b>Nordpolen</b> lå i mørke, da Dawn kom. Derfor er farven dér gættet, og højderne tættest på polen er glattet ud.</p>'
+  + '<p><b>Tiden:</b> Vesta drejer én gang på 5,3 timer, men her på ca. 30 sekunder. På vej herud er Dawn tegnet som et lys, for den er alt for lille til at kunne ses.</p>';
+const ÆRLIGT_STED = KORTET + '<p><b>Solen:</b> Kloden er drejet, så Solen står lavt over stedet, og tiden står stille. Så kan man se formerne på skyggerne.</p>';
 
 export const SIDER = {
   inde: {
@@ -128,6 +135,124 @@ export const SIDER = {
     ærligt: ÆRLIGT,
   },
 };
+
+// Vesta (A3b)
+Object.assign(SIDER, {
+  vesta: {
+    tal: [['Bredde', 'ca. 525 km'], ['Afstand til Solen', '2,4 gange Jordens']], // V2, V5
+    // V3, V10, V12
+    kort: 'Vesta er den næsttungeste klippe i asteroidebæltet. Den er skæv, fordi to kæmpe slag har slået et stort stykke af den ved sydpolen. Nogle af stumperne er faldet ned på Jorden.',
+    emner: [
+      {
+        titel: 'Hvordan ved vi, at der er stykker af Vesta på Jorden?',
+        // V10 (NASA 2012), F1 (McCord m.fl. 1970: båndet ved 0,9 µm er infrarødt)
+        tekst: '<p>Sten er lavet af mineraler (små krystaller), og hvert mineral sluger bestemte farver af lyset, også farver, vi ikke kan se. I 1970 opdagede astronomer, at Vestas lys mangler de samme farver som en bestemt slags meteoritter (sten fra rummet, der er faldet ned).</p>'
+          + '<p>Rumsonden Dawn målte det tæt på i 2011 og 2012, og det passede. Ca. 6 % af de meteoritter, man ser falde, kommer fra Vesta.</p>',
+      },
+      {
+        titel: 'Hvorfor er Ceres rund, og Vesta ikke?',
+        // Wikipedia "4 Vesta" (28 % af Ceres' masse), F2 (Fu m.fl. 2014)
+        tekst: '<p>Jo tungere en klode er, jo hårdere trækker den i sig selv, og det gør den rund. Ceres er tung nok til at være næsten rund. Vesta vejer kun lidt over en fjerdedel så meget.</p>'
+          + '<p>Vesta var nok rundere, da den var ung og varm. Men da de to store slag ramte, var den blevet kold og hård, og så kunne den ikke blive rund igen.</p>',
+      },
+      {
+        titel: 'Hvorfor er der furer om ækvator?',
+        // V13
+        tekst: '<p>Den største fure er ca. 465 km lang og op til 22 km bred. Furerne er nok sprækker fra det store slag ved sydpolen: Det rystede hele Vesta. Forskerne er ikke helt enige om, hvordan det skete.</p>',
+      },
+      {
+        titel: 'Er der jern inde i Vesta?',
+        // V11, F3 (Russell m.fl. 2012: ca. 220 km på tværs. Park m.fl. 2025: lille eller ingen kerne)
+        tekst: '<p>Måske, men ikke så meget, som man troede. Dawn målte Vestas tyngde, og i 2012 regnede forskerne ud, at der er en kerne af jern på ca. 220 km på tværs. I 2025 blev målingerne regnet igennem igen, og nu tyder de på, at kernen er meget mindre eller slet ikke er der.</p>',
+      },
+    ],
+    videre: [sted('rheasilvia', 'Rheasilvia'), sted('toppen', 'Toppen'), sted('snemanden', 'Snemanden'), sted('asteroider', 'Hele bæltet')],
+    // D1-D4, D9, V1, V4
+    nørd: '<p><b>Dawn</b> blev sendt op i 2007, fløj forbi Mars i 2009 og kredsede om Vesta fra juli 2011 til september 2012. Så fløj den videre til Ceres. Motoren sendte ioner (elektrisk ladede atomer) af gassen xenon ud bagud. Den skubbede så svagt, at det tog ca. fire døgn at øge farten med 100 km/t, men den kunne køre i årevis. ' + handling('🛰️ Se Dawns vej igen') + '</p>'
+      + '<p><b>Fundet:</b> Den tyske astronom Heinrich Olbers opdagede Vesta 29. marts 1807. Den er den klareste asteroide på himlen og kan nogle gange lige ses uden kikkert, hvis der er helt mørkt.</p>',
+    ærligt: ÆRLIGT_VESTA,
+  },
+  rheasilvia: {
+    tal: [['Bredde', 'ca. 500 km'], ['Alder', 'ca. 1 milliard år']], // V6, V8
+    // V6, V7, V12
+    kort: 'Rheasilvia er et krater ved sydpolen, og det er næsten lige så bredt som Vesta selv. Slaget gravede ca. 1 % af Vesta op, og meget af det røg ud i rummet. Midt i krateret står et bjerg på over 20 km.',
+    emner: [
+      {
+        titel: 'Hvor blev stumperne af?',
+        // V12, F4 (vejen gennem 3:1-hullet)
+        tekst: '<p>Mange små asteroider i bæltet er lavet af det samme som Vesta, og de er nok stumper fra slaget. Nogle kom ind i et af hullerne i bæltet, hvor Jupiters træk ændrer deres bane. Derfra kan de ende tæt på Jorden, og små stykker af dem falder ned som meteoritter. ' + sted('hullerne', 'Se hullerne') + '</p>',
+      },
+      {
+        titel: 'Hvordan ved man, hvor gammelt krateret er?',
+        // V8, V9 (NASA 2012)
+        tekst: '<p>Man tæller de små kratere, der er kommet oven i det store siden. Jo flere der er, jo ældre er det. Det giver ca. 1 milliard år, men tallet er usikkert.</p>'
+          + '<p>Under Rheasilvia ligger et ældre krater, Veneneia. Det er ca. 400 km bredt og ca. 2 milliarder år gammelt.</p>',
+      },
+      {
+        titel: 'Hvem opdagede krateret?',
+        // F5 (NASA, 4. september 1997: 78 billeder fra maj 1996)
+        tekst: '<p>Rumteleskopet Hubble tog billeder af Vesta i 1996. På dem kunne astronomerne se, at der manglede et kæmpe stykke ved sydpolen, og at der stod en top midt i hullet. Først i 2011, da Dawn kom, så man det tæt på.</p>',
+      },
+    ],
+    videre: [sted('toppen', 'Toppen'), sted('vesta', 'Hele Vesta')],
+    // Wikipedia "Rheasilvia" og "4 Vesta" (Schenk m.fl. 2012)
+    nørd: '<p><b>Dybden:</b> Krateret er ca. 19 km dybt. Det højeste sted på kanten ligger ca. 31 km over det laveste sted på bunden.</p>'
+      + '<p><b>Navnet:</b> Rhea Silvia var i de romerske sagn mor til Romulus og Remus, der grundlagde Rom. Hun var præstinde for gudinden Vesta. Mange af Vestas kratere har navne efter Vestas præstinder.</p>',
+    ærligt: ÆRLIGT_STED,
+  },
+  toppen: {
+    tal: [['Højde', 'over 20 km'], ['Skyggen her', 'over 100 km lang']], // V7, F6 (regnet)
+    kort: 'Bjerget midt i Rheasilvia er over 20 km højt, mere end dobbelt så højt som Mount Everest. Det er et af de højeste bjerge i Solsystemet. Solen står lavt, så bjerget kaster en skygge på over 100 km.',
+    emner: [
+      {
+        titel: 'Hvordan kom der et bjerg midt i krateret?',
+        // Centraltoppe (NASA's og USGS' almindelige forklaring), Schenk m.fl. 2012
+        tekst: '<p>Et stort slag presser jorden så hårdt, at den kortvarigt opfører sig næsten som en væske. Bunden bliver trykket ned og fjedrer op igen, og midten stivner som et bjerg. Det samme ses i mange store kratere på Månen.</p>',
+      },
+      {
+        titel: 'Hvorfor kan bjerget blive så højt?',
+        // Regnet (F7): g = GM/r² = 0,31 m/s² ved r = 237,6 km. Et hop på 40 cm på Jorden: v = 2,8 m/s giver 13 m og 18 s
+        tekst: '<p>Vesta er lille, så tyngden er svag: Alt vejer kun ca. en tredivtedel af, hvad det vejer på Jorden. Derfor kan stenen bære et meget højere bjerg uden at synke sammen.</p>'
+          + '<p>Hoppede du lige så hårdt fra, som når du hopper 40 cm op på Jorden, ville du komme over 10 meter op og svæve i næsten 20 sekunder.</p>',
+      },
+      {
+        titel: 'Er skyggen rigtig?',
+        // F6: 13° over jorden (BLIKKE i klode.js), højdekortet og prøven i Python
+        tekst: '<p>Den er regnet af programmet. Fra hvert sted på jorden går en stråle mod Solen, og rammer den bjerget, er der skygge. Højderne er dem, Dawn målte, og Solen står 13° over jorden, som den kan gøre her på en rigtig dag.</p>',
+      },
+    ],
+    videre: [sted('rheasilvia', 'Hele Rheasilvia'), sted('snemanden', 'Snemanden'), sted('vesta', 'Hele Vesta')],
+    // Wikipedia "Rheasilvia" og "4 Vesta" (foden 180-200 km), V7. Olympus Mons 21,9 km over Mars' nulpunkt (js/data/sider/mars.js)
+    nørd: '<p><b>Ikke stejlt:</b> Bjergets fod er næsten 200 km bred, så siderne er ikke så stejle, som de ser ud i den lave sol.</p>'
+      + '<p><b>Det højeste?</b> Målingerne siger 20-25 km fra foden, alt efter hvor man måler fra. Vulkanen Olympus Mons på Mars er ca. lige så høj, så man kan ikke sige sikkert, hvem der vinder. ' + gå('solsystem:mars:olympus', 'Se Olympus Mons') + '</p>',
+    ærligt: ÆRLIGT_STED,
+  },
+  snemanden: {
+    tal: [['Marcia, nederst', 'ca. 68 km'], ['Minucia, hovedet', 'ca. 23 km']], // V14
+    kort: 'Tre kratere i række ligner en snemand: Marcia nederst, Calpurnia i midten og Minucia som hoved. De kom ikke på én gang. Minucia er ældst, og Marcia er yngst.', // F8
+    emner: [
+      {
+        titel: 'Hvordan kan man se, hvem der kom først?',
+        // F8 (Williams m.fl. 2014: bunden ca. 40-60 mio. år, det udslyngede ca. 120-390 mio. år)
+        tekst: '<p>Marcia har den skarpeste kant, og jord fra Marcia ligger oven på Calpurnia. Derfor kom Marcia til sidst. Minucia er mest slidt og er den ældste.</p>'
+          + '<p>Marcia er nok mellem 40 og 400 millioner år gammel. Det er ungt for så stort et krater.</p>',
+      },
+      {
+        titel: 'Er der is i snemanden?',
+        // F9 (Denevi m.fl. 2012, NASA PIA16182)
+        tekst: '<p>Nej, den er af sten. Men i bunden af Marcia er der grupper af små huller, og de er måske lavet af vand: Slaget varmede stenen op, og vand, der var bundet i den, blev til damp og slap ud.</p>',
+      },
+      {
+        titel: 'Er det kun her, den står op?',
+        // Marcia ligger mod sydvest og Minucia mod nordøst (IAU's navneliste). Kameraet står i vestsydvest (BLIKKE i klode.js)
+        tekst: '<p>Ja, næsten. I rummet er der ikke noget op og ned. Vi har stillet kameraet mod sydvest, så Marcia er nederst og hovedet øverst. Træk i billedet, så lægger snemanden sig ned eller står på hovedet.</p>',
+      },
+    ],
+    videre: [sted('vesta', 'Hele Vesta'), sted('rheasilvia', 'Rheasilvia')],
+    nørd: '<p><b>Navnene:</b> Marcia, Calpurnia og Minucia var præstinder for gudinden Vesta i det gamle Rom. "Snemanden" er det navn, forskerne på Dawn gav de tre kratere, da de så dem første gang.</p>',
+    ærligt: ÆRLIGT_STED,
+  },
+});
 
 // Det, scenen skriver
 export const TEKST = {
