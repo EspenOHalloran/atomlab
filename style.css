@@ -3770,8 +3770,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 /* Dykket ind i bæltet (js/asteroider/dyk.js, A2): tælleren øverst i midten, mærket for den næste klippe og den gule ring */
 #solsystem .ab-afstand { position: absolute; left: 0; top: 0; z-index: 2; padding: 6px 14px; border-radius: 12px; background: rgba(8, 12, 28, 0.8); border: 1px solid var(--panel-kant); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; pointer-events: none; will-change: transform; }
 #solsystem .ab-afstand { --lt-bredde: 15.8em; } /* målt: "Nærmeste klippe:" 8,52 em og det længste tal "999,9 mio. km" 6,91 em ved 16 px fed */
-/* Skiltene ved stederne på en klode (A3b): mørk bund, for jorden bagved er lys */
-#solsystem .ob-navn.ab-sted .ob-tekst { padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); color: #fff; }
+#solsystem .ob-navn.ab-sted .ob-tekst { padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); color: #fff; } /* Skiltene ved stederne på en klode (A3b): mørk bund, for jorden bagved er lys */
 #solsystem .ob-navn.ab-sted.over .ob-tekst { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); }
 #solsystem .ob-navn.ab-sted.under .ob-tekst { position: absolute; left: 0; top: 14px; transform: translateX(-50%); }
 #solsystem .ab-tid.ved-klode { width: 340px; }

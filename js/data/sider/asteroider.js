@@ -168,7 +168,7 @@ Object.assign(SIDER, {
     ],
     videre: [sted('rheasilvia', 'Rheasilvia'), sted('toppen', 'Toppen'), sted('snemanden', 'Snemanden'), sted('asteroider', 'Hele bæltet')],
     // D1-D4, D9, V1, V4
-    nørd: '<p><b>Dawn</b> blev sendt op i 2007, fløj forbi Mars i 2009 og kredsede om Vesta fra juli 2011 til september 2012. Så fløj den videre til Ceres. Motoren sendte ioner (elektrisk ladede atomer) af gassen xenon ud bagud. Den skubbede så svagt, at det tog ca. fire døgn at øge farten med 100 km/t, men den kunne køre i årevis. ' + handling('🛰️ Se Dawns vej igen') + '</p>'
+    nørd: '<p><b>Dawn</b> blev sendt op i 2007, fløj forbi Mars i 2009 og kredsede om Vesta fra juli 2011 til september 2012. Så fløj den videre til Ceres. Motoren skød ioner (elektrisk ladede atomer) af gassen xenon bagud. Den skubbede så svagt, at det tog ca. fire døgn at øge farten med 100 km/t, men den kunne køre i årevis. ' + handling('🛰️ Se Dawns vej igen') + '</p>'
       + '<p><b>Fundet:</b> Den tyske astronom Heinrich Olbers opdagede Vesta 29. marts 1807. Den er den klareste asteroide på himlen og kan nogle gange lige ses uden kikkert, hvis der er helt mørkt.</p>',
     ærligt: ÆRLIGT_VESTA,
   },
@@ -235,7 +235,7 @@ Object.assign(SIDER, {
         titel: 'Hvordan kan man se, hvem der kom først?',
         // F8 (Williams m.fl. 2014: bunden ca. 40-60 mio. år, det udslyngede ca. 120-390 mio. år)
         tekst: '<p>Marcia har den skarpeste kant, og jord fra Marcia ligger oven på Calpurnia. Derfor kom Marcia til sidst. Minucia er mest slidt og er den ældste.</p>'
-          + '<p>Marcia er nok mellem 40 og 400 millioner år gammel. Det er ungt for så stort et krater.</p>',
+          + '<p>Marcia er nok mellem 40 og 400 millioner år gammel og er det yngste af de store kratere på Vesta.</p>',
       },
       {
         titel: 'Er der is i snemanden?',
@@ -243,9 +243,9 @@ Object.assign(SIDER, {
         tekst: '<p>Nej, den er af sten. Men i bunden af Marcia er der grupper af små huller, og de er måske lavet af vand: Slaget varmede stenen op, og vand, der var bundet i den, blev til damp og slap ud.</p>',
       },
       {
-        titel: 'Er det kun her, den står op?',
+        titel: 'Hvorfor står snemanden op her?',
         // Marcia ligger mod sydvest og Minucia mod nordøst (IAU's navneliste). Kameraet står i vestsydvest (BLIKKE i klode.js)
-        tekst: '<p>Ja, næsten. I rummet er der ikke noget op og ned. Vi har stillet kameraet mod sydvest, så Marcia er nederst og hovedet øverst. Træk i billedet, så lægger snemanden sig ned eller står på hovedet.</p>',
+        tekst: '<p>I rummet er der ikke noget op og ned. Vi har stillet kameraet mod sydvest, så Marcia er nederst og hovedet øverst. Træk i billedet, så lægger snemanden sig ned eller står på hovedet.</p>',
       },
     ],
     videre: [sted('vesta', 'Hele Vesta'), sted('rheasilvia', 'Rheasilvia')],

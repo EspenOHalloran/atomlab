@@ -20,10 +20,18 @@
 - **`js/solsystem/klippeskygge.js`** (`lavKlippeskygge`, valgfrit i `klippeplanet.js` med `skygge: { grov, skarp, skridt, fyld }` og `#ifdef SKYGGE`): kort over sol (1) og skygge (0), der ligger på kloden som højdekortet, så kanterne ikke blinker. Fra hvert punkt går en stråle mod Solen hen over højdekortet (32-48 skridt, så lange som afstanden til jorden tillader), og klodens krumning er med, så grænsen mellem dag og nat kommer herfra. Et kort til hele kloden og et til hvert lokalt net, der er tændt.
   - **Grove kort hvert billede, mens kloden drejer** (pc 1024 × 512 og 512², tablet 512 × 256 og 256²). **Står Solen stille** (ved et sted eller i pause), regnes de skarpe i strimler (pc 2048 × 1024 og 1536², tablet 1024 × 512 og 1024², 8 billeder pr. kort) og blandes ind over 20 billeder (`glid`).
   - *Prisen i testbrowserens software-grafik, 1280 × 800:* 165 ms for de grove kort mod 228 ms for hele scenen (med 2048 × 1024 hvert billede var det 940 ms). Ikke målt på et rigtigt grafikkort endnu.
-  - `regnSkygge(renderer, sol)` kaldes hvert billede fra `klode.js`, hvor `sol` er i klodens egne retninger. `fyld` (0,4) er lyset fra den solbeskinnede jord i skyggerne, mest på skrå sider.
+  - `regnSkygge(renderer, sol)` kaldes hvert billede fra `klode.js`, hvor `sol` er i klodens egne retninger. `fyld` (0,6 på Vesta) er lyset fra den solbeskinnede jord i skyggerne, mest på skrå sider.
 - **Hældningen** deles med 1 + h, når `skygge` er på (Vestas højder er ±15 % af radius).
 - **Nettet over sydpolen:** `lokalt({ pol: -35 })` (negativ bredde, `POLSYD` i shaderen, trekanterne vendes, `højde()` spejler y). `VALG.vesta.net` siger, hvilke net der er. Snemandens er kun tændt ved Snemanden, og sydpolens ikke dér.
 - **`BLIKKE`:** `ned` (så mange km under stedet ser kameraet, så bjerget står højere i billedet) og `morgen` (Solen i øst). Snemanden ses fra vestsydvest, så den står op med Marcia nederst og Minucia som hoved.
 - **Toppen** ligger 237,6 km fra midten i kortet. Dens skygge når over 100 km (regnet for sig i Python fra højdekortet, og testen passer med det).
 - **Merkur, Pluto, Mars og Venus er uændrede:** `tests/vaerktoejer/klippeplanet-pixel.mjs` giver de samme syv billeder på `main` og grenen, pixel for pixel. Blikkene prøves med `tests/vaerktoejer/asteroider-blik.mjs`.
 - Testadgang (`klode`): `skygger()` (antal regnede kort, `glid` og de tændte net), `regn(grader, skarp)`, `iSol(sted, km)` (km væk fra Solen), `radius(sted)` og `blik(sted, {…})`.
+
+## Teksterne, skiltene og navnene (A3b, del 3, 21. december 2026)
+- **Siderne** `vesta`, `rheasilvia`, `toppen` og `snemanden` står i `SIDER` i `js/data/sider/asteroider.js` (kilderne i [fakta-asteroidebaeltet-vesta.md](../fakta-asteroidebaeltet-vesta.md)). `KORTET` er den fælles del af "Ærligt talt". Man kan komme til Vesta fra bæltets side og fra Mars og Jupiter (`gå('solsystem:asteroider:vesta')`).
+- **Skiltene** på kloden har klassen `ab-sted` (mørk bund, for jorden bagved er lys) og `over` eller `under`, når de skal stå over eller under ringen (Rheasilvia og Toppen ligger tæt, og på telefonen er der ikke plads til siden).
+- **Datoboksen** (`ab-tid`) får `ved-klode` (smallere, fordi datoen står stille) og `ved-sted` (skjult på telefonen, ellers dækker den stedet). **Dawns skilt** (`ab-dawn`) har en fast bredde efter "september 2007".
+- **`skjuler(au)`** i `klode.js`: om et punkt langt væk er bag kloden. Strålen fra kameraet følges i 24 skridt mod højdetabellen (kloden er skæv, så en kugle er ikke nok). Bruges til navnene Solen, Mars og Jupiter.
+- **Shaderne** laves i `byg`, når flyvningen starter (`lavShadereFørst` og `shadereFørst` i `klippeskygge.js`), ca. 6-10 s før kloden ses, og kun hvis browseren kan gøre det i baggrunden. Det er ikke målt på et rigtigt grafikkort.
+- `fyld` er hævet fra 0,4 til 0,6, så de store skygger er mørke, men ikke sorte.

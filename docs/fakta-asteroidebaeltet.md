@@ -173,3 +173,6 @@
 | "Ingen kender banerne for de små klipper" | **Fjernet:** JPL kender ca. 1,5 mio. baner i bæltet, også mange over 1 km. Det rigtige er, at vi kun tegner de ca. 64.000 klareste med deres baner, og at klipperne tæt på er vores | B5 |
 | Klippen drejer meget hurtigere, end den ville | OK: I spillet en omgang på 1-2,5 minutter. Klipper over ca. 200 m drejer næsten aldrig hurtigere end ca. 2,2 timer | Pravec og Harris (2000), "spin barrier" (kun som grænse, ikke i teksten) |
 | Pioneer 10 var den første, der fløj gennem bæltet (1972) | OK | B7 |
+
+## 11. Faktatjek af A3b's tekster (21. december 2026)
+Står i [fakta-asteroidebaeltet-vesta.md](fakta-asteroidebaeltet-vesta.md) (F1-F9). **V11 er forældet:** Vestas jernkerne er meget mindre end ca. 220 km på tværs, eller der er ingen (Park m.fl. 2025). Brug F3 i A4's tekster.
