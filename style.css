@@ -3770,6 +3770,14 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 /* Dykket ind i bæltet (js/asteroider/dyk.js, A2): tælleren øverst i midten, mærket for den næste klippe og den gule ring */
 #solsystem .ab-afstand { position: absolute; left: 0; top: 0; z-index: 2; padding: 6px 14px; border-radius: 12px; background: rgba(8, 12, 28, 0.8); border: 1px solid var(--panel-kant); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; pointer-events: none; will-change: transform; }
 #solsystem .ab-afstand { --lt-bredde: 15.8em; } /* målt: "Nærmeste klippe:" 8,52 em og det længste tal "999,9 mio. km" 6,91 em ved 16 px fed */
+/* Skiltene ved stederne på en klode (A3b): mørk bund, for jorden bagved er lys */
+#solsystem .ob-navn.ab-sted .ob-tekst { padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); color: #fff; }
+#solsystem .ob-navn.ab-sted.over .ob-tekst { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); }
+#solsystem .ob-navn.ab-sted.under .ob-tekst { position: absolute; left: 0; top: 14px; transform: translateX(-50%); }
+#solsystem .ab-tid.ved-klode { width: 340px; }
+#solsystem .ab-tid.ved-klode .ab-maaned { width: auto; min-width: 0; }
+@media (max-width: 560px), (max-height: 500px) { #solsystem .ab-tid.ved-klode { width: auto; } #solsystem .ab-tid.ved-sted { display: none; } }
+#solsystem .ab-dawn { display: flex; justify-content: space-between; box-sizing: content-box; width: 11.4em; } /* fast bredde: "Dawn:" til venstre og måneden til højre (målt: det længste er "september 2008") */
 #solsystem .ab-afstand[hidden], #solsystem .ab-dyk[hidden], #solsystem .ab-naeste[hidden] { display: none; }
 #solsystem .ab-naeste { z-index: 2; color: rgba(235, 240, 255, 0.95); font-size: 14px; }
 #solsystem .ab-naeste .ob-ring { border-color: rgba(200, 220, 255, 0.85); border-style: dashed; }

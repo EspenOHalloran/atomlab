@@ -17,6 +17,7 @@ import { glød } from '../kosmos/faelles.js';
 import { hent } from '../solsystem/hent.js';
 import { frigivBilleder } from '../hentning.js';
 import { lavKlippeplanet } from '../solsystem/klippeplanet.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 import { tilProgram } from '../data/planeter.js';
 import { AU_KM } from '../data/asteroider/klipper.js';
 import { kendtPlads, dagFraEpoke } from '../data/asteroider/baner.js';
@@ -41,6 +42,7 @@ const VALG = {
 const SKYGGE = TEST_HURTIG ? { grov: { hele: [256, 128], lokal: 128 }, skarp: { hele: [512, 256], lokal: 256 }, skridt: 32 }
   : LAV_KVALITET ? { grov: { hele: [512, 256], lokal: 256 }, skarp: { hele: [1024, 512], lokal: 1024 }, skridt: 32 }
     : { grov: { hele: [1024, 512], lokal: 512 }, skarp: { hele: [2048, 1024], lokal: 1536 }, skridt: 48 };
+SKYGGE.fyld = 0.6; // lyset fra jorden omkring i skyggerne (Vesta er lys), så de er mørke, men ikke kulsorte
 const NET = TEST_HURTIG ? 64 : LAV_KVALITET ? 160 : 320;
 // Stederne: kameraets afstand (km) og højde over jorden (grader), Solens højde og kameraets retning i forhold til Solen.
 // ned: så mange km under stedet ser kameraet. morgen: Solen i øst (ellers i vest). Snemanden ses fra vestsydvest, så den står
@@ -125,6 +127,10 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       solB: Math.asin(S.dot(akse)), solL: Math.atan2(S.dot(øst), S.dot(nul)) / GRAD,
     };
     fase = 0;
+    // Shaderne laves nu, mens datoen spoler tilbage, og ikke når kloden først ses på vej ned (kun hvis det kan ske i baggrunden)
+    const aktiv = () => k?.klode === klode;
+    lavShadereFørst(hæld, aktiv, { hovedtråd: false, alle: true });
+    klode.skygger.shadereFørst(aktiv);
     const str = LAV_KVALITET || TEST_HURTIG ? '2k' : '4k';
     const min = id;
     hent(`asteroider/${id}-kort-${str}.jpg`, (t) => { if (id === min) { klode.sætKort(t); hent2.kort = true; } }, { farve: false, kanaler: 1, anisotropi: 8, ejer: EJER });
@@ -161,6 +167,26 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   const målKm = (id2, ud) => { const l = punktKm(STEDER[id2], ud).length(); return ud.multiplyScalar(1 - (BLIKKE[id2].ned ?? 0) / l); };
 
   // Besøget (dyk.js): grænserne for zoom (AU), kameraet over jorden og punktet, det ser på
+  // Er et punkt langt væk (AU, fx Jupiter) skjult bag kloden? Strålen fra kameraet følges ind over kloden, og højden tjekkes
+  // i 24 skridt (kloden er skæv, og ved Toppen står kameraet lavt, så en kugle er ikke nok)
+  const STØRST = 1.16; // radier: højere når jorden ikke
+  function skjuler(au) {
+    if (!id || !rod.visible) return false;
+    const r = KLODER[id].radius, fra = dyk.kamAU(h), mod = h2.copy(au).sub(fra).normalize();
+    fra.sub(k.V).multiplyScalar(AU_KM / r);
+    q3.copy(sætDrejning()).invert();
+    fra.applyQuaternion(q3); mod.applyQuaternion(q3);
+    const b = fra.dot(mod), d = b * b - fra.lengthSq() + STØRST * STØRST;
+    if (d < 0) return false;
+    const t0 = Math.max(0, -b - Math.sqrt(d)), t1 = -b + Math.sqrt(d);
+    if (t1 <= 0) return false;
+    for (let i = 1; i <= 24; i++) {
+      p3.copy(fra).addScaledVector(mod, t0 + ((t1 - t0) * i) / 24);
+      if (p3.length() < k.klode.overflade(p3, false)) return true;
+    }
+    return false;
+  }
+
   const besøg = {
     grænser: () => (sted ? [14 / AU_KM, 1500 / AU_KM] : [330 * KLODER[id].radius / 255 / AU_KM, 4500 / AU_KM]),
     hold(p) {
@@ -318,7 +344,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   }
 
   return {
-    gåTil, opdater, ryd,
+    gåTil, opdater, ryd, skjuler,
     get id() { return id; },
     get sted() { return sted; },
     get påVej() { return påVej; },

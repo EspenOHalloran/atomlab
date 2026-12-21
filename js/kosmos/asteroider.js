@@ -222,7 +222,7 @@ export default {
       jorden: mærke(TEKST.navne.jorden, 'med-ring'), vesta: mærke(TEKST.navne.vesta, 'med-ring'),
     };
     // Skiltene ved stederne på kloden
-    const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, 'med-ring'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
+    const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, 'med-ring ab-sted'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
     const hulMærke = mærke(TEKST.hul31, 'ab-hul');
     const flyveNavne = ['ceres', 'vesta', 'pallas', 'hygiea'].map((id) => ({ id, e: mærke(KENDTE[id].navn, 'ab-flyver') }));
 
@@ -250,6 +250,10 @@ export default {
         datoRest.textContent = måned ? ` · ${rest}` : rest;
       }
       const note = !inde || kloder.påVej ? TEKST.note : kloder.id ? (kloder.sted ? TEKST.noteSted : TEKST.noteKlode) : dyk.øje > 0.5 ? TEKST.noteØje : TEKST.noteInde;
+      // Ved en klode står datoen stille, så boksen kan være smallere (og ved et sted er den væk på telefonen)
+      const fremme = Boolean(kloder.id) && !kloder.påVej && dyk.tilstand !== 'op';
+      tidLag.classList.toggle('ved-klode', fremme);
+      tidLag.classList.toggle('ved-sted', fremme && Boolean(kloder.sted));
       if (note !== noteVist) { noteVist = note; noteLinje.textContent = note; }
     };
 
@@ -352,6 +356,7 @@ export default {
     });
     // Vesta (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden og stederne
     const kloder = lavKloder({ verden, system, gruppe, vindue, tekst: TEKST, dyk, passer: (au) => afstandForBoks(au, au * 0.95) });
+    const bagKloden = (p) => Boolean(kloder.id) && kloder.skjuler(p); // (navnene på det, der er bag kloden, skjules)
     let datoFør = start; // programmets dato, før man fløj til kloden (den kommer tilbage på vejen ud)
     // Solen, Mars og Jupiter i scenen: pladsen (AU) med dyk.tilVerden (er den for langt væk, lægges den ind på himlen i
     // samme retning) og radius rAU, mindst minPx pixel. r0: kuglens egen radius.
@@ -888,9 +893,9 @@ export default {
       // Navnene
       skærmPunkt(hjælp.set(0, 0, 0), solSkærm);
       const vis = navneTil && !flyvning && !dyk.flyver();
-      sæt(navne.solen, solSkærm, vis && solSkærm.synlig);
-      sæt(navne.mars, mars.skærm, vis && mars.skærm.synlig);
-      sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig);
+      sæt(navne.solen, solSkærm, vis && solSkærm.synlig && !bagKloden(hjælp.set(0, 0, 0)));
+      sæt(navne.mars, mars.skærm, vis && mars.skærm.synlig && !bagKloden(mars.pos));
+      sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig && !bagKloden(jupiter.pos));
       // På Dawns vej: Jorden, Mars og kloden. Ved kloden: skiltene på stedet
       const vejNavne = kloder.påVej && dyk.fremdrift() > 0.08 && dyk.w > 0.05;
       sæt(navne.jorden, jorden?.skærm, vejNavne && jorden.skærm.synlig);
@@ -899,6 +904,8 @@ export default {
       for (const x of stedSkilte) {
         const vis2 = navneTil && kloder.sted && !dyk.flyver() && TEKST.skilteVed[kloder.sted]?.includes(x.id) && kloder.stedAU(x.id, x.au);
         sæt(x.e, vis2 ? skærmPunkt(x.au, x.skærm) : x.skærm, Boolean(vis2) && x.skærm.synlig);
+        // Skiltene ved krateret og bjerget står over ringen, og bjergets under den ved Rheasilvia, så de ikke rammer hinanden
+        if (vis2 && kloder.sted !== 'snemanden') { const under = x.id === 'toppen' && kloder.sted === 'rheasilvia'; x.e.classList.toggle('under', under); x.e.classList.toggle('over', !under); }
       }
       // Bæltets navn: på den side af bæltet, der vender mod kameraet, lidt til siden
       const az = Math.atan2(kamera.position.x - orbit.target.x, kamera.position.z - orbit.target.z) + 0.55;

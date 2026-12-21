@@ -11,6 +11,7 @@
 
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
+import { lavShadereFørst } from './shadere.js';
 
 const VERTEX = /* glsl */ `
   varying vec2 vUv;
@@ -68,6 +69,7 @@ const FRAGMENT = /* glsl */ `
 // De grove kort regnes i hvert billede, mens kloden drejer. Står Solen stille (ved et sted eller i pause), regnes de skarpe
 // i strimler over nogle billeder og blandes ind (glid, 0-1), så kanterne bliver skarpe uden et hop.
 const STRIMLER = 8;
+const plan = new THREE.PlaneGeometry(2, 2), planKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); // (kun til shadereFørst)
 export function lavKlippeskygge(kugle, { grov, skarp, skridt = 48 }) {
   const u = { hoejde: kugle.hoejde, hMin: kugle.hMin, hSpan: kugle.hSpan, overdriv: kugle.overdriv, sol: { value: new THREE.Vector3() }, px: { value: 0 }, boks: { value: new THREE.Vector4() }, polR: { value: 0 } };
   const mat = new THREE.ShaderMaterial({ uniforms: u, defines: { SKRIDT: skridt }, vertexShader: VERTEX, fragmentShader: FRAGMENT, depthTest: false, depthWrite: false });
@@ -124,6 +126,8 @@ export function lavKlippeskygge(kugle, { grov, skarp, skridt = 48 }) {
       }
       renderer.setRenderTarget(før);
     },
+    // Shaderen laves på forhånd (js/solsystem/shadere.js), så det ikke hakker, når kloden først ses
+    shadereFørst(aktiv) { const scene = new THREE.Scene(); scene.add(new THREE.Mesh(plan, mat)); lavShadereFørst(scene, aktiv, { hovedtråd: false, mål: hele.grov, scene, kamera: planKamera }); },
     get regnet() { return regnet; },
     stop() { for (const k of kort) { k.grov.dispose(); k.skarp.dispose(); } mat.dispose(); flade.dispose(); },
   };

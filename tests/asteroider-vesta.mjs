@@ -1,5 +1,8 @@
 // Vesta i Asteroidebæltet (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden, stederne og vejen ud.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
+import { SIDE as MARS } from '../js/data/sider/mars.js';
+import { SIDE as JUPITER } from '../js/data/sider/jupiter.js';
 
 let fejl = 0;
 const tjek = (navn, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn}${ok || info === '' ? '' : ` (${info})`}`); if (!ok) fejl++; };
@@ -15,7 +18,13 @@ async function åbn(valg = {}) {
   await side.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.hentet?.(), null, { timeout: 60000 });
   return { side, f: (kode, a) => side.evaluate(([k, x]) => new Function('t', 's', 'a', `return (${k})(t, s, a)`)(window.atomlabTest.solsystem.fænomen(), window.atomlabTest.solsystem, x), [kode.toString(), a]) };
 }
+// Teksterne: hvert sted har sin egen side, og man kan komme til Vesta fra bæltet, Mars og Jupiter
+const steder = ['vesta', 'rheasilvia', 'toppen', 'snemanden'];
+tjek('hvert sted har to tal, sin egen tekst, 1-4 spørgsmål, "Vil du vide mere?" og "Ærligt talt"', steder.every((x) => SIDER[x]?.tal.length === 2 && SIDER[x].kort !== SIDE.kort && SIDER[x].emner.length >= 1 && SIDER[x].emner.length <= 4 && SIDER[x].nørd && SIDER[x].ærligt), steder.filter((x) => !SIDER[x]).join());
+tjek('"Ærligt talt" ved Vesta siger, at nordpolens farve er gættet, og at skyggerne i billederne er regnet væk', /Nordpolen.*gættet/.test(SIDER.vesta.ærligt) && /regnet væk/.test(SIDER.vesta.ærligt));
+tjek('Vesta kan nås fra bæltet, Mars og Jupiter', SIDE.videre.join().includes('data-sted="vesta"') && [MARS, JUPITER].every((x) => x.videre.join().includes('data-gaa="solsystem:asteroider:vesta"')));
 const { side, f } = await åbn();
+const panel = () => side.evaluate(() => document.querySelector('#solsystem .højre-panel').textContent);
 const billeder = () => side.evaluate(async () => { const { lager } = await import('./js/solsystem/hent.js'); return [...lager.keys()].filter((n) => /^asteroider\/(vesta|ceres)/.test(n)); });
 
 await f((t) => { t.hop(); t.sætDato(Date.UTC(2026, 11, 21)); });
@@ -30,6 +39,8 @@ await side.waitForFunction(() => { const k = window.atomlabTest.solsystem.fænom
 const hele = await f((t) => ({ ...t.klode.tilstand(), til: t.dyk.tilstand(), høj: t.klode.højde(), dato: t.dato(), tæller: t.dyk.tæller(), mærke: t.dyk.mærke(), ring: t.dyk.ring() }));
 tjek('fremme ved hele Vesta i juli 2011, uden klippens tæller og mærke', hele.til === 'inde' && !hele.sted && hele.dato === Date.UTC(2011, 6, 16) && hele.høj > 300 && hele.høj < 4000 && !hele.tæller && !hele.mærke && !hele.ring && !hele.skilt, JSON.stringify(hele));
 
+tjek('panelet ved Vesta viser Vestas tekst og ikke bæltets', await panel().then((x) => x.includes(SIDER.vesta.kort) && !x.includes(SIDE.kort)));
+
 // Stederne: kameraet er aldrig under jorden på vejen, og Solen står lavt, når man er der
 for (const [id, maksSol] of [['toppen', 16], ['snemanden', 28], ['rheasilvia', 21]]) {
   await f((t, s, a) => { t.gå(a); t.dyk.frys(true); }, id);
@@ -43,6 +54,8 @@ for (const [id, maksSol] of [['toppen', 16], ['snemanden', 28], ['rheasilvia', 2
 const netSne = await f((t) => t.klode.skygger().net.join()).catch(() => ''); // (ved Rheasilvia)
 await f((t) => { t.gå('toppen'); t.dyk.hop(); });
 await side.waitForTimeout(300);
+const vedTop = await side.evaluate(() => [...document.querySelectorAll('#solsystem .ob-navn')].filter((e) => !e.hidden).map((e) => e.textContent.trim()));
+tjek('ved Toppen står bjergets skilt og panelets tekst, og Jupiter bag jorden har intet navn', vedTop.includes(TEKST.stedSkilte.toppen) && !vedTop.includes('Jupiter') && (await panel()).includes(SIDER.toppen.kort), vedTop.join());
 const sk = await f((t) => { t.klode.regn(0, true); return { ...t.klode.skygger(), top: t.klode.radius('toppen'), skygge: [50, 80, 100, 120].map((x) => t.klode.iSol('toppen', x)), sol: [-15, -30, -45].map((x) => t.klode.iSol('toppen', x)) }; });
 tjek('Toppen kaster en skygge på over 100 km væk fra Solen, og siden mod Solen er lys (som regnet i Python fra højdekortet)', sk.glid === 1 && sk.skygge.every((x) => x < 0.25) && sk.sol.every((x) => x > 0.9), JSON.stringify(sk));
 tjek('sydpolens net er på, og Toppen har højdekortets højde (237,6 km fra midten)', netSne === 'syd' && sk.net.join() === 'syd' && Math.abs(sk.top - 237.6) < 0.8, JSON.stringify([netSne, sk.net, sk.top]));

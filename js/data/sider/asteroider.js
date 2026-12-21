@@ -298,7 +298,7 @@ export const TEKST = {
   klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer' },
   noteKlode: 'Her drejer den én gang på ca. 30 sekunder',
   noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
-  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km bredt', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: ca. 68 km', calpurnia: 'Calpurnia: ca. 50 km', minucia: 'Minucia: ca. 23 km' },
+  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km' },
   skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'] },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
