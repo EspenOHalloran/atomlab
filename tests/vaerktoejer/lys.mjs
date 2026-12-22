@@ -15,6 +15,9 @@ const SCENER = {
   strontium: { gør: (l) => { l.vælgSalt('barium'); l.spol(5); l.vælgSalt('strontium'); l.spol(2.6); }, s: 0.1 },
   kobber: { gør: (l) => l.vælgSalt('kobber'), s: 6 },
   neon: { gør: (l) => l.vælgKilde('neon'), s: 5 },
+  mørk: { gør: (l) => { l.vælgSalt('natrium'); l.spol(4); l.bagFlammen(); }, s: 7 },
+  solen: { gør: (l) => l.vælgKilde('solen'), s: 6 },
+  'sol-saml': { gør: (l) => { l.vælgKilde('roer'); l.spol(5); l.sammenlign(true); l.vælgKilde('solen'); }, s: 6 },
   saml: { gør: (l) => { l.vælgSalt('natrium'); l.spol(5); l.sammenlign(true); l.vælgKilde('helium'); }, s: 5 },
   lab: { gør: (l) => { for (const x of ['natrium', 'lithium', 'kalium']) { l.vælgSalt(x); l.spol(5); } l.vælgKilde('lampe'); }, s: 5 },
 };
