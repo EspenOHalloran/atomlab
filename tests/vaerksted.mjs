@@ -48,6 +48,8 @@ const hjemEfter = await page.evaluate(() => ({ h: atomlabTest.vaerksted.hjem.sid
 tjek('grundstoffet flyver hjem: et lys flyver fra atomet til He i det lille periodiske system, og feltet og tælleren (0 → 1 af 118) tændes, når det lander',
   hjemFør.h?.nr === 2 && hjemFør.h.mål === 'felt' && hjemFør.h.flyver && hjemFør.luft.includes(2) && hjemFør.lys === 1 && /0 af 118/.test(hjemFør.tæller) && !hjemFør.felt
   && hjemEfter.h.landet && hjemEfter.lys === 0 && /1 af 118/.test(hjemEfter.tæller) && hjemEfter.felt, JSON.stringify({ hjemFør, hjemEfter }));
+// (lampen går ud efter spillets tid, så med få billeder i sekundet lyser den endnu efter de 1,5 s)
+await page.waitForFunction(() => globalThis.lampeMest > 10 && atomlabTest.vaerksted.lampe().styrke === 0, null, { timeout: 20000, polling: 100 }).catch(() => {});
 const lampeEfter = await page.evaluate(() => ({ mest: globalThis.lampeMest, nu: atomlabTest.vaerksted.lampe().styrke }));
 tjek('glimt: lampen findes fra start, lyser på atomet ved et nyt grundstof og går ud igen', lampeFør.n === 1 && lampeFør.styrke === 0 && lampeEfter.mest > 10 && lampeEfter.nu === 0, JSON.stringify({ lampeFør, lampeEfter }));
 let tekst = await info();

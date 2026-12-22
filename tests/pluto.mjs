@@ -6,7 +6,7 @@
 // bagsiden glat), langt ude kigger kameraet på tyngdepunktet (dansen), "Modlys" sætter Solen bag Pluto, Charon i træet,
 // og ingen fejl i konsollen. MP4: teksterne (fire spørgsmål, fem stop under 160 tegn), datoen med Solen over en længde,
 // stederne fra træet med det lokale net og Solen mod nordvest, navnene på kloden (et tryk flyver derhen) og flybyen.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, toBilleder } from './hjaelp.mjs';
 import { PLUTO, TYNGDEPUNKT, underSolen, charonPåHimlen, lysTimer, datoMedSolOver } from '../js/data/pluto.js';
 import { SIDE, SIDER, TUR } from '../js/data/sider/pluto.js';
 const UD = billedmappe('pluto');
@@ -172,8 +172,8 @@ const pæn = (f) => forskel(f.længde, 176) < 60 && f.bredde > 0 && f.sol > 15 &
 const veje = {};
 const ankom = async (navn) => {
   await s.waitForFunction(() => atomlabTest.solsystem.valgt() === 'pluto' && atomlabTest.solsystem.fænomen()?.forside && atomlabTest.solsystem.fænomen().visning() === 'pluto', null, { timeout: 30000, polling: 100 });
-  await s.waitForTimeout(100);
-  // hop, et par billeder og aflæsning, så snart flyvningen er slut
+  // Flyvningen starter i det første billede (så to billeder, ikke en fast ventetid), hop, og aflæsning, så snart den er slut
+  await toBilleder(s);
   await F('hop');
   await flyvFærdig();
   veje[navn] = await F('forside');
