@@ -19,10 +19,10 @@
   <div id="info">Træk for at dreje, rul for at zoome.</div>
   <script type="module">
     import * as THREE from 'three';
-    import { lavVerden, verden, visTåger } from '../../js/scene3d.js';
+    import { lavVerden, verden, solsystemHimmel } from '../../js/scene3d.js';
 
     lavVerden(document.getElementById('laerred'));
-    visTåger(false); // som i Kosmos: sort himmel med stjerner
+    solsystemHimmel(true); // som i Solsystemet: en svag himmel
     const { scene, kamera, styring } = verden;
     styring.autoRotate = false;
     const gruppe = new THREE.Group();

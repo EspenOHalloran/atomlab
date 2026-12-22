@@ -345,7 +345,7 @@ for (const [id, navn, flad, hæld, kort] of [['uranus', 'Uranus', 24973 / 25559,
   await s.waitForFunction((id) => atomlabTest.solsystem.valgt() === id && atomlabTest.solsystem.fænomen()?.hentet(), id, { timeout: 30000, polling: 200 }).catch(() => {});
   const billeder = await F('billeder');
   tjek(`${navn} åbner, og kortet er hentet (1k i tests, i farver)`, (await F('hentet')) && billeder[kort] === 'farver', JSON.stringify(billeder));
-  tjek(`${navn}: sort himmel (ingen tågeskyer)`, !(await fm(() => atomlabTest.solsystem.tåger())));
+  tjek(`${navn}: svag himmel (som i Solsystemet)`, !(await fm(() => atomlabTest.solsystem.tåger())));
   const styr = id === 'uranus' ? ['▶ Start flyby', 'År', 'Modlys', 'Infrarødt (som JWST)', 'Navne'] : ['▶ Start flyby', 'Vindene', 'Modlys', 'Neptun i 1989', 'Voyagers farver (1989)', 'Infrarødt (som JWST)'];
   // "Start flyby" kan stadig hedde "(henter kort …)", hvis kortene ikke er hentet endnu
   const udenHent = (k) => k.map((x) => x.replace(/ \(henter kort …\)$/, ''));

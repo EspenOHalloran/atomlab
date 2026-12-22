@@ -2,7 +2,7 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Solens korona).*
 
-**Senest lavet (22. december 2026): Solens korona, buer og zoom** (3D-reviewets nr. 2, Opus xhigh, status **prøve**, [koden](../kode/solen.md), [før og efter](../review-3d/2-solen-lavet.jpg)). Stråler, der sidder fast på Solen og langsomt flytter sig, og på pc tre buer af gas, der rejser sig og falder ned. Kornene regnes med 8 naboer i stedet for 27, så zoom koster mindre. **Mangler:** målingen på Tab A11 og Iris Xe (Ikke afprøvet nr. 18). Sporet blev valgt af orkestratoren, fordi Småting var optaget, og kan ændres af jer.
+**Senest lavet (22. december 2026): Solens korona, buer og zoom** (3D-reviewets nr. 2, Opus xhigh, status **prøve**, [koden](../kode/solen.md), [før og efter](../review-3d/2-solen-lavet.jpg)). Stråler, der sidder fast på Solen og langsomt flytter sig, og på pc tre buer af gas, der rejser sig og falder ned. Kornene regnes med 8 naboer i stedet for 27, så zoom koster mindre. **Mangler:** målingen på Tab A11 og Iris Xe (Ikke afprøvet nr. 20). Sporet blev valgt af orkestratoren, fordi Småting var optaget, og kan ændres af jer.
 
 **Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 

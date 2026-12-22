@@ -1,26 +1,27 @@
-// Turlinjen under ringen i menuen (skitse A i docs/eftersyn-ture-ux.md, 22. december 2026): én fyldt, lyseblå knap med den næste
-// tur i verdenen forrest, "Overrask mig", der snurrer ringen hen til en tur, man er klar til, og "Alle ture", listen efter
-// verden (også med de fem bøger), med "Din fremgang" bag en fane i samme dialog (#dinFremgang i index.html).
+// Turlinjen under ringen i menuen (skitse B, jeres valg 22. december 2026): en smal knap med lyseblå kant med den næste tur i
+// verdenen forrest, og under den to stille tekster: "Overrask mig", der snurrer ringen hen til Ture-kortet, som finder en tur,
+// man er klar til (js/turekort.js), og "Alle ture", listen efter verden (også med de fem bøger), med "Din fremgang" bag en fane
+// i samme dialog (#dinFremgang i index.html). Når Ture-kortet selv er forrest, står turen på kortet, og her står "Alle 26 ture"
+// og "Din fremgang" på de samme pladser.
 // Hvilken tur der foreslås (rækkefølgen og kravene), står i js/data/forloeb/liste.js. Knappen viser ingen tal for fremgang
 // (I fjernede "Næste eventyr" og de gule piller i K3). Ringen selv og fanen "Din fremgang" står i js/karrusel.js.
 
 import { lyd } from './lyd.js';
 import { VERDENER, skærmMed } from './skaerme.js';
 import { byggede } from './data/opdagelser.js';
-import { forløbTaget } from './fremgang.js';
+import { forløbTaget, nulstilAlt, nulstilTure } from './fremgang.js';
+import { BLAND } from './turekort.js';
 import { åbnForløb } from './gaa.js';
-import { FORLØB, TUR_KRAV, forløbMed, overraskBlandt, tureIVerden, turKlar, turTilVerden, verdenFor } from './data/forloeb/liste.js';
+import { FORLØB, TUR_KRAV, forløbMed, tureIVerden, turKlar, turTilVerden, verdenFor } from './data/forloeb/liste.js';
 
 const START = 'foerste-atom'; // en ny brugers tur ("Start her")
-const BLAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.8 0 3-1.3 4-3M14 9.5c.8-1.5 1.7-2.5 3-2.5h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
 
 let linje = null;
 let knap = null;
-let del = null; // { snurTil(i), ikon(i), visFremgang() } fra karrusel.js
+let del = null; // { overrask(fokus), ikon(i), visFremgang() } fra karrusel.js
 let verden = null; // verdenen forrest (den, ringen er på vej til)
 let ny = false;
 let vist = null; // turen på knappen
-let overrasket = null; // turen fra "Overrask mig". Står, til man drejer til en anden verden
 
 export const ingenTureTaget = () => !FORLØB.some((f) => forløbTaget(f.id));
 
@@ -29,15 +30,19 @@ export function lavTurlinje(valg) {
   linje = document.createElement('div');
   linje.className = 'turlinje';
   linje.innerHTML = `<button class="tur-start"><span aria-hidden="true">▶\uFE0E</span><span class="tl-tekst" aria-live="polite"><span class="tl-hvor"></span><span class="tl-navn"></span><span class="tl-trin"></span></span></button>
-    <div class="tur-stille"><button class="overrask-knap" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button><button class="alle-ture-knap">Alle ture</button></div>`;
+    <div class="tur-stille"><button class="overrask-knap" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button><button class="alle-ture-knap">Alle ture</button></div>
+    <button class="tl-alle">Alle ${FORLØB.length} ture <span aria-hidden="true">›</span></button><button class="tl-fremgang">Din fremgang</button>`;
   knap = linje.querySelector('.tur-start');
   knap.addEventListener('click', () => {
-    if (linje.classList.contains('snurrer')) return; // turen er ikke vist endnu
     lyd.klik();
     åbnForløb(vist.del, vist.id);
   });
-  linje.querySelector('.overrask-knap').addEventListener('click', overrask);
-  linje.querySelector('.alle-ture-knap').addEventListener('click', () => { lyd.klik(); visTureDialog('ture'); });
+  // detail er 0, når knappen trykkes med tastaturet: så flyttes fokus med til Start på Ture-kortet
+  linje.querySelector('.overrask-knap').addEventListener('click', (h) => { lyd.klik(); del.overrask(h.detail === 0); });
+  for (const [knap, fane] of [['.alle-ture-knap', 'ture'], ['.tl-alle', 'ture'], ['.tl-fremgang', 'fremgang']]) {
+    linje.querySelector(knap).addEventListener('click', () => { lyd.klik(); visTureDialog(fane); });
+  }
+  lavNulstil();
 
   const faner = [...document.querySelectorAll('.ture-fane')];
   for (const f of faner) {
@@ -56,8 +61,6 @@ export function lavTurlinje(valg) {
 export function startTurlinje(id, erNy) {
   ny = erNy;
   verden = id;
-  overrasket = null;
-  linje.classList.remove('snurrer', 'landet');
   tegn();
 }
 
@@ -65,14 +68,13 @@ export function startTurlinje(id, erNy) {
 export function turlinjeVerden(id) {
   if (id === verden) return;
   verden = id;
-  if (overrasket && verdenFor(overrasket).id !== id) overrasket = null;
   tegn();
 }
 
 function tegn() {
-  if (linje.classList.contains('snurrer')) return;
+  linje.classList.toggle('ved-ture', verden === 'ture');
   const { tur, igen } = turTilVerden(verden, forløbTaget);
-  vist = overrasket ?? tur;
+  vist = tur;
   const hvor = ny && vist.id === START ? 'Start her:' : `${igen ? 'Tag igen' : 'Tur'} i ${verdenFor(vist).navn}:`;
   knap.dataset.tur = vist.id;
   knap.querySelector('.tl-hvor').textContent = hvor;
@@ -80,33 +82,38 @@ function tegn() {
   knap.querySelector('.tl-trin').textContent = `${vist.trin.length} trin`;
 }
 
-// "Overrask mig": ringen snurrer hen til verdenen, og knappen viser turen. Man starter den selv.
-function overrask() {
-  if (linje.classList.contains('snurrer')) return;
-  lyd.klik();
-  const alle = overraskBlandt(forløbTaget);
-  const andre = alle.filter((f) => f !== vist); // ikke den, der allerede står på knappen
-  const valg = andre.length ? andre : alle;
-  overrasket = valg[Math.floor(Math.random() * valg.length)];
-  linje.classList.remove('landet');
-  linje.classList.add('snurrer');
-  del.snurTil(VERDENER.indexOf(verdenFor(overrasket)));
-}
-
-export function turlinjeLandet() {
-  linje.classList.remove('snurrer');
-  linje.classList.add('landet');
-  tegn();
-}
-
 // ---------- Dialogen: "Alle ture" og "Din fremgang" ----------
 export function visTureDialog(fane) {
   tegnAlleTure();
   del.visFremgang();
   vælgFane(fane);
+  foldNulstil(false);
   const dialog = document.getElementById('dinFremgang');
   dialog.classList.remove('skjult');
   dialog.querySelector('.dialog').scrollTop = 0;
+}
+
+// "↺ Nulstil …" øverst i dialogen (i begge faner): to valg, der begge spørger først. Siden hentes igen bagefter, så alle
+// skærme, der allerede er hentet, starter forfra med den nye fremgang.
+const NULSTIL = {
+  ture: ['Vil du nulstille turene? ✓ ved alle ture slettes. Stjerner og grundstoffer beholder du.', nulstilTure],
+  alt: ['Vil du nulstille alt? Turene, stjernerne, de opdagede grundstoffer, ✓ i Gåderne og bøgerne, guiderne og beskederne slettes, og menuen starter forfra. Lyd, grafik og paneler bliver, som de er.', nulstilAlt],
+};
+
+function lavNulstil() {
+  const [knap, valg] = [document.getElementById('nulstilKnap'), document.getElementById('nulstilValg')];
+  knap.addEventListener('click', () => { lyd.klik(); foldNulstil(valg.hidden); });
+  valg.addEventListener('click', (h) => {
+    const n = NULSTIL[h.target.closest('[data-nulstil]')?.dataset.nulstil];
+    if (!n || !confirm(n[0])) return;
+    n[1]();
+    location.reload();
+  });
+}
+
+function foldNulstil(åben) {
+  document.getElementById('nulstilValg').hidden = !åben;
+  document.getElementById('nulstilKnap').setAttribute('aria-expanded', String(åben));
 }
 
 function vælgFane(fane) {

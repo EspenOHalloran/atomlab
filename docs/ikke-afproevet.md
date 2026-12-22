@@ -87,7 +87,16 @@
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
   - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
-- **18. Solens korona, buer og zoom (Tab A11 og Iris Xe, ca. 10 min):**
+- **18. Ture-kortet, Portalen (Tab A11 og telefonen A56, ca. 5 min):**
+  - *Hvor:* Menuen, det sidste ikon i docken (den bugtede vej med stjernen).
+  - *Gør:* Tryk "Overrask mig" tre gange på kortet og én gang fra en anden verden, og tryk så Start. Gå tilbage, og drej ringen forbi kortet et par gange.
+  - *Se efter:* Kører lyset rundt uden at hakke, og er det spændende, hvor det lander? Føles Start som at flyve ind i turen, eller hakker det? Er ringen lige så glat som før?
+  - *Godt nok:* Ingen tydelige hak, og jeres søn trykker "Overrask mig" igen af sig selv.
+- **19. Den rigtige himmel (Tab A11 og pc, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Mars › Gale › "🧍 Stå på Mars".
+  - *Gør:* Vent 5 s i menuen, til Mælkevejen er tonet ind. Tryk "Nulstil", drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Stå så på Mars, sæt klokken til midnat, kig mod syd og op, og find Orion.
+  - *Godt nok:* Billeder/s er ikke lavere end før (nr. 11). Undertitlen i menuen er let at læse på telefonen. Mælkevejen er hverken for svag eller for kraftig, og I kan finde Orion fra Mars uden hjælp. Skriv, hvis den skal skrues op eller ned (det er ét tal).
+- **20. Solens korona, buer og zoom (Tab A11 og Iris Xe, ca. 10 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem, og vælg Solen.
   - *Gør:* Tryk "Nulstil", hold fingrene på skærmen og drej i 20 s, og tryk "Kopiér". Zoom så helt ind på overfladen, og gør det igen. Slå "De gamle korn (27 naboer)" til i måleren, og mål en gang mere tæt på. Slå også "Koronaen" fra (og "Buerne" på pc'en), og se, om billeder/s ændrer sig med hele Solen.
   - *Godt nok:* Tabletten hakker ikke længere, når I zoomer ind, og er hurtigere end med de gamle korn. Med hele Solen er billeder/s som uden koronaen, og Iris Xe bruger højst 1 ms mere.

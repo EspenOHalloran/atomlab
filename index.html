@@ -32,7 +32,7 @@
     // Bjælken fyldes efter, hvor mange JavaScript-filer der er hentet. Det er et skøn: Forsiden henter ca. FORVENTET filer
     // (tests/henter.mjs tjekker, at tallet stadig passer). Den står højst på 95 %, indtil main.js er færdig.
     (() => {
-      const FORVENTET = 76;
+      const FORVENTET = 90;
       const fyld = document.getElementById('henterFyld');
       const tekst = document.getElementById('henterTekst');
       let hentet = 0;
@@ -178,8 +178,8 @@
     <div class="dialog">
       <header><h3>Hjælp</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <p><strong>Find rundt:</strong> Drej ringen med fingeren eller piletasterne. Tryk på en del i verdenen forrest for at åbne den. "‹ Menu" øverst fører dig tilbage hertil.</p>
-      <p><strong>Ture:</strong> En tur viser dig rundt trin for trin. Den blå knap under ringen er den næste tur i verdenen forrest. "Overrask mig" finder en tur for dig, og "Alle ture" er hele listen, også med bøgerne. Inde i en del starter <strong>▶ Tur</strong> øverst en tur, også igen, og med "Udforsk selv ›" går du ud af den.</p>
-      <p><strong>★ Din fremgang:</strong> Se, hvor langt du er nået i hver del, eller nulstil det hele. Den ligger ved siden af "Alle ture". <button class="knap lille" id="menuHjælpFremgang">Din fremgang ›</button></p>
+      <p><strong>Ture:</strong> En tur viser dig rundt trin for trin. Knappen under ringen er den næste tur i verdenen forrest. Kortet <strong>Ture</strong> i ringen viser den næste tur i det hele taget, med ét lys for hver tur (gule: dem, du har taget). "Overrask mig" finder en tur for dig, og "Alle ture" er hele listen, også med bøgerne. Inde i en del starter <strong>▶ Tur</strong> øverst en tur, også igen, og med "Udforsk selv ›" går du ud af den.</p>
+      <p><strong>★ Din fremgang:</strong> Se, hvor langt du er nået i hver del. Den ligger ved siden af "Alle ture". Med "↺ Nulstil …" dér starter du forfra, enten kun med turene eller med det hele. <button class="knap lille" id="menuHjælpFremgang">Din fremgang ›</button></p>
       <h4 id="hjælpGrafik">Grafik</h4>
       <div class="grafik-valg" role="radiogroup" aria-labelledby="hjælpGrafik">
         <button class="knap lille" role="radio" data-grafik="auto">Automatisk</button>
@@ -191,8 +191,8 @@
       <p><strong>Automatisk</strong> vælger selv ud fra, hvad din maskine kan nå uden at hakke, og går ned igen, hvis det hakker. På en tablet bruger den Tablet. <strong>Tablet</strong> har færre effekter, så det kører glat. <strong>Høj</strong> er til en stærk pc: skarpere billede, større skygger, et finere landskab tæt på og flere partikler (først når du står på månerne). Skarpheden skifter med det samme, landskabet næste gang du lander.</p>
       <p><strong>Ærligt talt:</strong> Browserens grafik (WebGL) kan ikke bruge grafikkortets særlige dele til strålesporing (lysets vej regnet stråle for stråle) som de nyeste spil. Høj giver derfor mere af det samme: flere pixel, flere detaljer og blødere kanter.</p>
       <h4 id="hjælpOm">Om AtomLab</h4>
-      <p>© 2026 Espen O'Halloran. Alle rettigheder forbeholdes. Du må gerne bruge AtomLab i undervisningen og dele linket.</p>
-      <p><strong>Kilder og licenser:</strong> 3D-grafikken er lavet med Three.js (MIT-licens). Billederne af Jorden og Månen er fra NASA (Blue Marble, Black Marble og Lunar Reconnaissance Orbiter). Billederne af Mars er fra NASA's Viking-sonder og højdemåleren MOLA (via USGS). Højderne ved Olympus Mons, Valles Marineris, Gale og Jezero er også fra kameraet HRSC på ESA's Mars Express (ESA/DLR/FU Berlin, lagt sammen med MOLA af USGS, CC BY-SA 3.0 IGO). Landskabet, når du står på Mars ved Gale, er bygget af USGS' kort til roveren Curiosity (Fred Calef og Timothy Parker, NASA/JPL-Caltech), og ved Jezero af USGS' kort til Perseverances landing (Robin Fergason m.fl., USGS) og et højdekort fra CTX (Fred Calef, NASA PDS), med billeder fra kameraerne HiRISE (NASA/JPL-Caltech/University of Arizona) og CTX (NASA/JPL-Caltech/MSSS). Højderne deles under CC BY-SA 3.0 IGO. Rovernes egne fotos er fra Curiositys Mastcam (NASA/JPL-Caltech/MSSS, PIA20332) og Perseverances Mastcam-Z (NASA/JPL-Caltech/MSSS/ASU, PIA24264). Curiosity som 3D-model er NASA's egen model (NASA/JPL-Caltech). Phobos' form og overflade er fra Mars Express (ESA/DLR/FU Berlin, via USGS, CC BY-SA 3.0 IGO), og Deimos' form er målt af Peter Thomas på Viking-billeder (NASA PDS), med et kort fra Viking (Phil Stooke og USGS). Jupiters kort er fra Hubble-teleskopets OPAL-program (NASA, ESA, A. Simon (GSFC), CC BY 4.0, doi:10.17909/T9G593) med farver og poler fra Cassini (NASA/JPL/Space Science Institute). Billederne af Saturns måner er fra NASA's rumsonde Cassini (via USGS, Mimas lavet af DLR), og Saturns kort og ringenes farver er fra Solar System Scope (CC BY 4.0). Billederne fra Huygens' kamera på vej ned til Titan og billedet fra Titans jord (PIA07232, farverne lagt på bagefter) er rumsonden Huygens' egne (ESA/NASA/JPL/University of Arizona) og bruges under ESA's standardlicens, som tillader brug i undervisning med credit. Kortet over land og hav er lavet med global-land-mask (MIT-licens) ud fra data fra NOAA. Ved hvert citat står, hvor det kommer fra.</p>
+      <p>© 2026 Espen O'Halloran. Alle rettigheder forbeholdes. Det gælder ikke det, vi har fra andre, fx stjernerne på himlen: Det har sine egne vilkår, som står herunder. Du må gerne bruge AtomLab i undervisningen og dele linket.</p>
+      <p><strong>Kilder og licenser:</strong> 3D-grafikken er lavet med Three.js (MIT-licens). Billederne af Jorden og Månen er fra NASA (Blue Marble, Black Marble og Lunar Reconnaissance Orbiter). Billederne af Mars er fra NASA's Viking-sonder og højdemåleren MOLA (via USGS). Højderne ved Olympus Mons, Valles Marineris, Gale og Jezero er også fra kameraet HRSC på ESA's Mars Express (ESA/DLR/FU Berlin, lagt sammen med MOLA af USGS, CC BY-SA 3.0 IGO). Landskabet, når du står på Mars ved Gale, er bygget af USGS' kort til roveren Curiosity (Fred Calef og Timothy Parker, NASA/JPL-Caltech), og ved Jezero af USGS' kort til Perseverances landing (Robin Fergason m.fl., USGS) og et højdekort fra CTX (Fred Calef, NASA PDS), med billeder fra kameraerne HiRISE (NASA/JPL-Caltech/University of Arizona) og CTX (NASA/JPL-Caltech/MSSS). Højderne deles under CC BY-SA 3.0 IGO. Rovernes egne fotos er fra Curiositys Mastcam (NASA/JPL-Caltech/MSSS, PIA20332) og Perseverances Mastcam-Z (NASA/JPL-Caltech/MSSS/ASU, PIA24264). Curiosity som 3D-model er NASA's egen model (NASA/JPL-Caltech). Phobos' form og overflade er fra Mars Express (ESA/DLR/FU Berlin, via USGS, CC BY-SA 3.0 IGO), og Deimos' form er målt af Peter Thomas på Viking-billeder (NASA PDS), med et kort fra Viking (Phil Stooke og USGS). Jupiters kort er fra Hubble-teleskopets OPAL-program (NASA, ESA, A. Simon (GSFC), CC BY 4.0, doi:10.17909/T9G593) med farver og poler fra Cassini (NASA/JPL/Space Science Institute). Billederne af Saturns måner er fra NASA's rumsonde Cassini (via USGS, Mimas lavet af DLR), og Saturns kort og ringenes farver er fra Solar System Scope (CC BY 4.0). Billederne fra Huygens' kamera på vej ned til Titan og billedet fra Titans jord (PIA07232, farverne lagt på bagefter) er rumsonden Huygens' egne (ESA/NASA/JPL/University of Arizona) og bruges under ESA's standardlicens, som tillader brug i undervisning med credit. Kortet over land og hav er lavet med global-land-mask (MIT-licens) ud fra data fra NOAA. Mælkevejen på himlen er lavet af et kort fra NASA's Goddard Space Flight Center Scientific Visualization Studio, tegnet af målinger fra rumteleskopet Gaia (ESA/Gaia/DPAC). Stjernerne er de ca. 2.500 klareste (ca. 1.250 på tablet og telefon) fra satellitten Hipparcos (Credit: ESA, <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noopener">CC BY-NC 3.0 IGO</a>, altså ikke til kommerciel brug), og de står på deres rigtige pladser. Både Mælkevejen og stjernerne er gjort kraftigere, end øjet ser dem. Ved hvert citat står, hvor det kommer fra.</p>
     </div>
   </div>
 
@@ -206,6 +206,12 @@
         </div>
         <button class="knap lille luk" data-luk>Luk</button>
       </header>
+      <div class="nulstil-række"><button class="nulstil-knap" id="nulstilKnap" aria-expanded="false" aria-controls="nulstilValg">↺ Nulstil …</button>
+        <div id="nulstilValg" hidden>
+          <button class="knap" data-nulstil="ture"><strong>Kun turene</strong><small>Sletter ✓ ved turene. Stjerner og grundstoffer beholder du.</small></button>
+          <button class="knap" data-nulstil="alt"><strong>Alt</strong><small>Sletter også stjerner, grundstoffer, ✓ i Gåderne og bøgerne, guiderne og beskederne. Lyd, grafik og paneler bliver.</small></button>
+        </div>
+      </div>
       <div id="tureDel" role="tabpanel" aria-labelledby="faneTure">
         <ul class="fremgang-liste" id="tureListe"></ul>
       </div>
@@ -213,7 +219,6 @@
         <p class="fremgang-intro">Her kan du se, hvor langt du er nået i hver del.</p>
         <ul class="fremgang-liste" id="fremgangListe"></ul>
         <p class="fremgang-ialt" id="fremgangIalt"></p>
-        <p class="nulstil-linje"><button class="knap lille svag" id="fremgangNulstil">Nulstil al fremgang</button></p>
       </div>
     </div>
   </div>

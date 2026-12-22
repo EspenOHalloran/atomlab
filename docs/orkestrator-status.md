@@ -1,6 +1,6 @@
 # Orkestratoren: status
 
-*Opdateret 22. december 2026 kl. 12.58 af orkestrator (6), session_01VDmQuBSmz5TXuRVqGxyUVM, som følger [prompt-orkestrator-22dec-6.md](prompt-orkestrator-22dec-6.md). Prompten til den næste er klar: [prompt-orkestrator-22dec-7.md](prompt-orkestrator-22dec-7.md), hvor det, der kører, og køen står. Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 22. december 2026 kl. 12.58 af orkestrator (6), session_01VDmQuBSmz5TXuRVqGxyUVM, som følger [prompt-orkestrator-22dec-6.md](prompt-orkestrator-22dec-6.md). Prompten til den næste er klar: [prompt-orkestrator-22dec-8.md](prompt-orkestrator-22dec-8.md), hvor det, der kører, og køen står. Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-6.md](prompt-orkestrator-22dec-6.md). Merget senest: færre gæt i Gåderne (#772), plasma og glimt (#776) og "Næste tur" (#777). A4 venter stadig på jeres øjne på Vesta og Ceres.

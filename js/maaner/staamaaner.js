@@ -25,7 +25,7 @@
 // landskabet er klar. Kun én måne ad gangen: Den forriges billeder frigives (sin egen ejer pr. måne), når man rejser.
 
 import * as THREE from 'three';
-import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis, sætHøjPrøve, højPrøveNu } from '../scene3d.js';
+import { verden, ROLIG, drejHimmel, stedHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis, sætHøjPrøve, højPrøveNu } from '../scene3d.js';
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { kunStoej } from './detalje.js';
 import { BLOKKE_TRIN } from './blokke.js';
@@ -159,11 +159,13 @@ export default {
     const jupVenstre = new THREE.Vector3();
     const retningKredsløb = new THREE.Vector3();
 
+    let himmelFra = null;
     function sætMåne(nyId) {
       id = nyId;
       aktivMåne = nyId;
       ST = STEDER[id];
       MÅ = MÅNER[id];
+      himmelFra = stedHimmel(MÅ.planet, MÅ.deklination); // de rigtige stjerner på den årstid
       RK = MÅ.r;
       PM = PÅ_MÅNEN[id];
       KNAP_M = PM.knap;
@@ -1510,7 +1512,7 @@ export default {
         polRet.set(0, Math.sin(b), -Math.cos(b));
         qPol.setFromUnitVectors(Y, polRet);
         qDrej.setFromAxisAngle(Y, -(land.tid / 24) * Math.PI * 2);
-        drejHimmel(qPol.multiply(qDrej));
+        drejHimmel(qPol.multiply(qDrej).multiply(himmelFra));
         // Fontænerne og sneen (Enceladus): slukket, mens man gætter i trin 3 (svaret må ikke ses)
         if (fontæner) {
           const styrke = fontæneStyrke(middelAnomali(land.dage * 24));

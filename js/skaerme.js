@@ -27,7 +27,7 @@ export const SKÆRME = [
 ];
 
 // Verdenerne i ringens rækkefølge (menuen, js/karrusel.js): fra det mindste til det største, Kernerne først og
-// Biblioteket sidst uden for skalaen (docs/plan-verdener.md). dele er delene i SKÆRME med samme verden, i listens rækkefølge.
+// Biblioteket og Ture sidst uden for skalaen (docs/plan-verdener.md). dele er delene i SKÆRME med samme verden, i listens rækkefølge.
 // motiv er baggrunden bag ringen (js/menubaggrund.js).
 export const VERDENER = [
   { id: 'kerner', navn: 'Kernerne', tekst: 'Atomkerner, der smelter sammen i stjernerne eller flækker i en reaktor', motiv: 'fusion' },
@@ -37,6 +37,7 @@ export const VERDENER = [
   { id: 'elektricitet', navn: 'Elektricitet', motiv: 'batteri' },
   { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
   { id: 'biblioteket', navn: 'Biblioteket', motiv: 'ordbog' },
+  { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js
 ].map((v) => ({ ...v, dele: SKÆRME.filter((s) => s.verden === v.id).map((s) => s.id) }));
 
 export const skærmMed = (id) => SKÆRME.find((s) => s.id === id) ?? null;
