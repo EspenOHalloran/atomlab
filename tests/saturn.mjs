@@ -228,6 +228,7 @@ const side = async (adresse) => {
   await s.click('#solsystemTræ button[data-sted="maaner"]');
   await hop();
   tjek('efter genindlæsning: "Navne" er stadig slået fra', !(await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && (await navne()).length === 0);
+  await s.click('#solsystemStyr > summary'); // (lukket igen efter genindlæsningen)
   await s.click(navneKnap);
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen().navne().length >= 5, null, { timeout: 10000, polling: 100 }).catch(() => {});
   tjek('"Navne" slået til igen: navnene kommer tilbage', (await navne()).length >= 5 && (await s.evaluate(() => localStorage.getItem('atomlabNavne'))) === 'til', JSON.stringify(await navne()));

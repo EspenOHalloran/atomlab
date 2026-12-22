@@ -25,6 +25,7 @@ await træk(-260, 0);
 await s.screenshot({ path: `${UD}/2-skyggegraensen.png` });
 await træk(-500, 0);
 await s.screenshot({ path: `${UD}/3-natsiden.png` });
+await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await s.click('#solsystemStyr .kontakt:has-text("Lys på hele Månen")');
 await s.waitForTimeout(1200);
 await s.screenshot({ path: `${UD}/4-lys-paa-hele.png` });
