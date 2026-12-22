@@ -20,8 +20,10 @@ export const lager = new Map(); // filnavn → { tekstur, fejlet, venter, fejlVe
 // <img> bagefter (lavTabel i klippeplanet.js kender billede.vendt). ejer: hvem billedet hører til (standard: det valgte
 // fænomen, billedEjer()). Stå på Mars har sin egen, så landskabet kan frigives, når man letter. Kortet lægges i
 // grafikkortet gennem kortkøen (ét pr. billede, js/solsystem/kortkoe.js), før færdig kaldes. forhånd: kortet skal
-// først bruges senere (fx månerne til flybyen), så det venter, til kameraet står stille.
-export function hent(navn, færdig, { farve = true, kanaler = 4, anisotropi = 1, rundt = true, fejl, vendt = false, ejer = billedEjer(), forhånd = false } = {}) {
+// først bruges senere (fx månerne til flybyen), så det venter, til kameraet står stille. mip: false giver ingen formindskede
+// udgaver (mipmaps). I et højdekort afrundes de to bytes hver for sig i dem, så højden er op til 128 trin forkert, hvor den
+// øverste byte skifter, og det ses som prikkede kurver i lyset (Occator, A3c). Kun til kort, der ikke ses langt fra.
+export function hent(navn, færdig, { farve = true, kanaler = 4, anisotropi = 1, rundt = true, fejl, vendt = false, ejer = billedEjer(), forhånd = false, mip = true } = {}) {
   let b = lager.get(navn);
   if (!b) {
     b = { tekstur: null, fejlet: false, venter: [], fejlVenter: [], ejere: new Set(), glemt: false };
@@ -37,6 +39,7 @@ export function hent(navn, færdig, { farve = true, kanaler = 4, anisotropi = 1,
       if (rundt) t.wrapS = THREE.RepeatWrapping;
       if (rundt === 'begge') t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = anisotropi;
+      if (!mip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; }
       iGrafikkort(t, () => {
         if (b.glemt) return;
         b.tekstur = t;
