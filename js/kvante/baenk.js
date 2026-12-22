@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { lavLampe } from './lampe.js';
 import { glød, prikTekstur, blødTekstur } from '../kosmos/faelles.js';
 import { KILDE_X, KUGLE_X, L, BAG_HALV, VÆG_HALV, SPRÆKKE_HØJDE, STRIBE_Y, RING_HALV, åbneSprækker, BØLGE_START, PULS_FART, PULS_BREDDE } from '../data/kvante.js';
 
@@ -25,6 +26,11 @@ const GLIMT_HØJST = LAV_KVALITET ? 48 : 128; // så mange glimt kan lyse på é
 const GLIMT_TID = ROLIG ? 0.3 : 0.45; // sekunder, før et glimt er falmet
 const GLIMT_STYRKE = ROLIG ? 0.45 : 1;
 const FELTER = 128; // gløden følger, hvor mange prikker der er landet i hvert af disse felter langs bagvæggen
+// Lampen over bænken (js/kvante/lampe.js): Den dæmpes, mens der skydes, så detektoren lyser op, og så længe der er noget at
+// se på bagvæggen, bliver den halvt nede. Keglen er rettet mod kanonen og væggen, så bagvæggen står i dens bløde kant.
+const LAMPE = { pos: [-5.0, 6.0, -2.9], mål: [-0.9, 0, 0.2], styrke: 13, vinkel: 0.66 };
+const DÆMP_TID = 1.2; // sekunder, lampen bliver nede efter det sidste skud
+const DÆMP_MØNSTER = 0.6; // så meget er den dæmpet, når der er prikker eller lys på bagvæggen, men ikke skydes
 const GLØD_FULD = 1200; // så mange prikker, før gløden står fuldt (den vokser frem med mønstret)
 
 // Vandet: plane bølger før væggen og ringe fra de åbne sprækker bagved. Højden h giver lys på toppene.
@@ -202,7 +208,7 @@ void main() {
 
 export function lavBænk() {
   const gruppe = new THREE.Group();
-  const t = { blink: 0, varm: 0, lampe: [0, 0], lukket: [0, 0], lukMål: [0, 0], måler: 0, målerMål: 0, glimt: 0, ringPuls: 0, lamperFremme: false };
+  const t = { blink: 0, varm: 0, lampe: [0, 0], lukket: [0, 0], lukMål: [0, 0], måler: 0, målerMål: 0, glimt: 0, ringPuls: 0, lamperFremme: false, mørk: 0 };
 
   // Bordet
   const bordMat = new THREE.MeshStandardMaterial({ color: 0x1b2440, roughness: 0.85, metalness: 0.1 });
@@ -270,6 +276,7 @@ export function lavBænk() {
       if (z1 - z0 < 0.001) return;
       const m = new THREE.Mesh(new THREE.BoxGeometry(VÆG_TYK, y1 - y0, z1 - z0), vægMat);
       m.position.set(0, (y0 + y1) / 2, (z0 + z1) / 2);
+      m.castShadow = m.receiveShadow = true;
       væg.add(m);
     };
     const top = SPRÆKKE_BUND + SPRÆKKE_HØJDE;
@@ -289,7 +296,8 @@ export function lavBænk() {
   }
 
   // Bagvæggen og lyset på den (vandets striber)
-  const bagMat = new THREE.MeshStandardMaterial({ color: 0x0f1a26, roughness: 0.9, metalness: 0, emissive: 0x050d14 });
+  // (Lambert: helt mat, så lampen ikke giver et gråt skær, der gør striberne svagere)
+  const bagMat = new THREE.MeshLambertMaterial({ color: 0x070d13, emissive: 0x070f16 });
   const bag = new THREE.Mesh(new THREE.BoxGeometry(0.1, VÆG_HØJDE, 2 * BAG_HALV + 0.2), bagMat);
   bag.position.set(L + 0.05, VÆG_HØJDE / 2, 0);
   gruppe.add(bag);
@@ -351,7 +359,7 @@ export function lavBænk() {
   const kar = new THREE.Group();
   kar.visible = false;
   gruppe.add(kar);
-  const glas = new THREE.MeshStandardMaterial({ color: 0x8cc4ff, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.32, depthWrite: false });
+  const glas = new THREE.MeshStandardMaterial({ color: 0x4f7cab, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.32, depthWrite: false });
   const KAR_X0 = BØLGE_START - 0.08;
   const KAR_HØJDE = 0.46;
   const karKant = (bx, bz, x, z) => {
@@ -362,15 +370,22 @@ export function lavBænk() {
   };
   karKant(0.05, 2 * VÆG_HALV + 0.1, KAR_X0, 0);
   for (const side of [-1, 1]) karKant(L - KAR_X0, 0.05, (KAR_X0 + L) / 2, side * (VÆG_HALV + 0.05));
-  const stang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2 * VÆG_HALV - 0.1, 16), metal);
+  const stangMat = new THREE.MeshStandardMaterial({ color: 0x5b667f, roughness: 0.7, metalness: 0.2 }); // (mat: den står lige i lampens lys)
+  const stang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2 * VÆG_HALV - 0.1, 16), stangMat);
   stang.rotation.x = Math.PI / 2;
   stang.position.set(BØLGE_START + 0.04, 0.4, 0);
   const stangArme = [-1, 1].map((side) => {
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), metal);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), stangMat);
     arm.position.set(BØLGE_START + 0.04, 0.62, side * (VÆG_HALV - 0.2));
     return arm;
   });
   kar.add(stang, ...stangArme);
+  // Usynlig, men kaster skygge: lukker for lampens lys gennem sprækkerne, så der ikke ligger to lyse striber på bunden af
+  // karret, som man kan forveksle med bølgerne
+  const skyggeLåg = new THREE.Mesh(new THREE.BoxGeometry(0.02, VÆG_HØJDE - 0.02, 2 * VÆG_HALV - 0.02), new THREE.MeshStandardMaterial({ colorWrite: false, depthWrite: false })); // (samme slags som metallet: ingen ny shader)
+  skyggeLåg.position.set(0, VÆG_HØJDE / 2, 0);
+  skyggeLåg.castShadow = true;
+  kar.add(skyggeLåg);
   const kilden = [kasse, rør, fod, blinkLys];
 
   // Ringen, der viser, hvor man skal trykke ("Tryk på vandet"): en flad ring på vandet foran væggen, der pulserer
@@ -408,6 +423,7 @@ export function lavBænk() {
   const prikker = new THREE.Points(geo, prikMat);
   prikker.frustumCulled = false;
   gruppe.add(prikker);
+  let glimtet = false; // der er landet kvanteprikker (elektroner, lys …) på bagvæggen, siden den blev ryddet
   let antal = 0; // så mange er landet i alt (de ældste tegnes over, når der er flere end PRIKKER_HØJST)
   const zer = []; // hvor de er landet (z), til testene og tælleren i turen
   let ændretFra = PRIKKER_HØJST;
@@ -458,7 +474,7 @@ export function lavBænk() {
 
   // glimt: en kvanteprik (elektron, foton, molekyle, klump) lander med et glimt (kuglerne laver bare et mærke)
   function prik(z, y, farve, størrelse = 1, glimt = false) {
-    if (glimt) lyn(z, y, farve);
+    if (glimt) { lyn(z, y, farve); glimtet = true; t.mørk = DÆMP_TID; }
     const f = Math.floor((z / (2 * BAG_HALV) + 0.5) * FELTER);
     if (f >= 0 && f < FELTER) { tælFelt[f]++; tætT.ændret = true; }
     tætMat.uniforms.uFarve.value.setRGB(farve[0], farve[1], farve[2]);
@@ -477,6 +493,8 @@ export function lavBænk() {
   }
   function ryd() {
     antal = 0;
+    glimtet = false;
+    t.mørk = 0;
     zer.length = 0;
     tælFelt.fill(0);
     tætT.ændret = true;
@@ -489,7 +507,7 @@ export function lavBænk() {
   }
 
   // Kuglerne i luften
-  const kugleMat = new THREE.MeshStandardMaterial({ color: 0xd8dde8, roughness: 0.35, metalness: 0.7 });
+  const kugleMat = new THREE.MeshStandardMaterial({ color: 0x747b8a, roughness: 0.6, metalness: 0.3 });
   const kugleMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 14, 10), kugleMat, KUGLER_HØJST);
   // Fodbolden ("Større …"): hvid med 12 sorte femkanter, tegnet som pletter i hjørnerne af et ikosaeder
   let boldMat = null;
@@ -512,7 +530,7 @@ export function lavBænk() {
     }
     const tekstur = new THREE.CanvasTexture(c);
     tekstur.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.MeshStandardMaterial({ map: tekstur, roughness: 0.75, metalness: 0 });
+    return new THREE.MeshStandardMaterial({ map: tekstur, color: 0x8a8a8a, roughness: 0.75, metalness: 0 });
   }
   kugleMesh.count = 0;
   kugleMesh.frustumCulled = false;
@@ -586,6 +604,27 @@ export function lavBænk() {
     return m;
   })();
 
+  // ---------- Lampen og skyggerne ----------
+  const bordlampe = lavLampe(gruppe, LAMPE);
+  // Alt det faste kaster og får skygge. Vandet, glasset, bølgemaskinen (den vipper hele tiden) og lysene gør ikke.
+  for (const m of [bord, kasse, rør, fod, bag, ...lukkere, kugleMesh, ...lamper.map((l) => l.children[0])]) m.receiveShadow = m.castShadow = true;
+  // Det, skyggen afhænger af. Er det ændret, regnes den igen (kuglerne i luften flytter sig i hvert billede)
+  const skyggeNu = new Float64Array(8);
+  const skyggeFør = new Float64Array(8).fill(NaN);
+  // Skyggen regnes også i de første tre billeder: Three.js laver dens shader i to udgaver (i det allerførste billede er
+  // lampen ikke talt med endnu), og den anden skal ikke komme som et ryk, når den første sprække lukkes
+  let skyggeStart = 0;
+  function tjekSkygge() {
+    skyggeNu.set([gruppe.rotation.y, mål.d, mål.a, t.lukket[0], t.lukket[1], lamper[0].visible ? t.måler : 0, kar.visible ? 1 : 0, kugleMesh.count]);
+    let ens = !kugleMesh.count && skyggeStart <= 0;
+    skyggeStart--;
+    for (let i = 0; i < skyggeNu.length; i++) if (!(Math.abs(skyggeNu[i] - skyggeFør[i]) < 0.0005)) ens = false;
+    if (ens) return;
+    skyggeFør.set(skyggeNu);
+    bordlampe.nytSkygge();
+  }
+  const dæmpMål = () => (t.mørk > 0 || (vandT.tændt && vandT.bredde) ? 1 : kar.visible || glimtet ? DÆMP_MØNSTER : 0);
+
   // ---------- Hvert billede ----------
   function opdater(dt, tid) {
     flytKugler(dt);
@@ -616,6 +655,9 @@ export function lavBænk() {
     t.varm = Math.max(0, t.varm - dt * 0.8);
     blinkLys.material.opacity = Math.max(t.blink, 0.4 * t.varm);
     blinkLys.scale.setScalar(ROLIG ? 0.9 : 0.75 + 0.45 * Math.max(t.blink, 0.6 * t.varm));
+    t.mørk = Math.max(0, t.mørk - dt);
+    bordlampe.opdater(dt, dæmpMål());
+    tjekSkygge();
     falm(dt);
     tegnTæt(dt);
     t.glimt = Math.max(0, t.glimt - dt * 0.9);
@@ -713,6 +755,12 @@ export function lavBænk() {
 
   return {
     gruppe,
+    // Bænken kommer frem eller skjules. Lampen, skyggerne og det svagere almindelige lys gælder kun, mens den er fremme.
+    vis(ja) {
+      gruppe.visible = ja;
+      if (ja) { skyggeStart = 3; bordlampe.tænd(); } else bordlampe.sluk();
+    },
+    lampeNu: () => bordlampe.tilstand(), // (til testen)
     t,
     trykKasser,
     opdater,
@@ -731,7 +779,7 @@ export function lavBænk() {
     // Prikkernes størrelse (kuglernes mærker er større end elektronernes prikker)
     prikStørrelse: (x) => { prikMat.size = x; },
     zer: () => zer,
-    blink: () => { t.blink = 1; t.varm = Math.min(1, t.varm + 0.2); },
+    blink: () => { t.blink = 1; t.varm = Math.min(1, t.varm + 0.2); t.mørk = DÆMP_TID; },
     // Til testen: glimt, der lyser lige nu, og gløden på detektorskærmen (styrken og det højeste felt)
     detektor: () => ({ glimt: glimtLever, glød: tætMat.uniforms.uStyrke.value, felter: [...tælFelt] }),
     glimt: (z, y) => {
