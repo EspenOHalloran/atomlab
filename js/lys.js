@@ -30,6 +30,8 @@ let koder = []; // stregkoderne på tavlen, i den rækkefølge man så dem
 let træk = null; // { ting, id, plan } mens en finger holder noget
 let timere = [];
 let panelVist = '';
+let lysFør = null; // det, der gik gennem prismet i sidste billede (til lyden, når lampen tændes)
+let nyKode = null; // stregkoden, der lige er kommet på tavlen (toner ind)
 const mærker = new Map(); // id → et lille navn i scenen
 const stråle = new THREE.Raycaster();
 const tV = new THREE.Vector3();
@@ -103,10 +105,14 @@ function opdater(dt) {
   const s = bord.iFlammen();
   if (s) prøvet.add(s);
   const lys = bord.lyset();
+  if (lys !== lysFør && lys === 'lampe') lyd.tændes();
+  lysFør = lys;
   if (bord.fremme() && STREGKODER[lys] && !koder.includes(lys)) {
     koder.push(lys);
     lyd.proton();
+    nyKode = lys;
     tegnTavle();
+    nyKode = null;
   }
   bord.ring(ringVises());
   tegnMærker();
@@ -310,7 +316,7 @@ function tegnMærker() {
 function tegnTavle() {
   const t = $('lysTavle');
   t.hidden = koder.length === 0;
-  t.innerHTML = koder.map((id) => `<div class="lys-kode" data-kode="${id}"><span>${STREGKODER[id].navn}</span><b>${STREGKODER[id].linjer.map(([nm, s]) => {
+  t.innerHTML = koder.map((id) => `<div class="lys-kode${id === nyKode ? ' ny' : ''}" data-kode="${id}"><span>${STREGKODER[id].navn}</span><b>${STREGKODER[id].linjer.map(([nm, s]) => {
     const f = lysFarve(nm).map((x) => Math.round(255 * Math.min(1, x))).join(', ');
     return `<i style="left:${(påSkala(nm) * 100).toFixed(1)}%;--farve:rgb(${f});opacity:${(0.45 + 0.55 * s).toFixed(2)}"></i>`;
   }).join('')}</b></div>`).join('');

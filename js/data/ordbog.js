@@ -73,7 +73,7 @@ export const ORDBOG = [
   {
     id: 'spektrum', ord: 'Spektrum',
     former: ['spektrum', 'spektret', 'spektrummet', 'spektre', 'spektrene', 'spektrummer'],
-    tekst: 'Lyset delt op i sine farver, ved siden af hinanden. Regnbuen er sollysets spektrum. Et grundstof, der lyser som gas, har kun nogle få smalle streger.',
+    tekst: 'Lyset delt op i sine farver, ved siden af hinanden. I en regnbue ser du sollysets spektrum. Et grundstof, der lyser som gas, har kun nogle få smalle streger.',
   },
   {
     id: 'spektrallinje', ord: 'Spektrallinje',

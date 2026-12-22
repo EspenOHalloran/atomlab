@@ -6,6 +6,8 @@
 - **`js/lys/bord.js`** (`lavLysbord()`): bordet i 3D. `opstil({ salt, kilde })` stiller op uden at glide, `holdSalt(id)` flytter en ske til flammen, `stil(id)` flytter en kilde (`lampe`, `flamme`, `roer`) hen foran sprækken. `lyset()` er det, der går gennem prismet, og `fremme()` er sand, når spektret står på væggen. Lyset slukker, når kilden skifter, og løber så fra prismet til væggen på `FRONT_TID`.
 - **Farverne:** `lysFarve(nm)` er valgt til skærmen (sRGB). I scenen regnes lyset lineært, så `lysLineær(nm)` laver dem om, ellers bliver de blege og for lyse.
 - **Viften** er lodrette flader (`FLADER`: 64, 36 på touch) med additiv blanding, og hver streg er tre flader. Væggen og skæret på bordet bruger den samme shaderfunktion `spektrum(u, b)`. På væggen er en streg mindst ca. 3 pixel (`fwidth`). Skæret bruger en fast bredde: `fwidth` gav prikker på bordet.
+- **Viften bliver ikke hvid på midten,** fordi flader, der ses næsten fra kanten, tones ned (`vSkraa`), og viften svinder ind mod væggen. **Støvkornene** (`STØV`) bruger de samme pladser (`PLADS`) og farver.
+- **Wow-øjeblikket:** `opstil({ vent: 1.3 })` holder rummet mørkt, mens kameraet flytter sig. Så lyser lampen op (`TÆND`), og regnbuen er `REGNBUE_TID` om at nå væggen.
 - **Lampen og skyggerne** er `js/kvante/lampe.js`, flammen er `js/flamme.js` (`salt`), begge uændrede.
 - **Data:** `js/data/lys.js` (linjerne, farverne, panelets tekster og kortene) og `js/data/forloeb/lys.js` (turen `stregkode`).
 - **Testadgang:** `atomlabTest.lys`: `forløb`, `startTur()`, `trin()`, `bord()`, `koder()`, `prøvet()`, `fremme()`, `vælgSalt(id)`, `vælgKilde(id)`, `plads(id)` og `mål('salt' | 'kilde')` (på skærmen, til at trække med musen), `streg(nm)` og `spol(sek)`.

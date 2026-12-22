@@ -10,7 +10,7 @@ export const STREGKODE = {
   kernesætning: 'Hvert grundstof sender sine egne farver ud, som en stregkode. Med den kan du kende et grundstof på dets lys.',
   opsamling: {
     hvorfor: 'Lyset fortæller, hvad noget er lavet af, helt uden at man rører ved det. Man behøver ikke engang at være i nærheden.',
-    betydning: 'I det små: Forskere og laboratorier bruger stregkoderne til at finde ganske små mængder af et stof. I det store: Vi har aldrig hentet en prøve fra en stjerne, men lyset fra den når helt herhen. I det kan man læse, hvilke grundstoffer der er i den.',
+    betydning: 'I det små: Forskere og laboratorier bruger stregkoderne til at finde ganske små mængder af et stof. I det store: Stjernerne på nattehimlen er alt for langt væk til at hente en prøve fra, men deres lys når helt herhen. I det kan man læse, hvilke grundstoffer der er i dem.',
   },
   trin: [
     {
@@ -26,7 +26,7 @@ export const STREGKODE = {
     {
       id: 'prisme',
       fokus: 'lys',
-      spørg: 'Et prisme er et stykke glas, der deler lys i farver. Lampens hvide lys blev til en hel regnbue. Hvad bliver natriums gule lys til?',
+      spørg: 'Et prisme er et stykke glas, der deler lys i farver. Lampens hvide lys bliver til en hel regnbue. Hvad bliver natriums gule lys til?',
       gæt: {
         valg: [
           { tekst: 'En svagere regnbue', efter: 'Prøv det!', svar: 'Der er ingen regnbue: De andre farver mangler.' },
@@ -46,7 +46,7 @@ export const STREGKODE = {
       gør: 'Træk lithium ind i flammen. Træk så røret med hydrogen hen foran sprækken.',
       så: 'Hvert grundstof har sit eget mønster, som en stregkode. Stregerne kaldes spektrallinjer.',
       mereSpørg: 'Hvorfor er hydrogen i et rør?',
-      mere: 'Hydrogen er en gas, der selv brænder, så den kan ikke strøs i en flamme. I røret er der kun lidt hydrogen, og strøm får den til at lyse, ligesom gassen i et neonrør.',
+      mere: 'Hydrogen er en gas, så den kan ikke ligge på en ske som et salt. I røret er der kun lidt hydrogen, og strøm får den til at lyse, ligesom gassen i et neonrør.',
       ord: ['spektrallinje'],
     },
   ],
