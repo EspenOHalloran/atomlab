@@ -246,6 +246,18 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: "Overrask mig" drejer hen til Ture-kortet, lyset lander på en tur, man er klar til, og den starter ikke selv`, o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== 'staa-paa-maanerne' && o.navn === forløbMed(o.tur).titel
     && FORLØB[Number(o.nu)].id === o.tur && o.taget === 2 && o.hash === '', JSON.stringify(o));
   tjek(`${navn}: … knapperne kan nås med tabulatortasten, og under ringen står "Alle 26 ture" i stedet for turen`, o.knapper === '0,0' && o.under, JSON.stringify(o));
+  // Går man fra menuen, mens lyset løber de sidste skridt, er kortet ryddet, når man kommer igen
+  await p.click('.tk-bland');
+  const midtI = await p.waitForFunction(() => document.querySelector('.ture-kort.næsten'), null, { timeout: RINGEN, polling: 50 }).then(() => true, () => false);
+  await p.evaluate(() => { location.hash = '#ordbog'; });
+  await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult'));
+  await p.evaluate(() => { location.hash = ''; });
+  await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+  const ryddet = await p.evaluate(() => ({ klasse: document.querySelector('.ture-kort').className, optaget: document.querySelector('.tk-tekst').hasAttribute('aria-busy') }));
+  tjek(`${navn}: går man fra menuen midt i "Overrask mig", er kortet ryddet bagefter`, midtI && !/næsten|løber/.test(ryddet.klasse) && !ryddet.optaget, JSON.stringify({ midtI, ...ryddet }));
+  await p.click('.menu-ikon[data-verden="ture"]');
+  await landet();
+  o.tur = (await kortet()).tur; // turen i portalen er en ny nu
   // Et tryk på Start, mens kortet står til siden, må kun dreje det frem
   await p.click('.menu-ikon[data-verden="biblioteket"]');
   await landet();

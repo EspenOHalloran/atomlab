@@ -941,7 +941,9 @@ export default {
     function størrelse() {
       if (!vindue || !bund) return;
       // Fanerne, der skjuler panelerne (‹ og › midt på kanterne), skal ikke dække lærredet
-      const faner = [...vindue.querySelectorAll(':scope > .panel-fane')].some((f) => f.offsetWidth > 0) ? 36 : 0;
+      // (en foldet fane er bredere, for den har et navn, og lærredet står midt i billedet: samme plads i begge sider)
+      const fane = Math.max(0, ...[...vindue.querySelectorAll(':scope > .panel-fane')].map((f) => f.offsetWidth));
+      const faner = fane ? 2 * fane - 8 : 0;
       const nyW = Math.max(240, Math.min(MAKS_BREDDE, bund.clientWidth - faner));
       const vR = vindue.getBoundingClientRect();
       // Underteksten, bjælken og mellemrummene (målt hver for sig: .vindue-bund har en største højde og bliver ikke højere)

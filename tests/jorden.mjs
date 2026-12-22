@@ -1,6 +1,6 @@
 // Jorden og Solen i Solsystemet (Mars M4b): formlerne for Solen og Månen mod kendte værdier (uden browser),
 // og visningerne i browseren (lyset efter tidspunktet, Jordens drejning, Månens plads, knapperne og Solen).
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, åbnTekst } from './hjaelp.mjs';
 import { dageSidenJ2000, solen, månen, solUnder, solHøjde, månefase, faseNavn } from '../js/data/himmel.js';
 import { RAND_U, randLys, drejetid, GRUPPER, ANTAL_PLETTER } from '../js/data/solen.js';
 import { readFileSync } from 'node:fs';
@@ -132,6 +132,7 @@ await s.click('#solsystemStyr .kontakt:has-text("Jorden ved siden af")');
 tjek('"Jorden ved siden af" viser Jorden', await f(s, 'f.jordenVist()'));
 await s.waitForTimeout(2500);
 await s.screenshot({ path: `${UD}/pc-solen-jorden.png` });
+await åbnTekst(s);
 await s.click('#solsystemTekst a:has-text("Stjerneovnen")');
 await s.waitForFunction(() => document.querySelector('#fusion:not(.skjult)'));
 tjek('linket åbner Stjerneovnen', true);
