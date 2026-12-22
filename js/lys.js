@@ -5,6 +5,8 @@
 // Bordet i 3D står i js/lys/bord.js, linjerne og panelets tekster i js/data/lys.js, turens tekster i js/data/forloeb/lys.js.
 // Man trækker en ske med salt hen i flammen eller en lyskilde hen foran sprækken, eller trykker på den. Hver stregkode, man
 // har set, gemmes på tavlen øverst til venstre (kun så længe man er i delen).
+// De mørke streger (kun i laboratoriet): Står flammen med natrium, lithium eller kalium foran sprækken, stiller lampen sig bag den
+// (bagFlammen), og Solens lys er en kilde for sig (spejlet).
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -14,8 +16,8 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
 import { STREGKODE } from './data/forloeb/lys.js';
-import { SALTE, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, PANEL, KORT, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala } from './data/lys.js';
-import { lavLysbord, KILDE, TIL, vægPunkt } from './lys/bord.js';
+import { SALTE, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, PANEL, KORT, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode } from './data/lys.js';
+import { lavLysbord, KILDE, BAG, TIL, vægPunkt } from './lys/bord.js';
 import { lavSolkant, SOL_R, SOL_STED } from './lys/solkant.js';
 import { stregHtml, kodeHtml, lavSammenlign } from './lys/striber.js';
 import { lavFyrværkeri } from './lys/fyrvaerkeri.js';
@@ -27,7 +29,7 @@ const FANG = 52; // px: så tæt på en ting skal fingeren være for at tage fat
 const MÅL = 74; // … og så tæt på målet falder den selv på plads (stilguiden B5)
 const TAVLE = 4; // så mange af de seneste stregkoder står på tavlen (resten findes i "Sammenlign")
 const NAVN = {
-  ...Object.fromEntries(ALLE_SALTE.map((id) => [id, `Salt med ${id}`])), lampe: 'Lampe', flamme: 'Den gule flamme',
+  ...Object.fromEntries(ALLE_SALTE.map((id) => [id, `Salt med ${id}`])), lampe: 'Lampe', flamme: 'Den gule flamme', solen: 'Spejl med sollys',
   ...Object.fromEntries(Object.entries(RØR).map(([id, gas]) => [id, `Rør med ${gas}`])),
 };
 
@@ -48,6 +50,7 @@ const sol = { valgt: null, lagt: new Set(), ur: 0, løs: null }; // trin 4: stre
 const mærker = new Map(); // id → et lille navn i scenen
 let sidsteRør = 'roer'; // røret, knappen "Røret" stiller frem
 let fyrværkeri = null; // raketten, når man finder et af fyrværkeriets salte
+let hul = null; // mærket ved den mørke streg på væggen
 let saml = null; // "Sammenlign" (js/lys/striber.js) …
 let samlKontakt = null; // … og kontakten til den
 const stråle = new THREE.Raycaster();
@@ -70,11 +73,15 @@ export function lav() {
   for (const id of Object.keys(NAVN)) {
     const m = document.createElement('p');
     m.className = 'lys-mærke';
-    m.innerHTML = NAVN[id].replace('Salt med ', '<span>Salt med </span>').replace('Rør med ', '<span class="rør">Rør med </span>'); // (i laboratoriet og på lave skærme kun "Natrium", style.css)
+    m.innerHTML = NAVN[id].replace('Salt med ', '<span>Salt med </span>').replace('Rør med ', '<span class="rør">Rør med </span>').replace('Spejl med ', '<span>Spejl med </span>'); // (i laboratoriet og på lave skærme kun "Natrium", style.css)
     m.hidden = true;
     $('lysVindue').append(m);
     mærker.set(id, m);
   }
+  hul = document.createElement('p');
+  hul.className = 'lys-mærke lys-hul';
+  hul.hidden = true;
+  $('lysVindue').append(hul);
   for (const b of document.querySelectorAll('[data-lys-kilde]')) b.addEventListener('click', () => { lyd.klik(); vælgKilde(b.dataset.lysKilde === 'roer' ? sidsteRør : b.dataset.lysKilde); });
   for (const b of document.querySelectorAll('[data-lys-gas]')) b.addEventListener('click', () => { lyd.klik(); vælgKilde(b.dataset.lysGas); });
   for (const b of document.querySelectorAll('[data-lys-salt]')) b.addEventListener('click', () => { lyd.klik(); vælgSalt(b.dataset.lysSalt); });
@@ -131,7 +138,7 @@ function opdater(dt) {
   const s = bord.iFlammen();
   if (s) prøvet.add(s);
   const lys = bord.lyset();
-  if (lys !== lysFør && lys === 'lampe') lyd.tændes();
+  if (lys !== lysFør && (lys === 'lampe' || lys === 'solen') && !STREGKODER[lysFør]?.salt) lyd.tændes();
   lysFør = lys;
   if (bord.fremme() && STREGKODER[lys] && !koder.includes(lys)) {
     koder.push(lys);
@@ -143,7 +150,7 @@ function opdater(dt) {
   }
   if (fyrværkeri.opdater(dt)) lyd.klaret();
   if (!trin) saml.opdater(bord.fremme() ? lys : null, koder);
-  bord.ring(ringVises());
+  bord.ring(ringVises(), træk?.id === 'lampe' && kanBag() ? BAG : KILDE);
   if (solkant) {
     solkant.opdater(dt);
     bord.åbnVæg(solkant.åben());
@@ -270,8 +277,8 @@ function visSammenlign(til) {
 function vælgSalt(id) {
   if (!(trin ? SALTE : ALLE_SALTE).includes(id)) return;
   bord.holdSalt(id);
-  // I laboratoriet hører flammen til foran sprækken, når man vælger et salt
-  if (!trin) bord.stil('flamme');
+  // I laboratoriet hører flammen til foran sprækken, når man vælger et salt (og lampen bliver bag den, hvis saltet giver en mørk streg)
+  if (!trin) bord.stil('flamme', bord.bag());
   lyd.elektron();
 }
 
@@ -280,6 +287,14 @@ function vælgKilde(id) {
   bord.stil(id);
   lyd.elektron();
   if (id === 'flamme' && !bord.salt()) bord.holdSalt('natrium');
+}
+
+// Lampen bag flammen: Regnbuen går gennem flammen, og saltets egen farve bliver mørk
+const kanBag = () => !trin && bord.plads() === 'flamme' && !bord.bag() && Boolean(mørkKode(bord.salt()));
+function bagFlammen(salt = bord.salt()) {
+  bord.holdSalt(salt);
+  bord.stil('flamme', true);
+  lyd.elektron();
 }
 
 function forfra() {
@@ -303,7 +318,8 @@ function ting() {
   if (trin !== 'salte') for (const id of trin ? ['lampe', 'flamme', 'roer'] : Object.keys(bord.kilder)) ud.push({ id, slags: 'kilde', punkt: (v) => v.copy(bord.kilder[id].gruppe.position).setY(id === 'flamme' ? 0.75 : 1.2) });
   return ud;
 }
-const målPunkt = (slags, v) => (slags === 'salt' ? bord.flammePunkt(v) : v.copy(KILDE).setY(1.2));
+// (lampen skal hen bag flammen, når den står foran sprækken)
+const målPunkt = (slags, v, id) => (slags === 'salt' ? bord.flammePunkt(v) : v.copy(id === 'lampe' && kanBag() ? BAG : KILDE).setY(1.2));
 
 function påSkærm(v) {
   const r = verden.renderer.domElement.getBoundingClientRect();
@@ -341,7 +357,7 @@ function lavTræk() {
     if (!træk.flyttet && kørerForløb()) forløbRørt();
     træk.flyttet = true;
     træk.gr.trukket = true;
-    if (afstand(påSkærm(målPunkt(træk.slags, tV)), h.clientX, h.clientY) < MÅL) return læg();
+    if (afstand(påSkærm(målPunkt(træk.slags, tV, træk.id)), h.clientX, h.clientY) < MÅL) return læg();
     sigt(h.clientX, h.clientY);
     if (!stråle.ray.intersectPlane(træk.plan, tV)) return;
     if (træk.slags === 'salt') træk.gr.gruppe.position.set(tV.x, Math.max(0.35, tV.y), tV.z);
@@ -367,6 +383,7 @@ function læg() {
   slip();
   if (kørerForløb()) forløbVink('');
   if (slags === 'salt') vælgSalt(id);
+  else if (id === 'lampe' && kanBag()) bagFlammen();
   else vælgKilde(id);
 }
 
@@ -384,37 +401,58 @@ function navneNu() {
   if (trin === 'salte') return SALTE;
   if (trin === 'prisme') return bord.plads() === 'flamme' ? [] : ['lampe', 'flamme'];
   if (trin === 'koder') return [...SALTE.slice(1, 2), 'roer'].filter((id) => !koder.includes(id === 'roer' ? 'hydrogen' : id));
-  return [...ALLE_SALTE, ...Object.keys(RØR), 'lampe'];
+  return [...ALLE_SALTE, ...Object.keys(RØR), 'lampe', 'solen'];
 }
-const HØJDE = { lampe: 2.55, flamme: 2.95, roer: 3.45, helium: 3.45, neon: 3.45 };
+const HØJDE = { lampe: 2.55, flamme: 2.95, roer: 3.45, helium: 3.45, neon: 3.45, solen: 2.7 };
 
 function tegnMærker() {
   const nu = navneNu();
   const r = $('lysVindue').getBoundingClientRect();
-  const brugt = [];
+  // Tavlen med stregkoderne tæller med, så intet navn dækker den
+  const t = $('lysTavle');
+  const brugt = t.hidden ? [] : [{ x: t.offsetLeft, y: t.offsetTop, b: t.offsetWidth, h: t.offsetHeight }];
   for (const [id, m] of mærker) {
     const vis = nu.includes(id) && træk?.id !== id && bord.salt() !== id && !$('lys').classList.contains('fl-slut-kort');
     if (m.hidden === vis) m.hidden = !vis;
     if (!vis) continue;
     m.classList.toggle('kort', !trin);
+    const under = ALLE_SALTE.includes(id) || (id === 'solen' && bord.plads() !== 'solen'); // (det parkerede spejls navn ville ellers dække væggen)
     if (ALLE_SALTE.includes(id)) tV.copy(bord.skeer[id].hjem).setY(-0.25);
-    else tV.copy(bord.kilder[id].gruppe.position).setY(HØJDE[id]);
+    else tV.copy(bord.kilder[id].gruppe.position).setY(under ? -0.25 : HØJDE[id]);
     const p = påSkærm(tV);
     const b = m.offsetWidth;
     const h = m.offsetHeight;
     let x = THREE.MathUtils.clamp(p.x - r.left - b / 2, 6, r.width - b - 6);
-    let y = THREE.MathUtils.clamp(p.y - r.top - (ALLE_SALTE.includes(id) ? 0 : h), 6, r.height - h - 6);
+    let y = THREE.MathUtils.clamp(p.y - r.top - (under ? 0 : h), 6, r.height - h - 6);
     // To mærker står aldrig oven i hinanden (stilguiden B18): under det andet, ellers til højre for det (lave skærme) eller over
-    const rammer = () => brugt.find((q) => x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + h + 3 && y + h + 3 > q.y);
+    const rammer = () => brugt.find((q) => x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y);
     // (et nyt sted kan ramme et tredje navn, så der prøves et par gange)
     for (let q = rammer(), i = 0; q && i < 6; q = rammer(), i++) {
-      if (q.y + h + 3 <= r.height - h - 4) y = q.y + h + 3;
+      if (q.y + q.h + 3 <= r.height - h - 4) y = q.y + q.h + 3;
       else if (q.x + q.b + 4 + b <= r.width - 6) x = q.x + q.b + 4;
       else y = q.y - h - 3;
     }
-    brugt.push({ x, y, b });
+    brugt.push({ x, y, b, h });
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
+  tegnHul(r, brugt);
+}
+
+// Mærket under den mørke streg siger, hvad der mangler (kun når lampen står bag flammen. Solens streger skal man selv finde)
+function tegnHul(r, brugt) {
+  const kode = STREGKODER[bord.lyset()];
+  const vis = !trin && Boolean(kode?.salt) && kode.salt !== 'kalium' && bord.fremme();
+  if (hul.hidden === vis) hul.hidden = !vis;
+  if (!vis) return;
+  const tekst = `Her mangler ${kode.salt}s farve`;
+  if (hul.textContent !== tekst) hul.textContent = tekst;
+  const p = påSkærm(vægPunkt(kode.mørke[0][0], 0.72));
+  const b = hul.offsetWidth, h = hul.offsetHeight;
+  const x = THREE.MathUtils.clamp(p.x - r.left - b / 2, 6, r.width - b - 6);
+  let y = THREE.MathUtils.clamp(p.y - r.top, 6, r.height - h - 6);
+  for (const q of brugt) if (x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y) y = q.y + q.h + 3;
+  hul.style.setProperty('--pil', `${Math.round(p.x - r.left - x)}px`);
+  hul.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
 }
 
 function tegnTavle() {
@@ -533,7 +571,7 @@ function lavSolTræk() {
 
 // ---------- Panelerne ----------
 function panel() {
-  const id = bord.plads() === 'flamme' ? bord.salt() ?? 'tom' : RØR[bord.plads()] ?? 'lampe';
+  const id = bord.plads() === 'flamme' ? (bord.bag() && mørkKode(bord.salt())) || (bord.salt() ?? 'tom') : RØR[bord.plads()] ?? (bord.plads() === 'solen' ? 'solen' : 'lampe');
   if (id === panelVist) return;
   panelVist = id;
   const p = PANEL[id];
@@ -549,7 +587,7 @@ function panel() {
   }
 }
 
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.gaa ? { link: { tekst: k.gaa[1], handling: () => gåTil(k.gaa[0]) } } : {}) });
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.gaa ? { link: { tekst: k.gaa[1], handling: () => gåTil(k.gaa[0]) } } : k.prøv ? { link: { tekst: k.prøv, handling: () => bagFlammen('natrium') } } : {}) });
 function visKort(id, knap) {
   lyd.klik();
   visHvorfor(kort(KORT.find((x) => x.id === id)), knap);
@@ -680,6 +718,8 @@ export function testAdgang() {
     prøvet: () => [...prøvet],
     vælgSalt,
     vælgKilde,
+    bagFlammen,
+    hul: () => (hul.hidden ? '' : hul.textContent),
     lægKode,
     sammenlign: (til) => { visSammenlign(til); return saml.nu(); },
     saml: () => ({ til: samlKontakt.til, ...saml.nu() }),
@@ -688,7 +728,7 @@ export function testAdgang() {
     sol: () => ({ valgt: sol.valgt, lagt: [...sol.lagt], ur: sol.ur, løs: sol.løs?.id ?? null, ...(solkant?.tilstand() ?? { åben: false }) }),
     // Hvor en ting og dens mål står på skærmen (til at trække med musen)
     plads: (id) => påSkærm(ting().find((t) => t.id === id).punkt(new THREE.Vector3())),
-    mål: (slags) => påSkærm(målPunkt(slags, new THREE.Vector3())),
+    mål: (slags, id) => påSkærm(målPunkt(slags, new THREE.Vector3(), id)),
     streg: (nm) => påSkærm(vægPunkt(nm)),
     trækker: () => træk?.id ?? null,
     spol(sek) {

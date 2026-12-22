@@ -1,6 +1,6 @@
 // Lys og farver (#lys, docs/plan-lys.md): teksterne og ordene, linjerne mod NIST, turen "Flammens stregkode" (trin 1-3) med
 // træk med musen og med en finger, et træk uden for tingene, der drejer kameraet, regnbuen, tavlen, laboratoriet, og at et
-// skærmskift midt i et træk rydder op.
+// skærmskift midt i et træk rydder op. PR 3b: de mørke streger (lampen bag flammen og Solens lys) og "Sammenlign" med dem.
 import { readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI, åbnTekst } from './hjaelp.mjs';
 import { STREGKODE } from '../js/data/forloeb/lys.js';
@@ -28,6 +28,13 @@ tjek('fyrværkeriets salte har brede bånd (strontium 600-685 nm, barium 485-533
   iBånd('strontium', 600, 685) && iBånd('barium', 485, 533) && iBånd('kobber', 403, 555) && STREGKODER.strontium.linjer[0][0] === 460.7 && STREGKODER.barium.linjer[0][0] === 553.5 && !STREGKODER.kobber.linjer.length);
 tjek('"Sammenlign" siger det rigtige, panelet har højst fire spørgsmål og højst tre sætninger',
   sammenlign('helium', 'natrium').startsWith('To gule streger ligger tæt') && sammenlign('hydrogen', 'lithium').startsWith('Ingen af stregerne') && sammenlign('strontium', 'natrium').startsWith('Strontium har brede bånd') && KORT.length <= 4 && Object.values(PANEL).every((x) => sætningerI(x.tekst) <= 3));
+// De mørke streger: kun linjer fra atomets laveste trin (og hydrogen i Solen), på samme plads som de lyse, og aldrig helium i sollyset
+const medMørke = Object.entries(STREGKODER).filter(([, k]) => k.mørke);
+const forkertMørk = medMørke.filter(([id, k]) => k.mørke.some(([nm]) => ![...(id === 'solen' ? [...STREGKODER.natrium.linjer, ...STREGKODER.hydrogen.linjer] : STREGKODER[k.salt].linjer)].some(([l]) => l === nm)));
+tjek('de mørke streger ligger præcis, hvor natrium, lithium, kalium og hydrogen lyser, Solen har fem og ikke heliums, og "Sammenlign" siger, hvad der passer',
+  medMørke.length === 4 && !forkertMørk.length && STREGKODER.solen.mørke.length === 5 && !STREGKODER.solen.mørke.some(([nm]) => Math.abs(nm - HELIUM_GUL) < 1)
+  && sammenlign('solen', 'natrium') === 'Natrium passer med en af Solens mørke streger ✓' && sammenlign('hydrogen', 'solen') === 'Hydrogen: Alle fire streger passer ✓' && sammenlign('solen', 'helium').startsWith('Helium passer ikke her') && sammenlign('lithium', 'solen').startsWith('Ingen af de fem')
+  && sammenlign('natrium', 'mørk-natrium').startsWith('Samme sted') && sammenlign('mørk-lithium', 'natrium').startsWith('Ingen af stregerne'), forkertMørk.map(([id]) => id).join());
 tjek('Solens kant: hydrogens fire linjer og heliums gule ved 587,56 nm (NIST), 1,4 nm fra den nærmeste af natriums to',
   SOLKANT.length === 5 && STREGKODER.hydrogen.linjer.every((l) => SOLKANT.includes(l)) && HELIUM_GUL === 587.56 && Math.abs(Math.min(...NATRIUM_TO) - HELIUM_GUL - 1.43) < 0.01);
 // ---------- I browseren ----------
@@ -156,8 +163,8 @@ const lab = await p.evaluate(() => {
   l.spol(4);
   return { ...ud, slukket: !l.fyrværkeri().kører };
 });
-tjek('laboratoriet: seks salte og fem kilder på bordet, strontium giver sine bånd på væggen og tavlen, og raketten slukker igen',
-  lab.ting === 11 && lab.vist === 'strontium' && lab.flader > 30 && lab.raket && lab.slukket && lab.bånd === 5 && lab.titel === 'Strontium' && lab.tavle === 4, JSON.stringify(lab));
+tjek('laboratoriet: seks salte og seks kilder på bordet, strontium giver sine bånd på væggen og tavlen, og raketten slukker igen',
+  lab.ting === 12 && lab.vist === 'strontium' && lab.flader > 30 && lab.raket && lab.slukket && lab.bånd === 5 && lab.titel === 'Strontium' && lab.tavle === 4, JSON.stringify(lab));
 await p.click('#lysSamlKnap');
 await p.click('#lys .lys-stoffer summary');
 await p.click('[data-lys-gas="helium"]');
@@ -171,6 +178,54 @@ await p.click('[data-saml="1"]');
 const næste = await p.evaluate(() => { const l = atomlabTest.lys, a = l.saml(); l.vælgSalt('natrium'); l.spol(4); return { a, b: l.saml() }; });
 tjek('"Sammenlign": helium øverst og strontium (det forrige) nederst, › bladrer, det nye lys rykker det gamle ned, og intet navn er gemt bag feltet',
   saml.til && saml.over === 'helium' && saml.under === 'strontium' && saml.tavle && saml.rør && !saml.gemt.length && næste.a.over === 'helium' && næste.a.under !== 'strontium' && næste.b.over === 'natrium' && næste.b.under === 'helium' && næste.b.svar.startsWith('To gule'), JSON.stringify({ saml, næste }));
+// De mørke streger: lampen trækkes hen bag natriumflammen, regnbuen kommer først, og så den mørke streg og mærket
+await p.click('#lysSamlKnap');
+await stille(p);
+[fra, til] = await p.evaluate(() => [atomlabTest.lys.plads('lampe'), atomlabTest.lys.mål('kilde', 'lampe')]);
+await p.mouse.move(fra.x, fra.y);
+await p.mouse.down();
+await p.mouse.move((fra.x + til.x) / 2, (fra.y + til.y) / 2, { steps: 4 });
+await p.mouse.move(til.x, til.y, { steps: 4 });
+await p.mouse.up();
+const mørk = await p.evaluate(() => {
+  const l = atomlabTest.lys, nu = () => { const { vist, mørk, bag, plads, iFlammen } = l.bord(); return [vist, mørk, bag, plads, iFlammen].join(); };
+  l.spol(2.2);
+  const først = [l.bord().vist, l.bord().mørk ?? 'hel'].join();
+  l.spol(4);
+  const ud = { først, nu: nu(), koder: l.koder().slice(-2).join(), hul: l.hul(), titel: document.getElementById('lysTitel').textContent, streger: document.querySelectorAll('#lysTavle [data-kode="mørk-natrium"] i.mørk').length };
+  l.vælgSalt('lithium');
+  l.spol(4);
+  Object.assign(ud, { lithium: nu(), hul2: l.hul() });
+  l.vælgSalt('strontium');
+  l.spol(5);
+  ud.strontium = nu();
+  return ud;
+});
+tjek('lampen trækkes hen bag den gule flamme: først hele regnbuen, så natriums mørke streg med et mærke, lithium flytter den, og strontium sender lampen væk',
+  mørk.først === 'lampe,hel' && mørk.nu === 'lampe,mørk-natrium,true,flamme,natrium' && mørk.koder.endsWith(',mørk-natrium') && mørk.hul === 'Her mangler natriums farve' && mørk.titel === 'Lampen bag flammen' && mørk.streger === 1
+  && mørk.lithium === 'lampe,mørk-lithium,true,flamme,lithium' && mørk.hul2.includes('lithiums') && mørk.strontium.startsWith('strontium,,false'), JSON.stringify(mørk));
+// Kortet kan gøre det for én, og et tryk på "Lampen" giver den hele regnbue igen
+await p.click('[data-lys-kort="lysMørke"]');
+await p.click('.hk-link:visible');
+const viaKort = await p.evaluate(() => { const l = atomlabTest.lys; l.spol(6); const a = l.bord().mørk; document.querySelector('[data-lys-kilde="lampe"]').click(); l.spol(4); return [a, l.bord().vist, l.bord().mørk, l.hul()].join(); });
+tjek('"Hvorfor er der mørke linjer i sollyset?" har "Se det ske", som stiller lampen bag flammen, og "Lampen" giver hele regnbuen igen', viaKort === 'mørk-natrium,lampe,,', viaKort);
+// Solens lys: strålen, de fem mørke streger, og "Sammenlign" med natrium og hydrogen. Ingen mærker røber, hvad stregerne er
+await p.click('#lysSamlKnap');
+const solen = await p.evaluate(() => {
+  const l = atomlabTest.lys, ud = {};
+  l.vælgSalt('natrium');
+  l.spol(5);
+  document.querySelector('[data-lys-kilde="solen"]').click();
+  l.spol(5);
+  Object.assign(ud, { vist: l.bord().vist, stråle: l.bord().solstråle, natrium: l.saml().svar, mørke: document.querySelectorAll('.lys-saml-over i.mørk').length, hul: l.hul(), titel: document.getElementById('lysTitel').textContent, valgt: document.querySelector('[data-lys-kilde="solen"]').classList.contains('valgt') });
+  l.vælgKilde('roer');
+  l.spol(5);
+  l.vælgKilde('solen');
+  l.spol(5);
+  return { ...ud, hydrogen: l.saml().svar };
+});
+tjek('Solens lys: strålen tændes, fem mørke streger, og natrium og hydrogen passer i "Sammenlign"',
+  solen.vist === 'solen' && solen.stråle === 1 && solen.mørke === 5 && !solen.hul && solen.titel === 'Solens lys' && solen.valgt && solen.natrium.startsWith('Natrium passer') && solen.hydrogen.startsWith('Hydrogen: Alle fire'), JSON.stringify(solen));
 const forfra = await p.evaluate(() => { document.getElementById('lysForfra').click(); const l = atomlabTest.lys, a = { ...l.saml(), koder: l.koder().length, skjult: document.getElementById('lysSaml').hidden }; l.startTur(); const t = l.ting(); document.querySelector('#lys .forløb-linje'); return { a, tur: [t.length, l.trin()] }; });
 tjek('"Forfra" rydder stregkoderne og "Sammenlign", og i turen står kun de tre salte på bordet', !forfra.a.til && forfra.a.skjult && !forfra.a.over && !forfra.a.koder && forfra.tur.join() === '3,salte', JSON.stringify(forfra));
 await p.context().close();
@@ -265,10 +320,11 @@ await stille(p);
 const lav = await p.evaluate(() => {
   const ud = { foldet: document.getElementById('lys').classList.contains('skjul-højre'), oveni: [], antal: 0 };
   const ALLE = ['natrium', 'lithium', 'kalium', 'strontium', 'barium', 'kobber'];
-  for (const [salt, kilde] of [['natrium', 'lampe'], ['natrium', 'roer'], ['lithium', 'flamme'], ['kalium', 'helium'], ['strontium', 'neon'], ['barium', 'flamme'], ['kobber', 'lampe'], ['kobber', 'flamme']]) {
+  for (const [salt, kilde] of [['natrium', 'lampe'], ['natrium', 'roer'], ['lithium', 'flamme'], ['kalium', 'helium'], ['strontium', 'neon'], ['barium', 'flamme'], ['kobber', 'lampe'], ['kobber', 'flamme'], ['natrium', 'solen'], ['natrium', 'bag']]) {
     atomlabTest.lys.vælgSalt(salt);
-    atomlabTest.lys.vælgKilde(kilde);
-    atomlabTest.lys.spol(3);
+    if (kilde === 'bag') atomlabTest.lys.bagFlammen(salt);
+    else atomlabTest.lys.vælgKilde(kilde);
+    atomlabTest.lys.spol(kilde === 'bag' ? 7 : 3);
     const vindue = document.getElementById('lysVindue').getBoundingClientRect();
     const m = [...document.querySelectorAll('.lys-mærke:not([hidden])')].map((x) => ({ navn: x.textContent, r: x.getBoundingClientRect() }));
     ud.antal = Math.max(ud.antal, m.length);
@@ -279,6 +335,8 @@ const lav = await p.evaluate(() => {
       if (ALLE.some((s) => s !== id && s !== salt && skål(s) < skål(id))) ud.oveni.push(`${salt} ${kilde}: ${x.navn} står under en anden skål`);
     }
     m.forEach((x, i) => {
+      const tavle = document.getElementById('lysTavle').getBoundingClientRect();
+      if (x.r.left < tavle.right && x.r.top < tavle.bottom) ud.oveni.push(`${salt} ${kilde}: ${x.navn} dækker tavlen`);
       if (x.r.bottom > vindue.bottom || x.r.right > vindue.right || x.r.left < vindue.left) ud.oveni.push(`${salt} ${kilde}: ${x.navn} uden for`);
       for (const y of m.slice(i + 1)) if (x.r.left < y.r.right && y.r.left < x.r.right && x.r.top < y.r.bottom && y.r.top < x.r.bottom) ud.oveni.push(`${salt} ${kilde}: ${x.navn} og ${y.navn}`);
     });
