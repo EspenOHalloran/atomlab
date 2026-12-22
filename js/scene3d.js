@@ -10,6 +10,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EKSPONERING, BUND, TÅGER, tågeLys } from './data/tonekurve.js';
 import { grafiktrin, vedTrinskift, vogtGrafik, vilHaveGpu, højSkarphed } from './grafiktrin.js';
 
 // Tablets og telefoner (fingre i stedet for mus) får lidt færre effekter, så det kører glat
@@ -51,10 +52,10 @@ export function lavVerden(lærred) {
   renderer.setPixelRatio(skarphed());
   renderer.setSize(innerWidth, innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = EKSPONERING;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x03040c);
+  scene.background = new THREE.Color(BUND);
 
   // Bløde refleksioner på kuglerne
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -480,18 +481,37 @@ function vogtTrin(nu) {
 
 export const kanterSlags = () => verden.kanter instanceof SMAAPass ? 'SMAA' : verden.kanter instanceof FXAAPass ? 'FXAA' : null;
 
-// De farvede tågeskyer er pynt. I vores eget solsystem (fx ved Saturn) er himlen sort med stjerner, så der slås de fra.
+// Tågeskyerne er pynt. I vores eget solsystem (fx ved Saturn) er himlen sort med stjerner, så der slås de fra.
 const tågeSkyer = [];
 export function visTåger(til) {
   for (const t of tågeSkyer) t.visible = til;
 }
 export const tågerVist = () => tågeSkyer.some((t) => t.visible);
 
-// Stjerner i tre størrelser og nogle farvede tågeskyer langt væk
+// Himlen: en gruppe langt væk, der drejer langsomt. Mælkevejen fra et kort (forslag 1b) lægges ind her som en kugle i
+// samme gruppe, tegnet før stjernerne.
 function lavStjernehimmel(scene) {
   const himmel = new THREE.Group();
+  lavStjerner(himmel);
+  lavTåger(himmel);
+  himmelDrejet.add(himmel);
+  scene.add(himmelDrejet);
+  verden.opdateringer.add((dt) => { himmel.rotation.y += dt * 0.004; });
+}
+
+// Stjerner i tre størrelser. Som på en rigtig nattehimmel er der mange svage og få klare, og de klare har deres egen farve
+// (22. december 2026, da de blå pletter gik ud). lys = [mindst, mest] for hver størrelse. Over 1 giver gløden en lille
+// glorie, så en håndfuld klare stjerner i billedet skiller sig ud. Samme antal prikker som før, så prisen er den samme.
+const STJERNE_LYS = [[0.6, 1.4], [0.9, 2.4], [1.6, 4.5]];
+const STJERNE_FARVER = [[0xa9c4ff, 0.35], [0xf4f6ff, 0.35], [0xffe9c4, 0.2], [0xffc48a, 0.1]]; // [farve, andel]
+function stjerneFarve(farve) {
+  let x = Math.random();
+  const [hex] = STJERNE_FARVER.find(([, andel]) => (x -= andel) < 0) ?? STJERNE_FARVER[0];
+  return farve.set(hex);
+}
+function lavStjerner(himmel) {
   const antal = LAV_KVALITET ? [900, 300, 60] : [1800, 600, 120];
-  const størrelser = [1.4, 2.4, 4.0];
+  const størrelser = [1.6, 2.8, 5.2];
   const prik = lavPrikTekstur();
   antal.forEach((n, lag) => {
     const pos = new Float32Array(n * 3);
@@ -500,8 +520,8 @@ function lavStjernehimmel(scene) {
     for (let i = 0; i < n; i++) {
       const v = new THREE.Vector3().randomDirection().multiplyScalar(700 + Math.random() * 600);
       pos.set([v.x, v.y, v.z], i * 3);
-      // Stjerner er hvide, blålige eller gullige
-      farve.setHSL(Math.random() < 0.5 ? 0.6 : 0.12, 0.6, 0.75 + Math.random() * 0.25);
+      const [mindst, mest] = STJERNE_LYS[lag];
+      stjerneFarve(farve).multiplyScalar(mindst + (mest - mindst) * Math.random() ** 2);
       farver.set([farve.r, farve.g, farve.b], i * 3);
     }
     const geo = new THREE.BufferGeometry();
@@ -513,27 +533,20 @@ function lavStjernehimmel(scene) {
     });
     himmel.add(new THREE.Points(geo, mat));
   });
+}
 
-  const tåger = [
-    [0x5b2bff, new THREE.Vector3(-600, 200, -900), 1100],
-    [0x0fa3c9, new THREE.Vector3(700, -150, -800), 900],
-    [0xc12e8a, new THREE.Vector3(200, 500, 900), 1000],
-    [0x2b4bff, new THREE.Vector3(-500, -400, 700), 900],
-  ];
-  const tågeTekstur = lavPrikTekstur(true);
-  for (const [farve, sted, str] of tåger) {
+// Fire store, meget svage tågeskyer (farverne og pladserne står i js/data/tonekurve.js)
+function lavTåger(himmel) {
+  const tekstur = lavPrikTekstur(true);
+  for (const [farve, sted, bredde] of TÅGER) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: tågeTekstur, color: farve, transparent: true, opacity: 0.22,
-      depthWrite: false, blending: THREE.AdditiveBlending,
+      map: tekstur, color: new THREE.Color().setRGB(...tågeLys(farve)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     }));
-    sprite.position.copy(sted);
-    sprite.scale.setScalar(str);
+    sprite.position.set(...sted);
+    sprite.scale.setScalar(bredde);
     himmel.add(sprite);
     tågeSkyer.push(sprite);
   }
-  himmelDrejet.add(himmel);
-  scene.add(himmelDrejet);
-  verden.opdateringer.add((dt) => { himmel.rotation.y += dt * 0.004; });
 }
 
 // Stjernehimlen kan drejes med et planetsystem (js/solsystem/rejse.js drejer systemet, når kameraet er ved et sted

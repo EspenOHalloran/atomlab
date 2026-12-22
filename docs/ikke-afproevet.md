@@ -13,11 +13,7 @@
   - *Gør på hver måne:* Tryk på den gule ring, og se billeder/s på vej ned. Tryk "Nulstil", stå stille i 10 s, drej hovedet i 10 s, og tryk ▶ i 10 s (på Titan også "🌊 Ned til søen"). Tryk "Kopiér". Slå så kontakterne i måleren fra én ad gangen, 5 s med hver, og skriv billeder/s ned.
   - *Vigtigst på Iris Xe:* Titans sø med og uden "Spejling af kysten", og Europa med og uden "Detaljerne tæt på".
   - *Godt nok:* ca. 60 billeder/s, når I står stille, mindst ca. 30, når I drejer og flyver, og højst ca. 150 MB "Teksturer i grafikkortet" på tabletten. Ellers skrues der ned for det, der koster mest.
-- **2. Europas skygger (Iris Xe og RTX 4060, kort på Tab A11, ca. 10 min):**
-  - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Europa, land i Conamara. Klokken sættes i Indstillinger.
-  - *Gør:* Se mod Jupiter kl. 17, og vend jer så helt om mod øst. Se derefter mod Jupiter kl. 16, 10 og 06.36. Tryk til sidst ▶.
-  - *Godt nok:* I kan se isen og bakkernes form inde i skyggerne, der er ingen sorte huller eller striber, kl. 10 er lige så fin som før, og skyggerne glider uden blink. På tabletten er skråningen ikke for grå.
-  - *Kendte fejl:* Kl. 06.36 mangler to skygger, kl. 16 er to for korte, og kl. 17 mod øst er der et lille, falsk stykke bag blokken til højre. Sig til, hvis det ser mærkeligt ud, eller hvis skyggerne er blevet for lyse. Er de stadig grimme, tones de ned.
+- **2. Europas skygger:** godkendt 22. december 2026 ("skyggerne på europa er fine nu").
 - **3. Skyggekanten, stenene og lyset i skyggerne (RTX 4060 på Høj og Iris Xe, ca. 10 min):**
   - *Hvor:* "Stå på månerne" med måleren, mest Enceladus og så Europa.
   - *Gør:* Se på kanten af bakkens store skygge. Se på stenene 1-5 m væk, også med kikkerten. Se ind i skyggen, og tryk ▶ i 20 s. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
@@ -56,7 +52,11 @@
   - *Hvor:* Solsystemet med måleren, Mars › Gale › "🧍 Stå på Mars" ved "Hos Curiosity nu".
   - *Gør:* Tryk "Nulstil", kig rundt med fingeren i 15 s, og skriv billeder/s og "Ryk over 50 ms" ned. Gør det fem gange: alt til, uden "Sten og skygge i krogene", uden "Roveren", uden "Fotoet" og med "Skarphed 1,0" (slå hver tilbage igen). Tryk "Kopiér". Gå så til Naukluft, og kig på stenene.
   - *Godt nok:* Det føles glat at kigge rundt, landskabet er ikke tydeligt sløret, roveren står på jorden med en skygge, der passer, og stenene ser forskellige ud. Den kontakt, der giver flest billeder/s, er den, der skrues ned.
-- **11. Turlinjen på forsiden (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
+- **11. Himlen og ankomsten til Jorden (Tab A11 og pc, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Solsystemet › Jorden.
+  - *Gør:* Tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Åbn så Jorden, og rør ikke skærmen i 5 s. Genindlæs siden for at se ankomsten igen.
+  - *Godt nok:* Billeder/s er som før. Himlen har ingen blå pletter og er ikke kedelig. Ved Jorden siger man wow, når Solen kommer op over randen, det hakker ikke undervejs, og et tryk springer over. Er den for lang eller for kort, så skriv det. Er den god, kommer Mars, Jupiter og Saturn bagefter.
+- **12. Turlinjen på forsiden (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
   - *Gør:* Åbn forsiden, og sig: "Find en tur, hvor man lander på en måne." Lad ham bagefter trykke "Overrask mig" et par gange.
   - *Se efter:* Hvor leder han først, og hvor længe tager det? Ser han den blå knap, og opdager han, at den skifter, når ringen drejes? Kører ringen stadig glat på tabletten, også når den snurrer?
   - *Spørg bagefter:* Hvor mange ture tror du, der er? (Der er 26. Svarer han under ti, siger forsiden det ikke godt nok.)

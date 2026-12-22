@@ -205,6 +205,8 @@ Retningen, "Indhold" punkt 2, siger "lad brugeren gætte" og får tilføjet "hvo
 **Fundet undervejs, ikke rettet:** Hvad brænder egentlig? trin 1 siger "Røgen er stearin, der er fordampet". Den hvide røg, man ser, er damp, der er blevet til en tåge af små dråber, og det siger `js/data/ild.js` (linje 78) også rigtigt. Forslag til Så: "Røgen er stearindamp, der er blevet til en tåge af små dråber, og den kan brænde." Tages i PR 3. Jeg har ikke faktatjekket teksterne i øvrigt.
 
 ## 6. Jeres valg
+**Jeres svar 22. december 2026: "Byg færre gæt"**, efter anbefalingerne: ja til 1-7, nej til 8. PR 3-7 bygges først, når I har prøvet PR 1 og 2.
+
 | # | Valg | Anbefaling |
 |---|---|---|
 | 1 | Reglen: 1-2 gæt pr. tur, kun med (a), (b) og (c) | Ja |

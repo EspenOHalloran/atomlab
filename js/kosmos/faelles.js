@@ -14,6 +14,26 @@ export function prikTekstur() {
   return (skarp ??= lavPrikTekstur());
 }
 
+// Solens skær set fra en klode: kraftigt helt inde og meget svagt udad (1/r²). Den bløde prik falder næsten jævnt og ligner
+// en flad skive, når Solen står op bag kloden (ankomsten til Jorden, 22. december 2026).
+let skær = null;
+export function skærTekstur() {
+  if (skær) return skær;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (let i = 0; i <= 32; i++) {
+    const r = (i / 32) ** 2; // flest trin inde ved midten
+    grad.addColorStop(r, `rgba(255,255,255,${(((1 - r) ** 2) / (1 + 60 * r * r)).toFixed(4)})`);
+  }
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  skær = new THREE.CanvasTexture(c);
+  skær.colorSpace = THREE.SRGBColorSpace;
+  return skær;
+}
+
 // En lysende glorie (fx om en stjerne)
 export function glød(farve, størrelse, opacitet = 1) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({

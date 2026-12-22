@@ -43,4 +43,5 @@
 - `vaerktoejer/merkur.mjs [størrelse] [hel hoej caloris pol8 pol16 polen polenuden sydpol hurtig]` tager billeder af Merkur med fuld grafik og måler billeder i sekundet (MP1: målingen af polen med anisotropi 8 og 16 og med og uden polkortet).
 - `vaerktoejer/pluto.mjs [størrelse] [hel ude dans modlys charon hjertet bjerge nord syd forside tur1-tur5 træ:<navn> navne]` tager billeder af Pluto og Charon med fuld grafik og måler billeder i sekundet (MP3, flybyens stop og træet fra MP4). Billederne lægges i `tests/billeder/pluto-fuld/`.
 - `vaerktoejer/maanen-lys.mjs` tager billeder af Månen i Solsystemet med fuld grafik: skyggegrænsen med 4k-højderne, natsiden og "Lys på hele Månen" (19. november 2026).
+- `vaerktoejer/ankomst-billeder.mjs [navn] [bredde højde] [tidspunkt]` tager billeder gennem ankomsten til Jorden (`ANDELE=0,0.35,1` vælger stederne, `TOUCH=1` er tablet eller telefon).
 - `vaerktoejer/kloder.mjs` tager billeder af Jorden og Månen tæt på i forskelligt lys (dag, glimt i havet, tusmørke, nat, modlys, kanten, fuldmåne og halvmåne). Siden `vaerktoejer/kloder.html` viser dem alene, og man kan selv dreje og zoome.
