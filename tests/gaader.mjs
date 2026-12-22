@@ -21,8 +21,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 
 // ---------- Uden browser: teksterne ----------
 const kort = GÅDER.filter(bygget);
-tjek(`syv gåder i oversigten, de to om liv skilt ad, og alle syv er bygget (${kort.map((g) => g.id).join()})`,
-  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante' && kort.length === 7);
+tjek(`otte gåder i oversigten, de to om liv skilt ad, og alle otte er bygget (${kort.map((g) => g.id).join()})`,
+  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119' && kort.length === 8);
 const ord = (t) => t.split(/\s+/).filter(Boolean).length;
 // "ca." og datoer som "12. november" slutter ikke en sætning
 const sætninger = (t) => t.replace(/\bca\./g, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
@@ -44,7 +44,7 @@ for (const g of kort) {
   const [skærm, id] = g.seDet[0].split(':');
   const [, , sted] = g.seDet[0].split(':');
   if (sted && !(skærm === 'solsystem' && id === 'mars' && MARS[sted])) fejlTekst.push(`${g.id}: stedet ${sted} findes ikke`);
-  if (!(FÆNOMEN_IDER[skærm]?.includes(id) || g.seDet[0] === 'liv:protein' || g.seDet[0] === 'kvante:stor' || (!id && SKÆRME.some((s) => s.id === skærm)))) fejlTekst.push(`${g.id}: "Se det selv" peger på ${g.seDet[0]}`);
+  if (!(FÆNOMEN_IDER[skærm]?.includes(id) || g.seDet[0] === 'liv:protein' || g.seDet[0] === 'kvante:stor' || (skærm === 'system' && id >= 1 && id <= 118) || (!id && SKÆRME.some((s) => s.id === skærm)))) fejlTekst.push(`${g.id}: "Se det selv" peger på ${g.seDet[0]}`);
   if (g.ord.length > 2 || !g.ord.every((o) => ORDBOG.some((x) => x.id === o))) fejlTekst.push(`${g.id}: fagordene ${g.ord.join()}`);
   for (const t of g.trin) if (t.hvorfor && !HVORFOR[t.hvorfor]) fejlTekst.push(`${g.id}: "Hvorfor?" ${t.hvorfor} findes ikke`);
 }
@@ -194,15 +194,29 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
     /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:overblik');
 }
 tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver med et kort navn',
-  påSkinnen().map((g) => g.id).join() === 'antistof,kvante,begyndelsen,liv,planet9,sorthul,moerktstof' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
+  påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,liv,planet9,sorthul,moerktstof' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
+
+// Gåde 6 (22. december 2026): grundstof 119. Tallene, forbeholdene og stregerne (docs/fakta-gaader-grundstof119.md)
+{
+  const g = GÅDER.find((x) => x.id === 'grundstof119');
+  const sc = g.scene;
+  const alt = JSON.stringify(g);
+  tjek('Grundstof 119: ingen tekst siger, at 119 eller 120 er fundet, og "ingen har meldt" har en dato',
+    !/11[9]\D{0,30}(er|blev) (fundet|lavet|opdaget)/.test(alt) && /Ingen har meldt[^.]*\(22\. december 2026\)/.test(g.trin[2].måder[0].efter) && /Sådan stod det i december 2026/.test(g.dato));
+  tjek('Grundstof 119: linjen før svaret i trin 2 siger ikke, at øen ikke er nået (A6), og der står intet tal for, hvor det stopper',
+    !/nået|\bø(en)?\b/i.test(sc.kort) && !/stopper ved/.test(alt) && /ingen har nået den/.test(g.trin[1].gæt.valg[1].efter));
+  const linjer = [sc.start, sc.forbi, sc.preller, sc.smelter, ...sc.kæde, sc.deler, sc.kort, sc.kortSvar, sc.maskine];
+  tjek('Grundstof 119: scenens linjer er korte (højst 28 ord), "Sig det til en ven" er én sætning, og stregerne forklares',
+    linjer.every((l) => l && ord(l) <= 28) && sætninger(g.ven) === 1 && sc.ærligt.includes(STREG_FORKLARING), linjer.filter((l) => ord(l) > 28).join(' | '));
+}
 
 // E20: ord for skalaen, linjen første gang og den første gåde
 {
   const ordene = påSkinnen().map((g) => skalaOrd(g.størrelse));
   tjek('E20: hver gåde på skinnen har et ord for skalaen (Antistof "mindre end et atom", Mørkt stof "galakser")',
     ordene.every(Boolean) && ordene[0] === 'mindre end et atom' && ordene.at(-1) === 'galakser' && skalaOrd(-8) === 'molekyler' && skalaOrd(7) === 'planeter', JSON.stringify(ordene));
-  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af syv gåder"), og man starter ved Antistof',
-    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af syv gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
+  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af otte gåder"), og man starter ved Antistof',
+    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af otte gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
 }
 
 // ---------- I browseren ----------
@@ -234,7 +248,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   });
   const først = await K();
   tjek('G4b første gang: kun Antistof er tændt, tæt foran, med linjen "Videnskaben er ikke færdig" og uden pilene',
-    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af syv gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
+    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af otte gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
   tjek('E20: pilene er rene pile med et navn til skærmlæseren, og knappen viser skalaen ("mindre end et atom")',
     først.pileTekst === '‹|Mindre gåde,›|Større gåde' && først.skala === 'mindre end et atom', JSON.stringify(først));
   await page.click('#gaaderInd');
@@ -243,23 +257,24 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4b: "Flyv ind" flyver ind i lyset og åbner kortet bagefter', flyver.flyver && !flyver.kort && ind, JSON.stringify(flyver));
   await page.keyboard.press('Escape');
   const ud = await K();
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 7 && !atomlabTest.gaader.skinne().flyver());
+  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8 && !atomlabTest.gaader.skinne().flyver());
   tjek('G4b: Esc går fra kortet til skinnen, kameraet trækker sig ud, og lysene tændes ("Der er flere.")',
     !ud.kort && ud.flyver && ud.tændte === 1 && ud.linje === 'Der er flere.' && tændt && await T(() => localStorage.getItem('atomlabGaaderSkinne') === '1'), JSON.stringify(ud));
   // Piletasten og knappen "større ›" flytter fokus op ad stien
   await page.keyboard.press('ArrowRight');
   await page.click('[data-skinne="1"]');
-  await page.keyboard.press('ArrowRight'); // tre skridt: Kvanteverdenen og Livets begyndelse står før Liv andre steder
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight'); // fire skridt: Grundstof 119, Kvanteverdenen og Livets begyndelse står før Liv andre steder
   const flyttet = await K();
   tjek('G4b: piletasten og "større ›" flytter til den næste større gåde, og linjen "Der er flere." går væk', flyttet.fokus === 'liv' && flyttet.spm === 'Er der liv andre steder?' && flyttet.linje === '', JSON.stringify(flyttet));
   // Et tryk på lyset ved siden af glider derhen, og et træk mod venstre går mod de større
-  await vent(page, () => Math.abs(atomlabTest.gaader.skinne().pos() - 3) < 0.02);
+  await vent(page, () => Math.abs(atomlabTest.gaader.skinne().pos() - 4) < 0.02);
   // Navnene er HTML-tekst (skarp), naboernes navne kan ses, og navnet på gåden i fokus bliver stående (20. november 2026),
   // og kun det er markeret som fokus. Fjerne navne (mere end ca. 2 pladser væk) er tonet ud.
   const nv = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   const navn = (t) => nv.find((n) => n.tekst.startsWith(t));
   tjek('skarpere: navnene på skinnen er HTML-tekst på mindst 14 px, naboernes navne ses, og gåden i fokus har sit navn stående',
-    nv.length === 9 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
+    nv.length === 10 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
     && navn('Liv andre steder')?.synlig && navn('Liv andre steder')?.fokus && nv.filter((n) => n.fokus).length === 1, JSON.stringify(nv));
   tjek('navnene: kun navne tæt på fokus ses (ingen fjerne navne oven i naboernes lys)', nv.filter((n) => n.synlig).length <= 5, JSON.stringify(nv.filter((n) => n.synlig).map((n) => n.tekst)));
   // Et tryk på naboen (Planet 9) glider derhen. Så står Sort hul ved siden af, og dens lampe tegnes af linsen fra Kosmos
@@ -333,7 +348,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.reload();
   await vent(page, påSkinne, null, 15000);
   const igen = await K();
-  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === 7, JSON.stringify(igen));
+  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === 8, JSON.stringify(igen));
 
   // "Næste gåde ›" flyver ud, glider et skridt og ind i den næste større gåde
   await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 6; i++) g.næste(); });
@@ -527,7 +542,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const z = await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(atomlabTest.gaader.skinne().zoom())))));
   const kort = await vent(page, () => atomlabTest.gaader.vist()?.id === 'antistof');
   await page.keyboard.press('Escape');
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 7);
+  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8);
   tjek('G4b ROLIG: kameraet hopper (ingen flyvning), kortet åbner efter toningen, og lysene står tændt med det samme', z === 2 && kort && tændt, JSON.stringify({ z, kort, tændt }));
   await ctx.close();
 }
@@ -704,6 +719,62 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('Planet 9 trin 3: Rubin fotograferer himlen felt for felt, og til sidst "Sig det til en ven"',
     r1?.felter > 30 && r2.fotograferet > r1.fotograferet && ven.startsWith('Sig det til en ven: Måske er der en planet mere'), JSON.stringify({ r1, r2, ven }));
+  await ctx.close();
+}
+
+// Grundstof 119 i 3D (gåde 6): "Skyd" (forbi, preller af, smelter), kæden 118 → 116 → 114 → 112, kortet med øen, cyklotronen
+// og vejen til Værkstedet
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
+  const T = (f, a) => page.evaluate(f, a);
+  await vent(page, påSkinne, null, 15000);
+  tjek('Skinnen er en åben sti med otte gåder: enderne er grå, og de to yderste kan ikke gå videre', await T(() => {
+    const s = atomlabTest.gaader.skinne();
+    const pil = (r) => document.querySelector(`[data-skinne="${r}"]`);
+    for (let i = 0; i < 12; i++) pil(-1).click();
+    const mindst = s.fokus() === 'antistof' && pil(-1).disabled && !pil(1).disabled;
+    for (let i = 0; i < 12; i++) pil(1).click();
+    return !s.lukket() && mindst && s.fokus() === 'moerktstof' && pil(1).disabled && !pil(-1).disabled;
+  }));
+  await T(() => atomlabTest.gaader.visGåde('grundstof119'));
+  const klar = await vent(page, () => atomlabTest.gaader.scene()?.scene()?.skud?.fase === 'klar', null, 15000);
+  const L = () => T(() => document.getElementById('gaadeLinje').textContent);
+  // Skyder med knappen og spoler, til kernen er ude af billedet (eller smeltet sammen)
+  const skyd = async () => {
+    await page.click('#gaadeSceneKnapper [data-id="skyd"]');
+    return T(() => { const sc = atomlabTest.gaader.scene(); let u = null; for (let i = 0; i < 200; i++) { sc.spol(1 / 30); const q = sc.scene().skud; u = q.udfald ?? u; if (q.fase !== 'flyver') return { ...q, udfald: u }; } return sc.scene().skud; });
+  };
+  const [et, to, tre] = [await skyd(), await skyd(), await skyd()];
+  tjek('Grundstof 119: "Skyd" virker: det første skud går forbi, det andet preller af, og det tredje smelter sammen',
+    klar && et.udfald === 'forbi' && et.fase === 'klar' && to.udfald === 'preller' && tre.fase === 'smelter' && tre.lykkedes && tre.skudt === 3 && /smeltede sammen/.test(await L()), JSON.stringify({ et, to, tre }));
+  // Kæden: protoner og neutroner i kernen ved hvert led (det, der er talt i kuglerne, ikke i teksten)
+  const led = await T(() => { const sc = atomlabTest.gaader.scene(); const ud = []; let slut = null; for (let i = 0; i < 1800 && !slut; i++) { sc.spol(1 / 30); const q = sc.scene().skud; if (q.fase === 'kæde' && ud.at(-1)?.z !== q.z) ud.push({ z: q.z, n: q.n, skilt: q.skilt, spredt: q.spredt }); if (q.fase === 'slut') { sc.spol(1); slut = sc.scene().skud; } } return { ud, slut }; });
+  tjek('Grundstof 119: 20 + 98 = 118 protoner og 297 - 3 = 294 partikler, og kæden er 118 → 116 → 114 → 112 med det rigtige skilt',
+    led.ud.map((q) => q.z).join() === '118,116,114,112' && led.ud.map((q) => q.z + q.n).join() === '294,290,286,282' && led.ud.every((q) => q.skilt === q.z && q.spredt < 1.2), JSON.stringify(led.ud));
+  tjek('Grundstof 119: til sidst deler nummer 112 sig i to, og ingen protoner forsvinder',
+    led.slut?.z + led.slut?.delt === 112 && Math.min(led.slut.z, led.slut.delt) > 30 && led.slut.knap === 'Skyd igen', JSON.stringify(led.slut));
+  // Uden skud: "Næste ›" viser kæden af sig selv
+  await T(() => atomlabTest.gaader.visGåde('planet9'));
+  await T(() => atomlabTest.gaader.visGåde('grundstof119'));
+  await vent(page, () => atomlabTest.gaader.scene()?.scene()?.skud?.fase === 'klar', null, 15000);
+  await page.click('#gaadeTrin .fl-næste');
+  const selv = await T(() => { const sc = atomlabTest.gaader.scene(); sc.spol(12); return sc.scene().skud; });
+  tjek('Grundstof 119: "Næste ›" uden skud skyder selv, og kæden vises', selv.lykkedes && selv.skudt === 1 && ['kæde', 'deler', 'slut'].includes(selv.fase), JSON.stringify(selv));
+  await page.click('#gaadeTrin .fl-næste');
+  const kortFør = await T(() => { atomlabTest.gaader.scene().spol(3); return atomlabTest.gaader.scene().scene().kort; });
+  await page.click('#gaadeTrin .fl-næste');
+  const kortEfter = await T(() => { atomlabTest.gaader.scene().spol(3); return atomlabTest.gaader.scene().scene().kort; });
+  tjek('Grundstof 119: øen (stiplet) og GÆT kommer først efter svaret, og den ligger 7 neutroner længere ude end det, man har lavet',
+    !kortFør.ø && !kortFør.stempel && kortFør.zoom === 0 && kortFør.felter > 250 && kortEfter.ø && kortEfter.stempel && kortEfter.zoom === 1 && kortEfter.mangler === 7, JSON.stringify({ kortFør, kortEfter }));
+  await page.click('#gaadeTrin .fl-næste');
+  const mask = await T(() => { atomlabTest.gaader.scene().spol(4); return atomlabTest.gaader.scene().scene().maskine; });
+  for (let i = 0; i < 2; i++) await page.click('#gaadeTrin .fl-næste');
+  const ven = await L();
+  tjek('Grundstof 119 trin 3: kernerne går i en spiral ud til pladen, og til sidst står "Sig det til en ven"',
+    mask.vist && mask.mindst < 1 && mask.størst > 2.7 && mask.ramt > 0 && /^Sig det til en ven: Forskere prøver lige nu/.test(ven), JSON.stringify({ mask, ven }));
+  await page.click('#gaadeSceneKnapper [data-gaa="vaerksted:118"]');
+  tjek('data-gaa="vaerksted:118" åbner Værkstedet med opgaven "Byg Oganesson-294"',
+    await vent(page, () => location.hash === '#vaerksted' && /Oganesson-294/.test(document.getElementById('vaerksted').textContent), null, 20000));
   await ctx.close();
 }
 
