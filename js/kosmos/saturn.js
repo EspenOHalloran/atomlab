@@ -15,6 +15,7 @@ import { lavEnceladus } from '../solsystem/fontaener.js';
 import { lavTitan } from '../solsystem/atmosfaere.js';
 import { lavIsmåne } from '../solsystem/maane.js';
 import { lavRejse } from '../solsystem/rejse.js';
+import { lavAnkomst } from '../solsystem/ankomst.js';
 import { lavFlyby } from '../solsystem/flyby.js';
 import { navneTil, navneKnap } from '../solsystem/navne.js';
 import { SIDE, SIDER } from '../data/sider/saturn.js';
@@ -241,6 +242,14 @@ export default {
     // ---------- Kameraets rejse ----------
     const rejse = lavRejse({ system, verden });
     rejse.grænser(SATURN_R / S * 1.25, 450);
+    // Første gang kommer kameraet ind over natsiden. Solen lyser på ringenes sydside, så dér ses de bagfra med lyset
+    // igennem og Saturns skygge tværs over, og på vejen om på dagsiden går kameraet ned gennem ringenes plan.
+    const ankomst = lavAnkomst({
+      id: 'saturn', rejse, verden, gruppe, radius: SATURN_R / S, sol: () => sol, min: SATURN_R / S * 1.25, max: 450,
+      skær: { sprite: solGlød, størrelse: 0.36 }, klar: () => egneMangler === 0,
+    });
+    const ringLys = ringe.mesh.material.uniforms.uLys;
+    const RING_LYS = ringLys.value;
     const nul = new THREE.Vector3();
     const hjælp = new THREE.Vector3();
     const hjælp2 = new THREE.Vector3();
@@ -264,6 +273,7 @@ export default {
     let baner = true; // månerne kredser (kun i oversigten)
 
     function flyvTilSaturn(v, færdig) {
+      ankomst.stop();
       rejse.flyv({
         fokus: () => nul,
         afstand: v.afstand ?? passer(v.afstandFra ?? v.passer),
@@ -274,6 +284,7 @@ export default {
       });
     }
     function flyvTilMåne(m, { retning, færdig } = {}) {
+      ankomst.stop();
       hentKort(m);
       rejse.flyv({
         fokus: fokusPå(m),
@@ -345,6 +356,7 @@ export default {
       if (stop.fokus === 'saturn') flyvTilSaturn(stop);
       else if (stop.fokus === 'ringe') {
         ringKm = RING_FRA;
+        ankomst.stop();
         rejse.flyv({
           fokus: fokusRinge,
           afstand: stop.afstand,
@@ -371,7 +383,7 @@ export default {
     const peg = new THREE.Vector2();
     const skala = new THREE.Vector3();
     let ned = null;
-    const vedNed = (h) => { ned = { x: h.clientX, y: h.clientY }; };
+    const vedNed = (h) => { ned = ankomst.brugte(h) ? null : { x: h.clientX, y: h.clientY }; };
     const vedOp = (h) => {
       if (!ned || rejse.flyver || flyby.kører || Math.hypot(h.clientX - ned.x, h.clientY - ned.y) > 8) return;
       const r = lærred.getBoundingClientRect();
@@ -410,7 +422,10 @@ export default {
     const op = new THREE.Vector3(0, 1, 0);
     const kamPos = new THREE.Vector3();
     function hvertBillede(dt) {
-      rejse.opdater(dt);
+      rejse.opdater(ankomst.opdater(dt));
+      const fremme = THREE.MathUtils.smoothstep(ankomst.fremme, 0.75, 1); // banerne og navnene kommer til sidst i ankomsten
+      // Bagfra i modlys er ringene så lyse, at striberne forsvinder. Under ankomsten dæmpes de, som når et kamera blænder ned
+      ringLys.value = RING_LYS * (ankomst.kører ? THREE.MathUtils.lerp(0.4, 1, THREE.MathUtils.smoothstep(ankomst.fremme, 0.45, 0.65)) : 1);
       const k = rejse.skala;
       // I modlys står Solen næsten lige bag det, vi kigger på, set fra kameraet
       if (modlys) {
@@ -419,7 +434,7 @@ export default {
       } else solNu.copy(sol);
       for (const s of [solKerne, solGlød]) s.position.copy(kamera.position).addScaledVector(solNu, 600);
       // Banerne ses kun, når kameraet er et stykke væk (tæt på en måne ville de skære tværs gennem billedet)
-      const baneLys = 0.22 * THREE.MathUtils.smoothstep(rejse.afstand, 5, 15);
+      const baneLys = 0.22 * THREE.MathUtils.smoothstep(rejse.afstand, 5, 15) * fremme;
       for (const m of måner) {
         m.bane.material.opacity = baneLys;
         m.bane.visible = baneLys > 0.005;
@@ -431,7 +446,8 @@ export default {
         m.krop.scale.setScalar(større);
         const str = (afstand * 0.018) / k;
         const vinkel = rVerden / afstand; // hvor stor månen ser ud
-        m.etiket.visible = navneTil() && vinkel < 0.03;
+        m.etiket.visible = navneTil() && vinkel < 0.03 && fremme > 0;
+        m.etiket.material.opacity = fremme;
         m.etiket.scale.set((m.etiket.scale.x / m.etiket.scale.y) * str, str, 1);
         m.etiket.position.copy(m.plads.position).add(hjælp.set(0, m.r * større + str * 0.8, 0));
         m.klode.sæt(solNu, m.id === 'titan' ? dt : tid);
@@ -461,6 +477,7 @@ export default {
         clearTimeout(forhåndUr);
         ring.dispose();
         verden.opdateringer.delete(hvertBillede);
+        ankomst.stop();
         rejse.stop();
         orbit.minDistance = gammelt.min;
         orbit.maxDistance = gammelt.max;
@@ -480,6 +497,8 @@ export default {
           return { x: r.left + ((hjælp.x + 1) / 2) * r.width, y: r.top + ((1 - hjælp.y) / 2) * r.height };
         },
         visning: () => visning,
+        ankomst: () => ankomst,
+        sol: () => solNu.toArray(),
         navne: () => måner.filter((m) => m.etiket.visible).map((m) => m.id),
         tur: () => ({ trin: flyby.trin, flyver: rejse.flyver, skala: rejse.skala, afstand: rejse.afstand }),
         hop: () => rejse.hop(), // gør den igangværende flyvning færdig

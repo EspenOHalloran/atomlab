@@ -17,6 +17,7 @@ import { lavKlippeplanet } from '../solsystem/klippeplanet.js';
 import { lavLuft } from '../solsystem/atmosfaere.js';
 import { lavSkyer, lokalTid } from '../solsystem/skyer.js';
 import { lavRejse } from '../solsystem/rejse.js';
+import { lavAnkomst } from '../solsystem/ankomst.js';
 import { lavFlyby } from '../solsystem/flyby.js';
 import { måneForstørrelse } from '../solsystem/maanestr.js';
 import { navneTil, navneKnap } from '../solsystem/navne.js';
@@ -420,6 +421,11 @@ export default {
     let overdriv = 1; // glider mod 1 eller OVERDRIV
     const minOverblik = () => R * (1.012 + 0.0065 * overdriv); // over toppen af Olympus Mons
     rejse.grænser(minOverblik(), R * 15);
+    // Første gang kommer kameraet ind over natsiden, hvor den tynde, støvede luft lyser op i kanten, når Solen står op
+    const ankomst = lavAnkomst({
+      id: 'mars', rejse, verden, gruppe, radius: R, sol: () => sol, min: minOverblik(), max: R * 15,
+      skær: { sprite: solGlød, størrelse: 0.45 }, klar: () => egneMangler === 0,
+    });
     const nul = new THREE.Vector3();
     // Afstanden, så en kugle med denne radius passer i 3D-billedet (mellem panelerne)
     function passer(radius) {
@@ -676,6 +682,7 @@ export default {
     // Alle flyvninger går herigennem: Står kameraet på Phobos, flyver det først rundt om månen og væk (ikke gennem den)
     let fraOverflade = false;
     function flyv(p) {
+      ankomst.stop();
       if (fraOverflade) {
         fraOverflade = false;
         const L1 = p.fokus().clone();
@@ -1357,7 +1364,7 @@ export default {
     }
     const lærred = verden.renderer.domElement;
     let ned = null;
-    const vedNed = (h) => { ned = { x: h.clientX, y: h.clientY }; };
+    const vedNed = (h) => { ned = ankomst.brugte(h) ? null : { x: h.clientX, y: h.clientY }; };
     // Et tryk på et navn på kloden flyver derhen, og et tryk på en måne besøger den (også uden navne). Ved et sted på
     // Mars, på flybyen og under flyvninger sker der intet.
     const vedOp = (h) => {
@@ -1437,7 +1444,7 @@ export default {
         minNu = minOverblik();
         rejse.grænser(minNu, R * 15);
       }
-      rejse.opdater(dt);
+      rejse.opdater(ankomst.opdater(dt));
       if (ståVent?.fløjet) {
         if (lægKø) lægÉt();
         else if (ståVent.hentet) forbered(ståVent);
@@ -1585,6 +1592,7 @@ export default {
         }
         hæld.remove(baneGruppe);
         verden.opdateringer.delete(hvertBillede);
+        ankomst.stop();
         rejse.stop();
         mars.stop();
         skyer.stop();
@@ -1647,6 +1655,8 @@ export default {
           const r = mars.sted(bredde, længde).retning;
           return (mars.punkt(r, stedTest).length() - Math.hypot(r.x, (r.y * MARS_POL) / MARS_R, r.z)) * MARS_R;
         },
+        ankomst: () => ankomst,
+        solRetning: () => solNu.toArray(),
         drejningSystem: () => rejse.drejning.toArray(),
         // Navnene på kloden: de viste og hvor et navn står på skærmen (pixels)
         navne: () => navne.filter((n) => n.tekst.visible && n.tekst.material.opacity > 0.5).map((n) => n.st.id),
