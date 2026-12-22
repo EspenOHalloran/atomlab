@@ -133,14 +133,13 @@
   - *Se efter:* Siger han wow, når lampen tænder i mørket, og regnbuen folder sig ud? Rammer han skeerne og den gule ring med det samme? Overrasker den ene gule streg ham?
   - *Spørg bagefter:* Hvordan kan man se på lyset, hvilket grundstof det kommer fra?
   - *Godt nok:* Han kan svare med egne ord, og der er mindst ca. 45 billeder/s, mens I drejer. Testmaskinen har intet grafikkort, så tabletten er slet ikke målt. Hakker den, så send tallet.
-- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Turen er nr. 30.*
 - **28. Lys og farver, trin 4 "Solens kant" (Tab A11 begge veje, ca. 5 min, lige efter nr. 25):** *Væggen glider fra hinanden, og bag den er solformørkelsen i 1868. Man lægger sine stregkoder under Solens og finder helium.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, turens sidste trin.
   - *Gør:* Lad ham selv gætte og trække kortene op. Tryk "Nulstil" i måleren, når Solen er helt fremme, vent 20 s, og tryk "Kopiér". Tryk også på "Hvordan ved vi, hvad Solen er lavet af?" ved Solen i Solsystemet.
   - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
   - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
   - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
-- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Turen er nr. 30.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
