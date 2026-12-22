@@ -60,6 +60,7 @@ export const LINKS = {
   midnatssol: { gaa: ['solsystem:aarstider', 'Solsystemet: Årstiderne'] },
   moerketid: { gaa: ['solsystem:aarstider', 'Solsystemet: Årstiderne'] },
   korona: { gaa: ['solsystem:formoerkelser', 'Solsystemet: Formørkelser'] },
+  protuberans: { gaa: ['solsystem:solen', 'Solsystemet: Solen'] },
   kerneskygge: { gaa: ['solsystem:formoerkelser', 'Solsystemet: Formørkelser'] },
   halvskygge: { gaa: ['solsystem:formoerkelser', 'Solsystemet: Formørkelser'] },
   toeris: { gaa: ['solsystem:mars', 'Solsystemet: Mars'] },

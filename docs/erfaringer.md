@@ -53,7 +53,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Himlen fra rigtige data](erfaringer/himlen.md) | Stjernerne og Mælkevejen: akserne byttet to gange, spejlvendt himmel, vilkårene for Hipparcos og årstider på Mars. |
-| [Glødende baggrunde og glimt](erfaringer/plasma.md) | Plasmaet i Stjerneovnen: hvorfor lyst plasma ligner marmor, gløden på touch, tydelighed målt som farveforskel, og lamper, der lyser på røde og grå kugler. |
+| [Glødende baggrunde og glimt](erfaringer/plasma.md) | Plasmaet i Stjerneovnen: hvorfor lyst plasma ligner marmor, gløden på touch, tydelighed målt som farveforskel, og lamper, der lyser på røde og grå kugler. Solens korona og buer, og cellestøj med 8 naboer. |
 | [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. Hylden i Opdagelserne på en lille telefon, når en bog bygges. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
 | [Rulning og rullebjælker](erfaringer/rulning.md) | Den smarte rullebjælke i bøgerne (et lag efter elementet, ikke en maske på papiret), piletasterne med to opgaver. |

@@ -96,3 +96,9 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Mars › Gale › "🧍 Stå på Mars".
   - *Gør:* Vent 5 s i menuen, til Mælkevejen er tonet ind. Tryk "Nulstil", drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Stå så på Mars, sæt klokken til midnat, kig mod syd og op, og find Orion.
   - *Godt nok:* Billeder/s er ikke lavere end før (nr. 11). Undertitlen i menuen er let at læse på telefonen. Mælkevejen er hverken for svag eller for kraftig, og I kan finde Orion fra Mars uden hjælp. Skriv, hvis den skal skrues op eller ned (det er ét tal).
+- **20. Solens korona, buer og zoom (Tab A11 og Iris Xe, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem, og vælg Solen.
+  - *Gør:* Tryk "Nulstil", hold fingrene på skærmen og drej i 20 s, og tryk "Kopiér". Zoom så helt ind på overfladen, og gør det igen. Slå "De gamle korn (27 naboer)" til i måleren, og mål en gang mere tæt på. Slå også "Koronaen" fra (og "Buerne" på pc'en), og se, om billeder/s ændrer sig med hele Solen.
+  - *Godt nok:* Tabletten hakker ikke længere, når I zoomer ind, og er hurtigere end med de gamle korn. Med hele Solen er billeder/s som uden koronaen, og Iris Xe bruger højst 1 ms mere.
+  - *Se efter:* Siger man wow på pc'en, når en bue rejser sig? Er 20 sekunder passende, eller går det for hurtigt? Er strålerne levende uden at være urolige? Tabletten har ingen buer. Savner I dem dér?
+  - *Svaret afgør* også, om Solen i overblikket får den samme korona.
