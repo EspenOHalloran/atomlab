@@ -157,3 +157,9 @@
   - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
   - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
   - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
+- **33. Færre gæt i Kvantefysik og Batteriet (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fire ture har nu 2 gæt i stedet for 4-5. Tager I nr. 7 og 8, er "Atomets toner" og Batteriet med dér.*
+  - *Hvor:* Kvantefysik, turen "Prikker bliver til striber" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Gennem bakken".
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Ser han i trin 5, at striberne forsvinder, når måleren tændes, selvom der ikke er noget at gætte på? Læser han spørgsmålet, eller trykker han bare på knappen? Åbner han "Hvorfor …?"?
+  - *Spørg bagefter:* Hvad sker der med striberne, når man måler? Hvorfor kommer en kugle ikke gennem bakken, når en proton kan?
+  - *Godt nok:* Han kan svare på det første med egne ord og savner ikke de gæt, der er væk.
