@@ -61,10 +61,11 @@
   - *Se efter:* Hvor leder han først, og hvor længe tager det? Ser han den blå knap, og opdager han, at den skifter, når ringen drejes? Kører ringen stadig glat på tabletten, også når den snurrer?
   - *Spørg bagefter:* Hvor mange ture tror du, der er? (Der er 26. Svarer han under ti, siger forsiden det ikke godt nok.)
   - *Godt nok:* Han finder turen på under et minut. Sig også til, om I kan lide, at underteksten er væk, og logoet er mindre, når man kommer igen. Det er let at tage ud.
-- **13. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
+- **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
   - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
   - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
+  - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
   - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).
 - **13. Færre gæt i Gåderne (Tab A11 eller telefonen, ca. 5 min, gerne med jeres søn):**
   - *Hvor:* Biblioteket › Gåderne › "Hvor blev antistoffet af?" (eller en anden gåde).
