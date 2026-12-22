@@ -163,6 +163,12 @@
   - *Se efter:* Siger han wow, når raketten springer? Finder han selv saltene i scenen, eller leder han i panelet? Kan navnene ved de seks skåle læses på telefonen? Forstår han, hvilken af de to stregkoder der lyser nu?
   - *Spørg bagefter:* Hvorfor er strontiums streger brede, når natriums er smal?
   - *Godt nok:* Han kan sige, at farverne i fyrværkeri er grundstoffer, og der er mindst ca. 45 billeder/s med neon.
+- **34. Lys og farver, de mørke streger og Solens lys (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 32):** *Lampen kan stå bag den gule flamme, og sollys kommer ind via et spejl.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Lad ham lægge natrium i flammen og så trykke på lampen. Vælg "Solens lys", tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå "Sammenlign" til, og lad ham prøve natrium og hydrogen mod Solen.
+  - *Se efter:* Siger han wow, når solstrålen kommer ned, eller når den mørke streg brænder sig ind? Kan stregen ses på telefonen? Forstår han, at lampen gerne må stå bag flammen, eller skal der et vink til?
+  - *Spørg bagefter:* Hvorfor er der en mørk streg i sollyset lige dér, hvor natrium lyser gult?
+  - *Godt nok:* Han siger, at natrium tager sin egen farve ud af lyset, og der er mindst ca. 45 billeder/s med solstrålen. Den er ikke målt.
 - **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
   - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
   - *Gør:* Lad ham tage turen selv, og sig ingenting.
