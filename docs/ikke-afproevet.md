@@ -102,3 +102,8 @@
   - *Godt nok:* Tabletten hakker ikke længere, når I zoomer ind, og er hurtigere end med de gamle korn. Med hele Solen er billeder/s som uden koronaen, og Iris Xe bruger højst 1 ms mere.
   - *Se efter:* Siger man wow på pc'en, når en bue rejser sig? Er 20 sekunder passende, eller går det for hurtigt? Er strålerne levende uden at være urolige? Tabletten har ingen buer. Savner I dem dér?
   - *Svaret afgør* også, om Solen i overblikket får den samme korona.
+- **21. Fanen "‹ Om Jupiter" (Tab A11 på langs og pc, ca. 5 min, med jeres søn, uden hjælp):** *Teksten til højre er nu foldet væk fra start i Solsystemet, så der er mere plads omkring planeten.*
+  - *Hvor:* Solsystemet › Jupiter, og bagefter Mars eller Saturn. Sig ikke noget om fanen.
+  - *Gør:* Lad ham kigge rundt i et par minutter. Spørg så: "Hvorfor har Jupiter striber?" Bed ham til sidst om at få mere plads til planeten igen.
+  - *Se efter:* Finder han selv fanen til højre, eller går han glip af teksten? Hvor længe går der? Lukker han den igen, eller lader han den stå åben?
+  - *Godt nok:* Han åbner den selv, senest når I stiller spørgsmålet. Så kan flere dele starte sådan. Finder han den ikke, skal panelet være fremme igen (det er én linje i koden).
