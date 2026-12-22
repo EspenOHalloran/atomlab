@@ -77,8 +77,8 @@ async function tag(adresse) {
     await p.waitForTimeout(700);
     const r = await p.evaluate(() => { const r = document.getElementById('kvanteVindue').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
     const billede = await p.screenshot({ type: 'jpeg', quality: 90, ...(process.env.SCENE ? { clip: r } : {}) });
-    ud.mål = process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL;
-    ud[navn] = { tal, billede };
+    const mål = process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL;
+    ud[navn] = { tal, billede, mål };
     delete tal.url;
   }
   await ctx.close();
@@ -90,7 +90,7 @@ for (const navn of navne) {
   if (før) console.log(navn.padEnd(8), 'før  ', JSON.stringify(før[navn].tal));
   console.log(navn.padEnd(8), 'efter', JSON.stringify(efter[navn].tal));
   const to = [før?.[navn], efter[navn]].filter(Boolean).map((x) => `<img src="data:image/jpeg;base64,${x.billede.toString('base64')}" style="display:block">`);
-  await lim.setViewportSize({ width: efter.mål[0] * to.length, height: efter.mål[1] });
+  await lim.setViewportSize({ width: efter[navn].mål[0] * to.length, height: efter[navn].mål[1] });
   await lim.setContent(`<body style="margin:0;display:flex">${to.join('')}</body>`);
   writeFileSync(`${UD}/${enhed}-${navn}.jpg`, await lim.screenshot({ type: 'jpeg', quality: 88 }));
 }

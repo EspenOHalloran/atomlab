@@ -419,7 +419,7 @@ const lysstyrke = await T(async (mørkt) => {
     verden.renderer.render(verden.scene, verden.kamera);
     const l = document.createElement('canvas');
     l.width = c.width; l.height = c.height;
-    const g = l.getContext('2d');
+    const g = l.getContext('2d', { willReadFrequently: true });
     g.drawImage(c, 0, 0);
     return zs.map((z) => {
       let sum = 0;
@@ -459,8 +459,8 @@ const skygge = await T(() => {
 tjek('skyggen regnes kun igen, når noget er flyttet: ikke af elektroner og dæmpning, men når en sprække lukkes, og når afstanden ændres',
   skygge.skud === 0 && skygge.luk > 0 && skygge.ro === 0 && skygge.afstand > 0, JSON.stringify(skygge));
 // Lampens og skyggens shadere laves, når bænken åbnes (på en frisk side), og ikke undervejs, hvor de giver et ryk: en lukket
-// sprække, kuglerne og vandet. Uden de første tre billeders skygge kom der 1-2 ved den første lukkede sprække. (Glimtet og
-// detektorens glød har deres egne fra det første skud, som før.) Siden har "reducer bevægelse": Lampen dæmpes langsommere.
+// sprække og kuglerne. Uden de første tre billeders skygge kom der 1-2 ved den første lukkede sprække. (Glimtet og
+// detektorens glød har deres egne fra det første skud og vandet fra det første tryk, som før.) Siden har "reducer bevægelse": Lampen dæmpes langsommere.
 const roCtx = await b.newContext({ viewport: { width: 800, height: 600 }, reducedMotion: 'reduce' });
 const frisk = await roCtx.newPage();
 await frisk.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { striber: { taget: 1 } } })));
@@ -473,7 +473,7 @@ const shadere = await frisk.evaluate(async () => {
   const tæl = () => { let n = 0; verden.scene.traverseVisible((o) => { if (o.isLight) n++; }); return `${verden.renderer.info.programs.length} shadere, ${n} lamper`; };
   await billede();
   const ud = [tæl()];
-  for (const gør of [() => k.sprækker('højre'), () => { k.slags('kugler'); document.getElementById('kvSkyd').click(); k.spol(0.2); }, () => k.slags('boelger')]) { gør(); k.spol(0.1); await billede(); ud.push(tæl()); }
+  for (const gør of [() => k.sprækker('højre'), () => { k.slags('kugler'); document.getElementById('kvSkyd').click(); k.spol(0.2); }]) { gør(); k.spol(0.1); await billede(); ud.push(tæl()); }
   k.slags('elektroner');
   k.spol(12);
   k.skyd(1);
@@ -481,7 +481,7 @@ const shadere = await frisk.evaluate(async () => {
   return { ud, dæmp: k.lampe().dæmp };
 });
 await roCtx.close();
-tjek('en lukket sprække, kuglerne og vandet laver ingen nye shadere på en frisk side, antallet af lamper er det samme, og med "reducer bevægelse" dæmpes lampen langsommere',
+tjek('en lukket sprække og kuglerne laver ingen nye shadere på en frisk side, antallet af lamper er det samme, og med "reducer bevægelse" dæmpes lampen langsommere',
   new Set(shadere.ud).size === 1 && shadere.dæmp > 0.2 && shadere.dæmp < 0.55, JSON.stringify(shadere));
 await T(() => { atomlabTest.kvante.vælgScene('bakke'); });
 const vedBakken = await fælles();

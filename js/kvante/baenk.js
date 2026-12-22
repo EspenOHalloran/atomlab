@@ -382,7 +382,7 @@ export function lavBænk() {
   kar.add(stang, ...stangArme);
   // Usynlig, men kaster skygge: lukker for lampens lys gennem sprækkerne, så der ikke ligger to lyse striber på bunden af
   // karret, som man kan forveksle med bølgerne
-  const skyggeLåg = new THREE.Mesh(new THREE.BoxGeometry(0.02, VÆG_HØJDE - 0.02, 2 * VÆG_HALV - 0.02), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+  const skyggeLåg = new THREE.Mesh(new THREE.BoxGeometry(0.02, VÆG_HØJDE - 0.02, 2 * VÆG_HALV - 0.02), new THREE.MeshStandardMaterial({ colorWrite: false, depthWrite: false })); // (samme slags som metallet: ingen ny shader)
   skyggeLåg.position.set(0, VÆG_HØJDE / 2, 0);
   skyggeLåg.castShadow = true;
   kar.add(skyggeLåg);
