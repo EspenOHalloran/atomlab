@@ -381,6 +381,8 @@ for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [892, 3
       if (v === 'ture') {
         const pd = r('.tk-portal');
         for (const s of ['.tk-start', '.tk-bland']) if (r(s).height < 44 || r(s).top < pd.bottom - 1 || r(s).left < 0 || r(s).right > innerWidth) f.push(`${s} ${JSON.stringify(r(s))}`);
+        const atom = r('#menuVindue'), skilt = r('.tk-portal .verden-navn');
+        if (innerHeight > 500 && atom.bottom > skilt.top) f.push(`atomet (${Math.round(atom.bottom)}) rammer navnet Ture (${Math.round(skilt.top)})`);
         if (pd.top < 0 || pd.width < 170) f.push(`portalen ${JSON.stringify(pd)}`);
         if (innerWidth >= 800 && innerHeight > 500 && [...document.querySelectorAll('.menukort > .verden:not(.midt)')].some((x) => x.style.visibility !== 'hidden' && x.getBoundingClientRect().left < pd.right && x.getBoundingClientRect().right > pd.left)) f.push('portalen dækker et kort ved siden af');
         if (Math.abs(document.querySelector('.turlinje').offsetHeight - window.højde) > 1) f.push('rækken hopper i højden');
@@ -394,6 +396,7 @@ for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [892, 3
     }, verden));
   }
   await p.click('.menu-ikon[data-verden="liv"]');
+  await p.waitForFunction(() => document.getElementById('menu').dataset.midt === 'liv', null, { timeout: RINGEN }).catch(() => fejl.push('liv kom ikke frem'));
   const før = await p.evaluate(() => window.atomlabTest.karrusel.pos());
   await p.click('.overrask-knap');
   await p.waitForFunction(() => document.getElementById('menu').dataset.midt === 'ture', null, { timeout: RINGEN }).catch(() => fejl.push('landede ikke'));

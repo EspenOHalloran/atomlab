@@ -9,7 +9,7 @@
 - **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
 - Koden: [forloeb-slut.md](../kode/forloeb-slut.md).
 
-**I gang (22. december 2026): Ture-kortet** på grenen `claude/ture-kortet`. Tre udkast er lavet ([pc](../skitser/ture-kort-pc-22dec.jpg), [tablet](../skitser/ture-kort-tablet-22dec.jpg)) og venter på jeres valg. Resten står i [prompt-turlinje-3.md](../prompt-turlinje-3.md).
+**I gang (22. december 2026): Ture-kortet, "Portalen"** (jeres valg samme dag, og ordet "tur" beholdes) på grenen `claude/ture-kortet`. Alt er bygget: portalen med et billede til hver af de 26 ture, "Overrask mig" som et lys, der løber rundt, Start gennem portalen, og "↺ Nulstil …" (kun turene eller alt). Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg). Venter på jeres ja til billedet på telefonen. Resten (tests, PR) står i [prompt-turlinje-3.md](../prompt-turlinje-3.md).
 
 **Næste:** Færre gæt PR 1 (nederst), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 

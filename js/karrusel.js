@@ -27,6 +27,7 @@ const FJEDER = 120; // fjederens stivhed, og dæmpningen giver et ganske lille s
 const DÆMPNING = 2 * Math.sqrt(FJEDER) * 0.9;
 const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ringen hen til Ture (ca. 1,2 s for en hel omgang)
 const TURE = VERDENER.findIndex((v) => v.id === 'ture');
+const ATOM_OVER = 76; // så højt er atomet mindst, når det står over navnet "Ture" (px)
 const PORTAL = 304; // portalens største diameter i px (mindre, hvor pladsen er lille, se læg)
 const ELEKTRONER = [0, 2.3, 4.1]; // startvinkler for lysprikkerne på banen
 const HALE = 9; // prikker i halen bag hver lysprik
@@ -43,6 +44,7 @@ let svg = null;
 let gulv = null;
 let elektroner = [];
 let geo = null; // banens mål: { cx, cy, rx, ry, b, anker, løft, skub } (i px inde i rammen)
+let atomPlads = null; // atomets vindue: midten og størrelsen, og det samme, når Ture står forrest (y2, D2)
 let pos = 0; // ringens drejning (i kort), mål og fart
 let mål = 0;
 let fart = 0;
@@ -368,7 +370,8 @@ function læg() {
   const skub = Math.max(0, Math.min(24, S.width / 2 - sx - sb - 4));
   const fri = 2 * (sx - sb + skub) - 6;
   const knapper = ture.querySelector('.tk-knapper').offsetHeight;
-  const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, S.height - 14 - knapper - (lav ? 14 : 26));
+  // Over portalen er der plads til atomet (ATOM_OVER), undtagen på telefonen på langs
+  const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, S.height - 14 - knapper - (lav ? 14 : 21 + ATOM_OVER));
   ture.style.setProperty('--pd', `${Math.round(portal)}px`);
   const løft = ture.offsetHeight - h; // Ture-kortet står på samme bund som de andre, men når højere op (eller mindre højt)
   geo = { cx, cy, rx, ry, b, anker, løft, skub };
@@ -379,11 +382,12 @@ function læg() {
   let D = 2 * ry * (højkant ? 1.0 : 1.2);
   D = Math.min(D, 2 * (ay - 4), 1.8 * rx);
   D = Math.max(D, 60);
+  // Når Ture står forrest, står atomet oven over navnet "Ture" (mindre, hvis der er lidt plads), så elektronerne ikke rammer
+  // bogstaverne. Er der slet ikke plads (telefonen på langs), bliver det stående, og navnets mørke bund dækker (style.css)
+  const plads = forTop - løft - 5;
+  const D2 = lav ? D : Math.min(D, plads - 2);
   const M = menu.getBoundingClientRect();
-  const v = document.getElementById('menuVindue');
-  Object.assign(v.style, { left: `${S.left - M.left + cx - D / 2}px`, top: `${S.top - M.top + ay - D / 2}px`, width: `${D}px`, height: `${D}px` });
-  centrerVindue();
-  passerTil(atomRadius());
+  atomPlads = { x: S.left - M.left + cx, y: S.top - M.top + ay, D, y2: S.top - M.top + (lav ? ay : Math.min(ay, plads - D2 / 2)), D2, nær: -1 };
 
   // Elektronbanen: en glødende ellipse, der er klar fortil og svag bagtil, og en svag stiplet ring udenom
   const W = S.width, H = S.height;
@@ -422,6 +426,17 @@ function læg() {
   tegn(0);
 }
 
+// Atomets vindue: glider mellem sin plads i ringen (nær = 0) og pladsen over navnet "Ture" (nær = 1)
+function sætAtom(nær) {
+  if (!atomPlads || atomPlads.nær === nær) return;
+  const { x, y, D, y2, D2 } = atomPlads;
+  atomPlads.nær = nær;
+  const d = D + (D2 - D) * nær;
+  Object.assign(document.getElementById('menuVindue').style, { left: `${x - d / 2}px`, top: `${y + (y2 - y) * nær - d / 2}px`, width: `${d}px`, height: `${d}px` });
+  centrerVindue();
+  passerTil(atomRadius());
+}
+
 // Hvert billede: fjederen, kortenes plads og lysprikkerne
 function trin(t) {
   løkke = requestAnimationFrame(trin);
@@ -455,6 +470,7 @@ function tegn(dt) {
   const skridt = (2 * Math.PI) / N();
   const svæv = !ROLIG;
   const nær = Math.max(0, 1 - Math.abs(rundt(TURE - pos))); // 1, når Ture står forrest
+  sætAtom(nær);
   kort.forEach((k, i) => {
     const d = rundt(i - pos);
     const ad = Math.abs(d);

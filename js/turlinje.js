@@ -97,7 +97,7 @@ export function visTureDialog(fane) {
 // skærme, der allerede er hentet, starter forfra med den nye fremgang.
 const NULSTIL = {
   ture: ['Vil du nulstille turene? ✓ ved alle ture slettes. Stjerner og grundstoffer beholder du.', nulstilTure],
-  alt: ['Vil du nulstille alt? Turene, stjernerne, de opdagede grundstoffer, ✓ i Gåderne og i bøgerne og beskederne slettes. Lyd, grafik og paneler bliver, som de er.', nulstilAlt],
+  alt: ['Vil du nulstille alt? Turene, stjernerne, de opdagede grundstoffer, ✓ i Gåderne og bøgerne, guiderne og beskederne slettes, og menuen starter forfra. Lyd, grafik og paneler bliver, som de er.', nulstilAlt],
 };
 
 function lavNulstil() {

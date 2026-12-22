@@ -3272,6 +3272,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 /* Ringen går fra lyseblå over violet til lyserød, som ruten i baggrunden, og er åben øverst, hvor "Ture" står (ÅBNING i turekort.js) */
 .tk-ring { background: conic-gradient(transparent 13deg, #7ff7ff 24deg, #6fb4ff 90deg, #8c7bff 180deg, #c77bf0 270deg, #ff7bc0 336deg, transparent 347deg); }
 .tk-portal .verden-navn { position: absolute; left: 0; right: 0; top: 2.3%; transform: translateY(-50%); line-height: 1; font-size: 21px; font-weight: 700; text-shadow: 0 0 14px #04060f, 0 0 6px #04060f; }
+/* En blød, mørk bund bag navnet, så banen og elektronerne ikke løber gennem bogstaverne */
+.tk-portal .verden-navn::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 104px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 6, 15, 0.92) 45%, transparent); }
 .tk-rude { position: absolute; inset: 4.6%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #14204a, #04060f 75%); }
 .tk-billeder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
 .tk-billeder img.vist { opacity: 1; }
@@ -3309,12 +3311,14 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .ture-kort.åbner .tk-portal { animation: tk-ind 0.42s cubic-bezier(0.55, 0, 0.9, 0.45) forwards; }
 .ture-kort.åbner :is(.tk-tekst, .tk-knapper, .tk-portal .verden-navn) { opacity: 0; transition: opacity 0.12s; }
 @keyframes tk-ind { 60% { filter: none; } to { transform: scale(7); filter: brightness(0.25); } }
-@media (prefers-reduced-motion: reduce) { .ture-kort *, .ture-kort.landet .tk-portal, .ture-kort.landet .tk-start { animation: none !important; } }
+/* transition: none, fordi læg() måler kortet lige efter, at --pd er sat (ellers er portalen ikke skiftet størrelse endnu) */
+@media (prefers-reduced-motion: reduce) { .ture-kort, .tk-portal { transition: none !important; }
+  .ture-kort *, .ture-kort.landet .tk-portal, .ture-kort.landet .tk-start { animation: none !important; } }
 /* "↺ Nulstil …" øverst i dialogen med turene (js/turlinje.js) */
 .nulstil-række { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: -4px 0 8px; }
 .nulstil-knap { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--svag); font: inherit; font-size: 14px; cursor: pointer; }
 .nulstil-knap:hover, .nulstil-knap[aria-expanded="true"] { color: var(--tekst); }
-#nulstilValg:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; }
+#nulstilValg:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; align-self: stretch; }
 #nulstilValg .knap { display: grid; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left; white-space: normal; }
 #nulstilValg:not([hidden]) { margin-bottom: 8px; }
 #nulstilValg small { color: var(--svag); font-size: 13px; font-weight: 400; line-height: 1.35; }

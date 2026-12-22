@@ -14,7 +14,14 @@
 
 **Valgt af sessionen, kan ændres af jer:** "Alt" i Nulstil sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
 
-**Mangler:**
-1. Jeres ja til billedet på telefonen (orkestratoren spørger).
-2. `node tests/koer-alle.mjs --ændret` grøn efter en merge af `main`.
-3. Status i `docs/lige-nu/forloeb.md` (det forrige "Senest lavet" til historikken), en linje i `docs/ikke-afproevet.md`, arkivér denne prompt og [prompt-turlinje-2.md](prompt-turlinje-2.md), PR og merge.
+**Orkestratorens svar 22. december 2026 (kan ændres af jer):** "Alt" må slette det, og dialogen skal sige hvad (lavet). Atomet må ikke stå bag navnet "Ture" (lavet: det glider op over navnet, `sætAtom` i karrusel.js, og på telefonen på langs har navnet en mørk bund). På telefonen må portalen gerne dække lidt af kortene ved siden af.
+
+**Mangler (ny session, Opus medium, kort):**
+1. **Vent med merge, til orkestratoren har sendt jeres ja** til billedet på telefonen. Alt andet gøres færdigt imens.
+2. Merge `origin/main` ind, start `python3 -m http.server 8765`, og kør `node tests/koer-alle.mjs --ændret` i baggrunden. Kun `karrusel` er kørt på grenen (resultatet står i den sidste commit eller i beskeden til orkestratoren). De andre berørte tests er ikke kørt endnu.
+3. `docs/lige-nu/forloeb.md`: "I gang" bliver "Senest lavet" (status prøve), og det forrige flyttes øverst i `docs/arkiv/historik/forloeb.md`. Flyt denne prompt og [prompt-turlinje-2.md](prompt-turlinje-2.md) til `docs/arkiv/`, og ret linkene.
+4. Skriv de to erfaringer ind (afsnittet nedenfor), og kør `/faerdig`. PR og merge med `gh api`, og send orkestratoren "færdig: Forløb · Ture-kortet, PR #...".
+
+**Erfaringer til `docs/erfaringer/`:**
+- Med "reducer bevægelse" gav `offsetHeight` lige efter en ændret CSS-variabel den gamle højde, og Ture-kortet stod 37 px for lavt (målt på 1280×700). Uden "reducer bevægelse" var målet rigtigt. `transition: none` på kortet og portalen skulle rette det. Mål derfor altid også layoutet med `reducedMotion: 'reduce'`.
+- En animation, der dækker skærmen, mens den næste del hentes (portalen, man flyver ind i), skal også gå tilbage, når man fortryder, eller hentningen fejler. Testen fandt det, fordi den gik tilbage med det samme.
