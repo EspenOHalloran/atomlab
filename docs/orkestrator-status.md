@@ -3,10 +3,12 @@
 *Opdateret 22. december 2026 kl. 18.20 af orkestrator (9), session_01VDmQuA5bjT2DUnwFwjGxzo, som følger [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Kører (22. december kl. 18.20, tre af tre pladser):**
-  - Forløb · Plads i Værkstedet og Kosmos' forside: session_01VDmQuBhnsUHsrDDthGRaBB, `claude/vaerksted-og-kosmos`, prøve nr. 22.
-  - Småting · GitHub Actions, del 3: session_01VDmQuA1ThLiMiMtk3iXuJz, `claude/github-actions`. Er den ikke stabil efter denne session, vælger I, om prøven skal fortsætte.
-  - Kvantefysik · Lampe og skygger på bænken: session_01VDmQuBkmTSXiuyAM2YwbgL, `claude/kvante-lampe`, prøve nr. 23.
+- **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
+- **Kører (22. december kl. 19.25, tre af tre pladser):**
+  - Forløb · Kosmos' forside: session_01VDmQuAgB6h7RkBneKJzKoP, `claude/kosmos-forside`, prøve nr. 24.
+  - Lys og farver · Plan og PR 1: session_01VDmQu8QB84U1pjmjGna7gt, `claude/lys-1`, prøve nr. 25.
+  - Gåderne · Gåde 6: session_01VDmQu7pijJn86Dc9EtXjip, `claude/gaade-6`, prøve nr. 26.
+- **Merget senest:** Værkstedet (#797) og kvantebænken (#798). Prøven med GitHub Actions er stoppet af jer.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
 - **Merget 22. december:** Vesta (#743), sikkerhedstjekkene (#745), Europas skygger (#746, godkendt af jer samme dag), Galileis oversættelse (#748), Ceres (#749, A3 er færdig), Reaktorens pladstjek (#750) og eftersynet af turene, panelerne og UX/UI (#752), reviewet af 3D (#754) og den korte prøveliste (#755).
 - **Merget 21. december:** Småtings fire rester (#734), advarslen om tokens (#737), Galilei G3 (#739) og Asteroidebæltet A3a (#740, kun kort og tal, intet kan ses endnu).
@@ -28,6 +30,6 @@
 - **Merge uden at spørge (jeres ord 22. december 2026 kl. 10.50):** "Du skal ikke spørge mig før merge. Du har lov til at merge." Færdigt og testet arbejde merges med det samme. Afviser tilladelsessystemet det i en arbejdssession, melder den det, og orkestratoren merger med `sha`. Afvises det også dér, så gå ikke uden om det, men sig det kort til jer.
 - Kvalitet i top (fortælling, UI/UX, 3D), aldrig på kompromis for at spare tokens, i tvivl mellem high og xhigh: xhigh (21. december), wow-svar før merge, **højst tre arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres ord 22. december 2026, før to)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
-- Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
+- Nye spor startes ikke uden jer (Lys og farver og Strøm og magneter har fået go 22. december 2026). De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
 - Start altid sessioner med `source_url: https://github.com/EspenOHalloran/atomlab`. `send_later` til tjek (cron virker ikke); orkestratoren må selv oprette og slette sine påmindelser.
 - Skift orkestrator ved 250.000 tokens (tiden tæller ikke), tjek i hver tur, forbered ved 200.000 (se [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 6). Sessioner ved forbrugsgrænsen får "Fortsæt, hvor du slap." efter nulstillingen, store sessioner erstattes af en ny (jeres go 21. december).
