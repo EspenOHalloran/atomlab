@@ -1,6 +1,6 @@
 # Fakta og drejebog: Gåden "Hvor stopper det periodiske system?" (gåde 6, grundstof 119)
 
-*Faktatjek 22. december 2026 (Opus, sessionen "Gåderne · Gåde 6"). Hører til [plan-gaader-3d.md](plan-gaader-3d.md) (gåde 6, jeres svar 14. november 2026: navnet og 119 som krog). Faktagrundlaget og drejebogen er skrevet. Kortet og scenen er ikke bygget endnu (prompten: [prompt-gaade-6.md](prompt-gaade-6.md)). Valgene i drejebogen er valgt af sessionen, kan ændres af jer.*
+*Faktatjek 22. december 2026 (Opus, sessionen "Gåderne · Gåde 6"). Hører til [plan-gaader-3d.md](plan-gaader-3d.md) (gåde 6, jeres svar 14. november 2026: navnet og 119 som krog). Kortet og scenen er bygget samme dag, og status for 119 og 120 blev slået op igen (to søgninger, intet fund meldt). Valgene i drejebogen er valgt af sessionen, kan ændres af jer.*
 
 **Status 22. december 2026: Ingen har meldt et atom af 119 eller 120.** Det bygger på Wikipedia (rettet 12. december 2026), arXiv (nyeste artikel om 119 og 120 er fra 10. november 2026 og er teori) og to søgninger. JINR's og RIKEN's egne sider kunne ikke læses (jinr.ru, nishina.riken.jp, lbl.gov, iupac.org og nndc.bnl.gov er ikke åbne i miljøet). Dubna ventede selv de første resultater i september-oktober 2026, og jeg har ikke fundet dem.
 

@@ -117,3 +117,8 @@
   - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
   - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
   - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
+- **26. Gåden "Hvor stopper det periodiske system?" (Tab A11 og telefon, ca. 6 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Man skyder to atomkerner sammen og laver nummer 118.*
+  - *Hvor:* Biblioteket → Gåderne → "Grundstof 119" (nummer to på skinnen, lige efter Antistof).
+  - *Gør:* Tryk "Skyd", til det lykkes, og se kæden til ende. Tag så de tre trin, og tryk "Byg nummer 118 i Værkstedet" til sidst. Kør også skinnen frem og tilbage hele vejen.
+  - *Se efter:* Siger han noget, når kernerne smelter sammen? Kan han bagefter fortælle, hvorfor nummer 118 falder fra hinanden, og at øen er et gæt? Når han at læse linjerne i kæden? Kan skiltene læses på telefonen? Hakker det, når kernerne smelter sammen?
+  - *Godt nok:* Han skyder igen af sig selv, siger "ingen ved det" om 119, og der er mindst 45 billeder/s på Tab A11.
