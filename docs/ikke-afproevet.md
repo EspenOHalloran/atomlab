@@ -175,3 +175,9 @@
   - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
   - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
   - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
+- **35. Newtons tur, trin 3 "Ud til Månen" (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, samtidig med nr. 30):** *Man trækker stenens ring ud, og billedet zoomer 56 gange ud, til stenen glider ind i Månen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "Ud til Månen".
+  - *Gør:* Lad ham selv trække i den lyseblå ring. Lad ham lege i laboratoriet uden at nævne kontakten "Tyngde".
+  - *Se efter:* Føles zoomet som én bevægelse, eller hakker det? Er ringen let at trække med en finger på telefonen? Ser han på tallene øverst til venstre? Kommer der en lyd, når stenen bliver til Månen? Slukker han selv for tyngden?
+  - *Spørg bagefter:* Hvorfor falder Månen ikke ned? Hvad sker der med stenens fart, når den kommer længere ud?
+  - *Godt nok:* Han siger, at Månen falder hele tiden uden at ramme, og at den går langsomt, fordi den er langt væk.
