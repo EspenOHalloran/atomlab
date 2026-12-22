@@ -1214,8 +1214,10 @@ export function testAdgang() {
     tidsknap: () => pause.tilstand,
     neutronPos: () => neutroner.slice(0, 5).map((n) => Math.round(n.x * 100) / 100),
     stavVist: () => stavVist,
-    // Pladsen på skærmen (6. december 2026): kassen om det vigtige (rammen om brændslet i del 2, kernen og stumperne i
-    // del 1) i px, hullet, skiltenes skrifthøjde i px og hvor meget "Næste skridt" og tidsknappen dækker kassen
+    // Er kameraet færdigt med at zoome?
+    kameraIRo: () => verden.målAfstand == null,
+    // Pladsen på skærmen (6. december 2026): kassen om det vigtige (rammen om brændslet i del 2, pladsen til kernen og
+    // stumperne i del 1) i px, kassen om de rigtige stumper og skilte (ting, kun efter en spaltning), hullet, skiltenes skrifthøjde i px og hvor meget "Næste skridt" og tidsknappen dækker kassen
     plads: () => {
       const k = verden.kamera;
       const lær = verden.renderer.domElement.getBoundingClientRect();
@@ -1226,7 +1228,20 @@ export function testAdgang() {
       if (tilstand === 'kæde') {
         for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-0.6, 0.6]) med(new THREE.Vector3(x * (KERNE_B / 2 + 1), y * (KERNE_H / 2 + 1), z));
       } else {
-        for (const x of [-1, 1]) for (const y of [-1, 1]) med(new THREE.Vector3(x * PAS_KERNE[0], y * PAS_KERNE[1], 0));
+        // Kassen vender mod kameraet, som passerTilBoks regner med. Stod den fast i rummet, blev dens nærmeste kant større i
+        // perspektivet, når kameraet drejede om kernen, og så stak den ud, selv om stumperne ikke gjorde (22. december 2026)
+        for (const x of [-1, 1]) for (const y of [-1, 1]) med(new THREE.Vector3(x * PAS_KERNE[0], y * PAS_KERNE[1], 0).applyQuaternion(k.quaternion));
+      }
+      let ting = null;
+      if (tilstand === 'kerne' && stumper.length) {
+        const kanter = [];
+        const omkring = (pos, b, h) => { for (const x of [-1, 1]) for (const y of [-1, 1]) kanter.push(skærm(new THREE.Vector3(x * b, y * h, 0).applyQuaternion(k.quaternion).add(pos))); };
+        for (const s of stumper) {
+          omkring(s.atom.gruppe.position, 3.7, 3.7); // (de største stumpers radius er ca. 3,7)
+          omkring(s.etiket.position, s.etiket.scale.x / 2, s.etiket.scale.y / 2);
+        }
+        const xs = kanter.map((q) => q[0]), ys = kanter.map((q) => q[1]);
+        ting = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round);
       }
       const pxPrEnhed = (pos) => { const [, a] = skærm(pos); const [, b] = skærm(pos.clone().add(new THREE.Vector3(0, 1, 0))); return Math.abs(a - b); };
       // Skriftens højde: teksten er 30 px på et lærred, der er 64 px højt (lavEtiket)
@@ -1242,7 +1257,7 @@ export function testAdgang() {
       const hul = verden.hul;
       const m = $('reaktorMission').getBoundingClientRect();
       return {
-        del: tilstand, kasse: kasse.map(Math.round), bredde: Math.round(x1 - x0), højde: Math.round(y1 - y0),
+        del: tilstand, ting, kasse: kasse.map(Math.round), bredde: Math.round(x1 - x0), højde: Math.round(y1 - y0),
         hul: [hul.left, hul.top, hul.left + hul.width, hul.top + hul.height].map(Math.round),
         skrift: skrift.length ? Math.round(Math.min(...skrift) * 10) / 10 : null,
         missionDækker: dækker($('reaktorMission')), tidDækker: dækker($('reaktorTid')),
