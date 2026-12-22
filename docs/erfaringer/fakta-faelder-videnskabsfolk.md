@@ -93,3 +93,6 @@
 - En linje til Gør det selv skal passe med det, man ser: Ved Jupiter → Månerne bliver Io sort på den side af Jupiter, der vender væk fra Solen, ikke "bag Jupiter" set fra kameraet. Se det med ⏩ og dpr 2, før linjen skrives (R3).
 - Find ikke på en "kildetekst" til et billede uden tekst: Fig. 11 har kun bogstaver, så "Linje for linje" har ingen række for tegningen (R3).
 - Et regnestykke, hvor mellemtrinene afrundes, skal give det samme svar som tallet på skærmen (Einsteins tal, 11. december 2026): Med 0,87² ≈ 0,76 bliver uret 20 · 0,49 = 9,8 s, men turens ur viser 9,9 s. Skriv kvadratet præcist (0,7569) og afrund kun roden (≈ 0,493), eller tjek i Node, at hvert trin med de afrundede tal giver svaret (testen gør det for alle fire farter). Det samme med lysets fart: Afrundes c til 300.000.000 m/s, så sig det, og regn E med det tal, der står.
+*Newton (drejebogen 22. december 2026). Kilderne står i [drejebog-newton.md](../drejebog-newton.md), afsnit 14.*
+- "Newtons kanonkugle." Han skriver "a stone" og "a body", og der er ingen kanon på tegningen (*A Treatise of the System of the World*, 1728, s. 5-7). Tegningen står ikke i *Principia*.
+- "Kastes stenen hurtigt nok, flyver den ud i rummet." Kun over ca. 11 km/s. Mellem ca. 7,5 og 10,8 (fra et bjerg på 500 km) kommer den tilbage. Et gæt om stenen skal derfor sige farten, ellers er der to rigtige svar.

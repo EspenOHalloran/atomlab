@@ -152,3 +152,11 @@ Flere fælder: "Hypotheses non fingo" og "Regulae philosophandi" kom først i 2.
 1. **Kernesætningen:** Opus' udgave af A: "Det, der får en sten til at falde, er det samme, som holder Månen i dens bane. Newton regnede efter, og tallene passede, og jeg kan selv se den samme kraft styre planeterne om Solen." B ("Månen falder hele tiden …") er wow-øjeblikket i forløbet.
 2. **Månetesten:** Forløbet har fire trin (to gæt, kanonkuglen og månetesten som ét billede med to ure). Hele regnestykket med Newtons egne tal er bogens gåde bagefter, og tabellen over Jupiters måner står under "For nørder".
 3. Gør det selv, tegningernes stil og siderne til de fem lag tages som i Opus' noter, til drejebogen viser andet.
+
+## Slået op til drejebogen (22. december 2026, Opus xhigh i stedet for Fable)
+*Drejebogen er [drejebog-newton.md](../drejebog-newton.md). Kilderne og sikkerheden står dér i afsnit 14.*
+- **Kanonkuglen (afsnit 9, punkt 3) er fundet:** *A Treatise of the System of the World* (London 1728), Wellcome Library, archive.org `b30538567` (**Public Domain Mark**). Figuren er `n36`, teksten s. 5-7 er `n34`, `n35` og `n38`. Newton skriver "a stone" og "a body", **ikke en kanonkugle**, og flytter selv stenen ud til "many semi-diameters of the Earth", hvor den går rundt "just as the Planets do".
+- **Det er den lette udgave, han nævner på s. 401** (forordet i 1728-bogen siger det). S. 401 (`n398`) og titelbladet (`n6`) er set som billeder, og OCR-teksten passer.
+- **Halley og fiskebogen (afsnit 9, punkt 2) passer** (Wikipedia "De Historia piscium"): Royal Society kunne ikke betale, Halley betalte selv, og hans løn blev udbetalt i usolgte fiskebøger.
+- **Farten fra bjerget og de fem afstande på s. 406 er regnet ud:** Kun ved 60 jordradier er Månens fald (4,88 m) og tyngdens træk (4,90 m) ens. Tycho (56½) giver 4,59 og 5,53 m.
+- **Stadig ikke fundet:** "pretty nearly" (MS Add. 3968). Bruges ikke.
