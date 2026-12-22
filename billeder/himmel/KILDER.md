@@ -13,4 +13,8 @@
 
 **UCAC3 er ikke med:** NASA har fyldt to huller i Gaia DR2 (ved 97,9°, +57,5° og 34,2°, +22,1°) med stjerner fra UCAC3 (US Naval Observatory). Vi kunne ikke finde vilkårene for UCAC3, så de to pletter (5° og 4° i radius) er skåret ud og fyldt med lyset fra himlen udenom.
 
+**Ændret af os i stjernelisten:** Kun de klareste er med, tallene er afrundede, og tre poster uden plads i kataloget er udeladt. Programmet trykker forskellen på klare og svage sammen og forstærker farverne lidt.
+
+**Kun Hipparcos, ikke Tycho-2:** Tycho-2's egen side hos ESA nævner ingen licens, og Hipparcos er nok til de klareste stjerner.
+
 **NASA's billede af de klare stjerner (`hiptyc_2020`) bruges ikke.** Pladserne er taget direkte fra kataloget, så de er nøjagtige, og stjernerne tegnes som skarpe punkter.
