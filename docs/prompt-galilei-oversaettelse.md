@@ -1,5 +1,7 @@
 # Prompt: Rettelser i Galileis oversættelse
 
+**Lavet 22. december 2026** (hvad og hvorfor: [galilei-tekster.md](fakta-videnskabsfolk/galilei-tekster.md) afsnit 1).
+
 *Skrevet af orkestratoren 21. december 2026. Spor: Videnskabsfolkene. Model: Opus. Effort: høj. Startes, når G3 (`claude/galilei-g3`) er merget. Navngiv chatten "Videnskabsfolkene · Galileis oversættelse".*
 
 Brugeren har fået latinen og det danske tjekket af to andre AI'er (feedbacken kom 21. december). Dommen fra begge: god og tro mod teksten, ret kun disse steder, og behold det enkle sprog. Numrene er rækkerne i `BOGEN.linjer` i `js/data/opdagelser/galilei.js` (33 i alt). Er en sætning også et glødende sted, et citat (`galileiJupiter` i `js/data/citater.js`) eller med i turen, så ret begge steder ens.
