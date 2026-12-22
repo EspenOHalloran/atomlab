@@ -14,7 +14,7 @@ Hvert forløb starter med én sætning: *"Efter forløbet kan brugeren sige: …
 | Felt | Hvad | Grænse |
 |---|---|---|
 | **Spørg** | Det, man skal undre sig over. Står øverst i forløbets linje | højst ca. 15 ord |
-| **Gæt** (valgfrit) | To eller tre svar at trykke på, før man prøver. Ingen svar er "dumme", og alle må gerne vise sig at være rigtige | mindst to trin pr. forløb har et gæt |
+| **Gæt** (valgfrit) | To eller tre svar at trykke på, før man prøver. Ingen svar er "dumme", og alle må gerne vise sig at være rigtige | mindst to trin pr. forløb har et gæt. *Ny regel 22. december 2026: 1-2 gæt pr. tur, og præcis ét rigtigt svar ([stilguiden](../stilguide.md) B4)* |
 | **Gør** | Én handling i scenen. Trinet går videre, når den er gjort | præcis én |
 | **Så** | Sætningen bagefter: hvad du lige så | højst ca. 20 ord |
 | **Ord** | De nye fagord i trinet, hver med ordforklaring | højst to |
