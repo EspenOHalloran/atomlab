@@ -462,8 +462,7 @@ button { font: inherit; color: inherit; }
 .info-titel h3 { margin: 0; font-size: 21px; line-height: 1.2; }
 .info-titel h3 small { font-size: 14px; font-weight: 500; color: var(--svag); }
 .info-titel .kategori { margin-top: 4px; }
-/* Værkstedet uden en kerne: kun navnet og to linjer, så panelet er lavt (fund 2 i docs/eftersyn-ture-ux.md, js/vaerksted.js) */
-#vaerksted #infopanel.uden-kerne { align-self: start; }
+#vaerksted #infopanel.uden-kerne { align-self: start; } /* Værkstedet uden en kerne: kun navnet og to linjer, så panelet er lavt (fund 2 i docs/eftersyn-ture-ux.md, js/vaerksted.js) */
 #vaerksted #infopanel.uden-kerne > :is(.status-linje, .faner, .fane) { display: none; }
 #vaerksted #infopanel.uden-kerne .kategori span { display: block; }
 #vaerksted #infopanel.uden-kerne .kategori span + span { margin-top: 3px; }
@@ -2663,8 +2662,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
   background: rgba(14, 24, 52, 0.88); border-color: rgba(95, 227, 255, 0.45);
 }
 .skærm .panel-fane.venstre.foldet { flex-direction: row-reverse; }
-/* Værkstedet uden en kerne: panelet er lavt, så den åbne fane står ved det og ikke midt på en tom kant */
-#vaerksted:has(#infopanel.uden-kerne) .panel-fane.højre:not(.foldet) { top: 74px; }
+#vaerksted:has(#infopanel.uden-kerne) .panel-fane.højre:not(.foldet) { top: 74px; } /* Værkstedet uden en kerne: panelet er lavt, så den åbne fane står ved det og ikke midt på en tom kant */
 .panel-fane.foldet .fane-tekst { display: grid; gap: 2px; min-width: 0; }
 .panel-fane.foldet .fane-pil { color: var(--accent); }
 .panel-fane.foldet strong { font-size: 15px; font-weight: 700; line-height: 1.2; }
