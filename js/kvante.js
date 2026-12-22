@@ -84,7 +84,7 @@ let toningTimer = null;
 
 export function lav() {
   bænk = lavBænk();
-  bænk.gruppe.visible = false;
+  bænk.vis(false);
   verden.scene.add(bænk.gruppe);
   skilt = lavSkilt($('kvanteVindue'));
   // "Tryk på vandet" over ringen på vandet (bølger i vand, før bølgerne er startet)
@@ -209,11 +209,11 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
       if (andenDel(id)) {
         selvMål = 0;
         kø = 0;
-        bænk.gruppe.visible = false;
+        bænk.vis(false);
         skjulBænkMærker();
         andenDel(id).start();
       } else {
-        bænk.gruppe.visible = true;
+        bænk.vis(true);
         bænkStyring();
         hvorforBænk();
         // Bænken står, som man forlod den (prikkerne bliver), og panelerne og skiltet skrives igen
@@ -274,7 +274,7 @@ export function start() {
   tonerDel.nulstil();
   hvorforBænk();
   visTure();
-  bænk.gruppe.visible = true;
+  bænk.vis(true);
   Object.assign(v, { slags: 'elektroner', sprækker: 'begge', måler: false, d: STANDARD.d, a: STANDARD.a, fart: STANDARD.fart, farve: STANDARD.farve, bølgen: false, syn: STANDARD.syn });
   forfra({ straks: true });
   kamera({ straks: true });
@@ -315,7 +315,7 @@ export function stop() {
   påVej = [];
   øvelse('kvante', false);
   verden.opdateringer.delete(opdater);
-  bænk.gruppe.visible = false;
+  bænk.vis(false);
   bænk.vand(false);
   skilt.stop();
   $('kvPeg').hidden = true;
@@ -1127,6 +1127,8 @@ export function testAdgang() {
     antal: () => bænk.antal(),
     // Detektorskærmen (Wow W2): glimt, der lyser lige nu, glødens styrke og antallet i hvert felt langs bagvæggen
     detektor: () => bænk.detektor(),
+    // Lampen over bænken (js/kvante/lampe.js): tændt, dæmpet (0-1), styrken, og hvor mange gange skyggen er regnet
+    lampe: () => bænk.lampeNu(),
     iLuften: () => bænk.iLuften(),
     holder: () => holder,
     // Mønstret på bagvæggen: felterne, antal toppe og mørke striber

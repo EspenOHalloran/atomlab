@@ -21,6 +21,9 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 - **Valgt af orkestratoren 2026-12-06, kan ændres af jer:** (a) 5 trin, (b) den nye kernesætning, (c) dalen med måleren kun i laboratoriet. Ultraviolet i faldet er gråt og stiplet (ikke lilla), og forstørrelsen står som "50-100 mio. gange" (målt).
 - **Valgt af sessionen, kan ændres af jer:** Atomet er tegnet 1,5 gange større ved trappen og 2,4 gange, når skyen står alene. I trinet med trappen er skyen et snit med farvede lag (ellers kan lagene ikke ses). Lampens ultraviolette lys i laboratoriet er stadig lilla (jeres svar 5): skal det også være gråt?
 
+## I gang
+**Lampe og skygger på bænken (3D-reviewets nr. 5, 22. december 2026, grenen `claude/kvante-lampe`):** `js/kvante/lampe.js`, `bænk.vis()` og værktøjet `tests/vaerktoejer/kvante-lampe.mjs` virker (striberne er målt tydeligere end før på pc og tablet). Mangler: billeder af turen i tre størrelser, tjek i `tests/kvante.mjs`, prisen, de andre skærme før og efter, dokumenterne og PR'en.
+
 ## Næste
 **Prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).
 
