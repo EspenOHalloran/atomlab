@@ -4,7 +4,7 @@
 
 ---
 
-Spor Småting · Tre prøver på tabletten. Du guider brugeren gennem tre prøver på tabletten (Tab A11), ét punkt ad gangen, og skriver svarene ned. Du retter ikke kode. Læs CLAUDE.md, `docs/guide-proeven.md` (sådan prøves med et barn: hjælp ikke, skriv ned, hvor han stopper, spørgsmålene bagefter), `docs/proeveliste.md` og linjerne nævnt nedenfor i `docs/ikke-afproevet.md` (med grep). Giv brugeren korte trin, vent på svaret, og gå så videre. Højst to ting med sønnen pr. aften (guiden), så punkt 3 kan brugeren tage alene.
+Spor Småting · Tre prøver på tabletten. Du guider brugeren gennem tre prøver på tabletten (Tab A11), ét punkt ad gangen, og skriver svarene ned. Du retter ikke kode. Læs CLAUDE.md, `docs/guide-proeven.md` (sådan prøves med et barn: hjælp ikke, skriv ned, hvor han stopper, spørgsmålene bagefter), `docs/proeveliste.md` og linjerne nævnt nedenfor i `docs/arkiv/ikke-afproevet-dec-2026.md` (med grep). Giv brugeren korte trin, vent på svaret, og gå så videre. Højst to ting med sønnen pr. aften (guiden), så punkt 3 kan brugeren tage alene.
 
 1. **"Dit første atom" med sønnen** (spor Forløb, status "prøve", kernesætning og spørgsmål i drejebogen punkt 1 og 5). Det prøver Forløb-klodsen selv. Går noget galt her, går det galt i alle ture.
 2. **Kvantefysik forløb 2 "Atomets toner" og forløb 3 "Gennem bakken" med sønnen** (planen `docs/plan-kvante-forloeb-2-3.md` afsnit 7 har tre spørgsmål pr. forløb). Den blokerer resten af Kvantefysik (forløb 4 og Sammenfiltring). Ét forløb pr. aften, hvis det bliver for langt.

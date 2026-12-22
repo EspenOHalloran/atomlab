@@ -1,6 +1,6 @@
 # Prøveliste til sønnen
 
-*Lavet 30. november 2026 af punkterne i [ikke-afproevet.md](ikke-afproevet.md) (ordene står der, intet nyt er opfundet). Regler for selve aftenen: [guide-proeven.md](guide-proeven.md). Tre aftener à ca. 20 minutter. Han gør det **uden hjælp**, du kigger kun med. Tag billeder af det, der driller, og skriv svarene i en ny session ("Her er prøven fra i aften: …").*
+*Lavet 30. november 2026 af punkterne i den gamle liste, nu i [arkivet](arkiv/ikke-afproevet-dec-2026.md) (ordene står der, intet nyt er opfundet). Regler for selve aftenen: [guide-proeven.md](guide-proeven.md). Tre aftener à ca. 20 minutter. Han gør det **uden hjælp**, du kigger kun med. Tag billeder af det, der driller, og skriv svarene i en ny session ("Her er prøven fra i aften: …").*
 
 **Først på tabletten.** Alt på tabletten (på langs), og telefonen på langs der, hvor der står "telefon". Det vigtigste står først, fordi andet venter på det.
 
@@ -58,4 +58,4 @@
 ## Hvis der bliver tid (sidste på listen)
 - **Små ting:** Er pæren foran "Hvorfor?" synlig og forstået? Forstår han formlen E = mc² i Ordbogen? Står Huygens' kamera i vejen på telefonen?
 - **Ydelse (dig, ikke ham):** Mars "Stå på Mars" og Gåderne (`?maal`) på tabletten, se [ikke-afproevet.md](ikke-afproevet.md).
-- **Resten** af turene efter B20 (Liv, Solsystemet, Opdagelserne, Himlens ur) står i [ikke-afproevet.md](ikke-afproevet.md).
+- **Resten** af turene efter B20 (Liv, Solsystemet, Opdagelserne, Himlens ur) står i [arkivet](arkiv/ikke-afproevet-dec-2026.md).
