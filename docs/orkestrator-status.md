@@ -5,9 +5,11 @@
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
 - **Kører (22. december kl. 20 dansk tid, tre af tre pladser):**
-  - Forløb · Kosmos' forside: session_01VDmQuAgB6h7RkBneKJzKoP, `claude/kosmos-forside`, prøve nr. 24. Bygget, venter på tests.
-  - Lys og farver · PR 1 merges (tredje session): session_01VDmQu8WYcR7CePkjyRwLeV, `claude/lys-1`, prompten `docs/prompt-lys-1c.md` på grenen, prøve nr. 25. De to linjer i `js/paneler.js` er godkendt, men først efter Kosmos' forside. Giv den besked, når den er merget.
-  - Gåderne · Gåde 6: session_01VDmQu98YKT2RL7ZL89gNrF, `claude/gaade-6`, prøve nr. 26. Bygget, venter på tests og må selv gøre færdig.
+  - Lys og farver · PR 1 merges: session_01VDmQu8WYcR7CePkjyRwLeV, `claude/lys-1`, prøve nr. 25. Kører hele testsamlingen, så dokumenter, PR og merge.
+  - Gåderne · Gåde 6: session_01VDmQu98YKT2RL7ZL89gNrF, `claude/gaade-6`, prøve nr. 26. Tests og merge.
+  - Forløb · Færre gæt PR 3: se `list_sessions`, `claude/faerre-gaet-3`, prøve nr. 27.
+- **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24) og Newtons drejebog (#802).
+- **Spørgsmål til jer (haster ikke, før Newton N2):** de nye gæt eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
 - **Merget senest:** Værkstedet (#797) og kvantebænken (#798). Prøven med GitHub Actions er stoppet af jer.
