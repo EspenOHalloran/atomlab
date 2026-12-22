@@ -1,5 +1,13 @@
 # Historik: Måner
 
+**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december: [prompten](../../prompt-europa-skygger.md) og [fortsættelsen](../../prompt-europa-skygger-2.md)), kontrolleret og merget 22. december. Status: **godkendt af jer 22. december 2026** ("skyggerne på europa er fine nu").
+- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul.
+- **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
+- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36 og den sorte kant bag sten på skråninger. Skyggerne springer heller ikke længere med ▶ (pixel, der vender, på 40 billeder: 171 mod 35.182 på main).
+- **Falske skygger væk (22. december, valgt af orkestratoren, kan ændres af jer, egen commit 0f0a743):** Holdt op mod stenenes nøjagtige skyggekort var der store, grå skygger, hvor der ingen er (kl. 16 og 17 mod øst, kl. 06.36 mod Jupiter). Skyggen er nu højst 5 gange stenens højde. Forkert jord kl. 17 mod øst: 1,8 % mod 16,1 % før. **Ikke løst:** Kl. 06.36 mangler to rigtige skygger, og kl. 16 er to for korte ([åbne punkter](../../lige-nu/aabne-punkter.md)).
+- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](../../lige-nu/aabne-punkter.md)). De to ser ud som før.
+- **Pris:** ens på pc med ▶ (3.160 mod 3.213 ms for to billeder i testbrowseren). Skyggekortet fylder 13 MB mere på Normal og 53 MB mere på Høj. Tablet lige ned ca. 4-6 % mere. Koden: [maaner-staa.md](../../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../../kode/maaner-jorden.md).
+
 **17. december 2026: L5, eftersyn og ydelse** (Opus xhigh i stedet for Fable, tre PR'er: #716, #717 og PR 3; drejebogens afsnit 16).
 - **Målepakken (#716):** `tests/vaerktoejer/maane-tid.mjs` og kontakter i måleren ("Detaljerne tæt på", "Skygger", "Jupiter/Saturn på himlen", "Blokke i 3D", "Fontæner og sne", "Spejling af kysten", [kode/maaner-staa-test.md](../../kode/maaner-staa-test.md)). Testbrowseren: dyrest er spejlingen ved Titans sø (Normal, 46 %) og detaljerne tæt på Europa (30-37 %, nok overvurderet). Ingen kvalitet er ændret før jeres måling.
 - **Eftersynet (#717,** `maane-eftersyn.mjs`): højre panel foldet første gang på telefon på langs (scenen 593 i stedet for 329 px), navnene inden for scenen og banetegningens knap med kant og 44 px. Wow-runde 2: Europas rygge i mellemafstanden strakt ud (før lys i en pool). Wow ved alle tre ankomster.
