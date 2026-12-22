@@ -714,7 +714,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uFyld: { value: ML.fyld },
     uFraSol: { value: new THREE.Vector3() },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
-    tDetalje: { value: null }, uDetalje: { value: 0 }, uKlodeVaegt: { value: 0 },
+    tDetalje: { value: null }, uDetalje: { value: 0 }, uLangt: { value: 1 }, uKlodeVaegt: { value: 0 },
   };
   // Blokkene tæt på i 3D (js/maaner/blokke.js, Normal og Høj): de deler landskabets lys og skygger, og landskabet læser
   // deres skyggekort
@@ -885,7 +885,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   let udenSkyggerGemt = null;
   // Kun til målinger (?maal og tests/vaerktoejer/maane-tid.mjs, Måner L5): skyggerne, blokkene i 3D og planeten på himlen
   // til og fra, så en måling på tabletten kan skille delene ad. Alt står til, når månen laves.
-  const målDele = { skygger: true, blokke: true, planet: true };
+  const målDele = { skygger: true, blokke: true, planet: true, langt: true };
   let blokkeGemt = 0;
   return {
     gruppe,
@@ -953,11 +953,12 @@ export function lavIsverden({ renderer, data, hent, st }) {
     // Kun til målinger (?maal): klumperne og rimfrosten tæt på til og fra
     nærTest(til) { u.uNaer.value = til ? 1 : 0; },
     // Kun til målinger: 'skygger' (kortene regnes ikke, og shaderen springer opslagene over), 'blokke' (blokkene i 3D og
-    // deres skygger) og 'planet' (Jupiter eller Saturn med ringene) til og fra
+    // deres skygger) og 'planet' (Jupiter eller Saturn med ringene) til og fra. 'langt': støjen på bakkerne langt ude (Normal)
     målDel(navn, til) {
       if (!(navn in målDele) || målDele[navn] === til) return;
       målDele[navn] = til;
       if (navn === 'planet') jupG.visible = til;
+      if (navn === 'langt') u.uLangt.value = til ? 1 : 0;
       if (navn === 'skygger') u.uSkygger.value = til && u.tS0.value ? 1 : 0;
       if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
     },
