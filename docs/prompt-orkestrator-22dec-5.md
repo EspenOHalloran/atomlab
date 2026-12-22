@@ -15,7 +15,7 @@ Navngiv chatten "Orkestrator · 22. december (5)". Læs [prompt-orkestrator.md](
 - **Måner · Detaljerne længere ud på Normal:** session_01VDmQu9KQutrF8DTS6wJ7Wy. Sender før- og efterbilleder og prisen, før den merger.
 
 ## Køen (højst tre ad gangen, brugerens ord 22. december, alle med brugerens go)
-1. **Ture som eget kort i karrusellen, turlinjen og nulstil** (Forløb, **xhigh**): [prompt-turlinje-2.md](prompt-turlinje-2.md). Brugerens go kl. 11.30: "Brug alle dine mad skills og lav noget fedt." Turlinjen: brugeren valgte skitse B. **Start den på den første ledige plads, helst når "Næste tur" er merget.** Se udkastene grundigt, vis brugeren billederne, og svar sessionen.
+1. **Ture som eget kort i karrusellen, turlinjen og nulstil** (Forløb, **xhigh**): [prompt-turlinje-2.md](arkiv/prompt-turlinje-2.md). Brugerens go kl. 11.30: "Brug alle dine mad skills og lav noget fedt." Turlinjen: brugeren valgte skitse B. **Start den på den første ledige plads, helst når "Næste tur" er merget.** Se udkastene grundigt, vis brugeren billederne, og svar sessionen.
 2. **Færre gæt PR 1** (Forløb, høj) lige efter "Næste tur": prompten står nederst i [plan-faerre-gaet.md](plan-faerre-gaet.md). PR 2 (Gåderne) er merget (#772). Når PR 1 er merget, **prøver brugeren**, før PR 3-7 bygges. Må gerne køre samtidig med nr. 1, når "Næste tur" er merget (den ejer `js/forloeb.js`, nr. 1 ejer `js/karrusel.js` og `js/turlinje.js`).
 3. **Testenes tid** (Småting, høj): [prompt-test-tid.md](arkiv/prompt-test-tid.md), når plasmaet er merget. Kun trin 1.
 4. Resten af køen i [koereplan.md](koereplan.md) fra linje 3. Fund 2 (Værkstedet) først efter glimtene.
