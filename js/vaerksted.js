@@ -105,6 +105,8 @@ let kæde = null; // { alfa, beta } når man følger uran-238 ned til bly
 let skyKontakt = null; // kontakten "Elektronsky" (tændt = elektronsky, slukket = ringe)
 let tabelValgt = false; // forløbets sidste trin: har man trykket på H eller He i det lille periodiske system?
 let tabelVarLukket = false; // var det lille periodiske system foldet sammen, før forløbet viste det?
+let tabelRørt = false; // har man selv trykket på Vis eller Skjul? Så folder tabellen ikke af sig selv mere
+const SMAL = matchMedia('(max-width: 820px), (max-height: 500px)'); // telefoner og tablet på højkant
 
 function $(id) {
   return document.getElementById(id);
@@ -130,11 +132,6 @@ export function lavVærksted() {
   lavKnapper();
   lavFaner();
   lavMinitabel();
-  // På smalle og lave skærme (telefoner) starter det periodiske system foldet sammen
-  if (matchMedia('(max-width: 820px), (max-height: 500px)').matches) {
-    $('minitabelPanel').classList.add('lukket');
-    $('knapMinitabel').textContent = 'Vis';
-  }
   lavOpgaveliste();
   vælgNæsteOpgave();
   opdaterAlt();
@@ -163,6 +160,7 @@ function startAtomDel() {
   // Ringe eller sky, som man sidst valgte (måske i Det periodiske system)
   if (atom.visning !== gemtVisning()) atom.sætVisning(gemtVisning());
   skyKontakt.sæt(atom.visning === 'sky');
+  pasTabel();
   verden.opdateringer.add(opdater3D);
   sætVindue($('vaerkstedVindue'));
   verden.styring.autoRotate = true;
@@ -201,6 +199,16 @@ function visTabelMål(til) {
 function sætTabelÅben(åben) {
   $('minitabelPanel').classList.toggle('lukket', !åben);
   $('knapMinitabel').textContent = åben ? 'Skjul' : 'Vis';
+}
+// Det lille periodiske system er én linje ("Opdaget: 0 af 118 · Vis"), til det første grundstof er opdaget, så atomet har
+// pladsen (fund 2 i docs/eftersyn-ture-ux.md, 22. december 2026). På små skærme bliver det ved at være én linje. Har man
+// selv trykket på Vis eller Skjul, gælder det.
+function pasTabel() {
+  if (tabelRørt || kørerForløb()) return;
+  const åben = !SMAL.matches && fremgang.antalOpdaget() > 0;
+  if (åben !== $('minitabelPanel').classList.contains('lukket')) return;
+  sætTabelÅben(åben);
+  setTimeout(() => dispatchEvent(new Event('resize')), 50); // scenen har fået en ny højde
 }
 // Skiltene i scenen (stilguiden B20): over kernen (dens top) og over elektronen, der følges rundt i sin bane
 const vedKernen = (v) => atom.gruppe.localToWorld(v.set(0, kerneRadius(tilstand.p + tilstand.n), 0));
@@ -266,7 +274,8 @@ const FØRSTE_ATOM_DEL = {
   ],
   slut: () => {
     visTabelMål(false);
-    sætTabelÅben(!tabelVarLukket);
+    // Efter turen er hydrogen og helium opdaget, så tabellen står fremme, hvor der er plads
+    sætTabelÅben(tabelRørt ? !tabelVarLukket : !SMAL.matches && fremgang.antalOpdaget() > 0);
     vælgNæsteOpgave();
     opdaterAlt();
   },
@@ -615,9 +624,8 @@ function lavKnapper() {
   });
   sætOpgaveFoldet(hentGemt('atomlabOpgaveFoldet', 'nej') === 'ja');
   $('knapMinitabel').addEventListener('click', () => {
-    const panel = $('minitabelPanel');
-    panel.classList.toggle('lukket');
-    $('knapMinitabel').textContent = panel.classList.contains('lukket') ? 'Vis' : 'Skjul';
+    tabelRørt = true;
+    sætTabelÅben($('minitabelPanel').classList.contains('lukket'));
     setTimeout(() => dispatchEvent(new Event('resize')), 50);
   });
   // Starter kun Værkstedets opgaver forfra (de andre dele har deres egen knap). De opdagede grundstoffer bliver.
@@ -633,6 +641,8 @@ function lavKnapper() {
     if (!confirm('Vil du slette alle løste opgaver og opdagede grundstoffer?')) return;
     stopHjem();
     fremgang.nulstilFremgang();
+    tabelRørt = false;
+    pasTabel();
     hentetSkærm('molekyler')?.opdaterFremgang();
     lavMinitabel();
     lavOpgaveliste();
@@ -862,6 +872,7 @@ function tjekFremskridt() {
     visBesked({ titel: `Nyt grundstof opdaget: ${g.navn} (${g.symbol})`, kort: `Nyt grundstof: ${g.navn}`, tekst: `Grundstof nr. ${p}. Nu kan du hoppe direkte til det i det periodiske system.`, type: 'opdaget' });
     atom.fejr(0x8ce99a);
     lampe.tænd(atom.gruppe.position, 6, FARVER.nytGrundstof, { varighed: 0.4, frem: kerneRadius(p + n) + 3 });
+    pasTabel(); // det første grundstof folder tabellen ud, så lyset kan flyve til feltet
     // Et lys flyver fra atomet til feltet i det lille periodiske system (også under turen, js/vaerksted-hjem.js)
     flyvHjem({
       nr: p, symbol: g.symbol, navn: g.navn, farve: KATEGORIER[g.kategori].farve, atom: atom.gruppe, vindue: $('vaerkstedVindue'),
@@ -901,6 +912,9 @@ function opdaterInfo() {
   const el = elementer;
   const st = stabilitet(p, n);
   const måde = henfaldsmåde(p, n);
+  // Uden en kerne er der kun navnet og to linjer i panelet. Fanerne kommer med den første partikel (fund 2). Klassen
+  // sættes først, så stabilitetskortet kan ses, når det tegnes.
+  $('infopanel').classList.toggle('uden-kerne', p + n === 0);
   opdaterKort(st);
   opdaterCitat(st);
   visStabilitet(st, måde);
@@ -918,7 +932,7 @@ function opdaterInfo() {
     el.symbol.textContent = '?';
     el.navn.textContent = 'Intet grundstof endnu';
     el.masse.textContent = '';
-    el.kategori.textContent = n ? 'Kun neutroner' : 'Læg en proton i kernen for at begynde';
+    el.kategori.innerHTML = n ? 'Kun neutroner' : '<span>Læg en proton i kernen for at begynde.</span><span>1 proton er hydrogen, 6 er carbon, 79 er guld.</span>';
     el.tal.innerHTML = '';
     el.model.textContent = 'Antallet af protoner bestemmer, hvilket grundstof atomet er. 1 proton er hydrogen, 6 er carbon, 79 er guld.';
     el.fakta.textContent = 'Læg en proton i kernen for at begynde. Antallet af protoner bestemmer, hvilket grundstof atomet er.';
