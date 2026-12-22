@@ -2357,15 +2357,29 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .kosmos-overlag { width: 100%; display: flex; justify-content: center; pointer-events: none; }
 .kosmos-overlag:empty { display: none; }
 /* Kosmos' forside (js/kosmos/oversigt.js): fire kort, ét for hver gruppe, med en knap for hvert fænomen */
-.kosmos-overlag:has(.kosmos-forside) { min-height: 0; flex: 0 1 auto; overflow-y: auto; pointer-events: auto; }
-.kosmos-forside { pointer-events: auto; width: min(760px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.kf-kort { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(8, 12, 28, 0.78); }
-.kf-titel { font-size: 15px; }
-.kf-tekst { font-size: 13px; color: var(--svag); }
-.kf-knapper { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.kf-knap { min-height: 32px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: var(--tekst); font-size: 13px; cursor: pointer; }
-.kf-knap:hover { background: rgba(255, 255, 255, 0.14); }
-@media (max-width: 560px) { .kosmos-forside { grid-template-columns: minmax(0, 1fr); gap: 6px; } .kf-tekst { display: none; } }
+#kosmos.kun-forside { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: "top" "vindue" !important; overflow: hidden; } /* Panelerne er væk (kun-forside sættes i js/faenomenskaerm.js, fund 4 i docs/eftersyn-ture-ux.md), og ved kortene er der plads til det sorte hul (.kf-hul, som 3D-billedet står midt i). !important, fordi gitrene med id skifter i @media længere nede */
+#kosmos.kun-forside > .vindue { grid-area: vindue !important; }
+#kosmos.kun-forside > :is(.side-panel, .panel-greb), #kosmos.kun-forside :is(.panel-fane, .knap-kungrafik, .bjælke-række) { display: none !important; }
+#kosmos.kun-forside .vindue-bund { top: 0; max-height: none; }
+#kosmos.kun-forside .kosmos-overlag { flex: 1 1 auto; min-height: 0; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; overflow-y: auto; }
+#kosmos .kf-hul { position: relative; flex: 1 1 auto; width: 100%; min-height: 120px; }
+#kosmos .kf-billede { position: absolute; left: 2px; top: 4px; font-size: 13px; color: var(--svag); text-shadow: 0 1px 4px #000; }
+#kosmos .kosmos-forside { flex: 0 0 auto; pointer-events: auto; width: min(1240px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1.35fr) minmax(0, 1.25fr); gap: 8px; }
+#kosmos .kf-top { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+#kosmos .kf-top h3 { margin: 0; font-size: 19px; text-shadow: 0 1px 6px #000; }
+#kosmos .kf-set { font-size: 13px; color: var(--svag); text-shadow: 0 1px 4px #000; }
+#kosmos .kf-top .kosmos-videre { display: block; margin: 0 0 0 auto; min-height: 44px; padding: 0 14px; border-style: solid; background: rgba(8, 12, 28, 0.82); font-size: 13.5px; }
+#kosmos .kf-kort { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(8, 12, 28, 0.82); }
+#kosmos .kf-titel { font-size: 15px; }
+#kosmos .kf-tekst { font-size: 13px; line-height: 1.35; color: #b9c5e6; }
+#kosmos .kf-knapper { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+#kosmos .kf-knap { position: relative; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: var(--tekst); font-size: 14px; cursor: pointer; }
+#kosmos .kf-knap:hover { background: rgba(95, 227, 255, 0.16); border-color: var(--accent); }
+#kosmos .kf-knap.ny::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+@media (min-width: 821px) and (max-width: 1150px) and (min-height: 501px) { #kosmos .kosmos-forside { grid-template-columns: minmax(0, 118fr) minmax(0, 430fr) minmax(0, 195fr) minmax(0, 205fr); } #kosmos .kf-kort { padding: 9px 10px; } #kosmos .kf-knap { padding: 0 9px; font-size: 13px; } } /* Tablet på langs: højst to rækker knapper, så billedet får højden */
+@media (max-width: 820px) { #kosmos .kosmos-forside { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* Tablet på højkant: to og to */
+@media (max-width: 560px) { #kosmos .kosmos-forside { grid-template-columns: minmax(0, 1fr); gap: 6px; } #kosmos .kf-tekst, #kosmos .kf-top .kosmos-videre span { display: none; } #kosmos .kf-kort { padding: 7px 10px 8px; gap: 2px; } #kosmos .kf-top { gap: 4px 8px; } #kosmos .kf-top h3 { font-size: 17px; } #kosmos .kf-top .kosmos-videre { padding: 0 10px; } #kosmos .kf-billede { top: -20px; } } /* Telefon på højkant: under hinanden */
+@media (max-height: 500px) and (orientation: landscape) { #kosmos.kun-forside .kosmos-overlag { flex-direction: row; align-items: flex-start; } #kosmos .kf-hul { flex: 1 1 0; width: auto; min-height: 0; height: calc(100% - 50px); } #kosmos .kosmos-forside { width: 510px; grid-template-columns: minmax(0, 1fr); gap: 6px; } #kosmos .kf-top { position: absolute; left: 0; bottom: 0; width: calc(100% - 520px); gap: 4px 8px; } #kosmos .kf-top h3 { font-size: 15px; } #kosmos .kf-tekst, #kosmos .kf-top .kosmos-videre span { display: none; } #kosmos .kf-kort { flex-direction: row; align-items: center; padding: 5px 8px; gap: 6px; } #kosmos .kf-titel { flex: 0 0 104px; font-size: 13.5px; } #kosmos .kf-knapper { padding: 0; } #kosmos .kf-knap { padding: 0 8px; font-size: 13px; } } /* Telefon på langs: billedet til venstre med linjen under, og kortene til højre med navnet foran knapperne */
 .kosmos-graf { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: rgba(8, 12, 28, 0.72); border: 1px solid var(--panel-kant); font-size: 12px; color: var(--svag); }
 .kosmos-graf canvas { width: min(420px, 100%); height: 70px; display: block; }
 .kosmos-forklaring { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 13.5px; line-height: 1.45; }

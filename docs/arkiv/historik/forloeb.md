@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Plads til atomet i Værkstedet** (fund 2 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
+- **Det lille periodiske system** starter som én linje ("Opdaget: 0 af 118 · Vis") og folder sig ud ved det første grundstof. På telefonen og tablet på højkant bliver det én linje som før. Har man selv trykket på Vis eller Skjul, gælder det.
+- **Højre panel** er kun navnet og to linjer, til der er noget i kernen. Så kommer fanerne. Det foldes ikke.
+- **Scenen i et tomt værksted:** 440 → 613 px høj på tablet på langs og 412 → 585 på pc. Med det første grundstof er den som før, for så står tabellen fremme igen.
+- **Valgt af sessionen, kan ændres af jer:** Den anden linje er "1 proton er hydrogen, 6 er carbon, 79 er guld", for "antallet bestemmer …" står allerede ved protonerne.
+- [Før og efter](../../skitser/vaerksted-plads-22dec.jpg) (øverst før, så efter, nederst med hydrogen). Prøven er nr. 22 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Fanen med navn, og højre panel foldet i Solsystemet** (P1 og P2 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
 - **P1, alle dele:** En foldet fane siger, hvad der er bag den ("‹ Om Jupiter", "Styr ovnen ›"), og er mindst 44 px. Kun et klik åbner.
 - **P2, kun Solsystemet:** Højre panel starter foldet på pc, tablet på langs og telefon på langs. Har man selv åbnet eller lukket det, huskes det. På højkant står teksten under scenen som før. Planeten er lige så stor som før (højden bestemmer), men den har mere himmel omkring sig.

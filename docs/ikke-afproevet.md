@@ -117,3 +117,8 @@
   - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
   - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
   - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
+- **24. Kosmos' forside med det sorte hul (Tab A11 begge veje, telefonen og Iris Xe, ca. 5 min):** *Panelerne er væk på forsiden, og et sort hul drejer bag kortene.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos.
+  - *Gør:* Tryk "Nulstil", hold fingrene på det sorte hul og drej i 20 s, og tryk "Kopiér". Lad så jeres søn vælge noget på et kort, og gå tilbage med "Kosmos" i toplinjen.
+  - *Se efter:* Siger han wow, eller trykker han bare videre? Prøver han at trykke på selve hullet? Finder han tilbage til kortene? Er kortene lette at læse og ramme på telefonen?
+  - *Godt nok:* Kortene kommer med det samme, det føles glat at dreje (mindst ca. 45 billeder/s), og hullet er skarpt nok på tabletten. Hakker det, så skriv tallet, og så bruges et stillbillede på tabletten.
