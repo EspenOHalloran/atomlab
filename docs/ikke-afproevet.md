@@ -13,11 +13,7 @@
   - *Gør på hver måne:* Tryk på den gule ring, og se billeder/s på vej ned. Tryk "Nulstil", stå stille i 10 s, drej hovedet i 10 s, og tryk ▶ i 10 s (på Titan også "🌊 Ned til søen"). Tryk "Kopiér". Slå så kontakterne i måleren fra én ad gangen, 5 s med hver, og skriv billeder/s ned.
   - *Vigtigst på Iris Xe:* Titans sø med og uden "Spejling af kysten", og Europa med og uden "Detaljerne tæt på".
   - *Godt nok:* ca. 60 billeder/s, når I står stille, mindst ca. 30, når I drejer og flyver, og højst ca. 150 MB "Teksturer i grafikkortet" på tabletten. Ellers skrues der ned for det, der koster mest.
-- **2. Europas skygger (Iris Xe og RTX 4060, kort på Tab A11, ca. 10 min):**
-  - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Europa, land i Conamara. Klokken sættes i Indstillinger.
-  - *Gør:* Se mod Jupiter kl. 17, og vend jer så helt om mod øst. Se derefter mod Jupiter kl. 16, 10 og 06.36. Tryk til sidst ▶.
-  - *Godt nok:* I kan se isen og bakkernes form inde i skyggerne, der er ingen sorte huller eller striber, kl. 10 er lige så fin som før, og skyggerne glider uden blink. På tabletten er skråningen ikke for grå.
-  - *Kendte fejl:* Kl. 06.36 mangler to skygger, kl. 16 er to for korte, og kl. 17 mod øst er der et lille, falsk stykke bag blokken til højre. Sig til, hvis det ser mærkeligt ud, eller hvis skyggerne er blevet for lyse. Er de stadig grimme, tones de ned.
+- **2. Europas skygger:** godkendt 22. december 2026 ("skyggerne på europa er fine nu").
 - **3. Skyggekanten, stenene og lyset i skyggerne (RTX 4060 på Høj og Iris Xe, ca. 10 min):**
   - *Hvor:* "Stå på månerne" med måleren, mest Enceladus og så Europa.
   - *Gør:* Se på kanten af bakkens store skygge. Se på stenene 1-5 m væk, også med kikkerten. Se ind i skyggen, og tryk ▶ i 20 s. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
