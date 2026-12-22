@@ -1,0 +1,39 @@
+// Skærmbilleder af Lys og farver: turens trin og laboratoriet (fuld grafik).
+// Brug: node tests/vaerktoejer/lys.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/lys)
+import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
+const UD = billedmappe('lys');
+const STØRRELSER = { pc: [1440, 900, false], tablet: [1024, 768, true], 'tablet-hoej': [768, 1024, true], telefon: [844, 390, true], 'telefon-hoej': [390, 844, true] };
+// trin: nummeret i turen. gør(l) stiller scenen op (l er atomlabTest.lys), og så spoles der s sekunder
+const SCENER = {
+  salte: { trin: 1, gør: (l) => l.vælgSalt('lithium'), s: 3 },
+  lampe: { trin: 2, gør: () => {}, s: 4 },
+  streg: { trin: 2, gør: (l) => l.vælgKilde('flamme'), s: 5 },
+  koder: { trin: 3, gør: (l) => { l.vælgSalt('lithium'); l.spol(5); l.vælgKilde('roer'); }, s: 5 },
+  lab: { gør: (l) => { for (const x of ['natrium', 'lithium', 'kalium']) { l.vælgSalt(x); l.spol(5); } l.vælgKilde('lampe'); }, s: 5 },
+};
+const [størrelse = 'pc', ...navne] = process.argv.slice(2);
+const [w, h, touch] = STØRRELSER[størrelse];
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+const p = await ctx.newPage();
+p.on('pageerror', (e) => console.log('pageerror:', e.message));
+p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
+for (const navn of navne.length ? navne : Object.keys(SCENER)) {
+  const s = SCENER[navn];
+  await p.goto(`${ADRESSE}/?test&scene=${navn}#lys`);
+  await p.waitForFunction(() => globalThis.atomlabTest?.lys?.synlig?.(), null, { timeout: 30000, polling: 100 });
+  if (s.trin) {
+    // Er turen taget før, er prikkerne knapper, så man kan gå direkte til et trin
+    await p.evaluate(async (n) => {
+      (await import('/js/fremgang.js')).markérForløb('stregkode', 'taget');
+      atomlabTest.lys.startTur();
+      if (n > 1) document.querySelectorAll('#lys .fl-prik')[n - 1].click();
+    }, s.trin);
+  }
+  await p.waitForTimeout(1500);
+  await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
+  await p.waitForTimeout(3500);
+  await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
+  console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
+}
+await b.close();

@@ -25,6 +25,7 @@ export const STREGKODE = {
     },
     {
       id: 'prisme',
+      fokus: 'lys',
       spørg: 'Et prisme er et stykke glas, der deler lys i farver. Lampens hvide lys blev til en hel regnbue. Hvad bliver natriums gule lys til?',
       gæt: {
         valg: [

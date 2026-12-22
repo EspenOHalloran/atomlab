@@ -20,7 +20,7 @@ import { visSti } from './sti.js';
 const $ = (id) => document.getElementById(id);
 const FANG = 52; // px: så tæt på en ting skal fingeren være for at tage fat …
 const MÅL = 74; // … og så tæt på målet falder den selv på plads (stilguiden B5)
-const NAVN = { natrium: 'Salt med natrium', lithium: 'Salt med lithium', kalium: 'Salt med kalium', lampe: 'Lampe', flamme: 'Gasflamme', roer: 'Rør med hydrogen' };
+const NAVN = { natrium: 'Salt med natrium', lithium: 'Salt med lithium', kalium: 'Salt med kalium', lampe: 'Lampe', flamme: 'Den gule flamme', roer: 'Rør med hydrogen' };
 
 let bord = null;
 let aktiv = false;
@@ -114,18 +114,18 @@ function opdater(dt) {
 }
 
 // ---------- Kameraet ----------
-// Kameraet står foran bordet og lidt til venstre, så væggen vender mod det. Er billedet højt og smalt, går det længere om bag
+// Kameraet står foran bordet og lidt oppe, så man ser viften fra siden og væggen skråt. Er billedet højt og smalt, går det længere om bag
 // kilden, så bordet strækker sig væk fra en i stedet for på tværs.
 function vinkler() {
   const f = verden.hul.width / Math.max(1, verden.hul.height);
   const t = THREE.MathUtils.clamp((1.35 - f) / 0.75, 0, 1); // 0 på en bred skærm, 1 på en telefon på højkant
-  return { om: 0.36 + 0.5 * t, op: 0.4 + 0.22 * t };
+  return { om: 0.08 + 0.55 * t, op: 0.42 + 0.18 * t };
 }
 const HELE = [[-7.5, 0, 3.6], [-4.6, 0, 3.9], [-3.6, 2.5, -3], [KILDE.x, 2.8, 0], ...[380, 780].flatMap((nm) => [0.1, 3.9].map((y) => vægPunkt(nm, y).toArray()))];
 const STEDER = {
   hele: HELE,
   salte: [[-7.8, 0, 3.4], [-4.2, 0, 3.6], [-6.3, 2.9, 1.9], [-7.2, 1.6, 3], [-4.3, 1.6, 3.4]],
-  lys: [[-5, 0.2, 0.4], [KILDE.x, 3, 0], ...HELE.slice(4)],
+  lys: [[-6.9, 0, 2.2], [-6.3, 2.8, 1.9], [KILDE.x, 0, 0.6], ...HELE.slice(4)], // trin 2: flammen, der venter, og væggen
 };
 
 // Et sted som kassen fokusPå bruger: midten og de halve mål set fra kameraets retning
@@ -135,11 +135,25 @@ function sted(navn) {
   const højre = new THREE.Vector3(Math.cos(om), 0, Math.sin(om));
   const opad = new THREE.Vector3().crossVectors(ret, højre);
   const p = (STEDER[navn] ?? HELE).map((x) => new THREE.Vector3(...x));
-  const [x0, x1] = [Math.min(...p.map((v) => v.dot(højre))), Math.max(...p.map((v) => v.dot(højre)))];
-  const [y0, y1] = [Math.min(...p.map((v) => v.dot(opad))), Math.max(...p.map((v) => v.dot(opad)))];
-  const dyb = p.reduce((s, v) => s + v.dot(ret), 0) / p.length;
-  const mål = højre.clone().multiplyScalar((x0 + x1) / 2).addScaledVector(opad, (y0 + y1) / 2).addScaledVector(ret, dyb);
-  return { ret, om, op, mål, kasse: [((x1 - x0) / 2) * 1.12, ((y1 - y0) / 2) * 1.12] };
+  const mål = p.reduce((s, v) => s.add(v), new THREE.Vector3()).divideScalar(p.length);
+  const kasse = [6, 3];
+  // Det, der er tæt på kameraet, fylder mere: Midten og kassen regnes om med perspektivet et par gange
+  const t = Math.tan(THREE.MathUtils.degToRad(verden.kamera.fov / 2));
+  for (let i = 0; i < 6; i++) {
+    const { width: b, height: h } = verden.hul;
+    const d = Math.max((kasse[0] * innerHeight) / (t * b), (kasse[1] * innerHeight) / (t * h)) * 1.06;
+    const q = p.map((v) => {
+      const w = v.clone().sub(mål);
+      const k = d / Math.max(2, d - w.dot(ret));
+      return [w.dot(højre) * k, w.dot(opad) * k];
+    });
+    const [x0, x1] = [Math.min(...q.map((a) => a[0])), Math.max(...q.map((a) => a[0]))];
+    const [y0, y1] = [Math.min(...q.map((a) => a[1])), Math.max(...q.map((a) => a[1]))];
+    kasse[0] = (x1 - x0) / 2;
+    kasse[1] = (y1 - y0) / 2;
+    mål.addScaledVector(højre, (x0 + x1) / 2).addScaledVector(opad, (y0 + y1) / 2);
+  }
+  return { ret, om, op, mål, kasse: [kasse[0] * 1.03, kasse[1] * 1.03] };
 }
 
 // Drejer kameraet hen i retningen for skærmens form (uden at zoome) og sætter grænserne for, hvor meget man kan dreje
@@ -269,7 +283,7 @@ function navneNu() {
   if (trin === 'koder') return [...SALTE.slice(1, 2), 'roer'].filter((id) => !koder.includes(id === 'roer' ? 'hydrogen' : id));
   return ['natrium', 'lithium', 'kalium', 'roer', 'lampe'];
 }
-const HØJDE = { lampe: 2.55, flamme: 0.55, roer: 3.45 };
+const HØJDE = { lampe: 2.55, flamme: 2.95, roer: 3.45 };
 
 function tegnMærker() {
   const nu = navneNu();

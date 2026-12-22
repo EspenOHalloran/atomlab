@@ -35,22 +35,26 @@ const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vec
 const FLAMME_Y = 1.2; // brænderens top
 const FRONT_TID = ROLIG ? 0.01 : 0.9; // sekunder fra prismet til væggen (lyset er bremset, "Ærligt talt")
 
+// Farverne fra lysFarve er valgt til skærmen (sRGB). Her regnes lyset lineært, så de laves om, ellers bliver de blege.
+const lineær = (c) => c.map((x) => Math.min(1, x) ** 2.5);
+const lysLineær = (nm) => lineær(lysFarve(nm));
+
 export const VÆG = UD.clone().addScaledVector(TIL, AFSTAND); // væggens midte
 export const vægPunkt = (nm, y = LYS_Y) => VÆG.clone().addScaledVector(LANGS, (påSkala(nm) * 2 - 1) * HALV_SKALA).setY(y);
 
 // Spektret som farve på et sted på skalaen (u 0-1): lampens regnbue fra en tekstur og de skarpe streger med en blød glød.
-// En streg er mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
+// b er stregens halve
+// bredde: På væggen er den mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
 const SPEKTRUM = /* glsl */ `
   uniform sampler2D uRegnbue;
   uniform float uHel;
   uniform vec2 uLinjer[${LINJER}];
   uniform vec3 uFarver[${LINJER}];
-  vec3 spektrum(float u) {
+  vec3 spektrum(float u, float b) {
     vec3 c = uHel * texture2D(uRegnbue, vec2(clamp(u, 0.0, 1.0), 0.5)).rgb;
-    float b = max(0.0032, 1.8 * fwidth(u));
     for (int i = 0; i < ${LINJER}; i++) {
       float d = abs(u - uLinjer[i].x) / b;
-      c += uFarver[i] * uLinjer[i].y * (2.6 * exp(-d * d) + 0.16 * exp(-d * 0.22));
+      c += uFarver[i] * uLinjer[i].y * (1.35 * exp(-d * d) + 0.08 * exp(-d * 0.25));
     }
     return c;
   }`;
@@ -65,8 +69,8 @@ function regnbueTekstur() {
     const nm = SKALA[0] + ((i + 0.5) / N) * (SKALA[1] - SKALA[0]);
     // Øjet ser svagere og svagere ud mod begge ender
     const s = THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745));
-    const c = lysFarve(nm);
-    for (let j = 0; j < 3; j++) data[i * 4 + j] = Math.round(255 * Math.min(1, c[j]) * s);
+    const c = lysLineær(nm);
+    for (let j = 0; j < 3; j++) data[i * 4 + j] = Math.round(255 * c[j] * s);
     data[i * 4 + 3] = 255;
   }
   const t = new THREE.DataTexture(data, N, 1);
@@ -88,10 +92,10 @@ export function lavLysbord() {
     forælder.add(m);
     return m;
   }
-  const lampeOver = lavLampe(gruppe, { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 7, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 });
+  const lampeOver = lavLampe(gruppe, { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 3.4, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 });
 
   // ---------- Bordet, sprækken, prismet og væggen ----------
-  net(new THREE.BoxGeometry(17.4, 0.4, 13.2), mat(0x2b2430, 0.55), gruppe, -0.2, -0.2, -1.8, false);
+  net(new THREE.BoxGeometry(16.6, 0.3, 12.6), mat(0x241f2b, 0.82), gruppe, -0.5, -0.15, -2, false);
   const plade = new THREE.Shape([[-0.85, 0.35], [0.85, 0.35], [0.85, 3.1], [-0.85, 3.1]].map(([a, b]) => new THREE.Vector2(a, b)));
   plade.holes.push(new THREE.Path([[-0.04, LYS_Y - HØJ_IND], [-0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y - HØJ_IND]].map(([a, b]) => new THREE.Vector2(a, b))));
   const pladeNet = net(new THREE.ExtrudeGeometry(plade, { depth: 0.07, bevelEnabled: false }), mørk, gruppe, SPRÆKKE_X, 0, 0);
@@ -106,7 +110,7 @@ export function lavLysbord() {
   const glasGeo = new THREE.ExtrudeGeometry(trekant, { depth: 2.1, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, 0.8, 0);
   // Grundfladen vender væk fra kameraet (−z), dér bøjes lyset hen
   glasGeo.rotateY(Math.PI);
-  const glas = new THREE.Mesh(glasGeo, new THREE.MeshPhysicalMaterial({ color: 0xcfe4ff, transparent: true, opacity: 0.2, roughness: 0.04, metalness: 0, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false }));
+  const glas = new THREE.Mesh(glasGeo, new THREE.MeshPhysicalMaterial({ color: 0x16243c, transparent: true, opacity: 0.3, roughness: 0.04, metalness: 0, envMapIntensity: 2.6, side: THREE.DoubleSide, depthWrite: false }));
   glas.renderOrder = 3;
   const kanter = new THREE.LineSegments(new THREE.EdgesGeometry(glasGeo), new THREE.LineBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.6 }));
   prisme.add(glas, kanter);
@@ -157,7 +161,7 @@ export function lavLysbord() {
     void main() {
       float t = abs(vUv.y - 0.5) * 2.3;
       float m = 1.0 - smoothstep(0.82, 1.12, t);
-      gl_FragColor = vec4(spektrum(vUv.x) * m * uVaeg * 1.05, 1.0);
+      gl_FragColor = vec4(spektrum(vUv.x, max(0.0032, 1.8 * fwidth(vUv.x))) * m * uVaeg, 1.0);
       ${SLUT}
     }`));
   spektrum.position.set(0, LYS_Y, 0.03);
@@ -226,14 +230,14 @@ export function lavLysbord() {
   const skær = new THREE.Mesh(skærGeo, lysMat(`
     varying vec2 vUv;
     ${PLADS}
-    void main() { vUv = uv; vec3 p = plads(uv.x, uv.y); p.y = 0.015; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`, `
+    void main() { vUv = uv; vec3 p = plads(uv.x, uv.y); p.y = 0.05; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`, `
     varying vec2 vUv;
     uniform float uFront;
     ${SPEKTRUM}
     void main() {
       float s = vUv.y;
       float front = 1.0 - smoothstep(uFront * 1.15 - 0.15, uFront * 1.15, s);
-      gl_FragColor = vec4(spektrum(vUv.x) * front * smoothstep(0.12, 0.5, s) * 0.16, 1.0);
+      gl_FragColor = vec4(spektrum(vUv.x, 0.006) * front * smoothstep(0.12, 0.5, s) * 0.2, 1.0);
       ${SLUT}
     }`));
   skær.frustumCulled = false;
@@ -290,11 +294,11 @@ export function lavLysbord() {
   net(new THREE.CylinderGeometry(0.4, 0.5, 0.2, 32), mørk, l, 0, 0.1, 0);
   net(new THREE.CylinderGeometry(0.1, 0.1, 1.1, 16), metal, l, 0, 0.7, 0);
   net(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 24), metal, l, 0, 1.38, 0);
-  const kolbe = net(new THREE.SphereGeometry(0.42, 32, 20), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.05, depthWrite: false }), l, 0, LYS_Y, 0, false);
+  const kolbe = net(new THREE.SphereGeometry(0.42, 32, 20), new THREE.MeshPhysicalMaterial({ color: 0x141b28, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), l, 0, LYS_Y, 0, false);
   kolbe.renderOrder = 3;
   const trådMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   net(new THREE.TorusGeometry(0.13, 0.022, 8, 24, Math.PI), trådMat, l, 0, LYS_Y - 0.02, 0, false);
-  const lampeGlød = glød(0xffe6bd, 2.6, 0);
+  const lampeGlød = glød(0xffe6bd, 3.6, 0);
   lampeGlød.position.y = LYS_Y;
   l.add(lampeGlød);
   // Røret med hydrogen
@@ -305,7 +309,7 @@ export function lavLysbord() {
     net(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), metal, r, 0, y, 0);
     net(new THREE.BoxGeometry(0.08, 0.08, 0.34), metal, r, 0, y, -0.16);
   }
-  const rørGlas = net(new THREE.CylinderGeometry(0.13, 0.13, 2.1, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xdfeaff, transparent: true, opacity: 0.22, roughness: 0.05, depthWrite: false }), r, 0, LYS_Y, 0, false);
+  const rørGlas = net(new THREE.CylinderGeometry(0.13, 0.13, 2.1, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x1b2536, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), r, 0, LYS_Y, 0, false);
   rørGlas.renderOrder = 6;
   const gasMat = new THREE.MeshBasicMaterial({ color: 0x000000, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
   net(new THREE.CylinderGeometry(0.075, 0.075, 2.05, 16), gasMat, r, 0, LYS_Y, 0, false);
@@ -317,7 +321,7 @@ export function lavLysbord() {
   // Skålene og skeerne (en tråd med en løkke, som man holder salt i flammen med)
   const profil = [[0.0, 0.03], [0.26, 0.03], [0.4, 0.16], [0.5, 0.36], [0.46, 0.36], [0.37, 0.2], [0.24, 0.1], [0.0, 0.09]].map(([x, y]) => new THREE.Vector2(x, y));
   const skålGeo = new THREE.LatheGeometry(profil, 40);
-  const porcelæn = mat(0xe9edf5, 0.35);
+  const porcelæn = mat(0xc9cedb, 0.4);
   const saltMat = mat(0xffffff, 0.95);
   const skeer = {};
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
@@ -371,16 +375,16 @@ export function lavLysbord() {
     front = 0;
     vægNu = 0;
     const linjer = STREGKODER[id]?.linjer ?? [];
-    fælles.uHel.value = id === 'lampe' ? 1.15 : 0;
+    fælles.uHel.value = id === 'lampe' ? 0.8 : 0;
     for (let i = 0; i < LINJER; i++) {
       const [nm, styrke] = linjer[i] ?? [0, 0];
       fælles.uLinjer.value[i].set(nm ? påSkala(nm) : -1, styrke);
-      if (nm) fælles.uFarver.value[i].fromArray(lysFarve(nm));
+      if (nm) fælles.uFarver.value[i].fromArray(lysLineær(nm));
     }
-    if (id) fælles.uFarve.value.fromArray(FARVE[id]);
+    if (id) fælles.uFarve.value.fromArray(lineær(FARVE[id]));
     let n = 0;
     const flade = (nm, styrke, forskyd = 0) => {
-      const c = lysFarve(nm).map((x) => x * styrke);
+      const c = lysLineær(nm).map((x) => x * styrke);
       for (let k = 0; k < 4; k++) {
         aU[n * 4 + k] = påSkala(nm + forskyd);
         aFarve.set(c, (n * 4 + k) * 3);
@@ -390,9 +394,9 @@ export function lavLysbord() {
     if (id === 'lampe') {
       for (let i = 0; i < antal; i++) {
         const nm = 395 + (i / (antal - 1)) * 325;
-        flade(nm, (6.4 / antal) * THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745)));
+        flade(nm, (3 / antal) * THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745)));
       }
-    } else for (const [nm, styrke] of linjer) for (const f of [-1.3, 0, 1.3]) flade(nm, 0.42 * styrke, f);
+    } else for (const [nm, styrke] of linjer) for (const f of [-1.3, 0, 1.3]) flade(nm, 0.27 * styrke, f);
     vifteGeo.setDrawRange(0, n * 6);
     vifteGeo.attributes.aU.needsUpdate = true;
     vifteGeo.attributes.aFarve.needsUpdate = true;
@@ -415,7 +419,7 @@ export function lavLysbord() {
     if (iFlammen && (iFlammen !== salt || skeer[iFlammen].trukket)) iFlammen = null;
     if (iFlammen !== flammeSalt) {
       flammeSalt = iFlammen;
-      flamme.sæt({ salt: iFlammen ? farveNu.setRGB(...FARVE[iFlammen]).multiplyScalar(iFlammen === 'kalium' ? 2.2 : 4.2).clone() : null });
+      flamme.sæt({ salt: iFlammen ? farveNu.setRGB(...lineær(FARVE[iFlammen])).multiplyScalar(iFlammen === 'kalium' ? 2.4 : 4).clone() : null });
     }
     flamme.opdater(dt, kamera);
 
@@ -436,20 +440,20 @@ export function lavLysbord() {
     // Lampen og røret lyser kun foran sprækken
     const lampeOn = vist === 'lampe' ? Math.min(1, front * 3) : 0;
     trådMat.color.setRGB(6 * lampeOn, 4.6 * lampeOn, 2.8 * lampeOn);
-    lampeGlød.material.opacity = 0.75 * lampeOn;
+    lampeGlød.material.opacity = 0.32 * lampeOn;
     const rørOn = (vist === 'hydrogen' ? Math.min(1, front * 3) : 0) * (ROLIG ? 1 : 0.95 + 0.05 * Math.sin(tid * 31));
     gasMat.color.setRGB(2.6 * rørOn, 0.95 * rørOn, 1.7 * rørOn);
     rørGlød.material.opacity = 0.55 * rørOn;
-    const f = vist ? FARVE[vist] : null;
-    sprækkeGlød.material.opacity = f ? 0.5 * Math.max(0, front) : 0;
+    const f = vist ? lineær(FARVE[vist]) : null;
+    sprækkeGlød.material.opacity = f ? 0.28 * Math.max(0, front) : 0;
     if (f) sprækkeGlød.material.color.setRGB(...f);
 
     // Lampernes farve: flammens, når der er salt i den, ellers det, der står foran sprækken
     const sted = f && vist !== iFlammen ? plads : 'flamme';
-    const sk = f && vist !== iFlammen ? f : iFlammen ? FARVE[iFlammen] : [0.3, 0.45, 1];
+    const sk = f && vist !== iFlammen ? f : iFlammen ? lineær(FARVE[iFlammen]) : [0.15, 0.28, 1];
     kildeLys.position.copy(kilder[sted].gruppe.position).setY(LYS_Y);
     kildeLys.color.setRGB(...sk);
-    const ks = sted === 'flamme' ? (iFlammen ? (iFlammen === 'kalium' ? 6 : 11) : 1.6) * flamme.nu.lys : 7 * Math.max(0, front);
+    const ks = sted === 'flamme' ? (iFlammen ? (iFlammen === 'kalium' ? 3.4 : 5) : 1.4) * flamme.nu.lys : 3.6 * Math.max(0, front);
     kildeLys.intensity += (ks - kildeLys.intensity) * (1 - Math.exp(-dt * 6));
     if (f) vægLys.color.setRGB(...f);
     vægLys.intensity = 4.5 * vægNu * (vist === 'lampe' ? 1 : 0.7);
