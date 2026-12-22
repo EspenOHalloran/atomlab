@@ -16,7 +16,7 @@
 // Elementerne i index.html har skærmens navn foran (fx kosmosListe og solsystemListe), så CSS og tests kan finde dem.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTil, ROLIG, TEST_HURTIG, piletaster, visTåger, tågerVist, visRumstøv, rumstøvVist } from './scene3d.js';
+import { verden, sætVindue, passerTil, ROLIG, TEST_HURTIG, piletaster, solsystemHimmel, erSolsystemHimmel, visRumstøv, rumstøvVist } from './scene3d.js';
 import { Effekter } from './effekter.js';
 import { lyd } from './lyd.js';
 import { citatHTML } from './data/citater.js';
@@ -215,7 +215,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
     rod.visible = false;
     verden.opdateringer.delete(opdater);
     piletaster(false);
-    visTåger(true);
+    solsystemHimmel(false);
     visRumstøv(true);
     const før = valgt;
     luk();
@@ -255,7 +255,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
       // ingen lagring
     }
     visFase(null);
-    visTåger(f.tåger !== false); // tåger: false = en sort himmel med stjerner (i vores eget solsystem)
+    solsystemHimmel(f.tåger === false); // tåger: false = vores eget solsystem: himlen er svagere og driver ikke
     visRumstøv(f.tåger !== false); // og intet blåligt rumstøv (det hører til atomet og lignede prikker på himlen)
     $('Forklaring').innerHTML = '';
     forklaringVist = '';
@@ -1022,7 +1022,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
       })),
       sted: () => stedNu(),
       gåTil: (id) => { kørende?.gåTil?.(id); visSted(); },
-      tåger: () => tågerVist(), // de farvede tågeskyer på himlen
+      tåger: () => !erSolsystemHimmel(), // himlen uden for vores eget solsystem (kraftigere, og den driver)
       rumstøv: () => rumstøvVist(), // det blålige rumstøv fra scene3d.js
       tid: () => tid,
       stjerneTid: () => stjerneUr.tid,

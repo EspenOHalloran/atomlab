@@ -68,7 +68,7 @@ tjek('Styr-boksen: kontakterne "Bjergene 10 gange højere", "Modlys" og "Navne" 
 tjek('tidsknappen: ▶ fra start ved hele Mars, og ingen ⏩', (await s.evaluate(() => atomlabTest.solsystem.tidsknap())) === 'spil' && !(await s.isVisible('#solsystemTid button[data-tid="hurtig"]')));
 const tur = (await s.evaluate(() => atomlabTest.solsystem.træ()))[0];
 tjek('træet: "▶ Flyby · 13 stop" står øverst', tur.id === 'tur' && /Flyby · 13 stop/.test(tur.navn), JSON.stringify(tur));
-tjek('sort himmel (ingen tågeskyer)', !(await s.evaluate(() => atomlabTest.solsystem.tåger())));
+tjek('svag himmel (som i Solsystemet)', !(await s.evaluate(() => atomlabTest.solsystem.tåger())));
 const marsSide = await s.evaluate(() => atomlabTest.solsystem.side());
 tjek('Mars\' side: Kort om de rigtige højder, emner, "Gå videre" til stederne og "Ærligt talt" sidst', /rigtige højde/.test(marsSide.kort) && marsSide.emner.length >= 4 && marsSide.sidst === 'Ærligt talt' && marsSide.knapper.some((k) => k.mål === 'olympus'), JSON.stringify(marsSide.bokse));
 tjek('Mars\' side fortæller ikke om de enkelte steder (de har deres egne sider)', !/Stickney|Mount Sharp|Perseverance|Calderaen/.test(marsSide.tekst));
