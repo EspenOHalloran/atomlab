@@ -66,3 +66,9 @@
   - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
   - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
   - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+- **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
+  - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
+  - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
+  - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
+  - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).

@@ -27,6 +27,20 @@ for (let i = 0; i < 4 && !spaltet; i++) {
   }
 }
 tjek('uran-235 spaltet', spaltet, await forklaring());
+// Lampen (3D-reviewets nr. 6): Den findes fra start med styrken 0, tænder ved et glimt og går ud igen. Et skud giver altid et glimt.
+const lampe = await page.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  const r = atomlabTest.reaktor;
+  const antal = () => { let n = 0; verden.scene.traverseVisible((o) => { if (o.isPointLight) n++; }); return n; };
+  r.spol(3);
+  document.getElementById('reaktorIgen').click();
+  const før = { antal: antal(), styrke: r.lampe().styrke };
+  document.getElementById('reaktorSkyd').click();
+  let mest = 0;
+  for (let i = 0; i < 120; i++) { r.spol(0.05); mest = Math.max(mest, r.lampe().styrke); }
+  return { før, mest, efter: r.lampe().styrke, antal: antal() };
+});
+tjek('glimt: lampen er slukket fra start, tænder ved glimtet og går ud igen', lampe.før.antal === 1 && lampe.antal === 1 && lampe.før.styrke === 0 && lampe.mest > 15 && lampe.efter === 0, JSON.stringify(lampe));
 tjek('protoner og nukleoner går op', (await forklaring()).includes('= 92') && (await forklaring()).includes('= 236'));
 await page.waitForTimeout(2500);
 await page.screenshot({ path: UD + '/r2-spaltet.png' });

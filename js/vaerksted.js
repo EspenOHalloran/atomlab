@@ -4,6 +4,7 @@ import { verden, sætVindue, passerTil, kameraSving, flyInd, ROLIG } from './sce
 import { brugKrogskygge, KERNE_SKYGGE } from './krogskygge.js';
 import { Atom, sætUdgave, hentUdgave, gemtVisning, gemVisning, kerneRadius } from './atom.js';
 import { lavKontakt } from './kontakt.js';
+import { Glimtlampe, FARVER } from './effekter.js';
 import { GRUNDSTOFFER, grundstof, KATEGORIER, TILSTANDE, faktaOm, skallerForIon, placering, konfigurationTekst } from './data/grundstoffer.js';
 import { bindingsenergi, kerneRadiusFm } from './data/kerne.js';
 import { stabilitet, isotopNavn, typiskeNeutroner, henfaldsmåde, stabileNeutroner } from './data/isotoper.js';
@@ -89,6 +90,7 @@ function kerneNavn(p, n) {
 const FYLDTE = [2, 10, 18, 36, 54, 86, 118]; // elektrontal med fyldt yderste skal (som ædelgasserne)
 
 let atom = null;
+let lampe = null; // lyser på atomet et øjeblik, når et nyt grundstof er opdaget (js/effekter.js)
 let kort = null;
 let tilstand = { p: 0, n: 0, e: 0 };
 let aktivOpgave = null;
@@ -113,6 +115,7 @@ export function lavVærksted() {
   atom = new Atom();
   atom.gruppe.visible = false;
   verden.scene.add(atom.gruppe);
+  lampe = new Glimtlampe(atom.gruppe);
 
   elementer = {
     antalP: $('antalP'), antalN: $('antalN'), antalE: $('antalE'),
@@ -278,6 +281,7 @@ function stopAtomDel() {
   // Et henfald, der venter, bliver færdigt nu. Ellers er værkstedet låst, når man kommer tilbage (fx fra Det periodiske system).
   atom.afslutHenfald();
   stopHjem(); // et lys på vej til sit felt lander med det samme
+  lampe.sluk();
   if (neutralTimer) {
     clearTimeout(neutralTimer);
     neutralTimer = null;
@@ -318,6 +322,7 @@ export function åbnGrundstof(nr) {
 
 function opdater3D(dt) {
   atom.opdater(dt);
+  lampe.opdater(dt);
 }
 
 // Kun til automatiske tests (bruges når adressen indeholder ?test)
@@ -360,6 +365,7 @@ export function testAdgang() {
     tilstand: () => ({ ...tilstand }),
     forløb: forløbTest(),
     startForløb: () => startFørsteAtom(),
+    lampe: () => lampe.tilstand(), // { styrke, pos }
     hjem: hjemTest(), // "Grundstoffet flyver hjem": iLuften(), sidste(), mærke() og lys()
     udgave: () => hentUdgave(),
     orbitaler: () => atom.orbitalListe(),
@@ -854,6 +860,7 @@ function tjekFremskridt() {
     lyd.opdaget();
     visBesked({ titel: `Nyt grundstof opdaget: ${g.navn} (${g.symbol})`, kort: `Nyt grundstof: ${g.navn}`, tekst: `Grundstof nr. ${p}. Nu kan du hoppe direkte til det i det periodiske system.`, type: 'opdaget' });
     atom.fejr(0x8ce99a);
+    lampe.tænd(atom.gruppe.position, 6, FARVER.nytGrundstof, { varighed: 0.4, frem: kerneRadius(p + n) + 3 });
     // Et lys flyver fra atomet til feltet i det lille periodiske system (også under turen, js/vaerksted-hjem.js)
     flyvHjem({
       nr: p, symbol: g.symbol, navn: g.navn, farve: KATEGORIER[g.kategori].farve, atom: atom.gruppe, vindue: $('vaerkstedVindue'),

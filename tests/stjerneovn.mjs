@@ -40,6 +40,39 @@ const øj = await page.evaluate(() => {
 tjek('W3: øjeblikket starter ved den første fusion', øj.ø?.slags === 'd', JSON.stringify(øj));
 tjek('W3: tiden er sat ned, og pillen siger det', øj.midt?.faktor < 0.2 && øj.midtPille, JSON.stringify(øj.midt));
 tjek('W3: øjeblikket slutter, og tiden går igen', øj.slut === null && !øj.slutPille, JSON.stringify(øj));
+// Plasmaet (js/plasma.js) og lampen ved glimtene (22. december 2026)
+const pl = await page.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  const f = atomlabTest.fusion;
+  const lamper = () => { let n = 0; verden.scene.traverseVisible((o) => { if (o.isPointLight) n++; }); return n; };
+  const shadere = () => verden.renderer.info.programs.length;
+  f.spolAlt(3);
+  const ro = { lamper: lamper(), styrke: f.lampe().styrke, ringe: f.plasma().ringe };
+  const farve = (T) => { f.temperatur(T); return f.plasma().traad; };
+  const kold = farve(1), sol = farve(15), varm = farve(120);
+  f.temperatur(15);
+  const t0 = f.plasma().tid;
+  f.spolAlt(1);
+  const t1 = f.plasma().tid;
+  document.querySelector('#fusTid [data-tid="pause"]').click();
+  f.spolAlt(1);
+  const t2 = f.plasma().tid;
+  document.querySelector('#fusTid [data-tid="spil"]').click();
+  // En fusion: lampen tænder ved den og går ud igen, og en ring løber gennem plasmaet. Ingen ny lampe og ingen ny shader.
+  const før = shadere(), e = f.energi();
+  f.visMig();
+  for (let i = 0; i < 1200 && f.energi() === e; i++) f.spolAlt(0.02);
+  f.spolAlt(0.05);
+  const glimt = { lamper: lamper(), styrke: f.lampe().styrke, ringe: f.plasma().ringe, vist: f.plasma().vist };
+  verden.renderer.render(verden.scene, verden.kamera);
+  const nye = shadere() - før;
+  return { ro, kold, sol, varm, gik: t1 - t0, stod: t2 - t1, glimt, nye };
+});
+const hvid = ([r, , b]) => b / r; // blåt delt med rødt: 0 er rødt, 1 er hvidt
+tjek('plasma: rødt, når det er koldt, og mod hvidt, når det er varmt', hvid(pl.kold) < hvid(pl.sol) && hvid(pl.sol) < 0.1 && hvid(pl.varm) > 0.2 && pl.varm[1] > 2 * pl.sol[1], JSON.stringify(pl));
+tjek('plasma: trådene bevæger sig og står stille på pause', pl.gik > 0.3 && pl.stod === 0, JSON.stringify(pl));
+tjek('glimt: lampen findes fra start og er slukket', pl.ro.lamper === 1 && pl.ro.styrke === 0 && pl.ro.ringe === 0, JSON.stringify(pl.ro));
+tjek('glimt: en fusion tænder lampen og sender en ring gennem plasmaet, uden nye lamper og shadere', pl.glimt.lamper === 1 && pl.glimt.styrke > 20 && pl.glimt.ringe >= 1 && pl.glimt.vist && pl.nye === 0, JSON.stringify(pl));
 await page.click('#fusRyd'); // forfra, så resten af testen starter med 40 protoner
 // For koldt: skyd proton mod proton ved 3 mio. grader
 await T(() => atomlabTest.fusion.temperatur(3));
