@@ -26,15 +26,24 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: **planen er skrevet 3. december 2026** ([plan-batteri-tur.md](plan-batteri-tur.md), spor Batteriet, [lige-nu/batteriet.md](lige-nu/batteriet.md)): turen i 4 trin, køen vist med ionerne i 3D og en tabel over hvert panel og hver knap. Jeres svar 3. december: "Go til dine anbefalinger" (4 trin, tonen ud, SF3 med i PR 1 nu). Tre PR'er, hver i sin session med et go: PR 1 køen i 3D og SF3, PR 2 turen og PR 3 mindre på skærmen i laboratoriet, **alle lavet 3. december 2026**. Venter på prøven.
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
+## Byg mest muligt til 23. december 2026 kl. ca. 19.25 (jeres ord 22. december 2026)
+**Ordret:** "Byg løs. Vi må teste senere. Start evt på lys og magnetisme eller flere opdagelser eller gåder." og "De næste 25 timer skal der bygges mest muligt". Prøverne spærrer altså ikke i den tid, og alt nyt får status "prøve". Stadig højst tre sessioner, uden fælles filer, og kvaliteten går forud for mængden. **Køen, når en plads bliver fri** (rækkefølgen er valgt af orkestratoren, kan ændres af jer):
+1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([drejebog-strom.md](drejebog-strom.md)) i samme spor.
+2. **Gåderne:** gåde 6 (startet), så mørk energi, "Hvad var der før Big Bang?" og tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
+3. **Videnskabsfolkene:** Newton (drejebog, så bogen), derefter Ørsted, når Strøm og magneter er bygget.
+4. **Færre gæt i turene, PR 3-7** ([planen](plan-faerre-gaet.md)), efter Kosmos' forside. Valg 6 (vent på prøven) gælder ikke i de 25 timer.
+5. **Ankomsten på Mars, Jupiter og Saturn, og Big Bang med plasmaet** (3D 7).
+6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan.
+
 ## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
 Én session og én PR pr. linje, højst tre ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
 1. Eftersynet, fund 1, 3, 5 og 7 (Forløb, medium): **lavet 22. december 2026**. Samtidig 3D 1a og 4: de blå pletter væk og ankomst fra natsiden på Jorden (Småting, høj, **lavet 22. december 2026, status prøve**).
 2. Turlinjen med "Alle ture", "Overrask mig" og fund 10 (lavet 22. december, status prøve). "Næste tur" i alle 26 ture (Forløb, høj, **lavet 22. december 2026, status prøve**). Samtidig 3D 3 og 6: plasma i Stjerneovnen og glimt, der lyser (Småting, xhigh).
 3. P1 og P2: fanen med navn, og højre panel foldet i Solsystemet (Forløb, høj, **lavet 22. december 2026, status prøve**). Samtidig 3D 2: Solens korona, buer og zoom (Solsystemet, xhigh, **lavet 22. december 2026, status prøve**).
 4. Fund 2: plads i Værkstedet (Forløb, høj, **lavet 22. december 2026, status prøve**). Fund 4: Kosmos' forside (Forløb, høj, næste, [prompten](prompt-kosmos-forside.md)). Samtidig 3D 1b: Mælkevejen og de rigtige stjerner (Småting, høj, **lavet 22. december 2026, status prøve**).
-5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
+5. 3D 5: lampe og skygger på kvantebænken (høj, **lavet 22. december 2026, status prøve**). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
 
-**Testenes tid** trin 1 er lavet 22. december 2026 ([prompten](arkiv/prompt-test-tid.md), [tallene](erfaringer/testvaerktoejet.md)): 44 → ca. 31 min. **Jeres svar 22. december 2026: "Ja, prøv GitHub Actions"**: [prompt-github-actions.md](prompt-github-actions.md), Småting, høj, efter Mælkevejen. Smallere valg har stadig intet go og tages op, når Actions er stabil.
+**Testenes tid** trin 1 er lavet 22. december 2026 ([prompten](arkiv/prompt-test-tid.md), [tallene](erfaringer/testvaerktoejet.md)): 44 → ca. 31 min. **Jeres svar 22. december 2026: "Ja, prøv GitHub Actions"**: [prompt-github-actions.md](prompt-github-actions.md), Småting, høj, efter Mælkevejen. **Prøven er stoppet (jeres svar samme dag: "stop prøven med GitHub-testene"):** 26, 13, 8 og 7 røde af 92 i fire kørsler, fordi GitHubs maskiner tegner for langsomt. Start den ikke igen uden et nyt go. Arbejdet ligger på grenen `claude/github-actions` (ikke merget). Hele samlingen køres i stedet i vores eget miljø, når der er merget en del kode. Smallere valg har stadig intet go.
 
 **Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](arkiv/prompt-normal-afstand.md), Måner. **Lavet 22. december 2026**, venter på jeres måling på Iris Xe (Ikke afprøvet nr. 16).
 
