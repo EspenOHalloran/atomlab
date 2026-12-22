@@ -20,6 +20,59 @@ const vent = (page, h) => page.waitForFunction(() => window.atomlabTest && docum
 const bredde = (page, sel) => page.evaluate((s) => document.querySelector(s).getBoundingClientRect().width, sel);
 const synlig = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); return Boolean(e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden'); }, sel);
 
+// ---------- Fanen med navn (P1) og højre panel foldet fra start i Solsystemet (P2, docs/eftersyn-ture-ux.md) ----------
+{
+  const page = await side({ viewport: { width: 1280, height: 700 } });
+  await page.goto(`${ADRESSE}/?test#solsystem:jupiter`);
+  await page.waitForFunction(() => window.atomlabTest?.solsystem?.valgt?.() === 'jupiter', null, { timeout: 60000 });
+  const HØJRE = '#solsystemVindue .panel-fane.højre';
+  const åben = () => synlig(page, '#solsystem .højre-panel');
+  const fane = (id, s) => page.evaluate(([i, s]) => { const r = document.querySelector(`#${i} .panel-fane.${s}`).getBoundingClientRect(); return { tekst: atomlabTest.paneler.fane(i, s), b: r.width, h: r.height }; }, [id, s]);
+  const genindlæs = async () => { await page.reload(); await page.waitForFunction(() => window.atomlabTest?.solsystem?.valgt?.(), null, { timeout: 20000 }); };
+  const f = await fane('solsystem', 'højre');
+  tjek('Solsystemet: højre panel starter foldet, og fanen siger "Om Jupiter" og et spørgsmål', !(await åben()) && /^Om Jupiter\n.+/.test(f.tekst) && f.b >= 44 && f.h >= 44, JSON.stringify(f));
+  tjek('Solsystemet: venstre panel er fremme', await synlig(page, '#solsystem .venstre-panel'));
+  await page.hover(HØJRE);
+  await page.waitForTimeout(500);
+  tjek('musen over fanen åbner ikke panelet', !(await åben()));
+  await page.keyboard.press('g');
+  await page.keyboard.press('g');
+  tjek('"Kun grafik" til og fra åbner ikke højre panel', !(await åben()) && await synlig(page, '#solsystem .venstre-panel'));
+  // En kontakt folder sit emne ud: Fanen siger det, og emnet er rullet frem, når panelet åbnes
+  await page.evaluate(() => [...document.querySelectorAll('#solsystemStyr .kontakt')].find((k) => k.textContent.startsWith('Ultraviolet')).click());
+  const emne = await page.evaluate(() => document.querySelector('#solsystemTekst details[data-auto] summary strong')?.textContent);
+  const nu = await fane('solsystem', 'højre');
+  await page.click(HØJRE);
+  await page.waitForTimeout(900);
+  const plads = await page.evaluate(() => { const p = document.querySelector('#solsystem .højre-panel').getBoundingClientRect(); const e = document.querySelector('#solsystemTekst details[data-auto] summary').getBoundingClientRect(); return e.top >= p.top - 1 && e.bottom <= p.bottom + 1; });
+  tjek('en kontakt skifter fanens spørgsmål, og et klik åbner panelet ved emnet', Boolean(emne) && nu.tekst.endsWith(emne) && await åben() && plads, JSON.stringify({ emne, nu, plads }));
+  await genindlæs();
+  tjek('har man selv åbnet panelet, huskes det', await åben());
+  await page.click(HØJRE);
+  await genindlæs();
+  tjek('og har man selv lukket det, huskes det', !(await åben()));
+  const andre = {};
+  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'kosmos']) {
+    await page.evaluate((i) => { location.hash = `#${i}`; }, id);
+    await page.waitForFunction((i) => document.querySelector(`#${i}:not(.skjult)`), id);
+    const fremme = await page.evaluate((i) => atomlabTest.paneler.valg(i).højre && !document.getElementById(i).classList.contains('skjul-højre'), id);
+    await page.evaluate((i) => { for (const s of ['venstre', 'højre']) atomlabTest.paneler.skiftPanel(i, s); }, id);
+    // I en tur er fanerne skjult, så dér måles kun navnet
+    const [v, h] = [await fane(id, 'venstre'), await fane(id, 'højre')];
+    const lille = [v, h].some((x) => x.b && (x.b < 44 || x.h < 44));
+    if (!fremme || lille || !(await page.evaluate((i) => [...document.querySelectorAll(`#${i} .panel-fane strong`)].every((s) => s.textContent.length > 2), id))) andre[id] = { fremme, v, h };
+  }
+  tjek('de andre ti dele starter ikke foldet, og deres foldede faner har navn og er mindst 44 px', Object.keys(andre).length === 0, JSON.stringify(andre));
+  await page.context().close();
+}
+{
+  const page = await side({ viewport: { width: 800, height: 1160 }, hasTouch: true, isMobile: true });
+  await page.goto(`${ADRESSE}/?test#solsystem:jupiter`);
+  await vent(page);
+  tjek('Solsystemet på højkant: teksten står under scenen, og der er ingen fane', await synlig(page, '#solsystem .højre-panel') && !(await synlig(page, '#solsystemVindue .panel-fane.højre')));
+  await page.context().close();
+}
+
 // ---------- pc: panelerne i Stjerneovnen ----------
 {
   const page = await side({ viewport: { width: 1280, height: 800 } });
