@@ -29,7 +29,7 @@ export const STENEN_OG_MÅNEN = {
   kernesætning: 'Det, der får en sten til at falde, er det samme, som holder Månen i dens bane. Newton regnede efter, og tallene passede, og du kan selv se den samme kraft styre planeterne om Solen.',
   // Opsamlingen (stilguiden B17, drejebogen trin 5). Rumstationen: ca. 7,7 km/s og knap 93 minutter pr. omgang (NASA)
   opsamling: {
-    hvorfor: 'Rumstationen er sådan en sten: Den farer knap 8 km i sekundet og falder hele tiden rundt om Jorden. Derfor svæver astronauterne. De falder sammen med den.',
+    hvorfor: 'Rumstationen er sådan en sten: Den farer knap 8 km i sekundet og falder hele tiden rundt om Jorden. Derfor svæver astronauterne: De falder sammen med den.',
     betydning: 'Siden oldtiden mente mange lærde, at himlen fulgte andre regler end Jorden. Newton viste, at stenen, Månen og planeterne følger de samme.',
   },
   // Vinkene (stilguiden B5, js/bog/newton.js), kun mens trinet venter

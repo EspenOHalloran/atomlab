@@ -1191,6 +1191,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     await page.mouse.up();
     await O(() => atomlabTest.opdagelser.scene().spol());
   };
+  await page.waitForTimeout(500); // linjen under scenen er på plads, så ringen ikke flytter sig under musen
   await kastMus(0.2); // et for kort træk kaster ikke, men giver et vink
   const kort = { landet: (await T()).landet, linje: await O(() => document.querySelector('.forløb-linje')?.textContent) };
   await kastMus(7);
@@ -1226,7 +1227,6 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('Newtons tur: "Det så du" har kernesætningen og kun de veje, der findes, og laboratoriet kaster med 1-11 km/s: rundt på 1 time og 52 minutter ved 8 og væk ved 11',
     /samme, som holder Månen/.test(slut.tekst) && slut.veje.join('|') === 'Kast flere sten|Tag turen igen ›' && lab.lab === 'kast' && lab.maks === 11 && !lab.låst && lab.knapper.join('|') === '−|Kast med 5 km i sekundet|+'
     && seks === 'Kast med 6 km i sekundet' && /1 time og 52 minutter/.test(lab8.linje) && lab8.rundet === 1 && /aldrig tilbage/.test(lab11.linje) && lab11.borte, JSON.stringify({ slut, lab, seks, lab8, lab11 }));
-  await page.screenshot({ path: `${UD}/newton-lab.png` });
   await ctx.close();
 }
 // Med "reducer bevægelse" når stenen frem med det samme (N2)

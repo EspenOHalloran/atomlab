@@ -229,7 +229,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const R = Math.min((H - LUFT - 16) / (TOP + fjern), (W - 24) / bred);
     return { x: W / 2, y: LUFT + TOP * R, R };
   }
-  const punkt = (v, r) => [s.vis.x + Math.sin(v) * r * s.vis.R, s.vis.y - Math.cos(v) * r * s.vis.R];
+  const punkt = (v, r) => { const b = s.vis ?? målVis(); return [b.x + Math.sin(v) * r * b.R, b.y - Math.cos(v) * r * b.R]; };
   const banePunkt = (k, v) => punkt(v, kastR(k, v) / JORD_R);
   const top = () => punkt(0, TOP);
   const pk = () => klem(Math.min(W, H) / 380, 0.8, 1.3);
