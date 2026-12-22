@@ -57,6 +57,6 @@
 
 ## Hvis der bliver tid (sidste på listen)
 - **Små ting:** Er pæren foran "Hvorfor?" synlig og forstået? Forstår han formlen E = mc² i Ordbogen? Står Huygens' kamera i vejen på telefonen?
-- **Newtons forside** (Opdagelserne, nr. 29 i [ikke-afproevet.md](ikke-afproevet.md)): Kan alle seks bøger ses på telefonen, og får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville vide mere? Turen er ikke bygget endnu.
+- **Newtons forside** (Opdagelserne, nr. 29 i [ikke-afproevet.md](ikke-afproevet.md)): Kan alle seks bøger ses på telefonen, og får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville vide mere? **Turens første to trin** (nr. 30): Trækker han selv stenen tilbage, og siger han noget, når den kommer hele vejen rundt?
 - **Ydelse (dig, ikke ham):** Mars "Stå på Mars" og Gåderne (`?maal`) på tabletten, se [ikke-afproevet.md](ikke-afproevet.md).
 - **Resten** af turene efter B20 (Liv, Solsystemet, Opdagelserne, Himlens ur) står i [arkivet](arkiv/ikke-afproevet-dec-2026.md).

@@ -259,6 +259,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     s.rundet = 0;
     s.borte = false;
     lyd.spring(true);
+    sigResultat(tekster.kapitler?.find((x) => x.id === 'kast')?.linje ?? ''); // det gamle svar væk, mens stenen flyver
     if (rolig) færdigFlyv();
     skrivKnap();
     tegnIgen();
