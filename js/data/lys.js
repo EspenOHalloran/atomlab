@@ -12,6 +12,8 @@
 // - De mørke streger (mørke: [nm, dybde]): Et atom i flammen opsuger fra sit laveste trin, så kun de linjer, der ender dér, bliver mørke:
 //   natrium 589,3, lithium 670,8 (ikke 610,4) og kalium 768 og svagt 404,5. Kirchhoff så både natriums og lithiums (1859-1860). I Solens
 //   lys er natriums og hydrogens fire tegnet. Helium er ikke med: Det mangler i almindeligt sollys (docs/fakta-strom-og-lys.md afsnit 7).
+// - Udfordringerne: Rubidium 780,03 og (uden for skalaen) 794,76 og 420,18 og 421,55 (svage, tegnes som én, 420,9). Cæsium 455,53 og
+//   459,32, og dets svage røde er udeladt (NIST Handbook, tjekket 22. december 2026).
 // styrke er presset sammen (0-1), så de svage også kan ses. Helt svage linjer er udeladt ("Ærligt talt" siger det).
 import { lysFarve, farveNavn } from './lysfarve.js';
 
@@ -21,6 +23,7 @@ export const påSkala = (nm) => (nm - SKALA[0]) / (SKALA[1] - SKALA[0]); // 0-1
 export const SALTE = ['natrium', 'lithium', 'kalium'];
 export const FYRSALTE = ['strontium', 'barium', 'kobber']; // fyrværkeriets salte, kun i laboratoriet
 export const ALLE_SALTE = [...SALTE, ...FYRSALTE];
+export const GÅDESALTE = ['blandet', 'lilla']; // står kun på bordet, mens deres udfordring er i gang (UDFORDRINGER)
 export const RØR = { roer: 'hydrogen', helium: 'helium', neon: 'neon' }; // rørene på bordet og gassen i dem (turen bruger kun 'roer')
 export const STREGKODER = {
   natrium: { navn: 'Natrium', linjer: [[589.3, 1]] },
@@ -32,6 +35,11 @@ export const STREGKODER = {
   strontium: { navn: 'Strontium', linjer: [[460.7, 0.5]], bånd: [[600, 613, 0.55], [617, 623, 0.45], [627, 635, 0.9], [640, 646, 0.8], [677, 685, 1]] },
   barium: { navn: 'Barium', linjer: [[553.5, 0.7]], bånd: [[485, 490, 0.4], [509, 515, 1], [524, 528, 0.9], [530, 533, 0.6]] },
   kobber: { navn: 'Kobber', linjer: [], bånd: [[403, 456, 0.8], [460, 530, 0.35], [535, 555, 0.6]] },
+  // Udfordringerne: to stregkoder, man kun ser på kort, og de to gådefulde salte (natrium og lithium blandet, og rubidium)
+  rubidium: { navn: 'Rubidium', linjer: [[780, 0.6], [420.9, 0.5]] },
+  cæsium: { navn: 'Cæsium', linjer: [[455.5, 0.6], [459.3, 0.45]] },
+  blandet: { navn: 'Blandet salt', linjer: [[589.3, 1], [670.8, 0.7], [610.4, 0.4]] },
+  lilla: { navn: 'Ukendt salt', linjer: [[780, 0.6], [420.9, 0.5]] },
   // Et helt spektrum med mørke streger: Solens lys, og lampen bag flammen med et af de tre salte i
   solen: { navn: 'Solens lys', linjer: [], mørke: [[589.3, 0.9], [656.3, 1], [486.1, 0.9], [434.0, 0.8], [410.2, 0.75]] },
   'mørk-natrium': { navn: 'Natrium, mørk', salt: 'natrium', linjer: [], mørke: [[589.3, 1]] },
@@ -58,6 +66,8 @@ export const FARVE = {
   natrium: lysFarve(589.3),
   lithium: lysFarve(670.8),
   kalium: [0.74, 0.5, 1], // svagt lilla: violet og dybrødt blandet
+  blandet: lysFarve(589.3), // natriums gule skjuler lithiums røde (Wikipedia "Flame test")
+  lilla: [0.84, 0.46, 0.96], // rubidium: "violet red" (samme kilde)
   hydrogen: [1, 0.45, 0.72], // lyserødt (Wikipedia "Gas-discharge lamp": "pink to magenta")
   helium: [1, 0.8, 0.58], // samme kilde: "white to orange"
   neon: [1, 0.42, 0.14], // "red-orange"
@@ -75,6 +85,8 @@ export const PANEL = {
   natrium: { titel: 'Natrium', tekst: 'Næsten alt lyset fra natrium har den samme gule farve. Du kender natrium fra køkkensalt, og farven fra de gamle, gule gadelamper.', tal: ['Stregkode', '1 gul streg'] },
   lithium: { titel: 'Lithium', tekst: 'Lithium gør flammen dybrød. I stregkoden er der en stærk rød streg og en svagere orange. Du kender lithium fra batteriet i en telefon.', tal: ['Stregkode', '2 streger'] },
   kalium: { titel: 'Kalium', tekst: 'Kalium giver en svagt lilla flamme: en violet streg og en mørkerød blandet sammen. Den røde ligger lige ved kanten af det, øjet kan se.', tal: ['Stregkode', '2 svage streger'] },
+  blandet: { titel: 'Det blandede salt', tekst: 'Flammen er lige så gul som med natrium alene. Men øjet blander alle farverne sammen, og prismet skiller dem ad.', tal: ['Stregkode', '3 streger'] },
+  lilla: { titel: 'Det ukendte salt', tekst: 'Kalium, rubidium og cæsium gør alle tre flammen lilla, og for øjet er forskellen svær at se. Stregerne står hvert sit sted.', tal: ['Stregkode', '2 svage streger'] },
   hydrogen: { titel: 'Hydrogen', tekst: 'Hydrogen er en gas. Den lyser lyserødt i et glasrør, når der går strøm igennem, som i et neonrør.', tal: ['Stregkode', '4 streger'] },
   helium: { titel: 'Helium', tekst: 'Helium lyser hvidligt til orange i et rør. Den gule streg er den samme, som astronomerne så ved Solens kant i 1868. Du kender helium fra balloner, der svæver.', tal: ['Stregkode', '5 streger'] },
   neon: { titel: 'Neon', tekst: 'Neon lyser rødorange og har givet neonskilte deres navn. Stregkoden har mange streger, og de fleste er orange og røde. Tilsammen giver de skiltets farve.', tal: ['Stregkode', '12 streger, og der er flere'] },
@@ -104,7 +116,19 @@ function sammenlignMørke(a, b) {
   if (!n) return `Ingen af de fem mørke streger passer med ${stof}`;
   return n === 1 ? `${STREGKODER[stof].navn} passer med en af Solens mørke streger ✓` : `${STREGKODER[stof].navn}: Alle fire streger passer ✓`;
 }
+// Et af udfordringernes salte (g) mod en anden stregkode: Hvor mange af den andens streger står samme sted?
+function sammenlignGåde(g, b) {
+  const [x, y] = [STREGKODER[g], STREGKODER[b]];
+  if (b === 'lampe') return 'Lampen har alle farver, saltet kun nogle af dem';
+  if (y.mørke) return passer(y.mørke, x.linjer) ? 'En af de mørke streger står samme sted som en af saltets' : 'Ingen af stregerne ligger samme sted';
+  if (y.bånd) return `${y.navn} har brede bånd, og saltet har kun smalle streger`;
+  const n = passer(y.linjer, x.linjer);
+  if (y.linjer.length === 1) return n ? `${y.navn} passer med en af saltets streger ✓` : `${y.navn}s streg passer ikke`;
+  return n === y.linjer.length ? `${y.navn}: Begge streger passer ✓` : `Ingen af ${y.navn.toLowerCase()}s streger passer`;
+}
 export function sammenlign(a, b) {
+  if (GÅDESALTE.includes(b)) [a, b] = [b, a];
+  if (GÅDESALTE.includes(a)) return sammenlignGåde(a, b);
   if (STREGKODER[b]?.mørke && (b === 'solen' || !STREGKODER[a]?.mørke)) [a, b] = [b, a];
   if (STREGKODER[a]?.mørke) return sammenlignMørke(a, b);
   if (a === 'lampe' || b === 'lampe') return 'Lampen har alle farver, et grundstof kun nogle af dem';
@@ -116,6 +140,49 @@ export function sammenlign(a, b) {
   if (!tæt) return 'Ingen af stregerne ligger samme sted';
   return `To ${farveNavn(tæt[0]) === farveNavn(tæt[1]) ? { rød: 'røde', gul: 'gule', orange: 'orange', grøn: 'grønne', blå: 'blå', violet: 'violette', blågrøn: 'blågrønne' }[farveNavn(tæt[0])] : ''} streger ligger tæt, men ikke samme sted`.replace('  ', ' ');
 }
+
+// De tre udfordringer (drejebogens afsnit 5). Spørgsmålet og svarene står i "Sammenlign" øverst i scenen, og man finder svaret på bordet.
+// lys: stregkoden, det handler om (kilde: hvad der stiller den frem). kort: stregkoder, man kan bladre i uden at have dem på bordet.
+// navne: det, der har et navn i scenen imens. vink og såVink: én ting at gøre, før og efter man har set den. bevis: stregkoden, der lægges under, når svaret er rigtigt, og
+// mærk: navnene, der så kommer på stregerne. raket: farven på den, der springer. titel og tekst står på kortet til sidst.
+export const UDFORDRINGER = [
+  {
+    id: 'blanding', navn: 'Det blandede salt', lys: 'blandet', salt: 'blandet', navne: ['blandet', ...ALLE_SALTE],
+    spørgsmål: 'Hvilke to grundstoffer er der i det blandede salt?',
+    vink: 'Træk det blandede salt hen i flammen.', såVink: 'Hold nu de andre salte i flammen ét ad gangen.',
+    svar: [
+      { tekst: 'Natrium og lithium', rigtig: true },
+      { tekst: 'Natrium og kalium', nej: 'Nej. Kaliums violette streg mangler' },
+      { tekst: 'Natrium og strontium', nej: 'Nej. Strontium giver brede bånd, og her er kun smalle streger' },
+    ],
+    bevis: 'lithium', mærk: [[589.3, 'Natrium', 'før'], [670.8, 'Lithium', '']], raket: 'lithium',
+    titel: 'Natrium og lithium', tekst: 'Natriums gule lys er så stærkt, at øjet ikke kan se lithiums røde. Prismet skiller farverne ad, og så kan lithium ikke gemme sig.',
+  },
+  {
+    id: 'lilla', navn: 'Den lilla flamme', lys: 'lilla', salt: 'lilla', navne: ['lilla', 'kalium'], kort: ['kalium', 'cæsium', 'rubidium'],
+    spørgsmål: 'Hvilket grundstof er der i det ukendte salt?',
+    vink: 'Træk det ukendte salt hen i flammen.', såVink: '',
+    svar: [
+      { tekst: 'Kalium', under: 'kalium', nej: 'Nej. Kaliums violette streg står længere til venstre' },
+      { tekst: 'Cæsium', under: 'cæsium', nej: 'Nej. Cæsium har to blå streger, og dem er der ingen af her' },
+      { tekst: 'Rubidium', under: 'rubidium', rigtig: true },
+    ],
+    bevis: 'rubidium', mærk: [], raket: 'lilla',
+    titel: 'Rubidium', tekst: 'Sådan blev rubidium opdaget i 1861: Bunsen og Kirchhoff så streger, som ingen kendte. De gav det navn efter de røde streger. "Rubidus" er latin og betyder dybrød.',
+  },
+  {
+    id: 'sollys', navn: 'Natrium i sollyset', lys: 'solen', kilde: 'solen', navne: ['solen', ...SALTE],
+    spørgsmål: 'Hvilken af Solens mørke streger er natriums?',
+    vink: 'Stil spejlet med sollys foran sprækken.', såVink: 'Hold natrium i flammen, og sammenlign.',
+    svar: [
+      { tekst: 'Den i det blågrønne', nej: 'Nej. Dér har natrium ingen streg' },
+      { tekst: 'Den i det gule', rigtig: true },
+      { tekst: 'Den i det røde', nej: 'Nej. Dér har natrium ingen streg' },
+    ],
+    bevis: 'natrium', mærk: [[589.3, 'Natrium', '']], raket: 'natrium',
+    titel: 'Der er natrium i Solen', tekst: 'Den mørke streg står præcis, hvor natrium lyser. Det så Kirchhoff i 1859, og så vidste man, at der er natrium i Solen, uden at rejse derhen.',
+  },
+];
 
 // Kortene i laboratoriet (højre panel). Kilder: docs/fakta-strom-og-lys.md afsnit 7 (Comte 1835 er vores oversættelse)
 export const KORT = [

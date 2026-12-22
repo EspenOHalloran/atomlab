@@ -13,7 +13,7 @@ import { lavFlamme } from '../flamme.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { lysFarve } from '../data/lysfarve.js';
-import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
+import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
 
 export const LYS_Y = 1.9; // strålens højde over bordet
 export const KILDE = new THREE.Vector3(-4.2, 0, 0); // pladsen foran sprækken
@@ -39,11 +39,13 @@ const PARKERING = {
   solen: new THREE.Vector3(1.6, 0, 2.5),
 };
 const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vector3(-6.0, 0, 3.6), kalium: new THREE.Vector3(-4.8, 0, 3.5),
-  strontium: new THREE.Vector3(-3.2, 0, 3.6), barium: new THREE.Vector3(-1.9, 0, 3.6), kobber: new THREE.Vector3(-0.6, 0, 3.6) };
+  strontium: new THREE.Vector3(-3.2, 0, 3.6), barium: new THREE.Vector3(-1.9, 0, 3.6), kobber: new THREE.Vector3(-0.6, 0, 3.6),
+  blandet: new THREE.Vector3(-4.3, 0, 2.1), lilla: new THREE.Vector3(-4.3, 0, 2.1) }; // (udfordringernes skål står alene foran de andre)
 const FLAMME_Y = 1.2; // brænderens top
 const FRONT_TID = ROLIG ? 0.01 : 0.9; // sekunder fra prismet til væggen (lyset er bremset, "Ærligt talt")
 const REGNBUE_TID = ROLIG ? 0.01 : 1.8; // … lampens regnbue er længere om det, så man når at se den folde sig ud
 const GAS_LYS = { hydrogen: [2.6, 0.95, 1.7], helium: [2.5, 1.55, 0.85], neon: [3.4, 0.62, 0.1] }; // gassens lys i røret (lineært)
+const SVAGE = ['kalium', 'lilla']; // de lilla flammer lyser svagere
 const TÆND = 0.35; // lampen og røret lyser op, før lyset løber ud af prismet (fronten starter så langt under 0)
 const STØV = LAV_KVALITET ? 110 : 240; // støvkorn, der lyser op, hvor viften rammer dem
 
@@ -500,9 +502,10 @@ export function lavLysbord() {
   const kobbersalt = mat(0x4fb8a6, 0.95); // kobberchlorid er blågrønt, de andre salte er hvide
   const ekstra = [kilder.helium.gruppe, kilder.neon.gruppe, kilder.solen.gruppe]; // det, der kun står på bordet i laboratoriet
   const skeer = {};
+  const gåder = {}; // udfordringernes salte: skålen, bunken og skeen
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
   const I_FLAMMEN = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.35, 0.18, 0.9).normalize());
-  for (const id of ALLE_SALTE) {
+  for (const id of [...ALLE_SALTE, ...GÅDESALTE]) {
     const saltMat = id === 'kobber' ? kobbersalt : hvidt;
     const skål = net(skålGeo, porcelæn, gruppe, SKÅL[id].x, 0, SKÅL[id].z);
     const bunke = net(new THREE.SphereGeometry(0.37, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), saltMat, gruppe, SKÅL[id].x, 0.17, SKÅL[id].z);
@@ -517,6 +520,10 @@ export function lavLysbord() {
     ske.quaternion.copy(HVILE);
     gruppe.add(ske);
     if (FYRSALTE.includes(id)) ekstra.push(skål, bunke, ske);
+    if (GÅDESALTE.includes(id)) {
+      gåder[id] = [skål, bunke, ske];
+      for (const x of gåder[id]) x.visible = false;
+    }
     skeer[id] = { id, gruppe: ske, hjem, trukket: false };
   }
 
@@ -642,7 +649,7 @@ export function lavLysbord() {
     if (iFlammen && (iFlammen !== salt || skeer[iFlammen].trukket)) iFlammen = null;
     if (iFlammen !== flammeSalt) {
       flammeSalt = iFlammen;
-      flamme.sæt({ salt: iFlammen ? farveNu.setRGB(...lineær(FARVE[iFlammen])).multiplyScalar(iFlammen === 'kalium' ? 2.4 : 4).clone() : null });
+      flamme.sæt({ salt: iFlammen ? farveNu.setRGB(...lineær(FARVE[iFlammen])).multiplyScalar(SVAGE.includes(iFlammen) ? 2.4 : 4).clone() : null });
     }
     flamme.opdater(dt, kamera);
 
@@ -693,7 +700,7 @@ export function lavLysbord() {
     const sk = sted !== 'flamme' ? f : iFlammen ? lineær(FARVE[iFlammen]) : [0.15, 0.28, 1];
     kildeLys.position.copy(kilder[sted].gruppe.position).setY(LYS_Y);
     kildeLys.color.setRGB(...sk);
-    const ks = sted === 'flamme' ? (iFlammen ? (iFlammen === 'kalium' ? 3.4 : 5) : 1.4) * flamme.nu.lys : 3.6 * Math.max(0, front);
+    const ks = sted === 'flamme' ? (iFlammen ? (SVAGE.includes(iFlammen) ? 3.4 : 5) : 1.4) * flamme.nu.lys : 3.6 * Math.max(0, front);
     kildeLys.intensity += (ks - kildeLys.intensity) * (1 - Math.exp(-dt * 6));
     if (f) vægLys.color.setRGB(...f);
     vægLys.intensity = 4.5 * vægNu * (HELE[vist] ? 1 : 0.7);
@@ -747,6 +754,18 @@ export function lavLysbord() {
     heleBordet(til) {
       if (ekstra[0].visible !== til) nySkygge = true;
       for (const x of ekstra) x.visible = til;
+    },
+    // Udfordringens salt står kun på bordet, mens den er i gang (null: væk igen, også fra flammen)
+    gådesalt(id) {
+      nySkygge = true;
+      for (const [navn, dele] of Object.entries(gåder)) {
+        for (const x of dele) x.visible = navn === id;
+        if (navn === id) continue;
+        if (salt === navn) salt = null;
+        if (iFlammen === navn) iFlammen = null;
+        skeer[navn].gruppe.position.copy(skeer[navn].hjem);
+        skeer[navn].gruppe.quaternion.copy(HVILE);
+      }
     },
     // Væggens halvdele glider ud til siderne (k: 0-1), og skalaen toner væk
     åbnVæg(k) {

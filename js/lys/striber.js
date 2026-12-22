@@ -27,17 +27,19 @@ export function kodeHtml(id, svag = true) {
 export function lavSammenlign(rod, navn) {
   const el = (s) => rod.querySelector(s);
   const nu = { over: null, under: null, koder: [] };
+  let vink = { først: '', mangler: '' }; // en udfordrings vink: først går forud for sætningen, mangler står, når der kun er én stregkode
+  let mærk = []; // navne på stregerne øverst: [nm, tekst, klasse]
   let vist = '';
   function tegn() {
     const { over, under } = nu;
     const kan = nu.koder.filter((id) => id !== over);
-    const ny = `${over} ${under} ${kan.length}`;
+    const ny = `${over} ${under} ${kan.length} ${vink.først} ${vink.mangler} ${mærk.length}`;
     if (ny === vist) return;
     vist = ny;
     el('.lys-saml-navne').innerHTML = `<b>${over ? navn(over) : '…'}</b><b>${under ? navn(under) : ''}</b>`;
-    el('.lys-saml-over').innerHTML = over ? kodeHtml(over) : '';
+    el('.lys-saml-over').innerHTML = over ? kodeHtml(over) + mærk.map(([nm, tekst, klasse]) => `<em class="gul ${klasse}" style="left:${(påSkala(nm) * 100).toFixed(2)}%">${tekst}</em>`).join('') : '';
     el('.lys-sol-læg').innerHTML = under ? kodeHtml(under) : 'Prøv et andet stof';
-    el('.lys-saml-svar').textContent = over && under ? sammenlign(over, under) : '';
+    el('.lys-saml-svar').textContent = vink.først || (over && under ? sammenlign(over, under) : vink.mangler);
     el('.lys-saml-skift').hidden = kan.length < 2; // (med kun én at vælge er der intet at bladre i)
   }
   for (const b of rod.querySelectorAll('button')) {
@@ -50,8 +52,9 @@ export function lavSammenlign(rod, navn) {
   }
   return {
     // lys: det, der står på væggen nu. koder: dem, man har fundet
-    opdater(lys, koder) {
+    opdater(lys, koder, nytVink = { først: '', mangler: '' }) {
       nu.koder = koder;
+      vink = nytVink;
       if (lys && lys !== nu.over) {
         const forrige = nu.over;
         nu.over = lys;
@@ -61,7 +64,11 @@ export function lavSammenlign(rod, navn) {
       if (!nu.under || !koder.includes(nu.under) || nu.under === nu.over) nu.under = koder.filter((id) => id !== nu.over).at(-1) ?? null;
       tegn();
     },
-    ryd() { Object.assign(nu, { over: null, under: null, koder: [] }); tegn(); },
+    ryd() { Object.assign(nu, { over: null, under: null, koder: [] }); vink = { først: '', mangler: '' }; mærk = []; tegn(); },
+    // Lægger en bestemt stregkode nederst (id skal være blandt koderne) og navne på stregerne øverst
+    læg(id, navne = []) { nu.under = id; mærk = navne; tegn(); },
+    // En sætning i stedet for sammenligningen, til stregkoderne skifter
+    sig(tekst) { el('.lys-saml-svar').textContent = tekst; },
     nu: () => ({ over: nu.over, under: nu.under, svar: el('.lys-saml-svar').textContent }),
   };
 }
