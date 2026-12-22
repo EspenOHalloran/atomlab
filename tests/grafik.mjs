@@ -239,6 +239,9 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   });
   // SMAA's shadere laves på forhånd (forvarmSMAA, 2,5 s efter start), så skiftet til Høj ikke laver nye
   await page.waitForTimeout(5000);
+  // Mælkevejen får sin shader, når kortet er hentet (7,5-8,7 s under belastning, 22. december 2026), så den skal være tegnet
+  // først. Ellers tæller den som en ny shader ved skiftet til Høj
+  await page.evaluate(async () => { await (await import('/js/stjernehimmel.js')).hentMælkevej(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
   const programmer = () => page.evaluate(async () => (await import('/js/scene3d.js')).verden.renderer.info.programs.length);
   const programmerFør = await programmer();
   const basis = await tilstand();
