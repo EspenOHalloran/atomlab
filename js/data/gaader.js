@@ -689,7 +689,7 @@ export const GÅDER = [
     størrelse: -14, // en tung kerne er ca. 1,6 · 10⁻¹⁴ m bred
     spørgsmål: 'Hvor stopper det periodiske system?',
     linje: 'Nummer 118 er lavet. Kan man lave nummer 119?',
-    om: 'Alt omkring dig er lavet af grundstoffer. De fleste findes i naturen, men de tungeste har forskere selv lavet, og hvert nyt får sin egen plads i det periodiske system. Er der plads til flere?',
+    om: 'Alt omkring dig er lavet af grundstoffer. De fleste findes i naturen, men de tungeste har forskere selv lavet. Er der plads til flere i det periodiske system?',
     dato: 'Sådan stod det i december 2026',
     ord: ['halveringstid'],
     trin: [

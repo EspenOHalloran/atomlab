@@ -202,9 +202,9 @@ tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver 
   const sc = g.scene;
   const alt = JSON.stringify(g);
   tjek('Grundstof 119: ingen tekst siger, at 119 eller 120 er fundet, og "ikke hørt om et atom endnu" har en dato (resultatet fra Dubna i oktober 2026 er ikke læst)',
-    !/11[9]\D{0,30}(er|blev) (fundet|lavet|opdaget)/.test(alt) && /ikke hørt om et atom endnu \(22\. december 2026\)/.test(g.trin[2].måder[0].efter) && /Sådan stod det i december 2026/.test(g.dato));
+    !/\b(119|120)\b[^.?!\"\d]{0,30}\b(er|blev) (fundet|lavet|opdaget)/.test(alt) && /ikke hørt om et atom endnu \(22\. december 2026\)/.test(g.trin[2].måder[0].efter) && /Sådan stod det i december 2026/.test(g.dato));
   tjek('Grundstof 119: linjen før svaret i trin 2 siger ikke, at øen ikke er nået (A6), og der står intet tal for, hvor det stopper',
-    !/nået|\bø(en)?\b/i.test(sc.kort) && !/stopper ved/.test(alt) && /ingen har nået den/.test(g.trin[1].gæt.valg[1].efter));
+    !/nået|(^|[^a-zæøå])ø(en)?([^a-zæøå]|$)/i.test(sc.kort) && !/stopper ved/.test(alt) && /ingen har nået den/.test(g.trin[1].gæt.valg[1].efter));
   const linjer = [sc.start, sc.forbi, sc.preller, sc.smelter, ...sc.kæde, sc.deler, sc.kort, sc.kortSvar, sc.maskine];
   tjek('Grundstof 119: scenens linjer er korte (højst 28 ord), "Sig det til en ven" er én sætning, og stregerne forklares',
     linjer.every((l) => l && ord(l) <= 28) && sætninger(g.ven) === 1 && sc.ærligt.includes(STREG_FORKLARING), linjer.filter((l) => ord(l) > 28).join(' | '));
@@ -727,6 +727,9 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
 {
   const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
   const T = (f, a) => page.evaluate(f, a);
+  // Første gang står man foran Antistof uden pile, så den er sat som set
+  await T(() => localStorage.setItem('atomlabGaaderSkinne', '1'));
+  await page.reload();
   await vent(page, påSkinne, null, 15000);
   tjek('Skinnen er en åben sti med otte gåder: enderne er grå, og de to yderste kan ikke gå videre', await T(() => {
     const s = atomlabTest.gaader.skinne();
