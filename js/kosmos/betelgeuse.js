@@ -7,7 +7,7 @@
 // Skyggerne regnes i shaderen (en stråle fra hvert punkt på jorden mod lyset), så der skal ingen skyggekort til.
 
 import * as THREE from 'three';
-import { ROLIG, LAV_KVALITET, visTåger, visRumstøv, centrerVindue } from '../scene3d.js';
+import { ROLIG, LAV_KVALITET, visRumstøv, centrerVindue } from '../scene3d.js';
 import { glød, skilt } from './faelles.js';
 import { gå, handling } from '../sideknap.js';
 import {
@@ -533,7 +533,6 @@ export function lavBetelgeuse(forælder, { verden, kamera, fase, forklaring, opd
     verden.opdateringer.add(tilpasSyn);
     tilpasSyn();
     sætBlik(...SYD_BLIK);
-    visTåger(false);
     visRumstøv(false);
     faseNu = '';
     opdaterTilstand(true);
@@ -550,7 +549,6 @@ export function lavBetelgeuse(forælder, { verden, kamera, fase, forklaring, opd
     k.near = gemt.nær;
     verden.opdateringer.delete(tilpasSyn);
     centrerVindue(); // synsvinklen som før
-    visTåger(true);
     visRumstøv(true);
     fase(null);
     forklaring('');
@@ -693,7 +691,7 @@ export default {
   navn: 'Betelgeuse eksploderer',
   ikon: '🌃',
   undertitel: 'Set fra en mark i Danmark',
-  tåger: false, // himlen er sin egen kugle uden tågeskyer og rumstøv (vis)
+  tåger: false, // himlen er sin egen kugle uden Mælkevejen og rumstøv (vis)
   // Skallen stiller kameraet efter lav. vis() kaldes derfor først i altid, så kameraet står på jorden bagefter
   kamera: { retning: [0, 0, 1], radius: 1, mål: [0, ØJE, 0], drej: false },
   tal: [

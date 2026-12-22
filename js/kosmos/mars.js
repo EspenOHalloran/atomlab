@@ -11,7 +11,7 @@
 // M7a: Over Olympus Mons ligger et fint net med skarpere højder (LOKALE), og flybyen besøger også calderaen og skrænten.
 
 import * as THREE from 'three';
-import { LAV_KVALITET, TEST_HURTIG, ROLIG, passerTil, drejHimmel } from '../scene3d.js';
+import { LAV_KVALITET, TEST_HURTIG, ROLIG, passerTil, drejHimmel, stedHimmel } from '../scene3d.js';
 import { glød, skilt } from './faelles.js';
 import { lavKlippeplanet } from '../solsystem/klippeplanet.js';
 import { lavLuft } from '../solsystem/atmosfaere.js';
@@ -906,6 +906,7 @@ export default {
         const dekl = 90 - THREE.MathUtils.radToDeg(akse.angleTo(sol));
         ny.data = data;
         ny.land = lavLandskab({ renderer: verden.renderer, data, hent: hentStå, krater, deklination: dekl });
+        ny.himmel = stedHimmel('mars', dekl); // de rigtige stjerner på den årstid
         ny.land.gruppe.visible = false;
         gruppe.add(ny.land.gruppe);
         lavShadereFørst(ny.land.gruppe, () => aktiv, { hovedtråd: false }); // (kun i baggrunden, se shadere.js)
@@ -991,7 +992,7 @@ export default {
         verden.renderer.toneMappingExposure = eksponering(l.land.sol.y);
         if (verden.glød) verden.glød.enabled = false;
       }
-      stående = { krater, sd, land: l.land };
+      stående = { krater, sd, land: l.land, himmel: l.himmel };
       if (sd.rover && rover?.hentet) rover.stil(sd.rover, l.data);
       else rover?.skjul();
       panorama.skjul(true); // et nyt sted: fotoet er fra det gamle
@@ -1150,7 +1151,7 @@ export default {
       polRet.set(0, Math.sin(b), -Math.cos(b));
       qPol.setFromUnitVectors(Y, polRet);
       qDrej.setFromAxisAngle(Y, -(land.tid / 24) * Math.PI * 2);
-      drejHimmel(qPol.multiply(qDrej));
+      drejHimmel(qPol.multiply(qDrej).multiply(stående.himmel));
     }
     // Kikkerten: rul med musen eller knib med to fingre
     const fingre = new Map();

@@ -11,7 +11,9 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
-import { BUND, TÅGER, tågeLys } from '../data/tonekurve.js';
+import { BUND } from '../data/tonekurve.js';
+import { KORT_GLSL } from '../data/himmelkugle.js';
+import { mælkevej } from '../stjernehimmel.js';
 import { M, ISCO, SKIVE_YDERST, FARVER, LOG_T, farvetabel } from '../data/sorthul.js';
 
 // Kvaliteten: pc og tablet. skala = opløsningen af billedet i forhold til skærmen.
@@ -46,9 +48,9 @@ uniform float uLys;
 uniform float uPix;
 uniform float uKamG;
 uniform vec3 uFarver[FARVER];
-uniform vec3 uTaageRet[4];
-uniform vec3 uTaageFarve[4];
-uniform float uTaageTan[4];
+uniform sampler2D uMaelkevej;
+uniform float uMaelkStyrke;
+uniform mat3 uHimmelRet;
 uniform vec3 uBund;
 uniform vec2 uTexel;
 varying vec2 vUv;
@@ -169,7 +171,8 @@ vec3 stjernelag(vec3 d, float N, float p, float str, float lys, float fod, float
   return farve * i * lys * (0.6 + 0.8 * hash(vec3(c, side + froe + 51.0)));
 }
 
-// Stjernehimlen og tågeskyerne i retningen d. fod = hvor stor en vinkel én pixel dækker på himlen.
+${KORT_GLSL}
+// Stjernehimlen og Mælkevejen i retningen d. fod = hvor stor en vinkel én pixel dækker på himlen.
 vec3 himmel(vec3 d, float fod) {
   vec3 s = uBund;
   s += stjernelag(d, 30.0, 0.32, 0.45, 0.9, fod, 0.0);
@@ -177,12 +180,11 @@ vec3 himmel(vec3 d, float fod) {
 #if STJERNELAG > 2
   s += stjernelag(d, 7.0, 0.4, 1.1, 1.6, fod, 200.0);
 #endif
-  for (int k = 0; k < 4; k++) {
-    float c = dot(d, uTaageRet[k]);
-    if (c <= 0.0) continue;
-    float t = sqrt(max(0.0, 1.0 - c * c)) / c / uTaageTan[k];
-    float p = t < 0.4 ? mix(0.9, 0.35, t / 0.4) : mix(0.35, 0.0, clamp((t - 0.4) / 0.6, 0.0, 1.0));
-    s += uTaageFarve[k] * p;
+  // Mælkevejen fra det samme kort som på himlen (js/stjernehimmel.js). Skarpheden vælges efter pixlens vinkel, så kortet
+  // hverken får en søm eller flimrer, hvor lyset presses sammen ved skyggen.
+  if (uMaelkStyrke > 0.0) {
+    float niveau = log2(max(1.0, fod * float(textureSize(uMaelkevej, 0).x) / 6.2831853));
+    s += textureLod(uMaelkevej, himmelKort(uHimmelRet * d), niveau).rgb * uMaelkStyrke;
   }
   return s;
 }
@@ -333,10 +335,7 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
       uKameraVerden: { value: new THREE.Matrix4() }, uProjInv: { value: new THREE.Matrix4() }, uKamPos: { value: new THREE.Vector3() },
       uM: { value: M }, uRind: { value: ISCO }, uRud: { value: SKIVE_YDERST }, uTid: { value: 0 }, uLys: { value: 0 }, uPix: { value: 0.001 }, uKamG: { value: 1 },
       uFarver: { value: tabel },
-      // (Tågeskyerne er de samme som på himlen i scene3d.js, så de også bliver bøjet)
-      uTaageRet: { value: TÅGER.map(([, p]) => new THREE.Vector3(...p).normalize()) },
-      uTaageFarve: { value: TÅGER.map(([c]) => new THREE.Vector3(...tågeLys(c))) },
-      uTaageTan: { value: TÅGER.map(([, p, s]) => (s / 2) / new THREE.Vector3(...p).length()) },
+      uMaelkevej: mælkevej.kort, uMaelkStyrke: mælkevej.styrke, uHimmelRet: { value: new THREE.Matrix3() },
       uTexel: { value: new THREE.Vector2(1, 1) },
       uBund: { value: (() => { const f = new THREE.Color(BUND); return new THREE.Vector3(f.r, f.g, f.b); })() },
     },
@@ -362,6 +361,7 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
   const midt = new THREE.Vector3();
   const gruppeInv = new THREE.Matrix4();
   const gruppeSkala = new THREE.Vector3();
+  const gruppeRet = new THREE.Matrix3();
   let skala = q.skala;
   let dynamisk = DYNAMISK;
   const måling = { start: 0, sidst: 0, billeder: 0, gode: 0 };
@@ -414,6 +414,9 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
       flade.parent.getWorldPosition(midt);
       u.uKamPos.value.copy(kamera.position).sub(midt);
     }
+    // Retningen i linsens rum → verden → himlens egne retninger (kortets)
+    mælkevej.drejning(u.uHimmelRet.value);
+    if (iGruppensRum) u.uHimmelRet.value.multiply(gruppeRet.setFromMatrix4(flade.parent.matrixWorld).multiplyScalar(1 / gruppeSkala.x));
     const r0 = u.uKamPos.value.length();
     u.uKamG.value = 1 / Math.sqrt(Math.max(0.05, 1 - (2 * M) / r0));
     // Vinklen pr. punkt (CSS-pixel) midt i billedet: stjernernes størrelse

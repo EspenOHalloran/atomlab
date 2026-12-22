@@ -1,6 +1,6 @@
 // Prototypen til Solsystemet: Saturns ringe (grænser, mellemrum og tæthed), og at Saturn og månerne kan vises i Solsystemet
 // uden fejl, med flybyen hele vejen rundt.
-// Himlen er sort (ingen farvede tågeskyer) ved Saturn og i de andre fænomener i vores solsystem.
+// Himlen er svagere end i Kosmos ved Saturn og i de andre fænomener i vores solsystem.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { readdirSync } from 'node:fs';
 import { ringVed, ringProfil, RINGE, MELLEMRUM } from '../js/data/ringe.js';
@@ -61,7 +61,7 @@ const side = async (adresse) => {
   await s.waitForFunction(() => document.querySelector('#kosmos:not(.skjult)'));
   await s.evaluate(() => atomlabTest.kosmos.vælg('bigbang'));
   const iBigBang = await s.evaluate(() => atomlabTest.kosmos.tåger());
-  tjek('tågeskyerne: væk i Årstiderne, med i Big Bang', !iÅrstiderne && iBigBang, JSON.stringify([iÅrstiderne, iBigBang]));
+  tjek('himlen: svagere i Årstiderne, fuld i Big Bang', !iÅrstiderne && iBigBang, JSON.stringify([iÅrstiderne, iBigBang]));
   const støvBigBang = await s.evaluate(() => atomlabTest.kosmos.rumstøv());
   tjek('rumstøvet: væk i Årstiderne, med i Big Bang', !støvÅrstider && støvBigBang, JSON.stringify([støvÅrstider, støvBigBang]));
   await s.context().close();
@@ -89,7 +89,7 @@ const side = async (adresse) => {
   // (Under Saturns steder står forsøget "Under isen" og dens tur, spor Måner M2-M3)
   tjek('træet: "▶ Flyby · 9 stop" øverst, så Saturn, Ringene, Måner og alle seks måner', træ.map((p) => p.id).slice(0, 10).join() === 'tur,saturn,ringe,maaner,mimas,enceladus,tethys,dione,rhea,titan' && træ[0].navn.includes('Flyby · 9 stop') && træ[1].valgt, JSON.stringify(træ.map((p) => p.id)));
   tjek('Saturn: teksten om skyggerne', /skygge/.test(await s.textContent('#solsystemTekst')));
-  tjek('Saturn: sort himmel (ingen tågeskyer)', !(await s.evaluate(() => atomlabTest.solsystem.tåger())));
+  tjek('Saturn: svag himmel (som i Solsystemet)', !(await s.evaluate(() => atomlabTest.solsystem.tåger())));
   const satSide = await s.evaluate(() => atomlabTest.solsystem.side());
   tjek('Saturns side handler om Saturn og peger videre til ringene og månerne (de har deres egne sider)', /fladtrykt/.test(satSide.tekst) && !/Huygens|tigerstriber/.test(satSide.tekst) && ['ringe', 'enceladus', 'titan'].every((id) => satSide.knapper.some((k) => k.mål === id)) && satSide.sidst === 'Ærligt talt', JSON.stringify(satSide.bokse));
   await s.screenshot({ path: UD + '/1-saturn.png' });

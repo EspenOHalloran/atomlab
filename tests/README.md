@@ -40,7 +40,7 @@ Hvad hver test tjekker, står i filerne i `tests/docs/`, delt efter emne. Læs k
 | [Atomer og energi](docs/atomer-og-energi.md) | `henfaldsregler`, `orbitaler`, `vaerksted`, `henfald`, `system`, `system-mobil`, `kategorier`, `stjerneovn`, `stjerneovn-mus`, `reaktor`, `batteri`, `batteri-forloeb` |
 | [Kemi og liv](docs/kemi-og-liv.md) | `molekyler`, `byttebors`, `byg-molekyler`, `molekyler-forloeb`, `ild`, `ild-forloeb`, `ild-forloeb2`, `ild-forloeb3`, `ild-knaldgas`, `liv`, `liv-forloeb`, `liv-kopien`, `liv-fejlen`, `begyndelsen` |
 | [Kvantefysik](docs/kvantefysik.md) | `kvante`, `kvante-forloeb`, `kvante-bakke`, `kvante-bakken`, `kvante-trappe`, `kvante-dal`, `kvante-toner` |
-| [Kosmos og tid](docs/kosmos.md) | `kosmos`, `kosmos-nye`, `sorthul`, `tonekurve`, `tid`, `tid-forloeb`, `tidhvorfor`, `tid-forloeb2` |
+| [Kosmos og tid](docs/kosmos.md) | `kosmos`, `kosmos-nye`, `sorthul`, `tonekurve`, `himmel`, `tid`, `tid-forloeb`, `tidhvorfor`, `tid-forloeb2` |
 | [Gåderne og Opdagelserne](docs/gaader-og-opdagelser.md) | `gaader`, `opdagelser` |
 | [Solsystemet: overblikket, planeterne og Mars](docs/solsystemet.md) | `solsystem`, `overblik`, `overblik-forloeb`, `aarstider`, `formoerkelser`, `jorden`, `merkur`, `venus`, `jupiter`, `saturn`, `isgiganter`, `pluto`, `mars`, `mars-steder`, `mars-2`, `mars-pol`, `landskab`, `landskab-tablet`, `frigiv`, `strimler`, `skift-vaek` |
 | [Månerne og Asteroidebæltet](docs/maaner-og-asteroider.md) | `maaner-underisen`, `maaner-staa`, `maaner-tablet`, `maaner-land`, `asteroider`, `asteroider-vesta`, `asteroider-ceres`, `asteroider-kloder` |

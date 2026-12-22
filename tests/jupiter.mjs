@@ -73,7 +73,7 @@ tjek('kloderne: Solsystemet, Sol, Merkur og Venus på første række, Jorden sta
 await s.click('#solsystem .sol-klode[data-id="jupiter"]');
 await s.waitForFunction(() => atomlabTest.solsystem.valgt() === 'jupiter' && atomlabTest.solsystem.fænomen()?.hentet(), null, { timeout: 30000, polling: 200 }).catch(() => {});
 tjek('Jupiter åbner, og kortet er hentet (1k i tests, i farver)', (await fm(() => atomlabTest.solsystem.fænomen().hentet())) && (await fm(() => atomlabTest.solsystem.fænomen().billeder()))['jupiter-1k.jpg'] === 'farver', JSON.stringify(await fm(() => atomlabTest.solsystem.fænomen().billeder())));
-tjek('sort himmel (ingen tågeskyer)', !(await fm(() => atomlabTest.solsystem.tåger())));
+tjek('svag himmel (som i Solsystemet)', !(await fm(() => atomlabTest.solsystem.tåger())));
 const træ = await fm(() => atomlabTest.solsystem.træ());
 // (turen "Stå på månerne" begynder på Europa og står derfor også her, eftersynet fund 7, 22. december 2026)
 tjek('træet: "▶ Flyby · 5 stop" øverst, så "▶ Tur: Stå på månerne", Jupiter, stederne (pletten, polerne og ringene), Månerne og de fire store måner', træ.map((p) => p.id).join() === 'tur,tur:staa-paa-maanerne,jupiter,plet,sydpol,nordpol,ringe,maaner,io,europa,ganymedes,callisto' && træ[0].navn.includes('Flyby · 5 stop') && træ[2].valgt, JSON.stringify(træ));

@@ -157,7 +157,7 @@ På jeres maskiner med `?maal`, før og efter hver PR, 30 s med fingre på skær
 | | Spørgsmål | Min anbefaling |
 |---|---|---|
 | 1a | Fjern de blå pletter? | **Ja**, først |
-| 1b | Mælkevejen fra et rigtigt kort? | **Ja**, når kilden er tjekket |
+| 1b | Mælkevejen fra et rigtigt kort? | **Ja**, når kilden er tjekket. Lavet 22. december 2026 ([før og efter](review-3d/1b-himmel-foer-efter.jpg)) |
 | 2 | Korona og buer på Solen, og hakket ved zoom? | **Ja** |
 | 3 | Levende plasma i Stjerneovnen (som næste i G3)? | **Ja** |
 | 4 | Ankomst fra natsiden på fire kloder? | **Ja**, Jorden først som prøve |

@@ -92,3 +92,7 @@
   - *Gør:* Tryk "Overrask mig" tre gange på kortet og én gang fra en anden verden, og tryk så Start. Gå tilbage, og drej ringen forbi kortet et par gange.
   - *Se efter:* Kører lyset rundt uden at hakke, og er det spændende, hvor det lander? Føles Start som at flyve ind i turen, eller hakker det? Er ringen lige så glat som før?
   - *Godt nok:* Ingen tydelige hak, og jeres søn trykker "Overrask mig" igen af sig selv.
+- **19. Den rigtige himmel (Tab A11 og pc, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Mars › Gale › "🧍 Stå på Mars".
+  - *Gør:* Vent 5 s i menuen, til Mælkevejen er tonet ind. Tryk "Nulstil", drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Stå så på Mars, sæt klokken til midnat, kig mod syd og op, og find Orion.
+  - *Godt nok:* Billeder/s er ikke lavere end før (nr. 11). Undertitlen i menuen er let at læse på telefonen. Mælkevejen er hverken for svag eller for kraftig, og I kan finde Orion fra Mars uden hjælp. Skriv, hvis den skal skrues op eller ned (det er ét tal).

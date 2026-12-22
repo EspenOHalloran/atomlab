@@ -40,18 +40,7 @@ export function tilScenen(farve) {
 
 // ---------- Himlens farver (js/scene3d.js og det sorte huls bøjede himmel i js/kosmos/linse.js) ----------
 export const BUND = 0x03040c; // himlens bund, næsten sort
-// Fire store, meget svage tågeskyer: [farven midt i skyen PÅ SKÆRMEN (0-255), sted, bredde]. Før 22. december 2026 var de
-// mættede farver (fx 0x5b2bff), og tonekurven gjorde dem til rent blå pletter, (0, 2, 123). Nu er de grålige og kun lige
-// til at ane.
-export const TÅGER = [
-  [[20, 17, 34], [-600, 200, -900], 1100],
-  [[11, 21, 30], [700, -150, -800], 900],
-  [[29, 16, 24], [200, 500, 900], 1000],
-  [[14, 18, 36], [-500, -400, 700], 900],
-];
-const TÅGE_MIDT = 0.9; // tågebilledets styrke i midten (lavPrikTekstur(true) i scene3d.js, også i linse.js)
-// Lyset, en tågesky lægger oven i bunden, hvor dens billede er 1 (lineært [r, g, b])
-export function tågeLys(skærmfarve) {
-  const bund = [16, 8, 0].map((s) => fraSRGB((BUND >> s) & 255));
-  return tilScenen(skærmfarve).map((x, i) => Math.max(0, x - bund[i]) / TÅGE_MIDT);
-}
+// Mælkevejen (billeder/himmel/, js/stjernehimmel.js): lyset, hvor kortet er klarest (1). Resten følger med. Den er meget
+// kraftigere, end øjet ser den, men svag nok til, at tekst og paneler er lige så lette at læse. I vores eget solsystem
+// står den ved siden af solbelyste kloder og er svagere.
+export const MÆLKEVEJ = { styrke: 0.08, solsystem: 0.065 };
