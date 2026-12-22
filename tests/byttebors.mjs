@@ -301,7 +301,7 @@ await ingenRulAlle('Na + Na');
 const antalAtom = await page.evaluate(() => import('./js/data/opgaver.js').then((m) => m.OPGAVER.length));
 await page.evaluate(() => { location.hash = '#menu'; });
 await page.waitForTimeout(800);
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 const kortM = await page.textContent('#fremgangListe [data-del="molekyler"] .fremgang-tal');
 const kortV = await page.textContent('#fremgangListe [data-del="vaerksted"] .fremgang-tal');
 // Knaldgassens to opgaver bor i Ild fra 19. november 2026, så Molekyler har 11

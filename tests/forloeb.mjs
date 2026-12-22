@@ -174,7 +174,7 @@ await page.waitForTimeout(500);
 const anden = (await F()).kører;
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 const flueben = await T(() => document.querySelector('.fremgang-forløb[data-forloeb="foerste-atom"]')?.classList.contains('færdig') ?? null);
 // Menuens "?" (E20): hjælpen med "Om AtomLab", og "Din fremgang ›" åbner fremgangen
 await T(() => document.getElementById('dinFremgang').classList.add('skjult'));

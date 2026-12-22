@@ -178,8 +178,8 @@
     <div class="dialog">
       <header><h3>Hjælp</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <p><strong>Find rundt:</strong> Drej ringen med fingeren eller piletasterne. Tryk på en del i verdenen forrest for at åbne den. "‹ Menu" øverst fører dig tilbage hertil.</p>
-      <p><strong>Ture:</strong> I mange dele viser en kort tur dig rundt første gang. Med <strong>▶ Tur</strong> øverst i delen kan du tage en tur, også igen, og med "Udforsk selv ›" går du ud af den.</p>
-      <p><strong>★ Din fremgang:</strong> Se, hvor langt du er nået i hver del, tag en tur igen, eller nulstil det hele. <button class="knap lille" id="menuHjælpFremgang">Din fremgang ›</button></p>
+      <p><strong>Ture:</strong> En tur viser dig rundt trin for trin. Den blå knap under ringen er den næste tur i verdenen forrest. "Overrask mig" finder en tur for dig, og "Alle ture" er hele listen, også med bøgerne. Inde i en del starter <strong>▶ Tur</strong> øverst en tur, også igen, og med "Udforsk selv ›" går du ud af den.</p>
+      <p><strong>★ Din fremgang:</strong> Se, hvor langt du er nået i hver del, eller nulstil det hele. Den ligger ved siden af "Alle ture". <button class="knap lille" id="menuHjælpFremgang">Din fremgang ›</button></p>
       <h4 id="hjælpGrafik">Grafik</h4>
       <div class="grafik-valg" role="radiogroup" aria-labelledby="hjælpGrafik">
         <button class="knap lille" role="radio" data-grafik="auto">Automatisk</button>
@@ -196,14 +196,25 @@
     </div>
   </div>
 
-  <!-- "Din fremgang" i menuen (js/karrusel.js) -->
-  <div class="overlag skjult" id="dinFremgang" role="dialog" aria-label="Din fremgang">
+  <!-- "Alle ture" i menuen (js/turlinje.js), med "Din fremgang" (js/karrusel.js) bag en fane -->
+  <div class="overlag skjult" id="dinFremgang" role="dialog" aria-label="Alle ture og din fremgang">
     <div class="dialog">
-      <header><h3>Din fremgang</h3><button class="knap lille luk" data-luk>Luk</button></header>
-      <p class="fremgang-intro">Her kan du se, hvor langt du er nået i hver del.</p>
-      <ul class="fremgang-liste" id="fremgangListe"></ul>
-      <p class="fremgang-ialt" id="fremgangIalt"></p>
-      <p class="nulstil-linje"><button class="knap lille svag" id="fremgangNulstil">Nulstil al fremgang</button></p>
+      <header>
+        <div class="ture-faner" role="tablist">
+          <button class="ture-fane" role="tab" id="faneTure" data-fane="ture" aria-controls="tureDel">Alle ture</button>
+          <button class="ture-fane" role="tab" id="faneFremgang" data-fane="fremgang" aria-controls="fremgangDel">★ Din fremgang</button>
+        </div>
+        <button class="knap lille luk" data-luk>Luk</button>
+      </header>
+      <div id="tureDel" role="tabpanel" aria-labelledby="faneTure">
+        <ul class="fremgang-liste" id="tureListe"></ul>
+      </div>
+      <div id="fremgangDel" role="tabpanel" aria-labelledby="faneFremgang" hidden>
+        <p class="fremgang-intro">Her kan du se, hvor langt du er nået i hver del.</p>
+        <ul class="fremgang-liste" id="fremgangListe"></ul>
+        <p class="fremgang-ialt" id="fremgangIalt"></p>
+        <p class="nulstil-linje"><button class="knap lille svag" id="fremgangNulstil">Nulstil al fremgang</button></p>
+      </div>
     </div>
   </div>
 
