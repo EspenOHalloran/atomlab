@@ -110,6 +110,7 @@ await T(() => { const i = document.querySelector('#solsystemStyr input[type=rang
 tjek('skyderen: 21. juni giver 17 t 32 min', (await kort()).includes('21. juni') && (await række('Danmark')).includes('17 t 32 min'), await kort());
 tjek('skyderen: underteksten siger, at man selv vælger', (await undertekst()).includes('Du vælger selv'), await undertekst());
 // Til/fra-knapperne og Forfra
+await page.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await page.click('#solsystemStyr .kontakt:has-text("Tæt på Jorden")');
 tjek('kontakten "Tæt på Jorden" er tændt', (await T(() => atomlabTest.solsystem.styr())).find((x) => x.navn === 'Tæt på Jorden')?.til === true);
 await T(() => atomlabTest.solsystem.spol(1));

@@ -82,7 +82,7 @@ const start = await T(() => ({
   trin: atomlabTest.kvante.tur().trin,
   slags: atomlabTest.kvante.valg().slags,
 }));
-tjek('turen starter af sig selv første gang uden panelerne, med "↻ Tur" i toplinjen og kuglerne i trin 1', start.paneler && start.tur && start.trin === 'kugler' && start.slags === 'kugler', JSON.stringify(start));
+tjek('turen starter af sig selv første gang uden panelerne, med "▶ Tur" i toplinjen og kuglerne i trin 1', start.paneler && start.tur && start.trin === 'kugler' && start.slags === 'kugler', JSON.stringify(start));
 
 // Trin 1: "Skyd" holdes nede, til 40 kugler har ramt, og de lander i to bunker
 await page.click('#kvante .fl-gæt >> nth=0');

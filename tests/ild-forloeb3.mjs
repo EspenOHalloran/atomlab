@@ -3,7 +3,7 @@
 // (glasset står ved siden af lyset, et tryk på det sætter det over, lyset går ud, og "Prøv med CO₂" tænder og slukker igen),
 // trin 2 (et tryk på gashanen lukker for gassen, kontakten "Gas" følger med, og flammen går ud), trin 3 (tændstikken trukket
 // ned i vandet går ud med damp), trin 4 (gryden: vandets tre dele efter gættet, låget, rådene, intet ✓), trekanten (skjult i fasen gæt, én side pr. trin, hel med navnet i trin 3), "Det så du" med
-// opsamlingen, Ild 2's vej til turen og "↻ Tur" med fire ture, "Næste ›" før handlingen og et skærmskift, der rydder op.
+// opsamlingen, Ild 2's vej til turen og "▶ Tur" med fire ture, "Næste ›" før handlingen og et skærmskift, der rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { ILD_2, ILD_3 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
@@ -240,7 +240,7 @@ const labVand = await T(() => {
 tjek('laboratoriet: kontakten "Gas" drejer gashanen, og "Vand" sender tændstikken ned i glasset med vand, der slukker den',
   labVand.hane > 0.95 && labVand.glasVed && !labVand.tændt && labVand.hændelse === 'vandTændstik' && labVand.panel === 'Vand på tændstikken', JSON.stringify(labVand));
 
-// Ild 2's slutkort har vejen til den nye tur, og "↻ Tur" har fire ture
+// Ild 2's slutkort har vejen til den nye tur, og "▶ Tur" har fire ture
 await T(() => { atomlabTest.ild.startTur2(); atomlabTest.ild.forløb.tilSlutNu(); });
 await page.click('#ild .tur-slut .fk-næste');
 const veje2 = await T(() => [...document.querySelectorAll('#ild .tur-slut .fl-vej')].map((x) => x.textContent));
@@ -253,7 +253,7 @@ await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { time
 await page.click('#ild .tur-knap');
 const ture = await T(() => [...document.querySelectorAll('#ild .tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('Ild 2\'s slutkort fører til "Næste tur: Sluk den! ›", og "↻ Tur" har fire ture',
+tjek('Ild 2\'s slutkort fører til "Næste tur: Sluk den! ›", og "▶ Tur" har fire ture',
   veje2.includes('Næste tur: Sluk den! ›') && !veje2.includes('Er ild plasma?') && ture.length === 4 && ture.some((x) => /Sluk den!/.test(x)) && ILD_2.titel,
   JSON.stringify({ veje2, ture }));
 

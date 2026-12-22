@@ -48,7 +48,9 @@ export { åbnFænomen } from './gaa.js';
 // har ingen overskrift "Forsøg" over punkterne og intet rejseskilt.
 // forside: id'et på skærmens forside (Solsystemets overblik). Skærmen starter dér, medmindre et link eller et forløb
 // har valgt et fænomen, og titlen i toplinjen bliver en knap tilbage til den. Forsiden selv står ikke i vejen.
-export function lavFænomenSkærm({ skærm, liste, forside = null }) {
+// styrLukket: "Indstillinger" er foldet sammen fra start på alle skærme (Solsystemet, eftersynet 22. december 2026).
+// En gruppe kan have ture: [id'er], ture fra en anden klodes fænomen, der også står øverst hos den (Jupiter).
+export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = false }) {
   const $ = (navn) => document.getElementById(skærm + navn);
   const sektion = document.getElementById(skærm);
   const nøgler = NØGLER[skærm];
@@ -58,7 +60,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
   // set". Det åbnes med knapper (gå('kosmos:tidhvorfor')), og imens er knappen for det, det hører til, valgt.
   const LISTET = FÆNOMENER.filter((f) => !f.hørerTil);
   const grupperet = grupper.some((g) => g.under.length);
-  const TURE = forløbI(skærm); // skærmens ture (forløb), i listen under deres fænomen og bag "↻ Tur"
+  const TURE = forløbI(skærm); // skærmens ture (forløb), i listen under deres fænomen og bag "▶ Tur"
 
   let set = new Set();
   let rod = null;
@@ -98,7 +100,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     const styr = document.createElement('details');
     styr.className = 'styr';
     styr.id = `${skærm}Styr`;
-    styr.open = !SMAL.matches;
+    styr.open = !styrLukket && !SMAL.matches;
     styr.innerHTML = '<summary>Indstillinger</summary><div class="styr-indhold"></div>';
     styr.addEventListener('toggle', () => lyd.klik());
     bundIVindue($('Vindue')); // laver laget med toppen og bunden, hvis det mangler
@@ -154,7 +156,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
     sektion.querySelector('.højre-panel').addEventListener('click', brugSideKnap);
     const hjælp = document.getElementById(`hjælp${skærm[0].toUpperCase()}${skærm.slice(1)}`);
     $('Hjælp').addEventListener('click', () => { lyd.klik(); hjælp.classList.remove('skjult'); });
-    // "↻ Tur" i toplinjen (E20): Turens fænomen vælges forfra og starter turen selv (som knapperne i hjælpen)
+    // "▶ Tur" i toplinjen (E20): Turens fænomen vælges forfra og starter turen selv (som knapperne i hjælpen)
     lavTurKnap(sektion, TURE, (fl) => {
       sætVentForløb(fl.id);
       vælg(fl.fænomen);
@@ -418,7 +420,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
 
   // Turene (forløbene) i listen (jeres valg 17. november 2026): Under deres fænomen i Kosmos (▶ Tur: Rejsen i tid) og
   // øverst ved kloden i Solsystemet, med ✓, når turen er taget, og prikken (ny), når den ikke er. En tur i et fænomen
-  // med hørerTil (fx "Hvordan kan det ske?") står under det, fænomenet hører til. Et tryk starter turen som "↻ Tur".
+  // med hørerTil (fx "Hvordan kan det ske?") står under det, fænomenet hører til. Et tryk starter turen som "▶ Tur".
   const turePå = (f) => TURE.filter((fl) => fl.fænomen === f.id || FÆNOMENER.find((x) => x.id === fl.fænomen)?.hørerTil === f.id);
   function turRække(fl, niveau) {
     const taget = forløbTaget(fl.id);
@@ -458,7 +460,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null }) {
       t.disabled = !tur.klar() || Boolean(tur.skjul?.());
       boks.append(t);
     }
-    if (g.f) for (const fl of turePå(g.f)) boks.append(turRække(fl, 0));
+    // (en tur fra gruppens ture står her, til dens fænomen er åbent: så står den under det i "Forsøg")
+    const gæster = TURE.filter((fl) => g.ture?.includes(fl.id) && fl.fænomen !== valgt?.id);
+    if (g.f) for (const fl of [...turePå(g.f), ...gæster]) boks.append(turRække(fl, 0));
     if (g.f) {
       const rod = træ ? stedKnap(træ.rod, g.f.navn, 0, g.f.ikon) : Object.assign(document.createElement('button'), { className: 'sol-sted niveau-0' });
       if (!træ) {

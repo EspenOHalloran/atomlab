@@ -55,7 +55,7 @@ let frø = null; // kun i testene: samme tilfældighed hver gang
 let tilbage = () => {};
 let vært = 'ild'; // skærmens id (klassen knaldgas sættes på den)
 let vinduesId = 'ildVindue';
-let turVenter = false; // turen skal starte, når boksen åbner (fra "↻ Tur" eller ?forloeb=knaldgas)
+let turVenter = false; // turen skal starte, når boksen åbner (fra "▶ Tur" eller ?forloeb=knaldgas)
 let hurtig = false;
 let regnskab = null; // turens trin 3: { t: 0..1, kører }. null: måleren viser tallene, som de er
 const glimt = [];
@@ -447,7 +447,7 @@ export function startKnaldgas() {
   målerTekst = '';
   opdaterPanel();
   tegn();
-  // Turen starter selv første gang (og fra "↻ Tur" og ?forloeb=knaldgas, tagKnaldTur)
+  // Turen starter selv første gang (og fra "▶ Tur" og ?forloeb=knaldgas, tagKnaldTur)
   if (turVenter || starterSelv(KNALDGAS_1)) {
     turVenter = false;
     startTur();
@@ -471,7 +471,7 @@ export function stopKnaldgas() {
 // ---------- Turen "Hvor kommer varmen fra?" (M2, js/data/forloeb/knaldgas.js) ----------
 let turTrin = null;
 
-// Turen skal starte (fra "↻ Tur" i Ild eller ?forloeb=knaldgas): med det samme, hvis boksen er åben, ellers når den åbner
+// Turen skal starte (fra "▶ Tur" i Ild eller ?forloeb=knaldgas): med det samme, hvis boksen er åben, ellers når den åbner
 export function tagKnaldTur() {
   if (aktiv) startTur();
   else turVenter = true;

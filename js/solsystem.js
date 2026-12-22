@@ -28,6 +28,7 @@ import pluto from './kosmos/pluto.js';
 const skærm = lavFænomenSkærm({
   skærm: 'solsystem',
   forside: 'overblik',
+  styrLukket: true,
   liste: [
     overblik,
     { navn: 'Solen', ikon: '☀️', f: solen, under: [solstorm, solensfremtid] },
@@ -36,7 +37,7 @@ const skærm = lavFænomenSkærm({
     { navn: 'Jorden', ikon: '🌍', f: jordkloden, under: [aarstider, formoerkelser] },
     mars,
     asteroider,
-    jupiter,
+    { navn: jupiter.navn, ikon: jupiter.ikon, f: jupiter, ture: ['staa-paa-maanerne'] }, // turen begynder på Europa, men fænomenet står under Saturn (eftersynet, fund 7)
     { navn: saturn.navn, ikon: saturn.ikon, f: saturn, under: [underisen, landhuygens, staamaaner] }, // "Under isen", "Land med Huygens" og "Stå på månerne" står under Saturn ("Forsøg"), så kloderne er de samme
     uranus,
     neptun,

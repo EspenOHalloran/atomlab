@@ -109,6 +109,7 @@ const side = async (adresse) => {
   // Knappen "Navne" (js/solsystem/navne.js): slået fra skjules navnene, men man kan stadig trykke på månerne
   const navne = () => s.evaluate(() => atomlabTest.solsystem.fænomen().navne());
   const navneKnap = '#solsystemStyr .kontakt:has-text("Navne")';
+  await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
   tjek('Månerne: "Navne" er slået til, og navnene står over månerne', (await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && (await navne()).length >= 5, JSON.stringify(await navne()));
   await s.click(navneKnap);
   await s.waitForTimeout(200);

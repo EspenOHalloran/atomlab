@@ -67,6 +67,7 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   const kloder = await s.evaluate(() => [...document.querySelectorAll('#solsystem .sol-klode')].map((k) => k.textContent));
   tjek('kloderne: Solsystemet (overblikket), Solen, Merkur, Venus, Jorden, Mars, Asteroidebæltet, Jupiter, Saturn, Uranus, Neptun og Pluto (efter afstanden til Solen)', kloder.join() === '🪐Solsystemet,☀️Solen,🌑Merkur,🟡Venus,🌍Jorden,🔴Mars,🪨Asteroidebæltet,🟠Jupiter,🪐Saturn,🩵Uranus,🔵Neptun,🤍Pluto', JSON.stringify(kloder));
   tjek('Solsystemet åbner på overblikket (forsiden, 15. november 2026)', (await s.evaluate(() => atomlabTest.solsystem.valgt())) === 'overblik');
+  tjek('"Indstillinger" er foldet sammen fra start, også på pc (eftersynet, fund 5)', !(await s.evaluate(() => atomlabTest.solsystem.styrÅben())));
   const træ = () => s.evaluate(() => atomlabTest.solsystem.træ());
   tjek('overblikkets træ: turen "Rundt om Solen" øverst og Solsystemet (Merkur og Pluto har deres egen visning fra MP1 og MP3)', (await træ()).map((p) => p.id).join() === 'tur:overblik,overblik', JSON.stringify(await træ()));
   await s.evaluate(() => atomlabTest.solsystem.vælg('solen'));

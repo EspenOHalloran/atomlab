@@ -724,8 +724,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const n1 = await page.evaluate(() => atomlabTest.opdagelser.vist().nr);
   await page.keyboard.press('ArrowLeft');
   const n0 = await page.evaluate(() => atomlabTest.opdagelser.vist().nr);
-  await page.click('#opdBog .bog-pil[data-bladr="1"]');
   await page.keyboard.press('ArrowRight');
+  await page.click('#opdBog .bog-pil[data-bladr="1"]'); // (på forsiden står "Begynd ›" i stedet for "›")
   const n2 = await page.evaluate(() => atomlabTest.opdagelser.vist().nr);
   const antal = await page.evaluate(() => atomlabTest.opdagelser.vist().antal);
   for (let i = 0; i < antal + 2; i++) await page.evaluate(() => atomlabTest.opdagelser.bladr(1));
@@ -752,6 +752,29 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     n1 === 1 && n0 === 0 && n2 === Math.min(2, antal - 1) && sidst.nr === antal - 1 && sidst.næste && sidst.tal === `Side ${antal} af ${antal}`
     && næsteSider.every((x, i) => x === forventet[i] || (x === '' && i === 1)) && prik.nr === 2 && prik.prikker === antal && prik.her === '2' && tilHylden && tilbage,
     JSON.stringify({ n0, n1, n2, sidst, næsteSider, forventet, prik, tilHylden, tilbage }));
+  await ctx.close();
+}
+
+// "Begynd ›" er helt synlig i alle bøger i et browservindue, der ikke er i fuld skærm (eftersynet, fund 1, 22. december
+// 2026: den lå i siden og var skjult under kanten i tre af de fem bøger). Den står i rækken under bogen i stedet for "›"
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 700 } }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  const set = {};
+  for (const [width, height] of [[1280, 700], [1536, 730]]) {
+    await page.setViewportSize({ width, height });
+    for (const b of BØGER.filter((x) => x.bygget)) {
+      await page.evaluate((id) => atomlabTest.opdagelser.åbn(id), b.id);
+      await vent(page, (id) => atomlabTest.opdagelser.vist()?.bog === id, b.id);
+      set[`${b.id} ${width}×${height}`] = await page.evaluate(() => {
+        const k = document.querySelector('#opdBog .bog-begynd'), r = k.getBoundingClientRect();
+        const øverst = (x, y) => document.elementFromPoint(x, y) === k; // intet ligger oven på den, og intet klipper den
+        return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
+          && øverst(r.left + r.width / 2, r.top + 2) && øverst(r.left + r.width / 2, r.bottom - 2) && !document.querySelector('#opdBog .bog-pil[data-bladr="1"]').getClientRects().length;
+      });
+    }
+  }
+  tjek('"Begynd ›" er helt synlig i alle fem bøger på 1280×700 og 1536×730, i stedet for "›"', Object.keys(set).length === 10 && Object.values(set).every(Boolean), JSON.stringify(set));
   await ctx.close();
 }
 
@@ -1504,7 +1527,8 @@ for (const [navn, opsætning] of [
   await vent(page, påHylden, null, 15000);
   await O(() => atomlabTest.opdagelser.åbn('huygens'));
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
-  for (let i = 0; i < 2; i++) await page.click('#opdBog .bog-pil[data-bladr="1"]');
+  await page.click('#opdBog .bog-begynd');
+  await page.click('#opdBog .bog-pil[data-bladr="1"]');
   const førBogen = { opslag: await O(() => atomlabTest.opdagelser.vist().opslag), sider: sider.length };
   await page.click('#opdBog .bog-pil[data-bladr="1"]');
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);
@@ -2076,13 +2100,13 @@ for (const [navn, opsætning] of [
   const bog = await page.evaluate(() => {
     const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
     const knap = document.querySelector('#opdBog .bog-begynd').getBoundingClientRect();
-    const knapper = [...document.querySelectorAll('#opdBog .bog-bund .bog-pil')].map((e) => e.getBoundingClientRect());
+    const knapper = [...document.querySelectorAll('#opdBog .bog-bund > button')].map((e) => e.getBoundingClientRect()).filter((x) => x.width); // "‹" og "Begynd ›"
     // Prikkerne (8. december 2026) står mellem pilene, hvor der er plads (ellers er de skjult)
     const prikker = [...document.querySelectorAll('#opdBog .bog-prik')].map((e) => e.getBoundingClientRect()).filter((x) => x.width);
     const inde = (x) => x.left >= 0 && x.right <= innerWidth + 0.5 && x.bottom <= innerHeight + 0.5;
     const alle = knapper.concat(prikker);
     return {
-      begyndSes: knap.top >= ramme.top && knap.bottom <= ramme.bottom + 0.5,
+      begyndSes: knap.top >= ramme.bottom && knap.bottom <= innerHeight + 0.5,
       knapper: knapper.length === 2 && knapper.every((k) => inde(k) && k.height >= 44) && prikker.every(inde),
       overlap: alle.some((a, i) => alle.some((c, j) => i < j && a.right > c.left + 0.5 && c.right > a.left + 0.5 && a.bottom > c.top && c.bottom > a.top)),
       bred: document.documentElement.scrollWidth > innerWidth + 1,

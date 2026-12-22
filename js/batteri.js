@@ -306,7 +306,7 @@ export function lavBatteri() {
 
   nulstil();
   lavPanel();
-  // Turen tages igen med "↻ Tur" i toplinjen og "Tag turen igen" i hjælpen
+  // Turen tages igen med "▶ Tur" i toplinjen og "Tag turen igen" i hjælpen
   lavTurKnap($('batteri'), [BATTERI_1], () => startTur());
   lavTryk();
 }
