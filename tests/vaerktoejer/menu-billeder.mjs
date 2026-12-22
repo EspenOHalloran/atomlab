@@ -20,7 +20,7 @@ await Promise.all((str.length ? str : ['pc', 'tablet']).map(async (n) => {
     await p.waitForFunction(() => window.atomlabTest.karrusel.stille(), null, { timeout: 90000 });
   }
   if (process.env.KLIK) { await p.evaluate((s) => document.querySelector(s).click(), process.env.KLIK); }
-  await p.waitForTimeout(Number(process.env.VENT ?? 5000));
+  await p.waitForTimeout(Number(process.env.VENT ?? 3000));
   await p.screenshot({ path: `${ud}/${process.env.NAVN ?? verden}-${n}.png` });
   await ctx.close();
 }));

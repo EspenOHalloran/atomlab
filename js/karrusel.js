@@ -3,6 +3,7 @@
 // Verdenen forrest står i #menu[data-midt]. Dens dele er knapper inde i kortet (de gamle menukort, flyttet ind),
 // og en verden med kun én del åbner delen, når man trykker et sted på kortet.
 // Ringen drejer med en fjeder: den følger fingeren, tager farten med og falder blødt på plads.
+// Den sidste verden, Ture, har ingen dele, men sit eget kort (js/turekort.js).
 // Under ringen står en dok med verdenerne, så man kan hoppe direkte, og turlinjen (js/turlinje.js): den næste tur i verdenen
 // forrest, "Overrask mig" og "Alle ture" (med "Din fremgang" bag en fane).
 // ✓ på delene og verdenerne sættes også her (startKarrusel).
@@ -11,10 +12,9 @@ import { lyd } from './lyd.js';
 import { ROLIG, LAV_KVALITET, centrerVindue, passerTil } from './scene3d.js';
 import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } from './menubaggrund.js';
 import { VERDENER } from './skaerme.js';
-import { nulstilFremgang } from './fremgang.js';
 import { lavGrafikvalg } from './grafikvalg.js';
-import { lavTureKort, startTureKort } from './turekort.js';
-import { lavTurlinje, startTurlinje, turlinjeVerden, turlinjeLandet, ingenTureTaget, visTureDialog } from './turlinje.js';
+import { alleTureTaget, lavTureKort, opdaterTureKort, overraskMig, startTureKort, tureKortTest } from './turekort.js';
+import { lavTurlinje, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDialog } from './turlinje.js';
 
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
@@ -25,7 +25,9 @@ const NØGLE = 'atomlabSidsteDel';
 const SYNLIG = 1.6; // kort længere end dette (i kort) fra forreste plads er skjult (de to bagerste står bag atomet)
 const FJEDER = 120; // fjederens stivhed, og dæmpningen giver et ganske lille sving
 const DÆMPNING = 2 * Math.sqrt(FJEDER) * 0.9;
-const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ringen (ca. 1,2 s for en hel omgang)
+const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ringen hen til Ture (ca. 1,2 s for en hel omgang)
+const TURE = VERDENER.findIndex((v) => v.id === 'ture');
+const PORTAL = 304; // portalens største diameter i px (mindre, hvor pladsen er lille, se læg)
 const ELEKTRONER = [0, 2.3, 4.1]; // startvinkler for lysprikkerne på banen
 const HALE = 9; // prikker i halen bag hver lysprik
 
@@ -40,7 +42,7 @@ let atomRadius = () => 1;
 let svg = null;
 let gulv = null;
 let elektroner = [];
-let geo = null; // banens mål: { cx, cy, rx, ry, b } (i px inde i rammen)
+let geo = null; // banens mål: { cx, cy, rx, ry, b, anker, løft, skub } (i px inde i rammen)
 let pos = 0; // ringens drejning (i kort), mål og fart
 let mål = 0;
 let fart = 0;
@@ -168,23 +170,26 @@ export function lavKarrusel({ fremgang, radius }) {
     række.append(knap);
     return knap;
   });
-  under.append(dok, lavTurlinje({ snurTil, ikon: (i) => lilleIkon(kort[i]), visFremgang: tegnDinFremgang }));
+  under.append(dok, lavTurlinje({ overrask, ikon: (i) => lilleIkon(kort[i]), visFremgang: tegnDinFremgang }));
   ramme.after(under);
 
   lavTræk();
   lavMenuBaggrund(VERDENER.map((v) => v.motiv), () => pos); // baggrunden skifter med verdenen forrest (K2, K4)
 
   // Tryk på en verden til siden drejer den frem. I verdenen forrest åbner knapperne delene. Efter et træk tæller "klikket" ikke.
+  // stopPropagation: knapperne på Ture-kortet er ikke links, så deres egne lyttere må slet ikke få klikket
   ramme.addEventListener('click', (h) => {
     const k = h.target.closest('.verden');
     if (undertrykKlik) {
       undertrykKlik = false;
       h.preventDefault();
+      h.stopPropagation();
       return;
     }
     const i = kort.indexOf(k);
     if (i >= 0 && i !== forrest()) {
       h.preventDefault();
+      h.stopPropagation();
       gåTil(i);
     }
   }, true);
@@ -219,13 +224,6 @@ export function lavKarrusel({ fremgang, radius }) {
   const dialog = document.getElementById('dinFremgang');
   dialog.addEventListener('click', (h) => {
     if (h.target === dialog || h.target.closest('[data-luk]')) dialog.classList.add('skjult');
-  });
-  // "Nulstil al fremgang" (jeres ønske 17. november 2026, før kun i Værkstedets hjælp). Siden hentes igen,
-  // så alle skærme, der allerede er hentet, starter forfra med den tomme fremgang.
-  document.getElementById('fremgangNulstil').addEventListener('click', () => {
-    if (!confirm('Vil du slette al din fremgang? Løste opgaver, opdagede grundstoffer og de ture, du har taget, starter forfra.')) return;
-    nulstilFremgang();
-    location.reload();
   });
   // Menuens hjælp (?) med "Din fremgang" og "Om AtomLab" (E20, svar 2: de tre ting, menuen ikke kunne finde)
   const hjælp = document.getElementById('menuHjælp');
@@ -300,7 +298,7 @@ export function startKarrusel() {
     a.classList.toggle('klaret', klaret(delAf(a)));
   }
   VERDENER.forEach((v, j) => {
-    const færdig = v.dele.length > 0 && v.dele.every(klaret);
+    const færdig = j === TURE ? alleTureTaget() : v.dele.every(klaret);
     kort[j].classList.toggle('klaret', færdig);
     ikoner[j].classList.toggle('klaret', færdig);
   });
@@ -309,7 +307,7 @@ export function startKarrusel() {
   træk = null;
   snur = null;
   midt = -1;
-  startTureKort(ny);
+  startTureKort();
   startTurlinje(VERDENER[i].id, ny);
   læg();
   tegn(0);
@@ -328,13 +326,17 @@ function gåTil(i) {
   mål = Math.round(pos) + rundt(i - Math.round(pos));
 }
 
-// "Overrask mig" (js/turlinje.js): en hel omgang og hen til verden nr. i. Med "reducer bevægelse" uden snurren.
-// turlinjeLandet kaldes, når ringen er fremme (eller når man selv drejer den et andet sted hen).
-function snurTil(i) {
-  const d = rundt(i - Math.round(pos));
+// "Overrask mig" på turlinjen: ringen snurrer en omgang og hen til Ture, hvor lyset løber rundt og finder turen
+// (js/turekort.js). Med "reducer bevægelse" uden snurren. Drejer man selv ringen imens, stopper snurren.
+function overrask(fokus) {
+  overraskMig(fokus);
+  const d = rundt(TURE - Math.round(pos));
   mål = Math.round(pos) + d + (ROLIG ? 0 : d < 0 ? -N() : N());
   snur = mål;
 }
+
+// Hvor stort et kort er ved vinklen a på banen: 1 forrest, 0,5 bagest
+const skalaVed = (a) => 0.5 + 0.5 * Math.pow((1 + Math.cos(a)) / 2, 1.3);
 
 // Banens mål og atomets plads. Kortet forrest står nederst i scenen, banen går op rundt om atomet,
 // og atomet får et kvadratisk "vindue" (menuVindue), så det står midt i ringen i passende størrelse.
@@ -344,10 +346,13 @@ function læg() {
   const højkant = innerHeight > innerWidth * 1.05;
   const lav = innerHeight < 500;
   const b = kort[0].offsetWidth;
-  // Alle verdenerne er lige høje (dem med knapper er højest), og en verden med én del står i midten af sit kort
-  for (const k of kort) k.style.minHeight = '';
-  const h = Math.max(...kort.map((k) => k.offsetHeight));
-  for (const k of kort) k.style.minHeight = `${h}px`;
+  // Alle verdenerne er lige høje (dem med knapper er højest), og en verden med én del står i midten af sit kort.
+  // Ture-kortet har sin egen højde og må ikke gøre de andre højere
+  const ture = kort[TURE];
+  const andre = kort.filter((k) => k !== ture);
+  for (const k of andre) k.style.minHeight = '';
+  const h = Math.max(...andre.map((k) => k.offsetHeight));
+  for (const k of andre) k.style.minHeight = `${h}px`;
   const rx = højkant ? Math.max(S.width * 0.45, b * 1.05) : Math.min(S.width * 0.34, 520);
   const anker = Math.min(40, h * 0.3); // kortet hænger i banen så langt under sin overkant
   const forTop = S.height - 14 - h; // kortets overkant forrest
@@ -356,8 +361,18 @@ function læg() {
   const ry = Math.max(24, Math.min(rx * (højkant ? 0.88 : lav ? 0.22 : 0.3), (yF - S.height * 0.03) / 2));
   const cx = S.width / 2;
   const cy = yF - ry;
-  geo = { cx, cy, rx, ry, b, anker };
-  for (const k of kort) k.style.transformOrigin = `50% ${anker}px`;
+  // Portalen: så stor, der er plads til over knapperne. På tablet dækker den ikke kortene ved siden af, som glider lidt ud
+  // mod kanten, når den er forrest (skub). På telefonen ligger de altid delvist bag kortet forrest, så dér følger den kortets bredde.
+  const v1 = (2 * Math.PI) / N();
+  const [sx, sb] = [rx * Math.sin(v1), (b / 2) * skalaVed(v1)];
+  const skub = Math.max(0, Math.min(24, S.width / 2 - sx - sb - 4));
+  const fri = 2 * (sx - sb + skub) - 6;
+  const knapper = ture.querySelector('.tk-knapper').offsetHeight;
+  const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, S.height - 14 - knapper - (lav ? 14 : 26));
+  ture.style.setProperty('--pd', `${Math.round(portal)}px`);
+  const løft = ture.offsetHeight - h; // Ture-kortet står på samme bund som de andre, men når højere op (eller mindre højt)
+  geo = { cx, cy, rx, ry, b, anker, løft, skub };
+  for (const k of kort) k.style.transformOrigin = `50% ${anker + (k === ture ? løft : 0)}px`;
 
   // Atomet: lidt over banens midte på højkant, ellers i midten
   const ay = cy - (højkant ? 0.2 * ry : 0);
@@ -427,20 +442,19 @@ function trin(t) {
     }
     if (Math.abs(mål - pos) < 1e-4 && Math.abs(fart) < 1e-3) { pos = mål; fart = 0; }
   }
+  if (snur != null && (snur !== mål || Math.abs(mål - pos) < 0.05)) snur = null; // fremme, eller man drejede selv
+  opdaterTureKort(dt, rundt(TURE - pos));
   // Turlinjen følger den verden, ringen er på vej til (ikke dem, der suser forbi)
-  if (snur != null && (snur !== mål || Math.abs(mål - pos) < 0.05)) {
-    snur = null;
-    turlinjeLandet();
-  }
   turlinjeVerden(VERDENER[((Math.round(mål) % N()) + N()) % N()].id);
   tegn(dt);
 }
 
 function tegn(dt) {
   if (!geo) return;
-  const { cx, cy, rx, ry, b, anker } = geo;
+  const { cx, cy, rx, ry, b, anker, løft, skub } = geo;
   const skridt = (2 * Math.PI) / N();
   const svæv = !ROLIG;
+  const nær = Math.max(0, 1 - Math.abs(rundt(TURE - pos))); // 1, når Ture står forrest
   kort.forEach((k, i) => {
     const d = rundt(i - pos);
     const ad = Math.abs(d);
@@ -451,9 +465,9 @@ function tegn(dt) {
     if (k.style.visibility === 'hidden') k.style.visibility = '';
     const a = d * skridt;
     const dybde = (1 + Math.cos(a)) / 2; // 1 forrest, 0 bagest
-    const skala = 0.5 + 0.5 * Math.pow(dybde, 1.3);
-    const x = cx + rx * Math.sin(a);
-    const y = cy + ry * Math.cos(a) + (svæv ? Math.sin(tid * 0.9 + i * 1.7) * 3.5 : 0);
+    const skala = skalaVed(a);
+    const x = cx + rx * Math.sin(a) + (i === TURE ? 0 : Math.sign(d) * skub * nær);
+    const y = cy + ry * Math.cos(a) - (i === TURE ? løft : 0) + (svæv ? Math.sin(tid * 0.9 + i * 1.7) * 3.5 : 0);
     k.style.transform = `translate3d(${(x - b / 2).toFixed(1)}px, ${(y - anker).toFixed(1)}px, 0) scale(${skala.toFixed(4)})`;
     k.style.zIndex = String(Math.round(dybde * 100));
     k.style.opacity = ad > SYNLIG - 0.6 ? ((SYNLIG - ad) / 0.6).toFixed(3) : '';
@@ -489,8 +503,8 @@ function sætMidt(i) {
   midt = i;
   kort.forEach((k, j) => {
     k.classList.toggle('midt', j === i);
-    // Kun delene i verdenen forrest kan nås med tabulatortasten
-    for (const a of k.querySelectorAll('.verden-knap')) {
+    // Kun delene (og knapperne på Ture-kortet) i verdenen forrest kan nås med tabulatortasten
+    for (const a of k.querySelectorAll('.verden-knap, .tk-knapper button')) {
       if (j === i) a.removeAttribute('tabindex');
       else a.tabIndex = -1;
     }
@@ -501,7 +515,7 @@ function sætMidt(i) {
 
 // Adgang for testene (?test, docs/kode/testadgang.md)
 export function testAdgang() {
-  return { geo: () => geo, pos: () => pos, stille: () => pos === mål && fart === 0 && !træk, baggrund: baggrundTest, verdener: () => VERDENER.map((v) => ({ id: v.id, dele: [...v.dele] })) };
+  return { geo: () => geo, pos: () => pos, ture: tureKortTest, stille: () => pos === mål && fart === 0 && !træk, baggrund: baggrundTest, verdener: () => VERDENER.map((v) => ({ id: v.id, dele: [...v.dele] })) };
 }
 
 // "Din fremgang": tallene for hver del, som man selv åbner (i stedet for gule piller på alle kort). Fanen ved siden af

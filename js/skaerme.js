@@ -27,7 +27,7 @@ export const SKÆRME = [
 ];
 
 // Verdenerne i ringens rækkefølge (menuen, js/karrusel.js): fra det mindste til det største, Kernerne først og
-// Biblioteket sidst uden for skalaen (docs/plan-verdener.md). dele er delene i SKÆRME med samme verden, i listens rækkefølge.
+// Biblioteket og Ture sidst uden for skalaen (docs/plan-verdener.md). dele er delene i SKÆRME med samme verden, i listens rækkefølge.
 // motiv er baggrunden bag ringen (js/menubaggrund.js).
 export const VERDENER = [
   { id: 'kerner', navn: 'Kernerne', tekst: 'Atomkerner, der smelter sammen i stjernerne eller flækker i en reaktor', motiv: 'fusion' },

@@ -80,11 +80,35 @@ export function nulstilFremgang() {
   }
 }
 
+// "Nulstil …" i menuen (js/turlinje.js). Kun turene: stjerner og grundstoffer beholdes
+export function nulstilTure() {
+  data.forløb = {};
+  gem();
+}
+
+// Alt, man har nået, også ✓ i Gåderne og bøgernes gåder, guiderne, beskederne og den del, man sidst var i. Indstillingerne
+// (lyd, grafik, paneler, visning) røres aldrig. Listen over nøglerne står i docs/kode/gemte-data.md
+const NÅET = ['atomlabGaader', 'atomlabOpdagelserGaader', 'atomlabGaaderSkinne', 'atomlabGuide', 'atomlabLog', 'atomlabSidsteDel'];
+export function nulstilAlt() {
+  nulstilFremgang();
+  try {
+    for (const nøgle of NÅET) localStorage.removeItem(nøgle);
+  } catch {
+    // ingen lagring
+  }
+}
+
 // ---------- Forløb (js/forloeb.js) ----------
 // forløb[id] = { taget, sprunget }: taget = gennemført til "Det så du" (✓ i "Din fremgang"), sprunget = "Spring over".
 // Med ingen af dem starter forløbet af sig selv, når man åbner delen. Tallene er tidspunkter.
 export function forløbTaget(id) {
   return Boolean(data.forløb[id]?.taget);
+}
+
+// Den tur af ider, man sidst har taget (eller null)
+export function sidstTagetForløb(ider) {
+  const tagne = ider.filter(forløbTaget);
+  return tagne.length ? tagne.reduce((a, b) => (data.forløb[b].taget >= data.forløb[a].taget ? b : a)) : null;
 }
 
 export function forløbSprunget(id) {
