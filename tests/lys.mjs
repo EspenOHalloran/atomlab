@@ -1,10 +1,12 @@
 // Lys og farver (#lys, docs/plan-lys.md): teksterne og ordene, linjerne mod NIST, turen "Flammens stregkode" (trin 1-3) med
 // træk med musen og med en finger, et træk uden for tingene, der drejer kameraet, regnbuen, tavlen, laboratoriet, og at et
 // skærmskift midt i et træk rydder op.
-import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
+import { readFileSync } from 'node:fs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI, åbnTekst } from './hjaelp.mjs';
 import { STREGKODE } from '../js/data/forloeb/lys.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { STREGKODER, SALTE, PANEL, SOLKANT, HELIUM_GUL, NATRIUM_TO, påSkala } from '../js/data/lys.js';
+import { LAG } from '../js/data/grundstoflag.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -175,6 +177,47 @@ const ryddet = await p.evaluate(() => { const l = atomlabTest.lys; return { træ
 await finger('touchEnd');
 tjek('et skærmskift midt i et træk slipper tingen, slår styringen til igen og rydder turen og bordet op',
   midt.id === 'kalium' && !midt.styring && !ryddet.trækker && ryddet.styring && !ryddet.trin && !ryddet.kører && !ryddet.synlig && !ryddet.opdateres && !ryddet.linjer, JSON.stringify({ midt, ryddet }));
+
+// Linket fra Solen starter turen (også når den er taget før). Så trin 4 med en finger, "‹" og et skærmskift midt i et træk
+await p.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('stregkode', 'taget'); (await import('/js/gaa.js')).åbnFænomen('solsystem', 'solen'); });
+await vent(p, () => document.querySelector('#solsystemTekst .side-videre [data-forloeb="stregkode"]'));
+await åbnTekst(p);
+await p.click('#solsystemTekst .side-videre [data-forloeb="stregkode"]');
+const fraSolen = await vent(p, () => atomlabTest.aktiv() === 'lys' && atomlabTest.lys.forløb.kører() === 'stregkode');
+const kilde = (f) => readFileSync(new URL(`../js/kosmos/${f}.js`, import.meta.url), 'utf8');
+tjek('"Hvordan ved vi, hvad Solen er lavet af?" ved Solen starter turen, Formørkelser har det samme link, og helium linker til delen',
+  fraSolen && kilde('formoerkelser').includes("forløb('lys', 'stregkode'") && LAG.He.se.includes('lys'), String(fraSolen));
+await p.evaluate(() => document.querySelectorAll('#lys .fl-prik')[3].click());
+await vent(p, () => atomlabTest.lys.trin() === 'solkant');
+await spol(p, 6);
+await stille(p);
+const midten = (sel) => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+const mål4 = await midten('#lysSolFelt');
+const trækFinger = async (id, k1) => {
+  const k = await midten(`[data-lys-kode="${id}"]`);
+  await finger('touchStart', k.x, k.y);
+  for (const t of [0.3, 0.6, 1].filter((x) => x <= k1)) await finger('touchMove', k.x + (mål4.x - k.x) * t, k.y + (mål4.y - k.y) * t);
+};
+const v4 = await vinkel(p);
+await trækFinger('hydrogen', 1);
+await finger('touchEnd');
+const lagt = await p.evaluate(() => atomlabTest.lys.sol());
+tjek('trin 4 med en finger: hydrogens kort trækkes op under Solens streger, og kameraet drejer ikke med', lagt.valgt === 'hydrogen' && !lagt.løs && Math.abs((await vinkel(p)) - v4) < 0.01, JSON.stringify(lagt));
+await p.click('#lys .forløb-linje .fl-tilbage');
+await vent(p, () => atomlabTest.lys.trin() === 'koder');
+const tilbage = await p.evaluate(() => { atomlabTest.lys.spol(4); return { sol: atomlabTest.lys.sol(), væg: atomlabTest.lys.bord().åben, skjult: document.getElementById('lysSol').hidden, vist: atomlabTest.lys.bord().vist }; });
+tjek('"‹" fra trin 4 lukker væggen, og natriums streg står på den igen', !tilbage.sol.åben && !tilbage.sol.valgt && tilbage.væg === 0 && tilbage.skjult && tilbage.vist === 'natrium', JSON.stringify(tilbage));
+await p.evaluate(() => document.querySelectorAll('#lys .fl-prik')[3].click());
+await vent(p, () => atomlabTest.lys.trin() === 'solkant');
+await spol(p, 5);
+await trækFinger('natrium', 0.6);
+const holdt = await p.evaluate(() => ({ løs: atomlabTest.lys.sol().løs, kort: document.querySelectorAll('.lys-sol-kode.løs').length }));
+await p.evaluate(() => { location.hash = '#'; });
+await vent(p, () => atomlabTest.aktiv() === 'menu');
+await finger('touchEnd');
+const væk = await p.evaluate(() => { const l = atomlabTest.lys; return { ...l.sol(), kort: document.querySelectorAll('.lys-sol-kode.løs').length, væg: l.bord().åben, trin: l.trin(), skjult: document.getElementById('lysSol').hidden, styring: window.scene3d.verden.styring.enabled }; });
+tjek('et skærmskift midt i trin 4 fjerner kortet under fingeren og lukker væggen', holdt.løs === 'natrium' && holdt.kort === 1 && !væk.løs && !væk.kort && !væk.åben && !væk.væg && !væk.trin && væk.skjult && væk.styring, JSON.stringify({ holdt, væk }));
+await p.context().close();
 
 // Telefon på langs: højre panel starter foldet i laboratoriet, og navnene i scenen står ikke oven i hinanden
 p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage();
