@@ -109,6 +109,7 @@ const side = async (adresse) => {
   // Knappen "Navne" (js/solsystem/navne.js): slået fra skjules navnene, men man kan stadig trykke på månerne
   const navne = () => s.evaluate(() => atomlabTest.solsystem.fænomen().navne());
   const navneKnap = '#solsystemStyr .kontakt:has-text("Navne")';
+  await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
   tjek('Månerne: "Navne" er slået til, og navnene står over månerne', (await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && (await navne()).length >= 5, JSON.stringify(await navne()));
   await s.click(navneKnap);
   await s.waitForTimeout(200);
@@ -227,6 +228,7 @@ const side = async (adresse) => {
   await s.click('#solsystemTræ button[data-sted="maaner"]');
   await hop();
   tjek('efter genindlæsning: "Navne" er stadig slået fra', !(await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && (await navne()).length === 0);
+  await s.click('#solsystemStyr > summary'); // (lukket igen efter genindlæsningen)
   await s.click(navneKnap);
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen().navne().length >= 5, null, { timeout: 10000, polling: 100 }).catch(() => {});
   tjek('"Navne" slået til igen: navnene kommer tilbage', (await navne()).length >= 5 && (await s.evaluate(() => localStorage.getItem('atomlabNavne'))) === 'til', JSON.stringify(await navne()));

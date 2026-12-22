@@ -161,6 +161,17 @@ if (!process.argv.includes('--uden-browser')) {
   await side.setViewportSize({ width: 390, height: 844 });
   await side.waitForTimeout(500);
   await side.screenshot({ path: `${UD}/overblik-telefon.png` });
+  // Datoen og tidsskyderen står nederst på telefonen, inden for vinduet, og dækker ikke knapperne (eftersynet, fund 5)
+  for (const [width, height] of [[390, 844], [844, 390]]) {
+    await side.setViewportSize({ width, height });
+    await side.waitForTimeout(300);
+    const p = await side.evaluate(() => {
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      const v = r('#solsystemVindue'), d = r('#solsystem .ob-tid'), k = [...document.querySelectorAll('.ob-tid-række > *')].map((e) => e.getBoundingClientRect());
+      return { nederst: v.bottom - d.bottom, over: d.top - r('#solsystem .bjælke-række').bottom, inde: k.every((x) => x.left >= d.left && x.right <= d.right) };
+    });
+    tjek(`telefon ${width}×${height}: datoen står nederst under "Rejs med lyset" og tidsknappen, og hele rækken er i boksen`, p.nederst >= 0 && p.nederst < 12 && p.over >= 0 && p.inde, JSON.stringify(p));
+  }
   tjek('ingen fejl i konsollen', konsol.length === 0, konsol.join(' | '));
   await browser.close();
 }

@@ -7,12 +7,12 @@
 ## Aften 1: det, der blokerer (ca. 20 min)
 
 **1. Kvantefysik forløb 1** (Atomer, blokerer Gåde-kortet, forløb 2-3 og Sammenfiltring)
-- Åbn: Kvantefysik, ↻ Tur "Prikker bliver til striber", og trin 5-6 ("Er elektronen to steder på én gang?").
+- Åbn: Kvantefysik, ▶ Tur "Prikker bliver til striber", og trin 5-6 ("Er elektronen to steder på én gang?").
 - Han: Tager turen selv og forklarer bagefter, hvorfor der kommer striber.
 - Kig efter: Kan han holde "Skyd" nede uden at siden ruller? Ses skiltet "Top møder top" og "Top møder dal"? Ser han i trin 6 bølgen gå gennem begge sprækker og så kun én prik? Forstår han kortet "Er elektronen så to …"?
 
 **2. Ild 1 og knaldgassen** (Kemi, blokerer Ild 2)
-- Åbn: Ild, ↻ Tur "Hvad brænder egentlig?". Bagefter knaldgassen: "Hvor kommer varmen fra?".
+- Åbn: Ild, ▶ Tur "Hvad brænder egentlig?". Bagefter knaldgassen: "Hvor kommer varmen fra?".
 - Han: Tager turen uden hjælp og finder selv ud af at føre tændstikken ind i røgen.
 - Kig efter: Ses duggen på skeen tydeligt? Læser han "O₂: oxygen (ilt)" og tælleren? Ved han, hvornår knaldgas-øvelsen er slut ("4 vandmolekyler ✓")? Hjælper skiltene, eller er der for meget på skærmen?
 

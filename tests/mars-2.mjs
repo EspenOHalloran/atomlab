@@ -73,6 +73,7 @@ await efterTo();
 const navnePlads = await fm(() => [atomlabTest.solsystem.fænomen().navne(), atomlabTest.solsystem.fænomen().navnPlads('gale')]);
 const navneKnap = '#solsystemStyr .kontakt:has-text("Navne")';
 tjek('knappen "Navne" er slået til fra start, og Gale står på kloden', (await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && navnePlads[0].includes('gale'), JSON.stringify(navnePlads[0]));
+await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await s.click(navneKnap);
 await efterTo();
 tjek('"Navne" slået fra: navnene og prikkerne er væk, og valget er gemt', (await fm(() => atomlabTest.solsystem.fænomen().navne())).length === 0 && (await fm(() => localStorage.getItem('atomlabNavne'))) === 'fra' && !(await s.$eval(navneKnap, (k) => k.classList.contains('til'))));
@@ -212,6 +213,7 @@ await s.waitForFunction(() => window.atomlabTest && document.querySelector('#sol
 await s.click('#solsystem .kosmos-valg[data-id="mars"]');
 await efterTo();
 tjek('efter genindlæsning: "Navne" er stadig slået fra, og der står ingen navne på kloden', !(await s.$eval(navneKnap, (k) => k.classList.contains('til'))) && (await fm(() => atomlabTest.solsystem.fænomen().navne())).length === 0);
+await s.click('#solsystemStyr > summary'); // (lukket igen efter genindlæsningen)
 await s.click(navneKnap);
 await s.waitForFunction(() => atomlabTest.solsystem.fænomen().navne().length > 0, null, { timeout: 10000, polling: 100 }).catch(() => {});
 tjek('"Navne" slået til igen: navnene kommer tilbage', (await fm(() => atomlabTest.solsystem.fænomen().navne())).length > 0 && (await fm(() => localStorage.getItem('atomlabNavne'))) === 'til');

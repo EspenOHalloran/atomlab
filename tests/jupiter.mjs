@@ -75,7 +75,8 @@ await s.waitForFunction(() => atomlabTest.solsystem.valgt() === 'jupiter' && ato
 tjek('Jupiter åbner, og kortet er hentet (1k i tests, i farver)', (await fm(() => atomlabTest.solsystem.fænomen().hentet())) && (await fm(() => atomlabTest.solsystem.fænomen().billeder()))['jupiter-1k.jpg'] === 'farver', JSON.stringify(await fm(() => atomlabTest.solsystem.fænomen().billeder())));
 tjek('sort himmel (ingen tågeskyer)', !(await fm(() => atomlabTest.solsystem.tåger())));
 const træ = await fm(() => atomlabTest.solsystem.træ());
-tjek('træet: "▶ Flyby · 5 stop" øverst, så Jupiter, stederne (pletten, polerne og ringene), Månerne og de fire store måner', træ.map((p) => p.id).join() === 'tur,jupiter,plet,sydpol,nordpol,ringe,maaner,io,europa,ganymedes,callisto' && træ[0].navn.includes('Flyby · 5 stop') && træ[1].valgt, JSON.stringify(træ));
+// (turen "Stå på månerne" begynder på Europa og står derfor også her, eftersynet fund 7, 22. december 2026)
+tjek('træet: "▶ Flyby · 5 stop" øverst, så "▶ Tur: Stå på månerne", Jupiter, stederne (pletten, polerne og ringene), Månerne og de fire store måner', træ.map((p) => p.id).join() === 'tur,tur:staa-paa-maanerne,jupiter,plet,sydpol,nordpol,ringe,maaner,io,europa,ganymedes,callisto' && træ[0].navn.includes('Flyby · 5 stop') && træ[2].valgt, JSON.stringify(træ));
 // "Start flyby" er grå, indtil månernes kort er hentet og lagt i grafikkortet (som ved Saturn)
 const flybyKlar = await s.waitForFunction(() => atomlabTest.solsystem.knapper()[0] === '▶ Start flyby', null, { timeout: 30000, polling: 200 }).then(() => true, () => false);
 tjek('"Start flyby" bliver aktiv, når månernes kort er hentet, og Styr-boksen har kontakterne Vindene, Modlys, Ultraviolet og Navne', flybyKlar && JSON.stringify(await fm(() => atomlabTest.solsystem.knapper())) === JSON.stringify(['▶ Start flyby', 'Vindene', 'Modlys', 'Ultraviolet', 'Navne']), JSON.stringify(await fm(() => atomlabTest.solsystem.knapper())));

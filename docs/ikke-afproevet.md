@@ -24,7 +24,7 @@
   - *Godt nok:* Skyggens kant er ikke takket, stenene ligner slidt is (hverken kantede eller som sæbe) og skifter ikke form med et hop, og skyggerne er mørke, men I kan se isen i dem.
   - *Er kanten takket:* Send et skærmbillede, teksten fra "Kopiér", stedet, klokken på månen og ca. hvor langt væk kanten er. Ellers droppes rettelsen.
 - **4. Stå på månerne, turen med jeres søn (Tab A11, ca. 10 min, uden hjælp):**
-  - *Hvor:* Saturn › Forsøg › "Stå på månerne", og tag hele turen (ellers "↻ Tur").
+  - *Hvor:* Saturn › Forsøg › "Stå på månerne", og tag hele turen (ellers "▶ Tur").
   - *Se efter:* Siger han wow ved Jupiter over isen, Saturn over revnen og faldet gennem Titans dis? Rammer han den gule ring og isflagerne med fingeren? Finder han ⏩ i trin 4 og trykket på søen i trin 6?
   - *Spørg bagefter:* Hvordan ser det ud at stå på Europa? Hvor kommer fontænerne på Enceladus fra? Hvad er Titans søer lavet af? Har nogen stået der?
   - *Godt nok:* Han kan svare med egne ord, og turen tager højst ca. fem minutter. Ellers deles den i to.
@@ -39,12 +39,12 @@
   - *Spørg bagefter:* Hvad var de små stjerner ved Jupiter? Hvordan fandt Galilei ud af det? Hvorfor så han kun tre den første nat?
   - *Godt nok:* Han kan svare på de tre spørgsmål, og gåden kører glat på tabletten.
 - **7. Kvantefysik, "Atomets toner" med jeres søn (Tab A11, ca. 10 min, uden hjælp):** *Turen er lavet helt om, efter at den første udgave forvirrede jer.*
-  - *Hvor:* Kvantefysik › "Atomets toner" (eller "↻ Tur").
+  - *Hvor:* Kvantefysik › "Atomets toner" (eller "▶ Tur").
   - *Se efter:* Forstår han i trin 1, hvad en tone er? Finder han knoppen, trækker han den langs skinnen, og finder han selv de tre steder? Rammer han trin 4 og 5 på trappen med fingeren?
   - *Spørg bagefter:* Hvorfor kan en guitarstreng kun give bestemte toner, og hvad har elektronen til fælles med den? Hvorfor er lyset kun bestemte farver? Hvorfor falder elektronen ikke ind i kernen?
   - *Godt nok:* Han er mindre forvirret efter turen end før og kan svare på to af de tre.
 - **8. Batteriets tur med jeres søn (Tab A11 og telefonen, ca. 10 min, uden hjælp):** *Sidst forstod ingen af jer "forsiden". Det er lavet om. Sporet er færdigt, når den her går godt.*
-  - *Hvor:* Batteriet. Turen "Hvor kommer strømmen fra?" starter selv første gang, ellers "↻ Tur".
+  - *Hvor:* Batteriet. Turen "Hvor kommer strømmen fra?" starter selv første gang, ellers "▶ Tur".
   - *Se efter:* Finder han afbryderen i trin 1? Ser han køen af lilla kugler og tallet falde i trin 3, og tallet krybe op igen efter "Sluk" i trin 4? Er der ro nok på skærmen, når han leger videre bagefter?
   - *Spørg bagefter:* Hvad flytter sig inde i batteriet? Hvorfor går elektronerne gennem ledningen? Hvorfor faldt tallet, og hvorfor kom det igen?
   - *Godt nok:* Han kan svare på alle tre med egne ord.

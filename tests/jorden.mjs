@@ -100,6 +100,7 @@ tjek('Solen: Solens egen shader bruges', (await f(s, 'f.shader()')) === 'solen')
 tjek('Solen: der er solpletter at se', (await f(s, 'f.pletter()')).length >= 3);
 const radier = await f(s, 'f.radier()');
 tjek(`Solen: Jorden er ${(radier.sol / radier.jorden).toFixed(1)} gange mindre (109,2)`, Math.abs(radier.sol / radier.jorden - 109.2) < 0.1);
+await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await s.click('#solsystemStyr .kontakt:has-text("Jorden ved siden af")');
 tjek('"Jorden ved siden af" viser Jorden', await f(s, 'f.jordenVist()'));
 await s.waitForTimeout(2500);

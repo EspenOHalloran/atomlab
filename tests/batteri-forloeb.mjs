@@ -1,7 +1,7 @@
 // Batteriet: turen "Hvor kommer strømmen fra?" (PR 2 i docs/plan-batteri-tur.md, 3. december 2026). Turen starter første
 // gang (og ikke efter "Udforsk selv"), guiden er væk, scenen står stille under gættet, hvert trins handling og "Næste ›"
 // uden handling, køen i trin 3, spændingen kryber op i trin 4 (også efter et tomt batteri), "Det så du" med to sider og
-// vejene, opgaverne b-lampe og b-sag, knapnavnene, "↻ Tur" og "Tag turen igen", og ionens størrelse i fokus "kø".
+// vejene, opgaverne b-lampe og b-sag, knapnavnene, "▶ Tur" og "Tag turen igen", og ionens størrelse i fokus "kø".
 import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
 const b = await chromium.launch({ args: ARGS });
 const fejl = []; let ok = 0, dårlig = 0;
@@ -119,7 +119,7 @@ const lab = await T(() => ({
   graf: document.getElementById('batteriGraf').parentElement.id, tur: Boolean(document.querySelector('#batteri .tur-knap')),
   ring: atomlabTest.batteri.tur().ring, trin: atomlabTest.batteri.tur().trin,
 }));
-tjek('efter turen: laboratoriet med knapperne "Oplad", "Tænd lampen" og "Sluk", grafen i "Næste skridt" igen, "↻ Tur" og ingen ring',
+tjek('efter turen: laboratoriet med knapperne "Oplad", "Tænd lampen" og "Sluk", grafen i "Næste skridt" igen, "▶ Tur" og ingen ring',
   lab.tilstand.join('|') === 'Oplad|Tænd lampen|Sluk' && lab.graf === 'batteriMission' && lab.tur && !lab.ring && lab.trin === null, JSON.stringify(lab));
 
 // ---------- Trin 4 efter et tomt batteri (turen er taget, så prikkerne kan trykkes) ----------
@@ -152,8 +152,8 @@ await page.click('#batteri .fl-spring');
 await page.goto(`${ADRESSE}/?test&forloebstart&igen=2#batteri`);
 await page.waitForFunction(() => atomlabTest.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
 await page.waitForTimeout(1200);
-// ("↻ Tur" har stadig sin lyseblå prik: Turen er sprunget over, ikke taget)
-tjek('anden gang (efter "Udforsk selv") starter turen ikke af sig selv, og "↻ Tur" står i toplinjen', !(await T(() => atomlabTest.batteri.forløb.kører())) && (await T(() => Boolean(document.querySelector('#batteri .tur-knap')?.offsetParent))));
+// ("▶ Tur" har stadig sin lyseblå prik: Turen er sprunget over, ikke taget)
+tjek('anden gang (efter "Udforsk selv") starter turen ikke af sig selv, og "▶ Tur" står i toplinjen', !(await T(() => atomlabTest.batteri.forløb.kører())) && (await T(() => Boolean(document.querySelector('#batteri .tur-knap')?.offsetParent))));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 console.log(`\n${ok} OK, ${dårlig} FEJL`);

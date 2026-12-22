@@ -109,7 +109,7 @@ function $(id) {
 }
 
 export function lavVærksted() {
-  lavTurKnap($('vaerksted'), [FØRSTE_ATOM], () => startFørsteAtom()); // "↻ Tur" i toplinjen (E20)
+  lavTurKnap($('vaerksted'), [FØRSTE_ATOM], () => startFørsteAtom()); // "▶ Tur" i toplinjen (E20)
   atom = new Atom();
   atom.gruppe.visible = false;
   verden.scene.add(atom.gruppe);

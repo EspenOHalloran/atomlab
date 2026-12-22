@@ -14,7 +14,8 @@
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
 //              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner, eller
 //              FORSIDE.nat, Galileis første nat i blæk),
-//              navnet og "Begynd" (kun, når bogen har flere opslag)
+//              og navnet. "Begynd" står i rækken under bogen (22. december 2026, før var den skjult under kanten på
+//              lave skærme), på forsiden i stedet for "›", kun når bogen har flere opslag
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
 //              lavScene(opslag, felt) fylder (bogens egen fil i js/bog/). lavScene giver et objekt med fjern(), som
 //              kaldes, når man bladrer væk
@@ -227,7 +228,7 @@ export function natTegning(n) {
     + '</svg>';
 }
 
-function forsideHTML(bog, f, harNæste = true) {
+function forsideHTML(bog, f) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
     + `<div class="bog-forside-tekst">`
@@ -239,8 +240,6 @@ function forsideHTML(bog, f, harNæste = true) {
       : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`
-    // "Begynd" kun, når der er noget at begynde på (stilguiden A9: kun det, der findes)
-    + (harNæste ? `<button class="knap bog-begynd" data-begynd>${esc(f.begynd)} ›</button>` : '')
     + `</div></div>`;
 }
 
@@ -456,10 +455,14 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     + '<span class="bog-midt"><span class="bog-sidetal"></span><span class="bog-prikker">'
     + opslag.map((o, i) => `<button class="bog-prik" data-side="${i}" title="${esc(o.titel ?? 'Forsiden')}" aria-label="Side ${i + 1}: ${esc(o.titel ?? 'Forsiden')}"><i></i></button>`).join('')
     + '</span></span>'
-    + '<button class="bog-pil" data-bladr="1" aria-label="Næste side">›</button></nav>';
+    + '<button class="bog-pil" data-bladr="1" aria-label="Næste side">›</button>'
+    // "Begynd" kun, når der er noget at begynde på (stilguiden A9: kun det, der findes)
+    + (opslag.length > 1 ? `<button class="knap bog-begynd" data-begynd>${esc(tekster.FORSIDE.begynd)} ›</button>` : '')
+    + '</nav>';
   const ramme = rod.querySelector('.bog-ramme');
   const sidetal = rod.querySelector('.bog-sidetal');
   const [forrige, næste] = rod.querySelectorAll('.bog-pil');
+  const begynd = rod.querySelector('.bog-begynd');
   const rulning = lavRulning(rod, { rolig }); // den smarte rullebjælke (js/bog-rulning.js)
 
   function vis(ny, retning = 0) {
@@ -471,7 +474,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     const gammelTop = ramme.scrollTop;
     scene?.fjern();
     scene = null;
-    ramme.innerHTML = o.slags === 'forside' ? forsideHTML(bog, tekster.FORSIDE, opslag.length > 1)
+    ramme.innerHTML = o.slags === 'forside' ? forsideHTML(bog, tekster.FORSIDE)
       : o.slags === 'sider' ? siderHTML(o, tekster.BOGEN)
         : o.slags === 'ligning' ? ligningHTML(o, tekster.LIGNINGER[o.ligning], { bogId: bog.id, harNæste: nr < opslag.length - 1, visning: læsVisning(bog.id), navne: tekster.SIDE_VISNING })
           : o.slags === 'om' ? omHTML(o, tekster.OM, bog.id) : sceneHTML(o);
@@ -518,6 +521,11 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
   function pile() {
     forrige.disabled = låst || nr === 0;
     næste.disabled = låst || nr === opslag.length - 1;
+    // På forsiden står "Begynd ›" i stedet for "›" (én vej frem ad gangen, stilguiden A3)
+    if (begynd) {
+      begynd.hidden = nr !== 0;
+      næste.hidden = nr === 0;
+    }
     for (const p of rod.querySelectorAll('.bog-prik')) {
       const her = Number(p.dataset.side) === nr;
       p.disabled = låst;

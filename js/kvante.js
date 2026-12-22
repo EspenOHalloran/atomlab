@@ -867,7 +867,7 @@ function startTur() {
   startForløb(STRIBER, DEL);
 }
 
-// Bakkens og tonernes tur ("↻ Tur" og vejene): først over til den scene, turen hører til
+// Bakkens og tonernes tur ("▶ Tur" og vejene): først over til den scene, turen hører til
 function startAndenTur(id) {
   if (!aktiv) return;
   lukHvorfor();

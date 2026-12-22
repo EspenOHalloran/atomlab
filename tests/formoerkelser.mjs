@@ -114,6 +114,7 @@ const kant = await farve(150, 18);
 tjek('himlen viser Månen ude ved kanten over Solen', Math.max(...kant) < 70, kant);
 await næste();
 tjek('sidste trin: Prøv selv, og bjælken har "↺ Forfra" i stedet for "Næste"', (await undertekst()).includes('Prøv selv') && JSON.stringify(await T(() => atomlabTest.solsystem.bjælke().map((k) => k.tekst))) === JSON.stringify(['‹', '↺ Forfra']));
+await page.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 tjek('tre skydere og kontakten "Uden hældning" i Styr-boksen', (await T(() => document.querySelectorAll('#solsystemStyr input[type=range]').length)) === 3 && (await page.isVisible('#solsystemStyr .kontakt:has-text("Uden hældning")')));
 
 // Prøv selv: nymåne i april (uden for formørkelsesperioden) giver ingen formørkelse, men uden hældning sker det hver måned

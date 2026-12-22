@@ -91,7 +91,7 @@ function startFortælling() {
   const bladrVidere = næste ? `Bladr videre: Side ${nr + 2}, ${næste.titel}` : null;
   del.slutTekst = () => (tilbage > 0 ? `${v.sætning} Bogen har ${tilbage} ${tilbage === 1 ? 'side' : 'sider'} mere.` : v.sætning);
   // Beskeden står kun 6 s (den dækker ellers laboratoriets knap på telefonen), og den forsvinder, når man bladrer
-  del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ↻ øverst.`, højst: 6000 } : null;
+  del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ▶ Tur øverst.`, højst: 6000 } : null;
   // "Hvorfor …?" står bag sit spørgsmål på alle telefoner, ikke kun på langs: Bogens lærred blev ellers 120 px højt på en
   // telefon på højkant, når forklaringen stod fremme under Så (B20, 30. november 2026)
   del.mereBagKnap = true;
@@ -188,7 +188,7 @@ export function lavOpdagelser() {
   lavet = true;
   hentSkrift();
   lavHylde();
-  // "↻ Tur" i toplinjen (E20): åbner bogen og starter fortællingen
+  // "▶ Tur" i toplinjen (E20): åbner bogen og starter fortællingen
   lavTurKnap($('opdagelser'), forløbI('opdagelser'), (fl) => {
     const b = byggede().find((x) => x.forløb === fl.id);
     if (b) åbnBog(b.id, { fortælling: true });

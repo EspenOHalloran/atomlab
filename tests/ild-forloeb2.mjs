@@ -205,7 +205,7 @@ tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg m
 await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 
-// Ild 1's slutkort har vejen til den nye tur (i stedet for kortet "Hvorfor er flammen gul?"), og "↻ Tur" har tre ture
+// Ild 1's slutkort har vejen til den nye tur (i stedet for kortet "Hvorfor er flammen gul?"), og "▶ Tur" har tre ture
 await T(() => { atomlabTest.ild.startTur(); atomlabTest.ild.forløb.tilSlutNu(); });
 await page.click('#ild .tur-slut .fk-næste');
 const veje1 = await T(() => [...document.querySelectorAll('#ild .tur-slut .fl-vej')].map((x) => x.textContent));
@@ -218,7 +218,7 @@ await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { time
 await page.click('#ild .tur-knap');
 const ture = await T(() => [...document.querySelectorAll('#ild .tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('Ild 1\'s slutkort fører til "Næste tur: Flammens form og farve ›", og "↻ Tur" har fire ture (Ild 3 fra 3. december 2026)',
+tjek('Ild 1\'s slutkort fører til "Næste tur: Flammens form og farve ›", og "▶ Tur" har fire ture (Ild 3 fra 3. december 2026)',
   veje1.includes('Næste tur: Flammens form og farve ›') && !veje1.some((v) => /gul\?/.test(v)) && ture.length === 4 && ture.some((t) => /Flammens form og farve/.test(t)),
   JSON.stringify({ veje1, ture }));
 
