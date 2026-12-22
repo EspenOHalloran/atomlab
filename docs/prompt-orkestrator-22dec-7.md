@@ -10,20 +10,20 @@ Navngiv chatten "Orkestrator · 22. december (7)". Læs [prompt-orkestrator.md](
 3. Se `git log origin/main`, og start det næste i køen.
 
 ## Kører (højst tre ad gangen)
-- **Forløb · Ture-kortet færdigt (Portalen):** session_01VDmQuAByDEis976khTCeUq, grenen `claude/ture-kortet`. Bygget, testene kører. **Brugeren har fået billederne kl. ca. 13.25, og der merges først efter et ja.** Send svaret til sessionen. Valgt af orkestratoren: "Nulstil alt" sletter også guider og beskeder (bekræftes først), og atomet bag navnet "Ture" på pc flyttes eller dæmpes.
-- **Forløb · Færre gæt PR 1:** session_01VDmQu7PioqJv3qQJWg8AWA. Ejer `js/forloeb.js` og teksterne i `js/data/forloeb/`. Bagefter prøver brugeren de tre ture, før PR 3-7 bygges.
+- **Forløb · Ture-kortet:** session_01VDmQu7BLgoCeSqEVNsSdhw, grenen `claude/ture-kortet`. Bygget, de sidste tests kører. **Brugeren har sagt ja 22. december**, så den merges, når testene er grønne.
+- **Solsystemet · Solens korona, buer og zoom (3D 2, xhigh):** startet kl. ca. 14.15 (find id med `list_sessions`). Lagt i Solsystemet, fordi Småting var optaget. *(Færre gæt PR 1 er merget: #783. Brugeren prøver de tre ture, nr. 17 i Ikke afprøvet, før PR 3-7.)*
 - **Småting · Testenes tid (trin 1):** session_01VDmQu9FW1pJnBZAi2rEZKq, grenen `claude/test-tid`. To ad gangen: 44,1 min, 90 af 90 består. Tre ad gangen måles. Bagefter vil brugeren have tallene og en anbefaling om smallere valg og GitHub Actions.
 
 ## Køen (alle med brugerens go)
 Fra linje 3 under "Har fået go: eftersynet og 3D-reviewet" i [koereplan.md](koereplan.md):
-1. Når Testenes tid er færdig: Solens korona, buer og zoom (3D 2, Småting, xhigh).
-2. Når begge Forløb-sessioner er merget: P1 og P2 (Forløb, høj).
-3. Så linje 4 og 5.
+1. Når Ture-kortet er merget: P1 og P2 (Forløb, høj). P2 rører panelerne i Solsystemet, så tjek, at den ikke retter i de samme filer som koronaen.
+2. Når Testenes tid er færdig: 3D 1b, Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
+3. Så resten af linje 4 og 5.
 
 ## Venter på brugeren
-Ja eller nej til portalen. Prøverne i [ikke-afproevet.md](ikke-afproevet.md): nr. 14 (afgør Big Bang), nr. 5 (afgør A4), nr. 11 (afgør Mars, Jupiter og Saturn), 12, 13, 15 og 16.
+Prøverne i [ikke-afproevet.md](ikke-afproevet.md): nr. 14 (afgør Big Bang), nr. 5 (afgør A4), nr. 11 (afgør Mars, Jupiter og Saturn), 12, 13, 15, 16 og 17.
 
 ## Husk
 - Jeres valg 22. december 2026: Portalen, og ordet "tur" beholdes.
-- Afviser tilladelsessystemet en merge, så gå ikke uden om det. Sig det til brugeren.
+- **Merge uden at spørge** (brugerens ord igen 22. december kl. ca. 14.15: "Du behøver ikke spørge"). Afviser tilladelsessystemet en merge, så gå ikke uden om det. Sig det til brugeren.
 - Klokkeslæt til brugeren er dansk tid (UTC+1).
