@@ -9,4 +9,4 @@
 
 **Næste:** Intet i sporet. Små rettelser i menuen tages i [Småting](smaating.md). En ny verden (fx **Stof og kemi**, når Ild findes) laves sammen med den del, der skal bo i den ([plan-verdener.md](../plan-verdener.md), "En ny del").
 
-**Spørgsmål til jer:** Ingen. Det, der ikke er afprøvet (bl.a. om rækkefølgen giver mening for jeres søn), står i [ikke-afproevet.md](../ikke-afproevet.md).
+**Spørgsmål til jer:** Ingen. Det, der ikke er afprøvet (bl.a. om rækkefølgen giver mening for jeres søn), står i [arkivet](../arkiv/ikke-afproevet-nov-2026.md).

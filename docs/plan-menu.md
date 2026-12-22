@@ -31,5 +31,5 @@ Fra det mindste til det største: **Stjerneovnen** (lette kerner smelter sammen)
 
 ## Åbent (7. november 2026)
 - **"Ellipseformet skulle der stå"** er afklaret: ringen på elektronbanen ovenfor. Jeres svar på billedet: "retningen er god. go". Ringen er bygget (K1).
-- **Jeres runde på tabletten** (spørgsmålene står i [ikke-afproevet.md](ikke-afproevet.md)): Hvordan føles fjederen og kastet? Kører den glat? Savner I citatet? På højkant er der lidt tom plads øverst.
+- **Jeres runde på tabletten** (spørgsmålene står i [arkivet](arkiv/ikke-afproevet-nov-2026.md)): Hvordan føles fjederen og kastet? Kører den glat? Savner I citatet? På højkant er der lidt tom plads øverst.
 - **Ringen går rundt**, så Ordbogen står mellem Kosmos og Stjerneovnen. Docken viser rækkefølgen fra mindst til størst. Med 12 dele senere skal kortene stå tættere (vinklen mellem dem er 360° delt med antallet).

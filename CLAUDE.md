@@ -38,7 +38,7 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - **Ét spor pr. session:** Hver session hører til ét spor og skriver kun sin status i sporets fil i `docs/lige-nu/` (oversigten er [docs/lige-nu.md](docs/lige-nu.md)). Kun én session ad gangen pr. spor. Passer opgaven ikke i et spor, så brug `smaating.md`.
 - **Navngiv chatten "Spor · trin"** (fx "Forløb · Serie 1 nr. 1: Forløb-klodsen") med `set_session_title`, så snart opgaven er kendt, og omdøb den, hvis opgaven skifter.
 - **Prompten til en session, der kører samtidig med andre,** siger, hvilket spor den hører til, hvilke filer den ejer, og hvilke den ikke må røre. I fælles kodefiler (`index.html`, `style.css`, `js/main.js`, `js/data/ordbog.js`) skrives kun i sin egen blok eller på det sted, hvor linjen hører til efter alfabetet eller rækkefølgen.
-- **De fælles dokumenter rettes til sidst:** CLAUDE.md, DESIGN.md, `docs/lige-nu.md`, `docs/kode.md`, `docs/kode/*.md`, `docs/erfaringer.md`, tjeklisterne og `tests/README.md`. Først `git fetch origin main` og merge `main` ind i grenen, så ret dokumenterne, og så commit, PR og merge med det samme. Så kan en anden session kun nå at komme imellem i få minutter.
+- **De fælles dokumenter rettes til sidst:** CLAUDE.md, DESIGN.md, `docs/lige-nu.md`, `docs/kode.md`, `docs/kode/*.md`, `docs/erfaringer.md`, tjeklisterne, `tests/README.md` og `tests/docs/`. Først `git fetch origin main` og merge `main` ind i grenen, så ret dokumenterne, og så commit, PR og merge med det samme. Så kan en anden session kun nå at komme imellem i få minutter.
 - **PR'er merges med det samme**: Brugeren er den eneste, der arbejder i repoet (gennem Claude-sessioner), og ingen læser reviews. Når arbejdet er færdigt og testet: push, lav PR'en og merge den straks selv. Vent ikke på review, og spørg ikke først.
 - **Merge `main` ind** i grenen, når en delopgave starter, og igen før PR'en. Kør `--ændret` igen efter en merge, der har ændret kode.
 - **Listerne** (Ikke afprøvet, Åbne punkter og erfaringerne) merges med `merge=union` (se `.gitattributes`): Tilføj nye linjer i stedet for at rette i andres. Tjek efter en merge med `git diff`, at ingen linje står to gange.
@@ -51,7 +51,7 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - **Ingen pauser over en time i en stor session:** Så gemmes hele samtalen igen til ca. 40 gange prisen. Er den over ca. 200.000 tokens, når en pause eller forbrugsgrænsen kommer, så push, skriv status i sporets fil, og fortsæt i en ny session.
 - **Grænser for samtalens størrelse** (jeres go 21. december 2026): Arbejdssessioner gør delopgaven færdig og pusher ved ca. 250.000 tokens og fortsætter så i en ny session. Ved ca. 350.000 stopper de ved det første sted, hvor arbejdet kan pushes. Orkestratoren forbereder skiftet ved 200.000 og skifter ved 250.000. Skift aldrig midt i en delopgave, hvis det koster kvalitet.
 - **Få og store kald:** Saml kommandoer, læsninger og rettelser, der ikke afhænger af hinanden, i ét kald.
-- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til (og "Jeres svar"), og store filer med `grep` eller `offset`/`limit`. `docs/ikke-afproevet.md` og `tests/README.md` læses aldrig hele. Læs ikke en fil igen, der allerede står i samtalen.
+- **Læs kun det, opgaven bruger:** sporets fil, de afsnit af planen, der hører til (og "Jeres svar"), og store filer med `grep` eller `offset`/`limit`. `docs/arkiv/ikke-afproevet-dec-2026.md` og `tests/docs/` læses aldrig hele. Læs ikke en fil igen, der allerede står i samtalen.
 - **Hjælpeagenter** starter forfra. Brug dem kun til store opslag, der ellers ville fylde samtalen. **Faktatjek:** Op til ca. 15 påstande tjekker hovedsessionen selv. Ved flere finder en Sonnet-hjælpeagent kilderne, og Opus vurderer dem (se `/faktatjek`).
 - **Tests** køres i baggrunden. Vent på beskeden om, at de er færdige (ikke `sleep`), og push først bagefter. Kun `--ændret`. **Skærmbilleder** kun af det, der er ændret, i de størrelser, hvor det kan gå galt.
 
@@ -90,7 +90,7 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - Billeder og netsider: Et domæne, der ikke er åbent i miljøet, spørges der om, før arbejdet går i gang, altid som en anmodning til miljøet (`update_environment`), som brugeren bare kan godkende.
 
 ## Automatiske tests
-Testene ligger i `tests/` (Playwright-scripts, se [tests/README.md](tests/README.md)).
+Testene ligger i `tests/` (Playwright-scripts, se [tests/README.md](tests/README.md), og hvad hver test tjekker, i `tests/docs/`).
 - Mens man arbejder og før merge: `node tests/koer-alle.mjs --ændret` (røgtesten `tests/roeg.mjs` og de tests, de ændrede filer kan påvirke. I `index.html` og `style.css` kun de skærme, de ændrede linjer hører til, og alle, hvis `main.js`, `scene3d.js` eller en fælles linje er ændret).
 - Hele samlingen (`node tests/koer-alle.mjs`, to ad gangen) kun, når en ændring rører fælles moduler eller data, som afslutning på en serie af opgaver og før et større mål.
 - Lav nye tjek til nye funktioner: 5-10 af det vigtigste, ikke præcise kameravinkler og pixel (se "Tests" i DESIGN.md). En test, der kun fejler sammen med andre og består alene, skrives under "Åbne punkter", og arbejdet går videre. Skærmbilleder i alle størrelser: `node tests/vaerktoejer/skaermbilleder.mjs <skærm>`.

@@ -40,6 +40,6 @@ Fra 18. november 2026 er der syv verdener (højst syv, se reglerne). Batteriet b
 **En ny del i en verden, der findes:** en ny linje i `dele` under verdenen i `VERDENER` (og i skærmlisten fra nr. 10a). Detaljerne om knapperne, ✓ og "Din fremgang" står i [arkiv/plan-verdener-k4.md](arkiv/plan-verdener-k4.md).
 
 ## Åbent
-- **Navnene:** **Jeres svar 16. november 2026 (E17, [drejebog-ild.md](drejebog-ild.md)):** Verden nr. 3 hedder **"Kemi"**. Linjen herunder er den gamle: "Stof og kemi" er et arbejdsnavn. Sønnen vælger, når verdenen kommer (fx mellem "Stof og kemi", "Molekyler og ild" og "Kemi"). Hans valg mellem navnene fra K4 står stadig i [ikke-afproevet.md](ikke-afproevet.md).
+- **Navnene:** **Jeres svar 16. november 2026 (E17, [drejebog-ild.md](drejebog-ild.md)):** Verden nr. 3 hedder **"Kemi"**. Linjen herunder er den gamle: "Stof og kemi" er et arbejdsnavn. Sønnen vælger, når verdenen kommer (fx mellem "Stof og kemi", "Molekyler og ild" og "Kemi"). Hans valg mellem navnene fra K4 står stadig i [arkivet](arkiv/ikke-afproevet-nov-2026.md).
 - **Tid og rum:** en gruppe i Kosmos (valgt nu). Bliver gruppen over seks punkter (fx med T4), kan den blive en del for sig i Rummet.
 - **Gåderne:** Biblioteket (valgt nu). Ender listen med næsten kun at handle om rummet, kan de flytte til Rummet.
