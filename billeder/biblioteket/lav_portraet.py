@@ -94,6 +94,21 @@ PERSONER = {
         'baggrund': 0.45,
         'detalje': 1.6,
     },
+    'newton': {
+        # Godfrey Kneller, 1689 (privat eje). Commons: "Portrait of Sir Isaac Newton, 1689.jpg", 2.218 x 2.671 px, fra
+        # Cambridge University Librarys udstilling "Lines of Thought". Public domain (Kneller døde 1723). Et foto af et
+        # maleri, hvis beskyttelse er udløbet, har ingen egen ret i Danmark (§ 70 stk. 4). Ikke filen "(brightened)" og
+        # ikke Knellers portræt fra 1702, hvor andre har rejst krav (docs/drejebog-newton.md afsnit 11). Udsnittet er
+        # hovedet, håret og den hvide krave
+        'fil': 'newton.jpg',
+        'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/'
+               'Portrait_of_Sir_Isaac_Newton%2C_1689.jpg/'
+               '960px-Portrait_of_Sir_Isaac_Newton%2C_1689.jpg',
+        'udsnit': (240, 0, 800, 700),    # i kilden (960 x 1156), 4:5
+        'gamma': 0.6,                    # mørk baggrund og mørk kappe: lyst nok til, at håret og ansigtet står frem
+        'baggrund': 0.45,
+        'detalje': 1.6,
+    },
 }
 
 

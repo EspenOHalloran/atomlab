@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Newtons drejebog).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Newton N1).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (22. december 2026): Newtons drejebog** ([drejebog-newton.md](../drejebog-newton.md), Opus xhigh i stedet for Fable, kun dokumenter). Titlen er "Stenen og Månen", og den røde tråd er "Hvorfor falder Månen ikke ned?". Turen foregår inde i Newtons egen tegning fra 1728 (fundet hos Wellcome, fri): Man kaster en sten fra et bjerg, til den kommer hele vejen rundt, og trækker så dens ring ud, til stenen bliver til Månen. To gæt. Gåden er månetesten i to dele, og bogen har fire sider. Fem byggetrin (N1-N5). Valgene i afsnit 16 er taget af orkestratoren.
+**Senest lavet (22. december 2026, aften): Newton N1, forsiden** ([koden](../kode/opdagelser-newton.md), Opus høj). Newtons bog "Stenen og Månen" står på hylden mellem Rømer og Ørsted med en gyldenbrun ryg og Knellers portræt fra 1689. Forsiden stiller spørgsmålet "Hvorfor falder Månen ikke ned?" og har en lille skraveret Jord med bjerget V, tre buer og Månen. "Begynd" kommer med turen i N2. **Rettet undervejs:** Drejebogen skrev, at Halley spurgte, hvilken kraft der styrer planeterne. Han spurgte, hvilken bane de får. **Hylden** er lagt om, så seks bøger og to grå rygge står på én række på pc og tablet på langs og på to rækker på telefonen. Status prøve (Ikke afprøvet nr. 29).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -15,7 +15,7 @@
    **Rumtid → Einsteins bog:** Orkestratoren sagde ja 22. november 2026: "Einsteins egen side fra 1915 ›" står i `videre` i `js/kosmos/rumtid.js` og åbner bogen ved "1915: Tyngden" (skrevet i [solsystemet.md](solsystemet.md)).
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
-5. **Newton** (bog nr. 10): **N1, forsiden**, i en ny session med [prompt-newton-1.md](../prompt-newton-1.md) (Opus, høj). Så N2-N5, én PR pr. session. **N1-N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
+5. **Newton** (bog nr. 10): N1 er lavet. **Næste er N2, turens trin 1-2**, i en ny session med [prompt-newton-2.md](../prompt-newton-2.md) (Opus, høj). Så N3-N5, én PR pr. session. **N2-N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 6. **Derefter** venter Ørsted, Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer

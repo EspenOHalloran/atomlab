@@ -57,5 +57,7 @@
 
 ## Hvis der bliver tid (sidste på listen)
 - **Små ting:** Er pæren foran "Hvorfor?" synlig og forstået? Forstår han formlen E = mc² i Ordbogen? Står Huygens' kamera i vejen på telefonen?
+- **Lys og farver** (Elektricitet, nr. 25 og 28 i [ikke-afproevet.md](ikke-afproevet.md)): Turen "Flammens stregkode" på tabletten. Siger han wow, når regnbuen folder sig ud, og når væggen åbner sig til formørkelsen? Kan han bagefter fortælle, hvordan man fandt helium på Solen?
+- **Newtons forside** (Opdagelserne, nr. 29 i [ikke-afproevet.md](ikke-afproevet.md)): Kan alle seks bøger ses på telefonen, og får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville vide mere? Turen er ikke bygget endnu.
 - **Ydelse (dig, ikke ham):** Mars "Stå på Mars" og Gåderne (`?maal`) på tabletten, se [ikke-afproevet.md](ikke-afproevet.md).
 - **Resten** af turene efter B20 (Liv, Solsystemet, Opdagelserne, Himlens ur) står i [arkivet](arkiv/ikke-afproevet-dec-2026.md).
