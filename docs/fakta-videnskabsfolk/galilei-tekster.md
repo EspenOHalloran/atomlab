@@ -28,7 +28,7 @@ Numrene er rækkerne i `BOGEN.linjer.rækker` (33 i alt). Hver rettelse er holdt
 
 **Ikke ændret:** citatet `galileiJupiter`, turen og de andre glødende steder (ingen af de rettede sætninger står dér, og ordene i den første nat blev). De små nuancer i nr. 8, 16, 19 og 31 ville kun gøre teksten længere.
 
-**Nr. 9:** Bogen har "exitare tamen cæpit" (noget *begyndte at vække* undren, Carlos: "my surprise began to be excited"). Favaros udgave (*Le Opere*, Edizione nazionale III.1, Firenze 1892, s. 80, archive.org `agh6462.0003.001.umich.edu`) har "haesitare tamen coepi" (jeg begyndte at tvivle), og en ældre udgave (archive.org `leoperedigalile10vivigoog`, s. 77) har det samme. Begge er læst i OCR-teksten, ikke på siden. "Jeg begyndte at undre mig" passer til begge, så den danske tekst står, og noten i "Linje for linje" nævner det.
+**Nr. 9:** Bogen har "exitare tamen cæpit" (noget *begyndte at vække* undren, Carlos: "my surprise began to be excited"). Favaros udgave (*Le Opere*, Edizione nazionale III.1, Firenze 1892, s. 80, archive.org `agh6462.0003.001.umich.edu`) har "haesitare tamen coepi" (jeg begyndte at tvivle), og E. Albèris ældre udgave (bind III, Firenze 1843, archive.org `leoperedigalile10vivigoog`, s. 77) har det samme. Begge er læst i OCR-teksten, ikke på siden. "Jeg begyndte at undre mig" passer til begge, så den danske tekst står, og noten i "Linje for linje" nævner det.
 
 ## 2. De påstande, der manglede en kilde
 Drejebogen afsnit 14 havde tre rækker med "tjekkes i G3". Alle tre er tjekket:
