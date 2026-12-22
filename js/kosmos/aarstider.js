@@ -271,7 +271,7 @@ export default {
           dag = v;
           if (!selv) {
             selv = true;
-            fase('Du vælger selv datoen', 'Følg dagens længde i panelet. Jo længere fra ækvator, jo større er forskellen mellem sommer og vinter.');
+            fase('Du vælger selv datoen', 'Følg dagens længde i tabellen (på telefonen: i teksten om årstiderne). Jo længere fra ækvator, jo større er forskellen mellem sommer og vinter.');
           }
           if (tæt) stilKamera();
           panel();

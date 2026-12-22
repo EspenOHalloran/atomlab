@@ -55,7 +55,9 @@ export function lavTureKort(v) {
 export function startTureKort() {
   løb = null;
   åbner = false;
-  el.classList.remove('løber', 'landet', 'åbner');
+  // Også det, der stod tilbage, hvis man gik fra menuen, mens lyset løb
+  el.classList.remove('løber', 'næsten', 'landet', 'åbner');
+  find('.tk-tekst').removeAttribute('aria-busy');
   FORLØB.forEach((f, i) => lys[i].classList.toggle('taget', forløbTaget(f.id)));
   const sidst = sidstTagetForløb(FORLØB.map((f) => f.id));
   vis(sidst ? næsteTur(sidst, forløbTaget) : FORLØB[0], !sidst ? 'Start her' : alleTureTaget() ? 'Tag igen' : 'Næste tur');
