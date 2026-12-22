@@ -103,7 +103,7 @@ function blandGrænser() {
 const tegningFor = (id) => (id === 'stige' || id === 'atomer' ? stige : tegninger[id]);
 
 export function lavLiv() {
-  // "↻ Tur" i toplinjen (E20): en lille liste med de tre ture
+  // "▶ Tur" i toplinjen (E20): en lille liste med de tre ture
   lavTurKnap($('liv'), [OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN], (fl) => (fl.id === ORDENE.id ? startOrdene() : fl.id === KOPIEN.id ? startKopien() : fl.id === FEJLEN.id ? startFejlen() : startOpskriften()));
   stige = new DnaStige();
   stige.sætSekvens(HBB_START);

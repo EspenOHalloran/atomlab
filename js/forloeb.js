@@ -41,7 +41,7 @@
 // og for hele forløbet: slutTekst() (en linje under kernesætningen), veje [{ tekst, primær, gør }] (højst tre veje videre,
 // eller { tekst, hvorfor: id } for et "Hvorfor?"-kort, som en gul pille med pæren (stilguiden A5); en vej med gør får "›", undtagen med
 // her: true, når man bliver i laboratoriet, fx "Leg frit"), layout() (scenen har fået ny størrelse), slut() (kaldes, når
-// forløbet slutter, springes over eller stoppes). En tur tages igen med "↻ Tur" i toplinjen (lavTurKnap).
+// forløbet slutter, springes over eller stoppes). En tur tages igen med "▶ Tur" i toplinjen (lavTurKnap).
 // Et gæt kan have svar (et kort svar, der står under Så, når man har gættet det). Forløbet kan have før: { id, del, tekst } (et andet forløb, der bør tages først): Er det ikke taget, står et link til det
 // i første trin. forløbVink(tekst) skriver en kort linje i linjen (fx hvorfor et træk ikke lykkedes), til trinet skifter.
 // Klodsen husker i fremgang.js, om forløbet er taget (✓ i "Din fremgang") eller sprunget over. Uden noget af det starter
@@ -235,7 +235,7 @@ function afslut({ sprunget = false, stille = false, toning = !stille } = {}) {
   }
   // En del kan selv sige, hvad beskeden skal sige (Opdagelserne: at bogen fortsætter på næste side, 8. december 2026)
   if (sprunget && !stille) {
-    visBesked({ varighed: 7000, ...(del.udforsk ?? { titel: 'Udforsk selv', tekst: `Du kan tage turen "${data.titel}" igen med ↻ øverst.` }) });
+    visBesked({ varighed: 7000, ...(del.udforsk ?? { titel: 'Udforsk selv', tekst: `Du kan tage turen "${data.titel}" igen med ▶ Tur øverst.` }) });
   }
 }
 
@@ -353,7 +353,7 @@ function næsteFørHandling() {
 function tilSlut() {
   k.fase = 'slut';
   fremgang.markérForløb(k.data.id, 'taget');
-  for (const opdater of turKnapper) opdater(); // prikken på "↻ Tur" (lavTurKnap)
+  for (const opdater of turKnapper) opdater(); // prikken på "▶ Tur" (lavTurKnap)
   lyd.klaret();
   tegn();
   if (k.data.opsamling) {
@@ -686,7 +686,8 @@ function tegn() {
   }
 }
 
-// "↻ Tur" i toplinjen (E20, jeres valg 17. november 2026): Turen tages igen inde fra delen, ét fast sted i alle dele.
+// "▶ Tur" i toplinjen (E20, jeres valg 17. november 2026): Turen tages igen inde fra delen, ét fast sted i alle dele.
+// Tegnet er ▶ som ved turene i listerne (22. december 2026: ↻ betyder "igen"). \uFE0E holder det fra at blive en emoji.
 // ture: delens forløbsdata (forløbI(del) fra js/data/forloeb/liste.js). start(data) starter turen i delen. Har delen flere
 // ture, åbner knappen en lille liste med ✓ ved dem, der er taget. Knappen er skjult, mens en tur kører (style.css).
 // Prikken (klassen ny, jeres valg 17. november 2026): Så længe en af delens ture ikke er taget, har knappen en lyseblå
@@ -697,7 +698,7 @@ export function lavTurKnap(skærm, ture, start) {
   if (!top || !ture.length || top.querySelector('.tur-knap')) return null;
   const knap = document.createElement('button');
   knap.className = 'knap lille tur-knap';
-  knap.innerHTML = '<span aria-hidden="true">↻</span><span class="tur-tekst"> Tur</span>';
+  knap.innerHTML = '<span aria-hidden="true">▶\uFE0E</span><span class="tur-tekst"> Tur</span>';
   const opdater = () => {
     const nye = ture.filter((t) => !fremgang.forløbTaget(t.id)).length;
     knap.classList.toggle('ny', nye > 0);

@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Eftersynet af turenes plads, sidepanelerne og UX/UI** ([eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), kun et dokument, Opus xhigh):
+- **Turene:** 26 ture, og forsiden nævner ingen af dem. Anbefaling: én turlinje under ringen (skitse A), "Næste tur" til sidst i alle ture, "▶ Tur" i stedet for "↻ Tur" og "Overrask mig" som en lille ekstra knap.
+- **Panelerne:** Ingen åbning ved mouse over. Fanen får et navn, og højre panel starter foldet på pc og tablet, prøvet i Solsystemet først (scenen går fra 42 til 66 % på tabletten).
+- **En fejl fundet:** "Begynd ›" er skjult i tre af de fem bøger, når browseren ikke er i fuld skærm ([Åbne punkter](../../lige-nu/aabne-punkter.md)).
+- **Jeres svar 22. december 2026: følg anbefalingerne** (ja til valg 1-7, nej til 8). Rækkefølgen står i [køreplanen](../../koereplan.md). Først fund 1, 3, 5 og 7 (prompten står nederst i dokumentet).
+
 **Senest lavet (6. december 2026): "Dit første atom" trin 5 på tabletten** (jeres prøve samme dag, sønnen gik i stå):
 - **Rodårsagen:** "Kun grafik" huskes for hver skærm (`atomlabPaneler`), og `#vaerksted.kun-grafik > .panel { display: none }` skjulte det lille periodiske system i trin 5, selv om turen viste det. Knappen er skjult under turen, så den kunne ikke slås fra. Ikke størrelsen: Ved 800×1280, 1280×800 og på telefonen stod tabellen, når "Kun grafik" var slået fra.
 - **Rettet i `style.css`:** Reglerne for "Kun grafik" og de foldede paneler skjuler aldrig det, en tur viser (`:not(.fl-vis)`), i alle dele. Det stillede spørgsmål (`.fl-spurgt`) er 15 px på tablet og pc (før 14). Testen `forloeb` tjekker trin 5 med "Kun grafik".

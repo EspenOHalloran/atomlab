@@ -113,6 +113,7 @@ await s.waitForTimeout(800);
 tjek('⏸ (før "Drej Mars" slået fra): Mars står stille', (await s.evaluate(() => atomlabTest.solsystem.fænomen().drejning())) === d2);
 
 // Bjergene 10 gange højere og tilbage igen
+await s.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await s.click('#solsystemStyr .kontakt:has-text("Bjergene")');
 await s.waitForFunction(() => atomlabTest.solsystem.fænomen().overdriv() === 10, null, { timeout: 20000 }).catch(() => {});
 tjek('bjergene bliver 10 gange højere', (await s.evaluate(() => atomlabTest.solsystem.fænomen().overdriv())) === 10);
