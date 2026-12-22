@@ -25,28 +25,28 @@ export const ILD_1 = {
       gæt: {
         valg: [
           { tekst: 'Aske fra vægen', efter: 'Prøv det: Før tændstikken ind i røgen, et stykke over vægen.', svar: 'Ikke aske: Røgen kunne jo brænde.' },
-          { tekst: 'Stearin som damp', efter: 'Prøv det: Før tændstikken ind i røgen, et stykke over vægen.', svar: 'Ja. Stearin, der er blevet til damp, kan brænde.' },
+          { tekst: 'Stearin fra lyset', efter: 'Prøv det: Før tændstikken ind i røgen, et stykke over vægen.', svar: 'Ja, og derfor kan røgen brænde.' },
           { tekst: 'Varm luft', efter: 'Prøv det: Før tændstikken ind i røgen, et stykke over vægen.', svar: 'Varm luft kan ikke brænde. Det kunne røgen.' },
         ],
       },
       gør: 'Før tændstikken ind i røgen, et stykke over vægen.',
       fokus: 'vaege', // kameraet viser vægen, røgen og tændstikken (js/ild.js, FOKUS)
-      så: 'Flammen løb ned gennem røgen og tændte lyset! Røgen er stearin, der er fordampet. Det er dampen, der brænder.',
+      // Den hvide røg er små dråber (eller korn), dampen er blevet til, ikke selve dampen, som er usynlig
+      // (docs/plan-faerre-gaet.md "Fundet undervejs", rettet 22. december 2026)
+      så: 'Flammen løb ned gennem røgen og tændte lyset! Røgen er stearindamp, der er blevet til en tåge af små dråber.',
+      mereSpørg: 'Hvorfor kan røgen brænde?',
+      mere: 'Når tændstikken varmer dråberne, bliver de til damp igen, og dampen brænder sammen med oxygen fra luften. Sådan er det også i flammen på lyset: Det er dampen, der brænder.',
       ord: [],
     },
     {
       id: 'ske',
-      spørg: 'Lyset bliver kortere og kortere. Hvor bliver stearinen af?',
-      gæt: {
-        valg: [
-          { tekst: 'Den bliver til varme og lys', efter: 'Prøv det: Hold den kolde ske over flammen.', svar: 'Der kommer varme og lys, men atomerne forsvinder ikke.' },
-          { tekst: 'Den bliver til gasser, man ikke kan se', efter: 'Prøv det: Hold den kolde ske over flammen.', svar: 'Ja: vand som damp og CO₂.' },
-          { tekst: 'Den bliver til sod', efter: 'Prøv det: Hold den kolde ske over flammen.', svar: 'Kun en lille smule. Det meste bliver til gasser.' },
-        ],
-      },
-      gør: 'Hold den kolde ske over flammen.',
+      // Intet gæt i trin 2 og 4 (B4, docs/plan-faerre-gaet.md): Det bedste fra de gamle svar står i mere
+      spørg: 'Lyset bliver kortere og kortere. Hvor bliver stearinen af? Vi fanger noget fra flammen.',
+      gør: 'Hold den kolde ske over flammen, og se, hvad der sætter sig på den.',
       fokus: 'ske', // skeen og flammens top, så duggen kan ses (jeres fund 28. november 2026)
       så: 'Skeen dugger. Flammen laver vand! Der kommer også en gas, man ikke kan se: CO₂.',
+      mereSpørg: 'Bliver stearinen ikke til varme og lys?',
+      mere: 'Flammen giver varme og lys, men selve stearinen bliver til andre stoffer: vand som damp og CO₂. En lille smule bliver til sod: bittesmå, sorte korn.',
       ord: [],
     },
     {
@@ -64,18 +64,14 @@ export const ILD_1 = {
     {
       id: 'pust',
       // De orange prikker har skiltet "Orange: varme" (js/ild.js, B20)
-      spørg: 'Når atomerne bytter partnere, kommer der varme: de orange prikker. Hvad bruger flammen den til?',
-      gæt: {
-        valg: [
-          { tekst: 'Ingenting, den forsvinder bare', efter: 'Prøv det: Pust til flammen.', svar: 'Nej, den bliver brugt. Varmen smelter og fordamper ny stearin, og dampen brænder og giver ny varme. Sådan holder flammen sig selv i gang.' },
-          { tekst: 'Til at lave ny damp af stearinen', efter: 'Prøv det: Pust til flammen.', svar: 'Ja. Varmen smelter og fordamper ny stearin, og dampen brænder og giver ny varme. Sådan holder flammen sig selv i gang.' },
-        ],
-      },
-      gør: 'Pust til flammen.',
+      spørg: 'Når atomerne bytter partnere, kommer der varme: de orange prikker. Varmen laver ny damp af stearinen.',
+      gør: 'Pust til flammen, og hold øje med de orange prikker.',
       fokus: 'flamme',
-      // Prøven 28. november 2026: lettere at forstå. Så siger, hvad pustet gjorde, og svaret på gættet siger ringen
+      // Prøven 28. november 2026: lettere at forstå. Så siger, hvad pustet gjorde, og mere siger ringen
       // (varme → ny damp → varme). Faktatjek: docs/fakta-ild/faktatjek-forloeb1.md, "Rettelser efter prøven".
       så: 'Pustet skubbede flammen væk fra vægen. Så kunne varmen ikke lave ny damp, og uden damp er der intet at brænde.',
+      mereSpørg: 'Hvordan holder flammen sig selv i gang?',
+      mere: 'Varmen smelter og fordamper ny stearin, og dampen brænder og giver ny varme. Sådan går det rundt, til stearinen er brugt, eller nogen slukker lyset.',
       ord: [],
     },
   ],
@@ -100,16 +96,10 @@ export const ILD_2 = {
   trin: [
     {
       id: 'gul',
-      spørg: 'Lyset brænder med en gul flamme. Hvad er det gule lys?',
-      gæt: {
-        valg: [
-          { tekst: 'Lys fra varm luft', efter: 'Prøv det!', svar: 'Nej. Varm luft lyser næsten ikke. Det gule kommer fra glødende korn.' },
-          { tekst: 'Glødende korn', efter: 'Prøv det!', svar: 'Ja. Kornene er sod, og nu sidder de på skeen.' },
-          { tekst: 'Brændende gas', efter: 'Prøv det!', svar: 'Gassen brænder, men dens eget lys er svagt og blåt. Det gule kommer fra kornene.' },
-        ],
-      },
+      spørg: 'Lyset brænder med en gul flamme. Hvad er det, der lyser gult?',
+      // Intet gæt i trin 1 og 3 (B4, docs/plan-faerre-gaet.md)
       // Skiltene "Skeen" og "Den gule del" i scenen har samme ord (js/ild.js)
-      gør: 'Hold skeen ind i den gule del.',
+      gør: 'Hold skeen ind i den gule del, og se, hvad der sætter sig på den.',
       fokus: 'ske', // flammen og skeen, der ligger klar (js/ild.js, FOKUS)
       så: 'Skeen blev sort af sod: bittesmå korn af kulstof. Inde i flammen gløder kornene gult, som tråden i en gammel glødepære.',
       mereSpørg: 'Hvorfor ryger lyset ikke sort?',
@@ -141,19 +131,12 @@ export const ILD_2 = {
       // er 4,7-5,7 gange så let som luft ved 20 °C (ideal gas, (T + 273) / 293), og forbrændingsgassen vejer pr. molekyle
       // næsten det samme som luft (28,8 mod 29 g/mol): "ca. fem gange"
       spørg: 'Flammen peger opad, som alle flammer gør på Jorden. Hvorfor?',
-      gæt: {
-        valg: [
-          { tekst: 'Varm gas er let og stiger op', efter: 'Prøv det!', svar: 'Ja. Det er det samme, der løfter en varmluftballon.' },
-          { tekst: 'Flammen søger op mod oxygen', efter: 'Prøv det!', svar: 'Nej. Der er oxygen hele vejen rundt om flammen. Det er den varme gas, der stiger op.' },
-          { tekst: 'Vægen peger opad', efter: 'Prøv det!', svar: 'Nej. Vægen bøjer tit lidt til siden, men flammen peger alligevel lige op.' },
-        ],
-      },
       // Knappen "Vis luften" i linjen, eller et tryk på flammen
       gør: 'Tryk på Vis luften, og følg prikken med ringen.',
       fokus: 'luft',
       så: 'Varm gas er lettere end luft og stiger op. Den trækker flammen op i en spids, og kold luft strømmer ind forneden.',
       mereSpørg: 'Hvorfor er varm gas lettere?',
-      mere: 'I varm gas farer molekylerne hurtigere rundt og støder hårdere ind i hinanden, så gassen breder sig ud. I flammen er en liter gas derfor ca. fem gange så let som en liter kold luft. Den tungere, kolde luft skubber den op.',
+      mere: 'I varm gas farer molekylerne hurtigere rundt og støder hårdere ind i hinanden, så gassen breder sig ud. I flammen er en liter gas derfor ca. fem gange så let som en liter kold luft. Den tungere, kolde luft skubber den op, ligesom en varmluftballon.',
       ord: [],
     },
     {
@@ -161,8 +144,8 @@ export const ILD_2 = {
       spørg: 'På en rumstation er der ingen op og ned. Hvad sker der med flammen?',
       gæt: {
         valg: [
-          { tekst: 'Den går ud', efter: 'Prøv det!', svar: 'Ikke med det samme. På rumstationen Mir brændte stearinlys i op til 45 minutter.' },
-          { tekst: 'Den bliver rund og blå', efter: 'Prøv det!', svar: 'Ja, men kun en halvkugle, for lyset selv er i vejen forneden.' },
+          { tekst: 'Den går straks ud', efter: 'Prøv det!', svar: 'Nej. På rumstationen Mir brændte stearinlys i op til 45 minutter.' },
+          { tekst: 'Den bliver rund og blå', efter: 'Prøv det!', svar: 'Ja. Det er kun en halvkugle, for lyset selv er i vejen forneden.' },
           { tekst: 'Den er som før', efter: 'Prøv det!', svar: 'Nej. Den spidse form kommer af, at varm gas stiger op, og uden op og ned stiger den ikke.' },
         ],
       },
@@ -197,23 +180,15 @@ export const ILD_3 = {
   trin: [
     {
       id: 'glas',
-      // Glasset står ved siden af lyset med skiltet "Glasset", mens man gætter (scenen afslører ikke svaret, og skiltet
-      // siger, hvad der står der). Intet tal for oxygenet: Det er
+      // Glasset står ved siden af lyset med skiltet "Glasset", til man sætter det over (skiltet siger, hvad der står der). Intet gæt i
+      // trin 1-3 (B4, docs/plan-faerre-gaet.md). Intet tal for oxygenet: Det er
       // ikke målt i en kilde, vi har læst (fælden "al ilten er brugt")
-      spørg: 'Hvad sker der med flammen, når glasset kommer over lyset?',
-      gæt: {
-        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
-        valg: [
-          { tekst: 'Brænder videre', efter: 'Prøv det!', svar: 'Nej. Der kom ingen ny luft ind, og så gik den ud.' },
-          { tekst: 'Går straks ud', efter: 'Prøv det!', svar: 'Nej, den brændte lidt på luften i glasset først.' },
-          { tekst: 'Bliver mindre og går ud', efter: 'Prøv det!', svar: 'Ja. Og der var stadig en god del oxygen tilbage i glasset.' },
-        ],
-      },
+      spørg: 'Lyset brænder, og glasset står ved siden af. Hvad sker der, når glasset kommer over flammen?',
       // Skiltet "Glasset", et tryk på glasset eller knappen "Glas" (js/ild.js). Under Så: "Prøv med CO₂"
-      gør: 'Sæt glasset over lyset.',
+      gør: 'Sæt glasset over lyset, og hold øje med flammen.',
       fokus: 'glas',
       så: 'Flammen blev mindre og gik ud. Der kom ingen frisk luft ind, så den fik for lidt oxygen. Lysslukkeren gør det samme.',
-      mereSpørg: 'Hvorfor gik den ud med oxygen tilbage?',
+      mereSpørg: 'Hvorfor gik den ud, når der stadig var oxygen?',
       mere: 'En flamme kan kun brænde, når der er nok oxygen i luften omkring den. Under glasset blev der mindre og mindre, til der var for lidt. Så gik den ud, selv om der stadig var oxygen tilbage.',
       ord: [],
     },
@@ -222,38 +197,24 @@ export const ILD_3 = {
       // En blå gasflamme (luftringen åben). "Hurtigt", ikke "næsten med det samme" (ikke slået op). I scenen går den ud
       // over ca. 2 s, så det kan ses ("Ærligt talt")
       spørg: 'Gassen kommer gennem slangen. Hvad sker der, når du lukker gashanen?',
-      gæt: {
-        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
-        valg: [
-          { tekst: 'Går hurtigt ud', efter: 'Prøv det!', svar: 'Ja. Når der ikke kommer mere gas, er der intet at brænde.' },
-          { tekst: 'Brænder lidt endnu', efter: 'Prøv det!', svar: 'Nej. Brænderen har ikke sit eget lager af gas. Den skal hele tiden have ny gas gennem slangen.' },
-          { tekst: 'Bliver gul', efter: 'Prøv det!', svar: 'Nej, den blev mindre og gik ud. Gul bliver den med for lidt luft, ikke med for lidt gas.' },
-        ],
-      },
       // Skiltet "Gashanen", et tryk på hanen eller knappen "Luk gashanen" (samme ord)
-      gør: 'Luk gashanen på slangen.',
+      gør: 'Luk gashanen på slangen, og hold øje med flammen.',
       fokus: 'hane',
       så: 'Flammen blev mindre og gik ud. Uden brændstof er der intet at brænde. Sådan slukker man også et gasblus.',
+      mereSpørg: 'Hvorfor brænder den ikke videre?',
+      mere: 'Brænderen har ikke sit eget lager af gas. Den skal hele tiden have ny gas gennem slangen, og når hanen er lukket, kommer der ikke mere.',
       ord: [],
     },
     {
       id: 'vand',
       // Vand slukker mest ved at køle (lex.dk "Brandslukning", W "Fire fighting"), og dampen holder også lidt luft væk
       spørg: 'Tændstikken brænder. Vand slukker ild, men hvad tager vandet væk fra ilden?',
-      gæt: {
-        alene: true, // (linjen ruller ellers på 844×390, tjekliste D)
-        valg: [
-          { tekst: 'Oxygenet', efter: 'Prøv det!', svar: 'Lidt, for vandet og dampen holder luften væk. Men det vigtigste er varmen: Træet blev for koldt.' },
-          { tekst: 'Varmen', efter: 'Prøv det!', svar: 'Ja. Vandet blev til damp og tog varmen med sig.' },
-          { tekst: 'Brændstoffet', efter: 'Prøv det!', svar: 'Nej, træet er der stadig. Det er bare blevet for koldt til at lave gas, der kan brænde.' },
-        ],
-      },
       // Træk tændstikken ned i glasset med vand (skiltet "Vand") eller knappen "Dyp i vandet"
-      gør: 'Dyp tændstikken i vandet.',
+      gør: 'Dyp tændstikken i vandet, og hold øje med vandet.',
       fokus: 'vand',
       så: 'Det sydede, og flammen gik ud: Vandet tog varmen. Ilden skal bruge brændstof, oxygen og varme. Det hedder ildtrekanten.',
       mereSpørg: 'Hvorfor tager vand varmen?',
-      mere: 'Vand skal bruge meget varme for at blive til damp. Den varme tog det fra træet, så træet blev for koldt til at lave gas. Uden gas er der intet, der kan brænde.',
+      mere: 'Vand skal bruge meget varme for at blive til damp. Den varme tog det fra træet, så træet blev for koldt til at lave gas, der kan brænde. Dampen holdt også lidt luft væk fra ilden.',
       ord: ['ildtrekant'],
     },
     {

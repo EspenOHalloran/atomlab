@@ -19,14 +19,15 @@ const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const ider = new Set(ORDBOG.map((o) => o.id));
 const lange = ILD_3.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const mangler = ILD_3.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has(id));
-const b20 = ILD_3.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== (t.id === 'gryde' ? 'Se først, hvad vand gør.' : 'Prøv det!')) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+const b20 = ILD_3.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== 'Se først, hvad vand gør.') || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
 // Fælderne (docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md): et tal for oxygenet under glasset, "al ilten", "al
 // slukning", brandtæppe og "næsten med det samme" om gassen (ikke slået op, faktatjek-forloeb3.md)
 // (og i gryden: ingen mængder, ingen batterier, og rådene siger "låg", aldrig brandtæppe, fakta-ild.md afsnit 13)
 const alt = JSON.stringify(ILD_3) + ORDBOG.find((o) => o.id === 'ildtrekant')?.tekst + GRYDE_RÅD + JSON.stringify(HVORFOR.ildVand);
 const fælder = [/\d+\s*%/, /al(?:t)? (?:ilten|oxygenet)/i, /al slukning/i, /brandtæppe/i, /næsten med det samme/i, /\d\s*(?:dl|ml)\b/i, /batteri/i].filter((r) => r.test(alt)).map(String);
-tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "ildtrekant" i Ordbogen, alle gæt med svar og "Prøv det!" (gryden: "Se først, hvad vand gør."), rådene med låg og 112, kortet ildVand i laboratoriet, og ingen af fælderne',
+tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "ildtrekant" i Ordbogen, ét gæt (gryden, "Se først, hvad vand gør.") med ét rigtigt svar (B4), rådene med låg og 112, kortet ildVand i laboratoriet, og ingen af fælderne',
   ILD_3.trin.map((t) => t.id).join() === 'glas,gas,vand,gryde' && /låg/.test(GRYDE_RÅD) && /112/.test(GRYDE_RÅD) && /aldrig vand/.test(GRYDE_RÅD) && ILD_KORT.includes('ildVand') && ILD_KORT.length <= 4 && !lange.length && !mangler.length && !b20.length && !fælder.length
+  && ILD_3.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'gryde' && ILD_3.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1)
   && ILD_3.trin[2].ord.includes('ildtrekant') && FORLØB.includes(ILD_3) && ILD_3.før?.id === 'ild' && /ildtrekanten/i.test(ILD_3.trin[2].så),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler, b20: b20.map((t) => t.id), fælder }));
 
@@ -54,7 +55,7 @@ const selv = await T(() => ({ før: Boolean(document.querySelector('#ild .fl-fø
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000, polling: 100 });
 
-// Fra adressen ?forloeb=ild3. Trin 1: Glasset står ved siden af lyset, og trekanten er skjult, mens man gætter
+// Fra adressen ?forloeb=ild3. Trin 1: Glasset står ved siden af lyset, og trekanten er skjult før handlingen
 await page.goto(`${ADRESSE}/?test&forloeb=ild3#ild`);
 await kører('ild3');
 await klar('glas', 'lys');
@@ -65,7 +66,6 @@ tjek('turen starter af sig selv, når Ild 2 er taget, og fra ?forloeb=ild3. Trin
   JSON.stringify({ selv, før1 }));
 
 // Et tryk på glasset sætter det over lyset. Flammen bliver mindre og går ud (ca. 3 s), og trekanten får siden Oxygen
-await page.click('#ild .fl-gæt >> nth=2');
 const g = await T(() => atomlabTest.ild.påSkærm('glas'));
 await page.touchscreen.tap(g.x, g.y);
 await page.waitForFunction(() => atomlabTest.ild.tilstand().glas === 1, null, { timeout: 5000, polling: 50 });
@@ -79,10 +79,10 @@ const glas = await T(() => {
 await fase('så');
 await page.waitForTimeout(300);
 const så1 = await T(() => ({ tre: atomlabTest.ild.trekant(), linje: document.querySelector('#ild .forløb-linje').textContent, knapper: [...document.querySelectorAll('#ild .fl-handling')].map((x) => x.textContent) }));
-tjek('trin 1: Flammen under glasset bliver mindre ("Ingen ny luft …") og går ud, Så har svaret på gættet, og trekanten står med siden Oxygen (gul et øjeblik)',
+tjek('trin 1: Flammen under glasset bliver mindre ("Ingen ny luft …") og går ud, Så har sit "Hvorfor …?" om oxygenet, der er tilbage, og trekanten står med siden Oxygen (gul et øjeblik)',
   glas.midt.brænder && glas.midt.lys < 0.95 && glas.midt.skift === 'Ingen ny luft …' && !glas.efter.brænder && glas.efter.skift === 'Under glasset: lyset gik ud'
   && så1.tre.vist && så1.tre.sider.join() === 'oxygen' && så1.tre.ny.join() === 'oxygen' && !så1.tre.hel
-  && /Flammen blev mindre og gik ud/.test(så1.linje) && /god del oxygen tilbage/.test(så1.linje) && så1.knapper.includes('Prøv med CO₂'),
+  && /Flammen blev mindre og gik ud/.test(så1.linje) && /stadig var oxygen tilbage/.test(så1.linje) && så1.knapper.includes('Prøv med CO₂'),
   JSON.stringify({ glas, så1 }));
 
 // "Prøv med CO₂": glasset løftes, lyset tænder igen, og CO₂-skyen slukker det med skiltet "CO₂ (tegnet: den er usynlig)"
@@ -122,7 +122,7 @@ const hane = await T(() => {
 await fase('så');
 await page.waitForTimeout(300);
 const så2 = await T(() => ({ tre: atomlabTest.ild.trekant(), knapper: [...document.querySelectorAll('#ild .fl-handling')].map((x) => x.textContent) }));
-tjek('trin 2: "Gashanen: åben" og skiltet "Gashanen", mens man gætter (blå flamme, ingen trekant). Et tryk på hanen drejer den, flammen går langsomt ud ("Gassen lukkes …", står stille under pause), og trekanten får siden Brændstof',
+tjek('trin 2: "Gashanen: åben" og skiltet "Gashanen" før handlingen (blå flamme, ingen trekant). Et tryk på hanen drejer den, flammen går langsomt ud ("Gassen lukkes …", står stille under pause), og trekanten får siden Brændstof',
   før2.skift === 'Gashanen: åben' && før2.skilte.map((x) => x.tekst).join() === 'Gashanen' && før2.skilte.every((x) => x.inden) && !før2.tre.vist && før2.sod < 0.1 && før2.hane.hane === 0
   && hane.midt.brænder && hane.midt.skift === 'Gassen lukkes …' && hane.midt.fase === 'gør' && hane.midt.hane > 0.5 && hane.pause === hane.iPause
   && !hane.efter.brænder && hane.efter.skift === 'Gashanen: lukket'
@@ -150,7 +150,7 @@ const dyp = await T(() => ({ tændt: atomlabTest.ild.tilstand().tændstikTændt,
 await tilSå();
 await page.waitForTimeout(300);
 const så3 = await T(() => ({ tre: atomlabTest.ild.trekant(), linje: document.querySelector('#ild .forløb-linje').textContent, ord: [...document.querySelectorAll('#ild .forløb-linje .fagord')].map((x) => x.textContent.toLowerCase()) }));
-tjek('trin 3: glasset med vand og skiltene "Tændstikken" og "Vand", ingen trekant, mens man gætter. Tændstikken i vandet går ud med damp ("Vandet tager varmen …"), og trekanten er hel med "Ildtrekanten" og ordet i Ordbogen',
+tjek('trin 3: glasset med vand og skiltene "Tændstikken" og "Vand", ingen trekant før handlingen. Tændstikken i vandet går ud med damp ("Vandet tager varmen …"), og trekanten er hel med "Ildtrekanten" og ordet i Ordbogen',
   før3.vandglas && før3.tændt && !før3.tre.vist && før3.skilte.map((x) => x.tekst).join() === 'Tændstikken,Vand' && før3.skilte.every((x) => x.inden && x.fri)
   && !dyp.tændt && dyp.hændelse === 'vandTændstik' && dyp.damp > 0 && dyp.skift === 'Vandet tager varmen …'
   && så3.tre.hel && så3.tre.sider.join() === 'oxygen,brændstof,varme' && /Ildtrekanten/.test(så3.tre.tekst) && /Det hedder ildtrekanten/.test(så3.linje) && så3.ord.includes('ildtrekanten'),

@@ -1,6 +1,6 @@
 // Scenen bag et kort i Gåderne (G4a, docs/plan-gaader-3d.md). js/gaader.js henter denne fil med import(), første gang
 // et kort åbnes, og kalder vis(id, trin, valgt) hver gang kortet skifter trin. Hver gåde har sin egen fil med lavNær(ctx)
-// (antistof.js, moerktstof.js, liv.js, planet9.js og sorthul.js indtil videre). Kun én scene ad gangen: Den gamle ryddes (ryd), når man skifter kort
+// (antistof.js, moerktstof.js, liv.js, planet9.js, sorthul.js og grundstof119.js). Kun én scene ad gangen: Den gamle ryddes (ryd), når man skifter kort
 // eller går ud.
 //
 // ctx, som scenen får: gruppe (en THREE.Group i verden.scene), linje(tekst) (én linje nederst i billedet), knapper([{ tekst,
@@ -23,6 +23,7 @@ const SCENER = {
   moerktstof: () => import('./moerktstof.js'),
   liv: () => import('./liv.js'),
   planet9: () => import('./planet9.js'),
+  grundstof119: () => import('./grundstof119.js'),
   sorthul: () => import('./sorthul.js'),
 };
 // Gåder uden egen scene: deres lys (js/gaader/lys.js) står stort bag kortet, og kameraet drejer roligt om det. Har kortet

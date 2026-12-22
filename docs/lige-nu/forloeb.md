@@ -2,16 +2,15 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): Kosmos' forside uden paneler** (fund 4 i [eftersynet](../eftersyn-ture-ux.md), status prøve):
-- **Kortene står alene,** og bag dem drejer det sorte hul, regnet med samme lysbøjning som i "Sort hul". Gassen tændes i løbet af 2,5 s. Vælger man et fænomen, er panelerne der som før, og valget af foldede paneler er urørt.
-- **Kortene:** knapperne er 44 px (før 32), prikken viser, hvad man ikke har set, og "1 af 14 set" og linket til Solsystemet er flyttet med over. På telefonen på langs står billedet til venstre og kortene til højre. Kun på en lille telefon (375×667) skal man rulle.
-- **Målt i testbrowseren (tablet på langs):** Kortene er fremme efter ca. 1,2 s som før. Et billede koster det samme som i "Sort hul" (ca. 165-180 ms mod 160-170 ms uden grafikkort). Den rigtige tablet er ikke målt.
-- **Valgt af sessionen, kan ændres af jer:** det sorte hul som billede, overskriften "Hvor vil du hen?", den lille tekst "Billedet: et sort hul", og at ⏸ ikke står på forsiden (mellemrum virker stadig).
-- [Før og efter](../skitser/kosmos-forside-22dec.jpg) (øverst før, så efter, nederst tablet på højkant og telefon på langs). Prøven er nr. 24 i [Ikke afprøvet](../ikke-afproevet.md).
+**Senest lavet (22. december 2026): Færre gæt PR 3, Kemi** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fem ture er lavet om, fra 18 gæt til 7:** "Når atomer mødes" (gæt i trin 3 og 4), "Hvad brænder egentlig?" (trin 1), "Flammens form og farve" (trin 2 og 4), "Sluk den!" (trin 4, gryden) og "Hvor kommer varmen fra?" (trin 1). Hvert gæt har ét rigtigt svar.
+- **De andre trin** siger, hvad man skal holde øje med, og det bedste fra de gamle svar står i "Hvorfor …?". Scenerne er som før.
+- **Røgen er rettet:** Den hvide røg er stearindamp, der er blevet til en tåge af små dråber (turens trin 1 og panelet i laboratoriet). Før stod der, at den *er* fordampet stearin.
+- Prøven er nr. 27 i [Ikke afprøvet](../ikke-afproevet.md).
 
-**Næste:** I køen er det "Færre gæt i turene", PR 3-7 ([planen](../plan-faerre-gaet.md), [koereplan.md](../koereplan.md) "Byg mest muligt", nr. 4), Opus, høj, ny session. Prompt: *"Spor Forløb: Byg PR 3 i docs/plan-faerre-gaet.md. Læs planen med Jeres svar, stilguiden B4 og B20 og docs/lige-nu/forloeb.md. Én PR."*
+**Næste:** Færre gæt PR 4, Kvante og Batteri (Opus, høj, ny session). Prompt: *"Spor Forløb: Byg PR 4 i docs/plan-faerre-gaet.md (Kvante og Batteri). Læs planen med Jeres svar og 'Lært i PR 3', stilguiden B4 og B20 og docs/lige-nu/forloeb.md. Én PR, status prøve, næste ledige nummer på prøvelisten."*
 
-**Næste:** I prøver de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)), før PR 3-7 bygges. Nr. 21 (fanen) afgør, om højre panel også skal starte foldet i andre dele. Rækkefølgen står i [køreplanen](../koereplan.md).
+**Næste for jer:** Prøv de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)) og en af kemiens ture (nr. 27). Nr. 21 (fanen) afgør, om højre panel også skal starte foldet i andre dele. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
@@ -24,4 +23,4 @@
 
 **Spørgsmål til jer:** ingen lige nu.
 
-**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 og 2 er lavet 22. december 2026. PR 3-7 venter, til I har prøvet dem.
+**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1-3 er lavet 22. december 2026. PR 4-7 bygges nu ("Vi må teste senere", 22. december).

@@ -22,14 +22,9 @@ export const MØDES = {
   trin: [
     {
       id: 'h2',
+      // Intet gæt i trin 1 og 2 (B4, docs/plan-faerre-gaet.md): Gør siger, hvad man skal holde øje med
       spørg: 'To hydrogenatomer har hver én elektron. Hvad sker der, når de mødes?',
-      gæt: {
-        valg: [
-          { tekst: 'De skubber hinanden væk', efter: 'Prøv det!', svar: 'Nej. De deler elektronerne og hænger sammen.' },
-          { tekst: 'De hænger sammen', efter: 'Prøv det!', svar: 'Ja, ved at dele elektronerne.' },
-        ],
-      },
-      gør: 'Træk det ene atom hen til det andet.',
+      gør: 'Træk det ene atom hen til det andet, og hold øje med elektronerne.',
       så: 'De deler deres to elektroner. Begge kerner trækker i elektronerne mellem dem, og det holder dem sammen. Det er et molekyle: H₂.',
       // B20: det svære bag et spørgsmål (to plus-kerner, der burde skubbe). Ikke "træk og skub er lige store" som grunden
       // (fakta-faelder.md, 29. november 2026): Teksten siger kun, hvad der sker (afstanden 0,74 Å). Ikke "parret" uforklaret
@@ -42,14 +37,7 @@ export const MØDES = {
       id: 'vand',
       // B20: teksten peger på det, der blinker i scenen (en elektron uden partner blinker, js/molekyle3d.js)
       spørg: 'Oxygen har to elektroner uden partner: dem, der blinker. Hvor mange hydrogen kan det holde på?',
-      gæt: {
-        valg: [
-          { tekst: 'Én', efter: 'Prøv det!', svar: 'Nej, to: én til hver elektron uden partner.' },
-          { tekst: 'To', efter: 'Prøv det!', svar: 'Ja.' },
-          { tekst: 'Tre', efter: 'Prøv det!', svar: 'Nej. Den tredje finder ingen elektron uden partner.' },
-        ],
-      },
-      gør: 'Træk hydrogen hen til oxygen.',
+      gør: 'Træk hydrogen hen til oxygen, ét ad gangen. Prøv alle tre.',
       så: 'To. Nu har alle elektroner en partner. Det er vand, H₂O. Se, det er bøjet.',
       // Vinklen ca. 104,5° (gas). De to frie par skubber bindingerne sammen (den enkle model, VSEPR)
       mereSpørg: 'Hvorfor er vand bøjet?',
@@ -62,7 +50,7 @@ export const MØDES = {
       gæt: {
         valg: [
           { tekst: 'De deler', efter: 'Prøv det!', svar: 'Nej. Elektronen hopper helt over til chlor.' },
-          { tekst: 'Natrium giver chlor en elektron', efter: 'Prøv det!', svar: 'Ja, men først når de er tæt på.' },
+          { tekst: 'Natrium giver chlor en elektron', efter: 'Prøv det!', svar: 'Ja. Den hopper over, når de er tæt på.' },
         ],
       },
       gør: 'Træk natrium hen til chlor.',

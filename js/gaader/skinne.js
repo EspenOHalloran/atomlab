@@ -1,7 +1,7 @@
 // Skinnen i Gåderne (G4b, docs/plan-gaader-3d.md, "Oversigten: Frontlinjen"): de byggede gåder står langs en svag,
 // glødende sti fra det mindste til det største, og én gåde er i fokus ad gangen. Man trækker, trykker på et lys eller
 // bruger "‹ mindre · større ›" (og piletasterne), og kameraet glider til næste gåde. Ingen fri drejning her.
-// Stien er en bue af en cirkel, så den kan lukkes til en ring, når der er mange gåder (LUKKES_VED). Lysene kommer fra
+// Stien er en bue af en cirkel, så den kan lukkes til en ring, når der er rigtig mange gåder (LUKKES_VED). Lysene kommer fra
 // js/gaader/lys.js, rækkefølgen fra påSkinnen() i js/data/gaader.js, og koden bruger ingen pladsnumre.
 // js/gaader.js henter filen med import() og laver teksten og knapperne under lyset (påFokus).
 //
@@ -21,7 +21,10 @@ import { lavLys, lampeFarve } from './lys.js';
 
 const R = 30; // stiens radius: en svag bue, så naboerne glider lidt bagud, og de fjerne er uden for billedet
 const SKRIDT = 0.27; // vinklen mellem to gåder på stien (radianer), ca. 8 enheder
-const LUKKES_VED = 8; // fra så mange gåder bliver stien en lukket ring
+// Fra så mange gåder bliver stien en lukket ring. Set med 8 rigtige gåder 22. december 2026: Med R = 30 stod naboerne uden for
+// billedet, lysene fra den modsatte side stod bittesmå midt i gåden i fokus, og "Større gåde" gik fra galakserne til atomkernen.
+// Derfor 12 (listen har 11 gåder). Skal stien lukkes en dag, skal radius følge antallet (mindst ca. 23 gåder med R = 30).
+const LUKKES_VED = 12;
 const SKALA = 0.62; // lysene er bygget til at stå stort bag et kort, på stien er de mindre (mindst, se lysSkala)
 const LYS_R = 3; // lysenes radius, som de er bygget i lys.js (ca.)
 const FOKUS = 0.22; // gåden i fokus er så meget større end naboerne

@@ -117,6 +117,11 @@
   - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
   - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
   - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
+- **26. Gåden "Hvor stopper det periodiske system?" (Tab A11 og telefon, ca. 6 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Man skyder to atomkerner sammen og laver nummer 118.*
+  - *Hvor:* Biblioteket → Gåderne → "Grundstof 119" (nummer to på skinnen, lige efter Antistof).
+  - *Gør:* Tryk "Skyd", til det lykkes, og se kæden til ende. Tag så de tre trin, og tryk "Byg nummer 118 i Værkstedet" til sidst. Kør også skinnen frem og tilbage hele vejen.
+  - *Se efter:* Siger han noget, når kernerne smelter sammen? Kan han bagefter fortælle, hvorfor nummer 118 falder fra hinanden, og at øen er et gæt? Når han at læse linjerne i kæden? Kan skiltene læses på telefonen? Hakker det, når kernerne smelter sammen?
+  - *Godt nok:* Han skyder igen af sig selv, siger "ingen ved det" om 119, og der er mindst 45 billeder/s på Tab A11.
 - **24. Kosmos' forside med det sorte hul (Tab A11 begge veje, telefonen og Iris Xe, ca. 5 min):** *Panelerne er væk på forsiden, og et sort hul drejer bag kortene.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos.
   - *Gør:* Tryk "Nulstil", hold fingrene på det sorte hul og drej i 20 s, og tryk "Kopiér". Lad så jeres søn vælge noget på et kort, og gå tilbage med "Kosmos" i toplinjen.
@@ -146,3 +151,15 @@
   - *Se efter:* Ser kanten af Mars jævn ud uden prikker, der blinker? Hakker det, når ringene kommer forbi? Er Saturns ringe tydelige bagfra? Bliver billedet på noget tidspunkt helt sort, når I drejer (det var en gammel fejl med Titan, som nu er rettet)?
   - *Spørg bagefter:* Hvor var Solen, da vi kom frem? Er 5 sekunder for lang tid?
   - *Godt nok:* Det føles som en film og ikke som ventetid, et tryk springer over, og der er mindst ca. 45 billeder/s.
+- **32. Lys og farver, laboratoriet (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 25 og 28):** *Nye rør med helium og neon, fyrværkeriets salte og "Sammenlign".*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Lad ham trække strontium, barium og kobber hen i flammen. Stil røret med neon frem, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå så "Sammenlign" til med helium og natrium.
+  - *Se efter:* Siger han wow, når raketten springer? Finder han selv saltene i scenen, eller leder han i panelet? Kan navnene ved de seks skåle læses på telefonen? Forstår han, hvilken af de to stregkoder der lyser nu?
+  - *Spørg bagefter:* Hvorfor er strontiums streger brede, når natriums er smal?
+  - *Godt nok:* Han kan sige, at farverne i fyrværkeri er grundstoffer, og der er mindst ca. 45 billeder/s med neon.
+- **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
+  - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
+  - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
+  - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
