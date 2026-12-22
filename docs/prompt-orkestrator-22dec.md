@@ -2,7 +2,7 @@
 
 *Skrevet af orkestratoren session_01VDmQuB2vHXDTnYtCtx9yr1 ved ca. 205.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-21dec-nat.md](prompt-orkestrator-21dec-nat.md). Orkestratoren bygger ikke selv.*
 
-Navngiv chatten "Orkestrator · 22. december". Læs [orkestrator-status.md](orkestrator-status.md) og [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-7. Et hook siger til ved 200.000 og 250.000 tokens (set virke). Bestil det første tjek med det samme (højst 50 minutter frem). `children: true` viser kun dine egne sessioner, så brug id'erne.
+Navngiv chatten "Orkestrator · 22. december". Læs [orkestrator-status.md](orkestrator-status.md) og [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-7. Et hook siger til ved 200.000 og 250.000 tokens (set virke). Bestil det første tjek med det samme (højst 50 minutter frem). **Bestil også de to sikkerhedstjek efter nulstillingen** ([prompt-orkestrator.md](prompt-orkestrator.md) afsnit 3). `children: true` viser kun dine egne sessioner, så brug id'erne.
 
 ## Status 22. december kl. 06.10 (dansk tid, UTC+1)
 - **Merget i nat:** A3b "Vesta" (#743). HED-fotoet mangler (Commons svarede 429), og ydelsen er ikke målt på et rigtigt grafikkort.
