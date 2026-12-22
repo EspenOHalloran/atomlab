@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): "Næste tur: … ›" til sidst i alle 26 ture** (valg 4 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), status prøve).
+- **Knappen:** Klodsen sætter den selv ind på "Det så du", altid stille og lige efter den fyldte vej. Den foreslår den tur, der bygger på denne, så den næste i samme verden, og så den næste i det hele taget.
+- **Flyttet:** I "Opskriften i dig", "Kopien", "Fejlen, der hjalp", "Rejsen i tid" og "Stå på månerne" var næste tur den fyldte. Nu er "Leg frit" fyldt. I "Under isen" var ingen fyldt, nu er "Flyv gennem fontænen" det.
+- **Ud:** "Tag turen igen" i "Under isen" og "Land med Huygens" (står som "▶ Tur" i toplinjen), så der højst er fire knapper.
+- **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
+- Koden: [forloeb-slut.md](../../kode/forloeb-slut.md).
+
 **Senest lavet (22. december 2026): Turlinjen, "Alle ture", "Overrask mig" og fund 10** (valg 2 og 3 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), status prøve). Valg 4 ("Næste tur") kom i sin egen PR samme dag.
 - **Turlinjen:** Én lyseblå knap under ringen med den næste tur i verdenen forrest. En ny bruger får "Start her: Dit første atom", og det gule "Start her" er væk.
 - **"Alle ture":** alle 26 efter verden, også bøgerne. "Din fremgang" ligger bag en fane samme sted.

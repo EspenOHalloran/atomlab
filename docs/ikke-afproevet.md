@@ -81,3 +81,9 @@
   - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
   - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
   - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.
+- **17. Færre gæt i tre ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):**
+  - *Hvor:* "Dit første atom" (Værkstedet), "Under isen" (Solsystemet › Saturn) og "Saturns ører" (Opdagelserne › Huygens' bog). Er turen taget før, så tryk "▶ Tur". Tag mindst to af dem.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting. Der er nu kun ét gæt i hver tur, i trin 3.
+  - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
+  - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
+  - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
