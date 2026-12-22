@@ -9,19 +9,12 @@
 - På tablet på højkant dækker portalen lidt af kortene ved siden af (pilene i Biblioteket og ikonerne i Kernerne). Det må den ikke.
 - Før merge: billeder af kortet på telefon (højkant og på langs), tablet og pc i `docs/skitser/`. Brugeren skal se billedet på telefon, før der merges.
 
-## Lavet på grenen (udkast, ikke testet, må ikke merges)
-- **Tre udkast** i `js/turekort.js`, valgt med `?udkast=1`, `2` eller `3`: Ruten, Plakaten og Portalen. Billeder: [pc](skitser/ture-kort-pc-22dec.jpg) og [tablet](skitser/ture-kort-tablet-22dec.jpg). Anbefalet: **Portalen**.
-- Ture er verden nr. 8 i `VERDENER` (sidst, efter Biblioteket, så den i ringen står mellem Biblioteket og Kernerne), med ikon i docken og baggrunden `ture` i `js/menubaggrund.js` (ruten fra atomet og ud, guld for tagne ture).
-- Turlinjen er skitse B. Ved Ture-kortet står "Alle 26 ture" og "Din fremgang" på de samme pladser, så rækken har samme højde.
-- Den næste tur på kortet er `næsteTur()` efter den, man sidst har taget (tidspunktet i `atomlabFremgang`), og "Dit første atom" for en ny bruger.
-- Værktøjer: `tests/vaerktoejer/menu-billeder.mjs` og `tur-billeder.mjs`.
+## Status 22. december 2026 (sessionen "Forløb · Ture-kortet (Portalen)")
+**Lavet på grenen `claude/ture-kortet`:** Portalen med navn, plads i alle størrelser, 26 billeder, rouletten, Start gennem portalen, turlinjen med "Alle 26 ture" og "Din fremgang", "↺ Nulstil …" (kun turene eller alt), baggrundens fyr, tests i `karrusel` og dokumentationen ([menu.md](kode/menu.md), [gemte-data.md](kode/gemte-data.md)). Billeder: [telefon](skitser/ture-portal-tlf-22dec.jpg), [telefon på langs](skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](skitser/ture-portal-tablet-pc-22dec.jpg).
 
-## Mangler
-1. Slet de to andre udkast og `?udkast`, og flyt stilen fra `STIL` til style.css.
-2. **"Overrask mig"** (knappen på kortet gør intet endnu): Et lys løber rundt på portalens 26 lys som en roulette, billederne skifter hurtigt, og det lander på turen. Fra de andre verdener snurrer ringen hen til Ture-kortet. Med `ROLIG` uden løb.
-3. **Knapperne "Alle 26 ture" og "Din fremgang"** er kun tegnet: kald `visTureDialog`.
-4. **26 billeder** i `billeder/ture/` (udkastet har 8, og "Dit første atom" mangler). Vælg det flotteste øjeblik i hver tur, ca. 30 KB, og hent kun det, der vises. Skriv i en `KILDER.md`, at de er taget i AtomLab.
-5. Klik på en knap i et kort til siden må kun dreje det frem (`preventDefault` stopper ikke knappernes egen lytter), og `sætMidt` skal også styre `tabindex` på kortets knapper.
-6. `læg()`: Ture-kortet må ikke gøre de andre kort højere. Telefon på højkant og på langs er ikke set endnu (på langs: dok, knap og stille tekster på én linje).
-7. Baggrundens fyr skal tegnes om, når en tur er taget. Stands animationerne, når kortet ikke er forrest, og ved `ROLIG`.
-8. **Nulstil** (punkt 3 i den første prompt), tests (`karrusel` tæller 7 verdener), menu.md, gemte-data.md, hjælpen og `/faerdig`. Arkivér begge prompter.
+**Valgt af sessionen, kan ændres af jer:** "Alt" i Nulstil sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
+
+**Mangler:**
+1. Jeres ja til billedet på telefonen (orkestratoren spørger).
+2. `node tests/koer-alle.mjs --ændret` grøn efter en merge af `main`.
+3. Status i `docs/lige-nu/forloeb.md` (det forrige "Senest lavet" til historikken), en linje i `docs/ikke-afproevet.md`, arkivér denne prompt og [prompt-turlinje-2.md](prompt-turlinje-2.md), PR og merge.
