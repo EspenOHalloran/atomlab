@@ -69,5 +69,5 @@
 - **14. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
   - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
   - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
-  - *Se efter:* Ligner bakkerne mere knudret is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Flimrer noget, når I drejer langsomt?
+  - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
   - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.

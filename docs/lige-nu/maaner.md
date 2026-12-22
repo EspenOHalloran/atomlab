@@ -10,7 +10,7 @@
 
 ## Senest lavet
 **22. december 2026: Detaljerne længere ud på Normal** (jeres go samme dag, [prompten](../arkiv/prompt-normal-afstand.md)). Status: **venter på jeres måling på Iris Xe** (Ikke afprøvet). Koster den over 1 ms, rulles den tilbage.
-- **Hvad:** Normal får den kantede støj fra Høj på bakkerne 20-1.000 m væk, så de har flader og knæk i stedet for at være glatte. Flisen længere ud blev prøvet og valgt fra (højst 0,9 % af billedet mod støjens 8 %).
+- **Hvad:** Normal får den kantede støj fra Høj på bakkerne 20-1.000 m væk, så de har flader og knæk i stedet for at være glatte. Flisen længere ud blev prøvet og valgt fra (højst 0,9 % af billedet mod støjens 8 %). Valgt af orkestratoren 22. december 2026, kan ændres af jer.
 - **Hvor det ses:** Europa, når man drejer væk fra Jupiter. Næsten intet på Enceladus, intet på Titan. Tablet og Høj er uændrede.
 - **Kontakten** "Detaljer længere ud" i måleren (`?maal`). Koden: [maaner-jorden.md](../kode/maaner-jorden.md), før og efter: [billedet](../skitser/normal-afstand-22dec.jpg).
 - Før det: Europas skygger (21.-22. december 2026, **godkendt af jer**), nu i [historikken](../arkiv/historik/maaner.md).
