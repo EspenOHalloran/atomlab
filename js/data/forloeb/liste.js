@@ -15,6 +15,7 @@ import { BAKKEN } from './kvante-bakken.js';
 import { TONER } from './kvante-toner.js';
 import { KNALDGAS_1 } from './knaldgas.js';
 import { LAND_MED_HUYGENS } from './land-med-huygens.js';
+import { STREGKODE } from './lys.js';
 import { MØDES } from './molekyler.js';
 import { OPSKRIFTEN } from './opskriften.js';
 import { ORDENE } from './ordene.js';
@@ -30,7 +31,7 @@ export const FORLØB = [
   FØRSTE_ATOM, STRIBER, TONER, BAKKEN, // Atomer
   MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, // Kemi
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
-  BATTERI_1, // Elektricitet
+  BATTERI_1, STREGKODE, // Elektricitet
   OVERBLIK, STÅ_PÅ_MÅNERNE, UNDER_ISEN, LAND_MED_HUYGENS, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, // Rummet
   DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, LIGE_HURTIGT, // Biblioteket
 ];

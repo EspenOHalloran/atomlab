@@ -122,3 +122,14 @@
   - *Gør:* Tryk "Skyd", til det lykkes, og se kæden til ende. Tag så de tre trin, og tryk "Byg nummer 118 i Værkstedet" til sidst. Kør også skinnen frem og tilbage hele vejen.
   - *Se efter:* Siger han noget, når kernerne smelter sammen? Kan han bagefter fortælle, hvorfor nummer 118 falder fra hinanden, og at øen er et gæt? Når han at læse linjerne i kæden? Kan skiltene læses på telefonen? Hakker det, når kernerne smelter sammen?
   - *Godt nok:* Han skyder igen af sig selv, siger "ingen ved det" om 119, og der er mindst 45 billeder/s på Tab A11.
+- **24. Kosmos' forside med det sorte hul (Tab A11 begge veje, telefonen og Iris Xe, ca. 5 min):** *Panelerne er væk på forsiden, og et sort hul drejer bag kortene.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos.
+  - *Gør:* Tryk "Nulstil", hold fingrene på det sorte hul og drej i 20 s, og tryk "Kopiér". Lad så jeres søn vælge noget på et kort, og gå tilbage med "Kosmos" i toplinjen.
+  - *Se efter:* Siger han wow, eller trykker han bare videre? Prøver han at trykke på selve hullet? Finder han tilbage til kortene? Er kortene lette at læse og ramme på telefonen?
+  - *Godt nok:* Kortene kommer med det samme, det føles glat at dreje (mindst ca. 45 billeder/s), og hullet er skarpt nok på tabletten. Hakker det, så skriv tallet, og så bruges et stillbillede på tabletten.
+- **25. Lys og farver, turen "Flammens stregkode" (Tab A11 på langs og Iris Xe, ca. 10 min, med jeres søn, uden hjælp):** *Ny del i Elektricitet. Salte farver en flamme, et prisme deler lyset, og hvert grundstof får sin egen stregkode.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og tag turen (tre trin).
+  - *Gør:* Lad ham selv trække saltene og flammen med fingeren. Når turen er slut, så vælg lampen, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Se også laboratoriet på en telefon på langs.
+  - *Se efter:* Siger han wow, når lampen tænder i mørket, og regnbuen folder sig ud? Rammer han skeerne og den gule ring med det samme? Overrasker den ene gule streg ham?
+  - *Spørg bagefter:* Hvordan kan man se på lyset, hvilket grundstof det kommer fra?
+  - *Godt nok:* Han kan svare med egne ord, og der er mindst ca. 45 billeder/s, mens I drejer. Testmaskinen har intet grafikkort, så tabletten er slet ikke målt. Hakker den, så send tallet.

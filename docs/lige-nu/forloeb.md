@@ -2,14 +2,14 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): Plads til atomet i Værkstedet** (fund 2 i [eftersynet](../eftersyn-ture-ux.md), status prøve):
-- **Det lille periodiske system** starter som én linje ("Opdaget: 0 af 118 · Vis") og folder sig ud ved det første grundstof. På telefonen og tablet på højkant bliver det én linje som før. Har man selv trykket på Vis eller Skjul, gælder det.
-- **Højre panel** er kun navnet og to linjer, til der er noget i kernen. Så kommer fanerne. Det foldes ikke.
-- **Scenen i et tomt værksted:** 440 → 613 px høj på tablet på langs og 412 → 585 på pc. Med det første grundstof er den som før, for så står tabellen fremme igen.
-- **Valgt af sessionen, kan ændres af jer:** Den anden linje er "1 proton er hydrogen, 6 er carbon, 79 er guld", for "antallet bestemmer …" står allerede ved protonerne.
-- [Før og efter](../skitser/vaerksted-plads-22dec.jpg) (øverst før, så efter, nederst med hydrogen). Prøven er nr. 22 i [Ikke afprøvet](../ikke-afproevet.md).
+**Senest lavet (22. december 2026): Kosmos' forside uden paneler** (fund 4 i [eftersynet](../eftersyn-ture-ux.md), status prøve):
+- **Kortene står alene,** og bag dem drejer det sorte hul, regnet med samme lysbøjning som i "Sort hul". Gassen tændes i løbet af 2,5 s. Vælger man et fænomen, er panelerne der som før, og valget af foldede paneler er urørt.
+- **Kortene:** knapperne er 44 px (før 32), prikken viser, hvad man ikke har set, og "1 af 14 set" og linket til Solsystemet er flyttet med over. På telefonen på langs står billedet til venstre og kortene til højre. Kun på en lille telefon (375×667) skal man rulle.
+- **Målt i testbrowseren (tablet på langs):** Kortene er fremme efter ca. 1,2 s som før. Et billede koster det samme som i "Sort hul" (ca. 165-180 ms mod 160-170 ms uden grafikkort). Den rigtige tablet er ikke målt.
+- **Valgt af sessionen, kan ændres af jer:** det sorte hul som billede, overskriften "Hvor vil du hen?", den lille tekst "Billedet: et sort hul", og at ⏸ ikke står på forsiden (mellemrum virker stadig).
+- [Før og efter](../skitser/kosmos-forside-22dec.jpg) (øverst før, så efter, nederst tablet på højkant og telefon på langs). Prøven er nr. 24 i [Ikke afprøvet](../ikke-afproevet.md).
 
-**Næste i eftersynet:** fund 4, Kosmos' forside uden paneler ([prompten](../prompt-kosmos-forside.md), Opus, høj, ny session).
+**Næste:** I køen er det "Færre gæt i turene", PR 3-7 ([planen](../plan-faerre-gaet.md), [koereplan.md](../koereplan.md) "Byg mest muligt", nr. 4), Opus, høj, ny session. Prompt: *"Spor Forløb: Byg PR 3 i docs/plan-faerre-gaet.md. Læs planen med Jeres svar, stilguiden B4 og B20 og docs/lige-nu/forloeb.md. Én PR."*
 
 **Næste:** I prøver de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)), før PR 3-7 bygges. Nr. 21 (fanen) afgør, om højre panel også skal starte foldet i andre dele. Rækkefølgen står i [køreplanen](../koereplan.md).
 

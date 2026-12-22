@@ -16,7 +16,7 @@
 // Elementerne i index.html har skærmens navn foran (fx kosmosListe og solsystemListe), så CSS og tests kan finde dem.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTil, ROLIG, TEST_HURTIG, piletaster, solsystemHimmel, erSolsystemHimmel, visRumstøv, rumstøvVist } from './scene3d.js';
+import { verden, sætVindue, centrerVindue, passerTil, ROLIG, TEST_HURTIG, piletaster, solsystemHimmel, erSolsystemHimmel, visRumstøv, rumstøvVist } from './scene3d.js';
 import { Effekter } from './effekter.js';
 import { lyd } from './lyd.js';
 import { citatHTML } from './data/citater.js';
@@ -60,9 +60,11 @@ export { åbnFænomen } from './gaa.js';
 // har ingen overskrift "Forsøg" over punkterne og intet rejseskilt.
 // forside: id'et på skærmens forside (Solsystemets overblik). Skærmen starter dér, medmindre et link eller et forløb
 // har valgt et fænomen, og titlen i toplinjen bliver en knap tilbage til den. Forsiden selv står ikke i vejen.
+// forsideAlene: Kosmos' forside har ingen paneler (eftersynets fund 4, 22. december 2026): Kortene står alene over et billede.
+// Klassen kun-forside skjuler panelerne, fanerne og "Kun grafik" (style.css), og valget i atomlabPaneler er urørt.
 // styrLukket: "Indstillinger" er foldet sammen fra start på alle skærme (Solsystemet, eftersynet 22. december 2026).
 // En gruppe kan have ture: [id'er], ture fra en anden klodes fænomen, der også står øverst hos den (Jupiter).
-export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = false }) {
+export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene = false, styrLukket = false }) {
   const $ = (navn) => document.getElementById(skærm + navn);
   const sektion = document.getElementById(skærm);
   const nøgler = NØGLER[skærm];
@@ -246,12 +248,18 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
     kameraTur = null;
     kørende?.stop?.();
     kørende = null;
+    verden.vindue = $('Vindue'); // (forsiden kan have valgt et andet hul, ctx.hul)
     bjælkeNøgle = null;
     effekter.opdater(1e6); // alle effekter bliver færdige med det samme
     ryd(gruppe);
     $('Overlag').innerHTML = '';
     $('Toplag').innerHTML = '';
     valgt = null;
+  }
+
+  function setTekst() {
+    const antal = LISTET.filter((x) => set.has(x.id)).length;
+    return antal < LISTET.length ? `${antal} af ${LISTET.length} set` : 'Alle set ★';
   }
 
   function vælg(id) {
@@ -261,6 +269,8 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
     tidsknap.hurtig(null);
     tidsknap.sæt('spil'); // et nyt fænomen starter altid med tiden i gang
     valgt = f;
+    if (forsideAlene) sektion.classList.toggle('kun-forside', f.id === forside);
+    centrerVindue(); // før fænomenet laves, så kameraets afstand passer til det nye hul
     set.add(f.id);
     try {
       localStorage.setItem(nøgler.valgt, f.id);
@@ -305,6 +315,10 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
       toplag: () => $('Toplag'),
       // Fænomenet vælger et andet fænomen på samme skærm (fx en vej videre fra et forløb)
       vælgFænomen: (id) => { if (valgt?.id !== id) vælg(id); },
+      // Den del af skærmen, 3D-billedet skal stå midt i, når det ikke er hele vinduet (forsiden: pladsen ved kortene)
+      hul: (element) => { verden.vindue = element; centrerVindue(); },
+      erSet: (id) => set.has(id),
+      setTekst: setTekst(), // "3 af 14 set"
       forrige: før?.id ?? null, // det fænomen, man kom fra (overblikket flyver ud fra det)
     });
     // Shaderne til alt i fænomenet, også det, der først vises senere (fx Supernovaens lag og resterne efter "Lad stjernen
@@ -335,8 +349,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
       const l = boks.getBoundingClientRect();
       boks.scrollTo({ left: boks.scrollLeft + (b.left - l.left) - (l.width - b.width) / 2, behavior: ROLIG ? 'auto' : 'smooth' });
     }
-    const antal = LISTET.filter((x) => set.has(x.id)).length;
-    $('Set').textContent = antal < LISTET.length ? `${antal} af ${LISTET.length} set` : 'Alle set ★';
+    $('Set').textContent = setTekst();
     $('Ikon').textContent = f.ikon;
     $('Navn').textContent = f.navn;
     $('Undertitel').textContent = f.undertitel;
