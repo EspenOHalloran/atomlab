@@ -168,10 +168,10 @@ const LYS = {
   // at den har svært ved at holde sammen (stille med "Reducer bevægelse")
   grundstof119() {
     const g = new THREE.Group();
-    const k = lavKugler({ protoner: 14, neutroner: 20, r: 0.62 });
+    const k = lavKugler({ protoner: 14, neutroner: 20, r: 0.52 });
     k.pak();
     k.tegn(0);
-    g.add(k.gruppe, glød(new THREE.Color(1.3, 0.5, 0.4), 5.4, 0.22));
+    g.add(k.gruppe, glød(new THREE.Color(1.3, 0.5, 0.4), 5, 0.18));
     return {
       gruppe: g,
       opdater(dt, tid) {

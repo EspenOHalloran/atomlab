@@ -11,7 +11,7 @@
 
 import * as THREE from 'three';
 import { verden } from '../scene3d.js';
-import { glød, skilt } from '../kosmos/faelles.js';
+import { glød, skilt as lavSkilt } from '../kosmos/faelles.js';
 import { lyd } from '../lyd.js';
 import { gådeMed, læsetid } from '../data/gaader.js';
 import { stabileKerner } from '../data/isotoper.js';
@@ -20,6 +20,8 @@ import { lavKugler, radiusFor } from './kerne.js';
 
 const HB = 6.6; // den halve bredde og højde af det, kameraet skal se (planet z = 0)
 const HH = 4.4;
+// På en smal skærm (telefon på højkant) er scenen lille, så skiltene er større i forhold til den
+const skilt = (tekst, farve, størrelse) => lavSkilt(tekst, farve, størrelse * (verden.hul.width < 520 ? 1.3 : 1));
 const blød = (f) => f * f * (3 - 2 * f);
 const andel = (t, fra, varighed) => Math.min(1, Math.max(0, (t - fra) / varighed));
 
@@ -115,10 +117,10 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
   // Skiltene
   const NV = T.navne;
   const sæt = (s, x, y) => { s.position.set(x, y, 2.2); s.visible = false; g.add(s); return s; };
-  const caSkilte = [sæt(skilt(NV.ca, '#ffffff', 0.72), 0, 0), sæt(skilt(NV.caP, '#ff9d94', 0.72), 0, 0)];
-  const cfSkilte = [sæt(skilt(NV.cf, '#ffffff', 0.72), MÅL_X, -2.25), sæt(skilt(NV.cfP, '#ff9d94', 0.72), MÅL_X, -2.8)];
-  const kerneSkilte = NV.kerner.map(([z, navn]) => sæt(skilt(`${z} ${navn}`, '#ffffff', 1), 0, -2.6));
-  const deltSkilt = sæt(skilt(NV.delt, '#ffffff', 0.9), 0, -2.6);
+  const caSkilte = [sæt(skilt(NV.ca, '#cdd8ee', 0.72), 0, 0), sæt(skilt(NV.caP, '#ff9d94', 0.72), 0, 0)];
+  const cfSkilte = [sæt(skilt(NV.cf, '#cdd8ee', 0.72), MÅL_X, -2.25), sæt(skilt(NV.cfP, '#ff9d94', 0.72), MÅL_X, -2.9)];
+  const kerneSkilte = NV.kerner.map(([z, navn]) => sæt(skilt(`${z} ${navn}`, '#cdd8ee', 1), 0, -2.6));
+  const deltSkilt = sæt(skilt(NV.delt, '#cdd8ee', 0.9), 0, -2.6);
   const alfaSkilt = sæt(skilt(NV.alfa, '#ffcf8a', 0.72), 0, 0);
   const neutronSkilt = sæt(skilt(NV.neutroner, '#b9cbf2', 0.72), 0, 0);
   // Kæden øverst: 118, 116, 114, 112 og "delt" kommer frem ét ad gangen og bliver stående
@@ -127,10 +129,10 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
   // Lyset: glimtet, bølgen og et skær om det, der flyver ud
   const glimt = glød(new THREE.Color(2.2, 1.8, 1.3), 7, 0);
   glimt.position.z = 1;
-  const bølge = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 72), new THREE.MeshBasicMaterial({
+  const bølge = new THREE.Mesh(new THREE.RingGeometry(0.965, 1, 72), new THREE.MeshBasicMaterial({
     color: new THREE.Color(1.4, 1.1, 0.7), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   }));
-  const skær = glød(new THREE.Color(1.4, 0.45, 0.3), 7.5, 0); // den store kerne lyser svagt, mens den er ustabil
+  const skær = glød(new THREE.Color(1.2, 0.35, 0.3), 10, 0); // den store kerne lyser svagt, mens den er ustabil
   skær.position.z = -2;
   const hale = [2, 3, 4, 5, 6, 7].map((c) => {
     const s = glød(c < 5 ? new THREE.Color(0.5, 0.75, 1.5) : new THREE.Color(1.5, 0.8, 0.3), c < 5 ? 1.1 : 1.9, 0);
@@ -179,8 +181,8 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
     udfald = null;
     før = 9;
     for (const q of caSkilte) q.visible = true;
-    caSkilte[0].position.set(START_X + 0.1, s.y - 1.4, 2.2);
-    caSkilte[1].position.set(START_X + 0.1, s.y - 1.95, 2.2);
+    caSkilte[0].position.set(START_X + 0.25, s.y - 1.45, 2.2);
+    caSkilte[1].position.set(START_X + 0.25, s.y - 2.1, 2.2);
   }
 
   // Forfra: begge kerner på plads
@@ -228,7 +230,7 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
   }
 
   function smelt() {
-    // De to kerner bliver til én. Den fortsætter med den fart, der er tilbage (48 af 297 dele), og kalcium-kuglerne pløjer sig ind
+    // De to kerner bliver til én. Den fortsætter med den fart, der er tilbage (48 af 297 dele), og calciumkuglerne pløjer sig ind
     const vx = (v[0].x * 48 + v[1].x * 249) / 297, vy = (v[0].y * 48 + v[1].y * 249) / 297;
     for (let i = 0; i < k.N; i++) {
       if (klump[i] !== 0) continue;
@@ -236,7 +238,8 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
       fart[i * 3] = v[0].x - vx;
       fart[i * 3 + 1] = v[0].y - vy;
     }
-    lyn((midt[0].x + midt[1].x) / 2, 0, 8);
+    // Glimtet er dér, hvor kernerne rører hinanden
+    lyn(midt[1].x + ((midt[0].x - midt[1].x) * radiusFor(249, R)) / RØR, midt[1].y + ((midt[0].y - midt[1].y) * radiusFor(249, R)) / RØR, 8);
     v[1].x = vx; v[1].y = vy;
     k.tæl();
     fase = 'smelter';
@@ -322,6 +325,7 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
     else if (fase === 'slut' && t > 0.6) forfra();
   }
 
+  const SLOW = { til: 0.45, fart: 0.3 }; // de første øjeblikke, kernerne smelter sammen, vises i slowmotion
   const DT = 1 / 40; // højst så lange skridt, så hurtige kerner ikke springer ind i hinanden
   function skridt(dt) {
     t += dt;
@@ -398,17 +402,23 @@ function lavSkud(gruppe, T, { linje, knapper, ROLIG }) {
 
   function opdater(dt, tid) {
     let rest = Math.min(dt, 0.1);
-    while (rest > 0) { const d = Math.min(DT, rest); skridt(d); rest -= d; }
+    while (rest > 0) {
+      const d = Math.min(DT, rest);
+      const langsom = fase === 'smelter' && t < SLOW.til && !ROLIG;
+      skridt(langsom ? d * SLOW.fart : d);
+      if (langsom) glimtTid -= d * (1 - SLOW.fart) * 0.7; // glimtet bliver også stående lidt længere
+      rest -= d;
+    }
     k.tegn(tid);
     // Lyset
     glimtTid += dt;
-    const f = Math.min(1, glimtTid / 0.6);
+    const f = Math.min(1, Math.max(0, glimtTid) / 0.6);
     glimt.material.opacity = (ROLIG ? 0.35 : 1) * (1 - f) ** 2;
     bølge.material.opacity = ROLIG || f >= 1 ? 0 : 0.7 * (1 - f);
     bølge.scale.setScalar(0.5 + glimt.scale.x * 0.55 * Math.sqrt(f));
     const ustabil = fase === 'smelter' || fase === 'kæde' || fase === 'deler';
     skær.position.set(midt[1].x, midt[1].y, -2);
-    skær.material.opacity += ((ustabil ? 0.3 : 0) - skær.material.opacity) * Math.min(1, dt * 4);
+    skær.material.opacity += ((ustabil ? 0.13 : 0) - skær.material.opacity) * Math.min(1, dt * 4);
     for (const h of hale) h.s.position.set(midt[h.c].x, midt[h.c].y, midt[h.c].z);
     // Skiltene følger den første alfapartikel og en neutron et stykke
     const a = midt[5 + Math.max(0, led - 1)];
@@ -508,10 +518,10 @@ function lavKort(gruppe, T, ROLIG) {
   ude.add(stiplet(op.punkter, { bredde: 2.4, streg: 0.06, mellem: 0.045, lys: op.lys }));
   const lille = (tekst, farve, størrelse, n, z) => tilføj(ude, tekst, farve, størrelse / ZOOM, kx(n), ky(z));
   KÆDE.forEach(([n, z], i) => lille(String(T.navne.kerner[i][0]), '#ff9d94', 0.72, n - 3.4, z));
-  lille(NV.øen, '#ffffff', 0.74, Ø.n, 118.4);
-  lille(NV.nr119, '#ffffff', 0.8, 172, 122);
+  lille(NV.øen, '#cdd8ee', 0.74, Ø.n, 118.4);
+  lille(NV.nr119, '#cdd8ee', 0.8, 172, 122);
   lille(NV.lavet, '#ff9d94', 0.66, 168.6, 97);
-  lille(NV.ø184, '#e8eeff', 0.66, 190.6, 100);
+  lille(NV.ø184, '#cdd8ee', 0.66, 190.6, 100);
   lille(`${NV.neutronAkse} ›`, '#aebfe0', 0.66, 181, 93);
   lille(NV.stabile, '#8fdcff', 0.72, 149, 101);
   const st = stempel('GÆT', 0.95);
@@ -588,7 +598,7 @@ function lavMaskine(gruppe, T, ROLIG) {
   const x9 = PLADE + 1.75;
   for (let i = 0; i <= 44; i++) { const a = (i / 44) * Math.PI * 2; kerne.push([x9 + Math.cos(a) * 1.02, y1 + Math.sin(a) * 1.02, 0]); }
   g.add(stiplet(kerne, { bredde: 2.6, streg: 0.2, mellem: 0.15 }));
-  for (const [tekst, farve, størrelse, x, y] of [[NV.cyklotron, '#bcd0f5', 0.8, C.x, C.y + RC + 0.62], [NV.plade, '#ffcf8a', 0.76, PLADE, y1 + 1.35], [NV.nr119, '#ffffff', 1, x9, y1]]) {
+  for (const [tekst, farve, størrelse, x, y] of [[NV.cyklotron, '#bcd0f5', 0.8, C.x, C.y + RC + 0.62], [NV.plade, '#ffcf8a', 0.76, PLADE, y1 + 1.35], [NV.nr119, '#cdd8ee', 1, x9, y1]]) {
     const s = skilt(tekst, farve, størrelse);
     s.position.set(x, y, 0.3);
     g.add(s);
