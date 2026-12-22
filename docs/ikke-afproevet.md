@@ -134,3 +134,9 @@
   - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
   - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
   - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
+  - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
+  - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
+  - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
