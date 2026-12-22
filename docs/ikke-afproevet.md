@@ -87,3 +87,7 @@
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
   - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+- **18. Den rigtige himmel (Tab A11 og pc, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Mars › Gale › "🧍 Stå på Mars".
+  - *Gør:* Vent 5 s i menuen, til Mælkevejen er tonet ind. Tryk "Nulstil", drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Stå så på Mars, sæt klokken til midnat, kig mod syd og op, og find Orion.
+  - *Godt nok:* Billeder/s er ikke lavere end før (nr. 11). Undertitlen i menuen er let at læse på telefonen. Mælkevejen er hverken for svag eller for kraftig, og I kan finde Orion fra Mars uden hjælp. Skriv, hvis den skal skrues op eller ned (det er ét tal).

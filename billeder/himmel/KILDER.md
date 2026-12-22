@@ -7,7 +7,7 @@
 
 **Krediteres:** NASA's Goddard Space Flight Center Scientific Visualization Studio, ESA/Gaia/DPAC og ESA (Hipparcos).
 
-**Kun ikke-kommerciel brug:** Stjernerne må ikke bruges til at tjene penge uden ESA's tilladelse (data.licences@esa.int). [ESA's arkivvilkår](https://www.cosmos.esa.int/web/esdc/terms-and-conditions) siger det samme om alle data i arkiverne, også Gaia, selv om Gaias egen dokumentation kun kræver kreditering. Mælkevejen er NASA's billede, tegnet af Gaias data.
+**Kun ikke-kommerciel brug:** Stjernerne ligger i deres egen fil (`js/data/stjerner.js`) og hører ikke under "Alle rettigheder forbeholdes" ([LICENSE](../../LICENSE)). Stjernerne må ikke bruges til at tjene penge uden ESA's tilladelse (data.licences@esa.int). [ESA's arkivvilkår](https://www.cosmos.esa.int/web/esdc/terms-and-conditions) siger det samme om alle data i arkiverne, også Gaia, selv om Gaias egen dokumentation kun kræver kreditering. Mælkevejen er NASA's billede, tegnet af Gaias data.
 
 **Ændret af os:** Enkelte stjerner er skåret ned, billedet er sløret lidt (mest, hvor himlen er svag), himlens bund er trukket fra, og farverne er dæmpet 45 %. Programmet viser Mælkevejen meget kraftigere, end øjet ser den.
 
