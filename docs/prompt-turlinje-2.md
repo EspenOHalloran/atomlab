@@ -1,19 +1,26 @@
-# Prompt: Turlinjen pænere, og "Nulstil" tydeligere
+# Prompt: Ture som eget kort i karrusellen, og "Nulstil"
 
-*Skrevet af orkestratoren 22. december 2026 efter jeres fund samme dag: "jeg synes ikke det her ser særligt elegant ud" (turlinjen) og "hvis man vælger alle ture og mine fremskridt, at man så kan nulstille fremskridt". **Venter på jeres valg (A, B eller C, og nulstil).** Spor Forløb, Opus høj, én PR. Ikke samtidig med en anden session i Forløb.*
+*Skrevet af orkestratoren 22. december 2026. **Jeres go samme dag.** Jeres ord: "jeg synes ikke det her ser særligt elegant ud" (turlinjen), "skal ture have sit eget menupunkt?", "altså eget menupunkt i karrusselen? Brug alle dine mad skills og lav noget fedt" og "hvis man vælger alle ture og mine fremskridt, at man så kan nulstille fremskridt". Spor Forløb, Opus **xhigh** (udseendet er opgaven), én PR.*
 
-## 1. Turlinjen
-Skitser: [turlinje-22dec.jpg](skitser/turlinje-22dec.jpg) (i dag, A og B, lavet med kun CSS i 1280×720).
-- **Problemet:** Den fyldte, lyseblå knap er 452 px bred med mest luft, den råber højere end ringen, den sidder tæt på docken og er ikke midt under den, og rækken har tre slags knapper.
-- **A (anbefalet):** Én kapsel af glas som docken, midt under den: en rund, lyseblå ▶, turens navn, en tynd streg og så "Overrask mig" og "Alle ture" som stille tekst.
-- **B:** En smal knap med lyseblå kant midt under docken, og de to stille under den. Bruger en linje mere i højden.
-- **C (jeres spørgsmål samme dag: "skal ture have sit eget menupunkt?", orkestratorens anbefaling, ikke tegnet endnu):** Ja, som et ikon i docken til højre for stregen ved Biblioteket, men ikke som et kort i ringen, for turene hører til i verdenerne. Ikonet åbner "Alle ture" med "Overrask mig" og "Din fremgang" samme sted. Under docken er der så kun én lille knap med den næste tur, i A's stil. Tegn først, og vis brugeren, før den bygges.
-- **Pas på:** De stille knapper må ikke flytte sig, når ringen drejes (fast bredde til navnet, den længste titel skal kunne være der). Højden på telefon på langs og tablet. Trykflader på mindst 44 px. "Overrask mig" har en animation (`snurrer`, `landet`), der skal passe til det nye. Kode: `js/turlinje.js`, `style.css` ("Turlinjen"), [menu.md](kode/menu.md).
+## 1. "Ture" får sit eget kort i ringen
+Et kort i ringen og et ikon i docken på linje med verdenerne. Det skal være det flotteste kort i menuen og give lyst til at tage på tur.
+- **Indhold:** Den næste tur stort og fristende (navn, verden, antal trin, "Start"), "Overrask mig" og vejen til "Alle ture" (26) og "Din fremgang". Kun få ting på kortet, resten i dialogen.
+- **Motivet er dit:** fx en lysende rute, der binder verdenerne sammen fra atomkernen til universet, hvor de ture, man har taget, lyser. "Overrask mig" snurrer i dag ringen: find ud af, hvad den gør nu, så den stadig er sjov.
+- **Pladsen:** Ringen går fra det mindste til det største, og Biblioteket står for sig selv efter stregen i docken. Ture er heller ikke en størrelse, så den hører til på den side af stregen. Sig det, hvis du finder noget bedre.
+- **En ny bruger** skal stadig lande godt og se "Dit første atom" som det første.
+- Turene bliver ved med at stå i deres egne dele. Kortet er en genvej, ikke en flytning.
 
-## 2. Nulstil
-Knappen "Nulstil al fremgang" findes allerede (`#fremgangNulstil`, `js/karrusel.js`), men den står svagt helt nederst i en lang liste under "Din fremgang", så den ses ikke. Den rører heller ikke ✓ i Gåderne og bøgernes gåder (`atomlabGaader`, `atomlabOpdagelserGaader`, `atomlabGaaderSkinne`).
-- **Forslag:** Knappen "↺ Nulstil …" står fast, så den ses uden at rulle, i begge faner. Et tryk giver to valg: "Kun turene" (turene bliver nye igen, stjerner og grundstoffer beholdes) og "Alt" (også Gåderne og bøgernes gåder). Begge spørger "Er du sikker?" først og siger præcis, hvad der slettes. Indstillinger (lyd, grafik, paneler) røres aldrig.
+## 2. Turlinjen under docken
+Problemet i dag: En 452 px bred, fyldt knap med mest luft, tæt på docken og ikke midt under den, og tre slags knapper ([skitser](skitser/turlinje-22dec.jpg): i dag, A og B). Nu, hvor turene har et kort, bør rækken næsten forsvinde: højst én lille, stille linje med den næste tur i verdenen forrest, i skitse A's stil (rund ▶ i glas), midt under docken. På Ture-kortet er den der ikke. Er menuen flottere helt uden den, så foreslå det.
+
+## 3. Nulstil
+"Nulstil al fremgang" findes (`#fremgangNulstil`, `js/karrusel.js`), men står svagt helt nederst i en lang liste, og den rører ikke ✓ i Gåderne og bøgernes gåder (`atomlabGaader`, `atomlabOpdagelserGaader`, `atomlabGaaderSkinne`).
+- "↺ Nulstil …" ses uden at rulle i begge faner. Den giver to valg: **Kun turene** (stjerner og grundstoffer beholdes) og **Alt** (også Gåderne og bøgernes gåder). Begge spørger først og siger præcis, hvad der slettes. Lyd, grafik og paneler røres aldrig. (Delingen i to er orkestratorens valg, kan ændres af jer.)
 - Ret [gemte-data.md](kode/gemte-data.md) og hjælpen i `index.html`.
 
-## Tests og afslutning
-`karrusel` og nye tjek: rækken er midt under docken og flytter sig ikke mellem verdenerne, kun turene nulstilles ved "Kun turene", og alt ved "Alt". Skærmbilleder i alle størrelser. Følg `/faerdig`, og arkivér denne prompt.
+## Sådan
+1. Læs [menu.md](kode/menu.md), [stilguide.md](stilguide.md), `js/karrusel.js`, `js/turlinje.js` og `js/skaerme.js` (`VERDENER`: tjek alle steder, der tæller verdener).
+2. Lav 2-3 rigtige udkast til kortet i browseren, vælg det bedste, og send orkestratoren billedernes sti og din begrundelse. **Vent på svar, før du bygger færdigt.**
+3. Pas på: telefon på langs og højkant, tablet, trykflader på 44 px, `ROLIG`, `LAV_KVALITET` og at intet hopper, når ringen drejes. Menuen må ikke blive langsommere.
+4. Skærmbilleder i alle størrelser. Tjek i `karrusel`: kortet findes og kan nås med swipe, piletaster og docken, Start åbner den rigtige tur, "Kun turene" sletter kun turene, og "Alt" sletter alt undtagen indstillinger.
+5. `/faerdig`, og arkivér denne prompt. Status "prøve".

@@ -38,6 +38,8 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 **Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](prompt-normal-afstand.md), Måner, høj, efter færre gæt PR 2 og før testenes tid. Måles på Iris Xe bagefter.
 
+**Ture som eget kort i karrusellen, og nulstil** (jeres go 22. december 2026: "Brug alle dine mad skills og lav noget fedt"): [prompt-turlinje-2.md](prompt-turlinje-2.md), Forløb, xhigh, på den første ledige plads.
+
 **Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (Forløb, høj) starter lige efter "Næste tur", for begge retter `js/forloeb.js`, og går foran P1 og P2. PR 2 (Gåderne, medium) tager den næste ledige plads. **Derefter stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
 
 ## Venter på et go
