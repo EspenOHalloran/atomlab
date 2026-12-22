@@ -64,6 +64,22 @@ export const ORDBOG = [
     former: ['bølgelængde', 'bølgelængden', 'bølgelængder', 'bølgelængderne'],
     tekst: 'Afstanden fra én bølgetop til den næste. Rødt lys har en bølgelængde på ca. 0,0007 mm. Elektroner har også en bølgelængde: I et kendt forsøg fra 1989 var den næsten 100.000 gange kortere end grønt lys.',
   },
+  // Lys og farver (turen "Flammens stregkode", 22. december 2026). Kilder: docs/fakta-strom-og-lys.md afsnit 7
+  {
+    id: 'prisme', ord: 'Prisme',
+    former: ['prisme', 'prismet', 'prismer', 'prismerne'],
+    tekst: 'Et stykke glas, der deler lys i farver. Glasset bøjer violet lys mest og rødt lys mindst, så farverne kommer ud ved siden af hinanden.',
+  },
+  {
+    id: 'spektrum', ord: 'Spektrum',
+    former: ['spektrum', 'spektret', 'spektrummet', 'spektre', 'spektrene', 'spektrummer'],
+    tekst: 'Lyset delt op i sine farver, ved siden af hinanden. Regnbuen er sollysets spektrum. Et grundstof, der lyser som gas, har kun nogle få smalle streger.',
+  },
+  {
+    id: 'spektrallinje', ord: 'Spektrallinje',
+    former: ['spektrallinje', 'spektrallinjen', 'spektrallinjer', 'spektrallinjerne'],
+    tekst: 'En smal streg med én farve i et spektrum. Hvert grundstof har sine egne spektrallinjer, som en stregkode, så man kan se på lyset, hvilke grundstoffer det kommer fra.',
+  },
   {
     id: 'neutrino', ord: 'Neutrino',
     former: ['neutrino', 'neutrinoen', 'neutrinoer', 'neutrinoerne'],

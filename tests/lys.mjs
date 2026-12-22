@@ -1,0 +1,145 @@
+// Lys og farver (#lys, docs/plan-lys.md): teksterne og ordene, linjerne mod NIST, turen "Flammens stregkode" (trin 1-3) med
+// træk med musen og med en finger, et træk uden for tingene, der drejer kameraet, regnbuen, tavlen, laboratoriet, og at et
+// skærmskift midt i et træk rydder op.
+import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
+import { STREGKODE } from '../js/data/forloeb/lys.js';
+import { FORLØB } from '../js/data/forloeb/liste.js';
+import { STREGKODER, SALTE, PANEL, påSkala } from '../js/data/lys.js';
+import { ORDBOG } from '../js/data/ordbog.js';
+let ok = 0, dårlig = 0;
+const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
+
+// ---------- Data (Node) ----------
+const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
+const ider = new Set(ORDBOG.map((o) => o.id));
+const forkerte = STREGKODE.trin.filter((t) => antalOrd(t.så) > 24 || (t.ord ?? []).length > 2 || (t.ord ?? []).some((id) => !ider.has(id)) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)) || t.gæt?.valg.some((v) => !v.svar));
+tjek('turen: 3 trin, ét gæt med svar, højst to fagord pr. trin (i Ordbogen), og "Hvorfor …?" er højst tre sætninger', STREGKODE.trin.length === 3 && FORLØB.includes(STREGKODE) && !forkerte.length, forkerte.map((t) => t.id).join());
+// NIST ASD, luft (docs/fakta-strom-og-lys.md afsnit 7). Natrium og kalium er midten af to linjer
+const NIST = { natrium: [(588.995 + 589.592) / 2], lithium: [670.78, 610.36], kalium: [(766.49 + 769.896) / 2, (404.414 + 404.721) / 2], hydrogen: [656.28, 486.14, 434.05, 410.17] };
+const linjefejl = Object.entries(NIST).filter(([id, l]) => STREGKODER[id].linjer.length !== l.length || l.some((nm, i) => Math.abs(STREGKODER[id].linjer[i][0] - nm) > 0.3));
+tjek('stregkoderne passer med NIST (inden for 0,3 nm), og panelet siger det rigtige antal streger',
+  !linjefejl.length && Object.keys(NIST).every((id) => PANEL[id].tal[1].startsWith(`${NIST[id].length} `)) && påSkala(380) === 0 && påSkala(780) === 1, JSON.stringify(linjefejl));
+
+// ---------- I browseren ----------
+const b = await chromium.launch({ args: ARGS });
+const fejl = [];
+async function åbn(valg) {
+  const side = await (await b.newContext({ deviceScaleFactor: 1, ...valg })).newPage();
+  side.setDefaultTimeout(12000);
+  side.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  side.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
+  await side.goto(`${ADRESSE}/?test&forloebstart#lys`);
+  await side.waitForFunction(() => atomlabTest.lys?.forløb.kører() === 'stregkode', null, { timeout: 20000, polling: 100 });
+  return side;
+}
+const vent = (side, f, x) => side.waitForFunction(f, x, { timeout: 15000, polling: 100 }).then(() => true, () => false);
+const spol = (side, sek) => side.evaluate((s) => atomlabTest.lys.spol(s), sek);
+const fase = (side, f) => vent(side, (x) => atomlabTest.lys.forløb.fase() === x, f);
+// Kameraet skal stå stille, før pladser på skærmen læses
+const stille = async (side) => { await side.evaluate(async () => { window.scene3d ??= await import('/js/scene3d.js'); }); await vent(side, () => !window.scene3d.fokusKører()); };
+// (Kameraet driver ca. 0,002 rad det første sekund, fordi menuens drejning klinger af. Et træk på 100 px drejer over 0,2.)
+const vinkel = (side) => side.evaluate(() => window.scene3d.verden.styring.getAzimuthalAngle());
+const pladser = (side, id, slags) => side.evaluate(([i, s]) => [atomlabTest.lys.plads(i), atomlabTest.lys.mål(s)], [id, slags]);
+
+// Pc med musen
+let p = await åbn({ viewport: { width: 1280, height: 800 } });
+await stille(p);
+const før = await vinkel(p);
+let [fra, til] = await pladser(p, 'lithium', 'salt');
+await p.mouse.move(fra.x, fra.y);
+await p.mouse.down();
+await p.mouse.move(fra.x + 40, fra.y - 30, { steps: 3 });
+const undervejs = await p.evaluate(() => atomlabTest.lys.trækker());
+await p.mouse.move(til.x, til.y, { steps: 6 });
+await p.mouse.up();
+await spol(p, 2);
+const efter = await p.evaluate(() => atomlabTest.lys.bord());
+tjek('trin 1, musen: lithium trækkes hen i flammen, falder på plads, og kameraet drejer ikke med',
+  undervejs === 'lithium' && efter.iFlammen === 'lithium' && Math.abs((await vinkel(p)) - før) < 0.01, JSON.stringify({ undervejs, iFlammen: efter.iFlammen, før, nu: await vinkel(p) }));
+// Et slip midtvejs: skeen glider hjem, og der kommer et vink
+[fra, til] = await pladser(p, 'kalium', 'salt');
+await p.mouse.move(fra.x, fra.y);
+await p.mouse.down();
+await p.mouse.move(fra.x + 120, fra.y - 20, { steps: 4 });
+await p.mouse.up();
+await spol(p, 2);
+const sluppet = await p.evaluate(() => ({ salt: atomlabTest.lys.bord().salt, trækker: atomlabTest.lys.trækker(), vink: document.querySelector('#lys .forløb-linje').textContent.includes('helt hen i flammen') }));
+tjek('slippes saltet ved siden af flammen, glider det hjem, og linjen giver et vink', sluppet.salt === 'lithium' && !sluppet.trækker && sluppet.vink, JSON.stringify(sluppet));
+// Et kort tryk gør det samme som et træk, og et træk ved siden af tingene drejer kameraet
+[fra] = await pladser(p, 'kalium', 'salt');
+await p.mouse.click(fra.x, fra.y);
+await spol(p, 2);
+const tryk = await p.evaluate(() => atomlabTest.lys.bord().iFlammen);
+const v0 = await vinkel(p);
+await p.mouse.move(1000, 420);
+await p.mouse.down();
+await p.mouse.move(1120, 420, { steps: 5 });
+await p.mouse.up();
+const drejet = await vent(p, (x) => Math.abs(window.scene3d.verden.styring.getAzimuthalAngle() - x) > 0.02, v0);
+tjek('et tryk på kalium lægger det i flammen, og et træk ved siden af tingene drejer kameraet', tryk === 'kalium' && drejet, JSON.stringify({ tryk, drejet }));
+await p.click('#lys .forløb-linje button:text-is("Natrium")');
+await spol(p, 2);
+tjek('tre salte i flammen giver "Så" i trin 1', await fase(p, 'så') && (await p.evaluate(() => atomlabTest.lys.prøvet().length)) === SALTE.length);
+
+// Trin 2: regnbuen først, så natriums ene streg
+await p.click('#lys .fl-næste');
+await vent(p, () => atomlabTest.lys.trin() === 'prisme');
+const mørke = await p.evaluate(() => { const x = atomlabTest.lys.bord(); atomlabTest.lys.spol(6); const y = atomlabTest.lys.bord(); return { start: x.front, vist: y.vist, væg: y.væg, flader: y.flader, koder: atomlabTest.lys.koder().length }; });
+await stille(p);
+[fra, til] = await pladser(p, 'flamme', 'kilde');
+await p.mouse.move(fra.x, fra.y);
+await p.mouse.down();
+await p.mouse.move((fra.x + til.x) / 2, (fra.y + til.y) / 2, { steps: 4 });
+await p.mouse.move(til.x, til.y, { steps: 4 });
+await p.mouse.up();
+await spol(p, 4);
+const streg = await p.evaluate(() => ({ bord: atomlabTest.lys.bord(), koder: atomlabTest.lys.koder(), tavle: document.querySelectorAll('#lysTavle [data-kode="natrium"] i').length }));
+tjek('trin 2: lampen folder hele regnbuen ud, og flammen trukket hen foran sprækken giver natriums ene streg på tavlen og "Så"',
+  mørke.start < 0.9 && mørke.vist === 'lampe' && mørke.væg > 0.9 && mørke.flader > 30 && !mørke.koder && streg.bord.vist === 'natrium' && streg.koder.join() === 'natrium' && streg.tavle === 1 && await fase(p, 'så'), JSON.stringify({ mørke, streg: { ...streg, bord: streg.bord.vist } }));
+
+// Trin 3: "Næste ›" før handlingen viser det hele, og tavlen får tre stregkoder
+await p.click('#lys .fl-næste');
+await vent(p, () => atomlabTest.lys.trin() === 'koder');
+await p.click('#lys .forløb-linje button:text-is("Lithium")');
+await spol(p, 4);
+await p.click('#lys .forløb-linje button:text-is("Rør med hydrogen")');
+await spol(p, 4);
+const koder = await p.evaluate(() => [...document.querySelectorAll('#lysTavle .lys-kode')].map((k) => `${k.dataset.kode} ${k.querySelectorAll('i').length}`));
+tjek('trin 3: natrium, lithium og hydrogen står på tavlen med 1, 2 og 4 streger, og trinet er i "Så"', koder.join() === 'natrium 1,lithium 2,hydrogen 4' && await fase(p, 'så'), koder.join());
+await p.click('#lys .fl-næste');
+const slut = await fase(p, 'slut');
+const kort = await læsSlutKort(p, 'lys');
+await p.click('#lys .tur-slut .fl-vej.primær');
+tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med stregkoderne" giver laboratoriet med tavlen',
+  slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3
+  && await vent(p, () => !atomlabTest.lys.forløb.kører() && !document.getElementById('lysTavle').hidden && document.querySelector('#lys .venstre-panel').offsetWidth > 0), JSON.stringify(kort));
+await p.context().close();
+
+// Tablet med en finger: et træk, og et skærmskift midt i et træk
+p = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
+await stille(p);
+const cdp = await p.context().newCDPSession(p);
+const finger = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+const v1 = await vinkel(p);
+[fra, til] = await pladser(p, 'natrium', 'salt');
+await finger('touchStart', fra.x, fra.y);
+for (const k of [0.25, 0.5, 0.75, 1]) await finger('touchMove', fra.x + (til.x - fra.x) * k, fra.y + (til.y - fra.y) * k);
+await finger('touchEnd');
+await spol(p, 2);
+const medFinger = await p.evaluate(() => atomlabTest.lys.bord().iFlammen);
+tjek('tablet, en finger: natrium trækkes hen i flammen, og kameraet drejer ikke med', medFinger === 'natrium' && Math.abs((await vinkel(p)) - v1) < 0.01, JSON.stringify({ medFinger, v1, nu: await vinkel(p) }));
+[fra] = await pladser(p, 'kalium', 'salt');
+await finger('touchStart', fra.x, fra.y);
+await finger('touchMove', fra.x + 60, fra.y - 40);
+const midt = await p.evaluate(() => ({ id: atomlabTest.lys.trækker(), styring: window.scene3d.verden.styring.enabled }));
+await p.evaluate(() => { location.hash = '#'; });
+await vent(p, () => atomlabTest.aktiv() === 'menu');
+const ryddet = await p.evaluate(() => { const l = atomlabTest.lys; return { trækker: l.trækker(), styring: window.scene3d.verden.styring.enabled, trin: l.trin(), kører: l.forløb.kører(), synlig: l.synlig(), opdateres: l.opdateres(), linjer: document.querySelectorAll('.forløb-linje').length }; });
+await finger('touchEnd');
+tjek('et skærmskift midt i et træk slipper tingen, slår styringen til igen og rydder turen og bordet op',
+  midt.id === 'kalium' && !midt.styring && !ryddet.trækker && ryddet.styring && !ryddet.trin && !ryddet.kører && !ryddet.synlig && !ryddet.opdateres && !ryddet.linjer, JSON.stringify({ midt, ryddet }));
+
+tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
+await b.close();
+console.log(`\n${ok} OK, ${dårlig} fejl`);
+process.exit(dårlig ? 1 : 0);

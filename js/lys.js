@@ -385,8 +385,9 @@ const DEL = {
       visMig: () => SALTE.filter((id) => !prøvet.has(id)).forEach((id, i) => vent(i * 1700, () => vælgSalt(id))),
     },
     prisme: {
-      // Lampen står foran sprækken, og dens regnbue folder sig ud. Flammen venter med natrium i.
-      start: () => trinStart('prisme', () => { koder = []; bord.opstil({ salt: 'natrium', kilde: 'lampe' }); }),
+      // Rummet bliver mørkt, mens kameraet flytter sig. Så tændes lampen, og dens regnbue folder sig ud (wow-øjeblikket).
+      // Flammen venter med natrium i.
+      start: () => trinStart('prisme', () => { koder = []; bord.opstil({ salt: 'natrium', kilde: 'lampe', vent: 1.3 }); }),
       knapper: [{ id: 'flamme', tekst: 'Den gule flamme', gør: () => vælgKilde('flamme'), valgt: () => bord.plads() === 'flamme' }],
       færdig: () => bord.lyset() === 'natrium' && bord.fremme(),
       visMig: () => { bord.holdSalt('natrium'); vælgKilde('flamme'); },

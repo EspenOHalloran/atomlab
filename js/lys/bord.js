@@ -6,7 +6,7 @@
 // Navnene i shaderne er kun ASCII (CLAUDE.md).
 
 import * as THREE from 'three';
-import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { LAV_KVALITET, ROLIG, verden } from '../scene3d.js';
 import { lavFlamme } from '../flamme.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
@@ -34,6 +34,9 @@ const PARKERING = {
 const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vector3(-6.0, 0, 3.6), kalium: new THREE.Vector3(-4.8, 0, 3.5) };
 const FLAMME_Y = 1.2; // brænderens top
 const FRONT_TID = ROLIG ? 0.01 : 0.9; // sekunder fra prismet til væggen (lyset er bremset, "Ærligt talt")
+const REGNBUE_TID = ROLIG ? 0.01 : 1.8; // … lampens regnbue er længere om det, så man når at se den folde sig ud
+const TÆND = 0.35; // lampen og røret lyser op, før lyset løber ud af prismet (fronten starter så langt under 0)
+const STØV = LAV_KVALITET ? 110 : 240; // støvkorn, der lyser op, hvor viften rammer dem
 
 // Farverne fra lysFarve er valgt til skærmen (sRGB). Her regnes lyset lineært, så de laves om, ellers bliver de blege.
 const lineær = (c) => c.map((x) => Math.min(1, x) ** 2.5);
@@ -43,8 +46,7 @@ export const VÆG = UD.clone().addScaledVector(TIL, AFSTAND); // væggens midte
 export const vægPunkt = (nm, y = LYS_Y) => VÆG.clone().addScaledVector(LANGS, (påSkala(nm) * 2 - 1) * HALV_SKALA).setY(y);
 
 // Spektret som farve på et sted på skalaen (u 0-1): lampens regnbue fra en tekstur og de skarpe streger med en blød glød.
-// b er stregens halve
-// bredde: På væggen er den mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
+// b er stregens halve bredde: På væggen er den mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
 const SPEKTRUM = /* glsl */ `
   uniform sampler2D uRegnbue;
   uniform float uHel;
@@ -146,6 +148,7 @@ export function lavLysbord() {
     uLinjer: { value: Array.from({ length: LINJER }, () => new THREE.Vector2(-1, 0)) },
     uFarver: { value: Array.from({ length: LINJER }, () => new THREE.Vector3()) },
     uFront: { value: 0 }, uVaeg: { value: 0 }, uTid: { value: 0 }, uFarve: { value: new THREE.Vector3(1, 1, 1) },
+    uH: { value: 400 }, // det halve af billedets højde i pixel (til støvkornenes størrelse)
   };
   const lysMat = (vertexShader, fragmentShader) => new THREE.ShaderMaterial({
     uniforms: fælles, vertexShader, fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
@@ -198,6 +201,7 @@ export function lavLysbord() {
     varying vec3 vFarve;
     varying vec2 vST;
     varying vec3 vP;
+    varying float vSkraa;
     ${PLADS}
     void main() {
       vFarve = aFarve;
@@ -205,8 +209,13 @@ export function lavLysbord() {
       vec3 p = plads(aU, aST.x);
       p.y += aST.y * mix(${HØJ_IND.toFixed(2)}, ${HØJ_UD.toFixed(2)}, aST.x);
       vP = p;
+      // Flader, man ser næsten fra kanten, ligger tæt oven i hinanden på skærmen. De tones ned, så viften ikke bliver hvid på midten
+      vec3 langs = plads(aU, 1.0) - plads(aU, 0.0);
+      vec3 ud = normalize(vec3(langs.z, 0.0, -langs.x));
+      vSkraa = abs(dot(ud, normalize(cameraPosition - p)));
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
     }`, `
+    varying float vSkraa;
     varying vec3 vFarve;
     varying vec2 vST;
     varying vec3 vP;
@@ -218,12 +227,58 @@ export function lavLysbord() {
       float hojde = 1.0 - smoothstep(0.55, 1.0, abs(vST.y));
       // Støv i luften: lyset ses kun, fordi det rammer noget
       float stov = 0.86 + 0.14 * sin(vP.x * 2.1 + vP.y * 3.0 + uTid * 0.35) * sin(vP.z * 1.7 - vP.y * 2.2 + uTid * 0.22);
-      gl_FragColor = vec4(vFarve * front * hojde * stov * mix(1.0, 0.55, s), 1.0);
+      gl_FragColor = vec4(vFarve * front * hojde * stov * mix(0.22, 1.7, vSkraa) * mix(1.0, 0.14, smoothstep(0.35, 0.95, s)), 1.0);
       ${SLUT}
     }`));
   vifte.frustumCulled = false;
   vifte.renderOrder = 4;
   gruppe.add(vifte);
+
+  // Støvkorn i viften: De svæver langsomt og får farven dér, hvor de er. position: plads på skalaen, afstanden og højden (0-1)
+  const støvPlads = new Float32Array(STØV * 3);
+  const støvTal = new Float32Array(STØV * 2);
+  for (let i = 0; i < STØV; i++) {
+    støvPlads.set([Math.random(), 0.08 + 0.88 * Math.random(), Math.random()], i * 3);
+    støvTal.set([Math.random(), Math.random()], i * 2);
+  }
+  const støvGeo = new THREE.BufferGeometry();
+  støvGeo.setAttribute('position', new THREE.BufferAttribute(støvPlads, 3));
+  støvGeo.setAttribute('aTal', new THREE.BufferAttribute(støvTal, 2));
+  const støv = new THREE.Points(støvGeo, lysMat(`
+    attribute vec2 aTal;
+    varying vec3 vFarve;
+    uniform sampler2D uRegnbue;
+    uniform float uHel, uFront, uTid, uH;
+    uniform vec2 uLinjer[${LINJER}];
+    uniform vec3 uFarver[${LINJER}];
+    ${PLADS}
+    void main() {
+      float u = position.x;
+      vec3 c;
+      if (uHel > 0.0) c = texture2D(uRegnbue, vec2(u, 0.5)).rgb;
+      else {
+        int i = int(aTal.x * ${LINJER}.0);
+        c = uFarver[i] * uLinjer[i].y * step(0.0, uLinjer[i].x);
+        u = uLinjer[i].x + (u - 0.5) * 0.008;
+      }
+      float s = position.y + 0.03 * sin(uTid * 0.13 + aTal.y * 40.0);
+      vec3 p = plads(u, s);
+      p.y += (position.z * 1.7 - 0.85) * mix(${HØJ_IND.toFixed(2)}, ${HØJ_UD.toFixed(2)}, s) + 0.09 * sin(uTid * 0.21 + aTal.x * 50.0);
+      float front = 1.0 - smoothstep(uFront * 1.15 - 0.15, uFront * 1.15, s);
+      vFarve = c * front * (0.45 + 0.55 * sin(uTid * (0.5 + aTal.y) + aTal.x * 30.0)) * 2.2;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = max(1.5, (0.018 + 0.03 * aTal.y * aTal.y) * projectionMatrix[1][1] * uH / -mv.z);
+    }`, `
+    varying vec3 vFarve;
+    void main() {
+      float d = length(gl_PointCoord - 0.5) * 2.0;
+      gl_FragColor = vec4(max(vFarve, 0.0) * (1.0 - smoothstep(0.3, 1.0, d)), 1.0);
+      ${SLUT}
+    }`));
+  støv.frustumCulled = false;
+  støv.renderOrder = 5;
+  gruppe.add(støv);
 
   // Skæret på bordet under viften (samme spektrum, svagt), så farverne også ligger på bordet
   const skærGeo = new THREE.PlaneGeometry(1, 1, 24, 1);
@@ -298,9 +353,13 @@ export function lavLysbord() {
   kolbe.renderOrder = 3;
   const trådMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   net(new THREE.TorusGeometry(0.13, 0.022, 8, 24, Math.PI), trådMat, l, 0, LYS_Y - 0.02, 0, false);
-  const lampeGlød = glød(0xffe6bd, 3.6, 0);
-  lampeGlød.position.y = LYS_Y;
-  l.add(lampeGlød);
+  // To glød oven i hinanden: en lille og en stor, svag. (Én stor alene får en kant, man kan se.)
+  const lampeGlød = glød(0xffe6bd, 1.9, 0);
+  const lampeSkær = glød(0xffd9a0, 4.6, 0);
+  for (const x of [lampeGlød, lampeSkær]) {
+    x.position.y = LYS_Y;
+    l.add(x);
+  }
   // Røret med hydrogen
   const r = kilder.roer.gruppe;
   net(new THREE.BoxGeometry(0.8, 0.2, 0.8), mørk, r, 0, 0.1, 0);
@@ -360,6 +419,7 @@ export function lavLysbord() {
   let plads = null; // kilden, der hører til foran sprækken
   let vist = null; // det lys, der går gennem prismet nu ('lampe', et grundstof eller null)
   let front = 0;
+  let ventLys = 0; // sekunder, til lyset tændes (så kameraet når frem først)
   let vægNu = 0;
   let visRing = false;
   let tid = 0;
@@ -372,7 +432,7 @@ export function lavLysbord() {
   // Skriver et nyt spektrum i shaderne og viften
   function sætSpektrum(id) {
     vist = id;
-    front = 0;
+    front = id === 'lampe' || id === 'hydrogen' ? -TÆND : 0;
     vægNu = 0;
     const linjer = STREGKODER[id]?.linjer ?? [];
     fælles.uHel.value = id === 'lampe' ? 0.8 : 0;
@@ -424,24 +484,27 @@ export function lavLysbord() {
     flamme.opdater(dt, kamera);
 
     // Lyset: slukker, når kilden skifter, og løber så fra prismet til væggen
-    const mål = lysetNu();
+    ventLys = Math.max(0, ventLys - dt);
+    const mål = ventLys > 0 ? null : lysetNu();
     if (mål !== vist) {
       front -= dt * 6;
       vægNu = Math.min(vægNu, Math.max(0, front));
       if (front <= 0) sætSpektrum(mål);
     } else if (vist) {
-      front = Math.min(1, front + dt / FRONT_TID);
+      front = Math.min(1, front + dt / (front < 0 ? 1 : vist === 'lampe' ? REGNBUE_TID : FRONT_TID));
       if (front >= 1) vægNu += (1 - vægNu) * (1 - Math.exp(-dt * 5));
     }
     fælles.uFront.value = Math.max(0, front);
     fælles.uVaeg.value = vægNu;
     if (!ROLIG) fælles.uTid.value = tid;
+    fælles.uH.value = verden.renderer.domElement.height / 2;
 
     // Lampen og røret lyser kun foran sprækken
-    const lampeOn = vist === 'lampe' ? Math.min(1, front * 3) : 0;
+    const lampeOn = vist === 'lampe' ? THREE.MathUtils.clamp((front + TÆND) * 4, 0, 1) : 0;
     trådMat.color.setRGB(6 * lampeOn, 4.6 * lampeOn, 2.8 * lampeOn);
-    lampeGlød.material.opacity = 0.32 * lampeOn;
-    const rørOn = (vist === 'hydrogen' ? Math.min(1, front * 3) : 0) * (ROLIG ? 1 : 0.95 + 0.05 * Math.sin(tid * 31));
+    lampeGlød.material.opacity = 0.3 * lampeOn;
+    lampeSkær.material.opacity = 0.07 * lampeOn;
+    const rørOn = (vist === 'hydrogen' ? THREE.MathUtils.clamp((front + TÆND) * 4, 0, 1) : 0) * (ROLIG ? 1 : 0.95 + 0.05 * Math.sin(tid * 31));
     gasMat.color.setRGB(2.6 * rørOn, 0.95 * rørOn, 1.7 * rørOn);
     rørGlød.material.opacity = 0.55 * rørOn;
     const f = vist ? lineær(FARVE[vist]) : null;
@@ -459,7 +522,7 @@ export function lavLysbord() {
     vægLys.intensity = 4.5 * vægNu * (vist === 'lampe' ? 1 : 0.7);
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
-    lampeOver.opdater(dt, vist ? 0.92 : 0.35);
+    lampeOver.opdater(dt, vist || ventLys > 0 ? 0.92 : 0.35);
     lampeOver.lys.shadow.needsUpdate = true; // (skeer og kilder flytter sig, og bordet er lille)
   }
   let flammeSalt = null;
@@ -471,7 +534,9 @@ export function lavLysbord() {
     skeer,
     opdater,
     // Stiller scenen op uden at glide (ved start af et trin)
-    opstil({ salt: s = null, kilde = null } = {}) {
+    // vent: sekunder i mørke, før lyset tændes
+    opstil({ salt: s = null, kilde = null, vent = 0 } = {}) {
+      ventLys = ROLIG ? 0 : vent;
       salt = s;
       plads = kilde;
       for (const x of Object.values(kilder)) {
@@ -486,11 +551,12 @@ export function lavLysbord() {
         x.gruppe.quaternion.copy(HVILE);
       }
       flamme.sæt({ lys: 1, sod: 0 });
-      if (lysetNu() !== vist) sætSpektrum(null);
+      if (ventLys > 0 || lysetNu() !== vist) sætSpektrum(null);
     },
     holdSalt(id) { salt = id; },
     stil(id) {
       plads = id;
+      ventLys = 0;
       for (const x of Object.values(kilder)) x.mål.copy(x.id === id ? KILDE : PARKERING[x.id]);
     },
     ring(til) { visRing = til; },

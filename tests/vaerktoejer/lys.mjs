@@ -30,9 +30,9 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
       if (n > 1) document.querySelectorAll('#lys .fl-prik')[n - 1].click();
     }, s.trin);
   }
-  await p.waitForTimeout(1500);
+  await p.waitForTimeout(1000);
   await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
-  await p.waitForTimeout(3500);
+  await p.waitForTimeout(1800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
   console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
 }
