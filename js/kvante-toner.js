@@ -80,8 +80,8 @@ const TUR_SKILT = {
 const LILLE_STRENG = 0.42; // strengens størrelse over skyen i trinet "Elektronens trin"
 const STOR = '50-100 mio. gange større'; // atomet i trinet "Elektronens trin" (målt på telefon, tablet og pc, se faktatjekket)
 
-// efterTur: kaldes, når turen slutter (listen får ✓). bakken: { taget(), start() } til vejen "Gennem bakken".
-export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null }) {
+// efterTur: kaldes, når turen slutter (listen får ✓). startBakken: starter bakkens tur ("Næste tur").
+export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken }) {
   const gruppe = new THREE.Group();
   gruppe.visible = false;
   verden.scene.add(gruppe);
@@ -1356,18 +1356,13 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, bakken = null 
     // Faktagrundlaget afsnit 2 (Wikipedia "Bohr model"): Bohr satte trinene som en regel i 1913. Schrödingers bølgeligning (1926)
     // viste hvorfor (Heisenbergs matrixmekanik fra 1925 bruger ingen bølger, så han er ikke nævnt her)
     slutTekst: () => 'I 1913 bestemte Niels Bohr, at elektronen kun kan have bestemte energier, uden at kunne sige hvorfor. Forklaringen kom i 1926, da Erwin Schrödinger viste, at elektronens bølge kun kan have bestemte former.',
-    // Højst tre veje (A9): "Gennem bakken", hvis den ikke er taget, ellers kortet "Sker springet på ingen tid?"
-    get veje() {
-      const tredje = bakken && !bakken.taget()
-        ? { tekst: 'Gennem bakken', gør: () => bakken.start() }
-        : { tekst: HVORFOR.tonerTid.spørgsmål, hvorfor: 'tonerTid' };
-      return [
-        { tekst: 'Leg frit med strengen og trappen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
-        // Værkstedet med "Elektronsky" slået til (den gemte visning, js/atom.js)
-        { tekst: 'Se skyerne i 3D', gør: () => { gemVisning('sky'); location.hash = '#vaerksted'; } },
-        tredje,
-      ];
-    },
+    veje: [
+      { tekst: 'Leg frit med strengen og trappen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tur: 'bakken', gør: startBakken },
+      // Værkstedet med "Elektronsky" slået til (den gemte visning, js/atom.js)
+      { tekst: 'Se skyerne i 3D', gør: () => { gemVisning('sky'); location.hash = '#vaerksted'; } },
+      { tekst: HVORFOR.tonerTid.spørgsmål, hvorfor: 'tonerTid' },
+    ],
     // Laboratoriet bagefter: som efter "Forfra" (lampen tændt, motoren, elektronen på trin 1, skyen ved bunden)
     slut: () => {
       turTrin = null;

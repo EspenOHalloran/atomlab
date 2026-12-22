@@ -34,8 +34,8 @@ const TUR_MÅL = { kugle: 10, proton: 100, tyk: 100, solen: 40 };
 const GREB_PX = 46; // så tæt på ringen (i px på skærmen) kan man tage fat
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. ikoner: bølge, prik og kugle (som bænkens mærker).
-// efterTur: kaldes, når turen slutter (listen får ✓). striber: { taget(), start() } til vejen "Prikker bliver til striber".
-export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, striber = null }) {
+// efterTur: kaldes, når turen slutter (listen får ✓). startStriber: starter bænkens tur ("Næste tur").
+export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startStriber }) {
   const bakke = lavBakke();
   bakke.gruppe.visible = false;
   verden.scene.add(bakke.gruppe);
@@ -565,17 +565,12 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, stribe
     // Wikipedia "Proton–proton chain" (historien): Eddington i 1920'erne, Solen blev regnet for for kold, tunneleffekten
     // forklarede det (docs/fakta-kvantefysik/faktatjek-bakken.md)
     slutTekst: () => 'I 1920\'erne foreslog Arthur Eddington, at Solen laver helium af hydrogen, men man mente, at Solen var for kold til det. Først kvantefysikken og tunneleffekten viste, at det kan lade sig gøre.',
-    // Højst tre veje (A9: kun det, der findes). "Prikker bliver til striber", hvis den ikke er taget, ellers væggen.
-    get veje() {
-      const tredje = striber && !striber.taget()
-        ? { tekst: 'Prikker bliver til striber', gør: () => striber.start() }
-        : { tekst: HVORFOR.bakkeVaeg.spørgsmål, hvorfor: 'bakkeVaeg' };
-      return [
-        { tekst: 'Leg frit med bakken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
-        { tekst: 'Se Solen lave helium', gør: () => { location.hash = '#fusion'; } },
-        tredje,
-      ];
-    },
+    veje: [
+      { tekst: 'Leg frit med bakken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tur: 'striber', gør: startStriber },
+      { tekst: 'Se Solen lave helium', gør: () => { location.hash = '#fusion'; } },
+      { tekst: HVORFOR.bakkeVaeg.spørgsmål, hvorfor: 'bakkeVaeg' },
+    ],
     // Laboratoriet bagefter: standardbakken med protoner (ikke Solens bakke fra trin 4)
     slut: () => {
       turTrin = null;

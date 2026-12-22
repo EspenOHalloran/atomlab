@@ -174,7 +174,7 @@ export function lavOrdeneDel({ tegning, vis, kamera, smal, film, næste, slut })
     veje: [
       { tekst: 'Se, hvordan cellen gør det (film)', primær: true, gør: () => requestAnimationFrame(film) },
       { tekst: 'Leg frit' },
-      { tekst: 'Næste tur: Kopien ›', gør: () => requestAnimationFrame(næste) },
+      { tur: 'kopien', gør: () => requestAnimationFrame(næste) },
     ],
     slut: () => {
       trin = null;

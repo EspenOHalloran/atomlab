@@ -198,19 +198,19 @@ await page.click('#ild .tur-slut .fl-vej >> text=luft nok');
 await page.waitForFunction(() => !document.querySelector('.hvorfor-kort')?.classList.contains('skjult'), null, { timeout: 5000, polling: 100 });
 const kort = await T(() => ({ titel: document.querySelector('.hvorfor-kort h3, .hvorfor-kort .hk-titel')?.textContent ?? '', link: document.querySelector('.hvorfor-kort .hk-link')?.textContent ?? '', luft: atomlabTest.ild.luft().synlig }));
 await page.keyboard.press('Escape');
-tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen", "Næste tur: Sluk den! ›" (Ild 3) og "Hvorfor skal en gasflamme have luft nok?" (kortet med linket "Byg kulilte i Molekyler ›"), teksten øverst og prikkerne er væk, og turen er husket som taget',
+tjek('"Det så du" er kortet med kernesætningen og opsamlingen og vejene "Leg med flammen", "Næste tur: … ›" og "Hvorfor skal en gasflamme have luft nok?" (kortet med linket "Byg kulilte i Molekyler ›"), teksten øverst og prikkerne er væk, og turen er husket som taget',
   slut.ok && slut.side1.tekst.includes(ILD_2.kernesætning) && slut.side1.tekst.includes(ILD_2.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_2.opsamling.betydning)
-  && slut.veje.join() === 'Leg med flammen,Næste tur: Sluk den! ›,Hvorfor skal en gasflamme have luft nok?' && /Byg kulilte i Molekyler/.test(kort.link) && !skiftSlut && taget,
+  && slut.veje.join() === 'Leg med flammen,Hvorfor skal en gasflamme have luft nok?' && /^Næste tur: /.test(slut.næste?.tekst ?? '') && /Byg kulilte i Molekyler/.test(kort.link) && !skiftSlut && taget,
   JSON.stringify({ slut: { ok: slut.ok, veje: slut.veje, rulles: slut.rulles }, kort, skiftSlut, taget }));
 await page.click('#ild .tur-slut .fl-vej.primær');
 await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { timeout: 5000, polling: 100 });
 
-// Ild 1's slutkort har vejen til den nye tur (i stedet for kortet "Hvorfor er flammen gul?"), og "▶ Tur" har tre ture
+// Ild 1's "Næste tur" er Ild 3 (Ild 2 er taget nu) og starter på stedet (ikke kortet "Hvorfor er flammen gul?")
 await T(() => { atomlabTest.ild.startTur(); atomlabTest.ild.forløb.tilSlutNu(); });
 await page.click('#ild .tur-slut .fk-næste');
 const veje1 = await T(() => [...document.querySelectorAll('#ild .tur-slut .fl-vej')].map((x) => x.textContent));
 await page.click('#ild .tur-slut .fl-vej >> text=Næste tur');
-await kører('ild2');
+await kører('ild3');
 await T(() => atomlabTest.ild.forløb.tilSlutNu());
 await page.click('#ild .tur-slut .fk-næste');
 await page.click('#ild .tur-slut .fl-vej.primær');
@@ -218,8 +218,8 @@ await page.waitForFunction(() => !atomlabTest.ild.forløb.kører(), null, { time
 await page.click('#ild .tur-knap');
 const ture = await T(() => [...document.querySelectorAll('#ild .tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('Ild 1\'s slutkort fører til "Næste tur: Flammens form og farve ›", og "▶ Tur" har fire ture (Ild 3 fra 3. december 2026)',
-  veje1.includes('Næste tur: Flammens form og farve ›') && !veje1.some((v) => /gul\?/.test(v)) && ture.length === 4 && ture.some((t) => /Flammens form og farve/.test(t)),
+tjek('Ild 1\'s slutkort fører til "Næste tur: Sluk den! ›", når Ild 2 er taget, og "▶ Tur" har fire ture (Ild 3 fra 3. december 2026)',
+  veje1.includes('Næste tur: Sluk den! ›') && !veje1.some((v) => /gul\?/.test(v)) && ture.length === 4 && ture.some((t) => /Flammens form og farve/.test(t)),
   JSON.stringify({ veje1, ture }));
 
 // "Næste ›" før handlingen fører hvert trin til Så

@@ -28,7 +28,7 @@ tjek('teksterne: fire trin og skabelonens grænser, mindst to gæt med svar, pan
   FEJLEN.trin.length === 4 && !lange.length && !uden.length && FEJLEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length >= 2
   && PLADE_PANEL.tal.length <= 2 && sætninger(PLADE_PANEL.tekst) <= 3 && HVORFOR.livMenneske?.svar && HVORFOR.livMaelk?.svar
   && HVORFOR.livSegl.næste === 'livMenneske' && !/Derfor er genet almindeligt/.test(HVORFOR.livSegl.nørd) && OPGAVER_LIV.some((o) => o.id === 'liv-spring')
-  && FORLØB.includes(FEJLEN) && /Næste tur: Fejlen, der hjalp/.test(kopienVeje) && !/livForaeldre/.test(kopienVeje) && (kopienVeje.match(/tekst:/g) ?? []).length <= 3,
+  && FORLØB.includes(FEJLEN) && /tur: 'fejlen'/.test(kopienVeje) && !/livForaeldre/.test(kopienVeje) && (kopienVeje.match(/tekst:/g) ?? []).length <= 3,
   JSON.stringify({ lange: lange.map((t) => t.id), uden }));
 
 // Stilguiden B20 (29. november 2026): alle gæt har et svar, og efter gentager ikke gør, "Hvorfor …?" har sit spørgsmål og
@@ -149,7 +149,7 @@ await page.click('#liv .fl-næste');
 await fase('slut');
 await page.waitForTimeout(400);
 const slut = await læsSlutKort(page, 'liv'); // kortet "Det så du" midt i scenen (M7)
-await page.click('#liv .fl-vej >> nth=1');
+await page.click('#liv .fl-vej >> nth=0');
 await page.waitForFunction(() => atomlabTest.liv.fejlen()?.lab, null, { timeout: 10000 });
 await stille();
 const synlig = (sel) => T((s) => { const e = document.querySelector(s); return Boolean(e && e.offsetParent !== null && getComputedStyle(e).display !== 'none'); }, sel);
@@ -158,8 +158,8 @@ const panel = await T(() => ({
   hvorfor: [...document.querySelectorAll('#livHvorfor button')].map((x) => x.dataset.hvorfor).join(), ture: document.querySelector('#livForløbFejlen .flueben').textContent,
 }));
 const venstre = { plade: await synlig('#livPladeIGang'), byg: await synlig('#livByg') };
-tjek('"Det så du" er kortet midt i scenen med kernesætningen, opsamlingen og tre veje ("Næste: Begyndelsen", Leg frit og kort 4), og "Leg frit: pladen" åbner med panelet (to tal, kort 4 og 5) og knapperne til venstre',
-  slut.ok && slut.side1.tekst.includes(FEJLEN.kernesætning) && slut.side1.tekst.includes(FEJLEN.opsamling.hvorfor) && slut.side2.tekst.includes(FEJLEN.opsamling.betydning) && slut.veje.length === 3 && /Næste: Begyndelsen/.test(slut.veje[0]) && /Leg frit: pladen/.test(slut.veje[1]) && panel.titel === 'Pladen' && panel.tal === 2
+tjek('"Det så du" er kortet midt i scenen med kernesætningen, opsamlingen og tre veje (Leg frit, "Næste tur: Begyndelsen" og kort 4), og "Leg frit: pladen" åbner med panelet (to tal, kort 4 og 5) og knapperne til venstre',
+  slut.ok && slut.side1.tekst.includes(FEJLEN.kernesætning) && slut.side1.tekst.includes(FEJLEN.opsamling.hvorfor) && slut.side2.tekst.includes(FEJLEN.opsamling.betydning) && slut.veje.length === 2 && slut.næste.tekst === 'Næste tur: Begyndelsen ›' && /Leg frit: pladen/.test(slut.veje[0]) && panel.titel === 'Pladen' && panel.tal === 2
   && panel.hvorfor === 'livMenneske,livMaelk' && panel.ture === '✓' && venstre.plade && !venstre.byg, JSON.stringify({ slut, panel, venstre }));
 
 // ★-opgaven: uden mellemtrin kommer ingen igennem

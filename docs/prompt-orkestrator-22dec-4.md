@@ -13,7 +13,7 @@ Navngiv chatten "Orkestrator · 22. december (4)". Læs [prompt-orkestrator.md](
 - **Småting · Himlen og ankomsten til Jorden** (#759), session_01VDmQuBkwcrG2R5bfQWrXUw: løser en konflikt i køreplanen efter #760 og kører de berørte tests. **Merge den, når sessionen melder grønne tests** (brugeren sagde ja til netop #759 kl. 10.50, og se "Merges" nederst). Sessionen har fået besked på ikke selv at merge.
 - **Forløb · Plan for færre gæt i turene**, session_01VDmQuA8phi2A64vdA7bNET: kun `docs/plan-faerre-gaet.md`. Status skrives ind i `lige-nu/forloeb.md` af dig, og valgene stilles til brugeren.
 
-**Derefter:** "Næste tur" til sidst i alle ture (Forløb, Opus høj, [prompten](prompt-naeste-tur.md)) og Stjerneovnens plasma med glimtene (Småting, Opus xhigh, forslag 3 og 6 i [review-3d.md](review-3d.md)). De må gerne køre samtidig.
+**Derefter:** "Næste tur" til sidst i alle ture (Forløb, Opus høj, [prompten](arkiv/prompt-naeste-tur.md)) og Stjerneovnens plasma med glimtene (Småting, Opus xhigh, forslag 3 og 6 i [review-3d.md](review-3d.md)). De må gerne køre samtidig.
 
 ## Køen
 Står i [koereplan.md](koereplan.md) øverst (jeres svar 22. december 2026: "ja, følg anbefalingerne i både eftersynet og 3D-reviewet"). Linje 1 og turlinjen i linje 2 er lavet.

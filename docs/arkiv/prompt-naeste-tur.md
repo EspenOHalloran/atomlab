@@ -1,6 +1,8 @@
 # Prompt: "Næste tur: … ›" til sidst i alle ture
 
-*Skrevet 22. december 2026 af sessionen, der lavede turlinjen. Resten af valg 4 i [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Spor Forløb, ny gren fra `main`, Opus høj.*
+*Brugt og lavet 22. december 2026.*
+
+*Skrevet 22. december 2026 af sessionen, der lavede turlinjen. Resten af valg 4 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md). Spor Forløb, ny gren fra `main`, Opus høj.*
 
 > Spor Forløb: Lav "Næste tur: … ›" til sidst i alle 26 ture (valg 4, brugeren har givet go 22. december 2026). Start en ny gren fra `main`, hvor turlinjen, "Alle ture", "Overrask mig" og fund 10 allerede er merget. Én PR. Læs kun: denne fil, `docs/kode/forloeb-slut.md`, `vejKnapper`, `tegnSlutKort` og `klik` i `js/forloeb.js`, slutningen af `js/data/forloeb/liste.js` og de steder i delene, der står nedenfor.
 

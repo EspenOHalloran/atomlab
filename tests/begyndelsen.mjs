@@ -10,7 +10,7 @@ import { BEGYNDELSEN } from '../js/data/forloeb/begyndelsen.js';
 import { TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, kolbeFarve, lavRnaKopi } from '../js/data/liv/begyndelsen.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
 import { ORDBOG } from '../js/data/ordbog.js';
-import { FORLØB } from '../js/data/forloeb/liste.js';
+import { FORLØB, næsteTur } from '../js/data/forloeb/liste.js';
 import { GÅDER } from '../js/data/gaader.js';
 import { SKÆRME } from '../js/skaerme.js';
 import { SIDER as MARS } from '../js/data/sider/mars.js';
@@ -32,7 +32,7 @@ tjek('teksterne: fem trin inden for skabelonens grænser, mindst to gæt med sva
   BEGYNDELSEN.trin.length === 5 && !lange.length && !uden.length && BEGYNDELSEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length >= 2
   && !forLange.length && BEG_KORT.length <= 4 && BEG_KORT.every((id) => HVORFOR[id]?.svar) && ORDBOG.some((o) => o.id === 'hinde') && ORDBOG.some((o) => o.id === 'rna')
   && FORLØB.includes(BEGYNDELSEN) && SKÆRME.some((s) => s.id === 'begyndelsen' && s.verden === 'liv')
-  && GÅDER.find((g) => g.id === 'begyndelsen').seDet[0] === 'begyndelsen' && /Næste: Begyndelsen/.test(fejlenVeje) && (fejlenVeje.match(/tekst:/g) ?? []).length <= 3,
+  && GÅDER.find((g) => g.id === 'begyndelsen').seDet[0] === 'begyndelsen' && næsteTur('fejlen', (id) => id !== 'begyndelsen').id === 'begyndelsen' && (fejlenVeje.match(/tekst:/g) ?? []).length <= 3,
   JSON.stringify({ lange: lange.map((t) => t.id), uden, forLange: forLange.map((p) => p.titel ?? p.navn) }));
 // Stilguiden B20 (29. november 2026): alle gæt har et svar, og efter gentager ikke gør, og "Hvorfor …?" har sit spørgsmål
 // og højst tre sætninger (kalken, boblerne og RNA'et)

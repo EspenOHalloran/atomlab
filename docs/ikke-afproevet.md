@@ -72,3 +72,7 @@
   - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
   - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
   - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).
+- **15. "Næste tur: … ›" efter en tur (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
+  - *Gør:* Lad ham tage en kort tur færdig, fx "Dit første atom", og se, hvad han trykker på til sidst.
+  - *Se efter:* Ser han "Næste tur: Når atomer mødes ›" ved siden af "Byg videre selv", og ved han, hvad de to knapper gør? Prøv også "Næste tur" efter "Rundt om Solen" og efter en bog.
+  - *Godt nok:* Han vælger selv en af dem uden at spørge, og kortet skal ikke rulles.
