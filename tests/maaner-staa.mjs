@@ -295,16 +295,22 @@ if (!process.argv.includes('--uden-browser')) {
   await f((t) => { t.klokke(6.15); t.kig(180, -5, 1); });
   await vent((t) => !t.land().regner);
   const blokkeFør = await f((t) => t.land().blokke);
-  const glid = await side.evaluate(() => new Promise((ok) => {
+  // (Solen flyttes og aflæses én gang pr. skridt i spillet, ikke pr. billede: Med få billeder i sekundet tager testene flere
+  // skridt pr. billede, js/scene3d.js)
+  const glid = await side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
     const t = window.atomlabTest.solsystem.fænomen();
     const ud = [];
-    const trin = () => {
-      const l = t.land();
-      ud.push({ ...l.glid, blokke: l.blokke.gange });
-      if (ud.length < 48) { t.klokke(l.klokke + 0.002); requestAnimationFrame(trin); } else ok(ud);
-    };
-    requestAnimationFrame(trin);
-  }));
+    return new Promise((ok) => {
+      const trin = () => {
+        const l = t.land();
+        ud.push({ ...l.glid, blokke: l.blokke.gange });
+        if (ud.length < 48) t.klokke(l.klokke + 0.002);
+        else { verden.opdateringer.delete(trin); ok(ud); }
+      };
+      verden.opdateringer.add(trin);
+    });
+  });
   const iBevægelse = await skyggeDække();
   await vent((t) => !t.land().regner && t.land().glid.lag.every((x) => x.f === 1));
   await side.waitForTimeout(500);

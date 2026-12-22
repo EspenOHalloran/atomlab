@@ -339,7 +339,7 @@ async function arbejder() {
 }
 // De røde tjek i en test (eller de sidste linjer, hvis den gik ned uden at skrive et tjek)
 function visFejl(linjer) {
-  const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error/.test(l));
+  const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error|Timeout \d+ms|at file:.*\/tests\//.test(l)) /* (stedet i testen, når en ventetid løb ud) */;
   const vist = (fejl.length ? fejl : linjer.slice(-15)).slice(0, 15);
   console.log(vist.map((l) => `     ${l}`).join('\n'));
   return vist;

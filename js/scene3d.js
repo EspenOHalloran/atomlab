@@ -21,6 +21,7 @@ export const ROLIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Kun i automatiske tests: tegn hurtigt (uden glød og i lav opløsning), så animationerne ikke kører i slowmotion i
 // testbrowseren. Sættes af tests/hjaelp.mjs, før siden starter. Spillet selv bruger det aldrig.
 export const TEST_HURTIG = Boolean(globalThis.atomlabTestHurtig);
+const TEST_SKRIDT = 10; // højst så mange skridt pr. billede i testene (0,5 s)
 
 const SYNSVINKEL = 40; // kameraets synsvinkel i grader (lodret)
 
@@ -125,15 +126,21 @@ export function lavVerden(lærred) {
   let forrigeNu = sidst;
   renderer.setAnimationLoop((nu) => {
     noterBillede(nu - sidst);
-    const dt = Math.min(0.05, (nu - sidst) / 1000);
+    // Højst 0,05 s pr. skridt, så intet hopper efter en pause. Testene uden grafikkort (TEST_HURTIG) tager flere skridt pr.
+    // billede, så spillet følger uret og ikke går i slowmotion, når maskinen tegner få billeder (GitHub, 22. december 2026)
+    const gået = (nu - sidst) / 1000;
+    const skridt = TEST_HURTIG ? THREE.MathUtils.clamp(Math.ceil(gået / 0.05), 1, TEST_SKRIDT) : 1;
+    const dt = Math.min(0.05, gået / skridt);
     sidst = nu;
-    const tid = nu / 1000;
-    for (const f of verden.opdateringer) f(dt, tid);
-    zoomMod(dt);
-    fokusKamera(dt);
-    svingKamera(dt);
-    if (ROLIG) styring.autoRotate = false;
-    styring.update(dt);
+    for (let i = skridt - 1; i >= 0; i--) {
+      const tid = nu / 1000 - i * dt;
+      for (const f of verden.opdateringer) f(dt, tid);
+      zoomMod(dt);
+      fokusKamera(dt);
+      svingKamera(dt);
+      if (ROLIG) styring.autoRotate = false;
+      styring.update(dt);
+    }
     if (TEST_HURTIG) renderer.render(scene, kamera);
     else {
       const måler = gpuStart();
