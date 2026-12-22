@@ -341,8 +341,8 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
     slutTekst: () => 'De fleste af dine ca. 70 gør ingenting.',
     // Kortet "Hvorfor ligner jeg mine forældre?" står ved Cellekernen (L4: højst tre veje, og tur 4 kom først)
     veje: [
-      { tekst: 'Næste tur: Fejlen, der hjalp ›', primær: true, gør: () => requestAnimationFrame(næste) },
-      { tekst: 'Leg frit: Kopien', her: true, gør: () => requestAnimationFrame(() => startLab()) },
+      { tur: 'fejlen', gør: () => requestAnimationFrame(næste) },
+      { tekst: 'Leg frit: Kopien', primær: true, her: true, gør: () => requestAnimationFrame(() => startLab()) },
       { tekst: 'Hvordan ved vi det?', hvorfor: 'livKopi' },
     ],
     slut: () => {
