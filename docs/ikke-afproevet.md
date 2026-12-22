@@ -123,8 +123,14 @@
   - *Se efter:* Siger han wow, eller trykker han bare videre? Prøver han at trykke på selve hullet? Finder han tilbage til kortene? Er kortene lette at læse og ramme på telefonen?
   - *Godt nok:* Kortene kommer med det samme, det føles glat at dreje (mindst ca. 45 billeder/s), og hullet er skarpt nok på tabletten. Hakker det, så skriv tallet, og så bruges et stillbillede på tabletten.
 - **25. Lys og farver, turen "Flammens stregkode" (Tab A11 på langs og Iris Xe, ca. 10 min, med jeres søn, uden hjælp):** *Ny del i Elektricitet. Salte farver en flamme, et prisme deler lyset, og hvert grundstof får sin egen stregkode.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og tag turen (tre trin).
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og tag turen (fire trin, det sidste er nr. 28).
   - *Gør:* Lad ham selv trække saltene og flammen med fingeren. Når turen er slut, så vælg lampen, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Se også laboratoriet på en telefon på langs.
   - *Se efter:* Siger han wow, når lampen tænder i mørket, og regnbuen folder sig ud? Rammer han skeerne og den gule ring med det samme? Overrasker den ene gule streg ham?
   - *Spørg bagefter:* Hvordan kan man se på lyset, hvilket grundstof det kommer fra?
   - *Godt nok:* Han kan svare med egne ord, og der er mindst ca. 45 billeder/s, mens I drejer. Testmaskinen har intet grafikkort, så tabletten er slet ikke målt. Hakker den, så send tallet.
+- **28. Lys og farver, trin 4 "Solens kant" (Tab A11 begge veje, ca. 5 min, lige efter nr. 25):** *Væggen glider fra hinanden, og bag den er solformørkelsen i 1868. Man lægger sine stregkoder under Solens og finder helium.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, turens sidste trin.
+  - *Gør:* Lad ham selv gætte og trække kortene op. Tryk "Nulstil" i måleren, når Solen er helt fremme, vent 20 s, og tryk "Kopiér". Tryk også på "Hvordan ved vi, hvad Solen er lavet af?" ved Solen i Solsystemet.
+  - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
+  - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
+  - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
