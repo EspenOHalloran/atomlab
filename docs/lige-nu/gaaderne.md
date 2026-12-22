@@ -6,7 +6,7 @@
 
 **Skinnen er stadig en åben sti:** Ringen ved 8 gåder så forkert ud (naboerne var ude af billedet, og lysene fra den anden side stod midt i gåden i fokus), så `LUKKES_VED` er hævet fra 8 til 12. Listen har 11 gåder (valgt af orkestratoren 2026-12-22, kan ændres af jer).
 
-**Næste:** Jeres prøve (nr. 26 i [Ikke afprøvet](../ikke-afproevet.md)). **Slå Dubnas resultat op:** De holdt 29. oktober 2026 et seminar om resultaterne af det første forsøg med 119, men resultatet står på `jinrmag.jinr.ru`, som er lukket i miljøet. Er der et svar, bliver det til `nyt` på kortet (se [faktafilen](../fakta-gaader-grundstof119.md)).
+**Næste:** Jeres prøve (nr. 26 i [Ikke afprøvet](../ikke-afproevet.md)). **Slå 119 op igen i foråret 2027:** Dubna holdt 29. oktober 2026 et møde om resultaterne af det første forsøg, men skriver ikke, hvad de viste, og holder pause i ca. fire måneder. Er der et svar, bliver det til `nyt` på kortet (se [faktafilen](../fakta-gaader-grundstof119.md)).
 
 **Spørgsmål til jer:** Skal stien en dag lukkes til en ring, eller må den blive ved med at være åben fra det mindste til det største? (Vores bud: åben. I en ring går "Større gåde" fra galakserne til atomkernen.)
 

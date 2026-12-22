@@ -2,10 +2,11 @@
 
 *Faktatjek 22. december 2026 (Opus, sessionen "Gåderne · Gåde 6"). Hører til [plan-gaader-3d.md](plan-gaader-3d.md) (gåde 6, jeres svar 14. november 2026: navnet og 119 som krog). Kortet og scenen er bygget samme dag, og status for 119 og 120 blev slået op igen (to søgninger, intet fund meldt). Valgene i drejebogen er valgt af sessionen, kan ændres af jer.*
 
-**Status 22. december 2026: Vi har ikke fundet nogen, der har meldt om et atom af 119 eller 120. Men Dubna har et resultat, vi ikke har kunnet læse.**
+**Status 22. december 2026: Vi har ikke fundet nogen, der har meldt om et atom af 119 eller 120. Dubna har holdt et møde om resultaterne af det første forsøg, men skriver ikke, hvad de viste.**
 - **jinr.ru er læst 22. december 2026** (åbnet samme dag). 29. oktober 2026 holdt Flerov-laboratoriet et seminar med titlen "Synthesis of element 119. Results of the first experiment" (Dmitry Solovyov, [jinr.ru/posts/655872](https://www.jinr.ru/posts/655872/)). Siden skriver ikke, hvad resultatet var. 22. december 2026 var der seminar om programmet for 2027 ([jinr.ru/posts/660076](https://www.jinr.ru/posts/660076/)). Søgning på "119" på jinr.ru gav ingen melding om et atom.
 - **Startdatoen:** Wikipedia skriver maj 2026. Laboratoriets ugeblad nr. 28/2026 skriver efter et søgeresultat 1. juni (selve siden er ikke læst). Kortet skriver derfor "i 2026".
-- **Ikke læst, fordi domænerne er lukkede i miljøet:** `jinrmag.jinr.ru` (ugebladet, her står resultatet sandsynligvis), `flerovlab.jinr.ru` og `open-dubna.ru` (artiklen "В ОИЯИ обсудили синтез 119 элемента"). RIKEN's, Berkeleys og IUPAC's sider er heller ikke læst.
+- **Laboratoriets ugeblad er læst 22. december 2026** (jinrmag.jinr.ru, åbnet samme dag): [nr. 41](https://jinrmag.jinr.ru/2026/41/zn41.html) kalder det en vellykket start på forsøget med titanium-50 og berkelium-249, og [nr. 44](https://jinrmag.jinr.ru/2026/44/pn44.html) skriver, at forsøget kører, at den planlagte statistik næsten er samlet, og at der så kommer en pause på ca. fire måneder. Orkestratoren søgte efter "119" i artiklerne fra midt i september til nr. 50 (17. december 2026): ingen melding om et atom. Hvad seminaret 29. oktober viste, står der ikke.
+- **Ikke læst:** `flerovlab.jinr.ru` svarer ikke, og RIKEN's, Berkeleys og IUPAC's egne sider er ikke læst.
 - Resten bygger på Wikipedia (rettet 12. december 2026), arXiv (nyeste artikel om 119 og 120 er fra 10. november 2026 og er teori) og søgninger 22. december 2026. Et svar kun fra laboratoriet er en melding, ikke en bekræftelse (det er IUPAC's opgave).
 
 ## Det, vi ved
@@ -70,6 +71,6 @@ Kortet: `id: 'grundstof119'`, `navn: 'Grundstof 119'`, `størrelse: -14` (en tun
 - **Snyder med (i "Ærligt talt"):** Få skud i stedet for ca. 6 milliarder milliarder pr. atom. Kernen lever flere sekunder i scenen, ikke 0,7 ms, og kædens trin er ikke lige lange i virkeligheden. Fl-286 deler sig ofte i stedet for at sende en alfapartikel ud. Kerner er ikke hårde kugler, og kuglerne har ingen farve. Elektronerne er ikke tegnet.
 
 ## Tjek igen, før teksten skrives eller ændres
-- **Først: Hvad fandt Dubna i det første forsøg (seminaret 29. oktober 2026)?** Læs `jinrmag.jinr.ru` nr. 43-46/2026, når domænet er åbent, og ret måden "Skyd nummer 119 sammen", "Ærligt talt" og testen.
+- **Først: Hvad fandt Dubna i det første forsøg (seminaret 29. oktober 2026)?** Se efter en artikel eller nyt i ugebladet (jinrmag.jinr.ru), og om forsøget kører igen efter pausen (ca. marts-april 2027). Ret så måden "Skyd nummer 119 sammen", "Ærligt talt" og testen.
 - Har Dubna, RIKEN eller Berkeley meldt et atom? (Wikipedia "Ununennium" og "Unbinilium", arXiv "element 119", jinr.ru, hvis den er åben). Et fund bliver til `nyt` på kortet, og navnet på gåden holder.
 - Om RIKEN stadig skyder (sidst set: august 2024).
