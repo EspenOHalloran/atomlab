@@ -28,6 +28,16 @@ await page.click('.menukort a[href="#vaerksted"]', { force: true }); // forrest 
 await page.waitForTimeout(800);
 tjek('værksted vises', await page.isVisible('#vaerksted'));
 const info = () => page.textContent('#infopanel');
+// Fund 2 i docs/eftersyn-ture-ux.md: Uden et atom er tabellen én linje, og højre panel er kun navnet og to linjer
+const plads = (p) => p.evaluate(() => {
+  const panel = document.getElementById('infopanel');
+  return { lukket: document.getElementById('minitabelPanel').classList.contains('lukket'), knap: document.getElementById('knapMinitabel').textContent,
+    faner: document.querySelector('#infopanel .faner').getClientRects().length > 0, linjer: document.querySelectorAll('#infoKategori span').length,
+    panel: panel.offsetHeight, rul: panel.scrollHeight - panel.clientHeight, scene: document.getElementById('vaerkstedVindue').offsetHeight };
+});
+const tomt = await plads(page);
+tjek('tomt værksted: det lille periodiske system er én linje med "Vis", og højre panel er lavt med navnet og to linjer uden faner',
+  tomt.lukket && tomt.knap === 'Vis' && !tomt.faner && tomt.linjer === 2 && tomt.panel < 200 && tomt.rul <= 0, JSON.stringify(tomt));
 const tryk = async (sel) => { await page.dispatchEvent(sel, 'pointerdown', { pointerId: 1 }); await page.dispatchEvent(sel, 'pointerup', { pointerId: 1 }); };
 // Lampen (3D-reviewets nr. 6): slukket, til et nyt grundstof er opdaget. Den største styrke noteres undervejs
 const lampeFør = await page.evaluate(async () => {
@@ -39,6 +49,9 @@ const lampeFør = await page.evaluate(async () => {
   return { n, styrke: atomlabTest.vaerksted.lampe().styrke };
 });
 for (const t of ['p', 'p', 'n', 'n', 'e', 'e']) await tryk(`.rund.plus[data-type="${t}"]`);
+const bygget = await plads(page);
+tjek('det første grundstof folder tabellen ud, og panelet har fanerne igen uden en scrollbar',
+  !bygget.lukket && bygget.knap === 'Skjul' && bygget.faner && bygget.rul <= 0 && bygget.scene < tomt.scene, JSON.stringify(bygget));
 // "Grundstoffet flyver hjem" (E20): Helium er nyt, så et lys flyver til feltet, og feltet og tælleren venter på det
 const hjemFør = await page.evaluate(() => ({ h: atomlabTest.vaerksted.hjem.sidste(), luft: atomlabTest.vaerksted.hjem.iLuften(), lys: atomlabTest.vaerksted.hjem.lys(),
   tæller: document.getElementById('opdagetTæller').textContent, felt: document.querySelector('#minitabel .felt[data-nr="2"]').classList.contains('opdaget') }));
@@ -211,6 +224,19 @@ for (const [navn, w, h] of [['10-tablet-langs', 1024, 768], ['11-tablet-højkant
   tjek('grundstoffet flyver hjem med "reducer bevægelse": H tændes med det samme uden lys', rolig.h.nr === 1 && !rolig.h.flyver && rolig.h.landet && rolig.lys === 0 && rolig.felt && /1 af 118/.test(rolig.tæller), JSON.stringify(rolig));
   const gr = await r.page.evaluate(() => atomlabTest.vaerksted.grafik());
   tjek('G3: med "reducer bevægelse" blinker glimtene i skyen ikke', gr.rolig === true, JSON.stringify(gr));
+  await r.ctx.close();
+}
+
+// Fund 2: Har man selv trykket på Vis eller Skjul, bliver tabellen, som man satte den. På højkant folder den ikke ud selv
+for (const [navn, viewport, klik] of [['skjult med knappen på pc', { width: 1536, height: 730 }, true], ['tablet på højkant', { width: 800, height: 1280 }, false]]) {
+  const r = await side({ viewport });
+  await r.page.goto(URL + '#vaerksted');
+  await r.page.waitForFunction(() => globalThis.atomlabTest?.vaerksted);
+  await r.page.waitForSelector('#knapMinitabel', { state: 'visible' });
+  if (klik) for (let i = 0; i < 2; i++) await r.page.click('#knapMinitabel'); // Vis og Skjul
+  for (const t of ['p', 'e']) await r.page.dispatchEvent(`.rund.plus[data-type="${t}"]`, 'pointerdown', { pointerId: 1 }).then(() => r.page.dispatchEvent(`.rund.plus[data-type="${t}"]`, 'pointerup', { pointerId: 1 }));
+  const v = await plads(r.page);
+  tjek(`tabellen bliver én linje efter det første grundstof (${navn})`, v.lukket && v.knap === 'Vis' && v.faner, JSON.stringify(v));
   await r.ctx.close();
 }
 

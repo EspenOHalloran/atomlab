@@ -462,6 +462,10 @@ button { font: inherit; color: inherit; }
 .info-titel h3 { margin: 0; font-size: 21px; line-height: 1.2; }
 .info-titel h3 small { font-size: 14px; font-weight: 500; color: var(--svag); }
 .info-titel .kategori { margin-top: 4px; }
+#vaerksted #infopanel.uden-kerne { align-self: start; } /* Værkstedet uden en kerne: kun navnet og to linjer, så panelet er lavt (fund 2 i docs/eftersyn-ture-ux.md, js/vaerksted.js) */
+#vaerksted #infopanel.uden-kerne > :is(.status-linje, .faner, .fane) { display: none; }
+#vaerksted #infopanel.uden-kerne .kategori span { display: block; }
+#vaerksted #infopanel.uden-kerne .kategori span + span { margin-top: 3px; }
 
 .status-linje { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .status-chip {
@@ -578,6 +582,8 @@ button { font: inherit; color: inherit; }
 .minitabel-top { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .minitabel-top .opdaget-tæller { flex: 1; color: var(--svag); font-weight: 500; }
 .minitabel-panel.lukket .minitabel { display: none; }
+#vaerksted .minitabel-panel:not(.lukket) .minitabel { animation: fl-skift 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) { #vaerksted .minitabel-panel:not(.lukket) .minitabel { animation: none; } }
 .minitabel-panel.lukket .minitabel-top { margin-bottom: 0; }
 .minitabel {
   display: grid;
@@ -2656,6 +2662,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
   background: rgba(14, 24, 52, 0.88); border-color: rgba(95, 227, 255, 0.45);
 }
 .skærm .panel-fane.venstre.foldet { flex-direction: row-reverse; }
+#vaerksted:has(#infopanel.uden-kerne) .panel-fane.højre:not(.foldet) { top: 74px; } /* Værkstedet uden en kerne: panelet er lavt, så den åbne fane står ved det og ikke midt på en tom kant */
 .panel-fane.foldet .fane-tekst { display: grid; gap: 2px; min-width: 0; }
 .panel-fane.foldet .fane-pil { color: var(--accent); }
 .panel-fane.foldet strong { font-size: 15px; font-weight: 700; line-height: 1.2; }

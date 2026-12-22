@@ -112,3 +112,8 @@
   - *Gør:* Vælg Elektroner, og hold "Skyd" nede i 10 s. Vælg Kugler, tryk "Nulstil" i måleren, hold "Skyd" nede i 10 s, og tryk "Kopiér". Gå til Batteriet og tilbage igen.
   - *Se efter:* Ser bordet, kanonen og væggen ægte ud? Føles det rigtigt, at lyset går ned, når elektronerne kommer, eller forstyrrer det? Er skyggernes kanter pæne på tabletten?
   - *Godt nok:* Striberne er mindst lige så tydelige som før, billeder/s er omtrent som før, også med kugler i luften, og der er ingen ryk over 50 ms, når en sprække lukkes. Er den god, kan Batteriet få det samme lys.
+- **22. Plads til atomet i Værkstedet (Tab A11 på langs og pc, ca. 5 min, gerne med jeres søn):** *Det lille periodiske system er én linje, til man har opdaget det første grundstof, og højre panel er kun navnet og to linjer, til der er noget i kernen.*
+  - *Hvor:* Atomværkstedet i et privat vindue (eller efter "↺ Nulstil …" i Ture), så intet er opdaget. Tryk "Udforsk selv", når turen begynder.
+  - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
+  - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
+  - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
