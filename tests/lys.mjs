@@ -113,6 +113,17 @@ await p.click('#lys .tur-slut .fl-vej.primær');
 tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med stregkoderne" giver laboratoriet med tavlen',
   slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3
   && await vent(p, () => !atomlabTest.lys.forløb.kører() && !document.getElementById('lysTavle').hidden && document.querySelector('#lys .venstre-panel').offsetWidth > 0), JSON.stringify(kort));
+const skygger = await p.evaluate(() => {
+  const l = atomlabTest.lys, antal = () => l.bord().skygger;
+  l.spol(4);
+  const tal = [antal()];
+  l.spol(1);
+  tal.push(antal());
+  l.vælgSalt('kalium');
+  l.spol(1);
+  return [...tal, antal()];
+});
+tjek('lampens skygger regnes kun igen, når noget flytter sig på bordet', skygger[0] === skygger[1] && skygger[2] > skygger[1], skygger.join());
 await p.context().close();
 
 // Tablet med en finger: et træk, og et skærmskift midt i et træk

@@ -463,6 +463,19 @@ export function lavLysbord() {
   }
   sætSpektrum(null);
 
+  // Lampens skygger regnes kun igen, når en kilde eller en ske har flyttet sig siden sidst
+  const flytbare = [...Object.values(kilder), ...Object.values(skeer)].map((s) => ({ gruppe: s.gruppe, sted: new THREE.Vector3(Infinity), drejning: new THREE.Quaternion() }));
+  function harFlyttetSig() {
+    let flyttet = false;
+    for (const f of flytbare) {
+      if (f.sted.distanceToSquared(f.gruppe.position) < 1e-6 && f.drejning.angleTo(f.gruppe.quaternion) < 0.002) continue;
+      f.sted.copy(f.gruppe.position);
+      f.drejning.copy(f.gruppe.quaternion);
+      flyttet = true;
+    }
+    return flyttet;
+  }
+
   function opdater(dt, kamera) {
     tid += dt;
     const k = 1 - Math.exp(-dt * 7);
@@ -523,7 +536,7 @@ export function lavLysbord() {
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
     lampeOver.opdater(dt, vist || ventLys > 0 ? 0.92 : 0.35);
-    lampeOver.lys.shadow.needsUpdate = true; // (skeer og kilder flytter sig, og bordet er lille)
+    if (harFlyttetSig()) lampeOver.nytSkygge();
   }
   let flammeSalt = null;
 
@@ -566,6 +579,6 @@ export function lavLysbord() {
     lyset: () => vist,
     fremme: () => vist !== null && vist === lysetNu() && vægNu > 0.9, // spektret står på væggen
     flammePunkt: (v) => v.copy(kilder.flamme.gruppe.position).setY(FLAMME_Y + 0.6),
-    tilstand: () => ({ salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6 }),
+    tilstand: () => ({ salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
   };
 }

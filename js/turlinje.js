@@ -1,7 +1,7 @@
 // Turlinjen under ringen i menuen (skitse B, jeres valg 22. december 2026): en smal knap med lyseblå kant med den næste tur i
 // verdenen forrest, og under den to stille tekster: "Overrask mig", der snurrer ringen hen til Ture-kortet, som finder en tur,
 // man er klar til (js/turekort.js), og "Alle ture", listen efter verden (også med de fem bøger), med "Din fremgang" bag en fane
-// i samme dialog (#dinFremgang i index.html). Når Ture-kortet selv er forrest, står turen på kortet, og her står "Alle 26 ture"
+// i samme dialog (#dinFremgang i index.html). Når Ture-kortet selv er forrest, står turen på kortet, og her står "Alle 27 ture"
 // og "Din fremgang" på de samme pladser.
 // Hvilken tur der foreslås (rækkefølgen og kravene), står i js/data/forloeb/liste.js. Knappen viser ingen tal for fremgang
 // (I fjernede "Næste eventyr" og de gule piller i K3). Ringen selv og fanen "Din fremgang" står i js/karrusel.js.
