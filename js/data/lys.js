@@ -4,19 +4,35 @@
 // - Natrium 588,995 og 589,592 nm (tegnes som én streg i midten, 589,3).
 // - Lithium 670,78 (stærk) og 610,36 (svagere). Kalium 766,5 og 769,9 (tegnes som én, 768) og 404,4 og 404,7 (svag, 404,5).
 // - Hydrogen 656,28, 486,14, 434,05 og 410,17.
+// - Helium (He I) 667,815, 587,562, 501,568, 447,148 og 706,519. Neon (Ne I): 12 af linjerne med styrke 10.000 eller mere hos NIST
+//   (fra 3p til 3s). Ligger to tæt på hinanden, er kun den ene med.
+// - Fyrværkeriets salte (bånd: [fra, til, styrke]): SrOH 600-613 og ved 681 (USGS OFR 57-102, bredden er vores), SrCl 617-623, 627-635 og 640-646. BaCl 511-515, 524-528 og
+//   530-533 og BaOH ved 487 og 512. CuCl 403-456 og svagere 460-530, CuOH 535-555 (Wikipedia "Pyrotechnic colorant", efter Russell,
+//   The Chemistry of Fireworks). De smalle er atomernes egne: Sr I 460,73 (NIST, USGS OFR 57-102 om gasflammen) og Ba I 553,55 (NIST).
 // styrke er presset sammen (0-1), så de svage også kan ses. Helt svage linjer er udeladt ("Ærligt talt" siger det).
-import { lysFarve } from './lysfarve.js';
+import { lysFarve, farveNavn } from './lysfarve.js';
 
 export const SKALA = [380, 780]; // nm: væggens jævne skala, violet til venstre og rødt til højre
 export const påSkala = (nm) => (nm - SKALA[0]) / (SKALA[1] - SKALA[0]); // 0-1
 
 export const SALTE = ['natrium', 'lithium', 'kalium'];
+export const FYRSALTE = ['strontium', 'barium', 'kobber']; // fyrværkeriets salte, kun i laboratoriet
+export const ALLE_SALTE = [...SALTE, ...FYRSALTE];
+export const RØR = { roer: 'hydrogen', helium: 'helium', neon: 'neon' }; // rørene på bordet og gassen i dem (turen bruger kun 'roer')
 export const STREGKODER = {
   natrium: { navn: 'Natrium', linjer: [[589.3, 1]] },
   lithium: { navn: 'Lithium', linjer: [[670.8, 1], [610.4, 0.45]] },
   kalium: { navn: 'Kalium', linjer: [[768, 0.5], [404.5, 0.4]] },
   hydrogen: { navn: 'Hydrogen', linjer: [[656.3, 1], [486.1, 0.75], [434.0, 0.5], [410.2, 0.35]] },
+  helium: { navn: 'Helium', linjer: [[667.8, 0.75], [587.56, 1], [501.6, 0.6], [447.1, 0.5], [706.5, 0.35]] },
+  neon: { navn: 'Neon', linjer: [[640.2, 1], [585.2, 0.9], [650.7, 0.7], [633.4, 0.6], [614.3, 0.6], [703.2, 0.5], [626.6, 0.5], [607.4, 0.5], [621.7, 0.4], [659.9, 0.4], [692.9, 0.4], [540.1, 0.35]] },
+  strontium: { navn: 'Strontium', linjer: [[460.7, 0.5]], bånd: [[600, 613, 0.55], [617, 623, 0.45], [627, 635, 0.9], [640, 646, 0.8], [677, 685, 1]] },
+  barium: { navn: 'Barium', linjer: [[553.5, 0.7]], bånd: [[485, 490, 0.4], [509, 515, 1], [524, 528, 0.9], [530, 533, 0.6]] },
+  kobber: { navn: 'Kobber', linjer: [], bånd: [[403, 456, 0.8], [460, 530, 0.35], [535, 555, 0.6]] },
 };
+// Styrken af båndene ved en bølgelængde (0-1), med bløde kanter på et par nm
+const blød = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const båndStyrke = (bånd, nm) => bånd.reduce((s, [a, b, styrke]) => Math.max(s, styrke * blød(a - 2, a + 0.5, nm) * (1 - blød(b - 0.5, b + 2, nm))), 0);
 // Solens kant under formørkelsen 18. august 1868 (trin 4): hydrogens fire lyse linjer og heliums gule ved 587,56 nm (He I, NIST).
 // Den er 1,43 nm fra den nærmeste af natriums to. LUP er det stykke af skalaen, luppen viser (nm).
 export const HELIUM_GUL = 587.56;
@@ -34,6 +50,11 @@ export const FARVE = {
   lithium: lysFarve(670.8),
   kalium: [0.74, 0.5, 1], // svagt lilla: violet og dybrødt blandet
   hydrogen: [1, 0.45, 0.72], // lyserødt (Wikipedia "Gas-discharge lamp": "pink to magenta")
+  helium: [1, 0.8, 0.58], // samme kilde: "white to orange"
+  neon: [1, 0.42, 0.14], // "red-orange"
+  strontium: [1, 0.24, 0.17], // Wikipedia "Flame test": "crimson to scarlet red"
+  barium: [0.55, 1, 0.38], // "light apple green"
+  kobber: [0.14, 0.82, 0.95], // med chlor: "blue-green"
   lampe: [1, 0.94, 0.84],
 };
 
@@ -45,7 +66,24 @@ export const PANEL = {
   lithium: { titel: 'Lithium', tekst: 'Lithium gør flammen dybrød. I stregkoden er der en stærk rød streg og en svagere orange. Du kender lithium fra batteriet i en telefon.', tal: ['Stregkode', '2 streger'] },
   kalium: { titel: 'Kalium', tekst: 'Kalium giver en svagt lilla flamme: en violet streg og en mørkerød blandet sammen. Den røde ligger lige ved kanten af det, øjet kan se.', tal: ['Stregkode', '2 svage streger'] },
   hydrogen: { titel: 'Hydrogen', tekst: 'Hydrogen er en gas. Den lyser lyserødt i et glasrør, når der går strøm igennem, som i et neonrør.', tal: ['Stregkode', '4 streger'] },
+  helium: { titel: 'Helium', tekst: 'Helium lyser hvidligt til orange i et rør. Den gule streg er den samme, som astronomerne så ved Solens kant i 1868. Du kender helium fra balloner, der svæver.', tal: ['Stregkode', '5 streger'] },
+  neon: { titel: 'Neon', tekst: 'Neon lyser rødorange og har givet neonskilte deres navn. Stregkoden har mange streger, og de fleste er orange og røde. Tilsammen giver de skiltets farve.', tal: ['Stregkode', '12 streger, og der er flere'] },
+  strontium: { titel: 'Strontium', tekst: 'Strontium gør flammen rød, og det giver også den røde farve i fyrværkeri. De brede bånd kommer fra små molekyler med strontium i. Den smalle, blå streg kommer fra strontiums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
+  barium: { titel: 'Barium', tekst: 'Barium gør flammen grøn, og det giver også den grønne farve i fyrværkeri. De brede bånd kommer fra små molekyler med barium i. Den smalle streg ved siden af kommer fra bariums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
+  kobber: { titel: 'Kobber', tekst: 'Kobber sammen med chlor gør flammen blågrøn. I fyrværkeri giver det den blå farve, som er den sværeste at lave. Båndene er meget brede og kommer fra små molekyler med kobber i.', tal: ['Stregkode', 'kun brede bånd'] },
 };
+
+// "Sammenlign": én kort sætning om to stregkoder over hinanden. Tæt på er under 3 nm
+export function sammenlign(a, b) {
+  if (a === 'lampe' || b === 'lampe') return 'Lampen har alle farver, et grundstof kun nogle af dem';
+  const [x, y] = [STREGKODER[a], STREGKODER[b]];
+  if (x.bånd && y.bånd) return 'Begge har brede bånd, men mønstret er forskelligt';
+  if (x.bånd || y.bånd) return `${(x.bånd ? x : y).navn} har brede bånd, ${(x.bånd ? y : x).navn.toLowerCase()} kun smalle streger`;
+  let tæt = null;
+  for (const [m] of x.linjer) for (const [n] of y.linjer) if (Math.abs(m - n) < 3 && (!tæt || Math.abs(m - n) < Math.abs(tæt[0] - tæt[1]))) tæt = [m, n];
+  if (!tæt) return 'Ingen af stregerne ligger samme sted';
+  return `To ${farveNavn(tæt[0]) === farveNavn(tæt[1]) ? { rød: 'røde', gul: 'gule', orange: 'orange', grøn: 'grønne', blå: 'blå', violet: 'violette', blågrøn: 'blågrønne' }[farveNavn(tæt[0])] : ''} streger ligger tæt, men ikke samme sted`.replace('  ', ' ');
+}
 
 // Kortene i laboratoriet (højre panel). Kilder: docs/fakta-strom-og-lys.md afsnit 7 (Comte 1835 er vores oversættelse)
 export const KORT = [
@@ -59,5 +97,10 @@ export const KORT = [
     spørgsmål: 'Hvorfor har hvert grundstof sine egne streger?',
     svar: 'Elektronerne i et atom kan kun have bestemte energier, som trin på en trappe. Falder en elektron et trin ned, sender atomet lys ud, og farven passer præcis til faldet. Trinene er forskellige fra grundstof til grundstof, så farverne er det også.',
     gaa: ['kvante:toner', 'Se trappen: Atomets toner ›'],
+  },
+  {
+    id: 'lysBånd',
+    spørgsmål: 'Hvorfor er fyrværkeriets streger brede?',
+    svar: 'Natrium og lithium lyser som enkelte atomer, og de giver smalle streger. Strontium, barium og kobber går i den varme flamme sammen med fx chlor til små molekyler. Et molekyle kan også dreje rundt og ryste, og det giver mange ekstra energitrin. Så ligger stregerne så tæt, at de flyder sammen til brede bånd.',
   },
 ];
