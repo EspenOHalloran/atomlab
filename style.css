@@ -2383,7 +2383,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .kosmos-tekst { font-size: 14px; line-height: 1.5; }
 .kosmos-tekst p { margin: 0 0 9px; }
 .kosmos-tekst b { color: #bfe9ff; }
-.kosmos-tekst a { color: var(--accent); }
+.kosmos-tekst a, .hjælp-indhold p a { color: var(--accent); }
 /* Siden i lag (U3): Kort står fremme, emnerne og "Vil du vide mere?", Billederne og Ærligt talt er foldebokse */
 .kosmos-tekst .side-kort p { margin: 0 0 8px; }
 .side-boks { margin: 0 0 6px; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
