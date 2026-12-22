@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (6. december 2026): "Dit første atom" trin 5 på tabletten** (jeres prøve samme dag, sønnen gik i stå):
+- **Rodårsagen:** "Kun grafik" huskes for hver skærm (`atomlabPaneler`), og `#vaerksted.kun-grafik > .panel { display: none }` skjulte det lille periodiske system i trin 5, selv om turen viste det. Knappen er skjult under turen, så den kunne ikke slås fra. Ikke størrelsen: Ved 800×1280, 1280×800 og på telefonen stod tabellen, når "Kun grafik" var slået fra.
+- **Rettet i `style.css`:** Reglerne for "Kun grafik" og de foldede paneler skjuler aldrig det, en tur viser (`:not(.fl-vis)`), i alle dele. Det stillede spørgsmål (`.fl-spurgt`) er 15 px på tablet og pc (før 14). Testen `forloeb` tjekker trin 5 med "Kun grafik".
+- **Set, ikke rettet:** På en tablet på langs med lav højde (ca. 1000×520) får scenen næsten ingen plads i trin 5 (tabellen er 265 px og linjen 181 px). Atomet ses bag tabellen. Ret det, hvis prøven viser, at det generer.
+
 **Senest lavet (30. november 2026): B13 i myonernes trin i "Hvordan kan det ske?"** (det sidste kendte sted, fundet i B20 session 5):
 - **Scenen afslørede svaret:** Under gættet "Hvor mange når ned?" kørte bygen "Uden Einstein", så man så myonerne gå i stykker foroven, før man havde gættet. Nu står bygen øverst med urene på 0, til man har gættet (eller trykket "Næste ›"), og først så falder den (`sc3.gæt` i `js/kosmos/tidhvorfor.js`). Teksterne og fysikken er ikke ændret.
 - Testen `tid-forloeb2` tjekker, at bygen venter under gættet. Set på 844×390 og 768×1024 (gæt og Så, linjen ruller ikke).
