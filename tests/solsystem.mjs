@@ -37,6 +37,8 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   tjek('Solsystemet har Solen, Jorden, Jupiter, Uranus, Neptun og de seks flyttede fænomener i rækkefølge', sol.ider.join() === ALLE.join(), JSON.stringify(sol.ider));
   const prikker = await s.evaluate(() => [...document.querySelectorAll('#solsystem .kosmos-valg.ny')].map((k) => k.dataset.id));
   tjek('de sete kloder (Mars og Saturn) har ingen prik, de andre har', prikker.join() === 'solen,merkur,venus,jorden,asteroider,jupiter,uranus,neptun,pluto', JSON.stringify(prikker));
+  // Solsystemets forside beholder sine paneler (kun Kosmos har forsideAlene)
+  tjek('Solsystemets forside har stadig listen til venstre', !(await s.evaluate(() => document.getElementById('solsystem').classList.contains('kun-forside'))) && await s.isVisible('#solsystem .venstre-panel'));
   await s.click('#solsystem .sol-klode[data-id="solen"]');
   await efterRejsen(s);
   // Træet tegnes ved næste tjek (fire gange i sekundet), så vent på knappen (under belastning var den der ikke endnu)
@@ -46,9 +48,9 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   const kos = await s.evaluate(() => ({ valgt: atomlabTest.kosmos.valgt(), set: document.getElementById('kosmosSet').textContent, gemt: JSON.parse(localStorage.getItem('atomlabKosmosSet')) }));
   tjek('Kosmos starter på forsiden og tæller den som set: 2 af 14 set', kos.valgt === 'oversigt' && kos.set === '2 af 14 set', JSON.stringify(kos));
   tjek('de flyttede er væk fra Kosmos\' gemte liste', !kos.gemt.some((id) => FLYTTET.includes(id)), JSON.stringify(kos.gemt));
-  // Linket under Kosmos-listen og linket i Hvid dværg
-  tjek('Kosmos: linket til Solsystemet under listen', await s.isVisible('#kosmos .kosmos-videre'));
-  await s.click('#kosmos .kosmos-videre');
+  // Linket på Kosmos' forside og linket i Hvid dværg
+  tjek('Kosmos: linket til Solsystemet på forsiden', await s.isVisible('#kosmos .kf-top .kosmos-videre'));
+  await s.click('#kosmos .kf-top .kosmos-videre');
   await s.waitForFunction(() => document.querySelector('#solsystem:not(.skjult)'));
   tjek('linket åbner Solsystemet', true);
   await vis(s, 'kosmos');

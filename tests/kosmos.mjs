@@ -23,6 +23,42 @@ tjek('vores eget solsystem er flyttet', !ids.some((id) => ['aarstider', 'formoer
 const grupper = await page.$$eval('#kosmosListe .sol-klode', (b) => b.map((x) => x.textContent.trim()));
 tjek('forsiden og fire grupper: Kosmos, Universet, Stjernernes liv, Tid og rum, Sorte huller', grupper.length === 5 && /Kosmos/.test(grupper[0]) && /Universet/.test(grupper[1]) && /Stjernernes liv/.test(grupper[2]) && /Tid og rum/.test(grupper[3]) && /Sorte huller/.test(grupper[4]), grupper);
 tjek('Kosmos starter på forsiden med fire kort', (await page.textContent('#kosmosNavn')) === 'Kosmos' && (await page.$$('.kosmos-forside .kf-kort')).length === 4);
+// Forsiden uden paneler (eftersynets fund 4, 22. december 2026): kortene alene over det sorte hul
+{
+  const T = (f, a) => page.evaluate(f, a);
+  const forside = () => T(() => {
+    const ses = (s) => Boolean(document.querySelector(s)?.offsetWidth);
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    return {
+      paneler: ['#kosmos .venstre-panel', '#kosmos .højre-panel', '#kosmosVindue .panel-fane.venstre', '#kosmosVindue .panel-fane.højre', '#kosmos .knap-kungrafik'].map(ses),
+      bredde: r('#kosmosVindue').width, gemt: localStorage.getItem('atomlabPaneler'), trin: atomlabTest.kosmos.efterbehandling(),
+    };
+  });
+  const f = await forside();
+  tjek('forsiden: ingen paneler, faner eller "Kun grafik", og 3D-billedet er i fuld bredde', f.paneler.every((x) => !x) && f.bredde > 1240, JSON.stringify(f));
+  await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.tilstand?.().klar, null, { timeout: 60000 }).catch(() => {});
+  await T(() => { atomlabTest.kosmos.spol(4); atomlabTest.kosmos.kameraFrem(); });
+  const hul = await T(() => { const h = document.querySelector('.kf-hul').getBoundingClientRect(); return { ...atomlabTest.kosmos.fænomen().tilstand(), v: h.left, h: h.right, o: h.top, n: h.bottom }; });
+  tjek('forsiden: det sorte hul er tændt, og skyggen står midt i pladsen over kortene', hul.klar && hul.tændt === 1 && Math.abs(hul.skygge.x - (hul.v + hul.h) / 2) < 4 && hul.skygge.y - hul.skygge.r > hul.o && hul.skygge.y + hul.skygge.r < hul.n, JSON.stringify(hul));
+  const kort = await T(() => ({ knapper: [...document.querySelectorAll('.kf-knap')].map((b) => [b.dataset.id, b.offsetHeight, b.classList.contains('ny')]), set: document.querySelector('.kf-set').textContent }));
+  tjek('forsiden: 13 knapper på mindst 44 px med prikker ved dem, man ikke har set, og "1 af 14 set"', kort.knapper.map((k) => k[0]).join() === ids.slice(1).join() && kort.knapper.every((k) => k[1] >= 44 && k[2]) && kort.set === '1 af 14 set', JSON.stringify(kort));
+  await page.keyboard.press('g');
+  tjek('forsiden: G gør ingenting, og valget i atomlabPaneler er urørt', (await forside()).gemt === f.gemt && !(await T(() => atomlabTest.paneler.valg('kosmos').kunGrafik)));
+  await page.click('.kf-knap[data-id="supernova"]');
+  const s = await forside();
+  tjek('et kort åbner fænomenet med begge paneler fremme, og de to ekstra trin i efterbehandlingen er væk', (await T(() => atomlabTest.kosmos.valgt())) === 'supernova' && s.paneler.every(Boolean) && s.bredde < 900 && s.trin === f.trin - 2, JSON.stringify(s));
+  // Frem og tilbage med højre panel foldet: forsiden er alene igen, og fænomenet husker valget
+  await page.click('#kosmosVindue .panel-fane.højre');
+  const gemt = (await forside()).gemt;
+  await page.click('#kosmosListe .sol-klode[data-id="oversigt"]');
+  const igen = await forside();
+  const set = await T(() => [document.querySelector('.kf-knap[data-id="supernova"]').classList.contains('ny'), document.querySelector('.kf-set').textContent]);
+  await page.click('.kf-knap[data-id="pulsar"]');
+  const efter = await forside();
+  tjek('tilbage på forsiden er panelerne væk igen (uden prik ved Supernova), og et nyt fænomen husker, at højre panel var foldet',
+    igen.paneler.every((x) => !x) && igen.gemt === gemt && !set[0] && set[1] === '2 af 14 set' && efter.paneler[0] && !efter.paneler[1] && efter.gemt === gemt && efter.trin === f.trin - 2, JSON.stringify({ igen, set, efter }));
+  await page.click('#kosmosVindue .panel-fane.højre');
+}
 const træ = () => page.$$eval('#kosmosTræ button[data-id]', (b) => b.map((x) => x.dataset.id));
 await page.click('#kosmosListe .sol-klode[data-gruppe="4"]');
 await page.waitForTimeout(300);

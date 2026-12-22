@@ -1,5 +1,7 @@
 # Prompt: Kosmos' forside uden paneler (fund 4)
 
+**Lavet 22. december 2026** ([lige-nu/forloeb.md](lige-nu/forloeb.md)). Bruges ikke igen.
+
 *Skrevet 22. december 2026 af sessionen, der lavede fund 2 (Værkstedet). Jeres go: [eftersyn-ture-ux.md](eftersyn-ture-ux.md) ("Valg til jer", nr. 7) og [koereplan.md](koereplan.md), "Har fået go", linje 4. Spor: Forløb. Opus, høj. Én PR.*
 
 > Spor Forløb: Lav fund 4 i docs/eftersyn-ture-ux.md (del 3, billedet fund-2-3-4.jpg). På Kosmos' forside er panelerne væk, kortene står alene, og ét flot billede er bagved (fx det sorte hul). Når man vælger et fænomen, er panelerne der som før. Højre panel må ikke starte foldet inde i et fænomen (P2 prøves kun i Solsystemet). Du ejer js/kosmos.js, js/kosmos/oversigt.js, js/faenomenskaerm.js, js/paneler.js og Kosmos' blokke i style.css og index.html. Læs dette dokument, sporets fil, stilguiden A og tjekliste D og E. Skriv prøven i docs/ikke-afproevet.md, og kør /faerdig.
