@@ -2,6 +2,14 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Fanen med navn, og højre panel foldet i Solsystemet** (P1 og P2 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
+- **P1, alle dele:** En foldet fane siger, hvad der er bag den ("‹ Om Jupiter", "Styr ovnen ›"), og er mindst 44 px. Kun et klik åbner.
+- **P2, kun Solsystemet:** Højre panel starter foldet på pc, tablet på langs og telefon på langs. Har man selv åbnet eller lukket det, huskes det. På højkant står teksten under scenen som før. Planeten er lige så stor som før (højden bestemmer), men den har mere himmel omkring sig.
+- **Tjekket:** Alle landinger, kontakter, handlinger og steder i panelet findes også i scenen eller listen. Kun links til andre dele (gåderne, bøgerne, Stjerneovnen, Kvælstof) står alene i panelet, og de kan nås fra menuen.
+- **Valgt af sessionen, kan ændres af jer:** Fanen har også et spørgsmål fra teksten ("Hvorfor er Jupiter fladtrykt?", som i skitsen), dog ikke på telefonen. Slår man en kontakt til, viser den kontaktens emne. Den åbne fane ("›") er stadig smal (22 px).
+- **Også rettet:** Ture-kortet ryddede ikke op, når man gik fra menuen midt i "Overrask mig".
+- [Før og efter](../../skitser/fane-og-panel-22dec.jpg). Koden: [paneler.md](../../kode/paneler.md). Prøven er nr. 21 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Ture-kortet, "Portalen"** (jeres valg samme dag, og ordet "tur" beholdes, status prøve):
 - **Kortet:** Ture er verden nr. 8 i ringen, med et billede til hver af de 26 ture og ét lys for hver (gule: taget). Start flyver ind gennem portalen, og "Overrask mig" er et lys, der løber rundt.
 - **Under ringen:** en smal knap med den næste tur og "Overrask mig" og "Alle ture" som stille tekst (skitse B).
