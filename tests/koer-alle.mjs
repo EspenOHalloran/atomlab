@@ -5,11 +5,14 @@
 //       node tests/koer-alle.mjs pause guide (kun de nævnte)
 //       node tests/koer-alle.mjs --ændret    (røgtesten og de tests, de ændrede filer kan påvirke, se vælgÆndrede)
 //       node tests/koer-alle.mjs --ændret --vis [filer]  (vis kun, hvilke tests der ville blive valgt, evt. for de nævnte filer)
+//       node tests/koer-alle.mjs --del=2/4   (kun den anden af fire lige lange dele, se delOp. Med --vis: vis alle delene)
+//       node tests/koer-alle.mjs --streng    (en test, der fejlede første gang, tæller som rød, også når den består alene)
 //       node tests/koer-alle.mjs --gem-tider (gemmer tiden pr. test i tests/tider.json. Kun dette flag skriver i filen)
 // De længste tests startes først efter tiderne i tests/tider.json, så der ikke står én lang test tilbage til sidst.
 // Kører der ikke allerede en server på ADRESSE, startes en med Python i projektmappen.
+// På GitHub (.github/workflows/tests.yml) køres --del og --streng, og de røde tests skrives også som mærker på kørslen.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -26,11 +29,44 @@ if (glemte.length) console.log(`OBS: ${glemte.join(', ')} står ikke i ALLE i ko
 const argumenter = process.argv.slice(2);
 const filArg = argumenter.filter((a) => !a.startsWith('--') && (a.includes('/') || a.includes('.')));
 const navne = argumenter.filter((a) => !a.startsWith('--'));
-const valgte = argumenter.includes('--ændret') ? vælgÆndrede(filArg.length ? filArg : null) : navne.length ? navne : ALLE;
+// Målte tider pr. test i sekunder. Filen er kun til rækkefølgen og delene, så den behøver ikke passe præcist, og den skrives
+// kun med --gem-tider (ellers ville hver kørsel ændre den og give merge-konflikter)
+const TIDSFIL = `${MAPPE}tider.json`;
+const tider = existsSync(TIDSFIL) ? JSON.parse(readFileSync(TIDSFIL, 'utf8')) : {};
+let valgte = argumenter.includes('--ændret') ? vælgÆndrede(filArg.length ? filArg : null) : navne.length ? navne : ALLE;
+const delArg = argumenter.find((a) => a.startsWith('--del='));
+if (delArg) valgte = delOp(valgte, delArg.slice('--del='.length));
 if (argumenter.includes('--vis')) process.exit(0);
 if (!valgte.length) {
   console.log('Ingen ændrede filer, som testene afprøver.');
   process.exit(0);
+}
+
+// Deler testene i lige lange dele efter tiderne og giver den ønskede del ('2/4'). Den længste test lægges hver gang i den
+// del, der er kortest indtil nu. En test uden målt tid regnes for 60 s. Delene er ens på alle maskiner, og falder en test
+// ud, eller mangler en testfil i ALLE, stopper kørslen, så den ikke bliver grøn uden at have kørt det hele.
+function delOp(tests, tekst) {
+  const [, nr, antal] = (tekst.match(/^(\d+)\/(\d+)$/) ?? []).map(Number);
+  if (!(nr >= 1 && nr <= antal)) {
+    console.error(`--del=${tekst} forstås ikke. Skriv fx --del=2/4.`);
+    process.exit(1);
+  }
+  const tid = (t) => tider[t] ?? 60;
+  const dele = Array.from({ length: antal }, () => ({ tests: [], sek: 0 }));
+  for (const t of [...tests].sort((a, b) => tid(b) - tid(a) || (a < b ? -1 : 1))) {
+    const kortest = dele.reduce((a, b) => (b.sek < a.sek ? b : a));
+    kortest.tests.push(t);
+    kortest.sek += tid(t);
+  }
+  const samlet = dele.flatMap((d) => d.tests);
+  if (glemte.length || samlet.length !== tests.length || tests.some((t) => !samlet.includes(t))) {
+    console.error(`Delene giver ikke hele samlingen (${samlet.length} af ${tests.length}, uden for ALLE: ${glemte.join(', ') || 'ingen'}).`);
+    process.exit(1);
+  }
+  dele.forEach((d, i) => {
+    if (argumenter.includes('--vis') || i === nr - 1) console.log(`Del ${i + 1} af ${antal} (${d.tests.length} af ${tests.length} tests, ${d.sek} s i alt): ${d.tests.join(', ')}`);
+  });
+  return dele[nr - 1].tests;
 }
 
 // Finder de tests, som de ændrede filer (i forhold til main, og nye filer) kan påvirke. Røgtesten køres altid.
@@ -272,7 +308,7 @@ function kørTest(navn) {
     p.stderr.on('data', (d) => { ud += d; });
     // Højst 15 minutter pr. test. mars tog 591 af 600 s, da grænsen var 10 minutter (M8b, oktober 2026), og fejlede, når
     // tunge beregninger kørte ved siden af
-    const stop = setTimeout(() => p.kill(), 15 * 60 * 1000);
+    const stop = setTimeout(() => { ud += '\nFEJL: testen blev stoppet efter 15 minutter\n'; p.kill(); }, 15 * 60 * 1000);
     p.on('close', (kode) => {
       clearTimeout(stop);
       færdig({ navn, ok: kode === 0, linjer: ud.split('\n'), sek: Math.round((Date.now() - t0) / 1000) });
@@ -280,10 +316,6 @@ function kørTest(navn) {
   });
 }
 
-// Målte tider pr. test i sekunder. Filen er kun til rækkefølgen, så den behøver ikke passe præcist, og den skrives kun med
-// --gem-tider (ellers ville hver kørsel ændre den og give merge-konflikter)
-const TIDSFIL = `${MAPPE}tider.json`;
-const tider = existsSync(TIDSFIL) ? JSON.parse(readFileSync(TIDSFIL, 'utf8')) : {};
 // Røgtesten først (den siger hurtigst, om noget er helt galt), så tests uden målt tid (de kan være lange), så de længste
 const vægt = (navn) => (navn === 'roeg' ? Infinity : tider[navn] ?? 1e6);
 
@@ -301,11 +333,18 @@ async function arbejder() {
     console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn.padEnd(15)} ${tal.padEnd(16)} ${sek} s`);
     if (!ok) {
       dumpede.push(navn);
-      const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error/.test(l));
-      console.log((fejl.length ? fejl : linjer.slice(-15)).slice(0, 15).map((l) => `     ${l}`).join('\n'));
+      røde.set(navn, visFejl(linjer));
     }
   }
 }
+// De røde tjek i en test (eller de sidste linjer, hvis den gik ned uden at skrive et tjek)
+function visFejl(linjer) {
+  const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error/.test(l));
+  const vist = (fejl.length ? fejl : linjer.slice(-15)).slice(0, 15);
+  console.log(vist.map((l) => `     ${l}`).join('\n'));
+  return vist;
+}
+const røde = new Map(); // navn → de røde tjek i første forsøg
 await Promise.all(Array.from({ length: samtidig }, arbejder));
 // Fejlede noget, mens to kørte samtidig, så kør det igen alene
 const alene = [];
@@ -315,6 +354,7 @@ if (samtidig > 1 && dumpede.length) {
     const { ok, linjer, sek } = await kørTest(navn);
     const tal = [...linjer].reverse().find((l) => /\d+ OK, \d+ (FEJL|fejl)/.test(l))?.trim() ?? '';
     console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn.padEnd(15)} ${tal.padEnd(16)} ${sek} s (alene)`);
+    if (!ok) visFejl(linjer);
     if (ok) { alene.push(navn); dumpede.splice(dumpede.indexOf(navn), 1); }
   }
 }
@@ -328,4 +368,16 @@ if (argumenter.includes('--gem-tider')) {
   console.log(`Tiderne er gemt i tests/tider.json (${Object.keys(målte).length} målt, ${samtidig} ad gangen).`);
 }
 if (alene.length) console.log(`OBS: ${alene.join(', ')} fejlede sammen med en anden test, men bestod alene. Undersøg det, før det kaldes ustabilt.`);
-process.exit(dumpede.length ? 1 : 0);
+// På GitHub: et mærke pr. rød test (læses uden hele loggen, se tests/README.md) og en kort tabel på kørslens side
+if (process.env.GITHUB_ACTIONS) {
+  const udgang = (navn) => (alene.includes(navn) ? 'rød, bestod alene' : 'rød');
+  const kod = (t) => t.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A');
+  for (const [navn, linjer] of røde) console.log(`::error file=tests/${navn}.mjs,title=${navn} (${udgang(navn)})::${kod(linjer.join('\n').slice(0, 3000))}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const tabel = [...røde].map(([navn, linjer]) => `**${navn}** (${udgang(navn)})\n\n\`\`\`\n${linjer.join('\n')}\n\`\`\`\n`).join('\n');
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${valgte.length} tests, ${røde.size} røde, ${minutter} min\n\n${tabel}`);
+  }
+}
+const streng = argumenter.includes('--streng');
+if (streng && alene.length) console.log(`--streng: ${alene.join(', ')} tæller som rød.`);
+process.exit(dumpede.length || (streng && alene.length) ? 1 : 0);

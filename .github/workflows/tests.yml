@@ -1,0 +1,46 @@
+# Alle testene på GitHub efter hver ændring af koden på main. Se "Testene på GitHub" i tests/README.md.
+# Udgivelsen på GitHub Pages er en anden arbejdsgang og rører ikke denne (og omvendt).
+name: Tests
+
+on:
+  push:
+    branches: [main, claude/github-actions] # PRØVE: grenen fjernes før merge
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Et nyt push afbryder kørslen af det forrige
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Del ${{ matrix.del }} af ${{ strategy.job-total }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false # de andre dele kører færdig, så alle røde tests ses på én gang
+      matrix:
+        del: [1, 2, 3, 4] # en ny del skrives kun her: job-total følger med
+    env:
+      PLAYWRIGHT_VERSION: 1.63.0 # samme som i Claudes udviklingsmiljø
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Playwright (uden for projektet, så der ikke kommer en package.json)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+          echo "PLAYWRIGHT=$RUNNER_TEMP/playwright/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Testene
+        run: node tests/koer-alle.mjs --streng --del=${{ matrix.del }}/${{ strategy.job-total }}
