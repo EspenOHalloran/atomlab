@@ -3316,7 +3316,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .nulstil-knap:hover, .nulstil-knap[aria-expanded="true"] { color: var(--tekst); }
 #nulstilValg:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; }
 #nulstilValg .knap { display: grid; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left; white-space: normal; }
-#nulstilValg small { color: var(--svag); font-size: 13px; line-height: 1.35; }
+#nulstilValg:not([hidden]) { margin-bottom: 8px; }
+#nulstilValg small { color: var(--svag); font-size: 13px; font-weight: 400; line-height: 1.35; }
 /* Telefonen på langs: knapperne lidt tættere, så portalen får højden */
 @media (max-height: 500px) and (orientation: landscape) {
   #menu.karrusel-tilstand .menukort > .ture-kort { gap: 6px; }

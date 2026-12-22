@@ -1,0 +1,9 @@
+# Billederne på Ture-kortet
+
+Alle billeder i mappen er taget i AtomLab selv (skærmbilleder af turenes egne 3D-scener, december 2026) med
+`tests/vaerktoejer/tur-billeder.mjs`, og er beskåret til portalen i menuen (`js/turekort.js`). Filen hedder turens id
+fra `js/data/forloeb/liste.js`. Der er ingen billeder udefra ud over dem, scenerne selv bruger: Kilderne til planeternes
+og månernes overflader står i [billeder/solsystem/KILDER.md](../solsystem/KILDER.md) og i "Om AtomLab" i menuens hjælp.
+
+**En ny tur:** Kør `UD=mappe node tests/vaerktoejer/tur-billeder.mjs <turens id>`, vælg det flotteste øjeblik, og beskær det
+til et kvadrat på 640×640 (ca. 30 KB, højst 90 KB). Motivet skal stå i de øverste 55 %, for turens navn står nederst.
