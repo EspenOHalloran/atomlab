@@ -2,7 +2,7 @@
 // gang (og ikke efter "Udforsk selv"), guiden er væk, scenen står stille under gættet, hvert trins handling og "Næste ›"
 // uden handling, køen i trin 3, spændingen kryber op i trin 4 (også efter et tomt batteri), "Det så du" med to sider og
 // vejene, opgaverne b-lampe og b-sag, knapnavnene, "▶ Tur" og "Tag turen igen", og ionens størrelse i fokus "kø".
-import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, toBilleder } from './hjaelp.mjs';
 const b = await chromium.launch({ args: ARGS });
 const fejl = []; let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -50,6 +50,7 @@ await trin('omvej');
 const førFølg = await T(() => atomlabTest.batteri.forløb.skilte().length);
 await page.click('#batteri .fl-næste'); // før handlingen: delens visMig
 await page.waitForFunction(() => atomlabTest.batteri.tur().følg === 'rejser', null, { timeout: 10000, polling: 100 });
+await toBilleder(page); // ringen og skiltene sættes i det næste billede
 s = await B();
 const skilte2 = await T(() => atomlabTest.batteri.forløb.skilte().map((x) => x.tekst));
 await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' || (atomlabTest.batteri.kør(0.3), false), null, { timeout: 20000, polling: 200 });

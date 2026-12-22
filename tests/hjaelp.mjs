@@ -68,6 +68,19 @@ function ventendeSide(side) {
   return side;
 }
 
+// LANGSOMME_BILLEDER=300 node tests/koer-alle.mjs <test>: højst ét billede pr. 300 ms, mens alt andet er hurtigt. Sådan er
+// GitHubs maskiner (tegningen er langsom, resten hurtig), så en test, der læser tilstanden, før det næste billede er tegnet,
+// bliver rød her også (22. december 2026, docs/erfaringer/tests-under-belastning.md)
+const LANGSOMME_BILLEDER = Number(process.env.LANGSOMME_BILLEDER ?? 0);
+function bremsBilleder(ms) {
+  const tegn = globalThis.requestAnimationFrame.bind(globalThis);
+  globalThis.requestAnimationFrame = (f) => { const nu = performance.now(); return setTimeout(() => tegn(f), Math.ceil(nu / ms) * ms - nu); };
+}
+
+// Venter, til siden har tegnet to billeder. Det, der først sættes i det næste billede (en ring, et skilt, et nyt trins
+// scene), er så på plads, uanset hvor langsomt maskinen tegner. Bruges i stedet for en fast ventetid
+export const toBilleder = (page) => page.evaluate(() => new Promise((klar) => requestAnimationFrame(() => requestAnimationFrame(klar))));
+
 export const chromium = {
   async launch({ fuldGrafik = process.env.FULD_GRAFIK === '1', ventPåSkærme = true, ...valg } = {}) {
     const browser = await playwright.chromium.launch(valg);
@@ -87,6 +100,7 @@ export const chromium = {
     browser.newContext = async (...a) => {
       const ctx = nySideI(stilleKontekst(await nyKontekst(...a)));
       await ctx.addInitScript(() => { globalThis.atomlabTestHurtig = true; });
+      if (LANGSOMME_BILLEDER) await ctx.addInitScript(bremsBilleder, LANGSOMME_BILLEDER);
       return ctx;
     };
     browser.newPage = async (...a) => {

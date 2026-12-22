@@ -5,7 +5,7 @@
 // styrer højden, og højt oppe flyver Cassini igennem igen, og tavlen: et kort på en forkert række glider selv hen til den
 // rigtige), trin 5 (Liv), "Det så du" og "Leg frit" (laboratoriets kontakter og valget af
 // måne i bjælken), og konsollen er uden fejl.
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, toBilleder } from './hjaelp.mjs';
 import { EUROPA, ENCELADUS, FELT, lagVed, lagGrænser, isBundSyd, feltVed, ekstraFelt, SIDE, TEKST_STØRRELSE } from '../js/data/maaner/underisen.js';
 import { KORT, RÆKKER, FARVER, MÅNER, SELV, feltFarve, tavlensFarver, kortEfter } from '../js/data/maaner/tavle.js';
 import { UNDER_ISEN } from '../js/data/forloeb/under-isen.js';
@@ -136,12 +136,14 @@ if (!process.argv.includes('--uden-browser')) {
 
   // Trin 3: Enceladus forfra (ingen modlys). Kameraet drejes om bag månen: Så lyser fontænerne, og snittet åbner sig selv.
   await vent((t) => t.trin() === 'fontæner');
+  await toBilleder(side); // trinets scene og kameraets tur starter i det næste billede
   await f((t) => t.kameraFrem());
   const forfra = await f((t) => ({ m: t.modlys(), fokus: t.fokus(), europa: t.europaVist(), fontæner: t.fontænerVist() }));
   const sk3 = (await skilte()).map((s) => s.tekst);
   await f((t) => t.drejKamera([-0.85, 0, 0.5])); // (kameraet ser ca. 20° fra Solens retning, inden for de 30°)
   await spol(1);
   await vent((t) => t.fase() === 'så');
+  await toBilleder(side); // fontænerne tændes i det næste billede
   const modlys = await f((t) => t.modlys());
   tjek('trin 3 (B13 og B20): fontænerne er skjult, mens man gætter, skiltet "Sydpolen" står i scenen, og efter modlyset er fontænerne der',
     !forfra.fontæner && sk3.includes('Sydpolen') && (await f((t) => t.fontænerVist())), JSON.stringify([forfra.fontæner, sk3]));
@@ -213,13 +215,22 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og vejene (Flyv gennem fontænen, "Næste tur", Stå på Europa og Leg frit)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 3 && kort.næste?.efterPrimær && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Stå på Europa')) && veje.some((v) => v.startsWith('Leg frit')), veje.join());
   await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
+  await toBilleder(side); // laboratoriets kamera starter i det næste billede
   await spol(1);
   const styr = await side.evaluate(() => window.atomlabTest.solsystem.styr().map((s) => s.navn));
   tjek('"Leg frit": skyderen "Snit", kontakterne "Magnetfelt", "Hav", "Modlys" og "Navne", begge måner og tavlen foldet ind', ['Snit', 'Magnetfelt', 'Hav', 'Modlys', 'Navne'].every((n) => styr.some((s) => s?.startsWith(n))) && (await f((t) => t.enceladusVist() && t.europaVist() && !t.felt().vist && t.tavle().foldet && !t.tavle().iForløb)), styr.join());
   await side.screenshot({ path: `${UD}/lab.png` });
   // Rigtig størrelse i forhold til hinanden (jeres søns spørgsmål 8. december 2026): Europa er ca. 6,2 gange så bred som
   // Enceladus, også på skærmen
-  const str = await f((t) => ({ e: t.europaSkærm().r, n: t.enceladusSkærm().r }));
+  // (målt, når kameraet står stille: samme størrelse i to målinger i træk. Under turen derhen er forholdet et andet)
+  const mål = () => f((t) => ({ e: t.europaSkærm().r, n: t.enceladusSkærm().r }));
+  let str = await mål();
+  for (let i = 0, før = null; i < 20 && !(før && Math.abs(før.e - str.e) < 0.1 && Math.abs(før.n - str.n) < 0.1); i++) {
+    før = str;
+    await spol(0.5);
+    await toBilleder(side);
+    str = await mål();
+  }
   tjek('Europa og Enceladus i rigtig størrelse: ca. 6,2 gange så bred på skærmen, og teksten siger det (3.120 og 500 km)', Math.abs(str.e / str.n - EUROPA.r / ENCELADUS.r) < 0.35 && TEKST_STØRRELSE.includes('3.120 km') && TEKST_STØRRELSE.includes('500 km') && /[Rr]igtig størrelse i forhold til hinanden/.test(TEKST_STØRRELSE) && /rigtig størrelse i forhold til hinanden/.test(SIDE.ærligt), JSON.stringify([str, (str.e / str.n).toFixed(2)]));
   await side.click('#solsystem .bjælke-handling:has-text("Enceladus")');
   // (Fokus og modlys læses i samme kald som flyvningen, så kameraet ikke når at dreje videre. Europa skjules først i

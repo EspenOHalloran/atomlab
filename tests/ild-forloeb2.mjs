@@ -5,7 +5,7 @@
 // bevæger sig, står stille under pause og inden for scenen), trin 4 (rumstationen: tyngden glider langsomt, prikkerne står
 // næsten stille, og NASA's foto åbner og lukker), "Det så du" med kortet om kulilte, Ild 1's vej til den nye tur, "Næste ›"
 // før handlingen og et skærmskift, der rydder op.
-import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI, toBilleder } from './hjaelp.mjs';
 import { ILD_1, ILD_2 } from '../js/data/forloeb/ild.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -136,6 +136,7 @@ tjek('trin 3: ingen prikker og ingen skilte, mens man gætter. Et tryk på flamm
 // Trin 4: rumstationen. Tyngden glider fra 1 til 0 over ca. 3 s med "Ingen op og ned …" øverst og står stille under pause
 await næste();
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'rum' && atomlabTest.ild.tilstand().flamme === 'lys', null, { timeout: 10000, polling: 100 });
+await toBilleder(page); // skiltet "På Jorden" sættes i det næste billede
 const før3 = await T(() => atomlabTest.ild.skift());
 // Prikkerne står fremme fra trin 3 og bevæger sig på Jorden
 const jord = await T(() => { const a = atomlabTest.ild; const r0 = a.luft().ring; a.spol(0.6); const r1 = a.luft().ring; return { vist: a.luft().vist, flyt: Math.hypot(r1[0] - r0[0], r1[1] - r0[1]) }; });

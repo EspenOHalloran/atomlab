@@ -4,7 +4,7 @@
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
 // forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Galileis gåde, bogen og "Om Galilei" (G3, 21. december 2026) i test 6 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
-import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, toBilleder } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
 // side 1, "Hvad betød det?", slutTekst og vejene på side 2. Bagefter står side 2 fremme, så vejene kan trykkes
 const læsSlutBog = async (page) => {
@@ -2302,7 +2302,7 @@ for (const [navn, opsætning] of [['bladet', { viewport: { width: 1280, height: 
       // Bladet, der vendes, er en kopi af det gamle opslag og kan også rulle, så det skal være væk, og siderne hentet. Så to
       // billeder, for bjælken sættes i det næste billede (en fast ventetid på 700 ms var for kort 2 af 5 gange)
       await vent(page, () => !document.querySelector('#opdBog .bog-blad') && [...document.querySelectorAll('#opdBog img')].every((i) => i.complete || i.loading === 'lazy'), null, 15000);
-      await O(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await toBilleder(page);
       størrelser[`${w}x${h} ${side}`] = await O(() => {
         const ramme = document.querySelector('#opdBog > .bog-ramme').getBoundingClientRect(), nav = document.querySelector('#opdBog .bog-bund').getBoundingClientRect();
         const lag = [...document.querySelectorAll('#opdBog .bog-rul:not([hidden])')].map((l) => l.getBoundingClientRect());

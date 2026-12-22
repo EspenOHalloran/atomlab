@@ -59,6 +59,7 @@ await page.waitForTimeout(300);
 for (const [nr, forventet] of [[1, 'brun dværg'], [5, 'stjerne som Solen'], [9, 'kæmpestjerne']]) {
   await sætSkyder(nr);
   await tryk('Lad skyen falde sammen', 20);
+  const s0 = await T(() => atomlabTest.kosmos.fænomen().tilstand()); // læses før skærmbilledet, for imens løber tiden videre
   const tekst = await panel();
   tjek(`Ny stjerne: masse nr. ${nr} giver ${forventet}`, tekst.toLowerCase().includes(forventet.toLowerCase()), tekst);
   if (nr === 5) await page.screenshot({ path: `${UD}/stjerne-sol.png` });
@@ -66,7 +67,6 @@ for (const [nr, forventet] of [[1, 'brun dværg'], [5, 'stjerne som Solen'], [9,
   const st = () => T(() => atomlabTest.kosmos.fænomen().tilstand());
   if (nr === 1) { await T(() => atomlabTest.kosmos.spol(12)); const s1 = await st(); tjek('Ny stjerne: en brun dværg blæser ikke skyen væk', s1.fase === 4 && s1.boble === 0 && s1.ude > 0.9, JSON.stringify(s1)); }
   if (nr === 5) {
-    const s0 = await st();
     tjek('Ny stjerne: gasskyerne findes, og stjernen er tændt helt (blødt, før vinden)', s0.gas >= 50 && s0.tændt > 0.99 && s0.fase === 5 && s0.boble < 3, JSON.stringify(s0));
     await T(() => atomlabTest.kosmos.spol(3));
     const s1 = await st();

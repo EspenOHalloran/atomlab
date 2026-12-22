@@ -42,10 +42,15 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
           "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
           echo "PLAYWRIGHT=$RUNNER_TEMP/playwright/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
-      # De samme skrifttyper som i udviklingsmiljøet: Uden Inter bliver teksterne bredere, og tjek af pladsen bliver røde
+      # De samme skrifttyper som i udviklingsmiljøet: system-ui skal være Inter. Ellers bliver teksterne bredere, og tjek af
+      # pladsen bliver røde (som 56-prefer-inter.conf i udviklingsmiljøet)
       - name: Skrifttyper og maskinen
         run: |
           sudo apt-get install -y --no-install-recommends fonts-inter fonts-dejavu-core fonts-dejavu-mono fonts-liberation
+          for f in system-ui -apple-system 'Segoe UI' 'Helvetica Neue' sans-serif; do
+            echo "<alias><family>$f</family><prefer><family>Inter</family></prefer></alias>"
+          done | { echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd"><fontconfig>'; cat; echo '</fontconfig>'; } | sudo tee /etc/fonts/conf.d/56-prefer-inter.conf > /dev/null
+          fc-match system-ui | grep -q Inter
           for f in system-ui sans-serif serif monospace Georgia Arial; do echo "$f: $(fc-match "$f")"; done
           lscpu | grep -E 'Model name|^CPU\(s\)|Thread'
       # To ad gangen: maskinens fire kerner er langsommere end udviklingsmiljøets, så tre gav mange røde (22. december 2026)

@@ -29,6 +29,7 @@ Navngiv chatten "Orkestrator · AtomLab". Du styrer arbejdet i AtomLab, så brug
 - Ved `status: allowed_warning`: Bed de kørende sessioner pushe nu.
 - Ved et orkestratorskift sletter den gamle sine, **efter** at den nye har bestilt sine egne.
 
+0. **Testene på GitHub** (fra 22. december 2026, når `.github/workflows/tests.yml` er på `main`): `gh api "repos/EspenOHalloran/atomlab/actions/workflows/tests.yml/runs?branch=main&per_page=3" --jq '.workflow_runs[]|[.id,.status,.conclusion,.head_sha[0:7]]|@tsv'`. Er den nyeste færdige kørsel rød (`failure`), så følg "Er den rød" i [tests/README.md](../tests/README.md), og send fundet til sporet. `cancelled` er ikke en fejl.
 1. `list_sessions` (children: true) og for hver kørende session `list_events` med `kinds: ["assistant","result"]` (de seneste), så du ser, om den venter på svar.
 2. **Venter den på et go eller et valg**, så svar med `send_message`: Følg dens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, Retningen, stilguiden eller fakta. Er du uenig, så sig hvorfor, og vælg selv. Skriv valget ind i sporets fil (sessionen gør det, hvis du beder den om det) med "**valgt af orkestratoren 2026-xx-xx, kan ændres af jer**".
 3. **Er den færdig og merget**, så arkivér den (`archive_session`), og start den næste i sporet eller den næste frie opgave.

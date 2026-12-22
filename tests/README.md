@@ -40,6 +40,8 @@ gh api $R/actions/jobs/<job-id>/logs | grep -E "FEJL|OBS|bestod|fejlede"        
 ```
 `cancelled` betyder, at et nyere push tog over: Se på den nyeste kørsel.
 
+**Kan en rød test ikke genskabes her,** så prøv med langsomme billeder, som på GitHub: `LANGSOMME_BILLEDER=300 node tests/<test>.mjs`. Rettes med `toBilleder(page)` fra `tests/hjaelp.mjs`.
+
 **Er den rød:**
 1. Læs, hvilken test og hvilket tjek det er, og kør testen alene her (`node tests/koer-alle.mjs <test>`) på den samme `main`.
 2. Er den også rød her, er det en rigtig fejl fra en af de seneste merges: Find den, og ret den i det spor, den hører til.
