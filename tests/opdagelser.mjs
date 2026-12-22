@@ -826,14 +826,14 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const fase = (f) => vent(page, (f) => atomlabTest.opdagelser.forløb.fase() === f, f, 6000);
   const gæt = async () => { await page.click('.forløb-linje .fl-gæt >> nth=0'); return fase('gør'); };
   const S = (f, a) => O(f, a);
-  // Trin 1: Glasset virker, mens man gætter (stilguiden B1 og B4): At gnide lader gættet tone væk
+  // Trin 1, 2 og 4 har intet gæt (B4, docs/plan-faerre-gaet.md), så man går direkte i gang
+  const start1 = await S(() => atomlabTest.opdagelser.forløb.fase());
   await S(() => atomlabTest.opdagelser.scene().slib(0.5));
   const halv = await S(() => ({ skarp: atomlabTest.opdagelser.scene().tilstand().skarp, fase: atomlabTest.opdagelser.forløb.fase() }));
   await S(() => atomlabTest.opdagelser.scene().slib(1));
-  const linse = (await fase('så')) && halv.skarp === 0.5 && halv.fase === 'gør';
+  const linse = (await fase('så')) && halv.skarp === 0.5 && halv.fase === 'gør' && start1 === 'gør';
   await page.click('.forløb-linje .fl-næste');
-  // Trin 2: Hvert gæt får sit eget svar under Så. Forbi målet giver et vink med det samme, og nat 15 falder selv på 16
-  await gæt();
+  // Trin 2: Forbi målet giver et vink med det samme, og nat 15 falder selv på 16. "Hvorfor …?" står under Så
   await S(() => atomlabTest.opdagelser.scene().nat(19));
   const forbi = await O(() => document.querySelector('.forløb-linje .fl-vink')?.textContent ?? '');
   await S(() => atomlabTest.opdagelser.scene().nat(14));
@@ -843,12 +843,13 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const nætter = (await fase('så')) && ikkeEndnu.fase === 'gør' && !ikkeEndnu.vink && /16 nætter/.test(forbi)
     && (await S(() => atomlabTest.opdagelser.scene().tilstand().nat)) === 16 && (await vent(page, () => atomlabTest.opdagelser.scene().tilstand().navn))
     && (await O(() => document.querySelector('#opdBog .hs-nat-tekst')?.textContent.startsWith('10. april 1655')));
-  const svar = await O(() => document.querySelector('.forløb-linje .fl-svar')?.textContent ?? '');
+  const svar = await O(() => document.querySelector('.forløb-linje .fl-mere')?.textContent ?? '');
   // Under Så virker skyderen stadig (B1)
   await S(() => atomlabTest.opdagelser.scene().nat(5));
   const legVidere = (await S(() => atomlabTest.opdagelser.scene().tilstand().nat)) === 5;
   await page.click('.forløb-linje .fl-næste');
-  // Trin 3: helt åben giver et vink, og tæt på kanten (2,5°) tæller. Bagefter kan den skarpe ring drejes under Så
+  // Trin 3: turens eneste gæt, og "Gæt først" er blevet til en invitation. Helt åben giver et vink, og tæt på kanten (2,5°) tæller. Bagefter kan den skarpe ring drejes under Så
+  const invitation = await O(() => document.querySelector('.forløb-linje .fl-lille')?.textContent);
   await gæt();
   await S(() => atomlabTest.opdagelser.scene().drej(8));
   await page.waitForTimeout(400);
@@ -857,27 +858,25 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const helt = await O(() => document.querySelector('.forløb-linje .fl-vink')?.textContent ?? '');
   await S(() => atomlabTest.opdagelser.scene().drej(2.5));
   const kanten = (await fase('så')) && lyser === 'hevelius' && /Mere åben/.test(helt) && (await S(() => atomlabTest.opdagelser.scene().tilstand().løft)) === 1;
+  const ringSvar = await O(() => document.querySelector('.forløb-linje .fl-svar')?.textContent ?? '');
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().løftet);
   await S(() => atomlabTest.opdagelser.scene().drej(-10));
   const drejet = (await S(() => atomlabTest.opdagelser.scene().tilstand().B)) === -10;
-  tjek('stien i fortællingen: scenen virker, mens man gætter, og under Så, forbi målet giver et vink, tæt på tæller, og gættet får sit eget svar',
-    linse && halv.fase === 'gør' && /følge med Saturn/.test(svar) && legVidere && drejet, JSON.stringify({ halv, svar, legVidere, drejet, forbi, helt }));
+  tjek('stien i fortællingen: trin 1 og 2 starter uden gæt, scenen virker også under Så, forbi målet giver et vink, tæt på tæller, og gættet i trin 3 får sit eget svar',
+    linse && halv.fase === 'gør' && /følge med Saturn/.test(svar) && invitation === 'Gæt, eller tryk Næste ›.' && /igen/.test(ringSvar) && legVidere && drejet, JSON.stringify({ start1, halv, svar, invitation, ringSvar, legVidere, drejet, forbi, helt }));
   await page.click('.forløb-linje .fl-næste');
-  // Trin 4 (H3): Mens man gætter, står Saturn uden arme i kikkerten, for bunkerne afslører svaret (B20, 30. november 2026).
-  // Et tryk på Saturn giver bunkerne (scenen virker også under gættet). Et forkert bogstav tæller ikke, ANNULO lægges på
+  // Trin 4 (H3): intet gæt, så bunkerne står der med det samme. Et forkert bogstav tæller ikke, ANNULO lægges på
   // plads, og resten af sætningen flyver på plads, til alle 62 bogstaver er brugt
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'annulo');
-  const underGæt = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
-  await page.click('#opdBog .hs-lærred');
   await vent(page, () => document.querySelectorAll('#opdBog .ag-bunke').length === 17);
   const forkert = await S(() => atomlabTest.opdagelser.scene().bogstav('c'));
   const efterForkert = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), ag: atomlabTest.opdagelser.scene().tilstand().anagram, kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent, bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
   for (const b of 'annulo') await S((b) => atomlabTest.opdagelser.scene().bogstav(b), b);
   const annulo = await fase('så');
   const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, ord: [...document.querySelectorAll('#opdBog .ag-ord')].map((o) => o.querySelector('.ag-latin').textContent).join(' '), så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
-  tjek('trin 4: Saturn uden arme under gættet og 17 bunker i stedet for lærredet efter et tryk, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
-    underGæt.fase === 'gæt' && underGæt.bunker === 0 && underGæt.lærred !== 'none' && !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
-    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ underGæt, forkert, efterForkert, ag }));
+  tjek('trin 4: 17 bunker i stedet for lærredet fra starten, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
+    !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
+    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
   const slut = await læsSlutBog(page);
@@ -1280,7 +1279,7 @@ for (const [navn, opsætning] of [
   const mål = [];
   for (const trin of ['linse', 'naetter', 'kanten']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
-    await page.click('.forløb-linje .fl-gæt >> nth=0');
+    if (trin === 'kanten') await page.click('.forløb-linje .fl-gæt >> nth=0');
     await page.waitForTimeout(250);
     mål.push(await O(() => {
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;

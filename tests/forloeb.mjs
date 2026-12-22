@@ -13,8 +13,9 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 // Teksterne holder skabelonens grænser (docs/fable/E3-forloeb.md)
 const ord = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const forLange = FØRSTE_ATOM.trin.filter((t) => ord(t.spørg) > 16 || ord(t.så) > 22 || (t.ord ?? []).length > 2);
-tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, mindst to gæt',
-  FØRSTE_ATOM.trin.length >= 3 && FØRSTE_ATOM.trin.length <= 6 && !forLange.length && FØRSTE_ATOM.trin.filter((t) => t.gæt).length >= 2,
+tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, og højst to gæt med præcis ét rigtigt svar (B4)',
+  FØRSTE_ATOM.trin.length >= 3 && FØRSTE_ATOM.trin.length <= 6 && !forLange.length && FØRSTE_ATOM.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'proton2'
+  && FØRSTE_ATOM.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1),
   forLange.map((t) => t.id).join(', '));
 // Opsamlingen (nr. 16, M3, M7 og M8 i docs/plan-mindre-paa-skaermen.md afsnit 3): Alle ture har den, "Hvorfor er det
 // spændende?" har højst to sætninger og "Hvad betød det?" højst tre, og ingen sætning står i to ture
@@ -82,11 +83,8 @@ await page.waitForTimeout(2600);
 tjek('mærket forsvinder af sig selv igen (efter ca. 2 s)', !(await T(() => atomlabTest.vaerksted.forløb.færdigKort())) && !(await T(() => document.querySelector('.færdig-lag'))));
 await page.click('.fl-næste');
 f = await F();
-// Gættet er en invitation: Trinets knap står der også, og "Næste ›" er stille
-const gætFørst = f.trin === 'elektron' && f.fase === 'gæt' && await synlig('.fl-gæt') && await synlig('.fl-handling')
-  && await T(() => document.querySelector('.fl-næste')?.classList.contains('stille'));
-await page.click('.fl-gæt >> nth=1');
-// Efter gættet: Instruksen står hvidt, og spørgsmålet er tonet ned
+// Trin 2 har intet gæt (B4, docs/plan-faerre-gaet.md): Instruksen står hvidt med det samme, og spørgsmålet er tonet ned
+const udenSvar = f.trin === 'elektron' && f.fase === 'gør' && !(await synlig('.fl-gæt')) && await synlig('.fl-handling');
 const hvidt = await T(() => ({ spurgt: Boolean(document.querySelector('.fl-spurgt')), gør: document.querySelector('.fl-gør')?.textContent ?? '' }));
 await page.click('.fl-handling'); // trin 2: + Elektron
 // "Grundstoffet flyver hjem" (E20): Under turen er tabellen skjult, så lyset flyver til et mærke øverst i scenen. Mærket ligger i scenens lag,
@@ -101,17 +99,20 @@ await page.screenshot({ path: `${UD}/trin2-mærke.png` });
 tjek('under turen flyver hydrogen hjem til et mærke i scenen ("Nyt grundstof: Hydrogen", 0 → 1 af 118), linjen står stille, og fokus bliver',
   hjemFør.h?.nr === 1 && hjemFør.h.mål === 'mærke' && /0 af 118/.test(hjemFør.m?.tekst) && /Hydrogen/.test(hjem.m?.tekst) && /1 af 118/.test(hjem.m?.tekst)
   && hjem.iScenen && !hjem.iMærket && hjem.knapper === 0 && hjem.linje, JSON.stringify({ hjemFør, hjem }));
-tjek('"Næste ›" står der i alle faser (stille før handlingen), under Så ingen døde knapper, gæt og knap står samtidig, og efter gættet står instruksen hvidt',
-  næsteStille && knapUnderSå && gætFørst && hvidt.spurgt && /elektron/i.test(hvidt.gør), JSON.stringify({ næsteStille, knapUnderSå, gætFørst, hvidt }));
 const fagord = await T(() => [...document.querySelectorAll('.fl-tekst .fagord')].map((k) => k.dataset.ord).join(' '));
 f = await F();
 const hydrogen = f.p === 1 && f.e === 1;
 // "‹" fra trin 3 går tilbage til trin 2, og atomet er igen, som det var, da trin 2 begyndte
 await page.click('.fl-næste');
+// Trin 3: Gættet er en invitation: Trinets knap står der også, og "Næste ›" er stille
+f = await F();
+const gætFørst = f.trin === 'proton2' && f.fase === 'gæt' && await synlig('.fl-gæt') && await synlig('.fl-handling')
+  && await T(() => document.querySelector('.fl-næste')?.classList.contains('stille'));
+tjek('"Næste ›" står der i alle faser (stille før handlingen), under Så ingen døde knapper, trin 2 har intet gæt og instruksen hvidt, og i trin 3 står gæt og knap samtidig',
+  næsteStille && knapUnderSå && udenSvar && gætFørst && hvidt.spurgt && /elektron/i.test(hvidt.gør), JSON.stringify({ næsteStille, knapUnderSå, udenSvar, gætFørst, hvidt }));
 await page.click('.fl-tilbage');
 f = await F();
 const tilbage = f.trin === 'elektron' && f.p === 1 && f.e === 0;
-await page.click('.fl-gæt >> nth=1');
 await page.click('.fl-handling');
 await fase('så');
 await page.click('.fl-næste');

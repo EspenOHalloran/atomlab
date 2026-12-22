@@ -221,7 +221,8 @@ const FØRSTE_ATOM_DEL = {
     proton2: {
       start: trinStart(1, 0, 1), knapper: [plus('p', 'Proton', 'proton', 2)], færdig: () => tilstand.p === 2, visMig: () => ændr('p', 1),
       // Hvorfor kernen ryster (Så siger det også, men her står det, hvor det sker)
-      skilte: [{ tekst: 'Protonerne skubber hinanden væk', punkt: vedKernen }],
+      // og svaret på gættet: hvilket grundstof det er nu
+      skilte: [{ tekst: 'Protonerne skubber hinanden væk', punkt: vedKernen }, { tekst: 'To protoner: helium', punkt: vedKernen }],
     },
     neutroner: {
       start: trinStart(2, 0, 1),
