@@ -118,6 +118,22 @@ for (const id of ['mars', 'jupiter', 'saturn']) {
 tjek('sker ikke med "reducer bevægelse"', rolig.every(Boolean), JSON.stringify(rolig));
 await r.context().close();
 
+// Titan set langt væk må ikke gøre billedet sort: Disens tanh gav NaN, og gløden bredte det ud til hele billedet (22. december
+// 2026). Derfor med fuld grafik. Billedet med stjerner, Saturn og ringe fylder over 100 KB, et sort 12 KB.
+const g = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const t = await (await g.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true })).newPage();
+t.setDefaultTimeout(120000);
+await t.goto(`${ADRESSE}/?test#solsystem`);
+await t.evaluate(async () => { globalThis.V = (await import('/js/scene3d.js')).verden; atomlabTest.solsystem.vælg('saturn'); atomlabTest.solsystem.fænomen().ankomst().test.hold(1); });
+await t.waitForFunction(() => !atomlabTest.solsystem.fænomen().ankomst().kører && V.målAfstand === null);
+await t.waitForTimeout(1000);
+await t.evaluate(() => { V.styring.autoRotate = false; V.kamera.position.set(70, 10, 60); });
+await t.waitForTimeout(1500);
+const kb = (await t.screenshot({ path: `${UD}/titan-langt-vaek.png`, clip: { x: 0, y: 60, width: 820, height: 500 } })).length / 1024;
+const titan = await t.evaluate(() => { const p = atomlabTest.solsystem.fænomen().månePlads('Titan'); return p.x > 0 && p.x < innerWidth; });
+tjek('Titan langt væk gør ikke billedet sort (NaN i disen)', titan && kb > 50, JSON.stringify([titan, Math.round(kb)]));
+await g.close();
+
 console.log(fejl.length ? 'Konsol: ' + fejl.join(' | ') : 'Konsol: ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);
 await b.close();

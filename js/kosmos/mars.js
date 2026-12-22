@@ -265,6 +265,8 @@ export default {
     });
     mars.mesh.add(skyer.mesh); // skyerne drejer med Mars
     const luft = lavLuft({ skala: S, radius: MARS_R, polRadius: MARS_POL, H: SKALAHØJDE, hMin: -8, tusmørke: TUSMØRKE, styrke: 0.55 });
+    const luftStyrke = luft.mesh.material.uniforms.styrke;
+    const LUFT_STYRKE = luftStyrke.value;
     const R = mars.radius;
     const sol = new THREE.Vector3(1, 0.06, 0.62).normalize(); // Solens retning i systemet (lyset kommer herfra)
     // Aksen hælder 25,19° på tværs af Solens retning (nordligt forårsjævndøgn: nordpolen lidt mod kameraet), og ved
@@ -1445,6 +1447,9 @@ export default {
         rejse.grænser(minNu, R * 15);
       }
       rejse.opdater(ankomst.opdater(dt));
+      // Luftens kant er kun ca. én pixel bred, og i modlys er den så lys, at gløden bliver til perler, der flimrer, på
+      // tablet og telefon (gløden er grovere dér). Under ankomsten dæmpes den, som når et kamera blænder ned
+      if (LAV_KVALITET) luftStyrke.value = LUFT_STYRKE * (ankomst.kører ? THREE.MathUtils.lerp(0.13, 1, THREE.MathUtils.smoothstep(ankomst.fremme, 0.45, 0.65)) : 1);
       if (ståVent?.fløjet) {
         if (lægKø) lægÉt();
         else if (ståVent.hentet) forbered(ståVent);
