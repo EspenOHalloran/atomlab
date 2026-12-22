@@ -3,7 +3,7 @@
 *Opdateret 22. december 2026 kl. 10.55 af orkestrator (4), led 6 af 8. Den nyeste orkestrator følger [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Linje 1 og turlinjen er lavet (himlen og ankomsten: #759). Kører: "Næste tur" (Forløb) og plasma og glimt (Småting). A4 venter stadig på jeres øjne på Vesta og Ceres.
+- **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Linje 1 og turlinjen er lavet (himlen og ankomsten: #759). Kører: "Næste tur" (Forløb) og plasma og glimt (Småting). Derefter færre gæt PR 1 (Forløb) og PR 2 (Gåderne), jeres go 22. december. A4 venter stadig på jeres øjne på Vesta og Ceres.
 - **Merget 22. december:** Vesta (#743), sikkerhedstjekkene (#745), Europas skygger (#746, venter på jeres øjne), Galileis oversættelse (#748), Ceres (#749, A3 er færdig), Reaktorens pladstjek (#750) og eftersynet af turene, panelerne og UX/UI (#752), reviewet af 3D (#754) og den korte prøveliste (#755).
 - **Merget 21. december:** Småtings fire rester (#734), advarslen om tokens (#737), Galilei G3 (#739) og Asteroidebæltet A3a (#740, kun kort og tal, intet kan ses endnu).
 - **Kæden af sessioner:** `get_session` viser `lineage: depth, limit 8`. Det ser ud til at være, hvor mange led en session kan starte en ny session i, og hvert orkestratorskift bruger ét led. Starter I selv en ny orkestrator, begynder tællingen forfra. Orkestratoren fra 21. december kl. 22 var led 2.
@@ -12,7 +12,6 @@
 - **Næste forslag (kræver jeres go):** Jorden tæt på Mars, Newton-bogen (bog nr. 10, faktagrundlag klar).
 
 ## Venter på jer
-- **Færre gæt i turene:** de otte valg i [plan-faerre-gaet.md](plan-faerre-gaet.md), afsnit 6 (anbefaling: ja til 1-7, nej til 8).
 - **Testene:** svar på forslaget i [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md).
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
 - **Jeres målinger** (trinene i Ikke afprøvet): skyggerne (#699), stenene tæt på (#701: runde eller for bløde?) og fyldlyset (#702) på RTX og Iris Xe, og Tab A11.

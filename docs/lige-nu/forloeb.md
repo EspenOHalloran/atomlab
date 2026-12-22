@@ -20,4 +20,6 @@
 
 **B20 er færdig (30. november 2026):** Alle 19 ture følger stilguidens B20 og har introduktionen i trin 1 ([plan-b20-ture.md](../plan-b20-ture.md), session 1-8). Næste i sporet er prøven med sønnen og Serie 2 nr. 5 (ovenfor).
 
-**Spørgsmål til jer:** De otte valg i afsnit 6 i [planen for færre gæt](../plan-faerre-gaet.md) (skrevet 22. december 2026, #762, kun et dokument): fra 92 til 36 gæt i turene, og videre i Gåderne uden at gætte. Anbefaling: ja til 1-7, nej til 8. Intet bygges, før I har svaret. PR 1 må ikke køre samtidig med "Næste tur", for begge retter `js/forloeb.js`.
+**Spørgsmål til jer:** ingen lige nu.
+
+**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 (reglen, "Gæt først", Dit første atom, Under isen og Saturns ører) er næste efter "Næste tur". PR 3-7 venter, til I har prøvet PR 1 og 2.
