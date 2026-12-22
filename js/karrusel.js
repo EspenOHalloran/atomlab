@@ -13,12 +13,13 @@ import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } fr
 import { VERDENER } from './skaerme.js';
 import { nulstilFremgang } from './fremgang.js';
 import { lavGrafikvalg } from './grafikvalg.js';
+import { lavTureKort, startTureKort } from './turekort.js';
 import { lavTurlinje, startTurlinje, turlinjeVerden, turlinjeLandet, ingenTureTaget, visTureDialog } from './turlinje.js';
 
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
 export { VERDENER };
-const OPSLAG = new Set(['biblioteket']); // står uden for skalaen "atomkernen … universet"
+const OPSLAG = new Set(['biblioteket', 'ture']); // står uden for skalaen "atomkernen … universet"
 const START = 'vaerksted';
 const NØGLE = 'atomlabSidsteDel';
 const SYNLIG = 1.6; // kort længere end dette (i kort) fra forreste plads er skjult (de to bagerste står bag atomet)
@@ -130,7 +131,7 @@ export function lavKarrusel({ fremgang, radius }) {
   if (!LAV_KVALITET) menu.classList.add('karrusel-glas');
   const bane = menu.querySelector('.menukort');
   // Verdenernes kort, med delenes links flyttet ind som knapper
-  kort = VERDENER.map((v) => lavVerden(v, bane));
+  kort = VERDENER.map((v) => (v.id === 'ture' ? lavTureKort(v) : lavVerden(v, bane)));
   bane.prepend(...kort);
 
   // Scenen: elektronbanen (SVG), et lys under kortet forrest og kortene
@@ -163,7 +164,7 @@ export function lavKarrusel({ fremgang, radius }) {
     knap.dataset.verden = verdenAf(k);
     knap.append(lilleIkon(k));
     knap.addEventListener('click', () => gåTil(i));
-    if (OPSLAG.has(verdenAf(k))) række.append(skille);
+    if (OPSLAG.has(verdenAf(k)) && !skille.parentNode) række.append(skille);
     række.append(knap);
     return knap;
   });
@@ -299,7 +300,7 @@ export function startKarrusel() {
     a.classList.toggle('klaret', klaret(delAf(a)));
   }
   VERDENER.forEach((v, j) => {
-    const færdig = v.dele.every(klaret);
+    const færdig = v.dele.length > 0 && v.dele.every(klaret);
     kort[j].classList.toggle('klaret', færdig);
     ikoner[j].classList.toggle('klaret', færdig);
   });
@@ -308,6 +309,7 @@ export function startKarrusel() {
   træk = null;
   snur = null;
   midt = -1;
+  startTureKort(ny);
   startTurlinje(VERDENER[i].id, ny);
   læg();
   tegn(0);

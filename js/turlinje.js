@@ -29,7 +29,8 @@ export function lavTurlinje(valg) {
   linje = document.createElement('div');
   linje.className = 'turlinje';
   linje.innerHTML = `<button class="tur-start"><span aria-hidden="true">▶\uFE0E</span><span class="tl-tekst" aria-live="polite"><span class="tl-hvor"></span><span class="tl-navn"></span><span class="tl-trin"></span></span></button>
-    <div class="tur-stille"><button class="overrask-knap" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button><button class="alle-ture-knap">Alle ture</button></div>`;
+    <div class="tur-stille"><button class="overrask-knap" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button><button class="alle-ture-knap">Alle ture</button></div>
+    <button class="tl-alle">Alle ${FORLØB.length} ture <span aria-hidden="true">›</span></button><button class="tl-fremgang">Din fremgang</button>`;
   knap = linje.querySelector('.tur-start');
   knap.addEventListener('click', () => {
     if (linje.classList.contains('snurrer')) return; // turen er ikke vist endnu
@@ -71,6 +72,7 @@ export function turlinjeVerden(id) {
 
 function tegn() {
   if (linje.classList.contains('snurrer')) return;
+  linje.classList.toggle('ved-ture', verden === 'ture');
   const { tur, igen } = turTilVerden(verden, forløbTaget);
   vist = overrasket ?? tur;
   const hvor = ny && vist.id === START ? 'Start her:' : `${igen ? 'Tag igen' : 'Tur'} i ${verdenFor(vist).navn}:`;

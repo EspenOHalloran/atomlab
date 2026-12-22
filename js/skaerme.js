@@ -37,6 +37,7 @@ export const VERDENER = [
   { id: 'elektricitet', navn: 'Elektricitet', motiv: 'batteri' },
   { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
   { id: 'biblioteket', navn: 'Biblioteket', motiv: 'ordbog' },
+  { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js
 ].map((v) => ({ ...v, dele: SKÆRME.filter((s) => s.verden === v.id).map((s) => s.id) }));
 
 export const skærmMed = (id) => SKÆRME.find((s) => s.id === id) ?? null;

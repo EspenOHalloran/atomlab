@@ -9,6 +9,8 @@
 - **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
 - Koden: [forloeb-slut.md](../kode/forloeb-slut.md).
 
+**I gang (22. december 2026): Ture-kortet** på grenen `claude/ture-kortet`. Tre udkast er lavet ([pc](../skitser/ture-kort-pc-22dec.jpg), [tablet](../skitser/ture-kort-tablet-22dec.jpg)) og venter på jeres valg. Resten står i [prompt-turlinje-3.md](../prompt-turlinje-3.md).
+
 **Næste:** Færre gæt PR 1 (nederst), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
