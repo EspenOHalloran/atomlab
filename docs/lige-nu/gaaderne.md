@@ -4,7 +4,7 @@
 
 **Senest lavet (22. december 2026): Gåde 6 "Hvor stopper det periodiske system?" er bygget** (`grundstof119`, status prøve). Trin 1: "Skyd" calcium mod californium. Det første skud går forbi, det andet preller af, og det tredje smelter sammen (glimt og slowmotion) til oganesson, der falder fra hinanden 118 → 116 → 114 → 112 og deler sig. Trin 2: kortet over kerner, der zoomer ind på øen som et stiplet bud. Trin 3: cyklotronen og "119?". På det sidste billede er der en vej til Værkstedet ("Byg nummer 118", ny `data-gaa="vaerksted:118"`). Koden: [gaader-scener.md](../kode/gaader-scener.md), tallene: [fakta-gaader-grundstof119.md](../fakta-gaader-grundstof119.md).
 
-**Skinnen er stadig en åben sti:** Ringen ved 8 gåder så forkert ud (naboerne var ude af billedet, og lysene fra den anden side stod midt i gåden i fokus), så `LUKKES_VED` er hævet fra 8 til 12. Listen har 11 gåder.
+**Skinnen er stadig en åben sti:** Ringen ved 8 gåder så forkert ud (naboerne var ude af billedet, og lysene fra den anden side stod midt i gåden i fokus), så `LUKKES_VED` er hævet fra 8 til 12. Listen har 11 gåder (valgt af orkestratoren 2026-12-22, kan ændres af jer).
 
 **Næste:** Jeres prøve (nr. 26 i [Ikke afprøvet](../ikke-afproevet.md)). **Slå Dubnas resultat op:** De holdt 29. oktober 2026 et seminar om resultaterne af det første forsøg med 119, men resultatet står på `jinrmag.jinr.ru`, som er lukket i miljøet. Er der et svar, bliver det til `nyt` på kortet (se [faktafilen](../fakta-gaader-grundstof119.md)).
 
