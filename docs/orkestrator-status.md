@@ -1,14 +1,15 @@
 # Orkestratoren: status
 
-*Opdateret 22. december 2026 kl. 22.20 (dansk tid) af orkestrator (11), session_01VDmQu7XY78yxnrK7BxoWpz, led 5 af 8, som følger [prompt-orkestrator-22dec-11.md](prompt-orkestrator-22dec-11.md). Afløseren: [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 22. december 2026 kl. 22.35 (dansk tid) af orkestrator (12), session_01VDmQu9z2dKk94Ra3QntHpu, led 6 af 8, som følger [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (22. december kl. 22.20 dansk tid, tre af tre pladser):**
+- **Kører (22. december kl. 22.35 dansk tid, tre af tre pladser):**
   - Lys og farver · PR 3 "Laboratoriet" (første halvdel): session_01VDmQuAnHTQDmNZJjxsFYJH, `claude/lys-3`, prøve nr. 32.
   - Videnskabsfolkene · Newton N2: session_01VDmQu8vifDoG4PLv9HBhbF, `claude/newton-n2`, prøve nr. 30. Bygget, de sidste tests kører.
   - Solsystemet · Ankomst på Mars, Jupiter og Saturn (2): session_01VDmQu7W9XVCmAkZ5banxvq, `claude/ankomst-2`, prøve nr. 31. Koden er skrevet, resten mangler.
-- **Godkendt af jer 22. december ("ja, merge både 808 og 806"), men skal have main flettet ind først:** #808 Færre gæt PR 3 (session_01VDmQuBoBK3r12q41f4BHMZ, prøve nr. 27) og #806 Gåde 6 (session_01VDmQu98YKT2RL7ZL89gNrF, prøve nr. 26, har en konflikt i et testdokument).
+- **Merget efter jeres ord "ja, merge både 808 og 806":** Færre gæt PR 3 (#808, prøve nr. 27) og Gåde 6 (#806, prøve nr. 26). Næste ledige nummer på prøvelisten: 33.
+- **Næste, når en plads bliver fri:** Færre gæt PR 4 (prompten i [forloeb.md](lige-nu/forloeb.md)), anden halvdel af Lys PR 3, Newton N3 og gåden om mørk energi.
 - **Jeres ord til natten (22. december kl. ca. 22.15):** "Jeg går i seng nu. Du er chefen. Du træffer beslutninger hvis nødvendigt." Rammerne står i [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md).
 - **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24), Newtons drejebog (#802) Lys og farver PR 1 (#804, prøve nr. 25) Newtons forside (#807, prøve nr. 29) og Lys og farver PR 2 (#810, prøve nr. 28).
 - **Spørgsmål til jer:** de nye gæt (bygget i N2) eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
