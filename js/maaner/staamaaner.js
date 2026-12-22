@@ -1726,6 +1726,7 @@ export default {
         fontænerTil: (til) => { fontæneKontakt = til; if (fontæner) fontæner.vis = til; },
         // Målepakken (L5, som kontakterne i måleren): 'nær' (isklumper, rimfrost og småsten), 'blokke', 'skygger',
         // 'planet', 'spejl' (Titan) og 'fontæner' til og fra. Giver delenes tilstand.
+        skyggeFelter: () => land?.skyggeFelter?.() ?? null, // (pixel med skygge i blokkenes store og nære felt, Europa)
         målDel: (navn, til) => {
           if (navn === 'nær') land?.nærTest(til);
           else if (navn === 'fontæner') { fontæneKontakt = til; if (fontæner) fontæner.vis = til; }
