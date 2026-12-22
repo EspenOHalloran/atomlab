@@ -2,9 +2,11 @@
 
 *Skrevet 22. december 2026, da den første session nåede 250.000 tokens. Spor Solsystemet, ny session, Opus, effort høj. Navn på chatten: "Solsystemet · Ankomst til Mars, Jupiter og Saturn (2)". Slet ikke filen, men flyt den til `docs/arkiv/`, når opgaven er merget.*
 
-**Opgaven:** Gør ankomsten fra natsiden på Mars, Jupiter og Saturn færdig og merget (nr. 4 i [review-3d.md](review-3d.md), punkt 5 i køen "Byg mest muligt" i [koereplan.md](koereplan.md), go er givet der). Arbejd videre på grenen `claude/ankomst-2`. Big Bang med plasmaet hører ikke med.
+**Færdig og flyttet hertil 22. december 2026.**
 
-**Læs:** [lige-nu/solsystemet.md](lige-nu/solsystemet.md), [kode/ankomst.md](kode/ankomst.md), `js/solsystem/ankomst.js` og `git diff origin/main...claude/ankomst-2`. Tjekliste F. Læs ikke hele `mars.js`, `jupiter.js` og `saturn.js`.
+**Opgaven:** Gør ankomsten fra natsiden på Mars, Jupiter og Saturn færdig og merget (nr. 4 i [review-3d.md](../review-3d.md), punkt 5 i køen "Byg mest muligt" i [koereplan.md](../koereplan.md), go er givet der). Arbejd videre på grenen `claude/ankomst-2`. Big Bang med plasmaet hører ikke med.
+
+**Læs:** [lige-nu/solsystemet.md](../lige-nu/solsystemet.md), [kode/ankomst.md](../kode/ankomst.md), `js/solsystem/ankomst.js` og `git diff origin/main...claude/ankomst-2`. Tjekliste F. Læs ikke hele `mars.js`, `jupiter.js` og `saturn.js`.
 
 ## Lavet (koden er skrevet)
 - `lavAnkomst` er stadig den ene fælles funktion. Nye valg: `slut()` (Jupiter stiller selv kameraet i første billede), `tæt`, `bort` (hvornår kameraet trækker sig væk) og `skær` (Solens glød får `skærTekstur` under ankomsten og sin gamle tekstur bagefter). `brugte(h)`: Trykket, der springer over, må ikke også vælge en måne eller et navn (brugt i `vedNed` på alle tre).
@@ -13,7 +15,7 @@
 - **Jupiter:** Støvringen i modlys, og så båndene i skråt lys (`bort: 0.58`). I `første` springes `helJupiter(START)` over, når `ankomst.venter`.
 - `ankomst.stop()` står i alle flyvninger og i `stop()`. Testadgang: `ankomst()` på alle fire, `ankomst().test.klar()`, og Solens retning: `sol()` på Jupiter og Saturn, `solRetning()` på Mars (`sol()` fandtes og er noget andet).
 - Billedværktøjet: `KLODE=saturn ADRESSE=... node tests/vaerktoejer/ankomst-billeder.mjs <navn> [bredde højde]`.
-- Set på pc (1280 × 800), seks tidspunkter pr. klode: ![Ankomsterne](review-3d/4-ankomst-2-lavet.jpg)
+- Set på pc (1280 × 800), seks tidspunkter pr. klode: ![Ankomsterne](../review-3d/4-ankomst-2-lavet.jpg)
 
 - **Tests kørt på denne kode (22. december 2026):** `roeg`, `jorden` (med Jordens ankomst), `saturn` og `jupiter`, alle uden fejl. `mars` og resten af `--ændret` er **ikke** kørt.
 
