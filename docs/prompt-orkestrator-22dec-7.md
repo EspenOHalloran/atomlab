@@ -12,12 +12,12 @@ Navngiv chatten "Orkestrator · 22. december (7)". Læs [prompt-orkestrator.md](
 ## Kører (højst tre ad gangen)
 - **Forløb · Ture-kortet:** session_01VDmQu7BLgoCeSqEVNsSdhw, grenen `claude/ture-kortet`. Bygget, de sidste tests kører. **Brugeren har sagt ja 22. december**, så den merges, når testene er grønne.
 - **Solsystemet · Solens korona, buer og zoom (3D 2, xhigh):** startet kl. ca. 14.15 (find id med `list_sessions`). Lagt i Solsystemet, fordi Småting var optaget. *(Færre gæt PR 1 er merget: #783. Brugeren prøver de tre ture, nr. 17 i Ikke afprøvet, før PR 3-7.)*
-- **Småting · Testenes tid (trin 1):** session_01VDmQu9FW1pJnBZAi2rEZKq, grenen `claude/test-tid`. To ad gangen: 44,1 min, 90 af 90 består. Tre ad gangen måles. Bagefter vil brugeren have tallene og en anbefaling om smallere valg og GitHub Actions.
+- **Småting · Mælkevejen fra et rigtigt kort (3D 1b, høj):** session_01VDmQuB8vgFX1H9n8S6wEVG, grenen `claude/maelkevejen-kort`, startet kl. 14.41. Tjekker licensen først. *(Testenes tid er merget: #786.)*
 
 ## Køen (alle med brugerens go)
 Fra linje 3 under "Har fået go: eftersynet og 3D-reviewet" i [koereplan.md](koereplan.md):
 1. Når Ture-kortet er merget: P1 og P2 (Forløb, høj). P2 rører panelerne i Solsystemet, så tjek, at den ikke retter i de samme filer som koronaen.
-2. Når Testenes tid er færdig: 3D 1b, Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
+2. Når Mælkevejen er merget: [GitHub Actions](prompt-github-actions.md) (Småting, høj, jeres go 22. december 2026).
 3. Så resten af linje 4 og 5.
 
 ## Venter på brugeren

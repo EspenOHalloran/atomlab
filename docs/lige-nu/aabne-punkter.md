@@ -17,6 +17,7 @@
 - `stjerneovn` fejlede igen sammen med andre og bestod alene (`--ændret`, Måner L3, 7. december 2026).
 - `maaner-staa` "skiftet mod Europa … intet synligt spring" (forskel 2,52 mod grænsen 2,5) og `opdagelser` "rullebjælken på de seks størrelser" fejlede, mens fire browsere kørte på én gang (to `--ændret`-kørsler ved en fejl), og bestod alene (Måner · Skyggerne glider jævnt, 15. december 2026). `opdagelser` "rullebjælken" fejlede igen i `--ændret` (1920×1080 "Om Einstein": ingen bjælke, `lag` 0) og bestod alene (Småting · Landeknap, 16. december 2026, ændringen rørte ikke Opdagelserne).
 - **Mars-testene er lidt over 300 s to ad gangen** (16. november 2026: 175, 386 og 328 s, grænsen er 900 s). Ingen fejl. Skal de ned, kan `mars-steder` deles ved månerne.
+- **`opdagelser` tager ca. 400 s og `maaner-staa` ca. 300 s** (22. december 2026, målt to og tre ad gangen, grænsen er 900 s). Ingen fejl. De er ikke delt, fordi de ikke holder samlingen oppe.
 
 ## Venter på en måling eller prøve hos jer
 - **Grenen `claude/vigilant-fermat-rbhzr6`** er merget og kan slettes under Branches på GitHub (jeres go). De andre gamle grene er væk.

@@ -24,7 +24,7 @@ python -m http.server 8000
 Åbn så http://localhost:8000 i browseren.
 
 ## Automatiske tests
-Der er automatiske tests i [tests/](tests/README.md). De kører med `node tests/koer-alle.mjs` (ca. 10 minutter) og kræver Node.js, Playwright og Python.
+Der er automatiske tests i [tests/](tests/README.md). De kører med `node tests/koer-alle.mjs` (ca. 30 minutter) og kræver Node.js, Playwright og Python.
 
 ## Lavet med
 - Ren HTML, CSS og JavaScript uden byggetrin
