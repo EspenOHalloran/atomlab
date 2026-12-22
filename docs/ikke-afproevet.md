@@ -66,3 +66,8 @@
   - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
   - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
   - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+- **14. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
+  - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
+  - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
+  - *Se efter:* Ligner bakkerne mere knudret is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Flimrer noget, når I drejer langsomt?
+  - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.

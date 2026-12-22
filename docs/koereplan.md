@@ -36,7 +36,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 **Testenes tid** (jeres go 22. december 2026: "Ja, mål testene", kun trin 1: mål, de længste først, del dem, tre ad gangen mod to): [prompt-test-tid.md](prompt-test-tid.md), Småting, høj, efter detaljerne på Normal (jeres rækkefølge 22. december 2026). Smallere valg og GitHub Actions har intet go.
 
-**Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](prompt-normal-afstand.md), Måner, høj, efter færre gæt PR 2 og før testenes tid. Måles på Iris Xe bagefter.
+**Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](arkiv/prompt-normal-afstand.md), Måner. **Lavet 22. december 2026**, venter på jeres måling på Iris Xe (Ikke afprøvet nr. 14).
 
 **Ture som eget kort i karrusellen, og nulstil** (jeres go 22. december 2026: "Brug alle dine mad skills og lav noget fedt"): [prompt-turlinje-2.md](prompt-turlinje-2.md), Forløb, xhigh, på den første ledige plads.
 
