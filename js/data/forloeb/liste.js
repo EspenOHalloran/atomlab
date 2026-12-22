@@ -17,6 +17,7 @@ import { KNALDGAS_1 } from './knaldgas.js';
 import { LAND_MED_HUYGENS } from './land-med-huygens.js';
 import { STREGKODE } from './lys.js';
 import { MØDES } from './molekyler.js';
+import { STENEN_OG_MÅNEN } from './newton.js';
 import { OPSKRIFTEN } from './opskriften.js';
 import { ORDENE } from './ordene.js';
 import { OVERBLIK } from './overblik.js';
@@ -33,7 +34,7 @@ export const FORLØB = [
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
   BATTERI_1, STREGKODE, // Elektricitet
   OVERBLIK, STÅ_PÅ_MÅNERNE, UNDER_ISEN, LAND_MED_HUYGENS, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, // Rummet
-  DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, LIGE_HURTIGT, // Biblioteket
+  DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, STENEN_OG_MÅNEN, LIGE_HURTIGT, // Biblioteket
 ];
 
 // Turen til venstre bygger på turen til højre, som bør tages først. Har turen selv et før-link i trin 1 (feltet før), er det
