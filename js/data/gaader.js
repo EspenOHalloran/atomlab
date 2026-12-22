@@ -716,7 +716,7 @@ export const GÅDER = [
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan forskerne finde ud af, hvor det stopper?',
         måder: [
-          { tekst: 'Skyd nummer 119 sammen', efter: 'Japan begyndte i 2018 og Rusland i maj 2026. Ingen har meldt om et atom endnu (22. december 2026).' }, // nr. 9
+          { tekst: 'Skyd nummer 119 sammen', efter: 'Japan begyndte i 2018 og Rusland i 2026. Vi har ikke hørt om et atom endnu (22. december 2026).' }, // nr. 9
           { tekst: 'Lav kerner med flere neutroner', efter: 'Så kommer man tættere på øen. Men de kerner, man kan skyde med, har for få neutroner.' }, // nr. 16
           { tekst: 'Regn på det', efter: 'Forskere har regnet på atomer helt op til nummer 172, men ingen ved, om deres kerner kan findes.' }, // nr. 19
         ],
@@ -730,12 +730,12 @@ export const GÅDER = [
     seDet: ['system:118', 'Se det selv: Det periodiske system'],
     nørd: `
       <p><b>Sådan blev 118 lavet:</b> I Dubna i Rusland skød forskere derfra og fra Livermore i USA calcium-48 mod californium-249. Calcium har 20 protoner og californium 98, og 20 + 98 = 118. De to kerner har 297 partikler tilsammen. Tre neutroner ryger ud, og tilbage er oganesson-294. Det blev godkendt i december 2015, og det er stadig den eneste slags oganesson, nogen har lavet.</p>
-      <p><b>Kæden:</b> Oganesson sender en alfapartikel ud (2 protoner og 2 neutroner) og bliver til livermorium, nummer 116. Efter ca. 10 millisekunder bliver det til flerovium, nummer 114, og efter ca. 0,16 sekunder til copernicium, nummer 112, som deler sig i to efter ca. 2 millisekunder. Flerovium-286 kan også dele sig med det samme. Det er kæden, der viser forskerne, hvad de har lavet.</p>
+      <p><b>Kæden:</b> Oganesson sender en alfapartikel ud (2 protoner og 2 neutroner) og bliver til livermorium, nummer 116. Efter ca. 10 millisekunder bliver det til flerovium, nummer 114, og efter ca. 0,16 sekunder til copernicium, nummer 112, som deler sig i to efter ca. 2 millisekunder. Tiderne er halveringstider, så hver kerne lever lidt længere eller kortere. Flerovium-286 kan også dele sig i stedet for at sende en alfapartikel ud. Det er kæden, der viser forskerne, hvad de har lavet.</p>
       <p><b>Næsten alle skud rammer forbi:</b> I 2024 fortalte Berkeley, at de skød titanium mod plutonium i 22 dage og fik to atomer af nummer 116. Med ca. 6 billioner kerner i sekundet er det ca. 6 milliarder milliarder skud pr. atom. Kernerne fløj med ca. en tiendedel af lysets fart.</p>
       <p><b>Hvornår tæller det?</b> Et nyt grundstof tæller, når kernen lever i mindst en hundrede-billiontedel af et sekund. Det er ca. den tid, det tager at få elektroner om sig.</p>
       <p><b>Er 137 det sidste?</b> Nej, det kom fra en for enkel udregning. Bedre udregninger når til omkring 170, og heller ikke dér ved man, om det stopper. Det svære er nok kernerne, ikke elektronerne.</p>
       <p><b>Er oganesson en ædelgas?</b> Det står i samme søjle som helium og neon, men udregninger siger, at det nok er et fast stof ved stuetemperatur. Ingen har haft nok af det til at se efter.</p>`,
-    ærligt: '<p>Øen er ikke et vildt gæt. Målinger viser, at de tungeste kerner lever længere, jo flere neutroner de har, men ingen kerne på øen er set. Man har kun lavet få atomer af oganesson, så halveringstiden er usikker.</p><p>At ingen har meldt om nummer 119, bygger på det, vi kunne finde 22. december 2026. Forskerne i Rusland ventede selv de første svar i efteråret 2026.</p>',
+    ærligt: '<p>Øen er ikke et vildt gæt. Målinger viser, at de tungeste kerner lever længere, jo flere neutroner de har, men ingen kerne på øen er set. Man har kun lavet få atomer af oganesson, så halveringstiden er usikker.</p><p>Det, der står om nummer 119, bygger på det, vi kunne finde 22. december 2026. Forskerne i Rusland holdt et møde om resultaterne af deres første forsøg i oktober 2026, men vi har ikke kunnet læse, hvad de fandt. Finder nogen et atom, skal andre forskere også godkende det, før det tæller.</p>',
     // Scenen i 3D (js/gaader/grundstof119.js). Kæden og tallene: nr. 3-4, 7-8, 13 og 16 i faktafilen. "Under et sekund": 0,7 ms,
     // 10 ms, 0,16 s og 1,9 ms lagt sammen er ca. 0,17 s
     scene: {

@@ -201,8 +201,8 @@ tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver 
   const g = GÅDER.find((x) => x.id === 'grundstof119');
   const sc = g.scene;
   const alt = JSON.stringify(g);
-  tjek('Grundstof 119: ingen tekst siger, at 119 eller 120 er fundet, og "ingen har meldt" har en dato',
-    !/11[9]\D{0,30}(er|blev) (fundet|lavet|opdaget)/.test(alt) && /Ingen har meldt[^.]*\(22\. december 2026\)/.test(g.trin[2].måder[0].efter) && /Sådan stod det i december 2026/.test(g.dato));
+  tjek('Grundstof 119: ingen tekst siger, at 119 eller 120 er fundet, og "ikke hørt om et atom endnu" har en dato (resultatet fra Dubna i oktober 2026 er ikke læst)',
+    !/11[9]\D{0,30}(er|blev) (fundet|lavet|opdaget)/.test(alt) && /ikke hørt om et atom endnu \(22\. december 2026\)/.test(g.trin[2].måder[0].efter) && /Sådan stod det i december 2026/.test(g.dato));
   tjek('Grundstof 119: linjen før svaret i trin 2 siger ikke, at øen ikke er nået (A6), og der står intet tal for, hvor det stopper',
     !/nået|\bø(en)?\b/i.test(sc.kort) && !/stopper ved/.test(alt) && /ingen har nået den/.test(g.trin[1].gæt.valg[1].efter));
   const linjer = [sc.start, sc.forbi, sc.preller, sc.smelter, ...sc.kæde, sc.deler, sc.kort, sc.kortSvar, sc.maskine];

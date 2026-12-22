@@ -2,7 +2,11 @@
 
 *Faktatjek 22. december 2026 (Opus, sessionen "Gåderne · Gåde 6"). Hører til [plan-gaader-3d.md](plan-gaader-3d.md) (gåde 6, jeres svar 14. november 2026: navnet og 119 som krog). Kortet og scenen er bygget samme dag, og status for 119 og 120 blev slået op igen (to søgninger, intet fund meldt). Valgene i drejebogen er valgt af sessionen, kan ændres af jer.*
 
-**Status 22. december 2026: Ingen har meldt et atom af 119 eller 120.** Det bygger på Wikipedia (rettet 12. december 2026), arXiv (nyeste artikel om 119 og 120 er fra 10. november 2026 og er teori) og to søgninger. JINR's og RIKEN's egne sider kunne ikke læses (jinr.ru, nishina.riken.jp, lbl.gov, iupac.org og nndc.bnl.gov er ikke åbne i miljøet). Dubna ventede selv de første resultater i september-oktober 2026, og jeg har ikke fundet dem.
+**Status 22. december 2026: Vi har ikke fundet nogen, der har meldt om et atom af 119 eller 120. Men Dubna har et resultat, vi ikke har kunnet læse.**
+- **jinr.ru er læst 22. december 2026** (åbnet samme dag). 29. oktober 2026 holdt Flerov-laboratoriet et seminar med titlen "Synthesis of element 119. Results of the first experiment" (Dmitry Solovyov, [jinr.ru/posts/655872](https://www.jinr.ru/posts/655872/)). Siden skriver ikke, hvad resultatet var. 22. december 2026 var der seminar om programmet for 2027 ([jinr.ru/posts/660076](https://www.jinr.ru/posts/660076/)). Søgning på "119" på jinr.ru gav ingen melding om et atom.
+- **Startdatoen:** Wikipedia skriver maj 2026. Laboratoriets ugeblad nr. 28/2026 skriver efter et søgeresultat 1. juni (selve siden er ikke læst). Kortet skriver derfor "i 2026".
+- **Ikke læst, fordi domænerne er lukkede i miljøet:** `jinrmag.jinr.ru` (ugebladet, her står resultatet sandsynligvis), `flerovlab.jinr.ru` og `open-dubna.ru` (artiklen "В ОИЯИ обсудили синтез 119 элемента"). RIKEN's, Berkeleys og IUPAC's sider er heller ikke læst.
+- Resten bygger på Wikipedia (rettet 12. december 2026), arXiv (nyeste artikel om 119 og 120 er fra 10. november 2026 og er teori) og søgninger 22. december 2026. Et svar kun fra laboratoriet er en melding, ikke en bekræftelse (det er IUPAC's opgave).
 
 ## Det, vi ved
 | # | Påstand | Sikkerhed | Kilde |
@@ -15,8 +19,8 @@
 | 6 | Alle kerner med over 101 protoner har en halveringstid under 30 timer | Ret sikker | Wikipedia "Oganesson" |
 | 7 | Berkeley skød titanium-50 mod plutonium-244 i 22,1 dage og fik **to** atomer livermorium (116). Ca. 6 · 10¹² kerner i sekundet, 282 MeV | Sikker | arXiv:2407.16079, artiklens tekst |
 | 8 | Det er ca. 1,1 · 10¹⁹ skud i alt, altså ca. 6 milliarder milliarder pr. atom, og farten er ca. 11 % af lysets | Regnet | 6 · 10¹² × 22,1 × 86.400 = 1,15 · 10¹⁹, delt med 2. v/c = √(2 · 282 / (50 · 931,5)) = 0,110. Tallet er ved cyklotronens udgang, så lidt færre ramte pladen |
-| 9 | Jagten på 119: RIKEN (Japan) siden januar 2018 med vanadium-51 mod curium-248 (462 dage pr. september 2023, i gang "24/7" i august 2024). Dubna (Rusland) siden maj 2026 med titanium-50 mod berkelium-249. GSI (Tyskland) prøvede i 2012 | Ret sikker | Wikipedia "Ununennium" |
-| 10 | Dubna var i juni 2026 nået til 480 fb og skal til ca. 180-200 fb for at vente ét atom | Ret sikker | Samme, efter JINR 25. juni 2026 |
+| 9 | Jagten på 119: RIKEN (Japan) siden januar 2018 med vanadium-51 mod curium-248 (462 dage pr. september 2023, i gang "24/7" i august 2024). Dubna (Rusland) siden maj eller 1. juni 2026 med titanium-50 mod berkelium-249. GSI (Tyskland) prøvede i 2012 | Ret sikker | Wikipedia "Ununennium" |
+| 10 | Dubna var i juni 2026 nået til 480 fb og skal til ca. 180-200 fb for at vente ét atom | Sikker | JINR's egen side om mødet i 63rd PAC NP ([jinr.ru](https://www.jinr.ru/posts/63rd-pac-np-meeting-towards-element-119-and-new-neutron-source/)), læst 22. december 2026 |
 | 11 | Jagten på 120: Berkeley med titanium-50 mod californium-249, i gang fra september 2025 | Ret sikker | Wikipedia "Unbinilium" ("by September … had begun") |
 | 12 | Et grundstof tæller, når kernen lever mindst 10⁻¹⁴ s (en hundrede-billiontedel af et sekund), ca. den tid, det tager at få elektroner om sig | Sikker | Wikipedia "Extended periodic table" (IUPAC) |
 
@@ -66,5 +70,6 @@ Kortet: `id: 'grundstof119'`, `navn: 'Grundstof 119'`, `størrelse: -14` (en tun
 - **Snyder med (i "Ærligt talt"):** Få skud i stedet for ca. 6 milliarder milliarder pr. atom. Kernen lever flere sekunder i scenen, ikke 0,7 ms, og kædens trin er ikke lige lange i virkeligheden. Fl-286 deler sig ofte i stedet for at sende en alfapartikel ud. Kerner er ikke hårde kugler, og kuglerne har ingen farve. Elektronerne er ikke tegnet.
 
 ## Tjek igen, før teksten skrives eller ændres
+- **Først: Hvad fandt Dubna i det første forsøg (seminaret 29. oktober 2026)?** Læs `jinrmag.jinr.ru` nr. 43-46/2026, når domænet er åbent, og ret måden "Skyd nummer 119 sammen", "Ærligt talt" og testen.
 - Har Dubna, RIKEN eller Berkeley meldt et atom? (Wikipedia "Ununennium" og "Unbinilium", arXiv "element 119", jinr.ru, hvis den er åben). Et fund bliver til `nyt` på kortet, og navnet på gåden holder.
 - Om RIKEN stadig skyder (sidst set: august 2024).
