@@ -222,6 +222,70 @@ await s.context().close();
   await t.context().close();
 }
 
+// ---------- Ankomsten fra natsiden (js/solsystem/ankomst.js, slået fra i de andre tests) ----------
+{
+  const kam = (p) => p.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const v = verden.kamera.position.clone().sub(verden.styring.target);
+    const sol = atomlabTest.solsystem.fænomen().måne().solRetning;
+    const afstand = v.length();
+    v.normalize();
+    return { afstand, retning: v.toArray(), sol: v.x * sol[0] + v.y * sol[1] + v.z * sol[2], ro: verden.målAfstand === null, mål: verden.styring.target.length() };
+  });
+  const kører = (p) => p.evaluate(() => atomlabTest.solsystem.fænomen().ankomst().kører);
+  const slut = (p) => p.waitForFunction(() => !atomlabTest.solsystem.fænomen().ankomst().kører, null, { timeout: 60000, polling: 50 }).then(() => true, () => false);
+  const forfra = (p) => p.evaluate(() => { atomlabTest.solsystem.fænomen().ankomst?.().test.glem(); atomlabTest.solsystem.vælg('mars'); atomlabTest.solsystem.vælg('jorden'); });
+  const åbn = async (valg = {}) => {
+    const c = await b.newContext({ viewport: { width: 1280, height: 800 }, ...valg });
+    await c.addInitScript(() => { globalThis.atomlabAnkomst = true; });
+    const p = await c.newPage();
+    p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+    await p.goto(`${ADRESSE}/?test#solsystem`);
+    await p.evaluate(() => atomlabTest.solsystem.vælg('jorden'));
+    return p;
+  };
+  const p = await åbn();
+  await p.evaluate(() => atomlabTest.solsystem.fænomen().ankomst().test.hold(0));
+  await p.waitForTimeout(300);
+  const først = await kam(p);
+  tjek(`ankomst: kameraet begynder over natsiden, væk fra Solen`, (await kører(p)) && først.sol < -0.7, JSON.stringify(først));
+  await p.evaluate(() => atomlabTest.solsystem.fænomen().ankomst().test.hold(null));
+  await p.click('#solsystemTid button[data-tid="pause"]'); // (et tryk springer over, så turen er slut her)
+  tjek('ankomst: et tryk springer over', await slut(p));
+  await p.waitForTimeout(200);
+  const efterTryk = await kam(p);
+  // Anden gang åbner Jorden som før: kameraet zoomer ind til det samme sted
+  await p.evaluate(() => { atomlabTest.solsystem.vælg('mars'); atomlabTest.solsystem.vælg('jorden'); });
+  await p.waitForTimeout(200);
+  tjek('ankomst: anden gang sker den ikke', !(await kører(p)));
+  await p.evaluate(async () => { globalThis.verdenTest = (await import('/js/scene3d.js')).verden; });
+  await p.waitForFunction(() => verdenTest.målAfstand === null, null, { timeout: 30000, polling: 100 });
+  const før = await kam(p);
+  const ens = (a, c) => Math.abs(a.afstand - c.afstand) < 0.05 && a.mål < 1e-6 && Math.hypot(...a.retning.map((x, i) => x - c.retning[i])) < 0.01;
+  tjek(`ankomst: slutstedet er det samme som før (${efterTryk.afstand.toFixed(2)} og ${før.afstand.toFixed(2)})`, ens(efterTryk, før), JSON.stringify([efterTryk, før]));
+  // Hele turen under pause, uden at springe over
+  await forfra(p);
+  await p.evaluate(() => document.querySelector('#solsystemTid button[data-tid="pause"]').click());
+  tjek('ankomst: kører færdig af sig selv, også under pause, og ender samme sted', (await kører(p)) && (await slut(p)) && ens(await kam(p), før) && (await p.evaluate(() => atomlabTest.solsystem.pause())));
+  await forfra(p);
+  await p.waitForTimeout(200);
+  await p.evaluate(() => document.activeElement.blur()); // (har en knap fokus, trykker tasten også på den)
+  await p.keyboard.press('Space');
+  tjek('ankomst: en tast springer over, og mellemrum giver ikke pause', (await slut(p)) && ens(await kam(p), før) && !(await p.evaluate(() => atomlabTest.solsystem.pause())));
+  // Et link direkte til Månen
+  await p.evaluate(async () => { atomlabTest.solsystem.fænomen().ankomst().test.glem(); location.hash = '#menu'; });
+  await p.waitForFunction(() => document.querySelector('#solsystem.skjult'));
+  await p.evaluate(async () => { (await import('/js/gaa.js')).åbnFænomen('solsystem', 'jorden', 'månen'); });
+  await p.waitForFunction(() => document.querySelector('#solsystem:not(.skjult)'));
+  await p.waitForTimeout(200);
+  tjek('ankomst: et link til Månen flyver direkte til Månen', !(await kører(p)) && (await f(p, 'f.ved()')) === 'månen');
+  await p.context().close();
+  const r = await åbn({ reducedMotion: 'reduce' });
+  await r.waitForTimeout(300);
+  tjek('ankomst: sker ikke med "reducer bevægelse"', !(await kører(r)) && (await kam(r)).ro);
+  await r.context().close();
+}
+
 console.log(fejl.length ? 'Konsol: ' + fejl.join(' | ') : 'Konsol: ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);
 await b.close();

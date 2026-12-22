@@ -15,7 +15,8 @@ p.on('pageerror', (e) => console.log('pageerror: ' + e.message));
 if (tid) await p.clock.setSystemTime(new Date(tid)); // (kun uret, animationerne kører)
 await p.goto(`${ADRESSE}/?test#solsystem`);
 await p.evaluate(async () => { atomlabTest.solsystem.vælg('jorden'); atomlabTest.solsystem.fænomen().ankomst().test.hold(0); });
-await p.waitForFunction(async () => { const j = await import('/js/kosmos/jorden.js'); await j.billederHentet(); return j.synlighed().jorden.at(-1) === 1; });
+await p.evaluate(async () => { globalThis.jord = await import('/js/kosmos/jorden.js'); await jord.billederHentet(); });
+await p.waitForFunction(() => jord.synlighed().jorden.at(-1) === 1);
 for (const a of ANDELE) {
   await p.evaluate((x) => atomlabTest.solsystem.fænomen().ankomst().test.hold(x), a);
   await p.waitForTimeout(1200);
