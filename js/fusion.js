@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { verden, sætVindue, centrerVindue, passerTil, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { tilføjKantlys } from './atom.js';
 import { Effekter, lavRingTekstur } from './effekter.js';
+import { lavPlasma } from './plasma.js';
 import * as fremgang from './fremgang.js';
 import { lyd } from './lyd.js';
 import { visBesked, skjulUndertekst, bundIVindue } from './beskeder.js';
@@ -23,7 +24,7 @@ const FRASTØD = 5.6; // hvor kraftigt plusladede kerner skubber til hinanden
 const START_PROTONER = 40;
 const SIGTE_TEMPO = 0.15; // så langsomt går tiden, mens man sigter med en valgt kerne
 // Wow W3: Den første fusion af hver slags (D, ³He, ⁴He og C) i et besøg, og den første, man selv laver, bliver et øjeblik: Tiden går næsten i stå
-// (ØJEBLIK_TEMPO) et kort øjeblik, et kraftigt glimt, to ringe, partikler med lang hale, og disen lyser op.
+// (ØJEBLIK_TEMPO) et kort øjeblik, et kraftigt glimt, to ringe, partikler med lang hale, og plasmaet lyser op.
 // Uret går i rigtig tid (ikke spillets), så det varer lige længe ved alle tempi. Ikke med ROLIG (kun et dæmpet glimt).
 const ØJEBLIK = { ned: 0.15, stille: 0.95, op: 1.9 }; // sekunder: tiden bremses, står næsten stille og går i gang igen
 const ØJEBLIK_TEMPO = 0.08;
@@ -77,7 +78,7 @@ let pMesh = null;
 let nMesh = null;
 let glorier = null;
 let gnister = null;
-let plasma = null;
+let plasma = null; // baggrunden af glødende tråde (js/plasma.js)
 let ring = null;
 let etiket = null; // HTML-etiket ved den valgte kerne
 let sigteRing = null; // svag ring om kernen under musen
@@ -92,7 +93,7 @@ let sol = null; // Solen udefra (bruges kun på rejsen)
 let effekter = null;
 let øjeblik = null; // den første fusion af en slags: { t, slags }
 let øjeblikFaktor = 1; // ganges på tiden (går ned til ØJEBLIK_TEMPO i øjeblikket)
-let øjeblikLys = 0; // disen lyser op (1 lige efter fusionen, falmer)
+let øjeblikLys = 0; // plasmaet lyser op (1 lige efter fusionen, falmer)
 let sete = new Set(); // de slags kerner, der har fået deres øjeblik i dette besøg ('d', og 'selv:d', når man selv lavede den)
 let aktiv = false;
 let temperatur = 15; // millioner grader
@@ -162,11 +163,8 @@ export function lavFusion() {
   }));
   glorier.frustumCulled = false;
 
-  // Plasmaets glød og frie elektroner (små gnister)
-  plasma = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: lavPrikTekstur(true), color: 0xff8a2b, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending,
-  }));
-  plasma.scale.setScalar(R_OVN * 3.6);
+  // Plasmaet, der fylder billedet bag kernerne (js/plasma.js), og frie elektroner (små gnister)
+  plasma = lavPlasma({ ovn: R_OVN, lag: LAV_KVALITET ? 1 : 2, ringe: LAV_KVALITET ? 2 : 3, størrelse: LAV_KVALITET ? 256 : 512 });
   const antalGnister = LAV_KVALITET ? 160 : 360;
   const gPos = new Float32Array(antalGnister * 3);
   const gFart = new Float32Array(antalGnister * 3);
@@ -202,10 +200,10 @@ export function lavFusion() {
   sigteLinje.frustumCulled = false;
   sigteLinje.visible = false;
 
-  rod.add(plasma, pMesh, nMesh, glorier, gnister, ring, sigteRing, sigteLinje);
+  rod.add(plasma.net, pMesh, nMesh, glorier, gnister, ring, sigteRing, sigteLinje);
   etiket = $('fusEtiket');
   sigteEtiket = $('fusSigte');
-  effekter = new Effekter(rod);
+  effekter = new Effekter(rod, { lampe: 6 }); // (lampen lyser på kernerne omkring et glimt)
 
   startForfra();
   lavPanel();
@@ -270,6 +268,9 @@ export function startFusion() {
   const k = verden.kamera;
   k.position.setLength(Math.max(k.position.length(), 60));
   passerTil(R_OVN * 0.85);
+  // Med ?maal: en kontakt i måleren, så plasmaets pris kan måles med og uden
+  globalThis.atomlabMålerKontakter?.('Stjerneovnen', [{ navn: 'Plasmaet', til: true, skift: (til) => plasma.vis(til) }]);
+  plasma.vis(true);
   opdaterPanel();
   // Første gang: en kort rejse fra Solen udefra og ind i kernen. Bagefter (eller ellers) kommer guiden.
   if (!ROLIG && !harSetGuide('fusion-rejse')) startRejse();
@@ -295,6 +296,7 @@ function ventPåGuide(ms) {
 
 export function stopFusion() {
   aktiv = false;
+  globalThis.atomlabMålerKontakter?.('', null);
   clearTimeout(guideTimer);
   hulStørrelse.disconnect();
   rod.visible = false;
@@ -306,6 +308,7 @@ export function stopFusion() {
   slutRejse({ husk: false, guide: false });
   slutDemo();
   slutØjeblik();
+  effekter.lampe.sluk();
   verden.opdateringer.delete(opdater);
   verden.styring.autoRotateSpeed = 0.5;
 }
@@ -385,11 +388,7 @@ function opdaterTemperatur() {
   else if (temperatur < 80) zone = 'Varmere end Solens kerne.';
   else zone = 'Som i en rød kæmpe: helium kan blive til carbon.';
   $('fusZone').textContent = zone;
-  // Plasmaet gløder mere og mere hvidt, jo varmere det er
-  const t = Math.min(1, temperatur / 120);
-  plasma.userData.farve = new THREE.Color(1, 0.35 + 0.5 * t, 0.12 + 0.7 * t);
-  plasma.userData.opacity = 0.25 + 0.4 * t;
-  tegnPlasma();
+  farvPlasma();
   tegnGraf();
 }
 
@@ -494,6 +493,7 @@ function startRejse() {
     verden.scene.add(sol);
   }
   sol.visible = true;
+  plasma.vis(false); // først når kameraet er inde i Solen (opdaterRejse)
   passerTil(R_OVN * 0.85);
   // På smalle skærme står kameraet længere væk for at se hele ovnen. Så starter rejsen også længere ude (dog inden for
   // stjernehimlen, som begynder ved 700), og den slutter inde i Solen. Det sidste stykke glider kameraet bagefter.
@@ -536,6 +536,7 @@ function opdaterRejse(dt) {
   // Når kameraet kommer ind gennem overfladen, forsvinder den, og et glimt skjuler skiftet
   const inde = d < R + 2;
   sol.visible = !inde;
+  plasma.vis(inde);
   if (inde && !rejse.blink) {
     rejse.blink = true;
     const blink = $('fusBlink');
@@ -552,6 +553,7 @@ function slutRejse({ husk = true, guide = true } = {}) {
   verden.styring.maxDistance = rejse.maxAfstand;
   rejse = null;
   if (sol) sol.visible = false;
+  plasma.vis(true);
   verden.styring.enabled = true;
   $('fusion').classList.remove('rejse');
   skjulUndertekst('fase');
@@ -931,6 +933,7 @@ function opdater(dt) {
   for (let i = 0; i < skridt; i++) fysik(ialt / skridt);
   partikler = partikler.filter((p) => !p.væk);
   opdaterGnister(ialt);
+  opdaterPlasma(dt, ialt);
   tegn();
   effekter.opdater(dt);
 }
@@ -1070,6 +1073,7 @@ function udfør(a, b, r) {
     for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 40 : 26);
     effekter.glimt(sted, 2 + Math.max(0, r.Q) * 0.35);
     effekter.bølge(sted, 3 + Math.max(0, r.Q) * 0.6);
+    if (r.Q > 0) plasma.ring(sted, { styrke: (0.25 + r.Q * 0.02) * (ROLIG ? 0.5 : 1), radius: 14 + r.Q, varighed: 1.3 });
     if (r.Q > 0) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 1.4, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`);
   }
   energi += r.Q; // med fortegn: beryllium-8 koster 0,09 MeV
@@ -1137,8 +1141,6 @@ function besked(titel, tekst, type = 'info', hvorfor = null) {
 // ---------- Øjeblikket (Wow W3) ----------
 const HVID = new THREE.Color(4.2, 3.8, 3.1);
 const RING_FARVE = new THREE.Color(2.6, 2.1, 1.3);
-const RING_SVAG = new THREE.Color(1.1, 0.75, 0.45);
-const DIS_LYS = new THREE.Color(1, 0.93, 0.78);
 
 function startØjeblik(sted, r, hoved, selv) {
   sete.add(hoved);
@@ -1150,7 +1152,7 @@ function startØjeblik(sted, r, hoved, selv) {
   effekter.glimt(sted, 7, HVID, 1.1);
   effekter.glimt(sted, 4 + r.Q * 0.4, undefined, 2.2);
   effekter.bølge(sted, 12 + r.Q * 0.5, RING_FARVE, 1.5);
-  effekter.bølge(sted, 26 + r.Q, RING_SVAG, 2.6);
+  plasma.ring(sted, { styrke: ROLIG ? 0.25 : 0.6, radius: 34, varighed: 2.6 });
   effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
   if (!ROLIG) $('fusLangsom').classList.add('vist');
 }
@@ -1167,7 +1169,6 @@ function opdaterØjeblik(dt) {
     if (t > stille + 0.3) $('fusLangsom').classList.remove('vist');
     if (t >= op) slutØjeblik();
   }
-  tegnPlasma();
 }
 
 function slutØjeblik() {
@@ -1176,13 +1177,32 @@ function slutØjeblik() {
   $('fusLangsom')?.classList.remove('vist');
 }
 
-// Plasmaets farve efter temperaturen, og et kort lys, når en ny slags kerne bliver lavet
-function tegnPlasma() {
-  const { farve, opacity } = plasma.userData;
-  if (!farve) return;
+// ---------- Plasmaet (js/plasma.js) ----------
+// Farverne efter temperaturen: [mio. °C, mellem trådene, trådene, trådenes midte]. Mørkerødt, når det er koldest, og
+// hvidglødende ved 120. Bunden er mørk ved alle temperaturer, så det ligner lys og ikke sten, og de røde protoner er
+// tydelige (lineære farver, målt med tests/vaerktoejer/plasma-tydelig.py).
+const PLASMA_FARVER = [
+  [1, [0.026, 0.002, 0.001], [0.26, 0.020, 0.004], [0.20, 0.050, 0.010]],
+  [15, [0.050, 0.008, 0.002], [0.52, 0.100, 0.014], [0.55, 0.330, 0.080]],
+  [45, [0.066, 0.020, 0.005], [0.64, 0.240, 0.046], [0.60, 0.500, 0.220]],
+  [80, [0.070, 0.026, 0.007], [0.60, 0.290, 0.075], [0.66, 0.620, 0.420]],
+  [120, [0.070, 0.030, 0.011], [0.57, 0.330, 0.135], [0.72, 0.780, 0.800]],
+].map(([T, ...farver]) => ({ T, farver: farver.map((f) => new THREE.Color(...f)) }));
+const plasmaFarver = [0, 1, 2].map(() => new THREE.Color());
+
+function farvPlasma() {
+  const i = Math.max(1, PLASMA_FARVER.findIndex((f) => f.T >= temperatur));
+  const a = PLASMA_FARVER[i - 1], b = PLASMA_FARVER[i];
+  const k = (temperatur - a.T) / (b.T - a.T);
+  plasma.farver(...plasmaFarver.map((c, j) => c.copy(a.farver[j]).lerp(b.farver[j], k)));
+}
+
+// Trådene følger ovnens tid (slowmotion, pause og ⏩) og går hurtigere, jo varmere det er. ialt: sekunder i ovnen.
+function opdaterPlasma(dt, ialt) {
   const lys = øjeblikLys * øjeblikLys * (ROLIG ? 0.4 : 1);
-  plasma.material.color.copy(farve).lerp(DIS_LYS, lys * 0.35);
-  plasma.material.opacity = opacity + 0.3 * lys;
+  plasma.lys(1 + 0.3 * lys); // (mere, og gløden lagde sig som tåge over kernerne)
+  const fart = (0.5 + 0.5 * Math.sqrt(temperatur / 15)) * (ROLIG ? 0.25 : 1);
+  plasma.opdater(pause.til ? 0 : dt, Math.min(ialt / TEMPO.spil, dt * 2.5) * fart, verden.kamera);
 }
 
 // Kun til automatiske tests (bruges når adressen indeholder ?test)
@@ -1212,6 +1232,8 @@ export function testAdgang() {
     demo: () => Boolean(demo),
     // Spol hele ovnen frem med tegning og "Vis mig" (testbrowseren tegner kun få billeder i sekundet)
     spolAlt: (sek) => { for (let t = 0; t < sek; t += 0.05) opdater(0.05); },
+    lampe: () => effekter.lampe.tilstand(), // { styrke, pos }
+    plasma: () => plasma.tilstand(), // { tid, lys, vist, lag, traad, ringe }
     mission: () => $('fusMissionTekst').textContent,
     // Pladsen på skærmen: scenen (hullet), ovnens diameter, en protons diameter og skriften i "+… MeV" (px), og hvor stor en
     // del af ovnen "Næste skridt" og tidsknappen dækker (dækket) og "Næste skridt" alene (kortDækker), 0-1, målt i et gitter over skiven, kernerne kan være i

@@ -62,6 +62,8 @@ Tabletkvaliteten holder godt: Saturn og det sorte hul ser næsten ud som på pc.
 - **Størrelse:** mellem. `js/kosmos/solen.js`. Kan bruges igen i Solsystemets overblik.
 
 ### Nr. 3: Stjerneovnen skal være et inferno
+**Lavet 22. december 2026** (status prøve, [koden](kode/plasma.md)). Før og efter: ![Før og efter](review-3d/3-stjerneovnen-lavet.jpg)
+
 ![Før og efter: plasmaet i Stjerneovnen](review-3d/3-stjerneovnen.jpg)
 
 - **Mangler:** Der står "Inde i Solens kerne", men man ser røde kugler i brun tåge. Tågen er ét lille billede på 64×64 punkter, trukket stort.
@@ -97,6 +99,8 @@ Tabletkvaliteten holder godt: Saturn og det sorte hul ser næsten ud som på pc.
 - **Størrelse:** lille til mellem. `js/kvante/baenk.js`. Holder den, kan batteriet få det samme.
 
 ### Nr. 6: Glimt, der lyser på det omkring sig
+**Lavet 22. december 2026** (status prøve, [koden](kode/plasma.md)). Uden og med lampen: ![Uden og med lampen](review-3d/6-glimt-lavet.jpg)
+
 - **Mangler:** Når en kerne spaltes, eller to smelter sammen, kommer et glimt, men kuglerne ved siden af bliver ikke lyst op. Øjet opdager, at glimtet er klistret på.
 - **Ændres:** Én lampe pr. scene, som er slukket og tænder i 0,2-0,4 s, hvor det sker: ved fusion, spaltning og et nyt grundstof i Værkstedet.
 - **Ikke prøvet,** og der er derfor intet billede. Lyset i Ild virker sådan, og det er en af grundene til, at stearinlyset er så godt.

@@ -1,8 +1,9 @@
 // Fælles effekter til Stjerneovnen og Reaktoren: lysglimt, chokbølger,
 // små partikler med hale (elektron, positron, neutrino, gamma) og tekst, der svæver op.
+// Glimtlampe: en lampe, der tænder et øjeblik ved et glimt, så det lyser på det omkring sig (også i Værkstedet).
 
 import * as THREE from 'three';
-import { lavPrikTekstur, ROLIG } from './scene3d.js';
+import { verden, lavPrikTekstur, ROLIG } from './scene3d.js';
 
 const prik = () => (prik.t ??= lavPrikTekstur(true));
 
@@ -32,18 +33,85 @@ export const FARVER = {
   neutrino: new THREE.Color(0.9, 0.9, 1.0),
   gamma: new THREE.Color(3.5, 3.2, 1.6),
   neutron: new THREE.Color(1.6, 1.9, 2.6),
+  nytGrundstof: new THREE.Color(0xb8ffc4), // lampen i Værkstedet, når et nyt grundstof er opdaget
 };
 
 const kugleGeo = new THREE.SphereGeometry(0.2, 12, 8);
 
-export class Effekter {
-  constructor(forælder) {
-    this.forælder = forælder;
-    this.liste = [];
+// Lyset fra et glimt (3D-reviewets nr. 6, 22. december 2026). Lampen findes fra start med styrken 0 og bliver aldrig lagt
+// til eller fjernet undervejs: Et andet antal lamper laver alle shaderne om, og det giver et ryk. Derfor bruges styrken og
+// ikke visible. Der er én lampe pr. del, og den ligger i delens gruppe, så den ikke lyser i de andre dele.
+const LAMPE_TID = 0.35; // sekunder (0,2-0,4)
+const LAMPE_OP = 0.04; // så hurtigt tænder den
+export class Glimtlampe {
+  // kraft: ganges på styrken (de røde protoner skal have mere lys end de grå neutroner, før man ser det)
+  constructor(forælder, kraft = 1) {
+    this.kraft = kraft;
+    this.lys = new THREE.PointLight(0xffffff, 0, 0, 1.6);
+    forælder.add(this.lys);
+    this.tid = Infinity;
+    this.varighed = LAMPE_TID;
+    this.top = 0;
   }
 
-  // Et lysglimt, der vokser og falmer
-  glimt(pos, størrelse = 3, farve = FARVER.gamma, varighed = 0.6) {
+  // styrke: som glimtets størrelse (2-8). frem: så langt mod kameraet står lampen, så den side, man ser, bliver lyst op.
+  // Er et kraftigere glimt i gang, bliver lampen dér.
+  tænd(pos, styrke = 3, farve = FARVER.gamma, { varighed = LAMPE_TID, frem = 1.2 } = {}) {
+    const top = Math.min(styrke, 8) * 10 * this.kraft * (ROLIG ? 0.35 : 1); // dæmpet ved "reducer bevægelse"
+    if (top < this.lys.intensity) return;
+    this.top = top;
+    this.tid = 0;
+    this.varighed = varighed;
+    this.lys.color.copy(farve).multiplyScalar(1 / Math.max(farve.r, farve.g, farve.b));
+    this.lys.position.copy(verden.kamera.position).sub(pos).setLength(frem).add(pos);
+  }
+
+  get tændt() { return this.tid < this.varighed; }
+
+  opdater(dt) {
+    if (!this.tændt) return;
+    this.tid += dt;
+    const t = Math.min(1, this.tid / this.varighed);
+    this.lys.intensity = this.top * Math.min(1, this.tid / LAMPE_OP) * (1 - t) * (1 - t);
+  }
+
+  sluk() {
+    this.tid = Infinity;
+    this.lys.intensity = 0;
+  }
+
+  tilstand() { return { styrke: this.lys.intensity, pos: this.lys.position.toArray() }; }
+}
+
+export class Effekter {
+  // lampe: glimtene lyser på det omkring sig med så stor kraft (Glimtlampe, 0 = ingen lampe)
+  constructor(forælder, { lampe = 0 } = {}) {
+    this.forælder = forælder;
+    this.liste = [];
+    this.lampe = lampe ? new Glimtlampe(forælder, lampe) : null;
+    if (lampe) this.forvarm();
+  }
+
+  // Shaderne til de tre slags effekter (sprite, kugle og hale) laves i delens første billede og ikke ved det første glimt,
+  // hvor det gav et lille ryk. Én af hver tegnes usynligt lille én gang og bliver liggende skjult, så shaderne beholdes.
+  forvarm() {
+    const additiv = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+    const ting = [
+      new THREE.Sprite(new THREE.SpriteMaterial({ map: prik(), ...additiv })),
+      new THREE.Mesh(kugleGeo, new THREE.MeshBasicMaterial({ transparent: true })),
+      new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial(additiv)),
+    ];
+    for (const o of ting) {
+      o.scale.setScalar(1e-5);
+      o.frustumCulled = false;
+      o.onAfterRender = () => { o.visible = false; };
+      this.forælder.add(o);
+    }
+  }
+
+  // Et lysglimt, der vokser og falmer. frem: se Glimtlampe.tænd
+  glimt(pos, størrelse = 3, farve = FARVER.gamma, varighed = 0.6, frem = undefined) {
+    this.lampe?.tænd(pos, størrelse, farve, { frem });
     if (ROLIG) størrelse *= 0.6; // dæmpet ved "reducer bevægelse"
     const s = new THREE.Sprite(new THREE.SpriteMaterial({
       map: prik(), color: farve, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -126,6 +194,7 @@ export class Effekter {
   }
 
   opdater(dt) {
+    this.lampe?.opdater(dt);
     for (const e of this.liste) {
       e.tid += dt;
       const t = Math.min(1, e.tid / e.varighed);
