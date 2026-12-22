@@ -18,4 +18,6 @@ Trin 1 (saltene, pc, før lampen over bordet blev dæmpet), trin 2 med regnbuen 
 8. **Links ind:** mindst ét sted skal pege på delen (Retningen, "Links begge veje"). `js/gaa.js` kender ikke `lys` endnu. Kandidater: lithium, natrium og kalium i Det periodiske system.
 9. **Dokumenter:** `docs/kode.md` (rækken om `kode/lys.md`), `docs/kode/testadgang-2.md`, `tests/README.md` og `tests/docs/`, `docs/plan-verdener.md` (Elektricitet har to dele), CLAUDE.md's korte oversigt og prøven som nr. 25 i `docs/ikke-afproevet.md`.
 
-Rør ikke `js/kosmos.js`, `js/kosmos/oversigt.js`, `js/faenomenskaerm.js`, `js/gaader.js`, `js/gaader/` og `js/data/gaader*`, hvis de andre sessioner stadig er i gang. `js/paneler.js` hører til Kosmos' forside: her er kun delens egne to linjer tilføjet (panelernes navne og `FOLD_LAVT`).
+Rør ikke `js/kosmos.js`, `js/kosmos/oversigt.js`, `js/faenomenskaerm.js`, `js/gaader.js`, `js/gaader/` og `js/data/gaader*`, hvis de andre sessioner stadig er i gang. `js/paneler.js` hører også til Kosmos' forside.
+
+10. **Foldede paneler (venter på Kosmos' forside):** Delen skal have to linjer i `js/paneler.js`, når den session er merget, eller orkestratoren siger ja: `lys: { ...SIDER, navne: ['Vælg lys', 'Om lyset'] }` i listen over skærme og `'lys'` i `FOLD_LAVT`. Uden dem har delen ingen faner til at folde panelerne, og højre panel står fremme på telefon på langs. Den første session havde sat dem ind og tog dem ud igen.
