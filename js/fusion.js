@@ -268,6 +268,9 @@ export function startFusion() {
   const k = verden.kamera;
   k.position.setLength(Math.max(k.position.length(), 60));
   passerTil(R_OVN * 0.85);
+  // Med ?maal: en kontakt i måleren, så plasmaets pris kan måles med og uden
+  globalThis.atomlabMålerKontakter?.('Stjerneovnen', [{ navn: 'Plasmaet', til: true, skift: (til) => plasma.vis(til) }]);
+  plasma.vis(true);
   opdaterPanel();
   // Første gang: en kort rejse fra Solen udefra og ind i kernen. Bagefter (eller ellers) kommer guiden.
   if (!ROLIG && !harSetGuide('fusion-rejse')) startRejse();
@@ -293,6 +296,7 @@ function ventPåGuide(ms) {
 
 export function stopFusion() {
   aktiv = false;
+  globalThis.atomlabMålerKontakter?.('', null);
   clearTimeout(guideTimer);
   hulStørrelse.disconnect();
   rod.visible = false;
@@ -304,6 +308,7 @@ export function stopFusion() {
   slutRejse({ husk: false, guide: false });
   slutDemo();
   slutØjeblik();
+  effekter.lampe.sluk();
   verden.opdateringer.delete(opdater);
   verden.styring.autoRotateSpeed = 0.5;
 }

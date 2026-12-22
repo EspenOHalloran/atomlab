@@ -29,6 +29,15 @@ await page.waitForTimeout(800);
 tjek('værksted vises', await page.isVisible('#vaerksted'));
 const info = () => page.textContent('#infopanel');
 const tryk = async (sel) => { await page.dispatchEvent(sel, 'pointerdown', { pointerId: 1 }); await page.dispatchEvent(sel, 'pointerup', { pointerId: 1 }); };
+// Lampen (3D-reviewets nr. 6): slukket, til et nyt grundstof er opdaget. Den største styrke noteres undervejs
+const lampeFør = await page.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  globalThis.lampeMest = 0;
+  verden.opdateringer.add(() => { globalThis.lampeMest = Math.max(globalThis.lampeMest, atomlabTest.vaerksted.lampe().styrke); });
+  let n = 0;
+  verden.scene.traverseVisible((o) => { if (o.isPointLight) n++; });
+  return { n, styrke: atomlabTest.vaerksted.lampe().styrke };
+});
 for (const t of ['p', 'p', 'n', 'n', 'e', 'e']) await tryk(`.rund.plus[data-type="${t}"]`);
 // "Grundstoffet flyver hjem" (E20): Helium er nyt, så et lys flyver til feltet, og feltet og tælleren venter på det
 const hjemFør = await page.evaluate(() => ({ h: atomlabTest.vaerksted.hjem.sidste(), luft: atomlabTest.vaerksted.hjem.iLuften(), lys: atomlabTest.vaerksted.hjem.lys(),
@@ -39,6 +48,8 @@ const hjemEfter = await page.evaluate(() => ({ h: atomlabTest.vaerksted.hjem.sid
 tjek('grundstoffet flyver hjem: et lys flyver fra atomet til He i det lille periodiske system, og feltet og tælleren (0 → 1 af 118) tændes, når det lander',
   hjemFør.h?.nr === 2 && hjemFør.h.mål === 'felt' && hjemFør.h.flyver && hjemFør.luft.includes(2) && hjemFør.lys === 1 && /0 af 118/.test(hjemFør.tæller) && !hjemFør.felt
   && hjemEfter.h.landet && hjemEfter.lys === 0 && /1 af 118/.test(hjemEfter.tæller) && hjemEfter.felt, JSON.stringify({ hjemFør, hjemEfter }));
+const lampeEfter = await page.evaluate(() => ({ mest: globalThis.lampeMest, nu: atomlabTest.vaerksted.lampe().styrke }));
+tjek('glimt: lampen findes fra start, lyser på atomet ved et nyt grundstof og går ud igen', lampeFør.n === 1 && lampeFør.styrke === 0 && lampeEfter.mest > 10 && lampeEfter.nu === 0, JSON.stringify({ lampeFør, lampeEfter }));
 let tekst = await info();
 tjek('Helium-4', tekst.includes('Helium-4'), tekst);
 tjek('stabil', tekst.includes('Stabil kerne'));
