@@ -61,3 +61,7 @@
   - *Se efter:* Hvor leder han først, og hvor længe tager det? Ser han den blå knap, og opdager han, at den skifter, når ringen drejes? Kører ringen stadig glat på tabletten, også når den snurrer?
   - *Spørg bagefter:* Hvor mange ture tror du, der er? (Der er 26. Svarer han under ti, siger forsiden det ikke godt nok.)
   - *Godt nok:* Han finder turen på under et minut. Sig også til, om I kan lide, at underteksten er væk, og logoet er mindre, når man kommer igen. Det er let at tage ud.
+- **13. "Næste tur: … ›" efter en tur (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
+  - *Gør:* Lad ham tage en kort tur færdig, fx "Dit første atom", og se, hvad han trykker på til sidst.
+  - *Se efter:* Ser han "Næste tur: Når atomer mødes ›" ved siden af "Byg videre selv", og ved han, hvad de to knapper gør? Prøv også "Næste tur" efter "Rundt om Solen" og efter en bog.
+  - *Godt nok:* Han vælger selv en af dem uden at spørge, og kortet skal ikke rulles.

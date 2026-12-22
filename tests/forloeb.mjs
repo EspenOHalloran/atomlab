@@ -285,7 +285,11 @@ tjek(`"Næste tur: … ›" i alle ${FORLØB.length} ture: præcis én, stille, 
   const nctx = await b.newContext({ viewport: { width: 1024, height: 768 }, deviceScaleFactor: 1 });
   const np = await nctx.newPage();
   np.on('pageerror', (e) => fejl.push(`pageerror næste tur: ${e.message}`));
-  const kører = (id) => np.waitForFunction((x) => import('./js/forloeb.js').then((m) => m.forløbTest().kører() === x && m.forløbTest().nr() === 0), id, { timeout: 30000, polling: 200 }).then(() => true, () => false);
+  // (modulet hentes først: et løfte i waitForFunction tæller som sandt)
+  const kører = async (id) => {
+    await np.evaluate(async () => { window.flTest = (await import('./js/forloeb.js')).forløbTest(); });
+    return np.waitForFunction((x) => flTest.kører() === x && flTest.nr() === 0, id, { timeout: 30000, polling: 200 }).then(() => true, () => false);
+  };
   const skift = {};
   for (const fra of ['foerste-atom', 'overblik', 'den-nye-stjerne']) {
     const f1 = forløbMed(fra);
@@ -294,7 +298,7 @@ tjek(`"Næste tur: … ›" i alle ${FORLØB.length} ture: præcis én, stille, 
     await np.evaluate(() => localStorage.clear());
     await np.goto(`${ADRESSE}/?test&forloeb=${fra}#${f1.del}`);
     const startet = await kører(fra);
-    await np.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().tilSlutNu()));
+    await np.evaluate(() => flTest.tilSlutNu());
     await np.click(`#${f1.del} .tur-slut .fk-næste`);
     await np.click(`#${f1.del} .fl-næste-tur`);
     skift[`${fra} → ${til.id}`] = startet && await kører(til.id)
