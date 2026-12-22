@@ -1,7 +1,7 @@
 // Solens korona og buerne af gas ved kanten (3D-reviewets nr. 2, 22. december 2026). Bruges af js/kosmos/solen.js.
 // Begge dele er børn af Solens kugle, så de drejer med overfladen. Støjen regnes én gang til et lille billede (kort over
 // kuglen), så hver pixel kun slår op i det. Lyset er sat, så koronaen ikke er lysere end Solens kant og ikke når grænsen
-// for gløden (0,74). I virkeligheden er den ca. en million gange svagere end skiven (se "Ærligt talt" i solen.js).
+// for gløden (0,74). Med hvid: true er koronaen hvid, som man ser den under en formørkelse (js/lys/solkant.js). I virkeligheden er den ca. en million gange svagere end skiven (se "Ærligt talt" i solen.js).
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
@@ -110,6 +110,9 @@ const KORONA_FRAGMENT = `
     #endif
     float kant = 1.0 - smoothstep(1.3, UDE - 1.0, x);
     vec3 c = vec3(0.30, 0.105, 0.018) * l.x + mix(vec3(0.20, 0.095, 0.032), vec3(0.17, 0.125, 0.082), smoothstep(0.0, 0.45, x)) * l.y;
+    #ifdef HVID
+      c = vec3(0.80, 0.88, 1.0) * dot(c, vec3(0.62)) * mix(0.34, 1.0, smoothstep(0.0, 0.3, x)); // (svagere helt inde, så de røde flammer ses)
+    #endif
     // Lidt korn, så de svage overgange ikke bliver til striber
     float korn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
     gl_FragColor = vec4(c * kant * uStyrke * (0.96 + 0.08 * korn), 1.0);
@@ -118,11 +121,11 @@ const KORONA_FRAGMENT = `
   }`;
 
 /** Koronaen om en kugle med denne radius. Læg net ind i kuglen. */
-export function lavKorona(radius) {
+export function lavKorona(radius, { hvid = false } = {}) {
   const uniforms = { uStoej: { value: lavStøj() }, uTid: { value: 0 }, uR: { value: radius }, uStyrke: { value: 1 } };
   const net = new THREE.Mesh(new THREE.PlaneGeometry(2 * UD * radius, 2 * UD * radius), new THREE.ShaderMaterial({
     name: 'korona', uniforms, vertexShader: KORONA_VERTEX, fragmentShader: KORONA_FRAGMENT,
-    defines: { UDE: UD.toFixed(2), ...(LAV_KVALITET ? {} : { FIN: '', DYB: '' }) },
+    defines: { UDE: UD.toFixed(2), ...(LAV_KVALITET ? {} : { FIN: '', DYB: '' }), ...(hvid ? { HVID: '' } : {}) },
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   net.frustumCulled = false; // (fladen drejes i shaderen)

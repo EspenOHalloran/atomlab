@@ -17,6 +17,17 @@ export const STREGKODER = {
   kalium: { navn: 'Kalium', linjer: [[768, 0.5], [404.5, 0.4]] },
   hydrogen: { navn: 'Hydrogen', linjer: [[656.3, 1], [486.1, 0.75], [434.0, 0.5], [410.2, 0.35]] },
 };
+// Solens kant under formørkelsen 18. august 1868 (trin 4): hydrogens fire lyse linjer og heliums gule ved 587,56 nm (He I, NIST).
+// Den er 1,43 nm fra den nærmeste af natriums to. LUP er det stykke af skalaen, luppen viser (nm).
+export const HELIUM_GUL = 587.56;
+export const SOLKANT = [...STREGKODER.hydrogen.linjer, [HELIUM_GUL, 0.9]];
+export const NATRIUM_TO = [588.995, 589.592];
+export const LUP = [585.6, 591.4];
+export const SOLSVAR = {
+  hydrogen: 'Hydrogen: Alle fire streger passer ✓',
+  natrium: 'Natrium: Tæt på den gule, men ikke samme sted',
+  lithium: 'Lithium: Ingen af stregerne passer',
+};
 // Det, øjet ser, når farverne er blandet: flammens og rørets farve og strålen før prismet
 export const FARVE = {
   natrium: lysFarve(589.3),
