@@ -188,8 +188,8 @@ if (!process.argv.includes('--uden-browser')) {
   const kort = await læsSlutKort(side, 'solsystem');
   const veje = await side.$$eval('#solsystem .tur-slut .fl-vej', (v) => v.map((b) => ({ t: b.textContent, p: b.classList.contains('primær') })));
   const slutTekst = kort.lille;
-  tjek('"Det så du": kortet med kernesætning A og opsamlingen, Christiaan Huygens fandt Titan i 1655, og vejene (bogen primær, Titan, Leg frit og Under isen)', kort.ok && kort.side1.tekst.includes(LAND_MED_HUYGENS.kernesætning)
-    && /1655 af Christiaan Huygens/.test(slutTekst) && veje.length === 4 && veje[0].p && /fandt Titan/.test(veje[0].t) && veje.some((v) => v.t.startsWith('Leg frit')) && veje.some((v) => v.t.startsWith('Under isen')), JSON.stringify(veje));
+  tjek('"Det så du": kortet med kernesætning A og opsamlingen, Christiaan Huygens fandt Titan i 1655, og vejene (bogen primær, Titan, Leg frit og "Næste tur")', kort.ok && kort.side1.tekst.includes(LAND_MED_HUYGENS.kernesætning)
+    && /1655 af Christiaan Huygens/.test(slutTekst) && veje.length === 4 && veje[0].p && /fandt Titan/.test(veje[0].t) && veje.some((v) => v.t.startsWith('Leg frit')) && kort.næste?.stille, JSON.stringify(veje));
 
   // Laboratoriet: billedet fra jorden med ✕, bladring mellem etaperne med "Landet", kontakten "Huygens' kamera" og
   // "Slip Huygens" ved Cassini

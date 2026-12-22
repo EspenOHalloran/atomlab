@@ -32,8 +32,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   const langt = ekstraFelt(20, 0, 0.4, true, [0, 0]);
   tjek('langt væk er Europas ekstra felt næsten væk (dipolen falder som 1/r³)', Math.abs(langt[0]) < 1e-4);
   const ord = new Set(ORDBOG.map((o) => o.id));
-  tjek('forløbet: fem trin, hver Så under 160 tegn, gæt med svar, og ordene (magnetfelt, fontæne) findes i Ordbogen', UNDER_ISEN.trin.length === 5
-    && UNDER_ISEN.trin.every((t) => t.så.length <= 160 && t.gæt.valg.length === 3 && t.gæt.valg.every((v) => v.svar) && t.ord.every((o) => ord.has(o)))
+  tjek('forløbet: fem trin, hver Så under 160 tegn, ét gæt (trin 3, B4) med svar, og ordene (magnetfelt, fontæne) findes i Ordbogen', UNDER_ISEN.trin.length === 5
+    && UNDER_ISEN.trin.every((t) => t.så.length <= 160 && Boolean(t.gæt) === (t.id === 'fontæner') && (t.gæt?.valg ?? []).every((v) => v.svar) && t.ord.every((o) => ord.has(o)))
     && ORDBOG.find((o) => o.id === 'fontaene')?.tekst.length <= 260, UNDER_ISEN.trin.map((t) => t.så.length).join());
   tjek('siden: Kort højst tre sætninger, højst fire spørgsmål og Ærligt talt', SIDE.kort.split(/\.\s/).length <= 3 && SIDE.emner.length <= 4 && /skøn/.test(SIDE.ærligt));
   const gE = lagGrænser(ENCELADUS);
@@ -102,8 +102,7 @@ if (!process.argv.includes('--uden-browser')) {
   await klik('.fl-næste');
   await vent((t) => t.trin() === 'felt');
   await spol(0.5);
-  const iGæt = await f((t) => ({ felt: t.felt().vist, enc: t.enceladusVist() }));
-  await klik('.fl-gæt');
+  const straks = await f((t) => ({ fase: t.fase(), felt: t.felt().vist, enc: t.enceladusVist() }));
   await f((t) => t.kameraFrem());
   await spol(2.5); // (Jupiters felt vipper ud til siden)
   // Feltet vipper frem og tilbage hvert 8. sekund i fænomenets ur, som startede, da fænomenet blev åbnet. Hvor langt det
@@ -117,8 +116,8 @@ if (!process.argv.includes('--uden-browser')) {
   const uden = await f((t) => ({ hav: t.hav(), ...t.felt() }));
   const skilte = () => side.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().skilte()));
   const sk2 = (await skilte()).map((s) => s.tekst);
-  tjek('trin 2 (B20): feltet og Galileos måler kommer først, når man har gættet (og Enceladus står ikke frem imens), og så står skiltene "Galileo" og de blå streger',
-    !iGæt.felt && !iGæt.enc && sk2.includes('Galileo') && sk2.some((t) => /Jupiters magnetfelt/.test(t)), JSON.stringify([iGæt, sk2]));
+  tjek('trin 2 (B4): intet gæt, så feltet og Galileos måler er fremme fra starten (og Enceladus er ikke), og skiltene "Galileo" og de blå streger står der',
+    straks.fase === 'gør' && straks.felt && !straks.enc && sk2.includes('Galileo') && sk2.some((t) => /Jupiters magnetfelt/.test(t)), JSON.stringify([straks, sk2]));
   tjek('trin 2: kontakten "Hav" i linjen slår havet fra, og så måler Galileo intet ekstra felt', !uden.hav && uden.europa === 0, JSON.stringify(uden));
   // Uden hav går feltlinjen lige igennem (ret linje), med hav er den bøjet
   const ret = await f((t) => [t.linjePunkt(7, 0), t.linjePunkt(7, 90), t.linjePunkt(7, 180)]);
@@ -157,7 +156,6 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => t.trin() === 'tavle');
   tjek('trin 4: tavlen står under scenen med Europas magnetfelt og Enceladus\' fontæner og vugge', (await f((t) => t.tavle().vist && t.tavle().iForløb && t.tavle().lagte.length === 3)) && (await side.isVisible('#solsystem > .ui-tavle')));
   // Flyveturen (M4): kameraet sidder bag Cassini, man trækker op for at komme tættere på sydpolen
-  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="cassini"]');
   await spol(0.3);
   const i_tur = await f((t) => t.flyvetur());
@@ -212,7 +210,7 @@ if (!process.argv.includes('--uden-browser')) {
   await side.waitForTimeout(400);
   const kort = await læsSlutKort(side, 'solsystem');
   const veje = kort.veje;
-  tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og fire veje (Flyv gennem fontænen, Stå på Europa, Leg frit, Tag turen igen)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 4 && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Stå på Europa')) && veje.some((v) => v.startsWith('Leg frit')), veje.join());
+  tjek('"Det så du": kortet med den valgte kernesætning og opsamlingen og vejene (Flyv gennem fontænen, "Næste tur", Stå på Europa og Leg frit)', kort.ok && kort.side1.tekst.includes(UNDER_ISEN.kernesætning) && veje.length === 3 && kort.næste?.efterPrimær && veje[0].startsWith('Flyv gennem fontænen') && veje.some((v) => v.startsWith('Stå på Europa')) && veje.some((v) => v.startsWith('Leg frit')), veje.join());
   await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
   await spol(1);

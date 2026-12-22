@@ -212,12 +212,12 @@ tjek('"Det så du" er et kort midt i scenen: side 1 har "Turen er færdig ✓", 
 tjek('side 2 har "Hvad betød det?", Hitachi i 1989 og de tre veje, og "‹" i kortet går til side 1',
   side2?.side === 2 && side2.midt && side2.inden && !side2.rulles && side2.tekst.includes(STRIBER.opsamling.betydning) && /1989/.test(side2.tekst)
   && side2.veje.length === 3 && tilbage1 === 1, JSON.stringify({ side2, tilbage1 }));
-const slut = await T(() => ({ tekst: document.querySelector('#kvante .tur-slut').textContent, veje: [...document.querySelectorAll('#kvante .fl-vej')].map((e) => e.textContent) }));
-await page.click('#kvante .fl-vej >> nth=1');
+const slut = await T(() => ({ tekst: document.querySelector('#kvante .tur-slut').textContent, veje: [...document.querySelectorAll('#kvante .fl-vej:not(.fl-næste-tur)')].map((e) => e.textContent) }));
+await page.click('#kvante .fl-vej >> text=to steder');
 const kort = await page.waitForFunction(() => [...document.querySelectorAll('.hvorfor-kort')].some((k) => !k.classList.contains('skjult') && /to steder/.test(k.textContent)), null, { timeout: 5000, polling: 100 }).then(() => true, () => false);
 await T(() => document.querySelector('.hvorfor-kort .hk-luk')?.click());
 await page.waitForTimeout(300);
-await page.click('#kvante .fl-vej >> nth=2');
+await page.click('#kvante .fl-vej >> text=Er lys en bølge');
 await page.waitForFunction(() => atomlabTest.aktiv() === 'ordbog', null, { timeout: 20000, polling: 100 });
 await page.waitForFunction(() => document.getElementById('ord-foton')?.classList.contains('fremhævet'), null, { timeout: 5000, polling: 100 }).catch(() => {});
 const ordbog = await T(async () => ({ foton: document.getElementById('ord-foton')?.classList.contains('fremhævet'), taget: (await import('./js/fremgang.js')).forløbTaget('striber') }));

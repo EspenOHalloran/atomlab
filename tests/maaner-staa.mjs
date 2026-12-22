@@ -233,6 +233,18 @@ if (!process.argv.includes('--uden-browser')) {
       && tilDele.l.skygger === 1 && tilDele.l.planetVist && tilDele.l.blokke.regnet === førDele.l.blokke.regnet && Object.values(tilDele.d).every(Boolean),
     JSON.stringify([førDele.d, fraEfter.skygger, tilDele.d]));
 
+  // Detaljer længere ud på Normal (22. december 2026): kun støjen og kun på Normal, med et tal, kontakten i måleren kan
+  // slå fra. Tablet får intet, Høj beholder sin egen udgave (flisen ud til 260 m, uden kontakt), og Titan har ingen støj
+  const ude = await side.evaluate(async () => {
+    const d = await import('/js/maaner/detalje.js');
+    const t = (måne, trin) => { const x = d.DETALJE_FOR[trin]; const s = d.detaljeHoved(måne, x) + d.detaljeFragment(x); return [s.includes('#define D_TRE'), s.includes('uniform float uLangt'), s.includes('smoothstep(140.0, 260.0'), d.kunStoej(måne, x)].map(Number).join(''); };
+    return Object.fromEntries(['europa', 'enceladus', 'titan'].map((m) => [m, ['tablet', 'normal', 'hoej'].map((x) => t(m, x)).join()]));
+  });
+  tjek('detaljer længere ud: Normal får støjen og kontakten, Tablet intet, Høj som før, og Titan ingen støj',
+    ude.europa === '0010,1101,1010' && ude.enceladus === ude.europa && ude.titan === '0010,0000,0010', JSON.stringify(ude));
+  const langt = await f((t) => [t.målDel('langt', false).langt, t.målDel('langt', true).langt]);
+  tjek('detaljer længere ud: kontakten i måleren slår dem fra og til igen', langt.join() === 'false,true', langt.join());
+
   // Formørkelsen: knappen stiller klokken lidt før og lader dagen gå (▶). Lidt efter starten er Solen dækket, og
   // eksponeringen går op (isen lyses kun af stjernerne og Jupiters kant)
   await side.click(`#solsystem .ui-knap:has-text("${KNAP.formørkelse}"), #solsystem button:has-text("${KNAP.formørkelse}")`);
@@ -688,8 +700,8 @@ if (!process.argv.includes('--uden-browser')) {
   await tur.click('#solsystem .fl-næste');
   await tur.waitForFunction(() => document.querySelector('#solsystem .tur-slut'), null, { timeout: 30000 });
   const kort = await læsSlutKort(tur, 'solsystem');
-  tjek('turen: "Det så du" med kernesætning A og opsamlingen kan læses uden at rulle, og vejene er "Under isen", "Se Europa ved Jupiter", "Leg frit" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut)
-    && kort.veje.join('|') === 'Under isen ›|Se Europa ved Jupiter ›|Leg frit|Tag turen igen', JSON.stringify(kort.veje));
+  tjek('turen: "Det så du" med kernesætning A og opsamlingen kan læses uden at rulle, og vejene er "Leg frit", "Næste tur: … ›", "Se Europa ved Jupiter" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut)
+    && kort.veje.join('|') === 'Leg frit|Se Europa ved Jupiter ›|Tag turen igen' && /^Næste tur: /.test(kort.næste?.tekst ?? ''), JSON.stringify(kort.veje));
   await fvent((t) => t.stillet(), null, 30000);
   tjek('turen: man står stadig ved Titans sø bag kortet', await ft((t) => t.tilstand()) === 'står' && await ft((t) => t.måne()) === 'titan');
   // "Reducer bevægelse" (ROLIG): Flyvningen ned er en toning (tæppet toner ind, kameraet hopper, og tæppet toner ud)

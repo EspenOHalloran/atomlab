@@ -477,11 +477,10 @@ export default {
           færdig: () => tidMed >= FELT_MIN_S && tidUden >= FELT_MIN_S,
           // "Vis mig": havet slås fra, og efter et stykke tid til igen
           visMig: () => { sætHav(false); visMigTil = FELT_MIN_S + 0.4; },
-          // B20: skiltene kommer med feltet, når man har gættet (opdater skjuler feltet under gættet)
-          skilte: () => (forløbFase() === 'gæt' ? [] : [
+          skilte: [
             { tekst: 'Blå streger: Jupiters magnetfelt', punkt: (p) => felt.gruppe.localToWorld(p.set(-2.4 * RE, 1.9 * RE, 0)), når: 'altid' },
             { tekst: 'Galileo', punkt: (p) => felt.galileo.getWorldPosition(p), når: 'altid' },
-          ]),
+          ],
         },
         fontæner: {
           start: () => {
@@ -552,12 +551,11 @@ export default {
         },
       },
       veje: [
-        { tekst: 'Flyv gennem fontænen ›', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; flyvLab(); } }) },
+        { tekst: 'Flyv gennem fontænen ›', primær: true, her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; flyvLab(); } }) },
         // Stå på isen på Europa (spor Måner L2, drejebogen til "Stå på månerne" afsnit 12). Fontænerne ved Saturn står
         // stadig under "Gå videre" i panelet.
         { tekst: 'Stå på Europa', gør: () => ctx.vælgFænomen('staamaaner') },
         { tekst: 'Leg frit', her: true, gør: () => efterForløb() },
-        { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) },
       ],
       // Scenen har fået en ny størrelse: Flyver kameraet, rettes kun afstanden, ellers springer det på plads
       layout: () => {
@@ -653,8 +651,6 @@ export default {
         enceladus.gruppe.visible = encVist;
         enceladus.måne.visible = snitE <= 0 || tur.aktiv; // (under flyveturen er månen hel)
         snitN.gruppe.visible = encVist && snitE > 0 && !tur.aktiv;
-        // Trin 2: Feltet og Galileos måler kommer først, når man har gættet, for de afslører svaret (tjekliste D)
-        if (trin === 'felt' && kørerForløb() && felt.vist !== (forløbFase() !== 'gæt')) visFelt(!felt.vist);
         felt.opdater(dt, tid, hav);
         if (trin === 'felt' && forløbFase() === 'gør') {
           if (hav) tidMed += dt; else tidUden += dt;

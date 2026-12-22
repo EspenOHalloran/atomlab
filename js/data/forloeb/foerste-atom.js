@@ -30,32 +30,28 @@ export const FØRSTE_ATOM = {
     },
     {
       id: 'elektron',
-      // B20: først det, scenen viser, så spørgsmålet. Så: resultatet (den bliver), hvorfor (protonen trækker) og navnet
-      spørg: 'Her er kernen, men intet uden om den. Hvad mangler, før det er et helt atom?',
-      gæt: {
-        valg: [
-          { tekst: 'En proton mere', efter: 'Det prøver vi om lidt. Prøv først en elektron.', svar: 'Det giver et nyt grundstof. Et helt atom har også elektroner.' },
-          { tekst: 'En elektron', efter: 'Prøv det!', svar: 'Ja.' },
-        ],
-      },
-      gør: 'Tryk på + Elektron.',
+      // B20: først det, scenen viser. Så: resultatet (den bliver), hvorfor (protonen trækker) og navnet. Intet gæt (B4,
+      // docs/plan-faerre-gaet.md): Knappen "+ Elektron" var svaret. Gør siger, hvad man skal holde øje med
+      spørg: 'Her er kernen, men intet uden om den. Et helt atom har også elektroner.',
+      gør: 'Tryk på + Elektron, og se, om den bliver ved kernen.',
       så: 'Elektronen bliver ved kernen, for protonen trækker i den. Nu har du hydrogen, universets mest almindelige grundstof.',
       ord: ['elektron', 'grundstof'],
     },
     {
       id: 'proton2',
-      spørg: 'Nu har du hydrogen. Hvad sker der, hvis du lægger en proton mere i kernen?',
+      // Turens eneste gæt, og svaret er kernesætningen (før var begge svar rigtige, docs/plan-faerre-gaet.md afsnit 3 D)
+      spørg: 'Nu har du hydrogen. Hvad er det, hvis du lægger en proton mere i kernen?',
       gæt: {
         valg: [
-          { tekst: 'Det bliver et nyt grundstof', efter: 'Prøv det!' },
-          { tekst: 'Kernen går i stykker', efter: 'Prøv det!' },
+          { tekst: 'Stadig hydrogen, bare tungere', efter: 'Prøv det!', svar: 'Nej. Antallet af protoner bestemmer grundstoffet.' },
+          { tekst: 'Et nyt grundstof', efter: 'Prøv det!', svar: 'Ja, helium.' },
         ],
       },
       gør: 'Tryk på + Proton.',
       // Ikke "plus skubber plus væk, SÅ den falder fra hinanden": To neutroner kan heller ikke holde sammen, så frastødningen
       // er kun en del af grunden (docs/erfaringer/fakta-faelder.md), så de to ting står ved siden af hinanden.
       // Scenen holder på kernen (den ryster), så man kan redde den. Derfor "i virkeligheden" (E14).
-      så: 'Begge dele! To protoner er helium. Men kernen ryster: Protonerne skubber hinanden væk, og i virkeligheden holder to protoner alene ikke sammen.',
+      så: 'To protoner er helium. Men kernen ryster: Protonerne skubber hinanden væk, og i virkeligheden holder to protoner alene ikke sammen.',
       ord: [],
     },
     {

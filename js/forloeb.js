@@ -40,9 +40,10 @@
 //                 og aldrig oven i hinanden (B18). Kun i dele med en 3D-scene (.vindue).
 // og for hele forløbet: slutTekst() (en linje under kernesætningen), veje [{ tekst, primær, gør }] (højst tre veje videre,
 // eller { tekst, hvorfor: id } for et "Hvorfor?"-kort, som en gul pille med pæren (stilguiden A5); en vej med gør får "›", undtagen med
-// her: true, når man bliver i laboratoriet, fx "Leg frit"), layout() (scenen har fået ny størrelse), slut() (kaldes, når
+// her: true, når man bliver i laboratoriet, fx "Leg frit"; "Næste tur: … ›" laver klodsen selv, se slutVeje), layout() (scenen har fået ny størrelse), slut() (kaldes, når
 // forløbet slutter, springes over eller stoppes). En tur tages igen med "▶ Tur" i toplinjen (lavTurKnap).
-// Et gæt kan have svar (et kort svar, der står under Så, når man har gættet det). Forløbet kan have før: { id, del, tekst } (et andet forløb, der bør tages først): Er det ikke taget, står et link til det
+// En tur har 1-2 gæt, og kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen (stilguiden B4). De andre
+// trin starter i fasen 'gør'. Et gæt kan have svar (et kort svar, der står under Så, når man har gættet det). Forløbet kan have før: { id, del, tekst } (et andet forløb, der bør tages først): Er det ikke taget, står et link til det
 // i første trin. forløbVink(tekst) skriver en kort linje i linjen (fx hvorfor et træk ikke lykkedes), til trinet skifter.
 // Klodsen husker i fremgang.js, om forløbet er taget (✓ i "Din fremgang") eller sprunget over. Uden noget af det starter
 // delen forløbet af sig selv (starterSelv).
@@ -61,6 +62,7 @@ import { dæmpPiller, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
 import { åbnForløb, åbnFænomen } from './gaa.js';
+import { næsteTur } from './data/forloeb/liste.js';
 
 const SÅ_EFTER = 700; // ms efter handlingen, før Så kommer (man skal nå at se det ske)
 const VISER_I = 6000; // ms, "Næste ›" venter på delens visMig, før et nyt tryk går videre uden (hvis den ikke blev færdig)
@@ -412,10 +414,25 @@ function lukSlutKort() {
   k.skærm.classList.remove('fl-slut-kort');
 }
 
+// Vejene på kortet: delens egne og "Næste tur: … ›" (22. december 2026), som klodsen selv sætter ind lige efter den vigtige
+// vej (den fyldte, fx "Leg frit"). Hvilken tur det er, siger næsteTur (liste.js). Den er altid stille.
+// En vej i delen kan have tur: '<id>', når den starter en tur. Er det den næste, bruger knappen vejens gør (så turen starter
+// på stedet, fx kæderne i Liv og Ild), og vejen står ikke to gange. Er det en anden tur, vises vejen kun, hvis den har en tekst.
+function slutVeje() {
+  const næste = næsteTur(k.data.id, fremgang.forløbTaget);
+  const alle = k.del.veje ?? [];
+  const veje = alle.filter((v) => v.tur !== næste.id && v.tekst);
+  const gør = alle.find((v) => v.tur === næste.id)?.gør ?? (() => åbnForløb(næste.del, næste.id));
+  veje.splice(Math.max(0, veje.findIndex((v) => v.primær)) + 1, 0, { tekst: `Næste tur: ${næste.titel}`, næsteTur: næste.id, gør });
+  return veje;
+}
+
 // Vejene videre. Et spørgsmål er en gul pille med en pære, der åbner et kort. En vej et andet sted hen har "›" (stilguiden
 // A5 og A8)
 function vejKnapper() {
-  return (k.del.veje ?? []).map((v, i) => {
+  k.veje = slutVeje();
+  return k.veje.map((v, i) => {
+    if (v.næsteTur) return `<button class="fl-vej fl-næste-tur" data-vej="${i}" data-tur="${v.næsteTur}">${esc(v.tekst)} ›</button>`;
     if (v.hvorfor) return `<button class="fl-vej hvorfor" data-vej="${i}">${esc(v.tekst)}</button>`;
     const pil = v.gør && !v.her && !v.tekst.includes('›') ? ' ›' : '';
     return `<button class="fl-vej${v.primær ? ' primær' : ''}" data-vej="${i}">${esc(v.tekst)}${pil}</button>`;
@@ -479,7 +496,7 @@ function klik(h) {
     lyd.klik();
     afslut({ sprunget: true });
   } else if (b.dataset.vej != null) {
-    const vej = k.del.veje?.[Number(b.dataset.vej)];
+    const vej = k.veje?.[Number(b.dataset.vej)];
     if (!vej) return;
     lyd.klik();
     if (vej.hvorfor) return visHvorfor(vej.hvorfor, b);
@@ -620,7 +637,7 @@ function tegn() {
     // blandes (Tychos trin "Jorden og Månen", fund 20. november 2026). Scenen virker stadig (forløbRørt, B1)
     const alene = Boolean(t.gæt.alene);
     html += `<p class="fl-tekst" data-ord-kun="${ord}">${esc(t.spørg)}</p>`
-      + `<p class="fl-lille">${alene ? 'Gæt først. Så prøver du det bagefter.' : `<span class="fl-eller">Gæt, eller prøv selv. </span>${esc(t.gør ?? '')}`}</p>`;
+      + `<p class="fl-lille">${alene ? 'Gæt, eller tryk Næste ›.' : `<span class="fl-eller">Gæt, eller prøv selv. </span>${esc(t.gør ?? '')}`}</p>`;
     række = `<span class="fl-gætter">${t.gæt.valg.map((v, i) => `<button class="fl-gæt" data-gaet="${i}">${esc(v.tekst)}</button>`).join('')}</span>` + (alene ? '' : nøgle() + knapper());
   } else if (k.fase === 'gør') {
     // Instruksen: gættets "efter" (fx "Prøv det!") og trinets gør, uden at sige det samme to gange
@@ -777,7 +794,8 @@ export function forløbTest() {
       const r = kort.getBoundingClientRect();
       const v = k.slutLag.getBoundingClientRect();
       return {
-        side: k.side, tekst: kort.textContent, veje: [...kort.querySelectorAll('.fl-vej')].map((b) => b.textContent),
+        side: k.side, tekst: kort.textContent, veje: [...kort.querySelectorAll('.fl-vej:not(.fl-næste-tur)')].map((b) => b.textContent), // (delens egne)
+        næste: kort.querySelector('.fl-næste-tur')?.textContent ?? null,
         midt: Math.abs((r.left + r.right) / 2 - (v.left + v.right) / 2) < 4 && Math.abs((r.top + r.bottom) / 2 - (v.top + v.bottom) / 2) < 4,
         inden: r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
         rulles: kort.scrollHeight > kort.clientHeight + 1 || kort.scrollWidth > kort.clientWidth + 1,

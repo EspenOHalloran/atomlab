@@ -1117,9 +1117,10 @@ const DEL = {
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
     // Ild 2 siger det samme som kortet ildGul og mere (plan-ild-2.md afsnit 1, B17)
-    { tekst: 'Næste tur: Flammens form og farve ›', gør: () => startTur2() },
-    // Til forløb 4 findes: knaldgassen med måleren (brudt og dannet)
-    { tekst: 'Se, hvor varmen kommer fra', gør: () => vælgScene('knaldgas') },
+    { tur: 'ild2', gør: () => startTur2() },
+    { tur: 'ild3', gør: () => startTur3() },
+    // Knaldgassens tur med måleren (brudt og dannet)
+    { tekst: 'Se, hvor varmen kommer fra', tur: 'knaldgas', gør: () => knaldTur() },
   ],
   slut: () => {
     trin = null;
@@ -1240,7 +1241,7 @@ const DEL_2 = {
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
     // Ild 3 (plan-ild-3.md afsnit 4, nr. 9): kortet "Er ild plasma?" står stadig i laboratoriets panel
-    { tekst: 'Næste tur: Sluk den! ›', gør: () => startTur3() },
+    { tur: 'ild3', gør: () => startTur3() },
     { tekst: 'Hvorfor skal en gasflamme have luft nok?', hvorfor: 'ildLuftNok' },
   ],
   slut: () => {
@@ -1407,6 +1408,7 @@ const DEL_3 = {
   // Vej 2: kortet "Hvad må man ikke slukke med vand?" (plan-ild-3.md afsnit 4, nr. 8)
   veje: [
     { tekst: 'Leg med flammen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
+    { tur: 'knaldgas', gør: () => knaldTur() },
     { tekst: 'Hvad må man ikke slukke med vand?', hvorfor: 'ildVand' },
   ],
   slut: () => {

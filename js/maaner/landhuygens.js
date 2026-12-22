@@ -23,12 +23,10 @@ import { hent } from '../solsystem/hent.js';
 import { lavTitan } from '../solsystem/atmosfaere.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, tegnForløb } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
-import * as fremgang from '../fremgang.js';
 import { lavHuygens, lavNedtur } from './nedtur.js';
 import { lavJordbillede } from './jordbillede.js';
 import { lavKanaler } from './kanaler.js';
 import { LAND_MED_HUYGENS } from '../data/forloeb/land-med-huygens.js';
-import { UNDER_ISEN } from '../data/forloeb/under-isen.js';
 import { KM_PR_ENHED, TITAN, START_KM, FALDSKÆRM_KM, VENT_KM, NED_S, SPOL, ETAPER, DATO, TEKST, TAL, SIDE, tidVed } from '../data/maaner/landhuygens.js';
 
 const RT = TITAN.r / KM_PR_ENHED; // ca. 25,7
@@ -404,20 +402,15 @@ export default {
         },
       },
       slutTekst: () => LAND_MED_HUYGENS.slut,
-      // Vejene videre (drejebogens afsnit 8 og 11): bogen om Christiaan Huygens, Titan ved Saturn, Leg frit og "Tag turen
-      // igen", eller "Under isen", hvis den tur ikke er taget
-      get veje() {
-        return [
-          { tekst: 'Læs om ham, der fandt Titan', primær: true, gør: () => gåTil('opdagelser:huygens') },
-          // Stå ved Titans søer (spor Måner L4, drejebogens afsnit 12: links begge veje): en knap med data-maane="titan",
-          // så Stå på månerne starter ved Titan
-          { tekst: 'Stå ved Titans søer', gør: () => gåTil('solsystem:staamaaner', 'titan') },
-          { tekst: 'Leg frit', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; visFoto(nedtur.stille); } }) },
-          fremgang.forløbTaget(UNDER_ISEN.id)
-            ? { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) }
-            : { tekst: 'Under isen', gør: () => gåTil('solsystem:underisen') },
-        ];
-      },
+      // Vejene videre (drejebogens afsnit 8 og 11): bogen om Christiaan Huygens, Titan og Leg frit. Turen igen står som
+      // "▶ Tur" i toplinjen, og "Under isen" kommer som "Næste tur" (klodsen), når det er den næste
+      veje: [
+        { tekst: 'Læs om ham, der fandt Titan', primær: true, gør: () => gåTil('opdagelser:huygens') },
+        // Stå ved Titans søer (spor Måner L4, drejebogens afsnit 12: links begge veje): en knap med data-maane="titan",
+        // så Stå på månerne starter ved Titan
+        { tekst: 'Stå ved Titans søer', gør: () => gåTil('solsystem:staamaaner', 'titan') },
+        { tekst: 'Leg frit', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; visFoto(nedtur.stille); } }) },
+      ],
       layout: () => { if (!kører() && !tilLab) return; if (fase === 'ned') kameraNed(); else if (fase === 'cassini') kameraVedCassini(); },
       slut: () => {
         tilLab = true; turbo = 1; ventVink = 0; trinNu = null; autoSten = 0;

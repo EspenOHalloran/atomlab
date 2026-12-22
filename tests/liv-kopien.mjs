@@ -134,11 +134,11 @@ await page.click('#liv .fl-næste');
 await fase('slut');
 await page.waitForTimeout(400);
 const slut = await læsSlutKort(page, 'liv'); // kortet "Det så du" midt i scenen (M7)
-tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, de 70, og vejene "Næste tur: Fejlen, der hjalp", Leg frit og "Hvordan ved vi det?" (L4)',
-  slut.ok && slut.side1.tekst.includes(KOPIEN.kernesætning) && slut.side1.tekst.includes(KOPIEN.opsamling.hvorfor) && slut.side2.tekst.includes(KOPIEN.opsamling.betydning) && /70 gør ingenting/.test(slut.lille) && slut.veje.length === 3 && /Næste tur: Fejlen, der hjalp/.test(slut.veje[0]) && slut.veje[1] === 'Leg frit: Kopien', JSON.stringify(slut));
+tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, de 70, og vejene Leg frit, "Næste tur: Fejlen, der hjalp" og "Hvordan ved vi det?" (L4)',
+  slut.ok && slut.side1.tekst.includes(KOPIEN.kernesætning) && slut.side1.tekst.includes(KOPIEN.opsamling.hvorfor) && slut.side2.tekst.includes(KOPIEN.opsamling.betydning) && /70 gør ingenting/.test(slut.lille) && slut.veje.length === 2 && slut.næste.tekst === 'Næste tur: Fejlen, der hjalp ›' && slut.veje[0] === 'Leg frit: Kopien', JSON.stringify(slut));
 
 // ---------- Leg frit: Kopien, og ★-opgaven ----------
-await page.click('#liv .fl-vej >> nth=1'); // Leg frit (den første vej er næste tur)
+await page.click('#liv .fl-vej.primær'); // Leg frit
 await page.waitForFunction(() => atomlabTest.liv.kopien()?.lab, null, { timeout: 10000, polling: 100 });
 await stille();
 const panel = { titel: await T(() => document.getElementById('livTitel').textContent), tal: await T(() => document.querySelectorAll('#livTal > div').length), hvorfor: await T(() => [...document.querySelectorAll('#livHvorfor button')].map((x) => x.dataset.hvorfor).join()), venstre: await synlig('#livKopiIGang'), byg: await synlig('#livByg'), ture: await T(() => document.getElementById('livForløbKopien').textContent) };

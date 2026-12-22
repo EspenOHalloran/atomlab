@@ -132,13 +132,12 @@ const ikkeByg = await T(() => !JSON.parse(localStorage.getItem('atomlabFremgang'
 await page.screenshot({ path: `${UD}/slut.png` });
 tjek('trin 4: 5 af 8 trin er bygget, et forkert bogstav bygger ikke, tre rigtige gør stigen færdig, og "Byg en stige med 8 trin" er ikke løst',
   start4.bygget === 5 && start4.knapper === 'ATGC' && efterForkert === 5 && ikkeByg, JSON.stringify({ start4, efterForkert, ikkeByg }));
-const førsteVej = await T(() => document.querySelector('#liv .fl-vej.primær').textContent);
-tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, kopien i en linje og tre veje videre (den første er forløb 2)',
+tjek('"Det så du" er kortet midt i scenen: kernesætningen, opsamlingen, kopien i en linje og tre veje videre ("Næste tur" er forløb 2)',
   slut.ok && slut.side1.tekst.includes(OPSKRIFTEN.kernesætning) && slut.side1.tekst.includes(OPSKRIFTEN.opsamling.hvorfor) && slut.side2.tekst.includes(OPSKRIFTEN.opsamling.betydning)
-  && /kopierer cellen sit DNA/.test(slut.lille) && slut.veje.length === 3 && /^Næste tur: Hvad står der i opskriften/.test(førsteVej), JSON.stringify({ slut, førsteVej }));
+  && /kopierer cellen sit DNA/.test(slut.lille) && slut.veje.length === 2 && slut.næste.tekst === 'Næste tur: Hvad står der i opskriften? ›', JSON.stringify(slut));
 
 // ---------- Forløb 2: "Hvad står der i opskriften?" ----------
-await page.click('#liv .fl-vej.primær');
+await page.click('#liv .fl-næste-tur');
 await page.waitForFunction(() => atomlabTest.liv.forløb.kører() === 'ordene', null, { timeout: 20000 });
 const O = () => T(() => atomlabTest.liv.ordene());
 const trykOrd = async (i) => {
@@ -212,7 +211,7 @@ await page.waitForTimeout(400);
 const slut2 = await læsSlutKort(page, 'liv');
 tjek('forløb 2, trin 5: ATG kan ikke skiftes, ord 9 giver A A G, TAG giver stop, og "Det så du" har kernesætningen, kopien og filmen først',
   vedATG === 0 && bogstaver === 'AAG' && o.dna.slice(24, 27) === 'TAG' && slut2.ok && slut2.side1.tekst.includes(ORDENE.kernesætning) && slut2.side1.tekst.includes(ORDENE.opsamling.hvorfor) && slut2.side2.tekst.includes(ORDENE.opsamling.betydning) && /laver først en kopi/.test(slut2.lille)
-  && slut2.veje.length === 3 && /film/.test(slut2.veje[0]) && slut2.veje[1] === 'Leg frit', JSON.stringify({ vedATG, bogstaver, o, slut2 }));
+  && slut2.veje.length === 2 && slut2.næste.tekst === 'Næste tur: Kopien ›' && /film/.test(slut2.veje[0]) && slut2.veje[1] === 'Leg frit', JSON.stringify({ vedATG, bogstaver, o, slut2 }));
 
 // ---------- Bagefter: laboratoriet med gruppen "Forløb" (✓) ----------
 await page.click('#liv .fl-vej >> text=Leg frit');

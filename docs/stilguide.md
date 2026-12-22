@@ -23,7 +23,7 @@ Forløbet kommer stadig først (Retningen). Men det er en sti med et gelænder, 
 1. **Scenen virker altid.** Også mens man gætter, og efter at svaret er kommet. Det, man lige har forstået, må man lege videre med.
 2. **Der er altid en vej frem.** "Næste ›" står der hele tiden. Har man ikke gjort handlingen, viser den handlingen kort og går så videre. Ingen venter 20 sekunder på hjælp.
 3. **Der er altid en vej op.** Stien i toplinjen er fremme under hele forløbet (regel A2).
-4. **Et gæt er en invitation.** Man må gerne handle uden at gætte. Hvert gæt får sit eget korte svar, når man har set, hvad der sker.
+4. **Et gæt er en invitation, og der er få af dem** (jeres go 22. december 2026, [planen](plan-faerre-gaet.md)). En tur har 1-2 gæt, og kun hvor (a) svaret overrasker, (b) præcis ét svar er rigtigt, og (c) man ser svaret i scenen lige efter. Skal et svar begynde med "Delvist", "Næsten" eller "Ja, men", så skriv gættet om, eller lad trinet fortælle. De andre trin viser noget, siger, hvad man skal holde øje med, og har stadig en handling. Man kan altid gå videre uden at gætte, også i Gåderne. Hvert gæt får sit eget korte svar, når man har set, hvad der sker.
 5. **Mål er runde.** "Tæt på" tæller, og tingen falder selv på plads det sidste stykke. Går man forbi, kommer et vink med det samme.
 6. **Det, man skal gøre nu, er den tydeligste tekst** i linjen. Spørgsmålet toner ned, når det er besvaret.
 7. **Bagefter er alt legetøjet fremme.** Alt, man har prøvet i forløbet, kan prøves frit i laboratoriet, og trinene kan vælges enkeltvis, når forløbet tages igen.

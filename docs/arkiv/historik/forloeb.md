@@ -2,6 +2,20 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): "Næste tur: … ›" til sidst i alle 26 ture** (valg 4 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), status prøve).
+- **Knappen:** Klodsen sætter den selv ind på "Det så du", altid stille og lige efter den fyldte vej. Den foreslår den tur, der bygger på denne, så den næste i samme verden, og så den næste i det hele taget.
+- **Flyttet:** I "Opskriften i dig", "Kopien", "Fejlen, der hjalp", "Rejsen i tid" og "Stå på månerne" var næste tur den fyldte. Nu er "Leg frit" fyldt. I "Under isen" var ingen fyldt, nu er "Flyv gennem fontænen" det.
+- **Ud:** "Tag turen igen" i "Under isen" og "Land med Huygens" (står som "▶ Tur" i toplinjen), så der højst er fire knapper.
+- **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
+- Koden: [forloeb-slut.md](../../kode/forloeb-slut.md).
+
+**Senest lavet (22. december 2026): Turlinjen, "Alle ture", "Overrask mig" og fund 10** (valg 2 og 3 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), status prøve). Valg 4 ("Næste tur") kom i sin egen PR samme dag.
+- **Turlinjen:** Én lyseblå knap under ringen med den næste tur i verdenen forrest. En ny bruger får "Start her: Dit første atom", og det gule "Start her" er væk.
+- **"Alle ture":** alle 26 efter verden, også bøgerne. "Din fremgang" ligger bag en fane samme sted.
+- **"Overrask mig":** snurrer ringen hen til en tur, man er klar til. Man starter den selv.
+- **Valgt af orkestratoren 2026-12-22, kan ændres af jer:** Er alle ture taget, viser knappen "Tag igen i …", og "Overrask mig" vælger mellem dem alle. Rummets anden tur er "Stå på månerne" (før de to andre måneture), fordi den er flottest og lå dybest. Kæderne i Liv og i Tid tæller som krav. Med fund 10 er logoet også mindre på langs, for ellers blev atomet ved med at ligge bag kortet på tabletten.
+- Koden: [menu.md](../../kode/menu.md).
+
 **Senest lavet (22. december 2026): De små fund fra eftersynet** (fund 1, 3, 5 og 7 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md) del 3):
 - **"Begynd ›"** står i den faste række under bogen, i stedet for "›" på forsiden, og er helt synlig i alle fem bøger i alle målte størrelser (før 0-100 %).
 - **"▶ Tur"** i stedet for "↻ Tur", nu også med ordet på telefonen (ikke under 386 px).

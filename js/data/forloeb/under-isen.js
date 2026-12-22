@@ -34,15 +34,8 @@ export const UNDER_ISEN = {
   trin: [
     {
       id: 'snit',
-      spørg: 'To måner dækket af is. Europa kredser om Jupiter, den lille Enceladus om Saturn. Hvad tror du, der er under isen?',
-      gæt: {
-        valg: [
-          { tekst: 'Is hele vejen ind', svar: 'Isen er kun det yderste lag.' },
-          { tekst: 'Sten', svar: 'Inderst er der sten, men først kommer et hav.' },
-          { tekst: 'Vand', svar: 'Ja, et hav under isen.' },
-        ],
-      },
-      gør: 'Træk ned over Europa, eller tryk på Skær igennem.',
+      spørg: 'To måner dækket af is. Europa kredser om Jupiter, den lille Enceladus om Saturn. Hvad er der under isen?',
+      gør: 'Træk ned over Europa, eller tryk på Skær igennem, og se, hvad der kommer frem.',
       så: 'Under ca. 20 km is er der et hav, 60-150 km dybt. Det er måske dobbelt så meget vand som i alle Jordens have.',
       // B20: tidevandet som på tavlens kort "Varme fra tidevandet" og sidens "Hvorfor fryser havene ikke?"
       mereSpørg: 'Hvorfor fryser havet ikke?',
@@ -51,19 +44,9 @@ export const UNDER_ISEN = {
     },
     {
       id: 'felt',
-      // Feltet og Galileos måler kommer først efter gættet (js/maaner/underisen.js), for de afslører svaret (tjekliste D).
-      // Spørg og gættene er korte, så linjen ikke ruller på 844×390 (målt 30. november 2026)
-      spørg: 'Ingen har set havet. Hvordan ved forskerne, at det er der?',
-      gæt: {
-        // alene: Gættene og knappen Hav i samme række fik linjen til at rulle på 844×390 (B20, 30. november 2026)
-        alene: true,
-        valg: [
-          { tekst: 'En rumsonde så vandet', svar: 'Intet kamera kan se gennem 20 km is.' },
-          { tekst: 'En rumsonde målte et magnetfelt', svar: 'Ja. Det er målt, men på en omvej.' },
-          { tekst: 'Det er bare et gæt', svar: 'Det er mere end et gæt. Det er målt, men på en omvej.' },
-        ],
-      },
-      gør: 'Slå Hav fra og til, og se på Galileos magnetometer.',
+      // Spørg er kort, så linjen ikke ruller på 844×390. Spørgsmålet svarer scenen på lige efter (måleren)
+      spørg: 'Intet kamera kan se gennem 20 km is. Men rumsonden Galileo målte magnetfeltet ved Europa. Kan det afsløre et hav?',
+      gør: 'Slå Hav fra og til, og hold øje med Galileos magnetometer.',
       så: 'Salt vand leder strøm. Når Jupiters magnetfelt vipper, laver havet sit eget lille felt, og det målte rumsonden Galileo omkring år 2000.',
       // B20 (planen afsnit 2): induktion som på et induktionskomfur, og is og sten leder næsten ikke strøm
       mereSpørg: 'Hvorfor laver havet et felt?',
@@ -72,7 +55,8 @@ export const UNDER_ISEN = {
     },
     {
       id: 'fontæner',
-      // Fontænerne er skjult, mens man gætter (js/maaner/underisen.js), og skiltet "Sydpolen" står i scenen
+      // Turens eneste gæt (B4, docs/plan-faerre-gaet.md). Fontænerne er skjult, mens man gætter (js/maaner/underisen.js),
+      // og skiltet "Sydpolen" står i scenen
       spørg: 'Ved sydpolen opdagede Cassini noget mærkeligt. Hvad var det?',
       gæt: {
         valg: [
@@ -90,16 +74,8 @@ export const UNDER_ISEN = {
     },
     {
       id: 'tavle',
-      spørg: 'Cassini fløj gennem sprøjtet. Hvad fandt den, som liv kan bruge?',
-      gæt: {
-        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
-        alene: true,
-        valg: [
-          { tekst: 'Kun vand', svar: 'Mere end det: også salt, brint og stoffer med kulstof.' },
-          { tekst: 'Vand og salt', svar: 'Og mere endnu: brint og stoffer med kulstof.' },
-          { tekst: 'Næsten alt, liv har brug for', svar: 'Ja, vand, energi og stoffer.' },
-        ],
-      },
+      // vand, energi og stoffer: tavlens tre rækker (RÆKKER i js/data/maaner/tavle.js)
+      spørg: 'Liv har brug for vand, energi og de rigtige stoffer. Cassini fløj gennem sprøjtet. Hvad fandt den?',
       gør: 'Flyv med Cassini gennem sprøjtet, og læg de fire fund på tavlen.',
       så: 'Enceladus har næsten alt, liv har brug for, og det meste er målt. På Europa er det meste regnet eller gættet.',
       ord: [],
@@ -107,13 +83,6 @@ export const UNDER_ISEN = {
     {
       id: 'liv',
       spørg: 'Nu er tavlen fyldt, undtagen rækken Liv. Er der liv i havet?',
-      gæt: {
-        valg: [
-          { tekst: 'Ja', svar: 'Det ved ingen endnu.' },
-          { tekst: 'Nej', svar: 'Det ved ingen endnu.' },
-          { tekst: 'Det ved ingen', svar: 'Ja. Det ved ingen endnu.' },
-        ],
-      },
       gør: 'Tryk på Liv nederst på tavlen.',
       så: 'Det ved ingen. Cassini kunne ikke se efter liv, og det har ingen rumsonde endnu kunnet.',
       ord: [],

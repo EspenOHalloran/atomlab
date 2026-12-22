@@ -123,8 +123,8 @@ await page.waitForTimeout(400);
 const kort = await læsSlutKort(page, 'kosmos');
 const veje = kort.veje.map((x) => x.replace(/ ›$/, '')); // "›" sættes på af klodsen
 const taget = await E(() => Boolean(JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').forløb?.['rejsen-i-tid']?.taget));
-tjek('"Det så du": kernesætningen, vejene "Hvordan kan det ske?", "Leg frit" og "Er det målt?", og forløbet er taget',
-  kort.ok && kort.side1.tekst.includes('Flyver man næsten med lysets fart') && veje.join('|') === 'Næste tur: Hvordan kan det ske?|Leg frit|Er det målt?' && taget, JSON.stringify({ veje, taget, ok: kort.ok }));
+tjek('"Det så du": kernesætningen, vejene "Leg frit", "Næste tur: Hvordan kan det ske?" og "Er det målt?", og forløbet er taget',
+  kort.ok && kort.side1.tekst.includes('Flyver man næsten med lysets fart') && veje.join('|') === 'Leg frit|Er det målt?' && kort.næste?.tekst === 'Næste tur: Hvordan kan det ske? ›' && taget, JSON.stringify({ veje, taget, ok: kort.ok }));
 await page.screenshot({ path: `${UD}/slut.png` });
 await page.click('#kosmos .tur-slut .fl-vej >> nth=2');
 tjek('"Er det målt?" viser kortet', (await E(() => atomlabTest.hvorfor.vist())) === HVORFOR.tidMaalt.spørgsmål);
@@ -132,7 +132,7 @@ tjek('"Er det målt?" viser kortet', (await E(() => atomlabTest.hvorfor.vist()))
 // panelerne tilbage (som efter "Leg frit")
 await page.keyboard.press('Escape'); // (kortet med svaret står oven i "Det så du")
 await page.waitForTimeout(200);
-await page.click('#kosmos .tur-slut .fl-vej >> nth=0');
+await page.click('#kosmos .tur-slut .fl-næste-tur');
 await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.kørerForløb?.() === 'hvordan-kan-det-ske', null, { timeout: 10000 });
 tjek('"Hvordan kan det ske?" starter forløb 2 i fænomenet af samme navn', (await page.textContent('#kosmosNavn')) === 'Hvordan kan det ske?' && (await E(() => atomlabTest.kosmos.fænomen().forløb.trin())) === 'kast');
 await page.click('#kosmos .forløb-linje [data-nav="spring"]');

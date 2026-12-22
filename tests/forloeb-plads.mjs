@@ -8,7 +8,7 @@
 // når man rører det, eller skuddene er landet. Panelet i Molekyler siger ikke det samme som "Næste skridt".
 // Ordene (M6): I trin 2 og 4 går kameraet tæt på de ord, trinet handler om (et ord mindst 80 px bredt, før ca. 44).
 // Turens navn i linjen skæres ikke af på 892×412 og 844×390 i nogen tur (M7, jeres fund 29. november 2026).
-// "Under isen" trin 4 (M8): Tavlen er foldet, mens man gætter, og står over scenen, når der er kort at lægge.
+// "Under isen" trin 4 (M8): Tavlen er foldet, før Cassini er sendt, og står over scenen, når der er kort at lægge.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ILD_1 } from '../js/data/forloeb/ild.js';
@@ -236,7 +236,7 @@ tjek('Ordene: "‹" til trin 3 viser hele DNA\'et igen (fokus "hele")', ord3.fok
   await page.waitForTimeout(400);
   const så = await mål();
   const overScenen = så.tavle && så.tavle.l >= så.scene.l - 1 && så.tavle.r <= så.scene.r + 1 && så.tavle.t >= så.scene.t - 1 && så.tavle.b <= så.scene.b + 1;
-  tjek('892×412, "Under isen" trin 4: Tavlen er foldet over linjen i kolonnen, mens man gætter (scenen mindst 360 px høj), og står fremme over scenen, når kortene er lagt, med linjen stadig i kolonnen',
+  tjek('892×412, "Under isen" trin 4: Tavlen er foldet over linjen i kolonnen, før Cassini er sendt (scenen mindst 360 px høj), og står fremme over scenen, når kortene er lagt, med linjen stadig i kolonnen',
     gæt.foldet && gæt.scene?.h >= 360 && gæt.tavle?.b <= gæt.linje?.t + 1 && gæt.linje.l >= gæt.scene.r - 1
     && !så.foldet && overScenen && så.scene.h >= 360 && så.linje.l >= så.scene.r - 1 && indenfor(så.linje), JSON.stringify({ gæt, så }));
 }

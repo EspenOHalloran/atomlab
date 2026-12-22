@@ -125,16 +125,16 @@ export function lav() {
   toning.className = 'fl-toning';
   toning.id = 'kvToning';
   $('kvanteVindue').append(toning);
-  // Bakkens tur (B2) har sin egen DEL i js/kvante-bakke.js. Når den slutter, får listen ✓, og dens vej til
-  // "Prikker bliver til striber" starter bænkens tur.
+  // Bakkens tur (B2) har sin egen DEL i js/kvante-bakke.js. Når den slutter, får listen ✓, og startStriber
+  // er dens "Næste tur", når det er bænkens.
   bakkeDel = lavBakkeDel({
     vindue: $('kvanteVindue'), skilt, ikoner: IKON, efterTur: () => visTure(),
-    striber: { taget: () => fremgang.forløbTaget(STRIBER.id), start: () => startTur() },
+    startStriber: () => startTur(),
   });
-  // Tonernes tur (T3) har også sin egen DEL (js/kvante-toner.js), og dens vej "Gennem bakken" starter bakkens tur
+  // Tonernes tur (T3) har også sin egen DEL (js/kvante-toner.js), og startBakken er dens "Næste tur"
   tonerDel = lavTonerDel({
     vindue: $('kvanteVindue'), skilt, efterTur: () => visTure(),
-    bakken: { taget: () => fremgang.forløbTaget(BAKKEN.id), start: () => startAndenTur('bakke') },
+    startBakken: () => startAndenTur('bakke'),
   });
   for (const b of document.querySelectorAll('[data-kv-scene]')) {
     b.addEventListener('click', () => {
@@ -1057,6 +1057,8 @@ const DEL = {
   // Tonomura m.fl. (Hitachi, 1989): én elektron ad gangen, ca. 20 minutter (docs/erfaringer/fakta-faelder.md)
   slutTekst: () => 'I 1989 så forskere hos Hitachi de samme striber komme frem af rigtige elektroner, én ad gangen. Det tog ca. 20 minutter.',
   veje: [
+    { tur: 'toner', gør: () => startAndenTur('toner') },
+    { tur: 'bakken', gør: () => startAndenTur('bakke') },
     { tekst: 'Leg frit med bænken', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
     { tekst: HVORFOR.kvanteToSteder.spørgsmål, hvorfor: 'kvanteToSteder' },
     { tekst: 'Er lys en bølge eller en partikel?', gør: () => { sætOrdTilOrdbog('foton'); location.hash = '#ordbog'; } },

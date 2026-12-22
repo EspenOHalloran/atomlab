@@ -241,7 +241,8 @@ tjek('laboratoriet: kontakten "Gas" drejer gashanen, og "Vand" sender tændstikk
   labVand.hane > 0.95 && labVand.glasVed && !labVand.tændt && labVand.hændelse === 'vandTændstik' && labVand.panel === 'Vand på tændstikken', JSON.stringify(labVand));
 
 // Ild 2's slutkort har vejen til den nye tur, og "▶ Tur" har fire ture
-await T(() => { atomlabTest.ild.startTur2(); atomlabTest.ild.forløb.tilSlutNu(); });
+// (Ild 3 er taget her i testen, så fremgangen sættes, som da man var færdig med Ild 1)
+await T(async () => { const f = await import('./js/fremgang.js'); f.nulstilFremgang(); f.markérForløb('ild', 'taget'); atomlabTest.ild.startTur2(); atomlabTest.ild.forløb.tilSlutNu(); });
 await page.click('#ild .tur-slut .fk-næste');
 const veje2 = await T(() => [...document.querySelectorAll('#ild .tur-slut .fl-vej')].map((x) => x.textContent));
 await page.click('#ild .tur-slut .fl-vej >> text=Næste tur');
