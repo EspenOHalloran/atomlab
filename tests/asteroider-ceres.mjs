@@ -32,7 +32,7 @@ await klar();
 // Fra Vesta til Ceres: Vesta bliver, til den er for lille til at ses, og datoen går fra 2012 til 2015
 await f((t) => { t.gå('ceres'); t.dyk.frys(true); });
 const vej = [];
-for (const x of [0.3, 1.8, 4.5, 6.5]) { await f((t, s, a) => t.dyk.sætTid(a), x); await side.waitForTimeout(150); vej.push(await f((t) => ({ ...t.klode.tilstand(), navne: t.navne() }))); }
+for (const x of [0.3, 1.8, 4.5, 6.5]) { await f((t, s, a) => t.dyk.sætTid(a), x); await toBilleder(side); await side.waitForTimeout(150); vej.push(await f((t) => ({ ...t.klode.tilstand(), navne: t.navne() }))); }
 tjek('Vesta bliver stående, til kameraet er langt væk, og datoen venter så længe', vej[0].gammel === 'vesta' && vej[0].dato === Date.UTC(2011, 6, 16) && !vej[1].gammel, JSON.stringify(vej.slice(0, 2)));
 tjek('datoen går fra september 2012 til marts 2015, og Vesta og Ceres har navne', vej[2].dato > Date.UTC(2012, 8, 5) && vej[2].dato < vej[3].dato && vej[3].dato <= Date.UTC(2015, 2, 6) && ['vesta', 'ceres'].every((x) => vej[2].navne.includes(x)), JSON.stringify(vej.slice(2)));
 await f((t) => { t.dyk.frys(false); t.dyk.hop(); });

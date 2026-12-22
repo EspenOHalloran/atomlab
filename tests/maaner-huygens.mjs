@@ -5,7 +5,7 @@
 // de 350 billeder), "Det så du" med kernesætning A og vejene, og "Leg frit" (laboratoriets bladring med etapen "Landet" og
 // kontakten "Huygens' kamera"), lyset under turen (scenens fælles lys slukket) og konsollen er uden fejl.
 import { statSync, readFileSync } from 'node:fs';
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, toBilleder } from './hjaelp.mjs';
 import { FALDSKÆRM_KM, NED_S, LYSTID_S, SE_JORDEN_KM, VENT_KM, LAMPE_KM, BILLEDER, KREDIT, ETAPER, SIDE, JORDEN, KANALER, STRIMMEL, højdeVed, tidVed, billedeVed, urTekst, skærmVed } from '../js/data/maaner/landhuygens.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { SIDER as SATURN } from '../js/data/sider/saturn.js';
@@ -196,6 +196,7 @@ if (!process.argv.includes('--uden-browser')) {
   await side.click('#solsystem .tur-slut .fl-vej:has-text("Leg frit")');
   await vent((t) => !t.kører());
   await spol(0.5);
+  await toBilleder(side); // (✕ kommer på billedet fra jorden i det næste billede)
   const lab = await f((t) => ({ jorden: t.jorden(), etape: t.etape(), kanaler: t.kanaler().vist }));
   await side.click('#solsystem .lh-luk');
   const lukket = await f((t) => t.jorden().vist);
