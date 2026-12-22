@@ -92,3 +92,17 @@ Teksterne: nørd-teksten, "Billederne" og "Ærligt talt" ved Ringene (`js/data/s
 
 ---
 
+## Koronaen og buerne på Solen (22. december 2026)
+Tjekket af hovedsessionen (Opus) med websøgning. Kilderne er kun læst som søgeuddrag.
+
+| Påstand | Vurdering | Kilde |
+|---|---|---|
+| Koronaen er ca. en million gange svagere end skiven | OK, afrundet: fra en milliontedel tæt på til en milliardtedel længere ude | umbra.nascom.nasa.gov/spartan/the_corona.html, arXiv 1711.11374 |
+| Med det blotte øje ses den kun ved en total solformørkelse | OK | science.nasa.gov/sun/facts |
+| Over en million grader, og varmere end overfladen | OK (1-2 mio.) | science.nasa.gov/sun/facts, snl.no |
+| Forskerne er ikke enige om hvorfor | OK (bølger eller små udbrud, måske begge) | nasa.gov, "The Curious Case of the Hot Corona" |
+| Buerne (protuberanser) holdes oppe af magnetfeltet og er koldere end koronaen (7.000-10.000 K) | OK | scied.ucar.edu, snl.no "Protuberanser" |
+| Holder tit i dage eller måneder | OK (flere dage, op til flere måneder) | scied.ucar.edu |
+| De store er mange gange bredere end Jorden | OK: 350.000 km (28 Jorder) i 1997 og over 700.000 km i 2004 | NASA APOD 18. september 1997, ESA "SOHO sees eruptive prominence" |
+| Vores er lige så store som nogle af de største | OK: Vores er ca. 140.000-250.000 km høje | egen udregning, 0,2-0,36 solradier |
+

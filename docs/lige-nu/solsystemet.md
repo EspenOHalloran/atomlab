@@ -1,11 +1,10 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (A3c).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Solens korona).*
 
-**Senest lavet (22. december 2026): Asteroidebæltet A3c "Ceres"** (Opus xhigh, status **prøve**, [koden](../kode/asteroider-kloder.md)). Vælg "Ceres" ved Asteroidebæltet: Dawn flyver fra Vesta til Ceres (2012-2015), og de to lyse pletter drejer frem i sollyset. To steder: Occator med saltet og Ahuna Mons, det ensomme bjerg, hver med sin egen tekst. Alle fakta har en kilde. Prikker i højdekortene ved stederne er rettet (også på Vesta), og den samme svaghed på de andre planeter står i [Åbne punkter](aabne-punkter.md). **Mangler:** ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet (se "Ikke afprøvet"). **Næste: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh).
+**Senest lavet (22. december 2026): Solens korona, buer og zoom** (3D-reviewets nr. 2, Opus xhigh, status **prøve**, [koden](../kode/solen.md), [før og efter](../review-3d/2-solen-lavet.jpg)). Stråler, der sidder fast på Solen og langsomt flytter sig, og på pc tre buer af gas, der rejser sig og falder ned. Kornene regnes med 8 naboer i stedet for 27, så zoom koster mindre. **Mangler:** målingen på Tab A11 og Iris Xe (Ikke afprøvet nr. 18). Sporet blev valgt af orkestratoren, fordi Småting var optaget, og kan ændres af jer.
 
-**Jeres beslutning (18. november 2026, jeres ønske via orkestratoren):** Mars gøres færdig nu, før Månen og ønskerne fra 17. november. Først rettelsen ovenfor, så "Mars ekstra" med et go pr. del: 1) Nordpolen tæt på (M7b-pol), 2) sten og terræn i Stå på Mars (M8c del 3), 3) Curiosity som 3D-model (M8c del 2) og 4) lyset (L2, kræver en session på jeres pc). Planen og en prompt pr. del står i [prompt-mars-ekstra.md](../prompt-mars-ekstra.md).
-
+**Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).

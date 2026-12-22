@@ -87,3 +87,9 @@
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
   - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+- **18. Solens korona, buer og zoom (Tab A11 og Iris Xe, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem, og vælg Solen.
+  - *Gør:* Tryk "Nulstil", hold fingrene på skærmen og drej i 20 s, og tryk "Kopiér". Zoom så helt ind på overfladen, og gør det igen. Slå "De gamle korn (27 naboer)" til i måleren, og mål en gang mere tæt på. Slå også "Koronaen" fra (og "Buerne" på pc'en), og se, om billeder/s ændrer sig med hele Solen.
+  - *Godt nok:* Tabletten hakker ikke længere, når I zoomer ind, og er hurtigere end med de gamle korn. Med hele Solen er billeder/s som uden koronaen, og Iris Xe bruger højst 1 ms mere.
+  - *Se efter:* Siger man wow på pc'en, når en bue rejser sig? Er 20 sekunder passende, eller går det for hurtigt? Er strålerne levende uden at være urolige? Tabletten har ingen buer. Savner I dem dér?
+  - *Svaret afgør* også, om Solen i overblikket får den samme korona.
