@@ -61,7 +61,7 @@ const BLIKKE = {
   toppen: { afstand: 225, højde: 14, sol: 13, side: 102, ned: 18 },
   snemanden: { afstand: 330, højde: 66, sol: 27, side: -98, morgen: true },
   occator: { afstand: 190, højde: 36, sol: 24, side: 100 },
-  ahuna: { afstand: 74, højde: 19, sol: 18, side: -95 }, // den stribede side mod kameraet i sollys
+  ahuna: { afstand: 85, højde: 24, sol: 18, side: -95 }, // den stribede side mod kameraet i sollys
 };
 export const ER_KLODE = (id) => id in VALG;
 export const klodeFor = (id) => (id in VALG ? id : id in BLIKKE ? STEDER[id].klode : null);
@@ -162,7 +162,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
       const n = net_[i].net;
       const s2 = overPol && str === '4k' ? '2k' : '1k';
       hent(`asteroider/${id}-${fil}-kort-${s2}.jpg`, (t) => { if (aktiv()) n.sætKort(t); }, { farve: false, kanaler: 1, anisotropi: 8, rundt: false, ejer });
-      hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (aktiv()) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, ejer });
+      hent(`asteroider/${id}-${fil}-hoejde-${s2}.png`, (t) => { if (aktiv()) { n.sætHøjde(t); hent2.net++; } }, { farve: false, kanaler: 2, rundt: false, mip: false, ejer });
     }
   }
   function rydKlode(x) { x.rod.removeFromParent(); x.klode.stop(); frigivBilleder(x.ejer); }

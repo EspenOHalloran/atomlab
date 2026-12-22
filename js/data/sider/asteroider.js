@@ -348,9 +348,9 @@ Object.assign(SIDER, {
       },
       {
         titel: 'Hvorfor står det helt alene?',
-        // G11 (Sori m.fl. 2018: 22 gamle kandidater), C14 (højst ca. 240 mio. år)
+        // G11 (Sori m.fl. 2018: 22 kupler, og Ahuna Mons er en af dem), C14 (højst ca. 240 mio. år)
         tekst: '<p>Måske har der været mange flere. Et bjerg med meget is i er ikke helt stift: Det synker langsomt sammen i løbet af nogle hundrede millioner år, lidt som meget sej honning.</p>'
-          + '<p>Forskerne har fundet 22 lave bakker, der kan være gamle isvulkaner. Ahuna Mons er højst ca. 240 millioner år gammelt, så det er ikke sunket sammen endnu.</p>',
+          + '<p>Forskerne har fundet 22 bjerge og bakker på Ceres, der kan være isvulkaner, og Ahuna Mons er det ene. De andre er fladere, så de er nok ældre. Ahuna Mons er højst ca. 240 millioner år gammelt og er ikke sunket sammen endnu.</p>',
       },
       {
         titel: 'Hvor kom mudderet fra?',

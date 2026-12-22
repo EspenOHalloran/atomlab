@@ -225,8 +225,8 @@ export default {
       solen: mærke(TEKST.navne.solen), mars: mærke(TEKST.navne.mars, 'med-ring'), jupiter: mærke(TEKST.navne.jupiter), bæltet: mærke(TEKST.navne.bæltet, 'ab-baeltet'),
       jorden: mærke(TEKST.navne.jorden, 'med-ring'), vesta: mærke(TEKST.navne.vesta, 'med-ring'), ceres: mærke(TEKST.navne.ceres, 'med-ring'),
     };
-    // Skiltene ved stederne på kloden
-    const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, 'med-ring ab-sted'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
+    // Skiltene ved stederne på kloden (saltet har ingen ring: den ville ligge oven i det, og saltet kan ses uden)
+    const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, id === 'cerealia' ? 'ab-sted' : 'med-ring ab-sted'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
     const hulMærke = mærke(TEKST.hul31, 'ab-hul');
     const flyveNavne = ['ceres', 'vesta', 'pallas', 'hygiea'].map((id) => ({ id, e: mærke(KENDTE[id].navn, 'ab-flyver') }));
 
