@@ -27,7 +27,7 @@ import { ryd, stjerneUr } from './kosmos/faelles.js';
 import { lavTidsknap } from './pause.js';
 import { lavRejseskilt } from './rejseskilt.js';
 import { NØGLER } from './data/faenomener.js';
-import { tagVentSted, tagVentFænomen, ventendeForløb, sætVentForløb } from './gaa.js';
+import { tagVentSted, tagVentFænomen, ventendeForløb, sætVentForløb, åbnForløb } from './gaa.js';
 import { forløbMed, forløbI } from './data/forloeb/liste.js';
 import { lavTurKnap, kørerForløb } from './forloeb.js';
 import { visSti, trinLinje } from './sti.js';
@@ -703,6 +703,10 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
       if (id && valgt?.id !== id) vælg(id);
       if (sted) gå(åbenGruppe(), sted);
       return;
+    }
+    if (d.forloeb) { // (en tur i en anden del)
+      lyd.klik();
+      return åbnForløb(d.del, d.forloeb);
     }
     if (d.sted) gå(åbenGruppe(), d.sted);
     else if (d.kontakt) findKontakt(d.kontakt)?.knap?.click();

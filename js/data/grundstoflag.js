@@ -20,7 +20,7 @@ export const LAG = {
     univers: 'Mest Big Bang (ca. 9 af 10 dele). Resten er brint, der er smeltet sammen i stjerner.',
     mere: ['MR-skannere køles med flydende helium ved ca. −269 °C.', 'Helium blev fundet i Solens lys (1868), før man fandt det på Jorden.', 'Helium er det næstmest almindelige grundstof i universet.', 'Helium bliver ikke fast ved almindeligt tryk, uanset hvor koldt det bliver.'],
     vidste: 'Det helium, vi henter op af undergrunden, er lavet af radioaktive sten. Når uran og thorium henfalder, skydes heliumkerner ud.',
-    se: ['fusion', 'kosmos:bigbang'],
+    se: ['fusion', 'kosmos:bigbang', 'lys'],
   },
   Li: {
     hverdag: 'Genopladelige batterier i mobiler, tablets og elbiler.',
