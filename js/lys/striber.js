@@ -1,5 +1,5 @@
 // Stregkoden som HTML, én klods til alle steder i Lys og farver: tavlen, kortene og Solens streger i trin 4 og "Sammenlign".
-// Hver streg er <i> og hvert bredt bånd <u>, i lysets egen farve (lysFarve) og på væggens jævne skala. Udseendet står i style.css.
+// Hver streg er <i>, en mørk streg <i class="mørk"> og hvert bredt bånd <u>, i lysets egen farve (lysFarve) og på væggens jævne skala. Udseendet står i style.css.
 import { STREGKODER, påSkala, sammenlign } from '../data/lys.js';
 import { lysFarve } from '../data/lysfarve.js';
 
@@ -17,7 +17,8 @@ function båndHtml([a, b, styrke]) {
 // Hele stregkoden for et stof, eller lampens fulde spektrum. svag: de svage streger er svagere (ellers er alle lige klare)
 export function kodeHtml(id, svag = true) {
   if (id === 'lampe') return båndHtml([395, 720, 1]);
-  const { linjer, bånd = [] } = STREGKODER[id];
+  const { linjer, bånd = [], mørke } = STREGKODER[id];
+  if (mørke) return båndHtml([395, 720, 1]) + mørke.map(([nm]) => stregHtml(nm, 'mørk')).join('');
   return bånd.map(båndHtml).join('') + linjer.map(([nm, s]) => stregHtml(nm, '', undefined, svag ? s : 1)).join('');
 }
 

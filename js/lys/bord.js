@@ -3,6 +3,8 @@
 // Lyset går fra pladsen foran sprækken (KILDE) langs +x, og prismet bøjer det BØJ grader væk fra kameraet, hen på væggen.
 // Violet bøjes mest og lander til venstre, rødt til højre (det gør et rigtigt prisme også, bare meget tættere).
 // Viften er lodrette flader, én for hver farve, lagt sammen med additiv blanding: Tæt ved prismet blandes de til hvidt.
+// De mørke streger (PR 3b): I laboratoriet kan lampen stå bag flammen (BAG), og så ganges regnbuen ned ved saltets linjer. Solens lys
+// kommer oppefra som en stråle, rammer et lille spejl foran sprækken og har sine fem mørke streger med fra starten.
 // Navnene i shaderne er kun ASCII (CLAUDE.md).
 
 import * as THREE from 'three';
@@ -11,10 +13,11 @@ import { lavFlamme } from '../flamme.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { lysFarve } from '../data/lysfarve.js';
-import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, FARVE, båndStyrke } from '../data/lys.js';
+import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
 
 export const LYS_Y = 1.9; // strålens højde over bordet
 export const KILDE = new THREE.Vector3(-4.2, 0, 0); // pladsen foran sprækken
+export const BAG = new THREE.Vector3(-6.35, 0, 0); // pladsen bag flammen (kun til lampen, i laboratoriet)
 const SPRÆKKE_X = -1.9;
 const BØJ = THREE.MathUtils.degToRad(50);
 const HALV_IND = 0.604; // det halve af strålens vej inde i prismet (trekantens bredde, hvor strålen går)
@@ -28,9 +31,12 @@ const HØJ_IND = 0.42; // strålens halve højde ved sprækken …
 const HØJ_UD = 0.95; // … og på væggen
 const FLADER = LAV_KVALITET ? 36 : 64;
 const LINJER = 12; // højst så mange streger på én gang (neon)
+const MØRKE = 5; // … og så mange mørke (Solens lys)
+const SOL_FRA = new THREE.Vector3(-9.1, 11, 5.9); // herfra kommer solstrålen ned til spejlet
 const PARKERING = {
   lampe: new THREE.Vector3(-3.6, 0, -3.0), flamme: new THREE.Vector3(-6.3, 0, 1.9), roer: new THREE.Vector3(-1.7, 0, -3.6),
   helium: new THREE.Vector3(-5.1, 0, -3.7), neon: new THREE.Vector3(-6.6, 0, -3.5),
+  solen: new THREE.Vector3(1.6, 0, 2.5),
 };
 const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vector3(-6.0, 0, 3.6), kalium: new THREE.Vector3(-4.8, 0, 3.5),
   strontium: new THREE.Vector3(-3.2, 0, 3.6), barium: new THREE.Vector3(-1.9, 0, 3.6), kobber: new THREE.Vector3(-0.6, 0, 3.6) };
@@ -48,6 +54,19 @@ const lysLineær = (nm) => lineær(lysFarve(nm));
 export const VÆG = UD.clone().addScaledVector(TIL, AFSTAND); // væggens midte
 export const vægPunkt = (nm, y = LYS_Y) => VÆG.clone().addScaledVector(LANGS, (påSkala(nm) * 2 - 1) * HALV_SKALA).setY(y);
 
+// De mørke streger: så meget af regnbuen er der tilbage på et sted på skalaen (1 = det hele). Bunden er flad, så stregen kan ses
+const MOERK = /* glsl */ `
+  uniform int uMoerkAntal;
+  uniform float uMoerkNu;
+  uniform vec2 uMoerke[${MØRKE}];
+  float moerkt(float u, float b) {
+    float m = 1.0;
+    for (int i = 0; i < uMoerkAntal; i++) {
+      float d = (u - uMoerke[i].x) / b;
+      m *= 1.0 - 0.94 * uMoerkNu * uMoerke[i].y * exp(-d * d * d * d);
+    }
+    return m;
+  }`;
 // Spektret som farve på et sted på skalaen (u 0-1): lampens regnbue eller fyrværkerisaltenes brede bånd fra en tekstur og de skarpe
 // streger med en blød glød. uAntal er antallet af streger, så løkken ikke er længere end nødvendigt.
 // b er stregens halve bredde: På væggen er den mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
@@ -57,8 +76,9 @@ const SPEKTRUM = /* glsl */ `
   uniform int uAntal;
   uniform vec2 uLinjer[${LINJER}];
   uniform vec3 uFarver[${LINJER}];
+  ${MOERK}
   vec3 spektrum(float u, float b) {
-    vec3 c = uHel * texture2D(uRegnbue, vec2(clamp(u, 0.0, 1.0), 0.5)).rgb;
+    vec3 c = uHel * texture2D(uRegnbue, vec2(clamp(u, 0.0, 1.0), 0.5)).rgb * moerkt(u, 1.15 * b);
     for (int i = 0; i < uAntal; i++) {
       float d = abs(u - uLinjer[i].x) / b;
       c += uFarver[i] * uLinjer[i].y * (1.35 * exp(-d * d) + 0.08 * exp(-d * 0.25));
@@ -71,6 +91,9 @@ const SLUT = /* glsl */ `
 
 // Øjet ser svagere og svagere ud mod begge ender af regnbuen
 const lampeStyrke = (nm) => THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745));
+// Sollyset er stærkere i begge ender end lyset fra en glødetråd, mest i det violette
+const solStyrke = (nm) => THREE.MathUtils.smoothstep(nm, 380, 405) * (1 - THREE.MathUtils.smoothstep(nm, 680, 752));
+const HELE = { lampe: lampeStyrke, solen: solStyrke }; // de to kilder med alle farver
 function spektrumTekstur(styrke) {
   const N = 512;
   const data = new Uint8Array(N * 4);
@@ -156,12 +179,13 @@ export function lavLysbord() {
   væg.add(skala);
 
   // ---------- Lyset ----------
-  const teksturer = { lampe: spektrumTekstur(lampeStyrke), ...Object.fromEntries(FYRSALTE.map((id) => [id, spektrumTekstur((nm) => båndStyrke(STREGKODER[id].bånd, nm))])) };
+  const teksturer = { lampe: spektrumTekstur(lampeStyrke), solen: spektrumTekstur(solStyrke), ...Object.fromEntries(FYRSALTE.map((id) => [id, spektrumTekstur((nm) => båndStyrke(STREGKODER[id].bånd, nm))])) };
   const fælles = {
     uRegnbue: { value: teksturer.lampe }, uHel: { value: 0 }, uAntal: { value: 0 },
     uLinjer: { value: Array.from({ length: LINJER }, () => new THREE.Vector2(-1, 0)) },
     uFarver: { value: Array.from({ length: LINJER }, () => new THREE.Vector3()) },
     uFront: { value: 0 }, uVaeg: { value: 0 }, uTid: { value: 0 }, uFarve: { value: new THREE.Vector3(1, 1, 1) },
+    uMoerkAntal: { value: 0 }, uMoerkNu: { value: 0 }, uMoerke: { value: Array.from({ length: MØRKE }, () => new THREE.Vector2(-1, 0)) },
     uH: { value: 400 }, // det halve af billedets højde i pixel (til støvkornenes størrelse)
   };
   const lysMat = (vertexShader, fragmentShader) => new THREE.ShaderMaterial({
@@ -217,8 +241,9 @@ export function lavLysbord() {
     varying vec3 vP;
     varying float vSkraa;
     ${PLADS}
+    ${MOERK}
     void main() {
-      vFarve = aFarve;
+      vFarve = aFarve * moerkt(aU, 0.0105);
       vST = aST;
       vec3 p = plads(aU, aST.x);
       p.y += aST.y * mix(${HØJ_IND.toFixed(2)}, ${HØJ_UD.toFixed(2)}, aST.x);
@@ -267,7 +292,7 @@ export function lavLysbord() {
     const farve = støvGeo.attributes.aFarve;
     for (let i = 0; i < STØV; i++) {
       const r = støvU[i], valg = støvTal[i * 2];
-      let nm = SKALA[0] + r * (SKALA[1] - SKALA[0]), styrke = id === 'lampe' ? lampeStyrke(nm) : 0;
+      let nm = SKALA[0] + r * (SKALA[1] - SKALA[0]), styrke = HELE[id]?.(nm) ?? 0;
       if (bånd.length && (valg > 0.15 || !linjer.length)) {
         let rest = r * bredde;
         const b = bånd.find(([fra, til]) => (rest -= til - fra) <= 0) ?? bånd[0];
@@ -289,12 +314,13 @@ export function lavLysbord() {
     varying vec3 vFarve;
     uniform float uFront, uTid, uH;
     ${PLADS}
+    ${MOERK}
     void main() {
       float s = position.y + 0.03 * sin(uTid * 0.13 + aTal.y * 40.0);
       vec3 p = plads(position.x, s);
       p.y += (position.z * 1.7 - 0.85) * mix(${HØJ_IND.toFixed(2)}, ${HØJ_UD.toFixed(2)}, s) + 0.09 * sin(uTid * 0.21 + aTal.x * 50.0);
       float front = 1.0 - smoothstep(uFront * 1.15 - 0.15, uFront * 1.15, s);
-      vFarve = aFarve * front * (0.45 + 0.55 * sin(uTid * (0.5 + aTal.y) + aTal.x * 30.0)) * 2.2;
+      vFarve = aFarve * moerkt(position.x, 0.0105) * front * (0.45 + 0.55 * sin(uTid * (0.5 + aTal.y) + aTal.x * 30.0)) * 2.2;
       vec4 mv = modelViewMatrix * vec4(p, 1.0);
       gl_Position = projectionMatrix * mv;
       gl_PointSize = max(1.5, (0.018 + 0.03 * aTal.y * aTal.y) * projectionMatrix[1][1] * uH / -mv.z);
@@ -329,7 +355,7 @@ export function lavLysbord() {
   gruppe.add(skær);
 
   // Strålen før prismet: fra kilden til sprækken (blød), fra sprækken til prismet og inde i glasset (smal)
-  function stråle(fra, til, h0, h1, styrke) {
+  function stråle(fra, til, h0, h1, styrke, tænd = 'smoothstep(0.0, 0.06, uFront)') {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute([fra.x, LYS_Y - h0, fra.z, til.x, LYS_Y - h1, til.z, til.x, LYS_Y + h1, til.z, fra.x, LYS_Y + h0, fra.z], 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, -1, 1, -1, 1, 1, 0, 1], 2));
@@ -342,14 +368,17 @@ export function lavLysbord() {
       uniform float uFront;
       void main() {
         float m = 1.0 - smoothstep(0.4, 1.0, abs(vUv.y));
-        gl_FragColor = vec4(uFarve * m * ${styrke.toFixed(2)} * smoothstep(0.0, 0.06, uFront), 1.0);
+        gl_FragColor = vec4(uFarve * m * ${styrke.toFixed(2)} * ${tænd}, 1.0);
         ${SLUT}
       }`));
     m.renderOrder = 4;
     gruppe.add(m);
+    return m;
   }
   const IND = new THREE.Vector3(-UD.x, 0, 0);
   stråle(new THREE.Vector3(KILDE.x + 0.35, 0, 0), new THREE.Vector3(SPRÆKKE_X - 0.08, 0, 0), 0.25, 0.8, 0.12);
+  const bagStråle = stråle(new THREE.Vector3(BAG.x + 0.35, 0, 0), new THREE.Vector3(KILDE.x, 0, 0), 0.22, 0.42, 0.2);
+  bagStråle.visible = false;
   stråle(new THREE.Vector3(SPRÆKKE_X, 0, 0), IND, HØJ_IND, HØJ_IND, 0.75);
   stråle(IND, new THREE.Vector3(UD.x, 0, UD.z), HØJ_IND, HØJ_IND, 0.6);
   const sprækkeGlød = glød(0xffffff, 1.5, 0);
@@ -409,13 +438,67 @@ export function lavLysbord() {
     return { gas, gasMat, rørGlød };
   });
 
+  // Spejlet, der sender Solens lys ind gennem sprækken, og strålen ned til det
+  const spejl = kilder.solen.gruppe;
+  net(new THREE.CylinderGeometry(0.38, 0.48, 0.16, 32), mørk, spejl, 0, 0.08, 0);
+  net(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 16), metal, spejl, 0, 0.75, 0);
+  const plads0 = new THREE.Vector3(KILDE.x, LYS_Y, 0);
+  const ned = plads0.clone().sub(SOL_FRA).normalize();
+  const skive = new THREE.Group();
+  skive.position.y = LYS_Y;
+  // Spejlets flade peger midt imellem vejen tilbage til Solen og vejen hen til sprækken
+  skive.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0).sub(ned).normalize());
+  spejl.add(skive);
+  net(new THREE.CylinderGeometry(0.56, 0.56, 0.07, 40), metal, skive, 0, -0.045, 0);
+  const spejlMat = new THREE.MeshStandardMaterial({ color: 0x8ea4c4, roughness: 0.85, emissive: 0xffe9c4, emissiveIntensity: 0 }); // (mat, ellers blænder bordlampen i det)
+  net(new THREE.CylinderGeometry(0.5, 0.5, 0.02, 40), spejlMat, skive, 0, 0, 0, false);
+  const spejlGlød = glød(0xfff0d2, 2.6, 0);
+  spejlGlød.position.y = LYS_Y;
+  spejl.add(spejlGlød);
+  // Strålen er et rør, der er klarest på midten (hvor man ser lige på fladen) og toner ud mod toppen
+  const solLængde = plads0.distanceTo(SOL_FRA);
+  const uSol = { value: 0 };
+  const solStråle = new THREE.Group();
+  solStråle.position.copy(plads0);
+  solStråle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ned.clone().negate());
+  solStråle.visible = false;
+  const solRør = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.44, solLængde, 40, 1, true).translate(0, solLængde / 2, 0), new THREE.ShaderMaterial({
+    uniforms: { uSol, uTid: fælles.uTid }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      varying vec3 vN, vV;
+      varying vec2 vUv;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalMatrix * normal;
+        vV = -mv.xyz;
+        vUv = uv;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      varying vec3 vN, vV;
+      varying vec2 vUv;
+      uniform float uSol, uTid;
+      void main() {
+        float midt = abs(dot(normalize(vN), normalize(vV)));
+        float ned = (0.35 + 0.65 * smoothstep(0.7, 0.05, vUv.y)) * smoothstep(0.97, 0.5, vUv.y); // klarest ved spejlet, og ingen kant i toppen
+        float stov = 0.88 + 0.12 * sin(vUv.y * 21.0 + uTid * 0.4) * sin(vUv.x * 19.0 - uTid * 0.23);
+        // Lyset løber ned gennem luften, når det tændes
+        float front = smoothstep(1.0 - uSol * 1.25, 1.25 - uSol * 1.25, vUv.y);
+        gl_FragColor = vec4(vec3(1.0, 0.93, 0.78) * midt * midt * ned * stov * front * 0.95, 1.0);
+        ${SLUT}
+      }`,
+  }));
+  solRør.renderOrder = 5;
+  solStråle.add(solRør);
+  gruppe.add(solStråle);
+
   // Skålene og skeerne (en tråd med en løkke, som man holder salt i flammen med)
   const profil = [[0.0, 0.03], [0.26, 0.03], [0.4, 0.16], [0.5, 0.36], [0.46, 0.36], [0.37, 0.2], [0.24, 0.1], [0.0, 0.09]].map(([x, y]) => new THREE.Vector2(x, y));
   const skålGeo = new THREE.LatheGeometry(profil, 40);
   const porcelæn = mat(0xc9cedb, 0.4);
   const hvidt = mat(0xffffff, 0.95);
   const kobbersalt = mat(0x4fb8a6, 0.95); // kobberchlorid er blågrønt, de andre salte er hvide
-  const ekstra = [kilder.helium.gruppe, kilder.neon.gruppe]; // det, der kun står på bordet i laboratoriet
+  const ekstra = [kilder.helium.gruppe, kilder.neon.gruppe, kilder.solen.gruppe]; // det, der kun står på bordet i laboratoriet
   const skeer = {};
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
   const I_FLAMMEN = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.35, 0.18, 0.9).normalize());
@@ -458,21 +541,37 @@ export function lavLysbord() {
   let ventLys = 0; // sekunder, til lyset tændes (så kameraet når frem først)
   let vægNu = 0;
   let visRing = false;
+  let bagved = false; // lampen hører til bag flammen, så lyset går gennem den
+  let mørkId = null; // stregkoden med de mørke streger, der tegnes nu
+  let mørkNu = 0;
   let åben = 0; // væggen: 0 lukket, 1 helt åben
   let tid = 0;
   const tV = new THREE.Vector3();
   const farveNu = new THREE.Color();
 
-  const påPlads = (id) => !kilder[id].trukket && kilder[id].gruppe.position.distanceTo(KILDE) < 0.12;
-  const lysetNu = () => (plads && påPlads(plads) ? { lampe: 'lampe', flamme: iFlammen, ...RØR }[plads] : null);
+  const påPlads = (id, p = KILDE) => !kilder[id].trukket && kilder[id].gruppe.position.distanceTo(p) < 0.12;
+  const bagfra = () => bagved && plads === 'flamme' && påPlads('lampe', BAG); // lampen lyser gennem flammen
+  const lysetNu = () => (plads && påPlads(plads) ? { lampe: 'lampe', solen: 'solen', flamme: bagfra() ? 'lampe' : bagved ? null : iFlammen, ...RØR }[plads] : null);
+  // De mørke streger, der skal være på væggen: Solens er der fra starten, flammens kommer, når regnbuen er fremme
+  const mørkMål = () => (vist === 'solen' ? 'solen' : vist === 'lampe' && bagfra() && vægNu > 0.9 ? mørkKode(iFlammen) : null);
+  function sætMørke(id) {
+    mørkId = id;
+    const mørke = STREGKODER[id]?.mørke ?? [];
+    fælles.uMoerkAntal.value = mørke.length;
+    mørke.forEach(([nm, dybde], i) => fælles.uMoerke.value[i].set(påSkala(nm), dybde));
+  }
+  // Det, der står på væggen, som en stregkode
+  const kode = () => (vist === 'lampe' && mørkId && mørkNu > 0.9 ? mørkId : vist);
 
   // Skriver et nyt spektrum i shaderne og viften
   function sætSpektrum(id) {
     vist = id;
-    front = id === 'lampe' || Object.values(RØR).includes(id) ? -TÆND : 0;
+    front = HELE[id] || Object.values(RØR).includes(id) ? -TÆND : 0;
+    sætMørke(id === 'solen' ? id : null);
+    mørkNu = id === 'solen' ? 1 : 0;
     vægNu = 0;
     const { linjer = [], bånd = [] } = STREGKODER[id] ?? {};
-    fælles.uHel.value = id === 'lampe' ? 0.8 : bånd.length ? 0.85 : 0;
+    fælles.uHel.value = HELE[id] ? 0.8 : bånd.length ? 0.85 : 0;
     if (teksturer[id]) fælles.uRegnbue.value = teksturer[id];
     fælles.uAntal.value = linjer.length;
     farvStøv(id);
@@ -491,10 +590,10 @@ export function lavLysbord() {
       }
       n++;
     };
-    if (id === 'lampe') {
+    if (HELE[id]) {
       for (let i = 0; i < antal; i++) {
         const nm = 395 + (i / (antal - 1)) * 325;
-        flade(nm, (3 / antal) * lampeStyrke(nm));
+        flade(nm, (3 / antal) * HELE[id](nm));
       }
     } else {
       // Mange streger (neon) deles om lyset, ellers bliver viften hvid ved prismet
@@ -555,9 +654,17 @@ export function lavLysbord() {
       vægNu = Math.min(vægNu, Math.max(0, front));
       if (front <= 0) sætSpektrum(mål);
     } else if (vist) {
-      front = Math.min(1, front + dt / (front < 0 ? 1 : vist === 'lampe' ? REGNBUE_TID : FRONT_TID));
+      front = Math.min(1, front + dt / (front < 0 ? 1 : HELE[vist] ? REGNBUE_TID : FRONT_TID));
       if (front >= 1) vægNu += (1 - vægNu) * (1 - Math.exp(-dt * 5));
     }
+    // De mørke streger brænder sig ind i regnbuen (og ud igen, når saltet skifter)
+    const mørkSkal = mørkMål();
+    if (mørkSkal !== mørkId) {
+      mørkNu = Math.max(0, mørkNu - dt * 4);
+      if (mørkNu <= 0 || !mørkId) sætMørke(mørkSkal);
+    } else if (mørkId) mørkNu = ROLIG ? 1 : Math.min(1, mørkNu + dt / 1.4);
+    fælles.uMoerkNu.value = mørkNu * mørkNu * (3 - 2 * mørkNu);
+    bagStråle.visible = bagfra() && vist === 'lampe';
     fælles.uFront.value = Math.max(0, front);
     fælles.uVaeg.value = vægNu;
     if (!ROLIG) fælles.uTid.value = tid;
@@ -573,19 +680,23 @@ export function lavLysbord() {
       gasMat.color.setRGB(...GAS_LYS[gas]).multiplyScalar(rørOn);
       rørGlød.material.opacity = 0.55 * rørOn;
     }
+    uSol.value = vist === 'solen' ? THREE.MathUtils.clamp((front + TÆND) * 2, 0, 1) : 0;
+    solStråle.visible = uSol.value > 0;
+    spejlGlød.material.opacity = 0.2 * uSol.value;
+    spejlMat.emissiveIntensity = 1.1 * uSol.value;
     const f = vist ? lineær(FARVE[vist]) : null;
     sprækkeGlød.material.opacity = f ? 0.28 * Math.max(0, front) : 0;
     if (f) sprækkeGlød.material.color.setRGB(...f);
 
     // Lampernes farve: flammens, når der er salt i den, ellers det, der står foran sprækken
-    const sted = f && vist !== iFlammen ? plads : 'flamme';
-    const sk = f && vist !== iFlammen ? f : iFlammen ? lineær(FARVE[iFlammen]) : [0.15, 0.28, 1];
+    const sted = f && vist !== iFlammen && !bagved ? plads : 'flamme';
+    const sk = sted !== 'flamme' ? f : iFlammen ? lineær(FARVE[iFlammen]) : [0.15, 0.28, 1];
     kildeLys.position.copy(kilder[sted].gruppe.position).setY(LYS_Y);
     kildeLys.color.setRGB(...sk);
     const ks = sted === 'flamme' ? (iFlammen ? (iFlammen === 'kalium' ? 3.4 : 5) : 1.4) * flamme.nu.lys : 3.6 * Math.max(0, front);
     kildeLys.intensity += (ks - kildeLys.intensity) * (1 - Math.exp(-dt * 6));
     if (f) vægLys.color.setRGB(...f);
-    vægLys.intensity = 4.5 * vægNu * (vist === 'lampe' ? 1 : 0.7);
+    vægLys.intensity = 4.5 * vægNu * (HELE[vist] ? 1 : 0.7);
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
     lampeOver.opdater(dt, åben > 0 ? 1 : vist || ventLys > 0 ? 0.92 : 0.35);
@@ -607,6 +718,7 @@ export function lavLysbord() {
       ventLys = ROLIG ? 0 : vent;
       salt = s;
       plads = kilde;
+      bagved = false;
       for (const x of Object.values(kilder)) {
         x.trukket = false;
         x.mål.copy(x.id === kilde ? KILDE : PARKERING[x.id]);
@@ -622,12 +734,15 @@ export function lavLysbord() {
       if (ventLys > 0 || lysetNu() !== vist) sætSpektrum(null);
     },
     holdSalt(id) { salt = id; },
-    stil(id) {
+    // bag: lampen skal stå bag flammen, så dens lys går gennem den (kun med et salt, der giver en mørk streg)
+    stil(id, bag = false) {
       plads = id;
+      bagved = bag && id === 'flamme' && Boolean(mørkKode(salt));
       ventLys = 0;
-      for (const x of Object.values(kilder)) x.mål.copy(x.id === id ? KILDE : PARKERING[x.id]);
+      for (const x of Object.values(kilder)) x.mål.copy(x.id === id ? KILDE : bagved && x.id === 'lampe' ? BAG : PARKERING[x.id]);
     },
-    ring(til) { visRing = til; },
+    ring(til, sted = KILDE) { visRing = til; if (til) ring.position.set(sted.x, 0.02, sted.z); },
+    bag: () => bagved,
     // Laboratoriet har også fyrværkeriets salte og rørene med helium og neon. I turen er de væk
     heleBordet(til) {
       if (ekstra[0].visible !== til) nySkygge = true;
@@ -643,9 +758,10 @@ export function lavLysbord() {
     salt: () => salt,
     iFlammen: () => iFlammen,
     plads: () => plads,
-    lyset: () => vist,
-    fremme: () => vist !== null && vist === lysetNu() && vægNu > 0.9, // spektret står på væggen
+    lyset: kode,
+    // Spektret står på væggen, og de mørke streger er også nået frem
+    fremme: () => vist !== null && vist === lysetNu() && vægNu > 0.9 && (!mørkMål() || (mørkId === mørkMål() && mørkNu > 0.9)),
     flammePunkt: (v) => v.copy(kilder.flamme.gruppe.position).setY(FLAMME_Y + 0.6),
-    tilstand: () => ({ åben, salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
+    tilstand: () => ({ åben, salt, iFlammen, plads, vist, bag: bagved, mørk: mørkId, mørkNu, solstråle: uSol.value, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
   };
 }

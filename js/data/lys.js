@@ -9,6 +9,9 @@
 // - Fyrværkeriets salte (bånd: [fra, til, styrke]): SrOH 600-613 og ved 681 (USGS OFR 57-102, bredden er vores), SrCl 617-623, 627-635 og 640-646. BaCl 511-515, 524-528 og
 //   530-533 og BaOH ved 487 og 512. CuCl 403-456 og svagere 460-530, CuOH 535-555 (Wikipedia "Pyrotechnic colorant", efter Russell,
 //   The Chemistry of Fireworks). De smalle er atomernes egne: Sr I 460,73 (NIST, USGS OFR 57-102 om gasflammen) og Ba I 553,55 (NIST).
+// - De mørke streger (mørke: [nm, dybde]): Et atom i flammen opsuger fra sit laveste trin, så kun de linjer, der ender dér, bliver mørke:
+//   natrium 589,3, lithium 670,8 (ikke 610,4) og kalium 768 og svagt 404,5. Kirchhoff så både natriums og lithiums (1859-1860). I Solens
+//   lys er natriums og hydrogens fire tegnet. Helium er ikke med: Det mangler i almindeligt sollys (docs/fakta-strom-og-lys.md afsnit 7).
 // styrke er presset sammen (0-1), så de svage også kan ses. Helt svage linjer er udeladt ("Ærligt talt" siger det).
 import { lysFarve, farveNavn } from './lysfarve.js';
 
@@ -29,7 +32,13 @@ export const STREGKODER = {
   strontium: { navn: 'Strontium', linjer: [[460.7, 0.5]], bånd: [[600, 613, 0.55], [617, 623, 0.45], [627, 635, 0.9], [640, 646, 0.8], [677, 685, 1]] },
   barium: { navn: 'Barium', linjer: [[553.5, 0.7]], bånd: [[485, 490, 0.4], [509, 515, 1], [524, 528, 0.9], [530, 533, 0.6]] },
   kobber: { navn: 'Kobber', linjer: [], bånd: [[403, 456, 0.8], [460, 530, 0.35], [535, 555, 0.6]] },
+  // Et helt spektrum med mørke streger: Solens lys, og lampen bag flammen med et af de tre salte i
+  solen: { navn: 'Solens lys', linjer: [], mørke: [[589.3, 0.9], [656.3, 1], [486.1, 0.9], [434.0, 0.8], [410.2, 0.75]] },
+  'mørk-natrium': { navn: 'Natrium, mørk', salt: 'natrium', linjer: [], mørke: [[589.3, 1]] },
+  'mørk-lithium': { navn: 'Lithium, mørk', salt: 'lithium', linjer: [], mørke: [[670.8, 1]] },
+  'mørk-kalium': { navn: 'Kalium, mørk', salt: 'kalium', linjer: [], mørke: [[768, 1], [404.5, 0.35]] },
 };
+export const mørkKode = (salt) => (STREGKODER[`mørk-${salt}`] ? `mørk-${salt}` : null); // null: saltet giver ingen mørk streg her
 // Styrken af båndene ved en bølgelængde (0-1), med bløde kanter på et par nm
 const blød = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export const båndStyrke = (bånd, nm) => bånd.reduce((s, [a, b, styrke]) => Math.max(s, styrke * blød(a - 2, a + 0.5, nm) * (1 - blød(b - 0.5, b + 2, nm))), 0);
@@ -56,6 +65,7 @@ export const FARVE = {
   barium: [0.55, 1, 0.38], // "light apple green"
   kobber: [0.14, 0.82, 0.95], // med chlor: "blue-green"
   lampe: [1, 0.94, 0.84],
+  solen: [1, 0.97, 0.91],
 };
 
 // Højre panel i laboratoriet: det, der står foran sprækken
@@ -70,11 +80,33 @@ export const PANEL = {
   neon: { titel: 'Neon', tekst: 'Neon lyser rødorange og har givet neonskilte deres navn. Stregkoden har mange streger, og de fleste er orange og røde. Tilsammen giver de skiltets farve.', tal: ['Stregkode', '12 streger, og der er flere'] },
   strontium: { titel: 'Strontium', tekst: 'Strontium gør flammen rød, og det giver også den røde farve i fyrværkeri. De brede bånd kommer fra små molekyler med strontium i. Den smalle, blå streg kommer fra strontiums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
   barium: { titel: 'Barium', tekst: 'Barium gør flammen grøn, og det giver også den grønne farve i fyrværkeri. De brede bånd kommer fra små molekyler med barium i. Den smalle streg ved siden af kommer fra bariums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
+  solen: { titel: 'Solens lys', tekst: 'Et spejl sender sollys ind gennem sprækken, og i regnbuen mangler der nogle smalle streger. Hver mørk streg er en farve, som et grundstof yderst i Solen har opsuget. Slå "Sammenlign" til, og find to af grundstofferne.', tal: ['Stregkode', '5 af mange tusinde mørke streger'] },
+  'mørk-natrium': { titel: 'Lampen bag flammen', tekst: 'Lampens lys går gennem den gule flamme. Natrium opsuger netop sin egen gule farve, så der kommer en mørk streg i regnbuen. Den står samme sted som natriums gule streg.', tal: ['Stregkode', '1 mørk streg'] },
+  'mørk-lithium': { titel: 'Lampen bag flammen', tekst: 'Lampens lys går gennem den røde flamme. Lithium opsuger netop sin egen røde farve, så der kommer en mørk streg i det røde. Den står samme sted som lithiums stærke, røde streg.', tal: ['Stregkode', '1 mørk streg'] },
+  'mørk-kalium': { titel: 'Lampen bag flammen', tekst: 'Kalium opsuger også sine egne farver, men de ligger helt ude ved kanten af det, øjet kan se. Derfor er de mørke streger næsten umulige at få øje på.', tal: ['Stregkode', '2 næsten usynlige'] },
   kobber: { titel: 'Kobber', tekst: 'Kobber sammen med chlor gør flammen blågrøn. I fyrværkeri giver det den blå farve, som er den sværeste at lave. Båndene er meget brede og kommer fra små molekyler med kobber i.', tal: ['Stregkode', 'kun brede bånd'] },
 };
 
 // "Sammenlign": én kort sætning om to stregkoder over hinanden. Tæt på er under 3 nm
+const SAMME = 0.6; // nm: så tæt ligger to streger samme sted (heliums gule er 1,4 nm fra natriums)
+const passer = (linjer, mørke) => linjer.filter(([nm]) => mørke.some(([m]) => Math.abs(m - nm) < SAMME)).length;
+function sammenlignMørke(a, b) {
+  const [x, y] = [STREGKODER[a], STREGKODER[b]];
+  if (b === 'lampe') return a === 'solen' ? 'Lampen har alle farver. I Solens lys mangler der nogle' : `Lampen alene har alle farver. Med flammen foran mangler ${x.salt}s farve`;
+  if (a !== 'solen') {
+    if (b === x.salt) return b === 'kalium' ? 'Stregerne ligger ved kanten, hvor øjet næsten ikke ser' : `Samme sted: Den ${b === 'natrium' ? 'gule' : 'røde'} streg er blevet mørk ✓`;
+    return y.mørke ? 'To mørke streger, hver sit sted' : 'Ingen af stregerne ligger samme sted';
+  }
+  if (b === 'helium') return 'Helium passer ikke her. Dets streger lyser ved Solens kant';
+  if (y.bånd) return `${y.navn} har brede bånd, og Solens mørke streger er smalle`;
+  const stof = y.salt ?? b;
+  const n = passer(y.linjer.length ? y.linjer : y.mørke ?? [], x.mørke);
+  if (!n) return `Ingen af de fem mørke streger passer med ${stof}`;
+  return n === 1 ? `${STREGKODER[stof].navn} passer med en af Solens mørke streger ✓` : `${STREGKODER[stof].navn}: Alle fire streger passer ✓`;
+}
 export function sammenlign(a, b) {
+  if (STREGKODER[b]?.mørke && (b === 'solen' || !STREGKODER[a]?.mørke)) [a, b] = [b, a];
+  if (STREGKODER[a]?.mørke) return sammenlignMørke(a, b);
   if (a === 'lampe' || b === 'lampe') return 'Lampen har alle farver, et grundstof kun nogle af dem';
   const [x, y] = [STREGKODER[a], STREGKODER[b]];
   if (x.bånd && y.bånd) return 'Begge har brede bånd, men mønstret er forskelligt';
@@ -97,6 +129,12 @@ export const KORT = [
     spørgsmål: 'Hvorfor har hvert grundstof sine egne streger?',
     svar: 'Elektronerne i et atom kan kun have bestemte energier, som trin på en trappe. Falder en elektron et trin ned, sender atomet lys ud, og farven passer præcis til faldet. Trinene er forskellige fra grundstof til grundstof, så farverne er det også.',
     gaa: ['kvante:toner', 'Se trappen: Atomets toner ›'],
+  },
+  {
+    id: 'lysMørke',
+    spørgsmål: 'Hvorfor er der mørke linjer i sollyset?',
+    svar: 'Et atom kan også opsuge lys, og det tager netop de farver, det selv kan sende ud. Solens lys kommer nedefra og skal gennem et køligere lag gas yderst. Grundstofferne dér opsuger hver deres farver og sender dem ud igen til alle sider, så der når mindre af dem frem til os. Du kan lave det samme på bordet med lampen og en gul flamme.',
+    prøv: 'Se det ske: Lampen bag flammen ›',
   },
   {
     id: 'lysBånd',
