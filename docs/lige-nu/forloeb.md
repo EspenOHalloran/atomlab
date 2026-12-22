@@ -6,7 +6,7 @@
 - **Turene:** 26 ture, og forsiden nævner ingen af dem. Anbefaling: én turlinje under ringen (skitse A), "Næste tur" til sidst i alle ture, "▶ Tur" i stedet for "↻ Tur" og "Overrask mig" som en lille ekstra knap.
 - **Panelerne:** Ingen åbning ved mouse over. Fanen får et navn, og højre panel starter foldet på pc og tablet, prøvet i Solsystemet først (scenen går fra 42 til 66 % på tabletten).
 - **En fejl fundet:** "Begynd ›" er skjult i tre af de fem bøger, når browseren ikke er i fuld skærm ([Åbne punkter](aabne-punkter.md)).
-- **Intet bygges, før I har valgt** (otte valg sidst i dokumentet, med anbefaling). Prompten til den første lille session står nederst i dokumentet.
+- **Jeres svar 22. december 2026: følg anbefalingerne** (ja til valg 1-7, nej til 8). Rækkefølgen står i [køreplanen](../koereplan.md). Først fund 1, 3, 5 og 7 (prompten står nederst i dokumentet).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
@@ -17,4 +17,4 @@
 
 **B20 er færdig (30. november 2026):** Alle 19 ture følger stilguidens B20 og har introduktionen i trin 1 ([plan-b20-ture.md](../plan-b20-ture.md), session 1-8). Næste i sporet er prøven med sønnen og Serie 2 nr. 5 (ovenfor).
 
-**Spørgsmål til jer:** de otte valg i [eftersynet](../eftersyn-ture-ux.md), "Valg til jer" (22. december 2026).
+**Spørgsmål til jer:** ingen lige nu.

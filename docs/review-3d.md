@@ -145,6 +145,8 @@ På jeres maskiner med `?maal`, før og efter hver PR, 30 s med fingre på skær
 | 4 og 6 | Ingen måling, kun øjne | intet ryk ved det første glimt |
 
 ## 7. Valg til jer
+**Jeres svar 22. december 2026: "ja, følg anbefalingerne i både eftersynet og 3D-reviewet".** Altså ja til 1a, 1b, 2, 3, 4, 5 og 6. Nr. 7 venter, til I har set nr. 3.
+
 | | Spørgsmål | Min anbefaling |
 |---|---|---|
 | 1a | Fjern de blå pletter? | **Ja**, først |

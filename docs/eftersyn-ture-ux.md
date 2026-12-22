@@ -159,6 +159,8 @@ P2 er stilguidens B8 ("det, man læser, åbner man selv"), som i dag kun holdes 
 
 ---
 ## Valg til jer
+**Jeres svar 22. december 2026: "ja, følg anbefalingerne i både eftersynet og 3D-reviewet".** Altså ja til 1-7 som anbefalet og nej til 8. Fund 10 var "hvis I kan lide det": Det tages med i sessionen om turlinjen og kan let tages ud igen. Rækkefølgen sammen med 3D står i [køreplanen](koereplan.md).
+
 | | Spørgsmål | Min anbefaling |
 |---|---|---|
 | 1 | Ret "Begynd ›" i bøgerne nu? (fund 1) | **Ja**, først og alene |
