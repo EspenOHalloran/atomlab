@@ -26,3 +26,17 @@
 - **Bladet, der vendes, er en kopi af det gamle opslag** (samme sted): Lige efter `bladr()` findes en knap (fx `.bog-næste-knap`) to gange, så `querySelector` kan finde den på bladet. Brug `#opdBog > .bog-ramme:not(.bog-blad) …` i testene.
 - **Mål en besked, der glider ind, på holderen** (samme sted): `.undertekst.vist` har en overgang på 0,3 s (`translateY(14px)`), så dens kant står 14 px for lavt lige efter. Mål `#beskeder` i stedet.
 - **Tag også billeder i browserens højde, ikke kun i fuld skærm** (eftersynet, 22. december 2026): Tab A11 er 1280×800 og pc'en 1536×864 i fuld skærm, men adresselinjen og fanerne tager ca. 100-130 px. "Begynd ›" i bøgerne var fremme i 1280×800 og helt skjult i 1280×700. Brug 1280×700 og 1536×730, når en vigtig knap står nederst.
+- **Testenes tid målt** (Småting, 22. december 2026, 90 tests, 4 kerner, ingen andet kørte i containeren):
+
+  | Kørsel | Tid | Røde | Ledig CPU |
+  |---|---|---|---|
+  | To ad gangen, gammel rækkefølge | 44,1 min | 0 | 28 % |
+  | To ad gangen, de længste først | 43,8 min | 0 | 27 % |
+  | Tre ad gangen, de længste først | 32,0 min | 0 | 8 % |
+  | Tre ad gangen, de længste først | 31,1 min (29,5 uden at køre den røde igen) | 1 (`reaktor`, tilfældig, også rød alene) | 11 % |
+
+  - **Tre ad gangen er næsten hele gevinsten** (ca. 30 %). Hver test bliver kun 2-11 % langsommere. `frigiv` og `overblik` bestod alle fire gange.
+  - **De længste først gav næsten intet** (0,3 min målt, højst ca. 2 udregnet), fordi ingen test er lang nok til at holde kørslen oppe. Det tæller først, når der køres mange ad gangen.
+  - **Ingen test er delt:** Den længste, `opdagelser`, tager ca. 7 min af 30. Den skal først deles, hvis samlingen skal under ca. 10 min (fx delt over flere maskiner). Antallet af tjek er det samme før og efter (ca. 26.400, `stjerneovn-mus` svinger selv med ét).
+  - **`--ændret` i de sidste 60 merges** (regnet ud med `--vis` på hver merge og tiderne i `tests/tider.json`): 17 havde kode, og 9 af dem valgte 52-90 tests (20-29 min hver). De 9 står for 81 % af testtiden. Fire valgte alt (`hjaelp.mjs`, `scene3d.js` og to gange en linje i `index.html`), og fem valgte bredt på grund af `js/forloeb.js` (to gange), `js/effekter.js`, `js/data/citater.js` og `js/data/maaner/staamaaner.js`. En ændring i teksten til én tur (`js/data/forloeb/huygens.js`) vælger 78 tests.
+- **`sti` stod heller ikke i `ALLE`** (Testenes tid, 22. december 2026): Lavet senest 17. december og aldrig kørt med i samlingen eller med `--ændret`, som `hentning` i november. Den bestod (30 tjek) og er sat ind, også for `js/sti.js`. `koer-alle.mjs` skriver nu selv "OBS: … står ikke i ALLE", når en testfil mangler. Samlingen er derfor 91 tests (målingerne ovenfor er med 90).

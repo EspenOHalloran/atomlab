@@ -6,8 +6,9 @@ Spillet selv bruger ikke testene. Der er stadig ingen npm og intet byggetrin i p
 
 ## Sådan kører du dem
 ```
-node tests/koer-alle.mjs              # alle, to ad gangen (ca. 10 minutter)
-node tests/koer-alle.mjs --samtidig=1  # alle, én ad gangen (ca. 15 minutter)
+node tests/koer-alle.mjs              # alle, tre ad gangen (ca. 30 minutter for 90 tests)
+node tests/koer-alle.mjs --samtidig=1  # alle, én ad gangen
+node tests/koer-alle.mjs --gem-tider   # alle, og gem tiden pr. test i tests/tider.json
 node tests/koer-alle.mjs pause guide  # kun de nævnte
 node tests/koer-alle.mjs --ændret     # røgtesten og de tests, de ændrede filer kan påvirke
 node tests/roeg.mjs                   # kun røgtesten (ca. 20 sekunder)
@@ -48,7 +49,8 @@ Hvad hver test tjekker, står i filerne i `tests/docs/`, delt efter emne. Læs k
 Værktøjerne i `tests/vaerktoejer/` tager billeder og måler. Hvad hvert af dem gør, og hvordan det køres, står i [docs/vaerktoejer.md](docs/vaerktoejer.md).
 
 ## Gode råd
-- `koer-alle.mjs` kører to tests ad gangen (målt stabilt i to hele kørsler). Kør ikke flere end to, og start ikke to `koer-alle.mjs` på samme tid. Fejler en test, mens to kører, køres den igen alene, og det bliver skrevet med "OBS".
+- `koer-alle.mjs` kører tre tests ad gangen på mindst 4 kerner og ellers to (målt 22. december 2026 på 4 kerner, 90 tests: 32,0 og 31,1 min med tre, 44,1 og 43,8 med to). Flere end tre er ikke målt: Med tre er kun ca. 10 % af CPU'en ledig. `--samtidig=2` giver to. Start ikke to `koer-alle.mjs` på samme tid. Fejler en test, køres den igen alene, og det bliver skrevet med "OBS".
+- **De længste tests startes først** efter tiderne i `tests/tider.json` (røgtesten allerførst, og en ny test uden målt tid lige efter). Tiderne er kun til rækkefølgen, så de behøver ikke passe præcist, og en ny test skal ikke skrives ind. Kun `--gem-tider` skriver i filen, så den giver ikke merge-konflikter. Brug flaget en gang imellem på hele samlingen, når den er grøn.
 - **Loft over jagten på sjældne fejl (8. november 2026):** Fejler en test kun sammen med andre ("OBS") eller kun under belastning, men består alene, så skriv den i `docs/lige-nu/aabne-punkter.md` (står testen der allerede, så ret tallet og datoen i dens linje i stedet for en ny linje, 29. november 2026), og gå videre. Den undersøges kun, hvis den også fejler alene, hvis den fejler igen i en senere kørsel, eller hvis fejlen kan være en ægte fejl, man selv ville se (fx en knap, der ikke virker). Start ikke med at genskabe den under kunstig belastning.
 - **Hvor meget en ny test tjekker (8. november 2026):** 5-10 tjek af det vigtigste i en ny funktion: at den åbner, at knapperne gør det, de skal, at regler og fakta er rigtige, og at der ryddes op. Præcise kameravinkler, pixel, afstande og tekstlængder tjekkes kun, når de er fakta eller har givet en fejl før. Ting, man kan se, tjekkes med skærmbilleder og af jer på den rigtige tablet.
 - Testbrowseren tegner 10-35 billeder i sekundet med hurtig tegning (3-6 med fuld grafik). Spol frem med testadgangen, eller frys tiden, i stedet for at vente. Vent på en tilstand (`waitForFunction`) i stedet for en fast tid. Fejl, der kun sker ved mange billeder i sekundet, kræver spoling i små skridt (fx `atomlabTest.vaerksted.spol`).
