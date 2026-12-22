@@ -23,8 +23,8 @@ const antalOrd = (x) => (x ?? '').split(/\s+/).filter(Boolean).length;
 const sætninger = (x) => (x ?? '').split(/(?<=[.!?])\s+/).map((y) => y.trim()).filter((y) => y.length > 12);
 const ider = new Set(ORDBOG.map((o) => o.id));
 const lange = KNALDGAS_1.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || sætninger(t.mere).length > 3 || (t.ord ?? []).some((o) => !ider.has(o)));
-tjek('turens tekster: 3 trin med gæt og svar, Spørg ≤ 16 ord, Så ≤ 22 ord, ordene i Ordbogen, opsamlingen (højst 2 og 3 sætninger), og turen står i listen',
-  KNALDGAS_1.trin.length === 3 && !lange.length && KNALDGAS_1.trin.every((t) => t.gæt.valg.every((v) => v.svar)) && FORLØB.includes(KNALDGAS_1)
+tjek('turens tekster: 3 trin, ét gæt (trin 1) med ét rigtigt svar (B4), Spørg ≤ 16 ord, Så ≤ 22 ord, ordene i Ordbogen, opsamlingen (højst 2 og 3 sætninger), og turen står i listen',
+  KNALDGAS_1.trin.length === 3 && !lange.length && KNALDGAS_1.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'stoed' && KNALDGAS_1.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^(Ja|Rigtigt)/.test(v.svar)).length === 1) && FORLØB.includes(KNALDGAS_1)
   && sætninger(KNALDGAS_1.opsamling.hvorfor).length <= 2 && sætninger(KNALDGAS_1.opsamling.betydning).length <= 3, JSON.stringify(lange.map((t) => t.id)));
 
 // B20 (29. november 2026): trin 2 slutter med navnet (kædereaktion), og regnskabet (trin 3) har "Hvorfor …?"
@@ -181,7 +181,6 @@ tjek('linket før: knaldgassen peger på "Hvad brænder egentlig?" i samme del (
     (await K2('boks')).stød >= 20 && !(await K2('boks')).tændt && /Ingen bindinger/.test(await p.textContent('#ild .fl-så')) && /årevis/.test(await p.textContent('#ild .fl-svar')));
   await p.click('#ild .fl-næste');
   await p.waitForFunction(() => atomlabTest.ild.forløb.trin() === 'gnist', null, { timeout: 10000 });
-  await p.click('#ild .fl-gæt >> nth=1');
   await p.click('#ild .fl-handling');
   await K2('spol', 0.4);
   const kæde = await K2('tæller');
@@ -195,7 +194,6 @@ tjek('linket før: knaldgassen peger på "Hvad brænder egentlig?" i samme del (
   await p.waitForFunction(() => atomlabTest.ild.forløb.trin() === 'varme', null, { timeout: 10000 });
   await p.waitForTimeout(200);
   const før = { synlig: await p.isVisible('#knaldMåler'), tid: await p.isVisible('#knaldTid'), forskel: await p.textContent('#knaldForskel'), fokus: await T(() => atomlabTest.ild.forløb.fokus()) };
-  await p.click('#ild .fl-gæt >> nth=1');
   await p.click('#ild .fl-handling');
   await K2('spol', 1.2);
   const halv = await K2('regnskab');

@@ -23,8 +23,9 @@ const b20 = ILD_2.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter
 // den er varm" og "mindre" om gasbrænderen (står ikke i kilderne, faktatjek-forloeb2.md)
 const alt = JSON.stringify(ILD_2);
 const fælder = [/(?<!halv)kugle/i, /gul\w* del\w* er varmest/i, /blå, fordi den er varm/i, /bliver mindre/i].filter((r) => r.test(alt)).map(String);
-tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "sod" i Ordbogen, alle gæt med svar og "Prøv det!", et "Hvorfor …?" i hvert trin, og ingen af fælderne',
+tjek('teksterne: 4 trin, Spørg ≤ 16 ord, Så ≤ 22 ord, "sod" i Ordbogen, to gæt (trin 2 og 4) med ét rigtigt svar (B4) og "Prøv det!", et "Hvorfor …?" i hvert trin, og ingen af fælderne',
   ILD_2.trin.map((t) => t.id).join() === 'gul,luft,op,rum' && !lange.length && !mangler.length && !b20.length && !fælder.length
+  && ILD_2.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'luft,rum' && ILD_2.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^(Ja|Rigtigt)/.test(v.svar)).length === 1)
   && ILD_2.trin[0].ord.includes('sod') && FORLØB.includes(ILD_2) && ILD_2.før?.id === ILD_1.id && /halvkugle/.test(ILD_2.kernesætning),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler, b20: b20.map((t) => t.id), fælder }));
 
@@ -59,13 +60,12 @@ tjek('turen starter af sig selv, når Ild 1 er taget, og fra ?forloeb=ild2. Trin
   JSON.stringify({ selv, skilte1 }));
 
 // Trin 1: skeen i den gule del bliver sort, og bagefter glider den ud ved siden af flammen, så soden kan ses
-await page.click('#ild .fl-gæt >> nth=1');
 await T(() => { const a = atomlabTest.ild; a.flytVærktøj(0, 0.42 + 2.5 * 0.6); a.spol(1.5); });
 await fase('så');
 await page.waitForFunction(() => atomlabTest.ild.tilstand().ske.zone === 'ingen' || (atomlabTest.ild.spol(0.1), false), null, { timeout: 10000, polling: 100 });
 const ske = await T(() => ({ ske: atomlabTest.ild.tilstand().ske, skilte: atomlabTest.ild.forløb.skilte().map((x) => x.tekst), linje: document.querySelector('#ild .forløb-linje').textContent }));
-tjek('trin 1: skeen i den gule del bliver sort af sod, Så siger det med svaret på gættet, og skeen glider ud af flammen med skiltet "Sod: korn af kulstof"',
-  ske.ske.sod > 0.9 && ske.ske.zone === 'ingen' && ske.skilte.join() === 'Sod: korn af kulstof' && /Skeen blev sort af sod/.test(ske.linje) && /nu sidder de på skeen/.test(ske.linje),
+tjek('trin 1: skeen i den gule del bliver sort af sod, Så siger det, og skeen glider ud af flammen med skiltet "Sod: korn af kulstof"',
+  ske.ske.sod > 0.9 && ske.ske.zone === 'ingen' && ske.skilte.join() === 'Sod: korn af kulstof' && /Skeen blev sort af sod/.test(ske.linje),
   JSON.stringify(ske));
 
 // Trin 2: gasbrænderen med lukket luftring. Et tryk på luftringen i scenen og så "Mere luft" to gange
@@ -93,7 +93,7 @@ tjek('trin 2: gasbrænderen står gul med "Luftringen: lukket" og skiltet "Luftr
   && så2.sod < 0.15 && så2.skift === 'Luftringen: helt åben' && !så2.knapper.includes('Mere luft') && så2.luft === 1,
   JSON.stringify({ før2, ring, tryk1, iPause, så2 }));
 
-// Trin 3: luftens prikker. De står ikke fremme, mens man gætter (scenen afslører ikke svaret). Et tryk på flammen viser dem
+// Trin 3: luftens prikker. De står ikke fremme før handlingen (scenen afslører ikke svaret). Et tryk på flammen viser dem
 await næste();
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'op' && atomlabTest.ild.tilstand().flamme === 'lys' && !document.querySelector('#ildToning').classList.contains('mørk'), null, { timeout: 10000, polling: 100 });
 await page.waitForFunction(() => !atomlabTest.ild.fokusKører(), null, { timeout: 5000, polling: 50 });
@@ -128,7 +128,7 @@ const inden = await T(() => {
 });
 await fase('så');
 const så3 = await T(() => ({ luft: atomlabTest.ild.luft(), skilte: atomlabTest.ild.forløb.skilte(), linje: document.querySelector('#ild .forløb-linje').textContent }));
-tjek('trin 3: ingen prikker og ingen skilte, mens man gætter. Et tryk på flammen viser prikkerne med skiltene "Kold luft" og "Varm gas", de bevæger sig, står stille under pause og inden for scenen, og Så kommer, når prikken med ringen er nået op',
+tjek('trin 3: ingen prikker og ingen skilte før handlingen. Et tryk på flammen viser prikkerne med skiltene "Kold luft" og "Varm gas", de bevæger sig, står stille under pause og inden for scenen, og Så kommer, når prikken med ringen er nået op',
   !før4.luft.vist && !før4.skilte.length && før4.knap === 'Vis luften' && bevæg.flyt > 0.2 && bevæg.iPause === 0 && bevæg.fase !== 'så' && !inden.ude
   && så3.skilte.map((x) => x.tekst).join() === 'Kold luft,Varm gas' && så3.skilte.every((x) => x.inden && x.fri) && /lettere end luft/.test(så3.linje),
   JSON.stringify({ før4, flamme, bevæg, inden, så3: { ...så3, linje: så3.linje.slice(0, 160) } }));

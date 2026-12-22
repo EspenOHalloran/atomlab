@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Kosmos' forside uden paneler** (fund 4 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
+- **Kortene står alene,** og bag dem drejer det sorte hul, regnet med samme lysbøjning som i "Sort hul". Gassen tændes i løbet af 2,5 s. Vælger man et fænomen, er panelerne der som før, og valget af foldede paneler er urørt.
+- **Kortene:** knapperne er 44 px (før 32), prikken viser, hvad man ikke har set, og "1 af 14 set" og linket til Solsystemet er flyttet med over. På telefonen på langs står billedet til venstre og kortene til højre. Kun på en lille telefon (375×667) skal man rulle.
+- **Målt i testbrowseren (tablet på langs):** Kortene er fremme efter ca. 1,2 s som før. Et billede koster det samme som i "Sort hul" (ca. 165-180 ms mod 160-170 ms uden grafikkort). Den rigtige tablet er ikke målt.
+- **Valgt af sessionen, kan ændres af jer:** det sorte hul som billede, overskriften "Hvor vil du hen?", den lille tekst "Billedet: et sort hul", og at ⏸ ikke står på forsiden (mellemrum virker stadig).
+- [Før og efter](../../skitser/kosmos-forside-22dec.jpg) (øverst før, så efter, nederst tablet på højkant og telefon på langs). Prøven er nr. 24 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Plads til atomet i Værkstedet** (fund 2 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
 - **Det lille periodiske system** starter som én linje ("Opdaget: 0 af 118 · Vis") og folder sig ud ved det første grundstof. På telefonen og tablet på højkant bliver det én linje som før. Har man selv trykket på Vis eller Skjul, gælder det.
 - **Højre panel** er kun navnet og to linjer, til der er noget i kernen. Så kommer fanerne. Det foldes ikke.
