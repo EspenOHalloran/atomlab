@@ -42,7 +42,7 @@ function stilleKontekst(ctx) {
 // "Henter …". Det sker efter goto, reload, evaluate og click. Uden ?test (ingen atomlabTest) ventes der ikke.
 // En test, der selv vil se hentningen undervejs, starter browseren med ventPåSkærme: false (tests/skaermliste.mjs).
 function ventendeSide(side) {
-  const org = { goto: side.goto.bind(side), reload: side.reload.bind(side), evaluate: side.evaluate.bind(side), click: side.click.bind(side), vent: side.waitForFunction.bind(side) };
+  const org = { goto: side.goto.bind(side), reload: side.reload.bind(side), evaluate: side.evaluate.bind(side), click: side.click.bind(side), vent: side.waitForFunction.bind(side), pause: side.waitForTimeout.bind(side) };
   const vent = (f) => org.vent(f, null, { timeout: 120000, polling: 50 });
   const efter = async (svar) => {
     try {
@@ -65,6 +65,18 @@ function ventendeSide(side) {
   side.reload = async (valg) => efterNavigering(await org.reload(valg), valg);
   side.evaluate = async (...a) => efter(await org.evaluate(...a));
   side.click = async (...a) => efter(await org.click(...a));
+  // En fast ventetid varer også, til siden har tegnet to billeder. Ellers læser testen den gamle tilstand, når maskinen
+  // tegner få billeder (GitHub, 22. december 2026). Tegnes der ikke (en skjult eller lukket side), ventes der højst 5 s mere.
+  side.waitForTimeout = async (ms) => {
+    const billeder = side.isClosed() ? null : org.evaluate(() => new Promise((klar) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => klar()));
+    })).catch(() => {}); // (siden er lukket eller skiftet undervejs)
+    await org.pause(ms);
+    if (!billeder) return;
+    let ur;
+    await Promise.race([billeder, new Promise((klar) => { ur = setTimeout(klar, 5000); })]);
+    clearTimeout(ur);
+  };
   return side;
 }
 

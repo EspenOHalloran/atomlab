@@ -9,7 +9,7 @@
 // "Næste ›" før handlingen fører hvert trin til Så, og et skærmskift rydder op. M3 (docs/plan-mindre-paa-skaermen.md,
 // 28. november 2026): opsamlingen (højst to og tre sætninger), "✓" midt i scenen, når et trin er gjort, og "Det så du" som
 // et kort midt i scenen i to sider, der kan læses uden at rulle på telefon på langs, tablet og pc.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, toBilleder } from './hjaelp.mjs';
 import { STRIBER } from '../js/data/forloeb/kvante.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -173,6 +173,7 @@ tjek('trin 5: begge sprækker åbner af sig selv (ringen er væk), måleren tæn
 // gangen (de to andre venter), og ingen prik lander, før pakken er nået frem.
 await næste();
 await trin('boelgen');
+await toBilleder(page); // (målerens tekst skrives i det næste billede)
 const f6 = await T(() => ({ v: atomlabTest.kvante.valg(), n: atomlabTest.kvante.antal(), målt: atomlabTest.kvante.målt().tekst }));
 await page.click('#kvante .fl-gæt >> nth=1');
 // (De tre tryk, spolingen og aflæsningen i ét kald: Kvantefysik har ingen pause, og mellem to kald går spillets tid i

@@ -1911,7 +1911,8 @@ for (const [navn, opsætning] of [
   const halv = [];
   for (let i = 0; i < 5; i++) { await O(() => atomlabTest.opdagelser.scene().næsteTrin()); halv.push(await O(() => atomlabTest.opdagelser.scene().regnestykke().linje)); }
   await page.waitForTimeout(600);
-  const overKant = await O(() => { const s = document.querySelector('#opdBog .lg-stor'); return s.scrollWidth > s.clientWidth + 1; });
+  const storMål = await O(() => { const s = document.querySelector('#opdBog .lg-stor'); return [s.scrollWidth, s.clientWidth, document.querySelectorAll('#opdBog .lg-stor').length]; });
+  const overKant = storMål[0] > storMål[1] + 1;
   // Forfra: tilbage til bogstaverne og Led for led, og et tryk på V lyser V op med "I dag skriver man c"
   await page.click('#opdBog .lg-led-næste');
   await page.waitForTimeout(500);
@@ -1919,7 +1920,7 @@ for (const [navn, opsætning] of [
   const v = await O(() => ({ led: atomlabTest.opdagelser.scene().led(), regn: atomlabTest.opdagelser.scene().regnestykke(), lyser: [...document.querySelectorAll('#opdBog .lg-stor .lg-lyser')].map((e) => e.dataset.led), tekst: document.querySelector('#opdBog .lg-led')?.textContent }));
   tjek('Einsteins ligning: 50 % giver 0,5 i ligningen, så 0,25, 0,75, ca. 0,866 og 17,3 s, linjen går ikke ud over kassen, og "Forfra ›" giver bogstaverne igen, hvor et tryk på V lyser V op med "I dag skriver man c"',
     /0,5\)/.test(halv[0]) && /0,25/.test(halv[1]) && /0,75/.test(halv[2]) && /≈.*0,866/.test(halv[3]) && /≈ ?17,3 s/.test(halv[4]) && !overKant
-    && v.led === 'V' && v.regn === null && v.lyser.join() === 'V' && /Lysets fart/.test(v.tekst) && /skriver man c/.test(v.tekst), JSON.stringify({ halv, overKant, v }));
+    && v.led === 'V' && v.regn === null && v.lyser.join() === 'V' && /Lysets fart/.test(v.tekst) && /skriver man c/.test(v.tekst), JSON.stringify({ halv, overKant, storMål, v }));
   // Regn selv: tallene står inde i formlen og skifter, når man trykker
   await page.click('#opdBog .lg-regn > summary');
   const åbnetRegn = Date.now();
@@ -2177,6 +2178,7 @@ for (const [navn, opsætning] of [
     await vent(page, () => atomlabTest.opdagelser.scene()?.sætVisning);
     await page.evaluate((x) => atomlabTest.opdagelser.scene().sætVisning(x), visning);
     await page.waitForTimeout(700);
+    await vent(page, () => !document.querySelector('#opdBog .bog-blad')); // (bladet er en kopi af det gamle opslag med de samme knapper)
     const lg = await page.evaluate(() => {
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5;
       const side = document.querySelector(`#opdBog ${document.querySelector('#opdBog .bog-ligning-opslag').dataset.visning === 'sat' ? '.lg-sat' : '.lg-skanning'}`).getBoundingClientRect();
@@ -2287,6 +2289,7 @@ for (const [navn, opsætning] of [['bladet', { viewport: { width: 1280, height: 
   await O((s) => { document.querySelector(s).scrollTop = 0; document.querySelector('#opdBog .lg-tal-knap').focus(); }, tekst);
   await page.keyboard.press('PageDown');
   await page.waitForTimeout(400);
+  await vent(page, (x) => document.querySelector(x).scrollTop > 0, tekst); // (rulningen glider, og den går i gang med det næste billede)
   const tast = await O((s) => document.querySelector(s).scrollTop, tekst);
   await O((s) => { document.querySelector(s).scrollTop = 1e6; }, tekst);
   await page.waitForTimeout(600);

@@ -22,6 +22,7 @@ export const ROLIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // testbrowseren. Sættes af tests/hjaelp.mjs, før siden starter. Spillet selv bruger det aldrig.
 export const TEST_HURTIG = Boolean(globalThis.atomlabTestHurtig);
 const TEST_SKRIDT = 10; // højst så mange skridt pr. billede i testene (0,5 s)
+const TEST_STILSTAND = 1; // s: står siden stille længere, er det en pause, og så hentes tiden ikke ind (heller ikke i testene)
 
 const SYNSVINKEL = 40; // kameraets synsvinkel i grader (lodret)
 
@@ -129,7 +130,7 @@ export function lavVerden(lærred) {
     // Højst 0,05 s pr. skridt, så intet hopper efter en pause. Testene uden grafikkort (TEST_HURTIG) tager flere skridt pr.
     // billede, så spillet følger uret og ikke går i slowmotion, når maskinen tegner få billeder (GitHub, 22. december 2026)
     const gået = (nu - sidst) / 1000;
-    const skridt = TEST_HURTIG ? THREE.MathUtils.clamp(Math.ceil(gået / 0.05), 1, TEST_SKRIDT) : 1;
+    const skridt = TEST_HURTIG && gået < TEST_STILSTAND ? THREE.MathUtils.clamp(Math.ceil(gået / 0.05), 1, TEST_SKRIDT) : 1;
     const dt = Math.min(0.05, gået / skridt);
     sidst = nu;
     for (let i = skridt - 1; i >= 0; i--) {
