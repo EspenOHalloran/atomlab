@@ -158,12 +158,12 @@ await vent();
 const helt = await T(() => ({ fokus: atomlabTest.ild.forløb.fokus(), ske: atomlabTest.ild.skePåSkærm() }));
 tjek('Ild trin 4 ser på flammen, og "Det så du" viser hele bordet igen (fokus "hele")', fokus4 === 'flamme' && helt.fokus === 'hele', JSON.stringify({ fokus4, helt: helt.fokus }));
 
-// Tablet: Linjen må kun vokse inden for et trin, så scenen ikke hopper (F2). "‹" går til trin 4 igen, og gættet er højere
-// end instruksen bagefter
+// Tablet: Linjen må kun vokse inden for et trin, så scenen ikke hopper (F2): i trin 1, turens eneste gæt, er gættet
+// højere end instruksen bagefter
 await page.setViewportSize({ width: 1024, height: 768 });
 await page.waitForTimeout(300);
-await page.click('#ild .fl-tilbage');
-await page.waitForFunction(() => atomlabTest.ild.forløb.fase() === 'gæt', null, { timeout: 10000 });
+await page.goto(`${ADRESSE}/?test&forloeb=ild#ild`);
+await page.waitForFunction(() => atomlabTest.ild?.forløb.kører() === 'ild' && atomlabTest.ild.forløb.fase() === 'gæt', null, { timeout: 20000 });
 await page.waitForTimeout(300);
 const gætH = await T(() => document.querySelector('#ild .forløb-linje').offsetHeight);
 await page.click('#ild .fl-gæt >> nth=1');

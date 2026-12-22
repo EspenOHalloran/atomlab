@@ -11,7 +11,7 @@ import { lavFlamme } from '../flamme.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { lysFarve } from '../data/lysfarve.js';
-import { SKALA, påSkala, SALTE, STREGKODER, FARVE } from '../data/lys.js';
+import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, RØR, STREGKODER, FARVE, båndStyrke } from '../data/lys.js';
 
 export const LYS_Y = 1.9; // strålens højde over bordet
 export const KILDE = new THREE.Vector3(-4.2, 0, 0); // pladsen foran sprækken
@@ -20,21 +20,24 @@ const BØJ = THREE.MathUtils.degToRad(50);
 const HALV_IND = 0.604; // det halve af strålens vej inde i prismet (trekantens bredde, hvor strålen går)
 const MIDT = new THREE.Vector3(0, 0, -HALV_IND * Math.sin(BØJ / 2));
 const UD = new THREE.Vector3(HALV_IND * Math.cos(BØJ / 2), LYS_Y, 2 * MIDT.z); // hvor lyset kommer ud af prismet
-const TIL = new THREE.Vector3(Math.cos(BØJ), 0, -Math.sin(BØJ)); // viftens midte
+export const TIL = new THREE.Vector3(Math.cos(BØJ), 0, -Math.sin(BØJ)); // viftens midte
 const LANGS = new THREE.Vector3(Math.sin(BØJ), 0, Math.cos(BØJ)); // langs væggen mod højre (rødt)
 const AFSTAND = 6.2;
 const HALV_SKALA = 3.5; // skalaens halve bredde på væggen
 const HØJ_IND = 0.42; // strålens halve højde ved sprækken …
 const HØJ_UD = 0.95; // … og på væggen
 const FLADER = LAV_KVALITET ? 36 : 64;
-const LINJER = 4; // højst så mange streger på én gang
+const LINJER = 12; // højst så mange streger på én gang (neon)
 const PARKERING = {
   lampe: new THREE.Vector3(-3.6, 0, -3.0), flamme: new THREE.Vector3(-6.3, 0, 1.9), roer: new THREE.Vector3(-1.7, 0, -3.6),
+  helium: new THREE.Vector3(-5.1, 0, -3.7), neon: new THREE.Vector3(-6.6, 0, -3.5),
 };
-const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vector3(-6.0, 0, 3.6), kalium: new THREE.Vector3(-4.8, 0, 3.5) };
+const SKÅL = { natrium: new THREE.Vector3(-7.2, 0, 3.2), lithium: new THREE.Vector3(-6.0, 0, 3.6), kalium: new THREE.Vector3(-4.8, 0, 3.5),
+  strontium: new THREE.Vector3(-3.2, 0, 3.6), barium: new THREE.Vector3(-1.9, 0, 3.6), kobber: new THREE.Vector3(-0.6, 0, 3.6) };
 const FLAMME_Y = 1.2; // brænderens top
 const FRONT_TID = ROLIG ? 0.01 : 0.9; // sekunder fra prismet til væggen (lyset er bremset, "Ærligt talt")
 const REGNBUE_TID = ROLIG ? 0.01 : 1.8; // … lampens regnbue er længere om det, så man når at se den folde sig ud
+const GAS_LYS = { hydrogen: [2.6, 0.95, 1.7], helium: [2.5, 1.55, 0.85], neon: [3.4, 0.62, 0.1] }; // gassens lys i røret (lineært)
 const TÆND = 0.35; // lampen og røret lyser op, før lyset løber ud af prismet (fronten starter så langt under 0)
 const STØV = LAV_KVALITET ? 110 : 240; // støvkorn, der lyser op, hvor viften rammer dem
 
@@ -45,16 +48,18 @@ const lysLineær = (nm) => lineær(lysFarve(nm));
 export const VÆG = UD.clone().addScaledVector(TIL, AFSTAND); // væggens midte
 export const vægPunkt = (nm, y = LYS_Y) => VÆG.clone().addScaledVector(LANGS, (påSkala(nm) * 2 - 1) * HALV_SKALA).setY(y);
 
-// Spektret som farve på et sted på skalaen (u 0-1): lampens regnbue fra en tekstur og de skarpe streger med en blød glød.
+// Spektret som farve på et sted på skalaen (u 0-1): lampens regnbue eller fyrværkerisaltenes brede bånd fra en tekstur og de skarpe
+// streger med en blød glød. uAntal er antallet af streger, så løkken ikke er længere end nødvendigt.
 // b er stregens halve bredde: På væggen er den mindst ca. 3 pixel bred (fwidth), så den også ses på en telefon.
 const SPEKTRUM = /* glsl */ `
   uniform sampler2D uRegnbue;
   uniform float uHel;
+  uniform int uAntal;
   uniform vec2 uLinjer[${LINJER}];
   uniform vec3 uFarver[${LINJER}];
   vec3 spektrum(float u, float b) {
     vec3 c = uHel * texture2D(uRegnbue, vec2(clamp(u, 0.0, 1.0), 0.5)).rgb;
-    for (int i = 0; i < ${LINJER}; i++) {
+    for (int i = 0; i < uAntal; i++) {
       float d = abs(u - uLinjer[i].x) / b;
       c += uFarver[i] * uLinjer[i].y * (1.35 * exp(-d * d) + 0.08 * exp(-d * 0.25));
     }
@@ -64,13 +69,14 @@ const SLUT = /* glsl */ `
     #include <tonemapping_fragment>
     #include <colorspace_fragment>`;
 
-function regnbueTekstur() {
-  const N = 256;
+// Øjet ser svagere og svagere ud mod begge ender af regnbuen
+const lampeStyrke = (nm) => THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745));
+function spektrumTekstur(styrke) {
+  const N = 512;
   const data = new Uint8Array(N * 4);
   for (let i = 0; i < N; i++) {
     const nm = SKALA[0] + ((i + 0.5) / N) * (SKALA[1] - SKALA[0]);
-    // Øjet ser svagere og svagere ud mod begge ender
-    const s = THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745));
+    const s = styrke(nm);
     const c = lysLineær(nm);
     for (let j = 0; j < 3; j++) data[i * 4 + j] = Math.round(255 * c[j] * s);
     data[i * 4 + 3] = 255;
@@ -124,8 +130,15 @@ export function lavLysbord() {
   væg.rotation.y = Math.atan2(-TIL.x, -TIL.z); // fladen (+z) vender mod prismet
   gruppe.add(væg);
   // (set forfra peger væggens lokale +x mod højre, altså mod rødt)
-  net(new THREE.BoxGeometry(8.1, 3.9, 0.16), mat(0x232632, 0.9), væg, 0, 2.05, -0.1);
-  net(new THREE.BoxGeometry(8.3, 0.12, 0.5), metal, væg, 0, 0.06, -0.1);
+  // To halvdele, der glider fra hinanden, når væggen åbner sig til Solens kant (trin 4, js/lys/solkant.js)
+  const vægMat = mat(0x232632, 0.9);
+  const halvdele = [-1, 1].map((s) => {
+    const h = new THREE.Group();
+    net(new THREE.BoxGeometry(4.05, 3.9, 0.16), vægMat, h, s * 2.025, 2.05, -0.1);
+    net(new THREE.BoxGeometry(4.15, 0.12, 0.5), metal, h, s * 2.075, 0.06, -0.1);
+    væg.add(h);
+    return h;
+  });
 
   // Den jævne skala: en lille streg for hver 10 nm og en lang for hver 50
   const lærred = document.createElement('canvas');
@@ -143,8 +156,9 @@ export function lavLysbord() {
   væg.add(skala);
 
   // ---------- Lyset ----------
+  const teksturer = { lampe: spektrumTekstur(lampeStyrke), ...Object.fromEntries(FYRSALTE.map((id) => [id, spektrumTekstur((nm) => båndStyrke(STREGKODER[id].bånd, nm))])) };
   const fælles = {
-    uRegnbue: { value: regnbueTekstur() }, uHel: { value: 0 },
+    uRegnbue: { value: teksturer.lampe }, uHel: { value: 0 }, uAntal: { value: 0 },
     uLinjer: { value: Array.from({ length: LINJER }, () => new THREE.Vector2(-1, 0)) },
     uFarver: { value: Array.from({ length: LINJER }, () => new THREE.Vector3()) },
     uFront: { value: 0 }, uVaeg: { value: 0 }, uTid: { value: 0 }, uFarve: { value: new THREE.Vector3(1, 1, 1) },
@@ -234,7 +248,8 @@ export function lavLysbord() {
   vifte.renderOrder = 4;
   gruppe.add(vifte);
 
-  // Støvkorn i viften: De svæver langsomt og får farven dér, hvor de er. position: plads på skalaen, afstanden og højden (0-1)
+  // Støvkorn i viften: De svæver langsomt og har farven dér, hvor de er. position: plads på skalaen, afstanden og højden (0-1).
+  // Pladsen på skalaen og farven (aFarve) skifter med spektret (farvStøv), så alle korn altid er i lyset.
   const støvPlads = new Float32Array(STØV * 3);
   const støvTal = new Float32Array(STØV * 2);
   for (let i = 0; i < STØV; i++) {
@@ -244,28 +259,42 @@ export function lavLysbord() {
   const støvGeo = new THREE.BufferGeometry();
   støvGeo.setAttribute('position', new THREE.BufferAttribute(støvPlads, 3));
   støvGeo.setAttribute('aTal', new THREE.BufferAttribute(støvTal, 2));
+  støvGeo.setAttribute('aFarve', new THREE.BufferAttribute(new Float32Array(STØV * 3), 3));
+  const støvU = Float32Array.from({ length: STØV }, (_, i) => støvPlads[i * 3]);
+  function farvStøv(id) {
+    const { linjer = [], bånd = [] } = STREGKODER[id] ?? {};
+    const bredde = bånd.reduce((s, [a, b]) => s + b - a, 0);
+    const farve = støvGeo.attributes.aFarve;
+    for (let i = 0; i < STØV; i++) {
+      const r = støvU[i], valg = støvTal[i * 2];
+      let nm = SKALA[0] + r * (SKALA[1] - SKALA[0]), styrke = id === 'lampe' ? lampeStyrke(nm) : 0;
+      if (bånd.length && (valg > 0.15 || !linjer.length)) {
+        let rest = r * bredde;
+        const b = bånd.find(([fra, til]) => (rest -= til - fra) <= 0) ?? bånd[0];
+        nm = b[1] + rest;
+        styrke = b[2];
+      } else if (linjer.length) {
+        const l = linjer[Math.floor(valg * (bånd.length ? 1 / 0.15 : 1) * linjer.length) % linjer.length];
+        nm = l[0] + (r - 0.5) * 3.2;
+        styrke = l[1];
+      }
+      støvPlads[i * 3] = påSkala(nm);
+      farve.setXYZ(i, ...lysLineær(nm).map((x) => x * styrke));
+    }
+    støvGeo.attributes.position.needsUpdate = farve.needsUpdate = true;
+  }
   const støv = new THREE.Points(støvGeo, lysMat(`
     attribute vec2 aTal;
+    attribute vec3 aFarve;
     varying vec3 vFarve;
-    uniform sampler2D uRegnbue;
-    uniform float uHel, uFront, uTid, uH;
-    uniform vec2 uLinjer[${LINJER}];
-    uniform vec3 uFarver[${LINJER}];
+    uniform float uFront, uTid, uH;
     ${PLADS}
     void main() {
-      float u = position.x;
-      vec3 c;
-      if (uHel > 0.0) c = texture2D(uRegnbue, vec2(u, 0.5)).rgb;
-      else {
-        int i = int(aTal.x * ${LINJER}.0);
-        c = uFarver[i] * uLinjer[i].y * step(0.0, uLinjer[i].x);
-        u = uLinjer[i].x + (u - 0.5) * 0.008;
-      }
       float s = position.y + 0.03 * sin(uTid * 0.13 + aTal.y * 40.0);
-      vec3 p = plads(u, s);
+      vec3 p = plads(position.x, s);
       p.y += (position.z * 1.7 - 0.85) * mix(${HØJ_IND.toFixed(2)}, ${HØJ_UD.toFixed(2)}, s) + 0.09 * sin(uTid * 0.21 + aTal.x * 50.0);
       float front = 1.0 - smoothstep(uFront * 1.15 - 0.15, uFront * 1.15, s);
-      vFarve = c * front * (0.45 + 0.55 * sin(uTid * (0.5 + aTal.y) + aTal.x * 30.0)) * 2.2;
+      vFarve = aFarve * front * (0.45 + 0.55 * sin(uTid * (0.5 + aTal.y) + aTal.x * 30.0)) * 2.2;
       vec4 mv = modelViewMatrix * vec4(p, 1.0);
       gl_Position = projectionMatrix * mv;
       gl_PointSize = max(1.5, (0.018 + 0.03 * aTal.y * aTal.y) * projectionMatrix[1][1] * uH / -mv.z);
@@ -360,33 +389,39 @@ export function lavLysbord() {
     x.position.y = LYS_Y;
     l.add(x);
   }
-  // Røret med hydrogen
-  const r = kilder.roer.gruppe;
-  net(new THREE.BoxGeometry(0.8, 0.2, 0.8), mørk, r, 0, 0.1, 0);
-  net(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 12), metal, r, 0, 1.6, -0.3);
-  for (const y of [0.75, 3.05]) {
-    net(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), metal, r, 0, y, 0);
-    net(new THREE.BoxGeometry(0.08, 0.08, 0.34), metal, r, 0, y, -0.16);
-  }
-  const rørGlas = net(new THREE.CylinderGeometry(0.13, 0.13, 2.1, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x1b2536, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), r, 0, LYS_Y, 0, false);
-  rørGlas.renderOrder = 6;
-  const gasMat = new THREE.MeshBasicMaterial({ color: 0x000000, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
-  net(new THREE.CylinderGeometry(0.075, 0.075, 2.05, 16), gasMat, r, 0, LYS_Y, 0, false);
-  const rørGlød = glød(new THREE.Color(...FARVE.hydrogen), 1, 0);
-  rørGlød.scale.set(1.3, 3.4, 1);
-  rørGlød.position.y = LYS_Y;
-  r.add(rørGlød);
+  // Rørene med gas (hydrogen, helium og neon)
+  const rør = Object.entries(RØR).map(([id, gas]) => {
+    const r = kilder[id].gruppe;
+    net(new THREE.BoxGeometry(0.8, 0.2, 0.8), mørk, r, 0, 0.1, 0);
+    net(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 12), metal, r, 0, 1.6, -0.3);
+    for (const y of [0.75, 3.05]) {
+      net(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), metal, r, 0, y, 0);
+      net(new THREE.BoxGeometry(0.08, 0.08, 0.34), metal, r, 0, y, -0.16);
+    }
+    const rørGlas = net(new THREE.CylinderGeometry(0.13, 0.13, 2.1, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x1b2536, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), r, 0, LYS_Y, 0, false);
+    rørGlas.renderOrder = 6;
+    const gasMat = new THREE.MeshBasicMaterial({ color: 0x000000, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
+    net(new THREE.CylinderGeometry(0.075, 0.075, 2.05, 16), gasMat, r, 0, LYS_Y, 0, false);
+    const rørGlød = glød(new THREE.Color(...FARVE[gas]), 1, 0);
+    rørGlød.scale.set(1.3, 3.4, 1);
+    rørGlød.position.y = LYS_Y;
+    r.add(rørGlød);
+    return { gas, gasMat, rørGlød };
+  });
 
   // Skålene og skeerne (en tråd med en løkke, som man holder salt i flammen med)
   const profil = [[0.0, 0.03], [0.26, 0.03], [0.4, 0.16], [0.5, 0.36], [0.46, 0.36], [0.37, 0.2], [0.24, 0.1], [0.0, 0.09]].map(([x, y]) => new THREE.Vector2(x, y));
   const skålGeo = new THREE.LatheGeometry(profil, 40);
   const porcelæn = mat(0xc9cedb, 0.4);
-  const saltMat = mat(0xffffff, 0.95);
+  const hvidt = mat(0xffffff, 0.95);
+  const kobbersalt = mat(0x4fb8a6, 0.95); // kobberchlorid er blågrønt, de andre salte er hvide
+  const ekstra = [kilder.helium.gruppe, kilder.neon.gruppe]; // det, der kun står på bordet i laboratoriet
   const skeer = {};
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
   const I_FLAMMEN = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.35, 0.18, 0.9).normalize());
-  for (const id of SALTE) {
-    net(skålGeo, porcelæn, gruppe, SKÅL[id].x, 0, SKÅL[id].z);
+  for (const id of ALLE_SALTE) {
+    const saltMat = id === 'kobber' ? kobbersalt : hvidt;
+    const skål = net(skålGeo, porcelæn, gruppe, SKÅL[id].x, 0, SKÅL[id].z);
     const bunke = net(new THREE.SphereGeometry(0.37, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), saltMat, gruppe, SKÅL[id].x, 0.17, SKÅL[id].z);
     bunke.scale.y = 0.55;
     const ske = new THREE.Group();
@@ -398,6 +433,7 @@ export function lavLysbord() {
     ske.position.copy(hjem);
     ske.quaternion.copy(HVILE);
     gruppe.add(ske);
+    if (FYRSALTE.includes(id)) ekstra.push(skål, bunke, ske);
     skeer[id] = { id, gruppe: ske, hjem, trukket: false };
   }
 
@@ -422,20 +458,24 @@ export function lavLysbord() {
   let ventLys = 0; // sekunder, til lyset tændes (så kameraet når frem først)
   let vægNu = 0;
   let visRing = false;
+  let åben = 0; // væggen: 0 lukket, 1 helt åben
   let tid = 0;
   const tV = new THREE.Vector3();
   const farveNu = new THREE.Color();
 
   const påPlads = (id) => !kilder[id].trukket && kilder[id].gruppe.position.distanceTo(KILDE) < 0.12;
-  const lysetNu = () => (plads && påPlads(plads) ? { lampe: 'lampe', flamme: iFlammen, roer: 'hydrogen' }[plads] : null);
+  const lysetNu = () => (plads && påPlads(plads) ? { lampe: 'lampe', flamme: iFlammen, ...RØR }[plads] : null);
 
   // Skriver et nyt spektrum i shaderne og viften
   function sætSpektrum(id) {
     vist = id;
-    front = id === 'lampe' || id === 'hydrogen' ? -TÆND : 0;
+    front = id === 'lampe' || Object.values(RØR).includes(id) ? -TÆND : 0;
     vægNu = 0;
-    const linjer = STREGKODER[id]?.linjer ?? [];
-    fælles.uHel.value = id === 'lampe' ? 0.8 : 0;
+    const { linjer = [], bånd = [] } = STREGKODER[id] ?? {};
+    fælles.uHel.value = id === 'lampe' ? 0.8 : bånd.length ? 0.85 : 0;
+    if (teksturer[id]) fælles.uRegnbue.value = teksturer[id];
+    fælles.uAntal.value = linjer.length;
+    farvStøv(id);
     for (let i = 0; i < LINJER; i++) {
       const [nm, styrke] = linjer[i] ?? [0, 0];
       fælles.uLinjer.value[i].set(nm ? påSkala(nm) : -1, styrke);
@@ -454,9 +494,20 @@ export function lavLysbord() {
     if (id === 'lampe') {
       for (let i = 0; i < antal; i++) {
         const nm = 395 + (i / (antal - 1)) * 325;
-        flade(nm, (3 / antal) * THREE.MathUtils.smoothstep(nm, 382, 425) * (1 - THREE.MathUtils.smoothstep(nm, 665, 745)));
+        flade(nm, (3 / antal) * lampeStyrke(nm));
       }
-    } else for (const [nm, styrke] of linjer) for (const f of [-1.3, 0, 1.3]) flade(nm, 0.27 * styrke, f);
+    } else {
+      // Mange streger (neon) deles om lyset, ellers bliver viften hvid ved prismet
+      const del = 0.27 * Math.min(1, 2.7 / linjer.reduce((s, l) => s + l[1], 0.01));
+      for (const [nm, styrke] of linjer) for (const f of [-1.3, 0, 1.3]) flade(nm, del * styrke, f);
+      // Et bånd får flader efter sin bredde, og lyset fordeles på dem
+      const bredde = bånd.reduce((s, [a, b]) => s + b - a, 0);
+      const fri = antal - n - bånd.length;
+      for (const [a, b, styrke] of bånd) {
+        const m = 1 + Math.floor((fri * (b - a)) / bredde);
+        for (let i = 0; i < m; i++) flade(a + ((i + 0.5) / m) * (b - a), (styrke * 2.6 * (b - a)) / bredde / m);
+      }
+    }
     vifteGeo.setDrawRange(0, n * 6);
     vifteGeo.attributes.aU.needsUpdate = true;
     vifteGeo.attributes.aFarve.needsUpdate = true;
@@ -517,9 +568,11 @@ export function lavLysbord() {
     trådMat.color.setRGB(6 * lampeOn, 4.6 * lampeOn, 2.8 * lampeOn);
     lampeGlød.material.opacity = 0.3 * lampeOn;
     lampeSkær.material.opacity = 0.07 * lampeOn;
-    const rørOn = (vist === 'hydrogen' ? THREE.MathUtils.clamp((front + TÆND) * 4, 0, 1) : 0) * (ROLIG ? 1 : 0.95 + 0.05 * Math.sin(tid * 31));
-    gasMat.color.setRGB(2.6 * rørOn, 0.95 * rørOn, 1.7 * rørOn);
-    rørGlød.material.opacity = 0.55 * rørOn;
+    for (const { gas, gasMat, rørGlød } of rør) {
+      const rørOn = (vist === gas ? THREE.MathUtils.clamp((front + TÆND) * 4, 0, 1) : 0) * (ROLIG ? 1 : 0.95 + 0.05 * Math.sin(tid * 31));
+      gasMat.color.setRGB(...GAS_LYS[gas]).multiplyScalar(rørOn);
+      rørGlød.material.opacity = 0.55 * rørOn;
+    }
     const f = vist ? lineær(FARVE[vist]) : null;
     sprækkeGlød.material.opacity = f ? 0.28 * Math.max(0, front) : 0;
     if (f) sprækkeGlød.material.color.setRGB(...f);
@@ -535,10 +588,12 @@ export function lavLysbord() {
     vægLys.intensity = 4.5 * vægNu * (vist === 'lampe' ? 1 : 0.7);
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
-    lampeOver.opdater(dt, vist || ventLys > 0 ? 0.92 : 0.35);
-    if (harFlyttetSig()) lampeOver.nytSkygge();
+    lampeOver.opdater(dt, åben > 0 ? 1 : vist || ventLys > 0 ? 0.92 : 0.35);
+    if (harFlyttetSig() || nySkygge) lampeOver.nytSkygge();
+    nySkygge = false;
   }
   let flammeSalt = null;
+  let nySkygge = false; // noget er kommet frem eller væk på bordet
 
   return {
     gruppe,
@@ -573,12 +628,24 @@ export function lavLysbord() {
       for (const x of Object.values(kilder)) x.mål.copy(x.id === id ? KILDE : PARKERING[x.id]);
     },
     ring(til) { visRing = til; },
+    // Laboratoriet har også fyrværkeriets salte og rørene med helium og neon. I turen er de væk
+    heleBordet(til) {
+      if (ekstra[0].visible !== til) nySkygge = true;
+      for (const x of ekstra) x.visible = til;
+    },
+    // Væggens halvdele glider ud til siderne (k: 0-1), og skalaen toner væk
+    åbnVæg(k) {
+      if (k > 0 !== åben > 0) flamme.gruppe.visible = k <= 0; // (gassen er slukket, mens væggen er åben)
+      åben = k;
+      halvdele.forEach((h, i) => { h.position.x = (i ? 1 : -1) * 7.5 * k; h.visible = k < 1; });
+      skala.material.opacity = 0.55 * (1 - k);
+    },
     salt: () => salt,
     iFlammen: () => iFlammen,
     plads: () => plads,
     lyset: () => vist,
     fremme: () => vist !== null && vist === lysetNu() && vægNu > 0.9, // spektret står på væggen
     flammePunkt: (v) => v.copy(kilder.flamme.gruppe.position).setY(FLAMME_Y + 0.6),
-    tilstand: () => ({ salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
+    tilstand: () => ({ åben, salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
   };
 }

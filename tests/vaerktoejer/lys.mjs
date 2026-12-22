@@ -9,6 +9,13 @@ const SCENER = {
   lampe: { trin: 2, gør: () => {}, s: 4 },
   streg: { trin: 2, gør: (l) => l.vælgKilde('flamme'), s: 5 },
   koder: { trin: 3, gør: (l) => { l.vælgSalt('lithium'); l.spol(5); l.vælgKilde('roer'); }, s: 5 },
+  sol: { trin: 4, gør: (l) => l.lægKode('hydrogen'), s: 6 },
+  lup: { trin: 4, gør: (l) => { l.lægKode('hydrogen'); l.spol(5); l.lægKode('natrium'); }, s: 1 },
+  glimt: { trin: 4, gør: () => {}, s: 0.4 },
+  strontium: { gør: (l) => { l.vælgSalt('barium'); l.spol(5); l.vælgSalt('strontium'); l.spol(2.6); }, s: 0.1 },
+  kobber: { gør: (l) => l.vælgSalt('kobber'), s: 6 },
+  neon: { gør: (l) => l.vælgKilde('neon'), s: 5 },
+  saml: { gør: (l) => { l.vælgSalt('natrium'); l.spol(5); l.sammenlign(true); l.vælgKilde('helium'); }, s: 5 },
   lab: { gør: (l) => { for (const x of ['natrium', 'lithium', 'kalium']) { l.vælgSalt(x); l.spol(5); } l.vælgKilde('lampe'); }, s: 5 },
 };
 const [størrelse = 'pc', ...navne] = process.argv.slice(2);

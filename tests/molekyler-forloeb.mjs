@@ -16,12 +16,12 @@ const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const lange = MØDES.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const ider = new Set(ORDBOG.map((o) => o.id));
 const mangler = MØDES.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has(id));
-tjek('teksterne: 4 trin med gæt, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, de står i Ordbogen (også krystal), og kernesætningen siger "dele eller give"',
-  MØDES.trin.length === 4 && MØDES.trin.every((t) => t.gæt) && !lange.length && !mangler.length && ider.has('krystal') && /dele eller give/.test(MØDES.kernesætning),
+tjek('teksterne: 4 trin, to gæt (trin 3 og 4) med ét rigtigt svar (B4), Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, de står i Ordbogen (også krystal), og kernesætningen siger "dele eller give"',
+  MØDES.trin.length === 4 && MØDES.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'salt,krystal' && MØDES.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^(Ja|Rigtigt)/.test(v.svar)).length === 1) && !lange.length && !mangler.length && ider.has('krystal') && /dele eller give/.test(MØDES.kernesætning),
   JSON.stringify({ lange: lange.map((t) => t.id), mangler }));
 
 // B20 (29. november 2026): alle gæt har et svar, og det svære har "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
-const b20 = MØDES.trin.filter((t) => t.gæt.valg.some((v) => !v.svar) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
+const b20 = MØDES.trin.filter((t) => t.gæt?.valg.some((v) => !v.svar) || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
 tjek('B20: alle gæt har et svar, og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (alle fire trin har et)',
   !b20.length && MØDES.trin.every((t) => t.mere), b20.map((t) => t.id).join(', '));
 
@@ -58,10 +58,9 @@ const gæt = async (i = 0) => { await page.click(`#molekyler .fl-gæt[data-gaet=
 // ---------- Første gang: kun scenen og linjen, og linket til "Dit første atom" ----------
 const start = { venstre: await synlig('#bygPanel'), højre: await synlig('#bygInfo'), linje: await synlig('#molekyler .forløb-linje'), før: await synlig('#molekyler .fl-før'), ...(await F()) };
 tjek('starter første gang i "Del elektroner" med kun scenen og linjen, og linket "Tag \'Dit første atom\' først" står der',
-  start.trin === 'h2' && start.fase === 'gæt' && !start.venstre && !start.højre && start.linje && start.før && await T(() => atomlabTest.molekyler.måde()) === 'byg', JSON.stringify(start));
+  start.trin === 'h2' && start.fase === 'gør' && !start.venstre && !start.højre && start.linje && start.før && await T(() => atomlabTest.molekyler.måde()) === 'byg', JSON.stringify(start));
 
 // ---------- Trin 1: hånden, og træk det ene H hen til det andet ----------
-await gæt(1);
 await stille();
 // Fable E14: atomerne i trin 1-2 skal være store nok til at tælle elektronerne og trække med en finger (før ca. 20 px)
 const størrelse1 = [await G('atomPx', 0), await G('atomPx', 1)].map(Math.round);
@@ -74,7 +73,6 @@ tjek('trin 1: hånden viser trækket efter ca. 8 s, et træk med musen giver H�
 
 // ---------- Trin 2: H kun på O, vandet drejet forfra, og det tredje H skubbes væk ----------
 await page.click('#molekyler .fl-næste');
-await gæt(1);
 await G('spol', 1);
 await stille();
 // Prøven 6. december 2026: én af oxygens elektroner lå bag kuglen. Nu vender alle elektroner uden partner mod kameraet
@@ -184,10 +182,8 @@ await ctx.close();
   const næste = async () => { await p.click('#molekyler .fl-næste'); };
   const svar = async (i) => { await p.click(`#molekyler .fl-gæt[data-gaet="${i}"]`); await fase('gør', p); };
   const visMig = async () => { await p.evaluate(() => atomlabTest.molekyler.forløb.visMigNu()); await fase('så', p); };
-  await svar(1);
   await visMig();
   await næste();
-  await svar(1);
   await visMig();
   await p.waitForTimeout(2500);
   await p.screenshot({ path: `${UD}/trin2-tablet.png` });

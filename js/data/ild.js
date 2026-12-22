@@ -80,7 +80,7 @@ export const PANEL = {
   },
   gennemRøgen: {
     titel: 'Gennem røgen',
-    tekst: 'Flammen løb ned gennem røgen og tændte vægen, uden at tændstikken rørte den. Røgen er fordampet stearin, og det er dampen, der brænder.',
+    tekst: 'Flammen løb ned gennem røgen og tændte vægen, uden at tændstikken rørte den. Røgen er stearindamp, der er blevet til bittesmå dråber, og de kan brænde.',
     tal: [['Varmest', 'ca. 1.400 °C'], ['Varme', 'ca. 80 watt']],
   },
   tændstik: {

@@ -29,9 +29,9 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 ## Byg mest muligt til 23. december 2026 kl. ca. 19.25 (jeres ord 22. december 2026)
 **Ordret:** "Byg løs. Vi må teste senere. Start evt på lys og magnetisme eller flere opdagelser eller gåder." og "De næste 25 timer skal der bygges mest muligt". Prøverne spærrer altså ikke i den tid, og alt nyt får status "prøve". Stadig højst tre sessioner, uden fælles filer, og kvaliteten går forud for mængden. **Køen, når en plads bliver fri** (rækkefølgen er valgt af orkestratoren, kan ændres af jer):
 1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([drejebog-strom.md](drejebog-strom.md)) i samme spor.
-2. **Gåderne:** gåde 6 (startet), så mørk energi, "Hvad var der før Big Bang?" og tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
+2. **Gåderne:** gåde 6 (lavet 22. december 2026, prøve), så mørk energi, "Hvad var der før Big Bang?" og tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
 3. **Videnskabsfolkene:** Newton (drejebog, så bogen), derefter Ørsted, når Strøm og magneter er bygget.
-4. **Færre gæt i turene, PR 3-7** ([planen](plan-faerre-gaet.md)), efter Kosmos' forside. Valg 6 (vent på prøven) gælder ikke i de 25 timer.
+4. **Færre gæt i turene, PR 4-7** ([planen](plan-faerre-gaet.md)). PR 3 (Kemi) er lavet 22. december 2026, status prøve. Valg 6 (vent på prøven) gælder ikke i de 25 timer.
 5. **Ankomsten på Mars, Jupiter og Saturn, og Big Bang med plasmaet** (3D 7).
 6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan.
 
@@ -49,7 +49,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 **Ture som eget kort i karrusellen, og nulstil** (jeres go 22. december 2026: "Brug alle dine mad skills og lav noget fedt"): [prompt-turlinje-2.md](arkiv/prompt-turlinje-2.md), Forløb, xhigh. **Jeres valg 22. december 2026: udkastet Portalen, og ordet "tur" beholdes.** Lavet samme dag (status prøve).
 
-**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (reglen og tre ture) og PR 2 (Gåderne) er lavet 22. december 2026. **Nu stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
+**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (reglen og tre ture), PR 2 (Gåderne) og PR 3 (Kemi, fem ture) er lavet 22. december 2026. Valg 6 (vent på prøven) gælder ikke lige nu ("Vi må teste senere").
 
 ## Venter på et go
 - **Grafikindstillingen "Høj" på pc'er, der kan klare det (jeres go 7. december 2026):** efter L4 (Titan), [prompt-grafik-hoej.md](prompt-grafik-hoej.md). Skygger og detalje tæt på først, kun ét ekstra niveau.

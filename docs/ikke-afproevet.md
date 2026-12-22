@@ -117,18 +117,30 @@
   - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
   - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
   - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
+- **26. Gåden "Hvor stopper det periodiske system?" (Tab A11 og telefon, ca. 6 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Man skyder to atomkerner sammen og laver nummer 118.*
+  - *Hvor:* Biblioteket → Gåderne → "Grundstof 119" (nummer to på skinnen, lige efter Antistof).
+  - *Gør:* Tryk "Skyd", til det lykkes, og se kæden til ende. Tag så de tre trin, og tryk "Byg nummer 118 i Værkstedet" til sidst. Kør også skinnen frem og tilbage hele vejen.
+  - *Se efter:* Siger han noget, når kernerne smelter sammen? Kan han bagefter fortælle, hvorfor nummer 118 falder fra hinanden, og at øen er et gæt? Når han at læse linjerne i kæden? Kan skiltene læses på telefonen? Hakker det, når kernerne smelter sammen?
+  - *Godt nok:* Han skyder igen af sig selv, siger "ingen ved det" om 119, og der er mindst 45 billeder/s på Tab A11.
 - **24. Kosmos' forside med det sorte hul (Tab A11 begge veje, telefonen og Iris Xe, ca. 5 min):** *Panelerne er væk på forsiden, og et sort hul drejer bag kortene.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos.
   - *Gør:* Tryk "Nulstil", hold fingrene på det sorte hul og drej i 20 s, og tryk "Kopiér". Lad så jeres søn vælge noget på et kort, og gå tilbage med "Kosmos" i toplinjen.
   - *Se efter:* Siger han wow, eller trykker han bare videre? Prøver han at trykke på selve hullet? Finder han tilbage til kortene? Er kortene lette at læse og ramme på telefonen?
   - *Godt nok:* Kortene kommer med det samme, det føles glat at dreje (mindst ca. 45 billeder/s), og hullet er skarpt nok på tabletten. Hakker det, så skriv tallet, og så bruges et stillbillede på tabletten.
 - **25. Lys og farver, turen "Flammens stregkode" (Tab A11 på langs og Iris Xe, ca. 10 min, med jeres søn, uden hjælp):** *Ny del i Elektricitet. Salte farver en flamme, et prisme deler lyset, og hvert grundstof får sin egen stregkode.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og tag turen (tre trin).
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og tag turen (fire trin, det sidste er nr. 28).
   - *Gør:* Lad ham selv trække saltene og flammen med fingeren. Når turen er slut, så vælg lampen, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Se også laboratoriet på en telefon på langs.
   - *Se efter:* Siger han wow, når lampen tænder i mørket, og regnbuen folder sig ud? Rammer han skeerne og den gule ring med det samme? Overrasker den ene gule streg ham?
   - *Spørg bagefter:* Hvordan kan man se på lyset, hvilket grundstof det kommer fra?
   - *Godt nok:* Han kan svare med egne ord, og der er mindst ca. 45 billeder/s, mens I drejer. Testmaskinen har intet grafikkort, så tabletten er slet ikke målt. Hakker den, så send tallet.
 - **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Turen er nr. 30.*
+- **28. Lys og farver, trin 4 "Solens kant" (Tab A11 begge veje, ca. 5 min, lige efter nr. 25):** *Væggen glider fra hinanden, og bag den er solformørkelsen i 1868. Man lægger sine stregkoder under Solens og finder helium.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, turens sidste trin.
+  - *Gør:* Lad ham selv gætte og trække kortene op. Tryk "Nulstil" i måleren, når Solen er helt fremme, vent 20 s, og tryk "Kopiér". Tryk også på "Hvordan ved vi, hvad Solen er lavet af?" ved Solen i Solsystemet.
+  - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
+  - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
+  - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
@@ -140,3 +152,15 @@
   - *Se efter:* Trækker han stenen baglæns, uden at I viser det? Kommer der en lyd fra ham, når stenen kommer bagfra og farer forbi bjerget? Prøver han selv 9, 10 og 11 km i sekundet bagefter?
   - *Spørg bagefter:* Hvorfor rammer stenen ikke Jorden, når den får 8 km i sekundet?
   - *Godt nok:* Han kan svare med egne ord (den falder, men Jorden runder væk under den), og ringen er let at ramme med en finger på telefonen.
+- **32. Lys og farver, laboratoriet (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 25 og 28):** *Nye rør med helium og neon, fyrværkeriets salte og "Sammenlign".*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Lad ham trække strontium, barium og kobber hen i flammen. Stil røret med neon frem, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå så "Sammenlign" til med helium og natrium.
+  - *Se efter:* Siger han wow, når raketten springer? Finder han selv saltene i scenen, eller leder han i panelet? Kan navnene ved de seks skåle læses på telefonen? Forstår han, hvilken af de to stregkoder der lyser nu?
+  - *Spørg bagefter:* Hvorfor er strontiums streger brede, når natriums er smal?
+  - *Godt nok:* Han kan sige, at farverne i fyrværkeri er grundstoffer, og der er mindst ca. 45 billeder/s med neon.
+- **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
+  - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
+  - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
+  - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.

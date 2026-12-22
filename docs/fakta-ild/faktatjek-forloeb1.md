@@ -44,3 +44,17 @@ Ingen nye fælder.
 | Skiltene "H₂: hydrogen" og "O₂: oxygen" | Blandingen i boksen (`BLANDING`, 4 H₂ og 2 O₂) | OK |
 
 Ingen nye fælder.
+
+## Færre gæt PR 3 (22. december 2026, turene Ild 1-3, knaldgassen og "Når atomer mødes")
+Mest de gamle, tjekkede svar, der er flyttet til "Hvorfor …?". Det nye er slået op igen (søgeresultater, siderne er ikke læst hele):
+
+| Påstand | Kilde | Dom |
+|---|---|---|
+| Ild 1 trin 1: "Røgen er stearindamp, der er blevet til en tåge af små dråber." (før: "er stearin, der er fordampet") | [fakta-ild.md](../fakta-ild.md) afsnit 1, Weizmann (davidson.weizmann.ac.il/en/node/14665) og flere: dampen bliver synlig, når den fortættes til små dråber | Rettet |
+| "Når tændstikken varmer dråberne, bliver de til damp igen, og dampen brænder sammen med oxygen fra luften." | Det er dampen, der brænder, ikke det flydende stof (samme kilder) | OK (forenklet: En del af røgen er stadig damp) |
+| Ild 1 trin 2: Stearinen bliver til vand som damp og CO₂, "en lille smule bliver til sod" | [fakta-ild.md](../fakta-ild.md) afsnit 3, og det gamle svar | OK |
+| Ild 2 trin 3: Den tungere, kolde luft skubber den varme gas op, "ligesom en varmluftballon" | Opdrift, og det gamle svar | OK |
+| Ild 3 trin 3: "Dampen holdt også lidt luft væk fra ilden." | Køling er det vigtigste, og dampen fortrænger noget oxygen (Live Science "How does water put out fire?") | OK ("lidt") |
+| Knaldgassen trin 2: "Når et frit atom river et molekyle over, kommer der nye frie atomer ud." | H + O₂ → OH + O, O + H₂ → OH + H og OH + H₂ → H₂O + H (LibreTexts "Chain Branching Explosions", NOVA) | OK (forenklet: OH er to atomer) |
+
+Ny fælde: "Den hvide røg er damp" (skrevet i [straom-lys-ild-venus.md](../erfaringer/fakta-faelder/straom-lys-ild-venus.md)).

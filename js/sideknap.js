@@ -7,6 +7,7 @@
 // - tid(tilstand, tekst): tidsknappen ('spil', 'pause' eller 'hurtig')
 // - gå(mål, tekst): et fænomen på en skærm ('kosmos:hviddvaerg' eller 'solsystem:aarstider')
 // - skærm(adresse, tekst): en anden del af AtomLab (fx '#fusion')
+// - forløb(del, id, tekst): en tur i en anden del (fx 'lys', 'stregkode'), også når man har taget den før
 // Uden Three.js, så teksterne kan testes i Node.
 
 const navnet = (s) => s.replace(/"/g, '&quot;');
@@ -17,4 +18,5 @@ export const handling = (navn, tekst = navn) => `<button class="side-knap" data-
 export const tur = (tekst) => `<button class="side-knap" data-tur="1">${tekst}</button>`;
 export const tid = (tilstand, tekst) => `<button class="side-knap" data-tid="${tilstand}">${tekst}</button>`;
 export const gå = (mål, tekst) => `<button class="side-knap" data-gaa="${mål}">${tekst} ›</button>`;
+export const forløb = (del, id, tekst) => `<button class="side-knap" data-del="${del}" data-forloeb="${id}">${tekst} ›</button>`;
 export const skærm = (adresse, tekst) => `<a class="side-knap" href="${adresse}">${tekst} ›</a>`;
