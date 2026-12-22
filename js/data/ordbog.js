@@ -699,6 +699,12 @@ export const ORDBOG = [
     tekst: 'Solens yderste lag: tynd gas på over en million grader, som stråler langt ud i rummet. Den er så svag i forhold til Solen, at man kun kan se den med det blotte øje, når Månen dækker hele Solen.',
   },
   {
+    id: 'protuberans', ord: 'Protuberans',
+    former: ['protuberans', 'protuberansen', 'protuberanser', 'protuberanserne'],
+    // Kilder: snl.no "Protuberanser" (7.000-10.000 K) og scied.ucar.edu "Solar Prominences" (dage til måneder), 22. december 2026
+    tekst: 'En sky eller bue af glødende gas, som Solens magnetfelt holder oppe over overfladen. Den er op til ca. 10.000 grader, altså meget koldere end koronaen omkring den. Ved en total solformørkelse kan man se dem som små, røde flammer ved kanten.',
+  },
+  {
     id: 'optiskdybde', ord: 'Optisk dybde',
     former: ['optisk dybde', 'optiske dybde'],
     // e^-1 ≈ 37 %, e^-5 ≈ 0,7 % (lyset, der går lige igennem)

@@ -5,10 +5,11 @@
 // stjerne() i faelles.js bruges stadig af Kosmos, Solstorm og Stjerneovnen og er ikke rørt.
 
 import * as THREE from 'three';
-import { glød, skilt, KVALITET } from './faelles.js';
+import { skilt, KVALITET } from './faelles.js';
 import { lavJorden } from './jorden.js';
 import { kontakt, skærm, gå } from '../sideknap.js';
 import { LAV_KVALITET } from '../scene3d.js';
+import { lavKorona, lavBuer, BUE_SEKUNDER } from './korona.js';
 import { RAND_U, GRUPPER, ANTAL_PLETTER, drejFart, gruppeNu } from '../data/solen.js';
 
 const SOL_KM = 695700; // Solens radius (NSSDC)
@@ -61,18 +62,34 @@ const SOL_FRAGMENT = `
   }
   // Cellestøj: afstanden til det nærmeste og det næstnærmeste punkt og et tal for den nærmeste celle (dens lysstyrke).
   // Punkterne bevæger sig langsomt, så cellerne ændrer sig.
+  // Kun de 8 nærmeste celler (før 27, som hakkede på tabletten tæt på, 22. december 2026). Punkterne flytter sig højst
+  // UDSVING fra cellens midte, så alle andre er mindst 1 - UDSVING væk. Afstandene har det tal som loft, og derfor giver
+  // de 8 præcis det samme som 27 (regnet efter i Node: uden loftet er der revner i 3,6 % af punkterne).
+  #ifdef GAMLE_KORN
+    #define UDSVING 0.38
+    #define FRA -1
+    #define LOFT 8.0
+    #define RYK 0.0
+    #define RENDE 0.45
+  #else
+    #define UDSVING 0.24
+    #define FRA 0
+    #define LOFT 0.5776 // (1 - UDSVING) i anden
+    #define RYK 0.5
+    #define RENDE 0.47
+  #endif
   vec3 celle(vec3 p, float t) {
-    vec3 i = floor(p);
-    vec3 f = fract(p);
-    float d1 = 8.0;
-    float d2 = 8.0;
+    vec3 i = floor(p - RYK);
+    vec3 f = p - i;
+    float d1 = LOFT;
+    float d2 = LOFT;
     float id = 0.0;
-    for (int z = -1; z <= 1; z++)
-    for (int y = -1; y <= 1; y++)
-    for (int x = -1; x <= 1; x++) {
+    for (int z = FRA; z <= 1; z++)
+    for (int y = FRA; y <= 1; y++)
+    for (int x = FRA; x <= 1; x++) {
       vec3 g = vec3(float(x), float(y), float(z));
       vec3 h = hash3(i + g);
-      vec3 r = g + 0.5 + 0.38 * sin(t * (0.6 + 0.5 * h) + 6.2831 * h) - f;
+      vec3 r = g + 0.5 + UDSVING * sin(t * (0.6 + 0.5 * h) + 6.2831 * h) - f;
       float d = dot(r, r);
       if (d < d1) { d2 = d1; d1 = d; id = h.z; } else if (d < d2) { d2 = d; }
     }
@@ -93,7 +110,7 @@ const SOL_FRAGMENT = `
     if (px > 3.0) {
       vec3 q = p + (stoej(p * 0.6) - 0.5) * 0.9; // bøjer renderne, så cellerne ikke bliver kantede
       vec3 F = celle(q, tid * 0.25);
-      render = smoothstep(0.0, 0.45, F.y - F.x);
+      render = smoothstep(0.0, RENDE, F.y - F.x);
       float midte = 1.0 - F.x * F.x * 0.6;
       gran = mix(0.88, mix(0.66, 0.88 + 0.16 * F.z, render) * midte, clamp((px - 3.0) / 5.0, 0.0, 1.0));
     }
@@ -138,7 +155,8 @@ const SOL_FRAGMENT = `
     gl_FragColor = vec4(c, 1.0);
   }`;
 
-// Solens kugle og en svag glorie. Giver gruppen, kuglen og en funktion, der flytter pletterne til tiden t.
+// Solens kugle, koronaen og buerne (js/kosmos/korona.js, ingen buer på touch). Giver gruppen, kuglen og funktioner, der
+// flytter pletterne og strålerne til tiden t og buerne dt frem.
 function lavSolen() {
   const pletter = Array.from({ length: ANTAL_PLETTER }, () => new THREE.Vector4());
   // Hver plets faste bredde og drejefart, så der intet regnes om hvert billede
@@ -157,14 +175,18 @@ function lavSolen() {
     fragmentShader: SOL_FRAGMENT,
   });
   const kugle = new THREE.Mesh(new THREE.SphereGeometry(SOL_R, 64 * KVALITET + 32, 48 * KVALITET + 16), materiale);
-  const glorie = glød(new THREE.Color(1.4, 0.8, 0.3), SOL_R * 2.5, 0.6);
+  const korona = lavKorona(SOL_R);
+  const buer = LAV_KVALITET ? null : lavBuer(kugle, SOL_R);
+  kugle.add(korona.net);
+  if (buer) kugle.add(buer.gruppe);
   const gruppe = new THREE.Group();
-  gruppe.add(kugle, glorie);
+  gruppe.add(kugle);
 
   const nu = GRUPPER.map(() => null);
   const sætTid = (t) => {
     materiale.uniforms.tid.value = t;
     kugle.rotation.y = t * DREJ;
+    korona.sætTid(t);
     const drejet = (t * DREJ) / GRAD; // hvor langt ækvator er drejet (grader)
     GRUPPER.forEach((g, i) => { nu[i] = gruppeNu(g, t); });
     liste.forEach((pl, i) => {
@@ -178,7 +200,7 @@ function lavSolen() {
   };
   sætTid(0);
   const synlige = () => liste.filter((_, i) => pletter[i].w > 0).map((pl) => ({ bredde: pl.bredde, fart: pl.fart }));
-  return { gruppe, kugle, materiale, sætTid, synlige };
+  return { gruppe, kugle, materiale, sætTid, synlige, korona, buer };
 }
 
 export default {
@@ -211,6 +233,11 @@ export default {
         tekst: '<p>Overfladen er ca. 5.500 °C. Varm gas stiger op, bliver afkølet og synker ned igen, ligesom suppe, der simrer i en gryde. Lyset fra overfladen er lidt over 8 minutter om at nå Jorden.</p>',
       },
       {
+        // På touch er buerne ikke tegnet, så det siger teksten
+        titel: 'Hvad er det, der lyser om Solen?',
+        tekst: `<p>Strålerne er koronaen, Solens yderste lag af meget tynd gas. Den er over en million grader, altså meget varmere end overfladen, og forskerne er stadig ikke enige om hvorfor. Ved kanten står der også buer af glødende gas, som holdes oppe af Solens magnetfelt${LAV_KVALITET ? ' (de er kun tegnet på en computer)' : ''}. De hedder protuberanser, og de store er mange gange bredere end Jorden.</p>`,
+      },
+      {
         titel: 'Drejer Solen?',
         tekst: '<p>Ja, men den er ikke fast, så ækvator drejer hurtigere (en omgang på ca. 25 døgn) end polerne (ca. 36 døgn). Det kan ses på solpletterne: Pletter tæt på ækvator kommer hurtigst rundt.</p>',
       },
@@ -221,12 +248,24 @@ export default {
       <p><b>Lyset:</b> Solen er i snit 149,6 mio. km fra Jorden, og lyset kører ca. 300.000 km i sekundet. Det giver 499 sekunder, altså 8 minutter og 19 sekunder.</p>
       <p><b>Solpletterne</b> er mørke, fordi de er køligere: Kernen er ca. 2.000 °C koldere end resten af overfladen. Stærke magnetfelter bremser den varme gas, der ellers stiger op nedefra. Pletterne kommer ca. 5-35° nord og syd for ækvator, i starten af en cyklus langt fra ækvator og til sidst tæt på. De lyse pletter omkring dem nær kanten hedder fakler.</p>
       <p><b>Den mørke rand:</b> Ved kanten ser man skråt ind i Solen og når kun de øverste lag, som er køligere. Derfor er kanten kun ca. 30-40 % så lys som midten og mere orange. I tegningen er randen gjort lidt kraftigere, så den kan ses på skærmen.</p>`,
-    ærligt: '<p>Overfladen er tegnet af programmet. I virkeligheden er der ca. 4 millioner "bobler" (granuler) på én gang, hver ca. 1.500 km bred. Her er de tegnet ca. 7-10 gange for brede, og de ændrer sig langt langsommere: En rigtig granule lever kun ca. 10-20 minutter. Solpletterne er pynt og står ikke, hvor de er på Solen i dag. Hvor mange der er, skifter med Solens 11-årige cyklus: Ved minimum kan der gå uger uden en eneste plet, og ved maksimum ses mange grupper på én gang. Solen var ved maksimum omkring 2024-2025, så nu bliver der langsomt færre. Gløden om Solen er pynt. Med "Jorden ved siden af" står Jorden i den rigtige størrelse, men alt for tæt på. I virkeligheden er Jorden ca. 107 gange Solens bredde væk.</p>',
+    ærligt: `<p>Overfladen er tegnet af programmet. I virkeligheden er der ca. 4 millioner "bobler" (granuler) på én gang, hver ca. 1.500 km bred. Her er de tegnet ca. 7-10 gange for brede, og de ændrer sig langt langsommere: En rigtig granule lever kun ca. 10-20 minutter. Solpletterne er pynt og står ikke, hvor de er på Solen i dag. Hvor mange der er, skifter med Solens 11-årige cyklus: Ved minimum kan der gå uger uden en eneste plet, og ved maksimum ses mange grupper på én gang. Solen var ved maksimum omkring 2024-2025, så nu bliver der langsomt færre. Koronaen er i virkeligheden ca. en million gange svagere end Solens skive. Med det blotte øje kan man kun se den, når Månen dækker hele Solen (se ${gå('solsystem:formoerkelser', 'Formørkelser')}). Her er den tegnet meget kraftigere, og strålerne sidder ikke, hvor de er på Solen i dag.${LAV_KVALITET ? '' : ' Buerne er også tegnet. De er lige så store som nogle af de største, og de rejser sig og falder på ca. ${BUE_SEKUNDER} sekunder. Rigtige buer holder tit i dage eller måneder.'} Med "Jorden ved siden af" står Jorden i den rigtige størrelse, men alt for tæt på. I virkeligheden er Jorden ca. 107 gange Solens bredde væk.</p>`,
   },
 
-  lav(gruppe, { opdaterKnapper, kamera }) {
+  lav(gruppe, { opdaterKnapper, kamera, verden }) {
     const sol = lavSolen();
     gruppe.add(sol.gruppe);
+    // Med ?maal: kontakter i måleren, så prisen kan måles med og uden
+    const gamleKorn = (til) => {
+      const { defines } = sol.materiale;
+      if (til) defines.GAMLE_KORN = '';
+      else delete defines.GAMLE_KORN;
+      sol.materiale.needsUpdate = true;
+    };
+    globalThis.atomlabMålerKontakter?.('Solen', [
+      { navn: 'Koronaen', til: true, skift: (til) => { sol.korona.net.visible = til; } },
+      ...(sol.buer ? [{ navn: 'Buerne', til: true, skift: (til) => { sol.buer.gruppe.visible = til; } }] : []),
+      { navn: 'De gamle korn (27 naboer)', til: false, skift: gamleKorn },
+    ]);
 
     // Jorden i den rigtige størrelse ved siden af (vises med knappen)
     const jorden = lavJorden(JORD_R);
@@ -244,6 +283,8 @@ export default {
         tekst: 'Jorden ved siden af', til: false,
         skift: (til) => {
           med.visible = til;
+          sol.korona.styrke(til ? 0.55 : 1); // så den lille Jord kan ses
+          sol.buer?.holdFri(til ? JORD_PLADS : null);
           kamera(til
             ? { retning: [0.1, 0.12, 1], radius: SOL_R * 1.45, mål: [SOL_R * 0.3, 0, 0], drej: false, flyv: false }
             : { retning: [0.15, 0.25, 1], radius: SOL_R, drej: true, flyv: false });
@@ -258,12 +299,15 @@ export default {
       opdater(dt) {
         tid += dt;
         sol.sætTid(tid);
+        sol.buer?.opdater(dt, tid, verden.kamera);
         jorden.omdrejning.rotation.y = tid * 0.2;
       },
+      stop() { globalThis.atomlabMålerKontakter?.('', null); },
       // Kun til tests: Solens og Jordens radius i animationen, om Jorden vises, Solens shader og de synlige pletter
       test: {
         radier: () => ({ sol: SOL_R, jorden: JORD_R }), jordenVist: () => med.visible,
         shader: () => sol.materiale.name, pletter: sol.synlige,
+        korona: sol.korona.tilstand, buer: () => sol.buer?.tilstand() ?? null, buested: () => sol.buer?.sted() ?? null,
       },
     };
   },

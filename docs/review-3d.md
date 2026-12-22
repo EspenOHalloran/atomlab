@@ -52,6 +52,8 @@ Tabletkvaliteten holder godt: Saturn og det sorte hul ser næsten ud som på pc.
 - **Størrelse:** (a) lille, (b) mellem. `js/scene3d.js`, `js/menubaggrund.js`, `billeder/`. Fælles fil, så hele testsamlingen.
 
 ### Nr. 2: Solen skal brænde
+**Lavet 22. december 2026** (status prøve, [koden](kode/solen.md)). Før og efter: ![Før og efter](review-3d/2-solen-lavet.jpg)
+
 ![Før og efter: Solen med korona](review-3d/2-solen.jpg)
 
 - **Mangler:** Solen er det voldsomste, vi har, men den ligner en beige kiks på sort. Overfladen er god tæt på, men intet sker ved kanten.

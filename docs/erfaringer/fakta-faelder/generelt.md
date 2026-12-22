@@ -39,6 +39,7 @@
 - "Månen i Jordens kerneskygge = total måneformørkelse." Kun når *hele* Månen er inde i kerneskyggen.
 - "Den yderste skal har højst 8 elektroner." Næsten altid, men palladium har skallerne 2, 8, 18, 18. Og grænsen skyldes rækkefølgen af energierne (den næste skal begynder at fylde), ikke Pauli-princippet.
 - "Solens overflade koger." Det er også konvektion: Varm gas stiger op og kold synker ned (Solen i M4b). Skriv "bobler" eller "simrer".
+- "Protuberanser er flammer eller ild på Solen" (22. december 2026). De er gas, som magnetfeltet holder oppe, og de er meget koldere end koronaen omkring dem. Og bland ikke °F og °C i koronaens temperatur: NASA skriver både 2 mio. °F (ca. 1,1 mio. °C) og op til 2 mio. °C. "Over en million grader" passer med begge.
 - "Lyset er 8 minutter og 20 sekunder om at nå Jorden." Det er 499 sekunder, altså 8 min 19 s. Regn afrundinger efter, før de står med sekunder.
 - "Olympus Mons' sider skråner ca. 5°." Wikipedia skriver 5 % (ca. 3°). Procent og grader er ikke det samme. Skriv "nogle få grader".
 - Koordinater fra Wikipedia kan være ældre end USGS' navneliste (Olympus Mons: 18,65° N, 226,2° Ø mod 18,40° N, 226,00° Ø). Brug navnelisten (planetarynames.wr.usgs.gov).
