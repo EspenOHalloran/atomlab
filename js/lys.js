@@ -402,11 +402,12 @@ function visSolkant(til) {
 function tegnSol() {
   const { valgt } = sol;
   const helium = trin === 'solkant' && ['så', 'slut'].includes(forløbFase());
-  const navne = sol.lagt.has('hydrogen') ? STREGKODER.hydrogen.linjer.map(([nm]) => `<em style="left:${(påSkala(nm) * 100).toFixed(2)}%">H</em>`).join('') : '';
+  const navne = sol.lagt.has('hydrogen') ? STREGKODER.hydrogen.linjer.map(([nm]) => `<em${nm < 420 ? ' class="før"' : ''} style="left:${(påSkala(nm) * 100).toFixed(2)}%">H</em>`).join('') : '';
   $('lysSolStreger').innerHTML = SOLKANT.map(([nm]) => stregHtml(nm)).join('') + navne
     + `<em class="gul" style="left:${(påSkala(HELIUM_GUL) * 100).toFixed(2)}%">${helium ? 'Helium' : '?'}</em>`;
   $('lysSolLæg').innerHTML = valgt ? STREGKODER[valgt].linjer.map(([nm]) => stregHtml(nm)).join('') : 'Læg en stregkode her';
   $('lysSolSvar').textContent = valgt ? SOLSVAR[valgt] : '';
+  $('lysSol').classList.toggle('svaret', Boolean(valgt)); // (på små skærme får svaret hele linjen, style.css)
   $('lysSolKort').innerHTML = SOLKODER.map((id) => `<button class="lys-sol-kode${id === valgt ? ' valgt' : ''}" data-lys-kode="${id}">${STREGKODER[id].navn}<b>${STREGKODER[id].linjer.map(([nm]) => stregHtml(nm)).join('')}</b></button>`).join('');
   const lup = $('lysLup');
   lup.hidden = valgt !== 'natrium';

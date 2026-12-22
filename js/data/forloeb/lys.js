@@ -54,7 +54,7 @@ export const STREGKODE = {
       spørg: 'Solformørkelse i 1868: Månen dækker Solen, men røde flammer af gas lyser ved kanten. De giver fem streger. Hvilket grundstof laver den gule?',
       gæt: {
         valg: [
-          { tekst: 'Natrium', efter: 'Prøv det!', svar: 'Det troede astronomerne også først, men stregen ligger lige ved siden af.' },
+          { tekst: 'Natrium', efter: 'Prøv det!', svar: 'Det troede flere astronomer også først, men stregen ligger lige ved siden af.' },
           { tekst: 'Hydrogen', efter: 'Prøv det!', svar: 'Hydrogen laver de fire andre streger, men ikke den gule.' },
           { tekst: 'Et grundstof, ingen kendte', efter: 'Prøv det!', svar: 'Rigtigt: Ingen havde set det grundstof på Jorden.' },
         ],
@@ -62,7 +62,7 @@ export const STREGKODE = {
       gør: 'Træk dine stregkoder op under Solens streger. Prøv hydrogen og natrium.',
       så: 'Hydrogen passer. Den gule streg passede ikke på noget grundstof, man kendte. Det nye grundstof fik navnet helium efter Solen.',
       mereSpørg: 'Hvorfor lige det navn?',
-      mere: 'Solen hedder helios på græsk. Astronomen Norman Lockyer så også den gule streg i 1868, helt uden en formørkelse, og foreslog, at den kom fra et nyt grundstof. Mange tvivlede, til helium blev fundet i et mineral på Jorden i 1895.',
+      mere: 'Solen hedder helios på græsk. Astronomen Norman Lockyer så også den gule streg i 1868, helt uden en formørkelse, og foreslog, at den kom fra et nyt grundstof. Flere kemikere tvivlede, til helium blev fundet i et mineral på Jorden i 1895.',
       ord: [],
     },
   ],

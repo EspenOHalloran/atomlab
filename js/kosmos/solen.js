@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { skilt, KVALITET } from './faelles.js';
 import { lavJorden } from './jorden.js';
-import { kontakt, skærm, gå } from '../sideknap.js';
+import { kontakt, skærm, gå, forløb } from '../sideknap.js';
 import { LAV_KVALITET } from '../scene3d.js';
 import { lavKorona, lavBuer, BUE_SEKUNDER } from './korona.js';
 import { RAND_U, GRUPPER, ANTAL_PLETTER, drejFart, gruppeNu } from '../data/solen.js';
@@ -242,7 +242,7 @@ export default {
         tekst: '<p>Ja, men den er ikke fast, så ækvator drejer hurtigere (en omgang på ca. 25 døgn) end polerne (ca. 36 døgn). Det kan ses på solpletterne: Pletter tæt på ækvator kommer hurtigst rundt.</p>',
       },
     ],
-    videre: [skærm('#fusion', 'Stjerneovnen'), gå('solsystem:solstorm', 'Solstorm'), gå('solsystem:solensfremtid', 'Solens fremtid')],
+    videre: [forløb('lys', 'stregkode', 'Hvordan ved vi, hvad Solen er lavet af?'), skærm('#fusion', 'Stjerneovnen'), gå('solsystem:solstorm', 'Solstorm'), gå('solsystem:solensfremtid', 'Solens fremtid')],
     nørd: `<p><b>Tallene</b> er fra NASA (NSSDC's faktaark om Solen): Radius 695.700 km, massen ca. 2 · 10³⁰ kg (et 2-tal med 30 nuller, 333.000 gange Jordens), overfladen 5.772 K (ca. 5.500 °C) og midten ca. 15,7 mio. K. Ca. 91 % af atomerne i overfladen er brint og ca. 9 % helium. Regnet efter vægt fylder helium mere, ca. en fjerdedel, for et heliumatom vejer ca. 4 gange så meget som et brintatom.</p>
       <p><b>Masse og energi:</b> Solen sender 3,8 · 10²⁶ watt ud som lys og varme. Med Einsteins E = mc² svarer det til ca. 4,3 mio. ton masse i sekundet. Det lyder af meget, men på 4,6 mia. år er det højst ca. 0,03 % af Solens masse (den unge Sol lyste lidt svagere).</p>
       <p><b>Lyset:</b> Solen er i snit 149,6 mio. km fra Jorden, og lyset kører ca. 300.000 km i sekundet. Det giver 499 sekunder, altså 8 minutter og 19 sekunder.</p>

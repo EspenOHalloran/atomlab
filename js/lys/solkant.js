@@ -99,8 +99,8 @@ export function lavSolkant() {
   }));
   flammer.frustumCulled = false;
   flammer.renderOrder = 2;
-  // Det sidste glimt af Solen ("diamantringen"): en lille, skarp kerne og et stort skær
-  const glimt = [[1.1, 4], [3, 0.5], [7, 0.13]].map(([str, styrke]) => {
+  // Det sidste glimt af Solen ("diamantringen"): en lille, skarp kerne og et stort, svagt skær, så Månen stadig er mørk
+  const glimt = [[0.95, 5], [2.4, 0.45], [6.5, 0.06]].map(([str, styrke]) => {
     const g = glød(new THREE.Color(1, 0.95, 0.86).multiplyScalar(styrke), str * SOL_R * 0.5, 0);
     g.material.depthTest = false;
     g.position.set(Math.cos(GLIMT_VED) * SOL_R, Math.sin(GLIMT_VED) * SOL_R, 0.2);
@@ -114,7 +114,8 @@ export function lavSolkant() {
   function tegn() {
     gruppe.visible = ur >= 0;
     himmelU.uBred.value = 0.4 + 90 * blød(0.2, 2.6, ur) ** 2;
-    korona.styrke(1.75 * blød(1.9, FÆRDIG, ur));
+    // Koronaen tæt på kanten er ringen om glimtet. Strålerne længere ude kommer først, når Solen er helt dækket
+    korona.styrke(0.5 * blød(0.7, 1.4, ur) + 1.25 * blød(1.9, FÆRDIG, ur));
     flammeU.uStyrke.value = 1.5 * blød(2.1, 3.3, ur);
     const g = blød(0.5, 1.3, ur) * (1 - blød(2.0, 3.1, ur));
     for (const x of glimt) x.material.opacity = g;

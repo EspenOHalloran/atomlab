@@ -5,7 +5,7 @@
 // Skyggerne regnes ud i js/data/skygge.js og i shaderne i js/kosmos/jorden.js.
 
 import * as THREE from 'three';
-import { sted, kontakt, gå } from '../sideknap.js';
+import { sted, kontakt, gå, forløb } from '../sideknap.js';
 import { stjerne, skilt } from './faelles.js';
 import { lavJorden, lavMånen, SKYGGE_GLSL } from './jorden.js';
 import { dækket, påHimlen } from '../data/skygge.js';
@@ -289,7 +289,7 @@ export default {
         tekst: '<p>Den 12. august 2026 var der total solformørkelse fra det nordligste Rusland over Grønland og Island til Spanien og et lille hjørne af Portugal. I Danmark dækkede Månen ca. 80-88 % af Solen, mens den stod lavt om aftenen. Den 28. august 2026 var der en delvis måneformørkelse. Den næste totale måneformørkelse, man kan se fra Danmark, er den 31. december 2028. En total solformørkelse i Danmark kommer først i 2142, og kun på det østlige Bornholm.</p>',
       },
     ],
-    videre: [sted('månen', 'Månen lige nu'), gå('solsystem:aarstider', 'Årstiderne')],
+    videre: [sted('månen', 'Månen lige nu'), gå('solsystem:aarstider', 'Årstiderne'), forløb('lys', 'stregkode', 'Hvordan ved vi, hvad Solen er lavet af?')],
     nørd: `
       <p><b>Total eller ring:</b> Månens afstand svinger mellem ca. 356.000 og 407.000 km. I gennemsnit er Månen en lille smule for lille til at dække Solen, så ringformørkelser er lidt mere almindelige end totale.</p>
       <p><b>Kerneskygge og halvskygge:</b> I Månens kerneskygge er hele Solen dækket, men kerneskyggen er højst et par hundrede kilometer bred på Jorden. I halvskyggen omkring, som er flere tusind kilometer bred, er Solen kun delvist dækket. En total solformørkelse varer højst ca. 7½ minut et sted.</p>

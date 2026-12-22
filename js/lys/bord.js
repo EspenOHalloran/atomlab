@@ -124,7 +124,7 @@ export function lavLysbord() {
   væg.rotation.y = Math.atan2(-TIL.x, -TIL.z); // fladen (+z) vender mod prismet
   gruppe.add(væg);
   // (set forfra peger væggens lokale +x mod højre, altså mod rødt)
-// To halvdele, der glider fra hinanden, når væggen åbner sig til Solens kant (trin 4, js/lys/solkant.js)
+  // To halvdele, der glider fra hinanden, når væggen åbner sig til Solens kant (trin 4, js/lys/solkant.js)
   const vægMat = mat(0x232632, 0.9);
   const halvdele = [-1, 1].map((s) => {
     const h = new THREE.Group();
