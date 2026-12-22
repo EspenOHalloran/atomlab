@@ -10,7 +10,8 @@
 |---|---|---|
 | **1. Bordet og turens trin 1-3** (✓ 22. december 2026) | Den nye del i Elektricitet, scenen (bordet, brænderen, skålene, lampen, røret, sprækken, prismet, viften og væggen), turen "Flammens stregkode" med tre trin og et lille laboratorium (lampen, flammen med tre salte og røret med hydrogen) | `js/lys.js`, `js/lys/`, `js/data/lys.js`, `js/data/forloeb/lys.js`, `#lys` i `index.html` og `style.css`, `tests/lys.mjs` |
 | **2. Solens kant** (✓ 22. december 2026) | Trin 4 (solformørkelsen 1868, stregkoderne lægges oven på Solens linjer, luppen ved den gule linje, helium) og ny opsamling, så turen får hele kernesætningen. Links fra Solen, Formørkelser og Det periodiske system (helium) | det samme og `js/lys/solkant.js` |
-| **3. Laboratoriet** | Helium og neon i røret, fyrværkeriets salte med brede bånd, "Sammenlign", de mørke linjer (natriumflammen foran lampen, Solens lys) og de tre udfordringer | `js/lys.js`, `js/lys/`, `js/data/lys.js` |
+| **3a. Laboratoriet** (✓ 22. december 2026) | Helium og neon i røret, fyrværkeriets salte med brede bånd, "Sammenlign" og raketten | det samme, `js/lys/striber.js` og `js/lys/fyrvaerkeri.js` |
+| **3b. De mørke linjer** | De mørke linjer (natriumflammen foran lampen, Solens lys) og de tre udfordringer | `js/lys.js`, `js/lys/`, `js/data/lys.js` |
 | **4. "Elektronens trin" og eftersyn** | "Hvorfor?"-kortet med trappen (`js/kvante/trappe.js`, kun hydrogen), resten af links begge veje, "For nørder", ydelse og wow-runde (Opus xhigh i stedet for Fable) | det samme, `js/data/hvorfor.js` |
 
 Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i sit eget spor.
@@ -26,12 +27,16 @@ Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i si
 8. **PR 2: Ingen ny vej ud fra turen.** Slutkortet har fire knapper (tre veje og "Næste tur"). "Se Solen lave helium" (Stjerneovnen) kan bytte plads med en af dem i PR 4.
 9. **PR 2: Solens fem streger er hydrogens fire og den gule.** Astronomerne i 1868 så forskellige antal, og det står i "Ærligt talt".
 
-## Prompt til PR 3
-> Spor Lys og farver, PR 3 "Laboratoriet". Navngiv chatten "Lys og farver · PR 3: Laboratoriet". Læs: docs/lige-nu/lys.md, docs/plan-lys.md, docs/kode/lys.md, docs/drejebog-lys.md afsnit 5 og 8, docs/fakta-strom-og-lys.md afsnit 7 (grep efter helium, neon, strontium, barium, kobber og Fraunhofer), fælderne i docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md (de første 12 linjer), docs/retning.md og docs/stilguide.md. Opus, xhigh. Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs. Turen (js/data/forloeb/lys.js) ændres ikke.
+10. **PR 3a: Stofferne er foldet ind i "Alle salte og gasser"** i venstre panel, og de vælges ellers i scenen. Så er der fire valg og en fold (og plads til Solen i PR 3b).
+11. **PR 3a: Tavlen viser de fire seneste stregkoder.** Resten findes med ‹ og › i "Sammenlign". Den øverste er altid det, der lyser nu, og det forrige rykker selv ned.
+12. **PR 3a: En raket i flammens farve** springer over bordet, første gang man finder et af fyrværkeriets salte (wow-øjeblikket i laboratoriet).
+13. **PR 3a: Lampen kan også sammenlignes,** så man ser alle farver over et grundstofs få.
+
+## Prompt til PR 3b
+> Spor Lys og farver, PR 3b "De mørke linjer og udfordringerne". Navngiv chatten "Lys og farver · PR 3b: De mørke linjer". Læs: docs/lige-nu/lys.md, docs/plan-lys.md, docs/kode/lys.md, docs/drejebog-lys.md afsnit 5 og 8, docs/fakta-strom-og-lys.md afsnit 7 (Wollaston, Fraunhofer, Kirchhoff og natriums D-linjer) og fælderne i docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md (de første 13 linjer), docs/retning.md og docs/stilguide.md (kun "Skærmen", A og B16). Opus, xhigh. Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs. Turen (js/data/forloeb/lys.js) ændres ikke.
 > Byg i denne rækkefølge, og push ved hver delopgave:
-> 1. **Rørene:** helium og neon ud over hydrogen, med linjerne fra NIST. Kun de stærkeste, og sig det i "Ærligt talt".
-> 2. **Fyrværkeriets salte:** strontium, barium og kobber. De giver brede bånd fra molekyler og ikke kun smalle streger. Spørgsmålet "Hvorfor er fyrværkeriets streger brede?".
-> 3. **"Sammenlign":** to stregkoder over hinanden på samme skala. Genbrug stribe-klodsen fra trin 4 (`stregHtml()` og `.lys-sol-felt`), så den bliver én klods.
-> 4. **De mørke linjer:** natriumflammen foran lampen (den gule streg bliver mørk) og Solens lys som kilde med natriums og hydrogens mørke linjer. Helium tegnes **ikke** som mørk linje i sollyset.
-> 5. **De tre udfordringer** (drejebogens afsnit 5).
-> Budgettet for lag 1 gælder: Venstre panel har højst fem valg, og højre panel højst fire spørgsmål, så sig, hvad der flytter ned. Er det for meget til én session, så del efter punkt 3, push, og skriv prompten til resten her. Faktatjek før teksterne skrives færdige, wow-runde med billeder før og efter, `--ændret`, dokumenterne, prøven i docs/ikke-afproevet.md, PR og merge.
+> 1. **Den mørke streg:** Natriumflammen mellem lampen og sprækken, og den gule streg bliver mørk i regnbuen. Lampen skal stå længere tilbage på strålens linje (x < -4,2), så der er plads til begge. I `spektrum()` i js/lys/bord.js ganges regnbuen ned ved de mørke linjer (en ny uniform), og viften og støvet får en lille mørk sprække samme sted. Stregkoden (`kodeHtml`) skal kunne tegne mørke streger på et fuldt spektrum.
+> 2. **Solen som kilde** (den femte og sidste i venstre panel): Solens lys med natriums (589,0 og 589,6) og hydrogens fire mørke linjer. Helium tegnes **ikke** som mørk linje i sollyset. "Sammenlign" med natrium og hydrogen viser, at de passer: Ret `sammenlign()`, så den siger det.
+> 3. **Spørgsmålet "Hvorfor er der mørke linjer i sollyset?"** (det fjerde og sidste i højre panel).
+> 4. **De tre udfordringer** (drejebogens afsnit 5): det blandede salt (natrium skjuler lithium), den lilla flamme (kalium, rubidium eller cæsium, linjerne står i afsnit 8) og natrium i sollysets mørke linjer. En øvelse slutter med "✓" midt i scenen (B16). Venstre panel er fyldt, så de skal bo i en fold eller i scenen.
+> Faktatjek før teksterne skrives færdige, wow-runde med billeder før og efter (`node tests/vaerktoejer/lys.mjs`, start selv en server på port 8765), `--ændret`, dokumenterne, prøven i docs/ikke-afproevet.md, PR og merge. Skriv prompten til PR 4 her.
