@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Reaktorens pladstjek).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (review af 3D).*
 
-**Senest lavet (22. december 2026): Reaktorens ustabile pladstjek** (startet af orkestratoren, køen nr. 5). Testen `reaktor` målte forkert, når uran-235 fangede neutronen, så der måtte skydes igen (1 ud af 7 gange), for imens drejede kameraet. Layoutet var i orden på telefon, tablet og pc, og ingenting er ændret for den, der bruger programmet. Rettet i testen og i testadgangen i `js/reaktor.js` ([erfaringen](../erfaringer/tests-under-belastning.md)). **Set, ikke rettet:** kameraets sving følger med over i kædereaktionen ([åbne punkter](aabne-punkter.md)).
+**Senest lavet (22. december 2026): Review af 3D** (startet af orkestratoren, [prompten](../prompt-3d-review.md)). Kun et dokument, intet i programmet er ændret: [review-3d.md](../review-3d.md). Kloderne er stærke. Himlen, Solen, Stjerneovnen og kvantebænken halter. Syv forslag, fem af dem med billeder før og efter, prøvet i den åbne side (ikke gemt som kode). **Venter på jeres valg** (tabellen i afsnit 7). Anbefalet først: de blå pletter på himlen væk og ankomst til Jorden fra natsiden. Priserne er skøn, til I har målt.
 
 **Også lavet (21. december 2026): Advarslen om tokens.** Et hook siger til én gang ved 200.000, 250.000 og 350.000 tokens, hvad orkestratoren og arbejdssessioner skal gøre ([prompten](../prompt-token-advarsel.md), [målt og prøvet](../erfaringer/netsider-og-arbejdsgang.md)).
 
@@ -12,7 +12,7 @@
 
 **Næste fra Måner L5 (17. december 2026, ét punkt, valgt af orkestratoren, kan ændres af jer):** Fælles for Solsystemet og Kosmos, så ikke rettet kun i månerne: toplinjens knapper (28-32 px) og tidsknappen (30×28) på telefonen bryder A4 (44 px), begge paneler på tablet på langs giver en scene på ca. 436 px (B19 gælder kun telefonen, `FOLD_LAVT`), og emoji i bjælken (🧍, 🧩, 🌑 …) bryder A7. `tests/vaerktoejer/maane-eftersyn.mjs` finder de små knapper.
 
-**Derefter i grafik:** G3 del 2 (Stjerneovnen, Jorden eller Kosmos), hver med sit eget go. Prompten til Stjerneovnen står øverst i [historikken](../arkiv/historik/smaating.md).
+**Derefter i grafik:** G3 del 2 (Stjerneovnen, Jorden eller Kosmos), hver med sit eget go. Reviewet anbefaler Stjerneovnen ([forslag 3](../review-3d.md)). Prompten til Stjerneovnen står øverst i [historikken](../arkiv/historik/smaating.md).
 
 ## Næste i Gåderne
 Alle fem kort fra G4 og Planet 9 har deres scene (G4c Sort hul 20. november 2026, jeres go efter målingen med 74 billeder/s). Næste: jeres prøve af Sort hul på tabletten med lyd og `?maal#gaader` (se Ikke afprøvet). Så gåde 6, mørk energi eller "før Big Bang" efter køreplanen, hver med sit eget go. Gåderne skarpere (18. november 2026) står nu i historikken. **Målt med `?maal#gaader` i testbrowseren (20. november 2026, uden grafikkort, kun til sammenligning, pc 1280×800):** Sort hul trin 1 1,8 billeder/s (efter gættet 2,0), dykket 2,3, horisonten 2,0 og LISA 3,3, mod Planet 9 ca. 3 og skinnen 3,4. Det er linsen, der koster (som 18. november). Linsens shader blev lavet igen (127 ms), da testen gik direkte ind i kortet og ud til skinnen. Går man ind fra skinnen, deler lampen og scenen den. De rigtige tal skal måles på tabletten (Ikke afprøvet).
