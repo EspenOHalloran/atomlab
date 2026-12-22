@@ -5,9 +5,11 @@
 //       node tests/koer-alle.mjs pause guide (kun de nævnte)
 //       node tests/koer-alle.mjs --ændret    (røgtesten og de tests, de ændrede filer kan påvirke, se vælgÆndrede)
 //       node tests/koer-alle.mjs --ændret --vis [filer]  (vis kun, hvilke tests der ville blive valgt, evt. for de nævnte filer)
+//       node tests/koer-alle.mjs --gem-tider (gemmer tiden pr. test i tests/tider.json. Kun dette flag skriver i filen)
+// De længste tests startes først efter tiderne i tests/tider.json, så der ikke står én lang test tilbage til sidst.
 // Kører der ikke allerede en server på ADRESSE, startes en med Python i projektmappen.
 import { spawn, spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ADRESSE = process.env.ADRESSE ?? 'http://localhost:8765'; // samme standard som i hjaelp.mjs
@@ -274,13 +276,22 @@ function kørTest(navn) {
   });
 }
 
+// Målte tider pr. test i sekunder. Filen er kun til rækkefølgen, så den behøver ikke passe præcist, og den skrives kun med
+// --gem-tider (ellers ville hver kørsel ændre den og give merge-konflikter)
+const TIDSFIL = `${MAPPE}tider.json`;
+const tider = existsSync(TIDSFIL) ? JSON.parse(readFileSync(TIDSFIL, 'utf8')) : {};
+// Røgtesten først (den siger hurtigst, om noget er helt galt), så tests uden målt tid (de kan være lange), så de længste
+const vægt = (navn) => (navn === 'roeg' ? Infinity : tider[navn] ?? 1e6);
+
 const start = Date.now();
 const dumpede = [];
+const målte = {};
 const samtidig = Number(argumenter.find((a) => a.startsWith('--samtidig='))?.split('=')[1] ?? 2);
-const kø = [...valgte];
+const kø = [...valgte].sort((a, b) => (vægt(b) === vægt(a) ? 0 : vægt(b) - vægt(a)));
 async function arbejder() {
   while (kø.length) {
     const { navn, ok, linjer, sek } = await kørTest(kø.shift());
+    if (ok) målte[navn] = sek;
     const tal = [...linjer].reverse().find((l) => /\d+ OK, \d+ (FEJL|fejl)/.test(l))?.trim() ?? '';
     console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn.padEnd(15)} ${tal.padEnd(16)} ${sek} s`);
     if (!ok) {
@@ -305,5 +316,11 @@ if (samtidig > 1 && dumpede.length) {
 server?.kill();
 const minutter = ((Date.now() - start) / 60000).toFixed(1);
 console.log(dumpede.length ? `\n${dumpede.length} af ${valgte.length} fejlede: ${dumpede.join(', ')} (${minutter} min)` : `\nAlle ${valgte.length} bestod (${minutter} min)`);
+if (argumenter.includes('--gem-tider')) {
+  // De tests, der bestod i første forsøg, får den nye tid. De andre beholder den gamle, og tests, der ikke findes mere, ryger ud
+  const nye = Object.fromEntries(Object.entries({ ...tider, ...målte }).filter(([t]) => ALLE.includes(t)).sort(([a], [b]) => (a < b ? -1 : 1)));
+  writeFileSync(TIDSFIL, `${JSON.stringify(nye, null, 1)}\n`);
+  console.log(`Tiderne er gemt i tests/tider.json (${Object.keys(målte).length} målt, ${samtidig} ad gangen).`);
+}
 if (alene.length) console.log(`OBS: ${alene.join(', ')} fejlede sammen med en anden test, men bestod alene. Undersøg det, før det kaldes ustabilt.`);
 process.exit(dumpede.length ? 1 : 0);
