@@ -7,7 +7,7 @@
 - **Kører (22. december kl. 19.25, tre af tre pladser):**
   - Forløb · Kosmos' forside: session_01VDmQuAgB6h7RkBneKJzKoP, `claude/kosmos-forside`, prøve nr. 24.
   - Lys og farver · Plan og PR 1: session_01VDmQu8QB84U1pjmjGna7gt, `claude/lys-1`, prøve nr. 25.
-  - Gåderne · Gåde 6: session_01VDmQu7pijJn86Dc9EtXjip, `claude/gaade-6`, prøve nr. 26.
+  - Gåderne · Gåde 6, byg (faktagrundlaget og drejebogen er skrevet): session_01VDmQu98YKT2RL7ZL89gNrF, `claude/gaade-6`, prøve nr. 26.
 - **Merget senest:** Værkstedet (#797) og kvantebænken (#798). Prøven med GitHub Actions er stoppet af jer.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
 - **Merget 22. december:** Vesta (#743), sikkerhedstjekkene (#745), Europas skygger (#746, godkendt af jer samme dag), Galileis oversættelse (#748), Ceres (#749, A3 er færdig), Reaktorens pladstjek (#750) og eftersynet af turene, panelerne og UX/UI (#752), reviewet af 3D (#754) og den korte prøveliste (#755).
