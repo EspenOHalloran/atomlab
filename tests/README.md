@@ -10,7 +10,7 @@ node tests/koer-alle.mjs              # alle, tre ad gangen (ca. 30 minutter for
 node tests/koer-alle.mjs --samtidig=1  # alle, én ad gangen
 node tests/koer-alle.mjs --gem-tider   # alle, og gem tiden pr. test i tests/tider.json
 node tests/koer-alle.mjs pause guide  # kun de nævnte
-node tests/koer-alle.mjs --del=1/4 --vis  # vis de fire dele, som GitHub kører (se nedenfor)
+node tests/koer-alle.mjs --del=1/6 --vis  # vis de seks dele, som GitHub kører (se nedenfor)
 node tests/koer-alle.mjs --ændret     # røgtesten og de tests, de ændrede filer kan påvirke
 node tests/roeg.mjs                   # kun røgtesten (ca. 20 sekunder)
 node tests/koer-alle.mjs --ændret --vis js/atom.js  # vis kun, hvilke tests en ændring ville køre
@@ -26,7 +26,7 @@ node tests/guide.mjs pc               # én test (nogle kan nøjes med "pc" elle
 Hver test skriver `OK` eller `FEJL` for hvert tjek og til sidst "x OK, y fejl". Konsolfejl i browseren tæller også som fejl. Skærmbilleder havner i `tests/billeder/`, som ikke gemmes i git.
 
 ## Testene på GitHub
-Hele samlingen kører på GitHubs maskiner efter hver merge af kode til `main` (`.github/workflows/tests.yml`, en prøve fra 22. december 2026). Er kun dokumenter ændret (`docs/**` og `*.md`), kører den ikke. Den er delt i fire job, der kører samtidig: `koer-alle.mjs --del=1/4` til `4/4` deler testene lige efter tiderne i `tests/tider.json` (en ny test uden tid regnes for 60 s) og stopper med en fejl, hvis delene ikke giver hele `ALLE`, eller en testfil ikke står dér. Et nyt push med kode afbryder kørslen af det forrige. Den rører ikke udgivelsen på GitHub Pages.
+Hele samlingen kører på GitHubs maskiner efter hver merge af kode til `main` (`.github/workflows/tests.yml`, en prøve fra 22. december 2026). Er kun dokumenter ændret (`docs/**` og `*.md`), kører den ikke. Den er delt i seks job, der kører samtidig, med to tests ad gangen: `koer-alle.mjs --del=1/6` til `6/6` deler testene lige efter tiderne i `tests/tider.json` (en ny test uden tid regnes for 60 s) og stopper med en fejl, hvis delene ikke giver hele `ALLE`, eller en testfil ikke står dér. Et nyt push med kode afbryder kørslen af det forrige. Den rører ikke udgivelsen på GitHub Pages.
 
 **Forskellen fra her:** Med `--streng` er jobbet rødt, også når en test kun fejlede første gang og bestod alene bagefter ("rød, bestod alene"). Så bliver en ustabil test set.
 
@@ -44,7 +44,7 @@ gh api $R/actions/jobs/<job-id>/logs | grep -E "FEJL|OBS|bestod|fejlede"        
 1. Læs, hvilken test og hvilket tjek det er, og kør testen alene her (`node tests/koer-alle.mjs <test>`) på den samme `main`.
 2. Er den også rød her, er det en rigtig fejl fra en af de seneste merges: Find den, og ret den i det spor, den hører til.
 3. Er den kun rød nogle gange, så find årsagen (tilfældighed, en fast ventetid, en grænse tæt på det målte), og ret testen eller koden. Slå den ikke fra, hæv ikke en grænse uden at spørge, og læg ikke gentagelser ind. Kan den ikke rettes med det samme, så skriv den i `docs/lige-nu/aabne-punkter.md`.
-4. Er alle fire røde før "Testene" (hentning af Playwright eller GitHub selv), er det ikke koden: Kør de røde job igen med `gh api -X POST $R/actions/runs/<id>/rerun-failed-jobs`.
+4. Er alle seks røde før "Testene" (hentning af Playwright eller GitHub selv), er det ikke koden: Kør de røde job igen med `gh api -X POST $R/actions/runs/<id>/rerun-failed-jobs`.
 
 Playwrights version står i workflowfilen og skal følge den, der er i udviklingsmiljøet.
 
