@@ -139,12 +139,18 @@
   - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
   - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
   - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
-- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Turen er nr. 30.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
   - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
+- **30. Newtons tur "Stenen og Månen", trin 1-2 (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Man kaster en sten fra et meget højt bjerg i en tegning fra 1728. De to sidste trin kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd".
+  - *Gør:* Lad ham selv kaste. Når turen er slut, så lad ham lege i laboratoriet uden at sige noget.
+  - *Se efter:* Trækker han stenen baglæns, uden at I viser det? Kommer der en lyd fra ham, når stenen kommer bagfra og farer forbi bjerget? Prøver han selv 9, 10 og 11 km i sekundet bagefter?
+  - *Spørg bagefter:* Hvorfor rammer stenen ikke Jorden, når den får 8 km i sekundet?
+  - *Godt nok:* Han kan svare med egne ord (den falder, men Jorden runder væk under den), og ringen er let at ramme med en finger på telefonen.
 - **32. Lys og farver, laboratoriet (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 25 og 28):** *Nye rør med helium og neon, fyrværkeriets salte og "Sammenlign".*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
   - *Gør:* Lad ham trække strontium, barium og kobber hen i flammen. Stil røret med neon frem, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå så "Sammenlign" til med helium og natrium.

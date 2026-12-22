@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Newton N1).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Newton N2).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (22. december 2026, aften): Newton N1, forsiden** ([koden](../kode/opdagelser-newton.md), Opus høj). Newtons bog "Stenen og Månen" står på hylden mellem Rømer og Ørsted med en gyldenbrun ryg og Knellers portræt fra 1689. Forsiden stiller spørgsmålet "Hvorfor falder Månen ikke ned?" og har en lille skraveret Jord med bjerget V, tre buer og Månen. "Begynd" kommer med turen i N2. **Rettet undervejs:** Drejebogen skrev, at Halley spurgte, hvilken kraft der styrer planeterne. Han spurgte, hvilken bane de får. **Hylden** er lagt om, så seks bøger og to grå rygge står på én række på pc og tablet på langs og på to rækker på telefonen. Status prøve (Ikke afprøvet nr. 29).
+**Senest lavet (22. december 2026, nat): Newton N2, turens trin 1-2** ([koden](../kode/opdagelser-newton.md), Opus høj). "Begynd" står nu på Newtons forside. Turen foregår i kobberstikket fra 1728, tegnet om af os: Man trækker en sten baglæns ved en lyseblå ring og kaster den fra bjerget (1-7 km i sekundet), og ved landingen står, hvor langt den nåede. Med 8 km i sekundet flyver den om bag Jorden og forbi bjerget igen. I laboratoriet kan man kaste med op til 11. **Afvigelser fra drejebogen:** Trin 1 er færdigt efter tre kast med *hver sin* fart (kastede man 7 først, kunne "længere hver gang" ikke nås), og trin 1 ser tæt på bjerget, så trin 2 zoomer ud. Status prøve (Ikke afprøvet nr. 30).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -15,11 +15,11 @@
    **Rumtid → Einsteins bog:** Orkestratoren sagde ja 22. november 2026: "Einsteins egen side fra 1915 ›" står i `videre` i `js/kosmos/rumtid.js` og åbner bogen ved "1915: Tyngden" (skrevet i [solsystemet.md](solsystemet.md)).
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
-5. **Newton** (bog nr. 10): N1 er lavet. **Næste er N2, turens trin 1-2**, i en ny session med [prompt-newton-2.md](../prompt-newton-2.md) (Opus, høj). Så N3-N5, én PR pr. session. **N2-N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
+5. **Newton** (bog nr. 10): N1 og N2 er lavet. **Næste er N3, turens trin 3-4** (ud til Månen og de to ure), i en ny session med [prompt-newton-3.md](../prompt-newton-3.md) (Opus, xhigh). Så N4 og N5, én PR pr. session. **N3-N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 6. **Derefter** venter Ørsted, Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
-**Newtons to gæt (kan vælges om, indtil N2 bygges):** I svarede 17. november: fire trin, to gæt og de to ure. Det gælder stadig, men gættenes tekst er ny, fordi jeres regel fra 22. december siger, at scenen skal vise svaret lige efter. Orkestratoren har valgt A (kan ændres af jer).
+**Newtons to gæt (kan stadig vælges om):** Gættet i trin 2 er bygget som A og står for sig (`GÆT_8` i `js/data/forloeb/newton.js`). I svarede 17. november: fire trin, to gæt og de to ure. Det gælder stadig, men gættenes tekst er ny, fordi jeres regel fra 22. december siger, at scenen skal vise svaret lige efter. Orkestratoren har valgt A (kan ændres af jer).
 - **A (valgt):** "Nu kaster du med 8 km i sekundet. Hvad sker der med stenen?" (trin 2) og "En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut?" (trin 4).
 - **B (de gamle):** "Hvorfor falder Månen ikke ned?" (i A er det bogens spørgsmål på forsiden) og "Hvor meget svagere er tyngden ved Månen?" (i A er det gådens del 1).
 

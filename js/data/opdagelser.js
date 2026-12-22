@@ -75,9 +75,12 @@ export const BØGER = [
     portræt: 'billeder/biblioteket/newton.webp',
     // En engelsk bog fra 1687 (docs/drejebog-newton.md afsnit 3): lyst, gulligt papir, sort blæk og en gyldenbrun ryg med
     // lys guld, så den ikke ligner Huygens' røde (den nærmeste), Tychos blå, Rømers grønne, Galileis violette eller
-    // Einsteins vinrøde. Ingen forløb og scene endnu (N1, som Galilei i G1): Turen kommer i N2
+    // Einsteins vinrøde
     stil: { papir: '#f2e8cb', papirMørk: '#ddcda2', blæk: '#17130e', ryg: '#6a4a1c', rygKant: '#e0c070', skrift: SKRIFT_1600 },
     tekster: () => import('./opdagelser/newton.js'),
+    // Turen (N2): forløbet i js/data/forloeb/newton.js og tegningerne i js/bog/newton.js (hentes, når bogen åbnes)
+    forløb: 'stenen-og-maanen',
+    scene: () => import('../bog/newton.js'),
   },
   { id: 'oersted', navn: 'H.C. Ørsted', kort: 'Ørsted', år: 1820, ejefald: 'H.C. Ørsteds', om: 'strøm og magneter', spørgsmål: 'Hvorfor drejede kompasnålen?' },
   { id: 'curie', navn: 'Marie Curie', kort: 'Curie', år: 1898, ejefald: 'Marie Curies', om: 'stoffer, der stråler',

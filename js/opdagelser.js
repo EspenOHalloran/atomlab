@@ -104,7 +104,9 @@ function startFortælling() {
     primær: primær ? Boolean(x.primær) : i === 0,
     gør: x.opslag ? () => visOpslag(x.opslag)
       : x.fænomen ? () => åbnFænomen(...x.fænomen)
-        : () => startFortælling(),
+        : x.her ? () => {} // man bliver i opslaget, som er laboratoriet, når turen er slut (Newton)
+          : () => startFortælling(),
+    her: Boolean(x.her),
   }));
   del.slut = () => {
     bog?.lås(false);
