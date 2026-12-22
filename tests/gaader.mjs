@@ -3,7 +3,7 @@
 // gåde ›" og ROLIG), et kort fra start til slut, ✓, "Se det selv", linket fra Sort hul og Ordbogen, og at telefonen
 // ikke får en vandret rullebjælke.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
-import { GÅDER, bygget, STREG_FORKLARING, påSkinnen, skalaOrd, førsteLinje, FØRSTE_GÅDE, bangTider, læsetid } from '../js/data/gaader.js';
+import { GÅDER, bygget, STREG_FORKLARING, påSkinnen, skalaOrd, førsteLinje, FØRSTE_GÅDE, bangTider, læsetid, MÅDER_LINJE, svarUdenGæt } from '../js/data/gaader.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { LINKS } from '../js/data/ordbogliste.js';
 import { FÆNOMEN_IDER } from '../js/data/faenomener.js';
@@ -31,9 +31,13 @@ for (const g of kort) {
   if (g.trin.length !== 3) fejlTekst.push(`${g.id}: ${g.trin.length} trin`);
   if (!/\b20\d\d\b/.test(g.dato ?? '')) fejlTekst.push(`${g.id}: ingen dato`);
   g.trin.forEach((t, i) => {
-    if (ord(t.spørg) > 15) fejlTekst.push(`${g.id} trin ${i + 1}: Spørg har ${ord(t.spørg)} ord`);
-    const v = t.gæt?.valg ?? [];
-    if (v.length < 2 || v.length > 3 || !v.every((x) => x.tekst && x.efter)) fejlTekst.push(`${g.id} trin ${i + 1}: gættet`);
+    // Færre gæt (22. december 2026): trin 1 fortæller, trin 2 er det eneste gæt, og trin 3 har måder, hvor ingen tager fejl
+    const fejler = (hvad) => fejlTekst.push(`${g.id} trin ${i + 1}: ${hvad}`);
+    if (i === 0 && (!t.fortæl || t.gæt || t.måder || t.spørg || ord(t.fortæl) > 25)) fejler('fortæller ikke');
+    if (i > 0 && (!t.spørg || ord(t.spørg) > 15)) fejler('Spørg mangler eller har over 15 ord');
+    if (i === 1 && (!t.spørg.startsWith('Målt eller gæt?') || t.gæt?.valg.map((x) => x.tekst).join() !== 'Målt,Gæt' || !t.gæt.valg.every((x) => x.efter)
+      || !t.gæt.valg[t.gæt.rigtigt]?.efter.startsWith('Rigtigt. ') || /Rigtigt|undefined/.test(svarUdenGæt(t.gæt)))) fejler('gættet');
+    if (i === 2 && (t.gæt || t.måder?.length !== 3 || !t.måder.every((x) => x.tekst && x.efter && !/^(Godt tænkt|Rigtigt|Nej|Forkert)/.test(x.efter)))) fejler('måderne');
     if (sætninger(t.så) > 2) fejlTekst.push(`${g.id} trin ${i + 1}: Så har ${sætninger(t.så)} sætninger`);
     if (/\bsnart\b|om få år/i.test(t.så)) fejlTekst.push(`${g.id} trin ${i + 1}: "snart" uden årstal`);
   });
@@ -44,7 +48,7 @@ for (const g of kort) {
   if (g.ord.length > 2 || !g.ord.every((o) => ORDBOG.some((x) => x.id === o))) fejlTekst.push(`${g.id}: fagordene ${g.ord.join()}`);
   for (const t of g.trin) if (t.hvorfor && !HVORFOR[t.hvorfor]) fejlTekst.push(`${g.id}: "Hvorfor?" ${t.hvorfor} findes ikke`);
 }
-tjek('hvert kort: tre trin, dato, Spørg højst 15 ord, 2-3 gæt med svar, Så højst to sætninger, "Se det selv" findes, højst to fagord fra Ordbogen', !fejlTekst.length, fejlTekst.join('; '));
+tjek('hvert kort: tre trin, dato, trin 1 fortæller, kun trin 2 er et gæt (Målt eller gæt?), trin 3 har tre måder uden rigtigt og forkert, Så højst to sætninger, "Se det selv" findes, højst to fagord fra Ordbogen', !fejlTekst.length, fejlTekst.join('; '));
 const gåLiv = 'data-gaa="gaader:liv"';
 tjek('"Se også": Jezero, Stå ved randen og Enceladus peger på gåden om liv, og Ribosomet i Liv på livets begyndelse',
   MARS.jezero.emner.some((e) => e.tekst.includes(gåLiv)) && MARS['stå-randen'].videre.some((v) => v.includes(gåLiv)) && MARS['stå-randen'].videre.length <= 3
@@ -147,7 +151,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
 {
   const g = GÅDER.find((x) => x.id === 'kvante');
   const prøv = g?.scene?.prøv ?? [];
-  const lag1 = g ? [g.linje, g.slut, g.ven, ...g.trin.flatMap((t) => [t.spørg, t.så, ...t.gæt.valg.flatMap((v) => [v.tekst, v.efter])])].join(' ') : '';
+  const lag1 = g ? [g.linje, g.slut, g.ven, ...g.trin.flatMap((t) => [t.fortæl, t.spørg, t.svar, t.så, ...(t.gæt?.valg ?? t.måder ?? []).flatMap((v) => [v.tekst, v.efter])])].join(' ') : '';
   tjek('Kvantefysik: kortet "Hvor stopper kvanteverdenen?" går til "Større …" på bænken, har én linje pr. trin, fortolkningerne kun i "For nørder" og rekorden fra januar 2026',
     g?.spørgsmål === 'Hvor stopper kvanteverdenen?' && g.seDet[0] === 'kvante:stor' && SKÆRME.some((d) => d.id === 'kvante')
     && prøv.length === g.trin.length && prøv.every((x) => ord(x) <= 28 && sætninger(x) === 1)
@@ -174,7 +178,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
   const alt = JSON.stringify(g);
   tjek('Planet 9: begge sider er med (Batygin og Brown 2016, skønnet fra 2025, hvor man har ledt, 2017 OF201, Rubin 2026), navnet forklares, og Pluto er en dværgplanet',
     ['Batygin', '2016', '290', '4-5', 'ledt', '2017 OF201', 'Rubin', '30. juni 2026', 'Planet X', 'OSSOS'].every((x) => alt.includes(x))
-    && /dværgplanet/.test(g.trin[0].gæt.valg[0].efter) && g.trin[0].gæt.rigtigt === 2 && g.trin[1].gæt.rigtigt === 1);
+    && /dværgplanet/.test(g.trin[0].svar) && g.trin[1].gæt.rigtigt === 1);
   tjek('Planet 9: linjerne før gættet siger ikke, at ingen har set planeten', ![sc.start, sc.samme].some((x) => /ingen|set den/i.test(x)));
   const seks = SMÅKLODER.filter((x) => x[7]);
   const v = (x) => periheliumRetning(x) * Math.PI / 180;
@@ -284,19 +288,39 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
 
   // Et kort fra start til slut: gæt, svar, Næste
   await T(() => atomlabTest.gaader.visGåde('sorthul'));
-  const før = await T(() => ({ spm: document.querySelector('.gaade-spørgsmål')?.textContent, gæt: document.querySelectorAll('#gaadeTrin .fl-gæt').length, næste: !!document.querySelector('#gaadeTrin .fl-næste'), nørd: !!document.querySelector('.gaade-lag details[data-lag="gaade-nørd"]'), om: document.querySelector('#gaadeTrin .gaade-om')?.textContent ?? '' }));
-  tjek('kortet åbner på trin 1 med to gæt, uden "Næste" før man har gættet, og med "Vil du vide mere?"', før.spm === 'Hvad er der inde i et sort hul?' && før.gæt === 2 && !før.næste && før.nørd, JSON.stringify(før));
+  const før = await T(() => ({ spm: document.querySelector('.gaade-spørgsmål')?.textContent, gæt: document.querySelectorAll('#gaadeTrin .fl-gæt').length, næste: document.querySelector('#gaadeTrin .fl-næste')?.textContent, nørd: !!document.querySelector('.gaade-lag details[data-lag="gaade-nørd"]'), om: document.querySelector('#gaadeTrin .gaade-om')?.textContent ?? '' }));
+  tjek('kortet åbner på trin 1, der fortæller (ingen gæt), med "Næste ›" fra start og "Vil du vide mere?"', før.spm === 'Hvad er der inde i et sort hul?' && før.gæt === 0 && før.næste === 'Næste ›' && før.nørd, JSON.stringify(før));
   // Indledningen (jeres pc-prøve 4. december 2026): Alle byggede kort siger først, hvad emnet er, og den står i trin 1, til man har gættet
   const udenOm = GÅDER.filter((g) => bygget(g) && !(g.om && g.om.length <= 240)).map((g) => g.id);
-  tjek('alle byggede gådekort har en indledning (om, højst 240 tegn), og den står i trin 1 før gættet', !udenOm.length && før.om === GÅDER[0].om, JSON.stringify({ udenOm, om: før.om }));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
-  tjek('indledningen går væk, når man har gættet', !(await T(() => document.querySelector('#gaadeTrin .gaade-om'))));
-  const svar = await T(() => ({ efter: document.querySelector('.gaade-efter')?.textContent, så: document.querySelector('#gaadeTrin .fl-så')?.textContent, låst: [...document.querySelectorAll('#gaadeTrin .fl-gæt')].every((k) => k.disabled) }));
-  tjek('et gæt viser sit svar og det, der er målt, og knapperne låses', svar.efter === GÅDER[0].trin[0].gæt.valg[1].efter && svar.så === GÅDER[0].trin[0].så && svar.låst, JSON.stringify(svar));
-  for (let i = 1; i < 3; i++) {
-    await page.click('#gaadeTrin .fl-næste');
-    await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
-  }
+  tjek('alle byggede gådekort har en indledning (om, højst 240 tegn), og den står i trin 1, før svaret vises', !udenOm.length && før.om === GÅDER[0].om, JSON.stringify({ udenOm, om: før.om }));
+  const trinNu = () => T(() => ({ ...atomlabTest.gaader.vist(), efter: document.querySelector('.gaade-efter')?.textContent ?? '', så: document.querySelector('#gaadeTrin .fl-så')?.textContent ?? '',
+    spørg: document.querySelector('.gaade-spørg')?.textContent ?? '', næste: document.querySelector('#gaadeTrin .fl-næste')?.textContent, gæt: [...document.querySelectorAll('#gaadeTrin .fl-gæt')].map((k) => [k.disabled, k.classList.contains('valgt')].join()).join('|'),
+    trykket: [...document.querySelectorAll('.gaade-måde')].map((k) => k.getAttribute('aria-pressed')).join() }));
+  await page.click('#gaadeTrin .fl-næste');
+  const [k1, k2, k3] = GÅDER[0].trin;
+  const svar1 = await trinNu();
+  tjek('trin 1: første tryk på "Næste ›" viser svaret og Så, og indledningen og "Tryk Næste ›" går væk', svar1.trin === 0 && svar1.valgt === -1 && svar1.efter === k1.svar && svar1.så === k1.så && svar1.spørg === k1.fortæl
+    && !(await T(() => document.querySelector('#gaadeTrin .gaade-om'))), JSON.stringify(svar1));
+  await page.click('#gaadeTrin .fl-næste');
+  const gæt2 = await trinNu();
+  await page.click('#gaadeTrin .fl-næste');
+  const svar2 = await trinNu();
+  tjek('trin 2 uden at gætte: "Næste ›" viser det rigtige svar ("Svaret er »Gæt«") uden at gå videre, og knapperne låses', gæt2.trin === 1 && gæt2.gæt === 'false,false|false,false' && !gæt2.så && svar2.trin === 1
+    && svar2.efter === svarUdenGæt(k2.gæt) && svar2.efter.startsWith('Svaret er »Gæt«. ') && svar2.så === k2.så && svar2.gæt === 'true,false|true,true', JSON.stringify({ gæt2, svar2 }));
+  await page.click('#gaadeTrin .fl-tilbage');
+  await page.click('#gaadeTrin .fl-næste');
+  await page.click('#gaadeTrin .fl-næste');
+  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  const gættet = await trinNu();
+  tjek('trin 2: et gæt viser sit eget svar og Så, og knapperne låses', gættet.trin === 1 && gættet.efter === k2.gæt.valg[0].efter && gættet.så === k2.så && gættet.gæt === 'true,true|true,false', JSON.stringify(gættet));
+  await page.click('#gaadeTrin .fl-næste');
+  const måder = [await trinNu()];
+  for (const i of [0, 1, 2, 0]) { await page.click(`#gaadeTrin [data-maade="${i}"]`); måder.push(await trinNu()); }
+  tjek('trin 3: man kan trykke på måderne én efter én (også igen), hver viser sin tekst, og Så venter på "Næste ›"', måder[0].spørg === `${k3.spørg} ${MÅDER_LINJE}` && !måder[0].efter
+    && [0, 1, 2, 0].every((i, n) => { const m = måder[n + 1]; return m.trin === 2 && m.efter === k3.måder[i].efter && !m.så && m.næste === 'Næste ›' && m.trykket === [0, 1, 2].map((j) => j === i).join(); }), JSON.stringify(måder));
+  await page.click('#gaadeTrin .fl-næste');
+  const svar3 = await trinNu();
+  tjek('trin 3: "Næste ›" viser Så, og knappen hedder så "Færdig ›"', svar3.trin === 2 && svar3.så === k3.så && !svar3.efter && svar3.næste === 'Færdig ›', JSON.stringify(svar3));
   const ord2 = await T(() => [...document.querySelectorAll('#gaadeTrin .fagord')].map((k) => k.dataset.ord));
   await page.click('#gaadeTrin .fl-næste');
   const slut = await T(() => ({ tekst: document.querySelector('#gaadeTrin .fl-så')?.textContent, seDet: document.querySelector('#gaadeTrin [data-gaa]')?.dataset.gaa, færdige: atomlabTest.gaader.færdige() }));
@@ -312,7 +336,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === 7, JSON.stringify(igen));
 
   // "Næste gåde ›" flyver ud, glider et skridt og ind i den næste større gåde
-  await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 3; i++) { g.gæt(0); g.næste(); } });
+  await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 6; i++) g.næste(); });
   await page.click('#gaadeTrin [data-naeste-gaade]');
   // (Turen ud, et skridt og ind tager ca. 3,9 s spiltid, mindst ca. 80 billeder, fordi dt højst er 0,05 s. Testbrowseren
   // tegner 2-4 billeder i sekundet, og under belastning kan et billede tage over et halvt sekund: grænsen er 60 s.)
@@ -322,13 +346,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
 
   // "Se det selv" åbner Sort hul i Kosmos, og knappen i teksten dér åbner kortet igen
   await T(() => atomlabTest.gaader.visGåde('sorthul'));
-  for (let i = 0; i < 3; i++) { await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]'); await page.click('#gaadeTrin .fl-næste'); }
+  for (let i = 0; i < 6; i++) await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin [data-gaa="kosmos:sorthul"]');
   tjek('"Se det selv" åbner Sort hul i Kosmos', await vent(page, () => location.hash === '#kosmos' && atomlabTest.kosmos?.valgt() === 'sorthul', null, 20000));
   await T(() => document.querySelector('#kosmos [data-gaa="gaader:sorthul"]')?.click());
   tjek('knappen ved astronauten i Sort hul åbner gåden', await vent(page, () => location.hash === '#gaader' && atomlabTest.gaader.vist()?.id === 'sorthul' && atomlabTest.gaader.vist()?.trin === 0));
   // Efter "Se det selv" og tilbage til Gåderne står man ved samme gåde på skinnen
-  for (let i = 0; i < 3; i++) { await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]'); await page.click('#gaadeTrin .fl-næste'); }
+  for (let i = 0; i < 6; i++) await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin [data-gaa="kosmos:sorthul"]');
   await vent(page, () => location.hash === '#kosmos', null, 20000);
   await page.evaluate(() => { location.hash = '#gaader'; });
@@ -350,7 +374,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   let fortæller = null;
   for (let i = 0; i < 3; i++) {
     const før = await bund();
-    await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+    await page.click('#gaadeTrin .fl-næste');
     trinene.push([før, await bund()]);
     // Fortælleren (4. december 2026): linjen ser ud som underteksterne (16 px, blå kant) og lyser op, når den skifter
     if (i === 0) fortæller = await T(() => { const el = document.getElementById('gaadeLinje'); const st = getComputedStyle(el); const p = document.createElement('i'); p.style.color = 'var(--accent)'; document.body.append(p); const blå = getComputedStyle(p).color; p.remove(); return { str: st.fontSize, blå: st.borderLeftColor === blå, ny: el.classList.contains('ny') }; });
@@ -358,7 +382,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   }
   const slut = await bund();
   const prøv = GÅDER.find((x) => x.id === 'begyndelsen').scene.prøv;
-  tjek('G4e: før gættet ingen linje og ingen knap i billedet, efter gættet trinets linje og knappen til Begyndelsen',
+  tjek('G4e: før svaret ingen linje og ingen knap i billedet, efter svaret (også uden at gætte) trinets linje og knappen til Begyndelsen',
     trinene.every(([før, efter], i) => !før.linje && !før.knap && efter.linje === prøv[i] && efter.prøv === prøv[i] && efter.knap === 'begyndelsen'), JSON.stringify(trinene));
   tjek('G4e: i "Det så du" står knappen kun i panelet ("Prøv det selv"), ikke også i billedet', !slut.linje && !slut.knap, JSON.stringify(slut));
   tjek('fortælleren i Gåderne: linjen har 16 px og blå kant og lyser op, når den skifter', fortæller?.str === '16px' && fortæller.blå && fortæller.ny, JSON.stringify(fortæller));
@@ -374,7 +398,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek(`knappen ved Ribosomet åbner gåden om livets begyndelse (trin ${trin})`, await vent(page, () => location.hash === '#gaader' && atomlabTest.gaader.vist()?.id === 'begyndelsen'));
   // G4e: knappen i billedet åbner også Begyndelsen
   await vent(page, () => atomlabTest.gaader.scene()?.klar(), null, 15000);
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeSceneKnapper [data-gaa="begyndelsen"]');
   tjek('G4e: knappen i billedet åbner Begyndelsen i Liv', await vent(page, () => location.hash === '#begyndelsen' && atomlabTest.aktiv() === 'begyndelsen', null, 20000));
   await ctx.close();
@@ -386,7 +410,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const T = (f, a) => page.evaluate(f, a);
   await vent(page, påSkinne, null, 15000);
   await T(() => atomlabTest.gaader.visGåde('moerktstof'));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   const trin1 = await T(() => !!document.querySelector('#gaadeTrin button.hvorfor'));
   await page.click('#gaadeTrin .fl-næste');
   const før = await T(() => !!document.querySelector('#gaadeTrin button.hvorfor'));
@@ -395,7 +419,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const kortet = await vent(page, () => !document.getElementById('hvorforKort')?.classList.contains('skjult') && document.querySelector('#hvorforKort .hk-titel').textContent === 'Hvornår er noget opdaget?');
   tjek('mørkt stof: "Hvornår er noget opdaget?" står først efter gættet i trin 2 og åbner "Hvorfor?"-kortet', !trin1 && !før && kortet, JSON.stringify({ trin1, før, kortet }));
   await page.keyboard.press('Escape');
-  for (let i = 0; i < 2; i++) { await page.click('#gaadeTrin .fl-næste'); if (i === 0) await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]'); }
+  for (let i = 0; i < 3; i++) await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin [data-gaa="kosmos:rumtid"]');
   tjek('"Se det selv" åbner Rumtid i Kosmos', await vent(page, () => location.hash === '#kosmos' && atomlabTest.kosmos?.valgt() === 'rumtid', null, 20000));
   await ctx.close();
@@ -441,7 +465,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4a: et tryk giver et par (én stof, én antistof), trukket sammen bliver de til lys, og "Lav kun stof" giver også et par',
     par.levende === 2 && par.stof === 1 && lys.levende === 0 && lys.skridt === 2 && kun.levende === 2 && kun.stof === 1 && kun.skridt === 3,
     JSON.stringify({ par, lys, kun }));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   const bang = await S();
   // Et tryk under udslettelsen springer til næste linje (den kommer først efter ca. 4 s)
   await T(() => atomlabTest.gaader.scene().tryk(0, 0));
@@ -461,7 +485,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeSceneKnapper [data-id="hk"]');
   const hk = (await S()).redskab;
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin .fl-næste');
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('G4a trin 3: knapperne skifter mellem DUNE og Hyper-K, og det sidste billede siger "Sig det til en ven"', hk?.vis === 'hk' && ven.startsWith('Sig det til en ven:'), JSON.stringify({ hk, ven }));
@@ -485,13 +509,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     const v = document.getElementById('gaaderVindue').getBoundingClientRect();
     const p = document.getElementById('gaaderPanel').getBoundingClientRect();
     const synlig = (sel) => { const e = document.querySelector(sel); return !!e && e.getClientRects().length > 0; };
-    return { under: p.top >= v.bottom - 1, andel: p.height / innerHeight, titel: synlig('.gaade-spørgsmål'), gæt: synlig('#gaadeTrin .fl-gæt') };
+    return { under: p.top >= v.bottom - 1, andel: p.height / innerHeight, titel: synlig('.gaade-spørgsmål'), næste: synlig('#gaadeTrin .fl-næste') };
   });
   const før = await mål();
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   const efter = await mål();
-  tjek('G4a højkant: panelet står under scenen og fylder højst ca. 45 %, og titlen er skjult, mens man gætter',
-    før.under && før.andel < 0.46 && efter.andel < 0.46 && !før.titel && før.gæt && efter.titel, JSON.stringify({ før, efter }));
+  tjek('G4a højkant: panelet står under scenen og fylder højst ca. 45 %, og titlen er skjult, til svaret er vist',
+    før.under && før.andel < 0.46 && efter.andel < 0.46 && !før.titel && før.næste && efter.titel, JSON.stringify({ før, efter }));
   await ctx.close();
 }
 
@@ -517,8 +541,31 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const nvT = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   tjek('telefon: navnene på skinnen er mindst 13 px', nvT.length > 0 && nvT.every((n) => n.px >= 13), JSON.stringify(nvT.map((n) => n.px)));
   await page.evaluate(() => atomlabTest.gaader.visGåde('sorthul'));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   tjek('telefon: ingen vandret rullebjælke på skinnen og på kortet', !o && !(await bred()));
+  await ctx.close();
+}
+
+// Telefon på langs (færre gæt, 22. december 2026): "Næste ›" kan ses uden at rulle på alle tre trin på alle kort, også når en måde er valgt
+{
+  const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }, '#gaader');
+  await vent(page, påSkinne, null, 15000);
+  const skjult = await page.evaluate(async (ider) => {
+    const g = atomlabTest.gaader;
+    const ud = [];
+    const mål = async (navn) => {
+      await new Promise((ok) => setTimeout(ok, 60));
+      const p = document.getElementById('gaaderPanel').getBoundingClientRect();
+      const k = document.querySelector('#gaadeTrin .fl-næste').getBoundingClientRect();
+      if (k.top < p.top - 1 || k.bottom > Math.min(p.bottom, innerHeight) + 1) ud.push(`${navn}: ${Math.round(k.bottom - p.bottom)} px under`);
+    };
+    for (const id of ider) {
+      g.visGåde(id);
+      for (let n = 0; n < 6; n++) { await mål(`${id} ${n}`); if (n === 4) { g.måde(1); await mål(`${id} måde`); } g.næste(); }
+    }
+    return ud;
+  }, kort.map((g) => g.id));
+  tjek('telefon på langs: "Næste ›" ses uden at rulle på alle kort og trin', !skjult.length, skjult.join('; '));
   await ctx.close();
 }
 
@@ -542,7 +589,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4d: kontakten "Kun det synlige trækker" får de yderste stjerner til at flyve væk, og slået fra kommer de tilbage',
     til.tændt === 'true' && til.sc.galakse.ude > 30 && /flyver væk/.test(til.linje) && fra.sc.galakse.ude === 0 && fra.sc.galakse.tilstand === 'kreds' && /holder sammen/.test(fra.linje),
     JSON.stringify({ til: til.sc.galakse, fra: fra.sc.galakse }));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   await vent(page, () => atomlabTest.gaader.scene().scene()?.tilstand === 'buer');
   // En klump lige foran den galakse, der står bag midten, giver en ring: mange prikker forstærket over 1,5 gange
   const bøjet = await T(() => { const s = atomlabTest.gaader.scene(); s.tryk(0.25, 0.15); return { sc: s.scene(), linje: document.getElementById('gaadeLinje').textContent }; });
@@ -563,7 +610,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     JSON.stringify({ lzFør, lz }));
   await page.click('#gaadeTrin .fl-næste');
   const kort = await T(() => { const s = atomlabTest.gaader.scene(); s.spol(3); return s.scene().kort; });
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin .fl-næste');
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('G4d trin 3: buerne og kortet over det mørke stof (stiplet) med Euclid, og til sidst "Sig det til en ven"',
@@ -588,7 +635,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     && sprang.lys.tændt === 6470 && sprang.lys.år === 2026 && /Er der liv på nogen af dem\?/.test(sprang.linje), JSON.stringify({ undervejs, sprang }));
   tjek('G4d: lysene står i deres rigtige retning: Keplers felt er en klump (over 30 % af lysene inden for 10°, tilfældigt ville give under 1 %)',
     sprang.lys.klump / sprang.lys.i_alt > 0.3, JSON.stringify({ klump: sprang.lys.klump, i_alt: sprang.lys.i_alt }));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   const skala = await T(() => { const s = atomlabTest.gaader.scene(); s.spol(1); return s.scene(); });
   tjek('G4d: efter gættet dæmpes lysene, og Jorden, Mars og Enceladus står i samme skala (6.779 og 504 af 12.742 km)',
     skala.tilstand === 'skala' && skala.lys.dæmpet && skala.skala.vist && Math.abs(skala.skala.forhold[0] - 6779 / 12742) < 1e-6 && Math.abs(skala.skala.forhold[1] - 504 / 12742) < 1e-6,
@@ -615,7 +662,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     stort && stort.bredde === 1608 && zoomet > 1.2 && !lukket.foto && !lukket.boks && lukket.kort === 'liv' && igen, JSON.stringify({ stort, zoomet, lukket, igen }));
   await page.click('#gaadeTrin .fl-næste');
   const sonder = await T(() => { const s = atomlabTest.gaader.scene(); s.spol(2); return s.scene().sonder; });
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin .fl-næste');
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('G4d trin 3: sonderne med stiplede baner, og til sidst "Sig det til en ven"', sonder?.baner === 4 && ven.startsWith('Sig det til en ven: Forskerne kender'), JSON.stringify({ sonder, ven }));
@@ -639,9 +686,9 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
     klar && undervejs.seks < 6 && !undervejs.planet && sprang.kort.seks === 6 && sprang.kort.tegnet && /samme side/.test(sprang.linje), JSON.stringify({ undervejs, sprang }));
   tjek('Planet 9: småkloderne går mod uret set oppefra (som planeterne), og de seks kommer tættest på Solen til højre på kortet (inden for 70°)',
     sprang.kort.mod === 6 && sprang.kort.med === 0 && sprang.kort.år > 0 && sprang.kort.retning.every((r) => Math.abs(r) < 70), JSON.stringify(sprang.kort));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]'); // "Ja, Pluto"
+  await page.click('#gaadeTrin .fl-næste');
   const bud = await T(() => ({ kort: atomlabTest.gaader.scene().scene().kort, linje: document.getElementById('gaadeLinje').textContent, efter: document.querySelector('.gaade-efter')?.textContent }));
-  tjek('Planet 9: efter gættet står Planet 9 som stiplet bud (ca. 374 AU ude på det fjerneste), og "Ja, Pluto" får at vide, at Pluto er en dværgplanet',
+  tjek('Planet 9: efter svaret står Planet 9 som stiplet bud (ca. 374 AU ude på det fjerneste), og svaret siger, at Pluto er en dværgplanet',
     bud.kort.planet && bud.kort.fjernest[0] === 374 && bud.kort.fjernest[1] && /stiplede klode/.test(bud.linje) && /dværgplanet/.test(bud.efter), JSON.stringify(bud));
   await page.click('#gaadeTrin .fl-næste');
   const flere = (await S(1)).kort;
@@ -652,7 +699,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.click('#gaadeTrin .fl-næste');
   const r1 = (await S(0.2)).rubin;
   const r2 = (await S(3)).rubin;
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin .fl-næste');
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('Planet 9 trin 3: Rubin fotograferer himlen felt for felt, og til sidst "Sig det til en ven"',
@@ -674,7 +721,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   // 22. november 2026: linsen over hele billedet som i Kosmos (ikke længere lampen), i hullets rum (skiven ca. ±5 enheder)
   tjek('Sort hul som i Kosmos: linsen dækker hele billedet, regner i hullets rum, og skyggen holdes sort (midt i billedet)',
     før.linse.helt && Math.abs(før.linse.skala - 0.349) < 0.01 && før.linse.skygge.r > 10 && Math.abs(før.linse.skygge.x - 444) < 60, JSON.stringify(før.linse));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   const undervejs = (await S(0.3)).bølge;
   const tone = await S(1.2);
   const knap = await T(() => document.querySelector('#gaadeSceneKnapper button')?.textContent ?? '');
@@ -702,7 +749,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const s2 = await S(1);
   const l2 = s2.lisa;
   tjek('Sort hul: i LISA ses hullet ikke, og linsen tegnes ikke', !s1.hulSes && !s2.hulSes && s2.linse.tegnet === s1.linse.tegnet, JSON.stringify([s1.linse, s2.linse]));
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin .fl-næste');
   const ven = await T(() => document.getElementById('gaadeLinje').textContent);
   tjek('G4c trin 3: LISA er tre satellitter ca. 20° bag Jorden, armene bliver længere og kortere, og til sidst "Sig det til en ven"',
