@@ -9,6 +9,8 @@ import * as THREE from 'three';
 import { verden, LAV_KVALITET, ROLIG } from './scene3d.js';
 import { GRUNDSTOFFER, KATEGORIER, placering } from './data/grundstoffer.js';
 import { ORDBOG } from './data/ordbog.js';
+import { FORLØB } from './data/forloeb/liste.js';
+import { forløbTaget } from './fremgang.js';
 
 const AFSTAND = 2.4; // laget står så mange gange kameraets afstand til atomet væk
 const INDTONING = 1.2; // sekunder om at tone ind, når menuen vises
@@ -566,7 +568,47 @@ function ild() {
   return { gruppe: g, uniforms: [flade.material.uniforms, mat.uniforms] };
 }
 
-const BYGGERE = { fusion: stjerne, reaktor, vaerksted: værksted, system, ild, liv, batteri, solsystem, kosmos, ordbog };
+// ---------- Ture: ruten fra atomkernen ud mod universet, en lysende spiral med ét fyr pr. tur (guld: taget) ----------
+const RUTE = (u) => { const v = 0.9 + u * 1.9 * Math.PI * 2, r = 0.05 + 0.95 * u ** 1.25; return [r * Math.cos(v) * 1.15, 0.05 * Math.sin(u * 9), -r * Math.sin(v)]; };
+function ture() {
+  const liste = [];
+  const toner = [farve(0x7ff7ff), farve(0x8c7bff), farve(0xff7bc0)];
+  const n = Math.round(3400 * L);
+  for (let i = 0; i < n; i++) {
+    const u = (i + Math.random()) / n;
+    const p = RUTE(u);
+    const b = 0.006 + 0.03 * u;
+    const spred = () => (Math.random() + Math.random() + Math.random() - 1.5) * b;
+    const k = Math.min(1.999, u * 2);
+    liste.push({ p: [p[0] + spred(), p[1] + spred() * 0.5, p[2] + spred()], str: tilfældig(2, 5.5), farve: toner[Math.floor(k)].clone().lerp(toner[Math.floor(k) + 1], k % 1), data: [u, Math.random(), 0, 0.75] });
+  }
+  FORLØB.forEach((f, i) => {
+    const u = 0.1 + 0.88 * (i / (FORLØB.length - 1));
+    liste.push({ p: RUTE(u), str: 13, farve: farve(0xbfd4ff), data: [u, 0, 1, 0.9] });
+  });
+  const mat = prikMateriale(/* glsl */ `
+    // aData: plads paa ruten, tilfaeldig, fyr (1) eller stoev (0), lys. Lyset loeber udad ad ruten.
+    float boelge = pow(0.5 + 0.5 * cos(6.2832 * (aData.x * 3.0 - uTid * 0.22)), 5.0);
+    lys = mix(aData.w * (0.3 + 0.9 * boelge) * (0.6 + 0.4 * sin(uTid * 1.3 + aData.y * 40.0)), aData.w, aData.z);`);
+  const g = new THREE.Group();
+  const prikker = lavPrikker(liste, mat);
+  g.add(prikker);
+  g.rotation.set(0.62, 0, -0.14);
+  // Fyrene (de sidste prikker) får farve og størrelse, hver gang menuen vises: en tur kan være taget siden sidst
+  const frisk = () => {
+    const { aStr, aFarve } = prikker.geometry.attributes;
+    FORLØB.forEach((f, i) => {
+      const taget = forløbTaget(f.id);
+      const c = farve(taget ? 0xffc83a : 0xbfd4ff);
+      aStr.setX(n + i, taget ? 22 : 13);
+      aFarve.setXYZ(n + i, c.r, c.g, c.b);
+    });
+    aStr.needsUpdate = aFarve.needsUpdate = true;
+  };
+  return { gruppe: g, uniforms: [mat.uniforms], frisk };
+}
+
+const BYGGERE = { ture, fusion: stjerne, reaktor, vaerksted: værksted, system, ild, liv, batteri, solsystem, kosmos, ordbog };
 
 // Laves én gang (fra lavKarrusel). dele: delene i ringens rækkefølge, pos: ringens drejning (i kort)
 export function lavMenuBaggrund(delListe, pos) {
@@ -593,6 +635,7 @@ export function startMenuBaggrund() {
   kører = true;
   tone = ROLIG ? 1 : 0;
   lag.visible = true;
+  for (const m of Object.values(motiver)) m.frisk?.();
   verden.opdateringer.add(opdater);
   opdater(0);
 }

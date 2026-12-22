@@ -159,7 +159,7 @@ const størrelser = [
 for (const [navn, opsætning] of størrelser) {
   const p = await side(opsætning);
   const m = await p.evaluate(() => { const menu = document.getElementById('menu'); return { verdener: menu.querySelectorAll('.verden').length, rul: menu.scrollHeight - menu.clientHeight }; });
-  tjek(`${navn}: menuen er en ring med 7 verdener og skal ikke rulles`, m.verdener === 7 && m.rul <= 1, JSON.stringify(m));
+  tjek(`${navn}: menuen er en ring med 8 verdener og skal ikke rulles`, m.verdener === 8 && m.rul <= 1, JSON.stringify(m));
   await p.evaluate(() => { location.hash = '#ordbog'; });
   await p.waitForFunction(() => document.querySelector('#ordbog:not(.skjult)'), null, { timeout: VENT, polling: 100 });
   const l = await p.evaluate(() => {

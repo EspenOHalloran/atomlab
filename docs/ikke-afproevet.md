@@ -87,3 +87,8 @@
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
   - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+- **18. Ture-kortet, Portalen (Tab A11 og telefonen A56, ca. 5 min):**
+  - *Hvor:* Menuen, det sidste ikon i docken (den bugtede vej med stjernen).
+  - *Gør:* Tryk "Overrask mig" tre gange på kortet og én gang fra en anden verden, og tryk så Start. Gå tilbage, og drej ringen forbi kortet et par gange.
+  - *Se efter:* Kører lyset rundt uden at hakke, og er det spændende, hvor det lander? Føles Start som at flyve ind i turen, eller hakker det? Er ringen lige så glat som før?
+  - *Godt nok:* Ingen tydelige hak, og jeres søn trykker "Overrask mig" igen af sig selv.
