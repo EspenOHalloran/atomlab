@@ -4,7 +4,7 @@
 
 *Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (Testenes tid).*
 
-**Senest lavet (22. december 2026): Testenes tid, trin 1** (jeres go). Hele samlingen tager ca. 31 min i stedet for 44: tre tests ad gangen på mindst 4 kerner, og de længste først efter `tests/tider.json` (kun `--gem-tider` skriver i den). Ingen tjek er fjernet, og ingen test er delt. `reaktor` var tilfældigt rød (1 ud af 7 gange) og er rettet, og `sti` kørte aldrig med og er sat ind. Tallene står i [testværktøjet](../erfaringer/testvaerktoejet.md). **Venter på jeres svar:** smallere valg i `--ændret` og GitHub Actions.
+**Senest lavet (22. december 2026): Testenes tid, trin 1** (jeres go). Hele samlingen tager ca. 31 min i stedet for 44: tre tests ad gangen på mindst 4 kerner, og de længste først efter `tests/tider.json` (kun `--gem-tider` skriver i den). Ingen tjek er fjernet, og ingen test er delt. `reaktor` var tilfældigt rød (1 ud af 7 gange) og er rettet, og `sti` kørte aldrig med og er sat ind. Tallene står i [testværktøjet](../erfaringer/testvaerktoejet.md). **Jeres go 22. december 2026:** en prøve med [GitHub Actions](../prompt-github-actions.md), efter Mælkevejen. Smallere valg i `--ændret` venter, til den er stabil.
 
 **Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 
