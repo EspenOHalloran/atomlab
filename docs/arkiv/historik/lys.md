@@ -1,5 +1,9 @@
 # Historik: Lys og farver
 
+Flyttet 22. december 2026 (efter PR 4a "Elektronens trin"):
+
+**PR 3c, "De tre udfordringer" (22. december 2026, status prøve):** Folden "Udfordringer" i venstre panel har tre opgaver, og svaret findes på bordet. "Det blandede salt": Flammen er gul, men stregkoden viser også lithium. "Den lilla flamme": Er det kalium, cæsium eller rubidium? "Natrium i sollyset": Hvilken af Solens mørke streger er natriums? Spørgsmålet og tre svar står i "Sammenlign" øverst i scenen. Et forkert svar siger, hvad der ikke passer, og et rigtigt viser beviset, sender en raket op og giver et kort med "✓" og "Næste udfordring". Teksterne er faktatjekket. Test: `lys` (35 tjek).
+
 Flyttet 22. december 2026 (efter PR 3c "De tre udfordringer"):
 
 **PR 3b, "De mørke linjer" (22. december 2026, status prøve):** Lampen kan stå bag natriumflammen, og så kommer der en mørk streg i regnbuen, præcis hvor natriums gule streg var (også med lithium). Solens lys er en ny kilde: En solstråle rammer et spejl, og regnbuen har fem mørke streger. "Sammenlign" viser, at natrium og hydrogen passer. Et nyt spørgsmål, "Hvorfor er der mørke linjer i sollyset?", har knappen "Se det ske". Navnene i scenen dækker ikke tavlen mere. Teksterne er faktatjekket. Test: `lys` (30 tjek). De tre udfordringer er flyttet til PR 3c, fordi sessionen blev for stor.

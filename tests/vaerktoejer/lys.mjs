@@ -26,6 +26,12 @@ const SCENER = {
   'udf-lilla': { gør: (l) => { l.startUdf('lilla'); l.vælgSalt('lilla'); l.spol(5); l.svarUdf(2); }, s: 0.9 },
   'udf-sol': { gør: (l) => { l.vælgSalt('natrium'); l.spol(5); l.startUdf('sollys'); l.vælgKilde('solen'); l.spol(6); l.svarUdf(1); }, s: 0.9 },
   'udf-kort': { gør: (l) => { l.startUdf('blanding'); l.svarUdf(0); }, s: 11 },
+  // "Elektronens trin": før dykket, midt i et fald, glimtet på vej, og med kortet
+  'trin-vælg': { gør: (l) => l.startTrin(), s: 4 },
+  'trin-op': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(2); l.spol(1.2); }, s: 2.6 },
+  'trin-glimt': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 4.55, vent: 0 },
+  'trin-rød': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 5.4, vent: 0 },
+  'trin-kort': { gør: (l) => { l.startTrin(); l.spol(4); for (const i of [3, 2, 1, 0]) { l.vælgFald(i); l.spol(7); } }, s: 0.1 },
   lab: { gør: (l) => { for (const x of ['natrium', 'lithium', 'kalium']) { l.vælgSalt(x); l.spol(5); } l.vælgKilde('lampe'); }, s: 5 },
 };
 const [størrelse = 'pc', ...navne] = process.argv.slice(2);
@@ -49,7 +55,7 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   }
   await p.waitForTimeout(1000);
   await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
-  await p.waitForTimeout(1800);
+  await p.waitForTimeout(s.vent ?? 1800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
   console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
 }
