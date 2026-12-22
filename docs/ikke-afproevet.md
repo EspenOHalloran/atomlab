@@ -66,14 +66,14 @@
   - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
   - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
   - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
-- **14. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
-  - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
-  - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
-  - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
-  - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.
 - **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
   - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
   - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
   - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
   - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).
+- **15. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
+  - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
+  - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
+  - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
+  - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.
