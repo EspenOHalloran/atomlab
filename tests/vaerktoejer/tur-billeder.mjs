@@ -16,15 +16,20 @@ const arbejder = async () => {
     const p = await ctx.newPage();
     p.setDefaultTimeout(60000);
     await p.addInitScript((t) => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: t })), taget);
-    // Kun lærredet og bogens sider: alt andet skjules, lige mens billedet tages
+    // Kun scenen: alt andet end lærreder og store tegninger skjules, lige mens billedet tages. Bøgerne og "Hvordan kan det
+    // ske?" har deres egen tegning (canvas eller svg) inde i delen, og så beskæres der til den
     const skyd = async (navn) => {
       const klip = await p.evaluate((d) => {
-        const r = document.querySelector(`#${d} .vindue`)?.getBoundingClientRect();
+        const egne = [...document.querySelectorAll(`#${d} canvas, #${d} svg`)].filter((x) => x.getClientRects().length && x.getBoundingClientRect().width > 240 && x.getBoundingClientRect().height > 160);
+        const r = (egne.sort((x, y) => y.getBoundingClientRect().width - x.getBoundingClientRect().width)[0] ?? document.querySelector(`#${d} .vindue`))?.getBoundingClientRect();
+        for (const x of egne) x.classList.add('scenens-egen');
         const s = document.createElement('style');
         s.id = 'kun-scenen';
-        s.textContent = 'body > *:not(canvas), body > * * { visibility: hidden !important; }';
+        s.textContent = 'body > *:not(canvas), body > * * { visibility: hidden !important; } .scenens-egen, .scenens-egen * { visibility: visible !important; }';
         document.head.append(s);
-        return r && r.width > 50 && r.height > 50 ? { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(900, r.width), height: Math.min(1000, r.height) } : null;
+        if (!r || r.width < 50 || r.height < 50) return null;
+        const [x, y] = [Math.max(0, r.x), Math.max(0, r.y)];
+        return { x, y, width: Math.min(innerWidth, r.right) - x, height: Math.min(innerHeight, r.bottom) - y };
       }, f.del);
       await p.screenshot({ path: `${UD}/${navn}.png`, ...(klip ? { clip: klip } : {}) });
       await p.evaluate(() => document.getElementById('kun-scenen').remove());
