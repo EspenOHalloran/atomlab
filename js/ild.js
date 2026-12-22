@@ -370,7 +370,7 @@ function skiftTekst() {
     if (tyngde < 0.5) return nu > 0.08 ? 'Ingen op og ned …' : 'Rumstation: ingen op og ned';
     return nu < 0.92 ? 'Op og ned igen …' : 'På Jorden';
   }
-  // Ild 3: intet, mens man gætter (scenen afslører ikke svaret), og "…", mens ilden går ud
+  // Ild 3: intet før handlingen (scenen afslører ikke svaret), og "…", mens ilden går ud
   if (trin === 'glas' && co2Prøvet) return co2Venter || slukning?.slags === 'co2' ? 'CO₂ skubber luften væk …' : lysBrænder() ? '' : 'CO₂: lyset gik ud';
   if (trin === 'glas' && bord.t.glasMål > 0) return lysBrænder() ? 'Ingen ny luft …' : 'Under glasset: lyset gik ud';
   if (trin === 'gas') return gas ? 'Gashanen: åben' : brænderBrænder() ? 'Gassen lukkes …' : 'Gashanen: lukket';
@@ -379,7 +379,7 @@ function skiftTekst() {
   return '';
 }
 
-// Ild 3: ildtrekanten øverst til venstre i scenen. Kun i fasen Så og i "Det så du" (mens man gætter, ville et tomt hul
+// Ild 3: ildtrekanten øverst til venstre i scenen. Kun i fasen Så og i "Det så du" (før handlingen ville et tomt hul
 // sige svaret): én side pr. trin (Oxygen, Brændstof, Varme), og navnet, når den er hel. Den nye side lyser gult et øjeblik
 function tegnTrekant() {
   const f = tur3 && scene === 'bord' ? forløbFase() : null;
@@ -1092,7 +1092,7 @@ const DEL = {
       },
     },
     pust: {
-      // Prikkerne viser kredsløbet, mens man gætter: varmen ned, stearinen op i vægen og dampen ind i flammen
+      // Prikkerne viser kredsløbet, til man puster: varmen ned, stearinen op i vægen og dampen ind i flammen
       start: () => trinStart('pust', () => {
         tagVærktøj(null);
         bord.t.kredsløb = true;
