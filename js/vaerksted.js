@@ -160,7 +160,7 @@ function startAtomDel() {
   // Ringe eller sky, som man sidst valgte (måske i Det periodiske system)
   if (atom.visning !== gemtVisning()) atom.sætVisning(gemtVisning());
   skyKontakt.sæt(atom.visning === 'sky');
-  pasTabel();
+  pasTabel(true);
   verden.opdateringer.add(opdater3D);
   sætVindue($('vaerkstedVindue'));
   verden.styring.autoRotate = true;
@@ -203,12 +203,12 @@ function sætTabelÅben(åben) {
 // Det lille periodiske system er én linje ("Opdaget: 0 af 118 · Vis"), til det første grundstof er opdaget, så atomet har
 // pladsen (fund 2 i docs/eftersyn-ture-ux.md, 22. december 2026). På små skærme bliver det ved at være én linje. Har man
 // selv trykket på Vis eller Skjul, gælder det.
-function pasTabel() {
+function pasTabel(vedStart = false) {
   if (tabelRørt || kørerForløb()) return;
   const åben = !SMAL.matches && fremgang.antalOpdaget() > 0;
   if (åben !== $('minitabelPanel').classList.contains('lukket')) return;
   sætTabelÅben(åben);
-  setTimeout(() => dispatchEvent(new Event('resize')), 50); // scenen har fået en ny højde
+  if (!vedStart) setTimeout(() => dispatchEvent(new Event('resize')), 50); // scenen har fået en ny højde (ved start måles den bagefter)
 }
 // Skiltene i scenen (stilguiden B20): over kernen (dens top) og over elektronen, der følges rundt i sin bane
 const vedKernen = (v) => atom.gruppe.localToWorld(v.set(0, kerneRadius(tilstand.p + tilstand.n), 0));
