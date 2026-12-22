@@ -14,14 +14,14 @@ Navngiv chatten "Orkestrator · 22. december (5)". Læs [prompt-orkestrator.md](
 - **Småting · Plasma og glimt:** session_01VDmQuAahSfozZzLhoggRbg (over 350.000 tokens). Har fået ja til at merge, når `--ændret` er grøn. Billederne er set og godkendt. Arkivér den bagefter.
 - **Måner · Detaljerne længere ud på Normal:** session_01VDmQu9KQutrF8DTS6wJ7Wy. Sender før- og efterbilleder og prisen, før den merger.
 
-## Køen (højst tre ad gangen, brugerens ord 22. december, alle med brugerens go undtagen turlinjen)
-1. **Færre gæt PR 1** (Forløb, høj) lige efter "Næste tur": prompten står nederst i [plan-faerre-gaet.md](plan-faerre-gaet.md). PR 2 (Gåderne) er merget (#772). Når PR 1 er merget, **prøver brugeren**, før PR 3-7 bygges.
-2. **Turlinjen pænere og "Nulstil" tydeligere** (Forløb, høj): [prompt-turlinje-2.md](prompt-turlinje-2.md). Brugerens fund kl. 11.20. **Venter på valget A, B eller C og på ja til nulstil-forslaget.** Kan tages før færre gæt PR 1, hvis brugeren vil.
+## Køen (højst tre ad gangen, brugerens ord 22. december, alle med brugerens go)
+1. **Ture som eget kort i karrusellen, turlinjen og nulstil** (Forløb, **xhigh**): [prompt-turlinje-2.md](prompt-turlinje-2.md). Brugerens go kl. 11.30: "Brug alle dine mad skills og lav noget fedt." **Start den på den første ledige plads, helst når "Næste tur" er merget.** Se udkastene grundigt, vis brugeren billederne, og svar sessionen.
+2. **Færre gæt PR 1** (Forløb, høj) lige efter "Næste tur": prompten står nederst i [plan-faerre-gaet.md](plan-faerre-gaet.md). PR 2 (Gåderne) er merget (#772). Når PR 1 er merget, **prøver brugeren**, før PR 3-7 bygges. Må gerne køre samtidig med nr. 1, når "Næste tur" er merget (den ejer `js/forloeb.js`, nr. 1 ejer `js/karrusel.js` og `js/turlinje.js`).
 3. **Testenes tid** (Småting, høj): [prompt-test-tid.md](prompt-test-tid.md), når plasmaet er merget. Kun trin 1.
 4. Resten af køen i [koereplan.md](koereplan.md) fra linje 3. Fund 2 (Værkstedet) først efter glimtene.
 
 ## Venter på brugeren
-**Turlinjen (A, B eller C, hvor C er Ture som ikon i docken) og nulstil: spørgsmålet er stillet i den gamle chat. Gentag det kort i din.** Gåderne med færre gæt (nr. 13) og plasmaet: Ser 120 mio. °C varmere ud end 15? (baggrunden er mere brun end hvid). Himlen og ankomsten til Jorden (nr. 11) og turlinjen (nr. 12) i [ikke-afproevet.md](ikke-afproevet.md). Er ankomsten god, får Mars, Jupiter og Saturn den også. Vesta og Ceres (afgør A4). Smallere testvalg og GitHub Actions har intet go.
+Gåderne med færre gæt (nr. 13) og plasmaet: Ser 120 mio. °C varmere ud end 15? (baggrunden er mere brun end hvid). Himlen og ankomsten til Jorden (nr. 11) og turlinjen (nr. 12) i [ikke-afproevet.md](ikke-afproevet.md). Er ankomsten god, får Mars, Jupiter og Saturn den også. Vesta og Ceres (afgør A4). Smallere testvalg og GitHub Actions har intet go.
 
 ## Husk
 - **Kæden af sessioner:** Denne orkestrator er led 6 af 8. Du er led 7, og dine arbejdssessioner er led 8. **Den næste orkestrator skal brugeren selv starte.** Sig det i god tid.
