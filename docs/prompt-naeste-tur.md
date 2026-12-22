@@ -1,8 +1,8 @@
 # Prompt: "Næste tur: … ›" til sidst i alle ture
 
-*Skrevet 22. december 2026 af sessionen, der lavede turlinjen. Resten af valg 4 i [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Spor Forløb, samme gren, Opus høj.*
+*Skrevet 22. december 2026 af sessionen, der lavede turlinjen. Resten af valg 4 i [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Spor Forløb, ny gren fra `main`, Opus høj.*
 
-> Spor Forløb: Lav "Næste tur: … ›" til sidst i alle 26 ture (valg 4, brugeren har givet go 22. december 2026). Arbejd videre på grenen `claude/turlinjen` (turlinjen, "Alle ture", "Overrask mig" og fund 10 er færdige og testet dér, men ikke merget). Én PR for det hele. Læs kun: denne fil, `docs/kode/forloeb-slut.md`, `vejKnapper`, `tegnSlutKort` og `klik` i `js/forloeb.js`, slutningen af `js/data/forloeb/liste.js` og de steder i delene, der står nedenfor.
+> Spor Forløb: Lav "Næste tur: … ›" til sidst i alle 26 ture (valg 4, brugeren har givet go 22. december 2026). Start en ny gren fra `main`, hvor turlinjen, "Alle ture", "Overrask mig" og fund 10 allerede er merget. Én PR. Læs kun: denne fil, `docs/kode/forloeb-slut.md`, `vejKnapper`, `tegnSlutKort` og `klik` i `js/forloeb.js`, slutningen af `js/data/forloeb/liste.js` og de steder i delene, der står nedenfor.
 
 ## Opgaven
 En fast, stille knap ved siden af "Leg frit", der stadig er den vigtige (fyldte). Klodsen laver den selv med `næsteTur(k.data.id, fremgang.forløbTaget)` fra `liste.js` (findes og er testet i `karrusel`) og starter turen med `åbnForløb(del, id)`.
@@ -24,4 +24,4 @@ En fast, stille knap ved siden af "Leg frit", der stadig er den vigtige (fyldte)
 Alle 26 ture har præcis én "Næste tur: …", den er ikke den fyldte, den peger på det, `næsteTur` siger, og kortet ruller ikke (udvid løkken over turene i `tests/forloeb.mjs`). Prøv et tryk på den i to dele og på tværs af to dele.
 
 ## Til sidst
-Merge `main` ind, kør `--ændret`, følg `/faerdig`, ret `docs/kode/forloeb-slut.md`, `docs/lige-nu/forloeb.md` (den siger "ikke merget endnu") og listen over filer, hvis der er nye, og lav PR'en for hele grenen. Slet eller arkivér denne prompt, når den er brugt.
+Merge `main` ind, kør `--ændret`, følg `/faerdig`, ret `docs/kode/forloeb-slut.md`, `docs/lige-nu/forloeb.md` og listen over filer, hvis der er nye, og lav PR'en. Slet eller arkivér denne prompt, når den er brugt.

@@ -2,11 +2,11 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): Turlinjen, "Alle ture", "Overrask mig" og fund 10** (valg 2 og 3 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md), status prøve). **På grenen `claude/turlinjen`, ikke merget endnu:** valg 4 ("Næste tur") mangler og skal med i samme PR.
+**Senest lavet (22. december 2026): Turlinjen, "Alle ture", "Overrask mig" og fund 10** (valg 2 og 3 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md), status prøve). Valg 4 ("Næste tur") er ikke lavet endnu og får sin egen PR.
 - **Turlinjen:** Én lyseblå knap under ringen med den næste tur i verdenen forrest. En ny bruger får "Start her: Dit første atom", og det gule "Start her" er væk.
 - **"Alle ture":** alle 26 efter verden, også bøgerne. "Din fremgang" ligger bag en fane samme sted.
 - **"Overrask mig":** snurrer ringen hen til en tur, man er klar til. Man starter den selv.
-- **Valgt af sessionen, kan ændres af jer:** Er alle ture taget, viser knappen "Tag igen i …", og "Overrask mig" vælger mellem dem alle. Rummets anden tur er "Stå på månerne" (før de to andre måneture), fordi den er flottest og lå dybest. Kæderne i Liv og i Tid tæller som krav. Med fund 10 er logoet også mindre på langs, for ellers blev atomet ved med at ligge bag kortet på tabletten.
+- **Valgt af orkestratoren 2026-12-22, kan ændres af jer:** Er alle ture taget, viser knappen "Tag igen i …", og "Overrask mig" vælger mellem dem alle. Rummets anden tur er "Stå på månerne" (før de to andre måneture), fordi den er flottest og lå dybest. Kæderne i Liv og i Tid tæller som krav. Med fund 10 er logoet også mindre på langs, for ellers blev atomet ved med at ligge bag kortet på tabletten.
 - Koden: [menu.md](../kode/menu.md).
 
 **Næste:** "Næste tur: … ›" i alle ture ([prompten](../prompt-naeste-tur.md)), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
