@@ -26,7 +26,7 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   const s = await side({ width: 1280, height: 800 }, { atomlabKosmos: 'saturn', atomlabKosmosSet: JSON.stringify(['bigbang', 'mars', 'saturn']) });
   const rummet = await s.evaluate(() => atomlabTest.karrusel.verdener().find((v) => v.id === 'rummet')?.dele);
   tjek('menuen: Solsystemet står lige før Kosmos i Rummet', rummet?.join() === 'solsystem,kosmos', JSON.stringify(rummet));
-  await s.click('.menu-fremgang-knap');
+  await s.click('.alle-ture-knap');
   const tal = await s.evaluate(() => ['solsystem', 'kosmos'].map((id) => document.querySelector(`#fremgangListe [data-del="${id}"] .fremgang-tal`)?.textContent));
   // (Kosmos har en forside, oversigt, siden 16. november 2026, og den tælles med som overblikket i Solsystemet)
   tjek('"Din fremgang": 2 af 19 besøgt i Solsystemet (med overblikket) og 1 af 14 i Kosmos (med forsiden)', tal[0] === '2 af 19 besøgt' && tal[1] === '1 af 14 besøgt', JSON.stringify(tal));

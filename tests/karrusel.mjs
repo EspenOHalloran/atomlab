@@ -2,8 +2,11 @@
 // verdenerne i ringen (K4) med delene som knapper i kortet, ringen (kortet forrest i midten, atomet over det), træk og kast,
 // docken med verdenerne, tryk på en verden til siden, tastatur, musehjul og at ringen går rundt, en verden med én del,
 // start på verdenen for den del, man sidst var i (med delen fremhævet), ✓ på en del og en verden, "Din fremgang"
-// samlet under verdenerne, og at det gamle gitter, de gule piller, tallene, citatet og "Næste eventyr" er væk (K3).
+// samlet under verdenerne, turlinjen (js/turlinje.js: den næste tur i verdenen forrest, "Overrask mig" og "Alle ture"),
+// rækkefølgen og kravene i js/data/forloeb/liste.js (i Node), og at det gamle gitter, de gule piller, tallene, citatet og "Næste eventyr" er væk (K3).
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { FORLØB, TUR_KRAV, forløbMed, næsteTur, overraskBlandt, tureIVerden, turKlar, turTilVerden } from '../js/data/forloeb/liste.js';
+import { byggede } from '../js/data/opdagelser.js';
 const UD = billedmappe('karrusel');
 // Grænsen for at vente på ringen og baggrunden (ms). Fjederen og toningen kører i spiltid (højst 0,05 s pr. billede):
 // ringen falder til ro efter ca. 20 billeder og baggrunden efter 26-38. Det tager 1,4-6 s alene og op til 12,6 s med
@@ -16,6 +19,30 @@ const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', '
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
 const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'] };
+// ---------- Rækkefølgen og kravene (ren data) ----------
+{
+  const med = (...ider) => (id) => ider.includes(id);
+  const ider = (l) => l.map((f) => f.id);
+  const alle = () => true;
+  tjek('turene: 26, hver én gang, og alle står i en verden', FORLØB.length === 26 && new Set(ider(FORLØB)).size === 26 && VERDENER.flatMap((v) => tureIVerden(v)).length === 26);
+  const nr = (id) => ider(FORLØB).indexOf(id);
+  tjek('kravene: hver tur står efter den, den bygger på, og før-linket i turen siger det samme', Object.entries(TUR_KRAV).every(([id, før]) => nr(før) >= 0 && nr(før) < nr(id))
+    && FORLØB.every((f) => !f.før || (f.før.id === TUR_KRAV[f.id] && f.før.del === forløbMed(f.før.id).del)));
+  tjek('turlinjen: en taget tur springes over, og Kernerne (ingen ture) får den næste i det hele taget', turTilVerden('rummet', med()).tur.id === 'overblik'
+    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('batteri')).tur.id === 'foerste-atom');
+  const igen = turTilVerden('rummet', alle);
+  tjek('turlinjen: er alle ture taget, vises verdenens første igen', igen.igen && igen.tur.id === 'overblik' && turTilVerden('kerner', alle).igen);
+  const start = ider(overraskBlandt(med()));
+  tjek('"Overrask mig": kun ture, man ikke har taget og er klar til', !start.some((id) => TUR_KRAV[id]) && start.length === 26 - Object.keys(TUR_KRAV).length
+    && ider(overraskBlandt(med('opskriften'))).includes('ordene') && !ider(overraskBlandt(med('opskriften'))).includes('opskriften') && !ider(overraskBlandt(med('opskriften'))).includes('fejlen')
+    && overraskBlandt(alle).length === 26);
+  // Tager man altid "Næste tur", kommer man gennem alle 26 uden at møde en, man ikke er klar til
+  const taget = ['foerste-atom'];
+  let klar = true;
+  while (taget.length < 26 && klar) { const n = næsteTur(taget.at(-1), (id) => taget.includes(id)); klar = turKlar(n, (id) => taget.includes(id)) && !taget.includes(n.id); taget.push(n.id); }
+  tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur('lige-hurtigt', alle).id === 'foerste-atom', taget.join());
+}
+
 const størrelser = [
   ['pc', { viewport: { width: 1280, height: 800 } }],
   ['tablet', { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }],
@@ -44,7 +71,7 @@ for (const [navn, opts] of størrelser) {
       orden: [...menu.querySelectorAll('.menukort > .verden')].map((k) => k.dataset.verden),
       dele: Object.fromEntries([...menu.querySelectorAll('.menukort > .verden')].map((k) => [k.dataset.verden, [...k.querySelectorAll('a.verden-knap')].map((a) => a.getAttribute('href').slice(1))])),
       løse: menu.querySelectorAll('.menukort > a').length,
-      startHer: menu.querySelector('a[href="#vaerksted"]').classList.contains('start-her'),
+      startHer: `${menu.querySelector('.tur-start').textContent}|${document.querySelectorAll('.start-her').length}`,
       sidst: menu.querySelectorAll('.verden-knap.sidst').length,
       knapper: [...menu.querySelectorAll('.verden[data-verden="atomer"] .verden-knap')].map((a) => ({ hel: a.classList.contains('verden-hel'), h: a.getBoundingClientRect().height, tab: a.tabIndex })),
       bagved: [...menu.querySelectorAll('.verden[data-verden="kerner"] .verden-knap')].map((a) => a.tabIndex),
@@ -65,7 +92,7 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: karrusellen er slået til`, start.tilstand);
   tjek(`${navn}: ringen har de 7 verdener i rækkefølge`, start.orden.join() === VERDENER.join(), start.orden.join());
   tjek(`${navn}: hver verden har sine dele som knapper, og ingen kort står løst`, JSON.stringify(start.dele) === JSON.stringify(DELE) && start.løse === 0, JSON.stringify(start.dele));
-  tjek(`${navn}: en ny bruger starter på Atomer (ikke Kernerne, der står først) med "Start her" på Atomværkstedet og ingen sidste del`, (await midt()) === 'atomer' && start.startHer && start.sidst === 0);
+  tjek(`${navn}: en ny bruger starter på Atomer (ikke Kernerne, der står først) med "Start her: Dit første atom" på turlinjen (og kun dér) og ingen sidste del`, (await midt()) === 'atomer' && /Start her:.*Dit første atom.*5 trin\|0$/.test(start.startHer) && start.sidst === 0, start.startHer);
   tjek(`${navn}: knapperne i verdenen forrest er store nok til en finger og kan nås med tabulatortasten`, start.knapper.length === 3 && start.knapper.every((k) => !k.hel && k.h >= 40 && k.tab === 0), JSON.stringify(start.knapper));
   tjek(`${navn}: knapperne i en verden til siden kan ikke nås med tabulatortasten`, start.bagved.length === 2 && start.bagved.every((t) => t === -1), JSON.stringify(start.bagved));
   tjek(`${navn}: i Elektricitet (én del) dækker Batteriets link hele kortet`, start.hel);
@@ -191,6 +218,40 @@ for (const [navn, opts] of størrelser) {
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
+  // Turlinjen (js/turlinje.js)
+  const linje = () => p.evaluate(() => document.querySelector('.tl-tekst').textContent);
+  const landet = () => p.waitForFunction(() => window.atomlabTest.karrusel.stille() && !document.querySelector('.turlinje.snurrer'), null, { timeout: RINGEN }).catch(() => {});
+  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { 'foerste-atom': { taget: 1 }, overblik: { taget: 1 } } })));
+  await p.reload();
+  await p.click('.menu-ikon[data-verden="rummet"]');
+  await venMidt('rummet');
+  tjek(`${navn}: turlinjen følger ringen og springer en taget tur over`, /^Tur i Rummet:Stå på månerne\d trin$/.test(await linje()), await linje());
+  await p.click('.menu-ikon[data-verden="biblioteket"]');
+  await venMidt('biblioteket');
+  tjek(`${navn}: … og viser en bog i Biblioteket`, /^Tur i Biblioteket:Den nye stjerne/.test(await linje()), await linje());
+  tjek(`${navn}: underteksten er væk, når man kommer igen (fund 10)`, await p.evaluate(() => getComputedStyle(document.querySelector('#menu .undertitel')).display === 'none'));
+  await landet();
+  await p.click('.overrask-knap');
+  await landet();
+  const o = await p.evaluate(() => ({ id: document.querySelector('.tur-start').dataset.tur, midt: document.getElementById('menu').dataset.midt, hash: location.hash }));
+  tjek(`${navn}: "Overrask mig" drejer hen til turens verden, viser turen og starter den ikke`, o.id !== 'den-nye-stjerne' && overraskBlandt((id) => ['foerste-atom', 'overblik'].includes(id)).some((f) => f.id === o.id) && tureIVerden(o.midt).some((f) => f.id === o.id) && o.hash === '', JSON.stringify(o));
+  await p.click('.alle-ture-knap');
+  const ture = await p.evaluate(() => ({
+    ider: [...document.querySelectorAll('#tureListe .fremgang-forløb')].map((l) => l.dataset.forloeb), verdener: [...document.querySelectorAll('#tureListe .fremgang-verden')].map((l) => l.dataset.verden),
+    lave: [...document.querySelectorAll('#tureListe button, .ture-fane')].filter((x) => x.getBoundingClientRect().height < 44).length,
+    taget: [...document.querySelectorAll('#tureListe .færdig[data-forloeb]')].map((l) => l.dataset.forloeb).join(), fremgang: document.getElementById('fremgangDel').hidden,
+  }));
+  tjek(`${navn}: "Alle ture" har alle 26 ture og de fem bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().length === 5 && byggede().every((x) => ture.ider.includes(x.forløb))
+    && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
+  await p.keyboard.press('Escape');
+  await p.click('.menu-ikon[data-verden="elektricitet"]');
+  await landet();
+  await p.click('.tur-start');
+  let iGang = true;
+  try { await p.waitForFunction(() => location.hash === '#batteri' && document.querySelector('#batteri.i-forløb .forløb-linje'), null, { timeout: 60000 }); } catch { iGang = false; }
+  tjek(`${navn}: et tryk på turlinjen starter turen (Batteriet)`, iGang);
+  await p.evaluate(() => { location.hash = ''; });
+
   // En klaret del får ✓, og "Din fremgang" viser tallene
   await p.evaluate(async () => {
     const { OPGAVER_BATTERI, OPGAVER_FUSION } = await import('./js/data/opgaver.js'); // opgaverne ligger i js/data/ siden 10a
@@ -215,11 +276,12 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: Stjerneovnen er klaret og har ✓ på sin knap`, klaret.fusion, JSON.stringify(klaret));
   tjek(`${navn}: Elektricitet (alle dele klaret) har ✓ på kortet og i docken`, klaret.elektricitet, JSON.stringify(klaret));
   tjek(`${navn}: Kernerne har intet ✓, fordi Reaktoren ikke er klaret`, !klaret.reaktor && !klaret.kerner && !klaret.kernerTegn.includes('✓'), JSON.stringify(klaret));
-  await p.click('.menu-fremgang-knap');
+  await p.click('.alle-ture-knap');
+  await p.click('#faneFremgang');
   const dialog = await p.evaluate(() => {
     const linje = (id) => document.querySelector(`#fremgangListe [data-del="${id}"]`);
     return {
-      vist: !document.getElementById('dinFremgang').classList.contains('skjult'),
+      vist: !document.getElementById('dinFremgang').classList.contains('skjult') && !document.getElementById('fremgangDel').hidden && document.getElementById('tureDel').hidden && document.getElementById('fremgangNulstil').getBoundingClientRect().height > 0,
       linjer: [...document.querySelectorAll('#fremgangListe li[data-del]')].map((l) => l.dataset.del),
       grupper: [...document.querySelectorAll('#fremgangListe li[data-verden]')].map((l) => l.dataset.verden + (l.classList.contains('færdig') ? '✓' : '')),
       først: document.querySelector('#fremgangListe li').dataset.verden,
@@ -230,7 +292,7 @@ for (const [navn, opts] of størrelser) {
       ialt: document.getElementById('fremgangIalt').textContent,
     };
   });
-  tjek(`${navn}: "Din fremgang" åbner`, dialog.vist);
+  tjek(`${navn}: "Din fremgang" åbner bag fanen, med "Nulstil al fremgang"`, dialog.vist);
   tjek(`${navn}: … med alle dele undtagen Ordbogen i verdenernes rækkefølge`, dialog.linjer.join() === Object.values(DELE).flat().filter((d) => !UDEN_FREMGANG.includes(d)).join(), dialog.linjer.join());
   tjek(`${navn}: … samlet under verdenerne (uden Biblioteket), og Elektricitet er færdig`, dialog.grupper.join() === 'kerner,atomer,kemi,liv,elektricitet✓,rummet' && dialog.først === 'kerner', dialog.grupper.join());
   tjek(`${navn}: … Batteriet er færdigt`, dialog.batteriFærdig && /✓ (\d+) af \1 opgaver/.test(dialog.batteri), dialog.batteri);
@@ -241,6 +303,35 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: Esc lukker "Din fremgang"`, await p.evaluate(() => document.getElementById('dinFremgang').classList.contains('skjult')));
 
   tjek(`${navn}: ingen konsolfejl`, fejl.length === 0, fejl.join('\n'));
+  await ctx.close();
+}
+// Turlinjen på jeres skærme (med browserens linjer trukket fra): kan ses uden at rulle, dækker ikke kortet, og knapperne er mindst 44 px.
+// Den længste tekst (Elektricitet) og en ny bruger. Den rolige udgave (reducer bevægelse) snurrer ikke.
+for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [892, 380]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  const fejl = [];
+  await p.goto(`${ADRESSE}/?test#`);
+  for (const verden of ['atomer', 'elektricitet', 'liv']) {
+    await p.click(`.menu-ikon[data-verden="${verden}"]`);
+    await p.waitForFunction((v) => document.getElementById('menu').dataset.midt === v, verden, { timeout: RINGEN }).catch(() => fejl.push(`${verden} kom ikke frem`));
+    fejl.push(...await p.evaluate((v) => {
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      const kort = r('.verden.midt');
+      const knapper = ['.tur-start', '.overrask-knap', '.alle-ture-knap'].map((s) => [s, r(s)]);
+      const f = knapper.filter(([, x]) => x.height < 44 || x.left < 0 || x.right > innerWidth || x.bottom > innerHeight || x.top < kort.bottom).map(([s, x]) => `${v} ${s} ${Math.round(x.top)}-${Math.round(x.bottom)} kort ${Math.round(kort.bottom)}`);
+      const t = r('.tl-tekst'), k = knapper[0][1];
+      if (t.left < k.left + 8 || t.right > k.right - 8 || t.height > k.height) f.push(`${v}: teksten er for lang`);
+      if (document.getElementById('menu').scrollHeight > innerHeight + 1) f.push(`${v}: menuen ruller`);
+      return f;
+    }, verden));
+  }
+  const før = await p.evaluate(() => window.atomlabTest.karrusel.pos());
+  await p.click('.overrask-knap');
+  await p.waitForFunction(() => !document.querySelector('.turlinje.snurrer'), null, { timeout: RINGEN }).catch(() => fejl.push('landede ikke'));
+  const flyt = Math.abs(await p.evaluate(() => window.atomlabTest.karrusel.pos()) - før);
+  if (flyt > 3.5) fejl.push(`snurrede ${flyt} kort med reducer bevægelse`);
+  tjek(`${w}×${h}: turlinjen kan ses, dækker ikke kortet, og knapperne er mindst 44 px`, fejl.length === 0, fejl.join(' | '));
   await ctx.close();
 }
 await b.close();

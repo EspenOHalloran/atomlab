@@ -2,14 +2,14 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): De små fund fra eftersynet** (fund 1, 3, 5 og 7 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md) del 3):
-- **"Begynd ›"** står i den faste række under bogen, i stedet for "›" på forsiden, og er helt synlig i alle fem bøger i alle målte størrelser (før 0-100 %).
-- **"▶ Tur"** i stedet for "↻ Tur", nu også med ordet på telefonen (ikke under 386 px).
-- **Solsystemet:** "Indstillinger" er lukket fra start, og datolinjen står nederst på telefonen, under "Rejs med lyset" og tidsknappen. På telefonen på langs gik "I dag" ind over højre panel. Det er også rettet.
-- **Jupiter** har "▶ Tur: Stå på månerne" i sin liste.
-- **Set, ikke rettet:** På telefonen kan en planet forrest i billedet (Neptun i dag) stadig ligge bag datolinjen. Einsteins forside ruller 42 px på 1280×700 (kun navnet er under kanten).
+**Senest lavet (22. december 2026): Turlinjen, "Alle ture", "Overrask mig" og fund 10** (valg 2 og 3 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md), status prøve). Valg 4 ("Næste tur") er ikke lavet endnu og får sin egen PR.
+- **Turlinjen:** Én lyseblå knap under ringen med den næste tur i verdenen forrest. En ny bruger får "Start her: Dit første atom", og det gule "Start her" er væk.
+- **"Alle ture":** alle 26 efter verden, også bøgerne. "Din fremgang" ligger bag en fane samme sted.
+- **"Overrask mig":** snurrer ringen hen til en tur, man er klar til. Man starter den selv.
+- **Valgt af orkestratoren 2026-12-22, kan ændres af jer:** Er alle ture taget, viser knappen "Tag igen i …", og "Overrask mig" vælger mellem dem alle. Rummets anden tur er "Stå på månerne" (før de to andre måneture), fordi den er flottest og lå dybest. Kæderne i Liv og i Tid tæller som krav. Med fund 10 er logoet også mindre på langs, for ellers blev atomet ved med at ligge bag kortet på tabletten.
+- Koden: [menu.md](../kode/menu.md).
 
-**Næste efter jeres svar 22. december 2026** (ja til valg 1-7, nej til 8): turlinjen med "Alle ture", "Næste tur", "Overrask mig" og fund 10, derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
+**Næste:** "Næste tur: … ›" i alle ture ([prompten](../prompt-naeste-tur.md)), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
