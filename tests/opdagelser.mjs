@@ -80,7 +80,7 @@ tjek('Tycho, Galilei, Huygens, Rømer og Einstein er de byggede bøger, og delen
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
-      if (!t.kapitel || ord(t.spørg) > 16 || ord(t.så) > 22 || (t.gæt?.valg.length ?? 0) < 2) fejlFl.push(`${t.id}: teksterne`);
+      if (!t.kapitel || ord(t.spørg) > 16 || ord(t.så) > 22 || Boolean(t.gæt) !== (t.id === 'kanten') || (t.mere && !t.mereSpørg)) fejlFl.push(`${t.id}: teksterne`);
       for (const o of t.ord ?? []) if (!ORDBOG.some((x) => x.id === o)) fejlFl.push(`${t.id}: ordet ${o} mangler i Ordbogen`);
     }
     if (!fl.kernesætning.includes('tynd, flad ring')) fejlFl.push('kernesætningen');
@@ -108,7 +108,7 @@ tjek('Tycho, Galilei, Huygens, Rømer og Einstein er de byggede bøger, og delen
       /ANNULO/.test(t.VEJE.sætning) && !/1659/.test(t.VEJE.sætning) && t.GÅDE.videre && t.BOGEN.intro && t.BOGEN.næste && t.BOGEN.sidst?.endsWith('?')
       && t.BOGEN.sider.every((s) => s.om) && t.OM.knap?.gaa === 'solsystem:saturn:kanten' && /Huygens havde ret/.test(t.OM.sætninger));
   }
-  tjek('fortællingen: forløbet "Saturns ører" har fire trin med kapitel, gæt og korte tekster, og "linse" og "anagram" står i Ordbogen', !fejlFl.length, fejlFl.join('; '));
+  tjek('fortællingen: forløbet "Saturns ører" har fire trin med kapitel, ét gæt (trin 3, B4) og korte tekster, og "linse" og "anagram" står i Ordbogen', !fejlFl.length, fejlFl.join('; '));
   // Test 2 (planen afsnit 7): Anagrammets 62 bogstaver passer præcist med sætningen, i 17 bunker, og ordene giver sætningen
   const A = t.ANAGRAM;
   const sorter = (x) => [...x].sort().join('');
