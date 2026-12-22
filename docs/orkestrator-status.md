@@ -1,9 +1,10 @@
 # Orkestratoren: status
 
-*Opdateret 21. december 2026 kl. 23 af orkestratoren session_01VDmQuB2vHXDTnYtCtx9yr1, afløst samme aften ([prompt-orkestrator-22dec.md](prompt-orkestrator-22dec.md)). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 22. december 2026 kl. 06.50. Den nyeste orkestrator følger [prompt-orkestrator-22dec-2.md](prompt-orkestrator-22dec-2.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Natten til 22. december:** Det, der kører, og køen med jeres go står i [prompt-orkestrator-22dec.md](prompt-orkestrator-22dec.md). Det ældre fra denne liste er flyttet til arkivet.
+- **22. december:** Det, der kører, og køen med jeres go står i [prompt-orkestrator-22dec-2.md](prompt-orkestrator-22dec-2.md).
+- **Merget natten til 22. december:** Vesta (#743), Europas skygger (#746, venter på jeres øjne) og sikkerhedstjekkene (#745).
 - **Merget 21. december:** Småtings fire rester (#734), advarslen om tokens (#737), Galilei G3 (#739) og Asteroidebæltet A3a (#740, kun kort og tal, intet kan ses endnu).
 - **Kæden af sessioner:** `get_session` viser `lineage: depth, limit 8`. Det ser ud til at være, hvor mange led en session kan starte en ny session i, og hvert orkestratorskift bruger ét led. Starter I selv en ny orkestrator, begynder tællingen forfra. Orkestratoren fra 21. december kl. 22 var led 2.
 - **Kræver jeres go:** Enceladus' og Titans isblokke over ca. 4 m væk kaster ingen skygge (rettet på Europa). Den takkede kant langs bakkens store skygge på Enceladus (#699). PR 3 i [plan-hoej-2.md](plan-hoej-2.md), kun hvis I ser kanten. Næste bog i sporet Videnskabsfolkene.
