@@ -73,7 +73,7 @@ export const VEJE = {
 export const FRI = {
   igen: 'Fortæl det igen',
   kapitler: [
-    { id: 'kast', tekst: 'Kast', linje: 'Træk ringen væk fra bjerget, og slip. Jo længere du trækker, jo mere fart får stenen.' },
+    { id: 'kast', tekst: 'Kast', linje: 'Træk ringen tilbage, og slip. Jo længere, jo mere fart.' },
   ],
   knapper: { ned: 'Langsommere', kast: 'Kast', op: 'Hurtigere' },
 };
@@ -132,9 +132,10 @@ export function vinkelEfter(k, t) {
   return hele * 2 * Math.PI + v;
 }
 
-// Tallene i ord: landingen rundes til hele hundrede kilometer ("2.200 km") og omgangen til hele minutter
+// Tallene i ord: landingen rundes til hele hundrede kilometer ("2.200 km") og omgangen til hele minutter (hele timer over fem)
 export const kmTekst = (km) => `${String(Math.round(km / 100) * 100).replace(/\B(?=(\d{3})+$)/g, '.')} km`;
 export function omgangTekst(sek) {
+  if (sek > 5 * 3600) return `ca. ${Math.round(sek / 3600)} timer`;
   const min = Math.round(sek / 60), t = Math.floor(min / 60), m = min % 60;
   return `${t} ${t === 1 ? 'time' : 'timer'}${m ? ` og ${m} ${m === 1 ? 'minut' : 'minutter'}` : ''}`;
 }

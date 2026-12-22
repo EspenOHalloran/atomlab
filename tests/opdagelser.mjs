@@ -76,7 +76,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, 
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 5) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein og Galilei (G2)
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 6) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2) og Newton (N2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -438,6 +438,39 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Newtons bog: ryggen er gyldenbrun, skriften er Fell, titlen er turens navn, og Knellers portræt fra 1689 står i KILDER.md og lav_portraet.py',
     nb.stil.ryg === '#6a4a1c' && nb.stil.rygKant === '#e0c070' && /AtomLab Fell/.test(nb.stil.skrift) && nb.titel === 'Stenen og Månen'
     && /`newton\.webp`.*Kneller.*1689/.test(læs('billeder/biblioteket/KILDER.md')) && /'newton':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
+// Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
+// bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
+// skridt, og teksterne: ét gæt med tre svar, ingen kanon og intet om, hvad der sker ved 9-11 km/s (stilguiden C3)
+{
+  const t = await bogMed('newton').tekster();
+  const { kast, kastR, vinkelEfter, kmTekst, omgangTekst, GM, JORD_R, BJERG_KM } = t;
+  const km = [4, 5, 6, 7].map((v) => Math.round(kast(v).km));
+  const ventet = [1580, 2230, 3300, 6210];
+  const otte = kast(8);
+  tjek('Newtons baner: stenen lander 1.580, 2.230, 3.300 og 6.210 km væk ved 4-7 km/s, er rundt på 112 minutter ved 8 og kommer aldrig tilbage ved 11',
+    km.every((x, i) => Math.abs(x - ventet[i]) <= 10) && [1, 2, 3, 4, 5, 6, 7].every((v) => kast(v).slags === 'lander' && (v === 1 || kast(v).km > kast(v - 1).km))
+    && [8, 9, 10].every((v) => kast(v).slags === 'bane') && Math.round(otte.tid / 60) === 112 && kast(11).slags === 'væk'
+    && kast(7.45).slags === 'lander' && kast(7.47).slags === 'bane' && kast(10.75).slags === 'bane' && kast(10.77).slags === 'væk'
+    && kmTekst(6216) === '6.200 km' && kmTekst(695) === '700 km' && omgangTekst(otte.tid) === '1 time og 52 minutter', JSON.stringify({ km, tid: otte.tid / 60 }));
+  // Newtons bevægelse i små skridt (uden formlerne): samme sted efter samme tid
+  const afvig = [4, 7, 8, 10, 11].map((v) => {
+    const k = kast(v), til = Math.min(k.tid * 0.9, 6000), dt = 0.5;
+    let x = 0, y = JORD_R + BJERG_KM, vx = v, vy = 0, tid = 0;
+    const træk = () => { const r = Math.hypot(x, y) ** 3; vx -= GM * x / r * dt / 2; vy -= GM * y / r * dt / 2; };
+    while (tid < til) { træk(); x += vx * dt; y += vy * dt; træk(); tid += dt; }
+    const u = vinkelEfter(k, tid), r = kastR(k, u);
+    return Math.hypot(r * Math.sin(u) - x, r * Math.cos(u) - y);
+  });
+  tjek('Newtons baner: stedet undervejs passer med en beregning skridt for skridt (højst 2 km), og efter en omgang er stenen ved bjerget igen',
+    afvig.every((x) => x < 2) && Math.abs(vinkelEfter(otte, otte.tid) - 2 * Math.PI) < 1e-6 && Math.abs(kastR(otte, 0) - JORD_R - BJERG_KM) < 1e-6 && vinkelEfter(kast(5), 1e5) === kast(5).vinkel, JSON.stringify(afvig));
+  const fl = forløbMed(bogMed('newton').forløb);
+  const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]);
+  const [bjerg, rundt] = fl?.trin ?? [];
+  tjek('Newtons tur: trin 1 og 2 med kapitel, ét gæt med tre svar, kernesætningen, "stenen" og ingen kanon, og ingen tekst siger, hvad der sker ved 9, 10 og 11 km i sekundet',
+    fl?.id === 'stenen-og-maanen' && fl.trin[0].id === 'bjerg' && fl.trin[1].id === 'rundt' && fl.trin.every((x) => x.kapitel && x.gør && x.så && x.mere && x.mereSpørg) && !bjerg.gæt && rundt.gæt.valg.length === 3
+    && rundt.gæt.valg.every((x) => x.svar) && /samme, som holder Månen i dens bane/.test(fl.kernesætning) && !/kanon|kugle/i.test(alt) && !/\b(9|10|11) km i sekundet/.test(alt)
+    && t.OPSLAG.find((o) => o.id === 'fortaelling')?.slags === 'scene' && t.VEJE.veje.every((x) => !x.opslag || t.OPSLAG.some((o) => o.id === x.opslag)), alt.slice(0, 300));
 }
 // Galileis tur (G2, docs/drejebog-galilei.md afsnit 5 og 14, test 4): fire trin med kapitel, gæt i de tre første (hvert valg
 // har sit svar), højst to sætninger i Så, og ingen fælde ("opdagede" den 7. januar). Prikkerne nat for nat står, hvor JPL
@@ -809,7 +842,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const { page, ctx } = await nySide({ viewport: { width: 1280, height: 700 } }, '#opdagelser');
   await vent(page, påHylden, null, 15000);
   const set = {};
-  const medTur = byggede().filter((x) => x.forløb); // en bog med kun forsiden har ingen "Begynd" (Newton til N2)
+  const medTur = byggede().filter((x) => x.forløb); // en bog med kun forsiden har ingen "Begynd"
   for (const [width, height] of [[1280, 700], [1536, 730]]) {
     await page.setViewportSize({ width, height });
     for (const b of medTur) {
@@ -823,7 +856,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
       });
     }
   }
-  tjek('"Begynd ›" er helt synlig i alle bøger med en tur på 1280×700 og 1536×730, i stedet for "›"', medTur.length >= 5 && Object.keys(set).length === 2 * medTur.length && Object.values(set).every(Boolean), JSON.stringify(set));
+  tjek('"Begynd ›" er helt synlig i alle bøger med en tur på 1280×700 og 1536×730, i stedet for "›"', medTur.length >= 6 && Object.keys(set).length === 2 * medTur.length && Object.values(set).every(Boolean), JSON.stringify(set));
   await ctx.close();
 }
 
@@ -1134,6 +1167,85 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await ctx.close();
 }
 
+// Newtons tur (N2): starter efter "Begynd". Stenen trækkes baglæns med musen i ringen og lander længere og længere væk, i trin 2
+// når den hele vejen rundt forbi bjerget, "Det så du" har kun de veje, der findes, og laboratoriet kaster med 1-11 km/s
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '&forloebstart#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  const T = () => O(() => atomlabTest.opdagelser.scene().tilstand());
+  const fase = (f) => vent(page, (f) => atomlabTest.opdagelser.forløb.fase() === f, f, 20000);
+  const klar = () => vent(page, () => atomlabTest.opdagelser.scene().tilstand().klar, null, 15000);
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('newton'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'stenen-og-maanen' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'bjerg');
+  const kapitel = await O(() => document.querySelector('#opdBog .bog-kapitel')?.textContent);
+  const kastMus = async (fart) => {
+    await klar();
+    const t = await T(), l = await O(() => atomlabTest.opdagelser.scene().lærred()), x = l.x + t.ring.x, y = l.y + t.ring.y;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - fart * t.hak * 0.5, y + 6, { steps: 3 });
+    await page.mouse.move(x - fart * t.hak, y + 6, { steps: 3 });
+    await page.mouse.up();
+    await O(() => atomlabTest.opdagelser.scene().spol());
+  };
+  await kastMus(0.2); // et for kort træk kaster ikke, men giver et vink
+  const kort = { landet: (await T()).landet, linje: await O(() => document.querySelector('.forløb-linje')?.textContent) };
+  await kastMus(7);
+  await kastMus(4);
+  const to = { ...(await T()), fase: await O(() => atomlabTest.opdagelser.forløb.fase()) };
+  await kastMus(6);
+  const trin1 = await fase('så');
+  const så1 = await T();
+  tjek('Newtons tur: "Begynd" starter "Et meget højt bjerg", et kort træk giver et vink, og tre kast med musen (7, 4 og 6 km/s) giver hvert sit tal ved landingen og Så',
+    startet && kapitel === 'Et meget højt bjerg' && !kort.landet.length && /Træk ringen længere væk/.test(kort.linje) && to.landet.join() === '7,4' && to.fase === 'gør' && trin1 && så1.landet.join() === '7,4,6'
+    && så1.tal.join() === '6.200 km,1.600 km,3.300 km', JSON.stringify({ kapitel, kort, to, så1 }));
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'rundt');
+  await klar();
+  const før2 = { ...(await T()), gæt: await O(() => document.querySelectorAll('.forløb-linje .fl-gæt').length) };
+  await page.click('.forløb-linje .fl-gæt >> nth=1');
+  await page.click('.forløb-linje .fl-handling >> text=Kast');
+  const under = await vent(page, () => { const t = atomlabTest.opdagelser.scene().tilstand(); return t.flyver && t.vinkel > Math.PI && !t.rundet; }, null, 20000); // om bag Jorden
+  const trin2 = await fase('så');
+  const så2 = { ...(await T()), så: await O(() => document.querySelector('.forløb-linje .fl-så')?.textContent) };
+  tjek('Newtons tur: Med 8 km i sekundet står stenen stille under gættet, og så flyver den om bag Jorden, forbi bjerget og videre',
+    før2.gæt === 3 && !før2.flyver && under && trin2 && så2.rundet >= 1 && så2.flyver && /tilbage til bjerget/.test(så2.så ?? ''), JSON.stringify({ før2, så2 }));
+  await page.click('.forløb-linje .fl-næste');
+  await fase('slut');
+  const slut = await læsSlutBog(page);
+  await page.click('#opdagelser .tur-slut .fl-vej >> text=Kast flere sten');
+  await vent(page, () => !atomlabTest.opdagelser.forløb.kører());
+  const lab = { ...(await T()), låst: await O(() => atomlabTest.opdagelser.låst()), knapper: await O(() => [...document.querySelectorAll('#opdBog .ts-knapper button')].map((b) => b.textContent)) };
+  const kastLab = async (fart) => { await klar(); await O((v) => { const s = atomlabTest.opdagelser.scene(); s.kast(v); s.spol(); }, fart); return { ...(await T()), linje: await O(() => document.querySelector('#opdBog .hs-linje').textContent) }; };
+  await page.click('#opdBog .ts-knapper [aria-label="Hurtigere"]');
+  const seks = await O(() => document.querySelectorAll('#opdBog .ts-knapper button')[1].textContent);
+  const lab8 = await kastLab(8), lab11 = await kastLab(11);
+  tjek('Newtons tur: "Det så du" har kernesætningen og kun de veje, der findes, og laboratoriet kaster med 1-11 km/s: rundt på 1 time og 52 minutter ved 8 og væk ved 11',
+    /samme, som holder Månen/.test(slut.tekst) && slut.veje.join('|') === 'Kast flere sten|Tag turen igen ›' && lab.lab === 'kast' && lab.maks === 11 && !lab.låst && lab.knapper.join('|') === '−|Kast med 5 km i sekundet|+'
+    && seks === 'Kast med 6 km i sekundet' && /1 time og 52 minutter/.test(lab8.linje) && lab8.rundet === 1 && /aldrig tilbage/.test(lab11.linje) && lab11.borte, JSON.stringify({ slut, lab, seks, lab8, lab11 }));
+  await page.screenshot({ path: `${UD}/newton-lab.png` });
+  await ctx.close();
+}
+// Med "reducer bevægelse" når stenen frem med det samme (N2)
+{
+  const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=stenen-og-maanen#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'bjerg', null, 20000);
+  const mål = [];
+  for (const trin of ['bjerg', 'rundt']) {
+    await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
+    await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+    await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 15000);
+    mål.push(await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(), l = document.querySelector('.forløb-linje'), c = document.querySelector('#opdBog canvas').getBoundingClientRect(); return { trin: t.trin, landet: t.landet.length, rundet: t.rundet, rulles: l.scrollHeight > l.clientHeight + 1, lærred: Math.round(Math.min(c.width, c.height)), inde: c.bottom <= innerHeight + 0.5 }; }));
+    if (trin === 'bjerg') await page.click('.forløb-linje .fl-næste');
+  }
+  tjek('Newtons tur på 844×390 med "reducer bevægelse": "Næste ›" kaster selv, stenen når frem i begge trin, og linjen ruller ikke',
+    mål[0].landet === 3 && mål[1].rundet === 1 && mål.every((m) => !m.rulles && m.lærred >= 140 && m.inde), JSON.stringify(mål));
+  await ctx.close();
+}
+
 // Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,
 // og kikkerten zoomer ind på tre stjerner, men rækken på papiret kommer først efter gættet. Trin 2 starter den 8. (med den 7.
 // som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",
@@ -1392,6 +1504,30 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Rømers tur har lærredet plads (mindst 140 px) i alle fire trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målR.length === 4 && målR.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målR));
+  // Newtons tur (N2): i begge trin har lærredet plads (også mens gættet står), og alt er inden for skærmen
+  await O(() => atomlabTest.opdagelser.hylden());
+  await O(() => atomlabTest.opdagelser.åbn('newton'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const målN = [];
+  const målNewton = () => O(() => {
+    const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
+    const c = document.querySelector('#opdBog canvas').getBoundingClientRect(), t = atomlabTest.opdagelser.scene().tilstand();
+    return { trin: t.trin, lærred: Math.round(Math.min(c.width, c.height)), inde: inde(c) && [...document.querySelectorAll('.forløb-linje button')].filter((e) => e.offsetWidth).every((e) => inde(e.getBoundingClientRect())), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  for (const trin of ['bjerg', 'rundt']) {
+    await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
+    await page.waitForTimeout(250);
+    målN.push(await målNewton());
+    await O(() => atomlabTest.opdagelser.forløb.visMigNu());
+    if (trin === 'rundt') await O(() => atomlabTest.opdagelser.scene().spol());
+    await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 25000);
+    await page.waitForTimeout(250);
+    målN.push(await målNewton());
+    if (trin === 'bjerg') await page.click('.forløb-linje .fl-næste');
+  }
+  tjek(`${navn}: i Newtons tur har lærredet plads (mindst 140 px) i begge trin, også under gættet, og alt er inden for skærmen`,
+    målN.length === 4 && målN.every((m) => m.lærred >= 140 && m.inde && !m.bred), JSON.stringify(målN));
   // Galileis tur (G2): i alle fire trin har lærredet plads, alt er inden for skærmen, og vejen op dækker ikke kapitlets titel
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('galilei'));

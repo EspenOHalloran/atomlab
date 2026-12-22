@@ -280,7 +280,7 @@ for (const [navn, opts] of størrelser) {
     nulstil: (() => { const d = document.querySelector('#dinFremgang .dialog').getBoundingClientRect(), k = document.getElementById('nulstilKnap').getBoundingClientRect(); return k.height >= 44 && k.bottom < d.bottom && document.getElementById('nulstilValg').hidden; })(),
   }));
   tjek(`${navn}: "↺ Nulstil …" kan ses øverst uden at rulle`, ture.nulstil);
-  tjek(`${navn}: "Alle ture" har alle ture og de fem bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 5 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
+  tjek(`${navn}: "Alle ture" har alle ture og de seks bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 6 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
     && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
   await p.keyboard.press('Escape');
   await p.click('.menu-ikon[data-verden="elektricitet"]');

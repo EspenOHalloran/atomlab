@@ -223,7 +223,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (!k || finger || s.auto) return n;
     if (k.slags === 'væk') return { x: W * 0.42, y: H * 0.3, R: n.R / VÆK_ZOOM };
     const fjern = k.fjernest / JORD_R;
-    if (k.slags !== 'bane' || fjern <= BUND + 0.01) return n;
+    // Når stenen er kommet rundt, glider billedet tilbage, så man kan kaste igen, og stenen kommer forbi en gang imellem
+    if (k.slags !== 'bane' || fjern <= BUND + 0.01 || (s.rundet && ur - s.glimtFra > 2)) return n;
     const bred = 2 * k.p / Math.sqrt(1 - k.q * k.q) / JORD_R;
     const R = Math.min((H - LUFT - 16) / (TOP + fjern), (W - 24) / bred);
     return { x: W / 2, y: LUFT + TOP * R, R };
@@ -699,10 +700,10 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       r.append(b);
       return b;
     };
-    const skift = (d) => () => { if (!klar()) return; s.rørt = true; s.fart = klem(s.fart + d, 1, s.maks); s.træk = s.fart * hak(); skrivKnap(); tegnIgen(); };
+    const skift = (d) => () => { if (s.auto) return; s.rørt = true; s.fart = klem(s.fart + d, 1, s.maks); if (klar()) s.træk = s.fart * hak(); skrivKnap(); tegnIgen(); };
     knap('−', tekster.knapper?.ned, skift(-1));
-    kastKnap = knap('', null, () => { if (klar()) { s.rørt = true; if (s.træk > 3) afsted(s.fart); else kastSelv(s.fart); } });
-    kastKnap.style.minWidth = '15.5em'; // knappen skifter ikke bredde ved 10 og 11 (stilguiden A10)
+    kastKnap = knap('', null, () => { if (s.auto) return; s.rørt = true; if (s.træk > 3) afsted(s.fart); else kastSelv(s.fart); });
+    kastKnap.classList.add('nw-kast'); // fast bredde, så den ikke skifter ved 10 og 11 (stilguiden A10)
     knap('+', tekster.knapper?.op, skift(1));
     linje = document.createElement('p');
     linje.className = 'hs-linje';
