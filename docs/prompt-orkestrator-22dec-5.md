@@ -16,8 +16,8 @@ Navngiv chatten "Orkestrator · 22. december (5)". Læs [prompt-orkestrator.md](
 ## Køen (højst to ad gangen, alle med brugerens go)
 1. **Færre gæt PR 1** (Forløb, høj) lige efter "Næste tur": prompten står nederst i [plan-faerre-gaet.md](plan-faerre-gaet.md).
 2. **Færre gæt PR 2, Gåderne** (medium, planens afsnit 4 og 5) på den næste ledige plads. **Derefter prøver brugeren**, før PR 3-7 bygges.
-3. **Testenes tid** (Småting, høj): [prompt-test-tid.md](prompt-test-tid.md). Kun trin 1.
-4. **Detaljerne længere ud på Normal** (Måner, høj): [prompt-normal-afstand.md](prompt-normal-afstand.md).
+3. **Detaljerne længere ud på Normal** (Måner, høj): [prompt-normal-afstand.md](prompt-normal-afstand.md). Før testene, brugerens ønske.
+4. **Testenes tid** (Småting, høj): [prompt-test-tid.md](prompt-test-tid.md). Kun trin 1.
 5. Resten af køen i [koereplan.md](koereplan.md) fra linje 3. Fund 2 (Værkstedet) må ikke køre samtidig med glimtene.
 
 ## Venter på brugeren
