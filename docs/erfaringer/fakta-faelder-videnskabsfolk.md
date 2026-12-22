@@ -54,6 +54,7 @@
 - "Galilei forstod, at de var måner, da han så fire den 13." (citatet ved Jupiter indtil 21. december 2026). Han slog fast den 11., mens han kun havde set tre, at de går rundt om Jupiter (blad 18 forside).
 - "Ingen kikkert i 1610 kunne skille Io og Europa ad den 7. januar." Der er ingen kilde, og en linse på 38 mm kan i teorien skille ca. 3″ (de stod 5,7″ fra hinanden). Skriv kun afstanden og det, han tegnede (G3).
 - En oversættelse fra latin kontrolleres mod en gammel, fri oversættelse: Carlos' engelske af *Sidereus Nuncius* (1880) ligger på archive.org (`siderealmessenge80gali`), når Gutenberg er lukket. OCR-teksten har to mellemrum mellem ordene, så klem dem sammen, før der søges.
+- Ligner et ord i en gammel bog en trykfejl (Galileis "exitare tamen cæpit"), så se det på siden, og slå det op i en senere udgave (Favaro 1892 på archive.org), før det rettes. Skriv bogens stavemåde, og nævn rettelsen i noten (22. december 2026).
 *Tycho Brahe (V1, drejebogen 19. november 2026). Kilderne står i [fakta-videnskabsfolk/tycho.md](../fakta-videnskabsfolk/tycho.md).*
 - "Tycho spurgte sine tjenere og nogle bønder, om de kunne se stjernen." Det står ikke i *De nova stella*: Han skriver kun, at "andre" kunne se den, når han viste dem stedet. Skriv "andre".
 - "Han målte stjernen højt og lavt samme nat." I november stod Cassiopeia lavest om formiddagen, når det var lyst. Han målte over flere måneder.
