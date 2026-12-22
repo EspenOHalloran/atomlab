@@ -1,12 +1,14 @@
 # Lige nu: Lys og farver
 
-*Startet 22. december 2026 efter jeres go ("Byg løs. Vi må teste senere"). Planen med fire PR'er er [plan-lys.md](../plan-lys.md), drejebogen [drejebog-lys.md](../drejebog-lys.md).*
+*Startet 22. december 2026 efter jeres go ("Byg løs. Vi må teste senere"). Planen med fire PR'er er [plan-lys.md](../plan-lys.md), drejebogen [drejebog-lys.md](../drejebog-lys.md), koden [kode/lys.md](../kode/lys.md).*
 
 ## Senest lavet
-**I gang, ikke merget:** PR 1 på grenen `claude/lys-1` (22. december 2026). Anden session: Regnbuen er ren hele vejen, lampen tændes i mørke og folder den ud (wow-øjeblikket), støvkorn i viften, trækkene er prøvet med mus og finger, teksterne er faktatjekket, prisme, spektrum og spektrallinje står i Ordbogen, fire grundstoffer linker hertil, og `tests/lys.mjs` består (12 tjek). Tredje session: turens billede på Ture-kortet, `karrusel` med to dele i Elektricitet (184 tjek), og lampens skygger regnes kun, når noget flytter sig (`lys` har nu 13 tjek). Panelerne kan foldes, og navnene i scenen står ved deres egen skål på lave skærme (`lys`: 14 tjek). **Mangler:** hele samlingen skal være grøn (startet 22. december kl. 19.20 UTC), de fælles dokumenter (punkt 6 i prompten), PR og merge.
+**PR 1, "Flammens stregkode" (22. december 2026, tre sessioner, status prøve):** Ny del nr. 2 i Elektricitet med turens trin 1-3 og et laboratorium. Man trækker salte hen i flammen, lampen tændes i mørke og folder regnbuen ud (wow-øjeblikket), natrium giver kun én gul streg, og stregkoderne samles på en tavle. Prisme, spektrum og spektrallinje står i Ordbogen, og hydrogen, lithium, natrium og kalium linker hertil. Panelerne kan foldes, turen har sit billede på Ture-kortet, og lampens skygger regnes kun, når noget flytter sig. Test: `lys` (14 tjek).
+
+**Ikke afprøvet af jer:** nr. 25 i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt.
 
 ## Næste
-En ny session gør PR 1 færdig: prompten og listen er [prompt-lys-1c.md](../prompt-lys-1c.md) (Opus, høj). Så PR 2 "Solens kant" (prompten står i [plan-lys.md](../plan-lys.md)).
+PR 2 "Solens kant" i en ny session: prompten står i [plan-lys.md](../plan-lys.md).
 
 ## Spørgsmål til jer
 Ingen. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
