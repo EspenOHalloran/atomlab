@@ -332,7 +332,7 @@ Object.assign(SIDER, {
     videre: [sted('ahuna', 'Ahuna Mons'), sted('ceres', 'Hele Ceres')],
     // C10, G1, G9 (Cerealia Tholus: 3 km bred, 340 m høj)
     nørd: '<p><b>Pletterne har navne:</b> Den store i midten hedder Cerealia Facula og er ca. 15 km bred. De mindre mod øst hedder Vinalia Faculae. "Facula" betyder lys plet.</p>'
-      + '<p><b>Kuplen:</b> Midt i den store plet er der en kuppel, ca. 3 km bred og 340 m høj. Den blev nok presset op, da saltvand frøs under den.</p>'
+      + '<p><b>Kuplen:</b> Midt i den store plet er der en kuppel, ca. 3 km bred og 340 m høj. Måske blev den presset op, da saltvand frøs under den: Vand fylder mere, når det bliver til is.</p>'
       + '<p><b>Hvor lyst?</b> Den store plet kaster i snit ca. 6 gange så meget lys tilbage som resten af Ceres. Det friskeste salt er endnu lysere.</p>',
     ærligt: PLETTER_TÆT + ÆRLIGT_STED,
   },

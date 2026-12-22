@@ -1,12 +1,18 @@
 // Ceres i Asteroidebæltet (A3c, js/asteroider/klode.js): flyvningen fra Vesta, pletterne, stederne og vejen ud.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { KLODER, STEDER } from '../js/data/asteroider/kloder.js';
+import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
 
 let fejl = 0;
 const tjek = (navn, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn}${ok || info === '' ? '' : ` (${info})`}`); if (!ok) fejl++; };
 // Pletterne ligger i Occator (92 km bredt)
 const km = (a, b) => { const g = Math.PI / 180, R = KLODER.ceres.radius; return R * g * Math.hypot(a.bredde - b.bredde, (a.længde - b.længde) * Math.cos(a.bredde * g)); };
 tjek('pletterne ligger i Occator, og Cerealia i midten', km(STEDER.cerealia, STEDER.occator) < 8 && km(STEDER.vinalia, STEDER.occator) < 40, [km(STEDER.cerealia, STEDER.occator), km(STEDER.vinalia, STEDER.occator)].join());
+// Teksterne: hvert sted har sin egen side, og man kan komme til Ceres fra bæltet og Vesta
+const sider = ['ceres', 'occator', 'ahuna'];
+tjek('hvert sted har to tal, sin egen tekst, 1-4 spørgsmål, "Vil du vide mere?" og "Ærligt talt"', sider.every((x) => SIDER[x]?.tal.length === 2 && SIDER[x].kort !== SIDE.kort && SIDER[x].emner.length >= 1 && SIDER[x].emner.length <= 4 && SIDER[x].nørd && SIDER[x].ærligt), sider.filter((x) => !SIDER[x]).join());
+tjek('teksterne er forsigtige: dværgplaneten "her", måske flydende saltvand, og pletterne lyser ikke selv', /eneste dværgplanet her/.test(SIDER.ceres.kort) && /kan stadig være flydende saltvand/.test(JSON.stringify(SIDER.occator.emner)) && [SIDER.ceres, SIDER.occator].every((x) => /lyser ikke selv/.test(x.ærligt)));
+tjek('Ceres kan nås fra bæltet og fra Vesta', [SIDE, SIDER.vesta].every((x) => x.videre.join().includes('data-sted="ceres"')));
 
 const browser = await chromium.launch({ args: ARGS });
 const konsol = [], side = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -18,6 +24,7 @@ await side.evaluate(() => window.atomlabTest.solsystem.vælg('asteroider'));
 await side.waitForFunction(() => window.atomlabTest.solsystem.fænomen()?.hentet?.(), null, { timeout: 60000 });
 const f = (kode, a) => side.evaluate(([k, x]) => new Function('t', 's', 'a', `return (${k})(t, s, a)`)(window.atomlabTest.solsystem.fænomen(), window.atomlabTest.solsystem, x), [kode.toString(), a]);
 const billeder = () => side.evaluate(async () => { const { lager } = await import('./js/solsystem/hent.js'); return [...lager.keys()].filter((n) => /^asteroider\/(vesta|ceres)/.test(n)); });
+const panel = () => side.evaluate(() => document.querySelector('#solsystem .højre-panel').textContent);
 const klar = () => side.waitForFunction(() => { const k = window.atomlabTest.solsystem.fænomen().klode.tilstand(); return k.kort && k.tabel && k.net === 2 && !k.påVej; }, null, { timeout: 60000 });
 await f((t, s) => { s.sætTid('pause'); t.hop(); t.sætDato(Date.UTC(2026, 11, 21)); t.gå('vesta'); t.dyk.hop(); });
 await klar();
@@ -36,7 +43,9 @@ const kort = await billeder();
 tjek('fremme ved Ceres i marts 2015, og de to pletter lyser i sollyset', hele.id === 'ceres' && hele.dato === Date.UTC(2015, 2, 6) && hele.sol > 30 && hele.pletter.join() === 'cerealia,vinalia' && hele.høj > 1000, JSON.stringify(hele));
 tjek('Vestas kort er frigivet, og kun Ceres\' er hentet', kort.length >= 7 && kort.every((n) => n.includes('ceres')), kort.join());
 
-// Stederne: over jorden på hele vejen, Solen lavt, det rigtige net og ingen glød tæt på
+tjek('panelet ved Ceres viser Ceres\' tekst og ikke bæltets', await panel().then((x) => x.includes(SIDER.ceres.kort) && !x.includes(SIDE.kort)));
+
+// Stederne: over jorden på hele vejen, Solen lavt, stedets egen tekst og skilt, det rigtige net og ingen glød tæt på
 for (const [id, maksSol] of [['occator', 26], ['ahuna', 20]]) {
   await f((t, s, a) => { t.gå(a); t.dyk.frys(true); }, id);
   let lavest = Infinity;
@@ -44,6 +53,8 @@ for (const [id, maksSol] of [['occator', 26], ['ahuna', 20]]) {
   await f((t) => { t.dyk.frys(false); t.dyk.hop(); });
   await side.waitForTimeout(300);
   const r = await f((t, s, a) => ({ sted: t.sted(), høj: t.klode.højde(), sol: t.klode.sol(a), net: t.klode.skygger().net.join(), pletter: t.klode.tilstand().pletter }), id);
+  const skilte = await side.evaluate(() => [...document.querySelectorAll('#solsystem .ob-navn')].filter((e) => !e.hidden).map((e) => e.textContent.trim()));
+  tjek(`${id}: panelet viser stedets tekst, og skiltet står der`, (await panel()).includes(SIDER[id].kort) && skilte.includes(TEKST.stedSkilte[TEKST.skilteVed[id][0]]), skilte.join());
   tjek(`${id}: over jorden på hele vejen, Solen står lavt, og kun stedets net er tændt`, r.sted === id && lavest > 2 && r.sol > 5 && r.sol < maksSol && r.net === id && !r.pletter.length, JSON.stringify({ lavest, ...r }));
 }
 
