@@ -164,10 +164,13 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     g.drawImage(img, 0, 0);
     const d = g.getImageData(0, 0, img.width, img.height).data;
     const lys = (x, y) => { const i = (Math.round(y) * img.width + Math.round(x)) * 4; return (d[i] + d[i + 1] + d[i + 2]) / 3; };
-    // Den første lyse pixel ud fra midten: op, op til venstre og op til højre (nedad går skiven hen foran skyggen)
+    // Den første lyse pixel ud fra midten: op, op til venstre og op til højre (nedad går skiven hen foran skyggen).
+    // Over 6 og ikke 12 (22. december 2026): På tabletten lyser fotonringen kun 12-14 på den side, der drejer væk fra os
+    // (halv opløsning og FXAA), så den blev nogle gange sprunget over, og testen fandt en stjerne ved 1,06 eller 1,36.
+    // Inde i skyggen er der 0, så 6 er også et skrappere krav til, at den er sort.
     const kant = [90, 135, 45].map((v) => {
       const a = (v * Math.PI) / 180;
-      for (let r = 0; r < sk.r * 1.5; r += 0.5) if (lys(sk.x + Math.cos(a) * r, sk.y - Math.sin(a) * r) > 12) return r / sk.r;
+      for (let r = 0; r < sk.r * 1.5; r += 0.5) if (lys(sk.x + Math.cos(a) * r, sk.y - Math.sin(a) * r) > 6) return r / sk.r;
       return null;
     });
     const felt = (cx, cy) => { let s = 0, n = 0; for (let y = cy - 10; y <= cy + 10; y++) for (let x = cx - 10; x <= cx + 10; x++) { s += lys(x, y); n++; } return s / n; };

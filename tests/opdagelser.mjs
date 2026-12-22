@@ -2299,7 +2299,10 @@ for (const [navn, opsætning] of [['bladet', { viewport: { width: 1280, height: 
     for (const side of ['forside', 'tiden', 'om']) {
       await O(() => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== 'forside' && v.bladr(-1)); });
       await O((s) => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== s && v.bladr(1)); }, side);
-      await page.waitForTimeout(700);
+      // Bladet, der vendes, er en kopi af det gamle opslag og kan også rulle, så det skal være væk, og siderne hentet. Så to
+      // billeder, for bjælken sættes i det næste billede (en fast ventetid på 700 ms var for kort 2 af 5 gange)
+      await vent(page, () => !document.querySelector('#opdBog .bog-blad') && [...document.querySelectorAll('#opdBog img')].every((i) => i.complete || i.loading === 'lazy'), null, 15000);
+      await O(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       størrelser[`${w}x${h} ${side}`] = await O(() => {
         const ramme = document.querySelector('#opdBog > .bog-ramme').getBoundingClientRect(), nav = document.querySelector('#opdBog .bog-bund').getBoundingClientRect();
         const lag = [...document.querySelectorAll('#opdBog .bog-rul:not([hidden])')].map((l) => l.getBoundingClientRect());
