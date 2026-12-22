@@ -34,7 +34,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
 5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
 
-**Planen for færre gæt i turene** (go givet før, Forløb, kun et dokument) tages, når Forløb har en ledig plads.
+**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). Venter på jeres svar på de otte valg i afsnit 6 (anbefaling: ja til 1-7, nej til 8). PR 1 (Forløb) først efter "Næste tur", for begge retter `js/forloeb.js`.
 
 ## Venter på et go
 - **Grafikindstillingen "Høj" på pc'er, der kan klare det (jeres go 7. december 2026):** efter L4 (Titan), [prompt-grafik-hoej.md](prompt-grafik-hoej.md). Skygger og detalje tæt på først, kun ét ekstra niveau.
