@@ -2164,9 +2164,9 @@ for (const [navn, opsætning] of [
     const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
     const ses = (s) => { const x = document.querySelector(s)?.getBoundingClientRect(); return !!x && x.top >= ramme.top - 0.5 && x.top < ramme.bottom && x.left >= 0 && x.right <= innerWidth + 0.5; };
     const v = document.querySelector('#opdBog .bog-vignet');
-    // "Begynd" (E2) ses uden at rulle: helt inden for bogens ramme og skærmen
+    // "Begynd" (E2) ses uden at rulle: i rækken under bogen (22. december 2026) og helt inden for skærmen
     const k = document.querySelector('#opdBog .bog-begynd')?.getBoundingClientRect();
-    const begynd = !!k && k.top >= ramme.top - 0.5 && k.bottom <= Math.min(ramme.bottom, innerHeight) + 0.5 && k.height >= 44;
+    const begynd = !!k && k.top >= ramme.bottom && k.bottom <= innerHeight + 0.5 && k.left >= 0 && k.right <= innerWidth + 0.5 && k.height >= 44;
     return { portræt: ses('#opdBog .bog-portræt img'), titel: ses('#opdBog .bog-titel'), intro: ses('#opdBog .bog-intro-tekst'), vignet: !v?.offsetWidth || (v.getBoundingClientRect().right <= innerWidth + 0.5 && v.getBoundingClientRect().left >= 0), bred: document.documentElement.scrollWidth > innerWidth + 1, begynd };
   });
   tjek(`${navn}: Einsteins forside har portrættet, spørgsmålet, introduktionen og "Begynd" fremme uden at rulle, vignetten er inden for skærmen, og intet går ud til siden`, ef.portræt && ef.titel && ef.intro && ef.vignet && !ef.bred && ef.begynd, JSON.stringify(ef));
