@@ -36,6 +36,8 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 **Testenes tid** (jeres go 22. december 2026: "Ja, mål testene", kun trin 1: mål, de længste først, del dem, tre ad gangen mod to): [prompt-test-tid.md](prompt-test-tid.md), Småting, høj, efter plasma og glimt og efter færre gæt PR 2. Smallere valg og GitHub Actions har intet go.
 
+**Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](prompt-normal-afstand.md), Måner, høj, efter testenes tid. Måles på Iris Xe bagefter.
+
 **Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (Forløb, høj) starter lige efter "Næste tur", for begge retter `js/forloeb.js`, og går foran P1 og P2. PR 2 (Gåderne, medium) tager den næste ledige plads. **Derefter stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
 
 ## Venter på et go
