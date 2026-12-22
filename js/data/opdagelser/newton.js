@@ -3,6 +3,8 @@
 // i Node kan læse dem.
 //
 // N1 (22. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (E20 fund 6, stilguiden A9).
+// N2 (22. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/newton.js, tegningen i js/bog/newton.js) og banerne
+// bag den: kast(fart), kastR, stedEfter og omgangTekst.
 
 // Bjergets top på vignetten, målt i jordradier fra Jordens midte: alt for højt, også på kobberstikket fra
 // 1728 (1,17), men vignetten er så lille, at buerne ellers forsvinder i Jordens kant
@@ -51,4 +53,88 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
+  // Turen (N2, trin 1-2; trin 3-4 kommer i N3): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
+  // opslaget et lille laboratorium
+  { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
 ];
+
+// Vejene fra "Det så du". Kun dem, der findes: Månetesten er den vigtige vej, når den er bygget i N4. her: man bliver i
+// opslaget, som er laboratoriet (js/opdagelser.js)
+export const VEJE = {
+  sætning: 'Nu bestemmer du selv, hvor meget fart stenen får.',
+  veje: [
+    { tekst: 'Kast flere sten', her: true, primær: true },
+    { tekst: 'Tag turen igen', igen: true },
+  ],
+};
+
+// Laboratoriet efter turen. N3 giver to kapitler mere ("Ud til Månen" og "To ure"). Linjen siger ikke, hvad der sker ved 9, 10
+// og 11 km/s: Det er det, man selv finder (stilguiden C3)
+export const FRI = {
+  igen: 'Fortæl det igen',
+  kapitler: [
+    { id: 'kast', tekst: 'Kast', linje: 'Træk ringen væk fra bjerget, og slip. Jo længere du trækker, jo mere fart får stenen.' },
+  ],
+  knapper: { ned: 'Langsommere', kast: 'Kast', op: 'Hurtigere' },
+};
+
+// ---------- Stenens baner (turens trin 1-2 og laboratoriet) ----------
+// Regnet uden luft og uden Jordens drejning (Newton: "that there is no air about the Earth"), med Jordens masse samlet i
+// midten. Bjerget er 510 km højt (0,08 jordradier). Længder i kilometer, tider i sekunder, vinkler i radianer med uret fra
+// bjerget. Under 7,46 km/s lander stenen, op til 10,76 km/s er banen lukket, og derover kommer den aldrig tilbage
+export const GM = 398600; // km³/s², Jordens tyngde
+export const JORD_R = 6371;
+export const BJERG_KM = 510;
+const R0 = JORD_R + BJERG_KM;
+
+// Et vandret kast fra bjergets top med farten fart (km/s). q er banens excentricitet med fortegn: negativ, når bjerget er det
+// fjerneste punkt (farten er for lille til en cirkel), og positiv, når det er det nærmeste. slags: 'lander', 'bane' eller
+// 'væk'. vinkel og km: landingsstedet (rundt langs jorden fra bjergets fod). tid: faldet eller en hel omgang. fjernest: hvor
+// langt væk fra Jordens midte banen når
+export function kast(fart) {
+  const q = fart * fart * R0 / GM - 1, p = R0 * (1 + q);
+  const k = { fart, q, p, slags: 'bane', vinkel: null, km: null, tid: Infinity, fjernest: q >= 1 ? Infinity : q > 0 ? p / (1 - q) : R0 };
+  if (q >= 1) k.slags = 'væk';
+  else if (q < 0 && p / (1 - q) < JORD_R) { // det nærmeste punkt ligger inde i Jorden
+    k.slags = 'lander';
+    k.vinkel = Math.acos((p / JORD_R - 1) / q);
+    k.km = k.vinkel * JORD_R;
+    k.tid = tidTil(k, k.vinkel);
+  } else k.tid = omløb(k);
+  return k;
+}
+const halvakse = (k) => k.p / (1 - k.q * k.q);
+const omløb = (k) => 2 * Math.PI * Math.sqrt(halvakse(k) ** 3 / GM);
+
+// Afstanden til Jordens midte, når stenen er v rundt fra bjerget
+export const kastR = (k, v) => k.p / (1 + k.q * Math.cos(v));
+
+// Tiden fra kastet til vinklen v (0 til 2π) i en lukket bane (Keplers ligning, regnet fra kastet: E er 0 ved bjerget)
+function tidTil(k, v) {
+  const E = 2 * Math.atan2(Math.sqrt(1 - k.q) * Math.sin(v / 2), Math.sqrt(1 + k.q) * Math.cos(v / 2));
+  return (E - k.q * Math.sin(E)) * omløb(k) / (2 * Math.PI);
+}
+
+// Vinklen, stenen er nået til efter t sekunder. En sten, der lander, bliver liggende, og i en lukket bane tæller vinklen
+// videre over 2π. q med fortegn giver den samme ligning i begge ender af ellipsen: M = E − q · sin E
+export function vinkelEfter(k, t) {
+  if (k.slags === 'lander' && t >= k.tid) return k.vinkel;
+  if (k.slags === 'væk') {
+    const M = t * Math.sqrt(GM / Math.abs(halvakse(k)) ** 3);
+    let F = Math.asinh(M / k.q);
+    for (let i = 0; i < 30; i++) F -= (k.q * Math.sinh(F) - F - M) / (k.q * Math.cosh(F) - 1);
+    return 2 * Math.atan(Math.sqrt((k.q + 1) / (k.q - 1)) * Math.tanh(F / 2));
+  }
+  const alt = 2 * Math.PI * t / omløb(k), hele = Math.floor(alt / (2 * Math.PI)), M = alt - hele * 2 * Math.PI;
+  let E = M + k.q * Math.sin(M);
+  for (let i = 0; i < 30; i++) E -= (E - k.q * Math.sin(E) - M) / (1 - k.q * Math.cos(E));
+  const v = 2 * Math.atan2(Math.sqrt(1 + k.q) * Math.sin(E / 2), Math.sqrt(1 - k.q) * Math.cos(E / 2));
+  return hele * 2 * Math.PI + v;
+}
+
+// Tallene i ord: landingen rundes til hele hundrede kilometer ("2.200 km") og omgangen til hele minutter
+export const kmTekst = (km) => `${String(Math.round(km / 100) * 100).replace(/\B(?=(\d{3})+$)/g, '.')} km`;
+export function omgangTekst(sek) {
+  const min = Math.round(sek / 60), t = Math.floor(min / 60), m = min % 60;
+  return `${t} ${t === 1 ? 'time' : 'timer'}${m ? ` og ${m} ${m === 1 ? 'minut' : 'minutter'}` : ''}`;
+}
