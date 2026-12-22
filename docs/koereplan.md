@@ -34,7 +34,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
 5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
 
-**Testenes tid** (jeres go 22. december 2026: "Ja, mål testene", kun trin 1: mål, de længste først, del dem, tre ad gangen mod to): [prompt-test-tid.md](prompt-test-tid.md), Småting, høj, efter detaljerne på Normal (jeres rækkefølge 22. december 2026). Smallere valg og GitHub Actions har intet go.
+**Testenes tid** trin 1 er lavet 22. december 2026 ([prompten](arkiv/prompt-test-tid.md), [tallene](erfaringer/testvaerktoejet.md)): 44 → ca. 31 min. Smallere valg i `--ændret` og GitHub Actions har intet go og venter på jeres svar.
 
 **Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](arkiv/prompt-normal-afstand.md), Måner. **Lavet 22. december 2026**, venter på jeres måling på Iris Xe (Ikke afprøvet nr. 16).
 

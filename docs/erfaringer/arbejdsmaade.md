@@ -12,7 +12,7 @@
 - **Udregninger inde i siden:** Statistik (fx ramme-procent) laves i én `page.evaluate`, så tiden ikke går imens.
 - **Frys tiden til skærmbilleder** (fx `atomlabTest.fusion.rejseTid(t)`). Testbrowseren tegner kun 3-4 billeder i sekundet, og et skærmbillede tager ca. et sekund.
 - **Skærmbilleder i alle størrelser** samlet i ét billede pr. skærm (pc, tablet på højkant, telefon begge veje) gør det hurtigt at se forskelle og ting, der overlapper.
-- **Højst to tests ad gangen.** Før fejlede testene tilfældigt, når flere browsere kørte på én gang. Med hurtig tegning og færre faste ventetider bestod alle 18 tests i to hele kørsler med to ad gangen (10,3 og 10,2 minutter mod 14,8 med én ad gangen). Fejler en test sammen med en anden, kører `koer-alle.mjs` den igen alene og skriver "OBS".
+- **Højst tre tests ad gangen** (to indtil 22. december 2026, [målingen](testvaerktoejet.md)). Før fejlede testene tilfældigt, når flere browsere kørte på én gang. Med hurtig tegning og færre faste ventetider bestod alle 18 tests i to hele kørsler med to ad gangen (10,3 og 10,2 minutter mod 14,8 med én ad gangen). Fejler en test sammen med en anden, kører `koer-alle.mjs` den igen alene og skriver "OBS".
 - **Små fælles byggeklodser** frem for kopier: beskeder (`visBesked`), guiden (`startGuide`) og pausen (`lavPause`) bruges flere steder, så de opfører sig ens.
 - **"Næste skridt" og "Vis mig"** hjælper meget med at komme i gang. "Vis mig" må ikke klare opgaver for en.
 - **Vent på testene inden for samme tur** (vent på resultatet i stedet for at afslutte), så der ikke bliver pushet utestet kode.
