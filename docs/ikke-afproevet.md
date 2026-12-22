@@ -65,3 +65,8 @@
   - *Gør:* Lad ham tage en kort tur færdig, fx "Dit første atom", og se, hvad han trykker på til sidst.
   - *Se efter:* Ser han "Næste tur: Når atomer mødes ›" ved siden af "Byg videre selv", og ved han, hvad de to knapper gør? Prøv også "Næste tur" efter "Rundt om Solen" og efter en bog.
   - *Godt nok:* Han vælger selv en af dem uden at spørge, og kortet skal ikke rulles.
+- **13. Færre gæt i Gåderne (Tab A11 eller telefonen, ca. 5 min, gerne med jeres søn):**
+  - *Hvor:* Biblioteket › Gåderne › "Hvor blev antistoffet af?" (eller en anden gåde).
+  - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
+  - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
+  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).

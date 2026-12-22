@@ -24,7 +24,7 @@ for (const [navn, [w, h, touch]] of Object.entries(STØRRELSER)) {
   await page.waitForTimeout(7000);
   await page.screenshot({ path: `${UD}/gaader-${navn}-${mærke}.png` });
   // Efter gættet (kurven under hullet)
-  await page.click('#gaadeTrin .fl-gæt[data-gaet="0"]');
+  await page.click('#gaadeTrin .fl-næste');
   await page.waitForTimeout(5000);
   await page.screenshot({ path: `${UD}/gaader-gaet-${navn}-${mærke}.png` });
   // Dykket midtvejs
