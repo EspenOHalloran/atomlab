@@ -43,6 +43,9 @@ const kort = await billeder();
 tjek('fremme ved Ceres i marts 2015, og de to pletter lyser i sollyset', hele.id === 'ceres' && hele.dato === Date.UTC(2015, 2, 6) && hele.sol > 30 && hele.pletter.join() === 'cerealia,vinalia' && hele.høj > 1000, JSON.stringify(hele));
 tjek('Vestas kort er frigivet, og kun Ceres\' er hentet', kort.length >= 7 && kort.every((n) => n.includes('ceres')), kort.join());
 
+// (formindskede udgaver af et højdekort i to bytes gav prikkede kurver i Occators bund, se hent.js)
+const mip = await side.evaluate(async () => { const { lager } = await import('./js/solsystem/hent.js'); return [...lager].filter(([n]) => /ceres-(occator|ahuna)-hoejde/.test(n)).map(([, b]) => b.tekstur.generateMipmaps); });
+tjek('højdekortene ved stederne har ingen mipmaps', mip.length === 2 && mip.every((x) => x === false), mip.join());
 tjek('panelet ved Ceres viser Ceres\' tekst og ikke bæltets', await panel().then((x) => x.includes(SIDER.ceres.kort) && !x.includes(SIDE.kort)));
 
 // Stederne: over jorden på hele vejen, Solen lavt, stedets egen tekst og skilt, det rigtige net og ingen glød tæt på
@@ -53,6 +56,7 @@ for (const [id, maksSol] of [['occator', 26], ['ahuna', 20]]) {
   await f((t) => { t.dyk.frys(false); t.dyk.hop(); });
   await side.waitForTimeout(300);
   const r = await f((t, s, a) => ({ sted: t.sted(), høj: t.klode.højde(), sol: t.klode.sol(a), net: t.klode.skygger().net.join(), pletter: t.klode.tilstand().pletter }), id);
+  if (id === 'occator') tjek('saltet har et skilt, men ingen ring oven i sig', await side.evaluate((x) => { const e = [...document.querySelectorAll('#solsystem .ob-navn')].find((y) => !y.hidden && y.textContent.trim() === x); return Boolean(e) && getComputedStyle(e.querySelector('.ob-ring')).display === 'none'; }, TEKST.stedSkilte.cerealia));
   const skilte = await side.evaluate(() => [...document.querySelectorAll('#solsystem .ob-navn')].filter((e) => !e.hidden).map((e) => e.textContent.trim()));
   tjek(`${id}: panelet viser stedets tekst, og skiltet står der`, (await panel()).includes(SIDER[id].kort) && skilte.includes(TEKST.stedSkilte[TEKST.skilteVed[id][0]]), skilte.join());
   tjek(`${id}: over jorden på hele vejen, Solen står lavt, og kun stedets net er tændt`, r.sted === id && lavest > 2 && r.sol > 5 && r.sol < maksSol && r.net === id && !r.pletter.length, JSON.stringify({ lavest, ...r }));
