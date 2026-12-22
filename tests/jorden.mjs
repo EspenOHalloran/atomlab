@@ -20,6 +20,10 @@ const vinkelForskel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   tjek(`Solen: alle ${ANTAL_PLETTER} pletter ligger ved 5-35° bredde`, bredder.every((b) => b >= 5 && b <= 35), bredder.join());
   // stjerne() bruges stadig af Kosmos, Solstorm og Stjerneovnen, men ikke af Solen
   const kilde = (f) => readFileSync(new URL(`../js/${f}`, import.meta.url), 'utf8');
+  // Kornene ser kun på de 8 nærmeste celler. Det giver kun det rigtige billede, når loftet over afstanden er højst (1 - udsvinget)²
+  const nye = kilde('kosmos/solen.js').split('#else')[1];
+  const tal = (n) => Number(nye.match(new RegExp(`#define ${n} ([0-9.]+)`))[1]);
+  tjek(`Solen: kornene med 8 naboer har loftet ${tal('LOFT')} (højst ${((1 - tal('UDSVING')) ** 2).toFixed(4)}), så der ingen revner er`, tal('LOFT') <= (1 - tal('UDSVING')) ** 2 + 1e-9 && tal('FRA') === 0);
   tjek('Solen har sin egen shader, og Solstorm, overblikket og Stjerneovnen bruger stadig stjerne()',
     !/stjerne\(/.test(kilde('kosmos/solen.js').replace(/\/\/.*$/gm, '')) && ['kosmos/solstorm.js', 'kosmos/overblik.js', 'fusion.js'].every((f) => /stjerne\(/.test(kilde(f))));
 }
@@ -97,6 +101,29 @@ const solTekst = await s.textContent('#solsystemTekst');
 tjek('Solen: tekst om fusion og 109 Jorder', /fusion/.test(solTekst) && /109 Jorder/.test(solTekst));
 tjek('Solen: link til Stjerneovnen', (await s.getAttribute('#solsystemTekst a:has-text("Stjerneovnen")', 'href')) === '#fusion');
 tjek('Solen: Solens egen shader bruges', (await f(s, 'f.shader()')) === 'solen');
+// Koronaen og buerne (3D-reviewets nr. 2, 22. december 2026)
+{
+  const k = await f(s, 'f.korona()');
+  tjek('Solen: koronaen vises med tre lag på pc', k.vist && k.lag === 3, JSON.stringify(k));
+  // 40 s i spring på 1 s: antallet af buer, den højeste og hvor langt fra kanten de er midt i livet
+  const forløb = await s.evaluate(() => {
+    const S = atomlabTest.solsystem, ud = [];
+    S.kameraFrem();
+    for (let i = 0; i < 40; i++) { S.spol(1); ud.push(S.fænomen().buer()); }
+    return ud;
+  });
+  const senere = forløb.slice(10);
+  tjek('Solen: efter 10 s er der hele tiden 1-3 buer, og for det meste mindst to', senere.every((b) => b.length >= 1 && b.length <= 3) && senere.filter((b) => b.length >= 2).length > 20, senere.map((b) => b.length).join(''));
+  const midt = senere.flat().filter((b) => b.k > 0.4 && b.k < 0.6), alle = senere.flat();
+  tjek('Solen: buerne rejser sig og falder ned (højest midt i livet, højst 0,36 solradier)', midt.length > 3 && Math.max(...alle.filter((b) => b.k < 0.1).map((b) => b.højde), 0) < Math.min(...midt.map((b) => b.højde)) && Math.max(...alle.map((b) => b.højde)) < 0.361, midt.map((b) => b.højde.toFixed(2)).join());
+  tjek('Solen: buerne står ved kanten midt i livet', midt.every((b) => Math.abs(b.fraKanten) < 35), midt.map((b) => b.fraKanten.toFixed(0)).join());
+  await s.evaluate(() => atomlabTest.solsystem.sætTid('pause'));
+  const før = await f(s, '[f.korona().tid, f.buer()]');
+  await s.waitForTimeout(400);
+  tjek('Solen: korona og buer står stille på pause', JSON.stringify(før) === JSON.stringify(await f(s, '[f.korona().tid, f.buer()]')));
+  await s.evaluate(() => atomlabTest.solsystem.sætTid('spil'));
+  tjek('Solen: "Ærligt talt" siger, at koronaen er en million gange svagere, med vej til Formørkelser', /en million gange svagere/.test(solTekst) && (await s.evaluate(() => atomlabTest.solsystem.side().knapper.some((x) => x.mål === 'solsystem:formoerkelser' && x.findes))));
+}
 tjek('Solen: der er solpletter at se', (await f(s, 'f.pletter()')).length >= 3);
 const radier = await f(s, 'f.radier()');
 tjek(`Solen: Jorden er ${(radier.sol / radier.jorden).toFixed(1)} gange mindre (109,2)`, Math.abs(radier.sol / radier.jorden - 109.2) < 0.1);
@@ -215,6 +242,8 @@ await s.context().close();
 // ---------- Telefon på højkant: uret kan ses ----------
 {
   const t = await side({ width: 390, height: 844 }, { hasTouch: true, isMobile: true });
+  await t.evaluate(() => atomlabTest.solsystem.vælg('solen'));
+  tjek('telefon: Solen har koronaen med ét lag og ingen buer, og teksten siger det', (await f(t, 'f.korona().lag')) === 1 && (await f(t, 'f.buer()')) === null && /kun tegnet på en computer/.test(await t.textContent('#solsystemTekst')));
   await t.evaluate(() => atomlabTest.solsystem.vælg('jorden'));
   await t.waitForTimeout(1500);
   const ur = await t.evaluate(() => { const r = document.querySelector('#solsystemOverlag .jord-ur').getBoundingClientRect(); const v = document.getElementById('solsystemVindue').getBoundingClientRect(); return { inde: r.left >= v.left - 1 && r.right <= v.right + 1 && r.bottom <= v.bottom + 1 && r.top >= v.top, h: r.height }; });
