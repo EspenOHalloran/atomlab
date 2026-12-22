@@ -57,15 +57,10 @@ export const TONER = {
       // har lige så mange lag). Ringen står om elektronen på trin 1, målet om trin 3, og en prikket pil går imellem.
       // Elektronen følger fingeren fra trin til trin (aldrig midt imellem), og den bliver, hvor man slipper den.
       id: 'trin',
-      spørg: 'Her er et hydrogenatom: en kerne og én elektron, tegnet som en sky af prikker. Elektronen er også en bølge, og kernen holder fast på den, ligesom strengen holdes fast i enderne. Kan elektronen stå midt mellem to trin på trappen?',
-      gæt: {
-        valg: [
-          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Nej, den hopper fra trin til trin.' },
-          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Rigtigt: Den står kun på trinene.' },
-        ],
-      },
-      gør: 'Træk elektronen (den lyse kugle på trappen) op til den gule ring på trin 3.',
-      så: 'Elektronen hopper fra trin til trin, og for hvert trin får skyen et lag mere, som strengen fik en bue mere. Hvert trin er én af bølgens former med sin egen energi, og trinene hedder energitrin.',
+      spørg: 'Her er et hydrogenatom: en kerne og én elektron, tegnet som en sky af prikker. Elektronen er også en bølge, og kernen holder fast på den, ligesom strengen holdes fast i enderne.',
+      // Intet gæt i trin 3 og 5 (B4, docs/plan-faerre-gaet.md PR 4)
+      gør: 'Træk elektronen (den lyse kugle på trappen) op til den gule ring på trin 3. Se, om den kan stå midt mellem to trin.',
+      så: 'Elektronen hopper fra trin til trin, aldrig midt imellem, og for hvert trin får skyen et lag mere, som strengen fik en bue mere. Hvert trin er én af bølgens former med sin egen energi, og trinene hedder energitrin.',
       mereSpørg: 'Hvor kommer energien fra?',
       mere: 'Her giver din finger elektronen energien. I virkeligheden kommer den fra lys med præcis den rigtige energi eller fra et stød, når atomer støder ind i hinanden i en varm gas.',
       ord: ['energitrin'],
@@ -95,13 +90,7 @@ export const TONER = {
       // Orkestratoren 6. december 2026: Så skal bære forklaringen, så "intet lavere trin" ikke bliver en cirkelslutning.
       id: 'bund',
       spørg: 'Kernen er plus, og elektronen er minus, så kernen trækker i den. Hvorfor falder elektronen ikke ind i kernen?',
-      gæt: {
-        valg: [
-          { tekst: 'Den kredser, som Månen', efter: 'Prøv det!', svar: 'Nej. I det nederste trin drejer den slet ikke rundt om kernen.' },
-          { tekst: 'Der er intet lavere trin', efter: 'Prøv det!', svar: 'Rigtigt, og klemningen viste hvorfor.' },
-        ],
-      },
-      gør: 'Klem skyen: Træk den gule ring ind mod kernen, og slip.',
+      gør: 'Klem skyen: Træk den gule ring ind mod kernen, hold øje med prikkerne, og slip.',
       så: 'Jo mere du klemmer elektronens bølge, jo mere bevægelse får den, ligesom en guitarstreng giver en højere tone, når den gøres kortere. Trin 1 er den størrelse, hvor den samlede energi er lavest, så der er intet lavere trin at falde ned til.',
       mereSpørg: 'Hvorfor mere bevægelse?',
       mere: 'En klemt bølge får kortere bølger, og kortere bølger betyder mere bevægelse. Kernens træk bliver også stærkere tæt på, men bevægelsen vokser hurtigere. Og kredsede elektronen som en lille planet, ville den sende lys ud hele tiden og falde ind.',

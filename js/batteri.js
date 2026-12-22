@@ -753,7 +753,7 @@ function opdaterGraf() {
   }
   if (!vis) return;
   const fald = graf.length ? graf[graf.length - 1][0] - graf[graf.length - 1][1] : 0;
-  // I turen er tallet spændingen ("Tallet ved grafen er spændingen"). "Faldet" ville sige svaret, mens man gætter (trin 3)
+  // I turen er tallet spændingen ("Tallet ved grafen er spændingen"). "Faldet" ville sige svaret for tidligt (trin 3)
   const tekst = turTrin ? `${tal(klemSpænding(), 2)} V` : `Faldet: ${tal(Math.max(0, fald), 2)} V`;
   if ($('batteriGrafFald').textContent !== tekst) $('batteriGrafFald').textContent = tekst;
   tegnGraf();
