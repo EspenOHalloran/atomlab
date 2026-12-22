@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { BUND, TÅGER, tågeLys } from '../data/tonekurve.js';
 import { M, ISCO, SKIVE_YDERST, FARVER, LOG_T, farvetabel } from '../data/sorthul.js';
 
 // Kvaliteten: pc og tablet. skala = opløsningen af billedet i forhold til skærmen.
@@ -28,14 +29,6 @@ const FPS_OP = 56;
 const TIDSSKALA = ROLIG ? 3.5 : 14; // tidsenheder (M = 1 → lyset går 0,75 enhed) pr. sekund: inderkanten går rundt på ca. 5 s
 const T_INDERST = 6000; // farvetemperaturen (kelvin), hvor skiven er varmest, før rødforskydningen (se "Ærligt talt")
 const INGEN_DYBDE = 400; // dybden, hvor der kun er stjernehimmel: bag alt i fænomenet og foran stjernerne i scene3d.js
-
-// Tågeskyerne fra stjernehimlen i scene3d.js (samme retning, størrelse og farve), så de også bliver bøjet
-const TÅGER = [
-  [0x5b2bff, [-600, 200, -900], 1100],
-  [0x0fa3c9, [700, -150, -800], 900],
-  [0xc12e8a, [200, 500, 900], 1000],
-  [0x2b4bff, [-500, -400, 700], 900],
-];
 
 const VERTEX = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
@@ -189,7 +182,7 @@ vec3 himmel(vec3 d, float fod) {
     if (c <= 0.0) continue;
     float t = sqrt(max(0.0, 1.0 - c * c)) / c / uTaageTan[k];
     float p = t < 0.4 ? mix(0.9, 0.35, t / 0.4) : mix(0.35, 0.0, clamp((t - 0.4) / 0.6, 0.0, 1.0));
-    s += uTaageFarve[k] * 0.22 * p;
+    s += uTaageFarve[k] * p;
   }
   return s;
 }
@@ -340,11 +333,12 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
       uKameraVerden: { value: new THREE.Matrix4() }, uProjInv: { value: new THREE.Matrix4() }, uKamPos: { value: new THREE.Vector3() },
       uM: { value: M }, uRind: { value: ISCO }, uRud: { value: SKIVE_YDERST }, uTid: { value: 0 }, uLys: { value: 0 }, uPix: { value: 0.001 }, uKamG: { value: 1 },
       uFarver: { value: tabel },
+      // (Tågeskyerne er de samme som på himlen i scene3d.js, så de også bliver bøjet)
       uTaageRet: { value: TÅGER.map(([, p]) => new THREE.Vector3(...p).normalize()) },
-      uTaageFarve: { value: TÅGER.map(([c]) => { const f = new THREE.Color(c); return new THREE.Vector3(f.r, f.g, f.b); }) },
+      uTaageFarve: { value: TÅGER.map(([c]) => new THREE.Vector3(...tågeLys(c))) },
       uTaageTan: { value: TÅGER.map(([, p, s]) => (s / 2) / new THREE.Vector3(...p).length()) },
       uTexel: { value: new THREE.Vector2(1, 1) },
-      uBund: { value: (() => { const f = new THREE.Color(0x03040c); return new THREE.Vector3(f.r, f.g, f.b); })() },
+      uBund: { value: (() => { const f = new THREE.Color(BUND); return new THREE.Vector3(f.r, f.g, f.b); })() },
     },
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
