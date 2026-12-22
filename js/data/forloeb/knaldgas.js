@@ -35,28 +35,18 @@ export const KNALDGAS_1 = {
     },
     {
       id: 'gnist',
+      // Intet gæt i trin 2 og 3 (B4, docs/plan-faerre-gaet.md): Scenen svarer på spørgsmålet lige efter
       spørg: 'En gnist river ét H₂ over i to frie H-atomer. Hvad sker der så med resten?',
-      gæt: {
-        valg: [
-          { tekst: 'Ingenting, kun ét molekyle ændrer sig', efter: 'Prøv det!', svar: 'Nej. De frie atomer river de næste molekyler over.' },
-          { tekst: 'Det breder sig til dem alle', efter: 'Prøv det!', svar: 'Ja. De frie atomer og OH river nye molekyler over, og der kommer nye frie atomer ud.' },
-        ],
-      },
       gør: 'Tryk på Gnist, og følg tallet øverst.',
       // Så slutter med navnet (B20, B11)
       så: 'Gnisten rev ét H₂ over, og de frie atomer rev de næste over, til alt var vand. Det er en kædereaktion.',
+      mereSpørg: 'Hvorfor stopper det ikke efter ét molekyle?',
+      mere: 'Når et frit atom river et molekyle over, kommer der nye frie atomer ud. De river de næste over, og sådan går det videre, til der ikke er flere at tage af.',
       ord: ['kaedereaktion'],
     },
     {
       id: 'varme',
       spørg: 'Boksen gløder, for gassen er blevet meget varm. Hvor kom varmen fra?',
-      gæt: {
-        valg: [
-          { tekst: 'Fra gnisten', efter: 'Se efter!', svar: 'Gnisten gav kun det første skub. I en rigtig beholder er den bitte lille i forhold til varmen.' },
-          { tekst: 'Fra de nye bindinger i vand', efter: 'Se efter!', svar: 'Ja. De nye bindinger gav mere energi tilbage, end de gamle kostede.' },
-          { tekst: 'Fra væggene i boksen', efter: 'Se efter!', svar: 'Nej. Væggene sender bare molekylerne tilbage.' },
-        ],
-      },
       gør: 'Tryk på Vis regnskabet, og se måleren nederst.',
       fokus: 'maaler', // boksen står lidt højere, så måleren nederst ikke dækker den (js/knaldgas.js, FOKUS)
       så: 'At bryde H₂ og O₂ kostede energi, men vandets bindinger gav mere tilbage. Forskellen, 10 eV, blev til fart: varme.',

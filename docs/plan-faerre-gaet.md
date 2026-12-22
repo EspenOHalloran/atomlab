@@ -185,11 +185,16 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 | 1 Prøven | Reglen i stilguiden. "Gæt først" bliver til "Gæt, eller tryk Næste ›". Dit første atom, Under isen og Saturns ører. **Lavet 22. december 2026** (scenerne, der ventede på gættet, starter nu med trinet) | `js/forloeb.js`, 3 tekstfiler, `js/bog/huygens.js`, `js/maaner/underisen.js`, stilguiden, retning.md | forloeb, forloeb-plads, maaner-underisen, opdagelser | M |
 | 2 Gåderne | Afsnit 4. **Lavet 22. december 2026** (måden i trin 3 viser sin egen tekst, og Så kommer med "Næste ›", så begge dele kan være på telefonen) | `js/gaader.js`, `js/data/gaader.js` | gaader (ca. 25 klik på et gæt rettes) | M |
 | **Prøv selv** | De tre ture og et gådekort: Føles det bedre? | | | |
-| 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
+| 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas. **Lavet 22. december 2026** (kun tekster, ingen scene ventede på et gæt, der gik ud) | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
 | 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |
 | 5 Liv | Liv 1-4 og Begyndelsen | tekster | liv-forloeb, -kopien, -fejlen, begyndelsen | M |
 | 6 Rummet | Rundt om Solen, Land med Huygens, Stå på månerne, Tid (to ture) | tekster, `landhuygens.js`, `tidhvorfor.js` | overblik-forloeb, maaner-huygens, maaner-staa, tid-forloeb 1-2 | M |
 | 7 Bøgerne | Tycho, Rømer, Einstein, Galilei | tekster, `roemer.js`, `galilei.js` | opdagelser | M |
+
+**Lært i PR 3:**
+- Går et gæt ud, forsvinder dets svar også. Så tjek, om trinets "Hvorfor …?" stadig giver mening alene ("Hvorfor gik den ud med oxygen tilbage?" henviste til et svar, der var væk).
+- Et spørgsmål uden svarknapper bliver tonet ned over den hvide instruks, og det virker, når scenen svarer lige efter.
+- Ændres en turs data, vælger `--ændret` næsten alle tests (listen over turene bruges overalt). Regn med ca. en halv time, og mål linjen imens.
 
 **Hold øje med:**
 - **Seks scener venter på gættet** og starter ellers med det samme: Rømer trin 4 (uret, giv det en knap "Start uret"), Saturns ører trin 4 (bogstaverne), Land med Huygens trin 2 (nedturen), Under isen trin 2 (måleren), Hvordan kan det ske? trin 5 (myonerne) og Galilei trin 1 (rækken tegnes).
@@ -202,7 +207,7 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 
 Retningen, "Indhold" punkt 2, siger "lad brugeren gætte" og får tilføjet "hvor svaret overrasker (1-2 pr. tur)". Skabelonen i [E3](fable/E3-forloeb.md) ("mindst to trin pr. forløb har et gæt") får en note om den nye regel.
 
-**Fundet undervejs, ikke rettet:** Hvad brænder egentlig? trin 1 siger "Røgen er stearin, der er fordampet". Den hvide røg, man ser, er damp, der er blevet til en tåge af små dråber, og det siger `js/data/ild.js` (linje 78) også rigtigt. Forslag til Så: "Røgen er stearindamp, der er blevet til en tåge af små dråber, og den kan brænde." Tages i PR 3. Jeg har ikke faktatjekket teksterne i øvrigt.
+**Fundet undervejs, rettet i PR 3 (også panelet "Gennem røgen" i `js/data/ild.js`):** Hvad brænder egentlig? trin 1 siger "Røgen er stearin, der er fordampet". Den hvide røg, man ser, er damp, der er blevet til en tåge af små dråber, og det siger `js/data/ild.js` (linje 78) også rigtigt. Forslag til Så: "Røgen er stearindamp, der er blevet til en tåge af små dråber, og den kan brænde." Tages i PR 3. Jeg har ikke faktatjekket teksterne i øvrigt.
 
 ## 6. Jeres valg
 **Jeres svar 22. december 2026: "Byg færre gæt"**, efter anbefalingerne: ja til 1-7, nej til 8. PR 3-7 bygges først, når I har prøvet PR 1 og 2.

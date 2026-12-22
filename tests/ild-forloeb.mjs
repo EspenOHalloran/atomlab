@@ -18,8 +18,8 @@ const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const lange = ILD_1.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const ider = new Set(ORDBOG.map((o) => o.id));
 const mangler = ILD_1.trin.flatMap((t) => t.ord ?? []).filter((id) => !ider.has(id));
-tjek('teksterne: 4 trin og "Det så du", Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord (i Ordbogen), gæt med svar, kernesætningen siger "bytter partnere", og kortet til vej 2 findes',
-  ILD_1.trin.length === 4 && !lange.length && !mangler.length && ILD_1.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length === 3
+tjek('teksterne: 4 trin og "Det så du", Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord (i Ordbogen), ét gæt (trin 1) med ét rigtigt svar (B4), kernesætningen siger "bytter partnere", og kortet til vej 2 findes',
+  ILD_1.trin.length === 4 && !lange.length && !mangler.length && ILD_1.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'roeg' && ILD_1.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^(Ja|Rigtigt)/.test(v.svar)).length === 1)
   && /bytter partnere/.test(ILD_1.kernesætning) && FORLØB.includes(ILD_1) && HVORFOR.ildGul?.svar && ILD_1.før?.id === 'molekyler',
   JSON.stringify({ lange: lange.map((t) => t.id), mangler }));
 
@@ -72,7 +72,6 @@ tjek('trin 1: lyset pustes ud med røg, et tryk på vægen giver vinket, og tæn
 // Trin 2: skeen dugger over flammen
 await næste();
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'ske', null, { timeout: 10000 });
-await page.click('#ild .fl-gæt >> nth=1');
 await T(() => { const a = atomlabTest.ild; a.flytVærktøj(0, 3.6); a.spol(2); });
 await fase('så');
 const ske = await T(() => atomlabTest.ild.tilstand().ske);
@@ -133,7 +132,6 @@ await næste();
 await page.waitForFunction(() => atomlabTest.ild.trin() === 'pust' && atomlabTest.ild.tilstand().scene === 'bord', null, { timeout: 10000 });
 await page.waitForTimeout(400);
 const kreds = await T(() => ({ k: atomlabTest.ild.kredsløb(), lys: atomlabTest.ild.tilstand().lysBrænder }));
-await page.click('#ild .fl-gæt >> nth=1');
 await page.click('#ild .fl-handling[data-knap="pust"]');
 await spol(1);
 await fase('så');
