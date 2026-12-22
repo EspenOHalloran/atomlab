@@ -552,12 +552,11 @@ export default {
         },
       },
       veje: [
-        { tekst: 'Flyv gennem fontænen ›', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; flyvLab(); } }) },
+        { tekst: 'Flyv gennem fontænen ›', primær: true, her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { centrerVindue(); tilLab = false; flyvLab(); } }) },
         // Stå på isen på Europa (spor Måner L2, drejebogen til "Stå på månerne" afsnit 12). Fontænerne ved Saturn står
         // stadig under "Gå videre" i panelet.
         { tekst: 'Stå på Europa', gør: () => ctx.vælgFænomen('staamaaner') },
         { tekst: 'Leg frit', her: true, gør: () => efterForløb() },
-        { tekst: 'Tag turen igen', her: true, gør: () => requestAnimationFrame(() => { if (aktiv) { tilLab = false; startTur(); } }) },
       ],
       // Scenen har fået en ny størrelse: Flyver kameraet, rettes kun afstanden, ellers springer det på plads
       layout: () => {

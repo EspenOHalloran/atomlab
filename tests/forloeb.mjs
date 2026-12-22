@@ -4,7 +4,7 @@
 // (stilguiden B, E20): handling uden gæt, prikkerne, når turen er taget, knapperne under Så og toningen bagefter.
 import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { FØRSTE_ATOM } from '../js/data/forloeb/foerste-atom.js';
-import { FORLØB } from '../js/data/forloeb/liste.js';
+import { FORLØB, forløbMed, næsteTur } from '../js/data/forloeb/liste.js';
 const UD = billedmappe('forloeb');
 const b = await chromium.launch({ args: ARGS });
 let ok = 0, dårlig = 0;
@@ -159,10 +159,10 @@ const slut = await læsSlutKort(page, 'vaerksted');
 await page.screenshot({ path: `${UD}/slut-2.png` });
 const vejKnapper = await T(() => ({ spm: document.querySelector('#vaerksted .tur-slut .fl-vej.hvorfor')?.textContent ?? '',
   pil: [...document.querySelectorAll('#vaerksted .tur-slut .fl-vej')].filter((v) => v.textContent.includes('›')).length }));
-tjek('trin 5 viser det periodiske system med H og He lyst op (også med "Kun grafik" gemt), og "Det så du" er kortet midt i scenen i to sider: kernesætningen og "Hvorfor er det spændende?", så "Hvad betød det?", antallet af opdagede og tre veje (spørgsmålet er en gul pille, vejen til Solen har "›")',
+tjek('trin 5 viser det periodiske system med H og He lyst op (også med "Kun grafik" gemt), og "Det så du" er kortet midt i scenen i to sider: kernesætningen og "Hvorfor er det spændende?", så "Hvad betød det?", antallet af opdagede og tre veje (spørgsmålet er en gul pille, vejen til Solen og "Næste tur" har "›")',
   tabel && slut.ok && slut.side1.tekst.includes(FØRSTE_ATOM.kernesætning) && slut.side1.tekst.includes(FØRSTE_ATOM.opsamling.hvorfor)
   && slut.side2.tekst.includes(FØRSTE_ATOM.opsamling.betydning) && /Opdaget: 2 af 118/.test(slut.lille) && slut.veje.length === 3
-  && /kernen/.test(vejKnapper.spm) && vejKnapper.pil === 1, JSON.stringify({ tabel, slut, vejKnapper }));
+  && /kernen/.test(vejKnapper.spm) && vejKnapper.pil === 2 && slut.næste.tekst === 'Næste tur: Når atomer mødes ›', JSON.stringify({ tabel, slut, vejKnapper }));
 await page.click('.fl-vej.primær');
 const toning = await T(() => document.getElementById('vaerksted').classList.contains('fra-forløb'));
 const efter = { kører: (await F()).kører, bygge: await synlig('#byggepanel'), info: await synlig('#infopanel'), opgave: await T(() => document.getElementById('opgaveTekst').textContent) };
@@ -225,9 +225,11 @@ tjek('linket starter forløbet og fjernes fra adressen, og prikkerne vælger tri
   && sprunget.ingenPrikker && /Udforsk selv/.test(sprunget.udforsk) && sprunget.kører === null && sprunget.bygge && sprunget.igen === null, JSON.stringify({ link, sprunget }));
 
 // Kortet "Det så du" i turene fra M7 og M8 (afsnit 3e og 3g i planen) på telefon på langs og tablet på højkant: begge sider
-// står midt i scenen og inden for den uden at rulle, og linjen er skjult imens (tilSlutNu springer turen over). Kvantefysik
-// og knaldgassen tjekkes i deres egne tests. I Opdagelserne står kortet i bogen (.opd-rum)
-const TURE_M7 = FORLØB.filter((f) => !['striber', 'knaldgas'].includes(f.id)).map((f) => [f.id, f.del]);
+// står midt i scenen og inden for den uden at rulle, og linjen er skjult imens (tilSlutNu springer turen over).
+// I Opdagelserne står kortet i bogen (.opd-rum). "Næste tur: … ›" (22. december 2026) står præcis én gang, stille, lige efter
+// den fyldte vej og peger på det, næsteTur siger. Side 2 tjekkes også på 892×380 og 412×780
+const TURE_M7 = FORLØB.map((f) => [f.id, f.del]);
+const næsteFejl = [];
 const introFejl = [];
 const introVist = {};
 for (const [w, h] of [[844, 390], [768, 1024]]) {
@@ -256,13 +258,51 @@ for (const [w, h] of [[844, 390], [768, 1024]]) {
     const kort = await læsSlutKort(sp, del);
     if (w === 844) await sp.screenshot({ path: `${UD}/m7-${id}-${w}-2.png` });
     if (!kort.ok || kort.veje.length < 2) dårlige.push(`${id}: ${JSON.stringify({ s1: kort.side1 && { ...kort.side1, tekst: undefined }, s2: kort.side2 && { ...kort.side2, tekst: undefined }, veje: kort.veje.length })}`);
+    const tagne = await sp.evaluate(() => Object.entries(JSON.parse(localStorage.getItem('atomlabFremgang')).forløb).filter(([, v]) => v.taget).map(([x]) => x));
+    const venter = næsteTur(id, (x) => tagne.includes(x));
+    const n = kort.næste;
+    if (!n || n.antal !== 1 || !n.stille || !n.efterPrimær || kort.primære !== 1 || n.tur !== venter.id || n.tekst !== `Næste tur: ${venter.titel} ›`
+      || kort.veje.some((v) => v.includes('Næste') || v.replace(/ ›$/, '') === venter.titel)) næsteFejl.push(`${w}: ${id} ${JSON.stringify({ n, veje: kort.veje, venter: venter.id })}`);
+    if (w === 844) {
+      for (const [w2, h2] of [[892, 380], [412, 780]]) {
+        await sp.setViewportSize({ width: w2, height: h2 });
+        await sp.waitForTimeout(200);
+        const k2 = await sp.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().slutKort()));
+        if (k2?.side !== 2 || k2.rulles || !k2.inden) dårlige.push(`${id} ${w2}×${h2}: ${JSON.stringify({ ...k2, tekst: undefined })}`);
+      }
+      await sp.setViewportSize({ width: w, height: h });
+    }
   }
-  tjek(`${w}×${h}: kortet "Det så du" står midt i scenen og inden for den uden at rulle i alle ${TURE_M7.length} ture fra M7 og M8 (begge sider, linjen skjult)`, !dårlige.length, dårlige.join(' | '));
+  tjek(`${w}×${h}: kortet "Det så du" står midt i scenen og inden for den uden at rulle i alle ${TURE_M7.length} ture (begge sider, linjen skjult)`, !dårlige.length, dårlige.join(' | '));
   await sctx.close();
 }
 
 tjek(`introduktionen i trin 1 i alle ${TURE_M7.length} ture: hel på 768×1024, og på 844×390 hel, kort eller væk, så linjen ikke ruller (vist i ${introVist[844] ?? 0} ture)`,
   !introFejl.length && introVist[768] === TURE_M7.length && (introVist[844] ?? 0) >= TURE_M7.length / 2, introFejl.join(' | '));
+tjek(`"Næste tur: … ›" i alle ${FORLØB.length} ture: præcis én, stille, lige efter den fyldte vej, og den tur, næsteTur siger`, !næsteFejl.length, næsteFejl.join(' | '));
+// Et tryk på "Næste tur" starter den: inden for Solsystemet og Opdagelserne (delen startes forfra) og fra Værkstedet til Molekyler
+{
+  const nctx = await b.newContext({ viewport: { width: 1024, height: 768 }, deviceScaleFactor: 1 });
+  const np = await nctx.newPage();
+  np.on('pageerror', (e) => fejl.push(`pageerror næste tur: ${e.message}`));
+  const kører = (id) => np.waitForFunction((x) => import('./js/forloeb.js').then((m) => m.forløbTest().kører() === x && m.forløbTest().nr() === 0), id, { timeout: 30000, polling: 200 }).then(() => true, () => false);
+  const skift = {};
+  for (const fra of ['foerste-atom', 'overblik', 'den-nye-stjerne']) {
+    const f1 = forløbMed(fra);
+    const til = næsteTur(fra, (x) => x === fra);
+    await np.goto(`${ADRESSE}/?test`);
+    await np.evaluate(() => localStorage.clear());
+    await np.goto(`${ADRESSE}/?test&forloeb=${fra}#${f1.del}`);
+    const startet = await kører(fra);
+    await np.evaluate(() => import('./js/forloeb.js').then((m) => m.forløbTest().tilSlutNu()));
+    await np.click(`#${f1.del} .tur-slut .fk-næste`);
+    await np.click(`#${f1.del} .fl-næste-tur`);
+    skift[`${fra} → ${til.id}`] = startet && await kører(til.id)
+      && await np.evaluate((del) => location.hash === `#${del}` && document.querySelectorAll('.forløb-linje').length === 1 && !document.querySelector('.tur-slut'), til.del);
+  }
+  tjek('et tryk på "Næste tur" starter turen ved trin 1 i samme del (Solsystemet og Opdagelserne) og i en anden del (Værkstedet → Molekyler)', Object.values(skift).every(Boolean), JSON.stringify(skift));
+  await nctx.close();
+}
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

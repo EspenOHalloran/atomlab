@@ -793,7 +793,8 @@ export function forløbTest() {
       const r = kort.getBoundingClientRect();
       const v = k.slutLag.getBoundingClientRect();
       return {
-        side: k.side, tekst: kort.textContent, veje: [...kort.querySelectorAll('.fl-vej')].map((b) => b.textContent),
+        side: k.side, tekst: kort.textContent, veje: [...kort.querySelectorAll('.fl-vej:not(.fl-næste-tur)')].map((b) => b.textContent), // (delens egne)
+        næste: kort.querySelector('.fl-næste-tur')?.textContent ?? null,
         midt: Math.abs((r.left + r.right) / 2 - (v.left + v.right) / 2) < 4 && Math.abs((r.top + r.bottom) / 2 - (v.top + v.bottom) / 2) < 4,
         inden: r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
         rulles: kort.scrollHeight > kort.clientHeight + 1 || kort.scrollWidth > kort.clientWidth + 1,

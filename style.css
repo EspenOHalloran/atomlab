@@ -3404,8 +3404,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .fk-næste { padding: 0 18px; border-radius: 12px; background: var(--accent); border: 1px solid var(--accent); color: #031018 !important; }
 .tur-slut .fk-veje .fl-tilbage { margin-right: 2px; }
 @media (max-height: 500px) and (orientation: landscape) {
-  .færdig-lag.tur-slut { padding: 6px; }
-  .færdig-lag.tur-slut .færdig-kort { max-width: min(560px, 100%); gap: 6px; padding: 9px 14px 10px; }
+  .færdig-lag.tur-slut { padding: 4px; }
+  .færdig-lag.tur-slut .færdig-kort { max-width: min(560px, 100%); gap: 6px; padding: 7px 14px 8px; }
   .tur-slut .fk-titel { font-size: 17px; }
   .tur-slut .fk-tekst { font-size: 14px; line-height: 1.35; }
   .tur-slut .fk-overskrift { font-size: 12.5px; }
