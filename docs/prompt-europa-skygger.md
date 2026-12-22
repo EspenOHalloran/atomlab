@@ -1,5 +1,7 @@
 # Prompt: Europas skygger, sidste forsøg
 
+**Kørt 21. december 2026 (plan A). Fortsættes i [prompt-europa-skygger-2.md](prompt-europa-skygger-2.md): tre fejl, tests og merge.**
+
 *Skrevet af orkestratoren 21. december 2026. Jeres go samme dag, ordret: "skyggerne på europa ligner stadig lort. nu er der lige kommet en ny model, … kan den ikke se om den kan få det til at se lidt bedre ud? Hvis ikke, så bare tone dem ned, så man ikke ser dem så meget." **Spor: Måner. Model: den nyeste Opus. Effort: xhigh** (svært at ramme: tre rettelser har ikke været nok). Starter, når en plads bliver ledig, før Asteroidebæltet A3.*
 
 ---

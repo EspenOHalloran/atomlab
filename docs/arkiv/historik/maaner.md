@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**17. december 2026: L5, eftersyn og ydelse** (Opus xhigh i stedet for Fable, tre PR'er: #716, #717 og PR 3; drejebogens afsnit 16).
+- **Målepakken (#716):** `tests/vaerktoejer/maane-tid.mjs` og kontakter i måleren ("Detaljerne tæt på", "Skygger", "Jupiter/Saturn på himlen", "Blokke i 3D", "Fontæner og sne", "Spejling af kysten", [kode/maaner-staa-test.md](../../kode/maaner-staa-test.md)). Testbrowseren: dyrest er spejlingen ved Titans sø (Normal, 46 %) og detaljerne tæt på Europa (30-37 %, nok overvurderet). Ingen kvalitet er ændret før jeres måling.
+- **Eftersynet (#717,** `maane-eftersyn.mjs`): højre panel foldet første gang på telefon på langs (scenen 593 i stedet for 329 px), navnene inden for scenen og banetegningens knap med kant og 44 px. Wow-runde 2: Europas rygge i mellemafstanden strakt ud (før lys i en pool). Wow ved alle tre ankomster.
+- **Faktatjekket (PR 3):** alle tekster mod afsnit 15: to rettet (havet "måske dobbelt så meget vand", Solens fart "i en af vores timer"). Hele testsamlingen: alle 86 bestod (38,5 min).
+
 **17. december 2026: Europas skygger** (Opus høj, jeres video 15. december, Iris Xe; koden i [kode/maaner-staa.md](../../kode/maaner-staa.md) under "Lyset", tallene i [fakta-maaner-lys.md](../../fakta-maaner-lys.md) under "Europa efter jeres video").
 - **Regnet efter:** Skyggernes længde og retning er rigtige (kl. 16:56 står Solen 15,9° oppe, og højderne er lavet ud fra skyggerne i Galileos billede ved ca. 15°). Det, der var galt, var lyset og kontrasten.
 - **Rettelsen (kun Europa):** mere lys fra den lyse is i skyggerne (`fyld` 0,08 → 0,13 med Galileos albedo 0,64, `omkring` 0,32 → 0,5 som view factor), de tegnede sprækker skrues ned ved lav sol (`dRo`, kontrasten vokser ellers med cot af Solens højde) og en blødere skyggekant (`KANT_BLØD_EUROPA`). Målt (Normal, 1280×800): skyggen kl. 16:56 ca. 30 → 47/255, stribe-nettet kl. 7 er væk, kl. 10 næsten uændret. Ingen målbar pris (få regneoperationer pr. pixel).
