@@ -1,13 +1,14 @@
 // Gåderne (#gaader, docs/plan-gaader.md og plan-gaader-3d.md): det, videnskaben ikke ved endnu, i Biblioteket.
-// Først skinnen med gåderne (G4b, js/gaader/skinne.js, hentet med import()), så ét kort ad gangen: tre trin (Spørg, Gæt,
-// Så) og bagefter "Det så du".
+// Først skinnen med gåderne (G4b, js/gaader/skinne.js, hentet med import()), så ét kort ad gangen: tre trin (ét fortæller,
+// ét er gættet "Målt eller gæt?", og ét har måder, man trykker på én efter én) og bagefter "Det så du". "Næste ›" står der altid:
+// Første tryk viser svaret og scenens svar, næste tryk går videre (færre gæt, 22. december 2026).
 // Et kort har en scene i 3D bag sig (G4a): js/gaader/scene.js hentes med import() første gang og får trinet med
 // scene.vis(id, trin, valgt). Panelet står til højre eller forneden (klassen paa-kort på #gaader).
 // Teksterne står i js/data/gaader.js. Gættets knapper og prikkerne har samme udseende som forløbene (js/forloeb.js),
 // "Vil du vide mere?" og "Ærligt talt" er de fælles foldebokse (js/lag.js), "Se det selv" er en data-gaa-knap (js/gaa.js), og et trin
 // med hvorfor får det fælles "Hvorfor?"-kort under Så (fx "Hvornår er noget opdaget?", Gåderne G3).
 
-import { gådeMed, bygget, påSkinnen, SKINNE_ÆRLIGT, skalaOrd, førsteLinje, FØRSTE_GÅDE } from './data/gaader.js';
+import { gådeMed, bygget, påSkinnen, SKINNE_ÆRLIGT, skalaOrd, førsteLinje, FØRSTE_GÅDE, MÅDER_LINJE, svarUdenGæt } from './data/gaader.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { sætVindue, verden, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
@@ -23,7 +24,10 @@ const $ = (id) => document.getElementById(id);
 let lavet = false;
 let gåde = null; // kortet, der vises (eller null i oversigten)
 let trin = 0; // 0-2 er trinene, 3 er "Det så du"
-let valgt = null; // nummeret på det valgte svar i trinet (eller null, før man har gættet)
+const UDEN = -1; // svaret er vist med "Næste ›", uden at man har gættet
+let valgt = null; // null, før svaret er vist, ellers nummeret på gættet (eller UDEN). Scenerne spørger kun om null.
+let måden = null; // trin 3: den måde, hvis tekst står fremme (til svaret vises med "Næste ›")
+let prøvede = new Set(); // de måder i trin 3, man har trykket på
 let aktiv = false;
 let scene = null; // js/gaader/scene.js, når den er hentet
 let sceneLøfte = null;
@@ -168,8 +172,7 @@ export function visGåde(id) {
   // væk, A2 12. december 2026)
   visSti('gaader', [{ tekst: g.navn, titel: g.spørgsmål }], { op: () => { lyd.klik(); tilSkinnen(); }, opTitel: 'Alle gåder' });
   skinne?.skjul();
-  trin = 0;
-  valgt = null;
+  tilTrin(0);
   sætLayout(true);
   const kort = $('gaadeKort');
   kort.hidden = false;
@@ -190,6 +193,31 @@ export function visGåde(id) {
 
 function prikker() {
   return `<span class="fl-prikker" aria-hidden="true">${gåde.trin.map((_, i) => `<i class="${i < trin ? 'ja' : i === trin ? 'nu' : ''}"></i>`).join('')}</span>`;
+}
+
+function tilTrin(n) {
+  trin = n;
+  valgt = null;
+  måden = null;
+  prøvede = new Set();
+}
+
+// Knapperne i trinet: gættets svar (låst, når svaret er vist) eller måderne (kan trykkes igen og igen)
+function valgKnapper(t) {
+  if (t.gæt) {
+    const vis = valgt === UDEN ? t.gæt.rigtigt : valgt;
+    return `<div class="fl-række gaade-gæt">${t.gæt.valg.map((v, i) => `<button class="fl-gæt${i === vis ? ' valgt' : ''}" data-gaet="${i}"${valgt !== null ? ' disabled' : ''}>${tegn(v.tekst)}</button>`).join('')}</div>`;
+  }
+  if (t.måder) return `<div class="fl-række gaade-måder">${t.måder.map((v, i) => `<button class="gaade-måde${prøvede.has(i) ? ' prøvet' : ''}" data-maade="${i}" aria-pressed="${i === måden}">${tegn(v.tekst)}</button>`).join('')}</div>`;
+  return '';
+}
+
+// Den gule linje: svaret i trin 1, svaret på gættet (begge over Så) eller det, måden i trin 3 kan
+function svarTekst(t) {
+  if (måden !== null) return t.måder[måden].efter;
+  if (valgt === null) return '';
+  if (t.gæt) return valgt === UDEN ? svarUdenGæt(t.gæt) : t.gæt.valg[valgt].efter;
+  return t.svar ?? '';
 }
 
 function visTrin() {
@@ -216,46 +244,66 @@ function visTrin() {
     return;
   }
   const t = gåde.trin[trin];
+  const efter = svarTekst(t);
   const svar = valgt === null ? '' : `
-      <p class="fl-tekst gaade-efter" ${ord}>${tegn(t.gæt.valg[valgt].efter)}</p>
       <p class="fl-tekst fl-så" ${ord}>${tegn(t.så)}</p>
       ${t.hvorfor ? `<p class="hvorfor-linje"><button class="hvorfor" data-hvorfor="${t.hvorfor}">${tegn(HVORFOR[t.hvorfor].spørgsmål)}</button></p>` : ''}`;
-  // Indledningen (om): hvad emnet er, og hvorfor det er spændende, i trin 1, til man har gættet (jeres pc-prøve 4. december
-  // 2026, stilguiden B20). I trinets boks, så den også står på højkant, hvor resten af kortet er skjult, mens man gætter.
+  // Indledningen (om): hvad emnet er, og hvorfor det er spændende, i trin 1, til svaret vises (jeres pc-prøve 4. december
+  // 2026, stilguiden B20). I trinets boks, så den også står på højkant, hvor resten af kortet er skjult så længe.
   const om = trin === 0 && valgt === null && gåde.om ? `<p class="fl-tekst gaade-om" ${ord}>${tegn(gåde.om)}</p>` : '';
   boks.innerHTML = `
     <div class="gaade-hoved">${prikker()}<span class="gaade-overskrift">${trin + 1}. ${tegn(t.overskrift)}</span></div>
     ${om}
-    <p class="fl-tekst gaade-spørg" ${ord}>${tegn(t.spørg)}</p>
-    <div class="fl-række gaade-gæt">${t.gæt.valg.map((v, i) => `<button class="fl-gæt${i === valgt ? ' valgt' : ''}" data-gaet="${i}"${valgt !== null ? ' disabled' : ''}>${tegn(v.tekst)}</button>`).join('')}</div>
+    <p class="fl-tekst gaade-spørg" ${ord}>${tegn(t.fortæl ?? t.spørg)}${t.måder ? ` ${tegn(MÅDER_LINJE)}` : ''}${t.gør && valgt === null ? ` ${tegn(t.gør)}` : ''}</p>
+    ${valgKnapper(t)}
+    ${efter ? `<p class="fl-tekst gaade-efter" ${ord}>${tegn(efter)}</p>` : ''}
     ${svar}
     <div class="fl-række"><span class="fl-nav">
       ${trin > 0 ? '<button class="fl-tilbage" data-tilbage aria-label="Et trin tilbage">‹</button>' : ''}
-      ${valgt !== null ? `<button class="fl-næste" data-naeste>${trin < gåde.trin.length - 1 ? 'Næste ›' : 'Færdig ›'}</button>` : ''}
+      <button class="fl-næste" data-naeste>${valgt === null || trin < gåde.trin.length - 1 ? 'Næste ›' : 'Færdig ›'}</button>
     </span></div>`;
 }
 
 function gæt(i) {
-  if (!gåde || trin >= gåde.trin.length || valgt !== null) return;
-  if (!(i >= 0 && i < gåde.trin[trin].gæt.valg.length)) return;
+  if (!gåde || valgt !== null || !gåde.trin[trin]?.gæt?.valg[i]) return;
+  visSvar(i);
+}
+
+// Trin 3: en måde. Man kan trykke på dem én efter én, og kun teksten skifter. Så kommer først med "Næste ›", ellers er der
+// ikke plads til begge dele på telefonen. Er Så vist, går den væk igen, til man trykker "Næste ›".
+function måde(i) {
+  if (!gåde || !gåde.trin[trin]?.måder?.[i]) return;
+  const panel = $('gaaderPanel');
+  const top = panel.scrollTop;
+  valgt = null;
+  måden = i;
+  prøvede.add(i);
+  visTrin();
+  // Panelet bliver, hvor det er (knapperne må ikke flytte sig under fingeren), og kun teksten og "Næste ›" rulles frem, hvis de er skjult
+  panel.scrollTop = top;
+  $('gaadeTrin').querySelector(`[data-maade="${i}"]`).focus({ preventScroll: true });
+  $('gaadeTrin').querySelector('.fl-næste').scrollIntoView({ block: 'nearest', behavior: ROLIG ? 'auto' : 'smooth' });
+}
+
+function visSvar(i) {
   valgt = i;
+  måden = null;
   visTrin();
   // Det nye svar kan ligge under kanten på en lille skærm
   $('gaadeTrin').querySelector('.fl-næste')?.scrollIntoView({ block: 'nearest', behavior: ROLIG ? 'auto' : 'smooth' });
 }
 
 function næste() {
-  if (!gåde || valgt === null || trin >= gåde.trin.length) return;
-  trin++;
-  valgt = null;
+  if (!gåde || trin >= gåde.trin.length) return;
+  if (valgt === null) { visSvar(UDEN); return; } // første tryk viser svaret, næste går videre
+  tilTrin(trin + 1);
   visTrin();
   $('gaadeTrin').scrollIntoView({ block: 'nearest' });
 }
 
 function tilbage() {
   if (!gåde || trin === 0) return;
-  trin--;
-  valgt = null;
+  tilTrin(trin - 1);
   visTrin();
 }
 
@@ -291,6 +339,7 @@ export function lavGåder() {
     if (b.hasAttribute('data-naeste-gaade')) tilSkinnen({ videre: 1 });
     else if (b.hasAttribute('data-alle')) tilSkinnen();
     else if (b.dataset.gaet) gæt(Number(b.dataset.gaet));
+    else if (b.dataset.maade) måde(Number(b.dataset.maade));
     else if (b.hasAttribute('data-naeste')) næste();
     else if (b.hasAttribute('data-tilbage')) tilbage();
   });
@@ -315,9 +364,10 @@ export function stopGåder() {
 
 export function testAdgang() {
   return {
-    vist: () => (gåde ? { id: gåde.id, trin, valgt } : null),
+    vist: () => (gåde ? { id: gåde.id, trin, valgt, måde: måden } : null),
     visGåde,
     gæt,
+    måde,
     næste,
     tilbage,
     færdige: () => Object.keys(hentFærdige()),
