@@ -3,8 +3,8 @@
 *Opdateret 22. december 2026 kl. 10.55 af orkestrator (4), led 6 af 8. Den nyeste orkestrator følger [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
-- **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Linje 1 og turlinjen er lavet (himlen og ankomsten: #759). Kører: "Næste tur" (Forløb) og plasma og glimt (Småting). A4 venter stadig på jeres øjne på Vesta og Ceres.
-- **Merget 22. december:** Vesta (#743), sikkerhedstjekkene (#745), Europas skygger (#746, venter på jeres øjne), Galileis oversættelse (#748), Ceres (#749, A3 er færdig), Reaktorens pladstjek (#750) og eftersynet af turene, panelerne og UX/UI (#752), reviewet af 3D (#754) og den korte prøveliste (#755).
+- **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Linje 1 og turlinjen er lavet (himlen og ankomsten: #759). Kører: "Næste tur" (Forløb), plasma og glimt (Småting) og færre gæt PR 2 (Gåderne). Derefter færre gæt PR 1 (Forløb), jeres go 22. december. Så detaljerne længere ud på Normal ([prompt-normal-afstand.md](prompt-normal-afstand.md), Måner, go samme dag). Så testenes tid ([prompt-test-tid.md](prompt-test-tid.md), Småting, go samme dag, kun trin 1). Prompten til den næste orkestrator er forberedt: [prompt-orkestrator-22dec-5.md](prompt-orkestrator-22dec-5.md). A4 venter stadig på jeres øjne på Vesta og Ceres.
+- **Merget 22. december:** Vesta (#743), sikkerhedstjekkene (#745), Europas skygger (#746, godkendt af jer samme dag), Galileis oversættelse (#748), Ceres (#749, A3 er færdig), Reaktorens pladstjek (#750) og eftersynet af turene, panelerne og UX/UI (#752), reviewet af 3D (#754) og den korte prøveliste (#755).
 - **Merget 21. december:** Småtings fire rester (#734), advarslen om tokens (#737), Galilei G3 (#739) og Asteroidebæltet A3a (#740, kun kort og tal, intet kan ses endnu).
 - **Kæden af sessioner:** `get_session` viser `lineage: depth, limit 8`. Det ser ud til at være, hvor mange led en session kan starte en ny session i, og hvert orkestratorskift bruger ét led. Starter I selv en ny orkestrator, begynder tællingen forfra. Orkestratoren fra 21. december kl. 22 var led 2.
 - **Kræver jeres go:** Enceladus' og Titans isblokke over ca. 4 m væk kaster ingen skygge (rettet på Europa). Den takkede kant langs bakkens store skygge på Enceladus (#699). PR 3 i [plan-hoej-2.md](plan-hoej-2.md), kun hvis I ser kanten. Næste bog i sporet Videnskabsfolkene.
@@ -12,8 +12,6 @@
 - **Næste forslag (kræver jeres go):** Jorden tæt på Mars, Newton-bogen (bog nr. 10, faktagrundlag klar).
 
 ## Venter på jer
-- **Færre gæt i turene:** de otte valg i [plan-faerre-gaet.md](plan-faerre-gaet.md), afsnit 6 (anbefaling: ja til 1-7, nej til 8).
-- **Testene:** svar på forslaget i [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md).
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
 - **Jeres målinger** (trinene i Ikke afprøvet): skyggerne (#699), stenene tæt på (#701: runde eller for bløde?) og fyldlyset (#702) på RTX og Iris Xe, og Tab A11.
 - **Den bestilte start af L1 10. december kl. 08:15 UTC på den gamle konto** skal slettes af jer.
@@ -24,7 +22,7 @@
 
 ## Jeres beslutninger (gælder stadig)
 - **Merge uden at spørge (jeres ord 22. december 2026 kl. 10.50):** "Du skal ikke spørge mig før merge. Du har lov til at merge." Færdigt og testet arbejde merges med det samme. Afviser tilladelsessystemet det i en arbejdssession, melder den det, og orkestratoren merger med `sha`. Afvises det også dér, så gå ikke uden om det, men sig det kort til jer.
-- Kvalitet i top (fortælling, UI/UX, 3D), aldrig på kompromis for at spare tokens, i tvivl mellem high og xhigh: xhigh (21. december), wow-svar før merge, **højst to arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres svar 21. december 2026, før kun én)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
+- Kvalitet i top (fortælling, UI/UX, 3D), aldrig på kompromis for at spare tokens, i tvivl mellem high og xhigh: xhigh (21. december), wow-svar før merge, **højst tre arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres ord 22. december 2026, før to)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
 - Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
 - Start altid sessioner med `source_url: https://github.com/EspenOHalloran/atomlab`. `send_later` til tjek (cron virker ikke); orkestratoren må selv oprette og slette sine påmindelser.

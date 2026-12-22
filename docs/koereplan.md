@@ -6,7 +6,7 @@
 - **Forståelig før mere.** Serie 1 gør det, der findes, forståeligt med forløb. Liv L3 og Venus V3 holder pause, til Serie 1 er lavet og prøvet. **Ændret 15. november 2026 (jeres svar, runde 6):** Der bygges videre, mens prøven med sønnen venter. Liv L3 kommer efter Venus V3-V5 uden at vente på prøven.
 - **Nyt indhold må bygges imens på tre betingelser:** (1) Forløb-klodsen findes først. (2) Hver ny del fødes med én kernesætning og sit forløb. (3) Den har status "prøve", til et barn har prøvet den ([guide-proeven.md](guide-proeven.md), en fast aften om ugen).
 - **Højst én ny stor del i gang ad gangen** ud over Solsystemet. **Undtagelse (jeres svar 14. november 2026):** Videnskabsfolkene (Huygens) bygges samtidig med Gåderne 3D. Solsystemet prioriteres også, og **andre nye spor (fx Lys og farver) starter først, når Solsystemet er færdigt** (Mars del 3 og overblikket først, så Venus V3-V5 og Merkur og Pluto). De næste fem sessioner står i [prompt-naeste-fem.md](prompt-naeste-fem.md).
-- **Højst to tunge sessioner (Opus) ad gangen** (jeres beslutning 18. november 2026): grænsen på 5 timer deles af alle sessioner.
+- **Højst tre sessioner ad gangen** (jeres ord 22. december 2026: "vi kan gå på på 3 aktive sessioner ad gangen", før to), i hver sit spor og uden fælles filer: grænsen på 5 timer deles af alle sessioner.
 - **Faktagrundlag må laves på forhånd og parallelt** (kun dokumenter).
 - **Overblikket viser også den lange plan** (jeres ønske 19. november 2026): se dog CLAUDE.md, artefaktet opdateres ikke mere (22. november 2026).
 - **Grafikken genbesøges** (jeres ønske 19. november 2026): [plan-grafik.md](plan-grafik.md) tages op igen. Orkestratoren viser først, hvad der er lavet, og I vælger, hvad der kommer først.
@@ -27,14 +27,18 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
 ## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
-Én session og én PR pr. linje, højst to ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
+Én session og én PR pr. linje, højst tre ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
 1. Eftersynet, fund 1, 3, 5 og 7 (Forløb, medium): **lavet 22. december 2026**. Samtidig 3D 1a og 4: de blå pletter væk og ankomst fra natsiden på Jorden (Småting, høj, **lavet 22. december 2026, status prøve**).
 2. Turlinjen med "Alle ture", "Overrask mig" og fund 10 (lavet 22. december, status prøve). Næste: "Næste tur" i sin egen PR ([prompten](prompt-naeste-tur.md), Forløb, høj). Samtidig 3D 3 og 6: plasma i Stjerneovnen og glimt, der lyser (Småting, xhigh).
 3. P1 og P2: fanen med navn, og højre panel foldet i Solsystemet (Forløb, høj). Samtidig 3D 2: Solens korona, buer og zoom (Småting, xhigh).
 4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
 5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
 
-**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). Venter på jeres svar på de otte valg i afsnit 6 (anbefaling: ja til 1-7, nej til 8). PR 1 (Forløb) først efter "Næste tur", for begge retter `js/forloeb.js`.
+**Testenes tid** (jeres go 22. december 2026: "Ja, mål testene", kun trin 1: mål, de længste først, del dem, tre ad gangen mod to): [prompt-test-tid.md](prompt-test-tid.md), Småting, høj, efter detaljerne på Normal (jeres rækkefølge 22. december 2026). Smallere valg og GitHub Actions har intet go.
+
+**Detaljerne længere ud på Normal** i "Stå på månerne" (jeres go 22. december 2026: "Ja, prøv det på Normal"): [prompt-normal-afstand.md](prompt-normal-afstand.md), Måner, høj, efter færre gæt PR 2 og før testenes tid. Måles på Iris Xe bagefter.
+
+**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (Forløb, høj) starter lige efter "Næste tur", for begge retter `js/forloeb.js`, og går foran P1 og P2. PR 2 (Gåderne, medium) tager den næste ledige plads. **Derefter stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
 
 ## Venter på et go
 - **Grafikindstillingen "Høj" på pc'er, der kan klare det (jeres go 7. december 2026):** efter L4 (Titan), [prompt-grafik-hoej.md](prompt-grafik-hoej.md). Skygger og detalje tæt på først, kun ét ekstra niveau.
