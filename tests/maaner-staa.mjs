@@ -16,7 +16,7 @@
 // Rettelsen 10. december 2026: under faldet mod Europa og Enceladus ses der aldrig gennem hullet i kloden under
 // landskabet (pixlerne over hullet er ikke sorte).
 import { statSync, readFileSync } from 'node:fs';
-import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, læsSlutKort, sætningerI, åbnTekst } from './hjaelp.mjs';
 import { STEDER, DØGN, EUROPA, ENCELADUS, SIDE, KNAP, TAL, PUSLE, HVORFOR, HVORFOR_ENCELADUS, SIDE_ENCELADUS, TAL_ENCELADUS, KNAP_ENCELADUS, HOP, solRetning, jupiterSet, planetSet, højdeOgKompas, dækket, formørkelsenStarter, jupiterFase, planetFase, klokken, døgnPå, fontæneStyrke, middelAnomali } from '../js/data/maaner/staamaaner.js';
 import { STÅ_PÅ_MÅNERNE } from '../js/data/forloeb/staa-paa-maanerne.js';
 import { forløbMed } from '../js/data/forloeb/liste.js';
@@ -141,6 +141,7 @@ if (!process.argv.includes('--uden-browser')) {
   side.on('pageerror', (e) => konsol.push(e.message));
   await side.goto(`${ADRESSE}?test#solsystem`);
   await side.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'), null, { timeout: 60000 });
+  await åbnTekst(side); // skiftPrøve måler i punkter, der følger scenens bredde (grænserne er fundet med panelet fremme)
   const før = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { near: verden.kamera.near, glød: verden.glød?.enabled ?? null, up: verden.kamera.up.toArray() }; });
   await side.evaluate(() => atomlabTest.solsystem.vælg('staamaaner'));
   const f = (kode, a) => side.evaluate(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a]);

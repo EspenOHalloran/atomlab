@@ -142,4 +142,10 @@ export async function læsSlutKort(page, id) {
 }
 
 // Antal sætninger i en tekst ("ca." og "1. " midt i en sætning tæller ikke)
+// Solsystemets højre panel starter foldet (P2, 22. december 2026). Åbn det med fanen, som man selv gør, før en test trykker på
+// noget i teksten eller måler i billedet med grænser, der er fundet med panelet fremme.
+export async function åbnTekst(page) {
+  if (await page.evaluate(() => document.getElementById('solsystem').classList.contains('skjul-højre'))) await page.click('#solsystemVindue .panel-fane.højre');
+}
+
 export const sætningerI = (t) => (t ?? '').replace(/\bca\./g, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
