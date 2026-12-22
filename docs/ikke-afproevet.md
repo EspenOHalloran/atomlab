@@ -169,6 +169,12 @@
   - *Se efter:* Siger han wow, når solstrålen kommer ned, eller når den mørke streg brænder sig ind? Kan stregen ses på telefonen? Forstår han, at lampen gerne må stå bag flammen, eller skal der et vink til?
   - *Spørg bagefter:* Hvorfor er der en mørk streg i sollyset lige dér, hvor natrium lyser gult?
   - *Godt nok:* Han siger, at natrium tager sin egen farve ud af lyset, og der er mindst ca. 45 billeder/s med solstrålen. Den er ikke målt.
+- **36. Lys og farver, de tre udfordringer (Tab A11 begge veje og telefonen på højkant, ca. 5 min, efter nr. 34):** *Folden "Udfordringer" til venstre: det blandede salt, den lilla flamme og natrium i sollyset.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Bed ham åbne "Udfordringer" og løse den første. Sig ingenting imens.
+  - *Se efter:* Holder han saltene i flammen og sammenligner, eller gætter han bare? Ser han, at den øverste stregkode er den, der lyser nu? Er der plads nok til at trække på telefonen, når feltet er åbent? Vil han selv videre til den næste?
+  - *Spørg bagefter:* Hvordan kunne du vide, at der var lithium i, når flammen var gul?
+  - *Godt nok:* Han løser mindst to uden hjælp og kan sige, at stregerne afslører det, øjet ikke kan se.
 - **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
   - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
   - *Gør:* Lad ham tage turen selv, og sig ingenting.
