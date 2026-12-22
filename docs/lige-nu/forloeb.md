@@ -2,14 +2,13 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): "Næste tur: … ›" til sidst i alle 26 ture** (valg 4 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md), status prøve).
-- **Knappen:** Klodsen sætter den selv ind på "Det så du", altid stille og lige efter den fyldte vej. Den foreslår den tur, der bygger på denne, så den næste i samme verden, og så den næste i det hele taget.
-- **Flyttet:** I "Opskriften i dig", "Kopien", "Fejlen, der hjalp", "Rejsen i tid" og "Stå på månerne" var næste tur den fyldte. Nu er "Leg frit" fyldt. I "Under isen" var ingen fyldt, nu er "Flyv gennem fontænen" det.
-- **Ud:** "Tag turen igen" i "Under isen" og "Land med Huygens" (står som "▶ Tur" i toplinjen), så der højst er fire knapper.
-- **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
-- Koden: [forloeb-slut.md](../kode/forloeb-slut.md).
+**Senest lavet (22. december 2026): Færre gæt PR 1, prøven** ([planen](../plan-faerre-gaet.md), status prøve).
+- **Reglen:** Stilguidens B4 siger nu 1-2 gæt pr. tur, kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen lige efter. "Gæt først" er blevet til "Gæt, eller tryk Næste ›" i alle ture.
+- **Tre ture har nu ét gæt hver, i trin 3:** Dit første atom (før 2, og "Hvad er det, hvis du lægger en proton mere i kernen?" har fået ét rigtigt svar), Under isen (før 5) og Saturns ører (før 4). De andre trin siger, hvad man skal holde øje med, og det bedste fra de gamle svar står bag "Hvorfor …?".
+- **Scenerne venter ikke mere:** Galileos måler og bogstaverne i "Hemmeligheden" er fremme, når trinet starter.
+- **Valgt af sessionen, kan ændres af jer:** skiltet "To protoner: helium" i Dit første atom trin 3, og "Hvorfor er det ikke en stjerne?" og "Hvorfor sagde han det ikke bare?" i Saturns ører.
 
-**Næste:** Færre gæt PR 1 (nederst), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
+**Næste:** I prøver de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)), før PR 3-7 bygges. Imens P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
@@ -22,4 +21,4 @@
 
 **Spørgsmål til jer:** ingen lige nu.
 
-**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 (reglen, "Gæt først", Dit første atom, Under isen og Saturns ører) er næste ("Næste tur" er lavet, så `js/forloeb.js` er fri). PR 3-7 venter, til I har prøvet PR 1 og 2.
+**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 og 2 er lavet 22. december 2026. PR 3-7 venter, til I har prøvet dem.

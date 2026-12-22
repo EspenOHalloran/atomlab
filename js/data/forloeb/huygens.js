@@ -29,37 +29,28 @@ export const SATURNS_ØRER = {
     {
       id: 'linse',
       kapitel: 'Haag, 1655',
-      spørg: 'Sådan så Galilei Saturn i 1610. Hvad tror du, de to små kugler er?',
-      gæt: {
-        valg: [
-          // Svarene (E20, 17. november 2026): Galilei så tre kloder, der næsten rørte hinanden (fakta afsnit 3), og de
-          // gamle tegninger var "dårlige kikkerters skyld" (s. 36). Ører og buer: tavlen ved s. 35 (nr. VI og IX)
-          { tekst: 'To måner', efter: 'Prøv det!', svar: 'Galilei troede, det var tre kloder, der næsten rørte hinanden. Men det var ikke måner.' },
-          { tekst: 'To håndtag', efter: 'Prøv det!', svar: 'Tæt på. Andre astronomer tegnede dem senere som ører og buer. Men hvad var de?' },
-          { tekst: 'Kikkerten snyder', efter: 'Prøv det!', svar: 'Ja, på en måde. Huygens skrev senere, at mange af de mærkelige tegninger var dårlige kikkerters skyld.' },
-        ],
-      },
-      gør: 'Slib linsen: Gnid rundt på glasset, til billedet bliver skarpt.',
+      // Intet gæt i trin 1, 2 og 4 (B4, docs/plan-faerre-gaet.md): Det bedste fra de gamle svar står i mere
+      spørg: 'Sådan så Galilei Saturn i 1610: en lille kugle på hver side.',
+      gør: 'Slib linsen: Gnid rundt på glasset, og hold øje med de to kugler.',
       // "over 3 meter": Han skriver "ikke over 12 fod" (s. 3), og linsen fra 1655 har 332 cm brændvidde (fælden "næsten 4 meter")
       // Den røde tråd (18. november 2026): slutter med et spørgsmål, der leder videre til nætterne. Højst 22 ord
       så: 'Med Huygens\' bedre linse i en kikkert på over 3 meter bliver kuglerne til to tynde arme. Men hvad er de?',
+      // Galilei så tre kloder, der næsten rørte hinanden (fakta afsnit 3), og de gamle tegninger var "dårlige kikkerters
+      // skyld" (s. 36). Ører og buer: tavlen ved s. 35 (nr. VI og IX)
+      mereSpørg: 'Hvad troede man, det var?',
+      mere: 'Galilei troede, det var tre kloder, der næsten rørte hinanden. Andre tegnede ører og buer. Huygens skrev senere, at mange af tegningerne var dårlige kikkerters skyld.',
       ord: ['linse'],
     },
     {
       id: 'naetter',
       kapitel: 'Den lille prik',
       spørg: 'Christiaan kigger nat efter nat. En svag prik ved Saturn flytter sig. Hvad er den?',
-      gæt: {
-        valg: [
-          { tekst: 'En stjerne', efter: 'Prøv det!', svar: 'En stjerne ville ikke følge med Saturn. Prikken gik rundt om den.' },
-          { tekst: 'En måne', efter: 'Prøv det!', svar: 'Rigtigt gættet!' },
-          { tekst: 'En komet', efter: 'Prøv det!', svar: 'En komet går rundt om Solen. Prikken gik rundt om Saturn.' },
-        ],
-      },
       // "ved Start": mærket ved den lille cirkel, hvor prikken står første nat (js/bog/huygens.js, B20)
-      gør: 'Træk nætterne frem, til prikken er tilbage ved Start.',
+      gør: 'Træk nætterne frem, og hold øje med prikken, til den er tilbage ved Start.',
       // 16 nætter: hans eget tal (s. 26-27). I dag 15,945 døgn
       så: 'Efter 16 nætter er den tilbage: en måne, den første ved Saturn. I dag hedder den Titan.',
+      mereSpørg: 'Hvorfor er det ikke en stjerne?',
+      mere: 'En stjerne ville ikke følge med Saturn, og en komet går rundt om Solen. Prikken fulgte med og gik rundt om Saturn, og det gør en måne.',
       ord: [],
     },
     {
@@ -96,23 +87,14 @@ export const SATURNS_ØRER = {
       kapitel: 'Hemmeligheden',
       // Skriftet med anagrammet er dateret 5. marts 1656 (s. 2), mens armene var væk (16. januar-17. juni 1656, s. 16-17)
       // Første sætning ændret 18. november 2026 (fundet "lige på og hårdt"): hvorfor han ikke bare fortæller det. Armene er
-      // væk fra 16. januar til efter juni 1656, så ringen kan ikke ses (s. 16-17). Højst 16 ord
-      spørg: 'Ringen ses ikke lige nu. Hvordan viser han, at han kender svaret, uden at røbe det?',
-      // Mens man gætter, viser scenen Saturn uden arme (marts 1656). Bunkerne af bogstaver kommer først efter gættet,
-      // for de afslører svaret (tjekliste D, B20 30. november 2026). Alene og korte gæt (to på en række): Ellers
-      // rullede linjen på 844×390
-      gæt: {
-        alene: true,
-        valg: [
-          { tekst: 'Han tier', efter: 'Prøv det!', svar: 'Men hvordan skulle han så bagefter bevise, at han vidste det først?' },
-          { tekst: 'Han blander bogstaverne', efter: 'Prøv det!', svar: 'Rigtigt gættet!' },
-          // Sætningen stod først i Systema Saturnium (1659, s. 47)
-          { tekst: 'Han siger det til alle', efter: 'Prøv det!', svar: 'Det gjorde han først i 1659, i sin bog.' },
-        ],
-      },
+      // væk fra 16. januar til efter juni 1656, så ringen kan ikke ses (s. 16-17). Højst 16 ord. "Hvorfor?" svarer Så på
+      spørg: 'Ringen ses ikke lige nu. Christiaan gemmer svaret i bunker af bogstaver. Hvorfor?',
       gør: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.',
       // Resultat, hvorfor og navn (B11, B20). At armene kom igen i oktober 1656, står i svarene i trin 3
       så: 'Han blandede bogstaverne i sin sætning. Når han afslører den, kan alle tjekke, at han vidste det først. Det hedder et anagram.',
+      // Fakta afsnit 3 ("Grunden til anagrammet"). Sætningen stod først på tryk i Systema Saturnium (1659, s. 47)
+      mereSpørg: 'Hvorfor sagde han det ikke bare?',
+      mere: 'Han var ikke helt sikker endnu, og andre kiggede også på Saturn. Tav han helt, kunne han ikke bagefter bevise, at han vidste det først. Han røbede sætningen for alle i sin bog fra 1659.',
       ord: ['anagram'],
     },
   ],
