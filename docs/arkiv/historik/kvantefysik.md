@@ -1,5 +1,11 @@
 # Historik: Kvantefysik
 
+Flyttet 22. december 2026 (efter lampen på bænken):
+
+**"Atomets toner" lavet om fra bunden (6. december 2026, Opus xhigh, efter prøven på tabletten):** Fem trin, der starter med en guitarstreng og først derefter atomet: knips på strengen (én bue, en tone), find strengens toner (knoppen langs skinnen "Langsomt → Hurtigt"), elektronens trin (træk elektronen op ad trappen, og skyen får et lag mere, når strengen får en bue mere), lyset fra faldet (farvelinjen "Lyset fra hydrogen" og ultraviolet gråt og stiplet uden for linjen) og bunden (klem skyen, og den breder sig ud igen). Hvert trin viser kun sin ting, og hvert træk har en gul ring, et mål og en prikket pil. Ny kernesætning med guitarstrengen. Laboratoriet har fået knipset, trækket i elektronen og prikkerne, der ryster, når skyen klemmes. Skitsen, valgene og de nye prøvespørgsmål står i [planen](../plan-kvante-forloeb-2-3.md) ("Omarbejdningen" og afsnit 7), koden i [kode/kvante-3.md](../kode/kvante-3.md), faktatjekket nederst i [faktatjek-toner.md](../fakta-kvantefysik/faktatjek-toner.md) og erfaringen i [forloeb-proever.md](../erfaringer/forloeb-proever.md). Testen `kvante-toner` (11 tjek).
+- **Valgt af orkestratoren 2026-12-06, kan ændres af jer:** (a) 5 trin, (b) den nye kernesætning, (c) dalen med måleren kun i laboratoriet. Ultraviolet i faldet er gråt og stiplet (ikke lilla), og forstørrelsen står som "50-100 mio. gange" (målt).
+- **Valgt af sessionen, kan ændres af jer:** Atomet er tegnet 1,5 gange større ved trappen og 2,4 gange, når skyen står alene. I trinet med trappen er skyen et snit med farvede lag (ellers kan lagene ikke ses). Lampens ultraviolette lys i laboratoriet er stadig lilla (jeres svar 5): skal det også være gråt?
+
 Flyttet fra sporets fil 30. november 2026 (ældste "Senest lavet" og færdige punkter). Øverst det, der blev flyttet 3. december 2026 (efter T2):
 
 Flyttet 6. december 2026 (efter omarbejdningen af "Atomets toner"):

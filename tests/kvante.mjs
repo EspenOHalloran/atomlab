@@ -407,6 +407,39 @@ tjek('lampen: tændt med skyggekort på højst 1024 på touch, dæmpes blødt, m
   lampe.tom.tændt && lampe.tom.dæmp === 0 && lampe.tom.kort <= 1024 && lampe.start.dæmp > 0 && lampe.start.dæmp < 0.5 && lampe.skudt.dæmp > lampe.start.dæmp
   && lampe.nede.dæmp > 0.9 && lampe.nede.styrke < 0.4 * lampe.tom.styrke && lampe.pause.dæmp === lampe.nede.dæmp
   && Math.abs(lampe.mønster.dæmp - 0.6) < 0.01 && lampe.igen.dæmp < 0.01, JSON.stringify(lampe));
+// Det vigtigste: Lampen må ikke gøre striberne svagere. Lysstyrken (0-255) på den tomme detektor og ved stribe og mørkt sted
+const lysstyrke = await T(async (mørkt) => {
+  const { verden } = await import('/js/scene3d.js');
+  const { Vector3 } = await import('three');
+  const k = atomlabTest.kvante;
+  const c = verden.renderer.domElement;
+  let ramme = null;
+  verden.scene.traverseVisible((o) => { if (o.isLineLoop) ramme ??= o; });
+  const læs = (...zs) => {
+    verden.renderer.render(verden.scene, verden.kamera);
+    const l = document.createElement('canvas');
+    l.width = c.width; l.height = c.height;
+    const g = l.getContext('2d');
+    g.drawImage(c, 0, 0);
+    return zs.map((z) => {
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        const v = ramme.parent.localToWorld(new Vector3(3.49, 0.5 + i * 0.1, z)).project(verden.kamera);
+        const d = g.getImageData(Math.round((v.x + 1) / 2 * c.width), Math.round((1 - v.y) / 2 * c.height), 1, 1).data;
+        sum += (d[0] + d[1] + d[2]) / 3 / 9;
+      }
+      return Math.round(sum);
+    });
+  };
+  const [tom] = læs(0);
+  k.skyd(3000);
+  k.spol(8);
+  const [stribe, mørk] = læs(0, mørkt);
+  k.forfra();
+  return { tom, stribe, mørk };
+}, ring);
+tjek('detektoren er mørk under den tændte lampe (under 30 af 255), og med 3.000 elektroner er striben mindst 100 lysere end det mørke sted',
+  lysstyrke.tom < 30 && lysstyrke.stribe - lysstyrke.mørk > 100, JSON.stringify(lysstyrke));
 const skygge = await T(() => {
   const k = atomlabTest.kvante;
   const n = () => k.lampe().regnet;

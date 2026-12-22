@@ -32,7 +32,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 2. Turlinjen med "Alle ture", "Overrask mig" og fund 10 (lavet 22. december, status prøve). "Næste tur" i alle 26 ture (Forløb, høj, **lavet 22. december 2026, status prøve**). Samtidig 3D 3 og 6: plasma i Stjerneovnen og glimt, der lyser (Småting, xhigh).
 3. P1 og P2: fanen med navn, og højre panel foldet i Solsystemet (Forløb, høj, **lavet 22. december 2026, status prøve**). Samtidig 3D 2: Solens korona, buer og zoom (Solsystemet, xhigh, **lavet 22. december 2026, status prøve**).
 4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen og de rigtige stjerner (Småting, høj, **lavet 22. december 2026, status prøve**).
-5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
+5. 3D 5: lampe og skygger på kvantebænken (høj, **lavet 22. december 2026, status prøve**). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
 
 **Testenes tid** trin 1 er lavet 22. december 2026 ([prompten](arkiv/prompt-test-tid.md), [tallene](erfaringer/testvaerktoejet.md)): 44 → ca. 31 min. **Jeres svar 22. december 2026: "Ja, prøv GitHub Actions"**: [prompt-github-actions.md](prompt-github-actions.md), Småting, høj, efter Mælkevejen. Smallere valg har stadig intet go og tages op, når Actions er stabil.
 

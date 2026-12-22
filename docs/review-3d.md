@@ -91,6 +91,8 @@ Tabletkvaliteten holder godt: Saturn og det sorte hul ser næsten ud som på pc.
 - **Størrelse:** lille til mellem. `stilKamera` i `js/faenomenskaerm.js` og de fire kloder. **Ligner** eftersynets P2 (mere plads til kloden): De to løfter hinanden, men kan bygges hver for sig.
 
 ### Nr. 5: Lys og skygge på kvantebænken
+**Lavet 22. december 2026** (status prøve, [koden](kode/kvante-3.md)). Før, efter og efter 3.000 elektroner: ![Bænken, som den blev](review-3d/5-kvantebaenken-lavet.jpg)
+
 ![Før og efter: kvantebænken med én lampe og skygger](review-3d/5-kvantebaenken.jpg)
 
 - **Mangler:** Bænken ligner en tegning. Lyset er ens overalt, og intet rører bordet. Kvantefysik er den tredje del i Atomer, så den ses tidligt.

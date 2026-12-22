@@ -12,3 +12,11 @@
 - **Stråler, der sidder fast på en kugle,** får man ved at finde det punkt på synslinjen, der er tættest på midten, og slå støjen op i den retning. En flad tegning, der vender mod kameraet, følger skærmen og føles som et klistermærke.
 - **Buer af tråde:** Tykke tråde ligner et neonrør og brænder ud i gløden, og tynde tråde alene ligner hår. Det, der virkede, var en tredjedel brede, svage tråde og resten tynde og lyse, og kun lidt snoning.
 - **Noget, der skal ses ved kanten af en klode, der drejer,** skal starte et sted, der når kanten midt i sit liv. Regn det ud af kameraets og klodens drejning.
+
+## Lampe og ægte skygger på et bord (Kvantebænken, 22. december 2026)
+- **En stærk lampe gør lyse og blanke ting til pærer:** Hvide og metalliske kugler og glas kom over glødens grænse (0,74). Gør dem mørkere og matte, i stedet for at skrue lampen ned.
+- **En mørk flade, der skal vise noget (en skærm), skal være helt mat:** `MeshStandardMaterial` har altid 4 % spejling, og med styrken 13 blev bagvæggen grå. Mål kontrasten i tal før og efter, ikke kun med øjnene.
+- **Skyggens shader afhænger af antallet af lamper i billedet før:** Tegnes skyggen kun i det første billede, kommer den rigtige shader først, når noget flyttes, som et ryk. Regn den i de første tre billeder.
+- **Skift aldrig `shadowMap.type`:** Three.js laver så alle materialer om. `PCFSoftShadowMap` findes ikke længere og giver en advarsel. Brug standarden og `shadow.radius`.
+- **Lys gennem åbninger tegner selv mønstre:** To lyse striber bag sprækkerne kunne forveksles med bølgerne i vandet. Se på hvert trin, om skyggen siger noget forkert.
+- **Billeder fra et værktøj, der stopper billedløkken:** Vent på, at `fokusKører()` er slut, ellers står kameraet skævt. Og en ny adresse med kun et nyt `#` indlæser ikke siden igen.

@@ -107,3 +107,8 @@
   - *Gør:* Lad ham kigge rundt i et par minutter. Spørg så: "Hvorfor har Jupiter striber?" Bed ham til sidst om at få mere plads til planeten igen.
   - *Se efter:* Finder han selv fanen til højre, eller går han glip af teksten? Hvor længe går der? Lukker han den igen, eller lader han den stå åben?
   - *Godt nok:* Han åbner den selv, senest når I stiller spørgsmålet. Så kan flere dele starte sådan. Finder han den ikke, skal panelet være fremme igen (det er én linje i koden).
+- **23. Lampen på kvantebænken (Tab A11 og Iris Xe, ca. 5 min, gerne med jeres søn):** *Status prøve. Bænken har fået én varm lampe og ægte skygger, og lampen dæmpes, når der skydes.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kvante, "Prikker bliver til striber".
+  - *Gør:* Vælg Elektroner, og hold "Skyd" nede i 10 s. Vælg Kugler, tryk "Nulstil" i måleren, hold "Skyd" nede i 10 s, og tryk "Kopiér". Gå til Batteriet og tilbage igen.
+  - *Se efter:* Ser bordet, kanonen og væggen ægte ud? Føles det rigtigt, at lyset går ned, når elektronerne kommer, eller forstyrrer det? Er skyggernes kanter pæne på tabletten?
+  - *Godt nok:* Striberne er mindst lige så tydelige som før, billeder/s er omtrent som før, også med kugler i luften, og der er ingen ryk over 50 ms, når en sprække lukkes. Er den god, kan Batteriet få det samme lys.
