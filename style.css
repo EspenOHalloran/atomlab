@@ -2664,6 +2664,8 @@ button.sol-gruppe-navn::after { content: " ›"; }
   background: rgba(14, 24, 52, 0.88); border-color: rgba(95, 227, 255, 0.45);
 }
 .skærm .panel-fane.venstre.foldet { flex-direction: row-reverse; }
+/* Værkstedet uden en kerne: panelet er lavt, så den åbne fane står ved det og ikke midt på en tom kant */
+#vaerksted:has(#infopanel.uden-kerne) .panel-fane.højre:not(.foldet) { top: 74px; }
 .panel-fane.foldet .fane-tekst { display: grid; gap: 2px; min-width: 0; }
 .panel-fane.foldet .fane-pil { color: var(--accent); }
 .panel-fane.foldet strong { font-size: 15px; font-weight: 700; line-height: 1.2; }
