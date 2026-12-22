@@ -107,3 +107,8 @@
   - *Gør:* Lad ham kigge rundt i et par minutter. Spørg så: "Hvorfor har Jupiter striber?" Bed ham til sidst om at få mere plads til planeten igen.
   - *Se efter:* Finder han selv fanen til højre, eller går han glip af teksten? Hvor længe går der? Lukker han den igen, eller lader han den stå åben?
   - *Godt nok:* Han åbner den selv, senest når I stiller spørgsmålet. Så kan flere dele starte sådan. Finder han den ikke, skal panelet være fremme igen (det er én linje i koden).
+- **22. Plads til atomet i Værkstedet (Tab A11 på langs og pc, ca. 5 min, gerne med jeres søn):** *Det lille periodiske system er én linje, til man har opdaget det første grundstof, og højre panel er kun navnet og to linjer, til der er noget i kernen.*
+  - *Hvor:* Atomværkstedet i et privat vindue (eller efter "↺ Nulstil …" i Ture), så intet er opdaget. Tryk "Udforsk selv", når turen begynder.
+  - *Gør:* Byg hydrogen: én proton og én elektron. Prøv bagefter "Skjul" ved det periodiske system, og byg helium.
+  - *Se efter:* Ser han, at det periodiske system folder sig ud, og at lyset flyver hen til H? Bliver scenen urolig, når den skifter højde, og når panelet får sine faner (på telefonen rykker scenen)?
+  - *Godt nok:* Han lægger den første proton uden at spørge, og ingen savner tabellen, før den kommer.
