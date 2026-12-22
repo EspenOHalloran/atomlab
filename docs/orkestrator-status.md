@@ -1,6 +1,6 @@
 # Orkestratoren: status
 
-*Opdateret 22. december 2026 kl. 09.07. Den nyeste orkestrator følger [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 22. december 2026 kl. 11.00. Den nyeste orkestrator følger [prompt-orkestrator-22dec-4.md](prompt-orkestrator-22dec-4.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Linje 1 kører. A4 venter stadig på jeres øjne på Vesta og Ceres.
