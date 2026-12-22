@@ -33,7 +33,8 @@ export const SIDE = {
   nørd: '<p><b>Flybyen</b> foregår i den rigtige skala. For at kunne flyve fra hele systemet og helt ind til en lille måne gør programmet hele Saturn-systemet større og mindre i stedet for at flytte kameraet langt væk. Det ser ud præcis, som hvis kameraet fløj.</p>'
     + '<p><b>Døgnet</b> er svært at måle, for Saturn har ingen fast overflade. Det bedste tal kommer fra bølger i ringene, som planetens indre sætter i gang: ca. 10 t 33-35 min.</p>',
   billeder: '<p>Saturns kort og ringenes farver er fra Solar System Scope (CC BY 4.0), som bygger på NASA\'s billeder. Månernes kort er fra Cassini (se Billederne ved hver måne).</p>',
-  ærligt: '<p>Saturn, ringene og månerne har den rigtige størrelse og afstand. Solen står omtrent som da Cassini kom frem i 2004: Det var sommer på Saturns sydlige halvkugle, så ringene og månernes sydpoler var belyst. "Modlys" flytter Solen om bag Saturn eller månen. Månerne er tegnet større, når de er langt væk, ellers kunne de ikke ses.</p>',
+  ærligt: '<p>Saturn, ringene og månerne har den rigtige størrelse og afstand. Solen står omtrent som da Cassini kom frem i 2004: Det var sommer på Saturns sydlige halvkugle, så ringene og månernes sydpoler var belyst. "Modlys" flytter Solen om bag Saturn eller månen. Månerne er tegnet større, når de er langt væk, ellers kunne de ikke ses.</p>'
+    + '<p>Første gang du åbner Saturn, flyver kameraet ind over natsiden. Saturn, ringene og Solen står rigtigt, men ringene er gjort mørkere på vejen, som når et kamera lukker mindre lys ind. Ellers kunne man ikke se striberne i dem. Cassini tog billeder på samme måde i 2006 og 2013, mens den fløj i Saturns skygge.</p>',
 };
 
 export const SIDER = {

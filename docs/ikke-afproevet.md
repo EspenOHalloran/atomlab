@@ -139,18 +139,42 @@
   - *Se efter:* Siger han wow, når væggen åbner sig? Forstår han uden hjælp, at kortene skal op under Solens streger? Ser han i luppen, at natrium ikke passer?
   - *Spørg bagefter:* Hvordan kunne man finde et nyt grundstof på Solen uden at rejse derhen?
   - *Godt nok:* Han kan fortælle om helium med egne ord, og der er mindst ca. 45 billeder/s. Hakker det kun her og ikke i trin 2, så skriv det.
-- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Turen er nr. 30.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
   - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
+- **31. Ankomsten til Mars, Jupiter og Saturn (Tab A11 begge veje, telefonen og pc'en, ca. 5 min, gerne med jeres søn):** *Første gang I åbner en af de tre kloder, kommer kameraet ind over natsiden, og Solen står op bag kanten.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem
+  - *Gør:* Tryk på Saturn, og rør ikke skærmen i 5 s. Gør det samme med Mars og Jupiter. Genindlæs siden for at se det igen, og tryk så midt i ankomsten. Drej til sidst Saturn en hel omgang.
+  - *Se efter:* Ser kanten af Mars jævn ud uden prikker, der blinker? Hakker det, når ringene kommer forbi? Er Saturns ringe tydelige bagfra? Bliver billedet på noget tidspunkt helt sort, når I drejer (det var en gammel fejl med Titan, som nu er rettet)?
+  - *Spørg bagefter:* Hvor var Solen, da vi kom frem? Er 5 sekunder for lang tid?
+  - *Godt nok:* Det føles som en film og ikke som ventetid, et tryk springer over, og der er mindst ca. 45 billeder/s.
+- **30. Newtons tur "Stenen og Månen", trin 1-2 (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Man kaster en sten fra et meget højt bjerg i en tegning fra 1728. De to sidste trin kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd".
+  - *Gør:* Lad ham selv kaste. Når turen er slut, så lad ham lege i laboratoriet uden at sige noget.
+  - *Se efter:* Trækker han stenen baglæns, uden at I viser det? Kommer der en lyd fra ham, når stenen kommer bagfra og farer forbi bjerget? Prøver han selv 9, 10 og 11 km i sekundet bagefter?
+  - *Spørg bagefter:* Hvorfor rammer stenen ikke Jorden, når den får 8 km i sekundet?
+  - *Godt nok:* Han kan svare med egne ord (den falder, men Jorden runder væk under den), og ringen er let at ramme med en finger på telefonen.
 - **32. Lys og farver, laboratoriet (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 25 og 28):** *Nye rør med helium og neon, fyrværkeriets salte og "Sammenlign".*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
   - *Gør:* Lad ham trække strontium, barium og kobber hen i flammen. Stil røret med neon frem, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå så "Sammenlign" til med helium og natrium.
   - *Se efter:* Siger han wow, når raketten springer? Finder han selv saltene i scenen, eller leder han i panelet? Kan navnene ved de seks skåle læses på telefonen? Forstår han, hvilken af de to stregkoder der lyser nu?
   - *Spørg bagefter:* Hvorfor er strontiums streger brede, når natriums er smal?
   - *Godt nok:* Han kan sige, at farverne i fyrværkeri er grundstoffer, og der er mindst ca. 45 billeder/s med neon.
+- **34. Lys og farver, de mørke streger og Solens lys (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 32):** *Lampen kan stå bag den gule flamme, og sollys kommer ind via et spejl.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Lad ham lægge natrium i flammen og så trykke på lampen. Vælg "Solens lys", tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå "Sammenlign" til, og lad ham prøve natrium og hydrogen mod Solen.
+  - *Se efter:* Siger han wow, når solstrålen kommer ned, eller når den mørke streg brænder sig ind? Kan stregen ses på telefonen? Forstår han, at lampen gerne må stå bag flammen, eller skal der et vink til?
+  - *Spørg bagefter:* Hvorfor er der en mørk streg i sollyset lige dér, hvor natrium lyser gult?
+  - *Godt nok:* Han siger, at natrium tager sin egen farve ud af lyset, og der er mindst ca. 45 billeder/s med solstrålen. Den er ikke målt.
+- **36. Lys og farver, de tre udfordringer (Tab A11 begge veje og telefonen på højkant, ca. 5 min, efter nr. 34):** *Folden "Udfordringer" til venstre: det blandede salt, den lilla flamme og natrium i sollyset.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Bed ham åbne "Udfordringer" og løse den første. Sig ingenting imens.
+  - *Se efter:* Holder han saltene i flammen og sammenligner, eller gætter han bare? Ser han, at den øverste stregkode er den, der lyser nu? Er der plads nok til at trække på telefonen, når feltet er åbent? Vil han selv videre til den næste?
+  - *Spørg bagefter:* Hvordan kunne du vide, at der var lithium i, når flammen var gul?
+  - *Godt nok:* Han løser mindst to uden hjælp og kan sige, at stregerne afslører det, øjet ikke kan se.
 - **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
   - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
   - *Gør:* Lad ham tage turen selv, og sig ingenting.

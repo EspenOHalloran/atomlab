@@ -58,6 +58,7 @@ Kilder: PDS Ring-Moon Systems Node https://pds-rings.seti.org/saturn/saturn_ring
   - **Debatten er ikke afgjort.** Sikkerhed S for, at debatten findes.
 - **Skygger:** Ringene kaster skygge på Saturn (et mørkt bånd), og Saturn kaster skygge på ringene. Cassini har mange billeder af begge dele. Vinklen afhænger af årstiden på Saturn. Ved jævndøgn (sidst i 2009 og i maj 2025) står Solen i ringenes plan, så ringenes skygge bliver en tynd streg. Sikkerhed S (egen viden).
 - **Ringenes bagside:** Fin støvet lys spredes fremad, så C-ringen, Cassini-delingen og F/G/E lyser i modlys. A og B er tætte og ser mørke ud fra den side, der ikke er belyst. Kilde: NASA, søgeuddrag. Sikkerhed S. Det er vigtigt for shaderen.
+- **Cassini i Saturns skygge** (til ankomsten, tjekket 22. december 2026): Cassini tog billeder med Solen gemt bag Saturn 15. september 2006 (PIA08329, "In Saturn's Shadow", ringenes ubelyste side) og 19. juli 2013 (PIA17172, "The Day the Earth Smiled"). Kilde: NASA Photojournal, begge sider åbnet. Sikkerhed S.
 
 ---
 

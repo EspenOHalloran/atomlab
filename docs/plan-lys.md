@@ -11,7 +11,8 @@
 | **1. Bordet og turens trin 1-3** (✓ 22. december 2026) | Den nye del i Elektricitet, scenen (bordet, brænderen, skålene, lampen, røret, sprækken, prismet, viften og væggen), turen "Flammens stregkode" med tre trin og et lille laboratorium (lampen, flammen med tre salte og røret med hydrogen) | `js/lys.js`, `js/lys/`, `js/data/lys.js`, `js/data/forloeb/lys.js`, `#lys` i `index.html` og `style.css`, `tests/lys.mjs` |
 | **2. Solens kant** (✓ 22. december 2026) | Trin 4 (solformørkelsen 1868, stregkoderne lægges oven på Solens linjer, luppen ved den gule linje, helium) og ny opsamling, så turen får hele kernesætningen. Links fra Solen, Formørkelser og Det periodiske system (helium) | det samme og `js/lys/solkant.js` |
 | **3a. Laboratoriet** (✓ 22. december 2026) | Helium og neon i røret, fyrværkeriets salte med brede bånd, "Sammenlign" og raketten | det samme, `js/lys/striber.js` og `js/lys/fyrvaerkeri.js` |
-| **3b. De mørke linjer** | De mørke linjer (natriumflammen foran lampen, Solens lys) og de tre udfordringer | `js/lys.js`, `js/lys/`, `js/data/lys.js` |
+| **3b. De mørke linjer** (✓ 22. december 2026) | Lampen bag flammen, Solens lys med et spejl, "Sammenlign" med de mørke streger og det fjerde spørgsmål | `js/lys.js`, `js/lys/`, `js/data/lys.js` |
+| **3c. Udfordringerne** (✓ 22. december 2026) | Det blandede salt, den lilla flamme og natrium i sollyset (delt fra 3b, fordi sessionen blev for stor) | det samme |
 | **4. "Elektronens trin" og eftersyn** | "Hvorfor?"-kortet med trappen (`js/kvante/trappe.js`, kun hydrogen), resten af links begge veje, "For nørder", ydelse og wow-runde (Opus xhigh i stedet for Fable) | det samme, `js/data/hvorfor.js` |
 
 Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i sit eget spor.
@@ -31,12 +32,26 @@ Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i si
 11. **PR 3a: Tavlen viser de fire seneste stregkoder.** Resten findes med ‹ og › i "Sammenlign". Den øverste er altid det, der lyser nu, og det forrige rykker selv ned.
 12. **PR 3a: En raket i flammens farve** springer over bordet, første gang man finder et af fyrværkeriets salte (wow-øjeblikket i laboratoriet).
 13. **PR 3a: Lampen kan også sammenlignes,** så man ser alle farver over et grundstofs få.
+**Valgt af orkestratoren 2026-12-22 (PR 3b), kan ændres af jer:**
 
-## Prompt til PR 3b
-> Spor Lys og farver, PR 3b "De mørke linjer og udfordringerne". Navngiv chatten "Lys og farver · PR 3b: De mørke linjer". Læs: docs/lige-nu/lys.md, docs/plan-lys.md, docs/kode/lys.md, docs/drejebog-lys.md afsnit 5 og 8, docs/fakta-strom-og-lys.md afsnit 7 (Wollaston, Fraunhofer, Kirchhoff og natriums D-linjer) og fælderne i docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md (de første 13 linjer), docs/retning.md og docs/stilguide.md (kun "Skærmen", A og B16). Opus, xhigh. Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs. Turen (js/data/forloeb/lys.js) ændres ikke.
-> Byg i denne rækkefølge, og push ved hver delopgave:
-> 1. **Den mørke streg:** Natriumflammen mellem lampen og sprækken, og den gule streg bliver mørk i regnbuen. Lampen skal stå længere tilbage på strålens linje (x < -4,2), så der er plads til begge. I `spektrum()` i js/lys/bord.js ganges regnbuen ned ved de mørke linjer (en ny uniform), og viften og støvet får en lille mørk sprække samme sted. Stregkoden (`kodeHtml`) skal kunne tegne mørke streger på et fuldt spektrum.
-> 2. **Solen som kilde** (den femte og sidste i venstre panel): Solens lys med natriums (589,0 og 589,6) og hydrogens fire mørke linjer. Helium tegnes **ikke** som mørk linje i sollyset. "Sammenlign" med natrium og hydrogen viser, at de passer: Ret `sammenlign()`, så den siger det.
-> 3. **Spørgsmålet "Hvorfor er der mørke linjer i sollyset?"** (det fjerde og sidste i højre panel).
-> 4. **De tre udfordringer** (drejebogens afsnit 5): det blandede salt (natrium skjuler lithium), den lilla flamme (kalium, rubidium eller cæsium, linjerne står i afsnit 8) og natrium i sollysets mørke linjer. En øvelse slutter med "✓" midt i scenen (B16). Venstre panel er fyldt, så de skal bo i en fold eller i scenen.
-> Faktatjek før teksterne skrives færdige, wow-runde med billeder før og efter (`node tests/vaerktoejer/lys.mjs`, start selv en server på port 8765), `--ændret`, dokumenterne, prøven i docs/ikke-afproevet.md, PR og merge. Skriv prompten til PR 4 her.
+14. **Lampen stiller sig selv bag flammen,** når man trækker eller trykker på den, mens natrium, lithium eller kalium brænder foran sprækken. "Lampen" i venstre panel giver altid lampen alene. Fyrværkeriets salte giver ingen mørk streg her, så dér kommer lampen frem alene.
+15. **Regnbuen kommer først, og så brænder den mørke streg sig ind** (wow-øjeblikket). Et mærke på væggen siger, hvad der mangler. Kun de linjer, der begynder på atomets laveste trin, bliver mørke, så lithiums orange streg gør ikke.
+16. **Solens lys kommer som en stråle ned til et lille spejl.** Panelet siger "find to af grundstofferne" og ikke hvilke, så den tredje udfordring i PR 3c ikke er røbet.
+17. **Helium og Solen i "Sammenlign":** "Helium passer ikke her. Dets streger lyser ved Solens kant", så ingen tror, at Solen er uden helium.
+
+**Valgt af orkestratoren 2026-12-22 (PR 3c), kan ændres af jer:**
+
+18. **Udfordringerne foregår i "Sammenlign",** som åbner af sig selv: spørgsmålet over stregkoderne og tre svar under dem. Så er der én boks øverst og ikke to, også på telefonen. De startes fra folden "Udfordringer" i venstre panel.
+19. **Det ukendte salt er rubidium** og ikke kalium, for kalium står allerede på bordet. Rubidium og cæsium findes kun som kort, man bladrer i med ‹ og ›.
+20. **Man må gætte med det samme.** Et forkert svar siger, hvad der ikke passer. Et rigtigt svar viser altid beviset på væggen og i "Sammenlign", før kortet med "✓" kommer.
+21. **En raket i grundstoffets farve** springer, når svaret er rigtigt (den samme som ved fyrværkeriets salte).
+22. **"✓" ved de klarede udfordringer gemmes ikke.** De ryddes af "Forfra", når turen startes, og når man forlader delen, ligesom stregkoderne.
+
+## Prompt til PR 4
+> Spor Lys og farver, PR 4 "Elektronens trin og eftersyn". Navngiv chatten "Lys og farver · PR 4: Elektronens trin". Læs: docs/lige-nu/lys.md, docs/plan-lys.md, docs/kode/lys.md, docs/drejebog-lys.md afsnit 6 og 7, afsnittet om `js/kvante/trappe.js` i docs/kode/kvante-2.md (find det med `grep`), fælderne i docs/erfaringer/fakta-faelder/straom-lys-ild-venus.md (de første 17 linjer), docs/retning.md og docs/stilguide.md (kun A, B14, B16 og B18). I koden: js/lys.js, js/data/lys.js og js/kvante/trappe.js, og kun `grep` i js/lys/bord.js. Opus, xhigh (i stedet for Fable). Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs. Ret kun i js/kvante/trappe.js, hvis det er nødvendigt, og kør så også testene for Kvantefysik.
+> Byg i denne rækkefølge, og push efter hver:
+> 1. **"Elektronens trin":** Kortet "Hvorfor har hvert grundstof sine egne streger?" (`lysHvorfor` i `KORT`) får en knap "Se det ske". Røret med hydrogen stilles frem, man trykker på en af de fire streger, og kameraet dykker ind til ét atom tegnet som en trappe (`lavTrappe()`). Elektronen løftes og falder til trin 2, og et glimt i stregens farve lander på stregen på væggen. Kun hydrogen. Linket til Atomets toner bliver.
+> 2. **Links begge veje** (drejebogens afsnit 7): Tjek med `grep`, hvilke der mangler. Rubidium og cæsium i Det periodiske system kan pege på delen ("fundet med lys").
+> 3. **Eftersynet:** Se hele delen igennem mod tjekliste D og E: panelets budget, "Vil du vide mere?" og "Ærligt talt" (den er blevet lang), én opfordring ad gangen (A1), alle fem størrelser, og ydelsen med neon, Solens lys og en udfordring i gang. Skal en af turens tre veje i slutkortet pege på udfordringerne eller Stjerneovnen (valg 8)? Giv en anbefaling.
+> 4. **Wow-runden** med billeder før og efter (`node tests/vaerktoejer/lys.mjs`, start selv en server på port 8765).
+> Faktatjek før teksterne skrives færdige, `--ændret`, dokumenterne, en linje i docs/plan-fable.md under "Kan tjekkes af Fable senere", prøven i docs/ikke-afproevet.md, PR og merge. Derefter er delen hel: Skriv i sporets fil, at Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) er det næste, og at det venter på et go.
