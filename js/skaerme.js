@@ -19,6 +19,7 @@ export const SKÆRME = [
   { id: 'liv', verden: 'liv', titel: 'Liv', modul: './liv.js', status: 'prøve', høj: true },
   { id: 'begyndelsen', verden: 'liv', titel: 'Begyndelsen', modul: './begyndelsen.js', status: 'prøve', høj: 'tung' },
   { id: 'batteri', verden: 'elektricitet', titel: 'Batteriet', modul: './batteri.js', status: 'færdig', høj: true },
+  { id: 'lys', verden: 'elektricitet', titel: 'Lys og farver', modul: './lys.js', status: 'prøve', høj: true },
   { id: 'solsystem', verden: 'rummet', titel: 'Solsystemet', modul: './solsystem.js', status: 'færdig', høj: 'tung' },
   { id: 'kosmos', verden: 'rummet', titel: 'Kosmos', modul: './kosmos.js', status: 'færdig', høj: 'tung' },
   { id: 'ordbog', verden: 'biblioteket', titel: 'Ordbogen', modul: './ordbog.js', status: 'færdig', høj: true },
@@ -34,7 +35,7 @@ export const VERDENER = [
   { id: 'atomer', navn: 'Atomer', tekst: 'Byg atomer af protoner, neutroner og elektroner, og mød alle 118 grundstoffer', motiv: 'vaerksted' },
   { id: 'kemi', navn: 'Kemi', tekst: 'Atomer, der sætter sig sammen og bytter partnere: molekyler og ild', motiv: 'ild' },
   { id: 'liv', navn: 'Liv', tekst: 'Livets opskrift i dine celler, og hvordan livet måske begyndte', motiv: 'liv' },
-  { id: 'elektricitet', navn: 'Elektricitet', motiv: 'batteri' },
+  { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batteriet i din telefon, og lyset, der røber, hvad ting er lavet af', motiv: 'batteri' },
   { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
   { id: 'biblioteket', navn: 'Biblioteket', motiv: 'ordbog' },
   { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js

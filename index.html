@@ -135,6 +135,13 @@
           <small>Se ioner og elektroner, når et lithium-ion-batteri lades</small>
         </span>
       </a>
+      <a href="#lys">
+        <span class="kort-ikon ikon-lys"></span>
+        <span class="kort-tekst">
+          <strong>Lys og farver</strong>
+          <small>Farv en flamme, og find grundstoffets stregkode i dens lys</small>
+        </span>
+      </a>
       <a href="#solsystem">
         <span class="kort-ikon ikon-solsystem"></span>
         <span class="kort-tekst">
@@ -1140,6 +1147,66 @@
         <p><strong>Boblerne:</strong> Tryk <em>Dryp fedtstof</em>, og se fedtstofferne samle sig til små bobler med en hinde om.</p>
         <p><strong>RNA'et:</strong> Tryk <em>Kopiér</em>. Fejlene kommer tilfældigt, lige så tit som ved det rigtige RNA, så nogle kopier har ingen.</p>
         <p><strong>Trappen:</strong> Tryk på et trin for at se forsøget bag det. Træk for at dreje lidt, og rul eller knib for at zoome.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lys og farver (del nr. 2 i Elektricitet, js/lys.js): flammen, sprækken, prismet og væggen -->
+  <section id="lys" class="skærm skjult" aria-label="Lys og farver">
+    <header class="topbjælke">
+      <a class="knap lille" href="#">‹ Menu</a>
+      <h2>Lys og farver</h2>
+      <div class="topknapper">
+        <button class="knap lille ikon" data-lyd-knap title="Lyd til/fra">🔊</button>
+        <button class="knap lille ikon" id="lysHjælp" title="Hjælp">?</button>
+        <button class="knap lille ikon knap-fuldskaerm" title="Fuld skærm"></button>
+      </div>
+    </header>
+    <aside class="panel side-panel venstre-panel">
+      <h4 class="panel-overskrift">Foran sprækken</h4>
+      <div class="lys-valg" role="group" aria-label="Foran sprækken">
+        <button class="knap lille svag" data-lys-kilde="lampe">Lampen</button>
+        <button class="knap lille svag" data-lys-kilde="flamme">Flammen</button>
+        <button class="knap lille svag" data-lys-kilde="roer">Røret</button>
+      </div>
+      <h4 class="panel-overskrift">Salt i flammen</h4>
+      <div class="lys-valg" role="group" aria-label="Salt i flammen">
+        <button class="knap lille svag" data-lys-salt="natrium">Natrium</button>
+        <button class="knap lille svag" data-lys-salt="lithium">Lithium</button>
+        <button class="knap lille svag" data-lys-salt="kalium">Kalium</button>
+      </div>
+      <button class="knap lille svag" id="lysForfra">Forfra</button>
+    </aside>
+    <div class="vindue" id="lysVindue" data-log>
+      <div class="lys-tavle" id="lysTavle" aria-label="Dine stregkoder" hidden></div>
+    </div>
+    <aside class="panel side-panel højre-panel">
+      <h3 class="liv-titel" id="lysTitel"></h3>
+      <p class="liv-tekst" id="lysTekst"></p>
+      <dl class="liv-tal" id="lysTal"></dl>
+      <div class="liv-hvorfor" id="lysHvorfor"></div>
+      <details class="forklaring-boks lag-boks lag-mere" data-lag="lys-nørd" name="lys-lag">
+        <summary><strong>Vil du vide mere?</strong></summary>
+        <p><strong>Bølgelængden</strong> siger, hvilken farve lyset har. Den måles i nanometer (nm), en milliontedel af en millimeter. Væggens skala går fra 380 nm (violet) til 780 nm (mørkerødt), med en lang streg for hver 50 nm.</p>
+        <p><strong>Stregerne:</strong> Natrium 589,0 og 589,6 nm. Lithium 670,8 og 610,4 nm. Kalium 766,5 og 769,9 nm og svagt 404,4 og 404,7 nm. Hydrogen 656,3, 486,1, 434,0 og 410,2 nm.</p>
+      </details>
+      <details class="forklaring-boks lag-boks" data-lag="lys-ærligt" name="lys-lag">
+        <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <p>Et rigtigt prisme spreder farverne meget mindre, og det violette mere end det røde. Her er viften bred og skalaen jævn, så stregkoderne kan sammenlignes. Lyset er også bremset: I virkeligheden er det fremme med det samme.</p>
+        <p>Stregerne er tegnet bredere, end de er, og de svage er gjort stærkere. Natriums to streger ligger så tæt, at de er tegnet som én, og det samme gælder kaliums. Helt svage streger og gasflammens eget svage, blå lys på væggen er udeladt. En skærm kan heller ikke vise spektrets rene farver helt rigtigt.</p>
+        <p>I luften ser man kun en lysstråle, hvis der er støv eller røg, den kan ramme.</p>
+      </details>
+    </aside>
+  </section>
+
+  <div class="overlag skjult" id="hjælpLys" role="dialog" aria-label="Hjælp til Lys og farver">
+    <div class="dialog">
+      <header><h3>Lys og farver</h3><button class="knap lille luk" data-luk>Luk</button></header>
+      <div class="hjælp-indhold">
+        <p><strong>Turen "Flammens stregkode"</strong> viser i tre korte trin, hvordan man kan kende et grundstof på dets lys. <button class="knap lille" id="lysHjælpTur">Tag turen ›</button></p>
+        <p><strong>Flammen:</strong> Træk en ske med salt hen i flammen, eller tryk på den.</p>
+        <p><strong>Prismet:</strong> Træk lampen, flammen eller røret hen foran sprækken, eller tryk på dem. Stregkoderne, du finder, samles øverst til venstre.</p>
+        <p>Træk ved siden af tingene for at dreje lidt, og rul eller knib for at zoome.</p>
       </div>
     </div>
   </div>
