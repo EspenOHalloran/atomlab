@@ -61,3 +61,8 @@
   - *Se efter:* Hvor leder han først, og hvor længe tager det? Ser han den blå knap, og opdager han, at den skifter, når ringen drejes? Kører ringen stadig glat på tabletten, også når den snurrer?
   - *Spørg bagefter:* Hvor mange ture tror du, der er? (Der er 26. Svarer han under ti, siger forsiden det ikke godt nok.)
   - *Godt nok:* Han finder turen på under et minut. Sig også til, om I kan lide, at underteksten er væk, og logoet er mindre, når man kommer igen. Det er let at tage ud.
+- **13. Færre gæt i Gåderne (Tab A11 eller telefonen, ca. 5 min, gerne med jeres søn):**
+  - *Hvor:* Biblioteket › Gåderne › "Hvor blev antistoffet af?" (eller en anden gåde).
+  - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
+  - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
+  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).

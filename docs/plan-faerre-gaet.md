@@ -183,7 +183,7 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 | PR | Indhold | Filer | Tests | Str. |
 |---|---|---|---|---|
 | 1 Prøven | Reglen i stilguiden. "Gæt først" bliver til "Gæt, eller tryk Næste ›". Dit første atom, Under isen og Saturns ører | `js/forloeb.js`, 3 tekstfiler, `js/bog/huygens.js`, `js/maaner/underisen.js`, stilguiden, retning.md | forloeb, forloeb-plads, maaner-underisen, opdagelser | M |
-| 2 Gåderne | Afsnit 4 | `js/gaader.js`, `js/data/gaader.js` | gaader (ca. 25 klik på et gæt rettes) | M |
+| 2 Gåderne | Afsnit 4. **Lavet 22. december 2026** (måden i trin 3 viser sin egen tekst, og Så kommer med "Næste ›", så begge dele kan være på telefonen) | `js/gaader.js`, `js/data/gaader.js` | gaader (ca. 25 klik på et gæt rettes) | M |
 | **Prøv selv** | De tre ture og et gådekort: Føles det bedre? | | | |
 | 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
 | 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |

@@ -2,12 +2,17 @@
 // et lille forløb på tre trin (Hvad ved vi? / Hvad ved vi ikke? / Hvordan finder vi ud af det?) med samme form som
 // forløbene i js/data/forloeb/. Uden Three.js, så det kan testes i Node (tests/gaader.mjs).
 //
-// Et kort: { id, spørgsmål, linje (til oversigten), dato, trin: [{ overskrift, spørg, gæt: { valg: [{ tekst, efter }] }, så,
-// hvorfor (id i HVORFOR, en knap under Så) }],
+// Et kort: { id, spørgsmål, linje (til oversigten), dato, trin (se nedenfor),
 // slut (kernen i én-to sætninger), seDet: [data-gaa, tekst], nørd (HTML), ærligt (HTML), ord (fagord på kortet, id'er i
 // Ordbogen) }.
+// De tre trin (færre gæt, 22. december 2026, docs/plan-faerre-gaet.md afsnit 4) har alle overskrift, så og evt. hvorfor (id i
+// HVORFOR, en knap under Så). Man kan altid gå videre med "Næste ›": Første tryk viser svaret, næste tryk går videre.
+//   1 fortæller: fortæl (må ikke sige svaret), evt. gør (hvad man kan prøve, står kun til svaret vises) og evt. svar (den
+//     gule linje over Så).
+//   2 er kortets eneste gæt, "Målt eller gæt?": spørg og gæt: { valg: [{ tekst, efter }], rigtigt }.
+//   3 er måder at finde ud af det på, som man trykker på én efter én: spørg og måder: [{ tekst, efter }]. Ingen er forkerte.
 // om (4. december 2026, jeres pc-prøve): én til tre korte sætninger om, hvad emnet er, og hvorfor det er spændende. Står
-// øverst i trin 1, til man har gættet (stilguiden B20), og må ikke sige svaret på trin 1. Et kort uden trin er ikke bygget endnu og står gråt i oversigten ("Kommer senere").
+// øverst i trin 1, til svaret vises (stilguiden B20), og må ikke sige svaret på trin 1. Et kort uden trin er ikke bygget endnu og står gråt i oversigten ("Kommer senere").
 // Gåderne i 3D (G4a, docs/plan-gaader-3d.md) lægger til: ven ("Sig det til en ven: …", én sætning, vises på det sidste
 // billede), nyt ({ tekst, dato }: "Nyt siden sidst" øverst på kortet), løst (en dato: "Løst!") og scene (teksterne i
 // kortets scene i js/gaader/<id>.js, og scene.ærligt lægges under kortets "Ærligt talt").
@@ -23,6 +28,12 @@ export const STREG_FORKLARING = 'Farve er målt. Hvid stiplet er et bud. Hvor in
 
 // Skinnen (G4b): står i "Ærligt talt" på alle kort
 export const SKINNE_ÆRLIGT = 'På skinnen står gåderne side om side fra det mindste til det største. I virkeligheden er der et kæmpe spring mellem dem, og lysene er symboler, ikke i skala.';
+
+// Trin 3 på alle kort: står efter spørgsmålet, over måderne
+export const MÅDER_LINJE = 'Tryk på en måde, og se, hvad den kan.';
+
+// Trin 2, når man går videre uden at gætte: det rigtige svar uden "Rigtigt." ("Svaret er »Gæt«. Ingen kan se …")
+export const svarUdenGæt = ({ valg, rigtigt }) => `Svaret er »${valg[rigtigt].tekst}«. ${valg[rigtigt].efter.replace(/^Rigtigt\. /, '')}`;
 
 export const GÅDER = [
   {
@@ -40,13 +51,9 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Findes sorte huller i virkeligheden, eller er de bare en idé?',
-        gæt: {
-          valg: [
-            { tekst: 'De er målt', efter: 'Rigtigt, de er målt på to måder.' },
-            { tekst: 'Kun en idé', efter: 'Det var de længe, men i dag er de målt på to måder.' },
-          ],
-        },
+        fortæl: 'Længe var sorte huller kun en idé.',
+        gør: 'Tryk Næste ›, og hør, hvad forskerne har målt.',
+        svar: 'De er målt på to måder.',
         // LIGO 14. september 2015 (arXiv:1602.03837). Billedet af M87* blev vist 10. april 2019 (Event Horizon Telescope).
         så: 'I 2015 målte forskerne tyngdebølger (bølger i selve rummet) fra to sorte huller, der smeltede sammen. I 2019 viste de et billede af skyggen af et sort hul.',
       },
@@ -66,13 +73,11 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Intet slipper ud. Hvordan kan man så undersøge det?',
-        gæt: {
-          valg: [
-            { tekst: 'Send en sonde ind', efter: 'Den kan aldrig sende noget ud, når den først er inde.' },
-            { tekst: 'Lyt til tyngdebølger', efter: 'Godt tænkt. De kommer fra området uden for horisonten, men kan vise, om Einsteins teori passer helt.' },
-            { tekst: 'Find en ny teori', efter: 'Godt tænkt. Det arbejder forskerne på.' },
-          ],
-        },
+        måder: [
+          { tekst: 'Send en sonde ind', efter: 'Den kan aldrig sende noget ud, når den først er inde.' },
+          { tekst: 'Lyt til tyngdebølger', efter: 'De kommer fra området uden for horisonten, men kan vise, om Einsteins teori passer helt.' },
+          { tekst: 'Find en ny teori', efter: 'Det arbejder forskerne på.' },
+        ],
         // LISA: vedtaget af ESA i januar 2024, opsendelse efter planen ca. 2035 (Wikipedia "Laser Interferometer Space
         // Antenna", stadig 2035 i 2026)
         så: 'Forskerne lytter til sorte huller, der smelter sammen, og ESA\'s LISA skal efter planen sendes op i 2035 og lytte endnu bedre. De leder også efter en teori, der forener tyngdekraften med fysikken for de allermindste ting, men måske får vi aldrig et svar, vi kan måle.',
@@ -138,14 +143,8 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Har forskerne fundet liv et andet sted end på Jorden?',
-        gæt: {
-          valg: [
-            { tekst: 'Ja', efter: 'Nej, ikke endnu. Men der er steder, hvor det kunne være.' },
-            { tekst: 'Nej, ikke endnu', efter: 'Rigtigt. Liv er kun fundet på Jorden.' },
-          ],
-          rigtigt: 1,
-        },
+        fortæl: 'Forskerne har fundet planeter om andre stjerner (lysene i billedet). Men har de fundet liv?',
+        svar: 'Nej, ikke endnu. Men der er steder, hvor det kunne være.',
         // Enceladus: globalt hav (Thomas m.fl. 2016), brint (Waite 2017), store organiske molekyler (Postberg 2018) og
         // fosfat (Postberg 2023). Fem af de seks CHNOPS, svovl måske (Peter m.fl. 2023). Mars: Jezero var en sø.
         så: 'Liv er kun fundet på Jorden. Men forskerne kender over 6.000 planeter om andre stjerner, Mars havde engang søer og floder, og Saturns måne Enceladus har et hav under isen med mange af de stoffer, liv har brug for.',
@@ -169,16 +168,14 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan forskerne finde ud af, om der er liv derude?',
-        gæt: {
-          valg: [
-            // Mars Sample Return: "cancelled by the US in 2026" (Wikipedia), programkontoret lukket (Planetary Society jan. 2026)
-            { tekst: 'Hent prøver hjem fra Mars', efter: 'Godt tænkt. Perseverance har gemt prøver i rør, men NASA og ESA\'s plan for at hente dem blev lukket i 2026.' },
-            // NASA: "Europa Clipper is not a life detection mission". Dragonfly "isn't a mission to detect life".
-            { tekst: 'Send sonder til månerne', efter: 'Godt tænkt. Sonderne skal finde ud af, om livet kunne klare sig dér, men ingen af dem er bygget til at finde liv.' },
-            // DMS på K2-18b: 3 sigma (Madhusudhan 2025), ikke bekræftet (Luque, Welbanks, Hu 2025)
-            { tekst: 'Kig på luften om fjerne planeter', efter: 'Godt tænkt. James Webb-teleskopet måler gasserne om fjerne planeter, men intet spor efter liv er bekræftet.' },
-          ],
-        },
+        måder: [
+          // Mars Sample Return: "cancelled by the US in 2026" (Wikipedia), programkontoret lukket (Planetary Society jan. 2026)
+          { tekst: 'Hent prøver hjem fra Mars', efter: 'Perseverance har gemt prøver i rør, men NASA og ESA\'s plan for at hente dem blev lukket i 2026.' },
+          // NASA: "Europa Clipper is not a life detection mission". Dragonfly "isn't a mission to detect life".
+          { tekst: 'Send sonder til månerne', efter: 'Sonderne skal finde ud af, om livet kunne klare sig dér, men ingen af dem er bygget til at finde liv.' },
+          // DMS på K2-18b: 3 sigma (Madhusudhan 2025), ikke bekræftet (Luque, Welbanks, Hu 2025)
+          { tekst: 'Kig på luften om fjerne planeter', efter: 'James Webb-teleskopet måler gasserne om fjerne planeter, men intet spor efter liv er bekræftet.' },
+        ],
         hvorfor: 'opdaget', // Gåderne G3: DMS på K2-18b er 3 sigma
         så: 'Kina vil efter planen sende Tianwen-3 af sted i 2028 og have prøver fra Mars hjem i 2031. Europa Clipper når Jupiter i 2030 og skal flyve tæt forbi månen Europa mange gange, og Dragonfly skal efter planen lande på Saturns måne Titan i 2034.',
       },
@@ -250,15 +247,10 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Big Bang burde have lavet lige meget stof og antistof. Hvor meget antistof er tilbage?',
-        gæt: {
-          valg: [
-            // Wikipedia "Antimatter": "the gamma rays produced in annihilation reactions along the boundary ... would be detectable"
-            { tekst: 'Lige så meget som stof', efter: 'Det skulle man tro. Men så ville grænserne mellem stof og antistof lyse af stråling, og det ser man ingen steder.' },
-            { tekst: 'Næsten intet', efter: 'Rigtigt. Næsten alt, man har fundet i universet, er stof.' },
-          ],
-          rigtigt: 1,
-        },
+        fortæl: 'Big Bang burde have lavet lige meget stof og antistof.',
+        gør: 'Leg med dem i billedet, og tryk så Næste ›, og se, hvad der skete.',
+        // Wikipedia "Antimatter": "the gamma rays produced in annihilation reactions along the boundary ... would be detectable"
+        svar: 'Næsten alt, man har fundet i universet, er stof. Var der lige så meget antistof, ville grænserne mellem dem lyse af stråling, og det ser man ingen steder.',
         // Ca. 6 · 10⁻¹⁰ kernepartikler pr. lyspartikel (Planck, via Wikipedia "Big Bang nucleosynthesis"): en størrelsesorden
         så: 'Stof og antistof bliver til stråling, når de mødes, og næsten alt blev udslettet. Men for hver milliard par var der ca. én partikel stof i overskud, og det er den rest, stjernerne og du er lavet af.',
       },
@@ -279,15 +271,13 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan forskerne lede efter den forskel, ingen har fundet?',
-        gæt: {
-          valg: [
-            // ALPHA-g 2023 (falder nedad), BASE 2022 (samme forhold mellem ladning og masse inden for 16 billiontedele)
-            { tekst: 'Mål antistof meget præcist', efter: 'Godt tænkt. På CERN laver de antistof og måler fx, om det vejer og falder præcis som stof. Indtil nu passer alt.' },
-            { tekst: 'Studér neutrinoer', efter: 'Godt tænkt. Neutrinoer (næsten usynlige partikler) skifter mellem tre slags, mens de flyver. Måske gør deres antitvillinger det på en anden måde.' },
-            // AMS-02: "The result remains to be verified" (Wikipedia "Alpha Magnetic Spectrometer")
-            { tekst: 'Led efter antistof i rummet', efter: 'Godt tænkt. Et instrument på Rumstationen leder. Det har set nogle få mulige tegn, men intet er bekræftet.' },
-          ],
-        },
+        måder: [
+          // ALPHA-g 2023 (falder nedad), BASE 2022 (samme forhold mellem ladning og masse inden for 16 billiontedele)
+          { tekst: 'Mål antistof meget præcist', efter: 'På CERN laver de antistof og måler fx, om det vejer og falder præcis som stof. Indtil nu passer alt.' },
+          { tekst: 'Studér neutrinoer', efter: 'Neutrinoer (næsten usynlige partikler) skifter mellem tre slags, mens de flyver. Måske gør deres antitvillinger det på en anden måde.' },
+          // AMS-02: "The result remains to be verified" (Wikipedia "Alpha Magnetic Spectrometer")
+          { tekst: 'Led efter antistof i rummet', efter: 'Et instrument på Rumstationen leder. Det har set nogle få mulige tegn, men intet er bekræftet.' },
+        ],
         // Hyper-Kamiokande: "2028: The expected beginning of data-taking". DUNE: "neutrino-beam start-date for the early-2030s"
         så: 'Japans Hyper-Kamiokande skal efter planen begynde at måle i 2028, og USA\'s DUNE skal efter planen få sin stråle af neutrinoer i begyndelsen af 2030\'erne. De skal se, om neutrinoer og deres antitvillinger opfører sig forskelligt.',
       },
@@ -363,14 +353,8 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Kan man lave livets byggesten af stoffer uden liv?',
-        gæt: {
-          valg: [
-            { tekst: 'Ja', efter: 'Rigtigt. Det gjorde den unge forsker Stanley Miller allerede i 1953.' },
-            { tekst: 'Nej', efter: 'Jo, det kan man. Det gjorde den unge forsker Stanley Miller allerede i 1953.' },
-          ],
-          rigtigt: 0,
-        },
+        fortæl: 'Kan man lave livets byggesten af stoffer uden liv? Det ville en ung forsker finde ud af.',
+        svar: 'Ja, det kan man. Det viste Stanley Miller i 1953.',
         // Miller, Science 117:528 (15. maj 1953): gnister i CH₄, NH₃, H₂O og H₂ (Lazcano og Bada 2003). Bennu: "14 of the
         // 20 ... and all five nucleobases" og ribose (NASA 29. jan. og 2. dec. 2025), "do not show evidence for life itself".
         så: 'Miller fik aminosyrer, byggestenene til proteiner, ud af gasser og elektriske gnister, og i prøver fra asteroiden Bennu er der fundet mange af livets byggesten. Men byggesten er ikke liv, ligesom en bunke mursten ikke er et hus.',
@@ -392,14 +376,12 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Ingen var der. Hvordan kan man så finde ud af det?',
-        gæt: {
-          valg: [
-            { tekst: 'Prøv det i et laboratorium', efter: 'Godt tænkt. Forskerne prøver at få RNA til at kopiere sig selv og små fedtbobler til at vokse og dele sig.' },
-            // USGS: "Earth's oldest rocks have been recycled and destroyed". Isua er omstridt (Allwood m.fl. 2018).
-            { tekst: 'Led i meget gamle sten', efter: 'Godt tænkt. Men der er næsten ingen sten tilbage fra den første tid, og nogle af de ældste spor er omstridte.' },
-            { tekst: 'Find liv et andet sted', efter: 'Godt tænkt. Ét eksempel mere kunne vise, om livet opstår let.' },
-          ],
-        },
+        måder: [
+          { tekst: 'Prøv det i et laboratorium', efter: 'Forskerne prøver at få RNA til at kopiere sig selv og små fedtbobler til at vokse og dele sig.' },
+          // USGS: "Earth's oldest rocks have been recycled and destroyed". Isua er omstridt (Allwood m.fl. 2018).
+          { tekst: 'Led i meget gamle sten', efter: 'Der er næsten ingen sten tilbage fra den første tid, og nogle af de ældste spor er omstridte.' },
+          { tekst: 'Find liv et andet sted', efter: 'Ét eksempel mere kunne vise, om livet opstår let.' },
+        ],
         // QT45: 94,1 % rigtige bogstaver, ca. 0,2 % udbytte på 72 dage, de to trin i hver sin reaktion (Fable E5).
         så: 'I 2026 viste forskere et lille RNA, QT45, der kan bygge en kopi af sig selv, men kun langsomt, med mange fejl og med forskernes hjælp. Ingen har endnu lavet liv af stoffer uden liv.',
       },
@@ -450,14 +432,10 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Galakserne drejer så hurtigt, at de burde flyve fra hinanden. Hvorfor gør de ikke?',
-        gæt: {
-          valg: [
-            { tekst: 'Noget usynligt holder på dem', efter: 'Det tror næsten alle forskere.' },
-            // MOND (Milgrom 1983): "a few dozens of scientists ... several thousand" (Hossenfelder og McGaugh 2018)
-            { tekst: 'Tyngdekraften virker anderledes langt ude', efter: 'Det tror et lille mindretal af forskerne. Men så er det svært at forklare andre målinger.' },
-          ],
-        },
+        fortæl: 'Galakserne drejer så hurtigt, at de burde flyve fra hinanden.',
+        gør: 'Prøv kontakten, og tryk så Næste ›.',
+        // MOND (Milgrom 1983): "a few dozens of scientists ... several thousand" (Hossenfelder og McGaugh 2018)
+        svar: 'Næsten alle forskere tror, at noget usynligt holder på dem. Et lille mindretal tror, at tyngdekraften er anderledes langt ude, men så er andre målinger svære at forklare.',
         // Planck 2018: Ω_c h² = 0,120 og Ω_b h² = 0,0224, altså 5,4 gange så meget. Bullet-hoben: Clowe m.fl. 2006.
         så: 'Der er ca. fem gange så meget usynligt stof som almindeligt stof, og det kaldes mørkt stof. Man kan se, hvor det er, fordi dets tyngdekraft bøjer lyset fra galakser bagved.',
       },
@@ -478,15 +456,13 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Mørkt stof er usynligt. Hvordan kan man så undersøge det?',
-        gæt: {
-          valg: [
-            // LZ (South Dakota), XENONnT (Gran Sasso, Italien) og PandaX-4T (Jinping, Kina)
-            { tekst: 'Fang en partikel', efter: 'Godt tænkt. Detektorer i USA, Italien og Kina leder dybt under jorden, hvor de er skærmet mod stråling fra rummet.' },
-            { tekst: 'Tegn et kort over det', efter: 'Godt tænkt. Det gør rumteleskopet Euclid ved at måle, hvordan lyset fra galakser bliver bøjet.' },
-            // Wikipedia "Dark matter": LHC har ikke fundet supersymmetriske partikler, "cast doubt on the simplest WIMP hypothesis"
-            { tekst: 'Lav det selv', efter: 'Godt tænkt. Partikelacceleratoren LHC på CERN leder efter nye partikler, der forsvinder uden spor, men har ikke fundet nogen.' },
-          ],
-        },
+        måder: [
+          // LZ (South Dakota), XENONnT (Gran Sasso, Italien) og PandaX-4T (Jinping, Kina)
+          { tekst: 'Fang en partikel', efter: 'Detektorer i USA, Italien og Kina leder dybt under jorden, hvor de er skærmet mod stråling fra rummet.' },
+          { tekst: 'Tegn et kort over det', efter: 'Det gør rumteleskopet Euclid ved at måle, hvordan lyset fra galakser bliver bøjet.' },
+          // Wikipedia "Dark matter": LHC har ikke fundet supersymmetriske partikler, "cast doubt on the simplest WIMP hypothesis"
+          { tekst: 'Lav det selv', efter: 'Partikelacceleratoren LHC på CERN leder efter nye partikler, der forsvinder uden spor, men har ikke fundet nogen.' },
+        ],
         // ESA 12. november 2026: "Over 900 million galaxies", og DR1 "to come in mid-2027 ... observations of weak lensing"
         så: 'Rumteleskopet Euclid sendte den 12. november 2026 sit første store datasæt med over 900 millioner galakser. De målinger, der skal tegne kortet over det mørke stof, kommer efter planen i 2027.',
       },
@@ -565,15 +541,9 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Har nogen set en niende planet i Solsystemet?',
-        gæt: {
-          valg: [
-            { tekst: 'Ja, Pluto', efter: 'Pluto var nummer ni indtil 2006, men nu er den en dværgplanet. Planet 9 er en helt anden.' },
-            { tekst: 'Ja, langt ude', efter: 'Nej, ikke endnu. Men nogle forskere tror, at den er derude.' },
-            { tekst: 'Nej, ingen har set den', efter: 'Rigtigt. Ingen har set den, men nogle forskere tror, at den er derude.' },
-          ],
-          rigtigt: 2,
-        },
+        fortæl: 'Nogle forskere tror, at der er en ukendt planet langt ude.',
+        gør: 'Se banerne i billedet, og tryk så Næste ›.',
+        svar: 'Den kaldes Planet 9 og er ikke Pluto. Pluto var nummer ni indtil 2006, men nu er den en dværgplanet.',
         så: 'Ingen har set en niende planet. Men i 2016 viste Konstantin Batygin og Mike Brown, at banerne for seks fjerne småkloder peger samme vej, og at en ukendt planet kunne holde dem sådan.',
       },
       {
@@ -592,14 +562,12 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan forskerne finde ud af, om planeten er der?',
-        gæt: {
-          valg: [
-            { tekst: 'Lede efter den med et stort teleskop', efter: 'Godt tænkt. Den er så langt fra Solen, at den er meget svag, så det kræver et kæmpe teleskop.' },
-            { tekst: 'Finde mange flere fjerne småkloder', efter: 'Godt tænkt. Jo flere baner man kender, jo bedre kan man se, om mønstret er ægte.' },
-            // Voyager 1: ca. 25,9 milliarder km 18. november 2026 (drejebog-overblik.md nr. 18) = ca. 173 AU, opsendt 1977
-            { tekst: 'Sende en rumsonde derud', efter: 'Det ville tage alt for lang tid. Voyager 1 har fløjet i 49 år og er kun ca. 170 gange så langt ude som Jorden.' },
-          ],
-        },
+        måder: [
+          { tekst: 'Lede efter den med et stort teleskop', efter: 'Den er så langt fra Solen, at den er meget svag, så det kræver et kæmpe teleskop.' },
+          { tekst: 'Finde mange flere fjerne småkloder', efter: 'Jo flere baner man kender, jo bedre kan man se, om mønstret er ægte.' },
+          // Voyager 1: ca. 25,9 milliarder km 18. november 2026 (drejebog-overblik.md nr. 18) = ca. 173 AU, opsendt 1977
+          { tekst: 'Sende en rumsonde derud', efter: 'Det ville tage alt for lang tid. Voyager 1 har fløjet i 49 år og er kun ca. 170 gange så langt ude som Jorden.' },
+        ],
         hvorfor: 'opdaget',
         så: 'Rubin-observatoriet i Chile begyndte 30. juni 2026 at fotografere himlen igen og igen i ti år. Det kan finde planeten, hvis den er der, eller så mange nye småkloder, at man kan se, om mønstret er ægte.',
       },
@@ -652,14 +620,7 @@ export const GÅDER = [
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        spørg: 'Kan noget så stort som et molekyle også give striber?',
-        gæt: {
-          valg: [
-            { tekst: 'Ja', efter: 'Rigtigt. Selv klumper med over 7.000 atomer gør det.' },
-            { tekst: 'Nej', efter: 'Jo. Selv klumper med over 7.000 atomer gør det.' },
-          ],
-          rigtigt: 0,
-        },
+        fortæl: 'Elektroner kan give striber. Men kan noget så stort som et molekyle også?',
         så: 'Elektroner, atomer og molekyler giver striber. I januar 2026 satte forskere i Wien rekorden med klumper af natrium med over 7.000 atomer, ca. 8 nanometer store.',
       },
       {
@@ -679,14 +640,12 @@ export const GÅDER = [
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan man finde ud af, om der er en grænse?',
-        gæt: {
-          valg: [
-            { tekst: 'Prøv med større og større ting', efter: 'Godt tænkt. Det gør forskerne, og hver ny rekord flytter grænsen.' },
-            // Kvantefysikken fik sin form i 1925-26, så fysikerne har været uenige i ca. 100 år (fakta afsnit 6)
-            { tekst: 'Tænk sig frem til det', efter: 'Fysikerne har tænkt over det i ca. 100 år og er stadig uenige. Det må afgøres med forsøg.' },
-            { tekst: 'Test teorier om en grænse', efter: 'Godt tænkt. Nogle teorier siger, at bølgen falder sammen af sig selv i store ting, og dem kan man teste.' },
-          ],
-        },
+        måder: [
+          { tekst: 'Prøv med større og større ting', efter: 'Det gør forskerne, og hver ny rekord flytter grænsen.' },
+          // Kvantefysikken fik sin form i 1925-26, så fysikerne har været uenige i ca. 100 år (fakta afsnit 6)
+          { tekst: 'Tænk sig frem til det', efter: 'Fysikerne har tænkt over det i ca. 100 år og er stadig uenige. Det må afgøres med forsøg.' },
+          { tekst: 'Test teorier om en grænse', efter: 'Nogle teorier siger, at bølgen falder sammen af sig selv i store ting, og dem kan man teste.' },
+        ],
         // Pedalino m.fl. 2026: "the most stringent exclusion limit for generic macrorealistic modifications of the
         // Schrödinger equation to date". Donadi m.fl., Nature Physics 2020 (bind 17, 2021): Penroses enkleste udgave udelukket.
         så: 'Forskerne prøver med tungere og tungere ting og tester teorierne, der siger, at der er en grænse. Indtil videre har kvantefysikken passet hver gang.',
