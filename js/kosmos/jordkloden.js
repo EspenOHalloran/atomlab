@@ -9,9 +9,10 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, passerTil } from '../scene3d.js';
-import { glød, skilt } from './faelles.js';
+import { glød, skilt, skærTekstur } from './faelles.js';
 import { lavJorden, lavMånen, overflade } from './jorden.js';
 import { lavRejse } from '../solsystem/rejse.js';
+import { lavAnkomst } from '../solsystem/ankomst.js';
 import { SIDE, SIDER } from '../data/sider/jorden.js';
 import { dageSidenJ2000, hældningVed, solen, månen, stjernetid, månefase, faseNavn, solHøjde } from '../data/himmel.js';
 import { startDato } from '../solsystem/dato.js';
@@ -102,7 +103,8 @@ export default {
 
     // Solen: en lille, skarp prik langt væk i lysets retning
     const solKerne = glød(new THREE.Color(3, 2.85, 2.5), LAV_KVALITET ? 0.024 : 0.02);
-    const solGlød = glød(0xffe2b0, 0.2, 0.55);
+    const solGlød = glød(0xffe2b0, 0.5, 0.8);
+    solGlød.material.map = skærTekstur();
     for (const s of [solKerne, solGlød]) {
       s.material.sizeAttenuation = false;
       s.renderOrder = -1;
@@ -134,6 +136,12 @@ export default {
     // ---------- Kameraets rejse ----------
     const rejse = lavRejse({ system, verden, nær: 0.01 }); // nær: systemet skaleres aldrig (Jorden og Månen er store nok)
     rejse.grænser(jR * 1.08, 450);
+    // Første gang kommer kameraet ind over natsiden. Den venter på kortet, byernes lys og skyerne.
+    const kort = jorden.materiale.uniforms;
+    const ankomst = lavAnkomst({
+      id: 'jorden', rejse, verden, gruppe, radius: jR, sol: () => solRetning, min: jR * 1.08, max: 450,
+      klar: () => kort.synlig.value > 0 && kort.harNat.value > 0 && kort.harSkyer.value > 0,
+    });
     const nul = new THREE.Vector3();
     function passer(radius) {
       passerTil(10);
@@ -143,6 +151,7 @@ export default {
     }
     let ved = 'jorden';
     function flyv(til) {
+      ankomst.stop();
       ved = til;
       if (til !== 'månen') ditLys = false; // "Lys på hele Månen" slås fra, når man forlader Månen
       else måneKlode.skarp(); // skarpere højder (4k på pc), nu man skal se Månen tæt på
@@ -211,6 +220,7 @@ export default {
     const kamOp = new THREE.Vector3(), kamHøjre = new THREE.Vector3(), ditPos = new THREE.Vector3();
     function hvertBillede(dt) {
       for (const s of [solKerne, solGlød]) s.position.copy(kamera.position).addScaledVector(solRetning, 600);
+      danmark.material.opacity = THREE.MathUtils.smoothstep(ankomst.fremme, 0.75, 1); // den gule prik kommer til sidst
       // Solen står i den rigtige afstand (ca. 150 mio. km), så skyggerne har den rigtige størrelse
       solPos.copy(solRetning).multiplyScalar(solen(d).afstand / S);
       system.localToWorld(solPos);
@@ -237,7 +247,7 @@ export default {
       bane.material.opacity = 0.25 * THREE.MathUtils.smoothstep(afstand, 20, 80);
     }
     function hvertBilledeMedRejse(dt) {
-      rejse.opdater(dt);
+      rejse.opdater(ankomst.opdater(dt));
       hvertBillede(dt);
     }
     verden.opdateringer.add(hvertBilledeMedRejse);
@@ -259,6 +269,7 @@ export default {
       },
       stop() {
         verden.opdateringer.delete(hvertBilledeMedRejse);
+        ankomst.stop();
         rejse.stop();
         baneGeo.dispose();
         bane.material.dispose();
@@ -276,6 +287,7 @@ export default {
         ditLys: () => ({ til: ditLys, styrke: dit, højde: måneKlode.højdeBredde() }),
         flyver: () => rejse.flyver,
         hop: () => rejse.hop(),
+        ankomst: () => ankomst,
         ur: () => [linje1.textContent, linje2.textContent],
         // Punktet, hvor Solen står lige over hovedet, regnet ud fra 3D-billedet (kuglens egne retninger)
         solUnder() {

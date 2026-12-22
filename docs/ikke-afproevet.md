@@ -56,7 +56,11 @@
   - *Hvor:* Solsystemet med måleren, Mars › Gale › "🧍 Stå på Mars" ved "Hos Curiosity nu".
   - *Gør:* Tryk "Nulstil", kig rundt med fingeren i 15 s, og skriv billeder/s og "Ryk over 50 ms" ned. Gør det fem gange: alt til, uden "Sten og skygge i krogene", uden "Roveren", uden "Fotoet" og med "Skarphed 1,0" (slå hver tilbage igen). Tryk "Kopiér". Gå så til Naukluft, og kig på stenene.
   - *Godt nok:* Det føles glat at kigge rundt, landskabet er ikke tydeligt sløret, roveren står på jorden med en skygge, der passer, og stenene ser forskellige ud. Den kontakt, der giver flest billeder/s, er den, der skrues ned.
-- **11. Turlinjen på forsiden (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
+- **11. Himlen og ankomsten til Jorden (Tab A11 og pc, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal for menuen, så Det periodiske system, og til sidst Solsystemet › Jorden.
+  - *Gør:* Tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér", både i menuen og i Det periodiske system. Åbn så Jorden, og rør ikke skærmen i 5 s. Genindlæs siden for at se ankomsten igen.
+  - *Godt nok:* Billeder/s er som før. Himlen har ingen blå pletter og er ikke kedelig. Ved Jorden siger man wow, når Solen kommer op over randen, det hakker ikke undervejs, og et tryk springer over. Er den for lang eller for kort, så skriv det. Er den god, kommer Mars, Jupiter og Saturn bagefter.
+- **12. Turlinjen på forsiden (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
   - *Gør:* Åbn forsiden, og sig: "Find en tur, hvor man lander på en måne." Lad ham bagefter trykke "Overrask mig" et par gange.
   - *Se efter:* Hvor leder han først, og hvor længe tager det? Ser han den blå knap, og opdager han, at den skifter, når ringen drejes? Kører ringen stadig glat på tabletten, også når den snurrer?
   - *Spørg bagefter:* Hvor mange ture tror du, der er? (Der er 26. Svarer han under ti, siger forsiden det ikke godt nok.)

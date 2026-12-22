@@ -28,7 +28,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 ## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
 Én session og én PR pr. linje, højst to ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
-1. Eftersynet, fund 1, 3, 5 og 7 (Forløb, medium): **lavet 22. december 2026**. Samtidig 3D 1a og 4: de blå pletter væk og ankomst fra natsiden på Jorden (Småting, høj).
+1. Eftersynet, fund 1, 3, 5 og 7 (Forløb, medium): **lavet 22. december 2026**. Samtidig 3D 1a og 4: de blå pletter væk og ankomst fra natsiden på Jorden (Småting, høj, **lavet 22. december 2026, status prøve**).
 2. Turlinjen med "Alle ture", "Overrask mig" og fund 10 (lavet 22. december, status prøve). Næste: "Næste tur" i sin egen PR ([prompten](prompt-naeste-tur.md), Forløb, høj). Samtidig 3D 3 og 6: plasma i Stjerneovnen og glimt, der lyser (Småting, xhigh).
 3. P1 og P2: fanen med navn, og højre panel foldet i Solsystemet (Forløb, høj). Samtidig 3D 2: Solens korona, buer og zoom (Småting, xhigh).
 4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
