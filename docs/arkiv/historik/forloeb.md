@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): De små fund fra eftersynet** (fund 1, 3, 5 og 7 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md) del 3):
+- **"Begynd ›"** står i den faste række under bogen, i stedet for "›" på forsiden, og er helt synlig i alle fem bøger i alle målte størrelser (før 0-100 %).
+- **"▶ Tur"** i stedet for "↻ Tur", nu også med ordet på telefonen (ikke under 386 px).
+- **Solsystemet:** "Indstillinger" er lukket fra start, og datolinjen står nederst på telefonen, under "Rejs med lyset" og tidsknappen. På telefonen på langs gik "I dag" ind over højre panel. Det er også rettet.
+- **Jupiter** har "▶ Tur: Stå på månerne" i sin liste.
+- **Set, ikke rettet:** På telefonen kan en planet forrest i billedet (Neptun i dag) stadig ligge bag datolinjen. Einsteins forside ruller 42 px på 1280×700 (kun navnet er under kanten).
+
 **Senest lavet (22. december 2026): Eftersynet af turenes plads, sidepanelerne og UX/UI** ([eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), kun et dokument, Opus xhigh):
 - **Turene:** 26 ture, og forsiden nævner ingen af dem. Anbefaling: én turlinje under ringen (skitse A), "Næste tur" til sidst i alle ture, "▶ Tur" i stedet for "↻ Tur" og "Overrask mig" som en lille ekstra knap.
 - **Panelerne:** Ingen åbning ved mouse over. Fanen får et navn, og højre panel starter foldet på pc og tablet, prøvet i Solsystemet først (scenen går fra 42 til 66 % på tabletten).
