@@ -40,7 +40,7 @@ Tryk er talt for en ny bruger fra forsiden, hvor Atomer står forrest. Kommer ma
 ### Her overser man en tur
 1. **Forsiden** siger "Byg atomer og molekyler …" og viser dele. Ordet "tur" står ingen steder, før man åbner "Din fremgang".
 2. **"↻" betyder "igen" eller "hent siden igen".** Det passer dårligt til en tur, man aldrig har taget. På telefonen er ordet "Tur" væk, så der kun står "↻" med en prik på 8 px.
-3. **De flotteste ture ligger dybest.** "Stå på månerne" er fem tryk væk og står under Saturn, selv om den begynder på Jupiters måne Europa. På Jupiter siger intet, at turen findes, før man har valgt Europa.
+3. **De flotteste ture ligger dybest.** "Stå på månerne" er fem tryk væk og står under Saturn, selv om den begynder på Jupiters måne Europa. På Jupiter siger intet, at turen findes, før man har valgt Europa. (Dér står "Stå på Europa" tydeligt i scenen siden 16. december.)
 4. **Bøgerne:** "Begynd ›" er skjult (fund 1 i del 3).
 5. **Slutningen.** Liv, Ild og Tid siger "Næste tur: … ›". Cirka halvdelen af turene nævner ingen anden tur (læst i koden), bl.a. "Dit første atom". Koden ved godt, at "Når atomer mødes" kommer efter den, men man får det ikke at vide.
 
@@ -121,7 +121,7 @@ Scenen er 3D-billedets andel af hele skærmen. "Kan trykkes" tæller alt i panel
 | **P2** | Højre panel starter foldet på pc og tablet, som det allerede gør på telefonen. **Prøves kun i Solsystemet først**, hvor billedet er det vigtigste (42 → 66 %) | lille til mellem | `js/paneler.js`, `js/faenomenskaerm.js` |
 | **P3** | Mindre i panelerne, og 15 px skrift | stor | Hører til Serie 2 nr. 5, én del ad gangen. Allerede besluttet |
 
-P2 er stilguidens B8 ("det, man læser, åbner man selv"), som i dag kun holdes på telefonen, og svarer til "Billedet først" fra E20, der har ventet på en prøve siden november. **Risikoen er ærligt talt**, at jeres søn aldrig åbner panelet og går glip af teksten. Derfor én del først, og derfor skal P1 med. I Værkstedet skal panelet ikke foldes helt: Navnet og "Neutralt/Stabil" er svaret på det, man bygger (E20-noterne 3.2).
+P2 er stilguidens B8 ("det, man læser, åbner man selv"), som i dag kun holdes på telefonen, og svarer til "Billedet først" fra E20, der har ventet på en prøve siden november. **Risikoen er ærligt talt**, at jeres søn aldrig åbner panelet og går glip af teksten. Derfor én del først, og derfor skal P1 med. Landingsknappen forsvandt engang med panelet (jeres fund 15. december), men står nu i scenen. P2 skal tjekke, at intet andet, man kan *gøre*, kun findes i højre panel. I Værkstedet skal panelet ikke foldes helt: Navnet og "Neutralt/Stabil" er svaret på det, man bygger (E20-noterne 3.2).
 
 ---
 ## Del 3: Ti fund, vigtigst først
