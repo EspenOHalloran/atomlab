@@ -1,8 +1,8 @@
-# Prompt: Newton N1, forsiden
+# Prompt: Newton N1, forsiden (lavet 22. december 2026)
 
-*Skrevet 22. december 2026 sammen med [drejebog-newton.md](drejebog-newton.md) (spor Videnskabsfolkene). Første af fem byggetrin (N1-N5, drejebogens afsnit 15). Lille opgave.*
+*Skrevet 22. december 2026 sammen med [drejebog-newton.md](../drejebog-newton.md) (spor Videnskabsfolkene). Første af fem byggetrin (N1-N5, drejebogens afsnit 15). Lille opgave.*
 
-**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md) (de retter i de samme filer og `tests/opdagelser.mjs`).
+**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](../plan-faerre-gaet.md) (de retter i de samme filer og `tests/opdagelser.mjs`).
 
 ## Prompt (kopiér)
 

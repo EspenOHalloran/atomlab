@@ -128,3 +128,9 @@
   - *Se efter:* Siger han wow, når lampen tænder i mørket, og regnbuen folder sig ud? Rammer han skeerne og den gule ring med det samme? Overrasker den ene gule streg ham?
   - *Spørg bagefter:* Hvordan kan man se på lyset, hvilket grundstof det kommer fra?
   - *Godt nok:* Han kan svare med egne ord, og der er mindst ca. 45 billeder/s, mens I drejer. Testmaskinen har intet grafikkort, så tabletten er slet ikke målt. Hakker den, så send tallet.
+- **29. Newtons forside og hylden med seks bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Ny bog i Opdagelserne: "Stenen og Månen". Kun forsiden er bygget, turen kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, og tryk på Newtons bog. Vend tabletten og telefonen begge veje.
+  - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
+  - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
+  - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
