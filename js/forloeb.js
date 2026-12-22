@@ -42,7 +42,8 @@
 // eller { tekst, hvorfor: id } for et "Hvorfor?"-kort, som en gul pille med pæren (stilguiden A5); en vej med gør får "›", undtagen med
 // her: true, når man bliver i laboratoriet, fx "Leg frit"; "Næste tur: … ›" laver klodsen selv, se slutVeje), layout() (scenen har fået ny størrelse), slut() (kaldes, når
 // forløbet slutter, springes over eller stoppes). En tur tages igen med "▶ Tur" i toplinjen (lavTurKnap).
-// Et gæt kan have svar (et kort svar, der står under Så, når man har gættet det). Forløbet kan have før: { id, del, tekst } (et andet forløb, der bør tages først): Er det ikke taget, står et link til det
+// En tur har 1-2 gæt, og kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen (stilguiden B4). De andre
+// trin starter i fasen 'gør'. Et gæt kan have svar (et kort svar, der står under Så, når man har gættet det). Forløbet kan have før: { id, del, tekst } (et andet forløb, der bør tages først): Er det ikke taget, står et link til det
 // i første trin. forløbVink(tekst) skriver en kort linje i linjen (fx hvorfor et træk ikke lykkedes), til trinet skifter.
 // Klodsen husker i fremgang.js, om forløbet er taget (✓ i "Din fremgang") eller sprunget over. Uden noget af det starter
 // delen forløbet af sig selv (starterSelv).
@@ -636,7 +637,7 @@ function tegn() {
     // blandes (Tychos trin "Jorden og Månen", fund 20. november 2026). Scenen virker stadig (forløbRørt, B1)
     const alene = Boolean(t.gæt.alene);
     html += `<p class="fl-tekst" data-ord-kun="${ord}">${esc(t.spørg)}</p>`
-      + `<p class="fl-lille">${alene ? 'Gæt først. Så prøver du det bagefter.' : `<span class="fl-eller">Gæt, eller prøv selv. </span>${esc(t.gør ?? '')}`}</p>`;
+      + `<p class="fl-lille">${alene ? 'Gæt, eller tryk Næste ›.' : `<span class="fl-eller">Gæt, eller prøv selv. </span>${esc(t.gør ?? '')}`}</p>`;
     række = `<span class="fl-gætter">${t.gæt.valg.map((v, i) => `<button class="fl-gæt" data-gaet="${i}">${esc(v.tekst)}</button>`).join('')}</span>` + (alene ? '' : nøgle() + knapper());
   } else if (k.fase === 'gør') {
     // Instruksen: gættets "efter" (fx "Prøv det!") og trinets gør, uden at sige det samme to gange

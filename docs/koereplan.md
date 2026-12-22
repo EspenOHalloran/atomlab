@@ -40,7 +40,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 **Ture som eget kort i karrusellen, og nulstil** (jeres go 22. december 2026: "Brug alle dine mad skills og lav noget fedt"): [prompt-turlinje-2.md](arkiv/prompt-turlinje-2.md), Forløb, xhigh. **Jeres valg 22. december 2026: udkastet Portalen, og ordet "tur" beholdes.** Lavet samme dag (status prøve).
 
-**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (Forløb, høj) starter lige efter "Næste tur", for begge retter `js/forloeb.js`, og går foran P1 og P2. PR 2 (Gåderne, medium) tager den næste ledige plads. **Derefter stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
+**Færre gæt i turene:** [planen](plan-faerre-gaet.md) er skrevet 22. december 2026 (#762). **Jeres go 22. december 2026: "Byg færre gæt"** (ja til valg 1-7, nej til 8). PR 1 (reglen og tre ture) og PR 2 (Gåderne) er lavet 22. december 2026. **Nu stop:** I prøver de tre ture og Gåderne, før PR 3-7 bygges (valg 6).
 
 ## Venter på et go
 - **Grafikindstillingen "Høj" på pc'er, der kan klare det (jeres go 7. december 2026):** efter L4 (Titan), [prompt-grafik-hoej.md](prompt-grafik-hoej.md). Skygger og detalje tæt på først, kun ét ekstra niveau.

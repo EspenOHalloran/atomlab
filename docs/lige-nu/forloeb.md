@@ -7,9 +7,15 @@
 - **Under ringen:** en smal knap med den næste tur og "Overrask mig" og "Alle ture" som stille tekst (skitse B).
 - **"↺ Nulstil …"** står øverst i dialogen: kun turene, eller alt undtagen lyd, grafik og paneler.
 - **Valgt af sessionen, kan ændres af jer:** "Alt" sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
-- Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg). Koden: [menu.md](../kode/menu.md). Prøven er nr. 17 i [Ikke afprøvet](../ikke-afproevet.md).
+- Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg). Koden: [menu.md](../kode/menu.md). Prøven er nr. 18 i [Ikke afprøvet](../ikke-afproevet.md).
 
-**Næste:** Færre gæt PR 1 (nederst), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
+**Senest lavet (22. december 2026): Færre gæt PR 1, prøven** ([planen](../plan-faerre-gaet.md), status prøve).
+- **Reglen:** Stilguidens B4 siger nu 1-2 gæt pr. tur, kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen lige efter. "Gæt først" er blevet til "Gæt, eller tryk Næste ›" i alle ture.
+- **Tre ture har nu ét gæt hver, i trin 3:** Dit første atom (før 2, og "Hvad er det, hvis du lægger en proton mere i kernen?" har fået ét rigtigt svar), Under isen (før 5) og Saturns ører (før 4). De andre trin siger, hvad man skal holde øje med, og det bedste fra de gamle svar står bag "Hvorfor …?".
+- **Scenerne venter ikke mere:** Galileos måler og bogstaverne i "Hemmeligheden" er fremme, når trinet starter.
+- **Valgt af sessionen, kan ændres af jer:** skiltet "To protoner: helium" i Dit første atom trin 3, og "Hvorfor er det ikke en stjerne?" og "Hvorfor sagde han det ikke bare?" i Saturns ører.
+
+**Næste:** I prøver de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)), før PR 3-7 bygges. Imens P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 
@@ -22,4 +28,4 @@
 
 **Spørgsmål til jer:** ingen lige nu.
 
-**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 (reglen, "Gæt først", Dit første atom, Under isen og Saturns ører) er næste ("Næste tur" er lavet, så `js/forloeb.js` er fri). PR 3-7 venter, til I har prøvet PR 1 og 2.
+**Færre gæt i turene (jeres go 22. december 2026: "Byg færre gæt"):** ja til valg 1-7 og nej til 8 i [planen](../plan-faerre-gaet.md). PR 1 og 2 er lavet 22. december 2026. PR 3-7 venter, til I har prøvet dem.

@@ -10,7 +10,7 @@
 
 ## Indhold
 1. **Én sætning først.** Hver del og hvert forløb har en kernesætning: "Efter fem minutter kan brugeren sige: …". Den skrives før planen. Alt, der ikke tjener den, hører til i et lag længere nede eller slet ikke.
-2. **Spørgsmålet før svaret.** Vis noget, der undrer, og lad brugeren gætte. Forklar bagefter.
+2. **Spørgsmålet før svaret.** Vis noget, der undrer, og lad brugeren gætte, hvor svaret overrasker (1-2 gæt pr. tur, stilguiden B4). Forklar bagefter.
 3. **Gør før læs.** Hvert trin har en handling. Ingen tekst over tre sætninger uden noget at røre ved.
 4. **Højst to nye fagord pr. trin** i det, der altid er fremme. Hvert fagord forklares og står i Ordbogen.
 5. **Tal kun, når de siger noget,** og helst sammenlignet med noget kendt. Enheder som eV og MeV hører til i "Vil du vide mere?".
