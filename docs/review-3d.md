@@ -75,6 +75,9 @@ Tabletkvaliteten holder godt: Saturn og det sorte hul ser næsten ud som på pc.
 ### Nr. 4: Ankomst fra natsiden
 ![Jorden, som den åbner nu, og set fra kanten af natten](review-3d/4-ankomst.jpg)
 
+*Lavet på Jorden 22. december 2026 ([koden](kode/ankomst.md)), otte billeder gennem de 5 sekunder:*
+![Ankomsten, som den blev](review-3d/4-ankomst-lavet.jpg)
+
 - **Mangler:** Kloderne er flotte, men man *ankommer* ikke. De bliver bare større.
 - **Ændres:** Første gang, man åbner en klode, kommer kameraet ind over natsiden. Randen lyser op, og så svinger det om på dagsiden og ender, hvor det gør i dag. 4-5 sekunder. Et tryk springer over, og med "reducer bevægelse" (`ROLIG`) sker det ikke. Næste gang åbner den som nu.
 - **Prøvet:** Kun som stillbillede. Tusmørket med det røde bånd findes allerede, men man skal selv dreje derhen eller vente ca. et minut, til kameraet når dertil.
