@@ -8,6 +8,8 @@
 // De mørke streger (kun i laboratoriet): Står flammen med natrium, lithium eller kalium foran sprækken, stiller lampen sig bag den
 // (bagFlammen), og Solens lys er en kilde for sig (spejlet).
 // De tre udfordringer (UDFORDRINGER i js/data/lys.js) bor i en fold til venstre og foregår i "Sammenlign".
+// "Elektronens trin" (dyk, fra kortet "Hvorfor har hvert grundstof sine egne streger?") dykker ind i røret med hydrogen til ét atom og
+// trappen (js/lys/trin.js).
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -17,8 +19,9 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, visFærdig, lukFærdig, færdigInfo, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
 import { STREGKODE } from './data/forloeb/lys.js';
-import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode } from './data/lys.js';
-import { lavLysbord, KILDE, BAG, TIL, vægPunkt } from './lys/bord.js';
+import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode } from './data/lys.js';
+import { lavLysbord, KILDE, BAG, TIL, LYS_Y, vægPunkt } from './lys/bord.js';
+import { lavElektronTrin, PAUSE_EFTER } from './lys/trin.js';
 import { lavSolkant, SOL_R, SOL_STED } from './lys/solkant.js';
 import { stregHtml, kodeHtml, lavSammenlign } from './lys/striber.js';
 import { lavFyrværkeri } from './lys/fyrvaerkeri.js';
@@ -56,6 +59,9 @@ let saml = null; // "Sammenlign" (js/lys/striber.js) …
 let samlKontakt = null; // … og kontakten til den
 let udf = null; // udfordringen, der er i gang: { u, samlFør, løst, bevist, ur, kort }
 const klaret = new Set(); // … og dem, man har løst (kun så længe man er i delen, og til "Forfra")
+let atomet = null; // atomet og trappen (js/lys/trin.js, laves første gang) …
+let dyk = null; // … og "Elektronens trin", mens den er i gang: { fase: 'vælg' | 'ind' | 'nær' | 'ud', ur, venter, set, kort, sidst, tryk }
+const trinMærker = {}; // navnene ved trappen og atomet
 const stråle = new THREE.Raycaster();
 const tV = new THREE.Vector3();
 const tV2 = new THREE.Vector3();
@@ -85,12 +91,22 @@ export function lav() {
   hul.className = 'lys-mærke lys-hul';
   hul.hidden = true;
   $('lysVindue').append(hul);
+  for (const id of ['trin1', 'trin2', 'top', 'atom']) {
+    trinMærker[id] = Object.assign(document.createElement('p'), { className: 'lys-mærke lys-trin-mærke', hidden: true });
+    $('lysVindue').append(trinMærker[id]);
+  }
+  $('lysTrinValg').innerHTML = FALD.map((f, i) => `<button data-fald="${i}"><b>${stregHtml(f.nm, '', [f.nm - 1, f.nm + 1])}</b><span>${f.navn}</span></button>`).join('');
+  $('lysTrinValg').addEventListener('click', (h) => {
+    const b = h.target.closest('[data-fald]');
+    if (b) vælgFald(Number(b.dataset.fald));
+  });
+  $('lysTrinLuk').addEventListener('click', () => { lyd.klik(); lukTrin(); });
   for (const b of document.querySelectorAll('[data-lys-kilde]')) b.addEventListener('click', () => { lyd.klik(); vælgKilde(b.dataset.lysKilde === 'roer' ? sidsteRør : b.dataset.lysKilde); });
   for (const b of document.querySelectorAll('[data-lys-gas]')) b.addEventListener('click', () => { lyd.klik(); vælgKilde(b.dataset.lysGas); });
   for (const b of document.querySelectorAll('[data-lys-salt]')) b.addEventListener('click', () => { lyd.klik(); vælgSalt(b.dataset.lysSalt); });
   saml = lavSammenlign($('lysSaml'), (id) => (id === 'lampe' ? 'Lampen' : STREGKODER[id].navn));
   samlKontakt = lavKontakt($('lysSamlKnap'));
-  $('lysSamlKnap').addEventListener('click', () => { lyd.klik(); if (udf) slutUdf(false); else visSammenlign(!samlKontakt.til); });
+  $('lysSamlKnap').addEventListener('click', () => { lyd.klik(); slutTrin(false); if (udf) slutUdf(false); else visSammenlign(!samlKontakt.til); });
   $('lysUdfListe').innerHTML = UDFORDRINGER.map((u) => `<button class="knap lille svag" data-lys-udf="${u.id}">${u.navn}</button>`).join('');
   $('lysUdfListe').addEventListener('click', (h) => {
     const b = h.target.closest('[data-lys-udf]');
@@ -137,6 +153,7 @@ export function stop() {
   stopForløb(); // kalder DEL.slut
   aktiv = false;
   slip();
+  slutTrin(false);
   slutUdf(false);
   rydTimere();
   stopKamera();
@@ -166,8 +183,9 @@ function opdater(dt) {
     if (!trin && FYRSALTE.includes(lys)) fyrværkeri.affyr(FARVE[lys].map((x) => x ** 2.2), !$('lysSaml').hidden);
   }
   if (fyrværkeri.opdater(dt)) lyd.klaret();
-  if (!trin && !udf) saml.opdater(bord.fremme() ? lys : null, koder);
+  if (!trin && !udf && !dyk) saml.opdater(bord.fremme() ? lys : null, koder);
   opdaterUdf(dt, lys);
+  opdaterTrin(dt, lys);
   bord.ring(ringVises(), træk?.id === 'lampe' && kanBag() ? BAG : KILDE);
   if (solkant) {
     solkant.opdater(dt);
@@ -193,16 +211,16 @@ const STEDER = {
   lab: [...HELE, [-6.7, 3.3, -3.5], [-0.2, 0, 3.9]], // laboratoriet: også rørene bagest og kobberet
   labLav: [...HELE, [-6.7, 3.3, -3.5], [-7.2, -1.5, 3.9], [-0.2, -1.5, 3.9]], // … og på lave skærme plads til navnene i to rækker
   salte: [[-7.8, 0, 3.4], [-4.2, 0, 3.6], [-6.3, 2.9, 1.9], [-7.2, 1.6, 3], [-4.3, 1.6, 3.4]],
+  streger: [[KILDE.x - 0.7, 0, 0.8], [KILDE.x - 0.7, 3.5, 0], ...HELE.slice(4)], // "Elektronens trin": røret med hydrogen og væggen
   lys: [[-6.9, 0, 2.2], [-6.3, 2.8, 1.9], [KILDE.x, 0, 0.6], ...HELE.slice(4)], // trin 2: flammen, der venter, og væggen
 };
 
 // Et sted som kassen fokusPå bruger: midten og de halve mål set fra kameraets retning
-function sted(navn) {
-  const { om, op } = vinkler();
+const sted = (navn) => pasInd((STEDER[navn] ?? HELE).map((x) => new THREE.Vector3(...x)), vinkler());
+function pasInd(p, { om, op }) {
   const ret = new THREE.Vector3(-Math.sin(om) * Math.cos(op), Math.sin(op), Math.cos(om) * Math.cos(op));
   const højre = new THREE.Vector3(Math.cos(om), 0, Math.sin(om));
   const opad = new THREE.Vector3().crossVectors(ret, højre);
-  const p = (STEDER[navn] ?? HELE).map((x) => new THREE.Vector3(...x));
   const mål = p.reduce((s, v) => s.add(v), new THREE.Vector3()).divideScalar(p.length);
   const kasse = [6, 3];
   // Det, der er tæt på kameraet, fylder mere: Midten og kassen regnes om med perspektivet et par gange
@@ -300,6 +318,7 @@ function tilLab() {
 // siger, hvad der ikke passer. Et rigtigt lægger beviset under stregkoden, en raket springer, og så kommer kortet med "✓".
 function startUdf(id) {
   if (trin || kørerForløb()) return;
+  slutTrin(false);
   const samlFør = udf ? udf.samlFør : samlKontakt.til;
   slutUdf(samlFør);
   const u = UDFORDRINGER.find((x) => x.id === id);
@@ -397,9 +416,175 @@ function opdaterUdf(dt, lys) {
   });
 }
 
+// ---------- "Elektronens trin" ----------
+// Røret med hydrogen stilles frem, og feltet nederst beder om at trykke på en af de fire streger. Så dykker kameraet ind i røret til ét
+// atom (et skær af rørets lys dækker skiftet), og hvert tryk viser faldet, stregen kommer fra. Efter alle fire kommer kortet med "✓".
+function startTrin() {
+  if (!aktiv) return;
+  if (trin || kørerForløb()) stopForløb();
+  slutTrin(false);
+  slutUdf(false);
+  visSammenlign(false);
+  slip();
+  if (!atomet) {
+    atomet = lavElektronTrin(bord, { landet: (nr) => { dyk?.set.add(nr); lyd.proton(); tegnTrin(); } });
+    bord.gruppe.add(atomet.gruppe);
+  }
+  sidsteRør = 'roer';
+  bord.stil('roer');
+  dyk = { fase: 'vælg', ur: 0, venter: null, set: new Set(), kort: false, sidst: null, tryk: null, b: verden.hul.width, h: verden.hul.height };
+  tegnTrin();
+  tegnTavle();
+  $('lys').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' });
+  tilTrin();
+}
+
+// Kameraet: først røret og væggen, og inde ved atomet trappen og stregerne over (eller ved siden af) den. Feltet nederst holdes fri
+function trinSted() {
+  const { width: b, height: h } = verden.hul;
+  const dæk = Math.min(0.45 * h, $('lysTrin').offsetHeight + 14);
+  let s;
+  if (dyk.fase === 'nær') {
+    const ved = b / Math.max(1, h - dæk) > 1.8;
+    atomet.stil(ved);
+    s = pasInd([...atomet.kanter(), ...[380, 780].flatMap((nm) => [0.5, 3.1].map((y) => vægPunkt(nm, y)))], { om: Math.atan2(TIL.x, -TIL.z), op: ved ? 0.2 : 0.5 });
+  } else s = sted('streger');
+  const halv = Math.max((s.kasse[1] * h) / (h - dæk), (s.kasse[0] * h) / Math.max(1, b));
+  const opad = new THREE.Vector3(Math.sin(s.om) * Math.sin(s.op), Math.cos(s.op), -Math.cos(s.om) * Math.sin(s.op));
+  return { ...s, mål: s.mål.clone().addScaledVector(opad, -(dæk / h) * halv), kasse: [s.kasse[0], halv] };
+}
+function tilTrin() {
+  const s = trinSted();
+  if (dyk.fase === 'nær') ret(s);
+  else retBlødt(s);
+  fokusPå({ mål: s.mål, kasse: s.kasse });
+}
+
+function vælgFald(nr) {
+  if (!dyk || dyk.fase === 'ud') return;
+  lyd.elektron();
+  lukFærdig();
+  dyk.venter = nr;
+  tegnTrin();
+}
+
+function opdaterTrin(dt, lys) {
+  if (!dyk) return;
+  dyk.ur += dt;
+  const { fase } = dyk;
+  if (fase === 'vælg' && dyk.venter !== null && lys === 'hydrogen' && bord.fremme()) {
+    // Ind i røret: Kameraet flyver helt tæt på, og rørets lys fylder billedet
+    Object.assign(dyk, { fase: 'ind', ur: 0 });
+    drej = null;
+    fokusPå({ mål: KILDE.clone().setY(LYS_Y), kasse: [0.3, 0.3] });
+    $('lysDyk').classList.add('til');
+  } else if (fase === 'ind' && dyk.ur > (ROLIG ? 0.3 : 1)) {
+    Object.assign(dyk, { fase: 'nær', ur: 0 });
+    bord.ryd(true);
+    atomet.vis(true);
+    tegnTrin();
+    const s = trinSted();
+    ret(s);
+    atomet.punkt('kerne', verden.styring.target);
+    verden.kamera.position.copy(verden.styring.target).addScaledVector(s.ret, 2.6);
+    fokusPå({ mål: s.mål, kasse: s.kasse });
+    $('lysDyk').classList.remove('til');
+  } else if (fase === 'ud' && dyk.ur > 0.45) return slutTrin(true);
+  if (dyk.fase === 'nær') {
+    if (dyk.venter !== null && dyk.ur > 1.2) {
+      dyk.sidst = dyk.venter;
+      dyk.venter = null;
+      atomet.fald(dyk.sidst);
+    }
+    atomet.opdater(dt);
+    const nu = atomet.nu();
+    if (!dyk.kort && dyk.set.size === FALD.length && nu?.fase === 'landet' && nu.ur > PAUSE_EFTER) {
+      dyk.kort = true;
+      lyd.klaret();
+      visFærdig($('lys'), { titel: TRIN.færdig.titel, tekst: TRIN.færdig.tekst, veje: [{ tekst: 'Leg videre', primær: true, gør: lukTrin }, { tekst: `${TRIN.færdig.toner} ›`, gør: () => gåTil('kvante:toner') }] });
+    }
+  }
+  tegnTrinTekst();
+  if (dyk.b === verden.hul.width && dyk.h === verden.hul.height) return;
+  Object.assign(dyk, { b: verden.hul.width, h: verden.hul.height }); // (skærmen er drejet)
+  if (dyk.fase !== 'ind') tilTrin();
+}
+
+function tegnTrin() {
+  $('lysTrin').hidden = !dyk;
+  $('lysToner').hidden = !dyk;
+  if (!dyk) return;
+  const valgt = dyk.venter ?? dyk.sidst;
+  [...$('lysTrinValg').children].forEach((b, i) => {
+    b.classList.toggle('valgt', i === valgt);
+    b.setAttribute('aria-pressed', String(i === valgt));
+    b.classList.toggle('set', dyk.set.has(i)); // (et lille ✓ i hjørnet, style.css)
+    b.setAttribute('aria-label', `${FALD[i].navn}${dyk.set.has(i) ? ', set' : ''}`);
+  });
+  tegnTrinTekst();
+}
+function tegnTrinTekst() {
+  const nu = atomet.nu();
+  const tekst = dyk.sidst === null ? TRIN.spørg : nu?.fase === 'løft' ? TRIN.løft(FALD[nu.nr]) : `${TRIN.fald(FALD[dyk.sidst])}${nu || dyk.set.size === FALD.length ? '' : `. ${TRIN.igen}`}`;
+  if ($('lysTrinTekst').textContent !== tekst) $('lysTrinTekst').textContent = tekst;
+}
+
+// Tilbage til bordet gennem det samme skær. slutTrin rydder op med det samme (glid: kameraet skal også tilbage)
+function lukTrin() {
+  if (!dyk || dyk.fase === 'vælg') return slutTrin(true);
+  lukFærdig();
+  Object.assign(dyk, { fase: 'ud', ur: 0 });
+  $('lysDyk').classList.add('til');
+}
+function slutTrin(glid) {
+  if (!dyk) return;
+  const inde = dyk.fase !== 'vælg';
+  dyk = null;
+  lukFærdig();
+  $('lysDyk').classList.remove('til');
+  atomet.vis(false);
+  bord.ryd(false);
+  tegnTrin();
+  tegnTavle();
+  for (const m of Object.values(trinMærker)) m.hidden = true;
+  panelVist = '';
+  if (!glid) return;
+  if (inde) kamera();
+  else tilLab();
+}
+
+// Navnene ved trinene til højre for trappen og under atomet. De står aldrig oven i hinanden (stilguiden B18)
+function tegnTrinMærker(r) {
+  const nu = dyk?.fase === 'nær' ? atomet.nu() : null;
+  const vis = dyk?.fase === 'nær' && !$('lys').querySelector('.færdig-kort');
+  let loft = Infinity;
+  for (const [id, m] of Object.entries(trinMærker)) {
+    const her = vis && (id !== 'top' || Boolean(nu));
+    if (m.hidden === her) m.hidden = !her;
+    if (!her) continue;
+    const n = id === 'top' ? FALD[nu.nr].fra : Number(id.slice(4));
+    const tekst = id === 'atom' ? (nu?.fase === 'ned' ? TRIN.uv : 'Ét hydrogenatom') : `Trin ${n}`;
+    if (m.textContent !== tekst) m.textContent = tekst;
+    const p = påSkærm(atomet.punkt(id === 'atom' ? 'atom' : `trin${n}`, tV));
+    const b = m.offsetWidth, h = m.offsetHeight;
+    let y = p.y - r.top - (id === 'atom' ? 0 : h / 2);
+    if (id !== 'atom') loft = y = Math.min(y, loft - h - 2);
+    const x = p.x - r.left - (id === 'atom' ? b / 2 : -4);
+    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, 6, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
+  }
+}
+
+// Et tryk på en streg på væggen (tæt på dens plads på skærmen) er det samme som knappen i feltet
+function stregVed(x, y) {
+  const a = FALD.map((f, nr) => ({ nr, top: påSkærm(vægPunkt(f.nm, 3)), bund: påSkærm(vægPunkt(f.nm, 0.8)) }))
+    .filter((q) => y > q.top.y - 14 && y < q.bund.y + 14).map((q) => ({ nr: q.nr, a: Math.abs((q.top.x + q.bund.x) / 2 - x) })).sort((q, w) => q.a - w.a)[0];
+  return a && a.a < 26 ? a.nr : null;
+}
+
 // ---------- Handlingerne ----------
 function vælgSalt(id) {
   if (!(trin ? SALTE : ALLE_SALTE).includes(id) && !(id && id === udf?.u.salt)) return;
+  slutTrin(true);
   bord.holdSalt(id);
   // I laboratoriet hører flammen til foran sprækken, når man vælger et salt (og lampen bliver bag den, hvis saltet giver en mørk streg)
   if (!trin) bord.stil('flamme', bord.bag());
@@ -407,6 +592,7 @@ function vælgSalt(id) {
 }
 
 function vælgKilde(id) {
+  slutTrin(true);
   if (RØR[id]) sidsteRør = id;
   bord.stil(id);
   lyd.elektron();
@@ -416,12 +602,14 @@ function vælgKilde(id) {
 // Lampen bag flammen: Regnbuen går gennem flammen, og saltets egen farve bliver mørk
 const kanBag = () => !trin && bord.plads() === 'flamme' && !bord.bag() && Boolean(mørkKode(bord.salt()));
 function bagFlammen(salt = bord.salt()) {
+  slutTrin(true);
   bord.holdSalt(salt);
   bord.stil('flamme', true);
   lyd.elektron();
 }
 
 function forfra() {
+  slutTrin(true);
   slutUdf(false);
   klaret.clear();
   tegnUdf();
@@ -440,7 +628,7 @@ function forfra() {
 // ---------- Træk og tryk i 3D ----------
 // Det, man kan tage fat i lige nu, med punktet, fingeren skal ramme
 function ting() {
-  if (trin === 'solkant') return [];
+  if (trin === 'solkant' || dyk) return [];
   const ud = (trin ? SALTE : udf?.u.salt ? [...ALLE_SALTE, udf.u.salt] : ALLE_SALTE).map((id) => ({ id, slags: 'salt', punkt: (v) => v.copy(bord.skeer[id].gruppe.position).setY(bord.skeer[id].gruppe.position.y + 0.15) }));
   if (trin !== 'salte') for (const id of trin ? ['lampe', 'flamme', 'roer'] : Object.keys(bord.kilder)) ud.push({ id, slags: 'kilde', punkt: (v) => v.copy(bord.kilder[id].gruppe.position).setY(id === 'flamme' ? 0.75 : 1.2) });
   return ud;
@@ -463,6 +651,7 @@ function lavTræk() {
   const lærred = verden.renderer.domElement;
   lærred.addEventListener('pointerdown', (h) => {
     if (!aktiv || træk || (kørerForløb() && !forløbVenter() && !document.querySelector('#lys .forløb-linje[data-fase="så"]'))) return;
+    if (dyk) dyk.tryk = { finger: h.pointerId, x: h.clientX, y: h.clientY };
     let bedst = null;
     for (const t of ting()) {
       const a = afstand(påSkærm(t.punkt(tV)), h.clientX, h.clientY);
@@ -489,6 +678,13 @@ function lavTræk() {
     if (!stråle.ray.intersectPlane(træk.plan, tV)) return;
     if (træk.slags === 'salt') træk.gr.gruppe.position.set(tV.x, Math.max(0.35, tV.y), tV.z);
     else træk.gr.gruppe.position.set(THREE.MathUtils.clamp(tV.x, -8, 5), 0, THREE.MathUtils.clamp(tV.z, -5, 4));
+  });
+  addEventListener('pointerup', (h) => {
+    const t = dyk?.tryk;
+    if (!t || h.pointerId !== t.finger) return;
+    dyk.tryk = null;
+    const nr = Math.hypot(h.clientX - t.x, h.clientY - t.y) < 8 ? stregVed(h.clientX, h.clientY) : null;
+    if (nr !== null) vælgFald(nr);
   });
   for (const slags of ['pointerup', 'pointercancel']) {
     addEventListener(slags, (h) => {
@@ -524,7 +720,7 @@ function slip() {
 // ---------- Mærkerne i scenen og tavlen ----------
 // Hvad har et navn lige nu: det, trinet handler om, og i laboratoriet det hele
 function navneNu() {
-  if (trin === 'solkant') return [];
+  if (trin === 'solkant' || dyk) return [];
   if (trin === 'salte') return SALTE;
   if (trin === 'prisme') return bord.plads() === 'flamme' ? [] : ['lampe', 'flamme'];
   if (trin === 'koder') return [...SALTE.slice(1, 2), 'roer'].filter((id) => !koder.includes(id === 'roer' ? 'hydrogen' : id));
@@ -564,6 +760,7 @@ function tegnMærker() {
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
   tegnHul(r, brugt);
+  tegnTrinMærker(r);
 }
 
 // Mærket under den mørke streg siger, hvad der mangler (kun når lampen står bag flammen. Solens streger skal man selv finde)
@@ -586,7 +783,7 @@ function tegnHul(r, brugt) {
 
 function tegnTavle() {
   const t = $('lysTavle');
-  t.hidden = koder.length === 0 || trin === 'solkant' || !$('lysSaml').hidden;
+  t.hidden = koder.length === 0 || trin === 'solkant' || Boolean(dyk) || !$('lysSaml').hidden;
   t.innerHTML = koder.slice(-TAVLE).map((id) => `<div class="lys-kode${id === nyKode ? ' ny' : ''}" data-kode="${id}"><span>${STREGKODER[id].navn}</span><b>${kodeHtml(id)}</b></div>`).join('');
 }
 
@@ -701,12 +898,16 @@ function lavSolTræk() {
 // ---------- Panelerne ----------
 function panel() {
   const id = bord.plads() === 'flamme' ? (bord.bag() && mørkKode(bord.salt())) || (bord.salt() ?? 'tom') : RØR[bord.plads()] ?? (bord.plads() === 'solen' ? 'solen' : 'lampe');
-  if (id === panelVist) return;
-  panelVist = id;
-  const p = PANEL[id];
+  const f = dyk && FALD[dyk.sidst];
+  const nøgle = dyk ? `trin${dyk.sidst}` : id;
+  if (nøgle === panelVist) return;
+  panelVist = nøgle;
+  const p = dyk ? TRIN.panel : PANEL[id];
+  $('lysErligtTrin').hidden = !dyk;
   $('lysTitel').textContent = p.titel;
   $('lysTekst').textContent = p.tekst;
-  $('lysTal').innerHTML = `<div><dt>${p.tal[0]}</dt><dd>${p.tal[1]}</dd></div>`;
+  const tal = dyk ? (f ? [['Faldet', `trin ${f.fra} → 2`], ['Lyset', `${f.nm.toFixed(1).replace('.', ',')} nm`]] : [PANEL.hydrogen.tal]) : [p.tal];
+  $('lysTal').innerHTML = tal.map(([navn, værdi]) => `<div><dt>${navn}</dt><dd>${værdi}</dd></div>`).join('');
   for (const b of document.querySelectorAll('[data-lys-kilde], [data-lys-salt], [data-lys-gas]')) {
     const { lysKilde, lysSalt, lysGas } = b.dataset;
     const p2 = bord.plads();
@@ -716,7 +917,8 @@ function panel() {
   }
 }
 
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.gaa ? { link: { tekst: k.gaa[1], handling: () => gåTil(k.gaa[0]) } } : k.prøv ? { link: { tekst: k.prøv, handling: () => bagFlammen('natrium') } } : {}) });
+const PRØV = { trin: () => startTrin(), bagFlammen: () => bagFlammen('natrium') };
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.prøv ? { link: { tekst: k.prøv[1], handling: PRØV[k.prøv[0]] } } : {}) });
 function visKort(id, knap) {
   lyd.klik();
   visHvorfor(kort(KORT.find((x) => x.id === id)), knap);
@@ -749,6 +951,7 @@ function trinStart(id, opsæt) {
   rydTimere();
   rydBeskeder();
   slip();
+  slutTrin(false);
   slutUdf(false);
   klaret.clear();
   tegnUdf();
@@ -828,7 +1031,7 @@ const DEL = {
     bord.heleBordet(true);
     saml.ryd();
     tegnTavle();
-    if (varVedSolen) requestAnimationFrame(() => aktiv && !kørerForløb() && kamera());
+    if (varVedSolen) requestAnimationFrame(() => aktiv && !kørerForløb() && !dyk && kamera());
     rydTimere();
     bord.ring(false);
     panelVist = '';
@@ -858,6 +1061,11 @@ export function testAdgang() {
     fyrværkeri: () => fyrværkeri.tilstand(),
     startUdf,
     svarUdf,
+    startTrin,
+    vælgFald,
+    lukTrin,
+    dyk: () => (dyk ? { fase: dyk.fase, set: [...dyk.set], tekst: $('lysTrinTekst').textContent, kort: færdigInfo(), ...atomet.tilstand() } : null),
+    stregNr: stregVed,
     udf: () => ({ id: udf?.u.id ?? null, løst: udf?.løst ?? false, klaret: [...klaret], kort: færdigInfo(), skål: GÅDESALTE.filter((id) => bord.skeer[id].gruppe.visible) }),
     ting: () => ting().map((t) => t.id),
     sol: () => ({ valgt: sol.valgt, lagt: [...sol.lagt], ur: sol.ur, løs: sol.løs?.id ?? null, ...(solkant?.tilstand() ?? { åben: false }) }),

@@ -181,3 +181,9 @@
   - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
   - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
   - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
+- **37. Lys og farver, "Elektronens trin" (Tab A11 begge veje og telefonen på højkant, ca. 4 min, efter nr. 25):** *Man dykker ind i røret med hydrogen til ét atom og ser, hvor hver streg kommer fra.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, vælg "Udforsk selv", hvis turen starter. Tryk på "Hvorfor har hvert grundstof sine egne streger?" og så på "Se det ske: Dyk ind i et atom ›".
+  - *Gør:* Bed ham trykke på de fire streger. Sig ingenting imens.
+  - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
+  - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
+  - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
