@@ -21,6 +21,7 @@
 - **Kendte røde tests:** `frigiv` og `overblik` (kun under belastning).
 
 ## Jeres beslutninger (gælder stadig)
+- **Merge uden at spørge (jeres ord 22. december 2026 kl. 10.50):** "Du skal ikke spørge mig før merge. Du har lov til at merge." Færdigt og testet arbejde merges med det samme. Afviser tilladelsessystemet det i en arbejdssession, melder den det, og orkestratoren merger med `sha`. Afvises det også dér, så gå ikke uden om det, men sig det kort til jer.
 - Kvalitet i top (fortælling, UI/UX, 3D), aldrig på kompromis for at spare tokens, i tvivl mellem high og xhigh: xhigh (21. december), wow-svar før merge, **højst to arbejdssessioner ad gangen i hver sit spor uden fælles filer (jeres svar 21. december 2026, før kun én)**, commit og push ved hver delopgave, hver opgave kun med jeres go.
 - Hellere lukke åbne punkter og rette det eksisterende end nyudvikling (29. november).
 - Nye spor (Lys og farver, Strøm og magneter, Kvantefysik) startes ikke uden jer. De tre forslag til optimering (røgtest på GitHub Actions, `/proeveliste`, `/ny-session`) bygges ikke uden go.
