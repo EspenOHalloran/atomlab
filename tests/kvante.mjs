@@ -375,11 +375,96 @@ for (const [w, h] of [[1150, 800], [820, 1180], [560, 900]]) {
 }
 tjek('ingen rullebjælke i panelerne (uden klassen "mere") ved 1150, 820 og 560 px', rul.every((x) => x.p.every((p) => p.mere || !p.rul)), JSON.stringify(rul));
 
+// Lampen og skyggerne på bænken (3D-reviewets nr. 5, 22. december 2026, js/kvante/lampe.js): én lampe med skygger og
+// svagere almindeligt lys, som dæmpes blødt, mens der skydes. Skyggen regnes kun, når noget er flyttet.
+await page.setViewportSize({ width: 1024, height: 768 });
+const fælles = () => T(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return { skygger: verden.renderer.shadowMap.enabled, lys: verden.scene.children.filter((o) => o.isLight).reduce((s, o) => s + o.intensity, 0) + verden.scene.environmentIntensity };
+});
+await T(() => { atomlabTest.kvante.slags('elektroner'); atomlabTest.kvante.forfra(); atomlabTest.kvante.spol(12); });
+const påBænken = await fælles();
+const lampe = await T(() => {
+  const k = atomlabTest.kvante;
+  const tom = k.lampe();
+  k.skyd(1);
+  k.spol(0.1);
+  const start = k.lampe();
+  k.spol(0.8);
+  const skudt = k.lampe();
+  for (let i = 0; i < 20; i++) { k.skyd(20); k.spol(0.15); }
+  const nede = k.lampe();
+  k.skyd(0); // (tegner med dt = 0 som i pause)
+  const pause = k.lampe();
+  k.spol(12);
+  const mønster = k.lampe();
+  k.forfra();
+  k.spol(12);
+  return { tom, start, skudt, nede, pause, mønster, igen: k.lampe() };
+});
+tjek('lampen: tændt med skyggekort på højst 1024 på touch, dæmpes blødt, mens der skydes, står stille uden tid (pause), bliver halvt nede over mønstret og kommer op igen efter "Forfra"',
+  lampe.tom.tændt && lampe.tom.dæmp === 0 && lampe.tom.kort <= 1024 && lampe.start.dæmp > 0 && lampe.start.dæmp < 0.5 && lampe.skudt.dæmp > lampe.start.dæmp
+  && lampe.nede.dæmp > 0.9 && lampe.nede.styrke < 0.4 * lampe.tom.styrke && lampe.pause.dæmp === lampe.nede.dæmp
+  && Math.abs(lampe.mønster.dæmp - 0.6) < 0.01 && lampe.igen.dæmp < 0.01, JSON.stringify(lampe));
+const skygge = await T(() => {
+  const k = atomlabTest.kvante;
+  const n = () => k.lampe().regnet;
+  const før = n();
+  k.skyd(200);
+  k.spol(3);
+  const skud = n() - før;
+  k.sprækker('venstre');
+  k.spol(3);
+  const luk = n() - før - skud;
+  k.spol(1);
+  const ro = n() - før - skud - luk;
+  k.sæt({ d: 1.3 });
+  k.spol(0.1);
+  return { skud, luk, ro, afstand: n() - før - skud - luk - ro };
+});
+tjek('skyggen regnes kun igen, når noget er flyttet: ikke af elektroner og dæmpning, men når en sprække lukkes, og når afstanden ændres',
+  skygge.skud === 0 && skygge.luk > 0 && skygge.ro === 0 && skygge.afstand > 0, JSON.stringify(skygge));
+// Lampens og skyggens shadere laves, når bænken åbnes (på en frisk side), og ikke undervejs, hvor de giver et ryk: en lukket
+// sprække, kuglerne og vandet. Uden de første tre billeders skygge kom der 1-2 ved den første lukkede sprække. (Glimtet og
+// detektorens glød har deres egne fra det første skud, som før.) Siden har "reducer bevægelse": Lampen dæmpes langsommere.
+const roCtx = await b.newContext({ viewport: { width: 800, height: 600 }, reducedMotion: 'reduce' });
+const frisk = await roCtx.newPage();
+await frisk.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { striber: { taget: 1 } } })));
+await frisk.goto(`${ADRESSE}/?test#kvante`);
+await frisk.waitForFunction(() => atomlabTest.kvante?.lampe().regnet >= 3, null, { timeout: 30000, polling: 100 });
+const shadere = await frisk.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  const k = atomlabTest.kvante;
+  const billede = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const tæl = () => { let n = 0; verden.scene.traverseVisible((o) => { if (o.isLight) n++; }); return `${verden.renderer.info.programs.length} shadere, ${n} lamper`; };
+  await billede();
+  const ud = [tæl()];
+  for (const gør of [() => k.sprækker('højre'), () => { k.slags('kugler'); document.getElementById('kvSkyd').click(); k.spol(0.2); }, () => k.slags('boelger')]) { gør(); k.spol(0.1); await billede(); ud.push(tæl()); }
+  k.slags('elektroner');
+  k.spol(12);
+  k.skyd(1);
+  k.spol(0.45);
+  return { ud, dæmp: k.lampe().dæmp };
+});
+await roCtx.close();
+tjek('en lukket sprække, kuglerne og vandet laver ingen nye shadere på en frisk side, antallet af lamper er det samme, og med "reducer bevægelse" dæmpes lampen langsommere',
+  new Set(shadere.ud).size === 1 && shadere.dæmp > 0.2 && shadere.dæmp < 0.55, JSON.stringify(shadere));
+await T(() => { atomlabTest.kvante.vælgScene('bakke'); });
+const vedBakken = await fælles();
+await T(() => { atomlabTest.kvante.vælgScene('baenk'); });
+const tilbage = await fælles();
+
 // Et skærmskift rydder op
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000, polling: 100 });
 const ryddet = await T(() => ({ synlig: atomlabTest.kvante.synlig(), opdateres: atomlabTest.kvante.opdateres(), holder: atomlabTest.kvante.holder() }));
 tjek('et skærmskift rydder op (bænken skjult og ikke opdateret)', !ryddet.synlig && !ryddet.opdateres && !ryddet.holder, JSON.stringify(ryddet));
+
+const iMenuen = await fælles();
+tjek('lampen og skyggerne hører kun til bænken: Bakken og menuen har det almindelige lys og ingen skygger, og på bænken er det svagere, også når man kommer tilbage',
+  påBænken.skygger && tilbage.skygger && !vedBakken.skygger && !iMenuen.skygger && vedBakken.lys === iMenuen.lys && påBænken.lys < 0.5 * iMenuen.lys && Math.abs(tilbage.lys - påBænken.lys) < 0.01 * iMenuen.lys,
+  JSON.stringify({ påBænken, vedBakken, tilbage, iMenuen }));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

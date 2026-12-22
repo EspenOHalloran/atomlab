@@ -39,6 +39,7 @@ async function tag(adresse) {
     await p.goto(`${adresse}/?test&scene=${navn}${s.trin ? '&forloeb=striber' : ''}#kvante`);
     if (s.trin) await p.evaluate((n) => document.querySelector(`.forløb-linje [data-nav="trin"][data-nr="${n}"]`)?.click(), s.trin - 1);
     await p.waitForTimeout(2500);
+    await p.waitForFunction(async () => { const m = await import('/js/scene3d.js'); return !m.fokusKører() && m.verden.målAfstand == null; }, null, { polling: 200 }).catch(() => {});
     await p.evaluate(`globalThis.gør = ${s.gør.toString()}`);
     const tal = await p.evaluate(async () => {
       const { verden } = await import('/js/scene3d.js');

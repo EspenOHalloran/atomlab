@@ -359,7 +359,7 @@ export function lavBænk() {
   const kar = new THREE.Group();
   kar.visible = false;
   gruppe.add(kar);
-  const glas = new THREE.MeshStandardMaterial({ color: 0x8cc4ff, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.32, depthWrite: false });
+  const glas = new THREE.MeshStandardMaterial({ color: 0x4f7cab, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.32, depthWrite: false });
   const KAR_X0 = BØLGE_START - 0.08;
   const KAR_HØJDE = 0.46;
   const karKant = (bx, bz, x, z) => {
@@ -370,15 +370,22 @@ export function lavBænk() {
   };
   karKant(0.05, 2 * VÆG_HALV + 0.1, KAR_X0, 0);
   for (const side of [-1, 1]) karKant(L - KAR_X0, 0.05, (KAR_X0 + L) / 2, side * (VÆG_HALV + 0.05));
-  const stang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2 * VÆG_HALV - 0.1, 16), metal);
+  const stangMat = new THREE.MeshStandardMaterial({ color: 0x5b667f, roughness: 0.7, metalness: 0.2 }); // (mat: den står lige i lampens lys)
+  const stang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2 * VÆG_HALV - 0.1, 16), stangMat);
   stang.rotation.x = Math.PI / 2;
   stang.position.set(BØLGE_START + 0.04, 0.4, 0);
   const stangArme = [-1, 1].map((side) => {
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), metal);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), stangMat);
     arm.position.set(BØLGE_START + 0.04, 0.62, side * (VÆG_HALV - 0.2));
     return arm;
   });
   kar.add(stang, ...stangArme);
+  // Usynlig, men kaster skygge: lukker for lampens lys gennem sprækkerne, så der ikke ligger to lyse striber på bunden af
+  // karret, som man kan forveksle med bølgerne
+  const skyggeLåg = new THREE.Mesh(new THREE.BoxGeometry(0.02, VÆG_HØJDE - 0.02, 2 * VÆG_HALV - 0.02), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+  skyggeLåg.position.set(0, VÆG_HØJDE / 2, 0);
+  skyggeLåg.castShadow = true;
+  kar.add(skyggeLåg);
   const kilden = [kasse, rør, fod, blinkLys];
 
   // Ringen, der viser, hvor man skal trykke ("Tryk på vandet"): en flad ring på vandet foran væggen, der pulserer
@@ -500,7 +507,7 @@ export function lavBænk() {
   }
 
   // Kuglerne i luften
-  const kugleMat = new THREE.MeshStandardMaterial({ color: 0xb4bac8, roughness: 0.6, metalness: 0.35 });
+  const kugleMat = new THREE.MeshStandardMaterial({ color: 0x747b8a, roughness: 0.6, metalness: 0.3 });
   const kugleMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 14, 10), kugleMat, KUGLER_HØJST);
   // Fodbolden ("Større …"): hvid med 12 sorte femkanter, tegnet som pletter i hjørnerne af et ikosaeder
   let boldMat = null;
@@ -523,7 +530,7 @@ export function lavBænk() {
     }
     const tekstur = new THREE.CanvasTexture(c);
     tekstur.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.MeshStandardMaterial({ map: tekstur, roughness: 0.75, metalness: 0 });
+    return new THREE.MeshStandardMaterial({ map: tekstur, color: 0x8a8a8a, roughness: 0.75, metalness: 0 });
   }
   kugleMesh.count = 0;
   kugleMesh.frustumCulled = false;
@@ -604,15 +611,19 @@ export function lavBænk() {
   // Det, skyggen afhænger af. Er det ændret, regnes den igen (kuglerne i luften flytter sig i hvert billede)
   const skyggeNu = new Float64Array(8);
   const skyggeFør = new Float64Array(8).fill(NaN);
+  // Skyggen regnes også i de første tre billeder: Three.js laver dens shader i to udgaver (i det allerførste billede er
+  // lampen ikke talt med endnu), og den anden skal ikke komme som et ryk, når den første sprække lukkes
+  let skyggeStart = 0;
   function tjekSkygge() {
     skyggeNu.set([gruppe.rotation.y, mål.d, mål.a, t.lukket[0], t.lukket[1], lamper[0].visible ? t.måler : 0, kar.visible ? 1 : 0, kugleMesh.count]);
-    let ens = !kugleMesh.count;
+    let ens = !kugleMesh.count && skyggeStart <= 0;
+    skyggeStart--;
     for (let i = 0; i < skyggeNu.length; i++) if (!(Math.abs(skyggeNu[i] - skyggeFør[i]) < 0.0005)) ens = false;
     if (ens) return;
     skyggeFør.set(skyggeNu);
     bordlampe.nytSkygge();
   }
-  const dæmpMål = () => (t.mørk > 0 || (vandT.tændt && vandT.bredde) ? 1 : vandT.tændt || glimtet ? DÆMP_MØNSTER : 0);
+  const dæmpMål = () => (t.mørk > 0 || (vandT.tændt && vandT.bredde) ? 1 : kar.visible || glimtet ? DÆMP_MØNSTER : 0);
 
   // ---------- Hvert billede ----------
   function opdater(dt, tid) {
@@ -747,7 +758,7 @@ export function lavBænk() {
     // Bænken kommer frem eller skjules. Lampen, skyggerne og det svagere almindelige lys gælder kun, mens den er fremme.
     vis(ja) {
       gruppe.visible = ja;
-      if (ja) { skyggeFør.fill(NaN); bordlampe.tænd(); } else bordlampe.sluk();
+      if (ja) { skyggeStart = 3; bordlampe.tænd(); } else bordlampe.sluk();
     },
     lampeNu: () => bordlampe.tilstand(), // (til testen)
     t,
