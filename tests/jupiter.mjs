@@ -6,7 +6,7 @@
 // besøg, kortene og skyggerne). J4: flybyen, siderne og citatet. J5: cyklonerne ved polerne, nordlyset (kun med
 // kontakten "Ultraviolet", målt i billedet), ringene (næsten usynlige forfra og synlige i Jupiters skygge, målt i
 // billedet) og stoppene ved sydpolen og i skyggen. Ingen fejl i konsollen.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, åbnTekst } from './hjaelp.mjs';
 import { VIND, TRIN, PLET, vindVed } from '../js/data/vinde-jupiter.js';
 import { POLER, cykloner as cyklonListe, omløb } from '../js/data/poler-jupiter.js';
 import { RINGE, tauVed } from '../js/data/ringe-jupiter.js';
@@ -316,6 +316,7 @@ tjek('tilbage til Jupiter: månerne kredser igen, og underteksten er væk', !(aw
     }, png);
   };
   // Hvor mange flere pixel i båndet om ringenes plan, der er tydeligt lysere (over 40 i r + g + b) med ringene end uden
+  await åbnTekst(s); // grænserne er målt med panelet fremme (foldet er ringene større og lidt svagere)
   const båndBillede = async (navn) => {
     const r = await J(() => { const k = document.getElementById('solsystemVindue').getBoundingClientRect(); return { x: k.left, y: k.top, w: k.width, h: k.height }; });
     return (await s.screenshot({ clip: { x: r.x, y: r.y + r.h * 0.3, width: r.w, height: r.h * 0.4 }, path: `${UD}/maal-${navn}.png` })).toString('base64');

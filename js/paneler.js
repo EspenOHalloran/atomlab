@@ -1,7 +1,10 @@
 // Vis eller skjul panelerne (jeres ønske, se docs/plan-lag.md), så man kan nyde grafikken:
 // - En lille fane på kanten af 3D-billedet (‹ og ›) folder panelet på den side væk, og 3D-billedet fylder pladsen.
+//   En foldet fane siger altid, hvad der er bag den ("‹ Om Jupiter"), og er mindst 44 px (P1 i docs/eftersyn-ture-ux.md,
+//   22. december 2026). Kun et klik åbner: Musen får den bare til at lyse op.
 // - "Kun grafik" (knappen i toplinjen eller tasten G) folder begge paneler væk. Esc eller knappen igen henter dem.
-// - Valget huskes for hver skærm (atomlabPaneler), men første gang er panelerne fremme.
+// - Valget huskes for hver skærm (atomlabPaneler), men første gang er panelerne fremme. Undtagen i Solsystemet, hvor højre
+//   panel starter foldet (P2, FOLDET_START): Billedet først, og det, man læser, åbner man selv (stilguiden B8).
 // - På højkant står panelerne under 3D-billedet. Der bruges fanerne ikke, og "Kun grafik" viser 3D-billedet på hele skærmen.
 // - Telefon på højkant med fingre (jeres ønske 19. november 2026): Et swipe ned på panelerne, når de er rullet helt op, er det
 //   samme som "Kun grafik". En greb-streg mellem scenen og panelerne (nederst, når de er væk) henter dem igen med et tryk eller
@@ -19,19 +22,20 @@ import { holdPiller } from './beskeder.js';
 const NØGLE = 'atomlabPaneler';
 // De skærme, der har et panel til venstre, 3D-billedet i midten og et panel til højre.
 // nede: de paneler, der står under 3D-billedet på telefonen og kan swipes ned.
+// navne: det, der står på en foldet fane [venstre, højre]. Solsystemet og Kosmos skifter selv det højre (navngivPanel).
 const SIDER = { venstre: '.venstre-panel', højre: '.højre-panel', nede: '.side-panel' };
 const SKÆRME = {
-  vaerksted: { venstre: '#byggepanel', højre: '#infopanel', nede: '#byggepanel, #minitabelPanel' },
-  fusion: SIDER,
-  reaktor: SIDER,
-  batteri: SIDER,
-  ild: SIDER,
-  liv: SIDER,
-  begyndelsen: SIDER,
-  kvante: SIDER,
-  molekyler: SIDER,
-  solsystem: SIDER,
-  kosmos: SIDER,
+  vaerksted: { venstre: '#byggepanel', højre: '#infopanel', nede: '#byggepanel, #minitabelPanel', navne: ['Byg', 'Om atomet'] },
+  fusion: { ...SIDER, navne: ['Styr ovnen', 'Om fusionen'] },
+  reaktor: { ...SIDER, navne: ['Styr reaktoren', 'Om reaktoren'] },
+  batteri: { ...SIDER, navne: ['Styr batteriet', 'Om batteriet'] },
+  ild: { ...SIDER, navne: ['Styr ilden', 'Om ilden'] },
+  liv: { ...SIDER, navne: ['Leg frit', 'Om livet'] },
+  begyndelsen: { ...SIDER, navne: ['Leg frit', 'Om begyndelsen'] },
+  kvante: { ...SIDER, navne: ['Vælg forsøg', 'Om forsøget'] },
+  molekyler: { ...SIDER, navne: ['Byg', 'Om bindingen'] },
+  solsystem: { ...SIDER, navne: ['Vælg et sted', 'Om Solsystemet'] },
+  kosmos: { ...SIDER, navne: ['Vælg et fænomen', 'Om Kosmos'] },
 };
 // Samme grænse som i style.css: her står panelerne under 3D-billedet
 const STABLET = matchMedia('(max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px)');
@@ -40,6 +44,8 @@ const TELEFON = matchMedia('(max-width: 560px) and (orientation: portrait) and (
 // Samme grænse som kolonnen i forløbene (style.css): telefon på langs. Her starter højre panel foldet i laboratorierne (F4)
 const LAV = matchMedia('(max-height: 500px) and (orientation: landscape)');
 const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante', 'batteri', 'reaktor', 'fusion']);
+// Her starter højre panel foldet på alle skærme på langs (P2). Kun Solsystemet, til jeres søn har prøvet det.
+const FOLDET_START = new Set(['solsystem']);
 const SWIPE = 60; // px lodret, før et swipe tæller
 const GLID = 250; // ms, panelerne glider ned
 const IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg>';
@@ -49,6 +55,7 @@ let aktiv = null; // den skærm, der vises lige nu
 let sidstSwipe = 0; // så trykket efter et swipe på stregen ikke slår tilbage igen
 const øvelser = {}; // id → { kører, rørt }: en øvelse i scenen, og om man har rørt højre panel, siden den startede
 let pillerHoldt = false;
+const faneTekst = {}; // id → { navn, spørgsmål }: det, højre fane siger lige nu (navngivPanel)
 
 function hent() {
   try {
@@ -80,12 +87,11 @@ function vis(id) {
     const fane = skærm.querySelector(`.panel-fane.${side}`);
     const skjult = v.kunGrafik || !v[side];
     fane.hidden = stablet || v.kunGrafik;
+    fane.classList.toggle('foldet', skjult);
     // Pilen peger den vej, panelet vil glide
-    fane.textContent = (side === 'venstre') === skjult ? '›' : '‹';
-    const tekst = `${skjult ? 'Vis' : 'Skjul'} panelet til ${side}`;
-    fane.title = tekst;
-    fane.setAttribute('aria-label', tekst);
+    fane.querySelector('.fane-pil').textContent = (side === 'venstre') === skjult ? '›' : '‹';
     fane.setAttribute('aria-expanded', String(!skjult));
+    skrivFane(id, side);
   }
   const greb = skærm.querySelector('.panel-greb');
   const grebTekst = v.kunGrafik ? 'Vis panelerne' : 'Skjul panelerne';
@@ -100,12 +106,34 @@ function vis(id) {
   requestAnimationFrame(() => centrerVindue());
 }
 
+// Teksten på fanen: navnet, og til højre i Solsystemet og Kosmos et spørgsmål, man kan få svar på derinde (kun når den er foldet)
+function skrivFane(id, side) {
+  const fane = document.querySelector(`#${id} .panel-fane.${side}`);
+  if (!fane) return;
+  const egen = side === 'højre' ? faneTekst[id] : null;
+  const navn = egen?.navn ?? SKÆRME[id].navne[side === 'venstre' ? 0 : 1];
+  fane.querySelector('strong').textContent = navn;
+  fane.querySelector('small').textContent = egen?.spørgsmål ?? '';
+  const tekst = fane.classList.contains('foldet') ? `Vis panelet: ${navn}` : `Skjul panelet til ${side}`;
+  fane.title = tekst;
+  fane.setAttribute('aria-label', tekst);
+}
+
+// Skærmen siger, hvad højre panel handler om lige nu (fx "Om Jupiter" og "Hvorfor har Jupiter bånd?")
+export function navngivPanel(id, navn, spørgsmål = '') {
+  faneTekst[id] = { navn, spørgsmål };
+  skrivFane(id, 'højre');
+}
+
 export function skiftKunGrafik(id = aktiv, til = null) {
   if (!SKÆRME[id]) return;
   const v = valg(id);
   v.kunGrafik = til ?? !v.kunGrafik;
-  // Kommer panelerne tilbage, så kommer begge
-  if (!v.kunGrafik) v.venstre = v.højre = true;
+  // Kommer panelerne tilbage, så kommer begge. Hvor højre panel starter foldet, er det kun fanen, der åbner det.
+  if (!v.kunGrafik) {
+    v.venstre = true;
+    if (!FOLDET_START.has(id)) v.højre = true;
+  }
   gem();
   vis(id);
 }
@@ -115,13 +143,15 @@ export function skiftPanel(id, side) {
   v[side] = !v[side];
   gem();
   vis(id);
+  if (v[side]) document.getElementById(id).dispatchEvent(new CustomEvent('panelåbnet', { detail: side }));
 }
 
 // Første gang en øvelse åbner (fx knaldgassen på telefon på langs), står panelet på denne side foldet (F4 i
 // docs/plan-mindre-paa-skaermen.md, M2). Fanen ved kanten henter det med ét tryk, og valget huskes som før.
 // nøgle: øvelsen, der huskes under først i atomlabPaneler, så det kun sker én gang.
 export function foldFørsteGang(id, side, nøgle) {
-  if (!SKÆRME[id]) return;
+  // Starter panelet foldet, og er det åbent nu, har man selv åbnet det
+  if (!SKÆRME[id] || (side === 'højre' && FOLDET_START.has(id) && nøgle !== 'start')) return;
   const v = valg(id);
   v.først ??= {};
   if (v.først[nøgle]) return;
@@ -219,6 +249,7 @@ export function lavPaneler() {
     for (const side of ['venstre', 'højre']) {
       const fane = document.createElement('button');
       fane.className = `panel-fane ${side}`;
+      fane.innerHTML = '<span class="fane-pil" aria-hidden="true"></span><span class="fane-tekst"><strong></strong><small></small></span>';
       fane.addEventListener('click', () => {
         lyd.klik();
         skiftPanel(id, side);
@@ -274,6 +305,7 @@ export function startPaneler(id) {
   aktiv = SKÆRME[id] ? id : null;
   if (!aktiv) return;
   foldLavt(aktiv);
+  if (FOLDET_START.has(aktiv)) foldFørsteGang(aktiv, 'højre', 'start');
   vis(aktiv);
 }
 
@@ -283,6 +315,7 @@ export function testAdgang() {
     valg: (id) => ({ ...valg(id) }),
     skiftKunGrafik: (id, til) => skiftKunGrafik(id, til),
     skiftPanel: (id, side) => skiftPanel(id, side),
+    fane: (id, side) => document.querySelector(`#${id} .panel-fane.${side} .fane-tekst`).innerText.trim(),
     telefon: () => TELEFON.matches,
     tonet: (id) => document.getElementById(id).classList.contains('højre-tonet'),
     øvelse: (id) => Boolean(øvelser[id]?.kører),

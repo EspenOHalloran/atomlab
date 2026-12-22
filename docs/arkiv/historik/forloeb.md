@@ -2,6 +2,19 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Ture-kortet, "Portalen"** (jeres valg samme dag, og ordet "tur" beholdes, status prøve):
+- **Kortet:** Ture er verden nr. 8 i ringen, med et billede til hver af de 26 ture og ét lys for hver (gule: taget). Start flyver ind gennem portalen, og "Overrask mig" er et lys, der løber rundt.
+- **Under ringen:** en smal knap med den næste tur og "Overrask mig" og "Alle ture" som stille tekst (skitse B).
+- **"↺ Nulstil …"** står øverst i dialogen: kun turene, eller alt undtagen lyd, grafik og paneler.
+- **Valgt af sessionen, kan ændres af jer:** "Alt" sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
+- Billeder: [telefon](../../skitser/ture-portal-tlf-22dec.jpg), [på langs](../../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../../skitser/ture-portal-tablet-pc-22dec.jpg). Koden: [menu.md](../../kode/menu.md). Prøven er nr. 18 i [Ikke afprøvet](../../ikke-afproevet.md).
+
+**Senest lavet (22. december 2026): Færre gæt PR 1, prøven** ([planen](../../plan-faerre-gaet.md), status prøve).
+- **Reglen:** Stilguidens B4 siger nu 1-2 gæt pr. tur, kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen lige efter. "Gæt først" er blevet til "Gæt, eller tryk Næste ›" i alle ture.
+- **Tre ture har nu ét gæt hver, i trin 3:** Dit første atom (før 2, og "Hvad er det, hvis du lægger en proton mere i kernen?" har fået ét rigtigt svar), Under isen (før 5) og Saturns ører (før 4). De andre trin siger, hvad man skal holde øje med, og det bedste fra de gamle svar står bag "Hvorfor …?".
+- **Scenerne venter ikke mere:** Galileos måler og bogstaverne i "Hemmeligheden" er fremme, når trinet starter.
+- **Valgt af sessionen, kan ændres af jer:** skiltet "To protoner: helium" i Dit første atom trin 3, og "Hvorfor er det ikke en stjerne?" og "Hvorfor sagde han det ikke bare?" i Saturns ører.
+
 **Senest lavet (22. december 2026): "Næste tur: … ›" til sidst i alle 26 ture** (valg 4 i [eftersyn-ture-ux.md](../../eftersyn-ture-ux.md), status prøve).
 - **Knappen:** Klodsen sætter den selv ind på "Det så du", altid stille og lige efter den fyldte vej. Den foreslår den tur, der bygger på denne, så den næste i samme verden, og så den næste i det hele taget.
 - **Flyttet:** I "Opskriften i dig", "Kopien", "Fejlen, der hjalp", "Rejsen i tid" og "Stå på månerne" var næste tur den fyldte. Nu er "Leg frit" fyldt. I "Under isen" var ingen fyldt, nu er "Flyv gennem fontænen" det.

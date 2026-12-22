@@ -1,7 +1,7 @@
 // Prototypen til Solsystemet: Saturns ringe (grænser, mellemrum og tæthed), og at Saturn og månerne kan vises i Solsystemet
 // uden fejl, med flybyen hele vejen rundt.
 // Himlen er svagere end i Kosmos ved Saturn og i de andre fænomener i vores solsystem.
-import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, åbnTekst } from './hjaelp.mjs';
 import { readdirSync } from 'node:fs';
 import { ringVed, ringProfil, RINGE, MELLEMRUM } from '../js/data/ringe.js';
 const UD = billedmappe('saturn');
@@ -164,6 +164,7 @@ const side = async (adresse) => {
     if (navn === 'Titan') tjek('Titan: emnet "Hvad er den blå ring?" forklarer det løse lag ca. 500 km oppe', /Hvad er den blå ring\?[\s\S]*500 km/.test(await s.textContent('#solsystemTekst')));
     if (navn === 'Titan') {
       // Knappen i teksten slår kontakten til, og emnet om overfladen folder sig ud
+      await åbnTekst(s);
       await s.evaluate(() => { for (const d of document.querySelectorAll('#solsystemTekst details')) d.open = false; });
       await s.evaluate(() => { const e = [...document.querySelectorAll('#solsystemTekst details.side-emne')].find((d) => d.dataset.kontakt === 'Under disen'); e.open = true; });
       await s.click('#solsystemTekst .side-kontakt[data-kontakt="Under disen"]');

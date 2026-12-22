@@ -4,7 +4,7 @@
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
 // forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Galileis gåde, bogen og "Om Galilei" (G3, 21. december 2026) i test 6 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
-import { chromium, ADRESSE, ARGS, læsSlutKort, toBilleder } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, læsSlutKort, toBilleder, åbnTekst } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
 // side 1, "Hvad betød det?", slutTekst og vejene på side 2. Bagefter står side 2 fremme, så vejene kan trykkes
 const læsSlutBog = async (page) => {
@@ -1510,6 +1510,7 @@ for (const [navn, opsætning] of [
   const ved = await O(() => ({ sted: atomlabTest.solsystem.sted(), fase: atomlabTest.solsystem.fase(), emner: atomlabTest.solsystem.side()?.emner.map((e) => e.titel), hvorfor: [...document.querySelectorAll('#solsystem button.hvorfor')].map((b) => b.dataset.hvorfor), bog: !!document.querySelector('#solsystem [data-gaa="opdagelser:huygens"]') }));
   tjek('Gør det selv: "Se ringen forsvinde ved Saturn" åbner Saturn fra kanten med linjen, ringenes side og "Hvordan ved vi, at det er en ring?"',
     fremme && ved.sted === 'kanten' && /kanten/.test(ved.fase?.tekst ?? '') && ved.emner?.includes('Hvor tynde er ringene?') && ved.hvorfor.includes('saturnRing') && ved.bog, JSON.stringify(ved));
+  await åbnTekst(page);
   await page.click('#solsystem [data-gaa="opdagelser:huygens"]');
   const tilbage = await vent(page, () => location.hash === '#opdagelser' && atomlabTest.opdagelser?.vist()?.bog === 'huygens', null, 15000);
   tjek('citatets knap "Læs Huygens\' bog" åbner bogen i Opdagelserne', tilbage);

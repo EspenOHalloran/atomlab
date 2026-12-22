@@ -33,10 +33,22 @@ import { lavTurKnap, kørerForløb } from './forloeb.js';
 import { visSti, trinLinje } from './sti.js';
 import { forløbTaget } from './fremgang.js';
 import { sætBilledEjer, frigivBilleder } from './hentning.js';
+import { navngivPanel } from './paneler.js';
 import { skjulTilKlar, lavShadereFørst } from './solsystem/shadere.js';
 
 // Tablet på højkant, telefoner og telefon på langs: Styr-boksen er foldet sammen fra start
 const SMAL = matchMedia('(max-width: 820px), (max-height: 500px)');
+
+// "Om …" på den foldede fane ved højre panel (js/paneler.js): Navne, der ikke kan stå lige efter "Om"
+const OM = {
+  aarstider: 'årstiderne', asteroider: 'asteroidebæltet', formoerkelser: 'formørkelser', solstorm: 'solstormen',
+  underisen: 'havet under isen', landhuygens: 'landingen på Titan', staamaaner: 'månerne', hviddvaerg: 'den hvide dværg',
+  kilonova: 'kilonovaen', kvasar: 'kvasaren', ormehul: 'ormehullet', pulsar: 'pulsaren', rumtid: 'rumtiden', sorthul: 'det sorte hul',
+  stjernefoedsel: 'den nye stjerne', supernova: 'supernovaen', tid: 'tiden', tidhvorfor: 'tiden', tyngdebolger: 'tyngdebølger',
+};
+const STED_SÆTNING = /^(Hos|Ved|Hvor|Ned|Inde|Solen vender|Mars set) /; // fx "Hos Curiosity": så hedder det "Om stedet"
+const STED_LILLE = /^(De |Is |Små |Bjergene |Calderaen|Hjertet|Hullerne|Månerne|Pandekage|Ring|Skrænten|Toppen)/;
+const omSted = (navn) => `Om ${STED_SÆTNING.test(navn) ? 'stedet' : STED_LILLE.test(navn) ? navn[0].toLowerCase() + navn.slice(1) : navn}`;
 
 // Nøglerne til det gemte og springet til et fænomen på en anden skærm ligger uden for skallen, så menuen kan bruge dem
 // uden at hente den (10a). De eksporteres også herfra som før.
@@ -154,6 +166,8 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
     }
     // Knapperne i teksterne (js/sideknap.js)
     sektion.querySelector('.højre-panel').addEventListener('click', brugSideKnap);
+    // Åbner man panelet med fanen, rulles det emne frem, en kontakt foldede ud imens (det, fanen spurgte om)
+    sektion.addEventListener('panelåbnet', (h) => { if (h.detail === 'højre') rulFrem($('Tekst').querySelector('details.side-emne[data-auto][open]')); });
     const hjælp = document.getElementById(`hjælp${skærm[0].toUpperCase()}${skærm.slice(1)}`);
     $('Hjælp').addEventListener('click', () => { lyd.klik(); hjælp.classList.remove('skjult'); });
     // "▶ Tur" i toplinjen (E20): Turens fænomen vælges forfra og starter turen selv (som knapperne i hjælpen)
@@ -538,7 +552,17 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
       $('Undertitel').textContent = valgt.undertitel;
     }
     visSide();
+    navngivFanen();
     visStien();
+  }
+
+  // Fanen ved højre panel, når det er foldet: navnet på siden og et spørgsmål fra den. Har en kontakt lige foldet et emne
+  // ud (foldUd), er det dets titel, ellers det første emne, man kan se.
+  function navngivFanen() {
+    const emner = [...$('Tekst').querySelectorAll('details.side-emne:not([hidden])')];
+    const emne = emner.find((d) => d.dataset.auto) ?? emner[0];
+    const vedSted = sektion.classList.contains('ved-sted');
+    navngivPanel(skærm, vedSted ? omSted($('Navn').textContent) : `Om ${OM[valgt.id] ?? valgt.navn}`, emne?.querySelector('summary strong').textContent ?? '');
   }
 
   // Stien i toplinjen (js/sti.js, stilguiden A2): "Solsystemet › Mars › Olympus Mons" og "Kosmos › Tid og rum › Hvordan kan
@@ -639,8 +663,13 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, styrLukket = 
     if (boks.open) return;
     boks.open = true;
     boks.dataset.auto = '1';
-    // Kan panelet selv rulle (pc og tablet på langs), rulles emnet frem. På telefoner ruller hele siden, og den lader vi være.
-    const panel = boks.closest('.højre-panel');
+    navngivFanen();
+    rulFrem(boks);
+  }
+
+  // Kan panelet selv rulle (pc og tablet på langs), rulles emnet frem. På telefoner ruller hele siden, og den lader vi være.
+  function rulFrem(boks) {
+    const panel = boks?.closest('.højre-panel');
     if (panelRuller(panel)) {
       const b = boks.getBoundingClientRect();
       const p = panel.getBoundingClientRect();
