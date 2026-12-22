@@ -1,16 +1,17 @@
 // Stjernehimlen i den fælles 3D-verden (flyttet ud af scene3d.js 22. december 2026, review af 3D, forslag 1b):
-// stjernerne og Mælkevejen, som er ét svagt billede på indersiden af en kugle, lavet af NASA's stjernekort
-// (billeder/himmel/KILDER.md). Kortet står rigtigt i ekliptikkens retninger (js/data/himmelkugle.js), så himlen passer
+// de rigtige stjerner og Mælkevejen, som er ét svagt billede på indersiden af en kugle, lavet af NASA's stjernekort
+// (billeder/himmel/KILDER.md). Begge står rigtigt i ekliptikkens retninger (js/data/himmelkugle.js), så himlen passer
 // i de dele af Solsystemet, der bruger de samme retninger.
-// Kuglen har ingen plads, kun en retning: Kameraet er altid i midten, så himlen er uendelig langt væk.
+// Himlen har ingen plads, kun en retning: Kameraet er altid i midten, så himlen er uendelig langt væk.
 
 import * as THREE from 'three';
 import { verden, LAV_KVALITET, ROLIG, TEST_HURTIG, lavPrikTekstur } from './scene3d.js';
 import { grafiktrin } from './grafiktrin.js';
 import { himmelRetning, kortTilHimmel, himmelVed } from './data/himmelkugle.js';
+import { STJERNER } from './data/stjerner.js';
 import { MÆLKEVEJ } from './data/tonekurve.js';
 
-const RADIUS = 1400; // bag stjernerne (700-1.300) og foran kameraets fjerneste grænse (3.000)
+const RADIUS = 1400; // bag stjernerne og foran kameraets fjerneste grænse (3.000)
 const VENT = 1200; // ms efter start, før kortet hentes (når menuen er vist)
 const TON_IND = 2.5; // sekunder
 const DRIV = 0.004; // radianer pr. sekund: himlen driver langsomt i menuen, laboratorierne og Kosmos
@@ -99,40 +100,50 @@ function lavMælkevej() {
   himmel.add(kugle);
 }
 
-// Stjerner i tre størrelser. Som på en rigtig nattehimmel er der mange svage og få klare, og de klare har deres egen farve
-// (22. december 2026, da de blå pletter gik ud). lys = [mindst, mest] for hver størrelse. Over 1 giver gløden en lille
-// glorie, så en håndfuld klare stjerner i billedet skiller sig ud. Pladserne er tilfældige.
-const STJERNE_LYS = [[0.6, 1.4], [0.9, 2.4], [1.6, 4.5]];
-const STJERNE_FARVER = [[0xa9c4ff, 0.35], [0xf4f6ff, 0.35], [0xffe9c4, 0.2], [0xffc48a, 0.1]]; // [farve, andel]
-function stjerneFarve(farve) {
-  let x = Math.random();
-  const [hex] = STJERNE_FARVER.find(([, andel]) => (x -= andel) < 0) ?? STJERNE_FARVER[0];
-  return farve.set(hex);
+// De rigtige stjerner (js/data/stjerner.js, Hipparcos), de klareste først: på touch ca. halvt så mange. Forskellen på klare
+// og svage er trykket sammen (Sirius er i virkeligheden ca. 545 gange klarere end de svageste her), men de klare er stadig
+// større og tydeligst, så stjernebillederne kan kendes. Over 1 giver gløden en lille glorie. Farverne er forstærket lidt.
+const STJERNE_RADIUS = 1000;
+const FARVER = [[-0.3, 0.7, 0.81, 1], [0, 0.86, 0.92, 1], [0.4, 1, 0.97, 0.92], [0.8, 1, 0.87, 0.68], [1.4, 1, 0.72, 0.44], [2, 1, 0.58, 0.32]]; // [B−V, r, g, b]
+function stjerneFarve(bv) {
+  const i = Math.max(1, FARVER.findIndex(([x]) => x >= bv)), [a, b] = bv >= 2 ? [FARVER[5], FARVER[5]] : [FARVER[i - 1], FARVER[i]];
+  const s = b[0] > a[0] ? THREE.MathUtils.clamp((bv - a[0]) / (b[0] - a[0]), 0, 1) : 0;
+  return [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * s);
 }
 function lavStjerner() {
-  const antal = LAV_KVALITET ? [900, 300, 60] : [1800, 600, 120];
-  const størrelser = [1.6, 2.8, 5.2];
-  const prik = lavPrikTekstur();
-  antal.forEach((n, lag) => {
-    const pos = new Float32Array(n * 3);
-    const farver = new Float32Array(n * 3);
-    const farve = new THREE.Color();
-    for (let i = 0; i < n; i++) {
-      const v = new THREE.Vector3().randomDirection().multiplyScalar(700 + Math.random() * 600);
-      pos.set([v.x, v.y, v.z], i * 3);
-      const [mindst, mest] = STJERNE_LYS[lag];
-      stjerneFarve(farve).multiplyScalar(mindst + (mest - mindst) * Math.random() ** 2);
-      farver.set([farve.r, farve.g, farve.b], i * 3);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(farver, 3));
-    const mat = new THREE.PointsMaterial({
-      size: størrelser[lag], map: prik, vertexColors: true, transparent: true,
-      depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false,
-    });
-    himmel.add(new THREE.Points(geo, mat));
-  });
+  const n = Math.min(STJERNER.length / 4, LAV_KVALITET ? 1260 : 2700);
+  const pos = new Float32Array(n * 3), farver = new Float32Array(n * 3), bredde = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const [ra, dec, m, bv] = STJERNER.slice(i * 4, i * 4 + 4).map((x) => x / 100);
+    pos.set(himmelRetning(ra, dec).map((x) => x * STJERNE_RADIUS), i * 3);
+    const lys = Math.min(6, 0.5 * 10 ** (0.17 * (5.4 - m)));
+    farver.set(stjerneFarve(bv).map((x) => x * lys), i * 3);
+    bredde[i] = 1.6 + 4.6 * THREE.MathUtils.clamp((5.4 - m) / 6, 0, 1); // (CSS-pixel)
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('farve', new THREE.BufferAttribute(farver, 3));
+  geo.setAttribute('bredde', new THREE.BufferAttribute(bredde, 1));
+  const punkter = new THREE.Points(geo, new THREE.ShaderMaterial({
+    uniforms: { uPrik: { value: lavPrikTekstur() }, uPunkt: { value: 1 } },
+    vertexShader: `attribute vec3 farve; attribute float bredde; uniform float uPunkt; varying vec3 vFarve;
+      void main() {
+        vFarve = farve;
+        gl_PointSize = bredde * uPunkt;
+        gl_Position = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0);
+      }`,
+    fragmentShader: `uniform sampler2D uPrik; varying vec3 vFarve;
+      void main() {
+        gl_FragColor = vec4(vFarve, texture2D(uPrik, gl_PointCoord).a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  punkter.onBeforeRender = (renderer) => { punkter.material.uniforms.uPunkt.value = renderer.getPixelRatio(); };
+  punkter.name = 'stjerner';
+  punkter.frustumCulled = false;
+  himmel.add(punkter);
 }
 
 // Himlen i vores eget solsystem (tåger: false i fænomenet) er svagere, driver ikke og står i ekliptikkens retninger

@@ -43,4 +43,4 @@ export const BUND = 0x03040c; // himlens bund, næsten sort
 // Mælkevejen (billeder/himmel/, js/stjernehimmel.js): lyset, hvor kortet er klarest (1). Resten følger med. Den er meget
 // kraftigere, end øjet ser den, men svag nok til, at tekst og paneler er lige så lette at læse. I vores eget solsystem
 // står den ved siden af solbelyste kloder og er svagere.
-export const MÆLKEVEJ = { styrke: 0.095, solsystem: 0.065 };
+export const MÆLKEVEJ = { styrke: 0.08, solsystem: 0.065 };

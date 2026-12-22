@@ -2,6 +2,7 @@
 // i dataene, i det tegnede billede og set fra Mars og månerne.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { himmelRetning, himmelTilKort, kortTilHimmel, retningTilKort, himmelVed } from '../js/data/himmelkugle.js';
+import { STJERNER } from '../js/data/stjerner.js';
 import { planet } from '../js/data/planeter.js';
 
 let ok = 0, dårlig = 0;
@@ -25,6 +26,19 @@ const R = Object.fromEntries(Object.entries(STED).map(([n, s]) => [n, himmelRetn
 const højre = kryds(R.Bellatrix, R.Nordpol);
 tjek('Orion er ikke spejlvendt', prik(R.Betelgeuse, højre) < prik(R.Bellatrix, højre) - 0.05 && prik(R.Rigel, R.Nordpol) < 0 && prik(R.Betelgeuse, R.Nordpol) > 0);
 tjek('Betelgeuse og Rigel er 18,6° fra hinanden', Math.abs(grader(R.Betelgeuse, R.Rigel) - 18.6) < 0.2, grader(R.Betelgeuse, R.Rigel));
+// De rigtige stjerner i tre stjernebilleder (J2000, størrelsesklasse), også i den korte liste på touch
+const BILLEDER = {
+  Orion: [['Betelgeuse', 88.793, 7.407], ['Rigel', 78.634, -8.202], ['Bellatrix', 81.283, 6.35], ['Alnitak', 85.19, -1.943], ['Alnilam', 84.053, -1.202], ['Mintaka', 83.002, -0.299], ['Saiph', 86.939, -9.67]],
+  Karlsvognen: [['Dubhe', 165.932, 61.751], ['Merak', 165.46, 56.382], ['Phecda', 178.458, 53.695], ['Megrez', 183.857, 57.033], ['Alioth', 193.507, 55.96], ['Mizar', 200.981, 54.925], ['Alkaid', 206.885, 49.313]],
+  Sydkorset: [['Acrux', 186.65, -63.099], ['Mimosa', 191.93, -59.689], ['Gacrux', 187.791, -57.113], ['Imai', 183.786, -58.749]],
+};
+const liste = [];
+for (let i = 0; i < 1260 * 4; i += 4) liste.push({ r: himmelRetning(STJERNER[i] / 100, STJERNER[i + 1] / 100), m: STJERNER[i + 2] / 100 });
+for (const [navn, stjerner] of Object.entries(BILLEDER)) {
+  const fejler = stjerner.filter(([, ra, dec]) => !liste.some((s) => s.m < 3.5 && grader(s.r, himmelRetning(ra, dec)) < 0.1));
+  tjek(`${navn}: alle ${stjerner.length} stjerner står rigtigt`, !fejler.length, fejler.join(' '));
+}
+tjek('Sirius er den klareste', grader(liste[0].r, himmelRetning(101.287, -16.716)) < 0.1 && liste.every((s) => s.m >= liste[0].m));
 // Fra Mars ved forårsjævndøgn: Solen i syd kl. 12, så ved midnat står Orion højt (inden for 40° fra syd)
 for (const [id, dek] of [['mars', 1], ['jupiter', 0], ['saturn', -8.8], ['saturn', 26.7]]) {
   const [x, y, z] = himmelVed(id, dek), { ra, dec } = planet(id).pol;
