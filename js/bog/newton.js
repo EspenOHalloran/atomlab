@@ -5,20 +5,23 @@
 //
 // lavFortælling(felt, { rolig, tekster, påIgen }) giver forløbDel(data), fri(kapitel), fjern() og test som de andre bøger.
 //
-// Trinene (N2, 22. december 2026; N3 giver "Ud til Månen" og "To ure"):
+// Trinene (N2 og N3, 22. december 2026; "To ure" kommer i sin egen PR):
 //   bjerg  Stenen trækkes baglæns ad skinnen som i en slangebøsse (hele km i sekundet, 1-7) og flyver med et guldspor. Tallet
 //          ved landingen er vejen langs jorden fra bjergets fod. Færdig efter tre kast med hver sin fart: Kravet i drejebogen
 //          ("længere hver gang") kan ikke nås, hvis man kaster med 7 først
 //   rundt  Farten er låst på 8. Stenen når hele vejen rundt på RUNDT_TID, flaget på bjerget vipper, og den bliver ved
-// Laboratoriet ("Kast"): 1-11 km/s. Billedet zoomer ud, når banen er lang. Hvad der sker ved 9-11, siges først bagefter.
+//   ud     Ringen (banen) trækkes ud til Månen, og billedet zoomer ud. Står for sig i js/bog/newton-ud.js
+// Laboratoriet: kapitlerne "Kast" (standard) og "Ud til Månen" (med kontakten "Tyngde"). "Kast": 1-11 km/s. Billedet zoomer ud, når banen er lang. Hvad der sker ved 9-11, siges først bagefter.
 //
 // Det, tegningen snyder med: Stenen er tegnet alt for stor, et fald på 6-15 minutter tager 1-2 sekunder, og en omgang 5-11
 // (inde i en bane er farten rigtig, Keplers ligning). Jorden drejer ikke, og der er ingen luft. Bjerget er 0,08 jordradier
 // højt som i tallene (0,17 på stikket). Tegner kun, når noget bevæger sig, og Jorden tegnes én gang til et lærred for sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { lavKontakt } from '../kontakt.js';
 import { lyd } from '../lyd.js';
 import { JORD_R, BJERG_KM, kast, kastR, vinkelEfter, kmTekst, omgangTekst } from '../data/opdagelser/newton.js';
+import { lavUd } from './newton-ud.js';
 
 const BLÆK = '#17130e', PAPIR = '#f2e8cb';
 const GULD = '#f0ab22', GULD_KANT = '#8a5204';
@@ -85,7 +88,7 @@ function land(x, y) {
 }
 
 // Jorden med bjerget i sit eget lærred: midten er (1,15 R, 1,15 R)
-function lavStik(R, dpr, skrift) {
+function lavStik(R, dpr, skrift, bogstaver = true) {
   const c = document.createElement('canvas');
   const side = Math.ceil(2.3 * R * dpr);
   c.width = c.height = Math.max(1, side);
@@ -135,6 +138,7 @@ function lavStik(R, dpr, skrift) {
   g.lineWidth = klem(R / 120, 1, 1.7);
   g.lineJoin = 'round';
   g.stroke();
+  if (!bogstaver) return c;
   // Bogstaverne med en lys kant, så de kan læses oven på stregerne
   const str = klem(R * 0.11, 12, 20);
   g.font = `${Math.round(str)}px ${skrift}`;
@@ -219,6 +223,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   }
   // Det billede, der glides hen til: En lang bane (kun i laboratoriet) kræver, at der zoomes ud
   function målVis() {
+    if (s.trin === 'ud') return ud.vis();
     const n = normalVis(), k = s.fly?.k;
     if (!k || finger || s.auto) return n;
     if (k.slags === 'væk') return { x: W * 0.42, y: H * 0.3, R: n.R / VÆK_ZOOM };
@@ -312,6 +317,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   const sigResultat = (t) => { if (s.lab && linje) linje.textContent = t; };
 
   function glid(dt) {
+    if (s.trin === 'ud') { const b = ud.glid(dt); s.vis = ud.vis(); return b; }
     let bevæger = false;
     if (s.auto) {
       const t = klem((ur - s.auto.fra) / TRÆK_TID, 0, 1);
@@ -531,6 +537,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const mere = glid(dt);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
+    if (s.trin === 'ud') {
+      ud.tegn();
+      if (mere) ramme1 = requestAnimationFrame(billede);
+      else sidst = 0;
+      return;
+    }
     const { x, y, R } = s.vis, nR = normalVis().R;
     const bund = y + R > H - 6; // trin 1: Jorden går ud over kanten og toner ud
     if (!stik || Math.abs(stikR - nR) > 0.5) { stikR = nR; stik = lavStik(nR, dpr, skrift); }
@@ -596,11 +608,28 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     else sidst = 0;
   }
 
+  // "Ud til Månen" (N3) tegner og flytter sig selv med de samme klodser
+  const ud = lavUd({
+    felt, g, rolig, tegnIgen, rørt,
+    tekster: () => tekster.kapitler?.find((k) => k.id === 'ud') ?? {},
+    mål: () => ({ W, H, dpr, ur, skrift }),
+    klods: { lavStik, streger, tekst, sten, skær, pk, F: { BLÆK, PAPIR, GULD, GULD_KANT, BLÅ, BLÅ_KANT } },
+    vink: (id) => vink(fl?.vink[id]),
+    sig: (t) => sigResultat(t ?? ''),
+  });
+
   // ---------- Fingeren ----------
   const lokal = (h) => { const r = lærred.getBoundingClientRect(); return [h.clientX - r.left, h.clientY - r.top]; };
   const ned = (h) => {
     if (!h.isPrimary || !klar() || !s.vis) return;
     const [x, y] = lokal(h), [tx, ty] = top();
+    if (s.trin === 'ud') {
+      if (!ud.ned(h, x, y)) return;
+      rørt();
+      lærred.setPointerCapture?.(h.pointerId);
+      tegnIgen();
+      return;
+    }
     if (Math.hypot(x - (tx - s.træk), y - ty) > FANG) return;
     finger = { id: h.pointerId, x, y, træk: s.træk, flyttet: false };
     rørt();
@@ -608,6 +637,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tegnIgen();
   };
   const flyt = (h) => {
+    if (ud.finger()?.id === h.pointerId) { ud.flyt(...lokal(h)); tegnIgen(); return; }
     if (!finger || h.pointerId !== finger.id) return;
     const [x, y] = lokal(h), dx = finger.x - x, dy = finger.y - y;
     if (Math.hypot(dx, dy) > 6) finger.flyttet = true;
@@ -616,6 +646,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tegnIgen();
   };
   const op = (h) => {
+    if (ud.finger()?.id === h.pointerId) { ud.op(); tegnIgen(); return; }
     if (!finger || h.pointerId !== finger.id) return;
     const { flyttet } = finger;
     finger = null;
@@ -624,7 +655,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     else { s.træk = 0; vink(fl?.vink.kort); }
     tegnIgen();
   };
-  const afbryd = () => { if (finger) { finger = null; s.træk = 0; tegnIgen(); } };
+  const afbryd = () => { if (ud.finger()) ud.afbryd(); if (finger) { finger = null; s.træk = 0; tegnIgen(); } };
   lærred.addEventListener('pointerdown', ned);
   lærred.addEventListener('pointermove', flyt);
   lærred.addEventListener('pointerup', op);
@@ -635,6 +666,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     rydTimere();
     finger = null;
     linje = kastKnap = null;
+    ud.slut();
     felt.dataset.nwTrin = trin;
     under.replaceChildren();
     Object.assign(s, { trin, lab: null, maks, låst, træk: 0, auto: null, rørt: false, fly: null, landet: [], sidste: null, rundet: 0, borte: false, kø: [], støv: null, glimtFra: -9 });
@@ -646,6 +678,10 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     bjerg: () => sætTrin('bjerg', { maks: 7 }),
     // De gamle spor ved 5, 6 og 7 står svagt, så man ser, hvor meget længere 8 når
     rundt: () => sætTrin('rundt', { maks: 8, låst: 8, spor: [5, 6, 7] }),
+    ud(lab = false) {
+      sætTrin('ud', { maks: 8 });
+      ud.start(s.vis, lab);
+    },
   };
   const sætKapitel = (t) => { if (kapitel) kapitel.textContent = t ?? titel; };
 
@@ -671,6 +707,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
         mærke: 'Hele vejen rundt',
         visMig: () => { if (klar()) kastSelv(8); },
       },
+      ud: { start: () => start.ud(), færdig: () => ud.nået(), mærke: '27 døgn', visMig: () => ud.visMig() },
     };
     for (const t of data.trin) {
       const d = trin[t.id];
@@ -681,40 +718,53 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     return { trin };
   }
 
-  // Laboratoriet: kast med 1-11 km i sekundet, med ringen eller med knapperne
+  // Laboratoriet: kapitlerne som valg (stilguiden B7). Et tryk på det valgte starter det forfra.
   function skrivKnap() {
     if (kastKnap) kastKnap.textContent = `${tekster.knapper?.kast ?? 'Kast'} med ${fartTekst(s.fart)}`;
   }
-  function fri() {
+  function fri(kap = 'kast') {
+    const data = tekster.kapitler?.find((k) => k.id === kap) ?? {};
     sætKapitel(titel);
-    sætTrin('kast', { maks: 11 });
-    s.lab = 'kast';
+    if (kap === 'ud') start.ud(true);
+    else { kap = 'kast'; sætTrin('kast', { maks: 11 }); }
+    s.lab = kap;
     s.fart = 5;
+    const valg = document.createElement('div');
+    valg.className = 'hs-kapitler';
+    valg.setAttribute('role', 'group');
+    valg.setAttribute('aria-label', 'Prøv et kapitel');
     const r = document.createElement('div');
     r.className = 'ts-knapper';
-    const knap = (t, navn, f) => {
+    const knap = (i, t, f, navn) => {
       const b = document.createElement('button');
       b.className = 'hs-kapitel';
       b.textContent = t;
       if (navn) b.setAttribute('aria-label', navn);
       b.addEventListener('click', f);
-      r.append(b);
+      i.append(b);
       return b;
     };
-    const skift = (d) => () => { if (s.auto) return; s.rørt = true; s.fart = klem(s.fart + d, 1, s.maks); if (klar()) s.træk = s.fart * hak(); skrivKnap(); tegnIgen(); };
-    knap('−', tekster.knapper?.ned, skift(-1));
-    kastKnap = knap('', null, () => { if (s.auto) return; s.rørt = true; if (s.træk > 3) afsted(s.fart); else kastSelv(s.fart); });
-    kastKnap.classList.add('nw-kast'); // fast bredde, så den ikke skifter ved 10 og 11 (stilguiden A10)
-    knap('+', tekster.knapper?.op, skift(1));
+    for (const k of tekster.kapitler ?? []) knap(valg, k.tekst, () => fri(k.id)).setAttribute('aria-pressed', String(k.id === kap));
+    if (kap === 'kast') { // 1-11 km i sekundet, med ringen eller med knapperne
+      const skift = (d) => () => { if (s.auto) return; s.rørt = true; s.fart = klem(s.fart + d, 1, s.maks); if (klar()) s.træk = s.fart * hak(); skrivKnap(); tegnIgen(); };
+      knap(r, '−', skift(-1), tekster.knapper?.ned);
+      kastKnap = knap(r, '', () => { if (s.auto) return; s.rørt = true; if (s.træk > 3) afsted(s.fart); else kastSelv(s.fart); });
+      kastKnap.classList.add('nw-kast'); // fast bredde, så den ikke skifter ved 10 og 11 (stilguiden A10)
+      knap(r, '+', skift(1), tekster.knapper?.op);
+    } else {
+      const k = lavKontakt(knap(r, data.kontakt, () => { k.sæt(!k.til); lyd.klik(); ud.tyngde(k.til); }));
+      k.knap.classList.add('nw-tyngde');
+      k.sæt(true);
+    }
     linje = document.createElement('p');
     linje.className = 'hs-linje';
     linje.setAttribute('aria-live', 'polite');
-    linje.textContent = tekster.kapitler?.find((k) => k.id === 'kast')?.linje ?? '';
+    linje.textContent = data.linje ?? '';
     const igen = document.createElement('button');
     igen.className = 'knap hs-igen';
     igen.textContent = `${tekster.igen ?? 'Fortæl det igen'} ›`;
     igen.addEventListener('click', () => påIgen?.());
-    under.append(r, linje, igen);
+    under.append(valg, r, linje, igen);
     skrivKnap();
     linje.style.minHeight = `${linje.offsetHeight}px`; // et kort svar må ikke få tegningen til at skifte højde
     tegnIgen();
@@ -742,15 +792,16 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
         const v = s.fly ? vinkelEfter(s.fly.k, baneTid(s.fly)) : null;
         return {
           trin: s.trin, lab: s.lab, fart: s.fart, træk: s.træk, hak: hak(), maks: s.maks, klar: klar(), ring: { x: x - s.træk, y },
-          flyver: Boolean(s.fly), vinkel: v, sten: v == null ? null : banePunkt(s.fly.k, v), landet: [...s.landet], rundet: s.rundet, borte: s.borte,
+          flyver: Boolean(s.fly), vinkel: v, sten: v == null ? null : banePunkt(s.fly.k, v), landet: [...s.landet], ud: s.trin === 'ud' ? ud.tilstand() : null, rundet: s.rundet, borte: s.borte,
           spor: s.spor.map((sp) => sp.k.fart), tal: s.spor.filter((sp) => sp.tal).map((sp) => kmTekst(sp.k.km)), sidste: s.sidste?.slags ?? null, R: s.vis?.R, fuldR: normalVis().R,
         };
       },
       lærred: () => { const r = lærred.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; },
       kast: (fart) => kastSelv(fart),
       // Stenen når frem med det samme (den lander, er kommet en omgang rundt eller er væk)
-      spol: () => { if (s.auto) afsted(s.auto.fart); færdigFlyv(); tegnIgen(); },
-      lab: () => fri(),
+      spol: () => { if (s.trin === 'ud') { ud.spol(); return; } if (s.auto) afsted(s.auto.fart); færdigFlyv(); tegnIgen(); },
+      træk: (r) => ud.træk(r), // "Ud til Månen": ringen trækkes til r jordradier
+      lab: (kap) => fri(kap),
     },
   };
 }
