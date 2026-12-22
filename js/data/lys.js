@@ -92,7 +92,7 @@ export const PANEL = {
   neon: { titel: 'Neon', tekst: 'Neon lyser rødorange og har givet neonskilte deres navn. Stregkoden har mange streger, og de fleste er orange og røde. Tilsammen giver de skiltets farve.', tal: ['Stregkode', '12 streger, og der er flere'] },
   strontium: { titel: 'Strontium', tekst: 'Strontium gør flammen rød, og det giver også den røde farve i fyrværkeri. De brede bånd kommer fra små molekyler med strontium i. Den smalle, blå streg kommer fra strontiums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
   barium: { titel: 'Barium', tekst: 'Barium gør flammen grøn, og det giver også den grønne farve i fyrværkeri. De brede bånd kommer fra små molekyler med barium i. Den smalle streg ved siden af kommer fra bariums egne atomer.', tal: ['Stregkode', 'brede bånd og 1 streg'] },
-  solen: { titel: 'Solens lys', tekst: 'Et spejl sender sollys ind gennem sprækken, og i regnbuen mangler der nogle smalle streger. Hver mørk streg er en farve, som et grundstof yderst i Solen har opsuget. Slå "Sammenlign" til, og find to af grundstofferne.', tal: ['Stregkode', '5 af mange tusinde mørke streger'] },
+  solen: { titel: 'Solens lys', tekst: 'Et spejl sender sollys ind gennem sprækken, og i regnbuen mangler der nogle smalle streger. Hver mørk streg er en farve, som et grundstof yderst i Solen har opsuget. Med "Sammenlign" kan man finde to af grundstofferne.', tal: ['Stregkode', '5 af mange tusinde mørke streger'] },
   'mørk-natrium': { titel: 'Lampen bag flammen', tekst: 'Lampens lys går gennem den gule flamme. Natrium opsuger netop sin egen gule farve, så der kommer en mørk streg i regnbuen. Den står samme sted som natriums gule streg.', tal: ['Stregkode', '1 mørk streg'] },
   'mørk-lithium': { titel: 'Lampen bag flammen', tekst: 'Lampens lys går gennem den røde flamme. Lithium opsuger netop sin egen røde farve, så der kommer en mørk streg i det røde. Den står samme sted som lithiums stærke, røde streg.', tal: ['Stregkode', '1 mørk streg'] },
   'mørk-kalium': { titel: 'Lampen bag flammen', tekst: 'Kalium opsuger også sine egne farver, men de ligger helt ude ved kanten af det, øjet kan se. Derfor er de mørke streger næsten umulige at få øje på.', tal: ['Stregkode', '2 næsten usynlige'] },
@@ -168,7 +168,7 @@ export const UDFORDRINGER = [
       { tekst: 'Rubidium', under: 'rubidium', rigtig: true },
     ],
     bevis: 'rubidium', mærk: [], raket: 'lilla',
-    titel: 'Rubidium', tekst: 'Sådan blev rubidium opdaget i 1861: Bunsen og Kirchhoff så streger, som ingen kendte. De gav det navn efter de røde streger. "Rubidus" er latin og betyder dybrød.',
+    titel: 'Rubidium', tekst: 'Sådan blev rubidium opdaget i 1861: Bunsen og Kirchhoff så streger, som ingen kendte. Navnet kommer fra det latinske ord for dybrød, efter de røde streger.',
   },
   {
     id: 'sollys', navn: 'Natrium i sollyset', lys: 'solen', kilde: 'solen', navne: ['solen', ...SALTE],
