@@ -30,9 +30,11 @@ export const TITAN_UDE_GLSL = /* glsl */ `
     float p = lu * K, Rk = R * K;             // (km)
     float ht = p - Rk;
     // Hvor meget af disen langs strålen der ligger foran kameraet (1 set langt væk, ca. 0,5 inde ved tangentpunktet)
-    float foran = 0.5 + 0.5 * tanh(1.2 * tc * K / sqrt(2.0 * max(p, Rk) * DU_H));
+    // (clamp: langt væk er tallet over 1.000, og så giver tanh NaN på nogle grafikkort, som gløden breder ud til et sort billede)
+    float foran = 0.5 + 0.5 * tanh(clamp(1.2 * tc * K / sqrt(2.0 * max(p, Rk) * DU_H), -10.0, 10.0));
     // Hovedisen: optisk dybde langs strålen (3 ved toppen, tyndere opad) og en smal stribe med mindre dis
-    float hul = 1.0 - 0.8 * exp(-pow((ht - DU_HUL) / 30.0, 2.0));
+    float x = (ht - DU_HUL) / 30.0;           // (x * x og ikke pow: pow af et negativt tal er ikke defineret)
+    float hul = 1.0 - 0.8 * exp(-x * x);
     float tau = 3.0 * exp((DU_TOP - max(ht, -150.0)) / DU_H) * hul;
     // "Under disen" (infrarødt): igennem disen ned til jorden er den kun lidt dækkende
     float ej = sqrt(max(1.0 - (p * p) / (Rk * Rk), 0.0));

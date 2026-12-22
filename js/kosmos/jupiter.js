@@ -25,6 +25,7 @@ import { LAV_KVALITET, TEST_HURTIG, passerTil } from '../scene3d.js';
 import { glød, skilt } from './faelles.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { lavRejse } from '../solsystem/rejse.js';
+import { lavAnkomst } from '../solsystem/ankomst.js';
 import { lavIsmåne } from '../solsystem/maane.js';
 import { lavRinge, ringTekstur } from '../solsystem/ringe.js';
 import { lavNordlys } from '../solsystem/nordlys.js';
@@ -296,8 +297,9 @@ export default {
     system.add(jupiterG);
     gruppe.add(system);
     let hentet = false;
+    let svar = false; // kortet er hentet, eller det kunne ikke hentes
     let aktiv = true;
-    hent(`jupiter-${STØRRELSE}.jpg`, (t) => { planet.sætKort(t); hentet = true; queueMicrotask(hentMåner); }, { anisotropi: LAV_KVALITET ? 2 : 4, fejl: () => queueMicrotask(hentMåner) });
+    hent(`jupiter-${STØRRELSE}.jpg`, (t) => { planet.sætKort(t); hentet = svar = true; queueMicrotask(hentMåner); }, { anisotropi: LAV_KVALITET ? 2 : 4, fejl: () => { svar = true; queueMicrotask(hentMåner); } });
 
     // ---------- Månerne: en bane, kloden og et navn i Jupiters ækvatorplan ----------
     // Solens retning i ækvatorplanet (vinklen i banen, hvor en måne står mellem Solen og Jupiter)
@@ -446,6 +448,12 @@ export default {
     // Hele Jupiter, så kloden passer mellem panelerne
     const START = new THREE.Vector3(0.2, 0.1, 1).normalize(); // lidt fra oven og fra den side, Solen lyser på
     const helJupiter = (retning) => rejse.flyv({ fokus: () => nul, afstand: passer(R * 1.08), retning, min: R * 1.15, max: 450 });
+    // Første gang kommer kameraet ind over natsiden, og båndene dukker op ved grænsen mellem dag og nat
+    const ankomst = lavAnkomst({
+      id: 'jupiter', rejse, verden, gruppe, radius: R, sol: () => sol, min: R * 1.15, max: 450,
+      slut: () => ({ retning: START, afstand: passer(R * 1.08) }), klar: () => svar,
+      skær: { sprite: solGlød, størrelse: 0.4 }, bort: 0.58, // (tæt på, mens lyset stryger hen over båndene)
+    });
     const kamPos = new THREE.Vector3();
     // Retningen fra Jupiters midte mod kameraet i systemets retninger (så kameraet flyver tilbage fra den side, hvor det
     // er), men lidt over ækvator som ved start
@@ -537,6 +545,7 @@ export default {
     }
     // Et kort besøg (som ved Saturn): kameraet flyver hen til månen, og Solen lyser skråt fra siden
     function besøg(m) {
+      ankomst.stop();
       visning = m.id;
       drejTur = null;
       udAfSkygge(m);
@@ -555,6 +564,7 @@ export default {
     }
     function gåTil(id) {
       if (id === visning) return;
+      ankomst.stop();
       flyby.afslut();
       if (id === 'plet') tilPlet();
       else if (id === 'sydpol' || id === 'nordpol') tilPol(id);
@@ -569,6 +579,7 @@ export default {
     // Båndene: hele Jupiter med Solen næsten bag kameraet (ca. 20° fra), så hele skiven er lys
     const BÅND = sol.clone().lerp(START, 0.4).setY(0.12).normalize();
     function flyvTilStop(stop, nr) {
+      ankomst.stop();
       if (stop.id === 'maaner') flyvTilMåner();
       else if (stop.id === 'plet') flyvTilPlet();
       else if (stop.id === 'sydpol') flyvTilPol('sydpol');
@@ -609,7 +620,7 @@ export default {
     const trykH = new THREE.Vector3();
     const trykH2 = new THREE.Vector3();
     let ned = null;
-    const vedNed = (h) => { ned = { x: h.clientX, y: h.clientY }; };
+    const vedNed = (h) => { ned = ankomst.brugte(h) ? null : { x: h.clientX, y: h.clientY }; };
     const vedOp = (h) => {
       if (!ned || rejse.flyver || flyby.kører || Math.hypot(h.clientX - ned.x, h.clientY - ned.y) > 8) return;
       const r = lærred.getBoundingClientRect();
@@ -641,7 +652,7 @@ export default {
         første = false;
         // Er et sted valgt før første billede (et link som "solsystem:jupiter:maaner" fra Rømers bog), står kameraet der
         // med det samme. Før blev det sendt tilbage til hele Jupiter (fundet i R3, 28. november 2026)
-        if (visning === 'jupiter') helJupiter(START);
+        if (visning === 'jupiter' && !ankomst.venter) helJupiter(START);
         rejse.hop();
       }
       // Jupiter drejer hen til formiddag ved pletten, mens kameraet flyver (også under pause)
@@ -650,7 +661,7 @@ export default {
         if (!rejse.flyver) drejTur = null;
       }
       planet.mesh.rotation.y = døgn;
-      rejse.opdater(dt);
+      rejse.opdater(ankomst.opdater(dt));
       // I modlys står Solen næsten lige bag Jupiter, set fra kameraet
       if (modlys) {
         planet.mesh.getWorldPosition(midt);
@@ -759,6 +770,7 @@ export default {
           m.etiket.material.dispose();
         }
         verden.opdateringer.delete(hvertBillede);
+        ankomst.stop();
         rejse.stop();
         if (drejFør) orbit.autoRotate = true;
         vindTekstur.dispose();
@@ -775,6 +787,7 @@ export default {
         drejning: () => planet.mesh.rotation.y,
         form: () => ({ flad: planet.mesh.scale.y, radius: R, hældning: jupiterG.rotation.z, segmenter: SEGMENTER }),
         hentet: () => hentet,
+        ankomst: () => ankomst,
         billeder: () => hentedeBilleder(['jupiter', 'io', 'europa', 'ganymedes', 'callisto']),
         // Hvor et punkt på Jupiters ækvator ved østlig længde `længde` står i verden (x, z), set fra nord
         punkt(længde) {

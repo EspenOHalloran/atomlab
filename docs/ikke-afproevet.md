@@ -145,6 +145,12 @@
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
   - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
+- **31. Ankomsten til Mars, Jupiter og Saturn (Tab A11 begge veje, telefonen og pc'en, ca. 5 min, gerne med jeres søn):** *Første gang I åbner en af de tre kloder, kommer kameraet ind over natsiden, og Solen står op bag kanten.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem
+  - *Gør:* Tryk på Saturn, og rør ikke skærmen i 5 s. Gør det samme med Mars og Jupiter. Genindlæs siden for at se det igen, og tryk så midt i ankomsten. Drej til sidst Saturn en hel omgang.
+  - *Se efter:* Ser kanten af Mars jævn ud uden prikker, der blinker? Hakker det, når ringene kommer forbi? Er Saturns ringe tydelige bagfra? Bliver billedet på noget tidspunkt helt sort, når I drejer (det var en gammel fejl med Titan, som nu er rettet)?
+  - *Spørg bagefter:* Hvor var Solen, da vi kom frem? Er 5 sekunder for lang tid?
+  - *Godt nok:* Det føles som en film og ikke som ventetid, et tryk springer over, og der er mindst ca. 45 billeder/s.
 - **30. Newtons tur "Stenen og Månen", trin 1-2 (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Man kaster en sten fra et meget højt bjerg i en tegning fra 1728. De to sidste trin kommer senere.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd".
   - *Gør:* Lad ham selv kaste. Når turen er slut, så lad ham lege i laboratoriet uden at sige noget.
