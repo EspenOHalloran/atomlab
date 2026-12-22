@@ -1,5 +1,5 @@
 // Vesta i Asteroidebæltet (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden, stederne og vejen ud.
-import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, toBilleder } from './hjaelp.mjs';
 import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
 import { SIDE as MARS } from '../js/data/sider/mars.js';
 import { SIDE as JUPITER } from '../js/data/sider/jupiter.js';
@@ -54,6 +54,7 @@ for (const [id, maksSol] of [['toppen', 16], ['snemanden', 28], ['rheasilvia', 2
 // Slagskyggerne og de skarpe net (klippeskygge.js)
 const netSne = await f((t) => t.klode.skygger().net.join()).catch(() => ''); // (ved Rheasilvia)
 await f((t) => { t.gå('toppen'); t.dyk.hop(); });
+await toBilleder(side); // (skiltene kommer i billedet efter hoppet)
 await side.waitForTimeout(300);
 const vedTop = await side.evaluate(() => [...document.querySelectorAll('#solsystem .ob-navn')].filter((e) => !e.hidden).map((e) => e.textContent.trim()));
 tjek('ved Toppen står bjergets skilt og panelets tekst, og Jupiter bag jorden har intet navn', vedTop.includes(TEKST.stedSkilte.toppen) && !vedTop.includes('Jupiter') && (await panel()).includes(SIDER.toppen.kort), vedTop.join());

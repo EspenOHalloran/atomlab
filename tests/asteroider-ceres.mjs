@@ -1,5 +1,5 @@
 // Ceres i Asteroidebæltet (A3c, js/asteroider/klode.js): flyvningen fra Vesta, pletterne, stederne og vejen ud.
-import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, toBilleder } from './hjaelp.mjs';
 import { KLODER, STEDER } from '../js/data/asteroider/kloder.js';
 import { SIDE, SIDER, TEKST } from '../js/data/sider/asteroider.js';
 
@@ -54,6 +54,7 @@ for (const [id, maksSol] of [['occator', 26], ['ahuna', 20]]) {
   let lavest = Infinity;
   for (let x = 0; x <= 4.2; x += 0.4) { await f((t, s, a) => t.dyk.sætTid(a), x); lavest = Math.min(lavest, await f((t) => t.klode.højde())); }
   await f((t) => { t.dyk.frys(false); t.dyk.hop(); });
+  await toBilleder(side); // (skiltet kommer i billedet efter hoppet)
   await side.waitForTimeout(300);
   const r = await f((t, s, a) => ({ sted: t.sted(), høj: t.klode.højde(), sol: t.klode.sol(a), net: t.klode.skygger().net.join(), pletter: t.klode.tilstand().pletter }), id);
   if (id === 'occator') tjek('saltet har et skilt, men ingen ring oven i sig', await side.evaluate((x) => { const e = [...document.querySelectorAll('#solsystem .ob-navn')].find((y) => !y.hidden && y.textContent.trim() === x); return Boolean(e) && getComputedStyle(e.querySelector('.ob-ring')).display === 'none'; }, TEKST.stedSkilte.cerealia));

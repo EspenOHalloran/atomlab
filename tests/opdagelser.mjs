@@ -2184,7 +2184,9 @@ for (const [navn, opsætning] of [
       const stor = storEl.getBoundingClientRect();
       const storPasser = storEl.scrollWidth <= storEl.clientWidth + 1; // ligningen går ikke ud over sin kasse (tyngden er den bredeste)
       const knapper = [...document.querySelectorAll('#opdBog :is(.lg-valg, .bs-sted-knap, .lg-led-næste)')].map((e) => e.getBoundingClientRect());
-      return { side: inde(side) && side.width >= 120, stor: inde(stor) && stor.width >= 150 && storPasser, knapper: knapper.length === 5 && knapper.every((k) => inde(k) && k.height >= 40), bred: document.documentElement.scrollWidth > innerWidth + 1, mål: [side.width, stor.width].map(Math.round) };
+      return { side: inde(side) && side.width >= 120, stor: inde(stor) && stor.width >= 150 && storPasser, knapper: knapper.length === 5 && knapper.every((k) => inde(k) && k.height >= 40), bred: document.documentElement.scrollWidth > innerWidth + 1, mål: [side.width, stor.width].map(Math.round),
+        // (til fejlfinding, når den er rød på GitHub: knappernes mål, ligningens overskud og de skrifttyper, siden har hentet)
+        knapMål: knapper.map((k) => [k.left, k.right, k.height].map(Math.round).join()), over: storEl.scrollWidth - storEl.clientWidth, skrifter: [...document.fonts].map((x) => `${x.family} ${x.style} ${x.status}`) };
     });
     tjek(`${navn}: Einsteins ligning om ${opslag} (${visning}) har siden og ligningen inden for skærmen, kontakten og knapperne er mindst 40 px, og intet går ud til siden`, lg.side && lg.stor && lg.knapper && !lg.bred, JSON.stringify(lg));
   }

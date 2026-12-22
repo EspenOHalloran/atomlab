@@ -289,7 +289,8 @@ await page.waitForTimeout(600);
 const underSkud = await tone();
 await page.mouse.up();
 await page.waitForFunction(() => !atomlabTest.paneler.øvelse('kvante'), null, { timeout: 10000 }).catch(() => {});
-await page.waitForTimeout(400);
+// (til toningen på 0,3 s er slut. En fast ventetid på 0,4 s var for kort på GitHub: 0,97)
+await page.waitForFunction(() => getComputedStyle(document.querySelector('#kvante > .højre-panel')).opacity === '1', null, { timeout: 10000, polling: 50 }).catch(() => {});
 const landet = await tone();
 // Et lille salvo fra tastaturet, og et tryk i højre panel (på overskriften): Det står helt frem igen, mens der stadig skydes
 await page.focus('#kvSkyd');

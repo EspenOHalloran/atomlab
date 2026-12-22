@@ -1,7 +1,7 @@
 // Prototypen til Solsystemet: Saturns ringe (grænser, mellemrum og tæthed), og at Saturn og månerne kan vises i Solsystemet
 // uden fejl, med flybyen hele vejen rundt.
 // Himlen er svagere end i Kosmos ved Saturn og i de andre fænomener i vores solsystem.
-import { chromium, ADRESSE, ARGS, billedmappe, åbnTekst } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, billedmappe, åbnTekst, toBilleder } from './hjaelp.mjs';
 import { readdirSync } from 'node:fs';
 import { ringVed, ringProfil, RINGE, MELLEMRUM } from '../js/data/ringe.js';
 const UD = billedmappe('saturn');
@@ -80,6 +80,8 @@ const side = async (adresse) => {
   tjek('lige efter åbning: "Start flyby" er grå med "henter kort"', vedÅbning?.grå && /henter kort/.test(vedÅbning.tekst), JSON.stringify(vedÅbning));
   const måneKort = ['mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan'].map((m) => `${m}-2k.jpg`);
   const klar = await s.waitForFunction(() => [...document.querySelectorAll('#solsystemBjælke button')].some((b) => b.textContent.trim() === '▶ Start flyby' && !b.disabled), null, { timeout: 30000, polling: 200 }).then(() => true, () => false);
+  // (programmet venter højst 8 s på kortene, FORHÅND_TID i js/kosmos/saturn.js. Med få billeder i sekundet kan de sidste komme lidt efter)
+  await s.waitForFunction((alle) => { const b = atomlabTest.solsystem.fænomen().billeder(); return alle.every((n) => n in b); }, måneKort, { timeout: 30000, polling: 200 }).catch(() => {});
   const hentetFør = await s.evaluate(() => atomlabTest.solsystem.fænomen().billeder());
   tjek('"Start flyby" bliver aktiv, når alle seks månekort er hentet på forhånd', klar && måneKort.every((n) => n in hentetFør), JSON.stringify(hentetFør));
   const knapper = async () => s.evaluate(() => atomlabTest.solsystem.knapper());
@@ -101,7 +103,7 @@ const side = async (adresse) => {
   const efter = await s.evaluate(() => atomlabTest.solsystem.kamera());
   tjek('piletasterne drejer kameraet', Math.hypot(efter[0] - før[0], efter[2] - før[2]) > 0.5, JSON.stringify([før, efter]));
   // Månerne: de seks store, og et tryk på en måne
-  const hop = async () => { await s.evaluate(() => atomlabTest.solsystem.fænomen().hop()); await s.waitForTimeout(300); };
+  const hop = async () => { await s.evaluate(() => atomlabTest.solsystem.fænomen().hop()); await toBilleder(s); await s.waitForTimeout(300); };
   await s.click('#solsystemTræ button[data-sted="maaner"]');
   await hop();
   tjek('Månerne: teksten om de seks store og tallet "Kendte måner"', /seks af Saturns største/.test(await s.textContent('#solsystemTekst')) && (await s.evaluate(() => atomlabTest.solsystem.side().tal[0])) === 'Kendte måner');
