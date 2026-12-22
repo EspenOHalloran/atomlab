@@ -111,7 +111,7 @@ tjek('"Hydrogen: knaldgassen ›" i luppen åbner den, og linket om Jordens vand
 // "Din fremgang": Molekyler har 11 opgaver, Ild knaldgassens 2
 await page.evaluate(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 await page.waitForTimeout(400);
 const linjer = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.fremgang-linje')].map((l) => [l.dataset.del, l.querySelector('.fremgang-tal').textContent])));
 tjek('"Din fremgang": Molekyler har 11 opgaver, og Ild har knaldgassens 2 (begge klaret)', /af 11 opgaver/.test(linjer.molekyler ?? '') && /✓ 2 af 2 opgaver/.test(linjer.ild ?? ''), JSON.stringify(linjer));

@@ -301,7 +301,7 @@ tjek(`ammoniak: N δ−, H δ+, polær (${qN.join(', ')})`, qN[0] < 0 && qN.slic
 const tællerM = await page.textContent('#bygOpgaveTæller');
 await page.evaluate(() => { location.hash = '#menu'; });
 await page.waitForTimeout(800);
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 const kortM = await page.textContent('#fremgangListe [data-del="molekyler"] .fremgang-tal');
 const løstM = Number(tællerM.split('/')[0]);
 tjek(`"Din fremgang" i menuen tæller "Del elektroner" med i Molekyler (${kortM.trim()} / ${tællerM})`, løstM >= 5 && kortM.includes(`${løstM} af 11 opgaver`));

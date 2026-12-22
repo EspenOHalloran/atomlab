@@ -229,7 +229,7 @@ await page.waitForTimeout(500);
 const anden = (await L()).kører;
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 const flueben = await T(() => document.querySelector('.fremgang-forløb[data-forloeb="opskriften"]')?.classList.contains('færdig') ?? null);
 // Et tryk i "Din fremgang" starter det igen i Liv
 await page.click('.fremgang-forløb[data-forloeb="opskriften"] button');

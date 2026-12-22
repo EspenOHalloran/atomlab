@@ -155,7 +155,7 @@ await page.waitForFunction(() => location.hash === '#ild' && window.atomlabTest?
 const vej = { kører: (await F()).kører, knald: await T(() => Boolean(atomlabTest.ild?.knaldgas?.aktiv())), panel: await synlig('#knaldPanel') };
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
-await page.click('.menu-fremgang-knap');
+await page.click('.alle-ture-knap');
 const flueben = await T(() => document.querySelector('.fremgang-forløb[data-forloeb="molekyler"]')?.classList.contains('færdig') ?? null);
 await page.keyboard.press('Escape');
 await T(() => { location.hash = '#molekyler'; });

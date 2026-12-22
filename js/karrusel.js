@@ -3,17 +3,17 @@
 // Verdenen forrest står i #menu[data-midt]. Dens dele er knapper inde i kortet (de gamle menukort, flyttet ind),
 // og en verden med kun én del åbner delen, når man trykker et sted på kortet.
 // Ringen drejer med en fjeder: den følger fingeren, tager farten med og falder blødt på plads.
-// Under ringen står en dok med verdenerne, så man kan hoppe direkte, og knappen "Din fremgang".
-// ✓ på delene og verdenerne og "Start her" for en ny bruger sættes også her (startKarrusel).
+// Under ringen står en dok med verdenerne, så man kan hoppe direkte, og turlinjen (js/turlinje.js): den næste tur i verdenen
+// forrest, "Overrask mig" og "Alle ture" (med "Din fremgang" bag en fane).
+// ✓ på delene og verdenerne sættes også her (startKarrusel).
 
 import { lyd } from './lyd.js';
 import { ROLIG, LAV_KVALITET, centrerVindue, passerTil } from './scene3d.js';
 import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } from './menubaggrund.js';
 import { VERDENER } from './skaerme.js';
-import { forløbTaget, nulstilFremgang } from './fremgang.js';
+import { nulstilFremgang } from './fremgang.js';
 import { lavGrafikvalg } from './grafikvalg.js';
-import { forløbI } from './data/forloeb/liste.js';
-import { åbnForløb } from './gaa.js';
+import { lavTurlinje, startTurlinje, turlinjeVerden, turlinjeLandet, ingenTureTaget, visTureDialog } from './turlinje.js';
 
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
@@ -24,6 +24,7 @@ const NØGLE = 'atomlabSidsteDel';
 const SYNLIG = 1.6; // kort længere end dette (i kort) fra forreste plads er skjult (de to bagerste står bag atomet)
 const FJEDER = 120; // fjederens stivhed, og dæmpningen giver et ganske lille sving
 const DÆMPNING = 2 * Math.sqrt(FJEDER) * 0.9;
+const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ringen (ca. 1,2 s for en hel omgang)
 const ELEKTRONER = [0, 2.3, 4.1]; // startvinkler for lysprikkerne på banen
 const HALE = 9; // prikker i halen bag hver lysprik
 
@@ -42,6 +43,7 @@ let geo = null; // banens mål: { cx, cy, rx, ry, b } (i px inde i rammen)
 let pos = 0; // ringens drejning (i kort), mål og fart
 let mål = 0;
 let fart = 0;
+let snur = null; // målet, mens "Overrask mig" snurrer ringen
 let træk = null; // et træk med finger eller mus i gang
 let undertrykKlik = false;
 let løkke = 0;
@@ -165,11 +167,7 @@ export function lavKarrusel({ fremgang, radius }) {
     række.append(knap);
     return knap;
   });
-  const fremgangKnap = document.createElement('button');
-  fremgangKnap.className = 'menu-fremgang-knap';
-  fremgangKnap.textContent = '★ Din fremgang';
-  fremgangKnap.addEventListener('click', visDinFremgang);
-  under.append(dok, fremgangKnap);
+  under.append(dok, lavTurlinje({ snurTil, ikon: (i) => lilleIkon(kort[i]), visFremgang: tegnDinFremgang }));
   ramme.after(under);
 
   lavTræk();
@@ -216,7 +214,7 @@ export function lavKarrusel({ fremgang, radius }) {
   // Ny størrelse (fx tabletten drejes): banen og atomets plads regnes forfra
   new ResizeObserver(() => { if (!menu.classList.contains('skjult')) læg(); }).observe(ramme);
 
-  // Dialogen "Din fremgang" lukkes med Luk, et tryk udenfor eller Esc (Esc lukker alle dialoger, main.js)
+  // Dialogen med "Alle ture" og "Din fremgang" lukkes med Luk, et tryk udenfor eller Esc (Esc lukker alle dialoger, main.js)
   const dialog = document.getElementById('dinFremgang');
   dialog.addEventListener('click', (h) => {
     if (h.target === dialog || h.target.closest('[data-luk]')) dialog.classList.add('skjult');
@@ -236,7 +234,7 @@ export function lavKarrusel({ fremgang, radius }) {
   });
   document.getElementById('menuHjælpFremgang').addEventListener('click', () => {
     hjælp.classList.add('skjult');
-    visDinFremgang();
+    visTureDialog('fremgang');
   });
   lavGrafikvalg(); // kontakten for grafiktrinnene (Automatisk, Tablet, Normal, Høj)
 }
@@ -289,14 +287,16 @@ export function startKarrusel() {
   let i = VERDENER.findIndex((v) => v.dele.includes(sidst));
   if (i < 0) i = VERDENER.findIndex((v) => v.dele.includes(START));
   // ✓ (klassen "klaret") på en del, der er klaret, og på en verden, når alle dens dele er klaret.
-  // En helt ny bruger (ingen opgaver og intet grundstof) får "Start her" på Atomværkstedet.
   const data = hentFremgang();
   const klaret = (id) => Boolean(data[id]) && data[id].løst === data[id].ialt;
-  const ny = Object.values(data).every((f) => f.slags === 'set' || f.løst === 0);
+  // En helt ny bruger (ingen opgaver, intet grundstof og ingen tur) får "Start her" på turlinjen
+  const ny = ingenTureTaget() && Object.values(data).every((f) => f.slags === 'set' || f.løst === 0);
+  // Fund 10 i docs/eftersyn-ture-ux.md: Underteksten går ud, når man kommer igen, så atomet kan stå over kortet.
+  // Fortryd: slet denne linje og reglen #menu.kommer-igen i style.css
+  menu.classList.toggle('kommer-igen', !ny);
   for (const a of dele) {
     a.classList.toggle('sidst', delAf(a) === sidst);
     a.classList.toggle('klaret', klaret(delAf(a)));
-    a.classList.toggle('start-her', ny && delAf(a) === START);
   }
   VERDENER.forEach((v, j) => {
     const færdig = v.dele.every(klaret);
@@ -306,7 +306,9 @@ export function startKarrusel() {
   pos = mål = i;
   fart = 0;
   træk = null;
+  snur = null;
   midt = -1;
+  startTurlinje(VERDENER[i].id, ny);
   læg();
   tegn(0);
   cancelAnimationFrame(løkke);
@@ -322,6 +324,14 @@ export function stopKarrusel() {
 
 function gåTil(i) {
   mål = Math.round(pos) + rundt(i - Math.round(pos));
+}
+
+// "Overrask mig" (js/turlinje.js): en hel omgang og hen til verden nr. i. Med "reducer bevægelse" uden snurren.
+// turlinjeLandet kaldes, når ringen er fremme (eller når man selv drejer den et andet sted hen).
+function snurTil(i) {
+  const d = rundt(i - Math.round(pos));
+  mål = Math.round(pos) + d + (ROLIG ? 0 : d < 0 ? -N() : N());
+  snur = mål;
 }
 
 // Banens mål og atomets plads. Kortet forrest står nederst i scenen, banen går op rundt om atomet,
@@ -407,13 +417,20 @@ function trin(t) {
     fart = 0;
   } else if (!træk) {
     // Fjederen i små skridt, så den er stabil, også når et billede tager lang tid
+    const [stiv, dæmp] = snur === mål ? [SNUR, DÆMPNING / 2] : [FJEDER, DÆMPNING];
     for (let s = 0; s < 4; s++) {
-      const a = FJEDER * (mål - pos) - DÆMPNING * fart;
+      const a = stiv * (mål - pos) - dæmp * fart;
       fart += a * (dt / 4);
       pos += fart * (dt / 4);
     }
     if (Math.abs(mål - pos) < 1e-4 && Math.abs(fart) < 1e-3) { pos = mål; fart = 0; }
   }
+  // Turlinjen følger den verden, ringen er på vej til (ikke dem, der suser forbi)
+  if (snur != null && (snur !== mål || Math.abs(mål - pos) < 0.05)) {
+    snur = null;
+    turlinjeLandet();
+  }
+  turlinjeVerden(VERDENER[((Math.round(mål) % N()) + N()) % N()].id);
   tegn(dt);
 }
 
@@ -485,10 +502,11 @@ export function testAdgang() {
   return { geo: () => geo, pos: () => pos, stille: () => pos === mål && fart === 0 && !træk, baggrund: baggrundTest, verdener: () => VERDENER.map((v) => ({ id: v.id, dele: [...v.dele] })) };
 }
 
-// "Din fremgang": tallene for hver del, som man selv åbner (i stedet for gule piller på alle kort)
+// "Din fremgang": tallene for hver del, som man selv åbner (i stedet for gule piller på alle kort). Fanen ved siden af
+// "Alle ture" i dialogen #dinFremgang (js/turlinje.js), hvor turene står
 const ENHED = { opgaver: 'opgaver', opdaget: 'opdaget', set: 'besøgt', ture: 'ture taget' };
 
-function visDinFremgang() {
+function tegnDinFremgang() {
   const data = hentFremgang();
   const liste = document.getElementById('fremgangListe');
   liste.replaceChildren();
@@ -534,27 +552,7 @@ function visDinFremgang() {
       tal.textContent = `${færdig ? '✓ ' : ''}${f.løst} af ${f.ialt} ${ENHED[f.slags]}`;
       linje.append(ikon, navn, spor, tal);
       liste.append(linje);
-      // Delens forløb (js/forloeb.js) med ✓, når det er taget. Et tryk starter det.
-      for (const f of forløbI(id)) {
-        const taget = forløbTaget(f.id);
-        const fl = document.createElement('li');
-        fl.className = 'fremgang-forløb';
-        fl.classList.toggle('færdig', taget);
-        fl.dataset.forloeb = f.id;
-        const knap = document.createElement('button');
-        knap.innerHTML = '<span class="ff-mærke"></span><span class="ff-navn"></span><span class="ff-tal"></span>';
-        knap.querySelector('.ff-mærke').textContent = taget ? '✓' : '▶';
-        knap.querySelector('.ff-navn').textContent = `Tur: ${f.titel}`;
-        knap.querySelector('.ff-tal').textContent = taget ? 'taget' : 'ikke taget endnu';
-        knap.addEventListener('click', () => {
-          document.getElementById('dinFremgang').classList.add('skjult');
-          åbnForløb(f.del, f.id);
-        });
-        fl.append(knap);
-        liste.append(fl);
-      }
     }
   });
   document.getElementById('fremgangIalt').textContent = `I alt ${løste} af ${opgaver} opgaver klaret ★`;
-  document.getElementById('dinFremgang').classList.remove('skjult');
 }
