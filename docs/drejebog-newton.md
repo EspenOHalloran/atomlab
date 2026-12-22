@@ -47,7 +47,7 @@ Spørgsmålet **"Hvorfor falder Månen ikke ned?"** (bogens `spørgsmål` i `js/
 
 ## 4. Opslag 1: Forsiden
 - **Titlen** er spørgsmålet **"Hvorfor falder Månen ikke ned?"**. Under den en vignet: den lille skraverede Jord med bjerget, tre buer og Månen som en prik ude til højre (stille, ingen bevægelse, bred og lav som Galileis).
-- **Bogteksten** (stort forbogstav, 5 sætninger): "**Cambridge, 1684.** Isaac Newton er 41 år og professor i matematik. En dag får han besøg af astronomen Edmond Halley, der spørger, hvilken kraft der styrer planeterne. Newton har svaret, og Halley får ham til at skrive en hel bog om det. Slipper du en sten, falder den lige ned. Men Månen bliver hængende deroppe, nat efter nat, så hvad er forskellen?"
+- **Bogteksten** (stort forbogstav, 5 sætninger): "**Cambridge, 1684.** Isaac Newton er 41 år og professor i matematik. En dag får han besøg af astronomen Edmond Halley, der spørger, hvilken bane en planet får, når Solen trækker i den. Newton har svaret, og Halley får ham til at skrive en hel bog om det. Slipper du en sten, falder den lige ned. Men Månen bliver hængende deroppe, nat efter nat, så hvad er forskellen?"
 - **Portrættet** (Kneller 1689, afsnit 11) og småt: "Isaac Newton · 1643-1727". Under portrættet: "Malet af Godfrey Kneller i 1689. Newton var 46."
 - **Knappen** "Begynd ›" i den faste række som de andre bøger. Lav skærm: vignetten skjules under 500 px højde på langs.
 
@@ -202,6 +202,7 @@ Alt fra faktafilen har kilde og sikkerhed dér. **Nyt eller slået op 22. decemb
 | Bogen fra 1728 er den "folkelige" udgave, Newton nævner på s. 401 | Forordet i 1728-bogen siger det selv. S. 401 er set som billede: "composueram Librum tertium methodo populari, ut à pluribus legeretur" og "ne res in disputationes trahatur" | Sikker |
 | Titelbladet: "IMPRIMATUR. S. PEPYS, Reg. Soc. PRAESES. Julii 5. 1686", "Anno MDCLXXXVII" | Set som billede (`n6`) | Sikker |
 | Halley besøgte Newton i 1684, sandsynligvis i august | Wikipedia "Principia" og "Edmond Halley" | Ret sikker, derfor kun "1684". Newton var 41 |
+| Halley spurgte om **banen**, når Solen trækker i planeten ("what he thought the Curve would be that would be described by the Planets supposing the force of attraction towards the Sun …"), og Newton svarede en ellipse. Rettet i N1: Forsiden skrev før "hvilken kraft der styrer planeterne" | De Moivres notat, Newton Project `OTHE00034` (set i søgeresultatet 22. december 2026) | Sikker om indholdet, men notatet er Newtons egen erindring ca. 40 år efter |
 | Fiskebogen: Royal Society kunne ikke betale for *Principia*, Halley betalte, og hans løn (50 pund om året) blev udbetalt i usolgte eksemplarer | Wikipedia "De Historia piscium" | Ret sikker. "Næsten ingen købte" tjekkes i N5 |
 | Hooke skrev til Newton, at tiltrækningen aftager med afstanden i anden | Wikipedia "Robert Hooke" (brevet, Turnbull 1960, s. 309) | Ret sikker |
 | Banerne fra bjerget (510 km, 0,08 jordradier): lander under 7,46 km/s, lukket bane 7,46-10,76, væk derover. 4 km/s når 1.580 km, 5 når 2.230, 6 når 3.300 og 7 når 6.210 km. 8 km/s: 112 minutter pr. omgang | Regnet (GM = 398.600 km³/s², R = 6.371 km) | Sikker. Testes i Node i N2 |
@@ -219,11 +220,13 @@ Alt fra faktafilen har kilde og sikkerhed dér. **Nyt eller slået op 22. decemb
 
 | Trin | Hvad | Filer | Prøven og testene ser efter |
 |---|---|---|---|
-| **N1 Forsiden** (lille) | Omslaget "Stenen og Månen", portrættet, forsiden og vignetten med bjerget | `js/data/opdagelser.js` (`newton`), ny `js/data/opdagelser/newton.js`, `js/bog.js` (vignetten), `style.css` (Opdagelsernes blok), `lav_portraet.py`, `newton.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med seks bøger og to grå rygge på 375 × 667, ryggens farve ved siden af Huygens, "Begynd" skjult, til N2 giver turen |
+| [x] **N1 Forsiden** (lille, lavet 22. december 2026, [koden](kode/opdagelser-newton.md)) | Omslaget "Stenen og Månen", portrættet, forsiden og vignetten med bjerget | `js/data/opdagelser.js` (`newton`), ny `js/data/opdagelser/newton.js`, `js/bog.js` (vignetten), `style.css` (Opdagelsernes blok), `lav_portraet.py`, `newton.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med seks bøger og to grå rygge på 375 × 667, ryggens farve ved siden af Huygens, "Begynd" skjult, til N2 giver turen |
 | **N2 Turen, trin 1-2** (mellem) | Kobberstikket på lærredet, kastet, banerne og wow 1. "Det så du" med kernesætningen og de veje, der findes | Ny `js/bog/newton.js`, ny `js/data/forloeb/newton.js`, `liste.js`, banerne som rene funktioner i `js/data/opdagelser/newton.js`, `opdagelser.js` (`forløb`, `scene`) | Node: hvor stenen lander ved 1-7, lukket bane ved 8, væk ved 11. Browser: kast med musen, stenen passerer bjerget, telefon på langs |
 | **N3 Turen, trin 3-4** (mellem til stor) | Ringen ud til Månen, tallene, de to ure, laboratoriet og hele opsamlingen. Ordet Tyngdekraft | De samme, plus `js/data/ordbog.js` (én linje) | Node: 27 døgn ved 60 jordradier, 4,9 m begge steder. Browser: træk ud og ind, ROLIG, de to streger lige lange. Billeder før og efter af wow 2 (C1) |
 | **N4 Månetesten** (mellem) | Gåden i to dele og regnestykket | Ny `js/bog/newton-gaade.js`, `js/data/opdagelser/newton.js` (`GÅDE`), eksport i `js/bog/newton.js` | Node: kun 60 · 60 passer, og stregerne mødes ved 60. Browser: begge dele med mus og tryk, telefonen |
 | **N5 Bogen og "Om Newton"** (mellem) | De fire sider, otte steder, "Linje for linje", "Om Newton", Gør det selv og links begge veje. `/faktatjek` på alt | `lav_bogsider.py`, fire webp, `KILDER.md`, `js/data/opdagelser/newton.js` (`BOGEN`, `OM`), ny `newton-tekster.md`, én linje i `js/data/sider/overblik.js` og `js/kosmos/rumtid.js` | Test 6 og 7: felterne, linkene til de tre bøger, overblikket åbner uden at turen starter. Så har Newton status "prøve" |
+
+**Afvigelser i N1:** Halleys spørgsmål er rettet (afsnit 14). Vignettens bjerg er 0,35 jordradier højt (0,17 på stikket), fordi buerne ellers forsvinder i Jordens kant. Hylden blev lagt om, så seks bøger er på én række på pc og to på telefonen.
 
 **Rækkefølgen er fast** (hvert trin bygger på det før), og kun ét kører ad gangen i sporet. N1 kan køre samtidig med andre spor. [Plan-faerre-gaet](plan-faerre-gaet.md) PR 7 retter gæt i de andre bøger og `tests/opdagelser.mjs`, så den må ikke køre samtidig med N1-N5.
 

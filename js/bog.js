@@ -12,8 +12,8 @@
 // OPSLAG. Bogen har kun de opslag, der er bygget (E20 fund 6, stilguiden A9). Opslagets slags:
 //   'forside'  portrættet, spørgsmålet, introduktionen (FORSIDE.intro: sted og en bogtekst med stort forbogstav, den røde
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
-//              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner, eller
-//              FORSIDE.nat, Galileis første nat i blæk),
+//              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner,
+//              FORSIDE.nat, Galileis første nat i blæk, eller FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen),
 //              og navnet. "Begynd" står i rækken under bogen (22. december 2026, før var den skjult under kanten på
 //              lave skærme), på forsiden i stedet for "›", kun når bogen har flere opslag
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
@@ -228,6 +228,50 @@ export function natTegning(n) {
     + '</svg>';
 }
 
+// Bogens vignet på forsiden (Newton, N1): den lille Jord med bjerget, tegnet om efter kobberstikket i "A Treatise of the
+// System of the World" (London 1728, "Page 6", docs/drejebog-newton.md afsnit 3 og 4). Jorden er vandrette streger med en lys
+// plet øverst til venstre og skrå streger i skyggen, V er bjerget på toppen, og tre buer går fra V ned til jorden, hver
+// længere end den forrige (n.buer, punkter i jordradier fra kasteBue i js/data/opdagelser/newton.js). Buerne er rigtige,
+// men bjerget er alt for højt (0,35 jordradier, på stikket 0,17, så buerne kan skelnes i den lille størrelse), og Månen står
+// alt for tæt på (der er 60 jordradier ud til den, det siger teksten under). Ingen bevægelse: Stenen, der flyver, er
+// turens wow (N2)
+const BJERG = { b: 200, h: 72, x: 46, y: 46, r: 24, måneX: 176, måneR: 2.6 }; // viewBox 200 × 72, r er Jordens radius
+// Linjen gennem (px, py) med retningen (dx, dy) (længde 1): de to steder på linjen, hvor den skærer cirklen (eller null)
+const snit = (px, py, dx, dy, cx, cy, r) => {
+  const b = (px - cx) * dx + (py - cy) * dy, d = b * b - ((px - cx) ** 2 + (py - cy) ** 2 - r * r);
+  return d > 0 ? [-b - Math.sqrt(d), -b + Math.sqrt(d)] : null;
+};
+// Parallelle streger inden for Jorden, men uden for en lys cirkel (lx, ly, lr), hvis den er givet
+function skravering({ x, y, r }, vinkel, afstand, lx = 0, ly = 0, lr = 0) {
+  const dx = Math.cos(vinkel), dy = Math.sin(vinkel);
+  let d = '';
+  for (let s = -r + afstand / 2; s < r; s += afstand) {
+    const px = x - dy * s, py = y + dx * s;
+    const jord = snit(px, py, dx, dy, x, y, r), lys = snit(px, py, dx, dy, lx, ly, lr);
+    if (!jord) continue;
+    const dele = lys ? [[jord[0], Math.min(jord[1], lys[0])], [Math.max(jord[0], lys[1]), jord[1]]] : [jord];
+    for (const [fra, til] of dele) if (til - fra > 0.6) d += `M${tal(px + dx * fra)} ${tal(py + dy * fra)}L${tal(px + dx * til)} ${tal(py + dy * til)}`;
+  }
+  return d;
+}
+export function bjergTegning(n) {
+  const { b, h, x, y, r, måneX, måneR } = BJERG;
+  const bue = (punkter) => `<path class="bog-bjerg-bue" d="M${punkter.map(([px, py]) => `${tal(x + px * r)} ${tal(y + py * r)}`).join('L')}"/>`;
+  const t = y - n.top * r, fod = y - r; // bjergets top og foden (jordens øverste punkt)
+  const bjerg = `M${x - 10} ${tal(fod + 2.4)}L${x - 6.6} ${tal(t + 5.6)}L${x - 4.8} ${tal(t + 4.8)}L${x - 2} ${tal(t + 1.4)}L${x} ${tal(t)}L${x + 1.8} ${tal(t + 1.8)}L${x + 4} ${tal(t + 3.6)}L${x + 6.4} ${tal(t + 6.2)}L${x + 10} ${tal(fod + 2.4)}Z`;
+  return `<svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(n.alt)}">`
+    // Den lyse plet: stregerne toner ud mod den, som på stikket
+    + `<defs><radialGradient id="bogBjergLys" gradientUnits="userSpaceOnUse" cx="${x - 6}" cy="${y - 9}" r="15"><stop offset="0.12" stop-opacity="0"/><stop offset="1"/></radialGradient></defs>`
+    + `<circle cx="${x}" cy="${y}" r="${r}" class="bog-bjerg-jord"/>`
+    + `<path class="bog-bjerg-skravering" d="${skravering(BJERG, 0, 1.7)}${skravering(BJERG, Math.PI / 4, 1.7, x - 7, y - 10, r * 1.08)}"/>`
+    + `<path class="bog-bjerg-top" d="${bjerg}"/>`
+    + n.buer.map(bue).join('')
+    + `<text x="${x}" y="${tal(t - 2)}" class="bog-bjerg-bogstav">${esc(n.bjerg)}</text>`
+    + `<circle cx="${måneX}" cy="${y}" r="${måneR}" class="bog-bjerg-måne"/>`
+    + `<text x="${måneX}" y="${y + 14}" class="bog-bjerg-bogstav">${esc(n.måne)}</text>`
+    + '</svg>';
+}
+
 function forsideHTML(bog, f) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
@@ -237,6 +281,7 @@ function forsideHTML(bog, f) {
     + (f.vignet ? `<figure class="bog-galilei bog-vignet">${lommeurTegning(f.vignet)}<figcaption>${esc(f.vignet.tekst)}</figcaption></figure>`
       : f.kort ? `<figure class="bog-galilei bog-kort">${kortTegning(f.kort)}<figcaption>${esc(f.kort.tekst)}</figcaption></figure>`
       : f.kikkert ? `<figure class="bog-galilei bog-kikkert">${kikkertTegning(f.kikkert)}<figcaption>${esc(f.kikkert.tekst)}</figcaption></figure>`
+      : f.bjerg ? `<figure class="bog-galilei bog-bjerg">${bjergTegning(f.bjerg)}<figcaption>${esc(f.bjerg.tekst)}</figcaption></figure>`
       : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`

@@ -2,7 +2,7 @@
 // at delen åbner fra menuen og som første skærm uden fejl (test 3), hylden med Huygens og to grå rygge (et tryk stiller bogens spørgsmål),
 // forsiden og bladringen (knapper, piletaster, stryg og Esc), og at telefon og tablet på højkant ikke får noget, der
 // ligger uden for skærmen (test 8). H1 16. november 2026. H2 (fortællingen som forløb, test 4 og 5) samme dag. Einsteins
-// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Galileis gåde, bogen og "Om Galilei" (G3, 21. december 2026) i test 6 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
+// forside (E1, 21. november 2026) i test 1, 3 og 8. Rømers forside (R1, 27. november 2026) i test 1, 3 og 8. Galileis forside (G1, 20. december 2026) i test 1, 3 og 8. Newtons forside (N1, 22. december 2026) i test 1, 3 og 8. Galileis tur (G2, samme dag) i test 4, 5 og 8. Galileis gåde, bogen og "Om Galilei" (G3, 21. december 2026) i test 6 og 8. Rømers tur (R2, 28. november 2026) i test 4, 5 og 8. Rømers gåde, tidsskriftet og "Om Rømer" (R3, 28. november 2026) i test 6 og 8. Einsteins ligning om tiden (E3, 22. november 2026) i test 1, 7 og 8.
 // Energien og tyngden (E4, samme dag) i test 1, 7 og 8. "Om Einstein" og links begge veje (E5, samme dag) i test 1, 6 og 7.
 import { chromium, ADRESSE, ARGS, læsSlutKort, åbnTekst } from './hjaelp.mjs';
 // "Det så du" er kortet midt i bogen i to sider (opsamlingen, M8): kernesætningen og "Hvorfor er det spændende?" på
@@ -67,8 +67,8 @@ for (const b of byggede()) {
   }
 }
 tjek('listen: ti bøger i årets rækkefølge med navn og år, hylden har højst to grå rygge med et spørgsmål, og en bygget bog har titel, stil, portræt, forside og kun byggede opslag', !fejlListe.length, fejlListe.join('; '));
-tjek('Tycho, Galilei, Huygens, Rømer og Einstein er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
-  byggede().map((b) => b.id).join() === 'tycho,galilei,huygens,roemer,einstein' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
+tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
+  byggede().map((b) => b.id).join() === 'tycho,galilei,huygens,roemer,newton,einstein' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
   && SKÆRME.findIndex((s) => s.id === 'opdagelser') === SKÆRME.findIndex((s) => s.id === 'gaader') + 1
   && SKÆRME.find((s) => s.id === 'opdagelser')?.status === 'prøve' && SKÆRME.find((s) => s.id === 'opdagelser')?.verden === 'biblioteket');
 // Fortællingens forløb (H2, test 4 i planen): tre trin med kapitel, gæt og korte tekster, og fagordene findes i Ordbogen
@@ -412,6 +412,33 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     g.stil.ryg === '#3a2645' && g.stil.rygKant === '#c9a24a' && /AtomLab Fell/.test(g.stil.skrift) && g.titel === 'Tre små stjerner' && g.forløb === 'tre-smaa-stjerner' && typeof g.scene === 'function'
     && /`galilei\.webp`.*Sustermans.*1635/.test(læs('billeder/biblioteket/KILDER.md')) && /'galilei':/.test(læs('billeder/biblioteket/lav_portraet.py')));
 }
+// Newtons forside (N1, docs/drejebog-newton.md afsnit 3, 4 og 11): spørgsmålet er bogens røde tråd, introduktionen (Cambridge
+// 1684, 41 år, Halley, der spørger om banen og ikke om kraften, stenen, fem sætninger og et spørgsmål til sidst), forsiden
+// røber ikke svaret og siger ikke "kanon", de tre buer går fra bjerget ned til jorden, hver længere end den forrige, og er
+// ellipser med Jordens midte i brændpunktet (r + afstanden til det andet brændpunkt er den samme hele vejen)
+{
+  const nb = bogMed('newton');
+  const t = await nb.tekster();
+  const F = t.FORSIDE, i = F.intro;
+  const sætninger = (i?.tekst.match(/[.!?](\s|$)/g) ?? []).length;
+  const læs = (f) => (existsSync(PROJEKT + f) ? readFileSync(PROJEKT + f, 'utf8') : '');
+  const alt = [nb.titel, F.spørgsmål, i.sted, i.tekst, F.bjerg.tekst, F.bjerg.alt, F.portrætTekst].join(' ');
+  tjek('Newtons forside: spørgsmålet "Hvorfor falder Månen ikke ned?", introduktionen (Cambridge 1684, 41 år, Halley spørger om banen, stenen, fem sætninger og et spørgsmål til sidst), årene 1643-1727, og hverken svaret eller en kanon står der',
+    nb.spørgsmål === 'Hvorfor falder Månen ikke ned?' && F.spørgsmål === nb.spørgsmål && i.sted === 'Cambridge, 1684' && /\b41 år\b/.test(i.tekst) && /Halley, der spørger, hvilken bane/.test(i.tekst)
+    && /sten/.test(i.tekst) && sætninger === 5 && i.tekst.endsWith('?') && F.liv === '1643-1727' && /1689.*\b46\b/.test(F.portrætTekst) && t.OPSLAG[0].slags === 'forside'
+    && !/kanon|kugle(n|r) (falder|flyver)|månen falder/i.test(alt), JSON.stringify({ sætninger }));
+  const buer = F.bjerg.buer.map((bue) => {
+    const r = bue.map(([x, y]) => Math.hypot(x, y)), top = r[0];
+    const e = (r[0] - 1) / (r[0] + bue.at(-1)[1]), a = top / (1 + e); // −y/r ved landingen er cos(v), og r er 1 dér
+    const sum = bue.map(([x, y], k) => r[k] + Math.hypot(x, y + 2 * a * e));
+    return { start: Math.abs(bue[0][0]) < 1e-9 && Math.abs(top - F.bjerg.top) < 1e-9, slut: Math.abs(r.at(-1) - 1) < 1e-9, over: r.slice(0, -1).every((x) => x > 1), ellipse: sum.every((x) => Math.abs(x - 2 * a) < 1e-9), v: Math.atan2(bue.at(-1)[0], -bue.at(-1)[1]) };
+  });
+  tjek('Newtons vignet: tre buer fra bjerget V til jorden, hver længere end den forrige, og alle er ellipser med Jordens midte i brændpunktet',
+    buer.length === 3 && buer.every((x, k) => x.start && x.slut && x.over && x.ellipse && (!k || x.v > buer[k - 1].v)) && F.bjerg.bjerg === 'V', JSON.stringify(buer));
+  tjek('Newtons bog: ryggen er gyldenbrun, skriften er Fell, titlen er turens navn, og Knellers portræt fra 1689 står i KILDER.md og lav_portraet.py',
+    nb.stil.ryg === '#6a4a1c' && nb.stil.rygKant === '#e0c070' && /AtomLab Fell/.test(nb.stil.skrift) && nb.titel === 'Stenen og Månen'
+    && /`newton\.webp`.*Kneller.*1689/.test(læs('billeder/biblioteket/KILDER.md')) && /'newton':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
 // Galileis tur (G2, docs/drejebog-galilei.md afsnit 5 og 14, test 4): fire trin med kapitel, gæt i de tre første (hvert valg
 // har sit svar), højst to sætninger i Så, og ingen fælde ("opdagede" den 7. januar). Prikkerne nat for nat står, hvor JPL
 // Horizons har månerne på Galileis time (højst 0,05′ fra tallene, to måner i én prik er tættere end ÉN_PRIK), skjulte måner
@@ -616,8 +643,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   await page.evaluate(() => { location.hash = '#opdagelser'; });
   const hylde = await vent(page, påHylden, null, 15000);
   const ryg = await page.evaluate(() => atomlabTest.opdagelser.hylde());
-  tjek('fra menuen: hentes først, når delen åbnes, og hylden har Tycho, Galilei, Huygens, Rømer og Einstein med omslaget frem og kun to grå rygge (Ørsted og Curie)',
-    !førHentet && hylde && ryg.map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,oersted,curie,einstein' && ryg.filter((r) => r.bygget).map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,einstein', JSON.stringify(ryg));
+  tjek('fra menuen: hentes først, når delen åbnes, og hylden har Tycho, Galilei, Huygens, Rømer, Newton og Einstein med omslaget frem og kun to grå rygge (Ørsted og Curie)',
+    !førHentet && hylde && ryg.map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,newton,oersted,curie,einstein' && ryg.filter((r) => r.bygget).map((r) => r.id).join() === 'tycho,galilei,huygens,roemer,newton,einstein', JSON.stringify(ryg));
   // Omslagene: titlen og navnet står inden for omslaget (Tychos titel fylder to linjer, T1)
   const omslag = await page.evaluate(() => [...document.querySelectorAll('#opdHylde .opd-omslag')].every((o) => {
     const r = o.getBoundingClientRect();
@@ -704,6 +731,27 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     && galilei.retning === 'Ori.,Occ.' && galilei.begynd === (galilei.antal > 1) && galilei.ryg === '#3a2645', JSON.stringify(galilei));
   await page.keyboard.press('Escape');
   await vent(page, påHylden);
+  // Newtons omslag (N1) åbner forsiden med spørgsmålet, Knellers portræt og vignetten: bjerget V øverst på Jorden, tre buer til
+  // højre for det og Månen ude til højre. Bogen har kun forsiden, så "Begynd" er der ikke (A9)
+  await page.click('#opdHylde [data-bog="newton"]');
+  const newtonÅben = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'newton');
+  const newton = await page.evaluate(() => {
+    const f = (s) => document.querySelector(`#opdBog .bog-bjerg ${s}`)?.getBoundingClientRect();
+    const jord = f('.bog-bjerg-jord'), top = f('.bog-bjerg-top'), måne = f('.bog-bjerg-måne');
+    return {
+      titel: document.querySelector('#opdBog .bog-titel')?.textContent,
+      portræt: document.querySelector('#opdBog .bog-portræt img')?.getAttribute('src'),
+      buer: [...document.querySelectorAll('#opdBog .bog-bjerg .bog-bjerg-bue')].filter((e) => e.getBoundingClientRect().right > top.right).length,
+      bjerg: top.top < jord.top && Math.abs((top.left + top.right) - (jord.left + jord.right)) < 2, måne: måne.left > jord.right + jord.width,
+      bogstaver: [...document.querySelectorAll('#opdBog .bog-bjerg-bogstav')].map((e) => e.textContent).join(),
+      begynd: !!document.querySelector('#opdBog .bog-begynd'), antal: atomlabTest.opdagelser.vist().antal,
+    };
+  });
+  tjek('Newtons omslag åbner forsiden med spørgsmålet, Knellers portræt og vignetten (bjerget V på toppen, tre buer mod højre og Månen langt ude), og uden "Begynd", når der kun er forsiden',
+    newtonÅben && newton.titel === 'Hvorfor falder Månen ikke ned?' && newton.portræt?.endsWith('newton.webp') && newton.buer === 3 && newton.bjerg && newton.måne
+    && newton.bogstaver === 'V,Månen' && newton.begynd === (newton.antal > 1), JSON.stringify(newton));
+  await page.keyboard.press('Escape');
+  await vent(page, påHylden);
   // En grå ryg åbner ingen bog, men stiller bogens spørgsmål
   await page.click('#opdHylde [data-bog="oersted"]');
   const linje = await page.textContent('#opdLinje');
@@ -761,9 +809,10 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const { page, ctx } = await nySide({ viewport: { width: 1280, height: 700 } }, '#opdagelser');
   await vent(page, påHylden, null, 15000);
   const set = {};
+  const medTur = byggede().filter((x) => x.forløb); // en bog med kun forsiden har ingen "Begynd" (Newton til N2)
   for (const [width, height] of [[1280, 700], [1536, 730]]) {
     await page.setViewportSize({ width, height });
-    for (const b of BØGER.filter((x) => x.bygget)) {
+    for (const b of medTur) {
       await page.evaluate((id) => atomlabTest.opdagelser.åbn(id), b.id);
       await vent(page, (id) => atomlabTest.opdagelser.vist()?.bog === id, b.id);
       set[`${b.id} ${width}×${height}`] = await page.evaluate(() => {
@@ -774,7 +823,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
       });
     }
   }
-  tjek('"Begynd ›" er helt synlig i alle fem bøger på 1280×700 og 1536×730, i stedet for "›"', Object.keys(set).length === 10 && Object.values(set).every(Boolean), JSON.stringify(set));
+  tjek('"Begynd ›" er helt synlig i alle bøger med en tur på 1280×700 og 1536×730, i stedet for "›"', medTur.length >= 5 && Object.keys(set).length === 2 * medTur.length && Object.values(set).every(Boolean), JSON.stringify(set));
   await ctx.close();
 }
 
@@ -2156,6 +2205,17 @@ for (const [navn, opsætning] of [
     return { portræt: ses('#opdBog .bog-portræt img'), titel: ses('#opdBog .bog-titel'), intro: ses('#opdBog .bog-intro-tekst'), nat: !n?.offsetWidth || (n.getBoundingClientRect().right <= innerWidth + 0.5 && n.getBoundingClientRect().left >= 0), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   tjek(`${navn}: Galileis forside har portrættet, spørgsmålet og introduktionen fremme uden at rulle, tegningen af den første nat er inden for skærmen, og intet går ud til siden`, gf.portræt && gf.titel && gf.intro && gf.nat && !gf.bred, JSON.stringify(gf));
+  // Newtons forside (N1): portrættet, spørgsmålet og introduktionen ses uden at rulle, vignetten er inden for skærmen (eller
+  // skjult på en lille telefon og under 500 px højde på langs), og intet går ud til siden
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('newton'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'newton');
+  const nf = await page.evaluate(() => {
+    const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
+    const ses = (s) => { const x = document.querySelector(s)?.getBoundingClientRect(); return !!x && x.top >= ramme.top - 0.5 && x.top < ramme.bottom && x.left >= 0 && x.right <= innerWidth + 0.5; };
+    const v = document.querySelector('#opdBog .bog-bjerg'), lav = innerHeight <= 500 && innerWidth > innerHeight;
+    return { portræt: ses('#opdBog .bog-portræt img'), titel: ses('#opdBog .bog-titel'), intro: ses('#opdBog .bog-intro-tekst'), vignet: v.offsetWidth ? !lav && ses('#opdBog .bog-bjerg') : true, bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  tjek(`${navn}: Newtons forside har portrættet, spørgsmålet og introduktionen fremme uden at rulle, vignetten er inden for skærmen (skjult under 500 px højde på langs), og intet går ud til siden`, nf.portræt && nf.titel && nf.intro && nf.vignet && !nf.bred, JSON.stringify(nf));
   // Einsteins forside (E1): portrættet, spørgsmålet og introduktionens første linje ses uden at rulle, vignetten er inden for
   // skærmen (eller skjult på en lille telefon), og intet går ud til siden
   await page.evaluate(() => atomlabTest.opdagelser.åbn('einstein'));

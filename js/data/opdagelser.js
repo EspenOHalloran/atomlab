@@ -68,7 +68,17 @@ export const BØGER = [
     forløb: 'himlens-ur',
     scene: () => import('../bog/roemer.js'),
   },
-  { id: 'newton', navn: 'Isaac Newton', kort: 'Newton', år: 1687, ejefald: 'Isaac Newtons', om: 'tyngdeloven' },
+  {
+    id: 'newton', navn: 'Isaac Newton', kort: 'Newton', år: 1687, ejefald: 'Isaac Newtons', om: 'tyngdeloven', spørgsmål: 'Hvorfor falder Månen ikke ned?',
+    // Titlen er navnet på turen (drejebogen afsnit 2). Ikke "Månen falder": det er svaret (stilguiden A6)
+    titel: 'Stenen og Månen', bygget: true,
+    portræt: 'billeder/biblioteket/newton.webp',
+    // En engelsk bog fra 1687 (docs/drejebog-newton.md afsnit 3): lyst, gulligt papir, sort blæk og en gyldenbrun ryg med
+    // lys guld, så den ikke ligner Huygens' røde (den nærmeste), Tychos blå, Rømers grønne, Galileis violette eller
+    // Einsteins vinrøde. Ingen forløb og scene endnu (N1, som Galilei i G1): Turen kommer i N2
+    stil: { papir: '#f2e8cb', papirMørk: '#ddcda2', blæk: '#17130e', ryg: '#6a4a1c', rygKant: '#e0c070', skrift: SKRIFT_1600 },
+    tekster: () => import('./opdagelser/newton.js'),
+  },
   { id: 'oersted', navn: 'H.C. Ørsted', kort: 'Ørsted', år: 1820, ejefald: 'H.C. Ørsteds', om: 'strøm og magneter', spørgsmål: 'Hvorfor drejede kompasnålen?' },
   { id: 'curie', navn: 'Marie Curie', kort: 'Curie', år: 1898, ejefald: 'Marie Curies', om: 'stoffer, der stråler',
     // En grå ryg fra R1 (27. november 2026). Spørgsmålet er foreløbigt, til Curies drejebog er skrevet: I april 1898 fandt
