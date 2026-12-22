@@ -1,6 +1,6 @@
 # Koden: Asteroidebæltet
 
-*Bygget 6.-7. december 2026 efter [drejebog-asteroidebaeltet.md](../drejebog-asteroidebaeltet.md), byggetrin A1 ("Bæltet med rigtige baner") og A2 ("Dykket", 7. december 2026, nederst). Kortene og tallene til Vesta og Ceres (A3a) er lavet 21. december 2026. Vesta og Ceres i scenen (A3b og A3c) og turen (A4) kommer senere.*
+*Bygget 6.-7. december 2026 efter [drejebog-asteroidebaeltet.md](../drejebog-asteroidebaeltet.md), byggetrin A1 ("Bæltet med rigtige baner") og A2 ("Dykket", 7. december 2026, nederst). Kortene og tallene til Vesta og Ceres (A3a) er lavet 21. december 2026. Vesta og Ceres i scenen (A3b og A3c, 21.-22. december 2026) står i [asteroider-kloder.md](asteroider-kloder.md). Turen (A4) kommer senere.*
 
 ## Banerne (data uden Three.js)
 - `billeder/solsystem/asteroider/lav_asteroider.py`: henter JPL's Small-Body Database (SBDB Query API, `full-prec`), alle i klasserne IMB, MBA, OMB og TJN med H < 15 (63.995 i hovedbæltet og 11.652 trojanere, december 2026). M regnes om til den fælles epoke (JD 2461200,5 = 9. juni 2026, 141 havde en anden). Sorteret efter H (så efter nummeret), så de første N altid er de N klareste. Skriver tallene til faktagrundlagets afsnit 6 ud (fordelingen og hullerne). `python lav_asteroider.py [alle.json]`.

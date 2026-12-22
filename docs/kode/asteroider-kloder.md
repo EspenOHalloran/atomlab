@@ -1,6 +1,6 @@
 # Vesta og Ceres i Asteroidebæltet
 
-*Delt ud fra [asteroider.md](asteroider.md) 21. december 2026. Prompterne til resten: [prompt-asteroider-a3.md](../prompt-asteroider-a3.md).*
+*Delt ud fra [asteroider.md](asteroider.md) 21. december 2026. Hele A3 er lavet (prompterne står i [arkivet](../arkiv/prompt-asteroider-a3.md)).*
 
 ## Vesta og Ceres (A3a, 21. december 2026): kortene, tallene og Dawns vej
 - `billeder/solsystem/asteroider/lav_kloder.py <kilde-mappe> <ud-mappe> [vesta] [ceres] [dawn]` (numpy, scipy, Pillow, ca. 1½ minut pr. klode, 1,6 GB kilder). **Kortene er jordens lysstyrke uden fotoets skygger:** Billedet deles med det lys, højdernes skrå sider giver (Solens retning findes i billedet selv med en lokal tilpasning), og slagskyggerne fyldes med jorden omkring dem. Middel er `MIDT` = 0,42 (sRGB-tallet i filen, i alle kort, også de lokale), så kortene kan ganges med en `tone`.
@@ -41,5 +41,14 @@
 - **Fra den ene klode til den anden (`gammel`):** Den klode, man kommer fra, bliver stående med sine kort, til den er under en halv pixel. Datoen venter så længe (0,6 af `T1`). Hver klode har sin egen gruppe (`k.rod`) og sin egen ejer til billederne (`asteroider-klode-<nr>`), så den gamle kan frigives, mens den nye hentes. På vej til Ceres er Vesta en prik med navn (`fraAU`).
 - **`vend`:** På vej derhen er drejningen regnet baglæns fra ankomsten, så pletterne står 8° efter middag, når man kommer frem (også med et hop, i pause og med `ROLIG`). Ca. 11 s senere drejer de ind i natten.
 - **De lyse pletter:** `pletter` i `lavKlippeplanet` (valgfrit, `#ifdef PLETTER`, uden den er shaderne som før): et lille kort ganger jordens farve med 1 + `pletLys`. `PLET`: 6 langt fra og 2 tæt på. I kortet er pletterne allerede dobbelt så lyse, så tæt på er de i alt ca. 6 gange så lyse som resten. Gløden (`pletGlød`, to sprites, alle enheder) ses kun i sollys og over ca. 450 km og er fuld ved 1.500 km. Den er lille, så man kan se, at der er to.
-- **Stederne:** `STEDER.cerealia` og `vinalia` er midten af pletterne, målt i `ceres-pletter-1k.png`. Blikket ved Ahuna Mons viser den stribede side i sollys.
-- **Prøv det:** `tests/vaerktoejer/asteroider-ceres.mjs` (steder og tidspunkter i flyvningen, `FRA=vesta`), og `KLODE=ceres` til `asteroider-blik.mjs`. Test: `tests/asteroider-ceres.mjs` (9 tjek). Testadgang: `klode.tilstand()` har også `gammel` og `pletter` (dem, der gløder).
+- **Stederne:** `STEDER.cerealia` og `vinalia` er midten af pletterne, målt i `ceres-pletter-1k.png`. Blikket ved Ahuna Mons viser den stribede side i sollys og krateret ved siden af.
+- **Prøv det:** `tests/vaerktoejer/asteroider-ceres.mjs` (steder og tidspunkter i flyvningen, `FRA=vesta`), og `KLODE=ceres` til `asteroider-blik.mjs`. Test: `tests/asteroider-ceres.mjs` (17 tjek). Testadgang: `klode.tilstand()` har også `gammel` og `pletter` (dem, der gløder).
+
+## Ceres' tekster og det sidste (A3c, del 2, 22. december 2026)
+- **Siderne** `ceres`, `occator` og `ahuna` står i `SIDER` i `js/data/sider/asteroider.js` (kilderne i [fakta-asteroidebaeltet-ceres.md](../fakta-asteroidebaeltet-ceres.md)). `ÆRLIGT_CERES` og `PLETTER_TÆT` er delene i "Ærligt talt". Man kan komme til Ceres fra bæltets og Vestas side.
+- **Gløden om pletterne** bliver mindre, når kloden fylder mere (`tæt` i `tegnPletter`, 40-100 px i radius), så man ser to pletter.
+- **Højdekortene ved stederne har ingen mipmaps** (`mip: false` i `hent`, også Vestas). Med dem kom der prikkede kurver i Occators bund og rifler i kratervæggen, se [rodårsagen](../erfaringer/rodaarsager-grafik.md). Klodens eget højdekort har dem stadig, fordi det ses langt fra.
+- **Skiltet "Salt"** har ingen ring (den lå oven i saltet). De andre skilte ved stederne har.
+- **Ahuna Mons ses fra 85 km og 24°** (før 74 km og 19°), så den slørede forgrund fylder mindre. Det skarpe kort er ca. 130 m pr. pixel. Skal forgrunden være skarpere, skal kortet laves i 2k af Dawns fotos (35 m pr. pixel).
+- **Teksturerne på tablet:** 48 MB ved Occator, højst 51 MB på vej fra Vesta (`MAAL=1` i værktøjet). Budgettet er 100 MB.
+- **Værktøjet `asteroider-ceres.mjs`** kan også vise vejen ud (`ud`), folde en tekst ud (`FOLD=`) og `ROLIG=1`. Det og `asteroider-blik.mjs` tegner kun to billeder i sekundet, mens kortene hentes, så højdetabellen bliver færdig (ca. 25 s pr. sted i stedet for over 60).

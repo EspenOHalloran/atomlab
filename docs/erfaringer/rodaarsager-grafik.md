@@ -25,3 +25,8 @@
 - **Fejlen:** Europas skygger var kulsorte, skarpe og takkede, og ved lav sol var skråningerne et net af sorte striber (jeres video, Iris Xe). Ved middag var det fint.
 - **Rodårsagen (tre ting):** (1) Fyldlyset fra den lyse is var regnet lavt (albedo 0,55, F 0,15), og kameraets tonekurve (ACES) trykker de mørke toner sammen: 7 % af lyset blev 3 % på skærmen. (2) De tegnede sprækker (flisen tæt på) har store hældninger, og en hældning ændrer lyset med cot af Solens højde: ved 15° ca. 6 gange så meget som ved middag. (3) Kanten var så skarp som Solen, så højdekortets punkter (2 m) blev til takker. Længden og retningen var rigtige (regnet efter).
 - **Reglen:** Se skyggerne på en luftløs klode ved lav sol og i modlys, efter tonekurven (mål pixlerne i skyggen og i sol), ikke kun ved middag. Tegnede detaljer får en kontrast, der ikke vokser, når Solen går ned. Regn længden efter, før den "rettes". Tjekliste E.
+
+## Prikkede kurver i et højdekort (Asteroidebæltet A3c, 22. december 2026)
+- **Fejlen:** Den flade bund i Occator havde prikkede linjer som højdekurver, og kratervæggen havde rifler. Højdekortet selv var rent.
+- **Rodårsagen:** Højden ligger i to bytes (rød og grøn). Når grafikkortet laver de formindskede udgaver (mipmaps), afrunder det hver byte for sig. Hvor den øverste byte skifter (hver 195 m på Ceres), kan højden derfor blive op til 128 trin (ca. 100 m) forkert, og hældningen, der giver lyset, springer. Almindelig filtrering uden mipmaps er præcis (målt: højst 3 mm forkert).
+- **Reglen:** Højder i to bytes, der ses tæt på, hentes med `mip: false` (`hent`). Ses kortet også langt fra, skal de formindskede udgaver regnes af højden selv og ikke af de to bytes. Tjekliste E.

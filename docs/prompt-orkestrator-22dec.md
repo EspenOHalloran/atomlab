@@ -16,7 +16,7 @@ Navngiv chatten "Orkestrator · 22. december". Læs [orkestrator-status.md](orke
 - **Måner · Europas skygger, de sidste tre fejl** (session_01VDmQu77La2Eow2sB8p5b9a, xhigh, gren `claude/europa-skygger-sidste`, [prompten](prompt-europa-skygger-2.md) ligger på grenen, til den er merget). Merger kun, hvis helheden er tydeligt bedre end main. Først løst, når brugeren har set det.
 
 ## Køen (go er givet til det hele). Højst to sessioner ad gangen
-1. **Asteroidebæltet A3b "Vesta"** (Solsystemet, Opus xhigh, [prompt-asteroider-a3.md](prompt-asteroider-a3.md)): **start den med det samme**. A3a (kort og tal, #740) er merget. Må ikke røre `js/maaner/`, og `js/solsystem/klippeplanet.js` kun med valgfrie tillæg. Bed den læse lange filer i afsnit: A3a brugte 356.000 tokens, det meste på at læse.
+1. **Asteroidebæltet A3b "Vesta"** (Solsystemet, Opus xhigh, [prompt-asteroider-a3.md](arkiv/prompt-asteroider-a3.md)): **start den med det samme**. A3a (kort og tal, #740) er merget. Må ikke røre `js/maaner/`, og `js/solsystem/klippeplanet.js` kun med valgfrie tillæg. Bed den læse lange filer i afsnit: A3a brugte 356.000 tokens, det meste på at læse.
 2. **Galileis oversættelse** (Videnskabsfolkene, Opus høj, [prompten](prompt-galilei-oversaettelse.md)): når Europas skygger er færdig.
 3. **A3c "Ceres"** (Opus xhigh, samme fil): når A3b er merget. Går foran nr. 4-7, når Solsystemets spor er frit.
 4. **Eftersyn af turenes plads, sidepanelerne og UX/UI** (Forløb, Opus xhigh, kun et dokument, [prompten](prompt-eftersyn-ture-ux.md)): **skal køre før A4** (brugerens ønske).
