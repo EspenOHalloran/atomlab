@@ -8,6 +8,7 @@ import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 
 const UD = 3.4; // koronaen tegnes ud til så mange solradier
 const FART = ROLIG ? 0.25 : 1; // "reducer bevægelse"
+export const BUE_SEKUNDER = Math.round(20 / FART); // hvor længe en bue lever (ca., til teksten)
 
 // ---------- Støjen ----------
 // Et kort over kuglen (længde × bredde) med fire slags støj, regnet i 3D, så der ingen samling er, heller ikke ved polerne:
@@ -15,7 +16,7 @@ const FART = ROLIG ? 0.25 : 1; // "reducer bevægelse"
 let støj = null;
 function lavStøj() {
   if (støj) return støj;
-  const B = LAV_KVALITET ? 256 : 1024, H = B / 2, N = 32;
+  const B = LAV_KVALITET ? 256 : 640, H = B / 2, N = 32;
   let frø = 20261222;
   const tal = Float32Array.from({ length: N * N * N }, () => { // mulberry32, 0 til 1
     frø = (frø + 0x6d2b79f5) | 0;
@@ -237,8 +238,10 @@ export function lavBuer(kugle, radius, antal = 3) {
   // Retningen til kameraet i Solens egne retninger, og hvor hurtigt den drejer (kameraet og Solen drejer begge)
   const mod = new THREE.Vector3(0, 0, 1), fart = new THREE.Vector3();
   let kendt = false;
+  let fri = null; // et sted i rummet, buerne holder sig fra (den lille Jord)
+  const frit = new THREE.Vector3();
 
-  // En ny bue: Den vælger et sted, der er ved kanten midt i dens liv, og som er langt fra de andre
+  // En ny bue: Den vælger et sted, der er ved kanten midt i dens liv, og som er langt fra de andre (og fra Jorden)
   function start(b) {
     b.t = 0;
     b.liv = 17 + Math.random() * 7;
@@ -252,7 +255,7 @@ export function lavBuer(kugle, radius, antal = 3) {
     for (let k = 0; k < 10; k++) {
       const ψ = Math.random() * 2 * Math.PI;
       _w.copy(_e1).multiplyScalar(Math.cos(ψ)).addScaledVector(_e2, Math.sin(ψ));
-      const nærmest = Math.max(-1, ...buer.filter((a) => a !== b && a.liv).map((a) => a.u.uOp.value.dot(_w)));
+      const nærmest = Math.max(fri ? frit.dot(_w) : -1, ...buer.filter((a) => a !== b && a.liv).map((a) => a.u.uOp.value.dot(_w)));
       if (-nærmest > bedst) { bedst = -nærmest; b.u.uOp.value.copy(_w); }
     }
     // Fødderne står langs kanten, drejet lidt, så buen ses skråt og får dybde
@@ -280,6 +283,8 @@ export function lavBuer(kugle, radius, antal = 3) {
 
   return {
     gruppe,
+    /** Buerne holder sig fra dette sted i rummet (null = intet sted) */
+    holdFri(sted) { fri = sted; },
     opdater(dt, tid, kamera) {
       dt *= FART;
       if (kamera && dt > 0) {
@@ -289,13 +294,14 @@ export function lavBuer(kugle, radius, antal = 3) {
         mod.copy(_v);
         kendt = true;
       }
+      if (fri) kugle.worldToLocal(frit.copy(fri)).normalize();
       for (const b of buer) {
         if (!b.liv) {
           b.vent -= dt;
           if (b.vent <= 0) start(b);
         } else {
-          // Er buen drejet langt væk fra kanten, skynder den sig at blive færdig
-          b.t += dt * (Math.abs(b.u.uOp.value.dot(mod)) > 0.62 ? 4 : 1);
+          // Er buen drejet langt væk fra kanten (eller hen til Jorden), skynder den sig at blive færdig
+          b.t += dt * (Math.abs(b.u.uOp.value.dot(mod)) > 0.62 || (fri && frit.dot(b.u.uOp.value) > 0.8) ? 4 : 1);
           if (b.t >= b.liv) { b.liv = 0; b.vent = 0.5 + Math.random() * 2; }
         }
         tegn(b, tid * FART);
@@ -303,5 +309,7 @@ export function lavBuer(kugle, radius, antal = 3) {
     },
     // Kun til tests: hvor langt hver bue er i sit liv, højden i solradier og vinklen til kanten (grader)
     tilstand: () => buer.filter((b) => b.liv).map((b) => ({ k: b.t / b.liv, højde: b.u.uHoejde.value / radius, fraKanten: 90 - (Math.acos(b.u.uOp.value.dot(mod)) * 180) / Math.PI })),
+    // Kun til tests: foden af den højeste bue i verdens retninger
+    sted: () => { const b = buer.filter((x) => x.liv).sort((x, y) => y.u.uHoejde.value - x.u.uHoejde.value)[0]; return b ? kugle.localToWorld(b.u.uOp.value.clone().multiplyScalar(radius)).toArray() : null; },
   };
 }

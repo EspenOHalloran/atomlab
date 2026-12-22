@@ -9,7 +9,7 @@ import { skilt, KVALITET } from './faelles.js';
 import { lavJorden } from './jorden.js';
 import { kontakt, skærm, gå } from '../sideknap.js';
 import { LAV_KVALITET } from '../scene3d.js';
-import { lavKorona, lavBuer } from './korona.js';
+import { lavKorona, lavBuer, BUE_SEKUNDER } from './korona.js';
 import { RAND_U, GRUPPER, ANTAL_PLETTER, drejFart, gruppeNu } from '../data/solen.js';
 
 const SOL_KM = 695700; // Solens radius (NSSDC)
@@ -233,6 +233,11 @@ export default {
         tekst: '<p>Overfladen er ca. 5.500 °C. Varm gas stiger op, bliver afkølet og synker ned igen, ligesom suppe, der simrer i en gryde. Lyset fra overfladen er lidt over 8 minutter om at nå Jorden.</p>',
       },
       {
+        // På touch er buerne ikke tegnet, så det siger teksten
+        titel: 'Hvad er det, der lyser om Solen?',
+        tekst: `<p>Strålerne er koronaen, Solens yderste lag af meget tynd gas. Den er over en million grader, altså meget varmere end overfladen, og forskerne er stadig ikke enige om hvorfor. Ved kanten står der også buer af glødende gas, som holdes oppe af Solens magnetfelt${LAV_KVALITET ? ' (de er kun tegnet på en computer)' : ''}. De hedder protuberanser, og de store er mange gange bredere end Jorden.</p>`,
+      },
+      {
         titel: 'Drejer Solen?',
         tekst: '<p>Ja, men den er ikke fast, så ækvator drejer hurtigere (en omgang på ca. 25 døgn) end polerne (ca. 36 døgn). Det kan ses på solpletterne: Pletter tæt på ækvator kommer hurtigst rundt.</p>',
       },
@@ -243,7 +248,7 @@ export default {
       <p><b>Lyset:</b> Solen er i snit 149,6 mio. km fra Jorden, og lyset kører ca. 300.000 km i sekundet. Det giver 499 sekunder, altså 8 minutter og 19 sekunder.</p>
       <p><b>Solpletterne</b> er mørke, fordi de er køligere: Kernen er ca. 2.000 °C koldere end resten af overfladen. Stærke magnetfelter bremser den varme gas, der ellers stiger op nedefra. Pletterne kommer ca. 5-35° nord og syd for ækvator, i starten af en cyklus langt fra ækvator og til sidst tæt på. De lyse pletter omkring dem nær kanten hedder fakler.</p>
       <p><b>Den mørke rand:</b> Ved kanten ser man skråt ind i Solen og når kun de øverste lag, som er køligere. Derfor er kanten kun ca. 30-40 % så lys som midten og mere orange. I tegningen er randen gjort lidt kraftigere, så den kan ses på skærmen.</p>`,
-    ærligt: '<p>Overfladen er tegnet af programmet. I virkeligheden er der ca. 4 millioner "bobler" (granuler) på én gang, hver ca. 1.500 km bred. Her er de tegnet ca. 7-10 gange for brede, og de ændrer sig langt langsommere: En rigtig granule lever kun ca. 10-20 minutter. Solpletterne er pynt og står ikke, hvor de er på Solen i dag. Hvor mange der er, skifter med Solens 11-årige cyklus: Ved minimum kan der gå uger uden en eneste plet, og ved maksimum ses mange grupper på én gang. Solen var ved maksimum omkring 2024-2025, så nu bliver der langsomt færre. Gløden om Solen er pynt. Med "Jorden ved siden af" står Jorden i den rigtige størrelse, men alt for tæt på. I virkeligheden er Jorden ca. 107 gange Solens bredde væk.</p>',
+    ærligt: `<p>Overfladen er tegnet af programmet. I virkeligheden er der ca. 4 millioner "bobler" (granuler) på én gang, hver ca. 1.500 km bred. Her er de tegnet ca. 7-10 gange for brede, og de ændrer sig langt langsommere: En rigtig granule lever kun ca. 10-20 minutter. Solpletterne er pynt og står ikke, hvor de er på Solen i dag. Hvor mange der er, skifter med Solens 11-årige cyklus: Ved minimum kan der gå uger uden en eneste plet, og ved maksimum ses mange grupper på én gang. Solen var ved maksimum omkring 2024-2025, så nu bliver der langsomt færre. Koronaen er i virkeligheden ca. en million gange svagere end Solens skive. Med det blotte øje kan man kun se den, når Månen dækker hele Solen (se ${gå('solsystem:formoerkelser', 'Formørkelser')}). Her er den tegnet meget kraftigere, og strålerne sidder ikke, hvor de er på Solen i dag.${LAV_KVALITET ? '' : ' Buerne er også tegnet. De er lige så store som nogle af de største, og de rejser sig og falder på ca. ${BUE_SEKUNDER} sekunder. Rigtige buer holder tit i dage eller måneder.'} Med "Jorden ved siden af" står Jorden i den rigtige størrelse, men alt for tæt på. I virkeligheden er Jorden ca. 107 gange Solens bredde væk.</p>`,
   },
 
   lav(gruppe, { opdaterKnapper, kamera, verden }) {
@@ -274,6 +279,7 @@ export default {
         skift: (til) => {
           med.visible = til;
           sol.korona.styrke(til ? 0.55 : 1); // så den lille Jord kan ses
+          sol.buer?.holdFri(til ? JORD_PLADS : null);
           kamera(til
             ? { retning: [0.1, 0.12, 1], radius: SOL_R * 1.45, mål: [SOL_R * 0.3, 0, 0], drej: false, flyv: false }
             : { retning: [0.15, 0.25, 1], radius: SOL_R, drej: true, flyv: false });
@@ -296,7 +302,7 @@ export default {
       test: {
         radier: () => ({ sol: SOL_R, jorden: JORD_R }), jordenVist: () => med.visible,
         shader: () => sol.materiale.name, pletter: sol.synlige,
-        korona: sol.korona.tilstand, buer: () => sol.buer?.tilstand() ?? null,
+        korona: sol.korona.tilstand, buer: () => sol.buer?.tilstand() ?? null, buested: () => sol.buer?.sted() ?? null,
       },
     };
   },

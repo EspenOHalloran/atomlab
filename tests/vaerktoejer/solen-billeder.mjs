@@ -1,7 +1,7 @@
 // Solen: billeder med fuld grafik og en fast tid, så før og efter kan sammenlignes, og tiden pr. billede tæt på Solen
 // (3D-reviewets nr. 2, 22. december 2026).
-// Brug: node tests/vaerktoejer/solen-billeder.mjs <navn> [størrelser, fx pc,tablet] [billeder, fx hele,rand,korn,jorden] [tider, fx 14]
-// Billederne lægges i tests/billeder/solen/<navn>. "tid" i stedet for billeder måler kun, hvor længe et billede er om at blive tegnet
+// Brug: node tests/vaerktoejer/solen-billeder.mjs <navn> [størrelser, fx pc,tablet] [billeder, fx hele,rand,korn,jorden,bue] [tider, fx 14]
+// DSF=2 giver skarpe billeder til dokumenterne. Billederne lægges i tests/billeder/solen/<navn>. "tid" og "tidhele" i stedet for billeder måler kun, hvor længe et billede er om at blive tegnet
 // (testbrowseren regner på processoren, så brug tallene til at sammenligne, ikke som tabletens).
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 
@@ -16,12 +16,13 @@ const STOP = {
   rand: { mål: [4.2, 2.6, 0], afstand: 8 }, // kanten tæt på
   korn: { mål: [0, 0, 4], afstand: 4.2 }, // overfladen tæt på (her hakkede tabletten)
   jorden: { jorden: true },
+  bue: { bue: true }, // den højeste bue tæt på (kun pc, touch har ingen)
 };
 const UD = billedmappe(`solen/${navn}`);
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 for (const s of valgte) {
   const [width, height, touch] = STØRRELSER[s];
-  const ctx = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+  const ctx = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: Number(process.env.DSF ?? 1) });
   await ctx.addInitScript(() => {
     let f = 12345; // fast tilfældighed (mulberry32)
     Math.random = () => { f = (f + 0x6d2b79f5) | 0; let t = Math.imul(f ^ (f >>> 15), 1 | f); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -33,8 +34,9 @@ for (const s of valgte) {
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log(`${s} ${m.type()}: ${m.text().slice(0, 300)}`); });
   await page.goto(`${ADRESSE}/?test#solsystem`);
   for (const bil of billeder) {
-    const stop = STOP[bil] ?? STOP.korn;
-    for (const t of bil === 'tid' ? [tider[0]] : tider) {
+    const måling = bil.startsWith('tid'); // tid: tæt på overfladen, tidhele: hele Solen
+    const stop = bil === 'tidhele' ? STOP.hele : STOP[bil] ?? STOP.korn;
+    for (const t of måling ? [tider[0]] : tider) {
       await page.evaluate(async ([stop, t]) => {
         const { verden } = await import('/js/scene3d.js');
         const S = atomlabTest.solsystem;
@@ -45,15 +47,16 @@ for (const s of valgte) {
         if (stop.jorden) { S.trykPå('Jorden ved siden af'); S.kameraFrem(); verden.styring.autoRotate = false; }
         S.spol(t);
         S.sætTid('pause');
+        if (stop.bue) stop.mål = S.fænomen().buested()?.map((x) => x * 1.1);
         if (stop.mål) {
           const k = verden.kamera, m = verden.styring.target;
           verden.målAfstand = null;
           m.set(...stop.mål);
           verden.styring.minDistance = 0.5;
-          k.position.copy(m).add(k.position.clone().set(0.1, 0.12, 1).setLength(stop.afstand));
+          k.position.copy(m).add(k.position.clone().set(0.1, 0.12, 1).setLength(stop.afstand ?? 5));
         }
       }, [stop, t]);
-      if (bil === 'tid') {
+      if (måling) {
         const ms = await page.evaluate(async () => {
           const { verden } = await import('/js/scene3d.js');
           const gl = verden.renderer.getContext(), px = new Uint8Array(4), liste = [];
@@ -65,7 +68,7 @@ for (const s of valgte) {
           }
           return liste.sort((a, b) => a - b)[4];
         });
-        console.log(`${s}: ${ms.toFixed(0)} ms pr. billede tæt på overfladen (midten af 9)`);
+        console.log(`${s}: ${ms.toFixed(0)} ms pr. billede ${bil === 'tid' ? 'tæt på overfladen' : 'med hele Solen'} (midten af 9)`);
         continue;
       }
       await page.waitForTimeout(1500);
