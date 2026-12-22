@@ -8,6 +8,7 @@ import { glød, prikTekstur } from '../kosmos/faelles.js';
 import { fuld, stiplet } from './streg.js';
 import { lavLinse, LINSE_KVALITET, LINSE_PC } from '../kosmos/linse.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
+import { lavKugler } from './kerne.js';
 
 const prikker = (antal, størrelse) => {
   const geo = new THREE.BufferGeometry();
@@ -161,6 +162,25 @@ const LYS = {
     vippet.add(p);
     g.add(vippet, glød(new THREE.Color(1, 0.85, 0.6), 1.4, 0.5));
     return { gruppe: g, opdater(dt) { p.rotation.y += dt * 0.12; } };
+  },
+
+  // Hvor stopper det periodiske system? (gåde 6): en lille kerne af 34 kugler i Værkstedets farver, der dirrer, så man ser,
+  // at den har svært ved at holde sammen (stille med "Reducer bevægelse")
+  grundstof119() {
+    const g = new THREE.Group();
+    const k = lavKugler({ protoner: 14, neutroner: 20, r: 0.62 });
+    k.pak();
+    k.tegn(0);
+    g.add(k.gruppe, glød(new THREE.Color(1.3, 0.5, 0.4), 5.4, 0.22));
+    return {
+      gruppe: g,
+      opdater(dt, tid) {
+        if (dt > 0) k.midt[0].ryst = ROLIG ? 0 : 0.05 + 0.05 * Math.max(0, Math.sin(tid * 1.6)); // dirrer op og falder til ro igen
+        k.gruppe.rotation.y += ROLIG ? 0 : dt * 0.15;
+        k.tegn(tid);
+      },
+      test: () => ({ kugler: k.N, ryst: k.midt[0].ryst }),
+    };
   },
 
   // Hvor stopper kvanteverdenen? (Kvantefysik PR 3): en bagvæg, hvor prikker lander én ad gangen og bliver til striber,
@@ -426,7 +446,7 @@ function lavSortHul() {
 // Hver lampes farve (skæret bag lampen og lyset på skinnen under den, js/gaader/skinne.js)
 export const LAMPEFARVE = {
   antistof: [1.0, 0.75, 0.5], begyndelsen: [0.5, 0.8, 1.0], liv: [0.3, 0.55, 1.2], sorthul: [1.0, 0.55, 0.3],
-  planet9: [1.0, 0.76, 0.4], moerktstof: [0.85, 0.7, 1.0], kvante: [0.4, 0.8, 1.2],
+  planet9: [1.0, 0.76, 0.4], moerktstof: [0.85, 0.7, 1.0], kvante: [0.4, 0.8, 1.2], grundstof119: [1.0, 0.42, 0.42],
 };
 export const lampeFarve = (id) => new THREE.Color(...(LAMPEFARVE[id] ?? [0.6, 0.75, 1]));
 

@@ -601,7 +601,8 @@ export const GÅDER = [
       ærligt: `<p>Banerne er de rigtige fra JPL (20. november 2026), set lige oppefra, så man ikke ser, hvor meget de hælder. Med en godt målt bane menes her en, der er målt over mindst et år. Tiden er spolet frem: Ét sekund er ca. 200 år, og prikkerne starter, hvor småkloderne er nu. Næsten alle er tæt på Solen, for det er kun dér, man kan se dem.</p>
         <p>Planet 9's bane er et bud: størrelsen fra skønnet i 2025 og drejet modsat de seks, som Batygin og Brown foreslog i 2016. Hvor på banen den skulle være, ved ingen, så kloden er tegnet ved det fjerneste punkt, hvor en planet går langsomst og er længst tid. Kloden er tegnet alt for stor. Felterne på himlen til sidst er en tegning af, hvordan Rubin tager billeder, ikke de rigtige felter. ${STREG_FORKLARING}</p>`,
     },
-  },  // Kvantefysik PR 3 (20. november 2026, drejebog-kvantefysik.md afsnit 5 og jeres svar 4): ingen egen scene. Lyset står
+  },
+  // Kvantefysik PR 3 (20. november 2026, drejebog-kvantefysik.md afsnit 5 og jeres svar 4): ingen egen scene. Lyset står
   // bag kortet, og efter gættet står linjen og knappen til bænken ("Større …") nederst i billedet, som Livets begyndelse.
   // Kilderne står i docs/fakta-kvantefysik.md afsnit 1 og 6 og docs/fakta-kvantefysik/faktatjek-stoerre.md.
   {
@@ -679,6 +680,92 @@ export const GÅDER = [
       <p><b>Kollaps-teorierne</b> er noget andet: De siger, at bølgen falder sammen af sig selv, når tingene bliver store nok, og det kan testes. Den enkleste udgave af Roger Penroses idé blev udelukket i 2020 af et forsøg dybt under et bjerg i Italien.</p>
       <p><b>Schrödingers kat</b>, der skulle være både levende og død, fandt Erwin Schrödinger på i 1935 som en indvending. Han kaldte det selv et latterligt tilfælde og ville vise, at noget var galt.</p>`,
     ærligt: '<p>"Målt eller gæt?" er forenklet. At ingen kan se striber med en fodbold, er næsten sikkert: Bølgen er alt for lille, og luft og lys røber vejen. Det åbne spørgsmål er, om kvantefysikken i princippet gælder for alt.</p>',
+  },
+  // Gåde 6 (22. december 2026, jeres svar 14. november 2026: navnet, og 119 som krog). Kilderne og drejebogen står i
+  // docs/fakta-gaader-grundstof119.md (numrene i kommentarerne er rækkerne dér). Slå "Tjek igen" op, før en tekst ændres.
+  {
+    id: 'grundstof119',
+    navn: 'Grundstof 119', // det korte navn under lyset på skinnen
+    størrelse: -14, // en tung kerne er ca. 1,6 · 10⁻¹⁴ m bred
+    spørgsmål: 'Hvor stopper det periodiske system?',
+    linje: 'Nummer 118 er lavet. Kan man lave nummer 119?',
+    om: 'Alt omkring dig er lavet af grundstoffer. De fleste findes i naturen, men de tungeste har forskere selv lavet, og hvert nyt får sin egen plads i det periodiske system. Er der plads til flere?',
+    dato: 'Sådan stod det i december 2026',
+    ord: ['halveringstid'],
+    trin: [
+      {
+        overskrift: 'Hvad ved vi?',
+        fortæl: 'De tungeste grundstoffer laver man ved at skyde to atomkerner sammen.',
+        gør: 'Tryk »Skyd« i billedet, til det lykkes.',
+        svar: 'Sådan blev nummer 118, oganesson, lavet i 2002. Halveringstiden er ca. 0,7 millisekunder: Så er halvdelen af atomerne væk.', // nr. 2-3
+        så: 'Alle protoner har plus-ladning og skubber til hinanden. Jo flere der er i kernen, jo sværere er det at holde sammen på den, og 118 er det højeste nummer, nogen har lavet.', // nr. 1 og 5
+      },
+      {
+        overskrift: 'Hvad ved vi ikke?',
+        spørg: 'Målt eller gæt? »Længere ude er der en ø af tunge kerner, der lever længere.«',
+        gæt: {
+          valg: [
+            { tekst: 'Målt', efter: 'Nej. Ingen har nået øen endnu.' },
+            { tekst: 'Gæt', efter: 'Rigtigt. Den er regnet ud, men ingen har nået den endnu.' },
+          ],
+          rigtigt: 1,
+        },
+        så: 'Øen skulle ligge ved ca. 184 neutroner, og de tungeste kerner, man har lavet, mangler mindst 7. De fleste gætter på, at kernerne dér lever i minutter eller dage, men ingen ved det.', // nr. 13, 14 og 16
+      },
+      {
+        overskrift: 'Hvordan finder vi ud af det?',
+        spørg: 'Hvordan kan forskerne finde ud af, hvor det stopper?',
+        måder: [
+          { tekst: 'Skyd nummer 119 sammen', efter: 'Japan begyndte i 2018 og Rusland i maj 2026. Ingen har meldt om et atom endnu (22. december 2026).' }, // nr. 9
+          { tekst: 'Lav kerner med flere neutroner', efter: 'Så kommer man tættere på øen. Men de kerner, man kan skyde med, har for få neutroner.' }, // nr. 16
+          { tekst: 'Regn på det', efter: 'Forskere har regnet på atomer helt op til nummer 172, men ingen ved, om deres kerner kan findes.' }, // nr. 19
+        ],
+        så: 'I USA leder forskere i Berkeley efter nummer 120, og de begyndte i 2025. Lykkes det for nogen, får det periodiske system en helt ny række.', // nr. 11
+      },
+    ],
+    slut: 'Nummer 118 er lavet. Om 119 kan laves, og hvor det periodiske system stopper, ved ingen.',
+    ven: 'Forskere prøver lige nu at lave grundstof nummer 119, og ingen ved, hvor det periodiske system stopper.',
+    nyt: null,
+    løst: null,
+    seDet: ['system:118', 'Se det selv: Det periodiske system'],
+    nørd: `
+      <p><b>Sådan blev 118 lavet:</b> I Dubna i Rusland skød forskere derfra og fra Livermore i USA calcium-48 mod californium-249. Calcium har 20 protoner og californium 98, og 20 + 98 = 118. De to kerner har 297 partikler tilsammen. Tre neutroner ryger ud, og tilbage er oganesson-294. Det blev godkendt i december 2015, og det er stadig den eneste slags oganesson, nogen har lavet.</p>
+      <p><b>Kæden:</b> Oganesson sender en alfapartikel ud (2 protoner og 2 neutroner) og bliver til livermorium, nummer 116. Efter ca. 10 millisekunder bliver det til flerovium, nummer 114, og efter ca. 0,16 sekunder til copernicium, nummer 112, som deler sig i to efter ca. 2 millisekunder. Flerovium-286 kan også dele sig med det samme. Det er kæden, der viser forskerne, hvad de har lavet.</p>
+      <p><b>Næsten alle skud rammer forbi:</b> I 2024 fortalte Berkeley, at de skød titanium mod plutonium i 22 dage og fik to atomer af nummer 116. Med ca. 6 billioner kerner i sekundet er det ca. 6 milliarder milliarder skud pr. atom. Kernerne fløj med ca. en tiendedel af lysets fart.</p>
+      <p><b>Hvornår tæller det?</b> Et nyt grundstof tæller, når kernen lever i mindst en hundrede-billiontedel af et sekund. Det er ca. den tid, det tager at få elektroner om sig.</p>
+      <p><b>Er 137 det sidste?</b> Nej, det kom fra en for enkel udregning. Bedre udregninger når til omkring 170, og heller ikke dér ved man, om det stopper. Det svære er nok kernerne, ikke elektronerne.</p>
+      <p><b>Er oganesson en ædelgas?</b> Det står i samme søjle som helium og neon, men udregninger siger, at det nok er et fast stof ved stuetemperatur. Ingen har haft nok af det til at se efter.</p>`,
+    ærligt: '<p>Øen er ikke et vildt gæt. Målinger viser, at de tungeste kerner lever længere, jo flere neutroner de har, men ingen kerne på øen er set. Man har kun lavet få atomer af oganesson, så halveringstiden er usikker.</p><p>At ingen har meldt om nummer 119, bygger på det, vi kunne finde 22. december 2026. Forskerne i Rusland ventede selv de første svar i efteråret 2026.</p>',
+    // Scenen i 3D (js/gaader/grundstof119.js). Kæden og tallene: nr. 3-4, 7-8, 13 og 16 i faktafilen. "Under et sekund": 0,7 ms,
+    // 10 ms, 0,16 s og 1,9 ms lagt sammen er ca. 0,17 s
+    scene: {
+      start: 'En calciumkerne med 20 protoner skal ramme en californiumkerne med 98. 20 + 98 = 118.',
+      forbi: 'Forbi! Kernerne er så små, at næsten alle skud rammer ved siden af.',
+      preller: 'De rørte hinanden, men plus skubber til plus, og de prellede af.',
+      smelter: 'De smeltede sammen! Tre neutroner ryger ud.',
+      kæde: [
+        'Nummer 118: oganesson. Kernen er alt for stor og kan ikke holde sammen ret længe.',
+        'En alfapartikel med 2 protoner fløj ud, så nu er det nummer 116, livermorium.',
+        'Én til. Nu er det nummer 114, flerovium.',
+        'Og én til. Nu er det nummer 112, copernicium.',
+      ],
+      deler: 'Til sidst deler kernen sig i to. I virkeligheden er det hele forbi på under et sekund.',
+      kort: 'Hver firkant er en slags atomkerne. De blå er stabile eller næsten stabile. De røde er 118 og kernerne, den bliver til.',
+      kortSvar: 'Dét er målt, der har farve. Øen er et bud: ca. 7 neutroner længere ude end den tungeste kerne, nogen har lavet.',
+      maskine: 'Et magnetfelt bøjer kernerne rundt, og de får fart på for hver omgang. Til sidst rammer de en tynd plade.',
+      skyd: 'Skyd',
+      igen: 'Skyd igen',
+      byg: 'Byg nummer 118 i Værkstedet',
+      navne: {
+        ca: 'calcium-48', caP: '20 protoner', cf: 'californium-249', cfP: '98 protoner',
+        kerner: [[118, 'oganesson'], [116, 'livermorium'], [114, 'flerovium'], [112, 'copernicium']],
+        alfa: 'alfapartikel', neutroner: '3 neutroner', delt: 'to mindre kerner', to: 'delt',
+        protoner: 'protoner (nummeret)', neutronAkse: 'neutroner', stabile: 'stabile kerner', nr118: 'nummer 118',
+        lavet: 'flest til nu: 177', ø184: 'øen: ca. 184', øen: 'øen (et bud)', nr119: '119?', cyklotron: 'cyklotron', plade: 'tynd plade',
+      },
+      ærligt: `<p>I scenen lykkes hvert tredje skud. I virkeligheden kræver det milliarder af milliarder. Kerner, der rører hinanden, preller sjældent bare af: Tit hænger de sammen et øjeblik og deler sig igen. Oganesson lever flere sekunder i scenen i stedet for under et millisekund, og kædens trin er ikke lige lange i virkeligheden.</p>
+        <p>Kerner er ikke hårde kugler, og protoner og neutroner har ingen farve. Elektronerne er ikke tegnet. På kortet mangler de tusindvis af ustabile kerner, man også har målt. Maskinen er tegnet meget enkelt: En rigtig cyklotron har mange flere omgange. ${STREG_FORKLARING}</p>`,
+    },
   },
 ];
 

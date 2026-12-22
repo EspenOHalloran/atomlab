@@ -3,7 +3,7 @@
 // hentet (10a).
 import { lyd } from './lyd.js';
 import { NØGLER } from './data/faenomener.js';
-import { hentetSkærm } from './skaerme.js';
+import { hentetSkærm, hentSkærm } from './skaerme.js';
 
 // Et sted i træet, som skærmen skal gå til, når den starter (fx Olympus Mons fra Ordbogen): { skærm, sted }
 let ventSted = null;
@@ -97,7 +97,8 @@ export function tagVentSted(skærm) {
 // Knapper med data-gaa="skærm:id" (eller bare "skærm", eller "skærm:id:sted") i teksterne åbner et fænomen et andet sted,
 // data-gaa="system:55" et grundstof i Det periodiske system, data-gaa="gaader:sorthul" et kort i Gåderne og
 // data-gaa="liv:protein" "Fra opskrift til protein" i Liv, data-gaa="molekyler:bytte" "Giv elektroner" i Molekyler og
-// data-gaa="opdagelser:huygens" en bog i Opdagelserne (og "opdagelser:einstein:energien" et opslag i bogen)
+// data-gaa="opdagelser:huygens" en bog i Opdagelserne (og "opdagelser:einstein:energien" et opslag i bogen) og
+// data-gaa="vaerksted:118" et grundstof i Værkstedet
 document.addEventListener('click', (h) => {
   const b = h.target.closest?.('[data-gaa]');
   if (!b) return;
@@ -114,6 +115,15 @@ document.addEventListener('click', (h) => {
     return;
   }
   if (skærm === 'gaader') return åbnGåde(id);
+  // Et grundstof i Værkstedet (data-gaa="vaerksted:118", gåden om grundstof 119), på samme måde som fra Det periodiske system:
+  // Værkstedet hentes først, så opgaven "Byg …" (eller atomet, hvis det er opdaget) er klar, når skærmen vises
+  if (skærm === 'vaerksted') {
+    const nr = Number(id);
+    if (!(nr >= 1 && nr <= 118)) return;
+    lyd.klik();
+    hentSkærm('vaerksted').then((v) => { v.åbnGrundstof(nr); location.hash = '#vaerksted'; }).catch(() => {});
+    return;
+  }
   if (skærm === 'liv') {
     lyd.klik();
     if (location.hash === '#liv' && hentetSkærm('liv')) hentetSkærm('liv').visDel(id);
