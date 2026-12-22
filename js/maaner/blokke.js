@@ -249,8 +249,9 @@ const skyggeVertex = (R, halv = false) => /* glsl */ `
     // Strålen følges ikke ned til den ujævne jord: Så sprang et hjørne fra en bakketop til dalen bagved, når Solen flyttede
     // sig lidt, og hele stykker af skyggen kom og gik med ▶. Højden afhænger ikke af Solen, så den kan ikke springe (men
     // længden er mindre præcis på ujævn jord). Det, der ligger begravet, får en negativ afstand og klippes væk ved jorden
-    // (med 0 kom der en falsk, sort kant bag sten på en skråning).
-    float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), 0.06);` : 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);'}
+    // (med 0 kom der en falsk, sort kant bag sten på en skråning). Skyggen bliver højst 5 gange stenens højde, og i lav sol
+    // højst som på flad jord: På en skråning væk fra Solen landede den ellers langt forbi dalen, hvor der ingen skygge er.
+    float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.2));` : 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);'}
     vT = t;
     gl_Position = vec4((b.xz - t * uL.xz - uFelt.xy) * uFelt.z, 1.0 - 2.0 * min(t / uT, 1.0), 1.0);
   }`;
