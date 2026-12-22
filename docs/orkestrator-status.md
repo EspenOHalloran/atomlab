@@ -1,15 +1,16 @@
 # Orkestratoren: status
 
-*Opdateret 22. december 2026 kl. 22.05 (dansk tid) af orkestrator (11), session_01VDmQu7XY78yxnrK7BxoWpz, led 5 af 8, som følger [prompt-orkestrator-22dec-11.md](prompt-orkestrator-22dec-11.md). Afløseren: [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 22. december 2026 kl. 22.20 (dansk tid) af orkestrator (11), session_01VDmQu7XY78yxnrK7BxoWpz, led 5 af 8, som følger [prompt-orkestrator-22dec-11.md](prompt-orkestrator-22dec-11.md). Afløseren: [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (22. december kl. 22.05 dansk tid, tre af tre pladser):**
-  - Lys og farver · PR 2 "Solens kant" (resten): session_01VDmQu88J9JAQZZQFG7pzcB, `claude/lys-2`, prøve nr. 28. Bygget og faktatjekket, de sidste tests kører.
+- **Kører (22. december kl. 22.20 dansk tid, tre af tre pladser):**
+  - Lys og farver · PR 3 "Laboratoriet" (første halvdel): session_01VDmQuAnHTQDmNZJjxsFYJH, `claude/lys-3`, prøve nr. 32.
   - Videnskabsfolkene · Newton N2: session_01VDmQu8vifDoG4PLv9HBhbF, `claude/newton-n2`, prøve nr. 30. Bygget, de sidste tests kører.
   - Solsystemet · Ankomst på Mars, Jupiter og Saturn (2): session_01VDmQu7W9XVCmAkZ5banxvq, `claude/ankomst-2`, prøve nr. 31. Koden er skrevet, resten mangler.
-- **Færdige, men venter på jeres ja til merge** (tilladelsessystemet afviste den): #808 Færre gæt PR 3 (session_01VDmQuBoBK3r12q41f4BHMZ, prøve nr. 27) og #806 Gåde 6 (session_01VDmQu98YKT2RL7ZL89gNrF, prøve nr. 26, har en konflikt i et testdokument).
-- **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24), Newtons drejebog (#802) Lys og farver PR 1 (#804, prøve nr. 25) og Newtons forside (#807, prøve nr. 29).
+- **Godkendt af jer 22. december ("ja, merge både 808 og 806"), men skal have main flettet ind først:** #808 Færre gæt PR 3 (session_01VDmQuBoBK3r12q41f4BHMZ, prøve nr. 27) og #806 Gåde 6 (session_01VDmQu98YKT2RL7ZL89gNrF, prøve nr. 26, har en konflikt i et testdokument).
+- **Jeres ord til natten (22. december kl. ca. 22.15):** "Jeg går i seng nu. Du er chefen. Du træffer beslutninger hvis nødvendigt." Rammerne står i [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md).
+- **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24), Newtons drejebog (#802) Lys og farver PR 1 (#804, prøve nr. 25) Newtons forside (#807, prøve nr. 29) og Lys og farver PR 2 (#810, prøve nr. 28).
 - **Spørgsmål til jer:** de nye gæt (bygget i N2) eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
