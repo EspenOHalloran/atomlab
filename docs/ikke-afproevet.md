@@ -72,12 +72,12 @@
   - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
   - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
   - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).
-- **15. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
-  - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
-  - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
-  - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
-  - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.
 - **15. "Næste tur: … ›" efter en tur (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp):**
   - *Gør:* Lad ham tage en kort tur færdig, fx "Dit første atom", og se, hvad han trykker på til sidst.
   - *Se efter:* Ser han "Næste tur: Når atomer mødes ›" ved siden af "Byg videre selv", og ved han, hvad de to knapper gør? Prøv også "Næste tur" efter "Rundt om Solen" og efter en bog.
   - *Godt nok:* Han vælger selv en af dem uden at spørge, og kortet skal ikke rulles.
+- **16. Detaljer længere ud på Normal (Iris Xe, ca. 5 min):**
+  - *Hvor:* "Stå på månerne" på Europa med måleren og Grafik på Normal.
+  - *Gør:* Drej ca. 90° til højre for Jupiter, så I ser bakkerne. Tryk "Nulstil", stå stille i 30 s, og tryk "Kopiér". Slå "Detaljer længere ud" fra i måleren, tryk "Nulstil", stå stille i 30 s igen, og tryk "Kopiér". Slå den til og fra et par gange, og se på bakkerne lidt væk.
+  - *Se efter:* Ligner bakkerne is, eller ligner fladerne foldet stof? Er skyggerne stadig fine? Deres former er ens, men mørke skråninger langt væk har også fået mønstret (ca. 22 % af de mørke pixel mod højre skifter lidt, lysstyrken er i gennemsnit den samme). Flimrer noget, når I drejer langsomt?
+  - *Godt nok:* højst 1 ms mere pr. billede med kontakten til, og billederne følger skærmen som før. Ellers rulles det tilbage.
