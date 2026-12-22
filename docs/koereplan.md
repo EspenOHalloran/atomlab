@@ -26,6 +26,16 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: **planen er skrevet 3. december 2026** ([plan-batteri-tur.md](plan-batteri-tur.md), spor Batteriet, [lige-nu/batteriet.md](lige-nu/batteriet.md)): turen i 4 trin, køen vist med ionerne i 3D og en tabel over hvert panel og hver knap. Jeres svar 3. december: "Go til dine anbefalinger" (4 trin, tonen ud, SF3 med i PR 1 nu). Tre PR'er, hver i sin session med et go: PR 1 køen i 3D og SF3, PR 2 turen og PR 3 mindre på skærmen i laboratoriet, **alle lavet 3. december 2026**. Venter på prøven.
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
+## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
+Én session og én PR pr. linje, højst to ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
+1. Eftersynet, fund 1, 3, 5 og 7 (Forløb, medium). Samtidig 3D 1a og 4: de blå pletter væk og ankomst fra natsiden på Jorden (Småting, høj).
+2. Turlinjen med "Alle ture", "Næste tur", "Overrask mig" og fund 10 (Forløb, høj). Samtidig 3D 3 og 6: plasma i Stjerneovnen og glimt, der lyser (Småting, xhigh).
+3. P1 og P2: fanen med navn, og højre panel foldet i Solsystemet (Forløb, høj). Samtidig 3D 2: Solens korona, buer og zoom (Småting, xhigh).
+4. Fund 2 og 4: plads i Værkstedet og Kosmos' forside (Forløb, høj). Samtidig 3D 1b: Mælkevejen fra et rigtigt kort (Småting, høj, først kilde, licens og domæne).
+5. 3D 5: lampe og skygger på kvantebænken (høj). Ankomsten på Mars, Jupiter og Saturn, når I har set Jorden. 3D 7 (Big Bang) venter, til I har set Stjerneovnen.
+
+**Planen for færre gæt i turene** (go givet før, Forløb, kun et dokument) tages, når Forløb har en ledig plads.
+
 ## Venter på et go
 - **Grafikindstillingen "Høj" på pc'er, der kan klare det (jeres go 7. december 2026):** efter L4 (Titan), [prompt-grafik-hoej.md](prompt-grafik-hoej.md). Skygger og detalje tæt på først, kun ét ekstra niveau.
 - **Land på månerne, opprioriteret (jeres ønske 6. december 2026):** "opprioritere at lande på månerne. Og virkelig give den gas med flot 3d." Punkt 5 i sporet Måner ([lige-nu/maaner.md](lige-nu/maaner.md)): drejebog først, så byggetrin. **Drejebogen er skrevet 6. december 2026** ([drejebog-maaner-landing.md](drejebog-maaner-landing.md)): én tur i 6 trin på Europa, Enceladus og ved Titans sø Ligeia Mare, byggetrin L1-L5 (xhigh, max til L4 Titan). L1 og L2 (Europa: isen, landingen og turens trin 1-2) er lavet 6.-7. december 2026, og L3 (Enceladus) er næste (go fra orkestratoren, [prompt-maaner-orkestrator.md](prompt-maaner-orkestrator.md)). Går foran de andre nye dele (Mørkt stof venter stadig på prøven). **Kvaliteten i top (jeres krav samme dag):** fortælling, UI/UX og 3D; effort xhigh, max til svære shadere. Gælder også asteroidebæltet.
