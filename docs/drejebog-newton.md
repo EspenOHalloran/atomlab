@@ -1,6 +1,6 @@
 # Drejebog: Isaac Newton, stenen og Månen
 
-*Opus' udkast 22. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Newton" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), afsnit 8, startet af orkestratoren). Bog nr. 10 på listen, på hylden står den mellem Rømer (1676) og Ørsted (1820). Bygges med `js/bog.js` som [Galileis bog](drejebog-galilei.md). Faktagrundlaget er [fakta-videnskabsfolk/newton.md](fakta-videnskabsfolk/newton.md) (Fable 15. november 2026, Opus' noter og jeres svar 17. november 2026). Det, noterne bad drejebogen slå op (kanonkuglen, en figur til stilen, s. 401 og titelbladet), er gjort (afsnit 14). Intet er bygget. Valgene står i afsnit 16.*
+*Opus' udkast 22. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Newton" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), afsnit 8, startet af orkestratoren). Bog nr. 10 på listen, på hylden står den mellem Rømer (1676) og Ørsted (1820). Bygges med `js/bog.js` som [Galileis bog](drejebog-galilei.md). Faktagrundlaget er [fakta-videnskabsfolk/newton.md](fakta-videnskabsfolk/newton.md) (Fable 15. november 2026, Opus' noter og jeres svar 17. november 2026). Det, noterne bad drejebogen slå op (kanonkuglen, en figur til stilen, s. 401 og titelbladet), er gjort (afsnit 14). Intet er bygget. Valgene i afsnit 16 er besvaret af orkestratoren samme dag, så N1 kan bygges.*
 
 **Det nye siden faktagrundlaget:**
 1. **Newtons egen tegning er fundet, og den er fri.** Den står i *A Treatise of the System of the World* (London 1728), et år efter hans død: en skraveret Jord med et bjerg på toppen, buer til D, E, F og G og hele ringe udenom. Den er så god, at hele turen foregår **inde i tegningen**.
@@ -181,7 +181,7 @@ Bevægelseslovene (de fortjener deres egen plads og kommer kun, hvis I vil), pri
 | **Tegningen** | *A Treatise of the System of the World*, London 1728, Wellcome Library, archive.org `b30538567`, `n36` (2.080 × 3.644 px). Teksten står på `n34`, `n35` og `n38` (s. 5-7) | **Public Domain Mark** (archive.orgs felt `rights`, læst 22. december 2026). **Sikker** | Klippet ind til tegningen, ca. 120 KB |
 | Tegningerne i turen og gåden | Vores egne (lærred i 2D) | Vores | `js/bog/newton.js`, `js/bog/newton-gaade.js` |
 
-I alt ca. 870 KB, under Retningens 1 MB. **Domænerne:** archive.org, library.si.edu, en.wikipedia.org og newtonproject.ox.ac.uk svarede 22. december 2026. `thumb.wikimedia.org` svarede også, men har før været lukket igen (Galilei G1), så N1 prøver den først.
+I alt ca. 870 KB, under Retningens 1 MB. **Domænerne:** archive.org, library.si.edu, en.wikipedia.org og newtonproject.ox.ac.uk svarede 22. december 2026. `thumb.wikimedia.org` står på listen over åbne domæner igen (orkestratoren, 22. december 2026).
 
 ## 12. Ordene
 Ingen nye fagord i turen. "Jordradius" forklares i gåden ("en jordradius er vejen fra Jordens midte til overfladen, 6.371 km"), og "Paris-fod" ved s. 406 ("32,5 cm"). **Forslag:** *Tyngdekraft* mangler i Ordbogen (kun *Bane* findes). Den får en linje i N3: "Tyngdekraft (eller tyngde): Alt stof trækker i alt andet stof. Jo mere stof, jo hårdere, og jo længere væk, jo svagere. Den får en sten til at falde og holder Månen i sin bane om Jorden." (186 tegn)
@@ -238,4 +238,4 @@ Alt fra faktafilen har kilde og sikkerhed dér. **Nyt eller slået op 22. decemb
 5. **Byggetrin:** Anbefalet: fem små (N1-N5). Eller fire, hvor turen laves på én gang (hurtigere, men sessionen kan komme over grænsen).
 6. **2D eller 3D:** Anbefalet: bogen i 2D og kun Gør det selv i 3D. Eller en ny scene ved Jorden i Solsystemet, hvor man kaster stenen i 3D (stort, et andet spor, kan skrives i idéerne).
 
-**Svar:** *(venter)*
+**Svar (valgt af orkestratoren 22. december 2026, kan ændres af jer):** Alle seks anbefalinger: 1) stenen, 2) de to nye gæt, 3) gåden i to dele, 4) fire sider, 5) fem byggetrin (N1-N5), 6) bogen i 2D og Gør det selv i det 3D, der findes. **Om 2:** Jeres svar fra 17. november gælder stadig (fire trin, to gæt og de to ure). Kun gættenes tekst er ny. I kan vælge om, indtil N2 bygges (begge udgaver står i [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md) under "Spørgsmål til jer").
