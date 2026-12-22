@@ -47,6 +47,7 @@ let valgtKerne = 'u235';
 let langsom = true;
 let forløb = null; // { fase, tid, par }
 let sete = new Set(); // hvilke par man har set
+const LAMPE_FREM = 5; // lampen ved et glimt står foran kernen (radius ca. 3,5), så man ser den lyse på den
 
 // Del 2
 const KOLONNER = 14;
@@ -155,7 +156,7 @@ export function lavReaktor() {
   rodKæde.visible = false;
   rodEffekt.visible = false;
   verden.scene.add(rodKerne, rodKæde, rodEffekt);
-  effekter = new Effekter(rodEffekt);
+  effekter = new Effekter(rodEffekt, { lampe: 0.6 }); // (lampen lyser på kernerne omkring et glimt)
 
   // Del 1: målkernen
   mål = new Atom();
@@ -292,6 +293,7 @@ function sætTilstand(ny, første = false) {
   tilstand = ny;
   // Skygge i krogene (G4) kun på urankernen i del 1: I kædereaktionen står brændslet så langt fra hinanden på en flad
   // plade, at den ikke kunne ses (målt 22. november 2026), men koster det samme
+  effekter?.lampe.sluk();
   brugKrogskygge(ny === 'kerne' ? KERNE_SKYGGE : null);
   rodKerne.visible = ny === 'kerne';
   rodKæde.visible = ny === 'kæde';
@@ -769,7 +771,7 @@ function rammer() {
     // Uran-238 fanger neutronen og bliver til uran-239
     mål.sætStraks(92, 147, 0);
     mål.sætStatus('ustabil');
-    effekter.glimt(new THREE.Vector3(), 6, new THREE.Color(3, 2.8, 1.6), 0.7);
+    effekter.glimt(new THREE.Vector3(), 6, new THREE.Color(3, 2.8, 1.6), 0.7, LAMPE_FREM);
     effekter.skyd(new THREE.Vector3(), new THREE.Vector3(0.3, 1, 0.2), 'gamma', 40);
     lyd.opdaget();
     forsøgFærdigt();
@@ -780,7 +782,7 @@ function rammer() {
   if (langsomt && r > 0.86 && !sikkerSpaltning) {
     // Nogle gange bliver neutronen bare fanget
     mål.sætStraks(92, 144, 0);
-    effekter.glimt(new THREE.Vector3(), 6, new THREE.Color(3, 2.8, 1.6), 0.7);
+    effekter.glimt(new THREE.Vector3(), 6, new THREE.Color(3, 2.8, 1.6), 0.7, LAMPE_FREM);
     effekter.skyd(new THREE.Vector3(), new THREE.Vector3(-0.2, 1, 0.3), 'gamma', 40);
     lyd.opdaget();
     forsøgFærdigt();
@@ -818,7 +820,7 @@ function spalt() {
     effekter.skyd(new THREE.Vector3(), retning, 'neutron', 14, 1.6);
   }
   effekter.skyd(new THREE.Vector3(), new THREE.Vector3(0.2, 1, -0.3), 'gamma', 40);
-  effekter.glimt(new THREE.Vector3(), 16, new THREE.Color(3.5, 3, 2), 0.9);
+  effekter.glimt(new THREE.Vector3(), 16, new THREE.Color(3.5, 3, 2), 0.9, LAMPE_FREM);
   effekter.bølge(new THREE.Vector3(), 30, new THREE.Color(2.6, 2.2, 1.5), 1.2);
   effekter.tekst(new THREE.Vector3(0, 3.5, 0), '+ ca. 200 MeV', '#ffd43b', 2.2, 2.5);
   kameraSving(0.35, 1.4);
@@ -925,6 +927,17 @@ function nyeStumper(x, y) {
   }
 }
 
+// Kædereaktionen: En spaltning lyser på kernerne og stavene ved siden af. Der er én lampe, så den tager en spaltning ad
+// gangen og højst en hvert LAMPE_PAUSE sekund. Oftere ville det blinke hurtigt, og det er ubehageligt for øjnene.
+const LAMPE_PAUSE = 0.4;
+let lampeRo = 0;
+const lampeSted = new THREE.Vector3();
+function lysVedSpaltning(b) {
+  if (lampeRo > 0 || tilstand !== 'kæde' || !aktiv) return; // (kæden kører også videre, mens man ser på del 1)
+  lampeRo = LAMPE_PAUSE;
+  effekter.lampe.tænd(lampeSted.set(b.x, b.y, 0), 3, undefined, { frem: 1.1 });
+}
+
 // Simulerer kædereaktionen et lille skridt (h sekunder)
 function kædeFysik(h) {
   stavVist += (stavDybde - stavVist) * Math.min(1, h * (nødstop ? 8 : 4));
@@ -985,6 +998,7 @@ function kædeFysik(h) {
           b.brugt = brugtTid;
           b.blå = Math.min(1, b.blå + 0.8);
           nyeStumper(b.x, b.y);
+          lysVedSpaltning(b);
           væk = true;
           spaltningerDetteBillede++;
           spaltningerIalt++;
@@ -1012,6 +1026,7 @@ function kædeFysik(h) {
 
 function opdaterKæde(dt) {
   spaltningerDetteBillede = 0;
+  lampeRo -= dt;
   if (startet && !nødstop && kildeTid > 0) {
     kildeTid -= dt;
     kildeRest += dt * KILDE_HYPPIGHED;
@@ -1196,6 +1211,7 @@ export function testAdgang() {
       return `${neutroner.length}n/${Math.round((spaltningerIalt - før) / sek)}s`;
     },
     start: () => startKæde(),
+    lampe: () => effekter.lampe.tilstand(), // { styrke, pos }
     // Kør kædereaktionen som om der gik så mange sekunder (med effektmåler og nødstop)
     kør: (sek, dybde) => {
       if (dybde != null) stavDybde = dybde;
