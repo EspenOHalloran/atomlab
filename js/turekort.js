@@ -21,7 +21,7 @@ let el = null;
 let lys = []; // de 26 lys i FORLØB's rækkefølge
 let vist = null; // turen i portalen
 let løb = null; // rouletten: { fra, skridt, n, t, tur, fokus }
-let åbner = false;
+let åbner = false; // man flyver ind gennem portalen: 'flyver', og 'henter', når delen er kaldt
 const billeder = new Map(); // turens id → <img> i portalen
 
 const find = (s) => el.querySelector(s);
@@ -103,9 +103,13 @@ function start() {
   lyd.klik();
   const { del, id } = vist;
   if (ROLIG) { åbnForløb(del, id); return; }
-  åbner = true;
+  åbner = 'flyver';
   el.classList.add('åbner');
-  setTimeout(() => { if (åbner) åbnForløb(del, id); }, ÅBNER);
+  setTimeout(() => {
+    if (!åbner) return;
+    åbnForløb(del, id);
+    åbner = 'henter';
+  }, ÅBNER);
 }
 
 // ---------- "Overrask mig" ----------
@@ -130,6 +134,11 @@ export function overraskMig(fokus = false) {
 // Hvert billede fra ringens løkke. afstand: kortets afstand fra pladsen forrest (i kort)
 export function opdaterTureKort(dt, afstand) {
   if (Math.abs(afstand) < 1.7 && !billeder.has(vist.id)) visBillede(vist.id); // kortet er på vej frem
+  // Menuen står der stadig, og adressen er tom igen: man gik tilbage, før delen var hentet, eller den kunne ikke hentes
+  if (åbner === 'henter' && !location.hash.slice(1)) {
+    åbner = false;
+    el.classList.remove('åbner');
+  }
   if (!løb || Math.abs(afstand) > 0.6) return; // rouletten venter, til ringen er fremme
   løb.t += dt;
   const n = Math.round(løb.skridt * (1 - (1 - Math.min(1, løb.t / LØBETID)) ** 3)); // bremser hele vejen

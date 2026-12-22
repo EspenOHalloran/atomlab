@@ -259,6 +259,8 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: Start på Ture-kortet åbner turens del`, startet, o.tur);
   await p.evaluate(() => { location.hash = ''; });
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+  const tilbage = await p.waitForFunction(() => !document.querySelector('.ture-kort.åbner'), null, { timeout: RINGEN }).then(() => true, () => false);
+  tjek(`${navn}: går man tilbage, før delen er hentet, er portalen lille igen (den stod før over hele menuen)`, tilbage);
   await p.click('.menu-ikon[data-verden="ture"]');
   await landet();
   await p.click('.tl-alle');
