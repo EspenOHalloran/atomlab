@@ -140,3 +140,9 @@
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
   - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
+- **32. Lys og farver, laboratoriet (Tab A11 begge veje og telefonen på langs, ca. 5 min, efter nr. 25 og 28):** *Nye rør med helium og neon, fyrværkeriets salte og "Sammenlign".*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#lys, og vælg "Udforsk selv", hvis turen starter.
+  - *Gør:* Lad ham trække strontium, barium og kobber hen i flammen. Stil røret med neon frem, tryk "Nulstil" i måleren, drej i 20 s, og tryk "Kopiér". Slå så "Sammenlign" til med helium og natrium.
+  - *Se efter:* Siger han wow, når raketten springer? Finder han selv saltene i scenen, eller leder han i panelet? Kan navnene ved de seks skåle læses på telefonen? Forstår han, hvilken af de to stregkoder der lyser nu?
+  - *Spørg bagefter:* Hvorfor er strontiums streger brede, når natriums er smal?
+  - *Godt nok:* Han kan sige, at farverne i fyrværkeri er grundstoffer, og der er mindst ca. 45 billeder/s med neon.

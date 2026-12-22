@@ -247,8 +247,8 @@ function kamera() {
 // Laboratoriet. Står "Sammenlign" øverst i scenen, passes bordet ind under den
 function labSted() {
   const { width: b, height: h } = verden.hul;
-  const s = sted(h < 420 ? 'labLav' : 'lab');
   const dæk = $('lysSaml').hidden ? 0 : Math.min(0.5 * h, $('lysSaml').offsetHeight + 10);
+  const s = sted(h - dæk < 420 ? 'labLav' : 'lab');
   if (!dæk) return s;
   const halv = Math.max((s.kasse[1] * h) / (h - dæk), (s.kasse[0] * h) / Math.max(1, b));
   const opad = new THREE.Vector3(Math.sin(s.om) * Math.sin(s.op), Math.cos(s.op), -Math.cos(s.om) * Math.sin(s.op));
