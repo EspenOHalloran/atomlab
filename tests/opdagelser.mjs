@@ -1244,9 +1244,9 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await trækMus(0.6, 1);
   const trin3 = await fase('så');
   await page.mouse.up();
-  const ud2 = { ...(await U()), boks: await talBoks(), ord: await O(() => [...document.querySelectorAll('.forløb-linje .fl-mere [data-ord], .forløb-linje .fl-mere .ord')].map((x) => x.textContent).join()) };
+  const ud2 = { ...(await U()), boks: await talBoks(), ord: await O(() => [...document.querySelectorAll('.forløb-linje .fl-mere .fagord')].map((x) => x.textContent).join()) };
   tjek('Newtons tur: Ringen trækkes ud med musen, Jorden skrumper, stenen bliver langsommere, og ude ved Månen glider den ind i den: 27 døgn. Tallene står stille imens',
-    halvt && trin3 && ud0.tal.join('|') === 'Fart 7,6 km i sekundet|En omgang 1,6 timer' && !ud1.nået && ud1.jord < ud0.jord / 5 && +ud1.fart < +ud0.fart / 2 && /Træk ringen videre/.test(ud1.vink ?? '')
+    halvt && trin3 && ud0.tal.join('|') === 'Fart 7,6 km i sekundet|En omgang 1,6 timer' && !ud1.nået && ud1.jord < ud0.jord / 5 && ud1.fart < ud0.fart / 2 && /Træk ringen videre/.test(ud1.vink ?? '')
     && ud2.nået && ud2.sammen && ud2.guld && ud2.tal.join('|') === 'Fart 1,0 km i sekundet|En omgang 27 døgn' && Math.abs(ud2.jord * 60.3 - ud2.bane) < 0.5 && ud0.boks === ud1.boks && ud1.boks === ud2.boks && /Tyngden/.test(ud2.ord), JSON.stringify({ ud0, ud1, ud2 }));
   await O(() => atomlabTest.opdagelser.scene().træk(3)); // ind igen, også mens Så står der (stilguiden B1)
   const indIgen = await vent(page, () => { const t = atomlabTest.opdagelser.scene().tilstand().ud; return t.r < 3.2 && !t.sammen && /timer/.test(t.tal[1]); }, null, 20000);

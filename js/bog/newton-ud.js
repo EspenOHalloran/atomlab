@@ -16,7 +16,7 @@
 // længe, men langsommere hele vejen). Månen venter, til stenen er nået derud første gang.
 
 import { lyd } from '../lyd.js';
-import { fastTal, lavRytme, sætLevende } from '../data/levende-tal.js';
+import { lavRytme, sætLevende } from '../data/levende-tal.js';
 import { MÅNE_AFSTAND, TOP_R, cirkelTid, fartTal, omløbDele, udFra, udTil } from '../data/opdagelser/newton.js';
 
 const OMGANG = 4; // sekunder, en omgang ved bjerget
@@ -164,7 +164,7 @@ export function lavUd({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, v
       if (a.sammen) a.v = a.måne;
       if (a.fri) { a.fri.x += a.fri.vx * dt; a.fri.y += a.fri.vy * dt; }
     }
-    if (rytme(dt)) skrivTal();
+    if (rolig || rytme(dt)) skrivTal();
     return !rolig || a.fra != null;
   }
   function visMig() {
@@ -543,7 +543,7 @@ export function lavUd({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, v
       return {
         u: a.u, r: b.r, jord: b.R, ring: { x, y }, start: b.start, slut: b.slut, måne: { x: mx, y: my }, bane: b.q, midt: { x: b.x, y: b.y },
         sammen: a.sammen, nået: a.nået, venter: !a.auto && !a.ind && !a.fra, tyngde: a.tyngde, fri: a.fri && Math.hypot(a.fri.x, a.fri.y), vinkel: a.v,
-        tal: [...tal.children].map((p) => p.textContent), guld: tal.children[1].classList.contains('guld'), fart: fastTal(tempo(b.r), 2),
+        tal: [...tal.children].map((p) => p.textContent), guld: tal.children[1].classList.contains('guld'), fart: tempo(b.r),
       };
     },
   };
