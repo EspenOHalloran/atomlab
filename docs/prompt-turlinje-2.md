@@ -11,7 +11,7 @@ Et kort i ringen og et ikon i docken på linje med verdenerne. Det skal være de
 - Turene bliver ved med at stå i deres egne dele. Kortet er en genvej, ikke en flytning.
 
 ## 2. Turlinjen under docken
-Problemet i dag: En 452 px bred, fyldt knap med mest luft, tæt på docken og ikke midt under den, og tre slags knapper ([skitser](skitser/turlinje-22dec.jpg): i dag, A og B). Nu, hvor turene har et kort, bør rækken næsten forsvinde: højst én lille, stille linje med den næste tur i verdenen forrest, i skitse A's stil (rund ▶ i glas), midt under docken. På Ture-kortet er den der ikke. Er menuen flottere helt uden den, så foreslå det.
+Problemet i dag: En 452 px bred, fyldt knap med mest luft, tæt på docken og ikke midt under den, og tre slags knapper ([skitser](skitser/turlinje-22dec.jpg): i dag, A og B). **Jeres valg 22. december 2026: "jeg kan bedst lide skitse B - den nederste."** Byg den: en smal knap med lyseblå kant midt under docken med den næste tur i verdenen forrest, og "Overrask mig" og "Alle ture" som stille tekst under den. Den må ikke hoppe i højden, når ringen drejes, og bredden må gerne følge navnet, så længe knappen bliver i midten. Tjek pladsen på telefon på langs (B bruger en linje mere). Når Ture-kortet står forrest, må de to ikke vise det samme: foreslå, hvad rækken gør dér.
 
 ## 3. Nulstil
 "Nulstil al fremgang" findes (`#fremgangNulstil`, `js/karrusel.js`), men står svagt helt nederst i en lang liste, og den rører ikke ✓ i Gåderne og bøgernes gåder (`atomlabGaader`, `atomlabOpdagelserGaader`, `atomlabGaaderSkinne`).
