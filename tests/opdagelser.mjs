@@ -574,6 +574,10 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (sider.map((x) => x.id).join() !== 's17f,s17b,s18f,s18b,s28f' || sider.flatMap((x) => x.steder).length !== 8 || t.BOGEN.sidst !== 'Men hvad betød det?'
     || !sider.flatMap((x) => x.steder.flatMap((y) => y.felter)).every(([v, o, b, h]) => v >= 0 && o >= 0 && v + b <= 100 && o + h <= 100)
     || !sider.every((x) => existsSync(PROJEKT + x.fil) && t.BOGEN.linjer.rækker.some((q) => q.side === x.id)) || !t.BOGEN.linjer.rækker.every((q) => q.latin && q.dansk && sider.some((x) => x.id === q.side))) fejlG.push('bogen');
+  // Rettelserne efter tjekket af oversættelsen (22. december 2026): timerne forklares ét sted, og de rettede ord kommer ikke tilbage
+  const bogTekst = JSON.stringify(t.BOGEN), dansk = t.BOGEN.linjer.rækker.map((q) => q.dansk).join(' ');
+  if ((bogTekst.match(/solnedgang/g) ?? []).length !== 1 || !/caepit, utra quae/.test(t.BOGEN.linjer.note) || !/ind til Jupiter, var der kun ét bueminut/.test(dansk) || !/verdens midte\. \(.*Solen/.test(dansk)
+    || !/fjerne tvivlen hos dem/.test(dansk) || /ét minut|himlens baner|lidt mod nord|argument mod dem/.test(dansk)) fejlG.push('oversættelsen');
   const kilder = læs('billeder/biblioteket/KILDER.md');
   if (!sider.every((x) => kilder.includes(x.fil.split('/').pop())) || !/`galilei-gaade-7\.webp`/.test(kilder) || !/'galilei':/.test(læs('billeder/biblioteket/lav_bogsider.py'))) fejlG.push('KILDER.md eller lav_bogsider.py');
   const sætn = (x) => (x.match(/[.!?](\s|$)/g) ?? []).length;
@@ -581,7 +585,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     || !t.OM.nørd.punkter.some((x) => x.gaa === 'opdagelser:huygens')) fejlG.push('"Om Galilei"');
   // Det, turen og gåden snyder med, står i Ærligt talt: synsfeltet, prikkernes størrelse, cirklerne og oversættelsen
   const ærligt = t.OM.ærligt.punkter.join(' ');
-  for (const [navn, m] of [['synsfeltet', /19 bueminutter/], ['prikkerne', /større end i virkeligheden/], ['cirklerne', /15\. januar.*runde cirkler/], ['snorene', /Snorene findes ikke/], ['oversættelsen', /oversættelsen fra latin er vores egen/]]) if (!m.test(ærligt)) fejlG.push(`Ærligt talt mangler ${navn}`);
+  for (const [navn, m] of [['synsfeltet', /19 bueminutter/], ['prikkerne', /større end i virkeligheden/], ['cirklerne', /15\. januar.*runde cirkler/], ['snorene', /Snorene findes ikke/], ['oversættelsen', /oversættelsen fra latin er vores egen\. To andre AI'er/]]) if (!m.test(ærligt)) fejlG.push(`Ærligt talt mangler ${navn}`);
   const alt = JSON.stringify([t.GÅDE, t.BOGEN.intro, sider.map((x) => [x.om, x.steder.map((y) => y.dansk)]), t.OM]);
   if (/beviste/.test(alt) || /opdagede.{0,30}7\. januar/.test(alt) || /Galilei opfandt kikkerten/.test(alt) || /1636/.test(alt)) fejlG.push('en fælde');
   const { SIDER: JUPITER } = await import('../js/data/sider/jupiter.js');
