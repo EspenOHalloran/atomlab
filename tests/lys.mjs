@@ -150,6 +150,36 @@ await finger('touchEnd');
 tjek('et skærmskift midt i et træk slipper tingen, slår styringen til igen og rydder turen og bordet op',
   midt.id === 'kalium' && !midt.styring && !ryddet.trækker && ryddet.styring && !ryddet.trin && !ryddet.kører && !ryddet.synlig && !ryddet.opdateres && !ryddet.linjer, JSON.stringify({ midt, ryddet }));
 
+// Telefon på langs: højre panel starter foldet i laboratoriet, og navnene i scenen står ikke oven i hinanden
+p = await (await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage();
+p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+await p.goto(`${ADRESSE}/?test#lys`);
+await vent(p, () => atomlabTest.lys?.synlig());
+await stille(p);
+const lav = await p.evaluate(() => {
+  const ud = { foldet: document.getElementById('lys').classList.contains('skjul-højre'), oveni: [], antal: 0 };
+  for (const salt of ['natrium', 'lithium', 'kalium']) for (const kilde of ['lampe', 'roer', 'flamme']) {
+    atomlabTest.lys.vælgSalt(salt);
+    atomlabTest.lys.vælgKilde(kilde);
+    atomlabTest.lys.spol(3);
+    const vindue = document.getElementById('lysVindue').getBoundingClientRect();
+    const m = [...document.querySelectorAll('.lys-mærke:not([hidden])')].map((x) => ({ navn: x.textContent, r: x.getBoundingClientRect() }));
+    ud.antal = Math.max(ud.antal, m.length);
+    for (const x of m) {
+      const id = ['natrium', 'lithium', 'kalium'].find((s) => x.navn.endsWith(s));
+      if (!id) continue;
+      const midt = (x.r.left + x.r.right) / 2, skål = (s) => Math.abs(atomlabTest.lys.plads(s).x - midt);
+      if (['natrium', 'lithium', 'kalium'].some((s) => s !== id && s !== salt && skål(s) < skål(id))) ud.oveni.push(`${salt} ${kilde}: ${x.navn} står under en anden skål`);
+    }
+    m.forEach((x, i) => {
+      if (x.r.bottom > vindue.bottom || x.r.right > vindue.right || x.r.left < vindue.left) ud.oveni.push(`${salt} ${kilde}: ${x.navn} uden for`);
+      for (const y of m.slice(i + 1)) if (x.r.left < y.r.right && y.r.left < x.r.right && x.r.top < y.r.bottom && y.r.top < x.r.bottom) ud.oveni.push(`${salt} ${kilde}: ${x.navn} og ${y.navn}`);
+    });
+  }
+  return ud;
+});
+tjek('telefon på langs: højre panel starter foldet, og navnene i scenen står hver for sig og ved deres egen skål', lav.foldet && lav.antal >= 4 && !lav.oveni.length, JSON.stringify(lav));
+
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

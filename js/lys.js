@@ -51,7 +51,7 @@ export function lav() {
   for (const id of Object.keys(NAVN)) {
     const m = document.createElement('p');
     m.className = 'lys-mærke';
-    m.textContent = NAVN[id];
+    m.innerHTML = NAVN[id].replace('Salt med ', '<span>Salt med </span>'); // (på lave skærme kun "Natrium", style.css)
     m.hidden = true;
     $('lysVindue').append(m);
     mærker.set(id, m);
@@ -304,12 +304,17 @@ function tegnMærker() {
     const p = påSkærm(tV);
     const b = m.offsetWidth;
     const h = m.offsetHeight;
-    const x = THREE.MathUtils.clamp(p.x - r.left - b / 2, 6, r.width - b - 6);
+    let x = THREE.MathUtils.clamp(p.x - r.left - b / 2, 6, r.width - b - 6);
     let y = THREE.MathUtils.clamp(p.y - r.top - (SALTE.includes(id) ? 0 : h), 6, r.height - h - 6);
-    // To mærker står aldrig oven i hinanden (stilguiden B18)
-    for (const q of brugt) if (x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + h + 3 && y + h + 3 > q.y) y = q.y + h + 3;
+    // To mærker står aldrig oven i hinanden (stilguiden B18): under det andet, ellers til højre for det (lave skærme) eller over
+    for (const q of brugt) {
+      if (x >= q.x + q.b + 4 || x + b + 4 <= q.x || y >= q.y + h + 3 || y + h + 3 <= q.y) continue;
+      if (q.y + h + 3 <= r.height - h - 4) y = q.y + h + 3;
+      else if (q.x + q.b + 4 + b <= r.width - 6) x = q.x + q.b + 4;
+      else y = q.y - h - 3;
+    }
     brugt.push({ x, y, b });
-    m.style.transform = `translate(${Math.round(x)}px, ${Math.round(Math.min(y, r.height - h - 4))}px)`;
+    m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
 }
 
