@@ -255,7 +255,12 @@ export default {
     const sol = lavSolen();
     gruppe.add(sol.gruppe);
     // Med ?maal: kontakter i måleren, så prisen kan måles med og uden
-    const gamleKorn = (til) => { sol.materiale.defines[til ? 'GAMLE_KORN' : 'NYE_KORN'] = ''; delete sol.materiale.defines[til ? 'NYE_KORN' : 'GAMLE_KORN']; sol.materiale.needsUpdate = true; };
+    const gamleKorn = (til) => {
+      const { defines } = sol.materiale;
+      if (til) defines.GAMLE_KORN = '';
+      else delete defines.GAMLE_KORN;
+      sol.materiale.needsUpdate = true;
+    };
     globalThis.atomlabMålerKontakter?.('Solen', [
       { navn: 'Koronaen', til: true, skift: (til) => { sol.korona.net.visible = til; } },
       ...(sol.buer ? [{ navn: 'Buerne', til: true, skift: (til) => { sol.buer.gruppe.visible = til; } }] : []),
