@@ -18,7 +18,7 @@
 
 **Mangler (ny session, Opus medium, kort):**
 1. **Vent med merge, til orkestratoren har sendt jeres ja** til billedet på telefonen. Alt andet gøres færdigt imens.
-2. Merge `origin/main` ind, start `python3 -m http.server 8765`, og kør `node tests/koer-alle.mjs --ændret` i baggrunden. Kun `karrusel` er kørt på grenen (resultatet står i den sidste commit eller i beskeden til orkestratoren). De andre berørte tests er ikke kørt endnu.
+2. Merge `origin/main` ind, start `python3 -m http.server 8765`, og kør `node tests/koer-alle.mjs --ændret` i baggrunden. Kun `karrusel` er kørt på grenen: 177 OK og 1 fejl (portalen var for lille for en ny bruger på 1280×700). Fejlen er rettet og målt for sig selv i fem størrelser, men hele testen er ikke kørt igen bagefter. De andre berørte tests er ikke kørt endnu.
 3. `docs/lige-nu/forloeb.md`: "I gang" bliver "Senest lavet" (status prøve), og det forrige flyttes øverst i `docs/arkiv/historik/forloeb.md`. Flyt denne prompt og [prompt-turlinje-2.md](prompt-turlinje-2.md) til `docs/arkiv/`, og ret linkene.
 4. Skriv de to erfaringer ind (afsnittet nedenfor), og kør `/faerdig`. PR og merge med `gh api`, og send orkestratoren "færdig: Forløb · Ture-kortet, PR #...".
 

@@ -27,7 +27,7 @@ const FJEDER = 120; // fjederens stivhed, og dæmpningen giver et ganske lille s
 const DÆMPNING = 2 * Math.sqrt(FJEDER) * 0.9;
 const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ringen hen til Ture (ca. 1,2 s for en hel omgang)
 const TURE = VERDENER.findIndex((v) => v.id === 'ture');
-const ATOM_OVER = 76; // så højt er atomet mindst, når det står over navnet "Ture" (px)
+const ATOM_OVER = 76; // så højt er atomet helst mindst, når det står over navnet "Ture" (px)
 const PORTAL = 304; // portalens største diameter i px (mindre, hvor pladsen er lille, se læg)
 const ELEKTRONER = [0, 2.3, 4.1]; // startvinkler for lysprikkerne på banen
 const HALE = 9; // prikker i halen bag hver lysprik
@@ -370,8 +370,10 @@ function læg() {
   const skub = Math.max(0, Math.min(24, S.width / 2 - sx - sb - 4));
   const fri = 2 * (sx - sb + skub) - 6;
   const knapper = ture.querySelector('.tk-knapper').offsetHeight;
-  // Over portalen er der plads til atomet (ATOM_OVER), undtagen på telefonen på langs
-  const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, S.height - 14 - knapper - (lav ? 14 : 21 + ATOM_OVER));
+  // Over portalen er der plads til atomet (ATOM_OVER), undtagen på telefonen på langs. Er der lidt plads (en ny bruger på
+  // tabletten på langs, hvor underteksten er fremme), bliver portalen ikke under 210 px, og atomet bliver mindre
+  const højde = S.height - 14 - knapper;
+  const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, lav ? højde - 14 : Math.max(Math.min(210, højde - 26), højde - 21 - ATOM_OVER));
   ture.style.setProperty('--pd', `${Math.round(portal)}px`);
   const løft = ture.offsetHeight - h; // Ture-kortet står på samme bund som de andre, men når højere op (eller mindre højt)
   geo = { cx, cy, rx, ry, b, anker, løft, skub };
@@ -385,7 +387,7 @@ function læg() {
   // Når Ture står forrest, står atomet oven over navnet "Ture" (mindre, hvis der er lidt plads), så elektronerne ikke rammer
   // bogstaverne. Er der slet ikke plads (telefonen på langs), bliver det stående, og navnets mørke bund dækker (style.css)
   const plads = forTop - løft - 5;
-  const D2 = lav ? D : Math.min(D, plads - 2);
+  const D2 = lav ? D : Math.min(D, Math.max(24, plads - 2));
   const M = menu.getBoundingClientRect();
   atomPlads = { x: S.left - M.left + cx, y: S.top - M.top + ay, D, y2: S.top - M.top + (lav ? ay : Math.min(ay, plads - D2 / 2)), D2, nær: -1 };
 
