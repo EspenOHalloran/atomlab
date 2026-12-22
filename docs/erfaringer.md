@@ -52,6 +52,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Skyggerne på månerne](erfaringer/staa-paa-maaner-skygger.md) | Skyggerne glider (bland det gamle og det nye kort, Solens højde lagt til hvert billede) og hopper ikke (blokkenes kort i små skridt), og hvordan skyggerne måles hver for sig med billedet tegnet med og uden. |
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
+| [Glødende baggrunde og glimt](erfaringer/plasma.md) | Plasmaet i Stjerneovnen: hvorfor lyst plasma ligner marmor, gløden på touch, tydelighed målt som farveforskel, og lamper, der lyser på røde og grå kugler. |
 | [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. Hylden i Opdagelserne på en lille telefon, når en bog bygges. |
 | [Skærme og UI](erfaringer/skaerme-og-ui.md) | Fælles skal, UX-eftersyn, styringen på billedet, siden i lag, ventetid ved skift af klode. |
 | [Rulning og rullebjælker](erfaringer/rulning.md) | Den smarte rullebjælke i bøgerne (et lag efter elementet, ikke en maske på papiret), piletasterne med to opgaver. |

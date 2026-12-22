@@ -70,3 +70,9 @@
   - *Gør:* Lad ham tage en kort tur færdig, fx "Dit første atom", og se, hvad han trykker på til sidst.
   - *Se efter:* Ser han "Næste tur: Når atomer mødes ›" ved siden af "Byg videre selv", og ved han, hvad de to knapper gør? Prøv også "Næste tur" efter "Rundt om Solen" og efter en bog.
   - *Godt nok:* Han vælger selv en af dem uden at spørge, og kortet skal ikke rulles.
+- **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
+  - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
+  - *Godt nok:* Tabletten bliver i Høj som før, og Iris Xe bruger højst 1 ms mere med plasmaet end uden. Protonerne er lette at se og ramme både ved 1 og 120 mio. °C, og der er intet ryk ved det første glimt. Ser trådene levende ud, eller er de for urolige?
+  - *Se især på 120 mio. °C:* Baggrunden er mere brun end hvid. Ser det varmere ud end ved 15?
+  - *Svaret afgør* også, om Big Bang får det samme plasma (3D-reviewets nr. 7).
