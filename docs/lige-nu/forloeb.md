@@ -2,14 +2,12 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (22. december 2026): "Næste tur: … ›" til sidst i alle 26 ture** (valg 4 i [eftersyn-ture-ux.md](../eftersyn-ture-ux.md), status prøve).
-- **Knappen:** Klodsen sætter den selv ind på "Det så du", altid stille og lige efter den fyldte vej. Den foreslår den tur, der bygger på denne, så den næste i samme verden, og så den næste i det hele taget.
-- **Flyttet:** I "Opskriften i dig", "Kopien", "Fejlen, der hjalp", "Rejsen i tid" og "Stå på månerne" var næste tur den fyldte. Nu er "Leg frit" fyldt. I "Under isen" var ingen fyldt, nu er "Flyv gennem fontænen" det.
-- **Ud:** "Tag turen igen" i "Under isen" og "Land med Huygens" (står som "▶ Tur" i toplinjen), så der højst er fire knapper.
-- **Valgt af sessionen, kan ændres af jer:** Bøgerne beholder "Bladr videre" som fyldt, filmen i "Hvad står der i opskriften?" og bogen om Huygens i "Land med Huygens" også.
-- Koden: [forloeb-slut.md](../kode/forloeb-slut.md).
-
-**I gang (22. december 2026): Ture-kortet, "Portalen"** (jeres valg samme dag, og ordet "tur" beholdes) på grenen `claude/ture-kortet`. Alt er bygget: portalen med et billede til hver af de 26 ture, "Overrask mig" som et lys, der løber rundt, Start gennem portalen, og "↺ Nulstil …" (kun turene eller alt). Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg). Venter på jeres ja til billedet på telefonen. Resten (tests, PR) står i [prompt-turlinje-3.md](../prompt-turlinje-3.md).
+**Senest lavet (22. december 2026): Ture-kortet, "Portalen"** (jeres valg samme dag, og ordet "tur" beholdes, status prøve):
+- **Kortet:** Ture er verden nr. 8 i ringen, med et billede til hver af de 26 ture og ét lys for hver (gule: taget). Start flyver ind gennem portalen, og "Overrask mig" er et lys, der løber rundt.
+- **Under ringen:** en smal knap med den næste tur og "Overrask mig" og "Alle ture" som stille tekst (skitse B).
+- **"↺ Nulstil …"** står øverst i dialogen: kun turene, eller alt undtagen lyd, grafik og paneler.
+- **Valgt af sessionen, kan ændres af jer:** "Alt" sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
+- Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg). Koden: [menu.md](../kode/menu.md). Prøven er nr. 17 i [Ikke afprøvet](../ikke-afproevet.md).
 
 **Næste:** Færre gæt PR 1 (nederst), derefter P1 og P2 i Solsystemet. Rækkefølgen står i [køreplanen](../koereplan.md).
 

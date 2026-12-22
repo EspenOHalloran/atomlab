@@ -10,7 +10,7 @@
 - Før merge: billeder af kortet på telefon (højkant og på langs), tablet og pc i `docs/skitser/`. Brugeren skal se billedet på telefon, før der merges.
 
 ## Status 22. december 2026 (sessionen "Forløb · Ture-kortet (Portalen)")
-**Lavet på grenen `claude/ture-kortet`:** Portalen med navn, plads i alle størrelser, 26 billeder, rouletten, Start gennem portalen, turlinjen med "Alle 26 ture" og "Din fremgang", "↺ Nulstil …" (kun turene eller alt), baggrundens fyr, tests i `karrusel` og dokumentationen ([menu.md](kode/menu.md), [gemte-data.md](kode/gemte-data.md)). Billeder: [telefon](skitser/ture-portal-tlf-22dec.jpg), [telefon på langs](skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](skitser/ture-portal-tablet-pc-22dec.jpg).
+**Lavet på grenen `claude/ture-kortet`:** Portalen med navn, plads i alle størrelser, 26 billeder, rouletten, Start gennem portalen, turlinjen med "Alle 26 ture" og "Din fremgang", "↺ Nulstil …" (kun turene eller alt), baggrundens fyr, tests i `karrusel` og dokumentationen ([menu.md](../kode/menu.md), [gemte-data.md](../kode/gemte-data.md)). Billeder: [telefon](../skitser/ture-portal-tlf-22dec.jpg), [telefon på langs](../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../skitser/ture-portal-tablet-pc-22dec.jpg).
 
 **Valgt af sessionen, kan ændres af jer:** "Alt" i Nulstil sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
 
