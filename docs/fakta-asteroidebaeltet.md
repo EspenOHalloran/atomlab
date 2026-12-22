@@ -176,3 +176,6 @@
 
 ## 11. Faktatjek af A3b's tekster (21. december 2026)
 Står i [fakta-asteroidebaeltet-vesta.md](fakta-asteroidebaeltet-vesta.md) (F1-F9). **V11 er forældet:** Vestas jernkerne er meget mindre end ca. 220 km på tværs, eller der er ingen (Park m.fl. 2025). Brug F3 i A4's tekster.
+
+## 12. Faktatjek af A3c's tekster (21.-22. december 2026)
+Står i [fakta-asteroidebaeltet-ceres.md](fakta-asteroidebaeltet-ceres.md) (G1-G13).

@@ -39,6 +39,8 @@ export const STEDER = {
   calpurnia: { klode: 'vesta', bredde: 16.72, længde: 349.1 },
   minucia: { klode: 'vesta', bredde: 20.2, længde: 357.2 },
   occator: { klode: 'ceres', bredde: 19.82, længde: 239.33 },
+  cerealia: { klode: 'ceres', bredde: 19.7, længde: 239.65 }, // de lyse pletter i Occator (midten af dem, målt i ceres-pletter-1k.png)
+  vinalia: { klode: 'ceres', bredde: 20.27, længde: 242.4 },
   ahuna: { klode: 'ceres', bredde: -10.48, længde: 316.2 },
 };
 
@@ -64,6 +66,7 @@ export function solHøjde({ bredde, længde }, u) {
 // ---------- Dawns vej (JPL Horizons) ----------
 export { MØDER };
 export const DAWN_PUNKTER = VEJ.length / 3;
+export const VÆK_FRA_VESTA = Date.UTC(2012, 8, 5); // Dawn forlod Vesta (faktagrundlaget D3)
 export const DAWN_START = START, DAWN_SLUT = START + (DAWN_PUNKTER - 1) * SKRIDT_DØGN * 864e5;
 export const dawnPunkt = (i) => [VEJ[i * 3], VEJ[i * 3 + 1], VEJ[i * 3 + 2]];
 // Dawns plads (AU, ekliptikkens retninger) på tiden ms: en blød kurve gennem punkterne (Catmull-Rom)

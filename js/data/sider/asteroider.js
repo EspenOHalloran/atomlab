@@ -24,7 +24,7 @@ export const SIDE = {
       titel: 'Hvordan vejer man et bælte?',
       // B2, B3 (Pitjeva og Pitjev 2018)
       tekst: '<p>Alt, der har masse, trækker i alt andet. Asteroiderne trækker en lille smule i planeterne og i rumsonderne derude, og det kan måles i deres baner. Sådan har forskerne regnet ud, at hele bæltet kun vejer ca. 3 % af Månen.</p>'
-        + '<p>Ceres, den største klippe, er alene over en tredjedel af det hele. ' + handling('Saml dem alle') + '</p>',
+        + '<p>Ceres, den største klippe, er alene over en tredjedel af det hele. ' + handling('Saml dem alle') + ' ' + sted('ceres', 'Flyv til Ceres') + '</p>',
     },
     {
       titel: 'Hvorfor er det ikke resterne af en planet, der sprang?',
@@ -44,7 +44,7 @@ export const SIDE = {
       tekst: '<p>Ja. De fleste sten fra rummet, der falder ned på Jorden, er små stumper af asteroider. Ca. 6 % af dem, man ser falde, kommer fra Vesta, en af de største klipper i bæltet. ' + sted('vesta', 'Flyv til Vesta') + '</p>',
     },
   ],
-  videre: [sted('vesta', 'Vesta'), gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
+  videre: [sted('vesta', 'Vesta'), sted('ceres', 'Ceres'), gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
   nørd: '<p><b>Prikkerne:</b> På en pc er det de ca. 64.000 klareste asteroider i bæltet (på en tablet ca. 20.000). De er alle ca. 2 km brede eller større. Over en million mindre er for svage til at være med.</p>'
     + '<p><b>Den første måne om en asteroide:</b> Rumsonden Galileo fløj forbi asteroiden Ida i 1993 og fandt en lille måne om den. Den hedder Dactyl.</p>'
     + '<p><b>Kuiperbæltet:</b> Langt ude bag Neptun er der et andet bælte, af is og sten. Pluto er en af de største kloder derude. ' + gå('solsystem:pluto', 'Besøg Pluto') + '</p>',
@@ -57,12 +57,19 @@ const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så
   + '<p><b>Prikkerne</b> er tegnet langt større, end klipperne er, så du kan se dem. Jo tættere du kommer, jo mindre bliver de tegnet, til klippen til sidst har sin rigtige størrelse. "Som øjet ser" viser kun det, der er lyst nok til, at øjet kan se det.</p>'
   + '<p><b>Tiden</b> står stille, og klippen drejer meget hurtigere, end den ville.</p>';
 
-// Vesta og stederne på den (A3b). Tallene står i docs/fakta-asteroidebaeltet.md, afsnit 3, 4 og 11 (V, D og F).
-const KORTET = '<p><b>Kortet</b> er lavet af Dawns billeder og målinger af højderne, og bjergene er ikke gjort højere. Skyggerne i billederne er regnet væk, og programmet lægger selv lys og skygge ud fra højderne. Kortet er i gråtoner, og den svagt brune tone er vores.</p>';
+// Vesta og Ceres og stederne på dem (A3b og A3c). Tallene står i docs/fakta-asteroidebaeltet.md, afsnit 3, 4 og 11 (V, D og F).
+const KORTET = '<p><b>Kortet</b> er lavet af Dawns billeder og målinger af højderne, og bjergene er ikke gjort højere. Skyggerne i billederne er regnet væk, og programmet lægger selv lys og skygge ud fra højderne. Kortet er i gråtoner, og den svage farvetone er vores.</p>';
 const ÆRLIGT_VESTA = KORTET
   + '<p><b>Nordpolen</b> lå i mørke, da Dawn kom. Derfor er farven dér gættet, og højderne tættest på polen er glattet ud.</p>'
   + '<p><b>Tiden:</b> Vesta drejer én gang på 5,3 timer, men her på ca. 30 sekunder. På vej herud er Dawn tegnet som et lys, for den er alt for lille til at kunne ses.</p>';
 const ÆRLIGT_STED = KORTET + '<p><b>Solen:</b> Kloden er drejet, så Solen står lavt over stedet, og tiden står stille. Så kan man se formerne på skyggerne.</p>';
+// Schröder m.fl. 2017 (G1): Cerealia Facula kaster 6 gange så meget lys tilbage som Ceres i middel. PLET i js/asteroider/klode.js:
+// tæt på 2 · (1 + 2) = 6 gange, langt fra 2 · (1 + 6) = 14 gange
+const PLETTER_TÆT = '<p><b>Pletterne</b> lyser ikke selv. Her er de ca. 6 gange så lyse som resten af Ceres, og det passer med Dawns målinger.</p>';
+const ÆRLIGT_CERES = '<p><b>Pletterne</b> lyser ikke selv. De er ca. 6 gange så lyse som resten, men på afstand har vi gjort dem over dobbelt så lyse igen. Gløden er også tegnet: Den viser, at de var for lyse til mange af Dawns billeder. Tæt på forsvinder den.</p>'
+  + KORTET
+  + '<p><b>Sydpolen:</b> Tættest på polen mangler billedet, så farven dér er gættet.</p>'
+  + '<p><b>Tiden:</b> Ceres drejer én gang på ca. 9 timer, men her på ca. 50 sekunder. Flyvningen begynder ved Vesta i september 2012, også når du kommer et andet sted fra. Dawn er tegnet som et lys, for den er alt for lille til at kunne ses.</p>';
 
 export const SIDER = {
   inde: {
@@ -152,7 +159,7 @@ Object.assign(SIDER, {
       {
         titel: 'Hvorfor er Ceres rund, og Vesta ikke?',
         // Wikipedia "4 Vesta" (28 % af Ceres' masse), F2 (Fu m.fl. 2014)
-        tekst: '<p>Jo tungere en klode er, jo hårdere trækker den i sig selv, og det gør den rund. Ceres er tung nok til at være næsten rund. Vesta vejer kun lidt over en fjerdedel så meget.</p>'
+        tekst: '<p>Jo tungere en klode er, jo hårdere trækker den i sig selv, og det gør den rund. Ceres er tung nok til at være næsten rund. Vesta vejer kun lidt over en fjerdedel så meget. ' + sted('ceres', 'Flyv til Ceres') + '</p>'
           + '<p>Vesta var nok rundere, da den var ung og varm. Men da de to store slag ramte, var den blevet kold og hård, og så kunne den ikke blive rund igen.</p>',
       },
       {
@@ -166,7 +173,7 @@ Object.assign(SIDER, {
         tekst: '<p>Måske, men ikke så meget, som man troede. Dawn målte Vestas tyngde, og i 2012 regnede forskerne ud, at der er en kerne af jern på ca. 220 km på tværs. I 2025 blev målingerne regnet igennem igen, og nu tyder de på, at kernen er meget mindre eller slet ikke er der.</p>',
       },
     ],
-    videre: [sted('rheasilvia', 'Rheasilvia'), sted('toppen', 'Toppen'), sted('snemanden', 'Snemanden'), sted('asteroider', 'Hele bæltet')],
+    videre: [sted('rheasilvia', 'Rheasilvia'), sted('toppen', 'Toppen'), sted('snemanden', 'Snemanden'), sted('ceres', 'Ceres'), sted('asteroider', 'Hele bæltet')],
     // D1-D4, D9, V1, V4
     nørd: '<p><b>Dawn</b> blev sendt op i 2007, fløj forbi Mars i 2009 og kredsede om Vesta fra juli 2011 til september 2012. Så fløj den videre til Ceres. Motoren skød ioner (elektrisk ladede atomer) af gassen xenon bagud. Den skubbede så svagt, at det tog ca. fire døgn at øge farten med 100 km/t, men den kunne køre i årevis. ' + handling('🛰️ Se Dawns vej igen') + '</p>'
       + '<p><b>Fundet:</b> Den tyske astronom Heinrich Olbers opdagede Vesta 29. marts 1807. Den er den klareste asteroide på himlen og kan nogle gange lige ses uden kikkert, hvis der er helt mørkt.</p>',
@@ -254,9 +261,115 @@ Object.assign(SIDER, {
   },
 });
 
+// Ceres (A3c). C- og D-numrene står i faktagrundlaget, G-numrene i docs/fakta-asteroidebaeltet-ceres.md
+Object.assign(SIDER, {
+  ceres: {
+    tal: [['Bredde', 'ca. 940 km'], ['Afstand til Solen', '2,8 gange Jordens']], // C2, C4
+    // C5, C6, C10
+    kort: 'Ceres er den største klode i asteroidebæltet og den eneste dværgplanet her. Den er mørkegrå og næsten rund. Men to små pletter skinner meget klarere end alt det andet.',
+    emner: [
+      {
+        titel: 'Hvad er de to lyse pletter?',
+        // C10, G2 (JPL 25. februar 2015: "dimmer companion", ingen vidste, hvad de var)
+        tekst: '<p>Da rumsonden Dawn nærmede sig i februar 2015, så den to lyse pletter i det samme krater, og ingen vidste, hvad de var. Nu ved vi, at det er salt.</p>'
+          + '<p>Pletterne lyser ikke selv. De kaster bare meget mere af Solens lys tilbage end den mørke jord omkring dem. Hold øje med dem: De går ud, når de drejer ind i natten. ' + sted('occator', 'Flyv ned til saltet') + '</p>',
+      },
+      {
+        titel: 'Hvorfor er Ceres så mørk?',
+        // C6, G3 (ler og et mørkt stof med meget kulstof, De Sanctis og Prettyman), C7
+        tekst: '<p>Overfladen er mest ler blandet med noget meget mørkt. Det mørke er nok især stoffer med kulstof, det samme grundstof som i kul.</p>'
+          + '<p>Under den mørke jord er der meget is. Måske er omkring en fjerdedel af alt det, Ceres vejer, vand, og det meste er frosset.</p>',
+      },
+      {
+        titel: 'Er Ceres en planet eller en asteroide?',
+        // C1, G4 (Wikipedia "Ceres": i bøgerne som planet i over et halvt århundrede)
+        tekst: '<p>Den har været kaldt begge dele. Giuseppe Piazzi fandt Ceres fra Sicilien 1. januar 1801, og i over 50 år stod den i bøgerne som en planet. Men så fandt man flere og flere klipper det samme sted, og Ceres blev kaldt en asteroide.</p>'
+          + '<p>I 2006 blev den en dværgplanet, samtidig med Pluto: Den er tung nok til at være næsten rund, men den deler sin plads med alle de andre klipper.</p>',
+      },
+      {
+        titel: 'Hvor er Dawn nu?',
+        // D5, D7
+        tekst: '<p>Dawn kredser stadig om Ceres, men den er tavs. I 2018 løb den tør for det brændstof, den brugte til at dreje sig med, og så kunne den ikke længere pege sin antenne mod Jorden. Den bliver i sin bane i mindst 20 år og nok i over 50.</p>',
+      },
+    ],
+    videre: [sted('occator', 'Occator'), sted('ahuna', 'Ahuna Mons'), sted('vesta', 'Vesta'), sted('asteroider', 'Hele bæltet')],
+    // D4, D6, D8, G5 (isen i skorpen), G6 (Courville m.fl. 2025), G4 (navnet)
+    nørd: '<p><b>Dawn</b> gik i bane om Ceres 6. marts 2015. Den var den første rumsonde, der besøgte en dværgplanet, og den første, der har kredset om to kloder ud over Jorden: først Vesta, så Ceres. Til sidst fløj den under 35 km over jorden. ' + handling('🛰️ Se Dawns vej igen') + '</p>'
+      + '<p><b>Hvor meget is?</b> Forskerne er ikke enige. I flere år troede man, at højst ca. 30 % af skorpen var is. En udregning fra 2024 siger, at det øverste af skorpen kan være ca. 90 % is med lidt snavs i.</p>'
+      + '<p><b>Liv?</b> Ingen har fundet tegn på liv på Ceres. Men en udregning fra 2025 viser, at der for 2,5-4 milliarder år siden kan have været energi nok i vandet dernede til mikrober.</p>'
+      + '<p><b>Navnet:</b> Ceres var romernes gudinde for landbrug.</p>',
+    ærligt: ÆRLIGT_CERES,
+  },
+  occator: {
+    tal: [['Bredde', 'ca. 92 km'], ['Alder', 'ca. 20 millioner år']], // C8, C9
+    // C10, C12
+    kort: 'Det hvide midt i krateret Occator er salt. Det kom op nedefra som saltvand, og da vandet fordampede, blev saltet tilbage. Noget af det er under 2 millioner år gammelt, og det er nyt på en klode på over 4 milliarder år.',
+    emner: [
+      {
+        titel: 'Hvad er det for et salt?',
+        // C10 (natriumcarbonat), C12 (natriumchlorid med vand og ammoniumchlorid)
+        tekst: '<p>Mest natriumcarbonat, det samme stof som i soda, man kan gøre rent med. I den store plet er der også lidt natriumchlorid, som er almindeligt køkkensalt.</p>',
+      },
+      {
+        titel: 'Hvordan ved vi, at saltvandet er 40 km nede?',
+        // C11, G7 (tyngden måles med radiosignalet)
+        tekst: '<p>Dawn målte, hvor hårdt Ceres trak i den. Over tunge steder blev den trukket lidt hårdere, og over lette steder lidt mindre. Det ændrede dens fart en lille smule, og det kunne man måle på radiosignalet hjem til Jorden.</p>'
+          + '<p>Sådan regnede forskerne ud, at der under krateret nok er et lag med saltvand ca. 40 km nede. Ingen har set det.</p>',
+      },
+      {
+        titel: 'Hvordan kom saltet op?',
+        // C13 (Raymond, NASA 2020)
+        tekst: '<p>Slaget, der lavede krateret for ca. 20 millioner år siden, var så varmt, at isen lige under bunden blev til sjap. Det meste af saltet i den store plet kom derfra.</p>'
+          + '<p>Slaget lavede også dybe revner. Gennem dem kunne saltvandet dybt nede blive ved med at sive op.</p>',
+      },
+      {
+        titel: 'Er der stadig vand dernede?',
+        // C12, G8 (salt sænker frysepunktet)
+        tekst: '<p>Der kan stadig være flydende saltvand dernede. Noget af saltet har vand i sig, og heroppe burde det vand forsvinde på nogle hundrede år. Når det stadig er der, må saltet være kommet op for nylig.</p>'
+          + '<p>Salt gør, at vand først fryser, når det er meget koldere end 0 °C. Det er derfor, man strør salt på vejene om vinteren.</p>',
+      },
+    ],
+    videre: [sted('ahuna', 'Ahuna Mons'), sted('ceres', 'Hele Ceres')],
+    // C10, G1, G9 (Cerealia Tholus: 3 km bred, 340 m høj)
+    nørd: '<p><b>Pletterne har navne:</b> Den store i midten hedder Cerealia Facula og er ca. 15 km bred. De mindre mod øst hedder Vinalia Faculae. "Facula" betyder lys plet.</p>'
+      + '<p><b>Kuplen:</b> Midt i den store plet er der en kuppel, ca. 3 km bred og 340 m høj. Måske blev den presset op, da saltvand frøs under den: Vand fylder mere, når det bliver til is.</p>'
+      + '<p><b>Hvor lyst?</b> Den store plet kaster i snit ca. 6 gange så meget lys tilbage som resten af Ceres. Det friskeste salt er endnu lysere.</p>',
+    ærligt: PLETTER_TÆT + ÆRLIGT_STED,
+  },
+  ahuna: {
+    tal: [['Højde', 'ca. 4 km'], ['Bredde ved foden', 'ca. 20 km']], // C14
+    // C14, G10
+    kort: 'Ahuna Mons er det højeste bjerg på Ceres, og det står helt alene. Det er nok en isvulkan: Der kom ikke smeltet sten op, men koldt, salt mudder. De lyse striber ned ad siden er nok salt.',
+    emner: [
+      {
+        titel: 'Hvordan kan mudder blive til et bjerg?',
+        // G10 (sejt, salt mudder og is, Ruesch m.fl. 2016 og 2019)
+        tekst: '<p>Mudderet var nok en blanding af saltvand, is og bittesmå korn af sten. Det var så tykt og sejt, at det ikke løb ud over jorden, men hobede sig op og frøs til. Ingen har set det ske, men det er forskernes bedste bud.</p>',
+      },
+      {
+        titel: 'Hvorfor står det helt alene?',
+        // G11 (Sori m.fl. 2018: 22 kupler, og Ahuna Mons er en af dem), C14 (højst ca. 240 mio. år)
+        tekst: '<p>Måske har der været mange flere. Et bjerg med meget is i er ikke helt stift: Det synker langsomt sammen i løbet af nogle hundrede millioner år, lidt som meget sej honning.</p>'
+          + '<p>Forskerne har fundet 22 bjerge og bakker på Ceres, der kan være isvulkaner, og Ahuna Mons er det ene. De andre er fladere, så de er nok ældre. Ahuna Mons er højst ca. 240 millioner år gammelt og er ikke sunket sammen endnu.</p>',
+      },
+      {
+        titel: 'Hvor kom mudderet fra?',
+        // G12 (Ruesch m.fl. 2019: noget tungt 32-36 km nede)
+        tekst: '<p>Da Dawn fløj over bjerget, trak Ceres lidt hårdere i den. Der må altså være noget tungt under bjerget, ca. 35 km nede. Det passer med, at en stor klump mudder er steget op dybt nede fra og har presset sig vej op til overfladen.</p>',
+      },
+    ],
+    videre: [sted('occator', 'Occator'), sted('ceres', 'Hele Ceres')],
+    // G13 (regnet: 4 / 470 · 6371 = 54 km), G10 (navnet), C14 (4 km i snit, 5 km på den stejleste side)
+    nørd: '<p><b>Stort for en lille klode:</b> Var et bjerg på Jorden lige så højt i forhold til kloden, ville det være over 50 km højt. Mount Everest er knap 9 km.</p>'
+      + '<p><b>Højden:</b> Ca. 4 km i snit, men ca. 5 km på den stejleste side.</p>'
+      + '<p><b>Navnet:</b> Ahuna er en høstfest hos sumifolket i det nordøstlige Indien.</p>',
+    ærligt: ÆRLIGT_STED,
+  },
+});
+
 // Det, scenen skriver
 export const TEKST = {
-  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet', jorden: 'Jorden', vesta: 'Vesta' },
+  navne: { solen: 'Solen', mars: 'Mars', jupiter: 'Jupiter', bæltet: 'Asteroidebæltet', jorden: 'Jorden', vesta: 'Vesta', ceres: 'Ceres' },
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
   tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
@@ -295,11 +408,11 @@ export const TEKST = {
   dawnsVej: 'Rumsonden Dawns rigtige vej',
   tilIDag: 'tilbage til i dag',
   dawnIgen: '🛰️ Se Dawns vej igen',
-  klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer' },
-  noteKlode: 'Her drejer den én gang på ca. 30 sekunder',
+  klodeDrejer: { vesta: 'Vesta drejer på 5,3 timer', ceres: 'Ceres drejer på 9 timer' },
+  noteKlode: { vesta: 'Her drejer den én gang på ca. 30 sekunder', ceres: 'Her drejer den én gang på ca. 50 sekunder' },
   noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
-  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km' },
-  skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'] },
+  stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km', occator: 'Occator: 92 km', cerealia: 'Salt', ahuna: 'Ahuna Mons: ca. 4 km højt' },
+  skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'], occator: ['cerealia'], ahuna: ['ahuna'] },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };

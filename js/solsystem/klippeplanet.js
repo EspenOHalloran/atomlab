@@ -168,6 +168,13 @@ const KORT_GLSL = /* glsl */ `
   vec3 kortFarve(sampler2D t, vec2 uv) { return texture2D(t, uv).r * uTone; }
   #else
   vec3 kortFarve(sampler2D t, vec2 uv) { return texture2D(t, uv).rgb; }
+  #endif
+  #ifdef PLETTER
+  // Lyse pletter (Ceres): et lille kort (0-1) over en del af kloden (pletBoks i kuglens uv) goer jorden lysere
+  uniform sampler2D pletter;
+  uniform vec4 pletBoks;
+  uniform float pletLys;     // saa meget lysere (0 = som kortet)
+  vec3 medPletter(vec3 c, vec2 uv) { return c * (1.0 + pletLys * texture2D(pletter, (uv - pletBoks.xy) / (pletBoks.zw - pletBoks.xy)).r); }
   #endif`;
 
 // Gløden fra jorden (Venus, V3): Plancks lov ved én bølgelængde i forhold til middelhøjden (Wiens tilnærmelse, som
@@ -365,6 +372,9 @@ const FRAGMENT = /* glsl */ `
     iSol = mix(texture2D(skyggeKort, vUv).r, texture2D(skyggeSkarp, vUv).r, skyggeGlid);
     g /= 1.0 + hMin + hSpan * hoejdeAf(hoejde, vUv); // (højderne er en stor del af radius, så skråningen er mindre)
     #endif
+    #ifdef PLETTER
+    c = medPletter(c, vUv);
+    #endif
     gl_FragColor = vec4(belys(n0, normalize(n0 - g.x * oest - g.y * nord), c), 1.0);
     #ifdef POLIS
     gl_FragColor.rgb = polIsen(n0, gl_FragColor.rgb);
@@ -445,6 +455,9 @@ const FRAGMENT_LOKAL = /* glsl */ `
     #ifdef SKYGGE
     iSol = mix(mix(texture2D(skyggeKort, vUv).r, texture2D(skyggeSkarp, vUv).r, skyggeGlid), mix(texture2D(lokalSkygge, vLok).r, texture2D(lokalSkarp, vLok).r, skyggeGlid), vVaegt);
     g /= 1.0 + hMin + hSpan * hoejdeAf(lokalHoejde, vLok);
+    #endif
+    #ifdef PLETTER
+    c = medPletter(c, vUv);
     #endif
     gl_FragColor = vec4(belys(n0, normalize(n0 - g.x * oest - g.y * nord), c), 1.0);
     #ifdef GLOED
@@ -550,9 +563,11 @@ const glidende = (x) => { const t = THREE.MathUtils.clamp(x, 0, 1); return t * t
 // den rigtige længde (længde 0° mod +x i kuglens forælder). Uden midte (0) er alt som før.
 // skygge: { grov, skarp, skridt, fyld } (Vesta, A3b): slagskygger i kort (klippeskygge.js), regnet med regnSkygge(renderer,
 // sol) i hvert billede. grov og skarp: { hele: [bredde, højde], lokal } i pixel. fyld: lyset fra jorden i skyggerne.
-export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, højdeMax, net = [1024, 512], farve = [0.6, 0.35, 0.2], luft = null, is = false, skyer = null, tone = null, glød = null, pol = null, midte = 0, skygge = null }) {
+// pletter: { nord, syd, vest, øst } (Ceres, A3c): grænserne for et lille kort (0-1), der gør jorden lysere (sætPletter og
+// sætPletLys: 2 = 3 gange så lys som kortet, hvor pletkortet er 1).
+export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, højdeMax, net = [1024, 512], farve = [0.6, 0.35, 0.2], luft = null, is = false, skyer = null, tone = null, glød = null, pol = null, midte = 0, skygge = null, pletter = null }) {
   const R = radius / skala;
-  const defines = { ...(luft && { LUFT: '' }), ...(is && { IS: '' }), ...(skyer && { SKYER: '' }), ...(tone && { TONE: '' }), ...(glød && { GLOED: '' }), ...(pol && { POL: '' }), ...(pol?.is && { POLIS: '' }), ...(skygge && { SKYGGE: '' }) };
+  const defines = { ...(luft && { LUFT: '' }), ...(is && { IS: '' }), ...(skyer && { SKYER: '' }), ...(tone && { TONE: '' }), ...(glød && { GLOED: '' }), ...(pol && { POL: '' }), ...(pol?.is && { POLIS: '' }), ...(skygge && { SKYGGE: '' }), ...(pletter && { PLETTER: '' }) };
   const medSkyer = (glsl) => glsl.replace('SKY_GLSL_HER', skyer ? SKY_GLSL : '');
   const mat = new THREE.ShaderMaterial({
     uniforms: {
@@ -591,6 +606,10 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
         ...(pol.is && { polIs: { value: null }, polIsStyrke: { value: 0 }, polIsFarve: { value: new THREE.Vector3(1, 0.85, 0.1) } }),
       }),
       ...(skygge && { skyggeKort: { value: null }, skyggeSkarp: { value: null }, skyggeGlid: { value: 0 }, harSkygge: { value: 0 }, fyld: { value: skygge.fyld ?? 0.4 } }),
+      ...(pletter && {
+        pletter: { value: null }, pletLys: { value: 0 },
+        pletBoks: { value: new THREE.Vector4((pletter.vest - midte + 180) / 360, (pletter.syd + 90) / 180, (pletter.øst - midte + 180) / 360, (pletter.nord + 90) / 180) },
+      }),
     },
     defines: { ...defines, HULLER: 0 },
     vertexShader: VERTEX,
@@ -716,6 +735,9 @@ export function lavKlippeplanet({ skala, radius, polRadius = radius, højdeMin, 
     set overdriv(v) { u.overdriv.value = v; u.skyH.value = (skyer?.højde ?? 0) * v; },
     get harTabel() { return !!tabel; },
     sætKort(t) { u.kort.value = t; u.harKort.value = t ? 1 : 0; },
+    // De lyse pletter (kun med pletter): kortet, og hvor meget lysere jorden er dér
+    sætPletter(t) { if (u.pletter) u.pletter.value = t; },
+    sætPletLys(v) { if (u.pletter) u.pletLys.value = u.pletter.value ? v : 0; },
     // Toner kortet ind fra farven (v fra 0 til 1), og farven, der ses, indtil kortet er hentet
     toneKort(v) { u.harKort.value = v; },
     sætFarve(f) { u.farve.value.set(...f); },
