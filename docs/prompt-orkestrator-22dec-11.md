@@ -14,7 +14,7 @@ Navngiv chatten "Orkestrator · 22. december (11)". Læs [prompt-orkestrator.md]
 
 ## Næste i køen
 - **Når Lys PR 1 er merget:** Lys PR 2, prompten står i [plan-lys.md](plan-lys.md).
-- **Når gåde 6 er merget:** næste gåde (mørk energi, [plan-gaader-3d.md](plan-gaader-3d.md)) eller Newton N1 ([prompt-newton-1.md](prompt-newton-1.md), Opus høj). N1-N5 må ikke køre samtidig med "Færre gæt PR 7".
+- **Når gåde 6 er merget:** næste gåde (mørk energi, [plan-gaader-3d.md](plan-gaader-3d.md)) eller Newton N1 ([prompt-newton-1.md](arkiv/prompt-newton-1.md), Opus høj). N1-N5 må ikke køre samtidig med "Færre gæt PR 7".
 - **Når "Færre gæt PR 3" er merget:** PR 4-7 én ad gangen.
 - **Hvert andet eller tredje skift:** hold øje med `rate_limit_info.status`. Ved `allowed_warning` bedes sessionerne pushe.
 - Næste numre til prøvelisten: 28 og frem.
