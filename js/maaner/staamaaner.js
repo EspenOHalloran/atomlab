@@ -27,6 +27,7 @@
 import * as THREE from 'three';
 import { verden, ROLIG, drejHimmel, LAV_KVALITET, TEST_HURTIG, centrerVindue, holdBasis, sætHøjPrøve, højPrøveNu } from '../scene3d.js';
 import { efterTrin, maalGrafik } from '../grafiktrin.js';
+import { kunStoej } from './detalje.js';
 import { BLOKKE_TRIN } from './blokke.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
@@ -1175,6 +1176,7 @@ export default {
         // ("Detaljerne tæt på" hed "Isklumper og rimfrost" før Jorden tæt på: nu er det flisen med hældningen, krogene og
         // skyggerne i det små, og uden flisen de tegnede klumper, revner og rim)
         { navn: 'Detaljerne tæt på', til: true, skift: (til) => land?.nærTest(til) },
+        ...(kunStoej(id) ? [{ navn: 'Detaljer længere ud', til: true, skift: (til) => land?.målDel?.('langt', til) }] : []), // (kun Normal)
         ...(blokkeFindes() ? [{ navn: tit ? 'Sten i 3D' : 'Blokke i 3D', til: true, skift: (til) => land?.målDel?.('blokke', til) }] : []),
         ...(tit ? [] : [
           { navn: 'Skygger', til: true, skift: (til) => land?.målDel?.('skygger', til) },

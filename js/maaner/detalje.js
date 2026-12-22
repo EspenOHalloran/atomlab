@@ -34,13 +34,19 @@ export const DETALJE = {
 // docs/plan-hoej-2.md): den store udgave ud til ca. 260 m i stedet for 70 m og en kantet støj (s3) ud til ca. 1 km, så
 // bakkerne lidt væk også har detaljer (jeres fund, måling 7). Høj har anisotropi 16 (før 8; RTX 4060: 4,0 af 10 ms efter
 // PR 1, måling 12).
+// langt 'stoej' (Normal, 22. december 2026, jeres go: "prøv det på Normal"): kun støjen, ikke flisen længere ud. Flisen til
+// 140 m ændrede højst 1 % af billedet (på flad jord er en skærmpixel for lang til dens mønster allerede efter 20-30 m),
+// støjen 5-8 % på Europas bakker, og den slår ikke op i nogen tekstur. uLangt (0 eller 1) er kontakten i måleren.
+export const DETALJE_FOR = {
+  tablet: { skalaer: 1, skridt: [0, 0], flyt: false, str: 512, aniso: 1, langt: false },
+  normal: { skalaer: 2, skridt: [2, 0], flyt: false, str: 1024, aniso: 2, langt: 'stoej' },
+  hoej: { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024, aniso: 16, langt: true },
+};
 export const DETALJE_TRIN = () => (TEST_HURTIG
   ? { skalaer: 2, skridt: [4, 0], flyt: false, str: 'lille', aniso: 1 }
-  : efterTrin(
-    { skalaer: 1, skridt: [0, 0], flyt: false, str: 512, aniso: 1, langt: false },
-    { skalaer: 2, skridt: [2, 0], flyt: false, str: 1024, aniso: 2, langt: false },
-    { skalaer: 2, skridt: [8, 4], flyt: true, str: 1024, aniso: 16, langt: true },
-  ));
+  : efterTrin(DETALJE_FOR.tablet, DETALJE_FOR.normal, DETALJE_FOR.hoej));
+// Kun støjen langt ude (Normal), på en måne, der har den (ikke Titan)
+export const kunStoej = (måne, trin = DETALJE_TRIN()) => trin.langt === 'stoej' && Boolean(DETALJE[måne].s3);
 
 // Titan: ingen skygger i det små (lyset kommer fra hele den disede himmel, L4)
 export const detaljeTrin = (måne) => { const t = DETALJE_TRIN(); return måne === 'titan' ? { ...t, skridt: [0, 0] } : t; };
@@ -59,7 +65,8 @@ export function detaljeHoved(måne, trin = DETALJE_TRIN()) {
   ${trin.flyt ? '#define D_FLYT' : ''}
   ${trin.langt && D.s3 ? `#define D_TRE
   const float D_S3 = ${D.s3.toFixed(3)};
-  const mat2 D_M3 = ${drej(D.a3)};` : ''}
+  const mat2 D_M3 = ${drej(D.a3)};` : ''}${kunStoej(måne, trin) ? `
+  uniform float uLangt;         // 1: støjen langt ude (0 kun til målinger)` : ''}
   uniform sampler2D tDetalje;   // flisen: hældning (rg), højde (b) og krogene (a)
   uniform float uDetalje;       // 0, til flisen er hentet, så 1
   const float D_HAELD = ${HÆLDNING.toFixed(2)};
@@ -103,6 +110,7 @@ export const DETALJE_VERTEX = /* glsl */ `
 // mod Solen (øst, op, syd), w: en ekstra vægt (fx 0 ude ved kloden). Kaldes uden for if-sætninger (dFdx).
 export function detaljeFragment(trin = DETALJE_TRIN()) {
   const [n1, n2] = trin.skridt;
+  const kunS = trin.langt === 'stoej'; // (Normal: støjen uden den store flise længere ud)
   const STR = trin.str === 'lille' ? 256 : trin.str;
   // Skridtene mod Solen i flisens enheder (en flise = 1), ganget op (de små skygger er korte, de lange få)
   const skridt = (n, t0, q) => {
@@ -156,11 +164,11 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     #ifdef D_TO
     vec2 q2 = D_M2 * en / D_S.y;
     vec2 gx2 = dFdx(q2), gy2 = dFdy(q2);
-    #ifdef D_TRE
+    ${kunS ? 'float afstand2 = afstand;' : `#ifdef D_TRE
     float afstand2 = 1.0 - smoothstep(140.0, 260.0, afst); // (Høj: den store ud til ca. 260 m)
     #else
     float afstand2 = afstand;
-    #endif
+    #endif`}
     float w2 = (1.0 - smoothstep(0.025, 0.09, fod / D_S.y)) * afstand2 * w * uDetalje;
     // (de to størrelser fylder skiftevis mest i bløde pletter på ca. 15-30 m, så mønstret ikke går igen)
     float skift = 0.5 + 0.5 * sin(en.x * 0.21 + 1.3 * sin(en.y * 0.13) + 0.7 * sin(en.y * 0.31 - en.x * 0.07));
@@ -179,7 +187,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     // mipmap-niveau, der bruges langt væk, er næsten fladt. I stedet en kantet støj (rygge og render som isens revner)
     // i tre størrelser (24, 9 og 3,5 m bølger, 1,2, 0,4 og 0,15 m høje), hver tonet ud, når den bliver under et par
     // skærmpixel (fod). Kun lyset (hældningen) og krogene, toner ind fra 20-60 m (tæt på er det flisen). Tegnet af os.
-    float w3 = smoothstep(20.0, 60.0, afst) * (1.0 - smoothstep(600.0, 1000.0, afst)) * w * uDetalje;
+    float w3 = smoothstep(20.0, 60.0, afst) * (1.0 - smoothstep(600.0, 1000.0, afst)) * w * uDetalje${kunS ? ' * uLangt' : ''};
     if (w3 > 0.0) {
       vec2 g3 = vec2(0.0);
       float r3 = 0.0, sum3 = 0.0;
@@ -187,7 +195,8 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
       for (int k = 0; k < 3; k++) {
         float lam = k == 0 ? D_S3 * 1.1 : k == 1 ? D_S3 * 0.41 : D_S3 * 0.16;
         float amp = lam * 0.05;
-        float vk = (1.0 - smoothstep(lam / 8.0, lam / 3.0, fod));
+        float vk = (1.0 - smoothstep(lam / 8.0, lam / 3.0, fod));${kunS ? `
+        if (vk <= 0.0) { p3 = mat2(0.8, 0.6, -0.6, 0.8) * p3; continue; } // (for fin til at ses: spar støjen)` : ''}
         vec3 v = dStoej(p3 / lam + float(k) * 17.3);
         float sg = sign(v.x - 0.5);
         g3 += -2.0 * sg * v.yz / lam * amp * vk;
