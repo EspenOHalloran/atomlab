@@ -498,6 +498,7 @@ export default {
         },
         visning: () => visning,
         ankomst: () => ankomst,
+        ringLys: () => ringLys.value / RING_LYS, // 1 = fuld styrke
         sol: () => solNu.toArray(),
         navne: () => måner.filter((m) => m.etiket.visible).map((m) => m.id),
         tur: () => ({ trin: flyby.trin, flyver: rejse.flyver, skala: rejse.skala, afstand: rejse.afstand }),
