@@ -3,7 +3,7 @@
 // Kun de ca. 40 grundstoffer, en 13-årig oftest møder. Kilder og forbehold: docs/fakta-grundstofkort.md.
 // "I universet" bygger på Jennifer Johnsons periodiske system over grundstoffernes oprindelse (2017-2019).
 // Ti, Co, Cu, Zn og Pb følger Kobayashi m.fl. 2020 (arXiv 2008.04660) og Prantzos m.fl. 2020 (arXiv 1911.02545), se docs/fable/E13-faktatjek.md.
-// se: 'fusion', 'reaktor', 'batteri' eller 'kosmos:<id>' (et fænomen i Kosmos)
+// se: 'fusion', 'reaktor', 'batteri', 'lys' eller 'kosmos:<id>' (et fænomen i Kosmos)
 
 export const LAG = {
   H: {
@@ -12,7 +12,7 @@ export const LAG = {
     univers: 'Big Bang. Næsten al brint blev dannet i universets første minutter.',
     mere: ['Brint er det letteste stof, der findes.', 'Ca. 3/4 af det almindelige stof i universet er brint (målt i vægt).', 'Solen smelter ca. 600 mio. ton brint sammen til helium hvert sekund.', 'Brintbiler med brændselsceller giver kun vand ud af udstødningen.'],
     vidste: 'Brinten i dit vand er næsten lige så gammel som universet. Den blev dannet lige efter Big Bang, for ca. 13,8 milliarder år siden.',
-    se: ['fusion', 'kosmos:bigbang', 'kosmos:stjernefoedsel'],
+    se: ['fusion', 'kosmos:bigbang', 'kosmos:stjernefoedsel', 'lys'],
   },
   He: {
     hverdag: 'Balloner, der svæver, og den kolde magnet i en MR-skanner.',
@@ -28,7 +28,7 @@ export const LAG = {
     univers: 'Ca. 1/4 fra Big Bang og lidt fra kosmisk stråling. Resten fra stjerner, men hvilke er usikkert.',
     mere: ['Lithium er det letteste metal. Det kan flyde på vand (men reagerer med det).', 'Det er så blødt, at man kan skære det med en kniv.', 'Meget lithium kommer fra miner i Australien og saltsøer i Chile.', 'Lithium farver en flamme dybrød.'],
     vidste: 'En klump lithium vejer kun ca. halvt så meget som den samme mængde vand.',
-    se: ['batteri', 'kosmos:bigbang'],
+    se: ['batteri', 'kosmos:bigbang', 'lys'],
   },
   Be: {
     hverdag: 'Smykkesten som smaragd og akvamarin (begge er mineralet beryl).',
@@ -92,7 +92,7 @@ export const LAG = {
     univers: 'Kæmpestjerner, der eksploderer som supernovaer.',
     mere: ['Rent natrium er et blødt metal, man kan skære med en kniv.', 'Natrium reagerer voldsomt med vand og kan bryde i brand.', 'Natrium giver det gule lys i fyrværkeri.', 'Der er ca. 35 g salt i en liter havvand, mest køkkensalt.'],
     vidste: 'Natrium er et metal, der kan brænde i vand, og chlor er en giftig gas. Sammen bliver de til køkkensalt, som du drysser på maden.',
-    se: ['kosmos:supernova'],
+    se: ['lys', 'kosmos:supernova'],
   },
   Mg: {
     hverdag: 'Grønne grøntsager, kosttilskud og hvide gnister i fyrværkeri.',
@@ -156,7 +156,7 @@ export const LAG = {
     univers: 'Mest fra kæmpestjerner, der eksploderer (supernovaer).',
     mere: ['En banan har ca. 0,4 g kalium.', 'Rent kalium er så blødt, at man kan skære i det med en kniv.', 'I vand reagerer kalium voldsomt og brænder med en lilla flamme.', 'Gødning har tre vigtige stoffer: nitrogen, fosfor og kalium (N, P og K).'],
     vidste: 'En lille del af kaliummet er radioaktivt (kalium-40). I din krop henfalder ca. 4.000 kaliumatomer hvert sekund. Det er helt normalt.',
-    se: ['kosmos:supernova'],
+    se: ['lys', 'kosmos:supernova'],
   },
   Ca: {
     hverdag: 'Mælk, ost, kridt og kalk i elkedlen.',
@@ -341,6 +341,7 @@ export const SE_NAVN = {
   fusion: 'Stjerneovnen',
   reaktor: 'Reaktoren',
   batteri: 'Batteriet',
+  lys: 'Lys og farver',
   'kosmos:bigbang': 'Kosmos: Big Bang',
   'kosmos:stjernefoedsel': 'Kosmos: Ny stjerne',
   'solsystem:solensfremtid': 'Solsystemet: Solens fremtid',

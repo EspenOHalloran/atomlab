@@ -20,7 +20,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', 'biblioteket', 'ture'];
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
-const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
+const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
+const ANTAL_TURE = 27; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
@@ -28,23 +29,23 @@ const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'k
   const alle = () => true;
   const billede = (id) => new URL(`../billeder/ture/${id}.jpg`, import.meta.url);
   const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000);
-  tjek('Ture-kortet: alle 26 ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
-  tjek('turene: 26, hver én gang, og alle står i en verden', FORLØB.length === 26 && new Set(ider(FORLØB)).size === 26 && VERDENER.flatMap((v) => tureIVerden(v)).length === 26);
+  tjek('Ture-kortet: alle ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
+  tjek(`turene: ${ANTAL_TURE}, hver én gang, og alle står i en verden`, FORLØB.length === ANTAL_TURE && new Set(ider(FORLØB)).size === ANTAL_TURE && VERDENER.flatMap((v) => tureIVerden(v)).length === ANTAL_TURE);
   const nr = (id) => ider(FORLØB).indexOf(id);
   tjek('kravene: hver tur står efter den, den bygger på, og før-linket i turen siger det samme', Object.entries(TUR_KRAV).every(([id, før]) => nr(før) >= 0 && nr(før) < nr(id))
     && FORLØB.every((f) => !f.før || (f.før.id === TUR_KRAV[f.id] && f.før.del === forløbMed(f.før.id).del)));
   tjek('turlinjen: en taget tur springes over, og Kernerne (ingen ture) får den næste i det hele taget', turTilVerden('rummet', med()).tur.id === 'overblik'
-    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('batteri')).tur.id === 'foerste-atom');
+    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('batteri')).tur.id === 'stregkode' && turTilVerden('elektricitet', med('batteri', 'stregkode')).tur.id === 'foerste-atom');
   const igen = turTilVerden('rummet', alle);
   tjek('turlinjen: er alle ture taget, vises verdenens første igen', igen.igen && igen.tur.id === 'overblik' && turTilVerden('kerner', alle).igen);
   const start = ider(overraskBlandt(med()));
-  tjek('"Overrask mig": kun ture, man ikke har taget og er klar til', !start.some((id) => TUR_KRAV[id]) && start.length === 26 - Object.keys(TUR_KRAV).length
+  tjek('"Overrask mig": kun ture, man ikke har taget og er klar til', !start.some((id) => TUR_KRAV[id]) && start.length === ANTAL_TURE - Object.keys(TUR_KRAV).length
     && ider(overraskBlandt(med('opskriften'))).includes('ordene') && !ider(overraskBlandt(med('opskriften'))).includes('opskriften') && !ider(overraskBlandt(med('opskriften'))).includes('fejlen')
-    && overraskBlandt(alle).length === 26);
-  // Tager man altid "Næste tur", kommer man gennem alle 26 uden at møde en, man ikke er klar til
+    && overraskBlandt(alle).length === ANTAL_TURE);
+  // Tager man altid "Næste tur", kommer man gennem alle uden at møde en, man ikke er klar til
   const taget = ['foerste-atom'];
   let klar = true;
-  while (taget.length < 26 && klar) { const n = næsteTur(taget.at(-1), (id) => taget.includes(id)); klar = turKlar(n, (id) => taget.includes(id)) && !taget.includes(n.id); taget.push(n.id); }
+  while (taget.length < ANTAL_TURE && klar) { const n = næsteTur(taget.at(-1), (id) => taget.includes(id)); klar = turKlar(n, (id) => taget.includes(id)) && !taget.includes(n.id); taget.push(n.id); }
   tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur('lige-hurtigt', alle).id === 'foerste-atom', taget.join());
 }
 
@@ -80,13 +81,7 @@ for (const [navn, opts] of størrelser) {
       sidst: menu.querySelectorAll('.verden-knap.sidst').length,
       knapper: [...menu.querySelectorAll('.verden[data-verden="atomer"] .verden-knap')].map((a) => ({ hel: a.classList.contains('verden-hel'), h: a.getBoundingClientRect().height, tab: a.tabIndex })),
       bagved: [...menu.querySelectorAll('.verden[data-verden="kerner"] .verden-knap')].map((a) => a.tabIndex),
-      // En verden med én del: delens link dækker hele kortet
-      hel: (() => {
-        const v = menu.querySelector('.verden[data-verden="elektricitet"]');
-        const a = v.querySelector('a.verden-knap');
-        const [r, s] = [v.getBoundingClientRect(), a.getBoundingClientRect()];
-        return a.classList.contains('verden-hel') && Math.abs(r.width - s.width) <= 3 && Math.abs(r.height - s.height) <= 3 && v.querySelector('.verden-del').textContent.includes('Batteriet');
-      })(),
+      hele: menu.querySelectorAll('.verden-hel').length, // ét link over hele kortet er kun til en verden med én del (ingen lige nu)
       højder: [...menu.querySelectorAll('.menukort > .verden:not(.ture-kort)')].map((k) => k.offsetHeight),
       gammelt: [...menu.querySelectorAll('.kort-fremgang, .kort, .næste-eventyr, #menuStatus, #menuCitat')].length,
       ikoner: menu.querySelectorAll('.menu-ikon').length,
@@ -100,7 +95,7 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: en ny bruger starter på Atomer (ikke Kernerne, der står først) med "Start her: Dit første atom" på turlinjen (og kun dér) og ingen sidste del`, (await midt()) === 'atomer' && /Start her:.*Dit første atom.*5 trin\|0$/.test(start.startHer) && start.sidst === 0, start.startHer);
   tjek(`${navn}: knapperne i verdenen forrest er store nok til en finger og kan nås med tabulatortasten`, start.knapper.length === 3 && start.knapper.every((k) => !k.hel && k.h >= 40 && k.tab === 0), JSON.stringify(start.knapper));
   tjek(`${navn}: knapperne i en verden til siden kan ikke nås med tabulatortasten`, start.bagved.length === 2 && start.bagved.every((t) => t === -1), JSON.stringify(start.bagved));
-  tjek(`${navn}: i Elektricitet (én del) dækker Batteriets link hele kortet`, start.hel);
+  tjek(`${navn}: alle verdener har mindst to dele, så intet link dækker hele kortet`, start.hele === 0, start.hele);
   tjek(`${navn}: alle verdenerne er lige høje (Ture-kortet har sin egen højde)`, new Set(start.højder).size === 1, start.højder.join());
   tjek(`${navn}: ingen gule piller, linje med tal, citat, "Næste eventyr" eller gamle kort (K3)`, start.gammelt === 0, JSON.stringify(start));
   tjek(`${navn}: docken har 8 ikoner`, start.ikoner === 8, start.ikoner);
@@ -210,16 +205,18 @@ for (const [navn, opts] of størrelser) {
     await venMidt('kerner');
     await p.keyboard.press('ArrowLeft');
     tjek('pc: ringen går rundt: ← fra Kernerne giver Ture', (await venMidt('ture')) === 'ture', await midt());
-    // En verden med kun én del: et tryk midt på kortet åbner delen
-    await p.click('.menu-ikon[data-verden="elektricitet"]');
-    await venMidt('elektricitet');
-    await ro();
-    await p.click('#menu .verden[data-verden="elektricitet"] .verden-navn', { force: true });
-    let batteri = true;
-    try { await p.waitForFunction(() => location.hash === '#batteri', null, { timeout: 8000 }); } catch { batteri = false; }
-    tjek('pc: et tryk på Elektricitet (én del) åbner Batteriet', batteri);
-    await p.evaluate(() => { location.hash = ''; });
-    await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+    // Elektricitet har to dele, og et tryk på hver knap åbner sin egen
+    const åbnet = [];
+    for (const del of DELE.elektricitet) {
+      await p.click('.menu-ikon[data-verden="elektricitet"]');
+      await venMidt('elektricitet');
+      await ro();
+      await p.click(`#menu .verden[data-verden="elektricitet"] a.verden-knap[href="#${del}"]`);
+      if (await p.waitForFunction((d) => location.hash === `#${d}` && !document.getElementById(d).classList.contains('skjult'), del, { timeout: 60000, polling: 100 }).then(() => true, () => false)) åbnet.push(del);
+      await p.evaluate(() => { location.hash = ''; });
+      await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+    }
+    tjek('pc: begge dele i Elektricitet åbner fra kortet (Batteriet og Lys og farver)', åbnet.join() === 'batteri,lys', åbnet.join());
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
@@ -245,7 +242,7 @@ for (const [navn, opts] of størrelser) {
   const kanVælges = overraskBlandt((id) => ['foerste-atom', 'overblik'].includes(id)).map((f) => f.id);
   tjek(`${navn}: "Overrask mig" drejer hen til Ture-kortet, lyset lander på en tur, man er klar til, og den starter ikke selv`, o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== 'staa-paa-maanerne' && o.navn === forløbMed(o.tur).titel
     && FORLØB[Number(o.nu)].id === o.tur && o.taget === 2 && o.hash === '', JSON.stringify(o));
-  tjek(`${navn}: … knapperne kan nås med tabulatortasten, og under ringen står "Alle 26 ture" i stedet for turen`, o.knapper === '0,0' && o.under, JSON.stringify(o));
+  tjek(`${navn}: … knapperne kan nås med tabulatortasten, og under ringen står "Alle ture" i stedet for turen`, o.knapper === '0,0' && o.under, JSON.stringify(o));
   // Går man fra menuen, mens lyset løber de sidste skridt, er kortet ryddet, når man kommer igen
   await p.click('.tk-bland');
   const midtI = await p.waitForFunction(() => document.querySelector('.ture-kort.næsten'), null, { timeout: RINGEN, polling: 50 }).then(() => true, () => false);
@@ -283,7 +280,7 @@ for (const [navn, opts] of størrelser) {
     nulstil: (() => { const d = document.querySelector('#dinFremgang .dialog').getBoundingClientRect(), k = document.getElementById('nulstilKnap').getBoundingClientRect(); return k.height >= 44 && k.bottom < d.bottom && document.getElementById('nulstilValg').hidden; })(),
   }));
   tjek(`${navn}: "↺ Nulstil …" kan ses øverst uden at rulle`, ture.nulstil);
-  tjek(`${navn}: "Alle ture" har alle 26 ture og de fem bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().length === 5 && byggede().every((x) => ture.ider.includes(x.forløb))
+  tjek(`${navn}: "Alle ture" har alle ture og de fem bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().length === 5 && byggede().every((x) => ture.ider.includes(x.forløb))
     && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
   await p.keyboard.press('Escape');
   await p.click('.menu-ikon[data-verden="elektricitet"]');
@@ -300,8 +297,14 @@ for (const [navn, opts] of størrelser) {
     const opgaver = Object.fromEntries([...OPGAVER_BATTERI, ...OPGAVER_FUSION].map((o) => [o.id, 1]));
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver, opdaget: [1, 2] }));
   });
-  await p.reload();
-  await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter'));
+  const menuKlar = async () => { await p.reload(); await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter')); };
+  // Elektricitet: Batteriets opgaver er klaret, men turen i Lys og farver mangler, så verdenen har intet ✓ endnu
+  await menuKlar();
+  const halv = await p.evaluate(() => ({ batteri: document.querySelector('#menu a[href="#batteri"]').classList.contains('klaret'), lys: document.querySelector('#menu a[href="#lys"]').classList.contains('klaret'),
+    verden: document.querySelector('#menu .verden[data-verden="elektricitet"]').classList.contains('klaret'), ikon: document.querySelector('.menu-ikon[data-verden="elektricitet"]').classList.contains('klaret') }));
+  tjek(`${navn}: er kun Batteriet klaret, har Elektricitet intet ✓ endnu`, halv.batteri && !halv.lys && !halv.verden && !halv.ikon, JSON.stringify(halv));
+  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ ...JSON.parse(localStorage.getItem('atomlabFremgang')), forløb: { stregkode: { taget: 1 } } })));
+  await menuKlar();
   const klaret = await p.evaluate(() => {
     const efter = (el) => getComputedStyle(el, '::after').content;
     const knap = (id) => document.querySelector(`#menu a[href="#${id}"]`);

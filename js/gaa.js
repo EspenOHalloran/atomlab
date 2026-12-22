@@ -159,6 +159,12 @@ document.addEventListener('click', (h) => {
     location.hash = '#begyndelsen';
     return;
   }
+  // Lys og farver i Elektricitet (data-gaa="lys", fx fra Ordbogen)
+  if (skærm === 'lys') {
+    lyd.klik();
+    location.hash = '#lys';
+    return;
+  }
   if (!NØGLER[skærm]) return;
   lyd.klik();
   åbnFænomen(skærm, id, sted);

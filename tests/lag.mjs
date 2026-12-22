@@ -52,7 +52,7 @@ const synlig = (page, sel) => page.evaluate((s) => { const e = document.querySel
   await genindlæs();
   tjek('og har man selv lukket det, huskes det', !(await åben()));
   const andre = {};
-  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'kosmos']) {
+  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'lys', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'kosmos']) {
     await page.evaluate((i) => { location.hash = `#${i}`; }, id);
     await page.waitForFunction((i) => document.querySelector(`#${i}:not(.skjult)`), id);
     const fremme = await page.evaluate((i) => atomlabTest.paneler.valg(i).højre && !document.getElementById(i).classList.contains('skjul-højre'), id);
@@ -62,7 +62,7 @@ const synlig = (page, sel) => page.evaluate((s) => { const e = document.querySel
     const lille = [v, h].some((x) => x.b && (x.b < 44 || x.h < 44));
     if (!fremme || lille || !(await page.evaluate((i) => [...document.querySelectorAll(`#${i} .panel-fane strong`)].every((s) => s.textContent.length > 2), id))) andre[id] = { fremme, v, h };
   }
-  tjek('de andre ti dele starter ikke foldet, og deres foldede faner har navn og er mindst 44 px', Object.keys(andre).length === 0, JSON.stringify(andre));
+  tjek('de andre elleve dele starter ikke foldet, og deres foldede faner har navn og er mindst 44 px', Object.keys(andre).length === 0, JSON.stringify(andre));
   await page.context().close();
 }
 {

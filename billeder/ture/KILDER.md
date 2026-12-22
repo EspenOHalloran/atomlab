@@ -7,3 +7,6 @@ og månernes overflader står i [billeder/solsystem/KILDER.md](../solsystem/KILD
 
 **En ny tur:** Kør `UD=mappe node tests/vaerktoejer/tur-billeder.mjs <turens id>`, vælg det flotteste øjeblik, og beskær det
 til et kvadrat på 640×640 (ca. 30 KB, højst 90 KB). Motivet skal stå i de øverste 55 %, for turens navn står nederst.
+
+`stregkode.jpg` (22. december 2026): trin 2, når lampens regnbue står på væggen. Scenen blev spolet frem med
+`atomlabTest.lys.spol()`, før billedet blev taget i dobbelt opløsning, for lampen tænder først efter lidt tid.

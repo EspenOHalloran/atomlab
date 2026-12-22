@@ -29,6 +29,7 @@ const SKÆRME = {
   fusion: { ...SIDER, navne: ['Styr ovnen', 'Om fusionen'] },
   reaktor: { ...SIDER, navne: ['Styr reaktoren', 'Om reaktoren'] },
   batteri: { ...SIDER, navne: ['Styr batteriet', 'Om batteriet'] },
+  lys: { ...SIDER, navne: ['Vælg lys', 'Om lyset'] },
   ild: { ...SIDER, navne: ['Styr ilden', 'Om ilden'] },
   liv: { ...SIDER, navne: ['Leg frit', 'Om livet'] },
   begyndelsen: { ...SIDER, navne: ['Leg frit', 'Om begyndelsen'] },
@@ -43,7 +44,7 @@ const STABLET = matchMedia('(max-width: 820px) and (orientation: portrait), (max
 const TELEFON = matchMedia('(max-width: 560px) and (orientation: portrait) and (pointer: coarse)');
 // Samme grænse som kolonnen i forløbene (style.css): telefon på langs. Her starter højre panel foldet i laboratorierne (F4)
 const LAV = matchMedia('(max-height: 500px) and (orientation: landscape)');
-const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante', 'batteri', 'reaktor', 'fusion']);
+const FOLD_LAVT = new Set(['vaerksted', 'molekyler', 'ild', 'kvante', 'batteri', 'lys', 'reaktor', 'fusion']);
 // Her starter højre panel foldet på alle skærme på langs (P2). Kun Solsystemet, til jeres søn har prøvet det.
 const FOLDET_START = new Set(['solsystem']);
 const SWIPE = 60; // px lodret, før et swipe tæller

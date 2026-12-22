@@ -9,6 +9,9 @@ import { ORDBOG } from './ordbog.js';
 export const LINKS = {
   tunneleffekt: { hvorfor: 'tunnel', gaa: ['kvante:bakke', 'Kvantefysik: Gennem bakken'] },
   energitrin: { gaa: ['kvante:toner', 'Kvantefysik: Atomets toner'] },
+  prisme: { skærm: ['lys', 'Lys og farver'] },
+  spektrum: { skærm: ['lys', 'Lys og farver'] },
+  spektrallinje: { skærm: ['lys', 'Lys og farver'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
