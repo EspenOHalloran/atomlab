@@ -32,6 +32,7 @@ const oversigt = lavOversigt(GRUPPER);
 const skærm = lavFænomenSkærm({
   skærm: 'kosmos',
   forside: 'oversigt',
+  forsideAlene: true, // ingen paneler, kun kortene og billedet
   liste: [oversigt, ...GRUPPER.map(({ tekst: _tekst, ...g }) => g)],
 });
 

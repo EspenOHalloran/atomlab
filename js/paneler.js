@@ -288,7 +288,8 @@ export function lavPaneler() {
   }
   // G slår "Kun grafik" til og fra, og Esc henter panelerne tilbage (men ikke, mens man skriver noget)
   addEventListener('keydown', (h) => {
-    if (!aktiv || h.ctrlKey || h.metaKey || h.altKey || h.target.closest?.('input, textarea, select')) return;
+    // (på Kosmos' forside er der ingen paneler at skjule)
+    if (!aktiv || document.getElementById(aktiv).classList.contains('kun-forside') || h.ctrlKey || h.metaKey || h.altKey || h.target.closest?.('input, textarea, select')) return;
     if (document.querySelector('.overlag:not(.skjult)')) return;
     if (h.key === 'g' || h.key === 'G') skiftKunGrafik(aktiv);
     else if (h.key === 'Escape' && valg(aktiv).kunGrafik) skiftKunGrafik(aktiv, false);
