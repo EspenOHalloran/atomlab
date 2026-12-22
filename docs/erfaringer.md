@@ -33,6 +33,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | Emne | Indhold |
 |---|---|
 | [Arbejdsmåde, der virker](erfaringer/arbejdsmaade.md) | Mål i stedet for at gætte, faktatjek og kodereview med agenter, testadgangen, skærmbilleder, hjælpeagenter. |
+| [Gåderne](erfaringer/gaader.md) | Skinnen, scenerne, kerner af kugler, billeder af et kort glimt. |
 | [Faldgruber: kamera og layout](erfaringer/kamera-og-layout.md) | Kamera, layout, links i teksterne, dansk sortering, citater, testtal. |
 | [Faldgruber: tid, timere og tilstand](erfaringer/tid-timere-tilstand.md) | Pause, `dt`, timere, tilstand ved skærmskift. |
 | [Faldgruber: tests og værktøjer](erfaringer/tests-og-vaerktoejer.md) | Playwright, `koer-alle.mjs`, ventetider, processer. Også "Testsamlingen". |

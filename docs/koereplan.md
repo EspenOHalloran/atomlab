@@ -29,7 +29,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 ## Byg mest muligt til 23. december 2026 kl. ca. 19.25 (jeres ord 22. december 2026)
 **Ordret:** "Byg løs. Vi må teste senere. Start evt på lys og magnetisme eller flere opdagelser eller gåder." og "De næste 25 timer skal der bygges mest muligt". Prøverne spærrer altså ikke i den tid, og alt nyt får status "prøve". Stadig højst tre sessioner, uden fælles filer, og kvaliteten går forud for mængden. **Køen, når en plads bliver fri** (rækkefølgen er valgt af orkestratoren, kan ændres af jer):
 1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([drejebog-strom.md](drejebog-strom.md)) i samme spor.
-2. **Gåderne:** gåde 6 (startet), så mørk energi, "Hvad var der før Big Bang?" og tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
+2. **Gåderne:** gåde 6 (lavet 22. december 2026, prøve), så mørk energi, "Hvad var der før Big Bang?" og tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
 3. **Videnskabsfolkene:** Newton (drejebog, så bogen), derefter Ørsted, når Strøm og magneter er bygget.
 4. **Færre gæt i turene, PR 4-7** ([planen](plan-faerre-gaet.md)). PR 3 (Kemi) er lavet 22. december 2026, status prøve. Valg 6 (vent på prøven) gælder ikke i de 25 timer.
 5. **Ankomsten på Mars, Jupiter og Saturn, og Big Bang med plasmaet** (3D 7).
