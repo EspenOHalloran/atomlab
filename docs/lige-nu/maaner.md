@@ -9,12 +9,13 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december, to sessioner: [prompten](../prompt-europa-skygger.md) og [fortsættelsen](../prompt-europa-skygger-2.md)). Status: **venter på jeres øjne.**
-- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul. Kl. 17 var det meste af det sorte skråninger, der vender væk fra Solen, ikke en kastet skygge.
+**21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december: [prompten](../prompt-europa-skygger.md) og [fortsættelsen](../prompt-europa-skygger-2.md)), kontrolleret og merget 22. december. Status: **venter på jeres øjne.**
+- **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul.
 - **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
-- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36 og den sorte kant bag sten på skråninger. Skyggerne springer heller ikke længere med ▶ (pixel, der vender, på 40 billeder: 171 mod 35.182 på main). Prisen er, at skyggens længde er mindre præcis på ujævn jord.
-- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)). De to er uændrede (alle shadere sammenlignet).
-- **Pris:** ens på pc med ▶ (3.160 mod 3.213 ms for to billeder i testbrowseren). Skyggekortet fylder 13 MB mere på Normal og 53 MB mere på Høj. Tablet lige ned ca. 4-6 % mere (målt i den første session: flere synlige kanter, ikke lyset). Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
+- **De sidste fejl er rettet:** pletterne kl. 16, de sorte pinde kl. 6.36 og den sorte kant bag sten på skråninger. Skyggerne springer heller ikke længere med ▶ (pixel, der vender, på 40 billeder: 171 mod 35.182 på main).
+- **Falske skygger væk (22. december, valgt af orkestratoren, kan ændres af jer, egen commit 0f0a743):** Holdt op mod stenenes nøjagtige skyggekort var der store, grå skygger, hvor der ingen er (kl. 16 og 17 mod øst, kl. 06.36 mod Jupiter). Skyggen er nu højst 5 gange stenens højde. Forkert jord kl. 17 mod øst: 1,8 % mod 16,1 % før. **Ikke løst:** Kl. 06.36 mangler to rigtige skygger, og kl. 16 er to for korte ([åbne punkter](aabne-punkter.md)).
+- **Fundet undervejs:** Sten over ca. 10 m væk kastede ingen skygge. Rettet på Europa, ikke på Enceladus og Titan ([åbne punkter](aabne-punkter.md)). De to ser ud som før.
+- **Pris:** ens på pc med ▶ (3.160 mod 3.213 ms for to billeder i testbrowseren). Skyggekortet fylder 13 MB mere på Normal og 53 MB mere på Høj. Tablet lige ned ca. 4-6 % mere. Koden: [maaner-staa.md](../kode/maaner-staa.md) "Lyset" og [maaner-jorden.md](../kode/maaner-jorden.md).
 - Før det: L5, eftersyn og ydelse (17. december 2026), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
