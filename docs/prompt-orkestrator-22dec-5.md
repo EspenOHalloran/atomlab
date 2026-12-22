@@ -12,10 +12,11 @@ Navngiv chatten "Orkestrator · 22. december (5)". Læs [prompt-orkestrator.md](
 ## Kører
 - **Forløb · Næste tur til sidst i alle ture:** session_01VDmQuBDua5sVv5zqoHJ4Fa.
 - **Småting · Plasma i Stjerneovnen og glimt, der lyser:** session_01VDmQuAahSfozZzLhoggRbg. Den viser før- og efterbilleder før merge: Er protonerne tydelige?
+- **Gåderne · Færre gæt PR 2:** find id'et med `list_sessions` (children) fra den gamle orkestrator eller i dens sidste besked.
 
-## Køen (højst to ad gangen, alle med brugerens go)
+## Køen (højst tre ad gangen, brugerens ord 22. december, alle med brugerens go)
 1. **Færre gæt PR 1** (Forløb, høj) lige efter "Næste tur": prompten står nederst i [plan-faerre-gaet.md](plan-faerre-gaet.md).
-2. **Færre gæt PR 2, Gåderne** (medium, planens afsnit 4 og 5) på den næste ledige plads. **Derefter prøver brugeren**, før PR 3-7 bygges.
+2. **Færre gæt PR 2, Gåderne:** startet 22. december kl. 11 (se "Kører"). Når PR 1 og 2 er merget, **prøver brugeren**, før PR 3-7 bygges.
 3. **Detaljerne længere ud på Normal** (Måner, høj): [prompt-normal-afstand.md](prompt-normal-afstand.md). Før testene, brugerens ønske.
 4. **Testenes tid** (Småting, høj): [prompt-test-tid.md](prompt-test-tid.md). Kun trin 1.
 5. Resten af køen i [koereplan.md](koereplan.md) fra linje 3. Fund 2 (Værkstedet) må ikke køre samtidig med glimtene.
