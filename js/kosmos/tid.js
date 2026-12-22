@@ -737,9 +737,9 @@ export default {
       },
       slutTekst: () => 'Vælg "Leg frit" for at prøve andre mål, farter og "1 g hele vejen".',
       veje: [
-        // Starter forløb 2 "Hvordan kan det ske?" (jeres valg 13. november 2026), også hvis det er taget før
-        { tekst: 'Næste tur: Hvordan kan det ske?', primær: true, gør: () => { sætVentForløb(HVORDAN_KAN_DET_SKE.id); vælgFænomen('tidhvorfor'); } },
-        { tekst: 'Leg frit' },
+        // Forløb 2 "Hvordan kan det ske?" (jeres valg 13. november 2026) starter på stedet
+        { tur: HVORDAN_KAN_DET_SKE.id, gør: () => { sætVentForløb(HVORDAN_KAN_DET_SKE.id); vælgFænomen('tidhvorfor'); } },
+        { tekst: 'Leg frit', primær: true },
         { tekst: 'Er det målt?', hvorfor: 'tidMaalt' },
       ],
       // Scenen har fået ny størrelse: I forløbet er panelerne væk, så billedet zoomes efter bredden (hele vejen fra Jorden

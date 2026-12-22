@@ -700,8 +700,8 @@ if (!process.argv.includes('--uden-browser')) {
   await tur.click('#solsystem .fl-næste');
   await tur.waitForFunction(() => document.querySelector('#solsystem .tur-slut'), null, { timeout: 30000 });
   const kort = await læsSlutKort(tur, 'solsystem');
-  tjek('turen: "Det så du" med kernesætning A og opsamlingen kan læses uden at rulle, og vejene er "Under isen", "Se Europa ved Jupiter", "Leg frit" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut)
-    && kort.veje.join('|') === 'Under isen ›|Se Europa ved Jupiter ›|Leg frit|Tag turen igen', JSON.stringify(kort.veje));
+  tjek('turen: "Det så du" med kernesætning A og opsamlingen kan læses uden at rulle, og vejene er "Leg frit", "Næste tur: … ›", "Se Europa ved Jupiter" og "Tag turen igen"', kort.ok && kort.tekst.includes(STÅ_PÅ_MÅNERNE.kernesætning) && kort.lille.includes(STÅ_PÅ_MÅNERNE.slut)
+    && kort.veje.join('|') === 'Leg frit|Se Europa ved Jupiter ›|Tag turen igen' && /^Næste tur: /.test(kort.næste?.tekst ?? ''), JSON.stringify(kort.veje));
   await fvent((t) => t.stillet(), null, 30000);
   tjek('turen: man står stadig ved Titans sø bag kortet', await ft((t) => t.tilstand()) === 'står' && await ft((t) => t.måne()) === 'titan');
   // "Reducer bevægelse" (ROLIG): Flyvningen ned er en toning (tæppet toner ind, kameraet hopper, og tæppet toner ud)

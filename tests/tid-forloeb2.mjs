@@ -159,7 +159,7 @@ const veje = kort.veje.map((x) => x.replace(/ ›$/, '')); // "›" sættes på 
 const taget = await E(() => Boolean(JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').forløb?.['hvordan-kan-det-ske']?.taget));
 tjek('"Det så du": kernesætningen, de tre veje, og forløbet er taget',
   kort.ok && kort.side1.tekst.includes('Lyset har den samme fart for alle') && veje.join('|') === 'Prøv rejsen igen|Prøv selv: Hvorfor ikke omvendt?|Set fra myonen' && taget, JSON.stringify({ veje, taget, ok: kort.ok }));
-await page.click('#kosmos .tur-slut .fl-vej >> nth=2');
+await page.click('#kosmos .tur-slut .fl-vej >> text=Set fra myonen');
 await page.waitForTimeout(300);
 const myonen = await E(() => atomlabTest.kosmos.fænomen().scene3().tilstand);
 tjek('"Set fra myonen": scene 3 med kontakten tændt, og Styr og panelerne er tilbage',

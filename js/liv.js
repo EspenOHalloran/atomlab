@@ -687,8 +687,8 @@ const OPSKRIFT_DEL = {
   },
   slutTekst: () => 'Du kendte kun den ene side, og så kendte du den anden. Sådan kopierer cellen sit DNA, hver gang den deler sig.',
   veje: [
-    { tekst: 'Næste tur: Hvad står der i opskriften? ›', primær: true, gør: () => requestAnimationFrame(startOrdene) },
-    { tekst: 'Leg frit' },
+    { tekst: 'Leg frit', primær: true },
+    { tur: 'ordene', gør: () => requestAnimationFrame(startOrdene) },
     { tekst: 'Zoom helt ind til atomerne', gør: () => requestAnimationFrame(() => { centrerVindue(); gåTil('atomer', 'ind'); }) },
   ],
   slut: () => {

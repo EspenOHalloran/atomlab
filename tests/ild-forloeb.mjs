@@ -148,9 +148,9 @@ const slut = await læsSlutKort(page, 'ild'); // kortet midt i scenen (M7)
 await T(() => { location.hash = '#'; });
 await page.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000 });
 const fremgang = await T(async () => (await import('./js/fremgang.js')).forløbTaget('ild'));
-tjek('"Det så du" er kortet midt i scenen med kernesætningen og opsamlingen, regnskabet og tre veje på side 2, og turen er husket som taget (✓ i "Din fremgang")',
+tjek('"Det så du" er kortet midt i scenen med kernesætningen og opsamlingen, regnskabet, to veje og "Næste tur" på side 2, og turen er husket som taget (✓ i "Din fremgang")',
   slut.ok && slut.side1.tekst.includes('bytter partnere') && slut.side1.tekst.includes(ILD_1.opsamling.hvorfor) && slut.side2.tekst.includes(ILD_1.opsamling.betydning)
-  && /300 gram CO₂/.test(slut.lille) && slut.veje.length === 3 && fremgang, JSON.stringify({ slut, fremgang }));
+  && /300 gram CO₂/.test(slut.lille) && slut.veje.length === 2 && slut.næste?.tekst === 'Næste tur: Flammens form og farve ›' && fremgang, JSON.stringify({ slut, fremgang }));
 
 // "Næste ›" før handlingen fører hvert trin til Så
 await T(() => { location.hash = '#ild'; });

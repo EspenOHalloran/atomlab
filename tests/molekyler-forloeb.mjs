@@ -149,7 +149,7 @@ tjek('trin 4 og "Det så du": krystallen er bygget, Så siger "seks naboer", kor
   && kort.side2.tekst.includes(MØDES.opsamling.betydning) && kort.veje.length === 3 && slut.piller === 0 && løst.every(Boolean), JSON.stringify(slut));
 
 // ---------- Vej 2 (knaldgassen i Ild), ✓ i "Din fremgang" og knappen i hjælpen ----------
-await page.click('#molekyler .fl-vej[data-vej="1"]');
+await page.click('#molekyler .fl-vej >> text=Se vand blive til');
 // Knaldgassen bor i Ild fra 19. november 2026: vejen åbner den dér
 await page.waitForFunction(() => location.hash === '#ild' && window.atomlabTest?.ild?.knaldgas?.aktiv(), null, { timeout: 20000 }).catch(() => {});
 const vej = { kører: (await F()).kører, knald: await T(() => Boolean(atomlabTest.ild?.knaldgas?.aktiv())), panel: await synlig('#knaldPanel') };
