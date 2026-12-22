@@ -134,3 +134,9 @@
   - *Se efter:* Kan I kende Newtons gyldenbrune ryg fra Huygens' røde? Kan titlerne læses på telefonen (omslagene er blevet smallere)? Ligner den lille tegning en Jord med et højt bjerg?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor falder Månen ikke ned?" ham til at ville bladre videre?
   - *Godt nok:* Alle seks bøger og linjen under hylden kan ses uden at rulle, og intet er klippet.
+- **27. Færre gæt i kemiens ture (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture i Molekyler og Ild har nu 1-2 gæt i stedet for 3-4.*
+  - *Hvor:* Kemi › Ild, turene "Hvad brænder egentlig?" og "Sluk den!". Er turen taget før, så tryk "▶ Tur". Har han lyst til en mere, så "Når atomer mødes" i Molekyler.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
+  - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
+  - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
