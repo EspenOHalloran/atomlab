@@ -20,7 +20,7 @@ const BØJ = THREE.MathUtils.degToRad(50);
 const HALV_IND = 0.604; // det halve af strålens vej inde i prismet (trekantens bredde, hvor strålen går)
 const MIDT = new THREE.Vector3(0, 0, -HALV_IND * Math.sin(BØJ / 2));
 const UD = new THREE.Vector3(HALV_IND * Math.cos(BØJ / 2), LYS_Y, 2 * MIDT.z); // hvor lyset kommer ud af prismet
-const TIL = new THREE.Vector3(Math.cos(BØJ), 0, -Math.sin(BØJ)); // viftens midte
+export const TIL = new THREE.Vector3(Math.cos(BØJ), 0, -Math.sin(BØJ)); // viftens midte
 const LANGS = new THREE.Vector3(Math.sin(BØJ), 0, Math.cos(BØJ)); // langs væggen mod højre (rødt)
 const AFSTAND = 6.2;
 const HALV_SKALA = 3.5; // skalaens halve bredde på væggen
@@ -124,8 +124,15 @@ export function lavLysbord() {
   væg.rotation.y = Math.atan2(-TIL.x, -TIL.z); // fladen (+z) vender mod prismet
   gruppe.add(væg);
   // (set forfra peger væggens lokale +x mod højre, altså mod rødt)
-  net(new THREE.BoxGeometry(8.1, 3.9, 0.16), mat(0x232632, 0.9), væg, 0, 2.05, -0.1);
-  net(new THREE.BoxGeometry(8.3, 0.12, 0.5), metal, væg, 0, 0.06, -0.1);
+// To halvdele, der glider fra hinanden, når væggen åbner sig til Solens kant (trin 4, js/lys/solkant.js)
+  const vægMat = mat(0x232632, 0.9);
+  const halvdele = [-1, 1].map((s) => {
+    const h = new THREE.Group();
+    net(new THREE.BoxGeometry(4.05, 3.9, 0.16), vægMat, h, s * 2.025, 2.05, -0.1);
+    net(new THREE.BoxGeometry(4.15, 0.12, 0.5), metal, h, s * 2.075, 0.06, -0.1);
+    væg.add(h);
+    return h;
+  });
 
   // Den jævne skala: en lille streg for hver 10 nm og en lang for hver 50
   const lærred = document.createElement('canvas');
@@ -422,6 +429,7 @@ export function lavLysbord() {
   let ventLys = 0; // sekunder, til lyset tændes (så kameraet når frem først)
   let vægNu = 0;
   let visRing = false;
+  let åben = 0; // væggen: 0 lukket, 1 helt åben
   let tid = 0;
   const tV = new THREE.Vector3();
   const farveNu = new THREE.Color();
@@ -535,7 +543,7 @@ export function lavLysbord() {
     vægLys.intensity = 4.5 * vægNu * (vist === 'lampe' ? 1 : 0.7);
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
-    lampeOver.opdater(dt, vist || ventLys > 0 ? 0.92 : 0.35);
+    lampeOver.opdater(dt, åben > 0 ? 1 : vist || ventLys > 0 ? 0.92 : 0.35);
     if (harFlyttetSig()) lampeOver.nytSkygge();
   }
   let flammeSalt = null;
@@ -573,12 +581,19 @@ export function lavLysbord() {
       for (const x of Object.values(kilder)) x.mål.copy(x.id === id ? KILDE : PARKERING[x.id]);
     },
     ring(til) { visRing = til; },
+    // Væggens halvdele glider ud til siderne (k: 0-1), og skalaen toner væk
+    åbnVæg(k) {
+      if (k > 0 !== åben > 0) flamme.gruppe.visible = k <= 0; // (gassen er slukket, mens væggen er åben)
+      åben = k;
+      halvdele.forEach((h, i) => { h.position.x = (i ? 1 : -1) * 7.5 * k; h.visible = k < 1; });
+      skala.material.opacity = 0.55 * (1 - k);
+    },
     salt: () => salt,
     iFlammen: () => iFlammen,
     plads: () => plads,
     lyset: () => vist,
     fremme: () => vist !== null && vist === lysetNu() && vægNu > 0.9, // spektret står på væggen
     flammePunkt: (v) => v.copy(kilder.flamme.gruppe.position).setY(FLAMME_Y + 0.6),
-    tilstand: () => ({ salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
+    tilstand: () => ({ åben, salt, iFlammen, plads, vist, front, væg: vægNu, flamme: flamme.tilstand(), flader: vifteGeo.drawRange.count / 6, skygger: lampeOver.tilstand().regnet }),
   };
 }

@@ -1,15 +1,14 @@
-// Turen "Flammens stregkode" i Lys og farver (PR 1: trin 1-3, docs/plan-lys.md). Ren data uden Three.js, så det kan testes
+// Turen "Flammens stregkode" i Lys og farver (docs/plan-lys.md). Ren data uden Three.js, så det kan testes
 // i Node. Drejebogen: docs/drejebog-lys.md afsnit 3. Det, der rører scenen, står i js/lys.js under samme trin-id.
-// Trin 4 (Solens kant og helium) kommer i PR 2: Opsamlingen røber ikke, at der er noget at finde på Solen.
 // Fakta: docs/fakta-strom-og-lys.md afsnit 7 (linjerne fra NIST) og drejebogens afsnit 8.
 export const STREGKODE = {
   id: 'stregkode',
   del: 'lys',
   titel: 'Flammens stregkode',
   om: 'lyset, som grundstofferne sender ud',
-  kernesætning: 'Hvert grundstof sender sine egne farver ud, som en stregkode. Med den kan du kende et grundstof på dets lys.',
+  kernesætning: 'Hvert grundstof sender sine egne farver ud, som en stregkode. Derfor kan vi se, hvad Solen er lavet af, uden at rejse derhen.',
   opsamling: {
-    hvorfor: 'Lyset fortæller, hvad noget er lavet af, helt uden at man rører ved det. Man behøver ikke engang at være i nærheden.',
+    hvorfor: 'Helium blev fundet på Solen, 27 år før nogen fik fat i det på Jorden. I dag kender du det fra balloner, der svæver.',
     betydning: 'I det små: Forskere og laboratorier bruger stregkoderne til at finde ganske små mængder af et stof. I det store: Stjernerne på nattehimlen er alt for langt væk til at hente en prøve fra, men deres lys når helt herhen. I det kan man læse, hvilke grundstoffer der er i dem.',
   },
   trin: [
@@ -48,6 +47,23 @@ export const STREGKODE = {
       mereSpørg: 'Hvorfor er hydrogen i et rør?',
       mere: 'Hydrogen er en gas, så den kan ikke ligge på en ske som et salt. I røret er der kun lidt hydrogen, og strøm får den til at lyse, ligesom gassen i et neonrør.',
       ord: ['spektrallinje'],
+    },
+    {
+      id: 'solkant',
+      fokus: 'solkant',
+      spørg: 'Solformørkelse i 1868: Månen dækker Solen, men røde flammer af gas lyser ved kanten. De giver fem streger. Hvilket grundstof laver den gule?',
+      gæt: {
+        valg: [
+          { tekst: 'Natrium', efter: 'Prøv det!', svar: 'Det troede astronomerne også først, men stregen ligger lige ved siden af.' },
+          { tekst: 'Hydrogen', efter: 'Prøv det!', svar: 'Hydrogen laver de fire andre streger, men ikke den gule.' },
+          { tekst: 'Et grundstof, ingen kendte', efter: 'Prøv det!', svar: 'Rigtigt: Ingen havde set det grundstof på Jorden.' },
+        ],
+      },
+      gør: 'Træk dine stregkoder op under Solens streger. Prøv hydrogen og natrium.',
+      så: 'Hydrogen passer. Den gule streg passede ikke på noget grundstof, man kendte. Det nye grundstof fik navnet helium efter Solen.',
+      mereSpørg: 'Hvorfor lige det navn?',
+      mere: 'Solen hedder helios på græsk. Astronomen Norman Lockyer så også den gule streg i 1868, helt uden en formørkelse, og foreslog, at den kom fra et nyt grundstof. Mange tvivlede, til helium blev fundet i et mineral på Jorden i 1895.',
+      ord: [],
     },
   ],
 };

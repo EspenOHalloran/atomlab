@@ -8,7 +8,7 @@
 **Ikke afprøvet af jer:** nr. 25 i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt.
 
 ## Næste
-PR 2 "Solens kant" i en ny session: prompten står i [plan-lys.md](../plan-lys.md).
+**PR 2 "Solens kant" er i gang på grenen `claude/lys-2` (22. december 2026, ikke merget):** Trin 4 er bygget og virker: Væggen glider fra hinanden, det sidste glimt af Solen, så koronaen og de røde flammer (`js/lys/solkant.js`), Solens fem streger på en stribe i bunden, kortene, man trækker op under dem, og luppen ved den gule. Testen `lys` er grøn (17 OK), set på pc, telefon på langs og tablet på højkant. **Mangler:** faktatjek af de nye tekster, links ind, "Ærligt talt", resten af størrelserne, `--ændret`, dokumenterne og PR'en. Prompten står i [plan-lys.md](../plan-lys.md) under "Prompt til resten af PR 2".
 
 ## Spørgsmål til jer
 Ingen. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
