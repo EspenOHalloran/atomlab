@@ -13,7 +13,8 @@
 //   'forside'  portrættet, spørgsmålet, introduktionen (FORSIDE.intro: sted og en bogtekst med stort forbogstav, den røde
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
 //              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner,
-//              FORSIDE.nat, Galileis første nat i blæk, eller FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen),
+//              FORSIDE.nat, Galileis første nat i blæk, FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen, eller
+//              FORSIDE.kompas, Ørsteds kompas under metaltråden),
 //              og navnet. "Begynd" står i rækken under bogen (22. december 2026, før var den skjult under kanten på
 //              lave skærme), på forsiden i stedet for "›", kun når bogen har flere opslag
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
@@ -273,6 +274,38 @@ export function bjergTegning(n) {
     + '</svg>';
 }
 
+// Bogens vignet på forsiden (Ørsted, Ø1): et kompas set skråt fra oven med en metaltråd spændt ud over det
+// (docs/drejebog-oersted.md afsnit 3 og 4), tegnet i blæk som et kobberstik. Kun nålens nordende er rød. Ingen bevægelse:
+// Nålen, der drejer, er turens (Ø2)
+const KOMPAS = { b: 200, h: 66, x: 100, y: 44, rx: 46, ry: 14, kant: 6, tråd: 12 }; // skivens midte og radier, dåsens højde og trådens y
+export function kompasTegning(k) {
+  const { b, h, x, y, rx, ry, kant, tråd } = KOMPAS;
+  const på = (v, f) => [x + rx * f * Math.cos(v), y + ry * f * Math.sin(v)];
+  // Delestreger for hver 10. grad (længere for hver 30.) og skravering på dåsens side, tættest i skyggen til højre
+  const streger = Array.from({ length: 36 }, (_, i) => {
+    const v = i * Math.PI / 18, [ax, ay] = på(v, 0.93), [bx, by] = på(v, i % 3 ? 0.87 : 0.8);
+    return `M${tal(ax)} ${tal(ay)}L${tal(bx)} ${tal(by)}`;
+  }).join('');
+  let side = '';
+  for (let sx = -rx + 1; sx < rx; sx += sx < 0 ? 3 : 3 - 1.7 * sx / rx) {
+    const sy = y + ry * Math.sqrt(1 - (sx / rx) ** 2);
+    side += `M${tal(x + sx)} ${tal(sy)}v${kant}`;
+  }
+  // Stolpen, tråden er spændt ud mellem: en fod, en stang og en lille kugle
+  const stolpe = (sx) => `<path d="M${sx - 1.4} ${tråd}V${y + 12}h2.8V${tråd}z"/><path d="M${sx - 8} ${y + 16}q0 -4 4 -4h8q4 0 4 4z"/><circle cx="${sx}" cy="${tråd}" r="3"/>`;
+  const n = rx * 0.7;
+  return `<svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(k.alt)}">`
+    + `<path class="bog-kompas-flade" d="M${x - rx} ${y}v${kant}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${-kant}"/><path class="bog-kompas-fin" d="${side}"/>`
+    + `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="bog-kompas-flade"/><ellipse cx="${x}" cy="${y}" rx="${tal(rx * 0.93)}" ry="${tal(ry * 0.93)}" class="bog-kompas-fin"/>`
+    + `<path class="bog-kompas-fin" d="${streger}"/>`
+    + `<path class="bog-kompas-nord" d="M${tal(x - n)} ${y}L${x} ${y - 2.6}V${y + 2.6}z"/><path class="bog-kompas-syd" d="M${tal(x + n)} ${y}L${x} ${y - 2.6}V${y + 2.6}z"/>`
+    + `<circle cx="${x}" cy="${y}" r="1.5" class="bog-kompas-flade"/>`
+    + `<g class="bog-kompas-flade">${stolpe(24)}${stolpe(b - 24)}</g>`
+    + `<path class="bog-kompas-tråd" d="M4 ${tråd + 9}Q12 ${tråd} 24 ${tråd}H${b - 24}Q${b - 12} ${tråd} ${b - 4} ${tråd + 9}"/>`
+    + `<text x="${tal(x - n - 1)}" y="${tal(y - 14.5)}" class="bog-kompas-bogstav">${esc(k.nord)}</text>`
+    + '</svg>';
+}
+
 function forsideHTML(bog, f) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
@@ -283,6 +316,7 @@ function forsideHTML(bog, f) {
       : f.kort ? `<figure class="bog-galilei bog-kort">${kortTegning(f.kort)}<figcaption>${esc(f.kort.tekst)}</figcaption></figure>`
       : f.kikkert ? `<figure class="bog-galilei bog-kikkert">${kikkertTegning(f.kikkert)}<figcaption>${esc(f.kikkert.tekst)}</figcaption></figure>`
       : f.bjerg ? `<figure class="bog-galilei bog-bjerg">${bjergTegning(f.bjerg)}<figcaption>${esc(f.bjerg.tekst)}</figcaption></figure>`
+      : f.kompas ? `<figure class="bog-galilei bog-kompas">${kompasTegning(f.kompas)}<figcaption>${esc(f.kompas.tekst)}</figcaption></figure>`
       : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`
@@ -490,6 +524,7 @@ function lavBlad(ramme) {
 
 export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr = null, påBegynd = null, påHylden = null, lavScene = null } = {}) {
   const opslag = tekster.OPSLAG;
+  const kunForside = opslag.length === 1 && Boolean(tekster.FORSIDE.påVej);
   let nr = 0;
   let låst = false;
   let scene = null; // tegningen i et opslag af slags 'scene' (fra lavScene)
@@ -510,11 +545,14 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     + '<button class="bog-pil" data-bladr="1" aria-label="Næste side">›</button>'
     // "Begynd" kun, når der er noget at begynde på (stilguiden A9: kun det, der findes)
     + (opslag.length > 1 ? `<button class="knap bog-begynd" data-begynd>${esc(tekster.FORSIDE.begynd)} ›</button>` : '')
+    // En bog, der kun har forsiden: linjen siger det, i stedet for grå pile og "Side 1 af 1" (Ørsted, Ø1)
+    + (kunForside ? `<p class="bog-paa-vej">${esc(tekster.FORSIDE.påVej)}</p>` : '')
     + '</nav>';
   const ramme = rod.querySelector('.bog-ramme');
   const sidetal = rod.querySelector('.bog-sidetal');
   const [forrige, næste] = rod.querySelectorAll('.bog-pil');
   const begynd = rod.querySelector('.bog-begynd');
+  if (kunForside) for (const e of [forrige, næste, rod.querySelector('.bog-midt')]) e.hidden = true;
   const rulning = lavRulning(rod, { rolig }); // den smarte rullebjælke (js/bog-rulning.js)
 
   function vis(ny, retning = 0) {

@@ -39,7 +39,7 @@ let åben = null; // { b, tekster, scenemodul } for den åbne bog
 
 function rygHTML(b) {
   if (b.bygget) {
-    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}${b.stil.rygGlød ? `;--ryg-glød:${b.stil.rygGlød}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
+    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}${b.stil.rygGlød ? `;--ryg-glød:${b.stil.rygGlød}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
       + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async">`
       + `<span class="opd-omslag-titel">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
   }
@@ -132,6 +132,7 @@ async function åbnBog(id, { fortælling = false } = {}) {
   const b = bogMed(id);
   if (!b?.bygget) return false;
   const nr = ++åbnerNr;
+  hentSkrift(b.stil.skriftfiler ?? []);
   const [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null]);
   if (nr !== åbnerNr || !aktiv) return false;
   bog?.fjern();
@@ -176,9 +177,12 @@ const SKRIFTER = [
   ['AtomLab Old Standard', 'fonts/atomlab-oldstandard.woff2', {}],
   ['AtomLab Old Standard', 'fonts/atomlab-oldstandard-kursiv.woff2', { style: 'italic' }],
 ];
-function hentSkrift() {
+const hentede = new Set(); // en bogs egne skrifter (stil.skriftfiler) hentes først, når bogen åbnes, og kun én gang
+function hentSkrift(liste = SKRIFTER) {
   if (!window.FontFace || !document.fonts) return;
-  for (const [navn, fil, valg] of SKRIFTER) {
+  for (const [navn, fil, valg] of liste) {
+    if (hentede.has(fil)) continue;
+    hentede.add(fil);
     const f = new FontFace(navn, `url('${fil}') format('woff2')`, { display: 'swap', ...valg });
     document.fonts.add(f);
     f.load().catch(() => {}); // uden skriften bruges Georgia
