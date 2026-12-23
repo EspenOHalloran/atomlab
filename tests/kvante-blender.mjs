@@ -1,4 +1,4 @@
-// Kvantebænken fra Blender (js/kvante/baenk-blender.js, kun med ?baenk=blender): Uden den er alt som før, tabletten henter kun de små udgaver,
+// Kvantebænken fra Blender (js/kvante/baenk-blender.js): Alle får den, ?baenk=gammel viser den gamle, tabletten henter kun de små udgaver,
 // sprækkerne i den nye væg er præcis dem, modellen regner med (også i skydernes yderpunkter), apparatet dæmpes sammen med lampen, lukkerne,
 // måleren og karret følger med, og den gamle bænk kommer frem, hvis modellen ikke kan hentes.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -11,8 +11,8 @@ const TABLET = { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobil
 const vent = (side, f) => side.waitForFunction(f, null, { timeout: 30000, polling: 100 }).then(() => true, () => false);
 const DELE = ['bag_metal', 'bord', 'kilde_lak', 'kilde_metal', 'vaeg_lak', 'vaeg_metal'];
 
-// blender: med ?baenk=blender. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { blender = true, bryd = null, langsom = null } = {}) {
+// gammel: med ?baenk=gammel. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
+async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
   const side = await (await b.newContext({ deviceScaleFactor: 1, ...valg })).newPage();
   side.setDefaultTimeout(30000);
   const hentet = [];
@@ -24,7 +24,7 @@ async function åbn(valg, { blender = true, bryd = null, langsom = null } = {}) 
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
-  await side.goto(`${ADRESSE}/?test${blender ? '&baenk=blender' : ''}#kvante`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&baenk=gammel' : ''}#kvante`);
   if (!langsom) await vent(side, () => atomlabTest.kvante?.synlig());
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); });
   return { side, hentet, bytes: () => bytes, giv };
@@ -38,16 +38,16 @@ const former = (side) => side.evaluate(() => {
 });
 const har = (f, navne) => navne.every((n) => f.navne.includes(n));
 
-const gammel = await åbn(PC, { blender: false });
+const gammel = await åbn(PC, { gammel: true });
 const gl = await former(gammel.side);
-tjek('uden ?baenk=blender hentes intet, og bænken er den gamle',
+tjek('?baenk=gammel viser den gamle bænk og henter intet af den nye',
   gammel.hentet.length === 0 && !gl.navne.some((n) => DELE.includes(n)) && await gammel.side.evaluate(() => atomlabTest.kvante.blender() === null), JSON.stringify([gammel.hentet, gl.navne]));
 await gammel.side.close();
 
 const pc = await åbn(PC);
 const s = pc.side;
 const nyt = await former(s);
-tjek('med ?baenk=blender står modellens dele på bordet, og det fylder under 1,5 MB', har(nyt, DELE) && pc.bytes() > 3e5 && pc.bytes() < 1.5e6, JSON.stringify([nyt.navne, pc.bytes()]));
+tjek('uden noget i adressen står modellens dele på bordet, og det fylder under 1,5 MB', har(nyt, DELE) && pc.bytes() > 3e5 && pc.bytes() < 1.5e6, JSON.stringify([nyt.navne, pc.bytes()]));
 
 // Stråler langs x gennem væggen: lige inden for sprækkens kanter er der frit, og lige uden for er der væg. Hver sprække, i hele højden
 const huller = await s.evaluate(() => {
@@ -116,10 +116,19 @@ await brudt.side.close();
 
 // En langsom forbindelse: Intet står halvt på bordet, og mærkerne venter
 const langsom = await åbn(PC, { langsom: '**/baenk.glb' });
-const imens = await langsom.side.evaluate(() => { atomlabTest.kvante.spol(0.5); return { synlig: atomlabTest.kvante.synlig(), mærker: atomlabTest.kvante.visning().filter(Boolean).length }; });
+const imens = await langsom.side.evaluate(() => {
+  const k = atomlabTest.kvante;
+  k.slags('kugler');
+  document.getElementById('kvSkyd').click();
+  k.spol(3);
+  return { synlig: k.synlig(), mærker: k.visning().filter(Boolean).length, skilt: !document.getElementById('kvSkilt').hidden, landet: k.antal() };
+});
 langsom.giv();
 const fremme = await vent(langsom.side, () => atomlabTest.kvante.synlig());
-tjek('mens modellen hentes, står der intet på bordet og ingen mærker. Så kommer det hele på én gang', !imens.synlig && imens.mærker === 0 && fremme && har(await former(langsom.side), DELE), JSON.stringify([imens, fremme]));
+tjek('mens modellen hentes, står der intet på bordet, ingen mærker og intet skilt bag bjælken. Så kommer det hele på én gang',
+  !imens.synlig && imens.mærker === 0 && !imens.skilt && fremme && har(await former(langsom.side), DELE), JSON.stringify([imens, fremme]));
+const bagefter = await langsom.side.evaluate(() => { atomlabTest.kvante.spol(4); return { skilt: !document.getElementById('kvSkilt').hidden, landet: atomlabTest.kvante.antal() }; });
+tjek('trykker man på "Skyd", mens modellen hentes, lander kuglerne først, når bænken er fremme', imens.landet === 0 && bagefter.landet > 0 && bagefter.skilt, JSON.stringify([imens, bagefter]));
 await langsom.side.close();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));

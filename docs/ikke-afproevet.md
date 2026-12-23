@@ -369,8 +369,8 @@
   - *Gør:* Træk langsomt i ringen, ca. en fjerdedel af et kort, og slip. Drej til Kernerne og Kemi, og læs teksten under kortet. Drej til Ture, tryk "Start", og gå tilbage til menuen.
   - *Se efter:* Skifter ringen for let, når I bare rører den? Er stjernen ved Kernerne stadig flot, selv om den er mørkere? Rammer fingeren ikonerne i docken og "?" første gang?
   - *Godt nok:* Al tekst kan læses, intet skinner igennem kortet, ringen går derhen, I vil, og I står ved Ture igen efter turen.
-- **69. Kvantebænken fra Blender (Tab A11, ca. 5 min):** *Vises kun med adressen. Den gamle er stadig den, alle får, til I har valgt.*
-  - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&baenk=blender#kvante. Den i dag: https://espenohalloran.github.io/atomlab/?maal#kvante.
+- **69. Kvantebænken fra Blender (Tab A11, ca. 5 min):** *Status prøve. Alle får den (jeres "Ja" 23. december 2026), men farten på tabletten er ikke målt.*
+  - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal#kvante. Den gamle: https://espenohalloran.github.io/atomlab/?maal&baenk=gammel#kvante.
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
   - *Se efter:* Er striberne og prikkerne lige så lette at se? Tager træet opmærksomheden fra skærmen? Hvor længe står der "Henter bænken …" første gang?
-  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver, og I synes, den nye er flottere. Så bliver den den, alle får.
+  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Er den nye klart langsommere, så sig til: Så gøres den lettere på tablet.

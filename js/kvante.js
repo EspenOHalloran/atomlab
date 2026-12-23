@@ -517,6 +517,8 @@ function kugle(instant) {
 // ---------- Hvert billede ----------
 function opdater(dt, tid) {
   if (andenDel(scene)) return andenDel(scene).opdater(dt, tid);
+  // Mens bænken hentes, venter det hele, så intet lander, uden at man ser det. Skuddene flyver, når den er fremme
+  if (!bænk.klar()) return tegnSkilt();
   // Holdes knappen nede, går det hurtigere og hurtigere (kuglerne flyver, så de går langsommere)
   if (holder && v.slags !== 'boelger') {
     holdTid += dt;
@@ -568,6 +570,7 @@ function opdater(dt, tid) {
 // ring (før og efter lukningen). Skiltet skriver selv kun det, der er ændret.
 function tegnSkilt() {
   if (!aktiv) return;
+  if (scene === 'baenk' && !bænk.klar()) return skilt.stop(); // (bænken hentes: ellers står skiltet bag "Henter bænken …")
   skilt.sæt({
     ...skiltTekst(v),
     tal: tælTekst(v.slags, bænk.antal()),
@@ -769,7 +772,7 @@ function lavTryk() {
 }
 
 function tryk(x, y) {
-  if (!aktiv) return;
+  if (!aktiv || (scene === 'baenk' && !bænk.klar())) return;
   const r = verden.renderer.domElement.getBoundingClientRect();
   stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
   const ramt = stråle.intersectObjects(bænk.trykKasser, false)[0];
