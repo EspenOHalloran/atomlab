@@ -1,15 +1,14 @@
-// Turen "Nålen og ledningen" i Strøm og magneter (docs/plan-strom.md). Ren data uden Three.js, så det kan testes i Node.
-// Drejebogen: docs/drejebog-strom.md afsnit 3 (trin 1-3. Trin 4 og 5 med spolen og vindmøllen kommer i PR 2, og så hedder turen
-// "Nålen og spolen"). Det, der rører scenen, står i js/strom.js under samme trin-id. Fakta: docs/fakta-strom-og-lys.md afsnit 2-4.
+// Turen "Nålen og spolen" i Strøm og magneter (docs/plan-strom.md). Ren data uden Three.js, så det kan testes i Node.
+// Drejebogen: docs/drejebog-strom.md afsnit 3. Det, der rører scenen, står i js/strom.js under samme trin-id. Fakta: docs/fakta-strom-og-lys.md afsnit 2-5.
 export const NÅLEN = {
   id: 'naalen',
   del: 'strom',
-  titel: 'Nålen og ledningen',
-  om: 'hvordan strøm kan flytte en nål uden at røre den',
-  kernesætning: 'Strøm laver magnetisme. Det usynlige mønster rundt om ledningen hedder et magnetfelt.',
+  titel: 'Nålen og spolen',
+  om: 'hvordan strøm og magneter hører sammen',
+  kernesætning: 'Strøm laver magnetisme, og en magnet, der bevæger sig, laver strøm. Sådan laver en vindmølle strøm.',
   opsamling: {
-    hvorfor: 'Før 1820 mente mange forskere, at strøm og magneter var to helt forskellige ting. En lille nål viste, at de hører sammen.',
-    betydning: 'I det små: Strøm, der skubber til magneter, får motoren i en elbil til at dreje. I det store: Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
+    hvorfor: 'Før 1820 mente mange forskere, at strøm og magneter var to helt forskellige ting. Nu har du set, at de hører sammen begge veje.',
+    betydning: 'I det små: Strøm, der skubber til magneter, får motoren i en elbil til at dreje. I det store: Det meste af strømmen i verden kommer fra generatorer. De sidder i vindmøller, i vandkraftværker og i kraftværker, hvor damp drejer dem.',
   },
   trin: [
     {
@@ -65,6 +64,16 @@ export const NÅLEN = {
       mereSpørg: 'Hvorfor kun, mens magneten bevæger sig?',
       mere: 'De blå linjer viser magnetens magnetfelt. Når magneten bevæger sig, ændrer feltet inde i spolen sig, og det skubber til elektronerne i ledningen. Ligger magneten stille, ændrer intet sig, og elektronerne får intet skub.',
       ord: ['spole'],
+    },
+    {
+      id: 'moelle',
+      fokus: 'moelle',
+      spørg: 'I toppen af den lille vindmølle sidder en magnet mellem to spoler. Hvad kan dreje den hele dagen, uden at din finger bliver træt?',
+      gør: 'Stryg hen over vingerne ved den gule ring, så møllen drejer. Hold øje med lampen.',
+      så: 'Vinden drejer magneten forbi spolerne, og der kommer strøm. Magnet og spoler er tilsammen en generator. Sådan laver en vindmølle strøm.',
+      mereSpørg: 'Hvorfor skifter lampen farve?',
+      mere: 'Det er ligesom før: Når den røde ende er på vej hen mod den øverste spole, bliver elektronerne skubbet den ene vej. Når den er på vej væk, bliver de skubbet den anden vej. Strømmen i stikkontakten skifter også retning hele tiden, 100 gange i sekundet.',
+      ord: ['generator'],
     },
   ],
 };

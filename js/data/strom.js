@@ -85,6 +85,39 @@ export function flytMagnet(a, b, dt) {
   return ud;
 }
 
+// ---------- Vindmøllen (turens trin 5) ----------
+// En magnet på tværs af akslen drejer mellem to spoler, én over og én under. Vinklen er 0, når den røde ende peger på den øverste spole,
+// og farten er i radianer i sekundet. Feltet gennem spolerne følger cosinus til vinklen, så spændingen er farten gange sinus:
+// + (rød), når den røde ende er på vej hen mod den øverste spole, − (grøn), når den er på vej væk, uanset hvilken vej der drejes.
+export const MØLLE = {
+  mest: 1.4 * 2 * Math.PI, // højst 1,4 omgange i sekundet, så lampen blinker højst ca. 3 gange i sekundet (hurtige blink kan give anfald ved epilepsi)
+  vind: 0.8 * 2 * Math.PI, // farten, når vinden tager over
+  styrke: 2.6, // så meget spænding giver 1 radian i sekundet (samme enhed som spænding())
+};
+export const mølleSpænding = (vinkel, fart) => -Math.sin(vinkel) * fart * MØLLE.styrke;
+// Magneten drejer fra vinklen a til b på dt sekunder, i små skridt (som flytMagnet)
+export function drejMagnet(a, b, dt) {
+  const ud = { rød: 0, grøn: 0, strøm: 0 };
+  if (a === b || dt <= 0) return ud;
+  const trin = Math.max(1, Math.ceil(Math.abs(b - a) / 0.12));
+  for (let i = 0; i < trin; i++) {
+    const u = mølleSpænding(a + ((b - a) * (i + 0.5)) / trin, (b - a) / dt);
+    ud.rød = Math.max(ud.rød, lysstyrke(u));
+    ud.grøn = Math.max(ud.grøn, lysstyrke(-u));
+    ud.strøm += leder(u) / trin;
+  }
+  return ud;
+}
+// Vingernes fart et øjeblik efter. finger: fingerens fart rundt om navet (null: ingen finger). Den driver kun, når den er hurtigere end
+// vingerne eller går den anden vej, så et nyt strøg aldrig bremser. vind: farten, vinden giver (0: vindstille). Uden begge løber de ud på ca. 6 s
+export function mølleFart(fart, dt, { finger = null, vind = 0, mest = MØLLE.mest } = {}) {
+  const f = finger === null ? 0 : Math.max(-mest, Math.min(mest, finger));
+  if (Math.abs(f) > 0.4 && (f * fart <= 0 || Math.abs(f) > Math.abs(fart))) return fart + (f - fart) * (1 - Math.exp(-dt / 0.07));
+  if (vind && Math.abs(fart) < Math.abs(vind)) return fart + (vind - fart) * (1 - Math.exp(-dt / 0.9));
+  const ned = Math.max(Math.abs(vind), Math.abs(fart) - (0.25 * Math.abs(fart) + 0.55) * dt);
+  return Math.sign(fart) * Math.min(Math.abs(fart), ned);
+}
+
 // ---------- Panelets tekster i laboratoriet ----------
 export const PANEL = {
   slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },

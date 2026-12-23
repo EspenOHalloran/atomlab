@@ -53,7 +53,7 @@ export function lavStrømLampe(alt, forælder) {
   skær.position.y = HØJDE - 0.2;
   skær.renderOrder = 7;
   gruppe.add(skær);
-  const lys = new THREE.PointLight(0xffffff, 0, 0, 1.6);
+  const lys = (alt.userData.lampeLys ??= new THREE.PointLight(0xffffff, 0, 0, 1.6)); // spolens og vindmøllens lampe deles om ét lys (kun den ene står på bordet)
   alt.add(lys);
   const farve = new THREE.Color();
   const P = new THREE.Vector3();
