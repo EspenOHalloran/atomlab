@@ -722,7 +722,8 @@ function udfyldLag(g) {
     const b = document.createElement('button');
     b.className = 'knap lille';
     b.textContent = `${SE_NAVN[nøgle]} ›`;
-    b.addEventListener('click', () => {
+    if (nøgle.startsWith('strom:')) b.dataset.gaa = nøgle; // et bord i Strøm og magneter (js/gaa.js åbner det)
+    else b.addEventListener('click', () => {
       lyd.klik();
       const [skærm, id] = nøgle.split(':');
       if (id) åbnFænomen(skærm, id); // fx 'solsystem:solensfremtid'

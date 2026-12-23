@@ -531,6 +531,43 @@ await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(asyn
   tjek(`telefonen ${navn}: navnene står inden for scenen og ikke oven i hinanden, og linjen og overskriften er hele`, tur === 4 && nye.join() === '3,4' && lab.join() === '4,3,5,5,5,5,5,5,5' && !galt.length, JSON.stringify({ tur, nye, lab, galt }));
   await t.context().close();
 }));
+// Links begge veje (PR 4). Et link åbner det bord, det nævner, og springer turen over, selv om den ikke er taget
+{
+  const t = await åbn({ viewport: { width: 1280, height: 800 } }, false);
+  const nu = () => t.evaluate(() => { const l = atomlabTest.strom; l.spol(0.5); return { lab: l.lab(), kører: l.forløb.kører() ?? null, strøm: l.tilstand().strøm, felt: l.tilstand().felt }; });
+  const klar = (lab) => vent(t, (x) => atomlabTest.aktiv() === 'strom' && atomlabTest.strom.synlig() && atomlabTest.strom.lab() === x, lab);
+  const til = async (skærm) => { await t.evaluate((x) => { location.hash = `#${x}`; }, skærm); return vent(t, (x) => atomlabTest.aktiv() === x && !document.getElementById(x).classList.contains('skjult'), skærm); };
+  // Et tryk på en knap med data-gaa på den skærm, der er fremme (også i en lukket fold)
+  const tryk = (vælger) => t.evaluate((v) => { const k = document.querySelector(v); k?.click(); return Boolean(k); }, vælger);
+
+  await til('reaktor');
+  await tryk('#reaktor [data-hvorfor="reaktorStrøm"]');
+  const kortet = await t.evaluate(() => ({ titel: document.querySelector('.hk-titel').textContent, link: document.querySelector('.hk-link').textContent }));
+  await t.evaluate(() => document.querySelector('.hk-link').click());
+  const møllen = await klar('moelle') && await nu();
+  tjek('Reaktoren: "Hvordan bliver varmen til strøm?" fører til vindmøllen, uden at turen starter', kortet.titel === 'Hvordan bliver varmen til strøm?' && kortet.link === 'Drej en generator selv ›' && møllen.lab === 'moelle' && !møllen.kører, JSON.stringify([kortet, møllen]));
+
+  // Er man der allerede, skifter bordet, og et almindeligt kort har ikke linket fra det forrige
+  await t.evaluate(() => { const k = document.createElement('button'); k.dataset.gaa = 'strom:felt'; document.body.append(k); k.click(); k.remove(); });
+  const feltet = await klar('bord') && await nu();
+  await tryk('#stromHvorfor [data-strom-kort="tvaers"]');
+  const uden = await t.evaluate(() => { const l = document.querySelector('.hk-link'); return l.hidden && !l.dataset.gaa; });
+  await tryk('#stromHvorfor [data-strom-kort="fart"]');
+  await t.evaluate(() => document.querySelector('.hk-link').click());
+  const batteriet = await vent(t, () => atomlabTest.aktiv() === 'batteri' && document.getElementById('hvorforKort').classList.contains('skjult'));
+  tjek('"Se et magnetfelt" tænder strømmen og de små nåle, og kortet om elektronerne fører til Batteriet', feltet.strøm !== 0 && feltet.felt && !feltet.kører && uden && batteriet, JSON.stringify([feltet, uden, batteriet]));
+
+  const spolen = await tryk('#batteri [data-gaa="strom:spole"]') && await klar('spole') && await nu();
+  await til('system');
+  await t.evaluate(() => { const k = document.createElement('button'); k.dataset.gaa = 'system:26'; document.body.append(k); k.click(); k.remove(); });
+  await vent(t, () => [...document.querySelectorAll('#sysSe button')].some((k) => k.dataset.gaa === 'strom:elmagnet'));
+  const magneten = await tryk('#sysSe [data-gaa="strom:elmagnet"]') && await klar('elmagnet') && await nu();
+  await til('batteri');
+  await tryk('#batteri .liv-hvorfor [data-gaa="strom"]');
+  const turen = await vent(t, () => atomlabTest.strom.forløb.kører() === 'naalen');
+  tjek('Faradays citat åbner spolen, jern åbner elektromagneten, og "Hvad kan strømmen ellers?" starter turen første gang', spolen.lab === 'spole' && magneten.lab === 'elmagnet' && !magneten.kører && turen, JSON.stringify([spolen, magneten, turen]));
+  await t.context().close();
+}
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);
