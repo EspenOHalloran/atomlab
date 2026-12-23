@@ -9,6 +9,8 @@
 
 **Til Videnskabsfolkene (Ørsted Ø6):** Links fra bogen til Strøm skrives som `data-gaa`. Brug `strom:felt` (Nålen med strøm og de små nåle, bedst til "Gør det selv"), `strom:bord` (Nålen, slukket) eller `strom` (starter turen første gang). `strom:elmagnet`, `strom:spole` og `strom:moelle` findes også. Linket den anden vej, "Se Ørsteds bog" på kortet `orsted` i `js/data/strom.js`, er lavet og skal ikke laves igen i Ø6.
 
+**I gang (23. december 2026): Prøven med bordet fra Blender (`?bord=blender`).** Halvvejs på grenen `claude/blender-bord`, ikke merget og ikke testet. Modellen, det bagte lys og browserdelen er lavet, men blinkene i messingen er for stærke, og skiven er ødelagt i tabletudgaven. Fortsæt med [prompt-blender-2.md](../prompt-blender-2.md), hvor fejlene, tallene og resten står.
+
 **Næste:** Prøven af turen og laboratoriet (nr. 48, 50, 51, 53 og 57, tages samlet), og så dens rettelser. For hver rettelse: Gælder den alle forløb?
 
 **Spørgsmål til jer:** ingen, der haster. Valgene i PR 3b og PR 4 står i plan-strom.md, punkt 27-36.
