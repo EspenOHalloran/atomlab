@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 22. december 2026 (ankomsten).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (højdekortene).*
 
-**Senest lavet (22. december 2026): Ankomsten fra natsiden til Mars, Jupiter og Saturn** (3D-reviewets nr. 4, status **prøve**, nr. 31 i Ikke afprøvet, [koden](../kode/ankomst.md)). Undervejs blev en gammel fejl fundet og rettet: Kom Titan ind i billedet langt væk, blev hele 3D-billedet sort i testbrowseren. **Mangler:** målingen på Tab A11. Før den: Solens korona (status prøve, målingen er Ikke afprøvet nr. 20).
+**Senest lavet (23. december 2026): Rillerne i lyset på Mars er væk** (nr. 56 i Ikke afprøvet, [før og efter](../review-3d/hoejdekort-foer-efter.jpg), [koden](../kode/solsystem.md)). Højdekortenes formindskede udgaver regnes nu af højden selv, for alle kort. Hvad der er set efter pr. sted, og de lodrette striber i Gale, står i [åbne punkter](aabne-punkter.md). **Mangler:** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
 
 **Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
