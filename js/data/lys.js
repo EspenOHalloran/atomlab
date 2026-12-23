@@ -190,6 +190,7 @@ export const KORT = [
     id: 'lysHvordan',
     spørgsmål: 'Hvordan fandt man ud af det?',
     svar: 'I 1859 begyndte kemikeren Robert Bunsen og fysikeren Gustav Kirchhoff at se på flammer gennem et prisme, ligesom du gør. De viste, at hvert grundstof har sine egne streger, og fandt to grundstoffer, ingen kendte: cæsium og rubidium. Kirchhoff fandt også natrium i Solen. Kun 24 år før havde filosoffen Auguste Comte skrevet, at man aldrig ville finde ud af, hvad stjernerne er lavet af.',
+    prøv: ['stjerneovn', 'Se Solen lave helium ›'],
   },
   {
     id: 'lysHvorfor',

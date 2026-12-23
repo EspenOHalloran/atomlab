@@ -167,7 +167,7 @@ const slut = await fase(p, 'slut');
 const kort = await læsSlutKort(p, 'lys');
 await p.click('#lys .tur-slut .fl-vej.primær');
 tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med stregkoderne" giver laboratoriet med tavlen',
-  slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3
+  slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3 && kort.veje.includes('Prøv en udfordring: Det blandede salt ›')
   && await vent(p, () => !atomlabTest.lys.forløb.kører() && document.getElementById('lysSol').hidden && atomlabTest.lys.bord().åben === 0 && !atomlabTest.lys.sol().åben && !document.getElementById('lysTavle').hidden && document.querySelector('#lys .venstre-panel').offsetWidth > 0), JSON.stringify(kort));
 // Laboratoriet: hele bordet, fyrværkeriet, og "Sammenlign" med knapperne
 const lab = await p.evaluate(() => {

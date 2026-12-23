@@ -326,6 +326,7 @@ function startUdf(id) {
   saml.ryd();
   bord.gådesalt(u.salt ?? null);
   tegnUdf();
+  $('lysUdfListe').closest('details').open = true; // (også når den startes fra "Det så du", så man kan se, hvor den bor)
   $('lys').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
   if (samlKontakt.til) tilLab(); // (feltet er blevet højere)
   else visSammenlign(true);
@@ -520,6 +521,9 @@ function tegnTrin() {
     b.classList.toggle('set', dyk.set.has(i)); // (et lille ✓ i hjørnet, style.css)
     b.setAttribute('aria-label', `${FALD[i].navn}${dyk.set.has(i) ? ', set' : ''}`);
   });
+  // Vejen til Atomets toner kommer, når det første fald er landet. Pladsen er der fra dykket, så feltet ikke vokser op over atomet
+  $('lysToner').hidden = dyk.fase !== 'nær';
+  $('lysToner').classList.toggle('snart', !dyk.set.size);
   tegnTrinTekst();
 }
 function tegnTrinTekst() {
@@ -903,7 +907,6 @@ function panel() {
   if (nøgle === panelVist) return;
   panelVist = nøgle;
   const p = inde ? TRIN.panel : PANEL[id];
-  $('lysToner').hidden = !inde;
   $('lysTitel').textContent = p.titel;
   $('lysTekst').textContent = p.tekst;
   const om = inde ? 'trin' : id;
@@ -923,7 +926,7 @@ function panel() {
   }
 }
 
-const PRØV = { trin: () => startTrin(), bagFlammen: () => bagFlammen('natrium') };
+const PRØV = { trin: () => startTrin(), bagFlammen: () => bagFlammen('natrium'), stjerneovn: () => { location.hash = '#fusion'; } };
 const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.prøv ? { link: { tekst: k.prøv[1], handling: PRØV[k.prøv[0]] } } : {}) });
 function visKort(id, knap) {
   lyd.klik();
@@ -1027,7 +1030,8 @@ const DEL = {
   veje: [
     { tekst: 'Leg med stregkoderne', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
     { tekst: KORT[1].spørgsmål, hvorfor: kort(KORT[1]) },
-    { tekst: KORT[0].spørgsmål, hvorfor: kort(KORT[0]) },
+    // Turen skal være helt slut først, og slut stiller kameraet i det næste billede
+    { tekst: `Prøv en udfordring: ${UDFORDRINGER[0].navn}`, gør: () => requestAnimationFrame(() => aktiv && startUdf(UDFORDRINGER[0].id)) },
   ],
   slut: () => {
     const varVedSolen = vedSolen;
