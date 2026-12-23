@@ -21,20 +21,20 @@ export function lavTeleskop(gruppe, T, { ROLIG, linje, knapper, skilt }) {
   const kort = vægKort();
 
   // Sneen
-  const sne = new THREE.Mesh(new THREE.PlaneGeometry(90, 14), new THREE.ShaderMaterial({
+  const sne = new THREE.Mesh(new THREE.PlaneGeometry(90, 50), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
     vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: /* glsl */ `
       varying vec2 vP;
       void main() {
-        float kant = 7.0 - 0.12 - 0.09 * sin(vP.x * 0.55) - 0.05 * sin(vP.x * 1.7 + 1.0);
+        float kant = 25.0 - 0.12 - 0.09 * sin(vP.x * 0.55) - 0.05 * sin(vP.x * 1.7 + 1.0);
         float d = kant - vP.y;
         float driver = 0.5 + 0.5 * sin(vP.x * 0.9 + 6.0 * sin(d * 0.8) + d * 5.0);
         vec3 c = mix(vec3(0.17, 0.22, 0.33), vec3(0.03, 0.045, 0.085), smoothstep(0.0, 5.0, d)) * (0.86 + 0.14 * driver);
         gl_FragColor = vec4(c, smoothstep(0.0, 0.05, d));
       }`,
   }));
-  sne.position.set(0, -3.6 - 7, -1);
+  sne.position.set(0, -3.6 - 25, -1);
   g.add(sne);
 
   // Teleskopet: et lille hus, skærmen (en stor kegle, der holder lyset fra jorden ude) og røret i midten
@@ -47,7 +47,7 @@ export function lavTeleskop(gruppe, T, { ROLIG, linje, knapper, skilt }) {
   const vindue = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 0.5, 0.2), transparent: true });
   for (const px of [-0.8, -0.3]) del(new THREE.PlaneGeometry(0.24, 0.2), vindue, px, 0.48, 0.72);
   const rør = new THREE.Group();
-  rør.position.set(0, 1.5, 0);
+  rør.position.set(0.1, 1.9, 0);
   const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.9, 28), metal);
   cyl.position.y = 0.55;
   const top = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.22, 28), mørk);
@@ -71,8 +71,8 @@ export function lavTeleskop(gruppe, T, { ROLIG, linje, knapper, skilt }) {
         float a = texture2D(uKort, vP * vec2(0.035, 0.06) + vec2(0.1 + uTid * 0.0012, 0.55)).g;
         float b = texture2D(uKort, vP * vec2(0.075, 0.11) + vec2(0.6 - uTid * 0.0016, 0.3)).g;
         float s = uStoev * smoothstep(0.12, 0.75, 0.55 * a + 0.45 * b);
-        c = mix(c, vec3(0.2, 0.115, 0.06) * (0.4 + 1.3 * b), 0.93 * s);
-        gl_FragColor = vec4(c, smoothstep(${R.toFixed(2)}, ${(R - 0.35).toFixed(2)}, length(vP)));
+        c = mix(c, vec3(0.16, 0.115, 0.08) * (0.25 + 1.5 * b), 0.95 * s);
+        gl_FragColor = vec4(c, smoothstep(${R.toFixed(2)}, ${(R - 1.1).toFixed(2)}, length(vP)));
       }`,
   }));
   felt.position.set(...FELT, -0.2);
@@ -90,7 +90,7 @@ export function lavTeleskop(gruppe, T, { ROLIG, linje, knapper, skilt }) {
   const A = 0.46;
   for (let j = -7; j <= 7; j++) for (let i = -7; i <= 7; i++) {
     const x = (i + (j % 2 ? 0.5 : 0)) * A, y = j * A * 0.9;
-    if (Math.hypot(x, y) > R - 0.3) continue;
+    if (Math.hypot(x, y) > R - 0.45) continue;
     const e = qu(lyset, x, y), [q, u] = qu(støvet, x, y);
     plads.push(x + FELT[0], y + FELT[1], 0);
     uden.push(...e);

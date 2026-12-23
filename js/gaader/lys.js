@@ -10,6 +10,7 @@ import { lavLinse, LINSE_KVALITET, LINSE_PC } from '../kosmos/linse.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { lavKugler } from './kerne.js';
 import { lavGalakser, lavTal } from './galakser.js';
+import { vægKort, GLOED } from './vaeg.js';
 
 const prikker = (antal, størrelse) => {
   const geo = new THREE.BufferGeometry();
@@ -206,6 +207,39 @@ const LYS = {
         felt.sæt(a, Math.min(1, f / 0.12, (1 - f) / 0.18), 0, 0.03 + 0.3 * f * f);
       },
       test: () => ({ galakser: felt.antal, ...felt.test() }),
+    };
+  },
+
+  // Før Big Bang: et stykke af den glødende væg (det ældste lys) i fuld farve til højre. Mod venstre, bag den, er der kun
+  // stiplede buer, der toner ud. En svag puls, stille med "Reducer bevægelse".
+  foerbigbang() {
+    const g = new THREE.Group();
+    const uniforms = { uKort: { value: vægKort() }, uT: { value: 2.9 } };
+    const væg = new THREE.Mesh(new THREE.CircleGeometry(1.7, 56), new THREE.ShaderMaterial({
+      uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D uKort; uniform float uT; varying vec2 vP; ${GLOED}
+        void main() {
+          float k = texture2D(uKort, vP * vec2(0.05, 0.1) + 0.35).r - 0.5;
+          float r = length(vP) / 1.7;
+          float a = smoothstep(1.0, 0.9, r) * smoothstep(-0.55, 0.35, vP.x + 0.25 * k);
+          gl_FragColor = vec4(gloed(uT * (1.0 + 0.45 * k)) * (0.62 + 0.3 * r * r), a);
+        }`,
+    }));
+    g.add(væg);
+    [1.7, 1.28, 0.86, 0.44].forEach((r, i) => {
+      const p = [], lys = [];
+      for (let k = 0; k <= 36; k++) {
+        const v = Math.PI * (0.56 + 0.88 * (k / 36));
+        p.push([Math.cos(v) * r - 0.1 * i, Math.sin(v) * r, 0.02]);
+        lys.push(0.75 * Math.sin((Math.PI * (k + 1)) / 38) ** 0.6 * (1 - 0.12 * i));
+      }
+      g.add(stiplet(p, { bredde: 2, streg: 0.15, mellem: 0.12, lys }));
+    });
+    return {
+      gruppe: g,
+      opdater(dt, tid) { if (!ROLIG) uniforms.uT.value = 2.9 + 0.16 * Math.sin((tid * Math.PI * 2) / 5); },
+      test: () => ({ væg: true, t: uniforms.uT.value }),
     };
   },
 
@@ -473,7 +507,7 @@ function lavSortHul() {
 export const LAMPEFARVE = {
   antistof: [1.0, 0.75, 0.5], begyndelsen: [0.5, 0.8, 1.0], liv: [0.3, 0.55, 1.2], sorthul: [1.0, 0.55, 0.3],
   planet9: [1.0, 0.76, 0.4], moerktstof: [0.85, 0.7, 1.0], kvante: [0.4, 0.8, 1.2], grundstof119: [1.0, 0.42, 0.42],
-  moerkenergi: [0.45, 1.0, 0.85],
+  moerkenergi: [0.45, 1.0, 0.85], foerbigbang: [1.0, 0.56, 0.2],
 };
 export const lampeFarve = (id) => new THREE.Color(...(LAMPEFARVE[id] ?? [0.6, 0.75, 1]));
 

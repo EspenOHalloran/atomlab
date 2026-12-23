@@ -88,7 +88,7 @@ export function lavHimmel() {
         // Taagen bag vaeggen: lysere, hvidere og i langsom bevaegelse
         float a = texture2D(uKort, vUv * vec2(1.0, 0.9) + vec2(uTid * 0.006, 0.04)).g;
         float b = texture2D(uKort, vUv * vec2(2.0, 1.7) - vec2(uTid * 0.009, 0.1)).g;
-        vec3 t = mix(vec3(0.95, 0.47, 0.13), vec3(1.0, 0.8, 0.5), uHvid) * (0.24 + 0.95 * a * b + 0.28 * a);
+        vec3 t = mix(vec3(0.95, 0.47, 0.13), vec3(1.0, 0.7, 0.36), uHvid) * (0.13 + 1.25 * a * b + 0.22 * a) * (1.0 - 0.12 * uHvid);
         c = mix(c, t, uTaage);
         c = mix(vec3(dot(c, vec3(0.3, 0.55, 0.15))), c, uFarve);
         // Lidt moerkere ud mod kanten, saa man foeler, at man staar inde i det

@@ -516,7 +516,7 @@ function lavRejse(gruppe, T) {
   kerner.frustumCulled = false;
   gruppe.add(kerner);
   const mærke = (tekst, farve, i, bund) => {
-    const s = skilt(tekst, farve, 0.5);
+    const s = skilt(tekst, farve, 0.6);
     const f = bund ? samlet : fri;
     s.position.set(f[i * 3], f[i * 3 + 1] - (bund ? 0.95 : 0.6), 1.2);
     gruppe.add(s);
@@ -553,16 +553,16 @@ function lavRejse(gruppe, T) {
         vec2 n = normalize(vec2(-d.y, d.x) + 1e-6);
         float t = position.x + 0.5;
         vec4 mv = mix(b, a, t);
-        mv.xy += n * position.y * 0.1;
+        mv.xy += n * position.y * 0.15;
         vP = vec2(t, position.y * 2.0);
         vL = uLys * smoothstep(0.0, 0.15, f) * smoothstep(1.0, 0.85, f);
         gl_Position = projectionMatrix * mv;
       }`,
-    fragmentShader: 'varying vec2 vP; varying float vL; void main() { gl_FragColor = vec4(0.62, 0.93, 1.0, vL * vP.x * vP.x * (1.0 - abs(vP.y)) * 0.9); }',
+    fragmentShader: 'varying vec2 vP; varying float vL; void main() { gl_FragColor = vec4(0.5, 0.9, 1.05, min(1.0, vL * vP.x * vP.x * (1.0 - abs(vP.y)) * 1.7)); }',
   }));
   neutrinoer.frustumCulled = false;
   gruppe.add(neutrinoer);
-  const neutrinoNavn = skilt(N.neutrinoer, '#bff0ff', 0.5);
+  const neutrinoNavn = skilt(N.neutrinoer, '#bff0ff', 0.6);
   neutrinoNavn.position.set(-4.2, 1.7, 1.2);
   gruppe.add(neutrinoNavn);
 
