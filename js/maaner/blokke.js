@@ -730,7 +730,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
         q.premultiply(vip);
         const højde = d * flad;
         const krum = (de * de + dn * dn) / (2 * R);
-        const sænk = 0.22 + 0.1 * rr(), ekstra = T.n ? 0.03 : 0;
+        // (Høj: lidt dybere, for nettet flyttes op og ned dér, DETALJE_VERTEX. På Titan højst 0,6 cm ved stenene, så 3 cm
+        // begravede over halvdelen af dem, 23. december 2026)
+        const sænk = 0.22 + 0.1 * rr(), ekstra = T.n ? (titan ? 0.005 : 0.03) : 0;
         const jord = h - h0 - krum;
         pos.set(de, jord - højde * sænk - ekstra, -dn);
         s.set(bred, højde, dyb);

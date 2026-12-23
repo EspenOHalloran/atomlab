@@ -587,6 +587,43 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('stranden: ca. 300 m lavere, og en isklump flyver i en langsom bue (over 3 s), plasker og synker til bunden, og lupen står inden for scenen', strand.højde < -250 && kastet && iLuften.fase === 'luft' && iLuften.buen > 3 && lupe.vist && lupe.inden && lupe.b >= 110 && lupe.b <= 170
     && bund.dybde > 0.6 && Math.abs(bund.synk - 0.61) < 0.03, JSON.stringify([strand.højde, kastet, iLuften, lupe, bund]));
   await side.screenshot({ path: `${UD}/staa-titan-strand.png` });
+  // Stenene ligger på den jord, man ser (Titans sten, 23. december 2026: nettets midte lå på kanten 1.345 m væk, så jorden på
+  // stranden lå op til 35 cm forkert, og stenene svævede). Nettet tegnes lige oppefra med højden som farve og holdes op mod
+  // højden, hver sten er lagt på (aPlan), inden for 15 m af kameraet.
+  const stenJord = await side.evaluate(async () => {
+    const THREE = await import('three');
+    const { verden } = await import('/js/scene3d.js');
+    const r = verden.renderer, net = [], sten = [];
+    verden.scene.traverse((o) => { if (o.geometry?.attributes?.polar && o.material.uniforms.uHav) net.push(o); else if (o.isInstancedMesh && o.geometry.attributes.aPlan && o.geometry.attributes.aInfo && o.material.uniforms.uHav) sten.push(o); });
+    const mat = net[0].material, rod = net[0].parent, kam = mat.uniforms.uKam.value, N = 512, B = 16;
+    const hMat = new THREE.ShaderMaterial({ uniforms: mat.uniforms, vertexShader: mat.vertexShader, fragmentShader: 'varying vec3 vRel; void main() { gl_FragColor = vec4(vRel.y, 1.0, 0.0, 1.0); }' });
+    const mål = new THREE.WebGLRenderTarget(N, N, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    const cam = new THREE.OrthographicCamera(-B / 1000, B / 1000, B / 1000, -B / 1000, 0.05, 3);
+    cam.up.set(0, 0, -1);
+    cam.position.set(kam.x / 1000, 1, kam.z / 1000).applyMatrix4(rod.matrixWorld);
+    cam.lookAt(new THREE.Vector3(kam.x / 1000, 0, kam.z / 1000).applyMatrix4(rod.matrixWorld));
+    const andre = rod.children.filter((o) => !net.includes(o) && o.visible), px = new Float32Array(N * N * 4), før = r.getRenderTarget();
+    for (const o of andre) o.visible = false;
+    for (const o of net) o.material = hMat;
+    r.setRenderTarget(mål); r.clear(); r.render(rod, cam); r.readRenderTargetPixels(mål, 0, 0, N, N, px); r.setRenderTarget(før);
+    for (const o of net) o.material = mat;
+    for (const o of andre) o.visible = true;
+    hMat.dispose(); mål.dispose();
+    const ud = { sten: 0, størst: 0, svæver: 0, midt: mat.uniforms.uNetMidt?.value.toArray() };
+    for (const o of sten) for (let i = 0; i < o.count; i++) {
+      const M = o.instanceMatrix.array, k = i * 16, x = M[k + 12] - kam.x, z = M[k + 14] - kam.z;
+      if (Math.hypot(x, z) > 15) continue;
+      const j = (Math.floor(((B - z) / (2 * B)) * N) * N + Math.floor(((x + B) / (2 * B)) * N)) * 4;
+      if (!px[j + 1]) continue;
+      ud.sten++;
+      ud.størst = Math.max(ud.størst, Math.abs(o.geometry.attributes.aPlan.array[i * 3] - px[j]));
+      if (M[k + 13] > px[j]) ud.svæver++;
+    }
+    return ud;
+  });
+  tjek('Titans strand: stenene ligger på den jord, man ser (højst 3 cm fra nettet), og ingen svæver', stenJord.sten > 20 && stenJord.størst < 0.03 && stenJord.svæver === 0, JSON.stringify(stenJord));
+  const felterT = await f((t) => t.skyggeFelter());
+  tjek('stenenes skyggekort (Titan): både det store felt (±22 m) og det nære (±5 m) har den bløde skygge under stenene', felterT?.length === 2 && felterT.every((n) => n > 5), JSON.stringify(felterT));
   // Regnen (laboratoriet): kontakten "Regn (sjælden)" lader det regne, og det holder op igen
   await f((t) => t.regn(true));
   await vent((t) => t.regn() > 0.9 && t.land().regn > 0.9, null, 10000);
