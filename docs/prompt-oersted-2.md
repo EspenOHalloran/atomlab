@@ -1,6 +1,6 @@
 # Prompt: Ørsteds bog, Ø1 Forsiden
 
-*Skrevet 23. december 2026 af sessionen "Ørsted: fakta og drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Kræver et go fra jer eller orkestratoren.*
+*Skrevet 23. december 2026 af sessionen "Ørsted: fakta og drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Jeres go 23. december 2026 (givet i orkestratorens chat): "Det er fine valg, byg bare videre på Ørsted".*
 
 Navngiv chatten "Videnskabsfolkene · Ørsted Ø1: Forsiden". Ny gren `claude/oersted-1` fra `main`.
 

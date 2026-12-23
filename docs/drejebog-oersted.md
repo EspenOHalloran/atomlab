@@ -1,6 +1,6 @@
 # Drejebog: H.C. Ørsted, den urolige nål
 
-*Opus' udkast 23. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Ørsted" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), jeres go samme dag: "Ja, byg videre natten over, også på Ørsted"). På hylden står den mellem Newton (1687) og Curie (1898). Bygges med `js/bog.js` som [Newtons bog](drejebog-newton.md). Faktagrundlaget er [fakta-videnskabsfolk/oersted.md](fakta-videnskabsfolk/oersted.md) (kaldes "faktafilen"). Valgene i afsnit 16 er besvaret af orkestratoren. Intet er bygget.*
+*Opus' udkast 23. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Ørsted" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), jeres go samme dag: "Ja, byg videre natten over, også på Ørsted"). På hylden står den mellem Newton (1687) og Curie (1898). Bygges med `js/bog.js` som [Newtons bog](drejebog-newton.md). Faktagrundlaget er [fakta-videnskabsfolk/oersted.md](fakta-videnskabsfolk/oersted.md) (kaldes "faktafilen"). Valgene i afsnit 16 har jeres go fra samme dag. Intet er bygget.*
 
 **Det, bordet i Strøm og magneter ikke giver:** Turen "Nålen og spolen" *viser* ringene om ledningen med små nåle. Ørsted så dem aldrig. I bogen er de usynlige, og man **finder selv ud af dem** med hans egne fire svar. De to steder linker til hinanden: Bogen slutter ved bordet, hvor man ser den ring, man lige har regnet ud.
 
@@ -112,7 +112,7 @@ Man trykker på pladsen, til pilen peger rigtigt. En forkert pil ryster og blive
 | **3** (`n6`) | Reglen | 7) Over mod vest, under mod øst |
 | **4** (`n7`) | Ringen | 8) *gyros peragere*: "at den går rundt i ring". 9) Datoen 21. juli 1820 og navnet |
 
-- **Hentning** (valgt af orkestratoren): Ingen side hentes, før opslaget åbnes. Så den valgte først og resten i baggrunden, som `sideBilleder` gør i dag. På `LAV_KVALITET` hentes de andre først, når man trykker på fanen, hvis klodsen let kan det.
+- **Hentning** (valg 5): Ingen side hentes, før opslaget åbnes. Så den valgte først og resten i baggrunden, som `sideBilleder` gør i dag. På `LAV_KVALITET` hentes de andre først, når man trykker på fanen, hvis klodsen let kan det.
 - **"Linje for linje":** alle fire sider. Side 1 og 3 læses som billeder i Ø5, ikke i OCR.
 - **Knap ved sted 8:** "Se ringen i 3D ›" (Strøm og magneter).
 
@@ -184,7 +184,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekkes undervejs:** telegrafen
 **Det mest usikre:** 1) Skiftet fra "set oppefra" til "set langs tråden" i gåden. Billedet skal dreje i én bevægelse, ellers falder pilene fra hinanden. 2) Trin 2 må ikke bare være en skyder i forklædning: Hver kasse skal kunne ses på tråden.
 
 ## 16. Valgene
-**Valgt af orkestratoren 2026-12-23, kan ændres af jer:**
+**Jeres go 23. december 2026** til alle seks (givet i orkestratorens chat): "Det er fine valg, byg bare videre på Ørsted". Det, der står efter "Eller", er valgt fra.
 1. **Kernesætningen** om ringen, skrevet forsigtigt ("passede med"). Eller: at strøm laver magnetisme (den har Strøm og magneter).
 2. **Titlen** "Den urolige nål". Eller "Ringen om ledningen" (røber svaret).
 3. **To gæt:** hvad der kan stoppe kraften (kun ting, Ørsted selv prøvede, og jern siges ærligt) og tråden under nålen. Eller kun det første.
