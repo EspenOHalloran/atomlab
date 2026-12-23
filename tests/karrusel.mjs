@@ -409,8 +409,8 @@ for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [360, 6
     }
     for (const k of document.querySelectorAll('.menu-ikon, .menu-hjørne button')) {
       const [x, y] = [r(k).left + r(k).width / 2, r(k).top + r(k).height / 2];
-      const b = innerWidth < 400 ? 19.5 : 21.5;
-      if (![[-b, 0], [b, 0], [0, -21.5], [0, 21.5]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button') === k)) f.push(`${k.getAttribute('aria-label') ?? k.title} har en for lille trykflade`);
+      const b = innerWidth < 400 ? 19.5 : 21; // lidt under 22, for pladserne er ikke altid hele pixel
+      if (![[-b, 0], [b, 0], [0, -21], [0, 21]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button') === k)) f.push(`${k.getAttribute('aria-label') ?? k.title} har en for lille trykflade`);
     }
     return f;
   });
