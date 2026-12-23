@@ -24,18 +24,20 @@ import { BLÅ, BLÅ_KANT, LYSBLÆK, NAT, RØD, glat, klem, rgb, varmeFarve } fro
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const RAD = Math.PI / 180, OPPE = 90 * RAD;
-const VÆK = 8; // kameraets afstand
-const TRÅD = [-2.2, 7], TYK = 0.055; // tråden fra syd til nord, og dens halve tykkelse
+const VÆK = 20; // kameraets afstand. Så langt væk, at pilene peger lige, når man ser langs tråden
+const TRÅD = [-2.2, 7], TYK = 0.05; // tråden fra syd til nord, og dens halve tykkelse
 const NÅL = 0.6, BRED = 0.075, SKÆV = 45 * RAD; // nålens halve længde og bredde, og så langt den drejer
 const PLADS = 0.47; // pladsens radius
 const UD = [0.5, 1.5], DREJ = [2.4, 5.2]; // sekunder: nålen glider ud på de fire pladser, og billedet drejer
 const STILLE = 0.65; // sekunder, en nål står stille, før den bliver bedømt
 const RUNDT = 1.9; // sekunder, linjen er om at nå hele vejen rundt
 const FRA = -28 * RAD; // her begynder linjen: lige før nålen over tråden
-const SIDE = { højde: 21 * RAD, drej: 34 * RAD }; // sådan ses ringene langs tråden
+const SIDE = { højde: 20 * RAD, drej: 47 * RAD }; // sådan ses ringene langs tråden
+const TOP = { højde: OPPE, drej: 0 }, LANGS = { højde: 0, drej: 0 };
 const GULD = [255, 196, 92], HVID = [255, 240, 205], LYSRØD = [255, 96, 74];
-// De andre ringe: radius, plads langs tråden og sekunder efter, at den første lukkede sig
-const RINGE = [[1.55, 0, 0.25], [2.15, 0, 0.5], [2.9, 0, 0.8], [1, 1.5, 1.7], [1, -1.3, 1.9], [1.55, 1.5, 2], [1, 3, 2.1], [1.55, 3, 2.3], [1, 4.7, 2.5]];
+// De andre ringe: radius, plads langs tråden, og sekunder efter, at den første lukkede sig. Først breder de sig ud, og når billedet drejer,
+// toner de store ned, og ringene langs tråden kommer frem én for én
+const RINGE = [[1.55, 0, 0.25], [2.15, 0, 0.5], [2.9, 0, 0.8], [1, 1.5, 1.7], [1, -1.5, 1.95], [1, 3, 2.2], [1, 4.5, 2.45], [1, 6, 2.7]];
 const IKON = {
   ind: '<path d="M4 4l7 7M11 6v5H6M28 4l-7 7M21 6v5h5M4 28l7-7M11 26v-5H6M28 28l-7-7M21 26v-5h5"/>',
   samme: '<path d="M4 8h22M22 4l4 4-4 4M4 16h22M22 12l4 4-4 4M4 24h22M22 20l4 4-4 4"/>',
@@ -92,14 +94,14 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
 
   // ---------- Rummet ----------
   function geo() {
-    const lille = H < 280 || W < 420, str = lille ? 13 : 15, top = str * 1.7, bund = 10;
+    const lille = H < 280 || W < 420, str = lille ? 13 : 15, top = str * 2, bund = 10;
     const r = Math.max(20, Math.min((W / 2 - 2.5 * str) / 1.5, (H - top - bund) / 2 / (1 + PLADS), 170));
-    return { str, r, cx: W / 2, cy: top + (H - top - bund) / 2 };
+    return { str, r, zoom: 1 - 0.16 * Math.min(1, Math.abs(drej)), cx: W / 2, cy: top + (H - top - bund) / 2 };
   }
   let b = geo(), sh = 1, ch = 0, sd = 0, cd = 1;
   const kamera = () => { b = geo(); [sh, ch, sd, cd] = [Math.sin(højde), Math.cos(højde), Math.sin(drej), Math.cos(drej)]; };
   function P(e, n, u) {
-    const x = e * cd - n * sd, m = e * sd + n * cd, dyb = m * ch - u * sh, k = (b.r * VÆK) / Math.max(1, VÆK + dyb);
+    const x = e * cd - n * sd, m = e * sd + n * cd, dyb = m * ch - u * sh, k = (b.r * b.zoom * VÆK) / Math.max(1, VÆK + dyb);
     return [b.cx + x * k, b.cy - (m * sh + u * ch) * k, k, dyb];
   }
   const langs = () => højde < 0.03 && Math.abs(drej) < 0.03; // man ser lige ind langs tråden
@@ -109,7 +111,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   const lys = rgb(LYSBLÆK), nat = rgb(NAT);
   const cirkel = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 2 * Math.PI); };
   const sti = (pkt, luk) => { g.beginPath(); pkt.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); if (luk) g.closePath(); };
-  function tekst(t, x, y, { align = 'center', str = b.str, a = 1, fed = false } = {}) {
+  function tekst(t, x, y, { align = 'center', str = b.str, a = 1, fed = false, bund = false } = {}) {
     if (a < 0.02) return;
     g.font = `${fed ? 'bold ' : ''}${str}px ${skrift}`;
     const l = g.measureText(t).width, vx = klem(align === 'center' ? x - l / 2 : align === 'right' ? x - l : x, 6, Math.max(6, W - l - 6));
@@ -118,6 +120,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     g.textAlign = 'left';
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
+    if (bund) { g.beginPath(); g.roundRect(vx - 9, y - str * 0.8, l + 18, str * 1.6, 7); g.fillStyle = nat; g.fill(); }
     g.strokeStyle = nat;
     g.lineWidth = 4;
     g.strokeText(t, vx, y);
@@ -141,13 +144,13 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     g.save();
     g.globalAlpha = a * 0.6;
     g.strokeStyle = lys;
-    for (const [r, tyk] of [[1.62, 2], [1.4, 0.9]]) { sti(Array.from({ length: 73 }, (_, i) => P(Math.sin(i * 5 * RAD) * r, Math.cos(i * 5 * RAD) * r, -1.6))); g.lineWidth = tyk; g.stroke(); }
-    for (let v = 0; v < 360; v += 15) { const e = Math.sin(v * RAD), n = Math.cos(v * RAD); sti([P(e * 1.4, n * 1.4, -1.6), P(e * (v % 45 ? 1.48 : 1.58), n * (v % 45 ? 1.48 : 1.58), -1.6)]); g.lineWidth = v % 45 ? 0.9 : 2; g.stroke(); }
+    for (const [r, tyk] of [[1.5, 2], [1.3, 0.9]]) { sti(Array.from({ length: 73 }, (_, i) => P(Math.sin(i * 5 * RAD) * r, Math.cos(i * 5 * RAD) * r, -1.6))); g.lineWidth = tyk; g.stroke(); }
+    for (let v = 0; v < 360; v += 15) { const e = Math.sin(v * RAD), n = Math.cos(v * RAD); sti([P(e * 1.3, n * 1.3, -1.6), P(e * (v % 45 ? 1.37 : 1.46), n * (v % 45 ? 1.37 : 1.46), -1.6)]); g.lineWidth = v % 45 ? 0.9 : 2; g.stroke(); }
     g.restore();
-    const [nx, ny] = P(0, 1.62, -1.6), [sx, sy] = P(0, -1.62, -1.6);
+    const [nx, ny] = P(0, 1.5, -1.6), [sx, sy] = P(0, -1.5, -1.6);
     tekst(S.nord, nx - 14, ny + 10, { align: 'right', a });
-    tekst(S.syd, sx - 14, sy - 10, { align: 'right', a });
-    tekst('minus', nx + 14, ny + 10, { align: 'left', a });
+    tekst(S.syd, sx + 14, sy - 10, { align: 'left', a });
+    tekst(S.minusOppe, nx + 14, ny + 10, { align: 'left', a });
   }
   function tråden() {
     const f = varmeFarve(VARMEST), [x0, y0, k0] = P(0, TRÅD[0], 0), [x1, y1, k1] = P(0, TRÅD[1], 0), l = Math.hypot(x1 - x0, y1 - y0) || 1;
@@ -157,9 +160,11 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     if (a > 0.01) {
       g.save();
       g.globalCompositeOperation = 'lighter';
-      g.lineCap = 'butt';
-      sti([[x0, y0], [x1, y1]]);
-      for (const [bred, s] of [[0.62, 0.05], [0.4, 0.07], [0.24, 0.12], [0.14, 0.2]]) { g.lineWidth = bred * b.r; g.strokeStyle = rgb([255, 170, 80], s * a); g.stroke(); }
+      const br = 0.42 * b.r * b.zoom, l1 = g.createLinearGradient(x0 - px * br, y0 - py * br, x0 + px * br, y0 + py * br);
+      for (const [u, s] of [[0, 0], [0.25, 0.06], [0.4, 0.26], [0.5, 0.62], [0.6, 0.26], [0.75, 0.06], [1, 0]]) l1.addColorStop(u, rgb([255, 170, 80], s * a));
+      g.fillStyle = l1;
+      sti([[x0 + px * br, y0 + py * br], [x1 + px * br, y1 + py * br], [x1 - px * br, y1 - py * br], [x0 - px * br, y0 - py * br]], true);
+      g.fill();
       g.restore();
     }
     g.fillStyle = rgb(f);
@@ -182,27 +187,27 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const c = P(ce, 0, cu), top = P(ce + e, n, cu + u), hale = P(ce - e, -n, cu - u);
     const dx = top[0] - hale[0], dy = top[1] - hale[1], l = Math.hypot(dx, dy) || 1, px = -dy / l, py = dx / l, w = BRED * c[2];
     const ved = (p, q, k, s) => [p[0] + (q[0] - p[0]) * k + px * w * s, p[1] + (q[1] - p[1]) * k + py * w * s];
-    const skær = Math.max(0, 1 - (ur - x.lys) / 1.1), tændt = del === 3 ? Math.max(0.45, skær) : skær;
+    const bred = 0.6 + 1.15 * glat(0.08, 0.35, l / b.r), skær = klem(1 - (ur - x.lys) / 1.1, 0, ur >= x.lys ? 1 : 0), tændt = del === 3 ? Math.max(0.45, skær) : skær;
     if (tændt > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; lyser(...ved(c, top, 0.5, 0), b.r * 0.55, LYSRØD, 0.55 * tændt); g.restore(); }
     g.lineJoin = 'round';
     g.strokeStyle = lys;
-    if (l > w) {
-      sti([ved(c, top, 0, 0.6), ved(c, top, 0.45, 0.6), ved(c, top, 0.45, 1.75), top, ved(c, top, 0.45, -1.75), ved(c, top, 0.45, -0.6), ved(c, top, 0, -0.6)], true);
+    if (l > 0.08 * b.r) {
+      sti([ved(c, top, 0, 0.6), ved(c, top, 0.45, 0.6), ved(c, top, 0.45, bred), top, ved(c, top, 0.45, -bred), ved(c, top, 0.45, -0.6), ved(c, top, 0, -0.6)], true);
       g.fillStyle = tændt > 0.3 ? rgb(LYSRØD) : RØD;
       g.fill();
       g.lineWidth = 1;
       g.stroke();
       sti([ved(c, hale, 0, 0.75), hale, ved(c, hale, 0, -0.75)], true);
-      g.fillStyle = nat;
+      g.fillStyle = lys;
       g.fill();
-      g.lineWidth = 1.4;
+      g.strokeStyle = nat;
       g.stroke();
     }
     // Set lige bagfra er nålen en lille firkant
     const bag = 1 - glat(0.12, 0.4, l / b.r);
-    if (bag > 0.02) { g.globalAlpha = bag; const q = w * 1.25; sti([[c[0], c[1] - q], [c[0] + q, c[1]], [c[0], c[1] + q], [c[0] - q, c[1]]], true); g.fillStyle = nat; g.fill(); g.lineWidth = 1.8; g.stroke(); g.globalAlpha = 1; }
+    if (bag > 0.02) { g.globalAlpha = bag; const q = w * 1.25; sti([[c[0], c[1] - q], [c[0] + q, c[1]], [c[0], c[1] + q], [c[0] - q, c[1]]], true); g.fillStyle = lys; g.fill(); g.strokeStyle = nat; g.lineWidth = 1.2; g.stroke(); g.globalAlpha = 1; }
     cirkel(c[0], c[1], Math.max(1.6, w * 0.32));
-    g.fillStyle = lys;
+    g.fillStyle = nat;
     g.fill();
   }
   // Pladserne, man kan trykke på (lyseblå), og ✓, når nålen sidder rigtigt. Kun set langs tråden
@@ -254,7 +259,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const antal = Math.max(2, Math.ceil((til - fra) / (6 * RAD))), k = b.r / 90;
     sti(Array.from({ length: antal + 1 }, (_, i) => påRing(r, n, fra + ((til - fra) * i) / antal)));
     g.lineCap = 'round';
-    for (const [bred, s, f] of [[16, 0.07, GULD], [7, 0.2, GULD], [2.4, 0.85, HVID]]) { g.lineWidth = bred * k * (r === 1 && !n ? 1 : 0.6); g.strokeStyle = rgb(f, s * a); g.stroke(); }
+    for (const [bred, s, f] of [[16, 0.07, GULD], [7, 0.2, GULD], [2.4, 0.85, HVID]]) { g.lineWidth = bred * k * (r === 1 ? (n ? 0.75 : 1) : 0.6); g.strokeStyle = rgb(f, s * a); g.stroke(); }
     if (!løb) return;
     // Tre lys med en hale. Med ROLIG står de stille og viser vejen
     for (let i = 0; i < 3; i++) {
@@ -276,14 +281,14 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     } else {
       const s = t - RUNDT, glimt = rolig ? 0 : 1 - glat(0, 0.9, s);
       for (const [r, n, ved] of RINGE) {
-        const k = rolig ? (n ? 0 : 1) : glat(ved, ved + 0.9, s);
-        if (k) ring(n ? r : 1 + (r - 1) * k, n, (k * (n ? 0.55 : 0.75)) / r, { løb: s });
+        const k = rolig ? 1 : glat(ved, ved + 0.9, s), skrå = glat(0.1, 0.6, højde + Math.abs(drej)); // langs tråden ligger de bag hinanden
+        ring(n ? r : 1 + (r - 1) * k, n, k * (n ? 0.7 * skrå * (1 - Math.abs(n) * 0.09) : (0.75 / r) * (1 - 0.8 * skrå)), { løb: s });
       }
       ring(1, 0, 1, { løb: s });
       if (glimt > 0.01) {
         g.lineCap = 'round';
         sti(Array.from({ length: 61 }, (_, i) => påRing(1 + 0.25 * (1 - glimt), 0, i * 6 * RAD)));
-        for (const [bred, a] of [[0.5, 0.12], [0.26, 0.24], [0.1, 0.5]]) { g.lineWidth = bred * b.r; g.strokeStyle = rgb(HVID, a * glimt); g.stroke(); }
+        for (let i = 1; i <= 9; i++) { g.lineWidth = 0.075 * i * b.r; g.strokeStyle = rgb(HVID, 0.13 * glimt); g.stroke(); }
         for (let i = 0; i < 44; i++) { // gnisterne flyver med ringen rundt og ud
           const q = 0.5 + 0.5 * Math.sin(i * 7.3), f = påRing(1 + (0.15 + 0.7 * q) * (1 - glimt), 0, (i / 44) * 2 * Math.PI + (0.5 + 0.5 * q) * (1 - glimt));
           cirkel(f[0], f[1], (1 + 2 * q) * glimt * (b.r / 80));
@@ -321,8 +326,9 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     tekst(S.øst, b.cx + b.r * 1.5 + 4, y, { align: 'left', a: fast });
     if (del < 3) tekst(S.tråd, b.cx, y + b.r * 0.12 + b.str, { a: inde * fast, str: b.str - 1 });
     tekst(S.minus, W - 8, H - b.str, { align: 'right', a: inde * fast, str: b.str - 1 });
-    tekst(S.oppe, W / 2, b.str * 0.9, { a: glat(0.75, 0.98, sh) * fast, fed: true });
-    tekst(S.langs, W / 2, b.str * 0.9, { a: inde * fast, fed: true });
+    tekst(S.oppe, W / 2, b.str, { a: glat(0.75, 0.98, sh) * fast, fed: true, bund: true });
+    tekst(S.langs, W / 2, b.str, { a: inde * fast, fed: true, bund: true });
+    if (lukket && !set) tekst(S.træk, W / 2, b.str, { a: glat(0.5, 0.75, Math.abs(drej)), bund: true });
     g.restore();
   }
 
@@ -338,7 +344,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       højde = rolig ? OPPE : OPPE * (1 - glat(DREJ[0], DREJ[1], intro));
       if (klar()) { højde = 0; skrivStart(); }
     } else {
-      const sving = del === 3 && !rolig && (svunget ||= lukket && ur - formVed > RUNDT + 1), mål = oppe ? { højde: OPPE, drej: 0 } : set ?? (sving ? SIDE : { højde: 0, drej: 0 });
+      const sving = del === 3 && !rolig && (svunget ||= lukket && ur - formVed > RUNDT + 1), mål = oppe ? TOP : set ?? (sving ? SIDE : LANGS);
       const k = rolig ? 1 : 1 - Math.exp(-dt / (hånd ? 0.04 : sving && !set && !oppe ? 0.75 : 0.4)), nær = (x, m) => (Math.abs(m - x) < 0.002 ? m : x + (m - x) * k);
       [højde, drej] = [nær(højde, mål.højde), nær(drej, mål.drej)];
       if (højde !== mål.højde || drej !== mål.drej) mere = true;

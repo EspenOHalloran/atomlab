@@ -180,13 +180,13 @@ export const GÅDE = {
     knap: 'Se de fire svar',
   },
   alt: 'Fire magnetnåle rundt om en glødende tråd, som man ser lige ind langs. Tråden er en prik i midten, og øst er til højre.',
-  skilte: { oppe: 'Set lige oppefra', langs: 'Set langs tråden, mod nord', nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', tråd: 'tråden', minus: 'minus er længst væk' },
+  skilte: { oppe: 'Set lige oppefra', langs: 'Set langs tråden, mod nord', nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', tråd: 'tråden', minus: 'minus er længst væk', minusOppe: 'minus', træk: 'Træk i billedet for at dreje det' },
   // Linjen under tegningen. drejer: mens billedet drejer. Nålen er vist fire steder på samme tid, og det siges her
   linjer: {
     drejer: 'Her er nålen fire steder på samme tid. Nu drejer vi billedet, så du ser lige ind langs tråden.',
     start: 'Læs et kort. Tryk så på nålen samme sted, til den røde ende peger, som Ørsted skrev.',
     løstFør: 'Du har løst den før ✓',
-    antal: (n) => `${n} af 4.`,
+    antal: (n) => `${n}\u00a0af\u00a04.`,
     alle: 'Alle fire nåle sidder rigtigt. Hvilken form passer med dem alle? Prøv en form.',
     // Svarene på formerne: Pilene viser det, og linjen siger det uden "forkert" (stilguiden B5)
     former: {
