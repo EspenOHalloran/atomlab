@@ -151,6 +151,40 @@ const ret = await page.evaluate(async () => {
   for (let i = 0; i < 400 && !document.getElementById('reaktorForklaring').textContent.includes('Protoner:'); i++) t.spol(0.05);
   Math.random = tilfældig;
   const spaltet = document.getElementById('reaktorForklaring').textContent.includes('Protoner:');
+  // Teksten "+ ca. 200 MeV" og skiltene på stumperne: rører de hinanden på skærmen, mens teksten svæver (2,5 s)?
+  const blæk = new Map(); // bogstavernes kanter i lærredet (læses én gang pr. lærred, ellers advarer browseren)
+  const kanter = (c) => {
+    if (blæk.has(c)) return blæk.get(c);
+    const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+    let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] <= 150) continue; // (skyggen tæller ikke)
+      const x = ((i - 3) / 4) % c.width, y = Math.floor((i - 3) / 4 / c.width);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    blæk.set(c, [x0, y0, x1, y1]);
+    return blæk.get(c);
+  };
+  const rekt = (o) => {
+    const c = o.material.map.image, k = verden.kamera, [x0, y0, x1, y1] = kanter(c);
+    const hjørne = (x, y) => new THREE.Vector3((x / c.width - 0.5) * o.scale.x, (0.5 - y / c.height) * o.scale.y, 0).applyQuaternion(k.quaternion).add(o.position).project(k);
+    const a = hjørne(x0, y1), z = hjørne(x1, y0);
+    return [a.x, a.y, z.x, z.y];
+  };
+  let rører = 0, set = 0;
+  for (let i = 0; i < 48; i++) {
+    t.spol(0.05);
+    let tekst = null; const skilte = [];
+    verden.scene.traverseVisible((o) => {
+      const c = o.isSprite && o.material.map?.image;
+      if (!c?.getContext || c.height !== 64 || c.width < 256) return;
+      if (c.width > 256) tekst = o; else skilte.push(o);
+    });
+    if (!tekst || skilte.length !== 2) continue;
+    set++;
+    const a = rekt(tekst);
+    if (skilte.some((s) => { const z = rekt(s); return a[0] < z[2] && z[0] < a[2] && a[1] < z[3] && z[1] < a[3]; })) rører++;
+  }
   t.tilstand('kæde');
   let skæv = 0;
   for (const t0 = performance.now(); performance.now() - t0 < 3000;) {
@@ -163,6 +197,11 @@ const ret = await page.evaluate(async () => {
   const før = brændsel.instanceColor.array.slice();
   for (let i = 0; i < 112; i++) brændsel.instanceColor.array.set([3, 2.6, 1.4], i * 3);
   brændsel.instanceColor.needsUpdate = true;
+  // Kun brændslet tegnes: Neutroner, haler, det blå lys og spaltningens eget glimt lægges oven i hinanden (additivt), og
+  // summen kan være over 8 uden fejl, mest når maskinen er presset, og glimtet ikke er falmet endnu (23. december 2026)
+  const skjult = [];
+  verden.scene.traverseVisible((o) => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && o !== brændsel) skjult.push(o); });
+  for (const o of skjult) o.visible = false;
   const mål = new THREE.WebGLRenderTarget(1000, 640, { type: THREE.FloatType });
   const px = new Float32Array(1000 * 640 * 4);
   verden.renderer.setRenderTarget(mål);
@@ -171,15 +210,26 @@ const ret = await page.evaluate(async () => {
   verden.renderer.readRenderTargetPixels(mål, 0, 0, 1000, 640, px);
   verden.renderer.setRenderTarget(null);
   mål.dispose();
+  for (const o of skjult) o.visible = true;
   brændsel.instanceColor.array.set(før);
   brændsel.instanceColor.needsUpdate = true;
-  let mest = 0, mindst = 0, lyse = 0;
-  for (let i = 0; i < px.length; i++) if (i % 4 < 3) { if (!(px[i] <= mest)) mest = px[i]; if (px[i] < mindst) mindst = px[i]; if (px[i] > 1.5) lyse++; }
-  return { lang, kort, spaltet, skæv, mest, mindst, lyse };
+  // Farven: grøn i forhold til rød og blå i forhold til rød i alle lyse pixel (glimtet selv er 0,87 og 0,47)
+  let mest = 0, mindst = 0, lyse = 0, skæveFarver = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    const [r, g, bl] = [px[i], px[i + 1], px[i + 2]];
+    mindst = Math.min(mindst, r, g, bl);
+    const m = Math.max(r, g, bl);
+    if (m > mest) mest = m;
+    if (m <= 1.5) continue;
+    lyse++;
+    if (!(g / r > 0.7 && g / r < 1.05 && bl / r > 0.2 && bl / r < 0.8)) skæveFarver++;
+  }
+  return { lang, kort, spaltet, skæv, mest, mindst, lyse, skæveFarver, set, rører };
 });
 tjek('"+ ca. 200 MeV" er ikke skåret over, og korte tekster har samme lærred og størrelse som før', ret.lang.kant < 8 && ret.lang.pxPrEnhed === ret.kort.pxPrEnhed && ret.kort.bredde === 256 && ret.kort.pxPrEnhed === 29.1, JSON.stringify([ret.lang, ret.kort]));
+tjek('"+ ca. 200 MeV" går ikke hen over skiltene på stumperne', ret.set > 40 && ret.rører === 0, JSON.stringify([ret.set, ret.rører]));
 tjek('skift til kædereaktionen lige efter en spaltning: kameraet svinger ikke videre (før 19°)', ret.spaltet && ret.skæv < 3, JSON.stringify(ret));
-tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.lyse > 100 && ret.mest < 8 && ret.mindst >= 0, JSON.stringify(ret));
+tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.lyse > 100 && ret.skæveFarver === 0 && ret.mest < 8 && ret.mindst >= 0, JSON.stringify(ret));
 // En CSS-klasse på flere skærme (fx .del-knap) må ikke ændre Reaktoren: Et tryk i Kosmos' panel lader Reaktoren være
 await page.evaluate(() => { location.hash = '#kosmos'; });
 await page.waitForTimeout(1500);
