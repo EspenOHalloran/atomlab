@@ -299,12 +299,18 @@
   - *Godt nok:* Han kan sige, at strømmen får nålen til at dreje, og at et stærkere batteri drejer den mere.
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
-- **58. Ørsteds tur "Den urolige nål", trin 3-4 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp, lige efter nr. 55):** *Status prøve. Turen er nu hel med to gæt. Laboratoriet bagefter har stadig kun kasserne.*
+- **58. Ørsteds tur "Den urolige nål", trin 3-4 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp, lige efter nr. 55):** *Status prøve. Turen er nu hel med to gæt.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd", og så videre til trin 3 og 4.
   - *Gør:* Lad ham gætte og selv trække tingene ind over nålen. I trin 4 skal tråden ud forbi kompassets kant og ind under. Sig ikke, hvordan man gør.
   - *Se efter:* Kan han se nålen gennem glasset, metallet og stenen? **Forstår han, at tråden først skal ud til siden, og at den bagefter ligger under kompasset?** (det mest usikre). Overrasker det ham, at nålen svinger over på den anden side? Er tingene store nok at ramme på telefonen på højkant?
   - *Spørg bagefter:* Kunne noget stoppe kraften? Hvad skete der, da tråden kom ned under nålen?
   - *Godt nok:* Han kan sige, at de fem ting ikke stoppede kraften, og at nålen drejer den anden vej, når tråden er under den.
+- **61. Ørsteds laboratorium (Tab A11 og telefonen begge veje, ca. 4 min, med jeres søn, lige efter nr. 58):** *Status prøve. Efter turen kan man lege videre i tre kapitler.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd", og efter turen "Leg med tråden og nålen".
+  - *Gør:* Lad ham lege selv i "Tråden", "Ting imellem" og "Andre nåle". Sig ikke, hvad han skal prøve.
+  - *Se efter:* Finder han selv ud af, at nålen står helt stille, når tråden ligger på tværs? (Ingen tekst siger det, så røb det ikke.) Prøver han jernpladen? Opdager han, at nålen kan drejes med fingeren? Er knapperne store nok på telefonen?
+  - *Spørg bagefter:* Hvornår drejede nålen slet ikke? Hvad gjorde jernet?
+  - *Godt nok:* Han kan sige, at kun magnetnålen mærker tråden, og at jern er anderledes end de andre ting.
 - **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.

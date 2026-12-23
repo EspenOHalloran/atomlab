@@ -1,0 +1,33 @@
+// Billeder af Ørsteds laboratorium (Ø3b) i de tre kapitler. Scenen spoles, og så tages billedet.
+// Brug: node tests/vaerktoejer/oersted-lab-billeder.mjs <navn> <bredde> <højde> <mappe> [touch] [traad,tvaers,under,…]
+import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
+const [,, navn, b, h, mappe, touch, vælg] = process.argv;
+const br = await chromium.launch({ args: ARGS });
+const t = touch === 'touch';
+const p = await (await br.newContext({ viewport: { width: +b, height: +h }, hasTouch: t, isMobile: t })).newPage();
+p.setDefaultTimeout(8000);
+p.on('pageerror', (e) => console.log('FEJL', e.message));
+p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL', m.text()); });
+await p.goto(`${ADRESSE}?test&forloeb=den-urolige-naal#opdagelser`);
+await p.waitForFunction(() => window.atomlabTest?.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, { timeout: 60000 });
+await p.evaluate(() => atomlabTest.opdagelser.forløb.stop?.());
+await p.click('.forløb-linje button:has-text("Udforsk selv")', { timeout: 1500 }).catch(() => {});
+await p.waitForTimeout(500);
+await p.evaluate(() => atomlabTest.opdagelser.scene().lab());
+await p.waitForTimeout(400);
+await p.evaluate(() => document.querySelectorAll('[aria-label="Luk"], .besked-luk').forEach((x) => x.offsetWidth && x.click()));
+const spol = (s) => p.evaluate((x) => atomlabTest.opdagelser.scene().spol(x), s);
+const tryk = (s) => p.click(`#opdBog .bog-scene button >> text="${s}"`);
+const tag = async (id) => { if (!vælg || vælg.split(',').includes(id)) { await p.waitForTimeout(250); await p.screenshot({ path: `${mappe}/${navn}-${id}.png` }); } };
+await tag('traad');
+await tryk('Fyld alle'); await spol(5);
+await tryk('På tværs'); await spol(8); await tag('tvaers');
+await tryk('Under'); await spol(0.8); await tag('paa-vej'); await spol(8); await tag('under');
+await tryk('Til siden'); await spol(8); await tag('siden');
+await tryk('Tråden på batteriet'); await tryk('På tværs'); await spol(8); await tag('tvaers-loes');
+await tryk('Ting imellem'); await spol(3); await tag('imellem');
+await tryk('Jernplade'); await spol(12); await tag('jern');
+await tryk('Andre nåle'); await spol(3); await tag('naale');
+await tryk('Messing'); await spol(3); await tag('messing');
+await tryk('Glas'); await spol(3); await tag('glas');
+await br.close();

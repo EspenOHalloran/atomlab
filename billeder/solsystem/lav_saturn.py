@@ -1,7 +1,7 @@
 # Laver billederne til prototypen med Saturn, Enceladus og Titan (js/kosmos/saturn.js) ud fra originalerne.
 # Hent originalerne til en mappe (navnene til venstre), og kør:  python3 lav_saturn.py <mappe med originaler> <ud-mappe>
 # Mangler en original, springes den over (så kan man lave én klode ad gangen).
-# Wikimedia svarer 429, hvis forespørgslen ikke har en User-Agent (fx curl -A "AtomLab-billedvaerktoej").
+# Wikimedia svarer 429, hvis forespørgslen ikke har en User-Agent (fx curl -A "image-fetch/1.0", ikke projektets navn).
 #
 #   Solarsystemscope_texture_8k_saturn.jpg            Saturn (Solar System Scope, CC BY 4.0), via Wikimedia Commons.
 #       Trods navnet er billedet kun 4096 x 2048, så Saturn får ikke et 8k-kort:
