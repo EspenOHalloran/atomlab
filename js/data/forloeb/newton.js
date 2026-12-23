@@ -1,12 +1,13 @@
 // Forløbet "Stenen og Månen" i bogen om Isaac Newton (Opdagelserne, docs/drejebog-newton.md, afsnit 5). Ren data uden DOM,
-// så det kan testes i Node. N2 (22. december 2026) har trin 1 og 2 og "Det så du", og N3 har trin 3 (ud til Månen). Trin 4 (de
-// to ure) kommer i sin egen PR. Det, der rører scenen (stikket, stenen, sporet og flaget), står i js/bog/newton.js under samme trin-id, og
+// så det kan testes i Node. N2 (22. december 2026) har trin 1 og 2 og "Det så du", N3 har trin 3 (ud til Månen), og N3b
+// (23. december 2026) har trin 4 (de to ure). Det, der rører scenen (stikket, stenen, sporet og flaget), står i js/bog/newton.js under samme trin-id, og
 // banerne i js/data/opdagelser/newton.js.
 // Fakta: docs/fakta-videnskabsfolk/newton.md og drejebogens afsnit 14. Skriv "stenen", aldrig en kanon: Newton skrev "a
 // stone" (A Treatise of the System of the World, 1728, s. 5-7). Ingen tekst siger, hvad der sker ved 9-11 km i sekundet.
 //
 // Gættet i trin 2 er udgave A (valgt af orkestratoren 22. december 2026, brugeren er spurgt). Den gamle udgave B var
 // "Hvorfor falder Månen ikke ned?" (nu bogens spørgsmål på forsiden). Skal der skiftes, er det kun GÆT_8 og trinets spørg.
+// Det samme gælder trin 4 (GÆT_URE). Den gamle udgave B var "Hvor meget svagere er tyngden ved Månen?" (nu gådens del 1).
 
 const GÆT_8 = {
   valg: [
@@ -15,6 +16,16 @@ const GÆT_8 = {
     { tekst: 'Den kommer tilbage til bjerget', svar: 'Den kom bagfra, og den havde lige så meget fart på som i begyndelsen.' },
     // Over 10,76 km/s flyver den væk
     { tekst: 'Den flyver væk og kommer aldrig igen', svar: 'Så skal den have endnu mere fart på. Med 8 km i sekundet holder tyngden den fast.' },
+  ],
+};
+
+const GÆT_URE = {
+  valg: [
+    // 4,9 m / 3.600 = 1,36 mm
+    { tekst: 'Et par millimeter', svar: 'Så lidt falder den på ét sekund, kun 1,4 millimeter. På et helt minut bliver det til meget mere.' },
+    { tekst: 'Lige så langt, 4,9 meter', svar: 'Newton fik det samme, og det var ikke et tilfælde.' },
+    // 1,023 km/s · 60 s = 61 km
+    { tekst: 'Flere kilometer', svar: 'Månen farer 61 km frem på et minut, men den falder kun 4,9 meter.' },
   ],
 };
 
@@ -72,6 +83,19 @@ export const STENEN_OG_MÅNEN = {
       så: 'Herude er stenen 27 døgn om at komme rundt, ligesom Månen. Månen er som stenen: Den falder hele tiden, men den rammer aldrig.',
       mereSpørg: 'Hvad hvis den ikke faldt?',
       mere: 'Så ville Månen fare lige ud ad den stiplede linje og blive væk. Tyngden trækker den hele tiden væk fra linjen, og derfor bliver banen rund.',
+      ord: ['tyngdekraft'],
+    },
+    {
+      id: 'ure',
+      kapitel: 'To ure',
+      spørg: 'Er det den samme kraft, der trækker i dem? En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut?',
+      gæt: GÆT_URE,
+      gør: 'Tryk Slip begge, og se de to ure.',
+      // Principia (1687), bog 3, sætning 4: Månen falder 15 1/12 fod på et minut, og en sten det samme på et sekund, så det er
+      // "den samme kraft", der hedder tyngde (docs/fakta-videnskabsfolk/newton.md)
+      så: 'Lige så langt: 4,9 meter! Månens minut passer med stenens sekund, og derfor sagde Newton, at det er den samme kraft.',
+      mereSpørg: 'Hvorfor et minut og et sekund?',
+      mere: 'Månen er 60 gange så langt fra Jordens midte som stenen, og dér er tyngden 60 · 60 gange svagere. Til gengæld falder man 60 · 60 gange så langt på et minut som på et sekund. Det går lige op.',
       ord: ['tyngdekraft'],
     },
   ],

@@ -6,6 +6,7 @@
 // N2 (22. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/newton.js, tegningen i js/bog/newton.js) og banerne
 // bag den: kast(fart), kastR, stedEfter og omgangTekst.
 // N3 (22. december 2026): turens trin 3 "Ud til Månen" (tegningen i js/bog/newton-ud.js) og cirkelbanerne bag den.
+// N3b (23. december 2026): turens trin 4 "To ure" (tegningen i js/bog/newton-ure.js) og de to fald (stenFald og måneFald).
 import { fastTal, vælgTrin } from '../levende-tal.js';
 
 // Bjergets top på vignetten, målt i jordradier fra Jordens midte: alt for højt, også på kobberstikket fra
@@ -55,7 +56,7 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
-  // Turen (N2 trin 1-2, N3 trin 3; trin 4 "To ure" kommer i sin egen PR): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
+  // Turen (N2 trin 1-2, N3 trin 3 og N3b trin 4): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
   // opslaget et lille laboratorium
   { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
 ];
@@ -70,7 +71,7 @@ export const VEJE = {
   ],
 };
 
-// Laboratoriet efter turen: kapitlerne som valg (stilguiden B7), "Kast" er standard. "To ure" kommer med trin 4. Linjen ved
+// Laboratoriet efter turen: kapitlerne som valg (stilguiden B7), "Kast" er standard. Linjen ved
 // "Kast" siger ikke, hvad der sker ved 9, 10 og 11 km/s: Det er det, man selv finder (stilguiden C3). nået, uden og tændt er
 // svarene, når man har gjort det
 export const FRI = {
@@ -81,6 +82,15 @@ export const FRI = {
       id: 'ud', tekst: 'Ud til Månen', kontakt: 'Tyngde', linje: 'Træk ringen ud og ind, og se, hvad der sker med farten.',
       nået: 'Herude er stenen lige så længe om en omgang som Månen.',
       uden: { sten: 'Uden tyngde farer stenen lige ud og bliver væk.', måne: 'Uden tyngde farer Månen lige ud og bliver væk.' },
+    },
+    {
+      // Skiltene i billedet står også her, for de er de samme i turen. De to faldstreger er i samme skala: Det er Månen
+      // (3.474 km bred) og dens vej (61 km på et minut), der er tegnet for små, ikke faldet, der er tegnet for stort
+      id: 'ure', tekst: 'To ure', knap: 'Slip begge', linje: 'Slip stenen og Månen på samme tid, og se de to ure.',
+      nået: 'Begge faldt 4,9 meter: stenen på ét sekund og Månen på ét minut.',
+      ure: { sten: { navn: 'Stenen', tid: '1 sekund', vist: 'vist langsomt' }, måne: { navn: 'Månen', tid: '1 minut', vist: 'vist hurtigt' } },
+      skilte: { uden: 'uden tyngde', ned: 'mod Jorden', sten: 'på 1 sekund', måne: 'på 1 minut', snyd: ['Månen og dens vej er', 'tegnet meget for små'] },
+      alt: 'To billeder ved siden af hinanden. Til venstre et lille tårn med en sten, der kan falde 4,9 meter, og et ur på ét sekund. Til højre Månen på vej frem ad en stiplet linje og et ur på ét minut.',
     },
   ],
   knapper: { ned: 'Langsommere', kast: 'Kast', op: 'Hurtigere' },
@@ -166,3 +176,14 @@ export function omløbDele(sek, forrige = -1) {
   const trin = vælgTrin(sek, [48 * 3600], forrige);
   return trin ? { tal: String(Math.round(sek / 86400)), enhed: 'døgn', trin } : { tal: fastTal(sek / 3600, 1), enhed: 'timer', trin };
 }
+
+// ---------- To ure (turens trin 4) ----------
+// Hvor langt noget er faldet, i meter efter t sekunder. Stenen: ½ · g · t² ved jorden. Månen er regnet ud fra banen alene
+// (så langt er cirklen væk fra den lige linje efter t sekunder: v² t² / 2r med v = 2πr / T) og ikke ud fra tyngden: At de to
+// passer, er netop Newtons test (Principia 1687, bog 3, sætning 4: 15 1/12 Paris-fod begge steder)
+export const TYNGDE = 9.81; // m/s²
+export const MÅNE_METER = 384400e3; // Månens afstand i gennemsnit
+export const MÅNE_OMLØB = 27.32 * 86400; // sekunder
+export const stenFald = (t) => TYNGDE * t * t / 2;
+export const måneFald = (t) => 2 * Math.PI ** 2 * MÅNE_METER * t * t / MÅNE_OMLØB ** 2;
+export const faldTekst = (m) => `${fastTal(m, 1)} m`;
