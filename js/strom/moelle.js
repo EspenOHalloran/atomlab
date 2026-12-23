@@ -317,6 +317,7 @@ export function lavMoelle(alt) {
     visMig() { auto = true; },
     viser: () => auto,
     blæs(til) { blæser = til; auto = false; },
+    blæser: () => blæser,
     klar: () => drejet >= HALVANDEN && set.rød && set.grøn,
     vink(til) { vink = til; },
     fart: () => fart,

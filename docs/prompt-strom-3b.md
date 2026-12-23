@@ -1,0 +1,18 @@
+# Prompt: Strøm og magneter PR 3b, Elektromagneten og udfordringerne
+
+*Skrevet 23. december 2026 af sessionen PR 3a. Kræver et go fra jer eller orkestratoren. Tag helst prøven (nr. 48, 50 og 51 i [Ikke afprøvet](ikke-afproevet.md)) først.*
+
+> Spor Strøm og magneter, PR 3b "Elektromagneten og udfordringerne". Navngiv chatten "Strøm og magneter · PR 3b: Elektromagneten". Ny gren fra `main`. Opus, xhigh.
+>
+> **Læs kun det her** (sessionen før brugte 200.000 tokens på at læse): docs/lige-nu/strom.md, docs/kode/strom.md (især "Et nyt bord"), docs/drejebog-strom.md afsnit 4, docs/fakta-strom-og-lys.md afsnit 3, docs/erfaringer/fakta-faelder/strom.md, stilguiden B8, B16 og B19. Af koden: `js/strom.js` (`vælg`, `tegnValg`, `visBord`, `forfra`, `ting`, `navneNu`, `panel`, `VINKEL`, `STEDER`), `js/strom/faelles.js` (`lavKreds`, `lavRejsning`) og `js/data/strom.js` fra "Dynamoen i laboratoriet". Resten med `grep`. Mønsteret for udfordringer er `UDFORDRINGER`, `startUdf` og `slutUdf` i Lys (`js/lys.js`, `js/data/lys.js`), men gør det mindre: tre linjer i en fold.
+>
+> **Byg:**
+> 1. **Bordet "Elektromagneten"** (`js/strom/elektromagnet.js`): en spole om et søm af jern, forbundet til batteriet gennem en afbryder. Skyderen "Strøm" og et valg af antal ringe (fx 10, 20 og 40). Clips ligger på bordet, springer op og hænger i kæder under sømmet, og de falder af, når der slukkes. Flere ringe eller mere strøm løfter flere. Fysikken i `js/data/strom.js`: antallet følger strøm gange ringe (ampere-vindinger), med en øvre grænse, når jernet er mættet. Knapperækken "På bordet" får tre knapper (tjek 844×390 og 390×844, "Elektromagneten" er langt), og der må højst være fem valg i panelet.
+> 2. **Tallene:** strømmen og antal clips. **Kortene** (højst fire): "Hvordan ved vi det?" (William Sturgeon 1824), "Hvad gør sømmet?" (de små magnetiske områder i jern retter sig ind) og "Hvorfor falder clipsene af?" (blødt jern mister næsten al magnetismen, stål beholder noget af den). Slå op, før teksten skrives. "Vil du vide mere?": skrotkraner, døre og MR-skannere. "Ærligt talt": elektronerne, clipsene og styrken.
+> 3. **Udfordringer** i en fold i venstre panel (stilguiden B16, "✓" midt i scenen og én fyldt vej videre): "Løft ti clips". "Få nålen til at stå stille med strømmen tændt" (ledningen på tværs: `udslag({ strøm, drejet: 90 })` er klar i `js/data/strom.js`, men `bord.js` kan ikke dreje ledningen endnu, og over ca. 1,7 A vender nålen helt om, så svaret kræver under 1,7 A). "Hold lampen tændt i ti sekunder" (magneten eller møllen; en rystet magnet lyser jævnt og tæller med).
+> 4. **Ordet** elektromagnet i Ordbogen (`js/data/ordbog.js` og `ordbogliste.js`). `/faktatjek` på alle nye tekster.
+> 5. **Tests:** 5-8 nye tjek i `tests/strom.mjs` (clips mod strøm og ringe, clips falder af ved sluk, bordskift med clips i luften, de tre udfordringer, navnene på telefonen). Nye filer i `js/strom/` skal ind i listen i `tests/koer-alle.mjs`.
+>
+> **Pas på:** Kun det bord, der er fremme, må røre lampens lys (`alt.userData.lampeLys`). Spolens blink-sikring (`RO` i `spole.js`) og `MØLLE.mest` må ikke slækkes. `stop()` stiller altid tilbage til Nålen. Udfordringerne skal ryddes af `vælg`, `forfra`, `trinStart` og `stop`. Mange clips: ét `InstancedMesh`. Wikipedia svarer "for mange kald", hvis siderne hentes hurtigt efter hinanden: hent få, med pauser, og ikke gennem API'et.
+>
+> **Til sidst:** docs/kode/strom.md, sporets fil, prøvelisten (næste ledige nummer), plan-strom.md, og prompten til PR 4 (links begge veje, drejebogens afsnit 7, alle størrelser og ydelsen). `/faerdig`, PR og merge.

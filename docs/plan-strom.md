@@ -11,7 +11,8 @@
 |---|---|
 | **1. Ørsteds bord** (lavet 23. december 2026, status prøve) | Bordet, turens trin 1-3 og et lille laboratorium |
 | **2. Spolen og vindmøllen** (lavet 23. december 2026, status prøve) | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
-| **3. Resten af laboratoriet** ([prompten](prompt-strom-3.md)) | Elektromagneten, Dynamoen og udfordringerne |
+| **3a. Dynamoen** (lavet 23. december 2026, status prøve) | Bordene "Nålen" og "Dynamoen" (spolen og vindmøllen), kortene og ordene |
+| **3b. Elektromagneten og udfordringerne** ([prompten](prompt-strom-3b.md)) | Det tredje bord, clips og de tre udfordringer |
 | **4. Links og eftersyn** | Links begge veje (drejebogens afsnit 7), alle størrelser og ydelsen |
 
 ## Valgt af orkestratoren 2026-12-23, kan ændres af jer
@@ -39,5 +40,13 @@
 18. **Vindmøllen:** Vinden tager over efter halvanden omgang. Den blæser den vej, man selv drejede (vingerne vender sig, det gør rigtige vinger også). Farten er højst 1,4 omgange i sekundet, så lampen blinker højst tre gange i sekundet (W3C's grænse for blink, der kan give anfald ved epilepsi). Et kort tryk puffer til vingerne og står ingen steder.
 19. **Spolen og møllen kommer først i laboratoriet i PR 3** (valgt af orkestratoren 23. december 2026). Indtil da prøves de igen ved at vælge trinnet i turen. Det bryder stilguiden B7 så længe.
 20. **Jordens flydende jern** er flyttet fra opsamlingen til "Vil du vide mere?", så opsamlingen handler om strøm og magneter begge veje.
+
+## Valgt i PR 3a (valgt af sessionen, kan ændres af jer)
+21. **PR 3 er delt** i 3a (Dynamoen) og 3b (Elektromagneten og udfordringerne), som prompten foreslog.
+22. **"Strømmen er tændt" og "Vend batteriet" er væk fra panelet** (drejebogens afsnit 4: batteriet vendes i scenen). Man trykker på afbryderen og batteriet, og en gul ring viser afbryderen første gang.
+23. **Turen slutter ved vindmøllen,** og laboratoriet åbner med den, mens vinden stadig blæser (stilguiden B7).
+24. **Spændingen er den over lampen** (2 V, når den lyser, højst 3,4 V), regnet som om spolen har titusindvis af ringe. Det står i "Ærligt talt". Tallet er det højeste i det sidste træk, så det står stille og kan sammenlignes.
+25. **Faraday står i kortet "Hvordan ved vi det?"** ved Dynamoen og ikke i "Vil du vide mere?", fordi Retningen (punkt 7) beder om det kort. "Hvor hurtigt løber elektronerne?" står ved Nålen.
+26. **Rystes magneten hurtigt, lyser lampen jævnt** i stedet for at blinke mere end tre gange i sekundet (også i turens trin 4).
 
 **Wow-runden (trin 5):** Første udkast var overstrålet, og vinden var brede bånd. Rettet: mørkere hvidt, større magnet og spoler, rund hat med lys snitkant, tynde vindstriber og elektroner, der svinger frem og tilbage i takt med lampen.

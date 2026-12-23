@@ -27,6 +27,10 @@ const SCENER = {
   lab: { gør: (l) => l.tænd(true), s: 5 },
   felt: { gør: (l) => { l.tænd(true); l.visFelt(true); }, s: 5 },
   tæt: { gør: (l) => { l.tænd(true); l.ampere(5); l.højde(1); }, s: 5 },
+  labspole: { gør: (l) => l.vælg('spole'), s: 3 },
+  labtraek: { gør: (l) => { l.vælg('spole'); l.visFelt(true); l.spol(3); l.hold(5.2); l.spol(0.5); for (let x = 5.2; x > 2.4; x -= 1.1) { l.hold(x); l.spol(0.05); } }, s: 0.05, vent: -1 },
+  labmoelle: { gør: (l) => l.vælg('moelle'), s: 3 },
+  labvind: { gør: (l) => { l.vælg('moelle'); l.spol(3); l.blæs(true); }, s: 6 },
 };
 const [størrelse = 'pc', ...navne] = process.argv.slice(2);
 const [w, h, touch] = STØRRELSER[størrelse];

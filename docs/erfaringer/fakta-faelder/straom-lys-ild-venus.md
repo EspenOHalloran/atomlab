@@ -1,5 +1,7 @@
 # Fælder i fakta: Strøm, Lys, Ild og Venus
 
+*Fælderne fra bygningen af Strøm og magneter står i [strom.md](strom.md).*
+
 *Strøm og Lys, drejebøgerne (Fable E11, 14. november 2026). Kilderne står i [E11-strom-lys-drejebog.md](../../fable/E11-strom-lys-drejebog.md) afsnit 5.*
 - "Helium blev fundet som en mørk linje i sollyset." Det var en *lys* gul linje i lyset fra Solens kant (protuberanserne) under den totale formørkelse 18. august 1868, og den blev først taget for natrium. Linjen ligger ved 587,56 nm (NIST), ikke 587,49 som Wikipedia skriver.
 - "Helium blev først fundet på Jorden i 1895." Palmieri meldte linjen fra Vesuv i 1881. Ramsay fik gassen ud af et mineral i 1895. Skriv "27 år, før nogen fik fat i det på Jorden". At Frankland var med til at vælge navnet, er tvivlsomt.
@@ -75,6 +77,3 @@
 - "Linsedækslet lå under Venera 13's målearm." Det var Venera 14 (fra hukommelsen, slås op før brug).
 - "Lithium vil meget gerne af med sin elektron, derfor giver batteriet høj spænding" (udkastet til opsamlingen i Batteriets tur, 3. december 2026). For et frit atom koster det energi (ca. 5,4 eV, samme fælde som natrium og chlor i [generelt.md](generelt.md)). Spændingen kommer af, at lithium sidder meget bedre i metaloxidet end i grafitten. Skriv cellespændingen (ca. 3,7 V mod 1,2-2 V) i stedet.
 - "Den hvide røg fra et slukket lys er fordampet stearin." Damp er usynlig. Det hvide er små dråber, dampen er blevet til, da den blev kold. De bliver til damp igen i en flamme, og dampen brænder (Færre gæt PR 3, 22. december 2026).
-- "Elektronerne kravler nogle centimeter i timen" (Strøm og magneter, 23. december 2026). Farten afhænger af strømmen og ledningens tykkelse: 8 cm i timen gælder 1 A i 2 mm, og ved 5 A i samme ledning er det ca. 41 cm. Skriv "langsommere end en snegl".
-- "Prøv selv med et AA-batteri og en ledning, det er ufarligt." En kortsluttet celle og ledningen bliver varme nok til at brænde fingrene. Skriv altid: sammen med en voksen, aldrig et genopladeligt eller et med litium, og slip efter et par sekunder.
-- "Al strøm laves med magneter og spoler." Solceller gør det uden (ca. 9 % af verdens strøm i 2025). Skriv "det meste". Og "vindmøller har en fast magnet indeni" gælder kun nogle: Over halvdelen har spoler med strøm i (Strøm og magneter PR 2, 23. december 2026).
