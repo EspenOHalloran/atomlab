@@ -135,8 +135,10 @@ export function lavGalakser(pladser, { størrelse = 0.6, hvid = false, spor = fa
   return {
     g,
     antal: n,
-    // a: afstanden i forhold til i dag, lys 0-1, hvid 0-1 (ikke målt), sporLængde i samme mål som a
-    sæt(a, lys = 1, tilHvid = 0, sporLængde = 0) {
+    // a: afstanden i forhold til i dag, lys 0-1, hvid 0-1 (ikke målt), sporLængde i samme mål som a, str: en anden størrelse
+    // (kun før Big Bang, hvor de helt unge galakser var mindre)
+    sæt(a, lys = 1, tilHvid = 0, sporLængde = 0, str = størrelse) {
+      uniforms.uStr.value = str;
       uniforms.uA.value = a;
       uniforms.uLys.value = lys;
       uniforms.uHvid.value = tilHvid;
