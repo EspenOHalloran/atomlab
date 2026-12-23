@@ -26,9 +26,10 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 // flisens kroge der lægges på (Titans flise er sand og småsten, så kun lidt på stenene, de er lysere end sandet).
 // Europa: nogle blokke lidt grå og brunlige som isen i Galileos billede i naturlige farver, andre friske og blålige.
 // Enceladus: sne og is, kun lidt forskel. Titan: kun lysstyrken (stenens farve er jordens, BLOK_LYS_TITAN).
+// halv: blødere og lysere skygge langt fra blokken. straale: hvordan skyggen følges ned til jorden (STRAALE_GLSL).
 export const BLOKKE = {
-  europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true },
-  enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8 },
+  europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
+  enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8, straale: 'glat' },
   titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35 },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
@@ -221,7 +222,8 @@ function lavForm(r, type, detaljer) {
 const jordStraaleGlsl = (R) => /* glsl */ `
   uniform vec2 uSted;
   uniform float uH0;
-  float jordRel(vec2 q) { return hoejde(uSted + vec2(q.x, -q.y), 0.05) - uH0 - dot(q, q) / ${(2 * R).toFixed(1)}; }
+  float jordGlat(vec2 q, float s) { return hoejde(uSted + vec2(q.x, -q.y), max(s, 0.05)) - uH0 - dot(q, q) / ${(2 * R).toFixed(1)}; } // (s: hvor glat, m)
+  float jordRel(vec2 q) { return jordGlat(q, 0.05); }
   // p: punktet (rel, m), plan og fod: jorden under blokken, L: mod Solen. Giver afstanden langs strålen ned til jorden.
   float jordStraale(vec3 p, vec3 plan, vec2 fod, vec3 L) {
     float ned = max(L.y - dot(plan.yz, L.xz), 0.02);
@@ -235,7 +237,26 @@ const STEN_BOKS = 30; // m: halv bredde (2,9 cm pr. pixel)
 const STEN_VERTEX = /* glsl */ `
   uniform mat4 uLysMat;
   void main() { gl_Position = uLysMat * instanceMatrix * vec4(position, 1.0); }`;
-const skyggeVertex = (R, halv = false) => /* glsl */ `
+// Hvordan et hjørne (b) følges langs strålen fra Solen ned til jorden (straale i BLOKKE), t: afstanden langs strålen (m).
+const STRAALE_GLSL = {
+  // Titan (Solen lige oppefra): ned til jorden lige under hjørnet
+  jord: 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);',
+  // Europa: afstanden er højden over jorden lige under hjørnet, delt med lysets fald mod jordens hældning ved stenen.
+  // Strålen følges ikke ned til den ujævne jord: Så sprang et hjørne fra en bakketop til dalen bagved, når Solen flyttede
+  // sig lidt, og hele stykker af skyggen kom og gik med ▶. Højden afhænger ikke af Solen, så den kan ikke springe (men
+  // længden er mindre præcis på ujævn jord). Det, der ligger begravet, får en negativ afstand og klippes væk ved jorden
+  // (med 0 kom der en falsk, sort kant bag sten på en skråning). Skyggen bliver højst 5 gange stenens højde, og i lav sol
+  // højst som på flad jord: På en skråning væk fra Solen landede den ellers langt forbi dalen, hvor der ingen skygge er.
+  lige: 'float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.2));',
+  // Enceladus (Isblokkenes skygger, 23. december 2026): begynder som Europas og går så tre skridt langs strålen ned til en
+  // jord, der er glattet mere, jo længere væk den rammer (0,3 m pr. m), og højst 1 / 0,12 = ca. 8 m pr. m højde pr. skridt.
+  // Skyggerne er skarpe her, så længden skal passe: Med Europas var de for korte og skåret lige af på skråningen (kl. 17
+  // manglede 6.232 pixel mod 480 nu), og ned til den ujævne jord sprang de (10.146 pixel vendte mod 575 nu).
+  glat: `float ned = max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.12));
+    float t = (b.y - jordRel(b.xz)) / ned;
+    if (t > 0.0) for (int i = 0; i < 3; i++) t = max(t + (b.y - t * uL.y - jordGlat(b.xz - t * uL.xz, 0.3 * t)) / ned, 0.0);`,
+};
+const skyggeVertex = (R, straale = 'jord') => /* glsl */ `
   ${LAG_GLSL}
   ${jordStraaleGlsl(R)}
   uniform vec4 uFelt;   // feltets midte (øst, syd i m) og 1 / den halve bredde
@@ -245,13 +266,7 @@ const skyggeVertex = (R, halv = false) => /* glsl */ `
   varying float vT;     // (Europa: afstanden langs strålen, til den blødere skygge længere væk, HALV_GLSL)
   void main() {
     vec4 b = instanceMatrix * vec4(position, 1.0);
-    ${halv ? `// Europa: afstanden er højden over jorden lige under hjørnet, delt med lysets fald mod jordens hældning ved stenen.
-    // Strålen følges ikke ned til den ujævne jord: Så sprang et hjørne fra en bakketop til dalen bagved, når Solen flyttede
-    // sig lidt, og hele stykker af skyggen kom og gik med ▶. Højden afhænger ikke af Solen, så den kan ikke springe (men
-    // længden er mindre præcis på ujævn jord). Det, der ligger begravet, får en negativ afstand og klippes væk ved jorden
-    // (med 0 kom der en falsk, sort kant bag sten på en skråning). Skyggen bliver højst 5 gange stenens højde, og i lav sol
-    // højst som på flad jord: På en skråning væk fra Solen landede den ellers langt forbi dalen, hvor der ingen skygge er.
-    float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.2));` : 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);'}
+    ${STRAALE_GLSL[straale]}
     vT = t;
     gl_Position = vec4((b.xz - t * uL.xz - uFelt.xy) * uFelt.z, 1.0 - 2.0 * min(t / uT, 1.0), 1.0);
   }`;
@@ -484,7 +499,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   // (landskabets højder og stedet, delt med landskabet: strålen følges ned til jorden)
   for (const n of ['uSted', 'uH0', 'pxH', ...[0, 1, 2, 3].flatMap((k) => [`tH${k}`, `bH${k}`, `rH${k}`])]) su[n] = u[n];
   // (kun dybden bruges: ingen farve skrives, for kortet regnes ofte, mens dagen går)
-  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: skyggeVertex(R, B.halv), fragmentShader: B.halv ? HALV_FRAGMENT : SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: Boolean(B.halv) });
+  const skyggeMat = new THREE.ShaderMaterial({ uniforms: su, vertexShader: skyggeVertex(R, B.straale), fragmentShader: B.halv ? HALV_FRAGMENT : SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: Boolean(B.halv) });
   const skyggeScene = new THREE.Scene();
   const skyggeKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
@@ -806,9 +821,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     renderer.setRenderTarget(mål);
     renderer.clear(Boolean(B.halv), true, false);
     // (autoClear tømmer hele kortet, ikke kun feltets halvdel: Det nære felt slettede det store, så sten over ca. 10 m væk
-    // kastede ingen skygge. Rettet for Europa 21. december 2026. Enceladus og Titan er som før, se åbne punkter)
+    // kastede ingen skygge. Rettet for Europa 21. december 2026 og for Enceladus og Titan 23. december 2026)
     const autoClear = renderer.autoClear;
-    if (B.halv) renderer.autoClear = false;
+    renderer.autoClear = false;
     FELTER.forEach(([b, x0], i) => {
       // Midten: kameraet, rundet til hele pixel i feltet (så pixlerne står samme sted på jorden, når man går)
       const px = (2 * b) / STR;
@@ -856,14 +871,30 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
     test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
-    // Kun til tests (Europa): hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt)
+    // Kun til tests: hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt). Dybden
+    // kan ikke læses direkte, så kortet tegnes af i et billede: sort, hvor der er tegnet noget (dybden er under 1).
     skyggeFelter() {
-      if (!B.halv || !lagt) return null;
-      const px = new Uint8Array(2 * STR * STR); // (afstanden og 1 i skygge)
-      return FELTER.map(([, x0]) => {
-        renderer.readRenderTargetPixels(mål, x0, 0, STR, STR, px);
-        return px.reduce((n, v, i) => n + (i % 2 && v > 0 ? 1 : 0), 0);
+      if (!lagt) return null;
+      const billede = new THREE.WebGLRenderTarget(2 * STR, STR, { depthBuffer: false });
+      const afMat = new THREE.ShaderMaterial({
+        uniforms: { tBlokke: uniforms.tBlokke }, depthTest: false, depthWrite: false,
+        vertexShader: 'varying vec2 vUv2; void main() { vUv2 = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: 'uniform sampler2DShadow tBlokke; varying vec2 vUv2; void main() { gl_FragColor = vec4(vec3(texture(tBlokke, vec3(vUv2, 0.9998))), 1.0); }',
       });
+      const flade = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), afMat);
+      flade.frustumCulled = false;
+      const før = renderer.getRenderTarget(), px = new Uint8Array(4 * STR * STR);
+      renderer.setRenderTarget(billede);
+      renderer.render(new THREE.Scene().add(flade), skyggeKamera);
+      const ud = FELTER.map(([, x0]) => {
+        renderer.readRenderTargetPixels(billede, x0, 0, STR, STR, px);
+        let n = 0;
+        for (let i = 0; i < px.length; i += 4) if (px[i] < 128) n++;
+        return n;
+      });
+      renderer.setRenderTarget(før);
+      flade.geometry.dispose(); afMat.dispose(); billede.dispose();
+      return ud;
     },
     frigiv() { lagt = 0; lodSidst.set(1e9, 0, 0); uniforms.uBlokke.value = 0; pletter.count = 0; for (const { mesh, skygge, sten } of net) mesh.count = skygge.count = sten.count = 0; for (const sk of skyggeNet) sk.count = 0; },
     stop() {
