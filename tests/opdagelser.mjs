@@ -1342,6 +1342,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.waitForTimeout(450);
   const g0 = await G();
   const træk = async (nr, x, y) => {
+    await vent(page, () => [...document.querySelectorAll('#opdBog .ng-brik')].every((e) => !e.getAnimations().length)); // brikken er gledet hjem
     const b = await page.locator('#opdBog .ng-brik').nth(nr).boundingBox(), k = await page.locator('#opdBog .ng-kort').boundingBox();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
     await page.mouse.down();
