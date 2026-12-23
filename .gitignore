@@ -7,3 +7,6 @@ billeder/biblioteket/kilder/
 
 # Originalerne til formkortene (billeder/solsystem/lav_saturn_former.py). De ligger på grenen kilder-saturn-s3b.
 billeder/solsystem/kilder/
+
+# Mellembilleder fra Ørsteds bord i Blender (billeder/strom/lav_bord.py tegn laver dem igen)
+billeder/strom/*.png

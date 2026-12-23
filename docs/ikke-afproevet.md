@@ -349,3 +349,8 @@
   - *Gør:* Vælg Mars, flyv til Gale, og drej langsomt om bjerget i midten. Tryk så på "Stå på Mars", og se mod bjerget. Vælg bagefter "Stå på månerne", land på Europa, og tryk på "Puslespillet" (uden at starte turen), også med telefonen på højkant.
   - *Se efter:* Er bjergets sider uden lodrette striber, og ligner det stadig et bjerg med skarpe kløfter? Kan hele teksten under puslespillet læses, og kan de gule flager stadig flyttes let, selv om billedet er lidt mindre på telefonen?
   - *Godt nok:* Ja til det hele. Er billedet for lille på telefonen, så sig det.
+- **62. Ørsteds bord fra Blender (Tab A11 og pc, ca. 5 min):** *En prøve. Kun jer, der har adressen, ser det. Svaret afgør, om det bliver det rigtige bord.*
+  - *Hvor:* I dag: https://espenohalloran.github.io/atomlab/?maal#strom. Det nye: https://espenohalloran.github.io/atomlab/?maal&bord=blender#strom. Billedet af de to: `docs/blender-proeve/sammenligning.jpg`.
+  - *Gør i begge:* Luk turen, tænd for strømmen, zoom ind på kompasset og batteriet, og vend batteriet. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér".
+  - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
+  - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
