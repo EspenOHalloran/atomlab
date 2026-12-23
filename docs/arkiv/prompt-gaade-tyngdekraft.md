@@ -1,6 +1,6 @@
 # Prompt: Gåden "Hvordan virker tyngdekraften i det allermindste?", byg kortet og scenen
 
-> **VENTER PÅ BRUGERENS GO. Start ikke denne session, før brugeren har sagt ja til at bygge** (spørgsmål 1 i [drejebogen](drejebog-gaade-tyngdekraft.md)). Go'et fra 23. december 2026 gælder kun fakta og drejebog.
+> **VENTER PÅ BRUGERENS GO. Start ikke denne session, før brugeren har sagt ja til at bygge** (spørgsmål 1 i [drejebogen](../drejebog-gaade-tyngdekraft.md)). Go'et fra 23. december 2026 gælder kun fakta og drejebog.
 
 *Skrevet 23. december 2026. Model: Opus. Effort: xhigh til trin 1 (magneten skal føles rigtig), ellers høj. Faktagrundlaget og drejebogen med alle tekster ligger på `main`.*
 
