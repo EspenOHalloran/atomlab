@@ -27,6 +27,12 @@
 - **Mål connectors (jeres ønske 21. december):** En ny session starter på ca. 97.000 tokens med rejse-, vejr-, Gmail- og Microsoft-connectors slået til. Når I har slået dem fra, så sammenlign med den næste nye session, og skriv tallet i [netsider-og-arbejdsgang.md](erfaringer/netsider-og-arbejdsgang.md).
 - **Næste forslag (kræver jeres go):** Jorden tæt på Mars.
 
+## Spørgsmål, der skal stilles (ét ad gangen, med anbefaling)
+1. **Asteroidebæltet A4, "Turen og eftersynet":** stillet 23. december ca. kl. 22.35, venter på svar. Anbefaling: ja, prompten er klar, og sporet bliver færdigt.
+2. **Bogen om Curie:** Skal fakta og drejebog laves, når Bohrs bog er hel? Anbefaling: ja til drejebogen, men byg først, når jeres søn har prøvet en af de nye bøger. Lehmann bagefter.
+3. **Jorden tæt på Mars:** Anbefaling: vent, til Årstiderne og Asteroidebæltet er færdige.
+4. **Årstiderne, del B:** når reviewet er færdigt.
+
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
 - **Jeres målinger** (trinene i Ikke afprøvet): skyggerne (#699), stenene tæt på (#701: runde eller for bløde?) og fyldlyset (#702) på RTX og Iris Xe, og Tab A11.

@@ -11,6 +11,7 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 
 ## Brugerens ord 23. december (gælder, og skal med i prompten til den næste)
 - **Natten:** "Jeg regner med at du kører hele natten og træffer eventuelle blokerende beslutninger. Giv også denne besked til efterfølgende orkestratorer." Grænserne står i [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2. Saml valgene i status under "Valg truffet i nat", og giv brugeren en kort liste om morgenen.
+- **Spørgsmål:** "De afventende beslutninger stiller du mig som spørgsmål et ad gangen og med din anbefaling." Listen står i status under "Spørgsmål, der skal stilles".
 - **Ny 3D:** "Fra nu af skal al nu 3d vurderes om det med fordel kunne laves i blender. Du vurderer." ([listen](erfaringer/blender.md)).
 - **"Der skal bygges indtil ugegrænsen nås".** Hold tre sessioner i gang. Ugegrænsen nulstilles 24. december kl. 22.00.
 - **Kvantebænken:** "Ja", alle skal have den fra Blender.
