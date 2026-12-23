@@ -342,6 +342,7 @@ export function spring() {
 }
 
 const flyver = () => tur.length > 0;
+const påVejInd = () => tur.some((t) => t.ind); // også når flyvningen ind først kommer efter flyvningen ud
 
 // ---------- Hvert billede ----------
 function opdater(dt, tid) {
@@ -492,6 +493,8 @@ function påTast(h) {
   if (!aktiv) return;
   if (document.querySelector('.overlag:not(.skjult)') || h.target.closest?.('input, textarea, select')) return;
   if (flyver()) {
+    // Enter eller mellemrum på knappen "Flyv ind" på vej ud af et kort er et tryk på knappen og springer ikke over
+    if (['Enter', ' '].includes(h.key) && !påVejInd() && h.target.closest?.('#gaaderInd')) return;
     if (['ArrowLeft', 'ArrowRight', 'Escape', ' ', 'Enter'].includes(h.key)) {
       h.preventDefault();
       spring();
@@ -564,15 +567,16 @@ export function vis(gåder, id, færdige, { fokus, vælg, første: kunFørste = 
 // Ind i lyset: kameraet flyver ind, billedet tones mørkt, og så kaldes kald (kortet vises)
 function indTur(kald, fra) {
   return [
-    { zoom: 2, varighed: ROLIG ? 0 : TID_IND * (fra >= 1 ? 0.7 : 1) },
-    { toning: 1, varighed: TID_TONING, kald },
+    { ind: true, zoom: 2, varighed: ROLIG ? 0 : TID_IND * (fra >= 1 ? 0.7 : 1) },
+    { ind: true, toning: 1, varighed: TID_TONING, kald },
   ];
 }
 
 // Flyv ind i gåden i fokus. kald kaldes, når billedet er mørkt (et tryk springer flyvningen over).
+// Er kameraet stadig på vej ud af et kort, bliver trykket husket, og det flyver ind lige bagefter.
 export function flyvInd(kald) {
-  if (!aktiv || flyver()) return false;
-  tur.push(...indTur(kald, zoom));
+  if (!aktiv || påVejInd()) return false;
+  tur.push(...indTur(kald, flyver() ? 0 : zoom)); // (flyvningen ud slutter på skinnen, zoom 0)
   return true;
 }
 

@@ -832,7 +832,8 @@ function spalt() {
   effekter.skyd(new THREE.Vector3(), new THREE.Vector3(0.2, 1, -0.3), 'gamma', 40);
   effekter.glimt(new THREE.Vector3(), 16, new THREE.Color(3.5, 3, 2), 0.9, LAMPE_FREM);
   effekter.bølge(new THREE.Vector3(), 30, new THREE.Color(2.6, 2.2, 1.5), 1.2);
-  effekter.tekst(new THREE.Vector3(0, 3.5, 0), '+ ca. 200 MeV', '#ffd43b', 2.2, 2.5);
+  // Teksten står under kernen og stiger op mod midten. Over kernen gik den hen over skiltene på stumperne (y = 5,5) i ca. 1 s
+  effekter.tekst(new THREE.Vector3(0, -6.5, 0), '+ ca. 200 MeV', '#ffd43b', 2.2, 2.5);
   kameraSving(0.35, 1.4);
   lyd.spaltning();
   const [za, na] = par.a;

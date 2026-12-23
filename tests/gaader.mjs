@@ -343,6 +343,23 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const tændt = await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n && !atomlabTest.gaader.skinne().flyver(), påSkinnen().length);
   tjek('G4b: Esc går fra kortet til skinnen, kameraet trækker sig ud, og lysene tændes ("Der er flere.")',
     !ud.kort && ud.flyver && ud.tændte === 1 && ud.linje === 'Der er flere.' && tændt && await T(() => localStorage.getItem('atomlabGaaderSkinne') === '1'), JSON.stringify(ud));
+  // Et tryk på "Flyv ind" (og Enter på knappen), mens kameraet flyver ud af et kort, går ikke tabt (23. december 2026)
+  await T(() => atomlabTest.gaader.vis('antistof'));
+  const husker = [];
+  for (const måde of ['tryk', 'Enter']) {
+    await vent(page, () => atomlabTest.gaader.vist()?.id === 'antistof');
+    await page.keyboard.press('Escape');
+    husker.push(await page.evaluate((måde) => {
+      const flyver = atomlabTest.gaader.skinne().flyver(), knap = document.getElementById('gaaderInd');
+      if (måde === 'tryk') knap.click();
+      else if (knap.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))) knap.click(); // (som browseren: intet klik efter preventDefault)
+      return flyver && !atomlabTest.gaader.vist();
+    }, måde));
+    husker.push(await vent(page, () => atomlabTest.gaader.vist()?.id === 'antistof'));
+  }
+  tjek('"Flyv ind" på vej ud af et kort bliver husket (tryk og Enter), og kameraet flyver ind bagefter', husker.length === 4 && husker.every(Boolean), JSON.stringify(husker));
+  await page.keyboard.press('Escape');
+  await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n && !atomlabTest.gaader.skinne().flyver(), påSkinnen().length);
   // Piletasten og knappen "større ›" flytter fokus op ad stien
   await page.keyboard.press('ArrowRight');
   await page.click('[data-skinne="1"]');
