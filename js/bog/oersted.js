@@ -15,7 +15,7 @@
 //   naale   En nål af magnet, messing eller glas, som man selv kan dreje. Kun magneten drejer tilbage
 //
 // Nålen svinger med fysikken fra Strøm og magneter (js/data/strom.js). Lyset er dæmpet i trin 2, så gløden kan ses på papiret.
-// Der må ikke tegnes ringe om tråden: Ørsted så dem ikke, og de er gådens svar (Ø4).
+// Der må ikke tegnes ringe om tråden her: Ørsted så dem ikke, og de er gådens svar (Ø4, js/bog/oersted-gaade.js).
 //
 // Det, tegningen snyder med: De tyve kasser virker én for én (i virkeligheden skal alle være fyldt, før der løber strøm), og et
 // rigtigt batteri fra 1820 blev hurtigt svagere. I trin 3 og 4 står batteriet uden for billedet.
@@ -26,30 +26,19 @@ import { lavKontakt } from '../kontakt.js';
 import { lyd } from '../lyd.js';
 import { feltVedNål, udslag, svingNål } from '../data/strom.js';
 import { KASSER, TING, LAB_TING, PLADSER, NÅLE, JERN_URO, jernFelt, trådCm, strømMed, SVAG_STRØM, gradVest, trådTemperatur, VARMEST, SYNLIG } from '../data/opdagelser/oersted.js';
+import { BLÆK, PAPIR, NAT, LYSBLÆK, RØD, BLÅ, BLÅ_KANT, klem, glat, bland, rgb, varmeFarve } from './oersted-streger.js';
+// Gåden "Fire svar" (Ø4) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
+export { lavGåde } from './oersted-gaade.js';
 
-const BLÆK = [27, 22, 18], PAPIR = [239, 228, 207], NAT = [24, 18, 14], LYSBLÆK = [226, 212, 184];
-const RØD = '#c2281e', BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
 const FANG = 42; // px fra den løse ende, hvor fingeren får fat
 const PÅ = 34, AF = 50; // px fra plus: her falder enden på plads, og her slipper den igen
 const KANT = 1.12; // kompassets radier fra midten: her kan tråden komme ned forbi kanten (eller op igen)
 const FYLD_TID = 2; // sekunder, "Næste ›" er om at fylde resten
-// Trådens farve efter temperaturen i kelvin (mørkerød, orange, gul og hvidgul)
-const VARME = [[SYNLIG, [70, 6, 2]], [980, [176, 26, 8]], [1250, [246, 92, 14]], [1550, [255, 176, 60]], [VARMEST, [255, 240, 196]]];
 
-const klem = (x, a, b) => Math.max(a, Math.min(b, x));
-const glat = (a, b, x) => { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const bland = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
-const rgb = (c, a = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 const RAD = Math.PI / 180;
 const omgang = (v) => Math.atan2(Math.sin(v), Math.cos(v)); // samme retning mellem -180° og 180°
 const SKÆVT = 50 * RAD; // sådan ligger en ny nål, når den kommer på kompasset
 
-function varmeFarve(T) {
-  let i = 1;
-  while (i < VARME.length - 1 && T > VARME[i][0]) i++;
-  const [a, fa] = VARME[i - 1], [b, fb] = VARME[i];
-  return bland(fa, fb, klem((T - a) / (b - a), 0, 1));
-}
 // Punktet stykket t (0-1) af vejen langs en brudt linje
 function langs(vej, t) {
   const l = vej.slice(1).map((p, i) => Math.hypot(p[0] - vej[i][0], p[1] - vej[i][1]));
