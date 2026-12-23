@@ -125,8 +125,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const kreds = s.trin === 'kreds';
     if (!kreds && H > W * 1.02) return geoHøj();
     const pub = kreds ? klem(H * 0.21, 40, 120) : 0; // tilhørerne nederst i trin 1
-    const bb = kreds ? klem(W * 0.17, 62, 120) : klem(W * 0.3, 112, 230);
-    const luft = klem(W * 0.1, 34, 100), ord = 38, h = H - pub;
+    const lille = !kreds && W < 380; // den lille telefon: smallere batteri og margen, så kompasset får pladsen
+    const bb = kreds ? klem(W * 0.17, 62, 120) : klem(W * 0.3, lille ? 104 : 112, 230);
+    const luft = klem(W * 0.1, lille ? 26 : 34, 100), ord = lille ? 34 : 38, h = H - pub;
     const R = Math.max(30, Math.min((W - bb - luft - 2 * ord - 12) / 2, (h - 58) / 2, 200));
     const bred = 2 * (R + ord) + luft + bb, x0 = Math.max(4, (W - bred) / 2);
     const cx = x0 + ord + R, cy = h / 2 + (kreds ? 4 : 0);
@@ -382,7 +383,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       g.setLineDash([3, 3]);
       g.stroke();
       g.setLineDash([]);
-      if (mål >= 12) tekst(`${mål}°`, cx - Math.sin((mål + 24) * RAD) * R * 0.62, cy - Math.cos((mål + 24) * RAD) * R * 0.62, { str: Math.round(klem(R * 0.14, 15, 22)), fed: true });
+      const fri = mål + klem(24 + (80 - R) * 0.6, 24, 44); // i et lille kompas længere fra nålen, så tallet ikke dækker den røde ende
+      if (mål >= 12) tekst(`${mål}°`, cx - Math.sin(fri * RAD) * R * 0.62, cy - Math.cos(fri * RAD) * R * 0.62, { str: Math.round(klem(R * 0.14, 15, 22)), fed: true });
     }
     // Trin 1: små streger på hver side af spidsen, mens nålen ryster
     const t = ur - s.lukketVed;
