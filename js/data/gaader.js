@@ -857,7 +857,7 @@ export const GÅDER = [
     størrelse: 26, // hele universet, sidst på skinnen
     spørgsmål: 'Hvad var der før Big Bang?',
     linje: 'Spol Universet baglæns, og se, hvor det stopper',
-    om: 'Da Universet var ungt, var alt tæt sammen og ufatteligt varmt. Den begyndelse kalder vi Big Bang, og det er ca. 13,8 milliarder år siden. Men hvad var der før?',
+    om: 'Da Universet var ungt, var alt tæt sammen og ufatteligt varmt. Det kalder vi Big Bang, og det er ca. 13,8 milliarder år siden. Hvad var der før?',
     dato: 'Sådan stod det i december 2026',
     ord: ['baggrundsstraaling'],
     trin: [
