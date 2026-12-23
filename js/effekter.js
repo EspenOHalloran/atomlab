@@ -167,23 +167,26 @@ export class Effekter {
     } });
   }
 
-  // Tekst, der svæver op og forsvinder (fx "+5,49 MeV")
+  // Tekst, der svæver op og forsvinder (fx "+5,49 MeV"). Lærredet er 256 px bredt og bliver kun bredere, når teksten med
+  // skyggen ikke kan være der ("+ ca. 200 MeV" blev skåret over). Skiltet vokser lige så meget, så skriften er lige stor.
   tekst(pos, tekst, farve = '#ffd43b', størrelse = 1.6, varighed = 1.8) {
     const c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 64;
     const g = c.getContext('2d');
-    g.font = '800 40px system-ui, sans-serif';
+    const SKRIFT = '800 40px system-ui, sans-serif';
+    g.font = SKRIFT;
+    c.width = Math.max(256, Math.ceil(g.measureText(tekst).width) + 16);
+    c.height = 64;
+    g.font = SKRIFT; // (en ny bredde nulstiller lærredet)
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.shadowColor = 'rgba(0,0,0,0.8)';
     g.shadowBlur = 8;
     g.fillStyle = farve;
-    g.fillText(tekst, 128, 34);
+    g.fillText(tekst, c.width / 2, 34);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false }));
-    s.scale.set(størrelse * 4, størrelse, 1);
+    s.scale.set((størrelse * c.width) / c.height, størrelse, 1);
     s.position.copy(pos);
     s.renderOrder = 10;
     this.forælder.add(s);

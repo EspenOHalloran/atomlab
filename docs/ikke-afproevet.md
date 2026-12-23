@@ -297,3 +297,10 @@
   - *Se efter:* Ser han, at nålen rører sig i trin 1 (det er kun en lille smule)? Finder han selv på at stryge over kasserne? Ses gløden og nålen tydeligt på det mørke bord? Er kompasset stort nok på telefonen på højkant?
   - *Spørg bagefter:* Hvad skulle der til, for at nålen drejede? Hvad skete der med tråden, da batteriet blev stærkere?
   - *Godt nok:* Han kan sige, at strømmen får nålen til at dreje, og at et stærkere batteri drejer den mere.
+  - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
+  - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
+- **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
+  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
+  - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
+  - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
