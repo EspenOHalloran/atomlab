@@ -34,7 +34,7 @@
 ## Det, ingen ved
 - **Hvad mørk energi er.** Tre bud (Wikipedia "Dark energy" og Frieman m.fl., arXiv:0803.0982): en egenskab ved det tomme rum, der altid er lige stærk (Einsteins kosmologiske konstant), noget, der fylder rummet og ændrer sig (kvintessens), eller at tyngdekraften virker anderledes i det allerstørste, end vi tror.
 - **Hvorfor den er så svag.** Regner man rummets energi ud med kvantefysikken, bliver den alt for stor, "about 120 orders of magnitude too large" (Wikipedia "Dark energy").
-- **Hvordan det ender.** Er den altid lige stærk, glider alle galakser uden for vores egen galaksehob-gruppe ud af syne om ca. 150 milliarder år (Wikipedia "Future of an expanding universe": "outside the Local Supercluster"). Bliver den svagere, kan farten falde igen.
+- **Hvordan det ender.** Er den altid lige stærk, kan intet herfra længere nå galakserne uden for vores lokale superhob om ca. 150 milliarder år (Wikipedia "Future of an expanding universe": de passerer "behind the cosmological horizon"). Det gamle lys fra dem bliver svagere og rødere, men slukker ikke på én gang. Bliver den svagere, kan farten falde igen.
 
 ## Redskaberne
 | # | Påstand | Sikkerhed | Kilde |
