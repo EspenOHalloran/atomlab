@@ -1050,6 +1050,12 @@ export const ORDBOG = [
     former: ['magnetfelt', 'magnetfeltet', 'magnetfelter', 'magnetfelterne', 'magnetfelts', 'magnetfeltets'],
     tekst: 'Det område rundt om en magnet eller en elektrisk strøm, hvor en kompasnål bliver drejet. Jorden og Jupiter har store magnetfelter. Når et magnetfelt ændrer sig, kan det sætte strøm i gang i noget, der leder strøm, fx salt vand.',
   },
+  // Strøm og magneter, turens trin 1 (docs/fakta-strom-og-lys.md afsnit 2). Kun i turene, for "strøm" står rigtig mange steder.
+  {
+    id: 'stroem', ord: 'Strøm', kunI: '.fl-tekst',
+    former: ['strøm', 'strømmen'],
+    tekst: 'Elektrisk ladning, der flytter sig. I en ledning af metal er det elektroner, der bliver skubbet frem i en lang række. Man måler strøm i ampere: 1 ampere er ca. 6 milliarder milliarder elektroner i sekundet.',
+  },
   // Spor Måner, "Under isen" trin 3 (docs/drejebog-maaner.md afsnit 14). Over 100: Porco m.fl. 2014 (101 gejsere).
   {
     id: 'fontaene', ord: 'Fontæne',

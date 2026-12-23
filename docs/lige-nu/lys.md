@@ -8,7 +8,7 @@
 **Ikke afprøvet af jer:** nr. 25 (trin 1-3 og laboratoriet), nr. 28 (trin 4), nr. 32 (det nye laboratorium), nr. 34 (de mørke streger), nr. 36 (udfordringerne) og nr. 37 (elektronens trin) i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt. På testmaskinen koster neon (12 streger) op til 15 % mere end hydrogen. Dykket gennem sværmen koster det samme som resten.
 
 ## Næste
-**Delen er hel og venter på prøven** (numrene ovenfor). Det næste er **Strøm og magneter PR 1** (Ørsteds bord): Prompten står i [prompt-strom-1.md](../prompt-strom-1.md) med fem valg øverst. Ny session, Opus, xhigh. I gav go 22. december 2026, og orkestratoren starter den.
+**Delen er hel og venter på prøven** (numrene ovenfor). Strøm og magneter har fået sit eget spor ([strom.md](strom.md)).
 
 ## Spørgsmål til jer
 Ingen. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).

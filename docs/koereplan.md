@@ -28,12 +28,12 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 
 ## Byg mest muligt til 23. december 2026 kl. ca. 19.25 (jeres ord 22. december 2026)
 **Ordret:** "Byg løs. Vi må teste senere. Start evt på lys og magnetisme eller flere opdagelser eller gåder." og "De næste 25 timer skal der bygges mest muligt". Prøverne spærrer altså ikke i den tid, og alt nyt får status "prøve". Stadig højst tre sessioner, uden fælles filer, og kvaliteten går forud for mængden. **Køen, når en plads bliver fri** (rækkefølgen er valgt af orkestratoren, kan ændres af jer):
-1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([drejebog-strom.md](drejebog-strom.md)) i samme spor.
+1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([plan-strom.md](plan-strom.md), PR 1 er lavet 23. december 2026, eget spor).
 2. **Gåderne:** gåde 6 (lavet 22. december 2026, prøve), mørk energi og "Hvad var der før Big Bang?" (lavet 23. december 2026, prøve), så tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).
 3. **Videnskabsfolkene:** Newton (drejebog, så bogen), derefter Ørsted, når Strøm og magneter er bygget.
 4. **Færre gæt i turene: lavet** ([planen](arkiv/plan-faerre-gaet.md)). PR 7 (Bøgerne), den sidste, er lavet 23. december 2026. Alle syv har status prøve.
 5. **Ankomsten på Mars, Jupiter og Saturn** (**lavet 22. december 2026, status prøve**, nr. 31), og Big Bang med plasmaet (3D 7).
-6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan. **Testrettelserne er lavet 23. december 2026** (uden bladet i `opdagelser`, som mangler). Skyggerne er ikke bygget endnu: [prompten](prompt-isblokkenes-skygger.md).
+6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan. **Testrettelserne er lavet 23. december 2026** (bladet i `opdagelser` kom med Newton N5b). **Skyggerne er lavet på Enceladus 23. december 2026** (status prøve, nr. 47). Titan venter på, at stenene på stranden ikke svæver ([åbne punkter](lige-nu/aabne-punkter.md)).
 
 ## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
 Én session og én PR pr. linje, højst tre ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).
