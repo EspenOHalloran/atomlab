@@ -67,7 +67,7 @@
 | Han lavede de danske ord **ilt** og **brint** | Dansk Wikipedia | Ret sikker |
 | Ven med H.C. Andersen. Broderen Anders Sandøe Ørsted var statsminister 1853-1854 | Wikipedia (dansk og engelsk) | Ret sikker |
 | Han brugte ordet tankeeksperiment (*Gedankenexperiment*) som en af de første, ca. 1812 | Wikipedia (Witt-Hansen 1976) | Ret sikker |
-| Johann Schweigger viste det første galvanometer (en strømmåler, dengang kaldt en "multiplikator") på universitetet i Halle 16. september 1820, kort efter Ørsteds brev. De tidlige apparater havde mange vindinger tråd, så virkningen blev større | Engelsk Wikipedia "Galvanometer", åbnet 23. december 2026. National MagLabs side "Schweigger Multiplier" kunne ikke åbnes (domænet er lukket i miljøet). At tråden var viklet om en kompasnål, er ikke set i kilden | Ret sikker (én kilde) |
+| Tyskeren Johann Schweigger viste sin "multiplikator" (det første galvanometer, en strømmåler) på universitetet i Halle 16. september 1820: en spole af tråd viklet om et kompas, som kunne vise svage strømme | Engelsk Wikipedia "Galvanometer" (datoen og Halle) og "Johann Schweigger" (spolen om kompasset og de svage strømme), begge åbnet 23. december 2026. National MagLabs side "Schweigger Multiplier" er kun set i et søgeresultat (domænet er lukket i miljøet) | Ret sikker |
 | Gauss sendte telegrafsignaler i Göttingen med Faradays opdagelse (Hansteens brev). Årstallet 1833 er ikke slået op | Bence Jones 1870 | Sikker / Usikker |
 
 ## 6. Billederne

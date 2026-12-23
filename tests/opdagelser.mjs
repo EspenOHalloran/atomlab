@@ -77,7 +77,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, 
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 6) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2) og Newton (N2)
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 7) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2) og Ørsted (Ø2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -475,7 +475,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const alt = JSON.stringify([fl, t.VEJE, t.FRI]);
   tjek('Ørsteds tur: trin 1-2 uden gæt, minus står, når nålen drejer mod vest, "Det så du" siger ærligt, at turen er halv, og intet røber det, der kommer (ringen, magnetfeltet, under nålen, de fem ting)',
     fl?.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser' && fl.trin.every((x) => !x.gæt && x.mereSpørg && x.mere) && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
-    && /halv/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag) && !/magnetfelt|i ring|rundt om tråden|under nålen|glas|sten\b/i.test(alt), alt);
+    && /halv/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag) && !/magnetfelt|i ring|rundt om tråden|under nålen|glas|(?<![a-zæøå])sten\b/i.test(alt), alt);
 }
 // Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
 // bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
@@ -1595,7 +1595,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
 
 // Ørsteds tur (Ø2): den løse ende trækkes med musen, kasserne stryges, og laboratoriet kan det samme
 {
-  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '#opdagelser');
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloebstart#opdagelser');
   const O = (f, a) => page.evaluate(f, a);
   const T = () => O(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), l: atomlabTest.opdagelser.scene().lærred(), fase: atomlabTest.opdagelser.forløb.fase() }));
   const spol = (s) => O((s) => { atomlabTest.opdagelser.scene().spol(s); return atomlabTest.opdagelser.scene().tilstand(); }, s);

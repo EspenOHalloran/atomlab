@@ -6,7 +6,7 @@
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsted Ø2, turens trin 1-2** ([koden](../kode/opdagelser-oersted.md), Opus). "Begynd" står nu på Ørsteds forside. Trin 1 "Midt i timen": Man trækker trådens løse ende hen til batteriet, og nålen ryster en lille smule. Trin 2 "Tyve kasser": Man stryger hen over kasserne, tråden begynder at gløde, og nålen svinger 45° mod vest. Bagefter kan man lege med kasserne og tråden i laboratoriet. Kompasset er gjort større på den lille telefon (360×640). Status prøve (Ikke afprøvet nr. 54). **Mangler:** jeres blik på gløden på tabletten, og om han selv finder ud af at stryge.
+**Senest lavet (23. december 2026): Ørsted Ø2, turens trin 1-2** ([koden](../kode/opdagelser-oersted.md), Opus). "Begynd" står nu på Ørsteds forside. Trin 1 "Midt i timen": Man trækker trådens løse ende hen til batteriet, og nålen ryster en lille smule. Trin 2 "Tyve kasser": Man stryger hen over kasserne, tråden begynder at gløde, og nålen svinger 45° mod vest. Bagefter kan man lege med kasserne og tråden i laboratoriet. Kompasset er gjort større på den lille telefon (360×640). Status prøve (Ikke afprøvet nr. 55). **Mangler:** jeres blik på gløden på tabletten, og om han selv finder ud af at stryge.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
