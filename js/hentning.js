@@ -13,7 +13,33 @@ const målere = new Set(); // bjælker, der venter lige nu (hver tæller de hent
 // billede.vendt = true. Så skal tekstur.flipY være false, og det går 4-6 gange hurtigere at lægge det i grafikkortet
 // (målt med ?maal, G1 i docs/plan-grafik.md). Et <img> pakkes nemlig ud igen på hovedtråden, når det lægges i
 // grafikkortet uden farvestyring. Kan browseren ikke vende et ImageBitmap, gives et <img> som før.
-export async function hentBillede(url, { vendt = false } = {}) {
+export function hentBillede(url, { vendt = false } = {}) {
+  return hentTalt(url, async (blob) => {
+    if (vendt && await kanVende()) {
+      // Som et <img> i grafikkortet: vendt, uden at gange alfa ind i farverne (premultiply) og uden farvestyring
+      const bm = await createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+      bm.vendt = true;
+      bm.dataset = { fil: url.split('/').pop() }; // filnavnet, som på et <img> (til tests og måleren)
+      return bm;
+    }
+    const img = new Image();
+    img.dataset.fil = url.split('/').pop(); // filnavnet (src er en blob-adresse), til tests
+    const adresse = URL.createObjectURL(blob);
+    img.src = adresse;
+    try {
+      await img.decode(); // afkodes uden for hovedtråden, så det ikke hakker, når det lægges i grafikkortet
+    } finally {
+      URL.revokeObjectURL(adresse);
+    }
+    return img;
+  });
+}
+
+// En fil, som den er (fx en .glb-model), også talt med i bjælken
+export const hentBlob = (url) => hentTalt(url, (blob) => blob);
+
+// Henter en fil og tæller dens byte. brug(blob) gør den færdig, og først derefter er hentningen slut
+async function hentTalt(url, brug) {
   const h = { modtaget: 0, total: null };
   igang.add(h);
   for (const m of målere) m.hentninger.add(h);
@@ -36,23 +62,7 @@ export async function hentBillede(url, { vendt = false } = {}) {
       blob = await svar.blob();
     }
     h.modtaget = h.total = blob.size;
-    if (vendt && await kanVende()) {
-      // Som et <img> i grafikkortet: vendt, uden at gange alfa ind i farverne (premultiply) og uden farvestyring
-      const bm = await createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-      bm.vendt = true;
-      bm.dataset = { fil: url.split('/').pop() }; // filnavnet, som på et <img> (til tests og måleren)
-      return bm;
-    }
-    const img = new Image();
-    img.dataset.fil = url.split('/').pop(); // filnavnet (src er en blob-adresse), til tests
-    const adresse = URL.createObjectURL(blob);
-    img.src = adresse;
-    try {
-      await img.decode(); // afkodes uden for hovedtråden, så det ikke hakker, når det lægges i grafikkortet
-    } finally {
-      URL.revokeObjectURL(adresse);
-    }
-    return img;
+    return await brug(blob);
   } finally {
     h.total = Math.max(h.total ?? 0, h.modtaget); // (pakket svar: content-length er mindre end det udpakkede)
     h.færdig = true;

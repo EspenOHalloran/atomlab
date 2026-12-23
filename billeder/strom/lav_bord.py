@@ -1,6 +1,6 @@
-# Ørsteds bord fra Blender (docs/arkiv/prompt-blender-1.md, prøven i docs/plan-grafisk-loeft.md): bygger bordet, kompasset, stativerne,
-# batteriet og afbryderen med afrundede kanter, laver træet, bager lyset og gemmer det hele til js/strom/bord-blender.js.
-# Vises kun med ?bord=blender. Alt er lavet her: ingen færdige modeller, billeder eller teksturer.
+# Bordet i Strøm og magneter fra Blender (docs/plan-grafisk-loeft.md, "Dommen"): bygger bordet, kompasset, stativerne, batteriet, afbryderen
+# og elektromagnetens stativ og søm med afrundede kanter, laver træet, bager lyset og gemmer det hele til js/strom/bord-blender.js.
+# Alt er lavet her: ingen færdige modeller, billeder eller teksturer.
 #
 # Brug (Blender som Python-pakke, uden for repoet, ca. 1,1 GB):
 #   python3.13 -m venv <mappe>/bl && <mappe>/bl/bin/pip install bpy==5.3.1 OpenEXR pillow
@@ -10,7 +10,7 @@
 # Dele: tegn (skiven og batteriets papir), trae (bordets farve og overflade), lys (bordets bagte lys), rum (det, messingen spejler),
 # model (formerne med lys i hvert punkt), kig.
 #
-# Målene er de samme som i js/strom/bord.js og kilde.js: 1 er 1 cm, x mod højre, y op, z mod kameraet. Blender har z op, så P() bytter om.
+# Målene er de samme som i js/strom/bord.js, kilde.js og elektromagnet.js: 1 er 1 cm, x mod højre, y op, z mod kameraet. Blender har z op, så P() bytter om.
 #
 # Sådan er lyset delt, så det, der bevæger sig, ikke får dobbelte skygger:
 # - Lampens direkte lys regner browseren selv. Skyggen fra det, der står stille, er bagt som et tal (0 skygge, 1 lys), der ganges på.
@@ -51,13 +51,17 @@ LAMPE_MOD = (0.4, 0.0, 0.8)
 LAMPE_VINKEL = 0.62
 LAMPE_R = 1.9  # pærens radius: gør skyggerne bløde, mest langt fra tingen
 PLANKER = 4
+EL_STANG = (3.7, -2.0)  # elektromagnetens stativ (x, z), js/strom/elektromagnet.js
+EL_SPIDS = 6.4  # sømmets spids over bordet
 
 P = lambda x, y, z: (x, -z, y)
 DETALJE = 1.0  # 0.5 til tabletten (bord-lille.glb): færre punkter rundt om og i de runde kanter
 
 MESSING = (0.86, 0.63, 0.27)
+STANG = (0.80, 0.86, 0.40)  # stativernes stænger: En lodret stang spejler mest de mørke, varme vægge og blev orange med MESSING
 KOBBER = (0.82, 0.36, 0.17)
 STAAL = (0.66, 0.68, 0.71)
+JERN = (0.50, 0.52, 0.56)
 
 
 # ---------- Former ----------
@@ -371,6 +375,11 @@ def lak(navn, ru, billede=None):
 
 
 # ---------- Delene ----------
+def stang(form, x, z, top):
+    """Den lodrette stang i et stativ får tonen STANG (foden og knoppen bliver MESSING)."""
+    form.t = [STANG if 0.65 < p[1] < top and math.hypot(p[0] - x, p[2] - z) < 0.18 else t for p, t in zip(form.v, form.t)]
+
+
 def sokkel(form, x, bredde, uv):
     """En sokkel af mahogni med to trin og runde kanter (batteriets og afbryderens)."""
     dyb, z = 2.2, BATTERI[2]
@@ -404,7 +413,7 @@ def lav_dele():
         return (x / b + 0.5, 0.5 - (z - BORD_Z) / d)
     O['bord'] = Form().kasse(BORD, (0, -h / 2, BORD_Z), 0.10, 3, (2, 1, 2), uv=bord_uv).mesh('bord', M['trae'])
 
-    # Det faste metal: kompassets hus, skruerne og kontakterne
+    # Det faste metal: kompassets hus. Kontakterne og skruerne er for sig, for elektromagneten har de samme
     fm = Form()
     k = (0, 0, Z)
     hus = rund([(3.3, 0), (3.5, 0.0, 0.03), (3.5, 0.2, 0.05), (3.32, 0.3, 0.05), (3.2, 0.48, 0.1), (3.2, 0.84, 0.06), (3.36, 0.92, 0.05), (3.36, 0.99, 0.02), (3.27, 1.02)], 3)
@@ -415,6 +424,8 @@ def lav_dele():
     top = rund([(3.33, 1.26), (3.31, 1.37, 0.05), (3.06, 1.40, 0.04), (3.02, 1.30, 0.03), (3.0, 0.92, 0.03), (2.84, 0.71)], 3)
     fm.drejet(top, 112, k, 'y', MESSING)
     fm.drejet(rund([(0.36, 0.7), (0.34, 0.76, 0.03), (0.12, 0.8, 0.06), (0.07, 1.02), (0.0, 1.2)]), 24, k, 'y', MESSING)
+    O['fast_metal'] = fm.mesh('fast_metal', M['metal'])
+    fm = Form()
     bx, by, bz = BATTERI
     for s in (-1, 1):
         # Fjedrende kontakter af kobber om batteriets ender, en møtrik til ledningen og en skrue i soklen
@@ -440,7 +451,7 @@ def lav_dele():
     for s in (-1, 1):
         skrue(fm, (KONTAKT[0][0], ARM[1], KONTAKT[0][2] + s * 0.24), 'z' if s > 0 else 'z', 0.13, STAAL)
     fm.drejet(rund([(0, -0.34), (0.1, -0.33, 0.03), (0.1, 0.33, 0.03), (0, 0.34)]), 14, (KONTAKT[0][0], ARM[1], KONTAKT[0][2]), 'z', STAAL)
-    O['fast_metal'] = fm.mesh('fast_metal', M['metal'])
+    O['kilde_metal'] = fm.mesh('kilde_metal', M['metal'])
 
     # Soklerne bruger bordets træ (en anden planke), farvet mørkere og rødere i browseren
     sokkel_uv = lambda x, y, z: (((x + 4.2) / b + 0.5) % 1.0, 0.5 - (z - BATTERI[2] + 3.375 - BORD_Z + (y if z > BATTERI[2] else -y) * 0.8) / d)
@@ -462,6 +473,7 @@ def lav_dele():
     sp = (0, 0, STATIV_Z)
     st.drejet(rund([(0.9, 0), (1.12, 0, 0.03), (1.12, 0.13, 0.05), (1.0, 0.18, 0.04), (0.92, 0.27, 0.1), (0.5, 0.36, 0.16), (0.3, 0.5, 0.06), (0.36, 0.56, 0.03), (0.36, 0.64, 0.03), (0.17, 0.7, 0.03), (0.17, 1.5), (0.17, 3.0), (0.17, 5.0), (0.17, 6.4, 0.02), (0.27, 6.47, 0.03), (0.27, 6.55, 0.03), (0.13, 6.6, 0.03)], 3)
               + [(0.3 * math.cos(a), 6.86 + 0.3 * math.sin(a)) for a in np.linspace(-1.05, 1.18, 11)] + [(0.09, 7.17), (0.06, 7.24), (0, 7.26)], 40, sp, 'y', MESSING)
+    stang(st, 0, STATIV_Z, 6.45)
     O['stativ'] = st.mesh('stativ', M['metal'])
     kl = Form()
     kl.kasse((0.52, 0.52, 0.96), (0, 0, -0.2), 0.06, 2, tone=MESSING)
@@ -505,6 +517,24 @@ def lav_dele():
     O['naal_lak'] = ns.mesh('naal_lak', M['lak'], glat=12)
     nm = Form().drejet(rund([(0.2, -0.06), (0.27, -0.05, 0.02), (0.29, 0.06, 0.03), (0.2, 0.13, 0.04), (0.12, 0.15, 0.02), (0.1, 0.19, 0.03), (0, 0.2)]), 28, tone=MESSING)
     O['naal_metal'] = nm.mesh('naal_metal', M['metal'])
+
+    # Elektromagnetens stativ (står på sin plads): fod, stang, knop, armen hen over sømmet og holderen med en fingerskrue
+    ex, ez = EL_STANG
+    es = Form()
+    es.drejet(rund([(0.95, 0), (1.2, 0, 0.03), (1.2, 0.13, 0.05), (1.07, 0.18, 0.04), (0.98, 0.27, 0.1), (0.52, 0.36, 0.16), (0.3, 0.52, 0.06), (0.37, 0.58, 0.03), (0.37, 0.67, 0.03), (0.17, 0.74, 0.03), (0.17, 3.0), (0.17, 6.0), (0.17, 9.0), (0.17, 12.55, 0.02), (0.31, 12.62, 0.04), (0.31, 13.38, 0.04), (0.17, 13.44, 0.03), (0.17, 13.5, 0.03)], 3)
+              + [(0.3 * math.cos(a), 13.76 + 0.3 * math.sin(a)) for a in np.linspace(-0.95, 1.18, 11)] + [(0.09, 14.07), (0.06, 14.14), (0, 14.16)], 40, (ex, 0, ez), 'y', MESSING)
+    stang(es, ex, ez, 12.6)
+    l = math.hypot(ex, ez - Z)
+    ux, uz = -ex / l, (Z - ez) / l
+    tag = lambda h, c, s: (h * ux - s * uz, c, h * uz + s * ux)
+    es.drejet([(0.14, 0.2), (0.14, l * 0.5), (0.14, l - 0.3)], 24, (ex, 13, ez), 'x', MESSING, tag=tag)
+    rillet(es, 0.24, 0.24, (ex, 13, ez + 0.3), 'z', MESSING, 14)
+    es.drejet(rund([(0.3, 12.67), (0.5, 12.68, 0.03), (0.5, 12.86, 0.05), (0.44, 12.92, 0.03), (0.44, 13.1, 0.03), (0.5, 13.16, 0.05), (0.5, 13.24, 0.04), (0.2, 13.3, 0.05), (0, 13.31)]), 36, (0, 0, Z), 'y', MESSING)
+    O['el_stativ'] = es.mesh('el_stativ', M['metal'])
+    # Sømmet: hovedet med en fas, skaftet og spidsen (den samme som i elektromagnet.js, for clipsene hænger på den)
+    y = EL_SPIDS
+    so = Form().drejet(rund([(0, y), (0.05, y + 0.005, 0.01), (0.07, y + 0.04, 0.02), (0.36, y + 0.95, 0.05), (0.36, 9.5), (0.36, 12.4, 0.04), (0.74, 12.43, 0.03), (0.82, 12.5, 0.04), (0.82, 12.62, 0.05), (0.7, 12.68, 0.03), (0, 12.69)]), 40, (0, 0, Z), 'y', JERN)
+    O['el_soem'] = so.mesh('el_soem', M['metal'])
     return O
 
 
@@ -526,7 +556,7 @@ def stil(O):
         O[n].rotation_euler = (0, -AABEN, 0)
     for n in ('naal_lak', 'naal_metal'):
         O[n].location = P(0, 1.25, Z)
-    for n in ('stativ', 'klemme'):
+    for n in ('stativ', 'klemme', 'el_stativ', 'el_soem'):
         O[n].hide_render = True
     return T
 
@@ -794,7 +824,7 @@ def del_lys():
     lampe = sæt_rum()
     ovenfra()
     bat = [O['batteri_papir'], O['batteri_metal']]
-    faste = [O['fast_metal'], O['fast_trae'], O['skive']]
+    faste = [O['fast_metal'], O['kilde_metal'], O['fast_trae'], O['skive']]
     andre = [O[n] for n in ('arm_metal', 'arm_lak', 'naal_lak', 'naal_metal', 'glas')]
     for o in andre:
         o.hide_render = True
@@ -964,10 +994,20 @@ def lav_model(fil):
     for navn, o in O.items():
         if navn in ud or navn in ('bord', 'glas'):
             continue
-        skjult = o.hide_render
+        skjult = {q: q.hide_render for q in list(O.values()) + T}
         o.hide_render = False
+        # Stativet og klemmen skal stå på deres plads (ikke midt i kompasset, så blev de mørke og matte), og kopien der er væk imens.
+        # Elektromagneten står på bordet uden Ørsteds ting
+        if navn in ('stativ', 'klemme'):
+            o.location = P(STATIV_X, KLEMME_Y if navn == 'klemme' else 0, Z)
+            for q in T:
+                q.hide_render = q.hide_render or q.data == o.data
+        elif navn.startswith('el_'):
+            for q in skjult:
+                q.hide_render = q not in (O['bord'], O['fast_trae'], O['el_stativ'], O['el_soem'])
         ao = bag_punkter(o, 'AO', 256).mean(-1)
-        o.hide_render = skjult
+        for q, w in skjult.items():
+            q.hide_render = w
         t = np.zeros(len(o.data.vertices) * 4, np.float32)
         o.data.attributes['tone'].data.foreach_get('color', t)
         ud[navn] = np.concatenate([t.reshape(-1, 4)[:, :3], ao[:, None]], 1)

@@ -1,5 +1,5 @@
-// Ørsteds bord før og efter Blender (?bord=blender) fra præcis de samme vinkler, sat ved siden af hinanden i ét billede.
-// Brug: node tests/vaerktoejer/bord-sammenlign.mjs [pc|tablet] [helt taet batteri afbryder]   (tests/billeder/bord, JPG)
+// Bordet i Strøm og magneter før (?bord=gammel) og efter Blender fra præcis de samme vinkler, sat ved siden af hinanden i ét billede.
+// Brug: node tests/vaerktoejer/bord-sammenlign.mjs [pc|tablet] [helt taet batteri afbryder elmagnet]   (tests/billeder/bord, JPG)
 // Panelerne er skjult, så kun 3D-billedet sammenlignes. TAL=1 skriver også tegnekald, trekanter og hukommelse for hver.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -12,6 +12,7 @@ const VINKLER = {
   taet: [[0.3, 0.9, -0.6], 0.25, 0.60, 11],
   batteri: [[-2.6, 0.9, 4.0], -0.35, 0.50, 10.5],
   afbryder: [[4.4, 1.0, 3.6], 0.35, 0.55, 10.5],
+  elmagnet: [[0, 5.2, 1.0], 0.12, 0.42, 30],
 };
 const [størrelse = 'pc', ...valgt] = process.argv.slice(2);
 const navne = valgt.length ? valgt : Object.keys(VINKLER);
@@ -23,7 +24,7 @@ async function tag(blender) {
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
   let bytes = 0;
   p.on('response', async (s) => { if (/\/billeder\/strom\//.test(s.url())) bytes += Number(s.headers()['content-length'] ?? 0); });
-  await p.goto(`${ADRESSE}/?test${blender ? '&bord=blender' : ''}#strom`);
+  await p.goto(`${ADRESSE}/?test${blender ? '' : '&bord=gammel'}#strom`);
   await p.waitForFunction((bl) => globalThis.atomlabTest?.strom?.synlig?.() && (!bl || atomlabTest.strom.blender()), blender, { timeout: 60000, polling: 100 });
   await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.evaluate(async () => { window.fokusKører = (await import('/js/scene3d.js')).fokusKører; });
@@ -31,9 +32,11 @@ async function tag(blender) {
   for (const navn of navne) {
     // Bordets egen indgang skal være færdig med at flytte kameraet. Kameraets sted sammenlignes også til sidst
     await p.waitForFunction(() => !window.fokusKører(), null, { timeout: 60000, polling: 100 });
-    await p.evaluate(async ([[mål, om, op, d], tændt]) => {
+    await p.evaluate(async ([[mål, om, op, d], tændt, elmagnet]) => {
       const { verden } = await import('/js/scene3d.js');
       const l = atomlabTest.strom;
+      l.vælg(elmagnet ? 'elmagnet' : 'bord');
+      l.spol(1);
       l.tænd(tændt);
       l.spol(6);
       verden.styring.enabled = verden.styring.autoRotate = verden.styring.enableDamping = false; // (ellers drejer resten af et sving kameraet lidt)
@@ -43,7 +46,7 @@ async function tag(blender) {
       verden.målAfstand = null;
       verden.styring.target.set(...mål);
       verden.kamera.position.set(mål[0] - Math.sin(om) * Math.cos(op) * d, mål[1] + Math.sin(op) * d, mål[2] + Math.cos(om) * Math.cos(op) * d);
-    }, [VINKLER[navn], navn !== 'afbryder']);
+    }, [VINKLER[navn], navn !== 'afbryder', navn === 'elmagnet']);
     await p.waitForTimeout(1200);
     steder[blender ? 1 : 0].push(await p.evaluate(async () => {
       const { kamera } = (await import('/js/scene3d.js')).verden;
@@ -52,7 +55,7 @@ async function tag(blender) {
     billeder.push(await p.screenshot({ type: 'png' }));
   }
   if (process.env.TAL) {
-    console.log(blender ? 'Blender' : 'I dag', JSON.stringify(await p.evaluate(async () => {
+    console.log(blender ? 'Blender' : 'Gammelt', JSON.stringify(await p.evaluate(async () => {
       const { verden } = await import('/js/scene3d.js');
       const { renderer: r, scene, kamera } = verden;
       r.info.autoReset = false;
@@ -85,7 +88,7 @@ async function tag(blender) {
   await p.close();
   return billeder;
 }
-// FOER=<mappe>: "I dag" gemmes der og tages kun én gang (det ændrer sig ikke, mens Blender-bordet rettes)
+// FOER=<mappe>: Det gamle bord gemmes der og tages kun én gang (det ændrer sig ikke, mens Blender-bordet rettes)
 const gemt = (navn) => process.env.FOER && `${process.env.FOER}/foer-${størrelse}-${navn}.png`;
 const harFør = process.env.FOER && navne.every((n) => existsSync(gemt(n)));
 if (harFør) steder[0] = navne.map((n) => readFileSync(`${gemt(n)}.txt`, 'utf8'));
@@ -99,7 +102,7 @@ for (const [i, navn] of navne.entries()) {
   const img = (d) => `<img style="width:958px;display:block" src="data:image/png;base64,${d.toString('base64')}">`;
   const s = (t, d) => `<div style="position:relative">${img(d)}<b style="position:absolute;left:14px;top:12px;font:600 22px Inter,sans-serif;color:#fff;background:#0009;padding:5px 12px;border-radius:8px">${t}</b></div>`;
   await p.setViewportSize({ width: 1920, height: Math.round((958 * h) / w) });
-  await p.setContent(`<body style="margin:0;background:#445;display:flex;gap:4px">${s('I dag', før[i])}${s('Blender', efter[i])}`);
+  await p.setContent(`<body style="margin:0;background:#445;display:flex;gap:4px">${s('Gammelt', før[i])}${s('Blender', efter[i])}`);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}.jpg`, type: 'jpeg', quality: 88 });
   console.log(`${UD}/${størrelse}-${navn}.jpg`);
 }
