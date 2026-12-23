@@ -1,23 +1,22 @@
 # Orkestratoren: status
 
-*Opdateret 23. december 2026 kl. 09.00 (dansk tid) af orkestrator (15), som nu skifter til (16) ([prompten](prompt-orkestrator-23dec-16.md)), session_01VDmQu9qGH87rKb47HrmqTa, startet af brugeren (led 0 af 8, så den kan starte sessioner og bestille tjek). Den følger [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md) og har overtaget fra (13) og (14). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre, også nattens merges, står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 23. december 2026 kl. 09.25 (dansk tid) af orkestrator (16), session_01VDmQuB6ZZPw7C75MMFGQpf (led 1 af 8), som har overtaget fra (15) og følger [prompt-orkestrator-23dec-16.md](prompt-orkestrator-23dec-16.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre, også nattens merges, står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (kl. 09.00):** Strøm og magneter PR 1b (test og færdig, samme gren `claude/strom-1`, prøve nr. 48, prompten `docs/prompt-strom-1b.md` ligger på grenen; første halvdel er pushet, men ikke merget), Newton N5b "Om Newton" (`claude/newton-n5b`, nr. 46, [prompten](prompt-newton-5b.md)) og Småting · Isblokkenes skygger (`claude/smaat-isblokke-2`, nr. 47, [prompten](prompt-isblokkenes-skygger.md)).
-- **Merget i dag af (15):** Lys og farver PR 4b (#842) og PR 4c (#846, hele delen er lavet, status prøve) og testrettelserne i Småt (#844) og Newton N5a, siderne fra 1687 (#848).
+- **Kører (kl. 09.25):** Strøm og magneter PR 1b (`claude/strom-1`, prøve nr. 48), Småting · Isblokkenes skygger (`claude/smaat-isblokke-2`, nr. 47, [prompten](prompt-isblokkenes-skygger.md)) og Gåderne · fakta og drejebog til tyngdekraften i det allermindste (`claude/gaade-tyngdekraft`, kun dokumenter).
+- **Merget i dag af (15):** Lys og farver PR 4b (#842) og PR 4c (#846, hele delen er lavet, status prøve) og testrettelserne i Småt (#844) og Newton N5a, siderne fra 1687 (#848). **Af (16):** Newton N5b "Om Newton" (#851). Newtons bog er hel (status prøve, nr. 46).
 - **Valgt af orkestratoren 23. december (kan ændres af jer), Strøm og magneter:** gæt kun i trin 1 og 4 (drejebogen havde tre), fire PR'er, eget spor, og menuens tekst ændres først i PR 2.
 - **Næste:** Strøm og magneter PR 2, når PR 1 er merget. Resten af køen står i [prompt-orkestrator-23dec-16.md](prompt-orkestrator-23dec-16.md). **Fuld kraft (jeres ord 23. december 2026: "Jeg har en nulstilling der skal bruges. Så kør på med fuld kraft"):** Alle tre pladser holdes fyldt, og der spares ikke på ugens forbrug. Næste ledige nummer på prøvelisten: 49.
 - **Forbruget:** ugegrænsen var 86 % brugt kl. 08.00 og nulstilles 24. december kl. 22.00 dansk tid. 5-timers-grænsen nulstilles kl. 12.00 (6 % brugt).
 - **Sessionernes led:** Et orkestratorskift bruger ét af 8 led. Ved led 8 kan der hverken startes sessioner eller bestilles tjek. Starter I selv en ny, begynder tællingen forfra.
-- **Newtons to gæt (jeres svar 23. december 2026: "Behold a"):** de byggede gæt bliver. Newton N5 skriver det i sporets fil og drejebogen.
-- **Derefter i køen (jeres go 23. december 2026):** fakta og drejebog til gåden om tyngdekraften i det allermindste (spor Gåderne, Opus xhigh, kun dokumenter), når en plads ud over Strøm og magneter bliver fri. Bygningen får sin egen session og sit eget go.
+- **Gåden om tyngdekraften i det allermindste (jeres go 23. december 2026 til fakta og drejebog):** er i gang. Bygningen får sin egen session og kræver jeres go.
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
 - **Kræver jeres go:** Den takkede kant langs bakkens store skygge på Enceladus (#699). PR 3 i [plan-hoej-2.md](plan-hoej-2.md), kun hvis I ser kanten. Næste bog i sporet Videnskabsfolkene.
 - **Mål connectors (jeres ønske 21. december):** En ny session starter på ca. 97.000 tokens med rejse-, vejr-, Gmail- og Microsoft-connectors slået til. Når I har slået dem fra, så sammenlign med den næste nye session, og skriv tallet i [netsider-og-arbejdsgang.md](erfaringer/netsider-og-arbejdsgang.md).
-- **Næste forslag (kræver jeres go):** Jorden tæt på Mars, Newton-bogen (bog nr. 10, faktagrundlag klar).
+- **Næste forslag (kræver jeres go):** Jorden tæt på Mars. Ørsted venter på Strøm og magneter og jeres go.
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
