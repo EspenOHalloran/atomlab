@@ -261,6 +261,11 @@
   - *Se efter:* Trykker han på afbryderen i scenen eller på knappen? Holder han øje med nålen, når batteriet vender? Kan han trække nålen hele vejen rundt med en finger, også over ledningen? Kommer der en lyd fra ham, når ringene breder sig ud? Kører det glat, når alle ringene er fremme?
   - *Spørg bagefter:* Hvad fik nålen til at dreje? Hvad skete der, da batteriet blev vendt? Hvad er et magnetfelt?
   - *Godt nok:* Han kan sige, at strøm laver magnetisme, og at magnetfeltet går rundt om ledningen. Tror han, at kobberet er magnetisk, eller at nålen drejer på grund af batteriet, så skal trin 1 laves om.
+- **51. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
+  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
+  - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
+  - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
 - **47. Skygger fra isblokke længere væk på Enceladus og stenene på Titans strand (Iris Xe og RTX 4060, ca. 8 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge, og de fleste sten på Titans strand svævede.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
   - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".

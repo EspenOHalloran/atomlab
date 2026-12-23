@@ -1,6 +1,6 @@
 # Koden: Fælles moduler, del 2 (effekter, beskeder, hentning, måleren)
 
-- `js/effekter.js`: fælles effekter (`Effekter`: glimt, bølge, skyd, tekst), som også bruges af Reaktoren
+- `js/effekter.js`: fælles effekter (`Effekter`: glimt, bølge, skyd, tekst; `tekst` har et lærred på 256 px, som kun vokser, når teksten er bredere, med samme skriftstørrelse), som også bruges af Reaktoren
 - `js/fremgang.js`: løste opgaver, opdagede grundstoffer og forløb (`nulstilDel(ider)` nulstiller én dels opgaver, `forløbTaget(id)`, `forløbSprunget(id)` og `markérForløb(id, 'taget' | 'sprunget')`)
 - `js/karrusel.js` og `js/menubaggrund.js` (menuen som en ring og baggrunden bag den): se [menu.md](menu.md).
 - `js/forfra.js`: "Start forfra" nederst i listen med opgaver i Stjerneovnen, Reaktoren og Batteriet (`forfraKnap`) og i Værkstedets opgaveliste (`toTrinsKnap`). Første tryk spørger ("Sikker? Tryk igen"), og andet tryk nulstiller kun den dels opgaver. Stjerneovnen og Batteriet starter også selve forsøget forfra.
