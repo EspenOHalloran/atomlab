@@ -1,6 +1,6 @@
 # Prompt: Ørsted Ø3b, laboratoriet efter turen
 
-*Skrevet 23. december 2026 efter Ø3 (spor Videnskabsfolkene). Punkt 5 fra [Ø3's prompt](arkiv/prompt-oersted-4.md), delt ud, så hver session er lille nok. Lille til mellemstor opgave, én PR.*
+*Brugt 23. december 2026 (Ø3b er lavet). Skrevet 23. december 2026 efter Ø3 (spor Videnskabsfolkene). Punkt 5 fra [Ø3's prompt](prompt-oersted-4.md), delt ud, så hver session er lille nok. Lille til mellemstor opgave, én PR.*
 
 **Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Jeres go 23. december 2026: "Det er fine valg, byg bare videre på Ørsted".
 
