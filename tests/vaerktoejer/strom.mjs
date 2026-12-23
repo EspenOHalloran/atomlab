@@ -1,0 +1,47 @@
+// Skærmbilleder af Strøm og magneter: turens trin og laboratoriet (fuld grafik).
+// Brug: node tests/vaerktoejer/strom.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/strom)
+import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
+const UD = billedmappe('strom');
+const STØRRELSER = { pc: [1440, 900, false], tablet: [1024, 768, true], 'tablet-hoej': [768, 1024, true], telefon: [844, 390, true], 'telefon-hoej': [390, 844, true] };
+// trin: nummeret i turen. gør(l) stiller scenen op (l er atomlabTest.strom), og så spoles der s sekunder
+const SCENER = {
+  start: { trin: 1, gør: () => {}, s: 1 },
+  sving: { trin: 1, gør: (l) => l.tænd(true), s: 1.05, vent: 0 },
+  taendt: { trin: 1, gør: (l) => l.tænd(true), s: 6 },
+  vend: { trin: 2, gør: () => {}, s: 1 },
+  vender: { trin: 2, gør: (l) => l.vendBatteri(), s: 0.45, vent: 0 },
+  vendt: { trin: 2, gør: (l) => l.vendBatteri(), s: 6 },
+  fri: { trin: 3, gør: () => {}, s: 4 },
+  halv: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 7; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.3); } }, s: 0.4, vent: 0 },
+  blomst: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } }, s: 1.0, vent: 0 },
+  ringe: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } }, s: 5 },
+  lab: { gør: (l) => l.tænd(true), s: 5 },
+  felt: { gør: (l) => { l.tænd(true); l.visFelt(true); }, s: 5 },
+  tæt: { gør: (l) => { l.tænd(true); l.ampere(5); l.højde(1); }, s: 5 },
+};
+const [størrelse = 'pc', ...navne] = process.argv.slice(2);
+const [w, h, touch] = STØRRELSER[størrelse];
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+const p = await ctx.newPage();
+p.on('pageerror', (e) => console.log('pageerror:', e.message));
+p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
+for (const navn of navne.length ? navne : Object.keys(SCENER)) {
+  const s = SCENER[navn];
+  await p.goto(`${ADRESSE}/?test&scene=${navn}#strom`);
+  await p.waitForFunction(() => globalThis.atomlabTest?.strom?.synlig?.(), null, { timeout: 30000, polling: 100 });
+  if (s.trin) {
+    // Er turen taget før, er prikkerne knapper, så man kan gå direkte til et trin
+    await p.evaluate(async (n) => {
+      (await import('/js/fremgang.js')).markérForløb('naalen', 'taget');
+      atomlabTest.strom.startTur();
+      if (n > 1) document.querySelectorAll('#strom .fl-prik')[n - 1].click();
+    }, s.trin);
+  }
+  await p.waitForTimeout(1000);
+  await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.strom); atomlabTest.strom.spol(sek); }, [s.gør.toString(), s.s]);
+  await p.waitForTimeout(s.vent ?? 1800);
+  await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
+  console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.strom.tilstand(), trin: atomlabTest.strom.trin() }))));
+}
+await b.close();

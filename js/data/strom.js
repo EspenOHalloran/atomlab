@@ -1,0 +1,91 @@
+// Strøm og magneter (#strom, docs/plan-strom.md): fysikken bag kompasnålen og laboratoriets tekster. Uden Three.js, så det kan
+// testes i Node. Fakta: docs/fakta-strom-og-lys.md afsnit 2-4 og 10 og drejebogens afsnit 5 og 8.
+//
+// Retningerne er scenens: +x er mod nord (til højre), +z er mod øst (hen mod kameraet), +y er op. 1 i scenen er 1 cm.
+// Strøm med fortegn: + er den aftalte retning mod syd (fra højre til venstre i ledningen), så nålens røde ende svinger ud mod kameraet.
+// Vender man batteriet, er strømmen −.
+
+export const JORDFELT = 16.8; // µT, Jordens vandrette felt i København (IGRF-14, 14. november 2026)
+export const AFSTAND = 2; // cm fra ledningen ned til nålen
+export const STRØM = 1.7; // A: det giver 45° ved 2 cm
+export const STRØM_MAX = 5;
+export const AFSTANDE = [1, 5]; // cm: så tæt på og så langt fra kan ledningen trækkes
+
+// Trådens felt i µT: μ₀I/(2πr). Med A og cm er det 20 · I / r
+export const trådFelt = (strøm, cm) => (20 * strøm) / cm;
+
+// Feltet ved nålen lige under ledningen, vandret: { nord, øst } i µT. drejet: ledningens retning i grader væk fra nord-syd
+// (0: langs nålen, 90: på tværs af den). Under ledningen er feltet vinkelret på den, så det er ledningens retning drejet en kvart omgang.
+export function feltVedNål({ strøm, cm = AFSTAND, drejet = 0, jord = JORDFELT }) {
+  const b = trådFelt(strøm, cm);
+  const v = (drejet * Math.PI) / 180;
+  return { nord: jord - b * Math.sin(v), øst: b * Math.cos(v) };
+}
+
+// Nålens retning, når den er faldet til ro, i grader fra nord (+ mod øst). Den kan også vende helt om (180°)
+export function udslag(tilstand) {
+  const { nord, øst } = feltVedNål(tilstand);
+  return (Math.atan2(øst, nord) * 180) / Math.PI;
+}
+
+// Nålen svinger som en dæmpet svingning: Feltet drejer den tilbage mod sin retning, og jo stærkere felt, jo hurtigere.
+// n: { v, fart } i radianer. felt: { nord, øst } i µT. SVING er tiden for et helt sving i Jordens felt alene.
+export const SVING = 1.9; // sekunder
+export const DÆMP = 0.85; // pr. sekund: så hurtigt dør svinget ud
+export function svingNål(n, { nord, øst }, dt) {
+  const w2 = ((2 * Math.PI) / SVING) ** 2 / JORDFELT;
+  const trin = Math.max(1, Math.ceil(dt / 0.008));
+  const h = dt / trin;
+  for (let i = 0; i < trin; i++) {
+    const kraft = w2 * (øst * Math.cos(n.v) - nord * Math.sin(n.v)) - 2 * DÆMP * n.fart;
+    n.fart += kraft * h;
+    n.v += n.fart * h;
+  }
+  return n;
+}
+export const iRo = (n, felt) => Math.abs(n.fart) < 0.03 && Math.abs(Math.sin(n.v - Math.atan2(felt.øst, felt.nord))) < 0.02;
+
+// Ledningens eget felt i et punkt i fladen på tværs af ledningen (y op, z mod øst, målt fra ledningen): en retning langs ringen
+export function ringRetning(y, z, strøm) {
+  const r = Math.hypot(y, z) || 1;
+  const s = Math.sign(strøm);
+  return { y: s * (z / r), z: s * (-y / r) };
+}
+
+// ---------- Panelets tekster i laboratoriet ----------
+export const PANEL = {
+  slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },
+  svag: { titel: 'Strømmen skubber lidt', tekst: 'Ledningen med strøm er en svag magnet, og Jorden trækker mest i nålen. Prøv mere strøm, eller træk ledningen tættere på.' },
+  lige: { titel: 'Lige stærke', tekst: 'Ledningen trækker nålen på tværs, og Jorden trækker den mod nord. Her er de to næsten lige stærke, så nålen peger midt imellem.' },
+  stærk: { titel: 'Ledningen vinder', tekst: 'Ledningens magnetfelt er nu stærkere end Jordens ved nålen. Nålen står næsten på tværs af ledningen, men aldrig helt.' },
+};
+// Hvilken tekst passer: efter hvor langt nålen drejer
+export function panelFor(strøm, grader) {
+  const g = Math.abs(grader);
+  if (!strøm) return 'slukket';
+  return g < 38 ? 'svag' : g <= 52 ? 'lige' : 'stærk';
+}
+
+export const KORT = [
+  {
+    id: 'orsted', spørgsmål: 'Hvordan ved vi det?',
+    svar: 'H.C. Ørsted var professor i København. I vinteren 1819-1820 lod han strøm løbe i en metaltråd tæt ved en kompasnål, mens han underviste, og nålen rørte sig. Virkningen var svag, så han prøvede igen med et større batteri og med vidner. I juli 1820 sendte han fire sider på latin til forskere i hele Europa, og få måneder efter var mange i gang med at undersøge det.',
+  },
+  {
+    id: 'tvaers', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
+    svar: 'To ting drejer nålen på samme tid. Ledningens magnetfelt vil have den på tværs, og Jordens magnetfelt vil have den til at pege mod nord. Nålen stiller sig midt imellem, tættest på den stærkeste. Jo mere strøm, og jo tættere ledningen er, jo mere drejer den, men Jorden slipper aldrig helt.',
+  },
+];
+
+export const MERE = [
+  '<b>Højrehåndsreglen:</b> Tag om ledningen med højre hånd, så tommelfingeren peger med strømmen, fra plus mod minus. Så viser de andre fingre, hvilken vej magnetfeltet går rundt.',
+  '<b>Strømmens retning er en aftale:</b> Man siger, at strømmen løber fra plus til minus. Aftalen er fra 1700-tallet, længe før nogen kendte elektronen. Elektronerne løber den anden vej, som du ser i ledningen.',
+  '<b>Tallene:</b> Ledningens magnetfelt falder til det halve, når afstanden bliver dobbelt så stor. 1,7 ampere giver ca. 17 mikrotesla 2 cm væk, og det er lige så stærkt som den vandrette del af Jordens magnetfelt i Danmark.',
+  '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
+];
+
+export const ÆRLIGT = [
+  '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de kun nogle centimeter i timen. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
+  '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
+  '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Prøver du det selv, så brug et almindeligt AA-batteri, aldrig et genopladeligt, og hold kun forbindelsen et øjeblik.',
+];
