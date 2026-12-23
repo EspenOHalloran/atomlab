@@ -50,17 +50,9 @@ export const STÅ_PÅ_MÅNERNE = {
   trin: [
     {
       id: 'land',
-      // Kloden med den gule ring står fremme, mens man gætter. Jupiter står bag kameraet (svaret ses ikke).
-      spørg: 'Nu lander vi på Europa, hvor isen er brudt op. Hvor stor tror du, Jupiter ser ud på himlen derfra?',
-      gæt: {
-        valg: [
-          // (korte, så to står i samme række, og linjen ikke ruller på 844×390)
-          { tekst: 'Som en stjerne', svar: 'Den er meget større.' },
-          { tekst: 'Som Månen', svar: 'Endnu større.' },
-          { tekst: 'Over 20 gange Månen', svar: 'Ja, ca. 23 gange så bred.' },
-        ],
-      },
-      gør: 'Tryk på den gule ring for at lande.',
+      // Kloden med den gule ring står fremme. Jupiter står bag kameraet og ses først, når man er landet.
+      spørg: 'Nu lander vi på Europa, hvor isen er brudt op. Hvor stor ser Jupiter ud på himlen derfra?',
+      gør: 'Tryk på den gule ring for at lande, og hold øje med Jupiter.',
       så: 'Jupiter er ca. 23 gange så bred som fuldmånen hos os. Den står altid samme sted, for Europa vender altid samme side mod Jupiter.',
       mereSpørg: HVORFOR.højkant.spørg,
       mere: HVORFOR.højkant.svar,
@@ -68,18 +60,10 @@ export const STÅ_PÅ_MÅNERNE = {
     },
     {
       id: 'pusle',
-      // Kameraet stiger op og ser ned, og Galileos billede toner frem. Flagerne bliver gule og flyttes først, når man har
-      // gættet (eller rører dem), for ellers viste de svaret.
-      spørg: 'Fra oven ser du isflager, nogle store som en by. Hvad tror du, der er sket med isen?',
-      gæt: {
-        valg: [
-          // (de to korte først, så de står i samme række, og linjen ikke ruller på 844×390)
-          { tekst: 'Et nedslag', svar: 'Så ville der være et krater.' },
-          { tekst: 'Altid sådan', svar: 'Så ville stregerne på isen ikke være brudt over.' },
-          { tekst: 'Brudt op og flyttet', svar: 'Ja. Puslespillet viser det.' },
-        ],
-      },
-      gør: 'Træk de tre gule flager hen på de stiplede pladser.',
+      // Kameraet stiger op og ser ned, og Galileos billede toner frem. Isen står hel et øjeblik,
+      // og så bliver flagerne gule og glider fra hinanden.
+      spørg: 'Fra oven ser du isflager, nogle store som en by. Hvad er der sket med isen?',
+      gør: 'Træk de tre gule flager hen på de stiplede pladser, og hold øje med stregerne i isen.',
       så: 'Stregerne er lange rygge i isen, og de fortsætter fra flage til flage. Isen er brudt op og flyttet, måske fordi der var vand eller blød is lige under.',
       mereSpørg: 'Hvordan kan is bryde op?',
       mere: 'Forskerne tror, at vand eller blød is var kommet tæt på overfladen, måske kun ca. 3 km nede. Så kom flagerne fri, drev rundt og frøs fast igen. Ingen har set det ske.',
@@ -88,17 +72,9 @@ export const STÅ_PÅ_MÅNERNE = {
     {
       id: 'revne',
       // Enceladus fra kredsløb med den gule ring ved Damascus Sulcus. Saturn står bag kameraet, og fontænerne er slukket,
-      // mens man gætter (svaret må ikke ses).
-      spørg: 'Nu lander vi ved Enceladus\' sydpol, ved en af de fire lange revner i isen. Hvad tror du, du ser fra kanten?',
-      gæt: {
-        valg: [
-          // (korte, så de står i samme række, og linjen ikke ruller på 844×390)
-          { tekst: 'Ingenting', svar: 'Revnen er ikke tom.' },
-          { tekst: 'Lava', svar: 'Nej. Revnen er over 100 grader varmere end isen omkring, men stadig langt under frysepunktet.' },
-          { tekst: 'Damp og is', svar: 'Ja. Det sprøjter op af revnen.' },
-        ],
-      },
-      gør: 'Tryk på den gule ring for at lande.',
+      // til man flyver ned (de er overraskelsen).
+      spørg: 'Nu lander vi ved Enceladus\' sydpol, ved en af de fire lange revner i isen. Den er over 100 grader varmere end isen omkring, men stadig iskold.',
+      gør: 'Tryk på den gule ring for at lande, og hold øje med revnen.',
       så: 'Fontænerne sprøjter vand og is op fra havet under isen. Det meste falder ned igen som sne.',
       mereSpørg: HVORFOR_ENCELADUS.ringe.spørg,
       mere: HVORFOR_ENCELADUS.ringe.svar,
@@ -123,18 +99,10 @@ export const STÅ_PÅ_MÅNERNE = {
     },
     {
       id: 'disen',
-      // Titan fra kredsløb: en glat, orange kugle med den gule ring ved Ligeia Mare. Søerne ses ikke gennem disen, så
-      // svaret ses ikke, mens man gætter.
-      spørg: 'Titan har tyk luft og store søer ved nordpolen. Hvad tror du, søerne er lavet af?',
-      gæt: {
-        valg: [
-          { tekst: 'Vand', svar: 'Vand er frosset til is her.' },
-          { tekst: 'Lava', svar: 'Nej, det er alt for koldt.' },
-          { tekst: 'Flydende metan', svar: 'Ja.' },
-        ],
-      },
-      gør: 'Tryk på den gule ring ved Ligeia Mare, og fald ned gennem disen.',
-      så: 'Ved ca. −180 °C er metan flydende. Floden her løber i en kløft, der er flere hundrede meter dyb.',
+      // Titan fra kredsløb: en glat, orange kugle med den gule ring ved Ligeia Mare. Søerne ses ikke gennem disen.
+      spørg: 'Titan har tyk luft og store søer ved nordpolen. Men det er ikke vand, for her er vand frosset til is.',
+      gør: 'Tryk på den gule ring ved Ligeia Mare, og se, hvad der er under disen.',
+      så: 'Søerne er af metan, som er en gas hos os, men flydende ved ca. −180 °C. Floden her løber i en kløft, der er flere hundrede meter dyb.',
       // Jeres søns spørgsmål ved Titan 8. december 2026 (før: "Hvorfor ses jorden først langt nede?", som "Land med
       // Huygens" også siger)
       mereSpørg: HVORFOR_TITAN.liv.spørg,

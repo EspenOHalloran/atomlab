@@ -23,6 +23,7 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   const meter = (0.22 * AU) / (2 * SOLEN.radius);
   tjek('fodbolden: Jorden er et knappenålshoved (ca. 2 mm) 24 meter væk', Math.abs(jordenMm - 2.0) < 0.1 && Math.round(meter) === 24 && /knappenålshoved, 24 meter/.test(OVERBLIK.trin[2].så), `${jordenMm.toFixed(2)} mm, ${meter.toFixed(1)} m`);
   tjek('trin 1 og 4 siger, hvad man skal trykke på (de har ingen knapper, og klodsen viser ikke gør)', /Tryk på den\.$/.test(OVERBLIK.trin[0].spørg) && /tryk på ringen\.$/.test(OVERBLIK.trin[3].spørg));
+  tjek('Færre gæt: kun trin 3 har et gæt, og præcis ét svar er rigtigt', OVERBLIK.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'skala' && OVERBLIK.trin[2].gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1);
   tjek('B20: svar på alle gæt ("Prøv det!" gentager ikke gør), "Hvorfor …?" i trin 2 (højst tre sætninger), og gættet i trin 3 står alene',
     OVERBLIK.trin.every((t) => !t.gæt || t.gæt.valg.every((v) => v.svar && v.efter === 'Prøv det!')) && /^Hvorfor/.test(OVERBLIK.trin[1].mereSpørg)
     && sætningerI(OVERBLIK.trin[1].mere) <= 3 && OVERBLIK.trin[2].gæt.alene === true);
@@ -62,8 +63,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('trin 1: skiltet "Jorden" står i scenen i Så', sk1.length === 1 && sk1[0].tekst === 'Jorden' && sk1[0].inden, JSON.stringify(sk1));
   tjek('trin 1: når Jorden er fundet, er alle planeterne som før', !(await f((fl) => fl.inderst())) && (await f((fl, t) => t.kugleInfo('saturn').lys)) === 1);
   await klik('.fl-næste');
-  // Trin 2
-  await klik('.fl-gæt');
+  // Trin 2 (intet gæt, Færre gæt PR 6): skyderen og tællerne er fremme med det samme
   await f((fl) => fl.visMigNu()); // "Næste ›" før handlingen: viser den
   await vent((fl) => fl.fase() === 'så');
   tjek('trin 2: et år frem, Merkur over fire omgange og Jorden én, og alle otte har en hale', (await f((fl) => fl.omgange('merkur'))) === 4 && (await f((fl) => fl.omgange('jorden'))) === 1 && (await f((fl) => fl.haler())) === 8);

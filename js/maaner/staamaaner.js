@@ -74,6 +74,7 @@ const Y = new THREE.Vector3(0, 1, 0);
 const glat = (t) => t * t * (3 - 2 * t);
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const blødt = (s) => s - Math.sin(2 * Math.PI * s) / (2 * Math.PI); // blød start og slutning (0 til 1)
+const HEL_TID = 1.5; // s: isen står hel i turens trin 2, før flagerne glider fra hinanden
 const REJSE_TID = { væk: 1.6, mod: 2.4, ton: 0.35 }; // s: fra den ene måne og ind til den anden
 
 // Den måne, man står ved (til panelets side og undertitlen), og den måne, en knap med data-maane har valgt (fx "🧍 Stå
@@ -320,10 +321,6 @@ export default {
       forælder: vindue, mappe: new URL('maaner-landskab/', MAPPE), rolig: ROLIG,
       vedLagt: () => {},
       vedForbi: () => { if (kører()) forløbVink(STÅ_PÅ_MÅNERNE.vink.pusle); },
-    });
-    pusle.el.addEventListener('pointerdown', () => {
-      // Et tryk på billedet, mens man gætter, er det samme som at gå i gang (stilguiden B4)
-      if (kører() && trinNu === 'pusle' && forløbFase() === 'gæt') forløbRørt();
     });
     // Banetegningen (Enceladus, trin 4 og i laboratoriet, mens tiden går)
     // I laboratoriet står den foldet sammen, til man folder den ud (det huskes, mens man er her). I turens trin 4 står
@@ -607,7 +604,6 @@ export default {
     }
     function trykRing() {
       if (tilstand !== 'kredsløb') return;
-      if (kører() && forløbVenter() && forløbFase() === 'gæt') forløbRørt();
       land1();
     }
     // På isen: k = 1, kameraet står i (0, 1,7 m, 0), og man drejer hovedet (som L1)
@@ -1240,6 +1236,7 @@ export default {
     // ---------- Turen "Stå på månerne" (L2: trin 1-2 på Europa, L3: trin 3-4 på Enceladus) ----------
     const kører = () => kørerForløb() === STÅ_PÅ_MÅNERNE.id;
     let trinNu = null;
+    let helT = 0; // trin 2: sekunder, isen har stået hel
     let ventVink = 0;
     let tilLab = false;
     let baneStart = null; // land.dage, da ⏩ blev trykket i trin 4
@@ -1282,6 +1279,7 @@ export default {
         pusle: {
           start: () => {
             trinNu = 'pusle';
+            helT = 0;
             ventVink = 12;
             bane.vis(false);
             if (id !== 'europa') { rejsTil('europa', () => ståNu(() => pusleOp())); return; }
@@ -1474,8 +1472,8 @@ export default {
           { tekst: 'Forfra', gør: () => { labFærdig = false; pusle.nulstil(); pusle.start(); } },
         ] });
       }
-      // Trin 2: Flagerne bliver gule og flyttes, når man har gættet (eller rørt billedet)
-      if (kører() && trinNu === 'pusle' && tilstand === 'pusle' && pusle.fase === 'billede' && forløbFase() !== 'gæt') pusle.start();
+      // Trin 2: Isen står hel lidt, så man kan se den, og så bliver flagerne gule og glider fra hinanden
+      if (kører() && trinNu === 'pusle' && tilstand === 'pusle' && pusle.fase === 'billede' && (helT += dt) >= HEL_TID) pusle.start();
       // "Det så du": kameraet sænker sig ned på isen igen bag kortet (drejebogens afsnit 6, trin 2: "Bagefter")
       if (kører() && forløbFase() === 'slut' && tilstand === 'pusle') pusleNed();
       // Trin 4: Omgangen tælles fra, når tiden går hurtigt (⏩). Indtil da har ⏩ en gul ring.
@@ -1513,10 +1511,10 @@ export default {
         qPol.setFromUnitVectors(Y, polRet);
         qDrej.setFromAxisAngle(Y, -(land.tid / 24) * Math.PI * 2);
         drejHimmel(qPol.multiply(qDrej).multiply(himmelFra));
-        // Fontænerne og sneen (Enceladus): slukket, mens man gætter i trin 3 (svaret må ikke ses)
+        // Fontænerne og sneen (Enceladus): slukket i trin 3, til man flyver ned (de er overraskelsen)
         if (fontæner) {
           const styrke = fontæneStyrke(middelAnomali(land.dage * 24));
-          fontæner.vis = fontæneKontakt && !(kører() && trinNu === 'revne' && forløbFase() === 'gæt');
+          fontæner.vis = fontæneKontakt && !(kører() && trinNu === 'revne' && (tilstand === 'kredsløb' || tilstand === 'rejse'));
           const f = (verden.renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2))) * kamera.zoom;
           fontæner.opdater({
             tid, kamera, sol: land.sol, solH: Math.asin(klem(land.sol.y, -1, 1)), lys: (land.solLys / 3.2) * 2.2,

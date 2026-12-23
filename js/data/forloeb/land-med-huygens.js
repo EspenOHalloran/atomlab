@@ -39,49 +39,23 @@ export const LAND_MED_HUYGENS = {
     {
       id: 'slip',
       // Skiltene "Cassini" og "Huygens" står i scenen (js/maaner/landhuygens.js)
-      spørg: 'Titan er pakket ind i tyk, orange dis. Huygens skal ned i faldskærm. Hvor lang tid tror du, det tager?',
-      gæt: {
-        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
-        alene: true,
-        valg: [
-          { tekst: 'Et par minutter', svar: 'Meget længere.' },
-          { tekst: 'En halv time', svar: 'Længere endnu.' },
-          { tekst: 'Over to timer', svar: 'Ja, næsten to en halv time.' },
-        ],
-      },
-      gør: 'Tryk på Slip Huygens.',
-      så: 'Over to timer, for luften er tyk, og faldskærmen falder langsomt. Vi spoler frem.',
+      spørg: 'Titan er pakket ind i tyk, orange dis. Huygens skal ned gennem den i faldskærm.',
+      gør: 'Tryk på Slip Huygens, og hold øje med den lille sonde.',
+      så: 'Turen ned i faldskærm tager næsten to en halv time, for luften er tyk, og Huygens falder langsomt. Vi spoler frem.',
       ord: [],
     },
     {
       id: 'disen',
-      // Turen ned venter, til man har gættet (B13: ellers kunne kameraet vise svaret, mens man gætter)
+      // Turen ned starter med trinet, og kameraet svarer på spørgsmålet (Færre gæt PR 6)
       spørg: 'Ingen havde set Titans jord tæt på. Hvornår kan Huygens\' kamera se den gennem disen?',
-      gæt: {
-        valg: [
-          { tekst: 'Med det samme', svar: 'Højt oppe ser kameraet kun dis.' },
-          { tekst: 'Halvvejs nede', svar: 'Senere endnu.' },
-          { tekst: 'Først tæt på jorden', svar: 'Ja, ca. 30 km over jorden.' },
-        ],
-      },
       gør: 'Hold øje med Huygens\' kamera.',
       så: 'Først ca. 30 km over jorden kunne kameraet se jorden, halvt så højt som ventet. Fra lyse bakker løber spor af floder ned mod en flad, mørk slette.',
       ord: [],
     },
     {
       id: 'landet',
-      spørg: '700 m over jorden tænder Huygens en lampe. Hvad tror du, den skal bruge den til?',
-      gæt: {
-        // alene: Linjen rullede på 844×390 med knappen i samme række (B20, 30. november 2026)
-        alene: true,
-        valg: [
-          // (de to korte står først, så de kan stå i samme række, og linjen ikke ruller på 844×390)
-          { tekst: 'At se i mørket', svar: 'Der er tusmørke, ikke mørkt.' },
-          { tekst: 'At blive fundet', svar: 'Der er ingen til at finde den.' },
-          { tekst: 'At måle farven på jorden', svar: 'Ja. Derfor ved vi, hvilken farve jorden har.' },
-        ],
-      },
-      gør: 'Tryk på Land, og så på de to sten i de lyse ringe.',
+      spørg: 'Hernede er der tusmørke. 700 m over jorden tænder Huygens en lampe for at måle, hvilken farve jorden har.',
+      gør: 'Tryk på Land, og hold øje med lampen. Tryk så på de to sten i de lyse ringe.',
       så: 'Stenene er af is, hårde som sten ved ca. −179 °C. Huygens står i et tørt flodleje, som nok er gravet af flydende metan.',
       // B20 (planen afsnit 2): meget kold is er langt hårdere (ikke jævnt med kulden, fælden i fakta-faelder.md), og is er Titans "sten"
       mereSpørg: 'Hvordan kan is være hård som sten?',

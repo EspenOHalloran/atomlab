@@ -37,8 +37,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
   tjek('uret: Jorden har intet hørt efter 30 min, efter 100 min har Jorden hørt 0 t 33 min, ved Titan 1 t 40 min', LYSTID_S > 3600 && u1.tal === 'intet endnu' && u2.tal === '0 t 33 min' && u3.tal === '1 t 40 min', JSON.stringify([u1, u2, u3]));
   // Teksterne: to trin, gæt med svar, Så under 160 tegn, og fælden "kom ud af disen" står ingen steder
   const alt = JSON.stringify([LAND_MED_HUYGENS, SIDE, ETAPER]);
-  tjek('forløbet: fire trin (slip, disen, landet, tabt), gæt med svar, Så under 160 tegn, og ingen siger "ud af disen"', LAND_MED_HUYGENS.trin.map((t) => t.id).join() === 'slip,disen,landet,tabt'
-    && LAND_MED_HUYGENS.trin.every((t) => t.så.length <= 160 && t.gæt.valg.length === 3 && t.gæt.valg.every((v) => v.svar)) && !/ud af disen/i.test(alt) && /30 km/.test(LAND_MED_HUYGENS.trin[1].så), LAND_MED_HUYGENS.trin.map((t) => t.så.length).join());
+  tjek('forløbet: fire trin (slip, disen, landet, tabt), kun trin 4 har et gæt med ét rigtigt svar, Så under 160 tegn, og ingen siger "ud af disen"', LAND_MED_HUYGENS.trin.map((t) => t.id).join() === 'slip,disen,landet,tabt'
+    && LAND_MED_HUYGENS.trin.every((t) => t.så.length <= 160) && LAND_MED_HUYGENS.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'tabt' && LAND_MED_HUYGENS.trin[3].gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1 && !/ud af disen/i.test(alt) && /30 km/.test(LAND_MED_HUYGENS.trin[1].så), LAND_MED_HUYGENS.trin.map((t) => t.så.length).join());
   tjek('siden: Kort højst tre sætninger, højst fire spørgsmål, ESA\'s credit under Billeder og Ærligt talt om spoling og tegning', SIDE.kort.split(/\.\s/).length <= 3 && SIDE.emner.length <= 4 && SIDE.billeder.includes(KREDIT) && /spolet/.test(SIDE.ærligt) && /tegnet af os/.test(SIDE.ærligt));
   const kilder = readFileSync(new URL('../billeder/solsystem/KILDER.md', import.meta.url), 'utf8');
   tjek('KILDER.md har rækkerne for Huygens\' billeder (luften og jorden) med ESA\'s standardlicens', /huygens\/luft-1477\.webp[\s\S]*PIA07234[\s\S]*standardlicens/.test(kilder) && /huygens\/jorden\.webp[^\n]*PIA07232[^\n]*standardlicens/.test(kilder));
@@ -77,7 +77,6 @@ if (!process.argv.includes('--uden-browser')) {
   const sk1 = await skilte();
   tjek('trin 1 (B20): skiltene "Cassini" og "Huygens" står inden for scenen', sk1.map((s) => s.tekst).join() === 'Cassini,Huygens' && sk1.every((s) => s.inden), JSON.stringify(sk1));
   // Trin 1: "Slip Huygens" i linjen. Huygens glider fri, "Tre uger senere", turen ind med skæret, og faldskærmen
-  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="slip"]');
   await spol(3.5);
   const ind = await f((t) => ({ fase: t.scenen(), skær: t.skær(), h: t.huygens().hIndgang }));
@@ -96,10 +95,9 @@ if (!process.argv.includes('--uden-browser')) {
   const h0 = (await f((t) => t.ned())).h;
   await spol(2);
   const h1 = (await f((t) => t.ned())).h;
-  tjek('trin 2 (B13): turen ned venter, til man har gættet', h1 === h0, `${h0} ${h1}`);
+  tjek('trin 2: turen ned starter med trinet (intet gæt)', h1 < h0, `${h0} ${h1}`);
   tjek('trin 2: tidsknappen står på ⏩, og Huygens\' kamera viser billedet fra 147,7 km under 150 km', (await side.evaluate(() => window.atomlabTest.solsystem.tidsknap())) === 'hurtig' && (await f((t) => t.hurtig())));
-  await klik('.fl-gæt');
-  await spol(3); // (ca. 450 s i faldskærmen: under 147,7 km)
+  await spol(1); // (ca. 450 s i faldskærmen med de 2 s ovenfor: under 147,7 km)
   const højt = await f((t) => t.ned());
   await f((t) => t.skiftUr());
   const urJ = await f((t) => t.ned().ur);
@@ -127,7 +125,6 @@ if (!process.argv.includes('--uden-browser')) {
   await klik('.fl-næste');
   await vent((t) => t.trin() === 'landet');
   const før3 = await f((t) => ({ ...t.ned(), jorden: t.jorden() }));
-  await klik('.fl-gæt'); // (gættet står alene, B20: knappen kommer, når man har gættet)
   await klik('.fl-handling[data-knap="land"]');
   const tid3 = await side.evaluate(() => window.atomlabTest.solsystem.tidsknap());
   await spol(1.6);
