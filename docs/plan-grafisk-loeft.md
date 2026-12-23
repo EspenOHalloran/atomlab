@@ -62,7 +62,7 @@
 **Jeres valg:** "Brug Blender-bordet, det kører glat på Tab A11". Det bliver det rigtige bord, sammen med elektromagnetens batteri og afbryder ([prompten](prompt-blender-3.md)).
 
 **Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Intet af det bygges uden jeres go**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
-1. **Kvantebænken** (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
+1. **Kvantebænken. Jeres go 23. december 2026: "Ja, lav kvantebænken i Blender"** ([prompten](prompt-kvante-blender-1.md)) (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
 2. **Lys og farver** (`js/lys/bord.js`): bordet er næsten sort, og lampen, sprækken, prismet og holderne er enkle former. Lysstrålerne bliver i koden. Lyset skifter farve, så bagningen skal kunne dæmpes.
 3. **Ild** (`js/ild/bord.js`, `js/ild/gryde.js`): stage, gasbrænder, hane, gryde og bord. Kun former og overflader fra Blender. Flammens lys bliver i browseren, så det kan ikke bages.
 4. **Huygens-sonden** (`js/maaner/nedtur.js`): en rigtig ting, der findes fotos og tegninger af, og turens hovedperson. Billig, men kræver kildetjek.
