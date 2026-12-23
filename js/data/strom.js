@@ -52,6 +52,72 @@ export function ringRetning(y, z, strøm) {
   return { y: s * (z / r), z: s * (-y / r) };
 }
 
+// ---------- Spolen og stangmagneten (turens trin 4) ----------
+// Magneten er regnet som to poler på en linje (akse x, spolens midte er 0). Så meget af magnetens felt går gennem spolen, når
+// magnetens midte står ved x: 0 (langt væk) til knap 1 (helt inde), i gennemsnit over spolens ringe.
+export const MAGNET = { længde: 5.2, pol: 2.3 }; // cm, pol: fra midten ud til hver pol
+export const SPOLE = { længde: 4, radius: 1.3, ringe: 10 };
+export const TÆRSKEL = 1.4; // en lysdiode lyser først, når spændingen er høj nok (samme enhed som spænding())
+const RINGE = Array.from({ length: SPOLE.ringe }, (_, i) => (((i + 0.5) / SPOLE.ringe) - 0.5) * SPOLE.længde);
+const snit = (f) => RINGE.reduce((s, u) => s + f(u), 0) / RINGE.length;
+const side = (d) => d / Math.hypot(d, SPOLE.radius);
+const side1 = (d) => SPOLE.radius ** 2 / Math.hypot(d, SPOLE.radius) ** 3;
+export const gennemSpolen = (x) => snit((u) => (side(u - x + MAGNET.pol) - side(u - x - MAGNET.pol)) / 2);
+const ændring = (x) => snit((u) => (side1(u - x - MAGNET.pol) - side1(u - x + MAGNET.pol)) / 2);
+const MEST = Math.max(...Array.from({ length: 160 }, (_, i) => Math.abs(ændring(i / 20))));
+// Faradays lov: Spændingen er magnetens fart (cm/s) gange, hvor hurtigt feltet i spolen ændrer sig netop dér. + når magneten er på
+// vej ind (fra begge sider), − når den er på vej ud. Tallet er farten på det sted, hvor det virker bedst.
+export const spænding = (x, fart) => (ændring(x) / MEST) * fart;
+// Lampen: 0-1. Den røde lysdiode lyser ved +, den grønne ved −
+export const lysstyrke = (u) => (u <= TÆRSKEL ? 0 : 1 - Math.exp(-(u - TÆRSKEL) / 11));
+export const leder = (u) => Math.sign(u) * Math.max(0, Math.abs(u) - TÆRSKEL); // strømmen: ingen, før lampen lyser
+// Magneten flytter sig fra a til b på dt sekunder, i små skridt, så et hurtigt træk tværs gennem spolen giver begge farver
+export function flytMagnet(a, b, dt) {
+  const ud = { rød: 0, grøn: 0, strøm: 0 };
+  if (a === b || dt <= 0) return ud;
+  const trin = Math.max(1, Math.ceil(Math.abs(b - a) / 0.25));
+  for (let i = 0; i < trin; i++) {
+    const u = spænding(a + ((b - a) * (i + 0.5)) / trin, (b - a) / dt);
+    ud.rød = Math.max(ud.rød, lysstyrke(u));
+    ud.grøn = Math.max(ud.grøn, lysstyrke(-u));
+    ud.strøm += leder(u) / trin;
+  }
+  return ud;
+}
+
+// ---------- Vindmøllen (turens trin 5) ----------
+// En magnet på tværs af akslen drejer mellem to spoler, én over og én under. Vinklen er 0, når den røde ende peger på den øverste spole,
+// og farten er i radianer i sekundet. Feltet gennem spolerne følger cosinus til vinklen, så spændingen er farten gange sinus:
+// + (rød), når den røde ende er på vej hen mod den øverste spole, − (grøn), når den er på vej væk, uanset hvilken vej der drejes.
+export const MØLLE = {
+  mest: 1.4 * 2 * Math.PI, // højst 1,4 omgange i sekundet, så lampen blinker højst ca. 3 gange i sekundet (hurtige blink kan give anfald ved epilepsi)
+  vind: 0.8 * 2 * Math.PI, // farten, når vinden tager over
+  styrke: 2.6, // så meget spænding giver 1 radian i sekundet (samme enhed som spænding())
+};
+export const mølleSpænding = (vinkel, fart) => -Math.sin(vinkel) * fart * MØLLE.styrke;
+// Magneten drejer fra vinklen a til b på dt sekunder, i små skridt (som flytMagnet)
+export function drejMagnet(a, b, dt) {
+  const ud = { rød: 0, grøn: 0, strøm: 0 };
+  if (a === b || dt <= 0) return ud;
+  const trin = Math.max(1, Math.ceil(Math.abs(b - a) / 0.12));
+  for (let i = 0; i < trin; i++) {
+    const u = mølleSpænding(a + ((b - a) * (i + 0.5)) / trin, (b - a) / dt);
+    ud.rød = Math.max(ud.rød, lysstyrke(u));
+    ud.grøn = Math.max(ud.grøn, lysstyrke(-u));
+    ud.strøm += leder(u) / trin;
+  }
+  return ud;
+}
+// Vingernes fart et øjeblik efter. finger: fingerens fart rundt om navet (null: ingen finger). Den driver kun, når den er hurtigere end
+// vingerne eller går den anden vej, så et nyt strøg aldrig bremser. vind: farten, vinden giver (0: vindstille). Uden begge løber de ud på ca. 6 s
+export function mølleFart(fart, dt, { finger = null, vind = 0, mest = MØLLE.mest } = {}) {
+  const f = finger === null ? 0 : Math.max(-mest, Math.min(mest, finger));
+  if (Math.abs(f) > 0.4 && (f * fart <= 0 || Math.abs(f) > Math.abs(fart))) return fart + (f - fart) * (1 - Math.exp(-dt / 0.07));
+  if (vind && Math.abs(fart) < Math.abs(vind)) return fart + (vind - fart) * (1 - Math.exp(-dt / 0.9));
+  const ned = Math.max(Math.abs(vind), Math.abs(fart) - (0.25 * Math.abs(fart) + 0.55) * dt);
+  return Math.sign(fart) * Math.min(Math.abs(fart), ned);
+}
+
 // ---------- Panelets tekster i laboratoriet ----------
 export const PANEL = {
   slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },
@@ -82,10 +148,13 @@ export const MERE = [
   '<b>Strømmens retning er en aftale:</b> Man siger, at strømmen løber fra plus til minus. Aftalen er fra 1700-tallet, længe før nogen kendte elektronen. Elektronerne løber den anden vej, som du ser i ledningen.',
   '<b>Tallene:</b> Ledningens magnetfelt falder til det halve, når afstanden bliver dobbelt så stor. 1,7 ampere giver ca. 17 mikrotesla 2 cm væk, og det er lige så stærkt som den vandrette del af Jordens magnetfelt i Danmark.',
   '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
+  '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
 ];
 
 export const ÆRLIGT = [
   '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de langsommere end en snegl. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
   '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
   '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
+  '<b>Spolen og lampen:</b> Lampen er to lysdioder, en rød og en grøn, der vender hver sin vej. En rigtig spole skal have hundredvis af ringe, før en magnet i hånden kan få dem til at lyse. Her er der ti, så du kan se elektronerne.',
+  '<b>Vindmøllen</b> er forenklet. En stor vindmølle drejer meget langsommere, og ofte sidder der et gear mellem vingerne og generatoren. I nogle møller er magneten en fast magnet. I andre er den en spole med strøm i, en elektromagnet.',
 ];

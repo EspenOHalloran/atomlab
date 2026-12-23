@@ -36,7 +36,7 @@ export const VERDENER = [
   { id: 'atomer', navn: 'Atomer', tekst: 'Byg atomer af protoner, neutroner og elektroner, og mød alle 118 grundstoffer', motiv: 'vaerksted' },
   { id: 'kemi', navn: 'Kemi', tekst: 'Atomer, der sætter sig sammen og bytter partnere: molekyler og ild', motiv: 'ild' },
   { id: 'liv', navn: 'Liv', tekst: 'Livets opskrift i dine celler, og hvordan livet måske begyndte', motiv: 'liv' },
-  { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batteriet i din telefon, og lyset, der røber, hvad ting er lavet af', motiv: 'batteri' },
+  { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batteriet i din telefon, farvet lys og en magnet, der laver strøm', motiv: 'batteri' },
   { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
   { id: 'biblioteket', navn: 'Biblioteket', motiv: 'ordbog' },
   { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js
