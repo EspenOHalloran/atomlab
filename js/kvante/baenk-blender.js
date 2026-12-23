@@ -78,6 +78,7 @@ async function hentPynt() {
         m.geometry.setAttribute('position', new THREE.BufferAttribute(ny, 3));
         m.position.set(0, 0, 0);
         m.scale.set(1, 1, 1);
+        m.geometry.boundingBox = null; // (filens kasse er i de pakkede tal)
         m.geometry.computeBoundingSphere();
         return [m, Float32Array.from({ length: p.count }, (_, i) => ny[i * 3 + 2])];
       });

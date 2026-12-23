@@ -1,7 +1,7 @@
 // Lampen og skyggerne på kvantebænken (3D-reviewets nr. 5): billeder af hvert trin i turen og af laboratoriet, hvor tydelige
 // striberne er på detektoren, og hvad skyggen koster. Med FOER=<adresse> (fx main i et git worktree på en anden port) kommer
 // billederne før og efter ved siden af hinanden.
-// TAL=1: skriver også tegnekald, trekanter, hukommelse og hvor meget der er hentet. SCENE=1: kun 3D-billedet uden panelerne. BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
+// TAL=1: skriver også tegnekald, trekanter, hukommelse og hvor meget der er hentet. SCENE=1: kun 3D-billedet uden panelerne (SKJUL=1: også uden skilte, SKARP=2: dobbelt så skarpt). BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
 // Brug: [FOER=http://localhost:8766] node tests/vaerktoejer/kvante-lampe.mjs [pc|tablet|telefon] [scene …]   (tests/billeder/kvante-lampe)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -37,7 +37,7 @@ const navne = valgte.length ? valgte : Object.keys(SCENER);
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 // kameraer: scenen → kameraets plads fra den første udgave, så begge billeder er fra præcis samme vinkel
 async function tag(adresse, ekstra = '', kameraer = {}) {
-  const ctx = await b.newContext({ viewport: { width: MÅL[0], height: MÅL[1] }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
+  const ctx = await b.newContext({ viewport: { width: MÅL[0], height: MÅL[1] }, hasTouch: touch, isMobile: touch, deviceScaleFactor: Number(process.env.SKARP ?? 1) });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { striber: { taget: 1 }, toner: { taget: 1 }, bakken: { taget: 1 } } })));
   const p = await ctx.newPage();
   p.setDefaultTimeout(120000);
@@ -109,7 +109,7 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
     await p.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); globalThis.tegner = setInterval(() => verden.komponist.render(0), 300); });
     await p.waitForTimeout(700);
     const r = await p.evaluate(() => { const r = document.getElementById('kvanteVindue').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
-    if (s.kamera) await p.addStyleTag({ content: '#kvanteVindue * { visibility: hidden !important; }' });
+    if (s.kamera || process.env.SKJUL) await p.addStyleTag({ content: '#kvanteVindue * { visibility: hidden !important; }' });
     const billede = await p.screenshot({ type: 'jpeg', quality: 90, ...(process.env.SCENE ? { clip: r } : {}) });
     const mål = process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL;
     ud[navn] = { tal, billede, mål };
@@ -142,7 +142,7 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
     });
     for (const t of atomlabTest.kvante.blender()?.teksturer ?? []) tæl(t);
     return { tegnekald: calls, trekanter: triangles, billederMB: +mb.toFixed(1), formerMB: +(geo / 1e6).toFixed(2), shadere: r.info.programs.length };
-  })), `hentet: ${(bytes / 1e6).toFixed(2)} MB`);
+  })), `hentet: ${(bytes / navne.length / 1e6).toFixed(2)} MB`);
   await ctx.close();
   return ud;
 }
@@ -155,6 +155,7 @@ for (const navn of navne) {
   console.log(navn.padEnd(8), 'efter', JSON.stringify(efter[navn].tal));
   const to = [før?.[navn], efter[navn]].filter(Boolean).map((x) => `<img src="data:image/jpeg;base64,${x.billede.toString('base64')}" style="display:block">`);
   await lim.setViewportSize({ width: efter[navn].mål[0] * to.length, height: efter[navn].mål[1] });
+  if (process.env.SKARP) { writeFileSync(`${UD}/${enhed}-${navn}-efter.jpg`, efter[navn].billede); if (før) writeFileSync(`${UD}/${enhed}-${navn}-foer.jpg`, før[navn].billede); }
   await lim.setContent(`<body style="margin:0;display:flex">${to.join('')}</body>`);
   writeFileSync(`${UD}/${enhed}-${navn}.jpg`, await lim.screenshot({ type: 'jpeg', quality: 88 }));
 }
