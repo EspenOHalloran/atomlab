@@ -776,7 +776,7 @@ export const GÅDER = [
     størrelse: 25, // hele universet
     spørgsmål: 'Hvorfor udvider Universet sig hurtigere og hurtigere?',
     linje: 'Noget skubber, og ingen ved, hvad det er',
-    om: 'Galakserne fjerner sig fra hinanden, fordi rummet mellem dem vokser. Det har det gjort siden Big Bang. Men alt stof trækker i alt andet, så forskerne regnede med, at det gik langsommere og langsommere.',
+    om: 'Galakserne fjerner sig fra hinanden, fordi rummet mellem dem vokser. Det har det gjort siden Big Bang. Forskerne regnede med, at det gik langsommere og langsommere.',
     dato: 'Sådan stod det i december 2026',
     ord: ['moerkenergi'],
     trin: [

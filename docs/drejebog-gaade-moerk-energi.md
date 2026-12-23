@@ -9,6 +9,7 @@
 - `hvorfor: 'moerktAnti'` på trin 1 er udeladt: Kortet findes kun i [plan-moerkt-stof.md](plan-moerkt-stof.md) og er ikke bygget. I stedet står "Er det det samme som mørkt stof?" i nørd.
 - Teksterne i Så er samlet til to sætninger (reglen for alle kort). Indholdet er det samme.
 - "Er alle enige?": "De fleste er ikke overbevist" havde ingen kilde. Nu står der, at et andet hold regnede efter og fandt, at alderen næsten ikke ændrer noget (arXiv:2601.13785).
+- "Om" er kortere, så "Næste ›" kan ses på telefonen på langs. At stof trækker, står i linjen lige under.
 - Uret er en tidslinje, hvor kun mærket flytter sig (stilguiden A10). De stiplede ringe har to milliarder år imellem sig.
 
 ## Kortet (til `js/data/gaader.js`)

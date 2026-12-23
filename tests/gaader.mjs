@@ -282,7 +282,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4b: "Flyv ind" flyver ind i lyset og åbner kortet bagefter', flyver.flyver && !flyver.kort && ind, JSON.stringify(flyver));
   await page.keyboard.press('Escape');
   const ud = await K();
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8 && !atomlabTest.gaader.skinne().flyver());
+  const tændt = await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n && !atomlabTest.gaader.skinne().flyver(), påSkinnen().length);
   tjek('G4b: Esc går fra kortet til skinnen, kameraet trækker sig ud, og lysene tændes ("Der er flere.")',
     !ud.kort && ud.flyver && ud.tændte === 1 && ud.linje === 'Der er flere.' && tændt && await T(() => localStorage.getItem('atomlabGaaderSkinne') === '1'), JSON.stringify(ud));
   // Piletasten og knappen "større ›" flytter fokus op ad stien
@@ -567,7 +567,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const z = await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(atomlabTest.gaader.skinne().zoom())))));
   const kort = await vent(page, () => atomlabTest.gaader.vist()?.id === 'antistof');
   await page.keyboard.press('Escape');
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8);
+  const tændt = await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n, påSkinnen().length);
   tjek('G4b ROLIG: kameraet hopper (ingen flyvning), kortet åbner efter toningen, og lysene står tændt med det samme', z === 2 && kort && tændt, JSON.stringify({ z, kort, tændt }));
   await ctx.close();
 }
