@@ -19,7 +19,7 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 - Artefaktet "AtomLab Overblik" opdateres kun, når brugeren beder om det.
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-opgave ad gangen)
-1. **Kvantebænken til alle:** [prompten](prompt-kvante-blender-4.md) (Opus, high), på den første frie plads. Den er lille og må køre samtidig med Lys og farver, for den laver ikke modellen om.
+1. **Kvantebænken til alle:** [prompten](arkiv/prompt-kvante-blender-4.md) (Opus, high), på den første frie plads. Den er lille og må køre samtidig med Lys og farver, for den laver ikke modellen om.
 2. **Forsiden B:** [prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er, to sessioner), når `claude/negativ-dt` er merget.
 3. **Årstiderne, review og løft** (jeres ønske 23. december, "løftet lidt, både ui / ux og 3d"): [prompten](prompt-aarstider-review.md). Reviewet (Opus xhigh) kan startes på enhver fri plads, for det retter ingen kode. Bagefter bygges del A (Opus, high) uden nyt go, og del B venter på brugerens valg.
 4. **Bohr B1:** [prompten](prompt-bohr-2.md) (Opus, high), når `claude/ustabile-tests-2` er merget.
