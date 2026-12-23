@@ -2,6 +2,9 @@
 // 23. december 2026). Kilderne står i docs/fakta-videnskabsfolk/oersted.md. Uden DOM, så testene i Node kan læse dem.
 //
 // Ø1 (23. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
+// Ø2 (23. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/oersted.js, tegningen i js/bog/oersted.js), laboratoriets
+// kapitel "Tråden" og tallene bag: strømmen fra kasserne, nålens udslag og trådens temperatur.
+import { STRØM, udslag } from '../strom.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle fem opslag svarer på dette spørgsmål
@@ -18,8 +21,6 @@ export const FORSIDE = {
   portrætTekst: 'Malet af C.W. Eckersberg i 1822, to år efter forsøget.',
   portrætAlt: 'Hans Christian Ørsted med kort hår, bakkenbarter og et hvidt halstørklæde. Han ser til siden, tegnet som et gammelt kobberstik.',
   begynd: 'Begynd',
-  // Står nederst i bogen, så længe den kun har forsiden (js/bog.js). Forsvinder af sig selv, når OPSLAG får turen (Ø2)
-  påVej: 'Resten af bogen er på vej. Lige nu er der kun denne side.',
   // Introduktionen (drejebogen afsnit 4). Kun "1820": Ørsted skriver "i vinter", og dagen er usikker. De andre, der prøvede,
   // havde ikke lukket kredsen (Experimenta s. 1: "circulo galvanico cluso, non aperto, ut frustra tentaverunt ...")
   intro: {
@@ -30,4 +31,46 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
+  // Turen (Ø2 trin 1-2, Ø3 trin 3-4). Bagefter er opslaget et lille laboratorium
+  { id: 'fortaelling', slags: 'scene', titel: 'Den urolige nål' },
 ];
+
+// Vejene fra "Det så du". Turen er kun halv, til Ø3 er lavet, og det står her. her: man bliver i opslaget, som er laboratoriet
+export const VEJE = {
+  sætning: 'Turen er kun halv færdig. De næste trin og resten af bogen er på vej.',
+  veje: [
+    { tekst: 'Leg med kasserne', her: true, primær: true },
+    { tekst: 'Tag turen igen', igen: true },
+  ],
+};
+
+// ---------- Tallene bag nålen og tråden ----------
+export const KASSER = 20;
+// Med minus i den nordlige ende løber den aftalte strøm mod nord, og det er − i js/data/strom.js. Hver kasse giver 1/20 af de 1,7 A,
+// der giver 45° 2 cm væk (¾ tomme). Et rigtigt batteri i række giver først strøm, når alle kasser er fyldt ("Ærligt talt" i Ø6)
+export const strømMed = (antal) => (-STRØM * antal) / KASSER;
+// Det lille batteri i trin 1: Nålen ender 3,5° mod vest, og det første sving når ca. 5°
+export const SVAG_STRØM = -0.103;
+// Så meget drejer nålen med så mange kasser, i hele grader mod vest
+export const gradVest = (antal) => Math.round(-udslag({ strøm: strømMed(antal) }));
+// Trådens temperatur i kelvin. Den stråler det væk, strømmen giver: T⁴ følger strømmen i anden, så T følger kvadratroden. Rødt lys
+// kan ses fra ca. 800 K (4 kasser), og 1.850 K er hvidgult og under platins smeltepunkt (2.041 K)
+export const VARMEST = 1850;
+export const SYNLIG = 798;
+export const trådTemperatur = (antal) => Math.max(293, VARMEST * Math.sqrt(antal / KASSER));
+
+// Laboratoriet efter turen: kapitlet "Tråden" (Ø2). Ø3 giver "over, under og på tværs" og kapitlerne "Ting imellem" og "Andre nåle"
+export const FRI = {
+  igen: 'Fortæl det igen',
+  kapitler: [
+    { id: 'traad', tekst: 'Tråden', linje: 'Stryg hen over kasserne for at fylde dem. Et tryk på en fyldt kasse tømmer den.' },
+  ],
+  knapper: { fyld: 'Fyld alle', tøm: 'Tøm alle', kreds: 'Tråden på batteriet' },
+  svar: {
+    åben: 'Tråden er løs. Strømmen har ingen vej rundt, og nålen peger mod nord.',
+    kasser: (antal) => `${antal} af ${KASSER} kasser: Med minus mod nord drejer nålen ${gradVest(antal)}° mod vest.`,
+  },
+  // Skiltene i billedet (stilguiden B9)
+  skilte: { nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', minus: 'minus', plus: 'plus', batteri: 'batteri', løs: 'løs ende', tæller: (antal) => `${antal} af ${KASSER} kasser` },
+  alt: 'Et bord set lige oppefra, tegnet som et gammelt kobberstik. I midten et kompas med nord opad. En metaltråd er spændt ud over nålen fra nord til syd og går til et batteri ved siden af. Den nordlige ende går til minus.',
+};
