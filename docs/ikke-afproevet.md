@@ -291,7 +291,7 @@
   - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
-- **53. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
+- **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
   - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
