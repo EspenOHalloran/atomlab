@@ -47,7 +47,7 @@
 ## Ceres' tekster og det sidste (A3c, del 2, 22. december 2026)
 - **Siderne** `ceres`, `occator` og `ahuna` står i `SIDER` i `js/data/sider/asteroider.js` (kilderne i [fakta-asteroidebaeltet-ceres.md](../fakta-asteroidebaeltet-ceres.md)). `ÆRLIGT_CERES` og `PLETTER_TÆT` er delene i "Ærligt talt". Man kan komme til Ceres fra bæltets og Vestas side.
 - **Gløden om pletterne** bliver mindre, når kloden fylder mere (`tæt` i `tegnPletter`, 40-100 px i radius), så man ser to pletter.
-- **Højdekortene ved stederne har ingen mipmaps** (`mip: false` i `hent`, også Vestas). Med dem kom der prikkede kurver i Occators bund og rifler i kratervæggen, se [rodårsagen](../erfaringer/rodaarsager-grafik.md). Klodens eget højdekort har dem stadig, fordi det ses langt fra.
+- **Højdekortene ved stederne har ingen mipmaps** (`mip: false` i `hent`, også Vestas). Med dem kom der prikkede kurver i Occators bund og rifler i kratervæggen, se [rodårsagen](../erfaringer/rodaarsager-grafik.md). Klodens eget højdekort har dem, fordi det ses langt fra, og siden 23. december 2026 regnes de af højden selv (`hoejdemips.js`), så de svage riller på Vesta er væk.
 - **Skiltet "Salt"** har ingen ring (den lå oven i saltet). De andre skilte ved stederne har.
 - **Ahuna Mons ses fra 85 km og 24°** (før 74 km og 19°), så den slørede forgrund fylder mindre. Det skarpe kort er ca. 130 m pr. pixel. Skal forgrunden være skarpere, skal kortet laves i 2k af Dawns fotos (35 m pr. pixel).
 - **Teksturerne på tablet:** 48 MB ved Occator, højst 51 MB på vej fra Vesta (`MAAL=1` i værktøjet). Budgettet er 100 MB.

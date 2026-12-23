@@ -9,10 +9,12 @@
 // først pladsen (initTexture uden data), så strimlerne (texSubImage2D med UNPACK_SKIP_ROWS) og til sidst mipmaps. Fx
 // mars-8k.jpg i 16 billeder i stedet for ét på 127 ms på Tab A11. færdig kaldes først, når hele kortet er lagt ind, så
 // et halvt kort ses aldrig, og bliver kortet glemt midt i (man forlader planeten), slettes det fra grafikkortet.
+// Højdekort i to bytes (RGFormat) får deres mipmaps regnet af højden selv (hoejdemips.js), hver gang de lægges ind.
 // Et kort, der glemmes, mens det venter (29. november 2026), lukkes (ImageBitmap.close) og lægges aldrig ind bagefter.
 
 import * as THREE from 'three';
 import { verden } from '../scene3d.js';
+import { højdeMips } from './hoejdemips.js';
 
 const ROLIG_S = 0.3; // sekunder, kameraet skal have stået stille før et kort på forhånd
 const MAKS_S = 4; // sekunder, et kort på forhånd højst venter
@@ -29,6 +31,8 @@ let stilleFra = 0;
 
 // Læg tekstur t i grafikkortet, og kald færdig() bagefter. glemt(): kortet bruges ikke mere (det springes over).
 export function iGrafikkort(t, færdig, { rolig = false, glemt = () => false } = {}) {
+  // (onUpdate kaldes af Three.js, hver gang kortet er lagt ind, også hvis grafikkortet har mistet det og får det igen)
+  if (erHøjde(t)) t.onUpdate = regnHøjde;
   if (!verden.renderer) { færdig(); return; }
   kø.push({ t, færdig, rolig, glemt, fra: performance.now(), strimler: iStrimler(t) });
   if (!kører) {
@@ -36,6 +40,16 @@ export function iGrafikkort(t, færdig, { rolig = false, glemt = () => false } =
     sidstPos = sidstRet = null; // (en gammel måling fra sidst, køen kørte, tæller ikke)
     requestAnimationFrame(trin);
   }
+}
+
+// Er t et højdekort i to bytes med mipmaps? Så regnes de af højden selv. Et kort, der får plads, før strimlerne er lagt
+// ind (dataReady er false), venter til den sidste strimmel.
+const erHøjde = (t) => t.format === THREE.RGFormat && t.type === THREE.UnsignedByteType && t.generateMipmaps
+  && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter;
+function regnHøjde(t) {
+  const r = verden.renderer, tex = r?.capabilities.isWebGL2 && t.source.dataReady && r.properties.get(t).__webglTexture;
+  if (!tex || Math.max(t.image.width, t.image.height) > r.capabilities.maxTextureSize) return; // (gjort mindre af Three.js)
+  højdeMips(r.getContext(), tex, t.image.width, t.image.height);
 }
 
 // Har kameraet været roligt i ROLIG_S? Roligt er under ROLIG_FART af afstanden til målet (og radianer) i sekundet:
@@ -149,7 +163,8 @@ function strimmel(t, s) {
   if (s.y < b.height) s.antal = s.nr - 1 + Math.ceil((b.height - s.y) / s.rækker); // (resten med den nye størrelse)
   else s.antal = s.nr - 1;
   if (s.nr > s.antal && t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) {
-    gl.generateMipmap(gl.TEXTURE_2D);
+    if (erHøjde(t)) regnHøjde(t);
+    else gl.generateMipmap(gl.TEXTURE_2D);
   }
 }
 

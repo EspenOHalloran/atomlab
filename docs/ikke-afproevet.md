@@ -311,3 +311,8 @@
   - *Se efter:* Lander man det sted, knappen lovede? Hakker det, når clipsene springer op? Send teksten fra "Kopiér".
   - *Spørg bagefter:* Hvad har et atomkraftværk og en vindmølle til fælles?
   - *Godt nok:* Han kan sige, at begge drejer en generator, og elektromagneten kører uden at hakke.
+- **56. Mars uden riller i lyset (Tab A11 eller pc, ca. 3 min):** *Status prøve. Bjergenes lys havde riller og prikkede kurver, der ikke findes i virkeligheden.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, og vælg Mars.
+  - *Gør:* Flyv til Olympus Mons, Gale og Jezero, og drej langsomt rundt om stedet.
+  - *Se efter:* Er skråningerne rolige, uden riller, prikker eller flimmer? Hakker det mere end før, når man kommer frem?
+  - *Godt nok:* Ingen riller og ingen nye hak. Svage lodrette striber på bjerget i Gale er kendt og ligger i selve kortet.
