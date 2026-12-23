@@ -1,6 +1,6 @@
 # Prompt: Prøve med Blender, Ørsteds bord
 
-*Skrevet 23. december 2026 af orkestrator (20) efter jeres go samme dag: "Ja, lav prøven med Ørsteds bord i Blender". Overblikket: [plan-grafisk-loeft.md](plan-grafisk-loeft.md). Prøvelistens nummer: 62.*
+*Skrevet 23. december 2026 af orkestrator (20) efter jeres go samme dag: "Ja, lav prøven med Ørsteds bord i Blender". Overblikket: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md). Prøvelistens nummer: 62.*
 
 **Model og effort:** Opus, effort xhigh (første gang, svært at ramme). **Spor:** Strøm og magneter (bordet i 3D ligger i `js/strom/bord.js`. Ørsteds bog i Biblioteket er et kobberstik i 2D og røres ikke, så den kan køre samtidig med Videnskabsfolkene).
 

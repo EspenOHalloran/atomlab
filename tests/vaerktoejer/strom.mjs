@@ -1,7 +1,9 @@
 // Skærmbilleder af Strøm og magneter: turens trin og laboratoriet (fuld grafik).
 // Brug: node tests/vaerktoejer/strom.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/strom)
+// BORD=blender viser bordet fra Blender (?bord=blender), og filerne ender på -blender
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('strom');
+const BORD = process.env.BORD;
 const STØRRELSER = { pc: [1440, 900, false], tablet: [1024, 768, true], 'tablet-hoej': [768, 1024, true], telefon: [844, 390, true], 'telefon-hoej': [390, 844, true] };
 // trin: nummeret i turen. gør(l) stiller scenen op (l er atomlabTest.strom), og så spoles der s sekunder
 const SCENER = {
@@ -49,8 +51,9 @@ p.on('pageerror', (e) => console.log('pageerror:', e.message));
 p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
 for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   const s = SCENER[navn];
-  await p.goto(`${ADRESSE}/?test&scene=${navn}#strom`);
+  await p.goto(`${ADRESSE}/?test&scene=${navn}${BORD ? `&bord=${BORD}` : ''}#strom`);
   await p.waitForFunction(() => globalThis.atomlabTest?.strom?.synlig?.(), null, { timeout: 30000, polling: 100 });
+  if (BORD) await p.waitForFunction(() => atomlabTest.strom.blender(), null, { timeout: 30000, polling: 100 });
   if (s.trin) {
     // Er turen taget før, er prikkerne knapper, så man kan gå direkte til et trin
     await p.evaluate(async (n) => {
@@ -67,7 +70,7 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
     if (frys) verden.opdateringer.clear(); // (vent: -1: scenen står stille, så man ser lampen midt i et træk)
   }, [s.gør.toString(), s.s, s.vent === -1]);
   await p.waitForTimeout(s.vent === -1 ? 700 : s.vent ?? 1800);
-  await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
-  console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.strom.tilstand(), trin: atomlabTest.strom.trin() }))));
+  await p.screenshot({ path: `${UD}/${størrelse}-${navn}${BORD ? `-${BORD}` : ''}.png` });
+  console.log(`${UD}/${størrelse}-${navn}${BORD ? `-${BORD}` : ''}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.strom.tilstand(), trin: atomlabTest.strom.trin() }))));
 }
 await b.close();

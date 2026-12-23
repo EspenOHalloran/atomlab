@@ -28,6 +28,8 @@ const KÆDE = 0.62; // cm mellem elektronerne
 const FART = 1.5; // cm i sekundet pr. ampere (alt for hurtigt, "Ærligt talt")
 const LØFT_TID = ROLIG ? 0.01 : 1.1;
 const blød = (t) => t * t * (3 - 2 * t);
+// Prøven med bordet fra Blender (?bord=blender, js/strom/bord-blender.js). Uden det hentes intet af det
+const BLENDER = new URLSearchParams(location.search).get('bord') === 'blender';
 
 // Et bord af planker: mørkt træ med årer
 function træTekstur() {
@@ -190,7 +192,9 @@ export function lavNålebord() {
   nålSkær.renderOrder = 3;
   gruppe.add(nålSkær);
 
+  const førKilden = new Set(gruppe.children);
   const kilde = lavKilde(gruppe); // batteriet og afbryderen
+  const kildensFaste = gruppe.children.filter((o) => o.isMesh && !førKilden.has(o)); // soklerne og kontakterne
 
   // ---------- Ledningen og elektronerne (udseendet er Batteriets halvgennemsigtige ledning) ----------
   const ledningMat = new THREE.MeshStandardMaterial({ color: 0xe0803c, metalness: 0.45, roughness: 0.35, transparent: true, opacity: 0.42, depthWrite: false });
@@ -311,10 +315,27 @@ export function lavNålebord() {
   const drejet = () => blød(drejK) * TVÆRS;
   const feltNu = () => feltVedNål({ strøm: strømNu, cm: cm(), drejet: drejet() });
 
+  // Bordet fra Blender: De gamle former er skjult, mens det nye hentes, og kommer frem igen, hvis det ikke lykkes
+  let pynt = null;
+  if (BLENDER) {
+    const { batteri, arm } = kilde.dele;
+    const gamle = [plade, ...kildensFaste, ...[kompas, batteri, arm, nål, ...stativer, ...klemmer].flatMap((o) => o.children.filter((m) => m.isMesh))];
+    for (const m of gamle) m.visible = false;
+    import('./bord-blender.js')
+      .then((m) => m.lavPynt({ gruppe, plade, kompas, glas, stativer, klemmer, batteri, arm, nål, ledning: ledningMat, faste: kildensFaste, lampe }))
+      .then((p) => { pynt = p; glas.visible = !fri.til; }, (fejl) => {
+        console.warn('Bordet fra Blender kunne ikke hentes:', fejl);
+        for (const m of gamle) m.visible = true;
+        glas.visible = !fri.til;
+      })
+      .finally(() => { stod = false; });
+  }
+
   // flyttet: noget andet på bordet har flyttet sig (spolens magnet), så skyggen skal regnes igen
   function opdater(dt, kamera, flyttet = false) {
     ur += dt;
     let rørt = rejsning.opdater(dt) || flyttet;
+    pynt?.opdater(dt, drejK);
     if (!gruppe.visible) {
       if (rørt || !stod) lampe.nytSkygge();
       stod = !rørt;
@@ -441,6 +462,7 @@ export function lavNålebord() {
       if (id === 'nord') return v.set(3.2, 1.5, Z);
       return v.copy(nål.position);
     },
+    blender: () => (pynt ? { lag: pynt.lag(), teksturer: pynt.teksturer } : null), // (til testen)
     spids: (v) => v.set(NÅL_L * nål.scale.x, 0, 0).applyQuaternion(nål.quaternion).add(nål.position),
     langs: (v) => v.set(Math.cos(drejRad()), 0, Math.sin(drejRad())), // ledningens retning
     tilstand: () => ({ tændt: kilde.tændt(), vendt: kilde.vendt(), drejet: drejet(), strøm: strømNu, ampere, cm: cm(), grader: (n.v * 180) / Math.PI, iRo: iRo(n, feltNu()), fri: fri.til, vinkel: fri.vinkel, kæde, små: felt.antal() }),

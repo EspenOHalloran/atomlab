@@ -83,6 +83,7 @@ export function lavKilde(gruppe) {
   const fortegn = () => (vendt ? -1 : 1);
 
   return {
+    dele: { batteri, arm }, // (til bordet fra Blender, bord-blender.js)
     // Giver sand, mens noget bevæger sig (så skyggen skal regnes igen)
     opdater(dt) {
       let rørt = false;

@@ -1,0 +1,16 @@
+# Blender: modeller og bagt lys
+
+*Fra prøven med Ørsteds bord (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
+
+## Det, der virker
+- **Blender kører i skyen** uden skærm og grafikkort: `python3 -m venv <scratchpad>/bl` og `pip install bpy==5.3.1 OpenEXR pillow` (ca. 1 minut). Hele bordet bages på ca. 12 minutter på fire kerner. Bag med `--hurtig` (få samples), til formen er rigtig, og bag ikke, mens testene kører.
+- **Det, metallet spejler, er vigtigere end formen.** Messing i et mørkt rum ligner brun bronze. Store, bløde lyskilder (et lysende loft og en høj skærm til siden) giver guld, som når man fotograferer smykker. En lille, stærk pære giver blinke, der rammer gløden. De store lys er kun i spejlingen (`til_spejl`), ikke i det bagte lys.
+- **Del lyset i tre:** Lampen regnes i browseren, skyggerne fra det faste ganges på som et tal, og resten er bagt. Så kommer der ingen dobbelte skygger. Det, der kan flyttes, får sit eget lag, der toner væk.
+- **En lettere model til tabletten** er let, når formerne er lavet af et script: ét tal (`DETALJE`) halverer punkterne. Tænder og riller skal beholde deres antal, ellers bliver de bølgede.
+- **Sammenlign fra præcis den samme vinkel,** og lad værktøjet tjekke det. Et sving, der var ved at løbe ud, og bordets egen indgang flyttede kameraet, så "før" og "efter" ikke passede.
+
+## Faldgruber
+- **Pillow ganger farven med alfa,** når et RGBA-billede skaleres, og WebP smider farven væk, hvor alfa er 0. Kompassets røde N forsvandt. Skalér farve og alfa hver for sig, og gem med `exact=True`.
+- **Lys, der er bagt som nul, kan ikke regnes tilbage.** Under batteriets sokkel var det bagte lys nul, og da spolen kom på bordet, stod der rødlige firkanter. Bag også det tomme bord (`lys-tom.webp`, 1 KB), og ton over til det. Se altid bordet igennem med alt det, der kan stå på det.
+- **Billeder i en shader tæller ikke med,** når hukommelsen måles på materialerne. Tallet var 29 MB og skulle være 42 MB. Lad modulet selv give listen over sine teksturer.
+- **Ret ikke i filerne, mens et billedværktøj kører:** Siden hentede halvdelen af den nye kode og stod stille.

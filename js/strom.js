@@ -835,6 +835,7 @@ export function testAdgang() {
     elmagnet: () => ({ ...elmagnet.tilstand(), synlig: elmagnet.synlig() }),
     udf: () => ({ id: udf?.u.id ?? null, løst: udf?.løst ?? false, tid: udf?.tid ?? 0, klaret: [...klaret], kort: færdigInfo(), status: $('stromUdf').hidden ? '' : $('stromUdfStatus').textContent }),
     lab: () => lab,
+    blender: () => bord.blender(), // bordet fra Blender (?bord=blender), eller null
     prøvet: () => [...prøvet],
     ampere: sætAmpere,
     højde: (cm) => bord.højde(cm, true),
