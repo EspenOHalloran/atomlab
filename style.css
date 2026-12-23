@@ -2112,6 +2112,37 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @container (min-width: 820px) { #opdagelser .ng.fundet .tg-side:has(.tg-efter:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); width: min(100%, 980px); column-gap: 24px; align-items: center; } }
 @container (max-width: 600px) and (min-height: 340px) { #opdagelser .ng { grid-template-rows: clamp(165px, calc(100cqh - 258px), 380px) auto auto; height: auto; min-height: 0; align-content: start; } #opdagelser .ng-brikker { flex-direction: column; align-items: center; gap: 5px; } #opdagelser .ng-brik { width: min(100%, 300px); min-height: 44px; } #opdagelser .ng .tg-linje { font-size: 15px; line-height: 1.3; } #opdagelser .ng .tg-linje.løst { font-size: 17px; } }
 @media (max-height: 500px) and (orientation: landscape) { #opdagelser .ng { grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); grid-template-rows: auto minmax(0, 1fr); height: calc(100cqh - clamp(0px, 2vh, 24px)); min-height: 0; gap: 6px 12px; } #opdagelser .ng-kort { grid-row: 1 / -1; } #opdagelser .ng-brikker { flex-direction: column; flex-wrap: nowrap; gap: 5px; } #opdagelser .ng-brik { min-height: 44px; font-size: 15px; } #opdagelser .ng .tg-side { max-height: 100%; overflow-y: auto; gap: 5px; } #opdagelser .ng .tg-linje.løst { font-size: 15px; } #opdagelser .ng .tg-idag { font-size: 13px; } #opdagelser .ng .tg-idag .tg-idag-titel { font-size: 15px; } }
+#opdagelser .ng.del2 { grid-template-rows: minmax(290px, 1fr) auto; } /* Del 2 (N4b, js/bog/newton-lineal.js): Månen på linealen, navnene som knapper over og under den, og stregernes ender under */
+#opdagelser .ng:is(.bro, .del2) .ng-brikker { display: none; }
+#opdagelser .ng-bro { margin: 0; max-width: 40em; font-size: 16px; line-height: 1.4; }
+#opdagelser .ng-lineal { position: absolute; left: 0; right: 0; top: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+#opdagelser .ng-sted { position: absolute; z-index: 1; min-height: 44px; padding: 0; border: 0; background: none; color: var(--bog-blaek); font: 15px/1 var(--bog-skrift); white-space: nowrap; cursor: pointer; }
+#opdagelser .ng-sted span { display: block; padding: 6px 7px; border: 1px solid #0f5678; border-radius: 14px; background: color-mix(in srgb, #5cc4f2 14%, var(--bog-papir)); }
+#opdagelser .ng-sted b { font-weight: bold; font-variant-numeric: normal; }
+#opdagelser .ng-sted[aria-pressed="true"] span { border-color: #8a5204; background: #f6d58d; }
+#opdagelser .ng-sted:focus-visible { outline: none; }
+#opdagelser .ng-sted:focus-visible span { outline: 3px solid #c9a24a; }
+#opdagelser .ng-greb { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #5cc4f2; border-radius: 50%; box-shadow: 0 0 0 1.5px #0f5678, 0 0 12px rgba(92, 196, 242, 0.8); cursor: grab; }
+#opdagelser .ng-greb::before, #opdagelser .ng-greb::after { content: '‹'; position: absolute; top: 50%; right: calc(100% + 5px); font: bold 26px/0 var(--bog-skrift); color: #0f5678; }
+#opdagelser .ng-greb::after { content: '›'; right: auto; left: calc(100% + 5px); }
+#opdagelser .ng-lineal.rørt .ng-greb::before, #opdagelser .ng-lineal.rørt .ng-greb::after { display: none; }
+#opdagelser .ng-greb:focus-visible { outline: 3px solid #c9a24a; outline-offset: 3px; }
+#opdagelser .ng-lineal.trækkes, #opdagelser .ng-lineal.trækkes .ng-greb { cursor: grabbing; }
+@media (prefers-reduced-motion: no-preference) { #opdagelser .ng-lineal:not(.rørt) .ng-greb::before { animation: ng-vink 1.3s ease-in-out infinite; } #opdagelser .ng-lineal:not(.rørt) .ng-greb::after { animation: ng-vink 1.3s ease-in-out infinite reverse; } }
+@keyframes ng-vink { from, to { transform: translateX(3px); } 50% { transform: translateX(-3px); } }
+#opdagelser .ng-regn { width: min(100%, 40em); box-sizing: border-box; text-align: left; } /* "Se regnestykket" (js/bog/newton-regn.js) */
+#opdagelser .ng-regn-valg { display: flex; flex-wrap: wrap; gap: 8px; }
+#opdagelser .ng-regn-tal { min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--bog-blaek) 45%, transparent); border-radius: 22px; background: transparent; color: var(--bog-blaek); font: inherit; font-size: 15px; cursor: pointer; }
+#opdagelser .ng-regn-tal[aria-pressed="true"] { background: var(--bog-blaek); color: var(--bog-papir); }
+#opdagelser .ng-regn-linje { position: relative; min-height: 1.9em; padding: 4px 0; font-size: 25px; }
+#opdagelser .ng-regn-tekst { font-size: 15px; line-height: 1.4; }
+#opdagelser .ng-regn-knapper { display: flex; align-items: center; gap: 12px; }
+#opdagelser .ng-regn-knapper .knap { min-width: 44px; min-height: 44px; background: transparent; color: var(--bog-blaek); border-color: rgba(60, 40, 20, 0.45); }
+#opdagelser .ng-regn-knapper .knap:disabled { opacity: 0.35; }
+#opdagelser .ng-regn-nr { font-size: 14px; font-variant-numeric: tabular-nums; }
+#opdagelser .ng-regn-note { font-size: 14px; opacity: 0.8; }
+@container (max-width: 600px) and (min-height: 340px) { #opdagelser .ng.del2 { grid-template-rows: clamp(290px, calc(100cqh - 84px), 470px) auto; } #opdagelser .ng-bro { font-size: 15px; } #opdagelser .ng-sted { font-size: 14px; } #opdagelser .ng-sted span { padding: 6px 5px; } }
+@media (max-height: 500px) and (orientation: landscape) { #opdagelser .ng.del2, #opdagelser .ng.bro { grid-template-rows: minmax(0, 1fr); } #opdagelser .ng-bro { font-size: 14px; line-height: 1.3; } #opdagelser .ng .ng-regn { padding: 6px 10px; } #opdagelser .ng-regn .lg-regn-krop { gap: 4px; margin-top: 4px; } #opdagelser .ng-regn-linje { font-size: 21px; padding: 0; } #opdagelser .ng-regn-tekst { font-size: 14px; } }
 #opdagelser .ag-forord { display: grid; justify-items: center; gap: 14px; width: min(620px, 100%); margin: 0 auto; } /* Introduktionen før gåden (18. november 2026): en side bogtekst med det store forbogstav */
 #opdagelser .ag-sted { margin: 0; font: italic 18px/1.2 var(--bog-skrift); letter-spacing: 0.04em; opacity: 0.75; }
 #opdagelser .ag-forord-tekst { margin: 0; justify-self: stretch; font: 19px/1.5 var(--bog-skrift); text-align: justify; hyphens: auto; }
