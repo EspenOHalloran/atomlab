@@ -316,3 +316,8 @@
   - *Gør:* Flyv til Olympus Mons, Gale og Jezero, og drej langsomt rundt om stedet.
   - *Se efter:* Er skråningerne rolige, uden riller, prikker eller flimmer? Hakker det mere end før, når man kommer frem?
   - *Godt nok:* Ingen riller og ingen nye hak. Svage lodrette striber på bjerget i Gale er kendt og ligger i selve kortet.
+- **60. "+ ca. 200 MeV" og "Flyv ind" (Tab A11, telefonen eller pc'en, ca. 2 min, gerne sammen med nr. 54):** *Status prøve. To små rettelser.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor og https://espenohalloran.github.io/atomlab/#gaader
+  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Åbn så et kort i Gåderne, gå tilbage med "Gåderne" i stien øverst, og tryk på "Flyv ind" med det samme, mens kameraet stadig flyver.
+  - *Se efter:* Kan teksten under kernen og navnene på de to stumper læses samtidig? Flyver kameraet ind igen efter trykket?
+  - *Godt nok:* Ja til begge. Ser teksten forkert ud under kernen, så sig det.
