@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Bohrs faktagrundlag).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Bohrs drejebog).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsted Ø6, "Om Ørsted"** ([koden](../kode/opdagelser-oersted.md), Opus høj). Bogen er hel. Den sidste side svarer på "Var det et tilfælde?", "Se ringen, Ørsted aldrig så ›" åbner de små nåle i Strøm og magneter, og kortet dér og aluminium i Det periodiske system fører tilbage. Faktatjekket fandt en fejl i drejebogen: Ilt og brint afløste surstof og vandstof ([teksterne](../fakta-videnskabsfolk/oersted-tekster.md) afsnit 4). Siden er set igennem på skærmbilleder på pc, tablet og telefon, begge veje. Status prøve (Ikke afprøvet nr. 68).
+**Senest lavet (23. december 2026): Bohrs drejebog** ([drejebog-bohr.md](../drejebog-bohr.md), "Det umulige atom", Opus xhigh i stedet for Fable). Syv opslag: Turen har tre trin (faldet, fire streger og reglen), gåden er stjernens streger, og så kommer uenigheden med Einstein, Bells idé som en leg med svarsedler, papirerne og "Om Bohr". Otte byggetrin (B1-B8). De usikre fakta er slået op ([bohr.md](../fakta-videnskabsfolk/bohr.md)). **Mangler original:** Einsteins to breve (Princetons side er lukket). Bogen kan bygges uden dem.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -17,11 +17,15 @@
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
 6. **Ørsted** (bog nr. 4) er færdig (Ø1-Ø6, 23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-oersted.md) afsnit 13 og nr. 68 i "Ikke afprøvet").
-7. **Bohr** (bog nr. 7) har jeres go fra 23. december 2026, med uenigheden med Einstein og brevene. **Faktagrundlaget er lavet** samme dag ([bohr.md](../fakta-videnskabsfolk/bohr.md), også rettighederne og Bells idé som et spil). **Næste er drejebogen:** [prompt-bohr-1b.md](../prompt-bohr-1b.md) (Opus xhigh, ny session). Brevenes tyske tekst mangler, fordi Princetons side var lukket.
+7. **Bohr** (bog nr. 7): Drejebogen er skrevet. **Næste er B1, forsiden:** [prompt-bohr-2.md](../prompt-bohr-2.md) (Opus høj, ny session). Når `einsteinpapers.press.princeton.edu` er åbnet, slås brevene op i en lille session (drejebogen afsnit 9, ark 3 og 4).
 8. **Derefter** venter Curie og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
-Ingen åbne lige nu.
+**Bohrs bog (ubesvaret, [drejebogen](../drejebog-bohr.md) afsnit 16):**
+1. Hvad skal bogen hedde? Anbefaling: "Det umulige atom". Eller "Reglen uden forklaring".
+2. Hvor meget skal uenigheden med Einstein fylde? Anbefaling: halvdelen, i alt syv sider. Eller én side, i alt fem.
+3. Må man selv vælge, om man holder med Einstein eller Bohr? Anbefaling: ja, der er intet rigtigt svar.
+4. Hvor skal forsøget, der prøvede Einsteins idé, være? Anbefaling: en leg med sedler i bogen nu og 3D i Kvantefysik senere.
 
 **Jeres svar 23. december 2026 om Newtons to gæt: "Behold A"** (givet i orkestratorens chat). `GÆT_8` og `GÆT_URE` bliver, som de er. Valgene står i [drejebogen](../drejebog-newton.md) afsnit 16.
 

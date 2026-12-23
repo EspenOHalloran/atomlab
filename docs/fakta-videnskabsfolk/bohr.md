@@ -15,8 +15,10 @@
 | Han regnede konstanten i hydrogens formel ud af elektronens ladning og masse og Plancks tal: ca. 3,1 · 10¹⁵ mod målt 3,290 · 10¹⁵. Forskellen (ca. 6 %) lå inden for usikkerheden på datidens målinger | 1913 (hans tal regnet efter: 3,105 · 10¹⁵) | Sikker |
 | **Han gav stjernens linjer til helium:** Pickering havde fundet linjer i stjernen ζ Puppis, som man troede var hydrogens. Bohrs model kunne ikke lave dem med hydrogen, men helt naturligt med helium, der har mistet én elektron. "Every second of the lines" falder sammen med hydrogens | 1913, § 2; W "Bohr model" | Sikker |
 | Heliums linjer til trin 4, regnet (nm i luft): 656,0 · **541,2** · 485,9 · **454,2** · 433,9. Hydrogens: 656,3 · 486,1 · 434,0. Hver anden ligger altså næsten oven i en af hydrogens (0,3 nm fra) | regnet med R = 109.722 cm⁻¹ for helium | Sikker (regnet) |
-| Forsøg i Rutherfords laboratorium med rent helium viste kort efter, at linjerne var heliums (Evans, 1913) | efter hukommelsen | Usikker, slås op |
-| Einstein kaldte modellen "the highest form of musicality in the sphere of thought" (skrevet sent i hans liv) | W, efter Pais 1982, s. 416 | Ret sikker. Slå den tyske tekst op (Einsteins selvbiografi, 1949) |
+| E.J. Evans fandt stregerne i et rør med helium uden spor af hydrogens (*Nature* 92, s. 5, 4. september 1913). Fowler var ikke overbevist med det samme (samme bind, s. 95), og Bohr svarede (s. 231) | nature.com (indledningerne læst, resten i et søgeresultat), slået op 23. december 2026 | Sikker (artiklen og året). Ret sikker: "uden spor af hydrogens" og at Evans var i Manchester (nævnt i hans artikel fra 1916) |
+| **Bohr sagde selv, at reglen gik imod det, man vidste:** "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts" | 1913, s. 7 (OCR) | Sikker |
+| **Lyset fra et fald efter de gamle regler** ville glide gennem alle farver: bølgelængden er 45,6 nm · (r/a₀)^1,5, altså rødt ved 6,2 a₀ og violet ved 4,3 a₀. Fra a₀ når lyset 4,7 mm, før atomet er væk | regnet 23. december 2026. Bohr skriver selv "greater and greater frequency" (s. 4) | Sikker (regnet) |
+| Einstein kaldte modellen "the highest form of musicality in the sphere of thought" (skrevet sent i hans liv) | W, efter Pais 1982, s. 416 | Ret sikker. Den tyske tekst blev ikke fundet 23. december 2026, så den bruges ikke som citat |
 
 **Tallene til en 13-årig:** Elektronen i den inderste ring ville i Bohrs model løbe ca. 6,6 millioner milliarder gange rundt i sekundet med ca. 2.200 km/s (regnet). Uden reglen ville atomet falde sammen på ca. 1,6 · 10⁻¹¹ s (fakta-kvantefysik afsnit 2).
 
@@ -27,7 +29,7 @@
 | **Større atomer:** Modellen kunne ikke forklare det meste af lyset fra atomer med flere elektroner | W | Sikker |
 | **Ringene i 1913 var i forkert rækkefølge:** 6 = (2, 4), 7 = (4, 3), 8 = (4, 2, 2), 10 = (8, 2), 11 = (8, 2, 1) | 1913, s. 496-497 | Sikker |
 | I 1922 rettede han det selv: lukkede skaller med fx 2, 8 og 18 | W "Bohr model" | Ret sikker |
-| Ud fra det sagde han, at grundstof 72 måtte ligne zirkonium. Coster og de Hevesy fandt det i København og kaldte det **hafnium** efter byens latinske navn | W "Niels Bohr" | Ret sikker (året 1922-23 slås op) |
+| Ud fra det sagde han, at grundstof 72 måtte ligne zirkonium. Coster og de Hevesy fandt det i København og kaldte det **hafnium** efter byens latinske navn | W "Niels Bohr" | Sikker: fundet sidst i 1922, trykt i *Nature* 20. januar 1923 (Niels Bohr Institutets side og nature.com, set i et søgeresultat) |
 | **Det, der blev stående:** trinene, og at lysets farve er forskellen mellem to trin | fakta-kvantefysik afsnit 2 | Sikker |
 
 ## 3. Uenigheden: Solvay, 1935, Bell og forsøgene
@@ -57,8 +59,8 @@
 | Einstein skrev til Bohr efter deres første møde i 1920, at få mennesker havde givet ham sådan en glæde bare ved at være der (Berlin, **2. maj 1920**) | *Collected Papers of Albert Einstein* (CPAE) bd. 10, dok. 4 (Princetons side set i et søgeresultat); W | Sikker (datoen og indholdet), tysk tekst mangler |
 | Einsteins pris var for 1921, men blev først uddelt i 1922, samme år som Bohrs | nobelprize.org | Sikker |
 | De blev fotograferet sammen i Ehrenfests hjem i Leiden 11. december 1925 | Commons; W | Sikker |
-| Historien om sporvognen i København, hvor de kørte for langt frem og tilbage, fordi de talte sammen | efter hukommelsen (Bohr fortalte den selv sent i livet) | Usikker, slås op |
-| Bohrs sidste tegning på tavlen, aftenen før han døde, var Einsteins kasse | efter hukommelsen | Usikker, slås op |
+| Historien om sporvognen i København, hvor de kørte for langt frem og tilbage, fordi de talte sammen | Bohrs egen fortælling, citeret i en biografi (set som uddrag på Goodreads 23. december 2026) | Ret sikker som *Bohrs fortælling*. Året og interviewet er ikke fundet |
+| Da Bohr døde, stod Einsteins kasse tegnet på tavlen i hans arbejdsværelse | Rovelli, *Reality Is Not What It Seems* (uddrag set 23. december 2026) | Ret sikker. "Aftenen før" er **ikke** bekræftet og bruges ikke |
 
 ## 5. Brevene (skal slås op, før de bruges)
 De tyske tekster ligger i Einsteins samlede papirer på `einsteinpapers.press.princeton.edu`, som var lukket i miljøet 23. december 2026. **Ingen tysk ordlyd her er bekræftet.** Det, der står på nettet, er oftest oversat til engelsk (og nogle gange oversat tilbage til tysk).
@@ -104,14 +106,14 @@ De tyske tekster ligger i Einsteins samlede papirer på `einsteinpapers.press.pr
 - "EPR er fri, fordi Einstein er død for over 70 år siden." Se afsnit 6.
 
 ## 8. Bells idé som et spil, en 13-årig kan regne efter
-*Regnet 23. december 2026. Idéen er David Mermins (1980'erne, efter hukommelsen, slås op).*
+*Regnet 23. december 2026. Idéen er David Mermins: "Bringing home the atomic world: Quantum mysteries for anybody", American Journal of Physics 49, s. 940 (1981), slået op samme dag.*
 - To venner sidder i hver sit rum. Hver får ét af **tre spørgsmål** og svarer ja eller nej. **Regel 1:** Får de samme spørgsmål, skal de *altid* svare det samme. **Regel 2:** Får de forskellige spørgsmål, skal de svare det samme så *sjældent* som muligt.
 - **Den bedste aftale:** Regel 1 tvinger dem til at have den samme svarseddel. Der er tre spørgsmål og kun to svar, så mindst to af svarene er ens. Derfor svarer de det samme i **mindst 1 ud af 3** af de forskellige tilfælde. Det kan man selv opdage ved at prøve alle otte sedler.
 - **Sammenfiltrede lyspartikler:** 1 ud af 4 (cos² 60°, tre filtre med 60° imellem). Ingen seddel kan komme så langt ned.
 - **Hvor mange forsøg:** 1/3 og 1/4 ligger 2,7 standardafvigelser fra hinanden efter 200 forsøg og 3,8 efter 400. Lad spillet køre mindst 400, ellers kan tilfældet snyde.
 - **Ærligt:** De rigtige forsøg bruger andre vinkler og to stillinger på hver side (dér er grænsen 75 % og kvantefysikken 85,4 %), og målerne er ikke perfekte.
 
-## 9. Til drejebogen (forslag, intet er besluttet)
+## 9. Til drejebogen (forslag, brugt i [drejebog-bohr.md](../drejebog-bohr.md), som gælder)
 1. **Det, bogen giver, og de andre ikke giver:** "Elektronens trin" (Lys og farver) *viser* trinene, og "Atomets toner" (Kvantefysik) *forklarer* dem. Bogen handler om modet: Bohr satte en regel, han ikke kunne begrunde, den passede, og hans ven sagde nej.
 2. **Turen:** atomet, der burde falde sammen (wow: det går ned i en spiral og blinker), reglen, og stjernens linjer. **Gåden:** "Hvis linjer er det?" (ζ Puppis: hver anden passer til hydrogen, de andre er heliums). Den bruger ikke trappen, som de to andre dele har.
 3. **Bogens anden halvdel:** opslaget "Vennen, der sagde nej" med Ehrenfests foto, brevet fra 1920 og terningerne, og så Bells spil.
