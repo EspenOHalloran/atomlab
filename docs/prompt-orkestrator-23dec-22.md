@@ -17,11 +17,15 @@ Navngiv chatten "Orkestrator · 23. december (22)". Læs [prompt-orkestrator.md]
 - **"Ja, det er fint med bøgerne":** Bohr kommer lige efter Ørsted, først fakta og drejebog. **"Kan vi komme ind på Bohrs interaktion med Einstein og deres uenigheder?"** og **"Måske nogle af brevene?"**: Begge dele skal med, se [ideer.md](ideer.md) under "Bohr og Einsteins uenighed". Curie og Lehmann kræver stadig et go.
 - Artefaktet "AtomLab Overblik" opdateres kun, når brugeren beder om det.
 
+## Venter på brugerens svar (spurgt af (21), gentag ikke i hver besked)
+- **Forsiden: A eller B?** (anbefaling B). Brugeren har fået billederne og er spurgt tre gange. (21) har sagt, at underteksten, "atomkernen … universet", regnbueringen og de 30 lys fjernes, og at "Overrask mig" kun står på Ture-kortet, medmindre brugeren siger nej. Underteksten fjernes først efter svaret.
+- **Mere Blender:** kvantebænken først? Brugeren har fået listen og billedet af de fem kandidater.
+
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).** Når en bliver fri, tages det næste, der ikke støder sammen med et spor, der kører:
 1. **Forsiden, PR 1 med de små fejl kører** (Småting, nr. 67): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje i [review-karrusel.md](review-karrusel.md). Gælder både ved A og B.
 2. **Forsiden, PR 2:** brugerens valg af A eller B (spurgt 23. december kl. 17.25, anbefaling B). Ved B laves billederne og telefonen først som skitse, som brugeren ser, før der bygges (xhigh). Skitserne ligger på `claude/review-karrusel-skitse`, som ikke må merges.
-3. **Ørsteds bog:** Ø5 kører (nr. 65), så Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`, og i "Ærligt talt" skal stå, at nålens retning med jern er valgt og ikke regnet.
+3. **Ørsteds bog:** Ø5 er merget (#909). Ø6 "Om Ørsted" kører (nr. 68), og så er bogen hel.
 4. **Blender-bordet** kører (nr. 66). De fem kandidater i [plan-grafisk-loeft.md](plan-grafisk-loeft.md) kræver brugerens go. Orkestratoren anbefalede kvantebænken først.
 5. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
 6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Næste er fx `grafik` "SMAA, 25 → 26" og Europas skygger.
