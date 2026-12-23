@@ -255,3 +255,8 @@
   - *Se efter:* Trykker han på afbryderen i scenen eller på knappen? Holder han øje med nålen, når batteriet vender? Kan han trække nålen hele vejen rundt med en finger, også over ledningen? Kommer der en lyd fra ham, når ringene breder sig ud? Kører det glat, når alle ringene er fremme?
   - *Spørg bagefter:* Hvad fik nålen til at dreje? Hvad skete der, da batteriet blev vendt? Hvad er et magnetfelt?
   - *Godt nok:* Han kan sige, at strøm laver magnetisme, og at magnetfeltet går rundt om ledningen. Tror han, at kobberet er magnetisk, eller at nålen drejer på grund af batteriet, så skal trin 1 laves om.
+- **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
+  - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
+  - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
+  - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
+  - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen.

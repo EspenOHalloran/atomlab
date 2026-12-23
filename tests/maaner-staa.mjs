@@ -474,6 +474,9 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('Enceladus: på kanten i 1,7 m med Saturn og ringene (29,3° bred, ca. 15,5° oppe mod 337°) i billedet, Solen ca. 23° oppe mod nordøst, og fontænerne og sneen ses', el.l.måne === 'enceladus' && el.l.planet === 'saturn' && el.l.ringe && Math.abs(el.k.højde - 1.7) < 0.05
     && Math.abs(el.l.jupiterBredde - 29.3) < 0.1 && Math.abs(el.l.jupiterHøjde - 15.5) < 0.4 && Math.abs(el.l.jupiterKompas - 337.2) < 1 && el.j && Math.abs(el.l.solHøjde - 23.2) < 0.6 && el.l.jupiterKort
     && el.fo.synlig.nær && el.fo.synlig.sne && !el.fo.synlig.fjern && el.fo.stråler >= 8 && el.fo.styrke > 0.99, JSON.stringify(el));
+  // (Isblokkenes skygger, 23. december 2026: som på Europa var det store felt tomt, så blokke over ca. 10 m væk ingen skygge kastede)
+  const felterE = await f((t) => t.skyggeFelter());
+  tjek('blokkenes skyggekort (Enceladus): både det store felt (±58 m) og det nære (±12 m) har skygger', felterE?.length === 2 && felterE.every((n) => n > 20), JSON.stringify(felterE));
   await side.screenshot({ path: `${UD}/staa-enceladus.png` });
   tjek('jorden tæt på (Enceladus): detaljerne hentet og blokkene af sne lagt med skyggekortet regnet (alle på et niveau efter størrelsen på skærmen)', el.l.detalje === 1 && el.l.blokke?.antal > 20 && el.l.blokke.regnet && el.l.blokke.former >= 6 && el.l.blokke.niveauer.reduce((a, x) => a + x, 0) === el.l.blokke.antal, JSON.stringify({ d: el.l.detalje, b: el.l.blokke }));
   // Knapperne: hoppet i stedet for puslespillet, "Solen bag Saturn", Europa og Enceladus i bjælken, og "Fontæner" i
