@@ -1021,7 +1021,17 @@ export const GÅDER = [
       tilbage: 'Jorden er tilbage, og den vinder igen.',
       knapVæk: 'Tag Jorden væk',
       knapTilbage: 'Sæt Jorden tilbage',
-      navne: { jorden: 'Jorden', magnet: 'magneten', timer: 'timer' },
+      // Trin 2 (js/gaader/tyngdekraft-sandkorn.js)
+      korn: 'To fine sandkorn, set gennem en kraftig lup.',
+      par: 'Farve er målt. Hvid stiplet er regnet ud.',
+      knapDyk: 'Dyk ned i sandkornet',
+      vej: 'Et atoms bølge kan gå ad to veje på én gang. Hvor trækker atomet så fra?', // nr. 7 og 19
+      bud: 'Tre bud. Ingen af dem er målt.',
+      knapOp: 'Op igen',
+      navne: {
+        jorden: 'Jorden', magnet: 'magneten', timer: 'timer', målt: 'målt', regnet: 'regnet ud', stop: 'her stopper målingerne',
+        begge: 'fra begge veje', midten: 'fra midten', ene: 'kun fra den ene',
+      },
       ærligt: `<p>Tingene på bordet er regnet med Newtons lov, uden luft og statisk elektricitet, og vægtene er skøn. Ingen har prøvet det. Vi lader også, som om tingene står helt stille. Jorden drejer rundt, og havde de fået den fart med, ville de fleste kredse om hinanden i over et døgn i stedet for at samle sig.</p>
         <p>Trådene fra Jorden er tegnet, og magnetens træk er tegnet efter, hvor hurtigt det vokser tæt på. ${STREG_FORKLARING}</p>`,
     },

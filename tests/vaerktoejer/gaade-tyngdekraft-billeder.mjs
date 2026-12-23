@@ -1,6 +1,6 @@
 // Billeder af gåden om tyngdekraften (23. december 2026). requestAnimationFrame holdes, scenen spoles, og ét billede slippes
 // ad gangen, så klikket og flyvningen kan ses på et præcist tidspunkt.
-// Brug: FULD_GRAFIK=1 node tests/vaerktoejer/gaade-tyngdekraft-billeder.mjs <navn> <bredde> <højde> flyv|klik|jorden [mappe]
+// Brug: FULD_GRAFIK=1 node tests/vaerktoejer/gaade-tyngdekraft-billeder.mjs <navn> <bredde> <højde> flyv|klik|jorden|sand|wien [mappe]
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [,, navn, b, h, hvad = 'klik', mappe = '.'] = process.argv;
 const br = await chromium.launch({ args: ARGS });
@@ -38,6 +38,16 @@ if (hvad === 'flyv') {
   await p.evaluate(() => atomlabTest.gaader.næste());
   await spol(1.2); await billede();
   await spol(1.5); await billede();
+} else if (hvad === 'sand') { // trin 2: før gættet, parrene, dykket, bølgen og de tre bud
+  await p.evaluate(() => { atomlabTest.gaader.næste(); atomlabTest.gaader.næste(); });
+  await spol(1); await billede();
+  await p.evaluate(() => atomlabTest.gaader.næste());
+  await spol(0.5); await billede();
+  await spol(4); await billede();
+  await p.evaluate(() => document.querySelector('[data-id="dyk"]').click());
+  for (const s of [0.6, 0.5, 0.7, 1.9]) { await spol(s); await billede(); }
+  await spol(3); await billede();
+  await spol(6.5); await billede();
 } else {
   await tilFase('bord'); await p.evaluate(() => atomlabTest.gaader.næste()); await spol(5);
   await p.evaluate(() => { [...document.querySelectorAll('[data-id="vaek"]')][0]?.click(); });
