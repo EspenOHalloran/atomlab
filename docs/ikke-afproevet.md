@@ -249,6 +249,12 @@
   - *Se efter:* Trækker han med fingeren, eller trykker han på »Spol baglæns«? Hvad siger han, når himlen begynder at gløde? Ser han alle tre bud? Kører det glat ved væggen og i tågen?
   - *Spørg bagefter:* Hvor langt tilbage kan man se? Hvad var der før Big Bang?
   - *Godt nok:* Han kan sige, at man kan følge Universet tilbage til det første sekund, og at ingen ved, om der var noget før. Siger han, at et af de tre bud er det rigtige, så skal trin 2 laves om.
+- **48. Strøm og magneter, turen "Nålen og ledningen" (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Status prøve. Ny del i Elektricitet: Man tænder for strømmen, og en kompasnål drejer, uden at noget rører den.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (turen starter selv første gang, ellers ▶ Tur øverst). Bagefter "Leg med strømmen".
+  - *Gør:* Lad ham gætte og trykke selv i alle tre trin. Sig ikke, at nålen skal helt rundt om ledningen i trin 3. Lad ham lege med skyderen "Strøm" og trække ledningen op og ned bagefter.
+  - *Se efter:* Trykker han på afbryderen i scenen eller på knappen? Holder han øje med nålen, når batteriet vender? Kan han trække nålen hele vejen rundt med en finger, også over ledningen? Kommer der en lyd fra ham, når ringene breder sig ud? Kører det glat, når alle ringene er fremme?
+  - *Spørg bagefter:* Hvad fik nålen til at dreje? Hvad skete der, da batteriet blev vendt? Hvad er et magnetfelt?
+  - *Godt nok:* Han kan sige, at strøm laver magnetisme, og at magnetfeltet går rundt om ledningen. Tror han, at kobberet er magnetisk, eller at nålen drejer på grund af batteriet, så skal trin 1 laves om.
 - **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
   - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".

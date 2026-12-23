@@ -175,6 +175,12 @@ document.addEventListener('click', (h) => {
     location.hash = '#lys';
     return;
   }
+  // Strøm og magneter i Elektricitet (data-gaa="strom", fx fra Ordbogen)
+  if (skærm === 'strom') {
+    lyd.klik();
+    location.hash = '#strom';
+    return;
+  }
   if (!NØGLER[skærm]) return;
   lyd.klik();
   åbnFænomen(skærm, id, sted);
