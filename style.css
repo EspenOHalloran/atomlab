@@ -1713,6 +1713,8 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #gaader .gaade-linje.ny { animation: ut-ny 0.9s ease-out; }
 @media (prefers-reduced-motion: reduce) { #gaader .gaade-linje.ny { animation: none; } }
 #gaader .gaade-linje[hidden] { display: none; }
+#gaader .gaade-ur { --lt-tal: 2.2em; --lt-enhed: 3em; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 16px; border-radius: 12px; background: rgba(8, 12, 30, 0.72); border: 1px solid var(--panel-kant); font-size: 22px; font-weight: 700; pointer-events: none; } /* uret i gåden om tyngdekraften (js/gaader/tyngdekraft.js) */
+#gaader .gaade-ur[hidden] { display: none; }
 #gaader .gaade-scene-knapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 #gaader .gaade-scene-knapper:empty { display: none; }
 #gaader .gaade-scene-knapper .knap { pointer-events: auto; min-height: 44px; background: rgba(14, 24, 56, 0.88); border-color: rgba(95, 227, 255, 0.6); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); }
