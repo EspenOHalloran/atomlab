@@ -285,3 +285,9 @@
   - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
   - *Titan:* Vælg Titan i bjælken, land, og tryk "🌊 Ned til søen". Se på jorden midt på vejen: Hopper den? Kig så ned og rundt på stranden. Ligger alle sten på jorden, og ser bredden naturlig ud? Se også på stenene oppe på kanten (i Høj er der flere end før).
   - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen. På Titan ligger stenene på jorden uden mørke ringe om dem.
+- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Kun forsiden er bygget. Turen er på vej, og det står nederst i bogen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, og tryk på "Den urolige nål". Vend tabletten og telefonen begge veje.
+  - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
+  - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
+  - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.

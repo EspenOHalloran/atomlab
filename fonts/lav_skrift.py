@@ -6,15 +6,21 @@ og den må ikke bære det navn. Derfor får filen et nyt navn indeni (AtomLab Fe
 Old Standard TT har intet Reserved Font Name, men får også et nyt navn (AtomLab Old Standard), så den ikke blandes sammen
 med en Old Standard TT, der er installeret på maskinen.
 
+Bodoni Moda har heller intet Reserved Font Name, men får navnet AtomLab Bodoni af samme grund. Den er variabel: tykkelsen
+låses (400), og den optiske størrelse (opsz) låses til 9, hvor de tynde streger er kraftige. Følger den skriftstørrelsen,
+forsvinder tværstregen i titlens H, så det ligner II.
+
 En kilde, der ikke ligger i mappen, springes over (så de andre filer ikke laves om, når en ny skrift kommer til).
 
 Kræver fonttools og brotli (pip install fonttools brotli). Kør:
     python lav_skrift.py <mappe med TTF-filen>
 """
+import io
 import os
 import sys
 from fontTools.ttLib import TTFont
 from fontTools import subset
+from fontTools.varLib import instancer
 
 HER = os.path.dirname(os.path.abspath(__file__))
 TEGN = ''.join(chr(c) for c in range(0x20, 0x7F)) + 'æøåÆØÅéèêëüöäÉÜÖÄ«»‹›·–—…‘’“”„°½¼¾×ſ§¶†'
@@ -22,21 +28,29 @@ TEGN = ''.join(chr(c) for c in range(0x20, 0x7F)) + 'æøåÆØÅéèêëüöä�
 # så τ og κ står med reserveskriften)
 MATEMATIK = '√²³⁰¹⁴⁵⁶⁷⁸⁹⁻⁺−±≈≠≤≥→∞π′″∂∫ß'
 SKRIFTER = [
-    # (TTF i Google Fonts' arkiv, ny fil, nyt familienavn, stil, ekstra tegn)
+    # (TTF i Google Fonts' arkiv, ny fil, nyt familienavn, stil, ekstra tegn, akser der låses i en variabel skrift)
     # ofl/imfellenglish/ (1600-tallets bøger: Huygens og Tycho)
-    ('IMFeENrm28P.ttf', 'atomlab-fell.woff2', 'AtomLab Fell', 'Regular', ''),
+    ('IMFeENrm28P.ttf', 'atomlab-fell.woff2', 'AtomLab Fell', 'Regular', '', None),
     # ofl/oldstandardtt/ (1900-tallets bøger: Einstein, Bohr og Lehmann). Kursiv til bogstaverne i tegningerne og ligningerne
-    ('OldStandard-Regular.ttf', 'atomlab-oldstandard.woff2', 'AtomLab Old Standard', 'Regular', MATEMATIK),
-    ('OldStandard-Italic.ttf', 'atomlab-oldstandard-kursiv.woff2', 'AtomLab Old Standard', 'Italic', MATEMATIK),
+    ('OldStandard-Regular.ttf', 'atomlab-oldstandard.woff2', 'AtomLab Old Standard', 'Regular', MATEMATIK, None),
+    ('OldStandard-Italic.ttf', 'atomlab-oldstandard-kursiv.woff2', 'AtomLab Old Standard', 'Italic', MATEMATIK, None),
+    # ofl/bodonimoda/ (1800-tallets bøger: Ørsted og Curie)
+    ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', '', {'wght': 400, 'opsz': 9}),
+    ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', '', {'wght': 400, 'opsz': 9}),
 ]
 
 
 def lav(mappe):
-    for kilde, ud, familie, stil, ekstra in SKRIFTER:
+    for kilde, ud, familie, stil, ekstra, akser in SKRIFTER:
         if not os.path.exists(os.path.join(mappe, kilde)):
             print('springer over', kilde)
             continue
         f = TTFont(os.path.join(mappe, kilde))
+        if akser:  # gemmes og læses igen, ellers kan den ikke skæres ned bagefter
+            hukommelse = io.BytesIO()
+            instancer.instantiateVariableFont(f, akser).save(hukommelse)
+            hukommelse.seek(0)
+            f = TTFont(hukommelse)
         opt = subset.Options()
         opt.flavor = 'woff2'
         opt.layout_features = ['kern', 'liga', 'dlig', 'onum', 'lnum']
