@@ -801,6 +801,14 @@ const nySide = async (opsætning, hash, ekstra = '') => {
 // To billeder er tegnet, så det, der først sættes i det næste billede, er på plads
 const toBilleder = (page) => page.evaluate(() => new Promise((klar) => requestAnimationFrame(() => requestAnimationFrame(klar))));
 const vent = (page, f, a, ms = 8000) => page.waitForFunction(f, a, { timeout: ms }).then(() => true, () => false);
+// Bogen står stille: bladet er vendt, og alt, der toner eller glider ind, er færdigt. Bruges før pladser og størrelser måles, i
+// stedet for en fast pause: Under toningen (320 ms, længere når andre tests kører) måles en knap på 44 px til 43,99998, og
+// ligningens gamle linje ligger som en kopi ovenpå og gør kassen for bred. Så ét billede mere, for resten sættes i det næste
+const ståStille = async (page) => {
+  await page.waitForFunction(() => !document.querySelector('#opdBog :is(.bog-blad, .lg-morf-kopi)')
+    && document.querySelector('#opdBog').getAnimations({ subtree: true }).every((x) => x.playState === 'finished' || x.playState === 'paused' || x.effect.getTiming().iterations === Infinity), null, { timeout: 20000, polling: 100 });
+  await toBilleder(page);
+};
 const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementById('opdHyldeSide').hidden && document.querySelector('#opdagelser:not(.skjult)');
 
 // Fra menuen: delen hentes først, når den åbnes, og hylden har alle ti
@@ -2273,18 +2281,16 @@ for (const [navn, opsætning] of [
   await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
   await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
   await O(() => atomlabTest.opdagelser.scene().visGåden());
-  await page.waitForTimeout(400);
   const ggMål = () => O(() => {
     const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
     const r = (e) => e.getBoundingClientRect();
     const ting = [...document.querySelectorAll('#opdBog .gg-brik, #opdBog .gg-næste')].filter((e) => e.offsetWidth).map(r);
     return { højde: Math.round(r(document.querySelector('#opdBog .gg-himmel')).height), knapper: ting.length, inde: ting.every((x) => inde(x) && x.height >= 44) && inde(r(document.querySelector('#opdBog .gg .tg-linje'))), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
-  // Vent, til gåden er tonet helt ind (0,32 s, længere når andre tests kører), og mål så (Færre gæt PR 7, fejlede én gang i --ændret)
-  await vent(page, () => document.querySelector('#opdBog').getAnimations({ subtree: true }).every((x) => x.playState === 'finished' || x.effect.getTiming().iterations === Infinity), null, 5000);
+  await ståStille(page);
   const gg1 = await ggMål();
   await O(() => { const s = atomlabTest.opdagelser.scene(); ['Io', 'Europa', 'Ganymedes', 'Callisto'].forEach((n, i) => s.læg(n, i)); });
-  await page.waitForTimeout(300);
+  await ståStille(page);
   const gg2 = await ggMål();
   tjek(`${navn}: i Galileis gåde har himlen plads (mindst 110 px), brikkerne er mindst 44 px, linjen og "Næste nat" er inden for skærmen, og himlen skifter ikke højde, når natten er løst`,
     gg1.højde >= 110 && gg1.knapper === 4 && gg1.inde && !gg1.bred && gg2.knapper === 1 && gg2.inde && gg2.højde === gg1.højde, JSON.stringify({ gg1, gg2 }));
@@ -2295,7 +2301,7 @@ for (const [navn, opsætning] of [
   await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
   await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
   await O(() => atomlabTest.opdagelser.scene().visGåden());
-  await page.waitForTimeout(400);
+  await ståStille(page);
   const ng = await O(() => {
     const r = (e) => e.getBoundingClientRect(), inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
     const b = [...document.querySelectorAll('#opdBog .ng-brik')].map(r), t = atomlabTest.opdagelser.scene().tilstand();
@@ -2305,11 +2311,11 @@ for (const [navn, opsætning] of [
   // Del 2 (N4b): knappen til den, de fem navne (44 px, ingen oven i hinanden) og linjen er inden for skærmen, og 60 og 60⅓ kan skilles ad
   await O(() => atomlabTest.opdagelser.scene().vælg(1));
   await vent(page, () => document.querySelector('#opdBog .ng-til-del2'), null, 15000);
-  await page.waitForTimeout(300);
+  await ståStille(page);
   const nb = await O(() => { const r = document.querySelector('#opdBog .ng-til-del2').getBoundingClientRect(); return { inde: r.bottom <= document.querySelector('#opdBog .bog-scene').getBoundingClientRect().bottom + 0.5, h: r.height }; });
   await O(() => atomlabTest.opdagelser.scene().startDel2());
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().del2?.z === 1, null, 15000);
-  await page.waitForTimeout(300);
+  await ståStille(page);
   const n2 = await O(() => {
     const r = (e) => e.getBoundingClientRect(), k = r(document.querySelector('#opdBog .ng-kort')), d = atomlabTest.opdagelser.scene().tilstand().del2;
     const b = [...document.querySelectorAll('#opdBog .ng-sted')].map(r), over = b.some((x, i) => b.some((y, j) => j > i && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom));
@@ -2323,7 +2329,7 @@ for (const [navn, opsætning] of [
   await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
   await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
   await O(() => atomlabTest.opdagelser.scene().visGåden());
-  await page.waitForTimeout(300);
+  await ståStille(page);
   const gådeMål = await O(() => {
     const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
     const k = document.querySelector('#opdBog .rg-kort').getBoundingClientRect(), j = document.querySelector('#opdBog .rg-jord').getBoundingClientRect();
@@ -2332,7 +2338,7 @@ for (const [navn, opsætning] of [
   await O(() => atomlabTest.opdagelser.scene().flyt());
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().fase === 'tæl', null, 4000);
   await O(() => document.querySelector('#opdBog .rg-svar').scrollIntoView({ block: 'nearest' }));
-  await page.waitForTimeout(400); // gåden toner ind på 0,32 s
+  await ståStille(page);
   gådeMål.svarRet = await O(() => { const x = document.querySelector('#opdBog .rg-svar').getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom, x.height].map(Math.round); });
   const [sv, so, sh, sn, sH] = gådeMål.svarRet;
   gådeMål.svar = sH >= 44 && sv >= 0 && sh <= gådeMål.vB && so >= 0 && sn <= gådeMål.vH;
@@ -2834,12 +2840,12 @@ for (const [navn, opsætning] of [
   await page.click('#opdBog .lg-fart[data-fart="0.5"]');
   const halv = [];
   for (let i = 0; i < 5; i++) { await O(() => atomlabTest.opdagelser.scene().næsteTrin()); halv.push(await O(() => atomlabTest.opdagelser.scene().regnestykke().linje)); }
-  await page.waitForTimeout(600);
+  await ståStille(page);
   const storMål = await O(() => { const s = document.querySelector('#opdBog .lg-stor'); return [s.scrollWidth, s.clientWidth, document.querySelectorAll('#opdBog .lg-stor').length]; });
   const overKant = storMål[0] > storMål[1] + 1;
   // Forfra: tilbage til bogstaverne og Led for led, og et tryk på V lyser V op med "I dag skriver man c"
   await page.click('#opdBog .lg-led-næste');
-  await page.waitForTimeout(500);
+  await ståStille(page);
   await page.click('#opdBog .lg-stor [data-led="V"]');
   const v = await O(() => ({ led: atomlabTest.opdagelser.scene().led(), regn: atomlabTest.opdagelser.scene().regnestykke(), lyser: [...document.querySelectorAll('#opdBog .lg-stor .lg-lyser')].map((e) => e.dataset.led), tekst: document.querySelector('#opdBog .lg-led')?.textContent }));
   tjek('Einsteins ligning: 50 % giver 0,5 i ligningen, så 0,25, 0,75, ca. 0,866 og 17,3 s, linjen går ikke ud over kassen, og "Forfra ›" giver bogstaverne igen, hvor et tryk på V lyser V op med "I dag skriver man c"',
@@ -3145,7 +3151,7 @@ for (const [navn, opsætning] of [
   await page.evaluate(() => { const v = atomlabTest.opdagelser; while (v.vist().opslag !== 'gaaden' && v.bladr(1)); });
   await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
   await page.evaluate(() => atomlabTest.opdagelser.scene().visGåden());
-  await page.waitForTimeout(900); // bladet (0,3-0,45 s) og gådens toning skal være færdige
+  await ståStille(page);
   const gåde = await page.evaluate(() => {
     const ramme = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect();
     const inde = (x) => x.left >= ramme.left - 0.5 && x.right <= ramme.right + 0.5 && x.top >= ramme.top - 0.5 && x.bottom <= ramme.bottom + 0.5;
