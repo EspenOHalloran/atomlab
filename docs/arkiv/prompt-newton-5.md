@@ -1,8 +1,8 @@
 # Prompt: Newton N5, siderne fra 1687 og "Om Newton"
 
-*Skrevet 23. december 2026 efter N4b (spor Videnskabsfolkene). Mellemstor opgave med mange fakta. Den forrige prompt: [arkiv/prompt-newton-4b.md](arkiv/prompt-newton-4b.md).*
+*Skrevet 23. december 2026 efter N4b (spor Videnskabsfolkene). Mellemstor opgave med mange fakta. Den forrige prompt: [arkiv/prompt-newton-4b.md](prompt-newton-4b.md).*
 
-**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](arkiv/plan-faerre-gaet.md).
+**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
@@ -27,4 +27,4 @@
 - Skriv **stenen**, aldrig kanonen. Der er ingen formel og intet G i *Principia*. Skriv altid, hvilken kalender en engelsk dato før 1752 står i.
 - **60 eller 60,3?** Kopernikus' 60⅓ er tættere på de 60,3 fra i dag end Vendelins 60. På s. 407 skriver Newton selv, at regnestykket lader, som om Jorden står stille, og at afstanden ellers er 60½. Det kan være et godt punkt i "For nørder".
 - Bliver samtalen for stor, så del den: siderne først (N5a) og "Om Newton" bagefter (N5b).
-- `@keyframes` og andre linjer uden `#opdagelser` i `style.css` får `--ændret` til at køre alle tests ([erfaringen](erfaringer/testvaerktoejet.md)).
+- `@keyframes` og andre linjer uden `#opdagelser` i `style.css` får `--ændret` til at køre alle tests ([erfaringen](../erfaringer/testvaerktoejet.md)).

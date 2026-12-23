@@ -5,7 +5,7 @@
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
 - **Kører (23. december kl. 07.35 dansk tid):** intet. (13) starter ikke mere, før brugeren har skrevet: Resten af ugens forbrug (84 % brugt kl. 05.39) gemmes til Lys og farver PR 4b, Newton N5 og rettelser efter brugerens prøver.
-- **Newton N5 venter på jeres go til et domæne:** `iiif.wellcomecollection.org` og `wellcomecollection.org` (tegningen fra 1728) er lukket i miljøet. Archive.org er åben. Færre gæt PR 7 er merget, så N5 kan starte ([prompt-newton-5.md](prompt-newton-5.md)).
+- **Newton N5 venter på jeres go til et domæne:** `iiif.wellcomecollection.org` og `wellcomecollection.org` (tegningen fra 1728) er lukket i miljøet. Archive.org er åben. Færre gæt PR 7 er merget, så N5 kan starte ([prompt-newton-5.md](arkiv/prompt-newton-5.md)).
 - **Venter på jer: Lys og farver PR 4b, del 2,** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`, prøve nr. 37 (evt. 38). (13) afbrød den ved en fejl, og kun I kan sætte den i gang: skriv "fortsæt" i dens chat. Første del er pushet.
 - **Forbruget:** ugegrænsen var 84 % brugt kl. 05.39 og nulstilles først 24. december kl. 22.00 dansk tid.
 - **Merget af (13) i nat:** Færre gæt PR 4-7 (#822, #826, #829 og #836, nr. 33, 41, 43 og 45, hele rækken er lavet), gåden om mørk energi (#823, nr. 40), Newton N3b, N4 og N4b (#825, #828 og #833, nr. 39 og 42), gåden "Hvad var der før Big Bang?" (#832 og #835, nr. 44) og grafik-testen (#827).
