@@ -4,7 +4,7 @@ afsnit "Bogen selv"). Højst fire sider pr. bog (Galilei har fem, jeres svar
 
 Siderne hentes fra en frigivet skanning på archive.org (licensen står i SIDER og i KILDER.md) og gøres mindre:
 1000 px brede og WebP med den kvalitet, der lige holder filen under MAKS (ca. 150-200 KB). Huygens' og Tychos sider
-klippes ikke (Einsteins, Rømers, Galileis og Newtons gør, se 'udsnit'), så de
+klippes ikke (Einsteins, Rømers, Galileis, Newtons og Ørsteds gør, se 'udsnit'), så de
 glødende steder i js/data/opdagelser/<bog>.js (i % af siden) passer til billedet. Laves en side om med et andet
 udsnit, skal stederne måles igen.
 
@@ -105,6 +105,20 @@ BØGER = {
             's406': {'n': 403, 'udsnit': (240, 70, 1920, 2510)},
             's407': {'n': 404, 'udsnit': (0, 50, 1680, 2490)},
             'bjerget': {'arkiv': 'b30538567', 'n': 36, 'udsnit': (0, 400, 1640, 2224)},
+        },
+    },
+    'oersted': {
+        # Experimenta circa effectum conflictus electrici in acum magneticam (København 1820), hele skriftet på fire sider.
+        # Smithsonian Libraries' eksemplar. archive.org-metadata: "Public domain. The Library considers that this work is no
+        # longer under copyright protection" (docs/fakta-videnskabsfolk/oersted.md afsnit 1). Side N er n(N+3), og w1200 giver
+        # her ca. 1550 px. Margenerne er brede, så siden klippes til teksten med lidt papir om. Alle fire udsnit er lige store,
+        # så siden ikke hopper, når man skifter fane
+        'arkiv': 'Experimentacirc00Orst',
+        'sider': {
+            's1': {'n': 4, 'udsnit': (130, 185, 1250, 1725)},
+            's2': {'n': 5, 'udsnit': (293, 175, 1413, 1715)},
+            's3': {'n': 6, 'udsnit': (85, 185, 1205, 1725)},
+            's4': {'n': 7, 'udsnit': (347, 175, 1467, 1715)},
         },
     },
 }

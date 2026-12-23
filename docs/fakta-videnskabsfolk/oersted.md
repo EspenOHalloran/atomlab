@@ -90,9 +90,9 @@
 - **Wikimedia svarer 429**, når flere sider hentes lige efter hinanden. Vent mindst 10 sekunder mellem kaldene, og tjek, at filen ikke er en fejlside på 3.352 bytes.
 
 ## 8. Mangler
-- Side 4 i den danske udgave, og hvem der oversatte den. Hent `Side:….pdf/4` på da.wikisource.org.
+- **Afklaret i Ø5:** Den danske udgave er fra tidsskriftet *Hesperus* 1820, trykt igen i 1920 (kolofonen på side 4, se [oersted-tekster.md](oersted-tekster.md) afsnit 2). Hvem der oversatte den, står der ikke.
 - Artiklen fra 1830 i original (et andet eksemplar af *Edinburgh Encyclopaedia* bind 18).
-- Side 1 og 3 læses som billeder, når "Linje for linje" skrives.
+- Side 1 og 3 er læst som billeder i Ø5 (23. december 2026).
 
 ## 9. Til drejebogen (udkast, ikke besluttet)
 **Det, bordet i Strøm og magneter ikke giver:** Dér ser man ringene. I bogen er de usynlige, og man **finder ud af dem** som Ørsted, med fire svar fra en nål.
