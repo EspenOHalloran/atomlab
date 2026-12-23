@@ -205,6 +205,12 @@
   - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
   - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
   - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
+- **42. Newtons gåde "Månetesten", del 1 (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, lige efter nr. 39):** *Status prøve. Man finder selv ud af, hvor meget svagere tyngden er ude ved Månen. Del 2 (hvor langt væk er Månen?) kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, turen til ende, og så "Månetesten" (side 3 af 3).
+  - *Gør:* Lad ham læse forordet og prøve brikkerne selv. Sig ikke, hvilken der passer.
+  - *Se efter:* Trækker han brikken op, eller trykker han? Forstår han, hvad de to streger viser? Kan brikkerne trækkes glat med en finger? Er tegningen stor nok på telefonen?
+  - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Og hvis man kun er dobbelt så langt væk?
+  - *Godt nok:* Han kan sige, at 60 gange så langt væk er tyngden 60 · 60 gange svagere, og at det passer med, hvor langt Månen falder.
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.
