@@ -2,6 +2,10 @@
 
 *Fra Ørsteds bord og elektromagneten (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
 
+## Genbrug det her (fra 23. december 2026)
+- **Python:** `billeder/blender_faelles.py` har formerne, materialerne, rummet med lyset, bagningen og den pakkede `.glb`. **JS:** `js/blender/bagt.js` har shaderen, rummet og hentningen, `js/blender/hent.js` ventetiden og nødløsningen. **Billeder:** `trae`, `trae-flade` og `rum` i `billeder/strom/` kan bruges af et andet bord. Er bordet mindre end 27 enheder, så giv `sæt_rum` en `skala`.
+- **Tjek, at noget fælles er uændret:** Sammenlign shadernes tekst og tegnekald før og efter (den gamle udgave i et `git worktree` på en anden port), og sammenlign billederne med, hvor meget den gamle udgave afviger fra sig selv (stjernerne blinker, så 200-6.000 tal pr. billede er altid anderledes).
+
 ## Det, der virker
 - **Blender kører i skyen** uden skærm og grafikkort: `python3 -m venv <scratchpad>/bl` og `pip install bpy==5.3.1 OpenEXR pillow` (ca. 1 minut). Hele bordet bages på ca. 12 minutter på fire kerner. Bag med `--hurtig` (få samples), til formen er rigtig, og bag ikke, mens testene kører.
 - **Det, metallet spejler, er vigtigere end formen.** Messing i et mørkt rum ligner brun bronze. Store, bløde lyskilder (et lysende loft og en høj skærm til siden) giver guld, som når man fotograferer smykker. En lille, stærk pære giver blinke, der rammer gløden. De store lys er kun i spejlingen (`til_spejl`), ikke i det bagte lys.
