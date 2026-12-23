@@ -2,9 +2,9 @@
 
 *Skrevet af orkestratoren (13), session_01VDmQu9sgNoS3QkgWCKqAmW, ved ca. 200.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). (14) startes af (13) kl. ca. 05.05 dansk tid ved 250.000 tokens (jeres regel) og er led 8 af 8.*
 
-**Er du startet af (13)?** Så kan du ikke starte nye sessioner. Du passer dem, der kører: svar på spørgsmål, tjek at PR'er er merget, arkivér færdige, og bestil tjek. Når en opgave er færdig, og køen har mere, skriver du det til brugeren og starter ikke noget. Hold samtalen lille.
+**Er du startet af (13)?** Så kan du ikke starte nye sessioner og heller ikke bestille tjek (`send_later` afvises ved led 8), så (13) skal beholde sine. Du passer dem, der kører: svar på spørgsmål, tjek at PR'er er merget, arkivér færdige, og bestil tjek. Når en opgave er færdig, og køen har mere, skriver du det til brugeren og starter ikke noget. Hold samtalen lille.
 
-**Er du startet af brugeren i en ny chat** ("Læs docs/prompt-orkestrator-23dec-14.md, og kør den")? Så begynder kæden forfra, og du kan starte sessioner. Overtag fra den orkestrator, der står øverst i [orkestrator-status.md](orkestrator-status.md), og fyld pladserne fra køen.
+**Er du startet af brugeren i en ny chat** ("Læs docs/prompt-orkestrator-23dec-14.md, og kør den")? Så begynder kæden forfra, og du kan starte sessioner. Overtag fra både (13) og (14), som står øverst i [orkestrator-status.md](orkestrator-status.md), og fyld pladserne fra køen.
 
 Navngiv chatten "Orkestrator · 23. december (14)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og [orkestrator-status.md](orkestrator-status.md) (kun "Hvad kører, og hvad venter"). Orkestratoren bygger ikke selv.
 
