@@ -19,6 +19,7 @@ Navngiv chatten "Orkestrator · 23. december (21)". Læs [prompt-orkestrator.md]
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).** Når en bliver fri, tages det næste, der ikke støder sammen med et spor, der kører:
+0. **Allerførst: review af karrusellen på forsiden** med [prompt-review-karrusel.md](prompt-review-karrusel.md), Opus xhigh (brugerens ønske 23. december). Går foran alt andet, også Ø5. Vis brugeren dommen og billederne, og spørg, hvad der skal rettes.
 1. **Ørsteds bog:** Ø4 (gåden, nr. 63) kører. Derefter Ø5 (de fire sider, docs/prompt-oersted-6.md, kommer med Ø4, Opus høj) og Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`, og i "Ærligt talt" skal stå, at nålens retning med jern er valgt og ikke regnet.
 2. **Blender-prøven** (jeres go 23. december: "Ja, lav prøven med Ørsteds bord i Blender"): anden halvdel kører. Når den er merget, så se selv på sammenligningsbilledet, send det til brugeren med `SendUserFile`, giv en ærlig dom (tydeligt flottere tæt på, ikke på hele bordet, da første halvdel sluttede), og fortæl om `?bord=blender`. Brugeren skal måle på Tab A11 og vælge. Byg ikke andre borde uden et nyt go. Brugeren er spurgt om links eller billeder af 2-3 flotte ting.
 3. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
