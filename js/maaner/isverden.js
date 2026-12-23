@@ -19,6 +19,7 @@ import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
 import { MÅNE_KLODE } from './maaneklode.js';
 import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
+import { RYG_GLSL } from './isrygge.js';
 import { lavBlokke } from './blokke.js';
 import { EUROPA, JUPITER, døgnPå, solBredde, solRetning, planetSet, dækket, planetFase, månenAf, planetenAf } from '../data/maaner/staamaaner.js';
 
@@ -122,6 +123,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   vec4 hash4(vec2 p) {
     return fract(sin(vec4(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)), dot(p, vec2(97.3, 53.1)))) * 43758.5453);
   }
+  ${sne ? '' : RYG_GLSL}
   // Celler (Voronoi): afstanden til det nærmeste og det næstnærmeste punkt og cellens nummer (Europa tæt på: krystaller
   // og revner i isen)
   vec4 celle(vec2 p) {
@@ -267,26 +269,37 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // 2 km væk. Her tegnes svag uro i isen i to størrelser (ca. 25 og 8 m, drejet i forhold til hinanden og tegnet som
     // klumperne), hver kun så længe den er større end ca. 4 skærmpixel (ellers flimrer den). Mest i det mørke, rodede felt.
     float m1 = 1.0 - smoothstep(4.0, 7.0, fod), m2 = 1.0 - smoothstep(1.4, 2.4, fod);
+    vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
+    #ifdef SNE
     float mellem = (1.0 - naer) * (0.5 + 0.5 * smoothstep(1.3, 0.8, rel));
     if (m1 > 0.0 && mellem > 0.0) {
-      vec2 q1 = mat2(0.8, -0.6, 0.6, 0.8) * en * 0.04, q2 = mat2(0.36, 0.93, -0.93, 0.36) * en * 0.125;
       float d = (stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2;
-      #ifndef SNE
-      // Europa: skarpe rygge og kanter i isen i stedet for bløde klitter (jeres fund 7. december 2026: "blød beige sand").
-      // Ryggene er strakt ud ca. 3:1 i to retninger, der krydser hinanden som Europas riflede sletter (L5, wow-runde 2:
-      // ens i alle retninger lukkede de sig til ringe, der lignede lys på bunden af en pool set fra 100-500 m). Tegnet af os.
-      vec2 s1 = vec2(q1.x * 0.33, q1.y), s2 = vec2(q2.x * 0.33, q2.y);
-      float r1 = 1.0 - abs(2.0 * stoej(s1) - 1.0), r2 = 1.0 - abs(2.0 * stoej(s2 + 7.0) - 1.0);
-      d = (r1 * r1 - 0.42) * m1 + (r2 * r2 - 0.42) * 0.55 * m2;
-      #endif
-      #ifdef SNE
       rel *= 1.0 + 0.12 * mellem * d; // sneen er jævnere
-      #else
-      rel *= 1.0 + 0.32 * mellem * d;
-      #endif
       vec2 hd = vec2(stoej(q1 + 1.7) - 0.5, stoej(q1 + 9.3) - 0.5) * m1;
       n = normalize(n + 0.18 * mellem * vec3(hd.x, 0.0, hd.y));
     }
+    #else
+    // Europa: lange, næsten lige rygge og revner, der krydser hinanden (js/maaner/isrygge.js), to størrelser i hver to
+    // retninger. De yngste ligger øverst og skærer de andre over. Flest på flagerne, i det mørke felt imellem er isen
+    // brudt op og mest klumpet (uroen).
+    vec2 ryG = vec2(0.0);
+    float mellem = 1.0 - naer;
+    vec2 enX = dFdx(en), enY = dFdy(en);
+    if (mellem > 0.0 && fod < 40.0) {
+      float flage = smoothstep(0.75, 1.05, rel);
+      float d = ((stoej(q1) * 0.65 + stoej(q1 * 2.03 + 5.0) * 0.35 - 0.5) * m1 + (stoej(q2 + 7.0) - 0.5) * 0.5 * m2) * mix(1.0, 0.5, flage);
+      vec4 r = ryg(en, enX, enY, vec2(0.940, 0.342), 9.0, 1.0) * 0.7;
+      vec4 r2 = ryg(en, enX, enY, vec2(-0.342, 0.940), 11.0, 2.0) * 0.7;
+      r = r * (1.0 - r2.w) + r2;
+      r2 = ryg(en, enX, enY, vec2(0.616, -0.788), 34.0, 3.0);
+      r = r * (1.0 - r2.w) + r2;
+      r2 = ryg(en, enX, enY, vec2(0.799, 0.602), 42.0, 4.0);
+      r = r * (1.0 - r2.w) + r2;
+      r *= mellem * mix(0.45, 1.0, flage);
+      rel *= 1.0 + 0.3 * mellem * d + 0.13 * r.z;
+      ryG = r.xy * 0.3;
+    }
+    #endif
     float mellemSkarp = 1.0;
     #ifdef DETALJE
     #ifdef SNE
@@ -300,6 +313,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     float dRo = clamp(1.6 * max(iGrov, 0.0) / sqrt(max(1.0 - iGrov * iGrov, 1e-3)), 0.35, 1.0);
     // (to normaler: nF til lyset i skyggen, som er blødt, så sprækkerne tegnes ens, uanset hvor lavt Solen står, og n til
     // Solen. Med 0,65 til begge blev skråningen plettet kl. 16 og fik hvide prikker ved skyggegrænsen kl. 17)
+    dG += ryG; // (ryggene på mellemafstand får lys som flisen)
     vec3 nF = normalize(n + vec3(-dG.x, 0.0, dG.y) * 0.65);
     n = normalize(n + vec3(-dG.x, 0.0, dG.y) * dRo);
     #endif
@@ -324,6 +338,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
     // (kanterne af celler på ca. 2,5 m, kun nogle af dem), rim på toppene og glimt. Farven er hvid is med et strejf af blå
     // og pletter af brunligt salt, mest i det mørke, rodede felt. Det er tegnet: Ingen har set Europas is tættere på end
     // ca. 6 m pr. punkt (Galileo).
+    n = normalize(n + vec3(-ryG.x, 0.0, ryG.y));
     float taet = 1.0 - smoothstep(0.02, 0.2, fod);
     float revne = 0.0, facetLys = 1.0, rim = 0.0;
     if (uNaer > 0.5 && fod < 0.6) {
