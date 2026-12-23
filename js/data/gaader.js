@@ -1022,7 +1022,7 @@ export const GÅDER = [
       knapVæk: 'Tag Jorden væk',
       knapTilbage: 'Sæt Jorden tilbage',
       navne: { jorden: 'Jorden', magnet: 'magneten', timer: 'timer' },
-      ærligt: `<p>Tingene på bordet er regnet med Newtons lov, uden luft og statisk elektricitet, og vægtene er skøn. Ingen har prøvet det. Vi lader også, som om tingene står helt stille. Jorden drejer rundt, og havde de fået den fart med, ville de fleste kredse om hinanden i dagevis i stedet for at samle sig.</p>
+      ærligt: `<p>Tingene på bordet er regnet med Newtons lov, uden luft og statisk elektricitet, og vægtene er skøn. Ingen har prøvet det. Vi lader også, som om tingene står helt stille. Jorden drejer rundt, og havde de fået den fart med, ville de fleste kredse om hinanden i over et døgn i stedet for at samle sig.</p>
         <p>Trådene fra Jorden er tegnet, og magnetens træk er tegnet efter, hvor hurtigt det vokser tæt på. ${STREG_FORKLARING}</p>`,
     },
   },

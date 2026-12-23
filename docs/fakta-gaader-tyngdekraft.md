@@ -84,7 +84,7 @@ G = 6,6743 · 10⁻¹¹. Et lille program flyttede tingene 5 sekunder ad gangen 
 
 **Som det er bygget (23. december 2026, `js/data/tyngdekraft.js`):** Der er tre clips på 1 g ved (5, 8), (1,2, 6,9) og (8,9, 6,8), og z er tingens radius (den ligger på bordet). De mødes efter **4,6, 4,6, 4,9, 5,4, 5,4, 5,7, 6,1 og 6,3 timer**, så teksten siger "seks-syv timer".
 
-**Jordens drejning (regnet 23. december 2026, manglede i det første udkast):** Regnestykket lader tingene starte helt i ro. Jorden drejer en omgang i døgnet, og får tingene den fart med (6 · 10⁻⁵ rad/s på 56° nord), samler de sig **ikke**: Efter 40 timer er der stadig 7 klumper, for de kredser om hinanden. Det står i "Ærligt talt". Af samme grund drejer den færdige klump ikke rundt af sig selv (den samlede drejning er nul). I scenen går kameraet rundt om den.
+**Jordens drejning (regnet 23. december 2026, manglede i det første udkast):** Regnestykket lader tingene starte helt i ro. Jorden drejer en omgang i døgnet, og får tingene den fart med (6 · 10⁻⁵ rad/s på 56° nord), samler de sig **ikke**: De første mødes efter 27 timer, og efter 40 timer er der stadig 6 klumper, for de kredser om hinanden. Det står i "Ærligt talt". Af samme grund drejer den færdige klump ikke rundt af sig selv (den samlede drejning er nul). I scenen går kameraet rundt om den.
 
 ## Tjek igen
 - **23. december 2026 (byggesessionen):** nature.com sender stadig videre til `idp.nature.com`, som er lukket, så **nr. 4 er stadig ikke læst i selve artiklen**. To søgninger gav de samme tal (7,6 mg, 0,65-1,55 mm, 471 aN, et hjul med 16 skiver) og ingen lettere rekord.
