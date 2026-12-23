@@ -32,7 +32,7 @@ export const DEN_UROLIGE_NÅL = {
   // Kun det, turen har vist. Bogens hele kernesætning (ringen) kommer først, når gåden er løst (Ø4)
   kernesætning: 'Nålen drejede kun, når strømmen havde en hel vej rundt. Fem ting kunne ikke stoppe kraften, og over og under tråden gik den hver sin vej.',
   opsamling: {
-    hvorfor: 'Ørsted kunne ikke se kraften. Han kunne kun se, hvad den gjorde ved nålen. Sådan finder forskere stadig ud af det, ingen kan se.',
+    hvorfor: 'Ørsted kunne ikke se kraften, kun hvad den gjorde ved nålen. Sådan finder forskere stadig ud af det, ingen kan se.',
     // Nåletelegrafen (Wikipedia "Needle telegraph" og "Cooke and Wheatstone telegraph", læst 23. december 2026): Cooke og Wheatstones
     // fra 1837 var den første, der blev brugt i praksis, og engelske jernbaner brugte den fra omkring 1840. Morses virker på en anden måde
     betydning: 'En nål kan dreje, når nogen tænder for strømmen langt væk, og så kan den vise beskeder. Omkring 1840 begyndte engelske jernbaner at bruge telegrafer med sådan nogle nåle.',
