@@ -205,6 +205,12 @@
   - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
   - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
   - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
+- **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
+  - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.
+  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?"
+  - *Spørg bagefter:* Hvordan vidste Newton, at det er den samme kraft? Falder Månen lige så hurtigt som stenen?
+  - *Godt nok:* Han siger, at Månen falder lige så langt på et minut som stenen på et sekund. Tror han, at Månen falder langsomt ned mod Jorden, eller siger øjeblikket ham ingenting, så skal trinet laves om (det er det mest usikre i bogen).
 - **40. Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Galakserne suser fra hinanden, til der er tomt om os.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, den sidste gåde til højre på skinnen ("Mørk energi").
   - *Gør:* Lad ham selv trykke »Slip dem løs« og tage alle tre trin. Lad ham prøve de to knapper i trin 2.
