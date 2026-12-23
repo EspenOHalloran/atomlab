@@ -1,5 +1,13 @@
 # Historik: Strøm og magneter
 
+Flyttet 23. december 2026 (efter PR 4 "Links og eftersyn"):
+
+**Senest lavet (PR 3b "Elektromagneten og udfordringerne", 23. december 2026, status prøve, nr. 53 i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har tre borde og tre udfordringer.
+- **"Elektromagneten":** Et søm af jern med 10, 20 eller 40 ringe. Tændes afbryderen, springer clipsene op og hænger i kæder, og de falder af igen, når der slukkes. En lup viser jernets små områder, der retter sig ind.
+- **Udfordringerne** i en fold til venstre: "Løft ti clips", "Hold nålen mod nord" og "Lys i ti sekunder". Opgaven og det, der mangler, står øverst i scenen.
+- **Navnene i scenen siger, hvad man kan gøre** ("Batteri tryk", "Ledning af kobber træk op og ned"), til man har gjort det, og et tryk på selve navnet virker. Et tryk på stativet drejer ledningen på tværs.
+- Ordet elektromagnet i Ordbogen, kortene om William Sturgeon, sømmet og clipsene, og faktatjekket. Testen `strom` har 32 tjek.
+
 Flyttet 23. december 2026 (efter PR 3b "Elektromagneten"):
 
 **Senest lavet (PR 3a "Dynamoen", 23. december 2026, status prøve, nr. 51 i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har to borde.

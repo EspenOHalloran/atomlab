@@ -108,7 +108,8 @@ function lavKort() {
     vis(næste);
   });
   // Et link nederst (fx "Se hele kategorien ›") lukker kortet og går videre
-  kort.querySelector('.hk-link').addEventListener('click', () => {
+  kort.querySelector('.hk-link').addEventListener('click', (h) => {
+    if (h.currentTarget.dataset.gaa) return lukHvorfor(); // js/gaa.js lytter på hele dokumentet og går derhen
     lyd.klik();
     const nu = historik[historik.length - 1];
     lukHvorfor();
@@ -138,7 +139,8 @@ function lavKort() {
   });
 }
 
-// Viser et kort. indhold er et id i HVORFOR eller { spørgsmål, svar, næste, nørd, link: { tekst, handling } }. knap er det, kortet hører til.
+// Viser et kort. indhold er et id i HVORFOR eller { spørgsmål, svar, næste, nørd, link: { tekst, handling } }.
+// I stedet for handling kan linket have gaa: 'strom:felt' (samme mål som data-gaa, js/gaa.js). knap er det, kortet hører til.
 export function visHvorfor(indhold, knap = null) {
   if (!kort) lavKort();
   const k = typeof indhold === 'string' ? HVORFOR[indhold] : indhold;
@@ -165,6 +167,8 @@ function vis(k) {
   const link = kort.querySelector('.hk-link');
   link.hidden = !k.link;
   link.textContent = k.link?.tekst ?? '';
+  if (k.link?.gaa) link.dataset.gaa = k.link.gaa;
+  else delete link.dataset.gaa;
   kort.querySelector('.hk-tilbage').hidden = historik.length < 2;
   kort.querySelector('.hk-knapper').hidden = næste.hidden && link.hidden && historik.length < 2;
   kort.classList.remove('skjult');

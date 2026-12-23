@@ -285,13 +285,13 @@
   - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
   - *Titan:* Vælg Titan i bjælken, land, og tryk "🌊 Ned til søen". Se på jorden midt på vejen: Hopper den? Kig så ned og rundt på stranden. Ligger alle sten på jorden, og ser bredden naturlig ud? Se også på stenene oppe på kanten (i Høj er der flere end før).
   - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen. På Titan ligger stenene på jorden uden mørke ringe om dem.
-- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Forsiden er bygget, og turens første to trin prøves i nr. 55.*
+- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Forsiden er bygget, og turen prøves i nr. 55 og 58.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på "Den urolige nål". Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle.
-- **55. Ørsteds tur "Den urolige nål", trin 1-2 (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 52):** *Status prøve. Turen er halv, og det siger den selv til sidst.*
+- **55. Ørsteds tur "Den urolige nål", trin 1-2 (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 52 og 58):** *Status prøve.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd".
   - *Gør:* Sig ikke, hvordan man gør. Lad ham trække i tråden, stryge hen over kasserne og lege med dem bagefter.
   - *Se efter:* Ser han, at nålen rører sig i trin 1 (det er kun en lille smule)? Finder han selv på at stryge over kasserne? Ses gløden og nålen tydeligt på det mørke bord? Er kompasset stort nok på telefonen på højkant?
@@ -299,13 +299,31 @@
   - *Godt nok:* Han kan sige, at strømmen får nålen til at dreje, og at et stærkere batteri drejer den mere.
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
+- **58. Ørsteds tur "Den urolige nål", trin 3-4 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp, lige efter nr. 55):** *Status prøve. Turen er nu hel med to gæt. Laboratoriet bagefter har stadig kun kasserne.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd", og så videre til trin 3 og 4.
+  - *Gør:* Lad ham gætte og selv trække tingene ind over nålen. I trin 4 skal tråden ud forbi kompassets kant og ind under. Sig ikke, hvordan man gør.
+  - *Se efter:* Kan han se nålen gennem glasset, metallet og stenen? **Forstår han, at tråden først skal ud til siden, og at den bagefter ligger under kompasset?** (det mest usikre). Overrasker det ham, at nålen svinger over på den anden side? Er tingene store nok at ramme på telefonen på højkant?
+  - *Spørg bagefter:* Kunne noget stoppe kraften? Hvad skete der, da tråden kom ned under nålen?
+  - *Godt nok:* Han kan sige, at de fem ting ikke stoppede kraften, og at nålen drejer den anden vej, når tråden er under den.
 - **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
   - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
   - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
+
+- **57. Vejene til Strøm og magneter, og om elektromagneten kører glat (Tab A11, ca. 6 min, efter nr. 48, 50, 51 og 53):** *Status prøve. Andre dele af AtomLab fører nu til Strøm og magneter.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor og https://espenohalloran.github.io/atomlab/?maal#strom
+  - *Gør:* Vælg "Kædereaktion" i Reaktoren, tryk på "Hvordan bliver varmen til strøm?" og så "Drej en generator selv". Find jern i Det periodiske system, og tryk på "Elektromagneten" under "Mere om jern". Åbn så den anden adresse, vælg "Elektromagneten", 40 ringe og 4 ampere, tryk på "Nulstil", og tænd og sluk afbryderen i et halvt minut.
+  - *Se efter:* Lander man det sted, knappen lovede? Hakker det, når clipsene springer op? Send teksten fra "Kopiér".
+  - *Spørg bagefter:* Hvad har et atomkraftværk og en vindmølle til fælles?
+  - *Godt nok:* Han kan sige, at begge drejer en generator, og elektromagneten kører uden at hakke.
 - **56. Mars uden riller i lyset (Tab A11 eller pc, ca. 3 min):** *Status prøve. Bjergenes lys havde riller og prikkede kurver, der ikke findes i virkeligheden.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, og vælg Mars.
   - *Gør:* Flyv til Olympus Mons, Gale og Jezero, og drej langsomt rundt om stedet.
   - *Se efter:* Er skråningerne rolige, uden riller, prikker eller flimmer? Hakker det mere end før, når man kommer frem?
   - *Godt nok:* Ingen riller og ingen nye hak. Svage lodrette striber på bjerget i Gale er kendt og ligger i selve kortet.
+- **60. "+ ca. 200 MeV" og "Flyv ind" (Tab A11, telefonen eller pc'en, ca. 2 min, gerne sammen med nr. 54):** *Status prøve. To små rettelser.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor og https://espenohalloran.github.io/atomlab/#gaader
+  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Åbn så et kort i Gåderne, gå tilbage med "Gåderne" i stien øverst, og tryk på "Flyv ind" med det samme, mens kameraet stadig flyver.
+  - *Se efter:* Kan teksten under kernen og navnene på de to stumper læses samtidig? Flyver kameraet ind igen efter trykket?
+  - *Godt nok:* Ja til begge. Ser teksten forkert ud under kernen, så sig det.

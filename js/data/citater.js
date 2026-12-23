@@ -80,6 +80,7 @@ export const CITATER = {
     kilde: 'Laboratoriedagbog, 1849',
     original: 'Nothing is too wonderful to be true, if it be consistent with the laws of nature.',
     kommentar: 'Faraday indførte ordene ion, elektrode, anode, katode og elektrolyt, som vi stadig bruger om batterier. Nogle af dem fandt han på sammen med William Whewell.',
+    gaa: ['strom:spole', 'Prøv hans forsøg med en magnet og en spole'],
   },
   hawkingStjerner: {
     tekst: 'Kig op på stjernerne og ikke ned på dine fødder. Prøv at forstå det, du ser, og undr dig over, hvad der får universet til at eksistere. Vær nysgerrig.',
@@ -215,5 +216,7 @@ export function citatHTML(nøgle) {
     + `<footer>– ${c.person}, <span>${c.kilde}</span></footer>`
     + (c.kommentar ? `<p class="citat-kommentar">${c.kommentar}</p>` : '')
     // En bog i Opdagelserne om personen (js/gaa.js åbner den)
-    + (c.bog ? `<p class="citat-bog"><button class="link-knap" data-gaa="opdagelser:${c.bog.id}">${c.bog.tekst} ›</button></p>` : '');
+    + (c.bog ? `<p class="citat-bog"><button class="link-knap" data-gaa="opdagelser:${c.bog.id}">${c.bog.tekst} ›</button></p>` : '')
+    // Et andet sted i AtomLab, [mål, tekst] (js/gaa.js)
+    + (c.gaa ? `<p class="citat-bog"><button class="link-knap" data-gaa="${c.gaa[0]}">${c.gaa[1]} ›</button></p>` : '');
 }

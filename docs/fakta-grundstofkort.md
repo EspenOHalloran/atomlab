@@ -278,3 +278,9 @@ Brugerens ønske: Hvorfor hedder grupperne det, de gør? (`navnet` i `js/data/ka
 | Cl: "Mange lande kommer chlor i drikkevandet. I Danmark gør man det normalt ikke" | OK | lex.dk "drikkevand" (åbnet): Grundvandet får i op mod 90 % af tilfældene kun "normalbehandling" (luftning og filtrering). Folketingsbilag 2010 (MPU, bilag 184): "Derfor bruges kloring ikke i Danmark" (RS). **29. november 2026:** Miljøstyrelsen, "Fakta om vandforsyning" (20. november 2012, mst.dk, PDF åbnet): "langt hovedparten af drikkevandet" er grundvand, der "efter iltning og filtrering pumpes ud til forbrugerne". Hæftet "Rent drikkevand" (2015) ligger på www2.mst.dk, som ikke er åben |
 | Johnsons figur i Science 2019 | Ikke åbnet | science.org svarer stadig 403. Wikimedia-tegningen og de to nyere artikler fra E13 er nok |
 
+## Neodym (23. december 2026, Strøm og magneter PR 4)
+*Tjekket mod søgeresultater, siderne er ikke åbnet.*
+- Magneter af neodym, jern og bor i høretelefoner og i nogle vindmøllers generatorer (kun dem med faste magneter), glas fra violet til vinrødt, og grønne laserpegepinde med Nd:YVO₄: Wikipedia "Neodymium". Derfor "nogle vindmøller", "kan farve" og "nogle grønne laserpegepinde".
+- Auer von Welsbach delte didymium i to grundstoffer i 1885, og navnet er græsk for "ny tvilling": Nature Chemistry, "The neodymium neologism" (2017).
+- "I universet" er **ikke slået op:** Teksten siger kun "både fra døende stjerner og nok fra neutronstjerner" uden andele. At kroppen ikke bruger det, er heller ikke slået op ("så vidt man ved").
+- Nikkel: "En magnet kan trække i nikkel, ligesom i jern og cobalt" følger `magnetisk` i `js/data/hvorfor.js`.

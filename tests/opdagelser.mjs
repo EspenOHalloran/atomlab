@@ -459,7 +459,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('en bog, der kun har forsiden, har linjen om, at resten er på vej', !alene.length, alene.join());
 }
 // Ørsteds tur (Ø2, docs/drejebog-oersted.md afsnit 5): udslaget følger kasserne og er 45° mod vest med tyve, gløden begynder først efter
-// et par kasser og er under platins smeltepunkt, og teksterne lover kun det, trin 1-2 har vist (ikke ringen og ikke de fem ting)
+// et par kasser og er under platins smeltepunkt, og teksterne lover kun det, turen har vist (ikke ringen).
+// Ø3: over nålen drejer den mod vest og under den lige så meget mod øst, og ingen af de fem ting er af jern
 {
   const b = bogMed('oersted'), t = await b.tekster(), fl = forløbMed(b.forløb);
   const { udslag, feltVedNål, svingNål } = await import('../js/data/strom.js');
@@ -472,10 +473,19 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     t.KASSER === 20 && Math.abs(g[20] + 45) < 0.6 && t.gradVest(20) === 45 && t.gradVest(10) === 27 && Math.abs(g[0]) < 1e-9 && g.every((x, i) => !i || x < g[i - 1])
     && Math.abs(størst * 180 / Math.PI + 5) < 0.3 && n.v < 0 && Math.abs(n.v * 180 / Math.PI) < 4, JSON.stringify({ g20: g[20], størst: størst * 180 / Math.PI, ro: n.v * 180 / Math.PI }));
   tjek('Ørsteds tråd: den lyser fra 4 kasser, bliver varmere for hver kasse og er under platins smeltepunkt (2.041 K) med tyve', T[3] < t.SYNLIG && T[4] > t.SYNLIG && T.every((x, i) => i < 2 || x > T[i - 1]) && T[20] === t.VARMEST && t.VARMEST < 2041, JSON.stringify(T));
-  const alt = JSON.stringify([fl, t.VEJE, t.FRI]);
-  tjek('Ørsteds tur: trin 1-2 uden gæt, minus står, når nålen drejer mod vest, "Det så du" siger ærligt, at turen er halv, og intet røber det, der kommer (ringen, magnetfeltet, under nålen, de fem ting)',
-    fl?.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser' && fl.trin.every((x) => !x.gæt && x.mereSpørg && x.mere) && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
-    && /halv/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag) && !/magnetfelt|i ring|rundt om tråden|under nålen|glas|(?<![a-zæøå])sten\b/i.test(alt), alt);
+  // Tråden til siden (i kompassets radier) og over (1) eller under (-1) nålen, med fuld strøm. h/(h² + x²) er facit
+  const ved = (side, højde) => udslag({ strøm: t.strømMed(20), cm: t.trådCm(side, højde) });
+  const facit = (x, h) => Math.atan2((-20 * 1.7 * h) / (h * h + x * x), 16.8) * 180 / Math.PI;
+  tjek('Ørsteds tråd under nålen: 45° mod vest over nålen, 45° mod øst under den, svagere jo længere til siden, og lige ved siden af står nålen mod nord',
+    Math.abs(ved(0, 1) + 45.3) < 0.1 && Math.abs(ved(0, -1) - 45.3) < 0.1 && Math.abs(ved(1.12, 0)) < 1e-9 && ved(0.5, 1) < ved(1, 1) && ved(1, 1) < 0
+    && [[0.4, 1], [1, 1], [0.7, -1]].every(([s, h]) => Math.abs(ved(s, h) - facit(5 * s, 2 * h)) < 1e-6), JSON.stringify([ved(0, 1), ved(0, -1), ved(0.5, 1), ved(1, 1)]));
+  const alt = JSON.stringify([fl, t.VEJE, t.FRI]), [t3, t4] = fl.trin.slice(2);
+  tjek('Ørsteds tur: fire trin og to gæt med tre svar hver (trin 3 og 4), minus står, når nålen drejer, de fem ting er dem, Ørsted prøvede, og det siges ærligt, at jern kan ændre kraften, og at pladen er af kobber',
+    fl.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser,imellem,under' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '0,0,3,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && [t3, t4].every((x) => x.gæt.valg.every((v) => v.svar))
+    && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /45° mod øst, og minus er stadig mod nord/.test(t4.så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
+    && t.TING.map((x) => x.navn).join() === 'glas,træ,metal,vand,sten' && t.TING.every((x) => t3.spørg.includes(x.navn)) && /jern kan ændre/.test(t3.mere) && /kobber/.test(t3.mere));
+  tjek('Ørsteds tur: intet røber ringen (gådens svar) eller nævner magnetfeltet, spørgsmålene røber ikke svaret, og "Det så du" siger, at resten af bogen er på vej',
+    !/magnetfelt|i ring(?!e)|rundt om tråden/i.test(alt) && !/øst|begge|igennem/.test(t4.spørg + t3.spørg + t3.gør + t4.gør) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag), alt);
 }
 // Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
 // bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
@@ -1627,8 +1637,58 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const så2 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
   tjek('Ørsteds tur: et strøg ned ad den ene række fylder ti kasser (nålen 27° mod vest, tråden orange), og den anden række giver tyve, 45° mod vest og en hvidgul tråd',
     k.antal === 0 && k.lukket && k.T === 293 && ti.antal === 10 && ti.fase === 'gør' && Math.abs(ti.grader + 26.8) < 1 && Math.abs(ti.T - 1308) < 10 && tyve.antal === 20 && Math.abs(tyve.grader + 45.3) < 1 && Math.abs(tyve.T - 1850) < 10 && så2, JSON.stringify({ ti, tyve }));
+  // Trin 3 (Ø3): et for kort træk lægger tingen tilbage, to ting oven på hinanden er nok, og nålen rører sig ikke
   await page.click('.forløb-linje .fl-næste');
-  await læsSlutKort(page, 'opdagelser');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'imellem');
+  await spol(2);
+  const i0 = { ...(await T()), gæt: await O(() => document.querySelectorAll('.forløb-linje .fl-gæt').length) };
+  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  await page.waitForTimeout(400);
+  // Tegningen kan vokse, når gættet er væk, så målet læses, efter fingeren har fat
+  const flytTing = async (id, til) => {
+    const a = await T(), t = a.ting.find((x) => x.id === id);
+    await page.mouse.move(a.l.x + t.x, a.l.y + t.y);
+    await page.mouse.down();
+    await page.mouse.move(a.l.x + t.x - 12, a.l.y + t.y, { steps: 2 });
+    const [x, y] = til(await T());
+    await page.mouse.move(a.l.x + x, a.l.y + y, { steps: 6 });
+    await page.mouse.up();
+    return spol(2);
+  };
+  const forKort = { ...(await flytTing('glas', (t) => [t.kompas[0] + t.R * 1.4, t.kompas[1]])), linje: await O(() => document.querySelector('.forløb-linje').textContent) };
+  const en = await flytTing('glas', (t) => t.kompas);
+  const enFase = await O(() => atomlabTest.opdagelser.forløb.fase());
+  const to = await flytTing('metal', (t) => t.kompas);
+  const så3 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  const svar3 = await O(() => document.querySelector('.forløb-linje').textContent);
+  tjek('Ørsteds tur: tingene ligger på hylden med gættet fremme, en ting ved siden af går tilbage med et vink, og med glas og metal oven på hinanden står nålen stadig på 45° mod vest',
+    i0.gæt === 3 && i0.på.length === 0 && Math.abs(i0.grader + 45.3) < 0.1 && i0.ting.length === 5 && i0.ting.every((x) => x.felt.every((m) => m >= 44)) && forKort.på.length === 0 && /mellem tråden og nålen/.test(forKort.linje)
+    && en.på.join() === 'glas' && enFase === 'gør' && to.på.join() === 'glas,metal' && [en, to].every((x) => Math.abs(x.grader + 45.3) < 0.1) && så3 && /Dit gæt: Ja, metallet\..*blev stående skævt/.test(svar3), JSON.stringify({ i0, forKort, en: en.på, to: to.på, enFase, svar3 }));
+  // Trin 4 (Ø3): lige ned hjælper ikke, men ud forbi kanten falder tråden ned, og sluppet glider den ind under nålen
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'under');
+  await spol(2);
+  const u0 = await T();
+  const flytTråd = async (til) => {
+    const a = await T();
+    await page.mouse.move(a.l.x + a.greb[0], a.l.y + a.greb[1]);
+    await page.mouse.down();
+    await page.mouse.move(a.l.x + a.greb[0] + 5, a.l.y + a.greb[1], { steps: 2 });
+    await page.waitForTimeout(300);
+    const [x, y] = til(await T());
+    await page.mouse.move(a.l.x + x, a.l.y + y, { steps: 6 });
+    const ude = await spol(3);
+    await page.mouse.up();
+    return { ude, inde: await spol(8) };
+  };
+  const nedad = { ...(await flytTråd((t) => [t.greb[0], t.greb[1] + 30])), linje: await O(() => document.querySelector('.forløb-linje').textContent) };
+  const ud = await flytTråd((t) => [t.kompas[0] + t.R * 1.2, t.greb[1]]);
+  const så4 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  tjek('Ørsteds tur: tråden trukket lige ned giver et vink og bliver over nålen, ud forbi kanten falder den ned (nålen næsten mod nord), og sluppet glider den ind under, og nålen svinger til 45° mod øst',
+    !u0.under && Math.abs(u0.grader + 45.3) < 0.1 && !nedad.inde.under && Math.abs(nedad.inde.grader + 45.3) < 1 && /forbi kompassets kant/.test(nedad.linje) && ud.ude.under && Math.abs(ud.ude.grader) < 12 && ud.inde.under && ud.inde.side === 0 && Math.abs(ud.inde.grader - 45.3) < 1 && så4, JSON.stringify({ u0: u0.grader, nedad, ud }));
+  await page.click('.forløb-linje .fl-næste');
+  const slut = await læsSlutKort(page, 'opdagelser');
+  tjek('Ørsteds tur: "Det så du" samler op uden ringen, siger, at resten af bogen er på vej, og kan læses uden at rulle', /Fem ting kunne ikke stoppe kraften/.test(JSON.stringify(slut)) && /telegrafer/.test(JSON.stringify(slut)) && /på vej/.test(JSON.stringify(slut)) && !/"rulles":true/.test(JSON.stringify(slut)), JSON.stringify(slut));
   await page.click('.færdig-kort button >> text=Leg med kasserne');
   const iLab = await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
   await page.waitForTimeout(300);
@@ -1649,17 +1709,17 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=den-urolige-naal#opdagelser');
   await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
   const mål = [];
-  for (const trin of ['kreds', 'kasser']) {
+  for (const trin of ['kreds', 'kasser', 'imellem', 'under']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
     if (trin === 'kasser') await page.evaluate(() => { window.antal = []; window.holdØje = setInterval(() => { const n = atomlabTest.opdagelser.scene().tilstand().antal; if (window.antal.at(-1) !== n) window.antal.push(n); }, 20); });
     await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
     await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 15000);
-    mål.push(await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(), l = document.querySelector('.forløb-linje'), c = document.querySelector('#opdBog canvas').getBoundingClientRect(); return { grader: t.grader, R: t.R, kører: t.kører, rulles: l.scrollHeight > l.clientHeight + 1, lærred: Math.round(Math.min(c.width, c.height)), inde: c.bottom <= innerHeight + 0.5, inden: t.kasser.every(([x, y, b, h]) => x - b / 2 >= 0 && x + b / 2 <= c.width && y - h / 2 >= 0 && y + h / 2 <= c.height) }; }));
-    if (trin === 'kreds') await page.click('.forløb-linje .fl-næste');
+    mål.push(await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(), l = document.querySelector('.forløb-linje'), c = document.querySelector('#opdBog canvas').getBoundingClientRect(); return { grader: t.grader, på: t.på.join(), under: t.under, R: t.R, kører: t.kører, rulles: l.scrollHeight > l.clientHeight + 1, lærred: Math.round(Math.min(c.width, c.height)), inde: c.bottom <= innerHeight + 0.5, inden: t.kasser.every(([x, y, b, h]) => x - b / 2 >= 0 && x + b / 2 <= c.width && y - h / 2 >= 0 && y + h / 2 <= c.height) }; }));
+    if (trin !== 'under') await page.click('.forløb-linje .fl-næste');
   }
   const trin = await page.evaluate(() => { clearInterval(window.holdØje); return window.antal; });
-  tjek('Ørsteds tur på 844×390 med "reducer bevægelse": "Næste ›" lukker kredsen, fylder i fire trin (5, 10, 15 og 20), nålen står med det samme på 45° mod vest, og linjen ruller ikke',
-    trin.join() === '0,5,10,15,20' && Math.abs(mål[0].grader + 3.5) < 0.2 && Math.abs(mål[1].grader + 45.3) < 0.1 && mål.every((m) => !m.rulles && !m.kører && m.lærred >= 200 && m.R >= 60 && m.inde) && mål[1].inden, JSON.stringify({ trin, mål }));
+  tjek('Ørsteds tur på 844×390 med "reducer bevægelse": "Næste ›" lukker kredsen, fylder i fire trin (5, 10, 15 og 20), nålen står med det samme på 45° mod vest, også med tre ting imellem, og på 45° mod øst med tråden under, og linjen ruller ikke',
+    trin.slice(0, 5).join() === '0,5,10,15,20' && mål[2].på === 'glas,metal,sten' && Math.abs(mål[2].grader + 45.3) < 0.1 && mål[3].under && Math.abs(mål[3].grader - 45.3) < 0.1 && Math.abs(mål[0].grader + 3.5) < 0.2 && Math.abs(mål[1].grader + 45.3) < 0.1 && mål.every((m) => !m.rulles && !m.kører && m.lærred >= 200 && m.R >= 60 && m.inde) && mål[1].inden, JSON.stringify({ trin, mål }));
   await ctx.close();
 }
 
