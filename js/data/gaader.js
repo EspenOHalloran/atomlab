@@ -1021,9 +1021,29 @@ export const GÅDER = [
       tilbage: 'Jorden er tilbage, og den vinder igen.',
       knapVæk: 'Tag Jorden væk',
       knapTilbage: 'Sæt Jorden tilbage',
-      navne: { jorden: 'Jorden', magnet: 'magneten', timer: 'timer' },
+      // Trin 2 (js/gaader/tyngdekraft-sandkorn.js)
+      korn: 'To fine sandkorn, set gennem en kraftig lup.',
+      par: 'Farve er målt. Hvid stiplet er regnet ud.',
+      knapDyk: 'Dyk ned i sandkornet',
+      vej: 'Et atoms bølge kan gå ad to veje på én gang. Hvor trækker atomet så fra?', // nr. 7 og 19
+      bud: 'Tre bud. Ingen af dem er målt.',
+      knapOp: 'Op igen',
+      // Trin 3 (js/gaader/tyngdekraft-wien.js)
+      dag: 'En guldkugle trækker i en anden. Men byen ryster forsøget.',
+      sporvogn: 'En sporvogn 50 meter væk trækker lige så hårdt som guldkuglen.', // nr. 3
+      nat: 'De målte om natten i juleferien, da byen var stille. Nu ser man guldkuglen trække.', // nr. 3
+      diamanter: 'To bittesmå diamanter, der går ad to veje hver. Forsøget er ikke bygget.', // nr. 25 og 26
+      knapNat: 'Vent til natten',
+      knapGuld: 'Guldkuglerne',
+      knapDiamant: 'Diamanterne',
+      navne: {
+        jorden: 'Jorden', magnet: 'magneten', timer: 'timer', målt: 'målt', regnet: 'regnet ud', stop: 'her stopper målingerne',
+        begge: 'fra begge veje', midten: 'fra midten', ene: 'kun fra den ene', guldkugle: 'guldkugle', plet: 'lysplet', tyngde: 'tyngdekraft?',
+      },
       ærligt: `<p>Tingene på bordet er regnet med Newtons lov, uden luft og statisk elektricitet, og vægtene er skøn. Ingen har prøvet det. Vi lader også, som om tingene står helt stille. Jorden drejer rundt, og havde de fået den fart med, ville de fleste kredse om hinanden i over et døgn i stedet for at samle sig.</p>
-        <p>Trådene fra Jorden er tegnet, og magnetens træk er tegnet efter, hvor hurtigt det vokser tæt på. ${STREG_FORKLARING}</p>`,
+        <p>Trådene fra Jorden er tegnet, og magnetens træk er tegnet efter, hvor hurtigt det vokser tæt på. ${STREG_FORKLARING}</p>
+        <p>I trin 2 er blykuglerne, guldkuglerne, pladerne og sandkornene ikke i samme størrelsesforhold, og pilene viser kun, hvem der trækker i hvem. Atomerne sidder, som de gør i kvarts, som det meste sand er lavet af. Bølgen er tegnet: Ingen kan se den, kun det, den gør.</p>
+        <p>I Wien kunne man ikke se svingningen med det blotte øje. Kuglerne var kun 2 mm, og forskerne målte i 350 timer og regnede den frem. Rummet, vinduet og sneen er tegnet.</p>`, // nr. 2 og 3
     },
   },
 ];

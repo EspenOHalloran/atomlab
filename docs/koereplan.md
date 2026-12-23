@@ -26,7 +26,8 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **Batteriet som tur med mindre på skærmen** og spændingsfaldet vist i 3D: **planen er skrevet 3. december 2026** ([plan-batteri-tur.md](plan-batteri-tur.md), spor Batteriet, [lige-nu/batteriet.md](lige-nu/batteriet.md)): turen i 4 trin, køen vist med ionerne i 3D og en tabel over hvert panel og hver knap. Jeres svar 3. december: "Go til dine anbefalinger" (4 trin, tonen ud, SF3 med i PR 1 nu). Tre PR'er, hver i sin session med et go: PR 1 køen i 3D og SF3, PR 2 turen og PR 3 mindre på skærmen i laboratoriet, **alle lavet 3. december 2026**. Venter på prøven.
 - **"Luk" i hjælpen** virkede ikke uden Værkstedet: rettet 3. december 2026 (PR #551, spor Småting).
 
-## Byg mest muligt til 23. december 2026 kl. ca. 19.25 (jeres ord 22. december 2026)
+## Byg mest muligt, til ugegrænsen nås (jeres ord 22. og 23. december 2026)
+**Ændret 23. december 2026:** "Der skal bygges indtil ugegrænsen nås" og "Ja, byg videre natten over, også på Ørsted". Sluttiden kl. 19.25 gælder ikke mere, og fakta og drejebog til Ørsted må laves, mens Strøm og magneter bygges.
 **Ordret:** "Byg løs. Vi må teste senere. Start evt på lys og magnetisme eller flere opdagelser eller gåder." og "De næste 25 timer skal der bygges mest muligt". Prøverne spærrer altså ikke i den tid, og alt nyt får status "prøve". Stadig højst tre sessioner, uden fælles filer, og kvaliteten går forud for mængden. **Køen, når en plads bliver fri** (rækkefølgen er valgt af orkestratoren, kan ændres af jer):
 1. **Lys og farver** (startet, [drejebog-lys.md](drejebog-lys.md)), én PR pr. session, til delen er hel. Så **Strøm og magneter** ([plan-strom.md](plan-strom.md), PR 1 er lavet 23. december 2026, eget spor).
 2. **Gåderne:** gåde 6 (lavet 22. december 2026, prøve), mørk energi og "Hvad var der før Big Bang?" (lavet 23. december 2026, prøve), så tyngdekraften i det allermindste ([plan-gaader-3d.md](plan-gaader-3d.md)).

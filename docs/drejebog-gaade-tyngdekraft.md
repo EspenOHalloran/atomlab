@@ -1,6 +1,6 @@
 # Drejebog: Gåden "Hvordan virker tyngdekraften i det allermindste?"
 
-*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Alle valg her er **valgt af orkestratoren 2026-12-23, kan ændres af jer**. Tallene i parentes er rækkerne i [fakta-gaader-tyngdekraft.md](fakta-gaader-tyngdekraft.md). **Trin 1 er bygget 23. december 2026, trin 2 og 3 mangler** ([prompten](prompt-gaade-tyngdekraft-2.md)). Jeres svar står nederst.*
+*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Alle valg her er **valgt af orkestratoren 2026-12-23, kan ændres af jer**. Tallene i parentes er rækkerne i [fakta-gaader-tyngdekraft.md](fakta-gaader-tyngdekraft.md). **Hele gåden er bygget 23. december 2026** (status prøve). Jeres svar står nederst.*
 
 **Bygget med disse ændringer (trin 1):**
 - **Så-teksterne er skåret til to sætninger** (reglen for alle kort), og "Sig det til en ven" til én.
@@ -11,6 +11,13 @@
 - **Indledningen og "Fortæl" er kortere,** ellers var "Næste ›" skjult på telefonen på langs.
 - **Man kan trække fra hele billedet,** ikke kun i ringen, så fingeren ikke skjuler magneten.
 - Jorden er NASA's Blue Marble i 2k på pc (som i Solsystemet) og 1k på tablet.
+
+**Bygget med disse ændringer (trin 2 og 3):**
+- **Parrene står lodret** (den ene ting over den anden), så pilene er lange nok til telefonen. Under hvert par står "målt 1798" eller "regnet ud".
+- **Atomerne i sandkornet sidder som i rigtig kvarts,** og kameraet flyver gennem de sekskantede gange. Der er flere end 200 på tabletten, for de koster kun ét kald.
+- **De tre bud kommer først, når spørgsmålet er læst.** I "fra begge veje" bliver kuglen trukket begge veje på én gang.
+- **Man kan selv trække i guldkuglen i Wien.** Ingen tekst siger det.
+- **Sætningen om salt på rumstationen er udeladt:** Den er kun set i søgeresultater.
 
 **Kernesætning:** "Efter fem minutter kan brugeren sige: Tyngdekraften er så svag, at en lille magnet slår hele Jorden. Derfor har ingen målt den fra et sandkorn, og ingen ved, hvordan den virker i det allermindste. Forskerne bygger forsøg på et bord for at finde ud af det."
 **Det første wow (inden for det første minut):** Hele Jorden trækker i en clips. Han holder en lille magnet hen over den, og **magneten vinder**.
