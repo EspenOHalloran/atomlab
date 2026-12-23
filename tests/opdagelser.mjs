@@ -477,6 +477,11 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   // To ure (N3b): stenens fald på ét sekund og Månens på ét minut (regnet ud fra banen: så langt er cirklen væk fra den lige linje)
   const { stenFald, måneFald, faldTekst, MÅNE_METER, MÅNE_OMLØB } = t;
   const w = 2 * Math.PI * 60 / MÅNE_OMLØB, tangent = MÅNE_METER * (Math.hypot(1, w) - 1); // Pythagoras: tangentens ende minus radius
+  const vej = 60 * t.JORD_FOD, fod = Math.round(vej / t.OMLØB_MIN / 1000) * 1000, omkreds = 2 * Math.PI * 384400;
+  const led = t.GÅDE.regn.valg.flatMap((v) => v.trin.map((x) => x.linje)).join(' '), dk = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  tjek('Newtons regnestykke: tallene på skærmen er regnet rigtigt, med Newtons tal og med tal fra i dag',
+    t.OMLØB_MIN === 39343 && [t.JORD_FOD, vej, t.OMLØB_MIN, fod, Math.round(vej / 2 / Math.PI / 1e6) * 1e6, Math.round(omkreds / 1000) * 1000, Math.round(omkreds * 1000 / (27.32 * 86400))].every((n) => led.includes(dk(n)))
+    && Math.round(fod * fod / (vej / Math.PI)) === 15 && Math.abs(fod * t.PARIS_FOD / 1000 - 61) < 0.5 && Math.abs(1023 ** 2 / (2 * 384400000) - 0.00136) < 5e-6 && Math.abs(0.00136 * 3600 - 4.9) < 0.05 && t.STEDER.map((x) => x.tal).join() === '56½,59,60,60⅓,62½', JSON.stringify({ vej, fod, omkreds }));
   const ure = fl?.trin[3], snyd = t.FRI.kapitler.find((k) => k.id === 'ure')?.skilte.snyd.join(' ') ?? '';
   tjek('Newtons to ure: En sten falder 4,9 m på ét sekund, og Månen falder 4,9 m på ét minut (ud fra banen, 1,4 mm på ét sekund og 61 km frem), og de to er under en halv procent fra hinanden',
     faldTekst(stenFald(1)) === '4,9 m' && faldTekst(måneFald(60)) === '4,9 m' && Math.abs(måneFald(60) - tangent) < 0.001 && Math.abs(måneFald(60) / stenFald(1) - 1) < 0.005
@@ -1363,7 +1368,54 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const g4 = { ...(await G()), gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')), efter: await O(() => document.querySelector('#opdBog .tg-efter').textContent) };
   tjek('Newtons gåde: En brik trækkes op på tegningen (294 m ryger ud over kanten) eller trykkes (8 cm), et slip ved siden af gør ingenting, og 60 · 60 får stregerne til at mødes',
     /Huygens målt/.test(forord) && g0.valgt === -1 && !g0.forord && g1.valgt === -1 && g2.valgt === 0 && g2.ude && !g2.færdig && /294 meter/.test(g2.linje) && g3.valgt === 2 && g3.px < 0.03 * g3.L && /8 centimeter/.test(g3.linje) && !g3.løst
-    && løst && g4.sammen === 1 && Math.abs(g4.px / g4.L - 1) < 0.01 && /3\.600 gange svagere/.test(g4.linje) && /newton/.test(g4.gemt ?? '') && /dobbelt så hurtigt/.test(g4.efter), JSON.stringify({ forord, g0, g1, g2, g3, g4 }));
+    && løst && g4.sammen === 1 && Math.abs(g4.px / g4.L - 1) < 0.01 && /3\.600 gange svagere/.test(g4.linje) && !/newton/.test(g4.gemt ?? '') && /Astronomerne var ikke enige.*Hvor langt væk er Månen/s.test(g4.efter) && !/dobbelt så hurtigt/.test(g4.efter), JSON.stringify({ forord, g0, g1, g2, g3, g4 }));
+  // Del 2 (N4b): Månen trækkes langs linealen med musen, navnene kan trykkes, og piletasterne går til det næste mærke
+  await page.click('#opdBog .ng-til-del2');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().del2?.z === 1);
+  const D = async () => { const t = await G(); return { ...t.del2, linje: t.linje }; };
+  await vent(page, () => { const d = atomlabTest.opdagelser.scene().tilstand().del2; return d.r === d.mål; }); // Månen er landet hos Tycho
+  const d0 = await D(), kasse = await page.locator('#opdBog .ng-kort').boundingBox();
+  const flyt = async (jordradier) => {
+    const d = await D(), x = kasse.x + d.månen.x, y = kasse.y + d.månen.y;
+    await page.mouse.move(x + 4, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 4 + (jordradier - d.r) * d.prR, y + 30, { steps: 6 });
+    await page.mouse.up();
+  };
+  const linje = (del) => vent(page, (t) => atomlabTest.opdagelser.scene().tilstand().linje.includes(t), del);
+  await flyt(57.7); // midt imellem to mærker: bliver liggende
+  await linje('længere ned');
+  const d1 = await D();
+  await flyt(60.45); // tæt på Kopernikus: klikker på plads
+  await linje('Kopernikus');
+  const d2 = await D();
+  await page.click('#opdBog .ng-sted >> nth=4');
+  await linje('Kircher');
+  const d3 = await D(), førLøst = await O(() => localStorage.getItem('atomlabOpdagelserGaader'));
+  await flyt(59.8);
+  await linje('Ved 60 mødes de');
+  await vent(page, () => document.querySelector('#opdBog .ng-regn'), null, 15000);
+  const d4 = { ...(await D()), gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')), efter: await O(() => document.querySelector('#opdBog .tg-efter').textContent) };
+  tjek('Newtons gåde, del 2: Månen starter hos Tycho, bliver liggende mellem to mærker, klikker på plads ved 60⅓, og kun ved 60 mødes stregerne, og gåden får sit ✓',
+    d0.r === 56.5 && !d0.fundet && Math.abs(d1.r - 57.7) < 0.1 && !d1.fundet && Math.abs(d2.r - 60 - 1 / 3) < 1e-9 && d2.forskel >= 5 && d2.sammen === 0 && d3.r === 62.5 && !d3.fundet && !/newton/.test(førLøst ?? '')
+    && d4.r === 60 && d4.sammen === 1 && d4.fundet && /60,3 jordradier/.test(d4.linje) && /newton/.test(d4.gemt ?? '') && /dobbelt så hurtigt/.test(d4.efter), JSON.stringify({ d0, d1, d2, d3, førLøst, d4 }));
+  await page.locator('#opdBog .ng-greb').focus();
+  await page.keyboard.press('ArrowRight');
+  await linje('Kopernikus');
+  const d5 = await D(), opslag = await O(() => atomlabTest.opdagelser.vist().opslag);
+  await page.keyboard.press('ArrowLeft');
+  await linje('Ved 60 mødes de');
+  // Regnestykket: ét trin ad gangen, begge sæt tal ender med 4,9 m
+  const ender = [];
+  await page.click('#opdBog .ng-regn summary');
+  for (const valg of [0, 1]) {
+    await page.click(`#opdBog .ng-regn-tal >> nth=${valg}`);
+    for (let i = 0; i < 4; i++) await page.click('#opdBog .ng-regn-næste');
+    await vent(page, () => atomlabTest.opdagelser.scene().tilstand().regn.linje !== null);
+    ender.push((await G()).regn);
+  }
+  tjek('Newtons gåde: Piletasterne flytter Månen til det næste mærke og bladrer ikke, og "Se regnestykket" går ét trin ad gangen til 4,9 m med Newtons tal og tal fra i dag',
+    Math.abs(d5.r - 60 - 1 / 3) < 1e-9 && opslag === 'gaaden' && ender.every((x, i) => x.valg === i && x.trin === 4 && /4,9 m$/.test(x.linje)), JSON.stringify({ d5, opslag, ender }));
   await page.click('#opdBog .tg-igen');
   const igen = await G();
   await page.locator('#opdBog .ng-brik').nth(1).focus();
@@ -1381,6 +1433,12 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await r.page.tap('#opdBog .ng-brik >> nth=1');
   const ro = await r.page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
   tjek('Newtons gåde på 844×390 med "reducer bevægelse": Et tryk på 60 · 60 løser den med det samme', ro.færdig && ro.sammen === 1 && ro.H >= 150, JSON.stringify(ro));
+  await r.page.tap('#opdBog .ng-til-del2');
+  await vent(r.page, () => atomlabTest.opdagelser.scene().tilstand().del2);
+  await r.page.tap('#opdBog .ng-sted >> nth=2');
+  await vent(r.page, () => document.querySelector('#opdBog .ng-regn'));
+  const ro2 = await r.page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
+  tjek('Newtons gåde, del 2 på 844×390 med "reducer bevægelse": Et tryk på Vendelin får stregerne til at mødes med det samme', ro2.del2.z === 1 && ro2.del2.r === 60 && ro2.del2.sammen === 1 && /Ved 60 mødes de/.test(ro2.linje), JSON.stringify(ro2));
   await r.ctx.close();
 }
 // Med "reducer bevægelse" når stenen frem med det samme (N2)
@@ -1745,6 +1803,20 @@ for (const [navn, opsætning] of [
     return { H: Math.round(t.H), L: Math.round(t.L), brikker: b.length, inde: b.every((x) => inde(x) && x.height >= 44) && inde(r(document.querySelector('#opdBog .ng .tg-linje'))), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   tjek(`${navn}: i Newtons gåde har tegningen plads (faldet er mindst 60 px), og de tre brikker (mindst 44 px) og linjen er inden for skærmen`, ng.brikker === 3 && ng.L >= 60 && ng.inde && !ng.bred, JSON.stringify(ng));
+  // Del 2 (N4b): knappen til den, de fem navne (44 px, ingen oven i hinanden) og linjen er inden for skærmen, og 60 og 60⅓ kan skilles ad
+  await O(() => atomlabTest.opdagelser.scene().vælg(1));
+  await vent(page, () => document.querySelector('#opdBog .ng-til-del2'), null, 15000);
+  await page.waitForTimeout(300);
+  const nb = await O(() => { const r = document.querySelector('#opdBog .ng-til-del2').getBoundingClientRect(); return { inde: r.bottom <= document.querySelector('#opdBog .bog-scene').getBoundingClientRect().bottom + 0.5, h: r.height }; });
+  await O(() => atomlabTest.opdagelser.scene().startDel2());
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().del2?.z === 1, null, 15000);
+  await page.waitForTimeout(300);
+  const n2 = await O(() => {
+    const r = (e) => e.getBoundingClientRect(), k = r(document.querySelector('#opdBog .ng-kort')), d = atomlabTest.opdagelser.scene().tilstand().del2;
+    const b = [...document.querySelectorAll('#opdBog .ng-sted')].map(r), over = b.some((x, i) => b.some((y, j) => j > i && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom));
+    return { navne: b.length, over, inde: b.every((x) => x.left >= k.left - 0.5 && x.right <= k.right + 0.5 && x.height >= 43.5) && k.bottom <= innerHeight && r(document.querySelector('#opdBog .ng .tg-linje')).bottom <= innerHeight, S: Math.round(d.S), tredjedel: Math.round(d.prR / 3), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  tjek(`${navn}: i Newtons gåde, del 2, kan knappen nås uden at rulle, de fem navne ligger ikke oven i hinanden, og forskellen ved 60⅓ (6 cm) er mindst 3 px`, nb.inde && nb.h >= 44 && n2.navne === 5 && !n2.over && n2.inde && n2.S * 0.057 / 1.35 >= 3 && n2.tredjedel >= 11 && !n2.bred, JSON.stringify({ nb, n2 }));
   // Rømers gåde (R3): tegningen har plads, Jorden (mindst 44 px) er inden for skærmen, og efter november kan "Svar" nås
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));

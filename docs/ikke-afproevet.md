@@ -211,12 +211,12 @@
   - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
   - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
   - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
-- **42. Newtons gåde "Månetesten", del 1 (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, lige efter nr. 39):** *Status prøve. Man finder selv ud af, hvor meget svagere tyngden er ude ved Månen. Del 2 (hvor langt væk er Månen?) kommer senere.*
+- **42. Newtons gåde "Månetesten", hele gåden (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, lige efter nr. 39):** *Status prøve. Først finder man ud af, hvor meget svagere tyngden er ude ved Månen. Så finder man ud af, hvor langt væk Månen er.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, turen til ende, og så "Månetesten" (side 3 af 3).
-  - *Gør:* Lad ham læse forordet og prøve brikkerne selv. Sig ikke, hvilken der passer.
-  - *Se efter:* Trækker han brikken op, eller trykker han? Forstår han, hvad de to streger viser? Kan brikkerne trækkes glat med en finger? Er tegningen stor nok på telefonen?
-  - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Og hvis man kun er dobbelt så langt væk?
-  - *Godt nok:* Han kan sige, at 60 gange så langt væk er tyngden 60 · 60 gange svagere, og at det passer med, hvor langt Månen falder.
+  - *Gør:* Lad ham læse forordet og prøve brikkerne selv. Tryk så på "Hvor langt væk er Månen? ›", og lad ham trække Månen langs linealen. Sig ikke, hvad der passer. Åbn til sidst "Se regnestykket" sammen.
+  - *Se efter:* Trækker han, eller trykker han på navnene? Forstår han, hvad de to streger viser, også når billedet zoomer ind på enderne? Kan han ramme både Vendelin og Kopernikus med en finger på telefonen? Føles del 2 som en leg eller som lektier? Læser han regnestykket?
+  - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Hvad skete der med stregerne, når Månen kom længere væk? Hvordan ved vi, at det er den samme kraft?
+  - *Godt nok:* Han kan sige, at tyngden er 60 · 60 gange svagere, når man er 60 gange så langt væk, og at stregerne kun passer, når Månen er ca. 60 jordradier væk.
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.

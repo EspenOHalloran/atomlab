@@ -6,7 +6,9 @@
 //   60 · 60 gange       4,9 m: de to streger er lige lange, glider sammen og får seglet "=" som i turens trin 4
 //   60 · 60 · 60 gange  8 cm: man kan næsten ikke se den
 // En brik, der ikke passer, får ingen rød farve: Stregen viser det selv (stilguiden B5). Hele tegningen er mål for en brik.
-// Del 2 (Månen langs linealen) og "Se regnestykket" kommer i N4b (docs/prompt-newton-4b.md).
+// Så fører knappen "Hvor langt væk er Månen? ›" til del 2 (N4b): Månen trækkes langs en lineal, og stregerne mødes kun ved 60
+// (js/bog/newton-lineal.js). Først da er gåden løst (påLøst), og boksen om de to kræfter og "Se regnestykket"
+// (js/bog/newton-regn.js) kommer frem.
 //
 // lavGåde(felt, _, { rolig, tekster, løst, påLøst, medForord }) fylder opslagets felt (.bog-scene fra js/bog.js) med forordet
 // og gåden og giver { fjern(), test }. Teksterne er GÅDE i js/data/opdagelser/newton.js. Tegner kun, når noget bevæger sig.
@@ -16,6 +18,8 @@
 
 import { BRIKKER, baneFald, langtTekst, svagtFald } from '../data/opdagelser/newton.js';
 import { lyd } from '../lyd.js';
+import { lavLineal } from './newton-lineal.js';
+import { lavRegn } from './newton-regn.js';
 import { lavMåne } from './newton-ud.js';
 import { F, hop, lavFaldstreger, lavTekst, streger } from './newton-streger.js';
 
@@ -35,6 +39,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   let t = 0, fra = 0; // sekunder siden brikken blev valgt, og stregens længde i meter dengang
   let færdig = false; // stregerne er mødt
   let træk = null; // { id, nr, x, y, flyttet }
+  let del2 = null, regn = null; // linealen (del 2) og regnestykket, når de er fremme
   let W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, måne = null;
 
   felt.classList.add('tg-felt');
@@ -73,17 +78,30 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const y0 = 2.5 * str + 8, d = klem(W * 0.2, 62, 170);
     return { k, str, mr, y0, L: Math.max(30, H - y0 - mr - 1.5 * str - 6), midt: W / 2, d, bred: 5.5 * k };
   }
+  // Månen i kobberstik (tegnes én gang i den størrelse, den har på stregerne)
+  function tegnMåne(x, y, r = geo().mr, a = 1) {
+    const mr = geo().mr;
+    if (måne?.r !== mr || måne.dpr !== dpr) måne = lavMåne(mr, dpr, { streger, F });
+    g.save();
+    g.globalAlpha *= a;
+    g.drawImage(måne.c, x - 1.05 * r, y - 1.05 * r, 2.1 * r, 2.1 * r);
+    g.restore();
+  }
   const længde = () => (valgt < 0 ? 0 : bland(fra, svagtFald(BRIKKER[valgt]), glat(0, VOKS, t))); // meter
   const sammen = () => (valgt === RIGTIG ? glat(MØDES_FRA, MØDES, t) : 0);
   function tegn() {
     if (!W) return;
+    if (del2) {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, W, H);
+      del2.tegn();
+      return;
+    }
     const b = geo(), m = sammen(), mødt = valgt === RIGTIG ? t - MØDES : -1, { y0, str } = b;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
     const xv = bland(b.midt - b.d, b.midt - b.bred / 2, m), xh = bland(b.midt + b.d, b.midt + b.bred / 2, m);
     const l = længde() / MÅNE_M * b.L, ude = y0 + l > H - 2, slut = Math.min(l, H - y0 + 6); // ude: stregen er røget ud over kanten
-    if (måne?.r !== b.mr || måne.dpr !== dpr) måne = lavMåne(b.mr, dpr, { streger, F });
-    const månen = (x, y, a) => { g.globalAlpha = a; g.drawImage(måne.c, x - 1.05 * b.mr, y - 1.05 * b.mr, 2.1 * b.mr, 2.1 * b.mr); g.globalAlpha = 1; };
     // Den fælles linje og skiltene over stregerne
     g.strokeStyle = F.BLÆK;
     g.lineWidth = 1.6;
@@ -109,8 +127,8 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const lys = mødt >= 0 ? 0.9 * (1 - glat(0, 0.8, mødt)) : 0;
     streg(b, { x: xv, l: b.L }, 1 - m, lys);
     if (valgt >= 0) streg(b, { x: xh, l: slut }, ude || t < VOKS ? 0 : 1 - m, lys);
-    månen(xv, y0 + b.L, 1);
-    if (valgt >= 0 && !ude && m < 1) månen(xh, y0 + l, 0.55 * (1 - m));
+    tegnMåne(xv, y0 + b.L);
+    if (valgt >= 0 && !ude && m < 1) tegnMåne(xh, y0 + l, b.mr, 0.55 * (1 - m));
     // Tallene ved siden af stregerne
     const ty = y0 + b.L * 0.45, ved = (b.bred + 9) * (1 + 0.5 * m), stor = str * (1.3 + 0.35 * m);
     tekst(langtTekst(MÅNE_M), xv - ved, ty, { str: stor, align: 'right', fed: true });
@@ -124,13 +142,20 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     if (!levende) return;
     const dt = sidst ? Math.min(0.05, (nu - sidst) / 1000) : 0;
     sidst = nu;
+    if (del2) {
+      const videre = del2.glid(dt || 1 / 60);
+      tegn();
+      if (videre) ramme = requestAnimationFrame(billede);
+      else sidst = 0;
+      return;
+    }
     const slut = valgt === RIGTIG ? RO : VOKS + 0.4;
     if (valgt >= 0 && t < slut) {
       const før = t;
       t = Math.min(slut, t + dt);
       if (valgt === RIGTIG && før < MØDES_FRA && t >= MØDES_FRA) lyd.sus(1);
       if (valgt === RIGTIG && t >= MØDES) løs();
-      if (valgt === RIGTIG && t >= RO) visEfter();
+      if (valgt === RIGTIG && t >= RO) visBro();
     }
     tegn();
     if (valgt >= 0 && t < slut) ramme = requestAnimationFrame(billede);
@@ -144,6 +169,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     [W, H] = [r.width, r.height];
     lærred.width = Math.round(W * dpr);
     lærred.height = Math.round(H * dpr);
+    del2?.placér();
     tegn();
   }
   const iagttager = new ResizeObserver(tilpas);
@@ -169,16 +195,48 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     linje.classList.add('løst');
     ng.classList.add('fundet');
     lyd.opdaget();
-    if (!erLøst) påLøst?.();
-    erLøst = true;
-    if (rolig) visEfter();
+    if (rolig) visBro();
   }
-  // Boksen kommer først, når glimtet er ovre, for den tager lidt af tegningens højde
+  // Efter del 1: kun linjen, broen og knappen til del 2
+  function visBro() {
+    if (!efter.hidden || del2) return;
+    efter.innerHTML = `<p class="ng-bro">${esc(T.bro?.tekst ?? '')}</p><div class="tg-videre-række"><button class="knap tg-videre ng-til-del2">${esc(T.bro?.knap ?? '')} ›</button></div>`;
+    efter.hidden = false;
+    ng.classList.add('bro'); // brikken har gjort sit
+  }
+  function startDel2() {
+    if (del2 || !færdig) return;
+    const fraDel1 = geo(), D = T.del2;
+    lyd.klik();
+    efter.hidden = true;
+    efter.replaceChildren();
+    ng.classList.add('del2');
+    lærred.setAttribute('aria-label', D.alt);
+    const skriv = (nøgle) => {
+      linje.textContent = D.svar[nøgle] ?? D.start;
+      linje.classList.toggle('løst', nøgle === 'mødes');
+    };
+    del2 = lavLineal({
+      kort, g, rolig, tekster: D, størrelse: () => ({ W, H }), start: fraDel1, klods: { tekst, streg, glød, segl, pk, tegnMåne }, tegnIgen,
+      vedSkift: skriv,
+      vedFundet() { if (!erLøst) påLøst?.(); erLøst = true; },
+      vedRo: visEfter,
+    });
+    skriv('start');
+    felt.scrollTop = 0;
+    tilpas();
+    tegnIgen();
+  }
+  // Boksen om de to kræfter og regnestykket kommer til sidst, når glimtet er ovre
   function visEfter() {
     if (!efter.hidden) return;
     const E = T.efter ?? {};
     efter.innerHTML = `<div class="tg-idag"><p class="tg-idag-titel">${esc(E.titel ?? '')}</p><p>${esc(E.tekst ?? '')}</p></div>`
       + `<div class="tg-videre-række">${påVidere && T.videre ? `<button class="knap tg-videre">${esc(T.videre)} ›</button>` : ''}<button class="knap tg-igen">${esc(T.igen ?? 'Prøv igen')}</button></div>`;
+    if (T.regn) {
+      regn = lavRegn(T.regn, { rolig });
+      efter.querySelector('.tg-videre-række').before(regn.el);
+    }
     efter.hidden = false;
   }
   const inde = (h) => { const r = kort.getBoundingClientRect(); return h.clientX > r.left - 20 && h.clientX < r.right + 20 && h.clientY > r.top - 20 && h.clientY < r.bottom + 12; };
@@ -210,6 +268,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   const klik = (h) => {
     const k = h.target.closest('button');
     if (k?.classList.contains('ng-brik')) { if (h.detail === 0) vælg(Number(k.dataset.nr)); } // tastaturet
+    else if (k?.classList.contains('ng-til-del2')) startDel2();
     else if (k?.classList.contains('tg-videre')) påVidere?.();
     else if (k?.classList.contains('tg-igen')) {
       fjern();
@@ -223,6 +282,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     levende = false;
     cancelAnimationFrame(ramme);
     iagttager.disconnect();
+    del2?.fjern();
     for (const [navn, f] of Object.entries(lyttere)) felt.removeEventListener(navn, f);
     felt.classList.remove('tg-felt');
     felt.replaceChildren();
@@ -232,11 +292,12 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   tilpas();
   const api = {
     fjern,
+    tast: (retning, mål) => del2?.tast(retning, mål) ?? false, // piletasterne (js/opdagelser.js)
     test: {
-      visGåden, vælg,
+      visGåden, vælg, startDel2, sæt: (r) => del2?.sæt(r),
       tilstand: () => {
         const b = geo();
-        return { valgt, færdig, løst: erLøst, længde: længde(), px: længde() / MÅNE_M * b.L, L: b.L, sammen: sammen(), ude: b.y0 + længde() / MÅNE_M * b.L > H, W, H, linje: linje.textContent, forord: Boolean(felt.querySelector('.ag-forord')) };
+        return { valgt, færdig, løst: erLøst, længde: længde(), px: længde() / MÅNE_M * b.L, L: b.L, sammen: sammen(), ude: b.y0 + længde() / MÅNE_M * b.L > H, W, H, linje: linje.textContent, forord: Boolean(felt.querySelector('.ag-forord')), del2: del2?.tilstand() ?? null, regn: regn?.tilstand() ?? null };
       },
     },
   };

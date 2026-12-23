@@ -1,8 +1,8 @@
 # Prompt: Newton N4b, gådens del 2 "Hvor langt væk er Månen?" og regnestykket
 
-*Skrevet 23. december 2026 efter N4 (spor Videnskabsfolkene). Mellemstor opgave. Den forrige prompt: [arkiv/prompt-newton-4.md](arkiv/prompt-newton-4.md).*
+*Skrevet 23. december 2026 efter N4 (spor Videnskabsfolkene). Mellemstor opgave. Den forrige prompt: [arkiv/prompt-newton-4.md](prompt-newton-4.md).*
 
-**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
+**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
@@ -23,7 +23,7 @@
 > Afslut med `/faerdig`: N4b i `docs/kode/opdagelser-newton.md`, kryds i drejebogens afsnit 15, status i sporets fil, prøvens punkt 42 i "Ikke afprøvet" rettes til hele gåden, og `docs/prompt-newton-5.md` (siderne og "Om Newton", drejebogens afsnit 7-9; vejen fra gåden er `GÅDE.videre` med "Se det i bogen fra 1687", som `newton-gaade.js` allerede viser, når teksten findes). Commit, PR og merge.
 
 ## Husk
-- Skriv **stenen**, aldrig kanonen. Der er ingen formel og intet G i *Principia* ([faktafælderne](erfaringer/fakta-faelder-videnskabsfolk.md)). Kør `/faktatjek` på regnestykket og navnene ved linealen.
+- Skriv **stenen**, aldrig kanonen. Der er ingen formel og intet G i *Principia* ([faktafælderne](../erfaringer/fakta-faelder-videnskabsfolk.md)). Kør `/faktatjek` på regnestykket og navnene ved linealen.
 - Drejebogens usikkerhed nr. 3: Del 2 kan føles som lektier. Lad det være noget, man trækker i og ser, ikke en tabel, man læser.
 - Pladsen er trang på 375×667 og 844×390: Tegningen har kun ca. 165 px i højden på den lille telefon, når tre brikker og linjen skal kunne ses uden at rulle. I del 2 er brikkerne væk, så linealen kan få deres plads.
 - Skærmbilleder: Luk siden efter hver størrelse, og kør størrelserne hver for sig. Fire åbne sider på én gang gjorde scriptet så langsomt, at det gik i stå.
