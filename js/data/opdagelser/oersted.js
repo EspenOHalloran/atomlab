@@ -5,6 +5,7 @@
 // Ø2 (23. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/oersted.js, tegningen i js/bog/oersted.js), laboratoriets
 // kapitel "Tråden" og tallene bag: strømmen fra kasserne, nålens udslag og trådens temperatur.
 // Ø3 (23. december 2026): trin 3-4 (tingene imellem og tråden under nålen).
+// Ø3b (23. december 2026): laboratoriets tre kapitler (tråden fire steder, jernpladen og nåle af messing og glas).
 import { AFSTAND, STRØM, udslag } from '../strom.js';
 
 export const FORSIDE = {
@@ -40,7 +41,7 @@ export const OPSLAG = [
 export const VEJE = {
   sætning: 'Resten af bogen er på vej.',
   veje: [
-    { tekst: 'Leg med kasserne', her: true, primær: true },
+    { tekst: 'Leg med tråden og nålen', her: true, primær: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
@@ -53,7 +54,7 @@ export const strømMed = (antal) => (-STRØM * antal) / KASSER;
 // Det lille batteri i trin 1: Nålen ender 3,5° mod vest, og det første sving når ca. 5°
 export const SVAG_STRØM = -0.103;
 // Så meget drejer nålen med så mange kasser, i hele grader mod vest
-export const gradVest = (antal) => Math.round(-udslag({ strøm: strømMed(antal) }));
+export const gradVest = (antal, cm) => Math.round(-udslag({ strøm: strømMed(antal), cm }));
 // De fem ting i trin 3 (Experimenta s. 2: glas, metal, træ, vand og sten går kraften igennem). Pladen af metal er kobber: Jern
 // ville ændre kraften, og det siger trinets "Kan intet stoppe den?"
 export const TING = [
@@ -74,18 +75,63 @@ export const VARMEST = 1850;
 export const SYNLIG = 798;
 export const trådTemperatur = (antal) => Math.max(293, VARMEST * Math.sqrt(antal / KASSER));
 
-// Laboratoriet efter turen: kapitlet "Tråden" (Ø2). Ø3b giver "over, under og på tværs" og kapitlerne "Ting imellem" og "Andre nåle"
+// Laboratoriet (Ø3b). Trådens fire pladser i kapitlet "Tråden": side i kompassets radier, drejet i grader (feltVedNål). På tværs er
+// minus mod øst (90°): Så peger trådens kraft samme vej som Jordens, og nålen står stille. Med minus mod vest ville de to næsten ophæve
+// hinanden (0,2 µT tilbage), og den vej er derfor ikke med. Ingen tekst nævner, at nålen står stille (stilguiden C3)
+export const PLADSER = {
+  over: { side: 0, under: false, drejet: 0 },
+  under: { side: 0, under: true, drejet: 0 },
+  siden: { side: 0.5, under: false, drejet: 0 },
+  tvaers: { side: 0, under: false, drejet: 90 },
+};
+// "Ting imellem": de fem fra trin 3 (metallet hedder kobber her, så det ikke forveksles med jern) og en plade af jern
+export const LAB_TING = [...TING.map((x) => (x.id === 'metal' ? { ...x, navn: 'kobber' } : x)), { id: 'jern', navn: 'jern' }];
+// Jern bliver selv magnetisk og leder kraften en anden vej. Hvor nålen ender, afhænger af pladen og kan ikke regnes ud her, så
+// retningen er valgt og skifter, hver gang pladen lægges ind. Den er aldrig nord eller de 45°, og intet sted står der et gradtal.
+// nr: hvilken gang, tid: sekunder siden (nålen er urolig de første sekunder)
+export const JERN_PEGER = [35, -95, 75];
+export const JERN_URO = 8;
+export function jernFelt(nr, tid = Infinity) {
+  const uro = tid < JERN_URO ? 50 * Math.exp(-tid / 2) * Math.sin(tid * 4) : 0;
+  const v = ((JERN_PEGER[nr % JERN_PEGER.length] + uro) * Math.PI) / 180;
+  return { nord: 26 * Math.cos(v), øst: 26 * Math.sin(v) };
+}
+// "Andre nåle" (Experimenta s. 3: messing, glas og lak "in quiete manent"). Kun en magnet mærker tråden og Jorden
+export const NÅLE = [
+  { id: 'magnet', navn: 'magnet', magnetisk: true },
+  { id: 'messing', navn: 'messing', magnetisk: false },
+  { id: 'glas', navn: 'glas', magnetisk: false },
+];
+
+const kasserSvar = {
+  over: (antal) => `Med minus mod nord drejer nålen ${gradVest(antal)}° mod vest.`,
+  under: (antal) => `Med minus mod nord og tråden under nålen drejer den ${gradVest(antal)}° mod øst.`,
+  siden: (antal) => `Med minus mod nord og tråden til siden drejer nålen ${gradVest(antal, trådCm(PLADSER.siden.side, 1))}° mod vest.`,
+  tvaers: () => 'Tråden ligger på tværs af nålen, med minus mod øst.',
+};
 export const FRI = {
   igen: 'Fortæl det igen',
   kapitler: [
-    { id: 'traad', tekst: 'Tråden', linje: 'Stryg hen over kasserne for at fylde dem. Et tryk på en fyldt kasse tømmer den.' },
+    { id: 'traad', tekst: 'Tråden', linje: 'Stryg hen over kasserne for at fylde dem, og flyt tråden med knapperne.' },
+    { id: 'imellem', tekst: 'Ting imellem', linje: 'Træk tingene ind mellem tråden og nålen. Prøv også jern.' },
+    { id: 'naale', tekst: 'Andre nåle', linje: 'Vælg en nål, og drej den med fingeren.' },
   ],
-  knapper: { fyld: 'Fyld alle', tøm: 'Tøm alle', kreds: 'Tråden på batteriet' },
+  vælg: 'Prøv et kapitel',
+  pladser: { navn: 'Trådens plads', valg: [{ id: 'over', tekst: 'Over' }, { id: 'under', tekst: 'Under' }, { id: 'siden', tekst: 'Til siden' }, { id: 'tvaers', tekst: 'På tværs' }] },
+  nåle: { navn: 'Nålen', valg: [{ id: 'magnet', tekst: 'Magnet' }, { id: 'messing', tekst: 'Messing' }, { id: 'glas', tekst: 'Glas' }] },
+  knapper: { fyld: 'Fyld alle', tøm: 'Tøm alle', kreds: 'Tråden på batteriet', jern: 'Jernplade', ryd: 'Tag alt væk', strøm: 'Strøm' },
   svar: {
     åben: 'Tråden er løs. Strømmen har ingen vej rundt, og nålen peger mod nord.',
-    kasser: (antal) => `${antal} af ${KASSER} kasser: Med minus mod nord drejer nålen ${gradVest(antal)}° mod vest.`,
+    kasser: (antal, plads = 'over') => `${antal} af ${KASSER} kasser: ${kasserSvar[plads](antal)}`,
+    ting: `Nålen bliver stående. Med minus mod nord er det stadig ${gradVest(KASSER)}° mod vest.`,
+    jern: 'Jern bliver selv magnetisk. Nålen bliver urolig og peger ikke, som den plejer. Hvor den ender, afhænger af pladen.',
+    nåle: {
+      magnet: (til) => (til ? `Magnetnålen drejer ${gradVest(KASSER)}° mod vest, når minus er mod nord. Drej den, og slip.` : 'Uden strøm peger magnetnålen mod nord. Drej den, og slip.'),
+      messing: () => 'Messing er ikke magnetisk. Nålen bliver liggende, som du lægger den, med og uden strøm.',
+      glas: () => 'Glas er ikke magnetisk. Nålen bliver liggende, som du lægger den, med og uden strøm.',
+    },
   },
   // Skiltene i billedet (stilguiden B9)
   skilte: { nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', minus: 'minus', plus: 'plus', batteri: 'batteri', løs: 'løs ende', over: 'over nålen', under: 'under nålen', før: 'før', tæller: (antal) => `${antal} af ${KASSER} kasser` },
-  alt: 'Et bord set lige oppefra, tegnet som et gammelt kobberstik. I midten et kompas med nord opad. En metaltråd er spændt ud over nålen fra nord til syd og går til et batteri ved siden af. Den nordlige ende går til minus.',
+  alt: 'Et bord set lige oppefra, tegnet som et gammelt kobberstik. Et stort kompas med nord opad og en metaltråd fra et batteri, der er spændt ud ved kompassets nål.',
 };
