@@ -100,7 +100,9 @@ export const BØGER = [
       ],
     },
     tekster: () => import('./opdagelser/oersted.js'),
-    // Turen (Ø2) giver forløb og scene
+    // Turen (Ø2): forløbet i js/data/forloeb/oersted.js og tegningerne i js/bog/oersted.js (hentes, når bogen åbnes)
+    forløb: 'den-urolige-naal',
+    scene: () => import('../bog/oersted.js'),
   },
   { id: 'curie', navn: 'Marie Curie', kort: 'Curie', år: 1898, ejefald: 'Marie Curies', om: 'stoffer, der stråler',
     // En grå ryg fra R1 (27. november 2026). Spørgsmålet er foreløbigt, til Curies drejebog er skrevet: I april 1898 fandt

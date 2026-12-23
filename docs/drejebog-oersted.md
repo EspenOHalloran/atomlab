@@ -135,7 +135,7 @@ Man trykker på pladsen, til pilen peger rigtigt. En forkert pil ryster og blive
 - Siderne har ingen tegninger. Alle billeder i turen og gåden er vores egne.
 - Ørsted skrev "metal" uden at sige hvilket. Vi har valgt kobber. En jernplade ville have ændret svaret, fordi jern selv bliver magnetisk.
 - De små forsøg var tidligt i 1820 og de store i juli. Den præcise dag for det første kender vi ikke sikkert.
-- Tråden gløder for pænt, og kasserne virker ens. Rigtige batterier fra 1820 blev hurtigt svagere.
+- Tråden gløder for pænt, og kasserne virker én for én. I et rigtigt batteri skulle alle kasserne være fyldt, før strømmen løb, og batterier fra 1820 blev hurtigt svagere.
 - Ørsted beskrev flere forsøg, end der er med her, og pilene i gåden viser fire af dem.
 - Oversættelsen er vores egen.
 
@@ -175,13 +175,15 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekkes undervejs:** telegrafen
 | Trin | Hvad | Filer | Testene ser efter |
 |---|---|---|---|
 | [x] **Ø1 Forsiden** (lille, lavet 23. december 2026, [koden](kode/opdagelser-oersted.md), [prompten](arkiv/prompt-oersted-2.md)) | Omslaget, portrættet, vignetten og skriften Bodoni Moda | `js/data/opdagelser.js` (`oersted`, og et `spørgsmål` til Bohr), ny `js/data/opdagelser/oersted.js`, `js/bog.js` (vignetten), `style.css` (Opdagelsernes blok), `lav_portraet.py`, `oersted.webp`, `fonts/`, begge `KILDER.md`, `tests/opdagelser.mjs` | Hylden med syv bøger, ryggens farve, skriften hentes kun med bogen |
-| [ ] **Ø2 Turen, trin 1-2** (mellem, [prompten](prompt-oersted-3.md)) | Bordet oppefra, kredsen, kasserne og wow 1 | Ny `js/bog/oersted.js`, ny `js/data/forloeb/oersted.js`, `liste.js`, `js/data/opdagelser/oersted.js` | Node: 45° med tyve kasser. Browser: træk og strøg, `ROLIG` |
-| [ ] **Ø3 Turen, trin 3-4** (mellem) | Tingene imellem, under nålen, "Det så du" og laboratoriet | De samme | Node: vest over, øst under, ingen ændring med de fem ting. Browser: træk, telefon på langs |
+| [x] **Ø2 Turen, trin 1-2** (mellem, lavet 23. december 2026, [koden](kode/opdagelser-oersted.md), [prompten](arkiv/prompt-oersted-3.md)) | Bordet oppefra, kredsen, kasserne og wow 1 | Ny `js/bog/oersted.js`, ny `js/data/forloeb/oersted.js`, `liste.js`, `js/data/opdagelser/oersted.js` | Node: 45° med tyve kasser. Browser: træk og strøg, `ROLIG` |
+| [ ] **Ø3 Turen, trin 3-4** (mellem, [prompten](prompt-oersted-4.md)) | Tingene imellem, under nålen, "Det så du" og laboratoriet | De samme | Node: vest over, øst under, ingen ændring med de fem ting. Browser: træk, telefon på langs |
 | [ ] **Ø4 Fire svar** (mellem) | Gåden og wow 2 | Ny `js/bog/oersted-gaade.js` | Node: facit mod `ringRetning`, og kun ringen passer. Browser: mus, tryk, tastatur |
 | [ ] **Ø5 De fire sider** (mellem) | Siderne, ni steder, "Linje for linje" | `lav_bogsider.py`, fire webp, `KILDER.md`, `BOGEN`, ny `docs/fakta-videnskabsfolk/oersted-tekster.md` | Felterne rammer, og intet hentes, før opslaget åbnes |
 | [ ] **Ø6 Om Ørsted** (mellem) | "Om Ørsted", Gør det selv og links begge veje, `/faktatjek` | `OM`, én linje i `js/data/strom.js` og `js/data/fakta.js` | Linkene begge veje. Så har bogen status "prøve" |
 
 **Afvigelser i Ø1:** Så længe bogen kun har forsiden, står der "Resten af bogen er på vej. Lige nu er der kun denne side." i rækken under bogen (valgt af orkestratoren). Vignetten er set skråt fra siden, så man kan se, at tråden er over nålen. Bodoni Moda er låst til den kraftige tegning (`opsz` 9), ellers ligner H i titlen II. Årstal, museum og licens for portrættet er læst på Commons. Museets egen side er ikke fundet.
+
+**Afvigelser i Ø2:** Lyset er dæmpet i trin 2 (lyse streger på mørkt), ellers kan gløden ikke ses på papiret. Trådens varme følger strømmen, så de første tre kasser kun ses på nålen og på det lys, der løber gennem tråden. Så i trin 2 siger, at minus er mod nord (reglen i faktafilen afsnit 7). "Hvad betød det?" handler om det første apparat til at vise strøm (Schweigger, september 1820), til telegrafen er tjekket i Ø3. Turen siger selv, at den er halv.
 
 **Det mest usikre:** 1) Skiftet fra "set oppefra" til "set langs tråden" i gåden. Billedet skal dreje i én bevægelse, ellers falder pilene fra hinanden. 2) Trin 2 må ikke bare være en skyder i forklædning: Hver kasse skal kunne ses på tråden.
 
