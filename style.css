@@ -2128,7 +2128,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .ng-lineal.rørt .ng-greb::before, #opdagelser .ng-lineal.rørt .ng-greb::after { display: none; }
 #opdagelser .ng-greb:focus-visible { outline: 3px solid #c9a24a; outline-offset: 3px; }
 #opdagelser .ng-lineal.trækkes, #opdagelser .ng-lineal.trækkes .ng-greb { cursor: grabbing; }
-@media (prefers-reduced-motion: no-preference) { #opdagelser .ng-lineal:not(.rørt) .ng-greb::before { animation: ng-vink 1.3s ease-in-out infinite; } #opdagelser .ng-lineal:not(.rørt) .ng-greb::after { animation: ng-vink 1.3s ease-in-out infinite reverse; } @keyframes ng-vink { from, to { transform: translateX(3px); } 50% { transform: translateX(-3px); } } }
+@media (prefers-reduced-motion: no-preference) { @keyframes ng-vink { from, to { transform: translateX(3px); } 50% { transform: translateX(-3px); } } #opdagelser .ng-lineal:not(.rørt) .ng-greb::before { animation: ng-vink 1.3s ease-in-out infinite; } #opdagelser .ng-lineal:not(.rørt) .ng-greb::after { animation: ng-vink 1.3s ease-in-out infinite reverse; } }
 #opdagelser .ng-regn { width: min(100%, 40em); box-sizing: border-box; text-align: left; } /* "Se regnestykket" (js/bog/newton-regn.js) */
 #opdagelser .ng-regn-valg { display: flex; flex-wrap: wrap; gap: 8px; }
 #opdagelser .ng-regn-tal { min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--bog-blaek) 45%, transparent); border-radius: 22px; background: transparent; color: var(--bog-blaek); font: inherit; font-size: 15px; cursor: pointer; }
