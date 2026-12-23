@@ -49,5 +49,22 @@ export const NÅLEN = {
       mere: 'Magnetfeltet går rundt om ledningen, ikke ind mod den. Derfor drejede nålen til siden før og blev ikke løftet op. Her er Jordens træk slukket, så du ser ledningens magnetfelt alene.',
       ord: ['magnetfelt'],
     },
+    {
+      id: 'spole',
+      fokus: 'spole',
+      spørg: 'Her er en magnet, en lampe og en spole: en ledning, der er viklet i mange ringe. Kan lampen lyse uden batteri?',
+      gæt: {
+        valg: [
+          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Jo, den kan! Når magneten bevæger sig, skubber den selv til elektronerne.' },
+          { tekst: 'Ja, når magneten bevæger sig', efter: 'Prøv det!', svar: 'Rigtigt! Ligger den stille, sker der ingenting.' },
+          { tekst: 'Ja, når magneten ligger i spolen', efter: 'Prøv det!', svar: 'Magneten lå i spolen fra starten, og lampen var slukket. Den skal bevæge sig.' },
+        ],
+      },
+      gør: 'Træk magneten ud og ind af spolen.',
+      så: 'Lampen lyser kun, mens magneten bevæger sig: rødt den ene vej, grønt den anden. Jo hurtigere, jo stærkere. Du laver strøm!',
+      mereSpørg: 'Hvorfor kun, mens magneten bevæger sig?',
+      mere: 'De blå linjer viser magnetens magnetfelt. Når magneten bevæger sig, ændrer feltet inde i spolen sig, og det skubber til elektronerne i ledningen. Ligger magneten stille, ændrer intet sig, og elektronerne får intet skub.',
+      ord: ['spole'],
+    },
   ],
 };

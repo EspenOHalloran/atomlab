@@ -10,6 +10,7 @@ import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { AFSTAND, AFSTANDE, STRØM, feltVedNål, svingNål, iRo } from '../data/strom.js';
 import { lavSmåNåle, RING } from './felt.js';
+import { vej, lavRejsning } from './faelles.js';
 
 const Z = -1; // ledningens og kompassets plads på bordet
 export const NÅL = new THREE.Vector3(0, 1.25, Z); // nålens midte i kompasset
@@ -138,29 +139,11 @@ function batteriTekstur() {
   return t;
 }
 
-// En vej af lige stykker med runde hjørner
-function vej(punkter, runding = 0.55) {
-  const v = new THREE.CurvePath();
-  let fra = punkter[0];
-  for (let i = 1; i < punkter.length; i++) {
-    const p = punkter[i];
-    if (i === punkter.length - 1) v.add(new THREE.LineCurve3(fra, p));
-    else {
-      const ind = fra.clone().sub(p);
-      const ud = punkter[i + 1].clone().sub(p);
-      const r = Math.min(runding, punkter[i - 1].distanceTo(p) * 0.45, ud.length() * 0.45);
-      const a = p.clone().addScaledVector(ind.normalize(), r);
-      const b = p.clone().addScaledVector(ud.normalize(), r);
-      v.add(new THREE.LineCurve3(fra, a));
-      v.add(new THREE.QuadraticBezierCurve3(a, p, b));
-      fra = b;
-    }
-  }
-  return v;
-}
-
 export function lavNålebord() {
+  const alt = new THREE.Group(); // pladen og lampen over bordet er der altid. Resten (gruppe) ryddes væk i turens trin 4 og 5
   const gruppe = new THREE.Group();
+  alt.add(gruppe);
+  const rejsning = lavRejsning(gruppe, true);
   const mat = (color, roughness = 0.6, metalness = 0, ekstra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...ekstra });
   const messing = mat(0xd2a24c, 0.27, 0.9);
   const mørk = mat(0x2a1a12, 0.55, 0.05);
@@ -174,10 +157,10 @@ export function lavNålebord() {
     forælder.add(m);
     return m;
   }
-  const lampe = lavLampe(gruppe, { pos: [-8, 17, 9], mål: [0.4, 0, 0.8], styrke: 3.3, vinkel: 0.62, almindeligt: 0.38, mørkest: 0.3 });
+  const lampe = lavLampe(alt, { pos: [-8, 17, 9], mål: [0.4, 0, 0.8], styrke: 3.3, vinkel: 0.62, almindeligt: 0.38, mørkest: 0.3 });
 
   // ---------- Bordet og stativerne ----------
-  const plade = net(new THREE.BoxGeometry(27, 0.7, 19), mat(0xffffff, 0.62, 0, { map: træTekstur() }), gruppe, 0, -0.35, 1, false);
+  const plade = net(new THREE.BoxGeometry(27, 0.7, 19), mat(0xffffff, 0.62, 0, { map: træTekstur() }), alt, 0, -0.35, 1, false);
   plade.name = 'bord';
   const klemmer = [];
   for (const s of [-1, 1]) {
@@ -362,9 +345,16 @@ export function lavNålebord() {
   const cm = () => højde - NÅL.y;
   const feltNu = () => feltVedNål({ strøm: strømNu, cm: cm() });
 
-  function opdater(dt, kamera) {
+  // flyttet: noget andet på bordet har flyttet sig (spolens magnet), så skyggen skal regnes igen
+  function opdater(dt, kamera, flyttet = false) {
     ur += dt;
-    let rørt = false;
+    let rørt = rejsning.opdater(dt) || flyttet;
+    if (!gruppe.visible) {
+      if (rørt || !stod) lampe.nytSkygge();
+      stod = !rørt;
+      lampe.opdater(dt, 0);
+      return;
+    }
     // Afbryderen og batteriet
     const lukFør = luk;
     luk = THREE.MathUtils.clamp(luk + (tændt ? 1 : -1) * (dt / LUK_TID), 0, 1);
@@ -452,7 +442,8 @@ export function lavNålebord() {
   }
 
   return {
-    gruppe, lampe, felt, opdater,
+    gruppe: alt, lampe, felt, opdater,
+    vis(til, straks = false) { rejsning.sæt(til, straks); },
     vedKlik(f) { vedKlik = f; },
     tænd(til) { tændt = Boolean(til); },
     tændt: () => tændt,

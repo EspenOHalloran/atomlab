@@ -52,6 +52,39 @@ export function ringRetning(y, z, strøm) {
   return { y: s * (z / r), z: s * (-y / r) };
 }
 
+// ---------- Spolen og stangmagneten (turens trin 4) ----------
+// Magneten er regnet som to poler på en linje (akse x, spolens midte er 0). Så meget af magnetens felt går gennem spolen, når
+// magnetens midte står ved x: 0 (langt væk) til knap 1 (helt inde), i gennemsnit over spolens ringe.
+export const MAGNET = { længde: 5.2, pol: 2.3 }; // cm, pol: fra midten ud til hver pol
+export const SPOLE = { længde: 4, radius: 1.3, ringe: 10 };
+export const TÆRSKEL = 1.4; // en lysdiode lyser først, når spændingen er høj nok (samme enhed som spænding())
+const RINGE = Array.from({ length: SPOLE.ringe }, (_, i) => (((i + 0.5) / SPOLE.ringe) - 0.5) * SPOLE.længde);
+const snit = (f) => RINGE.reduce((s, u) => s + f(u), 0) / RINGE.length;
+const side = (d) => d / Math.hypot(d, SPOLE.radius);
+const side1 = (d) => SPOLE.radius ** 2 / Math.hypot(d, SPOLE.radius) ** 3;
+export const gennemSpolen = (x) => snit((u) => (side(u - x + MAGNET.pol) - side(u - x - MAGNET.pol)) / 2);
+const ændring = (x) => snit((u) => (side1(u - x - MAGNET.pol) - side1(u - x + MAGNET.pol)) / 2);
+const MEST = Math.max(...Array.from({ length: 160 }, (_, i) => Math.abs(ændring(i / 20))));
+// Faradays lov: Spændingen er magnetens fart (cm/s) gange, hvor hurtigt feltet i spolen ændrer sig netop dér. + når magneten er på
+// vej ind (fra begge sider), − når den er på vej ud. Tallet er farten på det sted, hvor det virker bedst.
+export const spænding = (x, fart) => (ændring(x) / MEST) * fart;
+// Lampen: 0-1. Den røde lysdiode lyser ved +, den grønne ved −
+export const lysstyrke = (u) => (u <= TÆRSKEL ? 0 : 1 - Math.exp(-(u - TÆRSKEL) / 11));
+export const leder = (u) => Math.sign(u) * Math.max(0, Math.abs(u) - TÆRSKEL); // strømmen: ingen, før lampen lyser
+// Magneten flytter sig fra a til b på dt sekunder, i små skridt, så et hurtigt træk tværs gennem spolen giver begge farver
+export function flytMagnet(a, b, dt) {
+  const ud = { rød: 0, grøn: 0, strøm: 0 };
+  if (a === b || dt <= 0) return ud;
+  const trin = Math.max(1, Math.ceil(Math.abs(b - a) / 0.25));
+  for (let i = 0; i < trin; i++) {
+    const u = spænding(a + ((b - a) * (i + 0.5)) / trin, (b - a) / dt);
+    ud.rød = Math.max(ud.rød, lysstyrke(u));
+    ud.grøn = Math.max(ud.grøn, lysstyrke(-u));
+    ud.strøm += leder(u) / trin;
+  }
+  return ud;
+}
+
 // ---------- Panelets tekster i laboratoriet ----------
 export const PANEL = {
   slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },

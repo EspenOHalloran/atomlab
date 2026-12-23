@@ -1056,6 +1056,12 @@ export const ORDBOG = [
     former: ['strøm', 'strømmen'],
     tekst: 'Elektrisk ladning, der flytter sig. I en ledning af metal er det elektroner, der bliver skubbet frem i en lang række. Man måler strøm i ampere: 1 ampere er ca. 6 milliarder milliarder elektroner i sekundet.',
   },
+  // Strøm og magneter, turens trin 4 (docs/fakta-strom-og-lys.md afsnit 5). Kun i den del, for "spole" er også at spole tiden.
+  {
+    id: 'spole', ord: 'Spole', kunI: '#strom .fl-tekst',
+    former: ['spole', 'spolen'],
+    tekst: 'En ledning, der er viklet rundt i mange ringe. Løber der strøm i den, virker den som en magnet. Og bevæger en magnet sig ind i den eller ud af den, bliver der skubbet strøm gennem ledningen.',
+  },
   // Spor Måner, "Under isen" trin 3 (docs/drejebog-maaner.md afsnit 14). Over 100: Porco m.fl. 2014 (101 gejsere).
   {
     id: 'fontaene', ord: 'Fontæne',
