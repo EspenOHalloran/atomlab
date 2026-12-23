@@ -8,7 +8,8 @@
 - **Næste:** Strøm og magneter PR 1, når Lys og farver PR 4b er merget (samme spor). Resten af køen står i [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). Den tredje plads holdes fri for at spare på ugens forbrug (valgt af orkestratoren, kan ændres af jer). Næste ledige nummer på prøvelisten: 47.
 - **Forbruget:** ugegrænsen var 86 % brugt kl. 08.00 og nulstilles 24. december kl. 22.00 dansk tid. 5-timers-grænsen nulstilles kl. 12.00 (6 % brugt).
 - **Sessionernes led:** Et orkestratorskift bruger ét af 8 led. Ved led 8 kan der hverken startes sessioner eller bestilles tjek. Starter I selv en ny, begynder tællingen forfra.
-- **Spørgsmål til jer:** de nye gæt (bygget i N2) eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
+- **Newtons to gæt (jeres svar 23. december 2026: "Behold a"):** de byggede gæt bliver. Newton N5 skriver det i sporets fil og drejebogen.
+- **Spørgsmål til jer:** Skal den tredje plads fyldes med "Småt" (anbefalet: vent, og gem forbruget til rettelser)? Skal der laves en drejebog til gåden om tyngdekraften i det allermindste (anbefalet: efter 24. december kl. 22)?
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
