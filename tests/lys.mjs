@@ -452,12 +452,19 @@ tjek('trinene: kortet stiller røret med hydrogen frem og beder om at trykke på
 await stille(p);
 const rød = await p.evaluate(() => atomlabTest.lys.streg(656.3));
 await p.mouse.click(rød.x, rød.y);
-await spol(p, 2.6);
+// Dykket: Sværmen er fremme, og kameraet kommer tættere på atomet hele vejen. Så toner den ud, og faldet begynder
+const dyk = await p.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js'), l = atomlabTest.lys;
+  return [1.4, 0.7, 0.6].map((s) => { l.spol(s); return { ...l.dyk(), afstand: verden.kamera.position.distanceTo(verden.styring.target), mærker: document.querySelectorAll('.lys-trin-mærke:not([hidden])').length }; });
+});
+tjek('dykket: en sværm af atomer suser forbi, mens kameraet flyver hen til ét af dem', dyk.every((d) => d.fase === 'sværm' && d.sværm.synlig && d.sværm.antal >= 60 && d.mærker === 0 && d.tekst.startsWith('Ind i røret')) && dyk[0].afstand > dyk[1].afstand + 1 && dyk[1].afstand > dyk[2].afstand, JSON.stringify(dyk.map((d) => [d.fase, d.afstand, d.sværm, d.mærker])));
+await spol(p, 1.9);
 const løftet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), toner: getComputedStyle(document.getElementById('lysToner')).visibility }));
 await spol(p, 3);
-const faldet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), tal: document.getElementById('lysTal').textContent, prisme: atomlabTest.lys.ting().length, toner: document.getElementById('lysToner').offsetHeight >= 44 && getComputedStyle(document.getElementById('lysToner')).visibility === 'visible' && document.getElementById('lysTrin').contains(document.getElementById('lysToner')), ærligt: document.getElementById('lysErligt').textContent }));
+const faldet = await p.evaluate(async () => ({ iKvante: (await import('/js/kvante/trappe.js')).lavTrappe({ prikker: 400 }).skyRadius(), ...atomlabTest.lys.dyk(), tal: document.getElementById('lysTal').textContent, prisme: atomlabTest.lys.ting().length, toner: document.getElementById('lysToner').offsetHeight >= 44 && getComputedStyle(document.getElementById('lysToner')).visibility === 'visible' && document.getElementById('lysTrin').contains(document.getElementById('lysToner')), ærligt: document.getElementById('lysErligt').textContent }));
 tjek('trinene: et tryk på den røde streg på væggen dykker ind og løfter elektronen til trin 3', løftet.fase !== 'vælg' && løftet.synlig && løftet.trin === 3 && løftet.toner === 'hidden', JSON.stringify(løftet));
 tjek('trinene: faldet til trin 2 tænder netop den røde streg, og panelet siger trinene og bølgelængden, og "Hvorfor er der trin?" kommer frem i feltet', faldet.trin === 2 && faldet.set.join() === '3' && faldet.styrke[3] > 0.9 && faldet.styrke.slice(0, 3).every((x) => x < 0.3) && faldet.tekst === 'Fra trin 3 til trin 2: rødt lys' && faldet.tal.includes('656,3 nm') && faldet.prisme === 0 && faldet.toner && faldet.ærligt.startsWith('Elektronens trin:'), JSON.stringify(faldet));
+tjek('trinene: sværmen er væk, og atomet er tegnet mindst halvanden gang så stort som i Kvantefysik', !faldet.sværm.synlig && løftet.sværm.styrke === 0 && dyk[2].sky > 1.45 * faldet.iKvante, JSON.stringify([faldet.sværm, dyk[2].sky, faldet.iKvante]));
 const alle = await p.evaluate(() => {
   for (const i of [2, 1, 0]) { document.querySelectorAll('#lysTrinValg button')[i].click(); atomlabTest.lys.spol(5.6); }
   return atomlabTest.lys.dyk();
@@ -470,23 +477,24 @@ tjek('trinene: "Leg videre" går tilbage til hele bordet', !hjemme.dyk && hjemme
 // Midt i et fald: et andet valg i panelet og et skærmskift rydder op
 const rydOp = await p.evaluate(async () => {
   const l = atomlabTest.lys, ud = {};
-  l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(3);
-  ud.inde = l.dyk().fase;
+  l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(2);
+  ud.inde = [l.dyk().fase];
   document.querySelector('[data-lys-kilde="lampe"]').click();
   ud.lampe = [l.dyk(), l.bord().plads];
-  l.startTrin(); l.spol(5); l.vælgFald(1); l.spol(3);
+  l.startTrin(); l.spol(5); l.vælgFald(1); l.spol(5);
+  ud.inde.push(l.dyk().fase, l.dyk().fald);
   location.hash = '#system';
   await new Promise((f) => setTimeout(f, 900));
   ud.væk = [l.dyk(), l.synlig()];
   return ud;
 });
-tjek('trinene: et valg i venstre panel eller et skærmskift midt i et fald rydder op', rydOp.inde === 'nær' && rydOp.lampe[0] === null && rydOp.lampe[1] === 'lampe' && rydOp.væk[0] === null && !rydOp.væk[1], JSON.stringify(rydOp));
+tjek('trinene: et valg i venstre panel eller et skærmskift midt i dykket eller et fald rydder op', rydOp.inde.join() === 'sværm,nær,løft' && rydOp.lampe[0] === null && rydOp.lampe[1] === 'lampe' && rydOp.væk[0] === null && !rydOp.væk[1], JSON.stringify(rydOp));
 // Telefon på højkant: navnene og knapperne står inden for scenen og hver for sig
 p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true })).newPage();
 p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
 await p.goto(`${ADRESSE}/?test#lys`);
 await vent(p, () => globalThis.atomlabTest?.lys?.synlig?.());
-await p.evaluate(() => { const l = atomlabTest.lys; l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(3.4); });
+await p.evaluate(() => { const l = atomlabTest.lys; l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(5.5); });
 await stille(p);
 const smal = await p.evaluate(() => {
   atomlabTest.lys.spol(0.1);
@@ -500,6 +508,20 @@ const smal = await p.evaluate(() => {
   return { antal: m.length, fejl };
 });
 tjek('trinene, telefon på højkant: navnene, feltet og knapperne står inden for scenen og hver for sig', smal.antal === 5 && !smal.fejl.length, JSON.stringify(smal));
+
+// "Reducer bevægelse": Ingen sværm, kun skæret og så atomet
+const ro = await (await b.newContext({ viewport: { width: 1024, height: 768 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })).newPage();
+ro.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+await ro.goto(`${ADRESSE}/?test#lys`);
+await vent(ro, () => globalThis.atomlabTest?.lys?.synlig?.());
+const rolig = await ro.evaluate(() => {
+  const l = atomlabTest.lys, set = new Set();
+  l.startTrin(); l.spol(5); l.vælgFald(3);
+  for (let i = 0; i < 40; i++) { l.spol(0.1); set.add(`${l.dyk().fase} ${l.dyk().sværm.synlig}`); }
+  return { set: [...set], fald: l.dyk().set };
+});
+tjek('dykket med "reducer bevægelse": ingen sværm, og faldet virker som før', !rolig.set.some((x) => x.includes('sværm') || x.includes('true')) && rolig.set.some((x) => x.startsWith('nær')) && rolig.fald.includes(3), JSON.stringify(rolig));
+await ro.close();
 
 // Slutkortets vej "Prøv en udfordring" (telefon på højkant): Turen slutter, folden åbner, og kameraet er ved bordet og ikke ved Solen
 await p.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('stregkode', 'taget'); atomlabTest.lys.startTur(); document.querySelectorAll('#lys .fl-prik')[3].click(); });

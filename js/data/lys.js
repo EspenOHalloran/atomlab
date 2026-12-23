@@ -280,7 +280,7 @@ const ÆRLIGT = {
   solen: '<strong>De mørke streger:</strong> I rigtigt sollys er der mange tusinde, og nogle af dem kommer fra luften på Jorden. Her er kun natriums og hydrogens fem tegnet, og de er bredere og mørkere, end de er.',
   'mørk-natrium': MØRKT, 'mørk-lithium': MØRKT, 'mørk-kalium': MØRKT,
   helium: '<strong>Solens kant i turen:</strong> Formørkelsen i 1868 varede kun få minutter, men her venter den på dig. De røde flammer er tegnet højere og klarere, end de er. Astronomerne så stregerne gennem et spektroskop, et rør med et prisme i, og de så ikke lige mange: En så ni, en anden kun tre. Luppen strækker et lille stykke af skalaen, så man kan se forskel på de to gule farver.',
-  trin: '<strong>Elektronens trin:</strong> Rigtige fald sker på under en milliontedel af et sekund. Her er de bremset, og prismet er taget væk, så man kan se glimtet nå frem. Trinenes højder passer med energien, men skyen er tegnet rund på alle trin, og den er forstørret mest, når den er lille.',
+  trin: '<strong>Elektronens trin:</strong> Rigtige fald sker på under en milliontedel af et sekund. Her er de bremset, og prismet er taget væk, så man kan se glimtet nå frem. Trinenes højder passer med energien, men skyen er tegnet rund på alle trin, og den er forstørret mest, når den er lille. I røret er der langt mellem atomerne, og mange hænger sammen to og to.',
 };
 export function ærligtOm(id) {
   const stof = STREGKODER[id]?.salt ?? id;

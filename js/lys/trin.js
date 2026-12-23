@@ -5,7 +5,7 @@
 // Modulet ved intet om skærmen: js/lys.js bestemmer, hvornår man dykker ind, og hvor kameraet står.
 
 import * as THREE from 'three';
-import { ROLIG } from '../scene3d.js';
+import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { lavTrappe, ATOM_Y, TRAPPE } from '../kvante/trappe.js';
 import { glød } from '../kosmos/faelles.js';
 import { lysFarve } from '../data/lysfarve.js';
@@ -28,7 +28,7 @@ export function lavElektronTrin(bord, { landet }) {
   const gruppe = new THREE.Group();
   gruppe.visible = false;
   gruppe.userData.bliver = true; // (bord.ryd lader den stå)
-  const trappe = lavTrappe();
+  const trappe = lavTrappe({ prikker: LAV_KVALITET ? 2800 : 3600 }); // (den større sky skal have nok prikker til at kunne ses)
   const model = new THREE.Group(); // atomet og trappen, vendt mod kameraet
   model.add(trappe.gruppe);
   // Rummet er mørkere her end i Kvantefysik, så trinenes kanter og markøren skal lyse mindre, ellers bliver de en hvid klat
@@ -39,8 +39,11 @@ export function lavElektronTrin(bord, { landet }) {
     if (m.isSpriteMaterial) m.opacity *= 0.5;
     else m.color.multiplyScalar(0.42);
   });
+  // Den hvide streg fra et løft (og den grå fra det ultraviolette fald) giver ellers en stor, hvid klat af glød
+  const dæmpStreg = () => trappe.trappeDel.children.at(-1).material.color.multiplyScalar(0.5);
   gruppe.add(model);
   trappe.sætAtomSkala(STØRRE);
+  if (LAV_KVALITET) trappe.atomDel.children.find((x) => x.isPoints).material.size *= 1.25;
   trappe.atomDel.traverse((x) => { if (x.isPoints || x.isSprite) x.renderOrder = 9; }); // (skal ses foran gassen i sværmen)
   const midte = new THREE.Vector3(); // atomets midte i modellen (stil)
   const sværm = lavSværm();
@@ -87,7 +90,7 @@ export function lavElektronTrin(bord, { landet }) {
         blink.material.opacity = 1;
         landet(nu.nr);
       } else if (nu.fase === 'landet' && nu.ur >= NED) {
-        trappe.fald(1, UV_FALD);
+        if (trappe.fald(1, UV_FALD)) dæmpStreg();
         Object.assign(nu, { fase: 'ned', ur: 0 });
       } else if (nu.fase === 'ned' && nu.ur >= 2.6) nu = null;
     }
@@ -127,7 +130,7 @@ export function lavElektronTrin(bord, { landet }) {
     },
     fald(nr) {
       if (trappe.trin() !== 1) trappe.nulstil();
-      trappe.løft(FALD[nr].fra);
+      if (trappe.løft(FALD[nr].fra)) dæmpStreg();
       nu = { nr, fase: 'løft', ur: 0 };
     },
     nu: () => nu,

@@ -456,7 +456,7 @@ function trinSted() {
   } else s = sted('streger');
   const halv = Math.max((s.kasse[1] * h) / (h - dæk), (s.kasse[0] * h) / Math.max(1, b));
   const opad = new THREE.Vector3(Math.sin(s.om) * Math.sin(s.op), Math.cos(s.op), -Math.cos(s.om) * Math.sin(s.op));
-  return { ...s, mål: s.mål.clone().addScaledVector(opad, -(dæk / h) * halv), kasse: [s.kasse[0], halv] };
+  return { ...s, opad, dæk, mål: s.mål.clone().addScaledVector(opad, -(dæk / h) * halv), kasse: [s.kasse[0], halv] };
 }
 function tilTrin() {
   const s = trinSted();
@@ -470,10 +470,11 @@ const NÆR = 4.4; // så tæt på atomet stopper det, før det går tilbage, og 
 const vejen = (ur) => (1 - Math.min(1, ur / DYK_TID)) ** 1.9;
 function flyvGennem(dt) {
   const { kamera: kam, styring } = verden;
-  const k = vejen(dyk.ur), { ret: r, om } = dyk.s;
-  const væk = (atomet.sværm.LANGT - NÆR) * k;
-  atomet.punkt('kerne', styring.target);
-  kam.position.copy(styring.target).addScaledVector(r, NÆR + væk)
+  const k = vejen(dyk.ur), { ret: r, om, opad, dæk } = dyk.s;
+  const d = NÆR + (atomet.sværm.LANGT - NÆR) * k;
+  // (målet ligger lidt under atomet, så det står midt i det, der er frit over feltet)
+  atomet.punkt('kerne', styring.target).addScaledVector(opad, (-dæk / innerHeight) * Math.tan(THREE.MathUtils.degToRad(kam.fov / 2)) * d);
+  kam.position.copy(styring.target).addScaledVector(r, d)
     .add(tV.set(Math.cos(om), 0, Math.sin(om)).multiplyScalar(1.5 * Math.sin(k * 2.6))).add(tV.set(0, -0.8 * k, 0));
   atomet.sværm.opdater(dt, dt ? ((atomet.sværm.LANGT - NÆR) * (vejen(dyk.ur - dt) - k)) / dt : 0);
 }
