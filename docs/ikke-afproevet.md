@@ -261,11 +261,6 @@
   - *Se efter:* Trykker han på afbryderen i scenen eller på knappen? Holder han øje med nålen, når batteriet vender? Kan han trække nålen hele vejen rundt med en finger, også over ledningen? Kommer der en lyd fra ham, når ringene breder sig ud? Kører det glat, når alle ringene er fremme?
   - *Spørg bagefter:* Hvad fik nålen til at dreje? Hvad skete der, da batteriet blev vendt? Hvad er et magnetfelt?
   - *Godt nok:* Han kan sige, at strøm laver magnetisme, og at magnetfeltet går rundt om ledningen. Tror han, at kobberet er magnetisk, eller at nålen drejer på grund af batteriet, så skal trin 1 laves om.
-- **52. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
-  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
-  - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
-  - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
 - **50. Strøm og magneter, trin 4 og 5: spolen og vindmøllen (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 48):** *Status prøve. Turen hedder nu "Nålen og spolen" og har fem trin. Man laver selv strøm med en magnet, og til sidst gør vinden det.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (▶ Tur øverst. Er turen taget før, kan man trykke på prik 4 og 5).
   - *Gør:* Trin 4: Lad ham gætte og trække magneten selv, langsomt og hurtigt. Trin 5: Lad ham stryge vingerne i gang. Sig ikke, hvordan.
@@ -291,3 +286,8 @@
   - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
+- **53. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
+  - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
+  - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
+  - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
