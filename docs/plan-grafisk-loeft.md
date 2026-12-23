@@ -1,6 +1,6 @@
 # Plan: et grafisk løft med Blender, AI og WebGL (overblik)
 
-*Skrevet 23. december 2026 af orkestrator (19) efter jeres spørgsmål: "Jeg ser meget flot grafik på nettet lavet af Ai og blender. Og så er der webgl. [...] hvilke muligheder har vi, hvis vi vil løfte atomlab grafisk. Alle muligheder åbne." **Status: Prøven med Ørsteds bord er lavet 23. december 2026 og venter på jeres dom (se "Dommen"). Resten er kun overblik og bygges ikke uden jeres go.** Det ældre står i [plan-grafik.md](plan-grafik.md) (mulighederne i koden) og [review-3d.md](review-3d.md) (skærmene en for en).*
+*Skrevet 23. december 2026 af orkestrator (19) efter jeres spørgsmål: "Jeg ser meget flot grafik på nettet lavet af Ai og blender. Og så er der webgl. [...] hvilke muligheder har vi, hvis vi vil løfte atomlab grafisk. Alle muligheder åbne." **Status: Bordet fra Blender er valgt og det rigtige bord for alle fra 23. december 2026, også ved elektromagneten (se "Jeres valg"). De fem næste har fået jeres go og bygges én ad gangen (se "Køen"). Resten er kun overblik og bygges ikke uden jeres go.** Det ældre står i [plan-grafik.md](plan-grafik.md) (mulighederne i koden) og [review-3d.md](review-3d.md) (skærmene en for en).*
 
 ## Mulighederne
 | Vej | Hvad | Passer til | Dom |
@@ -15,12 +15,12 @@
 | H. Spilmotor (Unity, Unreal) | Programmet skrives om | - | Nej |
 
 ## Prøven (jeres go 23. december 2026: "Ja, lav prøven med Ørsteds bord i Blender")
-Ørsteds bord i 3D (Strøm og magneter, `js/strom/bord.js`): den samme scene i dag og med model og bagt lys fra Blender, vist ved siden af hinanden. Måles på Tab A11. Prompterne: [1](arkiv/prompt-blender-1.md) og [2](arkiv/prompt-blender-2.md). Det nye bord vises kun med `?bord=blender`, til I har valgt.
+Ørsteds bord i 3D (Strøm og magneter, `js/strom/bord.js`): den samme scene i dag og med model og bagt lys fra Blender, vist ved siden af hinanden. Måles på Tab A11. Prompterne: [1](arkiv/prompt-blender-1.md) og [2](arkiv/prompt-blender-2.md). Under prøven sås det nye bord kun med `?bord=blender`.
 
 **Undersøgt 23. december 2026:** Blender 5.3.1 kører i skyen uden skærm og grafikkort (pakken `bpy` fra PyPI). Intet domæne skal åbnes. En enkel flade på 1024×1024 blev bagt på 55 sekunder, og en `.glb` kunne gemmes. Ørsteds bog i Biblioteket er tegnet i 2D og røres ikke, så prøven behøver ikke vente på bogen. Blender er et værktøj, der køres én gang, ikke et byggetrin. Links eller skærmbilleder af 2-3 ting, I synes er flotte, er stadig velkomne.
 
 ## Dommen (23. december 2026)
-**Se selv:** [sammenligning.jpg](blender-proeve/sammenligning.jpg) (i dag til venstre, Blender til højre, samme vinkel). Det nye bord: https://espenohalloran.github.io/atomlab/?bord=blender#strom. Det gamle: https://espenohalloran.github.io/atomlab/#strom.
+**Se selv:** [sammenligning.jpg](blender-proeve/sammenligning.jpg) (i dag til venstre, Blender til højre, samme vinkel). Det nye bord: https://espenohalloran.github.io/atomlab/#strom. Det gamle: https://espenohalloran.github.io/atomlab/?bord=gammel#strom.
 
 **Kort:** Tæt på er det klart flottere. På hele bordet er forskellen der, men den er lille: Man ser det, når de to står ved siden af hinanden, men næppe ellers.
 
@@ -59,9 +59,11 @@
 **Skal I hellere løfte helheden**, så er omgivelserne nok vigtigere end tingene: en væg, et vindue eller et bord, der ikke svæver i rummet. Det er ikke prøvet.
 
 ## Jeres valg og de næste kandidater (23. december 2026)
-**Jeres valg:** "Brug Blender-bordet, det kører glat på Tab A11". Det bliver det rigtige bord, sammen med elektromagnetens batteri og afbryder ([prompten](prompt-blender-3.md)).
+**Jeres valg:** "Brug Blender-bordet, det kører glat på Tab A11". Det bliver det rigtige bord, sammen med elektromagnetens batteri og afbryder ([prompten](arkiv/prompt-blender-3.md)).
 
-**Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Intet af det bygges uden jeres go**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
+**Lavet samme dag:** Alle får bordet. Elektromagneten har batteriet, afbryderen, stativet og sømmet fra Blender. Tre af svaghederne under "Ikke bedre" er rettet: Klemmerne er blanke (de var bagt det forkerte sted), stængerne er gyldne i stedet for orange, og bordets forkant er lysere. Pc'en henter nu 1,4 MB og tabletten 0,65 MB. Spolen og vindmøllen er stadig de gamle former på det nye bord.
+
+**Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Jeres go til alle fem kom samme dag, se "Køen" nedenfor**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
 1. **Kvantebænken. Jeres go 23. december 2026: "Ja, lav kvantebænken i Blender"** ([prompten](prompt-kvante-blender-1.md)) (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
 2. **Lys og farver** (`js/lys/bord.js`): bordet er næsten sort, og lampen, sprækken, prismet og holderne er enkle former. Lysstrålerne bliver i koden. Lyset skifter farve, så bagningen skal kunne dæmpes.
 3. **Ild** (`js/ild/bord.js`, `js/ild/gryde.js`): stage, gasbrænder, hane, gryde og bord. Kun former og overflader fra Blender. Flammens lys bliver i browseren, så det kan ikke bages.
@@ -69,6 +71,19 @@
 5. **Millers kolbe** (`js/liv/begyndelsen.js`): én kugle i dag. Hele glasopstillingen fra 1953 (to kolber, rør og køler) ville også fortælle mere. Glas vinder mindst ved bagning, og det kræver kildetjek og lidt nyt indhold.
 
 **Lige udenfor:** kælderen i Wien i gåden om tyngdekraften (ser allerede godt ud). **Nej til:** atomer, molekyler, celler, batteriets indre, reaktoren, plasma og kloder.
+
+## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
+**Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
+
+| Nr. | Hvad | Spor | Hvorfor her | Prompt |
+|---|---|---|---|---|
+| 1 | Kvantebænken | Kvantefysik | Størst gevinst | [klar](prompt-kvante-blender-1.md) |
+| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | skrives, når 1 er merget |
+| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
+| 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
+| 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
+
+**For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.
 
 ## Kilder (set i søgeresultater, siderne er ikke læst igennem)
 [Three.js om WebGPURenderer](https://threejs.org/manual/en/webgpurenderer), [web.dev om WebGPU i browserne](https://web.dev/blog/webgpu-supported-major-browsers), [BlenderMCP](https://github.com/ahujasid/blender-mcp), [test af BlenderMCP](https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/blender-mcp), [AI-modeller sammenlignet](https://www.krea.ai/blog/best-ai-3d-model-generators-2026), [Spark](https://github.com/sparkjsdev/spark).

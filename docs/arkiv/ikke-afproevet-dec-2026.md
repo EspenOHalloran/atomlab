@@ -117,3 +117,12 @@
 *Hører til [lige-nu.md](../lige-nu.md) (stod før i "Lige nu" i DESIGN.md). Nyt, der ikke er afprøvet, skrives ind som en ny linje under det rigtige emne, og det, I har afprøvet, fjernes. Filen merges med `merge=union` (se `.gitattributes`), så ret ikke i en linje, en anden session måske også retter i.*
 
 **Oversigt (25. november 2026):** Listen er skåret ned til det, der venter mest på jeres prøve på tabletten: Huygens, Tycho, Einstein, Antistof, Venus' tur ned, Gåderne på touch, Sort hul, Ild, Kvantefysik og Måner, og det nyeste. De ældre punkter (ca. 140, de fleste fra 5.-20. november) er flyttet uændret til [arkiv/ikke-afproevet-nov-2026.md](ikke-afproevet-nov-2026.md). De kan stadig prøves derfra, og et punkt kan flyttes tilbage hertil, hvis det bliver vigtigt igen.
+
+## Besvaret
+
+- **62. Ørsteds bord fra Blender (Tab A11 og pc, ca. 5 min):** *En prøve. Kun jer, der har adressen, ser det. Svaret afgør, om det bliver det rigtige bord.*
+  - *Hvor:* I dag: https://espenohalloran.github.io/atomlab/?maal#strom. Det nye: https://espenohalloran.github.io/atomlab/?maal&bord=blender#strom. Billedet af de to: `docs/blender-proeve/sammenligning.jpg`.
+  - *Gør i begge:* Luk turen, tænd for strømmen, zoom ind på kompasset og batteriet, og vend batteriet. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér".
+  - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
+  - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
+  - **Jeres svar 23. december 2026:** "Brug Blender-bordet, det kører glat på Tab A11".

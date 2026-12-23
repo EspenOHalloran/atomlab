@@ -1,5 +1,7 @@
 # Prompt: Bordet fra Blender bliver det rigtige
 
+*Kørt 23. december 2026. Status står i [lige-nu/strom.md](../lige-nu/strom.md).*
+
 *Skrevet 23. december 2026 af orkestrator (21). Jeres valg samme dag: "Brug Blender-bordet, det kører glat på Tab A11". **Model: Opus. Effort: xhigh.** Spor: Strøm og magneter. Én PR. Nr. 66 på prøvelisten.*
 
 ## Prompt (kopiér)

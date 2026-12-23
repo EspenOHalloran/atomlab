@@ -26,7 +26,7 @@ Navngiv chatten "Orkestrator · 23. december (22)". Læs [prompt-orkestrator.md]
 1. **Forsiden, PR 1 med de små fejl kører** (Småting, nr. 67): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje i [review-karrusel.md](review-karrusel.md). Gælder både ved A og B.
 2. **Forsiden, PR 2:** brugerens valg af A eller B (spurgt 23. december kl. 17.25, anbefaling B). Ved B laves billederne og telefonen først som skitse, som brugeren ser, før der bygges (xhigh). Skitserne ligger på `claude/review-karrusel-skitse`, som ikke må merges.
 3. **Ørsteds bog:** Ø5 er merget (#909). Ø6 "Om Ørsted" kører (nr. 68), og så er bogen hel.
-4. **Blender-bordet** kører (nr. 66). De fem kandidater i [plan-grafisk-loeft.md](plan-grafisk-loeft.md) kræver brugerens go. Orkestratoren anbefalede kvantebænken først.
+4. **Blender-bordet** kører (nr. 66). De fem kandidater i [plan-grafisk-loeft.md](plan-grafisk-loeft.md) har fået go 23. december (alle fem), se "Køen" dér.
 5. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
 6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Næste er fx `grafik` "SMAA, 25 → 26" og Europas skygger.
 7. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
