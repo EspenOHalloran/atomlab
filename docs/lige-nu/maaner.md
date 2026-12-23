@@ -13,7 +13,7 @@
 - **Årsag:** Ryggene var højdekurver i støj, og de slynger og lukker sig ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). **Rettet:** Hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, kun Europa).
 - **Målt (testbrowseren, Normal):** Flimmer som før. Enceladus er pixel for pixel ens. Tiden pr. billede steg ca. 10 % ved 800 m (333 → 367 ms) og 4 % ved 200 m. Testbrowseren har intet grafikkort, så det **skal måles på Tab A11 og Iris Xe**.
 - **Set på billeder:** Høj, tablet og telefon under landingen, stående mod højre, bagud og kl. 12 (tablet) og puslespillet (pc og telefon).
-- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol. På 1280 × 800 med kun grafikken fremme dækker puslespillets billede lidt af tekstboksens overkant (ikke en del af denne ændring).
+- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol. **Rettet 23. december 2026 (sporet Solsystemet):** Puslespillets billede dækkede teksten og bjælken i laboratoriet (7 px på 1280 × 800, op til ca. 130 px på tablet og telefon på højkant). Nu står det altid over dem.
 - Før det: detaljerne længere ud på Normal (22. december, venter på jeres måling, nr. 16), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste

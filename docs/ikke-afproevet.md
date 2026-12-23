@@ -333,7 +333,7 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, og vælg Mars.
   - *Gør:* Flyv til Olympus Mons, Gale og Jezero, og drej langsomt rundt om stedet.
   - *Se efter:* Er skråningerne rolige, uden riller, prikker eller flimmer? Hakker det mere end før, når man kommer frem?
-  - *Godt nok:* Ingen riller og ingen nye hak. Svage lodrette striber på bjerget i Gale er kendt og ligger i selve kortet.
+  - *Godt nok:* Ingen riller og ingen nye hak. (Striberne på bjerget i Gale er rettet, se nr. 64.)
 - **60. "+ ca. 200 MeV" og "Flyv ind" (Tab A11, telefonen eller pc'en, ca. 2 min, gerne sammen med nr. 54):** *Status prøve. To små rettelser.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor og https://espenohalloran.github.io/atomlab/#gaader
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Åbn så et kort i Gåderne, gå tilbage med "Gåderne" i stien øverst, og tryk på "Flyv ind" med det samme, mens kameraet stadig flyver.
@@ -344,3 +344,8 @@
   - *Gør:* Tryk på den gule ring, og se på isen på vej ned, mest fra ca. 1 km til 100 m. Tryk "Nulstil" i måleren øverst på turen ned, og "Kopiér", når I er landet.
   - *Se efter:* Ligner det rygge og revner i is? Flimrer de tynde linjer? Hakker turen ned mere end før? I testbrowseren tog hvert billede ca. 10 % længere tid ved 800 m, og det skal måles på de rigtige maskiner.
   - *Godt nok:* Ingen labyrint, intet flimmer og ingen nye hak. Hakker det, så send tallene fra måleren.
+- **64. Bjerget i Gale uden striber, og puslespillet på Europa (Tab A11 eller telefonen, ca. 3 min, gerne sammen med nr. 56 og 59):** *Status prøve. To små rettelser.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem
+  - *Gør:* Vælg Mars, flyv til Gale, og drej langsomt om bjerget i midten. Tryk så på "Stå på Mars", og se mod bjerget. Vælg bagefter "Stå på månerne", land på Europa, og tryk på "Puslespillet" (uden at starte turen), også med telefonen på højkant.
+  - *Se efter:* Er bjergets sider uden lodrette striber, og ligner det stadig et bjerg med skarpe kløfter? Kan hele teksten under puslespillet læses, og kan de gule flager stadig flyttes let, selv om billedet er lidt mindre på telefonen?
+  - *Godt nok:* Ja til det hele. Er billedet for lille på telefonen, så sig det.
