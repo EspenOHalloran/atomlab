@@ -193,7 +193,7 @@ export const MERE = {
     '<b>Lenz\' lov:</b> Strømmen i spolen laver sit eget magnetfelt, og det skubber altid imod bevægelsen. Derfor er en cykeldynamo tungere at dreje, når lygten er tændt. Strømmen er altså ikke gratis: Energien i lyset kommer fra din hånd eller fra vinden. Heinrich Lenz skrev loven i 1834.',
     '<b>Vekselstrøm</b> er strøm, der skifter retning igen og igen, som her i møllen. Strømmen i stikkontakten er også vekselstrøm. I Danmark svinger den 50 gange frem og tilbage i sekundet (50 hertz). Et batteri giver jævnstrøm, som løber den samme vej hele tiden.',
     '<b>Flere ringe, mere skub:</b> Hver ring i spolen giver det samme skub, og skubbene lægges sammen. Dobbelt så mange ringe giver derfor dobbelt så høj spænding, og det gør dobbelt så høj fart også.',
-    '<b>I køkkenet:</b> Under et induktionskomfur sidder en spole med vekselstrøm. Dens magnetfelt ændrer sig hele tiden, og det sætter strøm i gang i bunden af gryden. Det er den strøm, der varmer gryden op.',
+    '<b>I køkkenet:</b> Under glasset i et induktionskomfur sidder en spole med vekselstrøm, der skifter retning mange tusinde gange i sekundet. Dens magnetfelt sætter strøm i gang i bunden af gryden. Det er den strøm, der varmer gryden op.',
   ],
 };
 
