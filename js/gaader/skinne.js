@@ -31,7 +31,7 @@ const FOKUS = 0.22; // gåden i fokus er så meget større end naboerne
 const STI_Y = -2; // stien ligger under lysene
 const HØJDE = 2.4; // kameraet står lidt over stien og ser ned langs den
 const PLADS_NEDERST = 170; // punkter nederst i billedet til spørgsmålet og knapperne
-const ENDE = 1.8; // så langt (i pladser) fortsætter stien uden for den første og den sidste gåde, mens den toner ud i mørket
+const ENDE = 0.9; // så langt (i pladser) fortsætter stien uden for den første og den sidste gåde, mens den toner ud i mørket
 // Flyvningen (sekunder)
 export const TID_IND = 1.3;
 export const TID_UD = 1.4;
