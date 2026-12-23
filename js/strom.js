@@ -1,10 +1,12 @@
 // Strøm og magneter (#strom, docs/plan-strom.md): en del i verdenen Elektricitet. Turen "Nålen og spolen" (fem trin) og et
-// laboratorium med to borde: "Nålen" (Ørsteds bord med en ledning over en kompasnål, et batteri, man kan vende, og en afbryder) og
-// "Dynamoen" (spolen fra trin 4 og vindmøllen fra trin 5, med et skift mellem dem).
+// laboratorium med tre borde: "Nålen" (Ørsteds bord med en ledning over en kompasnål, et batteri, man kan vende, og en afbryder),
+// "Elektromagneten" (et søm med en spole om, der løfter clips, js/strom/elektromagnet.js) og "Dynamoen" (spolen fra trin 4 og vindmøllen
+// fra trin 5, med et skift mellem dem). De tre udfordringer bor i en fold til venstre (UDFORDRINGER i js/data/strom.js).
 // Bordet i 3D står i js/strom/bord.js, de små nåle i js/strom/felt.js, spolen (trin 4) i js/strom/spole.js, vindmøllen (trin 5) i
 // js/strom/moelle.js, fysikken og panelets tekster i js/data/strom.js og turens
 // tekster i js/data/forloeb/strom.js. Man trykker på afbryderen og batteriet og trækker nålen rundt om ledningen (trin 3) eller
-// ledningen op og ned (laboratoriet). Et tryk på nålen puffer til den (det står ingen steder, stilguiden C3).
+// ledningen op og ned (laboratoriet). Et tryk på stativet drejer ledningen på tværs. Navnene i scenen siger, hvad man kan gøre ("tryk",
+// "træk"), til man har gjort det. Et tryk på nålen puffer til den (det står ingen steder, stilguiden C3).
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -12,31 +14,38 @@ import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { NÅLEN } from './data/forloeb/strom.js';
-import { PANEL, DYNAMO, KORT, MERE, ÆRLIGT, STRØM, AFSTANDE, MØLLE, udslag, panelFor, spolePanel, møllePanel, lampeVolt, omgange } from './data/strom.js';
+import { PANEL, ELMAGNET, DYNAMO, KORT, MERE, ÆRLIGT, UDFORDRINGER, STRØM, AFSTANDE, MØLLE, udslag, panelFor, elmagnetPanel, spolePanel, møllePanel, lampeVolt, omgange } from './data/strom.js';
 import { lavRytme, fastTal, sætLevende } from './data/levende-tal.js';
 import { lavNålebord, NÅL, FRI_HØJDE } from './strom/bord.js';
 import { YDRE } from './strom/felt.js';
 import { lavSpole, AKSE } from './strom/spole.js';
 import { lavMoelle, NAV, VINGE, GEN_X, MØLLELAMPE } from './strom/moelle.js';
+import { lavElektromagnet, LUP } from './strom/elektromagnet.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
 
-const BORDE = { naal: 'Nålen', dynamo: 'Dynamoen' };
+const BORDE = { naal: 'Nålen', elmagnet: 'Elektromagneten', dynamo: 'Dynamoen' };
 const $ = (id) => document.getElementById(id);
 const FANG = 56; // px: så tæt på en ting skal fingeren være for at tage fat
-const NAVN = { afbryder: 'Afbryder', batteri: 'Batteri', naal: 'Kompasnål', ledning: 'Ledning af kobber', nord: 'Nord', magnet: 'Magnet', spole: 'Spole', lampe: 'Lampe', vinger: 'Vinger', drejemagnet: 'Magnet', spoler: 'Spoler', moellelampe: 'Lampe' };
+const NAVN = { afbryder: 'Afbryder', batteri: 'Batteri', naal: 'Kompasnål', ledning: 'Ledning af kobber', nord: 'Nord', magnet: 'Magnet', spole: 'Spole', lampe: 'Lampe', vinger: 'Vinger', drejemagnet: 'Magnet', spoler: 'Spoler', moellelampe: 'Lampe', stativ: 'Stativ', soem: 'Søm af jern', clips: 'Clips', lup: 'Inde i jernet' };
+// Det, man kan gøre med tingen, står ved navnet i laboratoriet, til man har gjort det
+const GØR = { afbryder: 'tryk', batteri: 'tryk', ledning: 'træk op og ned', stativ: 'tryk', magnet: 'træk', vinger: 'stryg rundt' };
+const TRÆKKES = ['ledning', 'magnet', 'vinger'];
 
 let bord = null;
 let spole = null; // spolen, magneten og lampen (trin 4), på det samme bord
 let mølle = null; // vindmøllen og lampen (trin 5)
+let elmagnet = null; // elektromagneten med clipsene (kun i laboratoriet)
 let aktiv = false;
 let trin = null; // turens trin, mens den kører
-let lab = 'bord'; // det, der står på bordet i laboratoriet: Ørsteds ting ('bord'), 'spole' eller 'moelle'
+let lab = 'bord'; // det, der står på bordet i laboratoriet: Ørsteds ting ('bord'), 'elmagnet', 'spole' eller 'moelle'
 let maskine = 'spole'; // det, "Dynamoen" viste sidst
 const prøvet = new Set(); // det, man har rørt i laboratoriet. Indtil da viser en gul ring, hvor man tager fat
 const rytme = lavRytme();
+let udf = null; // udfordringen, der er i gang: { u, tid, mørkt, løst, ur, kort }
+const klaret = new Set(); // … og dem, man har løst
 let træk = null; // { id, finger, x, y, flyttet } mens en finger holder nålen eller ledningen
 let viser = null; // { vinkel }: turen trækker selv nålen rundt ("Næste ›" før handlingen)
 let timere = [];
@@ -49,6 +58,8 @@ const mærker = new Map(); // id → et lille navn i scenen
 const stråle = new THREE.Raycaster();
 const tV = new THREE.Vector3();
 const tV2 = new THREE.Vector3();
+const tV3 = new THREE.Vector3();
+const X = new THREE.Vector3(1, 0, 0);
 
 const vent = (ms, f) => timere.push(setTimeout(f, ms));
 function rydTimere() {
@@ -63,16 +74,30 @@ export function lav() {
   bord.vedKlik(() => { if (aktiv) lyd.tændes(); });
   spole = lavSpole(bord.gruppe);
   mølle = lavMoelle(bord.gruppe);
+  elmagnet = lavElektromagnet(bord.gruppe);
+  elmagnet.vedKlik(() => { if (aktiv) lyd.tændes(); });
+  elmagnet.vedClips(() => { if (aktiv) lyd.tik(); });
   verden.scene.add(bord.gruppe);
   for (const id of Object.keys(NAVN)) {
     const m = Object.assign(document.createElement('p'), { className: `strom-mærke strom-${id}`, textContent: NAVN[id], hidden: true });
+    if (GØR[id]) m.append(Object.assign(document.createElement('span'), { textContent: GØR[id], hidden: true }));
     $('stromVindue').append(m);
     mærker.set(id, m);
   }
   kontakter = { felt: lavKontakt($('stromFelt')), vind: lavKontakt($('stromVind')) };
   $('stromVind').addEventListener('click', () => { lyd.klik(); blæs(!kontakter.vind.til); });
-  for (const b of document.querySelectorAll('[data-strom-bord]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromBord === 'dynamo' ? maskine : 'bord'); });
-  for (const b of document.querySelectorAll('[data-strom-maskine]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromMaskine); });
+  for (const b of document.querySelectorAll('[data-strom-bord]')) b.addEventListener('click', () => { lyd.klik(); vælg({ naal: 'bord', dynamo: maskine }[b.dataset.stromBord] ?? 'elmagnet'); });
+  for (const b of document.querySelectorAll('[data-strom-maskine]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromMaskine, { udf: true }); });
+  for (const b of document.querySelectorAll('[data-strom-ringe]')) b.addEventListener('click', () => { lyd.klik(); sætRinge(Number(b.dataset.stromRinge)); });
+  $('stromUdfListe').innerHTML = UDFORDRINGER.map((u) => `<button class="knap lille svag" data-strom-udf="${u.id}">${u.navn}</button>`).join('');
+  $('stromUdfListe').addEventListener('click', (h) => {
+    const b = h.target.closest('[data-strom-udf]');
+    if (!b) return;
+    lyd.klik();
+    if (udf?.u.id === b.dataset.stromUdf) slutUdf();
+    else startUdf(b.dataset.stromUdf);
+  });
+  $('stromUdfLuk').addEventListener('click', () => { lyd.klik(); slutUdf(); });
   $('stromFelt').addEventListener('click', () => { lyd.klik(); visFelt(!kontakter.felt.til); });
   $('stromStyrke').addEventListener('input', (h) => sætAmpere(Number(h.target.value)));
   $('stromForfra').addEventListener('click', () => { lyd.klik(); forfra(); });
@@ -93,6 +118,7 @@ export function lav() {
 
 export function start() {
   aktiv = true;
+  tegnUdf();
   sætVindue($('stromVindue'));
   verden.styring.autoRotate = false;
   verden.opdateringer.add(opdater);
@@ -108,6 +134,7 @@ export function start() {
 
 export function stop() {
   stopForløb(); // kalder DEL.slut
+  slutUdf();
   aktiv = false;
   slip();
   rydTimere();
@@ -142,12 +169,16 @@ function opdater(dt) {
     mølle.blæs(true);
     lyd.klaret();
   }
-  bord.ring(ringVed());
+  opdaterUdf(dt);
+  const ved = ringVed();
+  bord.ring(ved);
+  elmagnet.ring(ved);
   const frit = !trin && !træk && !kørerForløb();
-  spole.vink((trin === 'spole' && forløbVenter() && !slutMod && !spole.viser() && !træk) || (frit && lab === 'spole' && !prøvet.has('magnet')));
-  mølle.vink((trin === 'moelle' && forløbVenter() && !slutMod && !mølle.viser() && !træk && Math.abs(mølle.fart()) < 1) || (frit && lab === 'moelle' && !prøvet.has('vinger') && !mølle.blæser()));
-  const rørt = spole.opdater(dt, verden.kamera);
-  bord.opdater(dt, verden.kamera, mølle.opdater(dt, verden.kamera) || rørt);
+  const lysMangler = udf?.u.id === 'lys' && !udf.tid && !udf.løst;
+  spole.vink((trin === 'spole' && forløbVenter() && !slutMod && !spole.viser() && !træk) || (frit && lab === 'spole' && (lysMangler || !prøvet.has('magnet'))));
+  mølle.vink((trin === 'moelle' && forløbVenter() && !slutMod && !mølle.viser() && !træk && Math.abs(mølle.fart()) < 1) || (frit && lab === 'moelle' && (lysMangler || !prøvet.has('vinger')) && !mølle.blæser()));
+  const rørt = [spole, mølle, elmagnet].map((x) => x.opdater(dt, verden.kamera)).includes(true);
+  bord.opdater(dt, verden.kamera, rørt);
   tegnMærker();
   panel(dt);
 }
@@ -155,7 +186,7 @@ function opdater(dt) {
 // ---------- Kameraet ----------
 // Bordet ses forfra og lidt oppefra. I trin 3 går kameraet rundt og ser langs ledningen, lidt fra siden, så ringene ses som ringe.
 // På en høj og smal skærm står kameraet højere oppe.
-const VINKEL = { hele: [0.05, 0.66], lab: [0.05, 0.62], felt: [-0.62, 0.42], ringe: [-1.0, 0.24], spole: [-0.36, 0.46], moelle: [0.68, 0.2] };
+const VINKEL = { hele: [0.05, 0.66], lab: [0.05, 0.62], felt: [-0.62, 0.42], ringe: [-1.0, 0.24], spole: [-0.36, 0.46], moelle: [0.68, 0.2], tvaers: [0.36, 0.62], elmagnet: [0.06, 0.3] };
 const HELE = [[-8.4, 0, -1], [8.4, 0, -1], [-7, 3.9, -1.4], [7, 3.9, -1.4], [-7.4, 0, 5.8], [8.2, 0, 5.8]];
 // Ringenes yderste punkter i hver ende af ledningen (r: den yderste ring og en halv lille nål)
 const R = YDRE + 0.3;
@@ -163,6 +194,10 @@ const RINGE = [-4.8, 0, 4.8].flatMap((x) => [[x, FRI_HØJDE - R, NÅL.z], [x, FR
 const STEDER = { hele: HELE, lab: HELE, felt: [...HELE, [-4.4, 6.2, -1], [4.4, 6.2, -1]], ringe: RINGE,
   // Skinnen i begge ender (og magneten, når den er trukket helt ud), foden og lampens top
   spole: [[-8.3, 1.4, 0.8], [-8.3, 2.9, 0], [8.3, 1.4, 0.8], [8.3, 2.9, 0], [-3, 0, 1.8], [3, 0, 1.8], [-2, 5.9, -5.2], [1, 5.9, -5.2]],
+  // Ledningen på tværs: begge stativer med
+  tvaers: [...HELE, [0, 6.9, 8.2], [0, 0, 9.4], [0, 6.9, -7.3]],
+  // Luppen, stativets top, batteriet og afbryderen
+  elmagnet: [[LUP.x - 2.4, LUP.y, -1], [LUP.x, LUP.y + 2.4, -1], [3.9, 13.8, -2], [0, 13.4, -1], [-7.6, 0, 5.8], [8.2, 0, 5.8], [8.2, 0, -1]],
   // Vingernes cirkel, tårnets fod og lampen
   moelle: [...Array.from({ length: 12 }, (_, i) => [NAV.x, NAV.y + (VINGE + 0.2) * Math.cos((i * Math.PI) / 6), (VINGE + 0.2) * Math.sin((i * Math.PI) / 6)]), [0.5, 0, 2.6], [MØLLELAMPE[0] + 1.6, 0, MØLLELAMPE[2]], [MØLLELAMPE[0] + 1.4, 6.2, MØLLELAMPE[2]]] };
 const retning = (om, op, v = new THREE.Vector3()) => v.set(-Math.sin(om) * Math.cos(op), Math.sin(op), Math.cos(om) * Math.cos(op));
@@ -193,6 +228,13 @@ function sted(navn) {
     kasse[1] = (y1 - y0) / 2;
     mål.addScaledVector(højre, (x0 + x1) / 2).addScaledVector(opad, (y0 + y1) / 2);
   }
+  // Under en udfordring står opgaven øverst i scenen, så tingene får plads under den
+  const bjælke = udfBund();
+  if (bjælke) {
+    const h = kasse[1] / Math.max(0.5, 1 - bjælke / Math.max(1, verden.hul.height));
+    mål.addScaledVector(opad, h - kasse[1]);
+    kasse[1] = h;
+  }
   return { ret: ret0, om, op, mål, kasse: [kasse[0] * 1.03, kasse[1] * 1.03] };
 }
 
@@ -221,7 +263,12 @@ function drejKamera(dt) {
   const d = kam.position.distanceTo(styring.target);
   kam.position.copy(styring.target).addScaledVector(retning(THREE.MathUtils.lerp(drej.fra.om, drej.til.om, k), THREE.MathUtils.lerp(drej.fra.op, drej.til.op, k), tV), d);
 }
-const labSted = () => sted(lab !== 'bord' ? lab : kontakter.felt.til ? 'felt' : 'lab');
+const labSted = () => sted(lab !== 'bord' ? lab : bord.påTværs() ? 'tvaers' : kontakter.felt.til ? 'felt' : 'lab');
+function tilLabSted() {
+  const s = labSted();
+  retBlødt(s);
+  fokusPå({ mål: s.mål, kasse: s.kasse });
+}
 function kamera() {
   const s = labSted();
   verden.styring.target.copy(s.mål);
@@ -230,29 +277,30 @@ function kamera() {
 }
 
 // ---------- Handlingerne ----------
-// Hvad der står på bordet: Ørsteds ting ('bord'), spolen ('spole') eller vindmøllen ('moelle'). Det ene lægger sig ned, og det andet rejser sig
+// Hvad der står på bordet: Ørsteds ting ('bord'), elektromagneten ('elmagnet'), spolen ('spole') eller vindmøllen ('moelle'). Det ene lægger sig ned, og det andet rejser sig
 function visBord(navn, straks = false) {
   bord.vis(navn === 'bord', straks);
   spole.vis(navn === 'spole', straks);
   mølle.vis(navn === 'moelle', straks);
+  elmagnet.vis(navn === 'elmagnet', straks);
 }
-// Laboratoriet skifter til et andet bord. behold: tingene bliver, som turen slap dem
-function vælg(navn, { behold = false } = {}) {
+// Laboratoriet skifter til et andet bord. behold: tingene bliver, som turen slap dem.
+// udf: udfordringen "Lys i ti sekunder" må gerne skifte mellem spolen og vindmøllen
+function vælg(navn, { behold = false, udf: bliv = false } = {}) {
   if (navn === lab && !behold) return;
+  if (!bliv || udf?.u.bord !== 'spole') slutUdf();
   slip();
   lukHvorfor();
   rydBeskeder();
   lab = navn;
-  if (navn !== 'bord') maskine = navn;
+  if (navn === 'spole' || navn === 'moelle') maskine = navn;
   visBord(navn);
-  if (!behold) forfra();
+  if (!behold) stilOp();
   tegnValg();
-  if (behold) return;
-  const s = labSted();
-  retBlødt(s);
-  fokusPå({ mål: s.mål, kasse: s.kasse });
+  if (!behold) tilLabSted();
 }
-const bordNu = () => (lab === 'bord' ? 'naal' : 'dynamo');
+const bordNu = () => ({ bord: 'naal', elmagnet: 'elmagnet' }[lab] ?? 'dynamo');
+const kilde = () => (lab === 'elmagnet' && !trin ? elmagnet : bord); // batteriet og afbryderen på det bord, der er fremme
 // Knapperne og teksterne, der hører til det bord, der er fremme
 function tegnValg() {
   const id = bordNu();
@@ -276,19 +324,32 @@ function blæs(til) {
   mølle.blæs(til);
 }
 function tænd(til) {
-  if (til === bord.tændt()) return;
-  bord.tænd(til);
+  if (til === kilde().tændt()) return;
+  kilde().tænd(til);
   if (!til) lyd.fjern();
 }
 function vendBatteri() {
-  if (bord.vender()) return;
+  if (kilde().vender()) return;
   lyd.elektron();
-  bord.vendBatteri();
+  kilde().vendBatteri();
   vendteSig = true;
+}
+// Et tryk på stativet: Ledningen drejer en kvart omgang om kompasset, og kameraet går lidt rundt, så det forreste stativ ikke står i vejen
+function drejLedning() {
+  if (bord.drejer()) return;
+  lyd.elektron();
+  bord.drejLedning();
+  if (!trin) tilLabSted();
 }
 function sætAmpere(a) {
   bord.ampere(a);
+  elmagnet.ampere(a);
+  $('stromStyrke').value = String(a);
   $('stromStyrkeTal').textContent = tal(a);
+}
+function sætRinge(antal) {
+  elmagnet.ringe(antal);
+  for (const b of document.querySelectorAll('[data-strom-ringe]')) vælgKnap(b, Number(b.dataset.stromRinge) === antal);
 }
 function visFelt(til) {
   const skift = til !== kontakter.felt.til;
@@ -296,10 +357,7 @@ function visFelt(til) {
   bord.felt.lab(til && lab === 'bord');
   spole.visFelt(til && lab === 'spole');
   if (!skift || trin || kørerForløb() || lab !== 'bord') return;
-  // Forfra ses ringene fra kanten, så kameraet går lidt rundt om bordet, mens de er tændt
-  const s = sted(til ? 'felt' : 'lab');
-  retBlødt(s);
-  fokusPå({ mål: s.mål, kasse: s.kasse });
+  tilLabSted(); // Forfra ses ringene fra kanten, så kameraet går lidt rundt om bordet, mens de er tændt
 }
 // Nålen hen til en vinkel på ringen (trin 3). Den sætter en lille nål ved hver plads, den kommer forbi
 function flyt(vinkel) {
@@ -307,19 +365,107 @@ function flyt(vinkel) {
   if (bord.felt.sæt(vinkel)) lyd.proton();
 }
 function forfra() {
+  slutUdf();
+  const drejet = lab === 'bord' && bord.påTværs();
+  stilOp();
+  if (drejet) tilLabSted();
+}
+function stilOp() {
   slip();
   visFelt(false);
   blæs(false);
   if (lab === 'spole') spole.opstil();
   else if (lab === 'moelle') mølle.opstil();
   else {
-    bord.opstil();
-    $('stromStyrke').value = String(STRØM);
+    if (lab === 'elmagnet') elmagnet.opstil();
+    else bord.opstil();
+    sætRinge(20);
     sætAmpere(STRØM);
   }
   panelVist = '';
   rytme.nulstil();
   panel();
+}
+
+// ---------- Udfordringerne ----------
+// Opgaven og det, der mangler, står øverst i scenen. Er den løst, kommer kortet med "✓" og vejen videre
+function startUdf(id) {
+  if (trin || kørerForløb()) return;
+  slutUdf();
+  const u = UDFORDRINGER.find((x) => x.id === id);
+  if (lab === u.bord) forfra();
+  else vælg(u.bord);
+  if (u.strøm) {
+    sætAmpere(u.strøm);
+    tænd(true);
+  }
+  udf = { u, tid: 0, mørkt: Infinity, løst: false, ur: 0, kort: false };
+  tegnUdf();
+  $('stromUdfListe').closest('details').open = true;
+  tilLabSted();
+  $('strom').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
+}
+function slutUdf() {
+  if (!udf) return;
+  udf = null;
+  lukFærdig();
+  tegnUdf();
+}
+function tegnUdf() {
+  $('stromUdf').hidden = !udf;
+  $('stromUdfOpgave').textContent = udf?.u.opgave ?? '';
+  $('stromUdfAntal').textContent = klaret.size ? `${klaret.size} af ${UDFORDRINGER.length} ✓` : '';
+  for (const b of $('stromUdfListe').children) {
+    const u = UDFORDRINGER.find((x) => x.id === b.dataset.stromUdf);
+    vælgKnap(b, u === udf?.u);
+    b.textContent = `${u.navn}${klaret.has(u.id) ? ' ✓' : ''}`;
+  }
+}
+// Så langt når opgaven ned i scenen (px)
+function udfBund() {
+  const b = $('stromUdf');
+  return b.hidden ? 0 : b.offsetTop + b.offsetHeight;
+}
+// Hvor langt er man? Giver [teksten under opgaven, løst]
+function udfStatus(dt) {
+  const { u } = udf;
+  if (u.id === 'clips') {
+    const n = elmagnet.hænger();
+    return [`${n} af ${u.antal} clips`, n >= u.antal];
+  }
+  if (u.id === 'nord') {
+    const { strøm, grader: g, iRo } = bord.tilstand();
+    const skæv = Math.round(Math.abs(Math.atan2(Math.sin((g * Math.PI) / 180), Math.cos((g * Math.PI) / 180)) * 180) / Math.PI);
+    udf.tid = Math.abs(strøm) >= u.mindst - 0.01 && skæv <= u.grader && iRo && !bord.drejer() ? udf.tid + dt : 0;
+    const tekst = !bord.tændt() ? 'Tænd for strømmen' : Math.abs(strøm) < u.mindst - 0.01 && !bord.vender() ? `Brug mindst ${u.mindst} ampere` : `Nålen er drejet ${skæv} grader væk fra nord`;
+    return [tekst, udf.tid >= u.ro];
+  }
+  const { rød, grøn } = (lab === 'moelle' ? mølle : spole).tilstand();
+  udf.mørkt = Math.max(rød, grøn) > 0.1 ? 0 : udf.mørkt + dt;
+  udf.tid = udf.mørkt <= u.mørkt ? udf.tid + dt : 0;
+  return [`${Math.min(u.sekunder, Math.floor(udf.tid))} af ${u.sekunder} sekunder`, udf.tid >= u.sekunder];
+}
+function opdaterUdf(dt) {
+  if (!udf) return;
+  if (udf.kort) {
+    if (!færdigInfo()) slutUdf(); // (kortet er lukket ved siden af)
+    return;
+  }
+  if (!udf.løst) {
+    const [tekst, løst] = udfStatus(dt);
+    if ($('stromUdfStatus').textContent !== tekst) $('stromUdfStatus').textContent = tekst;
+    if (!løst) return;
+    udf.løst = true;
+    klaret.add(udf.u.id);
+    lyd.klaret();
+    tegnUdf();
+  }
+  udf.ur += dt;
+  if (udf.ur < 1.1 || træk) return; // man skal lige nå at se det
+  udf.kort = true;
+  const videre = UDFORDRINGER.find((x) => !klaret.has(x.id));
+  const leg = { tekst: 'Leg videre', gør: () => slutUdf() };
+  visFærdig($('strom'), { titel: udf.u.titel, tekst: udf.u.tekst, veje: videre ? [{ tekst: 'Næste udfordring ›', primær: true, gør: () => startUdf(videre.id) }, leg] : [{ ...leg, primær: true }] });
 }
 
 // ---------- Træk og tryk i 3D ----------
@@ -330,7 +476,8 @@ function ting() {
   if (trin === 'ringe') return bord.klar() ? ['naal'] : [];
   if ((trin ?? lab) === 'spole') return ['magnet'];
   if ((trin ?? lab) === 'moelle') return ['vinger'];
-  return ['afbryder', 'batteri', 'naal', 'ledning'];
+  if (lab === 'elmagnet') return ['afbryder', 'batteri'];
+  return ['afbryder', 'batteri', 'naal', 'ledning', 'stativ'];
 }
 function påSkærm(v) {
   const r = verden.renderer.domElement.getBoundingClientRect();
@@ -363,9 +510,10 @@ function afstandTil(id, x, y) {
   if (id === 'vinger') return Math.max(0, påVingerne(x, y).r - VINGE) * 40; // (ca. 40 px pr. cm)
   const c = punkt(id, tV).clone();
   const halv = { afbryder: 1.8, batteri: 2.2, ledning: 1.8, magnet: 2.6 }[id] ?? 0;
+  const langs = id === 'ledning' ? bord.langs(tV3) : X;
   let bedst = Infinity;
   for (const k of halv ? [-1, -0.5, 0, 0.5, 1] : [0]) {
-    const p = påSkærm(tV2.copy(c).setX(c.x + k * halv));
+    const p = påSkærm(tV2.copy(c).addScaledVector(langs, k * halv));
     bedst = Math.min(bedst, Math.hypot(p.x - x, p.y - y));
   }
   return bedst;
@@ -383,7 +531,6 @@ function lavTræk() {
     if (!bedst) return;
     h.stopPropagation(); // (kameraet må ikke dreje med)
     verden.styring.enabled = false;
-    if (!trin) prøvet.add(bedst.id);
     træk = { id: bedst.id, finger: h.pointerId, x: h.clientX, y: h.clientY, cm: bord.cm(), flyttet: false };
     // Magneten følger fingeren fra den første pixel, så lampen svarer med det samme
     if (bedst.id === 'magnet') {
@@ -399,6 +546,7 @@ function lavTræk() {
     if (!træk.flyttet && Math.hypot(h.clientX - træk.x, h.clientY - træk.y) < 8) return;
     if (!træk.flyttet && kørerForløb()) forløbRørt();
     træk.flyttet = true;
+    if (!trin && TRÆKKES.includes(træk.id)) prøvet.add(træk.id);
     if (træk.id === 'naal' && trin === 'ringe') {
       viser = null;
       // Fingeren styrer kun vinklen om ledningen: Nålen bliver på ringen
@@ -431,7 +579,9 @@ function lavTræk() {
         return;
       }
       if (kørerForløb()) forløbRørt();
-      if (id === 'afbryder') { lyd.klik(); tænd(!bord.tændt()); }
+      if (!trin && !TRÆKKES.includes(id)) prøvet.add(id);
+      if (id === 'afbryder') { lyd.klik(); tænd(!kilde().tændt()); }
+      else if (id === 'stativ') drejLedning();
       else if (id === 'batteri') vendBatteri();
       else if (id === 'naal' && trin !== 'ringe') { bord.puf(); lyd.tik(); }
       else if (id === 'vinger') { mølle.puf(); lyd.tik(); }
@@ -469,27 +619,35 @@ function navneNu() {
   if (trin === 'ringe') return [];
   if ((trin ?? lab) === 'spole') return ['magnet', 'spole', 'lampe'];
   if ((trin ?? lab) === 'moelle') return ['vinger', 'drejemagnet', 'spoler', 'moellelampe'];
-  return ['nord', 'afbryder', 'batteri', 'ledning'];
+  if (lab === 'elmagnet') return ['soem', 'afbryder', 'batteri', 'clips', 'lup'];
+  return ['nord', 'afbryder', 'batteri', 'ledning', 'stativ'];
 }
 // Hvor navnet står: over tingen (−1) eller under den (1)
 const PLADS = { afbryder: [1, 0, 0.1, 6.0], batteri: [1, -3.6, 0.1, 6.0], naal: [1, -4.9, 0.4, 0.4], ledning: [-1, 4.4, 0.5, NÅL.z], nord: [1, 3.9, 0.5, NÅL.z + 0.4], magnet: [1, 0, AKSE - 1.9, 0], spole: [1, 0, 0.1, 1.9], lampe: [-1, -0.6, 5.7, -5.2],
-  vinger: [1, NAV.x, NAV.y - VINGE - 0.3, 0], drejemagnet: [1, GEN_X + 2.1, NAV.y + 0.4, 1.4], spoler: [1, GEN_X, NAV.y - 2.9, 1], moellelampe: [-1, MØLLELAMPE[0], 5.7, MØLLELAMPE[2]] };
+  vinger: [1, NAV.x, NAV.y - VINGE - 0.3, 0], drejemagnet: [1, GEN_X + 2.1, NAV.y + 0.4, 1.4], spoler: [1, GEN_X, NAV.y - 2.9, 1], moellelampe: [-1, MØLLELAMPE[0], 5.7, MØLLELAMPE[2]],
+  stativ: [1, 0, -1.2, 1.3], soem: [1, 2.1, 7.6, -1], clips: [-1, -3.9, 0.4, -1], lup: [-1, LUP.x, LUP.y + 2.4, LUP.z] };
 PLADS.afbryder[1] = 4.2;
 
 function tegnMærker() {
   const nu = $('strom').classList.contains('fl-slut-kort') ? [] : navneNu();
   const r = $('stromVindue').getBoundingClientRect();
   const brugt = [];
+  const øverst = udfBund() + 6;
   for (const [id, m] of mærker) {
     const vis = nu.includes(id) && træk?.id !== id;
     if (m.hidden === vis) m.hidden = !vis;
     if (!vis) continue;
     const [side, x0, y0, z0] = PLADS[id];
-    const p = påSkærm(tV.set(id === 'magnet' ? spole.x() + 1.9 : x0, id === 'ledning' ? bord.cm() + NÅL.y + y0 : y0, z0));
+    const gør = m.querySelector('span');
+    if (gør) gør.hidden = Boolean(trin) || kørerForløb() || (prøvet.has(id) && !(udf && !udf.løst && id !== 'afbryder'));
+    // Ledningen og stativet flytter sig. Ligger ledningen på tværs, står dens navn ved det bageste stativ, så det ikke dækker nålen
+    if (id === 'ledning' || id === 'stativ') tV.copy(tV2.set(0, y0, id === 'stativ' ? z0 : 0).add(bord.punkt(id, tV3, bord.påTværs())));
+    else tV.set(id === 'magnet' ? spole.x() + 1.9 : x0, y0, z0);
+    const p = påSkærm(tV);
     const [b, h] = [m.offsetWidth, m.offsetHeight];
     const x = THREE.MathUtils.clamp(p.x - r.left - b / 2, 6, r.width - b - 6);
-    let y = THREE.MathUtils.clamp(p.y - r.top - (side < 0 ? h : 0), 6, r.height - h - 6);
-    for (const q of brugt) if (x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + h + 3 && y + h + 3 > q.y) y = Math.max(6, q.y - h - 3); // aldrig oven i hinanden (stilguiden B18)
+    let y = THREE.MathUtils.clamp(p.y - r.top - (side < 0 ? h : 0), øverst, r.height - h - 6);
+    for (const q of brugt) if (x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + h + 3 && y + h + 3 > q.y) y = Math.max(øverst, q.y - h - 3); // aldrig oven i hinanden (stilguiden B18)
     brugt.push({ x, y, b });
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
@@ -500,7 +658,8 @@ function ringVed() {
   if (trin === 'taend') return bord.tændt() ? null : 'afbryder';
   if (trin === 'vend') return vendteSig || bord.vender() ? null : 'batteri';
   if (trin === 'ringe') return bord.klar() && !viser && !bord.felt.hel() && træk?.id !== 'naal' ? 'naal' : null;
-  return !trin && !kørerForløb() && lab === 'bord' && !bord.tændt() && !prøvet.has('afbryder') ? 'afbryder' : null;
+  if (trin || kørerForløb() || (lab !== 'bord' && lab !== 'elmagnet') || kilde().tændt()) return null;
+  return udf || !prøvet.has('afbryder') ? 'afbryder' : null;
 }
 
 // ---------- Panelerne ----------
@@ -526,6 +685,10 @@ function panel(dt = 0) {
   if (kørerForløb() && trin) return;
   if (lab !== 'bord') {
     if (!rytme(dt)) return; // højst fire gange i sekundet
+    if (lab === 'elmagnet') {
+      const { tændt, ampere, ringe, clips } = elmagnet.tilstand();
+      return visPanel(ELMAGNET[elmagnetPanel(tændt ? ampere : 0, ringe)], [['Strømmen', fastTal(tændt ? ampere : 0, 1), 'A'], ['Løfter', String(clips), 'clips']]);
+    }
     if (lab === 'spole') {
       const { fart, u } = spole.top;
       return visPanel(DYNAMO[spolePanel(u)], [['Magnetens fart, højst', fastTal(fart), 'cm/s'], ['Spændingen, højst', fastTal(lampeVolt(u), 1), 'V']]);
@@ -536,11 +699,12 @@ function panel(dt = 0) {
   const { ampere, vendt, tændt } = bord.tilstand();
   const strøm = tændt ? ampere * (vendt ? -1 : 1) : 0;
   const cm = Math.round(bord.cm() * 10) / 10;
-  const g = Math.round(udslag({ strøm, cm }));
-  const nøgle = [strøm, cm].join();
+  const tværs = bord.påTværs();
+  const g = Math.round(udslag({ strøm, cm, drejet: bord.drejet() }));
+  const nøgle = [strøm, cm, g].join();
   if (nøgle === panelVist) return;
   panelVist = nøgle;
-  visPanel(PANEL[panelFor(strøm, g)], [['Strømmen', fastTal(Math.abs(strøm), 1), 'A'], ['Nålen drejer', String(Math.abs(g)), 'grader']]);
+  visPanel(PANEL[panelFor(strøm, g, tværs)], [['Strømmen', fastTal(Math.abs(strøm), 1), 'A'], ['Nålen drejer', String(Math.abs(g)), 'grader']]);
 }
 
 const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar });
@@ -548,10 +712,12 @@ const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar });
 // ---------- Turen ----------
 function startTur() {
   if (!aktiv) return;
+  slutUdf();
   lukHvorfor();
   startForløb(NÅLEN, DEL);
 }
 function trinStart(id, opsæt) {
+  slutUdf();
   rydTimere();
   rydBeskeder();
   slip();
@@ -643,10 +809,12 @@ export function testAdgang() {
     synlig: () => bord.gruppe.visible,
     opdateres: () => verden.opdateringer.has(opdater),
     tilstand: () => ({ ...bord.tilstand(), hel: bord.felt.hel(), sat: bord.felt.sat(), klar: bord.klar(), drejer: Boolean(drej), felt: kontakter.felt.til }),
-    tænd, vendBatteri, visFelt, flytTil, vælg, blæs, ting,
+    tænd, vendBatteri, drejLedning, visFelt, flytTil, vælg, blæs, ting, sætRinge, startUdf, slutUdf,
+    elmagnet: () => ({ ...elmagnet.tilstand(), synlig: elmagnet.synlig() }),
+    udf: () => ({ id: udf?.u.id ?? null, løst: udf?.løst ?? false, tid: udf?.tid ?? 0, klaret: [...klaret], kort: færdigInfo(), status: $('stromUdf').hidden ? '' : $('stromUdfStatus').textContent }),
     lab: () => lab,
     prøvet: () => [...prøvet],
-    ampere(a) { $('stromStyrke').value = String(a); sætAmpere(a); },
+    ampere: sætAmpere,
     højde: (cm) => bord.højde(cm, true),
     // Hvor en ting står på skærmen, og et sted på ringen om ledningen (til at trække med musen)
     plads: (id) => påSkærm(punkt(id, new THREE.Vector3())),

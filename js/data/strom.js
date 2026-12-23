@@ -129,19 +129,40 @@ export function lampeVolt(u) {
 }
 export const omgange = (fart) => Math.abs(fart) / (2 * Math.PI); // i sekundet
 
+// ---------- Elektromagneten i laboratoriet ----------
+// Det, der tæller, er strømmen gange antallet af ringe (ampere-vindinger): Dobbelt så mange ringe virker som dobbelt så meget strøm.
+// Reglen her er enkel: én clips for hver 8. Et rigtigt søm løfter færre, og hvor mange afhænger af, hvor godt de rører det ("Ærligt talt").
+// Jernets grænse (mætning) vises ikke: Regnet for et kort søm skal der tusinder af ampere-vindinger til, og her er der højst 200.
+export const RINGTAL = [10, 20, 40];
+export const CLIPS = { ialt: 30, pr: 8, vægt: 1 }; // på bordet, ampere-vindinger pr. clips, og ca. gram pr. clips
+export const løfter = (strøm, ringe) => Math.min(CLIPS.ialt, Math.floor((Math.abs(strøm) * ringe) / CLIPS.pr + 1e-6));
+// Så meget af jernets små områder peger samme vej i luppen (0-1)
+export const rettetInd = (strøm, ringe) => Math.tanh((Math.abs(strøm) * ringe) / 45);
+
 // ---------- Panelets tekster i laboratoriet ----------
 export const PANEL = {
   slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },
   svag: { titel: 'Strømmen skubber lidt', tekst: 'Ledningen med strøm er en svag magnet, og Jorden trækker mest i nålen. Prøv mere strøm, eller træk ledningen tættere på.' },
   lige: { titel: 'Lige stærke', tekst: 'Ledningen trækker nålen på tværs, og Jorden trækker den mod nord. Her er de to næsten lige stærke, så nålen peger midt imellem.' },
   stærk: { titel: 'Ledningen vinder', tekst: 'Ledningens magnetfelt er nu stærkere end Jordens ved nålen. Nålen står næsten på tværs af ledningen, men aldrig helt.' },
+  tværs: { titel: 'Nålen bliver stående', tekst: 'Ledningen ligger på tværs af nålen. Så peger dens magnetfelt mod nord eller syd og kan ikke skubbe nålen til siden.' },
+  omvendt: { titel: 'Nålen vender om', tekst: 'Ledningen ligger på tværs, og her peger dens magnetfelt mod syd. Det er lige så stærkt som Jordens eller stærkere, så nålen slipper nord.' },
 };
-// Hvilken tekst passer: efter hvor langt nålen drejer
-export function panelFor(strøm, grader) {
+// Hvilken tekst passer: efter hvor langt nålen drejer, og om ledningen ligger på tværs
+export function panelFor(strøm, grader, tværs = false) {
   const g = Math.abs(grader);
   if (!strøm) return 'slukket';
+  if (tværs) return g < 38 ? 'tværs' : 'omvendt';
   return g < 38 ? 'svag' : g <= 52 ? 'lige' : 'stærk';
 }
+// Elektromagneten: efter strømmen og hvor mange clips den kan løfte
+export const ELMAGNET = {
+  slukket: { titel: 'Bare et søm af jern', tekst: 'Der løber ingen strøm i spolen, så clipsene bliver liggende. Tænd på afbryderen, og hold øje med luppen.' },
+  svag: { titel: 'For svag', tekst: 'Sømmet er en magnet nu, men den er for svag til at løfte en clips. Skru op for strømmen, eller vælg flere ringe.' },
+  løfter: { titel: 'Sømmet er en magnet', tekst: 'Spolens magnetfelt gør jernet magnetisk. Hver clips bliver også en lille magnet, så den næste kan hænge i den.' },
+  stærk: { titel: 'En stærk elektromagnet', tekst: 'Både strømmen og ringene tæller. Dobbelt så mange ringe virker lige så godt som dobbelt så meget strøm.' },
+};
+export const elmagnetPanel = (strøm, ringe) => (!strøm ? 'slukket' : løfter(strøm, ringe) < 1 ? 'svag' : løfter(strøm, ringe) < 10 ? 'løfter' : 'stærk');
 // Dynamoen: spolen og vindmøllen
 export const DYNAMO = {
   stille: { titel: 'Magneten ligger stille', tekst: 'Der er ingen spænding, så lampen er slukket. Træk magneten frem og tilbage, og prøv både langsomt og hurtigt.' },
@@ -155,7 +176,7 @@ export const DYNAMO = {
 export const spolePanel = (u) => (u < 0.05 ? 'stille' : lampeVolt(u) <= LYSER ? 'svag' : 'lyser');
 export const møllePanel = (fart) => (omgange(fart) < 0.02 ? 'standset' : lampeVolt(fart * MØLLE.styrke) <= LYSER ? 'langsom' : 'kører');
 
-// bord: det bord, kortet hører til (naal eller dynamo)
+// bord: det bord, kortet hører til (naal, elmagnet eller dynamo)
 export const KORT = [
   {
     id: 'orsted', bord: 'naal', spørgsmål: 'Hvordan ved vi det?',
@@ -169,6 +190,19 @@ export const KORT = [
     // 1 A i 0,75 mm² kobber: 35 cm i timen. Skubbet: 50-99 % af lysets fart
     id: 'fart', bord: 'naal', spørgsmål: 'Hvor hurtigt løber elektronerne?',
     svar: 'Overraskende langsomt. I en almindelig ledning er en elektron flere timer om at flytte sig en meter, så en snegl er hurtigere. Men ledningen er fuld af elektroner hele vejen. Når batteriet skubber til de første, skubber de til de næste, og det skub løber gennem ledningen med over halvdelen af lysets fart. Derfor tænder en lampe med det samme, når du trykker på kontakten.',
+  },
+  {
+    // Wikipedia "Electromagnet" og "William Sturgeon": opfundet 1824, vist frem året efter. 7 ounce (ca. 200 g) løftede 9 pund (ca. 4 kg)
+    id: 'sturgeon', bord: 'elmagnet', spørgsmål: 'Hvordan ved vi det?',
+    svar: 'Få år efter Ørsteds opdagelse, omkring 1824, viklede englænderen William Sturgeon en kobbertråd 18 gange rundt om et stykke jern, der var bøjet som en hestesko. Jernet vejede kun ca. 200 gram. Med strøm fra ét batteri løftede det ca. 4 kilo, og når strømmen blev afbrudt, slap det igen. Få år senere lavede Joseph Henry i USA meget stærkere magneter. Han isolerede ledningen med silke, så der var plads til mange flere ringe.',
+  },
+  {
+    id: 'soem', bord: 'elmagnet', spørgsmål: 'Hvad gør sømmet?',
+    svar: 'Jern er delt op i små områder, og hvert område virker som en lille magnet. Normalt peger de hver sin vej, så de ophæver hinanden, og sømmet er ikke magnetisk. Når der løber strøm i spolen, får dens magnetfelt områderne til at pege samme vej. Så trækker de sammen, og magneten bliver meget stærkere, end spolen er alene. Du kan se det i luppen, når du tænder og slukker.',
+  },
+  {
+    id: 'slipper', bord: 'elmagnet', spørgsmål: 'Hvorfor falder clipsene af?',
+    svar: 'Uden strøm er der intet, der holder jernets små områder på plads. De fleste af dem falder tilbage og peger hver sin vej igen, så sømmet næsten ikke er en magnet mere. Lidt magnetisme kan blive tilbage, og derfor slipper den sidste clips lidt senere. Det kaldes blødt jern, når det slipper magnetismen så let. Hærdet stål holder meget bedre på den, så det kan blive til en magnet, der varer ved.',
   },
   {
     id: 'stille', bord: 'dynamo', spørgsmål: 'Hvorfor kun, mens magneten bevæger sig?',
@@ -189,6 +223,12 @@ export const MERE = {
     '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
     '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
   ],
+  elmagnet: [
+    '<b>Skrotkranen:</b> En kran på en skrotplads kan løfte biler og jern med en stor elektromagnet. Når føreren slukker for strømmen, falder jernet af igen. Det kan en almindelig magnet ikke.',
+    '<b>Døren:</b> Nogle døre holdes lukket af en elektromagnet i karmen. Et kort eller en kode afbryder strømmen, og så er døren åben. Går strømmen, åbner den også, så man altid kan komme ud.',
+    '<b>MR-skanneren</b> på hospitalet er en kæmpe elektromagnet, som man ligger inde i. De fleste er ca. 30.000 gange stærkere end Jordens magnetfelt. Spolen er så kold, at strømmen løber rundt uden modstand.',
+    '<b>Der er en grænse:</b> Når næsten alle områder i jernet peger samme vej, hjælper mere strøm næsten ikke. Jernet er mættet. Det sker først ved langt mere strøm, end du har her.',
+  ],
   dynamo: [
     '<b>Lenz\' lov:</b> Strømmen i spolen laver sit eget magnetfelt, og det skubber altid imod bevægelsen. Derfor er en cykeldynamo tungere at dreje, når lygten er tændt. Strømmen er altså ikke gratis: Energien i lyset kommer fra din hånd eller fra vinden. Heinrich Lenz skrev loven i 1834.',
     '<b>Vekselstrøm</b> er strøm, der skifter retning igen og igen, som her i møllen. Strømmen i stikkontakten er også vekselstrøm. I Danmark svinger den 50 gange frem og tilbage i sekundet (50 hertz). Et batteri giver jævnstrøm, som løber den samme vej hele tiden.',
@@ -203,6 +243,13 @@ export const ÆRLIGT = {
     '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
     '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
   ],
+  elmagnet: [
+    '<b>Clipsene</b> springer op, selv om sømmet hænger højt over dem. En rigtig elektromagnet af et søm skal næsten røre dem, før de hopper op.',
+    '<b>Styrken</b> er regnet med en enkel regel: én clips for hver 8, du får, når du ganger strømmen med antallet af ringe. Et rigtigt søm løfter færre, og det kommer an på, hvordan clipsene hænger.',
+    '<b>Luppen</b> viser områderne som små nåle, der drejer. I virkeligheden er det mest grænserne mellem dem, der flytter sig, så de områder, der peger rigtigt, bliver større. Og med så lidt strøm retter kun en lille del af jernet sig ind.',
+    '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige, som på de andre borde.',
+    '<b>Vil du prøve det selv,</b> så gør det sammen med en voksen: et søm, en isoleret ledning og ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
+  ],
   dynamo: [
     // 5 mA i en ledning på 0,1 mm i et halvt sekund: ca. 0,02 mm
     '<b>Elektronerne</b> er tegnet alt for store, og de flytter sig alt for langt. I en rigtig spole rykker de sig langt under en millimeter, når du trækker i magneten.',
@@ -211,3 +258,19 @@ export const ÆRLIGT = {
     '<b>Vindmøllen</b> er forenklet. En stor vindmølle drejer meget langsommere, og ofte sidder der et gear mellem vingerne og generatoren. I nogle møller er magneten en fast magnet. I andre er den en spole med strøm i, en elektromagnet.',
   ],
 };
+
+// De tre udfordringer (folden til venstre). bord: det, der stilles frem. opgave står øverst i scenen, titel og tekst på kortet, når den er løst
+export const UDFORDRINGER = [
+  {
+    id: 'clips', bord: 'elmagnet', navn: 'Løft ti clips', opgave: 'Løft ti clips på én gang', antal: 10,
+    titel: 'Ti clips', tekst: 'Med 10 ringe går det ikke, selv med mest strøm. Dobbelt så mange ringe virker som dobbelt så meget strøm.',
+  },
+  {
+    id: 'nord', bord: 'bord', navn: 'Hold nålen mod nord', opgave: 'Få nålen til at pege mod nord med strømmen tændt', strøm: 2.5, mindst: 1, grader: 8, ro: 1.2,
+    titel: 'Nålen peger mod nord', tekst: 'Magnetfeltet går rundt om ledningen. Ligger ledningen på tværs af nålen, peger feltet langs med den, og så bliver nålen ikke skubbet til siden.',
+  },
+  {
+    id: 'lys', bord: 'spole', navn: 'Lys i ti sekunder', opgave: 'Hold lampen tændt i ti sekunder', sekunder: 10, mørkt: 0.6,
+    titel: 'Ti sekunders lys', tekst: 'Magneten skal blive ved med at bevæge sig, og en hånd bliver træt. Derfor lader man vind, vand og damp gøre arbejdet, når der skal laves meget strøm.',
+  },
+];
