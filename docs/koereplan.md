@@ -33,7 +33,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 3. **Videnskabsfolkene:** Newton (drejebog, så bogen), derefter Ørsted, når Strøm og magneter er bygget.
 4. **Færre gæt i turene: lavet** ([planen](arkiv/plan-faerre-gaet.md)). PR 7 (Bøgerne), den sidste, er lavet 23. december 2026. Alle syv har status prøve.
 5. **Ankomsten på Mars, Jupiter og Saturn** (**lavet 22. december 2026, status prøve**, nr. 31), og Big Bang med plasmaet (3D 7).
-6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan.
+6. **Småt:** testrettelserne fra `claude/github-actions`, der også er gode hos os (klokken i `maaner-staa`, bladet i `opdagelser`, linjenumrene i `koer-alle.mjs` og erfaringerne), og skyggerne fra isblokke over ca. 4 m væk på Enceladus og Titan. **Testrettelserne er lavet 23. december 2026** (uden bladet i `opdagelser`, som mangler). Skyggerne er ikke bygget endnu: [prompten](prompt-isblokkenes-skygger.md).
 
 ## Har fået go: eftersynet og 3D-reviewet (jeres svar 22. december 2026)
 Én session og én PR pr. linje, højst tre ad gangen og ikke to, der retter i de samme filer. Fund og valg: [eftersyn-ture-ux.md](eftersyn-ture-ux.md). Forslag: [review-3d.md](review-3d.md).

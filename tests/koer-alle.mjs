@@ -273,7 +273,7 @@ function kørTest(navn) {
     p.stderr.on('data', (d) => { ud += d; });
     // Højst 15 minutter pr. test. mars tog 591 af 600 s, da grænsen var 10 minutter (M8b, oktober 2026), og fejlede, når
     // tunge beregninger kørte ved siden af
-    const stop = setTimeout(() => p.kill(), 15 * 60 * 1000);
+    const stop = setTimeout(() => { ud += '\nFEJL: testen blev stoppet efter 15 minutter\n'; p.kill(); }, 15 * 60 * 1000);
     p.on('close', (kode) => {
       clearTimeout(stop);
       færdig({ navn, ok: kode === 0, linjer: ud.split('\n'), sek: Math.round((Date.now() - t0) / 1000) });
@@ -302,10 +302,15 @@ async function arbejder() {
     console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn.padEnd(15)} ${tal.padEnd(16)} ${sek} s`);
     if (!ok) {
       dumpede.push(navn);
-      const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error/.test(l));
-      console.log((fejl.length ? fejl : linjer.slice(-15)).slice(0, 15).map((l) => `     ${l}`).join('\n'));
+      visFejl(linjer);
     }
   }
+}
+// De røde tjek i en test (eller de sidste linjer, hvis den gik ned uden at skrive et tjek), også stedet i testen
+// ("at … tests/navn.mjs:123"), når en ventetid løb ud
+function visFejl(linjer) {
+  const fejl = linjer.filter((l) => /^FEJL|pageerror|error|Error|Timeout \d+ms|^\s+at .*\/tests\/[\w-]+\.mjs:\d+/.test(l));
+  console.log((fejl.length ? fejl : linjer.slice(-15)).slice(0, 15).map((l) => `     ${l}`).join('\n'));
 }
 await Promise.all(Array.from({ length: samtidig }, arbejder));
 // Fejlede noget, mens to kørte samtidig, så kør det igen alene
@@ -316,6 +321,7 @@ if (samtidig > 1 && dumpede.length) {
     const { ok, linjer, sek } = await kørTest(navn);
     const tal = [...linjer].reverse().find((l) => /\d+ OK, \d+ (FEJL|fejl)/.test(l))?.trim() ?? '';
     console.log(`${ok ? 'OK  ' : 'FEJL'} ${navn.padEnd(15)} ${tal.padEnd(16)} ${sek} s (alene)`);
+    if (!ok) visFejl(linjer);
     if (ok) { alene.push(navn); dumpede.splice(dumpede.indexOf(navn), 1); }
   }
 }

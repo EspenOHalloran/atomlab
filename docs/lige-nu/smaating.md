@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Grafik-testen).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (testrettelserne).*
 
-**Senest lavet (23. december 2026): Grafik-testen og de nye shadere** (startet af orkestratoren). Kun testen er ændret. "Skiftet til Høj laver ingen nye shadere" (25 → 26) talte Mælkevejens shader med, som laves, når kortet er hentet, ca. 5 s efter start. Skiftet laver ingen. Testen venter nu på kortet og fejler stadig, hvis SMAA ikke er lavet på forhånd (23 → 26). `grafik` bestod 69 af 69 fire gange. **Næste:** prøven med [GitHub Actions](../prompt-github-actions.md) (jeres go 22. december 2026). Smallere valg i `--ændret` venter, til den er stabil.
+**Senest lavet (23. december 2026): Testrettelserne fra GitHub-prøven** (del 1 af "Småt" i køreplanen, kun tests). `maaner-staa` måler skiftet mod Europa og Enceladus med ankomstens klokke (før gik dagen imens), og skyggerne aflæses pr. skridt i spillet. `koer-alle.mjs` skriver linjen i testen, når en ventetid løb ud, og siger det, når en test stoppes efter 15 minutter. **Mangler:** rettelsen med bladet (`.bog-blad`) i `tests/opdagelser.mjs`, som ikke er hentet, fordi Newton N5 retter i filen. Den ligger på grenen `claude/github-actions` (prøven dér er stoppet af jer). **Næste:** del 2, [skyggerne fra isblokkene på Enceladus og Titan](../prompt-isblokkenes-skygger.md) (go givet, Opus xhigh, ny session). Intet af den er bygget.
 
 **Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 
