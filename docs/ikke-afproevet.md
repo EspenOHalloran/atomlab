@@ -273,6 +273,11 @@
   - *Se efter:* Finder han selv afbryderen og batteriet på bordet "Nålen", nu hvor de ikke har knapper? Forstår han, at tallene er det hurtigste i det sidste træk? Er lyset rart at se på, når han ryster magneten?
   - *Spørg bagefter:* Hvad skal der til, for at spændingen bliver højere? Hvorfor er lampen slukket, når magneten ligger stille?
   - *Godt nok:* Han siger, at det er farten, der tæller. Leder han længe efter afbryderen, så kommer knapperne tilbage i panelet.
+- **53. Strøm og magneter, "Elektromagneten" og de tre udfordringer (Tab A11 begge veje og telefonen, ca. 8 min, med jeres søn, uden hjælp, lige efter nr. 48, 50 og 51):** *Status prøve. Et nyt bord, hvor et søm løfter clips, og tre udfordringer i folden "Udfordringer" til venstre.*
+  - *Hvor:* Elektricitet › Strøm og magneter › "Elektromagneten".
+  - *Gør:* Sig ikke, hvor man skal trykke. Lad ham tænde, prøve skyderen og 10, 20 og 40 ringe, og slukke igen. Så "Udfordringer" og alle tre efter hinanden.
+  - *Se efter:* Finder han selv afbryderen, batteriet og stativet (navnene siger "tryk")? Opdager han, at flere ringe hjælper? Kigger han på luppen? Kan han sige, hvorfor clipsene falder af? Er "Hold nålen mod nord" for svær? Kører det glat med 40 ringe?
+  - *Godt nok:* Han løser mindst to af de tre selv og kan sige "strømmen gør sømmet til en magnet".
 - **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
 - **47. Skygger fra isblokke længere væk på Enceladus og stenene på Titans strand (Iris Xe og RTX 4060, ca. 8 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge, og de fleste sten på Titans strand svævede.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
