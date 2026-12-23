@@ -485,7 +485,7 @@ export function lavNær(ctx) {
       fase, z, timer, træk, hænger: hænger.length, magnet: [m.x, m.y], clips: clips[0].mesh.position.toArray(), alfa, mødt,
       pile: pile.test(), ur: ur.test(), sandkorn: sandkorn?.test() ?? null, wien: wien?.test() ?? null, punkt: (x, y) => [udsnit.x + x * udsnit.s, udsnit.y + y * udsnit.s * Math.cos(udsnit.h)],
     }),
-    fjern: () => { ur.fjern(); verden.styring.enabled = true; verden.styring.autoRotate = false; },
+    fjern: () => { ur.fjern(); wien?.fjern(); verden.styring.enabled = true; verden.styring.autoRotate = false; },
   };
 }
 

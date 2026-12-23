@@ -249,12 +249,12 @@
   - *Se efter:* Trækker han med fingeren, eller trykker han på »Spol baglæns«? Hvad siger han, når himlen begynder at gløde? Ser han alle tre bud? Kører det glat ved væggen og i tågen?
   - *Spørg bagefter:* Hvor langt tilbage kan man se? Hvad var der før Big Bang?
   - *Godt nok:* Han kan sige, at man kan følge Universet tilbage til det første sekund, og at ingen ved, om der var noget før. Siger han, at et af de tre bud er det rigtige, så skal trin 2 laves om.
-- **49. Gåden "Hvordan virker tyngdekraften i det allermindste?", trin 1 (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: En lille magnet mod hele Jorden, og et skrivebord uden Jorden. Trin 2 og 3 har kun tekst og en lampe endnu.*
+- **49. Gåden "Hvordan virker tyngdekraften i det allermindste?" (Tab A11 og telefonen på højkant, ca. 10 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: En lille magnet mod hele Jorden, og et skrivebord uden Jorden, et dyk ned i et sandkorn og en nat i en kælder i Wien.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, midt på skinnen ("Tyngdekraften").
-  - *Gør:* Lad ham selv trække i magneten. Tryk så »Næste ›« og »Tag Jorden væk«, og vent, til uret viser over 6 timer. Lad ham lege med magneten bagefter.
-  - *Se efter:* Føles det som en rigtig magnet, når clipsen springer op? Finder han selv ud af, at den ene clips kan løfte de andre? Holder han øje med tingene, til de er samlet, eller bliver det for langt? Kører flyvningen til Jorden glat (også med `?maal`)?
-  - *Spørg bagefter:* Hvem vandt, magneten eller Jorden? Hvorfor faldt tingene mod hinanden?
-  - *Godt nok:* Han kan sige, at tyngdekraften er svag, og at alle ting trækker i hinanden. Tror han, at tingene er magnetiske, så skal linjen, når Jorden er væk, laves om.
+  - *Gør:* Lad ham selv trække i magneten. Tryk så »Næste ›« og »Tag Jorden væk«, og vent, til uret viser over 6 timer. Lad ham lege med magneten bagefter. I trin 2: Lad ham gætte, og tryk »Dyk ned i sandkornet«. I trin 3: Vent, til sporvognen er kørt forbi, tryk »Vent til natten« og så »Diamanterne«.
+  - *Se efter:* Føles det som en rigtig magnet, når clipsen springer op? Finder han selv ud af, at den ene clips kan løfte de andre? Holder han øje med tingene, til de er samlet, eller bliver det for langt? Kører flyvningen til Jorden og dykket mellem atomerne glat (også med `?maal`)? Forstår han forskellen på de fulde og de stiplede pile? Ser han selv, at lyspletten følger guldkuglen om natten? Finder han ud af, at han kan trække i guldkuglen?
+  - *Spørg bagefter:* Hvem vandt, magneten eller Jorden? Hvorfor faldt tingene mod hinanden? Hvad har ingen målt? Hvorfor målte de om natten?
+  - *Godt nok:* Han kan sige, at tyngdekraften er svag, at alle ting trækker i hinanden, og at ingen har målt den fra et sandkorn. Tror han, at sandkorn ikke trækker, så skal trin 2 laves om. Tror han, at tingene er magnetiske, så skal linjen, når Jorden er væk, laves om.
 - **48. Strøm og magneter, turen "Nålen og ledningen" (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Status prøve. Ny del i Elektricitet: Man tænder for strømmen, og en kompasnål drejer, uden at noget rører den.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (turen starter selv første gang, ellers ▶ Tur øverst). Bagefter "Leg med strømmen".
   - *Gør:* Lad ham gætte og trykke selv i alle tre trin. Sig ikke, at nålen skal helt rundt om ledningen i trin 3. Lad ham lege med skyderen "Strøm" og trække ledningen op og ned bagefter.

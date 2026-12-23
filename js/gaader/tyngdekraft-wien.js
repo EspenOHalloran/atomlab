@@ -53,7 +53,6 @@ function murTekstur() {
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(1 / 9, 1 / 9);
   t.anisotropy = 4;
   return t;
 }
@@ -124,7 +123,7 @@ export function lavWien(gruppe, { T, linje, knapper, ROLIG, lille }) {
 
   // ---------- Bordet ----------
   const plade = kasse(19, 0.7, 7.2, mat(0x4d525c, 0.55, 0.3), 0, BORD_Y - 0.35, -0.4);
-  const fod = [-7.6, 7.6].map((x) => kasse(1.4, 8, 3.6, mat(0x2c3038, 0.8), x, BORD_Y - 4.6, -0.8));
+  const fod = [-7.6, 7.6].map((x) => kasse(1.4, 8, 3.6, mat(0x14161b, 0.95), x, BORD_Y - 4.6, -0.8));
   const gulv = new THREE.Mesh(new THREE.PlaneGeometry(80, 40).rotateX(-Math.PI / 2), mat(0x1b1d22, 0.95));
   gulv.position.set(0, -11, 6);
   rum.add(plade, ...fod, gulv);
@@ -297,6 +296,7 @@ export function lavWien(gruppe, { T, linje, knapper, ROLIG, lille }) {
     træk: (p) => { if (hånd) hånd.til = THREE.MathUtils.clamp(hånd.fra - (p.y - hånd.y) / Math.sin(VIP) * 0.55, TÆT, FJERN); },
     op: () => { if (hånd) hånd.slip = 2.5; },
     test: () => ({ nat, visning, slut, plet: pletP.x, træk: signal, afstand: afst, uro, sporvogn: gade.sporvogn(), diamanter: diamanter.test(), hånd: Boolean(hånd) }),
+    fjern: () => vægU.uMur.value.dispose(),
   };
 }
 
@@ -324,7 +324,8 @@ function lavGade(rum, ROLIG) {
         nat = mix(nat, taendt > 0.5 ? vec3(0.62, 0.36, 0.13) : vec3(0.02, 0.03, 0.06), rude);
         // Vejen og fortovet
         float vej = 1.0 - smoothstep(0.55, 0.65, p.y);
-        dag = mix(dag, vec3(0.20, 0.21, 0.23), vej); nat = mix(nat, vec3(0.15, 0.18, 0.26), vej); // (sne på vejen)
+        dag = mix(dag, vec3(0.20, 0.21, 0.23), vej); nat = mix(nat, vec3(0.075, 0.10, 0.17), vej); // (sne på vejen)
+        nat += vec3(0.30, 0.19, 0.08) * vej * exp(-pow((vP.x - 2.6) / 2.6, 2.0)); // (lygtens lys på sneen)
         gl_FragColor = vec4(mix(dag, nat, uNat), 1.0);
         #include <colorspace_fragment>
       }`,
@@ -340,7 +341,7 @@ function lavGade(rum, ROLIG) {
   biler.forEach((b, i) => { b.position.z = -1.9 - i * 0.2; g.add(b); });
   // Sporvognen: rød og hvid som i Wien
   const tog = new THREE.Group();
-  tog.add(kasse(13, 1.5, 1.4, new THREE.MeshBasicMaterial({ color: 0x7d2323 }), 0, 1.25, 0), kasse(13, 0.18, 1.42, new THREE.MeshBasicMaterial({ color: 0xa9a49a }), 0, 2.05, 0), kasse(13, 1.9, 1.3, new THREE.MeshBasicMaterial({ color: 0x8e8a80 }), 0, 3.0, 0));
+  tog.add(kasse(13, 1.5, 1.4, new THREE.MeshBasicMaterial({ color: 0x651c1c }), 0, 1.25, 0), kasse(13, 0.18, 1.42, new THREE.MeshBasicMaterial({ color: 0xa9a49a }), 0, 2.05, 0), kasse(13, 1.9, 1.3, new THREE.MeshBasicMaterial({ color: 0x8e8a80 }), 0, 3.0, 0));
   for (let i = -4; i <= 4; i++) tog.add(kasse(1.05, 1.3, 1.36, rude, i * 1.4, 3.05, 0));
   for (const x of [-5, -3.6, 3.6, 5]) tog.add(hjul(x, 0.4, 0.62, 0.85));
   tog.position.z = -3.2;
@@ -358,7 +359,7 @@ function lavGade(rum, ROLIG) {
   });
   // Snoren med lys og gadelygten
   const snor = [];
-  for (let i = 0; i < 11; i++) { const x = -5 + i, s = glød(new THREE.Color(1.0, 0.7, 0.3), 0.55, 0); s.position.set(x, 3.0 - 0.45 * Math.sin(((i + 0.5) / 11) * Math.PI * 3) ** 2, -1.4); g.add(s); snor.push(s); }
+  for (let i = 0; i < 11; i++) { const x = -5 + i, s = glød(new THREE.Color(1.0, 0.7, 0.3), 0.7, 0); s.position.set(x, 2.25 - 0.4 * Math.sin(((i + 0.5) / 11) * Math.PI * 3) ** 2, -1.4); g.add(s); snor.push(s); }
   const lygte = glød(new THREE.Color(1.0, 0.72, 0.4), 5, 0);
   lygte.position.set(2.6, 3.2, -4);
   g.add(lygte);
@@ -370,11 +371,11 @@ function lavGade(rum, ROLIG) {
   for (let i = 0; i < A; i++) { pos.set([tal() * 11 - 5.5, tal() * 5, -0.2 - tal() * 4], i * 3); fald[i] = 0.35 + tal() * 0.45; }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const sne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.13, map: prikTekstur(), color: 0xb9c6dc, transparent: true, opacity: 0, depthWrite: false }));
+  const sne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.2, map: prikTekstur(), color: 0xb9c6dc, transparent: true, opacity: 0, depthWrite: false }));
   sne.frustumCulled = false;
   g.add(sne);
   // Sne på gaden lige uden for ruden
-  const drive = kasse(VINDUE.b + 1, 0.34, 0.7, new THREE.MeshBasicMaterial({ color: 0x6f7f9c, transparent: true, opacity: 0 }), 0, 0.05, 0.6);
+  const drive = kasse(VINDUE.b + 1, 0.34, 0.7, new THREE.MeshBasicMaterial({ color: 0x4a5876, transparent: true, opacity: 0 }), 0, 0.05, 0.6);
   g.add(drive);
 
   let vis = -1;
@@ -386,7 +387,7 @@ function lavGade(rum, ROLIG) {
       const v = ROLIG ? 0 : 1;
       biler.forEach((b, i) => { b.visible = dag && !ROLIG; const s = ((tid * (0.13 + i * 0.05) + i * 0.5) % 1) * 30 - 15; b.position.x = i ? -s : s; });
       tog.visible = dag && forbi >= 0;
-      if (tog.visible) tog.position.x = bland(-13, 13, forbi);
+      if (tog.visible) tog.position.x = ROLIG ? 0 : bland(-13, 13, forbi); // (med "Reducer bevægelse" holder den bare for vinduet)
       for (const p of folk) {
         p.p.visible = dag;
         p.x += dt * p.fart * p.vej * v;
@@ -423,19 +424,19 @@ function lavDiamanter(gruppe, T, k) {
   const over = (o, n = 21) => { o.renderOrder = n; o.traverse?.((q) => { q.renderOrder = n; }); return o; };
   const krystaller = [];
   for (const vx of VX) {
-    for (const s of [-1, 1]) g.add(over(stiplet(Array.from({ length: 41 }, (_, i) => { const y = bland(Y0, Y1, i / 40); return [vx + s * x(y), y, 3.1]; }), { bredde: 1.8, streg: 0.22, mellem: 0.18 })));
+    for (const s of [-1, 1]) g.add(over(stiplet(Array.from({ length: 41 }, (_, i) => { const y = bland(Y0, Y1, i / 40); return [vx + s * x(y), y, 3.1]; }), { bredde: 1.3, streg: 0.22, mellem: 0.2 })));
     for (const s of [-1, 1]) {
       const b = 0.62, top = 0.42, d = new THREE.Group();
       const omrids = [[-b, 0.12], [-b * 0.55, top], [b * 0.55, top], [b, 0.12], [0, -0.72], [-b, 0.12]].map(([a, c]) => [a, c, 0]);
       const ind = [[-b, 0.12], [b, 0.12]].map(([a, c]) => [a, c, 0]), v = [[-b * 0.28, 0.12], [0, -0.72], [b * 0.28, 0.12]].map(([a, c]) => [a, c, 0]);
-      for (const p of [omrids, ind, v]) d.add(stiplet(p, { bredde: 2.2, streg: 0.13, mellem: 0.08 }));
+      for (const p of [omrids, ind, v]) d.add(stiplet(p, { bredde: 1.6, streg: 0.13, mellem: 0.08 }));
       over(d, 22);
       g.add(d);
       krystaller.push({ d, vx, s });
     }
   }
   // Tyngdekraften imellem dem
-  const mellem = over(stiplet([[-0.95, 0, 3.1], [0.95, 0, 3.1]], { bredde: 3, streg: 0.2, mellem: 0.16 }));
+  const mellem = over(stiplet([[-0.95, 0, 3.1], [0.95, 0, 3.1]], { bredde: 2.4, streg: 0.2, mellem: 0.16 }));
   g.add(mellem);
   const navn = lavSkilt(T.navne.tyngde, '#cdd8ee', k);
   navn.position.set(0, 0.35 + k * 0.45, 3.2);
@@ -443,6 +444,7 @@ function lavDiamanter(gruppe, T, k) {
   navn.material.depthTest = false;
   g.add(navn);
   g.traverse((o) => { if (o.material) o.material.depthTest = false; });
+  g.traverse((o) => { if (o.isLine2) o.material.opacity = 0.7; }); // (hvidt, der ligger tæt, gløder)
   const sæt = lavToning(g);
   let alfa = 0;
   return {
@@ -454,7 +456,7 @@ function lavDiamanter(gruppe, T, k) {
       const y = bland(Y0 - 0.2, Y1 + 0.4, f), t = ROLIG ? 1 : blød(f / 0.08) * (1 - blød((f - 0.92) / 0.08));
       for (const c of krystaller) {
         c.d.position.set(c.vx + c.s * x(y), y, 3.2);
-        for (const l of c.d.children) l.material.opacity = a * t * 0.9;
+        for (const l of c.d.children) l.material.opacity = a * t * 0.65;
       }
       const nær = blød((x(y) - UD * 0.6) / (UD * 0.4));
       mellem.material.opacity = a * nær;
