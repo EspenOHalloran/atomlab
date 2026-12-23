@@ -279,7 +279,13 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
   const tilbage = await p.waitForFunction(() => !document.querySelector('.ture-kort.åbner'), null, { timeout: RINGEN }).then(() => true, () => false);
   tjek(`${navn}: går man tilbage, før delen er hentet, er portalen lille igen (den stod før over hele menuen)`, tilbage);
-  tjek(`${navn}: man kommer tilbage til Ture-kortet, man gik fra (forsidens fund 9)`, (await midt()) === 'ture', await midt());
+  await landet();
+  await p.click('.tk-start');
+  // Delen skal være hentet og vist, for først da huskes den som den sidste (før stod man så ved turens verden)
+  const inde = await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult') && localStorage.getItem('atomlabSidsteDel') === location.hash.slice(1), null, { timeout: 60000, polling: 100 }).then(() => true, () => false);
+  await p.evaluate(() => { location.hash = ''; });
+  await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+  tjek(`${navn}: efter en tur fra Ture-kortet kommer man tilbage til Ture-kortet (forsidens fund 9)`, inde && (await midt()) === 'ture', `${inde} ${await midt()}`);
   await p.click('.menu-ikon[data-verden="ture"]');
   await landet();
   await p.click('.tl-alle');

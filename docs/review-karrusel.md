@@ -4,6 +4,21 @@
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren. **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Testbrowseren har intet grafikkort og ingen fingre, så om ringen kører glat og føles rigtig, kan kun ses på Tab A11.
 
+> **PR 1 er lavet 23. december 2026** (fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje, status prøve, nr. 67 i [Ikke afprøvet](ikke-afproevet.md)). Teksten nedenfor er reviewet, som det var før. Målt med `node tests/vaerktoejer/menu-eftersyn.mjs` i syv størrelser:
+>
+> | Fund | Før | Efter |
+> |---|---|---|
+> | 2. Underteksten | 31-43 px inde bag kortene for en ny bruger (1280×700 og 360×640) | Vises kun, hvor der er plads, ellers får atomet og kortene pladsen |
+> | 3. Kort, der skinner igennem | naboerne ses gennem kortet på touch | kortet er helt tæt |
+> | 5. Kontrast ved docken, den laveste | Kernerne 1,2, Kemi 2,6, de andre 3,6-4,5 | Kernerne 5,5, alle andre mindst 5,7 |
+> | 6. Et roligt træk | halvdelen af et kort | en fjerdedel |
+> | 9. Tilbage i menuen | turens verden | det kort, man gik fra |
+> | 10. Trykflader | 32-38 px | 44 px, dog 42 × 44 på 360 px bredde og ned til 33 × 44 på 740×360. "?" er fri af logoet |
+>
+> Kernerne skulle bruge mere end de 40 % i fund 5 (det gav kun 2,2), så der ligger også en blød skygge nederst bag docken.
+>
+> ![Før og efter PR 1](review-karrusel/pr1-foer-efter.jpg)
+
 ## Dommen
 Grundidéen er stærk: verdener, der kredser om et atom, og højst to tryk til alle 17 dele. Men I har ret: **Ture er bygget efter andre regler end de syv andre kort**, og det bliver det kraftigste på skærmen, også når det står ved siden af. Dertil kommer tre synlige fejl, som en ny bruger på jeres egen tablet eller telefon møder i det første sekund. Forsiden er ikke 100 % i dag: 6 af 14 punkter i tjeklisten er opfyldt. Fejlene er små at rette. Det ensartede kræver et valg mellem A og B nedenfor. **Jeg anbefaler B.**
 
@@ -96,12 +111,12 @@ Alle verdener er et rundt vindue med et billede, som kloder i kredsløb om atome
 
 ## Tjekliste: forsiden er 100 % i orden, når
 - [ ] alle kort følger reglerne ovenfor (set på ét samlet billede)
-- [ ] ingen tekst ligger bag eller oven i noget, i alle seks størrelser, for en ny bruger og én, der kommer igen
-- [ ] intet skinner igennem kortet forrest på touch
-- [ ] al tekst har kontrast mindst 4,5:1 ved alle otte verdener
-- [ ] alle trykflader er mindst 44 px
-- [ ] et roligt træk på en fjerdedel kort skifter verden
-- [ ] man kommer tilbage til det kort, man gik fra
+- [x] ingen tekst ligger bag eller oven i noget, i alle seks størrelser, for en ny bruger og én, der kommer igen (PR 1. Målt for logoet, underteksten og hjørnets knapper. Naboernes egen tekst går stadig ind bag kortet forrest på telefonen, se fund 4 og forslag B)
+- [x] intet skinner igennem kortet forrest på touch (PR 1. Ture har stadig ingen bund bag knapperne, det hører til A eller B)
+- [x] al tekst har kontrast mindst 4,5:1 ved alle otte verdener (PR 1. Målt for teksten ved docken og på kortet forrest, ikke for naboerne)
+- [ ] alle trykflader er mindst 44 px (PR 1: ja, undtagen docken på smalle telefoner: 42 px bred på 360 px og 33-41 px på telefoner på langs under 890 px)
+- [x] et roligt træk på en fjerdedel kort skifter verden (PR 1)
+- [x] man kommer tilbage til det kort, man gik fra (PR 1)
 - [ ] atomkernen kan ses i alle størrelser
 - [x] alle 17 dele nås med højst to tryk
 - [x] en ny bruger ser "Start her" uden at rulle
@@ -113,7 +128,7 @@ Alle verdener er et rundt vindue med et billede, som kloder i kredsløb om atome
 *Uden for listen, for det kan kun I prøve:* ringen kører glat på Tab A11, og jeres søn kan efter 10 sekunder sige, hvad man kan lave her.
 
 ## Anbefalet rækkefølge
-1. **PR 1, fejlene** (Småting, høj, *lille*): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje. Gælder, uanset om I vælger A eller B.
+1. **PR 1, fejlene, lavet 23. december 2026** (Småting, høj, *lille*): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje. Gælder, uanset om I vælger A eller B.
 2. **PR 2, jeres valg af A eller B** (xhigh) med fund 4, 7, 8 og 11. Ved B først billederne og telefonen som skitse, så I kan se dem, før der bygges.
 3. Tjeklisten igen med nye billeder, og så jeres runde på Tab A11.
 

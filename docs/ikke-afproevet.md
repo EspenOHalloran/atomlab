@@ -359,3 +359,8 @@
   - *Gør:* Tryk på de gule steder på siden, og skift mellem de fire faner. Åbn "Linje for linje" på én af siderne. Tryk "Rundt i ring" på den sidste side og så "Se ringen i 3D ›".
   - *Se efter:* Er skriften til at se på tabletten? Rammer fingeren de gule linjer? Kommer en ny side hurtigt nok, når man trykker på fanen (på tabletten hentes den først dér)?
   - *Godt nok:* Han kan finde stedet, hvor der står, at det går i ring, og sige, at det er den ring, han selv fandt i gåden.
+- **67. Forsidens små fejl (Tab A11 begge veje og telefonen, ca. 3 min):** *Status prøve. Kun fejl er rettet. Valget mellem forslag A og B er stadig jeres.*
+  - *Hvor:* Forsiden. For at se den som ny bruger: Åbn adressen i et privat vindue.
+  - *Gør:* Træk langsomt i ringen, ca. en fjerdedel af et kort, og slip. Drej til Kernerne og Kemi, og læs teksten under kortet. Drej til Ture, tryk "Start", og gå tilbage til menuen.
+  - *Se efter:* Skifter ringen for let, når I bare rører den? Er stjernen ved Kernerne stadig flot, selv om den er mørkere? Rammer fingeren ikonerne i docken og "?" første gang?
+  - *Godt nok:* Al tekst kan læses, intet skinner igennem kortet, ringen går derhen, I vil, og I står ved Ture igen efter turen.
