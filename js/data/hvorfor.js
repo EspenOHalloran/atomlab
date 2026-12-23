@@ -389,11 +389,11 @@ export const HVORFOR = {
   // plat i træk (2²² = 4,19 millioner). 3σ: 1 ud af 741 (ca. 10 gange plat). LIGO: "greater than 5.1σ" (arXiv:1602.03837).
   // OPERA 2011: "six sigma", og "A link from a GPS receiver to the OPERA master clock was loose" (Wikipedia
   // "2011 OPERA faster-than-light neutrino anomaly"). LZ 2,6σ (arXiv:2609.02823), DMS 3σ (Madhusudhan 2025, ikke
-  // bekræftet), DESI DR2 2,8-4,2σ (arXiv:2503.14738).
+  // bekræftet), DESI DR2 2,8-4,2σ (arXiv:2503.14738), i 2026 2,7-3,3σ (docs/fakta-gaader-moerk-energi.md nr. 10-12).
   opdaget: {
     spørgsmål: 'Hvornår er noget opdaget?',
     svar: 'Målinger svinger altid lidt tilfældigt, og et tilfældigt udsving kan ligne et fund. Derfor regner forskerne ud, hvor tit tilfældet alene ville give et signal, der er så stort. Det måles i sigma. Ved 3 sigma siger fysikerne kun »tegn på«, og først ved 5 sigma siger de »opdaget«. 5 sigma er lige så sjældent som at slå plat ca. 22 gange i træk med en ærlig mønt.\n\nLige nu er der flere spændende signaler under grænsen, fx den ene hændelse i LZ (2,6 sigma). De fleste små signaler forsvinder igen, når der bliver målt mere.',
-    nørd: '5 sigma betyder, at tilfældet alene kun giver et så stort signal ca. 1 gang ud af 3,5 millioner. Det betyder ikke, at fundet er helt sikkert: En fejl i udstyret tæller ikke med. I 2011 målte forsøget OPERA neutrinoer, der så ud til at være hurtigere end lyset, med 6 sigma, men en forbindelse til forsøgets ur sad løst. Andre signaler under grænsen lige nu: gassen DMS på planeten K2-18b (3 sigma, ikke bekræftet) og mørk energi, der måske ændrer sig (2,8-4,2 sigma). Tyngdebølgerne i 2015 var over 5,1 sigma.',
+    nørd: '5 sigma betyder, at tilfældet alene kun giver et så stort signal ca. 1 gang ud af 3,5 millioner. Det betyder ikke, at fundet er helt sikkert: En fejl i udstyret tæller ikke med. I 2011 målte forsøget OPERA neutrinoer, der så ud til at være hurtigere end lyset, med 6 sigma, men en forbindelse til forsøgets ur sad løst. Andre signaler under grænsen lige nu: gassen DMS på planeten K2-18b (3 sigma, ikke bekræftet) og mørk energi, der måske ændrer sig (ca. 3 sigma). Tyngdebølgerne i 2015 var over 5,1 sigma.',
   },
   // Kvantefysik, bænken med dobbeltspalten (20. november 2026). Kilder: docs/fakta-kvantefysik.md, afsnit 1 (Young,
   // de Broglie, Davisson-Germer og Thomson 1927, Jönsson 1961, Merli, Missiroli og Pozzi 1974, Tonomura m.fl. 1989, Bach
