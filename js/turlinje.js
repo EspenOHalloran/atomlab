@@ -1,8 +1,6 @@
 // Turlinjen under ringen i menuen (skitse B, jeres valg 22. december 2026): en smal knap med lyseblå kant med den næste tur i
-// verdenen forrest, og under den to stille tekster: "Overrask mig", der snurrer ringen hen til Ture-kortet, som finder en tur,
-// man er klar til (js/turekort.js), og "Alle ture", listen efter verden (også med de fem bøger), med "Din fremgang" bag en fane
-// i samme dialog (#dinFremgang i index.html). Når Ture-kortet selv er forrest, står turen på kortet, og her står "Alle 27 ture"
-// og "Din fremgang" på de samme pladser.
+// verdenen forrest og "Alle ture", listen efter verden (også med bøgerne), med "Din fremgang" bag en fane i samme dialog
+// (#dinFremgang i index.html). Når Ture selv er forrest, står turen i vinduet på knappen, og "Alle ture" står i feltet under ringen.
 // Hvilken tur der foreslås (rækkefølgen og kravene), står i js/data/forloeb/liste.js. Knappen viser ingen tal for fremgang
 // (I fjernede "Næste eventyr" og de gule piller i K3). Ringen selv og fanen "Din fremgang" står i js/karrusel.js.
 
@@ -10,7 +8,7 @@ import { lyd } from './lyd.js';
 import { VERDENER, skærmMed } from './skaerme.js';
 import { byggede } from './data/opdagelser.js';
 import { forløbTaget, nulstilAlt, nulstilTure } from './fremgang.js';
-import { BLAND } from './turekort.js';
+import { tureVist } from './turekort.js';
 import { åbnForløb } from './gaa.js';
 import { FORLØB, TUR_KRAV, forløbMed, tureIVerden, turKlar, turTilVerden, verdenFor } from './data/forloeb/liste.js';
 
@@ -18,7 +16,7 @@ const START = 'foerste-atom'; // en ny brugers tur ("Start her")
 
 let linje = null;
 let knap = null;
-let del = null; // { overrask(fokus), ikon(i), visFremgang() } fra karrusel.js
+let del = null; // { ikon(i), visFremgang() } fra karrusel.js
 let verden = null; // verdenen forrest (den, ringen er på vej til)
 let ny = false;
 let vist = null; // turen på knappen
@@ -30,18 +28,14 @@ export function lavTurlinje(valg) {
   linje = document.createElement('div');
   linje.className = 'turlinje';
   linje.innerHTML = `<button class="tur-start"><span aria-hidden="true">▶\uFE0E</span><span class="tl-tekst" aria-live="polite"><span class="tl-hvor"></span><span class="tl-navn"></span><span class="tl-trin"></span></span></button>
-    <div class="tur-stille"><button class="overrask-knap" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button><button class="alle-ture-knap">Alle ture</button></div>
-    <button class="tl-alle">Alle ${FORLØB.length} ture <span aria-hidden="true">›</span></button><button class="tl-fremgang">Din fremgang</button>`;
+    <div class="tur-stille"><button class="alle-ture-knap">Alle ture</button></div>`;
   knap = linje.querySelector('.tur-start');
   knap.addEventListener('click', () => {
+    if (verden === 'ture' && tureVist().løber) return; // "Overrask mig" har ikke valgt endnu
     lyd.klik();
     åbnForløb(vist.del, vist.id);
   });
-  // detail er 0, når knappen trykkes med tastaturet: så flyttes fokus med til Start på Ture-kortet
-  linje.querySelector('.overrask-knap').addEventListener('click', (h) => { lyd.klik(); del.overrask(h.detail === 0); });
-  for (const [knap, fane] of [['.alle-ture-knap', 'ture'], ['.tl-alle', 'ture'], ['.tl-fremgang', 'fremgang']]) {
-    linje.querySelector(knap).addEventListener('click', () => { lyd.klik(); visTureDialog(fane); });
-  }
+  linje.querySelector('.alle-ture-knap').addEventListener('click', () => { lyd.klik(); visTureDialog('ture'); });
   lavNulstil();
 
   const faner = [...document.querySelectorAll('.ture-fane')];
@@ -64,20 +58,22 @@ export function startTurlinje(id, erNy) {
   tegn();
 }
 
-// Ringen er på vej til verdenen id (kaldes hvert billede)
+// Ringen er på vej til verdenen id (kaldes hvert billede). Ved Ture følger knappen turen i vinduet
 export function turlinjeVerden(id) {
-  if (id === verden) return;
+  if (id === verden && (id !== 'ture' || (vist === tureVist().tur && linje.classList.contains('løber') === tureVist().løber))) return;
   verden = id;
   tegn();
 }
 
 function tegn() {
-  linje.classList.toggle('ved-ture', verden === 'ture');
+  const ture = verden === 'ture' ? tureVist() : null;
   const { tur, igen } = turTilVerden(verden, forløbTaget);
-  vist = tur;
-  const hvor = ny && vist.id === START ? 'Start her:' : `${igen ? 'Tag igen' : 'Tur'} i ${verdenFor(vist).navn}:`;
+  vist = ture?.tur ?? tur;
+  linje.classList.toggle('ved-ture', Boolean(ture));
+  linje.classList.toggle('løber', Boolean(ture?.løber));
+  const hvor = ny && vist.id === START ? 'Start her' : ture?.slags ?? `${igen ? 'Tag igen' : 'Tur'} i ${verdenFor(vist).navn}`;
   knap.dataset.tur = vist.id;
-  knap.querySelector('.tl-hvor').textContent = hvor;
+  knap.querySelector('.tl-hvor').textContent = `${hvor}:`;
   knap.querySelector('.tl-navn').textContent = vist.titel;
   knap.querySelector('.tl-trin').textContent = `${vist.trin.length} trin`;
 }

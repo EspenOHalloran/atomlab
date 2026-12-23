@@ -1,81 +1,61 @@
-// Ture-kortet i menuens ring (udkastet "Portalen", jeres valg 22. december 2026): en rund portal med et billede fra den næste
-// tur, ét lys pr. tur rundt på kanten (guld: taget, hvidt: turen i portalen) og navnet "Ture" i ringens åbning øverst.
-// "Overrask mig" er en roulette: et lys løber rundt, billederne skifter, og det lander på en tur, man er klar til.
-// Hvilken tur der foreslås, står i js/data/forloeb/liste.js. js/karrusel.js giver kortet pladsen (læg) og hvert billede (opdater).
+// Ture i menuens ring (forslag B i docs/review-karrusel.md, jeres valg 23. december 2026): Vinduet viser et billede fra den næste tur,
+// og turen selv står på turlinjens knap (js/turlinje.js). Feltet under ringen har "Overrask mig", "Alle ture" og "Din fremgang".
+// "Overrask mig": Billederne skifter og bremser og lander på en tur, man er klar til. Den starter aldrig af sig selv.
+// Hvilken tur der foreslås, står i js/data/forloeb/liste.js. js/karrusel.js giver vinduet pladsen og hvert billede (opdaterTure).
 // Billederne ligger i billeder/ture/<turens id>.jpg (KILDER.md) og hentes først, når de skal vises.
 
 import { lyd } from './lyd.js';
 import { ROLIG } from './scene3d.js';
 import { forløbTaget, sidstTagetForløb } from './fremgang.js';
-import { åbnForløb } from './gaa.js';
-import { FORLØB, næsteTur, overraskBlandt, verdenFor } from './data/forloeb/liste.js';
+import { FORLØB, næsteTur, overraskBlandt } from './data/forloeb/liste.js';
 
-export const BLAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.8 0 3-1.3 4-3M14 9.5c.8-1.5 1.7-2.5 3-2.5h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
 const ANTAL = FORLØB.length;
-const ÅBNING = 44; // grader øverst i ringen uden lys, hvor navnet står (svarer til .tk-ring i style.css)
-const LØBETID = 3.4; // s. Lyset lander efter ca. tre fjerdedele, for det bremser hele vejen
-const LANGSOMT = 7; // de sidste så mange lys går så langsomt, at man kan nå at se turens eget billede og navn
-const ÅBNER = 420; // ms, turen flyver gennem portalen (som tk-ind i style.css)
+const LØBETID = 3.4; // s. Billederne lander efter ca. tre fjerdedele, for de bremser hele vejen
+const LANGSOMT = 7; // de sidste så mange skridt går så langsomt, at man kan nå at se turens eget billede
+// Turenes billeder er lavet til den gamle portal, så disse seks er for lyse ved siden af de andre vinduer (rettes, når de beskæres igen)
+const LYSE = new Set(['stenen-og-maanen', 'toner', 'ild3', 'land-med-huygens', 'staa-paa-maanerne', 'under-isen']);
 
-let el = null;
-let lys = []; // de 26 lys i FORLØB's rækkefølge
-let vist = null; // turen i portalen
-let løb = null; // rouletten: { fra, skridt, n, t, tur, fokus }
-let åbner = false; // man flyver ind gennem portalen: 'flyver', og 'henter', når delen er kaldt
-const billeder = new Map(); // turens id → <img> i portalen
+let rude = null; // vinduets billede (.rund-billede)
+let vist = null; // turen i vinduet
+let slags = ''; // "Næste tur", "Start her", "Tag igen" eller "Overraskelse" (står på turlinjens knap)
+let løb = null; // "Overrask mig" i gang: { fra, skridt, n, t, tur }
+const billeder = new Map(); // turens id → <img> i vinduet
 
-const find = (s) => el.querySelector(s);
-
-export function lavTureKort(v) {
-  el = document.createElement('div');
-  el.className = 'verden ture-kort';
-  el.dataset.verden = v.id;
-  el.setAttribute('role', 'group');
-  el.setAttribute('aria-label', v.navn);
-  el.innerHTML = `<span class="kort-ikon verden-ikon ikon-v-ture" aria-hidden="true"></span>
-    <div class="tk-portal"><i class="tk-halo"></i><i class="tk-ring"></i>
-      <div class="tk-rude"><div class="tk-billeder"></div><i class="tk-strøm"></i><i class="tk-skygge"></i></div>
-      <div class="tk-lys" aria-hidden="true"></div><strong class="verden-navn">${v.navn}</strong>
-      <div class="tk-tekst" aria-live="polite"><span class="tk-lille"></span><strong class="tk-navn"></strong><small class="tk-om"></small></div></div>
-    <div class="tk-knapper"><button class="tk-start"><span aria-hidden="true">▶\uFE0E</span>Start</button><button class="tk-bland" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button></div>`;
-  lys = FORLØB.map((f, i) => {
-    const p = document.createElement('i');
-    const a = ((ÅBNING / 2 + (i / (ANTAL - 1)) * (360 - ÅBNING)) * Math.PI) / 180;
-    p.style.left = `${(50 + 47.7 * Math.sin(a)).toFixed(2)}%`;
-    p.style.top = `${(50 - 47.7 * Math.cos(a)).toFixed(2)}%`;
-    return p;
-  });
-  find('.tk-lys').append(...lys);
-  find('.tk-start').addEventListener('click', start);
-  find('.tk-bland').addEventListener('click', () => { lyd.klik(); overraskMig(); });
-  return el;
+export function lavTureBilleder(el) {
+  rude = el;
 }
 
-// Kaldes, når menuen vises: en tur kan være taget siden sidst
-export function startTureKort() {
+// Knapperne i feltet, i samme form som delene i de andre verdener. visDialog('ture' | 'fremgang') åbner listen (js/turlinje.js)
+export function lavTureKnapper(visDialog) {
+  const KNAPPER = [
+    ['overrask', 'Overrask mig', overraskMig, 'M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.8 0 3-1.3 4-3M14 9.5c.8-1.5 1.7-2.5 3-2.5h4M18 4l3 3-3 3M18 14l3 3-3 3'],
+    ['ture', 'Alle ture', () => visDialog('ture'), 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01'],
+    ['fremgang', 'Din fremgang', () => visDialog('fremgang'), 'M12 3.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.8l6-.7z'],
+  ];
+  return KNAPPER.map(([id, navn, gør, streg]) => {
+    const b = document.createElement('button');
+    b.className = 'verden-knap';
+    b.dataset.ture = id;
+    b.innerHTML = `<span class="tk-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${streg}"/></svg></span><span class="kort-tekst"><strong>${navn}</strong></span><span class="verden-pil" aria-hidden="true">›</span>`;
+    b.addEventListener('click', () => { lyd.klik(); gør(); });
+    return b;
+  });
+}
+
+// Kaldes, når menuen vises: en tur kan være taget siden sidst. Et løb, man gik fra, er stoppet
+export function startTure() {
   løb = null;
-  åbner = false;
-  // Også det, der stod tilbage, hvis man gik fra menuen, mens lyset løb
-  el.classList.remove('løber', 'næsten', 'landet', 'åbner');
-  find('.tk-tekst').removeAttribute('aria-busy');
-  FORLØB.forEach((f, i) => lys[i].classList.toggle('taget', forløbTaget(f.id)));
+  rude.classList.remove('løber');
   const sidst = sidstTagetForløb(FORLØB.map((f) => f.id));
-  vis(sidst ? næsteTur(sidst, forløbTaget) : FORLØB[0], !sidst ? 'Start her' : alleTureTaget() ? 'Tag igen' : 'Næste tur');
+  vist = sidst ? næsteTur(sidst, forløbTaget) : FORLØB[0];
+  slags = !sidst ? 'Start her' : alleTureTaget() ? 'Tag igen' : 'Næste tur';
+  if (billeder.size) visBillede(vist.id);
 }
 
 export const alleTureTaget = () => FORLØB.every((f) => forløbTaget(f.id));
 
-function vis(tur, lille) {
-  vist = tur;
-  skriv(tur, lille);
-  lys.forEach((p, i) => { p.classList.toggle('nu', FORLØB[i] === tur); p.classList.remove('løb'); });
-}
-
-function skriv(tur, lille) {
-  find('.tk-lille').textContent = lille;
-  find('.tk-navn').textContent = tur.titel;
-  find('.tk-om').textContent = `${verdenFor(tur).navn} · ${tur.trin.length} trin`;
-}
+// Turen i vinduet til turlinjens knap. Mens billederne skifter, er det stadig den forrige
+export const tureVist = () => ({ tur: vist, slags, løber: Boolean(løb) });
 
 // ---------- Billederne ----------
 function hentBillede(id) {
@@ -84,95 +64,68 @@ function hentBillede(id) {
     b = new Image();
     b.alt = '';
     b.draggable = false;
+    b.classList.toggle('lys', LYSE.has(id));
     b.addEventListener('load', () => { if (!løb && vist.id === id) visBillede(id); });
     b.src = `billeder/ture/${id}.jpg`;
     billeder.set(id, b);
-    find('.tk-billeder').append(b);
+    rude.append(b);
   }
   return b;
 }
 
-// Skifter kun til et billede, der er hentet, så portalen aldrig er tom undervejs
+const klar = (b) => b.complete && b.naturalWidth > 0;
+const visKun = (b) => { for (const x of billeder.values()) x.classList.toggle('hentet', x === b); };
+
+// Skifter kun til et billede, der er hentet, så vinduet aldrig er tomt undervejs
 function visBillede(id) {
   const b = hentBillede(id);
-  if (!b.complete || !b.naturalWidth) return;
-  for (const x of billeder.values()) x.classList.toggle('vist', x === b);
-}
-
-// ---------- Start: man flyver ind gennem portalen ----------
-function start() {
-  if (løb || åbner) return; // turen er ikke valgt endnu
-  lyd.klik();
-  const { del, id } = vist;
-  if (ROLIG) { åbnForløb(del, id); return; }
-  åbner = 'flyver';
-  el.classList.add('åbner');
-  setTimeout(() => {
-    if (!åbner) return;
-    åbnForløb(del, id);
-    åbner = 'henter';
-  }, ÅBNER);
+  if (klar(b)) visKun(b);
 }
 
 // ---------- "Overrask mig" ----------
-// Vælger en tur med det samme og lader lyset løbe hen til den. fokus: flyt tastaturets fokus til Start bagefter
-export function overraskMig(fokus = false) {
-  if (løb || åbner) return;
+// Vælger en tur med det samme og lader billederne løbe hen til den
+export function overraskMig() {
+  if (løb) return;
   const alle = overraskBlandt(forløbTaget);
-  const andre = alle.filter((f) => f !== vist); // ikke den, der allerede står i portalen
+  const andre = alle.filter((f) => f !== vist); // ikke den, der allerede står i vinduet
   const valg = andre.length ? andre : alle;
   const tur = valg[Math.floor(Math.random() * valg.length)];
-  el.classList.remove('landet');
-  if (ROLIG) { vis(tur, 'Overraskelse'); if (fokus) find('.tk-start').focus({ preventScroll: true }); return; }
+  if (ROLIG) { lander(tur); return; }
   const fra = FORLØB.indexOf(vist);
-  const skridt = ((FORLØB.indexOf(tur) - fra + ANTAL) % ANTAL) + ANTAL; // en omgang og hen til turen
-  løb = { fra, skridt, n: 0, t: 0, tur, fokus };
-  el.classList.add('løber');
-  find('.tk-tekst').setAttribute('aria-busy', 'true'); // skærmlæseren får kun turen, lyset lander på
-  lys[fra].classList.remove('nu');
+  const skridt = ((FORLØB.indexOf(tur) - fra + ANTAL) % ANTAL) + ANTAL; // en omgang gennem listen og hen til turen
+  for (const [id, b] of billeder) if (id !== vist.id) { b.remove(); billeder.delete(id); } // dem fra sidste gang
+  løb = { fra, skridt, n: 0, t: 0, tur };
+  rude.classList.add('løber');
   for (let j = 0; j <= LANGSOMT; j++) hentBillede(FORLØB[(fra + skridt - j) % ANTAL].id);
 }
 
-// Hvert billede fra ringens løkke. afstand: kortets afstand fra pladsen forrest (i kort)
-export function opdaterTureKort(dt, afstand) {
-  if (Math.abs(afstand) < 1.7 && !billeder.has(vist.id)) visBillede(vist.id); // kortet er på vej frem
-  // Menuen står der stadig, og adressen er tom igen: man gik tilbage, før delen var hentet, eller den kunne ikke hentes
-  if (åbner === 'henter' && !location.hash.slice(1)) {
-    åbner = false;
-    el.classList.remove('åbner');
-  }
-  if (!løb || Math.abs(afstand) > 0.6) return; // rouletten venter, til ringen er fremme
+// Hvert billede fra ringens løkke. afstand: vinduets afstand fra pladsen forrest (i kort). synlig: så langt væk kan det ses
+export function opdaterTure(dt, afstand, synlig) {
+  if (afstand < synlig + 0.1 && !billeder.has(vist.id)) visBillede(vist.id); // vinduet er på vej frem
+  if (!løb || afstand > 0.6) return;
   løb.t += dt;
   const n = Math.round(løb.skridt * (1 - (1 - Math.min(1, løb.t / LØBETID)) ** 3)); // bremser hele vejen
   if (n === løb.n) return;
-  lys[(løb.fra + løb.n) % ANTAL].classList.remove('løb');
   løb.n = n;
-  const tur = FORLØB[(løb.fra + n) % ANTAL];
-  lys[FORLØB.indexOf(tur)].classList.add('løb');
   lyd.tik();
-  if (n >= løb.skridt) return lander();
-  if (løb.skridt - n <= LANGSOMT) {
-    el.classList.add('næsten');
-    skriv(tur, 'Overrask mig');
-    visBillede(tur.id);
+  if (n >= løb.skridt) {
+    lander(løb.tur);
+    lyd.tændes();
+  } else if (løb.skridt - n <= LANGSOMT) {
+    visBillede(FORLØB[(løb.fra + n) % ANTAL].id);
   } else {
-    const klar = [...billeder.values()].filter((b) => b.complete && b.naturalWidth && !b.classList.contains('vist'));
-    if (klar.length && n % 2) for (const x of billeder.values()) x.classList.toggle('vist', x === klar[n % klar.length]);
+    const andre = [...billeder.values()].filter((b) => klar(b) && !b.classList.contains('hentet'));
+    if (andre.length && n % 2) visKun(andre[n % andre.length]);
   }
 }
 
-function lander() {
-  const { tur, fokus } = løb;
+function lander(tur) {
   løb = null;
-  el.classList.remove('løber', 'næsten');
-  el.classList.add('landet');
-  vis(tur, 'Overraskelse');
+  rude.classList.remove('løber');
+  vist = tur;
+  slags = 'Overraskelse';
   visBillede(tur.id);
-  find('.tk-tekst').removeAttribute('aria-busy');
-  lyd.tændes();
-  if (fokus) find('.tk-start').focus({ preventScroll: true });
-  for (const [id, b] of billeder) if (id !== tur.id && !b.classList.contains('vist')) { b.remove(); billeder.delete(id); }
 }
 
 // Til testene (window.atomlabTest.karrusel.ture)
-export const tureKortTest = () => ({ tur: vist.id, løber: Boolean(løb), billede: find('.tk-billeder .vist')?.getAttribute('src') ?? null, hentet: billeder.size });
+export const tureTest = () => ({ tur: vist.id, slags, løber: Boolean(løb), billede: rude.querySelector('.hentet')?.getAttribute('src') ?? null, hentet: billeder.size });
