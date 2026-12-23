@@ -657,10 +657,13 @@ export default {
     // Stranden (titan.json): nede ved bugten, hvor kløften åbner sig, ca. 1,3 km fra kanten og 300 m lavere. Kameraet går
     // i en bue ud over kløften og ned (4,5 s, en toning med ROLIG) og ser ud over bugten.
     const STRAND_TID = 4.5;
+    // (krum: så langt er jorden sunket x og z km fra kanten, fordi Titan er rund, som i nettet: 35 cm ved stranden. Uden den
+    // stod man 2,05 m over jorden i stedet for 1,7, og isklumpen plaskede over søen, 23. december 2026)
+    const krum = (x, z) => (x * x + z * z) / (2 * RK);
     function strandPunkt(v = new THREE.Vector3()) {
       const sd = data.strand;
-      const h = land.højdeVed(sd.øst, sd.nord);
-      return v.set((sd.øst - ST.øst) / 1000, (h - land.højde) / 1000 + ØJE_KM, -(sd.nord - ST.nord) / 1000);
+      const h = land.højdeVed(sd.øst, sd.nord), x = (sd.øst - ST.øst) / 1000, z = -(sd.nord - ST.nord) / 1000;
+      return v.set(x, (h - land.højde) / 1000 - krum(x, z) + ØJE_KM, z);
     }
     const strandBlik = () => [data.strand.blik, -12];
     // Landskabets højde (verden, km) under punktet p: den højeste af punktet og fire punkter r km rundt om det, så vejen
@@ -668,7 +671,7 @@ export default {
     function jordUnder(p, r = 0) {
       let h = -Infinity;
       for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) h = Math.max(h, land.højdeVed(ST.øst + (p.x + dx) * 1000, ST.nord - (p.z + dz) * 1000));
-      return (h - land.højde) / 1000;
+      return (h - land.højde) / 1000 - krum(p.x, p.z);
     }
     // Vejen løftes, hvor kurven ville gå ind i landskabet (jeres fund 8. december 2026: "Ned til søen" fløj gennem
     // klippen). Midt på mindst STRAND_FRI over jorden (og over alt inden for STRAND_R), i enderne øjenhøjden. Løftet
@@ -759,7 +762,7 @@ export default {
     function kastVed(x, y) {
       if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'strand' || !klumpen || flyvning) return false;
       if (klumpen.fase === 'luft' || klumpen.fase === 'synker') return false;
-      const hav = (data.hav - land.højde) / 1000; // søens overflade i verden (km)
+      const hav = (data.hav - land.højde) / 1000 - krum(kamM.x, kamM.z); // søens overflade i verden (km)
       plan.constant = -hav;
       if (x === undefined) {
         const [kompas] = nuBlik();

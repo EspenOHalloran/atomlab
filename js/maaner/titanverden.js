@@ -499,7 +499,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   const mat = new THREE.ShaderMaterial({
     uniforms: u,
     // (forskydningen tæt på før søen lægges fladt)
-    vertexShader: netVertex({ R, hoved: NET_HOVED + detaljeHoved('titan') + DETALJE_VERTEX_HOVED, ekstra: DETALJE_VERTEX + NET_EKSTRA }),
+    vertexShader: netVertex({ R, hoved: NET_HOVED + detaljeHoved('titan') + DETALJE_VERTEX_HOVED, ekstra: DETALJE_VERTEX + NET_EKSTRA, midte: true }),
     fragmentShader: fragment(blokke.glsl),
   });
   mat.extensions = { derivatives: true };
@@ -606,6 +606,17 @@ export function lavTitanverden({ renderer, data, hent, st }) {
   // Lysets styrke ved jorden efter Solens højde (som i shaderen), til eksponeringen
   const dagslys = (y) => THREE.MathUtils.smoothstep(y, -0.18, 0.25) * (0.6 + 0.4 * THREE.MathUtils.clamp(y * 2, 0, 1));
 
+  // Nettets midte flytter med ned til stranden (Småting · Titans sten, 23. december 2026). Nettet er finest i midten, og
+  // stranden ligger 1.345 m fra kanten, hvor felterne er ca. 8 × 19 m: Den jord, man så, lå op til 35 cm fra højdekortet,
+  // så 432 af 600 sten svævede, og 78 var begravet. Midten skifter på én gang midt på vejen, hvor kameraet er ca. 40 m over
+  // jorden og 670 m fra begge steder (1 % af billedet ændrer sig, kameraets egen fart giver 12 %; gled den i stedet, flimrede
+  // bredden i ca. et sekund). Den afhænger kun af kameraets plads, så den passer også efter en toning eller et hop.
+  const strandRel = new THREE.Vector2((data.strand?.øst ?? 0) - (st.øst ?? 0), (data.strand?.nord ?? 0) - (st.nord ?? 0));
+  function flytNet(p) {
+    const vej = (p.x * strandRel.x - p.z * strandRel.y) * 1000 / Math.max(strandRel.lengthSq(), 1); // (0: kanten, 1: stranden)
+    if (data.strand && vej > 0.5 && p.y < 0.5) u.uNetMidt.value.copy(strandRel);
+    else u.uNetMidt.value.set(0, 0);
+  }
   const hjælp = new THREE.Vector3();
   let højdeKm = 0;
   const målDele = { blokke: true, spejl: true }; // (kun til målinger, se målDel)
@@ -653,6 +664,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       ru.uKam.value.copy(kamera.position);
       ru.uPx.value = renderer.domElement.height / 2 / Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) * kamera.zoom;
       kerne.opdater(kamM);
+      flytNet(kamM.position);
       // Stenene kun tæt på jorden (under ca. 400 m over kanten), og den bløde skygge under dem følger kameraet
       blokke.gruppe.visible = målDele.blokke && kamM.position.y < 0.4;
       if (klar && gruppe.visible && blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamM.position, kamera);
@@ -676,6 +688,7 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
     },
     målDele: () => ({ ...målDele }),
+    skyggeFelter: () => blokke.skyggeFelter?.() ?? null, // (kun til tests, blokke.js)
     test: () => {
       const k = kerne.test();
       const sol = hjælp.copy(u.uSol.value);
