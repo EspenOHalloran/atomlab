@@ -3,7 +3,8 @@
 // Trin 1: En clips på et skrivebord. Kameraet suser baglæns, til hele Jorden kan ses med tråde ind til clipsen, og ned igen.
 // Så trækker man en lille magnet ned til clipsen, og den vinder. Efter svaret kan man tage Jorden væk: Bordet toner ud, og
 // tingene falder mod hinanden (Newtons lov, regnet på forhånd af faldSammen), mens et ur går.
-// Trin 2, trin 3 og det sidste billede har lampen fra lys.js, til de får deres egne scener (næste PR).
+// Trin 2 (sandkornet) står i tyngdekraft-sandkorn.js, og trin 3 og det sidste billede (natten i Wien) i tyngdekraft-wien.js.
+// De laves første gang, man kommer til dem.
 //
 // Bordets rum er i cm (bord.js). Kameraet står stille og ser lige ind på z = 0. I stedet flyttes bordet: udsnit = { s: enheder
 // pr. cm, h: hvor meget bordet er vippet mod os, x, y: hvor (mx, my, mz) i bordets rum står på skærmen }.
@@ -17,8 +18,8 @@ import { gådeMed, læsetid } from '../data/gaader.js';
 import { BORD, faldSammen, pladsVed, magnetTræk } from '../data/tyngdekraft.js';
 import { lavRytme, sætLevende, fastTal } from '../data/levende-tal.js';
 import { lavBord, lavMagnet, CLIPS_L, NUL } from './bord.js';
-import { lavLys } from './lys.js';
 import { lavSandkorn } from './tyngdekraft-sandkorn.js';
+import { lavWien } from './tyngdekraft-wien.js';
 
 const HB = 9; // den halve bredde og højde af det, kameraet skal se (planet z = 0)
 const HH = 6;
@@ -61,8 +62,8 @@ export function lavNær(ctx) {
   mørke.renderOrder = 50;
   mørke.visible = false;
   trin1.add(mørke);
-  let stor = null; // lampen i trin 2 og 3
-  let sandkorn = null; // trin 2 (laves første gang, man kommer til det)
+  let sandkorn = null; // trin 2
+  let wien = null; // trin 3 og det sidste billede
 
   let fase = 'start'; // start, ud, hold, ind (flyvningen), bord, væk, tomt, klump, tilbage
   let t = 0; // sekunder i fasen
@@ -290,9 +291,9 @@ export function lavNær(ctx) {
     trin1.visible = n === 0;
     if (skifter) { verden.styring.enabled = false; verden.styring.autoRotate = false; }
     if (sandkorn) sandkorn.g.visible = n === 1;
+    if (wien) wien.g.visible = n > 1;
     if (n === 1) {
       ur.vis(false);
-      if (stor) stor.gruppe.visible = false;
       if (!sandkorn) {
         sandkorn = lavSandkorn(gruppe, { T, linje, knapper, ROLIG, lille: lille() });
         sandkorn.sætHøjde(() => verden.renderer.domElement.height);
@@ -301,16 +302,13 @@ export function lavNær(ctx) {
       sandkorn.trin(valgt, skifter);
       return;
     }
-    if (n > 0) {
+    if (n > 1) {
       ur.vis(false);
-      if (!stor) { stor = lavLys('tyngdekraft'); if (stor) gruppe.add(stor.gruppe); }
-      if (stor) stor.gruppe.visible = true;
-      if (skifter) passer(3.4, 2.8);
-      linje(n >= 3 ? `Sig det til en ven: ${gådeMed('tyngdekraft').ven}` : '');
-      knapper([]);
+      wien ??= lavWien(gruppe, { T, linje, knapper, ROLIG, lille: lille() });
+      if (skifter) passer(HB, HH);
+      wien.trin(n >= 3, skifter);
       return;
     }
-    if (stor) stor.gruppe.visible = false;
     svaret = valgt !== null;
     if (skifter) {
       passer(HB, HH);
@@ -346,7 +344,7 @@ export function lavNær(ctx) {
   function opdater(dt, tid) {
     tid0 = tid;
     if (nu === 1) { sandkorn.opdater(dt, tid); return; }
-    if (nu > 0) { stor?.opdater(dt, tid); return; }
+    if (nu > 1) { wien.opdater(dt, tid); return; }
     t += dt;
     if (linjeKø && (linjeKø.om -= dt) <= 0) { const { tekst } = linjeKø; linjeKø = null; linje(tekst); }
     if (toning) {
@@ -470,6 +468,7 @@ export function lavNær(ctx) {
     opdater,
     // Man kan trække fra hele billedet: Magneten følger fingeren, så den ikke er skjult under den
     ned: (p) => {
+      if (nu > 1) return wien.ned(p);
       if (nu !== 0 || fase !== 'bord') return false;
       const b = tilBordRum(p);
       m.selv = null;
@@ -477,16 +476,16 @@ export function lavNær(ctx) {
       m.greb = { dx: m.til.x - b.x, dy: m.til.y - b.y };
       return true;
     },
-    træk: (p) => { if (m.greb) flytMagnet(p); },
-    op: () => { m.greb = null; },
+    træk: (p) => { if (nu > 1) wien.træk(p); else if (m.greb) flytMagnet(p); },
+    op: () => { m.greb = null; wien?.op(); },
     tryk: () => { if (nu === 0) spring(); else if (nu === 1) sandkorn.tryk(); },
     greb: (x, y) => { m.selv = null; m.rørt = true; m.til.x = x; m.til.y = y; }, // (tests: magneten hen til en plads i cm)
     spol: (s) => { for (let i = 0; i < s * 30; i++) opdater(1 / 30, tid0 + 1 / 30); },
     test: () => ({
       fase, z, timer, træk, hænger: hænger.length, magnet: [m.x, m.y], clips: clips[0].mesh.position.toArray(), alfa, mødt,
-      pile: pile.test(), ur: ur.test(), lampe: Boolean(stor?.gruppe.visible), sandkorn: sandkorn?.test() ?? null, punkt: (x, y) => [udsnit.x + x * udsnit.s, udsnit.y + y * udsnit.s * Math.cos(udsnit.h)],
+      pile: pile.test(), ur: ur.test(), sandkorn: sandkorn?.test() ?? null, wien: wien?.test() ?? null, punkt: (x, y) => [udsnit.x + x * udsnit.s, udsnit.y + y * udsnit.s * Math.cos(udsnit.h)],
     }),
-    fjern: () => { ur.fjern(); stor?.fjern?.(); verden.styring.enabled = true; verden.styring.autoRotate = false; },
+    fjern: () => { ur.fjern(); verden.styring.enabled = true; verden.styring.autoRotate = false; },
   };
 }
 

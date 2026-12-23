@@ -48,6 +48,17 @@ if (hvad === 'flyv') {
   for (const s of [0.6, 0.5, 0.7, 1.9]) { await spol(s); await billede(); }
   await spol(3); await billede();
   await spol(6.5); await billede();
+} else if (hvad === 'wien') { // trin 3: dag, sporvognen, natten to gange, diamanterne og det sidste billede
+  await p.evaluate(() => { for (let i = 0; i < 4; i++) atomlabTest.gaader.næste(); });
+  await spol(2); await billede();
+  await spol(6.5); await billede();
+  await p.evaluate(() => document.querySelector('[data-id="nat"]').click());
+  await spol(6); await billede();
+  await spol(3.2); await billede();
+  await p.evaluate(() => document.querySelector('[data-id="diamant"]').click());
+  await spol(3); await billede();
+  await p.evaluate(() => { atomlabTest.gaader.næste(); atomlabTest.gaader.næste(); });
+  await spol(4); await billede();
 } else {
   await tilFase('bord'); await p.evaluate(() => atomlabTest.gaader.næste()); await spol(5);
   await p.evaluate(() => { [...document.querySelectorAll('[data-id="vaek"]')][0]?.click(); });
