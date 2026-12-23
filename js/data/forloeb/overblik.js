@@ -32,15 +32,8 @@ export const OVERBLIK = {
     {
       id: 'rundt',
       spørg: 'Planeterne går hele tiden rundt om Solen. Hvem kommer hurtigst rundt?',
-      gæt: {
-        valg: [
-          { tekst: 'De inderste', efter: 'Prøv det!', svar: 'Ja. Jo tættere på Solen, jo hurtigere.' },
-          { tekst: 'De yderste', efter: 'Prøv det!', svar: 'Det er lige omvendt: Neptun, den yderste, er langsomst.' },
-          { tekst: 'Alle lige hurtigt', efter: 'Prøv det!', svar: 'Nej. De inderste er meget hurtigere.' },
-        ],
-      },
       // (skyderen viser kun datoen, så "skyderen nederst" er dens navn i teksten)
-      gør: 'Træk skyderen nederst ét år frem.',
+      gør: 'Træk skyderen nederst ét år frem, og se, hvem der når flest omgange.',
       så: 'Jorden kom én gang rundt: Det er et år. Merkur nåede over fire omgange, og Neptun flyttede sig næsten ikke.',
       // B20: Merkur 47,4 km/s, Neptun 5,43 km/s i middel (NSSDC, docs/fakta-solsystemet/del8-merkur-og-pluto.md)
       mereSpørg: 'Hvorfor er de inderste hurtigst?',

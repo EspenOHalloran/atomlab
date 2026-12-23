@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import { verden, ROLIG, centrerVindue } from '../scene3d.js';
 import { hent } from '../solsystem/hent.js';
 import { lavTitan } from '../solsystem/atmosfaere.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, forløbFase, tegnForløb } from '../forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, tegnForløb } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { lavHuygens, lavNedtur } from './nedtur.js';
 import { lavJordbillede } from './jordbillede.js';
@@ -477,9 +477,7 @@ export default {
           if (t >= TONING_S * 0.5 || ROLIG) tilNed(0);
         }
         // I faldskærm: tiden spoles (▶ 30 gange, ⏩ 150 gange hurtigere, "Vis mig" endnu hurtigere)
-        // Trin 2: Turen ned venter, til man har gættet, for ellers kunne kameraet vise svaret imens (B13)
-        const venter = trinNu === 'disen' && kørerForløb() && forløbFase() === 'gæt';
-        const spol = fase === 'ned' && !venter ? dt * (hurtig ? SPOL.hurtig : SPOL.spil) * turbo : 0;
+        const spol = fase === 'ned' ? dt * (hurtig ? SPOL.hurtig : SPOL.spil) * turbo : 0;
         nedtur.opdater(dt, spol);
         if (turbo > 1 && nedtur.h <= 0.95 && trinNu !== 'landet') turbo = 1;
         if (nedtur.landet && turbo > 1) turbo = 1;

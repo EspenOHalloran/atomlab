@@ -199,6 +199,12 @@
   - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
+- **43. Færre gæt i turene i Rummet (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-6.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, turen "Stå på månerne" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Hvordan kan det ske?" i Kosmos under Tid.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Opdager han selv fontænerne, når han lander på Enceladus (trin 3)? Forstår han puslespillet i trin 2 uden gættet først? Når han at se myonerne gå i stykker, før han trykker "Med Einstein"?
+  - *Spørg bagefter:* Hvad er søerne på Titan lavet af? Hvorfor synker isen dér?
+  - *Godt nok:* Han siger metan (ikke vand), og at isen er tungere end søen. Går han i stå, eller trykker han bare "Næste ›" hele vejen, så sig det til os.
 - **41. Færre gæt i turene i Liv (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-4.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#liv, turen "Hvad står der i opskriften?" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Fejlen, der hjalp".
   - *Gør:* Lad ham tage turen selv, og sig ingenting.
