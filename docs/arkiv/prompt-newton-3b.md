@@ -1,8 +1,8 @@
 # Prompt: Newton N3b, turens trin 4 "To ure"
 
-*Skrevet 22. december 2026 efter N3 trin 3 (spor Videnskabsfolkene). N3 blev delt i to, fordi samtalen nåede grænsen på 250.000 tokens. Mellemstor opgave. Den gamle prompt til hele N3: [arkiv/prompt-newton-3.md](arkiv/prompt-newton-3.md).*
+*Skrevet 22. december 2026 efter N3 trin 3 (spor Videnskabsfolkene). N3 blev delt i to, fordi samtalen nåede grænsen på 250.000 tokens. Mellemstor opgave. Den gamle prompt til hele N3: [arkiv/prompt-newton-3.md](prompt-newton-3.md).*
 
-**Model og effort:** Opus, effort høj (xhigh, hvis prøven siger, at trinet er svært at forstå). **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
+**Model og effort:** Opus, effort høj (xhigh, hvis prøven siger, at trinet er svært at forstå). **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
