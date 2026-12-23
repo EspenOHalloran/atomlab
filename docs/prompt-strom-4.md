@@ -1,5 +1,7 @@
 # Prompt: Strøm og magneter PR 4, links begge veje, alle størrelser og ydelsen
 
+**Kørt 23. december 2026** (uden punkt 5, for prøven var ikke taget).
+
 *Skrevet 23. december 2026 af sessionen PR 3b. Kræver et go fra jer eller orkestratoren. Tag helst prøven (nr. 48, 50, 51 og 53 i [Ikke afprøvet](ikke-afproevet.md)) først, så dens rettelser kan komme med her.*
 
 > Spor Strøm og magneter, PR 4 "Links og eftersyn". Navngiv chatten "Strøm og magneter · PR 4: Links og eftersyn". Ny gren fra `main`. Opus, høj.

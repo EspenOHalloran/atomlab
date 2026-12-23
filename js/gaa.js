@@ -80,6 +80,15 @@ export function tagVentKvante() {
   return id;
 }
 
+// Det bord, Strøm og magneter skal åbne, når den starter (fra en knap data-gaa="strom:elmagnet", fx fra jern i Det periodiske
+// system): 'bord' (Nålen), 'felt' (Nålen med strøm og de små nåle), 'elmagnet', 'spole' eller 'moelle'
+let ventStrøm = null;
+export function tagVentStrøm() {
+  const id = ventStrøm;
+  ventStrøm = null;
+  return id;
+}
+
 // Har et link valgt et fænomen på skærmen (åbnFænomen med id)? Glemmes, når det er hentet.
 export function tagVentFænomen(skærm) {
   const ja = ventFænomen === skærm;
@@ -175,10 +184,20 @@ document.addEventListener('click', (h) => {
     location.hash = '#lys';
     return;
   }
-  // Strøm og magneter i Elektricitet (data-gaa="strom", fx fra Ordbogen)
+  // Strøm og magneter i Elektricitet (data-gaa="strom", eller et bestemt bord: "strom:elmagnet")
   if (skærm === 'strom') {
     lyd.klik();
-    location.hash = '#strom';
+    if (location.hash === '#strom' && hentetSkærm('strom')) hentetSkærm('strom').vis(id);
+    else {
+      ventStrøm = id ?? null;
+      location.hash = '#strom';
+    }
+    return;
+  }
+  // Batteriet i Elektricitet (data-gaa="batteri", fra Strøm og magneter)
+  if (skærm === 'batteri') {
+    lyd.klik();
+    location.hash = '#batteri';
     return;
   }
   if (!NØGLER[skærm]) return;

@@ -3,7 +3,7 @@
 // Kun de ca. 40 grundstoffer, en 13-årig oftest møder. Kilder og forbehold: docs/fakta-grundstofkort.md.
 // "I universet" bygger på Jennifer Johnsons periodiske system over grundstoffernes oprindelse (2017-2019).
 // Ti, Co, Cu, Zn og Pb følger Kobayashi m.fl. 2020 (arXiv 2008.04660) og Prantzos m.fl. 2020 (arXiv 1911.02545), se docs/fable/E13-faktatjek.md.
-// se: 'fusion', 'reaktor', 'batteri', 'lys' eller 'kosmos:<id>' (et fænomen i Kosmos)
+// se: 'fusion', 'reaktor', 'batteri', 'lys', 'strom' (også 'strom:<bord>') eller 'kosmos:<id>' (et fænomen i Kosmos)
 
 export const LAG = {
   H: {
@@ -212,7 +212,7 @@ export const LAG = {
     univers: 'Ca. 60 % fra hvide dværge, der eksploderer, og ca. 40 % fra kæmpestjerner, der eksploderer.',
     mere: ['Mars er rød, fordi støvet indeholder jernoxid, altså rust.', 'Jordens kerne er mest jern med lidt nikkel.', 'Nogle meteoritter er næsten rent jern og nikkel.', 'En kompasnål er af magnetisk jern eller stål.'],
     vidste: 'Når kernen i en kæmpestjerne er blevet til jern, kan fusion ikke give mere energi. Så falder kernen sammen, og stjernen eksploderer.',
-    se: ['fusion', 'kosmos:supernova', 'kosmos:hviddvaerg'],
+    se: ['strom:elmagnet', 'fusion', 'kosmos:supernova', 'kosmos:hviddvaerg'],
   },
   Co: {
     hverdag: 'Batterier i mange telefoner og elbiler, blåt glas og stærke magneter.',
@@ -220,15 +220,15 @@ export const LAG = {
     univers: 'Mest fra kæmpestjerner, der eksploderer. En del fra hvide dværge, der eksploderer.',
     mere: ['Mange telefonbatterier har lithium-cobaltoxid i den positive pol.', 'Koboltblå har været brugt i glas og porcelæn i hundreder af år.', 'Det radioaktive cobalt-60 bruges til at dræbe bakterier på hospitalsudstyr.'],
     vidste: 'Når en hvid dværg er eksploderet, lyser den videre i flere måneder. Lyset kommer fra radioaktivt cobalt-56, der bliver til jern.',
-    se: ['batteri', 'kosmos:hviddvaerg'],
+    se: ['strom:elmagnet', 'batteri', 'kosmos:hviddvaerg'],
   },
   Ni: {
     hverdag: 'Mønter, rustfrit stål og batterier. Nogle får udslæt af nikkel i smykker.',
     krop: 'Man ved ikke, om mennesker har brug for nikkel. Planter og bakterier bruger det.',
     univers: 'Mest fra hvide dværge, der eksploderer. Resten fra kæmpestjerner, der eksploderer.',
-    mere: ['De sølvfarvede danske 1-, 2- og 5-kroner er lavet af kobber og nikkel.', 'Nikkel er den mest almindelige kontaktallergi, ofte fra øreringe og bæltespænder.', 'Mange elbilbatterier har nikkel i den positive pol.', 'Jernmeteoritter er jern med noget nikkel i.'],
+    mere: ['De sølvfarvede danske 1-, 2- og 5-kroner er lavet af kobber og nikkel.', 'Nikkel er den mest almindelige kontaktallergi, ofte fra øreringe og bæltespænder.', 'Mange elbilbatterier har nikkel i den positive pol.', 'En magnet kan trække i nikkel, ligesom i jern og cobalt. Det gælder kun få grundstoffer.'],
     vidste: 'Den amerikanske mønt, der hedder "a nickel" (5 cent), er kun 25 % nikkel. Resten er kobber.',
-    se: ['batteri', 'kosmos:hviddvaerg'],
+    se: ['strom:elmagnet', 'batteri', 'kosmos:hviddvaerg'],
   },
   Cu: {
     hverdag: 'Ledninger og kabler, opladere, vandrør og mønter.',
@@ -236,7 +236,7 @@ export const LAG = {
     univers: 'Mest fra kæmpestjerner, mens de lever og når de eksploderer. Forskerne er ikke helt enige.',
     mere: ['Kobber leder strøm næsten lige så godt som sølv, men er meget billigere.', 'De grønne tårne og tage i København er kobber, der er blevet grønt (irret).', 'Frihedsgudinden er beklædt med kobber, der kun er ca. 2,4 mm tykt.', 'Bronze er kobber og tin. Det har givet navn til bronzealderen.'],
     vidste: 'Blæksprutter har blåt blod. Ilten bæres af et stof med kobber (hæmocyanin). Vi bruger jern, og vores blod er rødt.',
-    se: ['lys', 'kosmos:supernova'],
+    se: ['strom', 'lys', 'kosmos:supernova'],
   },
   Zn: {
     hverdag: 'Forzinkede hegn og lygtepæle, messing, batterier og solcreme.',
@@ -269,6 +269,14 @@ export const LAG = {
     mere: ['I Danmark skal der være iod i husholdningssalt og i salt til brød.', 'Får man for lidt iod, kan skjoldbruskkirtlen vokse. Det kaldes struma.', 'Iodtabletter ved et atomuheld holder radioaktivt iod ude af kirtlen.', 'Varmer man iod-krystaller lidt, kommer der lilla damp.'],
     vidste: 'Kommer man iod på stivelse, fx kartoffel, bliver det blåsort. Sådan kan man se, om der er stivelse i maden.',
     se: ['reaktor', 'kosmos:kilonova'],
+  },
+  Nd: {
+    hverdag: 'Stærke magneter i høretelefoner, elbiler og nogle vindmøller.',
+    krop: 'Så vidt man ved, bruger kroppen det ikke.',
+    univers: 'Både fra døende stjerner og nok fra neutronstjerner, der støder sammen.',
+    mere: ['Magneterne er neodym blandet med jern og bor.', 'Neodym kan farve glas lilla.', 'Nogle grønne laserpegepinde har en krystal med neodym i.'],
+    vidste: 'Navnet betyder "den nye tvilling". I 1885 viste Carl Auer von Welsbach, at et stof, man troede var ét grundstof, i virkeligheden var to.',
+    se: ['strom:spole', 'kosmos:kilonova'],
   },
   W: {
     hverdag: 'Borespidser, gamle glødepærer, dartpile og tunge små vægte.',
@@ -342,6 +350,9 @@ export const SE_NAVN = {
   reaktor: 'Reaktoren',
   batteri: 'Batteriet',
   lys: 'Lys og farver',
+  strom: 'Strøm og magneter',
+  'strom:elmagnet': 'Elektromagneten',
+  'strom:spole': 'Magneten og spolen',
   'kosmos:bigbang': 'Kosmos: Big Bang',
   'kosmos:stjernefoedsel': 'Kosmos: Ny stjerne',
   'solsystem:solensfremtid': 'Solsystemet: Solens fremtid',

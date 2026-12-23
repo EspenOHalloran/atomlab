@@ -16,7 +16,8 @@ function linkHTML(id) {
   if (!l) return '';
   const dele = [];
   if (l.hvorfor && HVORFOR[l.hvorfor]) dele.push(`<button class="hvorfor" data-hvorfor="${l.hvorfor}">${HVORFOR[l.hvorfor].spørgsmål}</button>`);
-  if (l.skærm) dele.push(`<a class="knap lille" href="#${l.skærm[0]}">${l.skærm[1]} ›</a>`);
+  if (l.skærm?.[2]) dele.push(`<button class="knap lille" data-gaa="${l.skærm[0]}:${l.skærm[2]}">${l.skærm[1]} ›</button>`); // et bestemt bord
+  else if (l.skærm) dele.push(`<a class="knap lille" href="#${l.skærm[0]}">${l.skærm[1]} ›</a>`);
   if (l.gaa) dele.push(`<button class="knap lille" data-gaa="${l.gaa[0]}">${l.gaa[1]} ›</button>`);
   return `<p class="ordbog-links">${dele.join('')}</p>`;
 }

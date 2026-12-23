@@ -21,8 +21,8 @@ export const lager = new Map(); // filnavn → { tekstur, fejlet, venter, fejlVe
 // fænomen, billedEjer()). Stå på Mars har sin egen, så landskabet kan frigives, når man letter. Kortet lægges i
 // grafikkortet gennem kortkøen (ét pr. billede, js/solsystem/kortkoe.js), før færdig kaldes. forhånd: kortet skal
 // først bruges senere (fx månerne til flybyen), så det venter, til kameraet står stille. mip: false giver ingen formindskede
-// udgaver (mipmaps). I et højdekort afrundes de to bytes hver for sig i dem, så højden er op til 128 trin forkert, hvor den
-// øverste byte skifter, og det ses som prikkede kurver i lyset (Occator, A3c). Kun til kort, der ikke ses langt fra.
+// udgaver (mipmaps). Det er sjældent nødvendigt: Højdekort (kanaler: 2) får dem regnet af højden selv (hoejdemips.js), så
+// lyset ikke får riller, og uden dem bliver fjerne bjerge kornede. Kun til kort, der aldrig ses langt fra.
 export function hent(navn, færdig, { farve = true, kanaler = 4, anisotropi = 1, rundt = true, fejl, vendt = false, ejer = billedEjer(), forhånd = false, mip = true } = {}) {
   let b = lager.get(navn);
   if (!b) {
