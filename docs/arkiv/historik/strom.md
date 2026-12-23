@@ -1,5 +1,13 @@
 # Historik: Strøm og magneter
 
+Flyttet 23. december 2026 (efter PR 3b "Elektromagneten"):
+
+**Senest lavet (PR 3a "Dynamoen", 23. december 2026, status prøve, nr. 51 i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har to borde.
+- **"Nålen"** er Ørsteds bord. **"Dynamoen"** er spolen og vindmøllen fra turen med et skift mellem dem, kontakterne "Magnetfelt" og "Vind", og farten og spændingen som to rolige tal.
+- **Turen slutter ved vindmøllen,** og den drejer videre i laboratoriet.
+- **Kortene** "Hvor hurtigt løber elektronerne?", "Hvorfor kun, mens magneten bevæger sig?" og Faradays "Hvordan ved vi det?", Lenz' lov og vekselstrøm, og ordene induktion og vekselstrøm. Faktatjekket (flere kilder er lukket i miljøet, se faktafilens afsnit 5).
+- Testen `strom` har 26 tjek.
+
 Flyttet 23. december 2026 (efter PR 3a "Dynamoen"):
 
 **Senest lavet (PR 2 "Spolen og vindmøllen", 23. december 2026, status prøve, nr. 50 i [Ikke afprøvet](../../ikke-afproevet.md)):** Turen hedder nu "Nålen og spolen" og har fem trin med hele kernesætningen.

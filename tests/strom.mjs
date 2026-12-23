@@ -1,11 +1,11 @@
 // Strøm og magneter (#strom, docs/plan-strom.md): fysikken (nålens vinkel ved strøm, afstand og retning), teksterne, turen "Nålen og
 // spolen" (fem trin) med musen og med en finger, "Næste ›" før handlingen i trin 3-5, laboratoriet ("Nålen" med træk i ledningen, og
-// "Dynamoen" med spolen, vindmøllen, tallene, vinden og bordskift midt i et træk),
+// "Elektromagneten" med clipsene, de tre udfordringer, "Dynamoen" med spolen, vindmøllen, tallene, vinden og bordskift midt i et træk),
 // navnene i scenen på telefonen, og at et skærmskift midt i et træk rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { NÅLEN } from '../js/data/forloeb/strom.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { STRØM, STRØM_MAX, PANEL, KORT, MERE, ÆRLIGT, trådFelt, udslag, panelFor, svingNål, iRo, feltVedNål, ringRetning, spænding, flytMagnet, MØLLE, mølleFart, drejMagnet, DYNAMO, lampeVolt, spolePanel, møllePanel } from '../js/data/strom.js';
+import { STRØM, STRØM_MAX, PANEL, KORT, MERE, ÆRLIGT, trådFelt, udslag, panelFor, svingNål, iRo, feltVedNål, ringRetning, spænding, flytMagnet, MØLLE, mølleFart, drejMagnet, DYNAMO, ELMAGNET, UDFORDRINGER, RINGTAL, CLIPS, løfter, elmagnetPanel, lampeVolt, spolePanel, møllePanel } from '../js/data/strom.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -52,11 +52,22 @@ tjek('vindmøllen: rød hen mod spolen og grøn væk, hurtigere giver mere lys, 
 
 // Dynamoens tal: 0 V i ro, 2 V, når lampen begynder at lyse, og højst 3,4 V. Panelets tekst følger med
 const volt = [0, 0.7, 1.4, 5, 20, 60].map(lampeVolt);
-const borde = ['naal', 'dynamo'];
+const borde = ['naal', 'elmagnet', 'dynamo'];
 tjek('dynamoen: 0 V i ro, 2 V, når lampen tænder, og aldrig over 3,4 V, teksten passer til, og hvert bord har højst fire kort, "Hvordan ved vi det?" og sine egne lag',
   volt[0] === 0 && nær(volt[1], 1, 0.01) && nær(volt[2], 2, 0.01) && volt.every((v, i) => !i || v > volt[i - 1]) && volt.at(-1) <= 3.4 && lampeVolt(-5) === volt[3]
   && [0, 1, 10].map(spolePanel).join() === 'stille,svag,lyser' && [0, 0.4, 5, -5].map(møllePanel).join() === 'standset,langsom,kører,kører' && Object.values(DYNAMO).every((x) => sætningerI(x.tekst) <= 3)
   && borde.every((id) => { const k = KORT.filter((x) => x.bord === id); return k.length && k.length <= 4 && k.some((x) => x.spørgsmål === 'Hvordan ved vi det?') && MERE[id].length && ÆRLIGT[id].length; }) && KORT.every((k) => borde.includes(k.bord)), volt.join());
+
+// Elektromagneten: strømmen gange ringene tæller. Ti clips kan ikke løftes med 10 ringe, men med 20 (4 A) og 40 (2 A), og der er altid clips nok på bordet
+const løft = { start: løfter(STRØM, 20), ti: [løfter(STRØM_MAX, 10), løfter(4, 20), løfter(2, 40)], ens: RINGTAL.map((n) => løfter(80 / n, n)), mest: løfter(STRØM_MAX, 40), minus: løfter(-2, 40) };
+tjek('elektromagneten: antallet følger strøm gange ringe, ti clips kræver mindst 20 ringe, vendt strøm løfter lige så meget, og panelets tekst passer',
+  løft.start === 4 && løft.ti[0] < 10 && løft.ti[1] === 10 && løft.ti[2] === 10 && løft.ens.every((n) => n === 10) && løft.mest === 25 && løft.mest < CLIPS.ialt && løft.minus === 10
+  && [[0, 20], [0.2, 10], [1.7, 20], [4, 20]].map((x) => elmagnetPanel(...x)).join() === 'slukket,svag,løfter,stærk' && Object.values(ELMAGNET).every((x) => sætningerI(x.tekst) <= 3), JSON.stringify(løft));
+// Ledningen på tværs: Med 2,5 A vender nålen om, med batteriet vendt peger den mod nord. Uden at dreje ledningen kan udfordringen ikke løses
+const nord = UDFORDRINGER.find((u) => u.id === 'nord');
+const på = { om: udslag({ strøm: nord.strøm, drejet: 88 }), vendt: udslag({ strøm: -nord.strøm, drejet: 88 }), svag: udslag({ strøm: nord.mindst, drejet: 88 }), langs: udslag({ strøm: nord.mindst, cm: 5 }) };
+tjek('udfordringen med nålen: på tværs vender 2,5 A nålen om, vendt batteri eller 1 A holder den mod nord, og langs nålen kan den ikke løses, heller ikke længst væk',
+  Math.abs(på.om) > 150 && Math.abs(på.vendt) < nord.grader && Math.abs(på.svag) < nord.grader && Math.abs(på.langs) > nord.grader + 2 && panelFor(2.5, på.om, true) === 'omvendt' && panelFor(-2.5, på.vendt, true) === 'tværs' && UDFORDRINGER.every((u) => sætningerI(u.tekst) <= 3), JSON.stringify(på));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -176,7 +187,7 @@ await p.click('#strom .fl-næste');
 const slut = await fase(p, 'slut');
 const kort = await læsSlutKort(p, 'strom');
 await p.click('#strom .tur-slut .fl-vej.primær');
-const iLab = (side) => side.evaluate(() => { const l = atomlabTest.strom; return { lab: l.lab(), spole: l.spole().synlig, mølle: l.mølle().synlig, sti: document.querySelector('#strom .sti-her')?.textContent, valgt: [...document.querySelectorAll('#strom .strom-valg .valgt')].filter((x) => x.offsetWidth).map((x) => x.textContent).join(), valg: [...document.querySelectorAll('#strom .venstre-panel :is(button, input)')].filter((x) => x.offsetWidth).length }; });
+const iLab = (side) => side.evaluate(() => { const l = atomlabTest.strom; return { lab: l.lab(), spole: l.spole().synlig, mølle: l.mølle().synlig, sti: document.querySelector('#strom .sti-her')?.textContent, valgt: [...document.querySelectorAll('#strom .strom-valg .valgt')].filter((x) => x.offsetWidth).map((x) => x.textContent).join(), valg: [...document.querySelectorAll('#strom .venstre-panel :is(.strom-valg:not(.en), .side-panel > .knap, input, details)')].filter((x) => x.offsetWidth).length }; }); // (en række knapper er ét valg)
 const efterTur = await vent(p, () => { const l = atomlabTest.strom; return !l.forløb.kører() && l.lab() === 'moelle' && document.querySelector('#strom .venstre-panel').offsetWidth > 0; });
 const åbnet = { ...await iLab(p), ...await p.evaluate(() => { atomlabTest.strom.spol(3); const m = atomlabTest.strom.mølle(); return { blæser: m.blæser, fart: m.fart, vind: document.getElementById('stromVind').getAttribute('aria-checked') }; }) };
 tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med strømmen" åbner Dynamoen med vindmøllen, som vinden stadig driver',
@@ -213,7 +224,7 @@ await p.mouse.up();
 Object.assign(skiftet, await iLab(p));
 tjek('spolen i laboratoriet: trækkets højeste fart og spænding står i panelet, og et skift til Nålen midt i trækket slipper magneten og giver Ørsteds ting, stien og højst fem valg',
   greb.id === 'magnet' && greb.fart > 10 && greb.tal.replace(/\s/g, '') === `${Math.round(greb.fart)}cm/s,${lampeVolt(greb.u).toFixed(1).replace('.', ',')}V` && greb.titel === DYNAMO.lyser.titel && greb.prøvet.includes('magnet')
-  && !skiftet.id && !skiftet.holdt && skiftet.styring && skiftet.lab === 'bord' && !skiftet.spole && !skiftet.mølle && skiftet.ting === 'afbryder,batteri,naal,ledning' && skiftet.sti === 'Nålen' && skiftet.valgt === 'Nålen' && skiftet.valg <= 5, JSON.stringify({ greb, skiftet }));
+  && !skiftet.id && !skiftet.holdt && skiftet.styring && skiftet.lab === 'bord' && !skiftet.spole && !skiftet.mølle && skiftet.ting === 'afbryder,batteri,naal,ledning,stativ' && skiftet.sti === 'Nålen' && skiftet.valgt === 'Nålen' && skiftet.valg <= 5, JSON.stringify({ greb, skiftet }));
 // Rystes magneten hurtigt, slukker lampen ikke mellem trækkene (blink). "Magnetfelt" viser magnetens felt, også når den ligger stille
 const ryst = await p.evaluate(() => {
   const l = atomlabTest.strom;
@@ -359,6 +370,96 @@ tjek('et skærmskift midt i et træk slipper nålen, slår styringen til igen og
   midt.id === 'naal' && !midt.styring && !ryddet.trækker && ryddet.styring && !ryddet.trin && !ryddet.kører && !ryddet.synlig && !ryddet.opdateres && !ryddet.linjer, JSON.stringify({ midt, ryddet }));
 await p.context().close();
 
+// Elektromagneten med musen: navnene siger "tryk", til man har gjort det, clipsene springer op, følger ringe og strøm og falder af igen
+p = await åbn({ viewport: { width: 1280, height: 800 } }, false);
+await p.click('[data-strom-bord="elmagnet"]');
+await stille(p);
+const mærket = (side, id) => side.evaluate((i) => { atomlabTest.strom.spol(0.05); const m = document.querySelector(`.strom-${i}`); return m.hidden ? null : { navn: m.firstChild.textContent, gør: m.querySelector('span:not([hidden])')?.textContent ?? '' }; }, id);
+const før6 = await mærket(p, 'afbryder');
+q = await plads(p, 'afbryder');
+await p.mouse.click(q.x, q.y);
+const cl = await p.evaluate(() => {
+  const l = atomlabTest.strom, se = (s) => { l.spol(s); const { på, ...e } = l.elmagnet(); return { ...e, oppe: på.filter((c) => c.y > 1).length, tal: [...document.querySelectorAll('#stromTal dd')].map((x) => x.textContent).join().replace(/\s/g, '') }; };
+  const ud = { fire: se(3) };
+  document.querySelector('[data-strom-ringe="40"]').click();
+  l.ampere(4);
+  ud.tyve = se(4);
+  document.querySelector('[data-strom-ringe="10"]').click();
+  ud.færre = se(3);
+  l.vendBatteri();
+  ud.vender = se(0.7);
+  ud.vendt = se(3);
+  l.tænd(false);
+  ud.sidste = se(0.6);
+  ud.slukket = se(2);
+  return ud;
+});
+tjek('elektromagneten: et tryk på afbryderen løfter fire clips, 40 ringe og 4 A løfter tyve, områderne i luppen peger samme vej og vender med batteriet, og uden strøm falder alle af, den sidste lidt senere',
+  før6?.gør === 'tryk' && (await mærket(p, 'afbryder'))?.gør === '' && cl.fire.clips === 4 && cl.fire.oppe === 4 && cl.fire.tal === '1,7A,4clips' && cl.fire.kæde > 1 && cl.tyve.clips === 20 && cl.tyve.oppe === 20 && cl.tyve.rettet > 0.9
+  && cl.færre.clips === 5 && cl.vender.clips <= 1 && cl.vendt.clips === 5 && cl.vendt.rettet < -0.6 && cl.sidste.clips === 1 && cl.slukket.clips === 0 && cl.slukket.oppe === 0 && Math.abs(cl.slukket.rettet) < 0.25 && cl.slukket.tal === '0,0A,0clips', JSON.stringify(cl));
+// Et bordskift, mens clipsene er i luften, og et skærmskift, mens de hænger: Bagefter ligger de på bordet
+const skift = await p.evaluate(async () => {
+  const l = atomlabTest.strom, ud = {};
+  l.tænd(true); l.ampere(5); l.sætRinge(40); l.spol(0.5);
+  ud.iLuften = l.elmagnet().på.filter((c) => c.slags === 'op').length;
+  l.vælg('bord'); l.spol(1);
+  ud.væk = { synlig: l.elmagnet().synlig, tændt: l.elmagnet().tændt, bord: l.tilstand().tændt };
+  l.vælg('elmagnet'); l.spol(1);
+  ud.igen = { ...l.elmagnet(), på: l.elmagnet().på.filter((c) => c.slags !== 'bord').length };
+  l.tænd(true); l.spol(2);
+  l.startUdf('clips'); l.tænd(true); l.spol(2);
+  location.hash = '';
+  await new Promise((f) => setTimeout(f, 700));
+  ud.menu = { udf: l.udf().id, synlig: l.elmagnet().synlig, opdateres: l.opdateres() };
+  location.hash = '#strom';
+  await new Promise((f) => setTimeout(f, 700));
+  l.spol(0.5);
+  ud.tilbage = { lab: l.lab(), synlig: l.elmagnet().synlig, udf: document.getElementById('stromUdf').hidden };
+  return ud;
+});
+tjek('elektromagneten: et bordskift med clips i luften og et skærmskift midt i en udfordring rydder op, og bagefter er der slukket og stillet op forfra',
+  skift.iLuften > 0 && !skift.væk.synlig && !skift.væk.tændt && !skift.væk.bord && skift.igen.synlig && !skift.igen.på && skift.igen.ringe === 20 && skift.igen.ampere === 1.7 && !skift.igen.tændt
+  && skift.menu.udf === null && !skift.menu.synlig && !skift.menu.opdateres && skift.tilbage.lab === 'bord' && !skift.tilbage.synlig && skift.tilbage.udf, JSON.stringify(skift));
+
+// De tre udfordringer efter hinanden: opgaven står i scenen, og kortet med "✓" fører videre til den næste
+await p.evaluate(() => { document.querySelector('.strom-udf-fold').open = true; });
+await p.click('[data-strom-udf="clips"]');
+await stille(p);
+q = await plads(p, 'afbryder');
+await p.mouse.click(q.x, q.y);
+const u1 = await p.evaluate(() => { const l = atomlabTest.strom, a = (l.spol(3), l.udf()); l.ampere(5); l.sætRinge(10); l.spol(3); const ti = l.udf(); l.sætRinge(20); l.spol(5); return { a, ti, b: l.udf() }; });
+await p.click('.færdig-kort .primær');
+await stille(p);
+const u2a = await p.evaluate(() => { const l = atomlabTest.strom; l.spol(5); return { ...l.udf(), lab: l.lab(), t: l.tilstand(), gør: [...document.querySelectorAll('.strom-mærke:not([hidden]) span:not([hidden])')].map((x) => x.parentNode.firstChild.textContent).join() }; });
+q = await plads(p, 'stativ');
+await p.mouse.click(q.x, q.y);
+await p.evaluate(() => atomlabTest.strom.spol(6));
+await stille(p);
+const u2b = await p.evaluate(() => ({ ...atomlabTest.strom.udf(), t: atomlabTest.strom.tilstand(), titel: document.getElementById('stromTitel').textContent }));
+await p.mouse.click(...(await p.evaluate(() => { const r = document.querySelector('.strom-batteri').getBoundingClientRect(); return [r.left + r.width / 2, r.bottom - 2]; }))); // (et tryk på selve navnet)
+const u2c = await p.evaluate(() => { const l = atomlabTest.strom; l.spol(12); return { ...l.udf(), t: l.tilstand(), titel: document.getElementById('stromTitel').textContent }; });
+tjek('udfordring 1 og 2: ti clips kræver flere ringe, og nålen peger først mod nord, når ledningen er drejet på tværs med et tryk på stativet og batteriet er vendt',
+  u1.a.id === 'clips' && u1.a.status === '4 af 10 clips' && u1.ti.status === '6 af 10 clips' && !u1.ti.løst && u1.b.løst && u1.b.kort?.titel.startsWith('Ti clips') && u2a.id === 'nord' && u2a.lab === 'bord' && u2a.t.tændt && u2a.t.grader > 50 && !u2a.løst
+  && ['Batteri', 'Ledning af kobber', 'Stativ'].every((x) => u2a.gør.includes(x)) && nær(u2b.t.drejet, 88, 0.1) && Math.abs(u2b.t.grader) > 150 && !u2b.løst && u2b.titel === PANEL.omvendt.titel && u2c.løst && Math.abs(u2c.t.grader) < 8 && u2c.titel === PANEL.tværs.titel && Boolean(u2c.kort), JSON.stringify({ u1, u2a, u2b, u2c }));
+await p.click('.færdig-kort .primær');
+const u3 = await p.evaluate(() => {
+  const l = atomlabTest.strom, ud = { start: { ...l.udf(), lab: l.lab() } };
+  for (let i = 0; i < 24; i++) { l.hold(i % 2 ? 1 : 5); l.spol(0.2); }
+  ud.rystet = l.udf();
+  l.spol(2);
+  ud.slukket = l.udf().tid;
+  document.querySelector('[data-strom-maskine="moelle"]').click();
+  l.blæs(true);
+  l.spol(16);
+  ud.slut = { ...l.udf(), lab: l.lab(), antal: document.getElementById('stromUdfAntal').textContent };
+  return ud;
+});
+await p.click('.færdig-kort .primær');
+const efter3 = await p.evaluate(() => { atomlabTest.strom.vælg('bord'); return { ...atomlabTest.strom.udf(), skjult: document.getElementById('stromUdf').hidden, drejet: atomlabTest.strom.tilstand().drejet }; });
+tjek('udfordring 3: en rystet magnet tæller med, tiden begynder forfra, når lampen går ud, vindmøllen må bruges, og efter den tredje er der kun "Leg videre"',
+  u3.start.id === 'lys' && u3.start.lab === 'spole' && u3.rystet.tid > 3 && !u3.rystet.løst && u3.slukket === 0 && u3.slut.løst && u3.slut.lab === 'moelle' && u3.slut.antal === '3 af 3 ✓' && u3.slut.kort.veje?.length !== 2 && efter3.id === null && efter3.skjult && efter3.drejet === 0, JSON.stringify({ u3, efter3 }));
+await p.context().close();
+
 // Telefonen begge veje: navnene står inden for scenen og ikke oven i hinanden, og linjen i trin 1 ruller ikke
 await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(async ([navn, width, height]) => {
   const t = await åbn({ viewport: { width, height }, hasTouch: true, isMobile: true });
@@ -414,8 +515,20 @@ await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(asyn
     await stille(t);
     lab.push(await t.evaluate((h) => { atomlabTest.strom.spol(0.1); return window.tjekNavne(h); }, `${cm} cm${felt ? ' med felt' : ''}`));
   }
+  // Elektromagneten, ledningen på tværs og opgaven under en udfordring: navnene står også uden for opgaven, og overskriften er hel
+  for (const [hvor, gør] of [['elektromagneten', (l) => l.vælg('elmagnet')], ['udfordringen clips', (l) => l.startUdf('clips')], ['udfordringen nord', (l) => l.startUdf('nord')], ['på tværs', (l) => l.drejLedning()]]) {
+    await t.evaluate((f) => { (0, eval)(f)(atomlabTest.strom); atomlabTest.strom.spol(2); }, gør.toString());
+    await stille(t);
+    lab.push(await t.evaluate((h) => {
+      atomlabTest.strom.spol(0.1);
+      const o = document.getElementById('stromUdf').getBoundingClientRect(), sti = document.querySelector('#strom .topbjælke h2');
+      if (o.height && [...document.querySelectorAll('.strom-mærke:not([hidden])')].some((x) => x.getBoundingClientRect().top < o.bottom)) window.navneFejl.push(`${h}: et navn under opgaven`);
+      if (sti.scrollWidth > sti.clientWidth + 1) window.navneFejl.push(`${h}: overskriften er skåret af`);
+      return window.tjekNavne(h);
+    }, hvor));
+  }
   const galt = await t.evaluate(() => window.navneFejl);
-  tjek(`telefonen ${navn}: navnene står inden for scenen og ikke oven i hinanden, og linjen og overskriften er hele`, tur === 4 && nye.join() === '3,4' && lab.join() === '4,3,4,4,4' && !galt.length, JSON.stringify({ tur, nye, lab, galt }));
+  tjek(`telefonen ${navn}: navnene står inden for scenen og ikke oven i hinanden, og linjen og overskriften er hele`, tur === 4 && nye.join() === '3,4' && lab.join() === '4,3,5,5,5,5,5,5,5' && !galt.length, JSON.stringify({ tur, nye, lab, galt }));
   await t.context().close();
 }));
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
