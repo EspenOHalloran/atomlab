@@ -13,12 +13,12 @@ export const LINKS = {
   spektrum: { skærm: ['lys', 'Lys og farver'] },
   spektrallinje: { skærm: ['lys', 'Lys og farver'] },
   stroem: { skærm: ['strom', 'Strøm og magneter'] },
-  spole: { skærm: ['strom', 'Strøm og magneter'] },
-  generator: { skærm: ['strom', 'Strøm og magneter'] },
-  elektromagnet: { skærm: ['strom', 'Strøm og magneter'] },
-  induktion: { skærm: ['strom', 'Strøm og magneter'] },
-  vekselstroem: { skærm: ['strom', 'Strøm og magneter'] },
-  magnetfelt: { hvorfor: 'magnetfelt', skærm: ['strom', 'Strøm og magneter'] },
+  spole: { skærm: ['strom', 'Strøm og magneter: Spolen', 'spole'] },
+  generator: { skærm: ['strom', 'Strøm og magneter: Vindmøllen', 'moelle'] },
+  elektromagnet: { skærm: ['strom', 'Strøm og magneter: Elektromagneten', 'elmagnet'] },
+  induktion: { skærm: ['strom', 'Strøm og magneter: Spolen', 'spole'] },
+  vekselstroem: { skærm: ['strom', 'Strøm og magneter: Vindmøllen', 'moelle'] },
+  magnetfelt: { hvorfor: 'magnetfelt', skærm: ['strom', 'Strøm og magneter: Se et magnetfelt', 'felt'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
@@ -84,7 +84,7 @@ export const LINKS = {
   jetstroem: { gaa: ['solsystem:jupiter', 'Solsystemet: Jupiter'] },
   antikyklon: { gaa: ['solsystem:jupiter:plet', 'Solsystemet: Den Store Røde Plet'] },
   resonans: { gaa: ['solsystem:jupiter:maaner', 'Solsystemet: Jupiters måner'] },
-  nordlys: { gaa: ['solsystem:solstorm', 'Solsystemet: Solstorm'] },
+  nordlys: { hvorfor: 'magnetfelt', gaa: ['solsystem:solstorm', 'Solsystemet: Solstorm'] },
 };
 
 const sorter = new Intl.Collator('da', { sensitivity: 'base' });

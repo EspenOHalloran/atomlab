@@ -84,7 +84,7 @@
 ## 8. Hvad er et magnetfelt? ✅ (efter rettelser)
 **Hvor:** Solstorm, Pulsar og Kvasar.
 
-**Svar:** Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede solvinden udenom.
+**Svar:** Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede det meste af solvinden udenom, mens nogle af partiklerne bliver ført ned mod polerne og laver nordlys.
 
 **Og hvorfor det? → Hvorfor er Jorden en magnet?** Ca. 2.900 km nede er Jordens ydre kerne flydende jern og nikkel. Det glohede metal strømmer rundt ligesom suppe i en gryde, fordi varmen indefra og lette stoffer fra den faste indre kerne driver det. Jordens rotation vrider strømmene. Metal, der strømmer i et magnetfelt, laver elektriske strømme, og strømmene holder magnetfeltet i gang. Det kaldes en dynamo. Nogle gange vender feltet, så nord og syd bytter plads. Det skete sidst for ca. 770.000-780.000 år siden.
 
@@ -178,3 +178,11 @@ Forenkling: I Solens yderste ca. 30 % bæres energien op af strømmende gas (kon
 **Svar:** Kemien går langsommere i kulde (Arrhenius), elektrolytten bliver mere sej, ionerne bevæger sig langsommere, og den indre modstand vokser. Spændingen falder under belastning, og enheden slukker ved sin afbrydespænding, selvom der er energi tilbage. Det meste kommer tilbage, når batteriet bliver varmt. Opladning i frost kan give lithium-plating (lithium som metal på grafitten).
 
 **Faktatjek (17. november 2026):** Lithium-plating bliver værre ved lav temperatur og hurtig opladning, og selvafladningen stiger med temperaturen (så et koldt batteri på hylden taber *langsommere*): en.wikipedia.org/wiki/Lithium-ion_battery (afsnittene om nedbrydning og selvafladning, med henvisning til Vermeer m.fl. 2022, IEEE Trans. Transp. Electrif. 8(2)). Større indre modstand i kulde, fordi elektrolytten leder ioner dårligere, er almindeligt lærebogsstof. Ingen tal i teksten, med vilje.
+
+## Hvordan bliver varmen til strøm? (`reaktorStrøm`, 23. december 2026)
+**Hvor:** Reaktoren, "Kædereaktion". Lavet i Strøm og magneter PR 4.
+
+**Faktatjek (søgeresultater, siderne er ikke åbnet):**
+- Damp gennem en turbine, der drejer en generator, og ca. en tredjedel af varmen bliver til strøm: samme tal som i boksen "En rigtig reaktor" og [fakta-strom-og-lys.md](fakta-strom-og-lys.md) afsnit 5.
+- I en trykvandsreaktor er vandet ca. 325 °C ved ca. 150 gange luftens tryk, og det varmer andet vand op i en dampgenerator: World Nuclear Association og US NRC. De fleste af verdens reaktorer er af den slags (Wikipedia "Pressurized water reactor", WNA: 316). Teksten siger "over 300 grader" og "ca. 150 gange".
+- I en kogendevandsreaktor koger vandet i selve reaktoren: fra lærebøger, ikke slået op.

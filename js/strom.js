@@ -13,7 +13,7 @@ import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejni
 import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
-import { tagVentForløb } from './gaa.js';
+import { tagVentForløb, tagVentStrøm } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { NÅLEN } from './data/forloeb/strom.js';
 import { PANEL, ELMAGNET, DYNAMO, KORT, MERE, ÆRLIGT, UDFORDRINGER, STRØM, AFSTANDE, MØLLE, udslag, panelFor, elmagnetPanel, spolePanel, møllePanel, lampeVolt, omgange } from './data/strom.js';
@@ -129,7 +129,21 @@ export function start() {
   tegnValg();
   forfra();
   kamera();
-  if (tagVentForløb([NÅLEN.id]) || starterSelv(NÅLEN)) startTur();
+  const sted = tagVentStrøm();
+  if (tagVentForløb([NÅLEN.id]) || (!sted && starterSelv(NÅLEN))) startTur();
+  else if (sted) vis(sted);
+}
+
+// Et bord fra et link (data-gaa="strom:elmagnet", js/gaa.js). 'felt' er Nålen med strøm i ledningen og de små nåle
+const LINKBORDE = { bord: 'bord', felt: 'bord', elmagnet: 'elmagnet', spole: 'spole', moelle: 'moelle' };
+export function vis(id) {
+  if (!aktiv || !LINKBORDE[id]) return;
+  if (kørerForløb()) stopForløb();
+  if (lab === LINKBORDE[id]) forfra();
+  else vælg(LINKBORDE[id]);
+  if (id !== 'felt') return;
+  tænd(true);
+  visFelt(true);
 }
 
 export function stop() {
@@ -714,7 +728,7 @@ function panel(dt = 0) {
   visPanel(PANEL[panelFor(strøm, g, tværs)], [['Strømmen', fastTal(Math.abs(strøm), 1), 'A'], ['Nålen drejer', String(Math.abs(g)), 'grader']]);
 }
 
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar });
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.link });
 
 // ---------- Turen ----------
 function startTur() {
