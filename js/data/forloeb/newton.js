@@ -23,7 +23,8 @@ const GÆT_URE = {
   valg: [
     // 4,9 m / 3.600 = 1,36 mm
     { tekst: 'Et par millimeter', svar: 'Så lidt falder den på ét sekund, kun 1,4 millimeter. På et helt minut bliver det til meget mere.' },
-    { tekst: 'Lige så langt, 4,9 meter', svar: 'Newton fik det samme, og det var ikke et tilfælde.' },
+    // (tallet står i spørgsmålet, og et kort svar giver scenen en række mere på en lille telefon)
+    { tekst: 'Lige så langt', svar: 'Newton fik det samme, og det var ikke et tilfælde.' },
     // 1,023 km/s · 60 s = 61 km
     { tekst: 'Flere kilometer', svar: 'Månen farer 61 km frem på et minut, men den falder kun 4,9 meter.' },
   ],
