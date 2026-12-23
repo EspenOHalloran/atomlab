@@ -60,3 +60,9 @@
   - **Afskriften og oversættelsen:** kontrollen og faktatjekket står i [newton-tekster.md](../fakta-videnskabsfolk/newton-tekster.md).
   - **CSS:** links i `.bs-forklaring` har bogens blæk som i `.bo-lag`.
   - **Test:** `tests/opdagelser.mjs`: siderne, stederne og Keplers regel i tabellen i Node, og fra gåden til bogen, linket til Galilei og den engelske tekst i browseren.
+- **N5b (23. december 2026): "Om Newton"** (drejebogen afsnit 8 og 9, afvigelserne i afsnit 15). `OPSLAG` er nu hel: `forside`, `fortaelling`, `gaaden`, `bogen` og `om`.
+  - **`js/data/opdagelser/newton.js`:** `OM` som i de andre bøger og `BOGEN.sidst` ("Men hvad betød det?"). Ændres det, turen eller gåden snyder med, skal `OM.ærligt` også rettes.
+  - **`js/bog.js` (gælder alle bøger):** Et spørgsmål i `OM.hvorfor` kan have `gaa` ('opdagelser:bog:opslag') og `knap`. Så får kortet et link nederst (`link` i `visHvorfor`), der åbner den anden bog med `visBog`.
+  - **Overblikket fra et link:** `faenomenskaerm.js` giver fænomenet `fraLink` (sandt, når et link på en anden skærm har valgt det), og så starter "Rundt om Solen" ikke af sig selv (`js/solsystem/overblik-forloeb.js`). Næste gang, man åbner Solsystemet, starter den stadig.
+  - **Links tilbage:** "Læs Newtons bog ›" ved Keplers 3. lov (`js/data/sider/overblik.js`) og ved "Men hvorfor krummer stof rumtiden?" (`js/kosmos/rumtid.js`).
+  - **Test:** `tests/opdagelser.mjs`: vejene og "Ærligt talt" i Node, og i browseren den sidste side, linket til Einsteins 1915, overblikket med `?forloebstart` uden turen og de to links tilbage. Faktatjekket står i [newton-tekster.md](../fakta-videnskabsfolk/newton-tekster.md) afsnit 4.

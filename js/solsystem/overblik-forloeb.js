@@ -391,7 +391,9 @@ export function lavOverblikForløb(api) {
   }
   // Første gang man åbner Solsystemet, fra "Din fremgang", linket ?forloeb=overblik#solsystem eller hjælpen.
   // Startes, når overblikket er bygget færdigt (skallen viser siden og Styr-boksen lige efter lav()).
-  if (tagVentForløb([OVERBLIK.id]) || starterSelv(OVERBLIK)) requestAnimationFrame(start);
+  // Kommer man fra et link på en anden skærm (fx "Se planeterne falde rundt om Solen" i Newtons bog), starter den ikke selv:
+  // Man kom for at gøre det, linket sagde. Næste gang, man åbner Solsystemet, starter den stadig
+  if (tagVentForløb([OVERBLIK.id]) || (!api.fraLink && starterSelv(OVERBLIK))) requestAnimationFrame(start);
 
   return {
     kører,
