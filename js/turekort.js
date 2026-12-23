@@ -26,7 +26,7 @@ const billeder = new Map(); // turens id → <img> i portalen
 
 const find = (s) => el.querySelector(s);
 
-export function lavTureKort(v) {
+export function lavTureKort(v, skitse) {
   el = document.createElement('div');
   el.className = 'verden ture-kort';
   el.dataset.verden = v.id;
@@ -38,6 +38,17 @@ export function lavTureKort(v) {
       <div class="tk-lys" aria-hidden="true"></div><strong class="verden-navn">${v.navn}</strong>
       <div class="tk-tekst" aria-live="polite"><span class="tk-lille"></span><strong class="tk-navn"></strong><small class="tk-om"></small></div></div>
     <div class="tk-knapper"><button class="tk-start"><span aria-hidden="true">▶\uFE0E</span>Start</button><button class="tk-bland" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button></div>`;
+  if (skitse) {
+    // Skitserne: samme opbygning som de andre kort (ikon eller vindue, navn, linje og knapper), med portalen i lille
+    el.className = `verden ture-sk ${skitse === 'b' ? '' : 'ture-sk-a'}`;
+    el.innerHTML = `<span class="tk-portal"><i class="tk-ring"></i><span class="tk-rude"><span class="tk-billeder"></span></span><span class="tk-lys" hidden></span></span>
+      <span class="kort-ikon verden-ikon ikon-v-ture" aria-hidden="true"></span>
+      <span class="verden-tekst"><strong class="verden-navn">${v.navn}</strong><small>Bliv vist rundt, ét trin ad gangen</small></span>
+      <div class="verden-dele tk-tekst"><button class="verden-knap tk-start"><span class="sk-ikon" aria-hidden="true">▶\uFE0E</span><span class="kort-tekst"><strong class="tk-navn"></strong><small><span class="tk-lille"></span> · <span class="tk-om"></span></small></span><span class="verden-pil" aria-hidden="true">›</span></button>
+      <button class="verden-knap tk-bland"><span class="sk-ikon">${BLAND}</span><span class="kort-tekst"><strong>Overrask mig</strong></span><span class="verden-pil" aria-hidden="true">›</span></button>
+      <button class="verden-knap sk-alle"><span class="sk-ikon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="kort-tekst"><strong>Alle ${ANTAL} ture</strong></span><span class="verden-pil" aria-hidden="true">›</span></button></div>`;
+    find('.sk-alle').addEventListener('click', () => document.querySelector('.tl-alle').click());
+  }
   lys = FORLØB.map((f, i) => {
     const p = document.createElement('i');
     const a = ((ÅBNING / 2 + (i / (ANTAL - 1)) * (360 - ÅBNING)) * Math.PI) / 180;

@@ -4151,3 +4151,28 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-afstand { font-size: 15px; padding: 4px 10px; } #solsystem .ab-dyk { width: 44px; height: 44px; margin: -22px 0 0 -22px; } }
 #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; } /* Tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
 @media (max-height: 500px) and (orientation: landscape) { #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 2; } }
+/* ===== SKITSER til reviewet af karrusellen (?skitse=a og ?skitse=b, kun paa grenen claude/review-karrusel-skitse) ===== */
+#menu.skitse-a:not(.karrusel-glas) .menukort > .verden { background: linear-gradient(165deg, #2b3866, #141b3a 55%, #10172f); }
+.skitse .ture-sk .tk-portal { margin: 0; }
+.skitse .ture-sk .tk-tekst { position: static; gap: 8px; align-items: stretch; }
+.skitse .ture-sk button.verden-knap { font: inherit; cursor: pointer; }
+.skitse .ture-sk .verden-knap .tk-navn { font-size: 15.5px; letter-spacing: 0; line-height: 1.2; text-shadow: none; }
+.skitse .ture-sk .verden-knap .kort-tekst { gap: 1px; } .skitse .ture-sk .verden-knap .kort-tekst small { display: block; font-size: 13px; }
+.skitse .tk-lille { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: inherit; } .skitse .tk-om { font-size: 13px; color: inherit; }
+.sk-ikon { flex: 0 0 32px; margin: 0 0 0 2px; text-align: center; color: var(--accent); font-size: 15px; } .skitse .sk-ikon svg { width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skitse .turlinje { min-height: 90px; } .skitse .turlinje.ved-ture > .tl-alle { display: none; }
+@media (max-height: 500px) { .skitse .turlinje { min-height: 0; } }
+/* A: portalen i lille på ikonets plads, resten som de andre kort */
+.skitse-a .ture-sk .verden-ikon { display: none; }
+.skitse-a .ture-sk .tk-portal { width: 84px; height: 84px; margin: -8px 0 -1px; }
+/* B: alle verdener er et rundt vindue på banen, og kun den forrest har sine dele fremme */
+#menu.skitse-b .menukort > .verden, #menu.skitse-b .menukort > .verden.midt { padding: 0; gap: 0; min-height: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.skitse-b .verden > .verden-ikon, .skitse-b .verden-tekst small { display: none; }
+.skitse-b .rund, .skitse-b .ture-sk .tk-portal { position: relative; flex: 0 0 auto; box-sizing: border-box; width: var(--rv); height: var(--rv); border-radius: 50%; overflow: hidden; background: #04060f; box-shadow: 0 0 0 1.5px rgba(150, 205, 255, 0.5), 0 24px 50px -18px #000; transition: box-shadow 0.3s; }
+.skitse-b .verden.midt > :is(.rund, .tk-portal) { box-shadow: 0 0 0 2px #7ff7ff, 0 0 44px rgba(95, 227, 255, 0.35), 0 24px 50px -18px #000; }
+.skitse-b .rund img { width: 100%; height: 100%; object-fit: cover; display: block; } .skitse-b .tk-ring { display: none; } .skitse-b .ture-sk .tk-rude { inset: 0; }
+.skitse-b .rund::after, .skitse-b .ture-sk .tk-portal::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 42%, transparent 58%, rgba(3, 5, 16, 0.62)); }
+.skitse-b .verden-navn { margin: 12px 0 8px; font-size: 23px; line-height: 1.1; text-shadow: 0 0 12px #04060f, 0 0 4px #04060f; }
+.skitse-b .verden-dele { margin: 0; gap: 7px; transition: opacity 0.25s; } .skitse-b .verden:not(.midt) .verden-dele { opacity: 0; visibility: hidden; }
+.skitse-b .verden-knap { background: rgba(16, 23, 48, 0.86); } .skitse-b .skala-tekst, .skitse-b .overrask-knap { display: none; }
+@media (min-width: 1600px) and (min-height: 900px) { .skitse .karrusel { --kb: 350px; } .skitse .verden-navn { font-size: 25px; } .skitse .verden-tekst small, .skitse .ture-sk .verden-knap .kort-tekst small, .skitse .tk-om, .skitse .tk-lille { font-size: 15.5px; } .skitse .verden-knap .kort-tekst strong, .skitse .ture-sk .verden-knap .tk-navn { font-size: 17.5px; } .skitse .verden-knap { min-height: 56px; } }

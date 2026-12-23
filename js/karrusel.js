@@ -19,6 +19,9 @@ import { lavTurlinje, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDial
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
 export { VERDENER };
+// SKITSER (kun paa grenen claude/review-karrusel-skitse): ?skitse=a (Ture som et kort som de andre) eller ?skitse=b (alle verdener som runde vinduer)
+const SKITSE = new URLSearchParams(location.search).get('skitse');
+const VINDUE = { kerner: 'billeder/skitse/kerner.jpg', atomer: 'billeder/ture/foerste-atom.jpg', kemi: 'billeder/ture/ild.jpg', liv: 'billeder/ture/opskriften.jpg', elektricitet: 'billeder/ture/naalen.jpg', rummet: 'billeder/ture/staa-paa-maanerne.jpg', biblioteket: 'billeder/ture/stenen-og-maanen.jpg' };
 const OPSLAG = new Set(['biblioteket', 'ture']); // står uden for skalaen "atomkernen … universet"
 const START = 'vaerksted';
 const NØGLE = 'atomlabSidsteDel';
@@ -98,7 +101,7 @@ function lavVerden(v, bane) {
   navn.className = 'verden-navn';
   navn.textContent = v.navn;
   const linje = document.createElement('small');
-  linje.textContent = én ? links[0].querySelector('.kort-tekst small').textContent : v.tekst;
+  linje.textContent = én ? links[0].querySelector('.kort-tekst small').textContent : v.tekst ?? (SKITSE ? 'Slå ord op, mød videnskabsfolkene, og se det, ingen ved endnu' : '');
   tekst.append(navn, linje);
   el.append(ikon, tekst);
   if (én) {
@@ -132,10 +135,12 @@ export function lavKarrusel({ fremgang, radius }) {
   atomRadius = radius;
   menu = document.getElementById('menu');
   menu.classList.add('karrusel-tilstand');
+  if (SKITSE) menu.classList.add('skitse', `skitse-${SKITSE}`);
   if (!LAV_KVALITET) menu.classList.add('karrusel-glas');
   const bane = menu.querySelector('.menukort');
   // Verdenernes kort, med delenes links flyttet ind som knapper
-  kort = VERDENER.map((v) => (v.id === 'ture' ? lavTureKort(v) : lavVerden(v, bane)));
+  kort = VERDENER.map((v) => (v.id === 'ture' ? lavTureKort(v, SKITSE) : lavVerden(v, bane)));
+  if (SKITSE === 'b') for (const k of kort) if (VINDUE[k.dataset.verden]) k.insertAdjacentHTML('afterbegin', `<span class="rund"><img alt="" draggable="false" src="${VINDUE[k.dataset.verden]}"></span>`);
   bane.prepend(...kort);
 
   // Scenen: elektronbanen (SVG), et lys under kortet forrest og kortene
@@ -348,28 +353,37 @@ function læg() {
   const højkant = innerHeight > innerWidth * 1.05;
   const lav = innerHeight < 500;
   const b = kort[0].offsetWidth;
+  let rv = 0;
+  if (SKITSE === 'b') {
+    // Vinduet får den højde, navnet og knapperne ikke bruger
+    ramme.style.setProperty('--rv', '0px');
+    for (const k of kort) k.style.minHeight = '';
+    const resten = Math.max(...kort.map((k) => k.offsetHeight));
+    rv = Math.round(Math.max(110, Math.min(højkant ? 250 : 240, S.height - 14 - resten - (S.height > 560 ? 150 : 46))));
+    ramme.style.setProperty('--rv', `${rv}px`);
+  }
   // Alle verdenerne er lige høje (dem med knapper er højest), og en verden med én del står i midten af sit kort.
   // Ture-kortet har sin egen højde og må ikke gøre de andre højere
   const ture = kort[TURE];
-  const andre = kort.filter((k) => k !== ture);
+  const andre = SKITSE ? kort : kort.filter((k) => k !== ture);
   for (const k of andre) k.style.minHeight = '';
   const h = Math.max(...andre.map((k) => k.offsetHeight));
   for (const k of andre) k.style.minHeight = `${h}px`;
   const rx = højkant ? Math.max(S.width * 0.45, b * 1.05) : Math.min(S.width * 0.34, 520);
-  const anker = Math.min(40, h * 0.3); // kortet hænger i banen så langt under sin overkant
+  const anker = rv ? rv / 2 : Math.min(40, h * 0.3); // kortet hænger i banen så langt under sin overkant
   const forTop = S.height - 14 - h; // kortets overkant forrest
   const yF = forTop + anker;
   // På højkant går banen højere op, så der ikke er tom plads mellem titlen og ringen (jeres runde på tabletten)
-  const ry = Math.max(24, Math.min(rx * (højkant ? 0.88 : lav ? 0.22 : 0.3), (yF - S.height * 0.03) / 2));
+  const ry = Math.max(24, Math.min(rx * (højkant ? 0.88 : lav ? 0.22 : rv ? 0.44 : 0.3), (yF - S.height * 0.03) / 2));
   const cx = S.width / 2;
   const cy = yF - ry;
   // Portalen: så stor, der er plads til over knapperne. På tablet dækker den ikke kortene ved siden af, som glider lidt ud
   // mod kanten, når den er forrest (skub). På telefonen ligger de altid delvist bag kortet forrest, så dér følger den kortets bredde.
   const v1 = (2 * Math.PI) / N();
   const [sx, sb] = [rx * Math.sin(v1), (b / 2) * skalaVed(v1)];
-  const skub = Math.max(0, Math.min(24, S.width / 2 - sx - sb - 4));
+  const skub = SKITSE ? 0 : Math.max(0, Math.min(24, S.width / 2 - sx - sb - 4));
   const fri = 2 * (sx - sb + skub) - 6;
-  const knapper = ture.querySelector('.tk-knapper').offsetHeight;
+  const knapper = ture.querySelector('.tk-knapper')?.offsetHeight ?? 0;
   // Over portalen er der plads til atomet (ATOM_OVER), undtagen på telefonen på langs. Er der lidt plads (en ny bruger på
   // tabletten på langs, hvor underteksten er fremme), bliver portalen ikke under 210 px, og atomet bliver mindre
   const højde = S.height - 14 - knapper;
@@ -471,7 +485,7 @@ function tegn(dt) {
   const { cx, cy, rx, ry, b, anker, løft, skub } = geo;
   const skridt = (2 * Math.PI) / N();
   const svæv = !ROLIG;
-  const nær = Math.max(0, 1 - Math.abs(rundt(TURE - pos))); // 1, når Ture står forrest
+  const nær = SKITSE ? 0 : Math.max(0, 1 - Math.abs(rundt(TURE - pos))); // 1, når Ture står forrest
   sætAtom(nær);
   kort.forEach((k, i) => {
     const d = rundt(i - pos);
@@ -490,8 +504,8 @@ function tegn(dt) {
     k.style.zIndex = String(Math.round(dybde * 100));
     k.style.opacity = ad > SYNLIG - 0.6 ? ((SYNLIG - ad) / 0.6).toFixed(3) : '';
     // Kortene til siden er mørkere (og slørede på pc). Filteret skiftes kun, når det ændrer sig synligt.
-    const lys = Math.round((0.35 + 0.65 * Math.pow(dybde, 1.4)) * 50) / 50;
-    const slør = !LAV_KVALITET && dybde < 0.8 ? Math.round((0.8 - dybde) * 1.6 * 10) / 10 : 0;
+    const lys = Math.round((SKITSE === 'b' ? 0.45 + 0.55 * dybde : 0.35 + 0.65 * Math.pow(dybde, 1.4)) * 50) / 50;
+    const slør = !LAV_KVALITET && SKITSE !== 'b' && dybde < 0.8 ? Math.round((0.8 - dybde) * 1.6 * 10) / 10 : 0;
     const filter = lys >= 1 ? '' : `brightness(${lys})${slør ? ` blur(${slør}px)` : ''}`;
     if (sidsteFilter.get(k) !== filter) {
       sidsteFilter.set(k, filter);

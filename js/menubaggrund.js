@@ -608,6 +608,7 @@ function ture() {
   return { gruppe: g, uniforms: [mat.uniforms], frisk };
 }
 
+const DÆMP = new URLSearchParams(location.search).has('skitse') ? { fusion: 0.42, ild: 0.6 } : {}; // skitserne: ingen baggrund lysere end de andre
 const BYGGERE = { ture, fusion: stjerne, reaktor, vaerksted: værksted, system, ild, liv, batteri, solsystem, kosmos, ordbog };
 
 // Laves én gang (fra lavKarrusel). dele: delene i ringens rækkefølge, pos: ringens drejning (i kort)
@@ -676,7 +677,7 @@ function opdater(dt) {
     const synlig = blød > 0.002;
     m.gruppe.visible = synlig;
     if (!synlig) return;
-    for (const u of m.uniforms) u.uVaegt.value = blød;
+    for (const u of m.uniforms) u.uVaegt.value = blød * (DÆMP[id] ?? 1);
     m.opdater?.(dt);
   });
 }
