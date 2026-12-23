@@ -15,7 +15,7 @@ const LANGSOMT = 7; // de sidste så mange skridt går så langsomt, at man kan 
 // Turenes billeder er lavet til den gamle portal, så disse seks er for lyse ved siden af de andre vinduer (rettes, når de beskæres igen)
 const LYSE = new Set(['stenen-og-maanen', 'toner', 'ild3', 'land-med-huygens', 'staa-paa-maanerne', 'under-isen']);
 
-let rude = null; // vinduets billede (.rund-billede)
+let rude = null; // vinduets billede (.verden-billede)
 let vist = null; // turen i vinduet
 let slags = ''; // "Næste tur", "Start her", "Tag igen" eller "Overraskelse" (står på turlinjens knap)
 let løb = null; // "Overrask mig" i gang: { fra, skridt, n, t, tur }

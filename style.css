@@ -3250,7 +3250,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .knap.spørg { color: #ffd43b; border-color: rgba(255, 212, 59, 0.5); }
 
 /* ---------- Menuen som en karrusel (js/karrusel.js, docs/kode/menu.md) ----------
-   Hver verden (.verden) er et rundt vindue på atomets elektronbane (.verden-vindue med .rund og navnet) og et felt under ringen med navnet,
+   Hver verden (.verden) er et rundt vindue på atomets elektronbane (.verden-vindue med .verden-rund og navnet) og et felt under ringen med navnet,
    en kort linje og delene som knapper (.vi), som kun ses for verdenen forrest. karrusel.js sætter vinduernes plads, størrelse og lys, atomets
    vindue (#menuVindue), --D (diameteren af vinduet forrest) og --felt (højden af det højeste felt). */
 #menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; overflow: hidden; background: linear-gradient(to top, rgba(4, 6, 15, 0.6) var(--skygge, 150px), transparent calc(var(--skygge, 150px) + 80px)); } /* En blød skygge nederst bag docken og turlinjen (--skygge er deres højde), så teksten kan læses på Kernernes stjerne og Kemis ild */
@@ -3261,15 +3261,16 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .karrusel-bane { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 #menu.karrusel-tilstand .menukort { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; margin: 0; padding: 0; }
 .verden-vindue { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; will-change: transform; cursor: pointer; }
-.rund { position: absolute; left: calc(var(--D) / -2); top: calc(var(--D) / -2); width: var(--D); height: var(--D); border-radius: 50%; background: #04060f; will-change: transform;
+.verden-rund { position: absolute; left: calc(var(--D) / -2); top: calc(var(--D) / -2); width: var(--D); height: var(--D); border-radius: 50%; background: #04060f; will-change: transform;
   box-shadow: 0 0 0 1.5px rgba(150, 205, 255, 0.42), 0 22px 44px -16px #000; transition: box-shadow 0.35s; }
-.verden:not(.midt) .rund:hover { box-shadow: 0 0 0 2.5px rgba(160, 240, 255, 0.8), 0 22px 44px -16px #000; }
-.verden.midt .rund { cursor: default; box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; }
-.rund-billede { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-.rund-billede img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; -webkit-user-drag: none; }
-.rund-billede img.hentet { opacity: 1; }
+.verden:not(.midt) .verden-rund:hover { box-shadow: 0 0 0 2.5px rgba(160, 240, 255, 0.8), 0 22px 44px -16px #000; }
+.verden.midt .verden-rund { cursor: default; box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; }
+.verden-billede { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.verden-billede img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; -webkit-user-drag: none; }
+.verden-billede img.hentet { opacity: 1; }
 .verden-navn { position: absolute; left: 0; top: 0; font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #e2e9ff; text-shadow: 0 0 10px #04060f, 0 0 4px #04060f, 0 1px 2px #04060f; }
-.karrusel.trækkes :is(.verden-vindue, .rund, .verden-knap) { cursor: grabbing; }
+.verden.midt .verden-navn { pointer-events: none; } /* usynligt forrest, men det kunne dække docken på telefonen på langs */
+.karrusel.trækkes :is(.verden-vindue, .verden-rund, .verden-knap) { cursor: grabbing; }
 .verden.klaret :is(.verden-navn, .vi-navn)::after { content: " ✓"; color: var(--gul); }
 /* Feltet under ringen: navnet, linjen og delene for verdenen forrest. Alle felter ligger oven i hinanden og begynder i samme højde */
 .vi { position: absolute; z-index: 120; left: 0; right: 0; top: calc(100% - var(--felt, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none;
@@ -3296,15 +3297,15 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .verden-knap.sidst { border-color: rgba(127, 247, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px rgba(95, 227, 255, 0.22); }
 .verden-knap.sidst::before { content: ""; position: absolute; left: -4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #7ff7ff; box-shadow: 0 0 8px #7ff7ff; }
 /* Ture (js/turekort.js): billederne er lavet til den gamle portal med motivet øverst, så de zoomes, får den samme mørke kant som de andre, og de seks lyse dæmpes. Væk, når de er beskåret igen */
-.rund-ture .rund-billede::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 58%, rgba(4, 6, 15, 0.45) 78%, rgba(4, 6, 15, 0.9)); }
-.rund-ture img { transform: scale(1.34); transform-origin: 50% 6%; } .rund-ture img.lys { filter: brightness(0.68); }
-.rund-billede.løber img { transition: none; }
+.verden-ture .verden-billede::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 58%, rgba(4, 6, 15, 0.45) 78%, rgba(4, 6, 15, 0.9)); }
+.verden-ture img { transform: scale(1.34); transform-origin: 50% 6%; } .verden-ture img.lys { filter: brightness(0.68); }
+.verden-billede.løber img { transition: none; }
 .tk-ikon { flex: 0 0 32px; color: var(--accent); }
 .tk-ikon svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* På langs står logoet i hjørnet, så atomet får pladsen øverst (fund 7 i docs/review-karrusel.md) */
 @media (orientation: landscape) { #menu .menu-top { position: absolute; left: max(18px, env(safe-area-inset-left)); top: 9px; padding: 0; z-index: 2; } #menu .menu-top .logo { font-size: 34px; line-height: 1.2; } }
 @media (min-width: 1600px) and (min-height: 900px) { #menu .menu-top .logo { font-size: 44px; } .vi-navn { font-size: 32px; } .vi-linje { font-size: 18px; } .verden-navn { font-size: 20px; } .verden-knap { min-height: 58px; padding-right: 18px; } .verden-knap .kort-tekst strong { font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { .vi, .verden.midt .vi, .rund, .rund-billede img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #menuVindue, .menu-top, .menu-top .logo, .karrusel, .karrusel .menukort *:not(.verden-knap) { transition: none !important; } } /* Reglen for alle elementer giver ellers hver ændring en overgang på 0,01 ms, så en plads, der lige er sat, først gælder i næste billede, og læg() måler forkert */
 /* Ikoner for verdenerne (tegnet med CSS som de andre) */
 .ikon-v-kemi, .ikon-molekyle { background:
   radial-gradient(circle at 50% 56%, #ff6b6b 0 8px, #c92a2a 10px, transparent 11px),

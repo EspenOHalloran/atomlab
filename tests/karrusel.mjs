@@ -105,7 +105,7 @@ for (const [navn, opts] of størrelser) {
   // Ringen: vinduet forrest står i midten over sit navn, atomet over vinduet, delene over docken, og kun tre vinduer kan ses
   const ring = await p.evaluate(() => {
     const r = (s) => document.querySelector(s).getBoundingClientRect();
-    const rund = r('.verden.midt .rund'), atom = r('#menuVindue'), dok = r('.menu-ikoner'), g = window.atomlabTest.karrusel.geo();
+    const rund = r('.verden.midt .verden-rund'), atom = r('#menuVindue'), dok = r('.menu-ikoner'), g = window.atomlabTest.karrusel.geo();
     return {
       midtX: rund.left + rund.width / 2 - innerWidth / 2,
       orden: r('.logo').top >= 0 && atom.top + atom.height / 2 < rund.top && rund.bottom <= r('.verden.midt .vi-navn').top + 1 && r('.verden.midt .verden-dele').bottom <= dok.top + 1,
@@ -159,7 +159,7 @@ for (const [navn, opts] of størrelser) {
   // Kastet sendes inde på siden: testbrowseren sender kun en musebevægelse hvert halve sekund
   await p.evaluate(async () => {
     const { rx } = window.atomlabTest.karrusel.geo();
-    const k = document.querySelector('#menu .verden[data-verden="atomer"] .rund');
+    const k = document.querySelector('#menu .verden[data-verden="atomer"] .verden-rund');
     const r = k.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const send = (type, cx) => k.dispatchEvent(new PointerEvent(type, { pointerId: 7, isPrimary: true, button: 0, clientX: cx, clientY: y, bubbles: true }));
@@ -181,7 +181,7 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: ikonet for Atomer drejer Atomer frem`, (await venMidt('atomer')) === 'atomer', await midt());
   await ro();
   // Vinduet til siden drejer kun frem (vinduerne svæver, så klikket tvinges)
-  await p.click('#menu .verden[data-verden="kerner"] .rund', { force: true });
+  await p.click('#menu .verden[data-verden="kerner"] .verden-rund', { force: true });
   tjek(`${navn}: tryk på Kernernes vindue til siden drejer Kernerne frem`, (await venMidt('kerner')) === 'kerner', await midt());
   tjek(`${navn}: … og åbner ingen del`, (await p.evaluate(() => location.hash)) === '');
   await ro();
@@ -264,7 +264,7 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
   await venMidt('ture');
   const ryddet = await tureNu();
-  tjek(`${navn}: mens billederne skifter, starter knappen ingen tur, og går man fra menuen, er det stoppet bagefter`, stadig.løber && stadig.hash === '' && !ryddet.løber && !(await p.evaluate(() => document.querySelector('.turlinje.løber, .rund-billede.løber'))), JSON.stringify([stadig, ryddet]));
+  tjek(`${navn}: mens billederne skifter, starter knappen ingen tur, og går man fra menuen, er det stoppet bagefter`, stadig.løber && stadig.hash === '' && !ryddet.løber && !(await p.evaluate(() => document.querySelector('.turlinje.løber, .verden-billede.løber'))), JSON.stringify([stadig, ryddet]));
   await landet();
   await p.click('.tur-start');
   // Delen skal være hentet og vist, for først da huskes den som den sidste (før stod man så ved turens verden)
@@ -394,7 +394,7 @@ for (const [w, h, antal] of [[1920, 1080, 5], [1536, 730, 3], [1280, 700, 3], [8
       const tekst = (e) => { const o = document.createRange(); o.selectNodeContents(typeof e === 'string' ? document.querySelector(e) : e); return o.getBoundingClientRect(); };
       const rammer = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
       const synlig = (e) => getComputedStyle(e).visibility === 'visible' && e.getClientRects().length;
-      const rund = r('.verden.midt .rund'), dok = r('.menu-ikoner'), navn = tekst('.verden.midt .vi-navn'), linje = tekst('.verden.midt .vi-linje');
+      const rund = r('.verden.midt .verden-rund'), dok = r('.menu-ikoner'), navn = tekst('.verden.midt .vi-navn'), linje = tekst('.verden.midt .vi-linje');
       const knapper = [...document.querySelectorAll('.verden.midt .verden-knap, .turlinje button, .menu-ikon, .menu-hjørne button')].filter(synlig);
       // Trykfladen kan gå ud over den synlige kant (hjørnets knapper). På telefoner er docken lidt smallere (42 px på 360 px)
       for (const k of knapper) {
@@ -412,7 +412,7 @@ for (const [w, h, antal] of [[1920, 1080, 5], [1536, 730, 3], [1280, 700, 3], [8
       const naboer = [...document.querySelectorAll('.verden:not(.midt)')].filter((k) => synlig(k.querySelector('.verden-vindue')));
       for (const k of naboer) {
         const e = k.querySelector('.verden-navn'), t = tekst(e);
-        if (Number(e.style.opacity) > 0.5 && (t.left < 0 || t.right > innerWidth || rammer(t, rund) || rammer(t, navn) || rammer(t, linje))) f.push(`${v}: navnet ${e.textContent} er skåret af eller dækket`);
+        if (Number(e.style.opacity) > 0.5 && (t.left < 0 || t.right > innerWidth || rammer(t, rund) || rammer(t, navn) || rammer(t, linje) || rammer(t, dok))) f.push(`${v}: navnet ${e.textContent} er skåret af eller dækket`);
       }
       if (naboer.length + 1 !== antal) f.push(`${v}: ${naboer.length + 1} vinduer`);
       const t = tekst('.tl-tekst'), k = r('.tur-start');

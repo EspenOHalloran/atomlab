@@ -30,7 +30,7 @@ const arbejder = async () => {
       const alle = [...document.querySelectorAll('.verden.midt .vi .verden-knap, .menu-ikon, .turlinje button, .menu-hjørne button')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
       const små = alle.filter((e) => r(e).height < 43.5 || r(e).width < 41.5).map((e) => `${e.title || e.textContent.trim().slice(0, 12)} ${r(e).width | 0}×${r(e).height | 0}`);
       const ude = [...document.querySelectorAll('.verden-navn, .verden.midt .vi *, .turlinje *')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && (r(e).right > innerWidth + 1 || r(e).left < -1 || r(e).bottom > innerHeight + 1)).length;
-      const rund = r(document.querySelector('.verden.midt .rund')), felt = r(document.querySelector('.verden.midt .vi .vi-navn')), dok = r(document.querySelector('.menu-ikoner'));
+      const rund = r(document.querySelector('.verden.midt .verden-rund')), felt = r(document.querySelector('.verden.midt .vi .vi-navn')), dok = r(document.querySelector('.menu-ikoner'));
       const kB = performance.getEntriesByType('resource').filter((e) => /billeder\//.test(e.name)).reduce((s, e) => s + (e.encodedBodySize || 0), 0) / 1024;
       return `vindue ${g.D} px, atom ${Math.round(v.width)} px (fri til vinduet ${Math.round(rund.top - v.top - v.height / 2)}), navn→vindue ${Math.round(felt.top - rund.bottom)}, dele→dok ${Math.round(dok.top - r(document.querySelector('.verden.midt .vi .verden-dele')).bottom)}, små: ${små.join(', ') || 'ingen'}, ude: ${ude}, billeder ${Math.round(kB)} KB`;
     }));

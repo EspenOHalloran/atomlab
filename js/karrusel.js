@@ -90,13 +90,13 @@ function lavVerden(v, bane) {
   const el = document.createElement('div');
   el.className = 'verden';
   el.dataset.verden = v.id;
-  el.innerHTML = `<div class="verden-vindue" aria-hidden="true"><span class="rund"><span class="rund-billede"></span></span><strong class="verden-navn">${v.navn}</strong></div>
+  el.innerHTML = `<div class="verden-vindue" aria-hidden="true"><span class="verden-rund"><span class="verden-billede"></span></span><strong class="verden-navn">${v.navn}</strong></div>
     <div class="vi" role="group" aria-label="${v.navn}"><strong class="vi-navn">${v.navn}</strong><small class="vi-linje">${v.tekst}</small><div class="verden-dele"></div></div>`;
   const find = (s) => el.querySelector(s);
   const knapper = find('.verden-dele');
   if (v.id === 'ture') {
-    find('.rund').classList.add('rund-ture');
-    lavTureBilleder(find('.rund-billede'));
+    find('.verden-rund').classList.add('verden-ture');
+    lavTureBilleder(find('.verden-billede'));
     knapper.append(...lavTureKnapper(visTureDialog));
   }
   for (const a of v.dele.map((id) => bane.querySelector(`a[href="#${id}"]`))) {
@@ -110,7 +110,7 @@ function lavVerden(v, bane) {
     knapper.append(a);
     dele.push(a);
   }
-  vinduer.push({ vindue: find('.verden-vindue'), rund: find('.rund'), billede: find('.rund-billede'), navn: find('.verden-navn'), felt: find('.vi'), ses: false, d: null });
+  vinduer.push({ vindue: find('.verden-vindue'), rund: find('.verden-rund'), billede: find('.verden-billede'), navn: find('.verden-navn'), felt: find('.vi'), ses: false, d: null });
   return el;
 }
 
