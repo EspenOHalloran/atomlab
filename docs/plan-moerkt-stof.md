@@ -40,6 +40,7 @@
 | Sted | Hvordan | Budget |
 |---|---|---|
 | Gåden "Hvad er mørkt stof?" | `hvorfor: 'moerktAnti'` på trin 1 ("Hvad ved vi?", har intet kort i dag) i `js/data/gaader.js` | uændret, trin 2 har stadig `opdaget` |
+| Gåden om mørk energi (`moerkenergi`, bygget 23. december 2026) | `hvorfor: 'moerktAnti'` på trin 1, når kortet er bygget | nørd-afsnittet "Er det det samme som mørkt stof?" kan så blive kortere |
 | Gåden "Hvor blev antistoffet af?" | `hvorfor: 'moerktAnti'` på trin 1 | uændret |
 | Big Bang | `hvorfor: ['moerktAnti']` på emnet "Hvor blev antistoffet af?" i `js/kosmos/bigbang.js` | stadig fire spørgsmål |
 | Hvid dværg | En knap `<button class="hvorfor" data-hvorfor="moerktAnti">` i nørd-afsnittet om mørk energi (`js/kosmos/hviddvaerg.js`) | intet nyt fremme |

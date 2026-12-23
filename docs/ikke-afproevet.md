@@ -205,3 +205,9 @@
   - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
   - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
   - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
+- **40. Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Galakserne suser fra hinanden, til der er tomt om os.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, den sidste gåde til højre på skinnen ("Mørk energi").
+  - *Gør:* Lad ham selv trykke »Slip dem løs« og tage alle tre trin. Lad ham prøve de to knapper i trin 2.
+  - *Se efter:* Ser han, at de farvede galakser kommer længere ud end de hvide prikker? Hvad siger han, når de suser forbi? Kører det glat? Kan skiltene læses på telefonen?
+  - *Spørg bagefter:* Hvad regnede forskerne med, og hvad så de i stedet? Er det målt eller et gæt, at den mørke energi bliver svagere?
+  - *Godt nok:* Han kan sige, at det går hurtigere og hurtigere, at det er målt, og at ingen ved, hvad der skubber.
