@@ -48,10 +48,13 @@ Punkt 1-9. **Det nye wow:** Man trykker på "sommer" og så "vinter", og det sam
 ![Skitse til B1: middag i juni og december](review-aarstider/4-skitse-staa-i-danmark.jpg)
 
 - *Det lærte skitsen mig:* Inde fra jorden bliver Solens bue i juni skåret af og ligner et smil. Den skal ses lidt udefra, som et stykke Danmark under en glaskuppel, så begge buer er hele.
+- **Krav (jeres ord 23. december 2026): "stå i Danmark skal være flot. Håber bare det var en primitiv skitse".** Skitsen viser kun idéen og er ikke målet for udseendet. Derfor (valgt af orkestratoren, kan ændres af jer): Opus xhigh, og første trin er et flot stillbillede af juni og december, som I ser, før resten bygges. **Stedet (jeres svar samme dag): "Bare et almindeligt dansk hus med have".** Hus, træ, barn og have formes i Blender med rigtige materialer, og årstiden kan ses (løv og græs i juni, bare grene og lavt, varmt lys i december).
 - *Blender:* Blandet. Hus, træ og barn kan formes i Blender (højst ca. 0,3 MB), men lyset må ikke bages, for Solen flytter sig. Skyggerne laves i browseren.
 
 **B2. En rigtig tur med Forløb-klodsen** (mellem, 1 PR og en prøve). De seks trin bliver til fem med ét gæt: "Hvornår er Jorden tættest på Solen?" (midt om sommeren, omkring nytår eller altid lige tæt). Svaret overrasker: omkring nytår (ca. 3. januar). Turen slutter med en opsamling, og sætningen er: "Efter fem minutter kan brugeren sige: Det er sommer, når vores halvdel hælder mod Solen, for så står Solen højt, og dagen er lang." Det er ikke for stort, men **turen er bedst, når A er bygget**, fordi den genbruger lysbundtet og de fire kloder.
 
 **B3. Juni og december ved siden af hinanden** (lille-mellem, 1 PR). Scenen deles i to med den samme dato et halvt år forskudt, så man sammenligner uden at huske. Billigst, men A gør det meste af det samme, når man skifter frem og tilbage.
+
+**Jeres valg 23. december 2026: "Tur først, så Stå i Danmark"** (B2 efter A, så B1. B3 bygges ikke).
 
 **Min anbefaling:** A nu. Så B2, når I har set A på tabletten, og B1 bagefter som turens sidste trin. Vil I kun have én, så tag **B1**: Den giver mest undring. B3 vil jeg springe over.
