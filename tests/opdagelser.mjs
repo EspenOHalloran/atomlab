@@ -481,8 +481,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Newtons to ure: En sten falder 4,9 m på ét sekund, og Månen falder 4,9 m på ét minut (ud fra banen, 1,4 mm på ét sekund og 61 km frem), og de to er under en halv procent fra hinanden',
     faldTekst(stenFald(1)) === '4,9 m' && faldTekst(måneFald(60)) === '4,9 m' && Math.abs(måneFald(60) - tangent) < 0.001 && Math.abs(måneFald(60) / stenFald(1) - 1) < 0.005
     && (måneFald(1) * 1000).toFixed(1) === '1.4' && Math.round(w * MÅNE_METER / 1000) === 61 && Math.abs(måneFald(30) / måneFald(60) - 0.25) < 1e-9, JSON.stringify([stenFald(1), måneFald(60), tangent]));
-  tjek('Newtons trin 4 "To ure": gættet har tre svar (kun ét er "Lige så langt"), og skiltet siger, at det er Månen og dens vej, der er tegnet for små, ikke faldet for stort',
-    ure?.gæt.valg.length === 3 && ure.gæt.valg.every((x) => x.svar) && ure.gæt.valg.filter((x) => x.tekst === 'Lige så langt').length === 1 && /4,9 meter på ét sekund/.test(ure.spørg) && /samme kraft/.test(ure.så) && /60 · 60/.test(ure.mere)
+  tjek('Newtons trin 4 "To ure": gættet har tre svar (kun ét er "Lige så langt"), og skiltet siger, at det er Månen og dens vej, der er tegnet for små, ikke faldet for stort. Trinet røber ikke, hvor meget svagere tyngden er (gådens del 1)',
+    ure?.gæt.valg.length === 3 && ure.gæt.valg.every((x) => x.svar) && ure.gæt.valg.filter((x) => x.tekst === 'Lige så langt').length === 1 && /4,9 meter på ét sekund/.test(ure.spørg) && /samme kraft/.test(ure.så) && /Månetesten/.test(ure.mere) && !/60|3\.600/.test(JSON.stringify(ure))
     && /Månen og dens vej .*for små/.test(snyd), JSON.stringify({ ure, snyd }));
   tjek('Newtons tur: fire trin med kapitel, to gæt med tre svar, kernesætningen, "stenen" og ingen kanon, og ingen tekst siger, hvad der sker ved 9, 10 og 11 km i sekundet',
     fl?.id === 'stenen-og-maanen' && fl.trin[0].id === 'bjerg' && fl.trin.map((x) => x.id).join() === 'bjerg,rundt,ud,ure' && !fl.trin[2].gæt && /27 døgn/.test(fl.trin[2].så) && fl.trin.every((x) => x.kapitel && x.gør && x.så && x.mere && x.mereSpørg) && !bjerg.gæt && rundt.gæt.valg.length === 3

@@ -96,7 +96,8 @@ export const STENEN_OG_MÅNEN = {
       // "den samme kraft", der hedder tyngde (docs/fakta-videnskabsfolk/newton.md)
       så: 'Lige så langt: 4,9 meter! Månens minut passer med stenens sekund, og derfor sagde Newton, at det er den samme kraft.',
       mereSpørg: 'Hvorfor et minut og et sekund?',
-      mere: 'Månen er 60 gange så langt fra Jordens midte som stenen, og dér er tyngden 60 · 60 gange svagere. Til gengæld falder man 60 · 60 gange så langt på et minut som på et sekund. Det går lige op.',
+      // Siger ikke, hvor meget svagere: Det er gådens del 1 (N4, valgt af orkestratoren 23. december 2026, kan ændres af jer)
+      mere: 'Så langt væk er tyngden meget svagere, og derfor skal Månen bruge længere tid på at falde lige så langt. Hvor meget svagere? Det finder du ud af i Månetesten.',
       ord: ['tyngdekraft'],
     },
   ],
