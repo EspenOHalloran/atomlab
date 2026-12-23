@@ -43,7 +43,7 @@
 - *Fundet, der var støv:* I 2014 troede et hold på Sydpolen, at de havde fundet tyngdebølgernes mønster. Det meste var støv i Mælkevejen. Derfor måler man nu i flere farver, så man kan kende støvet fra det ældste lys. (19)
 - *Var Universet et punkt?* Det ved ingen. Den del, vi kan se, var meget lille. Men hele Universet kan have været uendelig stort hele tiden.
 
-**Ærligt:** Alt fra væggen til i dag er målt med lys. Tilbage til det første sekund er der målte spor. Længere tilbage er der kun bud, og de tre bud her er ikke de eneste. Nogle forskere kalder først tiden efter den ufatteligt hurtige udvidelse for Big Bang. Her betyder Big Bang den varme, tætte begyndelse, som i Kosmos.
+**Ærligt:** Væggen og tiden fra de tidlige galakser til i dag er målt med lys. Mørket imellem er regnet ud. Bag væggen er der målte spor tilbage til det første sekund. Længere tilbage er der kun bud, og de tre bud her er ikke de eneste. Nogle forskere kalder først tiden efter den ufatteligt hurtige udvidelse for Big Bang. Her betyder Big Bang den varme, tætte begyndelse, som i Kosmos.
 
 ## Scenen (`js/gaader/foerbigbang.js`)
 Tallene kommer fra en lille fil uden Three.js, `js/data/foerbigbang.js`: stoppene, `afstand(tid)` og `temperatur(tid)` (log-interpolation i tabellen i faktafilen), så de kan testes i Node.
@@ -56,7 +56,7 @@ Tallene kommer fra en lille fil uden Three.js, `js/data/foerbigbang.js`: stoppen
 | i dag | Farvede galakser om os (genbrug `js/gaader/galakser.js`, fast størrelse) | Sådan ser Universet ud i dag. Rummet mellem galakserne vokser. |
 | 1 milliard år | Galakserne er små og tæt på hinanden, afstanden er 0,15 | Spoler man baglæns, kommer alt tættere på hinanden. |
 | de første stjerner | Galakserne er væk, enkelte blåhvide stjerner i tynd gas | Her tændte de første stjerner. Ingen ved præcis hvornår. |
-| mørket | Næsten sort i ca. 1,5 s. Kun en svag gas | Før stjernerne var der helt mørkt. |
+| mørket | Næsten sort i ca. 1,5 s. Kun en svag gas | Før stjernerne var der helt mørkt for vores øjne. |
 | væggen (380.000 år) | Et mørkerødt skær fra **alle** retninger bliver rødt og så orange, og hele himlen gløder med svage pletter | Hele himlen gløder! Her stopper lyset. Bag væggen er en tåge, man ikke kan se igennem. |
 
 Væggen er en kugle set indefra med et mønster af pletter. Farven følger temperaturen (2.930 K). Efter svaret kan man dreje kameraet og se, at den er hele vejen rundt. Det må ikke brænde ud: orange, ikke hvid, også med gløden slået til.
