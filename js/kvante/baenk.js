@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { lavLampe } from './lampe.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 import { glød, prikTekstur, blødTekstur } from '../kosmos/faelles.js';
 import { KILDE_X, KUGLE_X, L, BAG_HALV, VÆG_HALV, SPRÆKKE_HØJDE, STRIBE_Y, RING_HALV, åbneSprækker, BØLGE_START, PULS_FART, PULS_BREDDE } from '../data/kvante.js';
 
@@ -767,6 +768,8 @@ export function lavBænk() {
   const frem = () => {
     gruppe.visible = true;
     skyggeStart = 3;
+    // På bænken fra Blender er lukkerne alene om deres overflade. Dens shader laves nu, så det ikke hakker, første gang en sprække lukkes
+    if (ny) lavShadereFørst(lukkere[0], () => fremme, { alle: true });
   };
   function hentModel({ lavHentBænk }) {
     henter = lavHentBænk({
