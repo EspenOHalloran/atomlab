@@ -275,6 +275,43 @@ const LYS = {
       test: () => ({ prikker: N, vist }),
     };
   },
+
+  // Tyngdekraften i det allermindste (23. december 2026): en clips i neon under en lille rund magnet. Hvert sjette sekund
+  // hopper clipsen op til magneten, bliver der lidt og falder ned igen. Med "Reducer bevægelse" hænger den fast.
+  tyngdekraft() {
+    const g = new THREE.Group();
+    const stål = new THREE.Color(0.62, 0.85, 1.25), guld = new THREE.Color(1.35, 0.95, 0.32);
+    const oval = (rx, ry, y) => Array.from({ length: 41 }, (_, i) => [Math.cos((i / 40) * Math.PI * 2) * rx, y + Math.sin((i / 40) * Math.PI * 2) * ry, 0]);
+    // Magneten: to ovaler, to sider og den gule ring
+    g.add(neon(oval(0.85, 0.2, 1.75), stål, { bredde: 2.2 }), neon([[-0.85, 1.75, 0], [-0.85, 1.3, 0]], stål, { bredde: 2.2 }), neon([[0.85, 1.75, 0], [0.85, 1.3, 0]], stål, { bredde: 2.2 }));
+    g.add(neon(oval(0.85, 0.2, 1.3).slice(20), stål, { bredde: 2.2 }), neon(oval(0.98, 0.24, 1.54).slice(20), guld, { bredde: 3.2 }));
+    // Clipsen på højkant
+    const clips = new THREE.Group();
+    const p = [[0.24, -0.55, 0]];
+    p.push([0.24, 0.55, 0]);
+    for (let i = 1; i <= 10; i++) { const v = (Math.PI * i) / 10; p.push([Math.cos(v) * 0.24, 0.55 + Math.sin(v) * 0.24, 0]); }
+    for (let i = 0; i <= 10; i++) { const v = Math.PI + (Math.PI * i) / 10; p.push([0.13 + Math.cos(v) * 0.37, -0.85 + Math.sin(v) * 0.37, 0]); }
+    for (let i = 0; i <= 10; i++) { const v = (Math.PI * i) / 10; p.push([0.06 + Math.cos(v) * 0.44, 0.75 + Math.sin(v) * 0.44, 0]); }
+    p.push([-0.38, -0.45, 0]);
+    clips.add(neon(p, stål, { bredde: 2.6 }));
+    g.add(clips, glød(new THREE.Color(1.0, 0.8, 0.5), 3.2, 0.12));
+    const OPPE = 0.06, NEDE = -0.95;
+    let y = OPPE;
+    const stil = (f, vip) => { y = NEDE + (OPPE - NEDE) * f; clips.position.y = y; clips.rotation.z = vip; };
+    stil(1, 0);
+    return {
+      gruppe: g,
+      opdater(dt, tid) {
+        if (ROLIG) return;
+        const t = tid % 6;
+        if (t < 2.6) stil(0, 0.5 + (t > 1.7 ? Math.sin(t * 60) * 0.03 : 0)); // ligger og ryster lidt
+        else if (t < 2.75) { const f = ((t - 2.6) / 0.15) ** 2; stil(f, 0.5 * (1 - f)); }
+        else if (t < 5.4) stil(1, 0.22 * Math.exp(-(t - 2.75) * 1.6) * Math.sin((t - 2.75) * 9));
+        else { const f = Math.min(1, (t - 5.4) / 0.4); stil(1 - f * f, 0.5 * f); }
+      },
+      test: () => ({ clips: y, oppe: y > OPPE - 0.05 }),
+    };
+  },
 };
 
 // ---------- Det sorte hul med linsen ----------
@@ -507,7 +544,7 @@ function lavSortHul() {
 export const LAMPEFARVE = {
   antistof: [1.0, 0.75, 0.5], begyndelsen: [0.5, 0.8, 1.0], liv: [0.3, 0.55, 1.2], sorthul: [1.0, 0.55, 0.3],
   planet9: [1.0, 0.76, 0.4], moerktstof: [0.85, 0.7, 1.0], kvante: [0.4, 0.8, 1.2], grundstof119: [1.0, 0.42, 0.42],
-  moerkenergi: [0.45, 1.0, 0.85], foerbigbang: [1.0, 0.56, 0.2],
+  moerkenergi: [0.45, 1.0, 0.85], foerbigbang: [1.0, 0.56, 0.2], tyngdekraft: [0.95, 0.85, 0.7],
 };
 export const lampeFarve = (id) => new THREE.Color(...(LAMPEFARVE[id] ?? [0.6, 0.75, 1]));
 
