@@ -346,13 +346,16 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const flyttet = await K();
   tjek('G4b: piletasten og "større ›" flytter til den næste større gåde, og linjen "Der er flere." går væk', flyttet.fokus === 'liv' && flyttet.spm === 'Er der liv andre steder?' && flyttet.linje === '', JSON.stringify(flyttet));
   // Et tryk på lyset ved siden af glider derhen, og et træk mod venstre går mod de større
-  await vent(page, () => Math.abs(atomlabTest.gaader.skinne().pos() - 4) < 0.02);
+  // (pladserne findes i listen, så en ny gåde ikke vælter tjekkene)
+  const plads = (id) => påSkinnen().findIndex((g) => g.id === id);
+  const fremme = (id) => vent(page, (n) => Math.abs(atomlabTest.gaader.skinne().pos() - n) < 0.02, plads(id));
+  await fremme('liv');
   // Navnene er HTML-tekst (skarp), naboernes navne kan ses, og navnet på gåden i fokus bliver stående (20. november 2026),
   // og kun det er markeret som fokus. Fjerne navne (mere end ca. 2 pladser væk) er tonet ud.
   const nv = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   const navn = (t) => nv.find((n) => n.tekst.startsWith(t));
   tjek('skarpere: navnene på skinnen er HTML-tekst på mindst 14 px, naboernes navne ses, og gåden i fokus har sit navn stående',
-    nv.length === påSkinnen().length + 2 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
+    nv.length === påSkinnen().length + 2 && nv.every((n) => n.html && n.px >= 14) && [-1, 1].every((d) => navn(påSkinnen()[plads('liv') + d].navn)?.synlig)
     && navn('Liv andre steder')?.synlig && navn('Liv andre steder')?.fokus && nv.filter((n) => n.fokus).length === 1, JSON.stringify(nv));
   tjek('navnene: kun navne tæt på fokus ses (ingen fjerne navne oven i naboernes lys)', nv.filter((n) => n.synlig).length <= 5, JSON.stringify(nv.filter((n) => n.synlig).map((n) => n.tekst)));
   // Et tryk på naboen (Planet 9) glider derhen. Så står Sort hul ved siden af, og dens lampe tegnes af linsen fra Kosmos
@@ -360,7 +363,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const nabo = await T(() => atomlabTest.gaader.skinne().skærm('planet9'));
   await page.mouse.click(nabo.x, nabo.y);
   const trykket = (await K()).fokus;
-  await vent(page, () => Math.abs(atomlabTest.gaader.skinne().pos() - 4) < 0.02);
+  await fremme('planet9');
   const hul = await vent(page, () => (atomlabTest.gaader.skinne().lampe('sorthul')?.tegnet ?? 0) > 0, null, 10000) && await page.evaluate(() => atomlabTest.gaader.skinne().lampe('sorthul'));
   tjek('skarpere: lampen for det sorte hul bruger linsen fra Kosmos og et lag på højst 512 px', hul?.linse && hul.tegnet > 0 && hul.størrelse >= 96 && hul.størrelse <= 512, JSON.stringify(hul));
   // Skarp på touch (22. november 2026): A56 med 120 billeder/s bliver skarp, en tablet på 70 af 90 ikke, og falder den
