@@ -2,19 +2,26 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
-**Senest lavet (23. december 2026): Færre gæt PR 5, Liv og Begyndelsen** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+**Senest lavet (23. december 2026): Færre gæt PR 6, Rummet** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fem ture, fra 19 gæt til 6:** "Rundt om Solen" (gæt i trin 3), "Land med Huygens" (trin 4), "Stå på månerne" (trin 4 og 6), "Rejsen i tid" (trin 1) og "Hvordan kan det ske?" (trin 2). Hvert gæt har ét rigtigt svar.
+- **To scener venter ikke mere:** Huygens' nedtur (trin 2) og myonerne (trin 5) starter med trinet.
+- **Overraskelserne er passet på:** Fontænerne på Enceladus er slukket, til man flyver ned, og isen på Europa står hel et øjeblik, før flagerne glider fra hinanden.
+- **Nyt "Hvad ser de om bord?"** i "Hvordan kan det ske?" trin 3 (fra et af de gamle svar), og Titans søer er nu "mest af metan" i trin 5.
+- Prøven er nr. 43 i [Ikke afprøvet](../../ikke-afproevet.md).
+
+**Senest lavet (23. december 2026): Færre gæt PR 5, Liv og Begyndelsen** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fem ture, fra 15 gæt til 6:** "Opskriften i dig" (gæt i trin 3), "Hvad står der i opskriften?" (trin 4), "Kopien" (trin 3), "Fejlen, der hjalp" (trin 1 og 4) og "Begyndelsen" (trin 1). Hvert gæt har ét rigtigt svar. Scenerne er som før.
 - **"Hvad står der i opskriften?" trin 4 og 5 er skrevet om sammen:** Trin 4 spørger kun, hvor meget af kæden der ændrer sig, når A bliver til T. Trin 5 spørger, om det sker hver gang, og man ser det selv.
 - **Nyt "Hvorfor på langs?"** i Kopien trin 1 (fra et af de gamle svar).
 - Prøven er nr. 41 i [Ikke afprøvet](../../ikke-afproevet.md).
 
-**Senest lavet (22. december 2026): Færre gæt PR 4, Kvante og Batteri** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+**Senest lavet (22. december 2026): Færre gæt PR 4, Kvante og Batteri** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fire ture, fra 17 gæt til 8:** "Prikker bliver til striber" (gæt i trin 3 og 4), "Atomets toner" (trin 2 og 4), "Gennem bakken" (trin 2 og 3) og "Hvor kommer strømmen fra?" (trin 2 og 4, begge skrevet om til to svar). Hvert gæt har ét rigtigt svar.
 - **De andre trin** siger, hvad man skal holde øje med. Scenerne er som før.
 - **Valgt af orkestratoren 2026-12-22, kan ændres af jer:** Striber trin 5 spørger nu selv om det, I troede ("ved én sprække eller ved begge på én gang?"), og trin 6 har fået "Bliver elektronen så delt i to?". Batteriets trin 1 siger ikke længere, at elektronerne tager ledningen, for det er svaret på gættet i trin 2.
 - Prøven er nr. 33 i [Ikke afprøvet](../../ikke-afproevet.md).
 
-**Senest lavet (22. december 2026): Færre gæt PR 3, Kemi** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+**Senest lavet (22. december 2026): Færre gæt PR 3, Kemi** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fem ture er lavet om, fra 18 gæt til 7:** "Når atomer mødes" (gæt i trin 3 og 4), "Hvad brænder egentlig?" (trin 1), "Flammens form og farve" (trin 2 og 4), "Sluk den!" (trin 4, gryden) og "Hvor kommer varmen fra?" (trin 1). Hvert gæt har ét rigtigt svar.
 - **De andre trin** siger, hvad man skal holde øje med, og det bedste fra de gamle svar står i "Hvorfor …?". Scenerne er som før.
 - **Røgen er rettet:** Den hvide røg er stearindamp, der er blevet til en tåge af små dråber (turens trin 1 og panelet i laboratoriet). Før stod der, at den *er* fordampet stearin.
@@ -49,7 +56,7 @@
 - **Valgt af sessionen, kan ændres af jer:** "Alt" sletter også, hvilke guider man har set, beskederne under 🔔 og den del, man sidst var i.
 - Billeder: [telefon](../../skitser/ture-portal-tlf-22dec.jpg), [på langs](../../skitser/ture-portal-tlf-langs-22dec.jpg), [tablet og pc](../../skitser/ture-portal-tablet-pc-22dec.jpg). Koden: [menu.md](../../kode/menu.md). Prøven er nr. 18 i [Ikke afprøvet](../../ikke-afproevet.md).
 
-**Senest lavet (22. december 2026): Færre gæt PR 1, prøven** ([planen](../../plan-faerre-gaet.md), status prøve).
+**Senest lavet (22. december 2026): Færre gæt PR 1, prøven** ([planen](../plan-faerre-gaet.md), status prøve).
 - **Reglen:** Stilguidens B4 siger nu 1-2 gæt pr. tur, kun hvor svaret overrasker, præcis ét svar er rigtigt, og man ser det i scenen lige efter. "Gæt først" er blevet til "Gæt, eller tryk Næste ›" i alle ture.
 - **Tre ture har nu ét gæt hver, i trin 3:** Dit første atom (før 2, og "Hvad er det, hvis du lægger en proton mere i kernen?" har fået ét rigtigt svar), Under isen (før 5) og Saturns ører (før 4). De andre trin siger, hvad man skal holde øje med, og det bedste fra de gamle svar står bag "Hvorfor …?".
 - **Scenerne venter ikke mere:** Galileos måler og bogstaverne i "Hemmeligheden" er fremme, når trinet starter.

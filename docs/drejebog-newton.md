@@ -6,7 +6,7 @@
 1. **Newtons egen tegning er fundet, og den er fri.** Den står i *A Treatise of the System of the World* (London 1728), et år efter hans død: en skraveret Jord med et bjerg på toppen, buer til D, E, F og G og hele ringe udenom. Den er så god, at hele turen foregår **inde i tegningen**.
 2. **Der er ingen kanon.** Newton skriver "a stone" og "a body". Kanonen har andre tegnet til senere. Turen handler derfor om **en sten**, og så passer den også til kernesætningen.
 3. **Newton flytter selv stenen ud til planeterne.** Efter bjerget beder han læseren tænke på sten, der kastes "from greater heights", helt op til mange jordradier, og de går rundt "just as the Planets do in their orbs" (s. 7). Turens andet wow er altså hans egen tanke.
-4. **Færre gæt** (reglen fra 22. december 2026, [plan-faerre-gaet.md](plan-faerre-gaet.md)): Jeres svar fra 17. november (fire trin, to gæt, stenen og de to ure) holder, men de to gæt er skrevet om, så scenen svarer lige efter (afsnit 5 og valg 2).
+4. **Færre gæt** (reglen fra 22. december 2026, [plan-faerre-gaet.md](arkiv/plan-faerre-gaet.md)): Jeres svar fra 17. november (fire trin, to gæt, stenen og de to ure) holder, men de to gæt er skrevet om, så scenen svarer lige efter (afsnit 5 og valg 2).
 
 ## 1. Kernesætningen
 *Efter fem minutter kan brugeren sige (jeres valg 17. november 2026):*
@@ -240,7 +240,7 @@ Alt fra faktafilen har kilde og sikkerhed dér. **Nyt eller slået op 22. decemb
 
 **Afvigelser i N4b** (valgt af sessionen 2026-12-23, kan ændres af jer): (1) Billedet zoomer ind på stregernes ender (kun de nederste ca. 1,3 meter er vist, og skiltet siger det), og et bånd i guld viser forskellen. I fuld længde var forskellen ved 60⅓ under 2 px. (2) Månen starter hos Tycho (56½), hvor forskellen er størst. (3) Navnene ved linealen er knapper, så man både kan trække og trykke. (4) Hvert navn får sin egen korte linje, når Månen ligger der, i stedet for en tabel. (5) "Jordradier" forklares i broen til del 2 ("60 gange så langt fra Jordens midte som os"). (6) Slutbilledet, hvor Månen går rundt, er ikke lavet. (7) Regnestykket kører ikke af sig selv, for hvert trin har en tekst, der skal læses. (8) Kopernikus' 60⅓ er tættere på de 60,3 fra i dag end Vendelins 60. Regnestykkets sidste linje siger hvorfor: Newton regnede, som om Jorden står stille.
 
-**Rækkefølgen er fast** (hvert trin bygger på det før), og kun ét kører ad gangen i sporet. N1 kan køre samtidig med andre spor. [Plan-faerre-gaet](plan-faerre-gaet.md) PR 7 retter gæt i de andre bøger og `tests/opdagelser.mjs`, så den må ikke køre samtidig med N1-N5.
+**Rækkefølgen er fast** (hvert trin bygger på det før), og kun ét kører ad gangen i sporet. N1 kan køre samtidig med andre spor. [Plan-faerre-gaet](arkiv/plan-faerre-gaet.md) PR 7 retter gæt i de andre bøger og `tests/opdagelser.mjs`, så den må ikke køre samtidig med N1-N5.
 
 **Det, der er mest usikkert:** 1) Zoomet i trin 3 (60 gange) kan blive kedeligt i midten. Løsningen er at trække logaritmisk, så hver fordobling tager lige lang tid. 2) Trin 4 er en pointe i tal, ikke et billede, der overrasker af sig selv. Falder den igennem i prøven, er det det første, der skal laves om. 3) Del 2 i gåden kan føles som lektier.
 

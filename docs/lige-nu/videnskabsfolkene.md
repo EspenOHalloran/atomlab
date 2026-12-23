@@ -15,7 +15,7 @@
    **Rumtid → Einsteins bog:** Orkestratoren sagde ja 22. november 2026: "Einsteins egen side fra 1915 ›" står i `videre` i `js/kosmos/rumtid.js` og åbner bogen ved "1915: Tyngden" (skrevet i [solsystemet.md](solsystemet.md)).
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
-5. **Newton** (bog nr. 10): N1-N4b er lavet (forsiden, hele turen og hele gåden). **Næste er N5, siderne fra 1687 og "Om Newton"**, i en ny session med [prompt-newton-5.md](../prompt-newton-5.md) (Opus, høj). **N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
+5. **Newton** (bog nr. 10): N1-N4b er lavet (forsiden, hele turen og hele gåden). **Næste er N5, siderne fra 1687 og "Om Newton"**, i en ny session med [prompt-newton-5.md](../prompt-newton-5.md) (Opus, høj). **N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../arkiv/plan-faerre-gaet.md).
 6. **Derefter** venter Ørsted, Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer

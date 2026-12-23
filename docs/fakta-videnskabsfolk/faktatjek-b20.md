@@ -42,3 +42,14 @@
 | Solen bliver over 4 millioner ton lettere hvert sekund | OK: 3,828 · 10²⁶ W / c² = 4,26 · 10⁹ kg/s | [fakta-einstein-bog.md](../fakta-einstein-bog.md) afsnit 3 (regnet) |
 | Satellittens ur vinder ca. 38 milliontedele sekund om dagen, for højt oppe betyder højden mere end farten | OK: +45,7 for højden og −7,2 for farten (µs pr. døgn, `gpsUr`, som Rumtid) | `js/data/opdagelser/einstein.js`; [fakta-einstein-bog.md](../fakta-einstein-bog.md) afsnit 4 |
 | Når en urankerne bliver spaltet, vejer stumperne tilsammen lidt mindre end før, for forskellen er sendt ud som energi, mest som fart | OK: ca. 202,5 MeV i reaktoren, heraf ca. 169 MeV som stumpernes fart (bevægelsesenergi). Rettet fra "den manglende masse er blevet til energi" (B20, orkestratorens ønske om ærlig forenkling, som ordbogens kernespaltning) | Wikipedia "Uranium-235" og "Nuclear fission" (søgeresultat); HyperPhysics "Uranium-235 Fission" |
+
+## Færre gæt PR 7 (23. december 2026)
+*De nye og flyttede sætninger i fire ture, tjekket af hovedsessionen mod faktagrundlagene her i mappen (ingen nye tal, ingen ny websøgning).*
+
+| Påstand | Dom | Kilde |
+|---|---|---|
+| Den nye stjerne blev på sin plads, og i maj 1573 var den kun så klar som de klareste i Cassiopeia | OK: "stellas secundi honoris non excedat" (n61). Schedir er af anden størrelse. Rettet fra "ikke klarere end de andre stjerner" (Segin er svagere) | [tycho.md](tycho.md) afsnit 4 |
+| Linjen og det klare lys undrede Galilei | OK: linjen "secundum exactam lineam rectam" og lyset "caeteris magnitudine paribus splendidiores" | Blad 17 forside, [galilei.md](galilei.md) afsnit 5 og [drejebogen](../drejebog-galilei.md) |
+| Den 8. stod alle tre vest for Jupiter, fordi stjernerne havde flyttet sig | OK: Jupiter gled mod vest, og det ville have stillet faste stjerner mod øst | [galilei.md](galilei.md) afsnit 4, Horizons |
+| Den 10. stod en måne så tæt ved Jupiter, at den forsvandt i lyset, og Galilei gættede på, at den gemte sig bag Jupiter | OK: Io 0,5′ fra midten. "Gemmer sig bag Jupiter" er hans eget gæt | [galilei.md](galilei.md) afsnit 4 |
+| Farten får satellittens ur til at gå langsommere, og højden får det til at gå hurtigere | OK: −7 og +45 milliontedele sekund pr. døgn, og det kommer foran fra ca. 3.200 km | [fakta-einstein-bog.md](../fakta-einstein-bog.md) afsnit 4, `gpsUr` |
