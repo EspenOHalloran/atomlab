@@ -20,6 +20,7 @@ export const SKÆRME = [
   { id: 'begyndelsen', verden: 'liv', titel: 'Begyndelsen', modul: './begyndelsen.js', status: 'prøve', høj: 'tung' },
   { id: 'batteri', verden: 'elektricitet', titel: 'Batteriet', modul: './batteri.js', status: 'færdig', høj: true },
   { id: 'lys', verden: 'elektricitet', titel: 'Lys og farver', modul: './lys.js', status: 'prøve', høj: true },
+  { id: 'strom', verden: 'elektricitet', titel: 'Strøm og magneter', modul: './strom.js', status: 'prøve', høj: true },
   { id: 'solsystem', verden: 'rummet', titel: 'Solsystemet', modul: './solsystem.js', status: 'færdig', høj: 'tung' },
   { id: 'kosmos', verden: 'rummet', titel: 'Kosmos', modul: './kosmos.js', status: 'færdig', høj: 'tung' },
   { id: 'ordbog', verden: 'biblioteket', titel: 'Ordbogen', modul: './ordbog.js', status: 'færdig', høj: true },

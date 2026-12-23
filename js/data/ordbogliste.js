@@ -12,6 +12,8 @@ export const LINKS = {
   prisme: { skærm: ['lys', 'Lys og farver'] },
   spektrum: { skærm: ['lys', 'Lys og farver'] },
   spektrallinje: { skærm: ['lys', 'Lys og farver'] },
+  stroem: { skærm: ['strom', 'Strøm og magneter'] },
+  magnetfelt: { hvorfor: 'magnetfelt', skærm: ['strom', 'Strøm og magneter'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
