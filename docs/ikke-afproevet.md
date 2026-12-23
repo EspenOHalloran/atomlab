@@ -285,13 +285,13 @@
   - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
   - *Titan:* Vælg Titan i bjælken, land, og tryk "🌊 Ned til søen". Se på jorden midt på vejen: Hopper den? Kig så ned og rundt på stranden. Ligger alle sten på jorden, og ser bredden naturlig ud? Se også på stenene oppe på kanten (i Høj er der flere end før).
   - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen. På Titan ligger stenene på jorden uden mørke ringe om dem.
-- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Forsiden er bygget, og turens første to trin prøves i nr. 55.*
+- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Forsiden er bygget, og turen prøves i nr. 55 og 58.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på "Den urolige nål". Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle.
-- **55. Ørsteds tur "Den urolige nål", trin 1-2 (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 52):** *Status prøve. Turen er halv, og det siger den selv til sidst.*
+- **55. Ørsteds tur "Den urolige nål", trin 1-2 (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 52 og 58):** *Status prøve.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd".
   - *Gør:* Sig ikke, hvordan man gør. Lad ham trække i tråden, stryge hen over kasserne og lege med dem bagefter.
   - *Se efter:* Ser han, at nålen rører sig i trin 1 (det er kun en lille smule)? Finder han selv på at stryge over kasserne? Ses gløden og nålen tydeligt på det mørke bord? Er kompasset stort nok på telefonen på højkant?
@@ -299,6 +299,12 @@
   - *Godt nok:* Han kan sige, at strømmen får nålen til at dreje, og at et stærkere batteri drejer den mere.
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
+- **58. Ørsteds tur "Den urolige nål", trin 3-4 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp, lige efter nr. 55):** *Status prøve. Turen er nu hel med to gæt. Laboratoriet bagefter har stadig kun kasserne.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd", og så videre til trin 3 og 4.
+  - *Gør:* Lad ham gætte og selv trække tingene ind over nålen. I trin 4 skal tråden ud forbi kompassets kant og ind under. Sig ikke, hvordan man gør.
+  - *Se efter:* Kan han se nålen gennem glasset, metallet og stenen? **Forstår han, at tråden først skal ud til siden, og at den bagefter ligger under kompasset?** (det mest usikre). Overrasker det ham, at nålen svinger over på den anden side? Er tingene store nok at ramme på telefonen på højkant?
+  - *Spørg bagefter:* Kunne noget stoppe kraften? Hvad skete der, da tråden kom ned under nålen?
+  - *Godt nok:* Han kan sige, at de fem ting ikke stoppede kraften, og at nålen drejer den anden vej, når tråden er under den.
 - **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.

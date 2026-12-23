@@ -4,7 +4,8 @@
 // Ø1 (23. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
 // Ø2 (23. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/oersted.js, tegningen i js/bog/oersted.js), laboratoriets
 // kapitel "Tråden" og tallene bag: strømmen fra kasserne, nålens udslag og trådens temperatur.
-import { STRØM, udslag } from '../strom.js';
+// Ø3 (23. december 2026): trin 3-4 (tingene imellem og tråden under nålen).
+import { AFSTAND, STRØM, udslag } from '../strom.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle fem opslag svarer på dette spørgsmål
@@ -35,9 +36,9 @@ export const OPSLAG = [
   { id: 'fortaelling', slags: 'scene', titel: 'Den urolige nål' },
 ];
 
-// Vejene fra "Det så du". Turen er kun halv, til Ø3 er lavet, og det står her. her: man bliver i opslaget, som er laboratoriet
+// Vejene fra "Det så du". Resten af bogen er på vej, til Ø4 giver den næste side. her: man bliver i opslaget, som er laboratoriet
 export const VEJE = {
-  sætning: 'Turen er kun halv færdig. De næste trin og resten af bogen er på vej.',
+  sætning: 'Resten af bogen er på vej.',
   veje: [
     { tekst: 'Leg med kasserne', her: true, primær: true },
     { tekst: 'Tag turen igen', igen: true },
@@ -53,13 +54,27 @@ export const strømMed = (antal) => (-STRØM * antal) / KASSER;
 export const SVAG_STRØM = -0.103;
 // Så meget drejer nålen med så mange kasser, i hele grader mod vest
 export const gradVest = (antal) => Math.round(-udslag({ strøm: strømMed(antal) }));
+// De fem ting i trin 3 (Experimenta s. 2: glas, metal, træ, vand og sten går kraften igennem). Pladen af metal er kobber: Jern
+// ville ændre kraften, og det siger trinets "Kan intet stoppe den?"
+export const TING = [
+  { id: 'glas', navn: 'glas' },
+  { id: 'træ', navn: 'træ' },
+  { id: 'metal', navn: 'metal' },
+  { id: 'vand', navn: 'vand' },
+  { id: 'sten', navn: 'sten' },
+];
+// Trin 4: afstanden, der giver det rigtige vandrette felt ved nålen, når tråden er til siden (i kompassets radier) og over (1) eller
+// under (-1) nålen. Feltet går som 1/r, og kun delen på tværs af linjen ned til tråden er vandret, så det bliver h/(h² + x²). Under
+// nålen er h negativ, og så vender feltet. Lige ved siden af er det kun op og ned, og det kan en kompasnål ikke følge
+const RADIUS = 5; // cm, kompassets
+export const trådCm = (side, højde) => { const h = højde * AFSTAND, x = side * RADIUS; return Math.abs(h) < 1e-6 ? Infinity : (h * h + x * x) / h; };
 // Trådens temperatur i kelvin. Den stråler det væk, strømmen giver: T⁴ følger strømmen i anden, så T følger kvadratroden. Rødt lys
 // kan ses fra ca. 800 K (4 kasser), og 1.850 K er hvidgult og under platins smeltepunkt (2.041 K)
 export const VARMEST = 1850;
 export const SYNLIG = 798;
 export const trådTemperatur = (antal) => Math.max(293, VARMEST * Math.sqrt(antal / KASSER));
 
-// Laboratoriet efter turen: kapitlet "Tråden" (Ø2). Ø3 giver "over, under og på tværs" og kapitlerne "Ting imellem" og "Andre nåle"
+// Laboratoriet efter turen: kapitlet "Tråden" (Ø2). Ø3b giver "over, under og på tværs" og kapitlerne "Ting imellem" og "Andre nåle"
 export const FRI = {
   igen: 'Fortæl det igen',
   kapitler: [
@@ -71,6 +86,6 @@ export const FRI = {
     kasser: (antal) => `${antal} af ${KASSER} kasser: Med minus mod nord drejer nålen ${gradVest(antal)}° mod vest.`,
   },
   // Skiltene i billedet (stilguiden B9)
-  skilte: { nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', minus: 'minus', plus: 'plus', batteri: 'batteri', løs: 'løs ende', tæller: (antal) => `${antal} af ${KASSER} kasser` },
+  skilte: { nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', minus: 'minus', plus: 'plus', batteri: 'batteri', løs: 'løs ende', over: 'over nålen', under: 'under nålen', før: 'før', tæller: (antal) => `${antal} af ${KASSER} kasser` },
   alt: 'Et bord set lige oppefra, tegnet som et gammelt kobberstik. I midten et kompas med nord opad. En metaltråd er spændt ud over nålen fra nord til syd og går til et batteri ved siden af. Den nordlige ende går til minus.',
 };

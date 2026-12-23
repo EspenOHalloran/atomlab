@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Ørsted Ø2).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Ørsted Ø3).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsted Ø2, turens trin 1-2** ([koden](../kode/opdagelser-oersted.md), Opus). "Begynd" står nu på Ørsteds forside. Trin 1 "Midt i timen": Man trækker trådens løse ende hen til batteriet, og nålen ryster en lille smule. Trin 2 "Tyve kasser": Man stryger hen over kasserne, tråden begynder at gløde, og nålen svinger 45° mod vest. Bagefter kan man lege med kasserne og tråden i laboratoriet. Kompasset er gjort større på den lille telefon (360×640). Status prøve (Ikke afprøvet nr. 55). **Mangler:** jeres blik på gløden på tabletten, og om han selv finder ud af at stryge.
+**Senest lavet (23. december 2026): Ørsted Ø3, turens trin 3-4** ([koden](../kode/opdagelser-oersted.md), Opus høj). Turen er hel. Trin 3 "Glas, træ og sten": Man gætter og trækker fem ting ind mellem tråden og nålen, og nålen bliver stående på 45°. Trin 4 "Under nålen": Man gætter og trækker tråden ud forbi kompassets kant og ind under, og nålen svinger over til 45° mod øst. "Det så du" har drejebogens tekster, og telegrafen er tjekket. Status prøve (Ikke afprøvet nr. 58). **Mangler:** jeres blik på, om man forstår at trække tråden ud til siden først, og laboratoriet (Ø3b).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -16,7 +16,7 @@
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
-6. **Ørsted** (bog nr. 4): Forsiden (Ø1) og turens trin 1-2 (Ø2) er lavet, status prøve. **Næste er Ø3** ([prompten](../prompt-oersted-4.md)). Jeres go til de seks valg i drejebogens afsnit 16 er givet 23. december 2026 ("Det er fine valg, byg bare videre på Ørsted").
+6. **Ørsted** (bog nr. 4): Forsiden (Ø1) og hele turen (Ø2 og Ø3) er lavet, status prøve. **Næste er Ø3b, laboratoriet** ([prompten](../prompt-oersted-4b.md)), og derefter Ø4, gåden. Jeres go til de seks valg i drejebogens afsnit 16 er givet 23. december 2026 ("Det er fine valg, byg bare videre på Ørsted").
 7. **Derefter** venter Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
