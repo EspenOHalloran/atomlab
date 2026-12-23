@@ -15,10 +15,10 @@ export const VINGE = 4.4; // fra navets midte til spidsen
 export const GEN_X = 3.3; // magneten og spolerne
 export const MØLLELAMPE = [8.3, 0, 1.4];
 const TÅRN_X = 0.5;
-const SKALA = 0.45; // magneten er den samme som i trin 4, bare mindre
-const SPOLE_IND = 1.35; // fra akslens midte til spolernes inderste ring
-const SPOLE_UD = 2.3;
-const SPOLE_R = 0.78;
+const SKALA = 0.54; // magneten er den samme som i trin 4, bare mindre
+const SPOLE_IND = 1.62; // fra akslens midte til spolernes inderste ring
+const SPOLE_UD = 2.5;
+const SPOLE_R = 0.86;
 const RINGE = 4;
 const MEST = ROLIG ? 0.6 * 2 * Math.PI : MØLLE.mest;
 const VIND = ROLIG ? 0.45 * 2 * Math.PI : MØLLE.vind;
@@ -56,11 +56,12 @@ function vingestykke(r0, r1, n) {
 
 // Hatten: en skal om akslen, skåret op ud mod kameraet. Profilen er [radius, plads langs akslen], og snitfladerne lukkes for sig
 function lavHat(gruppe) {
-  const yde = [[0.5, -2.3], [1.35, -2.3], [1.62, -2.1], [2.35, 0], [2.62, 1.8], [2.66, 4.4], [2.3, 5.2], [1.3, 5.6], [0.001, 5.72]];
-  const inde = [[0.001, 5.56], [1.24, 5.44], [2.17, 5.08], [2.5, 4.36], [2.46, 1.8], [2.2, 0], [1.5, -2.02], [1.28, -2.16], [0.5, -2.16]];
-  const punkter = [...yde, ...inde, yde[0]].map(([r, x]) => new THREE.Vector2(r, x));
+  const blød = (p) => new THREE.SplineCurve(p.map(([r, x]) => new THREE.Vector2(r, x))).getPoints(26);
+  const yde = blød([[1.3, -2.3], [1.62, -2.12], [2.42, 0], [2.86, 1.9], [2.9, 4.2], [2.5, 5.2], [1.3, 5.72], [0.001, 5.85]]);
+  const inde = blød([[0.001, 5.69], [1.24, 5.56], [2.37, 5.08], [2.74, 4.16], [2.7, 1.9], [2.27, 0], [1.5, -2.04], [1.24, -2.16]]);
+  const punkter = [new THREE.Vector2(0.5, -2.3), ...yde, ...inde, new THREE.Vector2(0.5, -2.16), new THREE.Vector2(0.5, -2.3)];
   const [fra, bue] = [(66 * Math.PI) / 180, (190 * Math.PI) / 180];
-  const hvid = mat(0xe9eef6, 0.42, 0.05, { side: THREE.DoubleSide, emissive: 0x1a2230, emissiveIntensity: 0.5 });
+  const hvid = mat(0x66738a, 0.55, 0.05, { side: THREE.DoubleSide });
   const skal = net(new THREE.LatheGeometry(punkter, LAV_KVALITET ? 28 : 48, fra, bue).rotateZ(-Math.PI / 2), hvid, gruppe, 0, NAV.y, 0);
   skal.receiveShadow = true;
   const snit = mat(0x59c8ff, 0.5, 0, { side: THREE.DoubleSide, emissive: 0x2a8cff, emissiveIntensity: 0.35 });
@@ -78,15 +79,15 @@ function lavHat(gruppe) {
 
 // Vinden: tynde, lyse striber, der blæser gennem vingerne. Hver stribe er et smalt bånd langs x, vendt mod kameraet i shaderen
 function lavVind(gruppe) {
-  const antal = LAV_KVALITET ? 26 : 44;
+  const antal = LAV_KVALITET ? 38 : 60;
   const [sted, om, idx] = [[], [], []];
   let frø = 11;
   const tal = () => (frø = (frø * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < antal; i++) {
-    const [v, r, start, l] = [tal() * 2 * Math.PI, 0.6 + Math.sqrt(tal()) * 4.6, tal(), 2.2 + tal() * 2.6];
+    const [v, r, start, l, lys] = [tal() * 2 * Math.PI, 0.6 + Math.sqrt(tal()) * 4.6, tal(), 2.2 + tal() * 2.6, 0.6 + 0.4 * tal()]; // lys: også lidt forskellig fart
     for (let k = 0; k <= 8; k++) for (const s of [-1, 1]) {
       sted.push(k / 8, s, start);
-      om.push(NAV.y + r * Math.cos(v), r * Math.sin(v), l, 0.75 + 0.5 * tal());
+      om.push(NAV.y + r * Math.cos(v), r * Math.sin(v), l, lys);
       if (k < 8 && s > 0) { const n = i * 18 + k * 2; idx.push(n, n + 1, n + 2, n + 2, n + 1, n + 3); }
     }
   }
@@ -104,7 +105,7 @@ function lavVind(gruppe) {
       varying float vTvaers;
       varying float vLys;
       void main() {
-        float hoved = mix(-15.0, 15.0, fract(position.z + uTid * 0.34 * mix(0.85, 1.15, aOm.w - 0.5)));
+        float hoved = mix(-15.0, 15.0, fract(position.z + uTid * 0.4 * aOm.w));
         float x = hoved - aOm.z * (1.0 - position.x);
         float bag = smoothstep(uNavX, uNavX + 5.0, x);
         float sving = bag * 0.5 * sin(x * 1.1 + position.z * 20.0);
@@ -112,7 +113,7 @@ function lavVind(gruppe) {
         vec4 q = modelViewMatrix * vec4(p, 1.0);
         vec3 langs = normalize((modelViewMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
         vec3 ud = normalize(cross(langs, normalize(-q.xyz)));
-        q.xyz += ud * position.y * 0.055;
+        q.xyz += ud * position.y * 0.05;
         vLangs = position.x;
         vTvaers = position.y;
         vLys = aOm.w * smoothstep(-14.0, -9.0, x) * (1.0 - smoothstep(2.0, 11.0, x)) * mix(1.0, 0.45, bag);
@@ -142,17 +143,17 @@ export function lavMoelle(alt) {
   const messing = mat(0xd2a24c, 0.27, 0.9);
   const mørk = mat(0x2a1a12, 0.55, 0.05);
   const stål = mat(0xcfd5df, 0.25, 0.9);
-  const hvid = mat(0xf2f5fb, 0.4, 0.05, { emissive: 0x222a38, emissiveIntensity: 0.6 });
-  const rødMat = mat(0xe23025, 0.4, 0.05, { emissive: 0x5a0a06, emissiveIntensity: 0.7 });
+  const hvid = mat(0x98a3b6, 0.5, 0.05);
+  const rødMat = mat(0xb3261e, 0.45, 0.05);
 
   // ---------- Tårnet, hatten og akslen ----------
   net(new THREE.CylinderGeometry(1.75, 1.9, 0.34, 48), mørk, gruppe, TÅRN_X, 0.17, 0);
-  net(new THREE.CylinderGeometry(0.5, 0.74, NAV.y - 2.6, 36), hvid, gruppe, TÅRN_X, (NAV.y - 2.6) / 2 + 0.2, 0);
+  net(new THREE.CylinderGeometry(0.5, 0.74, NAV.y - 2.7, 36), hvid, gruppe, TÅRN_X, (NAV.y - 2.7) / 2 + 0.2, 0);
   lavHat(gruppe);
   for (const x of [-1.5, 1.2]) { // lejerne, akslen hviler i
     net(new THREE.TorusGeometry(0.3, 0.11, 12, 32).rotateY(Math.PI / 2), messing, gruppe, x, NAV.y, 0);
     const h = x < 0 ? 1.35 : 2.05;
-    net(new THREE.BoxGeometry(0.2, h, 0.34), messing, gruppe, x, NAV.y - 0.36 - h / 2, 0);
+    net(new THREE.BoxGeometry(0.2, h, 0.34), mørk, gruppe, x, NAV.y - 0.36 - h / 2, 0);
   }
 
   // ---------- Det, der drejer: vingerne, akslen og magneten ----------
@@ -165,7 +166,7 @@ export function lavMoelle(alt) {
   const vinger = [0, 1, 2].map((i) => {
     const arm = new THREE.Group();
     arm.position.x = NAV.x;
-    arm.rotation.x = (i * 2 * Math.PI) / 3;
+    arm.rotation.x = (i * 2 * Math.PI) / 3 + 0.47; // så en vinge står i den gule ring fra start
     const blad = new THREE.Group(); // drejer om sin egen akse, så vinden skubber den rigtige vej (det gør rigtige møllers vinger også)
     arm.add(blad);
     for (const [g, m] of dele) net(g, m, blad);
@@ -196,13 +197,13 @@ export function lavMoelle(alt) {
   };
   const nede = spole(-SPOLE_UD, -SPOLE_IND);
   const oppe = spole(SPOLE_IND, SPOLE_UD);
-  const bund = NAV.y - 2.16;
+  const bund = NAV.y - 2.3;
   const punkter = [
     ...tæt(vej([V(lx - 0.6, 0.22, lz + 0.35), V(TÅRN_X + 0.3, 0.22, 2.3), V(TÅRN_X + 0.12, 0.55, 0.86), V(TÅRN_X + 0.12, bund, 0.66), V(GEN_X - 1.3, bund - 0.12, 0.66), nede[0]])),
     ...nede,
-    ...tæt(vej([nede.at(-1), V(GEN_X, NAV.y - SPOLE_IND, 1.25), V(GEN_X + 1.55, NAV.y - 0.9, 0.5), V(GEN_X + 1.55, NAV.y + 0.9, 0.5), V(GEN_X, NAV.y + SPOLE_IND, 1.25), oppe[0]])),
+    ...tæt(vej([nede.at(-1), V(GEN_X, NAV.y - SPOLE_IND, 1.25), V(GEN_X + 1.7, NAV.y - 0.9, 0.3), V(GEN_X + 1.7, NAV.y + 0.9, 0.3), V(GEN_X, NAV.y + SPOLE_IND, 1.25), oppe[0]])),
     ...oppe,
-    ...tæt(vej([oppe.at(-1), V(GEN_X - 1.3, NAV.y + 2.1, 0.4), V(GEN_X - 1.5, NAV.y + 0.4, -1.5), V(TÅRN_X + 0.9, bund + 0.2, -0.5), V(TÅRN_X - 0.36, bund, 0.5), V(TÅRN_X - 0.4, 0.55, 0.78), V(TÅRN_X - 0.5, 0.22, 3.1), V(lx + 0.6, 0.22, lz + 1.1), V(lx + 0.6, 0.22, lz)])),
+    ...tæt(vej([oppe.at(-1), V(GEN_X - 1.4, NAV.y + 2.2, 0.3), V(GEN_X - 1.5, NAV.y + 0.4, -1.5), V(TÅRN_X + 0.9, bund + 0.2, -0.5), V(TÅRN_X - 0.36, bund, 0.5), V(TÅRN_X - 0.4, 0.55, 0.78), V(TÅRN_X - 0.5, 0.22, 3.1), V(lx + 0.6, 0.22, lz + 1.1), V(lx + 0.6, 0.22, lz)])),
   ].filter((p, i, l) => !i || p.distanceTo(l[i - 1]) > 1e-3);
   const kreds = lavKreds(gruppe, punkter, { tyk: 0.1, afstand: 0.46, kugle: 0.085 });
 
@@ -274,7 +275,7 @@ export function lavMoelle(alt) {
     linjer.material.opacity = felt;
     linjer.visible = felt > 0.01;
     const s = vind.material.uniforms.uStyrke;
-    s.value += ((blæser ? 1.15 : 0) - s.value) * (1 - Math.exp(-dt / (blæser ? 0.5 : 0.2)));
+    s.value += ((blæser ? 0.85 : 0) - s.value) * (1 - Math.exp(-dt / (blæser ? 0.5 : 0.2)));
     vind.visible = s.value > 0.01;
     vind.material.uniforms.uTid.value += dt * (ROLIG ? 0.3 : 1);
     // Vinket

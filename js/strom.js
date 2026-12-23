@@ -416,7 +416,7 @@ function navneNu() {
 }
 // Hvor navnet står: over tingen (−1) eller under den (1)
 const PLADS = { afbryder: [1, 0, 0.1, 6.0], batteri: [1, -3.6, 0.1, 6.0], naal: [1, -4.9, 0.4, 0.4], ledning: [-1, 4.4, 0.5, NÅL.z], nord: [1, 3.9, 0.5, NÅL.z + 0.4], magnet: [1, 0, AKSE - 1.9, 0], spole: [1, 0, 0.1, 1.9], lampe: [-1, -0.6, 5.7, -5.2],
-  vinger: [1, NAV.x, NAV.y - VINGE - 0.3, 0], drejemagnet: [1, GEN_X + 2.6, NAV.y + 0.4, 1.4], spoler: [1, GEN_X, NAV.y - 2.9, 1], moellelampe: [-1, MØLLELAMPE[0], 5.7, MØLLELAMPE[2]] };
+  vinger: [1, NAV.x, NAV.y - VINGE - 0.3, 0], drejemagnet: [1, GEN_X + 2.1, NAV.y + 0.4, 1.4], spoler: [1, GEN_X, NAV.y - 2.9, 1], moellelampe: [-1, MØLLELAMPE[0], 5.7, MØLLELAMPE[2]] };
 PLADS.afbryder[1] = 4.2;
 
 function tegnMærker() {

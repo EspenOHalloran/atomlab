@@ -148,10 +148,13 @@ export const MERE = [
   '<b>Strømmens retning er en aftale:</b> Man siger, at strømmen løber fra plus til minus. Aftalen er fra 1700-tallet, længe før nogen kendte elektronen. Elektronerne løber den anden vej, som du ser i ledningen.',
   '<b>Tallene:</b> Ledningens magnetfelt falder til det halve, når afstanden bliver dobbelt så stor. 1,7 ampere giver ca. 17 mikrotesla 2 cm væk, og det er lige så stærkt som den vandrette del af Jordens magnetfelt i Danmark.',
   '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
+  '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
 ];
 
 export const ÆRLIGT = [
   '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de langsommere end en snegl. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
   '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
   '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
+  '<b>Spolen og lampen:</b> Lampen er to lysdioder, en rød og en grøn, der vender hver sin vej. En rigtig spole skal have hundredvis af ringe, før en magnet i hånden kan få dem til at lyse. Her er der ti, så du kan se elektronerne.',
+  '<b>Vindmøllen</b> er forenklet. En stor vindmølle drejer meget langsommere, og ofte sidder der et gear mellem vingerne og generatoren. I nogle møller er magneten en fast magnet. I andre er den en spole med strøm i, en elektromagnet.',
 ];

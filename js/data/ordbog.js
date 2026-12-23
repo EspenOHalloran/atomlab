@@ -1062,6 +1062,12 @@ export const ORDBOG = [
     former: ['spole', 'spolen'],
     tekst: 'En ledning, der er viklet rundt i mange ringe. Løber der strøm i den, virker den som en magnet. Og bevæger en magnet sig ind i den eller ud af den, bliver der skubbet strøm gennem ledningen.',
   },
+  // Strøm og magneter, turens trin 5 (docs/fakta-strom-og-lys.md afsnit 5)
+  {
+    id: 'generator', ord: 'Generator',
+    former: ['generator', 'generatoren', 'generatorer', 'generatorerne'],
+    tekst: 'En maskine, der laver bevægelse om til strøm. Indeni drejer en magnet tæt forbi spoler af ledning, så elektronerne i ledningen bliver skubbet frem og tilbage. Vind, vand eller damp kan dreje den.',
+  },
   // Spor Måner, "Under isen" trin 3 (docs/drejebog-maaner.md afsnit 14). Over 100: Porco m.fl. 2014 (101 gejsere).
   {
     id: 'fontaene', ord: 'Fontæne',
