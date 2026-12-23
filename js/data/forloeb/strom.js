@@ -15,7 +15,7 @@ export const NÅLEN = {
     {
       id: 'taend',
       fokus: 'hele',
-      spørg: 'Kompasnålen er en lille magnet, der peger mod nord. Ledningen over den er af kobber, som ikke er magnetisk. Hvad gør nålen, når der løber strøm i ledningen?',
+      spørg: 'Kompasnålen peger mod nord. Ledningen over den er af kobber, som ikke er magnetisk. Hvad gør nålen, når der løber strøm?',
       gæt: {
         valg: [
           { tekst: 'Ingenting', efter: 'Prøv det!', svar: 'Det lyder rimeligt, for kobber er ikke magnetisk. Men strømmen ændrer noget.' },

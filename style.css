@@ -1437,7 +1437,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #stromStyrke { width: 100%; height: 44px; margin: 0 0 8px; }
 #stromTal dd { font-variant-numeric: tabular-nums; }
 #strom .strom-mærke { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #e8eefc; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }
-#strom .strom-mærke.strom-nord { color: #ffb3a8; } #strom .strom-nord::after { content: " →"; }
+#strom .strom-mærke.strom-nord { color: #ffb3a8; }
 .ikon-strom { background: radial-gradient(circle at 50% 50%, rgba(255, 224, 168, 0.2), rgba(255, 255, 255, 0.03)); }
 .ikon-strom::before { content: ""; position: absolute; inset: 8px; border: 2px solid #d2a24c; border-radius: 50%; }
 .ikon-strom::after { content: ""; position: absolute; left: calc(50% - 4px); top: 11px; bottom: 11px; width: 8px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, #ff5a4d 50%, #eef2fa 50%); transform: rotate(38deg); }
