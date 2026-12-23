@@ -17,7 +17,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 
 ## Senest lavet
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Bænken fra Blender (23. december 2026, prøvelistens nr. 69, status: venter på jeres valg):** Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. Den vises kun med `?baenk=blender` i adressen. Alle andre har den gamle. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
+**Bænken fra Blender (23. december 2026, prøvelistens nr. 69, jeres valg: "Ja", alle skal have den, se [prompten](../prompt-kvante-blender-4.md)):** Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. Den vises kun med `?baenk=blender` i adressen. Alle andre har den gamle. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
 - **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
 
 Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
