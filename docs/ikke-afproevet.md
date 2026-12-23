@@ -285,10 +285,18 @@
   - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
   - *Titan:* Vælg Titan i bjælken, land, og tryk "🌊 Ned til søen". Se på jorden midt på vejen: Hopper den? Kig så ned og rundt på stranden. Ligger alle sten på jorden, og ser bredden naturlig ud? Se også på stenene oppe på kanten (i Høj er der flere end før).
   - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen. På Titan ligger stenene på jorden uden mørke ringe om dem.
-- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Kun forsiden er bygget. Turen er på vej, og det står nederst i bogen.*
+- **52. Ørsteds forside og hylden med syv bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve. Forsiden er bygget, og turens første to trin prøves i nr. 55.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, og tryk på "Den urolige nål". Vend tabletten og telefonen begge veje.
   - *Se efter:* Kan I kende Ørsteds blågrå ryg med kobber fra Tychos blå? Kan titlerne læses på telefonen (på langs er omslagene blevet smallere)? Er den nye skrift rar at læse, også det lille på telefonen?
+  - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre?
+  - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle.
+- **55. Ørsteds tur "Den urolige nål", trin 1-2 (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 52):** *Status prøve. Turen er halv, og det siger den selv til sidst.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › "Begynd".
+  - *Gør:* Sig ikke, hvordan man gør. Lad ham trække i tråden, stryge hen over kasserne og lege med dem bagefter.
+  - *Se efter:* Ser han, at nålen rører sig i trin 1 (det er kun en lille smule)? Finder han selv på at stryge over kasserne? Ses gløden og nålen tydeligt på det mørke bord? Er kompasset stort nok på telefonen på højkant?
+  - *Spørg bagefter:* Hvad skulle der til, for at nålen drejede? Hvad skete der med tråden, da batteriet blev stærkere?
+  - *Godt nok:* Han kan sige, at strømmen får nålen til at dreje, og at et stærkere batteri drejer den mere.
   - *Spørg bagefter:* Får spørgsmålet "Hvorfor drejede kompasnålen?" ham til at ville bladre videre? Forstod han, at resten af bogen kommer senere?
   - *Godt nok:* Alle syv bøger og linjen under hylden kan ses uden at rulle, og ingen tror, at bogen er i stykker.
 - **54. Reaktoren: teksten, svinget og glimtene (Tab A11 eller pc, ca. 3 min):** *Status prøve. Tre små fejl er rettet.*

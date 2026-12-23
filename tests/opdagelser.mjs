@@ -77,7 +77,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, 
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 6) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2) og Newton (N2)
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 7) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2) og Ørsted (Ø2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -457,6 +457,25 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const alene = [];
   for (const x of byggede()) { const y = await x.tekster(); if (y.OPSLAG.length === 1 && !/på vej/.test(y.FORSIDE.påVej ?? '')) alene.push(x.id); }
   tjek('en bog, der kun har forsiden, har linjen om, at resten er på vej', !alene.length, alene.join());
+}
+// Ørsteds tur (Ø2, docs/drejebog-oersted.md afsnit 5): udslaget følger kasserne og er 45° mod vest med tyve, gløden begynder først efter
+// et par kasser og er under platins smeltepunkt, og teksterne lover kun det, trin 1-2 har vist (ikke ringen og ikke de fem ting)
+{
+  const b = bogMed('oersted'), t = await b.tekster(), fl = forløbMed(b.forløb);
+  const { udslag, feltVedNål, svingNål } = await import('../js/data/strom.js');
+  const g = Array.from({ length: 21 }, (_, n) => udslag({ strøm: t.strømMed(n) }));
+  const n = { v: 0, fart: 0 };
+  let størst = 0;
+  for (let i = 0; i < 400; i++) { svingNål(n, feltVedNål({ strøm: t.SVAG_STRØM }), 0.02); størst = Math.min(størst, n.v); }
+  const T = g.map((_, i) => t.trådTemperatur(i));
+  tjek('Ørsteds kasser: tyve giver 45° mod vest (minus mod nord), hver kasse giver mere end den forrige, og ingen giver 0. Det lille batteri ryster nålen ca. 5° mod vest, og så falder den til ro på under 4°',
+    t.KASSER === 20 && Math.abs(g[20] + 45) < 0.6 && t.gradVest(20) === 45 && t.gradVest(10) === 27 && Math.abs(g[0]) < 1e-9 && g.every((x, i) => !i || x < g[i - 1])
+    && Math.abs(størst * 180 / Math.PI + 5) < 0.3 && n.v < 0 && Math.abs(n.v * 180 / Math.PI) < 4, JSON.stringify({ g20: g[20], størst: størst * 180 / Math.PI, ro: n.v * 180 / Math.PI }));
+  tjek('Ørsteds tråd: den lyser fra 4 kasser, bliver varmere for hver kasse og er under platins smeltepunkt (2.041 K) med tyve', T[3] < t.SYNLIG && T[4] > t.SYNLIG && T.every((x, i) => i < 2 || x > T[i - 1]) && T[20] === t.VARMEST && t.VARMEST < 2041, JSON.stringify(T));
+  const alt = JSON.stringify([fl, t.VEJE, t.FRI]);
+  tjek('Ørsteds tur: trin 1-2 uden gæt, minus står, når nålen drejer mod vest, "Det så du" siger ærligt, at turen er halv, og intet røber det, der kommer (ringen, magnetfeltet, under nålen, de fem ting)',
+    fl?.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser' && fl.trin.every((x) => !x.gæt && x.mereSpørg && x.mere) && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
+    && /halv/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag) && !/magnetfelt|i ring|rundt om tråden|under nålen|glas|(?<![a-zæøå])sten\b/i.test(alt), alt);
 }
 // Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
 // bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
@@ -1571,6 +1590,76 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   }
   tjek('Newtons tur på 844×390 med "reducer bevægelse": "Næste ›" kaster selv, stenen når frem i alle fire trin (de to streger er mødt med det samme), og linjen ruller ikke',
     mål[0].landet === 3 && mål[1].rundet === 1 && mål[2].nået && mål[3].nået && mål[3].sammen === 1 && mål.every((m) => !m.rulles && m.lærred >= 140 && m.inde), JSON.stringify(mål));
+  await ctx.close();
+}
+
+// Ørsteds tur (Ø2): den løse ende trækkes med musen, kasserne stryges, og laboratoriet kan det samme
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloebstart#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  const T = () => O(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), l: atomlabTest.opdagelser.scene().lærred(), fase: atomlabTest.opdagelser.forløb.fase() }));
+  const spol = (s) => O((s) => { atomlabTest.opdagelser.scene().spol(s); return atomlabTest.opdagelser.scene().tilstand(); }, s);
+  const træk = async (fra, til) => { const { l } = await T(); await page.mouse.move(l.x + fra[0], l.y + fra[1]); await page.mouse.down(); await page.mouse.move(l.x + til[0], l.y + til[1], { steps: 5 }); await page.mouse.up(); };
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('oersted'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'den-urolige-naal' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'kreds');
+  await page.waitForTimeout(500); // linjen under scenen er på plads
+  const a = await T();
+  await træk(a.ende, [a.ende[0] + 15, a.ende[1] - 5]); // for kort: et vink, og ingen strøm
+  const kort = { ...(await spol(2)), linje: await O(() => document.querySelector('.forløb-linje')?.textContent) };
+  await træk(a.ende, a.plus);
+  const lukket = await T();
+  const så1 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  const ro1 = await spol(6);
+  tjek('Ørsteds tur: "Begynd" starter "Midt i timen", et for kort træk giver et vink og ingen strøm, og når enden ligger på batteriet, drejer nålen en smule mod vest',
+    startet && !a.lukket && a.grader === 0 && !kort.lukket && kort.grader === 0 && /lyseblå ring på batteriet/.test(kort.linje) && lukket.lukket && så1 && ro1.grader < -3 && ro1.grader > -4, JSON.stringify({ a, kort, ro1 }));
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'kasser');
+  await page.waitForTimeout(400);
+  const k = await T();
+  await træk(k.kasser[0], k.kasser[18]); // ned ad den ene række
+  const ti = { ...(await spol(8)), fase: await O(() => atomlabTest.opdagelser.forløb.fase()) };
+  const k2 = await T();
+  await træk(k2.kasser[1], k2.kasser[19]);
+  const tyve = await spol(8);
+  const så2 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  tjek('Ørsteds tur: et strøg ned ad den ene række fylder ti kasser (nålen 27° mod vest, tråden orange), og den anden række giver tyve, 45° mod vest og en hvidgul tråd',
+    k.antal === 0 && k.lukket && k.T === 293 && ti.antal === 10 && ti.fase === 'gør' && Math.abs(ti.grader + 26.8) < 1 && Math.abs(ti.T - 1308) < 10 && tyve.antal === 20 && Math.abs(tyve.grader + 45.3) < 1 && Math.abs(tyve.T - 1850) < 10 && så2, JSON.stringify({ ti, tyve }));
+  await page.click('.forløb-linje .fl-næste');
+  await læsSlutKort(page, 'opdagelser');
+  await page.click('.færdig-kort button >> text=Leg med kasserne');
+  const iLab = await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
+  await page.waitForTimeout(300);
+  await page.click('#opdBog .ts-knapper >> text=Fyld alle');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().antal === 20, null, 15000);
+  const L = await T();
+  await page.mouse.click(L.l.x + L.kasser[7][0], L.l.y + L.kasser[7][1]); // et tryk på en fyldt kasse tømmer den
+  const nitten = { ...(await T()), linje: await O(() => document.querySelector('#opdBog .hs-linje').textContent) };
+  const L2 = await T();
+  await træk(L2.plus, [L2.plus[0] - 90, L2.plus[1] - 40]);
+  const løs = { ...(await spol(8)), linje: await O(() => document.querySelector('#opdBog .hs-linje').textContent), kontakt: await O(() => document.querySelector('#opdBog .nw-tyngde').getAttribute('aria-checked')) };
+  tjek('Ørsteds laboratorium: "Fyld alle" giver tyve, et tryk på en kasse tømmer den (43-44° med nitten), og trækkes tråden af batteriet, slukker den, nålen går tilbage til nord, og kontakten følger med',
+    iLab && L.antal === 20 && nitten.antal === 19 && /19 af 20 kasser: .* 44° mod vest/.test(nitten.linje) && !løs.lukket && Math.abs(løs.grader) < 1 && løs.T === 293 && /Tråden er løs/.test(løs.linje) && løs.kontakt === 'false', JSON.stringify({ nitten, løs }));
+  await ctx.close();
+}
+// Med "reducer bevægelse" på telefon på langs: "Næste ›" lukker kredsen og fylder kasserne i fire trin, og alt er på plads med det samme
+{
+  const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=den-urolige-naal#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
+  const mål = [];
+  for (const trin of ['kreds', 'kasser']) {
+    await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
+    if (trin === 'kasser') await page.evaluate(() => { window.antal = []; window.holdØje = setInterval(() => { const n = atomlabTest.opdagelser.scene().tilstand().antal; if (window.antal.at(-1) !== n) window.antal.push(n); }, 20); });
+    await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+    await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 15000);
+    mål.push(await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(), l = document.querySelector('.forløb-linje'), c = document.querySelector('#opdBog canvas').getBoundingClientRect(); return { grader: t.grader, R: t.R, kører: t.kører, rulles: l.scrollHeight > l.clientHeight + 1, lærred: Math.round(Math.min(c.width, c.height)), inde: c.bottom <= innerHeight + 0.5, inden: t.kasser.every(([x, y, b, h]) => x - b / 2 >= 0 && x + b / 2 <= c.width && y - h / 2 >= 0 && y + h / 2 <= c.height) }; }));
+    if (trin === 'kreds') await page.click('.forløb-linje .fl-næste');
+  }
+  const trin = await page.evaluate(() => { clearInterval(window.holdØje); return window.antal; });
+  tjek('Ørsteds tur på 844×390 med "reducer bevægelse": "Næste ›" lukker kredsen, fylder i fire trin (5, 10, 15 og 20), nålen står med det samme på 45° mod vest, og linjen ruller ikke',
+    trin.join() === '0,5,10,15,20' && Math.abs(mål[0].grader + 3.5) < 0.2 && Math.abs(mål[1].grader + 45.3) < 0.1 && mål.every((m) => !m.rulles && !m.kører && m.lærred >= 200 && m.R >= 60 && m.inde) && mål[1].inden, JSON.stringify({ trin, mål }));
   await ctx.close();
 }
 
