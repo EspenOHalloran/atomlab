@@ -63,7 +63,7 @@
 | Da Bohr døde, stod Einsteins kasse tegnet på tavlen i hans arbejdsværelse | Rovelli, *Reality Is Not What It Seems* (uddrag set 23. december 2026) | Ret sikker. "Aftenen før" er **ikke** bekræftet og bruges ikke |
 
 ## 5. Brevene (skal slås op, før de bruges)
-De tyske tekster ligger i Einsteins samlede papirer på `einsteinpapers.press.princeton.edu`, som var lukket i miljøet 23. december 2026. **Ingen tysk ordlyd her er bekræftet.** Det, der står på nettet, er oftest oversat til engelsk (og nogle gange oversat tilbage til tysk).
+De tyske tekster står i Einsteins samlede papirer (CPAE). **Princetons gratis udgave virker ikke længere:** `einsteinpapers.press.princeton.edu` blev åbnet i miljøet 23. december 2026, men alle tre prøvede adresser (`vol10-trans/176`, `vol10-doc/321` og `vol15-doc/760`) viser nu kun en side om en betalingsdatabase. Brevet fra 1920 står også i *Niels Bohr Collected Works* bd. 3 (archive.org `nielsbohrcollect0003bohr`, kun til udlån, så I kan selv låne den). **Ingen tysk ordlyd her er bekræftet.** Det, der står på nettet, er oftest oversat til engelsk (og nogle gange oversat tilbage til tysk).
 
 | Brev | Hvorfor | Hvor |
 |---|---|---|

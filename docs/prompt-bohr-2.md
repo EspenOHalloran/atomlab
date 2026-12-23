@@ -1,6 +1,6 @@
 # Prompt: Bohrs bog, B1 Forsiden
 
-*Skrevet 23. december 2026 af sessionen "Bohr: drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Valgene i drejebogens afsnit 16 er ubesvarede. Titlen (valg 1) er den eneste, B1 bruger: Er der ikke svaret, så brug anbefalingen "Det umulige atom".*
+*Skrevet 23. december 2026 af sessionen "Bohr: drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Valgene i drejebogens afsnit 16 er besvaret 23. december 2026 (anbefalingen i alle fire). Titlen er "Det umulige atom".*
 
 Navngiv chatten "Videnskabsfolkene · Bohr B1: Forsiden". Ny gren `claude/bohr-1` fra `main`.
 
@@ -25,5 +25,5 @@ Navngiv chatten "Videnskabsfolkene · Bohr B1: Forsiden". Ny gren `claude/bohr-1
 - `/faktatjek` på forsidens tekst mod [faktafilen](fakta-videnskabsfolk/bohr.md): Rutherfords kerne er fra 1911, så "to år før" skal passe med 1913. Skriv ikke, at Bohr *forklarede* noget: Han satte en regel.
 - Wikimedia svarer 429, når flere filer hentes lige efter hinanden. Vent mindst 10 sekunder.
 - Bohrs egne tekster er beskyttet til og med 2032. Intet foto af siden fra 1913.
-- Er `einsteinpapers.press.princeton.edu` blevet åbnet, så sig det til orkestratoren. Så kan brevene slås op i en lille session (drejebogen afsnit 9, ark 3 og 4). Citér aldrig et brev efter hukommelsen.
+- Brevene kan ikke læses på `einsteinpapers.press.princeton.edu` mere (kun en betalingsdatabase, faktafilen afsnit 5). Citér aldrig et brev efter hukommelsen.
 - Skriv prompten til B2 (turens trin 1-2) til sidst: `docs/prompt-bohr-3.md`.

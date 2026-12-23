@@ -219,10 +219,10 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket til drejebogen (23. dec
 
 **Det mest usikre:** 1) Om et barn forstår, at faldet er det, der *burde* ske. Skiltene "Sådan burde det være" og "Sådan er det" bærer det. 2) Spillets regel 1 skal føles som en regel i en leg, ikke som et regnestykke. 3) Syv opslag er flere end de andre bøger.
 
-## 16. Valgene (ubesvaret)
-*Skrevet, så de kan besvares uden at læse resten. Byggeriet af B1 kan begynde med anbefalingerne.*
+## 16. Valgene (besvaret)
+*Jeres svar 23. december 2026: "Bare gå med dine anbefalinger". Anbefalingen gælder i alle fire.*
 
-1. **Hvad skal bogen hedde?** Anbefaling: **"Det umulige atom"**, fordi atomet efter datidens regler burde falde sammen. Eller: "Reglen uden forklaring". **Ubesvaret.**
-2. **Hvor meget skal uenigheden med Einstein fylde?** Anbefaling: **halvdelen af bogen**, så den får syv sider (Einsteins har seks). Eller: én side om uenigheden og fem i alt. **Ubesvaret.**
-3. **Må man selv vælge side?** Bogen spørger "Hvem holder du med, Einstein eller Bohr?", og bagefter ser man, hvordan det gik. Der er intet rigtigt svar. Anbefaling: **ja**, det gør uenigheden til ens egen. Eller: bogen fortæller bare om den. **Ubesvaret.**
-4. **Hvor skal forsøget, der prøvede Einsteins idé, være?** Anbefaling: **begge steder:** en leg med ja/nej-sedler i bogen nu, og det store forsøg i 3D i Kvantefysik senere (jeres ønske fra november). Eller: kun i Kvantefysik. **Ubesvaret.**
+1. **Hvad skal bogen hedde?** Anbefaling: **"Det umulige atom"**, fordi atomet efter datidens regler burde falde sammen. Eller: "Reglen uden forklaring". **Valgt: anbefalingen.**
+2. **Hvor meget skal uenigheden med Einstein fylde?** Anbefaling: **halvdelen af bogen**, så den får syv sider (Einsteins har seks). Eller: én side om uenigheden og fem i alt. **Valgt: anbefalingen.**
+3. **Må man selv vælge side?** Bogen spørger "Hvem holder du med, Einstein eller Bohr?", og bagefter ser man, hvordan det gik. Der er intet rigtigt svar. Anbefaling: **ja**, det gør uenigheden til ens egen. Eller: bogen fortæller bare om den. **Valgt: anbefalingen.**
+4. **Hvor skal forsøget, der prøvede Einsteins idé, være?** Anbefaling: **begge steder:** en leg med ja/nej-sedler i bogen nu, og det store forsøg i 3D i Kvantefysik senere (jeres ønske fra november). Eller: kun i Kvantefysik. **Valgt: anbefalingen.**

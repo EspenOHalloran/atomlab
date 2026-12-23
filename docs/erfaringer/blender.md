@@ -2,6 +2,13 @@
 
 *Fra Ørsteds bord og elektromagneten (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
 
+## Skal det laves i Blender? (jeres regel 23. december 2026)
+**Alt nyt 3D vurderes, før det bygges, og Claude afgør det.** Skriv én linje i planen eller PR'en: ja eller nej, og hvorfor.
+- **Ja taler for:** faste ting af metal, træ, lak, sten eller stof, som ses tæt på eller er midtpunktet (apparater, borde, sonder, værktøj), og som ellers ville blive grå klodser. Lyset står stille eller kan dæmpes.
+- **Nej taler for:** atomer, molekyler, celler, plasma, flammer, stråler, partikler og kloder (de laves af shadere og data), ting, der skifter form hele tiden, glas alene, og små ting i baggrunden. Det er også nej, hvis tabletten skal hente mere end ca. 0,6 MB, eller gevinsten ikke kan ses i en almindelig afstand.
+- **Blandet er tit bedst:** apparatet fra Blender, og lys, stråler og bevægelse i koden.
+- **Er svaret ja til noget helt nyt,** så byg det i Blender fra starten med en nødløsning, hvis filen ikke kan hentes. Skiftes noget ud, der allerede findes, vises det først med en adresse og før- og efter-billeder.
+
 ## Genbrug det her (fra 23. december 2026)
 - **Python:** `billeder/blender_faelles.py` har formerne, materialerne, rummet med lyset, bagningen og den pakkede `.glb`. **JS:** `js/blender/bagt.js` har shaderen, rummet og hentningen, `js/blender/hent.js` ventetiden og nødløsningen. **Billeder:** `trae`, `trae-flade` og `rum` i `billeder/strom/` kan bruges af et andet bord. Er bordet mindre end 27 enheder, så giv `sæt_rum` en `skala`.
 - **Tjek, at noget fælles er uændret:** Sammenlign shadernes tekst og tegnekald før og efter (den gamle udgave i et `git worktree` på en anden port), og sammenlign billederne med, hvor meget den gamle udgave afviger fra sig selv (stjernerne blinker, så 200-6.000 tal pr. billede er altid anderledes).
@@ -15,6 +22,10 @@
 - **Den samme model på flere borde:** Batteriet og afbryderen er bagt én gang og bruges to steder. Lyset passer, når det, der ikke er med på det andet bord (kompasset), ligger et andet sted på bordet, så det bagte lag kan deles i shaderen. Så skulle bordets billeder ikke bages igen.
 - **Skal noget hentes, før det kan vises, så vis ingenting halvt:** mørkt bord og "Henter …", og så det hele på én gang. Nødløsningen kommer efter 6 sekunder og bliver stående, så intet skifter under fingrene (`js/strom/hent-bord.js`). Prøv det med en test, der holder filen tilbage, til den får lov.
 
+- **Et andet bord med en stærkere lampe** (kvantebænken: 13 mod 3,3): Bag med 3,3, gør farverne tilsvarende mørkere, og løft `rumlys` lige så meget. Så passede lyset fra første forsøg.
+- **Former, der skal kunne ændres af en skyder,** kan stadig komme fra Blender: Punkterne flyttes i browseren, og kun kanterne er stive (`flyt` i `js/kvante/baenk-blender.js`). Mål hullerne med stråler i yderpunkterne.
+- **Vælg træets farve efter det, der skal ses.** Det lyse træ gjorde sprækkerne svære at se og tog blikket fra skærmen. Mål lysstyrken gennem sprækken, på væggen og på bordet før og efter.
+
 ## Faldgruber
 - **Udsynet (AO) skal bages på tingens rigtige plads.** Stativet og klemmen blev bagt i (0, 0, 0), midt inde i kompasset, og derfor var klemmerne matte. Kopien, der står på pladsen, skal skjules imens, ellers skygger den for sig selv.
 - **En lodret stang af messing blev orange,** for den spejler de mørke, varme vægge, mens foden spejler loftet. Den skal have sin egen tone i modellen. Får hele stativet den, bliver foden sølvfarvet.
@@ -23,3 +34,7 @@
 - **Lys, der er bagt som nul, kan ikke regnes tilbage.** Under batteriets sokkel var det bagte lys nul, og da spolen kom på bordet, stod der rødlige firkanter. Bag også det tomme bord (`lys-tom.webp`, 1 KB), og ton over til det. Se altid bordet igennem med alt det, der kan stå på det.
 - **Billeder i en shader tæller ikke med,** når hukommelsen måles på materialerne. Tallet var 29 MB og skulle være 42 MB. Lad modulet selv give listen over sine teksturer.
 - **Ret ikke i filerne, mens et billedværktøj kører:** Siden hentede halvdelen af den nye kode og stod stille.
+- **Stål, der står lodret, ligner træ,** for det spejler de varme vægge. Tonen `KOLD` (kølig og blålig) gør det til stål. Grå lak i varmt lampelys ligner pap: Giv den også en blålig tone.
+- **To plader, der mødes i en flade,** må ikke overlappe eller have en fas i samlingen. Så blinker en stiplet linje langs den. En liste på 1-2 pixel bliver også stiplet: Gør den større, eller fjern den.
+- **Et tal målt i to billeder** siger intet, hvis kameraet er flyttet bare 0,01: Striberne så ud til at være svagere på tabletten, men var helt ens. Giv det andet billede kameraets præcise plads fra det første.
+- **Flyttes punkterne i en pakket form,** skal `geometry.boundingBox` nulstilles. GLTFLoader sætter den i de pakkede tal, og så rammer stråler (tryk) ved siden af.
