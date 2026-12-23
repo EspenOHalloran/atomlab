@@ -194,7 +194,7 @@ export const KORT = [
   {
     // Wikipedia "Electromagnet" og "William Sturgeon": opfundet 1824, vist frem året efter. 7 ounce (ca. 200 g) løftede 9 pund (ca. 4 kg)
     id: 'sturgeon', bord: 'elmagnet', spørgsmål: 'Hvordan ved vi det?',
-    svar: 'Få år efter Ørsteds opdagelse, omkring 1824, viklede englænderen William Sturgeon en kobbertråd 18 gange rundt om et stykke jern, der var bøjet som en hestesko. Jernet vejede kun ca. 200 gram. Med strøm fra ét batteri løftede det ca. 4 kilo, og når strømmen blev afbrudt, slap det igen. Få år senere lavede Joseph Henry i USA meget stærkere magneter. Han isolerede ledningen med silke, så der var plads til mange flere ringe.',
+    svar: 'Få år efter Ørsteds opdagelse, omkring 1824, viklede englænderen William Sturgeon en kobbertråd 18 gange rundt om et stykke jern, der var bøjet som en hestesko. Jernet vejede kun ca. 200 gram. Med strøm fra ét batteri løftede det ca. 4 kilo, og når strømmen blev afbrudt, slap det igen. Omkring 1830 lavede Joseph Henry i USA meget stærkere magneter. Han isolerede ledningen med silke, så der var plads til mange flere ringe.',
   },
   {
     id: 'soem', bord: 'elmagnet', spørgsmål: 'Hvad gør sømmet?',
@@ -224,9 +224,9 @@ export const MERE = {
     '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
   ],
   elmagnet: [
-    '<b>Skrotkranen:</b> En kran på en skrotplads kan løfte biler og jern med en stor elektromagnet. Når føreren slukker for strømmen, falder jernet af igen. Det kan en almindelig magnet ikke.',
-    '<b>Døren:</b> Nogle døre holdes lukket af en elektromagnet i karmen. Et kort eller en kode afbryder strømmen, og så er døren åben. Går strømmen, åbner den også, så man altid kan komme ud.',
-    '<b>MR-skanneren</b> på hospitalet er en kæmpe elektromagnet, som man ligger inde i. De fleste er ca. 30.000 gange stærkere end Jordens magnetfelt. Spolen er så kold, at strømmen løber rundt uden modstand.',
+    '<b>Skrotkranen:</b> En kran på en skrotplads kan løfte tunge bunker af jern med en stor elektromagnet. Når føreren slukker for strømmen, falder jernet af igen. En almindelig magnet kan man ikke slukke.',
+    '<b>Døren:</b> Nogle døre holdes lukket af en elektromagnet i karmen. Et kort eller en kode afbryder strømmen, og så er døren åben. Går strømmen i hele huset, slipper magneten også.',
+    '<b>MR-skanneren</b> på hospitalet har en kæmpe elektromagnet, som man ligger inde i. I de fleste er magnetfeltet ca. 30.000 gange stærkere end Jordens. Spolen er så kold, at strømmen løber rundt uden modstand.',
     '<b>Der er en grænse:</b> Når næsten alle områder i jernet peger samme vej, hjælper mere strøm næsten ikke. Jernet er mættet. Det sker først ved langt mere strøm, end du har her.',
   ],
   dynamo: [
