@@ -1,5 +1,7 @@
 # Prompt: Bohrs bog, fakta og drejebog
 
+**Punkt 1 og 2 er lavet 23. december 2026** ([bohr.md](fakta-videnskabsfolk/bohr.md)). Resten (brevene, drejebogen og prompten til første byggetrin) står i [prompt-bohr-1b.md](prompt-bohr-1b.md).
+
 *Skrevet 23. december 2026 af orkestrator (22). Jeres go samme dag: "Ja, det er fint med bøgerne", og "Kan vi komme ind på Bohrs interaktion med Einstein og deres uenigheder?" og "Måske nogle af brevene?". Spor Videnskabsfolkene. **Model: Opus. Effort: xhigh** (i stedet for Fable). Kun dokumenter i denne session. Startes, når Ørsted Ø6 er merget.*
 
 Navngiv chatten "Videnskabsfolkene · Bohr: fakta og drejebog". Ny gren `claude/bohr-drejebog` fra `main`.

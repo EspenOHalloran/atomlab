@@ -1,6 +1,6 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Ørsted Ø6).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Bohrs faktagrundlag).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
@@ -17,7 +17,8 @@
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
 6. **Ørsted** (bog nr. 4) er færdig (Ø1-Ø6, 23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-oersted.md) afsnit 13 og nr. 68 i "Ikke afprøvet").
-7. **Derefter** venter Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
+7. **Bohr** (bog nr. 7) har jeres go fra 23. december 2026, med uenigheden med Einstein og brevene. **Faktagrundlaget er lavet** samme dag ([bohr.md](../fakta-videnskabsfolk/bohr.md), også rettighederne og Bells idé som et spil). **Næste er drejebogen:** [prompt-bohr-1b.md](../prompt-bohr-1b.md) (Opus xhigh, ny session). Brevenes tyske tekst mangler, fordi Princetons side var lukket.
+8. **Derefter** venter Curie og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
 Ingen åbne lige nu.
