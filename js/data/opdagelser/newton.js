@@ -7,6 +7,7 @@
 // bag den: kast(fart), kastR, stedEfter og omgangTekst.
 // N3 (22. december 2026): turens trin 3 "Ud til Månen" (tegningen i js/bog/newton-ud.js) og cirkelbanerne bag den.
 // N3b (23. december 2026): turens trin 4 "To ure" (tegningen i js/bog/newton-ure.js) og de to fald (stenFald og måneFald).
+// N5a (23. december 2026): siderne fra 1687 og tegningen fra 1728 (BOGEN).
 import { fastTal, vælgTrin } from '../levende-tal.js';
 
 // Bjergets top på vignetten, målt i jordradier fra Jordens midte: alt for højt, også på kobberstikket fra
@@ -61,6 +62,8 @@ export const OPSLAG = [
   { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
   // Gåden (N4): reglen for tyngden findes ved at prøve den mod Månens fald (js/bog/newton-gaade.js, lavGåde)
   { id: 'gaaden', slags: 'scene', titel: 'Månetesten' },
+  // Bogen selv (N5a): fire sider med otte glødende steder. "Om Newton" (N5b) kommer efter
+  { id: 'bogen', slags: 'sider', titel: 'Bogen fra 1687' },
 ];
 
 // Vejene fra "Det så du". Månetesten er den vigtige vej. her: man bliver i opslaget, som er laboratoriet (js/opdagelser.js)
@@ -289,6 +292,140 @@ export const GÅDE = {
   },
   // Newtons eget argument på s. 407. Kommer til sidst, efter del 2
   efter: { titel: 'Hvad nu hvis det var to forskellige kræfter?', tekst: 'Så ville begge trække i stenen, og den ville falde dobbelt så hurtigt. Det gør den ikke, skrev Newton. Altså er det den samme kraft.' },
+  videre: 'Se det i bogen fra 1687',
   løstFør: 'du har løst den før ✓',
   igen: 'Prøv igen',
+};
+
+// ---------- Bogen fra 1687 (N5a, drejebogen afsnit 7) ----------
+// Principia (London 1687), Smithsonian Libraries' eksemplar (CC0), og tegningen fra A Treatise of the System of the World
+// (London 1728), Wellcome Library (Public Domain Mark). Begge i KILDER.md, lavet med lav_bogsider.py newton. felter er stedets
+// firkanter i % af billedet [venstre, top, bredde, højde], målt med blækket i rækker. Teksten er læst på siderne og ikke i
+// OCR'en: det lange s er s, æ er ae, og accenterne er udeladt. Oversættelserne er vores egne
+// (docs/fakta-videnskabsfolk/newton-tekster.md). gaa og knap: et link til en anden bog under forklaringen (js/bog.js)
+export const BOGEN = {
+  titel: 'Bogen fra 1687',
+  intro: 'Philosophiae Naturalis Principia Mathematica (Naturens matematiske principper) blev trykt i London i 1687. Den er på latin, og den er svær. Newton skrev selv, at han først lavede en let udgave, så flere kunne læse den. Den sidste side her er fra den.',
+  næste: 'Næste side',
+  vælg: 'Tryk på et sted, der lyser. Så kommer Newtons tekst og vores oversættelse.',
+  stedLatin: 'Latin',
+  stedDansk: 'På dansk',
+  sprog: 'la',
+  sider: [
+    {
+      id: 's403', fane: 'Galileis måner', fil: 'billeder/biblioteket/newton-s403.webp', b: 1000, h: 1452,
+      alt: 'Side 403: øverst en tabel med tider og afstande for Jupiters fire måner og under den latin om planeterne.',
+      om: 'Først viser Newton, at Jupiters fire måner følger en regel. Det er dem, Galilei fandt 77 år før.',
+      steder: [
+        {
+          id: 'tabellen', navn: 'De fire måner', felter: [[30.9, 7.9, 36.7, 2.9], [6.5, 12.4, 87, 3.3], [26.5, 17.1, 45.9, 3], [2.4, 21.4, 94.1, 20.5]],
+          latin: 'Satellitum tempora periodica. … Distantiae Satellitum a centro Jovis.',
+          dansk: 'Månernes omløbstider … Månernes afstand fra Jupiters midte. Den første tid er Io: 1 døgn, 18 timer og 28⅗ minut. I dag måler man næsten det samme.',
+          gaa: 'opdagelser:galilei', knap: 'Læs Galileis bog',
+        },
+        {
+          id: 'kepler', navn: 'Keplers regel', felter: [[7.3, 76.4, 81, 3.1]],
+          latin: 'Haec a Keplero inventa ratio in confesso est apud omnes.',
+          dansk: 'Dette forhold, som Kepler fandt, er alle enige om. (Jo længere ude en planet er, jo længere tid er den om en omgang, efter en fast regel. Jupiters måner følger den samme regel.)',
+        },
+      ],
+    },
+    {
+      id: 's406', fane: 'Månen slippes', fil: 'billeder/biblioteket/newton-s406.webp', b: 1000, h: 1452,
+      alt: 'Side 406: en side latin med overskriften Prop. IV. Theor. IV. i midten og Månens afstand, 59, 60, 60 og en tredjedel, 62 og en halv og 56 og en halv, under den.',
+      om: 'Så tager han Månen, stopper den og slipper den i tankerne. Her står også de fem afstande fra Månetesten.',
+      steder: [
+        {
+          id: 'saetning', navn: 'Månen holdes i banen', felter: [[2.4, 38.6, 94, 3.2], [6.5, 41.4, 42.4, 2.8]],
+          latin: 'Lunam gravitare in terram, & vi gravitatis retrahi semper a motu rectilineo, & in orbe suo retineri.',
+          dansk: 'Månen er tung mod Jorden, og tyngdens kraft trækker den hele tiden væk fra den lige bevægelse og holder den i dens bane.',
+        },
+        {
+          id: 'slippes', navn: 'Hvis Månen blev sluppet', felter: [[89.5, 85.7, 6.7, 2.3], [2.1, 88.4, 94, 2.9], [1.9, 91.2, 94.3, 2.9], [1.8, 94, 76.3, 2.9]],
+          latin: '& si Luna motu omni privari fingatur, ac dimitti ut, urgente vi illa omni qua in Orbe suo retinetur, descendat in terram; haec spatio minuti primi cadendo describet pedes Parisienses 15 1⁄12.',
+          dansk: 'Forestil dig, at Månen mistede al sin fart og blev sluppet, så hele den kraft, der holder den i banen, trak den ned mod Jorden. Så ville den på ét minut falde 15 1⁄12 Paris-fod. (En Paris-fod var 32,5 cm, så det er 4,9 meter.)',
+        },
+      ],
+    },
+    {
+      id: 's407', fane: 'Den samme kraft', fil: 'billeder/biblioteket/newton-s407.webp', b: 1000, h: 1452,
+      alt: 'Side 407: latin med tallene 60 x 60 og 15 og en tolvtedel, navnet Hugenius i kursiv og længere nede overskriften Prop. V. Theor. V.',
+      om: 'Stenens tal kom fra Huygens. Det var det samme.',
+      steder: [
+        {
+          id: 'hugenius', navn: 'Huygens\' tal', felter: [[12, 24.4, 83.5, 2.8], [1.5, 27.2, 94.2, 3], [1.8, 30.1, 94, 2.9], [1.8, 32.9, 20.8, 2.4]],
+          latin: 'Atqui corpora in regionibus nostris vi gravitatis cadendo describunt tempore minuti unius secundi pedes Parisienses 15 1⁄12, uti Hugenius, factis pendulorum experimentis & computo inde inito, demonstravit',
+          dansk: 'Men her hos os falder ting på grund af tyngden 15 1⁄12 Paris-fod på ét sekund, som Huygens har vist med forsøg med penduler og beregninger ud fra dem.',
+          gaa: 'opdagelser:huygens', knap: 'Læs Huygens\' bog',
+        },
+        {
+          id: 'samme', navn: 'Det samme som tyngde', felter: [[23.2, 32.9, 72.6, 2.7], [1.9, 35.6, 63.8, 2.9]],
+          latin: '& propterea vis qua Luna in orbe suo retinetur, illa ipsa est quam nos gravitatem dicere solemus.',
+          dansk: 'Og derfor er den kraft, der holder Månen i dens bane, netop den, vi plejer at kalde tyngde.',
+        },
+      ],
+    },
+    {
+      id: 'bjerget', fane: 'Stenen fra bjerget', fil: 'billeder/biblioteket/newton-bjerget.webp', b: 1000, h: 1112,
+      alt: 'Et kobberstik fra 1728: Jorden som en skraveret kugle med et bjerg på toppen, mærket V. Buer går fra bjerget ned til D, E, F og G, én går hele vejen rundt, og udenom er to større ringe.',
+      om: 'Tegningen er fra den lette udgave. Den kom først på tryk i 1728, året efter Newtons død. Her er den på engelsk.',
+      // Tegningen har ingen tekst selv, så boksen siger, at teksten står på siderne ved siden af (fælden fra Rømer)
+      linjer: {
+        titel: 'Teksten til tegningen (s. 5-7)', linje: 'Den står på siderne før og efter tegningen.',
+        note: 'Newton skrev den lette udgave på latin, og her er den engelske oversættelse, der blev trykt i London i 1728. Den danske er vores egen. Det lange s (ſ) er skrevet som s, og gamle stavemåder står som i bogen: encreased, area\'s og highths.',
+      },
+      steder: [
+        {
+          id: 'buerne', navn: 'Stenens baner', felter: [[51, 15.9, 26.5, 27.2]], sprog: 'en', mærke: 'Engelsk',
+          latin: 'V D, V E, V F, the curve lines which a body would describe, if projected in an horizontal direction from the top of an high mountain, successively with more and more velocity.',
+          dansk: 'VD, VE og VF er de buede linjer, en ting ville følge, hvis den blev kastet vandret fra toppen af et højt bjerg med mere og mere fart. (Det er dem, du selv kastede. V er bjergets top, og C er Jordens midte. De to yderste ringe er ting, der bliver kastet fra endnu større højder.)',
+        },
+        {
+          id: 'rundt', navn: 'Hele vejen rundt', felter: [[17.6, 21.9, 17.2, 42.3], [34.8, 64.5, 31.4, 4.6]], sprog: 'en', mærke: 'Engelsk',
+          latin: 'it would reach at last quite beyond the circumference of the Earth, and return to the mountain from which it was projected.',
+          dansk: 'Til sidst ville den nå helt ud over Jordens rand og komme tilbage til det bjerg, den blev kastet fra.',
+        },
+      ],
+    },
+  ],
+  // Rækkerne til tegningen er engelske (sprog: 'en'), og felterne hedder latin som i de andre bøger
+  linjer: {
+    titel: 'Linje for linje',
+    linje: 'Hele teksten på latin og dansk, sætning for sætning.',
+    note: 'Oversættelsen fra latin er vores egen. De engelske oversættelser, man kan købe, bygger på en senere udgave, hvor Newton havde ændret både tekst og tal. Det lange s (ſ) er skrevet som s, og accenterne er udeladt.',
+    rækker: [
+      { side: 's403', linjer: 'Øverst', latin: 'Satellitum tempora periodica. 1d. 18h. 28′⅗. 3d. 13h. 17′ 9⁄10. 7d. 3h. 59′⅗. 16d. 18h. 5′⅕.', dansk: 'Månernes omløbstider: 1 døgn, 18 timer og 28⅗ minut. 3 døgn, 13 timer og 17 9⁄10 minut. 7 døgn, 3 timer og 59⅗ minut. 16 døgn, 18 timer og 5⅕ minut. (Det er Io, Europa, Ganymedes og Callisto.)' },
+      { side: 's403', linjer: 'Tabellen', latin: 'Distantiae Satellitum a centro Jovis. Ex Observationibus Cassini 5 · 8 · 13 · 23. Borelli 5⅔ · 8⅔ · 14 · 24⅔. Tounlei per Micromet. 5,51 · 8,78 · 13,47 · 24,72. Flamstedii per Microm. 5,31 · 8,85 · 13,98 · 24,23. Flamst. per Eclips. Satel. 5,578 · 8,876 · 14,159 · 24,903. Ex temporibus periodicis. 5,578 · 8,878 · 14,168 · 24,968. Semidiam. Jovis.', dansk: 'Månernes afstand fra Jupiters midte, målt i Jupiter-radier. Hver række er en astronoms målinger: Cassini, Borelli, Towneley og Flamsteed, der både målte dem i kikkerten og brugte månernes formørkelser. Den nederste række er regnet ud fra omløbstiderne, og den passer næsten præcis med den lige over.' },
+      { side: 's403', linjer: 'Under tabellen, linje 1-2', latin: 'Hypoth. VI. Planetas quinque primarios Mercurium, Venerem, Martem, Jovem & Saturnum Orbibus suis Solem cingere.', dansk: 'Hypotese 6. De fem hovedplaneter Merkur, Venus, Mars, Jupiter og Saturn går i deres baner rundt om Solen.' },
+      { side: 's403', linjer: 'Linje 3-6', latin: 'Mercurium & Venerem circa Solem revolvi ex eorum phasibus lunaribus demonstratur. Plena facie lucentes ultra Solem siti sunt, dimidiata e regione Solis, falcata cis Solem; per discum ejus ad modum macularum nonnunquam transeuntes.', dansk: 'At Merkur og Venus går rundt om Solen, ses på deres faser, der er som Månens. Når de er fulde, står de bag Solen, når de er halve, står de ud for den, og når de er et segl, står de foran den. Nogle gange går de hen over dens skive som pletter.' },
+      { side: 's403', linjer: 'Linje 6-9', latin: 'Ex Martis quoque plena facie prope Solis conjunctionem, & gibbosa in quadraturis, certum est quod is Solem ambit. De Jove etiam & Saturno idem ex eorum phasibus semper plenis demonstratur.', dansk: 'Mars er fuld, når den på himlen står tæt ved Solen, og lidt mindre end fuld, når den står en kvart omgang fra Solen, så det er sikkert, at den går rundt om Solen. For Jupiter og Saturn ses det samme på, at de altid er fulde.' },
+      { side: 's403', linjer: 'Linje 10-12', latin: 'Hypoth. VII. Planetarum quinque primariorum, & (vel Solis circa Terram vel) Terrae circa Solem tempora periodica esse in ratione sesquialtera mediocrium distantiarum a Sole.', dansk: 'Hypotese 7. De fem hovedplaneters omløbstider, og (enten Solens om Jorden eller) Jordens om Solen, vokser som middelafstanden til Solen i halvanden potens. (Omløbstiden gange sig selv følger altså afstanden gange sig selv to gange.)' },
+      { side: 's403', linjer: 'Linje 13-15', latin: 'Haec a Keplero inventa ratio in confesso est apud omnes. Eadem utique sunt tempora periodica, eaedemque orbium dimensiones, sive Planetae circa Terram, sive iidem circa Solem revolvantur.', dansk: 'Dette forhold, som Kepler fandt, er alle enige om. Omløbstiderne og banernes størrelser er jo de samme, hvad enten planeterne går rundt om Jorden eller om Solen.' },
+      { side: 's403', linjer: 'Linje 15-19', latin: 'Ac de mensura quidem temporum periodicorum convenit inter Astronomos universos. Magnitudines autem Orbium Keplerus & Bullialdus omnium diligentissime ex Observationibus determinaverunt: & distantiae mediocres, quae temporibus periodicis respondent, non', dansk: 'Om omløbstidernes længde er alle astronomer enige. Banernes størrelser har Kepler og Bullialdus bestemt mest omhyggeligt af alle ud fra målinger, og de middelafstande, der svarer til omløbstiderne, … (sætningen fortsætter på næste side: er næsten de samme som dem, de fandt)' },
+      { side: 's406', linjer: 'Linje 1-4', latin: '(-)tur D, vis a qua motus talis oriatur, sit reciproce ut D 2 4⁄243, id est reciproce ut ea ipsius D dignitas, cujus index est 2 4⁄243, hoc est in ratione distantiae paulo majore quam duplicata inverse, sed quae vicibus 60¾ propius ad duplicatam quam ad triplicatam accedit.', dansk: '(Siden begynder midt i en sætning. D er Månens afstand fra Jordens midte.) … så aftager den kraft, der giver sådan en bevægelse, som D opløftet til 2 4⁄243. Det er en lille smule mere end D · D, men det er 60¾ gange tættere på D · D end på D · D · D.' },
+      { side: 's406', linjer: 'Linje 4-6', latin: 'Tantillus autem accessus merito contemnendus est. Oritur vero ab actione Solis (uti posthac dicetur) & propterea hic negligendus est.', dansk: 'Så lille en forskel kan man med god grund se bort fra. Den kommer af, at Solen også trækker (det fortælles senere), og derfor springes den over her.' },
+      { side: 's406', linjer: 'Linje 7-9', latin: 'Restat igitur ut vis illa, quae ad Terram spectat, sit reciproce ut D²; id quod etiam plenius constabit, conferendo hanc vim cum vi gravitatis, ut fit in Propositione sequente.', dansk: 'Altså må den kraft, der peger mod Jorden, aftage med D gange sig selv. Det bliver endnu tydeligere, når man sammenligner den med tyngden, og det sker i den næste sætning.' },
+      { side: 's406', linjer: 'Sætning 4', latin: 'Prop. IV. Theor. IV. Lunam gravitare in terram, & vi gravitatis retrahi semper a motu rectilineo, & in orbe suo retineri.', dansk: 'Sætning 4. Månen er tung mod Jorden, og tyngdens kraft trækker den hele tiden væk fra den lige bevægelse og holder den i dens bane.' },
+      { side: 's406', linjer: 'Under sætning 4, linje 1-4', latin: 'Lunae distantia mediocris a centro Terrae est semidiametrorum terrestrium, secundum plerosque Astronomorum 59, secundum Vendelinum 60, secundum Copernicum 60⅓, secundum Kircherum 62½, & secundum Tychonem 56½.', dansk: 'Månens middelafstand fra Jordens midte er i jordradier: 59 efter de fleste astronomer, 60 efter Vendelin, 60⅓ efter Kopernikus, 62½ efter Kircher og 56½ efter Tycho.' },
+      { side: 's406', linjer: 'Linje 4-9', latin: 'Ast Tycho, & quotquot ejus Tabulas refractionum sequuntur, constituendo refractiones Solis & Lunae (omnino contra naturam Lucis) majores quam fixarum, idque scrupulis quasi quatuor vel quinque, auxerunt Parallaxin Lunae scrupulis totidem, hoc est quasi duodecima vel decima quinta parte totius parallaxeos.', dansk: 'Men Tycho, og alle, der følger hans tabeller over lysets brydning, regnede med, at luften bøjer lyset fra Solen og Månen mere end lyset fra fiksstjernerne (helt imod lysets natur), ca. fire eller fem bueminutter. Så blev Månens parallakse lige så meget for stor, altså ca. en tolvtedel eller en femtendedel. (Parallaksen er, hvor meget Månen ser ud til at flytte sig, når man ser den fra to steder. Den bruger man til at regne afstanden ud.)' },
+      { side: 's406', linjer: 'Linje 9-11', latin: 'Corrigatur iste error, & distantia evadet quasi 61 semidiametrorum terrestrium, fere ut ab aliis assignatum est.', dansk: 'Ret den fejl, og afstanden bliver ca. 61 jordradier, næsten som de andre har fundet.' },
+      { side: 's406', linjer: 'Linje 11-15', latin: 'Assumamus distantiam mediocrem sexaginta semidiametrorum; & Lunarem periodum respectu fixarum compleri diebus 27, horis 7, minutis primis 43, ut ab Astronomis statuitur; atque ambitum Terrae esse pedum Parisiensium 123249600, uti a Gallis mensurantibus nuper definitum est:', dansk: 'Lad os sige, at middelafstanden er 60 jordradier, at Månen er 27 døgn, 7 timer og 43 minutter om en omgang i forhold til fiksstjernerne, som astronomerne har fundet, og at der er 123.249.600 Paris-fod rundt om Jorden, som franskmændene for nylig har målt.' },
+      { side: 's406', linjer: 'Linje 15-18', latin: '& si Luna motu omni privari fingatur, ac dimitti ut, urgente vi illa omni qua in Orbe suo retinetur, descendat in terram; haec spatio minuti primi cadendo describet pedes Parisienses 15 1⁄12.', dansk: 'Forestil dig så, at Månen mistede al sin fart og blev sluppet, så hele den kraft, der holder den i banen, trak den ned mod Jorden. Så ville den på ét minut falde 15 1⁄12 Paris-fod.' },
+      { side: 's407', linjer: 'Linje 1-3', latin: '(Colligitur) hoc ex calculo, vel per Propositionem xxxvi Libri primi, vel (quod eodem recedit) per Scholium Propositionis quartae ejusdem Libri, confecto.', dansk: 'Det får man ved at regne, enten med sætning 36 i første bog eller (det giver det samme) med noten til sætning 4 i den samme bog.' },
+      { side: 's407', linjer: 'Linje 3-8', latin: 'Unde cum vis illa accedendo ad terram augeatur in duplicata distantiae ratione inversa, adeoque ad superficiem Terrae major sit vicibus 60 x 60 quam ad Lunam, corpus vi illa in regionibus nostris cadendo describere deberet spatio minuti unius primi pedes Parisienses 60 x 60 x 15 1⁄12, & spatio minuti unius secundi pedes 15 1⁄12.', dansk: 'Den kraft vokser, når man nærmer sig Jorden, omvendt som afstanden gange sig selv. Derfor er den 60 x 60 gange større ved Jordens overflade end ved Månen. En ting, der falder med den kraft her hos os, skulle altså falde 60 x 60 x 15 1⁄12 Paris-fod på ét minut og 15 1⁄12 fod på ét sekund.' },
+      { side: 's407', linjer: 'Linje 8-11', latin: 'Atqui corpora in regionibus nostris vi gravitatis cadendo describunt tempore minuti unius secundi pedes Parisienses 15 1⁄12, uti Hugenius, factis pendulorum experimentis & computo inde inito, demonstravit:', dansk: 'Men her hos os falder ting på grund af tyngden 15 1⁄12 Paris-fod på ét sekund, som Huygens har vist med forsøg med penduler og beregninger ud fra dem.' },
+      { side: 's407', linjer: 'Linje 11-12', latin: '& propterea vis qua Luna in orbe suo retinetur, illa ipsa est quam nos gravitatem dicere solemus.', dansk: 'Og derfor er den kraft, der holder Månen i dens bane, netop den, vi plejer at kalde tyngde.' },
+      { side: 's407', linjer: 'Linje 12-15', latin: 'Nam si gravitas ab ea diversa est, corpora viribus utrisque conjunctis Terram petendo duplo velocius descendent, & spatio minuti unius secundi cadendo describent pedes Parisienses 30 1⁄6: omnino contra experientiam.', dansk: 'For var tyngden en anden kraft, ville ting blive trukket mod Jorden af begge kræfter på én gang og falde dobbelt så hurtigt. På ét sekund ville de falde 30 1⁄6 Paris-fod, og det strider helt mod det, vi ser.' },
+      { side: 's407', linjer: 'Linje 16-20', latin: 'Calculus hic fundatur in Hypothesi quod Terra quiescit. Nam si Terra & Luna circa Solem moveantur, & interea quoque circa commune gravitatis centrum revolvantur: distantia centrorum Lunae ac Terrae ab invicem erit 60½ semidiametrorum terrestrium; uti computationem (per Prop. LX. Lib. I.) ineunti patebit.', dansk: 'Regnestykket går ud fra, at Jorden står stille. Hvis Jorden og Månen bevæger sig om Solen og samtidig går rundt om deres fælles tyngdepunkt, bliver afstanden mellem Månens og Jordens midte 60½ jordradier. Det kan man se, hvis man regner det ud (med sætning 60 i første bog).' },
+      { side: 's407', linjer: 'Sætning 5', latin: 'Prop. V. Theor. V. Planetas circumjoviales gravitare in Jovem, & circumsolares in Solem, & vi gravitatis suae retrahi semper a motibus rectilineis, & in orbibus curvilineis retineri.', dansk: 'Sætning 5. Planeterne om Jupiter (månerne) er tunge mod Jupiter, og planeterne om Solen er tunge mod Solen. Deres tyngde trækker dem hele tiden væk fra den lige bevægelse og holder dem i krumme baner.' },
+      { side: 's407', linjer: 'Under sætning 5', latin: 'Nam revolutiones Planetarum circumjovialium circa Jovem, & Mercurii ac Veneris reliquorumque circumsolarium circa Solem sunt Phaenomena ejusdem generis cum revolutione Lunae circa Terram; & propterea per Hypoth. II. a causis ejusdem generis dependent: praesertim cum demonstratum sit quod vires, a quibus revolutiones illae dependent, respiciant centra Jovis ac Solis, & re-', dansk: 'For når Jupiters måner går rundt om Jupiter, og Merkur, Venus og de andre planeter går rundt om Solen, er det den samme slags fænomen, som når Månen går rundt om Jorden. Derfor har det (efter hypotese 2) den samme slags årsag, især når det er vist, at kræfterne bag banerne peger mod Jupiters og Solens midte, og … (sætningen fortsætter på næste side)' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 5', latin: 'That by means of centripetal forces, the Planets may be retained in certain orbits, we may easily understand, if we consider the motions of projectiles. For a stone projected is by the pressure of its own weight forced out of the rectilinear path, which by the projection alone it should have pursued, and made to describe a curve line in the air; and through that crooked way is at last brought down to the ground.', dansk: 'At kræfter, der peger mod en midte, kan holde planeterne i deres baner, er let at forstå, hvis vi tænker på ting, der bliver kastet. En sten, der bliver kastet, tvinges af sin egen vægt væk fra den lige vej, den ellers ville have fulgt. Den flyver i en bue gennem luften og ender til sidst på jorden.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 5-6', latin: 'And the greater the velocity is with which it is projected, the farther it goes before it falls to the Earth. We may therefore suppose the velocity to be so encreased, that it would describe an arc of 1, 2, 5, 10, 100, 1000 miles before it arrived at the Earth, till at last exceeding the limits of the Earth, it should pass quite by without touching it.', dansk: 'Jo mere fart den bliver kastet med, jo længere når den, før den falder ned på Jorden. Vi kan altså forestille os, at farten bliver så stor, at buen er 1, 2, 5, 10, 100 eller 1.000 mil (engelske), før den når Jorden, til den til sidst kommer ud over Jordens rand og farer helt forbi uden at røre den.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 6', latin: 'Let A F B represent the surface of the Earth, C its center, V D, V E, V F, the curve lines which a body would describe, if projected in an horizontal direction from the top of an high mountain, successively with more and more velocity.', dansk: 'Lad AFB være Jordens overflade og C dens midte. VD, VE og VF er de buede linjer, en ting ville følge, hvis den blev kastet vandret fra toppen af et højt bjerg med mere og mere fart.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 6', latin: 'And, because the celestial motions are scarcely retarded by the little or no resistance of the spaces in which they are performed; to keep up the parity of cases, let us suppose either that there is no air about the Earth, or at least that it is endowed with little or no power of resisting.', dansk: 'Ude i rummet bliver bevægelserne næsten ikke bremset, for der er kun lidt eller ingen modstand. For at det skal passe sammen, siger vi, at der ingen luft er om Jorden, eller at den i hvert fald næsten ikke kan bremse noget.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 6', latin: 'And for the same reason that the body projected with a less velocity, describes the lesser arc VD, and with a greater velocity, the greater arc VE, and augmenting the velocity, it goes farther and farther to F and G; if the velocity was still more and more augmented, it would reach at last quite beyond the circumference of the Earth, and return to the mountain from which it was projected.', dansk: 'Med lille fart følger tingen den korte bue VD og med større fart den længere bue VE, og når farten vokser, når den længere og længere, til F og G. Af samme grund ville den, hvis farten voksede endnu mere, til sidst nå helt ud over Jordens rand og komme tilbage til det bjerg, den blev kastet fra.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 6-7', latin: 'And since the area\'s, which by this motion it describes by a radius drawn to the center of the Earth, from the principles of geometry are demonstrated to be proportional to the times in which they are described; its velocity, when it returns to the mountain, will be no less than it was at first; and retaining the same velocity it will describe the same curve over and over, by the same law.', dansk: 'En linje fra tingen til Jordens midte fejer lige store arealer på lige lang tid. Det kan vises med geometri. Derfor er farten ikke mindre, når den kommer tilbage til bjerget, end den var i starten, og med den samme fart følger den den samme bane igen og igen efter den samme lov.' },
+      { side: 'bjerget', sprog: 'en', linjer: 'Side 7', latin: 'But if we now imagine bodies to be projected in the directions of lines parallel to the horizon from greater heights, as of 5, 10, 100, 1000 or more miles, or rather as many semi-diameters of the Earth; those bodies, according to their different velocity, and the different force of gravity in different highths, will describe arcs either concentric with the Earth, or variously excentric, and go on revolving through the heavens in those trajectories just as the Planets do in their orbs.', dansk: 'Forestil dig nu, at ting bliver kastet vandret fra større højder, 5, 10, 100, 1.000 eller flere mil (engelske), eller hellere lige så mange jordradier. Alt efter deres fart, og hvor stærk tyngden er i den højde, vil de gå i cirkler med Jorden i midten eller i mere aflange baner, og de vil blive ved med at gå rundt på himlen, præcis som planeterne gør i deres baner.' },
+    ],
+  },
 };
