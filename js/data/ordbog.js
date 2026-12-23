@@ -936,6 +936,12 @@ export const ORDBOG = [
     former: ['bane', 'banen', 'baner', 'banerne'],
     tekst: 'Den vej, en klode følger rundt om en anden, fx Jorden rundt om Solen eller Månen rundt om Jorden. Banerne er ellipser (lidt flade cirkler), men Jordens er næsten rund.',
   },
+  // Newtons bog (22. december 2026, docs/drejebog-newton.md afsnit 12): kun i turens linje (kunI), for "tyngde" står i mange tekster
+  {
+    id: 'tyngdekraft', ord: 'Tyngdekraft', kunI: '.fl-tekst',
+    former: ['tyngdekraft', 'tyngdekraften', 'tyngde', 'tyngden'],
+    tekst: 'Alt stof trækker i alt andet stof. Jo mere stof, jo hårdere, og jo længere væk, jo svagere. Tyngdekraften (eller bare tyngden) får en sten til at falde og holder Månen i dens bane om Jorden.',
+  },
   {
     id: 'dvaergplanet', ord: 'Dværgplanet',
     former: ['dværgplanet', 'dværgplaneten', 'dværgplaneter', 'dværgplaneterne'],

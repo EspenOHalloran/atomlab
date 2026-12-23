@@ -5,6 +5,8 @@
 // N1 (22. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (E20 fund 6, stilguiden A9).
 // N2 (22. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/newton.js, tegningen i js/bog/newton.js) og banerne
 // bag den: kast(fart), kastR, stedEfter og omgangTekst.
+// N3 (22. december 2026): turens trin 3 "Ud til Månen" (tegningen i js/bog/newton-ud.js) og cirkelbanerne bag den.
+import { fastTal, vælgTrin } from '../levende-tal.js';
 
 // Bjergets top på vignetten, målt i jordradier fra Jordens midte: alt for højt, også på kobberstikket fra
 // 1728 (1,17), men vignetten er så lille, at buerne ellers forsvinder i Jordens kant
@@ -53,7 +55,7 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
-  // Turen (N2, trin 1-2; trin 3-4 kommer i N3): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
+  // Turen (N2 trin 1-2, N3 trin 3; trin 4 "To ure" kommer i sin egen PR): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
   // opslaget et lille laboratorium
   { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
 ];
@@ -68,12 +70,18 @@ export const VEJE = {
   ],
 };
 
-// Laboratoriet efter turen. N3 giver to kapitler mere ("Ud til Månen" og "To ure"). Linjen siger ikke, hvad der sker ved 9, 10
-// og 11 km/s: Det er det, man selv finder (stilguiden C3)
+// Laboratoriet efter turen: kapitlerne som valg (stilguiden B7), "Kast" er standard. "To ure" kommer med trin 4. Linjen ved
+// "Kast" siger ikke, hvad der sker ved 9, 10 og 11 km/s: Det er det, man selv finder (stilguiden C3). nået, uden og tændt er
+// svarene, når man har gjort det
 export const FRI = {
   igen: 'Fortæl det igen',
   kapitler: [
     { id: 'kast', tekst: 'Kast', linje: 'Træk ringen tilbage, og slip. Jo længere, jo mere fart.' },
+    {
+      id: 'ud', tekst: 'Ud til Månen', kontakt: 'Tyngde', linje: 'Træk ringen ud og ind, og se, hvad der sker med farten.',
+      nået: 'Herude er stenen lige så længe om en omgang som Månen.',
+      uden: { sten: 'Uden tyngde farer stenen lige ud og bliver væk.', måne: 'Uden tyngde farer Månen lige ud og bliver væk.' },
+    },
   ],
   knapper: { ned: 'Langsommere', kast: 'Kast', op: 'Hurtigere' },
 };
@@ -138,4 +146,23 @@ export function omgangTekst(sek) {
   if (sek > 5 * 3600) return `ca. ${Math.round(sek / 3600)} timer`;
   const min = Math.round(sek / 60), t = Math.floor(min / 60), m = min % 60;
   return `${t} ${t === 1 ? 'time' : 'timer'}${m ? ` og ${m} ${m === 1 ? 'minut' : 'minutter'}` : ''}`;
+}
+
+// ---------- Ud til Månen (turens trin 3) ----------
+// Cirkelbaner om Jorden i afstanden r (jordradier fra Jordens midte). Månen er i gennemsnit 384.400 km væk (60,3 jordradier).
+// En lille sten er dér 27,4 døgn om en omgang, og Månen er 27,3, fordi den selv trækker lidt i Jorden
+export const TOP_R = R0 / JORD_R; // bjergets top, hvor stenen starter
+export const MÅNE_AFSTAND = 60.3;
+export const MÅNE_RADIUS = 1737 / JORD_R; // Månens egen radius i jordradier
+export const cirkelFart = (r) => Math.sqrt(GM / (r * JORD_R)); // km/s
+export const cirkelTid = (r) => 2 * Math.PI * Math.sqrt((r * JORD_R) ** 3 / GM); // sekunder
+// Ringen trækkes logaritmisk: u går fra 0 (bjerget) til 1 (Månen), og hver fordobling af afstanden er lige lang
+export const udTil = (u) => TOP_R * (MÅNE_AFSTAND / TOP_R) ** u;
+export const udFra = (r) => Math.log(r / TOP_R) / Math.log(MÅNE_AFSTAND / TOP_R);
+// De to levende tal (stilguiden A10): farten med én decimal, og en omgang i timer med én decimal eller i hele døgn (op ved to
+// døgn, ned først under 1,8). forrige: trinet sidst (0 timer, 1 døgn)
+export const fartTal = (r) => fastTal(cirkelFart(r), 1);
+export function omløbDele(sek, forrige = -1) {
+  const trin = vælgTrin(sek, [48 * 3600], forrige);
+  return trin ? { tal: String(Math.round(sek / 86400)), enhed: 'døgn', trin } : { tal: fastTal(sek / 3600, 1), enhed: 'timer', trin };
 }

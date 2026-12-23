@@ -1,8 +1,8 @@
 # Prompt: Newton N3, turens trin 3-4
 
-*Skrevet 22. december 2026 efter N2 (spor Videnskabsfolkene). Tredje af fem byggetrin (N1-N5, [drejebogens](drejebog-newton.md) afsnit 15). Mellemstor til stor opgave.*
+*Skrevet 22. december 2026 efter N2 (spor Videnskabsfolkene). Tredje af fem byggetrin (N1-N5, [drejebogens](../drejebog-newton.md) afsnit 15). Mellemstor til stor opgave.*
 
-**Model og effort:** Opus, effort xhigh (zoomet ud til Månen skal sidde første gang). **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
+**Model og effort:** Opus, effort xhigh (zoomet ud til Månen skal sidde første gang). **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
