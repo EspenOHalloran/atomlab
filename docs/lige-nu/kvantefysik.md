@@ -17,21 +17,21 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 
 ## Senest lavet
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Lampe og skygger på bænken (3D-reviewets nr. 5, 22. december 2026, status prøve):** Én varm lampe skråt ovenfra med ægte skygger og svagere almindeligt lys. Lampen dæmpes, mens der skydes, og bliver halvt nede over mønstret, så detektoren lyser op. Striberne er målt tydeligere end før på pc, tablet og telefon. Kun bænken er ændret. Koden, målingerne, og hvordan Batteriet kan genbruge lampen, står i [kode/kvante-3.md](../kode/kvante-3.md), prøven er nr. 23 i [ikke-afproevet.md](../ikke-afproevet.md).
-- **Valgt af sessionen, kan ændres af jer:** Lampen dæmpes ikke ved kugler og fodbolde (deres skygger skal ses), og over vandet er den altid halvt nede.
+**Bænken fra Blender (23. december 2026, prøvelistens nr. 69, status: venter på jeres valg):** Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. Den vises kun med `?baenk=blender` i adressen. Alle andre har den gamle. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
+- **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
+
+Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
-## I gang: Bænken fra Blender (prøvelistens nr. 69)
-**Session 1 (23. december 2026):** Det fælles er delt ud fra Ørsteds bord, som er uændret (samme shadere, tegnekald og former): `billeder/blender_faelles.py`, `js/blender/bagt.js` og `js/blender/hent.js`. Tegningen til bænken er lavet. **Bænken selv er ikke begyndt, og intet kan ses endnu.** Næste session: [prompt-kvante-blender-2.md](../prompt-kvante-blender-2.md) (Opus xhigh).
-
 ## Næste
+**Jeres valg om bænken fra Blender** (nr. 69). Siger I ja, er skiftet en lille PR: `VIL_HAVE` i `js/kvante/baenk.js` vendes om (`?baenk=gammel` viser den gamle), og testen rettes (Opus, høj).
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).
 
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
-✅ *Lavet 21. december 2026 i Småting (panelet ved elektronen i laboratoriet).* **Elektronen i "Gennem bakken" (jeres go 7. december 2026):** I spurgte, hvorfor elektronen altid kommer igennem, også når bakken er dobbelt så tyk, men protonen ikke gør. Tilføj én kort linje (i "Mere" ved trinet med den tykke bakke eller ved elektronen i laboratoriet), fx: "Elektronen er 1.836 gange lettere, så dens bølge dør meget langsommere ud inde i bakken. Derfor slipper næsten alle elektroner igennem, også når bakken er dobbelt så tyk." `/faktatjek` (tallene i `js/data/kvante-bakke.js`: protonen ca. 1 ud af 20 og 1 ud af 400, elektronen ca. 93 % og 87 %). Lille opgave, kan tages i Småting.
-
 ## Spørgsmål til jer
-Ingen lige nu. Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.
+1. Skal bænken fra Blender være den, alle får? Anbefaling: ja, hvis den kører lige så glat på Tab A11.
+
+Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.
