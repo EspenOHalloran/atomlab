@@ -25,6 +25,8 @@ const FÆLLES = /* glsl */ `
   uniform float uRumMat;
   uniform float uRumGlans;
   uniform float uSelv;
+  const vec3 RUMLYS = vec3( 3.7, 3.2, 2.5 ); // det bagte lys løftes og gøres varmere, så bordet kan ses helt ud til kanten
+  const float LOFT = 2.0; // så lyst et blink højst må være (ellers rammer det gløden)
   #if defined( USE_SHADOWMAP ) && NUM_SPOT_LIGHT_SHADOWS > 0
   float blodSkygge( sampler2DShadow kort, vec2 str, float styrke, float bias, float radius, vec4 c ) {
     c.xyz /= c.w;
@@ -48,14 +50,14 @@ const lysStart = (uden) => {
 };
 const LYS_KORT = THREE.ShaderChunk.lights_fragment_maps
   .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += getIBLIrradiance( geometryNormal ) * uRumMat * seRum * uLampe;')
-  .replace('radiance += iblRadiance;', 'radiance += iblRadiance * uRumGlans * seGlans * uLampe;');
+  .replace('radiance += iblRadiance;', 'radiance += min( iblRadiance, vec3( LOFT ) ) * uRumGlans * seGlans * uLampe;');
 
 // slags: 'bord' (lys fra billeder), 'bagt' (lys i hvert punkt), 'metal' og 'lak' (tone og AO i hvert punkt)
 function bagt(materiale, slags, uniforms) {
   const farve = {
     bord: '',
-    bagt: `bagtLys = vColor.rgb * vColor.rgb * ${LYS_MAKS.toFixed(2)} * uLampe; bagtSkygge = vColor.a; seGlans = clamp( dot( bagtLys, vec3( 9.0 ) ), 0.12, 1.0 );`,
-    metal: 'diffuseColor.rgb *= vColor.rgb * mix( 0.55, 1.0, vColor.a ); seGlans = mix( 0.22, 1.0, smoothstep( 0.05, 0.85, vColor.a ) );',
+    bagt: `bagtLys = vColor.rgb * vColor.rgb * ${LYS_MAKS.toFixed(2)} * uLampe * RUMLYS; bagtSkygge = vColor.a; seGlans = clamp( dot( bagtLys, vec3( 9.0 ) ), 0.12, 1.0 );`,
+    metal: 'diffuseColor.rgb *= vColor.rgb * mix( 0.85, 1.0, vColor.a ); seGlans = mix( 0.35, 1.0, smoothstep( 0.0, 0.7, vColor.a ) );',
     lak: 'diffuseColor.rgb *= vColor.rgb; seRum = vColor.a; seGlans = vColor.a; totalEmissiveRadiance += diffuseColor.rgb * uSelv;',
   }[slags];
   materiale.vertexColors = slags !== 'bord';
@@ -63,7 +65,7 @@ function bagt(materiale, slags, uniforms) {
     Object.assign(s.uniforms, uniforms);
     s.fragmentShader = s.fragmentShader
       .replace('void main() {', `${FÆLLES}
-        ${slags === 'bord' ? 'uniform sampler2D tFlade, tLys, tSkygger, tKontakt; uniform vec3 uLag;' : ''}
+        ${slags === 'bord' ? 'uniform sampler2D tFlade, tLys, tLysTom, tSkygger, tKontakt; uniform vec3 uLag;' : ''}
         void main() {
         vec3 bagtLys = vec3( 0.0 );
         float bagtSkygge = 1.0, seRum = 1.0, seGlans = 1.0;`)
@@ -72,10 +74,9 @@ function bagt(materiale, slags, uniforms) {
         vec3 kont = texture2D( tKontakt, vMapUv ).rgb;
         // uLag: hvor meget af det faste, batteriet og stativerne der står på bordet
         bagtSkygge = mix( 1.0, skyg.r, uLag.x ) * mix( 1.0, skyg.g, uLag.y ) * mix( 1.0, skyg.b, uLag.z );
-        float fri = mix( 1.0 / max( kont.b, 0.12 ), 1.0, uLag.x );
         float taet = mix( 1.0, kont.r, uLag.y ) * mix( 1.0, kont.g, uLag.z );
-        bagtLys = texture2D( tLys, vMapUv ).rgb * ( ${LYS_MAKS.toFixed(2)} * uLampe * taet * min( fri, 6.0 ) );
-        seGlans = clamp( kont.b * fri * taet, 0.0, 1.0 );` : `${farve}`)
+        bagtLys = mix( texture2D( tLysTom, vMapUv ).rgb, texture2D( tLys, vMapUv ).rgb, uLag.x ) * ( ${LYS_MAKS.toFixed(2)} * uLampe * taet ) * RUMLYS;
+        seGlans = mix( 1.0, kont.b, uLag.x ) * taet;` : `${farve}`)
       .replace('#include <lights_fragment_begin>', lysStart(slags === 'metal'))
       .replace('#include <lights_fragment_maps>', LYS_KORT);
     if (slags === 'metal') s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( roughness + 0.3 * ( 1.0 - vColor.a ), 0.0, 1.0 );');
@@ -149,9 +150,9 @@ async function rummet() {
 
 // dele: grupperne og nettene fra bord.js. Giver { opdater } , når alt er hentet og byttet
 export async function lavPynt({ gruppe, plade, kompas, glas, stativer, klemmer, batteri, arm, nål, ledning, faste, lampe }) {
-  const [gltf, trae, flade, lys, skygger, kontakt, skive, papir, rum] = await Promise.all([
-    new GLTFLoader().loadAsync(new URL('bord.glb', MAPPE).href),
-    tekstur('trae', true), tekstur('trae-flade'), tekstur('lys', true), tekstur('skygger', true), tekstur('kontakt'), tekstur('skive', true), tekstur('batteri', true),
+  const [gltf, trae, flade, lys, lysTom, skygger, kontakt, skive, papir, rum] = await Promise.all([
+    new GLTFLoader().loadAsync(new URL(`bord${ende}.glb`, MAPPE).href),
+    tekstur('trae', true), tekstur('trae-flade'), tekstur('lys', true), tekstur('lys-tom', true), tekstur('skygger', true), tekstur('kontakt'), tekstur('skive', true), tekstur('batteri', true),
     rummet(),
   ]);
   const uLampe = { value: 0 };
@@ -159,12 +160,12 @@ export async function lavPynt({ gruppe, plade, kompas, glas, stativer, klemmer, 
   const std = (p) => new THREE.MeshStandardMaterial({ envMap: rum, ...p });
   const uLag = { value: new THREE.Vector3(1, 1, 1) };
   const M = {
-    bord: bagt(std({ map: trae, roughness: 1 }), 'bord', u(0.26, 0, 1, { tFlade: { value: flade }, tLys: { value: lys }, tSkygger: { value: skygger }, tKontakt: { value: kontakt }, uLag })),
+    bord: bagt(std({ map: trae, roughness: 1 }), 'bord', u(0.26, 0, 0.5, { tFlade: { value: flade }, tLys: { value: lys }, tLysTom: { value: lysTom }, tSkygger: { value: skygger }, tKontakt: { value: kontakt }, uLag })),
     mahogni: bagt(std({ map: trae, color: 0xe8b09a, roughness: 0.36 }), 'bagt', u(0.12, 0, 0.9)),
     skive: bagt(std({ map: skive, roughness: 0.42 }), 'bagt', u(0.07, 0, 0.4)),
     metal: bagt(std({ metalness: 1, roughness: 0.2 }), 'metal', u(0.1, 1, 1)),
     lak: bagt(std({ roughness: 0.26 }), 'lak', u(0.1, 0.35, 1)),
-    nål: bagt(std({ roughness: 0.3 }), 'lak', u(0.05, 0.35, 0.7, { uSelv: { value: 0.35 } })), // (lyser lidt selv, så den er det klareste på skiven)
+    nål: bagt(std({ color: 0xdcdcdc, roughness: 0.55 }), 'lak', u(0.05, 0.35, 0.7, { uSelv: { value: 0.2 } })), // (lyser lidt selv, så den er det klareste på skiven)
     papir: bagt(std({ map: papir, roughness: 0.4 }), 'lak', u(0.1, 0.35, 0.8)),
     glas: glasMateriale(rum, { uLampe }),
   };
@@ -232,5 +233,6 @@ export async function lavPynt({ gruppe, plade, kompas, glas, stativer, klemmer, 
       for (const m of stativ) m.castShadow = drejet > 0;
     },
     lag: () => uLag.value.toArray(),
+    teksturer: () => [trae, flade, lys, lysTom, skygger, kontakt, skive, papir, rum], // (til målingen i tests/vaerktoejer/bord-sammenlign.mjs)
   };
 }

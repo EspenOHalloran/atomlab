@@ -4,7 +4,7 @@
 #
 # Brug (Blender som Python-pakke, uden for repoet, ca. 1,1 GB):
 #   python3.13 -m venv <mappe>/bl && <mappe>/bl/bin/pip install bpy==5.3.1 OpenEXR pillow
-#   <mappe>/bl/bin/python lav_bord.py alt                  (alt i fuld kvalitet, ca. 15 minutter på fire kerner)
+#   <mappe>/bl/bin/python lav_bord.py alt                  (alt i fuld kvalitet, ca. 12 minutter på fire kerner)
 #   <mappe>/bl/bin/python lav_bord.py model lys --hurtig   (få samples, til formen er rigtig)
 #   <mappe>/bl/bin/python lav_bord.py kig --ud /tmp/kig.png (et billede fra Blender til at sammenligne med)
 # Dele: tegn (skiven og batteriets papir), trae (bordets farve og overflade), lys (bordets bagte lys), rum (det, messingen spejler),
@@ -53,6 +53,7 @@ LAMPE_R = 1.9  # pærens radius: gør skyggerne bløde, mest langt fra tingen
 PLANKER = 4
 
 P = lambda x, y, z: (x, -z, y)
+DETALJE = 1.0  # 0.5 til tabletten (bord-lille.glb): færre punkter rundt om og i de runde kanter
 
 MESSING = (0.86, 0.63, 0.27)
 KOBBER = (0.82, 0.36, 0.17)
@@ -64,6 +65,7 @@ def rund(profil, trin=3):
     """En profil [(r, y, runding)] med runde hjørner."""
     ud = []
     n = len(profil)
+    trin = trin if DETALJE == 1 else 2
     for i, p in enumerate(profil):
         r = p[2] if len(p) > 2 else 0
         if not r or i in (0, n - 1):
@@ -101,6 +103,7 @@ class Form:
         """Et drejet stykke om en akse. tand(vinkel nr, profil nr) ændrer radius (rillerne på en skrue)."""
         v, f, u = [], [], []
         m = len(profil)
+        n = max(10, 2 * round(n * max(DETALJE, 0 if not tand else 1 if n > 100 else 0.6) / 2))  # (kompassets riflede ring bliver bølget med færre)
         for j in range(n + (1 if uv else 0)):
             a = 2 * math.pi * j / n
             for i, (r, h) in enumerate(profil):
@@ -122,6 +125,7 @@ class Form:
         return self.til(v, f, tone, u)
 
     def kasse(self, maal, pos, fas=0.04, trin=2, delt=(1, 1, 1), tone=(1, 1, 1), lav=None, uv=None):
+        trin = trin if DETALJE == 1 else 1
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1)
         for w in bm.verts:
@@ -529,7 +533,9 @@ def stil(O):
 
 # ---------- Lys og rum ----------
 def sæt_rum(til_spejl=False):
-    """Et mørkt arbejdsværelse: et vindue med køligt aftenlys bag bordet, reoler og en varm lampe."""
+    """Et mørkt arbejdsværelse: et vindue med køligt aftenlys bag bordet, reoler og en varm lampe.
+    til_spejl: det, metallet spejler. Der er loftet og en skærm til højre store, bløde lyskilder (som når man fotograferer messing),
+    væggene er lysere, og pæren, vinduet og ilden er svagere, så blinkene ikke brænder ud."""
     sc = bpy.context.scene
     ting = []
 
@@ -544,14 +550,17 @@ def sæt_rum(til_spejl=False):
     væg = (0.075, 0.058, 0.046)
     flade('gulv', (w, 1, w), (0, -58, 0), (0.05, 0.03, 0.02))
     flade('loft', (w, 1, w), (0, h - 20, 0), (0.12, 0.10, 0.085))
+    if til_spejl:
+        flade('loftlys', (120, 0.5, 90), (-6, h - 24, 6), (1.0, 0.89, 0.73), 0.75)
+        flade('skaerm', (9, 62, 0.5), (52, 12, 62), (1.0, 0.92, 0.80), 2.2)
     for navn, maal, pos in (('bag', (w, 150, 1), (0, 20, -w / 2)), ('for', (w, 150, 1), (0, 20, w / 2)), ('v', (1, 150, w), (-w / 2, 20, 0)), ('h', (1, 150, w), (w / 2, 20, 0))):
-        flade(navn, maal, pos, væg)
+        flade(navn, maal, pos, (1.0, 0.90, 0.72) if til_spejl else væg, 0.3 if til_spejl else 0)
     # Vinduet: seks ruder med sprosser, lidt til venstre for midten bag bordet
     vx, vy, vz = -34, 50, -w / 2 + 2
     for i in range(3):
         for j in range(2):
             y = vy + (i - 1) * 17.5
-            flade(f'rude{i}{j}', (17, 15.5, 0.4), (vx + (j - 0.5) * 20, y, vz), (0.50 + 0.05 * i, 0.70 + 0.03 * i, 1.0), 3.4 + 0.7 * i)
+            flade(f'rude{i}{j}', (17, 15.5, 0.4), (vx + (j - 0.5) * 20, y, vz), (0.74, 0.86, 1.0) if til_spejl else (0.50 + 0.05 * i, 0.70 + 0.03 * i, 1.0), (3.4 + 0.7 * i) * (0.4 if til_spejl else 1))
     for x in (-21, 0, 21):
         flade('sprosse', (2.2, 56, 2), (vx + x, vy, vz + 1), (0.16, 0.10, 0.07))
     # Reoler med bøger til højre og bag kameraet
@@ -568,7 +577,7 @@ def sæt_rum(til_spejl=False):
                     flade('bog', (8, hh, t - 0.3), (væg_x, y + 0.7 + hh / 2, z + t / 2), c)
                 z += t
     # Et stearinlys-varmt skær fra højre, så messingen får en varm kant
-    flade('ild', (0.6, 16, 12), (w / 2 - 14, 8, -38), (1.0, 0.42, 0.13), 5.0)
+    flade('ild', (0.6, 16, 12), (w / 2 - 14, 8, -38), (1.0, 0.42, 0.13), 0.3 if til_spejl else 5.0)
     # Lampen: et spot med en pære, der har størrelse (bløde skygger). Styrken passer med js/kvante/lampe.js (3,3 uden afstandstab)
     l = bpy.data.lights.new('lampe', 'SPOT')
     l.spot_size = 2 * LAMPE_VINKEL
@@ -584,9 +593,9 @@ def sæt_rum(til_spejl=False):
     if til_spejl:
         # Selve pæren og skærmen ses kun i spejlingen
         ret = (np.array(LAMPE_MOD) - np.array(LAMPE)) / afst
-        bpy.ops.mesh.primitive_circle_add(radius=2.7, fill_type='NGON', location=P(*(np.array(LAMPE) - ret * 0.5)), rotation=lo.rotation_euler, vertices=48)
+        bpy.ops.mesh.primitive_circle_add(radius=3.2, fill_type='NGON', location=P(*(np.array(LAMPE) - ret * 0.5)), rotation=lo.rotation_euler, vertices=48)
         o = bpy.context.object
-        o.data.materials.append(Noder('paere').lys((1.0, 0.80, 0.55, 1), 34.0))
+        o.data.materials.append(Noder('paere').lys((1.0, 0.86, 0.66, 1), 9.0))
         bpy.ops.mesh.primitive_cone_add(radius1=4.4, radius2=2.0, depth=4.5, end_fill_type='NOTHING', location=P(*(np.array(LAMPE) - ret * 0.4)), rotation=lo.rotation_euler, vertices=48)
         bpy.context.object.data.materials.append(Noder('skaerm').principled(Base_Color=(0.02, 0.09, 0.05, 1), Roughness=0.3))
     v = bpy.data.worlds.new('w')
@@ -645,11 +654,19 @@ def srgb(x):
 def gem(navn, a, kval, str_=None, små=None, uden_tab=False):
     """Gemmer et billede (0-1) som WebP, og en mindre udgave til tablet."""
     im = Image.fromarray(np.clip(np.round(a * 255), 0, 255).astype(np.uint8))
+
+    def skalér(i, st):
+        # Farven og alfa hver for sig: Ellers ganger Pillow farven med alfa, og den er væk, hvor alfa er 0 (skivens bogstaver)
+        if i.mode != 'RGBA':
+            return i.resize(st, Image.LANCZOS)
+        ud = i.convert('RGB').resize(st, Image.LANCZOS)
+        ud.putalpha(i.getchannel('A').resize(st, Image.LANCZOS))
+        return ud
     if str_:
-        im = im.resize(str_, Image.LANCZOS)
-    for ende, i in (('', im), ('-lille', im.resize(små, Image.LANCZOS) if små else None)):
+        im = skalér(im, str_)
+    for ende, i in (('', im), ('-lille', skalér(im, små) if små else None)):
         if i:
-            i.save(f'{HER}/{navn}{ende}.webp', quality=kval, method=6, lossless=uden_tab)
+            i.save(f'{HER}/{navn}{ende}.webp', quality=kval, method=6, lossless=uden_tab, exact=True, alpha_quality=70)
             print(f'  {navn}{ende}.webp: {i.size}, {os.path.getsize(f"{HER}/{navn}{ende}.webp") / 1024:.0f} KB')
 
 
@@ -837,7 +854,9 @@ def del_lys():
     lum = lambda q: q @ np.array([0.3, 0.55, 0.15])
     print('  rummets lys på bordet, middel:', I.reshape(-1, 3).mean(0).round(3), 'højst:', np.percentile(I, 99.5).round(3))
     gem('lys', srgb(I / LYS_MAKS), 92, (820, 576), (412, 288))
-    # Rød: batteriets mørke, grøn: stativernes, blå: bordet uden det faste i forhold til med (ting ryddet væk)
+    # Bordet uden noget på (når spolen eller møllen står der): Under soklerne er det bagte lys nul, så det kan ikke regnes tilbage fra lys.webp
+    gem('lys-tom', srgb(udjævn(ren['tom'], 3.0) / LYS_MAKS), 92, (256, 180), (128, 90))
+    # Rød: batteriets mørke, grøn: stativernes, blå: det faste i forhold til et tomt bord (bruges til spejlingen)
     k = np.dstack([np.clip(lum(ren['bat']) / lum(ren['fast']), 0, 1), np.clip(lum(ren['stativ']) / lum(ren['fast']), 0, 1), np.clip(lum(ren['fast']) / lum(ren['tom']), 0, 1)])
     gem('kontakt', udjævn(k, 1.5), 88, (512, 360), (256, 180))
 
@@ -866,7 +885,7 @@ def del_rum():
     o.rotation_euler = (math.pi / 2, 0, -math.pi / 2)  # midten af billedet er +x (som Three.js' equirect)
     bpy.context.scene.collection.objects.link(o)
     bpy.context.scene.camera = o
-    a = gengiv('rum', 1024, 512, 192, 4)
+    a = gengiv('rum', 1024, 512, 72, 4)
     a = udjævn(a, 0.8)
     np.save(f'{TMP}/rum.npy', a)
     print('  rummet: middel', a.reshape(-1, 3).mean(0).round(3), 'højst', a.max().round(1))
@@ -895,7 +914,13 @@ def bag_punkter(o, slags, prøver, **k):
 
 
 def del_model():
-    """Formerne med det bagte lys i hvert punkt, gemt som bord.glb."""
+    """Formerne med det bagte lys i hvert punkt: bord.glb og den lettere bord-lille.glb til tablet."""
+    global DETALJE
+    for DETALJE, navn in ((0.5, 'bord-lille'), (1.0, 'bord')):
+        lav_model(f'{HER}/{navn}.glb')
+
+
+def lav_model(fil):
     tom()
     O = lav_dele()
     T = stil(O)
@@ -965,7 +990,6 @@ def del_model():
             me.uv_layers.remove(me.uv_layers[0])
     for q in list(sc.objects):
         q.select_set(q in O.values())
-    fil = f'{HER}/bord.glb'
     bpy.ops.export_scene.gltf(filepath=fil, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
                               export_materials='NONE', export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False, export_skins=False, export_morph=False)
     pak(fil)
@@ -1037,7 +1061,7 @@ def pak(fil):
     with open(fil, 'wb') as f:
         f.write(struct.pack('<4sII', b'glTF', 2, 12 + 8 + len(t) + 8 + len(data)))
         f.write(struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(data), b'BIN\0') + data)
-    print(f'  bord.glb: {len(j["nodes"])} dele, {punkter} punkter, {trekanter} trekanter, {før / 1024:.0f} → {os.path.getsize(fil) / 1024:.0f} KB')
+    print(f'  {os.path.basename(fil)}: {len(j["nodes"])} dele, {punkter} punkter, {trekanter} trekanter, {før / 1024:.0f} → {os.path.getsize(fil) / 1024:.0f} KB')
 
 
 def del_kig():

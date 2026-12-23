@@ -462,7 +462,7 @@ export function lavNålebord() {
       if (id === 'nord') return v.set(3.2, 1.5, Z);
       return v.copy(nål.position);
     },
-    blender: () => (pynt ? { lag: pynt.lag() } : null), // (til testen)
+    blender: () => (pynt ? { lag: pynt.lag(), teksturer: pynt.teksturer } : null), // (til testen)
     spids: (v) => v.set(NÅL_L * nål.scale.x, 0, 0).applyQuaternion(nål.quaternion).add(nål.position),
     langs: (v) => v.set(Math.cos(drejRad()), 0, Math.sin(drejRad())), // ledningens retning
     tilstand: () => ({ tændt: kilde.tændt(), vendt: kilde.vendt(), drejet: drejet(), strøm: strømNu, ampere, cm: cm(), grader: (n.v * 180) / Math.PI, iRo: iRo(n, feltNu()), fri: fri.til, vinkel: fri.vinkel, kæde, små: felt.antal() }),
