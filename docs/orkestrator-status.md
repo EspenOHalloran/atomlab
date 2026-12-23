@@ -4,8 +4,9 @@
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (kl. 08.10):** Lys og farver PR 4b del 2 (session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`, prøve nr. 37, evt. 38, sat i gang af jer) og Newton N5 (session_01VDmQuAARSsBoLk7kHT4CW4, `claude/newton-n5`, prøve nr. 46). I har åbnet Wellcome-domænerne. Småt (session_id i `list_sessions`, `claude/smaat-isblokke`, prøve nr. 47): testrettelser og skygger fra isblokke på Enceladus og Titan.
-- **Næste:** Strøm og magneter PR 1, når Lys og farver PR 4b er merget (samme spor). Resten af køen står i [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). **Fuld kraft (jeres ord 23. december 2026: "Jeg har en nulstilling der skal bruges. Så kør på med fuld kraft"):** Alle tre pladser holdes fyldt, og der spares ikke på ugens forbrug. Næste ledige nummer på prøvelisten: 48.
+- **Kører (kl. 08.20):** Lys og farver PR 4c, wow-runden (`claude/lys-4c`, prøve nr. 37), Newton N5 (session_01VDmQuAARSsBoLk7kHT4CW4, `claude/newton-n5`, nr. 46) og Småt (session_01VDmQuB1QzchB67epGVqupo, `claude/smaat-isblokke`, nr. 47: testrettelser og skygger fra isblokke på Enceladus og Titan).
+- **Merget i dag af (15):** Lys og farver PR 4b (#842).
+- **Næste:** Strøm og magneter PR 1, når Lys og farver PR 4c er merget (samme spor). 4c skriver prompten, docs/prompt-strom-1.md. Resten af køen står i [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). **Fuld kraft (jeres ord 23. december 2026: "Jeg har en nulstilling der skal bruges. Så kør på med fuld kraft"):** Alle tre pladser holdes fyldt, og der spares ikke på ugens forbrug. Næste ledige nummer på prøvelisten: 48.
 - **Forbruget:** ugegrænsen var 86 % brugt kl. 08.00 og nulstilles 24. december kl. 22.00 dansk tid. 5-timers-grænsen nulstilles kl. 12.00 (6 % brugt).
 - **Sessionernes led:** Et orkestratorskift bruger ét af 8 led. Ved led 8 kan der hverken startes sessioner eller bestilles tjek. Starter I selv en ny, begynder tællingen forfra.
 - **Newtons to gæt (jeres svar 23. december 2026: "Behold a"):** de byggede gæt bliver. Newton N5 skriver det i sporets fil og drejebogen.
