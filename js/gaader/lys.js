@@ -9,6 +9,7 @@ import { fuld, stiplet } from './streg.js';
 import { lavLinse, LINSE_KVALITET, LINSE_PC } from '../kosmos/linse.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { lavKugler } from './kerne.js';
+import { lavGalakser, lavTal } from './galakser.js';
 
 const prikker = (antal, størrelse) => {
   const geo = new THREE.BufferGeometry();
@@ -180,6 +181,31 @@ const LYS = {
         k.tegn(tid);
       },
       test: () => ({ kugler: k.N, ryst: k.midt[0].ryst }),
+    };
+  },
+
+  // Mørk energi: små galakser, der glider fra hinanden, hurtigere og hurtigere, toner ud og begynder forfra. De bliver ikke
+  // selv større. Stille med "Reducer bevægelse".
+  moerkenergi() {
+    const tal = lavTal(23);
+    const pladser = [[0, 0, 0]];
+    for (let i = 1; i < 22; i++) {
+      const v = i * 2.4, r = 0.55 + 1.15 * Math.sqrt(i / 21);
+      pladser.push([Math.cos(v) * r, Math.sin(v) * r * 0.85, (tal() - 0.5) * 1.2]);
+    }
+    const felt = lavGalakser(pladser, { størrelse: 0.62, spor: true, bred: 0.07, frø: 9 });
+    const TID = 7;
+    let a = 0.8;
+    felt.sæt(a, 1, 0, 0.1);
+    return {
+      gruppe: felt.g,
+      opdater(dt, tid) {
+        if (ROLIG) return;
+        const f = (tid / TID) % 1;
+        a = 0.3 + 0.2 * f + 1.1 * f ** 3;
+        felt.sæt(a, Math.min(1, f / 0.12, (1 - f) / 0.18), 0, 0.03 + 0.3 * f * f);
+      },
+      test: () => ({ galakser: felt.antal, ...felt.test() }),
     };
   },
 
@@ -447,6 +473,7 @@ function lavSortHul() {
 export const LAMPEFARVE = {
   antistof: [1.0, 0.75, 0.5], begyndelsen: [0.5, 0.8, 1.0], liv: [0.3, 0.55, 1.2], sorthul: [1.0, 0.55, 0.3],
   planet9: [1.0, 0.76, 0.4], moerktstof: [0.85, 0.7, 1.0], kvante: [0.4, 0.8, 1.2], grundstof119: [1.0, 0.42, 0.42],
+  moerkenergi: [0.45, 1.0, 0.85],
 };
 export const lampeFarve = (id) => new THREE.Color(...(LAMPEFARVE[id] ?? [0.6, 0.75, 1]));
 
