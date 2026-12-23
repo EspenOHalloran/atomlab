@@ -85,6 +85,8 @@ Står for sig selv i [fakta-bogsider-rettigheder.md](fakta-bogsider-rettigheder.
 
 ## 4. H.C. Ørsted (1777-1851): Strøm laver magnetisme
 
+**Nyere og mere præcist (23. december 2026): [fakta-videnskabsfolk/oersted.md](fakta-videnskabsfolk/oersted.md).** Eksemplaret hos Smithsonian er et ægte tryk ifølge følgebrevet fra 1930, ikke en faksimile.
+
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
 | Født 14. august 1777 i Rudkøbing, død 9. marts 1851 i København | Wikipedia | Sikker |
