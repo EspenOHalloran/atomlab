@@ -1728,7 +1728,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
     !u0.under && Math.abs(u0.grader + 45.3) < 0.1 && !nedad.inde.under && Math.abs(nedad.inde.grader + 45.3) < 1 && /forbi kompassets kant/.test(nedad.linje) && ud.ude.under && Math.abs(ud.ude.grader) < 12 && ud.inde.under && ud.inde.side === 0 && Math.abs(ud.inde.grader - 45.3) < 1 && så4, JSON.stringify({ u0: u0.grader, nedad, ud }));
   await page.click('.forløb-linje .fl-næste');
   const slut = await læsSlutKort(page, 'opdagelser');
-  tjek('Ørsteds tur: "Det så du" samler op uden ringen, siger, at resten af bogen er på vej, og kan læses uden at rulle', /Fem ting kunne ikke stoppe kraften/.test(JSON.stringify(slut)) && /telegrafer/.test(JSON.stringify(slut)) && /på vej/.test(JSON.stringify(slut)) && !/"rulles":true/.test(JSON.stringify(slut)), JSON.stringify(slut));
+  tjek('Ørsteds tur: "Det så du" samler op uden ringen, siger, at bogen har tre sider mere, og kan læses uden at rulle', /Fem ting kunne ikke stoppe kraften/.test(JSON.stringify(slut)) && /telegrafer/.test(JSON.stringify(slut)) && /Bogen har 3 sider mere/.test(JSON.stringify(slut)) && !/på vej/.test(JSON.stringify(slut)) && !/"rulles":true/.test(JSON.stringify(slut)), JSON.stringify(slut));
   await page.click('.færdig-kort button >> text=Leg med tråden og nålen');
   const iLab = await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
   await page.waitForTimeout(300);
