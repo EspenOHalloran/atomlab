@@ -195,13 +195,13 @@ export const KORT = [
     id: 'lysHvorfor',
     spørgsmål: 'Hvorfor har hvert grundstof sine egne streger?',
     svar: 'Elektronerne i et atom kan kun have bestemte energier, som trin på en trappe. Falder en elektron et trin ned, sender atomet lys ud, og farven passer præcis til faldet. Trinene er forskellige fra grundstof til grundstof, så farverne er det også.',
-    gaa: ['kvante:toner', 'Se trappen: Atomets toner ›'],
+    prøv: ['trin', 'Se det ske: Dyk ind i et atom ›'],
   },
   {
     id: 'lysMørke',
     spørgsmål: 'Hvorfor er der mørke linjer i sollyset?',
     svar: 'Et atom kan også opsuge lys, og det tager netop de farver, det selv kan sende ud. Solens lys kommer nedefra og skal gennem et køligere lag gas yderst. Grundstofferne dér opsuger hver deres farver og sender dem ud igen til alle sider, så der når mindre af dem frem til os. Du kan lave det samme på bordet med lampen og en gul flamme.',
-    prøv: 'Se det ske: Lampen bag flammen ›',
+    prøv: ['bagFlammen', 'Se det ske: Lampen bag flammen ›'],
   },
   {
     id: 'lysBånd',
@@ -209,3 +209,28 @@ export const KORT = [
     svar: 'Natrium og lithium lyser som enkelte atomer, og de giver smalle streger. Strontium, barium og kobber går i den varme flamme sammen med fx chlor til små molekyler. Et molekyle kan også dreje rundt og ryste, og det giver mange ekstra energitrin. Så ligger stregerne så tæt, at de flyder sammen til brede bånd.',
   },
 ];
+
+// "Elektronens trin" (js/lys/trin.js): hydrogens fire streger i væggens rækkefølge (violet til venstre) og trinet, elektronen falder fra.
+// Alle fire ender på trin 2. streg: nummeret i STREGKODER.hydrogen.linjer. Bølgelængderne er NIST's (js/data/kvante-toner.js har de samme).
+export const FALD = [
+  { fra: 6, nm: 410.2, streg: 3, navn: 'Violet', lys: 'violet lys' },
+  { fra: 5, nm: 434.0, streg: 2, navn: 'Blå', lys: 'blåt lys' },
+  { fra: 4, nm: 486.1, streg: 1, navn: 'Blågrøn', lys: 'blågrønt lys' },
+  { fra: 3, nm: 656.3, streg: 0, navn: 'Rød', lys: 'rødt lys' },
+];
+export const UV_FALD = 121.6; // nm: det sidste fald, fra trin 2 til trin 1 (Lyman-alfa, i vakuum)
+export const TRIN = {
+  spørg: 'Hvor kommer stregen fra? Tryk på en af hydrogens fire streger.',
+  igen: 'Tryk på en streg mere.',
+  løft: (f) => `Strømmen løfter elektronen op på trin ${f.fra} …`,
+  fald: (f) => `Fra trin ${f.fra} til trin 2: ${f.lys}`,
+  uv: 'Ned til trin 1: lys, øjet ikke kan se',
+  panel: {
+    titel: 'Elektronens trin',
+    tekst: 'Skyen er elektronen i ét hydrogenatom, og trappen viser dens energi. Når elektronen falder til trin 2, sender atomet lys ud, og et længere fald giver lys med mere energi. I røret er der så mange atomer, at alle fire streger lyser på én gang.',
+  },
+  færdig: {
+    titel: 'Fire fald, fire farver', tekst: 'Det korteste fald giver rødt lys, og det længste giver violet. Andre grundstoffer har andre trin. Derfor har hvert grundstof sin egen stregkode.',
+    toner: 'Hvorfor er der trin?',
+  },
+};

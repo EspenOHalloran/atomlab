@@ -128,7 +128,7 @@ export function lavLysbord() {
   const lampeOver = lavLampe(gruppe, { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 3.4, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 });
 
   // ---------- Bordet, sprækken, prismet og væggen ----------
-  net(new THREE.BoxGeometry(16.6, 0.3, 12.6), mat(0x241f2b, 0.82), gruppe, -0.5, -0.15, -2, false);
+  const bordplade = net(new THREE.BoxGeometry(16.6, 0.3, 12.6), mat(0x241f2b, 0.82), gruppe, -0.5, -0.15, -2, false);
   const plade = new THREE.Shape([[-0.85, 0.35], [0.85, 0.35], [0.85, 3.1], [-0.85, 3.1]].map(([a, b]) => new THREE.Vector2(a, b)));
   plade.holes.push(new THREE.Path([[-0.04, LYS_Y - HØJ_IND], [-0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y - HØJ_IND]].map(([a, b]) => new THREE.Vector2(a, b))));
   const pladeNet = net(new THREE.ExtrudeGeometry(plade, { depth: 0.07, bevelEnabled: false }), mørk, gruppe, SPRÆKKE_X, 0, 0);
@@ -706,12 +706,13 @@ export function lavLysbord() {
     vægLys.intensity = 4.5 * vægNu * (HELE[vist] ? 1 : 0.7);
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
-    lampeOver.opdater(dt, åben > 0 ? 1 : vist || ventLys > 0 ? 0.92 : 0.35);
+    lampeOver.opdater(dt, åben > 0 ? 1 : ryddet ? 0.5 : vist || ventLys > 0 ? 0.92 : 0.35);
     if (harFlyttetSig() || nySkygge) lampeOver.nytSkygge();
     nySkygge = false;
   }
   let flammeSalt = null;
   let nySkygge = false; // noget er kommet frem eller væk på bordet
+  let ryddet = null; // det, der er skjult, mens man ser på ét atom (js/lys/trin.js)
 
   return {
     gruppe,
@@ -767,6 +768,16 @@ export function lavLysbord() {
         skeer[navn].gruppe.quaternion.copy(HVILE);
       }
     },
+    // "Elektronens trin": Kun bordpladen og væggen står tilbage, så der er plads til atomet og trappen
+    ryd(til) {
+      if (til === Boolean(ryddet)) return;
+      if (til) ryddet = gruppe.children.filter((x) => x.visible && !x.isLight && x !== bordplade && x !== væg && !x.userData.bliver);
+      for (const x of ryddet) x.visible = !til;
+      if (!til) ryddet = null;
+      nySkygge = true;
+    },
+    // Hvor klart streg nr. i på væggen lyser (1 er dens egen styrke)
+    stregStyrke(i, k) { fælles.uLinjer.value[i].y = (STREGKODER[vist]?.linjer[i]?.[1] ?? 0) * k; },
     // Væggens halvdele glider ud til siderne (k: 0-1), og skalaen toner væk
     åbnVæg(k) {
       if (k > 0 !== åben > 0) flamme.gruppe.visible = k <= 0; // (gassen er slukket, mens væggen er åben)

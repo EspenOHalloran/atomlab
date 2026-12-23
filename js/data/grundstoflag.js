@@ -84,7 +84,7 @@ export const LAG = {
     univers: 'Kæmpestjerner, der eksploderer som supernovaer.',
     mere: ['Kun rødorange "neonlys" er rent neon. Andre farver er andre gasser.', 'Neon danner ingen kendte stabile forbindelser.', 'Neon er en ædelgas ligesom helium og argon.'],
     vidste: 'Neon er et af de ca. fem mest almindelige grundstoffer i universet. Men i Jordens luft er der kun knap 2 neonatomer pr. 100.000 molekyler.',
-    se: ['kosmos:supernova'],
+    se: ['lys', 'kosmos:supernova'],
   },
   Na: {
     hverdag: 'Køkkensalt (natriumchlorid), natron og gule gadelamper.',
@@ -236,7 +236,7 @@ export const LAG = {
     univers: 'Mest fra kæmpestjerner, mens de lever og når de eksploderer. Forskerne er ikke helt enige.',
     mere: ['Kobber leder strøm næsten lige så godt som sølv, men er meget billigere.', 'De grønne tårne og tage i København er kobber, der er blevet grønt (irret).', 'Frihedsgudinden er beklædt med kobber, der kun er ca. 2,4 mm tykt.', 'Bronze er kobber og tin. Det har givet navn til bronzealderen.'],
     vidste: 'Blæksprutter har blåt blod. Ilten bæres af et stof med kobber (hæmocyanin). Vi bruger jern, og vores blod er rødt.',
-    se: ['kosmos:supernova'],
+    se: ['lys', 'kosmos:supernova'],
   },
   Zn: {
     hverdag: 'Forzinkede hegn og lygtepæle, messing, batterier og solcreme.',

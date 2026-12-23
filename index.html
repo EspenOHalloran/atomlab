@@ -1205,6 +1205,11 @@
         <div class="lys-saml-skift" hidden><button data-saml="-1" aria-label="Forrige stregkode nederst">‹</button><button data-saml="1" aria-label="Næste stregkode nederst">›</button></div>
         <div class="lys-udf-svar" id="lysUdfSvar" role="group" aria-label="Svar på udfordringen" hidden></div>
       </div>
+      <div class="lys-dyk" id="lysDyk"></div>
+      <div class="lys-sol lys-trin" id="lysTrin" role="group" aria-label="Elektronens trin" hidden>
+        <p class="lys-udf-top"><span id="lysTrinTekst" aria-live="polite"></span><button id="lysTrinLuk" aria-label="Tilbage til bordet">×</button></p>
+        <div class="lys-trin-valg" id="lysTrinValg" role="group" aria-label="Hydrogens fire streger"></div>
+      </div>
       <div class="lys-sol" id="lysSol" hidden>
         <p class="lys-sol-navn"><span>Lyset fra Solens kant</span><span id="lysSolSvar" aria-live="polite"></span></p>
         <div class="lys-sol-felt" id="lysSolFelt"><b id="lysSolStreger"></b><b class="lys-sol-læg" id="lysSolLæg"></b><div class="lys-lup" id="lysLup" hidden></div></div>
@@ -1215,6 +1220,7 @@
       <h3 class="liv-titel" id="lysTitel"></h3>
       <p class="liv-tekst" id="lysTekst"></p>
       <dl class="liv-tal" id="lysTal"></dl>
+      <button class="knap lille svag" id="lysToner" data-gaa="kvante:toner" hidden>Hvorfor er der trin? ›</button>
       <div class="liv-hvorfor" id="lysHvorfor"></div>
       <details class="forklaring-boks lag-boks lag-mere" data-lag="lys-nørd" name="lys-lag">
         <summary><strong>Vil du vide mere?</strong></summary>
@@ -1230,7 +1236,8 @@
         <p><strong>Fyrværkeriets salte:</strong> Båndene er sat efter målinger af fyrværkeri. I en rigtig gasflamme ligger nogle af dem lidt anderledes, og kanterne er mere ujævne. Raketten er kun pynt.</p>
         <p><strong>Udfordringerne:</strong> I det blandede salt er lithiums streger gjort stærkere, så de kan ses ved siden af natriums. Kaliums flamme er lilla, rubidiums mere rødlig og cæsiums mere blålig, men forskellen er lille. Rubidiums røde streg ligger helt ude ved skalaens kant, den anden røde ligger udenfor, og cæsiums svage røde streger er udeladt.</p>
         <p><strong>De mørke streger:</strong> I rigtigt sollys er der mange tusinde, og nogle af dem kommer fra luften på Jorden. Her er kun natriums og hydrogens fem tegnet, og de er bredere og mørkere, end de er. Forsøget med lampen virker kun, fordi glødetråden er meget varmere end flammen.</p>
-      <p>I luften ser man kun en lysstråle, hvis der er støv eller røg, den kan ramme.</p>
+      <p id="lysErligtTrin" hidden><strong>Elektronens trin:</strong> Rigtige fald sker på under en milliontedel af et sekund. Her er de bremset, og prismet er taget væk, så man kan se glimtet nå frem. Trinenes højder passer med energien, men skyen er tegnet rund på alle trin, og den er forstørret mest, når den er lille.</p>
+        <p>I luften ser man kun en lysstråle, hvis der er støv eller røg, den kan ramme.</p>
         <p><strong>Solens kant:</strong> Formørkelsen i 1868 varede kun få minutter, men her venter den på dig. De røde flammer er tegnet højere og klarere, end de er. Astronomerne så stregerne gennem et spektroskop, et rør med et prisme i, og de så ikke lige mange: En så ni, en anden kun tre. Her er hydrogens fire og den gule. Luppen strækker et lille stykke af skalaen, så man kan se forskel på de to gule farver.</p>
       </details>
     </aside>

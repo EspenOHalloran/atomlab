@@ -187,3 +187,15 @@
   - *Se efter:* Ser han i trin 5, at striberne forsvinder, når måleren tændes, selvom der ikke er noget at gætte på? Læser han spørgsmålet, eller trykker han bare på knappen? Åbner han "Hvorfor …?"?
   - *Spørg bagefter:* Hvad sker der med striberne, når man måler? Hvorfor kommer en kugle ikke gennem bakken, når en proton kan?
   - *Godt nok:* Han kan svare på det første med egne ord og savner ikke de gæt, der er væk.
+- **35. Newtons tur, trin 3 "Ud til Månen" (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, samtidig med nr. 30):** *Man trækker stenens ring ud, og billedet zoomer 56 gange ud, til stenen glider ind i Månen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "Ud til Månen".
+  - *Gør:* Lad ham selv trække i den lyseblå ring. Lad ham lege i laboratoriet uden at nævne kontakten "Tyngde".
+  - *Se efter:* Føles zoomet som én bevægelse, eller hakker det? Er ringen let at trække med en finger på telefonen? Ser han på tallene øverst til venstre? Kommer der en lyd, når stenen bliver til Månen? Slukker han selv for tyngden?
+  - *Spørg bagefter:* Hvorfor falder Månen ikke ned? Hvad sker der med stenens fart, når den kommer længere ud?
+  - *Godt nok:* Han siger, at Månen falder hele tiden uden at ramme, og at den går langsomt, fordi den er langt væk.
+- **37. Lys og farver, "Elektronens trin" (Tab A11 begge veje og telefonen på højkant, ca. 4 min, efter nr. 25):** *Man dykker ind i røret med hydrogen til ét atom og ser, hvor hver streg kommer fra.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, vælg "Udforsk selv", hvis turen starter. Tryk på "Hvorfor har hvert grundstof sine egne streger?" og så på "Se det ske: Dyk ind i et atom ›".
+  - *Gør:* Bed ham trykke på de fire streger. Sig ingenting imens.
+  - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
+  - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
+  - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.

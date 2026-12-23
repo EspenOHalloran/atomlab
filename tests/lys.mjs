@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI, åbnTekst } from './hjaelp.mjs';
 import { STREGKODE } from '../js/data/forloeb/lys.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { STREGKODER, SALTE, FYRSALTE, PANEL, KORT, UDFORDRINGER, sammenlign, SOLKANT, HELIUM_GUL, NATRIUM_TO, påSkala } from '../js/data/lys.js';
+import { STREGKODER, SALTE, FYRSALTE, PANEL, KORT, UDFORDRINGER, FALD, UV_FALD, sammenlign, SOLKANT, HELIUM_GUL, NATRIUM_TO, påSkala } from '../js/data/lys.js';
+import { springNm } from '../js/data/kvante-toner.js';
 import { LAG } from '../js/data/grundstoflag.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
@@ -425,6 +426,72 @@ const lavUdf = await p.evaluate(() => {
 });
 tjek('telefon på langs: spørgsmålet og svarene står inden for scenen, kan trykkes på og er ikke dækket af fanerne', !lavUdf.length, lavUdf.join(' | '));
 tjek('telefon på langs: højre panel starter foldet, og navnene i scenen står hver for sig og ved deres egen skål', lav.foldet && lav.antal >= 4 && !lav.oveni.length, JSON.stringify(lav));
+
+// "Elektronens trin" (PR 4): fra kortet, et tryk på stregen på væggen, faldet, alle fire, kortet og tilbage
+const fald = FALD.map((f) => [f.nm, STREGKODER.hydrogen.linjer[f.streg][0], springNm(2, f.fra)]);
+tjek('trinene: de fire fald har hydrogens fire streger og de samme bølgelængder som trappen i Kvantefysik', fald.every(([x, y, z]) => x === y && x === z) && UV_FALD === springNm(1, 2), JSON.stringify(fald));
+p = await (await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })).newPage();
+p.setDefaultTimeout(12000);
+p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
+await p.goto(`${ADRESSE}/?test#lys`);
+await vent(p, () => globalThis.atomlabTest?.lys?.synlig?.());
+await p.click('[data-lys-kort="lysHvorfor"]');
+await p.click('.hvorfor-kort .hk-link');
+await spol(p, 5);
+const valg = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), plads: atomlabTest.lys.bord().plads, felt: !document.getElementById('lysTrin').hidden }));
+tjek('trinene: kortet stiller røret med hydrogen frem og beder om at trykke på en streg', valg.fase === 'vælg' && valg.felt && valg.plads === 'roer' && valg.tekst.includes('Tryk på en af hydrogens fire streger'), JSON.stringify(valg));
+await stille(p);
+const rød = await p.evaluate(() => atomlabTest.lys.streg(656.3));
+await p.mouse.click(rød.x, rød.y);
+await spol(p, 2.6);
+const løftet = await p.evaluate(() => atomlabTest.lys.dyk());
+await spol(p, 3);
+const faldet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), tal: document.getElementById('lysTal').textContent, prisme: atomlabTest.lys.ting().length }));
+tjek('trinene: et tryk på den røde streg på væggen dykker ind og løfter elektronen til trin 3', løftet.fase !== 'vælg' && løftet.synlig && løftet.trin === 3, JSON.stringify(løftet));
+tjek('trinene: faldet til trin 2 tænder netop den røde streg, og panelet siger trinene og bølgelængden', faldet.trin === 2 && faldet.set.join() === '3' && faldet.styrke[3] > 0.9 && faldet.styrke.slice(0, 3).every((x) => x < 0.3) && faldet.tekst === 'Fra trin 3 til trin 2: rødt lys' && faldet.tal.includes('656,3 nm') && faldet.prisme === 0, JSON.stringify(faldet));
+const alle = await p.evaluate(() => {
+  for (const i of [2, 1, 0]) { document.querySelectorAll('#lysTrinValg button')[i].click(); atomlabTest.lys.spol(5.6); }
+  return atomlabTest.lys.dyk();
+});
+tjek('trinene: når alle fire er set, kommer kortet med "✓" og vejen til Atomets toner', alle.set.length === 4 && alle.kort?.titel === 'Fire fald, fire farver ✓' && alle.kort.veje.some((x) => x.includes('Hvorfor er der trin?')), JSON.stringify(alle));
+await p.click('.færdig-kort .knap.primær');
+await spol(p, 2);
+const hjemme = await p.evaluate(() => ({ dyk: atomlabTest.lys.dyk(), felt: document.getElementById('lysTrin').hidden, ting: atomlabTest.lys.ting().length, mærker: [...document.querySelectorAll('.lys-trin-mærke')].every((m) => m.hidden), skær: document.getElementById('lysDyk').classList.contains('til') }));
+tjek('trinene: "Leg videre" går tilbage til hele bordet', !hjemme.dyk && hjemme.felt && hjemme.ting > 6 && hjemme.mærker && !hjemme.skær, JSON.stringify(hjemme));
+// Midt i et fald: et andet valg i panelet og et skærmskift rydder op
+const rydOp = await p.evaluate(async () => {
+  const l = atomlabTest.lys, ud = {};
+  l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(3);
+  ud.inde = l.dyk().fase;
+  document.querySelector('[data-lys-kilde="lampe"]').click();
+  ud.lampe = [l.dyk(), l.bord().plads];
+  l.startTrin(); l.spol(5); l.vælgFald(1); l.spol(3);
+  location.hash = '#system';
+  await new Promise((f) => setTimeout(f, 900));
+  ud.væk = [l.dyk(), l.synlig()];
+  return ud;
+});
+tjek('trinene: et valg i venstre panel eller et skærmskift midt i et fald rydder op', rydOp.inde === 'nær' && rydOp.lampe[0] === null && rydOp.lampe[1] === 'lampe' && rydOp.væk[0] === null && !rydOp.væk[1], JSON.stringify(rydOp));
+// Telefon på højkant: navnene og knapperne står inden for scenen og hver for sig
+p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true })).newPage();
+p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+await p.goto(`${ADRESSE}/?test#lys`);
+await vent(p, () => globalThis.atomlabTest?.lys?.synlig?.());
+await p.evaluate(() => { const l = atomlabTest.lys; l.startTrin(); l.spol(5); l.vælgFald(0); l.spol(3.4); });
+await stille(p);
+const smal = await p.evaluate(() => {
+  atomlabTest.lys.spol(0.1);
+  const v = document.getElementById('lysVindue').getBoundingClientRect(), fejl = [];
+  const m = [...document.querySelectorAll('.lys-trin-mærke:not([hidden])'), document.getElementById('lysTrin')].map((x) => ({ navn: x.textContent.slice(0, 16), r: x.getBoundingClientRect() }));
+  m.forEach((x, i) => {
+    if (x.r.left < v.left || x.r.right > v.right || x.r.bottom > v.bottom + 1 || x.r.top < v.top) fejl.push(`${x.navn} uden for`);
+    for (const y of m.slice(i + 1)) if (x.r.left < y.r.right && y.r.left < x.r.right && x.r.top < y.r.bottom && y.r.top < x.r.bottom) fejl.push(`${x.navn} og ${y.navn}`);
+  });
+  for (const k of document.querySelectorAll('#lysTrin button')) if (k.getBoundingClientRect().height < 43.5 || k.scrollWidth > k.clientWidth + 1) fejl.push(`${k.textContent} er for lille`);
+  return { antal: m.length, fejl };
+});
+tjek('trinene, telefon på højkant: navnene, feltet og knapperne står inden for scenen og hver for sig', smal.antal === 5 && !smal.fejl.length, JSON.stringify(smal));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
