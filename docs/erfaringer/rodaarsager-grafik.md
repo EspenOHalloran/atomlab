@@ -43,3 +43,10 @@
 - **Fejlen:** Isryggene på Europa var snoede, lyse streger som en labyrint, set 1.200-200 m oppe under landingen ([før og efter](../skitser/europa-rygge-23dec.jpg)).
 - **Rodårsagen:** `1 - |2 · støj - 1|` lyser, hvor støjen er 0,5. Det er en højdekurve, og højdekurver slynger og lukker sig. Den første rettelse (strakt 3:1, L5) ændrede kun formen på ringene, ikke årsagen, og den blev ikke set fra 800 m.
 - **Reglen:** Skal noget være en lang linje (en ryg, en revne, en rende), så tegn hver linje for sig ud fra afstanden til den, og brug kun støj til at bugte den lidt og til at slutte den. Se det fra alle højder på vejen ned. Tjekliste E.
+
+## Striber i et højdekort, der er gjort større (Mount Sharp, 23. december 2026)
+- **Fejlen:** Lodrette striber i lyset på Mount Sharp i Gale og svagere ved Jezero ([før og efter](../review-3d/gale-striber-foer-efter.jpg): øverst set fra kameraet, nederst skyggebilledet af lag 2). Vi gættede på kildens baner, men **kilden er ren**.
+- **Rodårsagen:** Kortet på 2048 pixel er lavet af 1.778 kildepixel. `Image.BOX` i Pillow er middelværdien, når et kort gøres mindre, men tager den nærmeste pixel, når det gøres større. Så stod 13,2 % af søjlerne og rækkerne to gange (præcis 1 − 1778/2048), og skråningerne blev til trin. Lag 2 i Stå på Mars og klodens detaljekort arvede striberne dér, hvor de er fyldt ud med det kort.
+- **Reglen:** `BICUBIC` (eller `BILINEAR`), når et kort gøres større. Mål et nyt højdekort med `tests/vaerktoejer/hoejdekort-hak.py`, og lav de lag om, der er fyldt ud med det. Tjekliste E2.
+- **Tallene:** Hak 13,2 % → 0,0 % (Gale) og 7,4/13,2 % → 0,0 % (Jezero). Bjerget er ikke glattet ud: Afvigelsen fra kilden faldt fra 8,9 til 6,5 m (Gale) og fra 6,3 til 3,9 m (Jezero), fejlen i skråningerne fra 0,024 til 0,009, og den højeste og laveste højde er den samme.
+- **Sammenlign med kilden, før du glatter:** Forslaget om at glatte søjlerne i det færdige kort ville have fjernet rigtige former og ladet årsagen stå.
