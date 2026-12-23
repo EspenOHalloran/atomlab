@@ -30,7 +30,7 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
   enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8, straale: 'glat' },
-  titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35 },
+  titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35, straale: 'lodret' },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -217,20 +217,12 @@ function lavForm(r, type, detaljer) {
 // stedet, hvor strålen rammer (øst, syd i m). Dybden er afstanden langs strålen (t), så den nærmeste Solen vinder. Kortets
 // pixel står fast på jorden, så en skyggekant kun flytter sig, når skyggen gør (før stod kortet vinkelret på Solen, og
 // jorden gled hen over pixlerne, mens Solen flyttede sig: kanterne blinkede).
-// Strålen følges ned til landskabet (jordRel: højden i rel, som nettet), først til planet under blokken og så tre skridt
-// (Newton med planets hældning), så skyggen falder rigtigt over kanter og lavninger. R: månens radius (m), til krumningen.
-const jordStraaleGlsl = (R) => /* glsl */ `
+// Strålen følges ned til landskabet (jordRel: højden i rel, som nettet), se STRAALE_GLSL. R: månens radius (m), til krumningen.
+const jordGlsl = (R) => /* glsl */ `
   uniform vec2 uSted;
   uniform float uH0;
   float jordGlat(vec2 q, float s) { return hoejde(uSted + vec2(q.x, -q.y), max(s, 0.05)) - uH0 - dot(q, q) / ${(2 * R).toFixed(1)}; } // (s: hvor glat, m)
-  float jordRel(vec2 q) { return jordGlat(q, 0.05); }
-  // p: punktet (rel, m), plan og fod: jorden under blokken, L: mod Solen. Giver afstanden langs strålen ned til jorden.
-  float jordStraale(vec3 p, vec3 plan, vec2 fod, vec3 L) {
-    float ned = max(L.y - dot(plan.yz, L.xz), 0.02);
-    float t = max(p.y - plan.x - dot(plan.yz, p.xz - fod), 0.0) / ned;
-    for (int i = 0; i < 3; i++) t = max(t + (p.y - t * L.y - jordRel(p.xz - t * L.xz)) / ned, 0.0);
-    return t;
-  }`;
+  float jordRel(vec2 q) { return jordGlat(q, 0.05); }`;
 // Stenkortet (blokkenes egne flader): dybden set fra Solen, vinkelret på strålen (som kortet var før 15. december 2026)
 const STEN_STR = TEST_HURTIG ? 512 : 2048;
 const STEN_BOKS = 30; // m: halv bredde (2,9 cm pr. pixel)
@@ -239,8 +231,9 @@ const STEN_VERTEX = /* glsl */ `
   void main() { gl_Position = uLysMat * instanceMatrix * vec4(position, 1.0); }`;
 // Hvordan et hjørne (b) følges langs strålen fra Solen ned til jorden (straale i BLOKKE), t: afstanden langs strålen (m).
 const STRAALE_GLSL = {
-  // Titan (Solen lige oppefra): ned til jorden lige under hjørnet
-  jord: 'float t = jordStraale(b.xyz, aPlan, instanceMatrix[3].xz, uL);',
+  // Titan (lyset lige oppefra): højden over jorden lige under hjørnet. Det begravede får en negativ afstand og klippes væk
+  // ved jorden, ellers kom der en mørk rand om stenene, hvor de er bredest under jorden.
+  lodret: 'float t = b.y - jordRel(b.xz);',
   // Europa: afstanden er højden over jorden lige under hjørnet, delt med lysets fald mod jordens hældning ved stenen.
   // Strålen følges ikke ned til den ujævne jord: Så sprang et hjørne fra en bakketop til dalen bagved, når Solen flyttede
   // sig lidt, og hele stykker af skyggen kom og gik med ▶. Højden afhænger ikke af Solen, så den kan ikke springe (men
@@ -261,9 +254,9 @@ const STRAALE_GLSL = {
       t = f < 0.0 ? t * f0 / (f0 - f) : t + f / ned;
     }`,
 };
-const skyggeVertex = (R, straale = 'jord') => /* glsl */ `
+const skyggeVertex = (R, straale) => /* glsl */ `
   ${LAG_GLSL}
-  ${jordStraaleGlsl(R)}
+  ${jordGlsl(R)}
   uniform vec4 uFelt;   // feltets midte (øst, syd i m) og 1 / den halve bredde
   uniform vec3 uL;      // retningen mod Solen (øst, op, syd)
   uniform float uT;     // m langs strålen for hele dybden
@@ -825,11 +818,10 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     const før = renderer.getRenderTarget();
     renderer.setRenderTarget(mål);
     renderer.clear(Boolean(B.halv), true, false);
-    // (autoClear tømmer hele kortet, ikke kun feltets halvdel: Det nære felt slettede det store, så sten over ca. 10 m væk
-    // kastede ingen skygge. Rettet for Europa 21. og Enceladus 23. december 2026. Ikke Titan: Stenene på stranden svæver ca.
-    // 10 cm over nettet, og med skygger længere ude ses det på dem alle, se åbne punkter)
+    // (autoClear tømmer hele kortet, ikke kun feltets halvdel: Det nære felt slettede det store, så sten over ca. 10 m væk,
+    // på Titan ca. 4 m, kastede ingen skygge. Rettet for Europa 21. december 2026 og Enceladus og Titan 23. december 2026)
     const autoClear = renderer.autoClear;
-    if (!titan) renderer.autoClear = false;
+    renderer.autoClear = false;
     FELTER.forEach(([b, x0], i) => {
       // Midten: kameraet, rundet til hele pixel i feltet (så pixlerne står samme sted på jorden, når man går)
       const px = (2 * b) / STR;
