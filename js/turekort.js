@@ -26,7 +26,10 @@ const billeder = new Map(); // turens id → <img> i portalen
 
 const find = (s) => el.querySelector(s);
 
-export function lavTureKort(v) {
+export const tureVist = () => vist; // skitse B: turen i vinduet står på turlinjens knap
+const LYSE = new Set(['stenen-og-maanen', 'toner', 'ild3', 'land-med-huygens', 'staa-paa-maanerne', 'under-isen']); // skitse B: dæmpes, så de passer til de andre vinduer
+
+export function lavTureKort(v, vindue = false) {
   el = document.createElement('div');
   el.className = 'verden ture-kort';
   el.dataset.verden = v.id;
@@ -38,6 +41,8 @@ export function lavTureKort(v) {
       <div class="tk-lys" aria-hidden="true"></div><strong class="verden-navn">${v.navn}</strong>
       <div class="tk-tekst" aria-live="polite"><span class="tk-lille"></span><strong class="tk-navn"></strong><small class="tk-om"></small></div></div>
     <div class="tk-knapper"><button class="tk-start"><span aria-hidden="true">▶\uFE0E</span>Start</button><button class="tk-bland" title="Find en tur, jeg ikke har taget">${BLAND}Overrask mig</button></div>`;
+  if (vindue) el.innerHTML = `<span class="kort-ikon verden-ikon ikon-v-ture" aria-hidden="true"></span><span class="rund"><span class="tk-billeder"></span><i class="kant"></i><i class="mørk"></i></span><strong class="verden-navn">${v.navn}</strong>
+    <span hidden><span class="tk-lys"></span><span class="tk-tekst"><span class="tk-lille"></span><span class="tk-navn"></span><span class="tk-om"></span></span><button class="tk-start"></button><button class="tk-bland"></button></span>`;
   lys = FORLØB.map((f, i) => {
     const p = document.createElement('i');
     const a = ((ÅBNING / 2 + (i / (ANTAL - 1)) * (360 - ÅBNING)) * Math.PI) / 180;
@@ -84,6 +89,7 @@ function hentBillede(id) {
     b = new Image();
     b.alt = '';
     b.draggable = false;
+    b.classList.toggle('lys', LYSE.has(id));
     b.addEventListener('load', () => { if (!løb && vist.id === id) visBillede(id); });
     b.src = `billeder/ture/${id}.jpg`;
     billeder.set(id, b);

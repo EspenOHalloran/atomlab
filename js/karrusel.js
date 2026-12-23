@@ -19,6 +19,12 @@ import { lavTurlinje, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDial
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
 export { VERDENER };
+// SKITSE (kun på grenen claude/forsiden-b-skitse, merges ikke): ?skitse=b viser forslag B, runde vinduer på banen.
+// &linje=0 uden den korte linje under navnet, &fem=1 med to vinduer mere længere bagude
+const VALG = new URLSearchParams(location.search);
+export const B = VALG.get('skitse') === 'b';
+const SYNLIG_B = VALG.has('fem') ? 2.6 : 1.6;
+const LINJE = { kerner: 'Smelt dem sammen, eller flæk dem', atomer: 'Byg dem selv, og mød de 118 grundstoffer', kemi: 'Atomer, der finder sammen, og ild', liv: 'Opskriften i dine celler', elektricitet: 'Batterier, farvet lys og magneter', rummet: 'Planeter, sorte huller og supernovaer', biblioteket: 'Ord, gåder og store opdagelser', ture: 'Bliv vist rundt, ét trin ad gangen' };
 const OPSLAG = new Set(['biblioteket', 'ture']); // står uden for skalaen "atomkernen … universet"
 const START = 'vaerksted';
 const NØGLE = 'atomlabSidsteDel';
@@ -44,6 +50,7 @@ let hentFremgang = () => ({});
 let atomRadius = () => 1;
 let svg = null;
 let gulv = null;
+let info = null; // B: navnet, linjen og delene for verdenen forrest (ét felt pr. verden oven i hinanden)
 let elektroner = [];
 let geo = null; // banens mål: { cx, cy, rx, ry, b, anker, løft, skub, top } (i px inde i rammen)
 let atomPlads = null; // atomets vindue: midten og størrelsen, og det samme, når Ture står forrest (y2, D2)
@@ -131,15 +138,52 @@ function lavVerden(v, bane) {
   return el;
 }
 
+// B: et rundt vindue på banen (billede og navn), og verdenens navn, linje og dele i feltet under ringen
+function lavVindue(v, bane) {
+  let el;
+  const dele_ = document.createElement('div');
+  dele_.className = 'verden-dele';
+  if (v.id === 'ture') {
+    el = lavTureKort(v, true);
+    const ikon = (d) => `<span class="sk-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;
+    dele_.innerHTML = [['overrask', 'M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.8 0 3-1.3 4-3M14 9.5c.8-1.5 1.7-2.5 3-2.5h4M18 4l3 3-3 3M18 14l3 3-3 3', 'Overrask mig'], ['ture', 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01', 'Alle ture'], ['fremgang', 'M12 3.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.8l6-.7z', 'Din fremgang']]
+      .map(([id, d, navn]) => `<button class="verden-knap" data-tk="${id}">${ikon(d)}<span class="kort-tekst"><strong>${navn}</strong></span><span class="verden-pil" aria-hidden="true">›</span></button>`).join('');
+    dele_.addEventListener('click', (h) => {
+      const id = h.target.closest('[data-tk]')?.dataset.tk;
+      if (!id) return;
+      lyd.klik();
+      if (id === 'overrask') overraskMig(); else visTureDialog(id);
+    });
+  } else {
+    const gammelt = lavVerden(v, bane); // knapperne med delenes links
+    dele_.append(...gammelt.querySelectorAll('.verden-knap'));
+    for (const a of dele_.children) a.classList.remove('verden-hel');
+    el = document.createElement('div');
+    el.className = 'verden';
+    el.dataset.verden = v.id;
+    el.innerHTML = `<span class="kort-ikon verden-ikon ikon-v-${v.id}" aria-hidden="true"></span><span class="rund"><img src="billeder/verdener/${v.id}.webp" alt="" draggable="false"><i class="mørk"></i></span><strong class="verden-navn">${v.navn}</strong>`;
+  }
+  const felt = document.createElement('div');
+  felt.className = 'vi';
+  felt.dataset.verden = v.id;
+  felt.setAttribute('role', 'group');
+  felt.setAttribute('aria-label', v.navn);
+  felt.innerHTML = `<strong class="vi-navn">${v.navn}</strong>${VALG.get('linje') === '0' ? '' : `<small class="vi-linje">${LINJE[v.id]}</small>`}`;
+  felt.append(dele_);
+  info.append(felt);
+  return el;
+}
+
 export function lavKarrusel({ fremgang, radius }) {
   hentFremgang = fremgang;
   atomRadius = radius;
   menu = document.getElementById('menu');
   menu.classList.add('karrusel-tilstand');
+  if (B) { menu.classList.add('skitse-b'); info = document.createElement('div'); info.className = 'verden-info'; }
   if (!LAV_KVALITET) menu.classList.add('karrusel-glas');
   const bane = menu.querySelector('.menukort');
   // Verdenernes kort, med delenes links flyttet ind som knapper
-  kort = VERDENER.map((v) => (v.id === 'ture' ? lavTureKort(v) : lavVerden(v, bane)));
+  kort = VERDENER.map((v) => B ? lavVindue(v, bane) : (v.id === 'ture' ? lavTureKort(v) : lavVerden(v, bane)));
   bane.prepend(...kort);
 
   // Scenen: elektronbanen (SVG), et lys under kortet forrest og kortene
@@ -152,6 +196,7 @@ export function lavKarrusel({ fremgang, radius }) {
   gulv = document.createElement('div');
   gulv.className = 'karrusel-gulv';
   ramme.append(svg, gulv, bane);
+  if (B) ramme.append(info);
 
   // Docken: "atomkernen … universet" over delene efter størrelse (E20: ord i enderne, ikke pile, der læses som knapper),
   // og Ordbogen for sig
@@ -362,6 +407,7 @@ function læg() {
 }
 
 function lægBanen() {
+  if (B) return lægVinduer();
   const S = ramme.getBoundingClientRect();
   if (S.width < 10 || S.height < 10) return;
   const højkant = innerHeight > innerWidth * 1.05;
@@ -412,8 +458,43 @@ function lægBanen() {
   const M = menu.getBoundingClientRect();
   atomPlads = { x: S.left - M.left + cx, y: S.top - M.top + ay, D, y2: S.top - M.top + (lav ? ay : Math.min(ay, plads - D2 / 2)), D2, nær: -1 };
 
+  tegnBanen(S.width, S.height, cx, cy, rx, ry);
+  Object.assign(gulv.style, { left: `${cx}px`, top: `${forTop + h + 4}px`, width: `${b * 1.3}px` });
+  sidsteFilter.clear();
+  tegn(0);
+}
+
+// B: Vinduet forrest står lige over navnet, banen går op rundt om atomet, og atomet får pladsen mellem toppen og vinduet.
+// På telefonen på langs er ringen i venstre halvdel, og navnet og delene står i en kolonne til højre (stilguiden B15).
+function lægVinduer() {
+  const S = ramme.getBoundingClientRect();
+  if (S.width < 10 || S.height < 10) return;
+  const [W, H] = [S.width, S.height];
+  const lav = innerHeight < 500;
+  const højkant = innerHeight > innerWidth * 1.05;
+  const lille = lav || (højkant && innerWidth <= 560);
+  const bund = H - (lav ? 12 : info.offsetHeight + 8); // vinduets underkant
+  const D = Math.round(Math.max(104, Math.min(bund * (højkant ? 0.44 : 0.47), højkant ? W * 0.44 : W * 0.2, 340)));
+  const cx = lav ? W * 0.27 : W / 2;
+  const yF = bund - D / 2;
+  const rx = lav ? W * 0.225 : højkant ? W * (lille ? 0.5 : 0.46) : Math.min(W * 0.36, bund * 1.05, 700);
+  const ry = Math.max(24, Math.min(rx * (højkant ? 0.88 : 0.62), (yF - 8) / 2));
+  const cy = yF - ry;
+  const fri = yF - D / 2; // atomets plads: fra toppen til vinduets overkant
+  const ay = cy - Math.min(D * 0.12, Math.max(0, cy - fri / 2));
+  const A = Math.max(56, Math.min(2 * (ay - 2), 2.3 * (fri - ay), 1.7 * rx));
+  ramme.style.setProperty('--D', `${D}px`);
+  geo = { cx, cy, rx, ry, b: D, anker: 0, løft: 0, skub: 0, top: 0, D, bag: lille ? 5.5 : 4 };
+  const M = menu.getBoundingClientRect();
+  const y = S.top - M.top + ay;
+  atomPlads = { x: S.left - M.left + cx, y, D: A, y2: y, D2: A, nær: -1 };
+  tegnBanen(W, H, cx, cy, rx, ry);
+  sidsteFilter.clear();
+  tegn(0);
+}
+
+function tegnBanen(W, H, cx, cy, rx, ry) {
   // Elektronbanen: en glødende ellipse, der er klar fortil og svag bagtil, og en svag stiplet ring udenom
-  const W = S.width, H = S.height;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = `<defs>
     <linearGradient id="kbDybde" gradientUnits="userSpaceOnUse" x1="0" y1="${cy - ry}" x2="0" y2="${cy + ry}">
@@ -444,9 +525,6 @@ function lægBanen() {
     g.append(glimt, kerne);
     return { v: v0, hale, glimt, kerne };
   });
-  Object.assign(gulv.style, { left: `${cx}px`, top: `${forTop + h + 4}px`, width: `${b * 1.3}px` });
-  sidsteFilter.clear();
-  tegn(0);
 }
 
 // Atomets vindue: glider mellem sin plads i ringen (nær = 0) og pladsen over navnet "Ture" (nær = 1)
@@ -494,7 +572,7 @@ function tegn(dt) {
   const svæv = !ROLIG;
   const nær = Math.max(0, 1 - Math.abs(rundt(TURE - pos))); // 1, når Ture står forrest
   sætAtom(nær);
-  kort.forEach((k, i) => {
+  if (B) tegnVinduer(svæv); else kort.forEach((k, i) => {
     const d = rundt(i - pos);
     const ad = Math.abs(d);
     if (ad > SYNLIG) {
@@ -538,6 +616,29 @@ function tegn(dt) {
   }
 }
 
+// B: vinduernes plads, størrelse og lys. Kun billede og navn; vinduet forrest har sit navn i feltet under ringen
+function tegnVinduer(svæv) {
+  const { cx, cy, rx, ry, D, bag } = geo;
+  const mellem = (x) => Math.max(0, Math.min(1, x));
+  kort.forEach((k, i) => {
+    const d = rundt(i - pos);
+    const ad = Math.abs(d);
+    k.style.visibility = ad > SYNLIG_B ? 'hidden' : '';
+    if (ad > SYNLIG_B) return;
+    const a = (d * 2 * Math.PI) / N();
+    const dybde = (1 + Math.cos(a)) / 2;
+    const s = 0.44 + 0.56 * dybde ** bag;
+    const y = cy + ry * Math.cos(a) + (svæv ? Math.sin(tid * 0.9 + i * 1.7) * 2.5 : 0);
+    k.style.transform = `translate3d(${(cx + rx * Math.sin(a)).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    k.style.zIndex = String(Math.round(dybde * 100));
+    k.style.opacity = mellem((SYNLIG_B - ad) / 0.5).toFixed(3);
+    k.style.setProperty('--s', s.toFixed(4));
+    k.style.setProperty('--ned', `${((D / 2) * s + 7).toFixed(1)}px`);
+    k.style.setProperty('--navn', (mellem((ad - 0.4) / 0.4) * mellem((1.6 - ad) / 0.4)).toFixed(3));
+    k.style.setProperty('--mørk', (0.62 * (1 - dybde ** 2.2)).toFixed(3));
+  });
+}
+
 function sætMidt(i) {
   midt = i;
   kort.forEach((k, j) => {
@@ -547,6 +648,10 @@ function sætMidt(i) {
       if (j === i) a.removeAttribute('tabindex');
       else a.tabIndex = -1;
     }
+  });
+  if (B) [...info.children].forEach((f, j) => {
+    f.classList.toggle('midt', j === i);
+    f.inert = j !== i;
   });
   ikoner.forEach((b, j) => b.classList.toggle('valgt', j === i));
   menu.dataset.midt = verdenAf(kort[i]);

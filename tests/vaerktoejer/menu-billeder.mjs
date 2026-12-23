@@ -2,7 +2,7 @@
 // SKALA=2 til billeder, andre skal se. TAGET=foerste-atom,ild (tom: ny bruger). NAVN=filnavn. KLIK=selector, der trykkes på.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [ud, verden, query, ...str] = process.argv.slice(2);
-const STR = { pc: [1536, 730, false], pc2: [1280, 700, true], tablet: [800, 1160, true], tabletlangs: [1280, 700, true], tlf: [412, 780, true], tlflangs: [892, 380, true] };
+const STR = { pcstor: [1920, 1080, false], pc1280: [1280, 800, false], tlfsmal: [360, 640, true], tlflangssmal: [740, 360, true], pc: [1536, 730, false], pc2: [1280, 700, true], tablet: [800, 1160, true], tabletlangs: [1280, 700, true], tlf: [412, 780, true], tlflangs: [892, 380, true] };
 const skala = Number(process.env.SKALA ?? 1);
 const taget = (process.env.TAGET ?? 'foerste-atom,striber,molekyler,ild,opskriften,batteri,overblik').split(',').filter(Boolean);
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });

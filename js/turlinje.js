@@ -10,7 +10,9 @@ import { lyd } from './lyd.js';
 import { VERDENER, skærmMed } from './skaerme.js';
 import { byggede } from './data/opdagelser.js';
 import { forløbTaget, nulstilAlt, nulstilTure } from './fremgang.js';
-import { BLAND } from './turekort.js';
+import { BLAND, tureVist } from './turekort.js';
+
+const B = new URLSearchParams(location.search).get('skitse') === 'b'; // SKITSE: Ture har den samme knap som de andre verdener
 import { åbnForløb } from './gaa.js';
 import { FORLØB, TUR_KRAV, forløbMed, tureIVerden, turKlar, turTilVerden, verdenFor } from './data/forloeb/liste.js';
 
@@ -66,21 +68,30 @@ export function startTurlinje(id, erNy) {
 
 // Ringen er på vej til verdenen id (kaldes hvert billede)
 export function turlinjeVerden(id) {
-  if (id === verden) return;
+  if (id === verden && !(B && id === 'ture' && vist !== tureVist())) return;
   verden = id;
   tegn();
 }
 
 function tegn() {
-  linje.classList.toggle('ved-ture', verden === 'ture');
+  linje.classList.toggle('ved-ture', verden === 'ture' && !B);
+  linje.classList.toggle('uden-alle', verden === 'ture');
   const { tur, igen } = turTilVerden(verden, forløbTaget);
-  vist = tur;
+  vist = B && verden === 'ture' ? tureVist() : tur;
   const hvor = ny && vist.id === START ? 'Start her:' : `${igen ? 'Tag igen' : 'Tur'} i ${verdenFor(vist).navn}:`;
   knap.dataset.tur = vist.id;
+  if (B && verden === 'ture' && !(ny && vist.id === START)) return skrivTure();
   knap.querySelector('.tl-hvor').textContent = hvor;
   knap.querySelector('.tl-navn').textContent = vist.titel;
   knap.querySelector('.tl-trin').textContent = `${vist.trin.length} trin`;
 }
+
+function skrivTure() {
+  knap.querySelector('.tl-hvor').textContent = `${igen(vist) ? 'Tag igen' : 'Næste tur'}:`;
+  knap.querySelector('.tl-navn').textContent = vist.titel;
+  knap.querySelector('.tl-trin').textContent = `${vist.trin.length} trin`;
+}
+const igen = (tur) => forløbTaget(tur.id);
 
 // ---------- Dialogen: "Alle ture" og "Din fremgang" ----------
 export function visTureDialog(fane) {

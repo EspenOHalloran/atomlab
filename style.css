@@ -4158,3 +4158,43 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-afstand { font-size: 15px; padding: 4px 10px; } #solsystem .ab-dyk { width: 44px; height: 44px; margin: -22px 0 0 -22px; } }
 #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; } /* Tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
 @media (max-height: 500px) and (orientation: landscape) { #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 2; } }
+/* ===== SKITSE: forsiden, forslag B, runde vinduer på banen (?skitse=b, kun på grenen claude/forsiden-b-skitse) =====
+   #menu > .karrusel > (banen, vinduerne .verden > .rund, feltet .verden-info > .vi). --D er vinduets diameter fra lægVinduer(). */
+#menu.skitse-b > .karrusel { grid-row: 2; } #menu.skitse-b > .menu-under { grid-row: 3; }
+#menu.skitse-b.karrusel-tilstand { gap: 6px; --skygge: 150px; }
+.skitse-b :is(.undertitel, .skala-tekst, .overrask-knap, .karrusel-gulv, .verden > .verden-ikon) { display: none; }
+#menu.skitse-b.karrusel-tilstand .menukort > .verden, #menu.skitse-b.karrusel-tilstand .menukort > .verden.midt { display: block; width: 0; height: 0; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+.skitse-b .rund { position: absolute; left: calc(var(--D) / -2); top: calc(var(--D) / -2); width: var(--D); height: var(--D); box-sizing: border-box; border-radius: 50%; overflow: hidden; transform: scale(var(--s, 1)); background: #04060f;
+  box-shadow: 0 0 0 1.5px rgba(150, 205, 255, 0.42), 0 22px 44px -16px #000; transition: box-shadow 0.35s; }
+.skitse-b .verden.midt > .rund { box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; }
+.skitse-b .verden:not(.midt):hover > .rund { box-shadow: 0 0 0 2.5px rgba(160, 240, 255, 0.8); }
+.skitse-b .rund img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.skitse-b .rund > i { position: absolute; inset: 0; border-radius: 50%; }
+.skitse-b .rund > .mørk { background: #04060f; opacity: var(--mørk, 0); }
+.skitse-b .tk-billeder { animation: none; } .skitse-b .tk-billeder img { transform: scale(1.34); transform-origin: 50% 6%; } .skitse-b .tk-billeder img.lys { filter: brightness(0.68); }
+.skitse-b .rund > .kant { background: radial-gradient(closest-side, transparent 58%, rgba(4, 6, 15, 0.45) 78%, rgba(4, 6, 15, 0.9)); }
+#menu.skitse-b .verden > .verden-navn { position: absolute; left: 0; top: 0; transform: translate(-50%, var(--ned, 0)); opacity: var(--navn, 0); font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: rgba(226, 233, 255, 0.92); text-shadow: 0 0 10px #04060f, 0 0 4px #04060f, 0 1px 2px #04060f; }
+.skitse-b .verden-info { position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; pointer-events: none; z-index: 120; }
+.skitse-b .vi { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.18s, transform 0.25s, visibility 0s 0.18s; }
+.skitse-b .vi.midt { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s 0.06s, transform 0.28s 0.06s; } .skitse-b .vi.midt .verden-knap { pointer-events: auto; }
+.skitse-b .vi-navn { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; text-shadow: 0 0 14px #04060f, 0 0 5px #04060f; }
+.skitse-b .vi-linje { font-size: 15.5px; line-height: 1.35; color: rgba(214, 224, 252, 0.86); text-shadow: 0 0 10px #04060f, 0 0 4px #04060f; }
+.skitse-b .vi .verden-dele { flex-direction: row; justify-content: center; align-self: auto; gap: 10px; margin: 12px 0 8px; }
+.skitse-b .vi .verden-knap { min-height: 50px; padding: 6px 14px 6px 8px; color: var(--tekst); font: inherit; text-align: left; background: rgba(13, 19, 42, 0.82); border-color: rgba(170, 200, 255, 0.24); cursor: pointer; }
+.sk-ikon { flex: 0 0 32px; text-align: center; color: var(--accent); } .sk-ikon svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skitse-b .turlinje { flex-direction: row; } .skitse-b .tur-stille { position: absolute; left: calc(100% + 4px); } .skitse-b .turlinje.uden-alle .tur-stille { visibility: hidden; }
+@media (orientation: landscape) { #menu.skitse-b .menu-top { position: absolute; left: max(18px, env(safe-area-inset-left)); top: 9px; padding: 0; z-index: 2; } #menu.skitse-b .menu-top .logo { font-size: 34px; line-height: 1.2; } }
+@media (min-width: 1600px) and (min-height: 900px) { #menu.skitse-b .menu-top .logo { font-size: 44px; } .skitse-b .vi-navn { font-size: 32px; } .skitse-b .vi-linje { font-size: 18px; } .skitse-b .vi .verden-knap { min-height: 58px; padding-right: 18px; } .skitse-b .vi .verden-knap .kort-tekst strong { font-size: 18px; } #menu.skitse-b .verden > .verden-navn { font-size: 20px; } }
+@media (max-width: 560px) and (orientation: portrait) {
+  .skitse-b .vi { width: min(330px, 100% - 40px); } .skitse-b .vi .verden-dele { flex-direction: column; align-self: stretch; gap: 6px; margin: 8px 0 4px; justify-content: flex-start; }
+  .skitse-b .vi .verden-knap { min-height: 44px; padding: 3px 12px 3px 6px; } .skitse-b .vi-navn { font-size: 22px; } .skitse-b .vi-linje { font-size: 14px; } #menu.skitse-b .verden > .verden-navn { font-size: 14.5px; }
+  .skitse-b .turlinje { justify-content: center; gap: 4px; } .skitse-b .tur-stille { position: static; } .skitse-b .tur-stille button { padding: 0 8px; } .skitse-b .turlinje.uden-alle .tur-stille { display: none; } .skitse-b .menu-under { gap: 6px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #menu.skitse-b .menu-top .logo { font-size: 26px; } #menu.skitse-b .verden > .verden-navn { font-size: 14px; }
+  .skitse-b .verden-info { left: 53%; right: 6px; top: 34px; bottom: 0; align-items: center; justify-items: stretch; }
+  .skitse-b .vi { align-items: flex-start; text-align: left; } .skitse-b .vi-navn { font-size: 24px; } .skitse-b .vi-linje { font-size: 14.5px; }
+  .skitse-b .vi .verden-dele { flex-direction: column; align-self: stretch; flex-wrap: nowrap; gap: 6px; margin: 8px 0 0; } .skitse-b .vi .verden-knap { flex: none; min-height: 44px; padding: 3px 14px 3px 8px; gap: 10px; }
+  .skitse-b .vi .verden-knap .kort-ikon { transform: scale(0.56); margin: -9px -11px; } .skitse-b .vi .verden-knap .kort-tekst strong { font-size: 15px; } .skitse-b .vi .verden-pil { display: block; }
+  .skitse-b .menu-under { gap: 8px; } .skitse-b .menu-ikon { width: 44px; } .skitse-b .menu-ikoner { padding: 0 3px 1px; } .skitse-b .dok-skille { margin: 0; } .skitse-b .tur-stille { position: static; }
+}
