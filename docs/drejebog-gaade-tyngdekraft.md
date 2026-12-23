@@ -6,6 +6,7 @@
 - **Så-teksterne er skåret til to sætninger** (reglen for alle kort), og "Sig det til en ven" til én.
 - **"Efter seks-syv timer"** i stedet for "ca. 7": Med tre clips er alt samlet efter 6,3 timer.
 - **Klumpen drejer ikke.** Tingene starter i ro, så den samlede drejning er nul. Kameraet går rundt om den, og man kan selv dreje. "Ærligt talt" siger også, at tingene ville kredse om hinanden, hvis de fik Jordens drejning med (faktafilen).
+- **"Plade" i stedet for "skive":** Artiklen om de 7,6 mg er læst 23. december 2026, og det er firkantede plader på 2,6 × 2,6 × 0,5 mm. Tegn dem sådan i trin 2.
 - **Begge pile står lodret,** så de kan sammenlignes, og clipsene ligger på hver sin side af den midterste, så kæden kan nås.
 - **Indledningen og "Fortæl" er kortere,** ellers var "Næste ›" skjult på telefonen på langs.
 - **Man kan trække fra hele billedet,** ikke kun i ringen, så fingeren ikke skjuler magneten.
@@ -130,7 +131,7 @@ Intet nyt hentes: Jorden er `solsystem/jorden-1k.jpg`, som Liv andre steder alle
 - Rød bruges ikke til magneten (A7).
 
 ## Jeres svar (23. december 2026, gennem orkestratoren)
-"Go" til at bygge med det samme (1B, uden at vente på prøven af "Mørk energi" og "Før Big Bang"), med anbefalingerne i resten: magneten først (2A) og midt på skinnen, "på vores størrelse" (3A). Adgangen til nature.com (4) er givet, men siden sender videre til `idp.nature.com`, som stadig er lukket.
+"Go" til at bygge med det samme (1B, uden at vente på prøven af "Mørk energi" og "Før Big Bang"), med anbefalingerne i resten: magneten først (2A) og midt på skinnen, "på vores størrelse" (3A). Adgangen til nature.com (4) er givet, og artiklen er læst.
 
 ## Spørgsmålene, som de blev stillet (min anbefaling først)
 1. **Må gåden bygges?** A (anbefalet): ja, efter at I har prøvet "Mørk energi" og "Før Big Bang", så jeres svar kan komme med. B: ja, med det samme. C: vent.

@@ -13,7 +13,7 @@
 > 4. Tjek 4, 5 og 6 i drejebogens "Tests" i tests/gaader.mjs (resten er lavet), og et billedvalg i tests/vaerktoejer/gaade-tyngdekraft-billeder.mjs.
 > 5. Wow-runden (C1), `/faktatjek` af de nye linjer, `node tests/koer-alle.mjs --ændret` i baggrunden, skærmbilleder (telefon på højkant og på langs, tablet på højkant, pc), `/faerdig`, og nr. 49 i docs/ikke-afproevet.md udvides med trin 2 og 3.
 >
-> **Prøv igen at læse nature.com** (doi 10.1038/s41467-026-78187-4, nr. 4 i faktafilen): Sessionen til trin 1 kunne ikke, fordi `idp.nature.com` var lukket. Kan den læses, så ret status i faktafilen.
+> **Rekorden (nr. 4) er læst i selve artiklen:** firkantede plader af silicium, 2,6 × 2,6 × 0,5 mm og 7,6 mg. Skriv og tegn "plader", ikke "skiver", også hvor drejebogen siger skiver. Forfatterne kalder den ikke selv den mindste.
 >
 > **Fælder fra trin 1:** Gennemsigtige flader tegnes efter alle de andre, så en baggrund uden dybdetest males oven i tingene. Hvide og blanke ting gløder let: Hold farverne under ca. `#b5b5b5`, og se dem med `FULD_GRAFIK=1`. Ingen nye objekter i løkkerne. Navne i shaderkode kun med ASCII-tegn. Højst to knapper ad gangen.
 >

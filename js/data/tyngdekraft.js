@@ -87,6 +87,6 @@ export const magnetTræk = (d) => (VINDER / Math.max(0.25, d)) ** 3;
 export const TRÆKKER = [
   { id: 'bly', navn: 'blykugler', år: 1798, mg: 158e6, målt: true },
   { id: 'guld', navn: 'guldkugler', år: 2021, mg: 90, målt: true },
-  { id: 'skive', navn: 'skiver', år: 2026, mg: 7.6, målt: true },
+  { id: 'plade', navn: 'plader', år: 2026, mg: 7.6, målt: true }, // firkantede plader af silicium, 2,6 × 2,6 × 0,5 mm
   { id: 'sand', navn: 'sandkorn', år: null, mg: 0.089, målt: false }, // et fint sandkorn: 0,4 mm kvarts (2.650 kg/m³)
 ];

@@ -980,13 +980,13 @@ export const GÅDER = [
           rigtigt: 1,
         },
         hvorfor: 'kvanteToSteder',
-        så: 'Det letteste, nogen har målt tyngdekraften fra, er en skive på 7,6 milligram, og et fint sandkorn er ca. 100 gange lettere. Endnu længere nede opfører ting sig som bølger, og dér ved ingen, hvordan tyngdekraften virker.', // nr. 4, 13, 18 og 19
+        så: 'Det letteste, nogen har målt tyngdekraften fra, er en lille plade på 7,6 milligram, og et fint sandkorn er ca. 100 gange lettere. Endnu længere nede opfører ting sig som bølger, og dér ved ingen, hvordan tyngdekraften virker.', // nr. 4, 13, 18 og 19
       },
       {
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan man måle noget, der er så svagt?',
         måder: [
-          { tekst: 'Mål på lettere og lettere ting', efter: 'I 2021 målte forskere i Wien, at to guldkugler på 2 mm trækker i hinanden. I 2026 gjorde et andet hold det med skiver, der er 12 gange lettere.' }, // nr. 2 og 4
+          { tekst: 'Mål på lettere og lettere ting', efter: 'I 2021 målte forskere i Wien, at to guldkugler på 2 mm trækker i hinanden. I 2026 gjorde et andet hold det med små plader, der er 12 gange lettere.' }, // nr. 2 og 4
           { tekst: 'Send noget ad to veje', efter: 'Forskerne vil lade to bittesmå diamanter gå ad to veje hver, som bølger. Kan tyngdekraften få dem til at følges ad, følger den måske de samme regler som lys og atomer. Forsøget er ikke bygget.' }, // nr. 25, 26 og 28
           { tekst: 'Byg en større accelerator', efter: 'Den skulle være ca. en billiard gange kraftigere end den største, vi har. Med de samme magneter blev den en ring på ca. 2.500 lysår, så det går ikke.' }, // nr. 17
         ],
