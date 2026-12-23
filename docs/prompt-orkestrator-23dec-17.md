@@ -16,9 +16,9 @@ Navngiv chatten "Orkestrator · 23. december (17)". Læs [prompt-orkestrator.md]
 - **"Go"** til at bygge gåden om tyngdekraften i det allermindste, som drejebogen foreslår (23. december kl. 09.42). `idp.nature.com` er åbnet af brugeren.
 
 ## Køen (én ad gangen pr. spor)
-1. **Strøm og magneter PR 2** (så PR 3 og 4), når PR 1b er merget. 1b skriver prompten i `docs/plan-strom.md`. Står der ubesvarede valg i den, så følg anbefalingerne, og skriv dem til brugeren.
+1. **Strøm og magneter PR 3** (så PR 4), når PR 2 er merget. PR 2 kører og skriver prompten til PR 3. Står der ubesvarede valg i den, så følg anbefalingerne, og skriv dem til brugeren.
 2. Derefter er der intet i køen med et go. Spørg brugeren i god tid, og foreslå fx Ørsted (når Strøm og magneter er hel) eller små fejl fra [åbne punkter](lige-nu/aabne-punkter.md). Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
-- Næste ledige nummer på prøvelisten: 50.
+- Næste ledige nummer på prøvelisten: 51.
 
 ## Husk
 - PR og merge i to adskilte kald. Testet arbejde merges uden at spørge. Afvises noget, så gå ikke uden om det.
