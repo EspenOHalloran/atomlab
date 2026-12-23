@@ -1767,6 +1767,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
     trin.slice(0, 5).join() === '0,5,10,15,20' && mål[2].på === 'glas,metal,sten' && Math.abs(mål[2].grader + 45.3) < 0.1 && mål[3].under && Math.abs(mål[3].grader - 45.3) < 0.1 && Math.abs(mål[0].grader + 3.5) < 0.2 && Math.abs(mål[1].grader + 45.3) < 0.1 && mål.every((m) => !m.rulles && !m.kører && m.lærred >= 200 && m.R >= 60 && m.inde) && mål[1].inden, JSON.stringify({ trin, mål }));
   // Laboratoriets kapitler (Ø3b): alle knapper og linjen kan ses og trykkes på, på telefonen på langs og på den lille på højkant
   await page.evaluate(() => atomlabTest.opdagelser.forløb.tilSlutNu());
+  await læsSlutKort(page, 'opdagelser'); // vejene står på kortets side 2
   await page.click('.færdig-kort button >> text=Leg med tråden og nålen');
   await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
   for (const [width, height] of [[844, 390], [360, 640]]) {
