@@ -477,11 +477,11 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   // To ure (N3b): stenens fald på ét sekund og Månens på ét minut (regnet ud fra banen: så langt er cirklen væk fra den lige linje)
   const { stenFald, måneFald, faldTekst, MÅNE_METER, MÅNE_OMLØB } = t;
   const w = 2 * Math.PI * 60 / MÅNE_OMLØB, tangent = MÅNE_METER * (Math.hypot(1, w) - 1); // Pythagoras: tangentens ende minus radius
-  const vej = 60 * t.JORD_FOD, fod = Math.round(vej / t.OMLØB_MIN / 1000) * 1000, rundt = 2 * Math.PI * 384400;
+  const vej = 60 * t.JORD_FOD, fod = Math.round(vej / t.OMLØB_MIN / 1000) * 1000, omkreds = 2 * Math.PI * 384400;
   const led = t.GÅDE.regn.valg.flatMap((v) => v.trin.map((x) => x.linje)).join(' '), dk = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   tjek('Newtons regnestykke: tallene på skærmen er regnet rigtigt, med Newtons tal og med tal fra i dag',
-    t.OMLØB_MIN === 39343 && [t.JORD_FOD, vej, t.OMLØB_MIN, fod, Math.round(vej / 2 / Math.PI / 1e6) * 1e6, Math.round(rundt / 1000) * 1000, Math.round(rundt * 1000 / (27.32 * 86400))].every((n) => led.includes(dk(n)))
-    && Math.round(fod * fod / (vej / Math.PI)) === 15 && Math.abs(fod * t.PARIS_FOD / 1000 - 61) < 0.5 && Math.abs(1023 ** 2 / (2 * 384400000) - 0.00136) < 5e-6 && Math.abs(0.00136 * 3600 - 4.9) < 0.05 && t.STEDER.map((x) => x.tal).join() === '56½,59,60,60⅓,62½', JSON.stringify({ vej, fod, rundt }));
+    t.OMLØB_MIN === 39343 && [t.JORD_FOD, vej, t.OMLØB_MIN, fod, Math.round(vej / 2 / Math.PI / 1e6) * 1e6, Math.round(omkreds / 1000) * 1000, Math.round(omkreds * 1000 / (27.32 * 86400))].every((n) => led.includes(dk(n)))
+    && Math.round(fod * fod / (vej / Math.PI)) === 15 && Math.abs(fod * t.PARIS_FOD / 1000 - 61) < 0.5 && Math.abs(1023 ** 2 / (2 * 384400000) - 0.00136) < 5e-6 && Math.abs(0.00136 * 3600 - 4.9) < 0.05 && t.STEDER.map((x) => x.tal).join() === '56½,59,60,60⅓,62½', JSON.stringify({ vej, fod, omkreds }));
   const ure = fl?.trin[3], snyd = t.FRI.kapitler.find((k) => k.id === 'ure')?.skilte.snyd.join(' ') ?? '';
   tjek('Newtons to ure: En sten falder 4,9 m på ét sekund, og Månen falder 4,9 m på ét minut (ud fra banen, 1,4 mm på ét sekund og 61 km frem), og de to er under en halv procent fra hinanden',
     faldTekst(stenFald(1)) === '4,9 m' && faldTekst(måneFald(60)) === '4,9 m' && Math.abs(måneFald(60) - tangent) < 0.001 && Math.abs(måneFald(60) / stenFald(1) - 1) < 0.005

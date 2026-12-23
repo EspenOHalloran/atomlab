@@ -283,7 +283,7 @@ export const GÅDE = {
           { linje: '\\b{\\l{fart}{1.023} · 1.023}{2 · 384.400.000} \\l{lig}{≈} \\l{fald}{\\f{svar}{0,00136 m}}', tekst: 'Så langt falder den på ét sekund: kun 1,4 millimeter.' },
           { linje: '\\l{fald}{\\f{svar}{0,00136 m}} · 60 · 60 \\l{lig}{≈} \\f{svar}{4,9 m}', tekst: 'Et minut er 60 sekunder, og så falder den 60 · 60 gange så langt. Det er lige så langt, som en sten falder på ét sekund.' },
         ],
-        note: 'Helt ærligt: Månens bane er ikke en helt rund cirkel. Afstanden skifter fra ca. 363.000 til 405.000 km.',
+        note: 'Helt ærligt: Månens bane er ikke en helt rund cirkel. Afstanden skifter mellem ca. 356.000 og 407.000 km.',
       },
     ],
   },
