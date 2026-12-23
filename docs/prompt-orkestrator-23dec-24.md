@@ -17,15 +17,15 @@ Navngiv chatten "Orkestrator · 23. december (24)". Læs [prompt-orkestrator.md]
 - **Bohr:** go til bogen, med uenigheden med Einstein og brevene. Curie og Lehmann kræver stadig et go.
 - Artefaktet "AtomLab Overblik" opdateres kun, når brugeren beder om det.
 
-## Venter på brugeren
-1. **Forsiden B:** Billederne af skitsen er sendt kl. ca. 21.25 med tre spørgsmål (byg som skitsen, den korte linje under navnet, fem vinduer fra 1600 px), alle med anbefalingen ja. **Et "go" betyder ja til alle tre.** Så startes [prompt-forsiden-b-byg.md](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er), når rettelsen i `js/scene3d.js` er merget.
-2. **Bohr:** De fire spørgsmål i [drejebog-bohr.md](drejebog-bohr.md) afsnit 16. Efter svaret: skriv svarene ind i drejebogen, og start B1 med [prompt-bohr-2.md](prompt-bohr-2.md) (Opus, high).
+## Go og det, der venter på brugeren
+1. **Forsiden B: go** ("Bare gå med dine anbefalinger", 23. december kl. ca. 22): byg som skitsen, med den korte linje og fem vinduer fra 1600 px. [Prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er). Startes, når rettelsen i `js/scene3d.js` er merget.
+2. **Bohr: go** til de fire anbefalinger. B1 med [prompten](prompt-bohr-2.md) (Opus, high). Startes, når de ustabile tests er merget (begge retter i `tests/opdagelser.mjs`).
 3. **Adgang til `einsteinpapers.press.princeton.edu`:** Anmodningen venter i chatten "Videnskabsfolkene · Bohr: fakta og drejebog" (session_01VDmQuBLA7fX7cM2bRm7sZq, #921 er merget). Arkivér den først, når brugeren har svaret. Når domænet er åbent: en lille session, der læser brevene fra 2. maj 1920 og 4. december 1926 i original og bekræfter `einsteinTerninger` i `js/data/citater.js`.
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).**
 1. **Kvantebænken i Blender** (nr. 69), session 3. Når den er merget: send sammenligningen til brugeren, skriv prompten til Lys og farver efter samme mønster, og start den uden at vente på dommen. Arkivér så også session 2 (session_01VDmQu9GGuMtj7YUknxZ4es).
-2. **Forsiden B** og **Bohr B1**, når brugeren har svaret.
+2. **Forsiden B** og **Bohr B1** (begge har go, se ovenfor), hvis de ikke allerede kører.
 3. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads er fri og intet ovenfor kan startes, fx Europas skygger.
 4. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
 - **Prøvelisten:** Næste ledige nummer er 70.
