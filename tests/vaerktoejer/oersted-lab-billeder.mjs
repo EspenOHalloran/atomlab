@@ -5,6 +5,7 @@ const [,, navn, b, h, mappe, touch, vælg] = process.argv;
 const br = await chromium.launch({ args: ARGS });
 const t = touch === 'touch';
 const p = await (await br.newContext({ viewport: { width: +b, height: +h }, hasTouch: t, isMobile: t })).newPage();
+p.setDefaultTimeout(8000);
 p.on('pageerror', (e) => console.log('FEJL', e.message));
 p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL', m.text()); });
 await p.goto(`${ADRESSE}?test&forloeb=den-urolige-naal#opdagelser`);
@@ -14,6 +15,7 @@ await p.click('.forløb-linje button:has-text("Udforsk selv")', { timeout: 1500 
 await p.waitForTimeout(500);
 await p.evaluate(() => atomlabTest.opdagelser.scene().lab());
 await p.waitForTimeout(400);
+await p.evaluate(() => document.querySelectorAll('[aria-label="Luk"], .besked-luk').forEach((x) => x.offsetWidth && x.click()));
 const spol = (s) => p.evaluate((x) => atomlabTest.opdagelser.scene().spol(x), s);
 const tryk = (s) => p.click(`#opdBog .bog-scene button >> text="${s}"`);
 const tag = async (id) => { if (!vælg || vælg.split(',').includes(id)) { await p.waitForTimeout(250); await p.screenshot({ path: `${mappe}/${navn}-${id}.png` }); } };

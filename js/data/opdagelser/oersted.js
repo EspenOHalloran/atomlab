@@ -112,7 +112,7 @@ const kasserSvar = {
 export const FRI = {
   igen: 'Fortæl det igen',
   kapitler: [
-    { id: 'traad', tekst: 'Tråden', linje: 'Stryg hen over kasserne for at fylde dem, og flyt tråden. Et tryk på en fyldt kasse tømmer den.' },
+    { id: 'traad', tekst: 'Tråden', linje: 'Stryg hen over kasserne for at fylde dem, og flyt tråden med knapperne.' },
     { id: 'imellem', tekst: 'Ting imellem', linje: 'Træk tingene ind mellem tråden og nålen. Prøv også jern.' },
     { id: 'naale', tekst: 'Andre nåle', linje: 'Vælg en nål, og drej den med fingeren.' },
   ],
