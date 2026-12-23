@@ -35,6 +35,8 @@ const hentScene = () => (sceneLøfte ??= import('./gaader/scene.js').then((m) =>
 let skinne = null; // js/gaader/skinne.js, når den er hentet
 let skinneLøfte = null;
 const hentSkinne = () => (skinneLøfte ??= import('./gaader/skinne.js').then((m) => (skinne = m)));
+let visNr = 0; // den nyeste visning af skinnen (går man ud og ind, mens den hentes, må kun den nyeste vise den)
+let ventInd = false; // der er trykket på "Flyv ind", før skinnen var hentet: flyv ind, så snart den er klar
 let fokusId = null; // gåden i fokus på skinnen (bliver, når man går ind i et kort og ud igen, også via "Se det selv")
 
 // Scenen følger kortet: samme gåde og samme trin. Hentes den stadig, får den trinet, når den er klar.
@@ -120,9 +122,16 @@ function visOversigt(valg = {}) {
   }
   linjeTekst = første ? førsteLinje(række.length) : tænd ? 'Der er flere.' : '';
   const id = fokusId;
-  const vis = () => skinne.vis(påSkinnen(), fokusId, hentFærdige(), { fokus: visFokus, vælg: flyvInd, første, ud: Boolean(valg.ud), tænd, videre: valg.videre ?? 0 });
+  const vis = () => {
+    skinne.vis(påSkinnen(), fokusId, hentFærdige(), { fokus: visFokus, vælg: flyvInd, første, ud: Boolean(valg.ud), tænd, videre: valg.videre ?? 0 });
+    if (ventInd) flyvInd(fokusId);
+    ventInd = false;
+  };
+  const nr = ++visNr;
+  ventInd = false;
+  if (!skinne) visFokus(id); // spørgsmålet står på knappen med det samme, også mens skinnen hentes
   if (skinne) vis();
-  else hentSkinne().then(() => { if (aktiv && !gåde && fokusId === id) vis(); });
+  else hentSkinne().then(() => { if (nr === visNr && aktiv && !gåde && fokusId === id) vis(); });
 }
 
 // Gåden i fokus: spørgsmålet og linjen på knappen "Flyv ind", og pilene er grå i enderne. Første gang er der kun knappen.
@@ -138,7 +147,7 @@ function visFokus(id) {
   const l = $('gaaderFørste');
   l.textContent = linjeTekst;
   l.hidden = !linjeTekst;
-  const { første: ved1, sidste } = skinne.ender();
+  const { første: ved1, sidste } = skinne?.ender() ?? { første: true, sidste: true }; // (pilene er grå, til skinnen er hentet)
   for (const [b, grå] of [[$('gaaderFokus').querySelector('[data-skinne="-1"]'), ved1], [$('gaaderFokus').querySelector('[data-skinne="1"]'), sidste]]) {
     b.disabled = grå;
     b.hidden = første;
@@ -317,7 +326,11 @@ export function lavGåder() {
   // Skinnen: pilene "‹" og "›" (mindre og større) og gåden i fokus
   $('gaaderFokus').addEventListener('click', (h) => {
     const b = h.target.closest('button');
-    if (!b || b.disabled || !skinne) return;
+    if (!b || b.disabled) return;
+    if (!skinne) { // trykket bliver husket, så det ikke går tabt på et langsomt net eller en langsom tablet
+      ventInd = b.hasAttribute('data-ind');
+      return;
+    }
     if (b.dataset.skinne) { lyd.klik(); skinne.flyt(Number(b.dataset.skinne)); }
     else if (b.hasAttribute('data-ind')) flyvInd(b.dataset.gaade);
   });
