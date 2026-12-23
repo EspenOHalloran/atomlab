@@ -19,12 +19,12 @@ Navngiv chatten "Orkestrator · 23. december (22)". Læs [prompt-orkestrator.md]
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).** Når en bliver fri, tages det næste, der ikke støder sammen med et spor, der kører:
-1. **Forsiden, PR 1 med de små fejl** (Småting, Opus høj, nr. 67): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje i [review-karrusel.md](review-karrusel.md). Gælder både ved A og B.
+1. **Forsiden, PR 1 med de små fejl kører** (Småting, nr. 67): fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje i [review-karrusel.md](review-karrusel.md). Gælder både ved A og B.
 2. **Forsiden, PR 2:** brugerens valg af A eller B (spurgt 23. december kl. 17.25, anbefaling B). Ved B laves billederne og telefonen først som skitse, som brugeren ser, før der bygges (xhigh). Skitserne ligger på `claude/review-karrusel-skitse`, som ikke må merges.
 3. **Ørsteds bog:** Ø5 kører (nr. 65), så Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`, og i "Ærligt talt" skal stå, at nålens retning med jern er valgt og ikke regnet.
 4. **Blender-bordet** kører (nr. 66). De fem kandidater i [plan-grafisk-loeft.md](plan-grafisk-loeft.md) kræver brugerens go. Orkestratoren anbefalede kvantebænken først.
 5. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
-6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Mount Sharp kører (nr. 64) og fjerner også "Flere gåder er på vej" (brugerens ønske, egen PR: fortæl brugeren, når det er merget). Derefter fx `grafik` "SMAA, 25 → 26" og Europas skygger.
+6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Næste er fx `grafik` "SMAA, 25 → 26" og Europas skygger.
 7. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
 - **Prøvelisten:** Næste ledige nummer står i status. Giv hver ny session sit eget nummer i prompten.
 - **5-timers-grænsen** nulstilles kl. 20.50. Går sessioner i stå, så send dem "Fortsæt, hvor du slap." bagefter.
