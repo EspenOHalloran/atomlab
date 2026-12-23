@@ -49,3 +49,5 @@
   - **Bladet, der vendes i bøgerne, er en kopi med de samme knapper** (`opdagelser`, 10 knapper i stedet for 5): Vent, til `.bog-blad` er væk. Rettelsen er **ikke** hentet her (se Åbne punkter).
   - **Skrifttypen i testbrowseren er Inter** (`system-ui`, `/etc/fonts/conf.d/56-prefer-inter.conf`). På en maskine uden den er teksten bredere, og linjer, der lige passer her, gik 1-6 px ud over. Lad ikke en tekst passe på pixlen.
   - **`koer-alle.mjs` skriver nu stedet i testen** ("at … tests/navn.mjs:123"), når en ventetid løb ud, også når testen er rød alene, og siger selv, hvis en test blev stoppet efter 15 minutter. Før stod der kun "TimeoutError".
+- **Flyttes tekster fra `index.html` til en datafil, fejler testen `ordbog`** (Lys og farver PR 4b, 23. december 2026): Den tjekker, at Ordbogens links peger på en skærm, hvor ordet står, og læste kun `index.html`. Skriver en del selv sine tekster, så sæt dem ind i `EGNE` i `tests/ordbog.mjs`.
+- **Mål tiden pr. billede som et gennemsnit med `fuldGrafik: true`** (samme dag): Medianen med testenes hurtige grafik blev altid 16,7 eller 33,3 ms (skærmens takt) og viste ingen forskel.

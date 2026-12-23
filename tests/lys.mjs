@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI, åbnTekst } from './hjaelp.mjs';
 import { STREGKODE } from '../js/data/forloeb/lys.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { STREGKODER, SALTE, FYRSALTE, PANEL, KORT, UDFORDRINGER, FALD, UV_FALD, sammenlign, SOLKANT, HELIUM_GUL, NATRIUM_TO, påSkala } from '../js/data/lys.js';
+import { STREGKODER, SALTE, FYRSALTE, PANEL, KORT, UDFORDRINGER, FALD, UV_FALD, sammenlign, mereOm, ærligtOm, SOLKANT, HELIUM_GUL, NATRIUM_TO, påSkala } from '../js/data/lys.js';
 import { springNm } from '../js/data/kvante-toner.js';
 import { LAG } from '../js/data/grundstoflag.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -45,6 +45,13 @@ const passerHelt = ['natrium', 'lithium', 'kalium', 'strontium', 'rubidium', 'c�
 tjek('udfordringerne: rubidium og cæsium passer med NIST, kun natrium og lithium passer i blandingen, kun rubidium i det ukendte, og hver har tre svar og ét rigtigt',
   nær('rubidium', RB) && nær('lilla', RB) && nær('cæsium', CS) && passerHelt.join() === '10,10,00,00,01,00,00' && UDFORDRINGER.length === 3
   && UDFORDRINGER.every((u) => u.svar.length === 3 && u.svar.filter((s) => s.rigtig).length === 1 && u.svar.every((s) => s.rigtig || s.nej.startsWith('Nej')) && sætningerI(u.tekst) <= 3), passerHelt.join());
+// "Vil du vide mere?" og "Ærligt talt": kun det, der står foran sprækken. Skalaen og stregernes bredde er altid med, og gåderne røber intet
+const tekster = [...Object.keys(PANEL), 'trin'].map((id) => ({ id, m: mereOm(id), æ: ærligtOm(id) }));
+const forLange = tekster.filter(({ m, æ }) => m.length > 2 || æ.length > 3 || antalOrd(m.join(' ')) > 100 || antalOrd(æ.join(' ')) > 150 || [...m, ...æ].some((t) => /undefined|null/.test(t)));
+const alt = (id) => [...mereOm(id), ...ærligtOm(id)].join(' ');
+tjek('"Vil du vide mere?" og "Ærligt talt" er korte ved hver ting, har altid skalaen og stregernes bredde, viser kun det valgte stofs tal, og det blandede salt røber ikke svaret',
+  !forLange.length && tekster.every(({ m, æ }) => m[0].includes('380 nm') && æ.some((t) => t.includes('Stregerne er tegnet bredere')) && æ.some((t) => t.includes('skalaen jævn')))
+  && alt('natrium').includes('589,0') && !alt('natrium').includes('670,8') && !/natrium|lithium/i.test(alt('blandet')) && FALD.every((f) => alt('trin').includes(`${String(f.nm.toFixed(1)).replace('.', ',')} nm fra trin ${f.fra}`)), forLange.map((x) => x.id).join());
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
 const fejl = [];
@@ -160,7 +167,7 @@ const slut = await fase(p, 'slut');
 const kort = await læsSlutKort(p, 'lys');
 await p.click('#lys .tur-slut .fl-vej.primær');
 tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med stregkoderne" giver laboratoriet med tavlen',
-  slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3
+  slut && kort.ok && kort.tekst.includes('sender sine egne farver ud, som en stregkode') && kort.veje.length === 3 && kort.veje.includes('Prøv en udfordring: Det blandede salt ›')
   && await vent(p, () => !atomlabTest.lys.forløb.kører() && document.getElementById('lysSol').hidden && atomlabTest.lys.bord().åben === 0 && !atomlabTest.lys.sol().åben && !document.getElementById('lysTavle').hidden && document.querySelector('#lys .venstre-panel').offsetWidth > 0), JSON.stringify(kort));
 // Laboratoriet: hele bordet, fyrværkeriet, og "Sammenlign" med knapperne
 const lab = await p.evaluate(() => {
@@ -439,17 +446,18 @@ await vent(p, () => globalThis.atomlabTest?.lys?.synlig?.());
 await p.click('[data-lys-kort="lysHvorfor"]');
 await p.click('.hvorfor-kort .hk-link');
 await spol(p, 5);
-const valg = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), plads: atomlabTest.lys.bord().plads, felt: !document.getElementById('lysTrin').hidden }));
-tjek('trinene: kortet stiller røret med hydrogen frem og beder om at trykke på en streg', valg.fase === 'vælg' && valg.felt && valg.plads === 'roer' && valg.tekst.includes('Tryk på en af hydrogens fire streger'), JSON.stringify(valg));
+const valg = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), plads: atomlabTest.lys.bord().plads, felt: !document.getElementById('lysTrin').hidden, titel: document.getElementById('lysTitel').textContent, toner: !document.getElementById('lysToner').hidden, mere: document.getElementById('lysMere').textContent }));
+tjek('trinene: kortet stiller røret med hydrogen frem og beder om at trykke på en streg', valg.fase === 'vælg' && valg.felt && valg.plads === 'roer' && valg.tekst.includes('Tryk på en af hydrogens fire streger')
+  && valg.titel === 'Hydrogen' && !valg.toner && valg.mere.includes('Hydrogens streger'), JSON.stringify(valg));
 await stille(p);
 const rød = await p.evaluate(() => atomlabTest.lys.streg(656.3));
 await p.mouse.click(rød.x, rød.y);
 await spol(p, 2.6);
-const løftet = await p.evaluate(() => atomlabTest.lys.dyk());
+const løftet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), toner: getComputedStyle(document.getElementById('lysToner')).visibility }));
 await spol(p, 3);
-const faldet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), tal: document.getElementById('lysTal').textContent, prisme: atomlabTest.lys.ting().length }));
-tjek('trinene: et tryk på den røde streg på væggen dykker ind og løfter elektronen til trin 3', løftet.fase !== 'vælg' && løftet.synlig && løftet.trin === 3, JSON.stringify(løftet));
-tjek('trinene: faldet til trin 2 tænder netop den røde streg, og panelet siger trinene og bølgelængden', faldet.trin === 2 && faldet.set.join() === '3' && faldet.styrke[3] > 0.9 && faldet.styrke.slice(0, 3).every((x) => x < 0.3) && faldet.tekst === 'Fra trin 3 til trin 2: rødt lys' && faldet.tal.includes('656,3 nm') && faldet.prisme === 0, JSON.stringify(faldet));
+const faldet = await p.evaluate(() => ({ ...atomlabTest.lys.dyk(), tal: document.getElementById('lysTal').textContent, prisme: atomlabTest.lys.ting().length, toner: document.getElementById('lysToner').offsetHeight >= 44 && getComputedStyle(document.getElementById('lysToner')).visibility === 'visible' && document.getElementById('lysTrin').contains(document.getElementById('lysToner')), ærligt: document.getElementById('lysErligt').textContent }));
+tjek('trinene: et tryk på den røde streg på væggen dykker ind og løfter elektronen til trin 3', løftet.fase !== 'vælg' && løftet.synlig && løftet.trin === 3 && løftet.toner === 'hidden', JSON.stringify(løftet));
+tjek('trinene: faldet til trin 2 tænder netop den røde streg, og panelet siger trinene og bølgelængden, og "Hvorfor er der trin?" kommer frem i feltet', faldet.trin === 2 && faldet.set.join() === '3' && faldet.styrke[3] > 0.9 && faldet.styrke.slice(0, 3).every((x) => x < 0.3) && faldet.tekst === 'Fra trin 3 til trin 2: rødt lys' && faldet.tal.includes('656,3 nm') && faldet.prisme === 0 && faldet.toner && faldet.ærligt.startsWith('Elektronens trin:'), JSON.stringify(faldet));
 const alle = await p.evaluate(() => {
   for (const i of [2, 1, 0]) { document.querySelectorAll('#lysTrinValg button')[i].click(); atomlabTest.lys.spol(5.6); }
   return atomlabTest.lys.dyk();
@@ -492,6 +500,24 @@ const smal = await p.evaluate(() => {
   return { antal: m.length, fejl };
 });
 tjek('trinene, telefon på højkant: navnene, feltet og knapperne står inden for scenen og hver for sig', smal.antal === 5 && !smal.fejl.length, JSON.stringify(smal));
+
+// Slutkortets vej "Prøv en udfordring" (telefon på højkant): Turen slutter, folden åbner, og kameraet er ved bordet og ikke ved Solen
+await p.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('stregkode', 'taget'); atomlabTest.lys.startTur(); document.querySelectorAll('#lys .fl-prik')[3].click(); });
+await vent(p, () => atomlabTest.lys.trin() === 'solkant');
+await p.evaluate(() => { const l = atomlabTest.lys; l.spol(5); l.lægKode('hydrogen'); l.spol(3); l.lægKode('natrium'); l.spol(5); });
+await fase(p, 'så');
+await p.click('#lys .fl-næste');
+await læsSlutKort(p, 'lys');
+await p.click('#lys .tur-slut .fl-vej:has-text("Prøv en udfordring")');
+tjek('slutkortet: "Prøv en udfordring" slutter turen og starter det blandede salt med folden åben og væggen lukket',
+  await vent(p, () => { const l = atomlabTest.lys; l.spol(0.5); return l.udf().id === 'blanding' && l.udf().skål.join() === 'blandet' && l.saml().til && !l.forløb.kører() && document.getElementById('lysUdfListe').closest('details').open && l.bord().åben === 0 && document.getElementById('lys').scrollTop === 0; }));
+// Værkstedet, fanen Fakta: "Dets lys" ved de fem på bordet, men ikke ved rubidium og cæsium (det ville røbe "Den lilla flamme")
+const dets = await p.evaluate(async () => {
+  const v = await (await import('/js/skaerme.js')).hentSkærm('vaerksted'), f = await import('/js/fremgang.js');
+  return [1, 2, 3, 11, 19, 10, 37, 55].filter((nr) => { f.opdag(nr); v.åbnGrundstof(nr); return document.querySelector('#infoOm [data-gaa="lys"]'); });
+});
+tjek('Værkstedet: hydrogen, helium, lithium, natrium og kalium har linket "Find dets stregkode ›", og rubidium og cæsium har det ikke', dets.join() === '1,2,3,11,19', dets.join());
+tjek('Hvordan fandt man ud af det?: kortet har vejen til Stjerneovnen', KORT[0].prøv?.[0] === 'stjerneovn');
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();

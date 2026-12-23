@@ -89,6 +89,8 @@ function kerneNavn(p, n) {
 
 const FYLDTE = [2, 10, 18, 36, 54, 86, 118]; // elektrontal med fyldt yderste skal (som ædelgasserne)
 
+const HAR_STREGKODE = new Set([1, 2, 3, 11, 19]); // H, He, Li, Na og K: rækken "Dets lys" i fanen Fakta
+
 let atom = null;
 let lampe = null; // lyser på atomet et øjeblik, når et nyt grundstof er opdaget (js/effekter.js)
 let kort = null;
@@ -990,7 +992,11 @@ function opdaterInfo() {
   el.fakta.textContent = faktaOm(p);
   const om = [
     ['Gruppe', `${kat.navn}. <small>${kat.tekst}</small>`],
-    ['Ved stuetemperatur', TILSTANDE[g.tilstand]],
+    // Grundstofferne på bordet i Lys og farver har et link dertil (tilstanden står også øverst på kortet). Ikke rubidium og cæsium:
+    // De står ikke på bordet, og et link fra rubidium ville røbe svaret på udfordringen "Den lilla flamme"
+    HAR_STREGKODE.has(p)
+      ? ['Dets lys', '<button class="link-knap" data-gaa="lys">Find dets stregkode ›</button>']
+      : ['Ved stuetemperatur', TILSTANDE[g.tilstand]],
     ['Placering', `Periode ${pl.periode}` + (pl.gruppe ? `, gruppe ${pl.gruppe}` : ', i de to rækker nederst')],
     ['Atommasse', Number.isInteger(g.masse)
       ? `[${g.masse}] <small>Massetallet for den mest stabile isotop.</small>`

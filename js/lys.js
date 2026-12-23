@@ -19,7 +19,7 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, visFærdig, lukFærdig, færdigInfo, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
 import { STREGKODE } from './data/forloeb/lys.js';
-import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode } from './data/lys.js';
+import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode, mereOm, ærligtOm } from './data/lys.js';
 import { lavLysbord, KILDE, BAG, TIL, LYS_Y, vægPunkt } from './lys/bord.js';
 import { lavElektronTrin, PAUSE_EFTER } from './lys/trin.js';
 import { lavSolkant, SOL_R, SOL_STED } from './lys/solkant.js';
@@ -326,6 +326,7 @@ function startUdf(id) {
   saml.ryd();
   bord.gådesalt(u.salt ?? null);
   tegnUdf();
+  $('lysUdfListe').closest('details').open = true; // (også når den startes fra "Det så du", så man kan se, hvor den bor)
   $('lys').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
   if (samlKontakt.til) tilLab(); // (feltet er blevet højere)
   else visSammenlign(true);
@@ -512,7 +513,6 @@ function opdaterTrin(dt, lys) {
 
 function tegnTrin() {
   $('lysTrin').hidden = !dyk;
-  $('lysToner').hidden = !dyk;
   if (!dyk) return;
   const valgt = dyk.venter ?? dyk.sidst;
   [...$('lysTrinValg').children].forEach((b, i) => {
@@ -521,6 +521,9 @@ function tegnTrin() {
     b.classList.toggle('set', dyk.set.has(i)); // (et lille ✓ i hjørnet, style.css)
     b.setAttribute('aria-label', `${FALD[i].navn}${dyk.set.has(i) ? ', set' : ''}`);
   });
+  // Vejen til Atomets toner kommer, når det første fald er landet. Pladsen er der fra dykket, så feltet ikke vokser op over atomet
+  $('lysToner').hidden = dyk.fase !== 'nær';
+  $('lysToner').classList.toggle('snart', !dyk.set.size);
   tegnTrinTekst();
 }
 function tegnTrinTekst() {
@@ -558,6 +561,7 @@ function tegnTrinMærker(r) {
   const nu = dyk?.fase === 'nær' ? atomet.nu() : null;
   const vis = dyk?.fase === 'nær' && !$('lys').querySelector('.færdig-kort');
   let loft = Infinity;
+  const kant = r.width > 560 ? 28 : 6; // (fanen, der folder venstre panel, står i scenens kant)
   for (const [id, m] of Object.entries(trinMærker)) {
     const her = vis && (id !== 'top' || Boolean(nu));
     if (m.hidden === her) m.hidden = !her;
@@ -570,7 +574,7 @@ function tegnTrinMærker(r) {
     let y = p.y - r.top - (id === 'atom' ? 0 : h / 2);
     if (id !== 'atom') loft = y = Math.min(y, loft - h - 2);
     const x = p.x - r.left - (id === 'atom' ? b / 2 : -4);
-    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, 6, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
+    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, kant, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
   }
 }
 
@@ -750,11 +754,15 @@ function tegnMærker() {
     let y = THREE.MathUtils.clamp(p.y - r.top - (under ? 0 : h), 6, r.height - h - 6);
     // To mærker står aldrig oven i hinanden (stilguiden B18): under det andet, ellers til højre for det (lave skærme) eller over
     const rammer = () => brugt.find((q) => x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y);
-    // (et nyt sted kan ramme et tredje navn, så der prøves et par gange)
-    for (let q = rammer(), i = 0; q && i < 6; q = rammer(), i++) {
-      if (q.y + q.h + 3 <= r.height - h - 4) y = q.y + q.h + 3;
+    // (et nyt sted kan ramme et tredje navn, så der prøves et par gange, og skal det først opad, bliver det ved med det)
+    let opad = false;
+    for (let q = rammer(), i = 0; q && i < 9; q = rammer(), i++) {
+      if (!opad && q.y + q.h + 3 <= r.height - h - 4) y = q.y + q.h + 3;
       else if (q.x + q.b + 4 + b <= r.width - 6) x = q.x + q.b + 4;
-      else y = q.y - h - 3;
+      else {
+        opad = true;
+        y = q.y - h - 3;
+      }
     }
     brugt.push({ x, y, b, h });
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
@@ -898,15 +906,21 @@ function lavSolTræk() {
 // ---------- Panelerne ----------
 function panel() {
   const id = bord.plads() === 'flamme' ? (bord.bag() && mørkKode(bord.salt())) || (bord.salt() ?? 'tom') : RØR[bord.plads()] ?? (bord.plads() === 'solen' ? 'solen' : 'lampe');
-  const f = dyk && FALD[dyk.sidst];
-  const nøgle = dyk ? `trin${dyk.sidst}` : id;
+  const inde = dyk && dyk.fase !== 'vælg'; // (til man er dykket ind, handler panelet om røret med hydrogen)
+  const f = inde && FALD[dyk.sidst];
+  const nøgle = inde ? `trin${dyk.sidst}` : id;
   if (nøgle === panelVist) return;
   panelVist = nøgle;
-  const p = dyk ? TRIN.panel : PANEL[id];
-  $('lysErligtTrin').hidden = !dyk;
+  const p = inde ? TRIN.panel : PANEL[id];
   $('lysTitel').textContent = p.titel;
   $('lysTekst').textContent = p.tekst;
-  const tal = dyk ? (f ? [['Faldet', `trin ${f.fra} → 2`], ['Lyset', `${f.nm.toFixed(1).replace('.', ',')} nm`]] : [PANEL.hydrogen.tal]) : [p.tal];
+  const om = inde ? 'trin' : id;
+  if ($('lysMere').dataset.om !== om) { // (ikke ved hvert fald, for de kan stå åbne)
+    $('lysMere').dataset.om = om;
+    $('lysMere').innerHTML = mereOm(om).map((t) => `<p>${t}</p>`).join('');
+    $('lysErligt').innerHTML = ærligtOm(om).map((t) => `<p>${t}</p>`).join('');
+  }
+  const tal = inde ? (f ? [['Faldet', `trin ${f.fra} → 2`], ['Lyset', `${f.nm.toFixed(1).replace('.', ',')} nm`]] : [PANEL.hydrogen.tal]) : [p.tal];
   $('lysTal').innerHTML = tal.map(([navn, værdi]) => `<div><dt>${navn}</dt><dd>${værdi}</dd></div>`).join('');
   for (const b of document.querySelectorAll('[data-lys-kilde], [data-lys-salt], [data-lys-gas]')) {
     const { lysKilde, lysSalt, lysGas } = b.dataset;
@@ -917,7 +931,7 @@ function panel() {
   }
 }
 
-const PRØV = { trin: () => startTrin(), bagFlammen: () => bagFlammen('natrium') };
+const PRØV = { trin: () => startTrin(), bagFlammen: () => bagFlammen('natrium'), stjerneovn: () => { location.hash = '#fusion'; } };
 const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, ...(k.prøv ? { link: { tekst: k.prøv[1], handling: PRØV[k.prøv[0]] } } : {}) });
 function visKort(id, knap) {
   lyd.klik();
@@ -1021,7 +1035,8 @@ const DEL = {
   veje: [
     { tekst: 'Leg med stregkoderne', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera()) },
     { tekst: KORT[1].spørgsmål, hvorfor: kort(KORT[1]) },
-    { tekst: KORT[0].spørgsmål, hvorfor: kort(KORT[0]) },
+    // Turen skal være helt slut først, og slut stiller kameraet i det næste billede
+    { tekst: `Prøv en udfordring: ${UDFORDRINGER[0].navn}`, gør: () => requestAnimationFrame(() => aktiv && startUdf(UDFORDRINGER[0].id)) },
   ],
   slut: () => {
     const varVedSolen = vedSolen;
