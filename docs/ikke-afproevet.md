@@ -225,12 +225,12 @@
   - *Se efter:* Trækker han, eller trykker han på navnene? Forstår han, hvad de to streger viser, også når billedet zoomer ind på enderne? Kan han ramme både Vendelin og Kopernikus med en finger på telefonen? Føles del 2 som en leg eller som lektier? Læser han regnestykket?
   - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Hvad skete der med stregerne, når Månen kom længere væk? Hvordan ved vi, at det er den samme kraft?
   - *Godt nok:* Han kan sige, at tyngden er 60 · 60 gange svagere, når man er 60 gange så langt væk, og at stregerne kun passer, når Månen er ca. 60 jordradier væk.
-- **46. Newtons bog fra 1687, siderne (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, lige efter nr. 42):** *Status prøve. Fire rigtige sider med steder, der lyser. "Om Newton" kommer senere.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, gåden til ende, og så "Se det i bogen fra 1687 ›" (side 4 af 4).
-  - *Gør:* Lad ham selv trykke på det, der lyser, og bladre med "Næste side ›". Åbn til sidst "Linje for linje" på én af siderne.
-  - *Se efter:* Kan han ramme stederne på telefonen? Kan han genkende sin egen sten på tegningen fra 1728 og de fem afstande på s. 406? Trykker han på "Læs Galileis bog ›"?
-  - *Spørg bagefter:* Hvad har Galilei og Huygens med Newtons bog at gøre?
-  - *Godt nok:* Han finder mindst ét sted, han kender fra turen eller gåden, uden at I peger på det.
+- **46. Hele Newtons bog (Tab A11 og telefonen, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Bogen er hel: forsiden, turen, gåden, siderne fra 1687 og "Om Newton". Nr. 30, 35, 39 og 42 handler om turen og gåden hver for sig og kan tages i samme omgang.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog fra "Begynd ›" til "Om Newton" (side 5 af 5).
+  - *Gør:* Lad ham selv tage den fra ende til anden. Sig ingenting undervejs. Lad ham til sidst trykke "Se planeterne falde rundt om Solen ›" og trække i tidsskyderen.
+  - *Se efter:* Bliver stenen trukket, uden at I viser det? Kommer der en lyd fra ham, når stenen kommer bagfra, og når den bliver til Månen? Kan han ramme stederne på siderne og kende sin egen sten på tegningen fra 1728? Hvilke spørgsmål trykker han på i "Om Newton"? Finder han tidsskyderen i Solsystemet?
+  - *Spørg bagefter:* Hvad gjorde du først, hvor gik du i stå, og hvad handlede det om? Hvorfor falder Månen ikke ned? Hvordan vidste Newton, at det er den samme kraft? Hvorfor svæver astronauterne i rumstationen? Hvad har Galilei og Huygens med Newtons bog at gøre?
+  - *Godt nok:* Han kan sige, at Månen falder hele tiden, men aldrig rammer, og en voksen kan sige kernesætningen med egne ord.
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.

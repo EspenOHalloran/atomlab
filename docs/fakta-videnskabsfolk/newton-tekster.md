@@ -23,3 +23,22 @@
 | Afstand³ / tid² er ens for alle fire måner (55,4) | Regnet med tabellen, testes i Node | OK (inden for 0,3 %) |
 | En Paris-fod er 32,5 cm, og 15 1/12 fod er 4,9 m | Regnet (faktafilen afsnit 4) | OK |
 | De to yderste ringe er ting, der kastes fra større højder | S. 7: "from greater heights". Teksten siger ikke direkte "ringene" | OK, vores læsning af figuren |
+
+## 4. Faktatjekket af "Om Newton" (N5b)
+*23. december 2026, Opus (effort høj). Teksterne står i `OM` i `js/data/opdagelser/newton.js`. "Søgeresultat" betyder, at siden ikke er læst direkte.*
+
+| Påstand | Kilde | Resultat |
+|---|---|---|
+| "Den bruger man stadig, når man sender rumskibe af sted" | NASA/JPL "Balancing Forces" (læst): "This is what allows NASA engineers to design orbits for the numerous spacecraft …". JPL "Basics of Space Flight" (søgeresultat): Newton rækker det meste af vejen, og Einsteins rettelser regnes med, når det skal være nøjagtigt | OK. Det sidste står i "Ærligt talt" |
+| Fiskebogen "som næsten ingen købte" | Wikipedia "De Historia piscium" (læst): "unpopular and sold poorly". Birchs historie om Royal Society siger det samme (søgeresultat) | **Rettet** til "den solgte dårligt". Ingen kilde siger "næsten ingen" |
+| Royal Society havde ikke råd, Halley betalte selv og fik løn i fiskebøger | Wikipedia (læst), Birch og Open Culture (søgeresultat). royalsociety.org er lukket i miljøet | OK |
+| Halley betalte, "da bogen var færdig" | Royal Society tog stilling i 1686, før hele bogen var skrevet | **Rettet** til "da Newtons bog skulle trykkes" |
+| Æblet: Newton fortalte det selv som gammel, ca. 60 år efter | Stukeleys håndskrift, blad 15 (faktafilen), samtalen 15. april 1726 | OK, "omkring 60 år" |
+| Hooke gættede på reglen i et brev | Hooke til Newton, 6. januar 1680: "in a duplicate proportion to the Distance" (Turnbull 1960, bind 2, s. 309, søgeresultat fra flere artikler) | OK |
+| Newton skrev selv, at han ikke kendte grunden | General Scholium, 2. udgave 1713 (også i `js/kosmos/rumtid.js`) | OK |
+| Månen er 356.000-407.000 km væk | NASA, eclipse.gsfc.nasa.gov (søgeresultat): 356.355 til 406.725 km over 5.000 år | OK med "ca." |
+| Merkur når fire omgange på et år | 365,25 / 87,97 = 4,15 | OK |
+| 60½, når Månens træk i Jorden regnes med | S. 407, linje 16-20 | OK |
+| S. 401: først let, så matematik for at undgå skænderier | S. 401 (drejebogen afsnit 14): "ut à pluribus legeretur" og "ne res in disputationes trahatur" | OK, men det gælder den sidste af de tre bøger. **Rettet** til "den sidste del" |
+| Kalenderen: 10 dage bagud i 1642 | Regnet: 25. december 1642 → 4. januar 1643 | OK |
+| Keplers regel kommer af Solens tyngdekraft (linjen i overblikket) | *Principia* 1687, bog 3, sætning 1-3 (Jupiters måner og planeterne) | OK |
