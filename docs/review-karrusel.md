@@ -99,6 +99,54 @@ Alle verdener er et rundt vindue med et billede, som kloder i kredsløb om atome
 
 **Gælder begge:** "Overrask mig" mister lyset, der løber rundt på ringen. Ringen snurrer stadig, og billederne skifter i portalen.
 
+## Forslag B, skitse 2 (23. december 2026)
+*Lavet af Opus (xhigh). Kan prøves på grenen `claude/forsiden-b-skitse` med `?skitse=b` (merges ikke). Billederne er fra testbrowseren. Om ringen kører glat og føles rigtig, kan kun ses på Tab A11.*
+
+![Alle otte vinduer ved siden af hinanden](review-karrusel/b2-vinduer.jpg)
+
+De syv billeder er taget i programmets egne scener, med samme mørke kant og lys. Ture viser den næste tur, som den plejer.
+
+![Pc 1280×800 og 1920×1080](review-karrusel/b2-pc.jpg)
+![Tab A11 på langs og på højkant](review-karrusel/b2-tablet.jpg)
+![Telefonen på højkant og på langs, 412×780, 360×640, 892×380 og 740×360](review-karrusel/b2-telefon.jpg)
+
+**Sådan er den lavet**
+- **Alle otte følger de samme regler,** også Ture: vindue, navn, en kort linje og to eller tre ens knapper. Ture har "Overrask mig", "Alle ture" og "Din fremgang", og turen startes på turlinjen under docken som i de andre verdener.
+- **Kun verdenen forrest har knapper.** Naboerne viser billede og navn.
+- **Delene står på én række** på pc og tablet. Det giver plads til atomet og vinduet. På telefonen står de under hinanden, og på langs i en kolonne til højre for ringen.
+- **Logoet står i hjørnet på langs** (pc, tablet og telefon), så atomet får pladsen øverst (fund 7). På højkant står det i midten som før.
+- **Fjernet:** underteksten, "atomkernen … universet", regnbueringen, den violette glød, de 30 lys og "Overrask mig" i turlinjen.
+- **Atomer viser elektronskyen,** for et atom med ringe lignede atomet i midten for meget.
+
+| Målt i skitsen | Vinduet forrest | Pladsen til atomet |
+|---|---|---|
+| Pc 1280×800 / 1920×1080 | 239 / 340 px | 229 / 382 px |
+| Tab A11 på langs / højkant | 192 / 311 px | 182 / 432 px (på langs før: 60-134) |
+| Telefon på højkant 412×780 / 360×640 | 160 / 104 px | 177 / 108 px |
+| Telefon på langs 892×380 / 740×360 | 139 / 129 px | 129 / 120 px |
+
+Alle knapper er mindst 44 px høje (docken 42 px bred på 360 px), og ingen tekst går ud over skærmen. De syv billeder fylder 85 KB i alt, så forsiden henter ca. 1,1 MB (regnet, budgettet er 1,5).
+
+**Den korte linje under navnet: anbefales.** Den er på 4-7 ord, gør ikke billedet tungt og siger, hvad verdenen er, før man kender den.
+![Uden og med den korte linje](review-karrusel/b2-linje.jpg)
+
+**Fem vinduer på en stor skærm: anbefales fra 1600 px bredde.** Så ligner ringen mere en bane. På mindre skærme er tre roligere.
+![Tre og fem vinduer på 1920×1080](review-karrusel/b2-fem.jpg)
+
+**Det svære, når det skal bygges**
+1. **Turenes 30 billeder** er lavet til den gamle portal med motivet øverst. Skitsen zoomer ind på dem og dæmper seks lyse. De fleste passer, men fx "Land med Huygens" og "Hvor kommer strømmen fra?" er skåret dårligt og skal beskæres igen.
+2. **"Overrask mig"** skal virke uden de 30 lys: Ringen snurrer, billederne skifter, og turens navn lander på knappen under docken.
+3. **Den mindste telefon (360×640)** har kun plads til et vindue på 104 px.
+4. **Testene** `karrusel` og `ordbog` kender de gamle kort og skal rettes. Kontrasten er ikke målt for de nye tekster endnu.
+5. **Ydelsen på Tab A11** er ikke målt. Vinduerne har ingen sløring, så de bør være lettere at tegne end glaskortene i dag.
+
+**Størrelsen: to PR'er.** Først ringen, vinduerne, telefonen og testene (*stor*), så Ture med "Overrask mig" og turenes billeder (*mellem*). [Prompten](prompt-forsiden-b-byg.md) er klar. Den venter på jeres go.
+
+**Spørgsmål til jer**
+1. Skal forsiden bygges, som skitsen viser? Anbefaling: ja.
+2. Skal den korte linje stå under navnet? Anbefaling: ja.
+3. Skal store skærme (fra 1600 px) vise fem vinduer? Anbefaling: ja, og tre på alle andre.
+
 ## Reglerne for et kort i ringen (forslag)
 1. Alle kort har samme form, bredde og højde. Ingen undtagelser.
 2. Rækkefølgen er altid: motiv, navn, dele. Navnet står samme sted med samme størrelse.

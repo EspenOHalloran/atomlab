@@ -2,6 +2,8 @@
 
 *Skrevet 23. december 2026 af orkestratoren (22). **Model: Opus. Effort: xhigh.** Spor: Småting. Startes først, når Forsiden PR 1 (`claude/forsiden-fejl`, nr. 67) er merget. **Jeres valg 23. december 2026: "B".***
 
+> **Lavet 23. december 2026.** Resultatet og de tre spørgsmål står i [review-karrusel.md](review-karrusel.md) under "Forslag B, skitse 2". Næste er [prompten til byggeriet](prompt-forsiden-b-byg.md), når brugeren har sagt go.
+
 Navngiv chatten "Småting · Forsiden B: skitsen". Dette er **kun en skitse**, som brugeren skal se, før der bygges. Intet i programmet merges til `main`, kun dokumenter.
 
 ## Læs
