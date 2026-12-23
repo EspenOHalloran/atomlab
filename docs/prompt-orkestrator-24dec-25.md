@@ -20,10 +20,11 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 ## Køen (højst tre sessioner, én pr. spor, én Blender-opgave ad gangen)
 1. **Kvantebænken til alle:** [prompten](prompt-kvante-blender-4.md) (Opus, high), på den første frie plads. Den er lille og må køre samtidig med Lys og farver, for den laver ikke modellen om.
 2. **Forsiden B:** [prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er, to sessioner), når `claude/negativ-dt` er merget.
-3. **Bohr B1:** [prompten](prompt-bohr-2.md) (Opus, high), når `claude/ustabile-tests-2` er merget.
-4. **Lys og farver i Blender (2):** prompten står i [prompt-lys-blender-1.md](prompt-lys-blender-1.md), når session 1 har pushet `docs/prompt-lys-blender-2.md` på grenen `claude/lys-blender`. Start den med `source_revision: claude/lys-blender`.
-5. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
-6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
+3. **Årstiderne, review og løft** (jeres ønske 23. december, "løftet lidt, både ui / ux og 3d"): [prompten](prompt-aarstider-review.md). Reviewet (Opus xhigh) kan startes på enhver fri plads, for det retter ingen kode. Bagefter bygges del A (Opus, high) uden nyt go, og del B venter på brugerens valg.
+4. **Bohr B1:** [prompten](prompt-bohr-2.md) (Opus, high), når `claude/ustabile-tests-2` er merget.
+5. **Lys og farver i Blender (2):** prompten står i [prompt-lys-blender-1.md](prompt-lys-blender-1.md), når session 1 har pushet `docs/prompt-lys-blender-2.md` på grenen `claude/lys-blender`. Start den med `source_revision: claude/lys-blender`.
+6. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
+7. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
 - **Prøvelisten:** Næste ledige nummer er 71.
 
 ## Kører, da dette blev skrevet
