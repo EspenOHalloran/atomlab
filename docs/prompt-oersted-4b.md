@@ -20,7 +20,7 @@
 > 5. **`VEJE`:** "Leg med kasserne" passer måske ikke mere, når der er tre kapitler. Ret `FRI.alt`, så den passer til alle tre.
 > 6. **Tests:** Node: stille på tværs, og kun magneten drejer. Browser: de tre kapitler med musen, og at knapperne kan være på 844×390 og 360×640.
 >
-> Afslut med `/faerdig`, Ø3b i `docs/kode/opdagelser-oersted.md`, kryds i drejebogens afsnit 15, status i sporets fil og `docs/prompt-oersted-5.md` (Ø4, gåden "Fire svar", effort xhigh). Flyt denne prompt til `docs/arkiv/prompt-oersted-3b-lab.md` (navnet `prompt-oersted-3b.md` er brugt i arkivet). Commit, PR og merge.
+> Afslut med `/faerdig`, Ø3b i `docs/kode/opdagelser-oersted.md`, kryds i drejebogens afsnit 15, status i sporets fil og `docs/prompt-oersted-5.md` (Ø4, gåden "Fire svar", effort xhigh). Flyt denne prompt til `docs/arkiv/`. Commit, PR og merge.
 
 ## Husk
 - **Tegn aldrig en ring om tråden,** heller ikke som glød eller et glimt: Det er gådens svar (Ø4). Vis derfor heller ikke tråden set fra enden.

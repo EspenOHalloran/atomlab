@@ -16,7 +16,7 @@
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
-6. **Ørsted** (bog nr. 4): Forsiden (Ø1) og hele turen (Ø2 og Ø3) er lavet, status prøve. **Næste er Ø3b, laboratoriet** ([prompten](../prompt-oersted-3b.md)), og derefter Ø4, gåden. Jeres go til de seks valg i drejebogens afsnit 16 er givet 23. december 2026 ("Det er fine valg, byg bare videre på Ørsted").
+6. **Ørsted** (bog nr. 4): Forsiden (Ø1) og hele turen (Ø2 og Ø3) er lavet, status prøve. **Næste er Ø3b, laboratoriet** ([prompten](../prompt-oersted-4b.md)), og derefter Ø4, gåden. Jeres go til de seks valg i drejebogens afsnit 16 er givet 23. december 2026 ("Det er fine valg, byg bare videre på Ørsted").
 7. **Derefter** venter Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
