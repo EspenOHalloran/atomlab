@@ -123,10 +123,17 @@ export function lavElektronTrin(bord, { landet }) {
       gruppe.visible = til2;
       nu = null;
       trappe.nulstil();
-      sværm.vis(false);
+      this.sværmFremme(false);
       blink.material.opacity = 0;
       for (const x of [glimt, kerne, hale, blink]) x.visible = false;
       FALD.forEach((f, i) => { styrke[i] = mål[i] = til2 ? SVAG : 1; bord.stregStyrke(f.streg, styrke[i]); });
+    },
+    // Sværmen frem: Gassen dækker alt, så bordet og trappen tegnes ikke imens. Væk: Den toner ud, og de er der igen
+    sværmFremme(til, ton = false) {
+      if (ton) sværm.væk();
+      else sværm.vis(til);
+      trappe.trappeDel.visible = !til;
+      if (gruppe.visible) bord.flader(!til);
     },
     fald(nr) {
       if (trappe.trin() !== 1) trappe.nulstil();

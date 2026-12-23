@@ -515,7 +515,7 @@ function opdaterTrin(dt, lys) {
       fokusPå({ mål: s.mål, kasse: s.kasse });
     } else {
       stopKamera();
-      atomet.sværm.vis(true);
+      atomet.sværmFremme(true);
       stilSværm();
       flyvGennem(0);
     }
@@ -525,7 +525,7 @@ function opdaterTrin(dt, lys) {
     if (dyk.ur >= DYK_TID) {
       // Fremme: Gassen og de andre atomer toner ud, mens kameraet går tilbage, så trappen og væggen kommer frem
       Object.assign(dyk, { fase: 'nær', ur: 0 });
-      atomet.sværm.væk();
+      atomet.sværmFremme(false, true);
       tegnTrin();
       fokusPå({ mål: dyk.s.mål, kasse: dyk.s.kasse });
     }
@@ -729,7 +729,7 @@ function lavTræk() {
     const t = dyk?.tryk;
     if (!t || h.pointerId !== t.finger) return;
     dyk.tryk = null;
-    const nr = Math.hypot(h.clientX - t.x, h.clientY - t.y) < 8 ? stregVed(h.clientX, h.clientY) : null;
+    const nr = Math.hypot(h.clientX - t.x, h.clientY - t.y) < 8 && (dyk.fase === 'vælg' || dyk.fase === 'nær') ? stregVed(h.clientX, h.clientY) : null; // (i sværmen kan væggen ikke ses)
     if (nr !== null) vælgFald(nr);
   });
   for (const slags of ['pointerup', 'pointercancel']) {

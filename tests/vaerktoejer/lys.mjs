@@ -28,9 +28,7 @@ const SCENER = {
   'udf-kort': { gør: (l) => { l.startUdf('blanding'); l.svarUdf(0); }, s: 11 },
   // "Elektronens trin": før dykket, midt i et fald, glimtet på vej, og med kortet
   'trin-vælg': { gør: (l) => l.startTrin(), s: 4 },
-  'trin-dyk0': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(2); l.spol(1.1); }, s: 0.45, vent: 0 },
   'trin-dyk': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(2); l.spol(1.1); }, s: 0.9, vent: 0 },
-  'trin-dyk2': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(2); l.spol(1.1); }, s: 1.6, vent: 0 },
   'trin-violet': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(0); l.spol(1.2); }, s: 4.2, vent: 1500 },
   'trin-op': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(2); l.spol(1.2); }, s: 4.6 },
   'trin-glimt': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 6.65, vent: 0 },

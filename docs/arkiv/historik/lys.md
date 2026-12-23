@@ -1,5 +1,9 @@
 # Historik: Lys og farver
 
+Flyttet 23. december 2026 (efter PR 4c "Wow-runden"):
+
+**PR 4b, "Eftersyn" (23. december 2026, status prøve):** Slutkortet har vejen "Prøv en udfordring: Det blandede salt ›", som slutter turen og starter udfordringen på bordet. "Hvorfor er der trin? ›" er flyttet ned i feltet i scenen og kommer frem efter det første fald. I Værkstedet har hydrogen, helium, lithium, natrium og kalium rækken "Dets lys" med et link hertil. "Vil du vide mere?" og "Ærligt talt" viser kun det, der står foran sprækken. "Hvordan fandt man ud af det?" fører til Stjerneovnen. Navnene i scenen er set efter i alle fem størrelser, og to navne, der stod oven i hinanden på telefonen, er rettet. Test: `lys` (47 tjek).
+
 Flyttet 23. december 2026 (efter PR 4b "Eftersyn"):
 
 **PR 4a, "Elektronens trin" (22. december 2026, status prøve):** Kortet "Hvorfor har hvert grundstof sine egne streger?" har knappen "Se det ske: Dyk ind i et atom ›". Røret med hydrogen stilles frem, man trykker på en af de fire streger, og kameraet flyver ind i røret til ét atom med trappen fra Kvantefysik. Elektronen løftes og falder til trin 2, og et glimt i stregens farve flyver hen og tænder stregen på væggen. Efter alle fire kommer kortet "Fire fald, fire farver ✓" med "Hvorfor er der trin? ›" til Atomets toner. Neon og kobber i Det periodiske system har fået et link hertil. Test: `lys` (43 tjek).

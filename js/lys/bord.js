@@ -771,11 +771,14 @@ export function lavLysbord() {
     // "Elektronens trin": Kun bordpladen og væggen står tilbage, så der er plads til atomet og trappen
     ryd(til) {
       if (til === Boolean(ryddet)) return;
+      bordplade.visible = væg.visible = true;
       if (til) ryddet = gruppe.children.filter((x) => x.visible && !x.isLight && x !== bordplade && x !== væg && !x.userData.bliver);
       for (const x of ryddet) x.visible = !til;
       if (!til) ryddet = null;
       nySkygge = true;
     },
+    // Mens sværmens gas dækker det hele, tegnes bordpladen og væggen ikke (ryd viser dem igen)
+    flader(til) { bordplade.visible = væg.visible = til; },
     // Hvor klart streg nr. i på væggen lyser (1 er dens egen styrke)
     stregStyrke(i, k) { fælles.uLinjer.value[i].y = (STREGKODER[vist]?.linjer[i]?.[1] ?? 0) * k; },
     // Væggens halvdele glider ud til siderne (k: 0-1), og skalaen toner væk
