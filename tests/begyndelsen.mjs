@@ -28,8 +28,8 @@ const paneler = [...Object.values(KOLBE_PANEL), BOBLE_PANEL, RNA_PANEL, TRAPPE_P
 const forLange = paneler.filter((p) => sætninger(p.tekst) > 3 || (p.tal ?? []).length > 2);
 const fejlenKilde = readFileSync(new URL('../js/liv-fejlen.js', import.meta.url), 'utf8');
 const fejlenVeje = fejlenKilde.slice(fejlenKilde.indexOf('veje: ['), fejlenKilde.indexOf('],', fejlenKilde.indexOf('veje: [')));
-tjek('teksterne: fem trin inden for skabelonens grænser, mindst to gæt med svar, panelerne har højst to tal og tre sætninger, de fire kort, hinde og RNA i Ordbogen, turen i listen, delen i SKÆRME, og gåden og tur 4 peger hertil',
-  BEGYNDELSEN.trin.length === 5 && !lange.length && !uden.length && BEGYNDELSEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length >= 2
+tjek('teksterne: fem trin inden for skabelonens grænser, 1-2 gæt med svar (B4), panelerne har højst to tal og tre sætninger, de fire kort, hinde og RNA i Ordbogen, turen i listen, delen i SKÆRME, og gåden og tur 4 peger hertil',
+  BEGYNDELSEN.trin.length === 5 && !lange.length && !uden.length && [1, 2].includes(BEGYNDELSEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length)
   && !forLange.length && BEG_KORT.length <= 4 && BEG_KORT.every((id) => HVORFOR[id]?.svar) && ORDBOG.some((o) => o.id === 'hinde') && ORDBOG.some((o) => o.id === 'rna')
   && FORLØB.includes(BEGYNDELSEN) && SKÆRME.some((s) => s.id === 'begyndelsen' && s.verden === 'liv')
   && GÅDER.find((g) => g.id === 'begyndelsen').seDet[0] === 'begyndelsen' && næsteTur('fejlen', (id) => id !== 'begyndelsen').id === 'begyndelsen' && (fejlenVeje.match(/tekst:/g) ?? []).length <= 3,

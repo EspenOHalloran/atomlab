@@ -24,8 +24,8 @@ const lange = FEJLEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.s�
 const uden = FEJLEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ORDBOG.some((o) => o.id === id));
 const kopienKilde = readFileSync(new URL('../js/liv-kopien.js', import.meta.url), 'utf8');
 const kopienVeje = kopienKilde.slice(kopienKilde.indexOf('veje: ['), kopienKilde.indexOf('],', kopienKilde.indexOf('veje: [')));
-tjek('teksterne: fire trin og skabelonens grænser, mindst to gæt med svar, panelet har højst to tal og tre sætninger, kort 4 og 5, livSegl linker til kort 4, ★-opgaven, turen står i listen, og tur 3 peger på tur 4 uden kortet om forældrene',
-  FEJLEN.trin.length === 4 && !lange.length && !uden.length && FEJLEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length >= 2
+tjek('teksterne: fire trin og skabelonens grænser, 1-2 gæt med svar (B4), panelet har højst to tal og tre sætninger, kort 4 og 5, livSegl linker til kort 4, ★-opgaven, turen står i listen, og tur 3 peger på tur 4 uden kortet om forældrene',
+  FEJLEN.trin.length === 4 && !lange.length && !uden.length && [1, 2].includes(FEJLEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length)
   && PLADE_PANEL.tal.length <= 2 && sætninger(PLADE_PANEL.tekst) <= 3 && HVORFOR.livMenneske?.svar && HVORFOR.livMaelk?.svar
   && HVORFOR.livSegl.næste === 'livMenneske' && !/Derfor er genet almindeligt/.test(HVORFOR.livSegl.nørd) && OPGAVER_LIV.some((o) => o.id === 'liv-spring')
   && FORLØB.includes(FEJLEN) && /tur: 'fejlen'/.test(kopienVeje) && !/livForaeldre/.test(kopienVeje) && (kopienVeje.match(/tekst:/g) ?? []).length <= 3,
@@ -96,8 +96,7 @@ tjek('trin 1: et tryk i et bånd giver et vink, et tryk i feltet uden medicin s�
 
 // Trin 2: et tryk ved kanten, før nogen er igennem, tæller ikke. Bagefter tæller et tryk ved grenen (målet er rundt)
 await page.click('#liv .fl-næste');
-await page.waitForFunction(() => atomlabTest.liv.forløb.fase() === 'gæt', null, { timeout: 10000 });
-await page.click('#liv .fl-gæt >> nth=2');
+await page.waitForFunction(() => atomlabTest.liv.forløb.fase() === 'gør', null, { timeout: 10000 });
 await page.waitForTimeout(300);
 await tryk(søjler * 0.21, søjler * 0.5);
 const før = { fundet: (await F()).fundet, vink: await vink(), streg: (await F()).streg };
@@ -107,9 +106,9 @@ const g1 = f.grene.find((g) => g.område === 1);
 if (g1) await tryk(g1.k + 2, g1.j);
 await fase('så').catch(() => {});
 f = await F();
-const svar2 = await T(() => document.querySelector('#liv .fl-svar')?.textContent ?? '');
-tjek('trin 2: kanten er en hvid streg, et tryk ved kanten, før nogen er igennem, giver et vink, en gren bryder ind i det første bånd, og et tryk ved den tæller (gættet får sit svar, og stregen går ud)',
-  før.streg && !før.fundet.length && /Vent lidt/.test(før.vink) && g1 && f.fundet.includes(1) && !f.streg && /efterkommere/.test(svar2), JSON.stringify({ før, g1, fundet: f.fundet, streg: f.streg, svar2 }));
+const så2 = await T(() => document.querySelector('#liv .fl-tekst')?.textContent ?? '');
+tjek('trin 2: kanten er en hvid streg, et tryk ved kanten, før nogen er igennem, giver et vink, en gren bryder ind i det første bånd, og et tryk ved den tæller (Så nævner efterkommerne, og stregen går ud)',
+  før.streg && !før.fundet.length && /Vent lidt/.test(før.vink) && g1 && f.fundet.includes(1) && !f.streg && /efterkommere/.test(så2), JSON.stringify({ før, g1, fundet: f.fundet, streg: f.streg, så2 }));
 
 // Trin 3: hver ny gren findes en ad gangen, til de når det sidste bånd
 await page.click('#liv .fl-næste');

@@ -23,8 +23,8 @@ const kort = ['livStigen', 'livForaeldre', 'livKopi'].filter((id) => !HVORFOR[id
 // Fejlene: tredje kopi bliver, og laboratoriet giver altid en, der bliver, efter tre kopier uden
 let tilfældig = 0.99;
 const tvunget = labFejl(KOPI_START, () => (tilfældig = (tilfældig * 7.31) % 1), 3);
-tjek('teksterne: fire trin og skabelonens grænser, mindst to gæt, panelet har højst to tal og tre sætninger, kort 1-3 findes, turen står i listen',
-  KOPIEN.trin.length === 4 && !lange.length && !uden.length && KOPIEN.trin.filter((t) => t.gæt).length >= 2
+tjek('teksterne: fire trin og skabelonens grænser, 1-2 gæt (B4), panelet har højst to tal og tre sætninger, kort 1-3 findes, turen står i listen',
+  KOPIEN.trin.length === 4 && !lange.length && !uden.length && [1, 2].includes(KOPIEN.trin.filter((t) => t.gæt).length)
   && KOPI_PANEL.tal.length <= 2 && sætninger(KOPI_PANEL.tekst) <= 3 && !kort.length && FORLØB.includes(KOPIEN)
   && FEJL_KOPIER.findIndex((f) => f.bliver) === 2 && tvunget.some((f) => f.bliver) && /Franklin/.test(HVORFOR.livStigen.svar) && !/aldrig efter døden/.test(HVORFOR.livStigen.nørd),
   JSON.stringify({ lange: lange.map((t) => t.id), uden, kort, tvunget }));
@@ -53,7 +53,6 @@ await page.waitForFunction(() => atomlabTest.liv?.aktiv(), null, { timeout: 2000
 // ---------- Trin 1: lynlåsen trækkes med en finger ----------
 await page.click('#livForløbKopien');
 await page.waitForFunction(() => atomlabTest.liv.forløb.kører() === 'kopien', null, { timeout: 20000 });
-await page.click('#liv .fl-gæt >> nth=1');
 await stille();
 let k = await K();
 const lukket = k.z === 0 && k.ny.every((s) => s === '............') && k.lynlås && !k.skilt;
@@ -114,7 +113,6 @@ tjek('trin 3: skiltet står fremme (kun "Her: …", svaret i trin 4 venter), ét
 
 // ---------- Trin 4: kopiér igen, til en fejl bliver siddende ----------
 await page.click('#liv .fl-næste');
-await page.click('#liv .fl-gæt >> nth=2');
 const kopi = [];
 for (let i = 0; i < 3; i++) {
   await page.click('#liv .fl-handling[data-knap="kopier"]');
