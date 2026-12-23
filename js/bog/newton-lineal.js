@@ -33,7 +33,7 @@ export function lavLineal({ kort, g, rolig, tekster: T, størrelse, start, klods
   let nøgle = null, fundet = false, ro = false, rørt = false, træk = null;
 
   kort.insertAdjacentHTML('beforeend', `<div class="ng-lineal">${STEDER.map((s, i) => `<button class="ng-sted" data-sted="${i}" aria-pressed="false"><span>${s.navn} <b>${s.tal}</b></span></button>`).join('')}`
-    + `<div class="ng-greb" role="slider" tabindex="0" aria-label="${T.greb}" aria-valuemin="${FRA}" aria-valuemax="${TIL}"></div></div>`);
+    + `<div class="ng-greb" role="slider" tabindex="0" aria-label="${T.greb}" aria-valuemin="${FRA}" aria-valuemax="${TIL}" aria-valuenow="${STEDER[0].r}" aria-valuetext="${STEDER[0].tal} ${T.enhed}"></div></div>`);
   const lineal = kort.querySelector('.ng-lineal'), greb = lineal.querySelector('.ng-greb'), steder = [...lineal.querySelectorAll('.ng-sted')];
 
   // ---------- Mål ----------
