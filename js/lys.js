@@ -561,6 +561,7 @@ function tegnTrinMærker(r) {
   const nu = dyk?.fase === 'nær' ? atomet.nu() : null;
   const vis = dyk?.fase === 'nær' && !$('lys').querySelector('.færdig-kort');
   let loft = Infinity;
+  const kant = r.width > 560 ? 28 : 6; // (fanen, der folder venstre panel, står i scenens kant)
   for (const [id, m] of Object.entries(trinMærker)) {
     const her = vis && (id !== 'top' || Boolean(nu));
     if (m.hidden === her) m.hidden = !her;
@@ -573,7 +574,7 @@ function tegnTrinMærker(r) {
     let y = p.y - r.top - (id === 'atom' ? 0 : h / 2);
     if (id !== 'atom') loft = y = Math.min(y, loft - h - 2);
     const x = p.x - r.left - (id === 'atom' ? b / 2 : -4);
-    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, 6, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
+    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, kant, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
   }
 }
 
@@ -753,11 +754,15 @@ function tegnMærker() {
     let y = THREE.MathUtils.clamp(p.y - r.top - (under ? 0 : h), 6, r.height - h - 6);
     // To mærker står aldrig oven i hinanden (stilguiden B18): under det andet, ellers til højre for det (lave skærme) eller over
     const rammer = () => brugt.find((q) => x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y);
-    // (et nyt sted kan ramme et tredje navn, så der prøves et par gange)
-    for (let q = rammer(), i = 0; q && i < 6; q = rammer(), i++) {
-      if (q.y + q.h + 3 <= r.height - h - 4) y = q.y + q.h + 3;
+    // (et nyt sted kan ramme et tredje navn, så der prøves et par gange, og skal det først opad, bliver det ved med det)
+    let opad = false;
+    for (let q = rammer(), i = 0; q && i < 9; q = rammer(), i++) {
+      if (!opad && q.y + q.h + 3 <= r.height - h - 4) y = q.y + q.h + 3;
       else if (q.x + q.b + 4 + b <= r.width - 6) x = q.x + q.b + 4;
-      else y = q.y - h - 3;
+      else {
+        opad = true;
+        y = q.y - h - 3;
+      }
     }
     brugt.push({ x, y, b, h });
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;

@@ -1,5 +1,9 @@
 # Historik: Lys og farver
 
+Flyttet 23. december 2026 (efter PR 4b "Eftersyn"):
+
+**PR 4a, "Elektronens trin" (22. december 2026, status prøve):** Kortet "Hvorfor har hvert grundstof sine egne streger?" har knappen "Se det ske: Dyk ind i et atom ›". Røret med hydrogen stilles frem, man trykker på en af de fire streger, og kameraet flyver ind i røret til ét atom med trappen fra Kvantefysik. Elektronen løftes og falder til trin 2, og et glimt i stregens farve flyver hen og tænder stregen på væggen. Efter alle fire kommer kortet "Fire fald, fire farver ✓" med "Hvorfor er der trin? ›" til Atomets toner. Neon og kobber i Det periodiske system har fået et link hertil. Test: `lys` (43 tjek).
+
 Flyttet 22. december 2026 (efter PR 4a "Elektronens trin"):
 
 **PR 3c, "De tre udfordringer" (22. december 2026, status prøve):** Folden "Udfordringer" i venstre panel har tre opgaver, og svaret findes på bordet. "Det blandede salt": Flammen er gul, men stregkoden viser også lithium. "Den lilla flamme": Er det kalium, cæsium eller rubidium? "Natrium i sollyset": Hvilken af Solens mørke streger er natriums? Spørgsmålet og tre svar står i "Sammenlign" øverst i scenen. Et forkert svar siger, hvad der ikke passer, og et rigtigt viser beviset, sender en raket op og giver et kort med "✓" og "Næste udfordring". Teksterne er faktatjekket. Test: `lys` (35 tjek).
