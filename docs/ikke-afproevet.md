@@ -65,7 +65,7 @@
   - *Hvor:* Biblioteket › Gåderne › "Hvor blev antistoffet af?" (eller en anden gåde).
   - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
   - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
-  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](arkiv/plan-faerre-gaet.md)).
 - **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
   - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
@@ -86,7 +86,7 @@
   - *Gør:* Lad ham tage turen selv, og sig ingenting. Der er nu kun ét gæt i hver tur, i trin 3.
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
-  - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+  - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](arkiv/plan-faerre-gaet.md)).
 - **18. Ture-kortet, Portalen (Tab A11 og telefonen A56, ca. 5 min):**
   - *Hvor:* Menuen, det sidste ikon i docken (den bugtede vej med stjernen).
   - *Gør:* Tryk "Overrask mig" tre gange på kortet og én gang fra en anden verden, og tryk så Start. Gå tilbage, og drej ringen forbi kortet et par gange.
@@ -199,6 +199,12 @@
   - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
+- **45. Færre gæt i turene i Bøgerne (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fire ture (Tycho, Rømer, Einstein og Galilei) har nu 1-2 gæt i stedet for 3.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Galileis bog, "Begynd ›". Har han lyst til en mere, så Rømers bog.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Er han i tvivl om, hvad der spørges om den 8. januar (trin 2)? Finder han selv "Start uret" hos Rømer (trin 4), og venter han på Io? Tager han Tychos tur: Er svaret i trin 4 en overraskelse, eller vidste han det fra trin 3?
+  - *Spørg bagefter:* Hvordan fandt Galilei ud af, at de små stjerner gik rundt om Jupiter? Hvorfor kom Io for sent?
+  - *Godt nok:* Han siger, at stjernerne flyttede sig fra nat til nat, og at lyset skulle rejse længere.
 - **43. Færre gæt i turene i Rummet (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-6.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, turen "Stå på månerne" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Hvordan kan det ske?" i Kosmos under Tid.
   - *Gør:* Lad ham tage turen selv, og sig ingenting.

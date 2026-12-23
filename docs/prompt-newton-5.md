@@ -2,7 +2,7 @@
 
 *Skrevet 23. december 2026 efter N4b (spor Videnskabsfolkene). Mellemstor opgave med mange fakta. Den forrige prompt: [arkiv/prompt-newton-4b.md](arkiv/prompt-newton-4b.md).*
 
-**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
+**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](arkiv/plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
