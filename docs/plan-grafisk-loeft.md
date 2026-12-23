@@ -1,6 +1,6 @@
 # Plan: et grafisk løft med Blender, AI og WebGL (overblik)
 
-*Skrevet 23. december 2026 af orkestrator (19) efter jeres spørgsmål: "Jeg ser meget flot grafik på nettet lavet af Ai og blender. Og så er der webgl. [...] hvilke muligheder har vi, hvis vi vil løfte atomlab grafisk. Alle muligheder åbne." **Status: Bordet fra Blender er valgt og det rigtige bord for alle fra 23. december 2026, også ved elektromagneten (se "Jeres valg"). Resten er kun overblik og bygges ikke uden jeres go.** Det ældre står i [plan-grafik.md](plan-grafik.md) (mulighederne i koden) og [review-3d.md](review-3d.md) (skærmene en for en).*
+*Skrevet 23. december 2026 af orkestrator (19) efter jeres spørgsmål: "Jeg ser meget flot grafik på nettet lavet af Ai og blender. Og så er der webgl. [...] hvilke muligheder har vi, hvis vi vil løfte atomlab grafisk. Alle muligheder åbne." **Status: Bordet fra Blender er valgt og det rigtige bord for alle fra 23. december 2026, også ved elektromagneten (se "Jeres valg"). De fem næste har fået jeres go og bygges én ad gangen (se "Køen"). Resten er kun overblik og bygges ikke uden jeres go.** Det ældre står i [plan-grafik.md](plan-grafik.md) (mulighederne i koden) og [review-3d.md](review-3d.md) (skærmene en for en).*
 
 ## Mulighederne
 | Vej | Hvad | Passer til | Dom |
