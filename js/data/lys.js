@@ -223,7 +223,8 @@ export const UV_FALD = 121.6; // nm: det sidste fald, fra trin 2 til trin 1 (Lym
 export const TRIN = {
   spørg: 'Hvor kommer stregen fra? Tryk på en af hydrogens fire streger.',
   igen: 'Tryk på en streg mere.',
-  løft: (f) => `Strømmen løfter elektronen op på trin ${f.fra} …`,
+  ind: 'Ind i røret, hen til ét atom …',
+  løft: (f) => `Strømmen løfter elektronen til trin\u00a0${f.fra}\u00a0…`,
   fald: (f) => `Fra trin ${f.fra} til trin 2: ${f.lys}`,
   uv: 'Ned til trin 1: lys, øjet ikke kan se',
   panel: {
