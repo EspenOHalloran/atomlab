@@ -1,6 +1,7 @@
 // Ørsteds bord i Strøm og magneter (docs/drejebog-strom.md afsnit 2): træbordet, stativerne af messing med kobberledningen,
 // kompasset, batteriet og afbryderen, elektronerne i ledningen og de små nåle, der viser ledningens magnetfelt (js/strom/felt.js).
-// Styringen, trækkene og teksterne står i js/strom.js, fysikken i js/data/strom.js.
+// Styringen, trækkene og teksterne står i js/strom.js, fysikken i js/data/strom.js. Formerne her er det gamle bord: De bliver byttet ud med
+// dem fra Blender (bord-blender.js), og de ses kun, hvis de nye ikke kan hentes, eller med ?bord=gammel.
 // 1 i scenen er 1 cm. +x er mod nord (til højre), +z er mod øst (hen mod kameraet). Ledningen løber langs x lige over nålen.
 // Strøm med fortegn: + er den aftalte retning fra højre mod venstre i ledningen, så elektronerne løber fra venstre mod højre.
 
@@ -28,8 +29,7 @@ const KÆDE = 0.62; // cm mellem elektronerne
 const FART = 1.5; // cm i sekundet pr. ampere (alt for hurtigt, "Ærligt talt")
 const LØFT_TID = ROLIG ? 0.01 : 1.1;
 const blød = (t) => t * t * (3 - 2 * t);
-// Prøven med bordet fra Blender (?bord=blender, js/strom/bord-blender.js). Uden det hentes intet af det
-const BLENDER = new URLSearchParams(location.search).get('bord') === 'blender';
+const STYRKE = 3.3; // lampen over bordet, når den er helt tændt
 
 // Et bord af planker: mørkt træ med årer
 function træTekstur() {
@@ -134,7 +134,7 @@ export function lavNålebord() {
     forælder.add(m);
     return m;
   }
-  const lampe = lavLampe(alt, { pos: [-8, 17, 9], mål: [0.4, 0, 0.8], styrke: 3.3, vinkel: 0.62, almindeligt: 0.38, mørkest: 0.3 });
+  const lampe = lavLampe(alt, { pos: [-8, 17, 9], mål: [0.4, 0, 0.8], styrke: STYRKE, vinkel: 0.62, almindeligt: 0.38, mørkest: 0.3 });
 
   // ---------- Bordet og stativerne ----------
   const plade = net(new THREE.BoxGeometry(27, 0.7, 19), mat(0xffffff, 0.62, 0, { map: træTekstur() }), alt, 0, -0.35, 1, false);
@@ -192,9 +192,7 @@ export function lavNålebord() {
   nålSkær.renderOrder = 3;
   gruppe.add(nålSkær);
 
-  const førKilden = new Set(gruppe.children);
   const kilde = lavKilde(gruppe); // batteriet og afbryderen
-  const kildensFaste = gruppe.children.filter((o) => o.isMesh && !førKilden.has(o)); // soklerne og kontakterne
 
   // ---------- Ledningen og elektronerne (udseendet er Batteriets halvgennemsigtige ledning) ----------
   const ledningMat = new THREE.MeshStandardMaterial({ color: 0xe0803c, metalness: 0.45, roughness: 0.35, transparent: true, opacity: 0.42, depthWrite: false });
@@ -315,21 +313,10 @@ export function lavNålebord() {
   const drejet = () => blød(drejK) * TVÆRS;
   const feltNu = () => feltVedNål({ strøm: strømNu, cm: cm(), drejet: drejet() });
 
-  // Bordet fra Blender: De gamle former er skjult, mens det nye hentes, og kommer frem igen, hvis det ikke lykkes
+  // Bordet fra Blender (bord-blender.js) bytter formerne ud, når det er hentet. Kan det ikke hentes, bliver formerne herfra stående.
+  // Mens det hentes (js/strom/hent-bord.js), er pladen væk og lampen dæmpet
   let pynt = null;
-  if (BLENDER) {
-    const { batteri, arm } = kilde.dele;
-    const gamle = [plade, ...kildensFaste, ...[kompas, batteri, arm, nål, ...stativer, ...klemmer].flatMap((o) => o.children.filter((m) => m.isMesh))];
-    for (const m of gamle) m.visible = false;
-    import('./bord-blender.js')
-      .then((m) => m.lavPynt({ gruppe, plade, kompas, glas, stativer, klemmer, batteri, arm, nål, ledning: ledningMat, faste: kildensFaste, lampe }))
-      .then((p) => { pynt = p; glas.visible = !fri.til; }, (fejl) => {
-        console.warn('Bordet fra Blender kunne ikke hentes:', fejl);
-        for (const m of gamle) m.visible = true;
-        glas.visible = !fri.til;
-      })
-      .finally(() => { stod = false; });
-  }
+  let venter = false;
 
   // flyttet: noget andet på bordet har flyttet sig (spolens magnet), så skyggen skal regnes igen
   function opdater(dt, kamera, flyttet = false) {
@@ -339,7 +326,7 @@ export function lavNålebord() {
     if (!gruppe.visible) {
       if (rørt || !stod) lampe.nytSkygge();
       stod = !rørt;
-      lampe.opdater(dt, 0);
+      lampe.opdater(dt, venter ? 1 : 0);
       return;
     }
     if (kilde.opdater(dt)) rørt = true;
@@ -405,6 +392,16 @@ export function lavNålebord() {
 
   return {
     gruppe: alt, lampe, felt, opdater,
+    klæd(nyt, elmagnet) {
+      nyt.klæd({ gruppe, plade, kompas, glas, stativer, klemmer, nål, ledning: ledningMat, kilde: kilde.dele, lampe, styrke: STYRKE }, elmagnet);
+      pynt = nyt;
+      stod = false;
+    },
+    venter(til) {
+      venter = til;
+      plade.visible = !til;
+      if (til) lampe.opdater(60, 1); // (helt nede med det samme)
+    },
     vis(til, straks = false) { rejsning.sæt(til, straks); },
     vedKlik: kilde.vedKlik,
     tænd: kilde.tænd,

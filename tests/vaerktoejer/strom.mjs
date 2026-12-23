@@ -1,6 +1,6 @@
 // Skærmbilleder af Strøm og magneter: turens trin og laboratoriet (fuld grafik).
 // Brug: node tests/vaerktoejer/strom.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/strom)
-// BORD=blender viser bordet fra Blender (?bord=blender), og filerne ender på -blender
+// BORD=gammel viser det gamle bord (?bord=gammel), og filerne ender på -gammel
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('strom');
 const BORD = process.env.BORD;
@@ -53,7 +53,6 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   const s = SCENER[navn];
   await p.goto(`${ADRESSE}/?test&scene=${navn}${BORD ? `&bord=${BORD}` : ''}#strom`);
   await p.waitForFunction(() => globalThis.atomlabTest?.strom?.synlig?.(), null, { timeout: 30000, polling: 100 });
-  if (BORD) await p.waitForFunction(() => atomlabTest.strom.blender(), null, { timeout: 30000, polling: 100 });
   if (s.trin) {
     // Er turen taget før, er prikkerne knapper, så man kan gå direkte til et trin
     await p.evaluate(async (n) => {
