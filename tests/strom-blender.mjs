@@ -40,7 +40,7 @@ const former = (side) => side.evaluate(() => {
   return { navne: navne.sort(), antal: alle.length };
 });
 
-const [gl0, med, tablet, brudt, langsom] = await Promise.all([åbn(PC, { bord: 'gammel' }), åbn(PC), åbn(TABLET), åbn(PC, { bryd: '**/bord.glb' }), åbn(PC, { langsom: '**/bord.glb' })]);
+const [gl0, med, tablet, brudt] = await Promise.all([åbn(PC, { bord: 'gammel' }), åbn(PC), åbn(TABLET), åbn(PC, { bryd: '**/bord.glb' })]);
 const gammelt = await former(gl0.side);
 tjek('?bord=gammel viser det gamle bord og henter intet af det nye',
   gl0.hentet.length === 0 && gammelt.navne.length === 0 && await gl0.side.evaluate(() => atomlabTest.strom.blender() === null), JSON.stringify([gl0.hentet, gammelt.navne]));
@@ -79,6 +79,8 @@ tjek('elektromagneten har Blender-formerne (batteri, afbryder, stativ og søm), 
   ['batteri_papir', 'kilde_metal', 'arm_lak', 'el_stativ', 'el_soem'].every((n) => elF.navne.includes(n)) && !elF.navne.includes('skive') && nær(el.lag[1], 1, 0.01) && nær(el.lag[2], 1, 0.01) && el.lag[0] < 0.01 && el.lag[3] < 0.01 && clips > 1 && tomt.lag.every((x) => x < 0.01), JSON.stringify([elF.navne, el.lag, clips, tomt.lag]));
 
 // En langsom forbindelse: Intet står halvt på bordet, og navnene og den gule ring venter, til det er der
+// (åbnes for sig, så de 6 sekunder ikke løber ud, mens de andre sider startes)
+const langsom = await åbn(PC, { langsom: '**/bord.glb' });
 const l = langsom.side;
 const ventende = await l.evaluate(() => { atomlabTest.strom.spol(0.5); return { ting: atomlabTest.strom.ting().length, navne: document.querySelectorAll('.strom-mærke:not([hidden])').length }; });
 const tomtBord = await former(l);
