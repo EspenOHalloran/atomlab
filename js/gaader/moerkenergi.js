@@ -19,7 +19,9 @@ import { lavGalakser, lavTal } from './galakser.js';
 
 const HB = 9; // den halve bredde og højde af det, kameraet skal se (planet z = 0)
 const HH = 6;
-const skilt = (tekst, farve, størrelse) => lavSkilt(tekst, farve, størrelse * (verden.hul.width < 520 ? 1.35 : 1));
+// På telefonen er scenen lille: skiltene er større i forhold til den, og ringenes streger tyndere, så de ikke løber sammen
+const lille = () => verden.hul.width < 520 || verden.hul.height < 420;
+const skilt = (tekst, farve, størrelse) => lavSkilt(tekst, farve, størrelse * (lille() ? 1.7 : 1));
 const blød = (x) => { const f = Math.min(1, Math.max(0, x)); return f * f * (3 - 2 * f); };
 
 export function lavNær(ctx) {
@@ -101,7 +103,7 @@ function lavRum(gruppe, T, ROLIG, linje, knapper) {
   const rigtige = lavGalakser(pladser, { størrelse: 0.85, spor: true, bred: 0.13 });
   const os = lavGalakser([[0, 0, 0]], { størrelse: 0.85, frø: 3 });
   const osNavn = skilt(N.os, '#ffe2a8', 0.5);
-  osNavn.position.set(0, -0.72, 0.2);
+  osNavn.position.set(0, lille() ? -0.9 : -0.72, 0.2);
   g.add(hvide.g, rigtige.g, os.g, osNavn);
 
   // Tiden som en linje øverst: fuld til i dag (målt) og stiplet bagefter. Kun mærket flytter sig, så teksten står stille
@@ -195,6 +197,7 @@ function lavTragt(gruppe, T, ROLIG, linje, knapper) {
   skrå.position.set(-0.3, 0.2, 0);
   g.add(skrå);
   const xT = (tT) => (tT - 20) * X_PR_ÅR;
+  const tynd = lille() ? 0.6 : 1;
   const cirkel = [];
   for (let k = 0; k <= 72; k++) { const v = (k / 72) * Math.PI * 2; cirkel.push([0, Math.cos(v), Math.sin(v)]); }
   const profil = (kurve, fra, til, tegn) => {
@@ -211,7 +214,7 @@ function lavTragt(gruppe, T, ROLIG, linje, knapper) {
     const tT = Math.min(i, I_DAG);
     const idag = i === 14;
     farve.setRGB(0.95 - 0.055 * i, 0.4 + 0.03 * i, 0.55 + 0.05 * i).multiplyScalar(idag ? 0.95 : 0.42);
-    const r = fuld(cirkel, farve, { bredde: idag ? 3 : 1.7 });
+    const r = fuld(cirkel, farve, { bredde: (idag ? 3 : 1.7) * tynd });
     r.position.x = xT(tT);
     r.scale.setScalar(R_IDAG * målt(tT));
     skrå.add(r);
@@ -221,7 +224,7 @@ function lavTragt(gruppe, T, ROLIG, linje, knapper) {
     }
   }
   const FARVE = new THREE.Color(0.2, 0.42, 0.65);
-  for (const s of [1, -1]) skrå.add(fuld(profil(målt, 0.05, I_DAG, s), FARVE, { bredde: 2 }));
+  for (const s of [1, -1]) skrå.add(fuld(profil(målt, 0.05, I_DAG, s), FARVE, { bredde: 2 * tynd }));
   const små = lavGalakser(pladser, { størrelse: 0.36, frø: 13 });
   små.sæt(1, 0.7);
   skrå.add(små.g);
@@ -422,7 +425,7 @@ function lavDesi(gruppe, T, ROLIG) {
   g.add(os);
   const navn = (tekst, x, y, farve) => { const s = skilt(tekst, farve, 0.5); s.position.set(x, y, 0.3); g.add(s); };
   navn(N.os, 0, 0.62, '#ffe2a8');
-  navn(N.robotter, 3.2, PY - 0.9, '#bfe6ff');
+  navn(N.robotter, 3.6, PY - 0.9, '#bfe6ff');
   navn(N.kort, 0, 3.4, '#d6deef');
 
   let t = 0;
