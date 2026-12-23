@@ -86,10 +86,10 @@ export function lavLysbundt(R, breddegrad, bredde = 0.3) {
   const gruppe = new THREE.Group();
   const bundt = lavLys('#ffb938', 0.16);
   // Jorden i Danmark: et lille, fladt stykke, og pletten ovenpå
-  const jordMat = new THREE.MeshBasicMaterial({ color: '#8fa6cf', transparent: true });
-  const jord = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.035, 0.5), jordMat);
-  const pletMat = new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true });
-  const plet = new THREE.Mesh(new THREE.BoxGeometry(1, 0.05, bredde), pletMat);
+  const jordMat = new THREE.MeshBasicMaterial({ color: '#5f74a3', transparent: true });
+  const jord = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.04, 0.42), jordMat);
+  const pletMat = new THREE.MeshBasicMaterial({ color: '#fff0c2', transparent: true });
+  const plet = new THREE.Mesh(new THREE.BoxGeometry(1, 0.075, bredde + 0.05), pletMat);
   // Hvor stor pletten er på årets længste dag (to små streger, når pletten er større end det)
   const stregMat = new THREE.MeshBasicMaterial({ color: '#dfe7ff', transparent: true });
   const streger = [-1, 1].map((side) => {
@@ -102,7 +102,7 @@ export function lavLysbundt(R, breddegrad, bredde = 0.3) {
   gruppe.add(bundt, stykke);
   const n = new THREE.Vector3(), t = new THREE.Vector3(), d = new THREE.Vector3(), midt = new THREE.Vector3();
   const m = new THREE.Matrix4();
-  const stærk = new THREE.Color('#ffd166'), farve = new THREE.Color();
+  const stærk = new THREE.Color('#fff0c2'), farve = new THREE.Color();
   const tilstand = { højde: 0, længde: 0, vist: 0, normal: n, midt };
   return {
     gruppe,
@@ -130,7 +130,7 @@ export function lavLysbundt(R, breddegrad, bredde = 0.3) {
       stykke.position.copy(midt);
       plet.scale.x = tilstand.vist;
       plet.position.y = 0.012;
-      pletMat.color.copy(farve.copy(stærk).multiplyScalar(0.42 + 1.25 * (bredde / tilstand.vist)));
+      pletMat.color.copy(farve.copy(stærk).multiplyScalar(0.5 + 1.1 * (bredde / tilstand.vist)));
       const vis = mindste > 0 && tilstand.vist > mindste * 1.35;
       for (const s of streger) {
         s.visible = vis;
@@ -139,11 +139,12 @@ export function lavLysbundt(R, breddegrad, bredde = 0.3) {
     },
     tænd(styrke, tid) {
       const u = bundt.material.uniforms;
-      u.styrke.value = styrke * 0.5;
+      u.styrke.value = styrke * 0.36;
       u.tid.value = tid;
       jordMat.opacity = pletMat.opacity = stregMat.opacity = styrke;
       gruppe.visible = styrke > 0.01;
     },
+    streger: () => streger[0].visible, // vises plettens størrelse i juni?
   };
 }
 

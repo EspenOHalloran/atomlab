@@ -194,7 +194,8 @@ export default {
     const bundt = lavLysbundt(JORD_R, STEDER[0].bredde, BUNDT);
     const bundtSkilt = lavSkilt();
     const lysSkilt = lavSkilt([{ tekst: 'Lys fra Solen', farve: '#e8bd6c' }]);
-    lys.add(stråler.gruppe, bundt.gruppe, bundtSkilt.sprite, lysSkilt.sprite);
+    const juniSkilt = lavSkilt([{ tekst: 'i juni', farve: '#c8d4f0', stor: 0.85 }], 0.5, 0);
+    lys.add(stråler.gruppe, bundt.gruppe, juniSkilt.sprite, bundtSkilt.sprite, lysSkilt.sprite);
     gruppe.add(lys);
     const pletIJuni = BUNDT / Math.sin(middagshøjde(STEDER[0].bredde, JUNI) * RAD);
 
@@ -333,7 +334,8 @@ export default {
       const str = (dyb) => (bogstaver() * dyb) / pxVed1(); // bogstavernes højde i rummet
       if (tæt) {
         const t = TRIN[trin];
-        const solRet = azAf(jordPlads(dag, hjælp).negate());
+        // (selv: Jorden er på vej, og kameraet drejer videre med Solen i kørKamera)
+        const solRet = azAf((selv ? hjælp.copy(jord.position) : jordPlads(dag, hjælp)).negate());
         let az, el = 17 * RAD;
         if (t.tæt && !selv) {
           az = Math.atan2(t.retning[0], t.retning[2]);
@@ -351,7 +353,7 @@ export default {
           const x0 = solSide * R * 1.12, x1 = x0 + solSide * s * (medBundt() ? 10.6 : 6.8);
           const top = medBundt() ? R * 0.9 : -R * 0.86; // (skiltet ved bundtet eller "Lys fra Solen")
           return [
-            [v(-R * 1.05, 0), v(R * 1.05, 0), v(0, R * 1.05), v(0, -R * 1.05)],
+            [v(-R * 1.05, 0), v(R * 1.05, 0), v(0, R * 1.05), v(0, -R * 1.2)],
             [v(R * 0.55, R * 1.4), v(R * 0.8, R * AKSE_TOP + 0.1)],
             [v(x0, top), v(x1, top - (medBundt() ? R * 0.6 : 0) - s * (medBundt() ? (LILLE() ? 2.8 : 4) : 1.6))],
           ];
@@ -525,6 +527,10 @@ export default {
       bundtSkilt.sprite.position.copy(solRet).multiplyScalar(JORD_R * 1.12).setY(under);
       bundtSkilt.sprite.material.opacity = bundtLys * v;
       bundtSkilt.sprite.visible = bundtLys * v > 0.01;
+      // Stregerne ved pletten: så lille var den i juni
+      juniSkilt.sprite.position.copy(bundt.tilstand.midt).addScaledVector(bundt.tilstand.normal, 0.24);
+      juniSkilt.sprite.material.opacity = bundtLys * v;
+      juniSkilt.sprite.visible = bundtLys * v > 0.01 && bundt.streger();
       lysSkilt.sprite.center.y = 1;
       lysSkilt.sprite.position.copy(solRet).multiplyScalar(JORD_R * 1.12).setY(-JORD_R * 0.86);
       lysSkilt.sprite.material.opacity = v;
@@ -618,7 +624,7 @@ export default {
           navn.visible = styrke > 0.01 && (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
         }
         nord.sprite.visible = nær > 0.5;
-        for (const x of [nord, bundtSkilt, lysSkilt, ...navne.map((n) => n.skilt)]) x.følgPx(bogstaver());
+        for (const x of [nord, bundtSkilt, juniSkilt, lysSkilt, ...navne.map((n) => n.skilt)]) x.følgPx(bogstaver());
       },
     };
   },

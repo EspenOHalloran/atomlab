@@ -1,6 +1,7 @@
-// Årstiderne (Kosmos): formlerne for Solens bane mod kendte værdier, og fænomenet i browseren (trin, skyder, tabel og telefon)
+// Årstiderne (Kosmos): formlerne for Solens bane mod kendte værdier, og fænomenet i browseren (trin, kortet med datoen, lysbundtet,
+// de fire kloder og pladsen på telefon og tablet)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
-import { dagIÅret, dagslængde, middagshøjde, afstand, deklination, timerTekst } from '../js/data/solbane.js';
+import { dagIÅret, dagslængde, middagshøjde, afstand, deklination, timerTekst, MÅNEDER } from '../js/data/solbane.js';
 const UD = billedmappe('aarstider');
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -52,49 +53,68 @@ const side = async (opsætning) => {
 const page = await side({ viewport: { width: 1280, height: 800 } });
 const T = (f, a) => page.evaluate(f, a);
 const kort = () => T(() => document.querySelector('#solsystemToplag .aarstid-kort')?.textContent ?? '');
-const række = (sted) => T((sted) => [...document.querySelectorAll('#solsystemToplag tr')].find((r) => r.textContent.includes(sted))?.textContent ?? '', sted);
+// Danmark og Australien står i kortet i scenen, og alle fire steder i højre panel
+const række = (sted) => T((sted) => document.querySelector(`#solsystemToplag [data-sted="${sted}"], #solsystemForklaring [data-sted="${sted}"]`)?.textContent ?? '', sted);
+const panelet = (sted) => T((sted) => document.querySelector(`#solsystemForklaring [data-sted="${sted}"]`)?.textContent ?? '', sted);
+const dato = () => T(() => document.querySelector('#solsystemToplag .ak-dato')?.textContent ?? '');
+const F = (navn) => T((navn) => atomlabTest.solsystem.fænomen()[navn](), navn);
+const sætDato = (n, sek = 3) => T(([n, sek]) => { const i = document.querySelector('#solsystemToplag input[type=range]'); i.value = n; i.dispatchEvent(new Event('input')); atomlabTest.solsystem.spol(sek); }, [n, sek]);
 const undertekst = () => T(() => document.querySelector('#solsystemVindue .undertekst')?.textContent ?? '');
 const næste = () => T(() => { const k = atomlabTest.solsystem; k.trykPå('Næste'); k.spol(2); });
 const bjælke = () => T(() => atomlabTest.solsystem.bjælke().map((k) => k.tekst));
 
 tjek('Årstiderne står under Jorden i Solsystemet', (await T(() => atomlabTest.solsystem.fænomener)).join(',').includes('aarstider,formoerkelser'));
-tjek('tabellen står i 3D-billedet med fire steder', (await T(() => document.querySelectorAll('#solsystemToplag tr').length)) === 5, await kort());
+tjek('kortet står i 3D-billedet med datoen, Danmark og Australien, og panelet har fire steder', (await T(() => [document.querySelectorAll('#solsystemToplag .ak-sted').length, document.querySelectorAll('#solsystemForklaring .sted-liste li').length].join())) === '2,4', await kort());
+// Overblikket: fire kloder, der svarer på spørgsmålet i trin 1 (afstanden er størst, når det er sommer i Danmark)
+const skilte = (await F('skilte')).map((l) => l.join(' '));
+tjek('overblikket: fire kloder med dato og årstid, og afstandene står ved juni og december', skilte.length === 4 && skilte[1] === '21. juni sommer i Danmark 152 mio. km' && skilte[3] === '21. december vinter i Danmark 147 mio. km' && skilte[0] === '20. marts forår i Danmark', JSON.stringify(skilte));
 // Første trin: Jorden kører rundt om Solen, og datoen på skyderen følger med tabellen
 // Spol og læs tabellen og skyderen i ét skridt: Jorden kører videre i rigtig tid mellem to evaluate, og krydses en uge
 // imellem (tabellen og skyderen skrives om én gang om ugen), viser de to forskellige datoer (fejlede under belastning).
-const datoFør = (await kort()).split(' · ')[0];
+const datoFør = await dato();
 const [datoEfter, skyderDato] = await T(() => {
   atomlabTest.solsystem.spol(3);
-  const k = document.querySelector('#solsystemToplag .aarstid-kort')?.textContent ?? '';
-  return [k.split(' · ')[0], document.querySelector('#solsystemStyr .skyder-boks strong').textContent];
+  return [document.querySelector('#solsystemToplag .ak-dato').textContent, Number(document.querySelector('#solsystemToplag input[type=range]').value)];
 });
-tjek(`første trin: Jorden kører rundt (${datoFør} → ${datoEfter}), og skyderen følger med`, datoFør !== datoEfter && datoEfter.trim() === skyderDato.trim(), skyderDato);
+const dagAf = (t) => { const [d, m] = t.split('. '); return dagIÅret(MÅNEDER.indexOf(m) + 1, Number(d)); };
+tjek(`første trin: Jorden kører rundt (${datoFør} → ${datoEfter}), og skyderen følger med`, datoFør !== datoEfter && Math.abs(dagAf(datoEfter) - skyderDato) <= 7, skyderDato);
 tjek('bjælken: "‹" og "Næste: forår i nord ›"', JSON.stringify(await bjælke()) === JSON.stringify(['‹', 'Næste: forår i nord ›']), JSON.stringify(await bjælke()));
-tjek('Styr-boksen: skyderen "Dato" og kontakten "Tæt på Jorden" ("Jorden drejer" er blevet til tidsknappen)', JSON.stringify(await T(() => atomlabTest.solsystem.styr().map((x) => x.navn))) === JSON.stringify(['Dato', 'Tæt på Jorden']), JSON.stringify(await T(() => atomlabTest.solsystem.styr())));
+tjek('Indstillinger: kun kontakten "Tæt på Jorden" (datoen står i kortet)', JSON.stringify(await T(() => atomlabTest.solsystem.styr().map((x) => x.navn))) === JSON.stringify(['Tæt på Jorden']), JSON.stringify(await T(() => atomlabTest.solsystem.styr())));
 // Tidsknappen: under pause står Jorden stille, men den følger stadig skyderen (altid() kører også under pause)
 await T(() => atomlabTest.solsystem.sætTid('pause'));
 const pauseFør = await T(() => [atomlabTest.solsystem.tid(), atomlabTest.solsystem.fænomen().jordPlads()]);
-await T(() => { const i = document.querySelector('#solsystemStyr input[type=range]'); i.value = 172; i.dispatchEvent(new Event('input')); atomlabTest.solsystem.spol(3); });
+await sætDato(172);
 const pauseEfter = await T(() => [atomlabTest.solsystem.tid(), atomlabTest.solsystem.fænomen().jordPlads()]);
 tjek('under pause: uret står stille, men Jorden glider hen til datoen på skyderen', pauseFør[0] === pauseEfter[0] && Math.hypot(...pauseFør[1].map((v, i) => v - pauseEfter[1][i])) > 1, JSON.stringify([pauseFør, pauseEfter]));
 await T(() => atomlabTest.solsystem.sætTid('spil'));
+const højde = await T(() => { const r = document.querySelector('#solsystemToplag input[type=range]').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return [r.height, e.type]; });
+tjek('skyderen er mindst 44 px høj og kan rammes', højde[0] >= 44 && højde[1] === 'range', JSON.stringify(højde));
 await næste();
 tjek('trin 2: forår i nord', (await undertekst()).includes('Forår i nord'), await undertekst());
-tjek('forår: 20. marts og ca. 12 timer i Danmark', (await kort()).includes('20. marts') && (await række('Danmark')).includes('12 t 11 min'), await række('Danmark'));
+tjek('forår: 20. marts og ca. 12 timer i Danmark', (await dato()) === '20. marts' && (await række('Danmark')).includes('12 t 11 min'), await række('Danmark'));
 tjek('ordet "jævndøgn" kan trykkes på', await T(() => Boolean(document.querySelector('.fagord[data-ord="jaevndoegn"]'))));
 await næste();
 tjek('sommer: Danmark 17 t 32 min', (await række('Danmark')).includes('17 t 32 min'), await række('Danmark'));
-tjek('sommer: midnatssol i Nordgrønland', (await række('Nordgrønland')).includes('midnatssol'), await række('Nordgrønland'));
+// Lysbundtet: Jorden holder middag i Danmark, og strålerne ender på overfladen
+const holdMiddag = async () => { await T(() => { const k = atomlabTest.solsystem; for (let i = 0; i < 300 && !(k.fænomen().bundt().middag === 'står' && k.fænomen().bundt().lys === 1); i++) k.spol(0.1); k.spol(2.2); }); return F('bundt'); };
+const juni = await holdMiddag();
+const danmark = await F('danmark');
+tjek('pausen: Danmark vender mod Solen (Danmarks prik står midt i lysbundtet)', danmark.reduce((x, v, i) => x + v * juni.normal[i], 0) > 0.9999, JSON.stringify([danmark, juni.normal]));
+tjek('bundtet rammer i Solens rigtige højde (som middagshøjde())', Math.abs(juni.højde - hSommer) < 0.1, juni.højde);
+tjek('strålerne ender på Jordens overflade', (await F('stråler')).every((r) => Math.abs(r - 1) < 0.001));
+tjek('sommer: midnatssol i Nordgrønland', /midnatssol/i.test(await række('Nordgrønland')), await række('Nordgrønland'));
 tjek('sommer: kort dag i Australien', (await række('Australien')).includes('9 t 54 min'), await række('Australien'));
-tjek('tabellen viser årstiden: sommer i Danmark, vinter i Australien, varmt hele året ved ækvator',
-  (await række('Danmark')).includes('sommer') && (await række('Australien')).includes('vinter') && (await række('Ækvator')).includes('varmt hele året'), await kort());
+tjek('årstiden: sommer i Danmark, vinter i Australien, ingen sommer og vinter ved ækvator',
+  (await række('Danmark')).includes('sommer') && (await række('Australien')).includes('vinter') && (await række('Ækvator')).includes('ingen sommer og vinter'), await kort());
 tjek('panelet siger vinter i Australien', (await page.textContent('#solsystemForklaring')).includes('Australien (Sydney) · vinter'));
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${UD}/1-sommer.png` });
 await næste();
 await næste();
+const december = await holdMiddag();
+tjek(`vinter: pletten er 4½ gange så lang som i juni (${(december.vist / juni.vist).toFixed(2)})`, december.vist / juni.vist > 4.4 && december.vist / juni.vist < 4.6 && december.vist === december.længde, JSON.stringify(december));
 tjek('vinter: Danmark 7 t 01 min', (await række('Danmark')).includes('7 t 01 min'), await række('Danmark'));
-tjek('vinter: mørketid i Nordgrønland', (await række('Nordgrønland')).includes('mørketid'), await række('Nordgrønland'));
+tjek('vinter: mørketid i Nordgrønland', /mørketid/i.test(await række('Nordgrønland')), await række('Nordgrønland'));
 tjek('vinter: ca. 12 timer ved ækvator', /12 t 0\d min/.test(await række('Ækvator')), await række('Ækvator'));
 await page.screenshot({ path: `${UD}/2-vinter.png` });
 await næste();
@@ -106,14 +126,18 @@ await page.click('#solsystemVindue .ut-trin button:nth-child(3)');
 tjek('et tryk på den tredje prik går til sommer', (await undertekst()).includes('Sommer i nord') && (await række('Danmark')).includes('17 t 32 min'), await undertekst());
 await page.click('#solsystemVindue .ut-trin button:last-child');
 // Skyderen: vælg selv datoen
-await T(() => { const i = document.querySelector('#solsystemStyr input[type=range]'); i.value = 172; i.dispatchEvent(new Event('input')); atomlabTest.solsystem.spol(2); });
-tjek('skyderen: 21. juni giver 17 t 32 min', (await kort()).includes('21. juni') && (await række('Danmark')).includes('17 t 32 min'), await kort());
-tjek('skyderen: underteksten siger, at man selv vælger', (await undertekst()).includes('Du vælger selv'), await undertekst());
+await sætDato(172, 2);
+tjek('skyderen: 21. juni giver 17 t 32 min', (await dato()) === '21. juni' && (await række('Danmark')).includes('17 t 32 min'), await kort());
+tjek('skyderen: underteksten beder om at trække i datoen', (await undertekst()).includes('Træk i datoen'), await undertekst());
 // Til/fra-knapperne og Forfra
 await page.click('#solsystemStyr > summary'); // foldet sammen fra start (22. december 2026)
 await page.click('#solsystemStyr .kontakt:has-text("Tæt på Jorden")');
 tjek('kontakten "Tæt på Jorden" er tændt', (await T(() => atomlabTest.solsystem.styr())).find((x) => x.navn === 'Tæt på Jorden')?.til === true);
-await T(() => atomlabTest.solsystem.spol(1));
+// Trækker man datoen til december tæt på, vokser pletten, og kameraet ser stadig lyset fra siden
+await sætDato(355);
+const trukket = await F('bundt');
+const vinkel = await T(async () => { const { verden } = await import('/js/scene3d.js'); const d = verden.kamera.position.clone().sub(verden.styring.target).setY(0).normalize(); const j = atomlabTest.solsystem.fænomen().jordPlads(); const r = Math.hypot(...j); return Math.abs(d.x * j[0] / r + d.z * j[2] / r); });
+tjek('tæt på: datoen trukket til december giver den lange plet, set fra siden', trukket.længde / juni.længde > 4.4 && trukket.middag === 'står' && vinkel < 0.1, JSON.stringify([trukket, vinkel]));
 await page.click('#solsystemBjælke button:has-text("Forfra")');
 tjek('Forfra går tilbage til første trin', (await undertekst()).includes('Jorden og Solen'), await undertekst());
 await page.screenshot({ path: `${UD}/3-oversigt.png` });
@@ -150,13 +174,40 @@ tjek('dag 5: næsten januar (hen over nytår)', nyår[0] === 'jorden-dag-10-2k.j
 tjek('Månen bruger LRO-kortet med forsiden mod Jorden og bjerge', kloder.måne[0] === 'maanen-2k.jpg' && kloder.måne[1] === 0.25 && kloder.måne[2] === 1, JSON.stringify(kloder.måne));
 // Skift fænomen: tabellen forsvinder
 await T(() => atomlabTest.solsystem.vælg('solstorm'));
-tjek('tabellen forsvinder, når man skifter fænomen', !(await T(() => document.querySelector('#solsystemToplag').children.length)));
+tjek('kortet forsvinder, når man skifter fænomen', !(await T(() => document.querySelector('#solsystemToplag').children.length)));
 
-// Telefon: tabellen i 3D-billedet er skjult, panelet viser de fire steder
-const tlf = await side({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-tjek('telefon: tabellen i 3D-billedet er skjult', !(await tlf.isVisible('#solsystemToplag .aarstid-kort')));
-tjek('telefon: panelet viser de fire steder', (await tlf.$$('#solsystemForklaring .sted-liste li')).length === 4);
-await tlf.screenshot({ path: `${UD}/4-telefon.png`, fullPage: true });
+// Kortet og scenen på alle størrelser: Kortet ses, skyderen er høj nok, og hverken kortet, linjen eller Indstillinger
+// dækker hinanden eller kloderne
+for (const [navn, w, h, touch] of [['telefon-højkant', 412, 800, true], ['telefon-langs', 892, 412, true], ['tablet-højkant', 800, 1160, true], ['tablet-langs', 1280, 700, false]]) {
+  const s = await side({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+  const mål = () => s.evaluate(async () => {
+    const k = atomlabTest.solsystem;
+    k.spol(4);
+    for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); // (kameraet vendes mod målet, når billedet tegnes)
+    const r = (v) => { const e = document.querySelector(v)?.getBoundingClientRect(); return e?.height ? [e.left, e.top, e.right, e.bottom] : null; };
+    const kort = r('#solsystemToplag .aarstid-kort'), linje = r('#solsystemVindue .undertekst'), styr = r('#solsystemStyr'), v = r('#solsystemVindue');
+    const over = (a, b) => a && b && a[0] < b[2] - 1 && a[2] > b[0] + 1 && a[1] < b[3] - 1 && a[3] > b[1] + 1;
+    const kloder = k.fænomen().påSkærmen().map((p) => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]);
+    return {
+      kort, skyder: document.querySelector('#solsystemToplag input[type=range]').offsetHeight, fri: Boolean(kort && linje) && !over(kort, linje) && !over(kort, styr),
+      kloder: kloder.every((q) => !over(q, kort) && !over(q, linje) && q[0] > v[0] && q[2] < v[2] && q[1] > v[1]), px: kloder,
+      synlige: [...document.querySelectorAll('#solsystemToplag .ak-sted')].filter((e) => e.offsetHeight).length, plads: k.fænomen().plads(),
+    };
+  });
+  const et = await mål();
+  tjek(`${navn}: kortet ses fri af linjen og Indstillinger, og skyderen er 44 px høj`, et.fri && et.skyder >= 44 && et.synlige === (navn.startsWith('telefon') ? 1 : 2), JSON.stringify(et));
+  tjek(`${navn}: de fire kloder er i billedet og fri af kortet og linjen`, et.kloder && et.px.length === 4, JSON.stringify(et));
+  for (const nr of [3, 5]) {
+    await s.evaluate((nr) => document.querySelector(`#solsystemVindue .ut-trin button:nth-child(${nr})`).click(), nr); // (uden at rulle siden)
+    const m = await mål();
+    tjek(`${navn}, trin ${nr}: Jorden er i billedet og fri af kortet og linjen`, m.kloder && m.fri, JSON.stringify(m));
+  }
+  if (navn === 'telefon-højkant') {
+    tjek('telefon: panelet viser de fire steder', (await s.$$('#solsystemForklaring .sted-liste li')).length === 4);
+    await s.screenshot({ path: `${UD}/4-telefon.png`, fullPage: true });
+  }
+  await s.context().close();
+}
 
 await b.close();
 console.log('\nKonsol:', fejl.length ? fejl.join('\n') : 'ingen fejl');

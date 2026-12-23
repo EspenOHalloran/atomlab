@@ -2,6 +2,8 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Årstiderne).*
 
+**I gang (23. december 2026): Årstiderne, løftet del A**, gren `claude/aarstider-loeft` (pushet, ikke merget). Punkt 1-9 er bygget, og testen `aarstider` består (68 tjek). Mangler: `--ændret`, `/faktatjek`, `/faerdig`, dokumenterne og PR'en. Fortsæt med [prompt-aarstider-2-slut.md](../prompt-aarstider-2-slut.md).
+
 **Senest lavet (23. december 2026): Review af Årstiderne** ([review-aarstider.md](../review-aarstider.md), kun dokumenter og skitser). Dommen: Fysikken er i orden, men det vigtigste bliver sagt og ikke vist, og datoen er gemt. **Næste: A, det sikre løft** ([prompt-aarstider-2.md](../prompt-aarstider-2.md), Opus, high, kræver ikke et nyt go). **Spørgsmål til jer (B):** "Stå i Danmark" (B1), en rigtig tur (B2) eller juni og december ved siden af hinanden (B3)? Anbefalingen er B2 efter A og så B1.
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
