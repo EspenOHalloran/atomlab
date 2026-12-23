@@ -27,7 +27,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 - [Rodårsager: 3D, grafik, skygger og ydelse](erfaringer/rodaarsager-grafik.md): rækkerne fra december om kameraet, målingerne, værnene og skyggerne (delt ud 14. december 2026).
 - [Kendte fælder i fakta](erfaringer/fakta-faelder.md): populære påstande, der er forkerte eller for skarpe. Læses ved alle tekster med fakta.
 - [Kendte fælder i fakta: Liv](erfaringer/fakta-faelder-liv.md): DNA, livets begyndelse og månerne med mulige betingelser for liv. Læses sammen med den forrige.
-- [Kendte fælder i fakta: Videnskabsfolkene](erfaringer/fakta-faelder-videnskabsfolk.md): videnskabsfolk, bogsider og rettigheder. Læses sammen med den forrige.
+- [Kendte fælder i fakta: Videnskabsfolkene](erfaringer/fakta-faelder-videnskabsfolk.md): videnskabsfolk, bogsider og rettigheder. Læses sammen med den forrige. Einstein, Rømer, Newton, Ørsted og Bohr står i [del 2](erfaringer/fakta-faelder-videnskabsfolk-2.md).
 
 ## 3. Konkrete erfaringer ([docs/erfaringer/](erfaringer/))
 | Emne | Indhold |

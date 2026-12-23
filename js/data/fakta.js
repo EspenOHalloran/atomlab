@@ -18,7 +18,7 @@ export const FAKTA = {
   Ne: { findes: 'Luften, men kun en lille smule.', bruges: 'Neonskilte og lasere.', opdaget: 1898, af: 'William Ramsay og Morris Travers', navn: 'Græsk neos = ny.' },
   Na: { findes: 'Havvand (som salt) og mange mineraler.', bruges: 'Køkkensalt, sæbe og gule gadelamper.', opdaget: 1807, af: 'Humphry Davy', navn: 'Symbolet Na kommer af natron.' },
   Mg: { findes: 'Havvand og mineraler som dolomit.', bruges: 'Lette legeringer i fly og cykler, og fyrværkeri.', opdaget: 1808, af: 'Humphry Davy', navn: 'Efter Magnesia, et område i Grækenland.' },
-  Al: { findes: 'Jordskorpen, især i bauxit.', bruges: 'Dåser, fly, køkkenfolie og vinduesrammer.', opdaget: 1825, af: 'danskeren H.C. Ørsted', navn: 'Efter alun, et salt der indeholder aluminium.' },
+  Al: { findes: 'Jordskorpen, især i bauxit.', bruges: 'Dåser, fly, køkkenfolie og vinduesrammer.', opdaget: 1825, af: 'danskeren H.C. Ørsted <button class="side-knap" data-gaa="opdagelser:oersted">Læs Ørsteds bog ›</button>', navn: 'Efter alun, et salt der indeholder aluminium.' },
   Si: { findes: 'Sand, sten og ler. Næstmest almindelige grundstof i jordskorpen.', bruges: 'Computerchips, solceller og glas.', opdaget: 1824, af: 'Jöns Jacob Berzelius', navn: 'Latin silex = flint.' },
   P: { findes: 'Mineralet apatit, dine knogler og DNA.', bruges: 'Gødning og tændstikæsker.', opdaget: 1669, af: 'Hennig Brand', navn: 'Græsk for "lysbærer", fordi det lyser i mørke.' },
   S: { findes: 'Ved vulkaner, i undergrunden og i proteiner.', bruges: 'Svovlsyre, gummi og krudt.', opdaget: 'oldtiden', navn: 'Latin sulfur.' },
