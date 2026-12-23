@@ -28,6 +28,7 @@
 | 13 | Dark Energy Survey, alle seks år sammen med de andre: w = −0,981 ± 0,022, altså som en mørk energi, der altid er lige stærk (her er w ens hele tiden, så målingen spørger om noget lidt andet) | Sikker | arXiv:2601.14559 (januar 2026) |
 | 14 | Kritikken: Små fejl i supernovaerne tæt på og i baggrundsstrålingen kan ligne mørk energi, der ændrer sig. "there is no compelling case at this time either to reject LCDM or to conclude that dark energy evolves" | Sikker, at de mener det | Efstathiou, arXiv:2611.37391 (november 2026) |
 | 15 | Et mindretal mener, at supernovaerne skal rettes for stjernernes alder, og at farten så måske ikke stiger lige nu | Omstridt | Son m.fl. arXiv:2510.13121 (2025), Sah m.fl. arXiv:2606.09650 (2026) |
+| 15b | Et andet hold har undersøgt nr. 15: Rettelsen for alder ændrer w med under 0,01, og forskellen i alder er overvurderet 3-5 gange. "type Ia supernova cosmology remains robust" | Sikker, at de fandt det | arXiv:2601.13785 (januar 2026) |
 
 **Grænsen for "opdaget" er 5 sigma** (kortet `opdaget` i `js/data/hvorfor.js`).
 
@@ -67,6 +68,10 @@ Tid T i milliarder år efter Big Bang, a = afstanden i forhold til i dag, tH = 1
 | Lige stærk | 0,150 | 0,447 | 0,753 | 1,00 | 1,49 | 2,68 | 4,76 | 8,43 |
 | Kun tyngdekraft | 0,150 | 0,438 | 0,696 | 0,862 | 1,10 | 1,45 | 1,75 | 2,03 |
 | Svagere | | | | 1,00 | 1,46 | 2,26 | 2,98 | 3,57 |
+
+## Slået op i /faktatjek 23. december 2026
+- **1917:** "Einstein introduced the constant in 1917 to counterbalance the effect of gravity and achieve a static universe" (Wikipedia "Cosmological constant").
+- **150 milliarder år:** "in about 150 billion years all galaxies outside the Local Supercluster will pass behind the cosmological horizon" (Wikipedia "Future of an expanding universe"). Står ikke i spillet.
 
 ## Tjek igen
 - DESI's svar fra alle fem år (2027), Euclids fulde DR1 (juni 2027) og de første supernovaer fra Roman. Kommer et af dem over 5 sigma, skal trin 2 skrives om.

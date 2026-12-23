@@ -1,9 +1,15 @@
 # Drejebog: Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (mørk energi)
 
-*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Valgt af sessionen, kan ændres af jer. Tallene i parentes er rækkerne i [fakta-gaader-moerk-energi.md](fakta-gaader-moerk-energi.md).*
+*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Valgt af orkestratoren 2026-12-23, kan ændres af jer. Tallene i parentes er rækkerne i [fakta-gaader-moerk-energi.md](fakta-gaader-moerk-energi.md).*
 
 **Kernesætning:** "Efter fem minutter kan brugeren sige: Universet udvider sig hurtigere og hurtigere. Det er målt, men ingen ved, hvad der skubber."
 **Det første wow:** De hvide prikker (det, alle ventede) bremser. De rigtige galakser suser forbi dem og forbi kameraet, og til sidst er der tomt omkring os.
+
+## Bygget 23. december 2026, med disse ændringer
+- `hvorfor: 'moerktAnti'` på trin 1 er udeladt: Kortet findes kun i [plan-moerkt-stof.md](plan-moerkt-stof.md) og er ikke bygget. I stedet står "Er det det samme som mørkt stof?" i nørd.
+- Teksterne i Så er samlet til to sætninger (reglen for alle kort). Indholdet er det samme.
+- "Er alle enige?": "De fleste er ikke overbevist" havde ingen kilde. Nu står der, at et andet hold regnede efter og fandt, at alderen næsten ikke ændrer noget (arXiv:2601.13785).
+- Uret er en tidslinje, hvor kun mærket flytter sig (stilguiden A10). De stiplede ringe har to milliarder år imellem sig.
 
 ## Kortet (til `js/data/gaader.js`)
 `id: 'moerkenergi'`, `navn: 'Mørk energi'`, `størrelse: 25` ("hele universet", sidst på skinnen efter Mørkt stof), `ord: ['moerkenergi']`, `dato: 'Sådan stod det i december 2026'`, `seDet: ['kosmos:hviddvaerg', 'Se det selv: Kosmos, Hvid dværg']`, `nyt` og `løst` er `null`.
