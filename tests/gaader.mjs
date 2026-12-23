@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { PLANETER_PR_ÅR, EXOPLANETER_I_ALT, EXOPLANETER_DATO, afstandeFor, planeterFor } from '../js/data/exoplaneter.js';
 import { SMÅKLODER, periheliumRetning } from '../js/data/planet9.js';
 import { STOP, VÆG, SEKUNDET, KANT, tidVed, afstand, temperatur } from '../js/data/foerbigbang.js';
+import { BORD, TRÆKKER, faldSammen, magnetTræk } from '../js/data/tyngdekraft.js';
 import { I_DAG, målt, kunTyngde, svagere, fartAf } from '../js/data/moerkenergi.js';
 import { SIDE as OVERBLIK } from '../js/data/sider/overblik.js';
 let ok = 0, dårlig = 0;
@@ -23,8 +24,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 
 // ---------- Uden browser: teksterne ----------
 const kort = GÅDER.filter(bygget);
-tjek(`ni gåder i oversigten, de to om liv skilt ad, og alle ni er bygget (${kort.map((g) => g.id).join()})`,
-  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119,moerkenergi,foerbigbang' && kort.length === 10);
+tjek(`elleve gåder i oversigten, de to om liv skilt ad, og alle er bygget (${kort.map((g) => g.id).join()})`,
+  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119,moerkenergi,foerbigbang,tyngdekraft' && kort.length === 11);
 const ord = (t) => t.split(/\s+/).filter(Boolean).length;
 // "ca." og datoer som "12. november" slutter ikke en sætning
 const sætninger = (t) => t.replace(/\bca\./gi, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
@@ -196,7 +197,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
     /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:overblik');
 }
 tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver med et kort navn',
-  påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,liv,planet9,sorthul,moerktstof,moerkenergi,foerbigbang' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
+  påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,tyngdekraft,liv,planet9,sorthul,moerktstof,moerkenergi,foerbigbang' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
 
 // Gåde 6 (22. december 2026): grundstof 119. Tallene, forbeholdene og stregerne (docs/fakta-gaader-grundstof119.md)
 {
@@ -260,13 +261,39 @@ tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver 
     kilde('bigbang').includes('gaader:foerbigbang') && !kilde('bigbang').includes('Så begyndte rummet') && GÅDER.find((x) => x.id === 'sorthul').nørd.includes('gaader:foerbigbang'));
 }
 
+// Tyngdekraften i det allermindste (23. december 2026): tallene, faldet og forbeholdene (docs/fakta-gaader-tyngdekraft.md)
+{
+  const g = GÅDER.find((x) => x.id === 'tyngdekraft');
+  const sc = g.scene;
+  const fald = faldSammen();
+  const letteste = Math.min(...TRÆKKER.filter((x) => x.målt).map((x) => x.mg));
+  tjek('Tyngdekraften: tingene på bordet er én klump efter 6-7 timer (som linjen siger), intet mødes før 4 timer, og alle er tungere end det letteste, nogen har målt på',
+    fald.færdig > 6 && fald.færdig < 7 && fald.møder.length === BORD.length - 1 && fald.møder[0].time > 4 && BORD.every((x) => x.gram * 1000 > letteste) && /seks-syv timer/.test(sc.klump),
+    JSON.stringify([fald.færdig, fald.møder[0].time]));
+  // Tyngdepunktet står stille: Ingen skubber udefra
+  const midt = (n) => [0, 1, 2].map((c) => BORD.reduce((s, x, i) => s + x.gram * fald.plads[n][i * 3 + c], 0) / BORD.reduce((s, x) => s + x.gram, 0));
+  tjek('Tyngdekraften: tyngdepunktet flytter sig ikke, mens tingene falder sammen',
+    midt(0).every((x, c) => Math.abs(x - midt(fald.minutter)[c]) < 0.02), JSON.stringify([midt(0), midt(fald.minutter)]));
+  const sand = TRÆKKER.find((x) => x.id === 'sand');
+  tjek('Tyngdekraften: et fint sandkorn er 50-200 gange lettere end rekorden på 7,6 mg, og kun det målte har et årstal',
+    letteste === 7.6 && letteste / sand.mg > 50 && letteste / sand.mg < 200 && !sand.målt && TRÆKKER.every((x) => x.målt === Number.isInteger(x.år)));
+  tjek('Tyngdekraften: magneten vinder kun tæt på (over 1 cm trækker Jorden hårdest)', magnetTræk(0.8) > 1 && magnetTræk(1.2) < 1 && magnetTræk(4) < 0.05);
+  const linjer = Object.values(sc).filter((x) => typeof x === 'string' && x !== sc.ærligt);
+  const alt = JSON.stringify(g);
+  tjek('Tyngdekraften: korte linjer, og ingen tekst kalder 2 mm det mindste, siger "to steder på én gang" eller "bevist", eller giver diamanterne et årstal',
+    linjer.every((l) => ord(l) <= 28) && g.om.length <= 240 && sætninger(g.ven) === 1 && !/mindre end en guldkugle|to steder på én gang|bevist/i.test(alt)
+    && !/20\d\d/.test(g.trin[2].måder[1].efter) && /ikke bygget/.test(g.trin[2].måder[1].efter) && /7,6 milligram/.test(g.trin[1].så) && sc.ærligt.includes(STREG_FORKLARING) && /kredse om hinanden/.test(sc.ærligt));
+  tjek('Tyngdekraften: Rumtid, Kvanteverdenen og Sort hul peger på gåden',
+    kilde('rumtid').includes('gaader:tyngdekraft') && ['kvante', 'sorthul'].every((id) => GÅDER.find((x) => x.id === id).nørd.includes('gaader:tyngdekraft')));
+}
+
 // E20: ord for skalaen, linjen første gang og den første gåde
 {
   const ordene = påSkinnen().map((g) => skalaOrd(g.størrelse));
   tjek('E20: hver gåde på skinnen har et ord for skalaen (Antistof "mindre end et atom", Mørkt stof "galakser")',
     ordene.every(Boolean) && ordene[0] === 'mindre end et atom' && ordene[påSkinnen().findIndex((g) => g.id === 'moerktstof')] === 'galakser' && ordene.at(-1) === 'hele universet' && skalaOrd(-8) === 'molekyler' && skalaOrd(7) === 'planeter', JSON.stringify(ordene));
-  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af ti gåder"), og man starter ved Antistof',
-    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af ti gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
+  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af elleve gåder"), og man starter ved Antistof',
+    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af elleve gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
 }
 
 // ---------- I browseren ----------
@@ -298,7 +325,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   });
   const først = await K();
   tjek('G4b første gang: kun Antistof er tændt, tæt foran, med linjen "Videnskaben er ikke færdig" og uden pilene',
-    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af ti gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
+    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af elleve gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
   tjek('E20: pilene er rene pile med et navn til skærmlæseren, og knappen viser skalaen ("mindre end et atom")',
     først.pileTekst === '‹|Mindre gåde,›|Større gåde' && først.skala === 'mindre end et atom', JSON.stringify(først));
   await page.click('#gaaderInd');
@@ -314,7 +341,8 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.keyboard.press('ArrowRight');
   await page.click('[data-skinne="1"]');
   await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('ArrowRight'); // fire skridt: Grundstof 119, Kvanteverdenen og Livets begyndelse står før Liv andre steder
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight'); // fem skridt: Grundstof 119, Kvanteverdenen, Livets begyndelse og Tyngdekraften står før Liv andre steder
   const flyttet = await K();
   tjek('G4b: piletasten og "større ›" flytter til den næste større gåde, og linjen "Der er flere." går væk', flyttet.fokus === 'liv' && flyttet.spm === 'Er der liv andre steder?' && flyttet.linje === '', JSON.stringify(flyttet));
   // Et tryk på lyset ved siden af glider derhen, og et træk mod venstre går mod de større
@@ -936,6 +964,63 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('Før Big Bang trin 3: "Fjern støvet" tager støvet væk, der er intet snoet mønster endnu, og til sidst står "Sig det til en ven"',
     støv.teleskop.støv === 1 && uden.teleskop.støv === 0 && /intet snoet mønster/.test(uden.linje) && /^Sig det til en ven: Man kan se næsten 13,8/.test(ven.linje) && ven.teleskop.støv === 0, JSON.stringify([støv.teleskop, uden.teleskop, ven.linje]));
   await ctx.close();
+}
+
+// Tyngdekraften i 3D (23. december 2026): clipsen, flyvningen, magneten med musen, kæden af clips og "Tag Jorden væk"
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
+  const T = (f, a) => page.evaluate(f, a);
+  await vent(page, påSkinne, null, 15000);
+  await T(() => atomlabTest.gaader.visGåde('tyngdekraft'));
+  await vent(page, () => atomlabTest.gaader.scene()?.klar(), null, 15000);
+  const S = (sek = 0) => T((s) => { const sc = atomlabTest.gaader.scene(); if (s) sc.spol(s); return { ...sc.scene(), linje: document.getElementById('gaadeLinje').textContent }; }, sek);
+  const tilFase = (navn) => T((f) => { const sc = atomlabTest.gaader.scene(); for (let i = 0; i < 900 && sc.scene().fase !== f; i++) sc.spol(1 / 30); return sc.scene(); }, navn);
+  const sc = GÅDER.find((x) => x.id === 'tyngdekraft').scene;
+  const jorden = await tilFase('hold');
+  const linjeJ = (await S()).linje;
+  const ved = await tilFase('bord');
+  const ro = await S(1);
+  tjek('Tyngdekraften: kameraet flyver ud til hele Jorden og ned igen, og clipsen ligger stille, når magneten er langt væk (Jordens pil er længst)',
+    jorden.z > 0.99 && linjeJ === sc.jorden && ved.z === 0 && ro.hænger === 0 && ro.træk < 0.1 && ro.clips[1] < 0.1 && ro.pile.jorden > ro.pile.magnet && ro.linje === sc.pile, JSON.stringify(ro));
+  // Med musen: tag fat i billedet, og før magneten ned mod clipsen i små skridt, til den springer op
+  const r = await page.locator('#gaaderVindue').boundingBox();
+  let x = r.x + r.width * 0.6, y = r.y + r.height * 0.3;
+  await page.mouse.move(x, y); await page.mouse.down();
+  let nu = ro, næsten = 0;
+  for (let i = 0; i < 60 && !nu.hænger; i++) { y += 7; x -= i < 12 ? 6 : 0; await page.mouse.move(x, y); næsten = nu.træk; nu = await S(0.15); }
+  tjek('Tyngdekraften: magneten følger musen, dens pil vokser, og tæt på springer clipsen op', nu.hænger === 1 && næsten > 0.15 && nu.linje === sc.klik, JSON.stringify([næsten, nu]));
+  for (let i = 0; i < 10; i++) { y -= 14; await page.mouse.move(x, y); await S(0.1); }
+  await page.mouse.up();
+  const løftet = await S(1);
+  tjek('Tyngdekraften: clipsen sidder fast og hænger under magneten, når man løfter den', løftet.hænger === 1 && løftet.clips[1] > 0.5 && løftet.magnet[1] - løftet.clips[1] > 1 && løftet.træk > 1, JSON.stringify(løftet));
+  // Noget, man selv finder: clipsen kan løfte den næste clips, og den kan løfte den tredje
+  const kæde = await T(() => { const g = atomlabTest.gaader.scene(); const til = (x, y) => { g.greb(x, y); g.spol(1.6); }; til(-4.6, 5); til(-4.6, 3.4); til(-4.6, 3.1); til(0, 6.4); til(4.8, 6.4); til(4.8, 6); return g.scene().hænger; });
+  tjek('Tyngdekraften: clipsen kan løfte de to andre clips', kæde === 3, String(kæde));
+  // Tag Jorden væk: magneten og bordet er væk, tingene hænger stille, falder sammen, og Jorden kan sættes tilbage
+  await page.click('#gaadeTrin .fl-næste');
+  await S(1);
+  await page.click('#gaadeSceneKnapper [data-id="vaek"]');
+  const tom = await tilFase('tomt');
+  const urStart = await S(0.1);
+  const klump = await tilFase('klump');
+  const efter = await S(0.5);
+  tjek('Tyngdekraften: "Tag Jorden væk" toner bordet ud, slipper clipsene, og efter ca. 6,4 timer på uret er alt én klump',
+    tom.hænger === 0 && tom.timer < 0.2 && tom.alfa < 0.05 && /^0,\d timer$/.test(urStart.ur) && klump.mødt === BORD.length - 1 && /^6,\d timer$/.test(efter.ur) && efter.linje === sc.klump, JSON.stringify([tom, urStart.ur, efter]));
+  await page.click('#gaadeSceneKnapper [data-id="tilbage"]');
+  const igen = await tilFase('bord');
+  const ligger = await S(0.2);
+  tjek('Tyngdekraften: "Sæt Jorden tilbage" lægger alt på bordet igen, og uret er væk', igen.fase === 'bord' && ligger.alfa === 1 && ligger.clips[1] < 0.1 && ligger.ur === null && (await page.locator('#gaadeSceneKnapper [data-id="vaek"]').count()) === 1, JSON.stringify(ligger));
+  await ctx.close();
+  // "Næste ›" under flyvningen: magneten gør det selv. Og "Reducer bevægelse" flyver ikke
+  const { page: p2, ctx: c2 } = await nySide({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' }, '#gaader');
+  await vent(p2, påSkinne, null, 15000);
+  await p2.evaluate(() => atomlabTest.gaader.visGåde('tyngdekraft'));
+  await vent(p2, () => atomlabTest.gaader.scene()?.klar(), null, 15000);
+  const rolig = await p2.evaluate(() => { const g = atomlabTest.gaader.scene(); const z = new Set(); for (let i = 0; i < 120; i++) { g.spol(1 / 30); z.add(g.scene().z); } atomlabTest.gaader.næste(); g.spol(4); return { z: [...z], hænger: g.scene().hænger }; });
+  tjek('Tyngdekraften: med "Reducer bevægelse" er der ingen flyvning (kun bordet og hele Jorden), og "Næste ›" får magneten til at gøre det selv',
+    rolig.z.every((v) => v === 0 || v === 1) && rolig.z.length === 2 && rolig.hænger === 1, JSON.stringify(rolig));
+  tjek('Tyngdekraften: ingen vandret rullebjælke på telefonen', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await c2.close();
 }
 
 // Sort hul i 3D (G4c): linsen fra Kosmos, tonen og kurven efter gættet, flyvningen hen til horisonten, de to kanter og LISA

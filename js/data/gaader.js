@@ -958,13 +958,13 @@ export const GÅDER = [
     størrelse: -3, // målingerne stopper ved ting på et par millimeter (nr. 4), så gåden står "på vores størrelse"
     spørgsmål: 'Hvordan virker tyngdekraften i det allermindste?',
     linje: 'Hele Jorden trækker i en clips. Kan en magnet vinde?',
-    om: 'Tyngdekraften holder dig på Jorden og Månen i dens bane. Newton fandt ud af, hvor hårdt den trækker, og Einstein, at tunge ting krummer rummet og tiden. Men hvad med de allermindste ting?',
+    om: 'Tyngdekraften holder dig på Jorden, og Newton og Einstein fandt dens regler. Men gælder de også for de allermindste ting?',
     dato: 'Sådan stod det i december 2026',
     ord: ['tyngdekraft', 'kvantefysik'],
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        fortæl: 'En clips ligger på et bord, og hele Jorden trækker i den: bjergene, havene og alt indeni.',
+        fortæl: 'Hele Jorden trækker i clipsen på bordet: bjergene, havene og alt indeni.',
         gør: 'Træk magneten ved den gule ring ned til clipsen.',
         svar: 'Den lille magnet vinder over hele Jorden.',
         så: 'Tyngdekraften er den svageste af naturens kræfter: Tingene på dit bord trækker også i hinanden, men så svagt, at du aldrig mærker det. Jorden mærker du, fordi den er så ufatteligt tung.', // nr. 1, 2 og 12

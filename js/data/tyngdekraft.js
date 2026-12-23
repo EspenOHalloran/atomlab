@@ -12,8 +12,8 @@ export const BORD = [
   { id: 'terning', gram: 4, r: 0.9, x: 3, y: -8 },
   { id: 'mønt', gram: 3.6, r: 0.47, x: -5, y: -6 },
   { id: 'clips', gram: 1, r: 0.32, x: 5, y: 8 },
-  { id: 'clips2', gram: 1, r: 0.32, x: 1.2, y: 7.6 },
-  { id: 'clips3', gram: 1, r: 0.32, x: 8.9, y: 7.5 },
+  { id: 'clips2', gram: 1, r: 0.32, x: 1.2, y: 6.9 },
+  { id: 'clips3', gram: 1, r: 0.32, x: 8.9, y: 6.8 },
   { id: 'guldkugle', gram: 0.09, r: 0.1, x: -2, y: 10 },
 ];
 

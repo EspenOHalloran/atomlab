@@ -28,7 +28,7 @@
 |---|---|---|---|
 | 12 | Mellem to protoner er den elektriske kraft 1,24 · 10³⁶ gange stærkere end tyngdekraften (et 1-tal med 36 nuller), uanset afstanden | Sikker | Regnet af CODATA |
 | 13 | Et sandkorn på 0,3-0,5 mm vejer 0,04-0,17 mg, altså 40-200 gange mindre end skiven i nr. 4. To sandkorn, der rører hinanden, trækker med ca. 10⁻¹⁸-10⁻¹⁷ N. **Ingen har målt det.** Selv et groft korn på 1 mm (1,4 mg) er under rekorden | Sikker, så længe nr. 4 er rekorden | Regnet (kvarts, 2.650 kg/m³) |
-| 14 | Uden Jorden, luft og statisk elektricitet ville tingene på et skrivebord falde sammen til én klump på ca. 5-7 timer | Regnet med Newtons lov. **Ikke målt**, men alle tingene er tungere end skiven i nr. 4, så loven er prøvet for ting så lette | Se "Tal til scenen" |
+| 14 | Uden Jorden, luft og statisk elektricitet ville tingene på et skrivebord falde sammen til én klump på ca. 5-7 timer, **hvis de starter helt i ro** (se "Jordens drejning" nedenfor) | Regnet med Newtons lov. **Ikke målt**, men alle tingene er tungere end skiven i nr. 4, så loven er prøvet for ting så lette | Se "Tal til scenen" |
 | 15 | To guldkugler som i nr. 2, der slippes frit 0,4 mm fra hinanden, rører hinanden efter ca. 10 minutter | Regnet | Samme |
 | 16 | Planck-længden er 1,6 · 10⁻³⁵ m. En proton er 10²⁰ gange større. Var et atom så stort som hele det synlige univers, ville Planck-længden være ca. 140 m | Sikker (regnet). At der sker noget særligt dér, er et bud | Regnet |
 | 17 | En accelerator, der kunne kigge så langt ned, skulle være ca. 10¹⁵ gange stærkere end LHC. Med LHC's magneter: en ring på ca. 2.500 lysår | Regnet, størrelsesorden | 1,22 · 10²⁸ eV mod 13,6 · 10¹² eV, og 26,7 km |
@@ -82,7 +82,12 @@ G = 6,6743 · 10⁻¹¹. Et lille program flyttede tingene 5 sekunder ad gangen 
 - Clipsen (1 g) vejer ca. 10¹¹ gange mere, end de to guldkugler trækker med. Jorden vejer 10²⁷ gange mere end en magnet på 5 g.
 - Guldkuglernes kraft er ca. 190 gange større end siliciumskivernes (nr. 2 og 4).
 
+**Som det er bygget (23. december 2026, `js/data/tyngdekraft.js`):** Der er tre clips på 1 g ved (5, 8), (1,2, 6,9) og (8,9, 6,8), og z er tingens radius (den ligger på bordet). De mødes efter **4,6, 4,6, 4,9, 5,4, 5,4, 5,7, 6,1 og 6,3 timer**, så teksten siger "seks-syv timer".
+
+**Jordens drejning (regnet 23. december 2026, manglede i det første udkast):** Regnestykket lader tingene starte helt i ro. Jorden drejer en omgang i døgnet, og får tingene den fart med (6 · 10⁻⁵ rad/s på 56° nord), samler de sig **ikke**: Efter 40 timer er der stadig 7 klumper, for de kredser om hinanden. Det står i "Ærligt talt". Af samme grund drejer den færdige klump ikke rundt af sig selv (den samlede drejning er nul). I scenen går kameraet rundt om den.
+
 ## Tjek igen
+- **23. december 2026 (byggesessionen):** nature.com sender stadig videre til `idp.nature.com`, som er lukket, så **nr. 4 er stadig ikke læst i selve artiklen**. To søgninger gav de samme tal (7,6 mg, 0,65-1,55 mm, 471 aN, et hjul med 16 skiver) og ingen lettere rekord.
 - **Før kortet bygges:** Læs nr. 4 i selve artiklen (nature.com skal åbnes i miljøet): om det er én skive på 7,6 mg, der trækker ad gangen, skivernes mål, og om forfatterne selv kalder den den mindste.
 - **Før kortet bygges og hvert halve år** (første gang juni 2027): Er der målt tyngdekraft fra noget under 7,6 mg? Kommer rekorden under ca. 1 mg, skal gættet om sandkornet skrives om. Feltet flytter sig hurtigt: to nye forsøg i oktober og november 2026.
 - **Hvert år:** Er diamant-forsøget bygget? Er en graviton fanget? Så får kortet `nyt`.

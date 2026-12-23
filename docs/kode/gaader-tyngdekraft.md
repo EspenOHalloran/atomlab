@@ -1,0 +1,17 @@
+# Koden: Gåden om tyngdekraften i det allermindste
+
+*Oversigten er [kode.md](../kode.md). Scenen bag kortet `tyngdekraft` (fra 23. december 2026). Drejebogen: [drejebog-gaade-tyngdekraft.md](../drejebog-gaade-tyngdekraft.md), tallene: [fakta-gaader-tyngdekraft.md](../fakta-gaader-tyngdekraft.md). Det fælles for scenerne står i [gaader.md](gaader.md).*
+
+- `js/data/tyngdekraft.js` (uden Three.js): `BORD` (de ni ting, vægt i gram, radius og plads i cm), `faldSammen(BORD)` (Newtons lov i skridt på 5 s, tingene klistrer sammen, når de rører: `plads` pr. minut, `møder`, `færdig` i timer, `midt`), `pladsVed(fald, timer, ud)`, `magnetTræk(d)` (magnetens træk målt i Jordens, `VINDER` = 1 cm) og `TRÆKKER` (det, nogen har målt tyngdekraften fra, og sandkornet; kun `målt: true` har et årstal). **Flyttes en ting på bordet, så kør testen:** Linjen siger "seks-syv timer", og intet må mødes før 4 timer.
+- `js/gaader/bord.js`: tingene, tegnet i kode, i cm. (0, 0, 0) er stedet, hvor den midterste clips ligger (`NUL`). `lavBord()` giver `{ g, ting: [{ id, mesh, hvile, drejet, skygge }], tegn(alfa) }` i samme rækkefølge som `BORD`, og `lavMagnet()` har undersiden i (0, 0, 0). Træet og lampens lys er ét lærred på 512 × 512.
+- `js/gaader/tyngdekraft.js`: scenen. Kameraet står stille og ser lige ind på z = 0; i stedet flyttes bordet (`udsnit`: skala, vip og hvilket punkt der står hvor; `TÆT`, `VED` og `udsnitRum`).
+  - **Faserne:** `start` (kun clipsen, 2 s), `ud`, `hold` og `ind` (flyvningen), `bord`, `væk`, `tomt`, `klump` og `tilbage`. Flyvningen følger ét tal, `z` (0 = bordet, 1 = hele Jorden), og et tryk springer den over.
+  - **Magneten:** Man kan trække fra hele billedet (magneten følger fingeren med samme afstand, så den ikke er skjult). `led` er kæden: magnetens underside og den nederste ende af hver clips, der hænger. Den falder og svinger (Verlet med 8 ms-skridt), og bordet er et gulv. En clips springer op, når `magnetTræk` er mindst 1, og ryster og vipper før det. Den nederste clips kan løfte den næste (tre i alt, ingen tekst siger det).
+  - **"Næste ›"** uden at have trukket: `selv()` fører magneten ned og op.
+  - **Jorden væk:** Tingenes pladser kommer fra `faldSammen` (regnet, mens billedet er sort), 1,5 s pr. time. `udsnitRum` zoomer ind, når tingene samler sig. I `klump` må man dreje kameraet (`drejer` er en getter), og `retKamera` drejer det tilbage, når Jorden kommer igen.
+  - `lavRum` (baggrunden bag bordet, og byens lys og skyerne: 900 prikker, hvor shaderen gentager afstandene, så de suser ind mod midten), `lavJord` (Danmark øverst, 300 tråde i én `LineSegments`, `jorden-1k` på touch og `jorden-dag-07-2k` på pc), `lavPile` og `lavUr` (`.gaade-ur`, levende tal).
+  - **`ROLIG`:** billedet toner i stedet for at flyve (`ton`), og uret springer til 3, 5 og 6,3 timer. **`LAV_KVALITET`:** 120 tråde og 420 prikker.
+  - Trin 2, trin 3 og det sidste billede har lampen fra `lys.js`, til deres scener er bygget ([prompten](../prompt-gaade-tyngdekraft-2.md)).
+  - `test()` giver `fase`, `z`, `timer`, `træk`, `hænger`, `magnet`, `clips`, `alfa`, `mødt`, `pile`, `ur` og `lampe`. `scene().greb(x, y)` flytter magneten til et sted i cm.
+- **Lampen** `tyngdekraft` i `js/gaader/lys.js`: en clips i neon, der hopper op til en lille magnet hvert sjette sekund.
+- **Billeder på et præcist tidspunkt:** `FULD_GRAFIK=1 node tests/vaerktoejer/gaade-tyngdekraft-billeder.mjs <navn> <bredde> <højde> flyv|klik|jorden [mappe]` (`ROLIG=1` for "reducer bevægelse").

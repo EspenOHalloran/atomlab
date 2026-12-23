@@ -140,7 +140,7 @@ export function lavNær(ctx) {
       ender(c, nederst);
       const d = ende.distanceTo(nederst);
       // En clips på en clips trækker svagere end magneten selv
-      const f = magnetTræk(d * (1 + 0.35 * hænger.length));
+      const f = magnetTræk(d * (1 + 0.1 * hænger.length));
       if (c === clips[0] && !hænger.length) træk = f;
       if (f >= 1 && fase === 'bord' && suger <= 0) { snup(c, nederst); break; }
       // Den ryster og vipper op i den ende, der er nærmest
@@ -445,7 +445,7 @@ export function lavNær(ctx) {
     const b = tilBordRum(p);
     const bred = (HB * 1.1) / udsnit.s;
     m.til.x = THREE.MathUtils.clamp(b.x + m.greb.dx, -bred, bred);
-    m.til.y = THREE.MathUtils.clamp(b.y + m.greb.dy, 0.32, 6);
+    m.til.y = THREE.MathUtils.clamp(b.y + m.greb.dy, 0.32, 6.4);
   }
 
   return {

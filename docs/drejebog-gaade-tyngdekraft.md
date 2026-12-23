@@ -1,6 +1,15 @@
 # Drejebog: Gåden "Hvordan virker tyngdekraften i det allermindste?"
 
-*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Alle valg her er **valgt af orkestratoren 2026-12-23, kan ændres af jer**. Tallene i parentes er rækkerne i [fakta-gaader-tyngdekraft.md](fakta-gaader-tyngdekraft.md). **Ikke bygget: Bygningen venter på jeres go** ([prompten](prompt-gaade-tyngdekraft.md)). "Spørgsmål til jer" står nederst.*
+*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Alle valg her er **valgt af orkestratoren 2026-12-23, kan ændres af jer**. Tallene i parentes er rækkerne i [fakta-gaader-tyngdekraft.md](fakta-gaader-tyngdekraft.md). **Trin 1 er bygget 23. december 2026, trin 2 og 3 mangler** ([prompten](prompt-gaade-tyngdekraft-2.md)). Jeres svar står nederst.*
+
+**Bygget med disse ændringer (trin 1):**
+- **Så-teksterne er skåret til to sætninger** (reglen for alle kort), og "Sig det til en ven" til én.
+- **"Efter seks-syv timer"** i stedet for "ca. 7": Med tre clips er alt samlet efter 6,3 timer.
+- **Klumpen drejer ikke.** Tingene starter i ro, så den samlede drejning er nul. Kameraet går rundt om den, og man kan selv dreje. "Ærligt talt" siger også, at tingene ville kredse om hinanden, hvis de fik Jordens drejning med (faktafilen).
+- **Begge pile står lodret,** så de kan sammenlignes, og clipsene ligger på hver sin side af den midterste, så kæden kan nås.
+- **Indledningen og "Fortæl" er kortere,** ellers var "Næste ›" skjult på telefonen på langs.
+- **Man kan trække fra hele billedet,** ikke kun i ringen, så fingeren ikke skjuler magneten.
+- Jorden er NASA's Blue Marble i 2k på pc (som i Solsystemet) og 1k på tablet.
 
 **Kernesætning:** "Efter fem minutter kan brugeren sige: Tyngdekraften er så svag, at en lille magnet slår hele Jorden. Derfor har ingen målt den fra et sandkorn, og ingen ved, hvordan den virker i det allermindste. Forskerne bygger forsøg på et bord for at finde ud af det."
 **Det første wow (inden for det første minut):** Hele Jorden trækker i en clips. Han holder en lille magnet hen over den, og **magneten vinder**.
@@ -120,7 +129,10 @@ Intet nyt hentes: Jorden er `solsystem/jorden-1k.jpg`, som Liv andre steder alle
 - Bølgen går ad to veje, tingen findes ét sted (Kvantefysik). Ingen gravitoner som små kugler, ingen dug, ingen tegnede ekstra dimensioner.
 - Rød bruges ikke til magneten (A7).
 
-## Spørgsmål til jer (min anbefaling først)
+## Jeres svar (23. december 2026, gennem orkestratoren)
+"Go" til at bygge med det samme (1B, uden at vente på prøven af "Mørk energi" og "Før Big Bang"), med anbefalingerne i resten: magneten først (2A) og midt på skinnen, "på vores størrelse" (3A). Adgangen til nature.com (4) er givet, men siden sender videre til `idp.nature.com`, som stadig er lukket.
+
+## Spørgsmålene, som de blev stillet (min anbefaling først)
 1. **Må gåden bygges?** A (anbefalet): ja, efter at I har prøvet "Mørk energi" og "Før Big Bang", så jeres svar kan komme med. B: ja, med det samme. C: vent.
 2. **Hvad skal han huske bagefter?** A (anbefalet): magneten, der slår Jorden, først, og skrivebordet uden Jorden som nummer to. B: skrivebordet uden Jorden som det første, og magneten som en lille start.
 3. **Må gåden stå midt på skinnen "på vores størrelse"?** A (anbefalet): ja, for målingerne stopper ved ting, man kan holde i hånden. B: i den mindste ende, hvor selve gåden er.
