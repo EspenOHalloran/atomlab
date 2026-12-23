@@ -249,7 +249,7 @@ export function lavNær(ctx) {
       if (ROLIG) {
         // Fra stop til stop med en toning i stedet for en tur
         auto.ur += dt;
-        if (auto.ur > (iTragt() ? 0 : 2.4 / Math.max(1, auto.gange)) || Math.abs(til - s) <= 0.3) {
+        if (auto.ur > (iTragt() ? 0 : 3.4 / Math.max(1, auto.gange)) || Math.abs(til - s) <= 0.3) {
           auto.ur = 0;
           s = Math.abs(til - s) <= 1 || iTragt() ? til : Math.round(s) + Math.sign(til - s);
           toner = 0;
@@ -294,8 +294,6 @@ export function lavNær(ctx) {
       trin, svaret, s, over, dx, auto: Boolean(auto), ved: STOP[ved]?.id ?? null, tid: tidVed(s), grænse: grænse(), mod, bud, drej: { ...drej },
       rejse: rejse.test(), tragt: tragt ? tragt.test() : null, teleskop: teleskop?.test() ?? null, tidslinje: tid.test(),
     }),
-    // Til tests: et træk i billedet (fra og til er punkter på planet z = 0)
-    træk3: (fra, til) => { ned(new THREE.Vector3(...fra)); træk(new THREE.Vector3(...til)); slip(new THREE.Vector3(...til)); },
     fjern: () => { fjernet = true; verden.styring.enabled = true; },
   };
 }

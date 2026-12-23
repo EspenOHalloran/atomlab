@@ -28,13 +28,15 @@ const lag = (x, y, z, f, v) => {
   return 0.5 + 0.62 * (støj3(a + 9.3, b + 5.1, c + 40.7) + støj3(c * 0.93 + 70.5, a * 0.93 + 31.2, b * 0.93 + 3.9) - 1);
 };
 
-// Kortet laves én gang: pletterne i rød og store, bløde skyer i grøn (gassen og tågen)
+// Kortet laves én gang: pletterne i rød og store, bløde skyer i grøn (gassen og tågen). Det tager op til et halvt sekund at
+// regne, så det laves i små bidder på højst BID ms, mens resten kører. Til det er færdigt, er himlen jævn (uden pletter).
+const BID = 7;
 let kort = null;
 export function vægKort() {
   if (kort) return kort;
   const B = LAV_KVALITET ? 512 : 1024, H = B / 2;
-  const d = new Uint8Array(B * H * 4);
-  for (let y = 0; y < H; y++) {
+  const d = new Uint8Array(B * H * 4).fill(128);
+  const række = (y) => {
     const b = (0.5 - (y + 0.5) / H) * Math.PI;
     const cb = Math.cos(b), Y = -Math.sin(b);
     for (let x = 0; x < B; x++) {
@@ -47,11 +49,19 @@ export function vægKort() {
       d[n + 1] = 255 * Math.min(1, Math.max(0, (s - 0.5) * 2.1 + 0.5));
       d[n + 3] = 255;
     }
-  }
+  };
+  let y = 0;
+  const videre = () => {
+    const start = performance.now();
+    while (y < H && performance.now() - start < BID) række(y++);
+    if (y < H) setTimeout(videre, 4);
+    else kort.needsUpdate = true;
+  };
   kort = new THREE.DataTexture(d, B, H);
   kort.wrapS = THREE.RepeatWrapping;
   kort.magFilter = kort.minFilter = THREE.LinearFilter;
   kort.needsUpdate = true;
+  setTimeout(videre, 0);
   return kort;
 }
 
