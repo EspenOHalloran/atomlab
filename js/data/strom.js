@@ -118,6 +118,17 @@ export function mølleFart(fart, dt, { finger = null, vind = 0, mest = MØLLE.me
   return Math.sign(fart) * Math.min(Math.abs(fart), ned);
 }
 
+// ---------- Dynamoen i laboratoriet ----------
+// Spændingen over lampen i volt (panelets tal). En lysdiode lyser først ved ca. 2 V. Derefter løber der hurtigt mere strøm, men spændingen
+// over den stiger kun lidt, så tallet ender på ca. 3,4 V. En rigtig spole om en stærk magnet på 1,3 × 0,9 cm giver ca. 0,00003 V pr. ring
+// for hver cm/s (regnet med spolens form her). Tallet svarer altså til ca. 47.000 ringe ("Ærligt talt"), og ved 20 cm/s er 3.300 nok til 2 V.
+export const LYSER = 2; // V
+export function lampeVolt(u) {
+  const a = Math.abs(u);
+  return a <= TÆRSKEL ? (a / TÆRSKEL) * LYSER : LYSER + 1.4 * lysstyrke(a);
+}
+export const omgange = (fart) => Math.abs(fart) / (2 * Math.PI); // i sekundet
+
 // ---------- Panelets tekster i laboratoriet ----------
 export const PANEL = {
   slukket: { titel: 'Nålen peger mod nord', tekst: 'Der løber ingen strøm, så kun Jordens magnetfelt drejer nålen. Tænd på afbryderen, og se, hvad ledningen kan.' },
@@ -131,30 +142,72 @@ export function panelFor(strøm, grader) {
   if (!strøm) return 'slukket';
   return g < 38 ? 'svag' : g <= 52 ? 'lige' : 'stærk';
 }
+// Dynamoen: spolen og vindmøllen
+export const DYNAMO = {
+  stille: { titel: 'Magneten ligger stille', tekst: 'Der er ingen spænding, så lampen er slukket. Træk magneten frem og tilbage, og prøv både langsomt og hurtigt.' },
+  svag: { titel: 'Et lille skub', tekst: 'Spændingen er for lav. Lampen skal have ca. 2 volt for at lyse, og et almindeligt AA-batteri giver 1,5. Prøv et hurtigere træk.' },
+  lyser: { titel: 'Du laver strøm', tekst: 'Jo hurtigere magneten bevæger sig, jo højere bliver spændingen, og jo stærkere lyser lampen. Farven viser, hvilken vej strømmen løber.' },
+  standset: { titel: 'Møllen står stille', tekst: 'Magneten mellem spolerne drejer ikke, så lampen er slukket. Stryg hen over vingerne, eller tænd for vinden.' },
+  langsom: { titel: 'Møllen drejer langsomt', tekst: 'Magneten drejer så langsomt, at spændingen er for lav. Lampen skal have ca. 2 volt for at lyse. Giv vingerne mere fart.' },
+  kører: { titel: 'Møllen laver strøm', tekst: 'Vingerne drejer magneten forbi spolerne. Strømmen skifter retning to gange på hver omgang, så lampen skifter mellem rødt og grønt.' },
+};
+// u: den højeste spænding i trækket (spolen) eller på en omgang (møllen), i samme enhed som spænding()
+export const spolePanel = (u) => (u < 0.05 ? 'stille' : lampeVolt(u) <= LYSER ? 'svag' : 'lyser');
+export const møllePanel = (fart) => (omgange(fart) < 0.02 ? 'standset' : lampeVolt(fart * MØLLE.styrke) <= LYSER ? 'langsom' : 'kører');
 
+// bord: det bord, kortet hører til (naal eller dynamo)
 export const KORT = [
   {
-    id: 'orsted', spørgsmål: 'Hvordan ved vi det?',
+    id: 'orsted', bord: 'naal', spørgsmål: 'Hvordan ved vi det?',
     svar: 'H.C. Ørsted var professor i København. I vinteren 1819-1820 lod han strøm løbe i en metaltråd tæt ved en kompasnål, mens han underviste, og nålen rørte sig. Virkningen var svag, så han prøvede igen med et større batteri og med vidner. I juli 1820 sendte han fire sider på latin til forskere i hele Europa, og allerede i september var forskere i Paris i gang med at undersøge det.',
   },
   {
-    id: 'tvaers', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
+    id: 'tvaers', bord: 'naal', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
     svar: 'To ting drejer nålen på samme tid. Ledningens magnetfelt vil have den på tværs, og Jordens magnetfelt vil have den til at pege mod nord. Nålen stiller sig midt imellem, tættest på den stærkeste. Jo mere strøm, og jo tættere ledningen er, jo mere drejer den, men Jorden slipper aldrig helt.',
+  },
+  {
+    // 1 A i 0,75 mm² kobber: 35 cm i timen. Skubbet: 50-99 % af lysets fart
+    id: 'fart', bord: 'naal', spørgsmål: 'Hvor hurtigt løber elektronerne?',
+    svar: 'Overraskende langsomt. I en almindelig ledning er en elektron flere timer om at flytte sig en meter, så en snegl er hurtigere. Men ledningen er fuld af elektroner hele vejen. Når batteriet skubber til de første, skubber de til de næste, og det skub løber gennem ledningen med over halvdelen af lysets fart. Derfor tænder en lampe med det samme, når du trykker på kontakten.',
+  },
+  {
+    id: 'stille', bord: 'dynamo', spørgsmål: 'Hvorfor kun, mens magneten bevæger sig?',
+    svar: 'Når magneten nærmer sig spolen, går der mere og mere af dens magnetfelt gennem ringene. Når den trækkes væk, bliver det mindre igen. Det er ændringen, der skubber til elektronerne. Ligger magneten stille, er feltet i spolen hele tiden det samme, og så er der intet skub. Det hedder induktion. Du kan også holde magneten stille og flytte spolen. Det virker lige så godt.',
+  },
+  {
+    id: 'faraday', bord: 'dynamo', spørgsmål: 'Hvordan ved vi det?',
+    svar: 'Englænderen Michael Faraday opdagede det i 1831. Først viklede han to ledninger om en ring af jern og sendte strøm gennem den ene. Der kom kun strøm i den anden i det øjeblik, han tændte eller slukkede. Senere skød han en stangmagnet hurtigt ind og ud af en spole, ligesom du gør her, og hans måler viste et kort stød af strøm hver gang. Amerikaneren Joseph Henry fandt det samme uafhængigt af ham.',
   },
 ];
 
-export const MERE = [
-  '<b>Højrehåndsreglen:</b> Tag om ledningen med højre hånd, så tommelfingeren peger med strømmen, fra plus mod minus. Så viser de andre fingre, hvilken vej magnetfeltet går rundt.',
-  '<b>Strømmens retning er en aftale:</b> Man siger, at strømmen løber fra plus til minus. Aftalen er fra 1700-tallet, længe før nogen kendte elektronen. Elektronerne løber den anden vej, som du ser i ledningen.',
-  '<b>Tallene:</b> Ledningens magnetfelt falder til det halve, når afstanden bliver dobbelt så stor. 1,7 ampere giver ca. 17 mikrotesla 2 cm væk, og det er lige så stærkt som den vandrette del af Jordens magnetfelt i Danmark.',
-  '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
-  '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
-];
+// "Vil du vide mere?" og "Ærligt talt", pr. bord
+export const MERE = {
+  naal: [
+    '<b>Højrehåndsreglen:</b> Tag om ledningen med højre hånd, så tommelfingeren peger med strømmen, fra plus mod minus. Så viser de andre fingre, hvilken vej magnetfeltet går rundt.',
+    '<b>Strømmens retning er en aftale:</b> Man siger, at strømmen løber fra plus til minus. Aftalen er fra 1700-tallet, længe før nogen kendte elektronen. Elektronerne løber den anden vej, som du ser i ledningen.',
+    '<b>Tallene:</b> Ledningens magnetfelt falder til det halve, når afstanden bliver dobbelt så stor. 1,7 ampere giver ca. 17 mikrotesla 2 cm væk, og det er lige så stærkt som den vandrette del af Jordens magnetfelt i Danmark.',
+    '<b>Romagnosi:</b> Italieneren Gian Domenico Romagnosi skrev allerede i 1802 om et batteri, der påvirkede en kompasnål. Næsten ingen lagde mærke til det, og det er uklart, om han så det samme som Ørsted.',
+    '<b>Jordens magnetfelt:</b> Dybt nede i Jorden løber der strøm i flydende jern. Den laver det magnetfelt, der får kompasset til at pege mod nord.',
+  ],
+  dynamo: [
+    '<b>Lenz\' lov:</b> Strømmen i spolen laver sit eget magnetfelt, og det skubber altid imod bevægelsen. Derfor er en cykeldynamo tungere at dreje, når lygten er tændt. Strømmen er altså ikke gratis: Energien i lyset kommer fra din hånd eller fra vinden. Heinrich Lenz skrev loven i 1834.',
+    '<b>Vekselstrøm</b> er strøm, der skifter retning igen og igen, som her i møllen. Strømmen i stikkontakten er også vekselstrøm. I Danmark svinger den 50 gange frem og tilbage i sekundet (50 hertz). Et batteri giver jævnstrøm, som løber den samme vej hele tiden.',
+    '<b>Flere ringe, mere skub:</b> Hver ring i spolen giver det samme skub, og skubbene lægges sammen. Dobbelt så mange ringe giver derfor dobbelt så høj spænding, og det gør dobbelt så høj fart også.',
+    '<b>I køkkenet:</b> Under et induktionskomfur sidder en spole med vekselstrøm. Dens magnetfelt ændrer sig hele tiden, og det sætter strøm i gang i bunden af gryden. Det er den strøm, der varmer gryden op.',
+  ],
+};
 
-export const ÆRLIGT = [
-  '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de langsommere end en snegl. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
-  '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
-  '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
-  '<b>Spolen og lampen:</b> Lampen er to lysdioder, en rød og en grøn, der vender hver sin vej. En rigtig spole skal have hundredvis af ringe, før en magnet i hånden kan få dem til at lyse. Her er der ti, så du kan se elektronerne.',
-  '<b>Vindmøllen</b> er forenklet. En stor vindmølle drejer meget langsommere, og ofte sidder der et gear mellem vingerne og generatoren. I nogle møller er magneten en fast magnet. I andre er den en spole med strøm i, en elektromagnet.',
-];
+export const ÆRLIGT = {
+  naal: [
+    '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
+    '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
+    '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
+  ],
+  dynamo: [
+    // 5 mA i en ledning på 0,1 mm i et halvt sekund: ca. 0,02 mm
+    '<b>Elektronerne</b> er tegnet alt for store, og de flytter sig alt for langt. I en rigtig spole rykker de sig langt under en millimeter, når du trækker i magneten.',
+    '<b>Spolen og lampen:</b> Lampen er to lysdioder, en rød og en grøn, der vender hver sin vej. En rigtig spole skal have hundredvis af ringe, før en magnet i hånden kan få dem til at lyse. Her er der ti, så du kan se elektronerne.',
+    '<b>Spændingen</b> er den, lampen får. Den er regnet, som om spolen havde titusindvis af ringe af hårtynd ledning. Derfor lyser lampen her også ved et langsomt træk.',
+    '<b>Vindmøllen</b> er forenklet. En stor vindmølle drejer meget langsommere, og ofte sidder der et gear mellem vingerne og generatoren. I nogle møller er magneten en fast magnet. I andre er den en spole med strøm i, en elektromagnet.',
+  ],
+};
