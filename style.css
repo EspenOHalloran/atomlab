@@ -2184,6 +2184,34 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .ng-regn-note { font-size: 14px; opacity: 0.8; }
 @container (max-width: 600px) and (min-height: 340px) { #opdagelser .ng.del2 { grid-template-rows: clamp(290px, calc(100cqh - 84px), 470px) auto; } #opdagelser .ng-bro { font-size: 15px; } #opdagelser .ng-sted { font-size: 14px; } #opdagelser .ng-sted span { padding: 6px 5px; } }
 @media (max-height: 500px) and (orientation: landscape) { #opdagelser .ng.del2, #opdagelser .ng.bro { grid-template-rows: minmax(0, 1fr); } #opdagelser .ng-bro { font-size: 14px; line-height: 1.3; } #opdagelser .ng .ng-regn { padding: 6px 10px; } #opdagelser .ng-regn .lg-regn-krop { gap: 4px; margin-top: 4px; } #opdagelser .ng-regn-linje { font-size: 21px; padding: 0; } #opdagelser .ng-regn-tekst { font-size: 14px; } }
+#opdagelser .oeg { grid-template-columns: minmax(0, 1.5fr) minmax(250px, 340px); align-items: stretch; } /* Ørsteds gåde "Fire svar" (Ø4, js/bog/oersted-gaade.js): nålene om tråden på lærredet, og linjen og kortene ved siden af */
+#opdagelser .oeg-kort { position: relative; min-height: 0; border-radius: 10px; background: #18120e; }
+#opdagelser .oeg-kort canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#opdagelser .oeg.fundet .oeg-kort canvas { cursor: grab; touch-action: pan-y; }
+#opdagelser .oeg-sted { position: absolute; padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: transparent; cursor: pointer; touch-action: none; }
+#opdagelser .oeg-sted[hidden] { display: none; }
+#opdagelser .oeg-sted.rigtig { cursor: default; }
+#opdagelser .oeg-sted:focus-visible { outline: 3px solid #c9a24a; outline-offset: 3px; }
+#opdagelser .oeg-oppefra { position: absolute; left: 6px; bottom: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(24, 18, 14, 0.85); color: #e2d4b8; font-size: 14px; }
+#opdagelser .oeg-svar, #opdagelser .oeg-former { display: grid; gap: 8px; }
+#opdagelser :is(.oeg-svar, .oeg-former)[hidden] { display: none; }
+#opdagelser .oeg-svar-kort { min-height: 48px; padding: 7px 34px 7px 12px; position: relative; border: 1px solid color-mix(in srgb, var(--bog-blaek) 45%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--bog-papir-mork) 40%, transparent); color: var(--bog-blaek); font: inherit; font-size: 15px; line-height: 1.3; text-align: left; cursor: pointer; }
+#opdagelser .oeg-svar-kort b { display: block; }
+#opdagelser .oeg-svar-kort.valgt { box-shadow: 0 0 0 2px #0f5678, 0 0 0 5px rgba(92, 196, 242, 0.6); }
+#opdagelser .oeg-svar-kort.rigtig { opacity: 0.6; }
+#opdagelser .oeg-svar-kort.rigtig::after { content: '✓'; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: bold; }
+#opdagelser .oeg-form { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 2px solid #0f5678; border-radius: 26px; background: rgba(92, 196, 242, 0.28); color: var(--bog-blaek); font: 18px/1.15 var(--bog-skrift); text-align: left; cursor: pointer; }
+#opdagelser .oeg-form svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#opdagelser .oeg-form[aria-pressed="true"] { border-color: #8a5204; background: rgba(240, 171, 34, 0.4); }
+#opdagelser :is(.oeg-form, .oeg-svar-kort):focus-visible { outline: 3px solid #c9a24a; outline-offset: 2px; }
+#opdagelser .oeg .tg-side { grid-auto-rows: max-content; }
+#opdagelser .oeg .tg-linje { min-height: 4em; margin: 0; text-align: left; } /* fast højde, så kortene ikke hopper, når linjen skifter */
+#opdagelser .oeg .tg-linje.løst { min-height: 0; }
+#opdagelser .oeg-ved { border: 2px solid #8a5204; background: rgba(240, 171, 34, 0.22); }
+#opdagelser .oeg-paa-vej { margin: 0; font-size: 14px; font-style: italic; opacity: 0.8; }
+@container (max-width: 600px) or (max-aspect-ratio: 11 / 10) { #opdagelser .oeg:not([hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(200px, 50cqh, 560px) auto; height: auto; min-height: 0; align-content: start; gap: 8px; } #opdagelser .oeg .tg-linje { min-height: 2.7em; font-size: 15px; line-height: 1.3; } #opdagelser .oeg .tg-linje.løst { font-size: 19px; } #opdagelser .oeg-svar { grid-template-columns: 1fr 1fr; gap: 6px; } #opdagelser .oeg-svar-kort { padding: 5px 8px; font-size: 13.5px; line-height: 1.25; } #opdagelser .oeg-svar-kort.rigtig::after { right: 6px; top: auto; bottom: -4px; } #opdagelser .oeg-former { gap: 6px; } #opdagelser .oeg-form { min-height: 46px; font-size: 16px; } #opdagelser .oeg-oppefra { left: 2px; bottom: 2px; padding: 0 6px; font-size: 13px; } } /* Smalt felt (telefon og tablet på højkant): tegningen øverst og kortene to og to under */
+@media (max-height: 500px) and (orientation: landscape) { #opdagelser .oeg:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(230px, 52%); grid-template-rows: minmax(0, 1fr); height: calc(100cqh - clamp(0px, 2vh, 24px)); } #opdagelser .oeg .tg-side { align-content: start; } #opdagelser .oeg .tg-linje { min-height: 2.6em; font-size: 14px; line-height: 1.3; } #opdagelser .oeg .tg-linje.løst { font-size: 17px; } #opdagelser .oeg-svar { grid-template-columns: 1fr 1fr; gap: 5px; } #opdagelser .oeg-svar-kort { min-height: 44px; padding: 3px 8px; font-size: 13px; line-height: 1.25; } #opdagelser .oeg-svar-kort.rigtig::after { right: 6px; top: auto; bottom: -3px; transform: none; } #opdagelser .oeg-form { min-height: 46px; font-size: 16px; } } /* Telefon på langs: kortene to og to */
+@media (max-width: 560px) and (max-height: 760px) and (orientation: portrait) { #opdagelser .bog-scene-opslag:has(.oeg:not([hidden]):not(.fundet)) .bog-næste { display: none; } #opdagelser .oeg:not([hidden]) { grid-template-rows: 204px auto; } } /* Lille telefon: "Tilbage til hylden" kommer først, når ringen er fundet, så alle fire kort kan ses */
 #opdagelser .ag-forord { display: grid; justify-items: center; gap: 14px; width: min(620px, 100%); margin: 0 auto; } /* Introduktionen før gåden (18. november 2026): en side bogtekst med det store forbogstav */
 #opdagelser .ag-sted { margin: 0; font: italic 18px/1.2 var(--bog-skrift); letter-spacing: 0.04em; opacity: 0.75; }
 #opdagelser .ag-forord-tekst { margin: 0; justify-self: stretch; font: 19px/1.5 var(--bog-skrift); text-align: justify; hyphens: auto; }
