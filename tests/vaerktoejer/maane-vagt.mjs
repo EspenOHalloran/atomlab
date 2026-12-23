@@ -4,7 +4,7 @@
 //   curl -s --data-binary '{"mappe":"E","skud":[["17",17,262,-3,1],["land17-62",17,null,null,null,null,0.62]]}' http://127.0.0.1:9001/skud
 //   curl -s -X POST http://127.0.0.1:9001/igen   (hent koden igen, når den er ændret)
 // skud: [navn, klokke, kompas, vinkel, zoom, { uniform: værdi } (fx {"uSkygger":0}), sted i flyvningen ned (0-1)].
-// js: kode, der køres først i siden (__isU: uniforms, __isMat: landskabets materiale, __blokke). Billederne lægges i
+// js: kode, der køres først i siden (__isU: uniforms, __isMat: landskabets materiale, __blokke, Titan: __titanMat, __titanBlokke). Billederne lægges i
 // tests/billeder/maaner/vagt/<mappe>/. Før-billeder: en git worktree af den gamle commit på en anden port og ADRESSE=…
 // (Dør en vagt ikke, så luk den med kill -9 på dens eget nummer: ellers holder den porten.)
 import http from 'node:http';
@@ -32,6 +32,11 @@ async function åbn() {
     const s = await r.fetch(); let t = await s.text();
     t = t.replace('mat.extensions = { derivatives: true };', 'mat.extensions = { derivatives: true }; globalThis.__isU = u; globalThis.__isMat = mat; globalThis.__blokke = blokke;');
     await r.fulfill({ response: s, body: t });
+  });
+  // (Titans verden er sin egen fil: kun __titanBlokke og __titanMat, for uniforms ovenfor er isens)
+  await p.route('**/js/maaner/titanverden.js*', async (r) => {
+    const s = await r.fetch();
+    await r.fulfill({ response: s, body: (await s.text()).replace('mat.extensions = { derivatives: true };', 'mat.extensions = { derivatives: true }; globalThis.__titanMat = mat; globalThis.__titanBlokke = blokke;') });
   });
   p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text().slice(0, 1500)); });

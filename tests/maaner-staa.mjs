@@ -295,16 +295,22 @@ if (!process.argv.includes('--uden-browser')) {
   await f((t) => { t.klokke(6.15); t.kig(180, -5, 1); });
   await vent((t) => !t.land().regner);
   const blokkeFør = await f((t) => t.land().blokke);
-  const glid = await side.evaluate(() => new Promise((ok) => {
+  // (Solen flyttes og aflæses én gang pr. skridt i spillet, ikke med requestAnimationFrame: Så passer tallene til skridtene,
+  // også når maskinen er presset)
+  const glid = await side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
     const t = window.atomlabTest.solsystem.fænomen();
     const ud = [];
-    const trin = () => {
-      const l = t.land();
-      ud.push({ ...l.glid, blokke: l.blokke.gange });
-      if (ud.length < 48) { t.klokke(l.klokke + 0.002); requestAnimationFrame(trin); } else ok(ud);
-    };
-    requestAnimationFrame(trin);
-  }));
+    return new Promise((ok) => {
+      const trin = () => {
+        const l = t.land();
+        ud.push({ ...l.glid, blokke: l.blokke.gange });
+        if (ud.length < 48) t.klokke(l.klokke + 0.002);
+        else { verden.opdateringer.delete(trin); ok(ud); }
+      };
+      verden.opdateringer.add(trin);
+    });
+  });
   const iBevægelse = await skyggeDække();
   await vent((t) => !t.land().regner && t.land().glid.lag.every((x) => x.f === 1));
   await side.waitForTimeout(500);
@@ -423,9 +429,13 @@ if (!process.argv.includes('--uden-browser')) {
   // Og skiftet mellem kloden og landskabet (rettelsen 12. december 2026, brugerens fund: på Enceladus sprang landskabet
   // frem, når flyvningen startede, for kredsløbet ligger under grænsen på 900 km): Lige når landskabet slås til, ser det
   // ud som kloden (sSkift: Europa ca. 2.000 km oppe, Enceladus ved flyvningens start).
-  const hulIFaldet = async (navn, sSkift) => {
+  // Klokken stilles som ved ankomsten: Dagen er gået siden puslespillet (knappen sætter tiden i gang), længere på en hurtig
+  // maskine, og forskellen følger Solens højde (22. december 2026).
+  const hulIFaldet = async (navn, sSkift, klokke) => {
     await f((t, s) => t.flyvTil(s), sSkift);
+    await f((t, a) => t.klokke(a), klokke);
     await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await vent((t) => !t.land().regner);
     const skift = await f((t) => ({ med: t.skiftPrøve(), uden: t.skiftPrøve(0) }));
     tjek(`skiftet mod ${navn}: lige når landskabet slås til, ligner det kloden (intet synligt spring)`, skift.med.antal >= 5 && skift.med.maks < 16 && skift.med.forskel < 2.5 && skift.uden.maks > skift.med.maks * 1.5, JSON.stringify(skift));
     const prøver = [];
@@ -441,7 +451,7 @@ if (!process.argv.includes('--uden-browser')) {
     await f((t) => t.hop());
     await vent((t) => t.tilstand() === 'kredsløb');
   };
-  await hulIFaldet('Europa', 0.22);
+  await hulIFaldet('Europa', 0.22, ST.klokke);
 
   // ---------- Enceladus i laboratoriet (L3) ----------
   // Rejsen: "Enceladus" i bjælken, kameraet trækker sig væk, tæppet toner ind, og Enceladus hentes. Bagefter står man i
@@ -454,7 +464,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('rejsen til Enceladus: kameraet trækker sig væk, og bagefter står man i kredsløb om Enceladus med ringen, og panelet har Enceladus\' side', rejse === 'væk' && ek.s.ring && ek.r[2] >= 56 && !ek.s.landskab && ek.k.afstand < 2000
     && eside.kort.includes('tigerstriberne') && eside.tal.includes('Saturn på himlen') && eside.emner.length === 4, JSON.stringify([rejse, ek, eside.kort, eside.tal]));
   await side.screenshot({ path: `${UD}/staa-enceladus-kredsloeb.png` });
-  await hulIFaldet('Enceladus', 0);
+  await hulIFaldet('Enceladus', 0, SE.klokke);
   // Landingen på kanten af revnen: Saturn (29,3° bred, ca. 15,5° oppe mod 337°) med ringene, Solen ca. 23° oppe mod
   // nordøst, fontænerne og sneen ses, og Saturns midte står i hullet
   await f((t) => t.land1());
