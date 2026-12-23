@@ -11,7 +11,7 @@
 
 - **Det første wow** (C1): Elektronen går i spiral ind mod kernen. Lyset fra den glider gennem hele regnbuen, rødt, gult, blåt og violet, og atomet er væk.
 - **Det andet wow, bogens fedeste øjeblik:** Man har selv prøvet alle svarsedler, og ingen kan komme under stregen. Så flyver 400 par lyspartikler af sted, og måleren synker lige igennem den.
-- **Det, barnet fortæller en ven:** "Man kan bevise, at lyspartikler ikke har aftalt svarene, med ja og nej på et stykke papir."
+- **Det, barnet fortæller en ven:** "Med ja og nej på et stykke papir kan man vise, at lyspartikler ikke bare har aftalt svarene."
 - **Noget, man selv finder** (C3, ingen tekst nævner det): I laboratoriet kan man slippe elektronen hvor som helst. Langt ude begynder lyset ved rødt. Tæt på er det usynligt fra starten.
 
 ## 2. Den røde tråd
@@ -23,7 +23,7 @@ Titlen er **"Det umulige atom"**. Den siger problemet og ikke svaret (A6).
 |---|---|---|
 | 1 Forsiden | **Problemet:** Atomet burde falde sammen | "Begynd ›" |
 | 2 Det umulige atom (turen) | **Reglen:** Tre regler, og kun én passer med lyset | "Løs stjernens gåde ›" (den vigtige knap) |
-| 3 Stjernens streger (gåden) | **Prøven:** Reglen løser en gåde, andre havde opgivet | "Men én var ikke tilfreds ›" |
+| 3 Stjernens streger (gåden) | **Prøven:** Reglen løser en gåde i lyset fra en stjerne | "Men én var ikke tilfreds ›" |
 | 4 Vennen, der sagde nej | **Uenigheden:** Einstein og Bohr | "Kan man afgøre det? ›" |
 | 5 Svarsedlerne (Bells spil) | **Forsøget:** Spørgsmålet kan prøves | "Se deres egne ord ›" |
 | 6 Papirerne | **Kilden selv:** korte citater, ringene fra 1913 og brevene | "Hvem fik så ret? ›" |
@@ -70,7 +70,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 - **Fysikken i spiralen (regnet):** Lyset har den farve, omløbstiden giver. Bølgelængden er 45,6 nm · (r/a₀)^1,5, så rødt (700 nm) er ved 6,2 a₀ og violet (400 nm) ved 4,3 a₀. Elektronen begynder derfor ved 7 a₀ (844 nm, usynligt). Bohr skriver selv, at omløbene bliver flere og flere (s. 4).
 - **Trin 2:** Regnbuen fra trin 1 bliver stående øverst med skiltet "Sådan burde det være". Røret tændes, og de fire streger kommer én for én på et bånd under med skiltet "Sådan er det".
 - **Trin 3:** Tre kort ligger ved kanten med reglens navn og en lille tegning. Et kort lægges på atomet, og dets lys kommer på et tredje bånd: en regnbue, helt mørkt, eller fire streger, der falder på plads med et klik og en tone hver. Færdig, når den tredje er prøvet.
-- **Trin 4 "Det så du"** (B17): **Det så du:** "Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger. Det passede kun med en regel om bestemte ringe." **Hvorfor er det spændende?** "Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer." **Hvad betød det?** "Få år efter brugte Bohr en bedre udgave af ringene til at sige, hvad grundstof 72 måtte ligne. To forskere i København fandt det og kaldte det hafnium efter byens latinske navn." **Vejene:** "Løs stjernens gåde ›" (primær), "Leg med reglerne" og "Tag turen igen".
+- **Trin 4 "Det så du"** (B17): **Det så du:** "Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger. Det passede kun med en regel om bestemte ringe." **Hvorfor er det spændende?** "Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer." **Hvad betød det?** "Ni år efter brugte Bohr en bedre udgave af ringene til at sige, hvad grundstof 72 måtte ligne. To forskere i København fandt det og kaldte det hafnium efter byens latinske navn." **Vejene:** "Løs stjernens gåde ›" (primær), "Leg med reglerne" og "Tag turen igen".
 
 **Laboratoriet** (to kapitler): "Faldet" (slip elektronen, hvor man vil) og "Reglerne" (de tre kort, og hvilket hop der gav hvilken streg).
 
@@ -86,10 +86,10 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 | Helium (2 elektroner) | Ingen af stregerne passer (målte linjer, `STREGKODER` i `js/data/lys.js`) |
 | **Helium, der har mistet en elektron** | Alle fem falder på plads. Stjernen tændes på himlen, og hver streg får sit hop i atomet |
 
-**Linjen bagefter:** "Alle fem passer. Stregerne var heliums, og Bohr fandt det med sin regel ved et skrivebord." Boksen under: "Heliums kerne trækker dobbelt så hårdt. Så ligger der en streg midt mellem hydrogens, og hver anden rammer næsten samme sted." Og "Samme år fandt Evans i Manchester stregerne i et rør med helium uden spor af hydrogens."
+**Linjen bagefter:** "Alle fem passer. Stregerne var heliums, og Bohr fandt det ved at regne på sin regel." Boksen under: "Heliums kerne trækker dobbelt så hårdt. Så kommer der en ekstra streg imellem hver af hydrogens, og hver anden rammer næsten samme sted." Og "Samme år fandt Evans i Manchester stregerne i et rør med helium uden spor af hydrogens."
 
 - **Hvorfor den gåde:** Det var her, reglen gjorde noget, ingen havde bedt den om. Og den bruger ikke trappen, som de to andre dele har.
-- **Forskellen fra Lys og farver:** Dér kender man helium på dets egne streger i Solen. Her *ligner* det hydrogen, og det narrede alle.
+- **Forskellen fra Lys og farver:** Dér kender man helium på dets egne streger i Solen. Her *ligner* det hydrogen, og det narrede astronomerne.
 - **Noget for den skarpe:** En lup viser, at 656,0 og 656,3 ikke ligger helt oven i hinanden. "Hvorfor?" åbner forklaringen: Heliums kerne er tungere, så den bliver lidt mere i ro.
 
 ## 7. Opslag 4: Vennen, der sagde nej

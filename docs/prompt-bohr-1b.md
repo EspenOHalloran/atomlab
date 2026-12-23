@@ -1,5 +1,7 @@
 # Prompt: Bohrs bog, brevene og drejebogen
 
+**Brugt 23. december 2026.** Drejebogen er skrevet, og næste er [B1](prompt-bohr-2.md). Punkt 1 (brevene) mangler stadig, fordi Princetons side var lukket.
+
 *Skrevet 23. december 2026 af sessionen "Bohr: fakta og drejebog", som stoppede ved ca. 250.000 tokens, da faktagrundlaget var færdigt. Spor Videnskabsfolkene. **Model: Opus. Effort: xhigh** (i stedet for Fable). Kun dokumenter, ingen kode. Jeres go 23. december 2026: Bohrs bog med uenigheden med Einstein og brevene.*
 
 Navngiv chatten "Videnskabsfolkene · Bohr: drejebog". Ny gren `claude/bohr-drejebog-2` fra `main`.
