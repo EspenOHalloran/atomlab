@@ -147,6 +147,8 @@ Alle knapper er mindst 44 px høje (docken 42 px bred på 360 px), og ingen teks
 2. Skal den korte linje stå under navnet? Anbefaling: ja.
 3. Skal store skærme (fra 1600 px) vise fem vinduer? Anbefaling: ja, og tre på alle andre.
 
+**Jeres svar 23. december 2026: "Bare gå med dine anbefalinger".** Altså ja til alle tre, og go til at bygge.
+
 ## Reglerne for et kort i ringen (forslag)
 1. Alle kort har samme form, bredde og højde. Ingen undtagelser.
 2. Rækkefølgen er altid: motiv, navn, dele. Navnet står samme sted med samme størrelse.

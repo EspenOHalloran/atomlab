@@ -495,8 +495,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     fl.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser,imellem,under' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '0,0,3,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && [t3, t4].every((x) => x.gæt.valg.every((v) => v.svar))
     && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /45° mod øst, og minus er stadig mod nord/.test(t4.så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
     && t.TING.map((x) => x.navn).join() === 'glas,træ,metal,vand,sten' && t.TING.every((x) => t3.spørg.includes(x.navn)) && /jern kan ændre/.test(t3.mere) && /kobber/.test(t3.mere));
-  tjek('Ørsteds tur: intet røber ringen (gådens svar) eller nævner magnetfeltet, spørgsmålene røber ikke svaret, og fra "Det så du" er gåden den vigtige vej, og "Om Ørsted" er på vej (Ø5)',
-    !/magnetfelt|i ring(?!e)|rundt om tråden/i.test(alt) && !/øst|begge|igennem/.test(t4.spørg + t3.spørg + t3.gør + t4.gør) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.filter((v) => v.opslag).map((v) => `${v.tekst}:${v.opslag}:${v.primær}`).join() === 'Find formen:gaaden:true' && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,bogen', alt);
+  tjek('Ørsteds tur: intet røber ringen (gådens svar) eller nævner magnetfeltet, spørgsmålene røber ikke svaret, og fra "Det så du" er gåden den vigtige vej',
+    !/magnetfelt|i ring(?!e)|rundt om tråden/i.test(alt) && !/øst|begge|igennem/.test(t4.spørg + t3.spørg + t3.gør + t4.gør) && !/på vej/.test(JSON.stringify(t.VEJE)) && !t.FORSIDE.påVej && t.VEJE.veje.filter((v) => v.opslag).map((v) => `${v.tekst}:${v.opslag}:${v.primær}`).join() === 'Find formen:gaaden:true' && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,bogen,om', alt);
   // Gåden "Fire svar" (Ø4, drejebogen afsnit 6): facit fra Ørsteds tekst holdt op mod fysikken på to måder (ringRetning og strøm × retning
   // med strømmen mod nord), og kun ringen passer til alle fire pile
   const { ringRetning } = await import('../js/data/strom.js');
@@ -514,6 +514,18 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     B.sider.map((x) => `${x.id}:${x.steder.length}`).join() === 's1:3,s2:3,s3:1,s4:2' && stederØ.every((x) => x.latin.split(' … ').every((d) => latinØ(x.side).includes(d.replace(/[.,]$/, '')))) && B.sider.every((x) => latinØ(x.id).length > 500)
     && rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side)) && stederØ.filter((x) => x.gaa).map((x) => `${x.id}:${x.gaa}`).join() === 'ringen:strom:felt' && /gyros peragere/.test(latinØ('s4')) && /21\. juli 1820/.test(stederØ.at(-1).dansk)
     && /minus/.test(stederØ.find((x) => x.id === 'reglen').dansk) && !/magnetfelt/i.test(JSON.stringify(B)) && /Experimentacirc00Orst/.test(readFileSync(PROJEKT + 'billeder/biblioteket/KILDER.md', 'utf8')), JSON.stringify(stederØ.map((x) => x.id)));
+  // "Om Ørsted" (Ø6): budgettet tjekkes for alle bøger ovenfor. Her vejene ud, linkene tilbage, fælderne og det, turen og gåden snyder med
+  const omØ = t.OM, ærligØ = omØ.ærligt.punkter.join(' '), nørdØ = omØ.nørd.punkter.map((x) => x.tekst ?? x).join(' '), svarØ = omØ.hvorfor.map((x) => x.svar);
+  const { KORT } = await import('../js/data/strom.js'), { opdagetTekst } = await import('../js/data/fakta.js');
+  tjek('"Om Ørsted": den sidste side fører derhen, Gør det selv er de små nåle i Strøm og magneter, Newtons bog og aluminium er linket, og kortet i Strøm og aluminium fører tilbage',
+    B.sidst === 'Men var det et tilfælde?' && omØ.hvorfor[0].spørgsmål === 'Var det et tilfælde?' && omØ.knap.gaa === 'strom:felt' && /batteriet/.test(omØ.knap.linje) && omØ.nørd.punkter.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:newton,system:13'
+    && KORT.find((k) => k.id === 'orsted').link?.gaa === 'opdagelser:oersted' && /^1825 af danskeren H\.C\. Ørsted .*data-gaa="opdagelser:oersted"/.test(opdagetTekst('Al')), JSON.stringify([omØ.knap, opdagetTekst('Al')]));
+  tjek('"Om Ørsted": tilfældet er "Ikke helt", Romagnosi havde ingen strøm rundt, de gamle ord er surstof og vandstof, lyset er elektromagnetiske bølger, tallene er turens, og der står ingen præcis dag for det første forsøg',
+    /^Ikke helt\./.test(svarØ[0]) && /nordmanden Christopher Hansteen/.test(svarØ[0]) && /ingen strøm rundt/.test(svarØ[1]) && /surstof og vandstof/.test(svarØ[3]) && /1814/.test(svarØ[3]) && /elektromagnetiske bølger/.test(nørdØ)
+    && nørdØ.includes('1,7 ampere') && omØ.tal[1].tal === `${t.gradVest(20)}°` && omØ.tal[0].tal === `${B.sider.length} sider` && !/april/i.test(JSON.stringify(omØ)), JSON.stringify(svarØ));
+  tjek('"Ærligt talt" hos Ørsted siger, at tegningerne er vores, pladen er kobber og jern er anderledes, nålens retning med jern er valgt, de fire nåle var én, 45° kun er skrevet for tråden over nålen, og at ingen latinkyndig har læst oversættelsen',
+    /ingen tegninger i skriftet/.test(ærligØ) && /valgt kobber.*[Jj]ern/.test(ærligØ) && /selv valgt, hvor nålen ender med jern/.test(ærligØ) && /fire nåle .* på samme tid.*én nål/.test(ærligØ) && /45° i alle fire svar.*over nålen/.test(ærligØ)
+    && /uddannet i latin/.test(ærligØ) && /præcise dag .*ikke sikkert/.test(ærligØ) && /blev hurtigt svagere/.test(ærligØ), ærligØ);
 }
 // Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
 // bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
@@ -1716,7 +1728,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
     !u0.under && Math.abs(u0.grader + 45.3) < 0.1 && !nedad.inde.under && Math.abs(nedad.inde.grader + 45.3) < 1 && /forbi kompassets kant/.test(nedad.linje) && ud.ude.under && Math.abs(ud.ude.grader) < 12 && ud.inde.under && ud.inde.side === 0 && Math.abs(ud.inde.grader - 45.3) < 1 && så4, JSON.stringify({ u0: u0.grader, nedad, ud }));
   await page.click('.forløb-linje .fl-næste');
   const slut = await læsSlutKort(page, 'opdagelser');
-  tjek('Ørsteds tur: "Det så du" samler op uden ringen, siger, at resten af bogen er på vej, og kan læses uden at rulle', /Fem ting kunne ikke stoppe kraften/.test(JSON.stringify(slut)) && /telegrafer/.test(JSON.stringify(slut)) && /på vej/.test(JSON.stringify(slut)) && !/"rulles":true/.test(JSON.stringify(slut)), JSON.stringify(slut));
+  tjek('Ørsteds tur: "Det så du" samler op uden ringen, siger, at bogen har tre sider mere, og kan læses uden at rulle', /Fem ting kunne ikke stoppe kraften/.test(JSON.stringify(slut)) && /telegrafer/.test(JSON.stringify(slut)) && /Bogen har 3 sider mere/.test(JSON.stringify(slut)) && !/på vej/.test(JSON.stringify(slut)) && !/"rulles":true/.test(JSON.stringify(slut)), JSON.stringify(slut));
   await page.click('.færdig-kort button >> text=Leg med tråden og nålen');
   const iLab = await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
   await page.waitForTimeout(300);
@@ -1843,6 +1855,42 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const hosStrøm = await vent(page, () => location.hash === '#strom', null, 15000);
   tjek('Ørsteds gåde fører til de fire sider, som først hentes dér, et tryk på siden viser "Rundt i ring" på latin og dansk, og "Se ringen i 3D" åbner Strøm og magneter',
     førBog === 0 && sideKlar && faner === 'Midt i timen|Glas, træ og sten|Reglen|Ringen' && /gyros peragere/.test(ringSted.latin) && /rundt i ring/.test(ringSted.dansk) && ringSted.rækker > 8 && hosStrøm, JSON.stringify({ førBog, sideKlar, faner, ringSted, hosStrøm }));
+  await ctx.close();
+}
+// "Om Ørsted" (Ø6): fra den sidste side, Gør det selv til de små nåle (uden at turen "Nålen og spolen" starter, selvom delene
+// ellers starter dem selv: ?forloebstart), og linkene tilbage fra kortet i Strøm og magneter og fra aluminium
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#opdagelser', '&forloebstart');
+  const O = (f, a) => page.evaluate(f, a);
+  const iBogen = () => vent(page, () => location.hash === '#opdagelser' && atomlabTest.opdagelser?.vist()?.bog === 'oersted', null, 15000);
+  await vent(page, () => window.atomlabTest?.opdagelser?.åbn, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('oersted'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'bogen' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visSide);
+  await O(() => atomlabTest.opdagelser.scene().visSide(3));
+  await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+  const sidst = await O(() => document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bs-sidst')?.textContent);
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
+  const om = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && !document.querySelector('#opdBog .bog-blad') && document.querySelector('#opdBog .bo-knap[data-gaa="strom:felt"]'));
+  await page.click('#opdBog .bo-hvorfor .hvorfor >> nth=0');
+  const svar = await vent(page, () => /Hansteen/.test(document.querySelector('.hvorfor-kort')?.textContent ?? ''));
+  await page.keyboard.press('Escape');
+  tjek('Ørsteds bog slutter med "Men var det et tilfælde?" og "Om Ørsted", og det første spørgsmål svarer på det', sidst === 'Men var det et tilfælde?' && Boolean(om) && svar, JSON.stringify({ sidst, om: Boolean(om), svar }));
+  await page.click('#opdBog .bo-knap');
+  const iStrøm = await vent(page, () => location.hash === '#strom' && atomlabTest.strom?.tilstand?.().felt && atomlabTest.strom.tilstand().tændt, null, 30000);
+  await page.waitForTimeout(1200); // (turen ville starte i det næste billede)
+  const tur = await O(() => [...document.querySelectorAll('.fl-tekst')].some((e) => e.offsetParent));
+  await O(() => document.querySelector('[data-strom-kort="orsted"]').click());
+  await vent(page, () => document.querySelector('.hk-link'));
+  await page.click('.hk-link');
+  const fraKort = await iBogen();
+  await O(() => { const b = document.createElement('button'); b.dataset.gaa = 'system:13'; document.body.append(b); b.click(); b.remove(); });
+  const vedAl = await vent(page, () => location.hash === '#system' && document.querySelector('#sysTal [data-gaa="opdagelser:oersted"]'), null, 30000);
+  await O(() => document.querySelector('#sysTal [data-gaa="opdagelser:oersted"]').click());
+  const fraAl = await iBogen();
+  tjek('"Se ringen, Ørsted aldrig så" tænder strømmen og de små nåle uden at starte turen, og kortet "Hvordan ved vi det?" og aluminium fører tilbage til Ørsteds bog',
+    iStrøm && !tur && fraKort && Boolean(vedAl) && fraAl, JSON.stringify({ iStrøm, tur, fraKort, vedAl: Boolean(vedAl), fraAl }));
   await ctx.close();
 }
 // Gåden på telefonen med "reducer bevægelse": alt i del 1 og 2 kan ses uden at rulle, nålen og ringen er på plads med det samme
