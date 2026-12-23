@@ -256,11 +256,22 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   // SMAA's shadere laves på forhånd (forvarmSMAA, 2,5 s efter start), så skiftet til Høj ikke laver nye
   await page.waitForTimeout(5000);
   const programmer = () => page.evaluate(async () => (await import('/js/scene3d.js')).verden.renderer.info.programs.length);
-  // Mælkevejens shader laves først, når dens kort er hentet (ca. 5 s efter start, også uden skiftet til Høj). Derfor
-  // ventes der på kortet, og til der ikke kommer flere.
+  // Antallet af shadere, når der ikke kommer flere: 2 s og mindst tre tegnede billeder uden nye. Kun 2 s er ikke nok: Er der
+  // længere mellem to billeder (når andre tests kører), er det nyeste ikke tegnet endnu, og dets shader bliver talt med bagefter
+  const programmerIRo = () => page.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const antal = () => verden.renderer.info.programs.length;
+    const start = performance.now();
+    for (let n = antal(), billeder = 0, fra = start; (billeder < 3 || performance.now() - fra < 2000) && performance.now() - start < 90000; billeder++) {
+      await new Promise((videre) => requestAnimationFrame(videre));
+      if (antal() !== n) { n = antal(); billeder = -1; fra = performance.now(); }
+    }
+    return antal();
+  });
+  // Mælkevejens shader laves først, når dens kort er hentet (ca. 5 s efter start, også uden skiftet til Høj) og tegnet.
+  // Derfor ventes der på kortet, og til der ikke kommer flere.
   await page.evaluate(async () => { await (await import('/js/stjernehimmel.js')).hentMælkevej(); });
-  let programmerFør = -1;
-  for (let i = 0; i < 15 && programmerFør !== (programmerFør = await programmer()); i++) await page.waitForTimeout(2000);
+  const programmerFør = await programmerIRo();
   const basis = await tilstand();
   tjek('tablet: starter i Basis (pixelRatio 1,5, FXAA, gløden i en fjerdedel)', basis.trin === 'basis' && basis.pr === 1.5 && basis.kanter === 'FXAA' && Math.abs(basis.glød - basis.lærred / 4) <= 1, JSON.stringify(basis));
   await page.evaluate(async () => (await import('/js/scene3d.js')).sætTrin('høj'));
@@ -293,11 +304,10 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   tjek('tablet: Høj nået i Kosmos beholdes til Værkstedet og tilbage', (await tilstand()).trin === 'høj');
   // Supernova: shaderne til eksplosionen er lavet, når fænomenet åbnes (før et ryk på 176 ms på telefonen A56)
   await page.evaluate(() => atomlabTest.kosmos.vælg('supernova'));
-  let n = -1;
-  for (let i = 0; i < 30 && n !== (n = await programmer()); i++) await page.waitForTimeout(2000); // til der ikke kommer flere
+  const n = await programmerIRo();
   await page.evaluate(() => { const k = atomlabTest.kosmos; k.trykPå('eksplodere'); k.spol(4); });
-  await page.waitForTimeout(3000);
-  tjek('tablet: "Lad stjernen eksplodere" laver ingen nye shadere', (await programmer()) === n, `${n} → ${await programmer()}`);
+  const efterEksplosion = await programmerIRo(); // (også først, når eksplosionen er tegnet)
+  tjek('tablet: "Lad stjernen eksplodere" laver ingen nye shadere', efterEksplosion === n, `${n} → ${efterEksplosion}`);
   // Den automatiske måling: Testbrowseren er langsom (under 45 billeder/s), så Høj falder tilbage til Basis og bliver der
   await page.evaluate(() => { location.hash = '#vaerksted'; });
   await page.waitForFunction(() => atomlabTest.klar(), null, { timeout: 30000 });

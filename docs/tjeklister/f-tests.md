@@ -46,3 +46,5 @@
 - [ ] En test, der fejler en gang imellem, kan skyldes noget tilfældigt og ikke belastning: Find `Math.random` på testens vej, og tving hvert udfald (`reaktor`, 22. december 2026).
 - [ ] En test, der svinger lige efter et tryk: Forsink den fil, knappen bruger, med `page.route`. Bliver den rød hver gang, er det en fejl i programmet og ikke belastning (`sti`, 23. december 2026).
 - [ ] Et tjek af, at noget sker (fx at et træk drejer billedet), prøves med funktionen slået fra: Så skal det blive rødt (`byg-molekyler`, 23. december 2026).
+- [ ] Størrelser og pladser på noget, der toner eller glider ind, måles først, når animationerne er færdige (`getAnimations({ subtree: true })`), ikke efter en fast pause: Undervejs måles 44 px til 43,99998 (`opdagelser`, 23. december 2026).
+- [ ] "Der kommer ikke flere" (fx shadere) kræver mindst tre tegnede billeder uden nye, ikke kun et antal sekunder (`grafik`, 23. december 2026).

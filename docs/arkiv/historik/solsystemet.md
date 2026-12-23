@@ -1,5 +1,7 @@
 # Historik: Solsystemet og Kosmos
 
+**Flyttet 23. december 2026:** **Senest lavet (23. december 2026): Striberne på Mount Sharp i Gale er væk** (nr. 64 i Ikke afprøvet, status **prøve**, [før og efter](../../review-3d/gale-striber-foer-efter.jpg)). Kilden var ren: Vores værktøj gjorde kortet større med dobbelte søjler ([rodårsagen](../../erfaringer/rodaarsager-grafik.md)). Rettet i `lav_steder.py`, også ved Jezero og i Stå på Mars (Gale). **Mangler stadig fra rillerne (nr. 56):** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
+
 **Flyttet 23. december 2026:** **Senest lavet (23. december 2026): Rillerne i lyset på Mars er væk** (nr. 56 i Ikke afprøvet, [før og efter](../../review-3d/hoejdekort-foer-efter.jpg), [koden](../../kode/solsystem.md)). Højdekortenes formindskede udgaver regnes nu af højden selv, for alle kort. Hvad der er set efter pr. sted, og de lodrette striber i Gale, står i [åbne punkter](../../lige-nu/aabne-punkter.md). **Mangler:** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
 
 **Flyttet 23. december 2026:** **Senest lavet (22. december 2026): Ankomsten fra natsiden til Mars, Jupiter og Saturn** (3D-reviewets nr. 4, status **prøve**, nr. 31 i Ikke afprøvet, [koden](../../kode/ankomst.md)). Undervejs blev en gammel fejl fundet og rettet: Kom Titan ind i billedet langt væk, blev hele 3D-billedet sort i testbrowseren. **Mangler:** målingen på Tab A11. Før den: Solens korona (status prøve, målingen er Ikke afprøvet nr. 20).
