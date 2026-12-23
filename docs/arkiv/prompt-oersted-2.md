@@ -5,8 +5,8 @@
 Navngiv chatten "Videnskabsfolkene · Ørsted Ø1: Forsiden". Ny gren `claude/oersted-1` fra `main`.
 
 ## Læs
-- [drejebog-oersted.md](drejebog-oersted.md) afsnit 1-4, 11, 15 og 16. Resten er til de næste trin.
-- [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md), [kode/opdagelser.md](kode/opdagelser.md) (med `grep` efter `forside`, `lav_portraet` og `lav_skrift`) og N1 i [kode/opdagelser-newton.md](kode/opdagelser-newton.md) som mønster.
+- [drejebog-oersted.md](../drejebog-oersted.md) afsnit 1-4, 11, 15 og 16. Resten er til de næste trin.
+- [lige-nu/videnskabsfolkene.md](../lige-nu/videnskabsfolkene.md), [kode/opdagelser.md](../kode/opdagelser.md) (med `grep` efter `forside`, `lav_portraet` og `lav_skrift`) og N1 i [kode/opdagelser-newton.md](../kode/opdagelser-newton.md) som mønster.
 
 ## Byg
 1. **Bogen på hylden:** `oersted` i `js/data/opdagelser.js` får `titel: 'Den urolige nål'`, `bygget`, `portræt`, `stil` og `tekster`. Uden `forløb` og `scene` (de kommer i Ø2), så "Begynd" er skjult.
@@ -23,5 +23,5 @@ Navngiv chatten "Videnskabsfolkene · Ørsted Ø1: Forsiden". Ny gren `claude/oe
 
 ## Pas på
 - Wikimedia svarer 429, når flere filer hentes lige efter hinanden. Vent mindst 10 sekunder.
-- `/faktatjek` på forsidens tekst mod [faktafilen](fakta-videnskabsfolk/oersted.md). Skriv "1820", ikke en dag.
+- `/faktatjek` på forsidens tekst mod [faktafilen](../fakta-videnskabsfolk/oersted.md). Skriv "1820", ikke en dag.
 - Skriv prompten til Ø2 (turens trin 1-2) til sidst: `docs/prompt-oersted-3.md`.

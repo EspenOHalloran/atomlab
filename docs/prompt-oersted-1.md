@@ -1,6 +1,6 @@
 # Prompt: Ørsteds bog, fakta og drejebog
 
-**Brugt og færdig 23. december 2026.** Næste er [Ø1](prompt-oersted-2.md).
+**Brugt og færdig 23. december 2026.** Næste er [Ø1](arkiv/prompt-oersted-2.md).
 
 *Skrevet 23. december 2026 af orkestrator (17). Jeres go samme dag: "Ja, byg videre natten over, også på Ørsted". Spor Videnskabsfolkene. **Model: Opus. Effort: xhigh** (drejebog og fakta, i stedet for Fable). Kun dokumenter i denne session. Koden kommer i de næste.*
 
