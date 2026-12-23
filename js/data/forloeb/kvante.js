@@ -23,14 +23,9 @@ export const STRIBER = {
   trin: [
     {
       id: 'kugler',
+      // Intet gæt i trin 1, 5 og 6 (B4, docs/plan-faerre-gaet.md PR 4)
       spørg: 'Vi skyder små kugler mod en væg med to sprækker. Hvor rammer de bagvæggen?',
-      gæt: {
-        valg: [
-          { tekst: 'I to striber', efter: 'Prøv det!', svar: 'Ja, én stribe bag hver sprække.' },
-          { tekst: 'Over det hele', efter: 'Prøv det!', svar: 'Kun bag sprækkerne. Resten stopper i væggen.' },
-        ],
-      },
-      gør: 'Hold Skyd nede, til 40 kugler har ramt.',
+      gør: 'Hold Skyd nede, til 40 kugler har ramt, og se, hvor de lander.',
       så: 'To striber, én bag hver sprække. Sådan gør kugler.',
       ord: [],
     },
@@ -80,20 +75,12 @@ export const STRIBER = {
     },
     {
       id: 'maaler',
-      // Rettelse 6 efter prøven 28. november 2026: Måleren står i scenen (slukket), gættene står alene, og "Tænd måleren"
-      // kommer efter gættet
-      spørg: 'Begge sprækker er åbne igen, og over dem sidder en måler. Hvad ser den, når en elektron kommer?',
+      // Rettelse 6 efter prøven 28. november 2026: Måleren står i scenen (slukket). Spørgsmålet er den populære udgave ("to
+      // steder på én gang"), som jeres forventning var (21. november 2026). Før var det et af tre gæt
+      spørg: 'Begge sprækker er åbne igen, og over dem sidder en måler. Ser måleren elektronen ved én sprække eller ved begge på én gang?',
       fokus: 'vaegge',
-      gæt: {
-        alene: true,
-        valg: [
-          { tekst: 'En hel elektron ved én sprække', efter: 'Prøv det!', svar: 'Ja, hver gang.' },
-          { tekst: 'En halv ved hver', efter: 'Prøv det!', svar: 'Nej, altid en hel ved én af dem.' },
-          // Den populære udgave ("to steder på én gang"), som jeres forventning var (21. november 2026)
-          { tekst: 'En hel ved begge på én gang', efter: 'Prøv det!', svar: 'Nej. Lamperne blinker aldrig begge for den samme elektron.' },
-        ],
-      },
-      gør: 'Tænd måleren, og se lamperne over sprækkerne.',
+      // Det mærkelige er, at striberne forsvinder, så gør peger også på dem
+      gør: 'Tænd måleren. Hold øje med lamperne over sprækkerne og med striberne på bagvæggen.',
       // Rettelse 1 efter prøven 1. december 2026 (docs/proeven-svar-2026-12.md): sig hvorfor striberne forsvinder. Mønstret
       // er stadig ÉN bred bunke (E7 afsnit 3 punkt 1), så Så nævner ikke kuglerne, og mere siger, hvorfor det ikke er som dem. Faktatjek i
       // docs/fakta-kvantefysik/faktatjek-rettelser.md
@@ -107,15 +94,11 @@ export const STRIBER = {
       id: 'boelgen',
       spørg: 'Nu tegner vi elektronens bølge. Hvad finder bagvæggen, når bølgen når frem?',
       fokus: 'vaegge',
-      gæt: {
-        valg: [
-          { tekst: 'En udtværet elektron', efter: 'Prøv det!', svar: 'Nej. Bølgen er bredt ud, men elektronen findes ét sted.' },
-          { tekst: 'Én hel prik ét sted', efter: 'Prøv det!', svar: 'Ja. Bølgen bestemmer kun chancen for hvor.' },
-          { tekst: 'To prikker, én fra hver sprække', efter: 'Prøv det!', svar: 'Nej. Bølgen gik gennem begge, men der kommer kun én prik.' },
-        ],
-      },
-      gør: 'Skyd én elektron ad gangen, og se bølgen.',
+      gør: 'Skyd én elektron ad gangen, og se, hvad der sker, når bølgen når bagvæggen.',
       så: 'Bølgen går gennem begge sprækker og breder sig ud. Men elektronen bliver fundet ét sted, oftest hvor bølgen er stærk.',
+      // Det bedste fra de tre gamle svar
+      mereSpørg: 'Bliver elektronen så delt i to?',
+      mere: 'Elektronen bliver aldrig delt. Hver gang kommer der kun én hel prik, selvom bølgen gik gennem begge sprækker. Bølgen bestemmer chancen for, hvor prikken kommer: stor, hvor bølgen er stærk, og næsten ingen, hvor den slukker sig selv.',
       ord: [],
     },
   ],

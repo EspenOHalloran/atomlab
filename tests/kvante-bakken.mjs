@@ -30,8 +30,8 @@ const fælder = ['låner', 'graver', 'for langsom', 'hurtigere end lyset', '1.83
 // Et tal for chancen står kun med "I spillet" (formlen er enkel, "Ærligt talt" siger det nøjagtige tal)
 const talUdenSpil = tekster.filter((t) => /\d+ ud af/.test(t) && !/I spillet/.test(t));
 const ordMangler = BAKKEN.trin.flatMap((t) => t.ord).filter((id) => !ORDBOG.some((o) => o.id === id));
-tjek('teksterne: 4 trin, højst to sætninger (mere tre), opsamlingen, ingen fælder eller elektronens tal, tal kun "i spillet", ordene findes',
-  BAKKEN.trin.length === 4 && !lange.length && !langeMere.length && sætningerI(BAKKEN.opsamling.hvorfor) <= 2 && sætningerI(BAKKEN.opsamling.betydning) <= 3
+tjek('teksterne: 4 trin, gæt kun i trin 2 og 3 (B4), højst to sætninger (mere tre), opsamlingen, ingen fælder eller elektronens tal, tal kun "i spillet", ordene findes',
+  BAKKEN.trin.length === 4 && BAKKEN.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'proton,tyk' && !lange.length && !langeMere.length && sætningerI(BAKKEN.opsamling.hvorfor) <= 2 && sætningerI(BAKKEN.opsamling.betydning) <= 3
   && !fælder.length && !talUdenSpil.length && !ordMangler.length && FORLØB.includes(BAKKEN) && BAKKEN.trin.every((t) => t.mereSpørg ? t.mere : true),
   JSON.stringify({ lange, langeMere, fælder, talUdenSpil, ordMangler }));
 
