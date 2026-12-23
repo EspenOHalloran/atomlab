@@ -55,7 +55,7 @@ export function lavLineal({ kort, g, rolig, tekster: T, størrelse, start, klods
     for (let i = STEDER.length - 1; i >= 0; i--) {
       const s = STEDER[i], e = steder[i], x = xAf(b, s.r), br = e.offsetWidth, række = Boolean(s.under);
       // skub: navnet står midt for mærket (0), til venstre (-1) eller til højre for det (1), så to naboer ikke rammer hinanden
-      const venstre = Math.min(klem(x - br / 2 + (s.skub ?? 0) * (br / 2 - 12), 0, b.W - br), næste[række] - br - 4);
+      const venstre = Math.max(0, Math.min(klem(x - br / 2 + (s.skub ?? 0) * (br / 2 - 12), 0, b.W - br), næste[række] - br - 4));
       næste[række] = venstre;
       e.style.left = `${venstre}px`;
       e.style.top = s.under ? `${b.bund - 42}px` : '-3px';
