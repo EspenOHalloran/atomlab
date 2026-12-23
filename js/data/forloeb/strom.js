@@ -19,8 +19,8 @@ export const NÅLEN = {
       gæt: {
         valg: [
           { tekst: 'Ingenting', efter: 'Prøv det!', svar: 'Det lyder rimeligt, for kobber er ikke magnetisk. Men strømmen ændrer noget.' },
-          { tekst: 'Den løftes op mod ledningen', efter: 'Prøv det!', svar: 'Noget flytter nålen, men ikke op mod ledningen. Den drejer til siden.' },
           { tekst: 'Den drejer til siden', efter: 'Prøv det!', svar: 'Rigtigt, og ingen rører den.' },
+          { tekst: 'Den løftes op mod ledningen', efter: 'Prøv det!', svar: 'Noget flytter nålen, men ikke op mod ledningen. Den drejer til siden.' },
         ],
       },
       gør: 'Tryk på afbryderen ved den gule ring.',

@@ -15,6 +15,8 @@ const SCENER = {
   halv: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 7; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.3); } }, s: 0.4, vent: 0 },
   blomst: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } }, s: 1.0, vent: 0 },
   ringe: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } }, s: 5 },
+  // Kortet "Det så du" efter en hel tur
+  slut: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } l.spol(6); setTimeout(() => document.querySelector('#strom .fl-næste').click(), 2500); }, s: 1, vent: 4500 },
   lab: { gør: (l) => l.tænd(true), s: 5 },
   felt: { gør: (l) => { l.tænd(true); l.visFelt(true); }, s: 5 },
   tæt: { gør: (l) => { l.tænd(true); l.ampere(5); l.højde(1); }, s: 5 },

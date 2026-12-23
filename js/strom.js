@@ -14,6 +14,7 @@ import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, f
 import { NÅLEN } from './data/forloeb/strom.js';
 import { PANEL, KORT, MERE, ÆRLIGT, STRØM, AFSTANDE, udslag, panelFor } from './data/strom.js';
 import { lavNålebord, NÅL, FRI_HØJDE } from './strom/bord.js';
+import { YDRE } from './strom/felt.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
 
@@ -128,7 +129,9 @@ function opdater(dt) {
 // På en høj og smal skærm står kameraet højere oppe.
 const VINKEL = { hele: [0.05, 0.66], lab: [0.05, 0.62], felt: [-0.62, 0.42], ringe: [-1.0, 0.24] };
 const HELE = [[-8.4, 0, -1], [8.4, 0, -1], [-7, 3.9, -1.4], [7, 3.9, -1.4], [-7.4, 0, 5.8], [8.2, 0, 5.8]];
-const RINGE = [[0, 1.4, -4.4], [0, 1.4, 2.4], [0, 8.4, -4.4], [0, 8.4, 2.4], [4.8, 1.6, -2.6], [4.8, 1.6, 0.6], [4.8, 8.3, -2.2]];
+// Ringenes yderste punkter i hver ende af ledningen (r: den yderste ring og en halv lille nål)
+const R = YDRE + 0.3;
+const RINGE = [-4.8, 0, 4.8].flatMap((x) => [[x, FRI_HØJDE - R, NÅL.z], [x, FRI_HØJDE + R, NÅL.z], [x, FRI_HØJDE, NÅL.z - R], [x, FRI_HØJDE, NÅL.z + R]]);
 const STEDER = { hele: HELE, lab: HELE, felt: [...HELE, [-4.4, 6.2, -1], [4.4, 6.2, -1]], ringe: RINGE };
 const retning = (om, op, v = new THREE.Vector3()) => v.set(-Math.sin(om) * Math.cos(op), Math.sin(op), Math.cos(om) * Math.cos(op));
 

@@ -52,7 +52,7 @@ const synlig = (page, sel) => page.evaluate((s) => { const e = document.querySel
   await genindlæs();
   tjek('og har man selv lukket det, huskes det', !(await åben()));
   const andre = {};
-  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'lys', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'kosmos']) {
+  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'lys', 'strom', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'kosmos']) {
     await page.evaluate((i) => { location.hash = `#${i}`; }, id);
     await page.waitForFunction((i) => document.querySelector(`#${i}:not(.skjult)`), id);
     const fremme = await page.evaluate((i) => atomlabTest.paneler.valg(i).højre && !document.getElementById(i).classList.contains('skjul-højre'), id);

@@ -13,3 +13,6 @@ til et kvadrat på 640×640 (ca. 30 KB, højst 90 KB). Motivet skal stå i de ø
 
 `stenen-og-maanen.jpg` (22. december 2026): trin 2, lige før stenen er tilbage ved bjerget. Tegningen er klippet ud og sat øverst
 på et stykke af samme papir, så turens navn har plads nederst.
+
+`naalen.jpg` (23. december 2026): trin 3 i Strøm og magneter, når ringene af små nåle har bredt sig ud. Scenen blev spolet frem med
+`atomlabTest.strom.spol()`, før billedet blev taget.

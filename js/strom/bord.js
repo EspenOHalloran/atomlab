@@ -431,17 +431,18 @@ export function lavNålebord() {
     nålSkær.position.copy(nål.position);
     nålSkær.material.opacity = 0.13 * styrke;
     felt.opdater(dt, { strøm: strømNu, højde });
-    // Ringen: ligger på bordet om det, man skal trykke på, eller vender mod kameraet om nålen
+    // Ringen: ligger vandret om midten af det, man skal trykke på (lå den på bordet, så den ud til at stå under tingen), eller vender mod
+    // kameraet om nålen
     const mat0 = ring.material;
     mat0.opacity += ((ringVed ? 0.7 + 0.3 * Math.sin(ur * 4.2) : 0) - mat0.opacity) * (1 - Math.exp(-dt / 0.12));
     if (ringVed) {
-      const r = { afbryder: 2.75, batteri: 3.7, naal: 1.45 }[ringVed];
+      const r = { afbryder: 2.75, batteri: 3.5, naal: 1.45 }[ringVed];
       ring.scale.setScalar(r * (1 + 0.04 * Math.sin(ur * 4.2)));
       if (ringVed === 'naal') {
         ring.position.copy(nål.position);
         ring.quaternion.copy(kamera.quaternion);
       } else {
-        ring.position.set(ringVed === 'batteri' ? BATTERI.x : 4.4, 0.06, BATTERI.z);
+        ring.position.set(ringVed === 'batteri' ? BATTERI.x : 4.4, 1.1, BATTERI.z);
         ring.rotation.set(-Math.PI / 2, 0, 0);
       }
     }

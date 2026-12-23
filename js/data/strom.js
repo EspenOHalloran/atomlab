@@ -69,7 +69,7 @@ export function panelFor(strøm, grader) {
 export const KORT = [
   {
     id: 'orsted', spørgsmål: 'Hvordan ved vi det?',
-    svar: 'H.C. Ørsted var professor i København. I vinteren 1819-1820 lod han strøm løbe i en metaltråd tæt ved en kompasnål, mens han underviste, og nålen rørte sig. Virkningen var svag, så han prøvede igen med et større batteri og med vidner. I juli 1820 sendte han fire sider på latin til forskere i hele Europa, og få måneder efter var mange i gang med at undersøge det.',
+    svar: 'H.C. Ørsted var professor i København. I vinteren 1819-1820 lod han strøm løbe i en metaltråd tæt ved en kompasnål, mens han underviste, og nålen rørte sig. Virkningen var svag, så han prøvede igen med et større batteri og med vidner. I juli 1820 sendte han fire sider på latin til forskere i hele Europa, og allerede i september var forskere i Paris i gang med at undersøge det.',
   },
   {
     id: 'tvaers', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
@@ -85,7 +85,7 @@ export const MERE = [
 ];
 
 export const ÆRLIGT = [
-  '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de kun nogle centimeter i timen. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
+  '<b>Elektronerne</b> er tegnet alt for store og alt for hurtige. I en rigtig ledning kravler de langsommere end en snegl. Hele rækken bliver skubbet næsten på én gang, så nålen drejer med det samme alligevel.',
   '<b>De små nåle</b> viser kun ledningens eget magnetfelt. Her er Jordens træk slukket, og nålene kan dreje alle veje. En rigtig kompasnål kan kun dreje rundt på sit bord.',
-  '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Prøver du det selv, så brug et almindeligt AA-batteri, aldrig et genopladeligt, og hold kun forbindelsen et øjeblik.',
+  '<b>Batteriet</b> leverer den strøm, du vælger. Et rigtigt batteri bliver varmt og hurtigt fladt, når dets to ender forbindes med en ledning. Vil du prøve det selv, så gør det sammen med en voksen, med ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium. Slip igen efter et par sekunder, for både ledning og batteri kan brænde fingrene.',
 ];
