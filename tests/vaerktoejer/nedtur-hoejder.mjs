@@ -6,6 +6,7 @@
 //   FLIMMER=1 måler flimmer ved hver højde: kameraet synker 0,1 % ad gangen i 5 skridt (under en pixel), og tallene er den
 //   gennemsnitlige første og anden forskel (gråtoner af 255) og anden delt med første: Noget, der glider jævnt, giver et
 //   lille forhold, også når det er skarpt. Noget, der blinker, giver et stort (ren støj: ca. 1,5-1,7).
+//   TID=1 måler tiden pr. billede (medianen af 15). Testbrowseren har intet grafikkort: brug den kun til før og efter.
 // Billederne lægges i tests/billeder/maaner/nedtur/ som <navn>-<måne>-<højde>.png.
 import { mkdirSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -68,6 +69,11 @@ for (const måne of MÅNER) {
         return `første ${(f1 / n).toFixed(2)}, anden ${(sum / n).toFixed(2)}, forhold ${(sum / f1).toFixed(2)}`;
       }, serie);
     }
+    if (process.env.TID === '1') flimmer += await fm(() => new Promise((ok) => {
+      const t = []; let sidst = performance.now();
+      const f = (nu) => { t.push(nu - sidst); sidst = nu; if (t.length < 17) requestAnimationFrame(f); else ok(` ${t.slice(2).sort((a, b) => a - b)[7].toFixed(0)} ms pr. billede`); };
+      requestAnimationFrame(f);
+    }));
     console.log(måne, h, `${k.højde.toFixed(0)} m, kompas ${k.kompas.toFixed(0)}°, blik ${k.vinkel.toFixed(0)}°`, flimmer);
   }
   if (process.env.STAA === '1') {
