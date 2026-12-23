@@ -1,6 +1,6 @@
 # Prompt: Orkestrator, 23. december 2026 (24)
 
-*Skrevet af orkestratoren (23), session_01VDmQu9VLxaSetwpkMwGA88 (led 0 af 8, startet af brugeren), 23. december 2026 kl. 21.55. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-23dec-23.md](prompt-orkestrator-23dec-23.md).*
+*Skrevet af orkestratoren (23), session_01VDmQu9VLxaSetwpkMwGA88 (led 0 af 8, startet af brugeren), 23. december 2026 kl. 22.15. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-23dec-23.md](prompt-orkestrator-23dec-23.md).*
 
 Navngiv chatten "Orkestrator · 23. december (24)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og [orkestrator-status.md](orkestrator-status.md) (kun "Hvad kører, og hvad venter", med `cut`). Orkestratoren bygger ikke selv.
 
@@ -22,9 +22,14 @@ Navngiv chatten "Orkestrator · 23. december (24)". Læs [prompt-orkestrator.md]
 2. **Bohr: go** til de fire anbefalinger. B1 med [prompten](prompt-bohr-2.md) (Opus, high). Startes, når de ustabile tests er merget (begge retter i `tests/opdagelser.mjs`).
 3. **Einsteins breve:** Princetons side er åbnet af brugeren, men viser dem ikke længere gratis (#923). Bogen bygges uden citater fra dem. Brevet fra 1920 kan lånes på archive.org (*Niels Bohr Collected Works* bd. 3).
 
+4. **Kvantebænken: venter på svar.** Skal den fra Blender være den, alle får? Billederne er sendt. Anbefaling: ja, hvis den kører glat på Tab A11. Skiftet er en lille PR (Opus, high).
+
+## Hold øje med
+Småting · Forsidens hvide baggrund (`claude/negativ-dt`, session_01VDmQu9PSWCZ6tgbHLW56RX) meldte kl. 21.26, at rettelsen virker, og at testene kører, men kl. 22.10 var grenen stadig ikke pushet. Spørg den, hvad der mangler: Forsiden B venter på den.
+
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).**
-1. **Kvantebænken i Blender** (nr. 69), session 3. Når den er merget: send sammenligningen til brugeren, skriv prompten til Lys og farver efter samme mønster, og start den uden at vente på dommen. Arkivér så også session 2 (session_01VDmQu9GGuMtj7YUknxZ4es).
+1. **Lys og farver i Blender** (nr. 2 i køen) er det første, du gør: Kvantebænken er merget (#925), så en plads er fri. Skriv prompten efter mønstret i [prompt-kvante-blender-1.md](arkiv/prompt-kvante-blender-1.md) og erfaringerne i [erfaringer/blender.md](erfaringer/blender.md), og del den fra starten i to sessioner (model, så måling, test og sammenligning), for kvantebænken brugte tre. Start den uden at vente på brugerens dom. Arkivér kvantebænkens session 2 og 3 (session_01VDmQu9GGuMtj7YUknxZ4es og session_01VDmQu8D5tRWySci6qH5WCq).
 2. **Forsiden B** og **Bohr B1** (begge har go, se ovenfor), hvis de ikke allerede kører.
 3. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads er fri og intet ovenfor kan startes, fx Europas skygger.
 4. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.

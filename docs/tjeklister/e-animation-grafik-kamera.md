@@ -3,6 +3,7 @@
 **Læs også den del, der passer** (tjeklisten blev delt efter emne 23. december 2026): **[E2. Kloder, kort, billeder og landskaber](e2-kort-og-landskaber.md)** og **[E3. Shadere, lys, skygger og luft](e3-shadere-lys-skygger.md)**. Nye punkter skrives i den del, hvor emnet hører til.
 
 ## Animation, hukommelse og fælles funktioner
+- [ ] **Blender?** (jeres regel 23. december 2026, gælder alt nyt 3D): Det er vurderet efter [listen](../erfaringer/blender.md), før der blev bygget, og valget og grunden står i planen eller PR'en.
 - [ ] **Wow-runden** (stilguiden C1, jeres ønske 3. december 2026): Wow-øjeblikket er skrevet ned, der er skærmbilleder før og efter, og det er forbedret mindst én gang (lys, glød, partikler, kamera eller timing). Det holder budgettet i retning.md og ser stadig godt ud med `LAV_KVALITET` og `ROLIG`.
 - [ ] "Reducer bevægelse" (`ROLIG`) er respekteret: kamerature, lysglimt og blød rulning.
 - [ ] Pause: alt bevægeligt bruger `dt` og `tid`, som det får, og ikke `performance.now()`. Søg efter `performance.now`, når noget skal kunne sættes på pause. Det gælder også uret i en kort rejse eller fortælling med faser: Med uret på væggen springer et langsomt første billede (shaderne laves) en fase over (Rejsen ind i Solen, rettet 29. november 2026).

@@ -579,7 +579,7 @@ function tegnSkilt() {
 const tPeg = new THREE.Vector3();
 function tegnPeg() {
   const el = $('kvPeg');
-  const vis = aktiv && v.slags === 'boelger' && !bænk.vandTændt();
+  const vis = aktiv && bænk.klar() && v.slags === 'boelger' && !bænk.vandTændt();
   if (bænk.mærkeVist() !== vis) bænk.mærke(vis);
   if (el.hidden === vis) el.hidden = !vis;
   if (!vis) return;
@@ -618,7 +618,7 @@ const IKON = {
 const tVis = new THREE.Vector3();
 const visTegnet = {};
 function tegnVisning() {
-  const tekster = aktiv ? visning({ ...v, bølgen: bølgeNu() }) : null;
+  const tekster = aktiv && bænk.klar() ? visning({ ...v, bølgen: bølgeNu() }) : null;
   const r = $('kvanteVindue').getBoundingClientRect();
   const c = verden.renderer.domElement.getBoundingClientRect();
   // Den side af bordet (z), der vender mod kameraet. Ser kameraet på et fokus i turen (M4), står mærkerne ved fokussets
@@ -1129,6 +1129,7 @@ export function testAdgang() {
     detektor: () => bænk.detektor(),
     // Lampen over bænken (js/kvante/lampe.js): tændt, dæmpet (0-1), styrken, og hvor mange gange skyggen er regnet
     lampe: () => bænk.lampeNu(),
+    blender: () => bænk.blender(),
     iLuften: () => bænk.iLuften(),
     holder: () => holder,
     // Mønstret på bagvæggen: felterne, antal toppe og mørke striber

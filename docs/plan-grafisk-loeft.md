@@ -64,7 +64,7 @@
 **Lavet samme dag:** Alle får bordet. Elektromagneten har batteriet, afbryderen, stativet og sømmet fra Blender. Tre af svaghederne under "Ikke bedre" er rettet: Klemmerne er blanke (de var bagt det forkerte sted), stængerne er gyldne i stedet for orange, og bordets forkant er lysere. Pc'en henter nu 1,4 MB og tabletten 0,65 MB. Spolen og vindmøllen er stadig de gamle former på det nye bord.
 
 **Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Jeres go til alle fem kom samme dag, se "Køen" nedenfor**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
-1. **Kvantebænken. Jeres go 23. december 2026: "Ja, lav kvantebænken i Blender"** ([prompten](prompt-kvante-blender-1.md)) (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
+1. **Kvantebænken. Jeres go 23. december 2026: "Ja, lav kvantebænken i Blender"** ([prompten](arkiv/prompt-kvante-blender-1.md)) (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
 2. **Lys og farver** (`js/lys/bord.js`): bordet er næsten sort, og lampen, sprækken, prismet og holderne er enkle former. Lysstrålerne bliver i koden. Lyset skifter farve, så bagningen skal kunne dæmpes.
 3. **Ild** (`js/ild/bord.js`, `js/ild/gryde.js`): stage, gasbrænder, hane, gryde og bord. Kun former og overflader fra Blender. Flammens lys bliver i browseren, så det kan ikke bages.
 4. **Huygens-sonden** (`js/maaner/nedtur.js`): en rigtig ting, der findes fotos og tegninger af, og turens hovedperson. Billig, men kræver kildetjek.
@@ -72,13 +72,46 @@
 
 **Lige udenfor:** kælderen i Wien i gåden om tyngdekraften (ser allerede godt ud). **Nej til:** atomer, molekyler, celler, batteriets indre, reaktoren, plasma og kloder.
 
+## Kvantebænken: dommen (23. december 2026)
+**Se selv:** [kvantebaenk.jpg](blender-proeve/kvantebaenk.jpg) (hele bænken, kilden og væggen) og [kvantebaenk-tablet.jpg](blender-proeve/kvantebaenk-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye bænk: https://espenohalloran.github.io/atomlab/?baenk=blender#kvante. Den i dag: https://espenohalloran.github.io/atomlab/#kvante.
+
+**Kort:** Klart flottere, også når man ser hele bænken. Forskellen er større end ved Ørsteds bord, fordi bænken i dag er grå klodser. Den ligner nu et apparat, nogen har bygget.
+
+**Striberne er hverken bedre eller dårligere:** De er målt helt ens på pc, tablet og telefon (lys stribe og mørkt sted 214 og 19 på pc, 222 og 66 på tablet, 231 og 156 på telefon, både i dag og med Blender). Forskellen på tabletten i det første tal (155 mod 162) kom af, at kameraet drev lidt mellem de to billeder.
+
+**Bedre:**
+- Kilden er en tromle af lak og messing med køleribber og et rør med et rigtigt hul. Væggen har en ramme, kanter af stål om sprækkerne og et hus, som lukkeren glider ned fra.
+- Sprækkerne er lettere at se: Der er mørkere igennem dem (12 mod 20 ud af 255), og de har en kant.
+- Bordet er mørkere end i dag, mens der er striber (38 mod 57), så skærmen fylder mere i billedet.
+- Vandet har fået en motor, en bro og en kant, så man kan se, hvad der laver bølgerne.
+
+**Ikke bedre:**
+- Kuglernes skygger er sværere at se på det mørke træ end på det grå bord.
+- Væggens plader er stadig store og tomme, og tæt på ses en svag linje, hvor de mødes. Husene over sprækkerne er brune kasser uden detaljer.
+- Ved vandet er bordets ene ende gullig af lampen og trækker lidt opmærksomhed.
+- Bænken svæver stadig i rummet. Prikkerne, vandet, kuglerne og stjernerne er de samme.
+- Første gang skal den hentes, så der kan stå "Henter bænken …" et øjeblik.
+
+**Hvad det koster:**
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 1,01 MB | 0 | 0,44 MB |
+| Tegnekald | 19 | 15 | 19 | 15 |
+| Trekanter | 9.400 | 37.000 | 9.400 | 23.000 |
+| Billeder i grafikkortet | 0 | 28 MB | 0 | 7 MB |
+| Formerne | 0,8 MB | 1,4 MB | 0,4 MB | 0,7 MB |
+
+*(Målt i testbrowseren med 3.000 elektroner på skærmen. Træet og rummet deles med Ørsteds bord, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 69 i [Ikke afprøvet](ikke-afproevet.md).)* Tre sessioner. En ny bagning tager ca. 9 minutter.
+
+**Anbefaling:** Kører den lige så glat på Tab A11, så lad den blive den bænk, alle får. Det er en lille PR.
+
 ## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
 **Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
 
 | Nr. | Hvad | Spor | Hvorfor her | Prompt |
 |---|---|---|---|---|
-| 1 | Kvantebænken | Kvantefysik | Størst gevinst | i gang: Det fælles er delt ud, modellen er næste ([prompt 2](prompt-kvante-blender-2.md)) |
-| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | skrives, når 1 er merget |
+| 1 | Kvantebænken | Kvantefysik | Størst gevinst | **bygget 23. december 2026**, vises kun med `?baenk=blender`. **Jeres valg samme dag: "Ja", alle skal have den** ([prompten](prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
+| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | [prompten](prompt-lys-blender-1.md), startet 23. december 2026 |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
