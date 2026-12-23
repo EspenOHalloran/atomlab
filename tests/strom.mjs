@@ -533,7 +533,7 @@ await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(asyn
 }));
 // Links begge veje (PR 4). Et link åbner det bord, det nævner, og springer turen over, selv om den ikke er taget
 {
-  const t = await åbn({ viewport: { width: 1280, height: 800 } }, false);
+  const t = await åbn({ viewport: { width: 1280, height: 800 } });
   const nu = () => t.evaluate(() => { const l = atomlabTest.strom; l.spol(0.5); return { lab: l.lab(), kører: l.forløb.kører() ?? null, strøm: l.tilstand().strøm, felt: l.tilstand().felt }; });
   const klar = (lab) => vent(t, (x) => atomlabTest.aktiv() === 'strom' && atomlabTest.strom.synlig() && atomlabTest.strom.lab() === x, lab);
   const til = async (skærm) => { await t.evaluate((x) => { location.hash = `#${x}`; }, skærm); return vent(t, (x) => atomlabTest.aktiv() === x && !document.getElementById(x).classList.contains('skjult'), skærm); };
