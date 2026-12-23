@@ -6,7 +6,7 @@
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsteds faktagrundlag og drejebog** (Opus xhigh i stedet for Fable, kun dokumenter): [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) med de fire sider fra 1820 oversat, og [drejebog-oersted.md](../drejebog-oersted.md) "Den urolige nål" (turen i fire trin, gåden "Fire svar", alle fire sider og seks byggetrin, Ø1-Ø6). De seks valg i afsnit 16 er taget af orkestratoren og kan ændres af jer. Intet er bygget.
+**Senest lavet (23. december 2026): Ørsteds faktagrundlag og drejebog** (Opus xhigh i stedet for Fable, kun dokumenter): [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) med de fire sider fra 1820 oversat, og [drejebog-oersted.md](../drejebog-oersted.md) "Den urolige nål" (turen i fire trin, gåden "Fire svar", alle fire sider og seks byggetrin, Ø1-Ø6). De seks valg i afsnit 16 har jeres go (23. december 2026, givet i orkestratorens chat): "Det er fine valg, byg bare videre på Ørsted". Intet er bygget.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -16,7 +16,7 @@
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
-6. **Ørsted** (bog nr. 4): Næste er **Ø1 Forsiden** ([prompten](../prompt-oersted-2.md), Opus høj, ny session) efter et go.
+6. **Ørsted** (bog nr. 4): Næste er **Ø1 Forsiden** ([prompten](../prompt-oersted-2.md), Opus høj, ny session). Jeres go er givet.
 7. **Derefter** venter Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
