@@ -798,7 +798,7 @@ export function lavBænk() {
       import_ ??= import('./baenk-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
     },
     klar: () => gruppe.visible, // falsk, mens bænken hentes (så er mærkerne også væk)
-    blender: () => (VIL_HAVE ? { på: Boolean(ny), teksturer: ny?.teksturer() ?? [] } : null), // (til testen og målingen)
+    blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [] } : null), // (til testen og målingen)
     lampeNu: () => bordlampe.tilstand(), // (til testen)
     t,
     trykKasser,

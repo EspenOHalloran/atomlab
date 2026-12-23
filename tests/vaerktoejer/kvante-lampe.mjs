@@ -1,7 +1,7 @@
 // Lampen og skyggerne på kvantebænken (3D-reviewets nr. 5): billeder af hvert trin i turen og af laboratoriet, hvor tydelige
 // striberne er på detektoren, og hvad skyggen koster. Med FOER=<adresse> (fx main i et git worktree på en anden port) kommer
 // billederne før og efter ved siden af hinanden.
-// SCENE=1: kun 3D-billedet uden panelerne. BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
+// TAL=1: skriver også tegnekald, trekanter, hukommelse og hvor meget der er hentet. SCENE=1: kun 3D-billedet uden panelerne. BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
 // Brug: [FOER=http://localhost:8766] node tests/vaerktoejer/kvante-lampe.mjs [pc|tablet|telefon] [scene …]   (tests/billeder/kvante-lampe)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -43,6 +43,8 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
   p.setDefaultTimeout(120000);
   p.on('pageerror', (e) => console.log('pageerror', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
+  let bytes = 0;
+  p.on('response', (r) => { if (/\/billeder\/(strom|kvante)\//.test(r.url())) bytes += Number(r.headers()['content-length'] ?? 0); });
   const ud = {};
   for (const navn of navne) {
     const s = SCENER[navn];
@@ -113,6 +115,34 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
     ud[navn] = { tal, billede, mål };
     delete tal.url;
   }
+  if (process.env.TAL) console.log(ekstra ? 'Blender' : 'I dag  ', JSON.stringify(await p.evaluate(async () => {
+    const { renderer: r, scene, kamera } = (await import('/js/scene3d.js')).verden;
+    clearInterval(globalThis.tegner);
+    r.info.autoReset = false;
+    r.info.reset();
+    r.render(scene, kamera);
+    const { calls, triangles } = r.info.render;
+    r.info.autoReset = true;
+    // Bænkens billeder (bredde × højde × 4 byte og de formindskede udgaver) og former
+    const sete = new Set();
+    let mb = 0, geo = 0;
+    const tæl = (t) => {
+      if (!t?.isTexture || !t.image || sete.has(t)) return;
+      sete.add(t);
+      mb += (t.image.width * t.image.height * (t.type === 1016 ? 8 : 4) * (t.generateMipmaps ? 1.333 : 1)) / 1e6; // (1016: 16 bit pr. farve)
+    };
+    let ramme = null;
+    scene.traverseVisible((o) => { if (o.isLineLoop) ramme ??= o; });
+    ramme.parent.traverse((o) => {
+      if (o.geometry && !sete.has(o.geometry)) {
+        sete.add(o.geometry);
+        for (const a of [...Object.values(o.geometry.attributes), o.geometry.index]) if (a) geo += (a.array ?? a.data.array).byteLength;
+      }
+      for (const m of [o.material].flat()) if (m) for (const t of Object.values(m)) tæl(t);
+    });
+    for (const t of atomlabTest.kvante.blender()?.teksturer ?? []) tæl(t);
+    return { tegnekald: calls, trekanter: triangles, billederMB: +mb.toFixed(1), formerMB: +(geo / 1e6).toFixed(2), shadere: r.info.programs.length };
+  })), `hentet: ${(bytes / 1e6).toFixed(2)} MB`);
   await ctx.close();
   return ud;
 }

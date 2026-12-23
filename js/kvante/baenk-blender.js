@@ -133,6 +133,7 @@ async function hentPynt() {
       maskine.position.y = maskine.userData.y + dele.stang.position.y;
     },
     teksturer: () => [trae, flade, lys, kontakt, rum],
+    lysNu: () => uLampe.value,
   };
 }
 
