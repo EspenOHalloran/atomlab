@@ -15,8 +15,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const ord = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const [A1, A2, A3] = REJSEN_I_TID.trin;
 const ordbog = new Set(ORDBOG.map((o) => o.id));
-tjek('teksterne: 3 trin med gæt, Spørg ≤ 30 ord (A1, jeres tekst 8. december 2026) og ellers ≤ 20, Så ≤ 23, fagordene i Ordbogen, kortet "Er det målt?" findes',
-  REJSEN_I_TID.trin.length === 3 && REJSEN_I_TID.trin.every((t) => t.gæt && ord(t.så) <= 23 && ord(t.spørg) <= (t === A1 ? 30 : 20))
+tjek('teksterne: 3 trin, kun A1 har et gæt med ét rigtigt svar, Spørg ≤ 30 ord (A1, jeres tekst 8. december 2026) og ellers ≤ 20, Så ≤ 23, fagordene i Ordbogen, kortet "Er det målt?" findes',
+  REJSEN_I_TID.trin.length === 3 && REJSEN_I_TID.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'flyv' && A1.gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1 && REJSEN_I_TID.trin.every((t) => ord(t.så) <= 23 && ord(t.spørg) <= (t === A1 ? 30 : 20))
   && REJSEN_I_TID.trin.flatMap((t) => t.ord).every((id) => ordbog.has(id)) && Boolean(HVORFOR.tidMaalt));
 const alder = (lysår, n) => { const r = T.rejse(lysår, n); return [Math.floor(T.START_ALDER + r.skibÅr), T.tvillingAlder(r.jordÅr)]; };
 tjek('tallene: TRAPPIST-1 ved 99,99 % giver 14 og 94, Alpha Centauri ved 50 % 28 og 30 og ved 99,99 % 13 og 21',
@@ -71,7 +71,6 @@ await page.screenshot({ path: `${UD}/a1-saa.png` });
 
 // A2: flyv igen og se "Dit ur" undervejs: rejsen holder pause imens
 await page.click('#kosmos .forløb-linje [data-nav="næste"]');
-await page.click('#kosmos .forløb-linje .fl-gæt >> nth=1');
 // Først en tur uden "Dit ur": ved landingen kommer et vink (Fable E14), og ⏩ hedder "Spol frem"
 await knap('flyv');
 const spolTekst = await page.textContent('#kosmos .forløb-linje [data-knap="hurtig"]');
@@ -98,7 +97,6 @@ tjek('A2: hjemme igen, og Så nævner tidsforlængelse', /tidsforlængelse/.test
 
 // A3: først 50 %, så 99,99 % til Alpha Centauri
 await page.click('#kosmos .forløb-linje [data-nav="næste"]');
-await page.click('#kosmos .forløb-linje .fl-gæt >> nth=0');
 f = await F();
 const låst = await page.isDisabled('#kosmos .forløb-linje [data-knap="naesten"]');
 tjek('A3: Alpha Centauri ved 50 %, og 99,99 % er låst, til man har fløjet med 50 %', f.mål === 'alpha' && f.ni === 0 && låst, JSON.stringify(f));

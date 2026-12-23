@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (23. december 2026): Færre gæt PR 5, Liv og Begyndelsen** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fem ture, fra 15 gæt til 6:** "Opskriften i dig" (gæt i trin 3), "Hvad står der i opskriften?" (trin 4), "Kopien" (trin 3), "Fejlen, der hjalp" (trin 1 og 4) og "Begyndelsen" (trin 1). Hvert gæt har ét rigtigt svar. Scenerne er som før.
+- **"Hvad står der i opskriften?" trin 4 og 5 er skrevet om sammen:** Trin 4 spørger kun, hvor meget af kæden der ændrer sig, når A bliver til T. Trin 5 spørger, om det sker hver gang, og man ser det selv.
+- **Nyt "Hvorfor på langs?"** i Kopien trin 1 (fra et af de gamle svar).
+- Prøven er nr. 41 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Færre gæt PR 4, Kvante og Batteri** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fire ture, fra 17 gæt til 8:** "Prikker bliver til striber" (gæt i trin 3 og 4), "Atomets toner" (trin 2 og 4), "Gennem bakken" (trin 2 og 3) og "Hvor kommer strømmen fra?" (trin 2 og 4, begge skrevet om til to svar). Hvert gæt har ét rigtigt svar.
 - **De andre trin** siger, hvad man skal holde øje med. Scenerne er som før.

@@ -188,7 +188,7 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 | 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas. **Lavet 22. december 2026** (kun tekster, ingen scene ventede på et gæt, der gik ud) | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
 | 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet. **Lavet 22. december 2026** (kun tekster) | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |
 | 5 Liv | Liv 1-4 og Begyndelsen. **Lavet 23. december 2026** (kun tekster) | tekster | liv-forloeb, -kopien, -fejlen, begyndelsen | M |
-| 6 Rummet | Rundt om Solen, Land med Huygens, Stå på månerne, Tid (to ture) | tekster, `landhuygens.js`, `tidhvorfor.js` | overblik-forloeb, maaner-huygens, maaner-staa, tid-forloeb 1-2 | M |
+| 6 Rummet | Rundt om Solen, Land med Huygens, Stå på månerne, Tid (to ture). **Lavet 23. december 2026** (Huygens' nedtur og myonerne starter med trinet) | tekster, `landhuygens.js`, `tidhvorfor.js` | overblik-forloeb, maaner-huygens, maaner-staa, tid-forloeb 1-2 | M |
 | 7 Bøgerne | Tycho, Rømer, Einstein, Galilei | tekster, `roemer.js`, `galilei.js` | opdagelser | M |
 
 **Lært i PR 3:**
@@ -206,6 +206,11 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 - Er Så et svar på et spørgsmål, der er væk ("Under 1 pr. milliard …", "147, for …"), så skriv det om, så det kan læses alene.
 - Den vildfarelse, et sent gæt handler om ("de vænner sig til medicinen"), må ikke rettes i et tidligere trin, når dét trins gæt går ud.
 - "Næsten altid" kan reddes med ét ord i spørgsmålet: "Hvad sker der **som regel** med et forkert bogstav?" har kun ét rigtigt svar.
+
+**Lært i PR 6:**
+- Går et gæt ud, vises det, der før kom efter gættet, fra trinets start. Se på det første billede i hvert trin: I Rundt om Solen lå tællerne oven i hinanden, mens de stod på 0. De kommer nu, når året begynder at gå.
+- En overraskelse må ikke komme for tidligt, bare fordi gættet er væk: Fontænerne på Enceladus er slukket, til man flyver ned, og isen på Europa står hel i 1,5 sekund, før flagerne glider fra hinanden.
+- Var svaret kun i gættet ("Flydende metan"), skal det ind i Så.
 
 **Hold øje med:**
 - **Seks scener venter på gættet** og starter ellers med det samme: Rømer trin 4 (uret, giv det en knap "Start uret"), Saturns ører trin 4 (bogstaverne), Land med Huygens trin 2 (nedturen), Under isen trin 2 (måleren), Hvordan kan det ske? trin 5 (myonerne) og Galilei trin 1 (rækken tegnes).

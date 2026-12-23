@@ -73,12 +73,12 @@ const HOP_TID = 60; // s: længere end hoppet (ca. 52 s)
   // "Vil du vide mere?", credit og Ærligt talt om højderne, puslespillet og strålingen
   tjek('siden: Kort højst tre sætninger, fire spørgsmål fra HVORFOR, knappen "Solen bag Jupiter" i nørd-teksten, fire tal, credit og Ærligt talt', sætningerI(SIDE.kort) <= 3 && SIDE.emner.length === 4 && SIDE.emner.every((e) => Object.values(HVORFOR).some((h) => h.spørg === e.titel && e.tekst.includes(h.svar))) && SIDE.nørd.includes(KNAP.formørkelse)
     && TAL.length === 4 && /NASA\/JPL\/USGS/.test(SIDE.billeder) && /tegnet af os/.test(SIDE.ærligt) && /puslespillet/i.test(SIDE.ærligt) && /Strålingen/.test(SIDE.ærligt) && SIDE.videre.length === 2);
-  // Turen: i listen, to trin med tre gæt, Så under ca. 160 tegn og højst to sætninger, "Hvorfor …?" i trin 1 er det samme
+  // Turen: i listen, seks trin med to gæt, Så under ca. 160 tegn og højst to sætninger, "Hvorfor …?" i trin 1 er det samme
   // som i panelet, opsamlingen er kort, og knappen "Stå på Europa" står ved Europa
   const f = STÅ_PÅ_MÅNERNE;
-  tjek('turen: i listen, seks trin med tre gæt, Så kort, trin 1s og 3s "Hvorfor …?" fra HVORFOR, kernesætning A og opsamlingen højst tre sætninger', forløbMed(f.id) === f && f.fænomen === 'staamaaner' && f.trin.map((t) => t.id).join() === 'land,pusle,revne,banen,disen,isklump' && f.trin[2].mere === HVORFOR_ENCELADUS.ringe.svar
+  tjek('turen: i listen, seks trin, kun trin 4 og 6 har et gæt med ét rigtigt svar, Så kort, trin 1s og 3s "Hvorfor …?" fra HVORFOR, kernesætning A og opsamlingen højst tre sætninger', forløbMed(f.id) === f && f.fænomen === 'staamaaner' && f.trin.map((t) => t.id).join() === 'land,pusle,revne,banen,disen,isklump' && f.trin[2].mere === HVORFOR_ENCELADUS.ringe.svar
     && /på Titan ligger der søer på overfladen, men af flydende metan/.test(f.kernesætning) && /kun landet en rumsonde på Titan/.test(f.slut)
-    && f.trin.every((t) => t.gæt.valg.length === 3 && t.så.length < 165 && sætningerI(t.så) <= 2 && t.mereSpørg && sætningerI(t.mere) <= 3) && f.trin[0].mere === HVORFOR.højkant.svar
+    && f.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'banen,isklump' && f.trin.every((t) => !t.gæt || t.gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1) && f.trin.every((t) => t.så.length < 165 && sætningerI(t.så) <= 2 && t.mereSpørg && sætningerI(t.mere) <= 3) && f.trin[0].mere === HVORFOR.højkant.svar
     && sætningerI(f.opsamling.hvorfor) <= 2 && sætningerI(f.opsamling.betydning) <= 3);
   tjek('knappen "🧍 Stå på Europa" står ved Europa i Jupiters side', SIDER.europa.videre.some((v) => v.includes('data-gaa="solsystem:staamaaner"') && v.includes('Stå på Europa')));
 
@@ -624,8 +624,7 @@ if (!process.argv.includes('--uden-browser')) {
   const fase = () => tur.evaluate(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase);
   await fvent((t) => t.vist() && t.klar());
   const t1 = await ft((t) => ({ trin: t.trin(), fase: t.fase(), ring: t.scenen().ring, jup: t.jupiterSes(), gæt: document.querySelectorAll('#solsystem .fl-gæt').length }));
-  tjek('turen, trin 1: gættet står, ringen er fremme, og Jupiter ses ikke, mens man gætter', t1.trin === 'land' && t1.fase === 'gæt' && t1.ring && !t1.jup && t1.gæt === 3, JSON.stringify(t1));
-  await tur.click('#solsystem .fl-gæt >> nth=2');
+  tjek('turen, trin 1: ringen er fremme, intet gæt, og Jupiter ses ikke før landingen', t1.trin === 'land' && t1.fase === 'gør' && t1.ring && !t1.jup && t1.gæt === 0, JSON.stringify(t1));
   await ft((t) => t.visMigNu()); // ("Næste ›" før handlingen lander)
   await fvent((t) => t.scenen().flyver);
   await ft((t) => t.hop());
@@ -636,19 +635,16 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('turen, trin 1: Så kommer først et par sekunder efter landingen (billedet først), og skiltet ved Jupiter står inden for scenen', lige !== 'så' && skilte.some((s) => /Jupiter: ca\. 23/.test(s.tekst) && s.inden), JSON.stringify([lige, skilte]));
   await tur.click('#solsystem .fl-næste');
   await fvent((t) => t.trin() === 'pusle' && t.tilstand() === 'pusle');
-  await tur.waitForTimeout(400);
   const t2 = await ft((t) => t.pusle());
-  await tur.click('#solsystem .fl-gæt >> nth=2');
   await fvent((t) => t.pusle().fase === 'spil');
-  tjek('turen, trin 2: Galileos billede står fremme, mens man gætter, og flagerne bliver først gule og flyttes, når man har gættet', t2.fase === 'billede' && t2.lagt.every(Boolean), JSON.stringify(t2));
+  tjek('turen, trin 2: Galileos billede står helt et øjeblik, og så bliver flagerne gule og flyttes af sig selv', t2.fase === 'billede' && t2.lagt.every(Boolean), JSON.stringify(t2));
   await ft((t) => t.visMigNu());
   await tur.waitForFunction(() => document.querySelector('#solsystem > .forløb-linje')?.dataset.fase === 'så', null, { timeout: 30000 });
   await tur.click('#solsystem .fl-næste');
-  // Trin 3: rejsen til Enceladus, kredsløbet med ringen, og fontænerne er slukket, mens man gætter
+  // Trin 3: rejsen til Enceladus, kredsløbet med ringen, og fontænerne er slukket, til man flyver ned
   await fvent((t) => t.trin() === 'revne' && t.måne() === 'enceladus' && t.tilstand() === 'kredsløb' && t.klar(), null, 240000);
   const t3 = await ft((t) => ({ fase: t.fase(), ring: t.scenen().ring, fo: t.fontæner() }));
-  tjek('turen, trin 3: rejsen til Enceladus, gættet står, ringen er fremme, og fontænerne er slukket, mens man gætter', t3.fase === 'gæt' && t3.ring && !t3.fo.synlig.fjern && !t3.fo.synlig.nær, JSON.stringify(t3));
-  await tur.click('#solsystem .fl-gæt >> nth=2');
+  tjek('turen, trin 3: rejsen til Enceladus, intet gæt, ringen er fremme, og fontænerne er slukket, til man flyver ned', t3.fase === 'gør' && t3.ring && !t3.fo.synlig.fjern && !t3.fo.synlig.nær, JSON.stringify(t3));
   await ft((t) => t.visMigNu());
   await fvent((t) => t.scenen().flyver);
   await ft((t) => t.hop());
@@ -676,8 +672,7 @@ if (!process.argv.includes('--uden-browser')) {
   await tur.click('#solsystem .fl-næste');
   await fvent((t) => { t.hop(); return t.trin() === 'disen' && t.måne() === 'titan' && t.tilstand() === 'kredsløb' && t.klar(); }, null, 240000);
   const t5 = await ft((t) => ({ fase: t.fase(), ring: t.scenen().ring, landskab: t.scenen().landskab }));
-  tjek('turen, trin 5: rejsen til Titan, gættet står, og ringen er fremme (landskabet og søerne er skjult)', t5.fase === 'gæt' && t5.ring && !t5.landskab, JSON.stringify(t5));
-  await tur.click('#solsystem .fl-gæt >> nth=2');
+  tjek('turen, trin 5: rejsen til Titan, intet gæt, og ringen er fremme (landskabet og søerne er skjult)', t5.fase === 'gør' && t5.ring && !t5.landskab, JSON.stringify(t5));
   await ft((t) => t.visMigNu());
   await fvent((t) => t.scenen().flyver);
   await ft((t) => t.hop());
