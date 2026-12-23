@@ -351,7 +351,7 @@ const skalaVed = (a) => 0.5 + 0.5 * Math.pow((1 + Math.cos(a)) / 2, 1.3);
 
 // Banens mål og atomets plads. Kortet forrest står nederst i scenen, banen går op rundt om atomet,
 // og atomet får et kvadratisk "vindue" (menuVindue), så det står midt i ringen i passende størrelse.
-// Når kortene op i underteksten (en ny bruger på en lav skærm), går den ud, og banen lægges igen med mere plads (lidt-plads i style.css).
+// Rager kortene op i underteksten (en ny bruger på en lav skærm), går den ud, og banen lægges igen med mere plads (lidt-plads i style.css).
 function læg() {
   menu.classList.remove('lidt-plads');
   lægBanen();
