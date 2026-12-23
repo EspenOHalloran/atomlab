@@ -75,7 +75,7 @@ async function holdSkyd(sek) {
 await page.goto(`${ADRESSE}/?test&forloebstart#kvante`);
 await T(() => localStorage.clear());
 await page.reload();
-await page.waitForFunction(() => atomlabTest.kvante?.forløb.kører() === 'striber', null, { timeout: 20000, polling: 100 });
+await page.waitForFunction(() => atomlabTest.kvante?.forløb.kører() === 'striber' && atomlabTest.kvante.synlig(), null, { timeout: 20000, polling: 100 });
 const start = await T(() => ({
   paneler: [...document.querySelectorAll('#kvante .side-panel')].every((e) => getComputedStyle(e).display === 'none'),
   tur: Boolean(document.querySelector('#kvante .tur-knap')),
@@ -255,7 +255,7 @@ const ctx2 = await b.newContext({ viewport: { width: 892, height: 412 }, hasTouc
 const p2 = await ctx2.newPage();
 p2.on('pageerror', (e) => fejl.push('pageerror (telefon): ' + e.message));
 await p2.goto(`${ADRESSE}/?test#kvante`);
-await p2.waitForFunction(() => window.atomlabTest?.kvante, null, { timeout: 20000, polling: 100 });
+await p2.waitForFunction(() => window.atomlabTest?.kvante?.synlig(), null, { timeout: 20000, polling: 100 });
 await p2.evaluate(async () => { (await import('./js/fremgang.js')).markérForløb('striber', 'taget'); atomlabTest.kvante.startTur(); });
 await p2.click('#kvante .fl-prik[data-nr="5"]');
 await p2.evaluate(() => atomlabTest.kvante.forløb.visMigNu());
@@ -296,7 +296,7 @@ const ctx3 = await b.newContext({ viewport: { width: 892, height: 412 }, hasTouc
 const p3 = await ctx3.newPage();
 p3.on('pageerror', (e) => fejl.push('pageerror (M4): ' + e.message));
 await p3.goto(`${ADRESSE}/?test#kvante`);
-await p3.waitForFunction(() => window.atomlabTest?.kvante, null, { timeout: 20000, polling: 100 });
+await p3.waitForFunction(() => window.atomlabTest?.kvante?.synlig(), null, { timeout: 20000, polling: 100 });
 await p3.evaluate(async () => { (await import('./js/fremgang.js')).markérForløb('striber', 'taget'); atomlabTest.kvante.startTur(); });
 const tilSå = async () => {
   await p3.evaluate(() => atomlabTest.kvante.forløb.visMigNu());

@@ -17,7 +17,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 
 ## Senest lavet
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Bænken fra Blender (23. december 2026, prøvelistens nr. 69, jeres valg: "Ja", alle skal have den, se [prompten](../prompt-kvante-blender-4.md)):** Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. Den vises kun med `?baenk=blender` i adressen. Alle andre har den gamle. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
+**Bænken fra Blender (23. december 2026, status prøve, nr. 69):** Alle får den nu (jeres "Ja" samme dag). Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. `?baenk=gammel` viser den gamle, som også kommer frem, hvis den nye ikke kan hentes. Mens der står "Henter bænken …", venter skiltet og skuddene, så intet lander, før man kan se det. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
 - **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
 
 Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
@@ -25,13 +25,13 @@ Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkive
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
-**Jeres valg om bænken fra Blender** (nr. 69). Siger I ja, er skiftet en lille PR: `VIL_HAVE` i `js/kvante/baenk.js` vendes om (`?baenk=gammel` viser den gamle), og testen rettes (Opus, høj).
+**Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).
 
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
 ## Spørgsmål til jer
-1. Skal bænken fra Blender være den, alle får? Anbefaling: ja, hvis den kører lige så glat på Tab A11.
+1. Kører bænken fra Blender lige så glat på Tab A11 som den gamle (nr. 69)? Hvis ikke, gøres den lettere på tablet, eller den gamle kommer tilbage dér.
 
 Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

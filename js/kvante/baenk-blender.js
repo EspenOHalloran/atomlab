@@ -1,6 +1,6 @@
 // Kvantebænken fra Blender (docs/kode/kvante-3.md): bytter bordet, kilden, væggen, målerens fatninger og rammen om bagvæggen i baenk.js ud med
-// formerne fra billeder/kvante/baenk.glb (billeder/kvante/lav_baenk.py) og giver karret en kant, en bro og en motor. Vises kun med
-// ?baenk=blender, til bænken er valgt. Bagvæggen, prikkerne, gløden, kuglerne og vandet er baenk.js' egne, og målene er de samme.
+// formerne fra billeder/kvante/baenk.glb (billeder/kvante/lav_baenk.py) og giver karret en kant, en bro og en motor. Alle får den.
+// Med ?baenk=gammel hentes den ikke. Bagvæggen, prikkerne, gløden, kuglerne og vandet er baenk.js' egne, og målene er de samme.
 //
 // Lyset: Lampen (lampe.js) regnes her med ægte skygger fra det hele, så lukkerne og sprækkerne aldrig efterlader mærker. Rummets bløde lys på
 // bordet er bagt i billeder, og hvor meget et punkt på formerne kan se af rummet, er bagt i punktet. Det hele ganges med uLampe (lampens styrke

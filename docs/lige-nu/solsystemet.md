@@ -1,8 +1,10 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Gale).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Årstiderne).*
 
-**Senest lavet (23. december 2026): Striberne på Mount Sharp i Gale er væk** (nr. 64 i Ikke afprøvet, status **prøve**, [før og efter](../review-3d/gale-striber-foer-efter.jpg)). Kilden var ren: Vores værktøj gjorde kortet større med dobbelte søjler ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). Rettet i `lav_steder.py`, også ved Jezero og i Stå på Mars (Gale). **Mangler stadig fra rillerne (nr. 56):** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
+**Senest lavet (23. december 2026): Review af Årstiderne** ([review-aarstider.md](../review-aarstider.md), kun dokumenter og skitser). Dommen: Fysikken er i orden, men det vigtigste bliver sagt og ikke vist, og datoen er gemt. **Næste: A, det sikre løft** ([prompt-aarstider-2.md](../prompt-aarstider-2.md), Opus, high, kræver ikke et nyt go). **Spørgsmål til jer (B):** "Stå i Danmark" (B1), en rigtig tur (B2) eller juni og december ved siden af hinanden (B3)? Anbefalingen er B2 efter A og så B1.
+
+**Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
 
 **Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (jeres go 23. december 2026: "Ok til den sidste del af asteroidebæltet", prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 

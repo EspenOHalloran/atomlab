@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { lavLampe } from './lampe.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 import { glød, prikTekstur, blødTekstur } from '../kosmos/faelles.js';
 import { KILDE_X, KUGLE_X, L, BAG_HALV, VÆG_HALV, SPRÆKKE_HØJDE, STRIBE_Y, RING_HALV, åbneSprækker, BØLGE_START, PULS_FART, PULS_BREDDE } from '../data/kvante.js';
 
@@ -31,8 +32,9 @@ const FELTER = 128; // gløden følger, hvor mange prikker der er landet i hvert
 const LAMPE = { pos: [-5.0, 6.0, -2.9], mål: [-0.9, 0, 0.2], styrke: 13, vinkel: 0.66 };
 const DÆMP_TID = 1.2; // sekunder, lampen bliver nede efter det sidste skud
 const DÆMP_MØNSTER = 0.6; // så meget er den dæmpet, når der er prikker eller lys på bagvæggen, men ikke skydes
-// ?baenk=blender viser bænken fra Blender (js/kvante/baenk-blender.js). Uden den hentes intet, og bænken er den herunder
-const VIL_HAVE = new URLSearchParams(location.search).get('baenk') === 'blender';
+// Alle får bænken fra Blender (js/kvante/baenk-blender.js). Formerne herunder er nødløsningen, hvis den ikke kan hentes, og ?baenk=gammel
+// viser dem altid og henter intet (til at sammenligne, tests/vaerktoejer/kvante-lampe.mjs)
+const VIL_HAVE = new URLSearchParams(location.search).get('baenk') !== 'gammel';
 const GLØD_FULD = 1200; // så mange prikker, før gløden står fuldt (den vokser frem med mønstret)
 
 // Vandet: plane bølger før væggen og ringe fra de åbne sprækker bagved. Højden h giver lys på toppene.
@@ -758,7 +760,7 @@ export function lavBænk() {
     bagLys.uniforms.uA.value = kuvert;
   }
 
-  // Bænken fra Blender (kun med ?baenk=blender): hentes, når bænken åbnes første gang. Imens er bænken skjult
+  // Bænken fra Blender (ikke med ?baenk=gammel): hentes, når bænken åbnes første gang. Imens er bænken skjult
   let fremme = false;
   let henter = null;
   let import_ = null;
@@ -766,6 +768,8 @@ export function lavBænk() {
   const frem = () => {
     gruppe.visible = true;
     skyggeStart = 3;
+    // På bænken fra Blender er lukkerne alene om deres overflade. Dens shader laves nu, så det ikke hakker, første gang en sprække lukkes
+    if (ny) lavShadereFørst(lukkere[0], () => fremme, { alle: true });
   };
   function hentModel({ lavHentBænk }) {
     henter = lavHentBænk({

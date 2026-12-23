@@ -23,6 +23,7 @@
 - **Skal noget hentes, før det kan vises, så vis ingenting halvt:** mørkt bord og "Henter …", og så det hele på én gang. Nødløsningen kommer efter 6 sekunder og bliver stående, så intet skifter under fingrene (`js/strom/hent-bord.js`). Prøv det med en test, der holder filen tilbage, til den får lov.
 
 - **Et andet bord med en stærkere lampe** (kvantebænken: 13 mod 3,3): Bag med 3,3, gør farverne tilsvarende mørkere, og løft `rumlys` lige så meget. Så passede lyset fra første forsøg.
+- **Når den nye bliver den, alle får** (kvantebænken, 23. december 2026): (1) Kør også delens gamle tests. `kvante` fandt en shader, der først blev lavet, da en sprække blev lukket, fordi de former, der før delte den, nu var skjult. (2) Prøv et langsomt net (hold filen tilbage med `page.route`), også mens man trykker på knapperne. Skiltet stod bag "Henter bænken …", og kuglerne landede uset. Lad delens `opdater` vente, til modellen er fremme.
 - **Former, der skal kunne ændres af en skyder,** kan stadig komme fra Blender: Punkterne flyttes i browseren, og kun kanterne er stive (`flyt` i `js/kvante/baenk-blender.js`). Mål hullerne med stråler i yderpunkterne.
 - **Vælg træets farve efter det, der skal ses.** Det lyse træ gjorde sprækkerne svære at se og tog blikket fra skærmen. Mål lysstyrken gennem sprækken, på væggen og på bordet før og efter.
 

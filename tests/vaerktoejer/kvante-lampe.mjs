@@ -1,7 +1,7 @@
 // Lampen og skyggerne på kvantebænken (3D-reviewets nr. 5): billeder af hvert trin i turen og af laboratoriet, hvor tydelige
 // striberne er på detektoren, og hvad skyggen koster. Med FOER=<adresse> (fx main i et git worktree på en anden port) kommer
 // billederne før og efter ved siden af hinanden.
-// TAL=1: skriver også tegnekald, trekanter, hukommelse og hvor meget der er hentet. SCENE=1: kun 3D-billedet uden panelerne (SKJUL=1: også uden skilte, SKARP=2: dobbelt så skarpt). BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
+// TAL=1: skriver også tegnekald, trekanter, hukommelse og hvor meget der er hentet. SCENE=1: kun 3D-billedet uden panelerne (SKJUL=1: også uden skilte, SKARP=2: dobbelt så skarpt). BLENDER=1: "efter" er bænken fra Blender, som alle får, og "før" er den gamle (?baenk=gammel).
 // Brug: [FOER=http://localhost:8766] node tests/vaerktoejer/kvante-lampe.mjs [pc|tablet|telefon] [scene …]   (tests/billeder/kvante-lampe)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -115,7 +115,7 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
     ud[navn] = { tal, billede, mål };
     delete tal.url;
   }
-  if (process.env.TAL) console.log(ekstra ? 'Blender' : 'I dag  ', JSON.stringify(await p.evaluate(async () => {
+  if (process.env.TAL) console.log(ekstra ? 'Gammel ' : 'Blender', JSON.stringify(await p.evaluate(async () => {
     const { renderer: r, scene, kamera } = (await import('/js/scene3d.js')).verden;
     clearInterval(globalThis.tegner);
     r.info.autoReset = false;
@@ -146,8 +146,8 @@ async function tag(adresse, ekstra = '', kameraer = {}) {
   await ctx.close();
   return ud;
 }
-const før = process.env.BLENDER ? await tag(ADRESSE) : process.env.FOER ? await tag(process.env.FOER) : null;
-const efter = await tag(ADRESSE, process.env.BLENDER ? '&baenk=blender' : '', Object.fromEntries(navne.map((n) => [n, før?.[n].tal.kamera])));
+const før = process.env.BLENDER ? await tag(ADRESSE, '&baenk=gammel') : process.env.FOER ? await tag(process.env.FOER) : null;
+const efter = await tag(ADRESSE, '', Object.fromEntries(navne.map((n) => [n, før?.[n].tal.kamera])));
 const lim = await b.newPage();
 for (const navn of navne) {
   for (const x of [før, efter]) if (x) delete x[navn].tal.kamera;
