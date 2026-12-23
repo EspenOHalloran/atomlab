@@ -9,7 +9,7 @@
 - **Forbruget:** ugegrænsen var 86 % brugt kl. 08.00 og nulstilles 24. december kl. 22.00 dansk tid. 5-timers-grænsen nulstilles kl. 12.00 (6 % brugt).
 - **Sessionernes led:** Et orkestratorskift bruger ét af 8 led. Ved led 8 kan der hverken startes sessioner eller bestilles tjek. Starter I selv en ny, begynder tællingen forfra.
 - **Newtons to gæt (jeres svar 23. december 2026: "Behold a"):** de byggede gæt bliver. Newton N5 skriver det i sporets fil og drejebogen.
-- **Spørgsmål til jer:** Skal der laves en drejebog til gåden om tyngdekraften i det allermindste (anbefalet: ja, som den næste, når en plads bliver fri)?
+- **Derefter i køen (jeres go 23. december 2026):** fakta og drejebog til gåden om tyngdekraften i det allermindste (spor Gåderne, Opus xhigh, kun dokumenter), når en plads ud over Strøm og magneter bliver fri. Bygningen får sin egen session og sit eget go.
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
