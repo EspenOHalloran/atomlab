@@ -20,17 +20,13 @@ export const KOPIEN = {
   trin: [
     {
       id: 'lyn',
-      spørg: 'Her er et stykke af stigen. Før cellen deler sig, skal den kopieres. Hvordan?',
-      gæt: {
-        valg: [
-          { tekst: 'Den klipper stigen over på midten', efter: 'Prøv det!', svar: 'Nej, så fik hver ny celle kun den halve opskrift.' },
-          { tekst: 'Den lyner den op på langs', efter: 'Prøv det!', svar: 'Ja.' },
-          { tekst: 'Den bygger en ny fra bunden', efter: 'Prøv det!', svar: 'Nej, den bruger den gamle stige som forlæg.' },
-        ],
-      },
+      spørg: 'Her er et stykke af stigen. Før cellen deler sig, skal hele stigen kopieres.',
+      // Intet gæt i trin 1 og 4 (B4, docs/plan-faerre-gaet.md PR 5). Det bedste fra trin 1's gamle svar står i mere
       // "lynlåsen" som skiltet i scenen, og "Lyn op" som knappen (js/liv-kopien.js)
-      gør: 'Træk lynlåsen hen ad stigen, eller tryk Lyn op.',
+      gør: 'Træk lynlåsen hen ad stigen, eller tryk Lyn op, og hold øje med bogstaverne.',
       så: 'Stigen lyner op på langs. Bogstaverne slipper let hinanden, og nu er der to halve stiger.',
+      mereSpørg: 'Hvorfor på langs?',
+      mere: 'Så har hver halvdel ét bogstav fra hvert trin, og det er nok til at bygge den anden side. Klippede cellen stigen over på midten, fik hver ny celle kun den halve opskrift.',
       ord: [],
     },
     {
@@ -46,10 +42,10 @@ export const KOPIEN = {
     {
       id: 'fejl',
       // Skiltet i scenen viser kun "Her: ca. 1 fejl pr. 30 bogstaver." (svaret i trin 4 kommer først i trin 4's Så)
-      spørg: 'Nu kopierer cellen selv, og hurtigt. Hvad sker der, når et forkert bogstav kommer på?',
+      spørg: 'Nu kopierer cellen selv, og hurtigt. Hvad sker der som regel med et forkert bogstav?',
       gæt: {
         valg: [
-          { tekst: 'Det bliver siddende', efter: 'Prøv det!', svar: 'Næsten aldrig. Cellen retter det.' },
+          { tekst: 'Det bliver siddende', efter: 'Prøv det!', svar: 'Nej, det er meget sjældent. Cellen retter det.' },
           { tekst: 'Cellen retter det', efter: 'Prøv det!', svar: 'Ja, næsten altid.' },
           { tekst: 'Kopien går i stykker', efter: 'Prøv det!', svar: 'Nej, cellen retter fejlen og kopierer videre.' },
         ],
@@ -67,19 +63,11 @@ export const KOPIEN = {
       id: 'bliver',
       // Skiltet siger "Her: ca. 1 fejl pr. 30 bogstaver." og får "I dig: under 1 pr. milliard." først, når fejlen er blevet
       // siddende (js/liv-kopien.js)
-      spørg: 'Her kommer der tit fejl, se skiltet. Hvor tit slipper en fejl igennem i dig?',
-      gæt: {
-        valg: [
-          // 6,1 mia. bogstaver: 1 pr. tusind giver ca. 6 millioner nye fejl pr. kopi, 1 pr. million ca. 6.000
-          { tekst: '1 ud af tusind', efter: 'Prøv det!', svar: 'Nej, langt sjældnere. Så fik hver ny celle millioner af nye fejl.' },
-          { tekst: '1 ud af en million', efter: 'Prøv det!', svar: 'Nej, sjældnere. Så fik hver ny celle tusindvis af nye fejl.' },
-          { tekst: 'Under 1 ud af en milliard', efter: 'Prøv det!', svar: 'Ja.' },
-        ],
-      },
-      gør: 'Kopiér stigen igen, til en fejl bliver siddende.',
+      spørg: 'Her kommer der tit fejl, se skiltet. Cellen retter dem, men en gang imellem glipper det.',
+      gør: 'Kopiér stigen igen og igen, til en fejl bliver siddende.',
       // Under 1 pr. 10⁹ efter korrekturen (McCulloch og Kunkel 2008). Ca. 70 nye pr. barn (Jónsson m.fl. 2017). Hvorfor
       // det ikke modsiger hinanden, står i kortet "Hvorfor ligner jeg mine forældre?" (en af vejene til sidst)
-      så: 'Under 1 pr. milliard bogstaver. En fejl, der bliver, er en mutation. Du har ca. 70, som ingen af dine forældre har.',
+      så: 'En fejl blev siddende: en mutation. I dig: under 1 pr. milliard bogstaver. Du har ca. 70, som dine forældre ikke har.',
       // B20 og fælden "under 1 pr. milliard og ca. 70 i samme forløb" (docs/erfaringer/fakta-faelder-liv.md, Jónsson m.fl. 2017)
       mereSpørg: 'Hvordan kan du så have ca. 70?',
       mere: 'Før du blev til, blev opskriften kopieret mange gange i de celler, der blev til sæd og æg. Hver gang kunne der komme nogle få nye fejl, og nogle af dine 70 er skader, ikke kopifejl.',
