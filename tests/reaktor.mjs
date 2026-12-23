@@ -136,7 +136,8 @@ const ret = await page.evaluate(async () => {
     new Effekter(g).tekst(new THREE.Vector3(), s, '#ffd43b', 2.2);
     const sprite = g.children.find((o) => o.isSprite);
     const c = sprite.material.map.image;
-    const kant = (x) => Math.max(...c.getContext('2d').getImageData(x, 0, 1, 64).data.filter((_, i) => i % 4 === 3));
+    const { data } = c.getContext('2d').getImageData(0, 0, c.width, 64); // (læses én gang, ellers advarer browseren)
+    const kant = (x) => Math.max(...Array.from({ length: 64 }, (_, y) => data[(y * c.width + x) * 4 + 3]));
     return { bredde: c.width, kant: Math.max(kant(0), kant(c.width - 1)), pxPrEnhed: Math.round((c.width / sprite.scale.x) * 10) / 10 };
   };
   const lang = tekst('+ ca. 200 MeV'), kort = tekst('+5,49 MeV');
