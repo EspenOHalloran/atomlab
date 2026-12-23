@@ -63,3 +63,7 @@
 - **Starten:** ca. 97.000 tokens før den første fil, mest Claude Codes egne instruktioner og værktøjer. 30.000 færre ville spare ca. 9 % i G2. Lavere effort sparer lidt.
 - **Deraf reglerne** under "Tokens" i CLAUDE.md og tjekket på højst 50 minutter i [prompt-orkestrator.md](../prompt-orkestrator.md).
 - **Advarslen kommer af sig selv** (hook'et `.claude/hooks/token-advarsel.mjs`, 21. december 2026): én besked pr. grænse pr. session ved 200.000, 250.000 og 350.000 tokens, og igen, hvis samtalen er pakket sammen og vokser på ny. Den tager ca. 30 ms pr. værktøjskald, også med en log på 50 MB. Set i en rigtig cloud-session, der startede på en gren med hook'et (med grænserne sat lavt under prøven): Beskeden står lige efter værktøjskaldets svar. En ændring i selve scriptet virker fra næste kald. Ikke prøvet: om sessioner, der kørte før merge, får den, når de henter `main`, og beskeden ved `UserPromptSubmit` i en rigtig session (kun med lavede logfiler).
+
+## Wikipedia tåler kun få kald ad gangen (Gåderne, før Big Bang, 23. december 2026)
+- Ca. ti sider lige efter hinanden gav en fejlside på 3.352 bytes (429) i stedet for teksten. Tjek størrelsen, vent ca. 6 s mellem siderne, og se efter `retry-after`. `action=raw` giver den korteste udgave.
+- Skriv aldrig projektets navn i User-Agent til andre tjenester. Brug et neutralt navn.
