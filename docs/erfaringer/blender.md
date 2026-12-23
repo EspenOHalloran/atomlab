@@ -2,6 +2,13 @@
 
 *Fra Ørsteds bord og elektromagneten (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
 
+## Skal det laves i Blender? (jeres regel 23. december 2026)
+**Alt nyt 3D vurderes, før det bygges, og Claude afgør det.** Skriv én linje i planen eller PR'en: ja eller nej, og hvorfor.
+- **Ja taler for:** faste ting af metal, træ, lak, sten eller stof, som ses tæt på eller er midtpunktet (apparater, borde, sonder, værktøj), og som ellers ville blive grå klodser. Lyset står stille eller kan dæmpes.
+- **Nej taler for:** atomer, molekyler, celler, plasma, flammer, stråler, partikler og kloder (de laves af shadere og data), ting, der skifter form hele tiden, glas alene, og små ting i baggrunden. Det er også nej, hvis tabletten skal hente mere end ca. 0,6 MB, eller gevinsten ikke kan ses i en almindelig afstand.
+- **Blandet er tit bedst:** apparatet fra Blender, og lys, stråler og bevægelse i koden.
+- **Er svaret ja til noget helt nyt,** så byg det i Blender fra starten med en nødløsning, hvis filen ikke kan hentes. Skiftes noget ud, der allerede findes, vises det først med en adresse og før- og efter-billeder.
+
 ## Genbrug det her (fra 23. december 2026)
 - **Python:** `billeder/blender_faelles.py` har formerne, materialerne, rummet med lyset, bagningen og den pakkede `.glb`. **JS:** `js/blender/bagt.js` har shaderen, rummet og hentningen, `js/blender/hent.js` ventetiden og nødløsningen. **Billeder:** `trae`, `trae-flade` og `rum` i `billeder/strom/` kan bruges af et andet bord. Er bordet mindre end 27 enheder, så giv `sæt_rum` en `skala`.
 - **Tjek, at noget fælles er uændret:** Sammenlign shadernes tekst og tegnekald før og efter (den gamle udgave i et `git worktree` på en anden port), og sammenlign billederne med, hvor meget den gamle udgave afviger fra sig selv (stjernerne blinker, så 200-6.000 tal pr. billede er altid anderledes).

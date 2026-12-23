@@ -4,6 +4,7 @@
 
 ## Hvad kører, og hvad venter
 - **Natten til 24. december (jeres ord 23. december kl. ca. 22.20):** "Jeg regner med at du kører hele natten og træffer eventuelle blokerende beslutninger. Giv også denne besked til efterfølgende orkestratorer." Reglen og grænserne står i [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2.
+- **Domæner (åbnet af jer 23. december):** `link.springer.com`, `pubs.acs.org` og `www.nbarchive.dk`. **Ny regel samme aften:** Alt nyt 3D vurderes til Blender, og Claude afgør det ([listen](erfaringer/blender.md)). Prompten til den næste orkestrator: [prompt-orkestrator-24dec-25.md](prompt-orkestrator-24dec-25.md).
 - **Valg truffet i nat (til jer om morgenen, tilføj løbende):** ingen endnu.
 - **Rækkefølgen i nat:** kvantebænken til alle, Forsiden B (når `claude/negativ-dt` er merget), Bohr B1 (når `claude/ustabile-tests-2` er merget), Lys og farver i Blender (2), Huygens-sonden, Ild og Millers glasopstilling (én Blender-opgave ad gangen), og kendte fejl, når en plads ellers er tom.
 - **Der bygges, til ugegrænsen nås (jeres ord 23. december 2026 kl. ca. 11.15: "Der skal bygges indtil ugegrænsen nås"):** Det afløser sluttiden kl. 19.25, og der spørges ikke dér. Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten. Bed sessionerne pushe ofte, og før grænsen nås. Køen står øverst i [koereplan.md](koereplan.md).
