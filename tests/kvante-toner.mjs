@@ -20,16 +20,16 @@ const gætSvar = TONER.trin.flatMap((t) => (t.gæt?.valg ?? []).map((v) => v.sva
 const tekster = [...TONER.trin.flatMap((t) => [t.spørg, t.gør, t.så, t.mere]), ...gætSvar, TONER.kernesætning, TONER.opsamling.hvorfor, TONER.opsamling.betydning].filter(Boolean);
 const lange = TONER.trin.flatMap((t) => [t.så, t.gør, ...(t.gæt?.valg ?? []).map((v) => v.svar)]).filter((x) => sætningerI(x) > 2);
 const langeMere = TONER.trin.flatMap((t) => [t.spørg, t.mere]).filter((x) => x && sætningerI(x) > 3);
-// Fælderne (docs/erfaringer/fakta-faelder/tid.md): "skaller", "de mest præcise ure", "kredser" (kun i gættet om Månen),
+// Fælderne (docs/erfaringer/fakta-faelder/tid.md): "skaller", "de mest præcise ure", "kredser",
 // eV på skærmen og ultraviolet som "lilla" (ultraviolet er ikke en farve)
 const fælder = ['skal', 'mest præcise', 'mest nøjagtige', 'kredser', 'eV', 'lilla'].filter((o) => tekster.some((t) => t.includes(o)));
 const ordMangler = TONER.trin.flatMap((t) => t.ord).filter((id) => !ORDBOG.some((o) => o.id === id));
 const ord = ORDBOG.find((o) => o.id === 'energitrin');
 const trin = Object.fromEntries(TONER.trin.map((t) => [t.id, t]));
-tjek('teksterne: 5 trin (knips, toner, trin, farver, bund), Så højst to sætninger, ingen fælder, trin 4 siger trin 4 og 5, trin 5 forklarer med den samlede energi (ingen cirkelslutning), opsamlingen med cæsium, og energitrin står i Ordbogen med et link',
+tjek('teksterne: 5 trin (knips, toner, trin, farver, bund), Så højst to sætninger, ingen fælder, trin 4 siger trin 4 og 5, gæt kun i trin 2 og 4 (B4), trin 5 forklarer med den samlede energi (ingen cirkelslutning), opsamlingen med cæsium, og energitrin står i Ordbogen med et link',
   TONER.trin.map((t) => t.id).join() === 'knips,toner,trin,farver,bund' && !lange.length && !langeMere.length && sætningerI(TONER.opsamling.hvorfor) <= 2 && sætningerI(TONER.opsamling.betydning) <= 3
   && /trin 4 og 5/.test(trin.farver.gør) && /samlede energi er lavest/.test(trin.bund.så) && /guitar/.test(trin.knips.spørg) && /guitarstreng/.test(TONER.kernesætning)
-  && /Sekundet er bestemt af et spring mellem to trin/.test(TONER.opsamling.betydning) && !fælder.length && !ordMangler.length && !trin.knips.gæt
+  && /Sekundet er bestemt af et spring mellem to trin/.test(TONER.opsamling.betydning) && !fælder.length && !ordMangler.length && TONER.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'toner,farver'
   && FORLØB.includes(TONER) && TONER.trin.every((t) => (t.mereSpørg ? t.mere : true)) && Boolean(ord) && /energiniveau/.test(ord.tekst) && LINKS.energitrin?.gaa?.[0] === 'kvante:toner',
   JSON.stringify({ lange, langeMere, fælder, ordMangler }));
 

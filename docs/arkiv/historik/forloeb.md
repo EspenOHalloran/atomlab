@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Færre gæt PR 3, Kemi** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fem ture er lavet om, fra 18 gæt til 7:** "Når atomer mødes" (gæt i trin 3 og 4), "Hvad brænder egentlig?" (trin 1), "Flammens form og farve" (trin 2 og 4), "Sluk den!" (trin 4, gryden) og "Hvor kommer varmen fra?" (trin 1). Hvert gæt har ét rigtigt svar.
+- **De andre trin** siger, hvad man skal holde øje med, og det bedste fra de gamle svar står i "Hvorfor …?". Scenerne er som før.
+- **Røgen er rettet:** Den hvide røg er stearindamp, der er blevet til en tåge af små dråber (turens trin 1 og panelet i laboratoriet). Før stod der, at den *er* fordampet stearin.
+- Prøven er nr. 27 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Kosmos' forside uden paneler** (fund 4 i [eftersynet](../../eftersyn-ture-ux.md), status prøve):
 - **Kortene står alene,** og bag dem drejer det sorte hul, regnet med samme lysbøjning som i "Sort hul". Gassen tændes i løbet af 2,5 s. Vælger man et fænomen, er panelerne der som før, og valget af foldede paneler er urørt.
 - **Kortene:** knapperne er 44 px (før 32), prikken viser, hvad man ikke har set, og "1 af 14 set" og linket til Solsystemet er flyttet med over. På telefonen på langs står billedet til venstre og kortene til højre. Kun på en lille telefon (375×667) skal man rulle.

@@ -38,3 +38,15 @@
 | "så de to bunker ligger oven i hinanden som én bred bunke" | OK | E7 afsnit 3 punkt 1 og Bach m.fl. 2013 (62 nm brede sprækker, 272 nm imellem, fra hukommelsen i faktagrundlaget): Bunkerne kan ikke skilles ad |
 
 **Resultat:** Ingen rettelser. Ingen nye fagord. Ny fælde: "Med måler bliver det to striber som kuglerne".
+
+## Færre gæt PR 4 (22. december 2026, turene Striber, Toner og Bakken)
+Mest de gamle, tjekkede svar, der er flyttet til Så eller "Hvorfor …?". Ingen nye tal. Tjekket mod fakta-filerne her og fælderne ([tid.md](../erfaringer/fakta-faelder/tid.md)), ikke slået op på nettet igen:
+
+| Påstand | Grundlag | Dom |
+|---|---|---|
+| Striber trin 6: "Elektronen bliver aldrig delt. Hver gang kommer der kun én hel prik, selvom bølgen gik gennem begge sprækker." | De tre gamle svar i trin 6, [faktatjek-to-steder.md](faktatjek-to-steder.md) | OK (det, man finder, er altid en hel elektron) |
+| "Bølgen bestemmer chancen for, hvor prikken kommer: stor, hvor bølgen er stærk, og næsten ingen, hvor den slukker sig selv." | Det gamle svar, og trin 4 (det mørke sted) | OK ("næsten ingen", for sprækkerne har en bredde) |
+| Striber trin 5: Spørgsmålet "ved én sprække eller ved begge på én gang?" | Så svarer "aldrig ved begge", og tælleren i scenen viser 0 | OK |
+| Toner trin 3: "aldrig midt imellem" | Det gamle svar | OK |
+| Bakken trin 1: Kuglen har "kun fart nok til at nå op til den stiplede linje" | Energien svarer til linjens højde | OK |
+| Bakken trin 4: "I Solens midte er der 15 mio. °C" | Som før (ca. 15,7 mio. °C) | OK (afrundet) |

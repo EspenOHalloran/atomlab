@@ -34,14 +34,14 @@ tjek('teksterne: 6 trin og "Det så du", højst to sætninger i hver tekst (ogs�
   STRIBER.trin.length === 6 && !lange.length && !langeMere.length && !mangler.length && /mørke striber væk/.test(så5) && !/kugle/i.test(så5) && /ingen anden bølge/.test(så5) && /én bred bunke/.test(STRIBER.trin[4].mere ?? '')
   && sætninger(STRIBER.kernesætning) === 2 && FORLØB.includes(STRIBER) && HVORFOR.kvanteKigger?.svar && HVORFOR.kvanteToSteder?.svar && ider.has('foton'),
   JSON.stringify({ lange, mangler }));
-// "To steder på én gang?" (22. november 2026): trin 5 har jeres gæt, og trin 6 siger, at bølgen går gennem begge, men
-// elektronen findes ét sted. Ingen tekst siger, at elektronen er to steder.
-const valg5 = STRIBER.trin[4].gæt.valg;
+// "To steder på én gang?" (22. november 2026): trin 5 spørger om jeres forventning, og trin 6 siger, at bølgen går gennem
+// begge, men elektronen findes ét sted. Ingen tekst siger, at elektronen er to steder. Gæt kun i trin 3 og 4 (B4).
+const medGæt = STRIBER.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const alt = JSON.stringify(STRIBER);
-tjek('trin 5 har gættet "En hel ved begge på én gang" (svaret: lamperne blinker aldrig begge), trin 6 "Bølgen og prikken" har tre gæt og siger "begge sprækker" og "fundet ét sted", og ingen tekst siger, at elektronen er to steder',
-  valg5.length === 3 && /begge på én gang/.test(valg5[2].tekst) && /aldrig begge/.test(valg5[2].svar) && /aldrig ved begge/.test(så5)
-  && trin6.id === 'boelgen' && trin6.gæt.valg.length === 3 && /begge sprækker/.test(trin6.så) && /fundet ét sted/.test(trin6.så)
-  && !/(er|være) to steder/.test(alt), JSON.stringify({ valg5, trin6 }));
+tjek('turen har to gæt (trin 3 og 4), trin 5 spørger "ved begge på én gang?" og svarer "aldrig ved begge", trin 6 "Bølgen og prikken" siger "begge sprækker", "fundet ét sted" og "aldrig delt", og ingen tekst siger, at elektronen er to steder',
+  medGæt === 'elektroner,luk' && /ved begge på én gang\?/.test(STRIBER.trin[4].spørg) && /aldrig ved begge/.test(så5) && /striberne/.test(STRIBER.trin[4].gør)
+  && trin6.id === 'boelgen' && /begge sprækker/.test(trin6.så) && /fundet ét sted/.test(trin6.så) && /aldrig delt/.test(trin6.mere)
+  && !/(er|være) to steder/.test(alt), JSON.stringify({ medGæt, trin5: STRIBER.trin[4], trin6 }));
 
 // Opsamlingen (M3, planen afsnit 3a): hvorfor højst to sætninger, betydning højst tre ("ca." er ikke et punktum)
 const sætningerCa = (s) => sætninger((s ?? '').replace(/\bca\./g, 'ca'));
@@ -85,7 +85,6 @@ const start = await T(() => ({
 tjek('turen starter af sig selv første gang uden panelerne, med "▶ Tur" i toplinjen og kuglerne i trin 1', start.paneler && start.tur && start.trin === 'kugler' && start.slags === 'kugler', JSON.stringify(start));
 
 // Trin 1: "Skyd" holdes nede, til 40 kugler har ramt, og de lander i to bunker
-await page.click('#kvante .fl-gæt >> nth=0');
 const holdt1 = await holdSkyd(7);
 await spol(2);
 await fase('så');
@@ -155,10 +154,9 @@ const f5 = await T(() => ({
   handlinger: document.querySelectorAll('#kvante .forløb-linje .fl-handling').length, gæt: document.querySelectorAll('#kvante .forløb-linje .fl-gæt').length,
 }));
 // Rettelse 6 efter prøven: Scenen er stille (striberne fra trin 3 står der, intet skydes), målerens lamper står fremme med
-// "Måleren er slukket", og gættene står alene (ingen "Tænd måleren" før gættet)
-tjek('trin 5, før gættet: 1.000 elektroner står der allerede, og intet skydes, lamperne står fremme med "Måleren er slukket", og de tre gæt står alene',
-  f5.n === 1000 && f5.kø === 0 && !f5.måler && f5.målt.lamper > 0.9 && f5.målt.tekst === 'Måleren er slukket' && f5.handlinger === 0 && f5.gæt === 3, JSON.stringify(f5));
-await page.click('#kvante .fl-gæt >> nth=0');
+// "Måleren er slukket", og kun knappen "Tænd måleren" står i linjen (intet gæt, B4)
+tjek('trin 5, før handlingen: 1.000 elektroner står der allerede, og intet skydes, lamperne står fremme med "Måleren er slukket", og linjen har kun "Tænd måleren"',
+  f5.n === 1000 && f5.kø === 0 && !f5.måler && f5.målt.lamper > 0.9 && f5.målt.tekst === 'Måleren er slukket' && f5.handlinger === 1 && f5.gæt === 0, JSON.stringify(f5));
 await page.click('#kvante .fl-handling[data-knap="maaler"]');
 const lamper = await T(() => { const a = atomlabTest.kvante; let blink = 0; for (let i = 0; i < 40; i++) { a.spol(0.05); if (a.lamper().some((l) => l > 0.5)) blink++; } return blink; });
 await spol(8);
@@ -174,7 +172,6 @@ tjek('trin 5: begge sprækker åbner af sig selv (ringen er væk), måleren tæn
 await næste();
 await trin('boelgen');
 const f6 = await T(() => ({ v: atomlabTest.kvante.valg(), n: atomlabTest.kvante.antal(), målt: atomlabTest.kvante.målt().tekst }));
-await page.click('#kvante .fl-gæt >> nth=1');
 // (De tre tryk, spolingen og aflæsningen i ét kald: Kvantefysik har ingen pause, og mellem to kald går spillets tid i
 // rigtig tid, så pakken kunne nå frem under belastning, før testen så efter. Åbne punkter, 29. november 2026)
 const { kø6, midt6 } = await T(() => {
