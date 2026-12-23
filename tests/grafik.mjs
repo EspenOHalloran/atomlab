@@ -156,7 +156,24 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await page.waitForTimeout(2500);
   const sk = await page.evaluate(() => atomlabTest.kosmos.fænomen().skygge());
   const hel = await page.screenshot();
-  const måling = await page.evaluate(async ([b64, sk]) => {
+  // Fotonringen er svag i den side, der kører væk (8-18 af 255 på tabletten, alt efter hvor gassen er). Et billede mere uden glød
+  // og med lysere gas, så ringen altid ses, og første lyse pixel er skyggens kant og ikke skiven længere ude (1,34)
+  await page.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const k = atomlabTest.kosmos;
+    verden.glød.enabled = false;
+    k.fænomen().lysere(3);
+    k.spol(0.05);
+    k.sætTid('pause');
+    await new Promise((r) => { let n = 0; const f = () => (++n > 3 ? r() : requestAnimationFrame(f)); f(); });
+  });
+  const helLys = await page.screenshot();
+  await page.evaluate(async () => {
+    (await import('/js/scene3d.js')).verden.glød.enabled = true;
+    atomlabTest.kosmos.fænomen().lysere(0);
+    atomlabTest.kosmos.sætTid('spil');
+  });
+  const målBillede = (billede) => page.evaluate(async ([b64, sk]) => {
     const img = new Image();
     img.src = 'data:image/png;base64,' + b64;
     await img.decode();
@@ -172,8 +189,10 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     });
     const felt = (cx, cy) => { let s = 0, n = 0; for (let y = cy - 10; y <= cy + 10; y++) for (let x = cx - 10; x <= cx + 10; x++) { s += lys(x, y); n++; } return s / n; };
     return { kant, venstre: felt(sk.x - 1.7 * sk.r, sk.y), højre: felt(sk.x + 1.7 * sk.r, sk.y) };
-  }, [hel.toString('base64'), sk]);
-  tjek(`${navn}: skyggens kant sidder ved √27 M (± 5 %) op og skråt op`, måling.kant.every((k) => k !== null && Math.abs(k - 1) < 0.05), `${JSON.stringify(måling.kant)} radius ${sk.r.toFixed(1)}`);
+  }, [billede.toString('base64'), sk]);
+  const måling = await målBillede(hel), kantLys = (await målBillede(helLys)).kant;
+  tjek(`${navn}: skyggens kant sidder ved √27 M (± 5 %) op og skråt op`, kantLys.every((k) => k !== null && Math.abs(k - 1) < 0.05), `${JSON.stringify(kantLys)} radius ${sk.r.toFixed(1)}`);
+  tjek(`${navn}: med glød og almindeligt lys er der mørkt helt ud til skyggens kant (0,95)`, måling.kant.every((k) => k !== null && k > 0.95), JSON.stringify(måling.kant));
   tjek(`${navn}: den side af skiven, der kommer mod os, er mindst 2 gange lysere`, måling.venstre > 2 * måling.højre, `${måling.venstre.toFixed(1)} mod ${måling.højre.toFixed(1)}`);
   // Dynamisk opløsning: testbrowseren er langsom, så opløsningen skal gå ned, når den er slået til
   const skala = await page.evaluate(() => atomlabTest.kosmos.fænomen().linseSkala());

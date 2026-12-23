@@ -45,3 +45,4 @@
 - [ ] En test, der bruger dagens dato (fx planeternes drejning og bane), skal bestå hele året. Et middeltal (fx 3,08° pr. døgn) får en grænse, der tåler banens ellipse, og det præcise tal tjekkes mod datamodulet for samme dato. Regn grænsen efter for et helt år i Node (`venus` blev rød 1. december 2026 nær Venus' perihel uden ændringer i koden).
 - [ ] En test, der fejler en gang imellem, kan skyldes noget tilfældigt og ikke belastning: Find `Math.random` på testens vej, og tving hvert udfald (`reaktor`, 22. december 2026).
 - [ ] En test, der svinger lige efter et tryk: Forsink den fil, knappen bruger, med `page.route`. Bliver den rød hver gang, er det en fejl i programmet og ikke belastning (`sti`, 23. december 2026).
+- [ ] Et tjek af, at noget sker (fx at et træk drejer billedet), prøves med funktionen slået fra: Så skal det blive rødt (`byg-molekyler`, 23. december 2026).

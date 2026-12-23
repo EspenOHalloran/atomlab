@@ -31,7 +31,7 @@ Image.MAX_IMAGE_PIXELS = None
 cache, ud = sys.argv[1], sys.argv[2]
 os.makedirs(cache, exist_ok=True)
 URL = 'https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/'
-AGENT = {'User-Agent': 'AtomLab (et skoleprogram om atomer og planeter, billedvaerktoej)'}
+AGENT = {'User-Agent': 'Mozilla/5.0 (compatible; image-fetch/1.0)'}  # et generelt navn: projektets navn sendes ikke til andre sider
 R_KM = 6051.0  # kuglen i kortene
 HØJDE_MIN, HØJDE_MAX = -3500.0, 12500.0  # som lav_venus.py og js/kosmos/venus.js
 # Gløden (som GLØD i js/data/venus.js)
