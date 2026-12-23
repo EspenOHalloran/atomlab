@@ -196,6 +196,7 @@
 - **37. Lys og farver, "Elektronens trin" (Tab A11 begge veje og telefonen på højkant, ca. 4 min, efter nr. 25):** *Man dykker ind i røret med hydrogen til ét atom og ser, hvor hver streg kommer fra.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, vælg "Udforsk selv", hvis turen starter. Tryk på "Hvorfor har hvert grundstof sine egne streger?" og så på "Se det ske: Dyk ind i et atom ›".
   - *Gør:* Bed ham trykke på de fire streger. Sig ingenting imens.
+  - *Nyt fra 23. december 2026:* Efter det første fald kommer knappen "Hvorfor er der trin? ›" i feltet i scenen. Turens slutkort har "Prøv en udfordring: Det blandede salt ›". Lad ham prøve den, hvis han selv vælger den.
   - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.

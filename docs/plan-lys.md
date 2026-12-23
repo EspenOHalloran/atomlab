@@ -14,7 +14,8 @@
 | **3b. De mørke linjer** (✓ 22. december 2026) | Lampen bag flammen, Solens lys med et spejl, "Sammenlign" med de mørke streger og det fjerde spørgsmål | `js/lys.js`, `js/lys/`, `js/data/lys.js` |
 | **3c. Udfordringerne** (✓ 22. december 2026) | Det blandede salt, den lilla flamme og natrium i sollyset (delt fra 3b, fordi sessionen blev for stor) | det samme |
 | **4a. "Elektronens trin"** (✓ 22. december 2026) | Kortet dykker ind i røret med hydrogen til ét atom med trappen, og hvert fald tænder sin streg på væggen. Neon og kobber i Det periodiske system peger på delen | det samme, `js/lys/trin.js` og `js/data/grundstoflag.js` |
-| **4b. Eftersyn** | De sidste links, "Vil du vide mere?" og "Ærligt talt" kortere, ydelse, vejene i slutkortet og wow-runde (Opus xhigh i stedet for Fable, delt fra 4a, fordi sessionen blev for stor) | det samme |
+| **4b. Eftersyn** (✓ 23. december 2026) | "Vil du vide mere?" og "Ærligt talt" viser kun det, der står foran sprækken. Slutkortet fører til en udfordring, vejen til Atomets toner ligger i feltet i scenen, Værkstedet har "Dets lys", og alle fem størrelser og ydelsen er set efter (Opus xhigh i stedet for Fable) | det samme og én række i `js/vaerksted.js` |
+| **4c. Wow-runden** | Et større atom og en sværm af atomer i dykket i "Elektronens trin" (delt fra 4b, fordi sessionen blev for stor) | det samme |
 
 Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i sit eget spor.
 
@@ -50,18 +51,26 @@ Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i si
 
 **Valgt af orkestratoren 2026-12-22 (PR 4a), kan ændres af jer:**
 
-23. **Linket til Atomets toner er flyttet fra kortet** til "Elektronens trin" selv: "Hvorfor er der trin? ›" i højre panel og i kortet med "✓". Kortet har kun plads til ét link, og spørgsmålet melder sig først, når man har set trappen.
+23. **Linket til Atomets toner er flyttet fra kortet** til "Elektronens trin" selv: "Hvorfor er der trin? ›" i højre panel og i kortet med "✓". Kortet har kun plads til ét link, og spørgsmålet melder sig først, når man har set trappen. **PR 4b:** Knappen er flyttet fra højre panel ned i feltet i scenen og kommer frem, når det første fald er landet, så den kan ses i alle størrelser.
 24. **Man vælger stregen med fire knapper i scenen eller på selve væggen.** Violet og blå står for tæt på væggen til en finger på en telefon.
 25. **Prismet og resten af bordet er væk inde ved atomet,** så man kan se glimtet flyve fra atomet til sin streg. "Ærligt talt" siger det.
 26. **De fire streger er svage, til deres glimt lander.** Så samler man dem selv, og efter den fjerde kommer kortet "Fire fald, fire farver ✓".
 27. **Elektronen falder til sidst helt ned til trin 1,** og navnet ved atomet siger "Ned til trin 1: lys, øjet ikke kan se". Faldet tegnes som en grå, stiplet ring, som i Atomets toner.
 
-## Prompt til PR 4b
-> Spor Lys og farver, PR 4b "Eftersyn". Navngiv chatten "Lys og farver · PR 4b: Eftersyn". Læs: docs/lige-nu/lys.md, docs/plan-lys.md, docs/kode/lys.md, docs/drejebog-lys.md afsnit 7, docs/retning.md ("Skærmen"), docs/stilguide.md (kun A, B16 og B18), og tjekliste D og E (kun overskrifterne og det, der passer). I koden: `#lys` i index.html, js/data/lys.js og `panel()` i js/lys.js, resten med `grep`. Opus, xhigh (i stedet for Fable). Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs. Gren: claude/lys-4b fra main.
-> Byg i denne rækkefølge, og push efter hver:
-> 1. **"Vil du vide mere?" og "Ærligt talt" er for lange.** Forslag: Vis kun de afsnit, der hører til det, der står foran sprækken nu (`#lysErligtTrin` gør det allerede for "Elektronens trin"), og kun det valgte stofs bølgelængder. Afsnittene om skalaen og stregernes bredde er altid med.
-> 2. **De sidste links** (drejebogens afsnit 7): Rubidium og cæsium har ingen lagdelt tekst i Det periodiske system (`LAG` i js/data/grundstoflag.js), så find ud af, om de skal have et lille link et andet sted. Værkstedet ("Se dets lys" for H, He, Li, Na og K, i stedet for en linje, ikke en ny) og Atomets toner i Kvantefysik (kun hvis ingen anden session arbejder i Kvante). Ud: Stjerneovnen eller Solen.
-> 3. **Slutkortets tre veje** (valg 8): Skal en af dem pege på udfordringerne eller Stjerneovnen? Giv en anbefaling, og spørg orkestratoren.
-> 4. **Alle fem størrelser og ydelsen** med neon, Solens lys, en udfordring og "Elektronens trin" i gang (mål som i docs/kode/lys.md, "Ydelsen").
-> 5. **Wow-runden** med billeder før og efter (`node tests/vaerktoejer/lys.mjs`, start selv en server på port 8765). Idéer fra PR 4a: Atomet må gerne være større på tabletten, og dykket ind i røret kan få lidt mere fart.
-> Faktatjek, `--ændret`, dokumenterne, prøven i docs/ikke-afproevet.md, PR og merge. Derefter er delen hel: Skriv en prompt til PR 1 i Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) i docs/lige-nu/lys.md, og at den venter på et go.
+**Valgt af orkestratoren 2026-12-22 (PR 4b), kan ændres af jer:**
+
+28. **"Vil du vide mere?" og "Ærligt talt" viser kun det, der hører til det, der står foran sprækken nu.** Skalaen og stregernes bredde er altid med. Solens kant står ved helium, og det blandede salt røber ikke svaret.
+29. **Slutkortet får vejen "Prøv en udfordring: Det blandede salt ›"** i stedet for "Hvordan fandt man ud af det?" (orkestratorens svar A). Spørgsmålet bliver i højre panel og får linket "Se Solen lave helium ›" til Stjerneovnen. "Leg med stregkoderne" er stadig den fyldte, og kortet har højst tre veje ud over "Næste tur".
+
+**Valgt af orkestratoren 2026-12-23 (PR 4b, del 2), kan ændres af jer:**
+
+30. **"Dets lys" i Værkstedet:** I fanen Fakta er rækken "Ved stuetemperatur" byttet ud med "Dets lys: Find dets stregkode ›" for hydrogen, helium, lithium, natrium og kalium. Tilstanden står stadig øverst på kortet, så panelet er ikke blevet højere.
+31. **Intet link for rubidium og cæsium:** De står ikke på bordet, og et link fra rubidium ville røbe svaret på "Den lilla flamme".
+32. **Udfordringen fra slutkortet åbner selv folden "Udfordringer",** så man kan se, hvor de andre to bor.
+
+## Prompt til PR 4c, wow-runden
+> Spor Lys og farver, PR 4c "Wow-runden på Elektronens trin". Navngiv chatten "Lys og farver · PR 4c: Wow-runden". Ny gren fra main. Opus, xhigh (i stedet for Fable). Læs: docs/lige-nu/lys.md, i docs/plan-lys.md valg 23-32 og denne prompt, i docs/kode/lys.md punkterne om "Elektronens trin", og docs/stilguide.md kun B15-B18. Læs i koden kun `js/lys/trin.js`, afsnittet "Elektronens trin" i `js/lys.js` og `lavTrappe` i `js/kvante/trappe.js` (kan skaleres udefra, ret den ikke). Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs.
+> 1. **Atomet større i det høje billede:** På tabletten på langs fylder atomet kun ca. 60 af scenens 430 px, og der er ca. 150 px tomt gulv over feltet. Gør atomet ca. halvanden gang større (`stil(ved)` i js/lys/trin.js, og ret `kanter()` og `punkt()` med). Navnene må ikke ramme hinanden (testen "trinene, telefon på højkant" og B18).
+> 2. **Dykket:** Lad en sværm af små, lyserøde atomer suse forbi kameraet, når man kommer ind i røret (færre på touch, ingen med `ROLIG`). Det passer med teksten "så mange atomer". Brug `dt`, ikke `performance.now()`.
+> 3. **Billeder før og efter** med tests/vaerktoejer/lys.mjs (`trin-op` og `trin-kort`, tablet og telefon-hoej, ca. et minut pr. billede). `trin-glimt` og `trin-rød` tages, før kameraet er på plads, så trappen står bag panelet på dem. Det er ikke en fejl. Mål ydelsen før og efter (se "Ydelsen" i docs/kode/lys.md).
+> Så `--ændret`, dokumenterne, nr. 37 i docs/ikke-afproevet.md, PR og merge. Derefter er delen hel: Skriv en prompt til PR 1 i Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) i docs/lige-nu/lys.md. Brugeren har givet go til den 22. december 2026, men start den ikke selv.
