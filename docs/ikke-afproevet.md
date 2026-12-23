@@ -197,7 +197,8 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/#lys, vælg "Udforsk selv", hvis turen starter. Tryk på "Hvorfor har hvert grundstof sine egne streger?" og så på "Se det ske: Dyk ind i et atom ›".
   - *Gør:* Bed ham trykke på de fire streger. Sig ingenting imens.
   - *Nyt fra 23. december 2026:* Efter det første fald kommer knappen "Hvorfor er der trin? ›" i feltet i scenen. Turens slutkort har "Prøv en udfordring: Det blandede salt ›". Lad ham prøve den, hvis han selv vælger den.
-  - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
+  - *Nyt senere samme dag (PR 4c):* På vej ind suser en sværm af lyserøde atomer forbi i ca. to sekunder, og atomet er større.
+  - *Se efter:* Siger han noget, når atomerne suser forbi? Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører turen gennem atomerne glat på tabletten, også anden gang?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
 - **45. Færre gæt i turene i Bøgerne (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fire ture (Tycho, Rømer, Einstein og Galilei) har nu 1-2 gæt i stedet for 3.*
@@ -219,15 +220,21 @@
   - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
   - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
 - **42. Newtons gåde "Månetesten", hele gåden (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, lige efter nr. 39):** *Status prøve. Først finder man ud af, hvor meget svagere tyngden er ude ved Månen. Så finder man ud af, hvor langt væk Månen er.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, turen til ende, og så "Månetesten" (side 3 af 3).
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, turen til ende, og så "Månetesten" (side 3 af 4).
   - *Gør:* Lad ham læse forordet og prøve brikkerne selv. Tryk så på "Hvor langt væk er Månen? ›", og lad ham trække Månen langs linealen. Sig ikke, hvad der passer. Åbn til sidst "Se regnestykket" sammen.
   - *Se efter:* Trækker han, eller trykker han på navnene? Forstår han, hvad de to streger viser, også når billedet zoomer ind på enderne? Kan han ramme både Vendelin og Kopernikus med en finger på telefonen? Føles del 2 som en leg eller som lektier? Læser han regnestykket?
   - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Hvad skete der med stregerne, når Månen kom længere væk? Hvordan ved vi, at det er den samme kraft?
   - *Godt nok:* Han kan sige, at tyngden er 60 · 60 gange svagere, når man er 60 gange så langt væk, og at stregerne kun passer, når Månen er ca. 60 jordradier væk.
+- **46. Newtons bog fra 1687, siderne (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, lige efter nr. 42):** *Status prøve. Fire rigtige sider med steder, der lyser. "Om Newton" kommer senere.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, gåden til ende, og så "Se det i bogen fra 1687 ›" (side 4 af 4).
+  - *Gør:* Lad ham selv trykke på det, der lyser, og bladre med "Næste side ›". Åbn til sidst "Linje for linje" på én af siderne.
+  - *Se efter:* Kan han ramme stederne på telefonen? Kan han genkende sin egen sten på tegningen fra 1728 og de fem afstande på s. 406? Trykker han på "Læs Galileis bog ›"?
+  - *Spørg bagefter:* Hvad har Galilei og Huygens med Newtons bog at gøre?
+  - *Godt nok:* Han finder mindst ét sted, han kender fra turen eller gåden, uden at I peger på det.
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.
-  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?"
+  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?" Er trinet svært, fordi sekunder og minutter blandes?
   - *Spørg bagefter:* Hvordan vidste Newton, at det er den samme kraft? Falder Månen lige så hurtigt som stenen?
   - *Godt nok:* Han siger, at Månen falder lige så langt på et minut som stenen på et sekund. Tror han, at Månen falder langsomt ned mod Jorden, eller siger øjeblikket ham ingenting, så skal trinet laves om (det er det mest usikre i bogen).
 - **40. Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Galakserne suser fra hinanden, til der er tomt om os.*

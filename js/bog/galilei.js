@@ -670,7 +670,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
 
   function billede(nu) {
     ramme1 = 0;
-    if (!aktiv) return;
+    // Før tilpas har målt lærredet (W er 0), ville Jupiters sted blive 0/0, og ringen glider så aldrig på plads. tilpas tegner selv
+    if (!aktiv || !W) return;
     const dt = sidst ? Math.min(0.1, (nu - sidst) / 1000) : 0;
     sidst = nu;
     ur += dt;

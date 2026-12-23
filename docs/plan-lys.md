@@ -15,7 +15,7 @@
 | **3c. Udfordringerne** (✓ 22. december 2026) | Det blandede salt, den lilla flamme og natrium i sollyset (delt fra 3b, fordi sessionen blev for stor) | det samme |
 | **4a. "Elektronens trin"** (✓ 22. december 2026) | Kortet dykker ind i røret med hydrogen til ét atom med trappen, og hvert fald tænder sin streg på væggen. Neon og kobber i Det periodiske system peger på delen | det samme, `js/lys/trin.js` og `js/data/grundstoflag.js` |
 | **4b. Eftersyn** (✓ 23. december 2026) | "Vil du vide mere?" og "Ærligt talt" viser kun det, der står foran sprækken. Slutkortet fører til en udfordring, vejen til Atomets toner ligger i feltet i scenen, Værkstedet har "Dets lys", og alle fem størrelser og ydelsen er set efter (Opus xhigh i stedet for Fable) | det samme og én række i `js/vaerksted.js` |
-| **4c. Wow-runden** | Et større atom og en sværm af atomer i dykket i "Elektronens trin" (delt fra 4b, fordi sessionen blev for stor) | det samme |
+| **4c. Wow-runden** (✓ 23. december 2026) | Et større atom og en flyvetur gennem en sværm af atomer i dykket i "Elektronens trin" (delt fra 4b, fordi sessionen blev for stor. Opus xhigh i stedet for Fable) | det samme og `js/lys/svaerm.js` |
 
 Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i sit eget spor.
 
@@ -68,9 +68,10 @@ Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) kommer bagefter i si
 31. **Intet link for rubidium og cæsium:** De står ikke på bordet, og et link fra rubidium ville røbe svaret på "Den lilla flamme".
 32. **Udfordringen fra slutkortet åbner selv folden "Udfordringer",** så man kan se, hvor de andre to bor.
 
-## Prompt til PR 4c, wow-runden
-> Spor Lys og farver, PR 4c "Wow-runden på Elektronens trin". Navngiv chatten "Lys og farver · PR 4c: Wow-runden". Ny gren fra main. Opus, xhigh (i stedet for Fable). Læs: docs/lige-nu/lys.md, i docs/plan-lys.md valg 23-32 og denne prompt, i docs/kode/lys.md punkterne om "Elektronens trin", og docs/stilguide.md kun B15-B18. Læs i koden kun `js/lys/trin.js`, afsnittet "Elektronens trin" i `js/lys.js` og `lavTrappe` i `js/kvante/trappe.js` (kan skaleres udefra, ret den ikke). Du ejer js/lys.js, js/lys/, js/data/lys.js, #lys i index.html og style.css og tests/lys.mjs.
-> 1. **Atomet større i det høje billede:** På tabletten på langs fylder atomet kun ca. 60 af scenens 430 px, og der er ca. 150 px tomt gulv over feltet. Gør atomet ca. halvanden gang større (`stil(ved)` i js/lys/trin.js, og ret `kanter()` og `punkt()` med). Navnene må ikke ramme hinanden (testen "trinene, telefon på højkant" og B18).
-> 2. **Dykket:** Lad en sværm af små, lyserøde atomer suse forbi kameraet, når man kommer ind i røret (færre på touch, ingen med `ROLIG`). Det passer med teksten "så mange atomer". Brug `dt`, ikke `performance.now()`.
-> 3. **Billeder før og efter** med tests/vaerktoejer/lys.mjs (`trin-op` og `trin-kort`, tablet og telefon-hoej, ca. et minut pr. billede). `trin-glimt` og `trin-rød` tages, før kameraet er på plads, så trappen står bag panelet på dem. Det er ikke en fejl. Mål ydelsen før og efter (se "Ydelsen" i docs/kode/lys.md).
-> Så `--ændret`, dokumenterne, nr. 37 i docs/ikke-afproevet.md, PR og merge. Derefter er delen hel: Skriv en prompt til PR 1 i Strøm og magneter ([drejebog-strom.md](drejebog-strom.md)) i docs/lige-nu/lys.md. Brugeren har givet go til den 22. december 2026, men start den ikke selv.
+**Valgt af sessionen 2026-12-23 (PR 4c), kan ændres af jer:**
+
+33. **Dykket er en flyvetur på ca. to sekunder** gennem sværmen og ikke kun et glimt, så man ser, at røret er fuldt af atomer, før ét af dem får trappen. Den kommer kun, første gang man trykker på en streg i hvert dyk. Med "reducer bevægelse" er der ingen sværm.
+34. **Atomerne i sværmen glimter i hydrogens fire farver** (mest rødt), så man kan se, hvor rørets lyserøde lys og alle fire streger kommer fra. "Ærligt talt" siger, at der i røret er langt mellem atomerne, og at mange hænger sammen to og to.
+35. **Kun atomet er gjort større, ikke trappen.** Trappen ville ellers dække væggen og stregerne.
+
+**Delen er hel.** Prompten til Strøm og magneter PR 1 står i [prompt-strom-1.md](prompt-strom-1.md).

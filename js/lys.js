@@ -21,10 +21,11 @@ import { startForløb, stopForløb, visFærdig, lukFærdig, færdigInfo, starter
 import { STREGKODE } from './data/forloeb/lys.js';
 import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode, mereOm, ærligtOm } from './data/lys.js';
 import { lavLysbord, KILDE, BAG, TIL, LYS_Y, vægPunkt } from './lys/bord.js';
-import { lavElektronTrin, PAUSE_EFTER } from './lys/trin.js';
+import { lavElektronTrin, PAUSE_EFTER, DYK_TID } from './lys/trin.js';
 import { lavSolkant, SOL_R, SOL_STED } from './lys/solkant.js';
 import { stregHtml, kodeHtml, lavSammenlign } from './lys/striber.js';
 import { lavFyrværkeri } from './lys/fyrvaerkeri.js';
+import { lavShadereFørst } from './solsystem/shadere.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
 
@@ -60,7 +61,7 @@ let samlKontakt = null; // … og kontakten til den
 let udf = null; // udfordringen, der er i gang: { u, samlFør, løst, bevist, ur, kort }
 const klaret = new Set(); // … og dem, man har løst (kun så længe man er i delen, og til "Forfra")
 let atomet = null; // atomet og trappen (js/lys/trin.js, laves første gang) …
-let dyk = null; // … og "Elektronens trin", mens den er i gang: { fase: 'vælg' | 'ind' | 'nær' | 'ud', ur, venter, set, kort, sidst, tryk }
+let dyk = null; // … og "Elektronens trin", mens den er i gang: { fase: 'vælg' | 'ind' | 'sværm' | 'nær' | 'ud', ur, venter, set, kort, sidst, tryk, s }
 const trinMærker = {}; // navnene ved trappen og atomet
 const stråle = new THREE.Raycaster();
 const tV = new THREE.Vector3();
@@ -419,7 +420,8 @@ function opdaterUdf(dt, lys) {
 
 // ---------- "Elektronens trin" ----------
 // Røret med hydrogen stilles frem, og feltet nederst beder om at trykke på en af de fire streger. Så dykker kameraet ind i røret til ét
-// atom (et skær af rørets lys dækker skiftet), og hvert tryk viser faldet, stregen kommer fra. Efter alle fire kommer kortet med "✓".
+// atom (et skær af rørets lys dækker skiftet, og så suser en sværm af atomer forbi), og hvert tryk viser faldet, stregen kommer fra.
+// Efter alle fire kommer kortet med "✓". Med "reducer bevægelse" er der ingen sværm.
 function startTrin() {
   if (!aktiv) return;
   if (trin || kørerForløb()) stopForløb();
@@ -430,6 +432,7 @@ function startTrin() {
   if (!atomet) {
     atomet = lavElektronTrin(bord, { landet: (nr) => { dyk?.set.add(nr); lyd.proton(); tegnTrin(); } });
     bord.gruppe.add(atomet.gruppe);
+    lavShadereFørst(atomet.gruppe, () => aktiv, { alle: true }); // (så det ikke hakker midt i dykket)
   }
   sidsteRør = 'roer';
   bord.stil('roer');
@@ -445,20 +448,40 @@ function trinSted() {
   const { width: b, height: h } = verden.hul;
   const dæk = Math.min(0.45 * h, $('lysTrin').offsetHeight + 14);
   let s;
-  if (dyk.fase === 'nær') {
-    const ved = b / Math.max(1, h - dæk) > 1.8;
-    atomet.stil(ved);
+  if (dyk.fase === 'nær' || dyk.fase === 'sværm') {
+    const form = b / Math.max(1, h - dæk);
+    const ved = form > 1.8;
+    atomet.stil(ved, THREE.MathUtils.clamp((1.6 - form) / 0.6, 0, 1));
     s = pasInd([...atomet.kanter(), ...[380, 780].flatMap((nm) => [0.5, 3.1].map((y) => vægPunkt(nm, y)))], { om: Math.atan2(TIL.x, -TIL.z), op: ved ? 0.2 : 0.5 });
   } else s = sted('streger');
   const halv = Math.max((s.kasse[1] * h) / (h - dæk), (s.kasse[0] * h) / Math.max(1, b));
   const opad = new THREE.Vector3(Math.sin(s.om) * Math.sin(s.op), Math.cos(s.op), -Math.cos(s.om) * Math.sin(s.op));
-  return { ...s, mål: s.mål.clone().addScaledVector(opad, -(dæk / h) * halv), kasse: [s.kasse[0], halv] };
+  return { ...s, opad, dæk, mål: s.mål.clone().addScaledVector(opad, -(dæk / h) * halv), kasse: [s.kasse[0], halv] };
 }
 function tilTrin() {
   const s = trinSted();
   if (dyk.fase === 'nær') ret(s);
   else retBlødt(s);
   fokusPå({ mål: s.mål, kasse: s.kasse });
+}
+
+// Gennem sværmen: Kameraet flyver i en svag bue hen mod atomet, hurtigst først. ur er sekunder fra starten
+const NÆR = 4.4; // så tæt på atomet stopper det, før det går tilbage, og trappen og væggen kommer frem
+const vejen = (ur) => (1 - Math.min(1, ur / DYK_TID)) ** 1.9;
+function flyvGennem(dt) {
+  const { kamera: kam, styring } = verden;
+  const k = vejen(dyk.ur), { ret: r, om, opad, dæk } = dyk.s;
+  const d = NÆR + (atomet.sværm.LANGT - NÆR) * k;
+  // (målet ligger lidt under atomet, så det står midt i det, der er frit over feltet)
+  atomet.punkt('kerne', styring.target).addScaledVector(opad, (-dæk / innerHeight) * Math.tan(THREE.MathUtils.degToRad(kam.fov / 2)) * d);
+  kam.position.copy(styring.target).addScaledVector(r, d)
+    .add(tV.set(Math.cos(om), 0, Math.sin(om)).multiplyScalar(1.5 * Math.sin(k * 2.6))).add(tV.set(0, -0.8 * k, 0));
+  atomet.sværm.opdater(dt, dt ? ((atomet.sværm.LANGT - NÆR) * (vejen(dyk.ur - dt) - k)) / dt : 0);
+}
+function stilSværm() {
+  dyk.s = trinSted();
+  ret(dyk.s);
+  atomet.sværm.stil(atomet.punkt('kerne', tV), dyk.s.ret);
 }
 
 function vælgFald(nr) {
@@ -480,16 +503,32 @@ function opdaterTrin(dt, lys) {
     fokusPå({ mål: KILDE.clone().setY(LYS_Y), kasse: [0.3, 0.3] });
     $('lysDyk').classList.add('til');
   } else if (fase === 'ind' && dyk.ur > (ROLIG ? 0.3 : 1)) {
-    Object.assign(dyk, { fase: 'nær', ur: 0 });
+    Object.assign(dyk, { fase: ROLIG ? 'nær' : 'sværm', ur: 0 });
     bord.ryd(true);
     atomet.vis(true);
     tegnTrin();
-    const s = trinSted();
-    ret(s);
-    atomet.punkt('kerne', verden.styring.target);
-    verden.kamera.position.copy(verden.styring.target).addScaledVector(s.ret, 2.6);
-    fokusPå({ mål: s.mål, kasse: s.kasse });
+    if (ROLIG) {
+      const s = trinSted();
+      ret(s);
+      atomet.punkt('kerne', verden.styring.target);
+      verden.kamera.position.copy(verden.styring.target).addScaledVector(s.ret, NÆR);
+      fokusPå({ mål: s.mål, kasse: s.kasse });
+    } else {
+      stopKamera();
+      atomet.sværmFremme(true);
+      stilSværm();
+      flyvGennem(0);
+    }
     $('lysDyk').classList.remove('til');
+  } else if (fase === 'sværm') {
+    flyvGennem(dt);
+    if (dyk.ur >= DYK_TID) {
+      // Fremme: Gassen og de andre atomer toner ud, mens kameraet går tilbage, så trappen og væggen kommer frem
+      Object.assign(dyk, { fase: 'nær', ur: 0 });
+      atomet.sværmFremme(false, true);
+      tegnTrin();
+      fokusPå({ mål: dyk.s.mål, kasse: dyk.s.kasse });
+    }
   } else if (fase === 'ud' && dyk.ur > 0.45) return slutTrin(true);
   if (dyk.fase === 'nær') {
     if (dyk.venter !== null && dyk.ur > 1.2) {
@@ -498,6 +537,7 @@ function opdaterTrin(dt, lys) {
       atomet.fald(dyk.sidst);
     }
     atomet.opdater(dt);
+    atomet.sværm.opdater(dt, 0);
     const nu = atomet.nu();
     if (!dyk.kort && dyk.set.size === FALD.length && nu?.fase === 'landet' && nu.ur > PAUSE_EFTER) {
       dyk.kort = true;
@@ -508,7 +548,8 @@ function opdaterTrin(dt, lys) {
   tegnTrinTekst();
   if (dyk.b === verden.hul.width && dyk.h === verden.hul.height) return;
   Object.assign(dyk, { b: verden.hul.width, h: verden.hul.height }); // (skærmen er drejet)
-  if (dyk.fase !== 'ind') tilTrin();
+  if (dyk.fase === 'sværm') stilSværm();
+  else if (dyk.fase !== 'ind') tilTrin();
 }
 
 function tegnTrin() {
@@ -522,13 +563,13 @@ function tegnTrin() {
     b.setAttribute('aria-label', `${FALD[i].navn}${dyk.set.has(i) ? ', set' : ''}`);
   });
   // Vejen til Atomets toner kommer, når det første fald er landet. Pladsen er der fra dykket, så feltet ikke vokser op over atomet
-  $('lysToner').hidden = dyk.fase !== 'nær';
+  $('lysToner').hidden = dyk.fase === 'vælg' || dyk.fase === 'ind';
   $('lysToner').classList.toggle('snart', !dyk.set.size);
   tegnTrinTekst();
 }
 function tegnTrinTekst() {
   const nu = atomet.nu();
-  const tekst = dyk.sidst === null ? TRIN.spørg : nu?.fase === 'løft' ? TRIN.løft(FALD[nu.nr]) : `${TRIN.fald(FALD[dyk.sidst])}${nu || dyk.set.size === FALD.length ? '' : `. ${TRIN.igen}`}`;
+  const tekst = dyk.sidst === null ? (dyk.fase === 'vælg' ? TRIN.spørg : TRIN.ind) : nu?.fase === 'løft' ? TRIN.løft(FALD[nu.nr]) : `${TRIN.fald(FALD[dyk.sidst])}${nu || dyk.set.size === FALD.length ? '' : `. ${TRIN.igen}`}`;
   if ($('lysTrinTekst').textContent !== tekst) $('lysTrinTekst').textContent = tekst;
 }
 
@@ -559,8 +600,9 @@ function slutTrin(glid) {
 // Navnene ved trinene til højre for trappen og under atomet. De står aldrig oven i hinanden (stilguiden B18)
 function tegnTrinMærker(r) {
   const nu = dyk?.fase === 'nær' ? atomet.nu() : null;
-  const vis = dyk?.fase === 'nær' && !$('lys').querySelector('.færdig-kort');
+  const vis = dyk?.fase === 'nær' && (ROLIG || dyk.ur > 0.7) && !$('lys').querySelector('.færdig-kort');
   let loft = Infinity;
+  const bund = r.height - ($('lysTrin').offsetHeight + 14); // (over feltet)
   const kant = r.width > 560 ? 28 : 6; // (fanen, der folder venstre panel, står i scenens kant)
   for (const [id, m] of Object.entries(trinMærker)) {
     const her = vis && (id !== 'top' || Boolean(nu));
@@ -574,7 +616,7 @@ function tegnTrinMærker(r) {
     let y = p.y - r.top - (id === 'atom' ? 0 : h / 2);
     if (id !== 'atom') loft = y = Math.min(y, loft - h - 2);
     const x = p.x - r.left - (id === 'atom' ? b / 2 : -4);
-    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, kant, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, r.height - h - 6))}px)`;
+    m.style.transform = `translate(${Math.round(THREE.MathUtils.clamp(x, kant, r.width - b - 6))}px, ${Math.round(THREE.MathUtils.clamp(y, 6, bund - h))}px)`;
   }
 }
 
@@ -687,7 +729,7 @@ function lavTræk() {
     const t = dyk?.tryk;
     if (!t || h.pointerId !== t.finger) return;
     dyk.tryk = null;
-    const nr = Math.hypot(h.clientX - t.x, h.clientY - t.y) < 8 ? stregVed(h.clientX, h.clientY) : null;
+    const nr = Math.hypot(h.clientX - t.x, h.clientY - t.y) < 8 && (dyk.fase === 'vælg' || dyk.fase === 'nær') ? stregVed(h.clientX, h.clientY) : null; // (i sværmen kan væggen ikke ses)
     if (nr !== null) vælgFald(nr);
   });
   for (const slags of ['pointerup', 'pointercancel']) {

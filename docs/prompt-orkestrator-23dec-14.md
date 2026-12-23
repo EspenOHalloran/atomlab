@@ -18,7 +18,7 @@ Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. U
 
 ## Køen (én ad gangen pr. spor)
 1. **Lys og farver PR 4b, del 2:** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`. Den står stille, til **brugeren selv** skriver "fortsæt" i dens chat (tilladelsessystemet afviser et go fra en anden session). Gå ikke uden om det med en ny session. Derefter Strøm og magneter PR 1.
-2. **Newton N5** ([prompt-newton-5.md](prompt-newton-5.md)), når brugeren har åbnet `iiif.wellcomecollection.org` og `wellcomecollection.org` (anmodning med `update_environment`, når brugeren er vågen). Færre gæt er helt færdig og spærrer ikke mere.
+2. **Newton N5** ([prompt-newton-5.md](arkiv/prompt-newton-5.md)), når brugeren har åbnet `iiif.wellcomecollection.org` og `wellcomecollection.org` (anmodning med `update_environment`, når brugeren er vågen). Færre gæt er helt færdig og spærrer ikke mere.
 3. **Strøm og magneter PR 1,** når Lys og farver PR 4b er merget.
 4. **Gåderne:** mørk energi og "Hvad var der før Big Bang?" er lavet. Tyngdekraften i det allermindste kræver et go og en drejebog.
 5. **"Småt"** (punkt 6 i [koereplan.md](koereplan.md)). Big Bang med plasmaet venter, til I har set Stjerneovnen ([review-3d.md](review-3d.md)).
