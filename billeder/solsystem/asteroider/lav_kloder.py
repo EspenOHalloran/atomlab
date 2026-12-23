@@ -34,7 +34,7 @@ valgt = sys.argv[3:] or ['vesta', 'ceres']
 os.makedirs(ind, exist_ok=True)
 os.makedirs(ud, exist_ok=True)
 S3 = 'https://asc-pds-services.s3.us-west-2.amazonaws.com/'
-AGENT = {'User-Agent': 'AtomLab (et skoleprogram om atomer og planeter, billedvaerktoej)'}
+AGENT = {'User-Agent': 'Mozilla/5.0 (compatible; image-fetch/1.0)'}  # et generelt navn: projektets navn sendes ikke til andre sider
 MIDT = 0.42  # middelværdien i kortene (0-1): plads til steder, der er over dobbelt så lyse
 RAD = np.pi / 180
 

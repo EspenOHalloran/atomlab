@@ -146,16 +146,24 @@ const h3c = await G(page, 'atomPå', 3);
 await træk(page, h3c.x, h3c.y, pO.x, pO.y);
 tjek('træk tilbage til paletten fjerner atomet', (await G(page, 'atomer')).length === 3 && (await G(page, 'grupper'))[0].navn === 'Vand');
 
-// Et træk på et tomt sted drejer kameraet, ikke atomerne
+// Et træk på et tomt sted drejer kameraet, ikke atomerne. Kameraet skal stå stille først: Lige efter, at H er fjernet, zoomer
+// det og følger molekylet, og det flytter også atomerne på skærmen (oven i drejningen eller imod den)
+await stille(page);
+const syn = () => page.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return verden.kamera.position.clone().sub(verden.styring.target).normalize().toArray(); });
 const før = await G(page, 'atomPå', 1);
+const synFør = await syn();
 const tomt = await vinduePunkt(page, 0.2, 0.8);
 await page.mouse.move(tomt.x, tomt.y);
 await page.mouse.down();
 await page.mouse.move(tomt.x + 80, tomt.y - 10, { steps: 5 });
 tjek('mens man drejer, er kameraets styring slået til', await G(page, 'styring'));
 await page.mouse.up();
+await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // til drejningen er tegnet
 const efter = await G(page, 'atomPå', 1);
-tjek('et træk på et tomt sted drejer billedet (H flytter sig på skærmen) og flytter ikke atomerne', Math.hypot(efter.x - før.x, efter.y - før.y) > 3 && !(await G(page, 'trækker')) && (await G(page, 'bånd')).length === 2);
+const synEfter = await syn();
+const drejning = Math.acos(Math.min(1, synFør.reduce((s, x, i) => s + x * synEfter[i], 0))) * 180 / Math.PI;
+const flyttet = Math.hypot(efter.x - før.x, efter.y - før.y);
+tjek('et træk på et tomt sted drejer billedet (kameraet drejer, og H flytter sig på skærmen) og flytter ikke atomerne', drejning > 8 && flyttet > 3 && !(await G(page, 'trækker')) && (await G(page, 'bånd')).length === 2, `${drejning.toFixed(1)}°, H ${flyttet.toFixed(1)} px`);
 
 // Træk et H langt væk: bindingen går i stykker
 await stille(page);
