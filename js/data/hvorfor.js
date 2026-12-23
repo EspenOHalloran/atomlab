@@ -72,7 +72,7 @@ export const HVORFOR = {
   },
   magnetfelt: {
     spørgsmål: 'Hvad er et magnetfelt?',
-    svar: 'Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede solvinden udenom.',
+    svar: 'Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede det meste af solvinden udenom, mens nogle af partiklerne bliver ført ned mod polerne og laver nordlys.',
     næste: 'jordmagnet',
     link: { tekst: 'Se et magnetfelt ›', gaa: 'strom:felt' },
   },

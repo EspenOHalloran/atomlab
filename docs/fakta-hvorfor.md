@@ -84,7 +84,7 @@
 ## 8. Hvad er et magnetfelt? ✅ (efter rettelser)
 **Hvor:** Solstorm, Pulsar og Kvasar.
 
-**Svar:** Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede solvinden udenom.
+**Svar:** Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede det meste af solvinden udenom, mens nogle af partiklerne bliver ført ned mod polerne og laver nordlys.
 
 **Og hvorfor det? → Hvorfor er Jorden en magnet?** Ca. 2.900 km nede er Jordens ydre kerne flydende jern og nikkel. Det glohede metal strømmer rundt ligesom suppe i en gryde, fordi varmen indefra og lette stoffer fra den faste indre kerne driver det. Jordens rotation vrider strømmene. Metal, der strømmer i et magnetfelt, laver elektriske strømme, og strømmene holder magnetfeltet i gang. Det kaldes en dynamo. Nogle gange vender feltet, så nord og syd bytter plads. Det skete sidst for ca. 770.000-780.000 år siden.
 
