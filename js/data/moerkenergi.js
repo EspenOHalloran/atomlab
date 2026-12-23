@@ -12,11 +12,12 @@ export const målt = (T) => Math.cbrt(OM / (1 - OM)) * Math.sinh(1.5 * Math.sqrt
 export const kunTyngde = (T) => (1.5 * Math.sqrt(OM) * (T / TH)) ** (2 / 3);
 
 // Den mørke energi bliver svagere (et spor, ikke et fund): w₀ og w_a fra Camilleri m.fl. 2026, regnet frem fra i dag
+const OM2 = 0.305; // stof i den samling
 const W0 = -0.861;
 const WA = -0.6;
 const fart = (a) => {
   const f = a ** (-3 * (1 + W0 + WA)) * Math.exp(-3 * WA * (1 - a));
-  return Math.sqrt(OM / a + (1 - OM) * f * a * a) / TH;
+  return Math.sqrt(OM2 / a + (1 - OM2) * f * a * a) / TH;
 };
 const SKRIDT = 0.1;
 const SLUT = 60;

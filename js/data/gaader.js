@@ -1,4 +1,4 @@
-// Gåderne i Biblioteket (#gaader, docs/plan-gaader.md): fem kort om det, videnskaben ikke ved endnu. Hvert kort er
+// Gåderne i Biblioteket (#gaader, docs/plan-gaader.md): kortene om det, videnskaben ikke ved endnu. Hvert kort er
 // et lille forløb på tre trin (Hvad ved vi? / Hvad ved vi ikke? / Hvordan finder vi ud af det?) med samme form som
 // forløbene i js/data/forloeb/. Uden Three.js, så det kan testes i Node (tests/gaader.mjs).
 //
@@ -480,7 +480,7 @@ export const GÅDER = [
     nørd: `
       <p><b>Opdaget to gange:</b> Fritz Zwicky målte i 1933, at galakserne i hoben Coma bevæger sig for hurtigt til, at det synlige stof kan holde på dem. Vera Rubin og Kent Ford målte fra 1970, at stjernerne yderst i galakser kredser lige så hurtigt som dem tættere på midten.</p>
       <p><b>Bullet-hoben:</b> Her er to hobe af galakser stødt sammen. Den varme gas, der vejer mest af det almindelige stof, er bremset op i midten, men det meste af massen er fortsat videre. Det er målt med 8 sigma (Clowe m.fl. 2006), og det er svært at forklare med en ændret tyngdelov.</p>
-      <p><b>Hvor meget:</b> Ca. 5 % af universet er almindeligt stof, ca. 27 % mørkt stof og ca. 68 % mørk energi. Mørkt stof er altså ca. 84 % af alt stof. Mørk energi er noget helt andet: Den får universet til at udvide sig hurtigere, og det gav Nobelprisen i 2011 til Saul Perlmutter, Brian Schmidt og Adam Riess.</p>
+      <p><b>Hvor meget:</b> Ca. 5 % af universet er almindeligt stof, ca. 27 % mørkt stof og ca. 68 % mørk energi. Mørkt stof er altså ca. 84 % af alt stof. Mørk energi er noget helt andet: Den får universet til at udvide sig hurtigere, og det gav Nobelprisen i 2011 til Saul Perlmutter, Brian Schmidt og Adam Riess. <button class="link-knap" data-gaa="gaader:moerkenergi">Gåden om mørk energi ›</button></p>
       <p><b>Forslagene:</b> en tung, ukendt partikel (WIMP), en meget let partikel (axion), som forsøget ADMX lytter efter, eller små sorte huller fra Big Bang. Ingen er fundet.</p>
       <p><b>LZ</b> er 7 tons flydende xenon ca. 1,5 km nede i en gammel guldmine i South Dakota. Den er så følsom, at den har målt neutrinoer fra Solen. Hændelsen fra 2026 havde 248 keV og er 2,6 sigma (se "Hvornår er noget opdaget?"). Mange teoriartikler har allerede foreslået, hvad den kan være.</p>
       <p><b>Euclid</b> blev sendt op 1. juli 2023 og skal kortlægge ca. en tredjedel af himlen. Det første store datasæt dækker ca. 14 % af det og har ca. 15.000 mulige steder, hvor en galakse bøjer lyset fra en anden bagved, så den ses som buer eller en ring. Det er flere end alle tidligere fundet tilsammen.</p>`,
@@ -765,6 +765,86 @@ export const GÅDER = [
       },
       ærligt: `<p>I scenen lykkes hvert tredje skud. I virkeligheden kræver det milliarder af milliarder. Kerner, der rører hinanden, preller sjældent bare af: Tit hænger de sammen et øjeblik og deler sig igen. Oganesson lever flere sekunder i scenen i stedet for under et millisekund, og kædens trin er ikke lige lange i virkeligheden.</p>
         <p>Kerner er ikke hårde kugler, og protoner og neutroner har ingen farve. Elektronerne er ikke tegnet. På kortet mangler de tusindvis af ustabile kerner, man også har målt. Maskinen er tegnet meget enkelt: En rigtig cyklotron har mange flere omgange. ${STREG_FORKLARING}</p>`,
+    },
+  },
+  // Mørk energi (23. december 2026). Tallene i kommentarerne er rækkerne i docs/fakta-gaader-moerk-energi.md, og teksterne
+  // kommer fra docs/drejebog-gaade-moerk-energi.md. At farten stiger, er målt. At mørk energi ændrer sig, er et spor (ca. 3
+  // sigma), ikke et fund. Kurverne til scenen: js/data/moerkenergi.js.
+  {
+    id: 'moerkenergi',
+    navn: 'Mørk energi', // det korte navn under lyset på skinnen
+    størrelse: 25, // hele universet
+    spørgsmål: 'Hvorfor udvider Universet sig hurtigere og hurtigere?',
+    linje: 'Noget skubber, og ingen ved, hvad det er',
+    om: 'Galakserne fjerner sig fra hinanden, fordi rummet mellem dem vokser. Det har det gjort siden Big Bang. Men alt stof trækker i alt andet, så forskerne regnede med, at det gik langsommere og langsommere.',
+    dato: 'Sådan stod det i december 2026',
+    ord: ['moerkenergi'],
+    trin: [
+      {
+        overskrift: 'Hvad ved vi?',
+        fortæl: 'Tyngdekraften trækker i galakserne, så de burde bremse.',
+        gør: 'Tryk »Slip dem løs« i billedet, og se, hvad alle regnede med.',
+        svar: 'Men farten stiger. Det opdagede to hold forskere i 1998, og det kom helt bag på dem.', // nr. 1 og 4
+        så: 'De målte på eksploderende stjerner, der lyser næsten lige stærkt, og de fjerne så svagere ud end ventet, så de var længere væk. Det, der får farten til at stige, kaldes mørk energi.', // nr. 2-3
+      },
+      {
+        overskrift: 'Hvad ved vi ikke?',
+        spørg: 'Målt eller gæt? »Den mørke energi er ved at blive svagere.«',
+        gæt: {
+          valg: [
+            { tekst: 'Målt', efter: 'Ikke endnu. Der er et spor, men det er ikke sikkert nok til at være et fund.' },
+            { tekst: 'Gæt', efter: 'Rigtigt. Der er et spor, men det er ikke sikkert nok til at være et fund.' },
+          ],
+          rigtigt: 1,
+        },
+        hvorfor: 'opdaget',
+        så: 'Lægger man et kort over millioner af galakser sammen med andre målinger, ser det ud, som om den måske bliver svagere, men små fejl i målingerne kan give det samme spor. Og hvad mørk energi er, ved ingen.', // nr. 9-14
+      },
+      {
+        overskrift: 'Hvordan finder vi ud af det?',
+        spørg: 'Hvordan kan forskerne finde ud af, hvad mørk energi er?',
+        måder: [
+          { tekst: 'Tegn et kort over galakserne', efter: 'DESI i Arizona har på fem år målt, hvor over 47 millioner galakser er. Svaret om mørk energi ventes i 2027.' }, // nr. 17-18
+          { tekst: 'Find flere eksploderende stjerner', efter: 'Rumteleskopet Roman blev sendt op 30. august 2026. Det skal finde tusindvis af dem.' }, // nr. 20-21
+          { tekst: 'Se, hvordan galakserne klumper sig sammen', efter: 'Jo mere mørk energi skubber, jo langsommere vokser klumperne. Det måler rumteleskopet Euclid, og de første svar ventes i 2027.' }, // nr. 19
+        ],
+        så: 'Er den altid lige stærk, er den måske en egenskab ved selve det tomme rum, og ændrer den sig, er den noget andet. Eller også er det tyngdekraften, vi ikke har forstået i det allerstørste.',
+      },
+    ],
+    slut: 'Universet udvider sig hurtigere og hurtigere. Det er målt. Men hvad der skubber, ved ingen.',
+    ven: 'Ca. 68 % af alt i Universet er noget, der får det til at udvide sig hurtigere og hurtigere, og ingen ved, hvad det er.', // nr. 5
+    nyt: null,
+    løst: null,
+    seDet: ['kosmos:hviddvaerg', 'Se det selv: Kosmos, Hvid dværg'],
+    nørd: `
+      <p><b>Bremsede det aldrig?</b> Jo. I de første ca. 8 milliarder år lå stoffet tættere, og tyngdekraften vandt. For ca. 5-6 milliarder år siden var stoffet blevet så tyndt, at den mørke energi tog over.</p>
+      <p><b>Hvor hurtigt?</b> En galakse fjerner sig ca. 20 km i sekundet for hver million lysår, den er væk.</p>
+      <p><b>Vokser jeg så også?</b> Nej. Atomer, du, Jorden og Mælkevejen holdes sammen og vokser ikke. Det gør rummet mellem galaksehobene.</p>
+      <p><b>Er det det samme som mørkt stof?</b> Nej. Mørkt stof trækker i galakserne og holder sammen på dem. Mørk energi får afstandene mellem dem til at vokse hurtigere.</p>
+      <p><b>Sporet i tal:</b> I 2025 fik DESI 2,8-4,2 sigma, alt efter hvilke supernovaer man regnede med. Da supernovaerne blev målt bedre, faldt 4,2 til 3,2, og i 2026 ligger det på ca. 2,7-3,3. Fysikerne siger først »opdaget« ved 5.</p>
+      <p><b>Einsteins konstant:</b> I 1917 satte Einstein et ekstra led i sin ligning for at få et univers, der stod stille, og droppede det igen. Leddet passer på en mørk energi, der altid er lige stærk. Men regner man rummets energi ud med kvantefysikken, bliver den alt for stor, omkring 10¹²⁰ gange.</p>
+      <p><b>Er alle enige?</b> Næsten. Nogle få forskere mener, at supernovaerne skal rettes for stjernernes alder, og at farten så måske ikke stiger lige nu. Et andet hold regnede efter i januar 2026 og fandt, at stjernernes alder næsten ikke ændrer noget. Baggrundsstrålingen og galaksernes mønster peger også på mørk energi.</p>`,
+    ærligt: '<p>Mørk energi er et navn på noget, vi ikke forstår, ikke et stof, nogen har fundet. At farten stiger, er målt på flere måder. At den mørke energi måske ændrer sig, er et spor, og det er blevet lidt svagere siden 2025.</p>',
+    // Scenen i 3D (js/gaader/moerkenergi.js)
+    scene: {
+      start: 'For længe siden lå galakserne tæt. Rummet mellem dem vokser, men tyngdekraften holder igen.',
+      hvide: 'Hvide prikker er det, alle regnede med: Tyngdekraften bremser galakserne.',
+      hvideSlut: 'Sporet bag en prik viser farten. Se, det er blevet kortere: De bremser.',
+      rigtige: 'De farvede er de rigtige galakser. I begyndelsen bremser de også.',
+      iDag: 'I dag er de længere ude end ventet, og farten stiger.',
+      fremtid: 'Fortsætter det, suser de væk hurtigere og hurtigere. Det er regnet ud, ikke målt.',
+      tomt: 'Fortsætter det, bliver der tomt omkring os.',
+      slip: 'Slip dem løs',
+      igen: 'Kør igen',
+      kant: 'Hver ring er en milliard år. Jo større ring, jo længere er der mellem galakserne. Her er vi nu.',
+      stærk: 'Så går det hurtigere og hurtigere.',
+      svagere: 'Så kan farten falde igen.',
+      knapStærk: 'Altid lige stærk',
+      knapSvagere: 'Bliver svagere',
+      desi: 'DESI peger 5.000 små robotter mod 5.000 galakser ad gangen og måler, hvor langt væk de er.',
+      navne: { os: 'os', bigbang: 'Big Bang', iDag: 'i dag', om10: 'om 10 mia. år', om20: 'om 20 mia. år', fremtid: 'fremtiden (et bud)', robotter: '5.000 robotter', kort: 'galakserne, set fra os' },
+      ærligt: `<p>Her er kun få galakser. De er tegnet alt for store, og der er meget længere imellem dem. Tiden er spolet frem: Ét sekund er ca. 2,4 milliarder år. Vi står i midten, men vi er ikke Universets midte: Set fra enhver galakse ser det ud, som om alle de andre fjerner sig. De hvide prikker og alt efter i dag er regnet ud, ikke målt.</p>
+        <p>Ringene er en tegning af tiden, ikke Universets form. De stiplede ringe er to milliarder år fra hinanden. »Bliver svagere« er regnet med tal fra 2026, og de kan ændre sig. Kortet over galakserne til sidst er tegnet og viser ikke DESI's rigtige målinger. ${STREG_FORKLARING}</p>`,
     },
   },
 ];
