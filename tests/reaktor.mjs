@@ -152,12 +152,23 @@ const ret = await page.evaluate(async () => {
   Math.random = tilfældig;
   const spaltet = document.getElementById('reaktorForklaring').textContent.includes('Protoner:');
   // Teksten "+ ca. 200 MeV" og skiltene på stumperne: rører de hinanden på skærmen, mens teksten svæver (2,5 s)?
-  const rekt = (o) => { // (kun bogstaverne: skriften er ca. halvt så høj som lærredet, og bredden måles i lærredet)
-    const c = o.material.map.image, k = verden.kamera;
-    let x0 = c.width, x1 = 0;
-    for (let y = 16; y < 48; y += 4) { const d = c.getContext('2d').getImageData(0, y, c.width, 1).data; for (let x = 0; x < c.width; x++) if (d[x * 4 + 3] > 150) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); } }
-    const hjørne = (x, y) => new THREE.Vector3((x / c.width - 0.5) * o.scale.x, y * o.scale.y, 0).applyQuaternion(k.quaternion).add(o.position).project(k);
-    const a = hjørne(x0, -0.25), z = hjørne(x1, 0.25);
+  const blæk = new Map(); // bogstavernes kanter i lærredet (læses én gang pr. lærred, ellers advarer browseren)
+  const kanter = (c) => {
+    if (blæk.has(c)) return blæk.get(c);
+    const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+    let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] <= 150) continue; // (skyggen tæller ikke)
+      const x = ((i - 3) / 4) % c.width, y = Math.floor((i - 3) / 4 / c.width);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    blæk.set(c, [x0, y0, x1, y1]);
+    return blæk.get(c);
+  };
+  const rekt = (o) => {
+    const c = o.material.map.image, k = verden.kamera, [x0, y0, x1, y1] = kanter(c);
+    const hjørne = (x, y) => new THREE.Vector3((x / c.width - 0.5) * o.scale.x, (0.5 - y / c.height) * o.scale.y, 0).applyQuaternion(k.quaternion).add(o.position).project(k);
+    const a = hjørne(x0, y1), z = hjørne(x1, y0);
     return [a.x, a.y, z.x, z.y];
   };
   let rører = 0, set = 0;
