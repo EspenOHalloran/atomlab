@@ -92,6 +92,7 @@ export const GÅDER = [
       <p><b>Hvor lang tid?</b> Inden for horisonten går der højst πGM/c³ for den, der falder ind (Lewis og Kwan 2007). Det er ca. 67 sekunder i Mælkevejens sorte hul (4,3 millioner sole), ca. 28 timer i M87* (6,5 milliarder sole) og kun ca. 0,15 millisekunder i et hul på 10 sole. Raketter kan give lidt mere tid end et frit fald, men aldrig mere end det.</p>
       <p><b>Et sted eller et tidspunkt?</b> Inden for horisonten af et hul, der ikke drejer, opfører afstanden til midten sig som tid. Singulariteten er derfor nærmere et tidspunkt, der kommer for alle derinde, end et sted, man kan styre udenom.</p>
       <p><b>Huller, der drejer:</b> Rigtige sorte huller drejer som regel. For dem giver teorien (Kerr-hullet) en ring i stedet for et punkt og en ekstra horisont indenfor, men regnestykket for det indre er ustabilt. Heller ikke teorien ved altså, hvordan et rigtigt hul ser ud indeni.</p>
+      <p><b>Den teori, der mangler:</b> I midten skal tyngdekraften og kvantefysikken virke sammen, og den teori har ingen fundet endnu. Det er den samme, der mangler, når man spørger, hvad der skete allerførst i Universet. <button class="link-knap" data-gaa="gaader:foerbigbang">Gåden: Hvad var der før Big Bang? ›</button></p>
       <p><b>GW250114</b> (målt 14. januar 2025) er det tydeligste signal fra to sorte huller hidtil (ca. 34 og 32 sole). Det nye huls horisont fik et større areal end de to gamles tilsammen, som Hawking forudsagde i 1971, og hullets "toner" passede med Einsteins teori inden for ± 30 %.</p>
       <p><b>Hawking-stråling:</b> Hawking regnede i 1974 ud, at sorte huller stråler svagt og til sidst fordamper. Et hul på én solmasse er kun ca. 0,00000006 grader over det absolutte nulpunkt, ca. 44 millioner gange koldere end baggrundsstrålingen. Strålingen er aldrig målt. De fleste fysikere tror i dag, at oplysningerne om det, der faldt ind, ikke går tabt, men ingen ved hvordan.</p>
       <p><b>Nobelprisen:</b> Roger Penrose viste i 1965, at Einsteins teori giver en singularitet, når et sort hul dannes, og fik Nobelprisen i fysik i 2020 for det.</p>`,
@@ -845,6 +846,107 @@ export const GÅDER = [
       navne: { os: 'os', bigbang: 'Big Bang', iDag: 'i dag', om10: 'om 10 mia. år', om20: 'om 20 mia. år', fremtid: 'fremtiden (et bud)', robotter: '5.000 robotter', kort: 'galakserne, set fra os' },
       ærligt: `<p>Her er kun få galakser. De er tegnet alt for store, og der er meget længere imellem dem. Tiden er spolet frem: Ét sekund er ca. 2,4 milliarder år. Vi står i midten, men vi er ikke Universets midte: Set fra enhver galakse ser det ud, som om alle de andre fjerner sig. De hvide prikker og alt efter i dag er regnet ud, ikke målt.</p>
         <p>Ringene er en tegning af tiden, ikke Universets form. De stiplede ringe er to milliarder år fra hinanden. »Bliver svagere« er regnet med tal fra 2026, og de kan ændre sig. Kortet over galakserne til sidst er tegnet og viser ikke DESI's rigtige målinger. ${STREG_FORKLARING}</p>`,
+    },
+  },
+  // Før Big Bang (23. december 2026). Tallene i kommentarerne er rækkerne i docs/fakta-gaader-foer-big-bang.md, og teksterne
+  // kommer fra docs/drejebog-gaade-foer-big-bang.md. Big Bang er her den varme, tætte begyndelse (som i Kosmos), ikke tidens
+  // begyndelse. De tre bud står lige stort, og ingen tekst siger, at Universet begyndte i et punkt. Turen: js/data/foerbigbang.js.
+  {
+    id: 'foerbigbang',
+    navn: 'Før Big Bang', // det korte navn under lyset på skinnen
+    størrelse: 26, // hele universet, sidst på skinnen
+    spørgsmål: 'Hvad var der før Big Bang?',
+    linje: 'Spol Universet baglæns, og se, hvor det stopper',
+    om: 'Da Universet var ungt, var alt tæt sammen og ufatteligt varmt. Det kalder vi Big Bang, og det er ca. 13,8 milliarder år siden. Hvad var der før?',
+    dato: 'Sådan stod det i december 2026',
+    ord: ['baggrundsstraaling'],
+    trin: [
+      {
+        overskrift: 'Hvad ved vi?',
+        fortæl: 'Jo længere væk man kigger, jo ældre er lyset. Så man kan se tilbage i tiden.',
+        gør: 'Træk til venstre i billedet, og spol Universet baglæns.',
+        svar: 'Man kan se tilbage til en glødende væg, ca. 380.000 år efter Big Bang.', // nr. 1
+        så: 'Før da var alt en glødende tåge, som lyset ikke kunne slippe igennem. Lyset fra væggen er det ældste, vi kan se, og i dag er det strakt ud til svage mikrobølger fra hele himlen.', // nr. 1
+      },
+      {
+        overskrift: 'Hvad ved vi ikke?',
+        spørg: 'Målt eller gæt? »Tiden begyndte med Big Bang.«',
+        gæt: {
+          valg: [
+            { tekst: 'Målt', efter: 'Det er ikke målt. Big Bang siger, at alt var varmt og tæt, men ikke, om tiden begyndte dér.' },
+            { tekst: 'Gæt', efter: 'Rigtigt. Big Bang siger, at alt var varmt og tæt, men ikke, om tiden begyndte dér.' }, // nr. 9 og 14
+          ],
+          rigtigt: 1,
+        },
+        så: 'Spor i væggen og i grundstofferne fører tilbage til det første sekund. Allerførst slipper teorierne op, og så er der kun bud: Tiden begyndte dér, et ældre univers faldt sammen først, eller vores univers er én boble af mange.', // nr. 3, 4 og 9-11
+      },
+      {
+        overskrift: 'Hvordan finder vi ud af det?',
+        spørg: 'Hvordan kan man finde ud af, hvad der skete bag væggen?',
+        måder: [
+          { tekst: 'Led efter tyngdebølgernes aftryk', efter: 'Tyngdebølger (bølger i selve rummet) går lige gennem væggen og kan have sat et snoet mønster i lyset. Teleskoper i Chile og på Sydpolen leder efter det, men har ikke fundet det endnu.' }, // nr. 7, 17 og 18
+          { tekst: 'Send et teleskop op over luften', efter: 'Japan vil efter planen sende LiteBIRD op i 2036. Det skal måle det ældste lys på hele himlen.' }, // nr. 20
+          { tekst: 'Find en ny teori', efter: 'Når alt er ufatteligt tæt, skal tyngdekraften og kvantefysikken virke sammen. Den teori har ingen fundet endnu.' },
+        ],
+        hvorfor: 'opdaget',
+        så: 'Finder de mønstret, ved vi mere om den første brøkdel af et sekund. Men ingen ved, om en måling nogensinde kan vise, om der var et før.',
+      },
+    ],
+    slut: 'Vi kan følge Universet tilbage til det første sekund. Om der var noget før Big Bang, ved ingen, og måske giver spørgsmålet slet ikke mening.',
+    ven: 'Man kan se næsten 13,8 milliarder år tilbage, til dengang hele himlen glødede, men ingen ved, hvad der var før Big Bang.',
+    nyt: null,
+    løst: null,
+    seDet: ['kosmos:bigbang', 'Se det selv: Kosmos, Big Bang'],
+    nørd: `
+      <p><b>Kan der være noget uden et før?</b> Måske. Fysikeren Stephen Hawking sammenlignede det med Sydpolen: Når man står på den, kan man ikke gå længere mod syd. Måske kan man på samme måde ikke gå længere tilbage i tiden. Det er et bud, ikke noget, nogen har målt.</p>
+      <p><b>Et hop:</b> I nogle teorier faldt et ældre univers sammen, til det ikke kunne blive tættere, og hoppede så ud igen. Det kan regnes ud på papir, men der er ingen målinger, der viser det.</p>
+      <p><b>Bobler:</b> Mange tror, at rummet voksede ufatteligt hurtigt i den første brøkdel af et sekund. Det kaldes inflation, og det passer godt med væggens mønster, men det er ikke bevist. Måske stopper det ikke alle steder på én gang, og så er vores univers én boble af mange.</p>
+      <p><b>Hvad siger forskerne selv?</b> Et fysikblad spurgte sine læsere i 2025. 68 % af de 1.675, der svarede, sagde, at Big Bang ikke siger noget om, hvorvidt tiden begyndte dér. På et møde i København i 2024 sagde 68 % af 85 det samme. En afstemning er ikke et bevis, men den viser, at spørgsmålet er åbent.</p>
+      <p><b>Sporet fra det første sekund:</b> Ca. et sekund efter Big Bang slap neutrinoerne fri (bittesmå partikler, der næsten går gennem alt). I 2015 fandt forskere deres aftryk i væggens mønster.</p>
+      <p><b>Fundet, der var støv:</b> I 2014 troede et hold på Sydpolen, at de havde fundet tyngdebølgernes mønster. Det meste var støv i Mælkevejen. Derfor måler man nu i flere farver, så man kan kende støvet fra det ældste lys.</p>
+      <p><b>Var Universet et punkt?</b> Det ved ingen. Den del, vi kan se, var meget lille. Men hele Universet kan have været uendelig stort hele tiden.</p>`,
+    ærligt: '<p>Væggen og tiden fra de tidlige galakser til i dag er målt med lys. Mørket imellem er regnet ud. Bag væggen er der målte spor tilbage til det første sekund. Længere tilbage er der kun bud, og de tre bud her er ikke de eneste. Nogle forskere kalder først tiden efter den ufatteligt hurtige udvidelse for Big Bang. Her betyder Big Bang den varme, tætte begyndelse, som i Kosmos.</p>',
+    // Scenen i 3D (js/gaader/foerbigbang.js). stop: linjen ved hvert stop, i samme rækkefølge som STOP i js/data/foerbigbang.js
+    scene: {
+      stop: [
+        'Sådan ser Universet ud i dag. Rummet mellem galakserne vokser.',
+        'Spoler man baglæns, kommer alt tættere på hinanden.',
+        'Her tændte de første stjerner. Ingen ved præcis hvornår.',
+        'Før stjernerne var der helt mørkt for vores øjne.',
+        'Hele himlen gløder! Her stopper lyset. Bag væggen er en tåge, man ikke kan se igennem.',
+        'Med lys kan man ikke se herind. Men heliummet fra de første minutter findes endnu.',
+        'Det første sekund. Neutrinoerne slap fri, og deres spor er målt.',
+        'Her stopper håndtaget. Ingen ved, hvad der er til venstre for her.',
+      ],
+      rundt: 'Træk i billedet, og se dig omkring. Væggen er hele vejen rundt.',
+      videre: 'Kan man komme bag væggen? Træk videre til venstre.',
+      gætFørst: 'Hvad tror du? Gæt først, eller tryk Næste ›',
+      bud: [
+        'Bud 1 af 3: Tiden begyndte her, og der er intet før.',
+        'Bud 2 af 3: Et ældre univers faldt sammen og hoppede ud igen.',
+        'Bud 3 af 3: Vores univers er én boble af mange.',
+      ],
+      ingen: 'Ingen af buddene er målt.',
+      alle: 'Du kan trække så meget, du vil. Her stopper alle forskere i verden.',
+      støv: 'I 2014 så det ud, som om mønstret var fundet. Det meste var støv i Mælkevejen.',
+      udenStøv: 'Uden støvet er der intet snoet mønster at se endnu. Derfor bygger de bedre teleskoper.',
+      knapSpol: 'Spol baglæns',
+      knapIgen: 'Spol igen',
+      knapVis: 'Vis et bud',
+      knapNæste: 'Næste bud ›',
+      knapStøv: 'Fjern støvet',
+      knapMed: 'Læg støvet tilbage',
+      navne: {
+        stop: [
+          ['i dag', '13,8 mia. år efter Big Bang'], ['unge galakser', '1 mia. år efter Big Bang'], ['de første stjerner', 'ca. 200 mio. år efter Big Bang'],
+          ['mørket', '10 mio. år efter Big Bang'], ['væggen', '380.000 år efter Big Bang'], ['de første minutter', '3 minutter efter Big Bang'],
+          ['det første sekund', '1 sekund efter Big Bang'], ['her slipper teorierne op', ''],
+        ],
+        helium: 'helium', neutrinoer: 'neutrinoer', proton: 'proton', neutron: 'neutron', bud: 'et bud', sekund: '1 sekund',
+        søger: 'det, de leder efter', teleskop: 'teleskop på Sydpolen', lys: 'det ældste lys', støv: 'støv',
+      },
+      ærligt: `<p>Her er kun få galakser, og de er tegnet for store. Tiden er spolet vildt: Stoppene står lige langt fra hinanden, men i virkeligheden er der milliarder af år mellem nogle og minutter mellem andre. Pletterne på væggen er tegnet og gjort meget tydeligere: De rigtige forskelle er ca. en titusindedel grad. Væggen er ikke en mur, men stedet, hvor tågen lettede, og set fra enhver galakse er der sådan en hele vejen rundt.</p>
+        <p>Tragten er en tegning af tiden, ikke Universets form, og ringene er ikke i skala. Teleskopet, støvet og mønstret er tegnet. ${STREG_FORKLARING}</p>`,
     },
   },
 ];

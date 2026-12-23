@@ -229,3 +229,9 @@
   - *Se efter:* Ser han, at de farvede galakser kommer længere ud end de hvide prikker? Hvad siger han, når de suser forbi? Kører det glat? Kan skiltene læses på telefonen?
   - *Spørg bagefter:* Hvad regnede forskerne med, og hvad så de i stedet? Er det målt eller et gæt, at den mørke energi bliver svagere?
   - *Godt nok:* Han kan sige, at det går hurtigere og hurtigere, at det er målt, og at ingen ved, hvad der skubber.
+- **44. Gåden "Hvad var der før Big Bang?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Man spoler Universet baglæns, til hele himlen gløder.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, den sidste gåde til højre på skinnen ("Før Big Bang").
+  - *Gør:* Lad ham selv finde ud af at trække i billedet, og lad ham tage alle tre trin. Lad ham trække videre, når håndtaget stopper.
+  - *Se efter:* Trækker han med fingeren, eller trykker han på »Spol baglæns«? Hvad siger han, når himlen begynder at gløde? Ser han alle tre bud? Kører det glat ved væggen og i tågen?
+  - *Spørg bagefter:* Hvor langt tilbage kan man se? Hvad var der før Big Bang?
+  - *Godt nok:* Han kan sige, at man kan følge Universet tilbage til det første sekund, og at ingen ved, om der var noget før. Siger han, at et af de tre bud er det rigtige, så skal trin 2 laves om.

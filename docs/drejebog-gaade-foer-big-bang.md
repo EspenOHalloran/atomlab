@@ -1,6 +1,8 @@
 # Drejebog: Gåden "Hvad var der før Big Bang?"
 
-*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Valgt af orkestratoren 2026-12-23, kan ændres af jer. Tallene i parentes er rækkerne i [fakta-gaader-foer-big-bang.md](fakta-gaader-foer-big-bang.md). Ikke bygget endnu: [prompten](prompt-gaade-foer-big-bang.md).*
+*Skrevet 23. december 2026 (Opus xhigh i stedet for Fable). Valgt af orkestratoren 2026-12-23, kan ændres af jer. Tallene i parentes er rækkerne i [fakta-gaader-foer-big-bang.md](fakta-gaader-foer-big-bang.md). Bygget 23. december 2026 (status prøve) med [prompten](arkiv/prompt-gaade-foer-big-bang.md).*
+
+**Bygget med disse ændringer:** "Spol baglæns" tager ca. 12 s (ikke 8), så linjerne kan læses, og et tryk i billedet springer over. Unge galakser er tegnet mindre end dem i dag. Tidspunktet for de første stjerner er "ca. 200 mio. år". Kernerne følger håndtaget: Ved "de første minutter" sidder de i blå heliumkerner, og spoler man videre baglæns, går de i stykker til protoner og neutroner (25 % af vægten er helium, som i Kosmos). Efter svaret i trin 1 drejer et træk himlen, og håndtaget trækkes oppe ved tidslinjen. Når den spoler igen, står der "Spol igen" på knappen. Støvet får stregerne til at sno sig, og når det fjernes, retter de sig (regnet som rigtige polarisationsmønstre). På det sidste billede er støvet væk. `om` og `fortæl` i trin 1 er kortet lidt af, så "Næste ›" kan ses på telefonen på langs. "Klonk" laves med en tone, der allerede findes i `lyd.js`.
 
 **Kernesætning:** "Efter fem minutter kan brugeren sige: Vi kan følge Universet tilbage til det første sekund. Om der var noget før Big Bang, ved ingen, og måske giver spørgsmålet slet ikke mening."
 **Det første wow:** Han spoler Universet baglæns med fingeren. Galakserne rykker sammen, stjernerne slukker, alt bliver mørkt, og så begynder **hele himlen at gløde**.
