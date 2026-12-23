@@ -88,8 +88,8 @@ export const FRI = {
       // (3.474 km bred) og dens vej (61 km på et minut), der er tegnet for små, ikke faldet, der er tegnet for stort
       id: 'ure', tekst: 'To ure', knap: 'Slip begge', linje: 'Slip stenen og Månen på samme tid, og se de to ure.',
       nået: 'Begge faldt 4,9 meter: stenen på ét sekund og Månen på ét minut.',
-      ure: { sten: { navn: 'Stenen', tid: '1 sekund', vist: 'vist langsomt' }, måne: { navn: 'Månen', tid: '1 minut', vist: 'vist hurtigt' } },
-      skilte: { uden: 'uden tyngde', ned: 'mod Jorden', sten: 'på 1 sekund', måne: 'på 1 minut', snyd: ['Månen og dens vej er', 'tegnet meget for små'] },
+      ure: { sten: { navn: 'Stenen', tid: 'ét sekund', vist: 'vist langsomt' }, måne: { navn: 'Månen', tid: 'ét minut', vist: 'vist hurtigt' } },
+      skilte: { uden: 'uden tyngde', ned: 'mod Jorden', sten: 'på ét sekund', måne: 'på ét minut', snyd: ['Månen og dens vej er', 'tegnet meget for små'] },
       alt: 'To billeder ved siden af hinanden. Til venstre et lille tårn med en sten, der kan falde 4,9 meter, og et ur på ét sekund. Til højre Månen på vej frem ad en stiplet linje og et ur på ét minut.',
     },
   ],

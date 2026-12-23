@@ -88,7 +88,7 @@ export const STENEN_OG_MÅNEN = {
     {
       id: 'ure',
       kapitel: 'To ure',
-      spørg: 'Er det den samme kraft, der trækker i dem? En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut?',
+      spørg: 'Trækker den samme kraft i stenen og Månen? En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut?',
       gæt: GÆT_URE,
       gør: 'Tryk Slip begge, og se de to ure.',
       // Principia (1687), bog 3, sætning 4: Månen falder 15 1/12 fod på et minut, og en sten det samme på et sekund, så det er

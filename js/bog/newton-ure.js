@@ -43,15 +43,16 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
   function geo() {
     const { W, H } = mål(), k = pk();
     const B = Math.min(W, 860), v = (W - B) / 2, h = v + B, midt = W / 2;
-    const ur = klem(Math.min(W / 13, H / 9), 19, 40), str = klem(13.5 * k, 12.5, 18);
-    const mr = Math.round(klem(Math.min(B / 24, H / 17), 13, 30));
-    const y0 = 5 + 2 * ur + Math.max(mr, 12) + 5;
-    const L = Math.min(H - y0 - mr - 2.5 * str - 8, 400);
+    // lav: Under gættet kan billedet være helt lavt på en lille telefon (121 px). Så er kun det vigtigste med
+    const lav = H < 190, ur = lav ? 15 : klem(Math.min(W / 13, H / 9), 20, 40), str = klem(15 * k, 13.5, 19);
+    const mr = Math.round(klem(Math.min(B / 24, H / 17), lav ? 9 : 13, 30));
+    const y0 = (lav ? 1 : 5) + 2 * ur + Math.max(mr, 12) + (lav ? 0 : 6);
+    const L = Math.min(H - y0 - (lav ? 14 : mr + 2.4 * str + 6), 400);
     const plads = 3.5 * str * 1.3; // til "4,9 m" ved siden af stregen
     const tårn = klem(B * 0.13, 38, 92), tx = v + 6 + klem(B * 0.02, 0, 18);
     const xs = Math.min(tx + tårn + plads + 12, midt - 26);
     const x1 = h - plads - 10, x0 = Math.max(midt + mr + 8, x1 - B * 0.34);
-    return { W, H, B, v, h, midt, ur, str, mr, y0, L, tårn, tx, xs, x0, x1, bred: 5.5 * k };
+    return { lav, W, H, B, v, h, midt, ur, str, mr, y0, L, tårn, tx, xs, x0, x1, bred: 5.5 * k };
   }
   const fald = () => (a.t == null ? 0 : klem(a.t / FALD_TID, 0, 1)); // hvor langt urene er (0-1)
   const sammen = () => (a.t == null ? 0 : glat(MØDES_FRA, MØDES, a.t));
@@ -148,11 +149,11 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
     g.fill();
   }
   function ure(b) {
-    const t = tekster().ure ?? {}, y = 4 + b.ur, luft = b.str * 1.12;
+    const t = tekster().ure ?? {}, y = (b.lav ? 1 : 4) + b.ur, luft = b.str * 1.1;
     const skriv = (d, x, align) => {
-      tekst(d.navn, x, y - luft, { str: b.str * 1.12, align, fed: true });
-      tekst(d.tid, x, y + 1, { str: b.str * 1.05, align });
-      tekst(d.vist, x, y + luft + 1, { str: b.str * 0.92, align, kursiv: true });
+      tekst(d.navn, x, y - (b.lav ? luft / 2 : luft), { str: b.str * 1.1, align, fed: true });
+      tekst(d.tid, x, y + (b.lav ? luft / 2 : 1), { str: b.str * 1.04, align });
+      if (!b.lav) tekst(d.vist, x, y + luft + 1, { str: b.str * 0.94, align, kursiv: true });
     };
     ur(b.v + 6 + b.ur, y, b.ur, 20);
     ur(b.h - 6 - b.ur, y, b.ur, 60);
@@ -256,8 +257,10 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
       g.lineWidth = 1.8;
       g.stroke();
     }
+    if (b.lav) return;
     const t = tekster().skilte ?? {}, jx = x0 + (x1 - x0) * 0.3, jy = y0 + L * 0.7;
     tekst(t.uden, (x0 + b.mr + ende) / 2, y0 - b.str * 0.8, { str: b.str * 0.95, kursiv: true });
+    g.globalAlpha *= 1 - sammen(); // tallet ved Månens streg skal stå her om lidt
     tekst(t.ned, jx, jy, { str: b.str * 0.95, kursiv: true });
     const l = klem(L * 0.13, 14, 34);
     g.strokeStyle = g.fillStyle = F.BLÆK;
@@ -341,7 +344,7 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
     }
     // Skiltet om det, tegningen snyder med
     g.globalAlpha = glat(0, 1, a.ind);
-    (t.snyd ?? []).forEach((x, i, alle) => tekst(x, b.h - 4, b.H - (alle.length - i - 0.5) * b.str * 1.12 - 1, { str: b.str * 0.92, align: 'right', kursiv: true }));
+    if (!b.lav) (t.snyd ?? []).forEach((x, i, alle) => tekst(x, b.h - 4, b.H - (alle.length - i - 0.5) * b.str * 1.12 - 1, { str: b.str * 0.92, align: 'right', kursiv: true }));
 
     // Tallene: ved stenen hele vejen (det siger spørgsmålet), ved Månen først, når uret er stoppet
     const ty = b.y0 + b.L * 0.5, stor = b.str * (1.3 + 0.35 * m), ved = (b.bred + 9) * (1 + 0.5 * m);
