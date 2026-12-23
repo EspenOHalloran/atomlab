@@ -354,3 +354,8 @@
   - *Gør i begge:* Luk turen, tænd for strømmen, zoom ind på kompasset og batteriet, og vend batteriet. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér".
   - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
   - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
+- **65. Ørsteds fire sider fra 1820 (Tab A11 og telefonen på højkant, ca. 4 min, efter nr. 63):** *Status prøve. Hele Ørsteds skrift, som det blev trykt.*
+  - *Hvor:* Biblioteket › Opdagelserne › Ørsted. Løs gåden, og tryk "Se det i bogen fra 1820 ›" (eller bladr til side 4).
+  - *Gør:* Tryk på de gule steder på siden, og skift mellem de fire faner. Åbn "Linje for linje" på én af siderne. Tryk "Rundt i ring" på den sidste side og så "Se ringen i 3D ›".
+  - *Se efter:* Er skriften til at se på tabletten? Rammer fingeren de gule linjer? Kommer en ny side hurtigt nok, når man trykker på fanen (på tabletten hentes den først dér)?
+  - *Godt nok:* Han kan finde stedet, hvor der står, at det går i ring, og sige, at det er den ring, han selv fandt i gåden.

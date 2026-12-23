@@ -1,5 +1,7 @@
 # Prompt: Ørsted Ø5, de fire sider fra 1820
 
+*Færdig 23. december 2026.*
+
 *Skrevet 23. december 2026 efter Ø4 (spor Videnskabsfolkene). Kilden selv: hele skriftet, side for side. Mellemstor opgave, én PR.*
 
 **Model og effort:** Opus, **effort høj**. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Jeres go 23. december 2026: "Det er fine valg, byg bare videre på Ørsted".
