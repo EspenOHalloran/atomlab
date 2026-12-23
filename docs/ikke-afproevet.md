@@ -232,7 +232,7 @@
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.
-  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?"
+  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?" Er trinet svært, fordi sekunder og minutter blandes?
   - *Spørg bagefter:* Hvordan vidste Newton, at det er den samme kraft? Falder Månen lige så hurtigt som stenen?
   - *Godt nok:* Han siger, at Månen falder lige så langt på et minut som stenen på et sekund. Tror han, at Månen falder langsomt ned mod Jorden, eller siger øjeblikket ham ingenting, så skal trinet laves om (det er det mest usikre i bogen).
 - **40. Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Galakserne suser fra hinanden, til der er tomt om os.*

@@ -503,7 +503,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Newtons bog: s. 403, 406, 407 og tegningen fra 1728 med otte steder og linje for linje, tabellen følger Keplers regel, tegningens tekst er engelsk og står "s. 5-7", og Galileis og Huygens\' bøger er linket',
     B.sider.map((x) => x.id).join() === 's403,s406,s407,bjerget' && stederN.length === 8 && B.sider.every((x) => B.linjer.rækker.some((q) => q.side === x.id)) && B.linjer.rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side))
     && afst.every((r, i) => side403.includes(String(r).replace('.', ',')) && Math.abs(r ** 3 / tider[i] ** 2 / 55.4 - 1) < 0.003) && /s\. 5-7/.test(B.sider[3].linjer.titel) && B.sider[3].steder.every((x) => x.sprog === 'en') && B.linjer.rækker.filter((q) => q.side === 'bjerget').every((q) => q.sprog === 'en')
-    && stederN.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:galilei,opdagelser:huygens' && !/kanon|ſ/i.test(JSON.stringify([B.intro, B.sider])) && t.GÅDE.videre === 'Se det i bogen fra 1687', JSON.stringify(stederN.map((x) => x.id)));
+    && stederN.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:galilei,opdagelser:huygens' && !/kanon/i.test(JSON.stringify([B.intro, B.sider])) && !B.linjer.rækker.some((q) => /ſ/.test(q.latin)) && t.GÅDE.videre === 'Se det i bogen fra 1687', JSON.stringify(stederN.map((x) => x.id)));
   tjek('Newtons tur: fire trin med kapitel, to gæt med tre svar, kernesætningen, "stenen" og ingen kanon, og ingen tekst siger, hvad der sker ved 9, 10 og 11 km i sekundet',
     fl?.id === 'stenen-og-maanen' && fl.trin[0].id === 'bjerg' && fl.trin.map((x) => x.id).join() === 'bjerg,rundt,ud,ure' && !fl.trin[2].gæt && /27 døgn/.test(fl.trin[2].så) && fl.trin.every((x) => x.kapitel && x.gør && x.så && x.mere && x.mereSpørg) && !bjerg.gæt && rundt.gæt.valg.length === 3
     && rundt.gæt.valg.every((x) => x.svar) && /samme, som holder Månen i dens bane/.test(fl.kernesætning) && !/kanon|kugle/i.test(alt) && !/\b(9|10|11) km i sekundet/.test(alt)
@@ -1428,7 +1428,8 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.keyboard.press('Enter');
   tjek('Newtons gåde: "Prøv igen" begynder forfra uden forordet, og brikkerne virker med tastaturet', igen.valgt === -1 && !igen.forord && /løst den før/.test(igen.linje) && (await G()).valgt === 1, JSON.stringify(igen));
   // Fra gåden til bogen (N5a): de fire sider, et sted med link til Galileis bog og engelsk ved tegningen
-  await O(() => { atomlabTest.opdagelser.scene().startDel2(); atomlabTest.opdagelser.scene().sæt(60); });
+  await page.click('#opdBog .ng-til-del2', { timeout: 20000 });
+  await page.click('#opdBog .ng-sted >> nth=2', { timeout: 20000 });
   await page.click('#opdBog .tg-videre:has-text("Se det i bogen fra 1687")', { timeout: 20000 });
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);
   const bs = (id) => O((x) => { atomlabTest.opdagelser.scene().vælg(x); const f = document.querySelector('#opdBog .bs-forklaring'); return { lang: f.querySelector('.bs-latin').lang, tekst: f.textContent, link: f.querySelector('[data-gaa]')?.dataset.gaa ?? null, boks: document.querySelector('#opdBog .bs-linjer strong').textContent }; }, id);

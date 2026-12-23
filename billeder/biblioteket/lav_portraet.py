@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 HER = os.path.dirname(os.path.abspath(__file__))
-UA = 'AtomLab-billedvaerktoej/1.0 (educational, non-commercial)'
+UA = 'Mozilla/5.0 (compatible; image-fetch/1.0)'  # et generelt navn: projektets navn sendes ikke til andre sider
 B, H = 600, 750          # det færdige billede (4:5), vises ca. 300 CSS-px bredt med dpr 2
 SKALA = 2                # der tegnes i dobbelt størrelse og gøres mindre bagefter (bløde kanter på linjerne)
 PAPIR = np.array([241, 232, 211], float)

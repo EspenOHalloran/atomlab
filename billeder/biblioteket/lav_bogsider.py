@@ -20,7 +20,7 @@ import urllib.request
 from PIL import Image
 
 HER = os.path.dirname(os.path.abspath(__file__))
-UA = 'AtomLab-billedvaerktoej/1.0 (educational, non-commercial)'
+UA = 'Mozilla/5.0 (compatible; image-fetch/1.0)'  # et generelt navn: projektets navn sendes ikke til andre sider
 BREDDE = 1000        # px. Vises ca. 330-500 CSS-px bredt, så skriften kan læses med dpr 2
 MAKS = 195 * 1024    # byte pr. side (budgettet er ca. 150-200 KB, planen afsnit 6)
 

@@ -19,10 +19,8 @@
 6. **Derefter** venter Ørsted, Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
-**Newtons to gæt (kan stadig vælges om):** Begge gæt er bygget som A og står for sig (`GÆT_8` og `GÆT_URE` i `js/data/forloeb/newton.js`). I svarede 17. november: fire trin, to gæt og de to ure. Det gælder stadig, men gættenes tekst er ny, fordi jeres regel fra 22. december siger, at scenen skal vise svaret lige efter. Orkestratoren har valgt A (kan ændres af jer).
-- **A (valgt):** "Nu kaster du med 8 km i sekundet. Hvad sker der med stenen?" (trin 2) og "En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut?" (trin 4).
-- **B (de gamle):** "Hvorfor falder Månen ikke ned?" (i A er det bogens spørgsmål på forsiden) og "Hvor meget svagere er tyngden ved Månen?" (i A er det gådens del 1).
+Ingen åbne lige nu.
 
-De fem andre valg (stenen, gåden, siderne, byggetrin og 2D) står i [drejebogen](../drejebog-newton.md) afsnit 16.
+**Jeres svar 23. december 2026 om Newtons to gæt: "Behold A"** (givet i orkestratorens chat). `GÆT_8` og `GÆT_URE` bliver, som de er. Valgene står i [drejebogen](../drejebog-newton.md) afsnit 16.
 
 **Jeres svar 21. november 2026: "Ja til alle anbefalinger"** til både Rømers (afsnit 16) og Einsteins drejebog (afsnit 17), og ønsket om, at Einstein skal være "fedt" og gerne stor ("hellere en side mere end en for lidt"), står i Einsteins drejebog afsnit 17.
