@@ -140,7 +140,7 @@ function lavKort() {
 }
 
 // Viser et kort. indhold er et id i HVORFOR eller { spørgsmål, svar, næste, nørd, link: { tekst, handling } }.
-// I stedet for link kan kortet have gaa: ['strom:felt', 'Se et magnetfelt'] (samme mål som data-gaa, js/gaa.js). knap er det, kortet hører til.
+// I stedet for handling kan linket have gaa: 'strom:felt' (samme mål som data-gaa, js/gaa.js). knap er det, kortet hører til.
 export function visHvorfor(indhold, knap = null) {
   if (!kort) lavKort();
   const k = typeof indhold === 'string' ? HVORFOR[indhold] : indhold;
@@ -165,9 +165,9 @@ function vis(k) {
   næste.textContent = HVORFOR[k.næste] ? `Og hvorfor det? ›` : '';
   næste.title = HVORFOR[k.næste]?.spørgsmål ?? '';
   const link = kort.querySelector('.hk-link');
-  link.hidden = !k.link && !k.gaa;
-  link.textContent = k.gaa ? `${k.gaa[1]} ›` : k.link?.tekst ?? '';
-  if (k.gaa) link.dataset.gaa = k.gaa[0];
+  link.hidden = !k.link;
+  link.textContent = k.link?.tekst ?? '';
+  if (k.link?.gaa) link.dataset.gaa = k.link.gaa;
   else delete link.dataset.gaa;
   kort.querySelector('.hk-tilbage').hidden = historik.length < 2;
   kort.querySelector('.hk-knapper').hidden = næste.hidden && link.hidden && historik.length < 2;

@@ -728,7 +728,7 @@ function panel(dt = 0) {
   visPanel(PANEL[panelFor(strøm, g, tværs)], [['Strømmen', fastTal(Math.abs(strøm), 1), 'A'], ['Nålen drejer', String(Math.abs(g)), 'grader']]);
 }
 
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, gaa: k.gaa });
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.link });
 
 // ---------- Turen ----------
 function startTur() {

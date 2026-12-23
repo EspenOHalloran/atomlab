@@ -98,10 +98,10 @@ tjek('stjerne-tæller', (await page.textContent('#systemOpdaget')).includes('1 a
   await s.evaluate(() => atomlabTest.system.åbn(4));
   await s.waitForTimeout(400);
   tjek('beryllium: "kosmisk stråling" er et fagord', await s.evaluate(() => Boolean(document.querySelector('#sysLag .fagord[data-ord="kosmiskstraaling"]'))));
-  await s.evaluate(() => atomlabTest.system.åbn(60));
+  await s.evaluate(() => atomlabTest.system.åbn(59));
   await s.waitForTimeout(400);
   const nd = await s.evaluate(() => ({ lag: document.getElementById('sysLag').hidden, mere: document.getElementById('sysMere').hidden, talUde: !document.querySelector('#sysMere #sysTal') }));
-  tjek('neodym (uden lag): tallene står fremme som før', nd.lag && nd.mere && nd.talUde, JSON.stringify(nd));
+  tjek('praseodym (uden lag): tallene står fremme som før', nd.lag && nd.mere && nd.talUde, JSON.stringify(nd));
   await s.evaluate(() => atomlabTest.system.åbn(3));
   await s.waitForTimeout(400);
   await s.evaluate(() => { document.getElementById('sysMere').open = true; });

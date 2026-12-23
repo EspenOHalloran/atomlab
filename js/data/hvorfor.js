@@ -74,7 +74,7 @@ export const HVORFOR = {
     spørgsmål: 'Hvad er et magnetfelt?',
     svar: 'Et magnetfelt er området omkring en magnet, hvor den kan trække og skubbe i andre magneter, i jern og i ladede partikler, der bevæger sig. Man kan se det med jernfilspåner, som lægger sig langs feltlinjerne. Magnetfelter bliver lavet af elektrisk strøm og af elektronerne selv, som er bittesmå magneter. En ladet partikel, der flyver ind i et magnetfelt, bliver bøjet af og snor sig langs feltlinjerne. Derfor kan Jordens magnetfelt lede solvinden udenom.',
     næste: 'jordmagnet',
-    gaa: ['strom:felt', 'Se et magnetfelt'],
+    link: { tekst: 'Se et magnetfelt ›', gaa: 'strom:felt' },
   },
   jordmagnet: {
     spørgsmål: 'Hvorfor er Jorden en magnet?',
@@ -90,7 +90,7 @@ export const HVORFOR = {
     spørgsmål: 'Hvordan bliver varmen til strøm?',
     svar: 'Varmen fra spaltningerne laver vand om til damp. Dampen strømmer med stor fart gennem en turbine, et hjul med mange skovle, og får den til at dreje. Turbinen drejer en generator, hvor en magnet drejer rundt mellem spoler af kobber, og så løber der strøm. Det er samme idé som i en vindmølle, bare med damp i stedet for vind. Kun ca. en tredjedel af varmen bliver til strøm. Resten ender i havet, i en flod eller i luften.',
     nørd: 'I de fleste reaktorer koger vandet omkring brændslet ikke, selvom det er over 300 grader, fordi trykket er ca. 150 gange så højt som luftens. Det varme vand varmer andet vand op, og det er det, der bliver til damp. I andre reaktorer koger vandet inde i selve reaktoren. Ærligt talt: I spillet ser du kun reaktoren, ikke turbinen og generatoren.',
-    gaa: ['strom:moelle', 'Drej en generator selv'],
+    link: { tekst: 'Drej en generator selv ›', gaa: 'strom:moelle' },
   },
   ledning: {
     spørgsmål: 'Hvorfor går strømmen gennem ledningen?',

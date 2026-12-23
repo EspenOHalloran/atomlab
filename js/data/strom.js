@@ -176,12 +176,12 @@ export const DYNAMO = {
 export const spolePanel = (u) => (u < 0.05 ? 'stille' : lampeVolt(u) <= LYSER ? 'svag' : 'lyser');
 export const møllePanel = (fart) => (omgange(fart) < 0.02 ? 'standset' : lampeVolt(fart * MØLLE.styrke) <= LYSER ? 'langsom' : 'kører');
 
-// bord: det bord, kortet hører til (naal, elmagnet eller dynamo). gaa: et link nederst på kortet, [mål, tekst] (js/lag.js)
+// bord: det bord, kortet hører til (naal, elmagnet eller dynamo). link: et link nederst på kortet (js/lag.js)
 export const KORT = [
   {
     id: 'orsted', bord: 'naal', spørgsmål: 'Hvordan ved vi det?',
     svar: 'H.C. Ørsted var professor i København. I vinteren 1819-1820 lod han strøm løbe i en metaltråd tæt ved en kompasnål, mens han underviste, og nålen rørte sig. Virkningen var svag, så han prøvede igen med et større batteri og med vidner. I juli 1820 sendte han fire sider på latin til forskere i hele Europa, og allerede i september var forskere i Paris i gang med at undersøge det.',
-    gaa: ['opdagelser:oersted', 'Se Ørsteds bog'],
+    link: { tekst: 'Se Ørsteds bog ›', gaa: 'opdagelser:oersted' },
   },
   {
     id: 'tvaers', bord: 'naal', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
@@ -191,7 +191,7 @@ export const KORT = [
     // 1 A i 0,75 mm² kobber: 35 cm i timen. Skubbet: 50-99 % af lysets fart
     id: 'fart', bord: 'naal', spørgsmål: 'Hvor hurtigt løber elektronerne?',
     svar: 'Overraskende langsomt. I en almindelig ledning er en elektron flere timer om at flytte sig en meter, så en snegl er hurtigere. Men ledningen er fuld af elektroner hele vejen. Når batteriet skubber til de første, skubber de til de næste, og det skub løber gennem ledningen med over halvdelen af lysets fart. Derfor tænder en lampe med det samme, når du trykker på kontakten.',
-    gaa: ['batteri', 'Kig ind i batteriet'],
+    link: { tekst: 'Kig ind i batteriet ›', gaa: 'batteri' },
   },
   {
     // Wikipedia "Electromagnet" og "William Sturgeon": opfundet 1824, vist frem året efter. 7 ounce (ca. 200 g) løftede 9 pund (ca. 4 kg)
