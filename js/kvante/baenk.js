@@ -31,6 +31,8 @@ const FELTER = 128; // gløden følger, hvor mange prikker der er landet i hvert
 const LAMPE = { pos: [-5.0, 6.0, -2.9], mål: [-0.9, 0, 0.2], styrke: 13, vinkel: 0.66 };
 const DÆMP_TID = 1.2; // sekunder, lampen bliver nede efter det sidste skud
 const DÆMP_MØNSTER = 0.6; // så meget er den dæmpet, når der er prikker eller lys på bagvæggen, men ikke skydes
+// ?baenk=blender viser bænken fra Blender (js/kvante/baenk-blender.js). Uden den hentes intet, og bænken er den herunder
+const VIL_HAVE = new URLSearchParams(location.search).get('baenk') === 'blender';
 const GLØD_FULD = 1200; // så mange prikker, før gløden står fuldt (den vokser frem med mønstret)
 
 // Vandet: plane bølger før væggen og ringe fra de åbne sprækker bagved. Højden h giver lys på toppene.
@@ -268,9 +270,11 @@ export function lavBænk() {
     return m;
   });
   let mål = { d: 0, a: 0 };
+  let ny = null; // bænken fra Blender (js/kvante/baenk-blender.js), når den er på
   function bygVæg(d, a) {
     if (mål.d === d && mål.a === a) return;
     mål = { d, a };
+    ny?.sæt(d, a);
     for (const c of [...væg.children]) { c.geometry.dispose(); væg.remove(c); }
     const stykke = (z0, z1, y0, y1) => {
       if (z1 - z0 < 0.001) return;
@@ -657,6 +661,7 @@ export function lavBænk() {
     blinkLys.scale.setScalar(ROLIG ? 0.9 : 0.75 + 0.45 * Math.max(t.blink, 0.6 * t.varm));
     t.mørk = Math.max(0, t.mørk - dt);
     bordlampe.opdater(dt, dæmpMål());
+    ny?.opdater(bordlampe.lys.intensity / LAMPE.styrke);
     tjekSkygge();
     falm(dt);
     tegnTæt(dt);
@@ -753,13 +758,47 @@ export function lavBænk() {
     bagLys.uniforms.uA.value = kuvert;
   }
 
+  // Bænken fra Blender (kun med ?baenk=blender): hentes, når bænken åbnes første gang. Imens er bænken skjult
+  let fremme = false;
+  let henter = null;
+  let import_ = null;
+  let fejlet = false;
+  const frem = () => {
+    gruppe.visible = true;
+    skyggeStart = 3;
+  };
+  function hentModel({ lavHentBænk }) {
+    henter = lavHentBænk({
+      gruppe, aktiv: () => fremme, vis: frem,
+      klæd(p) {
+        p.klæd({ gruppe, bord, kant, væg, kilden: [kasse, rør, fod], lukkere, lamper, kar, stang, arme: stangArme, bordMat, karX: [KAR_X0, L] });
+        ny = p;
+        ny.sæt(mål.d || 1, mål.a || 0.25);
+        ny.kar(kar.visible);
+        ny.opdater(bordlampe.lys.intensity / LAMPE.styrke);
+        skyggeFør.fill(NaN);
+      },
+    });
+    if (fremme) henter.åbn();
+  }
+
   return {
     gruppe,
     // Bænken kommer frem eller skjules. Lampen, skyggerne og det svagere almindelige lys gælder kun, mens den er fremme.
     vis(ja) {
-      gruppe.visible = ja;
-      if (ja) { skyggeStart = 3; bordlampe.tænd(); } else bordlampe.sluk();
+      fremme = ja;
+      if (!ja) {
+        henter?.luk();
+        gruppe.visible = false;
+        bordlampe.sluk();
+        return;
+      }
+      bordlampe.tænd();
+      if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
+      import_ ??= import('./baenk-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
     },
+    klar: () => gruppe.visible, // falsk, mens bænken hentes (så er mærkerne også væk)
+    blender: () => (VIL_HAVE ? { på: Boolean(ny), teksturer: ny?.teksturer() ?? [] } : null), // (til testen og målingen)
     lampeNu: () => bordlampe.tilstand(), // (til testen)
     t,
     trykKasser,
@@ -826,6 +865,7 @@ export function lavBænk() {
     kar(ja) {
       kar.visible = ja;
       for (const m of kilden) m.visible = !ja;
+      ny?.kar(ja);
       if (!ja) mærke.visible = false;
     },
     karVist: () => kar.visible,

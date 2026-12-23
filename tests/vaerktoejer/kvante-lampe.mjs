@@ -1,7 +1,7 @@
 // Lampen og skyggerne på kvantebænken (3D-reviewets nr. 5): billeder af hvert trin i turen og af laboratoriet, hvor tydelige
 // striberne er på detektoren, og hvad skyggen koster. Med FOER=<adresse> (fx main i et git worktree på en anden port) kommer
 // billederne før og efter ved siden af hinanden.
-// SCENE=1: kun 3D-billedet uden panelerne.
+// SCENE=1: kun 3D-billedet uden panelerne. BLENDER=1: "efter" er bænken fra Blender (?baenk=blender), og "før" er den i dag.
 // Brug: [FOER=http://localhost:8766] node tests/vaerktoejer/kvante-lampe.mjs [pc|tablet|telefon] [scene …]   (tests/billeder/kvante-lampe)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -26,7 +26,7 @@ const SCENER = {
 };
 const navne = valgte.length ? valgte : Object.keys(SCENER);
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
-async function tag(adresse) {
+async function tag(adresse, ekstra = '') {
   const ctx = await b.newContext({ viewport: { width: MÅL[0], height: MÅL[1] }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { striber: { taget: 1 }, toner: { taget: 1 }, bakken: { taget: 1 } } })));
   const p = await ctx.newPage();
@@ -36,8 +36,9 @@ async function tag(adresse) {
   const ud = {};
   for (const navn of navne) {
     const s = SCENER[navn];
-    await p.goto(`${adresse}/?test&scene=${navn}${s.trin ? '&forloeb=striber' : ''}#kvante`);
+    await p.goto(`${adresse}/?test${ekstra}&scene=${navn}${s.trin ? '&forloeb=striber' : ''}#kvante`);
     if (s.trin) await p.evaluate((n) => document.querySelector(`.forløb-linje [data-nav="trin"][data-nr="${n}"]`)?.click(), s.trin - 1);
+    await p.waitForFunction(() => atomlabTest.kvante?.synlig(), null, { polling: 200 });
     await p.waitForTimeout(2500);
     await p.waitForFunction(async () => { const m = await import('/js/scene3d.js'); return !m.fokusKører() && m.verden.målAfstand == null; }, null, { polling: 200 }).catch(() => {});
     await p.evaluate(`globalThis.gør = ${s.gør.toString()}`);
@@ -84,7 +85,7 @@ async function tag(adresse) {
   await ctx.close();
   return ud;
 }
-const [efter, før] = await Promise.all([tag(ADRESSE), process.env.FOER ? tag(process.env.FOER) : null]);
+const [efter, før] = await Promise.all(process.env.BLENDER ? [tag(ADRESSE, '&baenk=blender'), tag(ADRESSE)] : [tag(ADRESSE), process.env.FOER ? tag(process.env.FOER) : null]);
 const lim = await b.newPage();
 for (const navn of navne) {
   if (før) console.log(navn.padEnd(8), 'før  ', JSON.stringify(før[navn].tal));
