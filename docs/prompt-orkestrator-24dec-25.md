@@ -31,11 +31,13 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 4. **Årstiderne, løftet (del A):** når reviewet er merget, med `docs/prompt-aarstider-2.md` (Opus, high), uden nyt go. Del B er et spørgsmål til brugeren.
 5. **Asteroidebæltet A4, "Turen og eftersynet":** **jeres go 23. december: "Ok til den sidste del af asteroidebæltet"**. Samme spor som Årstiderne, så den kommer bagefter. Prompten er A4 i [drejebogen](drejebog-asteroidebaeltet.md) afsnit 17 (Opus xhigh). Sig i prompten, at der er givet go.
 6. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
-7. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
+7. **Jorden tæt på Mars** (jeres go 23. december: "Byg den efter A4"): spor Solsystemet, efter A4. Skriv prompten ud fra [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
+8. **Curie** (jeres go 23. december: "Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel, og så byggetrinene uden at vente på prøven.
+9. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
 - **Prøvelisten:** Næste ledige nummer er 71.
 
 ## Spørgsmål til brugeren
-Spørgsmål 1 (Asteroidebæltet A4) er besvaret med ja. Næste er spørgsmålet om Curie, som ikke er stillet endnu. Listen står i status.
+Spørgsmål 1-3 er besvaret (A4, Curie og Jorden tæt på Mars). Næste er Årstiderne del B, når reviewet er færdigt. Brugeren vil have spørgsmålene som pop op (`AskUserQuestion`), ét ad gangen, med anbefalingen først (jeres ønske 23. december).
 
 ## Husk
 - PR og merge i to adskilte kald. Afvises noget, så gå ikke uden om det.
