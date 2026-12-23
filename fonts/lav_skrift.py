@@ -7,7 +7,8 @@ Old Standard TT har intet Reserved Font Name, men får også et nyt navn (AtomLa
 med en Old Standard TT, der er installeret på maskinen.
 
 Bodoni Moda har heller intet Reserved Font Name, men får navnet AtomLab Bodoni af samme grund. Den er variabel: tykkelsen
-låses (400), og den optiske størrelse (opsz) bliver, så de tynde streger er kraftigere i små bogstaver end i titlen.
+låses (400), og den optiske størrelse (opsz) låses til 9, hvor de tynde streger er kraftige. Følger den skriftstørrelsen,
+forsvinder tværstregen i titlens H, så det ligner II.
 
 En kilde, der ikke ligger i mappen, springes over (så de andre filer ikke laves om, når en ny skrift kommer til).
 
@@ -34,8 +35,8 @@ SKRIFTER = [
     ('OldStandard-Regular.ttf', 'atomlab-oldstandard.woff2', 'AtomLab Old Standard', 'Regular', MATEMATIK, None),
     ('OldStandard-Italic.ttf', 'atomlab-oldstandard-kursiv.woff2', 'AtomLab Old Standard', 'Italic', MATEMATIK, None),
     # ofl/bodonimoda/ (1800-tallets bøger: Ørsted og Curie)
-    ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', '', {'wght': 400}),
-    ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', '', {'wght': 400}),
+    ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', '', {'wght': 400, 'opsz': 9}),
+    ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', '', {'wght': 400, 'opsz': 9}),
 ]
 
 
