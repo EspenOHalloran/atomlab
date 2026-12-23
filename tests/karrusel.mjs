@@ -205,7 +205,7 @@ for (const [navn, opts] of størrelser) {
     await venMidt('kerner');
     await p.keyboard.press('ArrowLeft');
     tjek('pc: ringen går rundt: ← fra Kernerne giver Ture', (await venMidt('ture')) === 'ture', await midt());
-    // Elektricitet har to dele, og et tryk på hver knap åbner sin egen
+    // Elektricitet har tre dele, og et tryk på hver knap åbner sin egen
     const åbnet = [];
     for (const del of DELE.elektricitet) {
       await p.click('.menu-ikon[data-verden="elektricitet"]');
@@ -216,7 +216,7 @@ for (const [navn, opts] of størrelser) {
       await p.evaluate(() => { location.hash = ''; });
       await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
     }
-    tjek('pc: begge dele i Elektricitet åbner fra kortet (Batteriet og Lys og farver)', åbnet.join() === 'batteri,lys', åbnet.join());
+    tjek('pc: alle dele i Elektricitet åbner fra kortet (Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'batteri,lys,strom', åbnet.join());
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
