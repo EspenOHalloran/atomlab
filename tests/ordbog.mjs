@@ -4,6 +4,7 @@ import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
 import { PANEL, mereOm } from '../js/data/lys.js';
+import { MERE as STRØM_MERE, ÆRLIGT as STRØM_ÆRLIGT } from '../js/data/strom.js';
 import { ORDNE, LINKS, søgOrd, sorterOrd } from '../js/data/ordbogliste.js';
 const UD = billedmappe('ordbog');
 // Ventetiden på en skærm eller en rulning (ms). Der tjekkes hvert 0,1 s: Med Playwrights standard (ét tjek pr. tegnet
@@ -30,7 +31,8 @@ tjek('tom søgning viser alle', søgOrd('  ').length === ORDBOG.length);
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const sektion = (id) => { const i = html.indexOf(`<section id="${id}"`); return html.slice(i, html.indexOf('</section>', i)); };
 // Lys og farver skriver selv panelets tekster efter det, der står foran sprækken, så de står ikke i index.html (PR 4b)
-const EGNE = { lys: Object.keys(PANEL).flatMap((id) => [PANEL[id].tekst, ...mereOm(id)]).join(' ') };
+// Det samme gælder Strøm og magneter ("Vil du vide mere?" og "Ærligt talt")
+const EGNE = { lys: Object.keys(PANEL).flatMap((id) => [PANEL[id].tekst, ...mereOm(id)]).join(' '), strom: [...Object.values(STRØM_MERE), ...Object.values(STRØM_ÆRLIGT)].flat().join(' ') };
 const forkerte = [];
 for (const [id, l] of Object.entries(LINKS)) {
   const o = ORDBOG.find((x) => x.id === id);

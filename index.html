@@ -146,7 +146,7 @@
         <span class="kort-ikon ikon-strom"></span>
         <span class="kort-tekst">
           <strong>Strøm og magneter</strong>
-          <small>Tænd for strømmen, og flyt en nål uden at røre den</small>
+          <small>Flyt en nål uden at røre den, og lav strøm med en magnet</small>
         </span>
       </a>
       <a href="#solsystem">
@@ -1265,12 +1265,21 @@
       </div>
     </header>
     <aside class="panel side-panel venstre-panel">
-      <h4 class="panel-overskrift">Ledningen over nålen</h4>
-      <button class="knap lille svag" id="stromTil">Strømmen er tændt</button>
-      <label class="strom-skyder" for="stromStyrke"><span>Strøm</span><b id="stromStyrkeTal">1,7 A</b></label>
-      <input type="range" id="stromStyrke" min="0.2" max="5" step="0.1" value="1.7">
-      <button class="knap lille svag" id="stromVend">Vend batteriet</button>
-      <button class="knap lille svag" id="stromFelt">Magnetfelt</button>
+      <h4 class="panel-overskrift">På bordet</h4>
+      <div class="strom-valg" role="group" aria-label="På bordet">
+        <button class="knap lille svag" data-strom-bord="naal">Nålen</button>
+        <button class="knap lille svag" data-strom-bord="dynamo">Dynamoen</button>
+      </div>
+      <div class="strom-valg to" role="group" aria-label="Dynamoen" data-strom-ved="spole moelle">
+        <button class="knap lille svag" data-strom-maskine="spole">Spolen</button>
+        <button class="knap lille svag" data-strom-maskine="moelle">Vindmøllen</button>
+      </div>
+      <div data-strom-ved="bord">
+        <label class="strom-skyder" for="stromStyrke"><span>Strøm</span><b id="stromStyrkeTal">1,7 A</b></label>
+        <input type="range" id="stromStyrke" min="0.2" max="5" step="0.1" value="1.7">
+      </div>
+      <button class="knap lille svag" id="stromFelt" data-strom-ved="bord spole">Magnetfelt</button>
+      <button class="knap lille svag" id="stromVind" data-strom-ved="moelle">Vind</button>
       <button class="knap lille svag" id="stromForfra">Forfra</button>
     </aside>
     <div class="vindue" id="stromVindue" data-log></div>
@@ -1294,10 +1303,10 @@
     <div class="dialog">
       <header><h3>Strøm og magneter</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <div class="hjælp-indhold">
-        <p><strong>Turen "Nålen og ledningen"</strong> viser i tre korte trin, hvad strøm i en ledning gør ved en kompasnål. <button class="knap lille" id="stromHjælpTur">Tag turen ›</button></p>
-        <p><strong>Afbryderen og batteriet:</strong> Tryk på dem i scenen, eller brug knapperne til venstre.</p>
-        <p><strong>Ledningen:</strong> Træk den op eller ned, så den kommer længere væk fra nålen eller tættere på.</p>
-        <p><strong>Magnetfelt:</strong> Kontakten viser små nåle rundt om ledningen.</p>
+        <p><strong>Turen "Nålen og spolen"</strong> viser i fem korte trin, hvordan strøm flytter en nål, og hvordan en magnet laver strøm. <button class="knap lille" id="stromHjælpTur">Tag turen ›</button></p>
+        <p><strong>Nålen:</strong> Tryk på afbryderen og på batteriet. Træk ledningen op eller ned, så den kommer længere væk fra nålen eller tættere på.</p>
+        <p><strong>Dynamoen:</strong> Træk magneten frem og tilbage i spolen, eller stryg vindmøllens vinger rundt. Med "Vind" gør vinden arbejdet.</p>
+        <p><strong>Magnetfelt:</strong> Kontakten viser små nåle rundt om ledningen og blå linjer rundt om magneten.</p>
         <p><strong>Kameraet:</strong> Træk ved siden af tingene for at se bordet fra en anden vinkel, og zoom med hjulet eller to fingre.</p>
       </div>
     </div>

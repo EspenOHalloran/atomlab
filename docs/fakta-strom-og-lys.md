@@ -101,6 +101,18 @@ Nye fagord i forslag 1: *magnetfelt* og *induktion* (kan undgås: "en magnet, de
 | Der kommer **kun strøm, mens magnetfeltet ændrer sig**. En magnet, der ligger stille i en spole, giver ingen strøm. Hurtigere bevægelse og flere vindinger giver mere spænding (Faradays lov) | Lærebogsfysik | S |
 | Strømmen løber altid sådan, at den **modarbejder** ændringen (Lenz' lov, **1834**). Derfor er det tungere at dreje en dynamo, når lampen er tændt | Wikipedia "Lenz's law" | S |
 | Generatorer i kraftværker og **vindmøller**, cykeldynamoer, **transformere**, induktionskomfurer og trådløs opladning bygger alle på induktion | Wikipedia "Electric generator", "Transformer" og "Induction cooking" | RS |
+| **Det meste af verdens strøm kommer fra generatorer.** Kun solceller laver strøm uden: 8,7 % i 2025. Kul 33,0 %, vand 14 %, kernekraft 8,9 %, vind 8,5 % | Ember, Global Electricity Review 2026 (søgeresultatet, 23. december 2026), regnet efter | RS |
+| **Vindmøllers magneter:** Møller med spoler i rotoren (DFIG) er ca. 55 % af markedet i 2025, resten er mest med faste magneter, især på havet. Skriv "nogle … andre" | Mordor Intelligence og Renewable Energy World (søgeresultatet, 23. december 2026) | RS (tallet U) |
+| **En magnet i hånden og en lysdiode** kræver ca. 1,5 V og hundredvis til tusindvis af ringe (forsøg med 1.364 og over 10.000). En tofarvet lysdiode lyser rødt den ene vej og grønt den anden | University of Colorado, Science in School og University of Kentucky (søgeresultatet, 23. december 2026) | RS |
+| **Blink:** højst tre i sekundet, og røde blink er værst | W3C, WCAG 2.3.1 (søgeresultatet, 23. december 2026) | S |
+| **En lysdiode lyser først ved ca. 2 V** (rød typisk 1,8 V, grøn ca. 2,4 V), og derefter stiger strømmen stejlt, mens spændingen over den kun vokser lidt | Vishay og en universitetsbog om halvledere (søgeresultatet, 23. december 2026) | RS |
+| **Hvor mange ringe skal der til?** En stærk magnet på 1,3 × 0,9 cm (1,2 T) i spolen fra trin 4 giver ca. 0,00003 V pr. ring for hver cm/s. 2 V kræver ca. 660 ringe ved 100 cm/s, 3.300 ved 20 cm/s og 47.000 ved 1,4 cm/s, som scenen bruger | Regnet 23. december 2026 (`gennemSpolen` i `js/data/strom.js`). Passer med forsøgene i rækken ovenfor (1.364 og over 10.000) | S (regnet) |
+| **Faraday og stangmagneten:** Efter jernringen 29. august 1831 (kun strøm, når den blev tændt eller slukket) skød han en stangmagnet hurtigt ind og ud af en spole og så korte stød af strøm på sin måler. Joseph Henry fandt det uafhængigt (1832) | Wikipedia "Electromagnetic induction" (åbnet 23. december 2026), Henry: søgeresultatet | S (Faraday), RS (Henry) |
+| **Lenz' lov** er fra 1834, og strømmen giver en kraft, der modarbejder bevægelsen | Wikipedia "Lenz's law" (åbnet 23. december 2026) | S |
+| **50 Hz** er 50 hele svingninger i sekundet, og strømmen skifter retning 100 gange | Lærebogsfysik og søgeresultatet, 23. december 2026 | S |
+| **Induktionskomfuret:** Spolen får ikke 50 Hz, men strøm med ca. 25-50 kHz. Den sætter strøm i gang i grydens bund, som varmes op | Wikipedia "Induction cooking" og PBS Nova (søgeresultatet, 23. december 2026) | RS |
+
+**Kilderne fra PR 2 (forsøgt åbnet 23. december 2026, PR 3a):** Ember, W3C, APS, CLEAPSS, University of Colorado, Science in School, Exeter og Renewable Energy World er lukket i miljøet, og Wikipedia svarede "for mange kald" efter fire sider. De påstande er altså stadig kun læst som søgeresultater. Ingen af dem bærer et tal på skærmen: Teksterne siger "det meste", "nogle … andre", "hundredvis" (regnet efter ovenfor) og "langsommere end en snegl". Reglen om højst tre blink er fulgt i koden. Skal de læses i originalen, så åbn ember-energy.org og www.w3.org først.
 
 ## 6. Lys som bølge og spektret
 

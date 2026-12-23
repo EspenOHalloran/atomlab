@@ -1,10 +1,11 @@
 // Strøm og magneter (#strom, docs/plan-strom.md): fysikken (nålens vinkel ved strøm, afstand og retning), teksterne, turen "Nålen og
-// ledningen" (trin 1-3) med musen og med en finger, "Næste ›" før handlingen i trin 3, laboratoriet (træk i ledningen, kontakterne),
+// spolen" (fem trin) med musen og med en finger, "Næste ›" før handlingen i trin 3-5, laboratoriet ("Nålen" med træk i ledningen, og
+// "Dynamoen" med spolen, vindmøllen, tallene, vinden og bordskift midt i et træk),
 // navnene i scenen på telefonen, og at et skærmskift midt i et træk rydder op.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { NÅLEN } from '../js/data/forloeb/strom.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { STRØM, STRØM_MAX, PANEL, KORT, MERE, ÆRLIGT, trådFelt, udslag, panelFor, svingNål, iRo, feltVedNål, ringRetning } from '../js/data/strom.js';
+import { STRØM, STRØM_MAX, PANEL, KORT, MERE, ÆRLIGT, trådFelt, udslag, panelFor, svingNål, iRo, feltVedNål, ringRetning, spænding, flytMagnet, MØLLE, mølleFart, drejMagnet, DYNAMO, lampeVolt, spolePanel, møllePanel } from '../js/data/strom.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -28,10 +29,34 @@ tjek('nålen svinger forbi målet og falder til ro ved 45°, og feltet lige unde
 const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const ider = new Set(ORDBOG.map((o) => o.id));
 const forkerte = NÅLEN.trin.filter((t) => antalOrd(t.så) > 24 || t.ord.length > 2 || t.ord.some((id) => !ider.has(id)) || !t.mereSpørg || sætningerI(t.mere) > 3 || t.gæt?.valg.some((v) => !v.svar));
-const alt = JSON.stringify([NÅLEN, PANEL, KORT, MERE, ÆRLIGT]);
-tjek('teksterne: tre trin, ét gæt, højst to fagord pr. trin (i Ordbogen), panelet passer til vinklen, og intet lover spolen eller vindmøllen eller siger "tilfældigt"',
-  FORLØB.includes(NÅLEN) && NÅLEN.trin.length === 3 && NÅLEN.trin.filter((t) => t.gæt).length === 1 && !forkerte.length && Object.values(PANEL).every((x) => sætningerI(x.tekst) <= 3)
-  && [panelFor(0, 0), panelFor(0.5, 16), panelFor(1.7, 45), panelFor(-1.7, -45), panelFor(5, 71)].join() === 'slukket,svag,lige,lige,stærk' && !/spole|vindmølle|tilfældig/i.test(alt), forkerte.map((t) => t.id).join());
+const alt = JSON.stringify([NÅLEN, PANEL, DYNAMO, KORT, MERE, ÆRLIGT]);
+tjek('teksterne: fem trin, to gæt, højst to fagord pr. trin (i Ordbogen), panelet passer til vinklen, og intet siger "tilfældigt"',
+  FORLØB.includes(NÅLEN) && NÅLEN.titel === 'Nålen og spolen' && NÅLEN.trin.length === 5 && NÅLEN.trin.filter((t) => t.gæt).length === 2 && !forkerte.length && Object.values(PANEL).every((x) => sætningerI(x.tekst) <= 3)
+  && [panelFor(0, 0), panelFor(0.5, 16), panelFor(1.7, 45), panelFor(-1.7, -45), panelFor(5, 71)].join() === 'slukket,svag,lige,lige,stærk' && !/tilfældig/i.test(alt), forkerte.map((t) => t.id).join());
+// Spolen: nul midt i og når magneten står stille, + ind og − ud fra begge sider, dobbelt fart giver dobbelt spænding og mere lys
+const sp = { midt: spænding(0, 30), stille: [flytMagnet(2, 2, 0.1), flytMagnet(4, 4, 0.1)], ind: [spænding(3, -10), spænding(-3, 10)], ud: [spænding(3, 10), spænding(-3, -10)], hurtigt: spænding(3, -20), lys: [flytMagnet(4, 3.4, 0.1), flytMagnet(4, 3.4, 0.03)], tværs: flytMagnet(5, -5, 0.05), mest: [0.5, 2.3, 5.3].map((x) => Math.abs(spænding(x, 10))) };
+tjek('spolen: ingen spænding, når magneten ligger stille eller er midt i, modsat fortegn ind og ud, og hurtigere giver mere',
+  nær(sp.midt, 0, 1e-9) && sp.stille.every((s) => s.rød === 0 && s.grøn === 0 && s.strøm === 0) && sp.ind.every((u) => u > 5) && sp.ud.every((u) => u < -5) && nær(sp.hurtigt, 2 * sp.ind[0], 1e-9)
+  && sp.lys[1].rød > sp.lys[0].rød + 0.2 && sp.lys[0].rød > 0.1 && sp.lys.every((l) => l.grøn === 0 && l.strøm > 0) && sp.tværs.rød > 0.5 && sp.tværs.grøn > 0.5 && sp.mest[1] > sp.mest[0] && sp.mest[1] > sp.mest[2], JSON.stringify(sp));
+
+// Vindmøllen: rød på vej hen mod den øverste spole og grøn på vej væk, uanset hvilken vej der drejes. Et langsommere strøg bremser ikke, og
+// lampen kan højst blinke tre gange i sekundet (to gange pr. omgang)
+const mø = {
+  hen: [drejMagnet(-1.6, -1.5, 0.05), drejMagnet(1.6, 1.5, 0.05)], væk: [drejMagnet(1.5, 1.6, 0.05), drejMagnet(-1.5, -1.6, 0.05)], hurtigt: drejMagnet(-1.7, -1.5, 0.05),
+  langsom: mølleFart(5, 0.05, { finger: 2 }), fri: mølleFart(5, 0.05), driver: mølleFart(1, 0.05, { finger: 5 }), mest: (() => { let f = 0; for (let i = 0; i < 40; i++) f = mølleFart(f, 0.05, { finger: 99 }); return f; })(),
+  ud: (() => { let f = MØLLE.mest, t = 0; while (f > 0 && t < 30) { f = mølleFart(f, 0.05); t += 0.05; } return t; })(), vind: (() => { let f = -1; for (let i = 0; i < 200; i++) f = mølleFart(f, 0.05, { vind: -MØLLE.vind }); return f; })(),
+};
+tjek('vindmøllen: rød hen mod spolen og grøn væk, hurtigere giver mere lys, et langsomt strøg bremser ikke, den løber ud på 5-8 s, vinden holder den i gang, og lampen blinker højst 3 gange i sekundet',
+  mø.hen.every((m) => m.rød > 0.2 && !m.grøn && m.strøm > 0) && mø.væk.every((m) => m.grøn > 0.2 && !m.rød && m.strøm < 0) && mø.hurtigt.rød > mø.hen[0].rød + 0.15 && mø.langsom === mø.fri && mø.driver > 2
+  && nær(mø.mest, MØLLE.mest, 0.01) && (2 * MØLLE.mest) / (2 * Math.PI) <= 3 && mø.ud > 5 && mø.ud < 8 && nær(mø.vind, -MØLLE.vind, 0.05), JSON.stringify(mø));
+
+// Dynamoens tal: 0 V i ro, 2 V, når lampen begynder at lyse, og højst 3,4 V. Panelets tekst følger med
+const volt = [0, 0.7, 1.4, 5, 20, 60].map(lampeVolt);
+const borde = ['naal', 'dynamo'];
+tjek('dynamoen: 0 V i ro, 2 V, når lampen tænder, og aldrig over 3,4 V, teksten passer til, og hvert bord har højst fire kort, "Hvordan ved vi det?" og sine egne lag',
+  volt[0] === 0 && nær(volt[1], 1, 0.01) && nær(volt[2], 2, 0.01) && volt.every((v, i) => !i || v > volt[i - 1]) && volt.at(-1) <= 3.4 && lampeVolt(-5) === volt[3]
+  && [0, 1, 10].map(spolePanel).join() === 'stille,svag,lyser' && [0, 0.4, 5, -5].map(møllePanel).join() === 'standset,langsom,kører,kører' && Object.values(DYNAMO).every((x) => sætningerI(x.tekst) <= 3)
+  && borde.every((id) => { const k = KORT.filter((x) => x.bord === id); return k.length && k.length <= 4 && k.some((x) => x.spørgsmål === 'Hvordan ved vi det?') && MERE[id].length && ÆRLIGT[id].length; }) && KORT.every((k) => borde.includes(k.bord)), volt.join());
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -43,7 +68,7 @@ async function åbn(valg, tur = true) {
   side.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
   await side.goto(`${ADRESSE}/?test${tur ? '&forloebstart' : ''}#strom`);
   await side.waitForFunction((t) => (t ? atomlabTest.strom?.forløb.kører() === 'naalen' : atomlabTest.strom?.synlig()), tur, { timeout: 20000, polling: 100 });
-  await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); });
+  await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); addEventListener('pointerdown', (h) => { window.fingerId = h.pointerId; }, true); });
   return side;
 }
 const vent = (side, f, x) => side.waitForFunction(f, x, { timeout: 15000, polling: 100 }).then(() => true, () => false);
@@ -92,14 +117,123 @@ const ringe = await p.evaluate(() => { atomlabTest.strom.spol(6); return atomlab
 tjek('trin 3, musen: slippes nålen halvvejs, kommer der et vink, en hel tur sætter 12 små nåle, og ringene breder sig ud til 160, uden at kameraet drejer med',
   halv.sat > 2 && halv.sat < 12 && !halv.hel && halv.vink && halv.fase !== 'så' && hel.sat === 12 && hel.trækker === 'naal' && ringe.små === 160 && await fase(p, 'så') && nær(await vinkel(p), v0, 0.01), JSON.stringify({ halv, hel, ringe }));
 await p.click('#strom .fl-næste');
+// Trin 4: magneten trækkes ud og ind med musen. Lampen er slukket, mens den ligger stille
+const tilSpolen = async (side) => { await vent(side, () => atomlabTest.strom.trin() === 'spole'); await stille(side); };
+const spolen = (side) => side.evaluate(() => atomlabTest.strom.spole());
+await tilSpolen(p);
+const s0 = await spolen(p);
+const v4 = await vinkel(p);
+const M = await p.evaluate(() => [2, 5, 0.5].map((x) => atomlabTest.strom.magnetPlads(x)));
+await p.mouse.move(M[0].x, M[0].y);
+await p.mouse.down();
+// Fingeren (eller musen) er nede. Bevægelsen sendes i ét kald sammen med tiden (spol), så farten er den samme på en travl maskine
+const træk = async (side, fra, til) => {
+  const ud = await side.evaluate(([a, b]) => Array.from({ length: 5 }, (_, i) => {
+    const k = (i + 1) / 5;
+    dispatchEvent(new PointerEvent('pointermove', { pointerId: window.fingerId, clientX: a.x + (b.x - a.x) * k, clientY: a.y + (b.y - a.y) * k }));
+    atomlabTest.strom.spol(0.05);
+    return atomlabTest.strom.spole();
+  }), [fra, til]);
+  return { rød: Math.max(...ud.map((u) => u.rød)), grøn: Math.max(...ud.map((u) => u.grøn)), x: ud.at(-1).x };
+};
+const s1 = await træk(p, M[0], M[1]);
+const s2 = await p.evaluate(() => { atomlabTest.strom.spol(1); return atomlabTest.strom.spole(); });
+const s3 = await træk(p, M[1], M[2]);
+await p.mouse.up();
+tjek('trin 4, musen: lampen er slukket, mens magneten ligger stille, grøn, når den trækkes ud, og rød, når den skubbes ind, og magneten følger musen',
+  s0.synlig && nær(s0.x, 2, 0.01) && !s0.rød && !s0.grøn && s1.grøn > 0.5 && !s1.rød && nær(s1.x, 5, 0.3) && s2.rød < 0.01 && s2.grøn < 0.01 && s2.holdt && s3.rød > 0.5 && nær(s3.x, 0.5, 0.3)
+  && await vent(p, () => { atomlabTest.strom.spol(0.5); return atomlabTest.strom.forløb.fase() === 'så'; }) && nær(await vinkel(p), v4, 0.01), JSON.stringify({ s0, s1, s2, s3 }));
+await p.click('#strom .fl-næste');
+// Trin 5: vingerne stryges rundt med musen. Lampen blinker rødt og grønt, og efter halvanden omgang tager vinden over
+const tilMøllen = async (side) => { await vent(side, () => atomlabTest.strom.trin() === 'moelle'); await stille(side); };
+const møllen = (side) => side.evaluate(() => atomlabTest.strom.mølle());
+// Fingeren (eller musen) er nede. Et strøg fra vinklen a, omgange rundt, med tiden (spol) i det samme kald
+const stryg = (side, a, omgange) => side.evaluate(([fra, n]) => {
+  const l = atomlabTest.strom, ud = { rød: 0, grøn: 0, mest: 0 };
+  for (let i = 1; i <= n * 20; i++) {
+    const s = l.vingePlads(fra + (i / 20) * 2 * Math.PI);
+    dispatchEvent(new PointerEvent('pointermove', { pointerId: window.fingerId, clientX: s.x, clientY: s.y }));
+    l.spol(0.05);
+    const m = l.mølle();
+    ud.rød = Math.max(ud.rød, m.rød); ud.grøn = Math.max(ud.grøn, m.grøn); ud.mest = Math.max(ud.mest, Math.abs(m.fart));
+  }
+  return { ...ud, ...Object.fromEntries(['drejet', 'blæser', 'holdt', 'fart'].map((k) => [k, l.mølle()[k]])) };
+}, [a, omgange]);
+await tilMøllen(p);
+const m0 = await møllen(p);
+const v5 = await vinkel(p);
+const W = await p.evaluate(() => atomlabTest.strom.vingePlads(-0.7));
+await p.mouse.move(W.x, W.y);
+await p.mouse.down();
+const m1 = await stryg(p, -0.7, 0.5);
+const m2 = await stryg(p, -0.7 + Math.PI, 1.5);
+await p.mouse.up();
+const m3 = await p.evaluate(() => { atomlabTest.strom.spol(12); return atomlabTest.strom.mølle(); });
+tjek('trin 5, musen: lampen er slukket fra start, vingerne følger strøget, lampen blinker rødt og grønt, vinden tager over efter halvanden omgang og holder møllen i gang, og kameraet drejer ikke med',
+  m0.synlig && !m0.fart && !m0.rød && !m0.grøn && m1.holdt && !m1.blæser && m1.fart > 3 && m2.rød > 0.4 && m2.grøn > 0.4 && m2.mest <= MØLLE.mest + 0.01 && m2.blæser && !m3.holdt && m3.blæser && nær(m3.fart, MØLLE.vind, 0.8)
+  && await fase(p, 'så') && nær(await vinkel(p), v5, 0.01), JSON.stringify({ m0, m1, m2, m3 }));
+await p.click('#strom .fl-næste');
 const slut = await fase(p, 'slut');
 const kort = await læsSlutKort(p, 'strom');
 await p.click('#strom .tur-slut .fl-vej.primær');
-tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med strømmen" giver laboratoriet med strømmen og magnetfeltet tændt',
-  slut && kort.ok && kort.tekst.includes(NÅLEN.kernesætning) && kort.veje.length === 3
-  && await vent(p, () => { const l = atomlabTest.strom, t = l.tilstand(); return !l.forløb.kører() && t.tændt && t.felt && t.små === 96 && document.querySelector('#strom .venstre-panel').offsetWidth > 0; }), JSON.stringify(kort));
+const iLab = (side) => side.evaluate(() => { const l = atomlabTest.strom; return { lab: l.lab(), spole: l.spole().synlig, mølle: l.mølle().synlig, sti: document.querySelector('#strom .sti-her')?.textContent, valgt: [...document.querySelectorAll('#strom .strom-valg .valgt')].filter((x) => x.offsetWidth).map((x) => x.textContent).join(), valg: [...document.querySelectorAll('#strom .venstre-panel :is(button, input)')].filter((x) => x.offsetWidth).length }; });
+const efterTur = await vent(p, () => { const l = atomlabTest.strom; return !l.forløb.kører() && l.lab() === 'moelle' && document.querySelector('#strom .venstre-panel').offsetWidth > 0; });
+const åbnet = { ...await iLab(p), ...await p.evaluate(() => { atomlabTest.strom.spol(3); const m = atomlabTest.strom.mølle(); return { blæser: m.blæser, fart: m.fart, vind: document.getElementById('stromVind').getAttribute('aria-checked') }; }) };
+tjek('"Det så du" viser kernesætningen og tre veje, og "Leg med strømmen" åbner Dynamoen med vindmøllen, som vinden stadig driver',
+  slut && kort.ok && kort.tekst.includes(NÅLEN.kernesætning) && kort.veje.length === 3 && efterTur && åbnet.mølle && !åbnet.spole && åbnet.blæser && åbnet.fart > 3 && åbnet.vind === 'true' && åbnet.sti === 'Dynamoen' && åbnet.valgt === 'Dynamoen,Vindmøllen', JSON.stringify({ kort, åbnet }));
+// Vinden: kontakten slukker og tænder den, lampen blinker højst tre gange i sekundet, og en mølle, der ikke er fremme, rører ikke lyset
+const vinden = await p.evaluate(() => {
+  const l = atomlabTest.strom, tal = () => [...document.querySelectorAll('#stromTal dd')].map((x) => x.textContent.trim()).join(), titel = () => document.getElementById('stromTitel').textContent;
+  document.getElementById('stromVind').click();
+  l.spol(12);
+  const stille = { fart: l.mølle().fart, tal: tal(), titel: titel() };
+  document.getElementById('stromVind').click();
+  l.spol(5);
+  let blink = 0, sidst = '';
+  for (let i = 0; i < 100; i++) { l.spol(0.05); const m = l.mølle(), f = m.rød > 0.3 && m.rød > m.grøn ? 'r' : m.grøn > 0.3 ? 'g' : ''; if (f && f !== sidst) blink++; sidst = f || sidst; }
+  const kører = { fart: l.mølle().fart, tal: tal(), titel: titel(), blink: blink / 5 };
+  document.querySelector('[data-strom-maskine="spole"]').click();
+  l.spol(1);
+  return { stille, kører, efter: { mølle: l.mølle().synlig, spole: l.spole().synlig, lys: l.spole().lys, lab: l.lab() } };
+});
+tjek('vindmøllen i laboratoriet: "Vind" slukker og tænder, tallene følger med, højst tre blink i sekundet, og efter et skift til spolen er lyset slukket',
+  !vinden.stille.fart && vinden.stille.tal.replace(/\s/g, '') === '0,0,0,0V' && vinden.stille.titel === DYNAMO.standset.titel && vinden.kører.fart > 3 && /^0,[7-9]/.test(vinden.kører.tal) && vinden.kører.titel === DYNAMO.kører.titel && vinden.kører.blink > 1 && vinden.kører.blink <= 3
+  && !vinden.efter.mølle && vinden.efter.spole && vinden.efter.lys === 0 && vinden.efter.lab === 'spole', JSON.stringify(vinden));
+// Spolen: et træk giver fart og spænding, tallene bliver stående, og et skift til Nålen midt i et træk slipper magneten
+await stille(p);
+const L = await p.evaluate(() => [atomlabTest.strom.spole().x, 5, 0.5].map((x) => atomlabTest.strom.magnetPlads(x)));
+await p.mouse.move(L[0].x, L[0].y);
+await p.mouse.down();
+await træk(p, L[0], L[1]);
+await træk(p, L[1], L[2]);
+const greb = await p.evaluate(() => { const l = atomlabTest.strom; l.spol(1.5); return { id: l.trækker(), ...l.spole().top, tal: [...document.querySelectorAll('#stromTal dd')].map((x) => x.textContent.trim()).join(), titel: document.getElementById('stromTitel').textContent, prøvet: l.prøvet() }; });
+await p.evaluate(() => document.querySelector('[data-strom-bord="naal"]').click());
+const skiftet = await p.evaluate(() => { const l = atomlabTest.strom; l.spol(1); return { id: l.trækker(), holdt: l.spole().holdt, styring: window.scene3d.verden.styring.enabled, ting: l.ting().join() }; });
+await p.mouse.up();
+Object.assign(skiftet, await iLab(p));
+tjek('spolen i laboratoriet: trækkets højeste fart og spænding står i panelet, og et skift til Nålen midt i trækket slipper magneten og giver Ørsteds ting, stien og højst fem valg',
+  greb.id === 'magnet' && greb.fart > 10 && greb.tal.replace(/\s/g, '') === `${Math.round(greb.fart)}cm/s,${lampeVolt(greb.u).toFixed(1).replace('.', ',')}V` && greb.titel === DYNAMO.lyser.titel && greb.prøvet.includes('magnet')
+  && !skiftet.id && !skiftet.holdt && skiftet.styring && skiftet.lab === 'bord' && !skiftet.spole && !skiftet.mølle && skiftet.ting === 'afbryder,batteri,naal,ledning' && skiftet.sti === 'Nålen' && skiftet.valgt === 'Nålen' && skiftet.valg <= 5, JSON.stringify({ greb, skiftet }));
+// Rystes magneten hurtigt, slukker lampen ikke mellem trækkene (blink). "Magnetfelt" viser magnetens felt, også når den ligger stille
+const ryst = await p.evaluate(() => {
+  const l = atomlabTest.strom;
+  l.vælg('spole');
+  l.spol(1);
+  const lavest = [];
+  for (let i = 0; i < 40; i++) { l.hold(i % 4 < 2 ? 4.5 : 1.5); l.spol(0.05); if (i > 24) lavest.push(Math.max(l.spole().rød, l.spole().grøn)); }
+  l.slipMagnet();
+  l.spol(4);
+  const slukket = l.spole();
+  document.getElementById('stromFelt').click();
+  l.spol(1);
+  const felt = l.spole().felt;
+  document.getElementById('stromForfra').click();
+  l.spol(1);
+  return { lavest: Math.min(...lavest), slukket: Math.max(slukket.rød, slukket.grøn), blink: slukket.blink, felt, efter: l.spole().felt, x: l.spole().x };
+});
+tjek('spolen: rystes magneten hurtigt, lyser lampen jævnt i stedet for at blinke, den slukker bagefter, og "Magnetfelt" og "Forfra" virker', ryst.lavest > 0.25 && ryst.slukket < 0.02 && !ryst.blink && ryst.felt > 0.5 && ryst.efter < 0.05 && ryst.x === 2, JSON.stringify(ryst));
+await p.evaluate(() => { atomlabTest.strom.vælg('bord'); atomlabTest.strom.tænd(true); });
 // Laboratoriet: ledningen trækkes op, så nålen drejer mindre, og panelets tal følger med
-await p.evaluate(() => { atomlabTest.strom.visFelt(false); });
 await stille(p);
 q = await plads(p, 'ledning');
 await p.mouse.move(q.x, q.y);
@@ -115,7 +249,7 @@ const lab = await p.evaluate(() => {
   l.ampere(5);
   l.spol(8);
   const tæt = { ...l.tilstand(), tal: tal(), titel: document.getElementById('stromTitel').textContent };
-  document.getElementById('stromTil').click();
+  l.tænd(false);
   l.spol(9);
   const slukket = { ...l.tilstand(), tal: tal() };
   document.getElementById('stromForfra').click();
@@ -123,7 +257,7 @@ const lab = await p.evaluate(() => {
 });
 tjek('laboratoriet: ledningen trukket op giver et mindre udslag, 5 A tæt på giver over 75°, slukket 0°, og "Forfra" stiller 1,7 A og 2 cm igen',
   lab.op.cm > 2.5 && lab.op.grader < 40 && lab.op.titel === PANEL.svag.titel && lab.tæt.grader > 75 && lab.tæt.grader < 90 && lab.tæt.tal.startsWith('5,0 A') && lab.tæt.titel === PANEL.stærk.titel
-  && nær(lab.slukket.grader, 0, 1.5) && lab.slukket.tal === '0,0 A,0°' && lab.forfra.ampere === 1.7 && nær(lab.forfra.cm, 2, 0.01) && !lab.forfra.tændt, JSON.stringify(lab));
+  && nær(lab.slukket.grader, 0, 1.5) && lab.slukket.tal === '0,0 A,0 grader' && lab.forfra.ampere === 1.7 && nær(lab.forfra.cm, 2, 0.01) && !lab.forfra.tændt, JSON.stringify(lab));
 await p.context().close();
 
 // Tablet med en finger: hele turen, "Næste ›" før handlingen, og et skærmskift midt i et træk
@@ -157,7 +291,60 @@ const tom = (await tilstand(p)).sat;
 await p.click('#strom .fl-næste');
 const vist = await p.evaluate(() => { atomlabTest.strom.spol(8); return atomlabTest.strom.tilstand(); });
 tjek('trin 3: "Næste ›" før handlingen trækker selv nålen rundt, og ringene kommer', tom === 0 && vist.sat === 12 && vist.små === 160 && await fase(p, 'så'), JSON.stringify({ tom, vist }));
-await p.evaluate(() => document.querySelectorAll('#strom .fl-prik')[2].click());
+// Trin 4: "Næste ›" før handlingen viser det, så en finger, og et skærmskift midt i et træk i magneten
+await p.click('#strom .fl-næste');
+await tilSpolen(p);
+await p.click('#strom .fl-næste');
+const vist4 = await p.evaluate(() => { atomlabTest.strom.spol(6); return atomlabTest.strom.spole(); });
+const så4 = await fase(p, 'så');
+await p.evaluate(() => document.querySelectorAll('#strom .fl-prik')[3].click());
+await vent(p, () => !atomlabTest.strom.spole().set.rød);
+await tilSpolen(p);
+const F = await p.evaluate(() => [2, 5, 0.5].map((x) => atomlabTest.strom.magnetPlads(x)));
+await finger('touchStart', F[0].x, F[0].y);
+const g1 = await træk(p, F[0], F[1]);
+await finger('touchEnd');
+const vink4 = await p.evaluate(() => document.querySelector('#strom .forløb-linje').textContent.includes('den anden vej'));
+await p.evaluate(() => atomlabTest.strom.spol(1));
+const F2 = await p.evaluate(() => [atomlabTest.strom.spole().x, 0.5].map((x) => atomlabTest.strom.magnetPlads(x)));
+await finger('touchStart', F2[0].x, F2[0].y);
+const g2 = await træk(p, F2[0], F2[1]);
+await finger('touchEnd');
+tjek('trin 4: "Næste ›" før handlingen viser det, og en finger trækker magneten ud (grøn, og et vink) og ind (rød)',
+  vist4.set.rød && vist4.set.grøn && så4 && g1.grøn > 0.5 && !g1.rød && vink4 && g2.rød > 0.5 && await vent(p, () => { atomlabTest.strom.spol(0.5); return atomlabTest.strom.forløb.fase() === 'så'; }), JSON.stringify({ vist4, så4, g1, vink4, g2 }));
+await finger('touchStart', F2[1].x, F2[1].y);
+await finger('touchMove', F2[0].x, F2[0].y);
+const holdt = await p.evaluate(() => ({ id: atomlabTest.strom.trækker(), ...atomlabTest.strom.spole() }));
+await p.evaluate(() => { location.hash = '#'; });
+await vent(p, () => atomlabTest.aktiv() === 'menu');
+const efter4 = await p.evaluate(() => ({ id: atomlabTest.strom.trækker(), styring: window.scene3d.verden.styring.enabled, ...atomlabTest.strom.spole() }));
+await finger('touchEnd');
+await p.evaluate(() => { location.hash = '#strom'; });
+await vent(p, () => atomlabTest.aktiv() === 'strom' && atomlabTest.strom.synlig());
+tjek('trin 4: et skærmskift midt i et træk slipper magneten, og bagefter står Ørsteds ting på bordet igen', holdt.id === 'magnet' && holdt.holdt && !efter4.id && !efter4.holdt && efter4.styring && !(await spolen(p)).synlig, JSON.stringify({ holdt, efter4 }));
+// Trin 5: "Næste ›" før handlingen viser det, så et strøg med en finger, et kort tryk (puffer), og et skærmskift midt i et strøg
+const trin5 = async () => { await p.evaluate(() => { atomlabTest.strom.startTur(); document.querySelectorAll('#strom .fl-prik')[4].click(); }); await vent(p, () => !atomlabTest.strom.mølle().blæser); await tilMøllen(p); };
+await trin5();
+await p.click('#strom .fl-næste');
+const vist5 = await p.evaluate(() => { atomlabTest.strom.spol(10); return atomlabTest.strom.mølle(); });
+const så5 = await fase(p, 'så');
+await trin5();
+const T = await p.evaluate(() => atomlabTest.strom.vingePlads(-0.7));
+await finger('touchStart', T.x, T.y);
+await finger('touchEnd');
+const puf5 = (await møllen(p)).fart;
+await finger('touchStart', T.x, T.y);
+const h1 = await stryg(p, -0.7, 0.5);
+const midt5 = await p.evaluate(() => atomlabTest.strom.trækker());
+await p.evaluate(() => { location.hash = '#'; });
+await vent(p, () => atomlabTest.aktiv() === 'menu');
+const efter5 = await p.evaluate(() => ({ id: atomlabTest.strom.trækker(), styring: window.scene3d.verden.styring.enabled, ...atomlabTest.strom.mølle() }));
+await finger('touchEnd');
+await p.evaluate(() => { location.hash = '#strom'; });
+await vent(p, () => atomlabTest.aktiv() === 'strom' && atomlabTest.strom.synlig());
+tjek('trin 5: "Næste ›" før handlingen viser det, et tryk puffer til vingerne, en finger drejer dem, og et skærmskift midt i et strøg slipper dem og rydder møllen væk',
+  vist5.blæser && vist5.set.rød && vist5.set.grøn && så5 && puf5 > 0.5 && h1.holdt && h1.fart > 3 && midt5 === 'vinger' && !efter5.id && !efter5.holdt && !efter5.fart && efter5.styring && !(await møllen(p)).synlig, JSON.stringify({ vist5, så5, puf5, h1, midt5, efter5 }));
+await p.evaluate(() => { if (!atomlabTest.strom.forløb.kører()) atomlabTest.strom.startTur(); document.querySelectorAll('#strom .fl-prik')[2].click(); });
 await vent(p, () => { atomlabTest.strom.spol(0.5); const t = atomlabTest.strom.tilstand(); return t.klar && !t.hel; });
 await stille(p);
 vej = await ringen(p, 30);
@@ -194,17 +381,41 @@ await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(asyn
     if (h2.scrollWidth > h2.clientWidth + 1) window.navneFejl.push('overskriften er skåret af');
     return window.tjekNavne('trin 1');
   });
+  // Trin 4 og 5: linjen ruller ikke, heller ikke i "Så", og navnene står rigtigt
+  await t.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('naalen', 'taget'); atomlabTest.strom.startTur(); });
+  const nye = [];
+  for (const [nr, id] of [[4, 'spole'], [5, 'moelle']]) {
+    await t.evaluate((n) => document.querySelectorAll('#strom .fl-prik')[n - 1].click(), nr);
+    await vent(t, (x) => atomlabTest.strom.trin() === x, id);
+    await stille(t);
+    const mål = (n) => t.evaluate((hvor) => {
+      atomlabTest.strom.spol(0.1);
+      const linje = document.querySelector('#strom .forløb-linje');
+      if (linje.scrollHeight > linje.clientHeight + 2) window.navneFejl.push(`linjen i ${hvor} ruller: ${linje.scrollHeight} > ${linje.clientHeight}`);
+      return window.tjekNavne(hvor);
+    }, n);
+    nye.push(await mål(`trin ${nr}`));
+    if (nr < 5) continue;
+    await t.click('#strom .fl-næste');
+    await vent(t, () => { atomlabTest.strom.spol(0.5); return atomlabTest.strom.forløb.fase() === 'så'; });
+    await stille(t);
+    await mål('trin 5, så');
+  }
   await t.click('#strom [data-nav="spring"]');
   await vent(t, () => !atomlabTest.strom.forløb.kører());
-  await stille(t);
   const lab = [];
+  for (const id of ['moelle', 'spole', 'bord']) {
+    await t.evaluate((x) => atomlabTest.strom.vælg(x), id);
+    await stille(t);
+    if (id !== 'bord') lab.push(await t.evaluate((x) => { atomlabTest.strom.spol(0.1); return window.tjekNavne(`laboratoriet, ${x}`); }, id));
+  }
   for (const [felt, cm] of [[false, 2], [false, 5], [true, 1]]) {
     await t.evaluate(([f, c]) => { atomlabTest.strom.visFelt(f); atomlabTest.strom.højde(c); }, [felt, cm]);
     await stille(t);
     lab.push(await t.evaluate((h) => { atomlabTest.strom.spol(0.1); return window.tjekNavne(h); }, `${cm} cm${felt ? ' med felt' : ''}`));
   }
   const galt = await t.evaluate(() => window.navneFejl);
-  tjek(`telefonen ${navn}: navnene står inden for scenen og ikke oven i hinanden, og linjen og overskriften er hele`, tur === 4 && lab.join() === '4,4,4' && !galt.length, JSON.stringify({ tur, lab, galt }));
+  tjek(`telefonen ${navn}: navnene står inden for scenen og ikke oven i hinanden, og linjen og overskriften er hele`, tur === 4 && nye.join() === '3,4' && lab.join() === '4,3,4,4,4' && !galt.length, JSON.stringify({ tur, nye, lab, galt }));
   await t.context().close();
 }));
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));

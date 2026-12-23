@@ -1,5 +1,7 @@
 # Prompt: Strøm og magneter PR 2, Spolen og vindmøllen
 
+**Brugt og færdig 23. december 2026.** Næste er [PR 3](prompt-strom-3.md).
+
 *Skrevet 23. december 2026 af sessionen PR 1b. Kræver et go fra jer eller orkestratoren.*
 
 > Spor Strøm og magneter, PR 2 "Spolen og vindmøllen". Navngiv chatten "Strøm og magneter · PR 2: Spolen og vindmøllen". Ny gren fra `main`. Opus, xhigh (trin 4 er delens wow, og drejebogen siger selv, at den er en lærebogstegning, hvis følelsen ikke lykkes).

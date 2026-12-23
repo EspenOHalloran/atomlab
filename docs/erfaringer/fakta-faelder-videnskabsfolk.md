@@ -97,3 +97,7 @@
 - "Newtons kanonkugle." Han skriver "a stone" og "a body", og der er ingen kanon på tegningen (*A Treatise of the System of the World*, 1728, s. 5-7). Tegningen står ikke i *Principia*.
 - "Halley spurgte Newton, hvilken kraft der styrer planeterne." Han spurgte, hvilken **bane** de får, når Solen trækker i dem (De Moivres notat, Newton Project `OTHE00034`). Stod forkert i drejebogen til N1.
 - "Kastes stenen hurtigt nok, flyver den ud i rummet." Kun over ca. 11 km/s. Mellem ca. 7,5 og 10,8 (fra et bjerg på 500 km) kommer den tilbage. Et gæt om stenen skal derfor sige farten, ellers er der to rigtige svar.
+*Ørsted (drejebogen 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) afsnit 7.*
+- "Intet kan stoppe magnetismen." Jern kan ændre den. Ørsted skrev kun "metal", så sig, hvilke ting der er prøvet, og nævn jern.
+- "Ørsted så ringene om ledningen." Han regnede dem ud af nålens retning over, under og ved siden af. Skriftet har ingen tegning.
+- "Romagnosi opdagede elektromagnetismen i 1802" (dansk Wikipedia). Han brugte kun den ene ende af batteriet, så der løb ingen strøm (avisen er oversat hos Fahie 1884).

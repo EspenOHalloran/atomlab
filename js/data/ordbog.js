@@ -547,7 +547,7 @@ export const ORDBOG = [
   {
     id: 'spaending', ord: 'Spænding',
     former: ['spænding', 'spændingen', 'spændinger'],
-    tekst: 'Hvor hårdt et batteri skubber på elektronerne i ledningen. Den måles i volt (V). Mere præcist er det, hvor meget energi hver elektron får med sig på vejen rundt.',
+    tekst: 'Hvor hårdt elektronerne i en ledning bliver skubbet, fx af et batteri eller en generator. Den måles i volt (V). Mere præcist er det, hvor meget energi hver elektron får med sig på vejen rundt.',
   },
   {
     id: 'lysaar', ord: 'Lysår',
@@ -1055,6 +1055,29 @@ export const ORDBOG = [
     id: 'stroem', ord: 'Strøm', kunI: '.fl-tekst',
     former: ['strøm', 'strømmen'],
     tekst: 'Elektrisk ladning, der flytter sig. I en ledning af metal er det elektroner, der bliver skubbet frem i en lang række. Man måler strøm i ampere: 1 ampere er ca. 6 milliarder milliarder elektroner i sekundet.',
+  },
+  // Strøm og magneter, turens trin 4 (docs/fakta-strom-og-lys.md afsnit 5). Kun i den del, for "spole" er også at spole tiden.
+  {
+    id: 'spole', ord: 'Spole', kunI: '#strom .fl-tekst',
+    former: ['spole', 'spolen'],
+    tekst: 'En ledning, der er viklet rundt i mange ringe. Løber der strøm i den, virker den som en magnet. Og bevæger en magnet sig ind i den eller ud af den, bliver der skubbet strøm gennem ledningen.',
+  },
+  // Strøm og magneter, turens trin 5 (docs/fakta-strom-og-lys.md afsnit 5)
+  {
+    id: 'generator', ord: 'Generator',
+    former: ['generator', 'generatoren', 'generatorer', 'generatorerne'],
+    tekst: 'En maskine, der laver bevægelse om til strøm. Indeni drejer en magnet tæt forbi spoler af ledning, så elektronerne i ledningen bliver skubbet frem og tilbage. Vind, vand eller damp kan dreje den.',
+  },
+  // Strøm og magneter, laboratoriets "Dynamoen" (docs/fakta-strom-og-lys.md afsnit 5)
+  {
+    id: 'induktion', ord: 'Induktion',
+    former: ['induktion', 'induktionen'],
+    tekst: 'Når magnetfeltet gennem en spole ændrer sig, bliver elektronerne i ledningen skubbet, så der kan løbe strøm. Det sker fx, når man flytter en magnet ind og ud af spolen. Det er sådan, en generator virker.',
+  },
+  {
+    id: 'vekselstroem', ord: 'Vekselstrøm',
+    former: ['vekselstrøm', 'vekselstrømmen'],
+    tekst: 'Strøm, der hele tiden skifter retning. Strømmen i stikkontakten i Danmark skifter retning 100 gange i sekundet. Strømmen fra et batteri løber den samme vej hele tiden og hedder jævnstrøm.',
   },
   // Spor Måner, "Under isen" trin 3 (docs/drejebog-maaner.md afsnit 14). Over 100: Porco m.fl. 2014 (101 gejsere).
   {

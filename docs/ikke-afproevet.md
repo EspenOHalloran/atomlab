@@ -266,6 +266,19 @@
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
   - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
   - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
+- **50. Strøm og magneter, trin 4 og 5: spolen og vindmøllen (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 48):** *Status prøve. Turen hedder nu "Nålen og spolen" og har fem trin. Man laver selv strøm med en magnet, og til sidst gør vinden det.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (▶ Tur øverst. Er turen taget før, kan man trykke på prik 4 og 5).
+  - *Gør:* Trin 4: Lad ham gætte og trække magneten selv, langsomt og hurtigt. Trin 5: Lad ham stryge vingerne i gang. Sig ikke, hvordan.
+  - *Se efter:* Lyser lampen i det samme øjeblik, fingeren bevæger sig? Opdager han, at den er slukket, når magneten ligger stille? Finder han selv ud af at stryge vingerne, og føles det, som om de har vægt? Er blinkene rare at se på? Kører det glat, når vinden blæser?
+  - *Spørg bagefter:* Hvornår lyste lampen? Hvad er der inde i en vindmølle, som laver strømmen? Hele turen: Tog den over fem minutter?
+  - *Godt nok:* Han kan sige, at en magnet, der bevæger sig, laver strøm, og at det er sådan, en vindmølle virker. Tog turen meget over fem minutter, så deles den efter trin 3.
+- **51. Strøm og magneter, laboratoriet med "Dynamoen" (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, lige efter nr. 48 og 50):** *Status prøve. Efter turen står vindmøllen der stadig, og man kan skifte mellem Nålen og Dynamoen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (tag turen til ende, og tryk "Leg med strømmen", eller vælg "Dynamoen" til venstre).
+  - *Gør:* Lad ham lege uden at sige noget. Spørg så, om han kan få spændingen over 3 volt i spolen.
+  - *Se efter:* Finder han selv afbryderen og batteriet på bordet "Nålen", nu hvor de ikke har knapper? Forstår han, at tallene er det hurtigste i det sidste træk? Er lyset rart at se på, når han ryster magneten?
+  - *Spørg bagefter:* Hvad skal der til, for at spændingen bliver højere? Hvorfor er lampen slukket, når magneten ligger stille?
+  - *Godt nok:* Han siger, at det er farten, der tæller. Leder han længe efter afbryderen, så kommer knapperne tilbage i panelet.
+- **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
 - **47. Skygger fra isblokke længere væk på Enceladus og stenene på Titans strand (Iris Xe og RTX 4060, ca. 8 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge, og de fleste sten på Titans strand svævede.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
   - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
