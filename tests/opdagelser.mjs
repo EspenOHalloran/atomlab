@@ -1373,6 +1373,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.click('#opdBog .ng-til-del2');
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().del2?.z === 1);
   const D = async () => { const t = await G(); return { ...t.del2, linje: t.linje }; };
+  await vent(page, () => { const d = atomlabTest.opdagelser.scene().tilstand().del2; return d.r === d.mål; }); // Månen er landet hos Tycho
   const d0 = await D(), kasse = await page.locator('#opdBog .ng-kort').boundingBox();
   const flyt = async (jordradier) => {
     const d = await D(), x = kasse.x + d.månen.x, y = kasse.y + d.månen.y;
@@ -1815,7 +1816,7 @@ for (const [navn, opsætning] of [
     const b = [...document.querySelectorAll('#opdBog .ng-sted')].map(r), over = b.some((x, i) => b.some((y, j) => j > i && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom));
     return { navne: b.length, over, inde: b.every((x) => x.left >= k.left - 0.5 && x.right <= k.right + 0.5 && x.height >= 43.5) && k.bottom <= innerHeight && r(document.querySelector('#opdBog .ng .tg-linje')).bottom <= innerHeight, S: Math.round(d.S), tredjedel: Math.round(d.prR / 3), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
-  tjek(`${navn}: i Newtons gåde, del 2, kan knappen nås uden at rulle, de fem navne ligger ikke oven i hinanden, og der er plads til stregerne`, nb.inde && nb.h >= 44 && n2.navne === 5 && !n2.over && n2.inde && n2.S >= 80 && n2.tredjedel >= 11 && !n2.bred, JSON.stringify({ nb, n2 }));
+  tjek(`${navn}: i Newtons gåde, del 2, kan knappen nås uden at rulle, de fem navne ligger ikke oven i hinanden, og forskellen ved 60⅓ (6 cm) er mindst 3 px`, nb.inde && nb.h >= 44 && n2.navne === 5 && !n2.over && n2.inde && n2.S * 0.057 / 1.35 >= 3 && n2.tredjedel >= 11 && !n2.bred, JSON.stringify({ nb, n2 }));
   // Rømers gåde (R3): tegningen har plads, Jorden (mindst 44 px) er inden for skærmen, og efter november kan "Svar" nås
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));

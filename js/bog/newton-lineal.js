@@ -7,7 +7,7 @@
 // stregernes ender (z fra 0 til 1). glid(dt) er sand, så længe noget bevæger sig. vedSkift(nøgle) kommer, når Månen ligger
 // stille et nyt sted: nummeret på mærket, 'før' (under 60), 'efter' eller 'mødes'.
 //
-// Det, tegningen snyder med: Kun de nederste ca. 1,5 meter af stregerne er vist (skiltet siger det), for ved 60⅓ er
+// Det, tegningen snyder med: Kun de nederste ca. 1,3 meter af stregerne er vist (skiltet siger det), for ved 60⅓ er
 // forskellen kun 6 cm. Ved 60 er de 4,88 og 4,90 m med Newtons tal, og de tegnes ens, når de er mødt (regnestykket siger det).
 // Linealen er i det rigtige forhold fra 56 til 63, men vejen fra Jorden og hertil er klippet ud (de to skrå streger).
 
@@ -21,7 +21,7 @@ const bland = (a, b, t) => a + (b - a) * t;
 const FRA = 56.2, TIL = 62.9; // linealens ender i jordradier
 const RIGTIG = STEDER.findIndex((s) => s.r === 60);
 const MIDT_M = (baneFald(60) + tyngdeFald(60)) / 2; // 4,89 m: her mødes de
-const TOP_M = 4.2, VIST_M = 1.5; // det stykke af stregerne, der kan ses
+const TOP_M = 4.3, VIST_M = 1.35; // det stykke af stregerne, der kan ses
 const IND = 1.5; // sekunder, Månen er om at komme op på linealen
 const RO = 2.1; // sekunder efter at stregerne er mødt, til resten kommer frem
 
@@ -41,7 +41,7 @@ export function lavLineal({ kort, g, rolig, tekster: T, størrelse, start, klods
   function geo() {
     const { W, H } = størrelse(), k = pk(), B = Math.min(W, 920), v = (W - B) / 2;
     const mr = Math.round(klem(H / 20, 11, 19)), yL = 40 + mr, bund = yL + mr + 42;
-    const str = klem(15 * k, 13.5, 19), top = bund + 6, S = Math.max(50, H - 1.5 * str - 4 - top);
+    const str = klem(15 * k, 13.5, 19), top = bund + (H < 240 ? 2 : 6), S = Math.max(50, H - 1.5 * str - 4 - top);
     return { W, H, k, v, mr, yL, bund, str, top, S, midt: W / 2, x0: v + 52, x1: v + B - 24, bred: 10 * k, jord: v + 16 };
   }
   const prR = (b) => (b.x1 - b.x0) / (TIL - FRA);
