@@ -28,6 +28,7 @@ Navngiv chatten "Orkestrator · AtomLab". Du styrer arbejdet i AtomLab, så brug
 - Tjek med `list_triggers` (enabled: true), at de ligger der, før turen slutter. Lov ikke brugeren, at noget sættes i gang igen, uden at det er bestilt.
 - Ved `status: allowed_warning`: Bed de kørende sessioner pushe nu.
 - Ved et orkestratorskift sletter den gamle sine, **efter** at den nye har bestilt sine egne.
+- **Led 8 af 8 kan ikke bestille tjek** (`send_later` afvises, set 23. december 2026). Led 7 skal derfor beholde sine tjek, til brugeren starter en ny orkestrator.
 
 1. `list_sessions` (children: true) og for hver kørende session `list_events` med `kinds: ["assistant","result"]` (de seneste), så du ser, om den venter på svar.
 2. **Venter den på et go eller et valg**, så svar med `send_message`: Følg dens anbefaling, medmindre den bryder CLAUDE.md, DESIGN.md, Retningen, stilguiden eller fakta. Er du uenig, så sig hvorfor, og vælg selv. Skriv valget ind i sporets fil (sessionen gør det, hvis du beder den om det) med "**valgt af orkestratoren 2026-xx-xx, kan ændres af jer**".

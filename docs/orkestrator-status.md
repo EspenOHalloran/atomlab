@@ -1,6 +1,6 @@
 # Orkestratoren: status
 
-*Opdateret 23. december 2026 kl. 05.05 (dansk tid) af orkestrator (13), session_01VDmQu9sgNoS3QkgWCKqAmW, led 7 af 8, som følger [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). (14) overtager nu som led 8 og kan ikke starte nye sessioner. Start derfor selv en ny med samme prompt, når I er vågne: [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 23. december 2026 kl. 05.05 (dansk tid) af orkestrator (13), session_01VDmQu9sgNoS3QkgWCKqAmW, led 7 af 8, som følger [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). (14), session_01VDmQuBeGHRqDtiqCT1occF, er led 8 og kan hverken starte sessioner eller bestille tjek (`send_later` afvises, set kl. 05.05). Derfor er (13) bedt om at beholde sine tjek, og (14) svarer på sessionernes beskeder. Start selv en ny med samme prompt, når I er vågne: [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
