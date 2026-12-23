@@ -61,7 +61,7 @@
 ## Jeres valg og de næste kandidater (23. december 2026)
 **Jeres valg:** "Brug Blender-bordet, det kører glat på Tab A11". Det bliver det rigtige bord, sammen med elektromagnetens batteri og afbryder ([prompten](prompt-blender-3.md)).
 
-**Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Intet af det bygges uden jeres go**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
+**Fem kandidater fra hele AtomLab** (jeres spørgsmål samme dag, vurderet af orkestrator (21) ud fra friske billeder, Huygens kun ud fra billedet på Ture-kortet. **Jeres go til alle fem kom samme dag, se "Køen" nedenfor**). Listen afløser "Andre steder, det kan betale sig" ovenfor:
 1. **Kvantebænken. Jeres go 23. december 2026: "Ja, lav kvantebænken i Blender"** ([prompten](prompt-kvante-blender-1.md)) (`js/kvante/baenk.js`): kilden, væggen og bordet er grå klodser i dag. Alt står stille, og lampen og skyggerne findes. Størst gevinst.
 2. **Lys og farver** (`js/lys/bord.js`): bordet er næsten sort, og lampen, sprækken, prismet og holderne er enkle former. Lysstrålerne bliver i koden. Lyset skifter farve, så bagningen skal kunne dæmpes.
 3. **Ild** (`js/ild/bord.js`, `js/ild/gryde.js`): stage, gasbrænder, hane, gryde og bord. Kun former og overflader fra Blender. Flammens lys bliver i browseren, så det kan ikke bages.
@@ -69,6 +69,19 @@
 5. **Millers kolbe** (`js/liv/begyndelsen.js`): én kugle i dag. Hele glasopstillingen fra 1953 (to kolber, rør og køler) ville også fortælle mere. Glas vinder mindst ved bagning, og det kræver kildetjek og lidt nyt indhold.
 
 **Lige udenfor:** kælderen i Wien i gåden om tyngdekraften (ser allerede godt ud). **Nej til:** atomer, molekyler, celler, batteriets indre, reaktoren, plasma og kloder.
+
+## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
+**Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
+
+| Nr. | Hvad | Spor | Hvorfor her | Prompt |
+|---|---|---|---|---|
+| 1 | Kvantebænken | Kvantefysik | Størst gevinst | [klar](prompt-kvante-blender-1.md) |
+| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | skrives, når 1 er merget |
+| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
+| 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
+| 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
+
+**For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.
 
 ## Kilder (set i søgeresultater, siderne er ikke læst igennem)
 [Three.js om WebGPURenderer](https://threejs.org/manual/en/webgpurenderer), [web.dev om WebGPU i browserne](https://web.dev/blog/webgpu-supported-major-browsers), [BlenderMCP](https://github.com/ahujasid/blender-mcp), [test af BlenderMCP](https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/blender-mcp), [AI-modeller sammenlignet](https://www.krea.ai/blog/best-ai-3d-model-generators-2026), [Spark](https://github.com/sparkjsdev/spark).
