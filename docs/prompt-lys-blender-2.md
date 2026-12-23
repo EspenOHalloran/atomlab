@@ -1,6 +1,6 @@
 # Prompt: Lys og farvers bord i Blender (2)
 
-*Skrevet 23. december 2026 af sessionen "Lys og farver · Bordet fra Blender (1)". **Model: Opus. Effort: xhigh.** Spor: Lys og farver. Nummer på prøvelisten: 70. Kravene og selve prompten til session 2 står i [prompt-lys-blender-1.md](prompt-lys-blender-1.md) og gælder stadig.*
+*Fortsat i [prompt-lys-blender-3.md](prompt-lys-blender-3.md): Brug kun "Tegningen" og "Erfaringer" herfra.* *Skrevet 23. december 2026 af sessionen "Lys og farver · Bordet fra Blender (1)". **Model: Opus. Effort: xhigh.** Spor: Lys og farver. Nummer på prøvelisten: 70. Kravene og selve prompten til session 2 står i [prompt-lys-blender-1.md](prompt-lys-blender-1.md) og gælder stadig.*
 
 ## Lavet i session 1
 - **Modellen er bygget efter tegningen nedenfor og kan ses på pc og tablet** med `?lysbord=blender` (fx `/?test&lysbord=blender#lys`). Uden den hentes intet, og bordet er det gamle. Den er kun bagt med `--hurtig`.
