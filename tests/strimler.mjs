@@ -105,7 +105,8 @@ const r = await s.evaluate(async () => {
   const før4 = renderer.info.memory.textures;
   let glemt = false, kaldt = false;
   iGrafikkort(t4, () => { kaldt = true; }, { glemt: () => glemt });
-  for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+  // (to billeder: pladsen og den første strimmel. Efter fire er kortet lagt helt ind, når strimlerne går hurtigt)
+  for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r));
   const under = renderer.info.memory.textures;
   glemt = true;
   for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
