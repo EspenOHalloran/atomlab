@@ -89,6 +89,7 @@ async function stå(sted, kompas, vinkel, tid) {
     await F('ståPå', sted); await s.waitForTimeout(500); await F('hop');
     await vent(() => atomlabTest.solsystem.fænomen().stå().står); await F('hop');
     await vent(() => !atomlabTest.solsystem.fænomen().stå().lander);
+    await f(() => atomlabTest.solsystem.trykPå('Roverens foto')); // (fotoet dækker ellers landskabet)
   }
   await F('sætTid', +tid); await F('kig', +kompas, +vinkel);
   await vent(() => atomlabTest.solsystem.fænomen().stå().skygger === 1);
@@ -103,6 +104,7 @@ async function ståMåne(måne, kompas, vinkel) {
     }
     await F('land1');
     await vent(() => { const x = atomlabTest.solsystem.fænomen(); x.hop(); return x.stillet(); });
+    await F('målDel', 'fontæner', false); // (de bevæger sig og ville tælle med)
     påMåne = måne;
   }
   await F('kig', +kompas, +vinkel, 1);
