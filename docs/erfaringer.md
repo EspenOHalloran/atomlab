@@ -18,7 +18,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [B. Ny eller ændret tekst med fakta](tjeklister/b-fakta.md) | Før en tekst med tal, datoer, forklaringer eller citater skrives (`/faktatjek`). |
 | [C. Ny regel, beregning eller spillogik](tjeklister/c-regler-og-spillogik.md) | Før en ny regel eller ny spillogik bygges. |
 | [D. Ny del (skærm), eller ændring i start og stop](tjeklister/d-ny-del.md) | Før en ny skærm, et nyt fænomen, nye knapper eller kontakter. |
-| [E. Ny animation, effekt, grafik, kamera eller fælles funktion](tjeklister/e-animation-grafik-kamera.md) | Før ny grafik, shadere, kort, kamerastop, flyvninger eller en ny fælles funktion. |
+| [E. Ny animation, effekt, grafik, kamera eller fælles funktion](tjeklister/e-animation-grafik-kamera.md), med [E2. Kort og landskaber](tjeklister/e2-kort-og-landskaber.md) og [E3. Shadere, lys og skygger](tjeklister/e3-shadere-lys-skygger.md) | Før ny grafik, shadere, kort, kamerastop, flyvninger eller en ny fælles funktion. |
 | [F. Tests](tjeklister/f-tests.md) | Før nye tests skrives, eller når en test fejler. |
 
 ## 2. Rodårsager og fælder

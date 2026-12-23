@@ -378,9 +378,21 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const nv = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   const navn = (t) => nv.find((n) => n.tekst.startsWith(t));
   tjek('skarpere: navnene på skinnen er HTML-tekst på mindst 14 px, naboernes navne ses, og gåden i fokus har sit navn stående',
-    nv.length === påSkinnen().length + 2 && nv.every((n) => n.html && n.px >= 14) && [-1, 1].every((d) => navn(påSkinnen()[plads('liv') + d].navn)?.synlig)
+    nv.length === påSkinnen().length && nv.every((n) => n.html && n.px >= 14) && [-1, 1].every((d) => navn(påSkinnen()[plads('liv') + d].navn)?.synlig)
     && navn('Liv andre steder')?.synlig && navn('Liv andre steder')?.fokus && nv.filter((n) => n.fokus).length === 1, JSON.stringify(nv));
   tjek('navnene: kun navne tæt på fokus ses (ingen fjerne navne oven i naboernes lys)', nv.filter((n) => n.synlig).length <= 5, JSON.stringify(nv.filter((n) => n.synlig).map((n) => n.tekst)));
+  // I enderne står kun gåderne (ingen "Flere gåder er på vej", 23. december 2026), pilen ud ad stien er grå, og
+  // piletasten stopper dér
+  const ender = [];
+  for (const [tast, id] of [['ArrowLeft', påSkinnen()[0].id], ['ArrowRight', påSkinnen().at(-1).id]]) {
+    for (let i = 0; i < påSkinnen().length + 2; i++) await page.keyboard.press(tast);
+    await fremme(id);
+    ender.push(await page.evaluate(([tast, id]) => atomlabTest.gaader.skinne().fokus() === id && document.querySelector(`[data-skinne="${tast === 'ArrowLeft' ? -1 : 1}"]`).disabled
+      && !/på vej/.test(document.querySelector('.gaader-navne').textContent), [tast, id]));
+  }
+  tjek('skinnens ender: den første og den sidste gåde er det yderste, pilen er grå, og intet lover flere gåder', ender.every(Boolean), JSON.stringify(ender));
+  while ((await K()).fokus !== 'liv') await page.keyboard.press('ArrowLeft');
+  await fremme('liv');
   // Et tryk på naboen (Planet 9) glider derhen. Så står Sort hul ved siden af, og dens lampe tegnes af linsen fra Kosmos
   // (lysbøjningen), i et lille lag efter lampens størrelse
   const nabo = await T(() => atomlabTest.gaader.skinne().skærm('planet9'));
