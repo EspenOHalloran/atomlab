@@ -43,7 +43,7 @@
 | Er der en planet mere i Solsystemet? (`planet9`) | Bygget 20. november 2026 (med Solsystemets overblik) | En stiplet klode og aflange baner |
 | Hvad er der inde i et sort hul? (`sorthul`) | Bygget | En sort skive med en glødende ring |
 | Hvad er mørkt stof? (`moerktstof`) | Bygget | En spiralgalakse (uden glorie) |
-| Hvorfor udvider Universet sig hurtigere og hurtigere? (mørk energi) | Senere | Galakser, der glider fra hinanden |
+| Hvorfor udvider Universet sig hurtigere og hurtigere? (`moerkenergi`) | I gang 23. december 2026: [faktagrundlag](fakta-gaader-moerk-energi.md) og [drejebog](drejebog-gaade-moerk-energi.md) | Galakser, der glider fra hinanden |
 | Hvad var der før Big Bang? | Senere | En glødende væg, der bliver stiplet |
 
 **Ikke egne kort** (Fable, enig): Hubble-spændingen, neutrinoens masse (bruges i antistof trin 3: "milliarder gennem din tommelfinger hvert sekund") og tidens pil (et "Hvorfor?"-kort i Tid og rum). Reserve: Solens atmosfære, der er varmere end overfladen. Fakta og fælder for 6-10 står i Fables afsnit 4 og i [fakta-faelder.md](erfaringer/fakta-faelder.md), og tallene slås op igen, når kortet skrives.
