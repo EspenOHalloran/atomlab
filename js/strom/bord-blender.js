@@ -10,69 +10,19 @@
 // 3. Metal, lak og glas spejler rummet fra Blender (rum.webp). Hvor meget af det et punkt kan se, er bagt i punktet.
 
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { verden, LAV_KVALITET } from '../scene3d.js';
-import { hentBlob } from '../hentning.js';
+import { bagt as bagtMateriale, glasMateriale, lavMappe, tekstur as hentTekstur, rummet, former, fjern, sætForm, LYS_MAKS } from '../blender/bagt.js';
 import { BATTERI } from './kilde.js';
 
-const MAPPE = new URL('../../billeder/strom/', import.meta.url);
-const LYS_MAKS = 0.4; // som i lav_bord.py
-const PRØVER = LAV_KVALITET ? 9 : 16; // så mange opslag i skyggekortet giver den bløde kant
+const MAPPE = lavMappe('strom');
+const tekstur = (navn, srgb) => hentTekstur(MAPPE, navn, srgb);
 const DÆKKER = 29.6; // cm: så bredt er lampens skyggekort nede ved bordet
 
-// ---------- Shaderen: MeshStandardMaterial med det bagte lys ----------
-const FÆLLES = /* glsl */ `
-  uniform float uLampe;
-  uniform float uBlod;
-  uniform float uRumMat;
-  uniform float uRumGlans;
-  uniform float uSelv;
-  const vec3 RUMLYS = vec3( 3.7, 3.2, 2.5 ); // det bagte lys løftes og gøres varmere, så bordet kan ses helt ud til kanten
-  const vec3 BUND = vec3( 0.080, 0.058, 0.040 ); // lidt lys overalt på bordet, så hjørnerne uden for lampens kegle ikke bliver sorte
-  const float LOFT = 2.0; // så lyst et blink højst må være (ellers rammer det gløden)
-  #if defined( USE_SHADOWMAP ) && NUM_SPOT_LIGHT_SHADOWS > 0
-  float blodSkygge( sampler2DShadow kort, vec2 str, float styrke, float bias, float radius, vec4 c ) {
-    c.xyz /= c.w;
-    c.z += bias;
-    if ( c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0 ) return 1.0;
-    float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;
-    float s = 0.0;
-    for ( int k = 0; k < ${PRØVER}; k ++ ) s += texture( kort, vec3( c.xy + vogelDiskSample( k, ${PRØVER}, phi ) * uBlod, c.z ) );
-    return s / ${PRØVER}.0;
-  }
-  #endif
-`;
-// Lampen ganges med den bagte skygge (bagtSkygge), og de fælles lamper (retningslys og almindeligt lys) er med i det bagte
-const lysStart = (uden) => {
-  let c = THREE.ShaderChunk.lights_fragment_begin
-    .replace('#if ( NUM_DIR_LIGHTS > 0 ) &&', '#if 0 && ( NUM_DIR_LIGHTS > 0 ) &&')
-    .replace('getAmbientLightIrradiance( ambientLightColor )', 'bagtLys * PI')
-    .replace('getShadow( spotShadowMap[ i ]', 'bagtSkygge * blodSkygge( spotShadowMap[ i ]');
-  if (uden) c = c.replace('#if ( NUM_SPOT_LIGHTS > 0 ) &&', '#if 0 && ( NUM_SPOT_LIGHTS > 0 ) &&');
-  return c;
-};
-const LYS_KORT = THREE.ShaderChunk.lights_fragment_maps
-  .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += getIBLIrradiance( geometryNormal ) * uRumMat * seRum * uLampe;')
-  .replace('radiance += iblRadiance;', 'radiance += min( iblRadiance, vec3( LOFT ) ) * uRumGlans * seGlans * uLampe;');
-
-// slags: 'bord' (lys fra billeder), 'bagt' (lys i hvert punkt), 'metal' og 'lak' (tone og AO i hvert punkt)
-function bagt(materiale, slags, uniforms) {
-  const farve = {
-    bord: '',
-    bagt: `bagtLys = vColor.rgb * vColor.rgb * ${LYS_MAKS.toFixed(2)} * uLampe * RUMLYS; bagtSkygge = vColor.a; seGlans = clamp( dot( bagtLys, vec3( 9.0 ) ), 0.12, 1.0 );`,
-    metal: 'diffuseColor.rgb *= vColor.rgb * mix( 0.85, 1.0, vColor.a ); seGlans = mix( 0.35, 1.0, smoothstep( 0.0, 0.7, vColor.a ) );',
-    lak: 'diffuseColor.rgb *= vColor.rgb; seRum = vColor.a; seGlans = vColor.a; totalEmissiveRadiance += diffuseColor.rgb * uSelv;',
-  }[slags];
-  materiale.vertexColors = slags !== 'bord';
-  materiale.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, uniforms);
-    s.fragmentShader = s.fragmentShader
-      .replace('void main() {', `${FÆLLES}
-        ${slags === 'bord' ? 'uniform sampler2D tFlade, tLys, tLysTom, tSkygger, tKontakt; uniform vec4 uLag;' : ''}
-        void main() {
-        vec3 bagtLys = vec3( 0.0 );
-        float bagtSkygge = 1.0, seRum = 1.0, seGlans = 1.0;`)
-      .replace('#include <color_fragment>', slags === 'bord' ? /* glsl */ `
+// ---------- Bordets eget lys ----------
+const NAVN = 'bord-blender';
+const LYS = { rumlys: [3.7, 3.2, 2.5], bund: [0.080, 0.058, 0.040], loft: 2.0 }; // (forklaret i js/blender/bagt.js)
+const BORD = {
+  felter: 'uniform sampler2D tFlade, tLys, tLysTom, tSkygger, tKontakt; uniform vec4 uLag;',
+  kode: /* glsl */ `
         vec3 skyg = texture2D( tSkygger, vMapUv ).rgb;
         vec3 kont = texture2D( tKontakt, vMapUv ).rgb;
         // uLag: hvor meget af kompasset, soklerne, batteriet og stativerne der står på bordet. Kompasset og soklerne er bagt i det samme lag.
@@ -81,80 +31,14 @@ function bagt(materiale, slags, uniforms) {
         bagtSkygge = mix( 1.0, skyg.r, fast ) * mix( 1.0, skyg.g, uLag.z ) * mix( 1.0, skyg.b, uLag.w );
         float taet = mix( 1.0, kont.r, uLag.z ) * mix( 1.0, kont.g, uLag.w );
         bagtLys = mix( texture2D( tLysTom, vMapUv ).rgb, texture2D( tLys, vMapUv ).rgb, fast ) * ( ${LYS_MAKS.toFixed(2)} * uLampe * taet ) * RUMLYS + BUND * ( uLampe * taet );
-        seGlans = mix( 1.0, kont.b, fast ) * taet;` : `${farve}`)
-      .replace('#include <lights_fragment_begin>', lysStart(slags === 'metal'))
-      .replace('#include <lights_fragment_maps>', LYS_KORT);
-    if (slags === 'metal') s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( roughness + 0.3 * ( 1.0 - vColor.a ), 0.0, 1.0 );');
-    if (slags === 'bord') {
-      s.fragmentShader = s.fragmentShader
-        .replace('#include <roughnessmap_fragment>', 'vec3 flade = texture2D( tFlade, vMapUv ).rgb; float roughnessFactor = clamp( flade.b * roughness, 0.05, 1.0 );')
-        .replace('#include <normal_fragment_maps>', /* glsl */ `
-          vec2 bump = ( flade.rg * 2.0 - 1.0 ) * 1.0;
-          normal = normalize( normal + ( viewMatrix * vec4( bump.x, 0.0, - bump.y, 0.0 ) ).xyz );`);
-    }
-  };
-  materiale.customProgramCacheKey = () => `bord-blender-${slags}`;
-  return materiale;
-}
-
-// Glasset: næsten kun spejlingen af rummet, stærkest i kanten
-function glasMateriale(envMap, uniforms) {
-  const m = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.04, metalness: 0, envMap, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
-  m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, uniforms);
-    s.fragmentShader = s.fragmentShader
-      .replace('void main() {', 'uniform float uLampe;\nvoid main() {')
-      .replace('#include <lights_fragment_begin>', lysStart(true).replace('bagtLys * PI', 'vec3( 0.0 )'))
-      .replace('#include <opaque_fragment>', /* glsl */ `
-        float kant = pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 3.0 );
-        gl_FragColor = vec4( reflectedLight.indirectSpecular * uLampe * 0.6, 0.02 + 0.10 * kant );`);
-  };
-  m.customProgramCacheKey = () => 'bord-blender-glas';
-  return m;
-}
-
-// ---------- Filerne ----------
-const ende = LAV_KVALITET ? '-lille' : '';
-async function billede(navn, vendt = false) {
-  return createImageBitmap(await hentBlob(new URL(`${navn}${ende}.webp`, MAPPE).href), { imageOrientation: vendt ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-}
-async function tekstur(navn, srgb = false) {
-  const t = new THREE.Texture(await billede(navn));
-  t.flipY = false; // (glTF tæller v oppefra)
-  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  t.generateMipmaps = true;
-  t.anisotropy = LAV_KVALITET ? 4 : 8;
-  t.needsUpdate = true;
-  return t;
-}
-// Rummet: gemt som (x / (1 + x)) opløftet til 1/2,2, så det lyse fra pæren og vinduet også er med
-async function rummet() {
-  const b = await billede('rum', true); // (nederste række først)
-  const c = new OffscreenCanvas(b.width, b.height).getContext('2d', { willReadFrequently: true });
-  c.drawImage(b, 0, 0);
-  const d = c.getImageData(0, 0, b.width, b.height).data;
-  const tal = new Uint16Array(256);
-  for (let i = 0; i < 256; i++) {
-    const y = Math.min(0.985, (i / 255) ** 2.2);
-    tal[i] = THREE.DataUtils.toHalfFloat(y / (1 - y));
-  }
-  const ud = new Uint16Array(d.length);
-  for (let i = 0; i < d.length; i++) ud[i] = i % 4 === 3 ? 15360 : tal[d[i]]; // (15360 er 1 i 16 bit)
-  const t = new THREE.DataTexture(ud, b.width, b.height, THREE.RGBAFormat, THREE.HalfFloatType, THREE.EquirectangularReflectionMapping);
-  t.minFilter = t.magFilter = THREE.LinearFilter;
-  t.needsUpdate = true;
-  const pmrem = new THREE.PMREMGenerator(verden.renderer);
-  const mål = pmrem.fromEquirectangular(t);
-  pmrem.dispose();
-  t.dispose();
-  b.close();
-  return mål.texture;
-}
+        seGlans = mix( 1.0, kont.b, fast ) * taet;`,
+};
+const bagt = (materiale, slags, uniforms) => bagtMateriale(materiale, slags, uniforms, { navn: NAVN, lys: LYS, bord: slags === 'bord' ? BORD : null });
 
 // Henter formerne og billederne og laver materialerne. klæd(nålebord, elmagnet) i svaret bytter så det hele på én gang
 export async function hentPynt() {
-  const [gltf, trae, flade, lys, lysTom, skygger, kontakt, skive, papir, rum] = await Promise.all([
-    hentBlob(new URL(`bord${ende}.glb`, MAPPE).href).then((b) => b.arrayBuffer()).then((b) => new GLTFLoader().parseAsync(b, '')),
+  const [form, trae, flade, lys, lysTom, skygger, kontakt, skive, papir, rum] = await Promise.all([
+    former(MAPPE, 'bord'),
     tekstur('trae', true), tekstur('trae-flade'), tekstur('lys', true), tekstur('lys-tom', true), tekstur('skygger', true), tekstur('kontakt'), tekstur('skive', true), tekstur('batteri', true),
     rummet(),
   ]);
@@ -170,7 +54,7 @@ export async function hentPynt() {
     lak: bagt(std({ roughness: 0.26 }), 'lak', u(0.1, 0.35, 1)),
     nål: bagt(std({ color: 0xdcdcdc, roughness: 0.55 }), 'lak', u(0.05, 0.35, 0.7, { uSelv: { value: 0.2 } })), // (lyser lidt selv, så den er det klareste på skiven)
     papir: bagt(std({ map: papir, roughness: 0.4 }), 'lak', u(0.1, 0.35, 0.8)),
-    glas: glasMateriale(rum, { uLampe }),
+    glas: glasMateriale(rum, { uLampe }, NAVN),
   };
   // Skivens alfa siger, hvor der er messing: Så spejler tallene og rosen rummet, når man drejer
   M.skive.metalness = 1;
@@ -182,20 +66,8 @@ export async function hentPynt() {
   };
   M.skive.customProgramCacheKey = () => 'bord-blender-skive';
 
-  const form = (navn) => gltf.scene.getObjectByName(navn);
-  const fjern = (net) => { for (const m of net) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } };
   const ryd = (o) => fjern(o.children.filter((m) => m.isMesh));
-  function sæt(navn, materiale, forælder, kaster = false) {
-    const f = form(navn);
-    const m = new THREE.Mesh(f.geometry, materiale);
-    m.name = navn;
-    m.position.copy(f.position);
-    m.scale.copy(f.scale);
-    m.castShadow = kaster;
-    m.receiveShadow = true;
-    forælder.add(m);
-    return m;
-  }
+  const sæt = (navn, materiale, forælder, kaster) => sætForm(form, navn, materiale, forælder, kaster);
   // Batteriet og afbryderen (kilde.js): den samme model på begge borde. Soklen og kontakterne står stille, så deres skygge er bagt
   const kilder = [];
   function klædKilde(gruppe, { batteri, arm, faste }) {
