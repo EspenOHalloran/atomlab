@@ -1,0 +1,37 @@
+// Billeder af Ørsteds gåde "Fire svar" (Ø4). Gåden spoles, og så tages billedet.
+// Brug: node tests/vaerktoejer/oersted-gaade-billeder.mjs <navn> <bredde> <højde> <mappe> [touch] [rolig] [forord,oppe,midt,…]
+import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
+const [,, navn, b, h, mappe, ...valg] = process.argv;
+const t = valg.includes('touch'), vælg = valg.find((x) => x !== 'touch' && x !== 'rolig');
+const br = await chromium.launch({ args: ARGS });
+const p = await (await br.newContext({ viewport: { width: +b, height: +h }, hasTouch: t, isMobile: t, reducedMotion: valg.includes('rolig') ? 'reduce' : 'no-preference' })).newPage();
+p.setDefaultTimeout(8000);
+p.on('pageerror', (e) => console.log('FEJL', e.message));
+p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL', m.text()); });
+await p.goto(`${ADRESSE}?test#opdagelser`);
+await p.waitForFunction(() => window.atomlabTest?.opdagelser?.åbn, null, { timeout: 60000 });
+await p.evaluate(() => atomlabTest.opdagelser.åbn('oersted'));
+await p.waitForFunction(() => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+await p.evaluate(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+await p.waitForFunction(() => atomlabTest.opdagelser.scene()?.visGåden);
+await p.waitForTimeout(700);
+const S = (f, ...a) => p.evaluate(([f, a]) => atomlabTest.opdagelser.scene()[f](...a), [f, a]);
+const tag = async (id) => { if (!vælg || vælg.split(',').includes(id)) await p.screenshot({ path: `${mappe}/${navn}-${id}.png` }); };
+await tag('forord');
+await S('visGåden'); await p.waitForTimeout(400);
+await S('spol', 0.3); await tag('oppe');
+await S('spol', 1.4); await tag('ude');
+await S('spol', 1.7); await tag('midt');
+await S('spol', 3); await tag('langs');
+await S('drejNål', 'under', 'op'); await S('spol', 0.8); await tag('forkert');
+await S('drejNål', 'under', 'venstre'); await S('drejNål', 'over', 'højre'); await S('spol', 1); await tag('to');
+await S('drejNål', 'øst', 'ned'); await S('drejNål', 'vest', 'op'); await S('spol', 1); await tag('fire');
+await S('spol', 1.5); await tag('former');
+await S('vælgForm', 'ind'); await S('spol', 1.5); await tag('ind');
+await S('vælgForm', 'samme'); await S('spol', 1.5); await tag('samme');
+await S('vælgForm', 'rundt'); await S('spol', 0.9); await tag('streg');
+await S('spol', 1.2); await tag('lukket');
+await S('spol', 0.6); await tag('breder');
+await S('spol', 4); await tag('ringe');
+await S('oppefra', true); await S('spol', 3); await tag('ringe-oppe');
+await br.close();
