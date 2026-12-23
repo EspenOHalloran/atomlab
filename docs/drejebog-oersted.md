@@ -167,7 +167,7 @@ Ingen nye fagord i turen og gåden: "kraften", "tråden", "en hel vej rundt". *M
 **Se efter imens:** Forstår barnet, at man ser oppefra i turen og langs tråden i gåden? Kommer der en lyd, når ringen lukker sig? Bliver pilene sat ved at læse eller ved at prøve sig frem?
 
 ## 14. Fakta
-Alt med kilde og sikkerhed står i faktafilen. **Tjekkes undervejs:** telegrafen (Ø3), "nordmanden Hansteen", "få uger efter" (september 1820, [fakta-strom-og-lys.md](fakta-strom-og-lys.md) afsnit 4), hvem der oversatte den danske udgave, og "mange måtte prøve det selv" (Ø6). **Regnet:** 1,7 A giver 45° ved 2 cm. Efter Preeces regel (fra hukommelsen) gløder en platintråd på ca. 0,15 mm ved den strøm, så glød og udslag kan godt høre sammen.
+Alt med kilde og sikkerhed står i faktafilen. **Tjekket:** telegrafen (Ø3, 23. december 2026). **Tjekkes undervejs:** "nordmanden Hansteen", "få uger efter" (september 1820, [fakta-strom-og-lys.md](fakta-strom-og-lys.md) afsnit 4), hvem der oversatte den danske udgave, og "mange måtte prøve det selv" (Ø6). **Regnet:** 1,7 A giver 45° ved 2 cm. Efter Preeces regel (fra hukommelsen) gløder en platintråd på ca. 0,15 mm ved den strøm, så glød og udslag kan godt høre sammen.
 
 ## 15. Byggeriet (Ø1-Ø6)
 *Model: Opus, effort høj (Ø4 xhigh, fordi den er bogens wow). Én PR pr. session. Rækkefølgen er fast.*
@@ -176,7 +176,8 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekkes undervejs:** telegrafen
 |---|---|---|---|
 | [x] **Ø1 Forsiden** (lille, lavet 23. december 2026, [koden](kode/opdagelser-oersted.md), [prompten](arkiv/prompt-oersted-2.md)) | Omslaget, portrættet, vignetten og skriften Bodoni Moda | `js/data/opdagelser.js` (`oersted`, og et `spørgsmål` til Bohr), ny `js/data/opdagelser/oersted.js`, `js/bog.js` (vignetten), `style.css` (Opdagelsernes blok), `lav_portraet.py`, `oersted.webp`, `fonts/`, begge `KILDER.md`, `tests/opdagelser.mjs` | Hylden med syv bøger, ryggens farve, skriften hentes kun med bogen |
 | [x] **Ø2 Turen, trin 1-2** (mellem, lavet 23. december 2026, [koden](kode/opdagelser-oersted.md), [prompten](arkiv/prompt-oersted-3.md)) | Bordet oppefra, kredsen, kasserne og wow 1 | Ny `js/bog/oersted.js`, ny `js/data/forloeb/oersted.js`, `liste.js`, `js/data/opdagelser/oersted.js` | Node: 45° med tyve kasser. Browser: træk og strøg, `ROLIG` |
-| [ ] **Ø3 Turen, trin 3-4** (mellem, [prompten](prompt-oersted-4.md)) | Tingene imellem, under nålen, "Det så du" og laboratoriet | De samme | Node: vest over, øst under, ingen ændring med de fem ting. Browser: træk, telefon på langs |
+| [x] **Ø3 Turen, trin 3-4** (mellem, lavet 23. december 2026, [koden](kode/opdagelser-oersted.md), [prompten](arkiv/prompt-oersted-4.md)) | Tingene imellem, under nålen og "Det så du" | De samme | Node: vest over, øst under. Browser: træk, telefon på langs |
+| [ ] **Ø3b Laboratoriet** (lille til mellem, [prompten](prompt-oersted-3b.md)) | De tre kapitler "Tråden", "Ting imellem" og "Andre nåle" | De samme og Opdagelsernes blok i `style.css` | Node: stille på tværs. Browser: kapitlerne og 844×390 |
 | [ ] **Ø4 Fire svar** (mellem) | Gåden og wow 2 | Ny `js/bog/oersted-gaade.js` | Node: facit mod `ringRetning`, og kun ringen passer. Browser: mus, tryk, tastatur |
 | [ ] **Ø5 De fire sider** (mellem) | Siderne, ni steder, "Linje for linje" | `lav_bogsider.py`, fire webp, `KILDER.md`, `BOGEN`, ny `docs/fakta-videnskabsfolk/oersted-tekster.md` | Felterne rammer, og intet hentes, før opslaget åbnes |
 | [ ] **Ø6 Om Ørsted** (mellem) | "Om Ørsted", Gør det selv og links begge veje, `/faktatjek` | `OM`, én linje i `js/data/strom.js` og `js/data/fakta.js` | Linkene begge veje. Så har bogen status "prøve" |
@@ -184,6 +185,8 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekkes undervejs:** telegrafen
 **Afvigelser i Ø1:** Så længe bogen kun har forsiden, står der "Resten af bogen er på vej. Lige nu er der kun denne side." i rækken under bogen (valgt af orkestratoren). Vignetten er set skråt fra siden, så man kan se, at tråden er over nålen. Bodoni Moda er låst til den kraftige tegning (`opsz` 9), ellers ligner H i titlen II. Årstal, museum og licens for portrættet er læst på Commons. Museets egen side er ikke fundet.
 
 **Afvigelser i Ø2:** Lyset er dæmpet i trin 2 (lyse streger på mørkt), ellers kan gløden ikke ses på papiret. Trådens varme følger strømmen, så de første tre kasser kun ses på nålen og på det lys, der løber gennem tråden. Så i trin 2 siger, at minus er mod nord (reglen i faktafilen afsnit 7). "Hvad betød det?" handler om det første apparat til at vise strøm (Schweigger, september 1820), til telegrafen er tjekket i Ø3. Turen siger selv, at den er halv.
+
+**Afvigelser i Ø3:** Laboratoriet er flyttet til Ø3b, så hver session er lille nok. Batteriet står uden for billedet i trin 3 og 4, så kompasset får pladsen. Tråden kan ikke gå gennem kompasset, så i trin 4 trækkes den **ud forbi kanten**, hvor den falder ned, og så **ind under** (en stiplet pil viser vejen, og et skilt siger "over nålen" eller "under nålen"). En stiplet nål viser, hvor nålen stod før. "Selv en tyk sten" er blevet til "en plade af sten", for Ørsted skrev om en plade (side 2). Telegrafen holder, men skrives som **nåletelegrafen** (faktafilen afsnit 5): Morses virker på en anden måde.
 
 **Det mest usikre:** 1) Skiftet fra "set oppefra" til "set langs tråden" i gåden. Billedet skal dreje i én bevægelse, ellers falder pilene fra hinanden. 2) Trin 2 må ikke bare være en skyder i forklædning: Hver kasse skal kunne ses på tråden.
 
