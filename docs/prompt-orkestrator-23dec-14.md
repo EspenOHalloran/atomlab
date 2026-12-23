@@ -1,24 +1,28 @@
 # Prompt: Orkestrator, 23. december 2026 (14)
 
-*Skrevet af orkestratoren (13), session_01VDmQu9sgNoS3QkgWCKqAmW, ved ca. 200.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). **Skal startes af jer selv i en ny chat:** (13) er led 7 af 8, så en afløser startet af den kan ikke selv starte sessioner. Starter I den, begynder kæden forfra. Skriv bare: "Læs docs/prompt-orkestrator-23dec-14.md, og kør den."*
+*Skrevet af orkestratoren (13), session_01VDmQu9sgNoS3QkgWCKqAmW, ved ca. 200.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). (14) startes af (13) kl. ca. 05.05 dansk tid ved 250.000 tokens (jeres regel) og er led 8 af 8.*
+
+**Er du startet af (13)?** Så kan du ikke starte nye sessioner. Du passer dem, der kører: svar på spørgsmål, tjek at PR'er er merget, arkivér færdige, og bestil tjek. Når en opgave er færdig, og køen har mere, skriver du det til brugeren og starter ikke noget. Hold samtalen lille.
+
+**Er du startet af brugeren i en ny chat** ("Læs docs/prompt-orkestrator-23dec-14.md, og kør den")? Så begynder kæden forfra, og du kan starte sessioner. Overtag fra den orkestrator, der står øverst i [orkestrator-status.md](orkestrator-status.md), og fyld pladserne fra køen.
 
 Navngiv chatten "Orkestrator · 23. december (14)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og [orkestrator-status.md](orkestrator-status.md) (kun "Hvad kører, og hvad venter"). Orkestratoren bygger ikke selv.
 
 ## Gør dette først
 1. Slå forbruget op: `rate_limit_event` i `list_events` på en kørende session viser både `five_hour` og `seven_day`. `resetsAt` i `get_session` kan være **ugegrænsens**, så brug ikke den til sikkerhedstjekkene.
 2. Bestil et almindeligt tjek (højst 50 minutter frem) og to sikkerhedstjek 5 og 35 minutter efter nulstillingen af 5-timers-grænsen.
-3. Send de kørende sessioner dit id, og skriv til (13), at det er gjort. Så sletter den sine tjek og arkiverer sig selv. **Start ingen session, før I har aftalt, hvem der starter den** (fejlen i nat: to sessioner på `claude/lys-4b`).
+3. Send de kørende sessioner dit id, og skriv til den forrige orkestrator, at det er gjort. Så sletter den sine tjek og arkiverer sig selv. **Start ingen session, før I har aftalt, hvem der starter den** (fejlen i nat: to sessioner på `claude/lys-4b`).
 
 ## Målet og forbruget
-Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. Ugegrænsen (78 % brugt kl. 02.45) nulstilles først **24. december kl. 22.00 dansk tid**. Målt i nat: ca. 3 procentpoint af ugen pr. 40 minutter med tre sessioner. Gør det, der er i gang, færdigt, før nyt startes. Efter fristen startes intet nyt uden brugeren.
+Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. Ugegrænsen (80 % brugt kl. 03.55) nulstilles først **24. december kl. 22.00 dansk tid**. Målt i nat: ca. 3 procentpoint af ugen pr. 40 minutter med tre sessioner. Gør det, der er i gang, færdigt, før nyt startes. Efter fristen startes intet nyt uden brugeren.
 
 ## Køen (én ad gangen pr. spor)
 1. **Lys og farver PR 4b, del 2:** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`. Den står stille, til **brugeren selv** skriver "fortsæt" i dens chat (tilladelsessystemet afviser et go fra en anden session). Gå ikke uden om det med en ny session. Derefter Strøm og magneter PR 1.
-2. **Newton N4** (gåden), når N3b er merget (prompten i [videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)), så N5. Ikke samtidig med Færre gæt PR 7.
-3. **Færre gæt PR 6 og 7,** når PR 5 er merget (prompten i [forloeb.md](lige-nu/forloeb.md)).
-4. **Gåderne:** "Hvad var der før Big Bang?" (xhigh til fakta og drejebog, så en ny session til at bygge). Ingen prompt endnu.
+2. **Newton N5** (siderne og "Om Newton", `docs/prompt-newton-5.md`), når N4b er merget.
+3. **Færre gæt PR 7** (Bøgerne, prompten i [forloeb.md](lige-nu/forloeb.md)). **Ikke samtidig med Newton N4b eller N5:** begge retter i `tests/opdagelser.mjs`.
+4. **Gåderne:** faktagrundlag og drejebog til "Hvad var der før Big Bang?" er startet kl. 05.05. Bagefter bygges kortet i en ny session med den prompt, sessionen skriver.
 5. **"Småt"** (punkt 6 i [koereplan.md](koereplan.md)). Big Bang med plasmaet venter, til I har set Stjerneovnen ([review-3d.md](review-3d.md)).
-- Næste ledige nummer på prøvelisten: 42.
+- Næste ledige nummer på prøvelisten: 45 (44 er til gåden om før Big Bang).
 
 ## Husk
 - PR og merge i to adskilte kald. Testet arbejde merges uden at spørge. Afvises noget, så gå ikke uden om det.
