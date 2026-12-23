@@ -38,3 +38,8 @@
 - **Fejlen:** Efter tre rettelser lignede Europas skygger stadig sorte huller, og sten over 10 m væk kastede ingen skygge.
 - **Rodårsagen:** (1) Fyldlyset var det samme på alle flader, så alt i skygge fik én farve uden form. Rettelserne skruede på styrke og kanter, fordi ingen havde slået alle skygger fra på én gang og set, at det sorte blev. (2) `renderer.autoClear` tømmer hele målet, ikke kun udsnittet (`viewport`), så det andet felt slettede det første.
 - **Reglen:** Er noget stadig grimt efter to rettelser, så slå delene fra, én ad gangen og alle på én gang, før der skrues igen. Lys i skygge har en retning. Tegnes flere felter i ét mål, så slå `autoClear` fra, og tæl pixlerne i hvert felt i en test. Tjekliste E.
+
+## Lige linjer tegnet med støj (Måner · Europas streger, 23. december 2026)
+- **Fejlen:** Isryggene på Europa var snoede, lyse streger som en labyrint, set 1.200-200 m oppe under landingen ([før og efter](../skitser/europa-rygge-23dec.jpg)).
+- **Rodårsagen:** `1 - |2 · støj - 1|` lyser, hvor støjen er 0,5. Det er en højdekurve, og højdekurver slynger og lukker sig. Den første rettelse (strakt 3:1, L5) ændrede kun formen på ringene, ikke årsagen, og den blev ikke set fra 800 m.
+- **Reglen:** Skal noget være en lang linje (en ryg, en revne, en rende), så tegn hver linje for sig ud fra afstanden til den, og brug kun støj til at bugte den lidt og til at slutte den. Se det fra alle højder på vejen ned. Tjekliste E.

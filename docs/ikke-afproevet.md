@@ -327,3 +327,8 @@
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Åbn så et kort i Gåderne, gå tilbage med "Gåderne" i stien øverst, og tryk på "Flyv ind" med det samme, mens kameraet stadig flyver.
   - *Se efter:* Kan teksten under kernen og navnene på de to stumper læses samtidig? Flyver kameraet ind igen efter trykket?
   - *Godt nok:* Ja til begge. Ser teksten forkert ud under kernen, så sig det.
+- **59. Europas is under landingen (Tab A11 og Iris Xe, ca. 5 min):** *Status prøve. De snoede streger i isen er blevet til lange, næsten lige rygge, som på Galileos billeder.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem, Saturn › Forsøg › "Stå på månerne", og vælg Europa.
+  - *Gør:* Tryk på den gule ring, og se på isen på vej ned, mest fra ca. 1 km til 100 m. Tryk "Nulstil" i måleren øverst på turen ned, og "Kopiér", når I er landet.
+  - *Se efter:* Ligner det rygge og revner i is? Flimrer de tynde linjer? Hakker turen ned mere end før? I testbrowseren tog hvert billede ca. 10 % længere tid ved 800 m, og det skal måles på de rigtige maskiner.
+  - *Godt nok:* Ingen labyrint, intet flimmer og ingen nye hak. Hakker det, så send tallene fra måleren.

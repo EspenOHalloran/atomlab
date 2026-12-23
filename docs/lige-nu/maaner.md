@@ -8,21 +8,12 @@
 1. ✓ **Drejebogen** ([drejebog-maaner.md](../drejebog-maaner.md), 20. november 2026), **"Under isen"** (M2-M3), **flyveturen gennem fontænen** (M4) og **"Land med Huygens"** (M5a-b), alle lavet 20.-21. november 2026.
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
-## I gang
-**23. december 2026: De snoede streger på Europa** (gren `claude/europa-streger`, ingen PR endnu, en ny session gør det færdigt). Før og efter: [billedet](../skitser/europa-rygge-23dec.jpg).
-- **Årsag:** Ryggene var `1 - |2 · støj - 1|`, altså højdekurver i støj, og de slynger og lukker sig. **Rettet:** hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, brugt i mellemskalaen i `isverden.js`, kun Europa).
-- **Målt på den endelige kode (testbrowseren, Normal):** 1.200-100 m og stående set på 1280 × 800. Flimmer som før (anden forskel 0,47 mod 0,48 ved 800 m, 0,71 mod 0,70 ved 400 m). Enceladus pixel for pixel ens ved 800 og 100 m. Tid pr. billede 333 → 367 ms ved 800 m og 367 → 383 ms ved 200 m (uden grafikkort, så kun forholdet tæller).
-- **Kun set, før de smalle rygge blev tonet tidligere ud:** Tablet (3.000, 800 og 200 m) og stående mod højre, bagud, med kikkert og kl. 12.
-- **Mangler:** `--ændret` er ikke kørt. Trinnet Høj, telefon og puslespillet er ikke set. Dokumenter: `kode/maaner-staa.md` (Mellemskalaen), `maaner-staa-test.md` (værktøjet `nedtur-hoejder.mjs`), `kode.md` (ny fil), erfaringerne (linjen "Rygge af støj" i `staa-paa-maaner.md` og rodårsagerne), åbne punkter (linjen om de snoede streger) og prøven, nr. 59. Så merge `main`, `/faerdig`, PR.
-- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol, ikke støjen (de er der også med `UDEN=langt`).
-- **Punkt 2, striberne på Mount Sharp,** er ikke begyndt.
-
 ## Senest lavet
-**22. december 2026: Detaljerne længere ud på Normal** (jeres go samme dag, [prompten](../arkiv/prompt-normal-afstand.md)). Status: **venter på jeres måling på Iris Xe** (Ikke afprøvet). Koster den over 1 ms, rulles den tilbage.
-- **Hvad:** Normal får den kantede støj fra Høj på bakkerne 20-1.000 m væk, så de har flader og knæk i stedet for at være glatte. Flisen længere ud blev prøvet og valgt fra (højst 0,9 % af billedet mod støjens 8 %). Valgt af orkestratoren 22. december 2026, kan ændres af jer.
-- **Hvor det ses:** Europa, når man drejer væk fra Jupiter. Næsten intet på Enceladus, intet på Titan. Tablet og Høj er uændrede.
-- **Kontakten** "Detaljer længere ud" i måleren (`?maal`). Koden: [maaner-jorden.md](../kode/maaner-jorden.md), før og efter: [billedet](../skitser/normal-afstand-22dec.jpg).
-- Før det: Europas skygger (21.-22. december 2026, **godkendt af jer**), nu i [historikken](../arkiv/historik/maaner.md).
+**23. december 2026: Europas snoede streger er blevet til lige rygge** (status **prøve**, nr. 59 i Ikke afprøvet). Før og efter: [billedet](../skitser/europa-rygge-23dec.jpg).
+- **Årsag:** Ryggene var højdekurver i støj, og de slynger og lukker sig ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). **Rettet:** Hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, kun Europa).
+- **Målt (testbrowseren, Normal):** Flimmer som før. Enceladus er pixel for pixel ens. Tiden pr. billede steg ca. 10 % ved 800 m (333 → 367 ms) og 4 % ved 200 m. Testbrowseren har intet grafikkort, så det **skal måles på Tab A11 og Iris Xe**.
+- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol.
+- Før det: detaljerne længere ud på Normal (22. december, venter på jeres måling, nr. 16), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
