@@ -130,7 +130,7 @@ const ret = await page.evaluate(async () => {
   const { verden } = await import('/js/scene3d.js');
   const { Effekter } = await import('/js/effekter.js');
   const t = atomlabTest.reaktor;
-  // Teksten: Kanten af lærredet er tom (intet er skåret over), og korte tekster har samme størrelse som før
+  // Teksten: Kanten af lærredet er tom på nær skyggens yderste (under 8 af 255, intet er skåret over), og korte tekster har samme størrelse som før
   const tekst = (s) => {
     const g = new THREE.Group();
     new Effekter(g).tekst(new THREE.Vector3(), s, '#ffd43b', 2.2);
@@ -144,6 +144,7 @@ const ret = await page.evaluate(async () => {
   const tilfældig = Math.random;
   Math.random = () => 0.5;
   t.tilstand('kerne');
+  document.querySelector('[data-kerne-valg="u235"]').click(); // (uran-238 er valgt ovenfor og spalter ikke)
   document.getElementById('reaktorIgen').click();
   document.getElementById('reaktorSkyd').click();
   for (let i = 0; i < 400 && !document.getElementById('reaktorForklaring').textContent.includes('Protoner:'); i++) t.spol(0.05);
@@ -175,7 +176,7 @@ const ret = await page.evaluate(async () => {
   for (let i = 0; i < px.length; i++) if (i % 4 < 3) { if (!(px[i] <= mest)) mest = px[i]; if (px[i] < mindst) mindst = px[i]; if (px[i] > 1.5) lyse++; }
   return { lang, kort, spaltet, skæv, mest, mindst, lyse };
 });
-tjek('"+ ca. 200 MeV" er ikke skåret over, og korte tekster har samme lærred og størrelse som før', ret.lang.kant === 0 && ret.lang.pxPrEnhed === ret.kort.pxPrEnhed && ret.kort.bredde === 256 && ret.kort.pxPrEnhed === 29.1, JSON.stringify([ret.lang, ret.kort]));
+tjek('"+ ca. 200 MeV" er ikke skåret over, og korte tekster har samme lærred og størrelse som før', ret.lang.kant < 8 && ret.lang.pxPrEnhed === ret.kort.pxPrEnhed && ret.kort.bredde === 256 && ret.kort.pxPrEnhed === 29.1, JSON.stringify([ret.lang, ret.kort]));
 tjek('skift til kædereaktionen lige efter en spaltning: kameraet svinger ikke videre (før 19°)', ret.spaltet && ret.skæv < 3, JSON.stringify(ret));
 tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.lyse > 100 && ret.mest < 8 && ret.mindst >= 0, JSON.stringify(ret));
 // En CSS-klasse på flere skærme (fx .del-knap) må ikke ændre Reaktoren: Et tryk i Kosmos' panel lader Reaktoren være
