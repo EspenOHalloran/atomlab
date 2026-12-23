@@ -1,4 +1,5 @@
 // Skærmbilleder af Lys og farver: turens trin og laboratoriet (fuld grafik).
+// BLENDER=1: bordet fra Blender (?lysbord=blender).
 // Brug: node tests/vaerktoejer/lys.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/lys)
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('lys');
@@ -45,7 +46,7 @@ p.on('pageerror', (e) => console.log('pageerror:', e.message));
 p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
 for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   const s = SCENER[navn];
-  await p.goto(`${ADRESSE}/?test&scene=${navn}#lys`);
+  await p.goto(`${ADRESSE}/?test${process.env.BLENDER ? '&lysbord=blender' : ''}&scene=${navn}#lys`);
   await p.waitForFunction(() => globalThis.atomlabTest?.lys?.synlig?.(), null, { timeout: 30000, polling: 100 });
   if (s.trin) {
     // Er turen taget før, er prikkerne knapper, så man kan gå direkte til et trin
@@ -58,7 +59,7 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   await p.waitForTimeout(1000);
   await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
   await p.waitForTimeout(s.vent ?? 1800);
-  await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
+  await p.screenshot({ path: `${UD}/${størrelse}-${navn}${process.env.BLENDER ? '-blender' : ''}.png` });
   console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
 }
 await b.close();
