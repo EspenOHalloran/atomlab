@@ -1,8 +1,9 @@
 // Batteriet: turen "Hvor kommer strømmen fra?" (PR 2 i docs/plan-batteri-tur.md, 3. december 2026). Turen starter første
-// gang (og ikke efter "Udforsk selv"), guiden er væk, scenen står stille under gættet, hvert trins handling og "Næste ›"
+// gang (og ikke efter "Udforsk selv"), guiden er væk, scenen står stille før handlingen, gæt kun i trin 2 og 4 (B4), hvert trins handling og "Næste ›"
 // uden handling, køen i trin 3, spændingen kryber op i trin 4 (også efter et tomt batteri), "Det så du" med to sider og
 // vejene, opgaverne b-lampe og b-sag, knapnavnene, "▶ Tur" og "Tag turen igen", og ionens størrelse i fokus "kø".
 import { chromium, ADRESSE, ARGS, læsSlutKort } from './hjaelp.mjs';
+import { BATTERI_1 } from '../js/data/forloeb/batteri.js';
 const b = await chromium.launch({ args: ARGS });
 const fejl = []; let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -13,7 +14,7 @@ page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') 
 const T = (f, a) => page.evaluate(f, a);
 const B = () => T(() => { const a = atomlabTest.batteri; return { fase: a.forløb.fase(), trin: a.forløb.trin(), ...a.tur(), ...a.info() }; });
 const fase = (f) => page.waitForFunction((x) => atomlabTest.batteri.forløb.fase() === x, f, { timeout: 30000, polling: 100 });
-const trin = (t) => page.waitForFunction((x) => atomlabTest.batteri.forløb.trin() === x && atomlabTest.batteri.forløb.fase() === 'gæt', t, { timeout: 20000, polling: 100 });
+const trin = (t) => page.waitForFunction((x) => atomlabTest.batteri.forløb.trin() === x && ['gæt', 'gør'].includes(atomlabTest.batteri.forløb.fase()), t, { timeout: 20000, polling: 100 });
 const opgaver = () => T(() => JSON.parse(localStorage.getItem('atomlabFremgang') || '{}').opgaver || {});
 
 // ---------- Første gang: turen starter af sig selv, og guiden er væk ----------
@@ -26,23 +27,26 @@ tjek('turen starter første gang, uden guiden, og med introduktionen ("En tur i 
   startede && !(await T(() => document.querySelector('.guide-boble:not(.skjult)'))) && /^En tur i 4 trin om, hvad der sker inde i et batteri/.test(await T(() => atomlabTest.batteri.forløb.intro())),
   JSON.stringify({ startede, intro: await T(() => atomlabTest.batteri.forløb.intro?.()) }));
 
-// ---------- Trin 1: scenen står stille under gættet, og "Tænd lampen" ----------
+// Gæt kun i trin 2 og 4, og hvert har ét rigtigt svar (stilguiden B4, docs/plan-faerre-gaet.md PR 4)
+const medGæt = BATTERI_1.trin.filter((t) => t.gæt);
+tjek('turen har to gæt (trin 2 og 4) med to svar hver, og ingen svar begynder med "Delvist", "Kun" eller "Ikke helt"',
+  medGæt.map((t) => t.id).join() === 'omvej,hvil' && medGæt.every((t) => t.gæt.valg.length === 2 && t.gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1)
+  && !medGæt.some((t) => t.gæt.valg.some((v) => /^(Delvist|Kun|Ikke helt)/.test(v.svar))), JSON.stringify(medGæt.map((t) => t.gæt.valg)));
+
+// ---------- Trin 1: scenen står stille før handlingen, og "Tænd lampen" ----------
 let s = await B();
 await T(() => atomlabTest.batteri.kør(2));
 let s2 = await B();
-tjek('trin 1 under gættet: afbryderen er slukket, ringen står om den, og intet flytter sig (ca. 90 %)',
-  s.trin === 'lampe' && s.fase === 'gæt' && s.tilstand === 'pause' && s.ring && s2.andel === s.andel && Math.abs(s.andel - 22 / 24) < 0.01,
+tjek('trin 1 før handlingen: afbryderen er slukket, ringen står om den, og intet flytter sig (ca. 90 %)',
+  s.trin === 'lampe' && s.fase === 'gør' && s.tilstand === 'pause' && s.ring && s2.andel === s.andel && Math.abs(s.andel - 22 / 24) < 0.01,
   JSON.stringify({ s, s2: s2.andel }));
-await page.click('#batteri .fl-gæt:has-text("Ionerne flytter sig")');
 await page.click('#batteri [data-knap="tænd"]');
 await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' || (atomlabTest.batteri.kør(0.3), false), null, { timeout: 20000, polling: 200 });
 s = await B();
 const skilte1 = await T(() => atomlabTest.batteri.forløb.skilte());
-tjek('trin 1: "Tænd lampen" tænder lampen, to ioner lander i metaloxidet, Så har svaret på gættet og skiltene står inden for scenen',
-  s.tilstand === 'aflad' && s.landet >= 2 && s.lampeLys > 0.2 && /Ja, over til metaloxidet/.test(await T(() => document.querySelector('#batteri .fl-svar')?.textContent ?? ''))
+tjek('trin 1: "Tænd lampen" tænder lampen, to ioner lander i metaloxidet, Så siger det, og skiltene står inden for scenen',
+  s.tilstand === 'aflad' && s.landet >= 2 && s.lampeLys > 0.2 && /fra grafitten over til metaloxidet/.test(await T(() => document.querySelector('#batteri .fl-så')?.textContent ?? ''))
   && skilte1.length === 2 && skilte1.every((x) => x.inden && x.fri), JSON.stringify({ s, skilte1 }));
-
-tjek('trin 1: gættet står foran sit svar ("Dit gæt: Ionerne flytter sig.")', (await T(() => document.querySelector('#batteri .fl-dit-gæt')?.textContent)) === 'Dit gæt: Ionerne flytter sig.');
 
 // ---------- Trin 2: "Næste ›" uden handling viser den (Følg én ion), og ringen følger ionen ----------
 await page.click('#batteri .fl-næste');
@@ -67,10 +71,9 @@ await trin('haardt');
 await page.waitForTimeout(800); // (ionerne glider på plads på 0,5 s)
 s = await B();
 const graf3 = await T(() => { const g = document.getElementById('batteriGraf'); return { vis: g.classList.contains('fl-vis') && !g.classList.contains('væk'), forælder: g.parentElement.id, tekst: document.getElementById('batteriGrafFald').textContent }; });
-tjek('trin 3 under gættet: ca. 75 %, lampen slukket, og grafen står som trinets vis med spændingen (ikke "Faldet")',
+tjek('trin 3 før handlingen: ca. 75 %, lampen slukket, og grafen står som trinets vis med spændingen (ikke "Faldet")',
   Math.abs(s.andel - 0.75) < 0.01 && s.tilstand === 'pause' && graf3.vis && graf3.forælder === 'batteri' && /^\d,\d\d V$/.test(graf3.tekst), JSON.stringify({ andel: s.andel, graf3 }));
 const v3før = s.spænding;
-await page.click('#batteri .fl-gæt:has-text("Den falder")');
 await page.click('#batteri [data-knap="hurtig"]');
 await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' || (atomlabTest.batteri.kør(0.25), false), null, { timeout: 20000, polling: 200 });
 s = await B();
@@ -92,7 +95,7 @@ await T(() => atomlabTest.batteri.kør(2));
 s2 = await B();
 tjek('trin 4 under gættet: 50 %, lampen tændt på Hurtig, køen fremme, og tiden står stille',
   s.frys && s.tilstand === 'aflad' && Math.abs(s.andel - 0.5) < 0.01 && s.tæthed > 0.7 && s2.andel === s.andel && s2.kø === s.kø, JSON.stringify({ s, s2 }));
-await page.click('#batteri .fl-gæt:has-text("Den kryber op igen")');
+await page.click('#batteri .fl-gæt:has-text("Den stiger igen")');
 const v4 = [];
 v4.push((await B()).spænding);
 await page.click('#batteri [data-knap="sluk"]');
@@ -100,6 +103,7 @@ for (let i = 0; i < 6; i++) v4.push(await T(() => (atomlabTest.batteri.kør(0.5)
 await page.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' || (atomlabTest.batteri.kør(0.3), false), null, { timeout: 20000, polling: 200 });
 tjek('trin 4: efter "Sluk" springer spændingen lidt op med det samme og kryber så videre op',
   v4[1] - v4[0] > 0.15 && v4[6] > v4[1] + 0.03 && v4.every((v, i) => i === 0 || v >= v4[i - 1] - 0.005), v4.map((v) => v.toFixed(3)).join(' '));
+tjek('trin 4: gættet står foran sit svar ("Dit gæt: Den stiger igen.")', (await T(() => document.querySelector('#batteri .fl-dit-gæt')?.textContent)) === 'Dit gæt: Den stiger igen.');
 const o = await opgaver();
 tjek('turen tæller for opgaverne "Få lampen til at lyse" og "Se spændingen komme igen" (ingen andre)', o['b-lampe'] && o['b-sag'] && !o['b-tom'] && !o['b-fuld'], JSON.stringify(o));
 

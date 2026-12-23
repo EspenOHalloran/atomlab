@@ -186,7 +186,7 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 | 2 Gåderne | Afsnit 4. **Lavet 22. december 2026** (måden i trin 3 viser sin egen tekst, og Så kommer med "Næste ›", så begge dele kan være på telefonen) | `js/gaader.js`, `js/data/gaader.js` | gaader (ca. 25 klik på et gæt rettes) | M |
 | **Prøv selv** | De tre ture og et gådekort: Føles det bedre? | | | |
 | 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas. **Lavet 22. december 2026** (kun tekster, ingen scene ventede på et gæt, der gik ud) | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
-| 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |
+| 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet. **Lavet 22. december 2026** (kun tekster) | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |
 | 5 Liv | Liv 1-4 og Begyndelsen | tekster | liv-forloeb, -kopien, -fejlen, begyndelsen | M |
 | 6 Rummet | Rundt om Solen, Land med Huygens, Stå på månerne, Tid (to ture) | tekster, `landhuygens.js`, `tidhvorfor.js` | overblik-forloeb, maaner-huygens, maaner-staa, tid-forloeb 1-2 | M |
 | 7 Bøgerne | Tycho, Rømer, Einstein, Galilei | tekster, `roemer.js`, `galilei.js` | opdagelser | M |
@@ -195,6 +195,11 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 - Går et gæt ud, forsvinder dets svar også. Så tjek, om trinets "Hvorfor …?" stadig giver mening alene ("Hvorfor gik den ud med oxygen tilbage?" henviste til et svar, der var væk).
 - Et spørgsmål uden svarknapper bliver tonet ned over den hvide instruks, og det virker, når scenen svarer lige efter.
 - Ændres en turs data, vælger `--ændret` næsten alle tests (listen over turene bruges overalt). Regn med ca. en halv time, og mål linjen imens.
+
+**Lært i PR 4:**
+- Læs trinnet før et gæt, der bliver: Siger dets Så allerede svaret, er gættet ikke en overraskelse (Batteriets trin 1 fortalte, hvor elektronerne løb, og trin 2 spurgte om det).
+- Et populært, forkert svar må gerne blive til selve spørgsmålet ("ved én sprække eller ved begge på én gang?"), når scenen svarer lige efter.
+- Værktøjet `tests/vaerktoejer/tur-trin.mjs <tur> <del>` viser alle trin på telefon og tablet, og om linjen ruller. Det kræver en server på port 8765.
 
 **Hold øje med:**
 - **Seks scener venter på gættet** og starter ellers med det samme: Rømer trin 4 (uret, giv det en knap "Start uret"), Saturns ører trin 4 (bogstaverne), Land med Huygens trin 2 (nedturen), Under isen trin 2 (måleren), Hvordan kan det ske? trin 5 (myonerne) og Galilei trin 1 (rækken tegnes).
