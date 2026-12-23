@@ -22,6 +22,7 @@ export { VERDENER };
 const OPSLAG = new Set(['biblioteket', 'ture']); // står uden for skalaen "atomkernen … universet"
 const START = 'vaerksted';
 const NØGLE = 'atomlabSidsteDel';
+const NOK_TRÆK = 0.25; // så langt (i kort) skal et roligt træk nå, før ringen går videre til næste verden
 const SYNLIG = 1.6; // kort længere end dette (i kort) fra forreste plads er skjult (de to bagerste står bag atomet)
 const FJEDER = 120; // fjederens stivhed, og dæmpningen giver et ganske lille sving
 const DÆMPNING = 2 * Math.sqrt(FJEDER) * 0.9;
@@ -29,6 +30,7 @@ const SNUR = FJEDER * 0.25; // blødere fjeder, når "Overrask mig" snurrer ring
 const TURE = VERDENER.findIndex((v) => v.id === 'ture');
 const ATOM_OVER = 76; // så højt er atomet helst mindst, når det står over navnet "Ture" (px)
 const PORTAL = 304; // portalens største diameter i px (mindre, hvor pladsen er lille, se læg)
+const LUFT = 8; // mindst så meget luft mellem underteksten og kortene (px, kortene svæver 3,5 px op og ned)
 const ELEKTRONER = [0, 2.3, 4.1]; // startvinkler for lysprikkerne på banen
 const HALE = 9; // prikker i halen bag hver lysprik
 
@@ -43,7 +45,7 @@ let atomRadius = () => 1;
 let svg = null;
 let gulv = null;
 let elektroner = [];
-let geo = null; // banens mål: { cx, cy, rx, ry, b, anker, løft, skub } (i px inde i rammen)
+let geo = null; // banens mål: { cx, cy, rx, ry, b, anker, løft, skub, top } (i px inde i rammen)
 let atomPlads = null; // atomets vindue: midten og størrelsen, og det samme, når Ture står forrest (y2, D2)
 let pos = 0; // ringens drejning (i kort), mål og fart
 let mål = 0;
@@ -51,6 +53,7 @@ let fart = 0;
 let snur = null; // målet, mens "Overrask mig" snurrer ringen
 let træk = null; // et træk med finger eller mus i gang
 let undertrykKlik = false;
+let gikFra = -1; // kortet, man gik fra menuen fra (-1: menuen har ikke været fremme, siden siden blev hentet)
 let løkke = 0;
 let sidstTid = 0;
 let tid = 0;
@@ -70,6 +73,7 @@ const verdenAf = (k) => k.dataset.verden;
 const N = () => kort.length;
 // Afstand i kort fra a til b den korteste vej rundt om ringen (-N/2 … N/2)
 const rundt = (d) => ((((d + N() / 2) % N()) + N()) % N()) - N() / 2;
+const iMål = () => ((Math.round(mål) % N()) + N()) % N(); // kortet, ringen er på vej til
 const forrest = () => ((Math.round(pos) % N()) + N()) % N();
 
 // Et lille ikon (det samme som på kortet, skaleret ned)
@@ -271,7 +275,10 @@ function lavTræk() {
       const v = nye.length > 1 && b.t > a.t ? ((b.pos - a.pos) / (b.t - a.t)) * 1000 : 0; // kort pr. sekund
       fart = Math.max(-12, Math.min(12, v));
       const kast = Math.max(-3, Math.min(3, fart * 0.2));
-      mål = Math.round(pos + kast);
+      // Et træk på en fjerdedel kort er nok til at gå ét kort videre. Trækker man længere, vinder det nærmeste kort
+      const fra = Math.round(træk.pos0);
+      const vej = pos + kast - fra;
+      mål = fra + (Math.abs(vej) < NOK_TRÆK ? 0 : Math.sign(vej) * Math.max(1, Math.round(Math.abs(vej))));
       undertrykKlik = h.type === 'pointerup';
       ramme.classList.remove('trækkes');
     }
@@ -281,11 +288,12 @@ function lavTræk() {
   ramme.addEventListener('pointercancel', slip);
 }
 
-// Kaldes fra startMenu (før atomet zoomes ind): banen lægges, og ringen starter på verdenen for den del,
-// man sidst var i. Den dels knap har en svag glød og en lille prik.
+// Kaldes fra startMenu (før atomet zoomes ind): banen lægges, og ringen starter på det kort, man gik fra (også Ture),
+// og ellers på verdenen for den del, man sidst var i. Den dels knap har en svag glød og en lille prik.
 export function startKarrusel() {
   const sidst = sidsteDel();
-  let i = VERDENER.findIndex((v) => v.dele.includes(sidst));
+  let i = gikFra;
+  if (i < 0) i = VERDENER.findIndex((v) => v.dele.includes(sidst));
   if (i < 0) i = VERDENER.findIndex((v) => v.dele.includes(START));
   // ✓ (klassen "klaret") på en del, der er klaret, og på en verden, når alle dens dele er klaret.
   const data = hentFremgang();
@@ -320,6 +328,7 @@ export function startKarrusel() {
 }
 
 export function stopKarrusel() {
+  gikFra = iMål();
   cancelAnimationFrame(løkke);
   stopMenuBaggrund();
 }
@@ -342,7 +351,17 @@ const skalaVed = (a) => 0.5 + 0.5 * Math.pow((1 + Math.cos(a)) / 2, 1.3);
 
 // Banens mål og atomets plads. Kortet forrest står nederst i scenen, banen går op rundt om atomet,
 // og atomet får et kvadratisk "vindue" (menuVindue), så det står midt i ringen i passende størrelse.
+// Rager kortene op i underteksten (en ny bruger på en lav skærm), går den ud, og banen lægges igen med mere plads (lidt-plads i style.css).
 function læg() {
+  menu.classList.remove('lidt-plads');
+  lægBanen();
+  const tekst = menu.querySelector('.undertitel').getBoundingClientRect(); // 0 høj, når den er skjult (kommer-igen)
+  if (!geo || !tekst.height || ramme.getBoundingClientRect().top + geo.top >= tekst.bottom + LUFT) return;
+  menu.classList.add('lidt-plads');
+  lægBanen();
+}
+
+function lægBanen() {
   const S = ramme.getBoundingClientRect();
   if (S.width < 10 || S.height < 10) return;
   const højkant = innerHeight > innerWidth * 1.05;
@@ -376,7 +395,9 @@ function læg() {
   const portal = Math.min(PORTAL, fri >= b * 0.85 ? fri : b * 1.1, lav ? højde - 14 : Math.max(Math.min(210, højde - 26), højde - 21 - ATOM_OVER));
   ture.style.setProperty('--pd', `${Math.round(portal)}px`);
   const løft = ture.offsetHeight - h; // Ture-kortet står på samme bund som de andre, men når højere op (eller mindre højt)
-  geo = { cx, cy, rx, ry, b, anker, løft, skub };
+  // Den øverste kant af kortene, når ringen står stille: kortet forrest eller dem ved siden af (inde i rammen)
+  const top = Math.min(forTop, cy + ry * Math.cos(v1) - anker * skalaVed(v1));
+  geo = { cx, cy, rx, ry, b, anker, løft, skub, top };
   for (const k of kort) k.style.transformOrigin = `50% ${anker + (k === ture ? løft : 0)}px`;
 
   // Atomet: lidt over banens midte på højkant, ellers i midten
@@ -462,7 +483,7 @@ function trin(t) {
   if (snur != null && (snur !== mål || Math.abs(mål - pos) < 0.05)) snur = null; // fremme, eller man drejede selv
   opdaterTureKort(dt, rundt(TURE - pos));
   // Turlinjen følger den verden, ringen er på vej til (ikke dem, der suser forbi)
-  turlinjeVerden(VERDENER[((Math.round(mål) % N()) + N()) % N()].id);
+  turlinjeVerden(VERDENER[iMål()].id);
   tegn(dt);
 }
 
