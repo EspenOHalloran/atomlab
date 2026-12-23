@@ -609,7 +609,7 @@ if (!process.argv.includes('--uden-browser')) {
     for (const o of net) o.material = mat;
     for (const o of andre) o.visible = true;
     hMat.dispose(); mål.dispose();
-    const ud = { sten: 0, størst: 0, svæver: 0, midt: mat.uniforms.uNetMidt?.value.toArray() };
+    const ud = { øje: kam.y - px[((N / 2) * N + N / 2) * 4], sten: 0, størst: 0, svæver: 0, midt: mat.uniforms.uNetMidt?.value.toArray() };
     for (const o of sten) for (let i = 0; i < o.count; i++) {
       const M = o.instanceMatrix.array, k = i * 16, x = M[k + 12] - kam.x, z = M[k + 14] - kam.z;
       if (Math.hypot(x, z) > 15) continue;
@@ -621,7 +621,7 @@ if (!process.argv.includes('--uden-browser')) {
     }
     return ud;
   });
-  tjek('Titans strand: stenene ligger på den jord, man ser (højst 3 cm fra nettet), og ingen svæver', stenJord.sten > 20 && stenJord.størst < 0.03 && stenJord.svæver === 0, JSON.stringify(stenJord));
+  tjek('Titans strand: stenene ligger på den jord, man ser (højst 3 cm fra nettet), ingen svæver, og øjnene er 1,7 m over den', stenJord.sten > 20 && stenJord.størst < 0.03 && stenJord.svæver === 0 && Math.abs(stenJord.øje - 1.7) < 0.1, JSON.stringify(stenJord));
   const felterT = await f((t) => t.skyggeFelter());
   tjek('stenenes skyggekort (Titan): både det store felt (±22 m) og det nære (±5 m) har den bløde skygge under stenene', felterT?.length === 2 && felterT.every((n) => n > 5), JSON.stringify(felterT));
   // Regnen (laboratoriet): kontakten "Regn (sjælden)" lader det regne, og det holder op igen
