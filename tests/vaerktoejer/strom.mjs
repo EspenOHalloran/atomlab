@@ -17,6 +17,13 @@ const SCENER = {
   ringe: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } }, s: 5 },
   // Kortet "Det så du" efter en hel tur
   slut: { trin: 3, gør: (l) => { l.spol(4); for (let i = 0; i < 14; i++) { l.flytTil(-Math.PI / 2 + i * 0.5); l.spol(0.2); } l.spol(6); setTimeout(() => document.querySelector('#strom .fl-næste').click(), 2500); }, s: 1, vent: 4500 },
+  spole: { trin: 4, gør: () => {}, s: 3 },
+  ind: { trin: 4, gør: (l) => { l.spol(3); l.hold(5.2); l.spol(0.5); for (let x = 5.2; x > 2.4; x -= 1.1) { l.hold(x); l.spol(0.05); } }, s: 0.05, vent: -1 },
+  ud: { trin: 4, gør: (l) => { l.spol(3); l.hold(0.4); l.spol(0.5); for (let x = 0.4; x < 3.4; x += 1.1) { l.hold(x); l.spol(0.05); } }, s: 0.05, vent: -1 },
+  spolesaa: { trin: 4, gør: (l) => { l.spol(3); l.hold(5); l.spol(0.3); l.hold(1); l.spol(0.3); l.hold(4.5); l.spol(0.3); l.slipMagnet(); }, s: 3 },
+  moelle: { trin: 5, gør: () => {}, s: 3 },
+  stryger: { trin: 5, gør: (l) => { l.spol(3); for (let i = 0; i < 24; i++) { l.stryg(-0.6 + i * 0.36); l.spol(0.05); } }, s: 0.05, vent: -1 },
+  vinden: { trin: 5, gør: (l) => { l.spol(3); for (let i = 0; i < 40; i++) { l.stryg(-0.6 + i * 0.36); l.spol(0.05); } l.slipVinger(); }, s: 6, vent: -1 },
   lab: { gør: (l) => l.tænd(true), s: 5 },
   felt: { gør: (l) => { l.tænd(true); l.visFelt(true); }, s: 5 },
   tæt: { gør: (l) => { l.tænd(true); l.ampere(5); l.højde(1); }, s: 5 },
@@ -41,8 +48,13 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
     }, s.trin);
   }
   await p.waitForTimeout(1000);
-  await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.strom); atomlabTest.strom.spol(sek); }, [s.gør.toString(), s.s]);
-  await p.waitForTimeout(s.vent ?? 1800);
+  await p.evaluate(async ([gør, sek, frys]) => {
+    const { verden } = await import('/js/scene3d.js');
+    (0, eval)(gør)(atomlabTest.strom);
+    atomlabTest.strom.spol(sek);
+    if (frys) verden.opdateringer.clear(); // (vent: -1: scenen står stille, så man ser lampen midt i et træk)
+  }, [s.gør.toString(), s.s, s.vent === -1]);
+  await p.waitForTimeout(s.vent === -1 ? 700 : s.vent ?? 1800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}.png` });
   console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.strom.tilstand(), trin: atomlabTest.strom.trin() }))));
 }

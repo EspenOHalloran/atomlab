@@ -30,6 +30,8 @@ Et træbord i det mørke rum. Mellem to messingstativer hænger en kobbertråd o
 
 **Wow-øjeblikket** er trin 4: "Jeg laver strøm med fingeren." Lampen følger fingerens fart uden forsinkelse, og elektron-kæden fra Batteriet bliver skubbet af en magnet. Ringene af nåle i trin 3 er nummer to. **Det sværeste** er følelsen i trin 4: Lykkes den ikke, er delen en lærebogstegning i 3D.
 
+**Bygget (23. december 2026).** Valgt af orkestratoren 23. december 2026, kan ændres af jer: De korte gæt i trin 4 beholdes ("Nej", "Ja, når magneten bevæger sig", "Ja, når magneten ligger i spolen"), og spolen og møllen kommer først i laboratoriet i PR 3. Trin 5 begynder med det, scenen viser (magneten mellem to spoler), og så spørgsmålet (stilguiden B20). Resten af valgene står i [plan-strom.md](plan-strom.md).
+
 ## 4. Laboratoriet
 - *Venstre panel (fem valg):* bordene **Nålen**, **Elektromagneten** og **Dynamoen**, skyderen "Strøm" og kontakten "Magnetfelt". Batteriet vendes, og tråden løftes i scenen.
 - *Højre panel:* to tal (strømmen, og udslaget, antal clips eller spændingen) og fire spørgsmål: "Hvordan ved vi det?" (Ørsted), "Hvorfor drejer nålen ikke helt på tværs?" (Jorden trækker også), "Hvorfor kun, mens magneten bevæger sig?" og "Hvor hurtigt løber elektronerne?".
