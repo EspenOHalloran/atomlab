@@ -4,8 +4,8 @@
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (kl. 08.45):** Strøm og magneter PR 1 (`claude/strom-1`, prøve nr. 48, [prompten](prompt-strom-1.md)), Newton N5 (session_01VDmQuAARSsBoLk7kHT4CW4, `claude/newton-n5`, nr. 46) og Småting · Isblokkenes skygger (`claude/smaat-isblokke-2`, nr. 47, [prompten](prompt-isblokkenes-skygger.md)).
-- **Merget i dag af (15):** Lys og farver PR 4b (#842) og PR 4c (#846, hele delen er lavet, status prøve) og testrettelserne i Småt (#844).
+- **Kører (kl. 08.55):** Strøm og magneter PR 1 (`claude/strom-1`, prøve nr. 48, [prompten](prompt-strom-1.md)), Newton N5b "Om Newton" (`claude/newton-n5b`, nr. 46, [prompten](prompt-newton-5b.md)) og Småting · Isblokkenes skygger (`claude/smaat-isblokke-2`, nr. 47, [prompten](prompt-isblokkenes-skygger.md)).
+- **Merget i dag af (15):** Lys og farver PR 4b (#842) og PR 4c (#846, hele delen er lavet, status prøve) og testrettelserne i Småt (#844) og Newton N5a, siderne fra 1687 (#848).
 - **Valgt af orkestratoren 23. december (kan ændres af jer), Strøm og magneter:** gæt kun i trin 1 og 4 (drejebogen havde tre), fire PR'er, eget spor, og menuens tekst ændres først i PR 2.
 - **Næste:** Strøm og magneter PR 2, når PR 1 er merget. Resten af køen står i [prompt-orkestrator-23dec-16.md](prompt-orkestrator-23dec-16.md). **Fuld kraft (jeres ord 23. december 2026: "Jeg har en nulstilling der skal bruges. Så kør på med fuld kraft"):** Alle tre pladser holdes fyldt, og der spares ikke på ugens forbrug. Næste ledige nummer på prøvelisten: 49.
 - **Forbruget:** ugegrænsen var 86 % brugt kl. 08.00 og nulstilles 24. december kl. 22.00 dansk tid. 5-timers-grænsen nulstilles kl. 12.00 (6 % brugt).

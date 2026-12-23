@@ -17,7 +17,7 @@ Navngiv chatten "Orkestrator · 23. december (16)". Læs [prompt-orkestrator.md]
 ## Køen (én ad gangen pr. spor)
 1. **Strøm og magneter PR 2** (så PR 3 og 4), når PR 1 er merget. PR 1 skriver prompten i `docs/plan-strom.md`. Står der ubesvarede valg i den, så følg anbefalingerne, og skriv dem til brugeren.
 2. **Drejebog og fakta til gåden om tyngdekraften i det allermindste** (spor Gåderne, Opus xhigh, kun dokumenter, brugerens go 23. december), når en plads ud over nr. 1 bliver fri. Mønster: [plan-gaader-3d.md](plan-gaader-3d.md) og den forrige gåde "Hvad var der før Big Bang?". Bygningen kræver et nyt go.
-3. **Bladet i `tests/opdagelser.mjs`** fra `origin/claude/github-actions` (står i [lige-nu/smaating.md](lige-nu/smaating.md)), når Newton N5 er merget.
+3. (Bladet i `tests/opdagelser.mjs` har Newton N5b fået med.)
 4. Når Newton er hel: Ørsted venter på Strøm og magneter og et go. Big Bang med plasmaet venter, til I har set Stjerneovnen.
 - Næste ledige nummer på prøvelisten: 49.
 
