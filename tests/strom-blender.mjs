@@ -30,10 +30,10 @@ const stille = (side) => vent(side, () => { atomlabTest.strom.spol(0.5); return 
 const tryk = async (side, id) => { await stille(side); const q = await side.evaluate((i) => atomlabTest.strom.plads(i), id); await side.mouse.click(q.x, q.y); };
 // Spoler og giver bordets tilstand, og hvor meget af det bagte lag der er tilbage: [det faste, batteriet, stativerne]
 const spol = (side, sek) => side.evaluate((s) => { const l = atomlabTest.strom; l.spol(s); return { ...l.tilstand(), lag: l.blender().lag }; }, sek);
-// De dele af Ørsteds bord, der ses (navnene fra Blender-modellen, og hvor mange af de gamle uden navn)
+// Hvor mange net der ses, og navnene fra Blender-modellen (ikke "bord", for det hedder pladen også på det gamle bord)
 const former = (side) => side.evaluate(() => {
   const navne = [], alle = [];
-  window.scene3d.verden.scene.traverseVisible((o) => { if (o.isMesh) { alle.push(o); if (/^(bord|fast_|skive|stativ|klemme|batteri_|arm_|naal_)/.test(o.name)) navne.push(o.name); } });
+  window.scene3d.verden.scene.traverseVisible((o) => { if (o.isMesh) { alle.push(o); if (/^(fast_|skive|stativ|klemme|batteri_|arm_|naal_)/.test(o.name)) navne.push(o.name); } });
   return { navne: navne.sort(), antal: alle.length };
 });
 
@@ -43,8 +43,8 @@ const gammelt = await former(uden.side);
 tjek('uden ?bord=blender hentes hverken modellen, billederne eller bord-blender.js, og bordet er det gamle',
   uden.hentet.length === 0 && gammelt.navne.length === 0 && await uden.side.evaluate(() => atomlabTest.strom.blender() === null), JSON.stringify([uden.hentet, gammelt.navne]));
 const nyt = await former(med.side);
-tjek('med ?bord=blender står de 13 former på bordet (stativ og klemme to gange, glasset i det gamle net), og det fylder under 3 MB',
-  nyt.navne.length === 14 && med.hentet.includes('bord.glb') && med.bytes() > 3e5 && med.bytes() < 3e6, JSON.stringify([nyt.navne, med.bytes()]));
+tjek('med ?bord=blender står modellens dele på bordet (13 ud over pladen, stativ og klemme to gange), og det fylder under 3 MB',
+  nyt.navne.length === 13 && med.hentet.includes('bord.glb') && med.bytes() > 3e5 && med.bytes() < 3e6, JSON.stringify([nyt.navne, med.bytes()]));
 tjek('tabletten henter kun de små udgaver, og de fylder under 1 MB',
   tablet.hentet.includes('bord-lille.glb') && tablet.hentet.every((n) => n === 'bord-blender.js' || /-lille\./.test(n)) && tablet.bytes() > 1e5 && tablet.bytes() < 1e6, JSON.stringify([tablet.hentet, tablet.bytes()]));
 

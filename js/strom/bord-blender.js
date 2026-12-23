@@ -1,4 +1,4 @@
-// Ørsteds bord fra Blender (en prøve, vises kun med ?bord=blender, docs/prompt-blender-1.md): bytter bordet, kompasset, stativerne,
+// Ørsteds bord fra Blender (en prøve, vises kun med ?bord=blender, docs/arkiv/prompt-blender-1.md): bytter bordet, kompasset, stativerne,
 // batteriet og afbryderen i bord.js ud med formerne fra billeder/strom/bord.glb og det lys, billeder/strom/lav_bord.py har bagt.
 // Alt, der bevæger sig, sidder i de samme grupper som før, så fysikken, trækkene og målene er bord.js' egne. Hentes først, når den skal bruges.
 //

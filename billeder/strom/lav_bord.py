@@ -1,4 +1,4 @@
-# Ørsteds bord fra Blender (docs/prompt-blender-1.md, prøven i docs/plan-grafisk-loeft.md): bygger bordet, kompasset, stativerne,
+# Ørsteds bord fra Blender (docs/arkiv/prompt-blender-1.md, prøven i docs/plan-grafisk-loeft.md): bygger bordet, kompasset, stativerne,
 # batteriet og afbryderen med afrundede kanter, laver træet, bager lyset og gemmer det hele til js/strom/bord-blender.js.
 # Vises kun med ?bord=blender. Alt er lavet her: ingen færdige modeller, billeder eller teksturer.
 #

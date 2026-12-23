@@ -344,3 +344,8 @@
   - *Gør:* Tryk på den gule ring, og se på isen på vej ned, mest fra ca. 1 km til 100 m. Tryk "Nulstil" i måleren øverst på turen ned, og "Kopiér", når I er landet.
   - *Se efter:* Ligner det rygge og revner i is? Flimrer de tynde linjer? Hakker turen ned mere end før? I testbrowseren tog hvert billede ca. 10 % længere tid ved 800 m, og det skal måles på de rigtige maskiner.
   - *Godt nok:* Ingen labyrint, intet flimmer og ingen nye hak. Hakker det, så send tallene fra måleren.
+- **62. Ørsteds bord fra Blender (Tab A11 og pc, ca. 5 min):** *En prøve. Kun jer, der har adressen, ser det. Svaret afgør, om det bliver det rigtige bord.*
+  - *Hvor:* I dag: https://espenohalloran.github.io/atomlab/?maal#strom. Det nye: https://espenohalloran.github.io/atomlab/?maal&bord=blender#strom. Billedet af de to: `docs/blender-proeve/sammenligning.jpg`.
+  - *Gør i begge:* Luk turen, tænd for strømmen, zoom ind på kompasset og batteriet, og vend batteriet. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér".
+  - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
+  - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
