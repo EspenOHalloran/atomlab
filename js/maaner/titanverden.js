@@ -676,7 +676,6 @@ export function lavTitanverden({ renderer, data, hent, st }) {
       if (navn === 'blokke' && u.uBlokke) { if (til) u.uBlokke.value = blokkeGemt; else { blokkeGemt = u.uBlokke.value; u.uBlokke.value = 0; } }
     },
     målDele: () => ({ ...målDele }),
-    skyggeFelter: () => blokke.skyggeFelter?.() ?? null, // (kun til tests, blokke.js)
     test: () => {
       const k = kerne.test();
       const sol = hjælp.copy(u.uSol.value);

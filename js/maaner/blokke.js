@@ -248,13 +248,18 @@ const STRAALE_GLSL = {
   // (med 0 kom der en falsk, sort kant bag sten på en skråning). Skyggen bliver højst 5 gange stenens højde, og i lav sol
   // højst som på flad jord: På en skråning væk fra Solen landede den ellers langt forbi dalen, hvor der ingen skygge er.
   lige: 'float t = (b.y - jordRel(b.xz)) / max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.2));',
-  // Enceladus (Isblokkenes skygger, 23. december 2026): begynder som Europas og går så tre skridt langs strålen ned til en
-  // jord, der er glattet mere, jo længere væk den rammer (0,3 m pr. m), og højst 1 / 0,12 = ca. 8 m pr. m højde pr. skridt.
-  // Skyggerne er skarpe her, så længden skal passe: Med Europas var de for korte og skåret lige af på skråningen (kl. 17
-  // manglede 6.232 pixel mod 480 nu), og ned til den ujævne jord sprang de (10.146 pixel vendte mod 575 nu).
+  // Enceladus (Isblokkenes skygger, 23. december 2026): begynder som Europas (f0: højden over jorden) og går så fire skridt
+  // langs strålen ned til en jord, der er glattet mere, jo længere væk den rammer (0,3 m pr. m). Er strålen over jorden,
+  // går den videre (højst 1 / 0,12 = ca. 8 m pr. m højde), og er den kommet under, går den tilbage på linjen mellem hjørnet
+  // og punktet. Uden det skød den over målet, hvor jorden stiger, og gav en stor, falsk skygge i lav sol (kl. 5,5).
+  // Skyggerne er skarpe her, så længden skal passe med stenkortet: Med Europas var de for korte på skråningen (kl. 17
+  // manglede 6.232 pixel mod 326 nu), og ned til den ujævne jord sprang de med ▶ (10.146 pixel vendte mod 592 nu).
   glat: `float ned = max(uL.y - dot(aPlan.yz, uL.xz), clamp(uL.y, 0.06, 0.12));
-    float t = (b.y - jordRel(b.xz)) / ned;
-    if (t > 0.0) for (int i = 0; i < 3; i++) t = max(t + (b.y - t * uL.y - jordGlat(b.xz - t * uL.xz, 0.3 * t)) / ned, 0.0);`,
+    float f0 = b.y - jordRel(b.xz), t = f0 / ned;
+    if (t > 0.0) for (int i = 0; i < 4; i++) {
+      float f = b.y - t * uL.y - jordGlat(b.xz - t * uL.xz, 0.3 * t);
+      t = f < 0.0 ? t * f0 / (f0 - f) : t + f / ned;
+    }`,
 };
 const skyggeVertex = (R, straale = 'jord') => /* glsl */ `
   ${LAG_GLSL}
@@ -821,9 +826,10 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     renderer.setRenderTarget(mål);
     renderer.clear(Boolean(B.halv), true, false);
     // (autoClear tømmer hele kortet, ikke kun feltets halvdel: Det nære felt slettede det store, så sten over ca. 10 m væk
-    // kastede ingen skygge. Rettet for Europa 21. december 2026 og for Enceladus og Titan 23. december 2026)
+    // kastede ingen skygge. Rettet for Europa 21. og Enceladus 23. december 2026. Ikke Titan: Stenene på stranden svæver ca.
+    // 10 cm over nettet, og med skygger længere ude ses det på dem alle, se åbne punkter)
     const autoClear = renderer.autoClear;
-    renderer.autoClear = false;
+    if (!titan) renderer.autoClear = false;
     FELTER.forEach(([b, x0], i) => {
       // Midten: kameraet, rundet til hele pixel i feltet (så pixlerne står samme sted på jorden, når man går)
       const px = (2 * b) / STR;

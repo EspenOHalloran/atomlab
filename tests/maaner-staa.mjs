@@ -560,9 +560,6 @@ if (!process.argv.includes('--uden-browser')) {
     && nede.s.landskab && nede.l.kamH < 25, JSON.stringify([iDis, nede]));
   tjek('Titan: på kanten i 1,7 m (ca. 300 m over havet), Solen ca. 26° oppe mod vest, ingen skyggekort (kun AO), og Saturn er ikke med', tl.sted === 'kant' && Math.abs(tl.k.højde - 1.7) < 0.05 && tl.l.måne === 'titan' && Math.abs(tl.l.højde - 300) < 30
     && Math.abs(tl.l.solHøjde - 25.6) < 0.6 && Math.abs(tl.l.solKompas - 278) < 2 && tl.l.ao === 1 && !tl.l.ringe && tl.k.glød === false && !tl.s.modJupiter, JSON.stringify(tl));
-  // (Isblokkenes skygger, 23. december 2026: mørket under stenene stoppede ca. 4 m ude)
-  const felterT = await f((t) => t.skyggeFelter());
-  tjek('stenenes skyggekort (Titan): både det store felt (±22 m) og det nære (±5 m) har mørke pletter under stenene', felterT?.length === 2 && felterT.every((n) => n > 20), JSON.stringify(felterT));
   await side.screenshot({ path: `${UD}/staa-titan.png` });
   // (Rundere sten: alle sten på et niveau, og den, der fylder mest, på et, der er fint nok til dens størrelse på skærmen)
   const tb = tl.l.blokke, tg = tb?.grænser?.[tb.nærmest?.niv];
