@@ -54,4 +54,6 @@ Punkt 1-9. **Det nye wow:** Man trykker på "sommer" og så "vinter", og det sam
 
 **B3. Juni og december ved siden af hinanden** (lille-mellem, 1 PR). Scenen deles i to med den samme dato et halvt år forskudt, så man sammenligner uden at huske. Billigst, men A gør det meste af det samme, når man skifter frem og tilbage.
 
+**Jeres valg 23. december 2026: "Tur først, så Stå i Danmark"** (B2 efter A, så B1. B3 bygges ikke).
+
 **Min anbefaling:** A nu. Så B2, når I har set A på tabletten, og B1 bagefter som turens sidste trin. Vil I kun have én, så tag **B1**: Den giver mest undring. B3 vil jeg springe over.

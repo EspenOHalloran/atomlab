@@ -31,7 +31,7 @@
 1. ~~Asteroidebæltet A4, "Turen og eftersynet"~~: **jeres go 23. december: "Ok til den sidste del af asteroidebæltet".** Bygges efter Årstiderne.
 2. ~~Bogen om Curie~~: **jeres valg 23. december: "Ja, og byg den også".** Fakta og drejebog, når Bohrs bog er hel, og derefter hele bogen uden at vente på prøven med sønnen (orkestratoren anbefalede kun drejebogen).
 3. ~~Jorden tæt på Mars~~: **jeres valg 23. december: "Byg den efter A4".** Startes uden nyt go, når Årstiderne og Asteroidebæltet A4 er færdige. Det er jorden under fødderne i Stå på Mars (sand, grus og lagdelt klippe de første 30-50 m), ikke planeten Jorden. Stenene i 3D er lavet. Grundlaget står i [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
-4. **Årstiderne, del B** (stillet 23. december kl. ca. 22.45, venter på svar): anbefaling: turen med ét gæt (B2) efter del A, og så "Stå i Danmark" (B1). B3 springes over ([review-aarstider.md](review-aarstider.md)).
+4. ~~Årstiderne, del B~~: **jeres valg 23. december: "Tur først, så Stå i Danmark".** Efter del A bygges turen med ét gæt (B2) og så "Stå i Danmark" (B1, 2 PR'er) uden nyt go. B3 springes over ([review-aarstider.md](review-aarstider.md)).
 
 ## Venter på jer
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
