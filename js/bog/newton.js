@@ -24,10 +24,12 @@ import { lyd } from '../lyd.js';
 import { JORD_R, BJERG_KM, kast, kastR, vinkelEfter, kmTekst, omgangTekst } from '../data/opdagelser/newton.js';
 import { lavUd } from './newton-ud.js';
 import { lavUre } from './newton-ure.js';
+import { F, lavTekst, streger } from './newton-streger.js';
 
-const BLÆK = '#17130e', PAPIR = '#f2e8cb';
-const GULD = '#f0ab22', GULD_KANT = '#8a5204';
-const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
+// Gåden "Månetesten" (N4) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
+export { lavGåde } from './newton-gaade.js';
+
+const { BLÆK, PAPIR, GULD, GULD_KANT, BLÅ, BLÅ_KANT } = F;
 const TOP = 1 + BJERG_KM / JORD_R; // bjergets top i jordradier
 const BUND = kast(8).fjernest / JORD_R; // banen ved 8 km/s når 1,33 jordradier ud under Jorden, så den er med i billedet
 const RUNDT_TID = 5; // sekunder, en omgang med 8 km i sekundet
@@ -46,34 +48,6 @@ const glat = (a, b, x) => { const t = klem((x - a) / (b - a), 0, 1); return t * 
 const fartTekst = (v) => `${v} km i sekundet`;
 
 // ---------- Kobberstikket ----------
-// Et sæt parallelle streger i kuglen, hvor hver streg er tyk i skyggen og tynd i lyset, som en gravstikke laver dem.
-// tyk(x, y) giver stregens tykkelse som del af afstanden (x og y i jordradier, y nedad)
-function streger(g, R, vinkel, afstand, tyk, bølge) {
-  const c = Math.cos(vinkel), n = Math.sin(vinkel), da = afstand / R, skridt = 3 / R;
-  g.beginPath();
-  for (let s = -1 + da / 2, nr = 0; s < 1; s += da, nr++) {
-    const halv = Math.sqrt(1 - s * s);
-    let over = [], under = [];
-    const luk = () => {
-      if (over.length > 1) {
-        over.concat(under.reverse()).forEach(([x, y], i) => (i ? g.lineTo(x * R, y * R) : g.moveTo(x * R, y * R)));
-        g.closePath();
-      }
-      over = [];
-      under = [];
-    };
-    for (let t = -halv; t < halv + skridt; t += skridt) {
-      const u = Math.min(t, halv), w = s + bølge * Math.sin(u * 9 + nr * 1.7) * da;
-      const x = u * c - w * n, y = u * n + w * c;
-      const d = tyk(x, y) * da * (0.92 + 0.16 * Math.sin(u * 31 + nr * 5.3)) / 2;
-      if (d * R < 0.09) { luk(); continue; }
-      over.push([x + n * d, y - c * d]);
-      under.push([x - n * d, y + c * d]);
-    }
-    luk();
-  }
-  g.fill();
-}
 // Lyset kommer fra oven til venstre som på stikket. mørk: 0 i lyset og 1 i skyggen
 const LYS = [-0.27, -0.46, 0.85];
 const mørk = (x, y) => 1 - Math.max(0, x * LYS[0] + y * LYS[1] + Math.sqrt(Math.max(0, 1 - x * x - y * y)) * LYS[2]);
@@ -352,21 +326,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   }
 
   // ---------- Tegningen ----------
-  function tekst(t, x, y, { str = 15, farve = BLÆK, align = 'center', fed = false, kursiv = false, kant = true } = {}) {
-    g.font = `${kursiv ? 'italic ' : ''}${fed ? 'bold ' : ''}${Math.round(str)}px ${skrift}`;
-    const b = g.measureText(t).width;
-    const vx = klem(align === 'center' ? x - b / 2 : align === 'right' ? x - b : x, 3, Math.max(3, W - b - 3));
-    g.textAlign = 'left';
-    g.textBaseline = 'middle';
-    if (kant) {
-      g.strokeStyle = PAPIR;
-      g.lineWidth = str * 0.3;
-      g.lineJoin = 'round';
-      g.strokeText(t, vx, y);
-    }
-    g.fillStyle = farve;
-    g.fillText(t, vx, y);
-  }
+  const tekst = lavTekst(g, { skrift, bred: () => W });
   function banen(k, fra, til) {
     const n = Math.max(8, Math.ceil(Math.abs(til - fra) * 28));
     g.beginPath();
@@ -615,7 +575,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   const fælles = {
     felt, g, rolig, tegnIgen, rørt,
     mål: () => ({ W, H, dpr, ur, skrift }),
-    klods: { lavStik, streger, tekst, sten, skær, pk, F: { BLÆK, PAPIR, GULD, GULD_KANT, BLÅ, BLÅ_KANT } },
+    klods: { lavStik, streger, tekst, sten, skær, pk, F },
     vink: (id) => vink(fl?.vink[id]),
     sig: (t) => sigResultat(t ?? ''),
   };

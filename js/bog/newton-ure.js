@@ -17,6 +17,7 @@
 import { lyd } from '../lyd.js';
 import { faldTekst, måneFald, stenFald } from '../data/opdagelser/newton.js';
 import { lavMåne } from './newton-ud.js';
+import { hop, lavFaldstreger } from './newton-streger.js';
 
 const FALD_TID = 3; // sekunder på skærmen, begge ure er om det
 const MØDES_FRA = FALD_TID + 0.9; // stregerne står lidt i samme højde, før de glider sammen
@@ -28,11 +29,11 @@ const STEN_M = stenFald(1), MÅNE_M = måneFald(60);
 const klem = (x, a, b) => Math.max(a, Math.min(b, x));
 const glat = (a, b, x) => { const t = klem((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const bland = (a, b, t) => a + (b - a) * t;
-const hop = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2); // lidt for stort og så på plads
 const TAU = 2 * Math.PI;
 
 export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, sig }) {
   const { streger, tekst, sten, skær, pk, F } = klods;
+  const { streg, glød, segl } = lavFaldstreger(g, { pk, rolig });
   const a = { t: null, ind: 0, nået: false, lab: false }; // t: sekunder siden "Slip begge" (null: venter), ind: billedet toner frem
   const lærred = felt.querySelector('canvas');
   let navn = null; // lærredets gamle aria-label
@@ -274,26 +275,6 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
     const x = bland(b.x0, b.x1, p), y = b.y0 + b.L * måneFald(60 * p) / STEN_M;
     g.drawImage(måne.c, x - 1.05 * b.mr, y - 1.05 * b.mr, 2.1 * b.mr, 2.1 * b.mr);
   }
-  // En faldstreg i guld fra den fælles øverste linje, med en lille tværstreg for enden, når uret er stoppet
-  function streg(b, { x, l }, ender, lys = 0) {
-    if (l < 0.5) return;
-    g.lineCap = 'butt';
-    g.strokeStyle = F.GULD_KANT;
-    g.lineWidth = b.bred + 2.4;
-    linje(x, b.y0 - 1.2, x, b.y0 + l + 1.2);
-    g.strokeStyle = F.GULD;
-    g.lineWidth = b.bred;
-    linje(x, b.y0, x, b.y0 + l);
-    if (lys > 0) {
-      g.strokeStyle = `rgba(255, 246, 214, ${lys})`;
-      linje(x, b.y0, x, b.y0 + l);
-    }
-    if (ender > 0) {
-      g.strokeStyle = F.GULD_KANT;
-      g.lineWidth = 2.6;
-      for (const y of [b.y0, b.y0 + l]) linje(x - 8 * pk() * ender, y, x + 8 * pk() * ender, y);
-    }
-  }
   function tegn() {
     const b = geo(), p = fald(), m = sammen(), l = linjer(b), t = tekster().skilte ?? {};
     const stoppet = a.t != null && a.t >= FALD_TID, mødt = a.t == null ? -1 : a.t - MØDES;
@@ -367,47 +348,6 @@ export function lavUre({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, 
     if (mødt >= 0) segl(b, ty, mødt);
     g.restore();
   }
-  // Et varmt skær bag de to streger, når de passer, en ring af lys og gnister
-  function glød(b, t) {
-    const x = b.midt, y = b.y0 + b.L / 2, r = b.L * 0.62, styrke = rolig ? 0.4 : 0.4 + 0.5 * (1 - glat(0, 1.2, t));
-    g.save();
-    g.translate(x, y);
-    g.scale(0.55, 1);
-    const l = g.createRadialGradient(0, 0, 0, 0, 0, r);
-    l.addColorStop(0, `rgba(255, 196, 64, ${styrke})`);
-    l.addColorStop(1, 'rgba(255, 196, 64, 0)');
-    g.fillStyle = l;
-    g.fillRect(-r, -r, 2 * r, 2 * r);
-    g.restore();
-    if (t > 1.1 || rolig) return;
-    const n = t / 1.1, ud = 1 - (1 - n) ** 3;
-    cirkel(x, y, (16 + 70 * ud) * pk());
-    g.strokeStyle = `rgba(214, 140, 16, ${0.85 * (1 - n)})`;
-    g.lineWidth = 5 * (1 - n) + 0.5;
-    g.stroke();
-    for (let i = 0; i < 26; i++) {
-      const side = i % 2 ? 1 : -1, s = 0.5 + 0.5 * Math.sin(i * 5.1), op = (i / 25 - 0.5) * b.L;
-      cirkel(x + side * (6 + (24 + 60 * s) * ud) * pk(), y + op * (1 + 0.12 * ud) + 22 * n * n, 2.8 * pk() * (1 - n));
-      g.fillStyle = i % 3 ? F.GULD : F.GULD_KANT;
-      g.fill();
-    }
-  }
-  // "=" i et segl midt på de to streger
-  function segl(b, y, t) {
-    const n = rolig ? 1 : hop((t - 0.08) / 0.4), r = 13.5 * pk() * n;
-    if (r < 1) return;
-    cirkel(b.midt, y, r);
-    g.fillStyle = '#ffe9b4';
-    g.fill();
-    g.strokeStyle = F.GULD_KANT;
-    g.lineWidth = 2.4;
-    g.stroke();
-    g.strokeStyle = F.BLÆK;
-    g.lineCap = 'round';
-    g.lineWidth = 2.8 * pk();
-    for (const d of [-0.25, 0.25]) linje(b.midt - r * 0.45, y + d * r, b.midt + r * 0.45, y + d * r);
-  }
-
   return {
     start, slut, glid, tegn, slip, klar, visMig: slip,
     færdig: () => a.nået,
