@@ -21,7 +21,7 @@
 //   hvorfor   Samme tegning med Jorden i august eller november. "Io kommer ud" sender et lysglimt fra Jupiter til Jorden,
 //             mens et stopur tæller minutterne (36 og 46). Mærkerne under tegningen siger "?", til glimtet er målt (B20).
 //             Færdig, når begge er prøvet
-//   november  Kikkerten med Jupiter alene og uret fra kl. 17.20. Uret starter, når man har gættet. Ved 17.25.45 (tabellens
+//   november  Kikkerten med Jupiter alene og uret fra kl. 17.20. Uret starter med "Start uret" (eller et tryk). Ved 17.25.45 (tabellens
 //             tid) blinker tallet, og intet sker. Ved 17.35.45 tænder Io. Et tryk (på kikkerten eller "Der er Io!") tæller,
 //             når Io er tændt, før det siger linjen "Ikke endnu". Færdig efter trykket
 //
@@ -32,7 +32,7 @@
 // en skarp cylinder (halvskyggen er udeladt, så Io slukker på et øjeblik i stedet for på ca. 3 minutter). Urene går
 // hurtigere end rigtige ure. Tegner kun, når noget bevæger sig.
 
-import { forløbFase, forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 
 // Gåden "Tæl lysets minutter" (R3) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
 export { lavGåde } from './roemer-gaade.js';
@@ -103,11 +103,10 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   let træk = null; // { id, x, y, sx, sy, flyttet }
   let glimt = null; // trin 3: { t0, varighed, dag, min }
   let insetFra = null; // trin 1: tiden (ur), hvor "Set ovenfra" begyndte at tone frem
-  let ventStart = null; // trin 4: interval, der venter på, at gættet er gjort
   let skyder = null, skyderTekst = null, linjeTekst = null, mærker = null;
 
   const vent = (ms, f) => timere.push(setTimeout(() => { if (aktiv) f(); }, ms));
-  const rydTimere = () => { timere.forEach(clearTimeout); timere = []; clearInterval(ventStart); ventStart = null; };
+  const rydTimere = () => { timere.forEach(clearTimeout); timere = []; };
   const vink = (tekst) => { if (fl && !s.lab && forløbVenter()) forløbVink(tekst); };
   const rørt = () => { if (fl && !s.lab) forløbRørt(); };
   const sæt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
@@ -790,16 +789,16 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // Trin 4: uret og trykket
   function startUr() {
     if (s.trin !== 'november' || s.kører) return;
-    clearInterval(ventStart);
-    ventStart = null;
+    rørt();
     s.kører = true;
     tegnIgen();
   }
   function trykNovember(auto = false) {
     if (s.trin !== 'november') return;
-    if (!auto) rørt();
-    if (!s.kører) startUr();
     if (s.set) return;
+    if (!auto) rørt();
+    // Et tryk i kikkerten, før uret går, starter det bare (det er ikke "for tidligt")
+    if (!s.kører) { startUr(); return; }
     if (s.ioLys < 0.3) {
       s.forTidligt++;
       vink(fl?.vink.ikkeEndnu);
@@ -940,16 +939,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     november(lab = false) {
       sætTrin('november');
       Object.assign(s, { urMin: NOV_START, kører: false, pauseTil: 0, ioLys: 0, set: false, forTidligt: 0, nuVist: false, hurtig: false });
-      // Uret starter, når gættet er gjort (eller med det samme i laboratoriet)
+      // I turen starter uret med knappen "Start uret", i laboratoriet af sig selv
       if (lab) vent(800, startUr);
-      else {
-        ventStart = setInterval(() => {
-          if (!aktiv || (!s.lab && forløbFase() === 'gæt')) return;
-          clearInterval(ventStart);
-          ventStart = null;
-          vent(500, startUr);
-        }, 200);
-      }
     },
   };
 
@@ -992,7 +983,10 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       },
       november: {
         start: () => start.november(),
-        knapper: [{ id: 'der', tekst: 'Der er Io!', gør: () => trykNovember(), aktiv: () => !s.set }],
+        knapper: [
+          { id: 'start', tekst: 'Start uret', gør: startUr, aktiv: () => !s.kører && !s.set },
+          { id: 'der', tekst: 'Der er Io!', gør: () => trykNovember(), aktiv: () => s.kører && !s.set },
+        ],
         færdig: () => s.set,
         visMig: () => { s.hurtig = true; startUr(); if (s.ioLys >= 0.3) trykNovember(true); },
       },

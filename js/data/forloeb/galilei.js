@@ -5,8 +5,8 @@
 // Fakta: docs/fakta-videnskabsfolk/galilei.md og drejebogens afsnit 14. Han kalder dem aldrig måner, kun "stjerner", så
 // et citat fra ham siger "stjerner", mens fortælleren må sige "måner" (Opus' noter). Navnene Io, Europa, Ganymedes og
 // Callisto står ikke i turen (de var ikke opfundet i 1610). Skriv ikke, at han opdagede månerne den 7. januar (fælden):
-// Han forstod det den 11. og så fire den 13. Han gættede selv forkert to gange (stjerner langt ude og Jupiter, der flyttede
-// sig), og det er gættene i trin 1 og 2.
+// Han forstod det den 11. og så fire den 13. Han gættede selv forkert to gange (stjerner langt ude, trin 1, og Jupiter,
+// der flyttede sig, turens eneste gæt i trin 2).
 
 export const TRE_SMÅ_STJERNER = {
   id: 'tre-smaa-stjerner',
@@ -32,18 +32,11 @@ export const TRE_SMÅ_STJERNER = {
     {
       id: 'kikkert',
       kapitel: 'Padova, 7. januar 1610',
-      // Gættet står fremme fra begyndelsen, men et træk i kikkerten lader det blive stående (drejebogen: gættet stilles, når
-      // de tre stjerner er kommet), og Så kommer først efter gættet (eller "Næste ›")
-      spørg: 'Den lysende prik i øst er planeten Jupiter. Ret Galileis kikkert mod den. Hvad er de små stjerner ved den?',
-      gæt: {
-        valg: [
-          // "klarere end andre stjerner af samme størrelse": blad 17 forside ("caeteris magnitudine paribus splendidiores")
-          { tekst: 'Stjerner langt bag Jupiter', svar: 'Det troede Galilei også. Men de var klarere end andre stjerner af samme størrelse, og det undrede ham.' },
-          { tekst: 'Noget, der hører til Jupiter', svar: 'Godt gæt, men det vidste Galilei ikke endnu. Han troede, de var stjerner langt ude. Følg med næste nat.' },
-        ],
-      },
-      gør: 'Træk kikkertens ring hen over den lysende prik.',
-      så: 'Ved Jupiter står tre små, klare stjerner på en helt lige linje. Galilei troede, de var almindelige stjerner langt ude, men linjen undrede ham.',
+      // Intet gæt (Færre gæt PR 7, stilguiden B4): Svaret kom først i trin 4
+      spørg: 'Den lysende prik i øst er planeten Jupiter. Hvad ser Galilei ved den i sin kikkert?',
+      gør: 'Træk kikkertens ring hen over den lysende prik, og se, hvad der dukker op.',
+      // "det klare lys": "caeteris magnitudine paribus splendidiores", klarere end andre stjerner af samme størrelse (blad 17 forside)
+      så: 'Ved Jupiter står tre små, klare stjerner på en helt lige linje. Galilei troede, de var almindelige stjerner langt ude, men linjen og det klare lys undrede ham.',
       mereSpørg: 'Hvorfor står øst til venstre?',
       mere: 'Galilei skrev Ori. (øst) til venstre og Occ. (vest) til højre. Sådan ser himlen ud, når man står og kigger mod syd: Øst er til venstre, hvor stjernerne står op.',
       ord: [],
@@ -51,18 +44,19 @@ export const TRE_SMÅ_STJERNER = {
     {
       id: 'flytter',
       kapitel: 'Den 8. januar',
-      spørg: 'Næste aften kigger Galilei igen. Nu står alle tre stjerner vest for Jupiter. Hvad har flyttet sig?',
+      // "Hvorfor?" og ikke "Hvad har flyttet sig?": Jupiter gled også lidt (mod vest), men det skulle have stillet stjernerne
+      // mod øst (se mere). Så har gættet kun ét rigtigt svar (Færre gæt PR 7, stilguiden B4)
+      spørg: 'Næste aften kigger Galilei igen. Nu står alle tre små stjerner vest for Jupiter. Hvorfor?',
       gæt: {
-        // Det rigtige står ikke samme sted som i trin 1 og 3 (stilguiden B4)
         valg: [
-          { tekst: 'De små stjerner', svar: 'Det er rigtigt, men Galilei var ikke sikker endnu. Han ventede på næste nat for at se igen.' },
-          // "den forkerte vej": Han frygtede, at Jupiter "i modsætning til astronomernes beregninger" gik fremad (n41).
-          // Jupiter gik baglæns (mod vest mellem stjernerne) i januar 1610 (Horizons, drejebogen afsnit 14)
-          { tekst: 'Jupiter', svar: 'Det troede Galilei også først. Men efter astronomernes tabeller gik Jupiter den anden vej i januar 1610.' },
+          { tekst: 'Jupiter har flyttet sig', svar: 'Nej, men du gættede det samme som Galilei.' },
+          { tekst: 'Stjernerne har flyttet sig', svar: 'Rigtigt gættet!' },
         ],
       },
       gør: 'Skift mellem 7. og 8. januar, og se, hvad der flytter sig.',
-      så: 'Galilei troede først, at det var Jupiter. Men så gik Jupiter den forkerte vej efter astronomernes tabeller, og det passede ikke.',
+      // "den forkerte vej": Han frygtede, at Jupiter "i modsætning til astronomernes beregninger" gik fremad (n41).
+      // Jupiter gik baglæns (mod vest mellem stjernerne) i januar 1610 (Horizons, drejebogen afsnit 14)
+      så: 'Det er de små stjerner, der har flyttet sig. Galilei troede først, det var Jupiter, men så gik Jupiter den forkerte vej efter astronomernes tabeller.',
       mereSpørg: 'Hvorfor var det den forkerte vej?',
       mere: 'I januar 1610 gled Jupiter langsomt mod vest mellem stjernerne. Hvis de små stjerner stod stille langt ude, skulle de så komme til at stå øst for Jupiter. Men de stod alle vest for den.',
       ord: [],
@@ -72,17 +66,14 @@ export const TRE_SMÅ_STJERNER = {
       kapitel: 'Skyer, og så kun to',
       // Scenen viser selv skyerne den 9. og de to stjerner den 10., mens man læser. Så står den stille ved den 10.
       spørg: 'Den 9. er himlen fuld af skyer. Den 10. er der kun to stjerner. Hvor er den tredje?',
-      gæt: {
-        valg: [
-          { tekst: 'Den er fløjet væk', svar: 'Den var der igen nætterne efter. Den stod bare så tæt ved Jupiter, at den ikke kunne ses.' },
-          { tekst: 'Den var aldrig en rigtig stjerne', svar: 'Det havde du ret i på en måde: Det var ikke en stjerne, men en måne. Den stod så tæt ved Jupiter, at den ikke kunne ses.' },
-          { tekst: 'Bag eller foran Jupiter', svar: 'Det gættede Galilei også. I dag ved vi, at den stod helt tæt ved Jupiter, så den ikke kunne ses i lyset fra planeten.' },
-        ],
-      },
-      gør: 'Tryk Næste nat, og se den 11. januar.',
+      gør: 'Tryk på Næste nat, og se, hvor stjernerne står den 11.',
       // Hans egne ord den 11. (blad 18 forside): "instar Veneris atque Mercurii circa Solem". Forandringen "lå ikke i Jupiter,
       // men i de stjerner, jeg havde tegnet" (n42)
-      så: 'Det er stjernerne, der flytter sig, ikke Jupiter. Den 11. slog Galilei fast, at de går rundt om Jupiter, "ligesom Venus og Merkur om Solen".',
+      så: 'Den tredje stod skjult tæt ved Jupiter. Den 11. slog Galilei fast, at stjernerne går rundt om Jupiter, "ligesom Venus og Merkur om Solen".',
+      // (fra svarene på gættet, der gik ud i Færre gæt PR 7) Io stod 0,5′ fra Jupiters midte den 10. (Horizons), og Galilei
+      // troede, den gemte sig bag Jupiter (blad 17 bagside)
+      mereSpørg: 'Hvorfor kunne han ikke se den?',
+      mere: 'I dag kan vi regne ud, at den stod så tæt ved Jupiter, at den forsvandt i lyset fra planeten. Galilei gættede selv på, at den gemte sig bag Jupiter.',
       ord: [],
     },
     {

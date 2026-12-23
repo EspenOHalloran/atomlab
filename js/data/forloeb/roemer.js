@@ -91,17 +91,9 @@ export const HIMLENS_UR = {
       kapitel: 'Den 9. november 1676',
       // B20 (30. november 2026): kortere, og først det, scenen viser (kikkerten og "Tabellen: 17.25.45" under uret, tallet
       // står kun i scenen). "Siden september": bladet siger "fra begyndelsen af september" (s. 894), ikke en dato i november
-      spørg: 'Aftenen den 9. november kigger man efter Io. Siden september har Rømer sagt: ca. 10 minutter efter tabellen. Hvad tror du, der sker?',
-      gæt: {
-        // Alene: Med svarene og knappen "Der er Io!" rullede linjen på 844×390. Uret starter først efter gættet (B13)
-        alene: true,
-        valg: [
-          { tekst: 'Ca. 10 minutter for sent', svar: 'Rigtigt gættet!' },
-          { tekst: 'Når tabellen siger', svar: 'Nej. Den kom 10 minutter senere, som Rømer havde sagt.' },
-          { tekst: 'Den kommer slet ikke', svar: 'Jo, den kom, bare 10 minutter for sent.' },
-        ],
-      },
-      gør: 'Se kikkerten, og tryk på Der er Io!, når Io dukker op.',
+      // Intet gæt (Færre gæt PR 7, stilguiden B4): Spørg sagde selv svaret. Uret starter med knappen Start uret
+      spørg: 'Aftenen den 9. november kigger man efter Io. Siden september har Rømer sagt: ca. 10 minutter efter tabellen. Får han ret?',
+      gør: 'Tryk på Start uret, og så på Der er Io!, når Io dukker op.',
       så: 'Lidt over halv seks dukker Io op, 10 minutter for sent, som Rømer havde sagt. Han havde forudsagt det, før det skete.',
       ord: [],
     },

@@ -134,8 +134,8 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, 
     && w.every((x) => st.ny.y > x.y + 2) && t.FORSIDE.kort.stjerner.length === 6 && t.FORSIDE.kort.alt,
     JSON.stringify({ sætninger, w: w.map((x) => x && [x.x.toFixed(1), x.y.toFixed(1)]), ny: st.ny && [st.ny.x.toFixed(1), st.ny.y.toFixed(1)] }));
 }
-// Tychos tur (T2, drejebogen afsnit 5, test 4): fem trin (trin 2 delt i to 20. november 2026) med kapitel og gæt i de
-// tre sidste (svarene alene i rækken i "Jorden og Månen"), højst to sætninger i hver
+// Tychos tur (T2, drejebogen afsnit 5, test 4): fem trin (trin 2 delt i to 20. november 2026) med kapitel og ét gæt
+// (højt og lavt, B4, docs/plan-faerre-gaet.md PR 7), højst to sætninger i hver
 // Så, ordene i Ordbogen, og himlen over Herrevad: højst ca. 82° og lavest ca. 30°, og spøgelset (lige så tæt på som
 // Månen) er næsten en grad anderledes fra højt til lavt (Tycho: 58½′ med 52 jordradier)
 {
@@ -146,13 +146,13 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, 
   if (!fl || fl.del !== 'opdagelser' || fl.trin.map((x) => x.id).join() !== 'stjernen,tommel,parallakse,hoejt,falmer') fejlT.push('trinene');
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.gør || sætn(x.så) > 2 || sætn(x.spørg) > 3) fejlT.push(`${x.id}: teksterne`);
-    if (x.id !== 'stjernen' && x.id !== 'tommel' && !(x.gæt?.valg.length === 3 && x.gæt.valg.every((v) => v.svar))) fejlT.push(`${x.id}: gættet`);
+    if (Boolean(x.gæt) !== (x.id === 'hoejt') || (x.gæt && !(x.gæt.valg.length === 3 && x.gæt.valg.every((v) => v.svar) && x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length === 1))) fejlT.push(`${x.id}: gættet`);
     for (const o of x.ord ?? []) if (!ORDBOG.some((y) => y.id === o && y.kunI)) fejlT.push(`${x.id}: ordet ${o}`);
   }
   const trinMed = (id) => fl?.trin.find((x) => x.id === id);
   // Tommelfingeren forklarer parallakse (forskydning) første gang, og Jorden og Månen siger, hvad man skal kigge efter
-  if (trinMed('tommel')?.gæt || !/parallakse \(forskydning\)/.test(trinMed('tommel')?.så) || !trinMed('tommel')?.ord.includes('parallakse')
-    || !trinMed('parallakse')?.gæt?.alene || !/Flyt Tycho/.test(trinMed('parallakse')?.gør) || !/Skift øje/.test(trinMed('tommel')?.gør)
+  if (!/parallakse \(forskydning\)/.test(trinMed('tommel')?.så) || !trinMed('tommel')?.ord.includes('parallakse')
+    || !/Flyt Tycho/.test(trinMed('parallakse')?.gør) || !/Skift øje/.test(trinMed('tommel')?.gør)
     // B20 (30. november 2026): "Kig efter: …" står som mærke under tegningen, ikke i gør, og parallaksen har sit "Hvorfor …?"
     || fl.trin.some((x) => /Kig efter/.test(x.gør)) || !trinMed('parallakse')?.mereSpørg || !trinMed('parallakse')?.mere) fejlT.push('tommelfingeren og Månen');
   if (!/langt bag Månen/.test(fl?.kernesætning) || !/7° 55′/.test(trinMed('hoejt')?.så) || /samme nat/.test(JSON.stringify(fl))) fejlT.push('kernesætningen eller 7° 55′');
@@ -230,7 +230,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && /`einstein\.webp`.*Schmutzer/.test(læs('billeder/biblioteket/KILDER.md')));
 }
 
-// Einsteins tur (E2, drejebogen afsnit 5, test 4): fire trin med kapitel, gæt i de tre sidste (ét rigtigt hver), højst to
+// Einsteins tur (E2, drejebogen afsnit 5, test 4): fire trin med kapitel, to gæt (rundturen og batteriet, ét rigtigt hver), højst to
 // sætninger i Så, ordene i Ordbogen (kun i forløbets linje), og regnestykkerne bag turen: 9,9 af 20 sekunder ved 87 %,
 // 4 milliardtedele gram, over 4 millioner ton i sekundet for Solen, +45 − 7 = 38 ved GPS-højden (bagud ved rumstationen)
 // og ca. 10 km fejl om dagen. "Det så du" har ligningerne som den vigtige vej (vises først, når E3 har bygget opslaget)
@@ -246,13 +246,13 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.spørg || !x.gør || !x.så) fejlE.push(`${x.id}: teksterne`);
     if ((x.så.replace(/\bca\. /g, 'ca ').match(/[.!?](\s|$)/g) ?? []).length > 2) fejlE.push(`${x.id}: Så er over to sætninger`);
-    if (x.gæt && (x.gæt.valg.length !== 3 || x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length !== 1 || x.gæt.valg.some((v) => v.tekst.length > 22))) fejlE.push(`${x.id}: gættet`);
+    if (x.gæt && (x.gæt.valg.length < 2 || x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length !== 1 || x.gæt.valg.some((v) => v.tekst.length > 22))) fejlE.push(`${x.id}: gættet`);
     for (const o of x.ord) {
       const ord = ORDBOG.find((y) => y.id === o);
       if (!ord || (ord.kunI && !ord.kunI.split(',').map((y) => y.trim()).includes('.fl-tekst')) || ord.tekst.length > 260 || !ord.former.some((f) => `${x.spørg} ${x.så} ${x.mere ?? ''}`.toLowerCase().includes(f))) fejlE.push(`${x.id}: ordet ${o}`); // (mere: lysuret, 8. december 2026)
     }
   }
-  if ((fl?.trin.filter((x) => x.gæt).length ?? 0) !== 3 || fl?.trin[0].gæt) fejlE.push('gæt i de tre sidste trin');
+  if (fl?.trin.filter((x) => x.gæt).map((x) => x.id).join() !== 'rundtur,vaegten') fejlE.push('gæt i trin 2 og 3 (B4)');
   // B20 (30. november 2026): korte Spørg, et "Hvorfor …?" i trin 1-3 (højst tre sætninger) og hvorfor i Så i trin 4 (med
   // knappen blev lærredet for lille på telefonen), og E = mc² er delt i Så og "Hvad betyder E = mc²?" med energien i noget,
   // der ligger stille. Opsamlingen siger ikke, at massen "bliver til" energi
@@ -274,7 +274,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (t.OPSLAG.map((o) => o.id).join() !== 'forside,fortaelling,tiden,energien,tyngden,om' || t.OPSLAG[1].slags !== 'scene') fejlE.push('opslagene');
   if (t.VEJE.veje[0].opslag !== 'tiden' || !t.VEJE.veje[0].primær || t.VEJE.veje.length !== 3 || t.VEJE.veje[1].fænomen?.join() !== 'kosmos,tid') fejlE.push('vejene');
   if (t.FRI.kapitler.map((k) => k.id).join() !== 'toget,rundtur,vaegten,gps') fejlE.push('laboratoriet');
-  tjek('Einsteins tur: fire trin (toget, rundturen, batteriet og GPS-uret) med kapitel og gæt i de tre sidste, ordene i Ordbogen, og tallene: 9,9 af 20 sekunder, 4 milliardtedele gram, +45 − 7 = 38 og ca. 10 km',
+  tjek('Einsteins tur: fire trin (toget, rundturen, batteriet og GPS-uret) med kapitel og to gæt, ordene i Ordbogen, og tallene: 9,9 af 20 sekunder, 4 milliardtedele gram, +45 − 7 = 38 og ca. 10 km',
     !fejlE.length, `${fejlE.join('; ')} ${JSON.stringify(tal)}`);
 }
 
@@ -501,8 +501,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && rundt.gæt.valg.every((x) => x.svar) && /samme, som holder Månen i dens bane/.test(fl.kernesætning) && !/kanon|kugle/i.test(alt) && !/\b(9|10|11) km i sekundet/.test(alt)
     && t.OPSLAG.find((o) => o.id === 'fortaelling')?.slags === 'scene' && t.VEJE.veje.every((x) => !x.opslag || t.OPSLAG.some((o) => o.id === x.opslag)), alt.slice(0, 300));
 }
-// Galileis tur (G2, docs/drejebog-galilei.md afsnit 5 og 14, test 4): fire trin med kapitel, gæt i de tre første (hvert valg
-// har sit svar), højst to sætninger i Så, og ingen fælde ("opdagede" den 7. januar). Prikkerne nat for nat står, hvor JPL
+// Galileis tur (G2, docs/drejebog-galilei.md afsnit 5 og 14, test 4): fire trin med kapitel, ét gæt (8. januar, ét rigtigt
+// svar, B4), højst to sætninger i Så, og ingen fælde ("opdagede" den 7. januar). Prikkerne nat for nat står, hvor JPL
 // Horizons har månerne på Galileis time (højst 0,05′ fra tallene, to måner i én prik er tættere end ÉN_PRIK), skjulte måner
 // er tæt ved Jupiter, og månerne uden for tegningen er uden for synsfeltet. Rækkerne ligner Galileis: "* * O *" den 7.,
 // "O * * *" den 8. osv. Månerne går mod uret set fra nord: Foran Jupiter (z < 0) går de mod vest
@@ -515,7 +515,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (!fl || fl.del !== 'opdagelser' || fl.trin.map((x) => x.id).join() !== 'kikkert,flytter,skyer,fire') fejlG.push('trinene');
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.gør || !x.så || sætn(x.så) > 2 || !x.spørg?.endsWith('?')) fejlG.push(`${x.id}: teksterne`);
-    if (x.id !== 'fire' && !(x.gæt?.valg.length >= 2 && x.gæt.valg.every((v) => v.tekst && v.svar))) fejlG.push(`${x.id}: gættet`);
+    if (Boolean(x.gæt) !== (x.id === 'flytter') || (x.gæt && !(x.gæt.valg.every((v) => v.tekst && v.svar) && x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length === 1))) fejlG.push(`${x.id}: gættet`);
     for (const o of x.ord ?? []) if (!ORDBOG.some((y) => y.id === o)) fejlG.push(`${x.id}: ordet ${o}`);
   }
   const alt = JSON.stringify({ ...fl, del: '' }) + JSON.stringify(t.VEJE) + JSON.stringify(t.FRI);
@@ -548,10 +548,10 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     if (Math.abs(a.x) < 1 && Math.abs(a.z) > 1 && Math.sign(b.x - a.x) !== Math.sign(a.z)) { fejlG.push(`retningen for ${m}`); break; }
   }
   if (t.datoKort(t.NÆTTER[0]) !== '7. jan.' || Math.abs(t.måneSted('Callisto', 17).x - 9.07) > 0.02) fejlG.push('datoen eller Callisto den 7.');
-  tjek('Galileis tur: fire trin (7. januar, 8. januar, skyer og fire) med korte tekster og gæt, ingen navne på månerne før trin 4, og prikkerne nat for nat står, hvor JPL har månerne ("* * O *", "O * * *" … "O * * * *")',
+  tjek('Galileis tur: fire trin (7. januar, 8. januar, skyer og fire) med korte tekster og ét gæt, ingen navne på månerne før trin 4, og prikkerne nat for nat står, hvor JPL har månerne ("* * O *", "O * * *" … "O * * * *")',
     !fejlG.length, fejlG.join('; '));
 }
-// Rømers tur (R2, drejebogen afsnit 5, test 4): fire trin med kapitel og gæt i de tre sidste (det rigtige ikke samme sted),
+// Rømers tur (R2, drejebogen afsnit 5, test 4): fire trin med kapitel og to gæt (trin 2 og 3, B4, det rigtige ikke samme sted),
 // højst to sætninger i hver Så og tre i hvert Spørg, ordet formørkelse i Ordbogen, kernesætning A, og ingen af fælderne
 // (16. november, "Rømer så"). Tallene: Lyset er ca. 36 minutter om vejen 14. august og 46 den 9. november (Horizons), Io
 // kommer ca. 10 minutter for sent i november og lidt for tidligt ved oppositionen, Jupiter kan ikke ses i januar, og Io går
@@ -566,18 +566,19 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const rigtige = [];
   for (const x of fl?.trin ?? []) {
     if (!x.kapitel || !x.gør || !x.så || sætn(x.så) > 2 || sætn(x.spørg) > 3) fejlR.push(`${x.id}: teksterne`);
-    if (x.id !== 'skyggen') {
+    if (Boolean(x.gæt) !== (x.id === 'sent' || x.id === 'hvorfor')) fejlR.push(`${x.id}: gæt i trin 2 og 3`);
+    if (x.gæt) {
       if (!(x.gæt?.valg.length === 3 && x.gæt.valg.every((v) => v.svar) && x.gæt.valg.filter((v) => v.svar === 'Rigtigt gættet!').length === 1)) fejlR.push(`${x.id}: gættet`);
       else rigtige.push(x.gæt.valg.findIndex((v) => v.svar === 'Rigtigt gættet!'));
     }
     for (const o of x.ord ?? []) if (!ORDBOG.some((y) => y.id === o && y.kunI)) fejlR.push(`${x.id}: ordet ${o}`);
   }
   if (new Set(rigtige).size < 2) fejlR.push('det rigtige gæt står samme sted');
-  // B20 (30. november 2026): korte Spørg, gættene står alene i trin 3 og 4 (ellers rullede linjen på 844×390), og lyset har
+  // B20 (30. november 2026): korte Spørg, gættet står alene i trin 3 (ellers rullede linjen på 844×390), og lyset har
   // sit "Hvorfor …?" (højst tre sætninger)
   const ordR = (y) => (y ?? '').split(/\s+/).filter(Boolean).length;
   const hv = fl?.trin.find((x) => x.id === 'hvorfor'), nov9 = fl?.trin.find((x) => x.id === 'november');
-  if (fl?.trin.some((x) => ordR(x.spørg) > 25) || !hv?.gæt?.alene || !nov9?.gæt?.alene || !hv?.mereSpørg || !hv?.mere || sætn(hv?.mere) > 3) fejlR.push('B20');
+  if (fl?.trin.some((x) => ordR(x.spørg) > 25) || !hv?.gæt?.alene || !/Start uret/.test(nov9?.gør) || !hv?.mereSpørg || !hv?.mere || sætn(hv?.mere) > 3) fejlR.push('B20');
   const alt = JSON.stringify(fl);
   if (!/Lyset bruger altså tid/.test(fl?.kernesætning) || !/selv set Io/.test(fl?.kernesætning) || /16\. november/.test(alt) || /Rømer (så|kigger)/.test(alt)
     || !fl.trin[0].ord.includes('formoerkelse') || !/42½ time/.test(fl.trin[0].så) || !/lidt over halv seks/i.test(fl.trin[3].så)) fejlR.push('kernesætningen eller fælderne');
@@ -1045,15 +1046,12 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     && (await O(() => /parallakse/.test(document.querySelector('.forløb-linje .fl-så')?.textContent)
       && /hopper/.test(document.querySelector('#opdBog .ts-par-tommel')?.textContent))); // mærket under tegningen (B20)
   await page.click('.forløb-linje .fl-næste');
-  // Trin 3: Jorden og Månen. Først spørgsmålet med de tre svar alene i rækken, så "Flyt Tycho" efter gættet
+  // Trin 3: Jorden og Månen med knappen "Flyt Tycho" og intet gæt (B4)
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'parallakse');
-  const måneGæt = await O(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), gæt: [...document.querySelectorAll('.forløb-linje .fl-gæt')].map((b) => b.textContent), knapper: document.querySelectorAll('.forløb-linje .fl-handling').length, øje: !!document.querySelector('#opdBog .ts-par-øje') }));
-  await page.click('.forløb-linje .fl-gæt >> nth=2');
-  const måneKnapper = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
+  const måne = await O(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), gæt: document.querySelectorAll('.forløb-linje .fl-gæt').length, knapper: [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent), øje: !!document.querySelector('#opdBog .ts-par-øje') }));
   await page.click('.forløb-linje .fl-handling >> text=Flyt Tycho');
-  const trin3a = (await fase('så')) && måneGæt.fase === 'gæt' && måneGæt.gæt.length === 3 && !måneGæt.knapper && !måneGæt.øje && måneKnapper.join() === 'Flyt Tycho'
-    && (await O(() => /1°/.test(document.querySelector('#opdBog .ts-par-måne')?.textContent) && /ikke/.test(document.querySelector('.forløb-linje .fl-så')?.textContent)
-      && document.querySelector('.forløb-linje .fl-svar')?.textContent === 'Rigtigt gættet!'));
+  const trin3a = (await fase('så')) && måne.fase === 'gør' && !måne.gæt && !måne.øje && måne.knapper.join() === 'Flyt Tycho'
+    && (await O(() => /1°/.test(document.querySelector('#opdBog .ts-par-måne')?.textContent) && /ikke/.test(document.querySelector('.forløb-linje .fl-så')?.textContent)));
   await page.click('.forløb-linje .fl-næste');
   // Trin 3: højt giver et vink om lavt, og lavt giver Så. Afstanden er 7° 55′ begge steder, spøgelset er ikke
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'hoejt');
@@ -1078,8 +1076,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const slut = await læsSlutBog(page);
   tjek('Tychos tur starter efter "Begynd" med kapitlet "Herrevad, 11. november 1572", og den nye stjerne lyser op af sig selv og tæller kun, når man rammer den (ellers et vink)',
     startet && kapitel === 'Herrevad, 11. november 1572' && lyser && trin1, JSON.stringify({ kapitel, forkert }));
-  tjek('Tychos tur: tommelfingeren for sig med "Skift øje", så Jorden og Månen med de tre svar alene og "Flyt Tycho" efter gættet',
-    trin2 && trin3a, JSON.stringify({ tommel, måneGæt, måneKnapper }));
+  tjek('Tychos tur: tommelfingeren for sig med "Skift øje", så Jorden og Månen med "Flyt Tycho" uden gæt',
+    trin2 && trin3a, JSON.stringify({ tommel, måne }));
   tjek('Tychos tur: højt alene giver et vink om lavt, og højt og lavt er begge 7° 55′, mens spøgelset bliver 7° 07′',
     trin3 && høj.højde > 80 && høj.fase !== 'så' && /ned, så den står lavt/.test(høj.vink) && høj.afstand === '7° 55′' && lav.højde < 31 && lav.afstand === '7° 55′' && lav.spøgelse === '7° 07′' && /7°\s07′/.test(lav.tal) && lav.svar === 'Rigtigt gættet!',
     JSON.stringify({ høj, lav }));
@@ -1102,7 +1100,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
 
 // Rømers tur (R2, test 5): starter efter "Begynd" med "Paris, 1676: Himlens ur". Io glider af sig selv ind i skyggen,
 // juli giver et vink om november, og november giver 10 minutter for sent. Lysglimtet i august og november giver 36 og 46
-// minutter. Uret den 9. november starter først efter gættet, et tryk før Io siger "Ikke endnu", og Io kommer 17.35.45.
+// minutter. Uret den 9. november starter med "Start uret", et tryk før Io siger "Ikke endnu", og Io kommer 17.35.45.
 // "Det så du" har kun de veje, der er bygget, og laboratoriet har fire kapitler med "For sent" som standard
 {
   const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '&forloebstart#opdagelser');
@@ -1147,11 +1145,11 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const trin3 = await fase('så');
   const lys = { ...(await T()), ...(await linje()), mærker: await O(() => [...document.querySelectorAll('#opdBog .rs-mærker .ja')].map((m) => m.textContent)) };
   await page.click('.forløb-linje .fl-næste');
-  // Trin 4: uret venter på gættet, tabellens tid giver "Nu skulle den komme", et tryk for tidligt giver "Ikke endnu"
+  // Trin 4: uret venter på "Start uret" (intet gæt, B4), tabellens tid giver "Nu skulle den komme", et tryk for tidligt giver "Ikke endnu"
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'november');
   await page.waitForTimeout(900);
-  const venter = await T();
-  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  const venter = { ...(await T()), gæt: await O(() => document.querySelectorAll('.forløb-linje .fl-gæt').length), slukket: await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling:disabled')].map((b) => b.textContent)) };
+  await page.click('.forløb-linje .fl-handling >> text=Start uret');
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().kører, null, 4000);
   await O(() => atomlabTest.opdagelser.scene().spol('tabel'));
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().nuVist, null, 4000);
@@ -1175,9 +1173,9 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     trin3 && knapper3.join('|') === 'Io kommer ud|August|November' && aug.målt.aug && !aug.målt.nov && aug.fase !== 'så' && /november/.test(aug.vink)
     && Math.round(lys.stopur) === 46 && lys.mærker.length === 2 && /36/.test(lys.mærker[0]) && lys.svar === 'Rigtigt gættet!'
     && førMål.length === 2 && førMål.every((m) => /\?/.test(m) && !/\d/.test(m)), JSON.stringify({ førMål, knapper3, aug, lys }));
-  tjek('Rømers tur: uret den 9. november venter på gættet, står stille ved tabellens tid ("Nu skulle den komme"), et tryk før Io siger "Ikke endnu", og Io kommer 17.35.45',
-    trin4 && !venter.kører && venter.ur === '17.20.00' && /Nu skulle den komme/.test(nu.vink) && forTidligt.forTidligt === 1 && !forTidligt.set && /Ikke endnu/.test(forTidligt.vink)
-    && io.set && io.ur === '17.35.45' && io.svar === 'Rigtigt gættet!' && /halv seks/.test(io.så), JSON.stringify({ venter, nu, forTidligt, io }));
+  tjek('Rømers tur: uret den 9. november venter på "Start uret" (intet gæt), står stille ved tabellens tid ("Nu skulle den komme"), et tryk før Io siger "Ikke endnu", og Io kommer 17.35.45',
+    trin4 && !venter.kører && !venter.gæt && venter.slukket.join() === 'Der er Io!' && venter.ur === '17.20.00' && /Nu skulle den komme/.test(nu.vink) && forTidligt.forTidligt === 1 && !forTidligt.set && /Ikke endnu/.test(forTidligt.vink)
+    && io.set && io.ur === '17.35.45' && /halv seks/.test(io.så), JSON.stringify({ venter, nu, forTidligt, io }));
   tjek('Rømers tur: "Det så du" har kernesætningen, linjen om Rømers tegning og vejene til gåden og tidsskriftet (R3)',
     /Lyset bruger altså tid/.test(slut.tekst) && /Rømer tegnede det/.test(slut.lille) && slut.veje.join('|') === 'Bladr videre: Side 3, Tæl lysets minutter ›|Bladr i tidsskriftet fra 1677 ›|Tag turen igen ›', JSON.stringify(slut));
   // "Tag turen igen" starter forfra, og "Udforsk selv" giver laboratoriet med de fire kapitler
@@ -1459,7 +1457,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
 }
 
 // Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,
-// og kikkerten zoomer ind på tre stjerner, men rækken på papiret kommer først efter gættet. Trin 2 starter den 8. (med den 7.
+// og kikkerten zoomer ind på tre stjerner, og rækken på papiret kommer af sig selv. Trin 2 starter den 8. (med den 7.
 // som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",
 // skyerne den 9., kun to den 10., og "Næste nat" giver den 11. Trin 4 lægger nætterne under hinanden og vipper dem, så man ser
 // ringene. "Det så du" har kun de veje, der er bygget (og Jupiters måner), og laboratoriet har fire kapitler med "Nætterne" som standard
@@ -1484,15 +1482,13 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.mouse.move(l.x + før1.jupiter.x - 10, l.y + før1.jupiter.y, { steps: 5 });
   await page.mouse.up();
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().stjerner, null, 6000);
-  await page.waitForTimeout(400);
   const zoom = { ...(await T()), ...(await linje()) };
-  await page.click('.forløb-linje .fl-gæt >> nth=1');
   const trin1 = await fase('så');
   const så1 = { ...(await T()), ...(await linje()) };
   await page.click('.forløb-linje .fl-næste');
   // Trin 2: 8. og 7. januar
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'flytter');
-  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  await page.click('.forløb-linje .fl-gæt >> nth=1');
   const knapper2 = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
   const nat8 = await T();
   await page.click('.forløb-linje .fl-handling >> text=7. jan.');
@@ -1507,7 +1503,6 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const sky9 = await vent(page, () => { const x = atomlabTest.opdagelser.scene().tilstand(); return x.nat === 9 && x.sky > 0.3; }, null, 5000);
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().nat === 10, null, 8000);
   const nat10 = await T();
-  await page.click('.forløb-linje .fl-gæt >> nth=2');
   await page.click('.forløb-linje .fl-handling >> text=Næste nat');
   const trin3 = await fase('så');
   const så3 = { ...(await T()), ...(await linje()) };
@@ -1526,10 +1521,10 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
   const slut = await læsSlutBog(page);
-  tjek('Galileis tur starter efter "Begynd" med "Padova, 7. januar 1610", ringen trækkes med musen hen over Jupiter, og kikkerten zoomer ind på tre stjerner, mens gættet står',
-    startet && kapitel === 'Padova, 7. januar 1610' && før1.zoom === 0 && zoom.zoom === 1 && zoom.prikker === 3 && zoom.øst === 2 && zoom.fase !== 'så' && zoom.gæt === 2 && !zoom.rækker.length,
+  tjek('Galileis tur starter efter "Begynd" med "Padova, 7. januar 1610", ringen trækkes med musen hen over Jupiter, og kikkerten zoomer ind på tre stjerner uden et gæt',
+    startet && kapitel === 'Padova, 7. januar 1610' && før1.zoom === 0 && zoom.zoom === 1 && zoom.prikker === 3 && zoom.øst === 2 && zoom.fase !== 'så' && !zoom.gæt,
     JSON.stringify({ kapitel, før1, zoom }));
-  tjek('Galileis tur: efter gættet kommer rækken den 7. på papiret, og 8. januar har tre stjerner vest for Jupiter (rækken "O * * *")',
+  tjek('Galileis tur: rækken den 7. kommer af sig selv på papiret, og 8. januar har tre stjerner vest for Jupiter (rækken "O * * *")',
     trin1 && så1.rækker.join() === '7' && /lige linje/.test(så1.så) && trin2 && knapper2.join('|') === '7. jan.|8. jan.' && nat8.nat === 8 && nat8.prikker === 3 && nat8.øst === 0
     && nat7.nat === 7 && nat7.øst === 2 && så2.nat === 8 && så2.rækker.join() === '7,8' && /forkerte vej/.test(så2.så), JSON.stringify({ så1, knapper2, nat8, nat7, så2 }));
   tjek('Galileis tur: skyer den 9., kun to stjerner den 10. (mod øst), og "Næste nat" giver den 11. med en række til (dagene uden række er tomme rækker)',
@@ -1590,7 +1585,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.click('.forløb-linje .fl-næste');
   // Trin 3: en time giver 4 milliardtedele gram
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'vaegten');
-  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  await page.click('.forløb-linje .fl-gæt >> nth=1');
   await page.click('.forløb-linje .fl-handling >> text=Spol en time');
   const trin3 = await fase('så');
   const vægt = await T();
@@ -1598,7 +1593,6 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   // Trin 4: bagud ved rumstationen, et vink halvvejs, og 38 foran ved GPS-højden. "Uden rettelse" kommer først øverst
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'gps');
   const lav = await T();
-  await page.click('.forløb-linje .fl-gæt >> nth=1');
   await O(() => atomlabTest.opdagelser.scene().højde(5000));
   await O(() => document.querySelector('#opdBog .es-hoejde input').dispatchEvent(new Event('change')));
   await page.waitForTimeout(700);
@@ -1672,7 +1666,7 @@ for (const [navn, opsætning] of [
   const målT = [];
   for (const trin of ['stjernen', 'tommel', 'parallakse', 'hoejt', 'falmer']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
-    if (trin !== 'stjernen' && trin !== 'tommel') await page.click('.forløb-linje .fl-gæt >> nth=0');
+    if (trin === 'hoejt') await page.click('.forløb-linje .fl-gæt >> nth=0');
     await page.waitForTimeout(250);
     målT.push(await O(() => {
       const inde = (x) => x.left >= -0.5 && x.right <= innerWidth + 0.5 && x.top >= -0.5 && x.bottom <= innerHeight + 0.5;
@@ -1697,7 +1691,7 @@ for (const [navn, opsætning] of [
   const målR = [];
   for (const trin of ['skyggen', 'sent', 'hvorfor', 'november']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
-    if (trin !== 'skyggen') await page.click('.forløb-linje .fl-gæt >> nth=0');
+    if (trin === 'sent' || trin === 'hvorfor') await page.click('.forløb-linje .fl-gæt >> nth=0');
     await O(() => atomlabTest.opdagelser.forløb.visMigNu());
     await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
     await page.waitForTimeout(250);
@@ -1748,7 +1742,7 @@ for (const [navn, opsætning] of [
   const målG = [];
   for (const trin of ['kikkert', 'flytter', 'skyer', 'fire']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
-    if (trin !== 'fire') await page.click('.forløb-linje .fl-gæt >> nth=0');
+    if (trin === 'flytter') await page.click('.forløb-linje .fl-gæt >> nth=0');
     await O(() => atomlabTest.opdagelser.forløb.visMigNu());
     if (trin === 'fire') await O(() => atomlabTest.opdagelser.scene().vip(1));
     await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
@@ -1848,7 +1842,7 @@ for (const [navn, opsætning] of [
   const målE = [];
   for (const trin of ['toget', 'rundtur', 'vaegten', 'gps']) {
     await vent(page, (t) => atomlabTest.opdagelser.forløb.trin() === t, trin);
-    if (trin !== 'toget') await page.click('.forløb-linje .fl-gæt >> nth=0');
+    if (trin === 'rundtur' || trin === 'vaegten') await page.click('.forløb-linje .fl-gæt >> nth=0');
     await O(() => atomlabTest.opdagelser.forløb.visMigNu());
     await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 15000);
     await page.waitForTimeout(300);
