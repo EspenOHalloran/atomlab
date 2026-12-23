@@ -7,8 +7,10 @@
 
 **Ikke afprøvet af jer:** nr. 25 (trin 1-3 og laboratoriet), nr. 28 (trin 4), nr. 32 (det nye laboratorium), nr. 34 (de mørke streger), nr. 36 (udfordringerne) og nr. 37 (elektronens trin) i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt. På testmaskinen koster neon (12 streger) op til 15 % mere end hydrogen.
 
+**I gang: PR 4b "Eftersyn"** på grenen `claude/lys-4b` (23. december 2026, ingen PR endnu). Punkt 1 er lavet og pushet: "Vil du vide mere?" og "Ærligt talt" viser kun det, der står foran sprækken, og panelet handler om røret, til man er dykket ind til atomet. Røgtesten, `lys` (44 tjek) og `karrusel` bestod.
+
 ## Næste
-**PR 4b "Eftersyn":** "Ærligt talt" kortere, de sidste links, slutkortets veje, ydelse og wow-runde. Prompten står i [plan-lys.md](../plan-lys.md) under "Prompt til PR 4b". Ny session, Opus, xhigh (i stedet for Fable). Så er delen hel, og Strøm og magneter ([drejebog-strom.md](../drejebog-strom.md)) er det næste, efter et go.
+**Resten af PR 4b:** vejene i slutkortet (valgt: A), linket til Atomets toner (valg 23), Værkstedet, ydelsen og wow-runden. Prompten står i [plan-lys.md](../plan-lys.md) under "Prompt til PR 4b, anden session". Ny session på samme gren, Opus, xhigh (i stedet for Fable). Så er delen hel, og Strøm og magneter ([drejebog-strom.md](../drejebog-strom.md)) er det næste (I gav go 22. december 2026).
 
 ## Spørgsmål til jer
 Ingen. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
