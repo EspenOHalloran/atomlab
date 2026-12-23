@@ -16,14 +16,15 @@ const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
 const NAVN = 'lysbord-blender';
 const TRAE_U = 0.9271; // så meget af træets billede bruges i bredden (TRAE_U i lav_lysbord.py)
 const DÆKKER = 19.2; // bordets enheder: så bredt er lampens skyggekort nede ved bordet
-const LYS = { rumlys: [3.7, 3.4, 3.0], bund: [0.20, 0.165, 0.135], loft: 1.1 };
+const LYS = { rumlys: [3.7, 3.4, 3.0], bund: [0.27, 0.235, 0.21], loft: 1.1 };
+const BUND_MØRKT = 0.6; // så meget er der tilbage af bordets bund-lys, når lampen er dæmpet helt: Kanten skal kunne ses, mens regnbuen står på væggen
 const BORD = {
   felter: 'uniform sampler2D tFlade, tLys, tKontakt; uniform vec2 uDele;',
   kode: /* glsl */ `
         vec2 uvLys = vec2( ( vMapUv.x - 0.5 ) / ${TRAE_U.toFixed(4)} + 0.5, vMapUv.y );
         vec2 kont = mix( vec2( 1.0 ), texture2D( tKontakt, uvLys ).rg, uDele );
         seGlans = kont.r * kont.g;
-        bagtLys = ( texture2D( tLys, uvLys ).rgb * ${LYS_MAKS.toFixed(2)} * RUMLYS + BUND ) * ( uLampe * seGlans );`,
+        bagtLys = ( texture2D( tLys, uvLys ).rgb * ${LYS_MAKS.toFixed(2)} * RUMLYS * uLampe + BUND * mix( ${BUND_MØRKT.toFixed(2)}, 1.0, uLampe ) ) * seGlans;`,
 };
 // Det brede genskær af de farvede lamper: Punktlyset alene giver kun en lille prik på et rundt stykke metal
 const GENSKÆR = /* glsl */ `
@@ -63,6 +64,8 @@ async function hentPynt() {
     bord: lav({ map: trae, color: 0xd2ccca, roughness: 1 }, 'bord', u(0.18, 0, 0.4, { tFlade: { value: flade }, tLys: { value: lys }, tKontakt: { value: kontakt }, uDele })),
     metal: lav({ metalness: 1, roughness: 0.26 }, 'metal', u(0.1, 1, 0.9)),
     lak: lav({ roughness: 0.32 }, 'lak', u(0.1, 1.0, 0.8)),
+    // Skålene er hvide og må ikke blive brune af det varme rum: mere og køligere lys og en anelse, der ikke dæmpes med lampen
+    skål: lav({ roughness: 0.3, color: 0xe4eeff }, 'lak', { ...u(0.1, 2.2, 0.8), uSelv: { value: 0.022 } }),
   };
   // Mørket under det, der kan flyttes: ét net med en plet for hver ting
   const PLETTER = 32;
@@ -105,7 +108,7 @@ async function hentPynt() {
       }
       sæt('ramme', skive);
       for (const [id, net] of Object.entries(skåle)) {
-        net.position.add(klædOm(net, 'skaal_lak', M.lak));
+        net.position.add(klædOm(net, 'skaal_lak', M.skål));
         ting.push([net, PLET_SKÅL]);
         sæt('ske', skeer[id].gruppe);
       }
