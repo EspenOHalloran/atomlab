@@ -852,7 +852,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (s.trin === 'under') vejen(p);
     if (frit) {
       tekst(skilte.minus, x + 12, p.yN + 2, { align: 'left' });
-      if (s.trin === 'under') tekst(skilte.plus, x + 18, Math.min(H - 10, p.yS + 44), { align: 'left' });
+      if (s.trin === 'under') { if (p.nede > 40) tekst(skilte.plus, x + 18, Math.min(H - 10, p.yS + 44), { align: 'left' }); }
       else tekst(skilte.plus, x + (p.høj ? -12 : 12), p.yS - 2, { align: p.høj ? 'right' : 'left' });
       if (mere) ramme1 = requestAnimationFrame(billede);
       else sidst = 0;
