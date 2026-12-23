@@ -64,3 +64,9 @@
 - **Mål i den browser, der allerede står på månen:** Kortet regnes direkte med `opdater(sol, …)` for hvert lille skridt, og facit tegnes i samme kørsel. Tre udgaver på én synsvinkel tager ca. et minut mod 4,5 minutter for én med `skygge-tidsbillede.mjs`, og tre synsvinkler kan køre samtidig.
 - **Skift af formel midt i en måling:** Regn kortet igen (med en anden Sol imellem), før der tælles. Ellers er det første billede den forrige formel, og selve skiftet tælles som hop.
 - **En bedre skygge kan vise en gammel fejl:** På Titans strand svæver stenene ca. 10 cm, fordi nettet er groft dér. Det sås næsten ikke, før stenene langt væk også fik skygge.
+
+## Stenene på Titans strand (23. december 2026)
+- **Mål den jord, der tegnes, ikke højdekortet:** Nettet tegnet lige oppefra med højden som farve (samme vertex-shader, `FloatType`) viste på 3 sekunder, at jorden på stranden lå fra −35 til +34 cm forkert og på kanten højst 0,9 cm. "Ca. 10 cm" var kun det, man så på de sten, der svævede: 78 af 600 var helt begravet.
+- **Ret det, der er forkert, ikke det, der ses:** Forslaget var at lægge stenene på nettets højde. Men nettet var det forkerte, også for bredden (kantet og flere meter ved siden af) og øjenhøjden. Nettets midte flyttet med ned rettede alle tre på én gang.
+- **Mål også det, der ser rigtigt ud:** Øjnene stod 2,05 m over jorden på stranden (0,35 m er Titans krumning over 1.345 m), og isklumpen plaskede lige så meget over søen. Nettet og stenene trak krumningen fra, kameraet gjorde ikke. Det sås først, da nettet passede.
+- **Et skift kan være bedre end en glidning:** Glider nettets midte, "koger" bredden i ca. et sekund (0,3-0,5 % af pixlerne i hvert billede). Skifter den én gang, mens kameraet er højt og i fart, ændrer 1 % sig én gang. Hold det op mod kameraets egen bevægelse (12 % pr. billede), før der vælges.

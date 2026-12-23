@@ -71,19 +71,21 @@ export const LAG_LÆS_GLSL = /* glsl */ `
 // ---------- Nettets vertex-shader ----------
 // R: klodens radius (m), så krumningen kan trækkes fra (1,7 m ved 3,4 km på Mars, 1,7 m ved 2,3 km på Europa).
 // hoved: ekstra uniforms, varyings og funktioner. ekstra: ekstra linjer sidst i main (fx stenenes klynger på Mars).
-export function netVertex({ R, hoved = '', ekstra = '' }) {
+// midte: nettets midte kan flyttes væk fra stedet (uNetMidt), så det også er fint dér, hvor man går hen (Titans strand).
+export function netVertex({ R, hoved = '', ekstra = '', midte = false }) {
   return /* glsl */ `
   attribute vec2 polar;    // vinkel (radianer fra nord mod øst) og afstand (m)
   uniform vec2 uSted;      // stedet i lagenes retninger (m)
   uniform float uH0;       // højden lige under kameraet (m)
-  uniform float uSkridt;   // vinklen mellem to retninger i nettet
+  uniform float uSkridt;   // vinklen mellem to retninger i nettet${midte ? `
+  uniform vec2 uNetMidt;   // nettets midte (øst, nord i m fra stedet)` : ''}
   varying vec2 vEN;
   varying vec3 vRel;       // fra stedet (m): øst, op, syd
   varying vec3 vN;         // normalen (øst, op, syd)
   ${hoved}
   ${LAG_GLSL}
   void main() {
-    vec2 d = vec2(sin(polar.x), cos(polar.x)) * polar.y;
+    vec2 d = vec2(sin(polar.x), cos(polar.x)) * polar.y${midte ? ' + uNetMidt' : ''};
     vec2 en = uSted + d;
     float s = max(polar.y * uSkridt, 0.05);
     float h = hoejde(en, s);
@@ -295,6 +297,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   hvid.needsUpdate = true;
   const u = {
     uSted: { value: new THREE.Vector2() }, uH0: { value: 0 }, uSkridt: { value: (Math.PI * 2) / retninger },
+    uNetMidt: { value: new THREE.Vector2() }, // (0, 0: over stedet. Kun med netVertex({ midte: true }))
     pxH: { value: new THREE.Vector4(1, 4, 16, 174) }, uKamH: { value: 0 },
     uSol: { value: new THREE.Vector3(0, 1, 0) }, uSkygger: { value: 0 },
     uAO: { value: 0 }, uKam: { value: new THREE.Vector3() }, uKamOp: { value: ØJE },
@@ -341,6 +344,8 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
     // ser, i en retning fra midten mellem kameraets egen retning fra midten og blikkets retning. Så kommer kameraets
     // retning med blandt vinklerne (Måner, 10. december 2026: ellers manglede stykker højt oppe over Enceladus, og man
     // så gennem hullet i kloden). Under 0,5 m ved siden af er margenen HALV nok.
+    kamLok.x -= u.uNetMidt.value.x / 1000;
+    kamLok.z += u.uNetMidt.value.y / 1000;
     const n = Math.hypot(kamLok.x, kamLok.z) > 0.0005 ? 5 : 4;
     vinkler.length = n;
     if (n === 5) vinkler[4] = Math.atan2(kamLok.x, -kamLok.z);

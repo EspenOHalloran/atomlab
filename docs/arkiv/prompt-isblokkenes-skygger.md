@@ -1,6 +1,8 @@
 # Prompt: Skyggerne fra isblokkene længere væk på Enceladus og Titan
 
-*Skrevet 23. december 2026 af Småting · Testrettelser (del 2 af punkt 6 "Småt" i [koereplan.md](koereplan.md), brugerens go 23. december 2026). Spor: Småting. Model: Opus, effort: xhigh. Én PR, gren `claude/smaat-isblokke-2` fra `main`. Prøvelistens nummer: **47**. Intet af det her er bygget endnu, og der er ikke taget før-billeder.*
+**Lavet 23. december 2026** (Enceladus i PR #855, Titan i PR'en "Titans sten og skygger").
+
+*Skrevet 23. december 2026 af Småting · Testrettelser (del 2 af punkt 6 "Småt" i [koereplan.md](../koereplan.md), brugerens go 23. december 2026). Spor: Småting. Model: Opus, effort: xhigh. Én PR, gren `claude/smaat-isblokke-2` fra `main`. Prøvelistens nummer: **47**. Intet af det her er bygget endnu, og der er ikke taget før-billeder.*
 
 **Navngiv chatten:** "Småting · Isblokkenes skygger".
 
@@ -8,7 +10,7 @@
 I "Stå på månerne" kaster isblokke længere væk end ca. 10 m på Enceladus og sten længere væk end ca. 4 m på Titan ingen skygge. Det er rettet på Europa (#746). Ret det samme på de to andre, hvor det er fysisk rigtigt. Skyggerne må ikke hoppe eller glide, når tiden går, og ydelsen på Iris Xe og Tab A11 må ikke blive mærkbart dårligere.
 
 ## Læs kun
-Dette, [lige-nu/smaating.md](lige-nu/smaating.md), afsnittet "Blokkene og stenene (3D)" i [kode/maaner-jorden.md](kode/maaner-jorden.md) (punkterne fra "Skyggekortet"), afsnittet "Europas skygger, sidste forsøg" i [erfaringer/staa-paa-maaner-skygger.md](erfaringer/staa-paa-maaner-skygger.md), tjekliste E (de sidste linjer om skyggekort) og F. I `js/maaner/blokke.js`: linje 214-257 (skyggens vertex-shader), 430-600 (kortet og nettene) og 757-841 (`opdater`).
+Dette, [lige-nu/smaating.md](../lige-nu/smaating.md), afsnittet "Blokkene og stenene (3D)" i [kode/maaner-jorden.md](../kode/maaner-jorden.md) (punkterne fra "Skyggekortet"), afsnittet "Europas skygger, sidste forsøg" i [erfaringer/staa-paa-maaner-skygger.md](../erfaringer/staa-paa-maaner-skygger.md), tjekliste E (de sidste linjer om skyggekort) og F. I `js/maaner/blokke.js`: linje 214-257 (skyggens vertex-shader), 430-600 (kortet og nettene) og 757-841 (`opdater`).
 
 ## Det, der er fundet (læst i koden 23. december 2026, ikke afprøvet)
 - **Årsagen:** Kortet har to felter side om side (Enceladus ±58 og ±12 m, Titan ±22 og ±5 m). `renderer.autoClear` tømmer hele kortet, når det nære felt tegnes, så det store er tomt. Kun Europa (`B.halv`) slår det fra (`if (B.halv) renderer.autoClear = false;` i `opdater`).
@@ -26,7 +28,7 @@ Dette, [lige-nu/smaating.md](lige-nu/smaating.md), afsnittet "Blokkene og stenen
 5. **Facit for længden på Enceladus:** Byt `blokSkygge(vRel, 0.01)` i landskabets shader ud med `blokSkyggeP(vRel, 0.1)` med `js` i vagten (nøjagtigt i 3D, ±30 m; `__isMat` er materialet; `blokSkyggeP` kræver `#define BLOK_STEN` før blokkenes GLSL), og hold billederne op mod hinanden.
 6. Mål igen (samme klokker og retninger), og **se på billederne** før og efter. Tablet har ingen blokke i 3D (`BLOKKE_TRIN`), så dér skal intet ændre sig: Tjek det med ét billede.
 7. **Testen** (`tests/maaner-staa.mjs` ca. linje 196): Europa tjekker, at begge felter har skygge (`skyggeFelter()`). Den læser farverne, og på Enceladus og Titan skrives der ingen farve (`colorWrite: false`), så dér skal der en anden vej til, fx samme udsnit over 12 m væk med `uBlokke` 1 og 0. Tjekket skal først fejle uden rettelsen.
-8. `/faerdig`: `kode/maaner-jorden.md` ("Det store felt var tomt" og "Skyggen på jorden springer ikke"), erfaringen, punktet "Sten langt væk kaster ingen skygge" i [Åbne punkter](lige-nu/aabne-punkter.md) (til arkivet), "Ærligt talt" kun hvis noget nyt er snyd, punkt 6 i køreplanen og nr. 47 i prøvelisten (hvad brugeren skal kigge efter på Iris Xe og RTX).
+8. `/faerdig`: `kode/maaner-jorden.md` ("Det store felt var tomt" og "Skyggen på jorden springer ikke"), erfaringen, punktet "Sten langt væk kaster ingen skygge" i [Åbne punkter](../lige-nu/aabne-punkter.md) (til arkivet), "Ærligt talt" kun hvis noget nyt er snyd, punkt 6 i køreplanen og nr. 47 i prøvelisten (hvad brugeren skal kigge efter på Iris Xe og RTX).
 
 ## Rør ikke
 `js/lys.js`, `js/data/lys.js`, `tests/lys.mjs`, `js/vaerksted.js`, `tests/opdagelser.mjs`, `js/data/sider/overblik.js`, `js/kosmos/rumtid.js` og Opdagelserne, mens Lys 4b og Newton N5 kører. Rør heller ikke Europas skygger (orkestratoren har besluttet: ikke flere rettelser, før brugeren har set dem).
