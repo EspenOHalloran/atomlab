@@ -467,6 +467,28 @@ for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [360, 6
   tjek('touch: kortet forrest har en tæt baggrund, og Biblioteket har sin linje som de andre', /gradient/.test(bag) && !/rgba/.test(bag) && await p.evaluate(() => [...document.querySelectorAll('.verden-tekst small')].every((x) => x.textContent.length > 20)), bag);
   await ctx.close();
 }
+// Langsom start: browserens tidsstempel til det første billede kan være ældre end performance.now() (siden var optaget
+// imens). Her er det 3 s ældre. Uden den nedre grænse for dt i scene3d.js blev motivets vægt ca. 40, og baggrunden kridhvid.
+{
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+  const p = await ctx.newPage();
+  await p.addInitScript(() => {
+    window.motivVægte = [];
+    const org = window.requestAnimationFrame.bind(window), set = new Set();
+    window.requestAnimationFrame = (f) => org((t) => {
+      const ny = !set.has(f);
+      set.add(f);
+      f(ny ? t - 3000 : t);
+      const v = window.atomlabTest?.karrusel?.baggrund().vægte;
+      if (v) window.motivVægte.push(Math.max(0, ...Object.values(v)));
+    });
+  });
+  await p.goto(`${ADRESSE}/?test#`);
+  await p.waitForFunction(() => window.motivVægte.length > 20, null, { timeout: RINGEN }).catch(() => {});
+  const v = await p.evaluate(() => window.motivVægte);
+  tjek('langsom start: baggrunden toner ind fra 0 og bliver aldrig for lys, når det første tidsstempel er for gammelt', v.length > 20 && Math.max(...v) <= 1, `${v.length} billeder, største vægt ${Math.max(...v)}`);
+  await ctx.close();
+}
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);
 process.exit(dårlig ? 1 : 0);
