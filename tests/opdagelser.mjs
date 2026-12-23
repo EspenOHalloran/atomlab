@@ -59,8 +59,9 @@ for (const b of byggede()) {
   if (t.OPSLAG.some((o) => o.slags === 'sider')) {
     const sider = t.BOGEN?.sider ?? [];
     const steder = sider.flatMap((s) => s.steder);
-    // Højst fire sider og seks steder. Galilei har fem sider (jeres svar 20. december 2026) og otte steder (tabellen i drejebogen afsnit 7)
-    const [højstSider, højstSteder] = b.id === 'galilei' ? [5, 8] : [4, 6];
+    // Højst fire sider og seks steder. Galilei har fem sider (jeres svar 20. december 2026) og otte steder (tabellen i drejebogen
+    // afsnit 7), og Newton har fire sider og otte steder (hans drejebog afsnit 7)
+    const [højstSider, højstSteder] = { galilei: [5, 8], newton: [4, 8] }[b.id] ?? [4, 6];
     if (!sider.length || sider.length > højstSider || sider.some((s) => !existsSync(PROJEKT + s.fil) || !s.alt || !s.b || !s.h)) fejlListe.push(`${b.id}: siderne`);
     if (!steder.length || steder.length > højstSteder || steder.some((x) => !x.latin || !x.dansk || !x.felter.length
       || x.felter.some(([v, o, br, h]) => v < 0 || o < 0 || br <= 0 || h <= 0 || v + br > 100 || o + h > 100))) fejlListe.push(`${b.id}: de glødende steder`);
@@ -496,6 +497,13 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     t.BRIKKER.map((n) => t.langtTekst(t.svagtFald(n))).join('|') === '294 m|4,9 m|8 cm' && passer.join() === '3600' && t.OMLØB_MIN === 39343
     && afstande.map((r) => m1(t.baneFald(r))).join() === '4.6,4.8,4.9,4.9,5.1' && afstande.map((r) => m1(t.tyngdeFald(r))).join() === '5.5,5.1,4.9,4.8,4.5'
     && t.GÅDE.brikker.length === 3 && t.GÅDE.linjer.svar.length === 3 && !/3\.600|passer/.test(t.GÅDE.linjer.start + t.GÅDE.forord.tekst) && !/kanon|formel/i.test(JSON.stringify(t.GÅDE)), JSON.stringify(afstande.map((r) => [t.baneFald(r), t.tyngdeFald(r)])));
+  // Bogen fra 1687 (N5a): fire sider, otte steder, linje for linje til hver side, tallene fra siderne og links til bøgerne
+  const B = t.BOGEN, stederN = B.sider.flatMap((x) => x.steder), side403 = B.linjer.rækker.filter((q) => q.side === 's403').map((q) => q.latin).join(' ');
+  const [tider, afst] = [[1 + (18 + 28.6 / 60) / 24, 3 + (13 + 17.9 / 60) / 24, 7 + (3 + 59.6 / 60) / 24, 16 + (18 + 5.2 / 60) / 24], [5.578, 8.878, 14.168, 24.968]];
+  tjek('Newtons bog: s. 403, 406, 407 og tegningen fra 1728 med otte steder og linje for linje, tabellen følger Keplers regel, tegningens tekst er engelsk og står "s. 5-7", og Galileis og Huygens\' bøger er linket',
+    B.sider.map((x) => x.id).join() === 's403,s406,s407,bjerget' && stederN.length === 8 && B.sider.every((x) => B.linjer.rækker.some((q) => q.side === x.id)) && B.linjer.rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side))
+    && afst.every((r, i) => side403.includes(String(r).replace('.', ',')) && Math.abs(r ** 3 / tider[i] ** 2 / 55.4 - 1) < 0.003) && /s\. 5-7/.test(B.sider[3].linjer.titel) && B.sider[3].steder.every((x) => x.sprog === 'en') && B.linjer.rækker.filter((q) => q.side === 'bjerget').every((q) => q.sprog === 'en')
+    && stederN.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:galilei,opdagelser:huygens' && !/kanon|ſ/i.test(JSON.stringify([B.intro, B.sider])) && t.GÅDE.videre === 'Se det i bogen fra 1687', JSON.stringify(stederN.map((x) => x.id)));
   tjek('Newtons tur: fire trin med kapitel, to gæt med tre svar, kernesætningen, "stenen" og ingen kanon, og ingen tekst siger, hvad der sker ved 9, 10 og 11 km i sekundet',
     fl?.id === 'stenen-og-maanen' && fl.trin[0].id === 'bjerg' && fl.trin.map((x) => x.id).join() === 'bjerg,rundt,ud,ure' && !fl.trin[2].gæt && /27 døgn/.test(fl.trin[2].så) && fl.trin.every((x) => x.kapitel && x.gør && x.så && x.mere && x.mereSpørg) && !bjerg.gæt && rundt.gæt.valg.length === 3
     && rundt.gæt.valg.every((x) => x.svar) && /samme, som holder Månen i dens bane/.test(fl.kernesætning) && !/kanon|kugle/i.test(alt) && !/\b(9|10|11) km i sekundet/.test(alt)
@@ -1419,6 +1427,23 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.locator('#opdBog .ng-brik').nth(1).focus();
   await page.keyboard.press('Enter');
   tjek('Newtons gåde: "Prøv igen" begynder forfra uden forordet, og brikkerne virker med tastaturet', igen.valgt === -1 && !igen.forord && /løst den før/.test(igen.linje) && (await G()).valgt === 1, JSON.stringify(igen));
+  // Fra gåden til bogen (N5a): de fire sider, et sted med link til Galileis bog og engelsk ved tegningen
+  await O(() => { atomlabTest.opdagelser.scene().startDel2(); atomlabTest.opdagelser.scene().sæt(60); });
+  await page.click('#opdBog .tg-videre:has-text("Se det i bogen fra 1687")', { timeout: 20000 });
+  const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);
+  const bs = (id) => O((x) => { atomlabTest.opdagelser.scene().vælg(x); const f = document.querySelector('#opdBog .bs-forklaring'); return { lang: f.querySelector('.bs-latin').lang, tekst: f.textContent, link: f.querySelector('[data-gaa]')?.dataset.gaa ?? null, boks: document.querySelector('#opdBog .bs-linjer strong').textContent }; }, id);
+  const faner = await O(() => [...document.querySelectorAll('#opdBog .bs-fane')].map((f) => f.textContent).join('|'));
+  const tabel = await bs('tabellen');
+  await O(() => atomlabTest.opdagelser.scene().visSide(3));
+  await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+  const bjergSted = await bs('rundt');
+  await O(() => atomlabTest.opdagelser.scene().visSide(0));
+  await bs('tabellen');
+  await page.click('#opdBog .bs-forklaring [data-gaa="opdagelser:galilei"]');
+  const hosGalilei = await vent(page, () => atomlabTest.opdagelser.vist()?.bog === 'galilei', null, 15000);
+  tjek('Newtons gåde fører til "Bogen fra 1687" med fire faner, tabellen over de fire måner fører til Galileis bog, og tegningen fra 1728 har engelsk tekst og sin egen boks',
+    hentet && faner === 'Galileis måner|Månen slippes|Den samme kraft|Stenen fra bjerget' && tabel.lang === 'la' && tabel.link === 'opdagelser:galilei' && tabel.boks === 'Linje for linje'
+    && bjergSted.lang === 'en' && /return to the mountain/.test(bjergSted.tekst) && !bjergSted.link && /s\. 5-7/.test(bjergSted.boks) && hosGalilei, JSON.stringify({ hentet, faner, tabel, bjergSted, hosGalilei }));
   await ctx.close();
   const r = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
   await vent(r.page, påHylden, null, 15000);

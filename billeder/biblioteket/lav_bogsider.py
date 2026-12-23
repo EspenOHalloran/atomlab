@@ -4,7 +4,7 @@ afsnit "Bogen selv"). Højst fire sider pr. bog (Galilei har fem, jeres svar
 
 Siderne hentes fra en frigivet skanning på archive.org (licensen står i SIDER og i KILDER.md) og gøres mindre:
 1000 px brede og WebP med den kvalitet, der lige holder filen under MAKS (ca. 150-200 KB). Huygens' og Tychos sider
-klippes ikke (Einsteins, Rømers og Galileis gør, se 'udsnit'), så de
+klippes ikke (Einsteins, Rømers, Galileis og Newtons gør, se 'udsnit'), så de
 glødende steder i js/data/opdagelser/<bog>.js (i % af siden) passer til billedet. Laves en side om med et andet
 udsnit, skal stederne måles igen.
 
@@ -91,6 +91,20 @@ BØGER = {
             'gaade-7': {'n': 40, 'udsnit': (240, 2163, 1540, 2303), 'bredde': 900},
             'gaade-10': {'n': 41, 'udsnit': (590, 1933, 1890, 2073), 'bredde': 900},
             'gaade-15': {'n': 43, 'udsnit': (560, 2042, 1860, 2182), 'bredde': 900},
+        },
+    },
+    'newton': {
+        # Philosophiae Naturalis Principia Mathematica (London 1687), Smithsonian Libraries' eksemplar: "CC0 ... public
+        # domain (free of copyright restrictions)" på library.si.edu (docs/fakta-videnskabsfolk/newton.md afsnit 5). I bog III
+        # er side N billedet n(N-3). w1200 giver her 1930 px. Siderne klippes til teksten. Tegningen er fra en anden bog: A
+        # Treatise of the System of the World (London 1728), Wellcome Library (Public Domain Mark), n36, klippet til de fem
+        # ringe (den håndskrevne linje "Page 6." under dem er skåret fra)
+        'arkiv': 'philosophiaenat00newt',
+        'sider': {
+            's403': {'n': 400, 'udsnit': (10, 70, 1690, 2510)},
+            's406': {'n': 403, 'udsnit': (240, 70, 1920, 2510)},
+            's407': {'n': 404, 'udsnit': (0, 50, 1680, 2490)},
+            'bjerget': {'arkiv': 'b30538567', 'n': 36, 'udsnit': (0, 400, 1640, 2224)},
         },
     },
 }

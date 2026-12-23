@@ -314,8 +314,8 @@ function siderHTML(o, b) {
 }
 
 function linjerHTML(b, side) {
-  const l = b.linjer;
-  const rækker = l?.rækker.filter((r) => r.side === side.id) ?? [];
+  const l = { ...b.linjer, ...side.linjer }; // en side kan have sin egen titel og note (Newtons tegning)
+  const rækker = l.rækker?.filter((r) => r.side === side.id) ?? [];
   if (!rækker.length) return '';
   return `<details class="lag-boks bs-linjer" data-lag="bog-linjer"><summary><strong>${esc(l.titel)}</strong> <span class="lag-kort">${esc(l.linje)}</span></summary>`
     + rækker.map((r) => `<div class="bs-række"><p class="bs-hvor">${esc(r.linjer)}</p><p class="bs-latin" lang="${r.sprog ?? b.sprog ?? 'la'}">${esc(r.latin)}</p><p class="bs-dansk">${esc(r.dansk)}</p></div>`).join('')
@@ -338,6 +338,8 @@ function lavSider(felt, bogId, b, rolig, bladrVidere) {
       // Sproget er latin, medmindre bogen eller stedet siger andet (Rømer: engelsk fra 1677, men listen er latin)
       ? `<p class="bs-navn">${esc(sted.navn)}</p><p class="bs-latin" lang="${sted.sprog ?? b.sprog ?? 'la'}"><span class="bs-mærke">${esc(sted.mærke ?? b.stedLatin)}</span> ${esc(sted.latin)}</p>`
         + `<p class="bs-dansk"><span class="bs-mærke">${esc(b.stedDansk)}</span> ${esc(sted.dansk)}</p>`
+        // Et sted kan føre til en anden bog på hylden (Newton: Galileis måner og Huygens' tal, N5a)
+        + (sted.gaa ? `<p><button class="link-knap" data-gaa="${esc(sted.gaa)}">${esc(sted.knap)} ›</button></p>` : '')
       : `<p class="bs-vælg">${esc(b.vælg)}</p>`;
   }
 

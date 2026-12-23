@@ -2083,7 +2083,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .gg-brik:focus-visible { outline: 3px solid #c9a24a; outline-offset: 2px; }
 #opdagelser .gg .tg-side { width: min(100%, 720px); max-height: none; overflow: visible; justify-items: center; grid-auto-rows: max-content; gap: 6px; text-align: center; }
 #opdagelser .gg-brikker[hidden] { display: none; }
-#opdagelser .bo-lag .link-knap { color: inherit; font-size: inherit; } /* et link i "Vil du vide mere?" i bogens blæk (Galilei: Huygens' bog, G3) */
+#opdagelser :is(.bo-lag, .bs-forklaring) .link-knap { color: inherit; font-size: inherit; } /* et link i "Vil du vide mere?" og ved et glødende sted i bogens blæk (Galilei: Huygens' bog, G3, Newton: Galileis bog, N5a) */
 #opdagelser .gg-nat { display: none; margin: 0; font: italic 15px/1.2 var(--bog-skrift); opacity: 0.75; }
 #opdagelser .gg .tg-linje { min-height: 2.5em; margin: 0; display: grid; align-items: center; } /* fast højde, så himlen ikke hopper, når linjen skifter */
 #opdagelser .gg-næste { justify-self: center; min-height: 48px; padding: 0 24px; background: var(--bog-blaek); color: var(--bog-papir); border-color: transparent; }
