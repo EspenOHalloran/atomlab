@@ -9,8 +9,8 @@
 ## PR'erne (én pr. session)
 | PR | Indhold |
 |---|---|
-| **1. Ørsteds bord** (i gang, gren `claude/strom-1`) | Bordet, turens trin 1-3 og et lille laboratorium |
-| **2. Spolen og vindmøllen** | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
+| **1. Ørsteds bord** (lavet 23. december 2026, status prøve) | Bordet, turens trin 1-3 og et lille laboratorium |
+| **2. Spolen og vindmøllen** ([prompten](prompt-strom-2.md)) | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
 | **3. Resten af laboratoriet** | Elektromagneten, Dynamoen og udfordringerne |
 | **4. Links og eftersyn** | Links begge veje (drejebogens afsnit 7), alle størrelser og ydelsen |
 
@@ -28,3 +28,5 @@
 9. **Et tryk på nålen puffer til den.** Det står ingen steder (stilguiden C3).
 10. **"Strøm" er kun understreget i turene** (`kunI` i Ordbogen), for ordet står rigtig mange steder.
 11. **Trin 3:** Nålen løber på en ring med 12 pladser. Når ringen er hel, breder flere ringe sig ud langs ledningen.
+12. **Rækkefølgen af gættene i trin 1** (PR 1b): "Ingenting", "Den drejer til siden", "Den løftes op mod ledningen", så linjen ikke ruller på telefonen på langs.
+13. **Rådet om at prøve selv** (PR 1b, faktatjekket): sammen med en voksen, ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium, og slip efter et par sekunder.
