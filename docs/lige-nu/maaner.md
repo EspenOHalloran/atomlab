@@ -9,11 +9,12 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**22. december 2026: Detaljerne længere ud på Normal** (jeres go samme dag, [prompten](../arkiv/prompt-normal-afstand.md)). Status: **venter på jeres måling på Iris Xe** (Ikke afprøvet). Koster den over 1 ms, rulles den tilbage.
-- **Hvad:** Normal får den kantede støj fra Høj på bakkerne 20-1.000 m væk, så de har flader og knæk i stedet for at være glatte. Flisen længere ud blev prøvet og valgt fra (højst 0,9 % af billedet mod støjens 8 %). Valgt af orkestratoren 22. december 2026, kan ændres af jer.
-- **Hvor det ses:** Europa, når man drejer væk fra Jupiter. Næsten intet på Enceladus, intet på Titan. Tablet og Høj er uændrede.
-- **Kontakten** "Detaljer længere ud" i måleren (`?maal`). Koden: [maaner-jorden.md](../kode/maaner-jorden.md), før og efter: [billedet](../skitser/normal-afstand-22dec.jpg).
-- Før det: Europas skygger (21.-22. december 2026, **godkendt af jer**), nu i [historikken](../arkiv/historik/maaner.md).
+**23. december 2026: Europas snoede streger er blevet til lige rygge** (status **prøve**, nr. 59 i Ikke afprøvet). Før og efter: [billedet](../skitser/europa-rygge-23dec.jpg).
+- **Årsag:** Ryggene var højdekurver i støj, og de slynger og lukker sig ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). **Rettet:** Hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, kun Europa).
+- **Målt (testbrowseren, Normal):** Flimmer som før. Enceladus er pixel for pixel ens. Tiden pr. billede steg ca. 10 % ved 800 m (333 → 367 ms) og 4 % ved 200 m. Testbrowseren har intet grafikkort, så det **skal måles på Tab A11 og Iris Xe**.
+- **Set på billeder:** Høj, tablet og telefon under landingen, stående mod højre, bagud og kl. 12 (tablet) og puslespillet (pc og telefon).
+- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol. På 1280 × 800 med kun grafikken fremme dækker puslespillets billede lidt af tekstboksens overkant (ikke en del af denne ændring).
+- Før det: detaljerne længere ud på Normal (22. december, venter på jeres måling, nr. 16), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.

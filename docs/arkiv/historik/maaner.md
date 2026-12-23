@@ -1,5 +1,10 @@
 # Historik: Måner
 
+**22. december 2026: Detaljerne længere ud på Normal** (jeres go samme dag, [prompten](../prompt-normal-afstand.md)). Status: **venter på jeres måling på Iris Xe** (Ikke afprøvet). Koster den over 1 ms, rulles den tilbage.
+- **Hvad:** Normal får den kantede støj fra Høj på bakkerne 20-1.000 m væk, så de har flader og knæk i stedet for at være glatte. Flisen længere ud blev prøvet og valgt fra (højst 0,9 % af billedet mod støjens 8 %). Valgt af orkestratoren 22. december 2026, kan ændres af jer.
+- **Hvor det ses:** Europa, når man drejer væk fra Jupiter. Næsten intet på Enceladus, intet på Titan. Tablet og Høj er uændrede.
+- **Kontakten** "Detaljer længere ud" i måleren (`?maal`). Koden: [maaner-jorden.md](../../kode/maaner-jorden.md), før og efter: [billedet](../../skitser/normal-afstand-22dec.jpg).
+
 **21. december 2026: Europas skygger, sidste forsøg** (Opus xhigh, plan A, jeres go 21. december: [prompten](../../prompt-europa-skygger.md) og [fortsættelsen](../../prompt-europa-skygger-2.md)), kontrolleret og merget 22. december. Status: **godkendt af jer 22. december 2026** ("skyggerne på europa er fine nu").
 - **Årsagen:** Lyset i skyggen var ens på alle flader, så skyggen blev én flad, mørk farve og lignede et hul.
 - **Rettelsen (kun Europa):** Lyset i skyggen kommer fra den solbeskinnede is på den modsatte side af Solen, så bakkernes form og sprækkerne ses. Skyggerne er ca. dobbelt så lyse, og blokkenes skygger bliver blødere og lysere længere væk. Snyderiet står i "Ærligt talt".
