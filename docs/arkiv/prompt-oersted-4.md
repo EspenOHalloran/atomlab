@@ -1,6 +1,6 @@
 # Prompt: Ørsted Ø3, turens trin 3-4, "Det så du" og laboratoriet
 
-*Skrevet 23. december 2026 efter Ø2 (spor Videnskabsfolkene). Tredje af seks byggetrin (Ø1-Ø6, [drejebogens](drejebog-oersted.md) afsnit 15). Mellemstor opgave, én PR.*
+*Skrevet 23. december 2026 efter Ø2 (spor Videnskabsfolkene). Tredje af seks byggetrin (Ø1-Ø6, [drejebogens](../drejebog-oersted.md) afsnit 15). Mellemstor opgave, én PR.*
 
 **Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Jeres go 23. december 2026: "Det er fine valg, byg bare videre på Ørsted".
 
