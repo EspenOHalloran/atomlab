@@ -209,6 +209,14 @@ export const baneFald = (r) => {
 };
 // Del 1: de tre brikker. Kun 60 · 60 passer
 export const BRIKKER = [60, 60 ** 2, 60 ** 3];
+// Del 2 (N4b): Månens afstand i jordradier, som Newton opregner dem på s. 406. under og skub er navnets plads ved linealen
+export const STEDER = [
+  { navn: 'Tycho', tal: '56½', r: 56.5 },
+  { navn: 'De fleste', tal: '59', r: 59, under: true, skub: -1 },
+  { navn: 'Vendelin', tal: '60', r: 60 },
+  { navn: 'Kopernikus', tal: '60⅓', r: 60 + 1 / 3, under: true, skub: 1 },
+  { navn: 'Kircher', tal: '62½', r: 62.5 },
+];
 // Et fald i ord: "8 cm", "4,9 m" og "294 m"
 export const langtTekst = (m) => (m < 1 ? `${Math.round(m * 100)} cm` : m < 100 ? faldTekst(m) : `${Math.round(m)} m`);
 
@@ -228,7 +236,58 @@ export const GÅDE = {
     // Svarene efter brikkerne: stregen viser det, og linjen siger det uden "forkert" (stilguiden B5)
     svar: ['294 meter! Så ville Månen falde langt mere, end den gør. Tyngden må være svagere.', '60 · 60 = 3.600 gange svagere. Dobbelt så langt væk er tyngden fire gange så svag, og tre gange så langt væk er den ni gange så svag.', 'Kun 8 centimeter. Så ville Månen næsten ikke falde. Så svag er tyngden ikke.'],
   },
-  // Newtons eget argument på s. 407
+  // Broen til del 2 (N4b). jordradier forklares her, for ordet står på linealen
+  bro: { tekst: 'Men det passer kun, hvis Månen er 60 jordradier væk (60 gange så langt fra Jordens midte som os). Var den det? Astronomerne var ikke enige.', knap: 'Hvor langt væk er Månen?' },
+  del2: {
+    alt: 'Månen ligger på en lineal med fem afstande. Under den hænger to streger, og kun enderne kan ses: så langt falder Månen på ét minut, og så langt ville tyngden trække den.',
+    greb: 'Månen på linealen',
+    enhed: 'jordradier væk',
+    skilte: { måne: ['Så langt falder', 'Månen på ét minut'], tyngde: ['Så langt ville', 'tyngden trække den'], snyd: 'Kun stregernes ender er vist, forstørret', jord: 'Jorden' },
+    start: 'I Newtons bog står der fem afstande. Træk Månen langs linealen. Hvor er de to streger lige lange?',
+    // Linjen, når Månen ligger stille: ved et mærke (som STEDER), mellem dem (før og efter 60), og når stregerne mødes
+    svar: {
+      0: 'Tycho sagde 56½. Så ville tyngden trække Månen længere ned, end den falder.',
+      1: 'De fleste sagde 59. Næsten, men tyngden trækker stadig lidt for langt.',
+      3: 'Kopernikus sagde 60⅓. Meget tæt på, men nu trækker tyngden en lille smule for kort.',
+      4: 'Kircher sagde 62½. Så ville tyngden slet ikke trække så langt, som Månen falder.',
+      før: 'Her ville tyngden trække Månen længere ned, end den falder.',
+      efter: 'Her ville tyngden ikke trække så langt, som Månen falder.',
+      mødes: 'Ved 60 mødes de. Og i dag ved vi, at Månen i gennemsnit er 60,3 jordradier væk.',
+    },
+  },
+  // "Se regnestykket" (N4b): Newtons tal fra s. 406-407 og tal fra i dag. linje er i opmærkningen til matte(), hvor \l{nøgle}{…}
+  // er et tal, der glider med til det næste trin. Regnet efter i tests/opdagelser.mjs
+  regn: {
+    titel: 'Se regnestykket',
+    næste: 'Næste trin',
+    forrige: 'Et trin tilbage',
+    forfra: 'Forfra',
+    valg: [
+      {
+        navn: 'Newtons tal',
+        trin: [
+          { linje: '\\l{jord}{123.249.600} fod', tekst: 'Så langt er der rundt om Jorden, målt i franske fod (en fod var 32,5 cm).' },
+          { linje: '\\l{g}{60} \\l{o}{·} \\l{jord}{123.249.600} \\l{lig}{=} \\l{vej}{7.394.976.000} fod', tekst: 'Månen er 60 gange så langt fra Jordens midte. Så er dens vej rundt også 60 gange så lang.' },
+          { linje: '\\l{vej}{7.394.976.000} \\l{o}{÷} \\l{min}{39.343} \\l{lig}{≈} \\l{fart}{188.000} fod', tekst: '27 døgn, 7 timer og 43 minutter er 39.343 minutter. Så langt kommer Månen på ét minut: 61 km.' },
+          { linje: '\\b{\\l{fart}{188.000} · 188.000}{2 · 1.177.000.000} \\l{lig}{≈} \\l{fald}{\\f{svar}{15 fod}}', tekst: 'Så langt falder Månen på det minut: vejen gange sig selv, delt med to gange afstanden til Jordens midte.' },
+          { linje: '\\l{fald}{\\f{svar}{15 fod}} \\l{lig}{=} \\f{svar}{4,9 m}', tekst: 'En sten falder også 15 fod, men på ét sekund. På ét minut ville den nå 60 · 60 gange så langt. Ude ved Månen er tyngden 60 · 60 gange svagere, så det går lige op.' },
+        ],
+        note: 'Helt ærligt: Månens fald bliver 4,88 meter og stenens 4,90, så de er næsten ens. Newton regnede, som om Jorden står stille. Men Månen trækker også lidt i Jorden, og regner man det med, passer det bedst lidt længere ude end 60. Det skrev han selv.',
+      },
+      {
+        navn: 'Tal fra i dag',
+        trin: [
+          { linje: '\\l{afst}{384.400} km', tekst: 'Så langt er Månen i gennemsnit fra Jordens midte. Det er 60,3 jordradier.' },
+          { linje: '2 · π · \\l{afst}{384.400} \\l{lig}{≈} \\l{vej}{2.415.000} km', tekst: 'Så lang er Månens vej rundt om Jorden, når vi tegner den som en cirkel.' },
+          { linje: '\\l{vej}{2.415.000} km \\l{o}{÷} 27,32 døgn \\l{lig}{≈} \\l{fart}{1.023} m/s', tekst: 'Månen farer af sted med godt en kilometer i sekundet.' },
+          { linje: '\\b{\\l{fart}{1.023} · 1.023}{2 · 384.400.000} \\l{lig}{≈} \\l{fald}{\\f{svar}{0,00136 m}}', tekst: 'Så langt falder den på ét sekund: kun 1,4 millimeter.' },
+          { linje: '\\l{fald}{\\f{svar}{0,00136 m}} · 60 · 60 \\l{lig}{≈} \\f{svar}{4,9 m}', tekst: 'Et minut er 60 sekunder, og så falder den 60 · 60 gange så langt. Det er lige så langt, som en sten falder på ét sekund.' },
+        ],
+        note: 'Helt ærligt: Månens bane er ikke en helt rund cirkel. Afstanden skifter mellem ca. 356.000 og 407.000 km.',
+      },
+    ],
+  },
+  // Newtons eget argument på s. 407. Kommer til sidst, efter del 2
   efter: { titel: 'Hvad nu hvis det var to forskellige kræfter?', tekst: 'Så ville begge trække i stenen, og den ville falde dobbelt så hurtigt. Det gør den ikke, skrev Newton. Altså er det den samme kraft.' },
   løstFør: 'du har løst den før ✓',
   igen: 'Prøv igen',

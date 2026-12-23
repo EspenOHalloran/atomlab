@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Newton N4).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Newton N4b).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026, nat): Newton N4, gåden "Månetesten", del 1** ([koden](../kode/opdagelser-newton.md), Opus høj). Efter turen fører "Regn efter som Newton ›" til side 3: Hvor meget svagere er tyngden ude ved Månen? Man trækker en brik op til den tomme streg. 60 gange giver 294 meter, og stregen ryger ud over kanten. 60 · 60 · 60 gange giver 8 cm. Kun 60 · 60 giver 4,9 meter, og så mødes de to streger med det samme segl som i turen. Turens trin 4 røber ikke længere svaret. Status prøve (Ikke afprøvet nr. 42). **Del 2 og regnestykket er delt ud i N4b.**
+**Senest lavet (23. december 2026, morgen): Newton N4b, resten af gåden "Månetesten"** ([koden](../kode/opdagelser-newton.md), Opus høj). Når 60 · 60 er fundet, fører "Hvor langt væk er Månen? ›" til del 2: Månen flyver op på en lineal med de fem afstande fra Newtons bog (Tycho, de fleste, Vendelin, Kopernikus og Kircher), og man trækker den, til de to streger er lige lange. Det sker kun ved 60. Så kommer ✓, boksen om de to kræfter og "Se regnestykket" med Newtons tal og tal fra i dag, ét trin ad gangen. Status prøve (Ikke afprøvet nr. 42, nu hele gåden).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -15,7 +15,7 @@
    **Rumtid → Einsteins bog:** Orkestratoren sagde ja 22. november 2026: "Einsteins egen side fra 1915 ›" står i `videre` i `js/kosmos/rumtid.js` og åbner bogen ved "1915: Tyngden" (skrevet i [solsystemet.md](solsystemet.md)).
 
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
-5. **Newton** (bog nr. 10): N1-N4 er lavet (forsiden, hele turen og gådens del 1). **Næste er N4b, gådens del 2 og regnestykket**, i en ny session med [prompt-newton-4b.md](../prompt-newton-4b.md) (Opus, høj). Så N5 (siderne og "Om Newton"). **N4b-N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
+5. **Newton** (bog nr. 10): N1-N4b er lavet (forsiden, hele turen og hele gåden). **Næste er N5, siderne fra 1687 og "Om Newton"**, i en ny session med [prompt-newton-5.md](../prompt-newton-5.md) (Opus, høj). **N5 må ikke køre samtidig med PR 7** i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 6. **Derefter** venter Ørsted, Curie, Bohr og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
