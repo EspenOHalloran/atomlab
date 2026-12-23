@@ -188,3 +188,6 @@
 
 **Løst 23. december 2026** (kilden var ren, det var billedværktøjet, se [rodårsagen](../erfaringer/rodaarsager-grafik.md)):
 - **Lodrette striber på Mount Sharp i Gale (set 23. december 2026, ikke rettet):** Svage lodrette striber i lyset på bjergets side, når man flyver til Gale. Rillerne skjulte dem før. De ligger i selve højdekortet (`mars-gale-hoejde-2k.png`, fx søjle 1318-1387, op til 12 trin), formentlig fra kildens baner. Forslag: glat søjlerne i billedværktøjet, der laver kortet.
+
+**Løst 23. december 2026 (Småting · Forsidens hvide baggrund ved langsom start):** `dt` i `js/scene3d.js` kan ikke længere blive negativ, og testen `karrusel` tjekker det. Se [erfaringen](../erfaringer/tid-timere-tilstand.md).
+- **Forsidens baggrund kan blive kridhvid i nogle sekunder ved en langsom start** (fundet 23. december 2026 i skitsen til forsiden B, 9 af 15 billeder): `dt` i `js/scene3d.js` (linjen `Math.min(0.05, (nu - sidst) / 1000)`) har ingen nedre grænse og kan blive negativ i det første billede. Den samme linje står på `main`, men fejlen kom ikke i to forsøg dér. **Ikke rettet på `main`.** Rettelsen er én linje (`Math.max(0, …)`) og er prøvet på grenen `claude/forsiden-b-skitse`.

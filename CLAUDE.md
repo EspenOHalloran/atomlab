@@ -84,6 +84,7 @@ Der kører ofte flere sessioner samtidig. Næsten alle merge-konflikter var i de
 - Test altid i telefon- og tabletstørrelse, når layoutet ændres. Paneler, der kan rulles, får klassen `mere`.
 - Fænomenerne bruger `dt` og `tid` fra `opdater(dt, tid)`, ikke `performance.now()`, så de står stille under pause.
 - Navne i shaderkode må kun have ASCII-tegn (ikke æ, ø og å).
+- **Alt nyt 3D vurderes til Blender** (jeres regel 23. december 2026: "Fra nu af skal al nu 3d vurderes om det med fordel kunne laves i blender. Du vurderer."): Claude afgør det selv, før der bygges, efter [listen i blender.md](docs/erfaringer/blender.md), og skriver valget og grunden i planen eller PR'en.
 - Nye planeter og måner bruger kontakten "Navne" fra `js/solsystem/navne.js`, kameraets rejse (`rejse.js`) og flybyen (`flyby.js`).
 - Konstanter, der hænger sammen med noget andet, står i `docs/kode/` (fx `BAKKE` i Stjerneovnen). Ændres de, skal det andet også ændres eller måles igen.
 - Nye gemte data (localStorage) skrives i `docs/kode/gemte-data.md`.
