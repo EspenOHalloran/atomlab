@@ -14,13 +14,13 @@ Navngiv chatten "Orkestrator · 23. december (14)". Læs [prompt-orkestrator.md]
 3. Send de kørende sessioner dit id, og skriv til den forrige orkestrator, at det er gjort. Så sletter den sine tjek og arkiverer sig selv. **Start ingen session, før I har aftalt, hvem der starter den** (fejlen i nat: to sessioner på `claude/lys-4b`).
 
 ## Målet og forbruget
-Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. Ugegrænsen (80 % brugt kl. 03.55) nulstilles først **24. december kl. 22.00 dansk tid**. Målt i nat: ca. 3 procentpoint af ugen pr. 40 minutter med tre sessioner. Gør det, der er i gang, færdigt, før nyt startes. Efter fristen startes intet nyt uden brugeren.
+Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. Ugegrænsen (84 % brugt kl. 05.39) nulstilles først **24. december kl. 22.00 dansk tid**. Målt i nat: ca. 3 procentpoint af ugen pr. 40 minutter med tre sessioner. Gør det, der er i gang, færdigt, før nyt startes. Efter fristen startes intet nyt uden brugeren.
 
 ## Køen (én ad gangen pr. spor)
 1. **Lys og farver PR 4b, del 2:** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`. Den står stille, til **brugeren selv** skriver "fortsæt" i dens chat (tilladelsessystemet afviser et go fra en anden session). Gå ikke uden om det med en ny session. Derefter Strøm og magneter PR 1.
-2. **Færre gæt PR 7** (Bøgerne) kører fra kl. 05.35. Ikke samtidig med Newton.
-3. **Newton N5** ([prompt-newton-5.md](prompt-newton-5.md)), når PR 7 er merget, og brugeren har åbnet `iiif.wellcomecollection.org` og `wellcomecollection.org` (anmodning med `update_environment`, når brugeren er vågen).
-4. **Gåderne:** "Hvad var der før Big Bang?" bygges fra kl. 05.15 (prøve nr. 44).
+2. **Newton N5** ([prompt-newton-5.md](prompt-newton-5.md)), når brugeren har åbnet `iiif.wellcomecollection.org` og `wellcomecollection.org` (anmodning med `update_environment`, når brugeren er vågen). Færre gæt er helt færdig og spærrer ikke mere.
+3. **Strøm og magneter PR 1,** når Lys og farver PR 4b er merget.
+4. **Gåderne:** mørk energi og "Hvad var der før Big Bang?" er lavet. Tyngdekraften i det allermindste kræver et go og en drejebog.
 5. **"Småt"** (punkt 6 i [koereplan.md](koereplan.md)). Big Bang med plasmaet venter, til I har set Stjerneovnen ([review-3d.md](review-3d.md)).
 - Næste ledige nummer på prøvelisten: 46.
 
