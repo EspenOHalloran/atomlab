@@ -358,7 +358,7 @@ function linjerHTML(b, side) {
 }
 
 // Styrer et opslag af slags 'sider' og giver { fjern(), test }
-function lavSider(felt, bogId, b, rolig, bladrVidere) {
+function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
   const husk = valgtSide.get(bogId) ?? { side: 0, sted: null };
   let levende = true;
   const billede = felt.querySelector('.bs-billede');
@@ -411,8 +411,9 @@ function lavSider(felt, bogId, b, rolig, bladrVidere) {
       billede.insertAdjacentHTML('beforeend', s.steder.flatMap((x) => x.felter.map(([v, o, br, h]) =>
         `<button class="bs-glød" data-sted="${x.id}" aria-pressed="${x.id === husk.sted}" aria-label="${esc(x.navn)}" style="left:${v}%;top:${o}%;width:${br}%;height:${h}%"></button>`)).join(''));
       billede.classList.remove('henter');
-      // De andre sider hentes bagefter, så fanerne skifter med det samme
-      for (const a of b.sider) hentSide(a).catch(() => {});
+      // De andre sider hentes bagefter, så fanerne skifter med det samme. Med b.hentVedTryk venter de på en tablet eller
+      // telefon, til man trykker på fanen (Ørsted Ø5)
+      if (!(lav && b.hentVedTryk)) for (const a of b.sider) hentSide(a).catch(() => {});
     }).catch(() => {
       if (levende) billede.querySelector('.bs-henter').textContent = 'Siden kunne ikke hentes.';
     });
@@ -575,7 +576,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     if (o.slags === 'forside' && !rolig) animerVignet(ramme);
     ramme.scrollTop = 0;
     if (o.slags === 'scene' && lavScene) scene = lavScene(o, ramme.querySelector('.bog-scene'));
-    else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1));
+    else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1), lav);
     else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig });
     else if (o.slags === 'om') scene = lavOm(ramme.querySelector('.bog-om-opslag'), tekster.OM);
     // Portrættet toner ind, når det er hentet (ingen tom ramme, der blinker)
