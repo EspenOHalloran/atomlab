@@ -1,61 +1,80 @@
 // Årstiderne: Jorden på sin bane om Solen. Aksen hælder ca. 23,4° og peger samme vej hele året.
-// Man går frem trin for trin (jævndøgn og solhverv) og kan bagefter selv vælge datoen med en skyder.
-// Panelet viser dagens længde og Solens højde ved middag fire steder. Tallene regnes ud i js/data/solbane.js
-// for de rigtige steder (de passer med almanakkerne inden for få minutter, se tests/aarstider.mjs).
+// Man går frem trin for trin (jævndøgn og solhverv) og kan altid selv trække i datoen i kortet øverst i scenen.
+// Det første wow er: Det samme bundt lys bliver smurt ud over 4½ gange så meget jord om vinteren (lysbundtet i trin 3 og 5).
+// Kortet viser dagens længde og Solens højde i Danmark og Australien, og panelet viser fire steder. Tallene regnes ud i
+// js/data/solbane.js for de rigtige steder (de passer med almanakkerne inden for få minutter, se tests/aarstider.mjs).
+// Byggeklodserne (lysbundtet, stråler, akser, de fire kloder og kameraets plads) ligger i aarstider-dele.js.
 
 import * as THREE from 'three';
 import { sted, gå } from '../sideknap.js';
 import { stjerne, skilt } from './faelles.js';
+import { verden, ROLIG } from '../scene3d.js';
 import { lavJorden, overflade } from './jorden.js';
+import { lavAkse, AKSE_TOP, lavKloder, lavLysbundt, lavSkilt, lavStråler, pasIRude, pxVed1, retningAf } from './aarstider-dele.js';
 import { HÆLDNING, dagIÅret, dagIDag, datoTekst, måned, dagslængde, middagshøjde, afstand, solensLængde, timerTekst } from '../data/solbane.js';
 
 const BANE = 12; // Jordens bane i animationen (1 astronomisk enhed)
 const JORD_R = 1.8;
 const RAD = Math.PI / 180;
 const OMDREJNING = 9; // sekunder for én omdrejning af Jorden i animationen
+const MIDDAG = 5; // sekunder, Jorden står stille, når det er middag i Danmark
+const GLID = 2.4; // sekunder, Jorden er om at glide til det næste trins dato
+const BUNDT = 0.3; // lysbundtets bredde
+const OMGANG = Math.PI * 2;
 
 // De fire steder i panelet: navn, by, bredde og længde i grader (nord og øst er positive) og farve.
-// skub = [øst, nord]: navnet flyttes lidt, så Danmark, Nordgrønland og N ikke står oven i hinanden.
+// skub = [øst, nord]: navnet flyttes lidt, så Danmark og N ikke står oven i hinanden. Kun Danmark og Australien står i scenen.
 const STEDER = [
-  { navn: 'Danmark', by: 'København', bredde: 55.68, længde: 12.57, farve: '#ffd166', skub: [0.55, -0.2] },
-  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0] },
-  { navn: 'Ækvator', by: 'Singapore', bredde: 1.35, længde: 103.82, farve: '#9dff9d', skub: [0, 0] },
-  { navn: 'Nordgrønland', by: 'Ilulissat', bredde: 69.22, længde: -51.1, farve: '#ff9de2', skub: [-0.6, 0.05] },
+  { navn: 'Danmark', by: 'København', bredde: 55.68, længde: 12.57, farve: '#ffd166', skub: [0.55, -0.2], iScenen: true },
+  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0], iScenen: true },
+  { navn: 'Ækvator', by: 'Singapore', bredde: 1.35, længde: 103.82, farve: '#9dff9d' },
+  { navn: 'Nordgrønland', by: 'Ilulissat', bredde: 69.22, længde: -51.1, farve: '#ff9de2' },
 ];
 
 // Årstiden et sted (som DMI regner dem: vinter er december-februar, forår marts-maj osv.)
 const NORD = ['vinter', 'vinter', 'forår', 'forår', 'forår', 'sommer', 'sommer', 'sommer', 'efterår', 'efterår', 'efterår', 'vinter'];
 const SYD = ['sommer', 'sommer', 'efterår', 'efterår', 'efterår', 'vinter', 'vinter', 'vinter', 'forår', 'forår', 'forår', 'sommer'];
-function årstid(sted, n, kort = false) {
-  if (Math.abs(sted.bredde) < 10) return kort ? 'varmt hele året' : 'ingen sommer og vinter';
+function årstid(sted, n) {
+  if (Math.abs(sted.bredde) < 10) return 'ingen sommer og vinter';
   return (sted.bredde > 0 ? NORD : SYD)[måned(n)];
 }
 
-// Trinene: dag i året, og om kameraet skal være tæt på Jorden (og fra hvilken retning)
+// De fire dage, hvor Jorden står ved et jævndøgn eller et solhverv (kloderne på banen og mærkerne på skyderen)
+const DAGE = [
+  { n: dagIÅret(3, 20), kort: '20. marts' },
+  { n: dagIÅret(6, 21), kort: '21. juni', afstand: true },
+  { n: dagIÅret(9, 23), kort: '23. sept.' },
+  { n: dagIÅret(12, 21), kort: '21. dec.', afstand: true },
+];
+const JUNI = DAGE[1].n;
+
+// Trinene: dag i året, om kameraet skal være tæt på Jorden (og fra hvilken retning), og om lysbundtet rammer Danmark.
+// Kameraet ser fra den samme side i juni og december, vinkelret på Solens retning. Så peger aksen samme vej i begge, og
+// lyset rammer jorden i sin rigtige vinkel.
 const TRIN = [
   {
     titel: 'Jorden og Solen', dag: null, tæt: false,
-    tekst: 'Jorden kredser om Solen på et år. Aksen hælder ca. 23,4° og peger hele tiden samme vej ud i rummet. Det giver årstiderne.',
+    tekst: 'Er det varmt i juni, fordi vi er tæt på Solen? Se på de to afstande.',
   },
   {
-    titel: 'Forår i nord', dag: dagIÅret(3, 20), tæt: true, retning: [1, 0.35, 0],
-    tekst: 'Ingen af polerne hælder mod Solen, så grænsen mellem dag og nat går gennem begge poler. Dag og nat er ca. 12 timer overalt: forårsjævndøgn.',
+    titel: 'Forår i nord', dag: DAGE[0].n, tæt: true, retning: [1, 0.35, 0],
+    tekst: 'Det er ikke afstanden. Det er aksen: I marts hælder ingen af polerne mod Solen (forårsjævndøgn).',
   },
   {
-    titel: 'Sommer i nord', dag: dagIÅret(6, 21), tæt: true, retning: [0, 0.3, 1],
-    tekst: 'Nordpolen hælder mod Solen: sommer i nord og vinter i Australien. Solen står højt, så lyset rammer mere lige ned og varmer mere. Og dagene er lange.',
+    titel: 'Sommer i nord', dag: JUNI, tæt: true, retning: [0, 0.3, 1], bundt: true,
+    tekst: 'Nordpolen hælder mod Solen. Lyset rammer Danmark stejlt og samler sig på et lille stykke jord.',
   },
   {
-    titel: 'Efterår i nord', dag: dagIÅret(9, 23), tæt: true, retning: [1, 0.35, 0],
-    tekst: 'Aksen peger stadig samme vej, men Jorden er nu på den anden side af Solen. Igen hælder ingen af polerne mod Solen: efterårsjævndøgn.',
+    titel: 'Efterår i nord', dag: DAGE[2].n, tæt: true, retning: [1, 0.35, 0],
+    tekst: 'Aksen peger stadig samme vej, og igen hælder ingen af polerne mod Solen: efterårsjævndøgn.',
   },
   {
-    titel: 'Vinter i nord', dag: dagIÅret(12, 21), tæt: true, retning: [0, 0.3, 1],
-    tekst: 'Nordpolen hælder væk fra Solen: vinter i nord og sommer i Australien. Men Jorden er tættest på Solen i januar. Så det er ikke afstanden, der giver årstiderne.',
+    titel: 'Vinter i nord', dag: DAGE[3].n, tæt: true, retning: [0, 0.3, 1], bundt: true,
+    tekst: 'Nordpolen hælder væk fra Solen. Det samme lys spredes ud over 4½ gange så meget jord.',
   },
   {
     titel: 'Prøv selv', dag: null, tæt: false,
-    tekst: 'Vælg selv datoen med skyderen under Styr. Jo længere fra ækvator, jo større er forskellen mellem sommer og vinter.',
+    tekst: 'Træk i datoen. Kan du finde en dag, hvor Danmark og Australien har næsten lige lange dage?',
   },
 ];
 
@@ -82,7 +101,7 @@ export default {
   ],
   // Teksten i højre panel (siden i lag, U3 i docs/plan-ux.md)
   side: {
-    kort: 'Jordens akse hælder ca. 23,4° og peger hele tiden samme vej ud i rummet, mod Nordstjernen. Det giver årstiderne. Gå frem trin for trin, og vælg bagefter selv datoen under Styr.',
+    kort: 'Jordens akse hælder ca. 23,4° og peger hele tiden samme vej ud i rummet, mod Nordstjernen. Det giver årstiderne. Gå frem trin for trin, og træk selv i datoen øverst i billedet.',
     emner: [
       {
         titel: 'Hvorfor holder de jul om sommeren i Australien?',
@@ -108,46 +127,53 @@ export default {
       <p><b>Hvorfor er juli varmere end 21. juni?</b> Land og hav er længe om at blive varme og om at køle af igen. Derfor er det som regel varmest i juli og august og koldest i januar og februar, lidt efter solhverv.</p>
       <p><b>Lidt over 12 timer ved ækvator:</b> I Singapore er dagen mellem ca. 12 t 03 min og 12 t 12 min hele året. Den er lidt over 12 timer, fordi luften bøjer sollyset, så man kan se Solen et par minutter, før den egentlig er over horisonten, og et par minutter efter den er gået ned. Og dagen regnes fra Solens øverste kant.</p>`,
     billeder: '<p>Billederne af Jorden er fra NASA. Jorden om dagen er sat sammen af satellitbilleder fra 2004, én måned for hver årstid, så man kan se sneen komme og gå, når du flytter datoen. Byernes lys om natten er fra 2016.</p>',
-    ærligt: '<p>Solen og Jorden er tegnet alt for store i forhold til banen. Solen er ca. 109 gange bredere end Jorden, og afstanden mellem dem er ca. 11.700 gange Jordens bredde. I virkeligheden går der ca. 365 døgn, mens Jorden kommer én tur rundt om Solen. Tallene i panelet er regnet ud for de rigtige steder med den rigtige hældning, fra solopgang til solnedgang. Skyerne er de samme hele året. Bjergene er gjort højere, og luften om Jorden er tegnet ca. 10 gange tykkere end i virkeligheden. Ellers kunne man ikke se dem.</p>',
+    ærligt: '<p>Solen og Jorden er tegnet alt for store i forhold til banen. Solen er ca. 109 gange bredere end Jorden, og afstanden mellem dem er ca. 11.700 gange Jordens bredde. I virkeligheden går der ca. 365 døgn, mens Jorden kommer én tur rundt om Solen. Tallene i panelet er regnet ud for de rigtige steder med den rigtige hældning, fra solopgang til solnedgang. Skyerne er de samme hele året. Bjergene er gjort højere, og luften om Jorden er tegnet ca. 10 gange tykkere end i virkeligheden. Ellers kunne man ikke se dem. Stykket jord i Danmark er tegnet kæmpestort, og Solens lys rammer i virkeligheden hele dagsiden på én gang. Jorden holder heller ikke pause, når det er middag i Danmark. Det gør den kun her, så du kan nå at se lyset.</p>',
   },
 
-  lav(gruppe, { fase, kamera, opdaterKnapper, forklaring, toplag, verden }) {
+  lav(gruppe, { fase, kamera, opdaterKnapper, forklaring, toplag }) {
     // ---------- Solen ----------
     const sol = stjerne(2, '#fff1b8', '#ff8a20', new THREE.Color(2.2, 1.6, 0.7), 2.6, { styrke: 1.5 });
     gruppe.add(sol);
 
-    // ---------- Banen med datoer ----------
+    // ---------- Overblikket: banen og fire kloder, hvis akser peger samme vej (skjult tæt på Jorden) ----------
     const banePunkter = [];
     for (let n = 1; n <= 365; n += 2) banePunkter.push(jordPlads(n));
-    gruppe.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(banePunkter), new THREE.LineBasicMaterial({ color: 0x8fa4d8, transparent: true, opacity: 0.35, depthWrite: false })));
-    // Skiltene på banen vises kun i oversigten (tæt på Jorden fylder de for meget)
-    const baneSkilte = new THREE.Group();
-    for (const [m, d, tekst] of [[3, 20, '20. marts'], [6, 21, '21. juni'], [9, 23, '23. september'], [12, 21, '21. december']]) {
-      const s = skilt(tekst, '#cfe0ff', 1.5);
-      s.position.copy(jordPlads(dagIÅret(m, d))).multiplyScalar(1.3).setY(-0.8);
-      baneSkilte.add(s);
+    const baneMat = new THREE.LineBasicMaterial({ color: 0x8fa4d8, transparent: true, opacity: 0.35, depthWrite: false });
+    const bane = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(banePunkter), baneMat);
+    gruppe.add(bane);
+    const aksen = new THREE.Vector3(Math.sin(HÆLDNING * RAD), Math.cos(HÆLDNING * RAD), 0); // peger samme vej hele året
+    // Hvor meget Jorden skal være drejet, for at det er middag i Danmark på dag n
+    const hjælp = new THREE.Vector3();
+    function middagsDrej(n) {
+      jordPlads(n, hjælp).negate().normalize();
+      const x = hjælp.x * Math.cos(HÆLDNING * RAD) - hjælp.y * Math.sin(HÆLDNING * RAD); // i klodens hældning
+      return Math.atan2(-hjælp.z, x) - STEDER[0].længde * RAD;
     }
-    gruppe.add(baneSkilte);
+    const kloder = lavKloder(DAGE.map(({ n, afstand: vis }) => ({
+      n,
+      drej: middagsDrej(n),
+      linjer: [
+        { tekst: datoTekst(n), farve: '#dbe4fb', stor: 1.1 },
+        { tekst: `${årstid(STEDER[0], n)} i Danmark`, farve: '#ffd166' },
+        ...(vis ? [{ tekst: `${Math.round(afstand(n))} mio. km`, farve: '#9fc4ff' }] : []),
+      ],
+    })), jordPlads, 1.45, HÆLDNING);
+    gruppe.add(kloder.gruppe);
 
     // ---------- Jorden (js/kosmos/jorden.js): aksen hælder mod +x og peger samme vej hele året ----------
+    // (laves efter de fire kloder, for bjælken "Henter Jorden …" følger den sidste, og den ses i alle trin)
     const { klode: jord, hældning, omdrejning, breddeCirkel, sætLys, sætDato: jordSætDato } = lavJorden(JORD_R, { hældning: HÆLDNING });
     gruppe.add(jord);
     sætLys(new THREE.Vector3(0, 0, 0), 2); // Solen i midten
+    const nord = skilt('N', '#c8d4f0', 0.5);
+    nord.position.set(0, JORD_R * AKSE_TOP + 0.32, 0);
+    hældning.add(lavAkse(JORD_R), nord, breddeCirkel(0, 0xffffff, 0.3), breddeCirkel(66.56, 0x9fd3ff, 0.4), breddeCirkel(-66.56, 0x9fd3ff, 0.4));
 
-    // Aksen med N for nord, ækvator og polarcirklerne
-    const akse = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -JORD_R * 1.5, 0), new THREE.Vector3(0, JORD_R * 1.5, 0)]),
-      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }),
-    );
-    const nord = skilt('N', '#ffffff', 0.5);
-    nord.position.set(0, JORD_R * 1.5 + 0.45, 0);
-    hældning.add(akse, nord, breddeCirkel(0, 0xffffff, 0.35), breddeCirkel(66.56, 0x9fd3ff, 0.45), breddeCirkel(-66.56, 0x9fd3ff, 0.45));
-
-    // De fire steder: en lysende prik og et navn, som drejer med Jorden. Navnene tegnes oven på kloden (så de ikke
-    // bliver skåret af ved kanten), men skjules, når stedet er på bagsiden.
+    // Danmark og Australien: en prik og et navn, som drejer med Jorden. Navnene tegnes oven på kloden (så de ikke
+    // bliver skåret af ved kanten), men skjules, når stedet er på bagsiden, og i overblikket (der er de for små).
     const navne = [];
-    for (const s of STEDER) {
-      const prik = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(s.farve).multiplyScalar(1.6) }));
+    for (const s of STEDER.filter((x) => x.iScenen)) {
+      const prik = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: s.farve }));
       prik.position.copy(overflade(s.bredde, s.længde, JORD_R * 1.01));
       const navn = skilt(s.navn, s.farve, 0.42);
       const b = s.bredde * RAD, l = s.længde * RAD;
@@ -157,92 +183,255 @@ export default {
       navn.material.depthTest = false;
       navn.renderOrder = 2;
       omdrejning.add(prik, navn);
-      navne.push({ prik, navn });
+      navne.push({ prik, navn, danmark: s === STEDER[0] });
     }
 
-    // ---------- Sollyset tæt på Jorden: stråler fra Solen hen mod Jorden, så man kan se, hvor Solen er ----------
-    // (I gruppen peger +x fra Solen mod Jorden. Gruppen følger Jorden og drejes hvert billede.)
-    const solLys = new THREE.Group();
-    const strålePunkter = [];
-    const pile = [];
-    for (const y of [-1.1, 0, 1.1]) {
-      for (const z of [-1.1, 0, 1.1]) {
-        strålePunkter.push(new THREE.Vector3(-4.8 * JORD_R, y * JORD_R, z * JORD_R), new THREE.Vector3(-1.9 * JORD_R, y * JORD_R, z * JORD_R));
-        pile.push([-1.9 * JORD_R, y * JORD_R, z * JORD_R]);
-      }
-    }
-    const lysFarve = 0xffd27a;
-    solLys.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(strålePunkter), new THREE.LineBasicMaterial({ color: lysFarve, transparent: true, opacity: 0.45, depthWrite: false })));
-    const pilGeo = new THREE.ConeGeometry(0.09, 0.3, 10).rotateZ(-Math.PI / 2); // spidsen peger mod +x (mod Jorden)
-    const pilMat = new THREE.MeshBasicMaterial({ color: lysFarve, transparent: true, opacity: 0.7, depthWrite: false });
-    for (const [x, y, z] of pile) {
-      const pil = new THREE.Mesh(pilGeo, pilMat);
-      pil.position.set(x, y, z);
-      solLys.add(pil);
-    }
-    const lysSkilt = skilt('Lys fra Solen', '#ffd27a', 0.5);
-    lysSkilt.position.set(-2.3 * JORD_R, 1.45 * JORD_R, 0);
-    solLys.add(lysSkilt);
-    solLys.visible = false;
-    gruppe.add(solLys);
-    const xAkse = new THREE.Vector3(1, 0, 0);
+    // ---------- Sollyset tæt på Jorden (js/kosmos/aarstider-dele.js) ----------
+    const lys = new THREE.Group(); // følger Jorden, men hælder og drejer ikke med
+    const stråler = lavStråler(JORD_R);
+    const bundt = lavLysbundt(JORD_R, STEDER[0].bredde, BUNDT);
+    const bundtSkilt = lavSkilt();
+    const lysSkilt = lavSkilt([{ tekst: 'Lys fra Solen', farve: '#e8bd6c' }]);
+    lys.add(stråler.gruppe, bundt.gruppe, bundtSkilt.sprite, lysSkilt.sprite);
+    gruppe.add(lys);
+    const pletIJuni = BUNDT / Math.sin(middagshøjde(STEDER[0].bredde, JUNI) * RAD);
 
     // ---------- Tilstand ----------
     const idagNr = dagIDag();
     let trin = 0;
     let dag = idagNr;
     let visDag = idagNr; // den dag, Jorden er tegnet ved (glider hen mod dag langs banen)
+    let glid = null; // { fra, til, t }: Jorden glider langsomt til et trins dato, så man ser lyset flytte sig
     let tæt = false;
     let selv = false; // man har selv flyttet skyderen
+    let nær = 0; // 0 = overblikket, 1 = tæt på (toner banen og kloderne)
+    let tid = 0; // glimtene i lyset
 
-    const tabel = document.createElement('div');
-    tabel.className = 'aarstid-kort';
-    toplag().append(tabel);
+    // Middag i Danmark: ekstra er, hvor langt Jorden er drejet efter middag (0-2π)
+    let ekstra = 0;
+    let middag = 'fri'; // 'fri' (drejer hele tiden), 'til' (på vej til middag), 'står' eller 'omgang'
+    let ur = 0;
+    let bundtLys = 0; // 0-1, toner
+    let vækst = 1; // pletten vokser fra størrelsen i juni, når man kommer til vinter
+    let trukket = false; // datoen er lige trukket (så må Jorden dreje til middag, også under pause)
+    let kørte = true; // kørte opdater() i sidste billede? (ellers er der pause)
+    const medBundt = () => tæt && (selv || Boolean(TRIN[trin].bundt));
+
+    // ---------- Kortet øverst i scenen: datoen med skyder og dagens lys to steder ----------
+    const kort = document.createElement('div');
+    kort.className = 'aarstid-kort';
+    const mærke = (n) => `calc(9px + (100% - 18px) * ${((n - 1) / 364).toFixed(4)})`; // (midten af skyderens knap)
+    kort.innerHTML = `<b class="ak-dato"></b>
+      <input class="aarstid-dato" type="range" min="1" max="365" step="1" aria-label="Dato">
+      <div class="ak-mærker" aria-hidden="true">${DAGE.map((d) => `<span style="left:${mærke(d.n)}">${d.kort}</span>`).join('')}</div>
+      ${STEDER.filter((s) => s.iScenen).map((s) => `<div class="ak-sted" data-sted="${s.navn}">
+        <span class="ak-navn"><span class="farveprik" style="background:${s.farve}"></span>${s.navn} <small></small></span>
+        <span class="ak-døgn" aria-hidden="true"><i></i></span>
+        <span class="ak-tal levende-tal"><span><b class="ak-timer"></b> lys</span><span class="ak-prik"> · </span><span>Solen <b class="ak-højde"></b> over horisonten kl. middag</span></span>
+      </div>`).join('')}`;
+    toplag().append(kort);
+    const datoFelt = kort.querySelector('.ak-dato');
+    const skyder = kort.querySelector('.aarstid-dato');
+    const steder = STEDER.filter((s) => s.iScenen).map((s) => {
+      const r = kort.querySelector(`[data-sted="${s.navn}"]`);
+      return { s, årstid: r.querySelector('small'), lys: r.querySelector('i'), timer: r.querySelector('.ak-timer'), højde: r.querySelector('.ak-højde') };
+    });
+    skyder.addEventListener('input', () => {
+      dag = Number(skyder.value);
+      glid = null;
+      trukket = true;
+      if (!selv) {
+        selv = true;
+        if (tæt) stilKamera();
+        // (i det sidste trin beder teksten allerede om at trække)
+        if (trin < TRIN.length - 1) fase('Din egen dato', 'Du bestemmer datoen nu. Tryk på "Næste", når du vil videre.', [trin + 1, TRIN.length]);
+      }
+      if (medBundt()) {
+        if (middag === 'står') ur = MIDDAG;
+        else middag = 'til';
+      }
+      panel();
+    });
 
     function panel() {
       const d = ((Math.round(dag) - 1 + 365) % 365) + 1; // dag kan være et kommatal, mens Jorden kører rundt i første trin
-      // Det lille kort øverst i 3D-billedet
-      const rækker = STEDER.map((s) => {
-        const timer = dagslængde(s.bredde, d);
-        const h = middagshøjde(s.bredde, d);
-        const dagTekst = timer >= 24 ? 'midnatssol' : timer <= 0 ? 'mørketid' : timerTekst(timer);
-        return `<tr><td><span class="farveprik" style="background:${s.farve}"></span>${s.navn}</td><td>${årstid(s, d, true)}</td><td>${dagTekst}</td><td>${h > 0 ? `${Math.round(h)}°` : 'under horisonten'}</td></tr>`;
-      }).join('');
-      tabel.innerHTML = `<b>${datoTekst(d)}</b> · ${afstand(d).toFixed(1).replace('.', ',')} mio. km fra Solen<table><tr><th></th><th>Årstid</th><th>Dagens længde</th><th>Sol ved middag</th></tr>${rækker}</table>`;
+      datoFelt.textContent = datoTekst(d);
+      skyder.setAttribute('aria-valuetext', datoTekst(d));
+      for (const x of steder) {
+        const timer = dagslængde(x.s.bredde, d);
+        x.årstid.textContent = årstid(x.s, d);
+        x.timer.textContent = timerTekst(timer);
+        x.højde.textContent = `${Math.round(middagshøjde(x.s.bredde, d))}°`;
+        x.lys.style.left = `${((12 - timer / 2) / 24) * 100}%`;
+        x.lys.style.width = `${(timer / 24) * 100}%`;
+      }
 
       const linjer = STEDER.map((s) => {
         const timer = dagslængde(s.bredde, d);
         const h = middagshøjde(s.bredde, d);
-        const dagTekst = timer >= 24 ? 'Midnatssol: Solen går ikke ned' : timer <= 0 ? 'Mørketid: Solen står ikke op' : `Dagens længde: ${timerTekst(timer)} · Solen ved middag: ${Math.round(h)}° oppe`;
+        const dagTekst = timer >= 24 ? 'Midnatssol: Solen går ikke ned' : timer <= 0 ? 'Mørketid: Solen står ikke op' : `Dagens længde: ${timerTekst(timer)} · Solen ved middag: ${Math.round(h)}° over horisonten`;
         return `<li data-sted="${s.navn}"><span class="farveprik" style="background:${s.farve}"></span><span><b>${s.navn}</b> (${s.by}) · ${årstid(s, d)}<br><span class="sted-tal">${dagTekst}</span></span></li>`;
       }).join('');
       forklaring(`<p><b>${datoTekst(d)}</b> · Afstand til Solen: ${afstand(d).toFixed(1).replace('.', ',')} mio. km</p><ul class="sted-liste">${linjer}</ul>`);
     }
 
-    // Kameraet: tæt på Jorden (med Solen ved siden af) eller hele banen oppefra
-    function stilKamera(flyv = false) {
-      baneSkilte.visible = !tæt;
-      solLys.visible = tæt;
+    // ---------- Kameraet: hele banen eller tæt på Jorden, passet ind mellem kortet og linjen ----------
+    // Turen måles fra Jorden (tæt på) eller fra Solen (overblikket), så Jorden bliver i billedet, mens den glider.
+    let tur = null; // { t, varighed, fra: { mål, az, el, afstand }, til: … }
+    let skalStille = true; // stilles i det næste billede, når kortet og linjen har fået deres plads
+    let rudeNøgle = '';
+    let rudeTid = 0;
+    let rørt = false; // man har selv drejet eller zoomet
+    let solAz = 0; // Solens retning sidst (når man trækker, drejer kameraet med den)
+    const NUL = new THREE.Vector3();
+    const base = () => (tæt ? jord.position : NUL);
+    const vedStart = () => { rørt = true; tur = null; };
+    verden.styring.addEventListener('start', vedStart);
+    const stilKamera = () => { skalStille = true; };
+
+    // Den frie plads i px fra hullets midte (y opad): under kortet eller ved siden af det
+    function ruder() {
+      const h = verden.hul;
+      const k = kort.getBoundingClientRect();
+      const bund = verden.vindue?.querySelector('.vindue-bund')?.getBoundingClientRect();
+      const mx = h.left + h.width / 2, my = h.top + h.height / 2, luft = 10;
+      const lav = (l, t, r, b) => ({ x0: l + luft - mx, x1: Math.max(l + 90, r - luft) - mx, y0: my - Math.max(t + 90, b - luft), y1: my - t - luft });
+      const nede = bund?.height ? bund.top : h.top + h.height;
+      if (!k.height) return [lav(h.left, h.top, h.left + h.width, nede)];
+      return [lav(h.left, k.bottom, h.left + h.width, nede), lav(k.right, h.top, h.left + h.width, nede)];
+    }
+    const nøgleAf = (r) => r.map((x) => [x.x0, x.x1, x.y0, x.y1].map((v) => Math.round(v / 8)).join()).join('|') + `|${innerWidth}x${innerHeight}`;
+    const bogstaver = () => (innerWidth < 900 || innerHeight < 500 ? 13 : 16); // skiltenes bogstaver i px
+    const azAf = (v) => Math.atan2(v.x, v.z);
+    const kortest = (a) => a - OMGANG * Math.round(a / OMGANG);
+
+    // Finder kameraets plads for det, der skal ses nu: { mål (i forhold til base()), az, el, afstand }
+    function findPlads() {
+      const muligheder = ruder();
+      let bedst = null;
+      const prøv = (rude, az, el, punkter) => {
+        // Skiltene har en fast størrelse i px, så de fylder mere i rummet, jo længere væk kameraet er: prøv tre gange
+        let px = 30, p;
+        for (let i = 0; i < 4; i++) {
+          p = pasIRude(punkter(bogstaver() / px, az, el), az, el, rude);
+          px = pxVed1() / p.afstand;
+        }
+        if (!bedst || p.afstand < bedst.afstand) bedst = { ...p, az, el, str: bogstaver() / px };
+      };
       if (tæt) {
         const t = TRIN[trin];
-        let retning = t.tæt && !selv ? t.retning : null;
-        if (!retning) {
-          // Fra siden, så Solen er til højre eller venstre, og grænsen mellem dag og nat kan ses
-          const p = jordPlads(dag).normalize();
-          retning = [-p.z + p.x * 0.15, 0.35, p.x + p.z * 0.15];
+        const solRet = azAf(jordPlads(dag, hjælp).negate());
+        let az, el = 17 * RAD;
+        if (t.tæt && !selv) {
+          az = Math.atan2(t.retning[0], t.retning[2]);
+          el = Math.atan(t.retning[1]);
+        } else {
+          // Vinkelret på Solens retning, på den side, kameraet er nærmest
+          const nu = azAf(hjælp.copy(verden.kamera.position).sub(verden.styring.target));
+          az = Math.abs(kortest(nu - solRet - Math.PI / 2)) < Math.PI / 2 ? solRet + Math.PI / 2 : solRet - Math.PI / 2;
         }
-        kamera({ retning, radius: JORD_R * 2.5, mål: jordPlads(dag).toArray(), drej: false, flyv });
+        const solSide = Math.sign(Math.sin(solRet - az)) || 1; // Solen til højre (1) eller venstre (-1) i billedet
+        const R = JORD_R;
+        for (const rude of muligheder) {
+          prøv(rude, az, el, (str) => {
+            const ud = R * 1.12 + str * (medBundt() ? 9.6 : 7.4); // skiltet ved siden af kloden
+            const v = (x, y) => new THREE.Vector3(Math.cos(az) * x, y, -Math.sin(az) * x);
+            return [v(-solSide * R * 1.06, 0), v(solSide * ud, 0), v(0, R * AKSE_TOP + 0.35), v(0, -R * 1.1)];
+          });
+        }
       } else {
-        kamera({ retning: [0.15, 0.9, 1], radius: 17, mål: [0, 0, 0], drej: false, flyv });
+        for (const rude of muligheder) {
+          for (const grader of [30, 36, 42, 50, 58]) {
+            prøv(rude, 0.08, grader * RAD, (str, az, el) => {
+              const op = retningAf(az, el - Math.PI / 2).negate();
+              const p = [];
+              for (const k of kloder.kloder) {
+                const linjer = k.skilt.tekst().length;
+                const c = k.plads;
+                for (const x of [-1, 1]) {
+                  p.push(new THREE.Vector3(c.x + x * k.r * 1.2, c.y, c.z));
+                  p.push(new THREE.Vector3(c.x + x * str * 4.9, c.y, c.z).addScaledVector(op, -k.r * 1.12 - str * (linjer * 1.24 + 0.4)));
+                }
+                p.push(new THREE.Vector3(c.x + 0.65 * k.r, c.y + k.r * 1.5, c.z));
+              }
+              return p;
+            });
+          }
+        }
+      }
+      return bedst;
+    }
+
+    function startTur() {
+      skalStille = false;
+      const r = ruder();
+      rudeNøgle = nøgleAf(r);
+      const til = findPlads();
+      const { kamera: k, styring: s } = verden;
+      const nu = hjælp.copy(k.position).sub(s.target);
+      const afst = nu.length();
+      tur = {
+        t: 0, varighed: glid ? GLID : 1.3,
+        fra: { mål: s.target.clone().sub(base()), az: azAf(nu), el: Math.asin(nu.y / afst), afstand: afst },
+        til,
+      };
+      til.az = tur.fra.az + kortest(til.az - tur.fra.az); // den korteste vej rundt
+      verden.målAfstand = null; // (zoomMod må ikke trække i den anden retning)
+      verden.styring.autoRotate = false;
+      rørt = false;
+      for (const k2 of kloder.kloder) k2.skilt.størrelse(til.str);
+      if (tæt) { bundtSkilt.størrelse(til.str); lysSkilt.størrelse(til.str); }
+    }
+
+    const ret = new THREE.Vector3(), OP = new THREE.Vector3(0, 1, 0);
+    function kørKamera(dt) {
+      const { kamera: k, styring: s } = verden;
+      // Man trækker selv i datoen tæt på Jorden: Kameraet drejer med Solen, så lyset ses fra siden hele året
+      const az = azAf(hjælp.copy(jord.position).negate());
+      const drej = selv && tæt ? kortest(az - solAz) : 0;
+      solAz = az;
+      if (skalStille) startTur();
+      if (tur) {
+        if (drej && tur.t > 0) for (const x of [tur.fra, tur.til]) { x.az += drej; x.mål.applyAxisAngle(OP, drej); }
+        tur.t = ROLIG ? 1 : Math.min(1, tur.t + dt / tur.varighed);
+        const e = tur.t * tur.t * (3 - 2 * tur.t);
+        const { fra, til } = tur;
+        s.target.lerpVectors(fra.mål, til.mål, e).add(base());
+        retningAf(fra.az + (til.az - fra.az) * e, fra.el + (til.el - fra.el) * e, ret);
+        k.position.copy(s.target).addScaledVector(ret, fra.afstand + (til.afstand - fra.afstand) * e);
+        if (tur.t >= 1) tur = null;
+      } else if (tæt) {
+        // Følger Jorden (og drejer med Solen), også når man selv har drejet billedet
+        ret.copy(k.position).sub(s.target).applyAxisAngle(OP, drej);
+        s.target.sub(jordFør).applyAxisAngle(OP, drej).add(jord.position);
+        k.position.copy(s.target).add(ret);
+      }
+      // Kortet, linjen eller skærmen har skiftet størrelse: pas billedet ind igen (ikke, når man selv har drejet)
+      rudeTid += dt;
+      if (rudeTid > 0.4 && !tur) {
+        rudeTid = 0;
+        if (!rørt && nøgleAf(ruder()) !== rudeNøgle) skalStille = true;
       }
     }
 
+    // ---------- Trinene ----------
     function visTrin() {
       const t = TRIN[trin];
       fase(t.titel, t.tekst, [trin + 1, TRIN.length]);
-      if (t.dag) dag = t.dag;
+      if (t.dag) {
+        // Fra et trin til et andet går Jorden den vej, årstiderne kommer (fra juni over efteråret til december)
+        let frem = t.dag - visDag;
+        if (!tæt) frem -= 365 * Math.round(frem / 365);
+        glid = ROLIG || Math.abs(frem) < 0.5 ? null : { fra: visDag, frem, t: 0 };
+        dag = t.dag;
+      } else glid = null;
       tæt = t.tæt;
-      datoSkyder.værdi = dag;
+      trukket = false;
+      if (!medBundt()) middag = 'fri';
+      else if (middag === 'står') ur = MIDDAG;
+      else middag = 'til';
+      vækst = trin === 4 && bundtLys < 0.5 && !ROLIG ? 0 : 1;
+      skyder.value = dag;
       tætKontakt.til = tæt;
       opdaterKnapper();
       stilKamera();
@@ -264,69 +453,157 @@ export default {
       visTrin();
     }
 
-    // Trinene står i bjælken (trin() nedenfor), og Jorden drejer, når tiden går (tidsknappen)
-    const datoSkyder = {
-        skyder: true, navn: 'Dato', min: 1, max: 365, værdi: dag, vis: datoTekst,
-        ændring: (v) => {
-          dag = v;
-          if (!selv) {
-            selv = true;
-            fase('Du vælger selv datoen', 'Følg dagens længde i tabellen (på telefonen: i teksten om årstiderne). Jo længere fra ækvator, jo større er forskellen mellem sommer og vinter.');
-          }
-          if (tæt) stilKamera();
-          panel();
-        },
+    // Trinene står i bjælken (trin() nedenfor), datoen i kortet, og Jorden drejer, når tiden går (tidsknappen)
+    const tætKontakt = {
+      tekst: 'Tæt på Jorden', til: tæt,
+      skift: (t) => {
+        tæt = t;
+        middag = medBundt() ? 'til' : 'fri';
+        vækst = 1;
+        stilKamera();
+      },
     };
-    const tætKontakt = { tekst: 'Tæt på Jorden', til: tæt, skift: (t) => { tæt = t; stilKamera(); } };
-    const styring = [datoSkyder, tætKontakt];
+
+    // Jorden drejer. Med bundtet: hen til middag i Danmark, pause, en omgang og pause igen.
+    function kørMiddag(dt) {
+      if (middag === 'fri') ekstra = (ekstra + (dt * OMGANG) / OMDREJNING) % OMGANG;
+      else if (middag === 'til') {
+        const rest = ekstra ? OMGANG - ekstra : 0;
+        ekstra += Math.min(rest, dt * (0.5 + rest * 2.4));
+        if (ROLIG || OMGANG - ekstra < 0.004 || !ekstra) { ekstra = 0; middag = 'står'; ur = MIDDAG; }
+      } else if (middag === 'står') {
+        ur -= dt;
+        if (ur <= 0) { middag = 'omgang'; ur = 0; }
+      } else {
+        ur += dt / OMDREJNING;
+        const e = Math.min(1, ur);
+        ekstra = OMGANG * (e - Math.sin(e * OMGANG) / OMGANG); // blød start og slutning
+        if (e >= 1) { ekstra = 0; middag = 'står'; ur = MIDDAG; }
+      }
+      const mål = medBundt() && (middag === 'står' || (middag === 'til' && OMGANG - ekstra < 0.25)) ? 1 : 0;
+      bundtLys = ROLIG ? mål : bundtLys + Math.max(-dt / 0.5, Math.min(dt / 0.5, mål - bundtLys));
+      if (vækst < 1 && bundtLys > 0.6) vækst = Math.min(1, vækst + dt / 2);
+    }
+
+    const solRet = new THREE.Vector3(), jordFør = new THREE.Vector3(), op = new THREE.Vector3(), tilHøjre = new THREE.Vector3();
+    const halve = (x) => { const h = Math.round(x * 2) / 2; return `${Math.floor(h)}${h % 1 ? '½' : ''}`; };
+    // Lyset på Jorden og skiltene ved det
+    function tegnLys() {
+      lys.position.copy(jord.position);
+      solRet.copy(jord.position).negate().normalize();
+      const v = nær > 0.5 ? (nær - 0.5) * 2 : 0;
+      stråler.sæt(solRet);
+      stråler.tænd(v, tid);
+      const e = vækst * vækst * (3 - 2 * vækst);
+      bundt.sæt(solRet, aksen, e, pletIJuni);
+      bundt.tænd(bundtLys * v, tid);
+      // Skiltene står ved siden af kloden på Solens side: teksten går væk fra kloden
+      tilHøjre.setFromMatrixColumn(verden.kamera.matrixWorld, 0);
+      const anker = solRet.dot(tilHøjre) > 0 ? 0 : 1;
+      for (const s of [bundtSkilt, lysSkilt]) s.sprite.center.x = anker;
+      const h = middagshøjde(STEDER[0].bredde, visDag);
+      const gange = bundt.tilstand.længde / pletIJuni;
+      bundtSkilt.sæt([
+        { tekst: 'Danmark kl. middag:', farve: '#ffd166' },
+        { tekst: `Solen ${Math.round(h)}° oppe`, farve: '#ffd166', stor: 1.15 },
+        { tekst: gange < 1.25 ? 'Lyset samles på lidt jord' : `Samme lys på ${halve(gange)} × så meget jord`, farve: '#c8d4f0', stor: 0.85 },
+      ]);
+      const under = Math.min(bundt.tilstand.midt.y - 0.3, JORD_R * 0.9);
+      bundtSkilt.sprite.center.y = 1;
+      bundtSkilt.sprite.position.copy(solRet).multiplyScalar(JORD_R * 1.12).setY(under);
+      bundtSkilt.sprite.material.opacity = bundtLys * v;
+      bundtSkilt.sprite.visible = bundtLys * v > 0.01;
+      lysSkilt.sprite.center.y = 1;
+      lysSkilt.sprite.position.copy(solRet).multiplyScalar(JORD_R * 1.12).setY(-JORD_R * 0.86);
+      lysSkilt.sprite.material.opacity = v;
+      lysSkilt.sprite.visible = v > 0.01;
+    }
 
     nulstil();
+    kamera({ retning: [0.08, 0.6, 1], radius: 17, drej: false }); // (skallen flyver ind, og så passer kørKamera billedet ind)
 
-    const plads = new THREE.Vector3();
-    const hjælp = new THREE.Vector3();
     let panelUge = -1;
     return {
-      styring,
-      test: { jordPlads: () => jord.position.toArray() }, // kun til tests
+      styring: [tætKontakt],
+      stop: () => verden.styring.removeEventListener('start', vedStart),
+      // Kun til tests
+      test: {
+        jordPlads: () => jord.position.toArray(),
+        bundt: () => ({ ...bundt.tilstand, normal: bundt.tilstand.normal.toArray(), midt: bundt.tilstand.midt.toArray(), lys: bundtLys, juni: pletIJuni, middag }),
+        stråler: () => stråler.ender.map((p) => p.length() / JORD_R),
+        danmark: () => { const p = new THREE.Vector3(); navne[0].prik.getWorldPosition(p); return p.sub(jord.position).normalize().toArray(); },
+        skilte: () => kloder.kloder.map((k) => k.skilt.tekst()),
+        kloder: () => kloder.kloder.map((k) => k.klode.visible && kloder.gruppe.visible),
+        // Klodernes og Jordens midte og top i px på skærmen (så testen kan se, at de er fri af kortet og linjen)
+        påSkærmen: () => {
+          const liste = tæt ? [[jord.position, JORD_R]] : kloder.kloder.map((k) => [k.plads, k.r]);
+          return liste.map(([p, r]) => {
+            const q = p.clone().project(verden.kamera), o = p.clone().addScaledVector(op, r).project(verden.kamera);
+            return { x: ((q.x + 1) / 2) * innerWidth, y: ((1 - q.y) / 2) * innerHeight, r: (Math.abs(o.y - q.y) / 2) * innerHeight };
+          });
+        },
+      },
       trin: () => ({ nr: trin, ialt: TRIN.length, navn: TRIN[trin].titel, næste: trin < TRIN.length - 1 ? TRIN[trin + 1].titel.toLowerCase() : '', gå: gåTrin, forfra: nulstil }),
       // Når tiden går: Jorden drejer, og i første trin kører den rundt om Solen
       opdater(dt) {
+        kørte = true;
+        tid += dt;
         // I første trin kører Jorden rundt om Solen (et år på ca. 24 sekunder), så man kan se, at aksen peger samme vej hele året.
-        // Tabellen og panelet skrives kun om én gang om ugen i animationen (ellers forsvinder ordforklaringerne hele tiden).
+        // Kortet og panelet skrives kun om én gang om ugen i animationen (ellers forsvinder ordforklaringerne hele tiden).
         if (trin === 0 && !selv) {
           dag = ((dag - 1 + (dt * 365) / 24) % 365) + 1;
+          skyder.value = dag;
           const uge = Math.floor(dag / 7);
           if (uge !== panelUge) {
             panelUge = uge;
             panel();
-            datoSkyder.sæt?.(Math.round(dag));
           }
         }
-        omdrejning.rotation.y += (dt * Math.PI * 2) / OMDREJNING;
+        if (glid) glid.t = Math.min(1, glid.t + dt / GLID);
+        kørMiddag(dt);
       },
       // Hvert billede, også under pause (så Jorden følger skyderen)
       altid(dt) {
-        // Jorden glider langs banen hen til datoen (den korteste vej rundt, og hurtigt, så skyderen føles direkte)
-        let forskel = dag - visDag;
-        if (forskel > 182.5) forskel -= 365;
-        if (forskel < -182.5) forskel += 365;
-        visDag += Math.abs(forskel) < 0.05 ? forskel : forskel * (1 - Math.exp(-dt * 5));
-        visDag = ((visDag - 1 + 365) % 365) + 1;
-        jord.position.copy(jordPlads(visDag, plads));
-        jordSætDato(visDag); // sne og grønt efter årstiden (når der er billeder)
-        // Sollyset peger fra Solen mod Jorden
-        if (solLys.visible) {
-          solLys.position.copy(jord.position);
-          solLys.quaternion.setFromUnitVectors(xAkse, hjælp.copy(jord.position).normalize());
+        if (!kørte && trukket && middag !== 'omgang') kørMiddag(middag === 'står' ? Math.min(dt, Math.max(0, ur - 1)) : dt); // pause: kun hen til middag
+        kørte = false;
+        if (glid) {
+          const e = glid.t * glid.t * (3 - 2 * glid.t);
+          visDag = glid.fra + glid.frem * e;
+          if (glid.t >= 1) glid = null;
+        } else {
+          // Jorden glider langs banen hen til datoen (den korteste vej rundt, og hurtigt, så skyderen føles direkte)
+          const forskel = dag - visDag - 365 * Math.round((dag - visDag) / 365);
+          visDag += ROLIG || Math.abs(forskel) < 0.05 ? forskel : forskel * (1 - Math.exp(-dt * 7));
         }
-        // Navne på bagsiden af Jorden skjules (lige bag kanten må de gerne stå, for de stikker ud over kloden)
+        visDag = ((((visDag - 1) % 365) + 365) % 365) + 1;
+        jordFør.copy(jord.position);
+        jordPlads(visDag, jord.position);
+        jordSætDato(visDag); // sne og grønt efter årstiden (når der er billeder)
+        omdrejning.rotation.y = middagsDrej(visDag) + ekstra;
+        kørKamera(dt);
+        // Overblikket toner væk, når man går tæt på
+        const mål = tæt ? 1 : 0;
+        nær = ROLIG ? mål : nær + Math.max(-dt / 0.8, Math.min(dt / 0.8, mål - nær));
+        baneMat.opacity = 0.35 * (1 - nær);
+        bane.visible = nær < 0.99;
+        verden.kamera.updateMatrixWorld();
+        op.setFromMatrixColumn(verden.kamera.matrixWorld, 1);
+        kloder.sæt(1 - nær, jord.position, JORD_R, op);
+        tegnLys();
+        // Navne på bagsiden af Jorden skjules (lige bag kanten må de gerne stå, for de stikker ud over kloden).
+        // Danmarks navn er væk, mens bundtets skilt siger det.
         const k = verden.kamera.position;
-        for (const { prik, navn } of navne) {
+        jord.updateMatrixWorld(true);
+        for (const { prik, navn, danmark } of navne) {
           prik.getWorldPosition(hjælp);
           const ux = hjælp.x - jord.position.x, uy = hjælp.y - jord.position.y, uz = hjælp.z - jord.position.z;
           const kx = k.x - hjælp.x, ky = k.y - hjælp.y, kz = k.z - hjælp.z;
-          navn.visible = (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
+          const styrke = nær * (danmark ? 1 - bundtLys : 1);
+          prik.visible = styrke > 0.01;
+          navn.material.opacity = styrke;
+          navn.visible = styrke > 0.01 && (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
         }
+        nord.visible = nær > 0.5;
       },
     };
   },
