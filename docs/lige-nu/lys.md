@@ -7,6 +7,9 @@
 
 **Ikke afprøvet af jer:** nr. 25 (trin 1-3 og laboratoriet), nr. 28 (trin 4), nr. 32 (det nye laboratorium), nr. 34 (de mørke streger), nr. 36 (udfordringerne) og nr. 37 (elektronens trin) i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt. På testmaskinen koster neon (12 streger) op til 15 % mere end hydrogen. Dykket gennem sværmen koster det samme som resten.
 
+## I gang: Bordet fra Blender (23. december 2026)
+Session 1 er færdig på grenen `claude/lys-blender` (ingen PR endnu): Modellen kan ses med `?lysbord=blender`, bagt med `--hurtig`. Regnbuen og stregerne er målt lige så tydelige som i dag. **Næste:** session 2 (måling, test, sammenligning og PR) med [prompt-lys-blender-2.md](../prompt-lys-blender-2.md) og [prompt-lys-blender-1.md](../prompt-lys-blender-1.md).
+
 ## Næste
 **Delen er hel og venter på prøven** (numrene ovenfor). Strøm og magneter har fået sit eget spor ([strom.md](strom.md)).
 

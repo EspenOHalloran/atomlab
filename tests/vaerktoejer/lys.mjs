@@ -35,6 +35,9 @@ const SCENER = {
   'trin-glimt': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 6.65, vent: 0 },
   'trin-rød': { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 7.5, vent: 0 },
   'trin-kort': { gør: (l) => { l.startTrin(); l.spol(4); for (const i of [3, 2, 1, 0]) { l.vælgFald(i); l.spol(7); } }, s: 0.1 },
+  taetkilde: { gør: (l) => { l.vælgSalt('natrium'); l.spol(5); l.vælgKilde('lampe'); }, s: 5, kamera: [[-8.6, 4.6, 7.6], [-4.6, 0.9, 0.6]] },
+  taetflamme: { gør: (l) => { l.vælgSalt('lithium'); l.vælgKilde('flamme'); }, s: 6, kamera: [[-7.6, 3.6, 4.4], [-3.4, 1.2, -0.4]] },
+  taetprisme: { gør: (l) => l.vælgKilde('lampe'), s: 5, kamera: [[-2.6, 3.4, 5.2], [0.3, 1.2, -0.8]] },
   lab: { gør: (l) => { for (const x of ['natrium', 'lithium', 'kalium']) { l.vælgSalt(x); l.spol(5); } l.vælgKilde('lampe'); }, s: 5 },
 };
 const [størrelse = 'pc', ...navne] = process.argv.slice(2);
@@ -58,6 +61,20 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   }
   await p.waitForTimeout(1000);
   await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
+  // kamera: [plads, mål] i bordets egne koordinater, tæt på (uden skilte og paneler)
+  if (s.kamera) {
+    await p.addStyleTag({ content: '#lys * { visibility: hidden !important; }' });
+    await p.evaluate(async (k) => {
+      const { verden } = await import('/js/scene3d.js');
+      verden.renderer.setAnimationLoop(null);
+      verden.kamera.clearViewOffset();
+      verden.kamera.position.set(...k[0]);
+      verden.kamera.lookAt(...k[1]);
+      verden.kamera.updateMatrixWorld();
+      verden.komponist.render(0);
+      setInterval(() => verden.komponist.render(0), 400);
+    }, s.kamera);
+  }
   await p.waitForTimeout(s.vent ?? 1800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}${process.env.BLENDER ? '-blender' : ''}.png` });
   console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));

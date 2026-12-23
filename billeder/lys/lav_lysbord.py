@@ -39,9 +39,11 @@ VAEG_DREJ = math.atan2(-math.cos(BOEJ), math.sin(BOEJ))  # som væg.rotation.y
 LAMPEN = {'pos': (-6.0, 9.0, 5.5), 'mod': (-2.2, 0.0, -0.4), 'vinkel': 0.7, 'r': 0.6, 'styrke': 3.3}
 
 LAK = (0.020, 0.030, 0.034)  # føddernes mørke, blålige lak
+PLADE = (0.20, 0.23, 0.29)  # prismets plade: mørkt stål, for en lys plade tog blikket fra regnbuen
+MSTANG = (0.86, 0.71, 0.34)  # stænger af messing (STANG fra det fælles blev grønlig i det køligere lys her)
 SORT = (0.012, 0.013, 0.016)
 KOLD = (0.50, 0.68, 0.98)  # stål, der står lodret
-PORCELAEN = (0.62, 0.65, 0.72)
+PORCELAEN = (0.86, 0.88, 0.93)
 BLAA = (0.030, 0.075, 0.30)
 SKAFT = (0.20, 0.085, 0.035)
 
@@ -57,7 +59,7 @@ def ringplade(form, zh, y0, y1, hul, x0, x1, tone):
     form.til(v, f, tone)
 
 
-def stang(form, r, y0, y1, pos=(0, 0, 0), akse='y', tone=STANG, n=20):
+def stang(form, r, y0, y1, pos=(0, 0, 0), akse='y', tone=MSTANG, n=20):
     form.drejet(rund([(0, y0), (r, y0, r * 0.2), (r, y1, r * 0.2), (0, y1)], 1), n, pos, akse, tone)
 
 
@@ -110,7 +112,7 @@ def lav_dele():
     l, m = par_af('prisme')
     c = (0, 0, 0.12)  # trekantens tyngdepunkt
     l.drejet(rund([(0, 0.05), (0.80, 0.05, 0.02), (0.82, 0.10, 0.03), (0.78, 0.20, 0.04), (0.42, 0.28, 0.08), (0.34, 0.44, 0.10), (0.42, 0.60, 0.06), (0.60, 0.68, 0.03), (0, 0.68)]), 56, c, tone=LAK)
-    m.drejet(rund([(0, 0.68), (0.96, 0.68, 0.012), (1.0, 0.70, 0.015), (1.0, 0.775, 0.02), (0.97, 0.796, 0.012), (0, 0.796)]), 72, c, tone=STAAL)
+    m.drejet(rund([(0, 0.68), (0.96, 0.68, 0.012), (1.0, 0.70, 0.015), (1.0, 0.775, 0.02), (0.97, 0.796, 0.012), (0, 0.796)]), 72, c, tone=PLADE)
     m.drejet(rund([(0.33, 0.41), (0.375, 0.42, 0.01), (0.375, 0.46, 0.01), (0.33, 0.47)]), 48, c, tone=MESSING)
     for px, pz in ((0.8, -0.34), (-0.8, -0.34), (0.0, 1.0456)):
         q = np.array([px, pz - 0.12])
@@ -192,8 +194,12 @@ def lav_dele():
     ydre = rund([(0, 0.035), (0.20, 0.035), (0.215, 0.0, 0.01), (0.255, 0.0, 0.01), (0.265, 0.045, 0.015), (0.40, 0.155, 0.08), (0.475, 0.32)])
     kant = [(0.482, 0.335), (0.494, 0.362), (0.488, 0.374), (0.472, 0.374)]
     indre = rund([(0.462, 0.360), (0.37, 0.20, 0.08), (0.24, 0.10, 0.06), (0, 0.09)])
-    for p, t in ((ydre + kant[:1], PORCELAEN), (kant + indre[:1], BLAA), (indre, PORCELAEN)):
-        l.drejet(p, 44, tone=t)
+    # (ét lukket stykke, ellers vender siderne forkert. Kanten får sin farve bagefter)
+    p = ydre + kant + indre
+    l.drejet(p, 44, tone=PORCELAEN)
+    for i in range(len(l.t)):
+        if len(ydre) <= i % len(p) < len(ydre) + len(kant):
+            l.t[i] = BLAA
 
     # Skeen: en løkke med salt i flammen, en tråd og et drejet skaft af træ med en ring af messing (den peger opad langs y)
     l, m = par_af('ske')
@@ -207,7 +213,7 @@ def lav_dele():
             v.append((r * math.cos(a), r * math.sin(a), 0.016 * math.sin(w)))
             f.append((i * 6 + j, ((i + 1) % k) * 6 + j, ((i + 1) % k) * 6 + (j + 1) % 6, i * 6 + (j + 1) % 6))
     m.til(v, f, STAAL)
-    m.drejet([(0, 0.095), (0.017, 0.10), (0.017, 0.95), (0, 0.95)], 12, tone=STANG)
+    m.drejet([(0, 0.095), (0.017, 0.10), (0.017, 0.95), (0, 0.95)], 12, tone=STAAL)
     m.drejet(rund([(0, 0.90), (0.034, 0.90, 0.006), (0.042, 0.93, 0.006), (0.042, 0.985, 0.006), (0, 0.985)], 1), 20, tone=MESSING)
     l.drejet(rund([(0, 0.98), (0.038, 0.98, 0.005), (0.034, 1.03, 0.03), (0.052, 1.18, 0.10), (0.046, 1.36, 0.08), (0.05, 1.43, 0.03), (0.034, 1.475, 0.02), (0, 1.48)]), 22, tone=SKAFT)
 

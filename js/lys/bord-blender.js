@@ -16,7 +16,7 @@ const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
 const NAVN = 'lysbord-blender';
 const TRAE_U = 0.9271; // så meget af træets billede bruges i bredden (TRAE_U i lav_lysbord.py)
 const DÆKKER = 19.2; // bordets enheder: så bredt er lampens skyggekort nede ved bordet
-const LYS = { rumlys: [3.7, 3.4, 3.0], bund: [0.09, 0.075, 0.062], loft: 1.1 };
+const LYS = { rumlys: [3.7, 3.4, 3.0], bund: [0.20, 0.165, 0.135], loft: 1.1 };
 const BORD = {
   felter: 'uniform sampler2D tFlade, tLys, tKontakt; uniform vec2 uDele;',
   kode: /* glsl */ `
@@ -35,7 +35,7 @@ const GENSKÆR = /* glsl */ `
       float d2 = dot( til, til );
       float ret = 0.5 + 0.5 * dot( spejling, til ) / sqrt( max( d2, 1e-4 ) );
       ret *= ret;
-      reflectedLight.indirectSpecular += min( pointLights[ i ].color * ( ret * ret * seGlans * 0.42 / ( 1.0 + 0.30 * d2 ) ), vec3( 1.0 ) ) * max( material.specularColorBlended, vec3( 0.05 ) );
+      reflectedLight.indirectSpecular += min( pointLights[ i ].color * ( ret * ret * seGlans * 0.27 / ( 1.0 + 0.30 * d2 ) ), vec3( 1.0 ) ) * max( material.specularColorBlended, vec3( 0.05 ) );
     }
   }
   #endif`;
@@ -60,7 +60,7 @@ async function hentPynt() {
     return m;
   };
   const M = {
-    bord: lav({ map: trae, color: 0xb4b2b6, roughness: 1 }, 'bord', u(0.18, 0, 0.4, { tFlade: { value: flade }, tLys: { value: lys }, tKontakt: { value: kontakt }, uDele })),
+    bord: lav({ map: trae, color: 0xd2ccca, roughness: 1 }, 'bord', u(0.18, 0, 0.4, { tFlade: { value: flade }, tLys: { value: lys }, tKontakt: { value: kontakt }, uDele })),
     metal: lav({ metalness: 1, roughness: 0.26 }, 'metal', u(0.1, 1, 0.9)),
     lak: lav({ roughness: 0.32 }, 'lak', u(0.1, 1.0, 0.8)),
   };
