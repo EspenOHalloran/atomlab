@@ -17,10 +17,10 @@ Navngiv chatten "Orkestrator · 23. december (24)". Læs [prompt-orkestrator.md]
 - **Bohr:** go til bogen, med uenigheden med Einstein og brevene. Curie og Lehmann kræver stadig et go.
 - Artefaktet "AtomLab Overblik" opdateres kun, når brugeren beder om det.
 
-## Go og det, der venter på brugeren
+## Brugerens go
 1. **Forsiden B: go** ("Bare gå med dine anbefalinger", 23. december kl. ca. 22): byg som skitsen, med den korte linje og fem vinduer fra 1600 px. [Prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er). Startes, når rettelsen i `js/scene3d.js` er merget.
 2. **Bohr: go** til de fire anbefalinger. B1 med [prompten](prompt-bohr-2.md) (Opus, high). Startes, når de ustabile tests er merget (begge retter i `tests/opdagelser.mjs`).
-3. **Adgang til `einsteinpapers.press.princeton.edu`:** Anmodningen venter i chatten "Videnskabsfolkene · Bohr: fakta og drejebog" (session_01VDmQuBLA7fX7cM2bRm7sZq, #921 er merget). Arkivér den først, når brugeren har svaret. Når domænet er åbent: en lille session, der læser brevene fra 2. maj 1920 og 4. december 1926 i original og bekræfter `einsteinTerninger` i `js/data/citater.js`.
+3. **Einsteins breve:** Princetons side er åbnet af brugeren, men viser dem ikke længere gratis (#923). Bogen bygges uden citater fra dem. Brevet fra 1920 kan lånes på archive.org (*Niels Bohr Collected Works* bd. 3).
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).**

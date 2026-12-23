@@ -1,6 +1,6 @@
 # Prompt: Forsiden B, byg de runde vinduer
 
-*Skrevet 23. december 2026 af sessionen, der lavede skitse 2. **Model: Opus. Effort: xhigh.** Spor: Småting. Navngiv chatten "Småting · Forsiden B: byg 1" (og "byg 2"). **Startes først, når brugeren har sagt go** og svaret på de tre spørgsmål i [review-karrusel.md](review-karrusel.md) ("Forslag B, skitse 2").*
+*Skrevet 23. december 2026 af sessionen, der lavede skitse 2. **Model: Opus. Effort: xhigh.** Spor: Småting. Navngiv chatten "Småting · Forsiden B: byg 1" (og "byg 2"). **Brugeren har sagt go 23. december 2026** og ja til de tre spørgsmål i (byg som skitsen, den korte linje, fem vinduer fra 1600 px) [review-karrusel.md](review-karrusel.md) ("Forslag B, skitse 2").*
 
 ## Læs
 - [review-karrusel.md](review-karrusel.md): "Forslag B, skitse 2", "Reglerne for et kort i ringen" og tjeklisten "100 % i orden".
