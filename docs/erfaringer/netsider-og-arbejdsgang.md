@@ -23,7 +23,7 @@
 - **USGS' kortarkiv er en S3-spand:** `planetarymaps.usgs.gov/mosaic/` sender videre til `asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/`. Listen over filer med størrelser fås med `?prefix=mosaic/Venus&list-type=2` (XML), og PDS-etiketten (`*_pds3.lbl`) giver mål, opløsning og radius uden at hente selve kortet.
 - **Et kæmpe TIFF kan læses i stykker:** De første 64 KB (`curl -r 0-65535`) viste, at Magellans 225 m-kort (13 GB) er et BigTIFF uden komprimering med én linje pr. strimmel. Så kan et udsnit hentes med `Range` pr. linje i stedet for hele filen. Tjek det, før et stort kort hentes.
 - **Wikipedias wikitekst** (`https://en.wikipedia.org/w/index.php?title=<Side>&action=raw`) virkede til 14 sider i træk med 4 sekunder imellem. Det er lettere at søge i end HTML, og henvisningerne står ved siden af tallet. Commons' licenser læses på samme måde (`commons.wikimedia.org/w/index.php?title=File:…&action=raw`).
-- **Solar System Scope** svarede 403 uden User-Agent og 200 med en ærlig (fx "AtomLab/1.0 (educational project; …)").
+- **Solar System Scope** svarede 403 uden User-Agent og 200 med en ærlig (brug et generelt navn, fx "image-fetch/1.0", aldrig projektets).
 - **Lukkede domæner, der kan blive vigtige:** `darts.isas.jaxa.jp` (Akatsuki) og `psa.esa.int` (Venus Express). Proxyens `__agentproxy/status` (listen `recentRelayFailures`) viser dem som `connect_rejected`.
 
 ## Kilderne til Liv (9. november 2026, L0)
