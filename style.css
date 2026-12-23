@@ -4064,7 +4064,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .maane-navne :is(.fl-skilt, .maane-navn)[hidden] { display: none; }
 #solsystem .maane-navn { position: absolute; margin: 0; transform: translate(calc(-100% - 10px), -50%); padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #dff7ff; font-size: 14px; font-weight: 700; white-space: nowrap; }
 #solsystem.maane-flyver.i-forløb > .forløb-linje { opacity: 0.3; transition: opacity 0.5s; }
-#solsystem .maane-pusle { position: absolute; z-index: 2; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 30px rgba(0, 0, 0, 0.6); }
+#solsystem .maane-pusle { position: absolute; z-index: 1; /* (under teksten og Indstillinger) */ opacity: 0; transition: opacity 0.7s ease; pointer-events: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 30px rgba(0, 0, 0, 0.6); }
 #solsystem .maane-pusle.vist { opacity: 1; pointer-events: auto; }
 #solsystem .maane-pusle canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 #solsystem .maane-pusle.spiller canvas { cursor: grab; }
