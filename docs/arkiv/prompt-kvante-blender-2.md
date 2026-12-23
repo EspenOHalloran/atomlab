@@ -1,6 +1,6 @@
 # Prompt: Kvantebænken i Blender (2)
 
-*Skrevet 23. december 2026 af sessionen "Kvantefysik · Bænken fra Blender (1)". **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Nummer på prøvelisten: 69. Jeres go: "Ja, lav kvantebænken i Blender". Kravene (punkt 1-7) står i [prompt-kvante-blender-1.md](../prompt-kvante-blender-1.md) og gælder stadig. Første session delte det fælles ud og lavede tegningen nedenfor. Selve modellen er ikke begyndt.*
+*Skrevet 23. december 2026 af sessionen "Kvantefysik · Bænken fra Blender (1)". **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Nummer på prøvelisten: 69. Jeres go: "Ja, lav kvantebænken i Blender". Kravene (punkt 1-7) står i [prompt-kvante-blender-1.md](prompt-kvante-blender-1.md) og gælder stadig. Første session delte det fælles ud og lavede tegningen nedenfor. Selve modellen er ikke begyndt.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Kvantefysik · Bænken fra Blender (2)". Gren: `claude/kvante-blender-2`, fra `origin/main`. Læs `docs/prompt-kvante-blender-2.md` (denne fil) og kravene i `docs/prompt-kvante-blender-1.md`. Byg modellen efter tegningen. Læs kun `js/kvante/baenk.js` (`lavBænk` fra "Bordet" til "Vandet" og `vis`, `kar`, `sæt`, `tjekSkygge`), `js/blender/bagt.js`, `js/blender/hent.js`, `js/strom/bord-blender.js` som mønster, `billeder/blender_faelles.py` (funktionernes navne og `sæt_rum`) og `lav_model` i `billeder/strom/lav_bord.py`. Kør så punkt 3-7 i den første prompt, og flyt begge prompter til `docs/arkiv/`.

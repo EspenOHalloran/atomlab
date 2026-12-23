@@ -1,6 +1,6 @@
 # Prompt: Kvantebænken i Blender (3)
 
-*Skrevet 23. december 2026 af sessionen "Kvantefysik · Bænken fra Blender (2)". **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Nummer på prøvelisten: 69. Jeres go: "Ja, lav kvantebænken i Blender". Kravene (punkt 1-7) står i [prompt-kvante-blender-1.md](prompt-kvante-blender-1.md) og gælder stadig. Modellen er bygget og kan ses med `?baenk=blender`. Intet er merget endnu: Det hele ligger på grenen.*
+*Færdig 23. december 2026. Skrevet 23. december 2026 af sessionen "Kvantefysik · Bænken fra Blender (2)". **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Nummer på prøvelisten: 69. Jeres go: "Ja, lav kvantebænken i Blender". Kravene (punkt 1-7) står i [prompt-kvante-blender-1.md](prompt-kvante-blender-1.md) og gælder stadig. Modellen er bygget og kan ses med `?baenk=blender`. Intet er merget endnu: Det hele ligger på grenen.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Kvantefysik · Bænken fra Blender (3)". Arbejd videre på grenen `claude/kvante-blender-2` (ikke fra `main`), og merge `origin/main` ind først. Læs `docs/prompt-kvante-blender-3.md` (denne fil), punkt 3-7 i `docs/prompt-kvante-blender-1.md`, `js/kvante/baenk-blender.js` og `billeder/kvante/lav_baenk.py`. Læs ikke hele `baenk.js`, `lav_bord.py` eller `blender_faelles.py` (grep). Lav listen "Mangler" i rækkefølge. Afslut med `/faerdig`, status i sporets fil, et punkt i `docs/ikke-afproevet.md` med de to adresser til Tab A11, og flyt prompt 1 og 3 til `docs/arkiv/`. Én PR, og merge den. `?baenk=blender` må ikke blive standard.
@@ -19,7 +19,7 @@
 4. **Småt:** listen af messing på husene ses som en stiplet linje (den er for tynd: gør den højere eller fjern den).
 5. **Den rigtige bagning:** `lav_baenk.py alt` uden `--hurtig`. Lyset på bordet og udsynet er kun bagt med få samples.
 6. **Punkt 4-7 i den første prompt:** mål hentning, tegnekald, trekanter og hukommelse (`bænk.blender().teksturer` giver billederne i shaderne), se det igennem i tre størrelser, lav sammenligningen fra præcis samme vinkel (hele bænken, tæt på kilden og væggen) og dommen, og 5-10 tjek i `tests/kvante-blender.mjs` efter mønstret i `strom-blender`. "striber" på pc stod med lidt forskelligt kamera før og efter i det første billede, så lad værktøjet tjekke kameraet.
-7. **Dokumenter:** `docs/kode/kvante-3.md`, `docs/erfaringer/blender.md`, `tests/README.md` og `billeder/kvante/KILDER.md` (alt er lavet af scriptet, træet er Ørsteds bords). Slet [det foreløbige billede](blender-proeve/kvantebaenk-foreloebig.jpg), når det rigtige er der.
+7. **Dokumenter:** `docs/kode/kvante-3.md`, `docs/erfaringer/blender.md`, `tests/README.md` og `billeder/kvante/KILDER.md` (alt er lavet af scriptet, træet er Ørsteds bords). Slet [det foreløbige billede (nu erstattet)](../blender-proeve/kvantebaenk.jpg), når det rigtige er der.
 
 ## Erfaringer, der skal ind i `docs/erfaringer/blender.md`
 - **Stål, der står lodret, ligner træ:** Det spejler de varme vægge. Tonen `KOLD` (kølig og blålig) gør det til stål, som `STANG` gjorde for messing.
