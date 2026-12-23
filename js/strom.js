@@ -528,6 +528,12 @@ function lavTræk() {
       const a = afstandTil(id, h.clientX, h.clientY);
       if (a < FANG && (!bedst || a < bedst.a)) bedst = { id, a };
     }
+    // Et tryk på selve navnet ("Batteri tryk") virker også, selv om det står et stykke fra tingen
+    const navn = ting().find((id) => {
+      const r = id !== 'vinger' && !mærker.get(id)?.hidden && mærker.get(id)?.getBoundingClientRect();
+      return r && h.clientX > r.left - 4 && h.clientX < r.right + 4 && h.clientY > r.top - 4 && h.clientY < r.bottom + 4;
+    });
+    if (navn) bedst = { id: navn, a: 0 };
     if (!bedst) return;
     h.stopPropagation(); // (kameraet må ikke dreje med)
     verden.styring.enabled = false;
@@ -696,6 +702,7 @@ function panel(dt = 0) {
     const fart = mølle.fart();
     return visPanel(DYNAMO[møllePanel(fart)], [['Omgange i sekundet', fastTal(omgange(fart), 1), ''], ['Spændingen, højst', fastTal(lampeVolt(fart * MØLLE.styrke), 1), 'V']]);
   }
+  if (bord.drejer()) return; // (teksten skifter, når ledningen ligger stille)
   const { ampere, vendt, tændt } = bord.tilstand();
   const strøm = tændt ? ampere * (vendt ? -1 : 1) : 0;
   const cm = Math.round(bord.cm() * 10) / 10;
@@ -796,6 +803,7 @@ const DEL = {
       visFelt(true);
     }
     kontakter.vind.sæt(mølle.blæser());
+    sætAmpere(STRØM); // (skyderen kan stå et andet sted fra før turen)
     if (['ringe', 'spole', 'moelle'].includes(sidst)) requestAnimationFrame(() => aktiv && !kørerForløb() && kamera());
   },
 };

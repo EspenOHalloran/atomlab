@@ -436,8 +436,7 @@ await p.mouse.click(q.x, q.y);
 await p.evaluate(() => atomlabTest.strom.spol(6));
 await stille(p);
 const u2b = await p.evaluate(() => ({ ...atomlabTest.strom.udf(), t: atomlabTest.strom.tilstand(), titel: document.getElementById('stromTitel').textContent }));
-q = await plads(p, 'batteri');
-await p.mouse.click(q.x, q.y);
+await p.mouse.click(...(await p.evaluate(() => { const r = document.querySelector('.strom-batteri').getBoundingClientRect(); return [r.left + r.width / 2, r.bottom - 2]; }))); // (et tryk på selve navnet)
 const u2c = await p.evaluate(() => { const l = atomlabTest.strom; l.spol(12); return { ...l.udf(), t: l.tilstand(), titel: document.getElementById('stromTitel').textContent }; });
 tjek('udfordring 1 og 2: ti clips kræver flere ringe, og nålen peger først mod nord, når ledningen er drejet på tværs med et tryk på stativet og batteriet er vendt',
   u1.a.id === 'clips' && u1.a.status === '4 af 10 clips' && u1.ti.status === '6 af 10 clips' && !u1.ti.løst && u1.b.løst && u1.b.kort?.titel.startsWith('Ti clips') && u2a.id === 'nord' && u2a.lab === 'bord' && u2a.t.tændt && u2a.t.grader > 50 && !u2a.løst
