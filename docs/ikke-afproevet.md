@@ -312,7 +312,7 @@
   - *Spørg bagefter:* Hvornår drejede nålen slet ikke? Hvad gjorde jernet?
   - *Godt nok:* Han kan sige, at kun magnetnålen mærker tråden, og at jern er anderledes end de andre ting.
 - **63. Ørsteds gåde "Fire svar" (Tab A11 og telefonen begge veje, ca. 5 min, med jeres søn, efter nr. 58):** *Status prøve. Bogens fedeste øjeblik: Man finder selv ud af, hvilken form kraften har.*
-  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › side 3, "Fire svar" (eller "Find formen" efter turen).
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser › "Den urolige nål" › side 3, "Fire svar" (eller "Bladr videre" efter turen).
   - *Gør:* Lad ham læse kortene og dreje nålene selv. Sig ikke, hvilken form der passer. Træk i billedet til sidst.
   - *Se efter:* Forstår han, at billedet drejer fra "set oppefra" til "set langs tråden"? Læser han kortene, eller prøver han sig frem? Siger han noget, når ringen lukker sig? Løber ringene glat på tabletten?
   - *Spørg bagefter:* Hvordan fandt Ørsted ud af, at det går i ring, når han ikke kunne se det?

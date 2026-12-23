@@ -1767,14 +1767,14 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
   await page.evaluate(() => atomlabTest.opdagelser.forløb.tilSlutNu());
   await læsSlutKort(page, 'opdagelser');
-  await page.click('.færdig-kort button >> text=Find formen');
+  await page.click('.færdig-kort button >> text=Bladr videre: Side 3, Fire svar'); // klodsen skriver selv vejen til næste side (stilguiden B21)
   const iGåden = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'gaaden' && atomlabTest.opdagelser.scene()?.tilstand().forord, null, 15000);
   const g = () => page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
   const spol = (s) => page.evaluate((x) => { atomlabTest.opdagelser.scene().spol(x); return atomlabTest.opdagelser.scene().tilstand(); }, s);
   await page.click('#opdBog .ag-forord-knap');
   const drejning = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(), h = [s.tilstand().højde]; for (let i = 0; i < 56; i++) { s.spol(0.1); h.push(s.tilstand().højde); } return h; });
   const langs = await g();
-  tjek('Ørsteds gåde: "Find formen" åbner forordet, og billedet drejer i én bevægelse fra "set oppefra" (90°) til "set langs tråden" (0°) uden at hoppe, og så er de fire nåle klar',
+  tjek('Ørsteds gåde: vejen fra "Det så du" åbner forordet, og billedet drejer i én bevægelse fra "set oppefra" (90°) til "set langs tråden" (0°) uden at hoppe, og så er de fire nåle klar',
     iGåden && drejning[0] === 90 && drejning.at(-1) === 0 && drejning.every((x, i) => !i || (x <= drejning[i - 1] && drejning[i - 1] - x < 6)) && langs.klar && langs.antal === 0 && await page.locator('#opdBog .oeg-sted:visible').count() === 4, JSON.stringify(drejning.map(Math.round)));
   // Under: ét tryk (op) er forkert og bliver stående, og tre tryk mere er mod vest. Over: et træk mod højre. Øst og vest: tastaturet
   const under = page.locator('#opdBog .oeg-sted[data-id="under"]');

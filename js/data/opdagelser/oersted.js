@@ -179,7 +179,7 @@ export const GÅDE = {
     lille: 'Nu er det din tur.',
     knap: 'Se de fire svar',
   },
-  alt: 'Fire magnetnåle rundt om en glødende tråd, som man ser lige ind langs. Tråden er en prik i midten, og øst er til højre.',
+  alt: 'En glødende tråd og fire magnetnåle: en over tråden, en under, en mod øst og en mod vest. Man ser lige ind langs tråden, så den er en prik i midten, og øst er til højre.',
   skilte: { oppe: 'Set lige oppefra', langs: 'Set langs tråden, mod nord', nord: 'nord', syd: 'syd', øst: 'øst', vest: 'vest', tråd: 'tråden', minus: 'minus er længst væk', minusOppe: 'minus', træk: 'Træk i billedet for at dreje det' },
   // Linjen under tegningen. drejer: mens billedet drejer. Nålen er vist fire steder på samme tid, og det siges her
   linjer: {
