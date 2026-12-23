@@ -2559,6 +2559,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .ak-mærker span:last-child { transform: translateX(-78%); }
 .ak-mærker span::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 5px; background: currentColor; }
 .ak-mærker span:last-child::before { left: 78%; }
+.ak-mærker i { font-style: normal; }
 .ak-sted { display: grid; grid-template-columns: 142px minmax(0, 1fr); align-items: center; gap: 1px 6px; margin-top: 6px; }
 .ak-navn { font-weight: 700; white-space: nowrap; }
 .ak-navn small { margin-left: 3px; font-size: 12px; font-weight: 400; color: var(--svag); }
@@ -2574,15 +2575,23 @@ button.sol-gruppe-navn::after { content: " ›"; }
   .kosmos-toplag:has(.aarstid-kort) { display: block; top: 6px; left: 6px; }
   .aarstid-kort { width: 246px; padding: 5px 10px 6px; }
   .ak-dato { font-size: 15px; }
-  .ak-mærker { font-size: 10.5px; }
+  .ak-mærker { font-size: 10.5px; height: 19px; }
+  .ak-mærker i { display: none; }
   .ak-sted { grid-template-columns: 1fr; margin-top: 3px; }
   .ak-sted[data-sted="Australien"], .ak-prik { display: none; }
   .ak-tal { display: flex; flex-direction: column; }
   .ak-timer, .ak-højde { min-width: 0; }
 }
 @media (max-width: 560px) and (orientation: portrait) {
+  /* Højkant: datoen og Danmark på én linje og tallene på en anden, så scenen får højden */
   .kosmos-toplag:has(.aarstid-kort) { right: 6px; }
-  .aarstid-kort { width: 100%; }
+  #solsystem:has(.aarstid-kort) { grid-template-rows: auto minmax(58vh, 1fr) auto auto auto; } /* (44vh i de andre, se "vindue" i telefonens blok) */
+  .aarstid-kort { position: relative; width: 100%; padding: 4px 10px 5px; }
+  .aarstid-dato { margin: -9px 0 -13px; }
+  .ak-sted { display: block; margin: 0; }
+  .ak-navn { position: absolute; top: 5px; right: 10px; }
+  .ak-døgn { height: 8px; margin: 1px 0 3px; }
+  .ak-tal { flex-direction: row; justify-content: space-between; font-size: 12px; }
 }
 /* Formørkelser: himlen set fra Jorden (et rundt "kighul") */
 .himmel-kort { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 8px 6px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); font-size: 12px; color: var(--svag); }

@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 import { sted, gå } from '../sideknap.js';
-import { stjerne, skilt } from './faelles.js';
+import { stjerne } from './faelles.js';
 import { verden, ROLIG } from '../scene3d.js';
 import { lavJorden, overflade } from './jorden.js';
 import { lavAkse, AKSE_TOP, lavKloder, lavLysbundt, lavSkilt, lavStråler, pasIRude, pxVed1, retningAf } from './aarstider-dele.js';
@@ -26,7 +26,7 @@ const OMGANG = Math.PI * 2;
 // skub = [øst, nord]: navnet flyttes lidt, så Danmark og N ikke står oven i hinanden. Kun Danmark og Australien står i scenen.
 const STEDER = [
   { navn: 'Danmark', by: 'København', bredde: 55.68, længde: 12.57, farve: '#ffd166', skub: [0.55, -0.2], iScenen: true },
-  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0], iScenen: true },
+  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0.3], iScenen: true },
   { navn: 'Ækvator', by: 'Singapore', bredde: 1.35, længde: 103.82, farve: '#9dff9d' },
   { navn: 'Nordgrønland', by: 'Ilulissat', bredde: 69.22, længde: -51.1, farve: '#ff9de2' },
 ];
@@ -41,12 +41,14 @@ function årstid(sted, n) {
 
 // De fire dage, hvor Jorden står ved et jævndøgn eller et solhverv (kloderne på banen og mærkerne på skyderen)
 const DAGE = [
-  { n: dagIÅret(3, 20), kort: '20. marts' },
-  { n: dagIÅret(6, 21), kort: '21. juni', afstand: true },
-  { n: dagIÅret(9, 23), kort: '23. sept.' },
-  { n: dagIÅret(12, 21), kort: '21. dec.', afstand: true },
+  { n: dagIÅret(3, 20), dag: '20. ', md: 'marts', vedSiden: true },
+  { n: dagIÅret(6, 21), dag: '21. ', md: 'juni', afstand: true },
+  { n: dagIÅret(9, 23), dag: '23. ', md: 'sept.' },
+  { n: dagIÅret(12, 21), dag: '21. ', md: 'dec.', afstand: true },
 ];
 const JUNI = DAGE[1].n;
+// Telefoner: skiltene i scenen er kortere (kortet siger, at det er Danmark)
+const LILLE = () => Math.min(innerWidth, innerHeight) < 500;
 
 // Trinene: dag i året, om kameraet skal være tæt på Jorden (og fra hvilken retning), og om lysbundtet rammer Danmark.
 // Kameraet ser fra den samme side i juni og december, vinkelret på Solens retning. Så peger aksen samme vej i begge, og
@@ -149,12 +151,13 @@ export default {
       const x = hjælp.x * Math.cos(HÆLDNING * RAD) - hjælp.y * Math.sin(HÆLDNING * RAD); // i klodens hældning
       return Math.atan2(-hjælp.z, x) - STEDER[0].længde * RAD;
     }
-    const kloder = lavKloder(DAGE.map(({ n, afstand: vis }) => ({
+    const kloder = lavKloder(DAGE.map(({ n, dag: d, md, afstand: vis, vedSiden }) => ({
       n,
+      vedSiden,
       drej: middagsDrej(n),
       linjer: [
-        { tekst: datoTekst(n), farve: '#dbe4fb', stor: 1.1 },
-        { tekst: `${årstid(STEDER[0], n)} i Danmark`, farve: '#ffd166' },
+        { tekst: LILLE() ? d + md : datoTekst(n), farve: '#dbe4fb', stor: 1.1 },
+        { tekst: LILLE() ? årstid(STEDER[0], n) : `${årstid(STEDER[0], n)} i Danmark`, farve: '#ffd166' },
         ...(vis ? [{ tekst: `${Math.round(afstand(n))} mio. km`, farve: '#9fc4ff' }] : []),
       ],
     })), jordPlads, 1.45, HÆLDNING);
@@ -165,9 +168,9 @@ export default {
     const { klode: jord, hældning, omdrejning, breddeCirkel, sætLys, sætDato: jordSætDato } = lavJorden(JORD_R, { hældning: HÆLDNING });
     gruppe.add(jord);
     sætLys(new THREE.Vector3(0, 0, 0), 2); // Solen i midten
-    const nord = skilt('N', '#c8d4f0', 0.5);
-    nord.position.set(0, JORD_R * AKSE_TOP + 0.32, 0);
-    hældning.add(lavAkse(JORD_R), nord, breddeCirkel(0, 0xffffff, 0.3), breddeCirkel(66.56, 0x9fd3ff, 0.4), breddeCirkel(-66.56, 0x9fd3ff, 0.4));
+    const nord = lavSkilt([{ tekst: 'N', farve: '#c8d4f0', stor: 1.1 }]);
+    nord.sprite.position.set(0, JORD_R * AKSE_TOP + 0.26, 0);
+    hældning.add(lavAkse(JORD_R), nord.sprite, breddeCirkel(0, 0xffffff, 0.3), breddeCirkel(66.56, 0x9fd3ff, 0.4), breddeCirkel(-66.56, 0x9fd3ff, 0.4));
 
     // Danmark og Australien: en prik og et navn, som drejer med Jorden. Navnene tegnes oven på kloden (så de ikke
     // bliver skåret af ved kanten), men skjules, når stedet er på bagsiden, og i overblikket (der er de for små).
@@ -175,15 +178,14 @@ export default {
     for (const s of STEDER.filter((x) => x.iScenen)) {
       const prik = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: s.farve }));
       prik.position.copy(overflade(s.bredde, s.længde, JORD_R * 1.01));
-      const navn = skilt(s.navn, s.farve, 0.42);
+      const skilt = lavSkilt([{ tekst: s.navn, farve: s.farve }]);
+      const navn = skilt.sprite;
       const b = s.bredde * RAD, l = s.længde * RAD;
       const øst = new THREE.Vector3(-Math.sin(l), 0, -Math.cos(l));
       const nordpå = new THREE.Vector3(-Math.sin(b) * Math.cos(l), Math.cos(b), Math.sin(b) * Math.sin(l));
       navn.position.copy(overflade(s.bredde, s.længde, JORD_R * 1.24)).addScaledVector(øst, s.skub[0]).addScaledVector(nordpå, s.skub[1]);
-      navn.material.depthTest = false;
-      navn.renderOrder = 2;
       omdrejning.add(prik, navn);
-      navne.push({ prik, navn, danmark: s === STEDER[0] });
+      navne.push({ prik, navn, skilt, danmark: s === STEDER[0] });
     }
 
     // ---------- Sollyset tæt på Jorden (js/kosmos/aarstider-dele.js) ----------
@@ -223,7 +225,7 @@ export default {
     const mærke = (n) => `calc(9px + (100% - 18px) * ${((n - 1) / 364).toFixed(4)})`; // (midten af skyderens knap)
     kort.innerHTML = `<b class="ak-dato"></b>
       <input class="aarstid-dato" type="range" min="1" max="365" step="1" aria-label="Dato">
-      <div class="ak-mærker" aria-hidden="true">${DAGE.map((d) => `<span style="left:${mærke(d.n)}">${d.kort}</span>`).join('')}</div>
+      <div class="ak-mærker" aria-hidden="true">${DAGE.map((d) => `<span style="left:${mærke(d.n)}"><i>${d.dag}</i>${d.md}</span>`).join('')}</div>
       ${STEDER.filter((s) => s.iScenen).map((s) => `<div class="ak-sted" data-sted="${s.navn}">
         <span class="ak-navn"><span class="farveprik" style="background:${s.farve}"></span>${s.navn} <small></small></span>
         <span class="ak-døgn" aria-hidden="true"><i></i></span>
@@ -279,6 +281,7 @@ export default {
     // Turen måles fra Jorden (tæt på) eller fra Solen (overblikket), så Jorden bliver i billedet, mens den glider.
     let tur = null; // { t, varighed, fra: { mål, az, el, afstand }, til: … }
     let skalStille = true; // stilles i det næste billede, når kortet og linjen har fået deres plads
+    let sidstePlads = null; // (til testen)
     let rudeNøgle = '';
     let rudeTid = 0;
     let rørt = false; // man har selv drejet eller zoomet
@@ -289,35 +292,45 @@ export default {
     verden.styring.addEventListener('start', vedStart);
     const stilKamera = () => { skalStille = true; };
 
-    // Den frie plads i px fra hullets midte (y opad): under kortet eller ved siden af det
-    function ruder() {
+    // Pladsen i px fra hullets midte (y opad): ruder, billedet kan passes ind i, og det, der står i vejen
+    function plads3D() {
       const h = verden.hul;
-      const k = kort.getBoundingClientRect();
-      const bund = verden.vindue?.querySelector('.vindue-bund')?.getBoundingClientRect();
-      const mx = h.left + h.width / 2, my = h.top + h.height / 2, luft = 10;
-      const lav = (l, t, r, b) => ({ x0: l + luft - mx, x1: Math.max(l + 90, r - luft) - mx, y0: my - Math.max(t + 90, b - luft), y1: my - t - luft });
-      const nede = bund?.height ? bund.top : h.top + h.height;
-      if (!k.height) return [lav(h.left, h.top, h.left + h.width, nede)];
-      return [lav(h.left, k.bottom, h.left + h.width, nede), lav(k.right, h.top, h.left + h.width, nede)];
+      const mx = h.left + h.width / 2, my = h.top + h.height / 2, luft = 8;
+      const om = (r) => (r?.height ? { x0: r.left - luft - mx, x1: r.right + luft - mx, y0: my - r.bottom - luft, y1: my - r.top + luft } : null);
+      const boks = (valg) => om(verden.vindue?.querySelector(valg)?.getBoundingClientRect());
+      const k = om(kort.getBoundingClientRect());
+      const bund = boks('.vindue-bund');
+      const hel = { x0: luft - h.width / 2, x1: h.width / 2 - luft, y0: bund ? bund.y1 : luft - h.height / 2, y1: h.height / 2 - luft };
+      const fane = boks('.panel-fane.højre');
+      const styr = boks('.styr > summary');
+      const forbudt = [k, fane, styr].filter(Boolean);
+      const toppe = [...(k ? [0, 0.35, 0.7, 1] : [0]).map((b) => hel.y1 - b * (hel.y1 - (k?.y0 ?? 0))), ...(styr ? [styr.y0] : [])];
+      const ruder = [];
+      for (const a of k ? [0, 0.35, 0.7, 1] : [0]) for (const y1 of toppe) for (const c of fane ? [hel.x1, fane.x0] : [hel.x1]) {
+        const r = { ...hel, x0: hel.x0 + a * ((k?.x1 ?? 0) - hel.x0), y1, x1: c };
+        if (r.x1 - r.x0 > 80 && r.y1 - r.y0 > 70) ruder.push(r);
+      }
+      if (!ruder.length) ruder.push({ ...hel, y1: Math.max(hel.y0 + 80, k ? k.y0 : hel.y1) });
+      const nøgle = [k, bund, fane, hel].map((r) => (r ? [r.x0, r.x1, r.y0, r.y1].map((v) => Math.round(v / 8)).join() : '-')).join('|') + `|${innerWidth}x${innerHeight}`;
+      return { ruder, forbudt, nøgle };
     }
-    const nøgleAf = (r) => r.map((x) => [x.x0, x.x1, x.y0, x.y1].map((v) => Math.round(v / 8)).join()).join('|') + `|${innerWidth}x${innerHeight}`;
-    const bogstaver = () => (innerWidth < 900 || innerHeight < 500 ? 13 : 16); // skiltenes bogstaver i px
+    const bogstaver = () => (LILLE() ? 13 : innerWidth < 1100 ? 14 : 16); // skiltenes bogstaver i px
     const azAf = (v) => Math.atan2(v.x, v.z);
     const kortest = (a) => a - OMGANG * Math.round(a / OMGANG);
 
     // Finder kameraets plads for det, der skal ses nu: { mål (i forhold til base()), az, el, afstand }
-    function findPlads() {
-      const muligheder = ruder();
+    function findPlads({ ruder, forbudt }) {
       let bedst = null;
-      const prøv = (rude, az, el, punkter) => {
-        // Skiltene har en fast størrelse i px, så de fylder mere i rummet, jo længere væk kameraet er: prøv tre gange
-        let px = 30, p;
-        for (let i = 0; i < 4; i++) {
-          p = pasIRude(punkter(bogstaver() / px, az, el), az, el, rude);
-          px = pxVed1() / p.afstand;
+      const prøv = (az, el, ting) => {
+        for (const rude of ruder) {
+          const p = pasIRude(ting, az, el, rude, forbudt);
+          if (!Number.isFinite(p.afstand)) continue;
+          // (tæt på er bedst, men ikke bag kortet eller en knap)
+          const pris = p.afstand * (1 + p.straf / 25);
+          if (!bedst || pris < bedst.pris) bedst = { ...p, az, el, pris };
         }
-        if (!bedst || p.afstand < bedst.afstand) bedst = { ...p, az, el, str: bogstaver() / px };
       };
+      const str = (dyb) => (bogstaver() * dyb) / pxVed1(); // bogstavernes højde i rummet
       if (tæt) {
         const t = TRIN[trin];
         const solRet = azAf(jordPlads(dag, hjælp).negate());
@@ -332,31 +345,32 @@ export default {
         }
         const solSide = Math.sign(Math.sin(solRet - az)) || 1; // Solen til højre (1) eller venstre (-1) i billedet
         const R = JORD_R;
-        for (const rude of muligheder) {
-          prøv(rude, az, el, (str) => {
-            const ud = R * 1.12 + str * (medBundt() ? 9.6 : 7.4); // skiltet ved siden af kloden
-            const v = (x, y) => new THREE.Vector3(Math.cos(az) * x, y, -Math.sin(az) * x);
-            return [v(-solSide * R * 1.06, 0), v(solSide * ud, 0), v(0, R * AKSE_TOP + 0.35), v(0, -R * 1.1)];
-          });
-        }
+        const v = (x, y) => new THREE.Vector3(Math.cos(az) * x, y, -Math.sin(az) * x);
+        prøv(az, el, (d) => {
+          const s = str(d);
+          const x0 = solSide * R * 1.12, x1 = x0 + solSide * s * (medBundt() ? 10.6 : 6.8);
+          const top = medBundt() ? R * 0.9 : -R * 0.86; // (skiltet ved bundtet eller "Lys fra Solen")
+          return [
+            [v(-R * 1.05, 0), v(R * 1.05, 0), v(0, R * 1.05), v(0, -R * 1.05)],
+            [v(R * 0.55, R * 1.4), v(R * 0.8, R * AKSE_TOP + 0.1)],
+            [v(x0, top), v(x1, top - (medBundt() ? R * 0.6 : 0) - s * (medBundt() ? (LILLE() ? 2.8 : 4) : 1.6))],
+          ];
+        });
       } else {
-        for (const rude of muligheder) {
-          for (const grader of [30, 36, 42, 50, 58]) {
-            prøv(rude, 0.08, grader * RAD, (str, az, el) => {
-              const op = retningAf(az, el - Math.PI / 2).negate();
-              const p = [];
-              for (const k of kloder.kloder) {
-                const linjer = k.skilt.tekst().length;
-                const c = k.plads;
-                for (const x of [-1, 1]) {
-                  p.push(new THREE.Vector3(c.x + x * k.r * 1.2, c.y, c.z));
-                  p.push(new THREE.Vector3(c.x + x * str * 4.9, c.y, c.z).addScaledVector(op, -k.r * 1.12 - str * (linjer * 1.24 + 0.4)));
-                }
-                p.push(new THREE.Vector3(c.x + 0.65 * k.r, c.y + k.r * 1.5, c.z));
-              }
-              return p;
-            });
-          }
+        for (const grader of [26, 32, 38, 46, 56]) {
+          const el = grader * RAD, az = 0.08;
+          const op = retningAf(az, el - Math.PI / 2).negate(), hen = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az)), frem = retningAf(az, el);
+          const J = JORD_R * 1.1, hj3 = (c, x, y) => c.clone().addScaledVector(hen, x).addScaledVector(op, y);
+          const undervejs = [35, 126, 219, 311].map((n) => jordPlads(n)).map((c) => [hj3(c, -J, 0), hj3(c, J, 0), hj3(c, 0, J), hj3(c, 0, -J)]); // Jorden, der kører
+          prøv(az, el, (d) => undervejs.concat(kloder.kloder.flatMap((k) => {
+            const s = str(d - k.plads.dot(frem)), r = k.r * 1.12, bred = s * (LILLE() ? 6.4 : 9.6), lang = s * (k.skilt.tekst().length * 1.24 + 0.4);
+            const p = (x, y) => hj3(k.plads, x, y);
+            return [
+              [p(-J, 0), p(J, 0), p(0, J), p(0, -J)],
+              [p(-r, 0), p(r, 0), p(0, -r), p(k.r * 0.7, k.r * 1.45)],
+              Object.assign(k.vedSiden ? [p(r, lang / 2), p(r + bred, -lang / 2)] : [p(-bred / 2, -r), p(bred / 2, -r - lang)], { skilt: true }),
+            ];
+          })));
         }
       }
       return bedst;
@@ -364,12 +378,13 @@ export default {
 
     function startTur() {
       skalStille = false;
-      const r = ruder();
-      rudeNøgle = nøgleAf(r);
-      const til = findPlads();
+      const p = plads3D();
+      rudeNøgle = p.nøgle;
+      const til = findPlads(p);
       const { kamera: k, styring: s } = verden;
       const nu = hjælp.copy(k.position).sub(s.target);
       const afst = nu.length();
+      sidstePlads = til;
       tur = {
         t: 0, varighed: glid ? GLID : 1.3,
         fra: { mål: s.target.clone().sub(base()), az: azAf(nu), el: Math.asin(nu.y / afst), afstand: afst },
@@ -379,8 +394,6 @@ export default {
       verden.målAfstand = null; // (zoomMod må ikke trække i den anden retning)
       verden.styring.autoRotate = false;
       rørt = false;
-      for (const k2 of kloder.kloder) k2.skilt.størrelse(til.str);
-      if (tæt) { bundtSkilt.størrelse(til.str); lysSkilt.størrelse(til.str); }
     }
 
     const ret = new THREE.Vector3(), OP = new THREE.Vector3(0, 1, 0);
@@ -410,7 +423,7 @@ export default {
       rudeTid += dt;
       if (rudeTid > 0.4 && !tur) {
         rudeTid = 0;
-        if (!rørt && nøgleAf(ruder()) !== rudeNøgle) skalStille = true;
+        if (!rørt && plads3D().nøgle !== rudeNøgle) skalStille = true;
       }
     }
 
@@ -498,7 +511,6 @@ export default {
       bundt.sæt(solRet, aksen, e, pletIJuni);
       bundt.tænd(bundtLys * v, tid);
       // Skiltene står ved siden af kloden på Solens side: teksten går væk fra kloden
-      tilHøjre.setFromMatrixColumn(verden.kamera.matrixWorld, 0);
       const anker = solRet.dot(tilHøjre) > 0 ? 0 : 1;
       for (const s of [bundtSkilt, lysSkilt]) s.sprite.center.x = anker;
       const h = middagshøjde(STEDER[0].bredde, visDag);
@@ -506,7 +518,7 @@ export default {
       bundtSkilt.sæt([
         { tekst: 'Danmark kl. middag:', farve: '#ffd166' },
         { tekst: `Solen ${Math.round(h)}° oppe`, farve: '#ffd166', stor: 1.15 },
-        { tekst: gange < 1.25 ? 'Lyset samles på lidt jord' : `Samme lys på ${halve(gange)} × så meget jord`, farve: '#c8d4f0', stor: 0.85 },
+        ...(LILLE() ? [] : [{ tekst: gange < 1.25 ? 'et lille stykke jord' : `${halve(gange)} gange så meget jord`, farve: '#c8d4f0', stor: 0.9 }]),
       ]);
       const under = Math.min(bundt.tilstand.midt.y - 0.3, JORD_R * 0.9);
       bundtSkilt.sprite.center.y = 1;
@@ -532,6 +544,7 @@ export default {
         bundt: () => ({ ...bundt.tilstand, normal: bundt.tilstand.normal.toArray(), midt: bundt.tilstand.midt.toArray(), lys: bundtLys, juni: pletIJuni, middag }),
         stråler: () => stråler.ender.map((p) => p.length() / JORD_R),
         danmark: () => { const p = new THREE.Vector3(); navne[0].prik.getWorldPosition(p); return p.sub(jord.position).normalize().toArray(); },
+        plads: () => ({ straf: sidstePlads?.straf, afstand: sidstePlads?.afstand, turKører: Boolean(tur) }),
         skilte: () => kloder.kloder.map((k) => k.skilt.tekst()),
         kloder: () => kloder.kloder.map((k) => k.klode.visible && kloder.gruppe.visible),
         // Klodernes og Jordens midte og top i px på skærmen (så testen kan se, at de er fri af kortet og linjen)
@@ -588,7 +601,8 @@ export default {
         bane.visible = nær < 0.99;
         verden.kamera.updateMatrixWorld();
         op.setFromMatrixColumn(verden.kamera.matrixWorld, 1);
-        kloder.sæt(1 - nær, jord.position, JORD_R, op);
+        tilHøjre.setFromMatrixColumn(verden.kamera.matrixWorld, 0);
+        kloder.sæt(1 - nær, jord.position, JORD_R, op, tilHøjre, bogstaver());
         tegnLys();
         // Navne på bagsiden af Jorden skjules (lige bag kanten må de gerne stå, for de stikker ud over kloden).
         // Danmarks navn er væk, mens bundtets skilt siger det.
@@ -598,12 +612,13 @@ export default {
           prik.getWorldPosition(hjælp);
           const ux = hjælp.x - jord.position.x, uy = hjælp.y - jord.position.y, uz = hjælp.z - jord.position.z;
           const kx = k.x - hjælp.x, ky = k.y - hjælp.y, kz = k.z - hjælp.z;
-          const styrke = nær * (danmark ? 1 - bundtLys : 1);
+          const styrke = nær * (danmark ? Math.max(0, 1 - bundtLys * 3) : 1);
           prik.visible = styrke > 0.01;
           navn.material.opacity = styrke;
           navn.visible = styrke > 0.01 && (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
         }
-        nord.visible = nær > 0.5;
+        nord.sprite.visible = nær > 0.5;
+        for (const x of [nord, bundtSkilt, lysSkilt, ...navne.map((n) => n.skilt)]) x.følgPx(bogstaver());
       },
     };
   },

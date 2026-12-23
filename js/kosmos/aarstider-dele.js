@@ -33,7 +33,7 @@ const BUNDT_FRAGMENT = `
   void main() {
     float boelge = pow(0.5 + 0.5 * sin(vVej * maal.z * 3.2 + tid * 5.0), 6.0); // glimt, der løber ned mod Jorden
     float ud = 1.0 - smoothstep(0.45, 1.0, vVej); // toner ud op mod Solen
-    gl_FragColor = vec4(farve * styrke * ud * (1.0 - puls + puls * 2.4 * boelge), 1.0);
+    gl_FragColor = vec4(farve * styrke * ud * (1.0 - puls + puls * 1.6 * boelge), 1.0);
   }`;
 let kasse = null;
 function lavLys(farve, puls) {
@@ -54,9 +54,9 @@ function lavLys(farve, puls) {
 }
 
 // De tynde stråler, der rammer Jorden (y i kloderadier, midt for den side, der vender mod Solen)
-export function lavStråler(R, højder = [-0.15, -0.5, -0.82], længde = 7.5) {
+export function lavStråler(R, højder = [-0.3, -0.58, -0.85], længde = 7.5) {
   const gruppe = new THREE.Group();
-  const stråler = højder.map((y) => ({ y: y * R, mesh: lavLys('#ffc65c', 0.45) }));
+  const stråler = højder.map((y) => ({ y: y * R, mesh: lavLys('#ffc65c', 0.4) }));
   gruppe.add(...stråler.map((s) => s.mesh));
   const op = new THREE.Vector3(0, 1, 0);
   const ender = stråler.map(() => new THREE.Vector3());
@@ -74,7 +74,7 @@ export function lavStråler(R, højder = [-0.15, -0.5, -0.82], længde = 7.5) {
       });
     },
     tænd(styrke, tid) {
-      for (const { mesh } of stråler) { mesh.material.uniforms.styrke.value = styrke * 0.85; mesh.material.uniforms.tid.value = tid; }
+      for (const { mesh } of stråler) { mesh.material.uniforms.styrke.value = styrke * 0.6; mesh.material.uniforms.tid.value = tid; }
       gruppe.visible = styrke > 0.01;
     },
   };
@@ -150,9 +150,9 @@ export function lavLysbundt(R, breddegrad, bredde = 0.3) {
 // ---------- Aksen: en tyk stang med en pil mod nord (sættes i klodens hældning) ----------
 export function lavAkse(R, tyk = 0.022) {
   const gruppe = new THREE.Group();
-  const mat = new THREE.MeshBasicMaterial({ color: '#a9b8dc' });
+  const mat = new THREE.MeshBasicMaterial({ color: '#8d9cc2' });
   const stang = new THREE.Mesh(new THREE.CylinderGeometry(R * tyk, R * tyk, R * 2.7, 10), mat);
-  const pil = new THREE.Mesh(new THREE.ConeGeometry(R * tyk * 3.6, R * 0.26, 16), new THREE.MeshBasicMaterial({ color: '#cbd8f5' }));
+  const pil = new THREE.Mesh(new THREE.ConeGeometry(R * tyk * 3.6, R * 0.26, 16), new THREE.MeshBasicMaterial({ color: '#b4c2e2' }));
   pil.position.y = R * 1.46;
   gruppe.add(stang, pil);
   return gruppe;
@@ -205,18 +205,25 @@ export function lavSkilt(linjer = [], ankerX = 0.5, ankerY = 0.5) {
     sæt,
     tekst: () => (nøgle ? JSON.parse(nøgle).map((l) => l.tekst) : []),
     størrelse: (s) => { str = s; skaler(); }, // bogstavernes højde i rummets enheder
+    // Bogstaverne er px høje på skærmen, uanset hvor langt væk skiltet er
+    følgPx: (px) => {
+      const k = verden.kamera;
+      str = (px * Math.max(1, sprite.getWorldPosition(hj).applyMatrix4(k.matrixWorldInverse).negate().z)) / pxVed1();
+      skaler();
+    },
     mål: () => [sprite.scale.x, sprite.scale.y],
   };
 }
 
 // ---------- De fire kloder på banen ----------
-// datoer: [{ n, linjer }] (n = dagen i året, linjer = skiltet under kloden). plads(n) giver klodens plads.
+// datoer: [{ n, linjer, drej?, vedSiden? }] (n = dagen i året, linjer = skiltet under kloden, eller til højre for den med
+// vedSiden, så det ikke ligger oven i Solen). plads(n) giver klodens plads.
 export function lavKloder(datoer, plads, r, hældning) {
   const gruppe = new THREE.Group();
   // Små på skærmen: færre punkter (jorden.js laver kuglerne til at blive set tæt på)
   const [bred, høj] = LAV_KVALITET ? [40, 26] : [64, 42];
   const kugle = new THREE.SphereGeometry(r, bred, høj);
-  const kloder = datoer.map(({ n, linjer, drej = 0 }) => {
+  const kloder = datoer.map(({ n, linjer, drej = 0, vedSiden = false }) => {
     const j = lavJorden(r, { hældning });
     j.klode.traverse((o) => {
       if (o.geometry?.type !== 'SphereGeometry') return;
@@ -230,15 +237,15 @@ export function lavKloder(datoer, plads, r, hældning) {
     j.sætDato(n);
     j.omdrejning.rotation.y = drej;
     j.hældning.add(lavAkse(r, 0.045));
-    const skilt = lavSkilt(linjer, 0.5, 1);
+    const skilt = vedSiden ? lavSkilt(linjer, 0, 0.5) : lavSkilt(linjer, 0.5, 1);
     gruppe.add(j.klode, skilt.sprite);
-    return { n, r, plads: j.klode.position, klode: j.klode, skilt, omdrejning: j.omdrejning, luft, luftH: luft?.H.value };
+    return { n, r, vedSiden, plads: j.klode.position, klode: j.klode, skilt, omdrejning: j.omdrejning, luft, luftH: luft?.H.value };
   });
   return {
     gruppe,
     kloder,
     // mængde: 0 = væk, 1 = fremme. stor: Jorden, der kører (kloden på datoen viger for den). op: kameraets opad
-    sæt(mængde, stor, storR, op) {
+    sæt(mængde, stor, storR, op, tilHøjre, px) {
       gruppe.visible = mængde > 0.01;
       if (!gruppe.visible) return;
       for (const k of kloder) {
@@ -248,38 +255,60 @@ export function lavKloder(datoer, plads, r, hældning) {
         k.klode.scale.setScalar(s);
         if (k.luft) { k.luft.R.value = k.r * s; k.luft.H.value = k.luftH * s; } // (luften regner i verdens mål)
         k.skilt.sprite.material.opacity = mængde;
-        k.skilt.sprite.position.copy(k.plads).addScaledVector(op, -(k.r + (storR - k.r) * (1 - fri)) * 1.12);
+        const ud = (k.r + (storR - k.r) * (1 - fri)) * 1.12;
+        if (k.vedSiden) k.skilt.sprite.position.copy(k.plads).addScaledVector(tilHøjre, ud);
+        else k.skilt.sprite.position.copy(k.plads).addScaledVector(op, -ud);
+        k.skilt.følgPx(px);
       }
     },
   };
 }
 
-// ---------- Kameraets plads: punkterne skal kunne ses i ruden ----------
-// punkter: Vector3'er. az og el: hvorfra kameraet ser (radianer, 0 = fra +z). rude: { x0, x1, y0, y1 } i px fra hullets midte
-// (y opad). Giver { mål, afstand }, så punkterne lige passer i ruden.
+// ---------- Kameraets plads: tingene skal kunne ses i ruden og må ikke stå bag kortet eller en knap ----------
+// ting(afstand): [[Vector3, …], …] (hver ting er de punkter, der ligger om den. Skilte har en fast størrelse i px, så de
+// fylder mere i rummet, jo længere væk kameraet er). az og el: hvorfra kameraet ser (radianer, 0 = fra
+// +z). rude og forbudt: { x0, x1, y0, y1 } i px fra hullets midte (y opad). Giver { mål, afstand, straf }, så alt lige passer i
+// ruden. straf er 0, når ingen ting rammer noget forbudt, og ingen skilte (punkter.skilt) rammer hinanden.
 const høj = new THREE.Vector3(), side = new THREE.Vector3(), mod = new THREE.Vector3(), hj = new THREE.Vector3();
 export const retningAf = (az, el, v = new THREE.Vector3()) => v.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
 // Pixel pr. enhed i afstanden 1 fra kameraet (hullet er kun et udsnit af kameraets billede, se centrerVindue)
 export const pxVed1 = () => (verden.kamera.view?.fullHeight ?? innerHeight) / (2 * Math.tan((verden.kamera.fov * RAD) / 2));
-export function pasIRude(punkter, az, el, rude) {
+export function pasIRude(ting, az, el, rude, forbudt = [], start = 30) {
   retningAf(az, el, mod);
   side.set(Math.cos(az), 0, -Math.sin(az));
   høj.crossVectors(mod, side);
   const px = pxVed1();
   const mål = new THREE.Vector3();
-  let d = 30;
-  for (let i = 0; i < 24; i++) {
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  let d = start, kasser;
+  const mål1 = () => ting(d).map((punkter) => {
+    const k = { skilt: punkter.skilt, x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
     for (const p of punkter) {
       hj.copy(p).sub(mål);
       const dyb = Math.max(0.5, d - hj.dot(mod));
       const x = (hj.dot(side) * px) / dyb, y = (hj.dot(høj) * px) / dyb;
-      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      k.x0 = Math.min(k.x0, x); k.x1 = Math.max(k.x1, x); k.y0 = Math.min(k.y0, y); k.y1 = Math.max(k.y1, y);
     }
-    const f = Math.max((x1 - x0) / (rude.x1 - rude.x0), (y1 - y0) / (rude.y1 - rude.y0));
+    return k;
+  });
+  for (let i = 0; i < 22; i++) {
+    kasser = mål1();
+    const x0 = Math.min(...kasser.map((k) => k.x0)), x1 = Math.max(...kasser.map((k) => k.x1));
+    const y0 = Math.min(...kasser.map((k) => k.y0)), y1 = Math.max(...kasser.map((k) => k.y1));
+    // (dæmpet, for skiltene vokser med afstanden, og så svinger det ellers)
+    const f = Math.min(1.6, Math.max(0.65, 6 / d, (x1 - x0) / (rude.x1 - rude.x0), (y1 - y0) / (rude.y1 - rude.y0)));
     mål.addScaledVector(side, (((x0 + x1) / 2 / f - (rude.x0 + rude.x1) / 2) * d * f) / px);
     mål.addScaledVector(høj, (((y0 + y1) / 2 / f - (rude.y0 + rude.y1) / 2) * d * f) / px);
     d *= f;
   }
-  return { mål, afstand: d };
+  kasser = mål1();
+  // straf: hvor mange px² af tingene, der står bag noget, uden for ruden eller oven i et andet skilt
+  const fælles = (k, f) => Math.max(0, Math.min(k.x1, f.x1) - Math.max(k.x0, f.x0)) * Math.max(0, Math.min(k.y1, f.y1) - Math.max(k.y0, f.y0));
+  const skilte = kasser.filter((k) => k.skilt);
+  let straf = 0;
+  for (const k of kasser) {
+    for (const f of forbudt) straf += fælles(k, f);
+    straf += Math.max(0, (k.x1 - k.x0) * (k.y1 - k.y0) - fælles(k, { x0: rude.x0 - 6, x1: rude.x1 + 6, y0: rude.y0 - 6, y1: rude.y1 + 6 }));
+  }
+  skilte.forEach((k, i) => skilte.forEach((m, j) => { if (j > i) straf += fælles(k, m); }));
+  return { mål, afstand: d, straf: Math.round(straf / 40) };
 }
