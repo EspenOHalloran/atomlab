@@ -12,10 +12,13 @@
 //   scene    () => import(...) af bogens tegninger i js/bog/<id>.js (lavFortælling til opslaget af slags 'scene')
 //
 // Skrifterne er OFL og ligger i fonts/ (se fonts/KILDER.md). Bøgerne fra 1500- og 1600-tallet bruger 'AtomLab Fell' (IM Fell English),
-// og bøgerne fra 1900-tallet 'AtomLab Old Standard' (Old Standard TT, også i kursiv). stil.rygTekst og stil.rygGlød er farven på omslagets
+// bøgerne fra 1800-tallet 'AtomLab Bodoni' (Bodoni Moda, også i kursiv) og bøgerne fra 1900-tallet 'AtomLab Old Standard'
+// (Old Standard TT, også i kursiv). stil.skriftfiler er en skrift, der først hentes, når bogen åbnes ([navn, fil, valg] til
+// FontFace i js/opdagelser.js), og så har omslaget sin egen skrift i stil.rygSkrift. stil.rygTekst og stil.rygGlød er farven på omslagets
 // titel og skæret om omslaget (guld, hvis de mangler), og stil.titelSkala gør forsidens titel mindre (en bred skrift).
 
 const SKRIFT_1600 = "'AtomLab Fell', Georgia, 'Times New Roman', serif";
+const SKRIFT_1800 = "'AtomLab Bodoni', 'Bodoni MT', Georgia, serif";
 const SKRIFT_1900 = "'AtomLab Old Standard', Georgia, 'Times New Roman', serif";
 
 export const BØGER = [
@@ -82,7 +85,23 @@ export const BØGER = [
     forløb: 'stenen-og-maanen',
     scene: () => import('../bog/newton.js'),
   },
-  { id: 'oersted', navn: 'H.C. Ørsted', kort: 'Ørsted', år: 1820, ejefald: 'H.C. Ørsteds', om: 'strøm og magneter', spørgsmål: 'Hvorfor drejede kompasnålen?' },
+  { id: 'oersted', navn: 'H.C. Ørsted', kort: 'Ørsted', år: 1820, ejefald: 'H.C. Ørsteds', om: 'strøm og magneter', spørgsmål: 'Hvorfor drejede kompasnålen?',
+    // Titlen er navnet på turen (drejebogen afsnit 2). Ikke "Ringen om ledningen": det er svaret (stilguiden A6)
+    titel: 'Den urolige nål', bygget: true,
+    portræt: 'billeder/biblioteket/oersted.webp',
+    // Et skrift på fire sider fra 1820 (docs/drejebog-oersted.md afsnit 3): brunligt papir, brunsort blæk og en mørk
+    // blågrå ryg med kobber (Tychos er blå med guld). Skriften hentes først, når bogen åbnes, og omslaget står med Georgia
+    stil: {
+      papir: '#efe4cf', papirMørk: '#d8c7a6', blæk: '#1b1612', ryg: '#2f3a44', rygKant: '#c98a5a', rygTekst: '#f0c9a4', rygGlød: 'rgba(201, 138, 90, 0.35)',
+      skrift: SKRIFT_1800, rygSkrift: "Georgia, 'Times New Roman', serif",
+      skriftfiler: [
+        ['AtomLab Bodoni', 'fonts/atomlab-bodoni.woff2', {}],
+        ['AtomLab Bodoni', 'fonts/atomlab-bodoni-kursiv.woff2', { style: 'italic' }],
+      ],
+    },
+    tekster: () => import('./opdagelser/oersted.js'),
+    // Turen (Ø2) giver forløb og scene
+  },
   { id: 'curie', navn: 'Marie Curie', kort: 'Curie', år: 1898, ejefald: 'Marie Curies', om: 'stoffer, der stråler',
     // En grå ryg fra R1 (27. november 2026). Spørgsmålet er foreløbigt, til Curies drejebog er skrevet: I april 1898 fandt
     // hun, at to uranmineraler (bl.a. begblende) strålede mere end uranet selv (Comptes rendus, april 1898)
@@ -101,7 +120,9 @@ export const BØGER = [
     forløb: 'lige-hurtigt',
     scene: () => import('../bog/einstein.js'),
   },
-  { id: 'bohr', navn: 'Niels Bohr', kort: 'Bohr', år: 1913, ejefald: 'Niels Bohrs', om: 'elektronernes skaller' },
+  { id: 'bohr', navn: 'Niels Bohr', kort: 'Bohr', år: 1913, ejefald: 'Niels Bohrs', om: 'elektronernes skaller',
+    // En grå ryg fra Ø1 (23. december 2026). Spørgsmålet er foreløbigt, til Bohrs drejebog er skrevet
+    spørgsmål: 'Hvorfor falder elektronen ikke ind i kernen?' },
   { id: 'lehmann', navn: 'Inge Lehmann', kort: 'Lehmann', år: 1936, ejefald: 'Inge Lehmanns', om: 'Jordens indre kerne' },
 ];
 

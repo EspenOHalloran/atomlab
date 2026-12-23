@@ -109,6 +109,17 @@ PERSONER = {
         'baggrund': 0.45,
         'detalje': 1.6,
     },
+    'oersted': {
+        # C.W. Eckersberg, 1822 (Danmarks Tekniske Museum, Helsingør). Commons: "Ørsted.jpg", 2.309 x 2.918 px, "Self-scanned".
+        # Public Domain Mark (Eckersberg døde 1853). Et foto af et maleri, hvis beskyttelse er udløbet, har ingen egen ret i
+        # Danmark (§ 70 stk. 4, docs/drejebog-oersted.md afsnit 11). Udsnittet er hovedet, kraven og halstørklædet
+        'fil': 'oersted.jpg',
+        'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%C3%98rsted.jpg/960px-%C3%98rsted.jpg',
+        'udsnit': (170, 120, 746, 840),  # i kilden (960 x 1213), 4:5
+        'gamma': 0.7,                    # sort frakke og mørkt værksted, men et lyst ansigt
+        'baggrund': 0.4,
+        'detalje': 1.6,
+    },
 }
 
 
