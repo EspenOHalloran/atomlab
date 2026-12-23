@@ -8,6 +8,7 @@
 // Ø3b (23. december 2026): laboratoriets tre kapitler (tråden fire steder, jernpladen og nåle af messing og glas).
 // Ø4 (23. december 2026): gåden "Fire svar" (SVAR, FORMER og GÅDE, tegningen i js/bog/oersted-gaade.js) og bogens kernesætning.
 // Ø5 (23. december 2026): de fire sider fra 1820 (BOGEN).
+// Ø6 (23. december 2026): "Om Ørsted" (OM). Bogen er hel.
 import { AFSTAND, STRØM, ringRetning, udslag } from '../strom.js';
 
 export const FORSIDE = {
@@ -41,12 +42,12 @@ export const OPSLAG = [
   { id: 'gaaden', slags: 'scene', titel: 'Fire svar' },
   // Bogen selv (Ø5): hele skriftet med ni glødende steder
   { id: 'bogen', slags: 'sider', titel: 'De fire sider fra 1820' },
+  { id: 'om', slags: 'om', titel: 'Om Ørsted' },
 ];
 
-// Vejene fra "Det så du". Gåden er den vigtige vej. her: man bliver i opslaget, som er laboratoriet. "Om Ørsted" (Ø6)
-// er på vej
+// Vejene fra "Det så du". Gåden er den vigtige vej. her: man bliver i opslaget, som er laboratoriet
 export const VEJE = {
-  sætning: 'Men hvilken form har kraften? Find den selv. Bogens sidste side, "Om Ørsted", er på vej.',
+  sætning: 'Men hvilken form har kraften? Find den selv.',
   veje: [
     { tekst: 'Find formen', opslag: 'gaaden', primær: true },
     { tekst: 'Leg med tråden og nålen', her: true },
@@ -213,12 +214,12 @@ export const GÅDE = {
 // ---------- Bogen selv (Ø5, drejebogen afsnit 7) ----------
 // Hele skriftet: fire sider med ni glødende steder. felter er i % af siden og målt på de klippede billeder (lav_bogsider.py oersted).
 // Laves udsnittet om, skal de måles igen. Latinen er læst på siderne, og kontrollen står i docs/fakta-videnskabsfolk/oersted-tekster.md.
-// sidst mangler, til Ø6 har "Om Ørsted" (så viser den sidste side "Tilbage til hylden").
 // hentVedTryk: På LAV_KVALITET hentes de andre sider først, når man trykker på fanen (drejebogen afsnit 7)
 export const BOGEN = {
   titel: 'De fire sider fra 1820',
   intro: 'Hele skriftet er kun fire sider. Ørsted skrev det på latin, så forskere i hele Europa kunne læse det. Her er det hele.',
   næste: 'Næste side',
+  sidst: 'Men var det et tilfælde?',
   vælg: 'Tryk på et sted, der lyser. Så kommer Ørsteds tekst og vores oversættelse.',
   stedLatin: 'Latin',
   stedDansk: 'På dansk',
@@ -358,6 +359,79 @@ export const BOGEN = {
       { side: 's4', linjer: 'Linje 24-26', latin: 'Ex observationibus nuper adlatis jam concludere licet, motus per gyros etiam in his effectibus occurrere; quod ad phænomena, quæ polaritatem lucis appellant, illustranda perquam facere puto.', dansk: 'Af det, jeg lige har fortalt, kan man nu slutte, at der også er bevægelser i ring i dem. Det tror jeg vil hjælpe meget med at forklare det, man kalder lysets polarisation. (Polariseret lys svinger kun på bestemte måder.)' },
       { side: 's4', linjer: 'Underskriften', latin: 'Dabam Hafniæ, d. 21de Julii 1820. Johannis Christianus Örsted. Eques auratus Ordinis Dannebrogici, in Universitate Hafniensi Prof. Physices Ord., Secretarius Societatis Regiæ Scientiarum Hafniensis.', dansk: 'Skrevet i København den 21. juli 1820. Hans Christian Ørsted, ridder af Dannebrog, professor i fysik ved Københavns Universitet og sekretær i det kongelige videnskabernes selskab i København.' },
       { side: 's4', linjer: 'Nederst', latin: 'Typis Schultzianis.', dansk: 'Trykt hos Schultz.' },
+    ],
+  },
+};
+
+// ---------- Om Ørsted (bogens sidste opslag, Ø6, drejebogen afsnit 8 og 9) ----------
+// Budgettet: titel, højst to tal, højst tre sætninger, højst fire spørgsmål. Derefter "Vil du vide mere?" og "Ærligt
+// talt", lukkede. Kilderne står i docs/fakta-videnskabsfolk/oersted-tekster.md (afsnit 4). Ærligt talt har også det, turen,
+// laboratoriet og gåden snyder med. Ændres det dér, skal OM.ærligt også rettes
+export const OM = {
+  titel: 'Om Ørsted',
+  navn: 'Hans Christian Ørsted (1777-1851)',
+  tal: [
+    { tal: '4 sider', tekst: 'mere fylder hele skriftet fra 1820 ikke' },
+    { tal: '45°', tekst: 'så meget drejede nålen, når tråden var ca. 2 cm væk' },
+  ],
+  // September: Arago fortalte om det i Paris 4. september 1820, og Ampère gik i gang med det samme
+  sætninger: 'Ørsted viste, at strøm kan flytte en magnetnål, og han regnede ud, at kraften går i ring om tråden. I dag kalder vi det et magnetfelt. Skriftet kom i juli 1820, og allerede i september var forskere i Paris i gang med at undersøge det.',
+  knap: {
+    // strom:felt er Nålen med strøm og de små nåle fremme, uden at turen starter
+    tekst: 'Se ringen, Ørsted aldrig så', gaa: 'strom:felt',
+    linje: 'De små nåle viser ringen om ledningen. Tryk på batteriet, så det vender: Nu peger de små nåle den anden vej rundt.',
+  },
+  hvorfor: [
+    {
+      // Ørsteds egen beretning (1830) og Hansteens brev til Faraday 30. december 1857
+      spørgsmål: 'Var det et tilfælde?',
+      svar: 'Ikke helt. Han havde ledt i mange år, og han fortalte selv senere, at forsøget var planlagt. Men han vidste ikke, om det ville virke, da han prøvede det midt i en time. Historien om et rent tilfælde kendes især fra et brev, som nordmanden Christopher Hansteen skrev næsten 40 år efter.',
+    },
+    {
+      // Gazzetta di Trento 3. august 1802, oversat hos Fahie (1884), s. 257-262
+      spørgsmål: 'Var han den første?',
+      svar: 'Italieneren Gian Domenico Romagnosi fik en nål til at flytte sig med et batteri allerede i 1802. Men han brugte kun den ene ende af batteriet, så der løb ingen strøm rundt. Det var nok elektrisk ladning, ligesom når en ballon, du har gnedet, trækker i dit hår. Det er noget andet.',
+    },
+    {
+      spørgsmål: 'Hvorfor skrev han på latin?',
+      svar: 'Så kunne lærde i mange lande læse det med det samme, og han sendte det til forskere i hele Europa. Samme år kom det også på dansk i et tidsskrift. Dér hedder det, der sker i tråden og omkring den, "den electriske Vexelkamp".',
+    },
+    {
+      // lex.dk "ilt" og "brint": dannet 1814 af H.C. Ørsted efter "ild" og "brænde". De gamle ord: surstof og vandstof
+      spørgsmål: 'Hvad har ilt med Ørsted at gøre?',
+      svar: 'Han fandt på ordet i 1814. Ilt kommer af ild, for ting skal bruge ilt for at brænde. Han fandt også på brint, som kommer af at brænde. Før hed de to gasser surstof og vandstof på dansk.',
+    },
+  ],
+  nørd: {
+    titel: 'Vil du vide mere?',
+    linje: 'Vekselkampen, to fejl og et nyt metal.',
+    punkter: [
+      'Hvad var vekselkampen? Ørsted tænkte sig to slags elektricitet, plus og minus, der løb mod hinanden og kæmpede i tråden og i rummet omkring den. I dag siger vi, at elektroner løber den ene vej gennem tråden, og at der er et magnetfelt omkring den. Ringen var rigtig, men kampen er man gået væk fra.',
+      // S. 4, linje 14-19 og 23-24. Lyset: samme form som i "Linje for linje"
+      'Han tog også fejl. På side 4 skriver han, at den negative elektricitet kun skubber til nålens nordpol og den positive kun til sydpolen. I dag ved vi, at det samme magnetfelt virker på begge poler.',
+      'Han skriver også, at varme og lys er elektrisk vekselkamp. Så enkelt er det ikke. Men mange år senere fandt man ud af, at lys er elektromagnetiske bølger, så lys har virkelig med elektricitet og magnetisme at gøre.',
+      { tekst: 'Newtons tyngde trækker lige ind mod midten. Ørsteds kraft går på tværs, rundt om tråden. Det var så nyt, at mange i Paris ikke ville tro på det, før de selv havde set forsøget.', gaa: 'opdagelser:newton', knap: 'Læs Newtons bog' },
+      // 1,7 A 2 cm væk giver 17 µT, og Jordens vandrette felt er ca. 17 µT (js/data/strom.js)
+      'Hvor stærk var strømmen? Det skrev Ørsted ikke, for man kunne ikke måle den endnu. Vi har regnet baglæns: 45° på ca. 2 cm afstand passer med ca. 1,7 ampere, når man regner med Jordens magnetfelt i København i dag.',
+      { tekst: 'Ørsted var også den første, der lavede metallet aluminium. Han viste det frem i 1825, men det var ikke helt rent.', gaa: 'system:13', knap: 'Se aluminium' },
+    ],
+  },
+  ærligt: {
+    titel: 'Ærligt talt',
+    linje: 'Det, vi har gjort enklere eller selv har fundet på.',
+    punkter: [
+      'Der er ingen tegninger i skriftet. Alle billeder i turen og gåden er vores egne.',
+      'De første forsøg var tidligt i 1820 og de store i juli. Den præcise dag for det første kender vi ikke sikkert.',
+      'Hvad der præcis skete i timen, er man ikke enige om. Ørsteds egen fortælling og Hansteens brev passer ikke helt sammen, og begge er skrevet flere år efter.',
+      'Tråden gløder for pænt, og kasserne virker én for én. I et rigtigt batteri som hans skulle alle kasser i rækken være fyldt, før strømmen løb. Og batterier fra dengang blev hurtigt svagere.',
+      'Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber. En jernplade ændrer svaret, fordi jern selv bliver magnetisk.',
+      'I laboratoriet har vi selv valgt, hvor nålen ender med jern imellem. I virkeligheden kommer det an på pladen, og hvordan den ligger.',
+      'I gåden står der fire nåle om tråden på samme tid. Ørsted flyttede tråden rundt om én nål.',
+      'I gåden drejer nålen 45° i alle fire svar. Ørsted skrev kun det tal, da tråden var over nålen. De andre steder skrev han bare, hvilken vej den drejede.',
+      'Ringene i gåden viser kun trådens kraft. Jordens eget magnetfelt er der hele tiden, men det er ikke tegnet med.',
+      'Ørsted beskrev mange flere forsøg, end der er i turen. Gåden viser fire af dem.',
+      'Oversættelsen fra latin er vores egen. Ingen, der er uddannet i latin, har læst den.',
+      'Portrættet er malet to år efter forsøget. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden.',
     ],
   },
 };
