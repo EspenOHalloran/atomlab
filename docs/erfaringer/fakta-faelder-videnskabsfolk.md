@@ -100,4 +100,6 @@
 *Ørsted (drejebogen 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) afsnit 7.*
 - "Intet kan stoppe magnetismen." Jern kan ændre den. Ørsted skrev kun "metal", så sig, hvilke ting der er prøvet, og nævn jern.
 - "Ørsted så ringene om ledningen." Han regnede dem ud af nålens retning over, under og ved siden af. Skriftet har ingen tegning.
+- "Før Ørsteds ord ilt og brint sagde man oxygen og hydrogen." På dansk hed de surstof og vandstof (Ø6). Tjek altid, hvad et nyt ord afløste.
+- "Forsøget var planlagt" bygger kun på Ørsteds egen beretning. Skriv "han fortalte selv".
 - "Romagnosi opdagede elektromagnetismen i 1802" (dansk Wikipedia). Han brugte kun den ene ende af batteriet, så der løb ingen strøm (avisen er oversat hos Fahie 1884).
