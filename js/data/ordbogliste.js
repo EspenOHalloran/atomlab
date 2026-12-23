@@ -15,6 +15,8 @@ export const LINKS = {
   stroem: { skærm: ['strom', 'Strøm og magneter'] },
   spole: { skærm: ['strom', 'Strøm og magneter'] },
   generator: { skærm: ['strom', 'Strøm og magneter'] },
+  induktion: { skærm: ['strom', 'Strøm og magneter'] },
+  vekselstroem: { skærm: ['strom', 'Strøm og magneter'] },
   magnetfelt: { hvorfor: 'magnetfelt', skærm: ['strom', 'Strøm og magneter'] },
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },

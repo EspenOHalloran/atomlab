@@ -1,5 +1,6 @@
 // Strøm og magneter (#strom, docs/plan-strom.md): en del i verdenen Elektricitet. Turen "Nålen og spolen" (fem trin) og et
-// lille laboratorium med Ørsteds bord: en ledning over en kompasnål, et batteri, man kan vende, og en afbryder.
+// laboratorium med to borde: "Nålen" (Ørsteds bord med en ledning over en kompasnål, et batteri, man kan vende, og en afbryder) og
+// "Dynamoen" (spolen fra trin 4 og vindmøllen fra trin 5, med et skift mellem dem).
 // Bordet i 3D står i js/strom/bord.js, de små nåle i js/strom/felt.js, spolen (trin 4) i js/strom/spole.js, vindmøllen (trin 5) i
 // js/strom/moelle.js, fysikken og panelets tekster i js/data/strom.js og turens
 // tekster i js/data/forloeb/strom.js. Man trykker på afbryderen og batteriet og trækker nålen rundt om ledningen (trin 3) eller
@@ -13,7 +14,8 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap } from './forloeb.js';
 import { NÅLEN } from './data/forloeb/strom.js';
-import { PANEL, KORT, MERE, ÆRLIGT, STRØM, AFSTANDE, udslag, panelFor } from './data/strom.js';
+import { PANEL, DYNAMO, KORT, MERE, ÆRLIGT, STRØM, AFSTANDE, MØLLE, udslag, panelFor, spolePanel, møllePanel, lampeVolt, omgange } from './data/strom.js';
+import { lavRytme, fastTal, sætLevende } from './data/levende-tal.js';
 import { lavNålebord, NÅL, FRI_HØJDE } from './strom/bord.js';
 import { YDRE } from './strom/felt.js';
 import { lavSpole, AKSE } from './strom/spole.js';
@@ -21,6 +23,7 @@ import { lavMoelle, NAV, VINGE, GEN_X, MØLLELAMPE } from './strom/moelle.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
 
+const BORDE = { naal: 'Nålen', dynamo: 'Dynamoen' };
 const $ = (id) => document.getElementById(id);
 const FANG = 56; // px: så tæt på en ting skal fingeren være for at tage fat
 const NAVN = { afbryder: 'Afbryder', batteri: 'Batteri', naal: 'Kompasnål', ledning: 'Ledning af kobber', nord: 'Nord', magnet: 'Magnet', spole: 'Spole', lampe: 'Lampe', vinger: 'Vinger', drejemagnet: 'Magnet', spoler: 'Spoler', moellelampe: 'Lampe' };
@@ -30,6 +33,10 @@ let spole = null; // spolen, magneten og lampen (trin 4), på det samme bord
 let mølle = null; // vindmøllen og lampen (trin 5)
 let aktiv = false;
 let trin = null; // turens trin, mens den kører
+let lab = 'bord'; // det, der står på bordet i laboratoriet: Ørsteds ting ('bord'), 'spole' eller 'moelle'
+let maskine = 'spole'; // det, "Dynamoen" viste sidst
+const prøvet = new Set(); // det, man har rørt i laboratoriet. Indtil da viser en gul ring, hvor man tager fat
+const rytme = lavRytme();
 let træk = null; // { id, finger, x, y, flyttet } mens en finger holder nålen eller ledningen
 let viser = null; // { vinkel }: turen trækker selv nålen rundt ("Næste ›" før handlingen)
 let timere = [];
@@ -62,10 +69,11 @@ export function lav() {
     $('stromVindue').append(m);
     mærker.set(id, m);
   }
-  kontakter = { strøm: lavKontakt($('stromTil')), felt: lavKontakt($('stromFelt')) };
-  $('stromTil').addEventListener('click', () => { lyd.klik(); tænd(!bord.tændt()); });
+  kontakter = { felt: lavKontakt($('stromFelt')), vind: lavKontakt($('stromVind')) };
+  $('stromVind').addEventListener('click', () => { lyd.klik(); blæs(!kontakter.vind.til); });
+  for (const b of document.querySelectorAll('[data-strom-bord]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromBord === 'dynamo' ? maskine : 'bord'); });
+  for (const b of document.querySelectorAll('[data-strom-maskine]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromMaskine); });
   $('stromFelt').addEventListener('click', () => { lyd.klik(); visFelt(!kontakter.felt.til); });
-  $('stromVend').addEventListener('click', () => vendBatteri());
   $('stromStyrke').addEventListener('input', (h) => sætAmpere(Number(h.target.value)));
   $('stromForfra').addEventListener('click', () => { lyd.klik(); forfra(); });
   $('stromHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpStrom').classList.remove('skjult'); });
@@ -74,15 +82,12 @@ export function lav() {
     $('hjælpStrom').classList.add('skjult');
     startTur();
   });
-  $('stromHvorfor').innerHTML = KORT.map((k) => `<button class="hvorfor" data-strom-kort="${k.id}">${k.spørgsmål}</button>`).join('');
   $('stromHvorfor').addEventListener('click', (h) => {
     const b = h.target.closest('[data-strom-kort]');
     if (!b) return;
     lyd.klik();
     visHvorfor(kort(KORT.find((k) => k.id === b.dataset.stromKort)), b);
   });
-  $('stromMere').innerHTML = MERE.map((t) => `<p>${t}</p>`).join('');
-  $('stromErligt').innerHTML = ÆRLIGT.map((t) => `<p>${t}</p>`).join('');
   lavTræk();
 }
 
@@ -92,9 +97,10 @@ export function start() {
   verden.styring.autoRotate = false;
   verden.opdateringer.add(opdater);
   bord.gruppe.visible = true;
-  visBord('bord', true);
+  lab = 'bord';
+  visBord(lab, true);
   bord.lampe.tænd();
-  visSti('strom');
+  tegnValg();
   forfra();
   kamera();
   if (tagVentForløb([NÅLEN.id]) || starterSelv(NÅLEN)) startTur();
@@ -109,6 +115,7 @@ export function stop() {
   stopKamera();
   begrænsDrejning(null);
   verden.opdateringer.delete(opdater);
+  visBord(lab = 'bord', true); // (møllen og spolen står stille, og lampen er slukket, næste gang)
   bord.gruppe.visible = false;
   bord.lampe.sluk();
   bord.ring(null);
@@ -136,12 +143,13 @@ function opdater(dt) {
     lyd.klaret();
   }
   bord.ring(ringVed());
-  spole.vink(trin === 'spole' && forløbVenter() && !slutMod && !spole.viser() && !træk);
-  mølle.vink(trin === 'moelle' && forløbVenter() && !slutMod && !mølle.viser() && !træk && Math.abs(mølle.fart()) < 1);
+  const frit = !trin && !træk && !kørerForløb();
+  spole.vink((trin === 'spole' && forløbVenter() && !slutMod && !spole.viser() && !træk) || (frit && lab === 'spole' && !prøvet.has('magnet')));
+  mølle.vink((trin === 'moelle' && forløbVenter() && !slutMod && !mølle.viser() && !træk && Math.abs(mølle.fart()) < 1) || (frit && lab === 'moelle' && !prøvet.has('vinger') && !mølle.blæser()));
   const rørt = spole.opdater(dt, verden.kamera);
   bord.opdater(dt, verden.kamera, mølle.opdater(dt, verden.kamera) || rørt);
   tegnMærker();
-  panel();
+  panel(dt);
 }
 
 // ---------- Kameraet ----------
@@ -213,8 +221,9 @@ function drejKamera(dt) {
   const d = kam.position.distanceTo(styring.target);
   kam.position.copy(styring.target).addScaledVector(retning(THREE.MathUtils.lerp(drej.fra.om, drej.til.om, k), THREE.MathUtils.lerp(drej.fra.op, drej.til.op, k), tV), d);
 }
+const labSted = () => sted(lab !== 'bord' ? lab : kontakter.felt.til ? 'felt' : 'lab');
 function kamera() {
-  const s = sted(kontakter.felt.til ? 'felt' : 'lab');
+  const s = labSted();
   verden.styring.target.copy(s.mål);
   ret(s);
   passerTilBoks(...s.kasse);
@@ -226,6 +235,45 @@ function visBord(navn, straks = false) {
   bord.vis(navn === 'bord', straks);
   spole.vis(navn === 'spole', straks);
   mølle.vis(navn === 'moelle', straks);
+}
+// Laboratoriet skifter til et andet bord. behold: tingene bliver, som turen slap dem
+function vælg(navn, { behold = false } = {}) {
+  if (navn === lab && !behold) return;
+  slip();
+  lukHvorfor();
+  rydBeskeder();
+  lab = navn;
+  if (navn !== 'bord') maskine = navn;
+  visBord(navn);
+  if (!behold) forfra();
+  tegnValg();
+  if (behold) return;
+  const s = labSted();
+  retBlødt(s);
+  fokusPå({ mål: s.mål, kasse: s.kasse });
+}
+const bordNu = () => (lab === 'bord' ? 'naal' : 'dynamo');
+// Knapperne og teksterne, der hører til det bord, der er fremme
+function tegnValg() {
+  const id = bordNu();
+  for (const b of document.querySelectorAll('[data-strom-bord]')) vælgKnap(b, b.dataset.stromBord === id);
+  for (const b of document.querySelectorAll('[data-strom-maskine]')) vælgKnap(b, b.dataset.stromMaskine === lab);
+  for (const e of document.querySelectorAll('[data-strom-ved]')) e.hidden = !e.dataset.stromVed.split(' ').includes(lab);
+  $('stromHvorfor').innerHTML = KORT.filter((k) => k.bord === id).map((k) => `<button class="hvorfor" data-strom-kort="${k.id}">${k.spørgsmål}</button>`).join('');
+  $('stromMere').innerHTML = MERE[id].map((t) => `<p>${t}</p>`).join('');
+  $('stromErligt').innerHTML = ÆRLIGT[id].map((t) => `<p>${t}</p>`).join('');
+  visSti('strom', [{ tekst: BORDE[id] }]);
+  panelVist = '';
+  rytme.nulstil();
+  panel();
+}
+function vælgKnap(b, til) {
+  b.classList.toggle('valgt', til);
+  b.setAttribute('aria-pressed', String(til));
+}
+function blæs(til) {
+  kontakter.vind.sæt(til);
+  mølle.blæs(til);
 }
 function tænd(til) {
   if (til === bord.tændt()) return;
@@ -245,8 +293,9 @@ function sætAmpere(a) {
 function visFelt(til) {
   const skift = til !== kontakter.felt.til;
   kontakter.felt.sæt(til);
-  bord.felt.lab(til);
-  if (!skift || trin || kørerForløb()) return;
+  bord.felt.lab(til && lab === 'bord');
+  spole.visFelt(til && lab === 'spole');
+  if (!skift || trin || kørerForløb() || lab !== 'bord') return;
   // Forfra ses ringene fra kanten, så kameraet går lidt rundt om bordet, mens de er tændt
   const s = sted(til ? 'felt' : 'lab');
   retBlødt(s);
@@ -258,11 +307,18 @@ function flyt(vinkel) {
   if (bord.felt.sæt(vinkel)) lyd.proton();
 }
 function forfra() {
-  bord.opstil();
+  slip();
   visFelt(false);
-  $('stromStyrke').value = String(STRØM);
-  sætAmpere(STRØM);
+  blæs(false);
+  if (lab === 'spole') spole.opstil();
+  else if (lab === 'moelle') mølle.opstil();
+  else {
+    bord.opstil();
+    $('stromStyrke').value = String(STRØM);
+    sætAmpere(STRØM);
+  }
   panelVist = '';
+  rytme.nulstil();
   panel();
 }
 
@@ -272,8 +328,8 @@ function ting() {
   if (trin === 'taend') return ['afbryder', 'naal'];
   if (trin === 'vend') return ['batteri', 'afbryder', 'naal'];
   if (trin === 'ringe') return bord.klar() ? ['naal'] : [];
-  if (trin === 'spole') return ['magnet'];
-  if (trin === 'moelle') return ['vinger'];
+  if ((trin ?? lab) === 'spole') return ['magnet'];
+  if ((trin ?? lab) === 'moelle') return ['vinger'];
   return ['afbryder', 'batteri', 'naal', 'ledning'];
 }
 function påSkærm(v) {
@@ -327,6 +383,7 @@ function lavTræk() {
     if (!bedst) return;
     h.stopPropagation(); // (kameraet må ikke dreje med)
     verden.styring.enabled = false;
+    if (!trin) prøvet.add(bedst.id);
     træk = { id: bedst.id, finger: h.pointerId, x: h.clientX, y: h.clientY, cm: bord.cm(), flyttet: false };
     // Magneten følger fingeren fra den første pixel, så lampen svarer med det samme
     if (bedst.id === 'magnet') {
@@ -410,8 +467,8 @@ function navneNu() {
   if (trin === 'taend') return bord.tændt() ? ['nord', 'naal'] : ['nord', 'naal', 'ledning', 'afbryder'];
   if (trin === 'vend') return ['nord', 'batteri'];
   if (trin === 'ringe') return [];
-  if (trin === 'spole') return ['magnet', 'spole', 'lampe'];
-  if (trin === 'moelle') return ['vinger', 'drejemagnet', 'spoler', 'moellelampe'];
+  if ((trin ?? lab) === 'spole') return ['magnet', 'spole', 'lampe'];
+  if ((trin ?? lab) === 'moelle') return ['vinger', 'drejemagnet', 'spoler', 'moellelampe'];
   return ['nord', 'afbryder', 'batteri', 'ledning'];
 }
 // Hvor navnet står: over tingen (−1) eller under den (1)
@@ -443,12 +500,39 @@ function ringVed() {
   if (trin === 'taend') return bord.tændt() ? null : 'afbryder';
   if (trin === 'vend') return vendteSig || bord.vender() ? null : 'batteri';
   if (trin === 'ringe') return bord.klar() && !viser && !bord.felt.hel() && træk?.id !== 'naal' ? 'naal' : null;
-  return null;
+  return !trin && !kørerForløb() && lab === 'bord' && !bord.tændt() && !prøvet.has('afbryder') ? 'afbryder' : null;
 }
 
 // ---------- Panelerne ----------
 const tal = (a, d = 1) => `${a.toFixed(d).replace('.', ',')} A`;
-function panel() {
+// To tal i panelet: navnet til venstre og tal og enhed i faste felter til højre (stilguiden A10)
+function visTal(rækker) {
+  const dl = $('stromTal');
+  if (dl.children.length !== rækker.length) dl.innerHTML = rækker.map(() => '<div><dt></dt><dd></dd></div>').join('');
+  rækker.forEach(([navn, værdi, enhed], i) => {
+    const [dt, dd] = dl.children[i].children;
+    if (dt.textContent !== navn) dt.textContent = navn;
+    sætLevende(dd, '', værdi, enhed);
+  });
+}
+function visPanel(p, rækker) {
+  if ($('stromTitel').textContent !== p.titel) {
+    $('stromTitel').textContent = p.titel;
+    $('stromTekst').textContent = p.tekst;
+  }
+  visTal(rækker);
+}
+function panel(dt = 0) {
+  if (kørerForløb() && trin) return;
+  if (lab !== 'bord') {
+    if (!rytme(dt)) return; // højst fire gange i sekundet
+    if (lab === 'spole') {
+      const { fart, u } = spole.top;
+      return visPanel(DYNAMO[spolePanel(u)], [['Magnetens fart, højst', fastTal(fart), 'cm/s'], ['Spændingen, højst', fastTal(lampeVolt(u), 1), 'V']]);
+    }
+    const fart = mølle.fart();
+    return visPanel(DYNAMO[møllePanel(fart)], [['Omgange i sekundet', fastTal(omgange(fart), 1), ''], ['Spændingen, højst', fastTal(lampeVolt(fart * MØLLE.styrke), 1), 'V']]);
+  }
   const { ampere, vendt, tændt } = bord.tilstand();
   const strøm = tændt ? ampere * (vendt ? -1 : 1) : 0;
   const cm = Math.round(bord.cm() * 10) / 10;
@@ -456,11 +540,7 @@ function panel() {
   const nøgle = [strøm, cm].join();
   if (nøgle === panelVist) return;
   panelVist = nøgle;
-  const p = PANEL[panelFor(strøm, g)];
-  $('stromTitel').textContent = p.titel;
-  $('stromTekst').textContent = p.tekst;
-  $('stromTal').innerHTML = `<div><dt>Strømmen</dt><dd>${tal(Math.abs(strøm))}</dd></div><div><dt>Nålen drejer</dt><dd>${Math.abs(g)}°</dd></div>`;
-  kontakter.strøm?.sæt(tændt);
+  visPanel(PANEL[panelFor(strøm, g)], [['Strømmen', fastTal(Math.abs(strøm), 1), 'A'], ['Nålen drejer', String(Math.abs(g)), 'grader']]);
 }
 
 const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar });
@@ -479,12 +559,11 @@ function trinStart(id, opsæt) {
   viser = null;
   slutMod = null;
   vendteSig = false;
-  kontakter.felt.sæt(false);
+  visFelt(false);
   bord.felt.skinne(false);
   visBord(id === 'spole' || id === 'moelle' ? id : 'bord');
   opsæt();
-  panelVist = '';
-  panel();
+  visSti('strom', [{ tekst: BORDE[id === 'spole' || id === 'moelle' ? 'dynamo' : 'naal'] }]);
 }
 const grader = () => bord.tilstand().grader;
 
@@ -537,21 +616,21 @@ const DEL = {
     { tekst: 'Kig ind i batteriet', gør: () => { location.hash = '#batteri'; } },
   ],
   slut: () => {
-    const medFelt = ['ringe', 'spole', 'moelle'].includes(trin);
+    // Laboratoriet åbner det bord, turen slap (stilguiden B7), og møllen drejer videre, hvis vinden blæser
+    const sidst = trin;
     trin = null;
     viser = null;
     slutMod = null;
     rydTimere();
     bord.ring(null);
     bord.felt.skinne(false);
-    visBord('bord');
-    if (medFelt) {
+    if (sidst) vælg(sidst === 'spole' || sidst === 'moelle' ? sidst : 'bord', { behold: true });
+    if (sidst === 'ringe') {
       bord.opstil({ til: true });
       visFelt(true);
-      requestAnimationFrame(() => aktiv && !kørerForløb() && kamera());
     }
-    panelVist = '';
-    panel();
+    kontakter.vind.sæt(mølle.blæser());
+    if (['ringe', 'spole', 'moelle'].includes(sidst)) requestAnimationFrame(() => aktiv && !kørerForløb() && kamera());
   },
 };
 
@@ -564,7 +643,9 @@ export function testAdgang() {
     synlig: () => bord.gruppe.visible,
     opdateres: () => verden.opdateringer.has(opdater),
     tilstand: () => ({ ...bord.tilstand(), hel: bord.felt.hel(), sat: bord.felt.sat(), klar: bord.klar(), drejer: Boolean(drej), felt: kontakter.felt.til }),
-    tænd, vendBatteri, visFelt, flytTil,
+    tænd, vendBatteri, visFelt, flytTil, vælg, blæs, ting,
+    lab: () => lab,
+    prøvet: () => [...prøvet],
     ampere(a) { $('stromStyrke').value = String(a); sætAmpere(a); },
     højde: (cm) => bord.højde(cm, true),
     // Hvor en ting står på skærmen, og et sted på ringen om ledningen (til at trække med musen)

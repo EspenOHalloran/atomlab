@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
-import { SPOLE, flytMagnet } from '../data/strom.js';
+import { SPOLE, flytMagnet, spænding } from '../data/strom.js';
 import { mat, net, vej, lavKreds, lavRejsning, bløde } from './faelles.js';
 import { lavMagnet } from './magnet.js';
 import { lavStrømLampe } from './lampe.js';
@@ -15,6 +15,9 @@ export const YDERST = 5.3; // så langt til hver side kan magneten trækkes
 const LAMPE = [-0.6, 0, -5.2];
 const GNID = 62; // cm/s²: så hurtigt bremser skinnen magneten, når man slipper
 const EFTERLYS = 0.075; // sekunder: lampen tænder med det samme og slukker blødt
+// Rystes magneten hurtigt, slukker lampen langsomt, så den ikke blinker mere end tre gange i sekundet (hurtige blink kan give anfald ved epilepsi)
+const RO = 0.7;
+const HVIL = 0.35; // sekunder: har magneten ligget stille så længe, er det næste et nyt træk
 // "Vis mig": ud, ind, ud og ind igen. [sekund, plads]
 const VIS = [[0, START_X], [0.5, YDERST], [0.95, YDERST], [1.5, 0.2], [2, 0.2], [2.55, YDERST], [2.95, YDERST], [3.5, START_X]];
 
@@ -90,6 +93,11 @@ export function lavSpole(alt) {
   let rørt = false; // man har taget fat i magneten: så kommer dens feltlinjer frem
   let ur = 0;
   const set = { rød: false, grøn: false }; // de farver, lampen har lyst tydeligt i
+  let vistFelt = false; // kontakten "Magnetfelt": feltlinjerne er fremme hele tiden
+  const top = { fart: 0, u: 0 }; // det hurtigste og den højeste spænding i det sidste træk (panelets tal)
+  let hvil = 0;
+  let blink = []; // hvornår lampen er tændt det sidste sekund
+  let tændt = false;
 
   function opdater(dt, kamera) {
     const rejser = rejsning.opdater(dt);
@@ -118,7 +126,21 @@ export function lavSpole(alt) {
     }
     if (Math.abs(x - før) < 1e-4) x = før;
     const ny = flytMagnet(før, x, dt);
-    const ned = Math.exp(-dt / EFTERLYS);
+    if (x === før) hvil += dt;
+    else {
+      if (hvil > HVIL) top.fart = top.u = 0;
+      hvil = 0;
+      if (auto === null) {
+        top.fart = Math.max(top.fart, Math.abs(fart));
+        top.u = Math.max(top.u, Math.abs(spænding(x, fart)));
+      }
+    }
+    // Et blink er hver gang, lampen tænder eller skifter farve
+    blink = blink.filter((t) => ur - t < 1);
+    const lyser = Math.max(ny.rød, ny.grøn) > 0.1 && (ny.rød > ny.grøn ? 'rød' : 'grøn');
+    if (lyser && lyser !== tændt) blink.push(ur);
+    if (lyser || Math.max(rød, grøn) < 0.1) tændt = lyser;
+    const ned = Math.exp(-dt / (blink.length > 3 ? RO : EFTERLYS));
     rød = Math.max(ny.rød, rød * ned);
     grøn = Math.max(ny.grøn, grøn * ned);
     if (rød > 0.3) set.rød = true;
@@ -128,7 +150,7 @@ export function lavSpole(alt) {
     lampe.vis(rød, grøn);
     kreds.skær(0.55 * Math.max(rød, grøn));
     magnet.position.set(x, AKSE, 0);
-    felt += ((rørt ? (x === før ? 0.2 : 0.6) : 0) - felt) * (1 - Math.exp(-dt / 0.18));
+    felt += ((vistFelt ? 0.6 : rørt ? (x === før ? 0.2 : 0.6) : 0) - felt) * (1 - Math.exp(-dt / 0.18));
     linjer.material.opacity = felt;
     linjer.visible = felt > 0.01;
     // Vinket
@@ -148,7 +170,8 @@ export function lavSpole(alt) {
     synlig: () => gruppe.visible,
     opstil() {
       x = START_X;
-      fart = rød = grøn = sidst = felt = 0;
+      fart = rød = grøn = sidst = felt = top.fart = top.u = 0;
+      blink = [];
       mål = auto = null;
       rørt = false;
       set.rød = set.grøn = false;
@@ -158,6 +181,8 @@ export function lavSpole(alt) {
     slip() { if (mål !== null) { mål = null; if (ROLIG) fart = 0; } },
     visMig() { rørt = true; mål = null; fart = 0; auto = 0; },
     viser: () => auto !== null,
+    visFelt(til) { vistFelt = til; },
+    top,
     vink(til) { vink = til; },
     x: () => x,
     set,
@@ -166,6 +191,6 @@ export function lavSpole(alt) {
       if (id === 'spole') return v.set(0, AKSE - 1.9, 1.7);
       return v.set(x, AKSE, 0);
     },
-    tilstand: () => ({ x, fart, rød, grøn, strøm: sidst, kæde: kreds.kæde(), holdt: mål !== null, lys: lampe.lys(), set: { ...set } }),
+    tilstand: () => ({ x, fart, rød, grøn, strøm: sidst, kæde: kreds.kæde(), holdt: mål !== null, felt, top: { ...top }, blink: blink.length, lys: lampe.lys(), set: { ...set } }),
   };
 }

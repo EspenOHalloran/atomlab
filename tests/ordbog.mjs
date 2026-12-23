@@ -32,7 +32,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const sektion = (id) => { const i = html.indexOf(`<section id="${id}"`); return html.slice(i, html.indexOf('</section>', i)); };
 // Lys og farver skriver selv panelets tekster efter det, der står foran sprækken, så de står ikke i index.html (PR 4b)
 // Det samme gælder Strøm og magneter ("Vil du vide mere?" og "Ærligt talt")
-const EGNE = { lys: Object.keys(PANEL).flatMap((id) => [PANEL[id].tekst, ...mereOm(id)]).join(' '), strom: [...STRØM_MERE, ...STRØM_ÆRLIGT].join(' ') };
+const EGNE = { lys: Object.keys(PANEL).flatMap((id) => [PANEL[id].tekst, ...mereOm(id)]).join(' '), strom: [...Object.values(STRØM_MERE), ...Object.values(STRØM_ÆRLIGT)].flat().join(' ') };
 const forkerte = [];
 for (const [id, l] of Object.entries(LINKS)) {
   const o = ORDBOG.find((x) => x.id === id);
