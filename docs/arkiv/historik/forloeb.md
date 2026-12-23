@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (22. december 2026): Færre gæt PR 4, Kvante og Batteri** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fire ture, fra 17 gæt til 8:** "Prikker bliver til striber" (gæt i trin 3 og 4), "Atomets toner" (trin 2 og 4), "Gennem bakken" (trin 2 og 3) og "Hvor kommer strømmen fra?" (trin 2 og 4, begge skrevet om til to svar). Hvert gæt har ét rigtigt svar.
+- **De andre trin** siger, hvad man skal holde øje med. Scenerne er som før.
+- **Valgt af orkestratoren 2026-12-22, kan ændres af jer:** Striber trin 5 spørger nu selv om det, I troede ("ved én sprække eller ved begge på én gang?"), og trin 6 har fået "Bliver elektronen så delt i to?". Batteriets trin 1 siger ikke længere, at elektronerne tager ledningen, for det er svaret på gættet i trin 2.
+- Prøven er nr. 33 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (22. december 2026): Færre gæt PR 3, Kemi** ([planen](../../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fem ture er lavet om, fra 18 gæt til 7:** "Når atomer mødes" (gæt i trin 3 og 4), "Hvad brænder egentlig?" (trin 1), "Flammens form og farve" (trin 2 og 4), "Sluk den!" (trin 4, gryden) og "Hvor kommer varmen fra?" (trin 1). Hvert gæt har ét rigtigt svar.
 - **De andre trin** siger, hvad man skal holde øje med, og det bedste fra de gamle svar står i "Hvorfor …?". Scenerne er som før.

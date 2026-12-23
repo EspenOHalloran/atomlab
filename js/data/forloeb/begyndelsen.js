@@ -57,50 +57,31 @@ export const BEGYNDELSEN = {
     },
     {
       id: 'luften',
+      // Intet gæt i trin 2, 3 og 4 (B4, docs/plan-faerre-gaet.md PR 5): Flere svar kunne forsvares. Scenen svarer lige efter
       spørg: 'I dag tror mange forskere, at luften mest var kuldioxid og nitrogen. Virker det stadig?',
-      gæt: {
-        valg: [
-          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Rigtigt, men kun med kalk. Uden kalk bliver der få.' },
-          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Det troede mange længe. Men med kalk i vandet kom der mange.' },
-        ],
-      },
-      gør: 'Tryk på Skift luften, og så på Lyn.',
+      gør: 'Tryk på Skift luften, og så på Lyn. Se, om vandet får farve igen.',
       // Skiltet "Kalk" på bunden i Så. Hvorfor kalken hjælper: Cleaves m.fl. 2008 (Wikipedia "Miller–Urey experiment"):
       // nitrit ødelægger aminosyrerne, kalk og C-vitamin gav mange flere, og havet kan have virket på samme måde.
       // "Holder vandet fra at blive surt" står ikke i kilden og bruges ikke (docs/fakta-liv/begyndelsen.md).
       så: 'Med kalk i vandet farves det igen. Ingen kender luften præcist, men byggestenene er også fundet i sten fra rummet.',
       mereSpørg: 'Hvorfor hjælper kalken?',
-      mere: 'Lynet laver også stoffer, der ødelægger aminosyrerne igen. Med kalk og lidt C-vitamin i vandet blev der mange flere. Havet på den unge Jord kan have virket på samme måde, mener forskerne.',
+      mere: 'Uden kalk bliver der kun få aminosyrer, for lynet laver også stoffer, der ødelægger dem igen. Med kalk og lidt C-vitamin i vandet blev der mange flere. Havet på den unge Jord kan have virket på samme måde, mener forskerne.',
       ord: [],
     },
     {
       id: 'hinde',
       spørg: 'Her er vand. En celle har en hinde om sig. Hvad gør fedtstof i vand?',
-      gæt: {
-        valg: [
-          { tekst: 'Flyder ovenpå', efter: 'Prøv det!', svar: 'Nogle gør. Men disse har et hoved, der kan lide vand, og en hale, der skyr det.' },
-          { tekst: 'Laver små bobler', efter: 'Prøv det!', svar: 'Rigtigt: Halerne gemmer sig for vandet, og laget lukker sig om sig selv.' },
-          { tekst: 'Opløses', efter: 'Prøv det!', svar: 'Kun hovederne kan lide vand. Halerne skyr det og samler sig.' },
-        ],
-      },
-      gør: 'Tryk på Dryp fedtstof.',
+      gør: 'Tryk på Dryp fedtstof, og hold øje med de gule haler.',
       // Skiltet "Vand indeni" midt i den største boble i Så. Hvorfor: den hydrofobe effekt, forenklet som i
       // docs/fakta-liv/begyndelsen.md afsnit 7, og et lag uden kanter (et fladt lag har kanter, hvor halerne rører vandet)
       så: 'De samler sig selv til små bobler med vand indeni. Det er ikke en celle, men nu er der en inderside.',
       mereSpørg: 'Hvorfor bliver det til bobler?',
-      mere: 'Vandmolekylerne holder fast i hinanden, og halerne er i vejen, så de bliver skubbet sammen. I et dobbelt lag vender halerne ind mod hinanden og hovederne ud mod vandet. Et fladt lag har kanter, hvor halerne rører vandet, så det krummer og lukker sig til en boble.',
+      mere: 'Hovederne kan lide vand, men vandmolekylerne holder fast i hinanden, og halerne er i vejen, så de bliver skubbet sammen. I et dobbelt lag vender halerne ind mod hinanden og hovederne ud mod vandet. Et fladt lag har kanter, hvor halerne rører vandet, så det krummer og lukker sig til en boble.',
       ord: ['hinde'],
     },
     {
       id: 'rna',
       spørg: 'Her er et lille RNA, en slægtning til DNA. Kan det kopiere sig selv uden proteiner?',
-      gæt: {
-        valg: [
-          { tekst: 'Ja', efter: 'Prøv det!', svar: 'Ikke helt endnu: Det lille RNA klarede det ikke helt selv.' },
-          { tekst: 'Næsten', efter: 'Prøv det!', svar: 'Rigtigt: Forskerne er tæt på, men ikke helt.' },
-          { tekst: 'Nej', efter: 'Prøv det!', svar: 'Det troede mange længe. Men i 2026 kom forskerne tæt på.' },
-        ],
-      },
       gør: 'Tryk på Kopiér, og hold øje med den orange ring.',
       så: 'Næsten. I 2026 byggede et lille RNA en kopi af sig selv: langsomt, med fejl og med forskernes hjælp.',
       // RNA-verdenen (docs/fakta-liv/begyndelsen.md): RNA er både opskrift og værktøj (RNA_PANEL siger det samme)

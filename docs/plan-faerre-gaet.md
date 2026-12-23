@@ -187,7 +187,7 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 | **Prøv selv** | De tre ture og et gådekort: Føles det bedre? | | | |
 | 3 Kemi | Når atomer mødes, Ild 1-3, knaldgas. **Lavet 22. december 2026** (kun tekster, ingen scene ventede på et gæt, der gik ud) | tekster | molekyler-forloeb, ild-forloeb 1-3, ild-knaldgas | M |
 | 4 Kvante og Batteri | Striber, Toner, Bakken, Batteriet. **Lavet 22. december 2026** (kun tekster) | tekster | kvante-forloeb, -toner, -bakken, batteri-forloeb | M |
-| 5 Liv | Liv 1-4 og Begyndelsen | tekster | liv-forloeb, -kopien, -fejlen, begyndelsen | M |
+| 5 Liv | Liv 1-4 og Begyndelsen. **Lavet 23. december 2026** (kun tekster) | tekster | liv-forloeb, -kopien, -fejlen, begyndelsen | M |
 | 6 Rummet | Rundt om Solen, Land med Huygens, Stå på månerne, Tid (to ture) | tekster, `landhuygens.js`, `tidhvorfor.js` | overblik-forloeb, maaner-huygens, maaner-staa, tid-forloeb 1-2 | M |
 | 7 Bøgerne | Tycho, Rømer, Einstein, Galilei | tekster, `roemer.js`, `galilei.js` | opdagelser | M |
 
@@ -201,10 +201,15 @@ Klodsen kan det allerede: 21 trin har intet gæt i dag. Fire regler, så det ikk
 - Et populært, forkert svar må gerne blive til selve spørgsmålet ("ved én sprække eller ved begge på én gang?"), når scenen svarer lige efter.
 - Værktøjet `tests/vaerktoejer/tur-trin.mjs <tur> <del>` viser alle trin på telefon og tablet, og om linjen ruller. Det kræver en server på port 8765.
 
+**Lært i PR 5:**
+- Går et gæt ud, ryger ord, der kun blev forklaret i svaret, med ud (hovederne og halerne i Begyndelsen trin 3). Læs `mere` alene, og forklar dem dér.
+- Er Så et svar på et spørgsmål, der er væk ("Under 1 pr. milliard …", "147, for …"), så skriv det om, så det kan læses alene.
+- Den vildfarelse, et sent gæt handler om ("de vænner sig til medicinen"), må ikke rettes i et tidligere trin, når dét trins gæt går ud.
+- "Næsten altid" kan reddes med ét ord i spørgsmålet: "Hvad sker der **som regel** med et forkert bogstav?" har kun ét rigtigt svar.
+
 **Hold øje med:**
 - **Seks scener venter på gættet** og starter ellers med det samme: Rømer trin 4 (uret, giv det en knap "Start uret"), Saturns ører trin 4 (bogstaverne), Land med Huygens trin 2 (nedturen), Under isen trin 2 (måleren), Hvordan kan det ske? trin 5 (myonerne) og Galilei trin 1 (rækken tegnes).
 - **Fem tests kræver "mindst to gæt"** (forloeb, liv-forloeb, liv-kopien, liv-fejlen, begyndelsen), og opdagelser kræver tre i Einstein. De ændres til 1-2.
-- "Hvad står der i opskriften?" trin 5 siger "Alle tre gæt var rigtige" og skal skrives om sammen med trin 4.
 - Mål linjens højde på telefon på langs, hvor "Hvorfor …?" kommer til.
 
 **Forslag til stilguidens B4** (erstatter den nuværende):

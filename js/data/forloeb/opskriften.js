@@ -31,18 +31,12 @@ export const OPSKRIFTEN = {
     },
     {
       id: 'traade',
-      spørg: 'De farvede tråde i cellekernen er opskriften. Hvor lange er de, hvis du trækker dem ud?',
-      gæt: {
-        valg: [
-          { tekst: 'Som en fingernegl', efter: 'Prøv det!', svar: 'Nej, langt længere.' },
-          { tekst: 'Som din finger', efter: 'Prøv det!', svar: 'Nej, langt længere.' },
-          { tekst: 'Ca. 2 meter', efter: 'Prøv det!', svar: 'Ja.' },
-        ],
-      },
-      gør: 'Tryk på en tråd, eller på Kom helt tæt på.',
+      // Intet gæt (B4, docs/plan-faerre-gaet.md PR 5): Man kan ikke se længden i scenen, så Så fortæller den
+      spørg: 'De farvede tråde i cellekernen er opskriften. De er pakket tæt sammen.',
+      gør: 'Tryk på en tråd, eller på Kom helt tæt på, og se, hvad den er lavet af.',
       // Ikke "i næsten hver celle": De fleste celler målt i antal er røde blodlegemer uden cellekerne (Fable E5, fælden i
       // docs/erfaringer/fakta-faelder-liv.md). 6,1 mia. basepar × 0,34 nm = 2,07 m.
-      så: 'Ca. 2 meter, i hver celle med en cellekerne! Trådene hedder kromosomer. De er lange stykker DNA.',
+      så: 'Trådene er lange stykker DNA og hedder kromosomer. Trukket ud er de tilsammen ca. 2 meter, i hver celle med en cellekerne!',
       // B20: det svære (2 m i en kerne på ca. 6 µm). DNA er 2 nm bredt (OpenStax 14-2) og viklet om histoner
       // (Wikipedia "Nucleosome"). Faktatjekket i docs/fakta-liv/faktatjek-b20.md
       mereSpørg: 'Hvordan kan 2 meter være i cellekernen?',

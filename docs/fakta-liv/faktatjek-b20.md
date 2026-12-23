@@ -45,3 +45,16 @@ Ingen nye fælder.
 | 14 | Kan det (et lille RNA) kopiere sig selv uden proteiner? Næsten (Begyndelsen 4) | OK | QT45 (Gianni m.fl. 2026): et RNA-enzym uden proteiner, men med byggestykker fra forskerne, og Så siger "med forskernes hjælp" |
 
 Kilder fra nettet: [Max Planck (mpikg.mpg.de)](https://www.mpikg.mpg.de/rl/P/archive/484.pdf), [PMC1304341](https://pmc.ncbi.nlm.nih.gov/articles/PMC1304341), [Wikipedia "Neutral theory"](https://en.wikipedia.org/wiki/Neutral_theory_of_molecular_evolution), [ScienceDaily maj 2026](https://www.sciencedaily.com/releases/2026/05/260529030329.htm). Ingen nye fælder.
+
+## Færre gæt PR 5 (23. december 2026)
+*Turene i Liv og Begyndelsen blev skrevet om. De fleste påstande stod der i forvejen og er kun flyttet. Tjekket mod kilderne i `docs/fakta-liv/`; intet nyt er slået op på nettet.*
+
+| # | Påstand | Dom | Kilde |
+|---|---|---|---|
+| 1 | Trådene er trukket ud tilsammen ca. 2 meter i hver celle med en cellekerne (Opskriften 2) | OK ("tilsammen" er nyt og mere præcist: hver tråd er kun nogle cm) | [dna-stigen.md](dna-stigen.md), 6,1 mia. × 0,34 nm = 2,07 m |
+| 2 | 444 bogstaver er 148 ord og giver 147 byggesten (Ordene 3) | OK | HBB i `js/data/liv/gener.js` |
+| 3 | A → T i midten af ord 7 ændrer kun én byggesten (Ordene 4) | OK (rækkefølgen, ikke hvordan proteinet opfører sig) | GAG → GTG, glutaminsyre → valin |
+| 4 | Nogle skift ændrer ikke kæden, nogle giver en anden byggesten, og nogle stopper den for tidligt (Ordene 5) | OK. Ikke "gør ingenting" (fælden om tavse skift) | Kodetabellen og [fælderne](../erfaringer/fakta-faelder-liv.md) |
+| 5 | Hver halvdel har ét bogstav fra hvert trin, og det er nok til at bygge den anden side (Kopien 1, `mere`) | OK | OpenStax 14-3 og 14-4, [dna-opskriften.md](dna-opskriften.md) afsnit 4 |
+| 6 | Et forkert bogstav bliver som regel rettet (Kopien 3), og under 1 pr. milliard bogstaver bliver siddende (Kopien 4) | OK | McCulloch og Kunkel 2008, samme sted |
+| 7 | Uden kalk bliver der kun få aminosyrer (Begyndelsen 2, `mere`) | OK (ret sikker, stod før i gættets svar) | Wikipedia om Cleaves m.fl. 2008, [begyndelsen.md](begyndelsen.md) |

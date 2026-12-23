@@ -24,11 +24,14 @@ for (const F of [ORDENE]) {
     !lange.length && !uden.length && ORD_START.slice(18, 21) === 'GAG' && typer === 'segl tavs stop anden' && !/Hvert ord er én byggesten/.test(F.kernesætning),
     JSON.stringify({ lange: lange.map((t) => t.id), uden, typer }));
 }
+// B4 (docs/plan-faerre-gaet.md): Trinene med gæt, og præcis ét svar begynder med "Ja" eller "Rigtigt"
+const gætI = (F) => F.trin.filter((t) => t.gæt?.valg.filter((v) => /^(Ja|Rigtigt)\b/.test(v.svar)).length === 1).map((t) => t.id).join();
+const harGæt = (F) => F.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const forLange = OPSKRIFTEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const ordbogIder = new Set(ORDBOG.map((o) => o.id));
 const mangler = OPSKRIFTEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ordbogIder.has(id));
-tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, mindst to gæt, og fagordene står i Ordbogen',
-  OPSKRIFTEN.trin.length >= 3 && OPSKRIFTEN.trin.length <= 6 && !forLange.length && OPSKRIFTEN.trin.filter((t) => t.gæt).length >= 2 && !mangler.length,
+tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, ét gæt i hver af de to ture (par og segl) med ét rigtigt svar, og fagordene står i Ordbogen',
+  OPSKRIFTEN.trin.length >= 3 && OPSKRIFTEN.trin.length <= 6 && !forLange.length && harGæt(OPSKRIFTEN) === 'par' && harGæt(ORDENE) === 'segl' && gætI(OPSKRIFTEN) === 'par' && gætI(ORDENE) === 'segl' && !mangler.length,
   JSON.stringify({ forLange: forLange.map((t) => t.id), mangler }));
 
 // Stilguiden B20 (29. november 2026): alle gæt har et svar, "Hvorfor …?" har sit spørgsmål og højst tre sætninger, og
@@ -76,17 +79,16 @@ let l = await L();
 tjek('trin 1: et tryk på den violette kugle zoomer ind til cellekernen, og "celle" og "cellekerne" har prikker',
   l.niveau === 'kerne' && fagord === 'celle cellekerne', JSON.stringify({ l, fagord }));
 
-// ---------- Trin 2: gæt, og et tryk på en tråd går direkte til stigen ----------
+// ---------- Trin 2: intet gæt (B4), og et tryk på en tråd går direkte til stigen ----------
 await page.click('#liv .fl-næste');
-const gætFørst = (await L()).fase === 'gæt' && (await T(() => document.querySelectorAll('#liv .fl-gæt').length)) === 3;
-await page.click('#liv .fl-gæt >> nth=2');
+const udenGæt = (await L()).fase === 'gør' && (await T(() => document.querySelectorAll('#liv .fl-gæt').length)) === 0;
 await stille();
 await tryk();
 await fase('så');
 l = await L();
 const såTekst = await T(() => document.querySelector('#liv .fl-tekst').textContent);
-tjek('trin 2: gættet først, og et tryk på en tråd går direkte til stigen (uden kromosomet). Så siger 2 meter i hver celle med en cellekerne',
-  gætFørst && l.niveau === 'stige' && !l.synlige.includes('kromosom') && /2 meter, i hver celle med en cellekerne/.test(såTekst), JSON.stringify({ gætFørst, l, såTekst }));
+tjek('trin 2: intet gæt, og et tryk på en tråd går direkte til stigen (uden kromosomet). Så siger 2 meter i hver celle med en cellekerne',
+  udenGæt && l.niveau === 'stige' && !l.synlige.includes('kromosom') && /2 meter, i hver celle med en cellekerne/.test(såTekst), JSON.stringify({ udenGæt, l, såTekst }));
 
 // ---------- Trin 3: et trin uden A tæller ikke, et trin med A gør ----------
 await page.click('#liv .fl-næste');
@@ -144,9 +146,8 @@ const trykOrd = async (i) => {
   const p = await T((x) => atomlabTest.liv.ordPunkt(x), i);
   await page.touchscreen.tap(p.x, p.y);
 };
-// Trin 1: gæt, og et tryk på et ord i 3D
+// Trin 1: intet gæt (B4), og et tryk på et ord i 3D
 const gæt1 = await T(() => document.querySelectorAll('#liv .fl-gæt').length);
-await page.click('#liv .fl-gæt >> nth=1');
 await stille();
 await trykOrd(3);
 await fase('så');
@@ -154,7 +155,7 @@ let o = await O();
 const så1 = await T(() => document.querySelector('#liv .fl-tekst').textContent);
 const farver = await T(() => [...document.querySelectorAll('#livFarver li')].map((li) => li.textContent).join(''));
 tjek('forløb 2, trin 1: DNA (ingen U, basernes farver), et tryk på ord 4 lyser det op, og Så siger 64 ord, 61 og 3 stop',
-  gæt1 === 3 && o.tilstand === 'ord' && o.lys === 3 && o.læst === 0 && !o.dna.includes('U') && farver === 'ATGC' && /64 ord\. 61 af ordene/.test(så1), JSON.stringify({ gæt1, o, farver, så1 }));
+  gæt1 === 0 && o.tilstand === 'ord' && o.lys === 3 && o.læst === 0 && !o.dna.includes('U') && farver === 'ATGC' && /64 ord\. 61 af dem/.test(så1), JSON.stringify({ gæt1, o, farver, så1 }));
 // Trin 2: et forkert opslag tæller ikke, tre rigtige giver fire perler
 await page.click('#liv .fl-næste');
 await stille();
@@ -167,7 +168,6 @@ tjek('forløb 2, trin 2: ordbogen har fire ord, et forkert opslag tæller ikke, 
   forkertOpslag === 0 && o.opslag === 3 && o.læst === 4 && (await T(() => document.querySelectorAll('#liv .fl-handling').length)) === 0, JSON.stringify({ forkertOpslag, o }));
 // Trin 3: "Læs resten": kæden vokser og folder sig (tiden spoles frem)
 await page.click('#liv .fl-næste');
-await page.click('#liv .fl-gæt >> nth=1');
 await page.click('#liv .fl-handling');
 const vokser = await T(() => atomlabTest.liv.tilstandProtein());
 await T(() => atomlabTest.liv.proteinSpol(8));
@@ -175,7 +175,7 @@ await fase('så');
 const så3 = await T(() => ({ tekst: document.querySelector('#liv .fl-tekst').textContent, tilstand: atomlabTest.liv.tilstandProtein(), kæde: atomlabTest.liv.protein().kæde.length }));
 await page.screenshot({ path: `${UD}/ordene-fold.png` });
 tjek('forløb 2, trin 3: "Læs resten" giver en kæde på 147, der folder sig, og Så siger stop, protein og en af de fire kæder i hæmoglobin',
-  vokser === 'vokser' && så3.tilstand === 'færdig' && så3.kæde === 147 && /^147, for det sidste ord betyder stop/.test(så3.tekst) && /en af de fire kæder i hæmoglobin/.test(så3.tekst), JSON.stringify({ vokser, så3 }));
+  vokser === 'vokser' && så3.tilstand === 'færdig' && så3.kæde === 147 && /^147 byggesten, for det sidste ord betyder stop/.test(så3.tekst) && /en af de fire kæder i hæmoglobin/.test(så3.tekst), JSON.stringify({ vokser, så3 }));
 // Trin 4: ord 7, G tæller ikke, T er seglcellen
 await page.click('#liv .fl-næste');
 await page.click('#liv .fl-gæt >> nth=1');
@@ -186,9 +186,10 @@ await page.click('#liv .fl-handling.base-T');
 await fase('så');
 o = await O();
 const så4 = await T(() => document.querySelector('#liv .fl-tekst').textContent);
+const svar4 = await T(() => document.querySelector('#liv .fl-svar')?.textContent ?? '');
 await page.screenshot({ path: `${UD}/ordene-segl.png` });
-tjek('forløb 2, trin 4: GAG → GGG gør ikke trinet, GTG gør, og Så nævner både mor og far',
-  medG.fase === 'gør' && medG.ord === 'GGG' && o.dna.slice(18, 21) === 'GTG' && /både sin mor og sin far/.test(så4), JSON.stringify({ medG, o, så4 }));
+tjek('forløb 2, trin 4: GAG → GGG gør ikke trinet, GTG gør, gættet "Kun én byggesten" er det rigtige, og Så nævner både mor og far',
+  medG.fase === 'gør' && medG.ord === 'GGG' && o.dna.slice(18, 21) === 'GTG' && /^Ja, glutaminsyre/.test(svar4) && /både sin mor og sin far/.test(så4), JSON.stringify({ medG, o, så4, svar4 }));
 // Trin 5: ATG kan ikke vælges, et tryk på ord 9 giver dets bogstaver, og AAG → TAG er et stop
 await page.click('#liv .fl-næste');
 await stille();
@@ -203,7 +204,7 @@ await page.click('#liv .fl-handling[data-knap="tilT"]');
 // Det sidste trins Så kommer før "Det så du" (js/forloeb.js, 13. november 2026)
 await fase('så');
 const så5 = await T(() => document.querySelector('#liv .fl-tekst').textContent);
-tjek('forløb 2, trin 5: Så siger, at sådan et skift er en mutation', /mutation/.test(så5), så5);
+tjek('forløb 2, trin 5: Så siger de tre slags skift, og at sådan et skift er en mutation (og nævner ikke gæt)', /ikke kæden.*anden byggesten.*stopper.*mutation/.test(så5) && !/gæt/.test(så5), så5);
 await page.click('#liv .fl-næste');
 await fase('slut');
 o = await O();

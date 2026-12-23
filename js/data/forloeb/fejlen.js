@@ -38,16 +38,11 @@ export const FEJLEN = {
     },
     {
       id: 'kant',
-      // B20: kanten er en hvid streg i scenen (sætStreg i js/liv/plade.js), og gør bruger samme ord
+      // B20: kanten er en hvid streg i scenen (sætStreg i js/liv/plade.js), og gør bruger samme ord. Intet gæt (B4,
+      // docs/plan-faerre-gaet.md PR 5): Scenen svarer lige efter. Så siger ikke "de vænner sig ikke til det", for det er
+      // gættet i trin 4
       spørg: 'Det første bånd (×3) har antibiotika: medicin mod bakterier. Hvad sker der ved kanten?',
-      gæt: {
-        valg: [
-          { tekst: 'Alle stopper', efter: 'Prøv det!', svar: 'Næsten: Kun nogle få kom igennem.' },
-          { tekst: 'De vænner sig til den', efter: 'Prøv det!', svar: 'Ingen af dem blev bedre til at tåle den. Det var nogle få, der allerede kunne.' },
-          { tekst: 'Nogle få kommer igennem', efter: 'Prøv det!', svar: 'Ja: de få med en fejl, og så deres efterkommere.' },
-        ],
-      },
-      gør: 'Tryk ved kanten (den hvide streg), hvor de bryder igennem.',
+      gør: 'Hold øje med kanten (den hvide streg), og tryk der, hvor de bryder igennem.',
       // Drejebogen sagde "Én havde en fejl", men pladen viser ofte to-tre grene (som i forsøget: "multiple coexisting lineages")
       så: 'Næsten alle stopper. Kun de få med en fejl, der beskytter dem, kommer igennem, og deres efterkommere vokser videre.',
       ord: ['antibiotika'],
