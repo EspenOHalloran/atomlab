@@ -44,6 +44,7 @@ const [gl0, med, tablet, brudt] = await Promise.all([åbn(PC, { bord: 'gammel' }
 const gammelt = await former(gl0.side);
 tjek('?bord=gammel viser det gamle bord og henter intet af det nye',
   gl0.hentet.length === 0 && gammelt.navne.length === 0 && await gl0.side.evaluate(() => atomlabTest.strom.blender() === null), JSON.stringify([gl0.hentet, gammelt.navne]));
+await gl0.side.close(); // (hver åben side gør de næste langsommere, så de lukkes, når de er brugt)
 const nyt = await former(med.side);
 tjek('uden noget i adressen står modellens dele på bordet (14 ud over pladen, stativ og klemme to gange), og det fylder under 3 MB',
   nyt.navne.length === 14 && med.hentet.includes('bord.glb') && med.bytes() > 3e5 && med.bytes() < 3e6, JSON.stringify([nyt.navne, med.bytes()]));
@@ -78,6 +79,8 @@ const tomt = await spol(s, 3);
 tjek('elektromagneten har Blender-formerne (batteri, afbryder, stativ og søm), kun soklernes og batteriets skygge er på bordet, og den løfter clips. Ved spolen er alle de bagte skygger væk',
   ['batteri_papir', 'kilde_metal', 'arm_lak', 'el_stativ', 'el_soem'].every((n) => elF.navne.includes(n)) && !elF.navne.includes('skive') && nær(el.lag[1], 1, 0.01) && nær(el.lag[2], 1, 0.01) && el.lag[0] < 0.01 && el.lag[3] < 0.01 && clips > 1 && tomt.lag.every((x) => x < 0.01), JSON.stringify([elF.navne, el.lag, clips, tomt.lag]));
 
+await s.close();
+
 // En langsom forbindelse: Intet står halvt på bordet, og navnene og den gule ring venter, til det er der
 // (åbnes for sig, så de 6 sekunder ikke løber ud, mens de andre sider startes)
 const langsom = await åbn(PC, { langsom: '**/bord.glb' });
@@ -90,6 +93,8 @@ await l.evaluate(() => atomlabTest.strom.spol(2));
 const fremme = await former(l);
 tjek('mens modellen hentes, står der intet på bordet, og intet kan trykkes på. Så kommer det hele på én gang',
   ventende.ting === 0 && ventende.navne === 0 && tomtBord.navne.length === 0 && tomtBord.antal < 3 && kommer && fremme.navne.length === 14, JSON.stringify([ventende, tomtBord, kommer, fremme.navne.length]));
+
+await l.close();
 
 // Tabletten: trin 3, hvor nålen er oppe af kompasset og flyttes rundt på ringen
 const t = tablet.side;
@@ -105,12 +110,16 @@ const ring = await t.evaluate(async () => {
 });
 tjek('nålen på ringen (trin 3, tabletten): den flyttes hele vejen rundt og sætter alle de små nåle', ring.fri && ring.hel && ring.sat === 12, JSON.stringify(ring));
 
+await t.close();
+
 // Kan modellen ikke hentes, kommer det gamle bord frem
 const kom = await vent(brudt.side, () => { let n = 0; window.scene3d.verden.scene.traverseVisible((o) => { if (o.isMesh) n++; }); return n > 25; });
 const gl = await former(brudt.side);
 await brudt.side.evaluate(() => atomlabTest.strom.tænd(true));
 const virker = await brudt.side.evaluate(() => { atomlabTest.strom.spol(7); return atomlabTest.strom.tilstand().grader; });
 tjek('kan modellen ikke hentes, kommer det gamle bord frem, og nålen drejer stadig', kom && nær(gl.antal, gammelt.antal, 2) && gl.navne.length === 0 && nær(virker, 45, 2), JSON.stringify([gl, gammelt.antal, virker]));
+await brudt.side.close();
+
 // Tager det over 6 sekunder, kommer det gamle bord frem. Det bliver stående, til delen åbnes igen, så skifter det
 const sen = await åbn(PC, { langsom: '**/bord.glb' });
 const gammeltFrem = await vent(sen.side, () => atomlabTest.strom.synlig());
