@@ -20,6 +20,7 @@
 ## Mangler
 1. `node tests/koer-alle.mjs --ændret` (med `formoerkelser` og `jorden`). Den er **ikke kørt** endnu.
 2. **Ikke set:** `ROLIG` og `LAV_KVALITET` på billeder, turen fra juni direkte til december (prikkerne), hvor det sidste stykke er wow-øjeblikket, at trække i skyderen under pause, at "Henter Jorden …" kun kommer én gang, og Indstillinger foldet ud på telefonen. Mål også, hvor lang tid `findPlads` tager (op til ca. 40 ruder × 5 vinkler i overblikket). Er det over ca. 15 ms, så prøv færre.
+   - **Tag trin 5 om** til billederne før og efter: Det nuværende "efter" i december er taget, mens Jorden tog en omgang, så bundtet er slukket. Vent på `fænomen().bundt().middag === 'står'` (se `holdMiddag` i testen). "Australien" ligger også lidt under linjen der.
 3. Stråler og bundt laver hver sin `BoxGeometry` i `lavLys`. Kan deles.
 4. `/faktatjek` på de nye tekster (4½ gange, 147 og 152 mio. km, jævndøgn, "Ærligt talt").
 5. `docs/kode/kosmos-2.md`, `docs/kode.md` (den nye fil), `tests/docs/solsystemet.md`, en erfaring om `pasIRude` (kameraet passes ind uden om kort og knapper, og skilte i fast px kræver dæmpning), sporets fil og historikken.
