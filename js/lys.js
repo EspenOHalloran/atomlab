@@ -19,7 +19,7 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, visFærdig, lukFærdig, færdigInfo, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
 import { STREGKODE } from './data/forloeb/lys.js';
-import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode } from './data/lys.js';
+import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode, mereOm, ærligtOm } from './data/lys.js';
 import { lavLysbord, KILDE, BAG, TIL, LYS_Y, vægPunkt } from './lys/bord.js';
 import { lavElektronTrin, PAUSE_EFTER } from './lys/trin.js';
 import { lavSolkant, SOL_R, SOL_STED } from './lys/solkant.js';
@@ -512,7 +512,6 @@ function opdaterTrin(dt, lys) {
 
 function tegnTrin() {
   $('lysTrin').hidden = !dyk;
-  $('lysToner').hidden = !dyk;
   if (!dyk) return;
   const valgt = dyk.venter ?? dyk.sidst;
   [...$('lysTrinValg').children].forEach((b, i) => {
@@ -898,15 +897,22 @@ function lavSolTræk() {
 // ---------- Panelerne ----------
 function panel() {
   const id = bord.plads() === 'flamme' ? (bord.bag() && mørkKode(bord.salt())) || (bord.salt() ?? 'tom') : RØR[bord.plads()] ?? (bord.plads() === 'solen' ? 'solen' : 'lampe');
-  const f = dyk && FALD[dyk.sidst];
-  const nøgle = dyk ? `trin${dyk.sidst}` : id;
+  const inde = dyk && dyk.fase !== 'vælg'; // (til man er dykket ind, handler panelet om røret med hydrogen)
+  const f = inde && FALD[dyk.sidst];
+  const nøgle = inde ? `trin${dyk.sidst}` : id;
   if (nøgle === panelVist) return;
   panelVist = nøgle;
-  const p = dyk ? TRIN.panel : PANEL[id];
-  $('lysErligtTrin').hidden = !dyk;
+  const p = inde ? TRIN.panel : PANEL[id];
+  $('lysToner').hidden = !inde;
   $('lysTitel').textContent = p.titel;
   $('lysTekst').textContent = p.tekst;
-  const tal = dyk ? (f ? [['Faldet', `trin ${f.fra} → 2`], ['Lyset', `${f.nm.toFixed(1).replace('.', ',')} nm`]] : [PANEL.hydrogen.tal]) : [p.tal];
+  const om = inde ? 'trin' : id;
+  if ($('lysMere').dataset.om !== om) { // (ikke ved hvert fald, for de kan stå åbne)
+    $('lysMere').dataset.om = om;
+    $('lysMere').innerHTML = mereOm(om).map((t) => `<p>${t}</p>`).join('');
+    $('lysErligt').innerHTML = ærligtOm(om).map((t) => `<p>${t}</p>`).join('');
+  }
+  const tal = inde ? (f ? [['Faldet', `trin ${f.fra} → 2`], ['Lyset', `${f.nm.toFixed(1).replace('.', ',')} nm`]] : [PANEL.hydrogen.tal]) : [p.tal];
   $('lysTal').innerHTML = tal.map(([navn, værdi]) => `<div><dt>${navn}</dt><dd>${værdi}</dd></div>`).join('');
   for (const b of document.querySelectorAll('[data-lys-kilde], [data-lys-salt], [data-lys-gas]')) {
     const { lysKilde, lysSalt, lysGas } = b.dataset;

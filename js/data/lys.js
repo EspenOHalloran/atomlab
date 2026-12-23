@@ -234,3 +234,57 @@ export const TRIN = {
     toner: 'Hvorfor er der trin?',
   },
 };
+
+// ---------- "Vil du vide mere?" og "Ærligt talt" ----------
+// Begge viser kun det, der hører til det, der står foran sprækken nu (id: nøglen i PANEL, eller 'trin' ved atomet i "Elektronens trin").
+// Hvert afsnit er en linje HTML. De gådefulde salte røber ikke svaret på deres udfordring.
+const BØLGER = {
+  natrium: '589,0 og 589,6 nm', lithium: '670,8 og 610,4 nm', kalium: '766,5 og 769,9 nm og svagt 404,4 og 404,7 nm',
+  hydrogen: '656,3, 486,1, 434,0 og 410,2 nm', helium: '706,5, 667,8, 587,6, 501,6 og 447,1 nm', neon: 'bl.a. 640,2, 585,2 og 540,1 nm',
+  rubidium: '780,0 og 794,8 nm og svagt 420,2 og 421,6 nm', cæsium: '455,5 og 459,3 nm',
+};
+const nmTal = (nm) => nm.toFixed(1).replace('.', ',');
+const MERE = {
+  strontium: '<strong>Strontiums bånd</strong> er orange og røde og ligger fra 600 til ca. 685 nm. Den blå streg er ved 460,7 nm.',
+  barium: '<strong>Bariums bånd</strong> er grønne og ligger mellem ca. 485 og 533 nm. Den smalle streg er ved 553,5 nm.',
+  kobber: '<strong>Kobbers bånd</strong> ligger fra 403 til 555 nm og er stærkest i det blå og violette.',
+  lilla: `<strong>Det kan være</strong> kalium (${BØLGER.kalium}), rubidium (${BØLGER.rubidium}) eller cæsium (${BØLGER.cæsium}).`,
+  solen: '<strong>De mørke streger i sollyset</strong> hedder Fraunhofer-linjer efter Joseph Fraunhofer, der fra 1814 fandt over 570 af dem. William Wollaston så de første i 1802, og Gustav Kirchhoff forklarede dem i 1859. Hydrogens fire bliver mørke, fordi noget af gassen i Solen er så varm, at elektronen allerede er et trin oppe. I et koldt rør med hydrogen sker det ikke.',
+  'mørk-natrium': `<strong>Natriums mørke streger</strong> ligger samme sted som de lyse, ved ${BØLGER.natrium}. Gustav Kirchhoff brugte dem i 1859 til at forklare de mørke streger i sollyset.`,
+  'mørk-lithium': '<strong>Lithiums mørke streg</strong> ligger ved 670,8 nm. Den orange ved 610,4 nm bliver ikke mørk: Atomerne i flammen opsuger næsten kun lys fra deres laveste energitrin, og den orange hører til et spring højere oppe.',
+  'mørk-kalium': `<strong>Kaliums mørke streger</strong> ligger samme sted som de lyse, ved ${BØLGER.kalium}.`,
+  trin: `<strong>Hydrogens fire fald</strong> til trin 2 giver ${[...FALD].reverse().map((f) => `${nmTal(f.nm)} nm fra trin ${f.fra}`).join(', ').replace(/, (?=[^,]*,[^,]*$)/, ' og ')}. Det sidste fald, fra trin 2 til trin 1, giver ultraviolet lys ved ${nmTal(UV_FALD)} nm.`,
+};
+export function mereOm(id) {
+  const streger = BØLGER[id] && `<strong>${STREGKODER[id].navn}s streger</strong> kaldes også spektrallinjer. De ligger ved ${BØLGER[id]}.`;
+  return [
+    '<strong>Bølgelængden</strong> siger, hvilken farve lyset har. Den måles i nanometer (nm), en milliontedel af en millimeter. Væggens skala går fra 380 nm (violet) til 780 nm (mørkerødt), med en lang streg for hver 50 nm.',
+    MERE[id] ?? streger,
+  ].filter(Boolean);
+}
+
+const FLAMMEN = ['tom', ...ALLE_SALTE, ...GÅDESALTE];
+const TÆT = {
+  natrium: 'Natriums to streger ligger så tæt, at de er tegnet som én.',
+  kalium: 'Kaliums fire streger ligger to og to så tæt, at de er tegnet som to.',
+  neon: 'Af neons mange streger er kun 12 med.',
+};
+const FYR = '<strong>Fyrværkeriets salte:</strong> Båndene er sat efter målinger af fyrværkeri. I en rigtig gasflamme ligger nogle af dem lidt anderledes, og kanterne er mere ujævne. Raketten er kun pynt.';
+const MØRKT = '<strong>Den mørke streg</strong> er bredere og mørkere, end den er i virkeligheden. Forsøget virker kun, fordi glødetråden er meget varmere end flammen.';
+const ÆRLIGT = {
+  strontium: FYR, barium: FYR, kobber: FYR,
+  blandet: '<strong>Det blandede salt:</strong> De svageste af stregerne er gjort stærkere, så de kan ses ved siden af den gule.',
+  lilla: '<strong>Den lilla flamme:</strong> Kaliums flamme er lilla, rubidiums mere rødlig og cæsiums mere blålig, men forskellen er lille. Rubidiums ene røde streg ligger helt ude ved skalaens kant, den anden ligger udenfor, og cæsiums svage røde streger er udeladt.',
+  solen: '<strong>De mørke streger:</strong> I rigtigt sollys er der mange tusinde, og nogle af dem kommer fra luften på Jorden. Her er kun natriums og hydrogens fem tegnet, og de er bredere og mørkere, end de er.',
+  'mørk-natrium': MØRKT, 'mørk-lithium': MØRKT, 'mørk-kalium': MØRKT,
+  helium: '<strong>Solens kant i turen:</strong> Formørkelsen i 1868 varede kun få minutter, men her venter den på dig. De røde flammer er tegnet højere og klarere, end de er. Astronomerne så stregerne gennem et spektroskop, et rør med et prisme i, og de så ikke lige mange: En så ni, en anden kun tre. Luppen strækker et lille stykke af skalaen, så man kan se forskel på de to gule farver.',
+  trin: '<strong>Elektronens trin:</strong> Rigtige fald sker på under en milliontedel af et sekund. Her er de bremset, og prismet er taget væk, så man kan se glimtet nå frem. Trinenes højder passer med energien, men skyen er tegnet rund på alle trin, og den er forstørret mest, når den er lille.',
+};
+export function ærligtOm(id) {
+  const stof = STREGKODER[id]?.salt ?? id;
+  return [
+    ÆRLIGT[id],
+    'Et rigtigt prisme spreder farverne meget mindre, og det violette mere end det røde. Her er viften bred og skalaen jævn, så stregkoderne kan sammenlignes. Lyset er også bremset: I virkeligheden er det fremme med det samme, og man ser kun strålen, hvis der er støv eller røg i luften.',
+    `Stregerne er tegnet bredere, end de er, og de svage er gjort stærkere eller udeladt.${TÆT[stof] ? ` ${TÆT[stof]}` : ''}${FLAMMEN.includes(id) ? ' Gasflammens eget svage, blå lys på væggen er heller ikke med.' : ''} En skærm kan ikke vise spektrets rene farver helt rigtigt.`,
+  ].filter(Boolean);
+}
