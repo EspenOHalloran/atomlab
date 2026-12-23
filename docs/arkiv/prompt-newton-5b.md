@@ -1,6 +1,8 @@
 # Prompt: Newton N5b, "Om Newton" og linkene
 
-*Skrevet 23. december 2026 efter N5a (spor Videnskabsfolkene). Mellemstor opgave, mest tekst og faktatjek. Den forrige prompt: [arkiv/prompt-newton-5.md](arkiv/prompt-newton-5.md).*
+**Brugt og færdig 23. december 2026.**
+
+*Skrevet 23. december 2026 efter N5a (spor Videnskabsfolkene). Mellemstor opgave, mest tekst og faktatjek. Den forrige prompt: [arkiv/prompt-newton-5.md](prompt-newton-5.md).*
 
 **Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene.
 
@@ -26,4 +28,4 @@
 ## Husk
 - Skriv **stenen**, aldrig kanonen (undtagen den ene linje i "Ærligt talt"). Der er ingen formel og intet G i *Principia*. Skriv altid, hvilken kalender en engelsk dato før 1752 står i.
 - **60 eller 60,3?** På s. 407 skriver Newton selv, at regnestykket lader, som om Jorden står stille, og at afstanden ellers er 60½. Det kan være et punkt i "Vil du vide mere?".
-- CSS uden `#opdagelser` får `--ændret` til at køre alle tests ([erfaringen](erfaringer/testvaerktoejet.md)).
+- CSS uden `#opdagelser` får `--ændret` til at køre alle tests ([erfaringen](../erfaringer/testvaerktoejet.md)).

@@ -36,7 +36,7 @@ export const SIDE = {
     },
   ],
   nørd: '<p><b>Astronomisk enhed (AU):</b> Jordens middelafstand fra Solen, 149.597.870,7 km. Neptun er ca. 30 AU ude, og lyset er lige nu ca. 4 timer om at nå derud.</p>'
-    + '<p><b>Keplers 3. lov:</b> Omløbstiden i år ganget med sig selv er lig med afstanden i AU ganget med sig selv to gange (T² = a³). Jupiter er 5,2 AU ude, så T = √(5,2³) ≈ 11,9 år.</p>'
+    + '<p><b>Keplers 3. lov:</b> Omløbstiden i år ganget med sig selv er lig med afstanden i AU ganget med sig selv to gange (T² = a³). Jupiter er 5,2 AU ude, så T = √(5,2³) ≈ 11,9 år. Newton viste i 1687, at reglen kommer af Solens tyngdekraft. ' + gå('opdagelser:newton', 'Læs Newtons bog') + '</p>'
     + '<p><b>Banernes hældning</b> mod Jordens bane: Merkur 7°, de andre planeter under 3,4° og Pluto 17°.</p>'
     + '<p><b>Formlerne:</b> Pladserne regnes med JPL\'s tabel 1 ("Approximate Positions of the Planets"), der gælder 1800-2050 med en fejl på højst ca. 0,2° (Saturn). Efter 2050 bliver de lidt mindre præcise, men i 2100 er fejlen stadig kun et par tiendedele af en grad. Pluto er ikke med i tabellen længere, så dens plads kommer fra JPL Horizons.</p>',
   ærligt: '<p><b>To skalaer.</b> I "Pustet op og rykket sammen" er afstandene presset sammen: Afstanden fra Solen er tegnet som kvadratroden af den rigtige. Derfor ser banerne lidt rundere ud, end de er (Merkurs ser kun halvt så aflang ud), og Solen er tegnet alt for lille. Planeterne er forstørret lige meget, så Jupiter er 11 gange så bred som Jorden, men de mindste er tegnet som prikker, selv om de egentlig ville være mindre end en pixel.</p>'

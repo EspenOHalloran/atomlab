@@ -36,7 +36,7 @@ export default {
       {
         // E19 afsnit 9 og noterne afsnit 4.3. Newton: General Scholium i 2. udgave af Principia (1713)
         titel: 'Men hvorfor krummer stof rumtiden?',
-        tekst: '<p>Det ved ingen. Einsteins teori siger, <i>at</i> stof krummer rumtiden, og præcis hvor meget, og det er målt mange gange. Men den siger ikke hvorfor. Newton havde det på samme måde med sin tyngdelov: I 1713 skrev han, at han ikke kendte grunden. Einstein kom et lag dybere, men det næste lag mangler stadig.</p>',
+        tekst: '<p>Det ved ingen. Einsteins teori siger, <i>at</i> stof krummer rumtiden, og præcis hvor meget, og det er målt mange gange. Men den siger ikke hvorfor. Newton havde det på samme måde med sin tyngdelov: I 1713 skrev han, at han ikke kendte grunden. Einstein kom et lag dybere, men det næste lag mangler stadig. ' + gå('opdagelser:newton', 'Læs Newtons bog') + '</p>',
       },
     ],
     // Linket til Einsteins side fra 1915 (Videnskabsfolkene E5, 22. november 2026, aftalt med orkestratoren): åbner bogen

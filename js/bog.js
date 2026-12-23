@@ -45,6 +45,7 @@ import { hentBillede } from './hentning.js';
 import { lavLagBokse, visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
 import { ligningHTML, lavLigning, læsVisning } from './bog-ligning.js';
 import { lavRulning } from './bog-rulning.js';
+import { hentetSkærm } from './skaerme.js';
 
 const STRYG = 50; // px vandret, før et stryg bladrer
 const sideBilleder = new Map(); // fil → Promise med et hentet <img> (siderne hentes kun én gang)
@@ -442,7 +443,11 @@ function lavOm(felt, om) {
     const k = h.target.closest('button[data-bo-hvorfor]');
     if (!k) return;
     if (k.getAttribute('aria-expanded') === 'true' && vistHvorfor()) lukHvorfor();
-    else visHvorfor(om.hvorfor[Number(k.dataset.boHvorfor)], k);
+    else {
+      // Et spørgsmål kan have et link til en anden bog: gaa ('opdagelser:einstein:tyngden') og knap (Newton N5b)
+      const h1 = om.hvorfor[Number(k.dataset.boHvorfor)], [, bog, opslag] = (h1.gaa ?? '').split(':');
+      visHvorfor(bog ? { ...h1, link: { tekst: `${h1.knap} ›`, handling: () => hentetSkærm('opdagelser')?.visBog(bog, opslag) } } : h1, k);
+    }
   };
   felt.addEventListener('click', klik);
   return {

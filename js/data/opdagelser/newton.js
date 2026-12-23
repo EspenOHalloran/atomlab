@@ -8,6 +8,7 @@
 // N3 (22. december 2026): turens trin 3 "Ud til Månen" (tegningen i js/bog/newton-ud.js) og cirkelbanerne bag den.
 // N3b (23. december 2026): turens trin 4 "To ure" (tegningen i js/bog/newton-ure.js) og de to fald (stenFald og måneFald).
 // N5a (23. december 2026): siderne fra 1687 og tegningen fra 1728 (BOGEN).
+// N5b (23. december 2026): "Om Newton" (OM).
 import { fastTal, vælgTrin } from '../levende-tal.js';
 
 // Bjergets top på vignetten, målt i jordradier fra Jordens midte: alt for højt, også på kobberstikket fra
@@ -62,8 +63,10 @@ export const OPSLAG = [
   { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
   // Gåden (N4): reglen for tyngden findes ved at prøve den mod Månens fald (js/bog/newton-gaade.js, lavGåde)
   { id: 'gaaden', slags: 'scene', titel: 'Månetesten' },
-  // Bogen selv (N5a): fire sider med otte glødende steder. "Om Newton" (N5b) kommer efter
+  // Bogen selv (N5a): fire sider med otte glødende steder
   { id: 'bogen', slags: 'sider', titel: 'Bogen fra 1687' },
+  // Afslutningen (N5b): to tal, tre sætninger, fire spørgsmål og Gør det selv
+  { id: 'om', slags: 'om', titel: 'Om Newton' },
 ];
 
 // Vejene fra "Det så du". Månetesten er den vigtige vej. her: man bliver i opslaget, som er laboratoriet (js/opdagelser.js)
@@ -307,6 +310,7 @@ export const BOGEN = {
   titel: 'Bogen fra 1687',
   intro: 'Philosophiae Naturalis Principia Mathematica (Naturens matematiske principper) blev trykt i London i 1687. Den er på latin, og den er svær. Newton skrev selv, at han først lavede en let udgave, så flere kunne læse den. Den sidste side her er fra den.',
   næste: 'Næste side',
+  sidst: 'Men hvad betød det?',
   vælg: 'Tryk på et sted, der lyser. Så kommer Newtons tekst og vores oversættelse.',
   stedLatin: 'Latin',
   stedDansk: 'På dansk',
@@ -426,6 +430,82 @@ export const BOGEN = {
       { side: 'bjerget', sprog: 'en', linjer: 'Side 6', latin: 'And for the same reason that the body projected with a less velocity, describes the lesser arc VD, and with a greater velocity, the greater arc VE, and augmenting the velocity, it goes farther and farther to F and G; if the velocity was still more and more augmented, it would reach at last quite beyond the circumference of the Earth, and return to the mountain from which it was projected.', dansk: 'Med lille fart følger tingen den korte bue VD og med større fart den længere bue VE, og når farten vokser, når den længere og længere, til F og G. Af samme grund ville den, hvis farten voksede endnu mere, til sidst nå helt ud over Jordens rand og komme tilbage til det bjerg, den blev kastet fra.' },
       { side: 'bjerget', sprog: 'en', linjer: 'Side 6-7', latin: 'And since the area\'s, which by this motion it describes by a radius drawn to the center of the Earth, from the principles of geometry are demonstrated to be proportional to the times in which they are described; its velocity, when it returns to the mountain, will be no less than it was at first; and retaining the same velocity it will describe the same curve over and over, by the same law.', dansk: 'En linje fra tingen til Jordens midte fejer lige store arealer på lige lang tid. Det kan vises med geometri. Derfor er farten ikke mindre, når den kommer tilbage til bjerget, end den var i starten, og med den samme fart følger den den samme bane igen og igen efter den samme lov.' },
       { side: 'bjerget', sprog: 'en', linjer: 'Side 7', latin: 'But if we now imagine bodies to be projected in the directions of lines parallel to the horizon from greater heights, as of 5, 10, 100, 1000 or more miles, or rather as many semi-diameters of the Earth; those bodies, according to their different velocity, and the different force of gravity in different highths, will describe arcs either concentric with the Earth, or variously excentric, and go on revolving through the heavens in those trajectories just as the Planets do in their orbs.', dansk: 'Forestil dig nu, at ting bliver kastet vandret fra større højder, 5, 10, 100, 1.000 eller flere mil (engelske), eller hellere lige så mange jordradier. Alt efter deres fart, og hvor stærk tyngden er i den højde, vil de gå i cirkler med Jorden i midten eller i mere aflange baner, og de vil blive ved med at gå rundt på himlen, præcis som planeterne gør i deres baner.' },
+    ],
+  },
+};
+
+// ---------- Om Newton (bogens sidste opslag, N5b, drejebogen afsnit 8 og 9) ----------
+// Budgettet: titel, højst to tal, højst tre sætninger, højst fire spørgsmål. Derefter "Vil du vide mere?" og "Ærligt
+// talt", lukkede. Kilderne står i docs/fakta-videnskabsfolk/newton-tekster.md (afsnit 4). Ærligt talt har også det, turen
+// og gåden snyder med (listerne øverst i js/bog/newton*.js)
+export const OM = {
+  titel: 'Om Newton',
+  navn: 'Isaac Newton (1643-1727)',
+  tal: [
+    { tal: '4,9 meter', tekst: 'så langt falder en sten på ét sekund og Månen på ét minut' },
+    { tal: '3.600 gange', tekst: 'så meget svagere er Jordens tyngde ude ved Månen' },
+  ],
+  // Rumskibe: NASA/JPL "Balancing Forces" (banerne om Jorden og planeterne). "Skrev det selv": General Scholium i 2. udgave (1713)
+  sætninger: 'Newton viste, at en sten, Månen, planeterne og Jupiters måner følger den samme regel. Den bruger man stadig, når man sender rumskibe af sted. Men hvad tyngden egentlig er, vidste han ikke, og det skrev han selv.',
+  knap: {
+    tekst: 'Se planeterne falde rundt om Solen', gaa: 'solsystem:overblik',
+    // Merkur: 87,97 døgn, så 4,15 omgange på et år. Skyderen nederst går et år frem
+    linje: 'Træk i tidsskyderen nederst. Hver planet er som stenen: Den falder mod Solen hele tiden og rammer aldrig. Merkur er tættest på, hvor tyngden trækker hårdest, så den når fire omgange, mens Jorden går én.',
+  },
+  hvorfor: [
+    {
+      // Stukeleys håndskrift (1752), blad 15, om en samtale 15. april 1726. Newton satte selv tanken til 1660'erne
+      spørgsmål: 'Fik han et æble i hovedet?',
+      svar: 'Det står ingen steder. Som gammel fortalte Newton selv, at tanken kom, da han så et æble falde: Hvorfor falder det altid lige ned mod Jorden? Det var omkring 60 år efter, så vi ved ikke, hvor godt han huskede det.',
+    },
+    {
+      // Willughby, De Historia piscium (1686). "sold poorly", og Halleys løn på 50 pund blev til bøger (Kusukawa 2000 og Birch)
+      spørgsmål: 'Hvad har fisk med Newton at gøre?',
+      svar: 'De lærde i Royal Society i London havde brugt pengene på en flot bog om fisk, og den solgte dårligt. Så da Newtons bog skulle trykkes, var der ikke råd. Edmond Halley betalte selv. Bagefter fik han sin egen løn udbetalt i fiskebøger.',
+    },
+    {
+      // Hooke til Newton 6. januar 1680: "in a duplicate proportion to the Distance" (Turnbull 1960, bind 2, s. 309)
+      spørgsmål: 'Opdagede Newton tyngdekraften?',
+      svar: 'Alle vidste, at ting falder. Det nye var, at den samme kraft når helt ud til Månen og planeterne, og at den bliver svagere på en bestemt måde. Det sidste havde Robert Hooke også gættet på i et brev til ham, men Newton viste, at det passer.',
+    },
+    {
+      // Kortet får linket nederst (lavOm i js/bog.js)
+      spørgsmål: 'Hvad er tyngden så?',
+      svar: 'Det vidste Newton ikke. I 1915 kom Einstein med en ny forklaring: Stof krummer rummet og tiden omkring sig, og jo mere stof, jo mere krummer det.',
+      gaa: 'opdagelser:einstein:tyngden', knap: 'Læs Einsteins bog',
+    },
+  ],
+  nørd: {
+    titel: 'Vil du vide mere?',
+    linje: 'Jupiters måner, kalenderen og en svær bog.',
+    punkter: [
+      // 5,578³ / 1,770² = 55,4 (testes i Node med tabellen på s. 403)
+      'Jupiters fire måner: Gang afstanden med sig selv to gange, og del med tiden gange tiden. Med Newtons tal fra s. 403 (afstandene 5,578 · 8,878 · 14,168 · 24,968 og tiderne 1,77 · 3,55 · 7,17 · 16,75 døgn) giver det ca. 55,4 for alle fire. Det er Keplers regel, og derfra kommer 60 · 60.',
+      // S. 407: Jorden og Månen går om deres fælles tyngdepunkt, og afstanden er så ca. 60½
+      '60 eller 60,3? På s. 407 skriver Newton selv, at regnestykket lader, som om Jorden står stille. Men Månen trækker også i Jorden, og regner man det med, bliver afstanden ca. 60½ jordradier.',
+      'Newton blev født 1. juledag 1642 i England. I vores kalender var det den 4. januar 1643, for England brugte stadig en ældre kalender, der var 10 dage bagud.',
+      'Bogen er svær med vilje: På s. 401 skriver Newton, at han først skrev den sidste del, så mange kunne læse den. Men han lavede den om til matematik for at undgå skænderier med folk, der ikke havde forstået begyndelsen.',
+      'Samuel Pepys står på titelbladet, fordi han var formand for Royal Society. I dag kendes han mest for sin dagbog.',
+      'Der er ingen formel med G i bogen. Newton skrev med ord og forhold. Tallet G kunne man først regne ud efter Henry Cavendishs forsøg i 1797-1798.',
+      'Merkurs bane drejer en lille smule mere, end Newtons regel siger. Det passede først med Einsteins teori.',
+    ],
+  },
+  ærligt: {
+    titel: 'Ærligt talt',
+    linje: 'Det, vi har gjort enklere eller selv har fundet på.',
+    punkter: [
+      'Newton skrev om en sten. Kanonen, som mange tegner i dag, har andre fundet på.',
+      'Tegningen af bjerget står ikke i bogen fra 1687, men i den lette udgave, der blev trykt i 1728, året efter hans død.',
+      'Så højt et bjerg findes ikke: I turen er det ca. 500 km, og på Newtons tegning er det endnu højere. Der er ingen luft, og Jorden drejer ikke. Farterne er regnet ud for bjerget på 500 km.',
+      'Stenen er tegnet alt for stor, og alt går meget hurtigere end i virkeligheden. En omgang fra bjerget tager næsten to timer.',
+      'I "Ud til Månen" følger man kun banerne. Newton skrev ikke noget om at trække en sten derud i ét træk. Månen er kun en prik derude, så den er vist i et forstørrelsesglas.',
+      'I "To ure" er Månen og dens vej tegnet meget for små. De to fald er i samme skala, men Månen er 3.474 km bred, og den når 61 km frem på det minut. Urene går heller ikke lige hurtigt: Det ene viser ét sekund, det andet ét minut.',
+      'I Månetesten er Månen også tegnet for lille. I del 2 er kun stregernes ender vist, så man kan se forskellen. Ved 60 er de to fald 4,88 og 4,90 meter med Newtons tal, og vi tegner dem ens.',
+      'I gåden prøver du dig frem. Newton nævnte alle fem afstande, men regnede bare med 60. Reglen 60 · 60 fik han fra Keplers regel og Jupiters måner.',
+      'Månens bane er ikke helt rund. Afstanden skifter mellem ca. 356.000 og 407.000 km. Vi bruger gennemsnittet.',
+      'Newtons regel er ikke helt præcis tæt på meget tunge ting. Når rumskibe skal styres meget nøjagtigt, regner man også Einsteins teori med.',
+      'Fortælleren er vores, og oversættelserne er vores egne. Ingen, der er uddannet i latin, har læst dem. De engelske udgaver bygger på en senere udgave af bogen med andre tal.',
+      'Portrættet er malet to år efter bogen. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden.',
     ],
   },
 };
