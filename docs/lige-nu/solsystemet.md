@@ -4,7 +4,7 @@
 
 **Senest lavet (23. december 2026): Striberne på Mount Sharp i Gale er væk** (nr. 64 i Ikke afprøvet, status **prøve**, [før og efter](../review-3d/gale-striber-foer-efter.jpg)). Kilden var ren: Vores værktøj gjorde kortet større med dobbelte søjler ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). Rettet i `lav_steder.py`, også ved Jezero og i Stå på Mars (Gale). **Mangler stadig fra rillerne (nr. 56):** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
 
-**Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
+**Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (jeres go 23. december 2026: "Ok til den sidste del af asteroidebæltet", prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).

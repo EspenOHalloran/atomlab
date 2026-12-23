@@ -29,13 +29,13 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 2. **Forsiden B:** [prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er, to sessioner). Rettelsen i `js/scene3d.js` er merget, så den kan starte, når Småting · Ustabile tests er færdig (samme spor).
 3. **Bohr B1:** [prompten](prompt-bohr-2.md) (Opus, high), når `claude/ustabile-tests-2` er merget.
 4. **Årstiderne, løftet (del A):** når reviewet er merget, med `docs/prompt-aarstider-2.md` (Opus, high), uden nyt go. Del B er et spørgsmål til brugeren.
-5. **Asteroidebæltet A4:** kun hvis brugeren svarer ja (spørgsmål 1). Samme spor som Årstiderne, så den kommer bagefter. Prompten er A4 i [drejebogen](drejebog-asteroidebaeltet.md) afsnit 17 (Opus xhigh).
+5. **Asteroidebæltet A4, "Turen og eftersynet":** **jeres go 23. december: "Ok til den sidste del af asteroidebæltet"**. Samme spor som Årstiderne, så den kommer bagefter. Prompten er A4 i [drejebogen](drejebog-asteroidebaeltet.md) afsnit 17 (Opus xhigh). Sig i prompten, at der er givet go.
 6. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
 7. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
 - **Prøvelisten:** Næste ledige nummer er 71.
 
 ## Spørgsmål til brugeren
-Spørgsmål 1 (Asteroidebæltet A4) er stillet i chatten hos (24) og er ikke besvaret. Kommer svaret dér, sender (24) det videre. Gentag det i dit første svar til brugeren, og stil først det næste, når det er besvaret.
+Spørgsmål 1 (Asteroidebæltet A4) er besvaret med ja. Næste er spørgsmålet om Curie, som ikke er stillet endnu. Listen står i status.
 
 ## Husk
 - PR og merge i to adskilte kald. Afvises noget, så gå ikke uden om det.

@@ -28,7 +28,7 @@
 - **Næste forslag (kræver jeres go):** Jorden tæt på Mars.
 
 ## Spørgsmål, der skal stilles (ét ad gangen, med anbefaling)
-1. **Asteroidebæltet A4, "Turen og eftersynet":** stillet 23. december ca. kl. 22.35, venter på svar. Anbefaling: ja, prompten er klar, og sporet bliver færdigt.
+1. ~~Asteroidebæltet A4, "Turen og eftersynet"~~: **jeres go 23. december: "Ok til den sidste del af asteroidebæltet".** Bygges efter Årstiderne.
 2. **Bogen om Curie:** Skal fakta og drejebog laves, når Bohrs bog er hel? Anbefaling: ja til drejebogen, men byg først, når jeres søn har prøvet en af de nye bøger. Lehmann bagefter.
 3. **Jorden tæt på Mars:** Anbefaling: vent, til Årstiderne og Asteroidebæltet er færdige.
 4. **Årstiderne, del B:** når reviewet er færdigt.
