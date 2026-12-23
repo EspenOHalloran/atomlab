@@ -19,11 +19,12 @@ Navngiv chatten "Orkestrator · 23. december (20)". Læs [prompt-orkestrator.md]
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md): alle tre pladser er fyldt.** Når en bliver fri, tages det næste, der ikke støder sammen med et spor, der kører:
-1. **Ørsteds bog:** Ø3 (trin 3-4) er bygget og testes. Derefter laboratoriet med docs/prompt-oersted-4b.md (Opus høj, kommer med Ø3), så Ø4 (gåden) med prompten til Ø4 (Opus xhigh) og videre til Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`.
+1. **Ørsteds bog:** Turen er hel (Ø3 er merget), og laboratoriet (Ø3b) kører. Derefter Ø4 (gåden) med docs/prompt-oersted-5.md (Opus xhigh, kommer med Ø3b) og videre til Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`.
 2. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
 3. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): de lodrette striber på Mount Sharp i Gale (hvis Europa-sessionen ikke når dem) og andre, du finder dér.
 4. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen. Strøm og magneter er hel og venter på prøven.
 - **Prøvelisten:** Næste ledige nummer står i status. Giv hver ny session sit eget nummer i prompten.
+- **5-timers-grænsen** advarede kl. 14.14 og nulstilles kl. 15.50. Går sessioner i stå, så send dem "Fortsæt, hvor du slap." bagefter.
 - **Sessionerne når 300.000-350.000 tokens.** Del store trin op på forhånd, og bed dem læse med `grep`.
 
 ## Husk
