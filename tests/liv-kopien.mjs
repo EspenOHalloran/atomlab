@@ -17,14 +17,17 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 // ---------- Teksterne (Node) ----------
 const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const sætninger = (s) => (s.match(/[.!?](\s|$)/g) ?? []).length;
+// B4 (docs/plan-faerre-gaet.md): Trinene med gæt, og præcis ét svar begynder med "Ja" eller "Rigtigt"
+const gætI = (F) => F.trin.filter((t) => t.gæt?.valg.filter((v) => /^(Ja|Rigtigt)\b/.test(v.svar)).length === 1).map((t) => t.id).join();
+const harGæt = (F) => F.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const lange = KOPIEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const uden = KOPIEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ORDBOG.some((o) => o.id === id));
 const kort = ['livStigen', 'livForaeldre', 'livKopi'].filter((id) => !HVORFOR[id]?.svar);
 // Fejlene: tredje kopi bliver, og laboratoriet giver altid en, der bliver, efter tre kopier uden
 let tilfældig = 0.99;
 const tvunget = labFejl(KOPI_START, () => (tilfældig = (tilfældig * 7.31) % 1), 3);
-tjek('teksterne: fire trin og skabelonens grænser, 1-2 gæt (B4), panelet har højst to tal og tre sætninger, kort 1-3 findes, turen står i listen',
-  KOPIEN.trin.length === 4 && !lange.length && !uden.length && [1, 2].includes(KOPIEN.trin.filter((t) => t.gæt).length)
+tjek('teksterne: fire trin og skabelonens grænser, gæt i fejl med ét rigtigt svar (B4), panelet har højst to tal og tre sætninger, kort 1-3 findes, turen står i listen',
+  KOPIEN.trin.length === 4 && !lange.length && !uden.length && harGæt(KOPIEN) === 'fejl' && gætI(KOPIEN) === 'fejl'
   && KOPI_PANEL.tal.length <= 2 && sætninger(KOPI_PANEL.tekst) <= 3 && !kort.length && FORLØB.includes(KOPIEN)
   && FEJL_KOPIER.findIndex((f) => f.bliver) === 2 && tvunget.some((f) => f.bliver) && /Franklin/.test(HVORFOR.livStigen.svar) && !/aldrig efter døden/.test(HVORFOR.livStigen.nørd),
   JSON.stringify({ lange: lange.map((t) => t.id), uden, kort, tvunget }));

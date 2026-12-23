@@ -24,11 +24,14 @@ for (const F of [ORDENE]) {
     !lange.length && !uden.length && ORD_START.slice(18, 21) === 'GAG' && typer === 'segl tavs stop anden' && !/Hvert ord er én byggesten/.test(F.kernesætning),
     JSON.stringify({ lange: lange.map((t) => t.id), uden, typer }));
 }
+// B4 (docs/plan-faerre-gaet.md): Trinene med gæt, og præcis ét svar begynder med "Ja" eller "Rigtigt"
+const gætI = (F) => F.trin.filter((t) => t.gæt?.valg.filter((v) => /^(Ja|Rigtigt)\b/.test(v.svar)).length === 1).map((t) => t.id).join();
+const harGæt = (F) => F.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const forLange = OPSKRIFTEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const ordbogIder = new Set(ORDBOG.map((o) => o.id));
 const mangler = OPSKRIFTEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ordbogIder.has(id));
-tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, 1-2 gæt i hver af de to ture (B4), og fagordene står i Ordbogen',
-  OPSKRIFTEN.trin.length >= 3 && OPSKRIFTEN.trin.length <= 6 && !forLange.length && [OPSKRIFTEN, ORDENE].every((F) => [1, 2].includes(F.trin.filter((t) => t.gæt).length)) && !mangler.length,
+tjek('teksterne: 3-6 trin, Spørg ≤ ca. 15 ord, Så ≤ ca. 20 ord, højst to fagord, ét gæt i hver af de to ture (par og segl) med ét rigtigt svar, og fagordene står i Ordbogen',
+  OPSKRIFTEN.trin.length >= 3 && OPSKRIFTEN.trin.length <= 6 && !forLange.length && harGæt(OPSKRIFTEN) === 'par' && harGæt(ORDENE) === 'segl' && gætI(OPSKRIFTEN) === 'par' && gætI(ORDENE) === 'segl' && !mangler.length,
   JSON.stringify({ forLange: forLange.map((t) => t.id), mangler }));
 
 // Stilguiden B20 (29. november 2026): alle gæt har et svar, "Hvorfor …?" har sit spørgsmål og højst tre sætninger, og

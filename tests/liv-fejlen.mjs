@@ -20,12 +20,15 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 // ---------- Teksterne og modellen (Node) ----------
 const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const sætninger = (s) => (s.match(/[.!?](\s|$)/g) ?? []).length;
+// B4 (docs/plan-faerre-gaet.md): Trinene med gæt, og præcis ét svar begynder med "Ja" eller "Rigtigt"
+const gætI = (F) => F.trin.filter((t) => t.gæt?.valg.filter((v) => /^(Ja|Rigtigt)\b/.test(v.svar)).length === 1).map((t) => t.id).join();
+const harGæt = (F) => F.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const lange = FEJLEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const uden = FEJLEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ORDBOG.some((o) => o.id === id));
 const kopienKilde = readFileSync(new URL('../js/liv-kopien.js', import.meta.url), 'utf8');
 const kopienVeje = kopienKilde.slice(kopienKilde.indexOf('veje: ['), kopienKilde.indexOf('],', kopienKilde.indexOf('veje: [')));
-tjek('teksterne: fire trin og skabelonens grænser, 1-2 gæt med svar (B4), panelet har højst to tal og tre sætninger, kort 4 og 5, livSegl linker til kort 4, ★-opgaven, turen står i listen, og tur 3 peger på tur 4 uden kortet om forældrene',
-  FEJLEN.trin.length === 4 && !lange.length && !uden.length && [1, 2].includes(FEJLEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length)
+tjek('teksterne: fire trin og skabelonens grænser, gæt i voks og tilfaeldig med ét rigtigt svar (B4), panelet har højst to tal og tre sætninger, kort 4 og 5, livSegl linker til kort 4, ★-opgaven, turen står i listen, og tur 3 peger på tur 4 uden kortet om forældrene',
+  FEJLEN.trin.length === 4 && !lange.length && !uden.length && harGæt(FEJLEN) === 'voks,tilfaeldig' && gætI(FEJLEN) === 'voks,tilfaeldig'
   && PLADE_PANEL.tal.length <= 2 && sætninger(PLADE_PANEL.tekst) <= 3 && HVORFOR.livMenneske?.svar && HVORFOR.livMaelk?.svar
   && HVORFOR.livSegl.næste === 'livMenneske' && !/Derfor er genet almindeligt/.test(HVORFOR.livSegl.nørd) && OPGAVER_LIV.some((o) => o.id === 'liv-spring')
   && FORLØB.includes(FEJLEN) && /tur: 'fejlen'/.test(kopienVeje) && !/livForaeldre/.test(kopienVeje) && (kopienVeje.match(/tekst:/g) ?? []).length <= 3,
