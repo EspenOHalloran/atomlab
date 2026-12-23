@@ -20,3 +20,4 @@
 - **Skift aldrig `shadowMap.type`:** Three.js laver så alle materialer om. `PCFSoftShadowMap` findes ikke længere og giver en advarsel. Brug standarden og `shadow.radius`.
 - **Lys gennem åbninger tegner selv mønstre:** To lyse striber bag sprækkerne kunne forveksles med bølgerne i vandet. Se på hvert trin, om skyggen siger noget forkert.
 - **Billeder fra et værktøj, der stopper billedløkken:** Vent på, at `fokusKører()` er slut, ellers står kameraet skævt. Og en ny adresse med kun et nyt `#` indlæser ikke siden igen.
+- **Et lysskær oven på en farvet ting gør den hvid (Ørsteds tråd, 23. december 2026):** Skæret fra den glødende tråd lå oven på nålen, og nålens røde ende blev hvid. Læg skæret i to lag: et bredt og svagt under tingen og et smalt over den. Lyset omkring skal også dæmpes, ellers kan gløden ikke ses på lyst papir.
