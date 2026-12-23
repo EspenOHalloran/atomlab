@@ -24,11 +24,11 @@ const HOLD = `
   };`;
 const BILLEDER = {
   kerner: ['reaktor', 'hold(3.8, 5, 15.8, 0, 0, 0, 30)'], // urankernen
-  atomer: ['vaerksted', "(await import('/js/vaerksted.js')).åbnGrundstof(10); T.vaerksted.spol(6); hold(15, 9, 27, 0, 0, 0, 33)"], // neon
+  atomer: ['vaerksted', "const K = document.getElementById('knapVisning'); (await import('/js/vaerksted.js')).åbnGrundstof(10); T.vaerksted.spol(6); K.click(); T.vaerksted.spol(4); hold(15, 9, 27, 0, 0, 0, 29)"], // neon som elektronsky (med ringe lignede det atomet midt på forsiden)
   kemi: ['ild', 'hold(0, 1.7, 13, 0, 0.55, 0, 30)'], // stearinlyset
   liv: ['liv', "T.liv.gåTil('stige'); await vent(3000); hold(0, 0, 110, 0, 0, 0, 31)"], // DNA-stigen (tættere på end ca. 100 bliver den til atomer)
   elektricitet: ['strom', 'await vent(4000); T.strom.tænd(true); T.strom.visFelt(false); T.strom.spol(3); hold(8, 11.5, 16, 0.2, 2, 0.4, 30)'], // Ørsteds nål
-  rummet: ['solsystem', "T.solsystem.vælg('saturn'); await vent(4500); const v = -11 * Math.PI / 180; hold(64 * Math.cos(v), 0, 64 * Math.sin(v), 0, 0, 0, 39)"], // Saturn fra ringenes solside, lys fra venstre
+  rummet: ['solsystem', "T.solsystem.vælg('saturn'); await vent(4500); const v = 20 * Math.PI / 180; hold(64 * Math.cos(v), 0, 64 * Math.sin(v), 0, 0, 0, 34)"], // Saturn, så ringene er hele (planetens skygge ligger bag den)
   biblioteket: ['opdagelser', `const s = document.createElement('style'); s.textContent = 'body * { visibility: hidden } canvas { display: none } body { background: #04060f !important } #opdHylde, #opdHylde * { visibility: visible } #opdHylde { transform: perspective(700px) translate3d(212px, 0, 90px) rotateY(24deg) }'; document.head.append(s)`, { width: 1300, height: 800 }, 2], // hylden set fra siden
 };
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });

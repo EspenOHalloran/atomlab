@@ -13,12 +13,12 @@ BUND = np.array([4, 6, 15]) / 255  # sidens egen baggrund, #04060f
 # sort: så lyst (0-1) er baggrunden i det rå billede, og det bliver til BUND. styrke: ganges på til sidst. mæt: farvemætning
 V = {
     'kerner': dict(x=.497, y=.515, r=.365, fyld=.76, sort=.10, styrke=1.12, mæt=1.05),
-    'atomer': dict(x=.5, y=.5, r=.34, fyld=.80, sort=.05, styrke=1.08, mæt=1.0),
+    'atomer': dict(x=.5, y=.5, r=.42, fyld=.86, sort=.04, styrke=.92, mæt=.88),
     'kemi': dict(x=.5, y=.455, r=.33, fyld=.82, sort=.06, styrke=.95, mæt=1.05),
-    'liv': dict(x=.5, y=.5, r=.27, fyld=1.18, drej=-32, sort=.02, styrke=1.08, mæt=1.1),
+    'liv': dict(x=.5, y=.5, r=.27, fyld=1.5, drej=-32, sort=.02, styrke=1.08, mæt=1.1),
     'elektricitet': dict(x=.5, y=.455, r=.37, fyld=.80, sort=.03, styrke=1.1, mæt=1.0),
-    'rummet': dict(x=.57, y=.43, r=.315, fyld=1.0, sort=.01, styrke=.98, mæt=1.15, væk=[(.455, .09, .03), (.44, .885, .02)]),
-    'biblioteket': dict(x=.478, y=.29, r=.18, fyld=.80, sort=.01, styrke=.74, mæt=1.15),
+    'rummet': dict(x=.622, y=.447, r=.355, fyld=1.08, sort=.01, styrke=1.0, mæt=1.2, væk=[(.86, .1, .05)]),
+    'biblioteket': dict(x=.346, y=.300, r=.148, fyld=.84, sort=.01, styrke=.9, mæt=1.15),
 }
 
 def lav(navn, v, ind):

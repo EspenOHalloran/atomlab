@@ -474,7 +474,7 @@ function lægVinduer() {
   const højkant = innerHeight > innerWidth * 1.05;
   const lille = lav || (højkant && innerWidth <= 560);
   const bund = H - (lav ? 12 : info.offsetHeight + 8); // vinduets underkant
-  const D = Math.round(Math.max(104, Math.min(bund * (højkant ? 0.44 : 0.47), højkant ? W * 0.44 : W * 0.2, 340)));
+  const D = Math.round(Math.max(104, Math.min(bund * (højkant ? 0.44 : 0.47), højkant ? W * (lille ? 0.44 : 0.385) : W * 0.2, 340)));
   const cx = lav ? W * 0.27 : W / 2;
   const yF = bund - D / 2;
   const rx = lav ? W * 0.225 : højkant ? W * (lille ? 0.5 : 0.46) : Math.min(W * 0.36, bund * 1.05, 700);

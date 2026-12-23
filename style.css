@@ -4179,7 +4179,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .skitse-b .vi.midt { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s 0.06s, transform 0.28s 0.06s; } .skitse-b .vi.midt .verden-knap { pointer-events: auto; }
 .skitse-b .vi-navn { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; text-shadow: 0 0 14px #04060f, 0 0 5px #04060f; }
 .skitse-b .vi-linje { font-size: 15.5px; line-height: 1.35; color: rgba(214, 224, 252, 0.86); text-shadow: 0 0 10px #04060f, 0 0 4px #04060f; }
-.skitse-b .vi .verden-dele { flex-direction: row; justify-content: center; align-self: auto; gap: 10px; margin: 12px 0 8px; }
+.skitse-b .vi .verden-dele { flex-direction: row; justify-content: center; align-self: auto; gap: 10px; margin: 12px 0 14px; }
 .skitse-b .vi .verden-knap { min-height: 50px; padding: 6px 14px 6px 8px; color: var(--tekst); font: inherit; text-align: left; background: rgba(13, 19, 42, 0.82); border-color: rgba(170, 200, 255, 0.24); cursor: pointer; }
 .sk-ikon { flex: 0 0 32px; text-align: center; color: var(--accent); } .sk-ikon svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .skitse-b .turlinje { flex-direction: row; } .skitse-b .tur-stille { position: absolute; left: calc(100% + 4px); } .skitse-b .turlinje.uden-alle .tur-stille { visibility: hidden; }
@@ -4192,7 +4192,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   #menu.skitse-b .menu-top .logo { font-size: 26px; } #menu.skitse-b .verden > .verden-navn { font-size: 14px; }
-  .skitse-b .verden-info { left: 53%; right: 6px; top: 34px; bottom: 0; align-items: center; justify-items: stretch; }
+  .skitse-b .verden-info { left: 53%; right: max(24px, env(safe-area-inset-right)); top: 34px; bottom: 0; align-items: center; justify-items: stretch; }
   .skitse-b .vi { align-items: flex-start; text-align: left; } .skitse-b .vi-navn { font-size: 24px; } .skitse-b .vi-linje { font-size: 14.5px; }
   .skitse-b .vi .verden-dele { flex-direction: column; align-self: stretch; flex-wrap: nowrap; gap: 6px; margin: 8px 0 0; } .skitse-b .vi .verden-knap { flex: none; min-height: 44px; padding: 3px 14px 3px 8px; gap: 10px; }
   .skitse-b .vi .verden-knap .kort-ikon { transform: scale(0.56); margin: -9px -11px; } .skitse-b .vi .verden-knap .kort-tekst strong { font-size: 15px; } .skitse-b .vi .verden-pil { display: block; }
