@@ -149,6 +149,16 @@ Alle knapper er mindst 44 px høje (docken 42 px bred på 360 px), og ingen teks
 
 **Jeres svar 23. december 2026: "Bare gå med dine anbefalinger".** Altså ja til alle tre, og go til at bygge.
 
+### Bygget 23. december 2026 (PR 1 af 2, status prøve)
+![Den byggede forside: 1920×1080, 360×640, 892×380, 1280×700, 740×360 og 800×1160](review-karrusel/b-bygget.jpg)
+
+Bygget som skitsen med den korte linje og fem vinduer fra 1600 px. Koden står i [menu.md](kode/menu.md). Målt i testbrowseren:
+- **Kontrast:** mindst 6,0:1 ved syv af verdenerne, også for naboernes navne. Ved Kernerne var linjen under navnet nede på 2,8. Skyggen nederst går nu op bag feltet, og det laveste dér er 7,2.
+- **Hentning:** 1,0 MB i alt (regnet med gzip). Kun billederne til de vinduer, man ser, hentes.
+- **Trykflader:** alle er mindst 44 px, undtagen docken på 360 px bredde (42 px bred).
+- **Ture** følger allerede reglerne og kan bruges, men turenes billeder er stadig de gamle, zoomet og dæmpet med CSS. De beskæres i PR 2 ([prompten](prompt-forsiden-b-byg.md)).
+- **Ikke målt:** om ringen kører glat på Tab A11 (nr. 71 i [Ikke afprøvet](ikke-afproevet.md)).
+
 ## Reglerne for et kort i ringen (forslag)
 1. Alle kort har samme form, bredde og højde. Ingen undtagelser.
 2. Rækkefølgen er altid: motiv, navn, dele. Navnet står samme sted med samme størrelse.
@@ -160,14 +170,14 @@ Alle knapper er mindst 44 px høje (docken 42 px bred på 360 px), og ingen teks
 8. Intet på kortet bevæger sig, når det ikke er forrest.
 
 ## Tjekliste: forsiden er 100 % i orden, når
-- [ ] alle kort følger reglerne ovenfor (set på ét samlet billede)
-- [x] ingen tekst ligger bag eller oven i noget, i alle seks størrelser, for en ny bruger og én, der kommer igen (PR 1. Målt for logoet, underteksten og hjørnets knapper. Naboernes egen tekst går stadig ind bag kortet forrest på telefonen, se fund 4 og forslag B)
-- [x] intet skinner igennem kortet forrest på touch (PR 1. Ture har stadig ingen bund bag knapperne, det hører til A eller B)
-- [x] al tekst har kontrast mindst 4,5:1 ved alle otte verdener (PR 1. Målt for teksten ved docken og på kortet forrest, ikke for naboerne)
-- [ ] alle trykflader er mindst 44 px (PR 1: ja, undtagen docken på smalle telefoner: 42 px bred på 360 px og 33-41 px på telefoner på langs under 890 px)
+- [ ] alle kort følger reglerne ovenfor (set på ét samlet billede. Kun turenes billeder mangler, PR 2)
+- [x] ingen tekst ligger bag eller oven i noget, i alle seks størrelser, for en ny bruger og én, der kommer igen (målt i otte størrelser i forslag B, også naboernes navne)
+- [x] intet skinner igennem kortet forrest på touch (vinduerne er helt tætte)
+- [x] al tekst har kontrast mindst 4,5:1 ved alle otte verdener (også naboernes navne)
+- [ ] alle trykflader er mindst 44 px (ja, undtagen docken på 360 px bredde: 42 px bred)
 - [x] et roligt træk på en fjerdedel kort skifter verden (PR 1)
 - [x] man kommer tilbage til det kort, man gik fra (PR 1)
-- [ ] atomkernen kan ses i alle størrelser
+- [x] atomkernen kan ses i alle størrelser (atomets plads er 108-432 px)
 - [x] alle 17 dele nås med højst to tryk
 - [x] en ny bruger ser "Start her" uden at rulle
 - [x] der hentes højst 1,5 MB, og bjælken er fremme inden for 1 s

@@ -1,28 +1,25 @@
-# Prompt: Forsiden B, byg de runde vinduer
+# Prompt: Forsiden B, PR 2 "Ture"
 
-*Skrevet 23. december 2026 af sessionen, der lavede skitse 2. **Model: Opus. Effort: xhigh.** Spor: Småting. Navngiv chatten "Småting · Forsiden B: byg 1" (og "byg 2"). **Brugeren har sagt go 23. december 2026** og ja til de tre spørgsmål i [review-karrusel.md](review-karrusel.md) ("Forslag B, skitse 2"): byg som skitsen, med den korte linje og fem vinduer fra 1600 px.*
+*Skrevet 23. december 2026 og rettet samme dag efter PR 1. **Model: Opus. Effort: xhigh.** Spor: Småting. Navngiv chatten "Småting · Forsiden B: byg 2". Gren `claude/forsiden-b-2` fra `main`. **Brugeren har sagt go 23. december 2026** til hele forslag B.*
+
+**PR 1 er lavet** (ringen, vinduerne, telefonen, testene og også det meste af Ture, fordi den gamle portal ikke kunne stå i den nye ring).
 
 ## Læs
-- [review-karrusel.md](review-karrusel.md): "Forslag B, skitse 2", "Reglerne for et kort i ringen" og tjeklisten "100 % i orden".
-- [stilguide.md](stilguide.md) A og B15, `docs/kode/menu.md`, tjekliste D, E og F.
-- Skitsen: `git diff origin/main...origin/claude/forsiden-b-skitse -- js style.css`. Den kan prøves med `?skitse=b`, `&linje=0` og `&fem=1`. Grenen merges ikke. Hent billederne derfra: `git checkout origin/claude/forsiden-b-skitse -- billeder/verdener tests/vaerktoejer/verden-billeder.mjs tests/vaerktoejer/forsiden-b-billeder.mjs`.
+- [review-karrusel.md](review-karrusel.md): "Bygget 23. december 2026", "Reglerne for et kort i ringen" og tjeklisten "100 % i orden".
+- [kode/menu.md](kode/menu.md) (`js/turekort.js` og `js/turlinje.js`), stilguiden A, tjekliste E og F, `billeder/ture/KILDER.md` og `billeder/verdener/KILDER.md`.
 
-## PR 1: ringen og vinduerne (stor)
-1. Gør skitsens vej til den eneste: `lavVindue`, `lægVinduer`, `tegnBanen`, `tegnVinduer` og feltet `.verden-info` i `js/karrusel.js`. Fjern `B`, `VALG`, `SYNLIG`, den gamle `lavVerden`, `lægBanen`, kortenes tegning, `lidt-plads`, `OPSLAG`-teksten og alt CSS til glaskortene. Skitsens CSS (nederst i `style.css`) flyttes op på kortenes plads uden `.skitse-b`.
-2. Den korte linje flyttes til `tekst` i `VERDENER` (`js/skaerme.js`). Følg brugerens svar om linjen og om fem vinduer (kun fra 1600 px bredde).
-3. Vinduernes billeder hentes, når de skal vises, og ringen må ikke hoppe, før de er hentet. Hent højst 1,5 MB i alt.
-4. ✓ på en klaret verden skal stadig kunne ses ved navnet og i docken, og den del, man sidst var i, skal stadig have sin prik (`sidst`).
-5. "Reducer bevægelse", piletaster, Tab, hjul og træk virker som før. Kun delene forrest kan nås med Tab (skitsen bruger `inert`).
-6. Mål kontrasten med `tests/vaerktoejer/menu-eftersyn.mjs` (ret `TEKSTER` til `.vi.midt .vi-navn`, `.vi-linje`, `.verden-navn` og knapperne). Kravet er 4,5:1 i alle otte verdener, også for naboernes navne.
-7. Ret testene `karrusel` og `ordbog`, `docs/kode/menu.md`, `docs/kode/testadgang.md` og tjeklisten i reviewet.
-8. Tag skitsens rettelse i `js/scene3d.js` med, hvis den ikke er på `main` endnu: `dt = Math.max(0, Math.min(0.05, …))`. Ellers kan forsidens baggrund blive overbelyst i nogle sekunder ved en langsom start.
+## Er allerede lavet i PR 1
+- Ture har vindue, navn, linje og tre knapper ("Overrask mig", "Alle ture" og "Din fremgang"), og turen i vinduet står på turlinjens knap. Portalens ring, glød, lys, tekst og knapper er væk, også fra CSS.
+- "Overrask mig" virker: Billederne skifter og bremser, turens navn kommer først på knappen, når det lander, og skærmlæseren hører kun den. Knappen er dæmpet imens. Med "reducer bevægelse" vises turen med det samme.
 
-## PR 2: Ture (mellem, ny session)
-1. Ture som de andre: "Overrask mig", "Alle ture" og "Din fremgang" i feltet, og turen i vinduet på turlinjens knap (`tureVist`, `skrivTure` i skitsen). Fjern portalens ring, glød, lys og knapper.
-2. "Overrask mig": Ringen står på Ture, billederne skifter og bremser, og turens navn lander på knappen. Skærmlæseren får kun den tur, der landes på.
-3. Turenes billeder: beskær dem til et vindue uden tekst (motivet i midten, samme mørke kant som i `lav_vinduer.py`), og se dem alle samlet. Skitsen zoomer 1,34 og dæmper seks lyse med CSS. Det skal væk igen. Ret `billeder/ture/KILDER.md`.
+## Mangler
+1. **Turenes 30 billeder** (`billeder/ture/*.jpg`): beskær dem til et rundt vindue uden plads til tekst: motivet i midten og samme mørke kant og lys som i `billeder/verdener/lav_vinduer.py`. Se alle 30 ved siden af hinanden og sammen med de syv verdener. "Land med Huygens" (`land-med-huygens`) og "Hvor kommer strømmen fra?" (`batteri`) er skåret dårligt i dag. `tests/vaerktoejer/tur-billeder.mjs` kan tage et nyt råbillede, hvis motivet ikke kan reddes. Hold hvert under 90 KB, helst ca. 30 KB.
+2. **Fjern nødløsningen:** `LYSE` i `js/turekort.js` og CSS-blokken `.verden-ture` i `style.css` (zoom 1,34, mørk kant og dæmpning).
+3. **"Overrask mig", finpudsning (wow-runden, stilguiden C1):** Se den i bevægelse. Bremser billederne godt? Skal vinduet have et kort glimt, når det lander (højst 0,7 s, kun `transform` og `box-shadow`, ikke ved "reducer bevægelse")? Ingen lys på kanten og ingen regnbue.
+4. Ret `billeder/ture/KILDER.md` (reglen "motivet i de øverste 55 %" gælder ikke mere), testen og `docs/kode/menu.md`.
+5. **Set i PR 1, tag det med, hvis det er billigt:** På telefonen på langs glider ordene i Bibliotekets baggrund bag logoet i hjørnet (`js/menubaggrund.js`). Og `tests/solsystem.mjs` linje 138 måler `.verden.midt`, som nu altid har bredden af skærmen. Det nyttige tjek står i `karrusel`, så linjen kan pege på `.verden.midt .verden-rund` eller fjernes (spørg først, om Solsystemets spor har filen åben).
 
 ## Grænser
-- Baggrunden bag ringen, docken og dialogerne ændres ikke ud over det, der står her.
-- Skærmbilleder i alle otte størrelser med `forsiden-b-billeder.mjs`. Bliver baggrunden kridhvid, så se efter rettelsen af `dt` i `js/scene3d.js` (punkt 8 i PR 1).
-- Status "prøve" bagefter, og et punkt i [Ikke afprøvet](ikke-afproevet.md): kører ringen glat på Tab A11, og kan jeres søn efter 10 sekunder sige, hvad man kan lave her?
+- Ringen, felterne, baggrunden, docken og dialogerne ændres ikke ud over det, der står her.
+- Skærmbilleder: Ture på pc, Tab A11 begge veje og telefonen begge veje med `forsiden-b-billeder.mjs <mappe> pc-ture tablet-ture tabletlangs-ture tlf-ture tlflangs-ture`.
+- Tjeklistens første punkt i reviewet sættes af bagefter, og nr. 71 i [Ikke afprøvet](ikke-afproevet.md) rettes ("Turenes billeder beskæres i næste PR" fjernes).
