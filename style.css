@@ -4198,3 +4198,4 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   .skitse-b .vi .verden-knap .kort-ikon { transform: scale(0.56); margin: -9px -11px; } .skitse-b .vi .verden-knap .kort-tekst strong { font-size: 15px; } .skitse-b .vi .verden-pil { display: block; }
   .skitse-b .menu-under { gap: 8px; } .skitse-b .menu-ikon { width: 44px; } .skitse-b .menu-ikoner { padding: 0 3px 1px; } .skitse-b .dok-skille { margin: 0; } .skitse-b .tur-stille { position: static; }
 }
+@media (max-width: 400px) and (orientation: portrait) { .skitse-b .tur-start { padding: 4px 12px; gap: 8px; } .skitse-b .tl-navn { font-size: 14px; white-space: nowrap; } } /* så turens navn står på én linje, og docken ikke flytter sig */

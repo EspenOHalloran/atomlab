@@ -125,7 +125,7 @@ export function lavVerden(lærred) {
   let forrigeNu = sidst;
   renderer.setAnimationLoop((nu) => {
     noterBillede(nu - sidst);
-    const dt = Math.min(0.05, (nu - sidst) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (nu - sidst) / 1000));
     sidst = nu;
     const tid = nu / 1000;
     for (const f of verden.opdateringer) f(dt, tid);

@@ -7,11 +7,11 @@ bogomslagenes portrætter i [biblioteket/KILDER.md](../biblioteket/KILDER.md) og
 | Verden | Motiv | Scene |
 |---|---|---|
 | Kernerne | urankernen | Reaktoren |
-| Atomer | neon med ringe | Atomværkstedet |
+| Atomer | neon som elektronsky (med ringe lignede det atomet midt på forsiden) | Atomværkstedet |
 | Kemi | stearinlyset | Ild |
 | Liv | DNA-stigen | Liv |
 | Elektricitet | Ørsteds nål under den glødende ledning | Strøm og magneter |
-| Rummet | Saturn, lyset fra venstre | Solsystemet |
-| Biblioteket | Galileis, Huygens' og Rømers bøger på hylden, set lidt fra siden | Opdagelserne |
+| Rummet | Saturn med hele ringe (planetens skygge ligger bag den) | Solsystemet |
+| Biblioteket | Galileis bog på hylden, set lidt fra siden | Opdagelserne |
 
-Beskæringen skærer ens, trækker baggrunden ned til sidens egen (#04060f) og toner kanten. To små måner ved Saturn er malet over.
+Beskæringen skærer ens, trækker baggrunden ned til sidens egen (#04060f) og toner kanten. En lille måne ved Saturn er malet over.
