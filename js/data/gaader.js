@@ -857,13 +857,13 @@ export const GÅDER = [
     størrelse: 26, // hele universet, sidst på skinnen
     spørgsmål: 'Hvad var der før Big Bang?',
     linje: 'Spol Universet baglæns, og se, hvor det stopper',
-    om: 'Universet udvider sig og bliver koldere. Da det var ungt, var alt tæt sammen og ufatteligt varmt. Den varme begyndelse kalder vi Big Bang, og det er ca. 13,8 milliarder år siden. Men hvad var der før?',
+    om: 'Da Universet var ungt, var alt tæt sammen og ufatteligt varmt. Den begyndelse kalder vi Big Bang, og det er ca. 13,8 milliarder år siden. Men hvad var der før?',
     dato: 'Sådan stod det i december 2026',
     ord: ['baggrundsstraaling'],
     trin: [
       {
         overskrift: 'Hvad ved vi?',
-        fortæl: 'Jo længere væk man kigger, jo ældre er lyset, man ser. Så man kan se tilbage i tiden.',
+        fortæl: 'Jo længere væk man kigger, jo ældre er lyset. Så man kan se tilbage i tiden.',
         gør: 'Træk til venstre i billedet, og spol Universet baglæns.',
         svar: 'Man kan se tilbage til en glødende væg, ca. 380.000 år efter Big Bang.', // nr. 1
         så: 'Før da var alt en glødende tåge, som lyset ikke kunne slippe igennem. Lyset fra væggen er det ældste, vi kan se, og i dag er det strakt ud til svage mikrobølger fra hele himlen.', // nr. 1

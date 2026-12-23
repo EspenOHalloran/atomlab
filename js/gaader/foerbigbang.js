@@ -731,18 +731,18 @@ function lavTragt(gruppe, T) {
     l.position.set(px, py, 0);
     l.scale.setScalar(r);
   };
-  const profil = (b, form) => {
+  const profil = (b, form, bred) => {
     for (const t of [1, -1]) for (let k = 0; k < 6; k++) { // i seks stykker, så den kan vokse
       const punkter = [];
-      for (let j = 0; j <= 6; j++) { const u = (k + j / 6) / 6; punkter.push([XK - u * BUD_B, t * form(u), 0]); }
+      for (let j = 0; j <= 6; j++) { const u = (k + j / 6) / 6; punkter.push([XK - u * bred, t * form(u), 0]); }
       del(b, stiplet(punkter, { bredde: 2.2 * tynd, streg: 0.2, mellem: 0.15 }), (k + 0.5) / 6);
     }
-    for (let k = 1; k <= 8; k++) { const u = k / 8; if (form(u) > 0.12) ring(b, u, form(u), XK - u * BUD_B); }
+    for (let k = 1; k <= 8; k++) { const u = k / 8; if (form(u) > 0.12) ring(b, u, form(u), XK - u * bred); }
   };
   const skål = (u) => R0 * Math.sqrt(Math.max(0, 1 - u * u));
   const spejlet = (u) => R0 + (BUD_H - R0) * u ** 1.5;
-  profil(bud[0], skål);
-  profil(bud[1], spejlet);
+  profil(bud[0], skål, BUD_B);
+  profil(bud[1], spejlet, BUD_B - BUD_H * EL); // (den sidste ring rager ud)
   for (const [px, py, r] of [[1.2, 1.3, 1.0], [1.5, -1.25, 1.15], [3.0, 0.55, 0.95], [3.7, -1.55, 0.9], [4.4, 1.5, 0.9]]) {
     const u = px / BUD_B;
     const l = del(bud[2], stiplet(cirkel.map(([a, b]) => [(a / EL) * r, b * r, 0]), { bredde: 2.2 * tynd, streg: 0.2, mellem: 0.15 }), u);
