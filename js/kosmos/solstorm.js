@@ -47,7 +47,7 @@ export default {
         tekst: '<p>Carrington-stormen i 1859 var så kraftig, at telegrafledninger slog gnister, og der var nordlys helt ned til Caribien. Sker det samme i dag, kan satellitter, GPS og elnet blive ramt. I 1989 slukkede en solstorm strømmen i Québec i Canada i ni timer.</p>',
       },
     ],
-    videre: [sted('solen', 'Solen'), gå('solsystem:solensfremtid', 'Solens fremtid')],
+    videre: [sted('solen', 'Solen'), gå('strom:felt', 'Se et magnetfelt'), gå('solsystem:solensfremtid', 'Solens fremtid')],
     nørd: '<p><b>Udbruddet</b> hedder en <i>koronamasseudkastning</i> (CME). Magnetfelter i Solens yderste lag bliver vredet sammen, til de springer som en elastik. Partiklerne kommer især ind på Jordens natside: Magnetfeltet bliver strakt ud i en lang hale, og når feltlinjerne i halen "klikker" sammen igen, bliver partiklerne skudt ned mod polerne.</p>',
     ærligt: '<p>Solen er i virkeligheden 109 gange bredere end Jorden og 150 millioner km væk. Her er alt rykket tæt sammen.</p>',
   },

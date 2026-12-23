@@ -12,8 +12,8 @@
 | **1. Ørsteds bord** (lavet 23. december 2026, status prøve) | Bordet, turens trin 1-3 og et lille laboratorium |
 | **2. Spolen og vindmøllen** (lavet 23. december 2026, status prøve) | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
 | **3a. Dynamoen** (lavet 23. december 2026, status prøve) | Bordene "Nålen" og "Dynamoen" (spolen og vindmøllen), kortene og ordene |
-| **3b. Elektromagneten og udfordringerne** ([prompten](prompt-strom-3b.md)) | Det tredje bord, clips og de tre udfordringer |
-| **4. Links og eftersyn** | Links begge veje (drejebogens afsnit 7), alle størrelser og ydelsen |
+| **3b. Elektromagneten og udfordringerne** (lavet 23. december 2026, status prøve) | Det tredje bord, clips og de tre udfordringer |
+| **4. Links og eftersyn** (lavet 23. december 2026, status prøve) | Links begge veje (drejebogens afsnit 7), alle størrelser og ydelsen |
 
 ## Valgt af orkestratoren 2026-12-23, kan ændres af jer
 1. **To gæt i turen:** trin 1 og trin 4. Trin 2 siger bare "Vend batteriet, og hold øje med nålen".
@@ -56,5 +56,11 @@
 30. **"Hold nålen mod nord" begynder med 2,5 A,** så nålen først vender helt om, når ledningen ligger på tværs. Man skal så vende batteriet eller skrue ned.
 31. **I "Lys i ti sekunder" må man bruge vinden.** Det er pointen med en vindmølle, og kortet siger det.
 32. **Navnene siger "tryk" og "træk",** fordi knapperne for batteriet og afbryderen blev fjernet i PR 3a. En række knapper tæller som ét valg i "højst fem valg".
+
+### Valg i PR 4 (23. december 2026, valgt af sessionen, kan ændres af jer)
+33. **Et link til et bestemt bord springer turen over,** også første gang. Kun de almindelige links (`strom`, fra Batteriet og kobber) starter turen for den, der ikke har taget den.
+34. **Neodym har fået et kort i lag** i Det periodiske system, fordi drejebogen vil have et link dér. Før havde det kun tal.
+35. **Faraday har ingen bog i Opdagelserne,** så hans citat i Batteriet fører til spolen i stedet.
+36. **Spolens rør er ikke gjort grovere.** De er allerede sat ned på tabletten, og ingen har set det hakke.
 
 **Wow-runden (trin 5):** Første udkast var overstrålet, og vinden var brede bånd. Rettet: mørkere hvidt, større magnet og spoler, rund hat med lys snitkant, tynde vindstriber og elektroner, der svinger frem og tilbage i takt med lampen.

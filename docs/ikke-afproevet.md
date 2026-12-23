@@ -304,6 +304,13 @@
   - *Gør:* Skyd en neutron mod uran-235, til den spalter. Skift til "Kædereaktion" med det samme, start reaktoren, og træk stavene lidt op.
   - *Se efter:* Kan hele "+ ca. 200 MeV" læses? Står brændslet lige med det samme? Er alle glimt varmt hvide, uden røde eller grønne skær?
   - *Godt nok:* Ja til alle tre. Er glimtene for skarpe eller for svage, så sig det.
+
+- **57. Vejene til Strøm og magneter, og om elektromagneten kører glat (Tab A11, ca. 6 min, efter nr. 48, 50, 51 og 53):** *Status prøve. Andre dele af AtomLab fører nu til Strøm og magneter.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#reaktor og https://espenohalloran.github.io/atomlab/?maal#strom
+  - *Gør:* Vælg "Kædereaktion" i Reaktoren, tryk på "Hvordan bliver varmen til strøm?" og så "Drej en generator selv". Find jern i Det periodiske system, og tryk på "Elektromagneten" under "Mere om jern". Åbn så den anden adresse, vælg "Elektromagneten", 40 ringe og 4 ampere, tryk på "Nulstil", og tænd og sluk afbryderen i et halvt minut.
+  - *Se efter:* Lander man det sted, knappen lovede? Hakker det, når clipsene springer op? Send teksten fra "Kopiér".
+  - *Spørg bagefter:* Hvad har et atomkraftværk og en vindmølle til fælles?
+  - *Godt nok:* Han kan sige, at begge drejer en generator, og elektromagneten kører uden at hakke.
 - **56. Mars uden riller i lyset (Tab A11 eller pc, ca. 3 min):** *Status prøve. Bjergenes lys havde riller og prikkede kurver, der ikke findes i virkeligheden.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, og vælg Mars.
   - *Gør:* Flyv til Olympus Mons, Gale og Jezero, og drej langsomt rundt om stedet.
