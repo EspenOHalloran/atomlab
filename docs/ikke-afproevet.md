@@ -249,3 +249,8 @@
   - *Se efter:* Trækker han med fingeren, eller trykker han på »Spol baglæns«? Hvad siger han, når himlen begynder at gløde? Ser han alle tre bud? Kører det glat ved væggen og i tågen?
   - *Spørg bagefter:* Hvor langt tilbage kan man se? Hvad var der før Big Bang?
   - *Godt nok:* Han kan sige, at man kan følge Universet tilbage til det første sekund, og at ingen ved, om der var noget før. Siger han, at et af de tre bud er det rigtige, så skal trin 2 laves om.
+- **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
+  - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
+  - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
+  - *Se efter:* Har blokkene langt væk en skygge, der hører til dem? Hopper eller blinker en skygge med ▶? Er kanten takket på den store skygge på væggen?
+  - *Godt nok:* Skyggerne glider roligt, de tæt på ser ud som før, og billeder/s er som før. Hopper en, så send et skærmbillede og klokken på månen.
