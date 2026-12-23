@@ -143,7 +143,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // Er lærredet højere end bredt (telefonen på højkant), ligger de tyve kasser under kompasset
   function geoHøj() {
     const ting = s.trin === 'imellem'; // tingene ligger i én række og fylder mindre end kasserne, så kompasset bliver større
-    const R = Math.max(30, Math.min((W - 96) / 2, ting ? (H - 144) / 2 : (H - 72) * 0.29, 200)), blok = 2 * R + (ting ? 68 : 84);
+    const R = Math.max(30, Math.min((W - 96) / 2, ting ? (H - 144) / 2 : Math.min((H - 72) * 0.29, (H - 218) / 2), 200)), blok = 2 * R + (ting ? 68 : 84);
     const bh = ting ? klem(H - blok, 74, 124) : klem(H - blok - 24, 110, 260), y0 = Math.max(16, (H - blok - bh) / 2 + 6);
     const cx = W / 2, cy = y0 + 14 + R, yN = y0, yS = cy + R + 14, top = yS + 24, bb = Math.min(W - 12, 420), bx = (W - bb) / 2;
     const xm = Math.min(cx + R + 40, bx + bb - 12), minus = [xm, top], plus = [cx, top];
@@ -963,7 +963,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       tekst(skilte.plus, p.plus[0], p.plus[1] + 30);
     } else if (p.høj) {
       tekst(skilte.minus, p.minus[0] - 11, p.minus[1] - 14, { align: 'right' });
-      tekst(skilte.plus, p.plus[0] + 46, p.plus[1] - 12, { align: 'left' });
+      tekst(skilte.plus, p.plus[0] + 26, p.plus[1] - 11, { align: 'left' });
     } else {
       tekst(skilte.minus, p.minus[0] - 14, p.minus[1] + 16, { align: 'right' });
       tekst(skilte.plus, p.plus[0] - (kanLøsnes() ? 26 : 14), p.plus[1] - 16, { align: 'right' });
