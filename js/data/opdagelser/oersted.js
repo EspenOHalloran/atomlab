@@ -303,7 +303,7 @@ export const BOGEN = {
   linjer: {
     titel: 'Linje for linje',
     linje: 'Hele teksten på latin og dansk, sætning for sætning.',
-    note: 'Oversættelsen er vores egen. Side 3 og 4 er sammenlignet med en dansk oversættelse fra 1820. Ørsted skriver "forbindelsestråden", og her står der bare "tråden". Linjerne er talt fra den første linje under titlen eller sidetallet. "usi summus" på side 1 er en trykfejl for "usi sumus".',
+    note: 'Oversættelsen er vores egen. Det meste af side 3 og hele side 4 er sammenlignet med en dansk oversættelse fra 1820. Ørsted skriver "forbindelsestråden", og her står der bare "tråden". Linjerne er talt fra den første linje under titlen eller sidetallet. "usi summus" på side 1 er en trykfejl for "usi sumus".',
     rækker: [
       { side: 's1', linjer: 'Titlen', latin: 'Experimenta circa effectum conflictus electrici in acum magneticam.', dansk: 'Forsøg med den elektriske vekselkamps virkning på magnetnålen. (Vekselkamp er Ørsteds eget ord for det, der sker i tråden og omkring den. Han forklarer det på side 2.)' },
       { side: 's1', linjer: 'Linje 1-2', latin: 'Prima experimenta circa rem, quam illustrare aggredior, in scholis de Electricitate, Galvanismo et Magnetismo proxime-superiori hieme a me habitis instituta sunt.', dansk: 'De første forsøg med det, jeg vil fortælle om, lavede jeg i vinter i mine timer om elektricitet, galvanisme og magnetisme.' },
