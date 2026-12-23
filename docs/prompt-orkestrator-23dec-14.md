@@ -18,11 +18,11 @@ Brugeren vil have bygget mest muligt til 23. december kl. ca. 19.25 dansk tid. U
 
 ## Køen (én ad gangen pr. spor)
 1. **Lys og farver PR 4b, del 2:** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`. Den står stille, til **brugeren selv** skriver "fortsæt" i dens chat (tilladelsessystemet afviser et go fra en anden session). Gå ikke uden om det med en ny session. Derefter Strøm og magneter PR 1.
-2. **Newton N5** (siderne og "Om Newton", `docs/prompt-newton-5.md`), når N4b er merget.
-3. **Færre gæt PR 7** (Bøgerne, prompten i [forloeb.md](lige-nu/forloeb.md)). **Ikke samtidig med Newton N4b eller N5:** begge retter i `tests/opdagelser.mjs`.
-4. **Gåderne:** faktagrundlag og drejebog til "Hvad var der før Big Bang?" er startet kl. 05.05. Bagefter bygges kortet i en ny session med den prompt, sessionen skriver.
+2. **Færre gæt PR 7** (Bøgerne) kører fra kl. 05.35. Ikke samtidig med Newton.
+3. **Newton N5** ([prompt-newton-5.md](prompt-newton-5.md)), når PR 7 er merget, og brugeren har åbnet `iiif.wellcomecollection.org` og `wellcomecollection.org` (anmodning med `update_environment`, når brugeren er vågen).
+4. **Gåderne:** "Hvad var der før Big Bang?" bygges fra kl. 05.15 (prøve nr. 44).
 5. **"Småt"** (punkt 6 i [koereplan.md](koereplan.md)). Big Bang med plasmaet venter, til I har set Stjerneovnen ([review-3d.md](review-3d.md)).
-- Næste ledige nummer på prøvelisten: 45 (44 er til gåden om før Big Bang).
+- Næste ledige nummer på prøvelisten: 46.
 
 ## Husk
 - PR og merge i to adskilte kald. Testet arbejde merges uden at spørge. Afvises noget, så gå ikke uden om det.
