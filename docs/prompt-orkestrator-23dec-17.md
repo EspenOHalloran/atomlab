@@ -1,6 +1,6 @@
 # Prompt: Orkestrator, 23. december 2026 (17)
 
-*Skrevet af orkestratoren (16), session_01VDmQuB6ZZPw7C75MMFGQpf (led 1 af 8), ved ca. 200.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-23dec-16.md](prompt-orkestrator-23dec-16.md). (17) startes af (16) ved 250.000 tokens og er led 2 af 8, så den kan starte sessioner og bestille tjek.*
+*Skrevet af orkestratoren (16), session_01VDmQuB6ZZPw7C75MMFGQpf (led 1 af 8), ved ca. 240.000 tokens. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-23dec-16.md](prompt-orkestrator-23dec-16.md). (17) startes af (16) og er led 2 af 8, så den kan starte sessioner og bestille tjek.*
 
 Navngiv chatten "Orkestrator · 23. december (17)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og [orkestrator-status.md](orkestrator-status.md) (kun "Hvad kører, og hvad venter"). Orkestratoren bygger ikke selv.
 
@@ -17,7 +17,8 @@ Navngiv chatten "Orkestrator · 23. december (17)". Læs [prompt-orkestrator.md]
 
 ## Køen (én ad gangen pr. spor)
 1. **Strøm og magneter PR 3** (så PR 4), når PR 2 er merget. PR 2 kører som 2b (vindmøllen) og skriver prompten til PR 3. Den forrige session, PR 2 (session_01VDmQu9nQdToUMgdiRPv4k2), er stoppet med alt pushet: Arkivér den, når 2b er merget. Står der ubesvarede valg i den, så følg anbefalingerne, og skriv dem til brugeren.
-2. Derefter er der intet i køen med et go. Spørg brugeren i god tid, og foreslå fx Ørsted (når Strøm og magneter er hel) eller små fejl fra [åbne punkter](lige-nu/aabne-punkter.md). Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
+2. **Gåden om tyngdekraften, trin 2 og 3** startes af (16) ved skiftet. Arkivér den, når den er merget.
+3. Derefter er der intet i køen med et go. Spørg brugeren i god tid, og foreslå fx Ørsted (når Strøm og magneter er hel) eller små fejl fra [åbne punkter](lige-nu/aabne-punkter.md). Big Bang med plasmaet venter, til brugeren har set Stjerneovnen.
 - Næste ledige nummer på prøvelisten: 51.
 
 ## Husk
