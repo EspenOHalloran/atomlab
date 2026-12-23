@@ -1,6 +1,6 @@
 # Teksterne i Newtons bog: siderne, oversættelsen og faktatjekket (N5a)
 
-*Lavet 23. december 2026 af Opus (effort høj) til [drejebogen](../drejebog-newton.md) afsnit 7. Hele teksten sætning for sætning (24 rækker på latin og 7 på engelsk, med dansk) står kun ét sted: `BOGEN.linjer` i `js/data/opdagelser/newton.js`. Her står, hvordan den er kontrolleret. N5b skriver faktatjekket af "Om Newton" nederst.*
+*Lavet 23. december 2026 af Opus (effort høj) til [drejebogen](../drejebog-newton.md) afsnit 7. Hele teksten sætning for sætning (25 rækker på latin og 7 på engelsk, med dansk) står kun ét sted: `BOGEN.linjer` i `js/data/opdagelser/newton.js`. Her står, hvordan den er kontrolleret. N5b skriver faktatjekket af "Om Newton" nederst.*
 
 ## 1. Afskriften
 - **Latinen** er læst på sidebillederne `n400`, `n403` og `n404` (archive.org `philosophiaenat00newt`, 1.930 × 2.674 px), ikke i OCR'en. Det lange s er skrevet som s, æ som ae, og accenterne er udeladt (à → a, reciprocè → reciproce). Det siger noten i "Linje for linje".
