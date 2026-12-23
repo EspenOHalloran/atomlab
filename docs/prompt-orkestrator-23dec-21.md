@@ -19,11 +19,11 @@ Navngiv chatten "Orkestrator · 23. december (21)". Læs [prompt-orkestrator.md]
 
 ## Køen (én ad gangen pr. spor)
 **Se "Kører" i [orkestrator-status.md](orkestrator-status.md).** Når en bliver fri, tages det næste, der ikke støder sammen med et spor, der kører:
-0. **Allerførst: review af karrusellen på forsiden** med [prompt-review-karrusel.md](prompt-review-karrusel.md), Opus xhigh (brugerens ønske 23. december). Går foran alt andet, også Ø5. Vis brugeren dommen og billederne, og spørg, hvad der skal rettes.
-1. **Ørsteds bog:** Ø4 (gåden, nr. 63) kører. Derefter Ø5 (de fire sider, docs/prompt-oersted-6.md, kommer med Ø4, Opus høj) og Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`, og i "Ærligt talt" skal stå, at nålens retning med jern er valgt og ikke regnet.
+0. **Review af hele forsiden og karrusellen kører** ([prompten](prompt-review-karrusel.md)). Brugerens ord 23. december: "Det er mere det visuelle. Efter ture er kommet med er det ikke ensartet. Det skal være enkelt og lækkert." og "det er jo det første brugeren møder, så det skal være 100 % i orden både visuelt og ux." Når det er færdigt: vis dommen og de to forslag som billeder med `SendUserFile`, og spørg, hvilket der skal bygges. Intet rettes før svaret.
+1. **Ørsteds bog:** Ø4 (gåden) er merget. Næste ledige plads: Ø5 (de fire sider, [prompten](prompt-oersted-6.md), Opus høj, nr. 65), så Ø6. I Ø6 skal bogens link til Strøm være `data-gaa="strom:felt"`, og i "Ærligt talt" skal stå, at nålens retning med jern er valgt og ikke regnet.
 2. **Blender-prøven** (jeres go 23. december: "Ja, lav prøven med Ørsteds bord i Blender"): anden halvdel kører. Når den er merget, så se selv på sammenligningsbilledet, send det til brugeren med `SendUserFile`, giv en ærlig dom (tydeligt flottere tæt på, ikke på hele bordet, da første halvdel sluttede), og fortæl om `?bord=blender`. Brugeren skal måle på Tab A11 og vælge. Byg ikke andre borde uden et nyt go. Brugeren er spurgt om links eller billeder af 2-3 flotte ting.
 3. **Bohr:** fakta og drejebog, når Ørsted er færdig (samme spor). Prompten er ikke skrevet. Brug [prompt-oersted-1.md](prompt-oersted-1.md) som mønster, Opus xhigh.
-4. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Mount Sharp kører (nr. 64). Derefter fx `grafik` "SMAA, 25 → 26" og Europas skygger.
+4. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md): Mount Sharp kører (nr. 64) og fjerner også "Flere gåder er på vej" og lysene uden navn i enderne af gåderne (brugerens ønske 23. december, egen PR). Fortæl brugeren, når det er merget. Derefter fx `grafik` "SMAA, 25 → 26" og Europas skygger.
 5. Big Bang med plasmaet venter, til brugeren har set Stjerneovnen. Strøm og magneter er hel og venter på prøven.
 - **Prøvelisten:** Næste ledige nummer står i status. Giv hver ny session sit eget nummer i prompten.
 - **5-timers-grænsen** nulstilles kl. 20.50. Går sessioner i stå, så send dem "Fortsæt, hvor du slap." bagefter.
