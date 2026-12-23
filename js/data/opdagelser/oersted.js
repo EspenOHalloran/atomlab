@@ -304,7 +304,7 @@ export const BOGEN = {
   linjer: {
     titel: 'Linje for linje',
     linje: 'Hele teksten på latin og dansk, sætning for sætning.',
-    note: 'Oversættelsen er vores egen. Det meste af side 3 og hele side 4 er sammenlignet med en dansk oversættelse fra 1820. Ørsted skriver "forbindelsestråden", og her står der bare "tråden". Linjerne er talt fra den første linje under titlen eller sidetallet. "usi summus" på side 1 er en trykfejl for "usi sumus".',
+    note: 'Oversættelsen er vores egen. Den er sammenlignet med en dansk oversættelse fra 1820. Ørsted skriver "forbindelsestråden", og her står der bare "tråden". Linjerne er talt fra den første linje under titlen eller sidetallet. "usi summus" på side 1 er en trykfejl for "usi sumus".',
     rækker: [
       { side: 's1', linjer: 'Titlen', latin: 'Experimenta circa effectum conflictus electrici in acum magneticam.', dansk: 'Forsøg med den elektriske vekselkamps virkning på magnetnålen. (Vekselkamp er Ørsteds eget ord for det, der sker i tråden og omkring den. Han forklarer det på side 2.)' },
       { side: 's1', linjer: 'Linje 1-2', latin: 'Prima experimenta circa rem, quam illustrare aggredior, in scholis de Electricitate, Galvanismo et Magnetismo proxime-superiori hieme a me habitis instituta sunt.', dansk: 'De første forsøg med det, jeg vil fortælle om, lavede jeg i vinter i mine timer om elektricitet, galvanisme og magnetisme.' },
@@ -315,7 +315,7 @@ export const BOGEN = {
       { side: 's1', linjer: 'Linje 15-17', latin: 'Sæpius equidem solus experimenta circa materiam propositam institui, quæ autem ita mihi contigit detegere phænomena, in conventu horum virorum doctissimorum repetivi.', dansk: 'Tit lavede jeg forsøg alene. Men det, jeg opdagede på den måde, gentog jeg, mens disse meget lærde mænd var samlet.' },
       { side: 's1', linjer: 'Linje 18-20', latin: 'In experimentis recensendis omnia præteribo, quæ ad rationem rei inveniendam quidem conduxerunt, hac autem inventa rem amplius illustrare nequeunt; in eis igitur, quæ rei rationem perspicue demonstrant, acquiescamus.', dansk: 'Når jeg fortæller om forsøgene, springer jeg alt det over, der hjalp med at finde forklaringen, men som ikke gør sagen klarere, når den først er fundet. Vi nøjes med de forsøg, der tydeligt viser, hvordan det hænger sammen.' },
       { side: 's1', linjer: 'Linje 21-23', latin: 'Apparatus galvanicus, quo usi summus, constat viginti receptaculis cupreis rectangularibus, quorum et longitudo et altitudo duodecim æqualiter est pollicum, latitudo autem duos pollices et dimidium vix excedit.', dansk: 'Det batteri, vi brugte, består af tyve firkantede kasser af kobber. De er alle 12 tommer lange og 12 tommer høje, men knap nok over 2½ tomme brede. (En tomme var ca. 2,6 cm.)' },
-      { side: 's1', linjer: 'Linje 23-25', latin: 'Qvodvis receptaculum duabus laminis cupreis instructum est ita inclinatis, ut baculum cupreum, qui laminam zinceam in aqua receptaculi proximi sustentat, portare possint.', dansk: 'Hver kasse har to kobberplader, der hælder, så de kan bære en kobberstang. Stangen holder zinkpladen nede i vandet i den næste kasse.' },
+      { side: 's1', linjer: 'Linje 23-25', latin: 'Qvodvis receptaculum duabus laminis cupreis instructum est ita inclinatis, ut baculum cupreum, qui laminam zinceam in aqua receptaculi proximi sustentat, portare possint.', dansk: 'Hver kasse har to strimler af kobber, der er bøjet, så de kan bære en kobberstang. Stangen holder zinkpladen nede i vandet i den næste kasse.' },
       { side: 's1', linjer: 'Linje 25-26', latin: 'Aqua receptaculorum 1/60 sui ponderis acidi sulphurici et pariter 1/60 acidi nitrici continet.', dansk: 'I vandet er der svovlsyre, 1/60 af vandets vægt, og lige så meget salpetersyre.' },
       { side: 's1', linjer: 'Linje 26-28', latin: 'Pars cujusque laminæ Zinceæ in aqua submersa Qvadratum est, cujus latus circiter longitudinem 10 pollicum habet.', dansk: 'Den del af hver zinkplade, der er nede i vandet, er et kvadrat, hvor siden er ca. 10 tommer.' },
       { side: 's1', linjer: 'Linje 28-29', latin: 'Etiam apparatus minores adhiberi possunt, si modo filum metallicum candefacere valeant.', dansk: 'Man kan også bruge mindre batterier, bare de kan få en metaltråd til at gløde.' },
@@ -371,7 +371,7 @@ export const OM = {
   titel: 'Om Ørsted',
   navn: 'Hans Christian Ørsted (1777-1851)',
   tal: [
-    { tal: '4 sider', tekst: 'mere fylder hele skriftet fra 1820 ikke' },
+    { tal: '4 sider', tekst: 'så kort er hele skriftet fra 1820' },
     { tal: '45°', tekst: 'så meget drejede nålen, når tråden var ca. 2 cm væk' },
   ],
   // September: Arago fortalte om det i Paris 4. september 1820, og Ampère gik i gang med det samme
@@ -379,7 +379,7 @@ export const OM = {
   knap: {
     // strom:felt er Nålen med strøm og de små nåle fremme, uden at turen starter
     tekst: 'Se ringen, Ørsted aldrig så', gaa: 'strom:felt',
-    linje: 'De små nåle viser ringen om ledningen. Tryk på batteriet, så det vender: Nu peger de små nåle den anden vej rundt.',
+    linje: 'De små nåle viser ringen om ledningen. Tryk på batteriet, så det vender, og se dem pege den anden vej rundt.',
   },
   hvorfor: [
     {
@@ -430,7 +430,7 @@ export const OM = {
       'I gåden drejer nålen 45° i alle fire svar. Ørsted skrev kun det tal, da tråden var over nålen. De andre steder skrev han bare, hvilken vej den drejede.',
       'Ringene i gåden viser kun trådens kraft. Jordens eget magnetfelt er der hele tiden, men det er ikke tegnet med.',
       'Ørsted beskrev mange flere forsøg, end der er i turen. Gåden viser fire af dem.',
-      'Oversættelsen fra latin er vores egen. Ingen, der er uddannet i latin, har læst den.',
+      'Oversættelsen fra latin er vores egen. Vi har sammenlignet den med en dansk oversættelse fra 1820, men ingen, der er uddannet i latin, har læst den.',
       'Portrættet er malet to år efter forsøget. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden.',
     ],
   },

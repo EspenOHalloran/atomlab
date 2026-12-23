@@ -359,3 +359,8 @@
   - *Gør:* Tryk på de gule steder på siden, og skift mellem de fire faner. Åbn "Linje for linje" på én af siderne. Tryk "Rundt i ring" på den sidste side og så "Se ringen i 3D ›".
   - *Se efter:* Er skriften til at se på tabletten? Rammer fingeren de gule linjer? Kommer en ny side hurtigt nok, når man trykker på fanen (på tabletten hentes den først dér)?
   - *Godt nok:* Han kan finde stedet, hvor der står, at det går i ring, og sige, at det er den ring, han selv fandt i gåden.
+- **68. Om Ørsted, bogens sidste side (Tab A11 eller telefonen, ca. 3 min, med jeres søn, lige efter nr. 65):** *Status prøve. Så er hele bogen prøvet.*
+  - *Hvor:* Biblioteket › Opdagelserne › Ørsted. Gå til den sidste side om skriftet, og tryk "Men var det et tilfælde? ›" (eller bladr til side 5).
+  - *Gør:* Tryk på de fire spørgsmål. Tryk "Se ringen, Ørsted aldrig så ›", og vend batteriet. Tryk så "Hvordan ved vi det?" og "Se Ørsteds bog ›". Åbn "Vil du vide mere?", og tryk "Se aluminium ›".
+  - *Se efter:* Er siden for lang på telefonen? Kan man se de små nåle vende sig, når batteriet vender?
+  - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at den går i ring om ledningen.
