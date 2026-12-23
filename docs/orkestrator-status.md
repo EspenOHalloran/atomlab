@@ -1,16 +1,18 @@
 # Orkestratoren: status
 
-*Opdateret 23. december 2026 kl. 02.10 (dansk tid) af orkestrator (12), session_01VDmQu9z2dKk94Ra3QntHpu, led 6 af 8, som følger [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Afløseren: [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 23. december 2026 kl. 03.10 (dansk tid) af orkestrator (13), session_01VDmQu9sgNoS3QkgWCKqAmW, led 7 af 8, som følger [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). Afløseren startes af jer: [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (23. december kl. 02.10 dansk tid, tre af tre pladser).** Forbrugsgrænsen stoppede alle fra kl. ca. 00.05 til 02.00. De er sat i gang igen:
-  - Forløb · Færre gæt PR 4, kun tests og merge (ny session, den gamle var over 280.000 tokens): session_01VDmQuAJYMfo2DXM5Lkefam, `claude/faerre-gaet-4`, prøve nr. 33.
-  - Lys og farver · PR 4b (eftersynet, det sidste i delen): session_01VDmQu8GZEJv5E568xNkUq9, `claude/lys-4b`, prøve nr. 37 (evt. 38). Slutkortet: valg A er givet.
-  - Videnskabsfolkene · Newton N3b "To ure": session_01VDmQu8e72wRBEFUkypogJU, `claude/newton-n3b`, prøve nr. 39.
+- **Kører (23. december kl. 03.10 dansk tid):**
+  - Videnskabsfolkene · Newton N3b "To ure": session_01VDmQu8e72wRBEFUkypogJU, `claude/newton-n3b`, prøve nr. 39. Bygget, venter på tests og merge. Bagefter N4.
+  - Forløb · Færre gæt PR 5 (Liv og Begyndelsen): session_01VDmQu79vMWdFcrVMWN7P5w, `claude/faerre-gaet-5`, prøve nr. 41.
+- **Venter på jer: Lys og farver PR 4b, del 2,** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`, prøve nr. 37 (evt. 38). (13) afbrød den ved en fejl, og kun I kan sætte den i gang: skriv "fortsæt" i dens chat. Første del er pushet.
+- **Forbruget:** ugegrænsen var 78 % brugt kl. 02.45 og nulstilles først 24. december kl. 22.00 dansk tid.
+- **Merget af (13) i nat:** Færre gæt PR 4 (#822, nr. 33) og gåden om mørk energi (#823, nr. 40).
 - **Merget af (12) i nat:** Lys PR 3a (#813, nr. 32), Newton N2 (#814, nr. 30), Ankomsten på Mars, Jupiter og Saturn (#815, nr. 31) Lys PR 3b (#816, nr. 34), PR 3c (#818, nr. 36) og PR 4a (#819, nr. 37) og Newton N3 (#820, nr. 35). #819 og #820 blev afvist i sessionerne og merget af orkestratoren efter jeres regel.
-- **Merget efter jeres ord "ja, merge både 808 og 806":** Færre gæt PR 3 (#808, prøve nr. 27) og Gåde 6 (#806, prøve nr. 26). Næste ledige nummer på prøvelisten: 40.
-- **Næste, når en plads bliver fri:** køen står i [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md).
+- **Merget efter jeres ord "ja, merge både 808 og 806":** Færre gæt PR 3 (#808, prøve nr. 27) og Gåde 6 (#806, prøve nr. 26). Næste ledige nummer på prøvelisten: 42.
+- **Næste, når en plads bliver fri:** køen står i [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md).
 - **Jeres ord til natten (22. december kl. ca. 22.15):** "Jeg går i seng nu. Du er chefen. Du træffer beslutninger hvis nødvendigt." Rammerne står i [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md).
 - **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24), Newtons drejebog (#802) Lys og farver PR 1 (#804, prøve nr. 25) Newtons forside (#807, prøve nr. 29) og Lys og farver PR 2 (#810, prøve nr. 28).
 - **Spørgsmål til jer:** de nye gæt (bygget i N2) eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
