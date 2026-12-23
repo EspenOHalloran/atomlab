@@ -267,6 +267,12 @@
   - *Se efter:* Lyser lampen i det samme øjeblik, fingeren bevæger sig? Opdager han, at den er slukket, når magneten ligger stille? Finder han selv ud af at stryge vingerne, og føles det, som om de har vægt? Er blinkene rare at se på? Kører det glat, når vinden blæser?
   - *Spørg bagefter:* Hvornår lyste lampen? Hvad er der inde i en vindmølle, som laver strømmen? Hele turen: Tog den over fem minutter?
   - *Godt nok:* Han kan sige, at en magnet, der bevæger sig, laver strøm, og at det er sådan, en vindmølle virker. Tog turen meget over fem minutter, så deles den efter trin 3.
+- **51. Strøm og magneter, laboratoriet med "Dynamoen" (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, lige efter nr. 48 og 50):** *Status prøve. Efter turen står vindmøllen der stadig, og man kan skifte mellem Nålen og Dynamoen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (tag turen til ende, og tryk "Leg med strømmen", eller vælg "Dynamoen" til venstre).
+  - *Gør:* Lad ham lege uden at sige noget. Spørg så, om han kan få spændingen over 3 volt i spolen.
+  - *Se efter:* Finder han selv afbryderen og batteriet på bordet "Nålen", nu hvor de ikke har knapper? Forstår han, at tallene er det hurtigste i det sidste træk? Er lyset rart at se på, når han ryster magneten?
+  - *Spørg bagefter:* Hvad skal der til, for at spændingen bliver højere? Hvorfor er lampen slukket, når magneten ligger stille?
+  - *Godt nok:* Han siger, at det er farten, der tæller. Leder han længe efter afbryderen, så kommer knapperne tilbage i panelet.
 - **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
 - **47. Skygger fra isblokke længere væk på Enceladus og stenene på Titans strand (Iris Xe og RTX 4060, ca. 8 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge, og de fleste sten på Titans strand svævede.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
