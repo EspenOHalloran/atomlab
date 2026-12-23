@@ -133,6 +133,7 @@ Alle verdener er et rundt vindue med et billede, som kloder i kredsløb om atome
 3. Tjeklisten igen med nye billeder, og så jeres runde på Tab A11.
 
 ## Spørgsmål til jer
+*Svar 23. december 2026: **"B"**. Punkt 2-4 er I orienteret om uden at sige nej, og de vises i skitsen ([prompten](prompt-forsiden-b-skitse.md)).*
 1. **A eller B?** Anbefaling: B.
 2. **Må de 30 lys og regnbueringen på Ture forsvinde?** Anbefaling: ja. Det er dem, der bryder roen.
 3. **Må underteksten og "atomkernen … universet" fjernes?** Anbefaling: ja til begge.
