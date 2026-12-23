@@ -99,10 +99,10 @@ export const STÅ_PÅ_MÅNERNE = {
     },
     {
       id: 'disen',
-      // Titan fra kredsløb: en glat, orange kugle med den gule ring ved Ligeia Mare. Søerne ses ikke gennem disen.
+      // Titan fra kredsløb: en glat, orange kugle med den gule ring ved Ligeia Mare (mest metan, Le Gall m.fl. 2016). Søerne ses ikke gennem disen.
       spørg: 'Titan har tyk luft og store søer ved nordpolen. Men det er ikke vand, for her er vand frosset til is.',
       gør: 'Tryk på den gule ring ved Ligeia Mare, og se, hvad der er under disen.',
-      så: 'Søerne er af metan, som er en gas hos os, men flydende ved ca. −180 °C. Floden her løber i en kløft, der er flere hundrede meter dyb.',
+      så: 'Søerne er mest af metan, som er en gas hos os, men flydende ved ca. −180 °C. Floden her løber i en kløft, der er flere hundrede meter dyb.',
       // Jeres søns spørgsmål ved Titan 8. december 2026 (før: "Hvorfor ses jorden først langt nede?", som "Land med
       // Huygens" også siger)
       mereSpørg: HVORFOR_TITAN.liv.spørg,
