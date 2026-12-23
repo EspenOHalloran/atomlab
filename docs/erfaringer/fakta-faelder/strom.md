@@ -8,3 +8,6 @@
 - "Et induktionskomfur bruger strømmen fra stikkontakten direkte, 50 gange i sekundet." Komfuret laver den om til vekselstrøm med ca. 25-50 kHz. Skriv "mange tusinde gange i sekundet" (Strøm og magneter PR 3a, 23. december 2026).
 - "En rigtig generator har mange ringe." Det er ikke slået op, og store generatorer kan have få. Skriv kun, at dobbelt så mange ringe giver dobbelt så høj spænding (samme sted).
 - "Spændingen over en lampe følger magnetens fart." Det gør spændingen i spolen, men en lysdiode holder spændingen over sig næsten fast på 2-3,5 V. Sig, hvilken af dem tallet er (samme sted).
+- "Mere strøm hjælper ikke, fordi sømmet er mættet." Et kort søm med et batteri er langt fra mættet (under en tiendedel). Jernets grænse gælder store magneter og lukkede jernkerner. Vis den ikke i en scene med et søm (Strøm og magneter PR 3b, 23. december 2026).
+- "Sturgeon opfandt elektromagneten i 1824" eller "1825". Kilderne siger begge dele (opfundet og vist frem). Skriv "omkring 1824" (samme sted).
+- "Clipsene hopper op til magneten." Kun fra meget tæt på. Viser scenen et langt spring, skal "Ærligt talt" sige det (samme sted).
