@@ -23,14 +23,13 @@
 - **Valgt af orkestratoren 22. december (kan ændres af jer):** rækken af gåder lukkes først til en ring ved 12 gåder. Lys og farver får foldede paneler.
 - **Dubna og grundstof 119 (tjekket 22. december):** `jinrmag.jinr.ru`, `open-dubna.ru` og `flerovlab.jinr.ru` er åbnet af jer (den sidste svarer ikke). Ugebladet melder ikke om et atom til og med 17. december.
 - **Køen (jeres svar 22. december: følg anbefalingerne i eftersynet og 3D-reviewet):** [koereplan.md](koereplan.md), øverst. Den erstatter køen i prompt-orkestrator-22dec-3.md. Det, der kører, og rækkefølgen lige nu: [prompt-orkestrator-22dec-9.md](prompt-orkestrator-22dec-9.md). Merget senest: Ture-kortet (#785), himlen (#791), Solens korona (#792) og det foldede panel i Solsystemet (#794). A4 venter stadig på jeres øjne på Vesta og Ceres.
-- **Kræver jeres go:** Den takkede kant langs bakkens store skygge på Enceladus (#699). PR 3 i [plan-hoej-2.md](plan-hoej-2.md), kun hvis I ser kanten. Curie og Lehmann.
+- **Kræver jeres go:** Den takkede kant langs bakkens store skygge på Enceladus (#699). PR 3 i [plan-hoej-2.md](plan-hoej-2.md), kun hvis I ser kanten. Lehmann (Curie har fået go 23. december).
 - **Mål connectors (jeres ønske 21. december):** En ny session starter på ca. 97.000 tokens med rejse-, vejr-, Gmail- og Microsoft-connectors slået til. Når I har slået dem fra, så sammenlign med den næste nye session, og skriv tallet i [netsider-og-arbejdsgang.md](erfaringer/netsider-og-arbejdsgang.md).
-- **Næste forslag (kræver jeres go):** Jorden tæt på Mars.
 
 ## Spørgsmål, der skal stilles (ét ad gangen, med anbefaling)
 1. ~~Asteroidebæltet A4, "Turen og eftersynet"~~: **jeres go 23. december: "Ok til den sidste del af asteroidebæltet".** Bygges efter Årstiderne.
-2. **Bogen om Curie:** Skal fakta og drejebog laves, når Bohrs bog er hel? Anbefaling: ja til drejebogen, men byg først, når jeres søn har prøvet en af de nye bøger. Lehmann bagefter.
-3. **Jorden tæt på Mars:** Anbefaling: vent, til Årstiderne og Asteroidebæltet er færdige.
+2. ~~Bogen om Curie~~: **jeres valg 23. december: "Ja, og byg den også".** Fakta og drejebog, når Bohrs bog er hel, og derefter hele bogen uden at vente på prøven med sønnen (orkestratoren anbefalede kun drejebogen).
+3. ~~Jorden tæt på Mars~~: **jeres valg 23. december: "Byg den efter A4".** Startes uden nyt go, når Årstiderne og Asteroidebæltet A4 er færdige. Det er jorden under fødderne i Stå på Mars (sand, grus og lagdelt klippe de første 30-50 m), ikke planeten Jorden. Stenene i 3D er lavet. Grundlaget står i [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 4. **Årstiderne, del B:** når reviewet er færdigt.
 
 ## Venter på jer
