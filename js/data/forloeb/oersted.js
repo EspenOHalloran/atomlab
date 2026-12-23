@@ -15,8 +15,8 @@ export const DEN_UROLIGE_NÅL = {
   // Kun det, trin 1-2 har vist. Bogens hele kernesætning (ringen) kommer først, når gåden er løst (Ø4)
   kernesætning: 'Nålen drejede kun, når strømmen havde en hel vej rundt. Og jo stærkere batteriet var, jo mere drejede den.',
   opsamling: {
-    hvorfor: 'Ørsted kunne ikke se kraften fra tråden. Han kunne kun se, hvad den gjorde ved nålen. Sådan finder forskere stadig ud af det, ingen kan se.',
-    // Johann Schweigger viste sin "multiplikator" i Halle 16. september 1820 (National MagLab, Wikipedia "Galvanometer"): en nål i en
+    hvorfor: 'Ørsted kunne ikke se kraften fra tråden, kun hvad den gjorde ved nålen. Sådan finder forskere stadig ud af det, ingen kan se.',
+    // Johann Schweigger viste sin "multiplikator" i Halle 16. september 1820 (Wikipedia "Galvanometer" og "Johann Schweigger"): en nål i en
     // spole. Telegrafen (drejebogen) kommer i Ø3, når den er tjekket
     betydning: 'En nål, der drejer, viser, at der løber strøm. Allerede samme år byggede en tysk forsker et apparat med en nål, der kunne vise meget svage strømme.',
   },
