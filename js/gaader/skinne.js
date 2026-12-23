@@ -31,7 +31,7 @@ const FOKUS = 0.22; // gåden i fokus er så meget større end naboerne
 const STI_Y = -2; // stien ligger under lysene
 const HØJDE = 2.4; // kameraet står lidt over stien og ser ned langs den
 const PLADS_NEDERST = 170; // punkter nederst i billedet til spørgsmålet og knapperne
-const ENDE = 2; // lys uden navn i hver ende ("Flere gåder er på vej")
+const ENDE = 0.9; // så langt (i pladser) fortsætter stien uden for den første og den sidste gåde, mens den toner ud i mørket
 // Flyvningen (sekunder)
 export const TID_IND = 1.3;
 export const TID_UD = 1.4;
@@ -41,7 +41,7 @@ const TÆND_VARER = 0.6;
 
 let gruppe = null;
 let lys = []; // { id, holder, indre, lys, navn, ring }
-let ekstra = []; // stien og lysene i enderne (tones ind, når skinnen tændes første gang)
+let ekstra = []; // stien (tones ind, når skinnen tændes første gang)
 // Navnene er HTML-tekst oven på 3D-billedet (18. november 2026: på et lærred var de bløde og fik glød). Hvert navn
 // følger et punkt på stien: { el, i (pladsen på stien), opacitet, synlig, x, y }
 let navne = [];
@@ -90,8 +90,8 @@ function byg(gåder) {
   skridt = lukket ? (Math.PI * 2) / n : SKRIDT;
 
   // Stien: en svag, glødende streg, der toner ud i begge ender (eller en ring)
-  const fra = lukket ? 0 : -ENDE - 0.6;
-  const til = lukket ? n : n - 1 + ENDE + 0.6;
+  const fra = lukket ? 0 : -ENDE;
+  const til = lukket ? n : n - 1 + ENDE;
   const punkter = [];
   const styrke = [];
   const DELE = 14;
@@ -100,7 +100,7 @@ function byg(gåder) {
     punkt(i, v, STI_Y);
     punkter.push([v.x, v.y, v.z]);
     const ude = lukket ? 0 : Math.max(0, -i, i - (n - 1));
-    styrke.push(Math.max(0, 1 - ude / (ENDE + 0.6)) ** 1.5);
+    styrke.push(Math.max(0, 1 - ude / ENDE) ** 1.5);
   }
   const sti = fuld(punkter, new THREE.Color(0.32, 0.5, 0.85), { bredde: 2.5, lys: styrke });
   // Ikke additiv: Ellers lyser stregen op, hvor to stykker mødes (prikker langs stien med gløden)
@@ -147,18 +147,6 @@ function byg(gåder) {
     return { id: g.id, holder, indre, lys: l, navn, ring };
   });
 
-  // I begge ender svage lys uden navn og linjen "Flere gåder er på vej"
-  if (!lukket) {
-    for (const [i, side] of [[-1, -1], [n, 1]]) {
-      for (let k = 0; k < ENDE; k++) {
-        const g = glød(new THREE.Color(0.8, 0.85, 1), 1.3 - k * 0.3, 0.32 - k * 0.14);
-        punkt(i + side * k, g.position);
-        gruppe.add(g);
-        ekstra.push(g);
-      }
-      lavNavn(i, 'Flere gåder er på vej', null, true);
-    }
-  }
   for (const e of ekstra) e.userData.opacitet = e.material.opacity;
 }
 
@@ -189,9 +177,9 @@ function lavNavneLag() {
   $('gaaderVindue')?.prepend(navneLag); // under toningen, så de bliver mørke med resten, når man flyver ind
 }
 
-function lavNavn(i, tekst, skalaTekst, ende = false) {
+function lavNavn(i, tekst, skalaTekst) {
   const el = document.createElement('div');
-  el.className = ende ? 'gaader-navn ende' : 'gaader-navn';
+  el.className = 'gaader-navn';
   const b = document.createElement('b');
   b.textContent = tekst;
   el.append(b);
@@ -201,7 +189,7 @@ function lavNavn(i, tekst, skalaTekst, ende = false) {
     el.append(s);
   }
   navneLag.append(el);
-  const n = { el, i, ende, opacitet: ende ? 0.8 : 0.9, synlig: false, styrke: 1, fokus: false, x: 0, y: 0, vist: '' };
+  const n = { el, i, opacitet: 0.9, synlig: false, styrke: 1, fokus: false, x: 0, y: 0, vist: '' };
   navne.push(n);
   return n;
 }
@@ -213,14 +201,12 @@ const KANT_PLADS = 28;
 const ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 
 // Hvert billede: navnene følger stien (lige under stenen) og toner ud mod kanten og langt fra fokus
-function stilNavne(tændt) {
+function stilNavne() {
   const r = verden.renderer.domElement.getBoundingClientRect();
   const v0 = navneLag.getBoundingClientRect();
   for (const n of navne) n.bredde = n.el.offsetWidth * (n.fokus ? 1.18 : 1); // læses samlet før skrivningen
   for (const n of navne) {
-    let o = n.opacitet;
-    if (n.ende) o *= første ? 0 : tændt;
-    else o *= n.synlig ? n.styrke : 0;
+    let o = n.synlig ? n.opacitet * n.styrke : 0;
     const afst = Math.min(Math.abs(n.i - pos), lukket ? række.length - Math.abs(n.i - pos) : Infinity);
     o *= 1 - ramp(NAVN_LANGT - 0.6, NAVN_LANGT, afst);
     punkt(n.i, v, STI_Y);
@@ -383,7 +369,7 @@ function opdater(dt, tid) {
     l.indre.scale.setScalar(skala * (1 + FOKUS * Math.max(0, 1 - afst)));
     if (l.ring.visible) l.ring.lookAt(verden.kamera.position);
   }
-  stilNavne(tændt);
+  stilNavne();
   if (tændTid >= 0 && tændt >= 1) tændTid = -1;
 }
 
