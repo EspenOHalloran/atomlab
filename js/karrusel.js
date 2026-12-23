@@ -341,7 +341,7 @@ function læg() {
   const ry = Math.max(24, Math.min(rx * (højkant ? 0.88 : 0.62), (yF - 8) / 2));
   const cy = yF - ry;
   ramme.style.setProperty('--D', `${D}px`);
-  ramme.style.setProperty('--felt', `${felt}px`);
+  menu.style.setProperty('--felt', `${lav ? 0 : felt}px`); // også til skyggen bag feltet (style.css)
   geo = { cx, cy, rx, ry, D, bag: lille ? 5.5 : 4, synlig: innerWidth >= BRED ? SYNLIG_BRED : SYNLIG };
 
   // Atomet: så stort, der er plads til mellem toppen og vinduet, og lidt over banens midte

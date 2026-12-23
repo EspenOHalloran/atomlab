@@ -3253,7 +3253,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
    Hver verden (.verden) er et rundt vindue på atomets elektronbane (.verden-vindue med .verden-rund og navnet) og et felt under ringen med navnet,
    en kort linje og delene som knapper (.vi), som kun ses for verdenen forrest. karrusel.js sætter vinduernes plads, størrelse og lys, atomets
    vindue (#menuVindue), --D (diameteren af vinduet forrest) og --felt (højden af det højeste felt). */
-#menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; overflow: hidden; background: linear-gradient(to top, rgba(4, 6, 15, 0.6) var(--skygge, 150px), transparent calc(var(--skygge, 150px) + 80px)); } /* En blød skygge nederst bag docken og turlinjen (--skygge er deres højde), så teksten kan læses på Kernernes stjerne og Kemis ild */
+#menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; overflow: hidden; background: linear-gradient(to top, rgba(4, 6, 15, 0.6) var(--skygge, 150px), rgba(4, 6, 15, 0.45) calc(var(--skygge, 150px) + var(--felt, 0px)), transparent calc(var(--skygge, 150px) + var(--felt, 0px) + 110px)); } /* En blød skygge nederst bag docken og turlinjen (--skygge er deres højde) og feltet, så teksten kan læses på Kernernes stjerne og Kemis ild */
 #menu.karrusel-tilstand.mere { -webkit-mask-image: none; mask-image: none; }
 #menu.karrusel-tilstand > #menuVindue { position: absolute; }
 #menu > .karrusel { grid-row: 2; } #menu > .menu-under { grid-row: 3; } /* logoet står i hjørnet på langs, så rækkerne skal nævnes */
