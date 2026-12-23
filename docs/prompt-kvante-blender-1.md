@@ -1,0 +1,16 @@
+# Prompt: Kvantebænken i Blender (1)
+
+*Skrevet 23. december 2026 af orkestrator (22). Jeres go samme dag: "Ja, lav kvantebænken i Blender". **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Én PR. Startes, når Blender-bordet (3) (`claude/blender-bord-3`) er merget, så scriptet og shaderen er færdige. Orkestratoren giver nummeret på prøvelisten.*
+
+## Prompt (kopiér)
+> Navngiv chatten "Kvantefysik · Bænken fra Blender (1)". Gren: `claude/kvante-blender-1`, fra `origin/main`. Læs `docs/lige-nu/kvantefysik.md`, "Dommen" og "Jeres valg" i `docs/plan-grafisk-loeft.md`, `docs/erfaringer/blender.md`, bænken i `docs/kode/kvante.md` og `kvante-3.md`, bordet fra Blender i `docs/kode/strom.md` og tjekliste E og F. Læs store filer med grep. Se først bænken selv i alle tre slags skud (kugler, vand, elektroner), før du tegner noget.
+>
+> 1. **Modellen:** kilden, væggen med de to sprækker, lukkerne, måleren med de to lamper, bagvæggen og bordet (`js/kvante/baenk.js`) laves i Blender som et rigtigt apparat af metal på en bænk. Brug scriptet, rummet, træet og shaderen fra Ørsteds bord, hvor de passer. Del det fælles ud i stedet for at kopiere det, og lad Ørsteds bord være uændret.
+> 2. **Fysikken og målene er de samme:** Sprækkerne, bagvæggen og kilden skal stå præcis, hvor `js/data/kvante.js` siger. Prikkerne, glimtene, gløden, vandets bølger og kuglerne bliver i koden. Apparatet må ikke ligne et bestemt berømt forsøg, medmindre det er tjekket. Det er en model, og det skal teksten stadig sige.
+> 3. **Lyset:** Lampen (`js/kvante/lampe.js`) dæmpes, mens der skydes. Det bagte lys skal følge med, så detektoren stadig lyser op i mørket. Lukkerne og målerens lamper kan ændre sig, så de må ikke efterlade bagte skygger eller mærker. Brug opdelingen af lyset i erfaringerne.
+> 4. **Kun med `?baenk=blender`** i adressen i denne PR. Uden den er alt som i dag. Kan modellen ikke hentes, kommer den gamle bænk frem. Mål hentning, tegnekald, trekanter og hukommelse for pc og tablet som i tabellen i "Dommen". Tabletten får sin egen lette udgave, og den må højst hente ca. 0,6 MB.
+> 5. **Se det igennem:** turen "Prikker bliver til striber" og laboratoriet (en og to sprækker, måleren til og fra, "Større …"), i pc-, tablet- og telefonstørrelse. Prikkerne og striberne skal kunne ses mindst lige så godt som i dag. De er det vigtigste på skærmen.
+> 6. **Sammenligning til brugeren:** et billede med i dag til venstre og Blender til højre fra præcis samme vinkel, hele bænken og tæt på kilden og væggen, i `docs/blender-proeve/`. Skriv en ærlig dom i `docs/plan-grafisk-loeft.md`: hvad er bedre, hvad er ikke, og hvad koster det. Er gevinsten lille, så sig det.
+> 7. **Tests:** 5-10 tjek i en ny test efter mønstret i `strom-blender`, og `kvante` skal stadig bestå.
+>
+> Rør ikke bakken, strengen og trappen eller andre dele af AtomLab. Når arbejdet når ca. 250.000 tokens, så push og skriv prompten til næste session i stedet for at skynde dig. Afslut med `/faerdig`, status i sporets fil og et punkt i `docs/ikke-afproevet.md` med de to adresser til Tab A11, og flyt denne prompt til `docs/arkiv/`. Commit, PR og merge. Skriv stien til sammenligningen til orkestratoren: Brugeren ser den og vælger, om bænken skal være den, alle får (det er næste PR).

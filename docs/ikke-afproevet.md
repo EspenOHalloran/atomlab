@@ -349,11 +349,11 @@
   - *Gør:* Vælg Mars, flyv til Gale, og drej langsomt om bjerget i midten. Tryk så på "Stå på Mars", og se mod bjerget. Vælg bagefter "Stå på månerne", land på Europa, og tryk på "Puslespillet" (uden at starte turen), også med telefonen på højkant.
   - *Se efter:* Er bjergets sider uden lodrette striber, og ligner det stadig et bjerg med skarpe kløfter? Kan hele teksten under puslespillet læses, og kan de gule flager stadig flyttes let, selv om billedet er lidt mindre på telefonen?
   - *Godt nok:* Ja til det hele. Er billedet for lille på telefonen, så sig det.
-- **62. Ørsteds bord fra Blender (Tab A11 og pc, ca. 5 min):** *En prøve. Kun jer, der har adressen, ser det. Svaret afgør, om det bliver det rigtige bord.*
-  - *Hvor:* I dag: https://espenohalloran.github.io/atomlab/?maal#strom. Det nye: https://espenohalloran.github.io/atomlab/?maal&bord=blender#strom. Billedet af de to: `docs/blender-proeve/sammenligning.jpg`.
-  - *Gør i begge:* Luk turen, tænd for strømmen, zoom ind på kompasset og batteriet, og vend batteriet. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér".
-  - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
-  - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
+- **66. Bordet fra Blender ved Elektromagneten og Dynamoen (Tab A11, ca. 4 min, gerne sammen med nr. 53):** *Status prøve. Nr. 62 er besvaret 23. december 2026: "Brug Blender-bordet, det kører glat på Tab A11". Nu får alle det, og elektromagneten har fået det samme batteri og den samme afbryder.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#strom (uden noget om bordet i adressen).
+  - *Gør:* Se på bordet, lige når delen åbnes. Luk turen, vælg Elektromagneten, sæt 40 ringe og 4 ampere, og tænd. Tryk "Nulstil" i måleren, drej bordet i 15 s, og tryk "Kopiér". Vælg så Dynamoen, træk magneten, og skift til Vindmøllen og tilbage til Nålen.
+  - *Se efter:* Kommer bordet roligt frem? Kører Elektromagneten lige så glat som Nålen? Er der mærker eller skygger på bordet, hvor batteriet stod, når I skifter? Passer spolen og vindmøllen til det nye bord, selv om de er de gamle?
+  - *Godt nok:* Ingen hak og ingen mærker. Ser spolen eller vindmøllen for enkle ud ved siden af, så sig det.
 - **65. Ørsteds fire sider fra 1820 (Tab A11 og telefonen på højkant, ca. 4 min, efter nr. 63):** *Status prøve. Hele Ørsteds skrift, som det blev trykt.*
   - *Hvor:* Biblioteket › Opdagelserne › Ørsted. Løs gåden, og tryk "Se det i bogen fra 1820 ›" (eller bladr til side 4).
   - *Gør:* Tryk på de gule steder på siden, og skift mellem de fire faner. Åbn "Linje for linje" på én af siderne. Tryk "Rundt i ring" på den sidste side og så "Se ringen i 3D ›".
@@ -364,3 +364,8 @@
   - *Gør:* Tryk på de fire spørgsmål. Tryk "Se ringen, Ørsted aldrig så ›", og vend batteriet. Tryk så "Hvordan ved vi det?" og "Se Ørsteds bog ›". Åbn "Vil du vide mere?", og tryk "Se aluminium ›".
   - *Se efter:* Er siden for lang på telefonen? Kan man se de små nåle vende sig, når batteriet vender?
   - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at den går i ring om ledningen.
+- **67. Forsidens små fejl (Tab A11 begge veje og telefonen, ca. 3 min):** *Status prøve. Kun fejl er rettet. Forslag B kommer senere.*
+  - *Hvor:* Forsiden. For at se den som ny bruger: Åbn adressen i et privat vindue.
+  - *Gør:* Træk langsomt i ringen, ca. en fjerdedel af et kort, og slip. Drej til Kernerne og Kemi, og læs teksten under kortet. Drej til Ture, tryk "Start", og gå tilbage til menuen.
+  - *Se efter:* Skifter ringen for let, når I bare rører den? Er stjernen ved Kernerne stadig flot, selv om den er mørkere? Rammer fingeren ikonerne i docken og "?" første gang?
+  - *Godt nok:* Al tekst kan læses, intet skinner igennem kortet, ringen går derhen, I vil, og I står ved Ture igen efter turen.

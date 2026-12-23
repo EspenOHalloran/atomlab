@@ -19,6 +19,7 @@ import { NÅLEN } from './data/forloeb/strom.js';
 import { PANEL, ELMAGNET, DYNAMO, KORT, MERE, ÆRLIGT, UDFORDRINGER, STRØM, AFSTANDE, MØLLE, udslag, panelFor, elmagnetPanel, spolePanel, møllePanel, lampeVolt, omgange } from './data/strom.js';
 import { lavRytme, fastTal, sætLevende } from './data/levende-tal.js';
 import { lavNålebord, NÅL, FRI_HØJDE } from './strom/bord.js';
+import { lavHentBord } from './strom/hent-bord.js';
 import { YDRE } from './strom/felt.js';
 import { lavSpole, AKSE } from './strom/spole.js';
 import { lavMoelle, NAV, VINGE, GEN_X, MØLLELAMPE } from './strom/moelle.js';
@@ -35,6 +36,8 @@ const GØR = { afbryder: 'tryk', batteri: 'tryk', ledning: 'træk op og ned', st
 const TRÆKKES = ['ledning', 'magnet', 'vinger'];
 
 let bord = null;
+let hentBord = null; // henter bordet fra Blender. Til det er klar, står der ingenting på bordet (stårNu husker, hvad der skal op)
+let stårNu = 'bord';
 let spole = null; // spolen, magneten og lampen (trin 4), på det samme bord
 let mølle = null; // vindmøllen og lampen (trin 5)
 let elmagnet = null; // elektromagneten med clipsene (kun i laboratoriet)
@@ -78,6 +81,11 @@ export function lav() {
   elmagnet.vedKlik(() => { if (aktiv) lyd.tændes(); });
   elmagnet.vedClips(() => { if (aktiv) lyd.tik(); });
   verden.scene.add(bord.gruppe);
+  hentBord = lavHentBord({
+    gruppe: bord.gruppe, aktiv: () => aktiv,
+    klæd: (pynt) => bord.klæd(pynt, elmagnet.dele),
+    vis: () => { bord.venter(false); visBord(stårNu); },
+  });
   for (const id of Object.keys(NAVN)) {
     const m = Object.assign(document.createElement('p'), { className: `strom-mærke strom-${id}`, textContent: NAVN[id], hidden: true });
     if (GØR[id]) m.append(Object.assign(document.createElement('span'), { textContent: GØR[id], hidden: true }));
@@ -124,8 +132,9 @@ export function start() {
   verden.opdateringer.add(opdater);
   bord.gruppe.visible = true;
   lab = 'bord';
-  visBord(lab, true);
   bord.lampe.tænd();
+  bord.venter(!hentBord.åbn());
+  visBord(lab, true);
   tegnValg();
   forfra();
   kamera();
@@ -150,6 +159,7 @@ export function stop() {
   stopForløb(); // kalder DEL.slut
   slutUdf();
   aktiv = false;
+  hentBord.luk();
   slip();
   rydTimere();
   drej = null;
@@ -293,6 +303,8 @@ function kamera() {
 // ---------- Handlingerne ----------
 // Hvad der står på bordet: Ørsteds ting ('bord'), elektromagneten ('elmagnet'), spolen ('spole') eller vindmøllen ('moelle'). Det ene lægger sig ned, og det andet rejser sig
 function visBord(navn, straks = false) {
+  stårNu = navn;
+  if (aktiv && !hentBord.klar()) [navn, straks] = [null, true]; // (rejser sig, når bordet er hentet)
   bord.vis(navn === 'bord', straks);
   spole.vis(navn === 'spole', straks);
   mølle.vis(navn === 'moelle', straks);
@@ -485,6 +497,7 @@ function opdaterUdf(dt) {
 // ---------- Træk og tryk i 3D ----------
 // Det, man kan tage fat i lige nu
 function ting() {
+  if (!hentBord.klar()) return [];
   if (trin === 'taend') return ['afbryder', 'naal'];
   if (trin === 'vend') return ['batteri', 'afbryder', 'naal'];
   if (trin === 'ringe') return bord.klar() ? ['naal'] : [];
@@ -634,6 +647,7 @@ function slip() {
 
 // ---------- Mærkerne i scenen ----------
 function navneNu() {
+  if (!hentBord.klar()) return [];
   if (trin === 'taend') return bord.tændt() ? ['nord', 'naal'] : ['nord', 'naal', 'ledning', 'afbryder'];
   if (trin === 'vend') return ['nord', 'batteri'];
   if (trin === 'ringe') return [];
@@ -675,6 +689,7 @@ function tegnMærker() {
 
 // Den gule ring om det, man skal trykke på eller tage fat i
 function ringVed() {
+  if (!hentBord.klar()) return null;
   if (trin === 'taend') return bord.tændt() ? null : 'afbryder';
   if (trin === 'vend') return vendteSig || bord.vender() ? null : 'batteri';
   if (trin === 'ringe') return bord.klar() && !viser && !bord.felt.hel() && træk?.id !== 'naal' ? 'naal' : null;
@@ -828,14 +843,15 @@ export function testAdgang() {
     forløb: forløbTest(),
     startTur: () => startTur(),
     trin: () => trin,
-    synlig: () => bord.gruppe.visible,
+    synlig: () => bord.gruppe.visible && hentBord.klar(), // (sand, når bordet er hentet og fremme)
+    henter: () => aktiv && !hentBord.klar(),
     opdateres: () => verden.opdateringer.has(opdater),
     tilstand: () => ({ ...bord.tilstand(), hel: bord.felt.hel(), sat: bord.felt.sat(), klar: bord.klar(), drejer: Boolean(drej), felt: kontakter.felt.til }),
     tænd, vendBatteri, drejLedning, visFelt, flytTil, vælg, blæs, ting, sætRinge, startUdf, slutUdf,
     elmagnet: () => ({ ...elmagnet.tilstand(), synlig: elmagnet.synlig() }),
     udf: () => ({ id: udf?.u.id ?? null, løst: udf?.løst ?? false, tid: udf?.tid ?? 0, klaret: [...klaret], kort: færdigInfo(), status: $('stromUdf').hidden ? '' : $('stromUdfStatus').textContent }),
     lab: () => lab,
-    blender: () => bord.blender(), // bordet fra Blender (?bord=blender), eller null
+    blender: () => bord.blender(), // bordet fra Blender, eller null, når det er det gamle
     prøvet: () => [...prøvet],
     ampere: sætAmpere,
     højde: (cm) => bord.højde(cm, true),

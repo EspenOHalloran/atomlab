@@ -143,6 +143,15 @@ for (const [navn, opts] of størrelser) {
     await p.mouse.up();
   };
   const ro = () => p.waitForFunction(() => window.atomlabTest.karrusel.stille(), null, { timeout: RINGEN }).catch(() => {});
+  await træk(0.15);
+  await ro();
+  tjek(`${navn}: et roligt træk på under en fjerdedel kort falder tilbage`, (await midt()) === 'atomer', await midt());
+  await træk(0.32);
+  tjek(`${navn}: et roligt træk på godt en fjerdedel kort drejer Kemi frem (forsidens fund 6)`, (await venMidt('kemi')) === 'kemi', await midt());
+  await ro();
+  await p.click('.menu-ikon[data-verden="atomer"]');
+  await venMidt('atomer');
+  await ro();
   await træk(1);
   tjek(`${navn}: et roligt træk mod venstre drejer Kemi frem`, (await venMidt('kemi')) === 'kemi', await midt());
   tjek(`${navn}: … og åbner ingenting`, (await p.evaluate(() => location.hash)) === '');
@@ -270,6 +279,13 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
   const tilbage = await p.waitForFunction(() => !document.querySelector('.ture-kort.åbner'), null, { timeout: RINGEN }).then(() => true, () => false);
   tjek(`${navn}: går man tilbage, før delen er hentet, er portalen lille igen (den stod før over hele menuen)`, tilbage);
+  await landet();
+  await p.click('.tk-start');
+  // Delen skal være hentet og vist, for først da huskes den som den sidste (før stod man så ved turens verden)
+  const inde = await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult') && localStorage.getItem('atomlabSidsteDel') === location.hash.slice(1), null, { timeout: 60000, polling: 100 }).then(() => true, () => false);
+  await p.evaluate(() => { location.hash = ''; });
+  await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+  tjek(`${navn}: efter en tur fra Ture-kortet kommer man tilbage til Ture-kortet (forsidens fund 9)`, inde && (await midt()) === 'ture', `${inde} ${await midt()}`);
   await p.click('.menu-ikon[data-verden="ture"]');
   await landet();
   await p.click('.tl-alle');
@@ -379,11 +395,32 @@ for (const [navn, opts] of størrelser) {
 }
 // Turlinjen på jeres skærme (med browserens linjer trukket fra): kan ses uden at rulle, dækker ikke kortet, og knapperne er mindst 44 px.
 // Den længste tekst (Elektricitet) og en ny bruger. Den rolige udgave (reducer bevægelse) snurrer ikke.
-for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [892, 380]]) {
+for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [360, 640], [892, 380]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   const fejl = [];
   await p.goto(`${ADRESSE}/?test#`);
+  // En ny bruger (forsidens fund 2 og 10): underteksten vises kun, hvor den er fri af kortene, logoet er fri af kortene og "?", og
+  // dockens ikoner og hjørnets knapper har en trykflade på 44 px (40 px i bredden på 360 px), også uden for den synlige kant
+  await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter'));
+  const ny = await p.evaluate(() => {
+    const f = [], r = (e) => e.getBoundingClientRect();
+    const kort = Math.min(...[...document.querySelectorAll('.menukort > .verden')].filter((k) => k.style.visibility !== 'hidden').map((k) => r(k).top));
+    for (const s of ['.logo', '.undertitel']) {
+      const o = document.createRange();
+      o.selectNodeContents(document.querySelector(s));
+      const t = o.getBoundingClientRect();
+      if (t.height && t.bottom > kort) f.push(`${s} (${Math.round(t.bottom)}) ligger bag kortene (${Math.round(kort)})`);
+      if (t.height && t.right > r(document.getElementById('menuHjælpKnap')).left && t.top < r(document.getElementById('menuHjælpKnap')).bottom) f.push(`"?" dækker ${s}`);
+    }
+    for (const k of document.querySelectorAll('.menu-ikon, .menu-hjørne button')) {
+      const [x, y] = [r(k).left + r(k).width / 2, r(k).top + r(k).height / 2];
+      const b = innerWidth < 400 ? 19.5 : 21; // lidt under 22, for pladserne er ikke altid hele pixel
+      if (![[-b, 0], [b, 0], [0, -21], [0, 21]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button') === k)) f.push(`${k.getAttribute('aria-label') ?? k.title} har en for lille trykflade`);
+    }
+    return f;
+  });
+  tjek(`${w}×${h}: ny bruger: undertekst og logo er fri af kortene og "?", og dockens og hjørnets trykflader er store nok`, ny.length === 0, ny.join(' | '));
   for (const verden of ['atomer', 'elektricitet', 'liv', 'ture']) {
     await p.click(`.menu-ikon[data-verden="${verden}"]`);
     await p.waitForFunction((v) => document.getElementById('menu').dataset.midt === v, verden, { timeout: RINGEN }).catch(() => fejl.push(`${verden} kom ikke frem`));
@@ -418,6 +455,16 @@ for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [892, 3
   const [plads, løber] = await p.evaluate(() => [window.atomlabTest.karrusel.pos(), window.atomlabTest.karrusel.ture().løber]);
   if (Math.abs(plads - før) > 4.5 || løber) fejl.push(`snurrede ${plads - før} kort med reducer bevægelse, løber ${løber}`);
   tjek(`${w}×${h}: turlinjen kan ses, dækker ikke kortet, og knapperne er mindst 44 px`, fejl.length === 0, fejl.join(' | '));
+  await ctx.close();
+}
+// Fund 3: på touch er kortet forrest helt tæt (ingen gennemsigtig farve i baggrunden), så naboerne ikke skinner igennem
+{
+  const ctx = await b.newContext({ viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true });
+  const p = await ctx.newPage();
+  await p.goto(`${ADRESSE}/?test#`);
+  await p.waitForFunction(() => document.getElementById('menu').dataset.midt);
+  const bag = await p.evaluate(() => getComputedStyle(document.querySelector('.verden.midt')).backgroundImage);
+  tjek('touch: kortet forrest har en tæt baggrund, og Biblioteket har sin linje som de andre', /gradient/.test(bag) && !/rgba/.test(bag) && await p.evaluate(() => [...document.querySelectorAll('.verden-tekst small')].every((x) => x.textContent.length > 20)), bag);
   await ctx.close();
 }
 await b.close();

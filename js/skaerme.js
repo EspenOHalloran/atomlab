@@ -38,7 +38,7 @@ export const VERDENER = [
   { id: 'liv', navn: 'Liv', tekst: 'Livets opskrift i dine celler, og hvordan livet måske begyndte', motiv: 'liv' },
   { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batteriet i din telefon, farvet lys og en magnet, der laver strøm', motiv: 'batteri' },
   { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
-  { id: 'biblioteket', navn: 'Biblioteket', motiv: 'ordbog' },
+  { id: 'biblioteket', navn: 'Biblioteket', tekst: 'Slå ord op, mød videnskabsfolkene, og se det, ingen ved endnu', motiv: 'ordbog' },
   { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js
 ].map((v) => ({ ...v, dele: SKÆRME.filter((s) => s.verden === v.id).map((s) => s.id) }));
 

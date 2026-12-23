@@ -59,16 +59,18 @@ export function lavElektromagnet(alt) {
   const jern = mat(0x9aa3b2, 0.36, 0.75);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  // ---------- Stativet og sømmet ----------
-  net(new THREE.CylinderGeometry(1.05, 1.2, 0.35, 40), messing, gruppe, STANG[0], 0.175, STANG[1]);
-  net(new THREE.CylinderGeometry(0.17, 0.17, 13.2, 20), messing, gruppe, STANG[0], 6.7, STANG[1]);
-  net(new THREE.SphereGeometry(0.3, 24, 16), messing, gruppe, STANG[0], 13.4, STANG[1]);
-  const arm = net(new THREE.CylinderGeometry(0.14, 0.14, Math.hypot(STANG[0], STANG[1] - Z), 16).rotateZ(Math.PI / 2), messing, gruppe, STANG[0] / 2, 13, (STANG[1] + Z) / 2);
+  // ---------- Stativet og sømmet (byttes ud med dem fra Blender, bord-blender.js) ----------
+  const faste = [];
+  const fast = (...a) => { const m = net(...a); faste.push(m); return m; };
+  fast(new THREE.CylinderGeometry(1.05, 1.2, 0.35, 40), messing, gruppe, STANG[0], 0.175, STANG[1]);
+  fast(new THREE.CylinderGeometry(0.17, 0.17, 13.2, 20), messing, gruppe, STANG[0], 6.7, STANG[1]);
+  fast(new THREE.SphereGeometry(0.3, 24, 16), messing, gruppe, STANG[0], 13.4, STANG[1]);
+  const arm = fast(new THREE.CylinderGeometry(0.14, 0.14, Math.hypot(STANG[0], STANG[1] - Z), 16).rotateZ(Math.PI / 2), messing, gruppe, STANG[0] / 2, 13, (STANG[1] + Z) / 2);
   arm.rotation.y = Math.atan2(Z - STANG[1], STANG[0]);
-  net(new THREE.CylinderGeometry(0.5, 0.5, 0.55, 28), messing, gruppe, 0, 12.95, Z);
-  net(new THREE.CylinderGeometry(0.82, 0.74, 0.26, 36), jern, gruppe, 0, 12.55, Z);
-  net(new THREE.CylinderGeometry(0.36, 0.36, 12.5 - SPIDS - 0.95, 28), jern, gruppe, 0, (12.5 + SPIDS + 0.95) / 2, Z);
-  net(new THREE.CylinderGeometry(0.36, 0.06, 0.95, 28), jern, gruppe, 0, SPIDS + 0.475, Z);
+  fast(new THREE.CylinderGeometry(0.5, 0.5, 0.55, 28), messing, gruppe, 0, 12.95, Z);
+  fast(new THREE.CylinderGeometry(0.82, 0.74, 0.26, 36), jern, gruppe, 0, 12.55, Z);
+  fast(new THREE.CylinderGeometry(0.36, 0.36, 12.5 - SPIDS - 0.95, 28), jern, gruppe, 0, (12.5 + SPIDS + 0.95) / 2, Z);
+  fast(new THREE.CylinderGeometry(0.36, 0.06, 0.95, 28), jern, gruppe, 0, SPIDS + 0.475, Z);
   const kilde = lavKilde(gruppe);
 
   // ---------- Kredsen med spolen: 10 ringe i ét lag, 20 i to og 40 i fire. Alle lag snor sig samme vej, så de hjælper hinanden ----------
@@ -311,6 +313,7 @@ export function lavElektromagnet(alt) {
 
   return {
     opdater,
+    dele: { gruppe, faste, kilde: kilde.dele }, // (til bordet fra Blender, bord-blender.js)
     vis(til, straks) {
       if (til) vælgRinge(ringe);
       rejsning.sæt(til, straks);

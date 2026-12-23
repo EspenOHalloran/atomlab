@@ -45,9 +45,12 @@ export function lavKilde(gruppe) {
   const stål = mat(0xcfd5df, 0.25, 0.9);
   const kobber = mat(0xd0703a, 0.3, 0.85);
 
+  const faste = []; // soklerne og kontakterne, som bordet fra Blender bytter ud (bord-blender.js)
+  const fast = (...a) => faste.push(net(...a));
+
   // ---------- Batteriet ----------
-  net(new THREE.BoxGeometry(6.2, 0.3, 2.2), mørk, gruppe, BATTERI.x, 0.15, BATTERI.z);
-  for (const s of [-1, 1]) net(new THREE.BoxGeometry(0.14, 1.75, 1.0), kobber, gruppe, BATTERI.x + s * 2.95, 0.95, BATTERI.z);
+  fast(new THREE.BoxGeometry(6.2, 0.3, 2.2), mørk, gruppe, BATTERI.x, 0.15, BATTERI.z);
+  for (const s of [-1, 1]) fast(new THREE.BoxGeometry(0.14, 1.75, 1.0), kobber, gruppe, BATTERI.x + s * 2.95, 0.95, BATTERI.z);
   const batteri = new THREE.Group();
   batteri.position.copy(BATTERI);
   gruppe.add(batteri);
@@ -56,10 +59,10 @@ export function lavKilde(gruppe) {
   net(new THREE.CylinderGeometry(0.3, 0.3, 0.36, 24).rotateZ(Math.PI / 2), stål, batteri, 2.62);
 
   // ---------- Afbryderen ----------
-  net(new THREE.BoxGeometry(4.6, 0.36, 2.2), mørk, gruppe, 4, 0.18, KONTAKT[0].z);
+  fast(new THREE.BoxGeometry(4.6, 0.36, 2.2), mørk, gruppe, 4, 0.18, KONTAKT[0].z);
   for (const [i, k] of KONTAKT.entries()) {
-    for (const s of [-1, 1]) net(new THREE.BoxGeometry(0.42, 0.75, 0.1), kobber, gruppe, k.x, 0.7, k.z + s * 0.2);
-    if (i === 0) net(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 16).rotateX(Math.PI / 2), stål, gruppe, k.x, k.y + 0.1, k.z);
+    for (const s of [-1, 1]) fast(new THREE.BoxGeometry(0.42, 0.75, 0.1), kobber, gruppe, k.x, 0.7, k.z + s * 0.2);
+    if (i === 0) fast(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 16).rotateX(Math.PI / 2), stål, gruppe, k.x, k.y + 0.1, k.z);
   }
   const arm = new THREE.Group();
   arm.position.copy(KONTAKT[0]).setY(KONTAKT[0].y + 0.1);
@@ -83,7 +86,7 @@ export function lavKilde(gruppe) {
   const fortegn = () => (vendt ? -1 : 1);
 
   return {
-    dele: { batteri, arm }, // (til bordet fra Blender, bord-blender.js)
+    dele: { batteri, arm, faste }, // (til bordet fra Blender, bord-blender.js)
     // Giver sand, mens noget bevæger sig (så skyggen skal regnes igen)
     opdater(dt) {
       let rørt = false;

@@ -1,5 +1,12 @@
 # Historik: Strøm og magneter
 
+Flyttet 23. december 2026 (efter bordet fra Blender for alle):
+
+**Senest lavet (prøven med bordet fra Blender, 23. december 2026, nr. 62 i [Ikke afprøvet](../../ikke-afproevet.md)):** Med `?bord=blender` i adressen er Ørsteds bord bygget og belyst i Blender. Uden den er alt som før, og intet nyt hentes.
+- **Dommen** med tal og billede står i [plan-grafisk-loeft.md](../../plan-grafisk-loeft.md): klart flottere tæt på, kun lidt på hele bordet.
+- **Tabletten** får en lettere model og mindre billeder (0,59 MB). Testen er `strom-blender`, og erfaringerne står i [erfaringer/blender.md](../../erfaringer/blender.md).
+- **Før det (PR 4 "Links og eftersyn", status prøve, nr. 57):** Delen er hel. Se [historikken](strom.md).
+
 Flyttet 23. december 2026 (efter prøven med bordet fra Blender):
 
 **Senest lavet (PR 4 "Links og eftersyn", 23. december 2026, status prøve, nr. 57 i [Ikke afprøvet](../../ikke-afproevet.md)):** Delen er hel, og AtomLab fører til den og væk fra den igen.
