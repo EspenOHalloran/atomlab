@@ -64,3 +64,4 @@
 - [ ] **Et højdekort i to bytes** er hentet med `mip: false`, når det ses tæt på, og billedet er set forstørret tre gange (prikkede kurver eller rifler, Occator, 22. december 2026, [rodårsagerne](../erfaringer/rodaarsager-grafik.md)).
 - [ ] `tanh` og `exp` i en shader har en `clamp`, og `pow` får ikke et negativt tal. Ellers kan én pixel blive NaN, og gløden gør hele billedet sort (Titans dis, 22. december 2026). Er billedet sort: slå gløden fra, og skjul én ting ad gangen.
 - [ ] En meget lys kant på ca. én pixel er set på tablet og telefon med gløden. Den bliver til perler, der flimrer (Mars' luft i modlys, 22. december 2026). Dæmp den, eller gør den bredere.
+- [ ] En farve over 1 (til gløden) på `MeshStandardMaterial` med `metalness` over 0 giver vildt lyse pixel. Hold farven på højst 1, og læg resten i `emissive` (Reaktorens røde skær, 23. december 2026).

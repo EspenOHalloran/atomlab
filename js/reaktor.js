@@ -3,7 +3,7 @@
 // Del 2: En kædereaktion med brændsel, vand (moderator) og kontrolstave, der skal holdes stabil.
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, begrænsDrejning, kameraSving, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, begrænsDrejning, kameraSving, stopKamera, LAV_KVALITET, ROLIG, lavPrikTekstur } from './scene3d.js';
 import { brugKrogskygge, KERNE_SKYGGE } from './krogskygge.js';
 import { Atom } from './atom.js';
 import { Effekter } from './effekter.js';
@@ -170,7 +170,16 @@ export function lavReaktor() {
 
   // Del 2: brændsel, stave, vand og neutroner
   const kugle = new THREE.SphereGeometry(0.34, LAV_KVALITET ? 10 : 16, LAV_KVALITET ? 8 : 12);
-  brændselMesh = new THREE.InstancedMesh(kugle, new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1 }), KOLONNER * RÆKKER);
+  const brændselMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1 });
+  // Glimtets farve er over 1. Three.js regner et metals genskin med 1 / (1 - Ems * farve), som så går gennem 0 ved kanten af
+  // kuglen: Enkelte pixel blev over 1.000 i kun rød eller kun grøn, og gløden gjorde dem til et rødt eller grønt skær.
+  // Derfor bliver overfladens farve højst 1, og resten er lys, kuglen selv sender ud.
+  brændselMat.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      totalEmissiveRadiance += max(diffuseColor.rgb - 1.0, 0.0) * 0.75;
+      diffuseColor.rgb = min(diffuseColor.rgb, 1.0);`);
+  };
+  brændselMesh = new THREE.InstancedMesh(kugle, brændselMat, KOLONNER * RÆKKER);
   const m = new THREE.Matrix4();
   for (let r = 0; r < RÆKKER; r++) {
     for (let k = 0; k < KOLONNER; k++) {
@@ -300,6 +309,7 @@ function sætTilstand(ny, første = false) {
   for (const el of document.querySelectorAll('[data-reaktor-del]')) el.classList.toggle('skjult', el.dataset.reaktorDel !== ny);
   for (const b of document.querySelectorAll('.del-knap[data-del]')) b.classList.toggle('valgt', b.dataset.del === ny);
   const k = verden.kamera;
+  stopKamera(); // (svinget efter en spaltning må ikke fortsætte i kædereaktionen, så brændslet står på skrå)
   verden.styring.target.set(0, 0, 0);
   if (ny === 'kerne') {
     begrænsDrejning(null);

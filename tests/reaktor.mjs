@@ -1,4 +1,4 @@
-// Reaktoren: spalt uran-235, uran-238, kædereaktion, nødstop og hjælpen
+// Reaktoren: spalt uran-235, uran-238, kædereaktion, nødstop og hjælpen. Teksten "+ ca. 200 MeV", svinget ved delskift og farven på glimtene
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('reaktor');
 const b = await chromium.launch({ args: ARGS });
@@ -124,6 +124,62 @@ const efterVis = await page.evaluate(() => {
 });
 console.log('      Vis mig hele vejen:', JSON.stringify(efterVis), Math.round((Date.now() - t0) / 1000), 's');
 tjek('Vis mig: dør ikke ud, og reaktoren kører som regel videre bagefter (100 forsøg)', efterVis.døde === 0 && efterVis.iStå <= 6, JSON.stringify(efterVis));
+// Fire fejl rettet 23. december 2026: teksten "+ ca. 200 MeV", svinget ved delskift og det røde skær
+const ret = await page.evaluate(async () => {
+  const THREE = await import('three');
+  const { verden } = await import('/js/scene3d.js');
+  const { Effekter } = await import('/js/effekter.js');
+  const t = atomlabTest.reaktor;
+  // Teksten: Kanten af lærredet er tom på nær skyggens yderste (under 8 af 255, intet er skåret over), og korte tekster har samme størrelse som før
+  const tekst = (s) => {
+    const g = new THREE.Group();
+    new Effekter(g).tekst(new THREE.Vector3(), s, '#ffd43b', 2.2);
+    const sprite = g.children.find((o) => o.isSprite);
+    const c = sprite.material.map.image;
+    const { data } = c.getContext('2d').getImageData(0, 0, c.width, 64); // (læses én gang, ellers advarer browseren)
+    const kant = (x) => Math.max(...Array.from({ length: 64 }, (_, y) => data[(y * c.width + x) * 4 + 3]));
+    return { bredde: c.width, kant: Math.max(kant(0), kant(c.width - 1)), pxPrEnhed: Math.round((c.width / sprite.scale.x) * 10) / 10 };
+  };
+  const lang = tekst('+ ca. 200 MeV'), kort = tekst('+5,49 MeV');
+  // Svinget: Skift til kædereaktionen lige efter en spaltning (Math.random er tvunget, så kernen altid spalter)
+  const tilfældig = Math.random;
+  Math.random = () => 0.5;
+  t.tilstand('kerne');
+  document.querySelector('[data-kerne-valg="u235"]').click(); // (uran-238 er valgt ovenfor og spalter ikke)
+  document.getElementById('reaktorIgen').click();
+  document.getElementById('reaktorSkyd').click();
+  for (let i = 0; i < 400 && !document.getElementById('reaktorForklaring').textContent.includes('Protoner:'); i++) t.spol(0.05);
+  Math.random = tilfældig;
+  const spaltet = document.getElementById('reaktorForklaring').textContent.includes('Protoner:');
+  t.tilstand('kæde');
+  let skæv = 0;
+  for (const t0 = performance.now(); performance.now() - t0 < 3000;) {
+    await new Promise(requestAnimationFrame);
+    skæv = Math.max(skæv, Math.abs(Math.atan2(verden.kamera.position.x, verden.kamera.position.z) * 180 / Math.PI));
+  }
+  // Skæret: Alle kerner får glimtets farve, og ingen pixel må blive vildt lys eller negativ i én farve (før op til 3.200)
+  let brændsel = null;
+  verden.scene.traverseVisible((o) => { if (o.isInstancedMesh && o.count === 112) brændsel = o; });
+  const før = brændsel.instanceColor.array.slice();
+  for (let i = 0; i < 112; i++) brændsel.instanceColor.array.set([3, 2.6, 1.4], i * 3);
+  brændsel.instanceColor.needsUpdate = true;
+  const mål = new THREE.WebGLRenderTarget(1000, 640, { type: THREE.FloatType });
+  const px = new Float32Array(1000 * 640 * 4);
+  verden.renderer.setRenderTarget(mål);
+  verden.renderer.clear();
+  verden.renderer.render(verden.scene, verden.kamera);
+  verden.renderer.readRenderTargetPixels(mål, 0, 0, 1000, 640, px);
+  verden.renderer.setRenderTarget(null);
+  mål.dispose();
+  brændsel.instanceColor.array.set(før);
+  brændsel.instanceColor.needsUpdate = true;
+  let mest = 0, mindst = 0, lyse = 0;
+  for (let i = 0; i < px.length; i++) if (i % 4 < 3) { if (!(px[i] <= mest)) mest = px[i]; if (px[i] < mindst) mindst = px[i]; if (px[i] > 1.5) lyse++; }
+  return { lang, kort, spaltet, skæv, mest, mindst, lyse };
+});
+tjek('"+ ca. 200 MeV" er ikke skåret over, og korte tekster har samme lærred og størrelse som før', ret.lang.kant < 8 && ret.lang.pxPrEnhed === ret.kort.pxPrEnhed && ret.kort.bredde === 256 && ret.kort.pxPrEnhed === 29.1, JSON.stringify([ret.lang, ret.kort]));
+tjek('skift til kædereaktionen lige efter en spaltning: kameraet svinger ikke videre (før 19°)', ret.spaltet && ret.skæv < 3, JSON.stringify(ret));
+tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.lyse > 100 && ret.mest < 8 && ret.mindst >= 0, JSON.stringify(ret));
 // En CSS-klasse på flere skærme (fx .del-knap) må ikke ændre Reaktoren: Et tryk i Kosmos' panel lader Reaktoren være
 await page.evaluate(() => { location.hash = '#kosmos'; });
 await page.waitForTimeout(1500);

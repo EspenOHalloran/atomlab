@@ -3,7 +3,8 @@
 // emnet og scenen ("Kosmos › Tid og rum › Hvordan kan det ske?" og "Scene 1 af 5: Den mærkelige regel"). Stien skubber
 // ikke knapperne i toplinjen og gør den ikke højere, og stedet står helt. Under en tur står stien, men scenelinjen er væk
 // (turens linje siger trinet). Et tryk på delens navn går ét niveau op (Solsystemet og Gåderne). På telefon på højkant
-// skubber "Opdagelserne › Einstein" ikke knapperne ned (bogen blev lavere).
+// skubber "Opdagelserne › Einstein" ikke knapperne ned (bogen blev lavere). Et tryk på "Flyv ind" i Gåderne, før skinnen er
+// hentet, går ikke tabt.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 
 const b = await chromium.launch({ args: ARGS });
@@ -138,6 +139,19 @@ await page.waitForFunction(() => window.atomlabTest.ild.scene() === 'bord', null
 await page.waitForTimeout(300);
 s = await læs(page, 'ild');
 tjek('"Ild" i stien fører fra atomerne til bordet, og stien siger "Ild › Bordet" uden link', s.vej === 'Ild › Bordet' && !(await page.$('#ild .sti-op')), JSON.stringify(s));
+await page.context().close();
+
+// ---------- Et tryk på "Flyv ind", før skinnen er hentet, går ikke tabt (23. december 2026) ----------
+// Det var derfor, "Gåderne › Antistof" ovenfor svingede: Med en langsom hentning gjorde trykket ingenting, og knappen var tom.
+page = await nySide(844, 390);
+let slip;
+const holdt = new Promise((f) => { slip = f; });
+await page.route('**/js/gaader/skinne.js', async (r) => { await holdt; await r.continue(); });
+await til(page, 'gaader');
+const knap = await page.evaluate(() => { const k = document.getElementById('gaaderInd'); const tekst = k.innerText; k.click(); return tekst; });
+slip();
+const kom = await page.waitForFunction(() => document.querySelector('#gaader .sti-vej')?.textContent === 'Gåderne › Antistof', null, { timeout: 20000 }).then(() => true, () => false);
+tjek('Gåderne: spørgsmålet står på knappen, mens skinnen hentes, og et tryk på "Flyv ind" bliver husket', kom && knap.includes('Hvor blev antistoffet af?'), JSON.stringify({ kom, knap }));
 await page.context().close();
 
 // ---------- Tablet og pc: Kosmos' sti og scene ----------
