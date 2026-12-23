@@ -1269,20 +1269,35 @@
       <div class="strom-valg" role="group" aria-label="På bordet">
         <button class="knap lille svag" data-strom-bord="naal">Nålen</button>
         <button class="knap lille svag" data-strom-bord="dynamo">Dynamoen</button>
+        <button class="knap lille svag bred" data-strom-bord="elmagnet">Elektromagneten</button>
       </div>
       <div class="strom-valg to" role="group" aria-label="Dynamoen" data-strom-ved="spole moelle">
         <button class="knap lille svag" data-strom-maskine="spole">Spolen</button>
         <button class="knap lille svag" data-strom-maskine="moelle">Vindmøllen</button>
       </div>
-      <div data-strom-ved="bord">
+      <div data-strom-ved="bord elmagnet">
         <label class="strom-skyder" for="stromStyrke"><span>Strøm</span><b id="stromStyrkeTal">1,7 A</b></label>
         <input type="range" id="stromStyrke" min="0.2" max="5" step="0.1" value="1.7">
       </div>
+      <div data-strom-ved="elmagnet">
+        <p class="strom-skyder" id="stromRingeNavn">Ringe i spolen</p>
+        <div class="strom-valg tre" role="group" aria-labelledby="stromRingeNavn">
+          <button class="knap lille svag" data-strom-ringe="10">10</button>
+          <button class="knap lille svag" data-strom-ringe="20">20</button>
+          <button class="knap lille svag" data-strom-ringe="40">40</button>
+        </div>
+      </div>
       <button class="knap lille svag" id="stromFelt" data-strom-ved="bord spole">Magnetfelt</button>
       <button class="knap lille svag" id="stromVind" data-strom-ved="moelle">Vind</button>
+      <details class="strom-udf-fold">
+        <summary>Udfordringer <span id="stromUdfAntal"></span></summary>
+        <div class="strom-valg en" id="stromUdfListe" role="group" aria-label="Udfordringer"></div>
+      </details>
       <button class="knap lille svag" id="stromForfra">Forfra</button>
     </aside>
-    <div class="vindue" id="stromVindue" data-log></div>
+    <div class="vindue" id="stromVindue" data-log>
+      <div class="strom-udf" id="stromUdf" hidden><p><b id="stromUdfOpgave"></b><span id="stromUdfStatus"></span></p><button id="stromUdfLuk" aria-label="Stop udfordringen">×</button></div>
+    </div>
     <aside class="panel side-panel højre-panel">
       <h3 class="liv-titel" id="stromTitel"></h3>
       <p class="liv-tekst" id="stromTekst"></p>
@@ -1304,8 +1319,10 @@
       <header><h3>Strøm og magneter</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <div class="hjælp-indhold">
         <p><strong>Turen "Nålen og spolen"</strong> viser i fem korte trin, hvordan strøm flytter en nål, og hvordan en magnet laver strøm. <button class="knap lille" id="stromHjælpTur">Tag turen ›</button></p>
-        <p><strong>Nålen:</strong> Tryk på afbryderen og på batteriet. Træk ledningen op eller ned, så den kommer længere væk fra nålen eller tættere på.</p>
+        <p><strong>Nålen:</strong> Tryk på afbryderen og på batteriet. Træk ledningen op eller ned, så den kommer længere væk fra nålen eller tættere på. Et tryk på stativet drejer ledningen på tværs.</p>
+        <p><strong>Elektromagneten:</strong> Tryk på afbryderen. Med mere strøm eller flere ringe løfter sømmet flere clips. Luppen viser, hvad der sker inde i jernet.</p>
         <p><strong>Dynamoen:</strong> Træk magneten frem og tilbage i spolen, eller stryg vindmøllens vinger rundt. Med "Vind" gør vinden arbejdet.</p>
+        <p><strong>Udfordringer:</strong> Vælg en af de tre til venstre. Opgaven står øverst i scenen, og × stopper den.</p>
         <p><strong>Magnetfelt:</strong> Kontakten viser små nåle rundt om ledningen og blå linjer rundt om magneten.</p>
         <p><strong>Kameraet:</strong> Træk ved siden af tingene for at se bordet fra en anden vinkel, og zoom med hjulet eller to fingre.</p>
       </div>

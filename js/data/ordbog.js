@@ -1068,6 +1068,12 @@ export const ORDBOG = [
     former: ['generator', 'generatoren', 'generatorer', 'generatorerne'],
     tekst: 'En maskine, der laver bevægelse om til strøm. Indeni drejer en magnet tæt forbi spoler af ledning, så elektronerne i ledningen bliver skubbet frem og tilbage. Vind, vand eller damp kan dreje den.',
   },
+  // Strøm og magneter, laboratoriets "Elektromagneten" (docs/fakta-strom-og-lys.md afsnit 3)
+  {
+    id: 'elektromagnet', ord: 'Elektromagnet',
+    former: ['elektromagnet', 'elektromagneten', 'elektromagneter', 'elektromagneterne'],
+    tekst: 'En magnet, man kan tænde og slukke. Den er en spole af ledning, oftest med jern i midten. Når der løber strøm i spolen, bliver jernet magnetisk, og når strømmen slukkes, forsvinder næsten al magnetismen igen.',
+  },
   // Strøm og magneter, laboratoriets "Dynamoen" (docs/fakta-strom-og-lys.md afsnit 5)
   {
     id: 'induktion', ord: 'Induktion',

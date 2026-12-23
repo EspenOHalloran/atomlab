@@ -19,11 +19,10 @@ const BREDER = ROLIG ? 0 : 0.42; // sekunder pr. cm, mens ringene breder sig ud 
 const RØD = new THREE.Color(0xf0301f);
 const HVID = new THREE.Color(0xa9b8d6);
 
-export function lavSmåNåle(gruppe, Z) {
-  // En lille nål langs x: rød spids mod +x, hvid mod −x
-  const L = 0.4;
+// En lille nål langs x: rød spids mod +x, hvid mod −x (også i luppen ved elektromagneten)
+export function lilleNål(L = 0.4, tyk = 0.13) {
   const dele = [[1, RØD], [-1, HVID]].map(([s, farve]) => {
-    const g = new THREE.ConeGeometry(0.13, L, 6).translate(0, L / 2, 0).rotateZ((-s * Math.PI) / 2).toNonIndexed();
+    const g = new THREE.ConeGeometry(tyk, L, 6).translate(0, L / 2, 0).rotateZ((-s * Math.PI) / 2).toNonIndexed();
     const n = g.attributes.position.count;
     const f = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) farve.toArray(f, i * 3);
@@ -38,7 +37,11 @@ export function lavSmåNåle(gruppe, Z) {
     alle.set(b, a.length);
     geo.setAttribute(navn, new THREE.BufferAttribute(alle, 3));
   }
-  const net = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true }), MAX);
+  return geo;
+}
+
+export function lavSmåNåle(gruppe, Z) {
+  const net = new THREE.InstancedMesh(lilleNål(), new THREE.MeshBasicMaterial({ vertexColors: true }), MAX);
   net.frustumCulled = false;
   net.count = 0;
   gruppe.add(net);

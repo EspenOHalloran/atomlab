@@ -10,20 +10,22 @@ import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { AFSTAND, AFSTANDE, STRØM, feltVedNål, svingNål, iRo } from '../data/strom.js';
 import { lavSmåNåle, RING } from './felt.js';
-import { vej, lavRejsning } from './faelles.js';
+import { vej, lavRejsning, lavGulRing } from './faelles.js';
+import { lavKilde, BATTERI, KONTAKT } from './kilde.js';
 
 const Z = -1; // ledningens og kompassets plads på bordet
 export const NÅL = new THREE.Vector3(0, 1.25, Z); // nålens midte i kompasset
 const NÅL_L = 2.6; // nålens halve længde
 const STATIV_X = 7;
 export const FRI_HØJDE = 5; // ledningens højde, når nålen er taget ud af kompasset (så er der plads til ringene under den)
-const BATTERI = new THREE.Vector3(-3.6, 1.15, 4.7);
-const KONTAKT = [new THREE.Vector3(2.7, 0.75, 4.7), new THREE.Vector3(5.3, 0.75, 4.7)]; // afbryderens to ender: hængslet og den frie
-const ÅBEN = 0.72; // radianer: armens vinkel, når der er slukket
+// Ledningen på tværs (et tryk på stativet): Stativerne løftes og drejer en kvart omgang om kompasset, det højre frem mod kameraet. Så står
+// de lidt andre steder, så det forreste står foran batteriet og afbryderen, og det bageste stadig er på bordet.
+const TVÆRS = 88; // grader (næsten en kvart omgang: Præcis på tværs ville nålen kunne stå og balancere den forkerte vej)
+const TVÆRS_X = { bag: 6.3, for: 9.2 };
+const DREJ_TID = ROLIG ? 0.01 : 1.25;
+const DREJ_LØFT = 3.2;
 const KÆDE = 0.62; // cm mellem elektronerne
 const FART = 1.5; // cm i sekundet pr. ampere (alt for hurtigt, "Ærligt talt")
-const LUK_TID = ROLIG ? 0.01 : 0.17;
-const VEND_TID = ROLIG ? 0.01 : 0.85;
 const LØFT_TID = ROLIG ? 0.01 : 1.1;
 const blød = (t) => t * t * (3 - 2 * t);
 
@@ -114,31 +116,6 @@ function skiveTekstur() {
   return t;
 }
 
-// Batteriets side med + og − tre steder rundt (v = 1 er plus-enden)
-function batteriTekstur() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 512;
-  const g = c.getContext('2d');
-  g.fillStyle = '#1f4f58';
-  g.fillRect(0, 0, 512, 512);
-  g.fillStyle = '#d9b04a';
-  g.fillRect(0, 0, 512, 150);
-  g.fillStyle = 'rgba(255, 255, 255, 0.5)';
-  g.fillRect(0, 150, 512, 7);
-  for (let i = 0; i < 4; i++) {
-    const x = 64 + i * 128;
-    g.fillStyle = '#2a1c08';
-    g.fillRect(x - 32, 68, 64, 17);
-    g.fillRect(x - 8.5, 40, 17, 73);
-    g.fillStyle = '#f2f6ff';
-    g.fillRect(x - 8, 398, 16, 66);
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
-
 export function lavNålebord() {
   const alt = new THREE.Group(); // pladen og lampen over bordet er der altid. Resten (gruppe) ryddes væk i turens trin 4 og 5
   const gruppe = new THREE.Group();
@@ -146,9 +123,7 @@ export function lavNålebord() {
   const rejsning = lavRejsning(gruppe, true);
   const mat = (color, roughness = 0.6, metalness = 0, ekstra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...ekstra });
   const messing = mat(0xd2a24c, 0.27, 0.9);
-  const mørk = mat(0x2a1a12, 0.55, 0.05);
   const stål = mat(0xcfd5df, 0.25, 0.9);
-  const kobber = mat(0xd0703a, 0.3, 0.85);
   function net(geo, materiale, forælder, x = 0, y = 0, z = 0, skygge = true) {
     const m = new THREE.Mesh(geo, materiale);
     m.position.set(x, y, z);
@@ -162,18 +137,28 @@ export function lavNålebord() {
   // ---------- Bordet og stativerne ----------
   const plade = net(new THREE.BoxGeometry(27, 0.7, 19), mat(0xffffff, 0.62, 0, { map: træTekstur() }), alt, 0, -0.35, 1, false);
   plade.name = 'bord';
+  // Stativerne, ledningens skær og de små nåle drejer sammen om kompasset (rig), når ledningen lægges på tværs
+  const rig = new THREE.Group();
+  rig.position.z = Z;
+  gruppe.add(rig);
+  const indre = new THREE.Group();
+  indre.position.z = -Z;
+  rig.add(indre);
   const klemmer = [];
-  for (const s of [-1, 1]) {
-    net(new THREE.CylinderGeometry(1.0, 1.15, 0.35, 40), messing, gruppe, s * STATIV_X, 0.175, Z);
-    net(new THREE.CylinderGeometry(0.17, 0.17, 6.7, 20), messing, gruppe, s * STATIV_X, 3.4, Z - 0.42);
-    net(new THREE.SphereGeometry(0.3, 24, 16), messing, gruppe, s * STATIV_X, 6.85, Z - 0.42);
+  const stativer = [-1, 1].map((s) => {
+    const g = new THREE.Group();
+    g.position.set(s * STATIV_X, 0, Z);
+    indre.add(g);
+    net(new THREE.CylinderGeometry(1.0, 1.15, 0.35, 40), messing, g, 0, 0.175, 0);
+    net(new THREE.CylinderGeometry(0.17, 0.17, 6.7, 20), messing, g, 0, 3.4, -0.42);
+    net(new THREE.SphereGeometry(0.3, 24, 16), messing, g, 0, 6.85, -0.42);
     const k = new THREE.Group();
-    k.position.set(s * STATIV_X, 0, Z);
     net(new THREE.BoxGeometry(0.5, 0.5, 0.95), messing, k, 0, 0, -0.2);
     net(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 20).rotateX(Math.PI / 2), stål, k, 0, 0, -1.05); // skruen, der holder klemmen
-    gruppe.add(k);
+    g.add(k);
     klemmer.push(k);
-  }
+    return g;
+  });
 
   // ---------- Kompasset ----------
   const kompas = new THREE.Group();
@@ -205,33 +190,7 @@ export function lavNålebord() {
   nålSkær.renderOrder = 3;
   gruppe.add(nålSkær);
 
-  // ---------- Batteriet ----------
-  net(new THREE.BoxGeometry(6.2, 0.3, 2.2), mørk, gruppe, BATTERI.x, 0.15, BATTERI.z);
-  for (const s of [-1, 1]) net(new THREE.BoxGeometry(0.14, 1.75, 1.0), kobber, gruppe, BATTERI.x + s * 2.95, 0.95, BATTERI.z);
-  const batteri = new THREE.Group();
-  batteri.position.copy(BATTERI);
-  gruppe.add(batteri);
-  net(new THREE.CylinderGeometry(0.85, 0.85, 5.1, 48, 1, true).rotateZ(-Math.PI / 2), mat(0xffffff, 0.52, 0.12, { map: batteriTekstur() }), batteri, -0.1);
-  net(new THREE.CylinderGeometry(0.83, 0.83, 5.08, 48).rotateZ(Math.PI / 2), stål, batteri, -0.1);
-  net(new THREE.CylinderGeometry(0.3, 0.3, 0.36, 24).rotateZ(Math.PI / 2), stål, batteri, 2.62);
-
-  // ---------- Afbryderen ----------
-  net(new THREE.BoxGeometry(4.6, 0.36, 2.2), mørk, gruppe, 4, 0.18, KONTAKT[0].z);
-  for (const [i, k] of KONTAKT.entries()) {
-    for (const s of [-1, 1]) net(new THREE.BoxGeometry(0.42, 0.75, 0.1), kobber, gruppe, k.x, 0.7, k.z + s * 0.2);
-    if (i === 0) net(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 16).rotateX(Math.PI / 2), stål, gruppe, k.x, k.y + 0.1, k.z);
-  }
-  const arm = new THREE.Group();
-  arm.position.copy(KONTAKT[0]).setY(KONTAKT[0].y + 0.1);
-  net(new THREE.BoxGeometry(3.1, 0.3, 0.14).translate(1.45, 0, 0), kobber, arm);
-  net(new THREE.CylinderGeometry(0.24, 0.3, 1.2, 24).rotateZ(Math.PI / 2), mat(0xb3261e, 0.35, 0.05), arm, 3.5);
-  net(new THREE.SphereGeometry(0.3, 24, 16), mat(0xb3261e, 0.35, 0.05), arm, 4.1);
-  arm.rotation.z = ÅBEN;
-  gruppe.add(arm);
-  const gnist = glød(0xbfe4ff, 2.6, 0);
-  gnist.position.copy(KONTAKT[1]).setY(KONTAKT[1].y + 0.25);
-  gnist.renderOrder = 6;
-  gruppe.add(gnist);
+  const kilde = lavKilde(gruppe); // batteriet og afbryderen
 
   // ---------- Ledningen og elektronerne (udseendet er Batteriets halvgennemsigtige ledning) ----------
   const ledningMat = new THREE.MeshStandardMaterial({ color: 0xe0803c, metalness: 0.45, roughness: 0.35, transparent: true, opacity: 0.42, depthWrite: false });
@@ -259,7 +218,7 @@ export function lavNålebord() {
   });
   const skær = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, STATIV_X * 2, 32, 1, true).rotateZ(Math.PI / 2), skæreMat);
   skær.renderOrder = 5;
-  gruppe.add(skær);
+  indre.add(skær);
   const veje = [null, null]; // fra batteriets venstre ende op gennem ledningen til afbryderen, og fra afbryderen til batteriets højre ende
   const rør = [null, null];
   let højde = NÅL.y + AFSTAND;
@@ -274,18 +233,34 @@ export function lavNålebord() {
       rør[nr].renderOrder = 2;
     }
   }
+  let drejK = 0; // 0: langs nålen, 1: på tværs
+  let drejMål = 0;
+  const L = THREE.MathUtils.lerp;
+  const drejRad = () => (blød(drejK) * TVÆRS * Math.PI) / 180;
+  // Et punkt på ledningen: x langs den fra kompassets midte og y over bordet
+  const påLedning = (x, y, v = new THREE.Vector3()) => v.set(x * Math.cos(drejRad()), y + rig.position.y, Z + x * Math.sin(drejRad()));
   function lægLedning() {
     const h = højde;
-    const op = (s) => [V(s * 8.7, 0.24, 1.6), V(s * 8.1, 0.24, Z + 0.35), V(s * 7.85, h, Z + 0.1), V(s * 7.2, h, Z)];
-    const [a, b] = [op(-1), op(1).reverse()];
-    læg(0, [V(BATTERI.x - 2.95, 0.95, BATTERI.z), V(-8.0, 0.24, BATTERI.z), ...a, ...b, V(8.0, 0.24, KONTAKT[1].z + 0.2), KONTAKT[1].clone().setX(KONTAKT[1].x + 0.2).setY(0.62)], LAV_KVALITET ? 180 : 260);
-    for (const k of klemmer) k.position.y = h;
-    skær.position.set(0, h, Z);
+    const k = blød(drejK);
+    const [bag, frem] = [L(STATIV_X, TVÆRS_X.bag, k), L(STATIV_X, TVÆRS_X.for, k)];
+    rig.position.y = DREJ_LØFT * Math.sin(Math.PI * k);
+    rig.rotation.y = -drejRad();
+    stativer[0].position.x = -bag;
+    stativer[1].position.x = frem;
+    const T = (a, b) => V(L(a[0], b[0], k), 0.24, L(a[1], b[1], k)); // et punkt på bordet, langs og på tværs
+    læg(0, [
+      V(BATTERI.x - 2.95, 0.95, BATTERI.z), V(-8.0, 0.24, BATTERI.z), T([-8.7, 1.6], [-8.4, -6.8]), T([-8.1, Z + 0.35], [-0.6, -8.1]),
+      påLedning(-bag - 0.85, h), påLedning(-bag - 0.2, h), påLedning(frem + 0.2, h), påLedning(frem + 0.85, h),
+      T([8.1, Z + 0.35], [0.7, 9.1]), T([8.7, 1.6], [6.6, 9.1]), T([8.0, KONTAKT[1].z + 0.2], [8.0, 6.4]), KONTAKT[1].clone().setX(KONTAKT[1].x + 0.2).setY(0.62),
+    ], LAV_KVALITET ? 180 : 260);
+    for (const m of klemmer) m.position.y = h;
+    skær.position.set((frem - bag) / 2, h, Z);
+    skær.scale.x = (frem + bag) / (2 * STATIV_X);
   }
   lægLedning();
   læg(1, [KONTAKT[0].clone().setX(KONTAKT[0].x - 0.2).setY(0.62), V(1.2, 0.24, KONTAKT[0].z), V(BATTERI.x + 2.95, 0.95, BATTERI.z)], 40);
 
-  const antal = Math.ceil(64 / KÆDE);
+  const antal = Math.ceil(76 / KÆDE);
   const elektroner = new THREE.InstancedMesh(new THREE.SphereGeometry(0.125, 12, 8), new THREE.MeshBasicMaterial({ color: 0x86ecff }), antal);
   elektroner.frustumCulled = false;
   gruppe.add(elektroner);
@@ -313,26 +288,17 @@ export function lavNålebord() {
   }
 
   // ---------- Den gule ring (hvor man skal trykke eller tage fat) og de små nåle ----------
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
-  ring.renderOrder = 7;
-  gruppe.add(ring);
-  const felt = lavSmåNåle(gruppe, Z);
+  const ring = lavGulRing(gruppe);
+  const felt = lavSmåNåle(indre, Z);
 
   // ---------- Tilstanden ----------
   const n = { v: 0, fart: 0 }; // nålen i kompasset
   const fri = { til: false, løft: 0, vinkel: -Math.PI / 2, a: 0, fart: 0 }; // nålen uden for kompasset: pladsen på ringen (vinklen) og dens egen retning a
-  let tændt = false;
-  let luk = 0; // 0 åben, 1 lukket
-  let vendt = false; // plus til højre, når den er falsk
-  let vend = 1; // 0-1 mens batteriet vender
-  let vendFra = 0;
   let ampere = STRØM;
   let strømNu = 0;
   let ur = 0;
-  let glimt = 0;
   let højdeMål = højde;
   let ringVed = null;
-  let vedKlik = null;
   let stod = false; // skyggen er regnet, siden noget sidst flyttede sig
   const q1 = new THREE.Quaternion();
   const q2 = new THREE.Quaternion();
@@ -340,10 +306,10 @@ export function lavNålebord() {
   const vU = new THREE.Vector3();
   const X = new THREE.Vector3(1, 0, 0);
 
-  const fortegn = () => (vendt ? -1 : 1);
-  const strømMål = () => (tændt && luk >= 1 && vend >= 1 ? fortegn() * ampere : 0);
+  const strømMål = () => kilde.retning() * ampere;
   const cm = () => højde - NÅL.y;
-  const feltNu = () => feltVedNål({ strøm: strømNu, cm: cm() });
+  const drejet = () => blød(drejK) * TVÆRS;
+  const feltNu = () => feltVedNål({ strøm: strømNu, cm: cm(), drejet: drejet() });
 
   // flyttet: noget andet på bordet har flyttet sig (spolens magnet), så skyggen skal regnes igen
   function opdater(dt, kamera, flyttet = false) {
@@ -355,37 +321,20 @@ export function lavNålebord() {
       lampe.opdater(dt, 0);
       return;
     }
-    // Afbryderen og batteriet
-    const lukFør = luk;
-    luk = THREE.MathUtils.clamp(luk + (tændt ? 1 : -1) * (dt / LUK_TID), 0, 1);
-    if (luk !== lukFør) {
-      arm.rotation.z = ÅBEN * (1 - luk * luk);
-      rørt = true;
-      if (luk === 1) {
-        glimt = 1;
-        vedKlik?.();
-      }
-    }
-    glimt = Math.max(0, glimt - dt * 3.2);
-    gnist.material.opacity = glimt * glimt * 0.95;
-    if (vend < 1) {
-      vend = Math.min(1, vend + dt / VEND_TID);
-      batteri.rotation.y = vendFra + Math.PI * blød(vend);
-      batteri.position.y = BATTERI.y + 2.1 * Math.sin(Math.PI * blød(vend));
-      rørt = true;
-      if (vend === 1 && tændt) glimt = 0.7;
-    }
+    if (kilde.opdater(dt)) rørt = true;
     // Strømmen er der næsten med det samme. Elektronerne skubbes frem som én lang række
     strømNu += (strømMål() - strømNu) * (1 - Math.exp(-dt / 0.05));
     if (Math.abs(strømMål() - strømNu) < 0.002) strømNu = strømMål();
     kæde += strømNu * FART * dt;
-    stilElektroner(luk >= 1);
+    stilElektroner(kilde.lukket());
     const styrke = Math.min(1, Math.abs(strømNu) / STRØM);
     skæreMat.uniforms.uStyrke.value = 0.5 * styrke * (0.92 + 0.08 * Math.sin(ur * 5));
-    // Ledningen glider op og ned i klemmerne
-    if (Math.abs(højdeMål - højde) > 0.004) {
-      højde += (højdeMål - højde) * (1 - Math.exp(-dt / 0.16));
+    // Ledningen glider op og ned i klemmerne, og stativerne løftes og drejer den på tværs
+    const glider = Math.abs(højdeMål - højde) > 0.004;
+    if (glider || drejK !== drejMål) {
+      if (glider) højde += (højdeMål - højde) * (1 - Math.exp(-dt / 0.16));
       if (Math.abs(højdeMål - højde) <= 0.004) højde = højdeMål;
+      drejK = THREE.MathUtils.clamp(drejK + Math.sign(drejMål - drejK) * (dt / DREJ_TID), Math.min(drejK, drejMål), Math.max(drejK, drejMål));
       lægLedning();
       rørt = true;
     }
@@ -423,19 +372,11 @@ export function lavNålebord() {
     felt.opdater(dt, { strøm: strømNu, højde });
     // Ringen: ligger vandret om midten af det, man skal trykke på (lå den på bordet, så den ud til at stå under tingen), eller vender mod
     // kameraet om nålen
-    const mat0 = ring.material;
-    mat0.opacity += ((ringVed ? 0.7 + 0.3 * Math.sin(ur * 4.2) : 0) - mat0.opacity) * (1 - Math.exp(-dt / 0.12));
-    if (ringVed) {
-      const r = { afbryder: 2.75, batteri: 3.5, naal: 1.45 }[ringVed];
-      ring.scale.setScalar(r * (1 + 0.04 * Math.sin(ur * 4.2)));
-      if (ringVed === 'naal') {
-        ring.position.copy(nål.position);
-        ring.quaternion.copy(kamera.quaternion);
-      } else {
-        ring.position.set(ringVed === 'batteri' ? BATTERI.x : 4.4, 1.1, BATTERI.z);
-        ring.rotation.set(-Math.PI / 2, 0, 0);
-      }
-    }
+    ring.opdater(dt, ringVed && {
+      r: { afbryder: 2.75, batteri: 3.5, naal: 1.45 }[ringVed],
+      sted: ringVed === 'naal' ? nål.position : vU.set(ringVed === 'batteri' ? BATTERI.x : 4.4, 1.1, BATTERI.z),
+      mod: ringVed === 'naal' ? kamera : null,
+    });
     if (rørt || !stod) lampe.nytSkygge();
     stod = !rørt;
     lampe.opdater(dt, 0);
@@ -444,17 +385,17 @@ export function lavNålebord() {
   return {
     gruppe: alt, lampe, felt, opdater,
     vis(til, straks = false) { rejsning.sæt(til, straks); },
-    vedKlik(f) { vedKlik = f; },
-    tænd(til) { tændt = Boolean(til); },
-    tændt: () => tændt,
-    vendBatteri() {
-      if (vend < 1) return;
-      vendt = !vendt;
-      vendFra = batteri.rotation.y;
-      vend = 0;
-    },
-    vendt: () => vendt,
-    vender: () => vend < 1,
+    vedKlik: kilde.vedKlik,
+    tænd: kilde.tænd,
+    tændt: kilde.tændt,
+    vendBatteri: kilde.vend,
+    vendt: kilde.vendt,
+    vender: kilde.vender,
+    // Ledningen på tværs af nålen, og langs den igen
+    drejLedning() { if (drejK === drejMål) drejMål = 1 - drejMål; },
+    påTværs: () => drejMål === 1,
+    drejer: () => drejK !== drejMål,
+    drejet,
     ampere(a) { ampere = a; },
     højde(cmOver, straks = false) {
       højdeMål = NÅL.y + THREE.MathUtils.clamp(cmOver, ...AFSTANDE);
@@ -468,7 +409,7 @@ export function lavNålebord() {
     puf() { n.fart += (n.v > 0 ? -1 : 1) * 5.5; },
     // Nålen op af kompasset og hen på ringen om ledningen (trin 3) og tilbage igen
     frigør(til) {
-      if (til && !fri.til) Object.assign(fri, { vinkel: -Math.PI / 2, a: felt.retning(-Math.PI / 2, fortegn()) ?? 0, fart: 0 });
+      if (til && !fri.til) Object.assign(fri, { vinkel: -Math.PI / 2, a: felt.retning(-Math.PI / 2, kilde.fortegn()) ?? 0, fart: 0 });
       fri.til = til;
       glas.visible = !til;
       højdeMål = til ? FRI_HØJDE : NÅL.y + AFSTAND;
@@ -480,13 +421,8 @@ export function lavNålebord() {
     ringPlads: (vinkel, v) => felt.plads(0, RING, vinkel, højde, v),
     // Stiller alt op uden at glide
     opstil({ til = false, omvendt = false } = {}) {
-      tændt = til;
-      luk = til ? 1 : 0;
-      arm.rotation.z = til ? 0 : ÅBEN;
-      vendt = omvendt;
-      vend = 1;
-      batteri.rotation.y = omvendt ? Math.PI : 0;
-      batteri.position.y = BATTERI.y;
+      kilde.opstil({ til, omvendt });
+      drejK = drejMål = 0;
       ampere = STRØM;
       strømNu = strømMål();
       højdeMål = højde = NÅL.y + AFSTAND;
@@ -496,17 +432,17 @@ export function lavNålebord() {
       n.v = Math.atan2(feltNu().øst, feltNu().nord);
       n.fart = 0;
       felt.ryd();
-      glimt = 0;
       stod = false;
     },
-    punkt(id, v) {
-      if (id === 'afbryder') return v.set(4.4, 1.0, KONTAKT[0].z);
-      if (id === 'batteri') return v.copy(BATTERI);
-      if (id === 'ledning') return v.set(4.2, højde, Z);
+    punkt(id, v, bagest = false) {
+      if (id === 'afbryder' || id === 'batteri') return kilde.punkt(id, v);
+      if (id === 'ledning') return påLedning(bagest ? -5 : 4.2, højde, v);
+      if (id === 'stativ') return påLedning(stativer[1].position.x, 1.2, v);
       if (id === 'nord') return v.set(3.2, 1.5, Z);
       return v.copy(nål.position);
     },
     spids: (v) => v.set(NÅL_L * nål.scale.x, 0, 0).applyQuaternion(nål.quaternion).add(nål.position),
-    tilstand: () => ({ tændt, vendt, strøm: strømNu, ampere, cm: cm(), grader: (n.v * 180) / Math.PI, iRo: iRo(n, feltNu()), fri: fri.til, vinkel: fri.vinkel, kæde, små: felt.antal() }),
+    langs: (v) => v.set(Math.cos(drejRad()), 0, Math.sin(drejRad())), // ledningens retning
+    tilstand: () => ({ tændt: kilde.tændt(), vendt: kilde.vendt(), drejet: drejet(), strøm: strømNu, ampere, cm: cm(), grader: (n.v * 180) / Math.PI, iRo: iRo(n, feltNu()), fri: fri.til, vinkel: fri.vinkel, kæde, små: felt.antal() }),
   };
 }

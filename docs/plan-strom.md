@@ -49,4 +49,12 @@
 25. **Faraday står i kortet "Hvordan ved vi det?"** ved Dynamoen og ikke i "Vil du vide mere?", fordi Retningen (punkt 7) beder om det kort. "Hvor hurtigt løber elektronerne?" står ved Nålen.
 26. **Rystes magneten hurtigt, lyser lampen jævnt** i stedet for at blinke mere end tre gange i sekundet (også i turens trin 4).
 
+### Valg i PR 3b (23. december 2026, valgt af Opus og orkestratoren, kan ændres af jer)
+27. **Jernets grænse (mætning) vises ikke i scenen.** Prompten bad om en øvre grænse, men regnet for et kort søm skal der tusinder af ampere gange ringe til, og her er der højst 200. Antallet er strøm gange ringe divideret med 8, og grænsen står kun i "Vil du vide mere?".
+28. **Luppen "Inde i jernet"** er lagt til, så man ser, hvad sømmet gør, i stedet for kun at læse det.
+29. **Ledningen drejes med et tryk på stativet,** ikke med et træk. Den lægger sig på tværs ligesom batteriet vender sig, og stativerne støder ikke ind i batteriet på vejen.
+30. **"Hold nålen mod nord" begynder med 2,5 A,** så nålen først vender helt om, når ledningen ligger på tværs. Man skal så vende batteriet eller skrue ned.
+31. **I "Lys i ti sekunder" må man bruge vinden.** Det er pointen med en vindmølle, og kortet siger det.
+32. **Navnene siger "tryk" og "træk",** fordi knapperne for batteriet og afbryderen blev fjernet i PR 3a. En række knapper tæller som ét valg i "højst fem valg".
+
 **Wow-runden (trin 5):** Første udkast var overstrålet, og vinden var brede bånd. Rettet: mørkere hvidt, større magnet og spoler, rund hat med lys snitkant, tynde vindstriber og elektroner, der svinger frem og tilbage i takt med lampen.
