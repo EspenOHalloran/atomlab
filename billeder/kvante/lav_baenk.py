@@ -44,6 +44,7 @@ LAMPEN = {'pos': (-5.0, 6.0, -2.9), 'mod': (-0.9, 0.0, 0.2), 'vinkel': 0.66, 'r'
 GROEN = (0.030, 0.062, 0.056)  # kildens mørke lak
 LYS_LAK = (0.115, 0.122, 0.128)  # væggens plader (lampen er stærk, så lys lak er mørkere her end på Ørsteds bord)
 SORT = (0.018, 0.020, 0.024)
+KOLD = (0.50, 0.68, 0.98)  # stål, der står lodret: Med STAAL spejlede det de varme vægge og lignede træ
 
 
 def skiver(form, x0, x1, n, r, tyk, tone):
@@ -102,17 +103,18 @@ def lav_dele():
     # Mellem kanterne må der kun stå punkter i kanten selv eller højst 0,06 uden for dem (se `flyt` i baenk-blender.js)
     vl, vm = Form(), Form()
     PL = 0.042  # pladernes halve tykkelse
-    vl.kasse((2 * PL, S0 - 0.02, 2 * VH - 0.1), (0, S0 / 2 - 0.01, 0), 0.006, 1, tone=LYS_LAK)
-    vl.kasse((2 * PL, VTOP - S1 - 0.02, 2 * VH - 0.1), (0, (VTOP + S1) / 2 + 0.01, 0), 0.006, 1, tone=LYS_LAK)
-    vl.kasse((2 * PL, S1 - S0 + 0.06, 2 * (E1 - 0.022)), (0, (S0 + S1) / 2, 0), 0.006, 1, tone=LYS_LAK)
+    # (pladerne mødes ved S0 - 0,03 og S1 + 0,03. Ligger de oven i hinanden, eller har de en fas, blinker samlingen)
+    vl.kasse((2 * PL, S0 - 0.03, 2 * VH - 0.1), (0, (S0 - 0.03) / 2, 0), 0, 1, tone=LYS_LAK)
+    vl.kasse((2 * PL, VTOP - S1 - 0.03, 2 * VH - 0.1), (0, (VTOP + S1 + 0.03) / 2, 0), 0, 1, tone=LYS_LAK)
+    vl.kasse((2 * PL, S1 - S0 + 0.06, 2 * (E1 - 0.022)), (0, (S0 + S1) / 2, 0), 0, 1, tone=LYS_LAK)
     for s in (-1, 1):
         ind, ud = E2 + 0.022, VH - 0.05
-        vl.kasse((2 * PL, S1 - S0 + 0.06, ud - ind), (0, (S0 + S1) / 2, s * (ind + ud) / 2), 0.006, 1, tone=LYS_LAK)
+        vl.kasse((2 * PL, S1 - S0 + 0.06, ud - ind), (0, (S0 + S1) / 2, s * (ind + ud) / 2), 0, 1, tone=LYS_LAK)
         # Læben: to lodrette og to vandrette lister
         for e, retning in ((E1, -1), (E2, 1)):
-            vm.kasse((2 * VT, S1 - S0 + 0.06, 0.03), (0, (S0 + S1) / 2, s * (e + retning * 0.015)), 0.005, 1, tone=STAAL)
+            vm.kasse((2 * VT, S1 - S0 + 0.06, 0.03), (0, (S0 + S1) / 2, s * (e + retning * 0.015)), 0.005, 1, tone=KOLD)
         for y in (S0 - 0.015, S1 + 0.015):
-            vm.kasse((2 * VT, 0.03, A0 + 0.0), (0, y, s * D0 / 2), 0.0, 1, tone=STAAL)
+            vm.kasse((2 * VT, 0.03, A0 + 0.0), (0, y, s * D0 / 2), 0.0, 1, tone=KOLD)
         # Huset, som lukkeren glider ned fra (åbent forneden), med en liste af messing
         zb = A0 + 0.11
         vl.kasse((0.018, 0.21, zb), (-VT - 0.095, 1.715, s * D0 / 2), 0.004, 1, tone=SORT)
@@ -121,14 +123,14 @@ def lav_dele():
             vl.kasse((0.10, 0.20, 0.014), (-VT - 0.054, 1.715, s * (e + retning * 0.048)), 0.003, 1, tone=SORT)
         vm.kasse((0.008, 0.022, zb - 0.02), (-VT - 0.107, 1.64, s * D0 / 2), 0.003, 1, tone=MESSING)
         # Rammens stolper og fødder (ved |z| 2,2-2,3 flyttes intet)
-        vm.kasse((2 * VT, VTOP, 0.09), (0, VTOP / 2, s * (VH - 0.045)), 0.012, 2, tone=STAAL)
-        vm.kasse((0.62, 0.05, 0.09), (0, 0.025, s * (VH - 0.045)), 0.012, 2, tone=STAAL)
+        vm.kasse((2 * VT, VTOP, 0.09), (0, VTOP / 2, s * (VH - 0.045)), 0.012, 2, tone=KOLD)
+        vm.kasse((0.62, 0.05, 0.09), (0, 0.025, s * (VH - 0.045)), 0.012, 2, tone=KOLD)
         for x in (-0.24, 0.24):
             skrue(vm, (x, 0.05, s * (VH - 0.045)), 'y', 0.032)
         for y in (0.05, 0.62, 1.18, VTOP - 0.05):
             skrue(vm, (-VT, y, s * (VH - 0.045)), 'x', -0.026)
     for y, hh in ((0.04, 0.08), (VTOP - 0.03, 0.06)):
-        vm.kasse((2 * VT - 0.004, hh, 2 * VH - 0.1), (0, y, 0), 0.010, 2, tone=STAAL)
+        vm.kasse((2 * VT - 0.004, hh, 2 * VH - 0.1), (0, y, 0), 0.010, 2, tone=KOLD)
     O['vaeg_lak'] = vl.mesh('vaeg_lak', lak_)
     O['vaeg_metal'] = vm.mesh('vaeg_metal', metal_)
     # Listen forneden på en lukker: bredden 1 (browseren strækker den), et lille greb i midten
@@ -142,9 +144,9 @@ def lav_dele():
     x0, x1 = L - 0.026, L + 0.13
     bx, bm_x = x1 - x0, (x0 + x1) / 2
     for s in (-1, 1):
-        bm.kasse((bx, 1.86, 0.12), (bm_x, 0.93, s * 2.625), 0.014, 2, tone=STAAL)
+        bm.kasse((bx, 1.86, 0.12), (bm_x, 0.93, s * 2.625), 0.014, 2, tone=KOLD)
         # Fødderne og en skrå stiver bagpå
-        bm.kasse((0.86, 0.06, 0.14), (3.66, 0.03, s * 2.625), 0.014, 2, tone=STAAL)
+        bm.kasse((0.86, 0.06, 0.14), (3.66, 0.03, s * 2.625), 0.014, 2, tone=KOLD)
         n = 0.05
         bm.plade([(-n, 0), (n, 0), (n, 1.25), (-n, 1.25)], 0.05, (0, 0, 0), JERN, 0.008,
                  lambda px, py, pz, s=s: (4.02 + px - py * 0.33, 0.05 + py * 0.95, s * 2.625 + pz))
@@ -152,8 +154,8 @@ def lav_dele():
             skrue(bm, (x, 0.06, s * 2.625), 'y', 0.036)
         for y in (0.10, 0.65, 1.2, 1.79):
             skrue(bm, (x0, y, s * 2.625), 'x', -0.028)
-    bm.kasse((bx, 0.14, 5.16), (bm_x, 1.79, 0), 0.014, 2, tone=STAAL)
-    bm.kasse((bx, 0.115, 5.16), (bm_x, 0.0725, 0), 0.014, 2, tone=STAAL)
+    bm.kasse((bx, 0.14, 5.16), (bm_x, 1.79, 0), 0.014, 2, tone=KOLD)
+    bm.kasse((bx, 0.115, 5.16), (bm_x, 0.0725, 0), 0.014, 2, tone=KOLD)
     O['bag_metal'] = bm.mesh('bag_metal', metal_)
 
     # Karret: en tynd kant af metal på glasset, broen med motoren og bølgemaskinen (en stang i to arme, der går op og ned)

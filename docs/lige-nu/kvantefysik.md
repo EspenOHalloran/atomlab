@@ -23,7 +23,8 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## I gang: Bænken fra Blender (prøvelistens nr. 69)
-**Session 1 (23. december 2026):** Det fælles er delt ud fra Ørsteds bord, som er uændret (samme shadere, tegnekald og former): `billeder/blender_faelles.py`, `js/blender/bagt.js` og `js/blender/hent.js`. Tegningen til bænken er lavet. **Bænken selv er ikke begyndt, og intet kan ses endnu.** Næste session: [prompt-kvante-blender-2.md](../prompt-kvante-blender-2.md) (Opus xhigh).
+**Session 1 (23. december 2026):** Det fælles er delt ud fra Ørsteds bord, som er uændret (samme shadere, tegnekald og former): `billeder/blender_faelles.py`, `js/blender/bagt.js` og `js/blender/hent.js`. Tegningen til bænken er lavet. 
+**Session 2 (samme dag):** Modellen er bygget og kan ses med `?baenk=blender` på grenen `claude/kvante-blender-2` (ikke merget). På pc er striberne lige så tydelige som i dag, på tablet en anelse svagere. Næste session: [prompt-kvante-blender-3.md](../prompt-kvante-blender-3.md) (Opus xhigh).
 
 ## Næste
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).

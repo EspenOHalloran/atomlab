@@ -77,7 +77,7 @@
 
 | Nr. | Hvad | Spor | Hvorfor her | Prompt |
 |---|---|---|---|---|
-| 1 | Kvantebænken | Kvantefysik | Størst gevinst | i gang: Det fælles er delt ud, modellen er næste ([prompt 2](prompt-kvante-blender-2.md)) |
+| 1 | Kvantebænken | Kvantefysik | Størst gevinst | i gang: Modellen er bygget på grenen, eftersyn og sammenligning er næste ([prompt 3](prompt-kvante-blender-3.md)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | skrives, når 1 er merget |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
