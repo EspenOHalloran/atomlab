@@ -1,6 +1,6 @@
 # Blender: modeller og bagt lys
 
-*Fra prøven med Ørsteds bord (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
+*Fra Ørsteds bord og elektromagneten (23. december 2026, `billeder/strom/lav_bord.py` og `js/strom/bord-blender.js`). Dommen og tallene står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md).*
 
 ## Det, der virker
 - **Blender kører i skyen** uden skærm og grafikkort: `python3 -m venv <scratchpad>/bl` og `pip install bpy==5.3.1 OpenEXR pillow` (ca. 1 minut). Hele bordet bages på ca. 12 minutter på fire kerner. Bag med `--hurtig` (få samples), til formen er rigtig, og bag ikke, mens testene kører.
@@ -8,8 +8,13 @@
 - **Del lyset i tre:** Lampen regnes i browseren, skyggerne fra det faste ganges på som et tal, og resten er bagt. Så kommer der ingen dobbelte skygger. Det, der kan flyttes, får sit eget lag, der toner væk.
 - **En lettere model til tabletten** er let, når formerne er lavet af et script: ét tal (`DETALJE`) halverer punkterne. Tænder og riller skal beholde deres antal, ellers bliver de bølgede.
 - **Sammenlign fra præcis den samme vinkel,** og lad værktøjet tjekke det. Et sving, der var ved at løbe ud, og bordets egen indgang flyttede kameraet, så "før" og "efter" ikke passede.
+- **Den samme model på flere borde:** Batteriet og afbryderen er bagt én gang og bruges to steder. Lyset passer, når det, der ikke er med på det andet bord (kompasset), ligger et andet sted på bordet, så det bagte lag kan deles i shaderen. Så skulle bordets billeder ikke bages igen.
+- **Skal noget hentes, før det kan vises, så vis ingenting halvt:** mørkt bord og "Henter …", og så det hele på én gang. Nødløsningen kommer efter 6 sekunder og bliver stående, så intet skifter under fingrene (`js/strom/hent-bord.js`). Prøv det med en test, der holder filen tilbage, til den får lov.
 
 ## Faldgruber
+- **Udsynet (AO) skal bages på tingens rigtige plads.** Stativet og klemmen blev bagt i (0, 0, 0), midt inde i kompasset, og derfor var klemmerne matte. Kopien, der står på pladsen, skal skjules imens, ellers skygger den for sig selv.
+- **En lodret stang af messing blev orange,** for den spejler de mørke, varme vægge, mens foden spejler loftet. Den skal have sin egen tone i modellen. Får hele stativet den, bliver foden sølvfarvet.
+- **En rettelse i `js/hentning.js` giver næsten alle tests** (ca. 60), for alle kloderne bruger den. Saml sådan en rettelse med andet, der alligevel skal testes bredt.
 - **Pillow ganger farven med alfa,** når et RGBA-billede skaleres, og WebP smider farven væk, hvor alfa er 0. Kompassets røde N forsvandt. Skalér farve og alfa hver for sig, og gem med `exact=True`.
 - **Lys, der er bagt som nul, kan ikke regnes tilbage.** Under batteriets sokkel var det bagte lys nul, og da spolen kom på bordet, stod der rødlige firkanter. Bag også det tomme bord (`lys-tom.webp`, 1 KB), og ton over til det. Se altid bordet igennem med alt det, der kan stå på det.
 - **Billeder i en shader tæller ikke med,** når hukommelsen måles på materialerne. Tallet var 29 MB og skulle være 42 MB. Lad modulet selv give listen over sine teksturer.
