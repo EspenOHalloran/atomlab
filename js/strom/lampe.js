@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { glød } from '../kosmos/faelles.js';
 import { mat, net } from './faelles.js';
 
-const RØD = new THREE.Color(1, 0.1, 0.05);
+const RØD = new THREE.Color(1, 0.03, 0.03);
 const GRØN = new THREE.Color(0.08, 1, 0.24);
 const HØJDE = 4.2; // cm: kuglens midte over bordet
 
