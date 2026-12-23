@@ -110,7 +110,7 @@
 
 | Nr. | Hvad | Spor | Hvorfor her | Prompt |
 |---|---|---|---|---|
-| 1 | Kvantebænken | Kvantefysik | Størst gevinst | **bygget 23. december 2026**, vises kun med `?baenk=blender`. Venter på jeres valg ([dommen](#kvantebænken-dommen-23-december-2026)) |
+| 1 | Kvantebænken | Kvantefysik | Størst gevinst | **bygget 23. december 2026**, vises kun med `?baenk=blender`. **Jeres valg samme dag: "Ja", alle skal have den** ([prompten](prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | [prompten](prompt-lys-blender-1.md), startet 23. december 2026 |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
