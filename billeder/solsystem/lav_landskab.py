@@ -410,6 +410,21 @@ def lag3_kort(K, ref):
     return h3, (øv, øø, ns, nn), h3_ved
 
 
+def lag3_foto(K, kid, data, grænser, h3_ved):
+    # Lag 3's foto: CTX over hele stedets kort (huller fyldes med middel og glider ud)
+    øv, øø, ns, nn = grænser
+    print(' lag 3 foto', flush=True)
+    halv3 = max(øø - øv, nn - ns) / 2
+    midt3 = ((øv + øø) / 2, (ns + nn) / 2)
+    f3 = læs(K['ctx'], tuple(data['ref']), midt3, halv3, FOTO3, Resampling.average, ingen=0)
+    f3 = fyld(f3, np.full_like(f3, np.nanmean(f3)))
+    f3 = uden_skygger(f3, skaler(h3_ved(midt3, halv3, FOTO3 // 2), FOTO3 // 2), 2 * halv3 / (FOTO3 // 2))
+    data['lag']['3']['foto_øst'] = [midt3[0] - halv3, midt3[0] + halv3]
+    data['lag']['3']['foto_nord'] = [midt3[1] - halv3, midt3[1] + halv3]
+    gem_foto(f3, f'{kid}-f3', [(FOTO3, f'{kid}-f3.jpg'), (LILLE['foto'], f'{kid}-f3-lille.jpg')])
+    return f3, midt3, halv3
+
+
 # Kun lag 2's højder om (fx efter at sømmene ved Jezero er rettet), så fotoene og lag 0 og 1 ikke laves om:
 # python3 lav_landskab.py <ud-mappe> jezero lag2 [orig=mappe]. Skriver <krater>-h2.png og -lille.png, højderne i
 # <krater>.json og detaljekortene.
@@ -425,6 +440,16 @@ if 'lag2' in sys.argv[3:]:
     gem_detalje(kun, ref, h2)
     with open(os.path.join(ud, f'{kun}.json'), 'w') as fil:
         json.dump(data, fil, ensure_ascii=False, indent=1)
+    sys.exit(0)
+
+
+# Kun lag 3's foto om, når højderne langt væk (lav_steder.py) er ændret (skråningerne trækkes fra i fotoet):
+# python3 lav_landskab.py <ud-mappe> gale foto3 [orig=mappe]. Kør også lag2, for hullerne i lag 2 er fyldt med lag 3.
+if 'foto3' in sys.argv[3:]:
+    with open(os.path.join(ud, f'{kun}.json')) as fil:
+        data = json.load(fil)
+    _, grænser3, h3_ved = lag3_kort(KRATERE[kun], tuple(data['ref']))
+    lag3_foto(KRATERE[kun], kun, data, grænser3, h3_ved)
     sys.exit(0)
 
 
@@ -453,16 +478,8 @@ for kid, K in KRATERE.items():
     data['lag']['3'] = {'højde': K['fjern_fil'], 'øst': [øv, øø], 'nord': [ns, nn], 'h': [HØJDE_MIN, HØJDE_MAX], 'global': True,
                         'foto': f'{kid}-f3.jpg'}
 
-    # Lag 3's foto: CTX over hele stedets kort (huller fyldes med middel og glider ud)
-    print(' lag 3 foto', flush=True)
-    halv3 = max(øø - øv, nn - ns) / 2
-    midt3 = ((øv + øø) / 2, (ns + nn) / 2)
-    f3 = læs(K['ctx'], ref, midt3, halv3, FOTO3, Resampling.average, ingen=0)
-    f3 = fyld(f3, np.full_like(f3, np.nanmean(f3)))
-    f3 = uden_skygger(f3, skaler(h3_ved(midt3, halv3, FOTO3 // 2), FOTO3 // 2), 2 * halv3 / (FOTO3 // 2))
-    data['lag']['3']['foto_øst'] = [midt3[0] - halv3, midt3[0] + halv3]
-    data['lag']['3']['foto_nord'] = [midt3[1] - halv3, midt3[1] + halv3]
-    gem_foto(f3, f'{kid}-f3', [(FOTO3, f'{kid}-f3.jpg'), (LILLE['foto'], f'{kid}-f3-lille.jpg')])
+    # Lag 3's foto: CTX over hele stedets kort
+    f3, midt3, halv3 = lag3_foto(K, kid, data, (øv, øø, ns, nn), h3_ved)
 
     # ---- Lag 2: Gale-kortet (16 m), huller fra lag 3 ----
     print(' lag 2', flush=True)

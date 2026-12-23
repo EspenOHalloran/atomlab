@@ -534,8 +534,9 @@ export default {
     const FLYV_TID_TITAN = { ned: 14, op: 6 };
     // Fra isen op over puslespillet (og ned igen): Højden stiger jævnt i logaritmer, og over ca. 300 m glider kameraet
     // hen over billedets midte, mens blikket drejer, til nord er opad og det ser lige ned.
-    function vejPusle({ kompas, vinkel, hTop }) {
-      const midtP = new THREE.Vector3((PUSLE.øst[0] + PUSLE.øst[1]) / 2000, 0, -(PUSLE.nord[0] + PUSLE.nord[1]) / 2000);
+    // syd: så mange km syd for midten ser kameraet ned, så billedet står højere på skærmen (over teksten, se puslePlads).
+    function vejPusle({ kompas, vinkel, hTop, syd = 0 }) {
+      const midtP = new THREE.Vector3((PUSLE.øst[0] + PUSLE.øst[1]) / 2000, 0, -(PUSLE.nord[0] + PUSLE.nord[1]) / 2000 + syd);
       const l0 = Math.log(ØJE_KM), l1 = Math.log(hTop);
       const dk = ((((0 - kompas) % 360) + 540) % 360) - 180; // korteste vej til nord
       return (s, pos, q) => {
@@ -946,14 +947,35 @@ export default {
     };
 
     // ---------- Puslespillet (Europa) ----------
-    let pusleHøjde = 40;
-    function pusleTop() {
-      // Så højt, at billedet fylder scenen (telefonen) eller er højst ca. 760 px bredt (tablet og pc)
+    let pusleHøjde = 40, pusleSyd = 0;
+    const bund = vindue.querySelector('.vindue-bund');
+    function puslePlads() {
+      // Så højt, at billedet fylder scenen (telefonen) eller er højst ca. 760 px bredt (tablet og pc), og så det står
+      // over teksten og bjælken nederst i scenen (i laboratoriet, 23. december 2026)
       const s = synsfelt();
       const B = (PUSLE.øst[1] - PUSLE.øst[0]) / 1000, H = (PUSLE.nord[1] - PUSLE.nord[0]) / 1000;
-      const maksB = s.hul.height > 500 ? Math.min(s.hul.width * 0.94, 760) : s.hul.width * 0.96;
-      const pxKm = Math.min(maksB / B, (s.hul.height * 0.9) / H);
-      return s.f / pxKm;
+      const { width, height, top = 0 } = s.hul;
+      const b = bund.getBoundingClientRect();
+      const nede = b.height > 0 ? Math.min(top + height, b.top - 8) : top + height;
+      const maksB = height > 500 ? Math.min(width * 0.94, 760) : width * 0.96;
+      const pxKm = Math.min(maksB / B, (height * 0.9) / H, Math.max(120, nede - top - 8) / H);
+      const op = Math.max(0, top + height / 2 + (H * pxKm) / 2 - nede); // px, billedet rykkes op
+      return { h: s.f / pxKm, syd: op / pxKm };
+    }
+    const stilPusle = (kompas, vinkel) => {
+      vejPusle({ kompas, vinkel, hTop: pusleHøjde, syd: pusleSyd })(1, kamM, kamQ);
+      k = skalaVed(pusleHøjde);
+      off.copy(kamM);
+      anvend();
+    };
+    // Pladsen ændrer sig, når teksten eller panelerne skifter, mens man ser på billedet: Kameraet glider med
+    function følgPlads(dt) {
+      const m = puslePlads();
+      if (Math.abs(m.h / pusleHøjde - 1) < 0.002 && Math.abs(m.syd - pusleSyd) < 0.002 * m.h) return;
+      const w = ROLIG ? 1 : 1 - Math.exp(-dt * 8);
+      pusleHøjde += (m.h - pusleHøjde) * w;
+      pusleSyd += (m.syd - pusleSyd) * w;
+      stilPusle(0, -90);
     }
     let pusleBlik = null; // blikket på isen, før kameraet steg op
     let labFærdig = false; // kortet "Puslespillet ✓" er vist (laboratoriet)
@@ -967,8 +989,8 @@ export default {
       kamera.zoom = 1;
       kikkert = 1;
       kamera.updateProjectionMatrix();
-      pusleHøjde = pusleTop();
-      flyv(vejPusle({ kompas: pusleBlik[0], vinkel: pusleBlik[1], hTop: pusleHøjde }), FLYV_TID.pusle, { færdig: () => {
+      ({ h: pusleHøjde, syd: pusleSyd } = puslePlads());
+      flyv(vejPusle({ kompas: pusleBlik[0], vinkel: pusleBlik[1], hTop: pusleHøjde, syd: pusleSyd }), FLYV_TID.pusle, { færdig: () => {
         tilstand = 'pusle';
         pusle.vis(true);
         fase(TEKST_M.sted(ST.navn), TEKST_M.pusle);
@@ -982,7 +1004,7 @@ export default {
       lukFærdig();
       const [kompas, vinkel] = pusleBlik ?? startBlik();
       tilstand = 'pusleNed';
-      flyv(vejPusle({ kompas, vinkel, hTop: Math.max(højdeNu, pusleHøjde) }), FLYV_TID.pusle * 0.8, { op: true, færdig: () => { påIsen(); færdig?.(); } });
+      flyv(vejPusle({ kompas, vinkel, hTop: Math.max(højdeNu, pusleHøjde), syd: pusleSyd }), FLYV_TID.pusle * 0.8, { op: true, færdig: () => { påIsen(); færdig?.(); } });
     }
     // Billedets kanter på skærmen (laget står præcis over landskabet, som kameraet ser lige ned på)
     const hjørne = new THREE.Vector3();
@@ -1392,7 +1414,7 @@ export default {
       ],
       layout: () => {
         if (tilstand === 'kredsløb' && !flyttet) tilKredsløb();
-        if (tilstand === 'pusle') { pusleHøjde = pusleTop(); const [kompas, vinkel] = pusleBlik ?? [0, -3]; vejPusle({ kompas, vinkel, hTop: pusleHøjde })(1, kamM, kamQ); k = skalaVed(pusleHøjde); off.copy(kamM); anvend(); }
+        if (tilstand === 'pusle') { ({ h: pusleHøjde, syd: pusleSyd } = puslePlads()); stilPusle(...(pusleBlik ?? [0, -3])); }
       },
       slut: () => {
         tilLab = true;
@@ -1465,7 +1487,7 @@ export default {
         landetT += dt;
         if (landetT > 2.2 && landetT - dt <= 2.2) visTilstand();
       }
-      if (tilstand === 'pusle') placerPusle();
+      if (tilstand === 'pusle') { følgPlads(dt); placerPusle(); }
       pusle.opdater(dt);
       // I laboratoriet: et kort "Puslespillet ✓" med vejen ned igen, når ryggene har lyst op (stilguiden B16)
       if (!kørerForløb() && tilstand === 'pusle' && pusle.lagt && pusle.test().ryg > 1.4 && !labFærdig) {

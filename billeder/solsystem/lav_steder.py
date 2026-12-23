@@ -24,6 +24,11 @@
 # hvor det findes (ved calderaen og skrænten på Olympus Mons ca. 0,22 km pr. pixel, næsten som kilden). Det hentes
 # først, når flybyen nærmer sig stoppene dér.
 #
+# Gale og Jezero bliver forstørret lidt (ca. 1.778 kildepixel til 2048). Image.BOX er middelværdien, når et kort gøres
+# mindre, men når det gøres større, tager den bare den nærmeste pixel: Så stod hver ottende søjle og række to gange, og
+# hver skråning fik trin, der sås som lodrette striber i lyset (Mount Sharp, rettet 23. december 2026). Derfor vælger
+# højde_udsnit() BICUBIC (en glat kurve gennem kildens pixel), når kortet gøres større. Tjek: tests/vaerktoejer/hoejdekort-hak.py.
+#
 # Kortene dækker præcis stedets grænser i bredde og længde (grader øst), med længden mod højre og nord øverst.
 # Højderne gemmes som kloden (lav_mars.py): 16 bit i rød og grøn, fra HØJDE_MIN til HØJDE_MAX i trin på ca. 3,7 m.
 import sys
@@ -104,6 +109,13 @@ def udsnit(billede, t, grænser, b, h, metode):
     return billede.resize((b, h), metode, box=((v - t[0]) / t[1], (n - t[2]) / t[3], (ø - t[0]) / t[1], (s - t[2]) / t[3]))
 
 
+def højde_udsnit(a, t, grænser, b, h):
+    # Højderne i b × h pixel: middelværdien, når kortet gøres mindre, og en glat kurve, når det gøres større (se øverst)
+    n, s, v, ø = grænser
+    større = (ø - v) / t[1] < b or (s - n) / t[3] < h
+    return np.asarray(udsnit(Image.fromarray(a.astype(np.float32), 'F'), t, grænser, b, h, Image.BICUBIC if større else Image.BOX), np.float64)
+
+
 def boks(x, r):
     # Middelværdien i et vindue på (2r + 1)² pixel
     p = np.pad(x, r + 1, mode='edge').cumsum(0).cumsum(1)
@@ -121,13 +133,13 @@ def højder(grænser, B, H=None, kun_mola=False):
     H = H or B
     mola, tm = læs('mola', grænser)
     if kun_mola:
-        h = np.asarray(udsnit(Image.fromarray(mola[0].astype(np.float32), 'F'), tm, grænser, B, H, Image.BOX), np.float64)
+        h = højde_udsnit(mola[0], tm, grænser, B, H)
         print('højder (MOLA)', h.min(), h.max())
         assert HØJDE_MIN <= h.min() and h.max() <= HØJDE_MAX
         return h
     hrsc, th = læs('hrsc', grænser)
-    a = np.asarray(udsnit(Image.fromarray(mola[0].astype(np.float32), 'F'), tm, grænser, B, H, Image.BOX), np.float64)
-    b = np.asarray(udsnit(Image.fromarray(hrsc[0].astype(np.float32), 'F'), th, grænser, B, H, Image.BOX), np.float64)
+    a = højde_udsnit(mola[0], tm, grænser, B, H)
+    b = højde_udsnit(hrsc[0], th, grænser, B, H)
     # Vinduerne er lige store i km (ca. 7 km og 13 km), uanset hvor skarpt kortet er (0,52 km pr. pixel ved Olympus)
     km = (grænser[0] - grænser[1]) * math.pi * R / 180 / 1000 / H
     r = lambda n: max(1, round(n * 0.521 / km))

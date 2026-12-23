@@ -1,5 +1,7 @@
 # Historik: Solsystemet og Kosmos
 
+**Flyttet 23. december 2026:** **Senest lavet (23. december 2026): Rillerne i lyset på Mars er væk** (nr. 56 i Ikke afprøvet, [før og efter](../../review-3d/hoejdekort-foer-efter.jpg), [koden](../../kode/solsystem.md)). Højdekortenes formindskede udgaver regnes nu af højden selv, for alle kort. Hvad der er set efter pr. sted, og de lodrette striber i Gale, står i [åbne punkter](../../lige-nu/aabne-punkter.md). **Mangler:** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
+
 **Flyttet 23. december 2026:** **Senest lavet (22. december 2026): Ankomsten fra natsiden til Mars, Jupiter og Saturn** (3D-reviewets nr. 4, status **prøve**, nr. 31 i Ikke afprøvet, [koden](../../kode/ankomst.md)). Undervejs blev en gammel fejl fundet og rettet: Kom Titan ind i billedet langt væk, blev hele 3D-billedet sort i testbrowseren. **Mangler:** målingen på Tab A11. Før den: Solens korona (status prøve, målingen er Ikke afprøvet nr. 20).
 
 **Flyttet 22. december 2026:** **Lavet 22. december 2026: Solens korona, buer og zoom** (3D-reviewets nr. 2, Opus xhigh, status **prøve**, [koden](../../kode/solen.md), [før og efter](../../review-3d/2-solen-lavet.jpg)). Stråler, der sidder fast på Solen og langsomt flytter sig, og på pc tre buer af gas, der rejser sig og falder ned. Kornene regnes med 8 naboer i stedet for 27, så zoom koster mindre. **Mangler:** målingen på Tab A11 og Iris Xe (Ikke afprøvet nr. 20). Sporet blev valgt af orkestratoren, fordi Småting var optaget, og kan ændres af jer.

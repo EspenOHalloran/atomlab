@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (højdekortene).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Gale).*
 
-**Senest lavet (23. december 2026): Rillerne i lyset på Mars er væk** (nr. 56 i Ikke afprøvet, [før og efter](../review-3d/hoejdekort-foer-efter.jpg), [koden](../kode/solsystem.md)). Højdekortenes formindskede udgaver regnes nu af højden selv, for alle kort. Hvad der er set efter pr. sted, og de lodrette striber i Gale, står i [åbne punkter](aabne-punkter.md). **Mangler:** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
+**Senest lavet (23. december 2026): Striberne på Mount Sharp i Gale er væk** (nr. 64 i Ikke afprøvet, status **prøve**, [før og efter](../review-3d/gale-striber-foer-efter.jpg)). Kilden var ren: Vores værktøj gjorde kortet større med dobbelte søjler ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). Rettet i `lav_steder.py`, også ved Jezero og i Stå på Mars (Gale). **Mangler stadig fra rillerne (nr. 56):** målingen på Tab A11 (sammen med ankomsten, nr. 31, og Solens korona, nr. 20).
 
 **Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (venter på jeres go, prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 

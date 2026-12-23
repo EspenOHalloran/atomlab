@@ -18,7 +18,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [B. Ny eller ændret tekst med fakta](tjeklister/b-fakta.md) | Før en tekst med tal, datoer, forklaringer eller citater skrives (`/faktatjek`). |
 | [C. Ny regel, beregning eller spillogik](tjeklister/c-regler-og-spillogik.md) | Før en ny regel eller ny spillogik bygges. |
 | [D. Ny del (skærm), eller ændring i start og stop](tjeklister/d-ny-del.md) | Før en ny skærm, et nyt fænomen, nye knapper eller kontakter. |
-| [E. Ny animation, effekt, grafik, kamera eller fælles funktion](tjeklister/e-animation-grafik-kamera.md) | Før ny grafik, shadere, kort, kamerastop, flyvninger eller en ny fælles funktion. |
+| [E. Ny animation, effekt, grafik, kamera eller fælles funktion](tjeklister/e-animation-grafik-kamera.md), med [E2. Kort og landskaber](tjeklister/e2-kort-og-landskaber.md) og [E3. Shadere, lys og skygger](tjeklister/e3-shadere-lys-skygger.md) | Før ny grafik, shadere, kort, kamerastop, flyvninger eller en ny fælles funktion. |
 | [F. Tests](tjeklister/f-tests.md) | Før nye tests skrives, eller når en test fejler. |
 
 ## 2. Rodårsager og fælder
@@ -52,6 +52,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Stå på månerne](erfaringer/staa-paa-maaner.md) | Den fælles motor (trukket ud uden at ændre Mars), højder ud fra skyggerne tjekket ved at lyse dem op igen, stedet ved en klint, startklokken med lange skygger, lyset på is og om natten, startblikket på en smal skærm, og rykkene på tabletten (målerens navne, shaderne bag tæppet, strimlens størrelse ud fra målingerne). |
 | [Skyggerne på månerne](erfaringer/staa-paa-maaner-skygger.md) | Skyggerne glider (bland det gamle og det nye kort, Solens højde lagt til hvert billede) og hopper ikke (blokkenes kort i små skridt), og hvordan skyggerne måles hver for sig med billedet tegnet med og uden. |
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
+| [Blender: modeller og bagt lys](erfaringer/blender.md) | Prøven med Ørsteds bord: Blender i skyen, rummet, messingen spejler, lyset delt i tre, lettere model til tabletten, alfa i WebP, og lys, der er bagt som nul. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 | [Himlen fra rigtige data](erfaringer/himlen.md) | Stjernerne og Mælkevejen: akserne byttet to gange, spejlvendt himmel, vilkårene for Hipparcos og årstider på Mars. |
 | [Glødende baggrunde og glimt](erfaringer/plasma.md) | Plasmaet i Stjerneovnen: hvorfor lyst plasma ligner marmor, gløden på touch, tydelighed målt som farveforskel, og lamper, der lyser på røde og grå kugler. Solens korona og buer, og cellestøj med 8 naboer. |

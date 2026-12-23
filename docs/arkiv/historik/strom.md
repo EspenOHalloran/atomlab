@@ -1,5 +1,12 @@
 # Historik: Strøm og magneter
 
+Flyttet 23. december 2026 (efter prøven med bordet fra Blender):
+
+**Senest lavet (PR 4 "Links og eftersyn", 23. december 2026, status prøve, nr. 57 i [Ikke afprøvet](../../ikke-afproevet.md)):** Delen er hel, og AtomLab fører til den og væk fra den igen.
+- **Ind:** Reaktoren (nyt "Hvordan bliver varmen til strøm?" med "Drej en generator selv"), Batteriet ("Hvad kan strømmen ellers?" og under Faradays citat), Det periodiske system (jern, cobalt, nikkel, kobber og neodym, som har fået sit eget kort i lag), Solstormen og kortet "Hvad er et magnetfelt?" ("Se et magnetfelt"), og Ordbogen. Et link kan åbne et bestemt bord.
+- **Ud:** Kortet om Ørsted fører til hans bog, og kortet om elektronernes fart fører til Batteriet. Understregede ord fører til Ordbogen.
+- **Set igennem** i alle fem størrelser: turens fem trin og de tre borde, også med "Magnetfelt" og ledningen på tværs. Intet skulle rettes. Ydelsen er ikke ændret: Rørene er allerede sat ned på tabletten, og målingen er en del af nr. 57.
+
 Flyttet 23. december 2026 (efter PR 4 "Links og eftersyn"):
 
 **Senest lavet (PR 3b "Elektromagneten og udfordringerne", 23. december 2026, status prøve, nr. 53 i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har tre borde og tre udfordringer.
