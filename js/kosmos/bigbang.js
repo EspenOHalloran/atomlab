@@ -23,7 +23,7 @@ const TETRA = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map((v) => new 
 const TRIN = [
   {
     titel: 'Det første øjeblik',
-    tekst: 'Alt det, vi kan se i universet i dag, var samlet i en ufatteligt varm og tæt tilstand. Så begyndte rummet at udvide sig, alle steder på én gang. Det var alt for varmt til atomer og selv til atomkerner.',
+    tekst: 'Alt det, vi kan se i universet i dag, var samlet i en ufatteligt varm og tæt tilstand. Rummet udvidede sig, alle steder på én gang. Det var alt for varmt til atomer og selv til atomkerner.',
     tid: 'Brøkdele af et sekund', skala: 1.6, radius: 4,
   },
   {
@@ -54,7 +54,7 @@ const TRIN = [
   },
   {
     titel: 'De første stjerner',
-    tekst: 'Tyngdekraften samler gassen i klumper, og de første stjerner tænder. Inde i dem, og når de eksploderer, bliver hydrogen og helium til carbon, oxygen og jern, som Big Bang aldrig nåede at lave..',
+    tekst: 'Tyngdekraften samler gassen i klumper, og de første stjerner tænder. Inde i dem, og når de eksploderer, bliver hydrogen og helium til carbon, oxygen og jern, som Big Bang aldrig nåede at lave.',
     tid: 'Ca. 100-200 millioner år', skala: 7.2, radius: 10.5,
   },
 ];
@@ -100,7 +100,8 @@ export default {
       <p><b>Hvorfor blev neutronerne færre?</b> En fri neutron henfalder til en proton, en elektron og en antineutrino (halveringstiden er ca. 10 minutter). I det første sekund blev neutroner og protoner også hele tiden lavet om til hinanden. Da universet var kølet af, gik det lettest den vej, der giver en proton, fordi neutronen er en smule tungere.</p>
       <p><b>Lettere end i Solen:</b> I Stjerneovnen er det første skridt (proton + proton → deuterium) det sværeste, fordi en proton skal laves om til en neutron. En proton i Solen venter i gennemsnit milliarder af år på det. I Big Bang var der frie neutroner, så proton + neutron → deuterium gik let.</p>
       <p><b>Hvorfor stoppede det ved helium?</b> Der findes ingen stabile kerner med 5 eller 8 nukleoner. Helium-4 plus en proton falder straks fra hinanden, og det gør to heliumkerner (beryllium-8) også. Se det selv i Stjerneovnen. Stjernerne klarer det senere, fordi de har millioner af år og stor tæthed, så tre heliumkerner kan nå at mødes. Big Bang havde kun minutter.</p>
-      <p><b>Navnet:</b> "Big Bang" fandt astronomen Fred Hoyle på i et radioprogram i 1949. Han troede selv ikke på teorien.</p>`,
+      <p><b>Navnet:</b> "Big Bang" fandt astronomen Fred Hoyle på i et radioprogram i 1949. Han troede selv ikke på teorien.</p>
+      <p><b>Hvad var der før?</b> Det ved ingen. Måske begyndte tiden dér, og måske gjorde den ikke. ${gå('gaader:foerbigbang', 'Gåden: Hvad var der før Big Bang?')}</p>`,
     ærligt: '<p>Animationen viser en klump, der vokser. Men Big Bang skete ikke ét sted i et tomt rum. Det var rummet selv, der udvidede sig overalt. Der er også ufatteligt mange flere partikler, og tiden er spolet vildt: En hundredtusindedel af et sekund, 3 minutter og 380.000 år tager her lige lang tid.</p>',
   },
 

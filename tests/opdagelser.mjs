@@ -1777,6 +1777,8 @@ for (const [navn, opsætning] of [
     const ting = [...document.querySelectorAll('#opdBog .gg-brik, #opdBog .gg-næste')].filter((e) => e.offsetWidth).map(r);
     return { højde: Math.round(r(document.querySelector('#opdBog .gg-himmel')).height), knapper: ting.length, inde: ting.every((x) => inde(x) && x.height >= 44) && inde(r(document.querySelector('#opdBog .gg .tg-linje'))), bred: document.documentElement.scrollWidth > innerWidth + 1 };
   });
+  // Vent, til gåden er tonet helt ind (0,32 s, længere når andre tests kører), og mål så (Færre gæt PR 7, fejlede én gang i --ændret)
+  await vent(page, () => document.querySelector('#opdBog').getAnimations({ subtree: true }).every((x) => x.playState === 'finished' || x.effect.getTiming().iterations === Infinity), null, 5000);
   const gg1 = await ggMål();
   await O(() => { const s = atomlabTest.opdagelser.scene(); ['Io', 'Europa', 'Ganymedes', 'Callisto'].forEach((n, i) => s.læg(n, i)); });
   await page.waitForTimeout(300);
