@@ -6,7 +6,7 @@
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsted Ø6, "Om Ørsted"** ([koden](../kode/opdagelser-oersted.md), Opus høj). Bogen er hel. Den sidste side svarer på "Var det et tilfælde?", "Se ringen, Ørsted aldrig så ›" åbner de små nåle i Strøm og magneter, og kortet dér og aluminium i Det periodiske system fører tilbage. Faktatjekket fandt en fejl i drejebogen: Ilt og brint afløste surstof og vandstof ([teksterne](../fakta-videnskabsfolk/oersted-tekster.md) afsnit 4). Status prøve (Ikke afprøvet nr. 68).
+**Senest lavet (23. december 2026): Ørsted Ø6, "Om Ørsted"** ([koden](../kode/opdagelser-oersted.md), Opus høj). Bogen er hel. Den sidste side svarer på "Var det et tilfælde?", "Se ringen, Ørsted aldrig så ›" åbner de små nåle i Strøm og magneter, og kortet dér og aluminium i Det periodiske system fører tilbage. Faktatjekket fandt en fejl i drejebogen: Ilt og brint afløste surstof og vandstof ([teksterne](../fakta-videnskabsfolk/oersted-tekster.md) afsnit 4). Siden er set igennem på skærmbilleder på pc, tablet og telefon, begge veje. Status prøve (Ikke afprøvet nr. 68).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
