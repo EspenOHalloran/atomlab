@@ -495,8 +495,19 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     fl.id === 'den-urolige-naal' && fl.trin.map((x) => x.id).join() === 'kreds,kasser,imellem,under' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '0,0,3,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && [t3, t4].every((x) => x.gæt.valg.every((v) => v.svar))
     && /minus mod nord .*45° mod vest/.test(fl.trin[1].så) && /45° mod øst, og minus er stadig mod nord/.test(t4.så) && /minus mod nord .*27° mod vest/.test(t.FRI.svar.kasser(10))
     && t.TING.map((x) => x.navn).join() === 'glas,træ,metal,vand,sten' && t.TING.every((x) => t3.spørg.includes(x.navn)) && /jern kan ændre/.test(t3.mere) && /kobber/.test(t3.mere));
-  tjek('Ørsteds tur: intet røber ringen (gådens svar) eller nævner magnetfeltet, spørgsmålene røber ikke svaret, og "Det så du" siger, at resten af bogen er på vej',
-    !/magnetfelt|i ring(?!e)|rundt om tråden/i.test(alt) && !/øst|begge|igennem/.test(t4.spørg + t3.spørg + t3.gør + t4.gør) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.every((v) => !v.opslag), alt);
+  tjek('Ørsteds tur: intet røber ringen (gådens svar) eller nævner magnetfeltet, spørgsmålene røber ikke svaret, og fra "Det så du" er gåden den vigtige vej, og resten af bogen er på vej (Ø4)',
+    !/magnetfelt|i ring(?!e)|rundt om tråden/i.test(alt) && !/øst|begge|igennem/.test(t4.spørg + t3.spørg + t3.gør + t4.gør) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej && t.VEJE.veje.filter((v) => v.opslag).map((v) => `${v.tekst}:${v.opslag}:${v.primær}`).join() === 'Find formen:gaaden:true' && t.OPSLAG.at(-1).id === 'gaaden', alt);
+  // Gåden "Fire svar" (Ø4, drejebogen afsnit 6): facit fra Ørsteds tekst holdt op mod fysikken på to måder (ringRetning og strøm × retning
+  // med strømmen mod nord), og kun ringen passer til alle fire pile
+  const { ringRetning } = await import('../js/data/strom.js');
+  const { SVAR, FORMER, GÅDE, KERNESÆTNING, retningMed, passer } = t;
+  const facitFejl = SVAR.filter((x) => { const p = retningMed(x.pil), f = ringRetning(x.y, x.z, t.strømMed(20)); return Math.hypot(p.y - f.y, p.z - f.z) > 1e-9 || Math.hypot(p.y + x.z, p.z - x.y) > 1e-9; }).map((x) => x.id);
+  tjek('Ørsteds gåde: de fire pile fra hans egne linjer passer med feltet om tråden (minus mod nord): under mod vest, over mod øst, øst for den ned og vest for den op, og kun ringen passer til alle fire (lige ind til ingen, samme vej til én)',
+    !facitFejl.length && SVAR.map((x) => `${x.id}:${x.pil}`).join() === 'under:venstre,over:højre,øst:ned,vest:op' && FORMER.map((f) => `${f.id}:${passer(f.id).join('+')}`).join() === 'ind:,samme:over,rundt:under+over+øst+vest', JSON.stringify({ facitFejl, passer: FORMER.map((f) => passer(f.id)) }));
+  const kort = Object.fromEntries(SVAR.map((x) => [x.id, x.kort.join(' ')])), før = JSON.stringify([GÅDE.forord, GÅDE.alt, GÅDE.skilte, GÅDE.linjer.start, GÅDE.linjer.drejer, GÅDE.linjer.alle, SVAR]);
+  tjek('Ørsteds gåde: "Tråden er på vestsiden" hører til nålen øst for den, teksterne før svaret røber ikke ringen, magnetfeltet nævnes ikke, minus står i billedet, og kernesætningen er den fra drejebogen ("passede med")',
+    /vestsiden af nålen: .*trykket ned/.test(kort.øst) && /østsiden af nålen: .*løftet/.test(kort.vest) && /under tråden: .*mod vest/.test(kort.under) && /over tråden: .*mod øst/.test(kort.over) && !/\bring|rundt|cirkel/i.test(før) && !/magnetfelt/i.test(JSON.stringify(GÅDE) + KERNESÆTNING)
+    && /minus/.test(GÅDE.skilte.minus) && readFileSync(PROJEKT + 'docs/drejebog-oersted.md', 'utf8').includes(`"${KERNESÆTNING}"`) && /i ring om tråden/.test(GÅDE.linjer.former.rundt) && !GÅDE.videre, før);
 }
 // Newtons tur (N2, docs/drejebog-newton.md afsnit 5 og 14): banerne regnet ud fra kastet (landingen ved 4-7 km/s, en lukket
 // bane ved 8 på 112 minutter, væk ved 11, grænserne 7,46 og 10,76), stedet undervejs holdt op mod en beregning skridt for
@@ -1747,6 +1758,96 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const uden = await spol(12);
   tjek('Ørsteds laboratorium, "Andre nåle": nåle af messing og glas bliver liggende, også når man drejer dem, men magnetnålen svinger tilbage til 45° mod vest og til nord uden strøm',
     ['messing', 'glas'].every((id) => Math.abs(nå[id].lagt - 50) < 0.1 && Math.abs(nå[id].drejet - 140) < 2 && /ikke magnetisk/.test(nå[id].linje)) && Math.abs(nå.magnet.lagt + 45.3) < 0.5 && Math.abs(nå.magnet.drejet + 45.3) < 0.5 && !uden.lukket && Math.abs(uden.grader) < 0.5, JSON.stringify({ nå, uden: uden.grader }));
+  await ctx.close();
+}
+// Ørsteds gåde "Fire svar" (Ø4): fra "Det så du" til forordet, billedet drejer i én bevægelse fra "set oppefra" til "set langs tråden",
+// nålene drejes med tryk, træk og piletaster, to former passer ikke, og ringen lukker sig, løber og kan drejes med fingeren
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloeb=den-urolige-naal#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
+  await page.evaluate(() => atomlabTest.opdagelser.forløb.tilSlutNu());
+  await læsSlutKort(page, 'opdagelser');
+  await page.click('.færdig-kort button >> text=Find formen');
+  const iGåden = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'gaaden' && atomlabTest.opdagelser.scene()?.tilstand().forord, null, 15000);
+  const g = () => page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
+  const spol = (s) => page.evaluate((x) => { atomlabTest.opdagelser.scene().spol(x); return atomlabTest.opdagelser.scene().tilstand(); }, s);
+  await page.click('#opdBog .ag-forord-knap');
+  const drejning = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(), h = [s.tilstand().højde]; for (let i = 0; i < 56; i++) { s.spol(0.1); h.push(s.tilstand().højde); } return h; });
+  const langs = await g();
+  tjek('Ørsteds gåde: "Find formen" åbner forordet, og billedet drejer i én bevægelse fra "set oppefra" (90°) til "set langs tråden" (0°) uden at hoppe, og så er de fire nåle klar',
+    iGåden && drejning[0] === 90 && drejning.at(-1) === 0 && drejning.every((x, i) => !i || (x <= drejning[i - 1] && drejning[i - 1] - x < 6)) && langs.klar && langs.antal === 0 && await page.locator('#opdBog .oeg-sted:visible').count() === 4, JSON.stringify(drejning.map(Math.round)));
+  // Under: ét tryk (op) er forkert og bliver stående, og tre tryk mere er mod vest. Over: et træk mod højre. Øst og vest: tastaturet
+  const under = page.locator('#opdBog .oeg-sted[data-id="under"]');
+  await under.click();
+  const forkert = await spol(0.8), senere = await spol(1);
+  for (let i = 0; i < 3; i++) await under.click();
+  const rigtig = await spol(0.8);
+  const o = langs.sted.over, c = await page.locator('#opdBog .oeg-kort canvas').boundingBox();
+  await page.mouse.move(c.x + o.x, c.y + o.y);
+  await page.mouse.down();
+  await page.mouse.move(c.x + o.x + 30, c.y + o.y + 4, { steps: 3 });
+  await page.mouse.up();
+  const trukket = await spol(0.8);
+  await page.focus('#opdBog .oeg-sted[data-id="øst"]');
+  await page.keyboard.press('ArrowDown');
+  await page.focus('#opdBog .oeg-sted[data-id="vest"]');
+  await page.keyboard.press('ArrowRight'); // drejer nålen og bladrer ikke
+  const piletast = await g();
+  await page.keyboard.press('ArrowUp');
+  const fire = await spol(0.8);
+  tjek('Ørsteds gåde: et tryk drejer nålen, en forkert ryster, bliver stående og får et vink, tre tryk mere er rigtigt, og et træk og piletasterne drejer også nålen (og bladrer ikke)',
+    forkert.nåle.under.vej === 'op' && !forkert.nåle.under.rigtig && forkert.nåle.under.ryster && /under tråden\. Den går mod vest/.test(forkert.linje) && senere.nåle.under.vej === 'op' && !senere.nåle.under.ryster && rigtig.nåle.under.vej === 'venstre' && rigtig.antal === 1 && /1\saf\s4/.test(rigtig.linje)
+    && trukket.nåle.over.vej === 'højre' && trukket.antal === 2 && piletast.nåle.vest.vej === 'højre' && await page.evaluate(() => atomlabTest.opdagelser.vist().opslag) === 'gaaden' && fire.antal === 4 && fire.del === 1, JSON.stringify({ forkert, senere, rigtig, trukket, piletast, fire }));
+  const former = await spol(1.5);
+  const førRing = await page.evaluate(() => document.querySelector('#opdBog .bog-scene').textContent);
+  await page.click('#opdBog .oeg-form[data-form="ind"]');
+  const ind = await spol(1);
+  await page.click('#opdBog .oeg-form[data-form="samme"]');
+  const samme = await spol(1);
+  await page.focus('#opdBog .oeg-form[data-form="rundt"]');
+  await page.keyboard.press('Enter');
+  const [halv, hel] = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(1); const a = s.tilstand(); s.spol(1.2); return [a, s.tilstand()]; });
+  const slut = await page.evaluate(() => ({ gemt: localStorage.getItem('atomlabOpdagelserGaader') ?? '', ved: document.querySelector('#opdBog .oeg-ved')?.textContent ?? '', næste: document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap')?.offsetWidth > 0 }));
+  tjek('Ørsteds gåde: "Lige ind" passer til ingen og "Den samme vej" til én, "Rundt om tråden" lukker sig først, når linjen er hele vejen rundt, og så er gåden løst, og kernesætningen kommer frem (og ikke før)',
+    former.del === 2 && /Ingen af dem passer/.test(ind.linje) && !ind.løst && /Kun nålen over tråden/.test(samme.linje) && !samme.løst && !halv.lukket && hel.lukket && hel.del === 3 && hel.løst && /Kraften går i ring om tråden/.test(hel.linje) && /oersted/.test(slut.gemt) && /går i ring om ledningen/.test(slut.ved) && !/i ring/.test(førRing) && slut.næste, JSON.stringify({ former, ind, samme, halv, hel, slut }));
+  const svunget = await spol(6);
+  await page.mouse.move(c.x + c.width * 0.6, c.y + c.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(c.x + c.width * 0.6 - 80, c.y + c.height * 0.5 + 40, { steps: 4 });
+  await page.mouse.up();
+  const drejet = await spol(1);
+  await page.click('#opdBog .oeg-oppefra');
+  const oppe = await spol(4);
+  await page.click('#opdBog .tg-igen');
+  const igen = await g();
+  tjek('Ørsteds gåde: bagefter drejer billedet, så ringene langs tråden kan ses, man kan selv dreje det med musen og se det oppefra, ringene løber, og "Prøv igen" begynder forfra uden forordet',
+    svunget.drej > 40 && svunget.højde > 15 && svunget.kører && drejet.drej > svunget.drej + 10 && drejet.højde > svunget.højde + 8 && Math.round(oppe.højde) === 90 && Math.abs(oppe.drej) < 1 && igen.del === 1 && igen.antal === 0 && !igen.forord && igen.klar && /løst den før/.test(igen.linje), JSON.stringify({ svunget, drejet, oppe, igen }));
+  await ctx.close();
+}
+// Gåden på telefonen med "reducer bevægelse": alt i del 1 og 2 kan ses uden at rulle, nålen og ringen er på plads med det samme
+for (const [width, height] of [[844, 390], [360, 640]]) {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('oersted'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.evaluate(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden && !document.querySelector('#opdBog .bog-blad'));
+  await page.tap('#opdBog .ag-forord-knap');
+  const oppe = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(1); const h = s.tilstand().højde; s.spol(3); return [h, s.tilstand().højde]; });
+  const plads = () => page.evaluate(() => {
+    const ramme = document.querySelector('#opdBog > .bog-ramme:not(.bog-blad)').getBoundingClientRect(), side = document.querySelector('#opdBog .tg-side'), felt = document.querySelector('#opdBog .bog-scene');
+    const k = [...document.querySelectorAll('#opdBog .oeg :is(button, .tg-linje)')].filter((e) => e.offsetWidth);
+    return { antal: k.length, ude: k.filter((e) => { const r = e.getBoundingClientRect(); return r.left < ramme.left || r.right > ramme.right + 0.5 || r.top < ramme.top || r.bottom > ramme.bottom + 0.5 || (e.tagName === 'BUTTON' && r.height < 43.5); }).map((e) => e.textContent || e.dataset.id), ruller: Math.max(side.scrollHeight - side.clientHeight, felt.scrollHeight - felt.clientHeight), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const del1 = await plads();
+  await page.tap('#opdBog .oeg-sted[data-id="vest"]');
+  const tryk = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(0.8); const a = s.tilstand(); for (const [id, vej] of [['under', 'venstre'], ['over', 'højre'], ['øst', 'ned']]) s.drejNål(id, vej); s.spol(2); return a; });
+  const del2 = await plads();
+  await page.tap('#opdBog .oeg-form[data-form="rundt"]');
+  const ring = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(3); return s.tilstand(); });
+  const stille = await vent(page, () => !atomlabTest.opdagelser.scene().tilstand().kører, null, 8000);
+  tjek(`Ørsteds gåde på ${width}×${height} med "reducer bevægelse": de fire kort, de fire nåle og de tre former kan ses uden at rulle og er mindst 44 px høje, billedet skifter uden at dreje, og ringen er der med det samme og står stille`,
+    oppe.join() === '90,0' && del1.antal === 10 && del2.antal === 5 && [del1, del2].every((x) => !x.ude.length && x.ruller <= 1 && !x.bred) && tryk.nåle.vest.rigtig && ring.lukket && ring.drej === 0 && ring.højde === 0 && stille, JSON.stringify({ oppe, del1, del2, tryk: tryk.nåle, ring, stille }));
   await ctx.close();
 }
 // Med "reducer bevægelse" på telefon på langs: "Næste ›" lukker kredsen og fylder kasserne i fire trin, og alt er på plads med det samme

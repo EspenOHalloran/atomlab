@@ -587,7 +587,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       spol: (sek) => { for (let i = 0; i < sek / 0.02; i++) glid(0.02); tegn(); knapper(); tegnIgen(); },
       tilstand: () => {
         b = geo();
-        return { forord: Boolean($('.ag-forord')), del, klar: klar(), højde: højde / RAD, drej: drej / RAD, oppe, antal: antal(), form, lukket, løst: erLøst, linje: linje.textContent, W, H, r: b.r,
+        return { forord: Boolean($('.ag-forord')), kører: Boolean(ramme), del, klar: klar(), højde: højde / RAD, drej: drej / RAD, oppe, antal: antal(), form, lukket, løst: erLøst, linje: linje.textContent, W, H, r: b.r,
           nåle: Object.fromEntries(alle.map((x) => [x.id, { vej: vejFor(x), rigtig: x.rigtig, venter: Boolean(x.bedøm), ryster: ur - x.ryst < 0.7 && ur >= x.ryst }])),
           sted: Object.fromEntries(alle.map((x) => [x.id, { x: b.cx + x.z * b.r, y: b.cy - x.y * b.r }])) };
       },

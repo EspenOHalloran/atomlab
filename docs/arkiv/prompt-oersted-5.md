@@ -1,5 +1,7 @@
 # Prompt: Ørsted Ø4, gåden "Fire svar"
 
+*Lavet 23. december 2026 (Ø4). Flyttet hertil bagefter.*
+
 *Skrevet 23. december 2026 efter Ø3b (spor Videnskabsfolkene). Bogens wow (wow 2) og dens kernesætning. Mellemstor opgave, én PR.*
 
 **Model og effort:** Opus, **effort xhigh** (skiftet fra "set oppefra" til "set langs tråden" er svært at ramme første gang, og det er bogens fedeste øjeblik). **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Jeres go 23. december 2026: "Det er fine valg, byg bare videre på Ørsted".
