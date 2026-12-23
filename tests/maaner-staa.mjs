@@ -402,6 +402,16 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('puslespillet: kameraet ser lige ned med nord opad over billedet, som har udsnittets form, og flagerne er ude og drejet', p0.k.vinkel < -89 && (p0.k.kompas < 1 || p0.k.kompas > 359) && Math.abs(p0.p.rect.width / p0.p.rect.height - form) < 0.03
     && p0.p.lagt.every((x) => !x) && p0.p.afstand.every((d) => d > 100) && p0.p.vinkel.every((v) => Math.abs(v) > 20), JSON.stringify(p0));
   await side.screenshot({ path: `${UD}/staa-pusle.png` });
+  // Billedet står over teksten og bjælken, også på en lav skærm med kun grafikken fremme (23. december 2026)
+  const størrelse = side.viewportSize();
+  await side.setViewportSize({ width: 1280, height: 720 });
+  await side.evaluate(() => window.atomlabTest.paneler.skiftKunGrafik('solsystem', true));
+  const over = () => { const p = document.querySelector('#solsystem .maane-pusle').getBoundingClientRect(), b = document.querySelector('#solsystemVindue .vindue-bund').getBoundingClientRect(); return b.height > 20 && p.height > 200 && p.bottom <= b.top; };
+  const fri = await side.waitForFunction(over, null, { timeout: 15000 }).then(() => true, () => false);
+  tjek('puslespillet: billedet dækker ikke teksten under det (1280 × 720, kun grafikken)', fri);
+  await side.evaluate(() => window.atomlabTest.paneler.skiftKunGrafik('solsystem', false));
+  await side.setViewportSize(størrelse);
+  await side.waitForTimeout(800);
   const s0 = await f((t) => t.pusleSkærm(0));
   await side.mouse.move(s0.ring[0], s0.ring[1]);
   await side.mouse.down();
