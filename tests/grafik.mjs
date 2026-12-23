@@ -237,7 +237,11 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   // SMAA's shadere laves på forhånd (forvarmSMAA, 2,5 s efter start), så skiftet til Høj ikke laver nye
   await page.waitForTimeout(5000);
   const programmer = () => page.evaluate(async () => (await import('/js/scene3d.js')).verden.renderer.info.programs.length);
-  const programmerFør = await programmer();
+  // Mælkevejens shader laves først, når dens kort er hentet (ca. 5 s efter start, også uden skiftet til Høj). Derfor
+  // ventes der på kortet, og til der ikke kommer flere.
+  await page.evaluate(async () => { await (await import('/js/stjernehimmel.js')).hentMælkevej(); });
+  let programmerFør = -1;
+  for (let i = 0; i < 15 && programmerFør !== (programmerFør = await programmer()); i++) await page.waitForTimeout(2000);
   const basis = await tilstand();
   tjek('tablet: starter i Basis (pixelRatio 1,5, FXAA, gløden i en fjerdedel)', basis.trin === 'basis' && basis.pr === 1.5 && basis.kanter === 'FXAA' && Math.abs(basis.glød - basis.lærred / 4) <= 1, JSON.stringify(basis));
   await page.evaluate(async () => (await import('/js/scene3d.js')).sætTrin('høj'));

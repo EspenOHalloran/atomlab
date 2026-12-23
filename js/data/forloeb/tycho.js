@@ -54,18 +54,10 @@ export const DEN_NYE_STJERNE = {
     {
       id: 'parallakse',
       kapitel: 'Jorden og Månen',
-      spørg: 'Her er Jorden og Månen, og langt bag dem stjernerne. Hvordan kan Tycho se, om den nye stjerne er tæt på?',
-      gæt: {
-        // Svarene står alene i rækken. "Flyt Tycho" kommer først efter gættet (js/forloeb.js)
-        alene: true,
-        valg: [
-          { tekst: 'Han måler lyset', svar: 'Det siger ikke nok: Et lille lys tæt på kan være lige så klart som et stort lys langt væk.' },
-          { tekst: 'Det kan man ikke', svar: 'Jo, det kan man. Det virker ligesom med tommelfingeren.' },
-          { tekst: 'Han ser, om den hopper', svar: 'Rigtigt gættet!' },
-        ],
-      },
+      // Intet gæt (Færre gæt PR 7, stilguiden B4): Tegningen svarer lige efter
+      spørg: 'Her er Jorden og Månen, og langt bag dem stjernerne. Hopper den nye stjerne ligesom tommelfingeren, når Tycho ser den fra et andet sted?',
       // Med mærkernes ord (Månen og Den nye stjerne i tegningen). Det, man skal se, står som mærke under tegningen
-      gør: 'Tryk på Flyt Tycho, og se på Månen og Den nye stjerne.',
+      gør: 'Tryk på Flyt Tycho, og hold øje med Månen og Den nye stjerne.',
       // Månens parallakse er ca. 57′ (58½′ lige under Månen, n56-n57), og Månen er ca. ½° bred
       så: 'Månen er tæt på, så den hopper næsten en grad, omtrent to gange sin egen bredde. Den nye stjerne hopper ikke, så den må være langt væk, ude mellem stjernerne.',
       // B20: hvorfor Månen hopper. Til siden flytter han sig én jordradius (ca. 6.400 km, nedad tæller ikke), og Månen er
@@ -102,17 +94,13 @@ export const DEN_NYE_STJERNE = {
       id: 'falmer',
       kapitel: 'Stjernen falmer',
       // Først sætningen om scenen: linjen under skyderen siger "Klarere end Venus og Jupiter" i november 1572
-      spørg: 'I november 1572 er den klarere end Venus og Jupiter. Hvad sker der med den måned for måned?',
-      gæt: {
-        valg: [
-          { tekst: 'Den lyser som før', svar: 'Nej. I maj 1573 var den kun så klar som en almindelig stjerne.' },
-          { tekst: 'Den flytter sig', svar: 'Nej. Den blev på sin plads mellem stjernerne. Kun lyset ændrede sig.' },
-          { tekst: 'Den falmer og skifter farve', svar: 'Rigtigt gættet!' },
-        ],
-      },
-      gør: 'Træk månederne frem til begyndelsen af 1574.',
+      spørg: 'I november 1572 er den klarere end Venus og Jupiter. Bliver den ved med det?',
+      gør: 'Træk månederne frem til begyndelsen af 1574, og hold øje med lyset og farven.',
       // Supernova af type Ia: en hvid dværg (fakta afsnit 6). "En stjerne, der eksploderede" er ærligt nok her
       så: 'Den falmer fra hvid som Jupiter til rød som Aldebaran og bleg som Saturn, og så er den væk. I dag ved vi, at det var en stjerne, der eksploderede: en supernova.',
+      // (fra to af svarene på gættet, der gik ud i Færre gæt PR 7) Maj 1573: som stjerner af anden størrelse (n61)
+      mereSpørg: 'Flyttede den sig imens?',
+      mere: 'Den blev på sin plads mellem stjernerne hele tiden, kun lyset og farven ændrede sig. I maj 1573 var den kun så klar som de klareste stjerner i Cassiopeia.',
       ord: ['supernova'],
     },
   ],

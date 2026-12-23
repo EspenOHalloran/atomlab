@@ -79,9 +79,9 @@ export const LIGE_HURTIGT = {
       spørg: 'Batteriet på vægten får en lampe på 100 W til at lyse i en time. Lys og varme forsvinder ud i rummet. Bliver batteriet og lampen lettere?',
       gæt: {
         valg: [
-          { tekst: 'En lillebitte smule', svar: 'Rigtigt gættet!' },
-          { tekst: 'Nej, lys vejer intet', svar: 'Lys og varme er energi, og energi har masse. Så batteriet og lampen bliver lettere.' },
-          { tekst: 'Så man kan mærke det', svar: 'Nej, det er alt for lidt til at kunne mærkes eller vejes.' },
+          // Kun ét svar er rigtigt (Færre gæt PR 7, stilguiden B4). Så siger hvorfor
+          { tekst: 'Nej', svar: 'Det ville man tro, for forskellen er alt for lille til at mærke eller veje.' },
+          { tekst: 'Ja, en lille smule', svar: 'Rigtigt gættet!' },
         ],
       },
       // Med mærkets ord ("Lettere: 0 g" under vægten, B20)
@@ -99,17 +99,12 @@ export const LIGE_HURTIGT = {
       id: 'gps',
       kapitel: 'Uret højt oppe (1915)',
       // Ikke "derfor falder æblet" (fælden: gælder kun langsomme ting i svag tyngde). B20 (30. november 2026): kortere, og
-      // først de to ure i scenen. 1915 står i scenens overskrift og Einstein i kernesætningen
-      spørg: 'Et ur på jorden, et i en satellit, der farer af sted. Tunge ting krummer rumtiden, så tæt på Jorden går tiden langsommere. Hvilket går hurtigst ved GPS?',
-      gæt: {
-        valg: [
-          { tekst: 'Uret på jorden', svar: 'Lavt nede, ja. Men ved GPS vinder satellittens ur.' },
-          { tekst: 'Satellittens ur', svar: 'Rigtigt gættet!' },
-          { tekst: 'Lige hurtigt', svar: 'Nej, de skiller sig ud hver dag, bare lidt.' },
-        ],
-      },
+      // først de to ure i scenen (de står i tegningen). 1915 står i scenens overskrift og Einstein i kernesætningen
+      // Intet gæt (Færre gæt PR 7, stilguiden B4): To virkninger trækker hver sin vej, så Spørg siger dem begge, og urene
+      // viser, hvornår højden vinder (fra ca. 3.200 km)
+      spørg: 'Farten får satellittens ur til at gå langsommere. Men Jorden krummer rumtiden, så tiden går hurtigere højt oppe. Hvad betyder mest ved GPS?',
       // Med mærkets ord ("GPS, 20.200 km" på højdeskalaen, B20)
-      gør: 'Træk satellitten op til GPS, og se urene.',
+      gør: 'Træk satellitten op til GPS, og se, hvornår dens ur kommer foran.',
       // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen. B20 (30. november
       // 2026): hvorfor står i Så ("højden betyder mere end farten"), og tallene +45 og −7 står i scenen under tegningen.
       // Intet "Hvorfor …?" her: Med knappen blev bogens lærred 120 px højt på en telefon på højkant (testen opdagelser).

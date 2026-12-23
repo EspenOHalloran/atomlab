@@ -1,16 +1,17 @@
 # Orkestratoren: status
 
-*Opdateret 23. december 2026 kl. 02.10 (dansk tid) af orkestrator (12), session_01VDmQu9z2dKk94Ra3QntHpu, led 6 af 8, som følger [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md). Afløseren: [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
+*Opdateret 23. december 2026 kl. 07.35 (dansk tid) af orkestrator (13), session_01VDmQu9sgNoS3QkgWCKqAmW, led 7 af 8, som følger [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md). (14), session_01VDmQuBeGHRqDtiqCT1occF, er led 8 og kan hverken starte sessioner eller bestille tjek (`send_later` afvises, set kl. 05.05). Derfor er (13) bedt om at beholde sine tjek, og (14) svarer på sessionernes beskeder. Start selv en ny med samme prompt, når I er vågne: [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md). Regler: [prompt-orkestrator.md](prompt-orkestrator.md). Det ældre står i [arkiv/orkestrator-status-dec-2026.md](arkiv/orkestrator-status-dec-2026.md). Hold filen under ca. 5 KB.*
 
 ## Hvad kører, og hvad venter
 - **Byg mest muligt til 23. december kl. ca. 19.25 (jeres ord 22. december):** ordret og køen øverst i [koereplan.md](koereplan.md). Hold altid tre sessioner i gang, og hav altid sikkerhedstjek bestilt, også om natten.
-- **Kører (23. december kl. 02.10 dansk tid, tre af tre pladser).** Forbrugsgrænsen stoppede alle fra kl. ca. 00.05 til 02.00. De er sat i gang igen:
-  - Forløb · Færre gæt PR 4, kun tests og merge (ny session, den gamle var over 280.000 tokens): session_01VDmQuAJYMfo2DXM5Lkefam, `claude/faerre-gaet-4`, prøve nr. 33.
-  - Lys og farver · PR 4b (eftersynet, det sidste i delen): session_01VDmQu8GZEJv5E568xNkUq9, `claude/lys-4b`, prøve nr. 37 (evt. 38). Slutkortet: valg A er givet.
-  - Videnskabsfolkene · Newton N3b "To ure": session_01VDmQu8e72wRBEFUkypogJU, `claude/newton-n3b`, prøve nr. 39.
+- **Kører (23. december kl. 07.35 dansk tid):** intet. (13) starter ikke mere, før brugeren har skrevet: Resten af ugens forbrug (84 % brugt kl. 05.39) gemmes til Lys og farver PR 4b, Newton N5 og rettelser efter brugerens prøver.
+- **Newton N5 venter på jeres go til et domæne:** `iiif.wellcomecollection.org` og `wellcomecollection.org` (tegningen fra 1728) er lukket i miljøet. Archive.org er åben. Færre gæt PR 7 er merget, så N5 kan starte ([prompt-newton-5.md](prompt-newton-5.md)).
+- **Venter på jer: Lys og farver PR 4b, del 2,** session_01VDmQuB9vU323C8K2r2e3rK, `claude/lys-4b`, prøve nr. 37 (evt. 38). (13) afbrød den ved en fejl, og kun I kan sætte den i gang: skriv "fortsæt" i dens chat. Første del er pushet.
+- **Forbruget:** ugegrænsen var 84 % brugt kl. 05.39 og nulstilles først 24. december kl. 22.00 dansk tid.
+- **Merget af (13) i nat:** Færre gæt PR 4-7 (#822, #826, #829 og #836, nr. 33, 41, 43 og 45, hele rækken er lavet), gåden om mørk energi (#823, nr. 40), Newton N3b, N4 og N4b (#825, #828 og #833, nr. 39 og 42), gåden "Hvad var der før Big Bang?" (#832 og #835, nr. 44) og grafik-testen (#827).
 - **Merget af (12) i nat:** Lys PR 3a (#813, nr. 32), Newton N2 (#814, nr. 30), Ankomsten på Mars, Jupiter og Saturn (#815, nr. 31) Lys PR 3b (#816, nr. 34), PR 3c (#818, nr. 36) og PR 4a (#819, nr. 37) og Newton N3 (#820, nr. 35). #819 og #820 blev afvist i sessionerne og merget af orkestratoren efter jeres regel.
-- **Merget efter jeres ord "ja, merge både 808 og 806":** Færre gæt PR 3 (#808, prøve nr. 27) og Gåde 6 (#806, prøve nr. 26). Næste ledige nummer på prøvelisten: 40.
-- **Næste, når en plads bliver fri:** køen står i [prompt-orkestrator-22dec-13.md](prompt-orkestrator-22dec-13.md).
+- **Merget efter jeres ord "ja, merge både 808 og 806":** Færre gæt PR 3 (#808, prøve nr. 27) og Gåde 6 (#806, prøve nr. 26). Næste ledige nummer på prøvelisten: 46.
+- **Næste, når en plads bliver fri:** køen står i [prompt-orkestrator-23dec-14.md](prompt-orkestrator-23dec-14.md).
 - **Jeres ord til natten (22. december kl. ca. 22.15):** "Jeg går i seng nu. Du er chefen. Du træffer beslutninger hvis nødvendigt." Rammerne står i [prompt-orkestrator-22dec-12.md](prompt-orkestrator-22dec-12.md).
 - **Merget 22. december om aftenen:** Kosmos' forside (#801, prøve nr. 24), Newtons drejebog (#802) Lys og farver PR 1 (#804, prøve nr. 25) Newtons forside (#807, prøve nr. 29) og Lys og farver PR 2 (#810, prøve nr. 28).
 - **Spørgsmål til jer:** de nye gæt (bygget i N2) eller dem fra 17. november i Newtons tur ([videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).

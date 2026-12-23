@@ -412,7 +412,8 @@ export function lavOverblikForløb(api) {
         if (api.dato() >= årStart + ÅR_J - 1) rundt = true;
         tegnHaler();
       }
-      tegnTællere(trin === 'rundt' && fase !== 'gæt');
+      // Tællerne kommer, når året begynder at gå (alle på 0 dækker de hinanden, når Merkur og Jorden står tæt)
+      tegnTællere(trin === 'rundt' && api.dato() >= årStart + 1);
       if (trin === 'dyk') {
         if (dyk) visAfstand(dt);
         if (dyk === 'nede' && (nedeTid += dt) > AFSTAND_S) afstandLag.hidden = true; // (den dækker Jordens underkant)

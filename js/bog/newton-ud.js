@@ -40,6 +40,31 @@ const STJERNER = (() => {
   return Array.from({ length: 64 }, () => [t() * 2 - 1, t() * 2 - 1, 0.6 + 0.8 * t() ** 2]);
 })();
 
+// Månen: en kugle af streger med de mørke have, tegnet én gang til sit eget lærred (midten er 1,05 r). Bruges i
+// forstørrelsesglasset og i "To ure" (js/bog/newton-ure.js)
+const HAVE = [[-0.3, -0.34, 0.34, 0.3], [0.2, -0.3, 0.26, 0.22], [0.42, 0.02, 0.24, 0.3], [-0.46, 0.12, 0.26, 0.36], [0.62, -0.32, 0.12, 0.14]];
+const hav = (x, y) => HAVE.reduce((m, [hx, hy, b, h]) => Math.max(m, 1 - Math.hypot((x - hx) / b, (y - hy) / h)), 0);
+export function lavMåne(r, dpr, { streger, F }) {
+  const c = document.createElement('canvas');
+  c.width = c.height = Math.ceil(2.1 * r * dpr);
+  const m = c.getContext('2d');
+  m.setTransform(dpr, 0, 0, dpr, 1.05 * r * dpr, 1.05 * r * dpr);
+  m.beginPath();
+  m.arc(0, 0, r, 0, TAU);
+  m.fillStyle = F.PAPIR;
+  m.fill();
+  m.fillStyle = F.BLÆK;
+  const skygge = (x, y) => glat(0.35, 1.15, Math.hypot(x + 0.35, y + 0.4) * 0.72);
+  streger(m, r, 0, 2, (x, y) => 0.1 + 0.55 * skygge(x, y), 0);
+  streger(m, r, 0.9, 1.9, (x, y) => 0.75 * glat(0, 0.4, hav(x, y)) + 0.3 * glat(0.55, 1, skygge(x, y)), 0);
+  m.beginPath();
+  m.arc(0, 0, r, 0, TAU);
+  m.strokeStyle = F.BLÆK;
+  m.lineWidth = 1.1;
+  m.stroke();
+  return { c, r, dpr };
+}
+
 export function lavUd({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, vink, sig }) {
   const { lavStik, streger, tekst, sten, skær, pk, F } = klods;
   const a = {
@@ -254,32 +279,9 @@ export function lavUd({ felt, g, rolig, tekster, mål, klods, tegnIgen, rørt, v
     }
     g.globalAlpha = 1;
   }
-  // Månen i forstørrelsesglasset: en kugle af streger med de mørke have, tegnet én gang
-  const HAVE = [[-0.3, -0.34, 0.34, 0.3], [0.2, -0.3, 0.26, 0.22], [0.42, 0.02, 0.24, 0.3], [-0.46, 0.12, 0.26, 0.36], [0.62, -0.32, 0.12, 0.14]];
-  const hav = (x, y) => HAVE.reduce((m, [hx, hy, b, h]) => Math.max(m, 1 - Math.hypot((x - hx) / b, (y - hy) / h)), 0);
-  function lavMåne(r, dpr) {
-    const c = document.createElement('canvas');
-    c.width = c.height = Math.ceil(2.1 * r * dpr);
-    const m = c.getContext('2d');
-    m.setTransform(dpr, 0, 0, dpr, 1.05 * r * dpr, 1.05 * r * dpr);
-    m.beginPath();
-    m.arc(0, 0, r, 0, TAU);
-    m.fillStyle = F.PAPIR;
-    m.fill();
-    m.fillStyle = F.BLÆK;
-    const skygge = (x, y) => glat(0.35, 1.15, Math.hypot(x + 0.35, y + 0.4) * 0.72);
-    streger(m, r, 0, 2, (x, y) => 0.1 + 0.55 * skygge(x, y), 0);
-    streger(m, r, 0.9, 1.9, (x, y) => 0.75 * glat(0, 0.4, hav(x, y)) + 0.3 * glat(0.55, 1, skygge(x, y)), 0);
-    m.beginPath();
-    m.arc(0, 0, r, 0, TAU);
-    m.strokeStyle = F.BLÆK;
-    m.lineWidth = 1.1;
-    m.stroke();
-    return { c, r, dpr };
-  }
   function glas(b, x, y) {
     const { ur, dpr } = mål(), r = Math.round(b.lup * 0.7), t = ur - a.glimt;
-    if (måne?.r !== r || måne.dpr !== dpr) måne = lavMåne(r, dpr);
+    if (måne?.r !== r || måne.dpr !== dpr) måne = lavMåne(r, dpr, { streger, F });
     const puls = t < 1.2 && !rolig ? 1 + 0.22 * Math.sin(Math.min(1, t / 0.5) * Math.PI) * (1 - t / 1.2) : 1;
     g.save();
     g.translate(x, y);

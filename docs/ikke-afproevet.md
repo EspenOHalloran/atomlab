@@ -65,7 +65,7 @@
   - *Hvor:* Biblioteket › Gåderne › "Hvor blev antistoffet af?" (eller en anden gåde).
   - *Gør:* Tag hele kortet. Gå videre med "Næste ›" uden at gætte ved "Målt eller gæt?", og tag det så igen, hvor I gætter. Tryk på alle tre måder i trin 3.
   - *Se efter:* Føles det bedre end før? Savner I at gætte i trin 1? Er det tydeligt, at første tryk på "Næste ›" viser svaret, og at man kan trykke på flere måder?
-  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+  - *Godt nok:* Ingen er i tvivl om, hvad der er rigtigt, og ingen sidder fast. Svaret afgør sammen med de tre ture, om resten af turene laves om (PR 3-7 i [planen](arkiv/plan-faerre-gaet.md)).
 - **14. Plasmaet i Stjerneovnen og glimtene (Tab A11, Iris Xe og jeres søn, ca. 10 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#fusion, så Reaktoren og Værkstedet.
   - *Gør:* Skru temperaturen helt op, tryk "Nulstil", hold fingrene på skærmen og drej i 30 s, og tryk "Kopiér". Slå så kontakten "Plasmaet" i måleren fra, og gør det igen. Skru ned til 15, og tryk "Vis mig". Spalt en urankerne i Reaktoren, og byg et nyt grundstof i Værkstedet.
@@ -86,7 +86,7 @@
   - *Gør:* Lad ham tage turen selv, og sig ingenting. Der er nu kun ét gæt i hver tur, i trin 3.
   - *Se efter:* Læser han den fede linje og kigger på det, den siger ("hold øje med de to kugler"), eller trykker han bare "Næste ›"? Gætter han i trin 3, og bliver han overrasket? Går han i stå et sted?
   - *Spørg bagefter:* Hvad gør et atom til helium? Hvordan ved man, at der er et hav under isen? Hvorfor forsvandt Saturns arme? Ville du have haft flere spørgsmål undervejs?
-  - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](plan-faerre-gaet.md)).
+  - *Godt nok:* Han kan svare på spørgsmålene til de ture, han tog, og I er aldrig i tvivl om, hvilket svar der var rigtigt. Svaret afgør sammen med nr. 13, om de andre ture laves om (PR 3-7 i [planen](arkiv/plan-faerre-gaet.md)).
 - **18. Ture-kortet, Portalen (Tab A11 og telefonen A56, ca. 5 min):**
   - *Hvor:* Menuen, det sidste ikon i docken (den bugtede vej med stjernen).
   - *Gør:* Tryk "Overrask mig" tre gange på kortet og én gang fra en anden verden, og tryk så Start. Gå tilbage, og drej ringen forbi kortet et par gange.
@@ -181,6 +181,12 @@
   - *Se efter:* Gør han det, den hvide linje siger, i trinene uden gæt, eller trykker han bare "Næste ›"? Åbner han "Hvorfor …?"? Går han i stå et sted?
   - *Spørg bagefter:* Hvad er det, der brænder i et stearinlys? Hvad gør du, hvis der går ild i olien i en gryde?
   - *Godt nok:* Han siger dampen (ikke vægen) og låget (aldrig vand), og I er aldrig i tvivl om, hvilket svar der var rigtigt.
+- **33. Færre gæt i Kvantefysik og Batteriet (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fire ture har nu 2 gæt i stedet for 4-5. Tager I nr. 7 og 8, er "Atomets toner" og Batteriet med dér.*
+  - *Hvor:* Kvantefysik, turen "Prikker bliver til striber" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Gennem bakken".
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Ser han i trin 5, at striberne forsvinder, når måleren tændes, selvom der ikke er noget at gætte på? Læser han spørgsmålet, eller trykker han bare på knappen? Åbner han "Hvorfor …?"?
+  - *Spørg bagefter:* Hvad sker der med striberne, når man måler? Hvorfor kommer en kugle ikke gennem bakken, når en proton kan?
+  - *Godt nok:* Han kan svare på det første med egne ord og savner ikke de gæt, der er væk.
 - **35. Newtons tur, trin 3 "Ud til Månen" (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, samtidig med nr. 30):** *Man trækker stenens ring ud, og billedet zoomer 56 gange ud, til stenen glider ind i Månen.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "Ud til Månen".
   - *Gør:* Lad ham selv trække i den lyseblå ring. Lad ham lege i laboratoriet uden at nævne kontakten "Tyngde".
@@ -193,3 +199,45 @@
   - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
+- **45. Færre gæt i turene i Bøgerne (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fire ture (Tycho, Rømer, Einstein og Galilei) har nu 1-2 gæt i stedet for 3.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Galileis bog, "Begynd ›". Har han lyst til en mere, så Rømers bog.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Er han i tvivl om, hvad der spørges om den 8. januar (trin 2)? Finder han selv "Start uret" hos Rømer (trin 4), og venter han på Io? Tager han Tychos tur: Er svaret i trin 4 en overraskelse, eller vidste han det fra trin 3?
+  - *Spørg bagefter:* Hvordan fandt Galilei ud af, at de små stjerner gik rundt om Jupiter? Hvorfor kom Io for sent?
+  - *Godt nok:* Han siger, at stjernerne flyttede sig fra nat til nat, og at lyset skulle rejse længere.
+- **43. Færre gæt i turene i Rummet (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-6.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, turen "Stå på månerne" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Hvordan kan det ske?" i Kosmos under Tid.
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Opdager han selv fontænerne, når han lander på Enceladus (trin 3)? Forstår han puslespillet i trin 2 uden gættet først? Når han at se myonerne gå i stykker, før han trykker "Med Einstein"?
+  - *Spørg bagefter:* Hvad er søerne på Titan lavet af? Hvorfor synker isen dér?
+  - *Godt nok:* Han siger metan (ikke vand), og at isen er tungere end søen. Går han i stå, eller trykker han bare "Næste ›" hele vejen, så sig det til os.
+- **41. Færre gæt i turene i Liv (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-4.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#liv, turen "Hvad står der i opskriften?" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Fejlen, der hjalp".
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
+  - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
+  - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
+- **42. Newtons gåde "Månetesten", hele gåden (Tab A11 og telefonen, ca. 5 min, med jeres søn, uden hjælp, lige efter nr. 39):** *Status prøve. Først finder man ud af, hvor meget svagere tyngden er ude ved Månen. Så finder man ud af, hvor langt væk Månen er.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, turen til ende, og så "Månetesten" (side 3 af 3).
+  - *Gør:* Lad ham læse forordet og prøve brikkerne selv. Tryk så på "Hvor langt væk er Månen? ›", og lad ham trække Månen langs linealen. Sig ikke, hvad der passer. Åbn til sidst "Se regnestykket" sammen.
+  - *Se efter:* Trækker han, eller trykker han på navnene? Forstår han, hvad de to streger viser, også når billedet zoomer ind på enderne? Kan han ramme både Vendelin og Kopernikus med en finger på telefonen? Føles del 2 som en leg eller som lektier? Læser han regnestykket?
+  - *Spørg bagefter:* Hvor meget svagere er tyngden ude ved Månen? Hvad skete der med stregerne, når Månen kom længere væk? Hvordan ved vi, at det er den samme kraft?
+  - *Godt nok:* Han kan sige, at tyngden er 60 · 60 gange svagere, når man er 60 gange så langt væk, og at stregerne kun passer, når Månen er ca. 60 jordradier væk.
+- **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
+  - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.
+  - *Se efter:* Ser han på begge sider, eller kun på den ene? Opdager han, at stregerne er lige lange, før de glider sammen? Læser han "Hvorfor et minut og et sekund?"
+  - *Spørg bagefter:* Hvordan vidste Newton, at det er den samme kraft? Falder Månen lige så hurtigt som stenen?
+  - *Godt nok:* Han siger, at Månen falder lige så langt på et minut som stenen på et sekund. Tror han, at Månen falder langsomt ned mod Jorden, eller siger øjeblikket ham ingenting, så skal trinet laves om (det er det mest usikre i bogen).
+- **40. Gåden "Hvorfor udvider Universet sig hurtigere og hurtigere?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Galakserne suser fra hinanden, til der er tomt om os.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, den sidste gåde til højre på skinnen ("Mørk energi").
+  - *Gør:* Lad ham selv trykke »Slip dem løs« og tage alle tre trin. Lad ham prøve de to knapper i trin 2.
+  - *Se efter:* Ser han, at de farvede galakser kommer længere ud end de hvide prikker? Hvad siger han, når de suser forbi? Kører det glat? Kan skiltene læses på telefonen?
+  - *Spørg bagefter:* Hvad regnede forskerne med, og hvad så de i stedet? Er det målt eller et gæt, at den mørke energi bliver svagere?
+  - *Godt nok:* Han kan sige, at det går hurtigere og hurtigere, at det er målt, og at ingen ved, hvad der skubber.
+- **44. Gåden "Hvad var der før Big Bang?" (Tab A11 og telefonen på højkant, ca. 5 min, med jeres søn, uden hjælp):** *Ny gåde med 3D: Man spoler Universet baglæns, til hele himlen gløder.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#gaader, den sidste gåde til højre på skinnen ("Før Big Bang").
+  - *Gør:* Lad ham selv finde ud af at trække i billedet, og lad ham tage alle tre trin. Lad ham trække videre, når håndtaget stopper.
+  - *Se efter:* Trækker han med fingeren, eller trykker han på »Spol baglæns«? Hvad siger han, når himlen begynder at gløde? Ser han alle tre bud? Kører det glat ved væggen og i tågen?
+  - *Spørg bagefter:* Hvor langt tilbage kan man se? Hvad var der før Big Bang?
+  - *Godt nok:* Han kan sige, at man kan følge Universet tilbage til det første sekund, og at ingen ved, om der var noget før. Siger han, at et af de tre bud er det rigtige, så skal trin 2 laves om.

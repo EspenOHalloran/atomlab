@@ -15,17 +15,19 @@ import { HVORFOR } from '../js/data/hvorfor.js';
 import { readFileSync } from 'node:fs';
 import { PLANETER_PR_ÅR, EXOPLANETER_I_ALT, EXOPLANETER_DATO, afstandeFor, planeterFor } from '../js/data/exoplaneter.js';
 import { SMÅKLODER, periheliumRetning } from '../js/data/planet9.js';
+import { STOP, VÆG, SEKUNDET, KANT, tidVed, afstand, temperatur } from '../js/data/foerbigbang.js';
+import { I_DAG, målt, kunTyngde, svagere, fartAf } from '../js/data/moerkenergi.js';
 import { SIDE as OVERBLIK } from '../js/data/sider/overblik.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
 
 // ---------- Uden browser: teksterne ----------
 const kort = GÅDER.filter(bygget);
-tjek(`otte gåder i oversigten, de to om liv skilt ad, og alle otte er bygget (${kort.map((g) => g.id).join()})`,
-  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119' && kort.length === 8);
+tjek(`ni gåder i oversigten, de to om liv skilt ad, og alle ni er bygget (${kort.map((g) => g.id).join()})`,
+  GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119,moerkenergi,foerbigbang' && kort.length === 10);
 const ord = (t) => t.split(/\s+/).filter(Boolean).length;
 // "ca." og datoer som "12. november" slutter ikke en sætning
-const sætninger = (t) => t.replace(/\bca\./g, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
+const sætninger = (t) => t.replace(/\bca\./gi, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
 const fejlTekst = [];
 for (const g of kort) {
   if (g.trin.length !== 3) fejlTekst.push(`${g.id}: ${g.trin.length} trin`);
@@ -194,7 +196,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
     /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:overblik');
 }
 tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver med et kort navn',
-  påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,liv,planet9,sorthul,moerktstof' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
+  påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,liv,planet9,sorthul,moerktstof,moerkenergi,foerbigbang' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));
 
 // Gåde 6 (22. december 2026): grundstof 119. Tallene, forbeholdene og stregerne (docs/fakta-gaader-grundstof119.md)
 {
@@ -210,13 +212,61 @@ tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver 
     linjer.every((l) => l && ord(l) <= 28) && sætninger(g.ven) === 1 && sc.ærligt.includes(STREG_FORKLARING), linjer.filter((l) => ord(l) > 28).join(' | '));
 }
 
+// Mørk energi (23. december 2026): kurverne og forbeholdene (docs/fakta-gaader-moerk-energi.md)
+{
+  const g = GÅDER.find((x) => x.id === 'moerkenergi');
+  const sc = g.scene;
+  const alt = JSON.stringify(g);
+  const nær = (a, b, d = 0.01) => Math.abs(a - b) <= d;
+  tjek('Mørk energi: afstandene passer med tabellen (i dag 1 og 0,862, om 26 mia. år 4,76, 1,75 og 2,98)',
+    nær(målt(I_DAG), 1, 0.002) && nær(kunTyngde(I_DAG), 0.862, 0.002) && nær(målt(40), 4.76) && nær(kunTyngde(40), 1.75) && nær(svagere(40), 2.98) && nær(målt(5), 0.447) && svagere(I_DAG) === målt(I_DAG),
+    [målt(I_DAG), kunTyngde(I_DAG), målt(40), kunTyngde(40), svagere(40)].join());
+  const f = (T) => fartAf(målt, T);
+  tjek('Mørk energi: farten falder før ca. 7,7 mia. år og stiger bagefter, kun tyngdekraft bremser hele tiden, og "svagere" topper',
+    f(3) > f(5) && f(5) > f(7.4) && f(8) < f(10) && f(10) < f(I_DAG) && nær(f(I_DAG), 1) && nær(fartAf(kunTyngde, I_DAG), 0.6) && fartAf(kunTyngde, 30) < fartAf(kunTyngde, 14)
+    && fartAf(svagere, 25) > fartAf(svagere, 16) && fartAf(svagere, 25) > fartAf(svagere, 40));
+  tjek('Mørk energi: sporet er et spor og ikke et fund, 4,2 sigma står kun med, at det faldt til 3,2, og "opdaget" står på trin 2',
+    g.trin[1].gæt.valg.every((v) => /et spor/.test(v.efter) && /ikke sikkert nok til at være et fund/.test(v.efter)) && !/4,2/.test(JSON.stringify([g.trin, sc, g.ærligt, g.slut, g.ven]))
+    && /faldt 4,2 til 3,2/.test(g.nørd) && g.trin[1].hvorfor === 'opdaget' && !HVORFOR.opdaget.nørd.includes('4,2') && !/har vist, at (den )?mørke? energi/.test(alt));
+  const linjer = [sc.start, sc.hvide, sc.hvideSlut, sc.rigtige, sc.iDag, sc.fremtid, sc.tomt, sc.kant, sc.stærk, sc.svagere, sc.desi];
+  tjek('Mørk energi: scenens linjer er korte (højst 28 ord), linjerne før svaret siger ikke, at farten stiger (A6), om er højst 240 tegn, og de ærlige forbehold står der',
+    linjer.every((l) => l && ord(l) <= 28) && ![sc.start, sc.hvide, sc.hvideSlut, g.om, g.trin[0].fortæl].some((l) => /stiger|hurtigere og hurtigere|skubber/.test(l)) && g.om.length <= 240 && sætninger(g.ven) === 1
+    && sc.ærligt.includes(STREG_FORKLARING) && /ikke Universets midte/.test(sc.ærligt) && /regnet ud, ikke målt/.test(sc.ærligt), `${g.om.length}`);
+  tjek('Mørk energi: Ordbogen, Hvid dværg og kortet om mørkt stof peger på gåden', LINKS.moerkenergi?.gaa?.[0] === 'gaader:moerkenergi'
+    && kilde('hviddvaerg').includes('gaader:moerkenergi') && GÅDER.find((x) => x.id === 'moerktstof').nørd.includes('gaader:moerkenergi'));
+}
+
+// Før Big Bang (23. december 2026): tabellen, forbeholdene og de tre bud (docs/fakta-gaader-foer-big-bang.md)
+{
+  const g = GÅDER.find((x) => x.id === 'foerbigbang');
+  const sc = g.scene;
+  const alt = JSON.stringify(g);
+  const nær = (a, b, d = 0.01) => Math.abs(a / b - 1) <= d;
+  tjek('Før Big Bang: tabellen passer (afstanden 1 i dag, 0,15 ved 1 mia. år og 0,00093 ved væggen, ca. 2.930 K ved 380.000 år), og stoppene går baglæns',
+    afstand(tidVed(0)) === 1 && nær(afstand(1e9), 0.15) && nær(afstand(tidVed(VÆG)), 0.00093) && nær(temperatur(380e3), 2930) && nær(temperatur(13.8e9), 2.725) && nær(temperatur(3e6), 820)
+    && nær(tidVed(SEKUNDET) * 31557600, 1) && STOP.length === KANT + 1 && STOP.every((x, i) => i === 0 || x.tid < STOP[i - 1].tid) && sc.stop.length === STOP.length && sc.navne.stop.length === STOP.length,
+    [afstand(1e9), temperatur(380e3), tidVed(SEKUNDET)].join());
+  const forbudt = [/fra et punkt/i, /ét punkt|et enkelt punkt/i, /2032/, /lyset fra Big Bang/i, /se tilbage til Big Bang/i];
+  tjek('Før Big Bang: ingen tekst siger, at Universet begyndte i et punkt, at noget er bevist, eller at LiteBIRD kommer i 2032',
+    !forbudt.some((r) => r.test(alt)) && /Var Universet et punkt\?<\/b> Det ved ingen/.test(g.nørd) && (alt.match(/bevist/g) ?? []).length === 1 && /ikke bevist/.test(alt) && /efter planen[^.]*2036/.test(g.trin[2].måder[1].efter),
+    forbudt.filter((r) => r.test(alt)).join());
+  tjek('Før Big Bang: linjerne før gættet i trin 2 siger ikke, om tiden begyndte (A6), og svaret siger, at det ikke er målt',
+    ![...sc.stop.slice(0, 7), sc.videre, sc.gætFørst, sc.rundt, g.om, ...Object.values(g.trin[0])].some((l) => /tiden begynd|ingen ved, hvad|intet før|\bbud\b/i.test(l)) && g.trin[1].gæt.rigtigt === 1 && g.trin[1].gæt.valg.every((v) => /men ikke, om tiden begyndte dér/.test(v.efter)));
+  const linjer = [...sc.stop, sc.rundt, sc.videre, sc.gætFørst, ...sc.bud, sc.ingen, sc.alle, sc.støv, sc.udenStøv];
+  tjek('Før Big Bang: scenens linjer er korte (højst 28 ord), om er højst 240 tegn, buddene er lige lange (5 ord fra hinanden), og de ærlige forbehold står der',
+    linjer.every((l) => l && ord(l) <= 28) && g.om.length <= 240 && sætninger(g.ven) === 1 && Math.max(...sc.bud.map(ord)) - Math.min(...sc.bud.map(ord)) <= 5
+    && sc.ærligt.includes(STREG_FORKLARING) && /ikke en mur/.test(sc.ærligt) && /ikke de eneste/.test(g.ærligt) && g.trin[2].hvorfor === 'opdaget', sc.bud.map(ord).join());
+  tjek('Før Big Bang: Kosmos og Sort hul peger på gåden, og Kosmos siger ikke, at rummet begyndte at udvide sig i det første trin',
+    kilde('bigbang').includes('gaader:foerbigbang') && !kilde('bigbang').includes('Så begyndte rummet') && GÅDER.find((x) => x.id === 'sorthul').nørd.includes('gaader:foerbigbang'));
+}
+
 // E20: ord for skalaen, linjen første gang og den første gåde
 {
   const ordene = påSkinnen().map((g) => skalaOrd(g.størrelse));
   tjek('E20: hver gåde på skinnen har et ord for skalaen (Antistof "mindre end et atom", Mørkt stof "galakser")',
-    ordene.every(Boolean) && ordene[0] === 'mindre end et atom' && ordene.at(-1) === 'galakser' && skalaOrd(-8) === 'molekyler' && skalaOrd(7) === 'planeter', JSON.stringify(ordene));
-  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af otte gåder"), og man starter ved Antistof',
-    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af otte gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
+    ordene.every(Boolean) && ordene[0] === 'mindre end et atom' && ordene[påSkinnen().findIndex((g) => g.id === 'moerktstof')] === 'galakser' && ordene.at(-1) === 'hele universet' && skalaOrd(-8) === 'molekyler' && skalaOrd(7) === 'planeter', JSON.stringify(ordene));
+  tjek('E20: linjen første gang tæller gåderne på skinnen ("den første af ti gåder"), og man starter ved Antistof',
+    førsteLinje(påSkinnen().length) === 'Videnskaben er ikke færdig. Det her er den første af ti gåder.' && FØRSTE_GÅDE === 'antistof' && påSkinnen().some((g) => g.id === FØRSTE_GÅDE));
 }
 
 // ---------- I browseren ----------
@@ -248,7 +298,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   });
   const først = await K();
   tjek('G4b første gang: kun Antistof er tændt, tæt foran, med linjen "Videnskaben er ikke færdig" og uden pilene',
-    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af otte gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
+    først.første && først.tændte === 1 && først.fokus === 'antistof' && først.zoom === 1 && først.linje.endsWith('den første af ti gåder.') && !først.pile && først.spm === 'Hvor blev antistoffet af?', JSON.stringify(først));
   tjek('E20: pilene er rene pile med et navn til skærmlæseren, og knappen viser skalaen ("mindre end et atom")',
     først.pileTekst === '‹|Mindre gåde,›|Større gåde' && først.skala === 'mindre end et atom', JSON.stringify(først));
   await page.click('#gaaderInd');
@@ -257,7 +307,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   tjek('G4b: "Flyv ind" flyver ind i lyset og åbner kortet bagefter', flyver.flyver && !flyver.kort && ind, JSON.stringify(flyver));
   await page.keyboard.press('Escape');
   const ud = await K();
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8 && !atomlabTest.gaader.skinne().flyver());
+  const tændt = await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n && !atomlabTest.gaader.skinne().flyver(), påSkinnen().length);
   tjek('G4b: Esc går fra kortet til skinnen, kameraet trækker sig ud, og lysene tændes ("Der er flere.")',
     !ud.kort && ud.flyver && ud.tændte === 1 && ud.linje === 'Der er flere.' && tændt && await T(() => localStorage.getItem('atomlabGaaderSkinne') === '1'), JSON.stringify(ud));
   // Piletasten og knappen "større ›" flytter fokus op ad stien
@@ -274,7 +324,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const nv = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   const navn = (t) => nv.find((n) => n.tekst.startsWith(t));
   tjek('skarpere: navnene på skinnen er HTML-tekst på mindst 14 px, naboernes navne ses, og gåden i fokus har sit navn stående',
-    nv.length === 10 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
+    nv.length === påSkinnen().length + 2 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
     && navn('Liv andre steder')?.synlig && navn('Liv andre steder')?.fokus && nv.filter((n) => n.fokus).length === 1, JSON.stringify(nv));
   tjek('navnene: kun navne tæt på fokus ses (ingen fjerne navne oven i naboernes lys)', nv.filter((n) => n.synlig).length <= 5, JSON.stringify(nv.filter((n) => n.synlig).map((n) => n.tekst)));
   // Et tryk på naboen (Planet 9) glider derhen. Så står Sort hul ved siden af, og dens lampe tegnes af linsen fra Kosmos
@@ -348,7 +398,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.reload();
   await vent(page, påSkinne, null, 15000);
   const igen = await K();
-  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === 8, JSON.stringify(igen));
+  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === påSkinnen().length, JSON.stringify(igen));
 
   // "Næste gåde ›" flyver ud, glider et skridt og ind i den næste større gåde
   await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 6; i++) g.næste(); });
@@ -542,7 +592,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const z = await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(atomlabTest.gaader.skinne().zoom())))));
   const kort = await vent(page, () => atomlabTest.gaader.vist()?.id === 'antistof');
   await page.keyboard.press('Escape');
-  const tændt = await vent(page, () => atomlabTest.gaader.skinne().tændte().length === 8);
+  const tændt = await vent(page, (n) => atomlabTest.gaader.skinne().tændte().length === n, påSkinnen().length);
   tjek('G4b ROLIG: kameraet hopper (ingen flyvning), kortet åbner efter toningen, og lysene står tændt med det samme', z === 2 && kort && tændt, JSON.stringify({ z, kort, tændt }));
   await ctx.close();
 }
@@ -731,13 +781,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await T(() => localStorage.setItem('atomlabGaaderSkinne', '1'));
   await page.reload();
   await vent(page, påSkinne, null, 15000);
-  tjek('Skinnen er en åben sti med otte gåder: enderne er grå, og de to yderste kan ikke gå videre', await T(() => {
+  tjek('Skinnen er en åben sti med ti gåder: enderne er grå, og de to yderste kan ikke gå videre', await T(() => {
     const s = atomlabTest.gaader.skinne();
     const pil = (r) => document.querySelector(`[data-skinne="${r}"]`);
     for (let i = 0; i < 12; i++) pil(-1).click();
     const mindst = s.fokus() === 'antistof' && pil(-1).disabled && !pil(1).disabled;
     for (let i = 0; i < 12; i++) pil(1).click();
-    return !s.lukket() && mindst && s.fokus() === 'moerktstof' && pil(1).disabled && !pil(-1).disabled;
+    return !s.lukket() && mindst && s.fokus() === 'foerbigbang' && pil(1).disabled && !pil(-1).disabled;
   }));
   await T(() => atomlabTest.gaader.visGåde('grundstof119'));
   const klar = await vent(page, () => atomlabTest.gaader.scene()?.scene()?.skud?.fase === 'klar', null, 15000);
@@ -778,6 +828,113 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.click('#gaadeSceneKnapper [data-gaa="vaerksted:118"]');
   tjek('data-gaa="vaerksted:118" åbner Værkstedet med opgaven "Byg Oganesson-294"',
     await vent(page, () => location.hash === '#vaerksted' && /Oganesson-294/.test(document.getElementById('vaerksted').textContent), null, 20000));
+  await ctx.close();
+}
+
+// Mørk energi i 3D (23. december 2026): "Slip dem løs", de rigtige galakser foran de hvide, fremtiden, tragten og DESI
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
+  const T = (f, a) => page.evaluate(f, a);
+  await vent(page, påSkinne, null, 15000);
+  await T(() => atomlabTest.gaader.visGåde('moerkenergi'));
+  await vent(page, () => atomlabTest.gaader.scene()?.scene()?.rum?.fase === 'klar', null, 15000);
+  const S = (sek = 0) => T((s) => { const sc = atomlabTest.gaader.scene(); if (s) sc.spol(s); return { ...sc.scene(), linje: document.getElementById('gaadeLinje').textContent }; }, sek);
+  const næste = () => page.click('#gaadeTrin .fl-næste');
+  await page.click('#gaadeSceneKnapper [data-id="slip"]');
+  const tidlig = await S(1);
+  const slut = await S(6);
+  tjek('Mørk energi: "Slip dem løs" kører kun hvide prikker før svaret, og sporet bliver kortere (de bremser)',
+    tidlig.rum.fase === 'hvid' && !tidlig.rum.synlige.rigtige && !tidlig.rum.synlige.fremtid && slut.rum.fase === 'hvidSlut' && slut.rum.hvide.spor < tidlig.rum.hvide.spor && /bremser/.test(slut.linje), JSON.stringify([tidlig.rum, slut.rum]));
+  await næste();
+  const start = await S(0.5);
+  const iDag = await S(5.2);
+  const frem = await S(8);
+  const tomt = await S(8);
+  tjek('Mørk energi: efter svaret er de hvide prikker bagud ved "i dag" (0,86 mod 1), og de rigtige har det længste spor',
+    iDag.rum.fase === 'iDag' && Math.abs(iDag.rum.rigtige.a - 1) < 0.01 && Math.abs(iDag.rum.hvide.a - 0.862) < 0.01 && iDag.rum.rigtige.spor > 1.5 * iDag.rum.hvide.spor && /længere ude end ventet/.test(iDag.linje), JSON.stringify(iDag.rum));
+  tjek('Mørk energi: i fremtiden bliver galakserne hvide (ikke målt), der bliver tomt, og deres størrelse er den samme hele tiden',
+    iDag.rum.rigtige.hvid === 0 && frem.rum.fase === 'fremtid' && frem.rum.rigtige.hvid > 0.9 && tomt.rum.fase === 'tomt' && tomt.rum.rigtige.a > 4.7
+    && new Set([start, iDag, frem, tomt].map((x) => x.rum.rigtige.størrelse)).size === 1, JSON.stringify([frem.rum, tomt.rum]));
+  await næste();
+  const kant = await S(2);
+  await næste();
+  const stærk = await S(5);
+  await page.click('#gaadeSceneKnapper [data-id="svagere"]');
+  const svag = await S(2);
+  tjek('Mørk energi: de stiplede ringe og GÆT kommer først efter svaret, og de to knapper skifter fremtiden (4,76 og 2,98)',
+    !kant.tragt.bud && !kant.tragt.stempel && stærk.tragt.bud && stærk.tragt.stempel && Math.abs(stærk.tragt.sidste - 4.76) < 0.02 && Math.abs(svag.tragt.sidste - 2.98) < 0.02 && /falde igen/.test(svag.linje)
+    && await T(() => document.querySelector('[data-id="svagere"]').getAttribute('aria-pressed') === 'true'), JSON.stringify([kant.tragt, stærk.tragt, svag.tragt]));
+  await næste();
+  const desi = await S(1);
+  await næste();
+  await næste();
+  const ven = await S(18);
+  tjek('Mørk energi trin 3: kortet vokser, pladen har 5.000 robotter, og til sidst står "Sig det til en ven"',
+    desi.desi.robotter === 5000 && desi.desi.ude < ven.desi.ude && ven.desi.helt && /^Sig det til en ven: Ca\. 68 %/.test(ven.linje), JSON.stringify([desi.desi, ven.desi]));
+  await ctx.close();
+}
+
+// Før Big Bang i 3D (23. december 2026): håndtaget, væggen, stoppet, de tre bud og støvet
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#gaader');
+  const T = (f, a) => page.evaluate(f, a);
+  await vent(page, påSkinne, null, 15000);
+  await T(() => atomlabTest.gaader.visGåde('foerbigbang'));
+  await vent(page, () => atomlabTest.gaader.scene()?.scene()?.ved === 'iDag', null, 15000);
+  const S = (sek = 0) => T((s) => { const sc = atomlabTest.gaader.scene(); if (s) sc.spol(s); return { ...sc.scene(), linje: document.getElementById('gaadeLinje').textContent }; }, sek);
+  const næste = () => page.click('#gaadeTrin .fl-næste');
+  // Et rigtigt træk med musen midt i billedet (dx i andele af hullets bredde)
+  const træk = async (andel) => {
+    const r = await page.locator('#gaaderVindue').boundingBox();
+    const x = r.x + r.width * (andel < 0 ? 0.62 : 0.2), y = r.y + r.height * 0.5;
+    await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + r.width * andel * 0.5, y + 6); await page.mouse.move(x + r.width * andel, y + 9); await page.mouse.up();
+  };
+  const før = await S();
+  await træk(-0.25);
+  const trukket = await S(0.1);
+  tjek('Før Big Bang: et træk til venstre midt i billedet spoler baglæns (galakserne er tættere på hinanden), og pilen forsvinder',
+    før.s === 0 && før.tidslinje.pil && trukket.s > 0.7 && trukket.rejse.a < 0.5 && !trukket.tidslinje.pil, JSON.stringify([før.s, trukket.s, trukket.rejse]));
+  await page.click('#gaadeSceneKnapper [data-id="spol"]');
+  const væg = await S(14);
+  await træk(-0.5);
+  const vægIgen = await S(1);
+  tjek('Før Big Bang: "Spol baglæns" ender ved væggen (2.930 K), hele himlen gløder, og før trin 2 kommer man ikke længere',
+    væg.ved === 'vaeg' && væg.s === 4 && Math.abs(væg.rejse.kelvin - 2930) < 10 && væg.rejse.himmel && /Hele himlen gløder/.test(væg.linje) && vægIgen.s === 4 && vægIgen.rejse.tåge === 0, JSON.stringify(væg.rejse));
+  await næste();
+  await S(8);
+  await træk(-0.3);
+  const rundt = await S();
+  tjek('Før Big Bang: efter svaret i trin 1 drejer et træk himlen, så man kan se væggen hele vejen rundt', Math.abs(rundt.drej.v) > 0.2 && rundt.s === 4 && /hele vejen rundt/.test(rundt.linje), JSON.stringify([rundt.drej, rundt.linje]));
+  await næste();
+  await page.click('#gaadeSceneKnapper [data-id="spol"]');
+  await S(9);
+  await træk(-0.55);
+  const sekund = await S(9);
+  tjek('Før Big Bang: før gættet går håndtaget ikke forbi "1 sekund", og hverken stiplede ringe, bud eller stempel er fremme',
+    sekund.s === 6 && sekund.grænse === 6 && !sekund.tragt?.vist && !sekund.tidslinje.stiplet && sekund.rejse.neutrinoer && /Gæt først/.test(sekund.linje), JSON.stringify([sekund.s, sekund.linje]));
+  await page.click('#gaadeTrin [data-gaet="1"]');
+  const stop = await S(9);
+  tjek('Før Big Bang: efter svaret stopper håndtaget dér, hvor teorierne slipper op, tragten er åben i enden (intet punkt), og hullet er tomt',
+    stop.s === 7 && stop.ved === 'kant' && stop.tragt.vist && stop.tragt.stempel && stop.tidslinje.stiplet && stop.tragt.mindst > 1 && stop.tragt.budVist.every((x) => !x) && !stop.rejse.himmel && /Her stopper håndtaget/.test(stop.linje), JSON.stringify([stop.s, stop.tragt, stop.linje]));
+  for (let i = 0; i < 3; i++) { await træk(-0.3); await S(0.3); }
+  const alle = await S(0.2);
+  tjek('Før Big Bang: man kan trække så meget, man vil, og tredje gang siger linjen det', alle.s === 7 && alle.mod === 3 && /alle forskere i verden/.test(alle.linje), JSON.stringify([alle.s, alle.mod, alle.linje]));
+  const bud = [];
+  for (let i = 0; i < 4; i++) { await page.click('#gaadeSceneKnapper [data-id="bud"]'); bud.push(await S(2.2)); }
+  const [k1, k2, k3] = stop.tragt.kasse;
+  tjek('Før Big Bang: buddene vises ét ad gangen, er lige brede (højst 12 % forskel) og lige længe om at blive tegnet, og til sidst er hullet tomt igen',
+    bud.slice(0, 3).every((b, i) => b.tragt.budVist.filter(Boolean).length === 1 && b.tragt.budVist[i] && b.linje.startsWith(`Bud ${i + 1} af 3`)) && bud[3].tragt.budVist.every((x) => !x) && /Ingen af buddene er målt/.test(bud[3].linje)
+    && Math.max(k1[0], k2[0], k3[0]) / Math.min(k1[0], k2[0], k3[0]) < 1.12 && Math.max(k1[1], k2[1], k3[1]) <= 4.95, JSON.stringify([stop.tragt.kasse, bud.map((b) => b.linje)]));
+  await næste();
+  await vent(page, () => atomlabTest.gaader.scene().scene().teleskop, null, 15000);
+  const støv = await S(3);
+  await page.click('#gaadeSceneKnapper [data-id="stoev"]');
+  const uden = await S(3);
+  await næste();
+  await næste();
+  const ven = await S(1);
+  tjek('Før Big Bang trin 3: "Fjern støvet" tager støvet væk, der er intet snoet mønster endnu, og til sidst står "Sig det til en ven"',
+    støv.teleskop.støv === 1 && uden.teleskop.støv === 0 && /intet snoet mønster/.test(uden.linje) && /^Sig det til en ven: Man kan se næsten 13,8/.test(ven.linje) && ven.teleskop.støv === 0, JSON.stringify([støv.teleskop, uden.teleskop, ven.linje]));
   await ctx.close();
 }
 

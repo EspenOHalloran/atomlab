@@ -22,14 +22,17 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 // ---------- Teksterne (Node) ----------
 const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const sætninger = (s) => (s.match(/[.!?](\s|$)/g) ?? []).length;
+// B4 (docs/plan-faerre-gaet.md): Trinene med gæt, og præcis ét svar begynder med "Ja" eller "Rigtigt"
+const gætI = (F) => F.trin.filter((t) => t.gæt?.valg.filter((v) => /^(Ja|Rigtigt)\b/.test(v.svar)).length === 1).map((t) => t.id).join();
+const harGæt = (F) => F.trin.filter((t) => t.gæt).map((t) => t.id).join();
 const lange = BEGYNDELSEN.trin.filter((t) => antalOrd(t.spørg) > 16 || antalOrd(t.så) > 22 || (t.ord ?? []).length > 2);
 const uden = BEGYNDELSEN.trin.flatMap((t) => t.ord ?? []).filter((id) => !ORDBOG.some((o) => o.id === id));
 const paneler = [...Object.values(KOLBE_PANEL), BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, ...TRAPPEN];
 const forLange = paneler.filter((p) => sætninger(p.tekst) > 3 || (p.tal ?? []).length > 2);
 const fejlenKilde = readFileSync(new URL('../js/liv-fejlen.js', import.meta.url), 'utf8');
 const fejlenVeje = fejlenKilde.slice(fejlenKilde.indexOf('veje: ['), fejlenKilde.indexOf('],', fejlenKilde.indexOf('veje: [')));
-tjek('teksterne: fem trin inden for skabelonens grænser, mindst to gæt med svar, panelerne har højst to tal og tre sætninger, de fire kort, hinde og RNA i Ordbogen, turen i listen, delen i SKÆRME, og gåden og tur 4 peger hertil',
-  BEGYNDELSEN.trin.length === 5 && !lange.length && !uden.length && BEGYNDELSEN.trin.filter((t) => t.gæt?.valg.every((v) => v.svar)).length >= 2
+tjek('teksterne: fem trin inden for skabelonens grænser, gæt i kolbe med ét rigtigt svar (B4), panelerne har højst to tal og tre sætninger, de fire kort, hinde og RNA i Ordbogen, turen i listen, delen i SKÆRME, og gåden og tur 4 peger hertil',
+  BEGYNDELSEN.trin.length === 5 && !lange.length && !uden.length && harGæt(BEGYNDELSEN) === 'kolbe' && gætI(BEGYNDELSEN) === 'kolbe'
   && !forLange.length && BEG_KORT.length <= 4 && BEG_KORT.every((id) => HVORFOR[id]?.svar) && ORDBOG.some((o) => o.id === 'hinde') && ORDBOG.some((o) => o.id === 'rna')
   && FORLØB.includes(BEGYNDELSEN) && SKÆRME.some((s) => s.id === 'begyndelsen' && s.verden === 'liv')
   && GÅDER.find((g) => g.id === 'begyndelsen').seDet[0] === 'begyndelsen' && næsteTur('fejlen', (id) => id !== 'begyndelsen').id === 'begyndelsen' && (fejlenVeje.match(/tekst:/g) ?? []).length <= 3,

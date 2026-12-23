@@ -21,18 +21,12 @@ export const BATTERI_1 = {
   trin: [
     {
       id: 'lampe',
-      // Afbryderen er slukket under gættet (B13), og en gul ring står om den. Skiltet "Afbryder: slukket" findes i scenen
+      // Afbryderen er slukket fra start, og en gul ring står om den. Skiltet "Afbryder: slukket" findes i scenen.
+      // Intet gæt i trin 1 og 3 (B4, docs/plan-faerre-gaet.md PR 4)
       spørg: 'Batteriet er ladet op: Lithium-ionerne (de lilla kugler) sidder næsten alle i grafitten. Hvad sker der, når lampen tændes?',
-      gæt: {
-        alene: true, // (svarene alene i rækken, så linjen ikke ruller i kolonnen på 844×390, tjekliste D)
-        valg: [
-          { tekst: 'Det sker kun i ledningen', efter: 'Prøv det!', svar: 'Delvist: Ledningen er fuld af elektroner, men det er batteriet, der skubber dem.' },
-          { tekst: 'Ionerne flytter sig', efter: 'Prøv det!', svar: 'Ja, over til metaloxidet.' },
-          { tekst: 'Intet sker indeni', efter: 'Prøv det!', svar: 'Jo, der sker en hel masse indeni.' },
-        ],
-      },
-      gør: 'Tryk "Tænd lampen" eller på afbryderen i den gule ring.',
-      så: 'Lampen lyser. Ionerne svømmer fra grafitten over til metaloxidet, og elektronerne løber gennem ledningen og lampen.',
+      gør: 'Tryk "Tænd lampen" eller på afbryderen i den gule ring, og hold øje med de lilla kugler.',
+      // Så siger ikke, at det er ionernes elektroner, der løber i ledningen: Det er svaret på gættet i trin 2
+      så: 'Lampen lyser, fordi der løber elektroner gennem den. Samtidig svømmer ionerne inde i batteriet fra grafitten over til metaloxidet.',
       mereSpørg: 'Hvorfor vil lithium over til metaloxidet?',
       mere: 'Lithium sidder bedre i metaloxidet end i grafitten. Det er som vand i et højt bassin: Får det lov, løber det ned, og på vejen kan det lave arbejde. Laderen pumper det op igen.',
       ord: ['ion'],
@@ -45,7 +39,6 @@ export const BATTERI_1 = {
         valg: [
           { tekst: 'Den tager ledningen', efter: 'Prøv det!', svar: 'Ja, den lange vej udenom.' },
           { tekst: 'Den svømmer med', efter: 'Prøv det!', svar: 'Nej, elektrolytten lukker ikke elektroner igennem.' },
-          { tekst: 'Den bliver her', efter: 'Prøv det!', svar: 'Kun et øjeblik: Den hopper ud i metalfolien og videre ind i ledningen.' },
         ],
       },
       // Lampen tænder i slowmotion, og én ion får en gul ring (js/batteri.js, følgIon)
@@ -59,16 +52,8 @@ export const BATTERI_1 = {
       id: 'haardt',
       // Grafen er trinets vis (#batteriGraf), og tallet i den er spændingen (ikke "Faldet", der ville sige svaret)
       spørg: 'Tallet ved grafen er spændingen: så hårdt skubber batteriet. Hvad sker der med den, når lampen lyser kraftigt?',
-      gæt: {
-        alene: true, // (svarene alene i rækken, så linjen ikke ruller i kolonnen på 844×390, tjekliste D)
-        valg: [
-          { tekst: 'Den stiger', efter: 'Prøv det!', svar: 'Nej, den falder, når batteriet skal give meget strøm.' },
-          { tekst: 'Den falder', efter: 'Prøv det!', svar: 'Ja. Se, hvor ionerne står.' },
-          { tekst: 'Den er den samme', efter: 'Prøv det!', svar: 'Ikke helt: Den falder lidt.' },
-        ],
-      },
       // Hurtig er dobbelt så meget strøm som Normal (2 A mod 1 A i spillet)
-      gør: 'Tryk "Tænd på Hurtig": dobbelt så meget strøm.',
+      gør: 'Tryk "Tænd på Hurtig": dobbelt så meget strøm. Hold øje med tallet og med ionerne ved metaloxidet.',
       fokus: 'kø', // metaloxidet og elektrolytten foran det (js/batteri.js, FOKUS_KØ)
       så: 'Spændingen faldt: lidt med det samme og mere langsomt bagefter. Ionerne står i kø ved metaloxidets kant.',
       mereSpørg: 'Hvorfor står de i kø?',
@@ -86,8 +71,7 @@ export const BATTERI_1 = {
         alene: true, // (svarene alene i rækken, så linjen ikke ruller i kolonnen på 844×390, tjekliste D)
         valg: [
           { tekst: 'Den bliver nede', efter: 'Prøv det!', svar: 'Nej, den kommer igen af sig selv.' },
-          { tekst: 'Den kryber op igen', efter: 'Prøv det!', svar: 'Ja, og lidt kom med det samme.' },
-          { tekst: 'Den springer helt op', efter: 'Prøv det!', svar: 'Kun det første stykke. Resten tager tid.' },
+          { tekst: 'Den stiger igen', efter: 'Prøv det!', svar: 'Ja, helt uden at batteriet bliver ladet op.' },
         ],
       },
       gør: 'Tryk "Sluk".',

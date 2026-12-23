@@ -23,14 +23,9 @@ export const BAKKEN = {
   trin: [
     {
       id: 'kugle',
-      spørg: 'En kugle triller mod en bakke, men den kan kun nå op til den stiplede linje. Hvor ender den?',
-      gæt: {
-        valg: [
-          { tekst: 'Den kommer tilbage', efter: 'Prøv det!', svar: 'Ja, hver gang.' },
-          { tekst: 'Nogle kommer over', efter: 'Prøv det!', svar: 'Nej. Den har for lidt fart.' },
-        ],
-      },
-      gør: 'Hold Skyd nede, til 10 kugler er sendt af sted.',
+      // Intet gæt i trin 1 og 4 (B4, docs/plan-faerre-gaet.md PR 4): Kuglen er det, man kender, og trin 2 er overraskelsen
+      spørg: 'En kugle triller mod en bakke, men den har kun fart nok til at nå op til den stiplede linje.',
+      gør: 'Hold Skyd nede, til 10 kugler er sendt af sted, og se, hvor de vender.',
       så: 'Alle 10 vendte ved den stiplede linje og kom tilbage. En kugle med for lidt fart kommer aldrig over.',
       ord: [],
     },
@@ -70,14 +65,8 @@ export const BAKKEN = {
     {
       id: 'solen',
       // Solens bakke: højere og smallere, protonen bag bakken lyser, og linjen er temperaturen (fra 2 mio. °C)
-      spørg: 'Nu er bakken frastødningen fra en anden proton, den lysende bag bakken. Kommer protonerne over ved 15 mio. °C, som i Solens midte?',
-      gæt: {
-        valg: [
-          { tekst: 'Mange kommer over', efter: 'Prøv det!', svar: 'Nej. Ingen kom over.' },
-          { tekst: 'Ingen kommer over', efter: 'Prøv det!', svar: 'Ja. Men nogle kom igennem.' },
-        ],
-      },
-      gør: 'Træk linjen op til 15 mio. °C ved den gule ring, og hold Skyd nede.',
+      spørg: 'Nu er bakken frastødningen fra en anden proton, den lysende bag bakken. I Solens midte er der 15 mio. °C.',
+      gør: 'Træk linjen op til 15 mio. °C ved den gule ring. Hold så Skyd nede, og hold øje med den lysende proton.',
       // "Flere hundrede gange for lidt energi" (ca. 400, docs/fakta-ordbog.md), ikke "for langsomme" (farten er ca. 20 gange
       // for lille, E7 punkt 3)
       så: 'Ingen kom over: Selv ved 15 mio. °C har protonerne flere hundrede gange for lidt energi. Men nogle slap igennem bakken og smeltede sammen, og sådan får Solen sin energi.',

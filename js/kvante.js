@@ -1020,8 +1020,8 @@ const DEL = {
       visMig: () => { if (v.sprækker === 'begge') trykSprække(0); },
     },
     maaler: {
-      // Begge sprækker åbner af sig selv, og striberne fra trin 3 står der igen med det samme, så scenen er stille, mens man
-      // gætter. Målerens lamper står fremme, men slukket (rettelse 6 efter prøven 28. november 2026: "spørgsmålet er for
+      // Begge sprækker åbner af sig selv, og striberne fra trin 3 står der igen med det samme, så scenen er stille, til man
+      // tænder måleren. Målerens lamper står fremme, men slukket (rettelse 6 efter prøven 28. november 2026: "spørgsmålet er for
       // nemt at overse").
       start: () => {
         trinStart('maaler');

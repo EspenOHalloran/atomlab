@@ -15,19 +15,19 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const ord = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const B = HVORDAN_KAN_DET_SKE.trin;
 const ordbog = new Set(ORDBOG.map((o) => o.id));
-tjek('teksterne: 5 trin (B4 uden gæt), Spørg ≤ 25 ord, Så ≤ 23, fagordene (lysets fart, lysur, myon) i Ordbogen',
-  B.length === 5 && B.filter((t) => !t.gæt).map((t) => t.id).join() === 'maal' && B.every((t) => ord(t.spørg) <= 25 && ord(t.så) <= 23)
+tjek('teksterne: 5 trin, kun B2 har et gæt med ét rigtigt svar, Spørg ≤ 25 ord, Så ≤ 23, fagordene (lysets fart, lysur, myon) i Ordbogen',
+  B.length === 5 && B.filter((t) => t.gæt).map((t) => t.id).join() === 'lygte' && B[1].gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1 && B.every((t) => ord(t.spørg) <= 25 && ord(t.så) <= 23)
   && B.flatMap((t) => t.ord).join() === 'lysetsfart,lysur,myon' && B.flatMap((t) => t.ord).every((id) => ordbog.has(id)));
 const myonGamma = T.lysurGamma(0.99965), andel = Math.exp(-15 / (0.99965 * 0.299792458 * 2.1969811 * myonGamma));
 tjek('tallene: 87 % giver γ = 2 (dobbelt så lang), myonerne γ ≈ 38 og ca. halvdelen (0,45-0,65)',
   Math.abs(T.lysurGamma(T.LYSUR_FARTER[T.LYSUR_START]) - 2) < 1e-9 && /Dobbelt/.test(B[3].så) && Math.round(myonGamma) === 38 && /38/.test(B[4].så) && andel > 0.45 && andel < 0.65 && /halvdelen/.test(B[4].så),
   JSON.stringify({ myonGamma, andel }));
 
-// B20 (plan-b20-ture.md, 30. november 2026): alle gæt har et svar og "Prøv det!" som efter, og det svære (B2, B4 og B5) har
+// B20 (plan-b20-ture.md, 30. november 2026): alle gæt har et svar og "Prøv det!" som efter, og det svære (B2 til B5) har
 // "Hvorfor …?" (mereSpørg og mere, højst tre sætninger)
 const b20 = B.filter((t) => t.gæt?.valg.some((v) => !v.svar || v.efter !== 'Prøv det!') || (t.mere && (!t.mereSpørg || sætningerI(t.mere) > 3)));
-tjek('B20: alle gæt har et svar og "Prøv det!", og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (B2, B4 og B5)',
-  b20.length === 0 && B.filter((t) => t.mere).map((t) => t.id).join() === 'lygte,maal,myoner', JSON.stringify(b20.map((t) => t.id)));
+tjek('B20: alle gæt har et svar og "Prøv det!", og hvert "Hvorfor …?" har sit spørgsmål og højst tre sætninger (B2 til B5)',
+  b20.length === 0 && B.filter((t) => t.mere).map((t) => t.id).join() === 'lygte,skraa,maal,myoner', JSON.stringify(b20.map((t) => t.id)));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -63,8 +63,7 @@ tjek('listen: "Tid" står der, "Hvordan kan det ske?" ikke, og "Tid" er valgt, m
 let f = await F();
 const vist = { styr: await synlig('#kosmosStyr'), højre: await synlig('#kosmos .højre-panel'), linje: await synlig('#kosmos .forløb-linje'), lærred: await synlig('#kosmos .tidh') };
 tjek('B1: starter første gang med kun scenen og linjen, bolden ved 100 km/t står stille, til man kaster',
-  !vist.styr && !vist.højre && vist.linje && vist.lærred && f.trin === 'kast' && f.fase === 'gæt' && f.scene === 0 && f.s1.bold && f.s1.fart === 0 && f.s.vent1, JSON.stringify({ vist, f }));
-await page.click('#kosmos .forløb-linje .fl-gæt >> nth=2');
+  !vist.styr && !vist.højre && vist.linje && vist.lærred && f.trin === 'kast' && f.fase === 'gør' && f.scene === 0 && f.s1.bold && f.s1.fart === 0 && f.s.vent1, JSON.stringify({ vist, f }));
 await spol(3);
 tjek('B1: uden "Kast" sker der intet', (await F()).s.t1 === 0);
 await knap('kast');
@@ -85,7 +84,6 @@ tjek('B2: lygten ved 50 %, og Så siger "Lysets fart, ikke mere"', !b2.bold && b
 
 // B3: lysuret ved 87 % venter på "Send uret forbi"
 await næste();
-await page.click('#kosmos .forløb-linje .fl-gæt >> nth=1');
 await spol(2);
 f = await F();
 tjek('B3: lysuret ved 87 % står stille, til det sendes forbi', f.scene === 1 && Math.abs(f.s2.fart - Math.sqrt(3) / 2) < 1e-9 && f.s.vent2 && f.s2.jord === 0, JSON.stringify(f));
@@ -130,13 +128,8 @@ tjek('B4: "Næste ›" uden at prøve noget lægger målebåndet, slår "Uden Ei
 
 // B5: myonerne, først uden og så med Einstein
 await næste();
-// B13: Under gættet står bygen øverst (urene på 0), ellers viser "Nåede ned" svaret, før man har gættet
-await fase('gæt');
-await spol(8);
-const underGæt = await E(() => atomlabTest.kosmos.fænomen().scene3());
-tjek('B5 under gættet: bygen venter øverst (urene på 0, ingen er nede endnu)',
-  underGæt.jordUr === 0 && underGæt.myonUr === 0 && !underGæt.færdig && underGæt.levende.length === 24 && (await F()).s.gæt3, JSON.stringify(underGæt));
-await page.click('#kosmos .forløb-linje .fl-gæt >> nth=0');
+// Myonerne falder med det samme "Uden Einstein" (intet gæt, Færre gæt PR 6)
+await fase('gør');
 const uden = await E(() => atomlabTest.kosmos.fænomen().scene3());
 await spol(8);
 const udenNede = await E(() => atomlabTest.kosmos.fænomen().scene3().levende.length);

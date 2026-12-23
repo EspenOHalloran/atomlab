@@ -44,16 +44,8 @@ export const REJSEN_I_TID = {
     },
     {
       id: 'maerke',
-      spørg: 'Samme tur igen, nu med dit ur om bord. Mærker du, at din tid går langsommere end på Jorden?',
-      gæt: {
-        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
-        alene: true,
-        valg: [
-          { tekst: 'Ja, alt går langsomt', efter: 'Prøv det!', svar: 'Nej. Om bord føles et sekund som et sekund.' },
-          { tekst: 'Nej, ingenting', efter: 'Prøv det!', svar: 'Ja. Du kan ikke mærke farten om bord.' },
-        ],
-      },
-      gør: 'Tryk på "Flyv igen", og på "Dit ur", mens du flyver.',
+      spørg: 'Samme tur igen, nu med dit ur om bord. Set fra Jorden går din tid langsommere. Kan du mærke det?',
+      gør: 'Tryk på "Flyv igen" og så på "Dit ur", og hold øje med, hvor hurtigt det går.',
       så: 'Om bord er alt normalt: Dit ur og dit hjerte går som altid. Forskellen ses først, når I mødes. Det hedder tidsforlængelse.',
       // "Set fra Jorden", ikke "din tid går langsommere" (fakta-faelder.md, Rejsen i tid T1)
       mereSpørg: 'Hvorfor mærker du ingenting?',
@@ -63,17 +55,8 @@ export const REJSEN_I_TID = {
     {
       // Jeres valg 13. november 2026: to ture til samme mål, så kun farten skifter
       id: 'farten',
-      spørg: 'Nu er målet Alpha Centauri, godt 4 lysår væk. Bliver der stor forskel på jeres alder med halv lysfart?',
-      gæt: {
-        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
-        alene: true,
-        valg: [
-          // 2 · 4,344 lysår / 0,5 = 17,4 år på Jorden og 15,0 i skibet (γ ≈ 1,15): 28 og 30, godt to år
-          { tekst: 'Stor forskel', efter: 'Prøv det!', svar: 'Nej, kun godt to år.' },
-          { tekst: 'Næsten ingen', efter: 'Prøv det!', svar: 'Ja, kun godt to år.' },
-        ],
-      },
-      gør: 'Tryk på "Flyv med 50 %", og så på "Flyv med 99,99 %".',
+      spørg: 'Nu er målet Alpha Centauri, godt 4 lysår væk. Hvor meget betyder farten for forskellen på jeres alder?',
+      gør: 'Tryk på "Flyv med 50 %", og så på "Flyv med 99,99 %", og sammenlign jeres alder.',
       // Så kommer før "Det så du" (kernesætningen), fordi det sidste trin har en Så-tekst (js/forloeb.js)
       så: 'Halv lysfart: Du er 28, tvillingen 30. 99,99 %: Du er 13, tvillingen 21. Det sker først for alvor tæt på lysets fart.',
       // γ = 1,155 ved 50 %, 2,29 ved 90 % og 70,7 ved 99,99 % (js/data/tid.js)
@@ -105,15 +88,8 @@ export const HVORDAN_KAN_DET_SKE = {
     {
       id: 'kast',
       spørg: 'Et tog kører 100 km/t. I toget kastes en bold 50 km/t fremad. Hvor hurtigt flyver bolden set fra perronen?',
-      gæt: {
-        valg: [
-          { tekst: '50 km/t', efter: 'Prøv det!', svar: 'Det er farten set fra toget. Fra perronen kommer togets fart oven i.' },
-          { tekst: '100 km/t', efter: 'Prøv det!', svar: 'Det er togets fart. Bolden flyver 50 km/t hurtigere.' },
-          { tekst: '150 km/t', efter: 'Prøv det!', svar: 'Ja, 100 + 50.' },
-        ],
-      },
-      gør: 'Tryk på "Kast", og se bolden i "Set fra perronen".',
-      så: '150 km/t. Farterne lægges sammen. Sådan plejer det at være.',
+      gør: 'Tryk på "Kast", og hold øje med boldens fart i "Set fra perronen".',
+      så: '150 km/t: togets 100 og boldens 50. Farterne lægges sammen. Sådan plejer det at være.',
       ord: [],
     },
     {
@@ -137,14 +113,11 @@ export const HVORDAN_KAN_DET_SKE = {
       id: 'skraa',
       // "Skibets ur" som i scenen (står under eller ved siden af Jordens ur efter bredden)
       spørg: 'Skibets ur farer forbi: Lys hopper op og ned mellem to spejle. Hvilken vej går lyset set fra dig?',
-      gæt: {
-        valg: [
-          { tekst: 'Lige op og ned', efter: 'Prøv det!', svar: 'Kun for dem i skibet. Set fra dig går det i zigzag.' },
-          { tekst: 'På skrå', efter: 'Prøv det!', svar: 'Ja, i zigzag.' },
-        ],
-      },
-      gør: 'Tryk på "Send uret forbi", og se lyset i "Skibets ur".',
+      gør: 'Tryk på "Send uret forbi", og hold øje med lyset i "Skibets ur".',
       så: 'På skrå, for spejlene flytter sig, mens lyset er på vej. Sådan et ur kaldes et lysur.',
+      // (fra et svar på gættet, der gik ud i Færre gæt PR 6)
+      mereSpørg: 'Hvad ser de om bord?',
+      mere: 'For dem i skibet står spejlene stille, så de ser lyset gå lige op og ned, som i Jordens ur. Begge har ret: Vejen ser forskellig ud, alt efter hvor man ser fra.',
       ord: ['lysur'],
     },
     {
@@ -166,17 +139,9 @@ export const HVORDAN_KAN_DET_SKE = {
       // "Bliver til ca. 15 km oppe": arXiv:1906.03934 ("most atmospheric muons are produced at a height of around 15 km"), docs/fakta-tid.md
       // "De lilla prikker": myonerne i søjlen (B20, scenen først)
       spørg: 'Myoner (de lilla prikker) bliver til ca. 15 km oppe. De lever så kort, at de burde gå i stykker deroppe. Hvor mange når ned?',
-      gæt: {
-        // Gættet står alene (uden knapperne), ellers ruller linjen på 844×390 (tjekliste D)
-        alene: true,
-        valg: [
-          { tekst: 'Næsten ingen', efter: 'Prøv det!', svar: 'Nej. Uden Einstein ville næsten ingen nå ned.' },
-          { tekst: 'Ca. halvdelen', efter: 'Prøv det!', svar: 'Ja, selvom de lever så kort.' },
-        ],
-      },
       gør: 'Se, hvor mange der når ned "Uden Einstein", og tryk så på "Med Einstein".',
       // 38: γ ≈ 37,8 ved 99,965 %. "Gennem dig": ca. 100 myoner i sekundet pr. m² ved havets overflade (arXiv:1906.03934, docs/fakta-tid/hvorfor-langsommere.md)
-      så: 'Ca. halvdelen. Set fra os går deres ure 38 gange langsommere. De flyver gennem dig lige nu.',
+      så: 'Ca. halvdelen når ned. Set fra os går deres ure 38 gange langsommere. De flyver gennem dig lige nu.',
       // τ = 2,197 µs: c·τ ≈ 659 m, og 659 m · 37,8 ≈ 24,9 km (docs/fable/E4-noter.md)
       mereSpørg: 'Hvordan når de 15 km?',
       mere: 'En myon lever i gennemsnit kun 2,2 milliontedele af et sekund (det lille ur). Selv med næsten lysets fart når den så kun ca. 660 m. Men set fra os går dens ur 38 gange langsommere, så den når i gennemsnit ca. 25 km.',

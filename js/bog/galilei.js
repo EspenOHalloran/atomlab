@@ -12,9 +12,8 @@
 // Trinene (G2, 20. december 2026). Målene er runde (stilguiden B5):
 //   kikkert  Aftenhimlen. Kikkertens ring trækkes hen over Jupiter (tæt på tæller, så glider den selv det sidste stykke,
 //            og et tryk på Jupiter sender den derhen). Så farer billedet ind (0,9 s): Ringen bliver til synsfeltet, Jupiter
-//            til en lille skive, og de tre stjerner bliver skarpe én ad gangen. Et træk her lader gættet blive stående
-//            (drejebogen: gættet stilles, når de tre stjerner er kommet), og den første række tegnes med blæk, når man
-//            har gættet. Færdig, når rækken "7. jan." er tegnet
+//            til en lille skive, og de tre stjerner bliver skarpe én ad gangen. Så tegnes den første
+//            række med blæk af sig selv. Færdig, når rækken "7. jan." er tegnet
 //   flytter  Synsfeltet den 8. januar med den 7. svagt bag (stiplede ringe). "7. jan." og "8. jan." (og et tryk i
 //            synsfeltet) skifter nat. Stjernerne toner over i stedet for at glide: En glidning ville sige, hvilken prik der
 //            blev til hvilken, og det vidste Galilei ikke (og gåden i G3 handler om det). Færdig efter to skift
@@ -33,7 +32,7 @@
 
 // Gåden "Hvem er hvem?" (G3) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
 export { lavGåde } from './galilei-gaade.js';
-import { forløbFase, forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import {
   NÆTTER, NAVNE, FARVER, OMLØB, SYNSFELT, JUPITER_RADIUS, måneSted, månePlads, nattensTimer, datoKort,
 } from '../data/opdagelser/galilei.js';
@@ -109,7 +108,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   let sidst = 0;
   let ur = 0; // sekunder, tegningen har kørt
   let timere = [];
-  let vagt = null; // trin 1: venter på, at gættet er gjort
+  let vagt = null; // trin 1: venter på, at stjernerne er skarpe
   let træk = null; // { id, hvad, sx, sy, flyttet }
 
   const vent = (ms, f) => timere.push(setTimeout(() => { if (aktiv) f(); }, rolig ? Math.min(ms, 150) : ms));
@@ -789,12 +788,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tegnIgen();
   }
   const stjernerKlar = () => s.skarpFra != null && (rolig || ur - s.skarpFra > (NÆTTER[0].prikker.length - 1) * SKARP_TID + 0.5);
-  // Den første række tegnes, når stjernerne er skarpe, og man har gættet (eller i laboratoriet)
+  // Den første række tegnes, når stjernerne er skarpe
   function vagtKikkert() {
     clearInterval(vagt);
     vagt = setInterval(() => {
       if (!aktiv || s.trin !== 'kikkert') return;
-      if (stjernerKlar() && (s.lab || !fl || forløbFase() !== 'gæt')) {
+      if (stjernerKlar()) {
         clearInterval(vagt);
         vagt = null;
         nyRække(0);

@@ -41,6 +41,7 @@ export const LINKS = {
   singularitet: { gaa: ['gaader:sorthul', 'Gåden: Hvad er der inde i et sort hul?'] },
   antistof: { gaa: ['gaader:antistof', 'Gåden: Hvor blev antistoffet af?'] },
   moerktstof: { gaa: ['gaader:moerktstof', 'Gåden: Hvad er mørkt stof?'] },
+  moerkenergi: { gaa: ['gaader:moerkenergi', 'Gåden: Hvorfor udvider Universet sig hurtigere og hurtigere?'] },
   sigma: { hvorfor: 'opdaget' },
   fotonring: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
   doppler: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
