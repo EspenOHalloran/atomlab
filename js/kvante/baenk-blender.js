@@ -50,7 +50,7 @@ async function hentPynt() {
   const u = (blød, mat, glans, ekstra = {}) => ({ uLampe, uSelv: { value: 0 }, uBlod: { value: blød / DÆKKER }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra });
   const lav = (p, slags, uniforms) => bagtMateriale(new THREE.MeshStandardMaterial({ envMap: rum, ...p }), slags, uniforms, { navn: NAVN, lys: LYS, bord: slags === 'bord' ? BORD : null });
   const M = {
-    bord: lav({ map: trae, color: 0x8a8a8a, roughness: 1 }, 'bord', u(0.09, 0, 0.35, { tFlade: { value: flade }, tLys: { value: lys }, tKontakt: { value: kontakt }, uKilde })),
+    bord: lav({ map: trae, color: 0x686c74, roughness: 1 }, 'bord', u(0.09, 0, 0.35, { tFlade: { value: flade }, tLys: { value: lys }, tKontakt: { value: kontakt }, uKilde })),
     metal: lav({ metalness: 1, roughness: 0.26 }, 'metal', u(0.05, 1, 0.8)),
     lak: lav({ roughness: 0.34 }, 'lak', u(0.05, 1.1, 0.8)),
   };

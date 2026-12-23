@@ -42,7 +42,7 @@ START = -3.34  # BØLGE_START: her er bølgemaskinen
 LAMPEN = {'pos': (-5.0, 6.0, -2.9), 'mod': (-0.9, 0.0, 0.2), 'vinkel': 0.66, 'r': 0.45, 'styrke': 3.3}
 
 GROEN = (0.030, 0.062, 0.056)  # kildens mørke lak
-LYS_LAK = (0.115, 0.122, 0.128)  # væggens plader (lampen er stærk, så lys lak er mørkere her end på Ørsteds bord)
+LYS_LAK = (0.092, 0.118, 0.178)  # væggens plader: blålig, for lampen er varm, og en ren grå lignede pap (og mørk, for lampen er stærk)
 SORT = (0.018, 0.020, 0.024)
 KOLD = (0.50, 0.68, 0.98)  # stål, der står lodret: Med STAAL spejlede det de varme vægge og lignede træ
 
@@ -115,13 +115,12 @@ def lav_dele():
             vm.kasse((2 * VT, S1 - S0 + 0.06, 0.03), (0, (S0 + S1) / 2, s * (e + retning * 0.015)), 0.005, 1, tone=KOLD)
         for y in (S0 - 0.015, S1 + 0.015):
             vm.kasse((2 * VT, 0.03, A0 + 0.0), (0, y, s * D0 / 2), 0.0, 1, tone=KOLD)
-        # Huset, som lukkeren glider ned fra (åbent forneden), med en liste af messing
+        # Huset, som lukkeren glider ned fra (åbent forneden)
         zb = A0 + 0.11
         vl.kasse((0.018, 0.21, zb), (-VT - 0.095, 1.715, s * D0 / 2), 0.004, 1, tone=SORT)
         vl.kasse((0.10, 0.02, zb), (-VT - 0.054, 1.81, s * D0 / 2), 0.004, 1, tone=SORT)
         for e, retning in ((E1, -1), (E2, 1)):
             vl.kasse((0.10, 0.20, 0.014), (-VT - 0.054, 1.715, s * (e + retning * 0.048)), 0.003, 1, tone=SORT)
-        vm.kasse((0.008, 0.022, zb - 0.02), (-VT - 0.107, 1.64, s * D0 / 2), 0.003, 1, tone=MESSING)
         # Rammens stolper og fødder (ved |z| 2,2-2,3 flyttes intet)
         vm.kasse((2 * VT, VTOP, 0.09), (0, VTOP / 2, s * (VH - 0.045)), 0.012, 2, tone=KOLD)
         vm.kasse((0.62, 0.05, 0.09), (0, 0.025, s * (VH - 0.045)), 0.012, 2, tone=KOLD)
