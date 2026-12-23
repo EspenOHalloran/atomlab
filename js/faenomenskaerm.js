@@ -221,7 +221,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     const link = tagVentFænomen(skærm);
     if (forside && !link) id = forside;
     if (fl?.del === skærm && fl.fænomen) id = fl.fænomen;
-    vælg(id);
+    vælg(id, link);
     const sted = tagVentSted(skærm);
     if (sted) gå(åbenGruppe(), sted);
   }
@@ -262,7 +262,8 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     return antal < LISTET.length ? `${antal} af ${LISTET.length} set` : 'Alle set ★';
   }
 
-  function vælg(id) {
+  // fraLink: et link på en anden skærm har valgt fænomenet (så starter overblikkets tur ikke af sig selv)
+  function vælg(id, fraLink = false) {
     const f = FÆNOMENER.find((x) => x.id === id) ?? FÆNOMENER[0];
     const før = valgt;
     luk();
@@ -320,6 +321,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
       erSet: (id) => set.has(id),
       setTekst: setTekst(), // "3 af 14 set"
       forrige: før?.id ?? null, // det fænomen, man kom fra (overblikket flyver ud fra det)
+      fraLink,
     });
     // Shaderne til alt i fænomenet, også det, der først vises senere (fx Supernovaens lag og resterne efter "Lad stjernen
     // eksplodere": tre nye shadere og et ryk på 176 ms på telefonen A56, 21. november 2026), laves nu, i baggrunden, hvor

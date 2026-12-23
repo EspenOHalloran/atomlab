@@ -202,7 +202,7 @@ export default {
   side: SIDE,
   sider: SIDER,
 
-  lav(gruppe, { opdaterKnapper, verden, overlag, vælgFænomen, forrige, sætKontakt }) {
+  lav(gruppe, { opdaterKnapper, verden, overlag, vælgFænomen, forrige, fraLink, sætKontakt }) {
     void sætKontakt;
     const { kamera } = verden;
     const orbit = verden.styring;
@@ -865,7 +865,7 @@ export default {
       slut: () => tilHjem(), // rejsen er slut af sig selv
     });
     const forløb = lavOverblikForløb({
-      verden, kamera, orbit, vindue, gruppe, kloder, klode, vis, HJEM, tidLag, skyder, solSkærm,
+      fraLink, verden, kamera, orbit, vindue, gruppe, kloder, klode, vis, HJEM, tidLag, skyder, solSkærm,
       dato: () => dato, sætDato: (ms) => { sætDato(ms); visDato(); }, iDag, skyderÅr,
       t: () => t,
       // glid: skalaen glider på sek sekunder (ellers springer den)
