@@ -6,7 +6,7 @@
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (23. december 2026): Ørsted Ø1, forsiden** ([koden](../kode/opdagelser-oersted.md), Opus høj). "Den urolige nål" står på hylden mellem Newton og Curie, mørk blågrå med kobber. Forsiden har Eckersbergs portræt fra 1822 som kobberstik, spørgsmålet "Hvorfor drejede kompasnålen?", introduktionen og et kompas under en metaltråd. Skriften er Bodoni Moda. Linjen nederst siger, at resten af bogen er på vej. Bohr er en ny grå ryg med et foreløbigt spørgsmål. **Mangler:** jeres blik på farven, og om hylden med syv bøger kan læses på telefonen (Ikke afprøvet nr. NNN).
+**Senest lavet (23. december 2026): Ørsted Ø1, forsiden** ([koden](../kode/opdagelser-oersted.md), Opus høj). "Den urolige nål" står på hylden mellem Newton og Curie, mørk blågrå med kobber. Forsiden har Eckersbergs portræt fra 1822 som kobberstik, spørgsmålet "Hvorfor drejede kompasnålen?", introduktionen og et kompas under en metaltråd. Skriften er Bodoni Moda. Linjen nederst siger, at resten af bogen er på vej. Bohr er en ny grå ryg med et foreløbigt spørgsmål. **Mangler:** jeres blik på farven, og om hylden med syv bøger kan læses på telefonen (Ikke afprøvet nr. 52).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
