@@ -92,7 +92,7 @@ export const GÅDER = [
       <p><b>Hvor lang tid?</b> Inden for horisonten går der højst πGM/c³ for den, der falder ind (Lewis og Kwan 2007). Det er ca. 67 sekunder i Mælkevejens sorte hul (4,3 millioner sole), ca. 28 timer i M87* (6,5 milliarder sole) og kun ca. 0,15 millisekunder i et hul på 10 sole. Raketter kan give lidt mere tid end et frit fald, men aldrig mere end det.</p>
       <p><b>Et sted eller et tidspunkt?</b> Inden for horisonten af et hul, der ikke drejer, opfører afstanden til midten sig som tid. Singulariteten er derfor nærmere et tidspunkt, der kommer for alle derinde, end et sted, man kan styre udenom.</p>
       <p><b>Huller, der drejer:</b> Rigtige sorte huller drejer som regel. For dem giver teorien (Kerr-hullet) en ring i stedet for et punkt og en ekstra horisont indenfor, men regnestykket for det indre er ustabilt. Heller ikke teorien ved altså, hvordan et rigtigt hul ser ud indeni.</p>
-      <p><b>Den teori, der mangler:</b> I midten skal tyngdekraften og kvantefysikken virke sammen, og den teori har ingen fundet endnu. Det er den samme, der mangler, når man spørger, hvad der skete allerførst i Universet. <button class="link-knap" data-gaa="gaader:foerbigbang">Gåden: Hvad var der før Big Bang? ›</button></p>
+      <p><b>Den teori, der mangler:</b> I midten skal tyngdekraften og kvantefysikken virke sammen, og den teori har ingen fundet endnu. Det er den samme, der mangler, når man spørger, hvad der skete allerførst i Universet. <button class="link-knap" data-gaa="gaader:foerbigbang">Gåden: Hvad var der før Big Bang? ›</button> <button class="link-knap" data-gaa="gaader:tyngdekraft">Gåden: Hvordan virker tyngdekraften i det allermindste? ›</button></p>
       <p><b>GW250114</b> (målt 14. januar 2025) er det tydeligste signal fra to sorte huller hidtil (ca. 34 og 32 sole). Det nye huls horisont fik et større areal end de to gamles tilsammen, som Hawking forudsagde i 1971, og hullets "toner" passede med Einsteins teori inden for ± 30 %.</p>
       <p><b>Hawking-stråling:</b> Hawking regnede i 1974 ud, at sorte huller stråler svagt og til sidst fordamper. Et hul på én solmasse er kun ca. 0,00000006 grader over det absolutte nulpunkt, ca. 44 millioner gange koldere end baggrundsstrålingen. Strålingen er aldrig målt. De fleste fysikere tror i dag, at oplysningerne om det, der faldt ind, ikke går tabt, men ingen ved hvordan.</p>
       <p><b>Nobelprisen:</b> Roger Penrose viste i 1965, at Einsteins teori giver en singularitet, når et sort hul dannes, og fik Nobelprisen i fysik i 2020 for det.</p>`,
@@ -679,7 +679,8 @@ export const GÅDER = [
       <p><b>Mange verdener</b> (Everett, 1957): Bølgen er virkelig, og alle udfald sker, hvert i sin gren.</p>
       <p><b>Pilotbølgen</b> (de Broglie og Bohm): Partiklen går gennem én sprække, og bølgen går gennem begge og styrer den.</p>
       <p><b>Kollaps-teorierne</b> er noget andet: De siger, at bølgen falder sammen af sig selv, når tingene bliver store nok, og det kan testes. Den enkleste udgave af Roger Penroses idé blev udelukket i 2020 af et forsøg dybt under et bjerg i Italien.</p>
-      <p><b>Schrödingers kat</b>, der skulle være både levende og død, fandt Erwin Schrödinger på i 1935 som en indvending. Han kaldte det selv et latterligt tilfælde og ville vise, at noget var galt.</p>`,
+      <p><b>Schrödingers kat</b>, der skulle være både levende og død, fandt Erwin Schrödinger på i 1935 som en indvending. Han kaldte det selv et latterligt tilfælde og ville vise, at noget var galt.</p>
+      <p><b>Og tyngdekraften?</b> Ingen ved, om den følger de samme regler. <button class="link-knap" data-gaa="gaader:tyngdekraft">Gåden: Hvordan virker tyngdekraften i det allermindste? ›</button></p>`,
     ærligt: '<p>"Målt eller gæt?" er forenklet. At ingen kan se striber med en fodbold, er næsten sikkert: Bølgen er alt for lille, og luft og lys røber vejen. Det åbne spørgsmål er, om kvantefysikken i princippet gælder for alt.</p>',
   },
   // Gåde 6 (22. december 2026, jeres svar 14. november 2026: navnet, og 119 som krog). Kilderne og drejebogen står i
@@ -947,6 +948,82 @@ export const GÅDER = [
       },
       ærligt: `<p>Her er kun få galakser, og de er tegnet for store. Tiden er spolet vildt: Stoppene står lige langt fra hinanden, men i virkeligheden er der milliarder af år mellem nogle og minutter mellem andre. Pletterne på væggen er tegnet og gjort meget tydeligere: De rigtige forskelle er ca. en titusindedel grad. Væggen er ikke en mur, men stedet, hvor tågen lettede, og set fra enhver galakse er der sådan en hele vejen rundt.</p>
         <p>Tragten er en tegning af tiden, ikke Universets form, og ringene er ikke i skala. Teleskopet, støvet og mønstret er tegnet. ${STREG_FORKLARING}</p>`,
+    },
+  },
+  // Den ellevte gåde (23. december 2026, jeres go samme dag). Numrene i kommentarerne er rækkerne i
+  // docs/fakta-gaader-tyngdekraft.md, og drejebogen er docs/drejebog-gaade-tyngdekraft.md. Slå "Tjek igen" op, før en tekst ændres.
+  {
+    id: 'tyngdekraft',
+    navn: 'Tyngdekraften', // det korte navn under lyset på skinnen
+    størrelse: -3, // målingerne stopper ved ting på et par millimeter (nr. 4), så gåden står "på vores størrelse"
+    spørgsmål: 'Hvordan virker tyngdekraften i det allermindste?',
+    linje: 'Hele Jorden trækker i en clips. Kan en magnet vinde?',
+    om: 'Tyngdekraften holder dig på Jorden, og Newton og Einstein fandt dens regler. Men gælder de også for de allermindste ting?',
+    dato: 'Sådan stod det i december 2026',
+    ord: ['tyngdekraft', 'kvantefysik'],
+    trin: [
+      {
+        overskrift: 'Hvad ved vi?',
+        fortæl: 'Hele Jorden trækker i clipsen på bordet: bjergene, havene og alt indeni.',
+        gør: 'Træk magneten ved den gule ring ned til clipsen.',
+        svar: 'Den lille magnet vinder over hele Jorden.',
+        så: 'Tyngdekraften er den svageste af naturens kræfter: Tingene på dit bord trækker også i hinanden, men så svagt, at du aldrig mærker det. Jorden mærker du, fordi den er så ufatteligt tung.', // nr. 1, 2 og 12
+      },
+      {
+        overskrift: 'Hvad ved vi ikke?',
+        spørg: 'Målt eller gæt? »Et sandkorn trækker i et andet sandkorn.«',
+        gæt: {
+          valg: [
+            { tekst: 'Målt', efter: 'Det er ikke målt. Newtons lov siger, at det gør det, og næsten alle tror på det. Men det er så svagt, at ingen har kunnet måle det.' },
+            { tekst: 'Gæt', efter: 'Rigtigt. Newtons lov siger, at det gør det, og næsten alle tror på det. Men det er så svagt, at ingen har kunnet måle det.' }, // nr. 13
+          ],
+          rigtigt: 1,
+        },
+        hvorfor: 'kvanteToSteder',
+        så: 'Det letteste, nogen har målt tyngdekraften fra, er en lille plade på 7,6 milligram, og et fint sandkorn er ca. 100 gange lettere. Endnu længere nede opfører ting sig som bølger, og dér ved ingen, hvordan tyngdekraften virker.', // nr. 4, 13, 18 og 19
+      },
+      {
+        overskrift: 'Hvordan finder vi ud af det?',
+        spørg: 'Hvordan kan man måle noget, der er så svagt?',
+        måder: [
+          { tekst: 'Mål på lettere og lettere ting', efter: 'I 2021 målte forskere i Wien, at to guldkugler på 2 mm trækker i hinanden. I 2026 gjorde et andet hold det med små plader, der er 12 gange lettere.' }, // nr. 2 og 4
+          { tekst: 'Send noget ad to veje', efter: 'Forskerne vil lade to bittesmå diamanter gå ad to veje hver, som bølger. Kan tyngdekraften få dem til at følges ad, følger den måske de samme regler som lys og atomer. Forsøget er ikke bygget.' }, // nr. 25, 26 og 28
+          { tekst: 'Byg en større accelerator', efter: 'Den skulle være ca. en billiard gange kraftigere end den største, vi har. Med de samme magneter blev den en ring på ca. 2.500 lysår, så det går ikke.' }, // nr. 17
+        ],
+        så: 'Nogle måler på lettere og lettere ting, og andre sender tungere og tungere ting ad to veje. Når de to mødes på midten, kan de måske se det, men ingen ved hvornår.', // nr. 26 og 27
+      },
+    ],
+    slut: 'Tyngdekraften er så svag, at ingen har målt den fra et sandkorn. Om den i det allermindste følger de samme regler som lys og atomer, ved ingen endnu.',
+    ven: 'Hele Jorden trækker i en clips, og en lille magnet vinder alligevel, men ingen har målt, at et sandkorn trækker i et andet.',
+    nyt: null,
+    løst: null,
+    seDet: ['kosmos:rumtid', 'Se det selv: Kosmos, Rumtid'],
+    nørd: `
+      <p><b>Hvor svag er den?</b> To protoner skubber til hinanden med elektrisk kraft. Den er ca. 1.000.000.000.000.000.000.000.000.000.000.000.000 gange stærkere end tyngdekraften mellem dem. Det er et 1-tal med 36 nuller.</p>
+      <p><b>Hvorfor styrer den så Universet?</b> Elektriske ladninger er både plus og minus og ophæver hinanden. Tyngdekraften trækker altid og lægger sig sammen, så i en planet eller en galakse vinder den.</p>
+      <p><b>Hvorfor er den så svag?</b> Det ved ingen. Måske er der ingen grund.</p>
+      <p><b>Strenge og løkker:</b> Det er de to kendteste bud på en ny teori. I strengteorien er alt lavet af bittesmå strenge, der svinger. I løkketeorien kommer rummet selv i mindste stykker. Ingen af dem er prøvet med et forsøg.</p>
+      <p><b>Gravitonen:</b> Lys kommer i mindste portioner, der hedder fotoner. Gør tyngdekraften det samme, hedder dens portion en graviton. Ingen har set en, og nogle forskere mener, at man måske kan fange én med en iskold metalklods.</p>
+      <p><b>Hvor langt er der ned?</b> Teorierne slipper først rigtig op ved ca. 10⁻³⁵ meter. Var et atom så stort som hele det synlige univers, ville det stykke være ca. 140 meter.</p>
+      <p><b>Forskerne er uenige:</b> I 2025 skrev to forskere, at diamanterne kan følges ad, selvom tyngdekraften ikke følger kvantefysikken. Andre svarede, at det er forkert. Så forsøget kan vise noget, men måske ikke afgøre det.</p>
+      <p><b>Newton vidste det heller ikke:</b> Han regnede ud, hvor meget tyngdekraften trækker, men skrev i 1713, at han ikke kendte grunden. <button class="link-knap" data-gaa="opdagelser:newton">Newtons bog ›</button> <button class="link-knap" data-gaa="gaader:kvante">Gåden: Hvor stopper kvanteverdenen? ›</button></p>`,
+    ærligt: '<p>»Gæt« betyder her »regnet ud, men ikke målt«. Næsten alle regner med, at Newtons lov også passer for et sandkorn. Et sandkorn mærker tyngdekraften fra Jorden, og det er målt. Det, ingen har målt, er, hvor meget sandkornet selv trækker.</p><p>Magneten mod Jorden er ikke en helt fair kamp: Magneten er tæt på, og Jordens midte er 6.371 km væk. Gåden står midt på skinnen, fordi målingerne stopper ved ting, man kan holde i hånden. Selve gåden rækker helt ned til det allermindste.</p>',
+    // Scenen i 3D (js/gaader/tyngdekraft.js, trin 1). Tallene står i js/data/tyngdekraft.js
+    scene: {
+      start: 'En clips på et bord.',
+      jorden: 'Hele Jorden trækker i den.',
+      pile: 'Pilene viser, hvor hårdt Jorden og magneten trækker.',
+      klik: 'Klik! Hele Jorden trak, og magneten vandt.',
+      alt: 'Alt trækker i alt. Tag Jorden væk, og se det.',
+      væk: 'Ingen Jord, ingen luft og intet bord. Vent lidt.',
+      falder: 'Ingen skubber til dem. De trækker i hinanden.', // nr. 14
+      klump: 'Efter seks-syv timer er alt på bordet én klump.',
+      tilbage: 'Jorden er tilbage, og den vinder igen.',
+      knapVæk: 'Tag Jorden væk',
+      knapTilbage: 'Sæt Jorden tilbage',
+      navne: { jorden: 'Jorden', magnet: 'magneten', timer: 'timer' },
+      ærligt: `<p>Tingene på bordet er regnet med Newtons lov, uden luft og statisk elektricitet, og vægtene er skøn. Ingen har prøvet det. Vi lader også, som om tingene står helt stille. Jorden drejer rundt, og havde de fået den fart med, ville de fleste kredse om hinanden i over et døgn i stedet for at samle sig.</p>
+        <p>Trådene fra Jorden er tegnet, og magnetens træk er tegnet efter, hvor hurtigt det vokser tæt på. ${STREG_FORKLARING}</p>`,
     },
   },
 ];
