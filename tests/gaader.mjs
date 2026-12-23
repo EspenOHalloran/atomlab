@@ -26,7 +26,7 @@ tjek(`ni gåder i oversigten, de to om liv skilt ad, og alle ni er bygget (${kor
   GÅDER.map((g) => g.id).join() === 'sorthul,liv,antistof,begyndelsen,moerktstof,planet9,kvante,grundstof119,moerkenergi' && kort.length === 9);
 const ord = (t) => t.split(/\s+/).filter(Boolean).length;
 // "ca." og datoer som "12. november" slutter ikke en sætning
-const sætninger = (t) => t.replace(/\bca\./g, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
+const sætninger = (t) => t.replace(/\bca\./gi, 'ca').replace(/\b\d+\. (?=[a-zæøå])/g, '1 ').split(/[.!?](?:\s|$)/).filter((s) => s.trim()).length;
 const fejlTekst = [];
 for (const g of kort) {
   if (g.trin.length !== 3) fejlTekst.push(`${g.id}: ${g.trin.length} trin`);
@@ -299,7 +299,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const nv = await page.evaluate(() => atomlabTest.gaader.skinne().navne());
   const navn = (t) => nv.find((n) => n.tekst.startsWith(t));
   tjek('skarpere: navnene på skinnen er HTML-tekst på mindst 14 px, naboernes navne ses, og gåden i fokus har sit navn stående',
-    nv.length === 10 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
+    nv.length === påSkinnen().length + 2 && nv.every((n) => n.html && n.px >= 14) && navn('Livets begyndelse')?.synlig && navn('Planet 9')?.synlig
     && navn('Liv andre steder')?.synlig && navn('Liv andre steder')?.fokus && nv.filter((n) => n.fokus).length === 1, JSON.stringify(nv));
   tjek('navnene: kun navne tæt på fokus ses (ingen fjerne navne oven i naboernes lys)', nv.filter((n) => n.synlig).length <= 5, JSON.stringify(nv.filter((n) => n.synlig).map((n) => n.tekst)));
   // Et tryk på naboen (Planet 9) glider derhen. Så står Sort hul ved siden af, og dens lampe tegnes af linsen fra Kosmos
@@ -373,7 +373,7 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await page.reload();
   await vent(page, påSkinne, null, 15000);
   const igen = await K();
-  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === 8, JSON.stringify(igen));
+  tjek('✓ huskes, når siden genindlæses, og første gang er forbi', igen.ringe.includes('sorthul') && !igen.første && igen.tændte === påSkinnen().length, JSON.stringify(igen));
 
   // "Næste gåde ›" flyver ud, glider et skridt og ind i den næste større gåde
   await T(() => { const g = atomlabTest.gaader; g.visGåde('sorthul'); for (let i = 0; i < 6; i++) g.næste(); });
