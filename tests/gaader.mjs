@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { PLANETER_PR_ÅR, EXOPLANETER_I_ALT, EXOPLANETER_DATO, afstandeFor, planeterFor } from '../js/data/exoplaneter.js';
 import { SMÅKLODER, periheliumRetning } from '../js/data/planet9.js';
 import { STOP, VÆG, SEKUNDET, KANT, tidVed, afstand, temperatur } from '../js/data/foerbigbang.js';
-import { BORD, TRÆKKER, faldSammen, magnetTræk } from '../js/data/tyngdekraft.js';
+import { BORD, TRÆKKER, faldSammen, magnetTræk, kvartsCelle, kvartsPlads } from '../js/data/tyngdekraft.js';
 import { I_DAG, målt, kunTyngde, svagere, fartAf } from '../js/data/moerkenergi.js';
 import { SIDE as OVERBLIK } from '../js/data/sider/overblik.js';
 let ok = 0, dårlig = 0;
@@ -278,7 +278,13 @@ tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver 
   tjek('Tyngdekraften: et fint sandkorn er 50-200 gange lettere end rekorden på 7,6 mg, og kun det målte har et årstal',
     letteste === 7.6 && letteste / sand.mg > 50 && letteste / sand.mg < 200 && !sand.målt && TRÆKKER.every((x) => x.målt === Number.isInteger(x.år)));
   tjek('Tyngdekraften: magneten vinder kun tæt på (over 1 cm trækker Jorden hårdest)', magnetTræk(0.8) > 1 && magnetTræk(1.2) < 1 && magnetTræk(4) < 0.05);
+  // Atomerne i sandkornet: hvert silicium har præcis fire oxygen ca. 1,61 Å væk (kvarts)
+  const celle = kvartsCelle();
+  const naboer = celle.filter((a) => a[0]).map((a) => celle.filter((b) => !b[0]).flatMap((b) => [-1, 0, 1].flatMap((i) => [-1, 0, 1].flatMap((j) => [-1, 0, 1].map((k) => Math.hypot(...kvartsPlads(b, i, j, k).map((v, n) => v - a[n + 1]))))).filter((x) => x < 2)));
+  tjek('Tyngdekraften: atomerne i sandkornet sidder som i kvarts (3 silicium og 6 oxygen i cellen, fire naboer på 1,61 Å)',
+    celle.length === 9 && naboer.length === 3 && naboer.every((n) => n.length === 4 && n.every((x) => Math.abs(x - 1.61) < 0.02)), JSON.stringify(naboer));
   const linjer = Object.values(sc).filter((x) => typeof x === 'string' && x !== sc.ærligt);
+  tjek('Tyngdekraften: linjen før gættet siger intet om, hvad der er målt, og diamanterne har intet årstal', !/mål|gæt|regn/i.test(sc.korn) && !/20\d\d/.test(sc.diamanter) && /ikke bygget/.test(sc.diamanter) && /350 timer/.test(sc.ærligt));
   const alt = JSON.stringify(g);
   tjek('Tyngdekraften: korte linjer, og ingen tekst kalder 2 mm det mindste, siger "to steder på én gang" eller "bevist", eller giver diamanterne et årstal',
     linjer.every((l) => ord(l) <= 28) && g.om.length <= 240 && sætninger(g.ven) === 1 && !/mindre end en guldkugle|to steder på én gang|bevist/i.test(alt)
@@ -1013,6 +1019,40 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const igen = await tilFase('bord');
   const ligger = await S(0.2);
   tjek('Tyngdekraften: "Sæt Jorden tilbage" lægger alt på bordet igen, og uret er væk', igen.fase === 'bord' && ligger.alfa === 1 && ligger.clips[1] < 0.1 && ligger.ur === null && (await page.locator('#gaadeSceneKnapper [data-id="vaek"]').count()) === 1, JSON.stringify(ligger));
+  // Trin 2: før gættet er der hverken pile eller stempel. Bagefter GÆT, og kun sandkornenes pile er stiplede
+  const næste = () => page.click('#gaadeTrin .fl-næste');
+  await næste();
+  const førG = await S(2);
+  await næste();
+  const efterG = await S(5);
+  tjek('Tyngdekraften trin 2: før gættet kun to sandkorn, bagefter GÆT, mærket og fire par, hvor kun sandkornenes pile er stiplede',
+    førG.linje === sc.korn && !førG.sandkorn.stempel && !førG.sandkorn.pile.length && !førG.sandkorn.mærke && efterG.sandkorn.stempel && efterG.sandkorn.mærke && efterG.linje === sc.par
+    && efterG.sandkorn.pile.map((p) => `${p.id}${p.stiplet.join('')}`).join() === 'blyfalsefalse,guldfalsefalse,pladefalsefalse,sandtruetrue', JSON.stringify([førG.sandkorn, efterG.sandkorn]));
+  await page.click('#gaadeSceneKnapper [data-id="dyk"]');
+  const inde = await S(1.5);
+  const vej = await S(5);
+  const bud = await S(6);
+  tjek('Tyngdekraften trin 2: dykket går gennem atomerne til bølgen, og så kommer de tre bud lige store og på én gang',
+    inde.sandkorn.fase === 'dyk' && vej.sandkorn.fase === 'bølge' && vej.linje === sc.vej && vej.sandkorn.bud.alfa === 0 && bud.linje === sc.bud && bud.sandkorn.bud.alfa === 1 && bud.sandkorn.bud.antal === 3
+    && bud.sandkorn.bud.vist.every(Boolean) && new Set(bud.sandkorn.bud.mål.map(String)).size === 1, JSON.stringify([inde.sandkorn.fase, vej.linje, bud.sandkorn]));
+  // Trin 3: om dagen hopper pletten, om natten følger den guldkuglen (målt som sammenhængen mellem de to over to omgange)
+  await næste();
+  const følger = () => T(() => { const g = atomlabTest.gaader.scene(); const a = [], b = []; for (let i = 0; i < 260; i++) { g.spol(0.05); const w = g.scene().wien; a.push(w.plet); b.push(w.træk); } const m = (x) => x.reduce((s, v) => s + v, 0) / x.length; const ma = m(a), mb = m(b); let ab = 0, aa = 0, bb = 0; a.forEach((v, i) => { ab += (v - ma) * (b[i] - mb); aa += (v - ma) ** 2; bb += (b[i] - mb) ** 2; }); return ab / Math.sqrt(aa * bb); });
+  const dag = await S(1);
+  const iDag = await følger();
+  await page.click('#gaadeSceneKnapper [data-id="nat"]');
+  const nat = await S(3);
+  const iNat = await følger();
+  tjek('Tyngdekraften trin 3: om dagen ryster byen lyspletten, og efter "Vent til natten" følger den guldkuglen',
+    dag.linje === sc.dag && dag.wien.nat === 0 && iDag < 0.9 && nat.linje === sc.nat && nat.wien.nat === 1 && iNat > 0.98, JSON.stringify([iDag, iNat]));
+  await page.click('#gaadeSceneKnapper [data-id="diamant"]');
+  const dia = await S(2);
+  tjek('Tyngdekraften trin 3: diamanterne og deres veje er stiplede, og linjen siger, at forsøget ikke er bygget',
+    dia.wien.diamanter.alfa === 1 && dia.wien.diamanter.stiplet && dia.linje === sc.diamanter, JSON.stringify(dia.wien));
+  await næste();
+  await næste();
+  const ven = await S(1);
+  tjek('Tyngdekraften: det sidste billede er natten med guldkuglerne og "Sig det til en ven"', /^Sig det til en ven: Hele Jorden/.test(ven.linje) && ven.wien.visning === 'guld' && ven.wien.nat === 1 && ven.wien.diamanter.alfa === 0, ven.linje);
   await ctx.close();
   // "Næste ›" under flyvningen: magneten gør det selv. Og "Reducer bevægelse" flyver ikke
   const { page: p2, ctx: c2 } = await nySide({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' }, '#gaader');

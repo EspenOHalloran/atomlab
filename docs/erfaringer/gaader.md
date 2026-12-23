@@ -23,3 +23,8 @@
 - **En baggrund uden dybdetest maler ting over:** Gennemsigtige flader tegnes altid efter de ikke-gennemsigtige, uanset `renderOrder`. Lad baggrunden have dybdetest, og stil den langt bagved.
 - **En magnet føles rigtig, når tre ting passer:** Trækket stiger meget hurtigt tæt på (afstanden i tredje), clipsen ryster og vipper, lige før den slipper, og bagefter hænger og svinger den som en kæde med bordet som gulv.
 - **En skjult ting, man selv skal finde, skal kunne nås:** De to andre clips lå 1 cm for langt inde, så ingen kunne have løftet dem. Testen, der bygger kæden, fandt det.
+- **Streger fra `streg.js` males over af en baggrund** (tyngdekraften trin 2 og 3, 23. december 2026): `fuld` og `stiplet` har `renderOrder` 0, så en gennemsigtig baggrund med højere tal lægger sig oven i dem. `lavToning` i `tyngdekraft-sandkorn.js` løfter dem.
+- **Tusindvis af kugler kan være ét kald:** Punkter, hvor shaderen tegner en kugle med lys, ser ud som rigtige kugler, så længe de ikke rører hinanden. Skal de tone væk, så smid punkter ud i et fint net i stedet for at gøre dem gennemsigtige, ellers skygger de for det bagved.
+- **Et rigtigt krystalgitter er flottere end et tegnet:** Kvarts set langs aksen har sekskantede gange, man kan flyve igennem. Regn afstanden til naboerne efter i en test, så ved man, at pladserne er rigtige.
+- **Noget, der bevæger sig uden for et vindue, skal bare stå bag et hul i væggen.** Så klipper væggen det af, og det flytter sig rigtigt, uden masker.
+- **Skal en måling drukne i støj og så træde frem,** så regn signalet og støjen hver for sig, og læg dem sammen. Så kan testen måle, om pletten følger kuglen (sammenhængen er over 0,98 om natten).

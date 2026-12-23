@@ -90,3 +90,22 @@ export const TRÆKKER = [
   { id: 'plade', navn: 'plader', år: 2026, mg: 7.6, målt: true }, // firkantede plader af silicium, 2,6 × 2,6 × 0,5 mm
   { id: 'sand', navn: 'sandkorn', år: null, mg: 0.089, målt: false }, // et fint sandkorn: 0,4 mm kvarts (2.650 kg/m³)
 ];
+
+// Kvarts (SiO2, P3221), som sand er lavet af: cellens mål i ångstrøm og de ni atomers pladser (brøkdele af cellen). Hvert
+// siliciumatom har fire oxygenatomer 1,61 Å væk (tjekket i tests/gaader.mjs). [silicium?, x, y, z i ångstrøm]
+export const KVARTS = { a: 4.913, c: 5.405 };
+export function kvartsCelle() {
+  const { a, c } = KVARTS;
+  const drej = [(x, y, z) => [x, y, z], (x, y, z) => [-y, x - y, z + 2 / 3], (x, y, z) => [-x + y, -x, z + 1 / 3], (x, y, z) => [y, x, -z], (x, y, z) => [x - y, -y, -z + 1 / 3], (x, y, z) => [-x, -x + y, -z + 2 / 3]];
+  const ind = (v) => (((v % 1) + 1) % 1);
+  const ens = (p, q) => p.every((v, i) => { const d = Math.abs(v - q[i]); return Math.min(d, 1 - d) < 1e-3; });
+  const ud = [];
+  for (const [si, x, y, z] of [[true, 0.4697, 0, 2 / 3], [false, 0.4135, 0.2669, 0.7858]]) {
+    const pladser = [];
+    for (const f of drej) { const q = f(x, y, z).map(ind); if (!pladser.some((p) => ens(p, q))) pladser.push(q); }
+    for (const [u, v, w] of pladser) ud.push([si, a * (u - v / 2), (a * v * Math.sqrt(3)) / 2, c * w]);
+  }
+  return ud;
+}
+// Atomet nr. n i cellen (i, j, k)
+export const kvartsPlads = ([, x, y, z], i, j, k) => [x + KVARTS.a * (i - j / 2), y + (KVARTS.a * j * Math.sqrt(3)) / 2, z + KVARTS.c * k];
