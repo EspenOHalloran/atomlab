@@ -10,8 +10,8 @@
 | PR | Indhold |
 |---|---|
 | **1. Ørsteds bord** (lavet 23. december 2026, status prøve) | Bordet, turens trin 1-3 og et lille laboratorium |
-| **2. Spolen og vindmøllen** ([prompten](prompt-strom-2.md)) | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
-| **3. Resten af laboratoriet** | Elektromagneten, Dynamoen og udfordringerne |
+| **2. Spolen og vindmøllen** (lavet 23. december 2026, status prøve) | Trin 4 og 5, den fulde kernesætning, turen hedder "Nålen og spolen", og menuens tekst om Elektricitet |
+| **3. Resten af laboratoriet** ([prompten](prompt-strom-3.md)) | Elektromagneten, Dynamoen og udfordringerne |
 | **4. Links og eftersyn** | Links begge veje (drejebogens afsnit 7), alle størrelser og ydelsen |
 
 ## Valgt af orkestratoren 2026-12-23, kan ændres af jer
@@ -30,3 +30,14 @@
 11. **Trin 3:** Nålen løber på en ring med 12 pladser. Når ringen er hel, breder flere ringe sig ud langs ledningen.
 12. **Rækkefølgen af gættene i trin 1** (PR 1b): "Ingenting", "Den drejer til siden", "Den løftes op mod ledningen", så linjen ikke ruller på telefonen på langs.
 13. **Rådet om at prøve selv** (PR 1b, faktatjekket): sammen med en voksen, ét almindeligt AA-batteri, aldrig et genopladeligt eller et med litium, og slip efter et par sekunder.
+
+## Valgt i PR 2 (kan ændres af jer)
+14. **De korte gæt i trin 4** (valgt af orkestratoren 23. december 2026): "Nej", "Ja, når magneten bevæger sig" og "Ja, når magneten ligger i spolen". De er kortere end drejebogens, så linjen ikke ruller på telefonen på langs.
+15. **Lampen står bag spolen** i trin 4 og til højre for møllen i trin 5, så hånden ikke dækker den.
+16. **Magnetens felt vises som blå linjer,** når man har taget fat i den, og mens møllen drejer.
+17. **Spændingen i trin 4 er størst, når den ene pol er inde i spolen og den anden uden for** (regnet). Drejebogen siger "gennem spolens ende".
+18. **Vindmøllen:** Vinden tager over efter halvanden omgang. Den blæser den vej, man selv drejede (vingerne vender sig, det gør rigtige vinger også). Farten er højst 1,4 omgange i sekundet, så lampen blinker højst tre gange i sekundet (W3C's grænse for blink, der kan give anfald ved epilepsi). Et kort tryk puffer til vingerne og står ingen steder.
+19. **Spolen og møllen kommer først i laboratoriet i PR 3** (valgt af orkestratoren 23. december 2026). Indtil da prøves de igen ved at vælge trinnet i turen. Det bryder stilguiden B7 så længe.
+20. **Jordens flydende jern** er flyttet fra opsamlingen til "Vil du vide mere?", så opsamlingen handler om strøm og magneter begge veje.
+
+**Wow-runden (trin 5):** Første udkast var overstrålet, og vinden var brede bånd. Rettet: mørkere hvidt, større magnet og spoler, rund hat med lys snitkant, tynde vindstriber og elektroner, der svinger frem og tilbage i takt med lampen.

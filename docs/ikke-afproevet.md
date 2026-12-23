@@ -255,6 +255,12 @@
   - *Se efter:* Trykker han på afbryderen i scenen eller på knappen? Holder han øje med nålen, når batteriet vender? Kan han trække nålen hele vejen rundt med en finger, også over ledningen? Kommer der en lyd fra ham, når ringene breder sig ud? Kører det glat, når alle ringene er fremme?
   - *Spørg bagefter:* Hvad fik nålen til at dreje? Hvad skete der, da batteriet blev vendt? Hvad er et magnetfelt?
   - *Godt nok:* Han kan sige, at strøm laver magnetisme, og at magnetfeltet går rundt om ledningen. Tror han, at kobberet er magnetisk, eller at nålen drejer på grund af batteriet, så skal trin 1 laves om.
+- **50. Strøm og magneter, trin 4 og 5: spolen og vindmøllen (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp, sammen med nr. 48):** *Status prøve. Turen hedder nu "Nålen og spolen" og har fem trin. Man laver selv strøm med en magnet, og til sidst gør vinden det.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#strom (▶ Tur øverst. Er turen taget før, kan man trykke på prik 4 og 5).
+  - *Gør:* Trin 4: Lad ham gætte og trække magneten selv, langsomt og hurtigt. Trin 5: Lad ham stryge vingerne i gang. Sig ikke, hvordan.
+  - *Se efter:* Lyser lampen i det samme øjeblik, fingeren bevæger sig? Opdager han, at den er slukket, når magneten ligger stille? Finder han selv ud af at stryge vingerne, og føles det, som om de har vægt? Er blinkene rare at se på? Kører det glat, når vinden blæser?
+  - *Spørg bagefter:* Hvornår lyste lampen? Hvad er der inde i en vindmølle, som laver strømmen? Hele turen: Tog den over fem minutter?
+  - *Godt nok:* Han kan sige, at en magnet, der bevæger sig, laver strøm, og at det er sådan, en vindmølle virker. Tog turen meget over fem minutter, så deles den efter trin 3.
 - **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
   - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".

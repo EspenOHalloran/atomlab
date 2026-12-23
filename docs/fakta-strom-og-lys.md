@@ -101,6 +101,10 @@ Nye fagord i forslag 1: *magnetfelt* og *induktion* (kan undgås: "en magnet, de
 | Der kommer **kun strøm, mens magnetfeltet ændrer sig**. En magnet, der ligger stille i en spole, giver ingen strøm. Hurtigere bevægelse og flere vindinger giver mere spænding (Faradays lov) | Lærebogsfysik | S |
 | Strømmen løber altid sådan, at den **modarbejder** ændringen (Lenz' lov, **1834**). Derfor er det tungere at dreje en dynamo, når lampen er tændt | Wikipedia "Lenz's law" | S |
 | Generatorer i kraftværker og **vindmøller**, cykeldynamoer, **transformere**, induktionskomfurer og trådløs opladning bygger alle på induktion | Wikipedia "Electric generator", "Transformer" og "Induction cooking" | RS |
+| **Det meste af verdens strøm kommer fra generatorer.** Kun solceller laver strøm uden: 8,7 % i 2025. Kul 33,0 %, vand 14 %, kernekraft 8,9 %, vind 8,5 % | Ember, Global Electricity Review 2026 (søgeresultatet, 23. december 2026), regnet efter | RS |
+| **Vindmøllers magneter:** Møller med spoler i rotoren (DFIG) er ca. 55 % af markedet i 2025, resten er mest med faste magneter, især på havet. Skriv "nogle … andre" | Mordor Intelligence og Renewable Energy World (søgeresultatet, 23. december 2026) | RS (tallet U) |
+| **En magnet i hånden og en lysdiode** kræver ca. 1,5 V og hundredvis til tusindvis af ringe (forsøg med 1.364 og over 10.000). En tofarvet lysdiode lyser rødt den ene vej og grønt den anden | University of Colorado, Science in School og University of Kentucky (søgeresultatet, 23. december 2026) | RS |
+| **Blink:** højst tre i sekundet, og røde blink er værst | W3C, WCAG 2.3.1 (søgeresultatet, 23. december 2026) | S |
 
 ## 6. Lys som bølge og spektret
 

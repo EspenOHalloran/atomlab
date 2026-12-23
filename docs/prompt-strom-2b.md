@@ -1,5 +1,7 @@
 # Prompt: Strøm og magneter PR 2b, vindmøllen og resten
 
+**Brugt og færdig 23. december 2026.** Næste er [PR 3](prompt-strom-3.md).
+
 *Skrevet 23. december 2026 af sessionen PR 2 (trin 4 er færdigt, men samtalen blev for stor). Go'et er givet (22. december 2026). Der er ingen PR endnu: Arbejdet ligger på grenen `claude/strom-2`.*
 
 > Spor Strøm og magneter, PR 2b "Vindmøllen". Navngiv chatten "Strøm og magneter · PR 2b: Vindmøllen". Fortsæt på grenen `claude/strom-2` (`git fetch origin claude/strom-2 main`, og merge `main` ind). Opus, xhigh. Nummer 50 på prøvelisten er dit.
