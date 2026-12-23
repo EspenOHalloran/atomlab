@@ -199,6 +199,12 @@
   - *Se efter:* Forstår han, at han er inde i røret? Ser han både faldet på trappen og glimtet, der lander på stregen? Kører det glat, når kameraet dykker ind?
   - *Spørg bagefter:* Hvorfor er den ene streg rød og den anden violet?
   - *Godt nok:* Han trykker selv på alle fire og kan sige, at et længere fald giver en anden farve.
+- **41. Færre gæt i turene i Liv (Tab A11, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Fem ture har nu 1-2 gæt i stedet for 2-4.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#liv, turen "Hvad står der i opskriften?" ("▶ Tur", hvis den er taget). Har han lyst til en mere, så "Fejlen, der hjalp".
+  - *Gør:* Lad ham tage turen selv, og sig ingenting.
+  - *Se efter:* Er han i tvivl om, hvilket svar der er rigtigt i trin 4 (ord 7)? Ser han på kæden, når han selv skifter et bogstav i trin 5, og prøver han mere end ét? Åbner han "Hvorfor lige 64?"?
+  - *Spørg bagefter:* Hvad kan der ske, når ét bogstav er forkert? Hvorfor bliver nogle bakterier ved med at vokse, selvom der er medicin?
+  - *Godt nok:* Han nævner mindst to af de tre ting, der kan ske, og siger ikke, at bakterierne "vænner sig" til medicinen.
 - **39. Newtons tur, trin 4 "To ure" (Tab A11 og telefonen, ca. 3 min, med jeres søn, uden hjælp, samtidig med nr. 30 og 35):** *En sten falder i ét sekund og Månen i ét minut, og de to faldstreger glider sammen og passer. Nu er turen hel.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, Newtons bog, "Begynd", og turen til ende. Bagefter "Kast flere sten" og "To ure".
   - *Gør:* Lad ham gætte og trykke "Slip begge" selv. Sig ingenting, når de to streger mødes.

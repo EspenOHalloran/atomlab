@@ -25,18 +25,12 @@ export const ORDENE = {
   trin: [
     {
       id: 'ord',
-      spørg: 'Cellen læser tre bogstaver ad gangen: ét ord. Hvor mange ord kan fire bogstaver give?',
-      gæt: {
-        valg: [
-          { tekst: '12', efter: 'Prøv det!', svar: 'Nej, mange flere.' },
-          { tekst: '64', efter: 'Prøv det!', svar: 'Ja.' },
-          { tekst: '444', efter: 'Prøv det!', svar: 'Nej, færre.' },
-        ],
-      },
-      gør: 'Tryk på et ord i opskriften.', // skiltet "Ét ord" står over ord 2 (js/liv-ordene.js)
+      // Intet gæt i trin 1 og 3 (B4, docs/plan-faerre-gaet.md PR 5): De var regnestykker
+      spørg: 'Cellen læser opskriften tre bogstaver ad gangen. Tre bogstaver er ét ord.',
+      gør: 'Tryk på et ord i opskriften, og se dets tre bogstaver.', // skiltet "Ét ord" står over ord 2 (js/liv-ordene.js)
       // 4 × 4 × 4 = 64. 61 betyder en aminosyre, og TAA, TAG og TGA betyder stop (Fable E5: ellers kommer stoppet som
       // en overraskelse i trin 3)
-      så: '64 ord. 61 af ordene betyder en byggesten, og 3 betyder stop. Byggestenene hedder aminosyrer.',
+      så: 'Fire bogstaver kan blive til 64 ord. 61 af dem betyder en byggesten, og 3 betyder stop. Byggestenene hedder aminosyrer.',
       // B20: hvorfor 64 (4 × 4 × 4), plan-b20-ture.md afsnit 2
       mereSpørg: 'Hvorfor lige 64?',
       mere: 'Det første bogstav kan være et af fire. Til hvert af dem kan det andet være et af fire, så der er 16 par, og til hvert par kan det tredje være et af fire. 4 × 4 × 4 = 64.',
@@ -53,34 +47,28 @@ export const ORDENE = {
     },
     {
       id: 'resten',
-      spørg: 'Kæden over ordene har fire byggesten. Hele opskriften har 444 bogstaver. Hvor mange byggesten bliver det?',
-      gæt: {
-        valg: [
-          { tekst: '444', efter: 'Prøv det!', svar: 'Nej. Tre bogstaver giver én byggesten.' },
-          { tekst: 'Ca. 150', efter: 'Prøv det!', svar: 'Ja. 444 delt med 3 er 148 ord.' },
-          { tekst: '3', efter: 'Prøv det!', svar: 'Nej, langt flere.' },
-        ],
-      },
-      gør: 'Tryk "Læs resten", og se kæden.',
+      spørg: 'Kæden over ordene har fire byggesten. Hele opskriften har 444 bogstaver, altså 148 ord.',
+      gør: 'Tryk "Læs resten", og se kæden vokse og folde sig.',
       // 444 / 3 = 148 ord, og det sidste (TAA) er stop. "En af de fire kæder" (Fable E5): hæmoglobin har to α- og to
       // β-kæder, og HBB er opskriften på β-kæden. 147 er det, cellen bygger (den første M klippes af, så 146 i den færdige).
-      så: '147, for det sidste ord betyder stop. Kæden er et protein, en af de fire kæder i hæmoglobin, der bærer ilt.',
+      så: '147 byggesten, for det sidste ord betyder stop. Kæden er et protein, en af de fire kæder i hæmoglobin, der bærer ilt.',
       ord: ['protein'],
     },
     {
       id: 'segl',
       fokus: 'segl', // tæt på ord 7 og ordene omkring det
-      spørg: 'Ord 7 lyser. Hvad sker der, hvis ét af bogstaverne er forkert?',
+      // Skrevet om 23. december 2026 (B4): Før var alle tre svar rigtige for ét eller andet skift. Nu spørges der kun om A → T
+      // i ord 7, og de andre slags skift er trin 5's spørgsmål
+      spørg: 'Ord 7 lyser. Hvor meget af kæden ændrer sig, hvis A\'et i midten bliver til T?',
       // alene: Gættene står alene, og A, T, G og C kommer først efter gættet (ellers rullede linjen på 844 × 390)
       gæt: {
         alene: true,
         valg: [
-          { tekst: 'Ingenting', efter: 'Prøv det!', svar: 'Nej, her blev byggestenen en anden.' },
-          { tekst: 'Én byggesten bliver en anden', efter: 'Prøv det!', svar: 'Ja, glutaminsyre blev til valin.' },
-          { tekst: 'Kæden bliver for kort', efter: 'Prøv det!', svar: 'Ikke her, men det kan ske. Prøv i næste trin.' },
+          { tekst: 'Hele kæden', efter: 'Prøv det!', svar: 'Nej, kun byggestenen ved ord 7.' },
+          { tekst: 'Kun én byggesten', efter: 'Prøv det!', svar: 'Ja, glutaminsyre blev til valin.' },
         ],
       },
-      gør: 'Skift A\'et i midten til T.',
+      gør: 'Skift A\'et i midten til T, og hold øje med kæden.',
       // "… hvis man har ændringen fra både sin mor og sin far" (Fable E5): med den fra kun den ene er man bærer og
       // bliver normalt ikke syg (genome.gov). Saglig og kort: et barn i klassen kan have sygdommen.
       så: 'Én byggesten ud af 147 blev en anden. Har man ændringen fra både sin mor og sin far, giver den sygdommen seglcelleanæmi.',
@@ -88,10 +76,11 @@ export const ORDENE = {
     },
     {
       id: 'selv',
-      spørg: 'Kæden over ordene viser byggestenene. Hvad sker der med den, når du skifter et bogstav?',
-      gør: 'Tryk på et ord, vælg et bogstav, og skift det.',
-      // De tre gæt fra trin 4: et skift, der giver samme aminosyre (næsten altid ingenting), en anden aminosyre, eller stop
-      så: 'Alle tre gæt var rigtige: ingenting, en anden byggesten eller stop for tidligt. Sådan et skift er en mutation.',
+      spørg: 'I ord 7 blev én byggesten en anden. Sker det hver gang, du skifter et bogstav?',
+      gør: 'Tryk på et ord, vælg et bogstav, og skift det. Hold øje med kæden.',
+      // De tre slags skift: samme aminosyre (kæden er den samme, men ikke "gør ingenting", fælden i
+      // docs/erfaringer/fakta-faelder-liv.md), en anden aminosyre, eller stop
+      så: 'Nej: Nogle ændrer ikke kæden, nogle giver en anden byggesten, og nogle stopper den for tidligt. Sådan et skift er en mutation.',
       ord: ['mutation'],
     },
   ],
