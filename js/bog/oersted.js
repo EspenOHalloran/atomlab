@@ -113,11 +113,20 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
 
   // ---------- Pladserne på bordet ----------
   // Kompasset til venstre, batteriet til højre. Tråden går fra minus øverst hen over nålen fra nord til syd og videre til plus
+  // Er lærredet højere end bredt (telefonen på højkant), ligger de tyve kasser under kompasset
+  function geoHøj() {
+    const R = Math.max(30, Math.min((W - 96) / 2, (H - 72) * 0.29, 200)), blok = 2 * R + 28 + 22 + 34;
+    const bh = klem(H - blok - 24, 110, 260), y0 = Math.max(16, (H - blok - bh) / 2 + 6);
+    const cx = W / 2, cy = y0 + 14 + R, yN = y0, yS = cy + R + 14, top = yS + 24, bb = Math.min(W - 12, 420), bx = (W - bb) / 2;
+    const xm = Math.min(cx + R + 40, bx + bb - 12), minus = [xm, top], plus = [cx, top];
+    return { kreds: false, høj: true, pub: 0, R, cx, cy, yN, yS, bat: { x: bx, y: top, b: bb, h: bh }, minus, plus, op: [minus, [xm, yN], [cx, yN]], hvile: [cx - klem(R * 0.8, 58, 90), yS - 2] };
+  }
   function geo() {
     const kreds = s.trin === 'kreds';
-    const pub = kreds ? klem(H * 0.24, 40, 120) : 0; // tilhørerne nederst i trin 1
+    if (!kreds && H > W * 1.02) return geoHøj();
+    const pub = kreds ? klem(H * 0.21, 40, 120) : 0; // tilhørerne nederst i trin 1
     const bb = kreds ? klem(W * 0.17, 62, 120) : klem(W * 0.3, 112, 230);
-    const luft = klem(W * 0.13, 40, 110), ord = 38, h = H - pub;
+    const luft = klem(W * 0.1, 34, 100), ord = 38, h = H - pub;
     const R = Math.max(30, Math.min((W - bb - luft - 2 * ord - 12) / 2, (h - 58) / 2, 200));
     const bred = 2 * (R + ord) + luft + bb, x0 = Math.max(4, (W - bred) / 2);
     const cx = x0 + ord + R, cy = h / 2 + (kreds ? 4 : 0);
@@ -327,7 +336,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tekst(skilte.vest, cx - R - 6, cy, { align: 'right' });
     tekst(skilte.øst, cx + R + 6, cy, { align: 'left' });
     tekst(skilte.nord, cx - 12, p.yN + 2, { align: 'right' });
-    tekst(skilte.syd, cx - 12, p.yS - 2, { align: 'right' });
+    tekst(skilte.syd, cx + (p.høj ? 12 : -12), p.yS - 2, { align: p.høj ? 'left' : 'right' }); // (på højkant ligger den løse ende til venstre)
   }
   function nål(p) {
     const { cx, cy, R } = p, L = R * 0.8, b = Math.max(5, R * 0.085);
@@ -373,7 +382,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       g.setLineDash([3, 3]);
       g.stroke();
       g.setLineDash([]);
-      if (mål >= 12) tekst(`${mål}°`, cx - Math.sin(mål * RAD * 0.52) * R * 0.52, cy - Math.cos(mål * RAD * 0.52) * R * 0.52, { str: Math.round(klem(R * 0.14, 15, 22)), fed: true });
+      if (mål >= 12) tekst(`${mål}°`, cx - Math.sin((mål + 24) * RAD) * R * 0.62, cy - Math.cos((mål + 24) * RAD) * R * 0.62, { str: Math.round(klem(R * 0.14, 15, 22)), fed: true });
     }
     // Trin 1: små streger på hver side af spidsen, mens nålen ryster
     const t = ur - s.lukketVed;
@@ -405,27 +414,29 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.stroke();
   }
   const pol = (x, y) => { cirkel(x, y, 6); g.fillStyle = papir; g.fill(); g.strokeStyle = blæk; g.lineWidth = 2; g.stroke(); cirkel(x, y, 2); g.fillStyle = blæk; g.fill(); };
-  function glød(p) {
+  // Lyset fra tråden, lige stærkt hele vejen langs den og aldrig som en ring. bund: skæret på bordet (under nålen, så den røde ende
+  // bliver ved med at være rød), ellers det smalle skær oven på nålen
+  function skær(p, bund) {
     if (s.T < SYNLIG) return;
-    const { cx, cy, R, yN, yS } = p, f = varmeFarve(s.T), b = klem((s.T - SYNLIG) / (VARMEST - SYNLIG), 0, 1);
-    const stød = rolig ? 0 : Math.max(0, 1 - (ur - s.fuldVed) / 1.2), h = (yS - yN) / 2;
+    const { cx, R, yN, yS } = p, f = varmeFarve(s.T), b = klem((s.T - SYNLIG) / (VARMEST - SYNLIG), 0, 1);
+    const stød = rolig ? 0 : klem(1 - (ur - s.fuldVed) / 1.2, 0, 1), st = (0.25 + 0.75 * b) * (1 + 0.45 * stød);
     g.save();
     g.globalCompositeOperation = 'lighter';
-    // Skæret på bordet: aflangt som tråden, aldrig som en ring
-    for (const [bred, høj, a] of [[R * 1.5, h * 1.35, 0.34], [R * 0.6, h * 1.12, 0.5], [R * 0.2, h * 1.03, 0.75]]) {
-      g.save();
-      g.translate(cx, cy);
-      g.scale(bred / høj, 1);
-      const l = g.createRadialGradient(0, 0, 0, 0, 0, høj);
-      const st = a * (0.12 + 0.88 * b) * (1 + 0.5 * stød);
-      l.addColorStop(0, rgb(f, Math.min(1, st)));
-      l.addColorStop(0.45, rgb(f, Math.min(1, st * 0.42)));
-      l.addColorStop(1, rgb(f, 0));
+    for (const [bred, a] of bund ? [[R * 1.55, 0.3], [R * 0.7, 0.32]] : [[R * 0.24, 0.42], [R * 0.09, 0.6]]) {
+      const l = g.createLinearGradient(cx - bred, 0, cx + bred, 0), op = Math.min(bred, 46);
+      for (const [u, k] of [[0, 0], [0.25, 0.1], [0.4, 0.42], [0.5, 1], [0.6, 0.42], [0.75, 0.1], [1, 0]]) l.addColorStop(u, rgb(f, Math.min(1, a * st * k)));
       g.fillStyle = l;
-      g.fillRect(-høj, -høj, 2 * høj, 2 * høj);
-      g.restore();
+      // Toner ud over og under tråden i små skridt
+      const n = 12, trin = op / n;
+      for (let i = 0; i < n; i++) { g.globalAlpha = glat(0, 1, (i + 0.5) / n); for (const y of [yN - op + i * trin, yS + op - (i + 1) * trin]) g.fillRect(cx - bred, y, 2 * bred, trin); }
+      g.globalAlpha = 1;
+      g.fillRect(cx - bred, yN, 2 * bred, yS - yN);
     }
     g.restore();
+  }
+  function fnug(p) {
+    if (s.T < SYNLIG) return;
+    const { cx, R, yN, yS } = p, f = varmeFarve(s.T);
     // Når alle tyve er fyldt: lysende fnug, der driver ud fra tråden
     const t = (ur - s.fuldVed) / 1.8;
     if (t < 1 && !rolig && s.lukket) {
@@ -600,6 +611,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     }
     publikum(p);
     kompas(p);
+    skær(p, true);
     nål(p);
     vinkel(p);
     g.save();
@@ -609,14 +621,18 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     ledning(...p.op);
     løsEnde(p);
     pol(...p.minus);
-    glød(p);
+    skær(p, false);
+    fnug(p);
     tråden(p);
     pulser(p);
     if (s.lukket) gnist(...p.plus, ur - s.lukketVed);
     else if (s.åbnetVed > 0) gnist(...p.plus, ur - s.åbnetVed);
     if (p.kreds) {
-      tekst(skilte.minus, p.minus[0] + 12, p.minus[1] - 8, { align: 'left' });
-      tekst(skilte.plus, p.plus[0] + 24, p.plus[1] + 6, { align: 'left' });
+      tekst(skilte.minus, p.minus[0] - 12, p.minus[1] - 6, { align: 'right' });
+      tekst(skilte.plus, p.plus[0], p.plus[1] + 30);
+    } else if (p.høj) {
+      tekst(skilte.minus, p.minus[0] - 11, p.minus[1] - 14, { align: 'right' });
+      tekst(skilte.plus, p.plus[0] + 46, p.plus[1] - 12, { align: 'left' });
     } else {
       tekst(skilte.minus, p.minus[0] - 14, p.minus[1] + 16, { align: 'right' });
       tekst(skilte.plus, p.plus[0] - (kanLøsnes() ? 26 : 14), p.plus[1] - 16, { align: 'right' });
@@ -639,10 +655,10 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (!h.isPrimary || s.auto) return;
     const [x, y] = lokal(h), p = geo();
     const e = s.lukket ? p.plus : s.ende ?? p.hvile;
-    if (kanLøsnes() && Math.hypot(x - e[0], y - e[1]) < FANG && !(s.lukket && s.trin === 'kasser' && x > p.bat.x + 8)) {
+    if (kanLøsnes() && Math.hypot(x - e[0], y - e[1]) < FANG && !(s.trin === 'kasser' && kasseVed(x, y, p.bat) >= 0)) {
       finger = { id: h.pointerId, slags: 'ende', dx: e[0] - x, dy: e[1] - y };
       if (!s.lukket) s.ende = [...e];
-    } else if (s.trin === 'kasser' && x > p.bat.x - 24 && y > p.bat.y - 24 && y < p.bat.y + p.bat.h + 24) {
+    } else if (s.trin === 'kasser' && x > p.bat.x - 24 && y > p.bat.y - (p.høj ? 8 : 24) && y < p.bat.y + p.bat.h + 24) {
       finger = { id: h.pointerId, slags: 'stryg', x, y, x0: x, y0: y, kasse: kasseVed(x, y, p.bat), fyldte: false };
       stryg(x, y, x, y, p.bat);
     } else return;
