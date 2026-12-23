@@ -1,8 +1,8 @@
 # Prompt: Newton N4, gåden "Månetesten"
 
-*Skrevet 23. december 2026 efter N3b (spor Videnskabsfolkene). Mellemstor opgave. Den forrige prompt: [arkiv/prompt-newton-3b.md](arkiv/prompt-newton-3b.md).*
+*Skrevet 23. december 2026 efter N3b (spor Videnskabsfolkene). Mellemstor opgave. Den forrige prompt: [arkiv/prompt-newton-3b.md](prompt-newton-3b.md).*
 
-**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](plan-faerre-gaet.md).
+**Model og effort:** Opus, effort høj. **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene eller PR 7 i [plan-faerre-gaet.md](../plan-faerre-gaet.md).
 
 ## Prompt (kopiér)
 
@@ -24,7 +24,7 @@
 > Afslut med `/faerdig`: N4 i `docs/kode/opdagelser-newton.md`, kryds i drejebogens afsnit 15, status i sporets fil, et nyt punkt i "Ikke afprøvet" og `docs/prompt-newton-5.md` (siderne og "Om Newton"). Commit, PR og merge.
 
 ## Husk
-- Skriv **stenen**, aldrig kanonen. Der er ingen formel og intet G i *Principia* ([faktafælderne](erfaringer/fakta-faelder-videnskabsfolk.md)). Kør `/faktatjek` på forordet og regnestykket.
+- Skriv **stenen**, aldrig kanonen. Der er ingen formel og intet G i *Principia* ([faktafælderne](../erfaringer/fakta-faelder-videnskabsfolk.md)). Kør `/faktatjek` på forordet og regnestykket.
 - Skilte om målestokken må ikke så tvivl om pointen: Skriv, hvad der er tegnet for småt, og ikke, at faldet er tegnet for stort (N3b, drejebogens afsnit 15).
 - Drejebogens usikkerhed nr. 3: Del 2 kan føles som lektier. Lad det være noget, man trækker i og ser, ikke en tabel, man læser.
 - `node tests/koer-alle.mjs --ændret` vælger næsten alle tests, når `js/data/forloeb/newton.js` er ændret (listen over ture bruges overalt). Lav punkt 5 først, så kun én kørsel skal være så lang (ca. 30 min i baggrunden).

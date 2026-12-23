@@ -59,14 +59,16 @@ export const OPSLAG = [
   // Turen (N2 trin 1-2, N3 trin 3 og N3b trin 4): forløbet kører i dette opslag med tegningen fra js/bog/newton.js. Bagefter er
   // opslaget et lille laboratorium
   { id: 'fortaelling', slags: 'scene', titel: 'Stenen og Månen' },
+  // Gåden (N4): reglen for tyngden findes ved at prøve den mod Månens fald (js/bog/newton-gaade.js, lavGåde)
+  { id: 'gaaden', slags: 'scene', titel: 'Månetesten' },
 ];
 
-// Vejene fra "Det så du". Kun dem, der findes: Månetesten er den vigtige vej, når den er bygget i N4. her: man bliver i
-// opslaget, som er laboratoriet (js/opdagelser.js)
+// Vejene fra "Det så du". Månetesten er den vigtige vej. her: man bliver i opslaget, som er laboratoriet (js/opdagelser.js)
 export const VEJE = {
-  sætning: 'Nu bestemmer du selv, hvor meget fart stenen får.',
+  sætning: 'Men hvor meget svagere er tyngden ude ved Månen? Det kan du selv finde ud af.',
   veje: [
-    { tekst: 'Kast flere sten', her: true, primær: true },
+    { tekst: 'Regn efter som Newton', opslag: 'gaaden', primær: true },
+    { tekst: 'Kast flere sten', her: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
@@ -187,3 +189,47 @@ export const MÅNE_OMLØB = 27.32 * 86400; // sekunder
 export const stenFald = (t) => TYNGDE * t * t / 2;
 export const måneFald = (t) => 2 * Math.PI ** 2 * MÅNE_METER * t * t / MÅNE_OMLØB ** 2;
 export const faldTekst = (m) => `${fastTal(m, 1)} m`;
+
+// ---------- Månetesten (gåden, N4) ----------
+// Med Newtons egne tal (Principia 1687, bog 3, sætning 4, s. 406-407): Jorden er 123.249.600 Paris-fod rundt, Månen er 39.343
+// minutter om en omgang, og en sten falder 15 1/12 fod på ét sekund. En Paris-fod er 32,48 cm (ikke den engelske på 30,5).
+// Længderne er i meter
+export const PARIS_FOD = 0.32484;
+export const JORD_FOD = 123249600; // hele vejen rundt om Jorden
+export const OMLØB_MIN = 27 * 1440 + 7 * 60 + 43; // 39.343 minutter
+const STEN_FOD = 15 + 1 / 12;
+// Så langt trækker tyngden på ét minut, når den er n gange svagere end ved jorden (60 · 60 gange så langt som på et sekund)
+export const svagtFald = (n) => STEN_FOD * PARIS_FOD * 3600 / n;
+// Det samme i afstanden r (jordradier fra Jordens midte), når tyngden aftager med afstanden gange sig selv
+export const tyngdeFald = (r) => svagtFald(r * r);
+// Så langt falder Månen på ét minut, regnet ud fra banen alene: vejen gange sig selv, delt med to gange afstanden
+export const baneFald = (r) => {
+  const vej = r * JORD_FOD / OMLØB_MIN, afstand = r * JORD_FOD / (2 * Math.PI);
+  return vej * vej / (2 * afstand) * PARIS_FOD;
+};
+// Del 1: de tre brikker. Kun 60 · 60 passer
+export const BRIKKER = [60, 60 ** 2, 60 ** 3];
+// Et fald i ord: "8 cm", "4,9 m" og "294 m"
+export const langtTekst = (m) => (m < 1 ? `${Math.round(m * 100)} cm` : m < 100 ? faldTekst(m) : `${Math.round(m)} m`);
+
+export const GÅDE = {
+  forord: {
+    sted: 'London, 1687',
+    tekst: 'Newtons bog er trykt. På en halv side prøver han sin idé af: Er det den samme kraft, der trækker i stenen og i Månen? Han kender to tal. En sten falder 4,9 meter på ét sekund, det har Huygens målt. Og Månen er 27 døgn, 7 timer og 43 minutter om at komme rundt.',
+    lille: 'Nu er det din tur.',
+    knap: 'Prøv månetesten',
+  },
+  alt: 'To streger hænger ned fra den samme linje. Den venstre viser, hvor langt Månen falder på ét minut: 4,9 meter. Den højre viser, hvor langt tyngden ville trække den, når du har valgt en brik.',
+  brikker: ['60 gange svagere', '60 · 60 gange svagere', '60 · 60 · 60 gange svagere'],
+  // Skiltene på tegningen (to rækker). snyd siger, hvad der er tegnet for småt (N3b)
+  skilte: { måne: ['Så langt falder', 'Månen på ét minut'], tyngde: ['Så langt ville', 'tyngden trække den'], snyd: 'Månen er tegnet meget for lille' },
+  linjer: {
+    start: 'Månen er 60 gange så langt fra Jordens midte som stenen. Hvor meget svagere er tyngden derude? Træk en brik op til den tomme streg.',
+    // Svarene efter brikkerne: stregen viser det, og linjen siger det uden "forkert" (stilguiden B5)
+    svar: ['294 meter! Så ville Månen falde langt mere, end den gør. Tyngden må være svagere.', '60 · 60 = 3.600 gange svagere. Dobbelt så langt væk er tyngden fire gange så svag, og tre gange så langt væk er den ni gange så svag.', 'Kun 8 centimeter. Så ville Månen næsten ikke falde. Så svag er tyngden ikke.'],
+  },
+  // Newtons eget argument på s. 407
+  efter: { titel: 'Hvad nu hvis det var to forskellige kræfter?', tekst: 'Så ville begge trække i stenen, og den ville falde dobbelt så hurtigt. Det gør den ikke, skrev Newton. Altså er det den samme kraft.' },
+  løstFør: 'du har løst den før ✓',
+  igen: 'Prøv igen',
+};
