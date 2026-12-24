@@ -364,11 +364,6 @@
   - *Gør:* Tryk på de fire spørgsmål. Tryk "Se ringen, Ørsted aldrig så ›", og vend batteriet. Tryk så "Hvordan ved vi det?" og "Se Ørsteds bog ›". Åbn "Vil du vide mere?", og tryk "Se aluminium ›".
   - *Se efter:* Er siden for lang på telefonen? Kan man se de små nåle vende sig, når batteriet vender?
   - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at den går i ring om ledningen.
-- **67. Forsidens små fejl (Tab A11 begge veje og telefonen, ca. 3 min):** *Status prøve. Kun fejl er rettet. Forslag B kommer senere.*
-  - *Hvor:* Forsiden. For at se den som ny bruger: Åbn adressen i et privat vindue.
-  - *Gør:* Træk langsomt i ringen, ca. en fjerdedel af et kort, og slip. Drej til Kernerne og Kemi, og læs teksten under kortet. Drej til Ture, tryk "Start", og gå tilbage til menuen.
-  - *Se efter:* Skifter ringen for let, når I bare rører den? Er stjernen ved Kernerne stadig flot, selv om den er mørkere? Rammer fingeren ikonerne i docken og "?" første gang?
-  - *Godt nok:* Al tekst kan læses, intet skinner igennem kortet, ringen går derhen, I vil, og I står ved Ture igen efter turen.
 - **69. Kvantebænken fra Blender (Tab A11, ca. 5 min):** *Status prøve. Alle får den (jeres "Ja" 23. december 2026), men farten på tabletten er ikke målt.*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal#kvante. Den gamle: https://espenohalloran.github.io/atomlab/?maal&baenk=gammel#kvante.
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
@@ -379,6 +374,16 @@
   - *Gør:* Tag hele turen. Træk i datoen med fingeren i trin 2-5 i stedet for at trykke "Næste ›". Leg bagefter med datoen og knapperne "21. juni" og "21. december".
   - *Se efter:* Overraskede svaret i trin 1? Lagde han mærke til, at alle pilene peger samme vej? Er datoen let at ramme med en finger? Hakker billedet, når det flyver tæt på (trin 3)? Bliver han forvirret over, at aksen vender den anden vej i trin 4, eller hjælper "Har aksen flyttet sig?"
   - *Godt nok:* Han kan med egne ord sige, hvorfor vi har sommer og vinter, uden at sige, at Solen er længere væk.
+- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67. Turenes billeder beskæres i næste PR.*
+  - *Hvor:* Forsiden: https://espenohalloran.github.io/atomlab/. For at se den som ny bruger: Åbn adressen i et privat vindue.
+  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig".
+  - *Se efter:* Kører ringen glat på Tab A11? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
+  - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
+- **72. Årstiderne: lyset, der bliver smurt ud (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp):** *Status prøve. Datoen står nu fremme, og et bundt lys rammer Danmark. Turen og "Stå i Danmark" kommer senere.*
+  - *Hvor:* Solsystemet › Jorden › Årstiderne.
+  - *Gør:* Læs trin 1, og se på de to afstande. Tryk "Næste ›" til sommer og vinter. Gå til "Prøv selv", og træk i datoen med en finger. Slå så "Tæt på Jorden" til i Indstillinger, og træk igen.
+  - *Se efter:* Er datoen let at trække med en finger? Hakker billedet lige efter "Næste ›" (kameraet finder sin plads der)? Kan han se, at det er det samme bundt lys i juni og december?
+  - *Godt nok:* Han kan med egne ord sige, hvorfor det er koldt om vinteren, uden at sige, at Solen er længere væk.
 - **70. Bordet fra Blender i Lys og farver (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [lysbord.jpg](blender-proeve/lysbord.jpg) og [dommen](plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026).*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&lysbord=blender#lys. Den, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#lys.
   - *Gør i begge:* Gå ind i laboratoriet. Tryk "Nulstil" i måleren, træk en ske med salt hen i flammen og tilbage i 10 s, og træk lampen og røret frem og tilbage foran sprækken i 10 s. Drej bordet rundt i 10 s. Tryk "Kopiér".
