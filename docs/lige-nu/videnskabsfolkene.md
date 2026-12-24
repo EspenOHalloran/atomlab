@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Bohr B4).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Bohr B5).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (24. december 2026): Bohr B4, gåden "Stjernens streger"** ([koden](../kode/opdagelser-bohr.md), Opus høj). Man trækker hydrogens bånd op på stjernens: Hver anden streg passer, og to er tilbage. Så finder man atomet blandt tre, og med helium, der mangler en elektron, passer alle fem, og stjernen tændes. En lup viser forskellen på den røde streg. Faktatjekket flyttede æren til Williamina Fleming, som fandt stregerne. Status prøve (Ikke afprøvet nr. 75).
+**Senest lavet (24. december 2026): Bohr B5, "Vennen, der sagde nej"** ([koden](../kode/opdagelser-bohr.md), Opus høj). Ehrenfests fotografi af Bohr og Einstein fra 1925 (frit, kilden i `KILDER.md`), fire årstal med hver sin lille tegning, der gør noget (brevet, morgenerne i Bruxelles, kassen med uret og de to ark), og valget "Hvem holder du med?" uden facit. Status prøve (Ikke afprøvet nr. 75).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -17,7 +17,7 @@
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
 6. **Ørsted** (bog nr. 4) er færdig (Ø1-Ø6, 23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-oersted.md) afsnit 13 og nr. 68 i "Ikke afprøvet").
-7. **Bohr** (bog nr. 7): Forsiden (B1), hele turen (B2 og B3) og gåden (B4) er lavet. **Næste er B5, "Vennen, der sagde nej":** [prompt-bohr-6.md](../prompt-bohr-6.md) (Opus høj, ny session). Brevene kan ikke læses hos Princeton mere (kun en betalingsdatabase). Findes en anden god kilde på tysk, slås de op i en lille session (drejebogen afsnit 9, ark 3 og 4).
+7. **Bohr** (bog nr. 7): Forsiden (B1), hele turen (B2 og B3), gåden (B4) og "Vennen, der sagde nej" (B5) er lavet. **Næste er B6, "Svarsedlerne"** (Bells spil): [prompt-bohr-7.md](../prompt-bohr-7.md) (Opus xhigh, ny session). Brevene kan ikke læses hos Princeton mere (kun en betalingsdatabase). Findes en anden god kilde på tysk, slås de op i en lille session (drejebogen afsnit 9, ark 3 og 4).
 8. **Derefter** venter Curie og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer

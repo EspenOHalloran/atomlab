@@ -47,6 +47,7 @@
 | **Solvay 1930, kassen med lys:** Einsteins tanke var en kasse med et ur, der slipper én lyspartikel ud. Vejer man kassen før og efter, kender man både tiden og energien præcist, og det må man ikke kunne. Bohr svarede med Einsteins egen teori: Når kassen vejes, flytter den sig i tyngdefeltet, og så går uret lidt anderledes | W "Bohr–Einstein debates" | Ret sikker |
 | **Men historien om 1930 er Bohrs.** Ifølge Ehrenfests brev til Bohr 9. juli 1931 tvivlede Einstein for længst ikke på usikkerhedsrelationen. Han ville vise noget andet: at en måling her ser ud til at afgøre noget langt væk. Historikeren Don Howard læser kassen som forløberen for 1935 | W, efter Howard 1990; BV | Ret sikker |
 | **15. maj 1935, Einstein, Podolsky og Rosen (EPR)** i *Physical Review* 47, s. 777: Er kvantefysikkens beskrivelse hele beskrivelsen? Deres svar er nej | SEP "EPR" | Sikker |
+| **Eksemplerne fra 1927** (Bohrs egen fortælling fra 1949): Måler man skubbet til en væg med et hul, skal væggen kunne flytte sig, og så er hullets sted usikkert. Med to huller viskes striberne ud | Søgning 24. december 2026 (APS om en ny måling i *Physical Review Letters* 2025 og arXiv physics/0302062). Bohrs egen tekst (marxists.org) er ikke åben i miljøet | Ret sikker |
 | Podolsky skrev artiklen. Einstein klagede til Schrödinger (19. juni 1935) over, at det vigtigste var druknet i lærdom ("Gelehrsamkeit") | SEP, efter Fine 1996 | Sikker |
 | Bohr svarede samme år med samme titel (*Physical Review* 48, s. 696). Han gav EPR ret i, at målingen ikke skubber til den fjerne partikel, men mente, at den ændrer, hvad man kan sige om den. I 1949 skrev han selv, at han havde udtrykt sig dårligt ("inefficiency of expression") | SEP | Sikker |
 | **John Bell, 1964:** Er svarene aftalt hjemmefra, og kan den ene måling ikke påvirke den anden, må svarene ikke passe *for godt* sammen. Kvantefysikken siger, at de gør. Så kan et forsøg afgøre det | SEP "Bell's Theorem" | Sikker |
@@ -54,7 +55,7 @@
 | **Nobelprisen 2022** til Aspect, Clauser og Zeilinger "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science" | nobelprize.org | Sikker |
 | **Hvad forsøgene ikke afgør:** Pilotbølgen (Bohm) passer stadig, men så skal noget virke på afstand. Mange verdener passer også. Og nogle få forskere holder fast i, at alt kan være bestemt på forhånd, også hvad vi vælger at måle (superdeterminisme) | SEP "Bell's Theorem"; W "Bell's theorem" | Sikker |
 | "København" er ikke én fælles mening. Ordet er fra Heisenberg i 1955, og Bohr og Heisenberg var ikke enige. Bohr mente ikke, at bølgen er en ting, der "falder sammen" | SEP "Copenhagen Interpretation" | Sikker |
-| Einstein foreslog selv Heisenberg og Schrödinger til Nobelprisen i fysik (arkivets indstilling for 1932) | nobelprize.org (indstillingsarkivet), kun set i et søgeresultat | Ret sikker. **Godt bevis for, at han regnede med kvantefysikken** |
+| Einstein foreslog selv Heisenberg og Schrödinger til Nobelprisen i fysik (arkivets indstilling for 1932) | nobelprize.org (indstillingsarkivet, Einsteins liste over indstillinger), set i søgeresultater 23. og 24. december 2026 | Ret sikker. **Godt bevis for, at han regnede med kvantefysikken** |
 
 ## 4. Venskabet
 | Påstand | Kilde | Sikkerhed |
