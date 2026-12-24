@@ -9,6 +9,7 @@
 // B5 (24. december 2026): opslaget "Vennen, der sagde nej" (js/bog/bohr-ven.js): VEN.
 // B6 (24. december 2026): opslaget "Svarsedlerne" (js/bog/bohr-sedler.js): SPIL. Tallene står i js/data/bell.js.
 // B7 (24. december 2026): opslaget "Artiklen fra 1913" (js/bog/bohr-papirer.js): BOGEN og RINGE_1913.
+// B8 (24. december 2026): "Om Bohr" (OM), det sidste opslag. Snyder turen, gåden eller spillet med noget nyt, skal OM.ærligt også rettes.
 import { STREGKODER } from '../lys.js';
 import { skaller } from '../grundstoffer.js';
 
@@ -49,6 +50,8 @@ export const OPSLAG = [
   { id: 'sedlerne', slags: 'scene', titel: 'Svarsedlerne' },
   // Bohrs egne ord og ringe (B7) på to ark i vores egen opsætning, for artiklen er beskyttet (js/bog/bohr-papirer.js, lavArk)
   { id: 'papirerne', slags: 'sider', titel: 'Artiklen fra 1913' },
+  // Hvad det betød, og hvad vi ved i dag (B8, klodsen "om" i js/bog.js)
+  { id: 'om', slags: 'om', titel: 'Om Bohr' },
 ];
 
 // Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
@@ -238,6 +241,7 @@ export const VEN = {
     hvorfor: {
       spørgsmål: 'Troede Einstein ikke på kvantefysikken?',
       svar: 'Jo, han regnede med, at den gav rigtige svar. Han foreslog selv Heisenberg og Schrödinger, to af dem, der fandt reglerne, til Nobelprisen. Han mente bare ikke, at den fortalte det hele.',
+      link: { tekst: 'Læs Einsteins bog ›', gaa: 'opdagelser:einstein' }, // B8
     },
   },
 };
@@ -325,6 +329,7 @@ export const BOGEN = {
   stedLatin: 'Bohr skrev',
   stedDansk: 'På dansk',
   næste: 'Se hans ringe',
+  sidst: 'Hvem fik så ret?', // til "Om Bohr" (B8), der svarer på det med det første spørgsmål
   sider: [
     {
       id: 'ordene', fane: 'Ordene', ark: 'citater', om: 'Tre steder i artiklen',
@@ -360,9 +365,10 @@ export const BOGEN = {
       vink: 'I den ring er der plads til 8, så 2 er ikke for mange. Prøv den anden.',
       vis: 'Vis fejlen',
       ens: 'De to tegninger er ens. Bohr ramte rigtigt.',
-      fejl: 'Bohr satte {n} inderst. Der er kun plads til 2.',
+      fejl: 'Bohr satte {n} inderst. Der er plads til 2.',
       prøv: 'Prøv de andre. Hvor mange af de 11 ramte han rigtigt?',
       alle: 'Nu har du set alle 11. Bohr ramte de seks første. I 1922 gav han selv neon 2 inderst og 8 i den næste.',
+      byg: { tekst: 'Byg neon, som vi gør i dag', gaa: 'vaerksted:10' }, // kun ved neon, når fejlen er fundet (B8)
       // Philosophical Magazine 26, s. 495: perioden på 8, og ringe med lige mange, der går sammen (2, 4 og 8). s. 497: "possible scheme"
       hvorfor: {
         spørgsmål: 'Hvorfor satte han 8 inderst?',
@@ -371,6 +377,86 @@ export const BOGEN = {
       ærligt: 'Tegningen fra i dag er også forenklet. Antallene passer, men elektronerne løber ikke rundt i ringe.',
     },
   ],
+};
+
+// ---------- "Om Bohr" (B8, drejebogen afsnit 10) ----------
+// Fælderne: Ingen af de to "vandt", og Bohr forklarede ikke trinene (faktafilen afsnit 7). Turen siger allerede, at Bohrs ringe pegede på
+// hafnium, og "Artiklen fra 1913", at neon stod forkert, så de to ting står ikke igen her
+export const OM = {
+  titel: 'Om Bohr',
+  navn: 'Niels Bohr (1885-1962)',
+  tal: [
+    { tal: '27 år', tekst: 'da han fandt på reglen i 1913' },
+    { tal: '1922', tekst: 'året for hans Nobelpris i fysik' },
+  ],
+  // Ordet "trin" bruges i Lys og farver og Kvantefysik, så det forklares her, hvor bogen fører derhen
+  sætninger: 'Bohr sagde, at elektronen kun kan have bestemte energier, som trin på en trappe, og at lyset kommer, når den hopper. Trinene holder stadig. Ringene gør ikke: I dag ved vi, at elektronen ikke løber rundt i en bane.',
+  knap: {
+    tekst: 'Hvorfor er der trin?', gaa: 'kvante:toner',
+    linje: 'Bohr vidste det ikke, men nu kan du se det. I Kvantefysik begynder du med en guitarstreng, for elektronen og strengen har noget til fælles.',
+  },
+  ekstra: {
+    tekst: 'Se hoppet i 3D', gaa: 'lys:trin',
+    linje: 'Tryk på en af hydrogens fire streger i Lys og farver, og dyk ind til ét atom.',
+  },
+  hvorfor: [
+    {
+      // Faktafilen afsnit 3 og 7 (SEP "Bell's Theorem")
+      spørgsmål: 'Hvem fik så ret, Bohr eller Einstein?',
+      svar: 'Ingen af dem fik ret i det hele. Forsøgene passer ikke med den slags forklaring, Einstein håbede på: at svarene er aftalt på forhånd, og at intet virker på afstand.\n\nMen de viser heller ikke, at der intet ligger bag, som Bohr mente. Det er forskerne stadig uenige om.',
+    },
+    {
+      // Bogens spørgsmål (FORSIDE.spørgsmål). Samme forklaring som turen "Atomets toner" (js/data/forloeb/kvante-toner.js, trin 5)
+      spørgsmål: 'Hvorfor falder elektronen så ikke ind i kernen?',
+      svar: 'Svaret kom med kvantefysikken i 1925 og 1926. Elektronen er også en bølge, og når kernen holder fast på den, kan bølgen kun have bestemte former. Det er trinene.\n\nJo mere bølgen bliver klemt sammen om kernen, jo mere bevægelse får elektronen, og det koster energi. På det nederste trin er energien lavest, så der er ikke noget lavere at falde ned til.',
+    },
+    {
+      // Bohrs egen fortælling i en samtale på bånd med sønnen Aage Bohr og Léon Rosenfeld, 12. juli 1961, citeret hos Pais, "Niels Bohr's
+      // Times" (1991), s. 229. Kilderne er uenige om året for besøget, så det står ikke
+      spørgsmål: 'Var de uvenner?',
+      svar: 'Nej. I 1961 fortalte Bohr om en gang, han hentede Einstein på banegården i København. De tog sporvognen og talte så ivrigt, at de kørte alt for langt. Så kørte de tilbage og kom for langt igen.\n\nSådan kørte de frem og tilbage mange gange. Hvad folk tænkte om dem, er en anden sag, sagde Bohr.',
+    },
+    {
+      // Bohrs Nobelforedrag 11. december 1922, s. 41-42 (nobelprize.org): Urbain mente, at 72 var en sjælden jordart. Coster og Hevesy fandt det
+      // med røntgenspektroskopi i mineraler med zirkon, og det lignede zirkonium. Navnet: Nature, 20. januar 1923
+      spørgsmål: 'Hvordan fandt de hafnium?',
+      svar: 'En fransk kemiker, Georges Urbain, mente, at han havde fundet grundstof 72 blandt de sjældne jordarter, en gruppe metaller, der ligner hinanden meget. Det passede ikke med Bohrs nye ringe. De sagde, at det måtte ligne zirkonium.\n\nSå Dirk Coster og George de Hevesy undersøgte mineraler med zirkonium med røntgenstråler, og dér var det. Bohr kunne fortælle om det i sit Nobelforedrag i december 1922.',
+      link: { tekst: 'Se hafnium ›', gaa: 'system:72' },
+    },
+  ],
+  nørd: {
+    titel: 'Vil du vide mere?',
+    linje: 'Formlen, Bells rigtige grænse og ordet København.',
+    punkter: [
+      // 13,6 · (1/4 - 1/9) = 1,89 eV, som er 656 nm. Balmer 1885
+      'Trin nummer n i hydrogen har energien −13,6 eV delt med n² (eV, elektronvolt, er en lille enhed for energi). Hoppet fra trin 3 til 2 giver 1,9 eV, og det er den røde streg. En formel for stregernes plads fandt skolelæreren Johann Balmer allerede i 1885, men han vidste ikke, hvad der lå bag.',
+      // CHSH-spillet: 3/4 mod cos²(22,5°) = 85,4 % (faktafilen afsnit 8)
+      'I mange af de rigtige forsøg har filteret to stillinger på hver side og ikke tre. Så er det en lidt anden leg: Med aftalte svar kan man højst vinde 75 % af gangene, men kvantefysikken kan nå op på ca. 85 %.',
+      // SEP "Bell's Theorem" og W "Bell's theorem"
+      'Flere forklaringer passer med forsøgene. Med pilotbølgen har hver partikel hele tiden et bestemt sted, men så virker noget på afstand. I "mange verdener" sker alle svarene, hver i sin verden. Og nogle få forskere mener, at alt er bestemt på forhånd, også hvad vi vælger at måle.',
+      // Howard 1990 (W "Bohr–Einstein debates"; BV)
+      'Hvad ville Einstein med kassen i 1930? Historikeren Don Howard mener, at den handlede om det samme som artiklen fra 1935: En måling ét sted ser ud til at afgøre noget et helt andet sted.',
+      // SEP "Copenhagen Interpretation"
+      'Bohrs syn på kvantefysikken kaldes tit københavnerfortolkningen. Men det navn kom først frem i 1955 hos Werner Heisenberg, og han og Bohr var ikke enige om alt.',
+    ],
+  },
+  ærligt: {
+    titel: 'Ærligt talt',
+    linje: 'Det, vi har gjort enklere eller selv har fundet på.',
+    punkter: [
+      'I turen begynder elektronen længere ude end i et almindeligt hydrogenatom, så du kan se farverne. Fra den normale størrelse ville lyset være usynligt hele vejen.',
+      'Faldet er meget langsommere end efter de gamle regler, og elektronen når kun nogle få omgange. Kernen og elektronen er tegnet alt for store.',
+      'De tre regler er vores måde at vise det på. Bohr skrev dem ikke op på den måde.',
+      'I tegningen tager den samme elektron alle hoppene. I et rigtigt rør er det mange atomer på én gang, og det lyser også svagt i andre farver.',
+      'Stjernens streger er regnet ud og tegnet lige stærke. Stjernen har flere, og fotografiet fra 1896 viste kun de blå og violette.',
+      'Kassens hop i 1930 og væggens rystelser i 1927 er tegnet alt for store.',
+      'Lyspartiklerne i spillet er regnet, ikke målt, og de flyver alt for langsomt. Når det går stærkt, drejer filtrene ikke for hvert par. I rigtige forsøg er målerne heller ikke perfekte.',
+      'Ringene i artiklen er tegnet lige langt fra hinanden. Det er de ikke efter Bohrs regel.',
+      'Det, vi ved om diskussionerne i 1927 og 1930, kommer mest fra Bohr selv og hans venner. Turen i sporvognen er også hans egen fortælling, mange år efter.',
+      'Ingen af arkene er fotos af originalerne, og oversættelserne er vores egne.',
+      'Portrættet er et foto. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden.',
+    ],
+  },
 };
 
 // ---------- Laboratoriet og skiltene i billedet ----------

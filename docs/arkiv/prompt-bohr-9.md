@@ -1,6 +1,6 @@
 # Prompt: Bohrs bog, B8 Om Bohr
 
-*Skrevet 24. december 2026 efter B7 (spor Videnskabsfolkene). Sidste af otte byggetrin (B1-B8, [drejebogens](drejebog-bohr.md) afsnit 15). Mellemstor opgave, én PR. **Model: Opus. Effort: høj.***
+*Skrevet 24. december 2026 efter B7 (spor Videnskabsfolkene). Sidste af otte byggetrin (B1-B8, [drejebogens](../drejebog-bohr.md) afsnit 15). Mellemstor opgave, én PR. **Model: Opus. Effort: høj.***
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Den retter én linje i flere andre dele (se nedenfor), så spørg orkestratoren, hvilke filer andre sessioner har fat i.
 

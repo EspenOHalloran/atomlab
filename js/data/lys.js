@@ -255,7 +255,7 @@ const MERE = {
   'mørk-natrium': `<strong>Natriums mørke streger</strong> ligger samme sted som de lyse, ved ${BØLGER.natrium}. Gustav Kirchhoff brugte dem i 1859 til at forklare de mørke streger i sollyset.`,
   'mørk-lithium': '<strong>Lithiums mørke streg</strong> ligger ved 670,8 nm. Den orange ved 610,4 nm bliver ikke mørk: Atomerne i flammen opsuger næsten kun lys fra deres laveste energitrin, og den orange hører til et spring højere oppe.',
   'mørk-kalium': `<strong>Kaliums mørke streger</strong> ligger samme sted som de lyse, ved ${BØLGER.kalium}.`,
-  trin: `<strong>Hydrogens fire fald</strong> til trin 2 giver ${[...FALD].reverse().map((f) => `${nmTal(f.nm)} nm fra trin ${f.fra}`).join(', ').replace(/, (?=[^,]*,[^,]*$)/, ' og ')}. Det sidste fald, fra trin 2 til trin 1, giver ultraviolet lys ved ${nmTal(UV_FALD)} nm.`,
+  trin: `<strong>Hydrogens fire fald</strong> til trin 2 giver ${[...FALD].reverse().map((f) => `${nmTal(f.nm)} nm fra trin ${f.fra}`).join(', ').replace(/, (?=[^,]*,[^,]*$)/, ' og ')}. Det sidste fald, fra trin 2 til trin 1, giver ultraviolet lys ved ${nmTal(UV_FALD)} nm. Niels Bohr fandt på reglen om trinene i 1913. <button class="link-knap" data-gaa="opdagelser:bohr">Læs Bohrs bog ›</button>`,
 };
 export function mereOm(id) {
   const streger = BØLGER[id] && `<strong>${STREGKODER[id].navn}s streger</strong> kaldes også spektrallinjer. De ligger ved ${BØLGER[id]}.`;
