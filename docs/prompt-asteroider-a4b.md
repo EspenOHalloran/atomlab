@@ -16,7 +16,7 @@
 - **Blender:** nej. Kloderne er rigtige kort, slaget er punkter, der flyver, og lupen er en tegning. Der er ingen ny fast 3D-ting.
 
 ## Det, der mangler
-1. **Merge `origin/main`** (Forsiden B og Bohr B2 er måske merget). `ANTAL_TURE` i `tests/karrusel.mjs` passes til det rigtige antal.
+1. **Merge `origin/main`** (Bohr B2 er merget, PR #953, Forsiden B måske). `ANTAL_TURE` i `tests/karrusel.mjs` passes til det rigtige antal.
 2. **Turbilledet** til forsidens runde vindue: de fire trin i `billeder/ture/KILDER.md`. Forslag: Bæltet med Solen i midten eller Vesta under slaget.
 3. **Skærmbilleder** af alle trin på 844×390, 892×412, 1024×768, 1280×800, 800×1280 og 1920×1080. Set indtil nu: 1280×800 og en del af 844×390. Kig især efter: skinnen og fortælleren på telefonen (trin 3), rammen med Månen på telefonen (168 px), Jupiter inden for scenen under takten, skiltene ved møderne, lupen mod datoboksen på 800×1280, og om linjen ruller.
 4. **Prøv i laboratoriet:** "Se slaget" ved Rheasilvia og "Se under krateret" ved Occator (kun synlige dér), "Leg frit" (scenen centreres), "‹" fra hvert trin, hurtige tryk på "Næste ›" under en flyvning, `ROLIG`, pause (slaget og lupen står stille), og at andre skærme rydder op.
@@ -24,6 +24,6 @@
 6. **Wow-runde nummer to på hele turen.** Fra A2 (orkestratoren): bevægelsesstriber på de nærmeste prikker og en svag whoosh (`lyd.sus`) under dykket. Den rigtige tæthed går forud. En idé: en tynd streg fra lupen til saltet.
 7. **Faktatjek** (`/faktatjek`) af alle nye tekster mod docs/fakta-asteroidebaeltet.md (V og C også i `-vesta.md` og `-ceres.md`). Tjek især: "Vesta var engang så varm, at den smeltede", Ordbogens Meteorit ("nogle få kommer fra Månen og Mars"), "det forsvinder på nogle hundrede år", "over en million klipper" og "Jupiter blev tung meget tidligt".
 8. **Links begge veje:** Ordbogens Asteroidebælte til delen, hjælpen i `index.html` (knap med `data-forloeb`), og se efter, om overblikket, Mars og Jupiter allerede peger ind.
-9. **Tests:** `tests/asteroider-tur.mjs` (5-10 tjek: to gæt, alle trin kan gennemføres med rigtige tryk, kuglen og Månen i samme skala, takten slutter med hullet, slaget og lupen kommer og ryddes, slutkortet på telefonen), linjen i `tests/koer-alle.mjs` og beskrivelsen i `tests/docs/`. De gamle asteroide-tests skal stadig bestå.
+9. **Tests:** `tests/asteroider-tur.mjs` (5-10 tjek: to gæt, alle trin kan gennemføres med rigtige tryk, kuglen og Månen i samme skala, takten slutter med hullet, slaget og lupen kommer og ryddes, slutkortet på telefonen), linjen i `tests/koer-alle.mjs` og beskrivelsen i `tests/docs/`. De fire gamle asteroide-tests (`asteroider`, `-kloder`, `-vesta`, `-ceres`) bestod med turen på grenen 24. december 2026. Resten af samlingen, også `forloeb` og `karrusel`, er ikke kørt.
 10. **Dokumenter til sidst:** ny `docs/kode/asteroider-tur.md` og oversigten i `docs/kode.md`, sporets fil (og historikken), køreplanen, `docs/ikke-afproevet.md` nr. 76 (turen, og at Vesta og Ceres ikke er set af jer endnu, med målepakken til Tab A11: bæltet, dykket, takten, slaget og Occator med `?maal`), en linje i `docs/plan-fable.md`, kryds ved A4 i drejebogen, "Stå på Ceres" og Psyche i `docs/ideer.md`, og erfaringerne.
 11. **Hele testsamlingen** én gang til sidst i baggrunden, `/faerdig`, PR og merge. Send orkestratoren besked, når den er merget.
