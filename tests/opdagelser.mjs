@@ -2836,7 +2836,6 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   const alle = await page.evaluate(() => {
     const s = atomlabTest.opdagelser.scene(), knap = document.querySelector('#opdBog .cu-saenk'), tast = (n) => knap.dispatchEvent(new KeyboardEvent(n, { key: 'Enter', bubbles: true })), linjer = [];
     for (const b of document.querySelectorAll('#opdBog [data-proeve]')) {
-      if (b.getAttribute('aria-pressed') === 'true') continue;
       b.click(); s.spol(0.6); tast('keydown'); s.spol(9); tast('keyup'); s.spol(0.5);
       linjer.push(document.querySelector('#opdBog .hs-linje').textContent);
     }
@@ -2847,7 +2846,7 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   plads.push(await mål());
   tjek('Curies laboratorium: de 12 prøver, "Sænk loddet" og linjen kan ses på 375×667 og 844×390, en finger måler den stærkeste begblende til 83 med loddet ×4, hver prøve får tabellens tal og sin linje, og ingen linje siger, at det sorte oxid slår rent uran',
     plads.every((p) => p.prøver === 12 && !p.ude.length && p.linje && p.h >= 180) && q.vægt === 4 && låst && stærk.tal['begblende-de'] === 83 && Math.abs(stærk.d - 20.75) < 0.01 && /sort, tung malm med uran i/.test(stærk.linje)
-    && alle.knapper === '7,6,18,27,24,22,53,83,67,16,52,9' && new Set(alle.linjer).size === 11 && alle.top > 0 && !/mere end|slår|højere|over stregen/i.test(alle.linjer.join()), JSON.stringify({ plads, vægt: q.vægt, låst, d: stærk.d, linje: stærk.linje, alle }));
+    && alle.knapper === '7,6,18,27,24,22,53,83,67,16,52,9' && new Set(alle.linjer).size === 12 && alle.top > 0 && !/mere end|slår|højere|over stregen/i.test(alle.linjer.join()), JSON.stringify({ plads, vægt: q.vægt, låst, d: stærk.d, linje: stærk.linje, alle }));
   await ctx.close();
 }
 // Curies tur på telefonen: loddet trækkes med fingeren på den lille på højkant, og på langs med "reducer bevægelse" kan alt ses

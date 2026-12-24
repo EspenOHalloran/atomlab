@@ -36,10 +36,11 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   const skrift = getComputedStyle(felt).fontFamily || 'sans-serif';
 
   let W = 1, H = 1, dpr = 1, ur = 0, sidst = 0, ramme = 0;
-  let aktiv = true, lab = false, trin = 'skuffe', finger = null, linje = null;
+  let aktiv = true, lab = false, trin = 'skuffe', finger = null, linje = null, linjer = [], bredde = 0;
 
   const tegnIgen = () => { if (!ramme && aktiv) { sidst = 0; ramme = requestAnimationFrame(billede); } };
   function tilpas() {
+    if (linje && felt.clientWidth !== bredde) linjePlads();
     const r = lærred.getBoundingClientRect();
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = Math.max(1, r.width);
@@ -168,6 +169,17 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (!fri) nu().start();
     tegnIgen();
   }
+  // Pladsen er den længste af linjerne, så tegningen ikke skifter højde. Måles igen, når bredden skifter (telefonen drejes)
+  function linjePlads() {
+    if (!linje) return;
+    const nu = linje.textContent;
+    let højst = 0;
+    linje.style.minHeight = '';
+    for (const t of linjer) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
+    linje.style.minHeight = `${højst}px`;
+    linje.textContent = nu;
+    bredde = felt.clientWidth;
+  }
   const sætKapitel = (t) => { if (kapitel) kapitel.textContent = t ?? titel; };
 
   function forløbDel(data) {
@@ -200,10 +212,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     linje.setAttribute('aria-live', 'polite');
     const igen = knap(under, `${tekster.igen ?? 'Fortæl det igen'} ›`, () => påIgen?.(), 'knap hs-igen');
     igen.before(linje);
-    // Pladsen er den længste af linjerne, så tegningen ikke skifter højde
-    let højst = 0;
-    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'maaler' ? PRØVER.map((x) => x.linje) : []), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
-    linje.style.minHeight = `${højst}px`;
+    linjer = [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'maaler' ? PRØVER.map((x) => x.linje) : []), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])];
+    linjePlads();
     linje.textContent = kapitler.find((x) => x.id === kap)?.linje ?? '';
     tegnIgen();
   }
