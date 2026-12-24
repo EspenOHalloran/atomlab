@@ -20,4 +20,6 @@
 2. **Grafikkortet kan ikke følge med:** ca. 33 billeder/s, da vagten greb ind. Hvad der koster (skygger, spejlinger, de fire billeder pr. materiale, anisotropi 16), er ikke målt.
 3. Vagtens skift giver selv et hak på 105 ms.
 
-**Forslag (kræver brugerens ja):** De fire shadere gøres færdige i `klar()`, FXAA laves på forhånd til turen, og Normal får lidt billigere skygger, spejlinger og anisotropi, sammenlignet på billeder, så hylden ser ud som før. Høj røres ikke. Mål igen på Iris Xe med "Nulstil", når hylden kommer.
+**Brugerens krav (24. december 2026 kl. ca. 23.22):** "boghylden er klart den flotteste del af introen, så jeg ville også være ked af hvis vi var nødt til at lave meget om i den eller gøre den synligt mindre pæn". Hylden må altså **ikke** blive synligt mindre pæn.
+
+**Forslag (kræver brugerens ja):** Kun det, der ikke kan ses: De fire shadere gøres færdige i `klar()`, og FXAA laves på forhånd til turen. Find så med målinger, hvad grafikkortet bruger tiden på. Skygger, spejlinger og anisotropi røres kun, hvis billeder før og efter ikke kan skelnes. Ellers bliver hylden, som den er, også selv om den så ikke når 60 billeder/s på Iris Xe. Mål igen på Iris Xe med "Nulstil", når hylden kommer.
