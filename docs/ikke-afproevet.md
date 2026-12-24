@@ -391,11 +391,12 @@
   - *Se efter:* Er de otte omslag blevet for smalle på tabletten på langs? Kan navnene læses? Ligner den grønblå ryg for meget Rømers grønne eller Ørsteds blågrå?
   - *Spørg bagefter:* Hvad var der galt med atomet? (Det burde falde sammen.)
   - *Godt nok:* Alle titler og navne kan læses, og siden giver lyst til at vide, hvordan det går.
-- **75. Bohrs tur, trin 1-2 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp):** *Status prøve. Trin 3 (reglen) kommer i næste byggetrin, så turen slutter med et åbent spørgsmål.*
+- **75. Bohrs tur og gåden (Tab A11 begge veje og telefonen, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Turen og gåden "Stjernens streger" er lavet. Uenigheden med Einstein kommer i det næste byggetrin.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom", "Begynd".
-  - *Gør:* Tag turen. Vælg så "Leg med elektronen", og slip den langt ude og tæt på med fingeren.
-  - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Finder han selv ud af, at lyset begynder et andet sted, når den slippes tæt på?
-  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.)
+  - *Gåden (side 3):* Træk hydrogens bånd op på stjernens, og find atomet. Ser han selv, at to streger er tilbage? Prøver han alle tre atomer? Finder han luppen? *Spørg:* Hvem havde lavet stregerne? (Helium, der mangler en elektron.)
+  - *Gør:* Tag turen. Vælg så "Leg med reglerne", læg "Bestemte ringe" på, og prøv de fire hop. Vælg "Faldet", og slip elektronen langt ude og tæt på med fingeren.
+  - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Trækker han kortene eller trykker han på dem, og prøver han alle tre? Ser han, at stregerne står lige under de rigtige? Finder han selv ud af, at lyset begynder et andet sted, når elektronen slippes tæt på?
+  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)
   - *Godt nok:* Han forstår, at faldet er det, der *burde* ske, og ikke det, atomer gør.
 - **76. Turen "Ind i asteroidebæltet", og Vesta og Ceres (Tab A11 begge veje og telefonen, ca. 15 min, med jeres søn, uden hjælp):** *Status prøve. Turen er ny. Den kommer også forbi Vesta og Ceres, som I ikke har set endnu (nr. 5), så tag de to numre sammen.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, "Asteroidebæltet" i "Vælg et sted". Turen starter selv første gang, ellers med "▶ Tur".

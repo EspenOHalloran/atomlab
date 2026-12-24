@@ -150,7 +150,7 @@
 |---|---|---|---|---|
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, venter på jeres dom** ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026), [prompten](arkiv/prompt-lys-blender-3.md)). Vises kun med `?lysbord=blender` |
-| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
+| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | [prompten](prompt-huygens-blender-1.md) |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
 

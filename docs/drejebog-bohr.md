@@ -75,6 +75,8 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 **Laboratoriet** (to kapitler): "Faldet" (slip elektronen, hvor man vil) og "Reglerne" (de tre kort, og hvilket hop der gav hvilken streg).
 
 ## 6. Opslag 3: Stjernens streger (gåden)
+*(Forordet og Evans blev rettet i B4, se afsnit 15.)*
+
 **Forordet:** "**1896.** Astronomen Edward Pickering ser på lyset fra en fjern stjerne. Han finder hydrogens streger, men der står nogle flere imellem dem. De må også komme fra hydrogen, tror man. Bohr er ikke enig. Hvem har lavet de streger?" og "Se stjernens lys ›".
 
 **Del 1: Læg hydrogen over.** Stjernens bånd har fem streger: 656,0, 541,2, 485,9, 454,2 og 433,9 nm. Man trækker hydrogens bånd (656,3, 486,1 og 434,0) hen over. **Hver anden passer.** De to, der er tilbage, lyser op med et spørgsmålstegn.
@@ -210,14 +212,18 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket til drejebogen (23. dec
 |---|---|---|---|
 | [x] **B1 Forsiden** (lavet 24. december 2026, [koden](kode/opdagelser-bohr.md)) | Omslaget, portrættet, vignetten, hylden med otte bøger | `js/data/opdagelser.js` (`bohr`, og et `spørgsmål` til Lehmann), ny `js/data/opdagelser/bohr.js`, `js/bog.js` (vignetten), Opdagelsernes blok i `style.css`, `lav_portraet.py`, `bohr.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med otte bøger, ryggens farve, teksten røber ikke reglen |
 | [x] **B2 Turen, trin 1-2** (lavet 24. december 2026, [koden](kode/opdagelser-bohr.md)) | Spiralen, lysets bånd og røret (wow 1) | Ny `js/bog/bohr.js`, ny `js/data/forloeb/bohr.js`, `liste.js`, `js/data/opdagelser/bohr.js` | Node: farven ved hver afstand. Browser: tryk, `ROLIG` |
-| [ ] **B3 Reglen** (mellem, [prompten](prompt-bohr-4.md)) | Trin 3, "Det så du" og laboratoriet | De samme | Node: kun én regel giver fire streger. Browser: kortene, telefon på langs |
-| [ ] **B4 Stjernens streger** (mellem) | Gåden | Ny `js/bog/bohr-gaade.js` | Node: hver anden streg passer, og kun ét atom giver alle fem. Browser: træk og tastatur |
-| [ ] **B5 Vennen, der sagde nej** (mellem) | Fotoet, de fire årstal og valget | Ny `js/bog/bohr-ven.js`, `bohr-einstein.webp`, `KILDER.md` | Fotoet hentes først her, valget gemmes ikke, videre uden valg |
+| [x] **B3 Reglen** (lavet 24. december 2026, [koden](kode/opdagelser-bohr.md)) | Trin 3, "Det så du" og laboratoriet | De samme | Node: kun én regel giver fire streger. Browser: kortene, telefon på langs |
+| [x] **B4 Stjernens streger** (lavet 24. december 2026, [koden](kode/opdagelser-bohr.md)) | Gåden | Ny `js/bog/bohr-gaade.js` | Node: hver anden streg passer, og kun ét atom giver alle fem. Browser: træk og tastatur |
+| [ ] **B5 Vennen, der sagde nej** (mellem, [prompten](prompt-bohr-6.md)) | Fotoet, de fire årstal og valget | Ny `js/bog/bohr-ven.js`, `bohr-einstein.webp`, `KILDER.md` | Fotoet hentes først her, valget gemmes ikke, videre uden valg |
 | [ ] **B6 Svarsedlerne** (mellem til stor, xhigh) | Bells spil og wow 2 | Ny `js/bog/bohr-sedler.js`, ny `js/data/bell.js` (uden DOM, så Kvantefysik kan bruge den) | Node: alle otte sedler, 1/4 ved 60°, de samme spørgsmål giver altid samme svar. Browser: mus, tryk, `ROLIG` |
 | [ ] **B7 Papirerne** (mellem) | Ark 1 og 2, og 3 og 4, når originalerne er læst | `js/bog.js` (et ark i stedet for et billede), `BOGEN`, evt. ny `docs/fakta-videnskabsfolk/bohr-tekster.md` | Skemaet passer med s. 496, og hvert ark siger "Vores opsætning" |
 | [ ] **B8 Om Bohr** (mellem) | "Om Bohr", links begge veje, `/faktatjek` | `OM` og én linje i hver af de andre dele | Linkene begge veje. Så har bogen status "prøve" |
 
 **Afvigelser i B2 (24. december 2026):** 1) Skiltet "Sådan burde det være" kommer allerede, når elektronen er faldet i trin 1, så det er på plads før røret. 2) Spiralens spor har lysets farve, så man kan se, hvor på vejen hver farve kom fra. 3) Trin 2's Spørg siger "hydrogen (brint)" og peger på regnbuen. 4) Svaret på gættet "Den bliver ved med at løbe rundt" siger "efter de regler koster det energi at dreje", for i et rigtigt atom gør det ikke. 5) "Det så du" er en foreløbig udgave uden reglen, og resten siges at være på vej. 6) I laboratoriet står de to forrige fald under det nye, så man kan sammenligne.
+
+**Afvigelser i B3 (24. december 2026, valgt af sessionen, kan ændres af jer):** 1) Der er to bånd i trin 3 og ikke tre: Regnbuen fra trin 1 går ud, for reglen "alle steder" giver den igen, og så står reglens lys lige under de rigtige streger. 2) Det tredje gæt er kortere ("Den skal hoppe mellem bestemte ringe"), så linjen ikke ruller på telefonen. 3) Så siger "Kun bestemte ringe passer" i stedet for "Den tredje passer", for man kan lægge kortene i sin egen rækkefølge. 4) "Var det bare et heldigt gæt?" svares med "Han kunne regne efter" i stedet for et nøgent "Nej" (stilguiden B20). 5) I laboratoriet siger linjen, at hop til ring 1 giver lys, man ikke kan se (ultraviolet). 6) "Det så du" slutter med det åbne spørgsmål: Hvorfor er der kun bestemte ringe?
+
+**Afvigelser i B4 (24. december 2026, valgt af sessionen, kan ændres af jer):** 1) Forordet handler om Williamina Fleming, for det var hende, der fandt stregerne på fotografiet (hendes logbog 29. oktober 1896). Pickering, hendes chef, udgav dem og mente året efter, at de var hydrogens. 2) Evans fandt i 1913 heliums streg ved 468,6 nm i rent helium. Den kommer fra det samme atom, men er ikke en af stjernens fem, så teksten siger "en streg" og ikke "stregerne". 3) Vi viser kun stykket fra rød til blå. Ellers ville man savne hydrogens fjerde streg fra turen. 4) En linje siger, at de fleste af stjernens streger i virkeligheden er mørke. 5) Knappen fra "Det så du" hedder "Bladr videre: Side 3, Stjernens streger ›" som i de andre bøger (stilguiden B21) og ikke "Løs stjernens gåde ›". 6) "Men én var ikke tilfreds ›" kommer med B5 (stilguiden A9).
 
 **Det mest usikre:** 1) Om et barn forstår, at faldet er det, der *burde* ske. Skiltene "Sådan burde det være" og "Sådan er det" bærer det. 2) Spillets regel 1 skal føles som en regel i en leg, ikke som et regnestykke. 3) Syv opslag er flere end de andre bøger.
 

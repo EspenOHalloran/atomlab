@@ -4,6 +4,9 @@
 // B1 (24. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
 // B2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/bohr.js, tegningen i js/bog/bohr.js), laboratoriets
 // kapitel "Faldet" og tallene bag: lysets farve ved hver afstand, faldet og de fire streger.
+// B3 (24. december 2026): turens trin 3, laboratoriets kapitel "Reglerne" og de tre regler (REGLER, HOP, hopLys og lysFor).
+// B4 (24. december 2026): gåden "Stjernens streger" (js/bog/bohr-gaade.js): STJERNE, ATOMER og GÅDE.
+import { STREGKODER } from '../lys.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål, og svaret er ærligt: Det vidste han ikke
@@ -34,13 +37,17 @@ export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
   // Turen (B2 trin 1-2, B3 trin 3). Bagefter er opslaget et lille laboratorium
   { id: 'fortaelling', slags: 'scene', titel: 'Det umulige atom' },
+  // Gåden (B4): hvem har lavet stregerne i stjernens lys? (js/bog/bohr-gaade.js, lavGåde)
+  { id: 'gaaden', slags: 'scene', titel: 'Stjernens streger' },
 ];
 
-// Vejene fra "Det så du". Trin 3 (reglen) kommer i B3, og til da siger sætningen ærligt, at resten er på vej
+// Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
+// afsnit 7). Gåden er den vigtige vej (på knappen står "Bladr videre: Side 3, Stjernens streger", stilguiden B21)
 export const VEJE = {
-  sætning: 'Hvilken regel mangler atomet? Den del af turen er på vej.',
+  sætning: 'Men hvorfor er der kun bestemte ringe? Det vidste Bohr ikke. Svaret kom først mere end ti år efter.',
   veje: [
-    { tekst: 'Leg med elektronen', her: true, primær: true },
+    { tekst: 'Løs stjernens gåde', opslag: 'gaaden', primær: true },
+    { tekst: 'Leg med reglerne', her: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
@@ -59,17 +66,124 @@ export const faldTid = (r0) => Math.max(1.4, FALD_TID * (r0 / START) ** 1.5);
 // Hydrogens fire synlige streger i nm (i luft), i den rækkefølge, de kommer
 export const STREGER = [656, 486, 434, 410];
 
+// ---------- De tre regler (B3, faktafilen afsnit 1, drejebogen afsnit 5) ----------
+// Ring nummer n ligger n² Bohr-radier ude, og energien på en ring er -13,6 eV delt med afstanden. Et hop indad giver lys med
+// forskellen, så bølgelængden er 91,18 nm / (1/r inde - 1/r ude). I luft er den 0,028 % kortere, og sådan er stregerne målt
+export const RINGE = [1, 2, 3, 4, 5, 6];
+export const ringVed = (n) => n * n;
+export const hopLys = (fra, til) => 91.176 / (1 / ringVed(til) - 1 / ringVed(fra)) / 1.00028;
+// De fire hop, hvis lys man kan se, i stregernes rækkefølge. De ender alle på ring 2
+export const HOP = [[3, 2], [4, 2], [5, 2], [6, 2]];
+// Lyset, hver regel giver: bånd er en regnbue uden huller (fra og til i nm), og streger er enkelte farver
+//   alle      Elektronen må være alle steder, så den falder jævnt som i trin 1
+//   en        Den bliver på én ring. Så falder den ikke, men der kommer heller ikke noget lys
+//   bestemte  Kun ringene ovenfor, og hop imellem dem (Bohrs regel)
+export const REGLER = ['alle', 'en', 'bestemte'];
+export function lysFor(regel) {
+  if (regel === 'alle') return { bånd: [lysVed(START), 0], streger: [] };
+  if (regel === 'bestemte') return { bånd: null, streger: HOP.map(([fra, til]) => hopLys(fra, til)) };
+  return { bånd: null, streger: [] };
+}
+// Passer lyset med rigtig hydrogen? Lige så mange streger på de samme steder (inden for 1 nm) og ingen regnbue
+export const passer = ({ bånd, streger }) => !bånd && streger.length === STREGER.length && streger.every((nm, i) => Math.abs(nm - STREGER[i]) < 1);
+
+// ---------- Stjernens streger (B4, faktafilen afsnit 1, drejebogen afsnit 6) ----------
+// Helium, der mangler en elektron, har kun én elektron ligesom hydrogen, men kernen trækker dobbelt så hårdt, så energien er 4 gange
+// så stor. Rydbergs tal for helium er 109.722 cm⁻¹ (109.737 rettet for, at kernen flytter sig lidt). Hop til ring 4 giver stregerne i
+// Pickerings serie. I luft er bølgelængden 0,028 % kortere, som i hopLys
+export const heliumLys = (fra, til = 4) => 1e7 / (4 * 109722 * (1 / til ** 2 - 1 / fra ** 2)) / 1.00028;
+export const STJERNEHOP = [[6, 4], [7, 4], [8, 4], [9, 4], [10, 4]];
+export const STJERNE = STJERNEHOP.map(([fra, til]) => heliumLys(fra, til)); // 656,0, 541,2, 485,9, 454,2 og 433,9 nm
+// Stykket af lyset, gåden viser (nm). Hydrogens fjerde streg (410) og stjernens næste (420 og 410) ligger uden for
+export const UDSNIT = [680, 425];
+const iUdsnit = (nm) => nm < UDSNIT[0] && nm > UDSNIT[1];
+// De tre atomer. Hydrogen er regnet med Bohrs regel, og heliums streger er målte (js/data/lys.js, NIST)
+export const ATOMER = [
+  { id: 'hydrogen', elektroner: 1, kerne: 1, streger: HOP.map(([fra, til]) => hopLys(fra, til)).filter(iUdsnit) },
+  { id: 'helium', elektroner: 2, kerne: 2, streger: STREGKODER.helium.linjer.map(([nm]) => nm).filter(iUdsnit) },
+  { id: 'heliumEn', elektroner: 1, kerne: 2, streger: STJERNE },
+];
+export const atomMed = (id) => ATOMER.find((x) => x.id === id);
+// De af stjernens streger, atomet kan lave (numrene i STJERNE). Inden for 1 nm: Forskellen på 0,1-0,3 nm til hydrogen ses kun i lup
+export const passerMed = (id) => STJERNE.map((_, i) => i).filter((i) => atomMed(id).streger.some((nm) => Math.abs(nm - STJERNE[i]) < 1));
+
+// Gådens tekster. Fakta (faktafilen afsnit 1): Fleming fandt linjerne på et fotografi (logbogen 29. oktober 1896), Pickering udgav dem
+// og mente i 1897, at de var hydrogens. Evans fandt i 1913 heliums streg ved 468,6 nm i rent helium. Den kommer fra det samme
+// atom, men er ikke en af stjernens fem, og teksten siger derfor "en streg"
+export const GÅDE = {
+  forord: {
+    sted: 'USA, 1896',
+    tekst: 'Williamina Fleming ser på et fotografi af lyset fra en fjern stjerne. Hun finder hydrogens streger, men der står nogle flere imellem dem. Hendes chef, Edward Pickering, mener året efter, at de også kommer fra hydrogen. I 1913 er Niels Bohr ikke enig.',
+    lille: 'Hvem har lavet de streger?',
+    knap: 'Se stjernens lys',
+  },
+  alt: 'En stjerne på nattehimlen. Ved siden af den er et mørkt bånd med stjernens lys: fem streger fra rød til blå. Under det ligger et smallere bånd med lyset fra et atom.',
+  skilte: { stjerne: 'stjernen', lys: 'Stjernens lys', træk: 'træk op', ring: 'ring' },
+  linjer: {
+    start: 'Træk hydrogens bånd op på stjernens bånd. Passer stregerne?',
+    løstFør: 'Du har løst den før ✓',
+    vink: 'Træk det helt op, så det ligger på stjernens bånd.',
+    første: 'Hver anden streg passer. Men to er tilbage. Find et atom, der kan lave alle fem.',
+    vinkKort: 'Slip kortet på billedet.',
+    atomer: {
+      hydrogen: 'Tre streger passer, men to mangler.',
+      helium: 'Ingen af stregerne passer. Med begge sine elektroner har helium helt andre streger.',
+      heliumEn: 'Alle fem passer. Stregerne var heliums, og Bohr fandt det ved at regne på sin regel.',
+    },
+  },
+  strimmel: 'Læg hydrogens bånd på stjernens bånd',
+  kortTitel: 'De tre atomer',
+  atomer: {
+    hydrogen: ['Hydrogen', '1 elektron'],
+    helium: ['Helium', '2 elektroner'],
+    heliumEn: ['Helium, der mangler en elektron', '1 elektron tilbage'],
+  },
+  // Navnet under båndet i billedet
+  bånd: { hydrogen: 'hydrogen', helium: 'helium', heliumEn: 'helium, der mangler en elektron' },
+  efter: [
+    { titel: 'Hvorfor ligner det hydrogen?', tekst: 'Heliums kerne trækker dobbelt så hårdt. Så kommer der en ekstra streg imellem hver af hydrogens, og hver anden rammer næsten samme sted.' },
+    { titel: 'Passede det?', tekst: 'I 1913 sendte E.J. Evans i Manchester strøm gennem rent helium. Han fandt en streg, som Bohrs regel gav til helium, der mangler en elektron.' },
+  ],
+  lup: {
+    knap: 'Se den røde streg i en lup',
+    tekst: 'De to streger står ikke helt samme sted.',
+    spørg: 'Hvorfor ikke helt samme sted?',
+    svar: 'Elektronen trækker også i kernen, så kernen rokker en lille smule. Heliums kerne er næsten fire gange så tung som hydrogens og rokker mindre. Det ændrer farven en lille bitte smule, og det kunne Bohr også regne ud.',
+    skilte: ['stjernen', 'hydrogen'],
+  },
+  ærligt: 'I stjernens lys er de fleste af stregerne mørke. Her er de tegnet lyse, så de er nemmere at se.',
+  igen: 'Prøv igen',
+};
+
 // ---------- Laboratoriet og skiltene i billedet ----------
 export const FRI = {
   igen: 'Fortæl det igen',
-  kapitler: [{ id: 'fald', tekst: 'Faldet', linje: 'Træk elektronen hen, hvor du vil, og slip den.' }],
+  kapitler: [
+    { id: 'fald', tekst: 'Faldet', linje: 'Træk elektronen hen, hvor du vil, og slip den.' },
+    { id: 'regel', tekst: 'Reglerne', linje: 'Læg en regel på atomet, og se dens lys.' },
+  ],
   vælg: 'Prøv et kapitel',
   // Knapperne gør det samme som at trække og slippe (også med tastaturet). Afstanden er i Bohr-radier
   slip: { navn: 'Slip elektronen', valg: [{ r: START, tekst: 'Slip langt ude' }, { r: 5, tekst: 'Slip midt imellem' }, { r: 3, tekst: 'Slip tæt på' }] },
   // At lyset begynder et andet sted, er noget, man selv finder (stilguiden C3), så ingen linje siger det
   svar: { holder: 'Slip elektronen, og hold øje med lyset.', falder: 'Elektronen falder.', faldet: 'Elektronen faldt ind i kernen. Prøv et andet sted.' },
+  // De tre kort (B3, turens trin 3 og kapitlet "Reglerne"). Navnene er de samme ord som i gættet
+  regler: {
+    navn: 'De tre regler',
+    kort: [{ id: 'alle', tekst: 'Alle steder' }, { id: 'en', tekst: 'Kun én ring' }, { id: 'bestemte', tekst: 'Bestemte ringe' }],
+    // Laboratoriets linje, når reglen er prøvet. Hop til ring 1 giver ultraviolet lys (122 nm og kortere)
+    linjer: {
+      alle: 'Elektronen falder jævnt. Det giver en regnbue.',
+      en: 'Den falder ikke, men den lyser heller ikke.',
+      bestemte: 'Hop til ring 1 giver lys, man ikke kan se.',
+    },
+    hop: 'Se ét hop ad gangen', // gruppen med de fire knapper under båndet: "3 → 2"
+    hopLinje: 'Fra ring {fra} til ring {til}: {farve} lys.',
+    hopNavn: 'Hop fra ring {fra} til ring {til}',
+  },
   // Skiltene i billedet (stilguiden B9)
-  skilte: { elektron: 'elektron', kerne: 'kerne', lys: 'lyset fra elektronen', burde: 'Sådan burde det være', er: 'Sådan er det', usynlig: 'kan ikke ses', rør: 'hydrogen', tænd: 'tænd', før: 'før' },
+  skilte: { elektron: 'elektron', kerne: 'kerne', lys: 'lyset fra elektronen', burde: 'Sådan burde det være', er: 'Sådan er det', usynlig: 'kan ikke ses', rør: 'hydrogen', tænd: 'tænd', før: 'før', regel: 'Reglen giver', læg: 'læg en regel her', lægKort: ['læg en', 'regel her'], mørkt: 'intet lys', passer: 'passer', passerIkke: 'passer ikke' },
   alt: 'Et atom set lige oppefra: en kerne i midten og en elektron, der løber rundt om den. Ved siden af er et bånd, hvor man kan se farven på det lys, elektronen sender ud.',
   altRør: 'Et glasrør med hydrogen. Ved siden af er to bånd med lys over hinanden: øverst en hel regnbue, og under den lyset fra røret.',
+  altRegel: 'Et atom med en kerne og en elektron. Ved siden af er to bånd med lys over hinanden: øverst de fire streger fra rigtig hydrogen, og under dem det lys, den valgte regel giver.',
 };
