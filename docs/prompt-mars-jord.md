@@ -17,6 +17,8 @@ Rovernes egne fotos ligger allerede i programmet i den rigtige retning, så de e
 | **Gale** | Glat, brun jord med få, spredte, sekskantede plader med ens kant. | Næsten hele jorden er lys, revnet klippe i tynde lag med trin og kanter, skarpe brudstykker i bunker og mørkt sand i lavningerne. |
 
 - **Hvor det ses:** Ved Landingsstedet og Naukluft er fotoet standard, så den tegnede jord ses, når tiden går, eller fotoet er slået fra (og i fotoets huller, se Naukluft). **Ved randen og Hos Curiosity har intet foto**, så dér ses den hele tiden. Prøv alle fire.
+- **[Ved randen og Hos Curiosity i dag](mars-jord/foer-randen-curiosity.jpg):** De samme fejl. Hos Curiosity er jorden næsten helt glat med få sten med en tegnet, sort kant.
+- **Ved randen ligger jorden foran én i skygge** (landingen kl. 16.30, set mod øst): Den er næsten sort, så ingen detaljer kan ses, som ved Europa før stedet blev flyttet (`docs/erfaringer/maaner-jorden.md`, første punkt). **Løs det først i PR 1:** Regn i højdekortet, hvornår jorden 2-20 m foran er i solen, og land lidt tidligere, hvis Solen stadig står bag én (anbefalet), eller flyt stedet nogle få meter. Årsagen er ikke undersøgt endnu (bakken bagved, eller at skrænten hælder væk fra Solen).
 - **Tablet er ikke set endnu** (kun pc). Den bygger uden `STEN_FULD`, altså uden mellemlaget og de små sten. Tag billeder af den, før der bygges.
 
 ## Blender: ja til stenene, nej til jorden
