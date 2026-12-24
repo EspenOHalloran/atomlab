@@ -22,3 +22,4 @@
 - [ ] En meget lys kant på ca. én pixel er set på tablet og telefon med gløden. Den bliver til perler, der flimrer (Mars' luft i modlys, 22. december 2026). Dæmp den, eller gør den bredere.
 - [ ] En farve over 1 (til gløden) på `MeshStandardMaterial` med `metalness` over 0 giver vildt lyse pixel. Hold farven på højst 1, og læg resten i `emissive` (Reaktorens røde skær, 23. december 2026).
 - [ ] Lange linjer i en shader (rygge, revner) er tegnet hver for sig, ikke som `1 - |2 · støj - 1|`, der slynger og lukker sig, og de er set fra flere højder (Europas streger, 23. december 2026).
+- [ ] Noget, der flyver ind i en klodes dis (en sonde, et skib), er set hele vejen ned: Disens skal tegnes til sidst og dækker også det, der er tættest på kameraet. Rettes det med `transparent` og `renderOrder`, så sæt alfa til 1 i shaderen, hvis alfa bruges til andet, fx udsyn (Huygens, 24. december 2026).

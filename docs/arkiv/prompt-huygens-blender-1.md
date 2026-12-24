@@ -1,6 +1,8 @@
 # Prompt: Huygens-sonden i Blender (1 og 2)
 
-*Skrevet 24. december 2026 af orkestrator (27). Jeres go 23. december: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 3 i [køen](plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Måner. Delt i to sessioner. Nummer på prøvelisten: 78.*
+*Færdig og merget 24. december 2026 ([dommen](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026)).*
+
+*Skrevet 24. december 2026 af orkestrator (27). Jeres go 23. december: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 3 i [køen](../plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Måner. Delt i to sessioner. Nummer på prøvelisten: 78.*
 
 ## Prompt til session 1: kildetjek og model (kopiér)
 > Navngiv chatten "Måner · Huygens-sonden fra Blender (1)". Gren: `claude/huygens-blender`, fra `origin/main`. Læs denne fil (`docs/prompt-huygens-blender-1.md`), "Næste" i `docs/lige-nu/maaner.md`, `docs/erfaringer/blender.md`, punktet om `nedtur.js` i `docs/kode/maaner-huygens.md` (med `cut`, linjerne er lange) og tjekliste E. Mønsteret er `billeder/lys/lav_lysbord.py` og `js/lys/bord-blender.js`. Læs `js/maaner/nedtur.js` med grep og i afsnit.

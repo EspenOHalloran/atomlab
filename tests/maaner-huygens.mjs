@@ -15,6 +15,7 @@ import { forløbMed } from '../js/data/forloeb/liste.js';
 const UD = billedmappe('maaner');
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
+const BLENDER = process.env.HUYGENS === 'blender' ? '&huygens=blender' : ''; // HUYGENS=blender: den samme test med sonden fra Blender
 
 // ---------- Uden browser ----------
 {
@@ -61,7 +62,7 @@ if (!process.argv.includes('--uden-browser')) {
   side.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text()); });
   side.on('pageerror', (e) => konsol.push(e.message));
   await side.addInitScript(() => { try { localStorage.clear(); } catch {} });
-  await side.goto(`${ADRESSE}?test&forloeb=land-med-huygens#solsystem`);
+  await side.goto(`${ADRESSE}?test${BLENDER}&forloeb=land-med-huygens#solsystem`);
   await side.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.kører?.() === 'land-med-huygens', null, { timeout: 60000 });
   const f = (kode, a) => side.evaluate(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a]);
   const vent = (kode, a, ms = 30000) => side.waitForFunction(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a], { timeout: ms, polling: 100 });
@@ -235,7 +236,7 @@ if (!process.argv.includes('--uden-browser')) {
   // I laboratoriet er panelerne også væk, mens Huygens falder.
   const tlf = await browser.newPage({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true });
   tlf.on('pageerror', (e) => konsol.push(e.message));
-  await tlf.goto(`${ADRESSE}?test&forloeb=land-med-huygens#solsystem`);
+  await tlf.goto(`${ADRESSE}?test${BLENDER}&forloeb=land-med-huygens#solsystem`);
   await tlf.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.kører?.() === 'land-med-huygens', null, { timeout: 60000 });
   const kolonne = await tlf.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); const l = r('#solsystem .forløb-linje'), v = r('#solsystemVindue'), n = r('#solsystem .fl-næste');
     return { linje: [Math.round(l.left), Math.round(l.width)], vindue: [Math.round(v.right), Math.round(v.height)], næste: Math.round(n.bottom), rul: document.querySelector('#solsystem .forløb-linje').scrollHeight > document.querySelector('#solsystem .forløb-linje').clientHeight + 1 }; });
