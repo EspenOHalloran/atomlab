@@ -518,7 +518,19 @@ function ordbog() {
     g.add(m);
     ord.push({ m, alder: Math.random(), fart: tilfældig(0.035, 0.06), x: 0, z: 0, s: 1 });
   }
+  // På langs står logoet i hjørnet, og et ord må ikke glide bag det: det toner ud på vej derhen
+  const sted = new THREE.Vector3();
+  let logo = null;
+  const friAfLogoet = (o) => {
+    if (!logo) return 1;
+    o.m.getWorldPosition(sted).project(verden.kamera);
+    const x = (sted.x + 1) / 2 * innerWidth, y = (1 - sted.y) / 2 * innerHeight, bred = 0.16 * o.s * fælles.uPx.value * 1000 / verden.renderer.getPixelRatio();
+    const væk = Math.hypot(Math.max(0, x - bred - logo.right), Math.max(0, y - logo.bottom)); // px fra logoets kant (logoet står øverst til venstre)
+    return THREE.MathUtils.smoothstep(væk, 14, 60);
+  };
   const nyPlads = (o, aspekt) => {
+    const r = document.querySelector('#menu .menu-top .logo')?.getBoundingClientRect();
+    logo = r && r.left < innerWidth * 0.1 && innerWidth > innerHeight ? r : null;
     o.x = tilfældig(-0.45, 0.45) * Math.min(aspekt, 1.6);
     o.z = tilfældig(-0.35, 0.25);
     o.s = tilfældig(0.6, 1.25);
@@ -536,7 +548,7 @@ function ordbog() {
         // Ordet stiger fra under atomet op over det og toner ind og ud
         o.m.position.set(o.x, -0.45 + o.alder * 0.75, o.z);
         o.m.scale.setScalar(o.s);
-        o.m.material.opacity = Math.sin(Math.PI * o.alder) ** 2 * 0.3 * uniforms.uVaegt.value;
+        o.m.material.opacity = Math.sin(Math.PI * o.alder) ** 2 * 0.3 * uniforms.uVaegt.value * friAfLogoet(o);
       }
       klar = true;
     },
