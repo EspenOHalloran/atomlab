@@ -112,7 +112,7 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
       const s = V.svar.find((x) => x.id === valg);
       ord.innerHTML = `<p>${esc(V.tekst)}</p><p class="bv-linje">${esc(V.spørg)}</p>`
         + `<div class="bv-valg" role="group" aria-label="${esc(V.spørg)}">${V.svar.map((x) => `<button class="knap bv-gør-knap" data-valg="${x.id}" aria-pressed="${x.id === valg}">${esc(x.tekst)}</button>`).join('')}</div>`
-        + `<p class="bv-svaret">${esc(s?.linje ?? '')}</p><p class="bv-lille">${esc(V.lille)}</p><button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button>`;
+        + `<p class="bv-svaret">${esc(s?.linje ?? '')} <span>${esc(V.lille)}</span></p><button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button>`;
     } else {
       const a = år(her), klar = færdig(her), t = a.tanker?.find((x) => x.id === tanke);
       const knapper = a.tanker ? a.tanker.map((x) => `<button class="knap bv-gør-knap" data-tanke="${x.id}" aria-pressed="${x.id === tanke}">${esc(x.knap)}</button>`).join('')
@@ -127,6 +127,9 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
     visOrd();
     if (i >= 0) { const k = [...ord.querySelectorAll('button')]; (k[Math.min(i, k.length - 1)])?.focus({ preventScroll: true }); }
   }
+
+  // På en lille skærm kan ordene være rullet op: Tegningen skal kunne ses, når den bevæger sig
+  const tilTegningen = () => felt.scrollTo({ top: 0, behavior: rolig ? 'auto' : 'smooth' });
 
   function vis(id) {
     her = faner.includes(id) ? id : null;
@@ -155,6 +158,7 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
     tegning.classList.add('gjort');
     if (her === '1930') { if (!rolig) lyd.streng(3); } else lyd.klik();
     skrivOm();
+    tilTegningen();
   }
   function visTanke(id) {
     if (her !== '1927' || !år('1927').tanker.some((x) => x.id === id)) return;
@@ -165,6 +169,7 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
     tegning.classList.add('gjort');
     lyd.klik();
     skrivOm();
+    tilTegningen();
   }
   function visArk(id) {
     const k = tegning.querySelector(`[data-ark="${id}"]`);

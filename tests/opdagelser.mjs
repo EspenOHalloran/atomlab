@@ -493,7 +493,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]), før = JSON.stringify([t.FORSIDE, fl.om, fl.trin.slice(0, 2)]);
   tjek('Bohrs tur: tre trin og to gæt (to og tre svar), intet i forsiden og trin 1-2 røber reglen, ingen tekst siger, at Bohr forklarede den, og intet er "på vej" længere',
     fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer,regel' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && !/på vej\./.test(alt) && !t.FORSIDE.påVej
-    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,vennen' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
   // De tre regler (B3): lyset fra hver regnet i js/data, og kun én passer. Hoppene mod Rydbergs formel
   const lys = Object.fromEntries(t.REGLER.map((x) => [x, t.lysFor(x)]));
   tjek('Bohrs tre regler: "alle steder" giver en regnbue gennem alt synligt lys, "én ring" giver intet, og kun "bestemte ringe" giver de fire streger (hop til ring 2, n² Bohr-radier), og hop til ring 1 er ultraviolette',
@@ -509,6 +509,13 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Bohrs gåde: teksterne passer med faktafilen (Fleming og Pickering 1896, Evans 1913 med "en streg"), røber ikke svaret før tid, siger ikke, at Bohr så stjernen, eller at stjernen er grøn, og siger ærligt, at stregerne er mørke i virkeligheden',
     /Fleming/.test(G.forord.tekst) && /Pickering/.test(G.forord.tekst) && G.forord.sted === 'USA, 1896' && !/helium/i.test(JSON.stringify([G.forord, G.linjer.start, G.linjer.første])) && /1913.*Evans.*en streg/.test(gåde) && !/Bohr (så|kiggede)|grøn stjerne|stjernen er grøn/i.test(gåde) && /mørke/.test(G.ærligt)
     && t.VEJE.veje[0].opslag === 'gaaden' && t.VEJE.veje.filter((x) => x.primær).length === 1, gåde);
+  // "Vennen, der sagde nej" (B5): fælderne i faktafilen (ingen vandt, intet citat, Bohrs egen fortælling), ordet kvantefysik og fotoets kilde
+  const V = t.VEN, ven = JSON.stringify(V);
+  tjek('Bohr og Einstein: de fire årstal, kvantefysik er forklaret i introduktionen, brevet er omtalt og ikke citeret, historien om kassen er Bohrs egen, ingen af dem "vandt", valget har intet facit, og gåden fører hertil',
+    V.år.map((a) => a.id).join() === '1920,1927,1930,1935' && /det allermindste.*kvantefysik/.test(V.intro) && !/[»«“”„]|vandt|tog fejl|havde ret|Læs brevet/i.test(ven) && /ikke i de trykte referater/.test(V.år[1].lille) && /Bohr fortalte senere/.test(V.år[2].efter)
+    && /noget andet/.test(V.år[2].lille) && /vores ord/.test(V.år[3].efter) && V.valg.svar.map((x) => x.id).join() === 'einstein,bohr,vedikke' && V.valg.lille === 'Der er ikke noget rigtigt svar her.' && t.GÅDE.videre === 'Men én var ikke tilfreds', ven);
+  tjek('Bohr og Einstein: fotoet findes, fylder under 160 KB, og KILDER.md har Ehrenfest og licensen',
+    readFileSync(PROJEKT + V.foto.fil).length < 160000 && /`bohr-einstein\.webp`.*Ehrenfest.*Public domain/.test(læs('billeder/biblioteket/KILDER.md')));
   tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
     && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
 }
@@ -1915,6 +1922,83 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
     stilleFør && lagt && løst && del1.antal === 2 && del2.antal === 4 && [del1, del2].every((x) => !x.ude.length && x.ruller <= 1 && !x.bred) && slut.passer === 5 && slut.plads >= 60 && slut.bånd.b >= 200, JSON.stringify({ stilleFør, lagt, løst, del1, del2, slut }));
   await ctx.close();
 }
+// "Vennen, der sagde nej" (B5): fotoet hentes først her, hvert årstal gør noget, valget gemmes ikke, og man kan gå videre uden at vælge
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '#opdagelser');
+  const O = (f, a) => page.evaluate(f, a), T = () => O(() => atomlabTest.opdagelser.scene().tilstand());
+  const hentet = [];
+  page.on('request', (q) => { if (q.url().includes('bohr-einstein')) hentet.push(q.url()); });
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden);
+  const før = hentet.length;
+  await O(() => atomlabTest.opdagelser.bladr(1));
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visArk && atomlabTest.opdagelser.scene().tilstand().foto && !document.querySelector('#opdBog .bog-blad'));
+  const start = await O(() => ({ faner: [...document.querySelectorAll('#opdBog .bv-fane')].map((e) => e.textContent).join(), videre: Boolean(document.querySelector('#opdBog .bog-næste-knap')?.offsetWidth), gemt: JSON.stringify(localStorage) }));
+  tjek('Bohr og Einstein: fotoet hentes først, når opslaget åbnes, de fire årstal og "Og du?" står der, og man kan gå videre med det samme',
+    før === 0 && hentet.length === 1 && start.faner === '1920,1927,1930,1935,Og du?' && start.videre && (await T()).her === null, JSON.stringify({ før, hentet, start }));
+  const ord = () => page.textContent('#opdBog .bv-ord');
+  await page.click('#opdBog .bv-fane[data-aar="1920"]');
+  await page.click('#opdBog .bv-tegning svg'); // et tryk på selve kuverten
+  const brev = await ord();
+  await page.click('#opdBog .bv-videre');
+  await page.click('#opdBog .bv-boble[data-tanke="to"]');
+  const morgen = await ord();
+  await page.focus('#opdBog .bv-fane[data-aar="1927"]');
+  await page.keyboard.press('ArrowRight');
+  const pil = await T(), y0 = await O(() => document.querySelector('#opdBog .bv-kasse').getBoundingClientRect().top);
+  await page.focus('#opdBog [data-gør]');
+  await page.keyboard.press('Enter');
+  const hop = await vent(page, (y) => document.querySelector('#opdBog .bv-kasse').getAnimations().every((a) => a.playState === 'finished') && document.querySelector('#opdBog .bv-kasse').getBoundingClientRect().top < y - 5, y0, 6000);
+  const kasse = await ord();
+  await page.click('#opdBog .bv-fane[data-aar="1935"]');
+  for (const id of ['einstein', 'bohr']) await page.click(`#opdBog [data-ark="${id}"]`);
+  const svar = await O(() => [...document.querySelectorAll('#opdBog .bv-svar:not([hidden]) b')].map((e) => e.textContent).join());
+  tjek('Bohr og Einstein: et tryk på kuverten åbner brevet, en tankeboble giver Bohrs svar, pil til højre går til 1930, Enter slipper lyset ud, så kassen hopper op, og de to ark svarer "Nej" og "Ja"',
+    /sjældent/.test(brev) && /striberne visket ud/.test(morgen) && pil.her === '1930' && hop && /blev lettere/.test(kasse) && svar === 'Nej,Ja', JSON.stringify({ brev, morgen, pil, hop, kasse, svar }));
+  await page.click('#opdBog .bv-videre');
+  await page.click('#opdBog [data-valg="bohr"]');
+  const valgt = await T(), linje = await ord();
+  await page.click('#opdBog .bv-spørg');
+  const kort = await O(() => document.querySelector('.hvorfor-kort:not(.skjult)')?.textContent ?? '');
+  await O(() => { atomlabTest.opdagelser.bladr(-1); atomlabTest.opdagelser.bladr(1); });
+  const husket = await T(), gemt = await O(() => JSON.stringify(localStorage)), kortVæk = await O(() => !document.querySelector('.hvorfor-kort:not(.skjult)'));
+  await page.reload();
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'vennen' && atomlabTest.opdagelser.bladr(1)); });
+  const ny = await T();
+  tjek('Bohr og Einstein: valget giver én linje og intet facit, huskes, når man bladrer, men gemmes ikke, og "Troede Einstein ikke på kvantefysikken?" åbner og lukker med siden',
+    valgt.valg === 'bohr' && /Du holder med Bohr/.test(linje) && /ikke noget rigtigt svar/.test(linje) && /Nobelprisen/.test(kort) && kortVæk && husket.valg === 'bohr' && gemt === start.gemt && ny.valg === null, JSON.stringify({ valgt, linje, kort, kortVæk, husket, ny, gemt, før: start.gemt }));
+  await ctx.close();
+}
+// Det samme på telefonen med "reducer bevægelse": Tegningen står på fotoets plads og er færdig med det samme
+for (const [width, height] of [[844, 390], [360, 640]]) {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.evaluate(() => { while (atomlabTest.opdagelser.vist().opslag !== 'vennen' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().foto);
+  const set = await page.evaluate(() => {
+    const s = atomlabTest.opdagelser.scene(), felt = document.querySelector('#opdBog .bog-scene'), ud = [];
+    for (const [id, gør] of [['1920', () => s.gør()], ['1927', () => s.visTanke('to')], ['1930', () => s.gør()], ['1935', () => { s.visArk('einstein'); s.visArk('bohr'); }], ['valg', () => s.vælg('vedikke')]]) {
+      s.vis(id);
+      gør();
+      const f = felt.getBoundingClientRect(), t = document.querySelector('#opdBog .bv-tegning').getBoundingClientRect();
+      ud.push({ id, bevæger: document.querySelector('#opdBog .bv').getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length, bred: felt.scrollWidth - felt.clientWidth, foto: document.querySelector('#opdBog .bv-foto').offsetWidth > 0,
+        tegning: id === 'valg' || (t.height >= 100 && t.top >= f.top - 1 && t.bottom <= f.bottom + 1), små: [...felt.querySelectorAll('button')].filter((e) => { const r = e.getBoundingClientRect(); return r.height < 43.5 || r.width < 44 || r.right > f.right + 0.5; }).map((e) => e.textContent), ruller: felt.scrollHeight - felt.clientHeight });
+    }
+    return ud;
+  });
+  tjek(`Bohr og Einstein på ${width}×${height} med "reducer bevægelse": hver tegning står på fotoets plads og kan ses hel, intet bevæger sig, knapperne er mindst 44 px, og intet går ud til siden`,
+    set.every((x) => !x.bevæger && x.bred <= 1 && x.tegning && !x.små.length && x.foto === (x.id === 'valg')) && (height > 500 || set.slice(0, 4).every((x) => x.ruller <= 1)), JSON.stringify(set));
+  await ctx.close();
+}
+
 // Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser alle tre trin uden bevægelse, og båndene og stregernes navne er i billedet
 {
   const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=det-umulige-atom#opdagelser');

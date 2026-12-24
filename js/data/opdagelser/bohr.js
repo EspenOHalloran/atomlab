@@ -199,7 +199,7 @@ export const VEN = {
       id: '1930', navn: 'Kassen',
       tekst: 'Einstein finder på en kasse med et ur. På et bestemt tidspunkt slipper den én lyspartikel ud. Vejer man kassen før og efter, kender man både tiden og lysets energi helt præcist. Det kan man ikke ifølge kvantefysikken.',
       knap: 'Slip lyset ud',
-      efter: 'Kassen blev lettere og hoppede. Bohr fortalte senere, at han svarede med Einsteins egen teori om tyngde: Når kassen flytter sig, går uret lidt anderledes. Så kender man ikke tiden helt præcist.',
+      efter: 'Kassen blev lettere og hoppede. Bohr fortalte senere, at han svarede med Einsteins egen teori om tyngde: Når kassen flytter sig, går uret lidt anderledes. Så kender man ikke tiden præcist.',
       lille: 'Einstein ville nok vise noget andet, end Bohr troede. Og i virkeligheden ville hoppet være alt for lille til at se.',
       igen: 'Slip lyset ud igen',
       alt: 'En kasse med et ur hænger i en fjeder. Når lyset slipper ud, bliver kassen lettere og hopper lidt op.',
@@ -229,7 +229,7 @@ export const VEN = {
     lille: 'Der er ikke noget rigtigt svar her.',
     hvorfor: {
       spørgsmål: 'Troede Einstein ikke på kvantefysikken?',
-      svar: 'Jo, han regnede med, at den gav rigtige svar. Han foreslog selv Heisenberg og Schrödinger, som fandt reglerne, til Nobelprisen. Han mente bare ikke, at den fortalte det hele.',
+      svar: 'Jo, han regnede med, at den gav rigtige svar. Han foreslog selv Heisenberg og Schrödinger, to af dem, der fandt reglerne, til Nobelprisen. Han mente bare ikke, at den fortalte det hele.',
     },
   },
 };
