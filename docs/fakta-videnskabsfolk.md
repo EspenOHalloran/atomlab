@@ -109,8 +109,8 @@ Står for sig selv i [fakta-bogsider-rettigheder.md](fakta-bogsider-rettigheder.
 | Født 7. oktober 1885 i København, død 18. november 1962 | Wikipedia | Sikker |
 | Tre artikler i *Philosophical Magazine* i **juli, september og november 1913** ("trilogien"), alle med titlen "On the Constitution of Atoms and Molecules". Del I begynder på **s. 1** i bd. 26 (6. række) | Wikipedia; skanningen af bd. 26 | Sikker |
 | Han byggede på **Rutherfords** atom med en lille, tung kerne og lod elektronerne kun have bestemte baner. Det forklarede **hydrogens spektrallinjer** (Balmers formel fra 1885), som ingen havde kunnet forklare i 30 år | Wikipedia "Niels Bohr" og "Bohr model"; del I's første linje nævner Rutherford | Sikker |
-| Bohr kaldte skallerne **"ringe"**. Hans opstilling fra 1913 for de lette atomer står i del II (september 1913), **s. 496** | Skanningen af bd. 26, s. 496 ("possible scheme for the arrangement of the electrons in light atoms") | Sikker |
-| **Den var anderledes end i dag:** neon står som **(8, 2)**, natrium som (8, 2, 1) og argon som (8, 8, 2), altså med den store ring inderst. I dag skriver vi neon 2, 8. Bohr skrev selv, at der allerede i neon "will occur" en indre ring på otte (s. 494) | s. 494 og 496 | Sikker |
+| Bohr kaldte skallerne **"ringe"**. Hans opstilling fra 1913 for de lette atomer står i del II (september 1913), **s. 497** | Skanningen af bd. 26, s. 497, set som billede 24. december 2026 ("possible scheme for the arrangement of the electrons in light atoms") | Sikker |
+| **Den var anderledes end i dag:** neon står som **(8, 2)**, natrium som (8, 2, 1) og argon som (8, 8, 2), altså med den store ring inderst. I dag skriver vi neon 2, 8. Bohr skrev selv, at der allerede i neon "will occur" en indre ring på otte (s. 495) | s. 495 og 497 | Sikker |
 | Modellen virkede for hydrogen og ioner med én elektron, men ikke for større atomer. Omkring 1919 gik Bohr selv væk fra baner | Wikipedia "Niels Bohr" | Ret sikker |
 | Nobelprisen i fysik **1922** "for his services in the investigation of the structure of atoms and of the radiation emanating from them" | nobelprize.org ("The Nobel Prize in Physics 1922") | Sikker |
 | Instituttet for teoretisk fysik (i dag Niels Bohr Institutet) **åbnede 3. marts 1921**. Wikipedias indledning skriver "opened in 1920" | Wikipedia (samme artikel, to forskellige år) | Ret sikker (1921) |
@@ -118,7 +118,7 @@ Står for sig selv i [fakta-bogsider-rettigheder.md](fakta-bogsider-rettigheder.
 
 **Gør det i AtomLab:** **Værkstedet** (Byg et atom): Byg neon, og se 2 og 8 elektroner i ringene. Knappen "Elektronsky" viser bagefter, hvorfor ringene er en forenkling (teksten og citatet `bohr` står allerede i hjælpen). *Til "Ærligt talt":* "Bohr tegnede selv neon med otte elektroner inderst og to yderst. Det var forkert, og han rettede det selv nogle år senere."
 
-**Bogsiden:** *The London, Edinburgh and Dublin Philosophical Magazine*, 6. række, bd. 26 (juli-december 1913), s. 1 (del I) og s. 496 (skemaet over ringene).
+**Bogsiden:** *The London, Edinburgh and Dublin Philosophical Magazine*, 6. række, bd. 26 (juli-december 1913), s. 1 (del I) og s. 497 (skemaet over ringene).
 - **Smithsonian Libraries** `londonedinburg6261913lond` (ingen licens i metadata). **Rettighederne:** Bohrs tekst er beskyttet i EU til og med 2032 (men fri i USA, fordi den udkom før 1931). **Vis ikke et foto af siden før 2033.** Brug vores egen tegning af skemaet og et kort citat. **Ret sikker** (se [rettighederne](fakta-bogsider-rettigheder.md)).
 
 ## 6. Inge Lehmann (1888-1993): Jorden har en indre kerne

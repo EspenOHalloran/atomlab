@@ -20,7 +20,8 @@
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
 //              lavScene(opslag, felt) fylder (bogens egen fil i js/bog/). lavScene giver et objekt med fjern(), som
 //              kaldes, når man bladrer væk
-//   'sider'    bogen selv (H4): de rigtige sider fra personens bog (tekster.BOGEN) med faner, glødende steder, der viser
+//   'sider'    (en side med ark i stedet for fil sættes op af bogens lavArk(side, …), Bohr B7)
+//              bogen selv (H4): de rigtige sider fra personens bog (tekster.BOGEN) med faner, glødende steder, der viser
 //              latinen og vores oversættelse, og "Linje for linje". BOGEN.intro står øverst ved siden af siden, og
 //              BOGEN.næste/sidst er en sti: "Næste side ›", og på den sidste side bladrer den videre (18. november 2026). Siderne hentes med hentBillede (js/hentning.js),
 //              første gang opslaget åbnes, og toner ind
@@ -384,9 +385,10 @@ function linjerHTML(b, side) {
 }
 
 // Styrer et opslag af slags 'sider' og giver { fjern(), test }
-function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
+function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false, lavArk = null) {
   const husk = valgtSide.get(bogId) ?? { side: 0, sted: null };
   let levende = true;
+  let ark = null; // en side, vi selv har sat op (side.ark), i stedet for et billede (Bohr B7)
   const billede = felt.querySelector('.bs-billede');
   const steder = felt.querySelector('.bs-steder');
   const forklaring = felt.querySelector('.bs-forklaring');
@@ -397,8 +399,10 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
     for (const k of felt.querySelectorAll('[data-sted]')) k.setAttribute('aria-pressed', String(k.dataset.sted === husk.sted));
     forklaring.innerHTML = sted
       // Sproget er latin, medmindre bogen eller stedet siger andet (Rømer: engelsk fra 1677, men listen er latin)
-      ? `<p class="bs-navn">${esc(sted.navn)}</p><p class="bs-latin" lang="${sted.sprog ?? b.sprog ?? 'la'}"><span class="bs-mærke">${esc(sted.mærke ?? b.stedLatin)}</span> ${esc(sted.latin)}</p>`
+      // På et ark, vi selv har sat op, står citatet allerede stort på arket, så her står kun oversættelsen (Bohr B7)
+      ? `<p class="bs-navn">${esc(sted.navn)}</p>${s.ark ? '' : `<p class="bs-latin" lang="${sted.sprog ?? b.sprog ?? 'la'}"><span class="bs-mærke">${esc(sted.mærke ?? b.stedLatin)}</span> ${esc(sted.latin)}</p>`}`
         + `<p class="bs-dansk"><span class="bs-mærke">${esc(b.stedDansk)}</span> ${esc(sted.dansk)}</p>`
+        + (sted.mere ? `<p>${esc(sted.mere)}</p>` : '')
         // Et sted kan føre til en anden bog på hylden (Newton: Galileis måner og Huygens' tal, N5a)
         + (sted.gaa ? `<p><button class="link-knap" data-gaa="${esc(sted.gaa)}">${esc(sted.knap)} ›</button></p>` : '')
       : `<p class="bs-vælg">${esc(b.vælg)}</p>`;
@@ -410,6 +414,7 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
     const s = b.sider[nr];
     for (const k of felt.querySelectorAll('.bs-fane')) k.setAttribute('aria-pressed', String(Number(k.dataset.side) === nr));
     felt.querySelector('.bs-om').textContent = s.om;
+    felt.querySelector('.bs-intro')?.toggleAttribute('hidden', nr > 0 && Boolean(s.ark)); // ringene skal have pladsen (Bohr B7)
     // Stien gennem siderne (den røde tråd, 18. november 2026): "Næste side ›" gennem bogens egne sider. På den sidste side
     // står spørgsmålet (b.sidst, fx "Havde han ret?") og bogens fælles "Næste side" med næste opslags navn (8. december 2026)
     const videre = felt.querySelector('.bs-videre');
@@ -425,6 +430,20 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
     billede.style.setProperty('--r', String(s.b / s.h)); // til sidens højde i CSS (højst 58 % af bogens bredde)
     billede.dataset.side = s.id;
     billede.querySelectorAll('img, .bs-glød').forEach((e) => e.remove());
+    ark?.fjern();
+    ark = null;
+    billede.querySelector('.bp-ark')?.remove();
+    billede.classList.toggle('bs-ark', Boolean(s.ark));
+    if (s.ark) {
+      steder.replaceChildren(); // stederne er knapper på selve arket
+      billede.classList.remove('henter');
+      const flade = Object.assign(document.createElement('div'), { className: 'bp-ark' });
+      billede.append(flade);
+      ark = lavArk(s, { ark: flade, steder, forklaring, rolig, tekster: b });
+      if (s.steder.length) forklar();
+      for (const x of [felt.querySelector('.bs-tekst'), felt.closest('.bog-ramme')]) if (x) x.scrollTop = 0; // et nyt ark begynder øverst
+      return;
+    }
     billede.classList.add('henter');
     forklar();
     hentSide(s).then((img) => {
@@ -454,10 +473,10 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
       else bladrVidere?.();
     }
     else if (k.dataset.sted) {
-      husk.sted = husk.sted === k.dataset.sted && k.classList.contains('bs-glød') ? null : k.dataset.sted;
+      husk.sted = husk.sted === k.dataset.sted && k.matches('.bs-glød, .bp-citat') ? null : k.dataset.sted;
       forklar();
       // Et tryk på siden: forklaringen står over siden på højkant, så den rulles frem, hvis den ikke kan ses
-      if (husk.sted && k.classList.contains('bs-glød')) forklaring.scrollIntoView({ block: 'nearest', behavior: rolig ? 'auto' : 'smooth' });
+      if (husk.sted && k.matches('.bs-glød, .bp-citat')) forklaring.scrollIntoView({ block: 'nearest', behavior: rolig ? 'auto' : 'smooth' });
     }
   };
   felt.addEventListener('click', klik);
@@ -466,8 +485,10 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false) {
   visSide(husk.side);
   if (valgt) { husk.sted = valgt; forklar(); }
   return {
-    fjern() { levende = false; felt.removeEventListener('click', klik); },
+    fjern() { levende = false; ark?.fjern(); felt.removeEventListener('click', klik); },
+    tast: (retning, mål) => ark?.tast?.(retning, mål) ?? false,
     test: {
+      ark: () => ark?.test ?? null,
       side: () => b.sider[husk.side].id,
       sted: () => husk.sted,
       hentet: () => !billede.classList.contains('henter'),
@@ -549,7 +570,7 @@ function lavBlad(ramme) {
   return blad;
 }
 
-export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr = null, påBegynd = null, påHylden = null, lavScene = null } = {}) {
+export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr = null, påBegynd = null, påHylden = null, lavScene = null, lavArk = null } = {}) {
   const opslag = tekster.OPSLAG;
   const kunForside = opslag.length === 1 && Boolean(tekster.FORSIDE.påVej);
   let nr = 0;
@@ -602,7 +623,7 @@ export function lavBog(rod, bog, tekster, { rolig = false, lav = false, påBladr
     if (o.slags === 'forside' && !rolig) animerVignet(ramme);
     ramme.scrollTop = 0;
     if (o.slags === 'scene' && lavScene) scene = lavScene(o, ramme.querySelector('.bog-scene'));
-    else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1), lav);
+    else if (o.slags === 'sider') scene = lavSider(ramme.querySelector('.bog-sider-opslag'), bog.id, tekster.BOGEN, rolig, () => bladr(1), lav, lavArk);
     else if (o.slags === 'ligning') scene = lavLigning(ramme.querySelector('.bog-ligning-opslag'), bog.id, tekster.LIGNINGER[o.ligning], { rolig });
     else if (o.slags === 'om') scene = lavOm(ramme.querySelector('.bog-om-opslag'), tekster.OM);
     // Portrættet toner ind, når det er hentet (ingen tom ramme, der blinker)
