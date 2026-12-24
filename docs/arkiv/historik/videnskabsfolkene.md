@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Curie C4, gåden "Følg strålingen"** ([koden](../../kode/opdagelser-curie.md), Opus høj). Man deler stenen op, måler begge glas og følger det stærke til polonium (400). Så stråler et af de glas, man stillede fra sig, stadig (60 og 900), og en streg uden makker er radium ([billede](../../curie/foelg-straalingen.jpg)). "Begblende" er i Ordbogen. Status prøve (Ikke afprøvet).
+
 **Senest lavet (24. december 2026): Curie C3 del 2, laboratoriet** ([koden](../../kode/opdagelser-curie.md), Opus høj). Efter turen kan man måle 12 af prøverne fra Maries tabel ([billede](../../curie/laboratoriet.jpg)). De stærke får et lod, der er 2 eller 4 gange så tungt. Der er noget, man selv kan finde: Ét uranpulver slår rent uran, og det siger ingen tekst. **C3 er færdig.** Status prøve (Ikke afprøvet nr. 85).
 
 **Senest lavet (24. december 2026): Curie C3 del 1, stenen** ([koden](../../kode/opdagelser-curie.md), Opus høj). Søjlen for stenen fra bjerget bryder gennem stregen ved rent uran og ender på 52. Man laver selv den samme slags sten, og den giver 9. Til sidst står de to sten side om side, tegnet helt ens, med "De samme stoffer: kobber, uran og fosfat" under begge ([billede](../../curie/trin-3-de-to-sten.jpg)). Turen er hel (tre trin og "Det så du"). **Mangler i C3:** laboratoriet med 12 prøver (nu er der de tre pulvere, stenen og skuffen). Status prøve (Ikke afprøvet nr. 85).

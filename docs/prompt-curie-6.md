@@ -30,3 +30,6 @@
 - **Mål med `ståStille(page)`** i testene, også med "reducer bevægelse" (erfaringen fra C4).
 - **`tests/vaerktoejer/curie-gaade-billeder.mjs`** er hurtig at kopiere til skurets billeder.
 - **Bliver bogen fire sider,** så tjek testene, der regner med tre opslag hos Curie.
+
+## Status
+**Lavet og merget 24. december 2026** ([koden](kode/opdagelser-curie.md), C5). Næste er [C6](prompt-curie-7.md).

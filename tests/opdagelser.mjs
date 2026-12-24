@@ -554,6 +554,26 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     RADIUM_NM === 381.48 && /381,48 nm/.test(fakta) && BARIUM.every(([nm]) => Math.abs(nm - RADIUM_NM) > 5 && nm > UDSNIT[0] && nm < UDSNIT[1] && fakta.includes(String(nm).replace('.', ','))) && RADIUM_NM > UDSNIT[0]
     && /sort, tung malm med uran i/i.test(ORDBOG.find((o) => o.id === 'begblende')?.tekst ?? '') && /sort, tung malm med uran i/.test(G.forord.tekst));
 }
+// Curies skur (C5, docs/drejebog-curie.md afsnit 7): tallet, der klatrede, alle veje til slutningen, og teksterne om faren ord for ord
+{
+  const { SKUR: S, TAL, KRYSTALLER, SØJLE, GLAS, RADIUMLYS, GAMMELT_LYS, nytSkur, muligt, gør } = await import('../js/data/opdagelser/curie-skur.js');
+  const læs = (f) => readFileSync(PROJEKT + f, 'utf8'), bog = læs('docs/drejebog-curie.md'), syv = bog.slice(bog.indexOf('## 7. Opslag 4'), bog.indexOf('## 8. Opslag 5')), fakta = læs('docs/fakta-videnskabsfolk/curie.md');
+  // Alle veje fra start, og om slutningen kan nås derfra
+  const kendt = new Map(), kø = [nytSkur()], nøgle = (s) => JSON.stringify(s);
+  while (kø.length) { const s = kø.pop(); if (kendt.has(nøgle(s))) continue; const n = muligt(s).map(([a, i]) => gør(s, a, i)); kendt.set(nøgle(s), { s, n: n.map(nøgle) }); kø.push(...n); }
+  const når = new Set([...kendt].filter(([, v]) => v.s.fase === 'slut').map(([k]) => k));
+  for (let før = -1; før !== når.size;) { før = når.size; for (const [k, v] of kendt) if (v.n.some((x) => når.has(x))) når.add(k); }
+  tjek('Curies skur: tallet klatrer 138, 146, 174, 225 og 226,45 (faktafilens), krystallerne bliver færre, brikken er nummer 88 under barium, og fra alle steder kan man nå slutningen, men ikke de to spalter, før lampen har været slukket',
+    TAL.join() === '138,146,174,225,226.45' && /138 \(som barium\), så \*\*146, 174, 225 og 226,45/.test(fakta) && S.tal.length === TAL.length && KRYSTALLER.length === TAL.length && KRYSTALLER.every((x, i) => !i || x < KRYSTALLER[i - 1])
+    && SØJLE.map(([nr, t]) => nr + t).join() === '20Ca,38Sr,56Ba,88Ra' && kendt.size === når.size && gør(nytSkur(), 'sluk').fase === 'læs' && gør({ ...nytSkur(), fase: 'lampe' }, 'se', 0).fase === 'lampe', `${kendt.size} steder, ${når.size} når frem`);
+  const alt = JSON.stringify(S);
+  tjek('Curies skur: de to spalter og linjen under dem er ord for ord drejebogens, Maries ord fra 1908 er dem fra faktafilen, og ingen tekst siger "dødelig" eller har radium ved sengen',
+    S.fare.par.length === 3 && S.fare.par.every(([før, nu]) => syv.includes(`| ${før} | ${nu} |`)) && syv.includes(`"${S.fare.slut}"`) && syv.includes(S.forord.tekst) && syv.includes('"de svagt lysende omrids af det, vi havde arbejdet med"') && S.mørke.includes('"de svagt lysende omrids af det, vi havde arbejdet med"')
+    && !/dødelig|sengen/i.test(alt), alt.slice(0, 300));
+  tjek('Curies skur: radiums lys er blåligt og ikke grønt (faktafilen afsnit 4), de gamle salte er svagere og mere violette, og ét glas kommer først, så to, så resten, også på et smalt billede',
+    RADIUMLYS[2] > RADIUMLYS[1] && RADIUMLYS[1] > RADIUMLYS[0] && GAMMELT_LYS[0] > GAMMELT_LYS[1] && /Farven på lyset: svagt blåligt/.test(fakta) && Math.max(...GLAS.filter((g) => g.gammel).map((g) => g.lys)) < 0.6
+    && GLAS.filter((g) => g.nr === 1 && !g.bred).length === 1 && GLAS.filter((g) => g.nr === 2 && !g.bred).length === 2 && GLAS.filter((g) => !g.nr).length > 10 && /blåligt/.test(S.alt.mørke));
+}
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
 {
@@ -3007,11 +3027,69 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
     t = await tryk(f.radium);
   }
   await toBilleder(page);
-  const slut = await page.evaluate(() => ({ løst: JSON.parse(localStorage.getItem('atomlabOpdagelserGaader') ?? '{}').curie > 0, link: document.querySelector('#opdBog .cg-link')?.dataset.gaa, videre: Boolean(document.querySelector('#opdBog .tg-videre')), hylden: Boolean(document.querySelector('#opdBog .bog-næste')?.offsetParent) }));
-  krav('radium', t.fase === 'radium' && t.løst && slut.løst && slut.link === 'lys' && !slut.videre && (slut.hylden || rolig), { ...t, ...slut });
+  const slut = await page.evaluate(() => ({ løst: JSON.parse(localStorage.getItem('atomlabOpdagelserGaader') ?? '{}').curie > 0, link: document.querySelector('#opdBog .cg-link')?.dataset.gaa, videre: /^Men kunne nogen se det\?/.test(document.querySelector('#opdBog .tg-videre')?.textContent ?? ''), hylden: Boolean(document.querySelector('#opdBog .bog-næste')?.offsetParent) }));
+  krav('radium', t.fase === 'radium' && t.løst && slut.løst && slut.link === 'lys' && slut.videre && !slut.hylden, { ...t, ...slut });
   if (rolig) krav('tegningen står stille', await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false), t);
+  // Vejen videre (C5) åbner skuret
+  await page.tap('#opdBog .tg-videre');
+  krav('vejen til skuret', await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'skuret' && atomlabTest.opdagelser.scene?.()?.visSkuret), slut);
   tjek(`Curies gåde ${rolig ? 'med knapperne og "reducer bevægelse"' : 'med fingeren på tegningen'} på ${width}×${height}: det svage glas giver et vink og en vej tilbage, 400, 60 og 900 kommer, det gule glas stråler stadig, og stregen uden makker er radium. Alle knapper kan ses hele vejen`,
     !fejlG.length && !ude.length, JSON.stringify({ fejlG, ude: [...new Set(ude)] }));
+  await ctx.close();
+}
+// Curies skur (C5): på telefonen med fingeren (ét glas, så tre, så alle, og hånden dækker for et glas), på langs med "reducer bevægelse"
+// (alle glas toner frem på samme tid) og på 1280×800 og 1280×700, hvor del 4 lå under kanten (fundet 24. december 2026)
+for (const [width, height, rolig, touch] of [[375, 667, false, true], [844, 390, true, true], [1280, 800, true, false], [1280, 700, true, false]]) {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: rolig ? 'reduce' : 'no-preference' }, '#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.åbn, null, 20000);
+  await page.evaluate(async () => { await atomlabTest.opdagelser.åbn('curie'); for (let i = 0; i < 3; i++) atomlabTest.opdagelser.bladr(1); });
+  await vent(page, () => atomlabTest.opdagelser.scene?.()?.visSkuret, null, 15000);
+  await ståStille(page);
+  await page.click('#opdBog .ag-forord-knap');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().W > 0);
+  const S = (f, ...a) => page.evaluate(([f, a]) => atomlabTest.opdagelser.scene()[f](...a), [f, a]), T = () => S('tilstand');
+  const fejlS = [], ude = [], krav = (navn, ok, t) => { if (!ok) fejlS.push(`${navn}: ${JSON.stringify(t).slice(0, 300)}`); };
+  const plads = async (hvor) => { // alt, man skal læse eller trykke på, kan ses uden at rulle
+    await ståStille(page);
+    ude.push(...await page.evaluate((hvor) => { const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), f = [document.querySelector('#opdBog .bog-scene'), document.querySelector('#opdBog .tg-side')], s = f[0].getBoundingClientRect();
+      return [...f.filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => `${hvor}: ${e.className} ruller`), ...[...document.querySelectorAll('#opdBog .cs :is(button, .tg-linje, .cs-nu, .cs-efter)')].filter((e) => { const x = e.getBoundingClientRect(); return x.width && (x.bottom > Math.min(r.bottom, s.bottom) + 0.5 || x.right > r.right + 0.5 || x.left < 0 || (e.tagName === 'BUTTON' && x.height < 43.5) || e.scrollWidth > e.clientWidth + 1); }).map((e) => `${hvor}: ${e.textContent.slice(0, 20)}`)]; }, hvor));
+  };
+  const gør = async (n, i = 0, sek = 6) => { await page.click(`#opdBog .cs [data-goer="${n}"][data-i="${i}"]`); await S('spol', sek); return T(); };
+  await plads('start');
+  let t = await gør('tip'); krav('læsset', t.fase === 'glas' && /nogle tiendedele gram/.test(t.linje), t); await plads('glas');
+  await gør('begynd');
+  for (let i = 0; i < 4; i++) t = await gør('krystal');
+  krav('nummer 88', t.fase === 'plads' && t.omgang === 4 && /sin egen plads/.test(t.linje), t); await plads('plads');
+  await gør('aften', 0, 2);
+  const lyst = await S('farve', 0.5, 0.5);
+  // Lampen slukkes. Trykket og spolingen sker i samme kald, så tiden er den samme på en langsom maskine
+  const mørket = await page.evaluate((rolig) => { const s = atomlabTest.opdagelser.scene(), ud = []; document.querySelector('#opdBog .cs [data-goer="sluk"]').click(); for (const sek of rolig ? [1, 4] : [1.5, 3.4, 2, 8]) { s.spol(sek); const t = s.tilstand(); ud.push({ tændt: t.lys.filter((x) => x > 0.1).length, alle: t.lys.length, linje: t.linje, farve: s.farve(0.5, 0.5) }); } return ud; }, rolig);
+  const alle = mørket.at(-1);
+  krav('mørket', Math.min(...lyst) > 90 && Math.max(...mørket[0].farve) < Math.min(...lyst) / (rolig ? 2 : 4) && mørket[0].tændt === 0 && /Vent lidt/.test(mørket[0].linje), { lyst, mørket });
+  if (!rolig) krav('ét glas, så tre', mørket[1].tændt === 1 && /første glas/.test(mørket[1].linje) && mørket[2].tændt === 3, mørket);
+  krav('alle glas', alle.tændt === alle.alle && alle.alle >= 16 && /lyser af sig selv/.test(alle.linje), alle);
+  await plads('mørke');
+  krav('bogen er mørk, og knapperne kan læses', await page.evaluate(() => { const lys = (e) => e && Math.max(...getComputedStyle(e).color.match(/[\d.]+/g).slice(0, 3).map(Number)); return document.querySelector('#opdBog .cs-nat') && [...document.querySelectorAll('#opdBog .cs .tg-linje, #opdBog .cg-knap, #opdBog .bog-næste-knap')].every((e) => !e.offsetParent || lys(e) > 150); }), {});
+  // Hånden dækker for det første glas, og lyset er blåligt
+  const g = (await S('glas')).find((x, i) => i === 0), uden = await S('farve', g.x - 0.01, g.y);
+  if (touch) { // en finger på tegningen. Skyggen står over fingeren, så den kan ses
+    const l = await page.evaluate(() => { const r = document.querySelector('#opdBog canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }), cdp = await ctx.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: l[0] + l[2] * 0.4, y: l[1] + l[3] * 0.8 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: l[0] + l[2] * 0.5, y: l[1] + l[3] * 0.85 }] });
+    krav('fingeren er en hånd', (await T()).hånd, await T());
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  const med = await page.evaluate(([x, y]) => { const s = atomlabTest.opdagelser.scene(); s.hånd(x, y - 0.1); return s.farve(x - 0.01, y); }, [g.x, g.y]);
+  krav('hånden dækker', uden[2] > 120 && uden[2] >= uden[0] && med[2] < 40, { uden, med });
+  t = await gør('tænd', 0, 2); krav('lampen er tændt', t.fase === 'fare' && !t.lys.length && /kan man ikke mærke/.test(t.linje), t); await plads('fare');
+  const skjult = await page.evaluate(() => [...document.querySelectorAll('#opdBog .cs-nu')].map((e) => e.getAttribute('aria-hidden')).join());
+  for (const i of [1, 0, 2]) { t = await gør('se', i, 0.1); krav(`par ${i}`, await page.evaluate((i) => document.getElementById(`csNu${i}`).getAttribute('aria-hidden') === 'false', i), t); }
+  krav('slutningen', skjult === 'true,true,true' && t.fase === 'slut' && /^De var ikke dumme/.test(t.efter), { skjult, ...t }); await plads('slut');
+  if (rolig) krav('tegningen står stille', await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false), t);
+  t = await gør('sluk', 0, 13); krav('lampen kan slukkes igen', t.fase === 'mørke' && t.lys.every((x) => x > 0.1), t);
+  t = await gør('tænd', 0, 2); krav('og tændes uden at begynde forfra', t.fase === 'slut' && t.set.every(Boolean), t);
+  tjek(`Curies skur på ${width}×${height}${rolig ? ' med "reducer bevægelse"' : ''}: læsset og tallet, bogen bliver mørk, ${rolig ? 'alle glas toner frem' : 'først ét glas, så tre og så alle lyser'} blåligt, hånden dækker for et glas, og de tre par og slutlinjen kommer. Alt kan ses uden at rulle`,
+    !fejlS.length && !ude.length, JSON.stringify({ fejlS, ude: [...new Set(ude)] }));
   await ctx.close();
 }
 // Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,

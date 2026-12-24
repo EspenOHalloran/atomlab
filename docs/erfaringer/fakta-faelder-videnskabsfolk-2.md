@@ -58,4 +58,6 @@
 - OCR af tabeller lyver: *Comptes rendus* 126, s. 1102, siger "de 3 à 7", og tekstfilen siger 11. Se tallene på siden.
 - Filnavnet på archive.org kan være et andet end id'et (*Comptes rendus*). Så giver `<id>_djvu.txt` en side på 146 tegn. Slå navnet op i `archive.org/metadata/<id>`.
 - **"Radioaktivt lyser grønt."** Det gør det ikke. Tegner vi stråling med en farve, så giv stoffet dets egen farve (gult salt, grønt oxid, gråt uran), og sæt skiltet "Strålingen er tegnet" ved skæret (Curie C2).
+- **"Radium lyser grønt."** Radiums eget lys er svagt blåligt og bliver mere violet med tiden. Det grønne lys på gamle ure kommer fra maling med zinksulfid. Og helt rent radiumbromid lyser kun svagt: Det var saltet med meget barium, der lyste stærkest (Curie C5).
+- **"Det gjorde ikke ondt."** Pierre skriver "à peine douloureuse": næsten ikke. Slå det franske ord op, før en smerte bliver til ingen smerte (Curie C5).
 - **En formel med krystalvand** (fx uranylnitrat) er en antagelse, når kilden kun nævner navnet. Regn yderpunkterne ud, og skriv kun det, der holder i dem alle.
