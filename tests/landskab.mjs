@@ -64,6 +64,8 @@ tjek('skyggekortene er regnet', (await stå()).skygger === 1);
 // M8c del 3: stenene (tæt på, mellemlaget og ambient occlusion)
 t = await stå();
 tjek('stenene: ambient occlusion er regnet, og Gale har plader af sandsten (stenArt 0)', t.ao === 1 && t.stenArt === 0, JSON.stringify({ ao: t.ao, stenArt: t.stenArt }));
+// Jorden tæt på i Gale (24. december 2026)
+tjek('Gale: flisen med lagdelt sandsten er hentet, og skiverne i 3D ligger på jorden med deres skygger, ingen hvor man står', t.detalje === 1 && t.blokke.antal > 80 && t.blokke.regnet && t.blokke.tættest > 1, JSON.stringify({ d: t.detalje, b: t.blokke }));
 const kn = await knapper();
 tjek('knapperne: op i kredsløb og solnedgang i bjælken, klokken og roverens foto i Styr-boksen (Curiosity står i træet)', JSON.stringify(kn) === JSON.stringify(['↑ Op i kredsløb', '🌅 Solnedgang', 'Klokken på Mars', '📷 Roverens foto']) && (await fm(() => atomlabTest.solsystem.styr()[0].slags)) === 'skyder', JSON.stringify(kn));
 tjek('efter landingen står tiden stille (⏸, som ved et sted)', (await fm(() => atomlabTest.solsystem.tidsknap())) === 'pause');
@@ -169,6 +171,7 @@ tjek('roveren vender og hælder som i NASA\'s kortdata (188,4° og næsen 11,8°
 tjek('roverens hjul står på jorden (højst 15 cm fra højdekortet)', rv.hjul < 0.15, JSON.stringify(rv));
 await s.waitForFunction(() => atomlabTest.solsystem.fænomen().stå().rover?.skygger > 0, null, { timeout: 10000, polling: 200 }).catch(() => {});
 tjek('roverens skygge er regnet (skyggekortet fra Solen)', (await stå()).rover?.skygger > 0, JSON.stringify((await stå()).rover));
+tjek('Hos Curiosity: skiverne i 3D ligger på jorden, men ingen under roveren (mindst 2 m fra dens midte)', t.detalje === 1 && t.blokke.antal > 80 && t.blokke.vedFri > 2, JSON.stringify({ antal: t.blokke.antal, vedFri: t.blokke.vedFri }));
 tjek('hos Curiosity: intet foto (Naukluft-fotoet er skjult, og kontakten findes ikke)', (await stå()).foto.vist === null && !(await knapper()).includes('📷 Roverens foto') && !(await s.$('#solsystemForklaring button.side-kontakt')), JSON.stringify(await stå()));
 
 // Tilbage i kredsløb: et tryk på Gale i træet

@@ -90,3 +90,13 @@ En hjælpeagent (Opus, høj effort) læste kilderne direkte, hvor intet andet er
 
 **Mindst sikre:** afstanden til deltaets front (kilderne siger 1,9-2,8 km), hvor østrandens top præcis er, og Silver Mountains alder ("most likely").
 
+### Faktatjek: Jorden tæt på i Gale (24. december 2026)
+Tjekket af Opus i hovedsessionen. Kilderne er søgeuddrag (ikke læst i fuld længde), undtagen fotoet, som ligger i programmet.
+
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Klippen ved Naukluft ligger i lag (sandsten af vindblæst sand, skrå lag) | OK. Stimson-formationen: tør vindaflejring med krydslag ca. 1 m tykke | Banham m.fl., Sedimentology 2018 (pubs.usgs.gov/publication/70196324) og PIA21045 (søgeuddrag) |
+| Trin, revner, skarpe skiver og mørkt sand i det lave | Aflæst af fotoet. Pladserne er et gæt, og det siger "Ærligt talt" | PIA20332 (fotoet i programmet) |
+| Curiosity står nu i et andet lag end ved Naukluft | OK. I 2026 kører den i de lagdelte bjergarter med sulfater. På sol 5073 var der mange kanter i mangekantede mønstre foran den | NASA's Curiosity-blog, sol 5070-5076 og 4838-4851 (søgeuddrag) |
+
+**Fælde (ny):** "Klippen hos Curiosity er den samme sandsten som ved Naukluft" (et andet og højere lag). Den tegnede jord dér er et gæt.

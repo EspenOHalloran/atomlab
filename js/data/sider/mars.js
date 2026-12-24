@@ -372,6 +372,8 @@ const SOLNEDGANG = {
   titel: 'Hvordan går Solen ned på Mars?',
   tekst: `<p>Skub "Klokken på Mars" under Styr, tryk ${TIDEN}, eller tryk ${handling('Solnedgang', '🌅 Solnedgang')}. Så ser du skyggerne vokse og Solen gå ned. Støvet i luften gør det fjerne landskab blegt, og jo mere luft der er imellem, jo blegere. Efter solnedgangen kommer en blå glød, og så stjernerne. Phobos står op i vest og Deimos i øst. Ved midnat kan du finde stjernebilledet Orion højt på himlen. Det ser ud som fra Jorden, for stjernerne er så langt væk, at turen til Mars ikke flytter dem. Knib eller rul for at zoome som med en kikkert.</p>`,
 };
+// (Jorden tæt på i Gale, 24. december 2026: js/solsystem/landskab.js, LAGENE_GLSL)
+const GALE_ÆRLIGT = '<p>Trinnene i klippen, revnerne og det mørke sand helt tæt på er også tegnet af programmet efter Curiositys foto fra Naukluft. Trinnene følger bakkerne, og sandet ligger mest, hvor jorden er mørk på billederne fra kredsløb, men det er et gæt.</p>';
 SIDER['stå-naukluft'] = {
   tal: [['Til toppen af Mount Sharp', 'ca. 50 km'], ['Horisonten', 'ca. 3,4 km væk (fladt land)'], ['Curiosity var her', 'april 2016']],
   kort: 'Naukluft er et plateau på Mount Sharps nederste skråninger inde i Gale-krateret. Klipperne er sandsten af sand, som vinden engang blæste sammen til klitter.',
@@ -393,7 +395,7 @@ SIDER['stå-naukluft'] = {
   ],
   videre: [sted('stå-curiosity', '🧍 Hos Curiosity'), sted('gale', 'Op i kredsløb over Gale')],
   billeder: LANDSKAB_BILLEDER + '<p>Roverens foto: NASA/JPL-Caltech/MSSS (PIA20332).</p>',
-  ærligt: LANDSKAB_ÆRLIGT + FOTO_ÆRLIGT,
+  ærligt: LANDSKAB_ÆRLIGT + GALE_ÆRLIGT + FOTO_ÆRLIGT,
 };
 // Curiosity som 3D-model (M8c del 2, js/solsystem/rover.js). Faktatjekket 19. november 2026 (docs/fakta-solsystemet/
 // del3b-mars-stederne-og-faelder.md, "Faktatjek M8c del 2"): NASA's side om Curiosity (størrelse uden armen, 899 kg),
@@ -415,7 +417,7 @@ SIDER['stå-curiosity'] = {
   ],
   videre: [sted('stå-naukluft', '🧍 Naukluft'), sted('gale', 'Op i kredsløb over Gale')],
   billeder: LANDSKAB_BILLEDER + '<p>Roverens 3D-model: NASA/JPL-Caltech (NASA\'s 3D-model af Curiosity).</p>',
-  ærligt: LANDSKAB_ÆRLIGT.replace(' Roveren er ikke med.', '') + ROVER_ÆRLIGT,
+  ærligt: LANDSKAB_ÆRLIGT.replace(' Roveren er ikke med.', '') + GALE_ÆRLIGT + '<p>Curiosity står nu i et andet lag af bjerget end ved Naukluft, så klippen her ser nok anderledes ud i virkeligheden.</p>' + ROVER_ÆRLIGT,
 };
 
 // Stå på Mars ved Jezero (M8b). Tallene er målt i kortene og Perseverances kortdata
