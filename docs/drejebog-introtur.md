@@ -25,8 +25,8 @@
 | 8 | Det sorte hul (Kosmos) | Lavt hen over skiven | 12 | Midten falder sammen og kan blive til et sort hul. | Det, der ikke slap ud |
 | 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 13 | Men atomerne flyver videre og kan ende i nye stjerner og planeter. | Det, der slap ud |
 | 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 14 | Sådan blev vores eget solsystem til for 4,6 milliarder år siden. | **Den nye stjerne er Solen,** og en af planeterne er Saturn |
-| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor har isen på Saturns måne Enceladus samme slags atomer som dig. | **Derfor:** samme sky, samme atomer. Men hvordan ved vi det? |
-| 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved det, fordi hvert stof har sin egen stregkode i lyset. | **Svaret** |
+| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad stjernerne laver? |
+| 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys. | **Svaret** |
 | 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og Huygens' bog åbner sig: Saturn, som han så den | 16 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
 | 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 12 | Men der er gåder, som ingen har løst endnu. | Er alt så opdaget? Nej |
 | 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Én ting ved vi: Du er lavet af stjerner. | **Svaret på turens spørgsmål,** tilbage hos dig |
@@ -156,7 +156,8 @@ Kilderne på nettet er læst i søgeresultater, ikke side for side. **Sætninger
 - **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.
 - **Stjernen i 6 må ikke hedde Solen.** Solen laver ikke carbon endnu.
 - **7 må ikke sige, at al carbon kommer fra eksplosioner.** Meget af det blæses roligt ud fra mindre stjerner.
-- **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne.
+- **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne. Derfor siger sætningen, hvordan man ved det, og ikke, at man ser en stjernes lys.
+- **11 gælder isen, altså hydrogen og oxygen.** "Samme slags atomer som dig" kunne læses som alle slags (rettet 24. december 2026). "Derfor" handler om den fælles sky, ikke om, at alle atomerne er fra stjerner: Hydrogenet er fra Big Bang.
 
 ## Spørgsmål til jer
 **Jeres go 24. december 2026** (efter at have set billederne og drejebogen): **"Gå med dine anbefalinger. Tjek dem eventuelt først."** Svarene er altså:

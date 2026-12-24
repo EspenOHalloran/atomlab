@@ -20,7 +20,7 @@ Scenerne sættes ind i `HEL` mellem Enceladus og solopgangen. Teksterne står i 
 ## Færdig
 - `LISTE=hel` er standard i `introtur-ark.mjs` og `introtur-kig.mjs`. Kør `introtur-kig.mjs <scene> lille 3,11` for flere scener samtidig (ca. et minut). Ét 4K-billede (`fire`) tager flere minutter uden grafikkort, så kør det i baggrunden.
 - Testen `introtur` tager selv de nye scener med (den læser listen). Giv hver ny dør højst ét tjek.
-- `/faktatjek` på "Vi ved det, fordi hvert stof har sin egen stregkode i lyset", "Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen" og "Men der er gåder, som ingen har løst endnu". De andre er tjekket.
+- `/faktatjek` på "Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys", "Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen" og "Men der er gåder, som ingen har løst endnu". De andre er tjekket.
 - `/faerdig`, PR og merge. Skriv prompten til session 3 (scene 2, 3 og 5 og finpudsning efter brugerens ord).
 
 ## Pas på

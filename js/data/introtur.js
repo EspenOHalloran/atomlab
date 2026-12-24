@@ -78,7 +78,7 @@ export const HEL = [
     kamera: [{ t: 0, mål: [0, 0, 0], az: -44, el: 15, r: 14 }, { t: 12, mål: [0, 0, 0], az: 16, el: 5, r: 7, blød: false }] },
   NY_STJERNE,
   SATURN,
-  { ...ENCELADUS, sek: 14, blik: [[-9, -4], [7, 13]], tekst: 'Derfor har isen på Saturns måne Enceladus samme slags atomer som dig.', tekstFra: 2 },
+  { ...ENCELADUS, sek: 14, blik: [[-9, -4], [7, 13]], tekst: 'Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig.', tekstFra: 2 },
   { ...SOLOPGANG, sek: 16, dag: true, tekstFra: 6 },
 ];
 export const LISTER = { kort: KORT, hel: HEL };
