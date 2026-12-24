@@ -12,7 +12,7 @@ const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 30
 const DELE = ['bord', 'stage_metal', 'stearin_lak', 'braender_lak', 'braender_metal', 'luftring_metal', 'slange_lak', 'hane_metal', 'greb_lak', 'pind_lak', 'skaal_metal', 'skaft_metal', 'slukker_metal', 'plade_lak', 'plade_glas', 'gryde_metal', 'laag_metal', 'pletter'];
 
 // gammel: uden adressen. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
+async function åbn(valg, { gammel = false, bryd = null, langsom = null, godTid = false } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => { const taget = { taget: 1 }; localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { ild: taget, ild2: taget, ild3: taget, 'knaldgas-varme': taget, knaldgas: taget } })); });
   const side = await ctx.newPage();
@@ -26,6 +26,8 @@ async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) 
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
+  // Det, der sker, mens filen er undervejs, skal kunne nås, også når maskinen har travlt: Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s
+  if (godTid) await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await side.goto(`${ADRESSE}/?test${gammel ? '' : '&ildbord=blender'}#ild`);
   if (langsom) await vent(side, () => Boolean(window.atomlabTest?.ild));
   else await vent(side, () => window.atomlabTest?.ild?.tilstand().synlig);
@@ -105,8 +107,8 @@ const kom = await Promise.all(brudte.map(async ({ side, luk }) => {
 }));
 tjek('mangler filen eller modulet, kommer det gamle bord frem, og lyset kan pustes ud', kom.every(Boolean), JSON.stringify(kom));
 
-// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 5 sekunder og bliver stående
-const [fil, modul, luft] = await Promise.all([åbn(PC, { langsom: '**/ildbord.glb' }), åbn(PC, { langsom: '**/ild/bord-blender.js' }), åbn(PC, { langsom: '**/ildbord.glb' })]);
+// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 6 sekunder og bliver stående
+const [fil, modul, luft] = await Promise.all([åbn(PC, { langsom: '**/ildbord.glb', godTid: true }), åbn(PC, { langsom: '**/ild/bord-blender.js' }), åbn(PC, { langsom: '**/ildbord.glb', godTid: true })]);
 const filen = async () => {
   await fil.side.evaluate(() => atomlabTest.ild.startTur());
   await fil.side.waitForTimeout(2600); // (længere end de 1,8 sekunder, før lyset bliver pustet ud)

@@ -9,7 +9,6 @@
 
 import * as THREE from 'three';
 import { bagt, lavMappe, tekstur, rummet, former, sætForm } from '../blender/bagt.js';
-import { lavHentModel } from '../blender/hent.js';
 
 const MAPPE = lavMappe('ild');
 const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
@@ -67,7 +66,7 @@ const GENSKÆR_KODE = /* glsl */ `
   }
   #endif`;
 
-async function hentPynt() {
+export async function hentPynt() {
   const [form, trae, flade, lys, rum] = await Promise.all([former(MAPPE, 'ildbord'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'lys', true), rummet()]);
   const fælles = { uKant: { value: new THREE.Vector4(...KANTER.lys) }, uFlammeLys: { value: new THREE.Vector3(1, 1, 1) }, uAaben: { value: 0 }, uLampe: { value: 1 }, uBlod: { value: 0 } };
   const u = (mat, glans, ekstra = {}) => ({ ...fælles, uSelv: { value: 0 }, uGloed: { value: 0 }, uSod: { value: 0 }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra });
@@ -191,6 +190,3 @@ async function hentPynt() {
     tilstand: () => ({ klædt: Boolean(dele), pletter: vist, teksturer: [trae, flade, lys, rum] }),
   };
 }
-
-// Hentningen (js/blender/hent.js): Bordet er skjult, til modellen er der, og kommer den ikke, vises det gamle
-export const lavHentBord = (valg) => lavHentModel({ ...valg, hent: hentPynt, navn: 'Bordet', tekst: 'Henter bordet …' });

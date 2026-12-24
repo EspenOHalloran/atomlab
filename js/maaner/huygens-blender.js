@@ -8,7 +8,6 @@
 import * as THREE from 'three';
 import { verden } from '../scene3d.js';
 import { lavMappe, former, sætForm } from '../blender/bagt.js';
-import { lavHentModel } from '../blender/hent.js';
 
 const R = 0.35; // huygens.r i nedtur.js og R i lav_sonde.py
 const G = Math.PI / 180;
@@ -18,7 +17,7 @@ const RÆKKE = 5; // sondens plads i tegnerækken i rummet (landhuygens.js sætt
 const FOLIE = ['folie_metal', 'vindue_lak'];
 // Faldskærmens tre liner sidder i beslagene på toppladen (LINER i lav_sonde.py), og lampen sidder i kameraets hoved i ringens kant (DISR)
 const BESLAG = [90, 210, 330].map((v) => new THREE.Vector3(Math.cos(v * G) * 0.755, 0.70, Math.sin(v * G) * 0.755).multiplyScalar(R));
-export const LAMPE = new THREE.Vector3(Math.cos(12 * G) * 1.085, -0.09, Math.sin(12 * G) * 1.085).multiplyScalar(R);
+const LAMPE = new THREE.Vector3(Math.cos(12 * G) * 1.085, -0.09, Math.sin(12 * G) * 1.085).multiplyScalar(R);
 
 // Det, metallet spejler i disen (lineært, som kuplen i nedtur.js): lysest mod Solen, mørkere ned mod jorden. (Billedet skal være mindst 64
 // bredt. Med 32 giver PMREMGenerator en tom spejling, og siderne bliver sorte)
@@ -137,8 +136,7 @@ function lavSonde(form, sted, gruppe, sol) {
   };
 }
 
-const hent = async () => {
+export async function hentPynt() {
   const form = await former(lavMappe('huygens'), 'huygens');
-  return { sonde: (sted, gruppe, sol) => lavSonde(form, sted, gruppe, sol) };
-};
-export const lavHentHuygens = (valg) => lavHentModel({ ...valg, hent, navn: 'Huygens', tekst: 'Henter Huygens …' });
+  return { lampe: LAMPE, sonde: (sted, gruppe, sol) => lavSonde(form, sted, gruppe, sol) };
+}

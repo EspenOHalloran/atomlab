@@ -8,7 +8,6 @@
 
 import * as THREE from 'three';
 import { bagt as bagtMateriale, lavMappe, tekstur, rummet, former, fjern, sætForm, LYS_MAKS } from '../blender/bagt.js';
-import { lavHentModel } from '../blender/hent.js';
 import { SPRÆKKE_HØJDE, VÆG_HALV } from '../data/kvante.js';
 
 const MAPPE = lavMappe('kvante');
@@ -41,7 +40,7 @@ export function flyt(z, mål) {
   return Math.sign(z) * ny;
 }
 
-async function hentPynt() {
+export async function hentPynt() {
   const [form, trae, flade, lys, kontakt, rum] = await Promise.all([
     former(MAPPE, 'baenk'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'lys', true), tekstur(MAPPE, 'kontakt'), rummet(),
   ]);
@@ -137,6 +136,3 @@ async function hentPynt() {
     lysNu: () => uLampe.value,
   };
 }
-
-// Hentningen (js/blender/hent.js): Bænken er skjult, til modellen er der, og kommer den ikke, vises den gamle
-export const lavHentBænk = (valg) => lavHentModel({ ...valg, hent: hentPynt, navn: 'Bænken', tekst: 'Henter bænken …' });
