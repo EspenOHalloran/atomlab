@@ -589,7 +589,7 @@ export default {
       kameraTil(BEGGE, true);
     });
 
-    // Kameraets flyvning og modlyset (trin 3) kører også under pause (som skallens egne flyvninger)
+    // Kameraets flyvning og modlyset og fontænerne (trin 3) kører også under pause (som skallens egne flyvninger)
     function altid(dt) {
       const f = flyvning;
       if (f) {
@@ -610,6 +610,16 @@ export default {
           åbnOm = ÅBN_EFTER_S;
         }
       }
+      // Trin 3: Fontænerne er skjult, mens man gætter (ellers kan de ses svagt forfra og afslører svaret, B13). Drejer man
+      // kameraet uden at gætte, skifter forløbet til gør (som et træk i Europa i trin 1), og så kommer de. Det sker her og
+      // ikke i opdater, så de også kommer på pause, og de er altid fremme, når modlyset er nået (før Så kommer)
+      const gætter = () => trin === 'fontæner' && !modlysNået && kørerForløb() && forløbFase() === 'gæt';
+      if (gætter()) {
+        if (flyvning) modlysFør = null;
+        else if (modlysFør === null) modlysFør = modlysNu();
+        else if (Math.abs(modlysNu() - modlysFør) > 0.05) forløbRørt();
+      }
+      enceladus.fontæner.visible = !gætter();
     }
 
     let sidsteForklaring = '';
@@ -626,14 +636,6 @@ export default {
         if (tur.aktiv) solE.copy(SOL);
         europa.sæt(SOL, tid);
         enceladus.sæt(solE, tid);
-        // Trin 3: Fontænerne er skjult, mens man gætter (ellers kan de ses svagt forfra og afslører svaret, B13). Drejer
-        // man kameraet uden at gætte, skifter forløbet til gør (som et træk i Europa i trin 1), og så kommer de
-        const gætter = trin === 'fontæner' && kørerForløb() && forløbFase() === 'gæt';
-        enceladus.fontæner.visible = !gætter;
-        if (gætter && !flyvning) {
-          if (modlysFør === null) modlysFør = modlysNu();
-          else if (Math.abs(modlysNu() - modlysFør) > 0.05) forløbRørt();
-        } else if (gætter) modlysFør = null;
         if (tur.aktiv && !ROLIG) enceladus.fontæner.material.uniforms.uStr.value *= PUNKT_I_TUREN;
         snitN.sæt(solE, tid);
         // Kortet toner ind, når det er hentet
