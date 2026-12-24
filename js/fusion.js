@@ -1152,11 +1152,13 @@ function startØjeblik(sted, r, hoved, selv) {
   øjeblikLys = 1;
   // Partiklerne farer langsommere ud end ellers, så man kan følge dem med øjnene i slowmotion
   for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 16 : 11, 2.8);
-  effekter.glimt(sted, 7, HVID, 1.1);
-  effekter.glimt(sted, 4 + r.Q * 0.4, undefined, 2.2);
+  // (i introturen mindre og kortere: kameraet er tæt på, og den nye kerne skal ses, når teksten kommer)
+  const intro = introKører();
+  effekter.glimt(sted, intro ? 4 : 7, HVID, intro ? 0.7 : 1.1);
+  effekter.glimt(sted, intro ? 3.4 : 4 + r.Q * 0.4, undefined, intro ? 1.1 : 2.2);
   effekter.bølge(sted, 12 + r.Q * 0.5, RING_FARVE, 1.5);
   plasma.ring(sted, { styrke: ROLIG ? 0.25 : 0.6, radius: 34, varighed: 2.6 });
-  if (!introKører()) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
+  if (!intro) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
   if (!ROLIG) $('fusLangsom').classList.add('vist');
 }
 
@@ -1189,9 +1191,12 @@ export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
   stil(45); // (plasmaets gyldne farve. Under 80 smelter de andre heliumkerner ikke selv sammen, så kun de tre gør det)
   partikler = [];
   valgt = null;
+  const NÆR = 3.5; // kameraet kommer forfra (z): så langt frem må de andre kerner være, ellers fylder én af dem det halve billede
   for (let i = 0; i < 38; i++) {
     const p = tilfældigSted();
-    nyPartikel('he4', p.setLength(Math.max(4.5, p.length())));
+    p.setLength(Math.max(4.5, p.length()));
+    if (p.z > NÆR) p.z = -p.z;
+    nyPartikel('he4', p);
   }
   const helt = (type, pos) => Object.assign(nyPartikel(type, pos, new THREE.Vector3()), { låst: true, ny: 0, spin: 0.9 });
   const VEJ = [[-6.5, 2.4, 1.2], [6.2, -2.0, -1.5], [3.2, 6.4, 2.5]].map((v) => new THREE.Vector3(...v));
@@ -1204,8 +1209,34 @@ export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
     p.pos.copy(vej).multiplyScalar(f).addScaledVector(hjælpV.copy(vej).normalize(), slutAfstand);
     p.pos.applyAxisAngle(hjælpS.set(0.2, 0.3, 1).normalize(), f * 0.9);
   };
+  // Fri plads om midten, set fra kameraet: de andre kerner glider ud til siden, så de aldrig dækker de tre (eller carbonkernen).
+  // Afstanden måles som i billedet (en kegle fra kameraet), så en kerne tæt på kameraet også er fri af midten.
+  const FRI = 2.5, FRI_BAG = 1.9; // hvor langt fra midten i billedet, foran og bagved (målt i midtens dybde)
+  const sigt = new THREE.Vector3(), side = new THREE.Vector3();
+  const gørPlads = (dt, t) => {
+    const kam = verden.kamera.position;
+    const D = sigt.copy(kam).negate().length();
+    sigt.divideScalar(D);
+    const styrke = Math.min(1, t / 3);
+    for (const p of partikler) {
+      if (p.låst) continue;
+      if (p.pos.z > NÆR && p.fart.z > 0) p.fart.z *= -1;
+      side.copy(p.pos).sub(kam);
+      const dybde = side.dot(sigt);
+      if (dybde < 0.5) continue;
+      side.addScaledVector(sigt, -dybde);
+      const ude = side.length() || 0.001;
+      const mangler = ((dybde < D ? FRI : FRI_BAG) * styrke * dybde) / D + TYPER[p.type].radius - ude;
+      if (mangler <= 0) continue;
+      side.divideScalar(ude);
+      p.pos.addScaledVector(side, Math.min(mangler, mangler * 4 * dt + 0.5 * dt));
+      const ind = p.fart.dot(side);
+      if (ind < 0) p.fart.addScaledVector(side, -ind);
+    }
+  };
   return {
     opdater(dt, t) {
+      gørPlads(dt, t);
       for (const p of kerner) p.q.multiply(hjælpQ.setFromAxisAngle(p.akse, p.spin * dt));
       if (trin === 0) {
         flyt(kerner[0], VEJ[0], t / møde, 0.55);
