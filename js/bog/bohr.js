@@ -22,6 +22,7 @@ import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import { lyd } from '../lyd.js';
 import { lysFarve, farveNavn, SYNLIG } from '../data/lysfarve.js';
 import { lavRegel } from './bohr-regel.js';
+export { lavGåde } from './bohr-gaade.js';
 import { START, INDERST, lysVed, faldRadius, faldTid, STREGER } from '../data/opdagelser/bohr.js';
 
 const BLÆK = [21, 21, 26], PAPIR = [240, 237, 226], NAT = [19, 20, 27], LYSBLÆK = [224, 221, 210], RØRLYS = [255, 128, 158];
