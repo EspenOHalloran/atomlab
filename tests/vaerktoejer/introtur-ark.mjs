@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const [navn = 'tablet', rolig] = process.argv.slice(2);
+const LISTE = process.env.LISTE ?? 'hel'; // LISTE=kort foran: den korte udgave
 const STØRRELSER = { pc: [1280, 720], tablet: [1340, 800], hoejkant: [800, 1200], telefon: [390, 800] };
 const [width, height] = STØRRELSER[navn];
 const UD = billedmappe('introtur-ark'), id = navn + (rolig ? '-rolig' : '');
@@ -11,12 +12,12 @@ const page = await (await b.newContext({ viewport: { width, height }, hasTouch: 
 const fejl = [];
 page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text()); });
-await page.goto(`${ADRESSE}/?test#introtur:kort`);
+await page.goto(`${ADRESSE}/?test#introtur${LISTE === 'kort' ? ':kort' : ''}`);
 await page.waitForFunction(() => window.atomlabTest?.introtur, null, { timeout: 60000 });
 const filer = [];
 const tag = async (n) => { const path = `${UD}/${id}-${n}.png`; await page.screenshot({ path }); filer.push(path); };
 await tag('start');
-const længder = await page.evaluate(async () => (await import('/js/data/introtur.js')).LISTER.kort.map((s) => [s.id, s.sek]));
+const længder = await page.evaluate(async (liste) => (await import('/js/data/introtur.js')).LISTER[liste].map((s) => [s.id, s.sek]), LISTE);
 await page.evaluate(() => atomlabTest.introtur.begynd());
 for (const [scene, sek] of længder) {
   await page.waitForFunction((x) => { const t = atomlabTest.introtur.tilstand(); return t.fase === 'kører' && t.id === x; }, scene, { timeout: 90000, polling: 50 });

@@ -16,6 +16,7 @@ import { lavShadereFørst } from './solsystem/shadere.js';
 import { hentForud, glemForud } from './hentning.js';
 import { sætIntro } from './introflag.js';
 import { lyd, lydErTændt, skiftLyd } from './lyd.js';
+import { grafiktrin, lånGrafik } from './grafiktrin.js';
 import { LISTER, SLUT } from './data/introtur.js';
 
 const VENT_MAKS = 30; // sekunder: er en scene ikke klar så længe efter, springes den over (den sidste vises, som den er)
@@ -30,6 +31,7 @@ const ikon = (navn) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IKON[navn]
 let boks = null; // hele laget oven på scenen
 let el = null; // dets dele
 let liste = null;
+let hel = false; // hele turen (ellers den korte udgave)
 let åbnDel = null; // (id, sted) fra main.js: viser en skærm uden at røre adressen
 let nr = -1; // scenen
 let greb = null; // det, døren gav
@@ -52,6 +54,8 @@ export function start({ kort = false, åbn }) {
   if (boks) stop();
   sætIntro(true);
   liste = LISTER[kort ? 'kort' : 'hel'];
+  hel = !kort;
+  if (!LAV_KVALITET) lånGrafik(grafiktrin()); // (låst, så grafikken ikke skifter midt i filmen. Valget på startkortet kan ændre den)
   åbnDel = åbn;
   nr = -1; greb = null; del = null; fase = 'start'; tid = 0; fart = 0;
   log.length = 0;
@@ -81,6 +85,7 @@ export function stop() {
   lås = null;
   boks.remove();
   boks = el = null;
+  if (!LAV_KVALITET) lånGrafik(null);
   vedStart = null;
   glemForud();
   verden.styring.enabled = true;
@@ -96,7 +101,7 @@ function lavLag() {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'introtur.css' }));
   }
   boks = document.createElement('div');
-  boks.className = 'intro-lag';
+  boks.className = `intro-lag${hel ? ' hel' : ''}`;
   boks.style.cssText = 'position:fixed;inset:0;z-index:200'; // (også før stilarket er hentet)
   boks.innerHTML = `
     <canvas class="intro-kopi" hidden></canvas>
@@ -105,15 +110,22 @@ function lavLag() {
     <p class="intro-henter" role="status"></p>
     <div class="intro-start">
       <button class="intro-stor">${ikon('spil')}<span>Start</span></button>
-      <p>Ca. et minut. Sæt lyden til, og læn dig tilbage.</p>
+      <p>${længde()}. Sæt lyden til, og læn dig tilbage.</p>
       <div class="intro-raekke"><button data-hvad="fuld">Fuld skærm</button><button data-hvad="lyd"></button></div>
+      ${LAV_KVALITET ? '' : `<div class="intro-raekke intro-grafik" role="group" aria-label="Grafik"><span>Grafik</span>${GRAFIK.map(([id, navn]) => `<button data-hvad="grafik" data-trin="${id}">${navn}</button>`).join('')}</div>
+      <p class="intro-lille">Høj er til en pc med et godt grafikkort.</p>`}
     </div>
     <div class="intro-slut" hidden>
       <h1 class="logo">Atom<span>Lab</span></h1>
-      <div class="intro-videre">
+      ${hel ? `<div class="intro-videre intro-veje">
+        <h2>${SLUT.spørgsmål}</h2>
+        ${SLUT.veje.map(([navn, sted, måne]) => `<button ${sted[0] === '#' ? `data-hash="${sted}"` : `data-gaa="${sted}"`}${måne ? ` data-maane="${måne}"` : ''}>${navn}</button>`).join('')}
+        <p>${SLUT.ærligt}</p>
+        <button class="intro-stille" data-hvad="videre">${SLUT.menu}</button><button class="intro-stille" data-hvad="igen">${SLUT.igen}</button>
+      </div>` : `<div class="intro-videre">
         <button class="intro-vigtig" data-hvad="videre">${SLUT.videre} ›</button><button data-hvad="igen">${SLUT.igen}</button>
         <p>${SLUT.ærligt}</p>
-      </div>
+      </div>`}
     </div>
     <div class="intro-knapper" role="toolbar" aria-label="Introturen">
       <button data-hvad="pause" title="Pause (mellemrum)" aria-label="Pause">${ikon('pause')}</button>
@@ -131,13 +143,16 @@ function lavLag() {
   const fuld = find('[data-hvad="fuld"]');
   fuld.hidden = !document.fullscreenEnabled;
   visLyd();
+  visGrafik();
   boks.addEventListener('click', (h) => {
     const b = h.target.closest('button');
     rørt();
     if (!b) { if (fase === 'kører' || fase === 'skifter') pause(!verden.stille); return; } // et tryk i billedet er pause
+    if (b.dataset.hash) { lyd.klik(); location.hash = b.dataset.hash; return; } // (data-gaa klarer js/gaa.js selv)
     const gør = {
       fuld: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
       lyd: () => { skiftLyd(); visLyd(); lyd.klik(); },
+      grafik: () => { lånGrafik(b.dataset.trin); visGrafik(); lyd.klik(); },
       pause: () => pause(!verden.stille), næste: () => næste(), tekst: () => sætTekster(!visTekster),
       stop: () => ud(), videre: () => ud(), igen: () => begynd(),
     }[b.dataset.hvad];
@@ -145,6 +160,17 @@ function lavLag() {
   });
 }
 function visLyd() { boks.querySelector('[data-hvad="lyd"]').textContent = lydErTændt() ? 'Lyden er tændt' : 'Lyden er slukket'; }
+
+// Grafikken på startkortet (kun pc). Den gælder kun, mens turen kører, og alt, der bygges bagefter, læser trinnet
+const GRAFIK = [['normal', 'Normal'], ['hoej', 'Høj']];
+function visGrafik() {
+  for (const b of boks.querySelectorAll('[data-hvad="grafik"]')) b.setAttribute('aria-pressed', String(b.dataset.trin === grafiktrin()));
+}
+// Turens længde i ord: "Ca. et minut" eller "Ca. 3 minutter"
+function længde() {
+  const min = Math.round((liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek) / 60);
+  return min < 2 ? 'Ca. et minut' : `Ca. ${min} minutter`;
+}
 
 // Ud af turen: til forsiden (main.js stopper turen, når adressen skifter)
 function ud() { location.hash = '#menu'; }
@@ -345,6 +371,9 @@ function visSlut() {
   requestAnimationFrame(() => el?.slut.classList.add('vist'));
 }
 
+// Teksten i scenen lige nu: hele sætningen eller det stykke af den, der er nået til
+const tekstVed = (s, t) => (s.tekster ?? [[s.tekstFra ?? 0.8, s.tekst ?? '']]).findLast(([fra]) => t >= fra)?.[1] ?? '';
+
 // ---------- Hvert billede ----------
 function opdater(dt) {
   tegnede++;
@@ -358,7 +387,7 @@ function opdater(dt) {
     if (tid >= s.sek) {
       if (nr + 1 < liste.length) { tegnKamera(s, s.sek); skift(nr + 1); return; }
       visSlut();
-    } else if (s.tekst && tid >= (s.tekstFra ?? 0.8)) visTekst(tid > s.sek - 0.5 ? '' : s.tekst);
+    } else visTekst(tid > s.sek - 0.5 ? '' : tekstVed(s, tid));
   } else if (fase === 'slut') {
     tid += dt;
     if (tid > SLUT.sek) el.slut.classList.add('videre');
