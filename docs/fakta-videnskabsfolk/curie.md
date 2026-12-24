@@ -36,6 +36,7 @@
 | Thoriumoxid, tyndt lag (0,25 mm) og tykt lag (6 mm) | 22 og 53 | Orangit (thoriummalm) | 20 |
 
 - **Hvor meget uran er der i saltet (7)?** Tabellen siger kun "azotate d'uranyle", ikke hvor meget vand der er i. Med 6 H₂O (det almindelige salt) er det 47 % uran, med 3 H₂O 53 %, og de to andre salte med 7 er 41-47 %. C2 tegner derfor en cirkel, der er ca. halvt fyldt, og skriver intet tal. Grønt uranoxid (U₃O₈) er 85 %. Regnet 24. december 2026.
+- **Laboratoriets prøver (C3 del 2, tjekket 24. december 2026 i søgeresultater, siderne er ikke læst, ret sikkert):** Uransyre med vand er et gammelt navn for UO₃ med vand, og de stoffer er gule (Wikipedia "Uranium trioxide", webmineral.com "Metaschoepite"). Thoriumoxid er hvidt, UO₂ er sort, og U₃O₈ er mørkegrønt til sort (Wikipedia og webelements). Johanngeorgenstadt ligger i Sachsen i Tyskland, Joachimsthal hedder i dag Jáchymov og ligger i Tjekkiet, og Marie brugte malm fra begge og fra Cornwall (Wikipedia "Uraninite", chemie.de). Det tykke lag thoriumoxid er 6 / 0,25 = 24 gange så tykt som det tynde.
 - **OCR-fejl:** Fergusonit og de andre er "de 3 à 7". Tekstfilen siger 11. Tag altid tallene fra siden.
 - **I afhandlingen** er tallene lidt anderledes (uran 2,3, chalcolit 5,2 i 10⁻¹¹ ampere). Bogen bruger dem fra 1898.
 - **Det sorte oxid (27) slog det rene uran (24).** Hendes uran var ikke helt rent. Reglen gælder altså "i almindelighed", som hun skriver.

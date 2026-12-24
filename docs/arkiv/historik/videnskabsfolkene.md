@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Curie C3 del 1, stenen** ([koden](../../kode/opdagelser-curie.md), Opus høj). Søjlen for stenen fra bjerget bryder gennem stregen ved rent uran og ender på 52. Man laver selv den samme slags sten, og den giver 9. Til sidst står de to sten side om side, tegnet helt ens, med "De samme stoffer: kobber, uran og fosfat" under begge ([billede](../../curie/trin-3-de-to-sten.jpg)). Turen er hel (tre trin og "Det så du"). **Mangler i C3:** laboratoriet med 12 prøver (nu er der de tre pulvere, stenen og skuffen). Status prøve (Ikke afprøvet nr. 85).
+
 **Senest lavet (24. december 2026): Curie C2, turens trin 1-2** ([koden](../../kode/opdagelser-curie.md), Opus xhigh). Man fremkalder Becquerels plade og ser billedet vokse frem ([billede](../../curie/trin-1-pladen.jpg)), og man måler tre pulvere med Maries lod ([billede](../../curie/trin-2-maaleren.jpg)). Loddet er prøvet med ni slags hænder på en lille skærm, og alle får det rigtige tal på 3-5 sekunder. Turen siger ærligt, at delen om stenen er på vej. Status prøve (Ikke afprøvet nr. 85).
 
 **Senest lavet (24. december 2026): Curie C1, forsiden** ([koden](../../kode/opdagelser-curie.md), Opus høj). Bogen "Stenen, der strålede for meget" står på hylden som nr. 7 med Henri Manuels portræt og en næsten sort ryg med sølv. Forsiden har spørgsmålet, introduktionen fra Paris i 1898 og en krystal på en plade med en måler, der slår helt ud. Kun Lehmann er en grå ryg.
