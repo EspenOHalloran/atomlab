@@ -2,6 +2,8 @@
 
 *Skrevet 24. december 2026 af sessionen "Curie: fakta og drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Jeres go til hele bogen kom 23. december 2026. Byggeriet venter ikke på valgene i drejebogens afsnit 16: Uden et svar gælder anbefalingen.*
 
+**Brugt 24. december 2026.** Forsiden er lavet, og næste er [C2](prompt-curie-3.md).
+
 Navngiv chatten "Videnskabsfolkene · Curie C1: Forsiden". Ny gren `claude/curie-c1` fra `main`. Tjek først, at C1 ikke er lavet (`git ls-tree origin/main js/data/opdagelser/curie.js`). Kan ikke køre samtidig med en anden session i sporet.
 
 ## Læs
