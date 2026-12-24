@@ -376,7 +376,7 @@ const STIK = /* glsl */ `
 const SLUT = '#include <tonemapping_fragment>\n#include <colorspace_fragment>';
 function lavSaturn(ejer) {
   const uniforms = {
-    uSynlig: { value: 0 }, uFlad: { value: 1 }, uFarve: { value: 0 }, uPapir: { value: new THREE.Color(0.47, 0.3, 0.165) },
+    uSynlig: { value: 0 }, uFlad: { value: 1 }, uFarve: { value: 0 }, uPapir: { value: new THREE.Color(0.44, 0.215, 0.082) },
     uLys: { value: new THREE.Vector3(0.62, 0.42, 0.66).normalize() }, uAkse: { value: new THREE.Vector3(0.5, 0.36, 0.79).normalize() }, uPol: { value: new THREE.Vector3(0, 1, 0) },
   };
   const kugle = ejer.tag(new THREE.ShaderMaterial({
@@ -395,12 +395,12 @@ function lavSaturn(ejer) {
         float hoejde = dot( N, uPol ), ned = dot( uLys, uPol );
         float s = -hoejde / ( abs( ned ) < 0.02 ? 0.02 : ned );
         if ( s > 0.0 ) { float q = length( N + uLys * s ); skygge = smoothstep( ${RING_IND.toFixed(3)}, 1.68, q ) * smoothstep( ${RING_UD.toFixed(3)}, 2.2, q ); }
-        float moerke = clamp( 0.86 - 0.95 * lys, 0.0, 1.0 );
+        float moerke = clamp( 0.98 - 1.02 * lys, 0.0, 1.0 );
         moerke = max( moerke, skygge * 0.6 );
         float vinkel = acos( clamp( dot( N, uAkse ), -1.0, 1.0 ) );
-        float blaek = streg( vinkel * 15.0, clamp( moerke * 0.95, 0.0, 0.8 ) );
+        float blaek = streg( vinkel * 15.0, clamp( moerke * 0.95, 0.0, 0.82 ) );
         blaek = max( blaek, streg( ( N.y * 0.8 + N.x * 0.6 ) * 21.0, clamp( ( moerke - 0.5 ) * 0.95, 0.0, 0.5 ) ) );
-        float kant = 1.0 - smoothstep( 0.0, 0.2, N.z );
+        float kant = 1.0 - smoothstep( 0.0, 0.26, N.z );
         blaek = max( blaek, kant );
         // Farverne: bånd efter bredden på kuglen
         float br = dot( N, uPol );
@@ -427,7 +427,7 @@ function lavSaturn(ejer) {
         if ( vSide < 0.5 ) blaek = max( 0.35, streg( v * 38.0, 0.55 ) ); // kanten har små, lodrette streger som i 1659
         else {
           float a = fwidth( q );
-          blaek = max( 1.0 - smoothstep( 0.014, 0.014 + a * 1.5, q - ${RING_IND.toFixed(3)} ), 1.0 - smoothstep( 0.014, 0.014 + a * 1.5, ${RING_UD.toFixed(3)} - q ) );
+          blaek = max( 1.0 - smoothstep( 0.02, 0.02 + a * 1.5, q - ${RING_IND.toFixed(3)} ), 1.0 - smoothstep( 0.02, 0.02 + a * 1.5, ${RING_UD.toFixed(3)} - q ) );
         }
         // Kuglens skygge på ringen
         vec3 P = normalize( vH ) * q;
@@ -438,10 +438,10 @@ function lavSaturn(ejer) {
         float u = ( q - ${RING_IND.toFixed(3)} ) / ${(RING_UD - RING_IND).toFixed(3)};
         float baand = 0.62 + 0.2 * sin( u * 34.0 ) * sin( u * 11.0 ) + 0.16 * smoothstep( 0.1, 0.35, u );
         baand *= 1.0 - 0.92 * smoothstep( 0.60, 0.62, u ) * smoothstep( 0.70, 0.68, u );
-        vec3 farve = vec3( 0.42, 0.26, 0.125 ) * baand * ( 1.0 - 0.93 * skygge );
+        vec3 farve = vec3( 0.45, 0.26, 0.11 ) * baand * ( 1.0 - 0.93 * skygge );
         vec3 c = mix( uPapir * 1.06, farve, uFarve );
         c = mix( c, BLAEK, blaek * mix( 0.92, 0.2, uFarve ) );
-        gl_FragColor = vec4( c, uSynlig * mix( 1.0, blaek * 0.92, uFlad ) );
+        gl_FragColor = vec4( c, uSynlig ); // (papiret er med, så ringen ligger foran kuglen, også når tegningen er flad)
         ${SLUT}
       }`,
   }));
@@ -549,6 +549,7 @@ const φÅBEN = 166 * GRAD;
 
 export function lavIntroHylde() {
   const ejer = lavEjer(), gruppe = new THREE.Group();
+  gruppe.name = 'introHylde'; // (til testen)
   gruppe.visible = false;
   let væk = false, hoved = null, blade = [], saturn = null, lap = null, støv = null, skygge = null, lampe = null, ur = 0;
   const { scene, renderer } = verden;
@@ -579,17 +580,18 @@ export function lavIntroHylde() {
       bind.gruppe.position.set(bind.x, HØJ / 2, 0.02);
       bind.gruppe.rotation.set(-0.075, (r() - 0.5) * 0.09, 0);
       gruppe.add(bind.gruppe);
+      gruppe.userData.bøger = i + 1;
       if (b.id === HOVED) hoved = bind;
     }
     // Huygens' bog: side 47 til højre, en side til venstre og tre blade, der blader
-    const kort = sider.map((x) => ejer.farve(x)), spejl = ejer.tag(kort[1].clone());
-    spejl.wrapS = THREE.RepeatWrapping; spejl.repeat.x = -1; spejl.needsUpdate = true; // (bagsiden ses fra den anden side)
+    const kort = sider.map((x) => ejer.farve(x));
+    const spejl = kort.map((x) => { const t = ejer.tag(x.clone()); t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.needsUpdate = true; return t; }); // (bagsiden ses fra den anden side)
     const højre = lavSide(ting, kort[0]), venstre = lavSide(ting, kort[1], true);
     hoved.bag.add(højre);
     venstre.rotation.y = Math.PI;
     venstre.position.z = 0;
     hoved.for1.add(venstre);
-    blade = BLADE.map((_, i) => lavBlad(ting, kort[i === 1 ? 1 : 2], spejl));
+    blade = BLADE.map((_, i) => lavBlad(ting, kort[2], spejl[i === BLADE.length - 1 ? 1 : 2]));
     for (const b of blade) hoved.bag.add(b.gruppe);
     const uden = udenTegning(ejer, sider[0]);
     lap = new THREE.Mesh(ejer.tag(new THREE.PlaneGeometry(uden.b, uden.h)), materiale(ting, { map: uden.billede, transparent: true, opacity: 0, depthWrite: false, ruhed: 0.86, spejl: 0.3 }));
@@ -645,7 +647,8 @@ export function lavIntroHylde() {
     hoved.gruppe.position.set(ud * 0.06, HØJ / 2 + ud * 0.14, 0.02 + ud * 1.75);
     hoved.gruppe.rotation.set(-0.075 * (1 - ud) - 0.05 * ud, 0.05 * ud - åben * 0.05, 0);
     hoved.åbn(åben * φÅBEN);
-    blade.forEach((b, i) => b.sæt(glat(...BLADE[i], nu), φÅBEN - 0.02 - i * 0.006, 0.026 + 0.003 * (blade.length - i)));
+    // (det første blad ligger øverst til højre, og det sidste øverst til venstre)
+    blade.forEach((b, i) => { const u = glat(...BLADE[i], nu); b.sæt(u, φÅBEN - 0.02 - i * 0.006, 0.026 + 0.003 * ((1 - u) * (blade.length - i) + u * (i + 1))); });
     // Tegningen: blækket løsner sig, rejser sig fra siden og får farver
     const blæk = glat(...BLÆK, nu), op = glat(...REJS, nu), farve = glat(...FARVE, nu), u = saturn.u;
     lap.material.opacity = blæk;
@@ -653,8 +656,8 @@ export function lavIntroHylde() {
     u.uFlad.value = 1 - glat(0, 0.22, op);
     u.uFarve.value = farve;
     const r = TEGNING.r * SIDE.b * (1 + op * 0.42);
-    saturn.gruppe.scale.set(r, r, r * Math.max(0.012, glat(0, 0.45, op)));
-    saturn.gruppe.position.set(TEGNING.x * SIDE.b + 0.004, (TEGNING.y - 0.5) * SIDE.h + op * 0.2 + (op > 0 ? Math.sin(ur * 0.9) * 0.008 * op : 0), 0.029 + op * 0.62);
+    saturn.gruppe.scale.set(r, r, r * Math.max(0.01, glat(0, 0.45, op)));
+    saturn.gruppe.position.set(TEGNING.x * SIDE.b + 0.004, (TEGNING.y - 0.5) * SIDE.h + op * 0.2 + (op > 0 ? Math.sin(ur * 0.9) * 0.008 * op : 0), 0.036 + op * 0.62);
     saturn.vip(TEGNING.hældning + op * 11 + farve * 5 * Math.sin((nu > 90 ? 0 : nu - REJS[1]) * 0.35), TEGNING.skæv - op * 9);
     skygge.position.set(saturn.gruppe.position.x - op * 0.2, (TEGNING.y - 0.5) * SIDE.h - op * 0.1, 0.0285);
     skygge.scale.set(r * (4 + op * 2), r * (1.5 + op * 1.6), 1);
