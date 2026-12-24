@@ -1,5 +1,7 @@
 # Prompt: Bohrs bog, B1 Forsiden
 
+**Brugt 24. december 2026.** Forsiden er lavet, og næste er [B2](prompt-bohr-3.md).
+
 *Skrevet 23. december 2026 af sessionen "Bohr: drejebog". Spor Videnskabsfolkene. **Model: Opus. Effort: høj.** Lille trin, én PR. Valgene i drejebogens afsnit 16 er besvaret 23. december 2026 (anbefalingen i alle fire). Titlen er "Det umulige atom".*
 
 Navngiv chatten "Videnskabsfolkene · Bohr B1: Forsiden". Ny gren `claude/bohr-1` fra `main`.
