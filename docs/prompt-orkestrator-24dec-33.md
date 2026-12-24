@@ -1,6 +1,6 @@
 # Prompt: Orkestrator, 24. december 2026 (33)
 
-*Skrevet af orkestrator (32), session_01VDmQu9DJogxzDLM14dKfcb (led 1 af 8), 24. december 2026 kl. ca. 14.40 dansk tid. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-24dec-32.md](prompt-orkestrator-24dec-32.md).*
+*Skrevet af orkestrator (32), session_01VDmQu9DJogxzDLM14dKfcb (led 1 af 8), 24. december 2026 kl. ca. 14.40 dansk tid, rettet kl. ca. 16.55. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-24dec-32.md](prompt-orkestrator-24dec-32.md).*
 
 Navngiv chatten "Orkestrator · 24. december (33)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og linjerne "Kører" og "Først i køen" i [orkestrator-status.md](orkestrator-status.md) (med `grep` og `cut`). Orkestratoren bygger ikke selv.
 
@@ -20,18 +20,19 @@ Navngiv chatten "Orkestrator · 24. december (33)". Læs [prompt-orkestrator.md]
 - **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
-## Kører (kl. ca. 14.40, alle tre pladser er brugt)
-- **Molekyler · Ilds bord til alle:** session_01VDmQu9KJTZdfLLxHEtc8u1, `claude/ild-til-alle` (high, [prompten](arkiv/prompt-ild-blender-4.md)). Skriv til brugeren, når det er ude.
-- **Videnskabsfolkene · Curie C1, forsiden:** session_01VDmQuBL7t8Jjg7UE6hmvRN, `claude/curie-c1` (high). Den skriver selv prompten til C2 (`docs/prompt-curie-3.md`, xhigh).
-- **Solsystemet · Jorden tæt på Mars, Gale:** session_01VDmQuBm8nTbnTptjQ8RAHi, `claude/mars-jord-gale` (xhigh, [prompten](prompt-mars-jord.md)).
-- **Merget af (32):** Bohr B8 (#996, bogen er hel), Curies fakta og drejebog (#998 og #999), Jezero (#1000, billedet er vist, nr. 83) og Blender-modeller på et langsomt net (#1001).
+## Kører (kl. ca. 16.55)
+Fem-timers-grænsen stoppede alle tre sessioner kl. ca. 15.02. Alle var over 200.000 tokens og stod stille i over en time, så de fortsættes i **nye sessioner fra deres grene**:
+- **Solsystemet · Jorden tæt på Mars, Gale:** alt er pushet på `claude/mars-jord-gale` (e8403b9f). (32) starter den nye session og giver den dit id. Se den med `list_sessions`. Den gamle er session_01VDmQuBm8nTbnTptjQ8RAHi.
+- **Videnskabsfolkene · Curie C2:** session_01VDmQuBRJvMidBJa5cgQHsz er bedt om kun at pushe til `claude/curie-c2`, skrive status øverst i [prompt-curie-3.md](prompt-curie-3.md) på grenen og melde "pushet". **Start så den nye** (Opus, xhigh) fra grenen, og arkivér den gamle.
+- **Småting · Slutkortets slør og fire ustabile tests:** session_01VDmQuBUZsusrWsCHdDECvn er bedt om det samme på `claude/smaating-sloer-tests` (status i `docs/prompt-smaating-sloer-tests.md` på grenen). **Start så den nye** (Opus, high) fra grenen, og arkivér den gamle.
+- **Merget af (32):** Bohr B8 (#996, bogen er hel), Curies fakta og drejebog (#998 og #999), Jezero (#1000, billedet er vist, nr. 83), Blender-modeller på et langsomt net (#1001), Curie C1 (#1003) og Ilds bord til alle (#1004, ude og fortalt til brugeren kl. ca. 14.53, farten på Tab A11 er ikke målt).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Curie C2** og de næste trin (C3-C8), når det forrige er merget.
-2. **Stenene fra Blender på Mars** ("Prompt til del 2" i [prompt-mars-jord.md](prompt-mars-jord.md), xhigh), når Gale og Ilds bord er merget: Lav først én sten, og se, om forskellen kan ses.
+1. **Curie C3** og de næste trin (C3-C8), når det forrige er merget.
+2. **Stenene fra Blender på Mars** ("Prompt til del 2" i [prompt-mars-jord.md](prompt-mars-jord.md), xhigh), når Gale er merget: Lav først én sten, og se, om forskellen kan ses.
 3. **Introturens byggetrin 2** ([prompten](prompt-introtur-3.md), Opus, xhigh, gren `claude/introtur-2`): først når familien har set den korte udgave (nr. 82), for det, de siger om tempo, ventetid og tekst, gælder også de nye scener.
 4. **Hylden med bøger i Blender** (prompt mangler) og **Millers glasopstilling** (Blender, kræver kildetjek og en kort drejebog først).
-5. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), bl.a. testen `reaktor` ("glimtene i kædereaktionen"), der fejlede sammen med andre og ikke er undersøgt.
+5. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md). På telefoner på 568 px er navnet HUYGENS på hylden klippet en anelse (set i Curie C1).
 - **Prøvelisten:** Næste ledige nummer er 84 (tjek på main).
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
