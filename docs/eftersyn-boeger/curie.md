@@ -84,6 +84,10 @@
 
 **Læst igen i Maries egne tekster:** Afhandlingen (chalcolit lavet ved 50-60 grader, "deux fois et demie moins active que l'uranium", og 24/9 = 2,7) og Nobelforedraget 1911 (den kunstige ca. halvt så stærk som uran, den naturlige ca. dobbelt).
 
+**Stregerne mod NIST** (*Handbook of Basic Atomic Spectroscopic Data*, tabellerne åbnet): alle otte bariumstreger passer (389,18, 413,06, 416,60, 428,31, 452,49, 455,40, 489,99 og 493,41 nm). Radiums stærkeste er 381,44 nm, og Demarçays 381,48 nm er hans eget tal fra 1898 (CR 127, OCR-teksten læst).
+
+**Røret i gådens del 1** (CR 127, s. 177, OCR-teksten læst): 700 grader, den sorte belægning ved 250-300 grader og bismuth i den varme ende passer. De varmede dog **sulfiderne** ("On chauffe les sulfures dans le vide") og ikke det hvide pulver fra ammoniakken, og de 400 gange kom efter flere delinger og ikke af røret alene. Det er en rimelig forenkling, men den bør med i "Ærligt talt" (C8). Den står ikke på listen i `docs/kode/opdagelser-curie.md`.
+
 **Regnet efter:**
 - Uran i saltet 47,4 %, U₃O₈ 84,8 %, UO₂ 88,2 % og den grønne sten 50,8 %, alle som i `PRØVER`. Reglen giver ca. 12 for stenen, målt 9 og 52.
 - 52 mod 9 passer med forklaringen i trin 3: En gammel sten, hvor alle uranets efterkommere er med, giver ca. 4,8 gange så meget alfa-energi som nyt uran. Målt er 5,8. Det er et overslag, for tykkelsen af laget betyder også noget.
@@ -96,7 +100,7 @@
 **Allerede kendt og planlagt til C8:** citatet `curie` ("oversat fra fransk", men brevet var nok på polsk; det vises allerede nu i opgavelisten), de ekstra streger fra bly, platin og calcium på Demarçays plade, og at de delte flere gange end tre.
 
 ## Ikke nået
-- Røret i gådens del 1: Var det sulfidet af bismuth (sort) og ikke det hvide pulver, de varmede? Se CR 127, s. 177.
-- Bariums streger mod NIST og 381,48 nm mod en anden kilde. Søgningen gav intet tal.
-- Skærmen på telefon, og om "begblende" i Ordbogen kan åbnes, før gåden er løst (den nævner begge stoffer).
+- Bogen på en telefon og en tablet.
+- Tegningen af kommoden, skuffen og måleren linje for linje.
+- Datoerne i fund 2 i en kilde, der kan læses hel.
 - **Lukkede domæner:** web.lemoyne.edu, fr.wikisource.org, old.iupac.org og gutenberg.org.
