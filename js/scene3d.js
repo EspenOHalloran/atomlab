@@ -13,6 +13,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EKSPONERING, BUND } from './data/tonekurve.js';
 import { lavStjernehimmel, drejHimmel } from './stjernehimmel.js';
 import { grafiktrin, vedTrinskift, vogtGrafik, vilHaveGpu, højSkarphed } from './grafiktrin.js';
+import { introKører } from './introflag.js';
 
 // Tablets og telefoner (fingre i stedet for mus) får lidt færre effekter, så det kører glat
 export const LAV_KVALITET = matchMedia('(pointer: coarse)').matches;
@@ -108,7 +109,7 @@ export function lavVerden(lærred) {
   Object.assign(verden, { renderer, scene, kamera, styring, komponist, glød, kanter });
   brugPrøver(); // (MSAA i Høj)
 
-  if (LAV_KVALITET && !TEST_HURTIG) setTimeout(forvarmSMAA, 2500); // (når den første skærm er i gang)
+  if (LAV_KVALITET && !TEST_HURTIG) setTimeout(() => forvarmKanter('SMAA'), 2500); // (når den første skærm er i gang)
   // Grafiktrinnet skifter (kontakten i hjælpen eller automatikken): skarphed, kanter og glød med det samme. Resten
   // (skygger, net og partikler) følger, næste gang en del bygges.
   vedTrinskift(() => {
@@ -219,6 +220,7 @@ function lavSMAA() {
 const KANT_VÆRN = !LAV_KVALITET && !new URLSearchParams(location.search).has('test');
 const kantMåling = { tid: 0, billeder: 0, sidst: 0 };
 function vogtKanter(nu) {
+  if (!LAV_KVALITET && introKører()) forvarmKanter('FXAA'); // (bag startkortet, så værnets skift ikke hakker midt i filmen)
   if (!KANT_VÆRN || !(verden.kanter instanceof SMAAPass) || !verden.kanter.enabled) return;
   const dt = (nu - kantMåling.sidst) / 1000;
   kantMåling.sidst = nu;
@@ -238,12 +240,12 @@ function vogtKanter(nu) {
 // På touch skifter kvalitetstrinnet frem og tilbage mellem de to, så begge gemmes og genbruges (gemteKanter): Deres
 // shadere laves kun én gang (SMAA på forhånd, forvarmSMAA), og et skift laver ingen nye. På pc frigives den gamle.
 const gemteKanter = {};
+const hentKanter = (slags) => (gemteKanter[slags] ??= slags === 'SMAA' ? lavSMAA() : new FXAAPass());
 export function skiftKanter(slags) {
   const { komponist, kanter } = verden;
   if (!komponist || kanterSlags() === slags) return;
-  const lav = () => (slags === 'SMAA' ? lavSMAA() : slags === 'FXAA' ? new FXAAPass() : null);
   // (Begge gemmes også på pc, for grafiktrinnet kan skifte frem og tilbage. Kun en ukendt frigives.)
-  const ny = slags ? (gemteKanter[slags] ??= lav()) : lav();
+  const ny = slags ? hentKanter(slags) : null;
   const i = komponist.passes.indexOf(kanter);
   if (kanter) { komponist.removePass(kanter); if (!Object.values(gemteKanter).includes(kanter)) kanter.dispose(); }
   if (ny) {
@@ -253,23 +255,28 @@ export function skiftKanter(slags) {
   verden.kanter = ny;
 }
 
-// SMAA's tre shadere laves på forhånd på touch, så skiftet til Høj ikke venter på dem (telefonen A56 havde et ryk på
-// 114 ms ved skiftet, 21. november 2026, og testbrowseren lavede 2-3 nye shadere). Når dens to opslagsbilleder er
-// pakket ud, tegnes den én gang i et lille billede (4 × 4) lige før komponisten tegner, med det sidste trin på skærmen
-// som i brug (ellers bliver det en anden udgave af shaderen). Komponisten tegner hele skærmen igen bagefter.
-function forvarmSMAA() {
-  const smaa = (gemteKanter.SMAA ??= lavSMAA());
-  if (verden.kanter === smaa) return;
+// Den anden kantudglatnings shadere laves på forhånd, så skiftet ikke venter på dem. På touch SMAA (telefonen A56 havde et
+// ryk på 114 ms ved skiftet til Høj, 21. november 2026). På pc FXAA, men kun i introturen: Dér hakkede værnets skift 105 ms
+// midt i filmen (Iris Xe, 24. december 2026), og resten af AtomLab skal ikke lave en shader, de fleste aldrig bruger.
+// Når SMAA's to opslagsbilleder er pakket ud, tegnes der én gang i et lille billede (4 × 4) lige før komponisten tegner, med
+// det sidste trin på skærmen som i brug (ellers bliver det en anden udgave af shaderen). Komponisten tegner hele skærmen igen
+// bagefter, og skiftKanter giver den rigtige størrelse.
+const forvarmet = new Set();
+function forvarmKanter(slags) {
+  if (forvarmet.has(slags)) return;
+  forvarmet.add(slags);
+  const kanter = hentKanter(slags);
+  if (verden.kanter === kanter) return;
   const varm = () => {
-    if (!smaa._areaTexture.version || !smaa._searchTexture.version) return; // (billederne er ikke klar endnu)
+    if (slags === 'SMAA' && (!kanter._areaTexture.version || !kanter._searchTexture.version)) return; // (billederne er ikke klar endnu)
     verden.opdateringer.delete(varm);
-    if (verden.kanter === smaa) return;
+    if (verden.kanter === kanter) return;
     const { renderer } = verden;
     const før = renderer.getRenderTarget();
     const læs = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
-    smaa.setSize(4, 4);
-    smaa.renderToScreen = true;
-    try { smaa.render(renderer, null, læs); } finally {
+    kanter.setSize(4, 4);
+    kanter.renderToScreen = true;
+    try { kanter.render(renderer, null, læs); } finally {
       renderer.setRenderTarget(før);
       læs.dispose();
     }
