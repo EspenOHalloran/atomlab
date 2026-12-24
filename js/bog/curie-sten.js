@@ -172,7 +172,7 @@ export function lavSten(k) {
   }
   function stråling(x, y, b, tal, a) { // skæret om en sten følger dens tal
     const st = klem(tal / STEN_BJERG, 0, 1);
-    skær(x, y - b * 0.3, b * (0.56 + 0.44 * st), STRÅL, a * (0.14 + 0.72 * st));
+    skær(x, y - b * 0.42, b * (0.54 + 0.32 * st), STRÅL, a * (0.14 + 0.72 * st));
   }
 
   function måleren(p, n) {

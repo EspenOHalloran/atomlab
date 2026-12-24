@@ -72,7 +72,7 @@ export const STENEN = {
       gør: 'Varm glasset ved den lyseblå ring, og læg krystallerne på pladen.',
       så: 'Kun 9! De to sten er lavet af de samme stoffer. Så må der gemme sig noget i stenen fra bjerget, som ingen kender.',
       mereSpørg: 'Hvordan kan to ens sten være forskellige?',
-      mere: 'Stenen fra bjerget er meget gammel, og uranet i den er langsomt blevet til andre stoffer, bl.a. radium. De stråler meget. Maries egen sten var helt ny. Det vidste ingen i 1898.',
+      mere: 'Stenen fra bjerget er meget gammel, og uranet i den er langsomt blevet til andre stoffer, bl.a. radium, der stråler meget. Det vidste ingen i 1898. Maries egen sten var helt ny.',
       ord: [],
     },
   ],
