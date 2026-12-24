@@ -13,6 +13,7 @@
 - **Svaret:** På Enceladus var der et lille spring, og det var det samme ved alle klokkeslæt, også ved ankomsten. Lys og farve var ens, men de fine streger flyttede sig ca. en kvart pixel i ét billede, mens kameraet næsten stod stille. Tydeligst ved kanten af en revne. På Europa var der næsten intet at se.
 - **Årsagen:** Landskabet ligger op til ca. en halv km over klodens kugle, og kloden ses skråt. **Rettet:** Det ligger nu på kuglen, når det slås til, og rejser sig i løbet af de første sekunder.
 - **Målt som på skærmen** (pixel, der ændrer sig over 8 af 255): Enceladus på pc ca. 3.600 → 380 og på tablet ca. 3.500 → 860, Europa 4-12 → 0. Op i kredsløb er det som ned. Tallene: [maaner-enceladus.md](../kode/maaner-enceladus.md).
+- **Tests:** alle 48 berørte tests består. `maaner-staa` har fået to tjek, som fejler uden rettelsen.
 - **Ikke afprøvet:** på en rigtig skærm. Målt i testbrowseren uden grafikkort.
 - **Set, ikke rettet:** På Enceladus forsvinder den gule ring i ét hug, når man trykker på den, for landskabet dækker den. På Europa toner den ud. Forslag: lad landskabet tegne ringen, mens den toner ud (lille opgave, kræver et go).
 
