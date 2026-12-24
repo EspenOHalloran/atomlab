@@ -227,6 +227,7 @@ for (const [krater, steder] of Object.entries(LANDSKAB)) {
 const MØRK = [0.03, 0.022, 0.018]; // Mars' farve, før kortet er hentet: en mørk kugle med luften i kanten
 const RUST = [0.55, 0.3, 0.17]; // farven, hvis kortet ikke kan hentes (fx uden net)
 const FORHÅND_TID = 8000;
+const ROVER_FRI = 2.1; // m: ingen sten i 3D så tæt på roverens midte (hjulene står højst ca. 1,9 m fra den)
 const FOTO_KONTAKT = '📷 Roverens foto'; // kontakten i Styr-boksen, mens man står ved Naukluft og landingsstedet (M8c del 1) // ms: så længe venter "Start flyby" højst på kortene til første stop
 
 export default {
@@ -915,7 +916,8 @@ export default {
         const akse = new THREE.Vector3(0, 1, 0).applyQuaternion(HÆLD.jævndøgn);
         const dekl = 90 - THREE.MathUtils.radToDeg(akse.angleTo(sol));
         ny.data = data;
-        ny.land = lavLandskab({ renderer: verden.renderer, data, hent: hentStå, krater, deklination: dekl });
+        ny.land = lavLandskab({ renderer: verden.renderer, data, hent: hentStå, krater, deklination: dekl,
+          fri: Object.fromEntries(LANDSKAB[krater].filter((x) => x.rover).map((x) => [x.id, [x.rover.bredde, x.rover.længde, ROVER_FRI]])) });
         ny.himmel = stedHimmel('mars', dekl); // de rigtige stjerner på den årstid
         ny.land.gruppe.visible = false;
         gruppe.add(ny.land.gruppe);

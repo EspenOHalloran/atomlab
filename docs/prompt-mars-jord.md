@@ -1,20 +1,17 @@
 # Prompt og plan: Jorden tæt på Mars (Jezero først, så Gale)
 
-*Skrevet 24. december 2026 af den første session (Opus xhigh), som så på begge steder, vurderede Blender og lagde planen. Go er givet af orkestrator 31 (24. december 2026), medmindre planen ændrer fakta, landskabets form eller sletter noget. Rækkefølgen: Jezeros jord (lavet), stenene fra Blender, Gale.*
+*Skrevet 24. december 2026 af den første session (Opus xhigh), som så på begge steder, vurderede Blender og lagde planen. Go er givet af orkestrator 31 (24. december 2026), medmindre planen ændrer fakta, landskabets form eller sletter noget. Rækkefølgen: Jezeros jord (lavet), Gale (lavet), stenene fra Blender.*
 
 ## Status (24. december 2026)
-**Jezeros jord er lavet** (del 1): flisen, klippepladerne, stenene i 3D efter formel, farven, tabletten og landingen ved randen kl. 15.30 ([før og efter](mars-jord/efter-jezero.jpg), koden i `docs/kode/staa-paa-mars.md` under "Jezero tæt på"). Tilbage: **del 2, stenene fra Blender**, og så **PR 2, Gale**.
+**Jezeros jord er lavet** (del 1): flisen, klippepladerne, stenene i 3D efter formel, farven, tabletten og landingen ved randen kl. 15.30 ([før og efter](mars-jord/efter-jezero.jpg), koden i `docs/kode/mars-jorden.md` under "Jezero tæt på"). **Gale (PR 2) er også lavet** ([før og efter](mars-jord/efter-gale.jpg), "Gale tæt på" i `docs/kode/mars-jorden.md`). Tilbage: **del 2, stenene fra Blender**.
 
 ## Prompt til del 2: "Solsystemet · Jorden tæt på Mars: stenene fra Blender" (Opus, effort xhigh)
-> Lav stenene fra Blender til Jezero efter `docs/prompt-mars-jord.md` (afsnittene "Blender" og "Stenene fra Blender"). Gren `claude/mars-jord-taet-paa` (merge origin/main ind først). Du har go. Læs kun denne fil, "Jezero tæt på" i `docs/kode/staa-paa-mars.md`, "Mars ved Jezero" i `docs/erfaringer/maaner-jorden.md` og `docs/erfaringer/blender.md` ("Genbrug det her" og "Faldgruber"). I koden kun `lavForm`, `lavBlokke` og `BLOKKE.jezero` i `js/maaner/blokke.js` (find dem med `grep -n`, og læs ikke resten). Slut med før og efter i `docs/mars-jord/`, `--ændret`, /faerdig, PR og merge, og skriv til orkestratoren. Kør aldrig `node tests/koer-alle.mjs --help`.
+> Lav stenene fra Blender til Jezero efter `docs/prompt-mars-jord.md` (afsnittene "Blender" og "Stenene fra Blender"). Gren `claude/mars-jord-sten` fra origin/main. Du har go. Læs kun denne fil, `docs/kode/mars-jorden.md`, "Mars ved Jezero" i `docs/erfaringer/maaner-jorden.md` og `docs/erfaringer/blender.md` ("Genbrug det her" og "Faldgruber"). I koden kun `lavForm`, `lavBlokke` og `BLOKKE.jezero` i `js/maaner/blokke.js` (find dem med `grep -n`, og læs ikke resten). Slut med før og efter i `docs/mars-jord/`, `--ændret`, /faerdig, PR og merge, og skriv til orkestratoren. Kør aldrig `node tests/koer-alle.mjs --help`.
 
 ### Stenene fra Blender (del 2)
-- **Se først, om det betaler sig:** Tæt på er stenene nu 3-22 cm, og på Normal bruger 1.923 af 2.000 det groveste net (80 trekanter). Lav én sten i Blender, og sammenlign den med formlens fra 2-4 m afstand og med kikkerten. Er forskellen lille, så sig det, og gå videre til Gale.
+- **Se først, om det betaler sig:** Tæt på er stenene nu 3-22 cm, og på Normal bruger 1.923 af 2.000 det groveste net (80 trekanter). Lav én sten i Blender, og sammenlign den med formlens fra 2-4 m afstand og med kikkerten. Er forskellen lille, så sig det, og stop dér. Gales flade skiver (`skive` i `lavForm`) har tynde lag tegnet i shaderen: Prøv også én af dem.
 - **Kobl ind** i stedet for `lavForm` for `jezero`: formerne har `position`, `normal`, `aGlat`, `aFlade` og et indeks, bunden i 0 og højden 1. Kan filen ikke hentes, bruges formlen som nu. Stenenes egne normaler og kroge kræver et billede i stenenes shader (den har plads), ikke i jordens.
 - **Hentes kun, når `BLOKKE_TRIN().til`.** Tabletten henter den ikke.
-
-## Prompt til session 2: "Solsystemet · Jorden tæt på Mars: Gale" (Opus, effort xhigh)
-> Byg PR 2 (Gale) i `docs/prompt-mars-jord.md`. Læs "Jezero tæt på" i `docs/kode/staa-paa-mars.md` og "Mars ved Jezero" i `docs/erfaringer/maaner-jorden.md`: `J`, `DETALJE` og `BLOKKE` får en udgave til Gale. Gren `claude/mars-jord-gale` fra origin/main. Samme krav og afslutning.
 
 ## Sådan ser det ud i dag (set 24. december 2026, fuld grafik på pc, 900 × 560)
 Rovernes egne fotos ligger allerede i programmet i den rigtige retning, så de er facit fra **præcis det samme sted**: [Jezero, landingsstedet](mars-jord/foer-landing.jpg) og [Gale, Naukluft](mars-jord/foer-naukluft.jpg) (til venstre tegnet, til højre roverens foto).

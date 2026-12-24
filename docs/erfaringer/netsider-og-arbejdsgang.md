@@ -67,3 +67,6 @@
 ## Wikipedia tåler kun få kald ad gangen (Gåderne, før Big Bang, 23. december 2026)
 - Ca. ti sider lige efter hinanden gav en fejlside på 3.352 bytes (429) i stedet for teksten. Tjek størrelsen, vent ca. 6 s mellem siderne, og se efter `retry-after`. `action=raw` giver den korteste udgave.
 - Skriv aldrig projektets navn i User-Agent til andre tjenester. Brug et neutralt navn.
+
+## Status må ikke love noget, der ikke er lavet (Gale, 24. december 2026)
+- Sporets fil skrev "lavet", "nr. 84 i Ikke afprøvet" og et link til før- og efter-billedet, men forbrugsgrænsen kom, før billedet, punktet på listen og tidsmålingen var lavet (der stod `TID_HER`). Skriv "mangler" ved det, der ikke er lavet endnu, og tjek ved en overtagelse links og numre med `ls` og `grep`, før status bruges.

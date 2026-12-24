@@ -30,6 +30,8 @@ export const DETALJE = {
   // Stå på Mars ved Jezero (24. december 2026, js/solsystem/landskab.js): sand i lave bølger og kantet grus. Ingen støj langt
   // ude (dér har landskabet sit eget foto). mappe: flisen ligger hos Mars' andre lag.
   jezero: { høj: 0.05, s: [1.7, 5.6], a: [19, 127], middel: 0.3551, mappe: 'landskab' },
+  // Gale (24. december 2026): lys sandsten i tynde lag med trin, revner, skarpe brudstykker og sand i det lave
+  gale: { høj: 0.05, s: [1.7, 5.6], a: [19, 127], middel: 0.2983, mappe: 'landskab' },
 };
 
 // Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning, flisens punkter og
