@@ -432,6 +432,7 @@
   - *Se efter:* Ligner jorden fotoet? Hakker det, når I drejer? Er noget helt sort eller mærkeligt? Lad dagen gå med ▶: Springer stenenes skygger?
   - *Stenene er nu fra Blender (kun pc, [før og efter](mars-jord/efter-sten.jpg)):* Zoom ind på en sten med musehjulet. Ligner den en rigtig, brudt sten? Tabletten har dem ikke.
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
+- **85. Curies tur, hele turen (Tab A11 begge veje, ca. 7 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg) og [de to sten](curie/trin-3-de-to-sten.jpg). Laboratoriet med 12 prøver mangler.*
 - **84. Jorden tæt på Mars i Gale (Tab A11 og pc, ca. 4 min, tag den sammen med nr. 83):** *Status prøve. Se først [før og efter](mars-jord/efter-gale.jpg).*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem:mars. Vælg Gale og så "Naukluft" og "Hos Curiosity" i listen.
   - *Gør:* Ved Naukluft: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme hos Curiosity, mens I ser på roveren. Slå fotoet til igen ved Naukluft, og sammenlign.
@@ -439,7 +440,7 @@
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
 - **85. Curies tur, skuffen og måleren (Tab A11 begge veje, ca. 5 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg). Turen har to af sine tre trin, og den siger selv, at delen om stenen er på vej.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser. Tag Curies bog på hylden, og tryk "Begynd".
-  - *Gør:* Læg pladen i væsken med fingeren. Mål så de tre pulvere: ét ved at trække i loddet, ét ved at holde på "Sænk loddet", og ét, hvor I med vilje trækker alt for hurtigt.
-  - *Se efter:* Føles loddet let at styre, eller driller det? Er det tydeligt, at lyspletten skal blive på nul? Ligner billedet på pladen saltet? Kan skriften i tegningen læses på højkant?
-  - *Spørg bagefter:* Hvad kom der på pladen, og hvorfor? Hvad gav det største tal? (Billedet af saltet, for det stråler også i mørke. Rent uran.)
-  - *Godt nok:* Alle tre tal kommer uden hjælp fra jer, og han kan sige, at mere uran giver mere stråling.
+  - *Gør:* Læg pladen i væsken. Mål de tre pulvere: ét ved at trække i loddet, ét ved at holde på "Sænk loddet", og ét, hvor I med vilje trækker alt for hurtigt. Tænd så lampen under glasset, og træk krystallerne over på pladen.
+  - *Se efter:* Føles loddet let at styre, eller driller det? Mærker man det, når søjlen bryder gennem stregen? Kan skriften i tegningen læses på højkant?
+  - *Spørg bagefter:* Hvad var forskellen på de to sten? (De var lavet af det samme, men den fra bjerget strålede meget mere.) Hvad tænkte Marie så? (Der gemmer sig noget i stenen.)
+  - *Godt nok:* Han siger selv, at de to sten var det samme stof, uden at I spørger to gange.

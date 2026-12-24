@@ -7,12 +7,14 @@
 // Trinene (C2, 24. december 2026). Hvert trin er en scene for sig med start, glid, tegn, ned, flyt, op, visMig og tilstand:
 //   skuffe  js/bog/curie-skuffe.js: skuffen, de tre nætter, mørkekammeret og billedet, der vokser frem (wow 1)
 //   maaler  js/bog/curie-maaler.js: de tre pulvere, lyspletten, loddet og søjlerne
-// Laboratoriet er de samme to scener uden turens vink. Tallene og målingen står i js/data/opdagelser/curie.js.
+//   sten    js/bog/curie-sten.js (C3): stenen fra bjerget (52), Maries egen (9) og de to side om side
+// Laboratoriet er de samme tre scener uden turens vink. Tallene og målingen står i js/data/opdagelser/curie.js.
 // Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import { lavSkuffe } from './curie-skuffe.js';
 import { lavMåler } from './curie-maaler.js';
+import { lavSten } from './curie-sten.js';
 
 const BLÆK = [23, 21, 26], PAPIR = [241, 233, 216], STRÅL = [118, 186, 62];
 const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
@@ -110,12 +112,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   };
   const sig = (t) => { if (linje && linje.textContent !== t) linje.textContent = t ?? ''; };
   const ctx = {
-    g, rolig, tekster, skilte: tekster.skilte ?? {}, BLÆK, PAPIR, STRÅL, klem, glat, bland, rgb, cirkel, vej, tekst, skær, blå, knap, række, sig, tegnIgen,
+    g, rolig, tekster, skilte: tekster.skilte ?? {}, BLÆK, PAPIR, STRÅL, skrift, klem, glat, bland, rgb, cirkel, vej, tekst, skær, blå, knap, række, sig, tegnIgen,
     W: () => W, H: () => H, ur: () => ur, lab: () => lab, aktiv: () => aktiv,
     vink: (id) => { if (fl && !lab && forløbVenter()) forløbVink(fl.vink[id]); },
     rørt: () => { if (!lab) forløbRørt(); },
   };
-  const scener = { skuffe: lavSkuffe(ctx), maaler: lavMåler(ctx) };
+  const scener = { skuffe: lavSkuffe(ctx), maaler: lavMåler(ctx), sten: lavSten(ctx) };
   const nu = () => scener[trin];
 
   function billede(tid) {
@@ -161,7 +163,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     felt.toggleAttribute('data-cu-lab', fri);
     under.replaceChildren();
     lærred.style.cursor = '';
-    lærred.setAttribute('aria-label', (t === 'maaler' ? tekster.altMåler : tekster.altSkuffe) ?? '');
+    lærred.setAttribute('aria-label', ({ maaler: tekster.altMåler, sten: tekster.altSten }[t] ?? tekster.altSkuffe) ?? '');
     if (!fri) nu().start();
     tegnIgen();
   }
@@ -184,7 +186,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     return { trin: trinene };
   }
 
-  // Laboratoriet: begge scener. Efter turen begynder det med måleren
+  // Laboratoriet: alle tre scener. Efter turen begynder det med måleren
   function fri(kap = 'maaler') {
     sætKapitel(titel);
     sætTrin(kap, { fri: true });
@@ -199,7 +201,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     igen.before(linje);
     // Pladsen er den længste af linjerne, så tegningen ikke skifter højde
     let højst = 0;
-    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {})]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
+    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
     linje.style.minHeight = `${højst}px`;
     linje.textContent = kapitler.find((x) => x.id === kap)?.linje ?? '';
     tegnIgen();

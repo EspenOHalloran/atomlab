@@ -89,7 +89,8 @@ function startFortælling() {
   const næste = åben.tekster.OPSLAG[nr + 1];
   const tilbage = bog.antal() - nr - 1;
   const bladrVidere = næste ? `Bladr videre: Side ${nr + 2}, ${næste.titel}` : null;
-  del.slutTekst = () => (tilbage > 0 ? `${v.sætning} Bogen har ${tilbage} ${tilbage === 1 ? 'side' : 'sider'} mere.` : v.sætning);
+  const slutning = [v.sætning, tilbage > 0 ? `Bogen har ${tilbage} ${tilbage === 1 ? 'side' : 'sider'} mere.` : ''].filter(Boolean).join(' ');
+  del.slutTekst = slutning ? () => slutning : null; // Curie har ingen sætning (C3)
   // Beskeden står kun 6 s (den dækker ellers laboratoriets knap på telefonen), og den forsvinder, når man bladrer
   del.udforsk = næste ? { titel: 'Udforsk selv', tekst: `Bogen fortsætter på side ${nr + 2}, "${næste.titel}". Turen kan tages igen med ▶ Tur øverst.`, højst: 6000 } : null;
   // "Hvorfor …?" står bag sit spørgsmål på alle telefoner, ikke kun på langs: Bogens lærred blev ellers 120 px højt på en

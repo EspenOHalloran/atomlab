@@ -36,10 +36,9 @@ export const OPSLAG = [
   { id: 'fortaelling', slags: 'scene', titel: bogMed('curie').titel },
 ];
 
-// Vejene efter turen ("Det så du", js/opdagelser.js). Til C3 er lavet, siger sætningen ærligt, at resten er på vej. Den må ikke
-// røbe stenens tal eller svaret
+// Vejene efter turen ("Det så du", js/opdagelser.js). Så længe C4 (Følg strålingen) ikke er lavet, er
+// "Leg med måleren" den vigtige vej
 export const VEJE = {
-  sætning: 'Men en sten fra et bjerg passer ikke med reglen. Den del af turen er på vej.',
   veje: [
     { tekst: 'Leg med måleren', her: true, primær: true },
     { tekst: 'Tag turen igen', igen: true },
@@ -56,6 +55,9 @@ export const PRØVER = [
   { id: 'uran', navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 } },
 ];
 export const RENT_URAN = 24; // stregen i søjlerne
+// Trin 3: chalcolit fra naturen og den, Marie selv lavede af rene stoffer (samme tabel). I turen hedder den "den grønne sten"
+export const STEN_BJERG = 52;
+export const STEN_EGEN = 9;
 
 // ---------- Målingen ----------
 // Pulveret skubber lyspletten mod højre, og loddet skubber den tilbage. Pletten står på nul, når loddet er sunket lige så langt,
@@ -103,6 +105,7 @@ export const FRI = {
   vælg: 'Prøv et kapitel',
   kapitler: [
     { id: 'maaler', tekst: 'Måleren', linje: 'Læg et pulver på pladen, og sænk loddet.' },
+    { id: 'sten', tekst: 'Stenen', linje: 'Stenen fra bjerget bliver målt.' },
     { id: 'skuffe', tekst: 'Skuffen', linje: 'Læg pladen i væsken.' },
   ],
   pulvere: 'Pulverne',
@@ -111,10 +114,17 @@ export const FRI = {
   forfra: 'Fremkald en ny plade',
   // Laboratoriets linje undervejs
   svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', låst: 'Pletten står stille. Loddet og uret gav tallet.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
+  // Scenen med de to sten (C3): knappen og linjen i laboratoriet, for hver fase
+  sten: {
+    varm: 'Varm glasset', læg: 'Læg krystallerne på pladen', igen: 'Mål de to sten igen',
+    linje: { sten: 'Stenen fra bjerget bliver målt.', glas: 'Varm glasset med de rene stoffer.', varm: 'Krystallerne vokser i den varme væske.', krystal: 'Læg krystallerne på pladen.', maal: 'Maries egen bliver målt.', par: 'De samme stoffer i begge sten, men ikke det samme tal.' },
+  },
   skilte: {
+    bjerg: 'Fra bjerget', egen: 'Maries egen', rene: 'Rene stoffer', stoffer: 'kobber, uran, fosfat', samme: 'De samme stoffer: kobber, uran og fosfat', stillet: 'Loddet er stillet',
     plade: 'Fotoplade i sort papir', salt: 'Uransalt', nat: 'Nat', tag: 'Pladen', bad: 'Væsken', saltet: 'Saltet på papiret', billedet: 'Pladen bagefter',
     lod: 'Loddet', plet: 'Lyspletten', rent: 'rent uran', andel: 'Uran:', tegnet: 'Strålingen er tegnet. Den kan ikke ses.', tegnetKort: 'Strålingen er tegnet',
   },
   altSkuffe: 'En tegning: En fotoplade i sort papir med krystaller ovenpå ligger i en skuffe. Skuffen lukkes, og der går tre nætter. I et mørkt rum med en rød lampe kommer et billede af krystallerne frem på pladen, når den ligger i væsken.',
   altMåler: 'En tegning af Marie Curies måler: to plader over hinanden, en lysplet på en skala med nul i midten, et lod i en snor og et ur. Til højre står en søjle for hvert pulver, der er målt.',
+  altSten: 'En tegning: En grøn sten fra et bjerg ligger på Marie Curies måler, og dens søjle går op forbi stregen for rent uran. I et glas over en lampe vokser grønne krystaller af kobber, uran og fosfat. Til sidst står de to sten side om side. De ligner hinanden, men søjlen ved Maries egen er meget lavere.',
 };
