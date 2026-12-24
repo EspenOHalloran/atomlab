@@ -69,6 +69,9 @@ Et rundt stykke Danmark under en glaskuppel på en fod af træ og messing: et r�
 - `js/kosmos/staa-i-danmark.js` er haven, himlen og lyset med `sæt(dag)`. `js/kosmos/staa-i-danmark-bane.js` er buerne, Solen, strålen og målebåndet.
 - `tests/vaerktoejer/danmark.html` er prøvesiden (`?dag=355&kig=taet`), og `danmark.mjs` tager billederne.
 
+## Jeres svar
+**24. december 2026 kl. ca. 06.50: "Ja stillbilleder er flot nok".** Resten bygges altså. De to andre spørgsmål nedenfor følger anbefalingen: rødstenshuset beholdes, scenen er sidste trin i turen, og barnet gøres tydeligere (**valgt af orkestratoren 2026-12-24, kan ændres af jer**).
+
 ## Spørgsmål til jer
 1. **Er det flot nok til at bygge videre?** Min anbefaling: ja. Det svageste er, at barnet er lille på højkant, og det løses med "Tæt på barnet".
 2. **Er huset rigtigt?** Et rødstenshus med tegltag er valgt, fordi det er let at genkende som dansk. Et gult parcelhus fra 1970'erne er mindst lige så almindeligt, men mindre flot. Et skift koster en ny model af huset, ikke af haven.
