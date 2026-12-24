@@ -990,11 +990,12 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('omslagene: titel, navn og portræt står inden for omslaget', omslag);
   // De ti bøger på én række på pc, tablet på langs og en lav skærm på langs, og navnene står helt (B1: otte omslag er smallere)
   const rækker = [];
-  for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [740, 360], [667, 375], [1280, 800]]) {
+  for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [740, 360], [667, 375], [568, 320], [1280, 800]]) {
     await page.setViewportSize({ width, height });
     await toBilleder(page);
     rækker.push(await page.evaluate(() => ({ bredde: innerWidth, rækker: new Set([...document.querySelectorAll('#opdHylde .opd-plads')].map((e) => Math.round(e.getBoundingClientRect().bottom))).size,
-      klippet: [...document.querySelectorAll('#opdHylde .opd-omslag-navn')].filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent),
+      // Selve skriftens bredde: scrollWidth er rundet til hele pixel, så et navn, der manglede 0,4 px på 568 px, så helt ud
+      klippet: [...document.querySelectorAll('#opdHylde :is(.opd-omslag-navn, .opd-omslag-titel)')].filter((e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width > e.closest('.opd-omslag').clientWidth + 0.05 || (e.matches('.opd-omslag-navn') && g.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.05); }).map((e) => e.textContent),
       små: [...document.querySelectorAll('#opdHylde .opd-omslag img')].filter((e) => e.getBoundingClientRect().height < 50).map((e) => e.getAttribute('src')) }))); // en lang titel (Curie, C1) må ikke tage portrættets plads
   }
   tjek('hylden: de ti bøger står på én række på pc, tablet på langs og en telefon på langs, navnene står helt, og alle portrætter har plads', rækker.every((r) => r.rækker === 1 && !r.klippet.length && !r.små.length), JSON.stringify(rækker));
@@ -3785,10 +3786,13 @@ for (const [navn, opsætning] of [
   await page.click('#opdBog .lg-trin-igen');
   const igenStart = await O(() => atomlabTest.opdagelser.scene().regnestykke());
   const igenKører = await vent(page, () => atomlabTest.opdagelser.scene().regnestykke()?.nr >= 1, null, 4000);
+  // Kun til fejlbeskeden (set rød én gang 24. december 2026, ikke genskabt): nr 0 og kører = timeren var sen, nr 1 = testen så
+  // det for sent, kører ikke = programmet stoppede
+  const igenEfter = await O(() => atomlabTest.opdagelser.scene().regnestykke());
   const ens4 = linjer.find((x) => x.nr === 4)?.linje;
   tjek('Einsteins ligning: "‹ Forrige trin" viser trin 4 igen og stopper kørslen, ← og → går et trin uden at bladre, "‹ Forrige trin" er grå ved bogstaverne, "↻ Se det igen" kører fra bogstaverne af sig selv, og knapperne er mindst 44 px',
     knapper.every((h) => h >= 44) && før4.nr === 4 && før4.linje === ens4 && !før4.kører && pilV.nr === 3 && pilV.side === 'tiden' && pilH.nr === 4 && pilH.side === 'tiden'
-    && ved0.nr === 0 && ved0.grå && igenStart.nr === 0 && igenStart.kører && igenKører, JSON.stringify({ knapper, før4, ens4, pilV, pilH, ved0, igenStart, igenKører }));
+    && ved0.nr === 0 && ved0.grå && igenStart.nr === 0 && igenStart.kører && igenKører, JSON.stringify({ knapper, før4, ens4, pilV, pilH, ved0, igenStart, igenKører, igenEfter }));
   // En anden fart (50 %), trin for trin: 0,25, 0,75, 0,866 og 17,3 s
   await page.click('#opdBog .lg-fart[data-fart="0.5"]');
   const halv = [];
