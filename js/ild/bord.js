@@ -133,6 +133,7 @@ export function lavBord() {
     return new THREE.Mesh(geo, mat);
   };
 
+  // (De former, bordet fra Blender bytter ud, står i dele nederst, js/ild/bord-blender.js)
   // Bordpladen: mørkt træ
   const træ = new THREE.MeshStandardMaterial({ color: 0x24170f, roughness: 0.85, metalness: 0 });
   const plade = net(new THREE.BoxGeometry(26, 0.6, 12), træ);
@@ -651,6 +652,11 @@ export function lavBord() {
     tændstik,
     tændstikFlamme,
     ske,
+    // Det, bordet fra Blender bytter ud (klæd i js/ild/bord-blender.js). væk: former, der fjernes. Resten beholdes og får en ny form
+    dele: {
+      gruppe, bordY: BORD_Y, bordplade: plade, lys, krop, stearin, brænder, luftring, hane, håndtag, pindGruppe, ske, skål, skeMat, slukker,
+      væk: [underlag, fod, rør, ring, ...huller, slange, haneHus, haneTap, greb, pind, skaft, kegle, skaft2],
+    },
     luftring, // gasbrænderens luftring (Ild 2, trin 2: et tryk på den lukker mere luft ind)
     // Luftens prikker (Ild 2): fulgt er antal gange, prikken med ringen er nået helt op, ringPrik(v) dens plads i verden
     luft: {
@@ -696,5 +702,47 @@ export function lavBord() {
       damp.frigiv();
       gruppe.removeFromParent();
     },
+  };
+}
+
+// ---------- Bordet fra Blender (kun med ?ildbord=blender) ----------
+const VIL_HAVE = new URLSearchParams(location.search).get('ildbord') === 'blender';
+// Viser og skjuler bordet. Med adressen hentes modellen, når bordet vises første gang. Imens er bordet skjult, og tiden på det står stille
+export function lavVisning(bord, gryde) {
+  let ny = null;
+  let henter = null;
+  let import_ = null;
+  let fejlet = false;
+  let fremme = false;
+  const opdater = () => ny?.opdater({ flamme: gryde.gruppe.visible ? 'gryde' : bord.t.flamme === 'brænder' ? 'brænder' : 'lys', sod: bord.t.flamme === 'brænder' && !gryde.gruppe.visible ? bord.brænderFlamme.nu.sod : 1, glød: bord.lysFlamme.nu.lys * (0.35 + 0.65 * bord.lysFlamme.nu.tyngde), låg: gryde.t.låg, vandglas: bord.vandglas.visible });
+  const frem = () => {
+    opdater();
+    bord.gruppe.visible = true;
+  };
+  function hentModel({ lavHentBord }) {
+    henter = lavHentBord({
+      gruppe: bord.gruppe, aktiv: () => fremme, vis: frem,
+      klæd(p) {
+        p.klæd({ ...bord.dele, gryde: gryde.gruppe, låg: gryde.låg, væk: [...bord.dele.væk, ...gryde.væk] });
+        ny = p;
+        opdater();
+      },
+    });
+    if (fremme && henter.åbn()) frem();
+  }
+  return {
+    vis(ja) {
+      fremme = ja;
+      if (!ja) {
+        henter?.luk();
+        bord.gruppe.visible = false;
+        return;
+      }
+      if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
+      import_ ??= import('./bord-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
+    },
+    klar: () => bord.gruppe.visible, // falsk, mens modellen hentes
+    opdater,
+    blender: () => (VIL_HAVE ? { på: Boolean(ny), ...ny?.tilstand() } : null), // (til testen og målingen)
   };
 }

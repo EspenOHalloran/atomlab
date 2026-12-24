@@ -20,7 +20,7 @@ import { startForløb, stopForløb, starterSelv, forløbVenter, forløbRørt, fo
 import { ILD_1, ILD_2, ILD_3 } from './data/forloeb/ild.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { PANEL, ZONER, ILD_KORT, ATOM_GØR, TÆLLER, RUMFOTO, GRYDE_RÅD, VAND_DELE, skeZone, skeSkridt } from './data/ild.js';
-import { lavBord, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE, HVILE_VAND, VAND_X, VAND_Y, VAND_R } from './ild/bord.js';
+import { lavBord, lavVisning, VÆGE, FOD, LYS_TOP, LYS_FLAMME, BRÆNDER_TOP, BRÆNDER_FLAMME, HVILE, HVILE_VAND, VAND_X, VAND_Y, VAND_R } from './ild/bord.js';
 import { lavAtomScene, ATOM_KASSE } from './ild/atomer.js';
 import { lavGryde } from './ild/gryde.js';
 import { lavFlamme } from './flamme.js';
@@ -74,6 +74,7 @@ const BILLEDER = new URL('../billeder/', import.meta.url); // NASA's foto (bille
 
 let bord = null;
 let gryde = null; // Ild 3, trin 4 (js/ild/gryde.js): findes kun i turen
+let visning = null; // viser og skjuler bordet, og med ?ildbord=blender henter den modellen (js/ild/bord.js)
 let atomScene = null;
 let løberFlamme = null;
 let aktiv = false;
@@ -142,6 +143,7 @@ export function lav() {
   gryde = lavGryde();
   gryde.gruppe.visible = false;
   bord.gruppe.add(gryde.gruppe);
+  visning = lavVisning(bord, gryde);
   løberFlamme = lavFlamme({ bredde: 0.16, højde: 0.6 });
   bord.gruppe.add(løberFlamme.gruppe);
   atomScene = lavAtomScene();
@@ -254,7 +256,7 @@ export function stop() {
   clearTimeout(toningTimer);
   $('ildToning').classList.remove('mørk');
   verden.opdateringer.delete(opdater);
-  bord.gruppe.visible = false;
+  visning.vis(false);
   atomScene.gruppe.visible = false;
   begrænsDrejning(null);
   $('hjælpIld').classList.add('skjult');
@@ -311,6 +313,8 @@ function opdater(dt, tid) {
   if (scene === 'knaldgas') return; // knaldgassen har sin egen opdatering og sine egne paneler
   if (scene === 'atomer') {
     atomScene.opdater(d, verden.kamera);
+  } else if (!visning.klar()) {
+    return panel(); // (bordet fra Blender hentes)
   } else {
     // Glasset med vand står ved lyset i Ild 3's trin 3 og i laboratoriet, når tændstikken er fremme
     bord.t.vandglas = flamme === 'lys' && (trin === 'vand' || (trin === null && værktøj === 'tændstik'));
@@ -318,6 +322,7 @@ function opdater(dt, tid) {
     bord.opdater(d, verden.kamera);
     gryde.opdater(d, verden.kamera);
     if (trin === 'gryde') grydeTrin();
+    visning.opdater();
     løberFlamme.opdater(d, verden.kamera);
     if (d > 0) {
       tændstik(d);
@@ -721,7 +726,7 @@ function vælgScene(id, { straks = false } = {}) {
     const fra = scene;
     scene = id;
     stopKamera(); // (et fokus, der glider endnu, må ikke flytte den nye scenes kamera)
-    bord.gruppe.visible = id === 'bord';
+    visning.vis(id === 'bord');
     atomScene.gruppe.visible = id === 'atomer';
     if (id === 'atomer') atomScene.nulstil();
     rydBeskeder();
@@ -1445,6 +1450,7 @@ export function testAdgang() {
     hane: () => ({ hane: bord.t.hane, mål: bord.t.haneMål }),
     // Ild 3, trin 4: gryden (låget, vandets dele, flammerne og kogepladen) og kortet med rådene
     gryde: () => ({ ...gryde.tilstand(), synlig: gryde.gruppe.visible, del: gryde.vandDel(), brænder: gryde.brænder() }),
+    blender: () => visning.blender(),
     låg: () => gryde.lægLåg(), // (til billederne: låget på, også uden for turen)
     råd: () => ($('ildRåd').hidden ? '' : $('ildRåd').textContent),
     vandglas: () => bord.t.vandglas,
