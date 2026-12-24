@@ -20,9 +20,9 @@ await Promise.all(Object.entries(STR).filter(([n]) => !valgte || valgte.split(',
     const m = await p.evaluate(() => {
       const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), f = document.querySelector('#opdBog .bog-scene'), c = document.querySelector('#opdBog canvas')?.getBoundingClientRect();
       const b = [...document.querySelectorAll('#opdBog .bog-scene :is(button, .tg-linje)')].map((e) => [e.textContent.slice(0, 24), e.getBoundingClientRect(), e.scrollWidth > e.clientWidth + 1, e.tagName]).filter(([, x]) => x.width);
-      return { tegning: c && [c.width, c.height].map(Math.round), rul: f.scrollHeight - f.clientHeight, ude: b.filter(([, x]) => x.bottom > r.bottom + 0.5 || x.right > r.right + 0.5).map(([n]) => n), små: b.filter(([, x,, k]) => k === 'BUTTON' && x.height < 43.5).map(([n]) => n), klippet: b.filter(([,, k]) => k).map(([n]) => n) };
+      return { tegning: c && [c.width, c.height].map(Math.round), rul: Math.max(...[f, document.querySelector('#opdBog .tg-side')].map((e) => (e ? e.scrollHeight - e.clientHeight : 0))), ude: b.filter(([, x]) => x.bottom > r.bottom + 0.5 || x.right > r.right + 0.5).map(([n]) => n), små: b.filter(([, x,, k]) => k === 'BUTTON' && x.height < 43.5).map(([n]) => n), klippet: b.filter(([,, k]) => k).map(([n]) => n) };
     });
-    if (m.rul || m.ude.length || m.små.length || m.klippet.length || id === 'start') console.log(navn, id, JSON.stringify(m)); // kun det, der skal ses på, og tegningens størrelse
+    if (m.rul > 1 || m.ude.length || m.små.length || m.klippet.length || id === 'start') console.log(navn, id, JSON.stringify(m)); // kun det, der skal ses på, og tegningens størrelse
   };
   const gør = async (n, i = 0, sek = 5) => { await S('udfør', n, i); await S('spol', sek); };
   await tag('forord');
