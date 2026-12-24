@@ -2,10 +2,10 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (24. december 2026): Introturens drejebog** ([drejebogen](../drejebog-introtur.md), [billederne](../introtur/introtur-pc.jpg), kun dokumenter):
-- 15 scener på ca. 3 minutter og en kort udgave på 55 sekunder, valgt efter ca. 90 skærmbilleder. Alle syv verdener er med.
-- Skærmene kan hentes på forhånd, og et frosset billede skjuler skiftet. Turen får sin egen lille motor.
-- **Venter på jer:** se billederne, svar på de fem spørgsmål, og sig go. Så startes [byggetrin 1](../prompt-introtur-2.md).
+**I gang (24. december 2026): Introturens byggetrin 1** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), gren `claude/introtur-motor`, **ikke merget**):
+- **Bygget:** motoren, overgangen, startkortet, knapperne, slutkortet og scenerne DNA, stjernen, supernovaen, det sorte hul, Enceladus og solopgangen.
+- **Mangler:** flammen (den første scene), hentning af billederne på forhånd, finpudsning, tablet på begge led, testen og PR'en.
+- **Næste:** [prompt-introtur-2b.md](../prompt-introtur-2b.md) i en ny session på samme gren.
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 

@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (24. december 2026): Introturens drejebog** ([drejebogen](../../drejebog-introtur.md), [billederne](../../introtur/introtur-pc.jpg), kun dokumenter):
+- 15 scener på ca. 3 minutter og en kort udgave på 55 sekunder, valgt efter ca. 90 skærmbilleder. Alle syv verdener er med.
+- Skærmene kan hentes på forhånd, og et frosset billede skjuler skiftet. Turen får sin egen lille motor.
+- **Venter på jer:** se billederne, svar på de fem spørgsmål, og sig go. Så startes [byggetrin 1](../../prompt-introtur-2.md).
+
 **Senest lavet (23. december 2026): Færre gæt PR 7, Bøgerne, den sidste** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fire ture, fra 12 gæt til 6:** "Den nye stjerne" (gæt i trin 4), "Himlens ur" (trin 2 og 3), "Lige hurtigt for alle" (trin 2 og 3) og "Tre små stjerner" (trin 2). Hvert gæt har ét rigtigt svar. **Alle syv PR'er er lavet.**
 - **To gæt er skrevet om:** Batteriet på vægten har kun "Nej" og "Ja, en lille smule". Galileis 8. januar spørger, hvorfor stjernerne nu står vest for Jupiter, og Så svarer med det samme.

@@ -1,5 +1,7 @@
 # Prompt: Introturen (2), motoren og den korte udgave
 
+*Startet 24. december 2026. Fortsættes med [prompt-introtur-2b.md](prompt-introtur-2b.md).*
+
 *Skrevet 24. december 2026. **Må først startes, når brugeren har set [drejebogen](drejebog-introtur.md) og billederne og sagt go.** Brugerens svar på de fem spørgsmål skrives ind i drejebogen først. **Model: Opus. Effort: xhigh** (motoren bærer alle de næste scener). Spor: Forløb. Én PR.*
 
 ## Prompt (kopiér)
