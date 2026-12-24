@@ -319,8 +319,8 @@ let skarpLoft = null;
 function skarphed() {
   if (TEST_HURTIG) return 0.5;
   const g = grafiktrin();
-  const pr = g === 'hoej' ? (højPrøve.skarp ?? højSkarphed(devicePixelRatio, innerWidth, innerHeight)) : devicePixelRatio;
-  const loft = g !== 'tablet' ? 2 : !LAV_KVALITET ? 1 : trin.navn === 'høj' ? 2 : 1.5;
+  const pr = g === 'hoej' ? (højPrøve.skarp ?? højSkarphed(devicePixelRatio, innerWidth, innerHeight, undefined, LAV_KVALITET ? 2 : 3)) : devicePixelRatio;
+  const loft = g === 'hoej' && !LAV_KVALITET ? 3 : g !== 'tablet' ? 2 : !LAV_KVALITET ? 1 : trin.navn === 'høj' ? 2 : 1.5; // (3: et 4K-fjernsyn med Windows på 300 %)
   return Math.min(pr, loft, skarpLoft ?? Infinity);
 }
 // Billedet tegnes som i trinnet Tablet i undertrinnet Basis: FXAA og gløden i en fjerdedel af opløsningen

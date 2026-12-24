@@ -32,9 +32,10 @@ const målt = () => måltSom(læs(NØGLE_MÅLT));
 // med MSAA (6,3 ms på RTX 4060, ×1,5 med MSAA 9,4 ms), 2560 × 1440 1,45, 1920 × 1080 1,5. Før 5 mio. (PR 1).
 // bredde, højde: lærredet i CSS-pixel (innerWidth, innerHeight).
 export const PIXEL_LOFT = 8e6;
-export function højSkarphed(dpr, bredde, højde, loft = PIXEL_LOFT) {
+// maks: det højeste. På pc 3, så et 4K-fjernsyn, hvor Windows forstørrer til 300 % (dpr 3), får alle sine pixel i Høj (24. december 2026)
+export function højSkarphed(dpr, bredde, højde, loft = PIXEL_LOFT, maks = 2) {
   const fyld = Math.floor(Math.sqrt(loft / Math.max(1, bredde * højde)) * 20) / 20;
-  return Math.min(2, Math.max(dpr, Math.min(1.5, fyld)));
+  return Math.min(maks, Math.max(dpr, Math.min(1.5, fyld)));
 }
 export const TRIN = ['tablet', 'normal', 'hoej'];
 export const VALG = ['auto', ...TRIN];
@@ -101,6 +102,19 @@ export function vælgGrafik(v) {
   prøve = false;
   skriv(NØGLE, v === 'auto' ? null : v);
   sæt(startTrin(v, TOUCH, målt()), v === 'auto' ? 'automatisk' : 'valgt');
+}
+
+// Introturen låner et trin, mens den kører (js/introtur.js): Intet gemmes, og automatikken holder pause, så grafikken ikke skifter midt i
+// filmen. lånGrafik(null) giver brugerens eget valg tilbage.
+let lånt = null; // brugerens valg, mens et trin er lånt
+export function lånGrafik(v) {
+  if (v === null && lånt === null) return;
+  if (v !== null) lånt ??= valg;
+  valg = v ?? lånt;
+  if (v === null) lånt = null;
+  prøve = false;
+  måling = null;
+  sæt(startTrin(valg, TOUCH, målt()), v === null ? 'efter introturen' : 'introturen');
 }
 
 // ---------- Automatikken (kun pc, kun med valget Automatisk og ikke i testene, medmindre de slår den til) ----------
