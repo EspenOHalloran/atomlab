@@ -3,7 +3,7 @@
 // tit de svarer det samme på to forskellige spørgsmål. Alle otte sedler står på eller over stregen ved 1 ud af 3.
 // Del 2: To lyspartikler tager deres plads. Mindst 400 par, og måleren falder gennem stregen til omkring 1 ud af 4 (bogens wow).
 //
-// lavSedler(felt, { rolig, tekster, tilfældig }) bygger opslaget og giver { fjern, test }. Teksterne er SPIL i
+// lavSedler(felt, { rolig, tekster, tilfældig, påVidere }) bygger opslaget og giver { fjern, test }. Teksterne er SPIL i
 // js/data/opdagelser/bohr.js, og reglerne og tallene står i js/data/bell.js.
 //
 // Scenen er en SVG (viewBox 400 × 210), og måleren er almindelige elementer, hvis højde (bottom i procent) regnes af plads(p).
@@ -60,7 +60,7 @@ function rum(side, T) {
     <g class="sl-svar"><path class="sl-boble" d="${side ? 'M300 62H262A7 7 0 0 0 255 69V85A7 7 0 0 0 262 92H292L313 99L304 88V69A7 7 0 0 0 297 62' : 'M100 62H138A7 7 0 0 1 145 69V85A7 7 0 0 1 138 92H108L87 99L96 88V69A7 7 0 0 1 103 62'}Z"/>${plade}<text class="sl-svar-ven" x="${spejl(120)}" y="83"></text><text class="sl-svar-lys" x="${spejl(48)}" y="98.5"></text></g></g>`;
 }
 
-export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.random } = {}) {
+export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.random, påVidere = null } = {}) {
   const S = T.scene, M = T.måler, D1 = T.del1, D2 = T.del2, U = T.slut;
   let del = 0; // 0 forordet, 1 sedlen, 2 lyspartiklerne og 3 det, det betyder
   let seddel = [null, null, null];
@@ -162,7 +162,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
       t = `${D2.tekst.map((x) => `<p>${esc(x)}</p>`).join('')}<p class="sl-lille-tekst">${esc(D2.lille)}</p><div class="sl-knapper">${knap('send', D2.knap, 'sl-handling')}</div>`;
     } else if (del === 3) {
       const h = holderMed();
-      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}<p class="sl-lille-tekst">${esc(U.ærligt)}</p>${pille(U.hvorfor)}<div class="sl-knapper">${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
+      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}<p class="sl-lille-tekst">${esc(U.ærligt)}</p>${pille(U.hvorfor)}<div class="sl-knapper">${påVidere ? knap('videre', U.ord, 'vigtig sl-videre') : ''}${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
     }
     const havde = ord.contains(document.activeElement);
     if (ord.innerHTML !== t) ord.innerHTML = t;
@@ -416,7 +416,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
       else visHvorfor(hvorfor(), k);
       return;
     }
-    const gør = { begynd, alle: visAlle, lys: tilLyset, send, betyder, forfra }[k.dataset.gør];
+    const gør = { begynd, alle: visAlle, lys: tilLyset, send, betyder, forfra, videre: påVidere }[k.dataset.gør];
     if (!gør) return;
     lyd.klik();
     lukHvorfor();

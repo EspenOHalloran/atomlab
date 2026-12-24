@@ -9,7 +9,7 @@
 // gitteret og tager ingen plads. Kun transform og opacity, mens man ruller.
 
 // De elementer i bogen, der kan rulle lodret (bladet, der vendes, er en kopi og tælles ikke med)
-const RULLERE = '.bog-ramme, .bs-tekst, .lg-sat, .tg-side, .bog-scene.tg-felt, .bog-scene.ag-felt';
+const RULLERE = '.bog-ramme, .bs-tekst, .bs-ark, .lg-sat, .tg-side, .bog-scene.tg-felt, .bog-scene.ag-felt';
 const MINDST = 28; // px: bjælkens mindste længde
 const KANT = 2; // px: så meget mere skal der være, før det tæller
 

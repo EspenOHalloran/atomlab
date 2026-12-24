@@ -8,7 +8,9 @@
 // B4 (24. december 2026): gåden "Stjernens streger" (js/bog/bohr-gaade.js): STJERNE, ATOMER og GÅDE.
 // B5 (24. december 2026): opslaget "Vennen, der sagde nej" (js/bog/bohr-ven.js): VEN.
 // B6 (24. december 2026): opslaget "Svarsedlerne" (js/bog/bohr-sedler.js): SPIL. Tallene står i js/data/bell.js.
+// B7 (24. december 2026): opslaget "Artiklen fra 1913" (js/bog/bohr-papirer.js): BOGEN og RINGE_1913.
 import { STREGKODER } from '../lys.js';
+import { skaller } from '../grundstoffer.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål, og svaret er ærligt: Det vidste han ikke
@@ -45,6 +47,8 @@ export const OPSLAG = [
   { id: 'vennen', slags: 'scene', titel: 'Vennen, der sagde nej' },
   // Bells spil (B6): kan en aftale på en seddel forklare lyspartiklernes svar? (js/bog/bohr-sedler.js, lavSedler)
   { id: 'sedlerne', slags: 'scene', titel: 'Svarsedlerne' },
+  // Bohrs egne ord og ringe (B7) på to ark i vores egen opsætning, for artiklen er beskyttet (js/bog/bohr-papirer.js, lavArk)
+  { id: 'papirerne', slags: 'sider', titel: 'Artiklen fra 1913' },
 ];
 
 // Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
@@ -301,7 +305,72 @@ export const SPIL = {
     hvorfor: { spørgsmål: 'Taler partiklerne sammen?', svar: 'Man kan ikke bruge dem til at sende en besked, for hver ven ser kun tilfældige ja og nej. Først når de mødes og sammenligner, kan de se mønsteret.' },
     igen: 'Send 400 par igen',
     forfra: 'Prøv sedlerne igen',
+    ord: 'Se Bohrs egne ord', // til "Artiklen fra 1913" (B7)
   },
+};
+
+// ---------- "Artiklen fra 1913" (B7, drejebogen afsnit 9, faktafilen afsnit 1, 2 og 6) ----------
+// Bohrs skema over ringene i de lette atomer, grundstof 1-11 (Philosophical Magazine 26, 1913, s. 497, set som billede). Tallene står
+// indefra og ud ("starting from inside", s. 487). Bohr kalder det selv et muligt skema ("possible scheme")
+export const RINGE_1913 = [[1], [2], [2, 1], [2, 2], [2, 3], [2, 4], [4, 3], [4, 2, 2], [4, 4, 1], [8, 2], [8, 2, 1]];
+export const passerIDag = (nr) => skaller(nr).join() === RINGE_1913[nr - 1].join();
+
+// Artiklen er beskyttet til og med 2032 (Bohr døde i 1962), så vi viser korte citater og vores egen tegning og intet foto. Ordlyden er
+// set på siderne 4, 7 og 10 i skanningen (archive.org, londonedinburg6261913lond). Oversættelserne er vores egne
+export const BOGEN = {
+  sprog: 'en',
+  mærke: 'Vores opsætning, ikke et foto',
+  intro: 'I 1913 skrev Bohr om sit atom i et engelsk tidsskrift. Siderne må ikke vises som foto før 2033, så vi har sat hans ord op selv.',
+  vælg: 'Tryk på et af de tre steder.',
+  stedLatin: 'Bohr skrev',
+  stedDansk: 'På dansk',
+  næste: 'Se hans ringe',
+  sider: [
+    {
+      id: 'ordene', fane: 'Ordene', ark: 'citater', om: 'Tre steder i artiklen',
+      titel: 'On the Constitution of Atoms and Molecules', af: 'N. Bohr, Philosophical Magazine, July 1913',
+      steder: [
+        {
+          id: 'faldet', navn: 'Problemet', hvor: 's. 4', felter: [],
+          latin: 'the electron will approach the nucleus describing orbits of smaller and smaller dimensions',
+          dansk: 'elektronen vil nærme sig kernen i mindre og mindre baner',
+          mere: 'Det er faldet, du så i turen. Sådan burde det gå efter de gamle regler.',
+        },
+        {
+          id: 'modet', navn: 'Reglen', hvor: 's. 7', felter: [],
+          latin: 'The second assumption is in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts.',
+          dansk: 'Den anden antagelse er i klar modstrid med de almindelige idéer om elektricitet, men ser ud til at være nødvendig for at forklare forsøgene.',
+          mere: 'En antagelse er noget, man går ud fra. Her er det, at hvert hop giver lys med én bestemt farve. Bohr vidste ikke hvorfor, og det skjulte han ikke.',
+        },
+        {
+          id: 'stjernen', navn: 'Stjernen', hvor: 's. 10', felter: [],
+          latin: 'Every second of the lines in this series is identical with a line in the Balmer series of the hydrogen spectrum',
+          dansk: 'Hver anden af linjerne i denne serie er den samme som en linje i hydrogens Balmer-serie',
+          mere: 'Balmer-serien er hydrogens streger fra glasrøret. Det er gåden om stjernens streger, og svaret er helium.',
+        },
+      ],
+    },
+    {
+      id: 'ringene', fane: 'Ringene', ark: 'ringe', om: 'Bohr og de større atomer', steder: [],
+      navne: { bohr: '1913', idag: 'I dag' }, nummer: 'nummer',
+      vælg: 'Vælg et grundstof',
+      ringe: ['Den inderste ring med {n} elektroner', 'Den næste ring med {n} elektroner', 'Den tredje ring med {n} elektroner'],
+      find: 'Find fejlen: Tryk på den ring i Bohrs neon, der har for mange elektroner.',
+      parentes: 'Tallene i parentesen er elektronerne i hver ring, indefra og ud.',
+      vink: 'I den ring er der plads til 8, så 2 er ikke for mange. Prøv den anden.',
+      vis: 'Vis fejlen',
+      ens: 'De to tegninger er ens. Bohr ramte rigtigt.',
+      fejl: 'Bohr satte {n} inderst. Der er kun plads til 2.',
+      prøv: 'Prøv de andre. Hvor mange af de 11 ramte han rigtigt?',
+      alle: 'Nu har du set alle 11. Bohr ramte de seks første. I 1922 gav han selv neon 2 inderst og 8 i den næste.',
+      // Philosophical Magazine 26, s. 495: perioden på 8, og ringe med lige mange, der går sammen (2, 4 og 8). s. 497: "possible scheme"
+      hvorfor: {
+        spørgsmål: 'Hvorfor satte han 8 inderst?',
+        svar: 'Blandt de lette grundstoffer kommer et, der ligner, igen efter 8 pladser. Bohr mente, at ringe med lige mange elektroner kunne gå sammen: 2 og 2 til 4, og 4 og 4 til 8. Han var ikke sikker og kaldte det "possible", altså muligt.',
+      },
+      ærligt: 'Tegningen fra i dag er også forenklet. Antallene passer, men elektronerne løber ikke rundt i ringe.',
+    },
+  ],
 };
 
 // ---------- Laboratoriet og skiltene i billedet ----------

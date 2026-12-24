@@ -44,6 +44,7 @@
 - "Forsøget var planlagt" bygger kun på Ørsteds egen beretning. Skriv "han fortalte selv".
 - "Romagnosi opdagede elektromagnetismen i 1802" (dansk Wikipedia). Han brugte kun den ene ende af batteriet, så der løb ingen strøm (avisen er oversat hos Fahie 1884).
 *Bohr (faktagrundlaget 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/bohr.md](../fakta-videnskabsfolk/bohr.md) afsnit 7.*
+- **Sidetal i en skanning:** archive.org's liste `page_numbers.json` var én side forkert i *Philosophical Magazine* 26 (den gav s. 5 for s. 4), og skemaet over ringene stod på s. 497 og ikke 496. Læs sidetallet på selve billedet (Bohr B7, 24. december 2026).
 - "Bohr slog Einstein på Solvay." De trykte protokoller fra 1927 har ikke et ord om det. Vi har det fra et brev fra Ehrenfest og Bohrs egne erindringer fra 1949.
 - "Forsøgene gav Bohr ret." De udelukkede aftalte svar sammen med, at intet virker på afstand. Hvad der så er rigtigt, er forskerne uenige om.
 - En artikel med flere forfattere er først fri 70 år efter den sidste. EPR (1935) er ikke fri, selv om Einstein er med.
