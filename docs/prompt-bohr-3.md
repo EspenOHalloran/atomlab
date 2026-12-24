@@ -4,6 +4,8 @@
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Valgene i drejebogens afsnit 16 er besvaret.
 
+**Brugt 24. december 2026.** Trin 1-2 er lavet, og næste er [B3](prompt-bohr-4.md).
+
 ## Prompt (kopiér)
 
 > Spor: Videnskabsfolkene. Navngiv chatten "Videnskabsfolkene · Bohr B2: Turen, trin 1-2". Tjek først i `origin/main`, at B2 ikke er lavet (`git ls-tree origin/main js/bog/bohr.js`). Ny gren `claude/bohr-b2` fra `main`.

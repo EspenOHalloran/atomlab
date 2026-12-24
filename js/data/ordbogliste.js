@@ -75,6 +75,8 @@ export const LINKS = {
   kerneskygge: { gaa: ['solsystem:formoerkelser', 'Solsystemet: Formørkelser'] },
   halvskygge: { gaa: ['solsystem:formoerkelser', 'Solsystemet: Formørkelser'] },
   toeris: { gaa: ['solsystem:mars', 'Solsystemet: Mars'] },
+  asteroidebaelte: { gaa: ['solsystem:asteroider', 'Solsystemet: Asteroidebæltet'] },
+  meteorit: { gaa: ['solsystem:asteroider:rheasilvia', 'Solsystemet: Det store krater på Vesta'] },
   skalahoejde: { gaa: ['solsystem:mars', 'Solsystemet: Mars'] },
   skjoldvulkan: { gaa: ['solsystem:mars:olympus', 'Solsystemet: Olympus Mons'] },
   caldera: { gaa: ['solsystem:mars:caldera', 'Solsystemet: Calderaen på Olympus Mons'] },

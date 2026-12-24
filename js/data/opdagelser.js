@@ -131,7 +131,9 @@ export const BØGER = [
     // messing, så den hverken ligner Ørsteds blågrå, Tychos blå eller Rømers grønne
     stil: { papir: '#f0ede2', papirMørk: '#d9d4c3', blæk: '#15151a', ryg: '#12444a', rygKant: '#d2b36a', rygTekst: '#f0dfb2', rygGlød: 'rgba(120, 190, 190, 0.3)', skrift: SKRIFT_1900 },
     tekster: () => import('./opdagelser/bohr.js'),
-    // Turen (forløb og scene) kommer i B2. Indtil da har bogen kun forsiden
+    // Turen (B2): forløbet i js/data/forloeb/bohr.js og tegningerne i js/bog/bohr.js (hentes, når bogen åbnes)
+    forløb: 'det-umulige-atom',
+    scene: () => import('../bog/bohr.js'),
   },
   { id: 'lehmann', navn: 'Inge Lehmann', kort: 'Lehmann', år: 1936, ejefald: 'Inge Lehmanns', om: 'Jordens indre kerne',
     // En grå ryg fra Bohrs B1 (24. december 2026). Spørgsmålet er foreløbigt, til Lehmanns drejebog er skrevet

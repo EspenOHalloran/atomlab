@@ -2,6 +2,8 @@
 
 *Skrevet 24. december 2026, da turen (B2) var færdig. Brugerens valg 23. december: "Tur først, så Stå i Danmark" ([review-aarstider.md](review-aarstider.md)). **Model: Opus. Effort: xhigh.** Spor: Solsystemet. To PR'er i hver sin session. **Første skridt er et stillbillede af juni og december, som brugeren ser, før resten bygges.***
 
+**Session 1 er lavet 24. december 2026** ([drejebogen og billederne](drejebog-staa-i-danmark.md)). Session 2 startes med [prompt-aarstider-5.md](prompt-aarstider-5.md), når brugeren har set billederne.
+
 ## Prompt til session 1 (kopiér)
 > Navngiv chatten "Solsystemet · Årstiderne: Stå i Danmark, stillbilledet (B1)". Gren: `claude/aarstider-danmark-1`, fra `origin/main`. Læs `docs/prompt-aarstider-4.md` (hele), B1 i `docs/review-aarstider.md`, `docs/erfaringer/blender.md`, punktet om Årstiderne i `docs/kode/kosmos-2.md` og tjekliste E og E3. Skriv en kort drejebog (billedet, hvad fingeren gør, og hvad man ser), byg huset og haven i Blender, og lav stillbilledet af juni og december. Stop, og vis det. Byg ikke skyderen og trinet i turen endnu.
 

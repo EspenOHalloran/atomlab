@@ -2,11 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Forsiden B, PR 1).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ustabile tests 3).*
 
-**Senest lavet (23. december 2026): Forsiden B, PR 1 "ringen og vinduerne"** (jeres go samme dag, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Hver verden er et rundt vindue med et billede, og verdenen forrest har navn, en kort linje og sine dele som knapper under ringen. Fem vinduer fra 1600 px, ellers tre. Glaskortene, underteksten, "atomkernen … universet" og portalen er væk. Alt er målt i otte størrelser ([billede og tal](../review-karrusel.md)), og koden står i [menu.md](../kode/menu.md). Hele samlingen er kørt 24. december 2026: 97 af 98 bestod, og den sidste (`solsystem`) målte det gamle menukort og er rettet. To fejl, testene fandt undervejs, står i [navigation.md](../erfaringer/navigation.md).
+**Senest lavet (24. december 2026): Ustabile tests 3** (`strom`, `maaner-underisen`, bøgernes `dt` og `--ændret`). `maaner-underisen` fandt en rigtig fejl i "Under isen", trin 3: Med tiden på pause kom Så om de over 100 fontæner, uden at fontænerne kom frem. Nu kommer de altid før Så. `strom` målte navnene, før bordet var hentet, så det var testen. Bøgernes `dt` er mindst 0. En ændring i én turs tekster vælger nu 5-8 tests i stedet for 87. Begge fejl er fremkaldt med samme symptom, men de to oprindelige kørsler kan ikke ses igen, så at det var dét, der skete, er meget sandsynligt og ikke bevist. Forklaringen står i [tests under belastning](../erfaringer/tests-under-belastning-3.md), de gamle punkter i [historikken](../arkiv/historik/smaating.md).
 
-**Forsiden, næste:** PR 2 "Ture" ([prompten](../prompt-forsiden-b-byg.md), rettet efter PR 1, ny session, Opus xhigh): turenes 30 billeder beskæres til vinduet, og "Overrask mig" får sin finpudsning.
+**Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
 **Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 

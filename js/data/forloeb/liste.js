@@ -2,8 +2,10 @@
 // Rækkefølgen og kravene står kun her: Turlinjen, "Alle ture", "Overrask mig" og "Næste tur" bruger dem. Testes i Node (tests/karrusel.mjs).
 import { VERDENER } from '../../skaerme.js';
 import { ÅRSTIDER } from './aarstider.js';
+import { ASTEROIDEBÆLTET } from './asteroider.js';
 import { BATTERI_1 } from './batteri.js';
 import { BEGYNDELSEN } from './begyndelsen.js';
+import { DET_UMULIGE_ATOM } from './bohr.js';
 import { LIGE_HURTIGT } from './einstein.js';
 import { TRE_SMÅ_STJERNER } from './galilei.js';
 import { FØRSTE_ATOM } from './foerste-atom.js';
@@ -36,8 +38,8 @@ export const FORLØB = [
   MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, // Kemi
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
   BATTERI_1, STREGKODE, NÅLEN, // Elektricitet
-  OVERBLIK, STÅ_PÅ_MÅNERNE, ÅRSTIDER, UNDER_ISEN, LAND_MED_HUYGENS, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, // Rummet
-  DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, STENEN_OG_MÅNEN, DEN_UROLIGE_NÅL, LIGE_HURTIGT, // Biblioteket
+  OVERBLIK, STÅ_PÅ_MÅNERNE, ÅRSTIDER, ASTEROIDEBÆLTET, UNDER_ISEN, LAND_MED_HUYGENS, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, // Rummet
+  DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, STENEN_OG_MÅNEN, DEN_UROLIGE_NÅL, LIGE_HURTIGT, DET_UMULIGE_ATOM, // Biblioteket
 ];
 
 // Turen til venstre bygger på turen til højre, som bør tages først. Har turen selv et før-link i trin 1 (feltet før), er det

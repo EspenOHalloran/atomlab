@@ -369,6 +369,7 @@
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
   - *Se efter:* Er striberne og prikkerne lige så lette at se? Tager træet opmærksomheden fra skærmen? Hvor længe står der "Henter bænken …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Er den nye klart langsommere, så sig til: Så gøres den lettere på tablet.
+- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67.*
 - **74. Årstiderne: turen "Sommer til jul" (Tab A11 begge veje og telefonen, ca. 6 min, med jeres søn, uden hjælp):** *Status prøve. Afløser nr. 72, for de gamle trin er blevet til turen.*
   - *Hvor:* Solsystemet › Jorden › Årstiderne. Turen starter selv første gang, ellers med "▶ Tur".
   - *Gør:* Tag hele turen. Træk i datoen med fingeren i trin 2-5 i stedet for at trykke "Næste ›". Leg bagefter med datoen og knapperne "21. juni" og "21. december".
@@ -376,8 +377,8 @@
   - *Godt nok:* Han kan med egne ord sige, hvorfor vi har sommer og vinter, uden at sige, at Solen er længere væk.
 - **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67. Turenes billeder beskæres i næste PR.*
   - *Hvor:* Forsiden: https://espenohalloran.github.io/atomlab/. For at se den som ny bruger: Åbn adressen i et privat vindue.
-  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig".
-  - *Se efter:* Kører ringen glat på Tab A11? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
+  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange.
+  - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
   - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
 - **70. Bordet fra Blender i Lys og farver (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [lysbord.jpg](blender-proeve/lysbord.jpg) og [dommen](plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026).*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&lysbord=blender#lys. Den, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#lys.
@@ -390,3 +391,17 @@
   - *Se efter:* Er de otte omslag blevet for smalle på tabletten på langs? Kan navnene læses? Ligner den grønblå ryg for meget Rømers grønne eller Ørsteds blågrå?
   - *Spørg bagefter:* Hvad var der galt med atomet? (Det burde falde sammen.)
   - *Godt nok:* Alle titler og navne kan læses, og siden giver lyst til at vide, hvordan det går.
+- **75. Bohrs tur og gåden (Tab A11 begge veje og telefonen, ca. 10 min, med jeres søn, uden hjælp):** *Status prøve. Turen og gåden "Stjernens streger" er lavet. Uenigheden med Einstein kommer i det næste byggetrin.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom", "Begynd".
+  - *Gåden (side 3):* Træk hydrogens bånd op på stjernens, og find atomet. Ser han selv, at to streger er tilbage? Prøver han alle tre atomer? Finder han luppen? *Spørg:* Hvem havde lavet stregerne? (Helium, der mangler en elektron.)
+  - *Gør:* Tag turen. Vælg så "Leg med reglerne", læg "Bestemte ringe" på, og prøv de fire hop. Vælg "Faldet", og slip elektronen langt ude og tæt på med fingeren.
+  - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Trækker han kortene eller trykker han på dem, og prøver han alle tre? Ser han, at stregerne står lige under de rigtige? Finder han selv ud af, at lyset begynder et andet sted, når elektronen slippes tæt på?
+  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)
+  - *Godt nok:* Han forstår, at faldet er det, der *burde* ske, og ikke det, atomer gør.
+- **76. Turen "Ind i asteroidebæltet", og Vesta og Ceres (Tab A11 begge veje og telefonen, ca. 15 min, med jeres søn, uden hjælp):** *Status prøve. Turen er ny. Den kommer også forbi Vesta og Ceres, som I ikke har set endnu (nr. 5), så tag de to numre sammen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, "Asteroidebæltet" i "Vælg et sted". Turen starter selv første gang, ellers med "▶ Tur".
+  - *Gør:* Tag alle fem trin. Tryk på ringen i bæltet, træk i skinnen til højre, og drej Vesta med fingeren i stedet for at trykke "Næste ›". Leg bagefter ved Vesta og Ceres: "Se slaget" ved Rheasilvia og "Se under krateret" ved Occator.
+  - *Se efter:* Overraskede det tomme bælte ham (trin 1)? Så han selv, at kuglen er mindre end Månen (trin 2)? Fandt han hullerne, før teksten sagde det, og kunne han følge Jupiters takt (trin 3)? Fandt han sydpolen på Vesta uden hjælp (trin 4)? Er turen for lang? Over 5 minutter deler vi den i to.
+  - *Spørg bagefter:* Hvorfor blev der ikke en planet mellem Mars og Jupiter? Hvad er de hvide pletter på Ceres?
+  - *Mål på Tab A11 (en anden gang, uden ham):* Åbn med måleren, https://espenohalloran.github.io/atomlab/?maal#solsystem. Tryk "Nulstil" før og "Kopiér" efter hver af de fem: bæltet med ▶ i 10 s, dykket med striberne, "🪐 Jupiters takt", "Se slaget" ved Rheasilvia, og Occator med lupen i 10 s.
+  - *Godt nok:* Han kan sige, at bæltet er næsten tomt, og at Jupiter rørte rundt i det. Mindst ca. 30 billeder/s under dykket og slaget, ca. 60, når I står stille, og under 100 MB "Teksturer i grafikkortet".

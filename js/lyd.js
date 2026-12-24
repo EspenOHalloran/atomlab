@@ -178,9 +178,9 @@ export const lyd = {
     }
     for (let t = 0; t < varighed; t += 1 / frekvens) geigerklik(t);
   },
-  // Et sus (fx en solstorm)
-  sus: (varighed = 1.6) => {
-    støj({ varighed, fra: 400, til: 2600, filter: 'bandpass', styrke: 0.22, angreb: varighed * 0.5 });
+  // Et sus (fx en solstorm, og svagt under dykket ned i asteroidebæltet)
+  sus: (varighed = 1.6, styrke = 0.22) => {
+    støj({ varighed, fra: 400, til: 2600, filter: 'bandpass', styrke, angreb: varighed * 0.5 });
   },
   // Tyngdebølgernes "chirp": en tone, der stiger hurtigere og hurtigere og stopper brat,
   // ligesom da LIGO lavede den første måling om til lyd

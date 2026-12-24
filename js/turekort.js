@@ -1,6 +1,6 @@
 // Ture i menuens ring (forslag B i docs/review-karrusel.md, jeres valg 23. december 2026): Vinduet viser et billede fra den næste tur,
 // og turen selv står på turlinjens knap (js/turlinje.js). Feltet under ringen har "Overrask mig", "Alle ture" og "Din fremgang".
-// "Overrask mig": Billederne skifter og bremser og lander på en tur, man er klar til. Den starter aldrig af sig selv.
+// "Overrask mig": Turenes billeder glider forbi vinduet, bremser og lander på en tur, man er klar til. Den starter aldrig af sig selv.
 // Hvilken tur der foreslås, står i js/data/forloeb/liste.js. js/karrusel.js giver vinduet pladsen og hvert billede (opdaterTure).
 // Billederne ligger i billeder/ture/<turens id>.jpg (KILDER.md) og hentes først, når de skal vises.
 
@@ -9,16 +9,16 @@ import { ROLIG } from './scene3d.js';
 import { forløbTaget, sidstTagetForløb } from './fremgang.js';
 import { FORLØB, næsteTur, overraskBlandt } from './data/forloeb/liste.js';
 
-const ANTAL = FORLØB.length;
-const LØBETID = 3.4; // s. Billederne lander efter ca. tre fjerdedele, for de bremser hele vejen
-const LANGSOMT = 7; // de sidste så mange skridt går så langsomt, at man kan nå at se turens eget billede
-// Turenes billeder er lavet til den gamle portal, så disse seks er for lyse ved siden af de andre vinduer (rettes, når de beskæres igen)
-const LYSE = new Set(['stenen-og-maanen', 'toner', 'ild3', 'land-med-huygens', 'staa-paa-maanerne', 'under-isen']);
+const LØBETID = 3.6; // s fra trykket, til billedet står i midten
+const SKRIDT = 18; // så mange billeder glider forbi. De bremser hele vejen, så de sidste kan ses hver for sig
+const BREMS = 2.2; // 2 er en jævn bremse, og 3 kryber for længe til sidst
+const FORSKELLIGE = 6; // så mange andre ture er med i løbet (de går igen), så der højst hentes syv billeder ad gangen
+const GLIMT = 650; // ms. Kanten lyser kort op, når billedet står stille (.landet i style.css)
 
 let rude = null; // vinduets billede (.verden-billede)
 let vist = null; // turen i vinduet
 let slags = ''; // "Næste tur", "Start her", "Tag igen" eller "Overraskelse" (står på turlinjens knap)
-let løb = null; // "Overrask mig" i gang: { fra, skridt, n, t, tur }
+let løb = null; // "Overrask mig" i gang: { bånd (turenes id i den rækkefølge, de glider forbi), n, t, tur }
 const billeder = new Map(); // turens id → <img> i vinduet
 
 export function lavTureBilleder(el) {
@@ -44,8 +44,7 @@ export function lavTureKnapper(visDialog) {
 
 // Kaldes, når menuen vises: en tur kan være taget siden sidst. Et løb, man gik fra, er stoppet
 export function startTure() {
-  løb = null;
-  rude.classList.remove('løber');
+  stopLøb();
   const sidst = sidstTagetForløb(FORLØB.map((f) => f.id));
   vist = sidst ? næsteTur(sidst, forløbTaget) : FORLØB[0];
   slags = !sidst ? 'Start her' : alleTureTaget() ? 'Tag igen' : 'Næste tur';
@@ -54,7 +53,7 @@ export function startTure() {
 
 export const alleTureTaget = () => FORLØB.every((f) => forløbTaget(f.id));
 
-// Turen i vinduet til turlinjens knap. Mens billederne skifter, er det stadig den forrige
+// Turen i vinduet til turlinjens knap. Mens billederne glider, er det stadig den forrige
 export const tureVist = () => ({ tur: vist, slags, løber: Boolean(løb) });
 
 // ---------- Billederne ----------
@@ -64,7 +63,6 @@ function hentBillede(id) {
     b = new Image();
     b.alt = '';
     b.draggable = false;
-    b.classList.toggle('lys', LYSE.has(id));
     b.addEventListener('load', () => { if (!løb && vist.id === id) visBillede(id); });
     b.src = `billeder/ture/${id}.jpg`;
     billeder.set(id, b);
@@ -74,16 +72,17 @@ function hentBillede(id) {
 }
 
 const klar = (b) => b.complete && b.naturalWidth > 0;
-const visKun = (b) => { for (const x of billeder.values()) x.classList.toggle('hentet', x === b); };
+const visKun = (...b) => { for (const x of billeder.values()) x.classList.toggle('hentet', b.includes(x)); };
 
 // Skifter kun til et billede, der er hentet, så vinduet aldrig er tomt undervejs
 function visBillede(id) {
   const b = hentBillede(id);
+  b.style.transform = '';
   if (klar(b)) visKun(b);
 }
 
 // ---------- "Overrask mig" ----------
-// Vælger en tur med det samme og lader billederne løbe hen til den
+// Vælger en tur med det samme og lader billederne glide hen til den
 export function overraskMig() {
   if (løb) return;
   const alle = overraskBlandt(forløbTaget);
@@ -91,37 +90,58 @@ export function overraskMig() {
   const valg = andre.length ? andre : alle;
   const tur = valg[Math.floor(Math.random() * valg.length)];
   if (ROLIG) { lander(tur); return; }
-  const fra = FORLØB.indexOf(vist);
-  const skridt = ((FORLØB.indexOf(tur) - fra + ANTAL) % ANTAL) + ANTAL; // en omgang gennem listen og hen til turen
   for (const [id, b] of billeder) if (id !== vist.id) { b.remove(); billeder.delete(id); } // dem fra sidste gang
-  løb = { fra, skridt, n: 0, t: 0, tur };
+  const med = FORLØB.filter((f) => f !== tur && f !== vist).map((f) => [Math.random(), f.id]).sort((a, b) => a[0] - b[0]).slice(0, FORSKELLIGE).map((x) => x[1]);
+  const bånd = [vist.id, ...Array.from({ length: SKRIDT - 1 }, (_, i) => med[i % FORSKELLIGE]), tur.id];
+  løb = { bånd, n: 0, t: 0, tur };
   rude.classList.add('løber');
-  for (let j = 0; j <= LANGSOMT; j++) hentBillede(FORLØB[(fra + skridt - j) % ANTAL].id);
+  rude.parentElement.classList.remove('landet');
+  for (const id of [tur.id, ...med]) hentBillede(id);
 }
 
 // Hvert billede fra ringens løkke. afstand: vinduets afstand fra pladsen forrest (i kort). synlig: så langt væk kan det ses
 export function opdaterTure(dt, afstand, synlig) {
   if (afstand < synlig + 0.1 && !billeder.has(vist.id)) visBillede(vist.id); // vinduet er på vej frem
   if (!løb || afstand > 0.6) return;
-  løb.t += dt;
-  const n = Math.round(løb.skridt * (1 - (1 - Math.min(1, løb.t / LØBETID)) ** 3)); // bremser hele vejen
-  if (n === løb.n) return;
-  løb.n = n;
-  lyd.tik();
-  if (n >= løb.skridt) {
+  løb.t += Math.max(0, dt); // browserens tidsstempel kan være lidt ældre end det forrige billedes
+  const x = SKRIDT * (1 - (1 - Math.min(1, løb.t / LØBETID)) ** BREMS); // så mange billeder er båndet rykket
+  if (løb.t >= LØBETID) {
     lander(løb.tur);
     lyd.tændes();
-  } else if (løb.skridt - n <= LANGSOMT) {
-    visBillede(FORLØB[(løb.fra + n) % ANTAL].id);
-  } else {
-    const andre = [...billeder.values()].filter((b) => klar(b) && !b.classList.contains('hentet'));
-    if (andre.length && n % 2) visKun(andre[n % andre.length]);
+    rude.parentElement.classList.add('landet');
+    setTimeout(() => rude.parentElement.classList.remove('landet'), GLIMT);
+    return;
   }
+  if (Math.round(x) !== løb.n) {
+    løb.n = Math.round(x);
+    lyd.tik();
+  }
+  // De to billeder, der er i vinduet nu: det ene er på vej ud til venstre, det næste kommer ind fra højre
+  // (lige før slutningen bliver x afrundet til SKRIDT, men der er ikke noget billede efter det sidste)
+  const i = Math.min(SKRIDT - 1, Math.floor(x));
+  const [ud, ind] = [påBåndet(i), påBåndet(i + 1)];
+  visKun(ud, ind);
+  if (ud) ud.style.transform = ud === ind ? '' : `translateX(${((i - x) * 100).toFixed(2)}%)`;
+  if (ind && ind !== ud) ind.style.transform = `translateX(${((i + 1 - x) * 100).toFixed(2)}%)`;
+}
+
+// Billedet på plads i på båndet. Er det ikke hentet, når det skal ind, får et andet pladsen, så vinduet ikke er tomt undervejs
+function påBåndet(i) {
+  const b = billeder.get(løb.bånd[i]);
+  if (i === SKRIDT || i === 0 || klar(b)) return b;
+  const andre = [...billeder.keys()].filter((id) => klar(billeder.get(id)));
+  if (andre.length) løb.bånd[i] = andre[i % andre.length];
+  return billeder.get(løb.bånd[i]);
+}
+
+// De andre billeder bliver, hvor de er (uden for vinduet), ellers står det forrige midt i vinduet, mens det toner ud
+function stopLøb() {
+  løb = null;
+  rude.classList.remove('løber');
 }
 
 function lander(tur) {
-  løb = null;
-  rude.classList.remove('løber');
+  stopLøb();
   vist = tur;
   slags = 'Overraskelse';
   visBillede(tur.id);

@@ -22,7 +22,7 @@ V = {
 }
 
 def lav(navn, v, ind):
-    b = Image.open(os.path.join(ind, f'{navn}.png')).convert('RGB')
+    b = v.get('billede') or Image.open(os.path.join(ind, f'{navn}.png')).convert('RGB')
     W = b.width
     halv = v['r'] * W / v['fyld']  # vinduets radius i det rå billede
     cx, cy = v['x'] * W, v['y'] * W

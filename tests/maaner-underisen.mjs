@@ -139,10 +139,16 @@ if (!process.argv.includes('--uden-browser')) {
   await f((t) => t.kameraFrem());
   const forfra = await f((t) => ({ m: t.modlys(), fokus: t.fokus(), europa: t.europaVist(), fontæner: t.fontænerVist() }));
   const sk3 = (await skilte()).map((s) => s.tekst);
+  // Først på pause, hvor kameraet stadig kan drejes: Før 24. december 2026 kom Så uden fontænerne
+  const tid = (id) => side.evaluate((id) => { const k = document.querySelector(`#solsystem [data-tid="${id}"]`); k.click(); return k.getAttribute('aria-pressed'); }, id);
+  const pause = await tid('pause');
   await f((t) => t.drejKamera([-0.85, 0, 0.5])); // (kameraet ser ca. 20° fra Solens retning, inden for de 30°)
   await spol(1);
   await vent((t) => t.fase() === 'så');
   const modlys = await f((t) => t.modlys());
+  const påPause = await f((t) => t.fontænerVist());
+  await tid('spil');
+  tjek('trin 3: også på pause er fontænerne fremme, når Så kommer', pause === 'true' && påPause, JSON.stringify([pause, påPause]));
   tjek('trin 3 (B13 og B20): fontænerne er skjult, mens man gætter, skiltet "Sydpolen" står i scenen, og efter modlyset er fontænerne der',
     !forfra.fontæner && sk3.includes('Sydpolen') && (await f((t) => t.fontænerVist())), JSON.stringify([forfra.fontæner, sk3]));
   tjek('trin 3: forfra er der ingen modlys, og Europa er skjult. Drejes kameraet om bag Enceladus, er trinet færdigt', forfra.fokus === 'enceladus' && !forfra.europa && forfra.m.cos < forfra.m.grænse && modlys.nået && modlys.cos > modlys.grænse, JSON.stringify([forfra, modlys]));

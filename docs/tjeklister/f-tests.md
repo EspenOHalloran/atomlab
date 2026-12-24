@@ -48,3 +48,4 @@
 - [ ] Et tjek af, at noget sker (fx at et træk drejer billedet), prøves med funktionen slået fra: Så skal det blive rødt (`byg-molekyler`, 23. december 2026).
 - [ ] Størrelser og pladser på noget, der toner eller glider ind, måles først, når animationerne er færdige (`getAnimations({ subtree: true })`), ikke efter en fast pause: Undervejs måles 44 px til 43,99998 (`opdagelser`, 23. december 2026).
 - [ ] "Der kommer ikke flere" (fx shadere) kræver mindst tre tegnede billeder uden nye, ikke kun et antal sekunder (`grafik`, 23. december 2026).
+- [ ] At en tur kører, betyder ikke, at scenen er hentet: Vent også på det, der måles (fx `synlig()`). Og læser testen "for tidligt", så prøv det samme på pause, før det kaldes testens fejl (`strom` og `maaner-underisen`, 24. december 2026).

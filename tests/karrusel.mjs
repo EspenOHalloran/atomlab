@@ -4,7 +4,7 @@
 // ✓ på en del og en verden, "Din fremgang" samlet under verdenerne, turlinjen (js/turlinje.js: den næste tur i verdenen forrest og
 // "Alle ture"), Ture (js/turekort.js: billedet, "Overrask mig" og knapperne) og "↺ Nulstil …" (kun turene eller alt),
 // rækkefølgen og kravene i js/data/forloeb/liste.js (i Node), og at de gamle kort, gule piller, underteksten og "Næste eventyr" er væk.
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { FORLØB, TUR_KRAV, forløbMed, næsteTur, overraskBlandt, tureIVerden, turKlar, turTilVerden } from '../js/data/forloeb/liste.js';
 import { byggede } from '../js/data/opdagelser.js';
@@ -21,15 +21,17 @@ const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', '
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
 const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 31; // rettes, når der kommer en ny tur
+const ANTAL_TURE = 33; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
   const ider = (l) => l.map((f) => f.id);
   const alle = () => true;
   const billede = (id) => new URL(`../billeder/ture/${id}.jpg`, import.meta.url);
-  const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000);
-  tjek('Ture: alle ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
+  // Størrelsen står i JPEG-filens SOF-blok (FFC0 eller FFC2): højde og bredde fem byte efter
+  const mål = (f) => { const b = readFileSync(f); for (let i = 2; i < b.length - 9; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] === 0xc0 || b[i + 1] === 0xc2) return `${b.readUInt16BE(i + 7)}×${b.readUInt16BE(i + 5)}`; return '?'; };
+  const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000 || mål(billede(id)) !== '512×512');
+  tjek('Ture: alle ture har et billede på højst 90 KB, beskåret til vinduet (512×512, billeder/ture/lav_ture.py)', dårlige.length === 0, dårlige.join());
   const mangler = LISTEN.filter((v) => { const f = new URL(`../billeder/verdener/${v.id}.webp`, import.meta.url), ord = v.tekst?.split(' ').length; return !(ord >= 3 && ord <= 8) || (v.id !== 'ture' && (!existsSync(f) || statSync(f).size > 30000)); });
   tjek('verdenerne: hver har en kort linje (3-8 ord) og et billede på højst 30 KB (Ture bruger turenes)', mangler.length === 0, mangler.map((v) => v.id).join());
   tjek(`turene: ${ANTAL_TURE}, hver én gang, og alle står i en verden`, FORLØB.length === ANTAL_TURE && new Set(ider(FORLØB)).size === ANTAL_TURE && VERDENER.flatMap((v) => tureIVerden(v)).length === ANTAL_TURE);
@@ -48,7 +50,7 @@ const ANTAL_TURE = 31; // rettes, når der kommer en ny tur
   const taget = ['foerste-atom'];
   let klar = true;
   while (taget.length < ANTAL_TURE && klar) { const n = næsteTur(taget.at(-1), (id) => taget.includes(id)); klar = turKlar(n, (id) => taget.includes(id)) && !taget.includes(n.id); taget.push(n.id); }
-  tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur('lige-hurtigt', alle).id === 'foerste-atom', taget.join());
+  tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur(FORLØB.at(-1).id, alle).id === FORLØB[0].id, taget.join());
 }
 
 const størrelser = [
@@ -246,7 +248,9 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction((id) => window.atomlabTest.karrusel.ture().billede === `billeder/ture/${id}.jpg`, næste, { timeout: RINGEN, polling: 100 }).catch(() => {});
   const n = await tureNu();
   tjek(`${navn}: Ture har tre knapper, og vinduet og turlinjen viser den samme tur (og "Alle ture" står kun ét sted)`, n.knapper === 'overrask,ture,fremgang' && n.tur === næste && n.billede?.includes(næste) && n.linje.startsWith(`Næste tur:${forløbMed(næste).titel}`) && n.alle !== 'visible', JSON.stringify(n));
-  await p.click('[data-ture="overrask"]');
+  // Det første billede kan have et tidsstempel, der er lidt ældre end det forrige (dt < 0). Det må ikke stoppe løbet
+  const ældre = await p.evaluate(async () => { const T = await import('/js/turekort.js'); document.querySelector('[data-ture="overrask"]').click(); try { T.opdaterTure(-0.004, 0, 1.6); return ''; } catch (e) { return e.message; } });
+  tjek(`${navn}: "Overrask mig" tåler et billede med et for gammelt tidsstempel`, ældre === '', ældre);
   const undervejs = await tureNu();
   await landet();
   await p.waitForFunction(() => window.atomlabTest.karrusel.ture().billede?.includes(document.querySelector('.tur-start').dataset.tur), null, { timeout: RINGEN, polling: 100 }).catch(() => {});
@@ -254,6 +258,12 @@ for (const [navn, opts] of størrelser) {
   const kanVælges = overraskBlandt((id) => ['foerste-atom', 'overblik'].includes(id)).map((f) => f.id);
   tjek(`${navn}: "Overrask mig" lander på en ny tur, man er klar til, og den starter ikke selv`, undervejs.løber && undervejs.tur === næste && o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== næste && o.linje.startsWith(`Overraskelse:${forløbMed(o.tur).titel}`)
     && o.billede.includes(o.tur) && o.hash === '', JSON.stringify([undervejs, o]));
+  // Kun turens eget billede står i vinduet bagefter (det forrige må ikke blive stående midt i, mens det toner ud)
+  const midtI = await p.evaluate(() => [...document.querySelectorAll('.verden-ture img')].filter((x) => !x.style.transform || Math.abs(parseFloat(x.style.transform.slice(11))) < 5).map((x) => x.getAttribute('src')));
+  tjek(`${navn}: ... og kun dens billede står midt i vinduet`, midtI.length === 1 && midtI[0] === o.billede, midtI.join());
+  // På en langsom enhed er hvert billede 0,05 s. 72 af dem giver 3,599999999999995 s, og så må båndet ikke søge efter et billede efter det sidste
+  const langsom = await p.evaluate(async () => { const T = await import('/js/turekort.js'); document.querySelector('[data-ture="overrask"]').click(); try { for (let i = 0; i < 73; i++) T.opdaterTure(0.05, 0, 1.6); return T.tureTest().løber ? 'løber stadig' : ''; } catch (e) { return e.message; } });
+  tjek(`${navn}: "Overrask mig" lander også, når hvert billede tager 0,05 s`, langsom === '', langsom);
   // Går man fra menuen midt i det, er det stoppet, når man kommer igen
   await p.click('[data-ture="overrask"]');
   await p.evaluate(() => { document.querySelector('.tur-start').click(); });
@@ -281,7 +291,7 @@ for (const [navn, opts] of størrelser) {
     nulstil: (() => { const d = document.querySelector('#dinFremgang .dialog').getBoundingClientRect(), k = document.getElementById('nulstilKnap').getBoundingClientRect(); return k.height >= 44 && k.bottom < d.bottom && document.getElementById('nulstilValg').hidden; })(),
   }));
   tjek(`${navn}: "↺ Nulstil …" kan ses øverst uden at rulle`, ture.nulstil);
-  tjek(`${navn}: "Alle ture" har alle ture og de syv bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 7 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
+  tjek(`${navn}: "Alle ture" har alle ture og de otte bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 8 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
     && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
   await p.keyboard.press('Escape');
   await p.click('.menu-ikon[data-verden="elektricitet"]');
