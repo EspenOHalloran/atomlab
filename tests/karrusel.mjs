@@ -266,7 +266,7 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: "Overrask mig" lander også, når hvert billede tager 0,05 s`, langsom === '', langsom);
   // Går man fra menuen midt i det, er det stoppet, når man kommer igen
   await p.click('[data-ture="overrask"]');
-  await p.evaluate(() => { document.querySelector('.tur-start').click(); });
+  await p.evaluate(() => { document.querySelector('.tur-start').click(); document.querySelector('.verden-ture').click(); });
   const stadig = await tureNu();
   await p.evaluate(() => { location.hash = '#ordbog'; });
   await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult'));
@@ -274,7 +274,7 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
   await venMidt('ture');
   const ryddet = await tureNu();
-  tjek(`${navn}: mens billederne skifter, starter knappen ingen tur, og går man fra menuen, er det stoppet bagefter`, stadig.løber && stadig.hash === '' && !ryddet.løber && !(await p.evaluate(() => document.querySelector('.turlinje.løber, .verden-billede.løber'))), JSON.stringify([stadig, ryddet]));
+  tjek(`${navn}: mens billederne skifter, starter hverken knappen eller vinduet en tur, og går man fra menuen, er det stoppet bagefter`, stadig.løber && stadig.hash === '' && !ryddet.løber && !(await p.evaluate(() => document.querySelector('.turlinje.løber, .verden-billede.løber'))), JSON.stringify([stadig, ryddet]));
   await landet();
   await p.click('.tur-start');
   // Delen skal være hentet og vist, for først da huskes den som den sidste (før stod man så ved turens verden)
@@ -282,6 +282,63 @@ for (const [navn, opts] of størrelser) {
   await p.evaluate(() => { location.hash = ''; });
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
   tjek(`${navn}: knappen starter turen, og bagefter kommer man tilbage til Ture (forsidens fund 9)`, inde && (await venMidt('ture')) === 'ture', `${inde} ${await midt()}`);
+  await landet();
+  // Vinduet: et tryk starter turen på knappen (24. december 2026), men et træk gør ikke, og de andre verdeners vinduer gør ingenting
+  const rund = (id) => `#menu .verden[data-verden="${id}"] .verden-rund`;
+  const tryk = (id) => (opts.hasTouch ? p.tap(rund(id), { force: true }) : p.click(rund(id), { force: true })); // vinduet svæver
+  const iMenuen = () => p.evaluate(() => new Promise((f) => { requestAnimationFrame(() => requestAnimationFrame(() => f(location.hash === '' && !document.getElementById('menu').classList.contains('skjult')))); }));
+  const v = await p.locator(rund('ture')).boundingBox();
+  const [vx, vy] = [v.x + v.width / 2, v.y + v.height / 2];
+  const trækket = [];
+  for (const [dx, dy] of [[v.width * 0.12, 0], [0, v.height * 0.35]]) {
+    await p.mouse.move(vx, vy);
+    await p.mouse.down();
+    await p.mouse.move(vx + dx, vy + dy, { steps: 6 });
+    await p.waitForTimeout(250);
+    await p.mouse.up();
+    trækket.push(await iMenuen());
+    await landet();
+  }
+  // Nogle browsere sender klikket til vinduet selv efter et træk
+  trækket.push(await p.evaluate(([s, x, y]) => {
+    const el = document.querySelector(s), send = (type, cx) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, isPrimary: true, button: 0, clientX: cx, clientY: y, bubbles: true }));
+    send('pointerdown', x); send('pointermove', x + 20); send('pointermove', x); send('pointerup', x); // tilbage igen, så ringen ikke får fart
+    el.click();
+    return location.hash === '';
+  }, [rund('ture'), vx, vy]));
+  await landet();
+  tjek(`${navn}: et træk, der slutter på Tures vindue, starter ingen tur`, trækket.every(Boolean) && (await midt()) === 'ture', trækket.join());
+  const andreVerdener = [];
+  for (const id of navn === 'pc' ? VERDENER.slice(0, -1) : ['kerner', 'biblioteket']) {
+    await p.click(`.menu-ikon[data-verden="${id}"]`);
+    await venMidt(id);
+    await landet();
+    await tryk(id);
+    if (!(await iMenuen()) || (await midt()) !== id) andreVerdener.push(id);
+  }
+  tjek(`${navn}: et tryk på en anden verdens vindue forrest gør ingenting`, andreVerdener.length === 0, andreVerdener.join());
+  await tryk('ture'); // står til siden for Biblioteket
+  tjek(`${navn}: står Ture til siden, drejer et tryk den kun frem`, (await venMidt('ture')) === 'ture' && (await iMenuen()), await midt());
+  await landet();
+  if (navn === 'pc') {
+    // Hånden og den lysere kant, kun når Ture er forrest, og "Overrask mig" ikke er i gang
+    const stil = () => p.evaluate((s) => { const c = getComputedStyle(document.querySelector(s)); return `${c.cursor} ${c.boxShadow.includes('0px 0px 0px 3px')}`; }, rund('ture'));
+    const venStil = (s) => p.waitForFunction(([q, x]) => { const c = getComputedStyle(document.querySelector(q)); return `${c.cursor} ${c.boxShadow.includes('0px 0px 0px 3px')}` === x; }, [rund('ture'), s], { timeout: 15000, polling: 100 }).then(() => true, () => false);
+    await p.mouse.move(vx, vy);
+    const over = await venStil('pointer true');
+    await p.evaluate(() => document.querySelector('[data-ture="overrask"]').click());
+    const løber = await venStil('default false');
+    tjek('pc: musen over Tures vindue giver en hånd og en lysere kant, men ikke under "Overrask mig"', over && løber, `${over} ${løber} ${await stil()}`);
+    await landet();
+  }
+  const påKnappen = await p.evaluate(() => document.querySelector('.tur-start').dataset.tur);
+  await tryk('ture');
+  const fraVinduet = await p.waitForFunction((d) => location.hash === `#${d}` && document.querySelector(`#${d}.i-forløb .forløb-linje`) && localStorage.getItem('atomlabSidsteDel') === d, forløbMed(påKnappen).del, { timeout: 60000, polling: 100 }).then(() => true, () => false);
+  const turen = await p.evaluate(() => document.querySelector('.i-forløb .forløb-linje')?.textContent ?? '');
+  tjek(`${navn}: et tryk i Tures vindue starter turen på knappen`, fraVinduet && turen.includes(forløbMed(påKnappen).titel), `${påKnappen} ${turen.slice(0, 120)}`);
+  await p.evaluate(() => { location.hash = ''; });
+  await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
+  await venMidt('ture');
   await landet();
   await p.click('[data-ture="ture"]');
   const ture = await p.evaluate(() => ({
