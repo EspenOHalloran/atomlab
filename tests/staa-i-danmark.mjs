@@ -43,8 +43,6 @@ const lager = (side) => side.evaluate(async () => { const { verden: { renderer }
 
 await Promise.all([(async () => {
   const side = await åbn();
-  await vælg(side, 'aarstider'); await vælg(side, 'formoerkelser');
-  const før = await lager(side);
   await vælg(side, 'aarstider');
   const lysFør = await lys(side);
   await ned(side);
@@ -56,10 +54,14 @@ await Promise.all([(async () => {
   await side.click('#solsystem .bjælke-handling:has-text("Tilbage til Jorden")');
   await side.evaluate(() => atomlabTest.solsystem.spol(2));
   tjek('tilbage ved Jorden: lamperne, himlens lys og skyggerne er som før', !(await haven(side)).inde && (await lys(side)) === lysFør, `${lysFør} / ${await lys(side)}`);
-  await ned(side);
-  await vælg(side, 'formoerkelser'); // (forlader Årstiderne, mens man står i haven)
+  // (det måles fra første til andet besøg i haven, for Jordens egne billeder hentes undervejs og bliver liggende)
+  await ned(side); await vælg(side, 'formoerkelser'); // (forlader Årstiderne, mens man står i haven)
+  const før = await lager(side);
+  await vælg(side, 'aarstider'); await ned(side);
+  const inde = await lager(side);
+  await vælg(side, 'formoerkelser');
   const efter = await lager(side);
-  tjek('alt frigives, når man forlader Årstiderne, og lyset er som før', efter.geometries <= før.geometries && efter.textures <= før.textures && (await lys(side)) === lysFør && await side.evaluate(() => !document.querySelector('.haven-sky')), JSON.stringify([før, efter]));
+  tjek('alt frigives, når man forlader Årstiderne, og lyset er som før', efter.geometries <= før.geometries && efter.textures <= før.textures && inde.geometries > før.geometries && (await lys(side)) === lysFør && await side.evaluate(() => !document.querySelector('.haven-sky')), JSON.stringify([før, efter]));
 })(), (async () => {
   const side = await åbn({ hold: true });
   await vælg(side, 'aarstider');
