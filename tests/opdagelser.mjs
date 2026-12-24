@@ -2159,8 +2159,9 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
     set.join(' ') === '1(1)(1) 2(2)(2) 3(2,1)(2,1) 4(2,2)(2,2) 5(2,3)(2,3) 6(2,4)(2,4) 7(4,3)(2,5) 8(4,2,2)(2,6) 9(4,4,1)(2,7) 10(8,2)(2,8) 11(8,2,1)(2,8,1)' && mærker === '✓✓✓✓✓✓≠≠≠≠≠' && /de seks første/.test(alle) && /possible/.test(kort) && væk, JSON.stringify({ set, mærker, alle, kort, væk }));
   await ctx.close();
 }
-// Det samme med fingeren og "reducer bevægelse": arkene er ikke klippet af, og elektronerne står på plads med det samme
-await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
+// Det samme med fingeren og "reducer bevægelse": arkene er ikke klippet af, og elektronerne står på plads med det samme.
+// På 740×360 er der ikke plads til alle tre citater, så dér ruller arket for sig selv med "mere ↓"
+await Promise.all([[844, 390], [360, 640], [740, 360]].map(async ([width, height]) => {
   const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
   const O = (f, a) => page.evaluate(f, a);
   await vent(page, påHylden, null, 15000);
@@ -2170,9 +2171,11 @@ await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
   await vent(page, () => atomlabTest.opdagelser.scene()?.ark);
   const se = () => O(() => {
     const ramme = document.querySelector('#opdBog .bog-ramme'), a = document.querySelector('#opdBog .bs-ark'), r = a.getBoundingClientRect(), f = ramme.getBoundingClientRect();
-    return { mærke: a.querySelector('.bp-maerke').textContent, klippet: a.scrollHeight - a.clientHeight, bred: Math.max(ramme.scrollWidth - ramme.clientWidth, a.scrollWidth - a.clientWidth), top: r.top >= f.top - 1, hel: r.bottom <= f.bottom + 1,
+    const t = document.querySelector('#opdBog .bs-tekst');
+    return { mærke: a.querySelector('.bp-maerke').textContent, klippet: a.scrollHeight - a.clientHeight, ruller: atomlabTest.opdagelser.rulning().some((x) => x.hvor === 'bs-billede' && x.ned), bred: Math.max(...[ramme, a, t].map((e) => e.scrollWidth - e.clientWidth)), top: r.top >= f.top - 1, hel: r.bottom <= f.bottom + 1,
       små: [...document.querySelectorAll('#opdBog .bog-sider-opslag button')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.height < 43.5 || q.width < 43.5); }).map((e) => e.textContent) };
   });
+  await toBilleder(page);
   const ordene = await se();
   await page.tap('#opdBog .bp-citat[data-sted="faldet"]');
   const dansk = await O(() => document.querySelector('#opdBog .bs-dansk').textContent);
@@ -2184,7 +2187,7 @@ await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
   await page.tap('#opdBog [data-nr="8"]');
   const ilt = await O(() => atomlabTest.opdagelser.scene().ark().tilstand());
   tjek(`Bohrs artikel på ${width}×${height} med "reducer bevægelse": begge ark siger "Vores opsætning", er ikke klippet af eller for brede, begynder øverst, ringene ses hele, knapperne er mindst 44 px, og et tryk på den inderste ring giver 2 og 8 med det samme`,
-    [ordene, ringene].every((s) => s.mærke === 'Vores opsætning, ikke et foto' && s.klippet <= 1 && s.bred <= 1 && s.top && !s.små.length) && ringene.hel && /mindre og mindre baner/.test(dansk) && efter.løst && efter.u === 1 && efter.idag.join() === '2,8' && ilt.idag.join() === '2,6' && ilt.bohr.join() === '4,2,2', JSON.stringify({ ordene, ringene, dansk, efter, ilt }));
+    [ordene, ringene].every((s) => s.mærke === 'Vores opsætning, ikke et foto' && (s.klippet <= 1 || (width === 740 && s.ruller)) && s.bred <= 1 && s.top && !s.små.length) && ringene.hel && /mindre og mindre baner/.test(dansk) && efter.løst && efter.u === 1 && efter.idag.join() === '2,8' && ilt.idag.join() === '2,6' && ilt.bohr.join() === '4,2,2', JSON.stringify({ ordene, ringene, dansk, efter, ilt }));
   await ctx.close();
 }));
 // Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser alle tre trin uden bevægelse, og båndene og stregernes navne er i billedet
