@@ -62,7 +62,6 @@ export function start({ kort = false, åbn }) {
   verden.opdateringer.add(opdater);
   addEventListener('keydown', vedTast, true);
   addEventListener('pointermove', rørt);
-  addEventListener('resize', vedStørrelse);
   document.addEventListener('visibilitychange', vedSkjult);
   skift(0, new Promise((r) => { vedStart = r; }));
 }
@@ -77,7 +76,6 @@ export function stop() {
   verden.opdateringer.delete(opdater);
   removeEventListener('keydown', vedTast, true);
   removeEventListener('pointermove', rørt);
-  removeEventListener('resize', vedStørrelse);
   document.removeEventListener('visibilitychange', vedSkjult);
   lås?.release?.().catch(() => {});
   lås = null;
@@ -399,8 +397,6 @@ function tegnKamera(s, t, dt = 0) {
   if (dt > 0 && sidsteR) fart = Math.log(sidsteR / v.r) / dt;
   sidsteR = v.r;
 }
-
-function vedStørrelse() { if (el && !el.kopi.hidden) el.kopi.getContext('2d').imageSmoothingEnabled = true; }
 
 // ---------- Hentning på forhånd ----------
 // Delene hentes og bygges, når den første scene står klar bag startkortet (og videre under de første scener), én ad gangen i pauserne.

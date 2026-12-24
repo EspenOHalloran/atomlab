@@ -136,7 +136,7 @@ Løftene kan laves bagefter eller samtidig. Turen viser dem af sig selv, når de
 | Stearin og kroppen har begge carbon, hydrogen og oxygen | [fakta-ild.md](fakta-ild.md) (stearinsyre, C₁₈H₃₆O₂) |
 | Enceladus' fontæner kommer fra et hav under isen | [fakta-maaner-liv.md](fakta-maaner-liv.md) |
 
-Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`.
+Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
 
 **Fælder:**
 - **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.
