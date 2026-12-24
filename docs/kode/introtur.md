@@ -5,7 +5,7 @@
 ## Filerne
 - `js/introtur.js`: motoren. Hentes kun, når turen startes. `start({ kort, åbn })`, `stop()` og `testAdgang()`.
 - `js/data/introtur.js`: scenerne (`KORT`, `LISTER`) og slutkortet (`SLUT`). Felterne er forklaret øverst i filen.
-- `introtur.css`: stilarket, som motoren selv henter. Delenes paneler er skjult, men har stadig deres plads, for delene måler på dem.
+- `introtur.css`: stilarket, som motoren selv henter. Delenes "Henter …"-bjælke er væk (turen har sin egen linje). Delenes paneler er skjult, men har stadig deres plads, for delene måler på dem.
 - `js/introflag.js`: `introKører()`. Mens den er sand, starter ingen ture (`starterSelv`), guider eller beskeder, og intet gemmes (`fremgang.js`, `guide.js`, "set" i `faenomenskaerm.js`, den sidste del i `main.js`, og panelerne i `paneler.js`: turen er ikke "første gang"). **Ny gemning i en del?** Så skal den også spørge `introKører()`. Testen sammenligner hele localStorage før og efter.
 
 ## Startkortet og hentningen på forhånd
@@ -26,7 +26,7 @@
 
 | Scene | Dør | Hvad den gør |
 |---|---|---|
-| Flammen | `js/ild.js` | Rummets lys skrues ned, billedet er sort i `mørkt` sekunder, og flammen tændes efter `tændes`. Følger Ilds bord (det gamle eller `?ildbord=blender`), for målene er de samme. `slut()` sætter lyset tilbage |
+| Flammen | `js/ild.js` | Rummets lys skrues ned, billedet er sort i `mørkt` sekunder, og flammen tændes efter `tændes`. Bordet er det fra Blender (`?ildbord=gammel` giver det gamle, målene er de samme). `slut()` sætter lyset tilbage |
 | DNA | `js/liv.js` | Atomerne med det samme (`gåTil('atomer')`), ingen toning til bånd |
 | Stjernen | `js/fusion.js` | Tre låste heliumkerner bliver til carbon på faste tidspunkter (`møde`, `carbon`). Temperaturen stilles til 45, så farven er gylden, og de andre kerner ikke selv smelter sammen. De andre kerner starter ikke foran `NÆR` (kameraets side) og glider ud af midten, set fra kameraet (`gørPlads`), så de aldrig dækker carbonkernen. Glimtet er mindre og kortere end i Stjerneovnen. `slut()` sætter ovnen tilbage |
 | Supernova | `js/kosmos/supernova.js` | Stjernen synker sammen og eksploderer efter `bum` sekunder, uden snit og lag. Scenen venter, til skyens kort er tegnet ([supernova.md](supernova.md)) |
@@ -42,7 +42,7 @@ Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lys
 - `verden.stille`: turens pause (`dt` er 0 for alt).
 
 ## Værktøjer
-- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `MERE='&ildbord=blender'` foran lægger noget til adressen.
+- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `MERE='&ildbord=gammel'` foran lægger noget til adressen.
 - `node tests/vaerktoejer/introtur-film.mjs [størrelse]`: hele turen som billeder, ventetiderne, de hentede filer og et tjek for sorte blink. Med tre scener i `lille` tog den ca. et minut.
 - `node tests/vaerktoejer/introtur-ark.mjs [pc|tablet|hoejkant|telefon] [rolig]`: hele turen i ét ark (startkortet, to billeder af hver scene og slutkortet) på 1-3 minutter. `rolig` er "reducer bevægelse". Tag det ark, før en ændret scene merges.
 

@@ -410,11 +410,11 @@
   - *Spørg bagefter:* Hvorfor er skyggen så lang om vinteren? Gå ud midt på dagen, og mål hans egen skygge (kig aldrig på Solen).
   - *Mål på Tab A11 (en anden gang, uden ham):* https://espenohalloran.github.io/atomlab/?maal#solsystem. Tryk "Nulstil" før og "Kopiér" efter hver af de tre: dykket, 10 s med fingeren frem og tilbage på datoen, og 10 s, hvor haven står stille.
   - *Godt nok:* Han kan sige, at skyggen er lang, fordi Solen står lavt. Mindst ca. 30 billeder/s, mens man trækker, og ca. 60, når haven står stille.
-- **80. Ilds bord fra Blender (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [ildbord.jpg](blender-proeve/ildbord.jpg) og [dommen](plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026).*
-  - *Hvor:* Det nye: https://espenohalloran.github.io/atomlab/?maal&ildbord=blender#ild. Det, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#ild.
+- **80. Ilds bord fra Blender (Tab A11, ca. 5 min):** *Status prøve. Alle får det nu (jeres valg 24. december 2026). Tilbage er at se, om det kører glat på tabletten. Se billedet [ildbord.jpg](blender-proeve/ildbord.jpg) og [dommen](plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026).*
+  - *Hvor:* Det nye: https://espenohalloran.github.io/atomlab/?maal#ild. Det gamle: https://espenohalloran.github.io/atomlab/?maal&ildbord=gammel#ild.
   - *Gør i begge:* Ved stearinlyset: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Det samme ved gasbrænderen og ved gryden (sidste trin i turen "Sluk den!").
   - *Se efter:* Hakker det, når I drejer? Kan I se, at luftringen er åben? Hvor længe står der "Henter bordet …" første gang?
-  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Svar "ja" eller "nej" til, om det nye skal være det, alle får (eller "kun på pc").
+  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Hakker det nye, så skriv "kun på pc", så får tabletten det gamle igen (en lille ændring).
 - **82. Introturen, den korte udgave (Tab A11 begge veje og pc'en, ca. 5 min, gerne hele familien):** *Status prøve. Kun på sit eget link, til I har set den. Den er kun set i testbrowseren uden grafikkort.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#introtur:kort. Vent et halvt minut på startkortet første gang, så meget som muligt er hentet, og tryk "Start".
   - *Gør:* Se den uden at røre skærmen. Se den så igen med "Se den igen", og drej tabletten på højkant.

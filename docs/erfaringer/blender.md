@@ -51,6 +51,8 @@
 - **Mål tiden pr. billede med kun én fane** (`TID=1` i `ild-billeder.mjs`), og mindst to gange. Med to faner kan tallene ikke bruges.
 
 ## Faldgruber
+- **Hvor to former går ind i hinanden, bliver kanten mørk og takket** (brænderens fod i Ild, 24. december 2026): Punkterne inde i den anden form har udsynet 0, og det smitter ud i de trekanter, man ser. Giv dem naboernes udsyn (`uden_skjulte` i `billeder/ild/lav_ildbord.py`). Og lad et rør ende mod en stejl side: Løber det ind over en skrå flade, bliver det til en spids.
+- **Introturen skal ikke vise delens "Henter …"** (24. december 2026): Delens bjælke ligger uden for delens skærm, så den blev ikke skjult med panelerne. Prøv introturen med filen holdt tilbage, når en del i den får en model.
 - **En sort ting foran en mørk himmel er væk.** Et svagt skær i kanten gør, at man kan se, at den er sort.
 - **Se også scenen dér, hvor lampen skifter karakter** (vægtløshed): Lyset på tingene var stadig gult, selv om flammen var blå.
 - **Udsynet i en skjult ende smitter:** Slangens punkter inde i hanen fik udsynet 0, og derfor blev stykket udenfor sort. Del formen, hvor noget sidder udenpå.

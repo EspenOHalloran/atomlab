@@ -21,7 +21,7 @@ Navngiv chatten "Orkestrator · 24. december (33)". Læs [prompt-orkestrator.md]
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
 ## Kører (kl. ca. 14.40, alle tre pladser er brugt)
-- **Molekyler · Ilds bord til alle:** session_01VDmQu9KJTZdfLLxHEtc8u1, `claude/ild-til-alle` (high, [prompten](prompt-ild-blender-4.md)). Skriv til brugeren, når det er ude.
+- **Molekyler · Ilds bord til alle:** session_01VDmQu9KJTZdfLLxHEtc8u1, `claude/ild-til-alle` (high, [prompten](arkiv/prompt-ild-blender-4.md)). Skriv til brugeren, når det er ude.
 - **Videnskabsfolkene · Curie C1, forsiden:** session_01VDmQuBL7t8Jjg7UE6hmvRN, `claude/curie-c1` (high). Den skriver selv prompten til C2 (`docs/prompt-curie-3.md`, xhigh).
 - **Solsystemet · Jorden tæt på Mars, Gale:** session_01VDmQuBm8nTbnTptjQ8RAHi, `claude/mars-jord-gale` (xhigh, [prompten](prompt-mars-jord.md)).
 - **Merget af (32):** Bohr B8 (#996, bogen er hel), Curies fakta og drejebog (#998 og #999), Jezero (#1000, billedet er vist, nr. 83) og Blender-modeller på et langsomt net (#1001).

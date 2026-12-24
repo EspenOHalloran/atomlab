@@ -1,6 +1,8 @@
 # Prompt: Ilds bord fra Blender til alle (4)
 
-*Skrevet 24. december 2026 af session 3. **I har sagt ja 24. december 2026: "Ilds bord til alle", altså også på tabletten** ([dommen](plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026), nr. 80 i [Ikke afprøvet](ikke-afproevet.md)). Lille opgave, én PR. **Model: Opus. Effort: høj.** Spor: Molekyler.*
+**Brugt og færdig 24. december 2026.** Status står i [molekyler.md](../lige-nu/molekyler.md).
+
+*Skrevet 24. december 2026 af session 3. **I har sagt ja 24. december 2026: "Ilds bord til alle", altså også på tabletten** ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026), nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Lille opgave, én PR. **Model: Opus. Effort: høj.** Spor: Molekyler.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Molekyler · Ilds bord til alle". Brugeren har sagt ja til Ilds bord fra Blender. Læs `docs/prompt-ild-blender-4.md`, afsnittet "Bordet fra Blender" i `docs/kode/ild.md` og "Når den nye bliver den, alle får" i `docs/erfaringer/blender.md`. Følg listen, og kør `/faerdig`.
