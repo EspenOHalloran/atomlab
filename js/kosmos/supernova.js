@@ -3,7 +3,8 @@
 
 import * as THREE from 'three';
 import { kontakt, gå } from '../sideknap.js';
-import { stjerne, stjerneTid, glød, prikSky, KVALITET } from './faelles.js';
+import { stjerne, stjerneTid, glød, prikSky, skærTekstur, KVALITET } from './faelles.js';
+import { lavSupernovaSky } from './supernovasky.js';
 
 const R = 6; // stjernens radius
 // Lagene udefra og ind: navn, ydre radius, farve
@@ -109,34 +110,11 @@ export default {
     const nRetning = Array.from({ length: NN }, () => new THREE.Vector3().randomDirection());
     del.add(neutrinoer);
 
-    // Resterne: gas i klumper og tråde i lagenes farver
-    const ND = Math.round(2600 * KVALITET);
-    const klumper = Array.from({ length: 120 }, () => new THREE.Vector3().randomDirection());
-    const dLag = new Uint8Array(ND);
-    const dStart = new Float32Array(ND * 3);
-    const dFart = new Float32Array(ND * 3);
-    const lagFarver = LAG.map((l) => new THREE.Color(l[2]));
-    const rest = prikSky(ND, 0.6, (i, c) => {
-      // flest partikler i de ydre lag
-      const r = Math.random();
-      const lag = r < 0.34 ? 0 : r < 0.6 ? 1 : r < 0.74 ? 2 : r < 0.86 ? 3 : r < 0.93 ? 4 : r < 0.98 ? 5 : 6;
-      dLag[i] = lag;
-      c.copy(lagFarver[lag]).multiplyScalar(1.6);
-    });
-    rest.visible = false;
-    del.add(rest);
-    const dPos = rest.geometry.attributes.position.array;
-    const dFarve = rest.geometry.attributes.color.array;
-    const dFarveStart = dFarve.slice();
-    const tåger = [];
-    for (let i = 0; i < 40; i++) {
-      const t = glød(lagFarver[i % 5].clone().multiplyScalar(0.9), 4, 0);
-      t.userData.retning = klumper[i * 2];
-      t.userData.fart = 4 + Math.random() * 4;
-      del.add(t);
-      tåger.push(t);
-    }
+    // Gassen, der bliver kastet ud: skaller af tynde tråde i lagenes farver (en shader, supernovasky.js)
+    const sky = lavSupernovaSky(LAG);
+    del.add(sky.gruppe);
     const lysglimt = glød(new THREE.Color(2.2, 1.9, 1.6), 40, 0);
+    lysglimt.material.map = skærTekstur(); // (toner ud uden en kant, man kan se)
     del.add(lysglimt);
 
     // Neutronstjernen, der bliver tilbage
@@ -180,12 +158,11 @@ export default {
     function nulstil() {
       t = -1;
       trin = 0;
-      rest.visible = false;
+      sky.gruppe.visible = false;
       neutrinoer.visible = false;
       neutronstjerne.visible = false;
       chok.material.opacity = 0;
       lysglimt.material.opacity = 0;
-      for (const tå of tåger) tå.material.opacity = 0;
       kerne.scale.setScalar(1);
       snit.scale.setScalar(1);
       hel.scale.setScalar(1);
@@ -210,26 +187,13 @@ export default {
       trin = 3;
       opdaterVisning();
       chok.material.opacity = 0;
-      // Gassen starter, hvor lagene var, og flyver ud i klumper
-      const hjælp = new THREE.Vector3();
-      for (let i = 0; i < ND; i++) {
-        const lag = dLag[i];
-        const ydreR = LAG[lag][1], indreR = LAG[lag + 1]?.[1] ?? 0.2;
-        const retning = klumper[(Math.random() * klumper.length) | 0].clone().add(hjælp.randomDirection().multiplyScalar(0.06 + Math.random() * 0.16)).normalize();
-        const r = indreR + Math.random() * (ydreR - indreR);
-        const fart = (2.5 + Math.random() * 3.5) * (0.55 + (r / R) * 0.7);
-        dStart[i * 3] = retning.x * r;
-        dStart[i * 3 + 1] = retning.y * r;
-        dStart[i * 3 + 2] = retning.z * r;
-        dFart[i * 3] = retning.x * fart;
-        dFart[i * 3 + 1] = retning.y * fart;
-        dFart[i * 3 + 2] = retning.z * fart;
-      }
-      dPos.set(dStart);
-      rest.visible = true;
+      // Gassen starter, hvor lagene var
+      sky.forbered(true); // (er kortet over trådene ikke færdigt endnu, tegnes resten nu)
+      sky.gruppe.rotation.set(Math.random() * 6.28, Math.random() * 6.28, 0); // to eksplosioner er ikke ens
+      sky.opdater(0);
+      sky.gruppe.visible = true;
       neutronstjerne.visible = true;
       effekter.glimt(new THREE.Vector3(), 18, new THREE.Color(2.4, 2.1, 1.7), 1.4);
-      effekter.bølge(new THREE.Vector3(), 34, new THREE.Color(2.6, 1.6, 0.9), 2.2);
       lyd.eksplosion();
       kamera({ radius: 22, flyv: false });
       fase('Supernova!', 'Stjernen bliver blæst ud i rummet med 10.000 km i sekundet. I nogle uger lyser den som flere hundrede millioner sole.', [3, 4]);
@@ -254,6 +218,7 @@ export default {
         // Snittet vender altid mod kameraet
         const k = verden.kamera.position;
         snit.rotation.y = Math.atan2(k.x, k.z) + SNIT_VINKEL;
+        if (!sky.klar()) sky.forbered();
         if (t < 0) {
           // En kæmpestjerne pulserer langsomt
           hel.scale.setScalar(1 + 0.015 * Math.sin(tid * 0.7));
@@ -295,23 +260,10 @@ export default {
         }
         if (trin >= 3) {
           const et = t - 3; // tid siden eksplosionen
-          // Gassen bremses langsomt (strækning = fart · (1 - e^(-k·t)) / k)
-          const k2 = 0.28;
-          const s = (1 - Math.exp(-k2 * et)) / k2;
-          for (let i = 0; i < ND * 3; i++) dPos[i] = dStart[i] + dFart[i] * s;
-          rest.geometry.attributes.position.needsUpdate = true;
-          // Farven går fra hvidglødende til tågens farver
-          const varm = Math.max(0, 1 - et / 2.5);
-          for (let i = 0; i < ND * 3; i++) dFarve[i] = dFarveStart[i] * (0.85 + 0.15 * varm) + varm * 1.2;
-          rest.geometry.attributes.color.needsUpdate = true;
+          sky.opdater(et);
           // Stjernen blusser op og falmer (dæmpet, så det ikke blænder)
           lysglimt.material.opacity = Math.max(0, 0.5 * Math.min(1, et * 2) * (1 - et / 4));
           lysglimt.scale.setScalar(24 + et * 8);
-          for (const tå of tåger) {
-            tå.position.copy(tå.userData.retning).multiplyScalar(tå.userData.fart * s * 0.9);
-            tå.scale.setScalar(5 + s * 2.6);
-            tå.material.opacity = Math.min(0.09, et * 0.03);
-          }
           snurre.rotation.y += dt * 2.5;
           if (trin === 3 && et > 6) {
             trin = 4;
@@ -319,6 +271,7 @@ export default {
           }
         }
       },
+      stop: () => sky.ryd(),
     };
   },
 };
