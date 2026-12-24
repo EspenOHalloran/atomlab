@@ -30,8 +30,14 @@
 - **Ting, der kan flyttes, må ikke bages ind i bordet.** Bag det tomme bord, læg mørket fra det, der kan skjules, i hver sit lag, og giv resten en blød plet, der følger tingen (ét `InstancedMesh`).
 - **Farvet lys fra en flamme eller en væg kræver et bredt genskær** (`GENSKÆR` i `js/lys/bord-blender.js`). Et punktlys alene giver kun en prik på metal. Det var den største gevinst på lysbordet, og 0,42 var for meget (messingen brændte ud), 0,27 passer.
 - **Behold nettet, og skift kun formen,** når koden selv viser og skjuler det (`klædOm`). Så virker resten uden ændringer.
+- **Udendørs, hvor Solen flytter sig** (Stå i Danmark, 24. december 2026): Bag intet lys. Gem i stedet udsynet til himlen i farvens alfa (regnet med stråler i `BVHTree`, 5 sekunder i stedet for minutter), og lad himlens egen shader give både baggrunden og lyset (`PMREMGenerator`). Så passer farverne sammen af sig selv.
+- **Et træ fylder 31 KB som skelet** (stregerne midt i grenene og hvor tykke de er) og flere hundrede KB som færdig form. Browseren lægger barken om og sætter bladene på de tynde grene. Det, der gentages (vinduer, tagsten, fliser), ligger én gang i filen og sættes ind mange gange.
+- **Prøv kameravinklen, før detaljerne laves:** Tre vinkler i 640 × 480 på ét ark viste, at Solens bue lignede en streg fra siden og først blev en bue 20-25° længere rundt.
 
 ## Faldgruber
+- **Glasset i glTF vender på hovedet:** Eksporten vender v, så (0, 0) er øverst til venstre. Vinduerne sad 1,4 m for højt, midt i taget.
+- **`applyMatrix4` på pakkede punkter** klipper alt til højst 1. Barnet blev 0,99 m højt. Lav tallene om til `Float32Array` først, og tjek højden med et tal.
+- **Græs i lav sol bliver plettet,** når totternes normaler peger tilfældigt. Lad dem pege næsten lige op om vinteren.
 - **Et drejet stykke skal være ét lukket profil.** Skålen i tre åbne stykker fik sider, der vendte forkert og var usynlige. Farv punkterne bagefter i stedet.
 - **Hvide ting bliver brune i det varme rum.** Giv dem deres eget materiale med en kølig farve, mere lys fra rummet og en anelse `uSelv`. Det koster ingen ny shader.
 - **Bordet må ikke dæmpes helt sammen med lampen,** ellers forsvinder kanten. Lad kun en del følge lampen. Og en lys plade under prismet tog blikket fra regnbuen: Brug mørkt stål.
