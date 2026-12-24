@@ -7,11 +7,17 @@
 //   radius på den kugle, der lige kan være i billedet (som passerTil i scene3d.js), så vejen passer til alle skærme.
 //   Mellem to nøgler glider kameraet (blød: false = jævn fart). Uden kamera styrer døren det selv.
 // - ind: overgangen til scenen: 'blød' (det frosne billede toner væk), 'hvid' eller 'sort' (gennem et glimt eller mørke).
+// - mørkt: så mange sekunder bliver billedet ved med at være sort (eller hvidt), efter at scenen er gået i gang.
 //
 // Fakta (kilderne står i drejebogen): "De blev til her" og "Du er lavet af stjerner" passer efter vægt (ca. 9 ud af 10 kilo).
 // Kroppens hydrogen er fra Big Bang, og det siger linjen på slutkortet. Stjernen i ovnen må ikke hedde Solen.
 
-const FLAMMEN = { id: 'flammen', del: 'ild', sted: 'lys', sek: 6 };
+const FLAMMEN = { id: 'flammen', del: 'ild', sted: 'lys', sek: 6.5, ind: 'sort', mørkt: 1, tændes: 0.9, tekst: 'Hvad er du lavet af?', tekstFra: 2.6,
+  kamera: [
+    { t: 0, mål: [0, 0.9, 0], az: -20, el: 7, r: 4.6 },
+    { t: 6.5, mål: [0, 1.55, 0], az: 5, el: 3, r: 2.1 },
+  ],
+};
 const DNA = { id: 'dna', del: 'liv', sted: 'dna', sek: 7, ind: 'blød', tekst: 'Atomer.',
   kamera: [
     { t: 0, mål: [0, -5, 0], az: -30, el: 12, r: 9 },
@@ -45,7 +51,7 @@ const ENCELADUS = { id: 'enceladus', del: 'solsystem', sted: 'staamaaner', sek: 
 const SOLOPGANG = { id: 'solopgang', del: 'solsystem', sted: 'jorden', sek: 8, ind: 'sort', tekst: 'Du er lavet af stjerner.', tekstFra: 3.4 };
 
 // Den korte udgave (ca. 55 sekunder). Den hele tur bygges i byggetrin 2 og 3.
-export const KORT = [DNA, STJERNEN, SUPERNOVA, SORT_HUL, ENCELADUS, SOLOPGANG];
+export const KORT = [FLAMMEN, DNA, STJERNEN, SUPERNOVA, SORT_HUL, ENCELADUS, SOLOPGANG];
 export const LISTER = { kort: KORT, hel: KORT };
 
 // Slutkortet: navnet, linjen, der siger det ærligt, og vejene videre
@@ -56,4 +62,3 @@ export const SLUT = {
   videre: 'Gå på opdagelse',
   igen: 'Se den igen',
 };
-export { FLAMMEN };

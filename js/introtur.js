@@ -202,7 +202,10 @@ const tegnet = (n) => new Promise((klar) => {
   se();
 });
 const vent = (sek) => new Promise((r) => setTimeout(r, sek * 1000));
-const shadere = () => new Promise((klar) => lavShadereFørst(verden.scene, () => Boolean(boks), { færdig: klar }));
+// Kun de dele, der ses: renderer.compile tager ellers alt i 3D-verdenen, også de andre deles materialer. (Lamperne findes i verden.scene,
+// så traverseVisible er tom. Ellers blev de talt to gange, og det gav en forkert udgave af shaderne)
+const DET_SYNLIGE = { traverse: (f) => { for (const o of verden.scene.children) if (o.visible) o.traverse(f); }, traverseVisible: () => {} };
+const shadere = () => new Promise((klar) => lavShadereFørst(DET_SYNLIGE, () => Boolean(boks), { færdig: klar }));
 
 async function skift(ny) {
   const mit = ++skiftNr;
@@ -242,7 +245,7 @@ async function skift(ny) {
   globalThis.atomlabMåler?.(`Introturen: ${s.id} klar efter ${Math.round(t3 - t0)} ms`);
   tid = 0;
   fase = 'kører';
-  afslør(s.ind ?? 'blød');
+  afslør(s.ind ?? 'blød', s.mørkt);
 }
 
 // Det sidste billede i en kopi oven på scenen. Den skal tages lige efter en tegning, ellers er den sort.
@@ -270,20 +273,20 @@ function frys(slags) {
 }
 
 // Den nye scene er klar: kopien (og det hvide eller sorte) toner væk
-function afslør(slags) {
+function afslør(slags, mørkt = 0) {
   const { kopi, slør } = el;
   const dækket = slags !== 'blød' || kopi.hidden;
-  const ud = (e, varighed) => {
+  const ud = (e, varighed, delay = 0) => {
     const nu = Number(getComputedStyle(e).opacity);
     for (const a of e.getAnimations()) if (a.effect.getKeyframes().some((k) => 'opacity' in k)) a.cancel();
     e.style.opacity = '0';
-    return e.animate([{ opacity: nu }, { opacity: 0 }], { duration: varighed, easing: 'ease-in-out' });
+    return e.animate([{ opacity: nu }, { opacity: 0 }], { duration: varighed, delay: delay * 1000, fill: 'backwards', easing: 'ease-in-out' });
   };
   const mit = skiftNr;
   if (dækket) {
     // (sløret når altid helt op, før kopien fjernes)
     const op = slør.getAnimations()[0];
-    const videre = () => { if (mit !== skiftNr || !el) return; kopi.hidden = true; ud(slør, slags === 'hvid' ? 900 : 1100); };
+    const videre = () => { if (mit !== skiftNr || !el) return; kopi.hidden = true; ud(slør, slags === 'hvid' ? 900 : 1100, mørkt); };
     if (op && op.playState === 'running') op.finished.then(videre, () => {});
     else videre();
   } else ud(kopi, 900).finished.then(() => { if (mit === skiftNr && el) kopi.hidden = true; }, () => {});
