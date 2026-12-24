@@ -50,8 +50,8 @@
 
 ### For en 13-årig
 **8. Kopernikus bliver ikke forklaret** (`js/data/opdagelser/galilei.js:404` og `:466`)
-- **Der står:** "bruger han månerne som et argument for Kopernikus". Først på næste opslag kan man gætte, hvad Kopernikus mente, og han står ikke i Ordbogen.
-- **Forslag:** Linje 404: "… som et argument for Kopernikus, der 67 år før havde skrevet, at Jorden går rundt om Solen". (Kopernikus' bog er fra 1543. Årstallet er efter hukommelsen og skal slås op.)
+- **Der står:** "bruger han månerne som et argument for Kopernikus". Hvad Kopernikus mente, står først i "Linje for linje" og på næste opslag, og han står ikke i Ordbogen.
+- **Forslag:** Linje 404: "… som et argument for Kopernikus, der 67 år før havde skrevet, at Jorden går rundt om Solen". (Kopernikus' bog er fra 1543, tjekket som søgeresultat.)
 
 **9. "Bueminut" bruges, før det er forklaret** (`js/data/opdagelser/galilei.js:437` og `:440`)
 - **Der står:** "De stod hver to bueminutter fra Jupiter." Den eneste hjælp er fuldmånen på 30 bueminutter, og den kommer først på næste opslag (linje 499). Ordet står ikke i Ordbogen.
@@ -70,11 +70,13 @@
 | "Nattens første time" er ca. kl. 17 UT, og den tredje den 15. er ca. kl. 19 | Longhins tabel 12: 17.44 og 19.55 dansk tid, altså 16.44 og 18.55 UT | **Holder** |
 | Portrættet i Uffizi er fra 1635 | Uffizis egen side (inv. 1890 nr. 745), læst som søgeresultat, for uffizi.it er lukket her | **Holder.** Greenwich og en italiensk side skriver 1636 |
 | "Og dog bevæger den sig" kendes først på tryk fra 1757 | Favaro, Finocchiaro og Livio (søgeresultat) | **Holder** |
+| Harriot tegnede Månen i juli 1609, men udgav det ikke | Physics Today, Space.com og Linda Hall Library (søgeresultat): 26. juli 1609, først udgivet længe efter hans død | **Holder** |
+| Dommen 22. juni 1633 og husarrest resten af livet | MacTutor (St Andrews) og Wikipedia (søgeresultat) | **Holder** |
 | Månernes vej rundt (mod uret set fra nord) | Fortegnene i `MÅNER`: foran Jupiter går de fra øst mod vest | **Holder** i både turen og gåden |
 | Gåden har kun ét svar hver nat | Alle kombinationer kørt i Node | **Holder.** Den 15. er der ét muligt svar. Den 7. og 10. kan snorene nå tre, og de to forkerte får altid et hint |
 | Kan man sidde fast? | Læst i koden: alle fire trin, "Vis mig", fri leg og gåden | **Ingen fejl fundet** |
 | Bliver svaret røbet for tidligt? | Forsiden, introduktionen og spørgsmålene i trin 1-3 | **Ingen fejl fundet.** Ordet "måner" kommer først i trin 4 |
 
-**Ikke tjekket mod en ny kilde:** dommen i 1633, at han var den første, der udgav en bog om det, man ser i kikkerten (søgningen gav intet om Harriot), papirstrimlen "MEDICEA", linsen på 38 mm og oversættelsen. Dem bygger bogen på faktafilens kilder.
+**Ikke tjekket mod en ny kilde:** at han var den *første*, der udgav en bog om det, man ser i kikkerten (kun at Harriot ikke gjorde det), papirstrimlen "MEDICEA", linsen på 38 mm og oversættelsen. Dem bygger bogen på faktafilens kilder.
 
 **Lukkede domæner:** uffizi.it, it.wikisource.org, math.dartmouth.edu, ousia.it og moodle2.units.it. *Dialogen* blev i stedet læst på archive.org.
