@@ -1,5 +1,7 @@
 # Prompt: Introturen (2b), den korte udgave gøres færdig
 
+**Status 24. december 2026:** Punkt 1, 3, 4 og 5 er lavet. Resten står i [prompt-introtur-2c.md](prompt-introtur-2c.md).
+
 *Skrevet 24. december 2026. Den første session ([prompten](prompt-introtur-2.md)) stoppede ved projektets grænse for samtalens størrelse. **Model: Opus. Effort: xhigh.** Spor: Forløb. Samme gren og samme PR (der er ingen PR endnu).*
 
 **Det haster lidt:** Turen skal kunne vises for familien snart. Gør den korte udgave flot og stabil, før du laver noget ekstra.

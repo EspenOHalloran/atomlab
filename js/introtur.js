@@ -1,21 +1,25 @@
 // Introturen: en film gennem AtomLab, der kører selv (docs/drejebog-introtur.md, docs/kode/introtur.md). Hentes kun, når adressen er
 // #introtur eller #introtur:kort. Scenerne står i js/data/introtur.js.
 //
+// Den første scene bygges bag startkortet, så turen begynder, når man trykker. Imens hentes delene og billederne til de senere scener.
+//
 // Et skift: (1) det sidste billede kopieres til et lærred oven på scenen, og kopien zoomer videre med CSS, (2) den næste scene
 // bygges bagved (delens dør, tilIntro(scene)), og der ventes, til dens shadere er lavet og tre billeder er tegnet, (3) kopien
 // toner væk, og scenens ur starter. Så ser man aldrig en scene, der ikke er klar.
 //
-// En dør (tilIntro i delens modul) stiller scenen op og giver { klar?(), opdater?(dt, t), slut?() }:
+// En dør (tilIntro i delens modul) stiller scenen op og giver { klar?(), opdater?(dt, t), slut?(), kunSynligt? }:
 // klar() er et løfte om, at det, den henter, er på plads. t er sekunder siden, scenen blev vist (0, mens den venter).
 import * as THREE from 'three';
 import { verden, ROLIG, TEST_HURTIG, LAV_KVALITET, centrerVindue, stopKamera, holdBasis } from './scene3d.js';
 import { hentSkærm } from './skaerme.js';
 import { lavShadereFørst } from './solsystem/shadere.js';
+import { hentForud, glemForud } from './hentning.js';
 import { sætIntro } from './introflag.js';
 import { lyd, lydErTændt, skiftLyd } from './lyd.js';
 import { LISTER, SLUT } from './data/introtur.js';
 
-const VENT_MAKS = 9; // sekunder: så længe venter et skift højst på, at scenen er klar
+const VENT_MAKS = 30; // sekunder: er en scene ikke klar så længe efter, springes den over (den sidste vises, som den er)
+const HENTER_EFTER = 2.5; // sekunder: så længe ventes der, før "Henter …" vises
 const KNAPPER_TID = 3; // sekunder uden bevægelse, før knapperne toner væk
 const IKON = {
   pause: '<path d="M8 5v14M16 5v14"/>', spil: '<path d="M8 5l11 7-11 7z"/>', næste: '<path d="M6 5l9 7-9 7zM18 5v14"/>',
@@ -33,11 +37,14 @@ let del = null; // den skærm, der er åben
 let fase = 'start'; // 'start', 'skifter', 'kører', 'slut'
 let tid = 0; // sekunder i scenen
 let skiftNr = 0; // så et gammelt skift ikke rører et nyt
+let vedStart = null; // den første scene er bygget (eller bygges) bag startkortet og venter på et tryk
+let ventetSiden = 0; // hvornår ventetiden begyndte (ms)
 let sidstRørt = 0;
 let tegnede = 0; // billeder, der er begyndt på, siden turen startede
 let visTekster = true;
 let fart = 0; // hvor hurtigt kameraet zoomer ind lige nu (andel pr. sekund), så kopien fortsætter med den fart
 let lås = null; // skærmen må ikke slukke (wake lock)
+let forhånd = false; // er alt hentet på forhånd?
 const log = []; // til testene og måleren: hvert skifts tider i ms
 
 // ---------- Start og stop ----------
@@ -48,6 +55,7 @@ export function start({ kort = false, åbn }) {
   åbnDel = åbn;
   nr = -1; greb = null; del = null; fase = 'start'; tid = 0; fart = 0;
   log.length = 0;
+  forhånd = false;
   document.body.classList.add('introtur');
   verden.helSkærm = true;
   lavLag();
@@ -56,7 +64,7 @@ export function start({ kort = false, åbn }) {
   addEventListener('pointermove', rørt);
   addEventListener('resize', vedStørrelse);
   document.addEventListener('visibilitychange', vedSkjult);
-  hentPåForhånd();
+  skift(0, new Promise((r) => { vedStart = r; }));
 }
 
 export function stop() {
@@ -75,6 +83,8 @@ export function stop() {
   lås = null;
   boks.remove();
   boks = el = null;
+  vedStart = null;
+  glemForud();
   verden.styring.enabled = true;
   verden.kamera.up.set(0, 1, 0);
   document.body.classList.remove('introtur');
@@ -94,6 +104,7 @@ function lavLag() {
     <canvas class="intro-kopi" hidden></canvas>
     <div class="intro-sloer" style="position:absolute;inset:0;background:#000"></div>
     <p class="intro-tekst" aria-live="polite"></p>
+    <p class="intro-henter" role="status"></p>
     <div class="intro-start">
       <button class="intro-stor">${ikon('spil')}<span>Start</span></button>
       <p>Ca. et minut. Sæt lyden til, og læn dig tilbage.</p>
@@ -115,10 +126,10 @@ function lavLag() {
   document.body.append(boks);
   const find = (v) => boks.querySelector(v);
   el = {
-    kopi: find('.intro-kopi'), slør: find('.intro-sloer'), tekst: find('.intro-tekst'), start: find('.intro-start'), slut: find('.intro-slut'),
+    kopi: find('.intro-kopi'), slør: find('.intro-sloer'), tekst: find('.intro-tekst'), henter: find('.intro-henter'), start: find('.intro-start'), slut: find('.intro-slut'),
     videre: find('.intro-videre'), knapper: find('.intro-knapper'),
   };
-  find('.intro-stor').addEventListener('click', begynd);
+  find('.intro-stor').addEventListener('click', () => begynd());
   const fuld = find('[data-hvad="fuld"]');
   fuld.hidden = !document.fullscreenEnabled;
   visLyd();
@@ -177,14 +188,20 @@ function holdSkærmen() {
 }
 
 // ---------- Gangen ----------
-function begynd() {
+// fra: et andet nummer end 0 kun fra testene
+function begynd(fra = 0) {
   holdSkærmen();
   el.start.hidden = true;
   el.slut.hidden = true;
   el.slut.classList.remove('vist', 'videre');
   boks.classList.remove('faerdig');
   sidstRørt = 0;
-  skift(0);
+  ventetSiden = performance.now();
+  const venter = vedStart;
+  vedStart = null;
+  if (fase === 'start') fase = 'skifter';
+  if (venter && fra === 0) venter();
+  else skift(fra);
 }
 
 function næste(skridt = 1) {
@@ -201,19 +218,24 @@ const tegnet = (n) => new Promise((klar) => {
   const se = () => { if (!boks || tegnede >= mål) klar(); else requestAnimationFrame(se); };
   se();
 });
-const vent = (sek) => new Promise((r) => setTimeout(r, sek * 1000));
+const vent = (sek) => new Promise((r) => setTimeout(r, sek * 1000)).then(() => false);
 // Kun de dele, der ses: renderer.compile tager ellers alt i 3D-verdenen, også de andre deles materialer. (Lamperne findes i verden.scene,
 // så traverseVisible er tom. Ellers blev de talt to gange, og det gav en forkert udgave af shaderne)
-const DET_SYNLIGE = { traverse: (f) => { for (const o of verden.scene.children) if (o.visible) o.traverse(f); }, traverseVisible: () => {} };
-const shadere = () => new Promise((klar) => lavShadereFørst(DET_SYNLIGE, () => Boolean(boks), { færdig: klar }));
+// Det, der er skjult inde i en del, tages med, for det kan komme frem i scenen (fx eksplosionen). kunSynligt: døren siger, at intet kommer frem
+const shadere = () => new Promise((klar) => lavShadereFørst({
+  traverse: (f) => { if (greb?.kunSynligt) verden.scene.traverseVisible(f); else for (const o of verden.scene.children) if (o.visible) o.traverse(f); },
+  traverseVisible: () => {},
+}, () => Boolean(boks), { færdig: klar }));
 
-async function skift(ny) {
+// tryk: den første scene bygges bag startkortet og vises først, når der er trykket
+async function skift(ny, tryk = null) {
   const mit = ++skiftNr;
   const gælder = () => mit === skiftNr && boks;
   const s = liste[ny];
   const t0 = performance.now();
   const før = fase;
-  fase = 'skifter';
+  if (!tryk) fase = 'skifter';
+  ventetSiden = t0;
   visTekst('');
   // Kopien af det sidste billede (er vi midt i et skift, står den gamle kopi eller sløret allerede)
   if (før === 'kører' || før === 'slut') frys(s.ind ?? 'blød');
@@ -224,8 +246,9 @@ async function skift(ny) {
   const t1 = performance.now();
   greb?.slut?.();
   greb = null;
-  const modul = await hentSkærm(s.del);
+  const modul = await hentSkærm(s.del).catch(() => null);
   if (!gælder()) return;
+  if (!modul) return videre(ny, tryk); // (nettet er væk)
   if (del !== s.del) { åbnDel(s.del, s.sted); del = s.del; }
   verden.kamera.up.set(0, 1, 0);
   greb = modul.tilIntro(s) ?? {};
@@ -238,14 +261,27 @@ async function skift(ny) {
   verden.opdateringer.add(opdater);
   centrerVindue();
   const t2 = performance.now();
-  await Promise.race([Promise.resolve(greb.klar?.()).then(shadere).then(() => tegnet(3)), vent(VENT_MAKS)]);
+  const del3 = []; // tiden til døren er klar, til shaderne er lavet, og til de tre billeder er tegnet (ms)
+  const mål = () => del3.push(Math.round(performance.now() - t2));
+  const klar = await Promise.race([Promise.resolve(greb.klar?.()).then(mål).then(shadere).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
+  if (tryk) hentPåForhånd();
   if (!gælder()) return;
+  if (!klar && ny + 1 < liste.length) return videre(ny, tryk);
   const t3 = performance.now();
-  log.push({ id: s.id, kopi: Math.round(t1 - t0), byg: Math.round(t2 - t1), klar: Math.round(t3 - t2), ialt: Math.round(t3 - t0) });
+  log.push({ id: s.id, kopi: Math.round(t1 - t0), byg: Math.round(t2 - t1), klar: Math.round(t3 - t2), dele: del3, ialt: Math.round(t3 - t0) });
   globalThis.atomlabMåler?.(`Introturen: ${s.id} klar efter ${Math.round(t3 - t0)} ms`);
+  await tryk;
+  if (!gælder()) return;
   tid = 0;
   fase = 'kører';
   afslør(s.ind ?? 'blød', s.mørkt);
+}
+
+// Scenen kunne ikke vises: turen går videre til den næste
+function videre(ny, tryk) {
+  console.warn(`Introturen: ${liste[ny].id} blev ikke klar`);
+  if (ny + 1 < liste.length) return skift(ny + 1, tryk);
+  visSlut();
 }
 
 // Det sidste billede i en kopi oven på scenen. Den skal tages lige efter en tegning, ellers er den sort.
@@ -264,7 +300,9 @@ function frys(slags) {
   // Kopien zoomer videre med kameraets fart (ikke med "reducer bevægelse")
   if (!ROLIG) {
     const z = Math.min(0.35, Math.max(0.09, fart));
-    kopi.animate([{ transform: 'scale(1)' }, { transform: `scale(${Math.exp(z * 4)})` }], { duration: 4000, fill: 'forwards' });
+    // (og langsommere og langsommere, så den ikke går i stå, hvis ventetiden er lang)
+    const trin = Array.from({ length: 13 }, (_, i) => ({ transform: `scale(${Math.exp(z * 2.5 * (1 - Math.exp(-i / 2.5)))})` }));
+    kopi.animate(trin, { duration: 12000, fill: 'forwards' });
   }
   if (slags !== 'blød') {
     slør.style.background = slags === 'hvid' ? '#fff6e6' : '#000';
@@ -314,6 +352,7 @@ function opdater(dt) {
   tegnede++;
   if (!boks) return;
   if (boks.classList.contains('rørt') && !verden.stille && performance.now() - sidstRørt > KNAPPER_TID * 1000) boks.classList.remove('rørt');
+  el.henter.textContent = fase === 'skifter' && performance.now() - ventetSiden > HENTER_EFTER * 1000 ? 'Henter …' : '';
   if (nr < 0) return;
   const s = liste[nr];
   if (fase === 'kører') {
@@ -326,7 +365,7 @@ function opdater(dt) {
     tid += dt;
     if (tid > SLUT.sek) el.slut.classList.add('videre');
   }
-  const t = fase === 'skifter' ? 0 : fase === 'slut' ? s.sek + tid : tid;
+  const t = fase === 'skifter' || fase === 'start' ? 0 : fase === 'slut' ? s.sek + tid : tid;
   if (del === s.del) {
     greb?.opdater?.(dt, t);
     if (greb) tegnKamera(s, t, dt);
@@ -364,7 +403,8 @@ function tegnKamera(s, t, dt = 0) {
 function vedStørrelse() { if (el && !el.kopi.hidden) el.kopi.getContext('2d').imageSmoothingEnabled = true; }
 
 // ---------- Hentning på forhånd ----------
-// Delene hentes og bygges, mens startkortet står (og videre under de første scener), én ad gangen i pauserne
+// Delene hentes og bygges, når den første scene står klar bag startkortet (og videre under de første scener), én ad gangen i pauserne.
+// Så hentes de store billeder til Enceladus og Jorden, to ad gangen. De bliver liggende som filer og kommer først i grafikkortet i deres scene
 const pause0 = () => new Promise((r) => (globalThis.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 60)));
 async function hentPåForhånd() {
   for (const id of [...new Set(liste.map((s) => s.del))]) {
@@ -372,12 +412,18 @@ async function hentPåForhånd() {
     if (!boks) return;
     await hentSkærm(id).catch(() => {});
   }
+  const filer = [];
+  for (const s of liste) filer.push(...(await hentSkærm(s.del).then((m) => m.introFiler?.(s.sted) ?? [], () => [])));
+  const næsteFil = async () => { while (boks && filer.length) await hentForud(filer.shift()); };
+  await Promise.all([næsteFil(), næsteFil()]);
+  forhånd = true;
 }
 
 // Adgang for automatiske tests (?test, atomlabTest.introtur)
 export function testAdgang() {
   return {
     tilstand: () => ({ fase, nr, id: liste?.[nr]?.id ?? null, tid, stille: verden.stille, del, tekst: el?.tekst.classList.contains('vist') ? el.tekst.textContent : '' }),
+    forhånd: () => forhånd,
     begynd, næste, pause, log: () => [...log], sekunder: () => liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek,
     ider: () => liste.map((s) => s.id),
     // Går til et tidspunkt i scenen (sekunder) og tegner det

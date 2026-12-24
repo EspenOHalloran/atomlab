@@ -8,18 +8,25 @@
 - `introtur.css`: stilarket, som motoren selv henter. Delenes paneler er skjult, men har stadig deres plads, for delene måler på dem.
 - `js/introflag.js`: `introKører()`. Mens den er sand, starter ingen ture (`starterSelv`), guider eller beskeder, og intet gemmes (`fremgang.js`, `guide.js`, "set" i `faenomenskaerm.js`, den sidste del i `main.js`).
 
+## Startkortet og hentningen på forhånd
+- **Den første scene bygges bag startkortet** (`skift(0, tryk)`), så flammen tændes, lige når man trykker.
+- Bagefter kører `hentPåForhånd()`: først delene, så de store billeder til Enceladus og Jorden, to ad gangen. Fænomenet siger selv hvilke (`introFiler()`, samlet af `faenomenskaerm.js`). `hentForud(url)` i `js/hentning.js` gemmer dem som blobs, og `hentBillede` og `hentBlob` bruger dem. De kommer først i grafikkortet i deres scene. `stop()` glemmer dem.
+- **I turen hentes mindre:** Enceladus' klode i 2k (man ser den ikke fra isen) og ingen billeder til Månen ved Jorden (`lavMånen(r, { kort: false })`).
+- **Nyt billede i en scene?** Skriv det ind i `introFiler`, ellers hentes det først i scenen. Målt 24. december 2026: Efter Start blev kun to små filer hentet, og intet to gange.
+
 ## Et skift mellem to scener
 1. `frys()` tegner én gang til og kopierer billedet til et lærred oven på scenen i samme tur (ellers er kopien sort). Kopien zoomer videre med kameraets fart.
 2. `åbnSkærm(id, modul, sted)` i `main.js` lukker den gamle del og starter den nye uden at røre adressen. **Afvigelse fra drejebogen:** `location.replace` bruges ikke. Så tager "genindlæs" turen igen, og enhver anden adresse stopper den (`forladIntro`).
 3. Delens dør, `tilIntro(scene)`, stiller scenen op.
-4. Der ventes på dørens `klar()`, på shaderne til hele scenen og på tre tegnede billeder, højst `VENT_MAKS` (9 s).
+4. Der ventes på dørens `klar()`, på shaderne til de dele, der ses, og på tre tegnede billeder. Efter 2,5 s vises "Henter …". Er scenen ikke klar efter `VENT_MAKS` (30 s), springes den over (den sidste vises, som den er). `log()` viser de tre tider i `dele`.
 5. `afslør()` toner kopien, det hvide eller det sorte væk, og scenens ur starter.
 
 ## Dørene
-`tilIntro(scene)` giver `{ klar?(), opdater?(dt, t), slut?() }`. I Kosmos og Solsystemet kalder `faenomenskaerm.js` fænomenets egen `intro(scene)`.
+`tilIntro(scene)` giver `{ klar?(), opdater?(dt, t), slut?(), kunSynligt? }`. `kunSynligt: true` siger, at intet skjult kommer frem i scenen, så dets shadere ikke skal laves (Enceladus gik fra 28 til 17 s i testbrowseren). I Kosmos og Solsystemet kalder `faenomenskaerm.js` fænomenets egen `intro(scene)`.
 
 | Scene | Dør | Hvad den gør |
 |---|---|---|
+| Flammen | `js/ild.js` | Rummets lys skrues ned, billedet er sort i `mørkt` sekunder, og flammen tændes efter `tændes`. Følger Ilds bord (det gamle eller `?ildbord=blender`), for målene er de samme. `slut()` sætter lyset tilbage |
 | DNA | `js/liv.js` | Atomerne med det samme (`gåTil('atomer')`), ingen toning til bånd |
 | Stjernen | `js/fusion.js` | Tre låste heliumkerner bliver til carbon på faste tidspunkter (`møde`, `carbon`). Temperaturen stilles til 45, så farven er gylden, og de andre kerner ikke selv smelter sammen. `slut()` sætter ovnen tilbage |
 | Supernova | `js/kosmos/supernova.js` | Stjernen synker sammen og eksploderer efter `bum` sekunder, uden snit og lag |
@@ -32,5 +39,5 @@
 - `verden.stille`: turens pause (`dt` er 0 for alt).
 
 ## Værktøjer
-- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig.
+- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `MERE='&ildbord=blender'` foran lægger noget til adressen.
 - `node tests/vaerktoejer/introtur-film.mjs [størrelse]`: hele turen som billeder, ventetiderne, de hentede filer og et tjek for sorte blink. Med tre scener i `lille` tog den ca. et minut.

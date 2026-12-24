@@ -14,9 +14,9 @@ await page.goto(`${ADRESSE}/?test${process.env.MERE ?? ""}#introtur:kort`);
 await page.waitForFunction(() => window.atomlabTest?.introtur, null, { timeout: 60000, polling: 100 });
 await page.evaluate(async ([scene, mere]) => {
   const { LISTER } = await import('/js/data/introtur.js');
-  const s = LISTER.kort.find((x) => x.id === scene);
-  LISTER.kort.splice(0, 99, Object.assign(s, mere));
-  atomlabTest.introtur.begynd();
+  const nr = LISTER.kort.findIndex((x) => x.id === scene);
+  Object.assign(LISTER.kort[nr], mere);
+  atomlabTest.introtur.begynd(nr);
 }, [id, JSON.parse(ekstra)]);
 await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: 90000, polling: 50 });
 for (const t of tider.split(',').map(Number)) {

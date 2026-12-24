@@ -162,7 +162,7 @@ export default {
 
     return {
       // Introturens dør (js/introtur.js): kun hullet og skiven, uden navne
-      intro: () => { navne.visible = false; return {}; },
+      intro: () => { navne.visible = false; return { kunSynligt: true }; },
       stop: () => {
         sort.fjern();
         linse.fjern();

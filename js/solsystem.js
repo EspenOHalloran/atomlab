@@ -49,7 +49,7 @@ export const FÆNOMENER = skærm.FÆNOMENER;
 export const startSolsystem = skærm.start;
 export const stopSolsystem = skærm.stop;
 export const testAdgang = skærm.testAdgang;
-export const tilIntro = skærm.tilIntro; // introturens dør (js/introtur.js)
+export const { tilIntro, introFiler } = skærm; // introturens dør og dens billeder (js/introtur.js)
 
 // Det gemte fra før 26. oktober 2026 (da fænomenerne lå i Kosmos) flyttes ved start i main.js (flytGemt i js/data/faenomener.js).
 export const lavSolsystem = skærm.lav;

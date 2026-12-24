@@ -1003,6 +1003,9 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     return kørende.intro?.(s) ?? {};
   }
 
+  // Billederne, introturen henter på forhånd til et sted (adresserne)
+  const introFiler = (sted) => FÆNOMENER.find((f) => f.id === sted)?.introFiler?.() ?? [];
+
   // Adgang for automatiske tests
   function testAdgang() {
     return {
@@ -1103,5 +1106,5 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     };
   }
 
-  return { FÆNOMENER, lav, start, stop, tilIntro, testAdgang };
+  return { FÆNOMENER, lav, start, stop, tilIntro, introFiler, testAdgang };
 }

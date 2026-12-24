@@ -30,6 +30,7 @@ import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { kunStoej } from './detalje.js';
 import { BLOKKE_TRIN } from './blokke.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
+import { detaljeFil } from './detalje.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { skyggeMåling, skyggeMålingLinjer } from '../solsystem/landskab-kerne.js';
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
@@ -70,7 +71,7 @@ const glatTrin = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b -
 export const klodeVægt = (h, t) => Math.max(glatTrin(h, KLODE_VÆGT.fra, KLODE_VÆGT.til), 1 - glatTrin(t, KLODE_VÆGT.t0, KLODE_VÆGT.t1));
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
-const KORT_KVALITET = () => (TEST_HURTIG ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes)
+const KORT_KVALITET = () => (TEST_HURTIG || introKører() ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes. Introturen ser aldrig kloden udefra)
 const Y = new THREE.Vector3(0, 1, 0);
 const glat = (t) => t * t * (3 - 2 * t);
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -87,8 +88,16 @@ document.addEventListener('click', (h) => {
   if (b && MÅNER[b.dataset.maane]) ventMåne = b.dataset.maane;
 }, true);
 
+// Billederne til Enceladus, som introturen henter på forhånd (de samme navne som i isverden.js)
+function introFiler() {
+  if (TEST_HURTIG) return [];
+  const lag = [0, 1, 2, 3].flatMap((n) => [`maaner-landskab/enceladus-h${n}.png`, `maaner-landskab/enceladus-f${n}.jpg`]);
+  return [`enceladus-${KORT_KVALITET()}.jpg`, ...lag, `saturn-${efterTrin('2k', '4k')}.jpg`, detaljeFil('enceladus')].map((f) => new URL(f, MAPPE).href);
+}
+
 export default {
   id: 'staamaaner',
+  introFiler,
   navn: 'Stå på månerne',
   ikon: '🧍',
   get undertitel() { return PÅ_MÅNEN[aktivMåne].undertitel; },
@@ -1575,6 +1584,7 @@ export default {
       const [kompas] = startBlik();
       const klarNu = new Promise((r) => { const se = () => (!aktiv ? r() : vist && klar ? ståNu(r) : requestAnimationFrame(se)); se(); });
       return {
+        kunSynligt: true,
         klar: () => klarNu,
         opdater(dt, t) {
           if (tilstand !== 'står') return;

@@ -10,7 +10,8 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, passerTil } from '../scene3d.js';
 import { glød, skilt, skærTekstur } from './faelles.js';
-import { lavJorden, lavMånen, overflade } from './jorden.js';
+import { lavJorden, lavMånen, overflade, billedAdresser } from './jorden.js';
+import { introKører } from '../introflag.js';
 import { lavRejse } from '../solsystem/rejse.js';
 import { lavAnkomst } from '../solsystem/ankomst.js';
 import { SIDE, SIDER } from '../data/sider/jorden.js';
@@ -39,6 +40,7 @@ let startRetning = [0.3, 0.3, 1]; // kameraets retning, når Jorden åbnes (sæt
 
 export default {
   id: 'jorden',
+  introFiler: () => billedAdresser(['dag', 'nat', 'skyer', 'højde', 'hav']),
   navn: 'Jorden',
   ikon: '🌍',
   tåger: false, // vores eget solsystem: sort himmel med stjerner
@@ -72,7 +74,7 @@ export default {
     gruppe.add(system);
     const jR = JORD_R / S, mR = MÅNE_R / S;
     const jorden = lavJorden(jR, { hældning: hældningVed(d) });
-    const måneKlode = lavMånen(mR);
+    const måneKlode = lavMånen(mR, { kort: !introKører() });
     system.add(jorden.klode, måneKlode.måne);
     // Danmark: en lille gul prik, der drejer med Jorden
     const danmark = glød(0xffd166, jR * 0.06);
@@ -266,6 +268,7 @@ export default {
       const kant = Math.asin(1 / afstand);
       const klar = () => kort.synlig.value > 0.99 && kort.harNat.value > 0 && kort.harSkyer.value > 0;
       return {
+        kunSynligt: true,
         klar: () => new Promise((r) => { const se = () => (klar() || !gruppe.parent ? r() : requestAnimationFrame(se)); se(); }),
         opdater(dt, t) {
           for (const o of [måneNavn, bane]) o.visible = false;
