@@ -61,6 +61,7 @@ console.log(await mål('Ned mod jorden (−40°)', 120, -40));
 console.log(await mål('Lodret ned (−85°)', 120, -85));
 console.log(await mål('Op mod himlen (+10°)', 250, 10));
 if (sted === 'curiosity') console.log(await mål('Mod roveren (30°, −12°)', 30, -12));
+if (process.env.KORT) { await b.close(); process.exit(0); } // (KORT=1: kun blikkene, til at sammenligne to udgaver skiftevis)
 // Stenene (M8c del 3): hver del til og fra (trin 1 helt tæt på, trin 3 mellemlaget, trin 2 ambient occlusion)
 if (await fm(() => typeof atomlabTest.solsystem.fænomen().stenTest === 'function')) {
   for (const [navn, valg] of [['Uden sten og AO', { naer: false, mellem: false, ao: false }], ['Kun trin 1 (tæt på)', { mellem: false, ao: false }],
