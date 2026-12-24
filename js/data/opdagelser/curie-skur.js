@@ -109,6 +109,7 @@ export const SKUR = {
   ],
   lampe: 'De har ingen skabe. Så glassene står på hylderne og bordene. En aften går Marie og Pierre tilbage til skuret.',
   slukker: 'Det regner på glastaget. Vent lidt, til øjnene har vænnet sig til mørket …',
+  første: 'Dér! Kan du se det første glas? Bliv ved med at kigge …',
   mørke: 'Saltet lyser af sig selv! Marie skrev i 1908 om "de svagt lysende omrids af det, vi havde arbejdet med". Før hånden hen foran dem.',
   // Del 4: ordret fra drejebogen (afsnit 7). Testen sammenligner med filen
   fare: {

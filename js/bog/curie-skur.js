@@ -467,6 +467,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
       const før = mørke;
       mørke += dt;
       if (før < 1.3 && mørke >= 1.3 || rolig && før < 1) felt.classList.add('cs-bred'); // nu er der sort, så ingen ser scenen vokse
+      if (!rolig && før < 4.2 && mørke >= 4.2) skriv(T.første); // det første glas er til at se, så man ved, at der sker noget
       if (før < 3 && mørke >= 3) visKnapper(); // et dobbelttryk på "Sluk lampen" tænder den ikke igen
       if ((regn -= dt) <= 0) { regn = 3; lyd.sus(5.5, 0.035); } // regnen på glastaget
     }
