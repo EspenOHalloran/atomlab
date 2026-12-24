@@ -1,6 +1,6 @@
 // Billeder af introturens scener med fuld grafik på faste tidspunkter (hurtigere end hele filmen). Kan køres for flere scener samtidig.
 // Brug: node tests/vaerktoejer/introtur-kig.mjs <scene-id> [pc|tablet|hoejkant|lille] [tidspunkter, fx 0.5,3,6.5] [ekstra JSON til scenen]
-// MERE=&ildbord=blender foran kommandoen lægger noget til adressen.
+// MERE=&ildbord=gammel foran kommandoen lægger noget til adressen.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const [id, navn = 'pc', tider = '0.3,2.5,4.5,6.8', ekstra = '{}'] = process.argv.slice(2);
 const STØRRELSER = { pc: { viewport: { width: 1280, height: 720 } }, lille: { viewport: { width: 640, height: 360 } }, tablet: { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobile: true }, hoejkant: { viewport: { width: 800, height: 1200 }, hasTouch: true, isMobile: true } };

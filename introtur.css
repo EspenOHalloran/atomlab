@@ -1,6 +1,7 @@
 /* Introturen (js/introtur.js). Hentes med turen. Delenes egne paneler er skjult, men har stadig deres plads, for delene måler på dem. */
 body.introtur .skærm { visibility: hidden; opacity: 0; pointer-events: none; }
 body.introtur .skærm * { visibility: hidden !important; }
+body.introtur .hentebjaelke { display: none; } /* (delenes "Henter bordet …": turen har sin egen linje) */
 .intro-lag { overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: none; }
 .intro-lag.rørt, .intro-lag.pause { cursor: default; }
 .intro-lag [hidden] { display: none; }
