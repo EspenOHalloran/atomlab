@@ -391,3 +391,9 @@
   - *Se efter:* Er de otte omslag blevet for smalle på tabletten på langs? Kan navnene læses? Ligner den grønblå ryg for meget Rømers grønne eller Ørsteds blågrå?
   - *Spørg bagefter:* Hvad var der galt med atomet? (Det burde falde sammen.)
   - *Godt nok:* Alle titler og navne kan læses, og siden giver lyst til at vide, hvordan det går.
+- **75. Bohrs tur, trin 1-2 (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp):** *Status prøve. Trin 3 (reglen) kommer i næste byggetrin, så turen slutter med et åbent spørgsmål.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom", "Begynd".
+  - *Gør:* Tag turen. Vælg så "Leg med elektronen", og slip den langt ude og tæt på med fingeren.
+  - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Finder han selv ud af, at lyset begynder et andet sted, når den slippes tæt på?
+  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.)
+  - *Godt nok:* Han forstår, at faldet er det, der *burde* ske, og ikke det, atomer gør.

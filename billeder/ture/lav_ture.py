@@ -60,6 +60,7 @@ T = {
     'tre-smaa-stjerner': dict(fil='tre-smaa-stjerner-2b', x=.31, y=.33, r=.11, fyld=.80, styrke=1.3),
     'den-urolige-naal': dict(fil='den-urolige-naal-gammel', x=.5, y=.33, r=.28, fyld=.90),
     'himlens-ur': dict(fil='himlens-ur-4a', x=.56, y=.32, r=.38, fyld=.95, styrke=1.05),
+    'det-umulige-atom': dict(fil='det-umulige-atom-1b', x=.264, y=.357, r=.215, fyld=.90, styrke=1.6),  # råbilledet: TRIN=1 SKARP=2 VENT=14
     'saturns-oerer': dict(fil='saturns-oerer-gammel', x=.5, y=.41, r=.31, fyld=.80),
     'lige-hurtigt': dict(fil='lige-hurtigt-gammel', x=.49, y=.37, r=.42, fyld=.95),
     'stenen-og-maanen': dict(fil='stenen-og-maanen-gammel', x=.5, y=.37, r=.31, fyld=.86, gamma=1.7),

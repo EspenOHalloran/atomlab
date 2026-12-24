@@ -2,6 +2,8 @@
 // 2026). Kilderne står i docs/fakta-videnskabsfolk/bohr.md. Uden DOM, så testene i Node kan læse dem.
 //
 // B1 (24. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
+// B2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/bohr.js, tegningen i js/bog/bohr.js), laboratoriets
+// kapitel "Faldet" og tallene bag: lysets farve ved hver afstand, faldet og de fire streger.
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål, og svaret er ærligt: Det vidste han ikke
@@ -20,8 +22,6 @@ export const FORSIDE = {
   portrætTekst: 'Fotografi fra omkring 1922, det år han fik Nobelprisen.',
   portrætAlt: 'Niels Bohr som ung mand med tilbagestrøget hår, høj, hvid flip og slips. Han ser lige på os, tegnet som et gammelt kobberstik.',
   begynd: 'Begynd',
-  // Står nederst i bogen, så længe den kun har forsiden (js/bog.js). Forsvinder af sig selv, når OPSLAG får turen (B2)
-  påVej: 'Resten af bogen er på vej. Lige nu er der kun denne side.',
   // Introduktionen (drejebogen afsnit 4). Bohr fyldte 28 den 7. oktober 1913, og første del af artiklen kom i juli. Rutherfords
   // kerne er fra 1911 (Philosophical Magazine, maj). At atomet burde falde sammen, skriver Bohr selv i indledningen
   intro: {
@@ -32,4 +32,44 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
+  // Turen (B2 trin 1-2, B3 trin 3). Bagefter er opslaget et lille laboratorium
+  { id: 'fortaelling', slags: 'scene', titel: 'Det umulige atom' },
 ];
+
+// Vejene fra "Det så du". Trin 3 (reglen) kommer i B3, og til da siger sætningen ærligt, at resten er på vej
+export const VEJE = {
+  sætning: 'Hvilken regel mangler atomet? Den del af turen er på vej.',
+  veje: [
+    { tekst: 'Leg med elektronen', her: true, primær: true },
+    { tekst: 'Tag turen igen', igen: true },
+  ],
+};
+
+// ---------- Tallene bag faldet (faktafilen afsnit 1, drejebogen afsnit 5) ----------
+// Afstanden r er i Bohr-radier (a₀, 0,0529 nm). Efter de gamle regler har lyset den farve, omløbstiden giver: Ved a₀ er et omløb
+// 1,52 · 10⁻¹⁶ s, og lyset når 45,6 nm imens. Omløbstiden vokser med r^1,5 (som planeternes, Keplers 3. lov)
+export const START = 7; // her begynder elektronen: 844 nm, som ikke kan ses
+export const INDERST = 1.2; // så tæt på kan man slippe den i laboratoriet
+export const lysVed = (r) => 45.6 * r ** 1.5;
+export const afstandVed = (nm) => (nm / 45.6) ** (2 / 3);
+// Faldet efter de gamle regler: r³ aftager jævnt, så det går hurtigere og hurtigere. t går fra 0 (sluppet) til 1 (inde i kernen)
+export const faldRadius = (r0, t) => r0 * Math.cbrt(Math.max(0, 1 - t));
+export const FALD_TID = 5; // sekunder fra START. I et rigtigt atom ville det gå milliarder af gange hurtigere
+export const faldTid = (r0) => Math.max(1.4, FALD_TID * (r0 / START) ** 1.5);
+// Hydrogens fire synlige streger i nm (i luft), i den rækkefølge, de kommer
+export const STREGER = [656, 486, 434, 410];
+
+// ---------- Laboratoriet og skiltene i billedet ----------
+export const FRI = {
+  igen: 'Fortæl det igen',
+  kapitler: [{ id: 'fald', tekst: 'Faldet', linje: 'Træk elektronen hen, hvor du vil, og slip den.' }],
+  vælg: 'Prøv et kapitel',
+  // Knapperne gør det samme som at trække og slippe (også med tastaturet). Afstanden er i Bohr-radier
+  slip: { navn: 'Slip elektronen', valg: [{ r: START, tekst: 'Slip langt ude' }, { r: 5, tekst: 'Slip midt imellem' }, { r: 3, tekst: 'Slip tæt på' }] },
+  // At lyset begynder et andet sted, er noget, man selv finder (stilguiden C3), så ingen linje siger det
+  svar: { holder: 'Slip elektronen, og hold øje med lyset.', falder: 'Elektronen falder.', faldet: 'Elektronen faldt ind i kernen. Prøv et andet sted.' },
+  // Skiltene i billedet (stilguiden B9)
+  skilte: { elektron: 'elektron', kerne: 'kerne', lys: 'lyset fra elektronen', burde: 'Sådan burde det være', er: 'Sådan er det', usynlig: 'kan ikke ses', rør: 'hydrogen', tænd: 'tænd', før: 'før' },
+  alt: 'Et atom set lige oppefra: en kerne i midten og en elektron, der løber rundt om den. Ved siden af er et bånd, hvor man kan se farven på det lys, elektronen sender ud.',
+  altRør: 'Et glasrør med hydrogen. Ved siden af er to bånd med lys over hinanden: øverst en hel regnbue, og under den lyset fra røret.',
+};
