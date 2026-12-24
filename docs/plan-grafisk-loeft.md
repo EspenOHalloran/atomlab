@@ -183,7 +183,7 @@
 | Nr. | Hvad | Spor | Hvorfor her | Prompt |
 |---|---|---|---|---|
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
-| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, venter på jeres dom** ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026), [prompten](arkiv/prompt-lys-blender-3.md)). Vises kun med `?lysbord=blender` |
+| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026. Jeres valg 24. december: "Det kører glat på Tab A11, giv det til alle"** ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026), [prompten til skiftet](prompt-lys-blender-4.md)). Vises kun med `?lysbord=blender`, til skiftet er merget |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, venter på jeres dom** ([dommen](#huygens-sonden-dommen-24-december-2026), [prompten](arkiv/prompt-huygens-blender-2.md)). Vises kun med `?huygens=blender` |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **i gang fra 24. december 2026** ([prompten](prompt-ild-blender-1.md)). Vises kun med `?ildbord=blender` |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
