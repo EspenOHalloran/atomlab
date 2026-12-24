@@ -493,7 +493,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]), før = JSON.stringify([t.FORSIDE, fl.om, fl.trin.slice(0, 2)]);
   tjek('Bohrs tur: tre trin og to gæt (to og tre svar), intet i forsiden og trin 1-2 røber reglen, ingen tekst siger, at Bohr forklarede den, og intet er "på vej" længere',
     fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer,regel' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && !/på vej\./.test(alt) && !t.FORSIDE.påVej
-    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,vennen' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,vennen,sedlerne' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
   // De tre regler (B3): lyset fra hver regnet i js/data, og kun én passer. Hoppene mod Rydbergs formel
   const lys = Object.fromEntries(t.REGLER.map((x) => [x, t.lysFor(x)]));
   tjek('Bohrs tre regler: "alle steder" giver en regnbue gennem alt synligt lys, "én ring" giver intet, og kun "bestemte ringe" giver de fire streger (hop til ring 2, n² Bohr-radier), og hop til ring 1 er ultraviolette',
@@ -516,6 +516,23 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && /noget andet/.test(V.år[2].lille) && /vores ord/.test(V.år[3].efter) && V.valg.svar.map((x) => x.id).join() === 'einstein,bohr,vedikke' && V.valg.lille === 'Der er ikke noget rigtigt svar her.' && t.GÅDE.videre === 'Men én var ikke tilfreds', ven);
   tjek('Bohr og Einstein: fotoet findes, fylder under 160 KB, og KILDER.md har Ehrenfest og licensen',
     readFileSync(PROJEKT + V.foto.fil).length < 160000 && /`bohr-einstein\.webp`.*Ehrenfest.*Public domain/.test(readFileSync(PROJEKT + 'billeder/biblioteket/KILDER.md', 'utf8')));
+  // "Svarsedlerne" (B6): Bells tal i js/data/bell.js og teksternes fælder (ingen "vandt", ingen beskeder, betingelsen om målingen)
+  const B = await import('../js/data/bell.js'), { tilfældighed } = await import('../js/data/liv/plade.js');
+  const ens8 = B.SEDLER.map(B.ensPåSeddel);
+  tjek('Bells sedler: der er otte forskellige, to giver samme svar i 3 ud af 3 og seks i 1 ud af 3, så ingen er under grænsen, og lyspartiklerne svarer ens i 1 ud af 4 ved alle tre par af spørgsmål',
+    new Set(B.SEDLER.map(B.nøgle)).size === 8 && ens8.filter((n) => n === 3).length === 2 && ens8.filter((n) => n === 1).length === 6 && Math.min(...ens8) / 3 === B.GRÆNSE && B.PAR.every(([a, b]) => Math.abs(B.ensChance(a, b) - 0.25) < 1e-9) && [0, 1, 2].every((i) => B.ensChance(i, i) === 1), JSON.stringify(ens8));
+  const rnd = tilfældighed(1964), måling = [];
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { let ens = 0, ja = 0; for (let i = 0; i < 20000; i++) { const [x, y] = B.spørgPar(a, b, rnd); ens += x === y; ja += y; } måling.push({ a, b, ens: ens / 20000, ja: ja / 20000 }); }
+  tjek('Bells lyspartikler: det samme spørgsmål giver altid det samme svar, to forskellige giver det i 25 % (20.000 par), og hver for sig er svarene tilfældige (så man ikke kan sende noget), også når testen styrer tilfældet',
+    måling.every((m) => (m.a === m.b ? m.ens === 1 : Math.abs(m.ens - 0.25) < 0.015) && Math.abs(m.ja - 0.5) < 0.015) && B.spørgPar(0, 1, () => 0.2499).join() === 'true,true' && B.spørgPar(0, 1, () => 0.2501).join() === 'true,false', JSON.stringify(måling));
+  const slut = [];
+  for (let i = 0; i < 300; i++) { const f = B.lavForsøg(rnd), start = f.bud(); while (!f.slut()) f.næste(); slut.push({ start, n: f.tal.forskellige, top: f.bud() + f.usikkerhed(), regel1: f.tal.samme === f.tal.sammeEns && f.tal.samme > 100 }); }
+  tjek('Bells forsøg: 300 forsøg begynder alle midt på måleren, tager mindst 400 par (ni ud af ti netop 400) og ender med hele usikkerheden under stregen, og regel 1 holder hver gang',
+    slut.every((x) => x.start === 0.5 && x.n >= 400 && x.top < 1 / 3 && x.regel1) && slut.filter((x) => x.n === 400).length > 270, JSON.stringify(slut.filter((x) => x.n > 400).map((x) => x.n)));
+  const P = t.SPIL, spil = JSON.stringify(P);
+  tjek('Svarsedlernes tekster: 1964, 1972 og 2022, betingelsen om, at den ene måling ikke påvirker den anden, står der, ingen af dem "vandt" eller "tog fejl", ordet sammenfiltrede kommer først efter forsøget, og computeren nævnes ærligt',
+    P.forord.sted === '1964' && /hvis den ene måling ikke påvirker den anden/.test(P.slut.betyder) && /siden 1972.*Nobelprisen i 2022/.test(P.slut.forsøg) && !/vandt|tog fejl|[»«]/i.test(spil) && !/sammenfilt/i.test(JSON.stringify([P.forord, P.del1, P.del2])) && /sammenfiltrede/.test(P.slut.navn)
+    && /computeren/.test(P.slut.ærligt) && /ikke.*sende en besked/.test(P.slut.hvorfor.svar) && !/1 ud af 4/.test(JSON.stringify([P.forord, P.del1, P.del2])) && Object.keys(P.slut.holdt).join() === t.VEN.valg.svar.map((x) => x.id).join(), spil);
   tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
     && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
 }
@@ -1999,6 +2016,100 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   await ctx.close();
 }
 
+// "Svarsedlerne" (B6): fra "Og du?" uden et valg, sedlen med mus og tastatur, alle otte sedler, og lyspartiklerne falder gennem stregen
+const FRØ = (n) => { let a = n >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '#opdagelser');
+  const O = (f, a) => page.evaluate(f, a), T = () => O(() => atomlabTest.opdagelser.scene().tilstand()), spol = (s) => O((x) => atomlabTest.opdagelser.scene().spol(x), s);
+  const ord = () => page.textContent('#opdBog .sl-ord');
+  // Hvor sedlerne står i forhold til stregen, og hvor tågen er (px, positiv er over stregen)
+  const mål = () => O(() => { const r = (v) => document.querySelector(`#opdBog ${v}`).getBoundingClientRect(), y = r('.sl-streg').top; return { sedler: [...document.querySelectorAll('#opdBog .sl-lille')].map((k) => y - k.getBoundingClientRect().bottom), tåge: r('.sl-taage').height ? y - r('.sl-taage').top : null }; });
+  const roligt = () => vent(page, () => document.querySelector('#opdBog .sl').getAnimations({ subtree: true }).every((a) => a.playState === 'finished'), null, 8000);
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'vennen' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visArk && !document.querySelector('#opdBog .bog-blad'));
+  await page.click('#opdBog .bv-fane[data-aar="valg"]');
+  await page.click('#opdBog [data-videre]');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visAlle && !document.querySelector('#opdBog .bog-blad'));
+  const forord = await page.textContent('#opdBog .ag-forord');
+  await page.click('#opdBog .ag-forord-knap');
+  const gemt = await O(() => JSON.stringify(localStorage));
+  for (let i = 0; i < 3; i++) await page.click(`#opdBog [data-felt="${i}"]`);
+  await spol(1);
+  const regel1 = await O(() => ({ dom: document.querySelector('#opdBog .sl-dom').textContent, svar: [...document.querySelectorAll('#opdBog .sl-svar-ven')].map((e) => e.textContent).join() }));
+  await spol(9);
+  const tre = { ...await T(), ord: await ord() };
+  await page.focus('#opdBog [data-felt="2"]');
+  await page.keyboard.press('Enter');
+  await spol(4);
+  const en = { ...await T(), ord: await ord() };
+  tjek('Svarsedlerne: "Kan man afgøre det?" fører hertil uden et valg, forordet er fra 1964, tre tryk udfylder sedlen, vennerne svarer det samme på det samme spørgsmål, "ja, ja, ja" giver 3 ud af 3, og Enter på firkanten giver 1 ud af 3',
+    /^1964/.test(forord) && regel1.dom === 'samme svar' && regel1.svar === 'ja,ja' && tre.prøvet.join() === 'jjj' && /3 ud af 3/.test(tre.ord) && tre.hylder[3].join() === 'jjj' && en.prøvet.join() === 'jjj,jjn' && /1 ud af 3/.test(en.ord) && en.hylder[1].join() === 'jjn', JSON.stringify({ forord, regel1, tre, en }));
+  await page.click('#opdBog [data-gør="alle"]');
+  await roligt();
+  const alle = await T(), pladser = await mål();
+  await page.click('#opdBog [data-pille]');
+  const kort = await O(() => document.querySelector('.hvorfor-kort:not(.skjult)')?.textContent ?? '');
+  tjek('Svarsedlerne: alle otte sedler står på måleren uden dubletter, seks på stregen og ingen under den, og "Hvad hvis I skifter seddel hver gang?" åbner',
+    pladser.sedler.length === 8 && pladser.sedler.every((y) => y >= -1) && alle.hylder[1].length === 6 && alle.hylder[3].length === 2 && new Set([...alle.hylder[1], ...alle.hylder[3]]).size === 8 && /en blanding af sedler/.test(kort), JSON.stringify({ alle, pladser, kort }));
+  await page.keyboard.press('Escape');
+  await page.click('#opdBog [data-gør="lys"]');
+  await O((f) => atomlabTest.opdagelser.scene().sætTilfældig((0, eval)(`(${f})`)(1964)), FRØ.toString());
+  await page.click('#opdBog [data-gør="send"]');
+  await spol(3.4);
+  const få = { ...await T(), tekst: await page.textContent('#opdBog .sl-tal-forskellige') };
+  await roligt();
+  const tågeFør = (await mål()).tåge;
+  await spol(14);
+  await roligt();
+  const færdig = { ...await T(), ord: await ord(), tåge: (await mål()).tåge, stempel: await page.isVisible('#opdBog .sl-stempel'), tekst: await page.textContent('#opdBog .sl-tal-samme') };
+  tjek('Svarsedlerne, lyset: parrene flyver ét ad gangen først, der står ingen tal før 50 par, tågen dækker stregen, og efter 400 par er hele tågen under den, stregen knækker, og stemplet siger "Ingen seddel kan det her"',
+    få.tal.samme + få.tal.forskellige < 6 && !/samme svar/.test(få.tekst) && tågeFør > 0 && !få.knækket && færdig.færdig && færdig.knækket && færdig.stempel && færdig.tåge < 0 && færdig.tal.forskellige >= 400 && Math.abs(færdig.tal.ens / færdig.tal.forskellige - 0.25) < 0.05
+    && færdig.tal.samme === færdig.tal.sammeEns && /altid samme svar ✓/.test(færdig.tekst) && færdig.ord.includes(`${færdig.tal.ens} af ${færdig.tal.forskellige} par`) && !færdig.iLuften, JSON.stringify({ få, tågeFør, færdig }));
+  await page.click('#opdBog [data-gør="betyder"]');
+  const uden = await ord();
+  await page.click('#opdBog [data-pille]');
+  const besked = await O(() => document.querySelector('.hvorfor-kort:not(.skjult)')?.textContent ?? '');
+  await O(() => { atomlabTest.opdagelser.bladr(-1); const s = atomlabTest.opdagelser.scene(); s.vis('valg'); s.vælg('einstein'); atomlabTest.opdagelser.bladr(1); });
+  const holdt = await O(() => { const s = atomlabTest.opdagelser.scene(); s.tilLyset(); s.send(); s.spol(25); s.betyder(); return { ord: document.querySelector('#opdBog .sl-ord').textContent, kort: document.querySelector('.hvorfor-kort:not(.skjult)') !== null, forord: s.tilstand().forord }; });
+  await page.click('#opdBog [data-gør="forfra"]');
+  const igen = await T();
+  tjek('Svarsedlerne: uden et valg er der ingen linje om, hvem man holdt med, "Taler partiklerne sammen?" åbner og lukker med siden, med Einstein kommer hans linje, "Prøv sedlerne igen" starter forfra, og intet gemmes',
+    /ikke være aftalt/.test(uden) && !/holdt med/.test(uden) && /sende en besked/.test(besked) && /Du holdt med Einstein.*hans spørgsmål/.test(holdt.ord) && !holdt.kort && !holdt.forord && igen.del === 1 && !igen.prøvet.length && !igen.udfyldt && (await O(() => JSON.stringify(localStorage))) === gemt, JSON.stringify({ uden, besked, holdt, igen }));
+  await ctx.close();
+}
+// Det samme på telefonen med "reducer bevægelse": måleren går ned i fire trin, intet bevæger sig, og rummene, sedlen og måleren kan ses på én gang
+for (const [width, height] of [[844, 390], [360, 640]]) {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'sedlerne' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visAlle);
+  await page.tap('#opdBog .ag-forord-knap');
+  const se = () => O(() => {
+    const felt = document.querySelector('#opdBog .bog-scene'), f = felt.getBoundingClientRect(), inde = (v) => { const e = document.querySelector(`#opdBog ${v}`), r = e.getBoundingClientRect(); return !r.width || (r.top >= f.top - 1 && r.bottom <= f.bottom + 1 && r.left >= f.left - 1 && r.right <= f.right + 1); };
+    return { inde: ['.sl-scene svg', '.sl-seddel', '.sl-tal', '.sl-maaler'].filter((v) => !inde(v)), bred: felt.scrollWidth - felt.clientWidth, bevæger: document.querySelector('#opdBog .sl').getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+      små: [...felt.querySelectorAll('button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 44); }).map((e) => e.textContent) };
+  });
+  const set = [await se()];
+  for (let i = 0; i < 3; i++) await page.tap(`#opdBog [data-felt="${i}"]`);
+  const spil = await O(() => {
+    const s = atomlabTest.opdagelser.scene(), ud = [];
+    s.spol(5);
+    const prøvet = s.tilstand().prøvet.join();
+    s.visAlle(); s.tilLyset(); s.send();
+    for (let i = 0; i < 4; i++) { s.spol(0.8); const t = s.tilstand(); ud.push({ n: t.tal.forskellige, top: t.målt.p + t.målt.u, færdig: t.færdig, iLuften: t.iLuften }); }
+    return { prøvet, trin: ud };
+  });
+  set.push(await se());
+  tjek(`Svarsedlerne på ${width}×${height} med "reducer bevægelse": rummene, sedlen (tællerne) og måleren kan ses på én gang, knapperne er mindst 44 px, intet bevæger sig, og måleren går ned i fire trin (100, 200, 300 og mindst 400 par) til under stregen`,
+    set.every((x) => !x.inde.length && x.bred <= 1 && !x.bevæger && !x.små.length) && spil.prøvet === 'jjj' && spil.trin.slice(0, 3).map((x) => x.n).join() === '100,200,300' && spil.trin[3].n >= 400 && spil.trin[3].top < 1 / 3 && spil.trin.map((x) => x.færdig).join() === 'false,false,false,true' && spil.trin.every((x) => !x.iLuften), JSON.stringify({ set, spil }));
+  await ctx.close();
+}
 // Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser alle tre trin uden bevægelse, og båndene og stregernes navne er i billedet
 {
   const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=det-umulige-atom#opdagelser');
