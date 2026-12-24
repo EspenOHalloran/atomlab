@@ -68,8 +68,8 @@ for (const b of byggede()) {
   }
 }
 tjek('listen: ti bøger i årets rækkefølge med navn og år, hylden har højst to grå rygge med et spørgsmål, og en bygget bog har titel, stil, portræt, forside og kun byggede opslag', !fejlListe.length, fejlListe.join('; '));
-tjek('Tycho, Galilei, Huygens, Rømer, Newton og Einstein er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
-  byggede().map((b) => b.id).join() === 'tycho,galilei,huygens,roemer,newton,oersted,einstein' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
+tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Einstein og Bohr er de byggede bøger, og delen står i Biblioteket efter Gåderne med status prøve',
+  byggede().map((b) => b.id).join() === 'tycho,galilei,huygens,roemer,newton,oersted,einstein,bohr' && bogMed('huygens').år === 1656 && bogMed('tycho').år === 1572
   && SKÆRME.findIndex((s) => s.id === 'opdagelser') === SKÆRME.findIndex((s) => s.id === 'gaader') + 1
   && SKÆRME.find((s) => s.id === 'opdagelser')?.status === 'prøve' && SKÆRME.find((s) => s.id === 'opdagelser')?.verden === 'biblioteket');
 // Fortællingens forløb (H2, test 4 i planen): tre trin med kapitel, gæt og korte tekster, og fagordene findes i Ordbogen
