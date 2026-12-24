@@ -257,7 +257,7 @@ export default {
     // Introturens dør (js/introtur.js): Kameraet hænger bag Jorden på natsiden, og Solen bryder frem over kanten. Tidspunktet er fast
     // (juleaften 2026 kl. 23 UTC), så Danmark og Europas byer ligger i mørket midt i billedet.
     // afstand: jordradier fra midten. sol: Solens højde over kanten i grader ved start og slut. side: hvor langt til højre den står.
-    const intro = ({ sek = 8, afstand = 1.9, sol = [-3, 3.5], side = 9, op = 6 }) => {
+    const intro = ({ sek = 8, afstand = 1.9, sol = [-3, 3.5], side = 9, op = 6, dag = false }) => {
       ankomst.stop();
       nu = Date.UTC(2026, 11, 24, 23, 0);
       stil();
@@ -279,8 +279,22 @@ export default {
           // Blikket: under Solen og til venstre for den, så kanten går hen over billedet
           hjælp.copy(solRetning).addScaledVector(n, -Math.tan(op * RAD)).addScaledVector(h, -Math.tan(side * RAD)).normalize();
           orbit.target.copy(kamera.position).addScaledVector(hjælp, jR);
+          if (dag && u > 1) drejTilDag((t - sek) / 11, b);
         },
       };
+      // Efter hele turen: kameraet glider over Nordpolen til dagsiden, så Jorden er hel og lys bag "Hvor vil du hen?"
+      function drejTilDag(v, b) {
+        const f = THREE.MathUtils.smootherstep(Math.min(1, v), 0, 1);
+        if (f <= 0) return;
+        const fra = orbit.target.clone().sub(kamera.position).normalize();
+        const w = b + (Math.PI * 0.86 - b) * f; // vinklen fra den mørke side og over polen
+        const D = afstand + (4.6 * Math.max(1, innerHeight / innerWidth) - afstand) * f;
+        kamera.position.copy(solRetning).multiplyScalar(-Math.cos(w)).addScaledVector(n, Math.sin(w)).multiplyScalar(jR * D);
+        const til = kamera.position.clone().negate().normalize();
+        // (op på skærmen følger vejen over polen, så Jorden ikke vender sig)
+        kamera.up.copy(n).multiplyScalar(Math.cos(w)).addScaledVector(solRetning, Math.sin(w)).normalize();
+        orbit.target.copy(kamera.position).addScaledVector(fra.lerp(til, Math.min(1, f * 1.6)).normalize(), jR);
+      }
     };
 
     return {

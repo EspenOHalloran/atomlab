@@ -19,7 +19,8 @@ import { lavAnkomst } from '../solsystem/ankomst.js';
 import { lavFlyby } from '../solsystem/flyby.js';
 import { navneTil, navneKnap } from '../solsystem/navne.js';
 import { SIDE, SIDER } from '../data/sider/saturn.js';
-import { hent, hentedeBilleder } from '../solsystem/hent.js';
+import { hent, hentedeBilleder, MAPPE } from '../solsystem/hent.js';
+import { introKører } from '../introflag.js';
 
 const SATURN_R = 60268; // km ved ækvator
 const SATURN_POL = 54364; // km ved polerne
@@ -119,6 +120,7 @@ const VISNINGER = {
 
 export default {
   id: 'saturn',
+  introFiler: () => [`saturn-${STØRRELSE}.jpg`, 'saturn-ringe.png'].map((f) => new URL(f, MAPPE).href), // (til introturen, js/introtur.js)
   navn: 'Saturn',
   ikon: '🪐',
   tåger: false, // vores eget solsystem: sort himmel med stjerner
@@ -228,7 +230,7 @@ export default {
       lavKnapper();
     }
     function hentMåner(i = 0) {
-      if (!aktiv) return;
+      if (!aktiv || introKører()) return; // (introturen ser kun månerne som prikker)
       if (i === 0) forhåndUr = setTimeout(flybyErKlar, FORHÅND_TID);
       if (i >= måner.length) flybyErKlar();
       else hentKort(måner[i], { forhånd: true, klar: () => hentMåner(i + 1) });
@@ -419,6 +421,7 @@ export default {
 
     // ---------- Hvert billede: kameraet, systemets skala, lys og skygger ----------
     let tid = 0;
+    let film = false; // introturen kører: ingen baner og navne
     const op = new THREE.Vector3(0, 1, 0);
     const kamPos = new THREE.Vector3();
     function hvertBillede(dt) {
@@ -434,7 +437,7 @@ export default {
       } else solNu.copy(sol);
       for (const s of [solKerne, solGlød]) s.position.copy(kamera.position).addScaledVector(solNu, 600);
       // Banerne ses kun, når kameraet er et stykke væk (tæt på en måne ville de skære tværs gennem billedet)
-      const baneLys = 0.22 * THREE.MathUtils.smoothstep(rejse.afstand, 5, 15) * fremme;
+      const baneLys = film ? 0 : 0.22 * THREE.MathUtils.smoothstep(rejse.afstand, 5, 15) * fremme;
       for (const m of måner) {
         m.bane.material.opacity = baneLys;
         m.bane.visible = baneLys > 0.005;
@@ -446,7 +449,7 @@ export default {
         m.krop.scale.setScalar(større);
         const str = (afstand * 0.018) / k;
         const vinkel = rVerden / afstand; // hvor stor månen ser ud
-        m.etiket.visible = navneTil() && vinkel < 0.03 && fremme > 0;
+        m.etiket.visible = !film && navneTil() && vinkel < 0.03 && fremme > 0;
         m.etiket.material.opacity = fremme;
         m.etiket.scale.set((m.etiket.scale.x / m.etiket.scale.y) * str, str, 1);
         m.etiket.position.copy(m.plads.position).add(hjælp.set(0, m.r * større + str * 0.8, 0));
@@ -457,8 +460,35 @@ export default {
     }
     verden.opdateringer.add(hvertBillede);
 
+    // Introturens dør (js/introtur.js): Kameraet er bag Saturn i dens skygge, og Solen glider frem bag kanten og ud ved ringene.
+    // afstand: kameraets afstand i Saturn-radier. fri: vinklen fra Saturns midte til Solen (grader) ved start og slut. rul: den vej,
+    // Solen kommer frem, i forhold til vandret (grader). blik: så stor en del af vejen mod Solen kigger kameraet.
+    const intro = ({ sek = 14, afstand = [4.6, 7], fri = [4, 24], rul = -18, blik = 0.45 }) => {
+      film = true;
+      ankomst.stop();
+      baner = false;
+      for (const m of måner) sætVinkel(m, solVinkel + { mimas: 200, enceladus: 158, tethys: 215, dione: 145, rhea: 170, titan: 190 }[m.id]);
+      const mod = sol.clone().negate(); // herfra ser man Saturn lige foran Solen
+      const side = new THREE.Vector3().crossVectors(op, mod).normalize(); // til højre på skærmen
+      const vej = new THREE.Vector3().crossVectors(mod, side).multiplyScalar(Math.sin(rul * GRAD)).addScaledVector(side, Math.cos(rul * GRAD));
+      const bred = () => Math.max(1, 1.25 / Math.min(1.25, innerWidth / innerHeight)); // på højkant længere væk
+      return {
+        kunSynligt: true,
+        klar: () => new Promise((r) => { const se = () => (egneMangler <= 0 || !aktiv ? r() : requestAnimationFrame(se)); se(); }),
+        opdater(dt, t) {
+          const u = Math.min(1.25, t / sek), e = u < 1 ? u * u * (3 - 2 * u) * 0.6 + u * 0.4 : 1 + (u - 1) * 0.4;
+          const v = (fri[0] + (fri[1] - fri[0]) * e) * GRAD;
+          const D = (SATURN_R / S) * Math.exp(THREE.MathUtils.lerp(Math.log(afstand[0]), Math.log(afstand[1]), Math.min(1, e))) * bred();
+          // Solen glider til højre for Saturn, og blikket ligger mellem de to
+          kamera.position.copy(mod).multiplyScalar(Math.cos(v)).addScaledVector(vej, Math.sin(v)).multiplyScalar(D);
+          orbit.target.copy(vej).multiplyScalar(Math.tan(v * blik) * D);
+        },
+      };
+    };
+
     return {
       styring,
+      intro,
       gåTil, // træet i listen (js/faenomenskaerm.js)
       sted: () => visning,
       // Flybyen: øverst i træet og i bjælken i 3D-billedet
@@ -466,6 +496,7 @@ export default {
       trin: () => flyby.bjælke(),
       opdater(dt, t) {
         tid = t;
+        if (film) return;
         planet.mesh.rotation.y = t * 0.08;
         // Ringpunktet glider udad, mens man læser om ringene (ikke med "reducer bevægelse")
         if (visning === 'ringe' && !rejse.flyver && !ROLIG) ringKm = Math.min(RING_TIL, ringKm + ((RING_TIL - RING_FRA) / RING_TID) * dt);

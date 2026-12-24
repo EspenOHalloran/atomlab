@@ -415,7 +415,8 @@
   - *Gør i begge:* Ved stearinlyset: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Det samme ved gasbrænderen og ved gryden (sidste trin i turen "Sluk den!").
   - *Se efter:* Hakker det, når I drejer? Kan I se, at luftringen er åben? Hvor længe står der "Henter bordet …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Hakker det nye, så skriv "kun på pc", så får tabletten det gamle igen (en lille ændring).
-- **82. Introturen, den korte udgave (Tab A11 begge veje og pc'en, ca. 5 min, gerne hele familien):** *Status prøve. Kun på sit eget link, til I har set den. Den er kun set i testbrowseren uden grafikkort.*
+- **82. Introturen (pc'en på 4K-fjernsynet, så Tab A11, ca. 10 min, gerne hele familien):** *Status prøve. Den korte udgave er set 24. december 2026 ("der mangler lidt rød tråd"). Hele turen er kun set i testbrowseren uden grafikkort.*
+  - *Hele turen:* https://espenohalloran.github.io/atomlab/#introtur. Vælg "Høj" på startkortet. Kan I nu sige, hvorfor hver scene kommer efter den forrige? Hakker den i Høj på 4K-fjernsynet? Så prøv "Normal". Er teksterne fremme længe nok?
   - *Hvor:* https://espenohalloran.github.io/atomlab/#introtur:kort. Vent et halvt minut på startkortet første gang, så meget som muligt er hentet, og tryk "Start".
   - *Gør:* Se den uden at røre skærmen. Se den så igen med "Se den igen", og drej tabletten på højkant.
   - *Se efter:* Glider scenerne over i hinanden uden sorte blink og hak? Hvor længe venter I før Enceladus (isen med Saturn), og kommer der "Henter …"? Kan I læse teksterne? Er glimtet i stjernen og eksplosionen for kraftige i et mørkt rum?

@@ -1,6 +1,7 @@
 // Introturen (#introtur:kort, js/introtur.js, docs/kode/introtur.md): Hele turen kører selv til slutkortet uden at springe en scene over.
 // Pause, næste og stop virker. Intet bliver gemt (✓, "set", guider), og delene er som før bagefter: Ilds lys, og Månen og Europa i
 // Solsystemet. Midten er fri omkring carbonkernen. Scenerne er gjort korte her, så testen tager under et minut.
+// Hele turen (#introtur): grafikvalget på startkortet er kun lånt, alle scener vises, og "Hvor vil du hen?" fører videre.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -31,10 +32,10 @@ async function åbn(hash, valg = {}) {
   await side.goto(`${ADRESSE}/?test#${hash}`);
   return { side, filer, luk: () => ctx.close() };
 }
-const tilStart = async (side) => {
+const tilStart = async (side, liste = 'kort') => {
   await vent(side, () => atomlabTest.introtur);
   // Korte scener (stjernen beholder sin længde: der måles i den)
-  await side.evaluate(async () => { const { LISTER } = await import('/js/data/introtur.js'); for (const s of LISTER.kort) if (s.id !== 'stjernen') s.sek = 1.2; });
+  await side.evaluate(async (l) => { const { LISTER } = await import('/js/data/introtur.js'); for (const s of LISTER[l]) if (l === 'hel' || s.id !== 'stjernen') s.sek = 1.2; }, liste);
 };
 const scene = (side, id) => vent(side, (x) => { const t = atomlabTest.introtur?.tilstand(); return t?.fase === 'kører' && t.id === x; }, id);
 
@@ -129,7 +130,39 @@ async function udAfTuren() {
   tjek('Stop midt i et skift giver en almindelig forside', almindelig(v) && await side.evaluate(() => atomlabTest.aktiv()) === 'menu', JSON.stringify(v));
   await luk();
 }
-await Promise.all([heleTuren(), udAfTuren()]);
+
+// 3: hele turen med Høj fra startkortet, og ud gennem en af knapperne
+async function hel() {
+  const { side, luk } = await åbn('introtur');
+  await tilStart(side, 'hel');
+  const trin = () => side.evaluate(async () => { const g = await import('/js/grafiktrin.js'); return [g.grafiktrin(), g.grafikValg()]; });
+  const før = await lager(side);
+  await side.click('.intro-start [data-trin="hoej"]');
+  const valgt = await trin();
+  tjek('startkortet kan vælge Høj, og intet gemmes', valgt[0] === 'hoej' && før === await lager(side) && await side.getAttribute('.intro-start [data-trin="hoej"]', 'aria-pressed') === 'true', JSON.stringify(valgt));
+  await side.click('.intro-stor');
+  // Den nye stjerne tænder, mens man ser på
+  await scene(side, 'nystjerne');
+  const stjerne = await side.evaluate(async () => {
+    const { LISTER } = await import('/js/data/introtur.js');
+    LISTER.hel.find((s) => s.id === 'nystjerne').sek = 13;
+    const lys = () => atomlabTest.kosmos.fænomen().tilstand().tændt, i = atomlabTest.introtur, først = lys();
+    i.tilTid(12);
+    i.næste();
+    return [først, lys()];
+  });
+  tjek('den nye stjerne er slukket, når scenen begynder, og tændt til sidst', stjerne[0] < 0.05 && stjerne[1] > 0.95, JSON.stringify(stjerne));
+  const slut = await vent(side, () => atomlabTest.introtur.tilstand().fase === 'slut', null, 120000);
+  const [log, ider] = await side.evaluate(() => [atomlabTest.introtur.log().map((l) => l.id).join(), atomlabTest.introtur.ider().join()]);
+  tjek('hele turen når slutkortet med alle sine scener, uden at gemme noget', slut && log === ider && før === await lager(side), `${log} / ${ider}`);
+  await vent(side, () => { const e = document.querySelector('.intro-slut.videre .intro-videre'); return e && getComputedStyle(e).pointerEvents === 'auto'; });
+  const veje = await side.locator('.intro-veje [data-gaa], .intro-veje [data-hash]').count();
+  await side.click('.intro-veje [data-gaa="kosmos:sorthul"]');
+  await vent(side, () => !atomlabTest.introtur && atomlabTest.aktiv() === 'kosmos' && atomlabTest.kosmos.valgt() === 'sorthul');
+  tjek('"Hvor vil du hen?" har ni veje, "Det sorte hul" åbner det, og grafikken er brugerens egen igen', veje === 9 && await side.evaluate(() => atomlabTest.kosmos.valgt()) === 'sorthul' && (await trin()).join() === 'normal,auto' && almindelig(await verdenNu(side)), JSON.stringify([veje, await trin()]));
+  await luk();
+}
+await Promise.all([heleTuren(), udAfTuren(), hel()]);
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();

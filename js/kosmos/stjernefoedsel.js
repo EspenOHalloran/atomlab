@@ -216,6 +216,8 @@ export default {
     let planeter = [];
     let nyStjerne = null; // stjernen, der tænder blødt
     let boble = 0; // radius af boblen, som vinden blæser (0 = ingen vind endnu)
+    let iFilm = false; // introturen kører: ingen tekster og ingen kamerature herfra
+    let holdt = false; // … og skyen står stille, til scenen er begyndt
     let klar = false; // vinden er færdig, og kameraet er gledet ind til stjernen igen
 
     function masse() { return MASSER[masseNr]; }
@@ -257,6 +259,7 @@ export default {
     function blæser() { return masse().slags !== 'brun'; }
     function visFase(nr) {
       fasenr = nr;
+      if (iFilm) return;
       const ialt = blæser() ? 5 : 4;
       if (nr === 1) fase('Skyen falder sammen', 'Tyngdekraften trækker gassen ind mod midten. Skyen drejer en lille smule, og jo mere den falder sammen, jo hurtigere drejer den, ligesom en skøjteløber, der trækker armene ind.', [1, ialt]);
       if (nr === 2) fase('En flad skive', 'Drejningen gør skyen flad som en pizza. I midten samler gassen sig i en tæt, varm klump: en protostjerne, altså en stjerne, der er ved at blive født. Den skyder stråler af gas ud fra polerne.', [2, ialt]);
@@ -269,14 +272,23 @@ export default {
 
     function tænd() {
       tændt = true;
+      if (!nyStjerne) lavStjerne();
+      nyStjerne.visible = true;
+      if (masse().slags !== 'brun') lyd.fusion(2); // ingen eksplosion: stjernen lyser blødt op (se opdater)
+      else lyd.nej();
+      visFase(4);
+    }
+
+    // Stjernen og planeterne (skjult, til fusionen tænder)
+    function lavStjerne() {
       const s = slags();
       const st = stjerne(s.r, s.lys, s.mørk, s.glød, masse().slags === 'brun' ? 2 : 3.2, { styrke: s.styrke });
       st.userData.styrke = s.styrke;
       st.scale.setScalar(0.5);
+      st.visible = false;
       holder.add(st);
       nyStjerne = st;
       if (masse().slags !== 'brun') {
-        lyd.fusion(2); // ingen eksplosion: stjernen lyser blødt op (se opdater)
         // Planeter, der samler sig i skiven
         planeter = [2.4, 3.4, 4.8, 6.3].map((r, i) => {
           const farve = [0xb9a48a, 0x4f8fd8, 0xd9733f, 0xe0c48a][i];
@@ -285,8 +297,7 @@ export default {
           holder.add(p);
           return p;
         });
-      } else lyd.nej();
-      visFase(4);
+      }
     }
 
     // Panelet: masse, temperatur i midten og resultatet (skrives kun, når noget har ændret sig)
@@ -316,108 +327,23 @@ export default {
     nulstil();
     let panelTid = 0;
 
+    // Introturens dør (js/introtur.js): Skyen er faldet sammen i fra sekunder, når scenen begynder, og stjernen tænder, mens man ser på.
+    // Stjernen laves med det samme (skjult), så dens shader er klar, før den tænder
+    function intro({ fra = 7.6 }) {
+      iFilm = true;
+      t = 0;
+      fasenr = 1;
+      lavStjerne();
+      for (let i = 0; i < fra * 20; i++) opdater(0.05, i * 0.05);
+      holdt = true;
+      sky.material.size = 0.17; // (tæt på er prikkerne ellers store som konfetti)
+      return { opdater(dt, tid) { holdt = tid === 0; } };
+    }
+
     return {
       styring,
-      opdater(dt, tid) {
-        if (t < 0) {
-          // Skyen venter og drejer langsomt
-          for (let i = 0; i < N; i++) {
-            F[i] += ROTATION * dt;
-            sPos[i * 3] = R0[i] * Math.cos(F[i]);
-            sPos[i * 3 + 2] = R0[i] * Math.sin(F[i]);
-          }
-          sky.geometry.attributes.position.needsUpdate = true;
-          farvGas(0, 0);
-          return;
-        }
-        t += dt;
-        if (fasenr === 1 && t > 4.5) visFase(2);
-        if (fasenr === 2 && t > 9.5) visFase(3);
-        if (fasenr === 4 && blæser() && t > VIND_START) visFase(5);
-        const T = temperatur();
-        const varme = Math.min(1, T / 15);
-        // Vinden: en aflang boble, der vokser ud fra stjernen og skubber gassen foran sig (først fart på, så langsommere)
-        const vindVarig = masse().slags === 'stor' || masse().slags === 'kæmpe' ? 7 : 10; // store stjerner blæser hurtigere
-        const w = blæser() ? Math.max(0, Math.min(1, (t - VIND_START) / vindVarig)) : 0;
-        boble = VIND_MAKS * (1 - (1 - w) * (1 - w));
-        if (w >= 1 && !klar) { klar = true; kamera({ radius: 8.5, retning: [0.2, 0.7, 1], flyv: false }); } // nu står stjernen klar
-        const skive = 1 - 0.65 * w; // skiven bliver tyndere, men bliver (planeterne skal dannes i den)
-        // Partiklerne: falder ind, drejer hurtigere og hurtigere og bliver til en skive
-        for (let i = 0; i < N; i++) {
-          const p0 = Math.max(0, Math.min(1, (t - forsink[i]) / varig[i]));
-          const p = p0 * p0 * (3 - 2 * p0);
-          const R = R0[i] + (R1[i] - R0[i]) * p;
-          const py = 1 - (1 - p) * (1 - p); // højden falder hurtigere end afstanden: skyen bliver flad
-          const y = Y0[i] + (Y1[i] - Y0[i]) * py;
-          const ω = Math.min(3.2, ROTATION * (R0[i] / Math.max(R, 0.05)) ** 2);
-          F[i] += ω * dt;
-          let k = 1, v = 1, skal = 0;
-          if (boble > 0 && rolle[i] === 2) {
-            // Gassen uden for skiven bliver skubbet ud af boblen: den sidder i den glødende skal og falmer, når boblen er forbi
-            const d = Math.hypot(R, y / AFLANG);
-            const kant = boble * skubTil[i];
-            if (kant > d) {
-              k = kant / Math.max(d, 0.05);
-              v = Math.max(0, 1 - (kant - d) / SKAL_FALM);
-              skal = v;
-            }
-          } else if (rolle[i] === 1) v = skive;
-          synligP[i] = v;
-          skalP[i] = skal;
-          sPos[i * 3] = R * Math.cos(F[i]) * k;
-          sPos[i * 3 + 1] = y * k;
-          sPos[i * 3 + 2] = R * Math.sin(F[i]) * k;
-          if (rolle[i] !== 0 && w > 0) {
-            const lys = v * (1 + 2 * skal);
-            sFarve[i * 3] = basis[i * 3] * lys * (1 + 0.3 * skal);
-            sFarve[i * 3 + 1] = basis[i * 3 + 1] * lys;
-            sFarve[i * 3 + 2] = basis[i * 3 + 2] * lys;
-          }
-          // Gassen, der falder ind i midten, bliver varm (og forsvinder ind i stjernen, når den tænder)
-          if (rolle[i] === 0) {
-            const h = p * varme;
-            const synlig = tændt ? Math.max(0, 1 - (t - VARIGHED) * 1.5) : 1;
-            synligP[i] = synlig;
-            sFarve[i * 3] = (basis[i * 3] * (1 - h) + 2.2 * h) * synlig;
-            sFarve[i * 3 + 1] = (basis[i * 3 + 1] * (1 - h) + 1.5 * h) * synlig;
-            sFarve[i * 3 + 2] = (basis[i * 3 + 2] * (1 - h) + 0.8 * h) * synlig;
-          }
-        }
-        sky.geometry.attributes.position.needsUpdate = true;
-        sky.geometry.attributes.color.needsUpdate = true;
-
-        // Protostjernen gløder mere og mere (rød → gul), og strålerne skydes ud
-        const fProto = Math.max(0, Math.min(1, (t - 2) / 8));
-        proto.scale.setScalar(0.6 + fProto * 3.2);
-        proto.material.color.setRGB(1.2 + varme, 0.35 + varme * 1.3, 0.15 + varme * 0.6);
-        proto.material.opacity = tændt ? Math.max(0, proto.material.opacity - dt) : fProto * 0.9;
-        const jet = Math.max(0, Math.min(1, (t - 5) / 2)) * (tændt ? Math.max(0, 1 - (t - VARIGHED) / 3) : 1);
-        for (const k of stråler.children) k.material.opacity = 0.16 * jet * (0.85 + 0.15 * Math.sin(tid * 9));
-        stråler.rotation.y += dt * 0.5;
-        // Stjernen tænder blødt: den vokser lidt og lyser op, mens protostjernens glød falmer
-        if (nyStjerne) {
-          const f = Math.max(0, Math.min(1, (t - VARIGHED) / TÆND_VARIG));
-          const e = f * f * (3 - 2 * f);
-          nyStjerne.scale.setScalar(0.5 + 0.5 * e);
-          nyStjerne.userData.materiale.uniforms.styrke.value = nyStjerne.userData.styrke * (0.35 + 0.65 * e);
-          nyStjerne.userData.glorie.material.opacity = 0.85 * e;
-        }
-        // Gassen lyses op indefra: først af protostjernen, så af den nye stjerne (en brun dværg lyser kun svagt)
-        const stjerneLys = tændt ? (blæser() ? 1.3 : 0.4) * Math.min(1, (t - VARIGHED) / TÆND_VARIG) : 0;
-        const lysMidt = Math.max(fProto * (0.4 + varme) * (tændt ? Math.max(0, 1 - (t - VARIGHED)) : 1), stjerneLys);
-        farvGas(lysMidt, 2.2 + 1.5 * varme);
-
-        if (!tændt && t >= VARIGHED) tænd();
-        // Planeterne samler sig i skiven og kredser om stjernen
-        const fPlanet = Math.max(0, Math.min(1, (t - VARIGHED - 1.5) / 2.5));
-        for (const pl of planeter) {
-          pl.userData.vinkel += dt * 1.4 / pl.userData.r ** 1.5;
-          pl.position.set(Math.cos(pl.userData.vinkel) * pl.userData.r, 0, Math.sin(pl.userData.vinkel) * pl.userData.r);
-          pl.material.opacity = fPlanet;
-        }
-        panelTid += dt;
-        if (panelTid > 0.25) { panelTid = 0; opdaterPanel(); }
-      },
+      intro,
+      opdater,
       // Kun til tests (?test): fase 1-5, boblens radius, hvor meget af gassen uden for skiven der er tilbage (0-1),
       // antal gasskyer, og hvor langt stjernen er tændt (0-1)
       test: {
@@ -431,5 +357,107 @@ export default {
         },
       },
     };
+
+    function opdater(dt, tid) {
+      if (holdt) return;
+      if (t < 0) {
+        // Skyen venter og drejer langsomt
+        for (let i = 0; i < N; i++) {
+          F[i] += ROTATION * dt;
+          sPos[i * 3] = R0[i] * Math.cos(F[i]);
+          sPos[i * 3 + 2] = R0[i] * Math.sin(F[i]);
+        }
+        sky.geometry.attributes.position.needsUpdate = true;
+        farvGas(0, 0);
+        return;
+      }
+      t += dt;
+      if (fasenr === 1 && t > 4.5) visFase(2);
+      if (fasenr === 2 && t > 9.5) visFase(3);
+      if (fasenr === 4 && blæser() && t > VIND_START) visFase(5);
+      const T = temperatur();
+      const varme = Math.min(1, T / 15);
+      // Vinden: en aflang boble, der vokser ud fra stjernen og skubber gassen foran sig (først fart på, så langsommere)
+      const vindVarig = masse().slags === 'stor' || masse().slags === 'kæmpe' ? 7 : 10; // store stjerner blæser hurtigere
+      const w = blæser() ? Math.max(0, Math.min(1, (t - VIND_START) / vindVarig)) : 0;
+      boble = VIND_MAKS * (1 - (1 - w) * (1 - w));
+      if (w >= 1 && !klar && !iFilm) { klar = true; kamera({ radius: 8.5, retning: [0.2, 0.7, 1], flyv: false }); } // nu står stjernen klar
+      const skive = 1 - 0.65 * w; // skiven bliver tyndere, men bliver (planeterne skal dannes i den)
+      // Partiklerne: falder ind, drejer hurtigere og hurtigere og bliver til en skive
+      for (let i = 0; i < N; i++) {
+        const p0 = Math.max(0, Math.min(1, (t - forsink[i]) / varig[i]));
+        const p = p0 * p0 * (3 - 2 * p0);
+        const R = R0[i] + (R1[i] - R0[i]) * p;
+        const py = 1 - (1 - p) * (1 - p); // højden falder hurtigere end afstanden: skyen bliver flad
+        const y = Y0[i] + (Y1[i] - Y0[i]) * py;
+        const ω = Math.min(3.2, ROTATION * (R0[i] / Math.max(R, 0.05)) ** 2);
+        F[i] += ω * dt;
+        let k = 1, v = 1, skal = 0;
+        if (boble > 0 && rolle[i] === 2) {
+          // Gassen uden for skiven bliver skubbet ud af boblen: den sidder i den glødende skal og falmer, når boblen er forbi
+          const d = Math.hypot(R, y / AFLANG);
+          const kant = boble * skubTil[i];
+          if (kant > d) {
+            k = kant / Math.max(d, 0.05);
+            v = Math.max(0, 1 - (kant - d) / SKAL_FALM);
+            skal = v;
+          }
+        } else if (rolle[i] === 1) v = skive;
+        synligP[i] = v;
+        skalP[i] = skal;
+        sPos[i * 3] = R * Math.cos(F[i]) * k;
+        sPos[i * 3 + 1] = y * k;
+        sPos[i * 3 + 2] = R * Math.sin(F[i]) * k;
+        if (rolle[i] !== 0 && w > 0) {
+          const lys = v * (1 + 2 * skal);
+          sFarve[i * 3] = basis[i * 3] * lys * (1 + 0.3 * skal);
+          sFarve[i * 3 + 1] = basis[i * 3 + 1] * lys;
+          sFarve[i * 3 + 2] = basis[i * 3 + 2] * lys;
+        }
+        // Gassen, der falder ind i midten, bliver varm (og forsvinder ind i stjernen, når den tænder)
+        if (rolle[i] === 0) {
+          const h = p * varme;
+          const synlig = tændt ? Math.max(0, 1 - (t - VARIGHED) * 1.5) : 1;
+          synligP[i] = synlig;
+          sFarve[i * 3] = (basis[i * 3] * (1 - h) + 2.2 * h) * synlig;
+          sFarve[i * 3 + 1] = (basis[i * 3 + 1] * (1 - h) + 1.5 * h) * synlig;
+          sFarve[i * 3 + 2] = (basis[i * 3 + 2] * (1 - h) + 0.8 * h) * synlig;
+        }
+      }
+      sky.geometry.attributes.position.needsUpdate = true;
+      sky.geometry.attributes.color.needsUpdate = true;
+
+      // Protostjernen gløder mere og mere (rød → gul), og strålerne skydes ud
+      const fProto = Math.max(0, Math.min(1, (t - 2) / 8));
+      proto.scale.setScalar(0.6 + fProto * 3.2);
+      proto.material.color.setRGB(1.2 + varme, 0.35 + varme * 1.3, 0.15 + varme * 0.6);
+      proto.material.opacity = tændt ? Math.max(iFilm ? 0.5 : 0, proto.material.opacity - dt * (iFilm ? 0.15 : 1)) : fProto * 0.9;
+      const jet = Math.max(0, Math.min(1, (t - 5) / 2)) * (tændt ? Math.max(0, 1 - (t - VARIGHED) / 3) : 1);
+      for (const k of stråler.children) k.material.opacity = (iFilm ? 0.05 : 0.16) * jet * (0.85 + 0.15 * Math.sin(tid * 9));
+      stråler.rotation.y += dt * 0.5;
+      // Stjernen tænder blødt: den vokser lidt og lyser op, mens protostjernens glød falmer
+      if (nyStjerne) {
+        const f = Math.max(0, Math.min(1, (t - VARIGHED) / (iFilm ? 0.8 : TÆND_VARIG))); // (i filmen bliver gløden om den også)
+        const e = f * f * (3 - 2 * f);
+        nyStjerne.scale.setScalar(0.5 + 0.5 * e);
+        nyStjerne.userData.materiale.uniforms.styrke.value = nyStjerne.userData.styrke * (0.35 + 0.65 * e);
+        nyStjerne.userData.glorie.material.opacity = 0.85 * e;
+      }
+      // Gassen lyses op indefra: først af protostjernen, så af den nye stjerne (en brun dværg lyser kun svagt)
+      const stjerneLys = tændt ? (blæser() ? 1.3 : 0.4) * Math.min(1, (t - VARIGHED) / TÆND_VARIG) : 0;
+      const lysMidt = Math.max(fProto * (0.4 + varme) * (tændt ? Math.max(0, 1 - (t - VARIGHED)) : 1), stjerneLys);
+      farvGas(lysMidt, 2.2 + 1.5 * varme);
+
+      if (!tændt && t >= VARIGHED) tænd();
+      // Planeterne samler sig i skiven og kredser om stjernen
+      const fPlanet = Math.max(0, Math.min(1, (t - VARIGHED - 1.5) / 2.5));
+      for (const pl of planeter) {
+        pl.userData.vinkel += dt * 1.4 / pl.userData.r ** 1.5;
+        pl.position.set(Math.cos(pl.userData.vinkel) * pl.userData.r, 0, Math.sin(pl.userData.vinkel) * pl.userData.r);
+        pl.material.opacity = fPlanet;
+      }
+      panelTid += dt;
+      if (panelTid > 0.25) { panelTid = 0; opdaterPanel(); }
+    }
   },
 };

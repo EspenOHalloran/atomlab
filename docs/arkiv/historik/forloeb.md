@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (24. december 2026): Introturens byggetrin 1, den korte udgave** ([drejebogen](../../drejebog-introtur.md), [koden](../../kode/introtur.md), status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur:kort (ca. et minut, syv scener, fra stearinlyset til solopgangen over Jorden). Den er ikke på forsiden endnu.
+- **Til sidst:** carbonkernen står frit, glimtet er mindre, slutkortet står på Jordens mørke side, turen gemmer intet, og testen `introtur` er lavet.
+- **Valgt af Claude, ikke i drejebogen:** Et startkort med "Start". Uden et tryk må browseren ikke spille lyd eller fylde hele skærmen, og imens hentes scenerne.
+- **Ikke målt:** ventetiden og overgangene på Tab A11. Enceladus tager længst.
+
 **Senest lavet (24. december 2026): Introturens drejebog** ([drejebogen](../../drejebog-introtur.md), [billederne](../../introtur/introtur-pc.jpg), kun dokumenter):
 - 15 scener på ca. 3 minutter og en kort udgave på 55 sekunder, valgt efter ca. 90 skærmbilleder. Alle syv verdener er med.
 - Skærmene kan hentes på forhånd, og et frosset billede skjuler skiftet. Turen får sin egen lille motor.
