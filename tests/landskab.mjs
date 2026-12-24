@@ -64,6 +64,8 @@ tjek('skyggekortene er regnet', (await stå()).skygger === 1);
 // M8c del 3: stenene (tæt på, mellemlaget og ambient occlusion)
 t = await stå();
 tjek('stenene: ambient occlusion er regnet, og Gale har plader af sandsten (stenArt 0)', t.ao === 1 && t.stenArt === 0, JSON.stringify({ ao: t.ao, stenArt: t.stenArt }));
+// Jorden tæt på i Gale (24. december 2026)
+tjek('Gale: flisen med lagdelt sandsten er hentet, og skiverne i 3D ligger på jorden med deres skygger, ingen hvor man står', t.detalje === 1 && t.blokke.antal > 80 && t.blokke.regnet && t.blokke.tættest > 1, JSON.stringify({ d: t.detalje, b: t.blokke }));
 const kn = await knapper();
 tjek('knapperne: op i kredsløb og solnedgang i bjælken, klokken og roverens foto i Styr-boksen (Curiosity står i træet)', JSON.stringify(kn) === JSON.stringify(['↑ Op i kredsløb', '🌅 Solnedgang', 'Klokken på Mars', '📷 Roverens foto']) && (await fm(() => atomlabTest.solsystem.styr()[0].slags)) === 'skyder', JSON.stringify(kn));
 tjek('efter landingen står tiden stille (⏸, som ved et sted)', (await fm(() => atomlabTest.solsystem.tidsknap())) === 'pause');

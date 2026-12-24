@@ -664,7 +664,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
   // Læg blokkene om stederne ([øst, nord] m fra lagenes midte, det første er midten af nettet, uSted). img og L: lag 0's
   // højdekort og data (kernens hentet.h0 og lagData[0]), h0: højden under kameraet (uH0).
   const midt = new THREE.Vector2();
-  let lagt = 0;
+  let lagt = 0, friNu = null; // (friNu: til tests)
   // Alle blokke (matricen, aPlan, aInfo, formen, niveauet nu, største mål i m og midten), fordelt på nettene i fordel
   const alle = { M: new Float32Array(maks * 16), plan: new Float32Array(maks * 3), info: new Float32Array(maks * 3), k: new Uint8Array(maks), niv: new Int8Array(maks), str: new Float32Array(maks), c: new Float32Array(maks * 3) };
   // Fordel blokkene på niveauerne efter deres størrelse på skærmen (P pixel: største mål / afstand · pixel pr. radian).
@@ -716,6 +716,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     const højdeVed = højdeTabel(img, Ldata);
     const [s0] = steder;
     midt.set(s0[0], s0[1]);
+    friNu = fri;
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), pos = new THREE.Vector3();
     const qp = new THREE.Quaternion(), drejJ = new THREE.Quaternion(), vip = new THREE.Quaternion(), akse = new THREE.Vector3();
     let pletN = 0;
@@ -896,9 +897,10 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     return bedst;
   }
   // (til tests: m fra stedet til kanten af den nærmeste sten)
-  function tættest() {
+  // (x, z: et andet punkt i m fra stedet, fx roveren)
+  function tættest(x = 0, z = 0) {
     let m = Infinity;
-    for (let i = 0; i < lagt; i++) m = Math.min(m, Math.hypot(alle.c[i * 3], alle.c[i * 3 + 2]) - alle.str[i] / 2);
+    for (let i = 0; i < lagt; i++) m = Math.min(m, Math.hypot(alle.c[i * 3] - x, alle.c[i * 3 + 2] - z) - alle.str[i] / 2);
     return isFinite(m) ? +m.toFixed(2) : null;
   }
   return {
@@ -907,7 +909,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     // afviser WebGL tegningen (se tøm ovenfor).
     frigivKort() { mål.dispose(); målSten.dispose(); },
     lavKort() { tøm(mål); tøm(målSten); },
-    test: () => ({ antal: lagt, tættest: tættest(), kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
+    test: () => ({ antal: lagt, tættest: tættest(), ...(friNu && { vedFri: tættest(friNu[0] - midt.x, midt.y - friNu[1]) }), kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
     // Kun til tests: hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt). Dybden
     // kan ikke læses direkte, så kortet tegnes af i et billede: sort, hvor der er tegnet noget (dybden er under 1).
     skyggeFelter() {
