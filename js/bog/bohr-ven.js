@@ -1,9 +1,9 @@
 // Opslaget "Vennen, der sagde nej" i bogen om Niels Bohr (Opdagelserne, docs/drejebog-bohr.md, afsnit 7, B5 24. december 2026).
 // Ehrenfests fotografi af Bohr og Einstein, fire årstal med hver sin lille tegning, der gør noget, og et valg uden facit.
 //
-// lavVen(felt, { rolig, tekster }) bygger opslaget i felt og giver { fjern, tast, test }. Teksterne er VEN i
+// lavVen(felt, { rolig, tekster, påVidere }) bygger opslaget i felt og giver { fjern, tast, test }. Teksterne er VEN i
 // js/data/opdagelser/bohr.js. holderMed() giver valget ('einstein', 'bohr', 'vedikke' eller null), til siden hentes igen. Det
-// gemmes ikke i localStorage. "Svarsedlerne" (B6) kan bruge det til én linje.
+// gemmes ikke i localStorage. "Svarsedlerne" (B6) bruger det til én linje, og påVidere() bladrer dertil.
 //
 // Tegningerne er SVG med tynde, sorte streger som i et tidsskrift, og kun lyset har farve. En klasse på tegningen (gjort) er
 // sluttilstanden, og CSS står for bevægelsen, så ROLIG (klassen bv-rolig) bare viser slutningen.
@@ -80,7 +80,7 @@ const ark = (a) => `<div class="bv-arkene" role="group" aria-label="${esc(a.alt)
 const TEGNING = { 1920: kuvert, 1927: morgen, 1930: kasse, 1935: ark };
 
 // ---------- Opslaget ----------
-export function lavVen(felt, { rolig = false, tekster: T } = {}) {
+export function lavVen(felt, { rolig = false, tekster: T, påVidere = null } = {}) {
   const V = T.valg, faner = [...T.år.map((a) => a.id), 'valg'];
   let her = null; // det åbne årstal, 'valg' eller null (kun fotoet)
   let tanke = null; // 1927
@@ -112,7 +112,7 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
       const s = V.svar.find((x) => x.id === valg);
       ord.innerHTML = `<p>${esc(V.tekst)}</p><p class="bv-linje">${esc(V.spørg)}</p>`
         + `<div class="bv-valg" role="group" aria-label="${esc(V.spørg)}">${V.svar.map((x) => `<button class="knap bv-gør-knap" data-valg="${x.id}" aria-pressed="${x.id === valg}">${esc(x.tekst)}</button>`).join('')}</div>`
-        + `<p class="bv-svaret">${esc(s?.linje ?? '')} <span>${esc(V.lille)}</span></p><button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button>`;
+        + `<p class="bv-svaret">${esc(s?.linje ?? '')} <span>${esc(V.lille)}</span></p><div class="bv-knapper">${påVidere ? `<button class="knap bv-videre${s ? ' vigtig' : ''}" data-videre>${esc(V.videre)} ›</button>` : ''}<button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button></div>`;
     } else {
       const a = år(her), klar = færdig(her), t = a.tanker?.find((x) => x.id === tanke);
       const knapper = a.tanker ? a.tanker.map((x) => `<button class="knap bv-gør-knap" data-tanke="${x.id}" aria-pressed="${x.id === tanke}">${esc(x.knap)}</button>`).join('')
@@ -196,6 +196,7 @@ export function lavVen(felt, { rolig = false, tekster: T } = {}) {
     } else if (k?.dataset.tanke) visTanke(k.dataset.tanke);
     else if (k?.dataset.ark) visArk(k.dataset.ark);
     else if (k?.dataset.valg) vælg(k.dataset.valg);
+    else if (k?.hasAttribute('data-videre')) påVidere(); // til "Svarsedlerne" (B6), også uden et valg
     else if (k?.classList.contains('bv-spørg')) {
       if (k.getAttribute('aria-expanded') === 'true' && vistHvorfor()) lukHvorfor();
       else visHvorfor(V.hvorfor, k);

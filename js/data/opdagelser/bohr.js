@@ -7,6 +7,7 @@
 // B3 (24. december 2026): turens trin 3, laboratoriets kapitel "Reglerne" og de tre regler (REGLER, HOP, hopLys og lysFor).
 // B4 (24. december 2026): gåden "Stjernens streger" (js/bog/bohr-gaade.js): STJERNE, ATOMER og GÅDE.
 // B5 (24. december 2026): opslaget "Vennen, der sagde nej" (js/bog/bohr-ven.js): VEN.
+// B6 (24. december 2026): opslaget "Svarsedlerne" (js/bog/bohr-sedler.js): SPIL. Tallene står i js/data/bell.js.
 import { STREGKODER } from '../lys.js';
 
 export const FORSIDE = {
@@ -42,6 +43,8 @@ export const OPSLAG = [
   { id: 'gaaden', slags: 'scene', titel: 'Stjernens streger' },
   // Uenigheden med Einstein (B5): fotoet, de fire årstal og valget (js/bog/bohr-ven.js, lavVen)
   { id: 'vennen', slags: 'scene', titel: 'Vennen, der sagde nej' },
+  // Bells spil (B6): kan en aftale på en seddel forklare lyspartiklernes svar? (js/bog/bohr-sedler.js, lavSedler)
+  { id: 'sedlerne', slags: 'scene', titel: 'Svarsedlerne' },
 ];
 
 // Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
@@ -227,10 +230,77 @@ export const VEN = {
       { id: 'vedikke', tekst: 'Ved ikke', linje: 'Det er et ærligt svar. Forskerne er heller ikke enige i dag.' },
     ],
     lille: 'Der er ikke noget rigtigt svar her.',
+    videre: 'Kan man afgøre det?', // til "Svarsedlerne" (B6), også uden et valg
     hvorfor: {
       spørgsmål: 'Troede Einstein ikke på kvantefysikken?',
       svar: 'Jo, han regnede med, at den gav rigtige svar. Han foreslog selv Heisenberg og Schrödinger, to af dem, der fandt reglerne, til Nobelprisen. Han mente bare ikke, at den fortalte det hele.',
     },
+  },
+};
+
+// ---------- "Svarsedlerne", Bells spil (B6, drejebogen afsnit 8, faktafilen afsnit 3, 7 og 8) ----------
+// Fælderne: Ingen af de to "vandt". Forsøgene udelukker kun aftalte svar sammen med, at den ene måling ikke påvirker den anden,
+// og man kan ikke sende noget med dem. I er "du og en ven"
+export const SPIL = {
+  // Einstein døde i 1955 og Bohr i 1962. Bells artikel er fra 1964
+  forord: {
+    sted: '1964',
+    tekst: 'Einstein og Bohr er døde, og de blev aldrig enige. Så finder John Bell en måde at spørge naturen på. Det kan laves som en leg med to venner og en seddel.',
+    lille: 'Kan I aftale jer til at vinde?',
+    knap: 'Prøv legen',
+  },
+  svar: { ja: 'ja', nej: 'nej' },
+  navne: ['cirkel', 'trekant', 'firkant'],
+  scene: {
+    dig: 'dig', ven: 'din ven', samme: 'samme svar', forskellige: 'hver sit svar', kilde: 'lyset laves her',
+    alt1: 'To rum med en tyk mur imellem. Du sidder i det ene og din ven i det andet. Over hver af jer hænger et spørgsmål: en cirkel, en trekant eller en firkant.',
+    alt2: 'De samme to rum, men mørke. Midt imellem bliver to lyspartikler lavet sammen. De flyver hver sin vej til et filter i hvert rum.',
+  },
+  måler: { titel: 'Samme svar', under: 'ved to forskellige spørgsmål', mål: 'Kan I komme herned?', hak: { 1: '3 ud af 3', 2: '1 ud af 2', 3: '1 ud af 3', 4: '1 ud af 4', 5: '1 ud af 5', 10: '1 ud af 10' } },
+  del1: {
+    titel: 'Kan I aftale jer til det?',
+    tekst: 'Du og en ven sidder i hver sit rum og kan ikke tale sammen. I får ét spørgsmål hver, cirkel, trekant eller firkant, og svarer ja eller nej.',
+    regler: [['Samme spørgsmål?', 'Så skal I svare det samme. Hver gang!'], ['Forskellige spørgsmål?', 'Så skal I svare det samme så sjældent, I kan.']],
+    gør: 'Aftal svarene først: Tryk på de tre felter på sedlen. I får den samme seddel med ind.',
+    seddel: 'Jeres seddel',
+    linjer: {
+      regel1: 'I har den samme seddel. Så går det altid godt, når I får det samme spørgsmål.',
+      prøver: 'Nu får I to forskellige spørgsmål. Det kan ske på tre måder.',
+      tre: 'I svarer det samme i 3 ud af 3. Kan I komme længere ned?',
+      en: 'I svarer det samme i 1 ud af 3. Kan I komme under stregen?',
+      igen: 'Den seddel har I prøvet. Skift et af svarene.',
+    },
+    knap: 'Se alle otte sedler',
+    alle: ['Der findes kun otte sedler, og ingen af dem er under stregen.', 'Der er tre spørgsmål, men kun to svar. Så to af svarene er altid ens.'],
+    hvorfor: { spørgsmål: 'Hvad hvis I skifter seddel hver gang?', svar: 'Det hjælper ikke. Hver eneste seddel giver det samme svar i mindst 1 ud af 3. Så gør en blanding af sedler det også.' },
+    videre: 'Spørg lyspartiklerne',
+  },
+  del2: {
+    titel: 'Spørg lyspartiklerne',
+    tekst: ['Nu tager to lyspartikler jeres plads. De bliver lavet sammen, flyver hver sin vej og får hver et tilfældigt spørgsmål.', 'Einstein mente, at der lå noget bag. Så måtte de have svarene med hjemmefra, som på en seddel.'],
+    lille: 'Et spørgsmål til lys er et filter, der kan drejes på tre måder. Ja betyder, at lyspartiklen slipper igennem.',
+    knap: 'Send 400 par',
+    linjer: { første: 'Et par ad gangen. Hold øje med svarene.', få: 'Få par kan snyde. Den gule tåge viser, hvor usikker måleren er.', flere: 'Jo flere par, jo mindre kan tilfældet snyde.' },
+    tæller: { samme: 'Samme spørgsmål', forskellige: 'Forskellige spørgsmål', par: 'par', svar: 'samme svar' },
+    altid: 'samme svar hver gang',
+  },
+  slut: {
+    stempel: 'Ingen seddel kan det her',
+    tekst: (ens, n) => `Med to forskellige spørgsmål svarede de kun det samme i ${ens} af ${n} par. Det er omkring 1 ud af 4.`,
+    navn: 'Og med det samme spørgsmål svarede de altid ens. Sådan to lyspartikler kaldes sammenfiltrede.',
+    ærligt: 'Her trækker computeren svarene efter kvantefysikkens regler. De rigtige forsøg stiller filtrene lidt anderledes, men også dér klarer lyset det, ingen seddel kan.',
+    videre: 'Hvad betyder det?',
+    betyder: 'Svarene kan ikke være aftalt hjemmefra, hvis den ene måling ikke påvirker den anden.',
+    forsøg: 'Forsøgene er lavet mange gange siden 1972, og de gav Nobelprisen i 2022.',
+    // Linjen til den, man holdt med i "Vennen, der sagde nej" (holderMed). Uden et valg er der ingen linje
+    holdt: {
+      einstein: 'Du holdt med Einstein. Den slags forklaring, han håbede på, holder ikke. Men det var hans spørgsmål, der førte til forsøget.',
+      bohr: 'Du holdt med Bohr. Kvantefysikken fik ret igen. Men forsøget viser ikke, at Bohr havde ret i, at der intet ligger bag.',
+      vedikke: 'Du svarede "Ved ikke". Det gør forskerne heller ikke helt. De er stadig uenige om, hvad det betyder.',
+    },
+    hvorfor: { spørgsmål: 'Taler partiklerne sammen?', svar: 'Man kan ikke bruge dem til at sende en besked, for hver ven ser kun tilfældige ja og nej. Først når de mødes og sammenligner, kan de se mønsteret.' },
+    igen: 'Send 400 par igen',
+    forfra: 'Prøv sedlerne igen',
   },
 };
 
