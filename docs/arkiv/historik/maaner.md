@@ -1,5 +1,15 @@
 # Historik: Måner
 
+**24. december 2026: Alle får Huygens-sonden fra Blender** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle").
+- **Skiftet:** Uden noget i adressen er det den nye sonde. `?huygens=gammel` viser de enkle former, som også er nødløsningen, hvis filen ikke kan hentes.
+- **Cassini gløder ikke længere,** hverken her eller i "Under isen": Farverne er mørkere og mere matte. Før og efter: [billedet](../../blender-proeve/huygens-cassini.jpg).
+- **Et langsomt net:** Kommer modul og fil ikke på 6 sekunder, vises den gamle sonde. Før kunne "Næste ›" gå videre til trin 2 uden en sonde.
+- **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
+- Dommen og tallene: [plan-grafisk-loeft.md](../../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../../kode/maaner-huygens.md).
+
+**Lukket åbent punkt (24. december 2026, svaret står i "Senest lavet" i sporets fil):**
+- **Skiftet mellem kloden og landskabet ses måske svagt, når klokken ikke er ankomstens** (målt 22. december 2026 med `skiftPrøve` under prøven med GitHub Actions, ikke set med øjnene): På Europa er den største forskel 16-20 af 255 mellem ca. kl. 7,3 og 8 (grænsen i testen er 16, ankomsten giver 7), og på Enceladus 19-34 fra kl. 6,6 til 9 og kl. 16 til 17,5 (ankomsten 9). Det kan ske, når dagen er gået (▶, puslespillet eller klokken), og man flyver op og lander igen. Testen `maaner-staa` måler nu kun ved ankomstens klokke. Hører til sporet Måner.
+
 **24. december 2026: Huygens-sonden fra Blender** (kun med `?huygens=blender`, status **prøve**, nr. 78 i Ikke afprøvet). Før og efter: [billedet](../../blender-proeve/huygens.jpg).
 - **Hvad:** Gylden, krøllet folie, der brænder væk på vej ind, skjoldet med fliser og modulet med alle delene, bygget efter kilderne. Sonden ses nu foran Titans dis hele vejen ind.
 - **Koster:** 0,49 MB på pc og 0,27 MB på tablet og de samme tegnekald. Kun folien tæt på er tungere (20 → 34 ms på testmaskinen).

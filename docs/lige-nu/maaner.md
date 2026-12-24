@@ -9,18 +9,12 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**24. december 2026: Alle får Huygens-sonden fra Blender** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle").
-- **Skiftet:** Uden noget i adressen er det den nye sonde. `?huygens=gammel` viser de enkle former, som også er nødløsningen, hvis filen ikke kan hentes.
-- **Cassini gløder ikke længere,** hverken her eller i "Under isen": Farverne er mørkere og mere matte. Før og efter: [billedet](../blender-proeve/huygens-cassini.jpg).
-- **Et langsomt net:** Kommer modul og fil ikke på 6 sekunder, vises den gamle sonde. Før kunne "Næste ›" gå videre til trin 2 uden en sonde.
-- **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
-- Dommen og tallene: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
-
-## I gang: skiftet mellem kloden og landskabet (stoppet 24. december 2026, grenen `claude/maaner-skiftet`)
-*Punktet står i [åbne punkter](aabne-punkter.md). Stoppet af orkestratoren (introturen fik pladsen). Intet i programmet er ændret, ingen tests er kørt, og punktet er ikke afgjort.*
-- **`skiftPrøve` måler ikke det, man ser:** Den tegner uden tonekurven og eksponeringen (0,3 i kredsløb), så 16-34 af 255 er ikke forskellen på skærmen. `tests/vaerktoejer/maane-skift.mjs` tegner med dem (syntakstjekket, men ikke kørt igen, efter at den blev flyttet hertil).
-- **Foreløbigt** (pc, Normal, 1280 × 720, [billedet](../maaner-skiftet-foreloebig.jpg): kloden, landskabet og forskellen gange 4, ovenfra Enceladus kl. 10, 6,6 og 7,3 og Europa kl. 6,6): På Enceladus er der op til 72-87 af 255 i enkelte pixel, **også ved ankomstens klokke**, men middel med fortegn er ca. 0. Der ses intet spring i lys eller farve, kun fine streger i kortet, der flytter sig en smule. Årsagen er ikke fundet. På Europa kl. 6,6 er det højst 12 og kun i 774 pixel, for stedet står helt oppe i billedets kant.
-- **Mangler:** Europa kl. 7,3-8, Enceladus kl. 8-9 og 16-17,5, tablet, flyvningen op, og at se de to billeder skifte på samme sted (blinker stregerne?). Først derefter afgøres det, om noget skal rettes.
+**24. december 2026: Skiftet mellem kloden og landskabet i "Stå på månerne"** (det åbne punkt fra 22. december er lukket). Før og efter: [billedet](../skitser/maane-skiftet-24dec.jpg).
+- **Svaret:** På Enceladus var der et lille spring, og det var det samme ved alle klokkeslæt, også ved ankomsten. Lys og farve var ens, men de fine streger flyttede sig ca. en kvart pixel i ét billede, mens kameraet næsten stod stille. Tydeligst ved kanten af en revne. På Europa var der næsten intet at se.
+- **Årsagen:** Landskabet ligger op til ca. en halv km over klodens kugle, og kloden ses skråt. **Rettet:** Det ligger nu på kuglen, når det slås til, og rejser sig i løbet af de første sekunder.
+- **Målt som på skærmen** (pixel, der ændrer sig over 8 af 255): Enceladus på pc ca. 3.600 → 380 og på tablet ca. 3.500 → 860, Europa 4-12 → 0. Op i kredsløb er det som ned. Tallene: [maaner-enceladus.md](../kode/maaner-enceladus.md).
+- **Ikke afprøvet:** på en rigtig skærm. Målt i testbrowseren uden grafikkort.
+- **Set, ikke rettet:** På Enceladus forsvinder den gule ring i ét hug, når man trykker på den, for landskabet dækker den. På Europa toner den ud. Forslag: lad landskabet tegne ringen, mens den toner ud (lille opgave, kræver et go).
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
