@@ -3,6 +3,7 @@
 *Hører til oversigten [tests/README.md](../README.md). Værktøjerne ligger i `tests/vaerktoejer/`. De tager billeder og måler, og de er ikke tests. De fleste skal have serveren kørende i forvejen.*
 
 - `vaerktoejer/skaermbilleder.mjs fusion` tager billeder af en skærm på pc, tablet og telefon (begge veje). Den venter 7 sekunder, så kameraet er færdigt med at zoome (`VENT=3500` for kortere).
+- `vaerktoejer/supernova-billeder.mjs <navn> [tidspunkter] [størrelser]` tager billeder af Supernovaens eksplosion på faste tidspunkter med fuld grafik og samme tilfældighed, laver et samlet ark og måler tegnekald og tid pr. billede.
 - `vaerktoejer/kosmos-billeder.mjs supernova 0 v3 s` vælger et fænomen (i Kosmos eller Solsystemet), trykker på knap 0, venter 3 sekunder og tager et billede.
 - `vaerktoejer/tael-batteri.mjs` tæller ord og ting at trykke på inden for skærmen i Batteriet (pc, tablet begge veje og telefon på langs, fire tilstande) og viser alt under 44 px (`VIS=1` tager billeder, `LISTE=1` viser knapperne). Kan rettes til andre laboratorier (Mindre på skærmen).
 - `vaerktoejer/maal-reaktor-plads.mjs [mappe]` (6. december 2026) tager billeder af Reaktoren i seks størrelser, del 1 lige efter en spaltning og del 2 med kædereaktionen i gang, og skriver `atomlabTest.reaktor.plads()` (kassens størrelse, skiltenes skrift, hvor meget "Næste skridt" dækker). `KUN=tablet-langs,tlf-langs` tager kun de størrelser.

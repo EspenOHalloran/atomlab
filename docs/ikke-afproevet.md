@@ -422,3 +422,8 @@
   - *Se efter:* Glider scenerne over i hinanden uden sorte blink og hak? Hvor længe venter I før Enceladus (isen med Saturn), og kommer der "Henter …"? Kan I læse teksterne? Er glimtet i stjernen og eksplosionen for kraftige i et mørkt rum?
   - *Spørg bagefter:* Hvad er du lavet af, og hvor blev det til? (Atomer. De fleste kilo blev til i stjerner.)
   - *Godt nok:* Ingen venter mere end ca. 5 sekunder mellem to scener, og sønnen kan svare på spørgsmålet.
+- **81. Supernovaens sky (Tab A11 og pc, ca. 3 min):** *Status prøve. Se først [før og efter](introtur/supernova.jpg).*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos:supernova. Tryk "Lad stjernen eksplodere".
+  - *Gør:* Når skyen er stor: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Zoom så helt ind i skyen, og gør det samme.
+  - *Se efter:* Ligner det gas? Hakker det i selve eksplosionen, eller når I drejer? Kan I se i panelet, hvad farverne betyder?
+  - *Godt nok:* Mindst 45 billeder/s på Tab A11. Er den langsommere, gør vi den lettere (det står i [koden](kode/supernova.md)).

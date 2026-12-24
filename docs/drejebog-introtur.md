@@ -112,7 +112,7 @@ Ca. 90 billeder fra alle syv verdener er set (i pc-størrelse, og de 15 valgte o
 ## Løft, i rækkefølge efter hvor meget turen vinder
 | Nr. | Hvad | Hvordan | Status |
 |---|---|---|---|
-| 1 | Supernovaens sky | **Ikke Blender.** Gas og støv laves bedst i en shader. Egen session | Ny |
+| 1 | Supernovaens sky | **Ikke Blender.** Gas og støv laves bedst i en shader. Egen session | Lavet 24. december 2026 ([før og efter](introtur/supernova.jpg)) |
 | 2 | Bordet under stearinlyset | Blender. Turens første billede | Lavet 24. december 2026, kun med `?ildbord=blender`, til I har valgt ([dommen](plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)) |
 | 3 | Hylden med bøger | Blender: træ, læder og guld, der står stille. Den ene bog, der åbner sig, i koden. Højst 0,6 MB | Ny |
 
