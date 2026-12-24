@@ -155,7 +155,8 @@ async function åbnBog(id, { fortælling = false } = {}) {
       if (o.id === 'gaaden') {
         return scenemodul.lavGåde(felt, tekster.ANAGRAM, { rolig: ROLIG, tekster: tekster.GÅDE, løst: Boolean(løste()[b.id]), påLøst: () => { lyd.klaret(); gemLøst(b.id); }, påVidere: () => visOpslag(næsteEfter('gaaden')) });
       }
-      if (o.id === 'vennen') return scenemodul.lavVen(felt, { rolig: ROLIG, tekster: tekster.VEN }); // Bohr og Einstein (Bohr B5)
+      if (o.id === 'vennen') return scenemodul.lavVen(felt, { rolig: ROLIG, tekster: tekster.VEN, påVidere: () => visOpslag(næsteEfter('vennen')) }); // Bohr og Einstein (Bohr B5)
+      if (o.id === 'sedlerne') return scenemodul.lavSedler(felt, { rolig: ROLIG, tekster: tekster.SPIL }); // Bells spil (Bohr B6)
       const scene = scenemodul.lavFortælling(felt, { rolig: ROLIG, tekster: tekster.FRI, anagram: tekster.ANAGRAM, påIgen: () => { lyd.klik(); startFortælling(); } });
       // Uden for forløbet er opslaget et laboratorium
       queueMicrotask(() => { if (!kørerForløb() && bog?.scene() === scene) scene.fri(); });
