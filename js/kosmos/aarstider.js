@@ -49,7 +49,7 @@ const DAGE = [
 ];
 const JUNI = DAGE[1].n, DECEMBER = DAGE[3].n;
 // Pilene, der bliver stående efter Jorden i turen (mellem de fire kloder)
-const PILE = [21, 50, 110, 141, 203, 235, 296, 325];
+const PILE = [28, 50, 107, 136, 210, 238, 294, 316];
 // Telefoner: skiltene i scenen er kortere (kortet siger, at det er Danmark)
 const LILLE = () => Math.min(innerWidth, innerHeight) < 500;
 
@@ -138,7 +138,7 @@ export default {
     gruppe.add(kloder.gruppe);
     // Målebåndet fra Solen til Jorden (med afstanden) og pilene, der bliver stående, hvor Jorden har været (turen)
     const bånd = lavMålebånd();
-    const pile = lavPile(PILE.map((n) => jordPlads(n)), 1.1, HÆLDNING);
+    const pile = lavPile(PILE.map((n) => jordPlads(n)), 0.95, HÆLDNING);
     gruppe.add(bånd.gruppe, pile.gruppe);
     let visBånd = true, visPile = false;
     let harAfstand = () => true; // hvilke skilte har afstanden på (turen viser den først, når Jorden har været der)
@@ -192,6 +192,8 @@ export default {
     let glid = null; // { fra, frem, til, sek, t, jævn }: Jorden glider langsomt til en dato, og datoen i kortet følger med
     let kør = true; // Jorden kører rundt af sig selv (overblikket, til man rører datoen)
     let bundtTil = true; // skal lysbundtet være fremme tæt på?
+    let hold = false; // turen: Jorden bliver stående ved middag, så lyset kan ses, mens man læser
+    let sammenlign = true; // sig, hvor meget større pletten er end i juni (ikke i turen, før man har set juni)
     let tæt = false;
     let nær = 0; // 0 = overblikket, 1 = tæt på (toner banen og kloderne)
     let tid = 0; // glimtene i lyset
@@ -323,14 +325,14 @@ export default {
         const nu = azAf(hjælp.copy(verden.kamera.position).sub(verden.styring.target));
         const az = Math.abs(kortest(nu - solRet - Math.PI / 2)) < Math.PI / 2 ? solRet + Math.PI / 2 : solRet - Math.PI / 2;
         const solSide = Math.sign(Math.sin(solRet - az)) || 1; // Solen til højre (1) eller venstre (-1) i billedet
-        const R = JORD_R;
+        const R = JORD_R, bred = medBundt() ? 1.05 : LILLE() ? 1.6 : 1.3; // (uden bundtet står landenes navne ud over kanten)
         const v = (x, y) => new THREE.Vector3(Math.cos(az) * x, y, -Math.sin(az) * x);
         prøv(az, el, (d) => {
           const s = str(d);
           const x0 = solSide * R * 1.12, x1 = x0 + solSide * s * (medBundt() ? 10.6 : 6.8);
           const top = medBundt() ? R * 0.9 : -R * 0.86; // (skiltet ved bundtet eller "Lys fra Solen")
           return [
-            [v(-R * 1.05, 0), v(R * 1.05, 0), v(0, R * 1.05), v(0, -R * 1.2)],
+            [v(-R * bred, 0), v(R * bred, 0), v(0, R * 1.05), v(0, -R * 1.2)],
             [aksen.clone().multiplyScalar(R * 1.3), aksen.clone().multiplyScalar(R * AKSE_TOP + 0.5)], // pilen og N
             [v(x0, top), v(x1, top - (medBundt() ? R * 0.6 : 0) - s * (medBundt() ? (LILLE() ? 2.8 : 4) : 1.6))],
           ];
@@ -409,7 +411,9 @@ export default {
 
     // ---------- Hvad scenen viser ----------
     // Stiller scenen: datoen, tæt på eller overblikket, med eller uden lysbundtet, og om Jorden kører rundt af sig selv
-    function sæt({ dag: d = dag, tæt: t = tæt, bundt: b = true, kør: k = false }) {
+    function sæt({ dag: d = dag, tæt: t = tæt, bundt: b = true, kør: k = false, hold: h = false, sammenlign: s = true }) {
+      hold = h;
+      sammenlign = s;
       dag = d;
       tæt = t;
       bundtTil = b;
@@ -466,7 +470,7 @@ export default {
         ekstra += Math.min(rest, dt * (0.5 + rest * 2.4));
         if (ROLIG || OMGANG - ekstra < 0.004 || !ekstra) { ekstra = 0; middag = 'står'; ur = MIDDAG; }
       } else if (middag === 'står') {
-        ur -= dt;
+        if (!hold) ur -= dt;
         if (ur <= 0) { middag = 'omgang'; ur = 0; }
       } else {
         ur += dt / OMDREJNING;
@@ -487,7 +491,7 @@ export default {
       const v = nær > 0.5 ? (nær - 0.5) * 2 : 0;
       stråler.sæt(solRet);
       stråler.tænd(v, tid);
-      bundt.sæt(solRet, aksen, 1, pletIJuni);
+      bundt.sæt(solRet, aksen, 1, sammenlign ? pletIJuni : 0);
       bundt.tænd(bundtLys * v, tid);
       // Skiltene står ved siden af kloden på Solens side: teksten går væk fra kloden
       const anker = solRet.dot(tilHøjre) > 0 ? 0 : 1;
@@ -497,7 +501,7 @@ export default {
       bundtSkilt.sæt([
         { tekst: 'Danmark kl. middag:', farve: '#ffd166' },
         { tekst: `Solen ${Math.round(h)}° oppe`, farve: '#ffd166', stor: 1.15 },
-        ...(LILLE() ? [] : [{ tekst: gange < 1.25 ? 'et lille stykke jord' : `${halve(gange)} gange så meget jord`, farve: '#c8d4f0', stor: 0.9 }]),
+        ...(LILLE() || (!sammenlign && gange >= 1.25) ? [] : [{ tekst: gange < 1.25 ? 'et lille stykke jord' : `${halve(gange)} gange så meget jord`, farve: '#c8d4f0', stor: 0.9 }]),
       ]);
       const under = Math.min(bundt.tilstand.midt.y - 0.3, JORD_R * 0.9);
       bundtSkilt.sprite.center.y = 1;
@@ -585,7 +589,7 @@ export default {
           visDag = glid.fra + glid.frem * e;
           dag = ((visDag - 1 + 365) % 365) + 1;
           const slut = glid.t >= 1;
-          if (slut) { dag = visDag = glid.til; glid = null; }
+          if (slut) { dag = visDag = glid.til; glid = null; efterTræk = tæt ? 0.3 : 0; }
           skyder.value = dag;
           if ((panelTid -= dt) <= 0 || slut) { panelTid = 0.25; panel(); }
         } else {
@@ -620,7 +624,7 @@ export default {
           prik.getWorldPosition(hjælp);
           const ux = hjælp.x - jord.position.x, uy = hjælp.y - jord.position.y, uz = hjælp.z - jord.position.z;
           const kx = k.x - hjælp.x, ky = k.y - hjælp.y, kz = k.z - hjælp.z;
-          const styrke = nær * (danmark ? Math.max(0, 1 - bundtLys * 3) : 1);
+          const styrke = nær * (danmark ? Math.max(0, 1 - bundtLys * 3) : hold ? 0 : 1); // (turens trin om Danmark viser kun Danmark)
           prik.visible = styrke > 0.01;
           navn.material.opacity = styrke;
           // (telefoner: kun Danmark, som i kortet, for Australien ramte fanen til højre)

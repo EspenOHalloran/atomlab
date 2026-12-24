@@ -289,7 +289,7 @@ export function lavMålebånd() {
       ender[1].position.copy(ret).multiplyScalar(til);
       mat.opacity = skilt.sprite.material.opacity = mængde;
       skilt.sæt([{ tekst, farve: '#9fc4ff', stor: 1.25 }]);
-      skilt.sprite.position.copy(streg.position).addScaledVector(op, 0.25);
+      skilt.sprite.position.copy(ret).multiplyScalar(fra + (til - fra) * 0.6).addScaledVector(op, 0.25); // (lidt nærmest Jorden, fri af Solen)
       skilt.følgPx(px);
     },
   };

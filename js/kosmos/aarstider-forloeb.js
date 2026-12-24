@@ -9,8 +9,7 @@
 // Datoen er let at ramme: Står den stille i STILLE_S inden for NÆR dage af målet, glider Jorden selv det sidste stykke.
 // Hvert trin er selvstændigt (start stiller hele scenen), så "‹" virker, og der kan komme et trin mere.
 
-import * as THREE from 'three';
-import { centrerVindue, ROLIG } from '../scene3d.js';
+import { centrerVindue, ROLIG, verden } from '../scene3d.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbVenter, forløbRørt, forløbVink, forløbTest } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { ÅRSTIDER } from '../data/forloeb/aarstider.js';
@@ -28,6 +27,7 @@ export function lavÅrstiderForløb(api) {
   const { skyder, kort } = api;
   let stoppet = false;
   let trin = null;
+  let vindueHøj = 0; // scenens højde sidst (linjen vokser, når Så kommer)
   let stille = null; // sekunder, til den dato, man har trukket til, bliver læst (null: man har ikke trukket)
   let ramt = false; // målet er nået
   let set = { fra: 0, til: 0 }; // de dage, Jorden har været på i trinet (trin 1 og 2)
@@ -94,13 +94,13 @@ export function lavÅrstiderForløb(api) {
       },
       sommer: {
         vis,
-        start: () => forfra('sommer', { dag: MARTS, tæt: true }, 'danmark', [JUNI]),
+        start: () => forfra('sommer', { dag: MARTS, tæt: true, hold: true, sammenlign: false }, 'danmark', [JUNI]),
         færdig: () => påPlads() && api.lysFremme(),
         visMig: () => trækTil(JUNI),
       },
       vinter: {
         vis,
-        start: () => forfra('vinter', { dag: JUNI, tæt: true }, 'danmark', [DEC]),
+        start: () => forfra('vinter', { dag: JUNI, tæt: true, hold: true }, 'danmark', [DEC]),
         færdig: () => påPlads() && api.lysFremme(),
         visMig: () => trækTil(DEC),
       },
@@ -149,6 +149,9 @@ export function lavÅrstiderForløb(api) {
     },
     hvertBillede(dt) {
       if (!kører()) return;
+      // Linjen under scenen er vokset: Scenen måles igen, og så passer kameraet billedet ind (kørKamera i aarstider.js)
+      const h = verden.vindue?.clientHeight ?? 0;
+      if (h !== vindueHøj) { vindueHøj = h; centrerVindue(); }
       if (stille != null && (stille -= dt) <= 0) { stille = null; læsDato(); }
       if (trin === 'afstand' || trin === 'akse') {
         const d = api.dag();
