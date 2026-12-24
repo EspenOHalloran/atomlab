@@ -38,6 +38,7 @@ const SNOR = 0x8a6c52;
 // Huygens: modulet (det, der landede) og varmeskjoldet og bagdækslet, som kun er med i rummet og på vej ind
 export function lavHuygens() {
   const g = new THREE.Group();
+  g.name = 'huygens';
   const hvid = new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 0.2, roughness: 0.55 });
   const guld = new THREE.MeshStandardMaterial({ color: 0xc9a04a, metalness: 0.55, roughness: 0.4 });
   const brun = new THREE.MeshStandardMaterial({ color: 0x8a6646, metalness: 0.1, roughness: 0.85 });
