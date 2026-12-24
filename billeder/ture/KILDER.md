@@ -22,3 +22,6 @@ og sat øverst på samme mørke farve, så turens navn har plads nederst.
 
 `det-umulige-atom.jpg` (24. december 2026): trin 1 i Bohrs bog, lige når elektronen er faldet ind i kernen, og spiralen står i lysets
 farver. Atomet er klippet ud og sat øverst på samme mørke farve, så turens navn har plads nederst.
+
+`aarstider.jpg` (24. december 2026): trin 4 i Årstidernes tur, når lyset rammer Danmark den 21. juni. Beskåret, så lyset og pilen står midt i det
+runde vindue på forsiden med dets zoom (1,34). Bliver zoomet fjernet, så beskær billedet til det, vinduet viser nu.

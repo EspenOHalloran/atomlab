@@ -2587,6 +2587,15 @@ button.sol-gruppe-navn::after { content: " ›"; }
 }
 @media (max-width: 560px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .kosmos-toplag:has(.aarstid-kort) { display: block; top: 6px; left: 6px; } .aarstid-kort { width: 246px; padding: 5px 10px 6px; } .ak-dato { font-size: 15px; } .ak-mærker { font-size: 10.5px; height: 19px; } .ak-mærker i { display: none; } .ak-sted { grid-template-columns: 1fr; margin-top: 3px; } .ak-sted[data-sted="Australien"], .ak-prik { display: none; } .ak-tal { display: flex; flex-direction: column; } .ak-timer, .ak-højde { min-width: 0; } }
 @media (max-width: 560px) and (orientation: portrait) { .kosmos-toplag:has(.aarstid-kort) { right: 6px; } #solsystem:has(.aarstid-kort) { grid-template-rows: auto minmax(58vh, 1fr) auto auto auto; } .aarstid-kort { position: relative; width: 100%; padding: 4px 10px 5px; } .aarstid-dato { margin: -9px 0 -13px; } .ak-sted { display: block; margin: 0; } .ak-navn { position: absolute; top: 5px; right: 10px; } .ak-døgn { height: 8px; margin: 1px 0 3px; } .ak-tal { flex-direction: row; justify-content: space-between; font-size: 12px; } } /* Højkant: datoen og Danmark på én linje og tallene på en anden, så scenen får højden (44vh i de andre, se "vindue" i telefonens blok) */
+#solsystem .aarstid-kort[data-vis="dato"] .ak-sted, #solsystem .aarstid-kort[data-vis="danmark"] .ak-sted[data-sted="Australien"], #solsystem .aarstid-kort[data-vis="begge"] .ak-tal > :not(:first-child) { display: none; } /* Turen i Årstiderne (js/kosmos/aarstider-forloeb.js): kortet viser kun det, trinet bruger, og målet har en gul ring på skyderen */
+#solsystem .aarstid-kort[data-vis="begge"] .ak-sted { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; }
+#solsystem .aarstid-kort[data-vis="begge"] :is(.ak-navn, .ak-tal) { position: static; grid-column: auto; font-size: 13px; }
+#solsystem .aarstid-kort[data-vis="begge"] .ak-døgn { grid-column: 1 / -1; grid-row: 2; height: 12px; margin: 1px 0; }
+#solsystem .ak-mærker span.mål { color: var(--gul); font-weight: 700; }
+#solsystem .ak-mærker span.mål::after { content: ''; position: absolute; left: 50%; top: -23px; width: 22px; height: 22px; margin-left: -11px; box-sizing: border-box; border: 2px solid var(--gul); border-radius: 50%; animation: guide-puls 1.6s ease-in-out infinite; }
+#solsystem .ak-mærker span.mål:last-child::after { left: 78%; }
+@media (max-width: 560px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { #solsystem .aarstid-kort[data-vis="begge"] .ak-navn small { display: none; } }
+@media (prefers-reduced-motion: reduce) { #solsystem .ak-mærker span.mål::after { animation: none; } }
 /* Formørkelser: himlen set fra Jorden (et rundt "kighul") */
 .himmel-kort { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 8px 6px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); font-size: 12px; color: var(--svag); }
 .himmel-kort canvas { width: 128px; height: 128px; border-radius: 50%; display: block; }

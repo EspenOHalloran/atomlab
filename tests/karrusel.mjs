@@ -21,7 +21,7 @@ const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', '
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
 const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 31; // rettes, når der kommer en ny tur
+const ANTAL_TURE = 32; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);

@@ -81,7 +81,7 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   tjek('et tryk på Jorden åbner Jordens egen visning', (await s.evaluate(() => atomlabTest.solsystem.valgt())) === 'jorden');
   tjek('Jordens klode er markeret', await s.evaluate(() => document.querySelector('#solsystem .sol-klode[data-id="jorden"]').classList.contains('valgt')));
   t = await træ();
-  tjek('træet ved Jorden: Jorden, Månen (under Måner), Årstiderne og Formørkelser', t.map((p) => p.id).join() === 'jorden,månen,aarstider,formoerkelser' && t[0].valgt, JSON.stringify(t));
+  tjek('træet ved Jorden: Jorden, Månen (under Måner), Årstiderne med turen og Formørkelser', t.map((p) => p.id).join() === 'jorden,månen,aarstider,tur:aarstider,formoerkelser' && t[0].valgt, JSON.stringify(t));
   tjek('vejen i toplinjen: › Jorden', (await s.textContent('#solsystemVej')) === '› Jorden');
   await s.click('#solsystemTræ button[data-sted="månen"]');
   tjek('Månen i træet: kameraet flyver til Månen', (await s.evaluate(() => atomlabTest.solsystem.sted())) === 'månen');
