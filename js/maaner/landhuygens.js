@@ -122,9 +122,11 @@ export default {
     gruppe.add(nedtur.gruppe);
     hent('titan-2k.jpg', (t) => { if (aktiv) nedtur.sætKort(t); }, { farve: false, kanaler: 1, rundt: false, vendt: true });
     // Sonden fra Blender (?huygens=blender): Den gamle er skjult, til den er hentet, og kommer frem, hvis den ikke kan hentes
+    // Imens står tiden stille, så turen først går i gang, når sonden kan ses (også hvis man trykker "Slip Huygens" imens)
     let hentning = null;
+    let fremme = true;
     if (VIL_HAVE) {
-      const vis = (til) => { huygens.vis(til); nedtur.huygens.vis(til); };
+      const vis = (til) => { fremme = til; huygens.vis(til); nedtur.vis(til); };
       vis(false);
       import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE }) => {
         if (!aktiv) return;
@@ -458,6 +460,7 @@ export default {
         return { nr, ialt: ETAPER.length, næste: ETAPER[nr + 1]?.knap ?? '', gå: gåEtape, forfra: () => gåEtape(0) };
       },
       opdater(dt) {
+        if (!fremme) dt = 0;
         visFalder(fase !== 'cassini' && !nedtur.landet);
         titan.sæt(SOL, dt);
         t += dt * rask;
@@ -563,6 +566,7 @@ export default {
         veje: () => FL_DEL.veje.map((v) => v.tekst),
         huygens: () => ({ vist: huygens.gruppe.visible && rum.visible, pos: huygens.gruppe.position.toArray(), hIndgang }),
         skær: () => skær.visible,
+        fremme: () => fremme,
         blender: () => (huygens.ny ? { rum: huygens.ny.tilstand(), ned: nedtur.huygens.ny.tilstand() } : null), // (sonden fra Blender)
       },
     };

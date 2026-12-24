@@ -609,6 +609,7 @@ export function lavNedtur({ vindue, kamera }) {
     }),
     skiftUr: () => urKnap.click(),
     huygens,
+    vis(til) { system.visible = til; }, // (sonden og faldskærmen, mens sonden fra Blender hentes)
     // Sonden fra Blender: Linerne går til tre beslag, og lampen sidder i kameraets hoved i kanten og drejer med
     klæd(pynt, plads) {
       huygens.klæd(pynt, 'dis', kuppelMat.uniforms.uSol.value);
