@@ -20,7 +20,6 @@ import { lyd } from '../lyd.js';
 
 const BLÆK = [23, 21, 26], PAPIR = [241, 233, 216], STRÅL = [118, 186, 62], LYS = [255, 243, 196], NAT = [24, 23, 30], KLAR = [214, 222, 218];
 const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
-const LILLE = 0.44, MELLEM = 0.62; // glassene på hylden i del 1 og i del 2
 const MÆNGDE = [1, 0.62, 0.36, 0.17]; // det hvide salt efter hver omgang
 const VARER = { del: 2.8, mål: 1.7, følg: 1, blind: 0.7, tilbage: 0.5, navngiv: 0.9, hylden: 0.9, find: 1.7, tag: 1.8, rens: 2.4, soejle: 1.9, lys: 0.7, læg: 0.9, streg: 1.2 };
 
@@ -70,11 +69,13 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
 
   // ---------- Pladserne ----------
   function geo() {
-    const k = klem(Math.min(W / 520, H / 330), 0.58, 1.3), ys = 14 + 10 * k, yh = H - 7, yb = yh - 54 * k - 6;
-    return { k, str: klem(15 * k, 12.5, 17), ys, hx: Math.min(W * 0.31, 210 * k), yh, yb, gh: klem(yb - ys - 46 * k, 46, 96 * k), midt: W / 2, side: [W * 0.23, W * 0.77], sx: W - Math.max(24, W * 0.1) };
+    const k = klem(Math.min(W / 520, H / 330), 0.58, 1.3), ys = 14 + 10 * k, yh = H - 7, plads = 64 * k + 6, yb = yh - plads;
+    const str = klem(15 * k, 12.5, 17), gh = klem(yb - ys - 9 * k - 9 - 2.8 * str, 46, Math.min(170 * k, W * 0.24)), rum = (plads - 8 * k - 6) / gh;
+    // lille og mellem: hvor store glassene på hylden er i del 1 og i del 2
+    return { k, str, ys, hx: Math.min(W * 0.31, 210 * k), yh, yb, gh, lille: Math.min(0.44, 0.85 * rum), mellem: Math.min(0.62, rum), midt: W / 2, side: [W * 0.23, W * 0.77], sx: W - Math.max(24, W * 0.1) };
   }
   let p = geo();
-  const hyldeX = (i, stor) => (stor ? W * [0.2, 0.5, 0.8][i] : W * 0.5 + (i - 0.5) * 62 * p.k + 30 * p.k);
+  const hyldeX = (i, stor) => (stor ? W * [0.2, 0.5, 0.8][i] : W * 0.5 + (i - 1) * 50 * p.k);
 
   // ---------- Klodserne ----------
   const cirkel = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 2 * Math.PI); };
@@ -306,7 +307,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const m = muligt(j), h = p.gh;
     if (an) return [];
     if (j.fase === 'gaffel') return m.map(([n, i]) => ({ x: p.side[i], y: p.yb, br: h * 0.86, h, gør: n, i }));
-    if (j.fase === 'hylde') return m.map(([n, i]) => ({ x: hyldeX(i, true), y: p.yh - 1, br: h * 0.8 * MELLEM, h: h * MELLEM, gør: n, i }));
+    if (j.fase === 'hylde') return m.map(([n, i]) => ({ x: hyldeX(i, true), y: p.yh - 1, br: h * 0.8 * p.mellem, h: h * p.mellem, gør: n, i }));
     if (['klar', 'fundet', 'rens'].includes(j.fase)) return [{ x: p.midt, y: p.yb, br: h * 0.95, h: h * (j.fase === 'klar' && j.trin || j.fase === 'rens' ? 0.62 : 1), gør: m[0][0], i: 0 }];
     return [];
   };
@@ -346,11 +347,11 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     ting(t.del[1].id, mix(midt, side[1], ud), yb, mix(0.7, 1, ud), { a: ud });
   }
   function navnSkilt(id, x, i) {
-    const y = p.yb + p.str * 1.05, målt = j.målt[i], str = p.str;
+    const y = p.yb + 13 + p.str * 0.7, målt = j.målt[i], str = p.str;
     if (!målt) { tekst(T.glas[id].skilt, x, y, { fed: true, str }); return; }
     const st = TRIN[j.trin].del[i].stærk;
     tekst(T.glas[id].skilt, x, y, { fed: true, str });
-    tekst(st ? `▲ ${S.stærkere}` : `▼ ${S.svagere}`, x, p.yb - p.gh - p.str * 0.9, { str, fed: st });
+    tekst(st ? `▲ ${S.stærkere}` : `▼ ${S.svagere}`, x, p.yb - p.gh - 9 - p.str * 0.6, { str, fed: st });
   }
   function tegnKemi() {
     const u = t01(), t = TRIN[j.trin], { midt, yb, side } = p, slags = an?.slags;
@@ -364,7 +365,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       if (id === RADIUM_GLAS && ['fundet', 'rens', 'rest'].includes(j.fase)) return;
       if (slags === 'find' && an.i === i) return;
       const x = mix(hyldeX(i, false), hyldeX(i, true), s), puls = iHylde && id === RADIUM_GLAS ? (rolig ? 0.4 : 0.28 + 0.22 * Math.sin(ur * 3)) : 0;
-      ting(id, x, p.yh - 1, mix(LILLE, MELLEM, s), { stråle: puls * s, a: j.prøvet.includes(i) ? 0.55 : 1 });
+      ting(id, x, p.yh - 1, mix(p.lille, p.mellem, s), { stråle: puls * s, a: j.prøvet.includes(i) ? 0.55 : 1 });
     });
     if (slags === 'del') delingen(t, u);
     else if (j.fase === 'klar' || j.fase === 'fund' || j.fase === 'navn') {
@@ -373,11 +374,11 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       if (!fra) glas(midt, yb, p.gh, { farve: t.farve, stråle: 0.35 });
       else {
         ting(fra.del[1].id, mix(side[1], midt, q), yb, 1, { stråle: j.fase === 'klar' ? 0.6 : 0.9 });
-        if (q < 1) ting(fra.del[0].id, mix(side[0], hyldeX(antal - 1, false), q), mix(yb, p.yh - 1, q), mix(1, LILLE, q));
-        else if (slags === 'følg') ting(fra.del[0].id, hyldeX(antal - 1, false), p.yh - 1, LILLE);
+        if (q < 1) ting(fra.del[0].id, mix(side[0], hyldeX(antal - 1, false), q), mix(yb, p.yh - 1, q), mix(1, p.lille, q));
+        else if (slags === 'følg') ting(fra.del[0].id, hyldeX(antal - 1, false), p.yh - 1, p.lille);
       }
-      if (!fra) tekst(S.gange(TAL.sten), midt, yb + p.str * 1.05, { fed: true });
-      if (j.fase === 'navn') navnet(S.polonium, W * 0.22, yb - p.gh * 0.45, u);
+      if (!fra) tekst(S.gange(TAL.sten), midt, yb + 13 + p.str * 0.7, { fed: true });
+      if (j.fase === 'navn') navnet(S.polonium, W * 0.2, yb - p.gh * 0.45, u);
     } else if (j.fase === 'gaffel' || j.fase === 'blind') {
       const blind = j.fase === 'blind' ? glat(0, 1, slags === 'følg' ? u : 1) : slags === 'tilbage' ? 1 - glat(0, 1, u) : 0, valgt = j.fulgt ?? an?.fra.fulgt;
       t.del.forEach((d, i) => {
@@ -390,10 +391,10 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     } else if (iHylde && slags === 'hylden') ting('sort', midt, yb, 1, { a: 1 - u, stråle: 0.9 * (1 - u) });
     else if (iHylde && slags === 'find') {
       const q = glat(0, 0.25, u) - glat(0.78, 1, u);
-      ting(j.hylde[an.i], mix(hyldeX(an.i, true), midt, q), mix(p.yh - 1, yb, q), mix(MELLEM, 1, q), { stråle: 0.08 * q });
+      ting(j.hylde[an.i], mix(hyldeX(an.i, true), midt, q), mix(p.yh - 1, yb, q), mix(p.mellem, 1, q), { stråle: 0.08 * q });
     } else if (j.fase === 'fundet') {
       const q = slags === 'find' ? glat(0, 0.3, u) : 1;
-      ting(RADIUM_GLAS, mix(hyldeX(0, true), midt, q), mix(p.yh - 1, yb, q), mix(MELLEM, 1, q), { stråle: 0.4 + 0.25 * q });
+      ting(RADIUM_GLAS, mix(hyldeX(0, true), midt, q), mix(p.yh - 1, yb, q), mix(p.mellem, 1, q), { stråle: 0.4 + 0.25 * q });
     } else if (j.fase === 'rens' || j.fase === 'rest') salt(slags, u);
     tegnSøjle(['fund', 'navn', 'rens', 'rest'].includes(j.fase) ? (slags === 'følg' || slags === 'tag' ? glat(0.6, 1, u) : 1) : 0);
     for (const q of pladser()) blå(q.x, q.y, q.br, q.h);
@@ -412,9 +413,9 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     } else skål(midt, yb, h, { farve: hvid, mængde: MÆNGDE[n], stråle: lys[n] });
   }
   function navnet(t, x, y, u) {
-    const a = glat(0, 0.6, u), str = Math.min(46 * p.k, W * 0.105) * (rolig ? 1 : 1 + 0.35 * (1 - glat(0, 0.7, u)));
+    const a = glat(0, 0.6, u), str = Math.min(46 * p.k, W * 0.082) * (rolig ? 1 : 1 + 0.35 * (1 - glat(0, 0.7, u)));
     skær(x, y, str * 2.6, STRÅL, 0.28 * a);
-    tekst(t, x, y, { a, str: Math.max(26, str), bog: true });
+    tekst(t, x, y, { a, str: Math.max(25, str), bog: true });
   }
 
   // ---------- Del 3: stregerne ----------
