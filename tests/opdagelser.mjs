@@ -2127,14 +2127,14 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
   await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'sedlerne' && atomlabTest.opdagelser.bladr(1)); const s = atomlabTest.opdagelser.scene(); s.begynd(); s.tilLyset(); s.send(); s.spol(25); s.betyder(); });
   await vent(page, () => !document.querySelector('#opdBog .bog-blad'));
-  const vigtige = await O(() => [...document.querySelectorAll('#opdBog .sl-ord .vigtig')].map((k) => k.textContent));
+  const vigtige = await O(() => [...document.querySelectorAll('#opdBog .sl-ord .vigtig')].map((k) => k.textContent).concat(getComputedStyle(document.querySelector('#opdBog .bog-næste')).display));
   await page.click('#opdBog [data-gør="videre"]');
   await vent(page, () => atomlabTest.opdagelser.vist().opslag === 'papirerne' && !document.querySelector('#opdBog .bog-blad'));
   const mærke1 = await tekst('.bp-maerke');
   await page.click('#opdBog .bp-citat[data-sted="stjernen"]');
   const forklaret = await tekst('.bs-forklaring');
-  tjek('Bohrs artikel: "Se Bohrs egne ord" er den eneste vigtige knap på Svarsedlernes sidste side og bladrer hertil, arket siger "Vores opsætning", og et tryk på et citat giver oversættelsen',
-    vigtige.join() === 'Se Bohrs egne ord ›' && mærke1 === 'Vores opsætning, ikke et foto' && /Hver anden af linjerne/.test(forklaret) && !/Every second/.test(forklaret) && (await O(() => document.querySelectorAll('#opdBog .bp-citat').length)) === 3, JSON.stringify({ vigtige, mærke1, forklaret }));
+  tjek('Bohrs artikel: "Se Bohrs egne ord" er den eneste vej videre på Svarsedlernes sidste side og bladrer hertil, arket siger "Vores opsætning", og et tryk på et citat giver oversættelsen',
+    vigtige.join() === 'Se Bohrs egne ord ›,none' && mærke1 === 'Vores opsætning, ikke et foto' && /Hver anden af linjerne/.test(forklaret) && !/Every second/.test(forklaret) && (await O(() => document.querySelectorAll('#opdBog .bp-citat').length)) === 3, JSON.stringify({ vigtige, mærke1, forklaret }));
   await page.click('#opdBog .bs-videre');
   const start = await T(), opgave = await tekst('.bs-forklaring'), mærke2 = await tekst('.bp-maerke');
   // Et tryk på en ring: midt mellem kernen og ringens kant, målt på tegningen

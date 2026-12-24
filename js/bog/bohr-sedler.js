@@ -162,7 +162,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
       t = `${D2.tekst.map((x) => `<p>${esc(x)}</p>`).join('')}<p class="sl-lille-tekst">${esc(D2.lille)}</p><div class="sl-knapper">${knap('send', D2.knap, 'sl-handling')}</div>`;
     } else if (del === 3) {
       const h = holderMed();
-      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}<p class="sl-lille-tekst">${esc(U.ærligt)}</p>${pille(U.hvorfor)}<div class="sl-knapper">${påVidere ? knap('videre', U.ord, 'vigtig') : ''}${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
+      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}<p class="sl-lille-tekst">${esc(U.ærligt)}</p>${pille(U.hvorfor)}<div class="sl-knapper">${påVidere ? knap('videre', U.ord, 'vigtig sl-videre') : ''}${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
     }
     const havde = ord.contains(document.activeElement);
     if (ord.innerHTML !== t) ord.innerHTML = t;
