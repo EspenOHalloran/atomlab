@@ -102,7 +102,7 @@ function lavSonde(form, sted, gruppe, sol) {
   const M = Object.fromEntries((sted === 'dis' ? ['metal', 'lak'] : ['lak', 'folie']).map((s) => [s, materiale(s, sted, u, spejling?.texture ?? null)]));
   const net = DELE[sted].map((navn) => sætForm(form, navn, M[navn === 'folie_metal' ? 'folie' : navn.split('_')[1]], gruppe));
   for (const m of net) m.receiveShadow = false;
-  // I rummet tegnes sonden efter Titans dis. Ellers lægger hele disen sig oven på den fra ca. 500 km, selv om den er tættest på kameraet
+  // I rummet tegnes sonden efter Titans dis. Ellers lægger hele disen sig oven på den fra ca. 400 km (helt under ca. 250), selv om den er tættest på kameraet
   if (sted === 'rum') {
     for (const m of net) m.renderOrder = RÆKKE;
     for (const m of Object.values(M)) m.transparent = m.forceSinglePass = true;

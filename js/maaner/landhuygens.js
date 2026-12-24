@@ -491,7 +491,7 @@ export default {
           skær.scale.setScalar(0.4 + 2.2 * g);
           skær.material.opacity = g;
           // (skæret er en flad skive, som ellers skærer hen over kanten af skjoldet. Set bagfra tegnes det før sonden, set forfra efter)
-          if (huygens.ny) skær.renderOrder = huygens.ny.række + (verden.kamera.position.clone().sub(huygens.gruppe.position).dot(v) > 0 ? 1 : -1);
+          if (huygens.ny) skær.renderOrder = huygens.ny.række + (før.copy(verden.kamera.position).sub(huygens.gruppe.position).dot(v) > 0 ? 1 : -1);
           // Folien brænder væk, når varmen kommer (ESA), og fliserne på skjoldet kommer frem
           huygens.ny?.brænd(THREE.MathUtils.smoothstep(u, 0.14, 0.42));
           if (u >= 1) { fase = 'toning'; t = 0; toning.classList.add('vis'); }

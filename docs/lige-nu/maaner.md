@@ -9,15 +9,15 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**23. december 2026: Europas snoede streger er blevet til lige rygge** (status **prøve**, nr. 59 i Ikke afprøvet). Før og efter: [billedet](../skitser/europa-rygge-23dec.jpg).
-- **Årsag:** Ryggene var højdekurver i støj, og de slynger og lukker sig ([rodårsagen](../erfaringer/rodaarsager-grafik.md)). **Rettet:** Hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, kun Europa).
-- **Målt (testbrowseren, Normal):** Flimmer som før. Enceladus er pixel for pixel ens. Tiden pr. billede steg ca. 10 % ved 800 m (333 → 367 ms) og 4 % ved 200 m. Testbrowseren har intet grafikkort, så det **skal måles på Tab A11 og Iris Xe**.
-- **Set på billeder:** Høj, tablet og telefon under landingen, stående mod højre, bagud og kl. 12 (tablet) og puslespillet (pc og telefon).
-- **Set, ikke rettet:** De mørke pletter 400-100 m oppe er landskabets skygger af små knolde ved lav sol. **Rettet 23. december 2026 (sporet Solsystemet):** Puslespillets billede dækkede teksten og bjælken i laboratoriet (7 px på 1280 × 800, op til ca. 130 px på tablet og telefon på højkant). Nu står det altid over dem.
-- Før det: detaljerne længere ud på Normal (22. december, venter på jeres måling, nr. 16), nu i [historikken](../arkiv/historik/maaner.md).
+**24. december 2026: Huygens-sonden fra Blender** (kun med `?huygens=blender`, status **prøve**, nr. 78 i Ikke afprøvet). Før og efter: [billedet](../blender-proeve/huygens.jpg).
+- **Hvad:** Gylden, krøllet folie, der brænder væk på vej ind, skjoldet med fliser og modulet med alle delene, bygget efter kilderne. Sonden ses nu foran Titans dis hele vejen ind.
+- **Koster:** 0,49 MB på pc og 0,27 MB på tablet og de samme tegnekald. Kun folien tæt på er tungere (20 → 34 ms på testmaskinen).
+- **Dommen og anbefalingen (ja):** [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
+- **Set, ikke rettet:** Cassinis parabol og stang gløder hvidt. Uden den nye sonde dækker disen Huygens under ca. 250 km.
+- Før det: Europas lige rygge (23. december, nr. 59), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
-- **I gang på grenen `claude/huygens-blender`: Huygens-sonden fra Blender** (`?huygens=blender`). Session 1 (24. december 2026) har lavet kildetjek, model og visning. Session 2 tager måling, test og sammenligning ([status og prompt](../prompt-huygens-blender-2.md)).
+- **Jeres valg:** Skal alle have Huygens-sonden fra Blender? Siger I ja, er skiftet en lille opgave ([prompten](../prompt-huygens-blender-3.md), Opus høj), og Cassinis lys dæmpes i den samme.
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, punkt 4 i Ikke afprøvet; de to andre står i [arkivet](../arkiv/ikke-afproevet-dec-2026.md)). Det er jeres, ikke en session.
 - **Åbent punkt: den takkede kant langs bakkens store skygge på Enceladus** (landskabets skygge). Mulige rettelser (jeres go, Opus høj): en blødere aflæsning i lag 0 eller fine detaljer på højden tæt på. Jeres måling afgør det.
@@ -25,4 +25,4 @@
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 
 ## Spørgsmål til jer
-Ingen lige nu (drejebogens seks spørgsmål er besvaret af orkestratoren 6. december 2026, afsnit 18).
+Skal alle have den nye Huygens-sonde? (Anbefaling: ja, se billedet først.) Ellers ingen (drejebogens seks spørgsmål er besvaret af orkestratoren 6. december 2026, afsnit 18).

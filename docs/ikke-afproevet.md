@@ -398,3 +398,8 @@
   - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Trækker han kortene eller trykker han på dem, og prøver han alle tre? Ser han, at stregerne står lige under de rigtige? Finder han selv ud af, at lyset begynder et andet sted, når elektronen slippes tæt på?
   - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)
   - *Godt nok:* Han forstår, at faldet er det, der *burde* ske, og ikke det, atomer gør.
+- **78. Huygens-sonden fra Blender (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [huygens.jpg](blender-proeve/huygens.jpg) og [dommen](plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026).*
+  - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&huygens=blender#solsystem:landhuygens. Den, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#solsystem:landhuygens.
+  - *Gør i begge:* Zoom ind på sonden ved Cassini, tryk "Nulstil" i måleren, og drej rundt i 10 s. Tryk "Kopiér". Tryk så "Slip Huygens", og se turen til jorden. Zoom ind på sonden i faldskærmen, og drej rundt i 10 s.
+  - *Se efter:* Ligner det krøllet folie, eller flimrer den? Når I at se, at folien brænder væk? Hvor længe står der "Henter Huygens …" første gang?
+  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Svar "ja" eller "nej" til, om den nye skal være den, alle får.

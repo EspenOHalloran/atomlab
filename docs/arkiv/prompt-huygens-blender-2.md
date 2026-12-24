@@ -1,12 +1,14 @@
 # Huygens-sonden i Blender: status efter session 1 og prompten til session 2
 
+*Færdig og merget 24. december 2026: Listen "Mangler" er lavet ([dommen](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026)). Tegningen herunder gælder stadig. Folien og rækkefølgen foran disen er lavet om siden (se [koden](../kode/maaner-huygens.md)).*
+
 *Skrevet 24. december 2026 af session 1 (Opus xhigh), kun på grenen `claude/huygens-blender`. Opgaven og kravene står i [prompt-huygens-blender-1.md](prompt-huygens-blender-1.md).*
 
 ## Prompt til session 2 (kopiér)
 > Navngiv chatten "Måner · Huygens-sonden fra Blender (2)". Model: Opus, effort xhigh. Arbejd videre på grenen `claude/huygens-blender`, og merge `origin/main` ind først. Læs denne fil (`docs/prompt-huygens-blender-2.md`) og "Prompt til session 2", "Lyset" og "Grænser" i `docs/prompt-huygens-blender-1.md`. Læs `js/maaner/huygens-blender.js` (kort), og find resten med `grep -n "ny?\|klæd" js/maaner/nedtur.js js/maaner/landhuygens.js`. Kildetjek, model, bagning og visning er lavet. Start med listen "Mangler" her. Kun `?huygens=blender` må vise den nye sonde, til brugeren har valgt.
 
 ## Lavet
-- **Kildetjek:** [billeder/huygens/KILDER.md](../billeder/huygens/KILDER.md), også det, der ikke blev fundet, og de fire lukkede domæner.
+- **Kildetjek:** [billeder/huygens/KILDER.md](../../billeder/huygens/KILDER.md), også det, der ikke blev fundet, og de fire lukkede domæner.
 - **Modellen:** `billeder/huygens/lav_sonde.py` (`model`, 2-3 sekunder, også uden `--hurtig`) → `huygens.glb` og `huygens-lille.glb`. Den rigtige bagning er allerede kørt.
 - **Visningen:** `js/maaner/huygens-blender.js`. `nedtur.js` har fået `vis`, `klæd` og `ny` på sonden, og `landhuygens.js` henter modulet med `import()`, kun med adressen. Intet i `js/blender/`, `billeder/blender_faelles.py` eller `js/scene3d.js` er ændret.
 - **Nyt i forhold til i dag:** Folien er gylden i rummet og brænder væk på vej ind, så fliserne på skjoldet kommer frem (ESA). Tre liner går fra beslagene til faldskærmen, også når den falder sammen. Lampen sidder i kameraets hoved i kanten og drejer med. Faldskærmen er ikke lavet i Blender: Den er en tynd, enkel form, og farverne er ikke fundet.
