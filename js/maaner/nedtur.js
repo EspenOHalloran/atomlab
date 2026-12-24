@@ -64,7 +64,7 @@ export function lavHuygens() {
     gruppe: g,
     r,
     medSkjold(til) { skjold.visible = dæksel.visible = til; },
-    // Sonden fra Blender (huygens-blender.js, kun med ?huygens=blender). vis(false): intet ses, mens den hentes
+    // Sonden fra Blender (huygens-blender.js). vis(false): intet ses, mens den hentes
     vis(til) { enkle.visible = til; },
     klæd(pynt, sted, sol) {
       g.remove(enkle);

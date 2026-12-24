@@ -9,15 +9,15 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**24. december 2026: Huygens-sonden fra Blender** (kun med `?huygens=blender`, status **prøve**, nr. 78 i Ikke afprøvet). Før og efter: [billedet](../blender-proeve/huygens.jpg).
-- **Hvad:** Gylden, krøllet folie, der brænder væk på vej ind, skjoldet med fliser og modulet med alle delene, bygget efter kilderne. Sonden ses nu foran Titans dis hele vejen ind.
-- **Koster:** 0,49 MB på pc og 0,27 MB på tablet og de samme tegnekald. Kun folien tæt på er tungere (20 → 34 ms på testmaskinen).
-- **Dommen og anbefalingen (ja):** [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
-- **Set, ikke rettet:** Cassinis parabol og stang gløder hvidt. Uden den nye sonde dækker disen Huygens under ca. 250 km.
-- Før det: Europas lige rygge (23. december, nr. 59), nu i [historikken](../arkiv/historik/maaner.md).
+**24. december 2026: Alle får Huygens-sonden fra Blender** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle").
+- **Skiftet:** Uden noget i adressen er det den nye sonde. `?huygens=gammel` viser de enkle former, som også er nødløsningen, hvis filen ikke kan hentes.
+- **Cassini gløder ikke længere,** hverken her eller i "Under isen": Farverne er mørkere og mere matte. Før og efter: [billedet](../blender-proeve/huygens-cassini.jpg).
+- **Et langsomt net:** Kommer modulet ikke på 5 sekunder, vises den gamle sonde. Før kunne "Næste ›" gå videre til trin 2 uden en sonde.
+- **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
+- **Set, ikke rettet:** Vinket i trin 2 siger "Huygens' kamera nederst i hjørnet", men kameraet står midt på venstre kant.
+- Dommen og tallene: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
 
 ## Næste
-- **Jeres valg:** Skal alle have Huygens-sonden fra Blender? Siger I ja, er skiftet en lille opgave ([prompten](../prompt-huygens-blender-3.md), Opus høj), og Cassinis lys dæmpes i den samme.
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, punkt 4 i Ikke afprøvet; de to andre står i [arkivet](../arkiv/ikke-afproevet-dec-2026.md)). Det er jeres, ikke en session.
 - **Åbent punkt: den takkede kant langs bakkens store skygge på Enceladus** (landskabets skygge). Mulige rettelser (jeres go, Opus høj): en blødere aflæsning i lag 0 eller fine detaljer på højden tæt på. Jeres måling afgør det.
@@ -25,4 +25,4 @@
 - Små løse ender: Linket "Land med sonden Huygens ›" i Christiaan Huygens' bog spørges i Videnskabsfolkene-sporet.
 
 ## Spørgsmål til jer
-Skal alle have den nye Huygens-sonde? (Anbefaling: ja, se billedet først.) Ellers ingen (drejebogens seks spørgsmål er besvaret af orkestratoren 6. december 2026, afsnit 18).
+Ingen (drejebogens seks spørgsmål er besvaret af orkestratoren 6. december 2026, afsnit 18).
