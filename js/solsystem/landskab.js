@@ -141,7 +141,7 @@ const PLADER_GLSL = /* glsl */ `
     if (vis <= 0.0) return;
     float felt = smoothstep(0.47, 0.66, stoej(en * 0.16 + 3.7) * 0.72 + stoej(en * 0.55) * 0.28 + (f - 0.5) * 0.7);
     if (felt <= 0.0) return;
-    vec2 q = en / ${PLADE.toFixed(2)} + 0.45 * vec2(stoej(en * 1.7), stoej(en * 1.7 + 9.7)) + 0.09 * vec2(stoej(en * 9.0), stoej(en * 9.0 + 4.4));
+    vec2 q = en / ${PLADE.toFixed(2)} + 0.45 * vec2(stoej(en * 1.7), stoej(en * 1.7 + 9.7)) + 0.15 * vec2(stoej(en * 8.0), stoej(en * 8.0 + 4.4));
     vec2 ci = floor(q), qf = q - ci, r1 = vec2(9.0), r2 = vec2(9.0);
     vec4 a1 = vec4(0.5), a2 = vec4(0.5);
     float d1 = 99.0, d2 = 99.0;
@@ -155,8 +155,8 @@ const PLADER_GLSL = /* glsl */ `
     }
     vec2 ud = normalize(r2 - r1 + 1e-5);
     float e = dot(0.5 * (r1 + r2), ud) * ${PLADE.toFixed(2)};     // m til kanten mod nabopladen
-    float sand = 0.034 * stoej(en * 0.8 + 1.3) + 0.024 * stoej(en * 3.1);
-    float h1 = felt * (0.018 + 0.06 * a1.z) - sand, h2 = felt * (0.018 + 0.06 * a2.z) - sand; // m over sandet
+    float sand = 0.04 * stoej(en * 0.8 + 1.3) + 0.034 * stoej(en * 2.9) + 0.012 * stoej(en * 13.0) - 0.008;
+    float h1 = felt * (0.03 + 0.036 * a1.z) - sand, h2 = felt * (0.03 + 0.036 * a2.z) - sand; // m over sandet
     float rev = 0.006 + 0.035 * a1.w * a2.w;                      // revnens halve bredde
     float inde = smoothstep(rev * 0.6, rev + 0.012 + 0.5 * fod, e);
     pDel = vis * inde * smoothstep(0.0, 0.008, h1);
@@ -166,8 +166,8 @@ const PLADER_GLSL = /* glsl */ `
     float dn = dot(ud, vec2(solT.x, -solT.z) / ls);
     float sl = (o2 - o1 * inde) * min(ls / max(solN, 0.04), 8.0) * max(dn, 0.0); // skyggens længde på tværs af kanten
     pSk = 1.0 - vis * smoothstep(-0.006, 0.008, sl - e);
-    pAO = 1.0 - vis * 0.6 * (1.0 - smoothstep(0.0, rev + 0.03, e)) * smoothstep(0.0, 0.02, max(o1, o2));
-    pAlb = mix(1.0, 1.18 + 0.34 * a1.w, pDel);
+    pAO = 1.0 - vis * 0.5 * (1.0 - smoothstep(0.0, rev + 0.03, e)) * smoothstep(0.0, 0.02, max(o1, o2));
+    pAlb = mix(1.0, 0.98 + 0.16 * a1.w + 0.24 * stoej(en * 5.3 + 2.0), pDel);
   }`;
 // Lyset på stenene i 3D (js/maaner/blokke.js): som på jorden, med landskabets skygge i lag 0 og lyset, som den
 // solbeskinnede jord kaster op på siderne, så skyggesiden ikke er sort
@@ -440,8 +440,8 @@ const lavFragment = (J) => /* glsl */ `
                 if (jez < 0.5) g += (b.zw - 0.5) * 0.5 * smoothstep(0.1, 0.3, t);
                 stenN = clamp(g, -3.0, 3.0) * vis;
                 // farven: mørkere og mere grå end sandet (som på fotoerne), nogle lysere
-                stenAlb = mix(1.0, jez > 0.5 ? 0.5 + 0.35 * a.w : 0.72 + 0.4 * a.w, vis);
-                stenGraa = vis * (jez > 0.5 ? 0.7 : 0.45);
+                stenAlb = mix(1.0, jez > 0.5 ? ${J ? '0.85 + 0.45' : '0.5 + 0.35'} * a.w : 0.72 + 0.4 * a.w, vis);
+                stenGraa = vis * (jez > 0.5 ? ${J ? '0.4' : '0.7'} : 0.45);
               }
             } else if (hM > 0.0) fodM = max(fodM, vis * (1.0 - smoothstep(0.0, 0.3, -t))); // lidt mørkere ved foden
           }
@@ -470,7 +470,7 @@ ${J ? `    // Jorden tæt på: flisen (sand og grus) og klippepladerne. Solens r
     float wJord = uNaer * (stenU < 0.0 && stenH0 <= 0.0 ? 1.0 : 0.0);
     detaljer(en, fod, length(uKam - vRel), vec3(solT.x, max(solN, 0.0), solT.z), wJord);
     plader(en, f, fod, solT, solN, wJord);
-    float flise = mix(0.85, 0.4, pDel); // (mindre grus på klippen)
+    float flise = mix(0.85, 0.55, pDel); // (mindre grus på klippen)
     rel *= stenAlb * pAlb * (1.0 + 0.3 * dB * flise);
     stenGraa = max(stenGraa, max(0.3 * pDel, 0.45 * smoothstep(0.2, 0.6, dB)));
     n = normalize(n + vec3(-dG.x * flise - pG.x, 0.0, dG.y * flise + pG.y));
@@ -483,7 +483,8 @@ ${J ? `    // Jorden tæt på: flisen (sand og grus) og klippepladerne. Solens r
     vec3 tone = viking / max(dot(viking, vec3(0.3, 0.59, 0.11)), 1e-3) / vec3(1.42, 0.88, 0.62);
     vec3 c = mix(vec3(0.07, 0.06, 0.055), vec3(0.18, 0.118, 0.078), smoothstep(0.35, 1.0, rel));
     c = mix(c, vec3(0.30, 0.20, 0.13), smoothstep(1.0, 1.7, rel));
-    c *= mix(vec3(1.0), clamp(tone, 0.6, 1.6), 0.5);
+    c *= mix(vec3(1.0), clamp(tone, 0.6, 1.6), 0.5);${J ? `
+    c *= vec3(0.76, 0.66, 0.6); // (mørkere og rødere, målt mod Perseverances foto fra landingsstedet)` : ''}
     c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.94), stenGraa); // stenene er mere grå end sandet
     if (stenU >= 0.0) c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.94), 0.5) * (jez > 0.5 ? 0.55 + 0.35 * stenB.w : 0.7 + 0.4 * stenB.w);
     // Skygger fra bjerge og bakker
@@ -513,7 +514,7 @@ ${J ? `    // Jorden tæt på: flisen (sand og grus) og klippepladerne. Solens r
     }
     ao = mix(1.0, ao * ao, uAO);
     sk = mix(1.0, sk, uSkygger) * stenSk;
-${J ? `    sk *= mix(0.2, 1.0, dSk) * mix(0.12, 1.0, pSk)${J.sten3d ? ' * blokSkygge(vRel, 0.01)' : ''};
+${J ? `    sk *= mix(0.28, 1.0, dSk) * mix(0.25, 1.0, pSk)${J.sten3d ? ' * blokSkygge(vRel, 0.01)' : ''};
     ao *= mix(1.0, dAO, 0.7) * pAO;
 #if 0 // (roveren står kun i Gale: ét billede mindre i shaderen)
 ` : ''}    // Roverens skygge (4 opslag i dens skyggekort fra Solen) og mindre lys fra himlen lige under den

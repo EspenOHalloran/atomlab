@@ -26,6 +26,8 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 // flisens kroge der lægges på (Titans flise er sand og småsten, så kun lidt på stenene, de er lysere end sandet).
 // Europa: nogle blokke lidt grå og brunlige som isen i Galileos billede i naturlige farver, andre friske og blålige.
 // Enceladus: sne og is, kun lidt forskel. Titan: kun lysstyrken (stenens farve er jordens, BLOK_LYS_TITAN).
+// tæt: hvor tæt de ligger om stedet (0,85, hvis den mangler, større: flere tæt på). nær: den
+// største sten i forhold til afstanden (0,055: højst 22 cm 4 m væk). frø: til pladserne og formerne.
 // halv: blødere og lysere skygge langt fra blokken. straale: hvordan skyggen følges ned til jorden (STRAALE_GLSL).
 export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
@@ -33,7 +35,7 @@ export const BLOKKE = {
   titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35, straale: 'lodret' },
   // Stå på Mars ved Jezero (24. december 2026): mange kantede sten på 3-20 cm og få over 50 cm, som på Perseverances fotos.
   // Skarpe skygger. Farven er lineær (gråbrun, nogle lysere), og lyset er jordens (BLOK_LYS_MARS i landskab.js).
-  jezero: { antal: [1500, 3000], r: 55, d: [0.035, 1.0], hæld: 1.55, flad: [0.4, 0.85], form: 'kantet', farve: [0.098, 0.072, 0.054], farve2: [0.2, 0.143, 0.1], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21] },
+  jezero: { antal: [2000, 4000], r: 55, tæt: 1.6, nær: 0.055, d: [0.03, 0.9], hæld: 1.75, flad: [0.4, 0.85], form: 'kantet', farve: [0.122, 0.081, 0.056], farve2: [0.215, 0.146, 0.098], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21] },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -703,9 +705,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       for (let forsøg = 0; forsøg < pr * 6 && lagtHer < pr; forsøg++) {
         // Pladsen (flere tæt på end langt væk, ikke helt hvor man står) og størrelsen (mange små, få store; de små kun
         // tæt på)
-        const a = rr() * Math.PI * 2, rad = Math.pow(rr(), 0.85) * B.r;
+        const a = rr() * Math.PI * 2, rad = Math.pow(rr(), B.tæt ?? 0.85) * B.r;
         const d = B.d[0] * Math.pow(1 - rr() * (1 - Math.pow(B.d[0] / B.d[1], B.hæld)), -1 / B.hæld);
-        if (rad < 1.2 + d || d < rad * (titan ? 0.004 : 0.0022)) continue;
+        if (rad < 1.2 + d || d < rad * (titan ? 0.004 : 0.0022) || (B.nær && d > rad * B.nær)) continue;
         const ø = sø + Math.sin(a) * rad, no = sn + Math.cos(a) * rad;
         // Flest i pletter (Europa: det rodede felt, Enceladus: få og spredte, Titan: pletter som på Huygens' billede)
         const plet = støj2(ø / 9.3, no / 9.3) * 0.65 + støj2(ø / 3.1 + 7, no / 3.1) * 0.35;
