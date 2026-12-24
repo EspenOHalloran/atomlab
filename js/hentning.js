@@ -38,12 +38,26 @@ export function hentBillede(url, { vendt = false } = {}) {
 // En fil, som den er (fx en .glb-model), også talt med i bjælken
 export const hentBlob = (url) => hentTalt(url, (blob) => blob);
 
+// Filer, introturen henter, før de skal bruges (js/introtur.js). De ligger som blobs og ikke i grafikkortet, til de bliver brugt eller glemt
+const forud = new Map(); // adresse → løfte med en blob (eller null, hvis den ikke kunne hentes)
+export function hentForud(url) {
+  if (!forud.has(url)) forud.set(url, fetch(url).then((svar) => (svar.ok ? svar.blob() : null)).catch(() => null));
+  return forud.get(url);
+}
+export const erForud = (url) => forud.has(url);
+export const glemForud = () => forud.clear();
+
 // Henter en fil og tæller dens byte. brug(blob) gør den færdig, og først derefter er hentningen slut
 async function hentTalt(url, brug) {
   const h = { modtaget: 0, total: null };
   igang.add(h);
   for (const m of målere) m.hentninger.add(h);
   try {
+    const klar = await forud.get(url);
+    if (klar) {
+      h.modtaget = h.total = klar.size;
+      return await brug(klar);
+    }
     const svar = await fetch(url);
     if (!svar.ok) throw new Error(`${svar.status} ${url}`);
     h.total = Number(svar.headers.get('content-length')) || null;

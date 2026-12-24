@@ -63,6 +63,7 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import * as fremgang from './fremgang.js';
 import { åbnForløb, åbnFænomen } from './gaa.js';
 import { næsteTur } from './data/forloeb/liste.js';
+import { introKører } from './introflag.js';
 
 const SÅ_EFTER = 700; // ms efter handlingen, før Så kommer (man skal nå at se det ske)
 const VISER_I = 6000; // ms, "Næste ›" venter på delens visMig, før et nyt tryk går videre uden (hvis den ikke blev færdig)
@@ -84,7 +85,7 @@ let såTimer = null;
 
 // Skal forløbet starte af sig selv? Første gang i delen, til man har taget det eller sprunget det over.
 export function starterSelv(data) {
-  return SELV_I_TEST && !fremgang.forløbTaget(data.id) && !fremgang.forløbSprunget(data.id);
+  return SELV_I_TEST && !introKører() && !fremgang.forløbTaget(data.id) && !fremgang.forløbSprunget(data.id);
 }
 
 export function kørerForløb() {

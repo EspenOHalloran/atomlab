@@ -1,5 +1,6 @@
 // Gemmer, hvad man har klaret: løste opgaver, opdagede grundstoffer og forløb (js/forloeb.js).
 // Det ligger i browserens localStorage under nøglen 'atomlabFremgang'.
+import { introKører } from './introflag.js';
 
 const NØGLE = 'atomlabFremgang';
 
@@ -31,7 +32,7 @@ export function erOpdaget(nr) {
 
 // Giver true, hvis grundstoffet er nyt
 export function opdag(nr) {
-  if (erOpdaget(nr)) return false;
+  if (erOpdaget(nr) || introKører()) return false;
   data.opdaget.push(nr);
   gem();
   return true;
@@ -47,7 +48,7 @@ export function erLøst(id) {
 
 // Giver true, hvis opgaven ikke var løst før
 export function løs(id) {
-  if (erLøst(id)) return false;
+  if (erLøst(id) || introKører()) return false;
   data.opgaver[id] = Date.now();
   gem();
   return true;
@@ -117,6 +118,7 @@ export function forløbSprunget(id) {
 
 // hvad: 'taget' eller 'sprunget'
 export function markérForløb(id, hvad) {
+  if (introKører()) return;
   const f = (data.forløb[id] ??= {});
   f[hvad] ??= Date.now();
   gem();

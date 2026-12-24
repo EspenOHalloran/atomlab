@@ -216,8 +216,20 @@ export default {
     ];
     const styring = stjerneStyring;
 
+    // Introturens dør (js/introtur.js): Stjernen står stille, synker lidt sammen og eksploderer bum sekunder inde i scenen. Ingen
+    // snit og ingen lag, for her er det en film. Skyens kort tegnes færdigt (opdater herunder), før scenen vises.
+    let lukket = false; // (går man videre, mens der ventes)
+    const intro = ({ bum = 2.4 }) => ({
+      klar: () => new Promise((klar) => { const se = () => (sky.klar() || lukket ? klar() : requestAnimationFrame(se)); se(); }),
+      opdater(dt, tid) {
+        if (trin === 0 && tid >= bum - 0.7) { t = 2.3; trin = 2; lyd.opbygning(); }
+        if (trin === 2) hel.scale.setScalar(1 - 0.09 * Math.min(1, (t - 2.3) / 0.7) ** 2);
+      },
+    });
+
     return {
       styring,
+      intro,
       opdater(dt, tid) {
         // Snittet vender altid mod kameraet
         const k = verden.kamera.position;
@@ -275,7 +287,7 @@ export default {
           }
         }
       },
-      stop: () => sky.ryd(),
+      stop() { lukket = true; sky.ryd(); },
       test: { sky: () => ({ klar: sky.klar(), synlig: sky.gruppe.visible, skaller: sky.skaller, strakt: sky.strakt() }) },
     };
   },

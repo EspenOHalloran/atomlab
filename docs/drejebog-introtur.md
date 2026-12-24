@@ -1,6 +1,6 @@
 # Drejebog: Introturen "Du er lavet af stjerner"
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Kun drejebog og billeder. Intet er bygget, og byggeriet starter først, når I har set billederne og sagt go.** Jeres ord og go står i [prompt-introtur-1.md](prompt-introtur-1.md). Næste session: [prompt-introtur-2.md](prompt-introtur-2.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er i gang** (jeres go 24. december 2026 står under "Spørgsmål til jer"). Motoren og seks af de syv scener i den korte udgave er bygget på grenen `claude/introtur-motor`, ikke merget. Jeres første ord står i [prompt-introtur-1.md](prompt-introtur-1.md). Næste session: [prompt-introtur-2b.md](prompt-introtur-2b.md). Koden: [kode/introtur.md](kode/introtur.md).*
 
 ## Se billederne først
 **[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
@@ -136,7 +136,7 @@ Løftene kan laves bagefter eller samtidig. Turen viser dem af sig selv, når de
 | Stearin og kroppen har begge carbon, hydrogen og oxygen | [fakta-ild.md](fakta-ild.md) (stearinsyre, C₁₈H₃₆O₂) |
 | Enceladus' fontæner kommer fra et hav under isen | [fakta-maaner-liv.md](fakta-maaner-liv.md) |
 
-Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`.
+Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
 
 **Fælder:**
 - **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.
@@ -145,6 +145,20 @@ Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan 
 - **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne.
 
 ## Spørgsmål til jer
+**Jeres go 24. december 2026** (efter at have set billederne og drejebogen): **"Gå med dine anbefalinger. Tjek dem eventuelt først."** Svarene er altså:
+1. Turen begynder med stearinlyset og et spørgsmål og siger først "Du er lavet af stjerner" til sidst.
+2. Teksterne står på skærmen, med en knap, der skjuler dem.
+3. Ingen musik, kun de små lyde.
+4. Byggetrin 1 først, så supernovaen, så hylden.
+5. Et eget link nu, og først fra forsiden, når I har set turen.
+
+**Tjekket først (24. december 2026), i testbrowseren uden grafikkort, ikke på en rigtig tablet:**
+- **Overgangen med det frosne billede virker** mellem Stjerneovnen, supernovaen og det sorte hul (fuld grafik, 640 × 360): ingen sorte blink i 1.541 billeder og ingen fejl. Kopien dækkede hele ventetiden.
+- **Ventetiden** var 5-8 sekunder pr. skift, fordi testbrowseren laver shaderne én ad gangen. Med et grafikkort er den kortere, men hvor kort er ikke målt.
+- **Hentningen på forhånd** af Stjerneovnen og Kosmos fyldte ca. 0,1 MB, tog 1,1 sekund og lagde ingen nye billeder i grafikkortet. Liv, Ild og Solsystemet er ikke målt sådan.
+- **GitHub Pages:** Hvor længe browseren gemmer filerne, er stadig ikke målt (domænet er ikke åbent i miljøet).
+
+*Spørgsmålene, som de blev stillet:*
 1. **Skal turen begynde med stearinlyset og spørgsmålet, og først sige "Du er lavet af stjerner" til sidst?** Anbefaling: ja. Ellers kan sætningen stå som titel fra starten.
 2. **Skal teksterne stå på skærmen, når du selv fortæller?** Anbefaling: ja, med en knap, der skjuler dem.
 3. **Musik?** Jeres regel er ingen baggrundsmusik. Anbefaling: kun de små lyde nu, og tag musikken op igen, når den bliver trailer.
