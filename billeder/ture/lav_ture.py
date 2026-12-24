@@ -49,6 +49,7 @@ T = {
     'naalen': dict(fil='naalen-gammel', x=.46, y=.40, r=.42, fyld=.95, gamma=1.15),
     # Rummet
     'overblik': dict(fil='overblik-gammel', x=.5, y=.5, r=.40, fyld=.92, styrke=1.5),
+    'asteroidebaeltet': dict(fil='asteroidebaeltet-2b', x=.503, y=.36, r=.335, fyld=.95, styrke=1.3),
     'aarstider': dict(fil='aarstider-4b', x=.54, y=.45, r=.36, fyld=.95, styrke=1.15),  # Danmark i lyset den 21. juni
     'staa-paa-maanerne': dict(fil='staa-paa-maanerne-gammel', x=.58, y=.44, r=.40, fyld=.92, gamma=1.35, mæt=1.2),
     'under-isen': dict(fil='under-isen-gammel', x=.47, y=.5, r=.44, fyld=.88, gamma=1.6, mæt=1.2),

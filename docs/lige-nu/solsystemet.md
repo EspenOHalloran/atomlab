@@ -1,12 +1,14 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Årstidernes tur).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Asteroidebæltets tur).*
 
-**Senest lavet (24. december 2026): Årstiderne, turen "Sommer til jul" (B2)** (status **prøve**, nr. 74 i Ikke afprøvet, [koden](../kode/kosmos-2.md)). Fem trin med ét gæt ("Hvornår er vi tættest på Solen?"). Et målebånd viser afstanden, pile bliver stående, hvor Jorden har været, og man trækker selv datoen fra sommer til vinter, mens lyset bliver smurt ud. De gamle seks trin er væk, og bagefter er datoen og "Tæt på Jorden" fri. **Næste i Årstiderne: B1 "Stå i Danmark" venter på jer.** Stillbilledet af juni og december er lavet 24. december 2026 ([drejebogen med billederne](../drejebog-staa-i-danmark.md)). Intet er bygget ind. Siger I ja, startes [prompt-aarstider-5.md](../prompt-aarstider-5.md) (Opus, xhigh). Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke må slettes.
+**Senest lavet (24. december 2026): Asteroidebæltet A4, turen "Ind i asteroidebæltet"** (status **prøve**, nr. 76 i Ikke afprøvet, [koden](../kode/asteroider-tur.md)). Fem trin med to gæt: dykket (nu med striber og et sus), alle klipperne samlet til én kugle ved siden af Månen, hullerne og Jupiters takt, slaget på Vesta, og saltet på Ceres med en lup ned til saltvandet. Hele Asteroidebæltet (A1-A4) er nu bygget. Undervejs blev en fejl på forsiden rettet: "Overrask mig" ledte efter et billede for meget på langsomme enheder.
+
+**Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
+
+**Næste i Årstiderne: B1 "Stå i Danmark", session 2** ([prompt-aarstider-5.md](../prompt-aarstider-5.md), Opus, xhigh). Jeres go 24. december 2026: "Ja stillbilleder er flot nok" ([drejebogen](../drejebog-staa-i-danmark.md)). Startes, når A4 er merget. Turen "Sommer til jul" (B2) er lavet (nr. 74). Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke må slettes.
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
-
-**Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (jeres go 23. december 2026: "Ok til den sidste del af asteroidebæltet", prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).
@@ -17,7 +19,7 @@
 4. **Tabletrunden** (6. november 2026): Fund 2-4 hører til G1 i [plan-grafik.md](../plan-grafik.md), M8c del 3 og L2 i [plan-mars.md](../plan-mars.md).
 
 4b. **Mørkt stof (køreplanen nr. 8):** MS1-MS4 i [plan-moerkt-stof.md](../plan-moerkt-stof.md), start med MS1 efter jeres go (efter prøven).
-5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner. **Asteroidebæltet** (opprioriteret 6. december 2026): A1 og A2 er lavet 7. december 2026 (status prøve, se "Ikke afprøvet"). A3 (Vesta og Ceres) er lavet 21.-22. december (status prøve). **Næste: A4 (turen)**, venter på jeres go. **Til A4 (fra A2's wow-runde, orkestratoren 7. december 2026, jeres smag afgør):** bevægelsesstriber på de nærmeste prikker og en svag whoosh-lyd under dykket. Den rigtige tæthed går forud for det spektakulære. **Jeres fund i A1 (7. december 2026)** tager en separat rettelsessession: "Jupiters takt" går for hurtigt og er forvirrende, datoboksen skifter bredde, og "Asteroidebæltet" går ind over nabofelterne i stedsgitteret.
+5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner.
 
 **Galileis bog (sporet Videnskabsfolkene, G3, 21. december 2026):** Ved Jupiter → Månerne har emnet "Hvem fandt dem?" (`js/data/sider/jupiter.js`) fået knappen "Læs Galileis bog ›", og citatet `galileiJupiter` har den samme.
 

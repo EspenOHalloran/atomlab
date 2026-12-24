@@ -117,7 +117,8 @@ export function opdaterTure(dt, afstand, synlig) {
     lyd.tik();
   }
   // De to billeder, der er i vinduet nu: det ene er på vej ud til venstre, det næste kommer ind fra højre
-  const i = Math.floor(x);
+  // (lige før slutningen bliver x afrundet til SKRIDT, men der er ikke noget billede efter det sidste)
+  const i = Math.min(SKRIDT - 1, Math.floor(x));
   const [ud, ind] = [påBåndet(i), påBåndet(i + 1)];
   visKun(ud, ind);
   if (ud) ud.style.transform = ud === ind ? '' : `translateX(${((i - x) * 100).toFixed(2)}%)`;

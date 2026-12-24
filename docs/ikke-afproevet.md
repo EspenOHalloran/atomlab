@@ -403,3 +403,10 @@
   - *Gør i begge:* Zoom ind på sonden ved Cassini, tryk "Nulstil" i måleren, og drej rundt i 10 s. Tryk "Kopiér". Tryk så "Slip Huygens", og se turen til jorden. Zoom ind på sonden i faldskærmen, og drej rundt i 10 s.
   - *Se efter:* Ligner det krøllet folie, eller flimrer den? Når I at se, at folien brænder væk? Hvor længe står der "Henter Huygens …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Svar "ja" eller "nej" til, om den nye skal være den, alle får.
+- **76. Turen "Ind i asteroidebæltet", og Vesta og Ceres (Tab A11 begge veje og telefonen, ca. 15 min, med jeres søn, uden hjælp):** *Status prøve. Turen er ny. Den kommer også forbi Vesta og Ceres, som I ikke har set endnu (nr. 5), så tag de to numre sammen.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, "Asteroidebæltet" i "Vælg et sted". Turen starter selv første gang, ellers med "▶ Tur".
+  - *Gør:* Tag alle fem trin. Tryk på ringen i bæltet, træk i skinnen til højre, og drej Vesta med fingeren i stedet for at trykke "Næste ›". Leg bagefter ved Vesta og Ceres: "Se slaget" ved Rheasilvia og "Se under krateret" ved Occator.
+  - *Se efter:* Overraskede det tomme bælte ham (trin 1)? Så han selv, at kuglen er mindre end Månen (trin 2)? Fandt han hullerne, før teksten sagde det, og kunne han følge Jupiters takt (trin 3)? Fandt han sydpolen på Vesta uden hjælp (trin 4)? Er turen for lang? Over 5 minutter deler vi den i to.
+  - *Spørg bagefter:* Hvorfor blev der ikke en planet mellem Mars og Jupiter? Hvad er de hvide pletter på Ceres?
+  - *Mål på Tab A11 (en anden gang, uden ham):* Åbn med måleren, https://espenohalloran.github.io/atomlab/?maal#solsystem. Tryk "Nulstil" før og "Kopiér" efter hver af de fem: bæltet med ▶ i 10 s, dykket med striberne, "🪐 Jupiters takt", "Se slaget" ved Rheasilvia, og Occator med lupen i 10 s.
+  - *Godt nok:* Han kan sige, at bæltet er næsten tomt, og at Jupiter rørte rundt i det. Mindst ca. 30 billeder/s under dykket og slaget, ca. 60, når I står stille, og under 100 MB "Teksturer i grafikkortet".
