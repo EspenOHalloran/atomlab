@@ -36,10 +36,11 @@ body.introtur .skærm * { visibility: hidden !important; }
 .intro-knapper button { padding: 0; width: 48px; }
 .intro-knapper [aria-pressed="false"] { opacity: 0.55; }
 .intro-start:not([hidden]) ~ .intro-knapper, .intro-lag.faerdig .intro-knapper { display: none; }
-.intro-slut { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; }
+/* (nederst, på Jordens mørke side: midt i billedet lå navnet oven i den lyse kant) */
+.intro-slut { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: min(28px, 3vh); padding: 24px 24px max(9vh, 24px); text-align: center; }
 .intro-slut .logo { font-size: clamp(54px, 13vmin, 150px); opacity: 0; transform: scale(0.94); transition: opacity 1.6s ease, transform 3s ease-out; }
 .intro-slut.vist .logo { opacity: 1; transform: none; }
-.intro-videre { opacity: 0; pointer-events: none; transition: opacity 1s ease; }
+.intro-videre { max-width: 36em; opacity: 0; pointer-events: none; transition: opacity 1s ease; }
 .intro-slut.videre .intro-videre { opacity: 1; pointer-events: auto; }
 .intro-videre button { font-size: 18px; min-height: 52px; padding: 0 24px; }
 .intro-videre p { flex: 1 0 100%; margin: 6px auto 0; max-width: 34em; color: #c9d3f0; line-height: 1.45; text-shadow: 0 1px 10px #000, 0 0 30px #000; }
