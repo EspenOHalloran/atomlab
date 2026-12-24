@@ -27,7 +27,7 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
 1. **Supernovaens sky** ([prompten](prompt-supernova-sky.md), Opus, xhigh): på den første frie plads. Den er med i den korte udgave og er dens svageste billede. Derefter introturens byggetrin 2 (prompten skrives af motor-sessionen) og hylden med bøger i Blender (prompt mangler, efter Ilds bord).
-2. **Bohr B8** ("Om Bohr", `docs/prompt-bohr-9.md`, skrives af B7), når B7 er merget.
+2. **Bohr B8** ("Om Bohr", `docs/arkiv/prompt-bohr-9.md`, skrives af B7), når B7 er merget.
 3. **Jorden tæt på Mars** (kan startes nu, Stå i Danmark er merget): se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 4. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
 5. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.

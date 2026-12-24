@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Bohr B7, "Artiklen fra 1913"** ([koden](../../kode/opdagelser-bohr.md), Opus høj). To ark i vores egen opsætning: tre korte citater fra Bohrs artikel med oversættelse, og hans ringe for grundstof 1-11 ved siden af i dag. Man finder fejlen i hans neon (8 inderst), og så glider elektronerne på plads. Siderne er set som billeder på archive.org: Citaterne passer, og skemaet står på s. 497 (ikke 496). Status prøve (Ikke afprøvet nr. 75).
+
 **Senest lavet (24. december 2026): Bohr B6, "Svarsedlerne"** ([koden](../../kode/opdagelser-bohr.md), Opus xhigh). Bells spil: Man udfylder den seddel, to venner har med, og ingen af de otte sedler kan komme under stregen ved 1 ud af 3. Så flyver 400 par lyspartikler af sted, måleren synker gennem stregen til omkring 1 ud af 4, og stregen knækker (bogens andet wow). Bagefter kommer én linje til den, man holdt med. Tallene bag ligger i `js/data/bell.js`, så Kvantefysik kan bruge dem. Status prøve (Ikke afprøvet nr. 75).
 
 **Senest lavet (24. december 2026): Bohr B5, "Vennen, der sagde nej"** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Ehrenfests fotografi af Bohr og Einstein fra 1925 (frit, kilden i `KILDER.md`), fire årstal med hver sin lille tegning, der gør noget (brevet, morgenerne i Bruxelles, kassen med uret og de to ark), og valget "Hvem holder du med?" uden facit. Status prøve (Ikke afprøvet nr. 75).

@@ -34,6 +34,7 @@
 | **Ringene i 1913 var i forkert rækkefølge:** 6 = (2, 4), 7 = (4, 3), 8 = (4, 2, 2), 9 = (4, 4, 1), 10 = (8, 2), 11 = (8, 2, 1). Nr. 1-6 passer med i dag. Tallene står indefra og ud ("starting from inside", s. 487), den yderste ring er sat efter, hvor mange atomer stoffet binder (s. 496), og han kalder det et "possible scheme" | 1913, s. 497 og 496 (set som billeder 24. december 2026), s. 487 og 495 (OCR) | Sikker |
 | I 1922 rettede han det selv: neon har 2 elektroner inderst (kvantetal 1) og 8 i den næste gruppe (kvantetal 2) | Hans Nobelforedrag 11. december 1922, s. 34-35 (nobelprize.org, læst 24. december 2026) | Sikker |
 | Ud fra det sagde han, at grundstof 72 måtte ligne zirkonium. Coster og de Hevesy fandt det i København og kaldte det **hafnium** efter byens latinske navn | W "Niels Bohr" | Sikker: fundet sidst i 1922, trykt i *Nature* 20. januar 1923 (Niels Bohr Institutets side og nature.com, set i et søgeresultat) |
+| Urbain mente, at han havde fundet 72 blandt de sjældne jordarter. Det passede ikke med Bohrs teori, og Coster og Hevesy fandt det med røntgenspektroskopi i mineraler med zirkon | Hans Nobelforedrag 11. december 1922, s. 41-42 (nobelprize.org, læst 24. december 2026) | Sikker |
 | **Det, der blev stående:** trinene, og at lysets farve er forskellen mellem to trin | fakta-kvantefysik afsnit 2 | Sikker |
 
 ## 3. Uenigheden: Solvay, 1935, Bell og forsøgene
@@ -64,7 +65,7 @@
 | Einstein skrev til Bohr efter deres første møde i 1920, at få mennesker havde givet ham sådan en glæde bare ved at være der (Berlin, **2. maj 1920**) | *Collected Papers of Albert Einstein* (CPAE) bd. 10, dok. 4 (Princetons side set i et søgeresultat); W | Sikker (datoen og indholdet), tysk tekst mangler |
 | Einsteins pris var for 1921, men blev først uddelt i 1922, samme år som Bohrs | nobelprize.org | Sikker |
 | De blev fotograferet sammen i Ehrenfests hjem i Leiden 11. december 1925 | Commons; W | Sikker |
-| Historien om sporvognen i København, hvor de kørte for langt frem og tilbage, fordi de talte sammen | Bohrs egen fortælling, citeret i en biografi (set som uddrag på Goodreads 23. december 2026) | Ret sikker som *Bohrs fortælling*. Året og interviewet er ikke fundet |
+| Historien om sporvognen i København: Bohr hentede Einstein på stationen, og de kørte for langt frem og tilbage mange gange, fordi de talte sammen | Bohr i en samtale på bånd med Aage Bohr og L. Rosenfeld i Tisvilde, 12. juli 1961, citeret hos Pais, *Niels Bohr's Times* (1991), s. 229 (set i søgeresultater 24. december 2026, siden selv er ikke læst) | Ret sikker som *Bohrs fortælling*. Året for besøget (1920 eller 1923) er kilderne uenige om, så det skrives ikke |
 | Da Bohr døde, stod Einsteins kasse tegnet på tavlen i hans arbejdsværelse | Rovelli, *Reality Is Not What It Seems* (uddrag set 23. december 2026) | Ret sikker. "Aftenen før" er **ikke** bekræftet og bruges ikke |
 
 ## 5. Brevene (skal slås op, før de bruges)
