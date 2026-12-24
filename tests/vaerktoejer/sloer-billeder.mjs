@@ -1,27 +1,59 @@
-// Slutkortets slør på pc, tablet, telefon og telefon på langs: node tests/vaerktoejer/sloer-billeder.mjs <udmappe> [asteroider,ild,bog,fri]
-// HALVFÆRDIG: 'bog' starter ikke turen endnu. Se docs/prompt-smaating-sloer-tests.md
+// Slutkortets slør (style.css, .færdig-lag.tur-slut::before) på pc, tablet, telefon og telefon på langs:
+//   node tests/vaerktoejer/sloer-billeder.mjs <udmappe> [europa,ceres,ild,bog,fri]
+// europa og ceres: jord helt ud til kanten (isen på Europa er lys). bog: Huygens i Opdagelserne. fri: kortet i det frie spil (visFærdig), hvor sløret
+// kun skal ligge i scenen. Skriver, hvad der ligger øverst ved toplinjens knap, i hjørnet og forneden.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [ud, kun] = process.argv.slice(2);
-const ST = { pc: { viewport: { width: 1280, height: 800 } }, tablet: { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }, telefon: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }, lav: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } };
+const mobil = { hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
+const STØRRELSER = { pc: { viewport: { width: 1280, height: 800 } }, tablet: { viewport: { width: 1340, height: 800 }, ...mobil }, telefon: { viewport: { width: 390, height: 844 }, ...mobil }, lav: { viewport: { width: 844, height: 390 }, ...mobil } };
+const slut = (p) => p.evaluate(async () => (await import('/js/forloeb.js')).forløbTest().tilSlutNu());
+const STEDER = {
+  ceres: ['?test&forloeb=asteroidebaeltet#solsystem', async (p) => {
+    const klar = (f) => p.waitForFunction(f, null, { polling: 200 });
+    await klar(() => window.atomlabTest?.solsystem?.fænomen?.()?.tur?.kører?.());
+    await slut(p); // først slutkortet, så ned på Ceres bag det (turen selv slutter ude i rummet)
+    await p.evaluate(() => atomlabTest.solsystem.fænomen().gå('occator'));
+    await klar(() => { const t = atomlabTest.solsystem.fænomen(); t.hurtigFrem(1); return t.sted() === 'occator' && t.dyk.tilstand() === 'inde'; });
+  }],
+  europa: ['?test&forloeb=staa-paa-maanerne#solsystem', async (p) => {
+    const klar = (f) => p.waitForFunction(f, null, { polling: 200, timeout: 120000 });
+    await klar(() => { const t = window.atomlabTest?.solsystem?.fænomen?.(); return t?.vist?.() && t.klar(); });
+    await p.evaluate(() => atomlabTest.solsystem.fænomen().visMigNu());
+    await klar(() => atomlabTest.solsystem.fænomen().scenen().flyver);
+    await klar(() => { const t = atomlabTest.solsystem.fænomen(); t.hop(); return t.stillet(); });
+    await slut(p);
+  }],
+  ild: ['?test#ild', async (p) => { await p.evaluate(() => atomlabTest.ild.startTur()); await p.waitForTimeout(1500); await slut(p); }],
+  bog: ['?test&forloebstart#opdagelser', async (p) => {
+    await p.waitForFunction(() => window.atomlabTest?.opdagelser?.åbn);
+    await p.waitForTimeout(1000);
+    await p.evaluate(() => atomlabTest.opdagelser.åbn('huygens'));
+    await p.click('#opdBog .bog-begynd');
+    await p.waitForFunction(() => atomlabTest.opdagelser.forløb.kører());
+    await slut(p);
+  }],
+  fri: ['?test#lys', (p) => p.evaluate(async () => (await import('/js/forloeb.js')).visFærdig(document.getElementById('lys'), { titel: 'Fire fald, fire farver', tekst: 'Prøve', veje: [{ tekst: 'Leg videre', primær: true }] }))],
+};
 const b = await chromium.launch({ args: ARGS });
-const tur = { asteroider: ['?test&forloeb=asteroidebaeltet#solsystem', 'atomlabTest.solsystem.fænomen().tur'], ild: ['?test#ild', null], bog: ['?test#opdagelser', null], fri: ['?test#lys', null] };
-for (const [navn, [adr, t]] of Object.entries(tur)) {
+for (const [navn, [adr, vis]] of Object.entries(STEDER)) {
   if (kun && !kun.split(',').includes(navn)) continue;
-  for (const [st, o] of Object.entries(ST)) {
-    const c = await b.newContext(o); const p = await c.newPage(); p.setDefaultTimeout(60000);
+  for (const [st, o] of Object.entries(STØRRELSER)) {
+    const c = await b.newContext(o), p = await c.newPage();
+    p.setDefaultTimeout(60000);
     p.on('pageerror', (e) => console.log(navn, st, e.message));
     try {
       await p.goto(`${ADRESSE}/${adr}`);
-      await p.waitForTimeout(2500);
-      if (navn === 'asteroider') { await p.waitForFunction(() => atomlabTest.solsystem?.fænomen?.()?.tur?.kører?.(), null, { polling: 200 }); await p.waitForTimeout(6000); await p.evaluate(() => { atomlabTest.solsystem.fænomen().tur.tilSlutNu(); }); }
-      if (navn === 'ild') { await p.evaluate(() => atomlabTest.ild.startTur()); await p.waitForTimeout(1500); await p.evaluate(async () => (await import('/js/forloeb.js')).forløbTest().tilSlutNu()); }
-      if (navn === 'bog') { await p.evaluate(async () => { const t = [...document.querySelectorAll('#opdagelser button')].find((x) => x.offsetParent && /Tag turen|Start|tur/i.test(x.textContent)); console.log(t?.textContent); t?.click(); }); await p.waitForTimeout(2500); await p.evaluate(async () => (await import('/js/forloeb.js')).forløbTest().tilSlutNu()); }
-      if (navn === 'fri') await p.evaluate(async () => (await import('/js/forloeb.js')).visFærdig(document.getElementById('lys'), { titel: 'Fire fald, fire farver', tekst: 'Prøve', veje: [{ tekst: 'Leg videre', primær: true }] }));
       await p.waitForTimeout(1500);
-      console.log(await p.evaluate(() => { const e = (x, y) => { const t = document.elementFromPoint(x, y); return t.className || t.id || t.tagName; }; const k = document.querySelector('.skærm:not(.skjult) .topbjælke a'); const r = k.getBoundingClientRect(); return JSON.stringify([e(r.x + 5, r.y + 5), e(3, innerHeight - 3), e(innerWidth / 2, innerHeight - 20)]); }));
+      await vis(p);
+      await p.waitForSelector('.færdig-lag .færdig-kort');
+      await p.waitForTimeout(1500);
+      console.log(navn, st, await p.evaluate(() => {
+        const e = (x, y) => { const t = document.elementFromPoint(x, y); return t.className || t.id || t.tagName; };
+        const k = [...document.querySelectorAll('.topbjælke a, .topbjælke button')].find((x) => x.getClientRects().length)?.getBoundingClientRect();
+        return JSON.stringify([k && e(k.x + 5, k.y + 5), e(3, innerHeight - 3), e(innerWidth / 2, innerHeight - 20)]);
+      }));
       await p.screenshot({ path: `${ud}/${navn}-${st}.png` });
-      console.log(navn, st, await p.evaluate(() => { const l = document.querySelector('.færdig-lag'); if (!l) return 'INTET LAG'; const r = l.getBoundingClientRect(); return [r.left, r.top, innerWidth - r.right, innerHeight - r.bottom].map(Math.round).join(); }));
-    } catch (e) { console.log(navn, st, 'FEJL', e.message.slice(0, 200)); }
+    } catch (e) { console.log(navn, st, 'FEJL', e.message.slice(0, 300)); }
     await c.close();
   }
 }

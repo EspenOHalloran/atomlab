@@ -291,7 +291,24 @@ tjek(`"Næste tur: … ›" i alle ${FORLØB.length} ture: præcis én, stille, 
     await np.evaluate(async () => { window.flTest = (await import('./js/forloeb.js')).forløbTest(); });
     return np.waitForFunction((x) => flTest.kører() === x && flTest.nr() === 0, id, { timeout: 30000, polling: 200 }).then(() => true, () => false);
   };
-  const skift = {};
+  // Sløret bag slutkortet går helt ud til skærmens kant (24. december 2026: det lå inden for skærmens padding, så en lys jord
+  // gav en ramme). Alt under kortet gøres hvidt, og så skal de yderste pixel være lige så mørke som dem længere inde.
+  const sløret = async () => {
+    await np.waitForTimeout(500); // (det toner ind på 0,3 s)
+    const hvid = await np.addStyleTag({ content: 'html, body, .skærm, .skærm .vindue, .opd-rum { background: #fff !important; } canvas, .opd-rum > :not(.færdig-lag) { visibility: hidden !important; }' });
+    const billede = (await np.screenshot()).toString('base64');
+    await hvid.evaluate((e) => e.remove());
+    return np.evaluate(async (data) => {
+      const i = new Image();
+      i.src = `data:image/png;base64,${data}`;
+      await i.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), g = c.getContext('2d');
+      g.drawImage(i, 0, 0);
+      const y = i.height - 60;
+      return [[1, y], [40, y], [i.width - 2, y], [i.width - 40, y], [40, i.height - 2]].map(([x, y]) => g.getImageData(x, y, 1, 1).data[0]);
+    }, billede);
+  };
+  const skift = {}, slør = {};
   for (const fra of ['foerste-atom', 'overblik', 'den-nye-stjerne']) {
     const f1 = forløbMed(fra);
     const til = næsteTur(fra, (x) => x === fra);
@@ -300,12 +317,14 @@ tjek(`"Næste tur: … ›" i alle ${FORLØB.length} ture: præcis én, stille, 
     await np.goto(`${ADRESSE}/?test&forloeb=${fra}#${f1.del}`);
     const startet = await kører(fra);
     await np.evaluate(() => flTest.tilSlutNu());
+    slør[f1.del] = await sløret();
     await np.click(`#${f1.del} .tur-slut .fk-næste`);
     await np.click(`#${f1.del} .fl-næste-tur`);
     skift[`${fra} → ${til.id}`] = startet && await kører(til.id)
       && await np.evaluate((del) => location.hash === `#${del}` && document.querySelectorAll('.forløb-linje').length === 1 && !document.querySelector('.tur-slut'), til.del);
   }
   tjek('et tryk på "Næste tur" starter turen ved trin 1 i samme del (Solsystemet og Opdagelserne) og i en anden del (Værkstedet → Molekyler)', Object.values(skift).every(Boolean), JSON.stringify(skift));
+  tjek('sløret bag slutkortet går helt ud til skærmens kant (Værkstedet, Solsystemet og en bog)', Object.keys(slør).length === 3 && Object.values(slør).every((v) => v.every((x) => x === v[1]) && v[1] > 100 && v[1] < 200), JSON.stringify(slør));
   await nctx.close();
 }
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
