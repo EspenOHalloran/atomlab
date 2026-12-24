@@ -4,13 +4,15 @@
 
 import * as THREE from 'three';
 import { handling, gå } from '../sideknap.js';
-import { visRumstøv } from '../scene3d.js';
+import { visRumstøv, ROLIG } from '../scene3d.js';
 import { glød, prikSky, skilt, KVALITET } from './faelles.js';
-import { lavLinse } from './linse.js';
+import { lavLinse, visNårKlar } from './linse.js';
+import { introKører } from '../introflag.js';
 import { HORISONT, SKYGGE, ISCO } from '../data/sorthul.js';
 import { holdSkyggenSort } from './skygge-sort.js';
 
 const GM = 45; // tyngdekraftens styrke for astronauten og stjernen (deres egen, enkle fysik)
+const TÆND = 1; // sekunder: gassen lyser op, når der har været ventet på linsens shader
 const MINDSTE_AFSTAND = 15; // kameraet kan ikke komme tættere på (ca. 20 M): så fylder skyggen det meste af billedets højde
 
 export default {
@@ -58,7 +60,7 @@ export default {
       <p><b>Billeder af sorte huller:</b> Forskere kombinerede radioteleskoper over hele Jorden til ét kæmpe teleskop (Event Horizon Telescope). Målingerne blev lavet i 2017, og i 2019 viste de det første billede af skyggen af et sort hul, M87*, der vejer 6,5 milliarder sole. I 2022 fulgte et billede af Mælkevejens eget sorte hul.</p>
       <p><b>Sådan er billedet regnet:</b> For hver pixel følger computeren lyset baglæns fra kameraet med Einsteins ligninger for et sort hul, der ikke drejer (Schwarzschild). Lyset går i ét plan, og banen regnes i små skridt, til den falder ind eller slipper væk. Skiven begynder ved den inderste stabile bane, 3 gange horisontens radius. Indenfor falder gassen ind. Lysstyrken ganges med g⁴, hvor g er, hvor meget lyset er presset sammen (g større end 1) eller strakt ud.</p>
       <p><b>Hawking-stråling:</b> Stephen Hawking regnede ud, at sorte huller langsomt "fordamper", men så langsomt, at det aldrig er blevet målt.</p>`,
-    ærligt: '<p>Lysets bøjning, skyggens størrelse, fotonringen og dopplerlyset er regnet med Einsteins ligninger, men for et sort hul, der ikke drejer. Rigtige sorte huller drejer som regel, og så kan skyggen blive lidt skæv. Skiven er tegnet tynd og meget mindre end i virkeligheden, og kameraet står stille ved hullet. Farverne er valgt, så de kan ses: Gassen i en tynd skive som denne er så varm, at den mest lyser med ultraviolet lys (ved kæmpe huller) eller røntgenstråler (ved små huller). Billederne af M87* og Mælkevejens hul er taget med radiobølger. Astronauten og stjernen bliver ikke bøjet (de er tegnet oven på billedet). Mælkevejen bag hullet er den rigtige og bliver bøjet, men de enkelte stjerner er tegnet tilfældigt. Gløden om gassen er holdt ude af skyggen, så den er helt sort. Og astronauten bliver kun til spaghetti ved et lille sort hul, mens stjerner bliver revet over ved de kæmpe sorte huller midt i galakser. Her er begge dele vist ved det samme hul.</p>',
+    ærligt: '<p>Lysets bøjning, skyggens størrelse, fotonringen og dopplerlyset er regnet med Einsteins ligninger, men for et sort hul, der ikke drejer. Rigtige sorte huller drejer som regel, og så kan skyggen blive lidt skæv. Skiven er tegnet tynd og meget mindre end i virkeligheden, og kameraet står stille ved hullet. Trådene i gassen er tegnet tilfældigt, så man kan se, at den kører rundt. Farverne er valgt, så de kan ses: Gassen i en tynd skive som denne er så varm, at den mest lyser med ultraviolet lys (ved kæmpe huller) eller røntgenstråler (ved små huller). Billederne af M87* og Mælkevejens hul er taget med radiobølger. Astronauten og stjernen bliver ikke bøjet (de er tegnet oven på billedet). Mælkevejen bag hullet er den rigtige og bliver bøjet, men de enkelte stjerner er tegnet tilfældigt. Gløden om gassen er holdt ude af skyggen, så den er helt sort. Og astronauten bliver kun til spaghetti ved et lille sort hul, mens stjerner bliver revet over ved de kæmpe sorte huller midt i galakser. Her er begge dele vist ved det samme hul.</p>',
   },
 
   lav(gruppe, { lyd, fase, verden }) {
@@ -98,6 +100,7 @@ export default {
     navne.add(horisont, pil);
     navne.traverse((o) => { if (o.material) { o.material.depthTest = false; o.material.depthWrite = false; o.renderOrder = 10; } });
     gruppe.add(navne);
+    let visNavne = true;
 
     // Astronauten og stjernen
     const astronaut = new THREE.Mesh(
@@ -157,13 +160,39 @@ export default {
       fase('En stjerne kommer for tæt på', 'Tyngdekraften trækker mere i den side af stjernen, der vender mod hullet. Stjernen bliver revet over til en lang strøm af gas.', [1, 2]);
     }
 
+    // Linsens shader oversættes, mens fladen og navnene er skjult, så billedet ikke fryser. Varer det længe, siger underteksten det.
+    let åben = true;
+    let tændt = 1; // 0-1: hvor meget gassen lyser
+    let venteTekst = null;
+    navne.visible = false;
+    const klar = new Promise((færdig) => {
+      const venter = visNårKlar(linse, {
+        aktiv: () => åben,
+        færdig: () => {
+          clearTimeout(venteTekst);
+          if (venteTekst === 'vist') fase(null);
+          navne.visible = visNavne;
+          færdig();
+        },
+      });
+      if (venter && !ROLIG && !introKører()) tændt = 0;
+    });
+    if (!linse.flade.visible && !introKører()) {
+      venteTekst = setTimeout(() => {
+        venteTekst = 'vist';
+        fase('Et øjeblik', 'Computeren gør billedet af det sorte hul klar. Det tager lidt tid første gang.');
+      }, 1500);
+    }
+
     // Gløden må gerne lyse om hullet, men den må ikke brede lyset ind over skyggen
     const sort = holdSkyggenSort(verden, gruppe);
 
     return {
       // Introturens dør (js/introtur.js): kun hullet og skiven, uden navne
-      intro: () => { navne.visible = false; return { kunSynligt: true }; },
+      intro: () => { navne.visible = visNavne = false; return { kunSynligt: true, klar: () => klar }; },
       stop: () => {
+        åben = false;
+        if (venteTekst !== 'vist') clearTimeout(venteTekst);
         sort.fjern();
         linse.fjern();
         orbit.minDistance = gammelMin;
@@ -183,11 +212,12 @@ export default {
       styring: [
         { tekst: '🧑‍🚀 Send en astronaut ind', handling: sendAstronaut, deaktiv: () => astro !== null },
         { tekst: '⭐ Kast en stjerne forbi', handling: kastStjerne, deaktiv: () => stjerne !== null },
-        { tekst: '🏷️ Vis navne', til: true, skift: (til) => { navne.visible = til; } },
+        { tekst: '🏷️ Vis navne', til: true, skift: (til) => { visNavne = til; navne.visible = til && linse.flade.visible; } },
       ],
       opdater(dt, tid) {
         lysere = Math.max(0, lysere - dt * 0.3);
-        linse.opdater(tid, lysere);
+        if (linse.flade.visible) tændt = Math.min(1, tændt + dt / TÆND);
+        linse.opdater(tid, lysere + tændt * tændt * (3 - 2 * tændt) - 1);
         navne.quaternion.copy(verden.kamera.quaternion);
 
         // Astronauten: tiden går langsommere tæt på horisonten (set udefra)

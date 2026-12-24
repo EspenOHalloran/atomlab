@@ -432,15 +432,26 @@
   - *Se efter:* Ligner jorden fotoet? Hakker det, når I drejer? Er noget helt sort eller mærkeligt? Lad dagen gå med ▶: Springer stenenes skygger?
   - *Stenene er nu fra Blender (kun pc, [før og efter](mars-jord/efter-sten.jpg)):* Zoom ind på en sten med musehjulet. Ligner den en rigtig, brudt sten? Tabletten har dem ikke.
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
-- **85. Curies tur, hele turen (Tab A11 begge veje, ca. 7 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg) og [de to sten](curie/trin-3-de-to-sten.jpg). Laboratoriet med 12 prøver mangler.*
 - **84. Jorden tæt på Mars i Gale (Tab A11 og pc, ca. 4 min, tag den sammen med nr. 83):** *Status prøve. Se først [før og efter](mars-jord/efter-gale.jpg).*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem:mars. Vælg Gale og så "Naukluft" og "Hos Curiosity" i listen.
   - *Gør:* Ved Naukluft: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme hos Curiosity, mens I ser på roveren. Slå fotoet til igen ved Naukluft, og sammenlign.
   - *Se efter:* Ligner klippen fotoet (lys, i tynde lag, med mørkt sand)? Står roverens hjul frit, uden sten igennem? Hakker det, når I drejer? Lad dagen gå med ▶: Springer skyggerne?
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
-- **85. Curies tur, skuffen og måleren (Tab A11 begge veje, ca. 5 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg). Turen har to af sine tre trin, og den siger selv, at delen om stenen er på vej.*
+- **85. Curies tur og laboratoriet (Tab A11 begge veje, ca. 9 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg), [de to sten](curie/trin-3-de-to-sten.jpg) og [laboratoriet](curie/laboratoriet.jpg).*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser. Tag Curies bog på hylden, og tryk "Begynd".
-  - *Gør:* Læg pladen i væsken. Mål de tre pulvere: ét ved at trække i loddet, ét ved at holde på "Sænk loddet", og ét, hvor I med vilje trækker alt for hurtigt. Tænd så lampen under glasset, og træk krystallerne over på pladen.
-  - *Se efter:* Føles loddet let at styre, eller driller det? Mærker man det, når søjlen bryder gennem stregen? Kan skriften i tegningen læses på højkant?
+  - *Gør:* Læg pladen i væsken. Mål de tre pulvere: ét ved at trække i loddet, ét ved at holde på "Sænk loddet", og ét, hvor I med vilje trækker alt for hurtigt. Tænd så lampen under glasset, og træk krystallerne over på pladen. Tryk til sidst "Leg med måleren", og mål mindst seks af de 12 prøver, også en begblende.
+  - *Se efter:* Føles loddet let at styre, eller driller det? Mærker man det, når søjlen bryder gennem stregen? Kan skriften i tegningen læses på højkant? Er knapperne med de 12 prøver store nok? Opdager han selv, at ét af uranpulverne går over stregen ved rent uran? (Det sorte. Sig det ikke.)
   - *Spørg bagefter:* Hvad var forskellen på de to sten? (De var lavet af det samme, men den fra bjerget strålede meget mere.) Hvad tænkte Marie så? (Der gemmer sig noget i stenen.)
   - *Godt nok:* Han siger selv, at de to sten var det samme stof, uden at I spørger to gange.
+- **86. Det sorte hul i Høj (pc med GeForce på 4K-fjernsynet, ca. 4 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#menu. Vælg Høj under "Grafik" i hjælpen (?), og åbn så Kosmos → Sort hul og bagefter `#introtur:kort`.
+  - *Gør:* Se på hullet i 20 sekunder, og drej det. Se så turen uden at røre noget. Tryk "Kopiér" i måleren til sidst, og send tallene.
+  - *Se efter:* Er trådene i gassen skarpe fra det første øjeblik, eller bliver billedet sløret undervejs? Flimrer trådene eller stjernerne, når I drejer? Kører det glat? Står der "Sort hul: opløsning 1.00 → 0.85" i måleren? Tjek også "Lærred" i måleren: Der skal stå 3840 × 2160.
+  - *Første gang:* Tag tid på, hvor længe I ser "Et øjeblik" (eller "Henter …" i turen), før hullet kommer frem, og se, om billedet fryser imens. Det kan ikke måles i testbrowseren. Tager det over ca. 10 sekunder, eller hakker det, så vælg Normal under "Grafik" i hjælpen (?), og skriv det.
+  - *Spørg bagefter:* Ligner det højeste kvalitet nu?
+  - *Godt nok:* Skarpt hele vejen gennem turens 7 sekunder og mindst 50 billeder i sekundet.
+- **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
+  - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
+  - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
+  - *Spørg bagefter:* Hvordan fandt de stofferne? (De delte stenen op og fulgte den del, der strålede mest.) Hvad var beviset på radium? (En streg, som intet kendt stof har.)
+  - *Godt nok:* Han forstår selv "stærkere" og "svagere" på skalaen, og barium falder let på plads.

@@ -8,13 +8,17 @@
 //   skuffe  js/bog/curie-skuffe.js: skuffen, de tre nætter, mørkekammeret og billedet, der vokser frem (wow 1)
 //   maaler  js/bog/curie-maaler.js: de tre pulvere, lyspletten, loddet og søjlerne
 //   sten    js/bog/curie-sten.js (C3): stenen fra bjerget (52), Maries egen (9) og de to side om side
-// Laboratoriet er de samme tre scener uden turens vink. Tallene og målingen står i js/data/opdagelser/curie.js.
+// Laboratoriet er de samme tre scener uden turens vink, og måleren har 12 af Maries prøver (C3 del 2). Tallene og målingen står i js/data/opdagelser/curie.js.
 // Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { PRØVER } from '../data/opdagelser/curie.js';
 import { lavSkuffe } from './curie-skuffe.js';
 import { lavMåler } from './curie-maaler.js';
 import { lavSten } from './curie-sten.js';
+
+// Gåden "Følg strålingen" (C4) står i sin egen fil. js/opdagelser.js laver den for opslaget 'gaaden' med lavGåde
+export { lavGåde } from './curie-gaade.js';
 
 const BLÆK = [23, 21, 26], PAPIR = [241, 233, 216], STRÅL = [118, 186, 62];
 const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
@@ -35,10 +39,11 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   const skrift = getComputedStyle(felt).fontFamily || 'sans-serif';
 
   let W = 1, H = 1, dpr = 1, ur = 0, sidst = 0, ramme = 0;
-  let aktiv = true, lab = false, trin = 'skuffe', finger = null, linje = null;
+  let aktiv = true, lab = false, trin = 'skuffe', finger = null, linje = null, linjer = [], bredde = 0;
 
   const tegnIgen = () => { if (!ramme && aktiv) { sidst = 0; ramme = requestAnimationFrame(billede); } };
   function tilpas() {
+    if (linje && felt.clientWidth !== bredde) linjePlads();
     const r = lærred.getBoundingClientRect();
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = Math.max(1, r.width);
@@ -167,6 +172,17 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (!fri) nu().start();
     tegnIgen();
   }
+  // Pladsen er den længste af linjerne, så tegningen ikke skifter højde. Måles igen, når bredden skifter (telefonen drejes)
+  function linjePlads() {
+    if (!linje) return;
+    const nu = linje.textContent;
+    let højst = 0;
+    linje.style.minHeight = '';
+    for (const t of linjer) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
+    linje.style.minHeight = `${højst}px`;
+    linje.textContent = nu;
+    bredde = felt.clientWidth;
+  }
   const sætKapitel = (t) => { if (kapitel) kapitel.textContent = t ?? titel; };
 
   function forløbDel(data) {
@@ -199,10 +215,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     linje.setAttribute('aria-live', 'polite');
     const igen = knap(under, `${tekster.igen ?? 'Fortæl det igen'} ›`, () => påIgen?.(), 'knap hs-igen');
     igen.before(linje);
-    // Pladsen er den længste af linjerne, så tegningen ikke skifter højde
-    let højst = 0;
-    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
-    linje.style.minHeight = `${højst}px`;
+    linjer = [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'maaler' ? PRØVER.map((x) => x.linje) : []), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])];
+    linjePlads();
     linje.textContent = kapitler.find((x) => x.id === kap)?.linje ?? '';
     tegnIgen();
   }

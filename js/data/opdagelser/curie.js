@@ -5,7 +5,10 @@
 // C1 (24. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
 // C2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/curie.js, tegningen i js/bog/curie.js), laboratoriet, Maries tal
 // (PRØVER) og selve målingen (nyMåling og målSkridt), så Node kan prøve den med rolige, hurtige og rystende hænder.
+// C4 (24. december 2026): gåden "Følg strålingen" (GÅDE og jagten i curie-gaade.js).
 import { bogMed } from '../opdagelser.js';
+
+export { GÅDE } from './curie-gaade.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål
@@ -34,13 +37,13 @@ export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
   // Turen (C2 trin 1-2, C3 trin 3). Bagefter er opslaget et lille laboratorium. Turen hedder det samme som bogen
   { id: 'fortaelling', slags: 'scene', titel: bogMed('curie').titel },
+  { id: 'gaaden', slags: 'scene', titel: 'Følg strålingen' }, // C4
 ];
 
-// Vejene efter turen ("Det så du", js/opdagelser.js). Så længe C4 (Følg strålingen) ikke er lavet, er
-// "Leg med måleren" den vigtige vej
+// Vejene efter turen ("Det så du", js/opdagelser.js). Den vigtige vej er "Bladr videre: Side 3, Følg strålingen", som kommer af sig selv
 export const VEJE = {
   veje: [
-    { tekst: 'Leg med måleren', her: true, primær: true },
+    { tekst: 'Leg med måleren', her: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
@@ -49,11 +52,28 @@ export const VEJE = {
 // Strømmen i 10⁻¹² ampere. uran er, hvor stor en del af pulverets vægt der er uran, regnet af formlen (testen regner efter).
 // Pulveret i Maries tabel hedder kun "azotate d'uranyle" (uranylnitrat): gult, og ca. 7 som to andre uransalte. Vi har regnet med det
 // almindelige salt med 6 H₂O, men det står der ikke. Alle tre salte er 41-53 % uran, så cirklen er ca. halvt fyldt, og der står intet tal
+// tur: de tre pulvere i trin 2 (TURENS). Resten er kun i laboratoriet (C3 del 2). linje står der, når prøven er målt. Det sorte oxid slår
+// rent uran (27 mod 24), og det siger ingen tekst: Det er noget, man selv finder.
+// uran: null, når vi ikke ved, hvor meget uran der er i (en malm er en blanding), eller når formlen ikke er sikker (uransyren: Marie
+// skriver ikke, hvor meget vand der er i). Så er der ingen cirkel. Thoriumoxid har ingen uran, og dets cirkel er tom.
+// Det sorte oxids formel står ikke i tabellen. Alle uranets sorte oxider er 85-88 % uran, så cirklen er næsten fuld uanset hvad (her UO₂).
+// lag: hvor høj bunken tegnes. Maries to lag af thoriumoxid var 0,25 og 6 mm
+const STEN = { Cu: 1, U: 2, P: 2, O: 20, H: 16 }; // Cu(UO₂)₂(PO₄)₂ · 8 H₂O
 export const PRØVER = [
-  { id: 'uransalt', navn: 'Gult uransalt', kort: 'Uransalt', mini: 'Salt', farve: [226, 200, 62], tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 } }, // UO₂(NO₃)₂ · 6 H₂O
-  { id: 'uranoxid', navn: 'Grønt uranoxid', kort: 'Uranoxid', mini: 'Oxid', farve: [92, 112, 72], tal: 18, uran: 0.848, formel: { U: 3, O: 8 } },
-  { id: 'uran', navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 } },
+  { id: 'uransalt', tur: true, navn: 'Gult uransalt', kort: 'Uransalt', mini: 'Salt', farve: [226, 200, 62], tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 }, linje: 'Et gult salt. Cirka halvdelen af vægten er uran.' }, // UO₂(NO₃)₂ · 6 H₂O
+  { id: 'uransyre', navn: 'Uransyre', farve: [236, 182, 48], tal: 6, uran: null, linje: 'Et gult pulver af uran, ilt og brint.' },
+  { id: 'uranoxid', tur: true, navn: 'Grønt uranoxid', kort: 'Uranoxid', mini: 'Oxid', farve: [92, 112, 72], tal: 18, uran: 0.848, formel: { U: 3, O: 8 }, linje: 'Et grønt pulver af uran og ilt.' },
+  { id: 'sortoxid', navn: 'Sort uranoxid', farve: [46, 43, 50], tal: 27, uran: 0.881, formel: { U: 1, O: 2 }, linje: 'Et sort pulver af uran og ilt.' },
+  { id: 'uran', tur: true, navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 }, linje: 'Det reneste uran, Marie havde.' },
+  { id: 'thorium-tyndt', navn: 'Thorium, tyndt', farve: [232, 232, 228], lag: 0.45, tal: 22, uran: 0, formel: { U: 0, Th: 1, O: 2 }, linje: 'Thorium og ilt i et meget tyndt lag. Der er ingen uran i, men det stråler også.' },
+  { id: 'thorium-tykt', navn: 'Thorium, tykt', farve: [232, 232, 228], lag: 1.7, tal: 53, uran: 0, formel: { U: 0, Th: 1, O: 2 }, linje: 'Det samme pulver, men laget er 24 gange så tykt: 6 millimeter.' },
+  { id: 'begblende-de', navn: 'Begblende, Tyskland', farve: [44, 40, 42], tal: 83, uran: null, linje: 'Begblende er en sort, tung malm med uran i. Den her er fra Johanngeorgenstadt.' },
+  { id: 'begblende-cz', navn: 'Begblende, Tjekkiet', farve: [44, 40, 42], tal: 67, uran: null, linje: 'Begblende fra Joachimsthal. Byen hedder Jáchymov i dag.' },
+  { id: 'begblende-en', navn: 'Begblende, England', farve: [44, 40, 42], tal: 16, uran: null, linje: 'Begblende fra Cornwall. Det er den samme slags malm, men fra en anden mine.' },
+  { id: 'sten-bjerg', navn: 'Grøn sten, bjerget', farve: [64, 150, 84], tal: 52, uran: 0.508, formel: STEN, linje: 'Den grønne sten fra bjerget: kobber, uran og fosfat.' },
+  { id: 'sten-egen', navn: 'Grøn sten, Maries', farve: [64, 150, 84], tal: 9, uran: 0.508, formel: STEN, linje: 'Maries egen grønne sten: også kobber, uran og fosfat.' },
 ];
+export const TURENS = PRØVER.filter((p) => p.tur);
 export const RENT_URAN = 24; // stregen i søjlerne
 // Trin 3: chalcolit fra naturen og den, Marie selv lavede af rene stoffer (samme tabel). I turen hedder den "den grønne sten"
 export const STEN_BJERG = 52;
@@ -69,7 +89,12 @@ export const TÆT = 1.8; // så tæt på nul tæller som nul. Vokser, hvis det t
 export const HJÆLP = 2; // sekunder tæt på nul, før loddet gør resten selv (stilguiden B5)
 export const TÅLMOD = 6; // har man holdt i loddet så længe, hjælper det også selv, så ingen hånd er for langsom
 export const pletFart = (tal) => tal / UR; // hvor hurtigt pletten løber, når ingen rører loddet
-export const nyMåling = (tal) => ({ tal, t: 0, d: 0, x: 0, god: 0, brugt: 0, hjælper: false, låst: false });
+// Loddet i laboratoriet: De stærke prøver får et lod, der er 2 eller 4 gange så tungt, så det ikke skal synke længere end i turen.
+// Marie brugte lodder, men at de var præcis 2 og 4 gange så tunge, er vores
+export const LANGT = 26; // så dybt kan det almindelige lod synke
+export const lodVægt = (tal) => (tal <= LANGT ? 1 : tal <= 2 * LANGT + 1 ? 2 : 4);
+// tal er det, loddet skal synke: prøvens tal delt med loddets vægt
+export const nyMåling = (prøve, vægt = 1) => ({ tal: prøve / vægt, t: 0, d: 0, x: 0, god: 0, brugt: 0, hjælper: false, låst: false });
 export const tætNok = (m) => Math.min(3.6, TÆT + 0.35 * Math.max(0, m.brugt - 3));
 
 // Et lille stykke tid (dt) med hånden ved dybden hånd (null: ingen holder loddet)
@@ -104,16 +129,17 @@ export const FRI = {
   igen: 'Fortæl det igen',
   vælg: 'Prøv et kapitel',
   kapitler: [
-    { id: 'maaler', tekst: 'Måleren', linje: 'Læg et pulver på pladen, og sænk loddet.' },
+    { id: 'maaler', tekst: 'Måleren', linje: 'Læg en af Maries prøver på pladen, og sænk loddet.' },
     { id: 'sten', tekst: 'Stenen', linje: 'Stenen fra bjerget bliver målt.' },
     { id: 'skuffe', tekst: 'Skuffen', linje: 'Læg pladen i væsken.' },
   ],
   pulvere: 'Pulverne',
+  prøver: 'Maries prøver',
   sænk: 'Sænk loddet',
   læg: 'Læg pladen i væsken',
   forfra: 'Fremkald en ny plade',
   // Laboratoriets linje undervejs
-  svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', låst: 'Pletten står stille. Loddet og uret gav tallet.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
+  svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', 2: 'Den her er stærk, så loddet er 2 gange så tungt. Sænk det.', 4: 'Den her er meget stærk, så loddet er 4 gange så tungt. Sænk det.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
   // Scenen med de to sten (C3): knappen og linjen i laboratoriet, for hver fase
   sten: {
     varm: 'Varm glasset', læg: 'Læg krystallerne på pladen', igen: 'Mål de to sten igen',
@@ -125,6 +151,6 @@ export const FRI = {
     lod: 'Loddet', plet: 'Lyspletten', rent: 'rent uran', andel: 'Uran:', tegnet: 'Strålingen er tegnet. Den kan ikke ses.', tegnetKort: 'Strålingen er tegnet',
   },
   altSkuffe: 'En tegning: En fotoplade i sort papir med krystaller ovenpå ligger i en skuffe. Skuffen lukkes, og der går tre nætter. I et mørkt rum med en rød lampe kommer et billede af krystallerne frem på pladen, når den ligger i væsken.',
-  altMåler: 'En tegning af Marie Curies måler: to plader over hinanden, en lysplet på en skala med nul i midten, et lod i en snor og et ur. Til højre står en søjle for hvert pulver, der er målt.',
+  altMåler: 'En tegning af Marie Curies måler: to plader over hinanden, en lysplet på en skala med nul i midten, et lod i en snor og et ur. Til højre står en søjle for hver prøve, der er målt.',
   altSten: 'En tegning: En grøn sten fra et bjerg ligger på Marie Curies måler, og dens søjle går op forbi stregen for rent uran. I et glas over en lampe vokser grønne krystaller af kobber, uran og fosfat. Til sidst står de to sten side om side. De ligner hinanden, men søjlen ved Maries egen er meget lavere.',
 };

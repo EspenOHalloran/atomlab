@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (slutkortets slør).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (navnene på hylden).*
 
-**Senest lavet (24. december 2026): Slutkortets slør og fire ustabile tests.** Sløret bag "Det så du" går nu helt ud til skærmens kant i alle ture (`.færdig-lag.tur-slut::before`). Set på pc, tablet og telefon på begge leder: Europas lyse is, Ceres, Ild og Huygens' bog. I det frie spil bliver sløret i scenen, for panelerne står ved siden af. De fire tests (`stjerneovn`, `reaktor`, `aarstider-forloeb`, `lys`) målte på det forkerte tidspunkt. Hver fejl er genskabt før rettelsen, og programmet havde ingen af fejlene ([årsagerne](../erfaringer/tests-under-belastning.md)).
+**Senest lavet (24. december 2026): Navnene på hylden og toningen på månerne.** Alle navne på hylden står nu helt fra 320 px bredde, og på en lille telefon på langs (561-720 px) går titlerne ikke længere ud over omslagene. `maaner-staa` læser toningen i samme kald som trykket (fejlen er genskabt, og programmet havde den ikke). Einsteins "↻ Se det igen" kunne ikke genskabes i ca. 100 forsøg, så der er intet rettet, men en ny fejl skriver nu, hvad der skete ([Åbne punkter](aabne-punkter.md)).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 

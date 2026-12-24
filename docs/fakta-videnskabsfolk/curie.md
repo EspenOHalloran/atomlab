@@ -36,6 +36,7 @@
 | Thoriumoxid, tyndt lag (0,25 mm) og tykt lag (6 mm) | 22 og 53 | Orangit (thoriummalm) | 20 |
 
 - **Hvor meget uran er der i saltet (7)?** Tabellen siger kun "azotate d'uranyle", ikke hvor meget vand der er i. Med 6 H₂O (det almindelige salt) er det 47 % uran, med 3 H₂O 53 %, og de to andre salte med 7 er 41-47 %. C2 tegner derfor en cirkel, der er ca. halvt fyldt, og skriver intet tal. Grønt uranoxid (U₃O₈) er 85 %. Regnet 24. december 2026.
+- **Laboratoriets prøver (C3 del 2, tjekket 24. december 2026 i søgeresultater, siderne er ikke læst, ret sikkert):** Uransyre med vand er et gammelt navn for UO₃ med vand, og de stoffer er gule (Wikipedia "Uranium trioxide", webmineral.com "Metaschoepite"). Thoriumoxid er hvidt, UO₂ er sort, og U₃O₈ er mørkegrønt til sort (Wikipedia og webelements). Johanngeorgenstadt ligger i Sachsen i Tyskland, Joachimsthal hedder i dag Jáchymov og ligger i Tjekkiet, og Marie brugte malm fra begge og fra Cornwall (Wikipedia "Uraninite", chemie.de). Det tykke lag thoriumoxid er 6 / 0,25 = 24 gange så tykt som det tynde.
 - **OCR-fejl:** Fergusonit og de andre er "de 3 à 7". Tekstfilen siger 11. Tag altid tallene fra siden.
 - **I afhandlingen** er tallene lidt anderledes (uran 2,3, chalcolit 5,2 i 10⁻¹¹ ampere). Bogen bruger dem fra 1898.
 - **Det sorte oxid (27) slog det rene uran (24).** Hendes uran var ikke helt rent. Reglen gælder altså "i almindelighed", som hun skriver.
@@ -62,6 +63,20 @@
 | **Demarçay fandt en streg, intet kendt stof har,** ved 381,48 nm, og den blev kraftigere, jo mere stoffet strålede. Den blev fotograferet (ultraviolet, lige uden for det, øjet ser) | CR 127, s. 1216-1218 | Sikker |
 | "auquel nous proposons de donner le nom de *radium*" | CR 127, s. 1217 (set) | Sikker |
 | Polen fandtes ikke som land i 1898. Marie blev født i Warszawa, som lå i det russiske rige | nobelprize.org ("Russian Empire (now Poland)") | Sikker |
+
+**Til gåden "Følg strålingen" (C4, slået op 24. december 2026 i OCR-teksten af CR 127, s. 175-178 og 1215-1218):**
+| Påstand | Kilde | Sikkerhed |
+|---|---|---|
+| **Delingerne:** Malmen blev opløst i syre, og svovlbrinte (hydrogensulfid, gassen, der lugter af rådne æg) fik de tunge metaller til at falde til bunds. "L'uranium et le thorium restent dans la liqueur". Ammoniak skilte det stærke fra kobberet, og "finalement le corps actif reste avec le bismuth" | CR 127, s. 176-177 | Sikker |
+| **De delte flere gange, end gåden viser:** også arsen, antimon og bly blev skilt fra | CR 127, s. 176-177 | Sikker |
+| **Røret:** Belægningen var sort og satte sig, hvor røret var 250-300 grader. Bismuth blev i den varme ende | CR 127, s. 177 | Sikker |
+| **Farverne på glassene:** Uransalte er gule i vand, kobber bliver dybt blåt med ammoniak, og bismuth falder som et hvidt pulver | almindelig kemi, står ikke i artiklen | Sikker |
+| **Radium blev i væsken sammen med uranet:** Det nye stof "n'est précipitée ni par l'hydrogène sulfuré, ni par le sulfure d'ammonium, ni par l'ammoniaque" og ligner næsten rent barium | CR 127, s. 1215-1216 | Sikker. At de fandt det ved at gå tilbage til netop det glas, er vores fortælling |
+| **Fra 60 til 900:** De opløste saltet i vand og fik en del af det til at falde med sprit. Det, der faldt, strålede mest. "une série de fractionnements" (antallet står ikke). "Nous avons été arrêtés par le manque de substance" | CR 127, s. 1216 | Sikker |
+| **Stregen voksede med strålingen:** "à peine visible" ved 60 gange uran og "notable" ved 900 | CR 127, s. 1216 | Sikker |
+| Demarçays plade havde også streger fra bly, platin, calcium og lidt luft. Stregen var stærkere end bariums svage streger | CR 127, s. 1218 | Sikker |
+| **Bariums stærkeste streger** i udsnittet 372-502 nm (luft): 389,18, 413,06, 416,6, 428,31, 452,49, 455,4, 489,99 og 493,41 nm. Radiums stærkeste er 381,44 nm i dag | NIST, *Handbook of Basic Atomic Spectroscopic Data* (tabellerne for barium og radium) | Sikker. Styrkerne på tegningen er vores |
+| Radium er opkaldt efter det latinske *radius*, stråle | etymonline og RSC (i søgeresultater). Artiklen giver ingen grund | Ret sikker |
 
 ## 4. Skuret: arbejdet med at rense radium (1899-1910)
 | Påstand | Kilde | Sikkerhed |
