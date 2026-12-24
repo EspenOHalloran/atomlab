@@ -133,6 +133,7 @@ export function lavÅrstiderForløb(api) {
     layout: () => api.stilKamera(),
     slut: () => {
       trin = null;
+      haven.biler(false);
       delete kort.dataset.vis;
       for (const e of kort.querySelectorAll('.mål')) e.classList.remove('mål');
       api.pile(false);
@@ -167,6 +168,7 @@ export function lavÅrstiderForløb(api) {
       if (h !== vindueHøj) { vindueHøj = h; centrerVindue(); }
       if (stille != null && (stille -= dt) <= 0) { stille = null; læsDato(); }
       if (iHaven() !== varIHaven) { varIHaven = !varIHaven; tegnForløb(); } // (knappen "Tæt på barnet" kan bruges nu)
+      haven.biler(trin === 'danmark' && påPlads());
       if (visNede && iHaven()) { visNede = false; trækTil(DEC); }
       if (trin === 'afstand' || trin === 'akse') {
         const d = api.dag();

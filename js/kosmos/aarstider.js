@@ -538,7 +538,7 @@ export default {
       // (datoen skifter bag skyen, se altid)
       skift: (inde) => { if (!glid) visDag = dag; if (!tur?.kører()) { if (inde) kort.dataset.vis = 'danmark'; else delete kort.dataset.vis; } opdaterKnapper(); },
       færdig: () => stilKamera(),
-      vedTryk: () => { haven.sætNær(!haven.nær()); opdaterKnapper(); tur.nyeKnapper(); },
+      nyNær: () => { opdaterKnapper(); tur.nyeKnapper(); },
     });
     const ned = () => { kør = false; dag = Math.round(dag); skyder.value = dag; middag = 'dyk'; haven.åbn(); fase('Stå i Danmark', 'Træk i datoen: Hvad sker der med din skygge?'); };
 
@@ -561,11 +561,11 @@ export default {
 
     let panelUge = -1, panelTid = 0;
     return {
-      styring: [tætKontakt, { tekst: '21. juni', handling: til(JUNI) }, { tekst: '21. december', handling: til(DECEMBER) },
+      // (Tilbage til Jorden står først, så den ikke er dér, hvor fingeren lige har trykket på Stå i Danmark)
+      styring: [tætKontakt, { tekst: 'Tilbage til Jorden', handling: laboratorium, skjul: () => !haven.inde() }, { tekst: '21. juni', handling: til(JUNI) }, { tekst: '21. december', handling: til(DECEMBER) },
         { tekst: 'Stå i Danmark', vigtig: true, handling: ned, skjul: () => haven.inde() },
         { tekst: 'Tæt på barnet', handling: () => haven.sætNær(true), skjul: () => !haven.inde() || haven.nær() },
-        { tekst: 'Hele haven', handling: () => haven.sætNær(false), skjul: () => !haven.nær() },
-        { tekst: 'Tilbage til Jorden', handling: laboratorium, skjul: () => !haven.inde() }],
+        { tekst: 'Hele haven', handling: () => haven.sætNær(false), skjul: () => !haven.nær() }],
       stop: () => { verden.styring.removeEventListener('start', vedStart); tur.stop(); haven.stop(); },
       // Kun til tests
       test: {

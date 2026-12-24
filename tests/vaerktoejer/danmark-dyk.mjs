@@ -39,7 +39,7 @@ if (tur) {
   await billede('1-landet');
   await spol(4); await billede('2-juni');
   await dato(355); await spol(3); await billede('3-december');
-  await knap('Tæt på barnet'); await spol(2.5); await billede('4-taet');
+  await knap(+w < 500 || +h < 500 ? 'Hele haven' : 'Tæt på barnet'); await spol(2.5); await billede('4-taet');
   await knap('Tilbage til Jorden'); await spol(3); await billede('5-tilbage');
 }
 await b.close();

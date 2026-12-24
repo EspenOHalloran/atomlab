@@ -64,7 +64,19 @@ export function lavBane(R = 13.4) {
   // Målebåndet ligger i græsset ved siden af skyggen: skiftevis hvidt og gult, 1 meter ad gangen
   const hvid = new THREE.MeshStandardMaterial({ color: 0xb4b0a4, roughness: 0.8, emissive: 0xf4efe0, emissiveIntensity: 0.12 }), gul = new THREE.MeshStandardMaterial({ color: 0xf2b01e, roughness: 0.7, emissive: 0xf2b01e, emissiveIntensity: 0.3 });
   const stykke = new THREE.BoxGeometry(0.08, 0.03, 1), bånd = Array.from({ length: 9 }, (_, m) => { const b = new THREE.Mesh(stykke, m % 2 ? gul : hvid); b.position.set(-0.95, 0.10, 0); return b; });
-  gruppe.add(buer, kugle, skær, stråle, ...bånd);
+  // To biler på 4,3 m som lysende omrids bag skyggen (så ser man, at den næsten er så lang som to biler). Set fra siden, for man ser
+  // ind fra vest. De er tegninger og ikke en del af haven
+  const BIL = 4.3, HØJ = 1.5, M = 120, k2 = document.createElement('canvas'), kr = k2.getContext('2d'); // M: px pr. meter
+  k2.width = BIL * M; k2.height = HØJ * M; kr.scale(M, M);
+  Object.assign(kr, { strokeStyle: '#fff', fillStyle: 'rgba(255,255,255,0.2)', lineWidth: 0.075, lineJoin: 'round' });
+  const krop = new Path2D('M0.1 1.18 L0.08 0.72 Q0.1 0.6 0.3 0.56 L0.62 0.2 Q0.7 0.08 0.95 0.07 L2.1 0.07 Q2.35 0.08 2.5 0.2 L3.05 0.58 L3.95 0.72 Q4.2 0.78 4.21 0.95 L4.21 1.18 Z');
+  kr.fill(krop); kr.stroke(krop);
+  for (const rude of ['M0.62 0.56 L0.86 0.25 L1.5 0.25 L1.5 0.56 Z', 'M1.64 0.56 L1.64 0.25 L2.15 0.25 Q2.3 0.27 2.38 0.34 L2.7 0.56 Z']) kr.stroke(new Path2D(rude));
+  for (const x of [0.88, 3.36]) for (const [r, sammen] of [[0.35, 'destination-out'], [0.28, 'source-over']]) { kr.globalCompositeOperation = sammen; kr.beginPath(); kr.arc(x, 1.18, r, 0, 7); kr.fillStyle = sammen === 'source-over' ? 'rgba(255,255,255,0.2)' : '#000'; kr.fill(); if (sammen === 'source-over') kr.stroke(); }
+  const bilMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(k2), color: 0xcdeaff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  const bilGeo = new THREE.PlaneGeometry(BIL, HØJ).rotateY(-Math.PI / 2);
+  const biler = [0, 1].map((n) => { const b = new THREE.Mesh(bilGeo, bilMat); b.position.set(0.7, HØJ / 2 + 0.04, -BIL * (n + 0.5)); b.visible = false; return b; });
+  gruppe.add(buer, kugle, skær, stråle, ...bånd, ...biler);
 
   const spids = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   // Solens plads kl. middag på en dag (også til kameraet, som skal have plads til den i juni og december)
@@ -91,7 +103,9 @@ export function lavBane(R = 13.4) {
   function frigiv() {
     for (const s of [...Object.values(skilte).map((x) => x.sprite), skær]) { s.material.map?.dispose(); s.material.dispose(); }
     gruppe.traverse((o) => { if (!o.isSprite) { o.geometry?.dispose(); o.material?.dispose(); } });
-    kugle8.dispose();
+    kugle8.dispose(); bilMat.map.dispose();
   }
-  return { gruppe, sæt, skilteTil, solPlads, skilte, frigiv };
+  // x: 0 (væk) til 1. Den bageste bil kommer lidt efter den første
+  const visBiler = (x, tæt) => { bilMat.opacity = (tæt ? 0.45 : 0.85) * x; biler.forEach((b, n) => { b.visible = x > n * 0.5; }); };
+  return { gruppe, sæt, skilteTil, biler: visBiler, solPlads, skilte, frigiv };
 }
