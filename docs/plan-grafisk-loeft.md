@@ -143,6 +143,40 @@
 
 **Anbefaling:** Gør det til det, alle får, **men først når farten er målt på Tab A11** (nr. 70). Det er flottere, og lyset på tingene passer til emnet, men det er også 25-30 % tungere at tegne på testmaskinen, og regnbuen, som delen handler om, bliver ikke bedre af det. Kan tabletten ikke følge med, så behold det gamle dér og brug det nye på pc, eller gør overfladerne enklere på tabletten i en lille opgave.
 
+## Huygens-sonden: dommen (24. december 2026)
+**Se selv:** [huygens.jpg](blender-proeve/huygens.jpg) (sluppet fra Cassini, på vej ind, i faldskærmen og på jorden) og [huygens-tablet.jpg](blender-proeve/huygens-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye: https://espenohalloran.github.io/atomlab/?huygens=blender#solsystem:landhuygens. Den, alle får i dag: https://espenohalloran.github.io/atomlab/#solsystem:landhuygens.
+
+**Kort:** Den største forskel af de tre, vi har lavet efter Ørsteds bord. I dag er sonden en hvid, glødende klat i rummet og en brun skål i faldskærmen. Den nye ligner den rigtige Huygens, og den er turens hovedperson.
+
+**Bedre:**
+- **Ved Cassini:** gylden, krøllet folie i stedet for en hvid klat.
+- **På vej ind:** Folien brænder væk i flager med glødende kanter, og skjoldet med fliserne kommer frem, som ESA beskriver det. Det er ny viden og ikke kun pynt.
+- **Sonden kan ses hele vejen ind.** I dag lægger Titans dis sig over den fra ca. 400 km og dækker den helt under ca. 250 km.
+- **I faldskærmen og på jorden:** topplade, ribber, nitter, antenner, vinger, kamera og lampe. Tre liner går til hver sit beslag. Den løse snor, der i dag står lodret i luften efter landingen, er væk.
+
+**Ikke bedre:**
+- I det almindelige billede i faldskærmen er sonden kun ca. 95 pixel bred på en pc, så dér er gevinsten lille. Man skal zoome ind for at få det hele med.
+- Efter folien er brændt væk, er skjoldet og dækslet gråbrune og lidt kedelige. Farverne er ikke fundet i kilderne.
+- Noget af gevinsten i rummet er lyset og ikke formen: Den gamle sonde kunne også dæmpes, så den ikke gløder, og tegnes foran disen.
+- Cassini er den samme, og ved siden af den nye sonde ses det tydeligere, at dens parabol og stang gløder hvidt.
+- Faldskærmen er den samme. Den er en tynd, enkel form, og Blender ville ikke vinde noget.
+- Første gang kan der stå "Henter Huygens …" et øjeblik. Turen venter, til sonden er fremme.
+
+**Hvad det koster:**
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 0,49 MB | 0 | 0,27 MB |
+| Tegnekald, tæt på i rummet / i faldskærmen / på jorden | 10 / 9 / 15 | 9 / 9 / 15 | 10 / 9 / 15 | 9 / 9 / 15 |
+| Sondens trekanter, rummet / faldskærmen | 716 / 644 | 8.404 / 13.626 | 716 / 644 | 5.478 / 7.476 |
+| Formerne i grafikkortet | 0,05 MB | 0,21 MB | 0,05 MB | 0,12 MB |
+| Billeder i grafikkortet | 0 | ca. 0,3 MB (regnet) | 0 | ca. 0,3 MB (regnet) |
+| Tid pr. billede tæt på folien | | | 20-21 ms | 34 ms |
+| Tid pr. billede tæt på i faldskærmen | | | 36-49 ms | 39-41 ms |
+
+*(Målt i testbrowseren uden grafikkort og uden glød i 1340 × 800, midterste af 9 billeder, målt to gange, så tiderne kan kun sammenlignes med hinanden. Folien regnes i shaderen og er det eneste, der koster mere, og kun de få sekunder, den ses tæt på. Farten på Tab A11 er ikke målt: nr. 78 i [Ikke afprøvet](ikke-afproevet.md).)* To sessioner. En ny bagning tager 3 sekunder.
+
+**Anbefaling:** Gør den til det, alle får. Gevinsten er stor, tegnekaldene er de samme, og den fylder lidt. Se billedet først, og tag gerne turen én gang på Tab A11 (nr. 78). Det er en lille opgave at skifte ([prompten](prompt-huygens-blender-3.md)), og den gamle beholdes som nødløsning. **Næste skridt, hvis I siger ja:** dæmp Cassinis lys i samme opgave, og skriv i "Ærligt talt", at fliserne og skjoldets farver er tegnet, fordi de ikke er fundet.
+
 ## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
 **Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
 
@@ -150,7 +184,7 @@
 |---|---|---|---|---|
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, venter på jeres dom** ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026), [prompten](arkiv/prompt-lys-blender-3.md)). Vises kun med `?lysbord=blender` |
-| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | [prompten](prompt-huygens-blender-1.md) |
+| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, venter på jeres dom** ([dommen](#huygens-sonden-dommen-24-december-2026), [prompten](arkiv/prompt-huygens-blender-2.md)). Vises kun med `?huygens=blender` |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
 
