@@ -515,7 +515,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     V.år.map((a) => a.id).join() === '1920,1927,1930,1935' && /det allermindste.*kvantefysik/.test(V.intro) && !/[»«“”„]|vandt|tog fejl|havde ret|Læs brevet/i.test(ven) && /ikke i de trykte referater/.test(V.år[1].lille) && /Bohr fortalte senere/.test(V.år[2].efter)
     && /noget andet/.test(V.år[2].lille) && /vores ord/.test(V.år[3].efter) && V.valg.svar.map((x) => x.id).join() === 'einstein,bohr,vedikke' && V.valg.lille === 'Der er ikke noget rigtigt svar her.' && t.GÅDE.videre === 'Men én var ikke tilfreds', ven);
   tjek('Bohr og Einstein: fotoet findes, fylder under 160 KB, og KILDER.md har Ehrenfest og licensen',
-    readFileSync(PROJEKT + V.foto.fil).length < 160000 && /`bohr-einstein\.webp`.*Ehrenfest.*Public domain/.test(læs('billeder/biblioteket/KILDER.md')));
+    readFileSync(PROJEKT + V.foto.fil).length < 160000 && /`bohr-einstein\.webp`.*Ehrenfest.*Public domain/.test(readFileSync(PROJEKT + 'billeder/biblioteket/KILDER.md', 'utf8')));
   tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
     && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
 }
