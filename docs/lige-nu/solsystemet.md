@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Årstiderne).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Årstidernes tur).*
 
-**Senest lavet (24. december 2026): Årstiderne, løftet del A** (status **prøve**, nr. 72 i Ikke afprøvet, [før og efter](../review-aarstider/5-foer-og-efter.jpg), [koden](../kode/kosmos-2.md)). Et bundt lys rammer Danmark kl. middag og bliver smurt ud over 4½ gange så meget jord om vinteren. Datoen står fremme i et kort, og overblikket har fire kloder, hvis akser peger samme vej. **Næste i Årstiderne (jeres valg 23. december: "Tur først, så Stå i Danmark"):** B2, turen med ét gæt ([prompt-aarstider-3.md](../prompt-aarstider-3.md), Opus, high), og så B1.
+**Senest lavet (24. december 2026): Årstiderne, turen "Sommer til jul" (B2)** (status **prøve**, nr. 74 i Ikke afprøvet, [koden](../kode/kosmos-2.md)). Fem trin med ét gæt ("Hvornår er vi tættest på Solen?"). Et målebånd viser afstanden, pile bliver stående, hvor Jorden har været, og man trækker selv datoen fra sommer til vinter, mens lyset bliver smurt ud. De gamle seks trin er væk, og bagefter er datoen og "Tæt på Jorden" fri. **Næste i Årstiderne:** B1 "Stå i Danmark" ([prompt-aarstider-4.md](../prompt-aarstider-4.md), Opus, xhigh). Første skridt er et stillbillede af juni og december, som I ser.
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
 
