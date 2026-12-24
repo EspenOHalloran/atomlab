@@ -1,6 +1,6 @@
 # Drejebog: Introturen "Du er lavet af stjerner"
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er i gang** (jeres go 24. december 2026 står under "Spørgsmål til jer"). Motoren og seks af de syv scener i den korte udgave er bygget på grenen `claude/introtur-motor`, ikke merget. Jeres første ord står i [prompt-introtur-1.md](prompt-introtur-1.md). Næste session: [prompt-introtur-2b.md](prompt-introtur-2b.md). Koden: [kode/introtur.md](kode/introtur.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). Næste er byggetrin 2: [prompt-introtur-3.md](prompt-introtur-3.md), når I har set den korte udgave. Koden: [kode/introtur.md](kode/introtur.md).*
 
 ## Se billederne først
 **[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
@@ -119,7 +119,7 @@ Ca. 90 billeder fra alle syv verdener er set (i pc-størrelse, og de 15 valgte o
 **Kun nr. 2 og 3 er Blender-opgaver.** Lysbordet er allerede fra Blender og ser rigtig godt ud (12). Huygens-sonden er vurderet i den nye udgave: Den er flot tæt på, men lille og alene i en orange dis, så den er ikke med. Nej til cellen, DNA'et, atomet, stjernen, det sorte hul og kloderne, efter [listen](erfaringer/blender.md).
 
 ## Byggetrin (én PR og én session hver)
-1. **Motoren og den korte udgave.** Overgangen, hentningen på forhånd, teksterne, knapperne og de syv scener i den korte udgave, på et eget link. **Den kan vises for familien.**
+1. **Lavet.** **Motoren og den korte udgave.** Overgangen, hentningen på forhånd, teksterne, knapperne og de syv scener i den korte udgave, på et eget link. **Den kan vises for familien.**
 2. **Vejen ind og stjernerne:** scenerne 2, 3, 5, 8 (i fuld længde) og 9, og carbon-øjeblikket i 6.
 3. **Resten:** scenerne 10, 12, 13 og 14 og "Hvor vil du hen?".
 4. **Finpudsning:** jeres måling på Tab A11, tempoet, de små lyde og "reducer bevægelse".

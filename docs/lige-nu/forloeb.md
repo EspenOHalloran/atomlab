@@ -8,7 +8,7 @@
 - **Valgt af Claude, ikke i drejebogen:** Et startkort med "Start". Uden et tryk må browseren ikke spille lyd eller fylde hele skærmen, og imens hentes scenerne.
 - **Ikke målt:** ventetiden og overgangene på Tab A11. Enceladus tager længst.
 
-**Næste i introturen:** Prøv den (nr. 82). Så byggetrin 2: vejen ind i kroppen og stjernerne.
+**Næste i introturen:** Prøv den (nr. 82). Så byggetrin 2, vejen ind i kroppen og stjernerne, i en ny session med [prompt-introtur-3.md](../prompt-introtur-3.md) (Opus, xhigh). Jeres svar fra prøven skal med i den.
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 

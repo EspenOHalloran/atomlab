@@ -2,7 +2,7 @@
 
 *Startet 24. december 2026. Fortsættes med [prompt-introtur-2b.md](prompt-introtur-2b.md).*
 
-*Skrevet 24. december 2026. **Må først startes, når brugeren har set [drejebogen](drejebog-introtur.md) og billederne og sagt go.** Brugerens svar på de fem spørgsmål skrives ind i drejebogen først. **Model: Opus. Effort: xhigh** (motoren bærer alle de næste scener). Spor: Forløb. Én PR.*
+*Skrevet 24. december 2026. **Må først startes, når brugeren har set [drejebogen](../drejebog-introtur.md) og billederne og sagt go.** Brugerens svar på de fem spørgsmål skrives ind i drejebogen først. **Model: Opus. Effort: xhigh** (motoren bærer alle de næste scener). Spor: Forløb. Én PR.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Forløb · Introturen: motoren og den korte udgave". Gren: `claude/introtur-motor`, fra `origin/main`. Læs `docs/drejebog-introtur.md` (hele), `docs/stilguide.md` (A og C), `docs/kode/faelles.md` om `main.js`, `skaerme.js` og `scene3d.js`, og tjekliste C, D, E og F.
