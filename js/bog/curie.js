@@ -8,10 +8,11 @@
 //   skuffe  js/bog/curie-skuffe.js: skuffen, de tre nætter, mørkekammeret og billedet, der vokser frem (wow 1)
 //   maaler  js/bog/curie-maaler.js: de tre pulvere, lyspletten, loddet og søjlerne
 //   sten    js/bog/curie-sten.js (C3): stenen fra bjerget (52), Maries egen (9) og de to side om side
-// Laboratoriet er de samme tre scener uden turens vink. Tallene og målingen står i js/data/opdagelser/curie.js.
+// Laboratoriet er de samme tre scener uden turens vink, og måleren har 12 af Maries prøver (C3 del 2). Tallene og målingen står i js/data/opdagelser/curie.js.
 // Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
+import { PRØVER } from '../data/opdagelser/curie.js';
 import { lavSkuffe } from './curie-skuffe.js';
 import { lavMåler } from './curie-maaler.js';
 import { lavSten } from './curie-sten.js';
@@ -201,7 +202,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     igen.before(linje);
     // Pladsen er den længste af linjerne, så tegningen ikke skifter højde
     let højst = 0;
-    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
+    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {}), ...(kap === 'maaler' ? PRØVER.map((x) => x.linje) : []), ...(kap === 'sten' ? Object.values(tekster.sten?.linje ?? {}) : [])]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
     linje.style.minHeight = `${højst}px`;
     linje.textContent = kapitler.find((x) => x.id === kap)?.linje ?? '';
     tegnIgen();
