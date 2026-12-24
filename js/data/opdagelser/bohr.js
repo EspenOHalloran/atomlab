@@ -31,10 +31,11 @@ export const FORSIDE = {
   portrætAlt: 'Niels Bohr som ung mand med tilbagestrøget hår, høj, hvid flip og slips. Han ser lige på os, tegnet som et gammelt kobberstik.',
   begynd: 'Begynd',
   // Introduktionen (drejebogen afsnit 4). Bohr fyldte 28 den 7. oktober 1913, og første del af artiklen kom i juli. Rutherfords
-  // kerne er fra 1911 (Philosophical Magazine, maj). At atomet burde falde sammen, skriver Bohr selv i indledningen
+  // kerne er fra 1911 (Philosophical Magazine, maj). At atomet burde falde sammen, skriver Bohr selv i indledningen,
+  // men det er svaret på turens første gæt, så introduktionen siger det ikke
   intro: {
     sted: 'Danmark, 1913',
-    tekst: 'Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom falde sammen med det samme. Bohr kan ikke lade det ligge.',
+    tekst: 'Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom slet ikke kunne findes. Bohr kan ikke lade det ligge.',
   },
 };
 
@@ -126,7 +127,7 @@ export const passerMed = (id) => STJERNE.map((_, i) => i).filter((i) => atomMed(
 export const GÅDE = {
   forord: {
     sted: 'USA, 1896',
-    tekst: 'Williamina Fleming ser på et fotografi af lyset fra en fjern stjerne. Hun finder hydrogens streger, men der står nogle flere imellem dem. Hendes chef, Edward Pickering, mener året efter, at de også kommer fra hydrogen. I 1913 er Niels Bohr ikke enig.',
+    tekst: 'Williamina Fleming ser på et fotografi af lyset fra en fjern stjerne. Hun finder hydrogens streger, men der står nogle flere imellem dem. Hendes chef, Edward Pickering, mener året efter, at de også kommer fra hydrogen. I 1913 regner Niels Bohr efter.',
     lille: 'Hvem har lavet de streger?',
     knap: 'Se stjernens lys',
   },
@@ -178,7 +179,7 @@ export const VEN = {
     alt: 'Sort-hvidt fotografi: Niels Bohr og Albert Einstein sidder tilbagelænet ved siden af hinanden. Bohr siger noget, og Einstein har den ene arm bag hovedet.',
     tekst: 'Bohr til venstre og Einstein til højre, hjemme hos deres ven Paul Ehrenfest i 1925. Han tog billedet.',
   },
-  linje: 'De var venner hele livet, og de blev aldrig enige.',
+  linje: 'De var venner resten af livet, og de blev aldrig enige.',
   // Første gang ordet kvantefysik står i bogen, så det forklares her (drejebogen afsnit 12)
   intro: 'Bohrs ringe var kun en begyndelse. I 1925 og 1926 fandt andre fysikere nye regler for det allermindste, som atomer og lys. De regler kaldes kvantefysik, og de passede med forsøgene. Men Einstein var ikke tilfreds.',
   vælg: 'Tryk på et årstal.',
@@ -229,7 +230,7 @@ export const VEN = {
   // Valget har intet facit (og er derfor ikke et gæt), gemmes ikke og kan springes over. B6 bruger det til én linje
   valg: {
     fane: 'Og du?',
-    tekst: 'Einstein siger: Der ligger noget bag, som vi ikke har fundet. Bohr siger: Der er ikke mere at finde.',
+    tekst: 'Einstein mener, at der ligger noget bag. Det mener Bohr ikke.',
     spørg: 'Hvem holder du med?',
     svar: [
       { id: 'einstein', tekst: 'Einstein', linje: 'Du holder med Einstein. Så må nogen lede efter det, der ligger bag.' },
@@ -344,7 +345,7 @@ export const BOGEN = {
         {
           id: 'modet', navn: 'Reglen', hvor: 's. 7', felter: [],
           latin: 'The second assumption is in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts.',
-          dansk: 'Den anden antagelse er i klar modstrid med de almindelige idéer om elektricitet, men ser ud til at være nødvendig for at forklare forsøgene.',
+          dansk: 'Den anden antagelse er i klar modstrid med de almindelige idéer om elektricitet og lys, men ser ud til at være nødvendig for at forklare forsøgene.',
           mere: 'En antagelse er noget, man går ud fra. Her er det, at hvert hop giver lys med én bestemt farve. Bohr vidste ikke hvorfor, og det skjulte han ikke.',
         },
         {
@@ -372,7 +373,7 @@ export const BOGEN = {
       // Philosophical Magazine 26, s. 495: perioden på 8, og ringe med lige mange, der går sammen (2, 4 og 8). s. 497: "possible scheme"
       hvorfor: {
         spørgsmål: 'Hvorfor satte han 8 inderst?',
-        svar: 'Blandt de lette grundstoffer kommer et, der ligner, igen efter 8 pladser. Bohr mente, at ringe med lige mange elektroner kunne gå sammen: 2 og 2 til 4, og 4 og 4 til 8. Han var ikke sikker og kaldte det "possible", altså muligt.',
+        svar: 'Går man 8 pladser frem blandt de lette grundstoffer, kommer der et, der ligner. Bohr mente, at to ringe med det samme antal elektroner kunne gå sammen: 2 og 2 til 4, og 4 og 4 til 8. Han var ikke sikker og kaldte det "possible", altså muligt.',
       },
       ærligt: 'Tegningen fra i dag er også forenklet. Antallene passer, men elektronerne løber ikke rundt i ringe.',
     },
@@ -380,8 +381,8 @@ export const BOGEN = {
 };
 
 // ---------- "Om Bohr" (B8, drejebogen afsnit 10) ----------
-// Fælderne: Ingen af de to "vandt", og Bohr forklarede ikke trinene (faktafilen afsnit 7). Turen siger allerede, at Bohrs ringe pegede på
-// hafnium, og "Artiklen fra 1913", at neon stod forkert, så de to ting står ikke igen her
+// Fælderne: Ingen af de to "vandt", og Bohr forklarede ikke trinene (faktafilen afsnit 7). "Artiklen fra 1913" siger allerede, at
+// neon stod forkert, og turen, hvor hafnium har sit navn fra, så de to ting står ikke igen her
 export const OM = {
   titel: 'Om Bohr',
   navn: 'Niels Bohr (1885-1962)',
@@ -403,7 +404,7 @@ export const OM = {
     {
       // Faktafilen afsnit 3 og 7 (SEP "Bell's Theorem")
       spørgsmål: 'Hvem fik så ret, Bohr eller Einstein?',
-      svar: 'Ingen af dem fik ret i det hele. Forsøgene passer ikke med den slags forklaring, Einstein håbede på: at svarene er aftalt på forhånd, og at intet virker på afstand.\n\nMen de viser heller ikke, at der intet ligger bag, som Bohr mente. Det er forskerne stadig uenige om.',
+      svar: 'Ingen af dem fik ret i det hele. Forsøgene passer ikke med den slags forklaring, Einstein håbede på: at svarene er aftalt på forhånd, og at intet virker på afstand.\n\nMen de viser heller ikke, at Bohr havde ret i, at der intet ligger bag. Det er forskerne stadig uenige om.',
     },
     {
       // Bogens spørgsmål (FORSIDE.spørgsmål). Samme forklaring som turen "Atomets toner" (js/data/forloeb/kvante-toner.js, trin 5)
@@ -418,9 +419,10 @@ export const OM = {
     },
     {
       // Bohrs Nobelforedrag 11. december 1922, s. 41-42 (nobelprize.org): Urbain mente, at 72 var en sjælden jordart. Coster og Hevesy fandt det
-      // med røntgenspektroskopi i mineraler med zirkon, og det lignede zirkonium. Navnet: Nature, 20. januar 1923
+      // med røntgenspektroskopi i mineraler med zirkon, og det lignede zirkonium. Navnet: Nature, 20. januar 1923.
+      // Kemikerne: C.R. Bury, Journal of the American Chemical Society 43, s. 1602 (1921), "would resemble zirconium" (faktafilen afsnit 2)
       spørgsmål: 'Hvordan fandt de hafnium?',
-      svar: 'En fransk kemiker, Georges Urbain, mente, at han havde fundet grundstof 72 blandt de sjældne jordarter, en gruppe metaller, der ligner hinanden meget. Det passede ikke med Bohrs nye ringe. De sagde, at det måtte ligne zirkonium.\n\nSå Dirk Coster og George de Hevesy undersøgte mineraler med zirkonium med røntgenstråler, og dér var det. Bohr kunne fortælle om det i sit Nobelforedrag i december 1922.',
+      svar: 'En fransk kemiker, Georges Urbain, mente, at han havde fundet grundstof 72 blandt de sjældne jordarter, en gruppe metaller, der ligner hinanden meget. Det passede ikke med Bohrs nye ringe. De sagde, at det måtte ligne zirkonium. Nogle kemikere havde også gættet på det.\n\nSå Dirk Coster og George de Hevesy undersøgte mineraler med zirkonium med røntgenstråler, og dér var det. Bohr kunne fortælle om det i sit Nobelforedrag i december 1922.',
       link: { tekst: 'Se hafnium ›', gaa: 'system:72' },
     },
   ],
@@ -448,6 +450,7 @@ export const OM = {
       'Faldet er meget langsommere end efter de gamle regler, og elektronen når kun nogle få omgange. Kernen og elektronen er tegnet alt for store.',
       'De tre regler er vores måde at vise det på. Bohr skrev dem ikke op på den måde.',
       'I tegningen tager den samme elektron alle hoppene. I et rigtigt rør er det mange atomer på én gang, og det lyser også svagt i andre farver.',
+      'Hydrogen har flere streger end de fire, men næsten alle de andre er usynlige for øjet. De passer også med Bohrs regel.',
       'Stjernens streger er regnet ud og tegnet lige stærke. Stjernen har flere, og fotografiet fra 1896 viste kun de blå og violette.',
       'Kassens hop i 1930 og væggens rystelser i 1927 er tegnet alt for store.',
       'Lyspartiklerne i spillet er regnet, ikke målt, og de flyver alt for langsomt. Når det går stærkt, drejer filtrene ikke for hvert par. I rigtige forsøg er målerne heller ikke perfekte.',
