@@ -448,14 +448,14 @@ if (!process.argv.includes('--uden-browser')) {
     await vent((t) => !t.land().regner);
     const skift = await f((t) => ({ med: t.skiftPrøve(), uden: t.skiftPrøve(0) }));
     // Og ved et andet klokkeslæt (dagen er gået, før man flyver igen): Landskabet ligger på klodens kugle, så kortets fine
-    // streger ikke flytter sig (rettelsen 24. december 2026)
+    // streger ikke flytter sig (rettelsen 24. december 2026). Uden den: 0,9 (Europa) og p90 7 (Enceladus). maks er ikke en
+    // grænse, for enkelte mørke prikker lige ved stedet er der stadig
     await f((t, a) => t.klokke(a), klokke2);
     await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     await vent((t) => !t.land().regner);
     const skift2 = await f((t) => t.skiftPrøve());
     await f((t, a) => t.klokke(a), klokke);
-    console.log('SKIFT', navn, JSON.stringify({ skift, skift2 }));
-    tjek(`skiftet mod ${navn}: lige når landskabet slås til, ligner det kloden (intet synligt spring)`, skift.med.antal >= 5 && skift.med.p90 <= 5 && skift.med.forskel < 2.5 && skift.uden.forskel > skift.med.forskel * 1.5, JSON.stringify(skift));
+    tjek(`skiftet mod ${navn}: lige når landskabet slås til, ligner det kloden (intet synligt spring)`, skift.med.antal >= 5 && skift.med.p90 <= 5 && skift.med.forskel < 2.5 && skift.uden.p90 > skift.med.p90 * 2, JSON.stringify(skift));
     tjek(`skiftet mod ${navn} kl. ${klokke2}: landskabet ligger på klodens kugle, så de fine streger ikke flytter sig`, skift2.antal >= 5 && skift2.p90 <= 5 && skift2.forskel < grænse2, JSON.stringify(skift2));
     const prøver = [];
     for (const s of [0.05, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]) {

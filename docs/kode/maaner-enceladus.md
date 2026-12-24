@@ -29,4 +29,4 @@ Landskabet slås til under `LANDSKAB_FRA` (900 km), men Enceladus' kredsløb lig
 | pc (1280 × 720) | 3.200-3.690 → 345-380 | 4-8 → 0 |
 | tablet (1280 × 800) | 3.150-3.680 → 700-860 | 4-12 → 0 |
 
-Middel af de ændrede pixel på Enceladus: pc ca. 7,2 → 2,3 og tablet ca. 5,8 → 2,8. Resten er mest nogle få pixel lige ved stedet, hvor nettets trekanter er mindre end en pixel (det var der også før, op til 44 mod nu 54 af 255, og årsagen er ikke fundet). `maaner-staa` måler det samme med `skiftPrøve` ved to klokkeslæt. Testens klode har derfor lige så mange felter som den rigtige (192): Med 64 var den op til en halv km kantet, og så målte testen kanterne.
+Middel af de ændrede pixel på Enceladus: pc ca. 7,2 → 2,3 og tablet ca. 5,8 → 2,8. Resten er mest nogle få pixel lige ved stedet, hvor nettets trekanter er mindre end en pixel (det var der også før, op til 44 mod nu 54 af 255, sandsynligvis fordi kortets skarphed (mipmap) så vælges forkert, men det er ikke bevist). `maaner-staa` måler det samme med `skiftPrøve` ved to klokkeslæt. Testens klode har derfor lige så mange felter som den rigtige (192): Med 64 var den op til en halv km kantet, og så målte testen kanterne.
