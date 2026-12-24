@@ -1,6 +1,6 @@
 // Tegningen i bogen om Marie Curie (Opdagelserne, docs/drejebog-curie.md, afsnit 3 og 5): turen "Stenen, der strålede for meget" i et
-// lærred i 2D. Tynde, sorte streger som figurerne i hendes afhandling. Kun det, der stråler, får farve (STRÅL), og først når pladen
-// eller måleren har vist det. Lyseblå er det, man kan trykke på eller trække i.
+// lærred i 2D. Tynde, sorte streger som figurerne i hendes afhandling. Kun det, der stråler, får farve (sin egen, med et grønt
+// skær, STRÅL, og et mærke om, at strålingen er tegnet), og først når pladen eller måleren har vist det. Lyseblå er det, man kan trykke på eller trække i.
 //
 // lavFortælling(felt, { rolig, tekster, påIgen }) giver forløbDel(data), fri(kapitel), fjern() og test som de andre bøger.
 //
@@ -52,8 +52,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // ---------- Klodserne, som begge scener bruger ----------
   const cirkel = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 2 * Math.PI); };
   const vej = (p, luk = false) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); if (luk) g.closePath(); };
-  function tekst(t, x, y, { str = 15, align = 'center', fed = false, farve = BLÆK, kant = PAPIR, a = 1 } = {}) {
-    if (!t || a <= 0) return;
+  function tekst(t, x, y, { str = 15, align = 'center', fed = false, farve = BLÆK, kant = PAPIR, a = 1 } = {}) { // giver tekstens venstre kant
+    if (!t || a <= 0) return x;
     g.save();
     g.globalAlpha *= a;
     g.font = `${fed ? 'bold ' : ''}${str}px ${skrift}`;
@@ -66,6 +66,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.fillStyle = rgb(farve);
     g.fillText(t, vx, y);
     g.restore();
+    return vx;
   }
   function skær(x, y, r, c, a) { // et blødt skær
     if (r <= 0 || a <= 0) return;

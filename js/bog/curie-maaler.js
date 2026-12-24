@@ -24,16 +24,17 @@ export function lavMåler(k) {
 
   // ---------- Pladserne ----------
   function geo() {
-    const W = k.W(), Hh = k.H(), H = Math.min(Hh, W * 0.8, 560), top = (Hh - H) / 2, smal = W < 560, luft = H > 360;
-    const bund = top + H - (luft ? 72 : 48), lh = klem(H * 0.11, 26, 42), y0 = top + 46;
+    const W = k.W(), Hh = k.H(), H = Math.min(Hh, W * 0.8, 560), top = (Hh - H) / 2, smal = W < 640, stor = H > 360;
+    const bund = top + H - (stor ? 60 : 48), lh = klem(H * 0.11, 26, 42), y0 = top + 46;
     const u = Math.min(13, (H - 54 - lh) / TOP, (bund - top - 30) / TOP);
+    const lod = W * 0.545, kasse = { x: W * 0.35, y: bund - 28, b: klem(W * 0.07, 32, 62), h: 56 };
     return {
-      W, H, top, smal, luft, bund, u, lh, y0,
-      skala: { x: W * 0.245, y: top + 26, b: W * (smal ? 0.215 : 0.2) },
-      plade: { x: W * (smal ? 0.115 : 0.13), y: bund - 26, r: klem(W * 0.08, 34, 84), gab: klem(H * 0.17, 34, 78) },
-      kasse: { x: W * 0.35, y: bund - 28, b: klem(W * 0.07, 32, 62), h: 56 },
-      lod: W * 0.545,
-      graf: [W * 0.655, W * 0.98],
+      W, H, top, smal, stor, bund, u, lh, y0, lod, kasse,
+      skala: { x: W * (smal ? 0.235 : 0.245), y: top + 26, b: W * 0.2 },
+      plade: { x: W * (smal ? 0.145 : 0.13), y: bund - 26, r: klem(W * 0.085, 28, 84), gab: klem(H * 0.17, 34, 78) },
+      lineal: lod - lh * 0.62 - 7, // til venstre for snoren, så loddets navn kan stå til højre
+      tråd: kasse.x + kasse.b / 2 + (smal ? 8 : 22), // her går ledningen fra loddets kvarts ned bag skalaen
+      graf: [W * 0.695, W * 0.99],
     };
   }
 
@@ -133,7 +134,7 @@ export function lavMåler(k) {
 
   // ---------- Tegningen ----------
   function måleren(p) {
-    const { skala: a, plade: q, kasse: c, bund, top, lod } = p, m = s.m, blæk = rgb(BLÆK);
+    const { skala: a, plade: q, kasse: c, bund, top, lod, tråd } = p, m = s.m, blæk = rgb(BLÆK);
     const pr = s.valgt ? prøve(s.valgt) : null;
     // Farven kommer først, når måleren har vist, at pulveret stråler
     const vist = pr ? (s.tal[pr.id] ? 1 : klem((m.x + m.d) / 5, 0, 1)) : 0, styrke = pr ? 0.35 + 0.65 * pr.tal / RENT_URAN : 0;
@@ -141,16 +142,18 @@ export function lavMåler(k) {
     g.fillStyle = blæk;
     // Bordet
     g.lineWidth = 1.8;
-    vej([[p.W * 0.02, bund], [p.W * 0.6, bund]]);
+    vej([[p.W * 0.015, bund], [p.lineal - 14, bund]]);
     g.stroke();
-    // Ledningerne: fra den øverste plade til måleren og fra loddets kvarts til måleren
+    // Ledningerne: fra den øverste plade til måleren og fra loddets kvarts bag om skalaen til måleren
     const yo = q.y - q.gab, spejl = [c.x, c.y - c.h * 0.36];
     g.lineWidth = 1.3;
     g.beginPath();
     g.moveTo(q.x + q.r, yo);
     g.bezierCurveTo(q.x + q.r + 26, yo, c.x - c.b, c.y + 4, c.x - c.b / 2, c.y + 4);
-    g.moveTo(lod - 9, top + 22);
-    g.bezierCurveTo(lod - 44, top + 22, c.x + c.b / 2 + 44, c.y + 4, c.x + c.b / 2, c.y + 4);
+    g.moveTo(lod - 5, top + 22);
+    g.arcTo(tråd, top + 22, tråd, top + 60, 10);
+    g.arcTo(tråd, c.y + 4, c.x, c.y + 4, 8);
+    g.lineTo(c.x + c.b / 2, c.y + 4);
     g.stroke();
     // Lyset fra det lille spejl til pletten
     const px = a.x + a.b * klem(s.x + (rolig || !m || m.låst ? 0 : 0.05 * Math.sin(k.ur() * 23)), -KANT, KANT) / KANT;
@@ -195,9 +198,9 @@ export function lavMåler(k) {
     g.ellipse(px, a.y, 5.5, 9, 0, 0, 2 * Math.PI);
     g.fillStyle = '#fffbe6';
     g.fill();
-    const str = p.smal ? 14 : 16;
+    const str = p.smal ? 14 : p.stor ? 18 : 16;
     tekst('0', a.x, a.y + 25, { str: str + 2, fed: true });
-    tekst(skilte.plet, a.x - a.b - 8, a.y + 25, { str: p.smal ? 13 : 15, align: 'left' });
+    tekst(skilte.plet, a.x - a.b - 8, a.y + 25, { str: p.smal ? 13 : str - 1, align: 'left' });
     // Pladerne på deres fod
     g.strokeStyle = blæk;
     g.lineWidth = 1.4;
@@ -215,21 +218,21 @@ export function lavMåler(k) {
       g.quadraticCurveTo(q.x - b * 0.35, q.y - ph, q.x, q.y - ph * 1.15);
       g.quadraticCurveTo(q.x + b * 0.35, q.y - ph, q.x + b, q.y);
       g.quadraticCurveTo(q.x, q.y + q.r * 0.1, q.x - b, q.y);
-      g.fillStyle = rgb(bland([206, 198, 180], STRÅL, vist * (0.45 + 0.55 * styrke)));
+      g.fillStyle = rgb(bland([206, 198, 180], pr.farve, vist)); // pulverets egen farve. Det grønne skær er strålingen
       g.fill();
       g.lineWidth = 1.2;
       g.stroke();
       if (s.hæld < 1) for (let i = 0; i < 14; i++) { const t = (s.hæld * 1.5 + i * 0.071) % 1; cirkel(q.x + q.r * 0.5 * (1 - t) + Math.sin(i * 5) * 9, yo + 8 + (q.y - yo - 14) * t, 1.6); g.fillStyle = blæk; g.fill(); }
       // Det, der får luften til at lede: små prikker mellem pladerne, og mærket, der siger, at det er tegnet (drejebogen afsnit 3)
-      if (p.luft && !p.smal && vist > 0) {
+      if (vist > 0) {
         const antal = Math.round(3 + 15 * pr.tal / RENT_URAN);
         for (let i = 0; i < antal; i++) {
           const t = rolig ? (i * 0.37) % 1 : (i * 0.37 + k.ur() * 0.55) % 1, xx = q.x + q.r * 0.82 * Math.sin(i * 2.4 + 0.5);
-          cirkel(xx, q.y - 12 - (q.gab - 22) * t, 2.3);
+          cirkel(xx, q.y - 9 - (q.gab - 16) * t, p.smal ? 1.6 : 2.3);
           g.fillStyle = rgb(bland(STRÅL, BLÆK, 0.25), vist * Math.sin(Math.PI * t));
           g.fill();
         }
-        tekst(skilte.luft, p.W * 0.02, bund + 44, { str: 14, align: 'left', a: 0.85 * vist });
+        tekst(p.smal ? skilte.tegnetKort : skilte.tegnet, p.W * 0.015, bund + 37, { str: p.smal ? 13 : str - 2, align: 'left', a: vist });
       }
       tekst(pr.navn, q.x, bund + 17, { str, fed: true });
     }
@@ -238,14 +241,13 @@ export function lavMåler(k) {
   }
 
   function loddet(p) {
-    const { lod: x, top, y0, u, lh } = p, y = y0 + s.d * u, m = s.m, kan = m && !m.låst && !m.hjælper, blæk = rgb(BLÆK);
+    const { lod: x, top, y0, u, lh, lineal: rx } = p, y = y0 + s.d * u, m = s.m, kan = m && !m.låst && !m.hjælper, blæk = rgb(BLÆK);
     // Linealen ved siden af snoren
-    const rx = x + lh * 0.62 + 7;
     g.strokeStyle = rgb(BLÆK, 0.55);
     g.lineWidth = 1;
     vej([[rx, y0 + lh * 0.55], [rx, y0 + lh * 0.55 + RENT_URAN * u]]);
     g.stroke();
-    for (let i = 0; i <= RENT_URAN; i += 2) { vej([[rx, y0 + lh * 0.55 + i * u], [rx + (i % 10 ? 5 : 10), y0 + lh * 0.55 + i * u]]); g.stroke(); }
+    for (let i = 0; i <= RENT_URAN; i += 2) { vej([[rx, y0 + lh * 0.55 + i * u], [rx - (i % 10 ? 4 : 9), y0 + lh * 0.55 + i * u]]); g.stroke(); }
     // Ophænget, skiven af kvarts og snoren
     g.strokeStyle = blæk;
     g.lineWidth = 2;
@@ -275,7 +277,7 @@ export function lavMåler(k) {
       const v = rolig ? 0 : 3 * Math.sin(k.ur() * 4); // pilene ned
       for (const i of [0, 1]) { vej([[x - 7, y + lh * 1.62 + i * 8 + v], [x, y + lh * 1.62 + 6 + i * 8 + v], [x + 7, y + lh * 1.62 + i * 8 + v]]); g.strokeStyle = rgb([15, 86, 120]); g.lineWidth = 3; g.stroke(); }
     }
-    tekst(skilte.lod, x - lh * 0.95, y + lh * 0.62, { str: p.smal ? 13 : 15, align: 'right' });
+    tekst(skilte.lod, x + lh * 0.86 + 7, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left' });
     // Uret: én omgang er én måling
     const ur = [x + (p.smal ? 34 : 46), top + 21], r = p.smal ? 13 : 17, t = m ? m.t / UR : 0;
     cirkel(...ur, r);
@@ -295,7 +297,7 @@ export function lavMåler(k) {
   }
 
   function søjlerne(p) {
-    const { graf: [x0, x1], bund, u } = p, cb = (x1 - x0) / PRØVER.length, sb = cb * 0.54, str = p.smal ? 13 : 15;
+    const { graf: [x0, x1], bund, u } = p, cb = (x1 - x0) / PRØVER.length, sb = cb * 0.54, str = p.smal ? 13 : p.stor ? 17 : 15;
     PRØVER.forEach((q, i) => {
       const x = x0 + cb * (i + 0.5), nu = s.valgt === q.id && !s.m.låst, har = q.id in s.tal, h = (har ? q.tal : nu ? s.d : 0) * u;
       if (har) {
@@ -311,7 +313,7 @@ export function lavMåler(k) {
       if (har) {
         tekst(String(q.tal), x, bund - h - klem(u * 1.6, 13, 20), { str: klem(u * 2.7, 21, 32), fed: true });
         // Så stor en del af pulveret er uran
-        const r = p.smal ? 7 : 9, y = bund + 36;
+        const r = p.smal ? 7 : 9, y = bund + 37;
         cirkel(x, y, r);
         g.fillStyle = rgb(PAPIR);
         g.fill();
@@ -326,9 +328,9 @@ export function lavMåler(k) {
         g.lineWidth = 1.3;
         g.stroke();
       }
-      tekst(q.kort, x, bund + 15, { str, a: har || nu ? 1 : 0.55 });
+      tekst(p.smal ? q.mini : q.kort, x, bund + 16, { str, a: har || nu ? 1 : 0.55 });
     });
-    if (p.luft && Object.keys(s.tal).length) tekst(skilte.andel, (x0 + x1) / 2, bund + 59, { str: p.W < 700 ? 13 : 14, a: 0.85 });
+    if (Object.keys(s.tal).length) tekst(skilte.andel, x0 - 4, bund + 37, { str: p.smal ? 13 : str - 1, align: 'right' }); // cirklerne viser, hvor meget af pulveret der er uran
     g.strokeStyle = rgb(BLÆK);
     g.lineWidth = 1.8;
     vej([[x0, bund], [x1, bund]]);
@@ -364,7 +366,7 @@ export function lavMåler(k) {
     start, glid, tegn, over, ned, flyt, op,
     slut() { s.hånd = null; s.knap = s.auto = false; knapper = sænk = null; },
     knapper: () => [],
-    færdig: () => PRØVER.every((p) => p.id in s.tal) && k.ur() - s.låstVed > (rolig ? 0 : 1),
+    færdig: () => PRØVER.every((p) => p.id in s.tal) && (rolig || k.ur() - s.låstVed > 1), // med rolig står uret stille bagefter
     mærke: 'Tre pulvere målt',
     visMig: () => { if (PRØVER.some((p) => !(p.id in s.tal))) s.auto = true; },
     tilstand: () => {

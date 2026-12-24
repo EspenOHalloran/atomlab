@@ -11,9 +11,11 @@ import { lyd } from '../lyd.js';
 const ÅBEN = 1.5, LUKKER = 0.7, NAT_TID = 1; // sekunder: skuffen står åben, den lukker, og hver nat
 const DAG = ÅBEN + LUKKER + 3 * NAT_TID + 0.2; // så er det tid til mørkekammeret
 const FREM = 4; // sekunder, billedet er om at vokse frem
+const NÆR = 2.6; // sekunder, kameraet er om at gå tæt på pladen imens
+const KORN = 6; // billedet kommer frem i så mange lag af korn
 const NED_I = 0.7; // sekunder, pladen er om at glide ned i væsken
 const RØD_NAT = [30, 7, 9], RØDT = [255, 74, 52], LYSRØD = [255, 196, 176], VÆSKE = [74, 14, 16];
-const PLADE_RØD = [226, 128, 108], PLADE_LYS = [228, 222, 200], SØLV = [34, 27, 30];
+const PLADE_RØD = [226, 128, 108], PLADE_LYS = [228, 222, 200], SØLV = [34, 27, 30], SALT = [222, 214, 88];
 // Krystallerne på pladen (0-1 i bredden og højden). Den samme form er tegnet på papiret og kommer frem på pladen
 const KRYSTALLER = [
   { p: [[0.14, 0.3], [0.27, 0.14], [0.41, 0.2], [0.45, 0.4], [0.31, 0.53], [0.17, 0.47]], f: [[[0.27, 0.14], [0.3, 0.33], [0.45, 0.4]], [[0.3, 0.33], [0.17, 0.47]]], s: 1 },
@@ -25,18 +27,19 @@ const KRYSTALLER = [
 
 export function lavSkuffe(k) {
   const { g, rolig, skilte, BLÆK, PAPIR, STRÅL, klem, glat, bland, rgb, cirkel, vej, tekst, skær, blå } = k;
-  const s = { fase: 'dag', t: 0, m: 0, l: 0, frem: 0, ned: 0, hold: null, x: 0, y: 0, fra: null, klarVed: 0, ringe: [], sus: false };
+  const s = { fase: 'dag', t: 0, m: 0, l: 0, frem: 0, ned: 0, nær: 0, hold: null, x: 0, y: 0, fra: null, klarVed: 0, ringe: [] };
   let timere = [], knappen = null, billede = null;
   const ryd = () => { timere.forEach(clearTimeout); timere = []; };
   const senere = (f, ms) => timere.push(setTimeout(() => { if (k.aktiv()) { f(); k.tegnIgen(); } }, ms));
 
-  // ---------- Billedet på pladen: en uskarp skygge og et skarpt billede, tegnet én gang ----------
+  // ---------- Billedet på pladen: en uskarp skygge og et skarpt billede i lag af korn, tegnet én gang ----------
+  // Sølvet i en plade kommer frem korn for korn. Hvert korn hører til et af KORN lag, og lagene kommer frem efter hinanden
   function lavBillede() {
-    const lag = (b, h, korn) => {
-      const c = document.createElement('canvas');
-      c.width = b;
-      c.height = h;
-      const x = c.getContext('2d');
+    let frø = 1896;
+    const tilf = () => { frø = (frø * 16807) % 2147483647; return frø / 2147483647; };
+    const lærred = (b, h) => { const c = document.createElement('canvas'); c.width = b; c.height = h; return [c, c.getContext('2d')]; };
+    const form = (b, h) => {
+      const [c, x] = lærred(b, h);
       for (const q of KRYSTALLER) {
         x.beginPath();
         q.p.forEach(([a, d], i) => (i ? x.lineTo(a * b, d * h) : x.moveTo(a * b, d * h)));
@@ -48,13 +51,20 @@ export function lavSkuffe(k) {
         x.fillStyle = f;
         x.fill();
       }
-      if (korn) { // fotografiets korn
-        x.globalCompositeOperation = 'destination-out';
-        for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(0, 0, 0, ${0.1 + 0.3 * ((i * 7919) % 97) / 97})`; x.fillRect((i * 127.13) % b, (i * 61.7 + (i % 13) * 9.1) % h, 1.3, 1.3); }
-      }
       return c;
     };
-    return { skygge: lag(20, 15), skarp: lag(300, 225, true) };
+    const B = 480, H = 360, [, x] = lærred(B, H);
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(form(120, 90), 0, 0, B, H); // lidt bløde kanter, for strålingen spreder sig under krystallerne
+    const alt = x.getImageData(0, 0, B, H), lag = Array.from({ length: KORN }, () => { const [c, y] = lærred(B, H); return { c, y, d: y.createImageData(B, H) }; });
+    for (let j = 0; j < H; j += 2) {
+      for (let i = 0; i < B; i += 2) { // et korn er 2 × 2 punkter
+        const { d } = lag[Math.floor(tilf() * KORN)], tyk = 0.8 + 0.4 * tilf(), slør = tilf() < 0.012 ? 70 * tilf() : 0;
+        for (const n of [j * B + i, j * B + i + 1, (j + 1) * B + i, (j + 1) * B + i + 1]) d.data.set([...SØLV, Math.min(255, alt.data[n * 4 + 3] * tyk + slør)], n * 4);
+      }
+    }
+    for (const l of lag) l.y.putImageData(l.d, 0, 0);
+    return { skygge: form(20, 15), korn: lag.map((l) => l.c) };
   }
 
   // ---------- Pladserne ----------
@@ -65,6 +75,11 @@ export function lavSkuffe(k) {
     const my = top + H * 0.55;
     const slutB = Math.min(W * 0.43, (H - 58) * 1.3, 400);
     return { W, H, top, smal, my, bakke: { x: W * (smal ? 0.71 : 0.68), y: my, b: bakkeB, h: bakkeH }, pb, ph, start: [W * (smal ? 0.225 : 0.23), my], slut: { b: slutB, h: slutB * 0.75, salt: [W * 0.26, top + H * 0.46], plade: [W * 0.74, top + H * 0.46] } };
+  }
+  // Kameraet går tæt på pladen, mens billedet vokser frem: målestokken og stedet, hvor bakkens midte nu står
+  function kamera(p) {
+    const t = glat(0, 1, s.nær), z = Math.max(1, Math.min(k.H() * 0.88 / p.ph, p.W * 0.86 / p.pb, 2.2));
+    return { z: 1 + (z - 1) * t, x: p.bakke.x + (p.W / 2 - p.bakke.x) * t, y: p.bakke.y + (k.H() / 2 - p.bakke.y) * t };
   }
   // Pladens midte lige nu, før lyset er tændt
   function pladeSted(p) {
@@ -78,7 +93,7 @@ export function lavSkuffe(k) {
   function start() {
     ryd();
     billede ??= lavBillede();
-    Object.assign(s, { fase: 'dag', t: 0, m: 0, l: 0, frem: 0, ned: 0, hold: null, fra: null, klarVed: 0, ringe: [] });
+    Object.assign(s, { fase: 'dag', t: 0, m: 0, l: 0, frem: 0, ned: 0, nær: 0, hold: null, fra: null, klarVed: 0, ringe: [] });
     if (k.lab()) { // i laboratoriet begynder man i mørkekammeret
       tilMørke();
       s.m = 1;
@@ -95,7 +110,7 @@ export function lavSkuffe(k) {
   }
   function tilMørke() {
     if (s.fase !== 'dag' && s.fase !== 'klar') return;
-    Object.assign(s, { fase: 'mørke', ned: 0, fra: null });
+    Object.assign(s, { fase: 'mørke', ned: 0, nær: 0, fra: null });
     if (rolig) s.m = 1;
   }
   function læg() {
@@ -133,7 +148,7 @@ export function lavSkuffe(k) {
       const før = s.ned;
       s.ned = Math.min(1, s.ned + dt / NED_I);
       if (før < 0.75 && s.ned >= 0.75) { s.ringe = [0, 0.22, 0.5].map((x) => k.ur() + x); lyd.sus(1.2, 0.1); }
-      if (s.ned === 1) s.frem = Math.min(1, s.frem + dt / FREM);
+      if (s.ned === 1) { s.frem = Math.min(1, s.frem + dt / FREM); s.nær = Math.min(1, s.nær + dt / NÆR); }
       if (s.frem === 1 && !s.klarVed) s.klarVed = k.ur() + 0.5;
       if (s.frem === 1 && k.ur() >= s.klarVed) klar();
     }
@@ -148,7 +163,7 @@ export function lavSkuffe(k) {
     if (farve > 0) skær(x, y, b * 0.62, STRÅL, 0.5 * farve * (rolig ? 1 : 0.86 + 0.14 * Math.sin(k.ur() * 1.8)));
     for (const q of KRYSTALLER) {
       vej(q.p.map((p) => punkt(p, x, y, b, h)), true);
-      g.fillStyle = rgb(bland(PAPIR, bland(STRÅL, [255, 255, 255], 0.25), farve));
+      g.fillStyle = rgb(bland(PAPIR, SALT, farve));
       g.fill();
       g.strokeStyle = rgb(BLÆK);
       g.lineWidth = 1.5;
@@ -191,7 +206,8 @@ export function lavSkuffe(k) {
       g.stroke();
     }
     // Skuffen set oppefra, trukket ud mod os. Inde under pladen er den skjult
-    const dyb = H * 0.5 * åben, yF = y1 + dyb, ud = 0.06 * b * åben;
+    const dyb = H * 0.5 * åben, yF = y1 + dyb, ud = 0.06 * b * åben, pakkeB = Math.min(b * 0.66, H * 0.44 * 1.33);
+    const pakken = [x0 + b / 2, yF - H * 0.25, pakkeB, pakkeB * 0.75];
     if (åben > 0.01) {
       g.save();
       const bunden = [[x0 + 12, y1], [x0 + b - 12, y1], [x0 + b - 12 + ud, yF], [x0 + 12 - ud, yF]];
@@ -199,8 +215,7 @@ export function lavSkuffe(k) {
       g.fillStyle = rgb(bland(PAPIR, BLÆK, 0.13));
       g.fill();
       g.clip();
-      const pb = Math.min(b * 0.66, H * 0.44 * 1.33), ph = pb * 0.75;
-      pakke(x0 + b / 2, yF - H * 0.25, pb, ph);
+      pakke(...pakken);
       g.restore();
       vej(bunden, true);
       g.strokeStyle = rgb(BLÆK);
@@ -217,7 +232,7 @@ export function lavSkuffe(k) {
     g.fillStyle = rgb(BLÆK);
     g.fill();
     // Vinduet: skyer, der driver, og tre nætter
-    const vx = W * (smal ? 0.63 : 0.64), vb = W * (smal ? 0.31 : 0.25), vh = Math.min(H * 0.62, vb * 1.35), vy = top + H * 0.12;
+    const vx = W * (smal ? 0.63 : 0.64), vb = W * (smal ? 0.31 : 0.25), str = smal ? 14 : 16, vy = top + H * 0.12, vh = Math.min(H * 0.62, vb * 1.35, H * 0.88 - 36 - str * 1.35);
     const n = (t - ÅBEN - LUKKER) / NAT_TID, nat = n > 0 && n < 3 ? Math.sin(Math.PI * (n % 1)) ** 0.7 : 0;
     g.save();
     g.beginPath();
@@ -247,18 +262,23 @@ export function lavSkuffe(k) {
     vej([[vx - 9, vy + vh + 4], [vx + vb + 9, vy + vh + 4]]);
     g.lineWidth = 5;
     g.stroke();
-    const str = smal ? 14 : 16;
     if (n > 0) tekst(`${skilte.nat} ${Math.min(3, Math.floor(n) + 1)}`, vx + vb / 2, vy + vh + 24, { str: str + 2, fed: true });
     else { // navnene på det i skuffen (stilguiden B9)
-      const a = rolig ? 1 : glat(0.1, 0.4, t) * åben;
-      tekst(skilte.salt, vx + vb / 2, vy + vh + 24, { str, a, fed: true });
-      tekst(skilte.plade, vx + vb / 2, vy + vh + 24 + str * 1.35, { str: smal ? 13 : str, a });
-      g.save();
-      g.globalAlpha *= a;
-      g.lineWidth = 1.1;
-      vej([[vx + vb / 2 - (smal ? 34 : 44), vy + vh + 24], [x0 + b * 0.76, yF - H * 0.2]]);
-      g.stroke();
-      g.restore();
+      const a = rolig ? 1 : glat(0.1, 0.4, t) * åben, y = vy + vh + 24, [px, py, pb, ph] = pakken;
+      const navn = (t2, yy, fed, [mx, my]) => { // navnet og en streg hen til tingen
+        const x = tekst(t2, vx - 6, yy, { str: fed || !smal ? str : 13, a, fed, align: 'left' });
+        g.save();
+        g.globalAlpha *= a;
+        g.lineWidth = 1.1;
+        vej([[x - 5, yy], [mx, my]]);
+        g.stroke();
+        cirkel(mx, my, 2.4);
+        g.fillStyle = rgb(BLÆK);
+        g.fill();
+        g.restore();
+      };
+      navn(skilte.salt, y, true, punkt([0.8, 0.66], px, py, pb, ph));
+      navn(skilte.plade, y + str * 1.35, false, punkt([1, 0.93], px, py, pb, ph));
     }
   }
 
@@ -278,6 +298,10 @@ export function lavSkuffe(k) {
     f.addColorStop(1, rgb(RØDT, 0));
     g.fillStyle = f;
     g.fillRect(0, 0, W, Hh);
+    const kam = kamera(p);
+    g.translate(kam.x, kam.y);
+    g.scale(kam.z, kam.z);
+    g.translate(-b.x, -b.y);
     vej([[lx, 0], [lx, ly - 16]]);
     g.strokeStyle = rgb([10, 4, 5]);
     g.lineWidth = 3;
@@ -359,16 +383,17 @@ export function lavSkuffe(k) {
     g.fillStyle = f;
     g.fillRect(x - b / 2, y - h / 2, b, h);
     if (frem > 0) { // først en skygge, så et skarpt billede
-      const skarp = glat(0.4, 1, frem);
+      const skarp = glat(0.35, 1, frem);
       g.save();
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'high';
-      g.globalAlpha *= glat(0, 0.6, frem) * (0.85 - 0.6 * skarp);
+      const a = g.globalAlpha;
+      g.globalAlpha = a * glat(0, 0.6, frem) * (0.8 - 0.55 * skarp);
       g.drawImage(billede.skygge, x - b / 2, y - h / 2, b, h);
-      g.restore();
-      g.save();
-      g.globalAlpha *= skarp;
-      g.drawImage(billede.skarp, x - b / 2, y - h / 2, b, h);
+      billede.korn.forEach((c, i) => { // lagene kommer frem efter hinanden
+        g.globalAlpha = a * glat(0.12 + 0.11 * i, 0.42 + 0.11 * i, frem);
+        if (g.globalAlpha > 0) g.drawImage(c, x - b / 2, y - h / 2, b, h);
+      });
       g.restore();
     }
     g.strokeStyle = rgb(BLÆK);
@@ -379,17 +404,16 @@ export function lavSkuffe(k) {
   // Lyset er tændt: saltet til venstre og pladen til højre, lige store
   function lyset(p) {
     const { slut: u } = p, l = glat(0, 1, s.l), str = p.smal ? 14 : 17;
-    const [bx, by] = [p.bakke.x, p.bakke.y], x = bx + (u.plade[0] - bx) * l, y = by + (u.plade[1] - by) * l, b = p.pb + (u.b - p.pb) * l;
+    const kam = kamera(p), b0 = p.pb * kam.z, x = kam.x + (u.plade[0] - kam.x) * l, y = kam.y + (u.plade[1] - kam.y) * l, b = b0 + (u.b - b0) * l;
     pakke(...u.salt, u.b, u.h, glat(0.45, 1, s.l));
     g.fillStyle = rgb(BLÆK, 0.16);
     g.fillRect(x - b / 2 + 5, y - b * 0.375 + 7, b, b * 0.75);
     plade(x, y, b, b * 0.75, bland(PLADE_RØD, PLADE_LYS, l), 1);
     const yt = u.salt[1] + u.h / 2 + 20;
-    tekst(skilte.saltet, u.salt[0], yt, { str });
+    // Det grønne skær er strålingen, og den er tegnet (drejebogen afsnit 3)
+    tekst(p.smal ? skilte.saltet : `${skilte.saltet}. ${skilte.tegnetKort}`, u.salt[0], yt, { str });
+    if (p.smal) tekst(skilte.tegnetKort, u.salt[0], yt + 18, { str: 13 });
     tekst(skilte.billedet, u.plade[0], yt, { str });
-    // En lille pil fra saltet til pladen
-    const a = u.salt[0] + u.b / 2 + 6, c = u.plade[0] - u.b / 2 - 6;
-    if (c - a > 14) { vej([[a, u.salt[1]], [c, u.salt[1]]]); g.strokeStyle = rgb(BLÆK); g.lineWidth = 1.4; g.stroke(); vej([[c - 6, u.salt[1] - 5], [c, u.salt[1]], [c - 6, u.salt[1] + 5]]); g.stroke(); }
   }
 
   function tegn() {

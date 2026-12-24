@@ -50,9 +50,9 @@ export const VEJE = {
 // Strømmen i 10⁻¹² ampere. uran er, hvor stor en del af pulverets vægt der er uran, regnet af formlen (testen regner efter).
 // Pulveret i Maries tabel hedder "azotate d'uranyle" (uranylnitrat): gult, og ca. 7 som to andre uransalte
 export const PRØVER = [
-  { id: 'uransalt', navn: 'Gult uransalt', kort: 'Uransalt', tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 } }, // UO₂(NO₃)₂ · 6 H₂O
-  { id: 'uranoxid', navn: 'Grønt uranoxid', kort: 'Uranoxid', tal: 18, uran: 0.848, formel: { U: 3, O: 8 } },
-  { id: 'uran', navn: 'Uran', kort: 'Uran', tal: 24, uran: 1, formel: { U: 1 } },
+  { id: 'uransalt', navn: 'Gult uransalt', kort: 'Uransalt', mini: 'Salt', farve: [226, 200, 62], tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 } }, // UO₂(NO₃)₂ · 6 H₂O
+  { id: 'uranoxid', navn: 'Grønt uranoxid', kort: 'Uranoxid', mini: 'Oxid', farve: [92, 112, 72], tal: 18, uran: 0.848, formel: { U: 3, O: 8 } },
+  { id: 'uran', navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 } },
 ];
 export const RENT_URAN = 24; // stregen i søjlerne
 
@@ -110,8 +110,8 @@ export const FRI = {
   // Laboratoriets linje undervejs
   svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', låst: 'Pletten står stille. Loddet og uret gav tallet.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
   skilte: {
-    plade: 'Fotoplade i sort papir', salt: 'Uransalt', nat: 'Nat', tag: 'Pladen', bad: 'Væsken', saltet: 'Saltet lå her', billedet: 'Pladen bagefter',
-    lod: 'Loddet', plet: 'Lyspletten', rent: 'rent uran', andel: 'Så meget af pulveret er uran', luft: 'Strålingen kan ikke ses. Vi har tegnet den.',
+    plade: 'Fotoplade i sort papir', salt: 'Uransalt', nat: 'Nat', tag: 'Pladen', bad: 'Væsken', saltet: 'Saltet på papiret', billedet: 'Pladen bagefter',
+    lod: 'Loddet', plet: 'Lyspletten', rent: 'rent uran', andel: 'Uran:', tegnet: 'Strålingen er tegnet. Den kan ikke ses.', tegnetKort: 'Strålingen er tegnet',
   },
   altSkuffe: 'En tegning: En fotoplade i sort papir med krystaller ovenpå ligger i en skuffe. Skuffen lukkes, og der går tre nætter. I et mørkt rum med en rød lampe kommer et billede af krystallerne frem på pladen, når den ligger i væsken.',
   altMåler: 'En tegning af Marie Curies måler: to plader over hinanden, en lysplet på en skala med nul i midten, et lod i en snor og et ur. Til højre står en søjle for hvert pulver, der er målt.',
