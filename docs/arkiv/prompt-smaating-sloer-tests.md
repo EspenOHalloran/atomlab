@@ -1,15 +1,17 @@
 # Prompt: Småting · Slør og fire tests (fortsættelse)
 
+**Brugt og færdig 24. december 2026.** Mistanken om `aarstider-forloeb` var forkert, se [tests under belastning](../erfaringer/tests-under-belastning.md).
+
 *Skrevet 24. december 2026 af den session, der startede opgaven. Den stoppede, fordi samtalen var over 200.000 tokens og havde stået stille i over en time (orkestratorens besked). Grenen er `claude/smaating-sloer-tests` fra `origin/main` (7b6cf4ae). Der er ingen PR.*
 
 ## Opgaven (fra orkestratoren)
-Spor: Småting. Kendte fejl fra [aabne-punkter.md](lige-nu/aabne-punkter.md). Én PR.
+Spor: Småting. Kendte fejl fra [aabne-punkter.md](../lige-nu/aabne-punkter.md). Én PR.
 1. **Slutkortets slør når ikke helt ud til kanten** (`.færdig-lag` i `style.css`). Ret det ét sted for alle ture, og se det efter på pc, tablet og telefon med lys jord (fx Ceres eller Mars) og én tur uden for Solsystemet.
 2. **Fire tests, der fejlede sammen med andre og bestod alene:** `stjerneovn`, `reaktor`, `aarstider-forloeb` og `lys` (tjekkene står nedenfor). Find årsagen til hver, før noget rettes. En rigtig fejl i programmet rettes i programmet. Er det testen, rettes testen, uden at tjekket bliver svagere eller springes over. Findes årsagen ikke efter et rimeligt forsøg, skrives det ærligt under punktet.
 
 Til sidst rettes punkterne i `aabne-punkter.md`.
 
-Fra opgaven: Læs [tests-under-belastning.md](erfaringer/tests-under-belastning.md) og [tjekliste F](tjeklister/f-tests.md), før tests rettes. Commit og push efter hvert delresultat. Kør aldrig `node tests/koer-alle.mjs --help` (den starter hele samlingen). Andre sessioner arbejdede samtidig med Curies bog (`js/bog.js`, `js/data/opdagelser*`, Opdagelsernes blok i `style.css`) og Mars (`js/solsystem/landskab.js`, `js/maaner`, `js/kosmos/mars.js`), så de filer røres ikke. PR og merge med `gh api` i to kald, og send orkestratoren besked, når det er merget.
+Fra opgaven: Læs [tests-under-belastning.md](../erfaringer/tests-under-belastning.md) og [tjekliste F](../tjeklister/f-tests.md), før tests rettes. Commit og push efter hvert delresultat. Kør aldrig `node tests/koer-alle.mjs --help` (den starter hele samlingen). Andre sessioner arbejdede samtidig med Curies bog (`js/bog.js`, `js/data/opdagelser*`, Opdagelsernes blok i `style.css`) og Mars (`js/solsystem/landskab.js`, `js/maaner`, `js/kosmos/mars.js`), så de filer røres ikke. PR og merge med `gh api` i to kald, og send orkestratoren besked, når det er merget.
 
 ## 1. Sløret: rettet i style.css, ikke set efter
 - **Lavet:** Kun `.færdig-lag.tur-slut` (turenes kort) har nu sløret i et `::before` med `position: fixed; inset: 0` og `pointer-events: none`. Toplinjen ligger over sløret (`z-index: 5`), så den stadig er lys.

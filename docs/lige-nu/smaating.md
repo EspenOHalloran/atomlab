@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Blender på et langsomt net).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (slutkortets slør).*
 
-**Senest lavet (24. december 2026): Blender-modellerne på et langsomt net.** Kom modulet til bordet i Lys og farver eller til kvantebænken ikke, stod der aldrig noget på bordet (genskabt med et bremset net: tomt efter 15 s). Nu gælder de 6 sekunder i `js/blender/hent.js` modul og filer tilsammen for alle fem modeller, og så kommer den gamle model frem. Huygens' og Ilds egne ure er fjernet, for det er den samme vej nu. Strøm havde ikke fejlen. Vinket om Huygens' kamera passer med, hvor det står, og nr. 71 og 47 på prøvelisten stod to gange (en rest efter en fletning, samme prøve), så de er samlet til én.
+**Senest lavet (24. december 2026): Slutkortets slør og fire ustabile tests.** Sløret bag "Det så du" går nu helt ud til skærmens kant i alle ture (`.færdig-lag.tur-slut::before`). Set på pc, tablet og telefon på begge leder: Europas lyse is, Ceres, Ild og Huygens' bog. I det frie spil bliver sløret i scenen, for panelerne står ved siden af. De fire tests (`stjerneovn`, `reaktor`, `aarstider-forloeb`, `lys`) målte på det forkerte tidspunkt. Hver fejl er genskabt før rettelsen, og programmet havde ingen af fejlene ([årsagerne](../erfaringer/tests-under-belastning.md)).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
