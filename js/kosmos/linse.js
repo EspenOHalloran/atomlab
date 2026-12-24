@@ -10,7 +10,8 @@
 
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { LAV_KVALITET, ROLIG, nyeShadere } from '../scene3d.js';
+import { grafiktrin } from '../grafiktrin.js';
 import { BUND } from '../data/tonekurve.js';
 import { KORT_GLSL } from '../data/himmelkugle.js';
 import { mælkevej } from '../stjernehimmel.js';
@@ -20,7 +21,12 @@ import { M, ISCO, SKIVE_YDERST, FARVER, LOG_T, farvetabel } from '../data/sorthu
 // mindst = den laveste opløsning, den dynamiske opløsning må gå ned til.
 export const LINSE_TOUCH = { skala: 0.5, mindst: 0.3, maks: 110, kort: 0.085, langt: 0.3, oktaver: 2, stjernelag: 2 };
 export const LINSE_PC = { skala: 1, mindst: 0.4, maks: 170, kort: 0.06, langt: 0.24, oktaver: 4, stjernelag: 3 };
+// Høj (24. december 2026, lavet til et 4K-fjernsyn): fine tråde ned til én pixel, lys og skygge på gassens bølger, en ring uden prikker og
+// en himmel med mange flere stjerner. Vælges kun på pc, når grafiktrinnet er Høj (js/grafiktrin.js), mens linsen bygges.
+export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 260, kort: 0.045, langt: 0.18, oktaver: 7, stjernelag: 3, hoej: true };
 export const LINSE_KVALITET = LAV_KVALITET ? LINSE_TOUCH : LINSE_PC;
+// Kvaliteten lige nu (LINSE_KVALITET er den faste til de små lamper og forsiden)
+export const linseKvalitet = () => (!LAV_KVALITET && grafiktrin() === 'hoej' ? LINSE_HOEJ : LINSE_KVALITET);
 // Dynamisk opløsning: Programmet måler billeder i sekundet hvert sekund og skruer ned for opløsningen under 45 og op
 // igen over 56 (to sekunder i træk). Ikke i testene (?test), hvor testbrowseren altid er langsom, medmindre en test slår
 // den til.
@@ -53,6 +59,9 @@ uniform float uMaelkStyrke;
 uniform mat3 uHimmelRet;
 uniform vec3 uBund;
 uniform vec2 uTexel;
+#ifdef HOEJ
+uniform float uPunkt; // vinklen, én pixel i laget dækker
+#endif
 varying vec2 vUv;
 
 float hash(vec3 p) {
@@ -110,6 +119,62 @@ float moenster(float lr, float ac, float froe) {
   }
   return n;
 }
+
+#ifdef HOEJ
+// Høj: gassens tråde. Lange om hullet (A celler pr. radian) og tynde udad (R celler pr. enhed i log r), og hvert lag er finere end det
+// forrige. fod = hvor meget én pixel dækker (log r, vinkel). Et lag, der er finere end pixlen, tones ud til sit gennemsnit, så det ikke flimrer.
+// vrid = hvor meget mønsteret er trukket skævt af, at gassen kører hurtigst inderst. Giver trådene (x) og de store bølger (y), 0-1.
+vec2 traade(float lr, float ac, float froe, vec2 fod, float vrid) {
+  vec2 ret = vec2(cos(ac), sin(ac));
+  lr += 0.05 * (stoej(vec3(ret * 1.7, lr * 3.0 + froe)) - 0.5);
+  float A = 2.4;
+  float R = 8.0;
+  float amp = 0.5;
+  float n = 0.0;
+  float sum = 0.0;
+  float stor = 0.0;
+  for (int o = 0; o < OKTAVER; o++) {
+    float synlig = 1.0 - smoothstep(0.35, 0.95, (R + A * vrid) * fod.x + A * fod.y);
+    float s = synlig > 0.0 ? mix(0.5, stoej(vec3(ret * A, lr * R + froe)), synlig) : 0.5;
+    n += amp * s;
+    sum += amp;
+    if (o == 2) stor = n / sum;
+    A *= 1.6;
+    R *= 2.1;
+    amp *= 0.68;
+    froe += 17.3;
+  }
+  return vec2(n / sum, stor);
+}
+
+vec4 skiveHoej(vec3 x, float r, float lambda, vec2 fod) {
+  float xr = r / uRind;
+  float T = pow(xr, -0.75) * pow(max(0.0, 1.0 - sqrt(1.0 / xr)), 0.25) / 0.48804;
+  float om = sqrt(uM / (r * r * r));
+  float g = sqrt(1.0 - 3.0 * uM / r) / (1.0 - om * lambda) * uKamG;
+  float a = atan(-x.z, x.x);
+  float lr = log(r);
+  // To lag, der skiftes ud på skift, som i skive()
+  float P = 9.0 * 14.0;
+  float t1 = mod(uTid, P);
+  float t2 = mod(uTid + 0.5 * P, P);
+  float f1 = floor(uTid / P) * 13.1;
+  float f2 = floor((uTid + 0.5 * P) / P) * 13.1 + 6.3;
+  float w = sin(PI * t1 / P);
+  w *= w;
+  vec2 n = mix(traade(lr, a - om * t2, f2, fod, 1.5 * om * t2), traade(lr, a - om * t1, f1, fod, 1.5 * om * t1), w);
+  // (to lag blandet sammen er fladere end ét, så forskellen fra midten strækkes ud igen)
+  float bred = 1.0 / sqrt(w * w + (1.0 - w) * (1.0 - w));
+  float d = (n.x - 0.5) * bred;
+  float taet = smoothstep(-0.16, 0.2, d);
+  float kant = smoothstep(uRind, uRind * 1.1, r) * (1.0 - smoothstep(uRud * 0.45, uRud, r + uRud * 0.35 * d));
+  float alfa = (1.0 - exp(-(0.35 + 4.5 * taet * taet))) * kant;
+  // Trådene er varmere end mellemrummene, og lyset går som T^4, så en lille forskel i temperatur ses tydeligt
+  float gT = g * T * (1.0 + 0.95 * d);
+  float I = LYSSTYRKE * gT * gT * gT * gT * (1.0 + uLys);
+  return vec4(sortlegeme(T_INDERST * gT) * I * alfa, alfa);
+}
+#endif
 
 // Lyset fra skiven, hvor strålen krydser den i punktet x (afstand r fra midten).
 // lambda = fotonens drejeimpuls om skivens akse delt med energien. Giver farven (allerede ganget med opaciteten) og opaciteten.
@@ -180,11 +245,21 @@ vec3 himmel(vec3 d, float fod) {
 #if STJERNELAG > 2
   s += stjernelag(d, 7.0, 0.4, 1.1, 1.6, fod, 200.0);
 #endif
+#ifdef HOEJ
+  s += stjernelag(d, 64.0, 0.4, 0.42, 0.5, fod, 300.0);
+#endif
   // Mælkevejen fra det samme kort som på himlen (js/stjernehimmel.js). Skarpheden vælges efter pixlens vinkel, så kortet
   // hverken får en søm eller flimrer, hvor lyset presses sammen ved skyggen.
   if (uMaelkStyrke > 0.0) {
     float niveau = log2(max(1.0, fod * float(textureSize(uMaelkevej, 0).x) / 6.2831853));
-    s += textureLod(uMaelkevej, himmelKort(uHimmelRet * d), niveau).rgb * uMaelkStyrke;
+    vec3 maelk = textureLod(uMaelkevej, himmelKort(uHimmelRet * d), niveau).rgb;
+    s += maelk * uMaelkStyrke;
+#ifdef HOEJ
+    // Kortets punkter er større end skærmens i 4K. Derfor får Mælkevejens lyse steder også mange svage, skarpe stjerner
+    float lyst = min(0.75, dot(maelk, vec3(0.6, 1.2, 0.6)) * 2.5);
+    s += stjernelag(d, 150.0, lyst, 0.4, 0.5 * uMaelkStyrke, fod, 400.0);
+    s += stjernelag(d, 290.0, lyst, 0.4, 0.3 * uMaelkStyrke, fod, 500.0);
+#endif
   }
   return s;
 }
@@ -230,6 +305,11 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
   fri = 0.0;
   float phi = 0.0;
   float k = 0.0; // antal krydsninger med skiven indtil nu
+#ifdef HOEJ
+  // Hvor meget u og v ændrer sig, når strålens vinkel fra kameraet ændres lidt (bruges til at regne ud, hvor meget én pixel dækker på skiven)
+  float du = 0.0;
+  float dv = u * sqrt(f0) / max(sinpsi * sinpsi, 1e-9);
+#endif
   float slut = 0.0;
   for (int i = 0; i < MAKS_SKRIDT; i++) {
     float h = skridt(u);
@@ -238,12 +318,22 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
     float u2 = u;
     float v2 = v;
     rk4(u2, v2, h);
+#ifdef HOEJ
+    float um = 0.5 * (u + u2);
+    float dv2 = dv + h * (6.0 * uM * um - 1.0) * (du + 0.5 * h * dv);
+    du += 0.5 * h * (dv + dv2);
+    dv = dv2;
+#endif
     if (u2 >= 0.5 / uM) {
       dybde = min(dybde, max(0.0, -cospsi * r0)); // faldt ind: dybden er hullets
       break;
     }
     if (u2 <= 0.0) {
+#ifdef HOEJ
+      slut = phi + h + atan(u2, -v2); // sluppet vaek: vinklen, hvor u = 0 (langt vaek er banen u = A sin(slut - phi))
+#else
       slut = phi + h * u / (u - u2); // sluppet vaek: vinklen, hvor u = 0
+#endif
       fri = 1.0;
       break;
     }
@@ -257,7 +347,15 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
         // Billeder af skiven, der er gået halvt eller helt rundt om hullet, er presset sammen til tynde ringe.
         // Der bliver mønsteret glattet ud, så det ikke flimrer (det er mindre end en pixel alligevel).
         float glat = k > 0.5 ? 1.0 - smoothstep(0.0, 0.12, abs(b / BC - 1.0)) : 0.0;
+#ifdef HOEJ
+        // En pixel udad (samme plan, lidt anden vinkel) og en pixel rundt (planet drejer om retningen til hullet)
+        float da = uPunkt / max(sinpsi, 1e-4);
+        float dphi = e1.y * e3.y * da / max(e1.y * e1.y + e2.y * e2.y, 1e-6);
+        vec3 rundt = sin(phi) * e3 * da + (cos(phi) * e2 - sin(phi) * e1) * dphi;
+        vec4 s = skiveHoej(x, r, lambda, vec2(max(abs(r * du) * uPunkt, abs(r * v * dphi)), length(rundt)));
+#else
         vec4 s = skive(x, r, lambda, glat);
+#endif
         k += 1.0;
         farve += (1.0 - daekket) * s.rgb;
         if (s.a > 0.4 && dybde == INGEN_DYBDE) dybde = distance(x, uKamPos);
@@ -284,6 +382,21 @@ void main() {
   farve += (1.0 - daekket) * fri * himmel(ud, fod);
   // Lige ved skyggens kant er fotonringen og de tynde billeder af skiven smallere end en pixel. Der følges tre
   // stråler mere gennem pixlen, og lyset lægges sammen, så ringen ikke bliver stiplet.
+#ifdef HOEJ
+  // Høj: 12 stråler på tværs af ringen (langs b's retning på skærmen), så også den tyndeste ring er hel
+  if (abs(b - BC) < 7.0 * db) {
+    vec2 tvaers = normalize(vec2(dFdx(b), dFdy(b)) + 1e-9);
+    vec3 sum = vec3(0.0);
+    for (int j = 0; j < 12; j++) {
+      vec3 f2, ud2;
+      float d2, dy2, fri2;
+      vec2 forskyd = (tvaers * ((float(j) + 0.5) / 12.0 - 0.5) * 1.3 + vec2(-tvaers.y, tvaers.x) * (fract(float(j) * 0.618) - 0.5) * 0.8) * uTexel * 2.0;
+      spor(straale(q + forskyd), f2, d2, dy2, ud2, fri2);
+      sum += min(f2 + (1.0 - d2) * fri2 * himmel(ud2, fod), vec3(20.0));
+    }
+    farve = sum / 12.0;
+  }
+#else
   if (abs(b - BC) < 2.5 * db + 0.002) {
     vec3 sum = farve;
     for (int j = 0; j < 3; j++) {
@@ -295,6 +408,7 @@ void main() {
     }
     farve = sum * 0.25;
   }
+#endif
   gl_FragColor = vec4(farve, dybde);
 }`;
 
@@ -316,12 +430,12 @@ void main() {
 }`;
 
 // Laver lysbøjningen. Giver { flade (læg den i scenen), opdater(tid, lysere), skala(), dynamisk(til), fjern() }.
-// kvalitet: LINSE_KVALITET (standard) eller LINSE_PC (Gådernes skarpe hul på en stærk telefon, js/gaader/lys.js).
+// kvalitet: linseKvalitet() (standard: Høj, pc eller touch), LINSE_KVALITET (aldrig Høj) eller LINSE_PC (Gådernes skarpe hul på en stærk telefon, js/gaader/lys.js).
 // iGruppensRum: Linsen regner i rummet for den gruppe, fladen ligger i (flytning, drejning og størrelse). Så kan hullet
 // gøres mindre eller større, flyttes og vippes (Gådernes scene Sort hul, js/gaader/sorthul.js). Gruppens størrelse er
 // enheder i scenen pr. enhed i linsen (M = 0,75), og den skal være ens i alle retninger. Uden (Kosmos) regnes linsen i
 // scenens rum med hullet i gruppens midte, som før.
-export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppensRum = false } = {}) {
+export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppensRum = false } = {}) {
   const q = kvalitet;
   const lag = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
   lag.texture.minFilter = lag.texture.magFilter = THREE.LinearFilter;
@@ -330,13 +444,14 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
     defines: {
       FARVER, LOG_T0: LOG_T[0].toFixed(3), LOG_T1: LOG_T[1].toFixed(3), MAKS_SKRIDT: q.maks, KORT: q.kort.toFixed(4), LANGT: q.langt.toFixed(4),
       OKTAVER: q.oktaver, STJERNELAG: q.stjernelag, LYSSTYRKE: lysstyrke.toFixed(4), T_INDERST: T_INDERST.toFixed(1), INGEN_DYBDE: INGEN_DYBDE.toFixed(1), BC: (Math.sqrt(27) * M).toFixed(5),
+      ...(q.hoej ? { HOEJ: 1 } : {}),
     },
     uniforms: {
       uKameraVerden: { value: new THREE.Matrix4() }, uProjInv: { value: new THREE.Matrix4() }, uKamPos: { value: new THREE.Vector3() },
       uM: { value: M }, uRind: { value: ISCO }, uRud: { value: SKIVE_YDERST }, uTid: { value: 0 }, uLys: { value: 0 }, uPix: { value: 0.001 }, uKamG: { value: 1 },
       uFarver: { value: tabel },
       uMaelkevej: mælkevej.kort, uMaelkStyrke: mælkevej.styrke, uHimmelRet: { value: new THREE.Matrix3() },
-      uTexel: { value: new THREE.Vector2(1, 1) },
+      uTexel: { value: new THREE.Vector2(1, 1) }, uPunkt: { value: 0.001 },
       uBund: { value: (() => { const f = new THREE.Color(BUND); return new THREE.Vector3(f.r, f.g, f.b); })() },
     },
     vertexShader: VERTEX,
@@ -421,6 +536,11 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = LINSE_KVALITET, iGruppens
     u.uKamG.value = 1 / Math.sqrt(Math.max(0.05, 1 - (2 * M) / r0));
     // Vinklen pr. punkt (CSS-pixel) midt i billedet: stjernernes størrelse
     u.uPix.value = 2 / (kamera.projectionMatrix.elements[5] * (størrelse.y / renderer.getPixelRatio()));
+    if (q.hoej) {
+      u.uPunkt.value = 2 / (kamera.projectionMatrix.elements[5] * h);
+      // Et 4K-fjernsyn på 100 % har lige så små CSS-pixel som punkter. Stjernerne er mindst lidt over ét punkt brede, så de er runde
+      u.uPix.value = Math.max(u.uPix.value, u.uPunkt.value * 1.7);
+    }
     renderer.setRenderTarget(lag);
     linse.render(renderer);
     renderer.setRenderTarget(mål);
