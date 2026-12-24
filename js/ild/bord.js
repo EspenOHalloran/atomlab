@@ -706,9 +706,10 @@ export function lavBord() {
   };
 }
 
-// ---------- Bordet fra Blender (kun med ?ildbord=blender) ----------
-const VIL_HAVE = new URLSearchParams(location.search).get('ildbord') === 'blender';
-// Viser og skjuler bordet. Med adressen hentes modellen, når bordet vises første gang. Imens er bordet skjult, tiden på det står stille, og
+// ---------- Bordet fra Blender ----------
+// Alle får det (24. december 2026). ?ildbord=gammel viser det gamle bord og henter intet
+const VIL_HAVE = new URLSearchParams(location.search).get('ildbord') !== 'gammel';
+// Viser og skjuler bordet. Modellen hentes, når bordet vises første gang. Imens er bordet skjult, tiden på det står stille, og
 // turens skilte er væk (.henter-bord i style.css). Kommer den ikke i tide, vises det gamle bord, og det bliver stående, til delen åbnes igen
 // (js/blender/hent.js)
 export function lavVisning(bord, gryde) {

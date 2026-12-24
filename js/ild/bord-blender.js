@@ -1,6 +1,7 @@
 // Bordet i Ild fra Blender (docs/kode/ild.md): bytter bordpladen, stagen, stearinlyset, gasbrænderen, hanen, værktøjerne, kogepladen, gryden
-// og låget i bord.js og gryde.js ud med formerne fra billeder/ild/ildbord.glb (billeder/ild/lav_ildbord.py). Vises kun med ?ildbord=blender,
-// til det er valgt. Flammerne, røgen, vægen, søen, duggen, glas, vand og olie er bord.js' og gryde.js' egne, og målene er de samme.
+// og låget i bord.js og gryde.js ud med formerne fra billeder/ild/ildbord.glb (billeder/ild/lav_ildbord.py). Alle får det.
+// Formerne i bord.js og gryde.js er nødløsningen (og ?ildbord=gammel). Flammerne, røgen, vægen, søen, duggen, glas, vand og olie er deres
+// egne, og målene er de samme.
 //
 // Lyset: Flammen er lampen. Dens lys regnes her, og det gør dens genskær i metal, lak og stearin også (en lodret streg af lys, så den spejles
 // som en flamme og ikke som en prik) og skyggen fra lysets eller grydens kant (kantSkygge: hvor stor en del af flammen et punkt kan se).
