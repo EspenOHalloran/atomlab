@@ -1,6 +1,6 @@
 // Forløbet "Det umulige atom" i bogen om Niels Bohr (Opdagelserne, docs/drejebog-bohr.md, afsnit 5). Ren data uden DOM, så det
-// kan testes i Node. B2 (24. december 2026) har trin 1 og 2. Trin 3 (reglen) og den rigtige opsamling kommer i B3, så her må
-// ingen tekst røbe reglen. Det, der rører scenen, står i js/bog/bohr.js under samme trin-id.
+// kan testes i Node. Trin 1 og 2 er fra B2 og trin 3 (reglen) og opsamlingen fra B3 (24. december 2026). Teksterne i trin 1 og 2
+// må ikke røbe reglen. Det, der rører scenen, står i js/bog/bohr.js og js/bog/bohr-regel.js under samme trin-id.
 // Fakta: docs/fakta-videnskabsfolk/bohr.md afsnit 1, 2 og 7. Skriv ikke, at Bohr forklarede noget: Han satte en regel.
 
 const GÆT_FALD = {
@@ -11,6 +11,14 @@ const GÆT_FALD = {
   ],
 };
 
+const GÆT_REGEL = {
+  valg: [
+    { tekst: 'Elektronen må være alle steder', svar: 'Så kan den også falde jævnt, og lyset bliver en regnbue igen.' },
+    { tekst: 'Den skal blive på én ring', svar: 'Så falder den ikke. Men så kommer der heller ikke noget lys.' },
+    { tekst: 'Den må kun være på bestemte ringe og hopper imellem dem', svar: 'Rigtigt. Hvert hop giver én streg.' },
+  ],
+};
+
 export const DET_UMULIGE_ATOM = {
   id: 'det-umulige-atom',
   del: 'opdagelser',
@@ -18,16 +26,18 @@ export const DET_UMULIGE_ATOM = {
   // Introduktionen i trin 1: "En tur i N trin om …"
   om: 'et atom, der ikke burde kunne findes',
   bagefter: 'Bagefter leger du frit.',
-  // Kun det, trin 1-2 har vist. Bogens hele kernesætning kommer med reglen (B3)
-  kernesætning: 'Efter reglerne i 1913 burde elektronen falde ind i kernen og lave en hel regnbue på vejen. Rigtig hydrogen laver kun fire streger, man kan se.',
+  kernesætning: 'Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger. Det passede kun med en regel om bestemte ringe.',
   opsamling: {
-    hvorfor: 'De gamle regler passede på radioer og motorer, men ikke på det enkleste atom af alle. Så manglede der noget i dem.',
-    betydning: 'Du og alt omkring dig er lavet af atomer. Efter de gamle regler burde de falde sammen på et øjeblik, og i 1913 kunne ingen forklare, hvorfor de ikke gør det.',
+    // Bohr 1913, s. 7: "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary …"
+    hvorfor: 'Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer.',
+    // Coster og de Hevesy fandt hafnium sidst i 1922 (Nature, 20. januar 1923). Hafnia er Københavns latinske navn
+    betydning: 'Ni år efter brugte Bohr en bedre udgave af ringene til at sige, hvad grundstof 72 måtte ligne. To forskere i København fandt det og kaldte det hafnium efter byens latinske navn.',
   },
   // Vinkene (stilguiden B5, js/bog/bohr.js), kun mens trinet venter
   vink: {
     fald: 'Tryk på elektronen. Den har en lyseblå ring om sig.',
     roer: 'Tryk på røret ved den lyseblå ring.',
+    regel: 'Læg et af de tre kort på atomet. Du kan også bare trykke på kortet.',
   },
   trin: [
     {
@@ -50,6 +60,18 @@ export const DET_UMULIGE_ATOM = {
       så: 'Ikke en regnbue, kun fire streger. Rigtige elektroner falder altså ikke jævnt ind.',
       mereSpørg: 'Hvad er det for et rør?',
       mere: 'Der er lidt hydrogen i glasset og strøm igennem. Strømmen giver elektronerne energi, og så lyser gassen. Du kan se flere rør i Lys og farver.',
+      ord: [],
+    },
+    {
+      id: 'regel',
+      kapitel: 'Reglen',
+      spørg: 'Atomet mangler en regel. Hvilken regel kan lave præcis de fire streger?',
+      gæt: GÆT_REGEL,
+      gør: 'Læg de tre kort på atomet, ét ad gangen: Træk et kort derhen, eller tryk på det. Hold dets lys op mod de rigtige streger.',
+      så: 'Kun bestemte ringe passer, streg for streg. Bohr skrev reglen ned, selv om han ikke kunne forklare den.',
+      mereSpørg: 'Var det bare et heldigt gæt?',
+      // Hans konstant: ca. 3,1 · 10¹⁵ mod målt 3,290 · 10¹⁵ (faktafilen afsnit 1)
+      mere: 'Han kunne regne efter. Bohr regnede stregernes plads ud fra tal, andre havde målt på helt andre måder. Han ramte ca. 6 % ved siden af, og så usikre var målingerne også dengang.',
       ord: [],
     },
   ],

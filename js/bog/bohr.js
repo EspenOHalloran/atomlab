@@ -7,7 +7,8 @@
 // Trinene (B2, 24. december 2026):
 //   fald   Et tryk slipper elektronen. Den går i spiral ind i kernen, og lyset maler en ubrudt regnbue på båndet
 //   roer   Regnbuen bliver stående ("Sådan burde det være"). Røret tændes, og fire streger kommer én for én ("Sådan er det")
-// Laboratoriet: "Faldet" (trinet fald): Elektronen trækkes derhen, hvor den skal slippes, eller slippes med en af tre knapper.
+//   regel  Tre kort med hver sin regel lægges på atomet. Står for sig i js/bog/bohr-regel.js (B3)
+// Laboratoriet: "Reglerne" (trinet regel) og "Faldet" (trinet fald): Elektronen trækkes derhen, hvor den skal slippes, eller slippes med en af tre knapper.
 // De to forrige fald står som smalle bånd under det nye, så man selv kan se forskellen. Ingen tekst nævner den (stilguiden C3).
 //
 // Fysikken (lysVed, faldRadius, faldTid og STREGER) står i js/data/opdagelser/bohr.js, så Node kan regne efter, og farverne kommer
@@ -20,6 +21,7 @@
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import { lyd } from '../lyd.js';
 import { lysFarve, farveNavn, SYNLIG } from '../data/lysfarve.js';
+import { lavRegel } from './bohr-regel.js';
 import { START, INDERST, lysVed, faldRadius, faldTid, STREGER } from '../data/opdagelser/bohr.js';
 
 const BLÆK = [21, 21, 26], PAPIR = [240, 237, 226], NAT = [19, 20, 27], LYSBLÆK = [224, 221, 210], RØRLYS = [255, 128, 158];
@@ -60,7 +62,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     bølger: [], næsteBølge: 0,
     før: [], // de forrige fald i laboratoriet: [fra, til] i nm
     tændt: false, tændtVed: -9, streger: 0, // røret
-    lys: 0, op: 0, ind: 1, // lyset dæmpet, båndet på plads øverst (trin 2), og figuren til venstre tonet ind
+    lys: 0, op: 0, re: 0, ind: 1, // lyset dæmpet, båndene på plads i trin 2 og i trin 3, og figuren til venstre tonet ind
   };
   let W = 0, H = 0, dpr = 1;
   let aktiv = true;
@@ -107,8 +109,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const cy = høj ? 23 + R : H / 2, top = høj ? cy + R + 16 : 0;
     // Ét bånd midt i pladsen (trin 1). To bånd med skiltene over og stregernes navne under (trin 2)
     const én = top + (rum - bh) / 2 + (s.lab ? -bh * 0.2 : 4);
+    // Trin 3: De rigtige streger øverst og reglens lys tæt under dem, og nederst farvernes navne (i laboratoriet fire knapper)
+    const nede = s.lab ? 52 : 22, tre = top + Math.max(23, (rum - 2 * bh - 34 - nede) / 2 + 9);
     const luft = klem(rum * 0.16, 34, 74), to = top + Math.max(24, (rum - 2 * bh - luft - 24) / 2 + 10);
-    return { høj, R, cx, cy, bx, bb, bh, y: én + (to - én) * op, y2: to + bh + luft, a: R / START };
+    const plads = { høj, R, cx, cy, bx, bb, bh, y: én + (to - én) * op, y2: to + bh + luft, a: R / START };
+    if (s.trin === 'regel') Object.assign(plads, { y: plads.y2 + (tre - plads.y2) * glat(0, 1, s.re), y2: tre + bh + 34, burde: to });
+    return plads;
   }
   const xVed = (nm, p) => p.bx + p.bb * klem((BÅND[0] - nm) / (BÅND[0] - BÅND[1]), 0, 1);
   const sted = (r, v, p) => [p.cx + Math.cos(v) * r * p.a, p.cy + Math.sin(v) * r * p.a];
@@ -119,13 +125,13 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     Object.assign(s, { r, fald: null, faldet: false, faldetVed: -9, spor: [], lysFra: null, lysTil: null, tone: 0, bølger: [], næsteBølge: 0 });
   }
   function gemFør() {
-    if (s.lab && s.lysFra !== null) s.før = [[s.lysFra, s.lysTil], ...s.før].slice(0, FØR);
+    if (s.lab && s.trin === 'fald' && s.lysFra !== null) s.før = [[s.lysFra, s.lysTil], ...s.før].slice(0, FØR);
   }
-  function slip(r = START) {
+  function slip(r = START, tid = faldTid(r)) {
     rydTimere();
     if (s.lab && r !== s.r) gemFør();
     nulstilFald(r);
-    s.fald = { r0: r, t: 0, tid: faldTid(r) };
+    s.fald = { r0: r, t: 0, tid };
     s.lysFra = s.lysTil = lysVed(r);
     s.spor.push([r, s.v]);
     lyd.klik();
@@ -173,6 +179,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   }
   function sigLinje() {
     if (!s.lab || !linje) return;
+    if (s.trin === 'regel') { linje.textContent = regel.linje() ?? tekster.kapitler?.find((x) => x.id === 'regel')?.linje ?? ''; return; }
     const svar = tekster.svar ?? {};
     linje.textContent = (finger !== null ? svar.holder : s.fald ? svar.falder : s.faldet ? svar.faldet : tekster.kapitler?.[0]?.linje) ?? '';
   }
@@ -182,16 +189,20 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const mod = (x, mål, tid) => { if (x === mål) return x; if (rolig || Math.abs(x - mål) < 0.004) return mål; mere = true; return x + (mål - x) * (1 - Math.exp(-dt / tid)); };
     s.lys = mod(s.lys, 1, 0.35);
     s.op = mod(s.op, s.trin === 'roer' ? 1 : 0, 0.3);
+    s.re = mod(s.re, s.trin === 'regel' ? 1 : 0, 0.3);
     s.ind = mod(s.ind, 1, 0.25);
-    if (s.trin === 'fald') {
+    if (s.trin === 'regel' && regel.glid()) mere = true;
+    if (s.trin === 'fald' || (s.trin === 'regel' && regel.regel() !== 'bestemte')) {
       if (s.fald) {
         if (!rolig) { for (let rest = dt; rest > 1e-6 && s.fald;) { const d = Math.min(skridt(), rest); fremad(d); rest -= d; } mere = true; }
       } else if (!s.faldet && finger === null && !rolig) { // den løber roligt rundt, til man slipper den
-        s.v += 2 * Math.PI * 0.13 * dt;
+        s.v += 2 * Math.PI * (s.trin === 'regel' ? regel.fart() : 0.13) * dt;
         mere = true;
       }
       s.bølger = s.bølger.filter((b) => ur - b.fra < 1.1);
       if (s.bølger.length || ur - s.faldetVed < 1.6) mere = true;
+    } else if (s.trin === 'regel') {
+      s.bølger = [];
     } else if (s.tændt && !rolig) {
       const n = klem(Math.floor((ur - s.tændtVed - FØRST) / HVER) + 1, 0, STREGER.length);
       while (s.streger < n) { lyd.streng(900 / STREGER[s.streger]); s.streger++; }
@@ -203,14 +214,14 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // ---------- Tegningen ----------
   let blæk = '', papir = '';
   const cirkel = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 2 * Math.PI); };
-  function tekst(t, x, y, { str = 15, align = 'center', fed = false, farve: f = blæk } = {}) {
+  function tekst(t, x, y, { str = 15, align = 'center', fed = false, farve: f = blæk, kant = papir } = {}) {
     if (!t) return;
     g.font = `${fed ? 'bold ' : ''}${str}px ${skrift}`;
     const b = g.measureText(t).width;
     const vx = klem(align === 'center' ? x - b / 2 : align === 'right' ? x - b : x, 4, Math.max(4, W - b - 4));
     g.textAlign = 'left';
     g.textBaseline = 'middle';
-    g.strokeStyle = papir;
+    g.strokeStyle = kant;
     g.lineWidth = 5;
     g.lineJoin = 'round';
     g.strokeText(t, vx, y);
@@ -332,7 +343,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     cirkel(x, y, 5);
     g.fillStyle = s.fald && kanSes(s.lysTil) ? '#fff' : blæk;
     g.fill();
-    if (s.fald) return;
+    if (s.fald || s.trin === 'regel') return;
     ring(x, y, 17);
     const ind = s.r * a > 78 ? s.r * a - 34 : s.r * a + 32; // skiltet følger med på indersiden, eller udenfor, når den er tæt på
     if (s.r * a > 78 || s.lab) tekst(skilte.elektron, cx + Math.cos(s.v) * (ind - 14), cy + Math.sin(s.v) * ind, { str: 14 });
@@ -420,6 +431,23 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tekst(skilte.tænd, x - 34, y, { align: 'right', fed: true });
   }
 
+  // En streg i et bånd (rammen er båndets top, så stregen kan falde ned i det). frisk 1: lige kommet, lyser op
+  function streg(p, y, nm, frisk = 0, rammen = y) {
+    const x = xVed(nm, p), c = farve(nm), { bh } = p, bred = 13 + 26 * frisk;
+    g.save();
+    g.beginPath();
+    g.rect(p.bx, Math.min(y, rammen), p.bb, rammen + bh - Math.min(y, rammen));
+    g.clip();
+    const f = g.createLinearGradient(x - bred, 0, x + bred, 0);
+    f.addColorStop(0, rgb(c, 0));
+    f.addColorStop(0.5, rgb(c, 0.55 + 0.35 * frisk));
+    f.addColorStop(1, rgb(c, 0));
+    g.fillStyle = f;
+    g.fillRect(x - bred, y, 2 * bred, bh);
+    g.fillStyle = rgb(bland(c, [255, 255, 255], 0.12 + 0.7 * frisk));
+    g.fillRect(x - 1.5, y, 3, bh);
+    g.restore();
+  }
   function stregbånd(p) {
     const { y2: y, bh } = p, t = rør(p);
     ramme(p, y);
@@ -427,19 +455,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     STREGER.slice(0, s.streger).forEach((nm, i) => {
       const x = xVed(nm, p), c = farve(nm), alder = rolig ? 9 : ur - s.tændtVed - FØRST - i * HVER, frisk = 1 - klem(alder / 0.7, 0, 1);
       if (frisk > 0) stråle([t.x + t.b / 2, p.cy], [x, p.høj ? y : y + bh / 2], c, 0.8 * frisk);
-      g.save();
-      g.beginPath();
-      g.rect(p.bx, y, p.bb, bh);
-      g.clip();
-      const bred = 13 + 26 * frisk, f = g.createLinearGradient(x - bred, 0, x + bred, 0);
-      f.addColorStop(0, rgb(c, 0));
-      f.addColorStop(0.5, rgb(c, 0.55 + 0.35 * frisk));
-      f.addColorStop(1, rgb(c, 0));
-      g.fillStyle = f;
-      g.fillRect(x - bred, y, 2 * bred, bh);
-      g.fillStyle = rgb(bland(c, [255, 255, 255], 0.12 + 0.7 * frisk));
-      g.fillRect(x - 1.5, y, 3, bh);
-      g.restore();
+      streg(p, y, nm, frisk);
       // 434 og 410 nm står tæt, så navnene står på hver sin side af deres streg
       tekst(farveNavn(nm), x + (nm < 420 ? -3 : nm < 600 ? 3 : 0), y + bh + 15, { align: nm < 420 ? 'left' : nm < 600 ? 'right' : 'center', str: 14 });
     });
@@ -462,13 +478,22 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     g.fill();
     g.save();
     g.globalAlpha = s.ind;
-    (s.trin === 'roer' ? hydrogenrør : atom)(p);
+    (s.trin === 'roer' ? hydrogenrør : s.trin === 'regel' ? regel.figur : atom)(p);
     g.restore();
     if (s.trin === 'roer') { g.save(); g.globalAlpha = glat(0.4, 1, s.op); stregbånd(p); g.restore(); }
-    lysbånd(p);
+    if (s.trin === 'regel') {
+      if (s.re < 1) { g.save(); g.globalAlpha = 1 - s.re; ramme(p, p.burde); regnbue(lysVed(START), 0, p.bx, p.burde, p.bb, p.bh, p); g.restore(); } // regnbuen fra trin 2 toner ud
+      regel.bånd(p);
+    } else lysbånd(p);
     if (mere) ramme1 = requestAnimationFrame(billede);
     else sidst = 0;
   }
+
+  // ---------- Trin 3 (js/bog/bohr-regel.js) ----------
+  const regel = lavRegel({
+    felt, under, g, s, rolig, tekster, slip, nulstilFald, vink, tegnIgen, sig: () => sigLinje(), ur: () => ur, W: () => W, H: () => H, rørt: () => { if (!s.lab) forløbRørt(); },
+    klods: { tekst, cirkel, ramme, regnbue, stråle, skær, atom, streg, xVed, farve, geo, blæk: () => blæk, NAT, LYSBLÆK, BLÅ, BLÅ_KANT, rgb },
+  });
 
   // ---------- Fingeren ----------
   const lokal = (h) => { const r = lærred.getBoundingClientRect(); return [h.clientX - r.left, h.clientY - r.top]; };
@@ -486,6 +511,11 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       if (s.tændt && ur - s.tændtVed < FØRST + STREGER.length * HVER) return;
       forløbRørt();
       tænd();
+      return;
+    }
+    if (s.trin === 'regel') { // et tryk på atomet viser reglen igen
+      if (regel.regel() && Math.hypot(x - p.cx, y - p.cy) < p.R + FANG) regel.læg(regel.regel());
+      else if (!regel.regel()) vink('regel');
       return;
     }
     if (Math.hypot(x - p.cx, y - p.cy) > p.R + FANG) { if (!s.fald) vink('fald'); return; }
@@ -516,12 +546,15 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     finger = linje = null;
     felt.dataset.boTrin = lab ? 'lab' : trin;
     under.replaceChildren();
+    regel.start();
+    s.re = trin === 'regel' && (lab || s.trin !== 'roer') ? 1 : 0;
     if (trin !== s.trin && !rolig) s.ind = 0;
     nulstilFald();
     Object.assign(s, { trin, lab, harFaldet: false, før: [], tændt: false, tændtVed: -9, streger: 0 });
     // Trin 2 begynder der, hvor trin 1 slutter, også når det vælges alene: med hele regnbuen
     if (trin === 'roer') Object.assign(s, { lysFra: lysVed(START), lysTil: 0 });
-    lærred.setAttribute('aria-label', (trin === 'roer' ? tekster.altRør : tekster.alt) ?? '');
+    lærred.setAttribute('aria-label', (trin === 'roer' ? tekster.altRør : trin === 'regel' ? tekster.altRegel : tekster.alt) ?? '');
+    if (trin === 'regel' && !lab) regel.lavKort();
     tegnIgen();
   }
   const sætKapitel = (t) => { if (kapitel) kapitel.textContent = t ?? titel; };
@@ -543,6 +576,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
         mærke: 'Fire streger',
         visMig: () => { if (!s.tændt) tænd(); },
       },
+      regel: {
+        start: () => sætTrin('regel'),
+        færdig: () => regel.slut(),
+        mærke: 'Fire streger passer',
+        visMig: () => { if (regel.regel() !== 'bestemte') regel.læg('bestemte'); },
+      },
     };
     for (const t of data.trin) {
       const d = trin[t.id];
@@ -553,8 +592,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     return { trin };
   }
 
-  // Laboratoriet. Kapitlerne står kun som knapper, når der er mere end ét ("Reglerne" kommer i B3)
-  function fri(kap = 'fald') {
+  // Laboratoriet. Efter turens sidste trin begynder det med reglerne, og springer man fra før, med faldet
+  function fri(kap = s.trin === 'regel' ? 'regel' : 'fald') {
     sætKapitel(titel);
     sætTrin(kap, { lab: true });
     const række = (klasse, navn) => {
@@ -578,8 +617,13 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       const r = række('hs-kapitler', tekster.vælg);
       for (const x of kapitler) knap(r, x.tekst, () => fri(x.id)).setAttribute('aria-pressed', String(x.id === kap));
     }
-    const valg = række('ts-knapper', tekster.slip?.navn);
-    for (const x of tekster.slip?.valg ?? []) knap(valg, x.tekst, () => { gemFør(); nulstilFald(); slip(x.r); });
+    if (kap === 'regel') {
+      regel.lavKort();
+      regel.lavHop();
+    } else {
+      const valg = række('ts-knapper', tekster.slip?.navn);
+      for (const x of tekster.slip?.valg ?? []) knap(valg, x.tekst, () => { gemFør(); nulstilFald(); slip(x.r); });
+    }
     linje = document.createElement('p');
     linje.className = 'hs-linje';
     linje.setAttribute('aria-live', 'polite');
@@ -590,7 +634,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     under.append(linje, igen);
     // Pladsen er den længste af linjerne, så tegningen ikke skifter højde
     let højst = 0;
-    for (const t of [...kapitler.map((x) => x.linje), ...Object.values(tekster.svar ?? {})]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
+    for (const t of [...kapitler.map((x) => x.linje), ...Object.values((kap === 'regel' ? tekster.regler?.linjer : tekster.svar) ?? {})]) { linje.textContent = t; højst = Math.max(højst, linje.offsetHeight); }
     linje.style.minHeight = `${højst}px`;
     sigLinje();
     tegnIgen();
@@ -602,6 +646,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     fjern() {
       aktiv = false;
       rydTimere();
+      regel.fjern();
       cancelAnimationFrame(ramme1);
       ramme1 = 0;
       ro.disconnect();
@@ -615,7 +660,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
         return {
           trin: s.trin, lab: s.lab, r: s.r, falder: Boolean(s.fald), faldet: s.faldet, lysFra: s.lysFra, lysTil: s.lysTil, omgange: s.spor.length ? (s.v - s.spor[0][1]) / (2 * Math.PI) : 0,
           før: s.før.map((x) => [...x]), bølger: s.bølger.length, tændt: s.tændt, streger: s.streger, kører: Boolean(ramme1),
-          elektron: sted(s.r, s.v, p), kerne: [p.cx, p.cy], R: p.R, bånd: { x: p.bx, y: p.y, b: p.bb, h: p.bh, y2: p.y2 }, stregX: STREGER.map((nm) => xVed(nm, p)),
+          regel: regel.tilstand(), elektron: sted(s.r, s.v, p), kerne: [p.cx, p.cy], R: p.R, bånd: { x: p.bx, y: p.y, b: p.bb, h: p.bh, y2: p.y2 }, stregX: STREGER.map((nm) => xVed(nm, p)),
         };
       },
       lærred: () => { const r = lærred.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; },
