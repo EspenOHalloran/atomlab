@@ -1,6 +1,8 @@
 # Prompt: Huygens-sonden fra Blender til alle (3)
 
-*Skrevet 24. december 2026 af session 2. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"** ([dommen](plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026)). Lille opgave, én PR. **Model: Opus. Effort: høj.** Spor: Måner.*
+**Lavet 24. december 2026.**
+
+*Skrevet 24. december 2026 af session 2. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"** ([dommen](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026)). Lille opgave, én PR. **Model: Opus. Effort: høj.** Spor: Måner.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Måner · Huygens-sonden til alle". Brugeren har sagt ja til Huygens-sonden fra Blender. Læs `docs/prompt-huygens-blender-3.md`, afsnittet "Sonden fra Blender" i `docs/kode/maaner-huygens.md` og "Når den nye bliver den, alle får" i `docs/erfaringer/blender.md`. Følg listen, og kør `/faerdig`.
