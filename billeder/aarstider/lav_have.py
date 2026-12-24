@@ -13,10 +13,10 @@ from blender_faelles import *
 from mathutils.bvhtree import BVHTree
 
 TAU = 2 * math.pi
-RADIUS = 14.0  # havens radius
+RADIUS, MIDT = 11.6, 3.0  # havens radius, og hvor langt øst for barnet dens midte er
 # Huset (de samme tal står i js/kosmos/staa-i-danmark.js, hvor tagstenene lægges)
 HUS = dict(x=7.9, z=0.6, retning=232, L=8.4, W=6.4, sokkel=0.42, rem=3.0, vinkel=48, udhæng=0.34, gavl=0.13)
-RØD, HVID = (0.36, 0.115, 0.07), (0.80, 0.79, 0.75)
+RØD, HVID = (0.36, 0.115, 0.07), (0.64, 0.63, 0.60)
 ZINK, GRANIT, PUDS = (0.33, 0.35, 0.37), (0.32, 0.32, 0.33), (0.42, 0.41, 0.39)
 TRÆ, TRÆ2 = (0.33, 0.21, 0.12), (0.26, 0.165, 0.095)
 UV = 16  # meter: murstenenes billede gentages i browseren (tallene i filen går fra 0 til 1)
@@ -214,7 +214,6 @@ def hus():
     mur.kasse((0.62, top - yy(0) + 1.0, 0.62), (kx, (top + yy(0) - 1.0) / 2, 0), 0, 1, tone=RØD, lav=H, uv=uvs)
     mur.kasse((0.72, 0.17, 0.72), (kx, top + 0.02, 0), 0, 1, tone=RØD, lav=H, uv=uvs)
     boks(fast, (kx - 0.37, top + 0.1, -0.37), (kx + 0.37, top + 0.15, 0.37), PUDS, H)
-    fast.drejet([(0.12, 0), (0.1, 0.3), (0.085, 0.3), (0.085, 0.1), (0, 0.1)], 10, (0, 0, 0), 'y', (0.33, 0.13, 0.08), tag=lambda *p: p) if False else None
     rør(fast, [H(kx, top + 0.14, 0), H(kx, top + 0.45, 0)], [0.13, 0.105], 10, (0.33, 0.13, 0.08))
     boks(fast, (kx - 0.36, yy(0) - 0.42, -0.36), (kx + 0.36, yy(0) - 0.06, 0.36), ZINK, H)
     return mur, fast, ruder
@@ -231,7 +230,7 @@ def tegl():
 
 
 # ---- Æbletræet ---------------------------------------------------------------------------------------------------------
-TRÆET = (3.4, 0, 8.6)
+TRÆET, STØRRE = (3.6, 0, 8.3), 1.18
 
 
 def trae():
@@ -260,7 +259,7 @@ def trae():
             rk[0] *= 1.45
             rk[1] *= 1.08
         for i, (q, tyk) in enumerate(zip(pk, rk)):
-            tal.append([*np.round((q - TRÆET) * 1000), round(tyk * 10000), niveau if i else -1 - niveau])  # (mm, 0,1 mm og grenens nummer, negativt ved en ny gren)
+            tal.append([*np.round((q - TRÆET) * 1000 * STØRRE), round(tyk * 10000 * STØRRE), niveau if i else -1 - niveau])  # (mm, 0,1 mm og grenens nummer, negativt ved en ny gren)
         if niveau == 4:
             return
         børn = [6, 6, 5, 4][niveau]
@@ -291,7 +290,7 @@ def have():
     f = Form()
     rng = random.Random(4)
     # Gyngestativet i nordøst
-    gx, gz = 6.6, -8.6
+    gx, gz = 6.2, -7.6
     v = math.radians(-28)
     G = lambda x, y, z: (gx + x * math.cos(v) - z * math.sin(v), y, gz + x * math.sin(v) + z * math.cos(v))
     rør(f, [(-1.75, 2.2, 0), (1.75, 2.2, 0)], [0.055] * 2, 8, TRÆ, G)
@@ -304,13 +303,12 @@ def have():
             rør(f, [(x + q, 2.17, 0), (x + q, 0.47 + sving * 0.12, sving * 1.7)], [0.011] * 2, 4, (0.45, 0.42, 0.36), G)
         f.kasse((0.5, 0.035, 0.2), (x, 0.46 + sving * 0.12, sving * 1.7), 0.0, 1, tone=((0.62, 0.10, 0.06), (0.05, 0.19, 0.42))[x > 0], lav=G)
     # Flagstangen med knop
-    rør(f, [(9.6, 0, -6.6), (9.6, 3.5, -6.6), (9.6, 7.4, -6.6)], [0.062, 0.052, 0.034], 8, HVID)
-    f.drejet([(0, 7.36), (0.07, 7.42), (0.07, 7.5), (0, 7.55)], 10, (9.6, 0, -6.6), 'y', (0.72, 0.5, 0.18))
-    f.drejet([(0.17, 0), (0.17, 0.35), (0.07, 0.4)], 10, (9.6, 0, -6.6), 'y', HVID)
-    # Bordet med de to bænke på terrassen foran huset
-    bv = math.radians(HUS['retning'] - 90)
-    bx, bz = -1.2, HUS['W'] / 2 + 1.75
-    B = lambda x, y, z: H(bx + x, y, bz + z)
+    rør(f, [(9.4, 0, -6.2), (9.4, 3.5, -6.2), (9.4, 7.4, -6.2)], [0.062, 0.052, 0.034], 8, HVID)
+    f.drejet([(0, 7.36), (0.07, 7.42), (0.07, 7.5), (0, 7.55)], 10, (9.4, 0, -6.2), 'y', (0.72, 0.5, 0.18))
+    f.drejet([(0.17, 0), (0.17, 0.35), (0.07, 0.4)], 10, (9.4, 0, -6.2), 'y', HVID)
+    # Bordet med de to bænke under æbletræet
+    bv = math.radians(24)
+    B = lambda x, y, z: (1.0 + x * math.cos(bv) - z * math.sin(bv), y, 7.6 + x * math.sin(bv) + z * math.cos(bv))
     for i in range(5):
         boks(f, (-0.9, 0.72, -0.38 + i * 0.155), (0.9, 0.755, -0.24 + i * 0.155), TRÆ if i % 2 else TRÆ2, B)
     for z in (-0.72, 0.72):
@@ -322,9 +320,9 @@ def have():
         for z in (-1, 1):
             rør(f, [(x, 0.0, z * 0.62), (x, 0.7, z * 0.26)], [0.042] * 2, 4, TRÆ2, B)
     # Trædestenene (terrassens fliser lægges i browseren) ned til kanten
-    p0, p1, p2 = np.array(H(1.16, 0, HUS['W'] / 2 + 1.7)), np.array([-1.2, 0, 6.6]), np.array([-7.2, 0, 11.2])
-    for i in range(15):
-        t = i / 14
+    p0, p1, p2 = np.array(H(1.16, 0, HUS['W'] / 2 + 1.7)), np.array([0.2, 0, 4.4]), np.array([-6.4, 0, 6.0])
+    for i in range(14):
+        t = i / 13
         q = (1 - t) ** 2 * p0 + 2 * t * (1 - t) * p1 + t * t * p2
         r, w, m = rng.uniform(0.27, 0.34), rng.uniform(0, 6), 7
         ring = [(r * rng.uniform(0.88, 1.1) * math.cos(w + TAU * k / m), r * 0.82 * rng.uniform(0.9, 1.1) * math.sin(w + TAU * k / m)) for k in range(m)]
@@ -352,34 +350,6 @@ def have():
     for x in (0.28, 2.05):
         c = H(x, 0, HUS['W'] / 2 + 0.32)
         f.drejet([(0.0, 0.03), (0.13, 0.0), (0.17, 0.30), (0.19, 0.31), (0.19, 0.36), (0.165, 0.36), (0.16, 0.31), (0, 0.31)], 12, c, 'y', (0.40, 0.15, 0.08))
-    return f
-
-
-def jord():
-    """Kanten af det udskårne stykke Danmark: muld øverst, så ler med sten."""
-    f = Form()
-    rng = np.random.default_rng(3)
-    n = 72
-    lag = [(0.0, 1.0, (0.10, 0.12, 0.035)), (-0.10, 1.003, (0.060, 0.042, 0.028)), (-0.42, 0.997, (0.066, 0.045, 0.030)), (-0.50, 0.992, (0.23, 0.145, 0.075)), (-0.95, 0.965, (0.25, 0.155, 0.08)), (-1.35, 0.90, (0.20, 0.125, 0.07)), (-1.62, 0.78, (0.13, 0.085, 0.05)), (-1.75, 0.0, (0.08, 0.055, 0.035))]
-    v, t = [], []
-    for i, (y, r, c) in enumerate(lag):
-        for k in range(n):
-            a = TAU * k / n
-            s = 0 if i == 0 else 1
-            rr = RADIUS * r * (1 + s * rng.normal(0, 0.0035)) if r else 0
-            v.append((rr * math.cos(a), y + s * 0.05 * math.sin(a * 3 + i) * (i > 1) + s * rng.normal(0, 0.012), rr * math.sin(a)))
-            m = rng.uniform(0.8, 1.2)
-            t.append(tuple(q * m for q in c))
-    g = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(lag) - 1) for k in range(n)]
-    f.til(v, g)
-    f.t = t
-    for _ in range(30):  # sten i leret
-        a, y, r = rng.uniform(0, TAU), rng.uniform(-1.15, -0.55), rng.uniform(0.05, 0.13)
-        q = RADIUS * (0.985 - max(0, -0.6 - y) * 0.05)
-        c = rng.uniform(0.2, 0.42)
-        i0 = len(f.v)
-        ring = [(q * math.cos(a) + math.cos(a) * r * h * 0.7, y + r * 0.8 * math.sin(w) * e, q * math.sin(a) + math.sin(a) * r * h * 0.7, w, e) for h, e in ((-0.3, 1), (0.6, 0.75)) for w in np.linspace(0, TAU, 7)[:-1]]
-        f.til([(x - math.sin(a) * r * 1.2 * math.cos(w) * e, yy, z + math.cos(a) * r * 1.2 * math.cos(w) * e) for x, yy, z, w, e in ring], [(k, (k + 1) % 6, (k + 1) % 6 + 6, k + 6) for k in range(6)] + [tuple(range(6, 12))], (c, c * 0.95, c * 0.9))
     return f
 
 
@@ -525,7 +495,7 @@ def udsyn(o, træ, n=40, lang=9.0):
         ramt = 0
         for x, y, z in R:
             d = t * x + b * y + no * z
-            if træ.ray_cast(p, d, lang)[0] is not None or (d.z < 0 and p.z > 0 and -p.z / d.z < lang and p.x ** 2 + p.y ** 2 < RADIUS ** 2 and False):
+            if træ.ray_cast(p, d, lang)[0] is not None:
                 ramt += 1
         ud[v.index] = 1 - ramt / n
     return ud
@@ -561,8 +531,8 @@ def jordkort(former):
     b = np.zeros((n, n, 3))
     for j in range(n):
         for i in range(n):
-            x, z = ((i + 0.5) / n * 2 - 1) * RADIUS, ((j + 0.5) / n * 2 - 1) * RADIUS
-            if x * x + z * z > (RADIUS + 0.3) ** 2:
+            x, z = ((i + 0.5) / n * 2 - 1) * RADIUS + MIDT, ((j + 0.5) / n * 2 - 1) * RADIUS
+            if (x - MIDT) ** 2 + z * z > (RADIUS + 0.3) ** 2:
                 b[j, i] = (1, 1, 0)
                 continue
             p = Vector(P(x, 0.03, z))
@@ -622,16 +592,16 @@ def model():
     random.seed(5)
     trae()
     mur, fast, ruder = hus()
-    former = dict(mur=mur, hus=fast, ruder=ruder, tegl=tegl(), vindue=vinduet(), have=have(), jord=jord(), sommer=barn(False), vinter=barn(True), krans=krans())
+    former = dict(mur=mur, hus=fast, ruder=ruder, tegl=tegl(), vindue=vinduet(), have=have(), sommer=barn(False), vinter=barn(True), krans=krans())
     mat = bpy.data.materials.new('x')
     O, ud = {}, {}
     fælles = bvh([mur, fast, former['have']])
     for navn, f in former.items():
-        o = O[navn] = f.mesh(navn, mat, glat={'sommer': 75, 'vinter': 75, 'jord': 60, 'tegl': 70}.get(navn, 38), ret=navn not in ('ruder', 'tegl', 'mur'))
+        o = O[navn] = f.mesh(navn, mat, glat={'sommer': 75, 'vinter': 75, 'tegl': 70}.get(navn, 38), ret=navn not in ('ruder', 'tegl', 'mur'))
         t = punkt_tone(o)
         if navn in ('sommer', 'vinter'):
             a = udsyn(o, bvh([f]), 40, 0.6)
-        elif navn in ('jord', 'tegl', 'ruder', 'krans', 'vindue'):
+        elif navn in ('tegl', 'ruder', 'krans', 'vindue'):
             a = np.ones(len(t))
         else:
             a = udsyn(o, fælles)
