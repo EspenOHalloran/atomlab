@@ -25,7 +25,7 @@
 | 8 | Det sorte hul (Kosmos) | Lavt hen over skiven | 12 | Midten falder sammen og kan blive til et sort hul. | Det, der ikke slap ud |
 | 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 13 | Men atomerne flyver videre og kan ende i nye stjerner og planeter. | Det, der slap ud |
 | 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 14 | Sådan blev vores eget solsystem til for 4,6 milliarder år siden. | **Den nye stjerne er Solen,** og en af planeterne er Saturn |
-| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad stjernerne laver? |
+| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad noget så langt væk er lavet af? |
 | 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys. | **Svaret** |
 | 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og Huygens' bog åbner sig: Saturn, som han så den | 16 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
 | 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 12 | Men der er gåder, som ingen har løst endnu. | Er alt så opdaget? Nej |

@@ -19,7 +19,7 @@ await page.evaluate(async ([scene, mere, liste]) => {
   Object.assign(LISTER[liste][nr], mere);
   atomlabTest.introtur.begynd(nr);
 }, [id, JSON.parse(ekstra), LISTE]);
-await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: 90000, polling: 50 });
+await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: navn === 'fire' ? 400000 : 90000, polling: 50 }); // (4K uden grafikkort tager minutter)
 for (const t of tider.split(',').map(Number)) {
   await page.evaluate((x) => { atomlabTest.introtur.pause(false); atomlabTest.introtur.tilTid(x); atomlabTest.introtur.pause(true); }, t);
   await page.waitForTimeout(1300);
