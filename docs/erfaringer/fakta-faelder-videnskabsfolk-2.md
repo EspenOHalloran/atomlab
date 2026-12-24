@@ -48,5 +48,5 @@
 - "Bohr slog Einstein på Solvay." De trykte protokoller fra 1927 har ikke et ord om det. Vi har det fra et brev fra Ehrenfest og Bohrs egne erindringer fra 1949.
 - "Forsøgene gav Bohr ret." De udelukkede aftalte svar sammen med, at intet virker på afstand. Hvad der så er rigtigt, er forskerne uenige om.
 - En artikel med flere forfattere er først fri 70 år efter den sidste. EPR (1935) er ikke fri, selv om Einstein er med.
-- "Aftenen før Bohr døde, tegnede han Einsteins kasse på tavlen." Kun tavlen er set i en bog (Rovelli), ikke tidspunktet. Og sporvognen i København er Bohrs egen fortælling: Skriv "Bohr fortalte" (drejebogen 23. december 2026).
+- "Aftenen før Bohr døde, tegnede han Einsteins kasse på tavlen." Kun tavlen er set i en bog (Rovelli), ikke tidspunktet. Og sporvognen i København er Bohrs egen fortælling fra 1961: Skriv "Bohr fortalte", og skriv ikke året for turen, for kilderne siger både 1920 og 1923 (Bohr B8).
 - "Lyset fra et atom, der falder sammen, går fra rødt til violet." Kun hvis elektronen begynder langt ude (over ca. 6 Bohr-radier). Fra den normale størrelse er det usynligt hele vejen. Sig det i "Ærligt talt".
