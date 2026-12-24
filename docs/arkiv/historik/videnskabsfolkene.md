@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Bohr B6, "Svarsedlerne"** ([koden](../../kode/opdagelser-bohr.md), Opus xhigh). Bells spil: Man udfylder den seddel, to venner har med, og ingen af de otte sedler kan komme under stregen ved 1 ud af 3. Så flyver 400 par lyspartikler af sted, måleren synker gennem stregen til omkring 1 ud af 4, og stregen knækker (bogens andet wow). Bagefter kommer én linje til den, man holdt med. Tallene bag ligger i `js/data/bell.js`, så Kvantefysik kan bruge dem. Status prøve (Ikke afprøvet nr. 75).
+
 **Senest lavet (24. december 2026): Bohr B5, "Vennen, der sagde nej"** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Ehrenfests fotografi af Bohr og Einstein fra 1925 (frit, kilden i `KILDER.md`), fire årstal med hver sin lille tegning, der gør noget (brevet, morgenerne i Bruxelles, kassen med uret og de to ark), og valget "Hvem holder du med?" uden facit. Status prøve (Ikke afprøvet nr. 75).
 
 **Senest lavet (24. december 2026): Bohr B4, gåden "Stjernens streger"** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Man trækker hydrogens bånd op på stjernens: Hver anden streg passer, og to er tilbage. Så finder man atomet blandt tre, og med helium, der mangler en elektron, passer alle fem, og stjernen tændes. En lup viser forskellen på den røde streg. Faktatjekket flyttede æren til Williamina Fleming, som fandt stregerne. Status prøve (Ikke afprøvet nr. 75).
