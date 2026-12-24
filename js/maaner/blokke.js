@@ -869,13 +869,19 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     }
     return bedst;
   }
+  // (til tests: m fra stedet til kanten af den nærmeste sten)
+  function tættest() {
+    let m = Infinity;
+    for (let i = 0; i < lagt; i++) m = Math.min(m, Math.hypot(alle.c[i * 3], alle.c[i * 3 + 2]) - alle.str[i] / 2);
+    return isFinite(m) ? +m.toFixed(2) : null;
+  }
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
     // Skyggekortene ud af grafikkortet og ind igen (Stå på Mars slipper alt, når man letter). Ind: tømt med det samme, ellers
     // afviser WebGL tegningen (se tøm ovenfor).
     frigivKort() { mål.dispose(); målSten.dispose(); },
     lavKort() { tøm(mål); tøm(målSten); },
-    test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
+    test: () => ({ antal: lagt, tættest: tættest(), kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
     // Kun til tests: hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt). Dybden
     // kan ikke læses direkte, så kortet tegnes af i et billede: sort, hvor der er tegnet noget (dybden er under 1).
     skyggeFelter() {

@@ -1,5 +1,7 @@
 # Historik: Solsystemet og Kosmos
 
+**Supernovaens sky (24. december 2026)** (status **prøve**, nr. 81 i Ikke afprøvet, [koden](../../kode/supernova.md), [før og efter](../../introtur/supernova.jpg)). Løft nr. 1 til introturen: Gassen er nu et net af tynde tråde i lagenes farver med huller, dybde, en chokfront og lys indefra. "Lige nu" forklarer farverne efter eksplosionen. Ikke målt på Tab A11.
+
 **Flyttet 24. december 2026 (Supernovaens sky er lavet):** **Senest lavet (24. december 2026): Årstiderne, "Stå i Danmark" (B1)** (status **prøve**, nr. 79 i Ikke afprøvet, [koden](../../kode/staa-i-danmark.md)). Man dykker fra kloden ned i en have under en glaskuppel og trækker i datoen: Solens bue synker, løvet falder, og ens skygge vokser fra 1,0 til 8,3 m. Den er det sjette og sidste trin i turen "Sommer til jul" og en knap i laboratoriet. To lysende biler viser, hvor lang skyggen er. Haven er lavet i Blender (0,29 MB).
 
 **Flyttet 24. december 2026 ("Stå i Danmark" er lavet):** **Senest lavet (24. december 2026): Asteroidebæltet A4, turen "Ind i asteroidebæltet"** (status **prøve**, nr. 76 i Ikke afprøvet, [koden](../../kode/asteroider-tur.md)). Fem trin med to gæt: dykket (nu med striber og et sus), alle klipperne samlet til én kugle ved siden af Månen, hullerne og Jupiters takt, slaget på Vesta, og saltet på Ceres med en lup ned til saltvandet. Hele Asteroidebæltet (A1-A4) er nu bygget. Undervejs blev en fejl på forsiden rettet: "Overrask mig" ledte efter et billede for meget på langsomme enheder.
