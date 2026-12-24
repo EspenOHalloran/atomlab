@@ -3,6 +3,9 @@
 // Bogens titel står kun ét sted: titel ved curie i js/data/opdagelser.js.
 //
 // C1 (24. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
+// C2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/curie.js, tegningen i js/bog/curie.js), laboratoriet, Maries tal
+// (PRØVER) og selve målingen (nyMåling og målSkridt), så Node kan prøve den med rolige, hurtige og rystende hænder.
+import { bogMed } from '../opdagelser.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål
@@ -19,8 +22,6 @@ export const FORSIDE = {
   portrætTekst: 'Fotografi fra omkring 1920. I april 1898 var hun 30 år.',
   portrætAlt: 'Marie Curie med gråt, opsat hår og en mønstret krave. Hun ser alvorligt og lige på os, tegnet som et gammelt kobberstik.',
   begynd: 'Begynd',
-  // Står nederst i bogen, så længe den kun har forsiden (js/bog.js). Forsvinder af sig selv, når OPSLAG får turen (C2)
-  påVej: 'Resten af bogen er på vej. Lige nu er der kun denne side.',
   // Introduktionen (drejebogen afsnit 4). Den siger ikke, at hun opdagede strålingen (det gjorde Becquerel i 1896), og den
   // nævner hverken et skjult stof eller navnene på det, hun fandt
   intro: {
@@ -31,4 +32,87 @@ export const FORSIDE = {
 
 export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
+  // Turen (C2 trin 1-2, C3 trin 3). Bagefter er opslaget et lille laboratorium. Turen hedder det samme som bogen
+  { id: 'fortaelling', slags: 'scene', titel: bogMed('curie').titel },
 ];
+
+// Vejene efter turen ("Det så du", js/opdagelser.js). Til C3 er lavet, siger sætningen ærligt, at resten er på vej. Den må ikke
+// røbe stenens tal eller svaret
+export const VEJE = {
+  sætning: 'Men en sten fra et bjerg passer ikke med reglen. Den del af turen er på vej.',
+  veje: [
+    { tekst: 'Leg med måleren', her: true, primær: true },
+    { tekst: 'Tag turen igen', igen: true },
+  ],
+};
+
+// ---------- Maries tal (faktafilen afsnit 1, set på siden: Comptes rendus 126, s. 1101) ----------
+// Strømmen i 10⁻¹² ampere. uran er, hvor stor en del af pulverets vægt der er uran, regnet af formlen (testen regner efter).
+// Pulveret i Maries tabel hedder "azotate d'uranyle" (uranylnitrat): gult, og ca. 7 som to andre uransalte
+export const PRØVER = [
+  { id: 'uransalt', navn: 'Gult uransalt', kort: 'Uransalt', tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 } }, // UO₂(NO₃)₂ · 6 H₂O
+  { id: 'uranoxid', navn: 'Grønt uranoxid', kort: 'Uranoxid', tal: 18, uran: 0.848, formel: { U: 3, O: 8 } },
+  { id: 'uran', navn: 'Uran', kort: 'Uran', tal: 24, uran: 1, formel: { U: 1 } },
+];
+export const RENT_URAN = 24; // stregen i søjlerne
+
+// ---------- Målingen ----------
+// Pulveret skubber lyspletten mod højre, og loddet skubber den tilbage. Pletten står på nul, når loddet er sunket lige så langt,
+// som pulveret har skubbet. Når uret er gået én omgang, er loddets dybde derfor tallet: Sådan målte Marie (faktafilen: Hun lod
+// loddet tynge mere og mere og tog tid). Dybden (d) og pletten (x) har samme enhed som tallet.
+export const UR = 4; // sekunder: en omgang på uret
+export const KANT = 5; // så langt fra nul er skalaens ender
+export const TÆT = 1.8; // så tæt på nul tæller som nul. Vokser, hvis det trækker ud
+export const HJÆLP = 2; // sekunder tæt på nul, før loddet gør resten selv (stilguiden B5)
+export const pletFart = (tal) => tal / UR; // hvor hurtigt pletten løber, når ingen rører loddet
+export const nyMåling = (tal) => ({ tal, t: 0, d: 0, x: 0, god: 0, brugt: 0, hjælper: false, låst: false });
+export const tætNok = (m) => Math.min(3.6, TÆT + 0.35 * Math.max(0, m.brugt - 3));
+
+// Et lille stykke tid (dt) med hånden ved dybden hånd (null: ingen holder loddet)
+export function målSkridt(m, dt, hånd = null) {
+  if (m.låst) return m;
+  const fart = pletFart(m.tal);
+  if (m.hjælper) { // loddet synker selv det sidste stykke, og pletten falder til ro på nul
+    m.t = Math.min(UR, m.t + dt * 1.5);
+    m.x *= Math.exp(-dt / 0.16);
+    m.d = fart * m.t - m.x;
+    if (m.t >= UR && Math.abs(m.x) < 0.05) Object.assign(m, { x: 0, d: m.tal, låst: true });
+    return m;
+  }
+  m.t = Math.min(UR, m.t + dt);
+  // Pletten kan ikke løbe længere ud end skalaen. Uret venter, til loddet følger med
+  if (fart * m.t - m.d > KANT) m.t = (m.d + KANT) / fart;
+  if (hånd !== null) {
+    m.brugt += dt;
+    const mål = Math.max(0, Math.min(fart * m.t + KANT, hånd)); // trækker man for hårdt, holder loddet igen
+    m.d += Math.max(-40 * dt, Math.min(40 * dt, mål - m.d));
+  }
+  m.x = fart * m.t - m.d;
+  if (hånd !== null && m.d > 1 && Math.abs(m.x) <= tætNok(m)) m.god += dt;
+  // Uret er gået hele vejen rundt, eller pletten har været tæt på nul længe nok: Resten sker af sig selv
+  if (m.god >= HJÆLP || (m.t >= UR && m.d > 0 && m.x < KANT * 0.8)) m.hjælper = true;
+  return m;
+}
+// Knappen "Sænk": en rolig hånd, der ser på pletten og følger den ned
+export const roligHånd = (m, dt) => m.d + dt * Math.max(0, pletFart(m.tal) + 2.4 * m.x);
+
+export const FRI = {
+  igen: 'Fortæl det igen',
+  vælg: 'Prøv et kapitel',
+  kapitler: [
+    { id: 'maaler', tekst: 'Måleren', linje: 'Læg et pulver på pladen, og sænk loddet.' },
+    { id: 'skuffe', tekst: 'Skuffen', linje: 'Læg pladen i væsken.' },
+  ],
+  pulvere: 'Pulverne',
+  sænk: 'Sænk loddet',
+  læg: 'Læg pladen i væsken',
+  forfra: 'Fremkald en ny plade',
+  // Laboratoriets linje undervejs
+  svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', låst: 'Pletten står stille. Loddet og uret gav tallet.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
+  skilte: {
+    plade: 'Fotoplade i sort papir', salt: 'Uransalt', nat: 'Nat', tag: 'Pladen', bad: 'Væsken', saltet: 'Saltet lå her', billedet: 'Pladen bagefter',
+    lod: 'Loddet', plet: 'Lyspletten', rent: 'rent uran', andel: 'Så meget af pulveret er uran', luft: 'Strålingen kan ikke ses. Vi har tegnet den.',
+  },
+  altSkuffe: 'En tegning: En fotoplade i sort papir med krystaller ovenpå ligger i en skuffe. Skuffen lukkes, og der går tre nætter. I et mørkt rum med en rød lampe kommer et billede af krystallerne frem på pladen, når den ligger i væsken.',
+  altMåler: 'En tegning af Marie Curies måler: to plader over hinanden, en lysplet på en skala med nul i midten, et lod i en snor og et ur. Til højre står en søjle for hvert pulver, der er målt.',
+};
