@@ -30,6 +30,10 @@ import {
 import { lavBælte, SAML_DELE, KEPLER_GLSL, SORTER_GLSL } from '../asteroider/baelte.js';
 import { lavDyk, MAKS_PX } from '../asteroider/dyk.js';
 import { lavKloder, klodeFor } from '../asteroider/klode.js';
+import { lavSlag } from '../asteroider/slag.js';
+import { lavOccatorLupe } from '../asteroider/lupe.js';
+import { lavAsteroideTur } from '../asteroider/tur.js';
+import { lyd } from '../lyd.js';
 import { AU_KM } from '../data/asteroider/klipper.js';
 const ÅR_DØGN = 365.25;
 import { SIDE, SIDER, TAL, TEKST } from '../data/sider/asteroider.js';
@@ -54,6 +58,7 @@ const SORTER_S = 2; // sorteringen glider fra 0 til 1
 // på TAKT_FRYS. Del 2 og 3: e vokser til TAKT_E på TAKT_S sekunder.
 const TAKT_DELE = 5;
 const TAKT_FART = [0.5, 1]; // år i sekundet med ▶ og ⏩
+const TAKT_FART_TUR = 2 / 3; // i turen (A4) kører takten selv, mens man læser Så: lidt hurtigere end ▶, langsommere end ⏩
 const TAKT_FRYS = 1.2;
 const TAKT_S = [4, 2.4];
 const TAKT_E = [0.05, 0.45, 0.93];
@@ -121,7 +126,7 @@ export default {
   side: SIDE,
   sider: SIDER,
 
-  lav(gruppe, { opdaterKnapper, verden, overlag, fase, forklaring, sætKontakt, tiden }) {
+  lav(gruppe, { opdaterKnapper, verden, overlag, fase, forklaring, sætKontakt, tiden, vælgFænomen, fraLink }) {
     const { kamera } = verden;
     const orbit = verden.styring;
     const gammelt = { min: orbit.minDistance, max: orbit.maxDistance, nær: kamera.near, fjern: kamera.far, zoom: orbit.zoomSpeed };
@@ -228,6 +233,7 @@ export default {
     // Skiltene ved stederne på kloden (saltet har ingen ring: den ville ligge oven i det, og saltet kan ses uden)
     const stedSkilte = Object.entries(TEKST.stedSkilte).map(([id, tekst]) => ({ id, e: mærke(tekst, id === 'cerealia' ? 'ab-sted' : 'med-ring ab-sted'), au: new THREE.Vector3(), skærm: { x: 0, y: 0, synlig: false } }));
     const hulMærke = mærke(TEKST.hul31, 'ab-hul');
+    const mødeMærker = [0, 1].map(() => mærke(TEKST.trækker, 'ab-sted over')); // (turens trin 3)
     const flyveNavne = ['ceres', 'vesta', 'pallas', 'hygiea'].map((id) => ({ id, e: mærke(KENDTE[id].navn, 'ab-flyver') }));
 
     // ---------- Datoen nederst ----------
@@ -245,7 +251,7 @@ export default {
       // Måneden står i sit eget felt med fast bredde, så resten ikke flytter sig, når måneden skifter (jeres fund 7. dec.)
       const [måned, rest] = takt.kører && takt.del > 1 ? ['', TEKST.senere]
         : kloder.påVej ? ['', TEKST.dawnsVej] : kloder.id ? [månedTekst(dato), dyk.tilstand === 'op' ? TEKST.tilIDag : kloder.sted ? TEKST.tidenStår : TEKST.klodeDrejer[kloder.id]]
-        : [månedTekst(dato), inde || (takt.kører && (!takt.løber || takt.frys > 0)) ? TEKST.tidenStår : takt.kører ? TEKST.taktFart[hurtig ? 1 : 0] : TEKST.tidFrem[hurtig ? 1 : 0]];
+        : [månedTekst(dato), inde || (takt.kører && (!takt.løber || takt.frys > 0)) ? TEKST.tidenStår : takt.kører ? (takt.tur ? TEKST.taktFartTur : TEKST.taktFart[hurtig ? 1 : 0]) : TEKST.tidFrem[hurtig ? 1 : 0]];
       const tekst = `${måned}|${rest}`;
       if (tekst !== datoVist) {
         datoVist = tekst;
@@ -355,11 +361,14 @@ export default {
     const ringAU = blik('asteroider').retning.setY(0).normalize().multiplyScalar(2.8);
     const dyk = lavDyk({
       verden, system, gruppe, vindue, tekst: TEKST, ringAU,
-      kanDykke: () => Boolean(bælte) && stedNu === 'asteroider' && !flyvning && !takt.kører && samle === 0 && samleMål === 0 && sorter < 0.02 && sorterMål === 0,
-      vedTryk: () => gåTil('inde'),
+      kanDykke: () => (!tur?.kører() || tur.trin() === 'dyk') && Boolean(bælte) && stedNu === 'asteroider' && !flyvning && !takt.kører && samle === 0 && samleMål === 0 && sorter < 0.02 && sorterMål === 0,
+      vedTryk: () => { tur?.vedDyk(); gåTil('inde'); },
     });
     // Vesta (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden og stederne
     const kloder = lavKloder({ verden, system, gruppe, vindue, tekst: TEKST, dyk, passer: (au) => afstandForBoks(au, au * 0.95) });
+    const slag = lavSlag(verden); // slaget på Vesta og lupen under Occator (A4, i turen og ved stederne bagefter)
+    const lupe = lavOccatorLupe(vindue, TEKST.lupe);
+    let tur = null; // turen (js/asteroider/tur.js), laves til sidst
     const bagKloden = (p) => Boolean(kloder.id) && kloder.skjuler(p); // (navnene på det, der er bag kloden, skjules)
     let datoFør = start; // programmets dato, før man fløj til kloden (den kommer tilbage på vejen ud)
     // Solen, Mars og Jupiter i scenen: pladsen (AU) med dyk.tilVerden (er den for langt væk, lægges den ind på himlen i
@@ -422,7 +431,7 @@ export default {
     };
     // "Jupiters takt" (drejebogens trin 3)
     const takt = {
-      kører: false, del: 0, t: 0, løber: false, pauset: false, frys: 0, efter: 0, dato0: 0, klippeM0: 0, møder: [], e: 0.05, e0: 0.05,
+      kører: false, tur: false, del: 0, t: 0, løber: false, pauset: false, frys: 0, efter: 0, dato0: 0, klippeM0: 0, møder: [], e: 0.05, e0: 0.05,
       omgangeK: 0, omgangeJ: 0, vejK: 0, vejJ: 0, forrigeK: 0, forrigeJ: 0,
     };
     // Mens takten kører, står den i bjælken som trin (‹, "Næste ›" og ✕), så knapperne er væk imens
@@ -434,9 +443,18 @@ export default {
     // Inde i bæltet: "Som øjet ser" og vejen ud
     const øjeKnap = { tekst: TEKST.somØjet, til: false, skift: (til) => dyk.somØjet(til) };
     const udKnap = { tekst: TEKST.udAf, handling: () => gåTil('asteroider') };
+    const slagKnap = { tekst: TEKST.slaget, handling: () => visSlaget(), skjul: () => kloder.sted !== 'rheasilvia', deaktiv: () => dyk.flyver() || slag.kører() };
+    const lupeKnap = { tekst: TEKST.underOccator, til: false, skift: (til) => lupe.vis(til), skjul: () => kloder.sted !== 'occator' };
+    const visLupe = (til) => { lupe.vis(til); if (lupeKnap.til !== til) sætKontakt(TEKST.underOccator, til); };
+    function visSlaget() {
+      if (kloder.sted !== 'rheasilvia' || dyk.flyver()) return;
+      slag.start(kloder.rod, kloder.stedKm('rheasilvia', new THREE.Vector3()));
+      slagLyd = false;
+    }
+    let slagLyd = true, spilDt = 0; // (spilDt: spiltiden siden sidste billede, så slaget og lupen står stille under pause)
     const STYR = {
       ude: [navneK, skyder, drejKnap, samlKnap, taktKnap], inde: [navneK, øjeKnap, udKnap],
-      klode: [navneK, { tekst: TEKST.dawnIgen, handling: () => gåTil(kloder.id, false, true), deaktiv: () => dyk.flyver() }, udKnap],
+      klode: [navneK, { tekst: TEKST.dawnIgen, handling: () => gåTil(kloder.id, false, true), deaktiv: () => dyk.flyver() }, slagKnap, lupeKnap, udKnap],
     };
     const styring = [...STYR.ude];
     let styringNu = 'ude';
@@ -447,7 +465,6 @@ export default {
       styring.splice(0, styring.length, ...STYR[til]);
       opdaterKnapper();
     }
-    void sætKontakt;
 
     // ---------- Stederne ----------
     // Bæltet står stille på datoen, usorteret og ikke samlet (inde i bæltet og ved kloderne)
@@ -495,7 +512,7 @@ export default {
       stedNu = id;
       const b = blik(id);
       const indstil = () => {
-        sætSorter(id === 'hullerne' ? 1 : 0);
+        sætSorter(id === 'hullerne' && !tur?.kører() ? 1 : 0); // (i turen sorterer man selv)
         bælteLysMål = id === 'trojanerne' ? 0.3 : 1;
         trojanLysMål = id === 'trojanerne' ? 1.5 : 0.8;
       };
@@ -590,6 +607,14 @@ export default {
       takt.løber = false;
       taktDel(0);
     }
+    // I turen (A4) kører takten selv i ét stræk, mens man læser: Jupiter en omgang fra start med de tre møder, så banen,
+    // klippen, der slynges væk, og hullet. Ingen undertekster og ingen pause: Turens linje fortæller, og skiltene står ved møderne
+    function startTaktTur() {
+      flyvTil({ ...blik('takt') });
+      sætSorter(1);
+      Object.assign(takt, { dato0: dato, kører: true, tur: true, løber: false, del: -1 });
+      taktDel(1);
+    }
     // Start del n. Del 0 og 1 starter på faste datoer (én omgang for Jupiter fra hinanden), så klippen og Jupiter står
     // det samme sted i forhold til hinanden i starten af begge (klippen 45° bag Jupiter: det første møde efter ca. et år).
     function taktDel(n) {
@@ -604,10 +629,11 @@ export default {
       takt.pauset = false;
       takt.efter = 0;
       if (n <= 1) {
-        dato = takt.dato0 + n * P_J * 864e5;
+        const o = takt.tur ? 0 : n; // hele omgange for Jupiter, før delen starter
+        dato = takt.dato0 + o * P_J * 864e5;
         const lJ = jupiterLængde(dato);
         takt.klippeM0 = lJ - 45 * GRAD - N_KLIPPE * dagFraEpoke(dato);
-        Object.assign(takt, { e: 0.05, møder: [], omgangeK: 3 * n, omgangeJ: n, vejK: 6 * Math.PI * n, vejJ: 2 * Math.PI * n, forrigeK: lJ - 45 * GRAD, forrigeJ: lJ });
+        Object.assign(takt, { e: 0.05, møder: [], omgangeK: 3 * o, omgangeJ: o, vejK: 6 * Math.PI * o, vejJ: 2 * Math.PI * o, forrigeK: lJ - 45 * GRAD, forrigeJ: lJ });
         for (const m of mødeSteder) { m.userData.sat = false; m.userData.lys = 0; }
       } else takt.e = TAKT_E[n - 2];
       takt.e0 = takt.e;
@@ -617,17 +643,18 @@ export default {
       tæller.hidden = n > 1;
       bælteLysMål = n === TAKT_DELE - 1 ? 1 : 0.35;
       mars.linje.material.opacity = n === 2 || n === 3 ? 0.9 : 0.5;
-      fase(...TEKST.taktDele[n], [n + 1, TAKT_DELE]);
+      if (!takt.tur) fase(...TEKST.taktDele[n], [n + 1, TAKT_DELE]);
       tegnTakt(0);
     }
     function taktFærdig() {
+      if (takt.tur) { taktDel(takt.del + 1); return; }
       takt.løber = false;
       takt.pauset = true;
       tiden('pause'); // ▶ går videre til næste del (tempo nedenfor)
     }
     function stopTakt() {
       if (!takt.kører) return;
-      takt.kører = false;
+      takt.kører = takt.tur = false;
       takt.løber = false;
       taktGruppe.visible = false;
       tæller.hidden = true;
@@ -649,7 +676,7 @@ export default {
       }
       takt.t += dt;
       if (n <= 1) {
-        dato += dt * TAKT_FART[hurtig ? 1 : 0] * ÅR_MS;
+        dato += dt * (takt.tur ? TAKT_FART_TUR : TAKT_FART[hurtig ? 1 : 0]) * ÅR_MS;
         // Del 0 slutter præcis efter én omgang for Jupiter
         const slut = takt.dato0 + P_J * 864e5;
         if (n === 0 && dato >= slut) dato = slut;
@@ -748,7 +775,8 @@ export default {
     // Rammen: øverst til venstre i hullet mellem panelerne (Styr-boksen står til højre)
     const rammeMål = () => {
       const { hul } = verden;
-      const bred = Math.min(hul.width, hul.height) < 500 ? 168 : 228;
+      // (i turen er kuglen ved siden af Månen det, trinet handler om, så rammen er større, når der er plads)
+      const bred = tur?.kører() && hul.width > 700 && hul.height > 330 ? 310 : Math.min(hul.width, hul.height) < 500 ? 168 : 228;
       return { x: hul.left + 12, y: hul.top + 12, b: bred, h: Math.round(bred * 0.7) };
     };
     const samletPlads = (k, ud) => {
@@ -843,7 +871,7 @@ export default {
       for (const [c, a, b] of SOL_FARVER) c.lerpColors(a, b, 1 - g);
 
       // Rammen med Månen og kuglen
-      const visRamme = !inde && (samle > 0 || samleMål > 0);
+      const visRamme = !inde && (samle > 0 || samleMål > 0 || Boolean(tur?.visMånen()));
       ramme.hidden = !visRamme;
       hud.visible = visRamme;
       const rm = rammeMål();
@@ -871,7 +899,7 @@ export default {
         kuglen.sæt(lys);
         månen.gruppe.quaternion.copy(kamera.quaternion).multiply(MÅNE_DREJ);
         kuglen.gruppe.quaternion.copy(kamera.quaternion);
-        const del = samle >= 0.999 && samleMål === 1 ? TEKST.samletSlut
+        const del = samle === 0 ? '' : samle >= 0.999 && samleMål === 1 ? TEKST.samletSlut
           : samle < SAML_DELE.tre[0] ? TEKST.samleDele[0] : samle < SAML_DELE.andre[0] ? TEKST.samleDele[1] : TEKST.samleDele[2];
         if (del !== rammeDelVist) {
           rammeDelVist = del;
@@ -907,7 +935,8 @@ export default {
       sæt(navne.vesta, skærmPunkt(kloder.id === 'ceres' ? kloder.fraAU : kloder.prikAU, vestaSkærm), vejNavne && vestaSkærm.synlig);
       sæt(navne.ceres, skærmPunkt(kloder.prikAU, ceresSkærm), vejNavne && kloder.id === 'ceres' && ceresSkærm.synlig);
       for (const x of stedSkilte) {
-        const vis2 = navneTil && kloder.sted && !dyk.flyver() && TEKST.skilteVed[kloder.sted]?.includes(x.id) && kloder.stedAU(x.id, x.au);
+        const vis2 = navneTil && kloder.sted && !dyk.flyver() && !(slag.kører() && slag.tid() < 4) && // (først slaget, så navnene)
+          TEKST.skilteVed[kloder.sted]?.includes(x.id) && kloder.stedAU(x.id, x.au);
         sæt(x.e, vis2 ? skærmPunkt(x.au, x.skærm) : x.skærm, Boolean(vis2) && x.skærm.synlig);
         // Skiltene ved krateret og bjerget står over ringen, og bjergets under den ved Rheasilvia, så de ikke rammer hinanden
         if (vis2 && kloder.sted !== 'snemanden') { const under = x.id === 'toppen' && kloder.sted === 'rheasilvia'; x.e.classList.toggle('under', under); x.e.classList.toggle('over', !under); }
@@ -947,6 +976,22 @@ export default {
         const rm2 = rammeMål();
         tæller.style.transform = `translate(${rm2.x - vr.left}px, ${rm2.y - vr.top}px)`;
       }
+      // Turens trin 3: "Jupiter trækker her" ved de to mødesteder, og "Samme sted igen!" ved det tredje møde
+      mødeMærker.forEach((e, i) => {
+        const til = takt.tur && takt.del === 1 && mødeSteder[i].userData.sat;
+        const s = i === 0 && takt.møder.length > 2 ? TEKST.sammeSted : TEKST.trækker;
+        if (til && e.lastChild.textContent !== s) e.lastChild.textContent = s;
+        sæt(e, til ? skærmPunkt(mødeSteder[i].position, ringPunkt) : ringPunkt, til);
+      });
+      // Slaget og lupen (væk, når man forlader stedet)
+      if (slag.kører() && kloder.sted !== 'rheasilvia') slag.slut();
+      if (slag.opdater(spilDt, dyk.k / AU_KM) && !slagLyd && slag.tid() > slag.T_SLAG) { slagLyd = true; lyd.eksplosion(); }
+      slagNote.hidden = !slag.kører();
+      if (slag.kører()) dyk.øverst(slagNote);
+      if (lupe.vist() && kloder.sted !== 'occator') visLupe(false);
+      lupe.opdater(spilDt, verden.hul, vr);
+      spilDt = 0;
+      tur?.hvertBillede(dt);
       visDato();
     }
     let tidNu = 0;
@@ -958,6 +1003,33 @@ export default {
     const mørke = document.createElement('div');
     mørke.className = 'ob-mørke';
     vindue.append(mørke);
+    const slagNote = document.createElement('div');
+    slagNote.className = 'ab-afstand ab-slag';
+    slagNote.textContent = TEKST.slagetTegnet;
+    slagNote.hidden = true;
+    vindue.append(slagNote);
+
+    // ---------- Turen (A4, js/asteroider/tur.js) ----------
+    const pletAU = new THREE.Vector3(), pletSkærm = { x: 0, y: 0, synlig: false };
+    tur = lavAsteroideTur({
+      gåTil, sted: () => stedNu, dyk, kloder, vindue, overlag, tiden, vælgFænomen, fraLink, tekst: TEKST, mærke,
+      sorter: () => sorter,
+      sorterTil: (x, glid = false) => { stopTakt(); if (glid) sætSorter(x); else sorter = sorterMål = x; },
+      saml: () => { if (samleMål === 0 && bælte) samlKnap.handling(); },
+      samler: () => samleMål > 0,
+      samlet: () => samleMål === 1 && samle >= 0.999,
+      taktTur: startTaktTur,
+      taktKører: () => takt.kører,
+      slag: visSlaget,
+      lupe: () => visLupe(true),
+      rydEffekter: () => { slag.slut(); visLupe(false); },
+      begræns: (g) => kloder.begræns(g),
+      // Et element ved et sted på kloden (kun når stedet vender mod kameraet) og ved sydpolen
+      stilVed: (e, s, vis) => { const til = vis && kloder.stedAU(s, pletAU); sæt(e, til ? skærmPunkt(pletAU, pletSkærm) : pletSkærm, til && pletSkærm.synlig); },
+      stilSyd: (e, vis) => { if (vis) { kloder.sydpol(pletAU); skærmPunkt(pletAU, pletSkærm); } sæt(e, pletSkærm, vis && pletSkærm.synlig); },
+      // Scenen har fået en ny størrelse: billedet af bæltet passes ind igen (inde og ved kloderne styrer dyk.js)
+      stilKamera: () => { if (aktiv && !første && !dyk.aktiv() && !(flyvning && !takt.kører)) flyvTil({ ...blik(takt.kører ? 'takt' : stedNu), varighed: 0.5 }); },
+    });
 
     return {
       styring,
@@ -969,7 +1041,7 @@ export default {
         if (takt.kører && takt.pauset && t !== 'pause') taktDel(takt.del + 1); // ▶ går videre til næste del af takten
       },
       // Jupiters takt står som trin i bjælken: ‹, "Næste ›" (eller ↺ Forfra til sidst) og ✕
-      trin: () => (takt.kører ? { nr: takt.del, ialt: TAKT_DELE, næste: '', gå: taktDel, forfra: () => taktDel(0), stop: stopTakt } : null),
+      trin: () => (takt.kører && !takt.tur ? { nr: takt.del, ialt: TAKT_DELE, næste: '', gå: taktDel, forfra: () => taktDel(0), stop: stopTakt } : null),
       altid(dt) {
         if (første) {
           // Kameraet glider ind skråt oppefra (skallen har stillet det langt væk)
@@ -990,6 +1062,7 @@ export default {
       },
       opdater(dt, tid) {
         tidNu = tid;
+        spilDt += dt;
         dyk.drej(tid); // klippen drejer langsomt
         kloder.drej(dt); // kloden drejer om sig selv
         if (dyk.aktiv()) return; // inde i bæltet står tiden stille
@@ -1003,6 +1076,10 @@ export default {
       },
       stop() {
         aktiv = false;
+        tur.stop();
+        slag.slut();
+        lupe.stop();
+        slagNote.remove();
         kloder.stop();
         dyk.stop();
         navneLag.remove();
@@ -1043,6 +1120,12 @@ export default {
         // Jupiters takt: tilstand og spol (game-tid i små skridt)
         takt: () => ({ kører: takt.kører, del: takt.del, løber: takt.løber, møder: takt.møder.slice(), omgangeK: takt.omgangeK, omgangeJ: takt.omgangeJ, e: takt.e, tæller: tæller.textContent, tal: taktTal() }),
         startTakt,
+        // Turen (A4), slaget og lupen
+        tur: tur.test,
+        slag: { kører: slag.kører, tid: slag.tid, sætTid: slag.sætTid, start: visSlaget },
+        lupe: { vist: lupe.vist, vis: visLupe, sætTid: lupe.sætTid },
+        taktTur: () => takt.tur,
+        hurtigFrem: (s) => { for (let i = 0; i < s * 20; i++) if (takt.kører) kørTakt(0.05); },
         // Shaderens plads for asteroiderne ider på dagen dag (AU, ekliptikkens retninger): Bæltets egen vertex-kode
         // køres for hvert punkt og skriver pladsen i et billede med flydende tal (tests/asteroider.mjs sammenligner med Node)
         shaderPladser: (ider, dag) => shaderPladser(verden.renderer, bælte, ider, dag),

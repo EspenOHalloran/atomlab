@@ -6,7 +6,9 @@
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
 
-**Næste i Asteroidebæltet: A4 "Turen og eftersynet"** (jeres go 23. december 2026: "Ok til den sidste del af asteroidebæltet", prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
+**I gang (24. december 2026): Asteroidebæltet A4.** Turen er bygget på grenen `claude/asteroider-a4`, og eftersynet mangler ([prompt-asteroider-a4b.md](../prompt-asteroider-a4b.md)).
+
+**Asteroidebæltet, A4 "Turen og eftersynet"** (jeres go 23. december 2026: "Ok til den sidste del af asteroidebæltet", prompten står i [drejebogens](../drejebog-asteroidebaeltet.md) afsnit 17, ny session, Opus, xhigh). A3c "Ceres" er lavet 22. december (status prøve). Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).

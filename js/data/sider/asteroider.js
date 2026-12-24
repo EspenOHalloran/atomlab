@@ -413,6 +413,18 @@ export const TEKST = {
   noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
   stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km', occator: 'Occator: 92 km', cerealia: 'Salt', ahuna: 'Ahuna Mons: ca. 4 km højt' },
   skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'], occator: ['cerealia'], ahuna: ['ahuna'] },
+  // Turen (A4): skinnen, takten, ringene, slaget på Vesta og lupen under Occator (V5-V6, C10-C12)
+  samlTur: 'Saml dem alle',
+  skinne: { navn: 'Sortér efter banens størrelse', fra: 'Som de er nu', til: 'Efter banens størrelse' },
+  taktFartTur: '8 måneder i sekundet',
+  trækker: 'Jupiter trækker her',
+  sammeSted: 'Samme sted igen!',
+  sydpolen: 'Sydpolen',
+  pletRing: 'Den lyse plet',
+  slaget: 'Se slaget',
+  slagetTegnet: 'Slaget er tegnet. Ingen så det ske.',
+  underOccator: 'Se under krateret',
+  lupe: { titel: 'Et snit ned under krateret Occator: Saltvand ca. 40 km nede siver op gennem revner og bliver til salt', salt: 'Salt', saltvand: 'Saltvand', dybde: ['ca.', '40 km'], note: 'Tegnet efter Dawns målinger. Ingen har set saltvandet.' },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };
