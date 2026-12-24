@@ -982,6 +982,12 @@ export const ORDBOG = [
     former: ['anagram', 'anagrammet', 'anagrammer', 'anagrammerne'],
     tekst: 'Et ord eller en sætning, hvor bogstaverne er byttet rundt, fx "toner" og "noter". Før i tiden kunne en forsker gemme en opdagelse i et anagram og afsløre sætningen senere. Så kunne forskeren bevise at have vidst det først. Det gjorde Huygens i 1656.',
   },
+  // Curies bog, gåden "Følg strålingen" (C4, 24. december 2026). De samme ord som i bogen. Kilder: docs/fakta-videnskabsfolk/curie.md afsnit 3
+  {
+    id: 'begblende', ord: 'Begblende',
+    former: ['begblende', 'begblenden'],
+    tekst: 'En sort, tung malm med uran i. En malm er en sten, man kan få metal ud af. I 1898 fandt Marie og Pierre Curie to nye grundstoffer i begblende: polonium og radium. I dag hedder den også uraninit.',
+  },
   // Tychos bog, forløbet "Den nye stjerne" (T2, 19. november 2026, docs/drejebog-tycho.md afsnit 12, faktatjekket). Kun i
   // forløbets linje, så Kosmos' tekster om supernovaer ikke får prikker. Supernova: lysstærkere end 100 millioner sole
   // (vores udregning: type Ia topper ved absolut størrelse ca. -19,3, ca. 4 milliarder sole, og en kæmpestjerne, der falder
