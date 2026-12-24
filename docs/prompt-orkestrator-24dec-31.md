@@ -18,23 +18,25 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 - **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
-## Kører (kl. ca. 08.50)
+## Kører (kl. ca. 09.17)
 - **Solsystemet · Stå i Danmark:** session_01VDmQu9e5pf6u91evqEEMYi, `claude/aarstider-danmark-2`. Alt er pushet, og den venter på sine sidste tests før PR.
 - **Måner · Huygens-sonden til alle:** session_01VDmQuASkiNCzZb3g6TAHQB, `claude/huygens-blender-3`. Er bedt om også at tjekke turen på et langsomt net.
-- **Forløb · Introturen, drejebogen:** session_01VDmQuAcrRr45nNokb5yYvi, `claude/introtur-drejebog`, [prompten](prompt-introtur-1.md). Når den er færdig: Vis det samlede billede fra `docs/introtur/`, de vigtigste valg og Blender-listen i chatten, og stil spørgsmålene ét ad gangen. **Byg ikke før brugerens go.**
+- **Molekyler · Ilds bord fra Blender (2):** session_01VDmQuBF3HtEze8mHJg2YgS, `claude/ild-blender` (xhigh). Nr. 80. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
+- **Færdig:** Introturens drejebog (#979, [drejebogen](drejebog-introtur.md)). Billederne er vist for brugeren kl. ca. 09.14.
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Ilds bord fra Blender, session 2:** `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Nr. 80. Sig til sessionen, at erfaringen om langsomt net fra #975 også kan gælde her. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
+1. **Introturens byggetrin 1** ([prompten](prompt-introtur-2.md), Opus, xhigh): på den første frie plads, **men først når brugeren har svaret ja** på spørgsmål 1 nedenfor. Derefter de næste byggetrin og løftene (supernovaens sky i kode, så hylden i Blender).
 2. **Bohr B7** ([prompten](prompt-bohr-8.md), Opus, high), og så B8. Den kan få brug for et domæne: Bed om det med `update_environment`, når brugeren er til stede.
 3. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
-4. **Introturens byggetrin og Blender-løft**, når brugeren har sagt go til drejebogen. De går foran resten af køen.
+4. *(Flyttet til nr. 1.)*
 5. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
 6. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.
-7. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
+7. **Nødløsningen, når modulet er langsomt:** `js/kvante/baenk.js`, `js/lys/bord.js` og bordet i `js/strom/` henter måske modulet med `import()`, før uret i `js/blender/hent.js` starter, så den gamle model aldrig kommer frem på et langsomt net. Set i koden af Huygens-sessionen (de to første), ikke afprøvet. Ret det som `MODUL_S` i Huygens, helst ét sted i `js/blender/hent.js`, men ikke samtidig med Ilds bord. Lille opgave, Opus, high.
+8. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
 - **Prøvelisten:** Næste ledige nummer er 81.
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
-1. Spørgsmålene i introturens drejebog, når den er klar.
+1. **Introturen:** "Skal byggetrin 1 startes, så turen begynder med stearinlyset og først afslører svaret til sidst?" Stillet af (30) kl. ca. 09.14 (anbefaling: ja). Så de fire andre i [drejebogen](drejebog-introtur.md) ("Spørgsmål til jer"), ét ad gangen. Skriv svarene ind i drejebogen.
 2. **To lukkede domæner** (haster ikke): `nbarchive.ku.dk` og `www.marxists.org`.
 
 ## Husk
