@@ -45,6 +45,7 @@ const SKRÅ = 0.7; // så meget kommer Huygens fra siden pr. km, den falder
 // Alle får sonden fra Blender (huygens-blender.js). De enkle former i nedtur.js er nødløsningen, hvis den ikke kan hentes, og ?huygens=gammel viser
 // dem altid og henter intet (til at sammenligne, tests/vaerktoejer/huygens-billeder.mjs)
 const VIL_HAVE = new URLSearchParams(location.search).get('huygens') !== 'gammel';
+const MODUL_S = 5; // så længe må modulet til sonden højst være om at komme (sekunder)
 const SYNSVINKEL = 40; // grader lodret (samme som i scene3d.js)
 // Under faldskærmen: kameraet ser skråt ned på Huygens, så jorden kan ses bag den (og faldskærmen er med)
 const JORDEN_STEN_ID = ['stor', 'lille'];
@@ -128,16 +129,21 @@ export default {
     // Imens står tiden stille, så turen først går i gang, når sonden kan ses (også hvis man trykker "Slip Huygens" imens)
     let hentning = null;
     let fremme = true;
+    let modulUr = null;
     if (VIL_HAVE) {
       const vis = (til) => { fremme = til; huygens.vis(til); nedtur.vis(til); };
       vis(false);
+      // Ventetiden i js/blender/hent.js begynder først, når modulet er kommet. Er det selv for længe om det, kommer den gamle sonde frem og bliver,
+      // for "Næste ›" i turen venter kun 6 sekunder (VISER_I i js/forloeb.js) og gik ellers videre til trin 2 uden en sonde
+      modulUr = setTimeout(() => { modulUr = null; vis(true); }, MODUL_S * 1000);
       import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE }) => {
-        if (!aktiv) return;
+        if (!aktiv || modulUr === null) return;
+        clearTimeout(modulUr);
         hentning = lavHentHuygens({
           klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
         });
         hentning.åbn();
-      }).catch((fejl) => { console.warn('Sonden fra Blender kunne ikke hentes:', fejl); vis(true); });
+      }).catch((fejl) => { clearTimeout(modulUr); console.warn('Sonden fra Blender kunne ikke hentes:', fejl); vis(true); });
     }
     // Billedet fra jorden (trin 3) og Cassinis modtagere (trin 4)
     const jordbillede = lavJordbillede({
@@ -531,6 +537,7 @@ export default {
       },
       stop() {
         aktiv = false;
+        clearTimeout(modulUr);
         hentning?.luk();
         huygens.ny?.stop();
         visFalder(false);

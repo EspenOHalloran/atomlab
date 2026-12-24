@@ -14,7 +14,7 @@ const vent = (side, f) => side.waitForFunction(f, null, { timeout: 60000, pollin
 const har = (l, navne) => navne.every((n) => l.includes(n));
 
 // gammel: med ?huygens=gammel. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
+async function åbn(valg, { tur = false, gammel = false, bryd = null, langsom = null } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { 'land-med-huygens': { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -28,7 +28,7 @@ async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) 
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
-  await side.goto(`${ADRESSE}/?test${gammel ? '&huygens=gammel' : ''}#solsystem:landhuygens`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&huygens=gammel' : ''}${tur ? '&forloeb=land-med-huygens#solsystem' : '#solsystem:landhuygens'}`);
   await vent(side, () => window.atomlabTest?.solsystem?.fænomen?.()?.scenen);
   if (!langsom) await vent(side, () => atomlabTest.solsystem.fænomen().fremme());
   await side.evaluate(async () => {
@@ -203,7 +203,26 @@ async function langsom() {
   await l.luk();
 }
 
-await Promise.all([gammelOgNy(), (async () => { await langsom(); await tablet(); await rolig(); await brudt(); })()]);
+// Modulet selv er langsomt, og man trykker "Næste ›" igen og igen i turen. Trin 1 må ikke gå videre, før der er en sonde at se
+async function langsomtModul() {
+  const l = await åbn(PC, { tur: true, langsom: '**/huygens-blender.js' });
+  await vent(l.side, () => F().kører());
+  const set = [];
+  for (let i = 0; i < 40; i++) {
+    const nu = await l.side.evaluate(() => { document.querySelector('#solsystem [data-nav="næste"]')?.click(); return { fremme: F().fremme(), trin: F().trin(), fase: F().fase(), enkle: dele().enkle }; });
+    set.push(nu);
+    if (nu.trin !== 'slip' || nu.fase === 'så') break;
+    await l.side.waitForTimeout(300);
+  }
+  const uset = set.filter((n) => !n.fremme && (n.trin !== 'slip' || n.fase === 'så')), sidst = set[set.length - 1];
+  l.giv();
+  await l.side.waitForTimeout(1500);
+  const efter = await l.side.evaluate(() => ({ ny: F().blender(), fremme: F().fremme() }));
+  tjek('er modulet langsomt, kommer den gamle sonde frem, før "Næste ›" i turen går videre, og den bliver, når modulet kommer', set.length > 3 && !uset.length && sidst.fremme && efter.fremme && efter.ny === null, JSON.stringify([set.length, uset[0], sidst, efter]));
+  await l.luk();
+}
+
+await Promise.all([gammelOgNy(), langsomtModul(), (async () => { await langsom(); await tablet(); await rolig(); await brudt(); })()]);
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

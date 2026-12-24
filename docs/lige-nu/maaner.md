@@ -12,6 +12,7 @@
 **24. december 2026: Alle får Huygens-sonden fra Blender** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle").
 - **Skiftet:** Uden noget i adressen er det den nye sonde. `?huygens=gammel` viser de enkle former, som også er nødløsningen, hvis filen ikke kan hentes.
 - **Cassini gløder ikke længere,** hverken her eller i "Under isen": Farverne er mørkere og mere matte. Før og efter: [billedet](../blender-proeve/huygens-cassini.jpg).
+- **Et langsomt net:** Kommer modulet ikke på 5 sekunder, vises den gamle sonde. Før kunne "Næste ›" gå videre til trin 2 uden en sonde.
 - **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
 - **Set, ikke rettet:** Vinket i trin 2 siger "Huygens' kamera nederst i hjørnet", men kameraet står midt på venstre kant.
 - Dommen og tallene: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
