@@ -27,6 +27,9 @@ export const DETALJE = {
   europa: { høj: 0.10, s: [1.7, 6.1], a: [23, 131], s3: 21.7, a3: 67, middel: 0.4628 },
   enceladus: { høj: 0.04, s: [1.9, 6.7], a: [17, 109], s3: 23.9, a3: 53, middel: 0.4322 },
   titan: { høj: 0.06, s: [1.3, 4.6], a: [31, 143], middel: 0.254 },
+  // Stå på Mars ved Jezero (24. december 2026, js/solsystem/landskab.js): sand i lave bølger og kantet grus. Ingen støj langt
+  // ude (dér har landskabet sit eget foto). mappe: flisen ligger hos Mars' andre lag.
+  jezero: { høj: 0.05, s: [1.7, 5.6], a: [19, 127], middel: 0.3551, mappe: 'landskab' },
 };
 
 // Det, grafiktrinnet giver: antal størrelser, skridt mod Solen i den lille og den store, forskydning, flisens punkter og
@@ -51,7 +54,7 @@ export const kunStoej = (måne, trin = DETALJE_TRIN()) => trin.langt === 'stoej'
 // Titan: ingen skygger i det små (lyset kommer fra hele den disede himmel, L4)
 export const detaljeTrin = (måne) => { const t = DETALJE_TRIN(); return måne === 'titan' ? { ...t, skridt: [0, 0] } : t; };
 
-export const detaljeFil = (måne, trin = DETALJE_TRIN()) => `maaner-landskab/${måne}-detalje${trin.str === 1024 ? '' : `-${trin.str}`}.png`;
+export const detaljeFil = (måne, trin = DETALJE_TRIN()) => `${DETALJE[måne].mappe ?? 'maaner-landskab'}/${måne}-detalje${trin.str === 1024 ? '' : `-${trin.str}`}.png`;
 
 const tal = (x) => x.toFixed(5);
 const drej = (a) => { const r = (a * Math.PI) / 180; return `mat2(${tal(Math.cos(r))}, ${tal(Math.sin(r))}, ${tal(-Math.sin(r))}, ${tal(Math.cos(r))})`; };

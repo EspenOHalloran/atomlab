@@ -193,9 +193,10 @@ const LANDSKAB = {
   ],
   // M8b: Perseverances stop fra mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json (randen: sol 1301,
   // landingsstedet: Octavia E. Butler Landing). Ved randen kigger man mod øst, så man lander om eftermiddagen med Solen i
-  // ryggen (om morgenen kigger man lige mod Solen, og relieffet forsvinder).
+  // ryggen (om morgenen kigger man lige mod Solen, og relieffet forsvinder). Kl. 15.30 og ikke senere: Skråningen bag én
+  // stiger 9 m på de første 20 m, så kl. 16.30 lå over halvdelen af jorden foran én i dens skygge (regnet i højdekortet).
   jezero: [
-    { id: 'randen', navn: 'Ved randen', knap: 'Gå til randen', bredde: 18.46946748, længde: 77.29304719, blik: 95, tid: 16.5,
+    { id: 'randen', navn: 'Ved randen', knap: 'Gå til randen', bredde: 18.46946748, længde: 77.29304719, blik: 95, tid: 15.5,
       titel: 'Ved randen af Jezero', tekst: 'Du står på randens inderside, ca. 500 m højere end landingsstedet. Mod øst ligger deltaet og bag det hele krateret.' },
     { id: 'landing', navn: 'Landingsstedet', knap: 'Gå til landingsstedet', bredde: 18.44462715, længde: 77.45088572, blik: 270, tid: 7.5,
       titel: 'Hvor Perseverance landede', tekst: 'Her landede Perseverance 18. februar 2021. Mod vest ligger deltaets front, ca. 2-3 km væk. Drej hovedet med fingeren eller musen.',

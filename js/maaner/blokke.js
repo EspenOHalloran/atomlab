@@ -31,6 +31,9 @@ export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
   enceladus: { antal: [500, 1000], r: 55, d: [0.2, 1.8], hæld: 1.5, flad: [0.35, 0.85], form: 'rund', farve: [0.95, 0.97, 1.0], farve2: [0.86, 0.93, 1.04], lys: 0.95, kontakt: 0.3, tekstur: 0.8, straale: 'glat' },
   titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35, straale: 'lodret' },
+  // Stå på Mars ved Jezero (24. december 2026): mange kantede sten på 3-20 cm og få over 50 cm, som på Perseverances fotos.
+  // Skarpe skygger. Farven er lineær (gråbrun, nogle lysere), og lyset er jordens (BLOK_LYS_MARS i landskab.js).
+  jezero: { antal: [1500, 3000], r: 55, d: [0.035, 1.0], hæld: 1.55, flad: [0.4, 0.85], form: 'kantet', farve: [0.098, 0.072, 0.054], farve2: [0.2, 0.143, 0.1], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21] },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -443,9 +446,9 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const T = BLOKKE_TRIN();
   const gruppe = new THREE.Group();
   gruppe.scale.setScalar(0.001); // (blokkene i m, landskabet i km)
-  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
+  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, frigivKort() {}, lavKort() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
   const titan = m === 'titan';
-  const r = frø(m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303);
+  const r = frø(B.frø?.[0] ?? (m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303));
   // Former: otte pr. måne, hver i flere opløsninger (NIVEAUER, LOD: Måner · Rundere sten, 15. december 2026). Hver blok
   // strækkes, gøres flad og drejes for sig, så ingen to er ens, og får det niveau, der passer til, hvor stor den er på
   // skærmen (fordel): Trekanternes kanter på omridset højst ca. KANT_PX skærmpixel (omkredsen π · P er ca. 5 · (d + 1)
@@ -469,12 +472,13 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   mål.depthTexture.minFilter = mål.depthTexture.magFilter = THREE.LinearFilter;
   // (kortet laves i grafikkortet med det samme og tømmes: En sampler2DShadow uden en dybdetekstur bag sig får WebGL til at
   // afvise hele tegningen, så landskabet manglede under landingen, til kortet var regnet første gang)
-  {
+  const tøm = (kort) => {
     const før = renderer.getRenderTarget();
-    renderer.setRenderTarget(mål);
+    renderer.setRenderTarget(kort);
     renderer.clear(false, true, false);
     renderer.setRenderTarget(før);
-  }
+  };
+  tøm(mål);
   const BOKS = titan ? 22 : 58; // m: halv bredde af det store felt
   const DYBDE = 60; // m langs strålen for hele dybden (16 bit: ca. 1 mm)
   const NÆR = titan ? 5 : 12; // m: halv bredde af det nære felt (Normal 1,2 cm pr. pixel, Høj 0,6 cm)
@@ -485,12 +489,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   målSten.depthTexture = new THREE.DepthTexture(målSten.width, målSten.height, THREE.UnsignedShortType);
   målSten.depthTexture.compareFunction = THREE.LessEqualCompare;
   målSten.depthTexture.minFilter = målSten.depthTexture.magFilter = THREE.LinearFilter;
-  {
-    const før = renderer.getRenderTarget();
-    renderer.setRenderTarget(målSten);
-    renderer.clear(false, true, false);
-    renderer.setRenderTarget(før);
-  }
+  tøm(målSten);
   const stenU = { uLysMat: { value: new THREE.Matrix4() } };
   const skyggeStenMat = new THREE.ShaderMaterial({ uniforms: stenU, vertexShader: STEN_VERTEX, fragmentShader: SKYGGE_FRAGMENT, side: THREE.DoubleSide, colorWrite: false });
   const stenScene = new THREE.Scene();
@@ -696,8 +695,8 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
     lagt = 0;
     const op = new THREE.Vector3(0, 1, 0), nn = new THREE.Vector3(), drej = new THREE.Quaternion();
     const tæller = new Array(VARIANTER).fill(0);
-    const rr = frø(m === 'europa' ? 7 : m === 'enceladus' ? 8 : 9);
-    const rt = frø(m === 'europa' ? 17 : m === 'enceladus' ? 18 : 19); // (farvetonen: for sig, så blokkene ligger, hvor de lå)
+    const rr = frø(B.frø?.[1] ?? (m === 'europa' ? 7 : m === 'enceladus' ? 8 : 9));
+    const rt = frø(B.frø?.[2] ?? (m === 'europa' ? 17 : m === 'enceladus' ? 18 : 19)); // (farvetonen: for sig, så blokkene ligger, hvor de lå)
     const pr = Math.floor(maks / steder.length);
     for (const [sø, sn] of steder) {
       let lagtHer = 0;
@@ -870,6 +869,10 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   }
   return {
     gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
+    // Skyggekortene ud af grafikkortet og ind igen (Stå på Mars slipper alt, når man letter). Ind: tømt med det samme, ellers
+    // afviser WebGL tegningen (se tøm ovenfor).
+    frigivKort() { mål.dispose(); målSten.dispose(); },
+    lavKort() { tøm(mål); tøm(målSten); },
     test: () => ({ antal: lagt, kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
     // Kun til tests: hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt). Dybden
     // kan ikke læses direkte, så kortet tegnes af i et billede: sort, hvor der er tegnet noget (dybden er under 1).

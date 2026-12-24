@@ -24,6 +24,8 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { ØJE, LAG_GLSL, netVertex, lavKerne } from './landskab-kerne.js';
+import { detaljeHoved, detaljeFragment, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from '../maaner/detalje.js';
+import { lavBlokke, BLOKKE_TRIN } from '../maaner/blokke.js';
 
 const R = 3396190; // m: den kugle, USGS' kort er lavet til
 export { ØJE }; // (fra den fælles motor, landskab-kerne.js)
@@ -61,6 +63,10 @@ const MAKS = 150000; // m: så langt ud går nettet
 // langsommere med alt, og det kan ikke måles på tabletten i skyen). Holder Tab A11 60 billeder i sekundet med ?maal,
 // kan de slås til på tablet ved at sætte STEN_FULD til true.
 const STEN_FULD = !LAV_KVALITET;
+// Lyset, den solbeskinnede jord kaster op på stenenes sider ved Jezero (Gale 0,22 i shaderen)
+const STEN_FRA_JORD = 0.34;
+// Stenene i 3D ligger ud til 55 m (BLOKKE.jezero). Mellemlagets sten begynder først herfra (m).
+const MELLEM_FRA = 46;
 
 // ---------- Himlen (fælles for himlen, disen i landskabet og månerne) ----------
 export const HIMMEL_GLSL = /* glsl */ `
@@ -105,7 +111,7 @@ export const HIMMEL_GLSL = /* glsl */ `
 
 // Nettets vertex-shader (den fælles i landskab-kerne.js) med stenenes klynger: grov støj, regnet her i punkterne, for
 // den skifter kun over meter
-const VERTEX = netVertex({
+const lavVertex = (J) => netVertex({
   R,
   hoved: /* glsl */ `
   varying float vKlynge;   // stenenes klynger (grov støj, regnet her i punkterne, for den skifter kun over meter)
@@ -114,11 +120,77 @@ const VERTEX = netVertex({
     vec2 i = floor(p), f = fract(p);
     vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(mix(hashV(i), hashV(i + vec2(1, 0)), u.x), mix(hashV(i + vec2(0, 1)), hashV(i + vec2(1, 1)), u.x), u.y);
-  }`,
-  ekstra: 'vKlynge = polar.y < 60.0 ? stoejV(en * 0.19) * 0.6 + stoejV(en * 0.7 + 3.1) * 0.4 : 0.5;',
+  }${J ? detaljeHoved('jezero', J.trin) + DETALJE_VERTEX_HOVED : ''}`,
+  ekstra: `vKlynge = polar.y < 60.0 ? stoejV(en * 0.19) * 0.6 + stoejV(en * 0.7 + 3.1) * 0.4 : 0.5;${J ? DETALJE_VERTEX : ''}`,
 });
 
-const FRAGMENT = /* glsl */ `
+// ---------- Jezero tæt på (24. december 2026, docs/prompt-mars-jord.md) ----------
+// Flisen med sand og grus (js/maaner/detalje.js, billeder/solsystem/lav_detalje.py) og klippepladerne: et net af plader med
+// uens form (celler), der hænger sammen i felter. Hver plade har sin højde, og sandet ligger i bløde bakker hen over dem, så
+// nogle er helt fri, og andre kun stikker lidt op. Kanten falder ned mod revnen, og en højere naboplade mod Solen kaster
+// skygge (regnet, ingen opslag). Felterne følger fotoet fra kredsløb: Klippe er lysere end mørkt sand.
+// plader(en, f, fod, solT, solN, w) fylder pDel (hvor meget klippe), pG (hældningen), pSk, pAO og pAlb (lysere end sandet).
+// solT: Solens retning langs jorden (øst, op, syd), solN: på tværs af den.
+const PLADE = 0.72; // m: ca. én plade
+const PLADER_GLSL = /* glsl */ `
+  float pDel, pSk, pAO, pAlb;
+  vec2 pG;
+  void plader(vec2 en, float f, float fod, vec3 solT, float solN, float w) {
+    pDel = 0.0; pSk = 1.0; pAO = 1.0; pAlb = 1.0; pG = vec2(0.0);
+    float vis = (1.0 - smoothstep(0.1, 0.32, fod)) * w;
+    if (vis <= 0.0) return;
+    float felt = smoothstep(0.47, 0.66, stoej(en * 0.16 + 3.7) * 0.72 + stoej(en * 0.55) * 0.28 + (f - 0.5) * 0.7);
+    if (felt <= 0.0) return;
+    vec2 q = en / ${PLADE.toFixed(2)} + 0.45 * vec2(stoej(en * 1.7), stoej(en * 1.7 + 9.7)) + 0.09 * vec2(stoej(en * 9.0), stoej(en * 9.0 + 4.4));
+    vec2 ci = floor(q), qf = q - ci, r1 = vec2(9.0), r2 = vec2(9.0);
+    vec4 a1 = vec4(0.5), a2 = vec4(0.5);
+    float d1 = 99.0, d2 = 99.0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 c = vec2(float(i), float(j));
+      vec4 a = hash4(ci + c);
+      vec2 r = c + 0.1 + 0.8 * a.xy - qf;
+      float d = dot(r, r);
+      if (d < d1) { d2 = d1; r2 = r1; a2 = a1; d1 = d; r1 = r; a1 = a; }
+      else if (d < d2) { d2 = d; r2 = r; a2 = a; }
+    }
+    vec2 ud = normalize(r2 - r1 + 1e-5);
+    float e = dot(0.5 * (r1 + r2), ud) * ${PLADE.toFixed(2)};     // m til kanten mod nabopladen
+    float sand = 0.034 * stoej(en * 0.8 + 1.3) + 0.024 * stoej(en * 3.1);
+    float h1 = felt * (0.018 + 0.06 * a1.z) - sand, h2 = felt * (0.018 + 0.06 * a2.z) - sand; // m over sandet
+    float rev = 0.006 + 0.035 * a1.w * a2.w;                      // revnens halve bredde
+    float inde = smoothstep(rev * 0.6, rev + 0.012 + 0.5 * fod, e);
+    pDel = vis * inde * smoothstep(0.0, 0.008, h1);
+    float o1 = max(h1, 0.0), o2 = max(h2, 0.0);
+    pG = (-ud * min(o1 / 0.03, 1.3) * (1.0 - smoothstep(rev, rev + 0.045, e)) + (a1.xy - 0.5) * 0.2) * pDel;
+    float ls = max(length(solT.xz), 1e-3);
+    float dn = dot(ud, vec2(solT.x, -solT.z) / ls);
+    float sl = (o2 - o1 * inde) * min(ls / max(solN, 0.04), 8.0) * max(dn, 0.0); // skyggens længde på tværs af kanten
+    pSk = 1.0 - vis * smoothstep(-0.006, 0.008, sl - e);
+    pAO = 1.0 - vis * 0.6 * (1.0 - smoothstep(0.0, rev + 0.03, e)) * smoothstep(0.0, 0.02, max(o1, o2));
+    pAlb = mix(1.0, 1.18 + 0.34 * a1.w, pDel);
+  }`;
+// Lyset på stenene i 3D (js/maaner/blokke.js): som på jorden, med landskabets skygge i lag 0 og lyset, som den
+// solbeskinnede jord kaster op på siderne, så skyggesiden ikke er sort
+const BLOK_HOVED_MARS = /* glsl */ `
+  ${LAG_GLSL}
+  ${HIMMEL_GLSL}
+  uniform sampler2D tS0, tA0;
+  uniform float uAO, uSkygger;
+  uniform vec2 uSted;`;
+const BLOK_LYS_MARS = /* glsl */ `
+  vec3 blokLys(vec3 n, vec3 rel, vec3 V, float sk, vec3 farve) {
+    vec2 u0 = lagUV(bH0, uSted + vec2(rel.x, -rel.z));
+    float skJ = mix(1.0, texture2D(tS0, u0).r, uSkygger);
+    float ao = texture2D(tA0, u0).r;
+    ao = mix(1.0, ao * ao, uAO);
+    float i = max(dot(n, uSol), 0.0), ev = max(dot(n, V), 0.0);
+    float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3);
+    vec3 s = sollys();
+    return farve * (s * lys * skJ * sk + himmellys() * (0.55 + 0.45 * n.y) * ao + s * max(uSol.y, 0.0) * ${STEN_FRA_JORD.toFixed(2)} * (1.0 - n.y) * mix(0.3, 1.0, skJ));
+  }`;
+
+// J: null ved Gale (teksten er som før 24. december 2026) eller { trin, sten3d, glsl } ved Jezero (flisen, pladerne og stenene)
+const lavFragment = (J) => /* glsl */ `
   uniform sampler2D tF0, tF1, tF2, tF3;   // fotos (grå, 0,5 = lagets middel)
   uniform vec4 bF3;                        // lag 3's foto har sine egne grænser
   uniform sampler2D tS0, tS1, tS2, tS3;   // skyggekort (1 = i sol)
@@ -194,7 +266,8 @@ const FRAGMENT = /* glsl */ `
     p = (c + 0.25 + 0.5 * a.xy) * str;
     float r = mix(rMin, rMaks, b.x * b.x);                        // potenslov: få store
     if (length(p - uSted) < r + 1.2) return false;               // ingen sten, hvor man står
-    if (uRover.w > 0.0 && length(p - uRover.xy) < r + uRover.z) return false; // og ikke under roveren
+    if (uRover.w > 0.0 && length(p - uRover.xy) < r + uRover.z) return false; // og ikke under roveren${J?.sten3d ? `
+    if (length(p - uSted) < ${MELLEM_FRA.toFixed(1)}) return false; // (her er stenene i 3D)` : ''}
     float op = uStenArt > 0.5 ? 0.8 + 0.5 * a.w : 0.5 + 0.4 * a.w; // Gale: flade plader, Jezero: højere sten
     rad = vec3(r, r * (0.55 + 0.45 * b.y), r * op);
     rv = normalize(b.zw - 0.5 + 1e-3);
@@ -252,7 +325,14 @@ const FRAGMENT = /* glsl */ `
     }
     return -1.0;
   }
+#endif${J ? `
+#ifndef STEN_FULD
+  uniform vec3 uKam;
 #endif
+  ${detaljeHoved('jezero', J.trin)}
+  ${detaljeFragment(J.trin)}
+  ${J.glsl}
+  ${PLADER_GLSL}` : ''}
   void main() {
     vec2 en = vEN;
     float fod = max(length(fwidth(en)), 0.02); // m pr. skærmpixel
@@ -283,7 +363,7 @@ const FRAGMENT = /* glsl */ `
     float dH = length(tilOje);
     float pa = length(fwidth(normalize(vRel - uKam))); // radianer pr. pixel
     float kOje = uKamOp / max(dH, 0.01);
-    bool mellem = uMellem > 0.5 && dH > 1.0 && dH < 250.0 && uKamOp < 50.0;
+    bool mellem = uMellem > 0.5 && dH > ${J?.sten3d ? (MELLEM_FRA - 2).toFixed(1) : '1.0'} && dH < 250.0 && uKamOp < 50.0;
     if (mellem && dH < 70.0 && 0.5 > 3.0 * dH * pa) {
       vec2 w = tilOje / dH;
       vec3 nr; vec4 bb;
@@ -305,7 +385,8 @@ const FRAGMENT = /* glsl */ `
     float stenAlb = 1.0, stenGraa = 0.0, stenSk = 1.0, stenH0 = 0.0;
     vec2 stenN = vec2(0.0);
     float naer = 1.0 - smoothstep(0.012, 0.09, fod); // (til gruset)
-    float jez = step(0.5, uStenArt);
+    float jez = step(0.5, uStenArt);${J?.sten3d ? `
+#if 0 // (stenene er i 3D og gruset i flisen)` : ''}
     if (uNaer > 0.5 && stenU < 0.0 && fod < 0.16 + 0.3 * jez) {
       float klynge = smoothstep(0.3, 0.8, vKlynge + (f - 0.5) * 1.2);
       vec2 solV = vec2(uSol.x, -uSol.z);
@@ -319,7 +400,8 @@ const FRAGMENT = /* glsl */ `
       for (int li = 0; li < 2; li++) { // (tablet: uden de små sten)
         int lag = li * 2;
 #endif
-        if (lag == 2 && jez < 0.5) break;
+        if (lag == 2 && jez < 0.5) break;${J ? `
+        if (lag > 0) break; // (Jezero: kun de store malede sten, gruset er i flisen og klippen i plader())` : ''}
         float str = lag == 0 ? 0.9 : lag == 1 ? 0.28 : 1.8;     // cellernes størrelse (m)
         float vis = 1.0 - smoothstep(0.06, 0.16, fod / str);    // til ca. 6-16 pixel pr. celle
         if (vis <= 0.0) continue;
@@ -378,12 +460,24 @@ const FRAGMENT = /* glsl */ `
       }
       n = normalize(n + vec3(stenN.x, 0.0, -stenN.y));
       stenH0 = stenH;
-    }
+    }${J?.sten3d ? `
+#endif` : ''}
     if (stenU >= 0.0) { naer = 0.0; n = stenNrm; }
-    float korn = stoej(en * 40.0) * 0.6 + stoej(en * 113.0) * 0.4;
+${J ? `    // Jorden tæt på: flisen (sand og grus) og klippepladerne. Solens retning regnes i forhold til jordens hældning, så de små
+    // skygger også passer på skråningen ved randen.
+    float solN = dot(n, uSol);
+    vec3 solT = uSol - n * solN;
+    float wJord = uNaer * (stenU < 0.0 && stenH0 <= 0.0 ? 1.0 : 0.0);
+    detaljer(en, fod, length(uKam - vRel), vec3(solT.x, max(solN, 0.0), solT.z), wJord);
+    plader(en, f, fod, solT, solN, wJord);
+    float flise = mix(0.85, 0.4, pDel); // (mindre grus på klippen)
+    rel *= stenAlb * pAlb * (1.0 + 0.3 * dB * flise);
+    stenGraa = max(stenGraa, max(0.3 * pDel, 0.45 * smoothstep(0.2, 0.6, dB)));
+    n = normalize(n + vec3(-dG.x * flise - pG.x, 0.0, dG.y * flise + pG.y));
+` : `    float korn = stoej(en * 40.0) * 0.6 + stoej(en * 113.0) * 0.4;
     rel *= mix(1.0, 0.8 + 0.4 * korn, naer) * stenAlb;
     n = normalize(n + naer * 0.12 * vec3(korn - 0.5, 0.0, stoej(en * 40.0 + 5.0) - 0.5));
-    // Farven: mørkt sand er gråbrunt, lys sten og støv rødbrune (lysstyrken fra fotoet), og Viking-kortet giver en
+`}    // Farven: mørkt sand er gråbrunt, lys sten og støv rødbrune (lysstyrken fra fotoet), og Viking-kortet giver en
     // svag tone fra egn til egn (ca. 10 km)
     vec3 viking = textureLod(tFarve, lagUV(bFarve, en), 4.0).rgb;
     vec3 tone = viking / max(dot(viking, vec3(0.3, 0.59, 0.11)), 1e-3) / vec3(1.42, 0.88, 0.62);
@@ -419,7 +513,10 @@ const FRAGMENT = /* glsl */ `
     }
     ao = mix(1.0, ao * ao, uAO);
     sk = mix(1.0, sk, uSkygger) * stenSk;
-    // Roverens skygge (4 opslag i dens skyggekort fra Solen) og mindre lys fra himlen lige under den
+${J ? `    sk *= mix(0.2, 1.0, dSk) * mix(0.12, 1.0, pSk)${J.sten3d ? ' * blokSkygge(vRel, 0.01)' : ''};
+    ao *= mix(1.0, dAO, 0.7) * pAO;
+#if 0 // (roveren står kun i Gale: ét billede mindre i shaderen)
+` : ''}    // Roverens skygge (4 opslag i dens skyggekort fra Solen) og mindre lys fra himlen lige under den
     if (uRover.w > 0.0) {
       vec4 lp = uRoverM * vec4(vRel, 1.0);
       vec3 l = lp.xyz * 0.5 + 0.5;
@@ -433,7 +530,8 @@ const FRAGMENT = /* glsl */ `
       }
       ao *= mix(0.45, 1.0, smoothstep(0.9, 2.3, length(en - uRover.xy)));
     }
-#ifdef STEN_FULD
+${J ? `#endif
+` : ''}#ifdef STEN_FULD
     if (mellem && stenU < 0.0 && sk > 0.02 && uSol.y > 0.03 && dH < 150.0) {
       vec2 solV2 = vec2(uSol.x, -uSol.z);
       float lv = max(length(solV2), 1e-4);
@@ -452,7 +550,7 @@ const FRAGMENT = /* glsl */ `
     float lys = mix(i, 2.0 * i / (i + ev + 0.05), 0.3); // mat støv og sten (Lambert og lidt Lommel-Seeliger)
     vec3 ud = c * (sollys() * lys * sk + himmellys() * (0.55 + 0.45 * n.y) * ao);
     // Sten: lyset, som den solbeskinnede jord kaster op på siderne (ellers er skyggesiden næsten sort)
-    if (stenU >= 0.0 || stenH0 > 0.0) ud += c * sollys() * max(uSol.y, 0.0) * 0.22 * (1.0 - n.y);
+    if (stenU >= 0.0 || stenH0 > 0.0) ud += c * sollys() * max(uSol.y, 0.0) * ${J ? STEN_FRA_JORD.toFixed(2) : '0.22'} * (1.0 - n.y);
     // Dis: luften mellem kameraet og stedet (optisk dybde efter skalahøjden)
     float L = length(vRel);
     float hm = uKamH + 0.5 * vRel.y;
@@ -529,7 +627,16 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
     tFarve: { value: tom }, bFarve: { value: new THREE.Vector4(0, 0, 1, 1) }, bF3: { value: new THREE.Vector4(0, 0, 1, 1) },
     uRover: { value: new THREE.Vector4() }, tRover: { value: hvid }, uRoverM: { value: new THREE.Matrix4() }, uRoverPx: { value: 1 / 1024 },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, fragmentShader: FRAGMENT, defines: STEN_FULD ? { STEN_FULD: '' } : {} });
+  // Jezero: flisen og stenene i 3D (Normal og Høj, ikke Tablet). Grafiktrinnet læses her, når landskabet bygges.
+  let J = null, blokke = null;
+  if (krater === 'jezero') {
+    Object.assign(u, { tDetalje: { value: tom }, uDetalje: { value: 0 } });
+    blokke = lavBlokke({ renderer, m: 'jezero', u, R, hoved: BLOK_HOVED_MARS, lys: BLOK_LYS_MARS });
+    Object.assign(u, blokke.uniforms);
+    J = { trin: DETALJE_TRIN(), sten3d: BLOKKE_TRIN().til, glsl: blokke.glsl };
+    gruppe.add(blokke.gruppe);
+  }
+  const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: lavVertex(J), fragmentShader: lavFragment(J), defines: STEN_FULD ? { STEN_FULD: '' } : {} });
   mat.extensions = { derivatives: true };
   kerne.lavNet(mat, gruppe);
 
@@ -585,6 +692,11 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
       bounds(u.bF3.value, L3.foto_øst, L3.foto_nord);
       bounds(u.bFarve.value, L3.øst, L3.nord);
       u.uH0.value = højdeVedSted();
+      if (J) {
+        u.uDetalje.value = ny.tDetalje ? 1 : 0;
+        blokke.lavKort();
+        blokke.læg(kerne.hentet.h0, kerne.lagData[0], [[st.øst, st.nord]], u.uH0.value);
+      }
       opdaterHimmel();
       kerne.nytSted();
       klar?.();
@@ -598,6 +710,10 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
       }, { farve: false, kanaler: 2, rundt: false, fejl: ét, vendt: true });
       hent(`landskab/${fotoNavn(L.foto, k)}`, (t) => { ny[`tF${k}`] = t; ét(); }, { farve: false, kanaler: 1, anisotropi, rundt: false, fejl: ét, vendt: true });
     });
+    if (J) {
+      mangler++;
+      hent(detaljeFil('jezero', J.trin), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi: Math.min(J.trin.aniso, anisotropi), rundt: 'begge', fejl: ét, vendt: true });
+    }
     mangler++;
     hent(`mars-${krater}-farve.jpg`, (t) => { ny.tFarve = t; ét(); }, { rundt: false, fejl: ét, vendt: true });
     ét(); // (den første tæller: så kan ét() først nå nul, når alle hentninger er sat i gang)
@@ -648,6 +764,11 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
     opdater(kamera) {
       himmel.position.copy(kamera.position);
       kerne.opdater(kamera);
+      // Stenene (Jezero): kun tæt på jorden
+      if (J && stedId) {
+        blokke.gruppe.visible = kamera.position.y < 0.4;
+        if (blokke.gruppe.visible) blokke.opdater(u.uSol.value, kamera.position, kamera);
+      }
     },
     // Før landskabet vises (G1 trin 3, del 3): regn ét helt skyggelag. Giver true, når alle lag er regnet.
     forbered: kerne.forbered,
@@ -664,7 +785,7 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
     stenTest({ naer = true, mellem = true, ao = true } = {}) { u.uNaer.value = naer ? 1 : 0; u.uMellem.value = mellem ? 1 : 0; u.uAO.value = ao && !kerne.venterAO() ? 1 : 0; },
     test: () => {
       const k = kerne.test();
-      return { sted: stedId, tid: timer, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, stenArt: u.uStenArt.value, groveSkygger: k.groveSkygger, strimler: k.strimler, regner: k.regner, solHøjde: THREE.MathUtils.radToDeg(Math.asin(u.uSol.value.y)), måner: hu.uMaane.value.map((m) => ({ højde: THREE.MathUtils.radToDeg(Math.asin(m.y)), kompas: (THREE.MathUtils.radToDeg(Math.atan2(m.x, -m.z)) + 360) % 360, bredde: THREE.MathUtils.radToDeg(2 * m.w) })) };
+      return { sted: stedId, tid: timer, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, stenArt: u.uStenArt.value, groveSkygger: k.groveSkygger, strimler: k.strimler, regner: k.regner, solHøjde: THREE.MathUtils.radToDeg(Math.asin(u.uSol.value.y)), ...(J && { detalje: u.uDetalje.value, blokke: blokke.test() }), måner: hu.uMaane.value.map((m) => ({ højde: THREE.MathUtils.radToDeg(Math.asin(m.y)), kompas: (THREE.MathUtils.radToDeg(Math.atan2(m.x, -m.z)) + 360) % 360, bredde: THREE.MathUtils.radToDeg(2 * m.w) })) };
     },
     // Billederne bruges ikke mere (man er lettet, G1 trin 3): slip dem, så de kan slettes fra grafikkortet. Nettet og
     // shaderne bliver, og gåTil henter billederne igen næste gang.
@@ -675,9 +796,11 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
       u.tRover.value = hvid;
       kerne.frigiv();
       u.tFarve.value = tom;
+      if (J) { u.tDetalje.value = tom; u.uDetalje.value = 0; blokke.frigiv(); blokke.frigivKort(); }
     },
     stop() {
       mat.dispose();
+      blokke?.stop();
       himmel.geometry.dispose();
       himmelMat.dispose();
       kerne.stop();

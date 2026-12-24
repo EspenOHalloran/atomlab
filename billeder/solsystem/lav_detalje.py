@@ -6,6 +6,8 @@
 #   Enceladus: fin, frisk sne fra fontænerne (meget små iskorn) med bløde buler og små klumper.
 #   Titan: våd, mørk jord med rundede småsten af is, tegnet efter Huygens' billede fra jorden (14. januar 2005: "more
 #     pebble-sized", ca. 4-15 cm, ESA). Huygens landede ved ækvator, langt fra søerne, så stenene her er et gæt.
+#   Jezero (Stå på Mars, 24. december 2026): sand i lave, bløde bølger og kantet grus i pletter, tegnet efter Perseverances
+#     egne fotos fra landingsstedet. Flisen ligger i landskab/ (de andre i maaner-landskab/).
 #
 # Hver tekstur er en flise på 1 × 1 m (N × N punkter), der går i ét i begge retninger (ingen kant), med højder i meter.
 # Kanalerne (8 bit):
@@ -17,7 +19,7 @@
 # js/maaner/detalje.js: Ændres de her, skal de også ændres dér.
 # Billedets række 0 er mod nord (øverst), søjle 0 mod vest.
 #
-# Brug: python3 -I lav_detalje.py [ud-mappe] [--kig]
+# Brug: python3 -I lav_detalje.py [ud-mappe] [--kig] [--kun=jezero]
 # Kræver numpy, scipy og Pillow. Skriver <måne>-detalje.png (1024), <måne>-detalje-512.png (tablet) og
 # <måne>-detalje-lille.png (256, testene) i maaner-landskab/. Med --kig også et skyggebillede af fire fliser ved siden
 # af hinanden (Solen 12° oppe fra øst), kig-<måne>-detalje.png i den mappe, man står i, så man kan se, om der er kanter.
@@ -29,7 +31,7 @@ from scipy.spatial import cKDTree
 
 N = 1024
 HÆLDNING = 2.0  # hældninger fra -2 til 2 (63°) kan gemmes, de stejleste vægge (revnerne) skæres af
-HØJ = {'europa': 0.10, 'enceladus': 0.04, 'titan': 0.06}  # m pr. flise på 1 m: den højeste højde, B = 1
+HØJ = {'europa': 0.10, 'enceladus': 0.04, 'titan': 0.06, 'jezero': 0.05}  # m pr. flise på 1 m: den højeste højde, B = 1
 
 
 def fraktal(n, beta, frø, kmin=1.0, kmax=None):
@@ -182,6 +184,48 @@ def titan(n):
     return h - h.min(), px
 
 
+def jezero(n):
+    px = 1.0 / n
+    p = gitter(n)
+    # Sand i lave, bløde bølger (vinden): kammene ligger næsten på tværs af x og slynger sig lidt. Bølgetallene er hele, så
+    # flisen går i ét. Læsiden er stejlere end luvsiden, og bølgerne kommer og går i pletter.
+    uro = fraktal(n, 3.6, 51, kmin=1, kmax=6).ravel() * 0.9
+    fase = 2 * np.pi * (6 * p[:, 0] + 1 * p[:, 1]) + uro
+    styrke = 1 / (1 + np.exp(-(fraktal(n, 3.4, 52, kmin=1, kmax=4).ravel() - 0.1) * 2.2))
+    h = 0.0042 * styrke * (np.sin(fase) + 0.28 * np.sin(2 * fase + 0.9))
+    h = h.reshape(n, n) + 0.0035 * fraktal(n, 3.4, 53, kmin=2, kmax=9) + 0.0006 * fraktal(n, 2.4, 54, kmin=14, kmax=60)
+    # Korn: groft sand, 1-3 punkter bredt
+    h += 0.0002 * fraktal(n, 1.0, 55, kmin=90)
+    # Kantet grus: hver sten er skåret af 6-8 lodrette sider med hver sin hældning og en top, der er lidt skrå, og ligger
+    # en tredjedel nede i sandet. Mange små og få store (radius 0,25-1,7 cm på en flise på 1 m), i pletter.
+    r = np.random.default_rng(56)
+    plet = fraktal(n, 3.0, 57, kmax=6).ravel()
+    antal = 5200
+    c = r.random((antal, 2))
+    rr = 0.0025 * (1 - r.random(antal) * (1 - (0.0025 / 0.017) ** 1.9)) ** (-1 / 1.9)
+    ci = np.clip((c * n).astype(int), 0, n - 1)
+    tæt = plet[(n - 1 - ci[:, 1]) * n + ci[:, 0]]
+    c, rr = (lambda b: (c[b], rr[b]))(r.random(antal) < 0.12 + 0.88 / (1 + np.exp(-(tæt - 0.25) * 2.6)))
+    hs = np.zeros((n, n))
+    for j in range(len(c)):
+        k = int(np.ceil(rr[j] * 1.35 / px)) + 1
+        cx, cy = c[j, 0] / px - 0.5, (1 - c[j, 1]) / px - 0.5
+        søjler = np.arange(int(cx) - k, int(cx) + k + 1)
+        rækker = np.arange(int(cy) - k, int(cy) + k + 1)
+        X, Y = np.meshgrid((søjler - cx) * px, (cy - rækker) * px)
+        sider = r.integers(6, 9)
+        v = (np.arange(sider) + r.random(sider) * 0.8) / sider * 2 * np.pi
+        # Toppen: en skrå flade. Siderne: planer, der falder udad. Den laveste vinder, så der kommer kanter og facetter.
+        top = rr[j] * (0.65 + 0.5 * r.random()) + X * r.normal(0, 0.22) + Y * r.normal(0, 0.22)
+        for a in v:
+            fald = 0.9 + 1.5 * r.random()
+            top = np.minimum(top, (rr[j] * (0.75 + 0.55 * r.random()) - (X * np.cos(a) + Y * np.sin(a))) * fald)
+        iy, ix = np.ix_(rækker % n, søjler % n)
+        hs[iy, ix] = np.maximum(hs[iy, ix], np.maximum(top - 0.22 * rr[j], 0))
+    h += hs
+    return h - h.min(), px
+
+
 def gem(navn, h, px, ud, kig):
     høj = HØJ[navn]
     if h.max() > høj:
@@ -189,6 +233,8 @@ def gem(navn, h, px, ud, kig):
         h = h * (høj / h.max())
     gø, gn = hældning(h, px)
     ao = himmel(h, px)
+    if navn == 'jezero':
+        ao = np.clip(ao / np.percentile(ao, 85), 0, 1)  # (sandets korn skygger lidt overalt: fladt sand skal være 1)
     for m, fil in [(N, f'{navn}-detalje.png'), (512, f'{navn}-detalje-512.png'), (256, f'{navn}-detalje-lille.png')]:
         s = N // m
         ned = lambda a: a.reshape(m, s, m, s).mean((1, 3))
@@ -212,7 +258,11 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     ud = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maaner-landskab')
     kig = '--kig' in sys.argv
-    for navn, f in [('europa', europa), ('enceladus', enceladus), ('titan', titan)]:
+    kun = next((a[6:] for a in sys.argv if a.startswith('--kun=')), None)
+    for navn, f in [('europa', europa), ('enceladus', enceladus), ('titan', titan), ('jezero', jezero)]:
+        if kun and navn != kun:
+            continue
         print(navn, flush=True)
         h, px = f(N)
-        gem(navn, h, px, ud, kig)
+        gem(navn, h, px, ud if args or navn != 'jezero' else ud.replace('maaner-landskab', 'landskab'), kig)
+        print(f'  middel (B): {h.mean() / HØJ[navn]:.4f}, højest {h.max():.4f} m')
