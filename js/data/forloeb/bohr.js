@@ -48,9 +48,9 @@ export const DET_UMULIGE_ATOM = {
       gæt: GÆT_FALD,
       gør: 'Tryk på elektronen ved den lyseblå ring, og slip den løs. Hold øje med lyset.',
       så: 'Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert!',
-      mereSpørg: 'Kan man se lyset, og hvor hurtigt går det?',
+      mereSpørg: 'Kan man se lyset?',
       // Regnet i faktafilen: 1,6 · 10⁻¹¹ s fra a₀, og lyset når 4,7 mm imens
-      mere: 'Kun noget af lyset kan ses. Resten er usynligt for øjet. Et almindeligt hydrogenatom ville være væk, før lyset kunne nå en halv centimeter. Her går faldet meget langsommere, så du kan følge med.',
+      mere: 'Kun noget af det. Resten er usynligt for øjet. Et almindeligt hydrogenatom ville være væk, før lyset nåede en halv centimeter. Her går det meget langsommere.',
       ord: [],
     },
     {

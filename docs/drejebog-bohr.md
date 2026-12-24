@@ -40,7 +40,7 @@ Titlen er **"Det umulige atom"**. Den siger problemet og ikke svaret (A6).
 - **Fortælleren** taler i nutid og tredje person. Ingen opdigtede citater. Bohrs egne ord er korte, på engelsk og med vores oversættelse.
 
 ## 4. Opslag 1: Forsiden
-- **Bogteksten** (stort forbogstav): "**Danmark, 1913.** Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom falde sammen med det samme. Bohr kan ikke lade det ligge." *("To år før" er tjekket i B1: Rutherfords kerne er fra maj 1911.)*
+- **Bogteksten** (stort forbogstav): "**Danmark, 1913.** Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom slet ikke kunne findes. Bohr kan ikke lade det ligge." *(Rettet 24. december 2026: "falde sammen" var svaret på turens første gæt.)* *("To år før" er tjekket i B1: Rutherfords kerne er fra maj 1911.)*
 - **Vignetten:** en kerne og en elektron på en ring, tegnet som en figur i et tidsskrift (stille, bred og lav). Ingen spiral, den er første wow.
 - **Portrættet:** Småt: "Niels Bohr · 1885-1962" og "Fotografi fra omkring 1922, det år han fik Nobelprisen."
 
@@ -49,9 +49,9 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 
 | Trin | Spørg | Gæt | Gør | Så |
 |---|---|---|---|---|
-| 1 *Faldet* | En elektron løber rundt om kernen. Når den drejer, sender den lys ud og mister energi. Det sagde reglerne i 1913. Hvad burde der så ske? | *Den bliver ved med at løbe rundt* / *Den falder ind i kernen* | Tryk på elektronen ved den lyseblå ring, og slip den løs. Hold øje med lyset | Den faldt helt ind, og lyset gled gennem alle farver. Sådan burde alle atomer gøre. Men du er her endnu |
-| 2 *Fire streger* | Her er et rør med rigtig hydrogen. Nu ser vi, hvad lyset siger | – | Tænd for røret ved den lyseblå ring | Ikke en regnbue, kun fire streger. Rigtige elektroner falder altså ikke jævnt ind |
-| 3 *Reglen* | Atomet mangler en regel. Hvilken regel kan lave præcis de fire streger? | *Elektronen må være alle steder* / *Den skal blive på én ring* / *Den må kun være på bestemte ringe og hopper imellem dem* | Læg reglerne på atomet én ad gangen, og se, hvilket lys de giver | Den tredje passer, streg for streg. Bohr skrev den ned, selv om han ikke kunne forklare den |
+| 1 *Faldet* | En elektron løber rundt om kernen. Når den drejer, sender den lys ud og mister energi. Det sagde reglerne i 1913. Hvad burde der så ske? | *Den bliver ved med at løbe rundt* / *Den falder ind i kernen* | Tryk på elektronen ved den lyseblå ring, og slip den løs. Hold øje med lyset | Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert! |
+| 2 *Fire streger* | Her er et rør med rigtig hydrogen. Nu ser vi, hvad lyset siger | – | Tænd for røret ved den lyseblå ring | Ikke en regnbue, kun fire streger, vi kan se. Rigtige elektroner falder altså ikke jævnt ind |
+| 3 *Reglen* | Atomet mangler en regel. Hvilken regel kan lave de fire streger, vi ser? | *Elektronen må være alle steder* / *Den skal blive på én ring* / *Den må kun være på bestemte ringe og hopper imellem dem* | Læg reglerne på atomet én ad gangen, og se, hvilket lys de giver | Den tredje passer, streg for streg. Bohr skrev den ned, selv om han ikke kunne forklare den |
 | 4 **Det så du** | Kernesætningen og opsamlingen | – | Vælg en vej | – |
 
 **De to gæt mod reglen (B4):** Trin 1: (a) overrasker, for man kender billedet af atomet som et lille solsystem, (b) kun ét svar er rigtigt, fordi spørgsmålet siger "efter reglerne i 1913", (c) elektronen falder med det samme. Trin 3: (a) den mærkeligste regel er den rigtige, (b) kun den giver fire streger, (c) lyset fra hver regel står lige under de rigtige streger.
@@ -61,8 +61,8 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 - Trin 3: *Alle steder:* "Så kan den også falde jævnt, og lyset bliver en regnbue igen." *Én ring:* "Så falder den ikke. Men så kommer der heller ikke noget lys." *Bestemte ringe:* "Rigtigt. Hvert hop giver én streg."
 
 **Hvorfor …? (`mereSpørg` og `mere`):**
-- Trin 1, "Hvor hurtigt ville det gå?": "Et almindeligt hydrogenatom ville være væk, før lyset kunne nå en halv centimeter. Her går det meget langsommere, så du kan se det."
-- Trin 2, "Hvad er det for et rør?": "Der er lidt hydrogen i glasset og strøm igennem. Strømmen giver elektronerne energi, og så lyser gassen. Du kan se flere rør i Lys og farver."
+- Trin 1, "Kan man se lyset?" (det første er jeres spørgsmål 24. december 2026): "Kun noget af det. Resten er usynligt for øjet. Et almindeligt hydrogenatom ville være væk, før lyset nåede en halv centimeter. Her går det meget langsommere."
+- Trin 2, "Hvad er det for et rør?": "Det er et lukket glasrør med en lille smule hydrogen i, næsten som i et neonskilt. Når der er strøm på, farer løse elektroner gennem røret og støder ind i hydrogenatomerne. Stødet giver atomets elektron ekstra energi, og den energi kommer ud igen som lys. Du kan se flere rør i Lys og farver." *(Sig ikke, at elektronen hopper: Det er svaret i trin 3.)*
 - Trin 3, "Var det bare et heldigt gæt?": "Nej. Bohr regnede stregernes plads ud fra tal, andre havde målt på helt andre måder. Han ramte ca. 6 % ved siden af, og så usikre var målingerne også dengang."
 
 **Scenen i hvert trin:**
@@ -70,12 +70,12 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 - **Fysikken i spiralen (regnet):** Lyset har den farve, omløbstiden giver. Bølgelængden er 45,6 nm · (r/a₀)^1,5, så rødt (700 nm) er ved 6,2 a₀ og violet (400 nm) ved 4,3 a₀. Elektronen begynder derfor ved 7 a₀ (844 nm, usynligt). Bohr skriver selv, at omløbene bliver flere og flere (s. 4).
 - **Trin 2:** Regnbuen fra trin 1 bliver stående øverst med skiltet "Sådan burde det være". Røret tændes, og de fire streger kommer én for én på et bånd under med skiltet "Sådan er det".
 - **Trin 3:** Tre kort ligger ved kanten med reglens navn og en lille tegning. Et kort lægges på atomet, og dets lys kommer på et tredje bånd: en regnbue, helt mørkt, eller fire streger, der falder på plads med et klik og en tone hver. Færdig, når den tredje er prøvet.
-- **Trin 4 "Det så du"** (B17): **Det så du:** "Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger. Det passede kun med en regel om bestemte ringe." **Hvorfor er det spændende?** "Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer." **Hvad betød det?** "Ni år efter brugte Bohr en bedre udgave af ringene til at sige, hvad grundstof 72 måtte ligne. To forskere i København fandt det og kaldte det hafnium efter byens latinske navn." **Vejene:** "Løs stjernens gåde ›" (primær), "Leg med reglerne" og "Tag turen igen".
+- **Trin 4 "Det så du"** (B17): **Det så du:** "Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger, vi kan se. Det passede kun med en regel om bestemte ringe." **Hvorfor er det spændende?** "Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer." **Hvad betød det?** "Ni år efter brugte Bohr en bedre udgave af ringene til at sige, hvad grundstof 72 måtte ligne. To forskere i København fandt det og kaldte det hafnium efter byens latinske navn." **Vejene:** "Løs stjernens gåde ›" (primær), "Leg med reglerne" og "Tag turen igen".
 
 **Laboratoriet** (to kapitler): "Faldet" (slip elektronen, hvor man vil) og "Reglerne" (de tre kort, og hvilket hop der gav hvilken streg).
 
 ## 6. Opslag 3: Stjernens streger (gåden)
-*(Forordet og Evans blev rettet i B4, se afsnit 15.)*
+*(Forordet og Evans blev rettet i B4, se afsnit 15. Slutningen af forordet er rettet igen 24. december 2026 til "I 1913 regner Niels Bohr efter.", for "ikke enig" udelukkede hydrogen, før man var begyndt.)*
 
 **Forordet:** "**1896.** Astronomen Edward Pickering ser på lyset fra en fjern stjerne. Han finder hydrogens streger, men der står nogle flere imellem dem. De må også komme fra hydrogen, tror man. Bohr er ikke enig. Hvem har lavet de streger?" og "Se stjernens lys ›".
 
@@ -95,7 +95,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 - **Noget for den skarpe:** En lup viser, at 656,0 og 656,3 ikke ligger helt oven i hinanden. "Hvorfor?" åbner forklaringen: Heliums kerne er tungere, så den bliver lidt mere i ro.
 
 ## 7. Opslag 4: Vennen, der sagde nej
-**Fremme:** Ehrenfests foto af Bohr og Einstein i Leiden, 11. december 1925, vist som et rigtigt foto (ikke kobberstik), og én linje: "De var venner hele livet, og de blev aldrig enige." Under fotoet er fire årstal, man trykker på, med en lille tegning, der gør noget:
+**Fremme:** Ehrenfests foto af Bohr og Einstein i Leiden, 11. december 1925, vist som et rigtigt foto (ikke kobberstik), og én linje: "De var venner resten af livet, og de blev aldrig enige." (de mødtes først i 1920) Under fotoet er fire årstal, man trykker på, med en lille tegning, der gør noget:
 
 | År | Teksten | Tegningen |
 |---|---|---|
@@ -104,7 +104,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 | **1930** *Kassen* | Einstein finder på en kasse med et ur, der slipper én lyspartikel ud. Bohr fortalte senere, at han svarede med Einsteins egen teori om tyngde. Einstein ville nok vise noget andet, end Bohr troede | Tryk "Slip lyset ud": Kassen bliver lettere og hopper på sin fjeder |
 | **1935** *Spørgsmålet* | Einstein og to andre skriver, at kvantefysikken ikke kan være hele historien. Bohr svarer samme år med samme titel: Der er ikke mere at fortælle | To ark med samme overskrift |
 
-**Så vælger man selv:** "Einstein siger: Der ligger noget bag, vi ikke har fundet. Bohr siger: Der er ikke mere at finde. **Hvem holder du med?**" *Einstein* / *Bohr* / *Ved ikke*. Under knapperne: "Der er ikke noget rigtigt svar her." Valget er ikke et gæt (det har intet facit, B4 gælder ikke), gemmes ikke og bruges kun til én linje efter spillet. "Kan man afgøre det? ›" virker også uden at vælge.
+**Så vælger man selv:** "Einstein mener, at der ligger noget bag. Det mener Bohr ikke. **Hvem holder du med?**" *Einstein* / *Bohr* / *Ved ikke*. Under knapperne: "Der er ikke noget rigtigt svar her." Valget er ikke et gæt (det har intet facit, B4 gælder ikke), gemmes ikke og bruges kun til én linje efter spillet. "Kan man afgøre det? ›" virker også uden at vælge.
 
 **Boksen "Troede Einstein ikke på kvantefysikken?"** (et `hvorfor`-kort): "Jo, han regnede med, at den gav rigtige svar, og han foreslog selv Heisenberg og Schrödinger til Nobelprisen. Han mente bare ikke, at den fortalte det hele."
 
@@ -147,7 +147,7 @@ Siderne fra 1913 er beskyttet til og med 2032, så vi viser **fire ark i vores e
 
 **Citaterne på ark 1:**
 1. **Faldet** (s. 4): "the electron will approach the nucleus describing orbits of smaller and smaller dimensions" · "elektronen vil nærme sig kernen i mindre og mindre baner"
-2. **Modet** (s. 7): "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts" · "i klar modstrid med de almindelige idéer om elektricitet, men ser ud til at være nødvendig for at forklare forsøgene"
+2. **Modet** (s. 7): "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts" · "i klar modstrid med de almindelige idéer om elektricitet og lys, men ser ud til at være nødvendig for at forklare forsøgene"
 3. **Stjernen** (s. 10): "Every second of the lines in this series is identical with a line in the Balmer series of the hydrogen spectrum" · "Hver anden af linjerne er den samme som en af hydrogens"
 
 Er brevene ikke læst, når B7 bygges, har opslaget to ark og hedder "Artiklen fra 1913". Brevene kommer så i deres egen lille PR.
@@ -156,7 +156,7 @@ Er brevene ikke læst, når B7 bygges, har opslaget to ark og hedder "Artiklen f
 **Fremme:** "Niels Bohr (1885-1962)". To tal: **27 år** (da reglen kom) og **1922** (Nobelprisen). Tre sætninger: "Bohr sagde, at elektronen kun må være på bestemte trin, og at lyset kommer, når den hopper. Trinene holder stadig. Ringene gør ikke: I dag ved vi, at elektronen ikke løber rundt i en bane." Den vigtige knap: **"Hvorfor er der trin? ›"**.
 
 **Fire spørgsmål:**
-1. **Hvem fik så ret, Bohr eller Einstein?** Ingen af dem fik ret i det hele. Forsøgene udelukkede den slags forklaring, Einstein håbede på: svar, der er aftalt på forhånd, uden at noget virker på afstand. Men de viser ikke, at der intet ligger bag, som Bohr mente. Det er forskerne stadig uenige om.
+1. **Hvem fik så ret, Bohr eller Einstein?** Ingen af dem fik ret i det hele. Forsøgene udelukkede den slags forklaring, Einstein håbede på: svar, der er aftalt på forhånd, uden at noget virker på afstand. Men de viser ikke, at Bohr havde ret i, at der intet ligger bag. Det er forskerne stadig uenige om.
 2. **Hvad var forkert i 1913?** Elektronerne løber ikke i ringe, og Bohr satte dem i forkert rækkefølge. Neon fik otte inderst og to yderst. Det er omvendt, og han rettede det selv senere.
 3. **Var de uvenner?** Nej. Bohr fortalte, at de engang talte så ivrigt i en sporvogn i København, at de kørte alt for langt. *(Bohrs egen fortælling, kilden er fundet i B8, se faktafilen afsnit 4.)*
 4. **Hvad har hafnium med København at gøre?** Bohrs nye ringe sagde, at grundstof 72 måtte ligne zirkonium. Coster og Hevesy fandt det på hans institut i 1922. Byen hed Hafnia på latin.
