@@ -48,7 +48,7 @@ const ANTAL_TURE = 31; // rettes, når der kommer en ny tur
   const taget = ['foerste-atom'];
   let klar = true;
   while (taget.length < ANTAL_TURE && klar) { const n = næsteTur(taget.at(-1), (id) => taget.includes(id)); klar = turKlar(n, (id) => taget.includes(id)) && !taget.includes(n.id); taget.push(n.id); }
-  tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur('lige-hurtigt', alle).id === 'foerste-atom', taget.join());
+  tjek('"Næste tur": kæden går gennem alle ture, og "Når atomer mødes" kommer efter "Dit første atom"', klar && næsteTur('foerste-atom', med()).id === 'molekyler' && næsteTur('kopien', med('kopien')).id === 'fejlen' && næsteTur(FORLØB.at(-1).id, alle).id === FORLØB[0].id, taget.join());
 }
 
 const størrelser = [
@@ -281,7 +281,7 @@ for (const [navn, opts] of størrelser) {
     nulstil: (() => { const d = document.querySelector('#dinFremgang .dialog').getBoundingClientRect(), k = document.getElementById('nulstilKnap').getBoundingClientRect(); return k.height >= 44 && k.bottom < d.bottom && document.getElementById('nulstilValg').hidden; })(),
   }));
   tjek(`${navn}: "↺ Nulstil …" kan ses øverst uden at rulle`, ture.nulstil);
-  tjek(`${navn}: "Alle ture" har alle ture og de syv bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 7 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
+  tjek(`${navn}: "Alle ture" har alle ture og de otte bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 8 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
     && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
   await p.keyboard.press('Escape');
   await p.click('.menu-ikon[data-verden="elektricitet"]');
