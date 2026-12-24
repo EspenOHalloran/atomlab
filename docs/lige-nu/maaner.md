@@ -17,6 +17,7 @@
 - Før det: detaljerne længere ud på Normal (22. december, venter på jeres måling, nr. 16), nu i [historikken](../arkiv/historik/maaner.md).
 
 ## Næste
+- **I gang på grenen `claude/huygens-blender`: Huygens-sonden fra Blender** (`?huygens=blender`). Session 1 (24. december 2026) har lavet kildetjek, model og visning. Session 2 tager måling, test og sammenligning ([status og prompt](../prompt-huygens-blender-2.md)).
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, punkt 4 i Ikke afprøvet; de to andre står i [arkivet](../arkiv/ikke-afproevet-dec-2026.md)). Det er jeres, ikke en session.
 - **Åbent punkt: den takkede kant langs bakkens store skygge på Enceladus** (landskabets skygge). Mulige rettelser (jeres go, Opus høj): en blødere aflæsning i lag 0 eller fine detaljer på højden tæt på. Jeres måling afgør det.
