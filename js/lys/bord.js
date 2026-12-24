@@ -47,8 +47,9 @@ const REGNBUE_TID = ROLIG ? 0.01 : 1.8; // … lampens regnbue er længere om de
 const GAS_LYS = { hydrogen: [2.6, 0.95, 1.7], helium: [2.5, 1.55, 0.85], neon: [3.4, 0.62, 0.1] }; // gassens lys i røret (lineært)
 const SVAGE = ['kalium', 'lilla']; // de lilla flammer lyser svagere
 const TÆND = 0.35; // lampen og røret lyser op, før lyset løber ud af prismet (fronten starter så langt under 0)
-// ?lysbord=blender viser bordet fra Blender (js/lys/bord-blender.js). Uden den hentes intet, og bordet er det herunder
-const VIL_HAVE = new URLSearchParams(location.search).get('lysbord') === 'blender';
+// Alle får bordet fra Blender (js/lys/bord-blender.js). Formerne herunder er nødløsningen, hvis det ikke kan hentes, og ?lysbord=gammel
+// viser dem altid og henter intet (til at sammenligne, tests/vaerktoejer/lys-bord.mjs)
+const VIL_HAVE = new URLSearchParams(location.search).get('lysbord') !== 'gammel';
 const LAMPE = { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 3.4, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 };
 const STØV = LAV_KVALITET ? 110 : 240; // støvkorn, der lyser op, hvor viften rammer dem
 
@@ -720,7 +721,7 @@ export function lavLysbord() {
   let nySkygge = false; // noget er kommet frem eller væk på bordet
   let ryddet = null; // det, der er skjult, mens man ser på ét atom (js/lys/trin.js)
 
-  // Bordet fra Blender (kun med ?lysbord=blender): hentes, når delen åbnes første gang. Imens er bordet skjult, og tiden på det står stille
+  // Bordet fra Blender (ikke med ?lysbord=gammel): hentes, når delen åbnes første gang. Imens er bordet skjult, og tiden på det står stille
   let ny = null;
   let henter = null;
   let import_ = null;

@@ -1,6 +1,6 @@
 # Prompt: Bordet i Lys og farver fra Blender til alle (4)
 
-*Skrevet 24. december 2026 af orkestrator (29). **Jeres go samme dag: "Det kører glat på Tab A11, giv det til alle".** **Model: Opus. Effort: high.** Spor: Lys og farver. Én lille PR. Mønsteret er [kvantebænken til alle](arkiv/prompt-kvante-blender-4.md).*
+*Lavet 24. december 2026. Skrevet samme dag af orkestrator (29). **Jeres go samme dag: "Det kører glat på Tab A11, giv det til alle".** **Model: Opus. Effort: high.** Spor: Lys og farver. Én lille PR. Mønsteret er [kvantebænken til alle](prompt-kvante-blender-4.md).*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Lys og farver · Bordet fra Blender til alle (4)". Gren: `claude/lys-blender-4`, fra `origin/main`. Læs denne fil (`docs/prompt-lys-blender-4.md`), `docs/lige-nu/lys.md`, punktet om bordet fra Blender i `docs/kode/lys.md`, "Når den nye bliver den, alle får" i `docs/erfaringer/blender.md` og tjekliste F.

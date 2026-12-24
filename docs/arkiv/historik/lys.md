@@ -1,5 +1,9 @@
 # Historik: Lys og farver
 
+Flyttet 24. december 2026 (efter at alle fik bordet fra Blender):
+
+**Bordet fra Blender (23.-24. december 2026, tre sessioner, status prøve, kun med `?lysbord=blender`):** Bordet, kilderne, pladen med sprækken, prismets fod, væggens ramme, skålene og skeerne er bygget i Blender. Metal og lak får flammens farve. Regnbuen og stregerne er målt ens med i dag. Det er ca. 25-30 % tungere at tegne på testmaskinen, så anbefalingen er at måle på Tab A11, før alle får det. Se [dommen](../../plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026) og billederne [lysbord.jpg](../../blender-proeve/lysbord.jpg) og [lysbord-tablet.jpg](../../blender-proeve/lysbord-tablet.jpg). Test: `lys-blender` (11 tjek), og `lys` er uændret (50 tjek).
+
 Flyttet 24. december 2026 (efter bordet fra Blender):
 
 **PR 4c, "Wow-runden på Elektronens trin" (23. december 2026, status prøve):** Når man trykker på en streg, flyver kameraet nu ca. to sekunder gennem røret, og 170 små, lyserøde atomer (80 på touch) suser forbi og glimter i hydrogens fire farver, til man når frem til ét af dem. Så toner de andre ud, og trappen og væggen kommer frem. Atomet er ca. halvanden gang så stort og står længere fremme, så det tomme gulv på tabletten er brugt. Teksten følger med ("Ind i røret, hen til ét atom …"), og en stor, hvid klat af glød ved trappen er væk. Med "reducer bevægelse" er der ingen sværm. Test: `lys` (50 tjek).

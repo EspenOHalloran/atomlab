@@ -68,6 +68,8 @@ const tV = new THREE.Vector3();
 const tV2 = new THREE.Vector3();
 
 const vent = (ms, f) => timere.push(setTimeout(f, ms));
+// "Næste ›" viser handlingen, når bordet er fremme. Mens det hentes, ville saltene ellers skifte, uden at man så det
+const nårKlar = (f) => (bord.klar() ? f() : vent(150, () => nårKlar(f)));
 function rydTimere() {
   for (const t of timere) clearTimeout(t);
   timere = [];
@@ -168,7 +170,10 @@ export function stop() {
 }
 
 function opdater(dt) {
-  if (!bord.klar()) return panel(); // (bordet fra Blender hentes)
+  if (!bord.klar()) { // (bordet fra Blender hentes)
+    $('lys').classList.add('sol-venter'); // (ellers står skiltene om Solen uden noget at pege på)
+    return panel();
+  }
   bord.opdater(dt, verden.kamera);
   const s = bord.iFlammen();
   if (s) prøvet.add(s);
@@ -1031,7 +1036,7 @@ const DEL = {
       knapper: SALTE.map(saltKnap),
       færdig: () => SALTE.every((id) => prøvet.has(id)),
       // "Næste ›" før handlingen: de tre salte ét ad gangen
-      visMig: () => SALTE.filter((id) => !prøvet.has(id)).forEach((id, i) => vent(i * 1700, () => vælgSalt(id))),
+      visMig: () => nårKlar(() => SALTE.filter((id) => !prøvet.has(id)).forEach((id, i) => vent(i * 1700, () => vælgSalt(id)))),
     },
     prisme: {
       // Rummet bliver mørkt, mens kameraet flytter sig. Så tændes lampen, og dens regnbue folder sig ud (wow-øjeblikket).
@@ -1039,25 +1044,25 @@ const DEL = {
       start: () => trinStart('prisme', () => { koder = []; bord.opstil({ salt: 'natrium', kilde: 'lampe', vent: 1.3 }); }),
       knapper: [{ id: 'flamme', tekst: 'Den gule flamme', gør: () => vælgKilde('flamme'), valgt: () => bord.plads() === 'flamme' }],
       færdig: () => bord.lyset() === 'natrium' && bord.fremme(),
-      visMig: () => { bord.holdSalt('natrium'); vælgKilde('flamme'); },
+      visMig: () => nårKlar(() => { bord.holdSalt('natrium'); vælgKilde('flamme'); }),
     },
     koder: {
       start: () => trinStart('koder', () => { koder = ['natrium']; bord.opstil({ salt: 'natrium', kilde: 'flamme' }); vent(900, lavFormørkelse); }),
       knapper: [saltKnap('lithium'), { id: 'roer', tekst: 'Rør med hydrogen', gør: () => vælgKilde('roer'), valgt: () => bord.plads() === 'roer' }],
       færdig: () => koder.includes('lithium') && koder.includes('hydrogen') && bord.fremme(),
-      visMig: () => {
+      visMig: () => nårKlar(() => {
         if (!koder.includes('lithium')) {
           vælgKilde('flamme');
           vælgSalt('lithium');
         }
         vent(koder.includes('lithium') ? 0 : 3200, () => vælgKilde('roer'));
-      },
+      }),
     },
     // Væggen glider op til formørkelsen. Kortene med stregkoderne er trinets knapper
     solkant: {
       start: () => trinStart('solkant', () => { koder = ['natrium', 'lithium', 'hydrogen']; solFase = ''; bord.opstil(); lavFormørkelse(); visSolkant(true); }),
       færdig: () => sol.lagt.has('hydrogen') && sol.lagt.has('natrium') && sol.ur > 2.2,
-      visMig: () => ['hydrogen', 'natrium'].filter((x) => !sol.lagt.has(x)).forEach((x, i) => vent(i * 2400, () => lægKode(x))),
+      visMig: () => nårKlar(() => ['hydrogen', 'natrium'].filter((x) => !sol.lagt.has(x)).forEach((x, i) => vent(i * 2400, () => lægKode(x)))),
       skilte: [
         { tekst: 'Månen foran Solen', når: 'altid', punkt: (v) => solkant.punkt(v, Math.PI / 2, -0.45) },
         { tekst: 'Røde flammer af gas', når: 'altid', punkt: (v) => solkant.punkt(v, 2.5, 0.2) },
