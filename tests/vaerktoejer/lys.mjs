@@ -77,6 +77,6 @@ for (const navn of navne.length ? navne : Object.keys(SCENER)) {
   }
   await p.waitForTimeout(s.vent ?? 1800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}${process.env.GAMMEL ? '-gammel' : ''}.png` });
-  console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
+  console.log(`${UD}/${størrelse}-${navn}.png`, JSON.stringify(await p.evaluate(() => ({ ...atomlabTest.lys.bord(), flamme: undefined, blender: atomlabTest.lys.blender()?.på ?? false, trin: atomlabTest.lys.trin(), koder: atomlabTest.lys.koder() }))));
 }
 await b.close();
