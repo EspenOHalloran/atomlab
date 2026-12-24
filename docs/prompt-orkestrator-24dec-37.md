@@ -8,6 +8,7 @@ Navngiv chatten "Orkestrator · 24. december (37)". Læs [prompt-orkestrator.md]
 - **24. december kl. 22.00:** "så blev klokken 22. bare lad det der kører køre færdigt, og så snakker vi om næste step bagefter." **Start altså intet nyt fra køen,** før brugeren har svaret. Det afløser "Hold tre sessioner i gang".
 - **Kl. ca. 22.20:** "Merge bøgerne" (scenen med bøgerne i introturen, efter at have fået billederne).
 - **Kl. ca. 22.45:** Tekst ved musen i menuen: "Vent med det" (idéen står i [ideer.md](ideer.md)). Start den ikke uden et ja.
+- **Kl. ca. 22.55:** "ja, tag linjen med når Bohrs bog rettes. vent til at samle det i en lille pakke af opgaver." Linjen om, at kun noget af lyset kan ses, er fund 12 i [Bohrs eftersyn](eftersyn-boeger/bohr.md). Rettelserne samles i én lille pakke og startes først, når brugeren siger til.
 
 ## Kører
 - **Måner, skiftet:** session_01VDmQu9QH7a9UJ8qKbFLzuG, `claude/maaner-skiftet`. Alle 48 tests bestod, og de køres igen efter en merge af main. Mangler PR og merge.
