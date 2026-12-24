@@ -68,6 +68,11 @@
 - **Vurdering:** Lille og kun for den hurtige. Teksten er rigtig.
 - **Forslag:** Lad udtoningen køre, når `del` er 2 eller 3, eller sæt strålen til 0 og skjul lyspartiklerne i `betyder()`.
 
+### 12. Kan lyset fra elektronen ses? (brugerens spørgsmål, go 24. december 2026)
+- **Hvor:** turens første spørgsmål (`js/data/forloeb/bohr.js`, trinet med "Hvad burde der så ske?", linje 46-52).
+- **Hvad:** Brugeren spurgte: "Hvad er det for noget lys elektronen udsender? Kan jeg se det med det blåtte øje?" Svaret står kun i "Om Bohr" (`js/data/opdagelser/bohr.js:447`).
+- **Rettelse, sagt ja til:** en kort linje i trinet, fx "Kun noget af lyset kan ses. Resten er usynligt for øjet." Den må ikke røbe svaret på gættet, så sæt den i `så` eller `mere`. Tjek, at den passer på lave skærme.
+
 ## Tjekket, og det holdt
 - **Citaterne fra 1913** (s. 4, 7 og 10) står ord for ord i den maskinlæste tekst fra archive.org. Det er samme skanning, som faktafilen bruger, for Project Gutenberg og to universiteters kopier var lukket. Bohr skriver også selv, at forskellen til det målte tal er inden for målingernes usikkerhed (turens "ca. 6 %").
 - **Regnestykkerne** er kørt igen: hydrogens fire streger (656,3, 486,1, 434,0 og 410,2 nm), stjernens fem, hvilke atomer der passer i gåden (3, 0 og 5 streger), farverne under faldet (rødt ved ca. 6,2 og violet ved ca. 4,1 Bohr-radier), og at Bohr ramte grundstof 1-6 og ingen af 7-11.
