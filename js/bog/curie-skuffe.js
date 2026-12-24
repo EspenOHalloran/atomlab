@@ -64,7 +64,13 @@ export function lavSkuffe(k) {
       }
     }
     for (const l of lag) l.y.putImageData(l.d, 0, 0);
-    return { skygge: form(20, 15), korn: lag.map((l) => l.c) };
+    // Det færdige billede: jævnt, men lidt skyet, som sølvet i en gammel plade
+    const [skyer, sx] = lærred(24, 18), sd = sx.createImageData(24, 18);
+    for (let n = 0; n < 24 * 18; n++) sd.data.set([0, 0, 0, 200 + 55 * tilf()], n * 4);
+    sx.putImageData(sd, 0, 0);
+    x.globalCompositeOperation = 'destination-in';
+    x.drawImage(skyer, 0, 0, B, H);
+    return { skygge: form(20, 15), korn: lag.map((l) => l.c), færdig: x.canvas };
   }
 
   // ---------- Pladserne ----------
@@ -391,9 +397,11 @@ export function lavSkuffe(k) {
       g.globalAlpha = a * glat(0, 0.6, frem) * (0.8 - 0.55 * skarp);
       g.drawImage(billede.skygge, x - b / 2, y - h / 2, b, h);
       billede.korn.forEach((c, i) => { // lagene kommer frem efter hinanden
-        g.globalAlpha = a * glat(0.12 + 0.11 * i, 0.42 + 0.11 * i, frem);
+        g.globalAlpha = a * glat(0.12 + 0.1 * i, 0.4 + 0.1 * i, frem) * (1 - glat(0.88, 1, frem));
         if (g.globalAlpha > 0) g.drawImage(c, x - b / 2, y - h / 2, b, h);
       });
+      g.globalAlpha = a * glat(0.72, 0.94, frem);
+      g.drawImage(billede.færdig, x - b / 2, y - h / 2, b, h);
       g.restore();
     }
     g.strokeStyle = rgb(BLÆK);

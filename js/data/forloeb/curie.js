@@ -8,8 +8,8 @@ import { bogMed } from '../opdagelser.js';
 const GÆT_SKUFFEN = {
   valg: [
     // Becquerel 2. marts 1896: Han ventede "des images très faibles"
-    { tekst: 'Næsten ingenting, der var jo mørkt', svar: 'Det troede Becquerel også. Han fremkaldte pladen alligevel.' },
-    { tekst: 'Et tydeligt billede af saltet', svar: 'Rigtigt, og det overraskede Becquerel.' },
+    { tekst: 'Næsten ingenting', svar: 'Det troede Becquerel også. Han fremkaldte pladen alligevel.' },
+    { tekst: 'Et tydeligt billede', svar: 'Rigtigt, og det overraskede Becquerel.' },
   ],
 };
 

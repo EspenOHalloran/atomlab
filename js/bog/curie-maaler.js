@@ -18,9 +18,10 @@ const NAT = [24, 23, 30], LYS = [255, 243, 196];
 
 export function lavMåler(k) {
   const { g, rolig, skilte, BLÆK, PAPIR, STRÅL, klem, glat, bland, rgb, cirkel, vej, tekst, skær, blå } = k;
-  const s = { valgt: null, m: null, hæld: 0, tal: {}, hånd: null, ønske: 0, knap: false, slipVed: 0, auto: false, låstVed: -9, x: 0, d: 0, ude: 0, inde: 0, venter: 0 };
+  const s = { valgt: null, m: null, hæld: 0, tal: {}, hånd: null, ønske: 0, knap: false, slipVed: 0, auto: false, låstVed: -9, x: 0, d: 0, ring: 0, ude: 0, inde: 0, venter: 0 };
   let knapper = null, sænk = null, forrige = 0;
   const prøve = (id) => PRØVER.find((p) => p.id === id);
+  const fri = () => Boolean(s.m && !s.m.låst && !s.m.hjælper && !s.hånd && !s.knap && !s.auto); // loddet venter på en hånd
 
   // ---------- Pladserne ----------
   function geo() {
@@ -34,7 +35,7 @@ export function lavMåler(k) {
       plade: { x: W * (smal ? 0.145 : 0.13), y: bund - 26, r: klem(W * 0.085, 28, 84), gab: klem(H * 0.17, 34, 78) },
       lineal: lod - lh * 0.62 - 7, // til venstre for snoren, så loddets navn kan stå til højre
       tråd: kasse.x + kasse.b / 2 + (smal ? 8 : 22), // her går ledningen fra loddets kvarts ned bag skalaen
-      graf: [W * 0.695, W * 0.99],
+      graf: [W * (smal ? 0.705 : 0.695), W * (smal ? 0.995 : 0.99)],
     };
   }
 
@@ -117,6 +118,7 @@ export function lavMåler(k) {
     const xm = m ? m.x : 0, dm = m ? m.d : 0, blød = (a, b, tid) => (rolig || Math.abs(a - b) < 0.01 ? b : b + (a - b) * Math.exp(-dt / tid));
     s.x = blød(s.x, xm, 0.09);
     s.d = blød(s.d, dm, s.hånd || s.knap ? 0.03 : 0.12);
+    s.ring = blød(s.ring, fri() ? 1 : 0, 0.07); // navnet "Loddet" gør plads til den lyseblå ring
     const løber = Boolean(m && !m.låst);
     if (rolig) return løber && (s.hånd !== null || s.knap || s.auto || m.hjælper || m.x < KANT - 0.01);
     return løber || s.auto || s.x !== xm || s.d !== dm || k.ur() - s.låstVed < 1.6;
@@ -241,7 +243,7 @@ export function lavMåler(k) {
   }
 
   function loddet(p) {
-    const { lod: x, top, y0, u, lh, lineal: rx } = p, y = y0 + s.d * u, m = s.m, kan = m && !m.låst && !m.hjælper, blæk = rgb(BLÆK);
+    const { lod: x, top, y0, u, lh, lineal: rx } = p, y = y0 + s.d * u, m = s.m, blæk = rgb(BLÆK);
     // Linealen ved siden af snoren
     g.strokeStyle = rgb(BLÆK, 0.55);
     g.lineWidth = 1;
@@ -272,12 +274,12 @@ export function lavMåler(k) {
     g.strokeStyle = 'rgba(255, 255, 255, 0.45)';
     g.lineWidth = 2;
     g.stroke();
-    if (kan && !s.hånd && !s.knap && !s.auto) {
+    if (fri()) {
       blå((e) => cirkel(x, y + lh * 0.55, lh * 0.86 + e));
       const v = rolig ? 0 : 3 * Math.sin(k.ur() * 4); // pilene ned
       for (const i of [0, 1]) { vej([[x - 7, y + lh * 1.62 + i * 8 + v], [x, y + lh * 1.62 + 6 + i * 8 + v], [x + 7, y + lh * 1.62 + i * 8 + v]]); g.strokeStyle = rgb([15, 86, 120]); g.lineWidth = 3; g.stroke(); }
     }
-    tekst(skilte.lod, x + lh * 0.86 + 7, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left' });
+    tekst(skilte.lod, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left' });
     // Uret: én omgang er én måling
     const ur = [x + (p.smal ? 34 : 46), top + 21], r = p.smal ? 13 : 17, t = m ? m.t / UR : 0;
     cirkel(...ur, r);
