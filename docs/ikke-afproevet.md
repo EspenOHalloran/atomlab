@@ -431,3 +431,8 @@
   - *Gør:* Ved landingsstedet: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme ved randen. Slå fotoet til igen, og sammenlign.
   - *Se efter:* Ligner jorden fotoet? Hakker det, når I drejer? Er noget helt sort eller mærkeligt? Lad dagen gå med ▶: Springer stenenes skygger?
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
+- **84. Jorden tæt på Mars i Gale (Tab A11 og pc, ca. 4 min, tag den sammen med nr. 83):** *Status prøve. Se først [før og efter](mars-jord/efter-gale.jpg).*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem:mars. Vælg Gale og så "Naukluft" og "Hos Curiosity" i listen.
+  - *Gør:* Ved Naukluft: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme hos Curiosity, mens I ser på roveren. Slå fotoet til igen ved Naukluft, og sammenlign.
+  - *Se efter:* Ligner klippen fotoet (lys, i tynde lag, med mørkt sand)? Står roverens hjul frit, uden sten igennem? Hakker det, når I drejer? Lad dagen gå med ▶: Springer skyggerne?
+  - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.

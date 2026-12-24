@@ -171,6 +171,7 @@ tjek('roveren vender og hælder som i NASA\'s kortdata (188,4° og næsen 11,8°
 tjek('roverens hjul står på jorden (højst 15 cm fra højdekortet)', rv.hjul < 0.15, JSON.stringify(rv));
 await s.waitForFunction(() => atomlabTest.solsystem.fænomen().stå().rover?.skygger > 0, null, { timeout: 10000, polling: 200 }).catch(() => {});
 tjek('roverens skygge er regnet (skyggekortet fra Solen)', (await stå()).rover?.skygger > 0, JSON.stringify((await stå()).rover));
+tjek('Hos Curiosity: skiverne i 3D ligger på jorden, men ingen under roveren (mindst 2 m fra dens midte)', t.detalje === 1 && t.blokke.antal > 80 && t.blokke.vedFri > 2, JSON.stringify({ antal: t.blokke.antal, vedFri: t.blokke.vedFri }));
 tjek('hos Curiosity: intet foto (Naukluft-fotoet er skjult, og kontakten findes ikke)', (await stå()).foto.vist === null && !(await knapper()).includes('📷 Roverens foto') && !(await s.$('#solsystemForklaring button.side-kontakt')), JSON.stringify(await stå()));
 
 // Tilbage i kredsløb: et tryk på Gale i træet
