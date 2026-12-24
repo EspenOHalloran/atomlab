@@ -14,7 +14,7 @@ import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } fr
 import { VERDENER } from './skaerme.js';
 import { lavGrafikvalg } from './grafikvalg.js';
 import { alleTureTaget, lavTureBilleder, lavTureKnapper, opdaterTure, startTure, tureTest } from './turekort.js';
-import { lavTurlinje, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDialog } from './turlinje.js';
+import { lavTurlinje, startTuren, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDialog } from './turlinje.js';
 
 // Verdenerne i ringens rækkefølge og deres dele står i skærmlisten (js/skaerme.js, 10a, og docs/plan-verdener.md).
 // Biblioteket er et opslagsværk og står sidst.
@@ -96,6 +96,7 @@ function lavVerden(v, bane) {
   const knapper = find('.verden-dele');
   if (v.id === 'ture') {
     find('.verden-rund').classList.add('verden-ture');
+    find('.verden-rund').addEventListener('click', trykIPortalen);
     lavTureBilleder(find('.verden-billede'));
     knapper.append(...lavTureKnapper(visTureDialog));
   }
@@ -112,6 +113,12 @@ function lavVerden(v, bane) {
   }
   vinduer.push({ vindue: find('.verden-vindue'), rund: find('.verden-rund'), billede: find('.verden-billede'), navn: find('.verden-navn'), felt: find('.vi'), ses: false, d: null });
   return el;
+}
+
+// Et tryk i Tures vindue forrest starter turen på turlinjens knap (jeres ønske 24. december 2026). Står det til siden, eller var det
+// et træk, har lytteren på ramme taget klikket. Det andet klik i et dobbeltklik og et tryk, mens ringen er på vej videre, tæller ikke
+function trykIPortalen(h) {
+  if (iMål() === TURE && h.detail < 2) startTuren();
 }
 
 // Billedet hentes, første gang vinduet skal ses, og toner ind. Vinduet har sin plads og størrelse fra starten, så intet flytter sig
@@ -239,7 +246,7 @@ function lavTræk() {
   ramme.addEventListener('pointerdown', (h) => {
     undertrykKlik = false;
     if (h.button !== 0 || !geo) return;
-    træk = { id: h.pointerId, x0: h.clientX, pos0: pos, flyttet: false, prøver: [{ t: h.timeStamp, pos }] };
+    træk = { id: h.pointerId, x0: h.clientX, y0: h.clientY, pos0: pos, flyttet: false, prøver: [{ t: h.timeStamp, pos }] };
   });
   ramme.addEventListener('pointermove', (h) => {
     if (!træk || h.pointerId !== træk.id) return;
@@ -271,7 +278,7 @@ function lavTræk() {
       mål = fra + (Math.abs(vej) < NOK_TRÆK ? 0 : Math.sign(vej) * Math.max(1, Math.round(Math.abs(vej))));
       undertrykKlik = h.type === 'pointerup';
       ramme.classList.remove('trækkes');
-    }
+    } else if (Math.abs(h.clientY - træk.y0) > 30) undertrykKlik = h.type === 'pointerup'; // et træk op eller ned er heller ikke et tryk
     træk = null;
   };
   ramme.addEventListener('pointerup', slip);

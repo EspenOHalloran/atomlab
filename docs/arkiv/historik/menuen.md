@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/menuen.md](../../lige-nu/menuen.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+## "Senest lavet" 14. november 2026 (Ringen efter størrelse)
+
+**Senest lavet (14. november 2026): Ringen efter størrelse, og sporet lukkes.** Jeres runde på tabletten: Menuen ser fin ud, intet skal rettes. Jeres svar: anbefalingen ([plan-verdener.md](../../plan-verdener.md), linjen "Ringen", Serie 2 nr. 6 i [koereplan.md](../../koereplan.md)).
+- `VERDENER` i `js/skaerme.js` står nu fra det mindste til det største: **Kernerne, Atomer, Liv**, Elektricitet, Rummet og Biblioteket (uden for skalaen, sidst). "Atomer og molekyler" hedder "Atomer", og "Ild og liv" hedder "Liv". Verdenens id er `liv` (før `ildogliv`), så ikonet hedder `.ikon-v-liv` i style.css. Ikonet og baggrundsmotivet var allerede DNA-stigen uden ild, så `js/menubaggrund.js` er ikke ændret (motiverne følger rækkefølgen i `VERDENER`). Liv har én del, så kortets linje er stadig delens egen tekst.
+- En ny bruger starter stadig på Atomer med "Start her" på Atomværkstedet (ikke på Kernerne, der står først).
+- Testen `karrusel` følger den nye rækkefølge (piletasten fra Kernerne giver Atomer, musehjulet Liv, ← fra Kernerne giver Biblioteket, og "Din fremgang" starter med Kernerne). De gamle navne er rettet i `docs/` (ikke i Fables eftersyn og arkivet, der beskriver, hvordan det var).
+
 ## "Senest lavet" 8. november 2026 (K3)
 
 **Senest lavet (8. november 2026): K3, ringen er den almindelige menu.** Jeres go blev givet 7. november 2026. Ringen med verdenerne vises nu altid, og `?karrusel` er væk (der er ingen `?gammelmenu`). Fjernet: gitteret med 8 kort (og reglerne for det ved 1150, 820 og 560 px og under 500 px højde), de gule piller, linjen med tallene, citatet (og listen `MENU_CITATER`) og "Næste eventyr". "Start her" for en ny bruger står stadig på Atomværkstedets knap. ✓ på delene og "Start her" er flyttet fra main.js til karrusel.js, så alt om menuen står ét sted. `fremgangPrDel()` i main.js giver stadig tallene. Testene `system`, `solsystem`, `ordbog`, `kosmos`, `byttebors`, `henter` og `karrusel` er rettet: de tjekker nu ✓ og tallene i "Din fremgang" i stedet for de gule piller, og at det gamle er væk.
