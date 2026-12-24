@@ -2,6 +2,13 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (23. december 2026): Færre gæt PR 7, Bøgerne, den sidste** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
+- **Fire ture, fra 12 gæt til 6:** "Den nye stjerne" (gæt i trin 4), "Himlens ur" (trin 2 og 3), "Lige hurtigt for alle" (trin 2 og 3) og "Tre små stjerner" (trin 2). Hvert gæt har ét rigtigt svar. **Alle syv PR'er er lavet.**
+- **To gæt er skrevet om:** Batteriet på vægten har kun "Nej" og "Ja, en lille smule". Galileis 8. januar spørger, hvorfor stjernerne nu står vest for Jupiter, og Så svarer med det samme.
+- **To scener venter ikke mere:** Rømers ur den 9. november har knappen "Start uret", og Galileis første række tegnes af sig selv.
+- **Nyt "Flyttede den sig imens?"** (Tycho trin 5) og **"Hvorfor kunne han ikke se den?"** (Galilei trin 3), fra de gamle svar.
+- Prøven er nr. 45 i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (23. december 2026): Færre gæt PR 6, Rummet** ([planen](../plan-faerre-gaet.md), stilguiden B4, status prøve):
 - **Fem ture, fra 19 gæt til 6:** "Rundt om Solen" (gæt i trin 3), "Land med Huygens" (trin 4), "Stå på månerne" (trin 4 og 6), "Rejsen i tid" (trin 1) og "Hvordan kan det ske?" (trin 2). Hvert gæt har ét rigtigt svar.
 - **To scener venter ikke mere:** Huygens' nedtur (trin 2) og myonerne (trin 5) starter med trinet.
