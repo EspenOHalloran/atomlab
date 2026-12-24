@@ -377,7 +377,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function billede(nu) {
     ramme = 0;
     if (!levende) return;
-    const dt = sidst ? Math.min(0.05, (nu - sidst) / 1000) : 0;
+    const dt = sidst ? Math.min(0.05, Math.max(0, nu - sidst) / 1000) : 0;
     sidst = nu;
     const mere = !boks.hidden && glid(dt);
     tegn();

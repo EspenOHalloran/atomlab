@@ -242,7 +242,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   function billede(nu) {
     ramme1 = 0;
     if (!aktiv) return;
-    const dt = sidst ? Math.min(0.1, (nu - sidst) / 1000) : 0;
+    const dt = sidst ? Math.min(0.1, Math.max(0, nu - sidst) / 1000) : 0;
     sidst = nu;
     ur += dt;
     const mere = glid(dt);
