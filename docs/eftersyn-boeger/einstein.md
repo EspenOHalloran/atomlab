@@ -40,7 +40,7 @@
 ### 6. "Et år før man plejede" skal være to (data:862)
 - **Står:** "Som 16-årig, et år før man plejede, dumpede han den almene del af optagelsesprøven".
 - **Galt:** Man skulle normalt være 18.
-- **Kilde:** Einsteins samlede papirer (Princeton): Han fik lov, "although he is two years under the regular age of admission" (kun søgeresultat, siden kunne ikke læses automatisk). Wikipedia "Albert Einstein" (læst) siger 16 år og intet om den normale alder.
+- **Kilde:** Einsteins samlede papirer (Princeton): Han fik lov, "although he is two years under the regular age of admission" (kun søgeresultat, siden kunne ikke læses automatisk). Wikipedia "Albert Einstein" (kun det afsnit læst) siger 16 år og intet om den normale alder.
 - **Forslag:** "Som 16-årig, to år yngre end reglerne sagde, …". Ret også `fakta-videnskabsfolk.md` 169 og `drejebog-einstein.md` 222.
 
 ### 7. T er ikke "summen af alle T_im" (data:706)
