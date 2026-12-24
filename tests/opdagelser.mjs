@@ -77,7 +77,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Curie, Einstein og Bohr 
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 8) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2), Ørsted (Ø2) og Bohr (B2)
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 9) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2), Ørsted (Ø2), Bohr (B2) og Curie (C2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -488,6 +488,43 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Curies bog: ryggen er næsten sort med sølv, skriften er Bodoni og hentes med bogen, titlen står kun ét sted, og portrættet står i KILDER.md med fotografen og hans dødsår',
     b.stil.ryg === '#17191f' && b.stil.rygKant === '#b9c6c4' && /AtomLab Bodoni/.test(b.stil.skrift) && b.stil.skriftfiler.length === 2 && b.stil.skriftfiler.every(([, f]) => existsSync(PROJEKT + f))
     && !JSON.stringify([t.FORSIDE, t.OPSLAG[0]]).includes(b.titel) && /`curie\.webp`.*Henri Manuel.*1947.*Public domain/.test(læs('billeder/biblioteket/KILDER.md')) && /'curie':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
+// Curies tur, trin 1-2 (C2, docs/drejebog-curie.md afsnit 5): tallene er dem fra hendes tabel (faktafilen afsnit 1), uranets del er
+// regnet af formlen, alle hænder får det rigtige tal, og teksterne røber hverken stenens tal, hendes egen sten eller svaret
+{
+  const b = bogMed('curie'), t = await b.tekster(), fl = forløbMed(b.forløb), fejlC = [];
+  if (t.PRØVER.map((p) => p.tal).join() !== '7,18,24' || t.RENT_URAN !== 24) fejlC.push('tallene');
+  const vægt = { U: 238.03, N: 14.007, O: 15.999, H: 1.008 };
+  for (const p of t.PRØVER) {
+    const del = p.formel.U * vægt.U / Object.entries(p.formel).reduce((n, [s, a]) => n + a * vægt[s], 0);
+    if (Math.abs(del - p.uran) > 0.002) fejlC.push(`${p.id}: ${del.toFixed(3)} uran`);
+  }
+  // En hånd ser på pletten (m) og giver loddets dybde. Ingen hånd: Der sker ingenting
+  let frø = 7;
+  const tilf = () => { frø = (frø * 16807) % 2147483647; return frø / 2147483647; };
+  const hænder = {
+    rolig: (m) => m.d + 0.02 * (t.pletFart(m.tal) + 2 * m.x), langsom: (m, s) => 1.6 * s, hurtig: (m, s) => 14 * s, 'ryk til bunden': () => 40,
+    rystende: (m) => m.d + 0.02 * (t.pletFart(m.tal) + 2 * m.x) + 1.2 * (tilf() - 0.5), 'små hop': (m, s) => (s % 0.6 < 0.25 ? m.d + 0.25 : null), knappen: (m) => t.roligHånd(m, 0.02),
+  };
+  const tider = [];
+  for (const p of t.PRØVER) {
+    for (const [navn, hånd] of Object.entries(hænder)) {
+      const m = t.nyMåling(p.tal);
+      let s = 0;
+      for (; s < 20 && !m.låst; s += 0.02) t.målSkridt(m, 0.02, hånd(m, s));
+      tider.push(s);
+      if (!m.låst || m.d !== p.tal || s > 9) fejlC.push(`${navn}, ${p.id}: ${m.låst ? s.toFixed(1) : 'aldrig'}`);
+    }
+    const m = t.nyMåling(p.tal);
+    for (let s = 0; s < 20; s += 0.02) t.målSkridt(m, 0.02, null);
+    if (m.låst || Math.abs(m.x - t.KANT) > 0.01) fejlC.push(`${p.id}: låser uden en hånd`);
+  }
+  tjek('Curies måler: tallene er tabellens (7, 18 og 24), uranets del er regnet af formlen, og syv slags hænder får alle det rigtige tal på højst 9 sekunder, men uden en hånd bliver pletten ude ved kanten', !fejlC.length, fejlC.join('; ') || `${Math.min(...tider).toFixed(1)}-${Math.max(...tider).toFixed(1)} s`);
+  const alt = JSON.stringify([fl, t.FRI, t.VEJE, t.OPSLAG]);
+  tjek('Curies tur: to trin med ét gæt, turen hedder det samme som bogen, Becquerel fandt strålingen, "radioaktive" kommer først i opsamlingen, der siges ærligt, at resten er på vej og at strålingen er tegnet, og intet røber 52, 9, stenens egen kopi eller svaret',
+    fl.titel === b.titel && fl.trin.map((x) => x.id).join() === 'skuffe,maaler' && fl.trin.filter((x) => x.gæt).length === 1 && fl.trin[0].gæt.valg.length === 2 && /Becquerel/.test(fl.trin[0].spørg) && /Becquerel opdagede/.test(fl.opsamling.betydning)
+    && !/radioaktiv/i.test(JSON.stringify([fl.trin, fl.kernesætning, fl.vink])) && /på vej/.test(t.VEJE.sætning) && /tegnet/.test(t.FRI.skilte.tegnet) && !('påVej' in t.FORSIDE)
+    && !/\b52\b|\b9\b|polonium|radium\b|chalcolit|torbernit|elektrometer|piezo|skjult|gemmer sig|nyt stof|ukendt|selv lave/i.test(alt), alt.match(/\b52\b|\b9\b|polonium|radium\b|chalcolit|elektrometer|piezo|skjult|gemmer sig/i)?.[0]);
 }
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
@@ -2660,6 +2697,106 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   await ctx.close();
 }
 
+// Curies tur (C2): pladen trækkes i væsken, og billedet har krystallernes form. Loddet trækkes med musen og styres med tasten på
+// knappen, og "Næste ›" måler resten selv. Laboratoriet har måleren og skuffen
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloeb=stenen-der-straalede#opdagelser');
+  const T = () => page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); return { ...s.tilstand(), l: s.lærred() }; });
+  const fase = (f) => page.waitForFunction((x) => atomlabTest.opdagelser.forløb.fase() === x, f, { timeout: 20000, polling: 100 }).then(() => true, () => false);
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'skuffe', null, 20000);
+  await page.evaluate(() => atomlabTest.opdagelser.scene().spol(6.5));
+  await page.click('.fl-gæt >> nth=0');
+  await ståStille(page);
+  const q = await T();
+  await page.mouse.move(q.l.x + q.plade[0], q.l.y + q.plade[1]);
+  await page.mouse.down();
+  await page.mouse.move(q.l.x + (q.plade[0] + q.bakke[0]) / 2, q.l.y + q.plade[1], { steps: 4 });
+  await page.mouse.up();
+  const midt = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(3); const t = s.tilstand(); return { fase: t.fase, frem: t.frem }; });
+  await page.evaluate(() => atomlabTest.opdagelser.scene().spol(8));
+  const så1 = await fase('så');
+  await toBilleder(page);
+  const klar = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(), t = s.tilstand(), lys = (p) => s.pixel(...p).slice(0, 3); return { krystal: lys(t.krystal), tom: lys(t.tom), salt: lys(t.saltFarve) }; });
+  const sum = (c) => c.reduce((a, x) => a + x, 0);
+  tjek('Curies skuffe: pladen trækkes halvvejs og glider selv i væsken, billedet vokser frem, og bagefter er pladen mørk under krystallerne og lys ved siden af, og saltet har fået farve',
+    q.fase === 'mørke' && midt.fase === 'bad' && midt.frem > 0.2 && midt.frem < 0.9 && så1 && sum(klar.krystal) < 300 && sum(klar.tom) > 560 && klar.salt[0] - klar.salt[2] > 60, JSON.stringify({ midt, så1, klar }));
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().trin === 'maaler');
+  await ståStille(page);
+  // Musen: rykket helt i bund med det samme. Loddet holder igen, der kommer et vink, og tallet er stadig 7
+  await page.click('#opdBog [data-proeve="uransalt"]');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().hæld === 1);
+  const m = await T();
+  await page.mouse.move(m.l.x + m.lod[0], m.l.y + m.lod[1]);
+  await page.mouse.down();
+  await page.mouse.move(m.l.x + m.lod[0] + 5, m.l.y + m.lod[1] + 24 * m.enhed, { steps: 5 });
+  const vink = await page.waitForFunction(() => /holdt? loddet lidt igen/i.test(document.querySelector('.forløb-linje').textContent), null, { timeout: 6000, polling: 50 }).then(() => true, () => false);
+  const låst = () => page.waitForFunction(() => atomlabTest.opdagelser.scene().tilstand().låst, null, { timeout: 15000, polling: 50 }).then(() => true, () => false);
+  const mus = await låst();
+  await page.mouse.up();
+  // Tastaturet: Enter holdes nede på "Sænk loddet"
+  await page.click('#opdBog [data-proeve="uranoxid"]');
+  await page.focus('#opdBog .cu-saenk');
+  await page.keyboard.down('Enter');
+  const tast = await låst();
+  await page.keyboard.up('Enter');
+  const to = await T();
+  // "Vis mig" måler det, der mangler
+  await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+  const så2 = await fase('så');
+  const tre = await T();
+  tjek('Curies måler: loddet rykket i bund med musen giver et vink og stadig 7, Enter på "Sænk loddet" giver 18, "Vis mig" måler det sidste (24), og intet bliver til 52 eller 9',
+    vink && mus && tast && så2 && JSON.stringify(to.tal) === '{"uransalt":7,"uranoxid":18}' && JSON.stringify(tre.tal) === '{"uransalt":7,"uranoxid":18,"uran":24}', JSON.stringify({ vink, mus, tast, så2, tal: tre.tal }));
+  await page.click('.forløb-linje .fl-næste');
+  const kort = await læsSlutKort(page, 'opdagelser');
+  const ruller = await page.evaluate(() => { const k = document.querySelector('.færdig-lag .færdig-kort'); return k.scrollHeight > k.clientHeight + 1; });
+  await page.click('.færdig-kort button >> text=Leg med måleren');
+  await vent(page, () => !atomlabTest.opdagelser.forløb.kører() && atomlabTest.opdagelser.scene()?.tilstand().lab, null, 15000);
+  await page.click('#opdBog .hs-kapitler button >> text=Skuffen');
+  const skuffe = await T();
+  tjek('Curies "Det så du" siger, at resten er på vej, og laboratoriet begynder med måleren og har skuffen', /på vej/.test(JSON.stringify(kort)) && !ruller && skuffe.lab && skuffe.trin === 'skuffe' && skuffe.fase === 'mørke', JSON.stringify({ kort, ruller, skuffe: skuffe.fase }).slice(0, 600));
+  await ctx.close();
+}
+// Curies tur på telefonen: loddet trækkes med fingeren på den lille på højkant, og på langs med "reducer bevægelse" kan alt ses
+{
+  const { page, ctx } = await nySide({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=stenen-der-straalede#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'skuffe', null, 20000);
+  const mål = async (navn) => ({ navn, ...(await page.evaluate(() => {
+    const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), c = document.querySelector('#opdBog canvas').getBoundingClientRect(), l = document.querySelector('.forløb-linje');
+    const ude = [...document.querySelectorAll('#opdBog .hs-under button')].filter((b) => { const x = b.getBoundingClientRect(); return x.left < 0 || x.right > r.right + 0.5 || x.bottom > r.bottom + 0.5 || x.height < 43.5 || (x.top < c.bottom - 1 && x.right > c.left && x.left < c.right); }).map((b) => b.textContent);
+    return { b: Math.round(c.width), h: Math.round(c.height), inde: c.bottom <= r.bottom + 0.5 && c.right <= innerWidth, ude, rulles: l.scrollHeight > l.clientHeight + 1 };
+  })) });
+  const plads = [await mål('skuffe')];
+  await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+  const så1 = await page.waitForFunction(() => atomlabTest.opdagelser.forløb.fase() === 'så', null, { timeout: 15000, polling: 100 }).then(() => true, () => false);
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().trin === 'maaler');
+  await ståStille(page);
+  plads.push(await mål('måler'));
+  await page.click('#opdBog [data-proeve="uransalt"]');
+  const q = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); return { ...s.tilstand(), l: s.lærred() }; });
+  const cdp = await ctx.newCDPSession(page), finger = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: q.l.x + q.lod[0] + 12, y }] });
+  let y = q.l.y + q.lod[1];
+  await finger('touchStart', y);
+  for (let i = 0; i < 60; i++) { // en finger, der bare trækker jævnt nedad
+    y += 2;
+    await finger('touchMove', y);
+    await page.waitForTimeout(50);
+    if (await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(); return t.låst || t.hjælper; })) break;
+  }
+  await finger('touchEnd');
+  const låst = await page.waitForFunction(() => atomlabTest.opdagelser.scene().tilstand().låst, null, { timeout: 8000, polling: 50 }).then(() => true, () => false);
+  const rullet = await page.evaluate(() => scrollY + document.querySelector('#opdBog .bog-ramme').scrollTop);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await toBilleder(page);
+  await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+  const så2 = await page.waitForFunction(() => atomlabTest.opdagelser.forløb.fase() === 'så', null, { timeout: 15000, polling: 100 }).then(() => true, () => false);
+  plads.push(await mål('måler på langs'));
+  const stille = await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false);
+  tjek('Curies tur på telefonen med "reducer bevægelse": en finger trækker loddet jævnt ned, og siden ruller ikke, begge trin kan gøres færdige, tegningen står stille bagefter, og alle knapper og hele tegningen kan ses på 375×667 og 844×390',
+    så1 && låst && rullet === 0 && så2 && stille && plads.every((p) => p.inde && !p.ude.length && !p.rulles) && plads[0].h >= 150 && plads[1].h >= 180 && plads[2].h >= 200, JSON.stringify({ så1, låst, rullet, så2, stille, plads }));
+  await ctx.close();
+}
 // Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,
 // og kikkerten zoomer ind på tre stjerner, og rækken på papiret kommer af sig selv. Trin 2 starter den 8. (med den 7.
 // som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",

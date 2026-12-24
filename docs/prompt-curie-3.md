@@ -1,5 +1,7 @@
 # Prompt: Curies bog, C2 Turen, trin 1-2
 
+**Brugt 24. december 2026.** Turens trin 1-2 er lavet ([koden](kode/opdagelser-curie.md)), og næste er [C3](prompt-curie-4.md).
+
 *Skrevet 24. december 2026 efter C1 (spor Videnskabsfolkene). Andet af otte byggetrin (C1-C8, [drejebogens](drejebog-curie.md) afsnit 15). Mellemstor opgave, én PR. **Model: Opus. Effort: xhigh** (målingen skal føles rigtig første gang).*
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Byggeriet venter ikke på valgene i drejebogens afsnit 16: Uden et svar gælder anbefalingen.

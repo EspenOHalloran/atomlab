@@ -121,7 +121,10 @@ export const BØGER = [
       ],
     },
     tekster: () => import('./opdagelser/curie.js'),
-    // Turen (forløb og scene) kommer i C2. Indtil da har bogen kun forsiden
+    // Turen (C2): forløbet i js/data/forloeb/curie.js og tegningerne i js/bog/curie.js (hentes, når bogen åbnes). Turen og opslaget
+    // henter deres navn fra titel ovenfor
+    forløb: 'stenen-der-straalede',
+    scene: () => import('../bog/curie.js'),
   },
   {
     id: 'einstein', navn: 'Albert Einstein', kort: 'Einstein', år: 1905, ejefald: 'Albert Einsteins', om: 'tiden, lyset og E = mc²',
