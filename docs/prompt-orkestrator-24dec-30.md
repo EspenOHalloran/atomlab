@@ -26,7 +26,7 @@ Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og i [orkest
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
 1. **Lysbordet fra Blender til alle** ([prompten](prompt-lys-blender-4.md), Opus, high): på den første frie plads. Det er et skift og ikke en ny model, så den må køre samtidig med Ilds bord.
-2. **Huygens-sonden til alle** ([prompten](prompt-huygens-blender-3.md), Opus, high), kun hvis brugeren siger ja.
+2. **Huygens-sonden til alle** ([prompten](prompt-huygens-blender-3.md), Opus, high): på den næste frie plads. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"**.
 3. **Bohr B7** (`docs/prompt-bohr-8.md`, skrives af B6), når B6 er merget, og så B8.
 4. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 5. **Millers glasopstilling** (Blender nr. 5), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
@@ -35,7 +35,7 @@ Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og i [orkest
 - **Prøvelisten:** Næste ledige nummer er 81.
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
-1. **Skal alle have Huygens-sonden fra Blender?** Stillet første gang af (29) kl. ca. 08.30, uden svar endnu. Vis `docs/blender-proeve/huygens.jpg` og `huygens-tablet.jpg`. Anbefaling: ja, tag gerne turen på Tab A11 først (nr. 78). Stil det én gang, og gentag det ikke ved hver besked.
+1. **Besvaret:** Skal alle have Huygens-sonden fra Blender? **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"**. Stil det ikke igen.
 2. **To lukkede domæner** (haster ikke): `nbarchive.ku.dk` og `www.marxists.org`. Bed om dem med `update_environment`, når brugeren er til stede.
 
 ## Husk
