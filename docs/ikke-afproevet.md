@@ -374,6 +374,11 @@
   - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig".
   - *Se efter:* Kører ringen glat på Tab A11? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
   - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
+- **72. Årstiderne: lyset, der bliver smurt ud (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp):** *Status prøve. Datoen står nu fremme, og et bundt lys rammer Danmark. Turen og "Stå i Danmark" kommer senere.*
+  - *Hvor:* Solsystemet › Jorden › Årstiderne.
+  - *Gør:* Læs trin 1, og se på de to afstande. Tryk "Næste ›" til sommer og vinter. Gå til "Prøv selv", og træk i datoen med en finger. Slå så "Tæt på Jorden" til i Indstillinger, og træk igen.
+  - *Se efter:* Er datoen let at trække med en finger? Hakker billedet lige efter "Næste ›" (kameraet finder sin plads der)? Kan han se, at det er det samme bundt lys i juni og december?
+  - *Godt nok:* Han kan med egne ord sige, hvorfor det er koldt om vinteren, uden at sige, at Solen er længere væk.
 - **70. Bordet fra Blender i Lys og farver (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [lysbord.jpg](blender-proeve/lysbord.jpg) og [dommen](plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026).*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&lysbord=blender#lys. Den, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#lys.
   - *Gør i begge:* Gå ind i laboratoriet. Tryk "Nulstil" i måleren, træk en ske med salt hen i flammen og tilbage i 10 s, og træk lampen og røret frem og tilbage foran sprækken i 10 s. Drej bordet rundt i 10 s. Tryk "Kopiér".

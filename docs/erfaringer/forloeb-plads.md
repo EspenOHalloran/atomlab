@@ -21,3 +21,9 @@
 - **Et ærligt skilt må ikke så tvivl om pointen** (samme sted): "Månens fald er tegnet meget for stort" stod ved to streger, der skulle være lige lange, og fik dem til at ligne snyd. Skriv, hvad der er tegnet forkert, set fra det, man sammenligner ("Månen og dens vej er tegnet meget for små").
 - **Et kort svar i et gæt kan give scenen en hel række mere** (samme sted): På 375 × 667 blev lærredet 173 px i stedet for 121, da "Lige så langt, 4,9 meter" blev til "Lige så langt". Et lavt billede under gættet får sin egen lille udgave (kun det, spørgsmålet handler om).
 - **`[hidden]` og en ekstra klasse med `display`** (samme sted): `.nw-tal.raekke { display: flex }` stod efter `.nw-tal[hidden] { display: none }` med samme vægt og vandt, så tallene blev stående i det næste trin på en smal telefon. Skriv `:not([hidden])` på den ekstra klasse.
+
+## Kameraet finder selv plads uden om kort og knapper (Årstiderne, 24. december 2026)
+- **Prøv flere ruder, og vælg den, hvor tingen kommer tættest på uden at stå bag noget** (`pasIRude` og `findPlads` i Årstiderne): Et kort øverst til venstre giver en L-formet plads, og den bedste rude er forskellig på pc, telefon på langs og telefon på højkant. Én fast forskydning passede kun til én skærm.
+- **Skilte med fast størrelse i px kræver dæmpning:** De fylder mere i rummet, jo længere væk kameraet er, så "gå længere væk, til det passer" svinger eller løber løbsk. Hvert skridt er højst 0,65-1,6 gange afstanden.
+- **Mål prisen:** 40 ruder × 5 vinkler × 22 skridt tog 40-100 ms i testbrowseren. Start fra det sidste resultat, stop, når det står stille, og opgiv ruder, der er dårligere end den bedste: ca. 4 gange hurtigere og den samme plads.
+- **Regn med den rigtige retning, ikke en i billedet:** Aksen var sat til at hælde mod højre. Det passede i juni og december, men i oktober stod N bag kortet, fordi kameraet var drejet med Solen. Brug tingens plads i rummet, og pas billedet ind igen, når man har sluppet datoen.
