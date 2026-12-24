@@ -28,6 +28,7 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 // Enceladus: sne og is, kun lidt forskel. Titan: kun lysstyrken (stenens farve er jordens, BLOK_LYS_TITAN).
 // tæt: hvor tæt de ligger om stedet (0,85, hvis den mangler, større: flere tæt på). nær: den
 // største sten i forhold til afstanden (0,055: højst 22 cm 4 m væk). frø: til pladserne og formerne.
+// blender: formerne hentes fra Blender (brugSten), og formlens (form) er nødløsningen.
 // halv: blødere og lysere skygge langt fra blokken. straale: hvordan skyggen følges ned til jorden (STRAALE_GLSL).
 export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
