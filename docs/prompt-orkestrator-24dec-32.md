@@ -20,18 +20,19 @@ Navngiv chatten "Orkestrator · 24. december (32)". Læs [prompt-orkestrator.md]
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
 ## Kører (kl. ca. 12.45, alle tre pladser er brugt)
-- **Forløb · Introturen:** merget (#992) og ude. Linket er sendt til brugeren kl. ca. 13.28 (nr. 82 på prøvelisten). session_01VDmQuAj2GBHwKgEf8rvvBf skriver kun prompten til byggetrin 2 (`docs/prompt-introtur-3.md`) i en lille dokument-PR. Arkivér den bagefter.
+- **Småting · Blender-modeller på langsomt net:** session_01VDmQu8hKG9s18SxvqCReMF, `claude/blender-langsomt-net` (high). Tager også vinket i Huygens og nr. 71.
+- **Introturens korte udgave** er merget (#992 og #993) og ude. Linket er sendt til brugeren kl. ca. 13.28 (nr. 82 på prøvelisten).
 - **Videnskabsfolkene · Bohr B8:** session_01VDmQuAizmzEALAszMySv3E, `claude/bohr-b8` (high). Bygget, og testene kører. Så er bogen hel.
 - **Solsystemet · Jorden tæt på Mars, Jezero:** session_01VDmQu9FaV62vmGEkXN59aj, `claude/mars-jord-taet-paa` (xhigh, med sten fra Blender). Planen er merget (#991, [prompten](prompt-mars-jord.md)). Valgt af orkestratoren, kan ændres af jer: landingen ved randen må flyttes til lidt tidligere på dagen, så jorden er i solen. Næste i sporet: Gale (prompten står i samme fil).
 - **Merget af (31):** Ilds bord fra Blender (#986, ikke standard), Bohr B7 (#988) og Supernovaens sky (#989, billedet er vist).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
 1. **Ilds bord til alle**, når brugeren siger ja: [prompten](prompt-ild-blender-4.md) (Opus, high).
-2. **Introturens byggetrin 2** (`docs/prompt-introtur-3.md`, skrives af introtur-sessionen).
-3. **Nødløsningen, når modulet er langsomt** (Opus, high): se punkt 6 i køen i [prompten til (31)](prompt-orkestrator-24dec-31.md).
+2. **Introturens byggetrin 2** ([prompten](prompt-introtur-3.md), Opus, xhigh, gren `claude/introtur-2`): først når familien har set den korte udgave, for det, de siger om tempo, ventetid og tekst, gælder også de nye scener.
+3. **Gale på Mars**, når Jezero er merget ([prompten](prompt-mars-jord.md)).
 4. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohr B8 er merget.
 5. **Hylden med bøger i Blender** (prompt mangler) og **Millers glasopstilling** (Blender, kræver kildetjek og en kort drejebog først).
-6. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), også vinket i trin 2 af "Land med Huygens" (se prompten til (31)).
+6. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md).
 - **Prøvelisten:** Næste ledige nummer er 83 (tjek på main).
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
