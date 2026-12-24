@@ -12,7 +12,7 @@
 ## Retning: AtomLab er tæt på helt (24. december 2026)
 - **Jeres ord:** "ellers tænker jeg vi er ved at være et godt sted, hvor der ikke behøver bygges mere nyt lige pt. jeg vil dog gerne have kvantecomputeren med, og evt. noget omkring kryptering af data, som er meget oppe i tiden nu, også med post kvante-kryptering."
 - **Orkestratorens forslag (intet go endnu):** Kryptering lige efter kvantecomputeren, fordi den giver grunden til den: en lås, alle kan smække, men kun én kan åbne; let at gange to primtal, svært at gå tilbage; hvad en stor nok kvantecomputer kan; de nye koder (NIST, august 2024). Faktagrundlaget er [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md), krypteringen skal have sit eget.
-- **Mangler efter orkestratorens mening (to små emner, intet go):** (1) *Is, vand og damp*: hvad atomer og molekyler gør, når noget smelter og koger. (2) *Drivhuseffekten*: hvorfor CO₂ holder på varmen, bygget på Molekyler, Lys og farver og Venus.
+- **To små emner, der mangler** (orkestratorens forslag, jeres svar 24. december 2026: "enig i dine to emner … noter dem"; noteret til senere, ikke et go til at bygge): (1) *Is, vand og damp*: hvad atomer og molekyler gør, når noget smelter og koger. (2) *Drivhuseffekten*: hvorfor CO₂ holder på varmen, bygget på Molekyler, Lys og farver og Venus.
 
 ## Liv (og Ild, indtil Stof og kemi findes)
 
