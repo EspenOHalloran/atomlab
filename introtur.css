@@ -47,3 +47,15 @@ body.introtur .hentebjaelke { display: none; } /* (delenes "Henter bordet …": 
 .intro-videre p { flex: 1 0 100%; margin: 6px auto 0; max-width: 34em; color: #c9d3f0; line-height: 1.45; text-shadow: 0 1px 10px #000, 0 0 30px #000; }
 .intro-lag.faerdig { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .intro-lag * { transform: none !important; } }
+/* Grafikken på startkortet (kun pc) og "Hvor vil du hen?" efter hele turen */
+.intro-grafik { align-items: center; margin-top: 10px; }
+.intro-grafik span { color: var(--svag); }
+.intro-lag .intro-grafik [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(8, 30, 44, 0.75); }
+.intro-start .intro-lille { font-size: 14px; }
+.intro-veje { max-width: 46em; }
+.intro-lag .intro-veje p { max-width: none; }
+.intro-veje h2 { flex: 1 0 100%; margin: 0 0 6px; font-size: clamp(26px, 4vmin, 48px); text-shadow: 0 1px 14px #000; }
+.intro-lag .intro-veje .intro-stille { min-height: 44px; font-size: 15px; background: none; border-color: transparent; color: #c9d3f0; text-decoration: underline; text-underline-offset: 4px; }
+/* (navnet gør plads til de ni knapper) */
+.intro-lag.hel .intro-slut { gap: min(20px, 2vh); }
+.intro-lag.hel .intro-slut .logo { transition: opacity 1.2s ease, transform 3s ease-out; }

@@ -1,6 +1,6 @@
 # Drejebog: Introturen "Du er lavet af stjerner"
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). Næste er byggetrin 2: [prompt-introtur-3.md](prompt-introtur-3.md), når I har set den korte udgave. Koden: [kode/introtur.md](kode/introtur.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). **I har set den, og hele turen er i gang** (jeres ord står i [prompt-introtur-4.md](prompt-introtur-4.md)): 1, 4, 6-11, 15 og 16 er lavet på https://espenohalloran.github.io/atomlab/#introtur. Næste er 12, 13 og 14 ([prompt-introtur-5.md](prompt-introtur-5.md)), så 2, 3 og 5. Koden: [kode/introtur.md](kode/introtur.md).*
 
 ## Se billederne først
 **[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
@@ -10,26 +10,34 @@
 
 **Det første wow** er den første flamme, der tændes i et helt mørkt billede. Turen begynder med et spørgsmål ("Hvad har du og et stearinlys til fælles?") og slutter med svaret ("Du er lavet af stjerner"), så titlen ikke afslører det fra starten.
 
-## Scenerne (188 sekunder, ca. 3 minutter og 10 sekunder)
-| Nr. | Sted | Kameraets vej | Sek. | På skærmen |
-|---|---|---|---|---|
-| 1 | Stearinlyset (Ild) | Mørkt. En flamme tændes. Langsomt tættere på flammen | 12 | Hvad har du og et stearinlys til fælles? |
-| 2 | Cellen (Liv) | Direkte ind mod cellens kerne, uden at stoppe | 6 | Det her er en af dine celler. |
-| 3 | Cellens kerne (Liv) | Ind mellem de farvede kromosomer | 8 | Inde i den ligger din opskrift. |
-| 4 | DNA helt tæt på (Liv) | Langs stigen, tættere, til man ser hvert atom | 14 | Den er lavet af atomer, ligesom lyset. |
-| 5 | Et carbonatom (Atomværkstedet) | Fra elektronerne og ind til de 6 protoner og 6 neutroner | 12 | Carbon er i jer begge, men hvor kommer det fra? |
-| 6 | Inde i en stjerne (Stjerneovnen) | Ind i en gammel stjerne, gennem plasmaet, og i slowmotion bliver tre heliumkerner til carbon | 20 | Inde i gamle stjerner smelter små atomkerner sammen til carbon. |
-| 7 | Stjernen eksploderer (Kosmos) | Stille på stjernen i 4 s. Eksplosionen, og kameraet kastes bagud | 14 | Når kæmpestjerner dør, kaster de atomer ud i rummet. |
-| 8 | Det sorte hul (Kosmos) | Lavt hen over skiven. En stjerne kastes forbi | 14 | Midten kan blive til et sort hul. |
-| 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 10 | Resten kan blive til nye stjerner og planeter. |
-| 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 12 | Sådan en sky blev til vores solsystem. |
-| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Her står du på en af Saturns måner. |
-| 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Stjernernes lys er en stregkode, der viser, hvad de er lavet af. |
-| 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og én åbner sig | 10 | Nogen var nysgerrige nok til at finde ud af det. |
-| 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 10 | Og noget ved ingen endnu. |
-| 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Du er lavet af stjerner. |
+## Scenerne: den røde tråd (rettet 24. december 2026 efter jeres ord om den korte udgave)
+**Jeres ord:** "jeg forstår ikke helt koblingen fra supernovaer til enceladus - der mangler lidt rød tråd." Derfor svarer hver scene nu på den forrige eller stiller det næste spørgsmål. Tråden er **atomerne**: Vi følger dem fra lyset og dig, ind i stjernen, ud i rummet, over i en ny stjerne, til vores solsystem og tilbage til dig.
+
+| Nr. | Sted | Kameraets vej | Sek. | På skærmen | Hvorfor den kommer her |
+|---|---|---|---|---|---|
+| 1 | Stearinlyset (Ild) | Mørkt. En flamme tændes. Langsomt tættere på flammen | 11 | Hvad har du og et stearinlys til fælles? | Turens spørgsmål |
+| 2 | Cellen (Liv) | Direkte ind mod cellens kerne, uden at stoppe | 6 | Det her er en af dine celler. | Vi leder efter svaret i dig |
+| 3 | Cellens kerne (Liv) | Ind mellem de farvede kromosomer | 8 | Inde i den ligger din opskrift. | Længere ind |
+| 4 | DNA helt tæt på (Liv) | Langs stigen, tættere, til man ser hvert atom | 13 | Dit DNA er lavet af atomer, ligesom lyset. | **Svaret:** I er begge lavet af atomer |
+| 5 | Et carbonatom (Atomværkstedet) | Fra elektronerne og ind til de 6 protoner og 6 neutroner | 12 | Carbon er i jer begge, men hvor kommer det fra? | Det næste spørgsmål |
+| 6 | Inde i en stjerne (Stjerneovnen) | Ind i en gammel stjerne, gennem plasmaet, og i slowmotion bliver tre heliumkerner til carbon | 19 | Carbonatomerne i jer begge blev til inde i gamle stjerner. | **Svaret.** Men hvordan slap de ud? |
+| 7 | Stjernen eksploderer (Kosmos) | Stille på stjernen i 4 s. Eksplosionen, og kameraet kastes bagud | 13 | Når kæmpestjerner dør, kaster de atomerne ud i rummet. | **Sådan slap de ud** |
+| 8 | Det sorte hul (Kosmos) | Lavt hen over skiven | 12 | Midten falder sammen og kan blive til et sort hul. | Det, der ikke slap ud |
+| 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 13 | Men atomerne flyver videre og kan ende i nye stjerner og planeter. | Det, der slap ud |
+| 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 14 | Sådan blev vores eget solsystem til for 4,6 milliarder år siden. | **Den nye stjerne er Solen,** og en af planeterne er Saturn |
+| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad noget så langt væk er lavet af? |
+| 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys. | **Svaret** |
+| 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og Huygens' bog åbner sig: Saturn, som han så den | 16 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
+| 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 12 | Men der er gåder, som ingen har løst endnu. | Er alt så opdaget? Nej |
+| 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Én ting ved vi: Du er lavet af stjerner. | **Svaret på turens spørgsmål,** tilbage hos dig |
+
+**Længden:** 199 sekunder med slutkortet (ca. 3 minutter og 20 sekunder), når alle 15 er bygget. **Først uden 2, 3 og 5** (de bygges i session 2): 173 sekunder, knap 3 minutter. Kæden holder også uden dem, for 4 siger, at I begge er lavet af atomer, og 6 siger, hvor de kommer fra. Når 5 er med, siger 6 bare: *"Det blev til inde i gamle stjerner."*
+
+**Skåret væk i den korte udgave, og derfor manglede tråden:** 9 og 10. Den sprang fra det sorte hul til isen på Enceladus.
 
 **16. "Hvor vil du hen?"** Jorden drejer om på dagsiden og bliver bag kortet. Ni knapper: Tænd lyset, Ind i cellen, Byg et atom, Ind i stjernen, Det sorte hul, Stå på Enceladus, Stjernernes stregkode, Bøgerne og Gåderne, og en stille knap til hele menuen. Under dem en lille, ærlig linje: *"Ca. 9 ud af 10 kilo af dig blev til i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre."*
+
+**Grafik på startkortet** (kun på pc): "Normal" eller "Høj". Valget gælder kun, mens turen kører.
 
 **Knapperne undervejs** er små og nederst: pause, næste og stop. De toner væk efter 3 sekunder og kommer igen, når man rører skærmen. Et tryk i billedet er pause, så I kan fortælle selv.
 
@@ -56,10 +64,12 @@ Den bruger de samme scener med en kortere liste, så den koster næsten intet ek
 | 5 → 6 | Ind i kernen, hvidt et øjeblik, og ud i plasmaet |
 | 6 → 7 | Baglæns ud gennem stjernens overflade |
 | 7 → 8 | Glimtet fader til sort, og hullet står i mørket |
-| 8 → 9 → 10 | Skiven og gassen toner over i hinanden. Den nye stjerne bliver til Solen bag Saturn |
+| 8 → 9 | Ud i mørket, og ind i den røde sky |
+| 9 → 10 | Den nye stjerne fylder billedet med lys, og den bliver til Solen bag Saturn |
 | 10 → 11 | Mod en lille, hvid prik ved ringene |
 | 11 → 12 | Op ad en fontæne, som bliver til røret med lys |
-| 12 → 13 → 14 | Rolige toninger, så man kan trække vejret |
+| 12 → 13 | De farvede streger toner over i bøgernes rygge |
+| 13 → 14 | Ind i den åbne bogs mørke himmel |
 | 14 → 15 | Et af gådernes lys bliver til Solen |
 
 ## Valgt efter billederne
@@ -134,15 +144,20 @@ Løftene kan laves bagefter eller samtidig. Turen viser dem af sig selv, når de
 | Carbon laves af helium i røde kæmper | [NASA](https://imagine.gsfc.nasa.gov/educators/lessons/xray_spectra/background-lifecycles.html), [NASA om stjernetyper](https://science.nasa.gov/universe/stars/types/) |
 | Carbon kommer både fra stjerner som Solen og fra kæmpestjerner. Fordelingen er usikker | [arXiv 2511.20752](https://arxiv.org/pdf/2511.20752) |
 | Stearin og kroppen har begge carbon, hydrogen og oxygen | [fakta-ild.md](fakta-ild.md) (stearinsyre, C₁₈H₃₆O₂) |
+| Carbon laves i stjerner og ikke i Big Bang, mest i ældre stjerner og røde kæmper | [Universe Today](https://www.universetoday.com/articles/carbon-12-is-an-essential-building-block-for-life-and-scientists-have-finally-figured-out-how-it-forms-in-stars), [astro-ph/0007178](https://arxiv.org/pdf/astro-ph/0007178) |
+| Kernen bliver til en neutronstjerne eller et sort hul (derfor "kan"), og det, der kastes ud, blandes i gassen, som nye stjerner laves af | [NASA Genesis](https://solarsystem.nasa.gov/genesismission/gm2/mission/pdf/Supernovae.pdf), [Chandra](https://chandra.harvard.edu/edu/formal/stellar_ev/story/index11.html) |
+| Solsystemet blev til af en sky for ca. 4,6 milliarder år siden, efter at ældre stjerner havde levet og var døde | [NASA Space Place](https://spaceplace.nasa.gov/solar-system-formation/), [JPL](https://www.jpl.nasa.gov/news/mysteries-of-the-solar-nebula/) |
+| Isen på Enceladus er næsten ren vandis, altså hydrogen og oxygen, som du også er lavet af | [USGS](https://www.usgs.gov/publications/composition-and-physical-properties-enceladus-surface) |
 | Enceladus' fontæner kommer fra et hav under isen | [fakta-maaner-liv.md](fakta-maaner-liv.md) |
 
-Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
+Kilderne på nettet er læst i søgeresultater, ikke side for side. **Sætningerne i 4, 6-11 og 15 er tjekket 24. december 2026:** Intet skulle rettes. 12, 13 og 14 tjekkes, når de bygges. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
 
 **Fælder:**
 - **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.
 - **Stjernen i 6 må ikke hedde Solen.** Solen laver ikke carbon endnu.
 - **7 må ikke sige, at al carbon kommer fra eksplosioner.** Meget af det blæses roligt ud fra mindre stjerner.
-- **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne.
+- **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne. Derfor siger sætningen, hvordan man ved det, og ikke, at man ser en stjernes lys.
+- **11 gælder isen, altså hydrogen og oxygen.** "Samme slags atomer som dig" kunne læses som alle slags (rettet 24. december 2026). "Derfor" handler om den fælles sky, ikke om, at alle atomerne er fra stjerner: Hydrogenet er fra Big Bang.
 
 ## Spørgsmål til jer
 **Jeres go 24. december 2026** (efter at have set billederne og drejebogen): **"Gå med dine anbefalinger. Tjek dem eventuelt først."** Svarene er altså:

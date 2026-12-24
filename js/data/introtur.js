@@ -6,6 +6,7 @@
 // - kamera: nøgler { t, mål: [x, y, z], az, el, r, blød? }. az er grader rundt om målet (0 = forfra), el grader over det, og r er
 //   radius på den kugle, der lige kan være i billedet (som passerTil i scene3d.js), så vejen passer til alle skærme.
 //   Mellem to nøgler glider kameraet (blød: false = jævn fart). Uden kamera styrer døren det selv.
+// - tekster: i stedet for tekst og tekstFra, når sætningen kommer i to stykker: [[sekunder, 'Første stykke'], [sekunder, 'Resten']].
 // - ind: overgangen til scenen: 'blød' (det frosne billede toner væk), 'hvid' eller 'sort' (gennem et glimt eller mørke).
 // - mørkt: så mange sekunder bliver billedet ved med at være sort (eller hvidt), efter at scenen er gået i gang.
 //
@@ -50,9 +51,37 @@ const SORT_HUL = {
 const ENCELADUS = { id: 'enceladus', del: 'solsystem', sted: 'staamaaner', sek: 7, ind: 'sort', blik: [[-6, -3], [6, 13]] };
 const SOLOPGANG = { id: 'solopgang', del: 'solsystem', sted: 'jorden', sek: 8, ind: 'sort', tekst: 'Du er lavet af stjerner.', tekstFra: 3.4 };
 
-// Den korte udgave (ca. 55 sekunder). Den hele tur bygges i byggetrin 2 og 3.
+// Den korte udgave (ca. 55 sekunder)
 export const KORT = [FLAMMEN, DNA, STJERNEN, SUPERNOVA, SORT_HUL, ENCELADUS, SOLOPGANG];
-export const LISTER = { kort: KORT, hel: KORT };
+
+// Hele turen. Den røde tråd er atomerne: Hver scene svarer på den forrige eller stiller det næste spørgsmål (drejebogen, "Scenerne").
+// De korte sceners felter genbruges, men længden, teksten og kameraets vej er turens egne.
+const NY_STJERNE = {
+  id: 'nystjerne', del: 'kosmos', sted: 'stjernefoedsel', sek: 13, ind: 'sort', fra: 7.6, tekst: 'Men atomerne flyver videre og kan ende i nye stjerner og planeter.', tekstFra: 1.6,
+  kamera: [
+    { t: 0, mål: [0.6, 0.3, 0], az: -38, el: 24, r: 7.2 },
+    { t: 7.4, mål: [0, 0, 0], az: 2, el: 15, r: 3.6 },
+    { t: 13, mål: [0, 0, 0], az: 24, el: 19, r: 5.4 },
+  ],
+};
+const SATURN = { id: 'saturn', del: 'solsystem', sted: 'saturn', sek: 14, ind: 'hvid', tekst: 'Sådan blev vores eget solsystem til for 4,6 milliarder år siden.', tekstFra: 2.2 };
+export const HEL = [
+  { ...FLAMMEN, sek: 11, tekst: 'Hvad har du og et stearinlys til fælles?', tekstFra: 3.6,
+    kamera: [{ t: 0, mål: [0, 0.9, 0], az: -24, el: 8, r: 5 }, { t: 11, mål: [0, 1.6, 0], az: 8, el: 3, r: 1.9 }] },
+  { ...DNA, sek: 13, tekst: 'Dit DNA er lavet af atomer, ligesom lyset.', tekstFra: 2,
+    kamera: [{ t: 0, mål: [0, -7, 0], az: -50, el: 14, r: 11 }, { t: 13, mål: [0, 2, 0], az: 48, el: -4, r: 3, blød: false }] },
+  { ...STJERNEN, sek: 19, tekst: 'Carbonatomerne i jer begge blev til inde i gamle stjerner.', tekstFra: 11, møde: 7.6, carbon: 10.4,
+    kamera: [{ t: 0, mål: [0, 0, 0], az: 38, el: 17, r: 15 }, { t: 10.4, mål: [0, 0, 0], az: 4, el: 5, r: 4.4 }, { t: 19, mål: [0, 0, 0], az: -14, el: 2, r: 2.9 }] },
+  { ...SUPERNOVA, sek: 13, bum: 4, tekst: 'Når kæmpestjerner dør, kaster de atomerne ud i rummet.', tekstFra: 6.4,
+    kamera: [{ t: 0, mål: [0, 0, 0], az: 28, el: 13, r: 8.4 }, { t: 4, mål: [0, 0, 0], az: 20, el: 11, r: 7, blød: false }, { t: 13, mål: [0, 0, 0], az: -4, el: 7, r: 27, ud: true }] },
+  { ...SORT_HUL, sek: 12, tekst: 'Midten falder sammen og kan blive til et sort hul.', tekstFra: 1.6,
+    kamera: [{ t: 0, mål: [0, 0, 0], az: -44, el: 15, r: 14 }, { t: 12, mål: [0, 0, 0], az: 16, el: 5, r: 7, blød: false }] },
+  NY_STJERNE,
+  SATURN,
+  { ...ENCELADUS, sek: 14, blik: [[-9, -4], [7, 13]], tekst: 'Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig.', tekstFra: 2 },
+  { ...SOLOPGANG, sek: 16, dag: true, tekstFra: 6 },
+];
+export const LISTER = { kort: KORT, hel: HEL };
 
 // Slutkortet: navnet, linjen, der siger det ærligt, og vejene videre
 export const SLUT = {
@@ -61,4 +90,11 @@ export const SLUT = {
   ærligt: 'Ca. 9 ud af 10 kilo af dig blev til i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre.',
   videre: 'Gå på opdagelse',
   igen: 'Se den igen',
+  // Hele turen slutter med stederne, man lige har set. [navn, data-gaa (js/gaa.js), evt. månen til Stå på månerne]
+  spørgsmål: 'Hvor vil du hen?',
+  veje: [
+    ['Tænd lyset', 'ild'], ['Ind i cellen', 'liv:celle'], ['Byg et atom', '#vaerksted'], ['Ind i stjernen', '#fusion'], ['Det sorte hul', 'kosmos:sorthul'],
+    ['Stå på Enceladus', 'solsystem:staamaaner', 'enceladus'], ['Stjernernes stregkode', 'lys'], ['Bøgerne', 'opdagelser'], ['Gåderne', '#gaader'],
+  ],
+  menu: 'Hele menuen',
 };
