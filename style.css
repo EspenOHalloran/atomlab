@@ -2551,14 +2551,30 @@ button.sol-gruppe-navn::after { content: " ›"; }
 /* Øverst til venstre i Kosmos' 3D-billede (fx Årstidernes tabel). Skjult på telefoner, hvor panelet viser det samme. */
 .kosmos-toplag { position: absolute; top: 8px; left: 8px; z-index: 1; pointer-events: none; }
 .kosmos-toplag:empty { display: none; }
-.aarstid-kort { padding: 8px 10px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); font-size: 12.5px; line-height: 1.3; }
-.aarstid-kort table { border-collapse: collapse; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.aarstid-kort th { font-weight: 600; color: var(--svag); text-align: left; padding: 1px 6px 3px 0; }
-.aarstid-kort td { padding: 2px 8px 2px 0; white-space: nowrap; }
-.aarstid-kort .farveprik { margin-right: 6px; }
+.aarstid-kort { box-sizing: border-box; width: 384px; padding: 8px 12px 9px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); font-size: 12.5px; line-height: 1.3; } /* Årstiderne: kortet øverst i scenen med datoen (skyderen), dagens lys i Danmark og Australien, og de fire steder i panelet. Kortet vises også på telefoner */
+.ak-dato { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.aarstid-dato { pointer-events: auto; display: block; width: 100%; height: 44px; margin: -6px 0 -10px; accent-color: var(--accent); cursor: pointer; touch-action: none; }
+.ak-mærker { position: relative; height: 22px; font-size: 11.5px; color: var(--svag); }
+.ak-mærker span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; }
+.ak-mærker span:last-child { transform: translateX(-78%); }
+.ak-mærker span::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 5px; background: currentColor; }
+.ak-mærker span:last-child::before { left: 78%; }
+.ak-mærker i { font-style: normal; }
+.ak-sted { display: grid; grid-template-columns: 142px minmax(0, 1fr); align-items: center; gap: 1px 6px; margin-top: 6px; }
+.ak-navn { font-weight: 700; white-space: nowrap; }
+.ak-navn small { margin-left: 3px; font-size: 12px; font-weight: 400; color: var(--svag); }
+.ak-navn .farveprik { margin-right: 6px; }
+.ak-døgn { position: relative; height: 10px; border-radius: 5px; background: #1d2a58; overflow: hidden; }
+.ak-døgn i { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #f0914a, #ffd98a 12%, #ffd98a 88%, #f0914a); }
+.ak-tal { grid-column: 1 / -1; color: var(--svag); }
+.ak-tal b { display: inline-block; color: var(--tekst); text-align: right; }
+.ak-timer { min-width: 72px; }
+.ak-højde { min-width: 23px; }
 @media (max-width: 560px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
   .kosmos-toplag { display: none; }
 }
+@media (max-width: 560px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) { .kosmos-toplag:has(.aarstid-kort) { display: block; top: 6px; left: 6px; } .aarstid-kort { width: 246px; padding: 5px 10px 6px; } .ak-dato { font-size: 15px; } .ak-mærker { font-size: 10.5px; height: 19px; } .ak-mærker i { display: none; } .ak-sted { grid-template-columns: 1fr; margin-top: 3px; } .ak-sted[data-sted="Australien"], .ak-prik { display: none; } .ak-tal { display: flex; flex-direction: column; } .ak-timer, .ak-højde { min-width: 0; } }
+@media (max-width: 560px) and (orientation: portrait) { .kosmos-toplag:has(.aarstid-kort) { right: 6px; } #solsystem:has(.aarstid-kort) { grid-template-rows: auto minmax(58vh, 1fr) auto auto auto; } .aarstid-kort { position: relative; width: 100%; padding: 4px 10px 5px; } .aarstid-dato { margin: -9px 0 -13px; } .ak-sted { display: block; margin: 0; } .ak-navn { position: absolute; top: 5px; right: 10px; } .ak-døgn { height: 8px; margin: 1px 0 3px; } .ak-tal { flex-direction: row; justify-content: space-between; font-size: 12px; } } /* Højkant: datoen og Danmark på én linje og tallene på en anden, så scenen får højden (44vh i de andre, se "vindue" i telefonens blok) */
 /* Formørkelser: himlen set fra Jorden (et rundt "kighul") */
 .himmel-kort { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 8px 6px; border-radius: 12px; background: rgba(8, 12, 30, 0.78); border: 1px solid var(--panel-kant); font-size: 12px; color: var(--svag); }
 .himmel-kort canvas { width: 128px; height: 128px; border-radius: 50%; display: block; }

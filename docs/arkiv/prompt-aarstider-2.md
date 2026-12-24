@@ -1,6 +1,6 @@
 # Prompt: Årstiderne, løftet (A)
 
-*Skrevet 23. december 2026 af reviewet ([review-aarstider.md](review-aarstider.md)). **Model: Opus. Effort: high.** Spor: Solsystemet. Én PR. Brugeren har ønsket løftet, så A kræver ikke et nyt go. **B bygges ikke her** (venter på brugerens valg).*
+*Skrevet 23. december 2026 af reviewet ([review-aarstider.md](../review-aarstider.md)). **Model: Opus. Effort: high.** Spor: Solsystemet. Én PR. Brugeren har ønsket løftet, så A kræver ikke et nyt go. **B bygges ikke her** (venter på brugerens valg).*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Solsystemet · Årstiderne: løftet (A)". Gren: `claude/aarstider-loeft`, fra `origin/main`. Læs `docs/prompt-aarstider-2.md` (hele), `docs/review-aarstider.md` med billederne `1-i-dag.jpg` og `3-skitse-a.jpg`, `js/kosmos/aarstider.js`, stilguidens A og B9-B14, tjekliste D, E, E2 og F, og `docs/lige-nu/solsystemet.md`. Byg punkt 1-9 i afsnittet "Det, der skal bygges". Tag billeder før og efter fra samme vinkel, og læg dem i `docs/review-aarstider/`. Kør `/faktatjek` på de nye tekster og `/faerdig` til sidst.
