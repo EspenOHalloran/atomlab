@@ -2839,7 +2839,10 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   const så3 = await page.waitForFunction(() => atomlabTest.opdagelser.forløb.fase() === 'så', null, { timeout: 15000, polling: 100 }).then(() => true, () => false);
   plads.push(await mål('to sten på langs'));
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.click('.forløb-linje .fl-tilbage');
+  await page.click('.forløb-linje .fl-tilbage'); // trin 2 igen: "Vis mig" måler de tre, og så er man i trin 3 på højkant
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().trin === 'maaler');
+  await page.evaluate(() => atomlabTest.opdagelser.forløb.visMigNu());
+  await page.waitForFunction(() => atomlabTest.opdagelser.forløb.fase() === 'så', null, { timeout: 20000, polling: 100 }).catch(() => {});
   await page.click('.forløb-linje .fl-næste');
   const st3 = () => page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); return { ...s.tilstand(), l: s.lærred() }; });
   let finger3 = false;
