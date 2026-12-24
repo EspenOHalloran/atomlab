@@ -441,12 +441,19 @@ if (!process.argv.includes('--uden-browser')) {
   // ud som kloden (sSkift: Europa ca. 2.000 km oppe, Enceladus ved flyvningens start).
   // Klokken stilles som ved ankomsten: Dagen er gået siden puslespillet (knappen sætter tiden i gang), længere på en hurtig
   // maskine, og forskellen følger Solens højde (22. december 2026).
-  const hulIFaldet = async (navn, sSkift, klokke) => {
+  const hulIFaldet = async (navn, sSkift, klokke, klokke2) => {
     await f((t, s) => t.flyvTil(s), sSkift);
     await f((t, a) => t.klokke(a), klokke);
     await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     await vent((t) => !t.land().regner);
     const skift = await f((t) => ({ med: t.skiftPrøve(), uden: t.skiftPrøve(0) }));
+    // Og ved et andet klokkeslæt (dagen er gået, før man flyver igen): Landskabet ligger på klodens kugle, så kortets fine
+    // streger ikke flytter sig (rettelsen 24. december 2026)
+    await f((t, a) => t.klokke(a), klokke2);
+    await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await vent((t) => !t.land().regner);
+    const skift2 = await f((t) => t.skiftPrøve());
+    console.log('SKIFT', navn, JSON.stringify({ skift, skift2 }));
     tjek(`skiftet mod ${navn}: lige når landskabet slås til, ligner det kloden (intet synligt spring)`, skift.med.antal >= 5 && skift.med.maks < 16 && skift.med.forskel < 2.5 && skift.uden.maks > skift.med.maks * 1.5, JSON.stringify(skift));
     const prøver = [];
     for (const s of [0.05, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]) {
@@ -461,7 +468,7 @@ if (!process.argv.includes('--uden-browser')) {
     await f((t) => t.hop());
     await vent((t) => t.tilstand() === 'kredsløb');
   };
-  await hulIFaldet('Europa', 0.22, ST.klokke);
+  await hulIFaldet('Europa', 0.22, ST.klokke, 7.65);
 
   // ---------- Enceladus i laboratoriet (L3) ----------
   // Rejsen: "Enceladus" i bjælken, kameraet trækker sig væk, tæppet toner ind, og Enceladus hentes. Bagefter står man i
@@ -474,7 +481,7 @@ if (!process.argv.includes('--uden-browser')) {
   tjek('rejsen til Enceladus: kameraet trækker sig væk, og bagefter står man i kredsløb om Enceladus med ringen, og panelet har Enceladus\' side', rejse === 'væk' && ek.s.ring && ek.r[2] >= 56 && !ek.s.landskab && ek.k.afstand < 2000
     && eside.kort.includes('tigerstriberne') && eside.tal.includes('Saturn på himlen') && eside.emner.length === 4, JSON.stringify([rejse, ek, eside.kort, eside.tal]));
   await side.screenshot({ path: `${UD}/staa-enceladus-kredsloeb.png` });
-  await hulIFaldet('Enceladus', 0, SE.klokke);
+  await hulIFaldet('Enceladus', 0, SE.klokke, 8);
   // Landingen på kanten af revnen: Saturn (29,3° bred, ca. 15,5° oppe mod 337°) med ringene, Solen ca. 23° oppe mod
   // nordøst, fontænerne og sneen ses, og Saturns midte står i hullet
   await f((t) => t.land1());
