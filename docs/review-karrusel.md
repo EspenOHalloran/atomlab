@@ -156,7 +156,7 @@ Bygget som skitsen med den korte linje og fem vinduer fra 1600 px. Koden står i
 - **Kontrast:** mindst 6,0:1 ved syv af verdenerne, også for naboernes navne. Ved Kernerne var linjen under navnet nede på 2,8. Skyggen nederst går nu op bag feltet, og det laveste dér er 7,2.
 - **Hentning:** 1,0 MB i alt (regnet med gzip). Kun billederne til de vinduer, man ser, hentes.
 - **Trykflader:** alle er mindst 44 px, undtagen docken på 360 px bredde (42 px bred).
-- **Ture** følger reglerne. **PR 2 (24. december 2026):** turenes 30 billeder er taget igen eller beskåret til det runde vindue uden tekst, med samme mørke kant og lys som verdenernes ([arket](review-karrusel/ture-ark.jpg)), og "Overrask mig" glider forbi og bremser i stedet for at blinke ([prompten](arkiv/prompt-forsiden-b-byg-2.md)).
+- **Ture** følger reglerne. **PR 2 (24. december 2026):** turenes 31 billeder er taget igen eller beskåret til det runde vindue uden tekst, med samme mørke kant og lys som verdenernes ([arket](review-karrusel/ture-ark.jpg)), og "Overrask mig" glider forbi og bremser i stedet for at blinke ([prompten](arkiv/prompt-forsiden-b-byg-2.md)).
 - **Ikke målt:** om ringen kører glat på Tab A11 (nr. 71 i [Ikke afprøvet](ikke-afproevet.md)).
 
 ## Reglerne for et kort i ringen (forslag)

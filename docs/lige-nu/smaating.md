@@ -4,7 +4,7 @@
 
 *Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Forsiden B, PR 2).*
 
-**Senest lavet (24. december 2026): Forsiden B, PR 2 "Ture"** (jeres go 23. december, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Forslag B er dermed bygget færdigt. Turenes billeder er taget igen eller beskåret, så de ligner de andre runde vinduer og ingen tekst har (Jupiter er hel og klar igen). "Overrask mig" glider forbi og bremser, og kanten lyser kort op, når den lander. Ordene i Bibliotekets baggrund toner ud, før de når logoet. Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md), og koden i [menu.md](../kode/menu.md).
+**Senest lavet (24. december 2026): Forsiden B, PR 2 "Ture"** (jeres go 23. december, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Forslag B er dermed bygget færdigt. Turenes 31 billeder (også Årstiderne) er taget igen eller beskåret, så de ligner de andre runde vinduer og ingen tekst har (Jupiter er hel og klar igen). "Overrask mig" glider forbi og bremser, og kanten lyser kort op, når den lander. Ordene i Bibliotekets baggrund toner ud, før de når logoet. Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md), og koden i [menu.md](../kode/menu.md).
 
 **Forsiden, næste:** jeres prøve (nr. 71).
 

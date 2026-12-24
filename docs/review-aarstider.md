@@ -1,6 +1,6 @@
 # Review af Årstiderne
 
-*Lavet 23. december 2026 af Opus (xhigh) efter jeres ønske: "Jeg kunne godt tænke mig at det blev løftet lidt, både ui / ux og 3d". Intet i programmet blev ændret af reviewet. **A er bygget 23.-24. december 2026** ([før og efter](review-aarstider/5-foer-og-efter.jpg), [telefonen](review-aarstider/6-telefon-foer-og-efter.jpg)), og prompten til B2 er [prompt-aarstider-3.md](prompt-aarstider-3.md). Skitserne er sat ind i den kørende side eller tegnet ved siden af og findes ikke i koden.*
+*Lavet 23. december 2026 af Opus (xhigh) efter jeres ønske: "Jeg kunne godt tænke mig at det blev løftet lidt, både ui / ux og 3d". Intet i programmet blev ændret af reviewet. **A er bygget 23.-24. december 2026** ([før og efter](review-aarstider/5-foer-og-efter.jpg), [telefonen](review-aarstider/6-telefon-foer-og-efter.jpg)), **B2 (turen "Sommer til jul") er bygget 24. december 2026**, og prompten til B1 er [prompt-aarstider-4.md](prompt-aarstider-4.md). Skitserne er sat ind i den kørende side eller tegnet ved siden af og findes ikke i koden.*
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren (pc 1440×810, tablet 1280×700 og 800×1160, telefon 892×412 og 412×800). **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Fingre og fart kan kun mærkes på Tab A11.
 
