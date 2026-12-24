@@ -489,10 +489,16 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const rydberg = (n) => 1e7 / (109677.6 * (1 / 4 - 1 / n ** 2)) / 1.00028; // nm i luft
   tjek('Bohrs fire streger er hydrogens (656, 486, 434 og 410 nm), regnet med Rydbergs formel, og de hedder rød, blågrøn, blå og violet',
     t.STREGER.length === 4 && t.STREGER.every((nm, i) => Math.abs(nm - rydberg(i + 3)) < 0.6) && t.STREGER.map((nm) => farveNavn(nm)).join() === 'rød,blågrøn,blå,violet', JSON.stringify([3, 4, 5, 6].map(rydberg)));
-  const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]);
-  tjek('Bohrs tur: to trin og ét gæt med to svar, det siges ærligt, at resten er på vej, og intet røber reglen eller siger, at Bohr forklarede den',
-    fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0' && fl.trin.every((x) => x.mereSpørg && x.mere) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej
-    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling' && !/bestemte|\bhop|\bspring|\btrin(?!")|Bohr forklar/i.test(alt.replace(/"trin":/g, '')) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+  // Trin 1-2 og forsiden må ikke røbe reglen (trin 3)
+  const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]), før = JSON.stringify([t.FORSIDE, fl.om, fl.trin.slice(0, 2)]);
+  tjek('Bohrs tur: tre trin og to gæt (to og tre svar), intet i forsiden og trin 1-2 røber reglen, ingen tekst siger, at Bohr forklarede den, og intet er "på vej" længere',
+    fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer,regel' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && !/på vej\./.test(alt) && !t.FORSIDE.påVej
+    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+  // De tre regler (B3): lyset fra hver regnet i js/data, og kun én passer. Hoppene mod Rydbergs formel
+  const lys = Object.fromEntries(t.REGLER.map((x) => [x, t.lysFor(x)]));
+  tjek('Bohrs tre regler: "alle steder" giver en regnbue gennem alt synligt lys, "én ring" giver intet, og kun "bestemte ringe" giver de fire streger (hop til ring 2, n² Bohr-radier), og hop til ring 1 er ultraviolette',
+    t.REGLER.filter((x) => t.passer(lys[x])).join() === 'bestemte' && lys.alle.bånd[0] > SYNLIG[1] && lys.alle.bånd[1] < SYNLIG[0] && !lys.en.bånd && !lys.en.streger.length && !lys.bestemte.bånd && lys.bestemte.streger.every((nm, i) => Math.abs(nm - rydberg(i + 3)) < 0.1)
+    && t.RINGE.map(t.ringVed).join() === '1,4,9,16,25,36' && [2, 3, 4, 5, 6].every((n) => !synlig(t.hopLys(n, 1))) && t.FRI.regler.kort.map((k) => k.id).join() === t.REGLER.join() && t.FRI.kapitler.map((k) => k.id).join() === 'fald,regel', JSON.stringify(lys));
   // Noget, man selv finder (stilguiden C3): lyset begynder et andet sted, når man slipper tættere på
   tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
     && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
@@ -1766,11 +1772,44 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const streger = []; for (const nm of [656, 486, 434, 410, 580, 530]) streger.push(await lys(nm, 2));
   tjek('Bohrs tur: "Prøv igen" lader den falde igen, og i trin 2 bliver regnbuen stående, røret er slukket, til man trykker, og så kommer fire streger én for én med mørke imellem',
     igen.straks.falder && igen.efter.faldet && r0.burde > 120 && r0.er < 40 && !r0.tændt && r0.bånd.y2 > r0.bånd.y + r0.bånd.h && to.streger === 2 && så2 && streger.slice(0, 4).every((x) => x > 120) && streger.slice(4).every((x) => x < 40), JSON.stringify({ igen: igen.efter, r0, to: to.streger, streger }));
+  // Trin 3 (B3): kortene trækkes og trykkes på. Kun den tredje regel giver de fire streger, og først da er trinet færdigt
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'regel');
+  await spol(3);
+  await ståStille(page);
+  const kort = (id) => `#opdBog .bo-kort[data-regel="${id}"]`;
+  const midten = (id) => O((v) => { const k = document.querySelector(v).getBoundingClientRect(); return [k.left + k.width / 2, k.top + k.height / 2]; }, kort(id));
+  const bånd2 = async () => { await toBilleder(page); const ud = []; for (const nm of [656, 486, 434, 410, 580, 530]) ud.push(await lys(nm, 2)); return ud; };
+  const tom = { ...(await T()), gæt: await O(() => document.querySelectorAll('.forløb-linje .fl-gæt').length), lys: await bånd2(), ægte: await lys(656, 1) };
+  const trækTil = async (id, x, y) => { await ståStille(page); const [a, b] = await midten(id); await page.mouse.move(a, b); await page.mouse.down(); await page.mouse.move((a + x) / 2, (b + y) / 2, { steps: 3 }); await page.mouse.move(x, y, { steps: 3 }); await page.mouse.up(); };
+  await trækTil('alle', 512, 60); // forbi tegningen: kortet kommer tilbage, og der kommer et vink
+  const forbi = { ...(await T()), linje: await O(() => document.querySelector('.forløb-linje').textContent) };
+  await trækTil('alle', tom.l.x + tom.kerne[0] + 20, tom.l.y + tom.kerne[1]);
+  const alle = { ...(await spol(4)), lys: await bånd2() };
+  await page.click(kort('en'));
+  const en = { ...(await spol(2)), lys: await bånd2(), fase: (await T()).fase };
+  await page.focus(kort('bestemte'));
+  await page.keyboard.press('Enter');
+  const halvt = await spol(2.7), tre = { ...(await spol(3)), lys: await bånd2() };
+  const så3 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  tjek('Bohrs tur, trin 3: et kort trækkes hen på atomet (forbi giver et vink), "alle steder" giver en regnbue, "én ring" mørke, og først "bestemte ringe" (med tastaturet) giver de fire streger én for én og gør trinet færdigt',
+    tom.gæt === 3 && tom.regel.regel === null && tom.lys.every((x) => x < 40) && tom.ægte > 120 && forbi.regel.regel === null && /tre kort/.test(forbi.linje) && alle.regel.regel === 'alle' && alle.faldet && alle.lys.every((x) => x > 100)
+    && en.regel.klar && !en.falder && en.lys.every((x) => x < 40) && en.fase !== 'så' && halvt.regel.n === 2 && tre.regel.n === 4 && tre.lys.slice(0, 4).every((x) => x > 120) && tre.lys.slice(4).every((x) => x < 40) && tre.regel.prøvet.length === 3 && så3, JSON.stringify({ tom, forbi: forbi.linje, alle, en, halvt: halvt.regel, tre }));
   await page.click('.forløb-linje .fl-næste');
   await page.click('.færdig-lag [data-nav="side"]');
   const slut = await O(() => ({ lille: document.querySelector('.færdig-lag .fk-lille').textContent, veje: [...document.querySelectorAll('.færdig-lag .fk-veje button')].map((x) => x.textContent.trim()) }));
-  await page.click('.færdig-lag button:has-text("Leg med elektronen")');
+  await page.click('.færdig-lag button:has-text("Leg med reglerne")');
   await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().lab);
+  await ståStille(page);
+  const lab = { ...(await T()), hop: await O(() => document.querySelector('#opdBog .bo-hop').hidden) };
+  await page.click(kort('bestemte'));
+  await spol(6);
+  await page.click('#opdBog .bo-hop button >> nth=2');
+  const hop = { ...(await spol(2)), linje: await O(() => document.querySelector('#opdBog .hs-linje').textContent) };
+  tjek('Bohrs laboratorium, "Reglerne": det åbner efter turen, de fire hop kommer med den tredje regel, og "5 → 2" viser hoppet fra ring 5 med blåt lys',
+    lab.trin === 'regel' && lab.regel.regel === null && lab.hop && hop.regel.enkelt === 2 && hop.linje === 'Fra ring 5 til ring 2: blå lys.', JSON.stringify({ lab: lab.regel, hop }));
+  await page.click('#opdBog .hs-kapitler button >> text="Faldet"');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'fald');
   await ståStille(page);
   // Slip selv: midt inde, og så tæt på (usynligt fra starten)
   const slipVed = async (r) => {
@@ -1788,11 +1827,11 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await page.click('#opdBog .bog-scene button >> text="Slip langt ude"');
   const knap = await spol(6);
   tjek('Bohrs laboratorium: elektronen slippes, hvor man vil. Fra 5 a₀ begynder lyset ved grønt, fra 3 a₀ kan det ikke ses, båndet venter, til man slipper, knappen gør det samme, og de forrige fald står under',
-    /på vej/.test(slut.lille) && slut.veje.some((x) => /Tag turen igen/.test(x)) && midte.holdt.lysFra === null && !midte.holdt.falder && Math.abs(midte.holdt.r - 5) < 0.1 && Math.abs(midte.efter.lysFra - 510) < 15 && midte.efter.faldet
+    /vidste Bohr ikke/.test(slut.lille) && slut.veje.some((x) => /Tag turen igen/.test(x)) && midte.holdt.lysFra === null && !midte.holdt.falder && Math.abs(midte.holdt.r - 5) < 0.1 && Math.abs(midte.efter.lysFra - 510) < 15 && midte.efter.faldet
     && tæt.efter.lysFra < 380 && tæt.efter.faldet && mørkt.every((x) => x < 40) && knap.faldet && Math.round(knap.lysFra) === 845 && knap.før.length === 2 && knap.før[0][0] < 380, JSON.stringify({ slut, midte: midte.efter, tæt: tæt.efter, mørkt, knap }));
   await ctx.close();
 }
-// Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser begge trin uden bevægelse, og båndene og stregernes navne er i billedet
+// Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser alle tre trin uden bevægelse, og båndene og stregernes navne er i billedet
 {
   const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=det-umulige-atom#opdagelser');
   const T = () => page.evaluate(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), l: atomlabTest.opdagelser.scene().lærred() }));
@@ -1810,6 +1849,18 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const så2 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
   await ståStille(page);
   const r = await T();
+  // Trin 3: "Næste ›" lægger den rigtige regel, og linjen, kortene og båndene er helt fremme
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'regel');
+  await ståStille(page);
+  const plads = () => page.evaluate(() => { const l = document.querySelector('.forløb-linje'), b = document.querySelector('#opdBog .bog-ark, #opdBog'), k = [...document.querySelectorAll('#opdBog .bo-kort')].map((x) => x.getBoundingClientRect()); return { rul: l.scrollHeight - l.clientHeight, kort: k.every((x) => x.height >= 44 && x.bottom <= innerHeight && x.left >= 0), bog: b.scrollHeight - b.clientHeight }; });
+  const gætPlads = await plads();
+  await page.click('.forløb-linje .fl-næste');
+  const så3 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  await ståStille(page);
+  const q = { ...(await T()), plads: await plads() };
+  tjek('Bohrs tur med ROLIG (844×390), trin 3: "Næste ›" viser den tredje regel uden bevægelse, de tre kort (mindst 44 px) og begge bånd er i billedet, og linjen ruller ikke',
+    så3 && q.regel.n === 4 && !q.kører && q.bånd.y2 + q.bånd.h + 20 <= q.l.h && q.bånd.y - 20 >= 0 && q.bånd.b >= 150 && gætPlads.kort && q.plads.kort && gætPlads.rul <= 1 && q.plads.rul <= 1, JSON.stringify({ gætPlads, q }));
   const inde = (b, l) => b.x >= 0 && b.x + b.b <= l.w && b.y - 20 >= 0 && b.b >= 150;
   tjek('Bohrs tur med ROLIG (844×390): elektronen står stille, "Næste ›" viser faldet uden bølger og glimt og bagefter de fire streger, og båndene er inde i billedet og mindst 150 px brede',
     før.elektron.join() === stille.elektron.join() && !stille.kører && så1 && faldet.faldet && faldet.bølger === 0 && faldet.omgange > 3 && så2 && r.streger === 4 && inde(før.bånd, før.l) && inde(r.bånd, r.l) && r.bånd.y2 + r.bånd.h + 22 <= r.l.h, JSON.stringify({ før, stille: stille.kører, faldet, r }));

@@ -67,7 +67,7 @@ export const DET_UMULIGE_ATOM = {
       kapitel: 'Reglen',
       spørg: 'Atomet mangler en regel. Hvilken regel kan lave præcis de fire streger?',
       gæt: GÆT_REGEL,
-      gør: 'Læg de tre kort på atomet ét ad gangen (træk eller tryk), og se, hvilket lys de giver.',
+      gør: 'Læg kortene på atomet ét ad gangen, og se lyset.',
       så: 'Kun bestemte ringe passer, streg for streg. Bohr skrev reglen ned, selv om han ikke kunne forklare den.',
       mereSpørg: 'Var det bare et heldigt gæt?',
       // Hans konstant: ca. 3,1 · 10¹⁵ mod målt 3,290 · 10¹⁵ (faktafilen afsnit 1)
