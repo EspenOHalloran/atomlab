@@ -25,9 +25,9 @@ Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og i [orkest
 - **Molekyler · Ilds bord fra Blender (1):** session_01VDmQuBLkLpJt7qVLmeWxDv, gren `claude/ild-blender` (xhigh). Startet kl. 08.19. Session 2 startes med [prompten](prompt-ild-blender-1.md), når den melder færdig. Nr. 80.
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Lysbordet fra Blender til alle** ([prompten](prompt-lys-blender-4.md), Opus, high): startet kl. 08.32, session_01VDmQuAEjAFqX2j7EgRooXg. Det er et skift og ikke en ny model, så den må køre samtidig med Ilds bord.
+1. **Lysbordet fra Blender til alle** ([prompten](arkiv/prompt-lys-blender-4.md)): færdig og merget (#975). Det er et skift og ikke en ny model, så den må køre samtidig med Ilds bord.
 2. **Huygens-sonden til alle** ([prompten](prompt-huygens-blender-3.md), Opus, high): startet kl. 08.37, session_01VDmQuASkiNCzZb3g6TAHQB. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"**.
-3. **Introturens drejebog** ([prompten](prompt-introtur-1.md), Opus, xhigh, kun dokumenter), **på den første frie plads**, for brugeren venter på den. **Jeres go 24. december kl. ca. 08.38: "Ja, start drejebogen med 'Du er lavet af stjerner'"**.
+3. **Introturens drejebog** ([prompten](prompt-introtur-1.md), Opus, xhigh, kun dokumenter), startet kl. 08.46, session_01VDmQuAcrRr45nNokb5yYvi. Brugeren venter på den: Vis drejebogen og billederne i chatten, og stil dens spørgsmål ét ad gangen. Byg ikke før brugerens go. **Jeres go 24. december kl. ca. 08.38: "Ja, start drejebogen med 'Du er lavet af stjerner'"**.
    Derefter **Ilds bord fra Blender, session 2**: `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Session 1 er færdig, pushet og arkiveret.
    Derefter **Bohr B7** (`docs/prompt-bohr-8.md`), B6 er merget (#971), og så B8.
 4. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
