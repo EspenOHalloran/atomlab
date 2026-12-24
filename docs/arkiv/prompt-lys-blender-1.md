@@ -1,6 +1,6 @@
 # Prompt: Lys og farvers bord i Blender (1 og 2)
 
-*Skrevet 23. december 2026 af orkestrator (24). Jeres go samme dag: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 2 i [køen](plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Lys og farver. Én PR, men delt i to sessioner fra starten, fordi kvantebænken brugte tre. Nummer på prøvelisten: 70.*
+*Skrevet 23. december 2026 af orkestrator (24). Jeres go samme dag: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 2 i [køen](../plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Lys og farver. Én PR, men delt i to sessioner fra starten, fordi kvantebænken brugte tre. Nummer på prøvelisten: 70.*
 
 ## Prompt til session 1: modellen (kopiér)
 > Navngiv chatten "Lys og farver · Bordet fra Blender (1)". Gren: `claude/lys-blender`, fra `origin/main`. Læs denne fil (`docs/prompt-lys-blender-1.md`), `docs/lige-nu/lys.md`, `docs/erfaringer/blender.md`, `docs/kode/lys.md` (kun punkterne om bordet, lampen, skyggerne og solens spejl) og tjekliste E. Mønsteret er `billeder/kvante/lav_baenk.py` og `js/kvante/baenk-blender.js`. Læs `js/lys/bord.js` med grep og i afsnit, ikke hele.

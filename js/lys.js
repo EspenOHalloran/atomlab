@@ -142,8 +142,8 @@ export function start() {
   sætVindue($('lysVindue'));
   verden.styring.autoRotate = false;
   verden.opdateringer.add(opdater);
-  bord.gruppe.visible = true;
-  bord.lampe.tænd();
+  for (const m of mærker.values()) m.hidden = true;
+  bord.vis(true);
   visSti('lys');
   forfra();
   kamera();
@@ -160,8 +160,7 @@ export function stop() {
   stopKamera();
   begrænsDrejning(null);
   verden.opdateringer.delete(opdater);
-  bord.gruppe.visible = false;
-  bord.lampe.sluk();
+  bord.vis(false);
   bord.ring(false);
   fyrværkeri.stop();
   visSolkant(false);
@@ -169,6 +168,7 @@ export function stop() {
 }
 
 function opdater(dt) {
+  if (!bord.klar()) return panel(); // (bordet fra Blender hentes)
   bord.opdater(dt, verden.kamera);
   const s = bord.iFlammen();
   if (s) prøvet.add(s);
@@ -674,7 +674,7 @@ function forfra() {
 // ---------- Træk og tryk i 3D ----------
 // Det, man kan tage fat i lige nu, med punktet, fingeren skal ramme
 function ting() {
-  if (trin === 'solkant' || dyk) return [];
+  if (trin === 'solkant' || dyk || !bord.klar()) return [];
   const ud = (trin ? SALTE : udf?.u.salt ? [...ALLE_SALTE, udf.u.salt] : ALLE_SALTE).map((id) => ({ id, slags: 'salt', punkt: (v) => v.copy(bord.skeer[id].gruppe.position).setY(bord.skeer[id].gruppe.position.y + 0.15) }));
   if (trin !== 'salte') for (const id of trin ? ['lampe', 'flamme', 'roer'] : Object.keys(bord.kilder)) ud.push({ id, slags: 'kilde', punkt: (v) => v.copy(bord.kilder[id].gruppe.position).setY(id === 'flamme' ? 0.75 : 1.2) });
   return ud;
@@ -766,7 +766,7 @@ function slip() {
 // ---------- Mærkerne i scenen og tavlen ----------
 // Hvad har et navn lige nu: det, trinet handler om, og i laboratoriet det hele
 function navneNu() {
-  if (trin === 'solkant' || dyk) return [];
+  if (trin === 'solkant' || dyk || !bord.klar()) return [];
   if (trin === 'salte') return SALTE;
   if (trin === 'prisme') return bord.plads() === 'flamme' ? [] : ['lampe', 'flamme'];
   if (trin === 'koder') return [...SALTE.slice(1, 2), 'roer'].filter((id) => !koder.includes(id === 'roer' ? 'hydrogen' : id));
@@ -1105,6 +1105,7 @@ export function testAdgang() {
     synlig: () => bord.gruppe.visible,
     opdateres: () => verden.opdateringer.has(opdater),
     bord: () => bord.tilstand(),
+    blender: () => bord.blender(),
     koder: () => [...koder],
     fremme: () => bord.fremme(),
     prøvet: () => [...prøvet],

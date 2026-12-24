@@ -47,6 +47,9 @@ const REGNBUE_TID = ROLIG ? 0.01 : 1.8; // … lampens regnbue er længere om de
 const GAS_LYS = { hydrogen: [2.6, 0.95, 1.7], helium: [2.5, 1.55, 0.85], neon: [3.4, 0.62, 0.1] }; // gassens lys i røret (lineært)
 const SVAGE = ['kalium', 'lilla']; // de lilla flammer lyser svagere
 const TÆND = 0.35; // lampen og røret lyser op, før lyset løber ud af prismet (fronten starter så langt under 0)
+// ?lysbord=blender viser bordet fra Blender (js/lys/bord-blender.js). Uden den hentes intet, og bordet er det herunder
+const VIL_HAVE = new URLSearchParams(location.search).get('lysbord') === 'blender';
+const LAMPE = { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 3.4, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 };
 const STØV = LAV_KVALITET ? 110 : 240; // støvkorn, der lyser op, hvor viften rammer dem
 
 // Farverne fra lysFarve er valgt til skærmen (sRGB). Her regnes lyset lineært, så de laves om, ellers bliver de blege.
@@ -125,7 +128,10 @@ export function lavLysbord() {
     forælder.add(m);
     return m;
   }
-  const lampeOver = lavLampe(gruppe, { pos: [-6, 9, 5.5], mål: [-2.2, 0, -0.4], styrke: 3.4, vinkel: 0.7, almindeligt: 0.42, mørkest: 0.1 });
+  // De former, bordet fra Blender bytter ud (klæd i js/lys/bord-blender.js), efter hvor de hører til
+  const skift = {};
+  const byt = (navn, ...n) => (skift[navn] ??= []).push(...n);
+  const lampeOver = lavLampe(gruppe, LAMPE);
 
   // ---------- Bordet, sprækken, prismet og væggen ----------
   const bordplade = net(new THREE.BoxGeometry(16.6, 0.3, 12.6), mat(0x241f2b, 0.82), gruppe, -0.5, -0.15, -2, false);
@@ -133,7 +139,7 @@ export function lavLysbord() {
   plade.holes.push(new THREE.Path([[-0.04, LYS_Y - HØJ_IND], [-0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y + HØJ_IND], [0.04, LYS_Y - HØJ_IND]].map(([a, b]) => new THREE.Vector2(a, b))));
   const pladeNet = net(new THREE.ExtrudeGeometry(plade, { depth: 0.07, bevelEnabled: false }), mørk, gruppe, SPRÆKKE_X, 0, 0);
   pladeNet.rotation.y = -Math.PI / 2;
-  net(new THREE.BoxGeometry(0.5, 0.35, 1.2), metal, gruppe, SPRÆKKE_X, 0.175, 0);
+  byt('sprække', pladeNet, net(new THREE.BoxGeometry(0.5, 0.35, 1.2), metal, gruppe, SPRÆKKE_X, 0.175, 0));
 
   const prisme = new THREE.Group();
   prisme.position.copy(MIDT);
@@ -147,7 +153,7 @@ export function lavLysbord() {
   glas.renderOrder = 3;
   const kanter = new THREE.LineSegments(new THREE.EdgesGeometry(glasGeo), new THREE.LineBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.6 }));
   prisme.add(glas, kanter);
-  net(new THREE.CylinderGeometry(0.75, 0.85, 0.8, 40), mørk, prisme, 0, 0.4, 0);
+  byt('prisme', net(new THREE.CylinderGeometry(0.75, 0.85, 0.8, 40), mørk, prisme, 0, 0.4, 0));
   gruppe.add(prisme);
 
   const væg = new THREE.Group();
@@ -160,7 +166,7 @@ export function lavLysbord() {
   const halvdele = [-1, 1].map((s) => {
     const h = new THREE.Group();
     net(new THREE.BoxGeometry(4.05, 3.9, 0.16), vægMat, h, s * 2.025, 2.05, -0.1);
-    net(new THREE.BoxGeometry(4.15, 0.12, 0.5), metal, h, s * 2.075, 0.06, -0.1);
+    byt('væg', net(new THREE.BoxGeometry(4.15, 0.12, 0.5), metal, h, s * 2.075, 0.06, -0.1));
     væg.add(h);
     return h;
   });
@@ -397,18 +403,18 @@ export function lavLysbord() {
   }
   // Gasbrænderen
   const b = kilder.flamme.gruppe;
-  net(new THREE.CylinderGeometry(0.42, 0.52, 0.16, 32), mørk, b, 0, 0.08, 0);
-  net(new THREE.CylinderGeometry(0.12, 0.12, 0.95, 20), metal, b, 0, 0.62, 0);
-  net(new THREE.CylinderGeometry(0.17, 0.17, 0.2, 20), metal, b, 0, 0.42, 0);
-  net(new THREE.CylinderGeometry(0.15, 0.13, 0.12, 20), metal, b, 0, FLAMME_Y - 0.08, 0);
+  byt('kilder', net(new THREE.CylinderGeometry(0.42, 0.52, 0.16, 32), mørk, b, 0, 0.08, 0),
+    net(new THREE.CylinderGeometry(0.12, 0.12, 0.95, 20), metal, b, 0, 0.62, 0),
+    net(new THREE.CylinderGeometry(0.17, 0.17, 0.2, 20), metal, b, 0, 0.42, 0),
+    net(new THREE.CylinderGeometry(0.15, 0.13, 0.12, 20), metal, b, 0, FLAMME_Y - 0.08, 0));
   const flamme = lavFlamme({ bredde: 0.36, højde: 1.55 });
   flamme.gruppe.position.y = FLAMME_Y;
   b.add(flamme.gruppe);
   // Lampen med glødetråden
   const l = kilder.lampe.gruppe;
-  net(new THREE.CylinderGeometry(0.4, 0.5, 0.2, 32), mørk, l, 0, 0.1, 0);
-  net(new THREE.CylinderGeometry(0.1, 0.1, 1.1, 16), metal, l, 0, 0.7, 0);
-  net(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 24), metal, l, 0, 1.38, 0);
+  byt('kilder', net(new THREE.CylinderGeometry(0.4, 0.5, 0.2, 32), mørk, l, 0, 0.1, 0),
+    net(new THREE.CylinderGeometry(0.1, 0.1, 1.1, 16), metal, l, 0, 0.7, 0),
+    net(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 24), metal, l, 0, 1.38, 0));
   const kolbe = net(new THREE.SphereGeometry(0.42, 32, 20), new THREE.MeshPhysicalMaterial({ color: 0x141b28, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), l, 0, LYS_Y, 0, false);
   kolbe.renderOrder = 3;
   const trådMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
@@ -423,12 +429,8 @@ export function lavLysbord() {
   // Rørene med gas (hydrogen, helium og neon)
   const rør = Object.entries(RØR).map(([id, gas]) => {
     const r = kilder[id].gruppe;
-    net(new THREE.BoxGeometry(0.8, 0.2, 0.8), mørk, r, 0, 0.1, 0);
-    net(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 12), metal, r, 0, 1.6, -0.3);
-    for (const y of [0.75, 3.05]) {
-      net(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), metal, r, 0, y, 0);
-      net(new THREE.BoxGeometry(0.08, 0.08, 0.34), metal, r, 0, y, -0.16);
-    }
+    byt('kilder', net(new THREE.BoxGeometry(0.8, 0.2, 0.8), mørk, r, 0, 0.1, 0), net(new THREE.CylinderGeometry(0.05, 0.05, 3.1, 12), metal, r, 0, 1.6, -0.3));
+    for (const y of [0.75, 3.05]) byt('kilder', net(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 20), metal, r, 0, y, 0), net(new THREE.BoxGeometry(0.08, 0.08, 0.34), metal, r, 0, y, -0.16));
     const rørGlas = net(new THREE.CylinderGeometry(0.13, 0.13, 2.1, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x1b2536, transparent: true, opacity: 0.35, roughness: 0.05, envMapIntensity: 2.4, depthWrite: false }), r, 0, LYS_Y, 0, false);
     rørGlas.renderOrder = 6;
     const gasMat = new THREE.MeshBasicMaterial({ color: 0x000000, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
@@ -442,8 +444,7 @@ export function lavLysbord() {
 
   // Spejlet, der sender Solens lys ind gennem sprækken, og strålen ned til det
   const spejl = kilder.solen.gruppe;
-  net(new THREE.CylinderGeometry(0.38, 0.48, 0.16, 32), mørk, spejl, 0, 0.08, 0);
-  net(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 16), metal, spejl, 0, 0.75, 0);
+  byt('kilder', net(new THREE.CylinderGeometry(0.38, 0.48, 0.16, 32), mørk, spejl, 0, 0.08, 0), net(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 16), metal, spejl, 0, 0.75, 0));
   const plads0 = new THREE.Vector3(KILDE.x, LYS_Y, 0);
   const ned = plads0.clone().sub(SOL_FRA).normalize();
   const skive = new THREE.Group();
@@ -451,7 +452,7 @@ export function lavLysbord() {
   // Spejlets flade peger midt imellem vejen tilbage til Solen og vejen hen til sprækken
   skive.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0).sub(ned).normalize());
   spejl.add(skive);
-  net(new THREE.CylinderGeometry(0.56, 0.56, 0.07, 40), metal, skive, 0, -0.045, 0);
+  byt('kilder', net(new THREE.CylinderGeometry(0.56, 0.56, 0.07, 40), metal, skive, 0, -0.045, 0));
   const spejlMat = new THREE.MeshStandardMaterial({ color: 0x8ea4c4, roughness: 0.85, emissive: 0xffe9c4, emissiveIntensity: 0 }); // (mat, ellers blænder bordlampen i det)
   net(new THREE.CylinderGeometry(0.5, 0.5, 0.02, 40), spejlMat, skive, 0, 0, 0, false);
   const spejlGlød = glød(0xfff0d2, 2.6, 0);
@@ -502,6 +503,7 @@ export function lavLysbord() {
   const kobbersalt = mat(0x4fb8a6, 0.95); // kobberchlorid er blågrønt, de andre salte er hvide
   const ekstra = [kilder.helium.gruppe, kilder.neon.gruppe, kilder.solen.gruppe]; // det, der kun står på bordet i laboratoriet
   const skeer = {};
+  const skåle = {};
   const gåder = {}; // udfordringernes salte: skålen, bunken og skeen
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
   const I_FLAMMEN = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.35, 0.18, 0.9).normalize());
@@ -511,10 +513,10 @@ export function lavLysbord() {
     const bunke = net(new THREE.SphereGeometry(0.37, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), saltMat, gruppe, SKÅL[id].x, 0.17, SKÅL[id].z);
     bunke.scale.y = 0.55;
     const ske = new THREE.Group();
-    net(new THREE.TorusGeometry(0.09, 0.016, 8, 20), metal, ske);
     net(new THREE.IcosahedronGeometry(0.075, 1), saltMat, ske);
-    net(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 8), metal, ske, 0, 0.53, 0);
-    net(new THREE.CylinderGeometry(0.05, 0.045, 0.55, 12), mat(0x6b4a34, 0.7), ske, 0, 1.2, 0);
+    byt('skeer', net(new THREE.TorusGeometry(0.09, 0.016, 8, 20), metal, ske), net(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 8), metal, ske, 0, 0.53, 0),
+      net(new THREE.CylinderGeometry(0.05, 0.045, 0.55, 12), mat(0x6b4a34, 0.7), ske, 0, 1.2, 0));
+    skåle[id] = skål;
     const hjem = SKÅL[id].clone().setY(0.4);
     ske.position.copy(hjem);
     ske.quaternion.copy(HVILE);
@@ -707,15 +709,54 @@ export function lavLysbord() {
 
     ringMat.opacity += ((visRing ? 0.75 + (ROLIG ? 0 : 0.2 * Math.sin(tid * 3.4)) : 0) - ringMat.opacity) * (1 - Math.exp(-dt * 8));
     lampeOver.opdater(dt, åben > 0 ? 1 : ryddet ? 0.5 : vist || ventLys > 0 ? 0.92 : 0.35);
-    if (harFlyttetSig() || nySkygge) lampeOver.nytSkygge();
+    if (harFlyttetSig() || nySkygge) {
+      lampeOver.nytSkygge();
+      ny?.flyttet();
+    }
     nySkygge = false;
+    ny?.opdater({ lampe: lampeOver.lys.intensity / LAMPE.styrke, midt: ryddet ? 0 : 1, væg: 1 - åben });
   }
   let flammeSalt = null;
   let nySkygge = false; // noget er kommet frem eller væk på bordet
   let ryddet = null; // det, der er skjult, mens man ser på ét atom (js/lys/trin.js)
 
+  // Bordet fra Blender (kun med ?lysbord=blender): hentes, når delen åbnes første gang. Imens er bordet skjult, og tiden på det står stille
+  let ny = null;
+  let henter = null;
+  let import_ = null;
+  let fejlet = false;
+  let fremme = false;
+  const frem = () => { gruppe.visible = nySkygge = true; };
+  function hentModel({ lavHentBord }) {
+    henter = lavHentBord({
+      gruppe, aktiv: () => fremme, vis: frem,
+      klæd(p) {
+        p.klæd({ gruppe, skift, bordplade, prisme, halvdele, kilder, skive, skåle, skeer });
+        ny = p;
+        ny.opdater({ lampe: lampeOver.lys.intensity / LAMPE.styrke, midt: 1, væg: 1 });
+        nySkygge = true;
+      },
+    });
+    if (fremme && henter.åbn()) frem();
+  }
+
   return {
     gruppe,
+    // Bordet kommer frem eller skjules, og lampen over det med
+    vis(ja) {
+      fremme = ja;
+      if (!ja) {
+        henter?.luk();
+        gruppe.visible = false;
+        lampeOver.sluk();
+        return;
+      }
+      lampeOver.tænd();
+      if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
+      import_ ??= import('./bord-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
+    },
+    klar: () => gruppe.visible, // falsk, mens bordet hentes
+    blender: () => (VIL_HAVE ? { på: Boolean(ny), ...ny?.tilstand() } : null), // (til testen og målingen)
     lampe: lampeOver,
     kilder,
     skeer,
