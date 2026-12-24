@@ -13,8 +13,8 @@
 //   'forside'  portrættet, spørgsmålet, introduktionen (FORSIDE.intro: sted og en bogtekst med stort forbogstav, den røde
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
 //              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner,
-//              FORSIDE.nat, Galileis første nat i blæk, FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen, eller
-//              FORSIDE.kompas, Ørsteds kompas under metaltråden),
+//              FORSIDE.nat, Galileis første nat i blæk, FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen,
+//              FORSIDE.kompas, Ørsteds kompas under metaltråden, eller FORSIDE.atom, Bohrs kerne med én elektron),
 //              og navnet. "Begynd" står i rækken under bogen (22. december 2026, før var den skjult under kanten på
 //              lave skærme), på forsiden i stedet for "›", kun når bogen har flere opslag
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
@@ -306,6 +306,31 @@ export function kompasTegning(k) {
     + '</svg>';
 }
 
+// Bogens vignet på forsiden (Bohr, B1): en kerne og én elektron på én ring, set skråt fra oven og tegnet med tynde streger som
+// en figur i et tidsskrift (docs/drejebog-bohr.md afsnit 3 og 4). Ingen bevægelse, ingen spiral og ikke flere ringe: Faldet og
+// reglen er turens (B2 og B3). Kernen er alt for stor, og det står under tegningen
+const ATOM = { b: 200, h: 66, x: 100, y: 32, rx: 74, ry: 21, kerne: 5.5, elektron: 2.8, plads: 42, pil: 112 }; // ringens midte og radier, og elektronens og pilens plads i grader (90 er forrest)
+export function atomTegning(a) {
+  const { b, h, x, y, rx, ry, kerne, elektron, plads, pil } = ATOM;
+  const rad = (v) => v * Math.PI / 180;
+  const på = (v) => [x + rx * Math.cos(rad(v)), y + ry * Math.sin(rad(v))];
+  const [ex, ey] = på(plads), [px, py] = på(pil);
+  const drej = Math.atan2(-ry * Math.cos(rad(pil)), rx * Math.sin(rad(pil))) * 180 / Math.PI; // langs ringen, mod højre forrest
+  // Skrå streger i kernens skygge (nederst til højre), så den ligner en lille kugle
+  const skygge = [1.2, 2.6, 4].map((d) => {
+    const l = Math.sqrt(kerne ** 2 - d ** 2) * 0.86, m = d * Math.SQRT1_2, s = l * Math.SQRT1_2;
+    return `M${tal(x + m - s)} ${tal(y + m + s)}L${tal(x + m + s)} ${tal(y + m - s)}`;
+  }).join('');
+  return `<svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(a.alt)}">`
+    + `<path class="bog-atom-ring bag" d="M${x - rx} ${y}A${rx} ${ry} 0 0 1 ${x + rx} ${y}"/><path class="bog-atom-ring" d="M${x - rx} ${y}A${rx} ${ry} 0 0 0 ${x + rx} ${y}"/>`
+    + `<path class="bog-atom-pil" d="M-3.4 -2.6L3 0L-3.4 2.6L-1.8 0z" transform="translate(${tal(px)} ${tal(py)}) rotate(${tal(drej)})"/>`
+    + `<circle cx="${x}" cy="${y}" r="${kerne}" class="bog-atom-kerne"/><path class="bog-atom-skygge" d="${skygge}"/>`
+    + `<circle cx="${tal(ex)}" cy="${tal(ey)}" r="${elektron}" class="bog-atom-elektron"/>`
+    + `<text x="${x}" y="${tal(y - kerne - 4)}" class="bog-atom-ord midt">${esc(a.kerne)}</text>`
+    + `<text x="${tal(ex + 3)}" y="${tal(ey + 13)}" class="bog-atom-ord">${esc(a.elektron)}</text>`
+    + '</svg>';
+}
+
 function forsideHTML(bog, f) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
@@ -317,6 +342,7 @@ function forsideHTML(bog, f) {
       : f.kikkert ? `<figure class="bog-galilei bog-kikkert">${kikkertTegning(f.kikkert)}<figcaption>${esc(f.kikkert.tekst)}</figcaption></figure>`
       : f.bjerg ? `<figure class="bog-galilei bog-bjerg">${bjergTegning(f.bjerg)}<figcaption>${esc(f.bjerg.tekst)}</figcaption></figure>`
       : f.kompas ? `<figure class="bog-galilei bog-kompas">${kompasTegning(f.kompas)}<figcaption>${esc(f.kompas.tekst)}</figcaption></figure>`
+      : f.atom ? `<figure class="bog-galilei bog-atom">${atomTegning(f.atom)}<figcaption>${esc(f.atom.tekst)}</figcaption></figure>`
       : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`

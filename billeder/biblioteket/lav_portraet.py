@@ -120,6 +120,18 @@ PERSONER = {
         'baggrund': 0.4,
         'detalje': 1.6,
     },
+    'bohr': {
+        # AB Lagrelius & Westphal, foto fra omkring 1922 (Nobelstiftelsens bog "Les Prix Nobel"). Commons: "Niels Bohr.jpg",
+        # 1.456 x 2.048 px, Public domain (PD Sweden og PD US expired, læst 24. december 2026). Et firmafoto uden navngiven
+        # fotograf, over 100 år gammelt (docs/fakta-videnskabsfolk/bohr.md afsnit 6). Udsnittet er hele bredden: hovedet fylder
+        # næsten billedet
+        'fil': 'bohr.jpg',
+        'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Niels_Bohr.jpg/960px-Niels_Bohr.jpg',
+        'udsnit': (0, 40, 960, 1240),    # i kilden (960 x 1350), 4:5
+        'gamma': 0.8,
+        'baggrund': 0.4,
+        'detalje': 1.6,
+    },
 }
 
 
