@@ -21,7 +21,7 @@ const RAD = Math.PI / 180, JUNI = 172, DEC = 355;
 // Kameraet ser fra vest, så syd er til højre. az og el som i aarstider-dele.js (0 = fra syd). Tæt på må man ikke komme om bag huset
 const HELE = { az: -109 * RAD, el: 13 * RAD, mindst: 15, mest: 95, sving: Infinity }, NÆR = { az: -114 * RAD, el: 9 * RAD, mindst: 3.2, mest: 13, sving: 68 * RAD };
 
-// gruppe: fænomenets gruppe. rum: det, der skjules imens. danmark(v): Danmarks plads på kloden. skift(inde): kaldes bag skyen, når scenen
+// gruppe: fænomenets gruppe. rum: det, der skjules imens. danmark(v, k): Danmarks plads på kloden (k = 0: klodens midte, 1: overfladen). skift(inde): kaldes bag skyen, når scenen
 // skifter. færdig(): kameraet må passe billedet ind. vedTryk(): der er trykket på barnet. bogstaver(): skiltenes højde i px
 export function lavHaven({ gruppe, rum, danmark, skift, færdig, vedTryk, bogstaver }) {
   const { scene, renderer, kamera, styring } = verden;
@@ -32,7 +32,7 @@ export function lavHaven({ gruppe, rum, danmark, skift, færdig, vedTryk, bogsta
   lærred.after(slør);
   let aktiv = true, inde = false, nær = false, have = null, bane = null, klar = null, vent = null, før = null;
   let fase = null; // { navn: 'ned' | 'sky' | 'frem' | 'bliv' | 'op', t }
-  const v = new THREE.Vector3(), fraMål = new THREE.Vector3(), fraPos = new THREE.Vector3();
+  const v = new THREE.Vector3(), midt = new THREE.Vector3(), fraMål = new THREE.Vector3(), fraPos = new THREE.Vector3(), hen = new THREE.Quaternion(), INGEN = new THREE.Quaternion();
   const billede = () => new Promise((løs) => requestAnimationFrame(() => løs(aktiv)));
 
   function forbered() {
@@ -86,11 +86,13 @@ export function lavHaven({ gruppe, rum, danmark, skift, færdig, vedTryk, bogsta
     grænser(til ? HELE : null);
     skift(til);
   }
-  const start = (navn) => { fase = { navn, t: 0 }; fraMål.copy(styring.target); fraPos.copy(kamera.position); };
+  // (kameraets plads huskes i forhold til kloden, så det kan flyve uden om den, hvis Danmark er på den anden side)
+  const start = (navn) => { fase = { navn, t: 0 }; danmark(midt, 0); fraMål.copy(styring.target).sub(midt); fraPos.copy(kamera.position).sub(midt); };
   const sky = (x) => { slør.style.opacity = x; slør.hidden = x <= 0; };
 
   function åbn() {
-    if (inde || fase) return;
+    if (inde && fase?.navn === 'op') { sky(0); fase = null; færdig(); return; } // (fortrudt, før skyen lukkede)
+    if (inde || (fase && fase.navn !== 'klode')) return;
     forbered();
     vent?.();
     bjælke.vent('Henter haven …', () => aktiv && !inde);
@@ -109,9 +111,11 @@ export function lavHaven({ gruppe, rum, danmark, skift, færdig, vedTryk, bogsta
     f.t += dt;
     if (f.navn === 'ned') { // ned mod Danmark, og skyen kommer til sidst
       const e = Math.min(1, f.t / NED), k = e * e;
-      danmark(v);
-      styring.target.lerpVectors(fraMål, v, Math.min(1, e * 1.6));
-      kamera.position.lerpVectors(fraPos, danmark(v, 1.35), k);
+      danmark(midt, 0); danmark(v).sub(midt);
+      styring.target.lerpVectors(fraMål, v, Math.min(1, e * 1.6)).add(midt);
+      const langt = fraPos.length(), radius = v.length();
+      hen.setFromUnitVectors(kamera.position.copy(fraPos).normalize(), v.normalize());
+      kamera.position.applyQuaternion(hen.slerpQuaternions(INGEN, hen, e * (2 - e))).multiplyScalar(langt + (radius * 1.35 - langt) * k).add(midt);
       sky(Math.max(0, (f.t - NED + SKY) / SKY));
       if (e >= 1) start('sky');
     } else if (f.navn === 'sky') { // bag skyen: venter på haven, og så skiftes scenen

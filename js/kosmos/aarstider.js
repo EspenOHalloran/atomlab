@@ -203,7 +203,7 @@ export default {
 
     // Middag i Danmark: ekstra er, hvor langt Jorden er drejet efter middag (0-2π)
     let ekstra = 0;
-    let middag = 'fri'; // 'fri' (drejer hele tiden), 'til' (på vej til middag), 'står' eller 'omgang'
+    let middag = 'fri'; // 'fri' (drejer hele tiden), 'til' (på vej til middag), 'står', 'omgang' eller 'dyk' (hurtigt til middag, og så bliver den der)
     let ur = 0;
     let bundtLys = 0; // 0-1, toner
     let trukket = false; // datoen er lige trukket (så må Jorden dreje til middag, også under pause)
@@ -420,7 +420,8 @@ export default {
     // Stiller scenen: datoen, tæt på eller overblikket, med eller uden lysbundtet, og om Jorden kører rundt af sig selv
     // (have: ned i haven i Danmark)
     function sæt({ dag: d = dag, tæt: t = tæt, bundt: b = true, kør: k = false, hold: h = false, sammenlign: s = true, have = false }) {
-      if (have) haven.åbn(); else if (haven.inde() || haven.dykker()) haven.luk({ straks: haven.dykker() });
+      if (have) haven.åbn();
+      else if (haven.inde() || haven.dykker()) haven.luk({ straks: haven.dykker() });
       hold = h;
       sammenlign = s;
       dag = d;
@@ -429,7 +430,8 @@ export default {
       kør = k;
       glid = null;
       trukket = false;
-      if (!medBundt()) middag = 'fri';
+      if (have) middag = 'dyk';
+      else if (!medBundt()) middag = 'fri';
       else if (middag === 'står') ur = MIDDAG;
       else middag = 'til';
       skyder.value = dag;
@@ -474,6 +476,7 @@ export default {
     // Jorden drejer. Med bundtet: hen til middag i Danmark, pause, en omgang og pause igen.
     function kørMiddag(dt) {
       if (middag === 'fri') ekstra = (ekstra + (dt * OMGANG) / OMDREJNING) % OMGANG;
+      else if (middag === 'dyk') ekstra = ekstra && OMGANG - ekstra > 0.004 ? ekstra + Math.min(OMGANG - ekstra, dt * (1 + (OMGANG - ekstra) * 6)) : 0;
       else if (middag === 'til') {
         const rest = ekstra ? OMGANG - ekstra : 0;
         ekstra += Math.min(rest, dt * (0.5 + rest * 2.4));
@@ -532,11 +535,12 @@ export default {
       gruppe, rum, bogstaver,
       danmark: (p, k = 1) => { navne[0].prik.getWorldPosition(p); return p.sub(jord.position).multiplyScalar(k).add(jord.position); },
       // Kortet viser kun datoen og Danmark, mens man står i haven (turen stiller det selv)
-      skift: (inde) => { if (!tur?.kører()) { if (inde) kort.dataset.vis = 'danmark'; else delete kort.dataset.vis; } opdaterKnapper(); },
+      // (datoen skifter bag skyen, se altid)
+      skift: (inde) => { if (!glid) visDag = dag; if (!tur?.kører()) { if (inde) kort.dataset.vis = 'danmark'; else delete kort.dataset.vis; } opdaterKnapper(); },
       færdig: () => stilKamera(),
-      vedTryk: () => haven.sætNær(!haven.nær()),
+      vedTryk: () => { haven.sætNær(!haven.nær()); opdaterKnapper(); tur.nyeKnapper(); },
     });
-    const ned = () => { kør = false; dag = Math.round(dag); skyder.value = dag; haven.åbn(); fase('Stå i Danmark', 'Træk i datoen: Hvad sker der med din skygge?'); };
+    const ned = () => { kør = false; dag = Math.round(dag); skyder.value = dag; middag = 'dyk'; haven.åbn(); fase('Stå i Danmark', 'Træk i datoen: Hvad sker der med din skygge?'); };
 
     laboratorium();
     kamera({ retning: [0.08, 0.6, 1], radius: 17, drej: false }); // (skallen flyver ind, og så passer kørKamera billedet ind)
@@ -620,7 +624,8 @@ export default {
         } else {
           // Jorden glider langs banen hen til datoen (den korteste vej rundt, og hurtigt, så skyderen føles direkte)
           // (i haven altid skyderens vej, så et hop fra juni til december går gennem efteråret)
-          const forskel = dag - visDag - (haven.inde() ? 0 : 365 * Math.round((dag - visDag) / 365));
+          // (og under dykket står Jorden stille)
+          const forskel = haven.dykker() && !haven.inde() ? 0 : dag - visDag - (haven.inde() ? 0 : 365 * Math.round((dag - visDag) / 365));
           visDag += ROLIG || Math.abs(forskel) < 0.05 ? forskel : forskel * (1 - Math.exp(-dt * 7));
         }
         visDag = ((((visDag - 1) % 365) + 365) % 365) + 1;

@@ -74,6 +74,16 @@ export const ÅRSTIDER = {
       mere: 'To gange om året: omkring 20. marts og 23. september. Så går grænsen mellem dag og nat gennem begge poler. Ordet siger det selv: Døgnet er delt jævnt.',
       ord: ['jaevndoegn'],
     },
+    {
+      // B1 "Stå i Danmark": hjem i haven, hvor man ser sin egen skygge vokse
+      id: 'danmark',
+      spørg: 'Nu står du i en have i Danmark. Det er middag den 21. juni, og Solen står højt. Hvad sker der med din skygge, når det bliver vinter?',
+      gør: 'Træk datoen til 21. december, og hold øje med skyggen.',
+      så: 'Solen står lavt, så din skygge er 8 gange så lang som i juni. Den er næsten så lang som to biler.',
+      mereSpørg: 'Hvordan måler jeg min egen skygge?',
+      mere: 'Gå ud, når Solen står højest: lidt over kl. 12 om vinteren og lidt over kl. 13 om sommeren. Mål fra dine fødder til skyggens spids, og gør det igen om en måned. Kig aldrig på Solen.',
+      ord: [],
+    },
   ],
   // Vink, når man slipper datoen et forkert sted (stilguiden B5)
   vink: {
