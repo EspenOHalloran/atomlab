@@ -8,6 +8,8 @@
 #     pebble-sized", ca. 4-15 cm, ESA). Huygens landede ved ækvator, langt fra søerne, så stenene her er et gæt.
 #   Jezero (Stå på Mars, 24. december 2026): sand i lave, bløde bølger og kantet grus i pletter, tegnet efter Perseverances
 #     egne fotos fra landingsstedet. Flisen ligger i landskab/ (de andre i maaner-landskab/).
+#   Gale (Stå på Mars, 24. december 2026): lys sandsten i tynde lag med trin, revner og skarpe, flade brudstykker og sand i
+#     det lave, tegnet efter Curiositys foto fra Naukluft (PIA20332). Også i landskab/.
 #
 # Hver tekstur er en flise på 1 × 1 m (N × N punkter), der går i ét i begge retninger (ingen kant), med højder i meter.
 # Kanalerne (8 bit):
@@ -19,7 +21,7 @@
 # js/maaner/detalje.js: Ændres de her, skal de også ændres dér.
 # Billedets række 0 er mod nord (øverst), søjle 0 mod vest.
 #
-# Brug: python3 -I lav_detalje.py [ud-mappe] [--kig] [--kun=jezero]
+# Brug: python3 -I lav_detalje.py [ud-mappe] [--kig] [--kun=gale]
 # Kræver numpy, scipy og Pillow. Skriver <måne>-detalje.png (1024), <måne>-detalje-512.png (tablet) og
 # <måne>-detalje-lille.png (256, testene) i maaner-landskab/. Med --kig også et skyggebillede af fire fliser ved siden
 # af hinanden (Solen 12° oppe fra øst), kig-<måne>-detalje.png i den mappe, man står i, så man kan se, om der er kanter.
@@ -31,7 +33,7 @@ from scipy.spatial import cKDTree
 
 N = 1024
 HÆLDNING = 2.0  # hældninger fra -2 til 2 (63°) kan gemmes, de stejleste vægge (revnerne) skæres af
-HØJ = {'europa': 0.10, 'enceladus': 0.04, 'titan': 0.06, 'jezero': 0.05}  # m pr. flise på 1 m: den højeste højde, B = 1
+HØJ = {'europa': 0.10, 'enceladus': 0.04, 'titan': 0.06, 'jezero': 0.05, 'gale': 0.05}  # m pr. flise på 1 m: den højeste højde, B = 1
 
 
 def fraktal(n, beta, frø, kmin=1.0, kmax=None):
@@ -226,6 +228,71 @@ def jezero(n):
     return h - h.min(), px
 
 
+def gale(n):
+    px = 1.0 / n
+    p = gitter(n)
+    q = lambda a: a.reshape(n, n)
+    # Sandstenens overflade, før den er brudt: bløde buler, strakt langs x (lagene løber næsten samme vej), og en takket
+    # uro, så brudkanterne ikke er bløde kurver
+    def langs(beta, frø, kmin, kmax, stræk):
+        r = np.random.default_rng(frø)
+        k1 = np.fft.fftfreq(n) * n
+        k = np.hypot(k1[None, :] * stræk, k1[:, None])
+        a = np.zeros_like(k)
+        m = (k >= kmin) & (k <= kmax)
+        a[m] = k[m] ** (-beta / 2)
+        x = np.fft.ifft2((r.standard_normal((n, n)) + 1j * r.standard_normal((n, n))) * a).real
+        return (x - x.mean()) / x.std()
+    bund = 0.0105 * langs(3.4, 61, 1, 8, 1.9) + 0.0013 * langs(3.2, 62, 8, 40, 1.6) + 0.00022 * fraktal(n, 2.6, 63, kmin=30, kmax=130)
+    # Lagene: hver flade er brudt af til toppen af et lag, så kanterne følger højdekurverne. Lagene er 2-6 mm tykke (gange
+    # flisens størrelse i programmet), og fladerne hælder lidt med det, der var før.
+    r = np.random.default_rng(64)
+    tyk = 0.0026 + 0.005 * r.random(60) ** 1.6
+    kant = np.cumsum(tyk) - 0.13
+    i = np.clip(np.searchsorted(kant, bund) - 1, 0, 58)
+    f = (bund - kant[i]) / tyk[i + 1]
+    lag = kant[i] + tyk[i + 1] * np.clip((f - 0.86) / 0.14, 0, 1)
+    h = 0.86 * lag + 0.14 * bund
+    # Revnerne: store, uregelmæssige plader (ca. 30 cm), 2-4 mm brede. Kun nogle af kanterne er åbne.
+    uro = np.stack([fraktal(n, 2.8, 65, kmax=60).ravel(), fraktal(n, 2.8, 66, kmax=60).ravel()], 1) * 0.013
+    f1, f2, i1, v1 = celler((p + uro) % 1.0, 13, 67)
+    åben = np.clip(fraktal(n, 3.0, 68, kmax=8) * 0.8 + 0.6, 0, 1)
+    h -= 0.0045 * åben * np.clip(1 - q(f2 - f1) * 0.5 / (0.0016 + 0.0016 * åben), 0, 1) ** 0.7
+    h += np.random.default_rng(69).normal(0, 0.0012, 13)[q(i1)]
+    # Sandet: fylder det lave op til en blød flade (fint korn, og ingen kanter)
+    sand = -0.0072 + 0.0035 * fraktal(n, 3.6, 70, kmin=1, kmax=5) + 0.00008 * fraktal(n, 1.0, 71, kmin=90)
+    # Brudstykker: tynde, skarpe skiver med 4-6 sider, der ligger lidt skævt oven på, mest i bunker (radius 0,3-3 cm)
+    r = np.random.default_rng(72)
+    plet = fraktal(n, 3.0, 73, kmin=1, kmax=7).ravel()
+    antal = 4200
+    c = r.random((antal, 2))
+    rr = 0.003 * (1 - r.random(antal) * (1 - (0.003 / 0.03) ** 1.6)) ** (-1 / 1.6)
+    ci = np.clip((c * n).astype(int), 0, n - 1)
+    tæt = plet[(n - 1 - ci[:, 1]) * n + ci[:, 0]]
+    b = r.random(antal) < 0.03 + 0.97 / (1 + np.exp(-(tæt - 1.0) * 4.0))
+    c, rr = c[b], rr[b]
+    h = np.maximum(h, sand)
+    for j in np.argsort(-rr):  # (de store først, så de små ligger ovenpå)
+        k = int(np.ceil(rr[j] * 1.5 / px)) + 1
+        cx, cy = c[j, 0] / px - 0.5, (1 - c[j, 1]) / px - 0.5
+        søjler = np.arange(int(cx) - k, int(cx) + k + 1)
+        rækker = np.arange(int(cy) - k, int(cy) + k + 1)
+        X, Y = np.meshgrid((søjler - cx) * px, (cy - rækker) * px)
+        sider = r.integers(4, 7)
+        v = (np.arange(sider) + r.random(sider) * 0.8) / sider * 2 * np.pi
+        inde = np.min([rr[j] * (0.55 + 0.6 * r.random()) - (X * np.cos(a) + Y * np.sin(a)) for a in v], 0)
+        iy, ix = np.ix_(rækker % n, søjler % n)
+        her = h[iy, ix]
+        tyk1 = rr[j] * (0.16 + 0.22 * r.random())
+        top = np.median(her[inde > 0]) if (inde > 0).any() else 0
+        skive = top + tyk1 + X * r.normal(0, 0.13) + Y * r.normal(0, 0.13)
+        h[iy, ix] = np.where(inde > 0, np.maximum(her, np.minimum(skive, top - 0.001 + inde * 3.5)), her)
+    # Korn i stenen
+    h += 0.00007 * fraktal(n, 1.2, 74, kmin=70)
+    lav = np.percentile(h, 0.3)  # (de få dybeste revner skæres af, så højderne bruger hele skalaen)
+    return np.maximum(h - lav, 0), px
+
+
 def gem(navn, h, px, ud, kig):
     høj = HØJ[navn]
     if h.max() > høj:
@@ -233,7 +300,7 @@ def gem(navn, h, px, ud, kig):
         h = h * (høj / h.max())
     gø, gn = hældning(h, px)
     ao = himmel(h, px)
-    if navn == 'jezero':
+    if navn in ('jezero', 'gale'):
         ao = np.clip(ao / np.percentile(ao, 85), 0, 1)  # (sandets korn skygger lidt overalt: fladt sand skal være 1)
     for m, fil in [(N, f'{navn}-detalje.png'), (512, f'{navn}-detalje-512.png'), (256, f'{navn}-detalje-lille.png')]:
         s = N // m
@@ -259,10 +326,10 @@ if __name__ == '__main__':
     ud = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maaner-landskab')
     kig = '--kig' in sys.argv
     kun = next((a[6:] for a in sys.argv if a.startswith('--kun=')), None)
-    for navn, f in [('europa', europa), ('enceladus', enceladus), ('titan', titan), ('jezero', jezero)]:
+    for navn, f in [('europa', europa), ('enceladus', enceladus), ('titan', titan), ('jezero', jezero), ('gale', gale)]:
         if kun and navn != kun:
             continue
         print(navn, flush=True)
         h, px = f(N)
-        gem(navn, h, px, ud if args or navn != 'jezero' else ud.replace('maaner-landskab', 'landskab'), kig)
+        gem(navn, h, px, ud if args or navn not in ('jezero', 'gale') else ud.replace('maaner-landskab', 'landskab'), kig)
         print(f'  middel (B): {h.mean() / HØJ[navn]:.4f}, højest {h.max():.4f} m')
