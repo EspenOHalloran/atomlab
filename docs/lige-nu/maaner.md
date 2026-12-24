@@ -16,6 +16,12 @@
 - **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
 - Dommen og tallene: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
 
+## I gang: skiftet mellem kloden og landskabet (stoppet 24. december 2026, grenen `claude/maaner-skiftet`)
+*Punktet står i [åbne punkter](aabne-punkter.md). Stoppet af orkestratoren (introturen fik pladsen). Intet i programmet er ændret, ingen tests er kørt, og punktet er ikke afgjort.*
+- **`skiftPrøve` måler ikke det, man ser:** Den tegner uden tonekurven og eksponeringen (0,3 i kredsløb), så 16-34 af 255 er ikke forskellen på skærmen. `tests/vaerktoejer/maane-skift.mjs` tegner med dem (syntakstjekket, men ikke kørt igen, efter at den blev flyttet hertil).
+- **Foreløbigt** (pc, Normal, 1280 × 720, [billedet](../maaner-skiftet-foreloebig.jpg): kloden, landskabet og forskellen gange 4, ovenfra Enceladus kl. 10, 6,6 og 7,3 og Europa kl. 6,6): På Enceladus er der op til 72-87 af 255 i enkelte pixel, **også ved ankomstens klokke**, men middel med fortegn er ca. 0. Der ses intet spring i lys eller farve, kun fine streger i kortet, der flytter sig en smule. Årsagen er ikke fundet. På Europa kl. 6,6 er det højst 12 og kun i 774 pixel, for stedet står helt oppe i billedets kant.
+- **Mangler:** Europa kl. 7,3-8, Enceladus kl. 8-9 og 16-17,5, tablet, flyvningen op, og at se de to billeder skifte på samme sted (blinker stregerne?). Først derefter afgøres det, om noget skal rettes.
+
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, punkt 4 i Ikke afprøvet; de to andre står i [arkivet](../arkiv/ikke-afproevet-dec-2026.md)). Det er jeres, ikke en session.
