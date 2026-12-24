@@ -260,6 +260,14 @@ export function stopOpdagelser() {
   verden.styring.autoRotate = false;
 }
 
+// Introturens dør (js/introtur.js): hylden i 3D fra js/bog/intro-hylde.js, som kun hentes til turen
+export function tilIntro() {
+  let hylde = null, væk = false;
+  const klar = import('./bog/intro-hylde.js').then((m) => { if (væk) return null; hylde = m.lavIntroHylde(); return hylde.klar(); });
+  return { egneShadere: true, klar: () => klar, opdater: (dt, t) => hylde?.opdater(dt, t), slut() { væk = true; hylde?.slut(); } };
+}
+export const introFiler = () => import('./bog/intro-hylde.js').then((m) => m.introFiler());
+
 export function testAdgang() {
   return {
     vist: () => (bog ? { bog: $('opdBog').dataset.bog, nr: bog.nr(), opslag: bog.opslag(), antal: bog.antal() } : null),

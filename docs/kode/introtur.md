@@ -25,7 +25,7 @@
 5. `afslør()` toner kopien, det hvide eller det sorte væk, og scenens ur starter.
 
 ## Dørene
-`tilIntro(scene)` giver `{ klar?(), opdater?(dt, t), slut?(), kunSynligt? }`. `kunSynligt: true` siger, at intet skjult kommer frem i scenen, så dets shadere ikke skal laves (Enceladus gik fra 28 til 17 s i testbrowseren). I Kosmos og Solsystemet kalder `faenomenskaerm.js` fænomenets egen `intro(scene)`.
+`tilIntro(scene)` giver `{ klar?(), opdater?(dt, t), slut?(), kunSynligt? }`. `kunSynligt: true` siger, at intet skjult kommer frem i scenen, så dets shadere ikke skal laves (Enceladus gik fra 28 til 17 s i testbrowseren). `egneShadere: true`: Døren har selv lavet dem i `klar()`. I Kosmos og Solsystemet kalder `faenomenskaerm.js` fænomenets egen `intro(scene)`.
 
 | Scene | Dør | Hvad den gør |
 |---|---|---|
@@ -37,7 +37,17 @@
 | Ny stjerne | `js/kosmos/stjernefoedsel.js` | Skyen er faldet sammen i `fra` sekunder og står stille (`holdt`), til scenen begynder. Stjernen og planeterne laves skjult med det samme, så der ikke laves shadere midt i scenen. Stjernen tænder 15 s efter skyens start, altså efter 15 − `fra` sekunder. Uden tekster og kameraets egne ture (`iFilm`), med mindre prikker og svage stråler |
 | Saturn | `js/kosmos/saturn.js` | Kameraet er bag Saturn, og vinklen fra Saturn til Solen vokser (`fri`, grader), så Solen kommer frem bag kanten og ud ved ringene. Ingen baner og navne, og månernes kort hentes ikke |
 | Enceladus | `js/maaner/staamaaner.js` | Står på isen med det samme (`ståNu`) og løfter blikket (`blik`) |
+| Bøgerne | `js/opdagelser.js` | Hylden i 3D fra `js/bog/intro-hylde.js` (nedenfor), som kun hentes til turen |
 | Solopgang | `js/kosmos/jordkloden.js` | Kameraet hænger på natsiden. Tidspunktet er fast (24. december 2026 kl. 23 UTC), så Europa ligger i mørket. `dag: true` (hele turen): Bag slutkortet glider kameraet over Nordpolen til dagsiden på 11 sekunder |
+
+## Bøgerne (`js/bog/intro-hylde.js`)
+Kameraet glider bagud i tiden fra Bohr (1913) til Huygens (`x = 0`). Hans bog glider ud, åbner sig og blader til den ægte side 47 fra 1659, og hans egen tegning af Saturn rejser sig fra papiret og får farver. Tiderne (`UD`, `ÅBN`, `BLADE`, `BLÆK`, `REJS`, `FARVE`) passer til kameraets nøgler i `BOEGERNE` (`js/data/introtur.js`). Ændres de ene, skal de andre også. Teksten er væk efter 7,2 sekunder, så den ikke står oven på siden.
+- **Skift til en model fra Blender:** `lavReol(ting, bøger)` er alt det, der står stille (planker, gamle bøger, årstal), og `lavBind(ting, b, billeder)` er én bog med `åbn(φ)`. Resten bruger kun målene `BRED`, `HØJ`, `TYK` og `AFSTAND`. Planken er `y = 0`, og omslagene vender mod `+z`.
+- **Omslagene** tegnes på et lærred ud fra `byggede()` (portrættet i en oval, titlen, navnet og `stil`), så en ny bog kommer med af sig selv. Det andet billede har tre tal: højden (rød), ruheden (grøn) og metal (blå). Guldet er kun halvt metal, ellers er titlerne sorte, når der ikke er noget at spejle.
+- **Få shadere:** Alle faste ting bruger `materiale()`, så de deler samme slags. De laves i `klar()`, mens hylden er skjult. Før ventede turen på ét materiale pr. billede (24 s i testbrowseren, nu 5-7 s).
+- **Saturn (`lavSaturn`)** er en rigtig kugle og ring med stregerne fra et kobberstik. `uFlad` 1 er tegningen på papiret, og `uFarve` 1 er Saturn i farver. Målene i `TEGNING` er målt på billedet af siden. `udenTegning` lægger papirets farve over den trykte tegning, når den rejser sig.
+- **Snydt med:** Til venstre for side 47 ligger side 16 (Saturn uden arme i januar 1656). I den rigtige bog er det side 46, som vi ikke har. Farverne og Cassinis deling i ringen kunne Huygens ikke se. Bindene er vores egne.
+- **Bagefter** er hylden væk, og rummets lys og skygger er som før (`slut()`, tjekkes i testen).
 
 ## Slutkortet
 Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lyse kant). Sætningen om de 9 kilo står i `SLUT`, og længden på startkortet regnes ud af scenerne. Hele turen slutter med "Hvor vil du hen?": knapperne har `data-gaa` (js/gaa.js) eller `data-hash`.
@@ -47,10 +57,10 @@ Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lys
 - `verden.stille`: turens pause (`dt` er 0 for alt).
 
 ## Værktøjer
-- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `MERE='&ildbord=gammel'` foran lægger noget til adressen.
+- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `ROLIG=1` foran er "reducer bevægelse". `MERE='&ildbord=gammel'` foran lægger noget til adressen.
 - `node tests/vaerktoejer/introtur-film.mjs [størrelse]`: hele turen som billeder, ventetiderne, de hentede filer og et tjek for sorte blink. Med tre scener i `lille` tog den ca. et minut. Vælg listen med `LISTE=kort` foran `introtur-kig` og `introtur-ark` (ellers hele turen).
 - `node tests/vaerktoejer/introtur-ark.mjs [pc|tablet|hoejkant|telefon] [rolig]`: hele turen i ét ark (startkortet, to billeder af hver scene og slutkortet) på 1-3 minutter. `rolig` er "reducer bevægelse". Tag det ark, før en ændret scene merges.
 
 ## Testen og testadgangen
-- `tests/introtur.mjs` (15 tjek, ca. 70 s): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
+- `tests/introtur.mjs` (16 tjek, ca. 70 s): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, at hylden har alle bøgerne og rydder op efter sig, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
 - `atomlabTest.introtur` findes kun, mens turen er åben: `tilstand()` (`fase`: start, skifter, kører eller slut, `id`, `tid`, `stille`, `tekst`), `begynd(nr)`, `næste()`, `pause(til)`, `tilTid(t)` (spoler i scenen), `log()` (tiderne for hvert skift), `ider()`, `sekunder()` og `forhånd()` (alt er hentet).

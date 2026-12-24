@@ -1,6 +1,6 @@
 # Drejebog: Introturen "Du er lavet af stjerner"
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). **I har set den, og hele turen er i gang** (jeres ord står i [prompt-introtur-4.md](prompt-introtur-4.md)): 1, 4, 6-11, 15 og 16 er lavet på https://espenohalloran.github.io/atomlab/#introtur. Næste er 12, 13 og 14 ([prompt-introtur-5.md](prompt-introtur-5.md)), så 2, 3 og 5. Koden: [kode/introtur.md](kode/introtur.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). **I har set den, og hele turen er i gang** (jeres ord står i [prompt-introtur-4.md](prompt-introtur-4.md)): 1, 4, 6-11, 13, 15 og 16 er lavet på https://espenohalloran.github.io/atomlab/#introtur ([bøgerne på billeder](introtur/boegerne.jpg)). Næste er 12, 14 og 5 ([prompt-introtur-6.md](prompt-introtur-6.md)), så 2 og 3. Koden: [kode/introtur.md](kode/introtur.md).*
 
 ## Se billederne først
 **[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
@@ -27,7 +27,7 @@
 | 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 14 | Sådan blev vores eget solsystem til for 4,6 milliarder år siden. | **Den nye stjerne er Solen,** og en af planeterne er Saturn |
 | 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad noget så langt væk er lavet af? |
 | 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys. | **Svaret** |
-| 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og Huygens' bog åbner sig: Saturn, som han så den | 16 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
+| 13 | Hylden med bøger (Opdagelserne) | Bagud i tiden langs bøgerne, og Huygens' bog åbner sig på den ægte side 47: Hans egen tegning af Saturn rejser sig fra papiret | 17 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
 | 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 12 | Men der er gåder, som ingen har løst endnu. | Er alt så opdaget? Nej |
 | 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Én ting ved vi: Du er lavet af stjerner. | **Svaret på turens spørgsmål,** tilbage hos dig |
 
@@ -87,7 +87,7 @@ Ca. 90 billeder fra alle syv verdener er set (i pc-størrelse, og de 15 valgte o
 
 **Ikke flot nok endnu:**
 - **Supernovaen (7).** Skyen efter eksplosionen ligner farvet konfetti. Det er turens største svaghed, for det er her, historien vender.
-- **Hylden (13).** Den er tegnet i 2D og ligger fladt og lille i billedet.
+- **Hylden (13).** Den er tegnet i 2D og ligger fladt og lille i billedet. **Rettet i turen 24. december 2026:** Turen har sin egen hylde i 3D.
 - **Bordet under stearinlyset (1)** er en grå flade.
 - **Cellen (2)** er lidt tom, og Gådernes række (14) er pæn, men stille.
 

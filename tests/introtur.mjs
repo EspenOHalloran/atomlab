@@ -152,7 +152,17 @@ async function hel() {
     return [først, lys()];
   });
   tjek('den nye stjerne er slukket, når scenen begynder, og tændt til sidst', stjerne[0] < 0.05 && stjerne[1] > 0.95, JSON.stringify(stjerne));
+  // Hylden i 3D: alle de byggede bøger er der, og rummets lys og skygger er som før bagefter
+  const rum = () => side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    return [verden.scene.getObjectByName('introHylde')?.userData.bøger ?? 0, verden.scene.environmentIntensity, verden.renderer.shadowMap.enabled];
+  });
+  await scene(side, 'boegerne');
+  const hylde = await rum();
+  const antal = await side.evaluate(async () => (await import('/js/data/opdagelser.js')).byggede().length);
   const slut = await vent(side, () => atomlabTest.introtur.tilstand().fase === 'slut', null, 120000);
+  const efter = await rum();
+  tjek('hylden har alle bøgerne, og bagefter er den væk, og rummets lys og skygger er som før', hylde[0] === antal && antal >= 9 && hylde[2] && efter.join() === '0,0.4,false', JSON.stringify([hylde, efter]));
   const [log, ider] = await side.evaluate(() => [atomlabTest.introtur.log().map((l) => l.id).join(), atomlabTest.introtur.ider().join()]);
   tjek('hele turen når slutkortet med alle sine scener, uden at gemme noget', slut && log === ider && før === await lager(side), `${log} / ${ider}`);
   await vent(side, () => { const e = document.querySelector('.intro-slut.videre .intro-videre'); return e && getComputedStyle(e).pointerEvents === 'auto'; });
