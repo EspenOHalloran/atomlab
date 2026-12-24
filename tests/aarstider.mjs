@@ -78,7 +78,7 @@ const [datoEfter, skyderDato] = await T(() => {
 });
 const dagAf = (t) => { const [d, m] = t.split('. '); return dagIÅret(MÅNEDER.indexOf(m) + 1, Number(d)); };
 tjek(`første trin: Jorden kører rundt (${datoFør} → ${datoEfter}), og skyderen følger med`, datoFør !== datoEfter && Math.abs(dagAf(datoEfter) - skyderDato) <= 7, skyderDato);
-tjek('bjælken: juni og december (trinene er blevet til turen)', JSON.stringify(await bjælke()) === JSON.stringify(['21. juni', '21. december']), JSON.stringify(await bjælke()));
+tjek('bjælken: juni, december og haven i Danmark (trinene er blevet til turen)', JSON.stringify(await bjælke()) === JSON.stringify(['21. juni', '21. december', 'Stå i Danmark']), JSON.stringify(await bjælke()));
 tjek('målebåndet viser afstanden i overblikket', /^1(47|48|49|50|51|52) mio\. km$/.test(await F('afstand')), await F('afstand'));
 tjek('Indstillinger: kun kontakten "Tæt på Jorden" (datoen står i kortet)', JSON.stringify(await T(() => atomlabTest.solsystem.styr().map((x) => x.navn))) === JSON.stringify(['Tæt på Jorden']), JSON.stringify(await T(() => atomlabTest.solsystem.styr())));
 // Tidsknappen: under pause står Jorden stille, men den følger stadig skyderen (altid() kører også under pause)

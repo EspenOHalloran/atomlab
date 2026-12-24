@@ -6,11 +6,12 @@
 // Trin "akse": overblikket. En pil bliver stående, hvor Jorden har været, så man ser, at de alle peger samme vej.
 // Trin "sommer" og "vinter": tæt på med lysbundtet. Målet (21. juni og 21. december) har en gul ring på skyderen.
 // Trin "lige": tæt på uden bundt, og kortet viser begge lande. Både marts og september tæller.
+// Trin "danmark": ned i haven (js/kosmos/staa-i-danmark-scene.js). Haven hentes, når trin "vinter" starter, så dykket ikke venter.
 // Datoen er let at ramme: Står den stille i STILLE_S inden for NÆR dage af målet, glider Jorden selv det sidste stykke.
 // Hvert trin er selvstændigt (start stiller hele scenen), så "‹" virker, og der kan komme et trin mere.
 
 import { centrerVindue, ROLIG, verden } from '../scene3d.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbFase, forløbVenter, forløbRørt, forløbVink, forløbTest } from '../forloeb.js';
+import { startForløb, stopForløb, tegnForløb, starterSelv, kørerForløb, forløbFase, forløbVenter, forløbRørt, forløbVink, forløbTest } from '../forloeb.js';
 import { tagVentForløb } from '../gaa.js';
 import { ÅRSTIDER } from '../data/forloeb/aarstider.js';
 import { dagIÅret, dagslængde, datoTekst } from '../data/solbane.js';
@@ -24,12 +25,13 @@ const VIS_S = 4; // sekunder, "Næste ›" (Vis mig) er om at trække
 const VINTEREN = NYTÅR + 365; // trin 1 kører hen over nytår
 
 export function lavÅrstiderForløb(api) {
-  const { skyder, kort } = api;
+  const { skyder, kort, haven } = api;
   let stoppet = false;
   let trin = null;
   let vindueHøj = 0; // scenens højde sidst (linjen vokser, når Så kommer)
   let stille = null; // sekunder, til den dato, man har trukket til, bliver læst (null: man har ikke trukket)
   let ramt = false; // målet er nået
+  let visNede = false; // "Næste ›" blev trykket under dykket: Vis mig venter, til man står i haven
   let set = { fra: 0, til: 0 }; // de dage, Jorden har været på i trinet (trin 1 og 2)
   let længst = false, tættest = false; // trin 1: Jorden har været ved juni og ved nytår
 
@@ -37,6 +39,7 @@ export function lavÅrstiderForløb(api) {
   const forfra = (id, scene, vis, mål = []) => {
     trin = id;
     stille = null;
+    visNede = false;
     ramt = længst = tættest = false;
     set = { fra: scene.dag, til: scene.dag };
     api.sæt(scene);
@@ -62,8 +65,8 @@ export function lavÅrstiderForløb(api) {
   // Man har sluppet datoen (den står stille): Er den tæt på målet, glider Jorden derhen. Ellers et vink
   function læsDato() {
     const d = api.dag();
-    const ved = (mål) => Math.abs(d - mål) <= NÆR;
-    const mål = { sommer: [JUNI], vinter: [DEC], lige: [MARTS, SEPT] }[trin]?.find(ved);
+    const ved = (mål) => Math.abs(d - mål) <= NÆR || (mål === DEC && d > DEC); // (helt ude i enden af skyderen tæller med)
+    const mål = { sommer: [JUNI], vinter: [DEC], lige: [MARTS, SEPT], danmark: [DEC] }[trin]?.find(ved);
     if (mål) {
       forløbVink('');
       trækTil(mål, 0.6);
@@ -73,6 +76,9 @@ export function lavÅrstiderForløb(api) {
 
   const vis = ['.aarstid-kort'];
   const påPlads = () => ramt && !api.undervejs();
+  const iHaven = () => haven.inde() && !haven.dykker();
+  let varIHaven = false;
+  const barnKnap = () => (haven.nær() ? 'Hele haven' : 'Tæt på barnet');
   const DEL = {
     trin: {
       afstand: {
@@ -100,7 +106,7 @@ export function lavÅrstiderForløb(api) {
       },
       vinter: {
         vis,
-        start: () => forfra('vinter', { dag: JUNI, tæt: true, hold: true }, 'danmark', [DEC]),
+        start: () => { forfra('vinter', { dag: JUNI, tæt: true, hold: true }, 'danmark', [DEC]); haven.forbered(); },
         færdig: () => påPlads() && api.lysFremme(),
         visMig: () => trækTil(DEC),
       },
@@ -111,6 +117,13 @@ export function lavÅrstiderForløb(api) {
         visMig: () => trækTil(SEPT),
         skilte: [{ tekst: 'Grænsen mellem dag og nat', punkt: (p) => api.dagNatGrænse(p) }],
       },
+      danmark: {
+        vis,
+        start: () => forfra('danmark', { dag: JUNI, tæt: true, bundt: false, have: true }, 'danmark', [DEC]),
+        get knapper() { return [{ id: 'barn', tekst: barnKnap(), gør: () => haven.sætNær(!haven.nær()), aktiv: iHaven }]; },
+        færdig: () => påPlads() && iHaven(),
+        visMig: () => { if (iHaven()) trækTil(DEC); else visNede = true; },
+      },
     },
     slutTekst: () => ÅRSTIDER.slutTekst,
     veje: [
@@ -120,6 +133,7 @@ export function lavÅrstiderForløb(api) {
     layout: () => api.stilKamera(),
     slut: () => {
       trin = null;
+      haven.biler(false);
       delete kort.dataset.vis;
       for (const e of kort.querySelectorAll('.mål')) e.classList.remove('mål');
       api.pile(false);
@@ -153,6 +167,9 @@ export function lavÅrstiderForløb(api) {
       const h = verden.vindue?.clientHeight ?? 0;
       if (h !== vindueHøj) { vindueHøj = h; centrerVindue(); }
       if (stille != null && (stille -= dt) <= 0) { stille = null; læsDato(); }
+      if (iHaven() !== varIHaven) { varIHaven = !varIHaven; tegnForløb(); } // (knappen "Tæt på barnet" kan bruges nu)
+      haven.biler(trin === 'danmark' && påPlads());
+      if (visNede && iHaven()) { visNede = false; trækTil(DEC); }
       if (trin === 'afstand' || trin === 'akse') {
         const d = api.dag();
         set.fra = Math.min(set.fra, d);
@@ -163,6 +180,13 @@ export function lavÅrstiderForløb(api) {
         }
         tegnAfstand();
       }
+    },
+    // Et tryk på barnet i haven: Knappen i linjen skal sige det modsatte nu (tegnForløb virker kun, før Så er kommet)
+    nyeKnapper() {
+      if (!kører()) return;
+      tegnForløb();
+      const knap = document.querySelector('#solsystem .forløb-linje [data-knap="barn"]');
+      if (knap) knap.textContent = barnKnap();
     },
     stop() {
       stoppet = true;
