@@ -21,7 +21,7 @@ Navngiv chatten "Orkestrator · 24. december (27)". Læs [prompt-orkestrator.md]
 ## Kører, da dette blev skrevet (24. december kl. ca. 04.30 dansk tid)
 - **Småting · Forsiden B, byg 2 (Ture):** session_01VDmQuAvxMoGrRcFbmoGS7x, gren `claude/forsiden-b-2` (xhigh). Bygget, hele testsamlingen, PR og merge mangler. Skal beholde `det-umulige-atom` i `lav_ture.py`.
 - **Videnskabsfolkene · Bohr B3 (reglen):** session_01VDmQuAsvnbaM1Kn6fNnNzx, gren `claude/bohr-b3` (high). Nr. 77 (eller rettet i nr. 75).
-- **Solsystemet · Asteroidebæltet A4:** session_01VDmQuA6xbGzH1a1f6NJYcC, gren `claude/asteroider-a4` (xhigh). Nr. 76.
+- **Solsystemet · Asteroidebæltet A4b, eftersynet:** session_01VDmQu9ZdfrTacU9puug2pc, gren `claude/asteroider-a4` (xhigh). Turen er bygget, men ikke merget. Eftersyn, faktatjek, tests og PR mangler (`docs/prompt-asteroider-a4b.md` på grenen). Nr. 76. Den kan få brug for en session mere. Den gamle session A4 (session_01VDmQuA6xbGzH1a1f6NJYcC) har pushet alt og kan arkiveres, når den er stoppet.
 - **Merget af (26):** Lysbordet fra Blender som prøve (#945, nr. 70), løftet af Årstiderne (#946), Bohr B1 (#948, nr. 73), Forsiden B, byg 1 (#949, nr. 71), turen "Sommer til jul" (#950, nr. 74, afløser nr. 72), drejebogen og stillbilledet til Stå i Danmark (#952, kun dokumenter) og Bohr B2 (#953, nr. 75).
 - **Valg truffet i nat:** se status ("Valg truffet i nat").
 
@@ -30,7 +30,6 @@ Navngiv chatten "Orkestrator · 24. december (27)". Læs [prompt-orkestrator.md]
 2. **Solsystemet, ét ad gangen, alt med go fra brugeren:**
    - **Stå i Danmark, session 2** ([prompten](prompt-aarstider-5.md), Opus xhigh), **først når brugeren selv har sagt ja til stillbilledet.** Orkestratoren kan ikke give go. Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke er merget og ikke må slettes.
    - **Jorden tæt på Mars** ("Byg den efter A4"): jorden under fødderne i Stå på Mars, se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
-   - **Stå i Danmark, session 2**, først når brugeren har set stillbilledet og sagt ja.
 3. **Småting**, når Forsiden B er helt færdig: kendte fejl fra [åbne punkter](lige-nu/aabne-punkter.md), først testene `strom` og `maaner-underisen`, der fejler ét tjek under belastning.
 4. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)), når Lys og farver er merget. Skriv prompten efter mønstret i [prompt-lys-blender-1.md](arkiv/prompt-lys-blender-1.md).
 5. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel, og så byggetrinene uden at vente på prøven.
