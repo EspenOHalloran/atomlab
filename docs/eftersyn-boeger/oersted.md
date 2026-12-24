@@ -22,7 +22,7 @@
 - **Hvor:** `js/data/opdagelser/oersted.js:242` og `:311`.
 - **Der står:** "… at et batteri kan flytte en magnetnål, men når kredsen er lukket, ikke når den er åben …"
 - **Galt:** Sætningen hænger ikke sammen, og det er en af de vigtigste i skriftet. Overskriften på stedet er "Kun når kredsen er lukket", og faktafilen (afsnit 2) har "men kun når".
-- **Kilde:** Latinen på side 1: *idque circulo galvanico cluso, non aperto*.
+- **Kilde:** Latinen på side 1: *idque circulo galvanico cluso, non aperto*. Den engelske oversættelse fra 1820 siger "but by a closed galvanic circuit, not an open one" (citeret i I. Falconer, arXiv 2306.06424).
 - **Forslag:** "men **kun** når kredsen er lukket, ikke når den er åben" begge steder.
 
 ### 3. "Kraften vender under tråden" peger på det forkerte sted
@@ -44,6 +44,7 @@
 - **Der står:** "Det var Ørsteds måde at se på, om batteriet var stærkt nok."
 - **Galt:** Det passer med *Experimenta* s. 1, men han havde også en grund mere: Han troede, at virkningen var størst, når tråden glødede. Derfor brugte han en meget tynd tråd af platin i timen. Det er en god historie for en 13-årig, for det var en forkert idé, der alligevel virkede.
 - **Kilde:** Ørsted 1821, citeret i arXiv 2102.11036 s. 7-8 ("Since I was expecting the maximum [effect] from a discharge that produces incandescence, I inserted a very thin platinum wire"). Et søgeresultat fra *The Earliest Electromagnetic Instruments* (Smithsonian, Project Gutenberg 34061) siger det samme. Domænet er lukket, så siden er ikke læst.
+- **Hænger sammen med det:** I trin 1 er tråden mørk, og først i trin 2 siger teksten "Nu gløder tråden!". Efter Ørsteds fortælling fra 1821 var tråden i timen valgt, så den kunne gløde. Om den gjorde det, står der ikke i det, jeg har læst. Trin 1 behøver ikke at laves om, men det kan stå i "Ærligt talt", når teksten fra 1821 er læst.
 - **Forslag:** "Så kunne Ørsted se, at batteriet var stærkt nok. Han troede også, at kraften var størst, når tråden glødede. Men det er strømmen, der tæller, ikke gløden."
 
 ### 6. Lysene på ringen kan ligne noget, der løber rundt
@@ -75,20 +76,20 @@
 ### 11. "Var han den første?" får ikke et svar
 - **Hvor:** `js/data/opdagelser/oersted.js:393`.
 - **Galt:** Svaret går lige til Romagnosi og slutter med "Det er noget andet." Læseren skal selv regne ud, at svaret er ja.
-- **Forslag:** Begynd med: "Ja, så vidt vi ved." Resten kan stå.
+- **Forslag:** Begynd med: "Ja, så vidt vi ved." Resten kan stå. (Falconer skriver det samme: Han var den første med en lukket kreds og nålen uden for den.)
 
 ### 12. Det samme to eller tre gange (lille)
 - **Kobberpladen og jernet** forklares i trin 3 (`js/data/forloeb/oersted.js:80`), i laboratoriet og i "Ærligt talt" (`js/data/opdagelser/oersted.js:427`). Den sidste kan nøjes med: "Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber."
 - **At man ikke kunne måle strømmen** står i trin 2 og i "Vil du vide mere?". Det gør ikke noget, for det sidste sted bruger det til noget nyt.
 
 ## Tjekket, og det holdt
-**Fakta mod andre kilder end faktafilens:**
+**Fakta (mest mod andre kilder end faktafilens):**
 | Påstand | Kilde | Resultat |
 |---|---|---|
 | Aluminium: den første, vist frem i 1825, ikke helt rent | lex.dk "H.C. Ørsted" (åbnet) og sciencenordic.com (søgeresultat: vist i Videnskabernes Selskab 18. februar 1825) | Holder |
 | Professor i fysik og 42 år i 1820, 1777-1851 | lex.dk (åbnet): ekstraordinær professor 1806, ordinær fra 1817 | Holder |
 | Ilt og brint er hans ord fra 1814, før hed de surstof og vandstof | lex.dk (ordene, åbnet), videnskab.dk og KVANT (året og de gamle navne, søgeresultater) | Holder |
-| Romagnosi: ingen lukket kreds, nok elektrisk ladning | Martins, arXiv 2306.06424, og Selleri, IEEE 2023 (søgeresultater) | Holder, også "nok" |
+| Romagnosi: ingen lukket kreds, nok elektrisk ladning | I. Falconer, arXiv 2306.06424 (stedet er læst: "he was using an open circuit"), og Selleri, IEEE 2023 (søgeresultat) | Holder, også "nok" |
 | Forskere i Paris var i gang i september, og mange tvivlede først | Linda Hall Library og Eduscol (søgeresultater): Arago 11. september, Ampère 18. og 25. september | Holder |
 | Engelske jernbaner brugte nåletelegrafer omkring 1840 | London Museum og Wikipedia (søgeresultater): Great Western 1838-1839, London-Blackwall 1840 | Holder |
 | Første gang var i en time, og virkningen var svag | lex.dk (åbnet): "en svag forstyrrelse af en kompasnål" | Holder |
