@@ -1,6 +1,6 @@
 # Eftersyn af Rømers bog (24. december 2026)
 
-*Samme eftersyn som opgave 3-7 i [prompt-ti-minutter.md](../prompt-ti-minutter.md), lavet af Opus på ca. ti minutter. Kun læst, intet er rettet, og ingen tests er kørt. Linjenumrene gælder `origin/main` ved `5f9bb0ec`. "data" er `js/data/opdagelser/roemer.js`, og "forløb" er `js/data/forloeb/roemer.js`.*
+*Samme eftersyn som opgave 3-7 i [prompt-ti-minutter.md](../prompt-ti-minutter.md), lavet på ca. ti minutter. Kun læst, intet er rettet, og ingen tests er kørt. Linjenumrene gælder `origin/main` ved `5f9bb0ec`. "data" er `js/data/opdagelser/roemer.js`, og "forløb" er `js/data/forloeb/roemer.js`.*
 
 **Gennemgået:** alle tekster i data og forløb, koden i `js/bog/roemer.js` og `roemer-gaade.js` (læst, ikke kørt i en browser), regnestykkerne (kørt i Node), s. 893, 894, Fig. 11 og Rømers liste (set som billeder) og faktafilen.
 **Mangler:** udseendet i browseren og på telefon. Bobis og Lequeux (2008), Paris-observatoriet, Niels Bohr Institutet og Dansk Biografisk Leksikon er lukket i miljøet, så dem har jeg ikke læst.
@@ -12,11 +12,11 @@
 ### 1. Gadelygterne kom i 1681, ikke da han blev politimester (data:409)
 - **Står:** "… og blev politimester i 1705, hvor han satte gadelygter op."
 - **Galt:** Københavns første gadelygter blev bestemt ved en forordning af 25. juni 1681 (500 lygter), 24 år før Rømer blev politimester. Forslaget kom fra Johan Hussmann i 1679.
-- **Kilde:** Dansk Wikipedia "Gadebelysning" og engelsk "1681 in Denmark" (begge læst i det afsnit). Store norske leksikon giver Rømer æren for de første gadelygter, men uden årstal (kun søgeresultat). Lex.dk nævner slet ikke lygter (læst). Jeg har ikke fundet ud af, om han satte flere op efter 1705.
+- **Kilde:** Dansk Wikipedia "Gadebelysning" og engelsk "1681 in Denmark" (begge læst i det afsnit). Store norske leksikon giver Rømer æren for de første gadelygter, men uden årstal (kun søgeresultat). Lex.dk nævner ikke lygter (læst). Faktafilen bygger på Wikipedias artikel om Rømer, som jeg ikke kunne hente (429). Kilderne er altså uenige om, hvem der skal have æren, og jeg har ikke fundet ud af, om han satte flere lygter op efter 1705.
 - **Forslag:** "… og blev politimester i 1705. Dér lavede han regler for nye huse og fik gravet kloakker." (Kloakker og byggeregler står i et søgeresultat fra 1705-embedet og i faktafilen.) Ret også faktafilen afsnit 1, kommentaren i data:407 og `drejebog-roemer.md` 114, og skriv fælden ind i `fakta-faelder-videnskabsfolk-2.md`.
 
 ### 2. I juni kan man ikke se Io komme ud af skyggen (turens trin 2 og laboratoriet "For sent")
-- **Står:** Man kan trække Jorden fra 1. juni 1676 til 26. februar 1677, og uret "Set fra Jorden" viser hele tiden, hvornår Io **kommer ud** (data:79 og 83, forløb:50). Vinket i forløb:28 beder endda om at kigge tæt på Jupiter.
+- **Står:** Man kan trække Jorden fra 1. juni 1676 til 26. februar 1677, og uret "Set fra Jorden" viser hele tiden, hvornår Io **kommer ud** (data:79 og 83, forløb:50). Vinket i forløb:28 siger det også: "Tæt på Jupiter kommer Io lidt før tabellen."
 - **Galt:** Før 9. juli sker det bag Jupiter, så man kun kan se Io gå **ind** i skyggen. Det samme gælder igen i februar 1677, efter at Jupiter har stået bag Solen. Det står ikke i "Ærligt talt".
 - **Kilde:** Bogens egen kode: `ioSted` og `skyggeKant` giver "ikke synlig" for udgangen ved alle vinkler før oppositionen (kørt i Node). Rømers liste har "Imm" 12. maj og 13. juni og først "Emers" i august (set på billedet).
 - **Forslag:** En linje i "Ærligt talt": "Før juli skjuler Jupiter det sted, hvor Io kommer ud af skyggen. Dér kunne man kun se Io gå ind i den. I turen viser uret det alligevel." Eller lad Jorden starte 9. juli (`OPPOSITION`) og slutte, når Jupiter forsvinder bag Solen. Så skal tests og vink ses efter.
@@ -62,4 +62,5 @@
 - **Livet** (lex.dk, læst): født i Aarhus 1644, Picard og Hven 1671, Paris 1672, hjem 1681, Rundetårn, kalenderen 1700, politimester og Fahrenheit.
 - **Cassini:** Indvendingen om de andre måner og Rømers svar står også i engelsk Wikipedia (samme kilde som faktafilen, så det er ikke et uafhængigt tjek). Dér står også, at Rømer indrømmede over for Huygens, at de andre måners uregelmæssigheder var større end lysets forsinkelse. Det kan stå i data:404, hvis man vil være helt fair over for Cassini.
 - **Oversættelserne:** Ingen meningsfejl fundet i de steder, der lyser, eller i rækkerne.
+- **Sidde fast:** Ingen tilstand fundet i turen, laboratoriet eller gåden, hvor man ikke kan komme videre (kun læst i koden). Trækker man Jorden for langt, siger et vink, hvor den skal hen.
 - **Hvem fik idéen først:** Bogen siger "viste" og nævner Cassini i "Ærligt talt". Det passer med resuméet af Bobis og Lequeux (kun søgeresultat).
