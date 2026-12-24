@@ -5,6 +5,9 @@
 // 7 t 01 min, afstanden 147,1 og 152,1 mio. km) og er tjekket mod almanakker i tests/aarstider.mjs.
 // Stonehenge: English Heritage (stenene rejst ca. 2500 f.Kr., aksen følger solhvervene). Trækfugle: oversigter over dagens
 // længde som signal (frontiersin.org 666176). Aksens langsomme omgang: ca. 26.000 år (Månens og Solens træk i Jorden).
+// Haven (trin "danmark"): 1,6 m / tan(57,8°) = 1,01 m og 1,6 m / tan(10,9°) = 8,32 m, altså 8,2 gange. En ny bil er ca. 4,4 m lang
+// (4,09 m i 2000 og 1,2 cm mere om året, transportenvironment.org). Solen står højest i Danmark kl. 11.51-12.41 om vinteren og
+// 12.59-13.32 om sommeren (regnet for Rønne og Esbjerg med tidsjævningen).
 // Sollyset: (152,1 / 147,1)² = 1,07, altså ca. 7 % mere i januar end i juli. 57,8° er 64 % af vejen op til 90°.
 
 export const ÅRSTIDER = {
@@ -73,6 +76,16 @@ export const ÅRSTIDER = {
       mereSpørg: 'Hvor tit er det jævndøgn?',
       mere: 'To gange om året: omkring 20. marts og 23. september. Så går grænsen mellem dag og nat gennem begge poler. Ordet siger det selv: Døgnet er delt jævnt.',
       ord: ['jaevndoegn'],
+    },
+    {
+      // B1 "Stå i Danmark": hjem i haven, hvor man ser sin egen skygge vokse
+      id: 'danmark',
+      spørg: 'Nu står du i en have i Danmark. Det er middag den 21. juni, og Solen står højt. Hvad sker der med din skygge, når det bliver vinter?',
+      gør: 'Træk datoen til 21. december, og hold øje med skyggen.',
+      så: 'Solen står lavt, så din skygge er 8 gange så lang som i juni. Den er næsten så lang som to biler.',
+      mereSpørg: 'Hvordan måler jeg min egen skygge?',
+      mere: 'Gå ud, når Solen står højest: klokken lidt over 12 om vinteren og lidt over 13 om sommeren. Mål fra dine fødder til skyggens spids, og gør det igen om en måned. Kig aldrig på Solen.',
+      ord: [],
     },
   ],
   // Vink, når man slipper datoen et forkert sted (stilguiden B5)

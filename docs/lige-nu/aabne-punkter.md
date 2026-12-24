@@ -17,6 +17,7 @@
 - **`strom-blender`** (23. december 2026): fejlede én gang sammen med tre andre tests, fordi fire sider startede på én gang og modellen var over 6 sekunder om at komme frem (så kommer det gamle bord, som det skal). Alene består alle 12 tjek, og ventetiden er ca. 1 sekund. Sker det igen, så åbn siderne to ad gangen. *Skete igen samme dag (Ørsted Ø6), da den kørte samtidig med `--ændret`: siden gik ned med en fejl. Alene bestod alle 12 lige efter.*
 - **Set én eller to gange under belastning, bestod alene:** `henter` (8. november), `stjerneovn` "for koldt" (7. november, testen skriver nu skuddene), `landskab` (12. og 14. november), `grafik` (dynamisk opløsning, 13. november), `reaktor` (nødstop, 19. november og igen 22. december 2026), `guide` (Reaktorens kædereaktion, 22. november), `begyndelsen` (19. november) og `kosmos-nye` ("Hvid dværg …": 105 dage, 22. november).
 - `stjerneovn` fejlede igen sammen med andre og bestod alene (`--ændret`, Måner L3, 7. december 2026).
+- `opdagelser`, "Bohr og Einstein på 360×640 med reducer bevægelse" (én ting bevægede sig): fejlede én gang sammen med andre og bestod alene (`--ændret`, Stå i Danmark, 24. december 2026). Ikke undersøgt.
 - **Mars-testene er lidt over 300 s to ad gangen** (16. november 2026: 175, 386 og 328 s, grænsen er 900 s). Ingen fejl. Skal de ned, kan `mars-steder` deles ved månerne.
 - **`opdagelser` tager ca. 400 s og `maaner-staa` ca. 300 s** (22. december 2026, målt to og tre ad gangen, grænsen er 900 s). Ingen fejl. De er ikke delt, fordi de ikke holder samlingen oppe.
 
