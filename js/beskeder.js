@@ -20,6 +20,7 @@
 
 import { lyd } from './lyd.js';
 import { visHvorfor, lukHvorfor, vistHvorfor } from './lag.js';
+import { introKører } from './introflag.js';
 
 const LOG_NØGLE = 'atomlabLog';
 const LOG_MAKS = 40;
@@ -81,6 +82,7 @@ export function lavBeskeder() {
 }
 
 export function visBesked(besked) {
+  if (introKører()) return; // (introturen har sine egne tekster)
   const b = { titel: '', tekst: '', type: 'info', ...besked };
   if (b.forsinkelse > 0) {
     const id = setTimeout(() => {

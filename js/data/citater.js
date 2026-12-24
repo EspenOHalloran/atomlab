@@ -24,6 +24,7 @@ export const CITATER = {
     original: 'We must be clear that when it comes to atoms, language can be used only as in poetry.',
     oversat: 'tysk',
     kommentar: 'Bohr lavede selv modellen med elektroner i ringe, men vidste, at virkeligheden er mærkeligere.',
+    bog: { id: 'bohr', tekst: 'Læs Bohrs bog' },
   },
   saganStjernestof: {
     tekst: 'Nitrogenet i vores DNA, calciummet i vores tænder, jernet i vores blod og carbonatomerne i vores æbletærter blev lavet inde i stjerner, der styrtede sammen. Vi er lavet af stjernestof.',
@@ -49,6 +50,7 @@ export const CITATER = {
     kilde: 'Brev til Max Born, 1926',
     original: 'Jedenfalls bin ich überzeugt, daß der nicht würfelt.',
     kommentar: 'Einstein kunne ikke lide, at naturen skulle være tilfældig. Men i dag tyder alle forsøg på, at det faktisk er tilfældigt, hvornår en bestemt kerne henfalder.',
+    bog: { id: 'bohr:vennen', tekst: 'Læs om hans uenighed med Niels Bohr' },
   },
   einsteinEnergi: {
     tekst: 'Det fulgte af den specielle relativitetsteori, at masse og energi blot er forskellige udtryk for den samme ting.',

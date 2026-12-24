@@ -35,6 +35,8 @@ export const verden = {
   vindue: null, // det HTML-element, som 3D-billedet skal centreres i
   hul: { left: 0, top: 0, width: 1, height: 1 },
   målAfstand: null,
+  helSkærm: false, // introturen: 3D-billedet står midt på hele skærmen, uanset vindue
+  stille: false, // introturens pause: alt i scenen står stille (dt er 0)
   opdateringer: new Set(), // funktioner, der kaldes hvert billede: f(dt, tid)
 };
 
@@ -126,7 +128,7 @@ export function lavVerden(lærred) {
   renderer.setAnimationLoop((nu) => {
     noterBillede(nu - sidst);
     // (aldrig negativ: efter en langsom start kan det første billedes tidsstempel være ældre end sidst, og så blev forsiden hvid)
-    const dt = Math.max(0, Math.min(0.05, (nu - sidst) / 1000));
+    const dt = verden.stille ? 0 : Math.max(0, Math.min(0.05, (nu - sidst) / 1000));
     sidst = nu;
     const tid = nu / 1000;
     for (const f of verden.opdateringer) f(dt, tid);
@@ -577,7 +579,7 @@ export function centrerVindue() {
   // Midten af "hullet" mellem panelerne skal være midten af billedet.
   // Vi tegner et større billede og viser kun et udsnit af det (setViewOffset).
   let r = { left: 0, top: 0, width: B, height: H };
-  if (verden.vindue) {
+  if (verden.vindue && !verden.helSkærm) {
     const b = verden.vindue.getBoundingClientRect();
     if (b.width > 10 && b.height > 10) r = b;
   }

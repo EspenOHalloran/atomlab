@@ -11,7 +11,7 @@ import { glød } from './faelles.js';
 import { LANDKORT } from '../data/landkort.js';
 import { dagIDag } from '../data/solbane.js';
 import { verden, LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
-import { hentBillede, lavHentebjælke, tonInd, billedEjer, vedFrigiv } from '../hentning.js';
+import { hentBillede, lavHentebjælke, tonInd, billedEjer, vedFrigiv, erForud } from '../hentning.js';
 import { iGrafikkort } from '../solsystem/kortkoe.js';
 
 const RAD = Math.PI / 180;
@@ -89,6 +89,8 @@ vedFrigiv((e) => {
   for (const [fil, h] of [...hentede]) if (h.ejere.delete(e) && !h.ejere.size) smid(fil, h);
 });
 const filerFor = (b, str) => (Array.isArray(b.navn) ? b.navn : [b.navn]).map((n) => (b.størrelse ? `${n}-${str}.jpg` : n));
+// Adresserne på billederne (introturen henter dem på forhånd, hentForud i js/hentning.js)
+export const billedAdresser = (nøgler) => nøgler.flatMap((n) => filerFor(BILLEDER[n], strFor(BILLEDER[n]))).map((f) => MAPPE + f);
 // Er billedet (eller listen) hentet før i den størrelse, der skal bruges? Så ses det med det samme (ingen toning).
 const iForvejen = (nøgle) => filerFor(BILLEDER[nøgle], strFor(BILLEDER[nøgle])).every((f) => færdige.has(f));
 // Henter et billede (eller en liste af billeder) og kalder sæt(t) med det, eller med null, hvis det ikke findes.
@@ -99,7 +101,7 @@ function hent(nøgle, sæt) {
   const samlet = (str) => Promise.all(filerFor(b, str).map((f) => hentFil(f, b.farve, b.kanaler, b.rolig)))
     .then((l) => (l.every(Boolean) ? (Array.isArray(b.navn) ? l : l[0]) : null));
   const str = strFor(b);
-  if (!b.størrelse || str === '2k' || iForvejen(nøgle)) return samlet(str).then(sæt);
+  if (!b.størrelse || str === '2k' || iForvejen(nøgle) || filerFor(b, str).every((f) => erForud(MAPPE + f))) return samlet(str).then(sæt);
   let stor = false;
   const lille = samlet('2k').then((t) => { if (!stor && t) sæt(t); return t; });
   return samlet(str).then(async (t) => {
@@ -551,7 +553,8 @@ export function lavJorden(radius, { hældning = 23.44 } = {}) {
 }
 
 // Månen. Den samme side vender altid mod Jorden (kald vend(jordPos) hvert billede).
-export function lavMånen(radius) {
+// kort: false henter ingen billeder (introturen, hvor Månen ikke ses)
+export function lavMånen(radius, { kort = true } = {}) {
   const gruppe = new THREE.Group();
   const materiale = new THREE.ShaderMaterial({
     uniforms: {
@@ -580,10 +583,10 @@ export function lavMånen(radius) {
   // Et rigtigt kort har Månens forside midt i billedet (u = 0,5). Det tegnede har den ved u = 0,25 (retningen +z i kuglen).
   husk(sidste.måne, u);
   const kortKlar = tonVedKort(kugle, u, 'måne');
-  hent('måne', (t) => { if (t) { u.kort.value = t; u.forskydU.value = 0.25; } kortKlar(Boolean(t)); });
+  if (kort) hent('måne', (t) => { if (t) { u.kort.value = t; u.forskydU.value = 0.25; } kortKlar(Boolean(t)); });
   let skarpt = false; // er 4k-højderne sat ind?
   const sætHøjde = (t) => { if (t) { u.hoejde.value = t; u.hoejdeTexel.value.copy(texel(t)); u.harHoejde.value = 1; } };
-  hent('måneHøjde', (t) => { if (!skarpt) sætHøjde(t); });
+  if (kort) hent('måneHøjde', (t) => { if (!skarpt) sætHøjde(t); });
   // Skarpere højder (4k, kun pc), når man er ved Månen. Kaldes igen uden at hente igen.
   let skarpBedt = false;
   function skarp() {

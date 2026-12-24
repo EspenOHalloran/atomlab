@@ -38,6 +38,7 @@ import { tagVentLiv, tagVentForløb } from './gaa.js';
 import { SKRIDT } from './data/liv/stige.js';
 import { NIVEAUER, NIVEAU_IDER, OPGAVER_LIV, HBB_START, BYG_TRIN, nyByggestreng, parGrund, PAR_TEKST } from './data/liv/opskriften.js';
 import { visSti } from './sti.js';
+import { introKører } from './introflag.js';
 
 export { OPGAVER_LIV };
 
@@ -369,7 +370,7 @@ function næsteNiveau(retning) {
 
 // Tjekker kameraets afstand: zoomet langt nok ind eller ud giver næste eller forrige trin
 function tjekZoom() {
-  if (overgang || verden.målAfstand != null || niveau === 'protein' || niveau === 'plade') return; // kun når man selv zoomer, og ikke i L2-L4
+  if (introKører() || overgang || verden.målAfstand != null || niveau === 'protein' || niveau === 'plade') return; // kun når man selv zoomer, og ikke i L2-L4
   if (kørerForløb()) {
     // I forløbet kan man kun zoome ind til det trin, forløbet venter på (og fra cellekernen direkte til stigen)
     const d = verden.kamera.position.distanceTo(verden.styring.target);
@@ -417,7 +418,7 @@ function opdater(dt, tid) {
   const d = verden.kamera.position.distanceTo(verden.styring.target);
   const [fra, til] = blandGrænser();
   // I forløbets trin 3 og 4 står kameraet tættere på, men atomerne skal ikke tone frem (kun trinene og bogstaverne)
-  const b = flTrin === 'par' || flTrin === 'byg' ? 1 : THREE.MathUtils.clamp((d - fra) / (til - fra), 0, 1);
+  const b = introKører() ? 0 : flTrin === 'par' || flTrin === 'byg' ? 1 : THREE.MathUtils.clamp((d - fra) / (til - fra), 0, 1);
   stige.sætBlanding(b * b * (3 - 2 * b));
   stige.opdater(dt, tid);
   for (const t of Object.values(tegninger)) if (t !== stige && t.gruppe.visible) t.opdater(dt);
@@ -835,6 +836,14 @@ export function visDel(id) {
   o3.stopLab(false);
   o4.stopLab(false);
   lp.start('genet');
+}
+
+// Introturens dør (js/introtur.js): DNA'ets atomer med det samme, uden toning. Kameraet er turens.
+export function tilIntro() {
+  gåTil('atomer', 'ind');
+  overgang = null;
+  for (const t of Object.values(tegninger)) { t.sætSynlighed(t === stige ? 1 : 0); t.gruppe.scale.setScalar(1); }
+  return {};
 }
 
 export function stopLiv() {

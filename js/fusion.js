@@ -16,6 +16,7 @@ import { stjerne } from './kosmos/faelles.js';
 import { lavTidsknap } from './pause.js';
 import { visLag, lavNæsteSkridt } from './lag.js';
 import { OPGAVER_FUSION } from './data/opgaver.js';
+import { introKører } from './introflag.js';
 
 const R_OVN = 12; // radius på det område, kernerne er i
 const RN = 0.3; // radius på en proton eller neutron
@@ -116,6 +117,7 @@ const tidUniform = { value: 0 };
 const hjælpM = new THREE.Matrix4();
 const hjælpV = new THREE.Vector3();
 const hjælpS = new THREE.Vector3();
+const hjælpQ = new THREE.Quaternion();
 
 function $(id) {
   return document.getElementById(id);
@@ -272,6 +274,7 @@ export function startFusion() {
   globalThis.atomlabMålerKontakter?.('Stjerneovnen', [{ navn: 'Plasmaet', til: true, skift: (til) => plasma.vis(til) }]);
   plasma.vis(true);
   opdaterPanel();
+  if (introKører()) return; // introturen (tilIntro nederst) stiller selv scenen op
   // Første gang: en kort rejse fra Solen udefra og ind i kernen. Bagefter (eller ellers) kommer guiden.
   if (!ROLIG && !harSetGuide('fusion-rejse')) startRejse();
   else ventPåGuide(1200);
@@ -281,7 +284,7 @@ export function startFusion() {
 const hulStørrelse = new ResizeObserver(() => {
   if (!aktiv) return;
   centrerVindue();
-  if (!rejse) passerTil(R_OVN * 0.85);
+  if (!rejse && !introKører()) passerTil(R_OVN * 0.85);
 });
 
 // Guiden starter lidt efter. Kun én ventende start ad gangen, så den ikke starter to gange, hvis man skifter hurtigt frem og tilbage.
@@ -925,7 +928,7 @@ function opdater(dt) {
   // Mens man sigter, går tiden langsomt, så målene ikke smutter. Pause stopper den helt.
   const sigter = Boolean(valgt && !demo && partikler.includes(valgt));
   sigteFaktor += ((sigter ? SIGTE_TEMPO : 1) - sigteFaktor) * (1 - Math.exp(-dt * 6));
-  if (aktiv && !rejse) verden.styring.autoRotate = !sigter && !pause.til;
+  if (aktiv && !rejse && !introKører()) verden.styring.autoRotate = !sigter && !pause.til;
   if (!pause.til) opdaterØjeblik(dt);
   // Fysikken regnes i små delskridt, så hurtige kerner ikke springer forbi hinanden
   const ialt = pause.til ? 0 : dt * tempo * sigteFaktor * øjeblikFaktor;
@@ -941,7 +944,7 @@ function opdater(dt) {
 function fysik(h) {
   const vth = termiskFart();
   for (const p of partikler) {
-    if (p.væk) continue;
+    if (p.væk || p.låst) continue; // (låst: introturen flytter den selv)
     const t = TYPER[p.type];
     if (p.kastet > 0) {
       p.kastet -= h;
@@ -999,7 +1002,7 @@ function fysik(h) {
       const b = partikler[j];
       if (b.væk) continue;
       // "Vis mig": de to kerner går lige igennem de andre, så de ikke bliver skubbet af kurs eller smelter sammen med en anden
-      if (Boolean(a.demo) !== Boolean(b.demo)) continue;
+      if (Boolean(a.demo) !== Boolean(b.demo) || a.låst || b.låst) continue;
       const tb = TYPER[b.type];
       const dx = a.pos.x - b.pos.x, dy = a.pos.y - b.pos.y, dz = a.pos.z - b.pos.z;
       const d2 = dx * dx + dy * dy + dz * dz;
@@ -1149,11 +1152,13 @@ function startØjeblik(sted, r, hoved, selv) {
   øjeblikLys = 1;
   // Partiklerne farer langsommere ud end ellers, så man kan følge dem med øjnene i slowmotion
   for (const slags of r.skyd) effekter.skyd(sted, new THREE.Vector3().randomDirection(), slags, slags === 'gamma' ? 16 : 11, 2.8);
-  effekter.glimt(sted, 7, HVID, 1.1);
-  effekter.glimt(sted, 4 + r.Q * 0.4, undefined, 2.2);
+  // (i introturen mindre og kortere: kameraet er tæt på, og den nye kerne skal ses, når teksten kommer)
+  const intro = introKører();
+  effekter.glimt(sted, intro ? 4 : 7, HVID, intro ? 0.7 : 1.1);
+  effekter.glimt(sted, intro ? 3.4 : 4 + r.Q * 0.4, undefined, intro ? 1.1 : 2.2);
   effekter.bølge(sted, 12 + r.Q * 0.5, RING_FARVE, 1.5);
   plasma.ring(sted, { styrke: ROLIG ? 0.25 : 0.6, radius: 34, varighed: 2.6 });
-  effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
+  if (!intro) effekter.tekst(sted.clone().add(new THREE.Vector3(0, 3, 0)), `+${r.Q.toLocaleString('da-DK')} MeV`, '#ffe066', 2.6, 3.2);
   if (!ROLIG) $('fusLangsom').classList.add('vist');
 }
 
@@ -1175,6 +1180,95 @@ function slutØjeblik() {
   øjeblik = null;
   øjeblikFaktor = 1;
   $('fusLangsom')?.classList.remove('vist');
+}
+
+// ---------- Introturens dør (js/introtur.js) ----------
+// Det indre af en gammel stjerne: heliumkerner i et hvidglødende plasma. Midt i billedet bliver tre af dem til carbon på faste
+// tidspunkter: to mødes (møde) og bliver til beryllium-8, og den tredje rammer (carbon). De andre kerner fylder kun billedet.
+export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
+  const gammelTemperatur = temperatur;
+  const stil = (T) => { temperatur = T; $('fusTempSkyder').value = T; opdaterTemperatur(); };
+  stil(45); // (plasmaets gyldne farve. Under 80 smelter de andre heliumkerner ikke selv sammen, så kun de tre gør det)
+  partikler = [];
+  valgt = null;
+  const NÆR = 3.5; // kameraet kommer forfra (z): så langt frem må de andre kerner være, ellers fylder én af dem det halve billede
+  for (let i = 0; i < 38; i++) {
+    const p = tilfældigSted();
+    p.setLength(Math.max(4.5, p.length()));
+    if (p.z > NÆR) p.z = -p.z;
+    nyPartikel('he4', p);
+  }
+  const helt = (type, pos) => Object.assign(nyPartikel(type, pos, new THREE.Vector3()), { låst: true, ny: 0, spin: 0.9 });
+  const VEJ = [[-6.5, 2.4, 1.2], [6.2, -2.0, -1.5], [3.2, 6.4, 2.5]].map((v) => new THREE.Vector3(...v));
+  const midt = new THREE.Vector3();
+  let kerner = VEJ.map((v) => helt('he4', v));
+  let trin = 0;
+  // Fra vejens start til midten (slutAfstand), hurtigere og hurtigere, i en svag bue
+  const flyt = (p, vej, u, slutAfstand) => {
+    const f = 1 - Math.min(1, u) ** 2.2;
+    p.pos.copy(vej).multiplyScalar(f).addScaledVector(hjælpV.copy(vej).normalize(), slutAfstand);
+    p.pos.applyAxisAngle(hjælpS.set(0.2, 0.3, 1).normalize(), f * 0.9);
+  };
+  // Fri plads om midten, set fra kameraet: de andre kerner glider ud til siden, så de aldrig dækker de tre (eller carbonkernen).
+  // Afstanden måles som i billedet (en kegle fra kameraet), så en kerne tæt på kameraet også er fri af midten.
+  const FRI = 2.5, FRI_BAG = 1.9; // hvor langt fra midten i billedet, foran og bagved (målt i midtens dybde)
+  const sigt = new THREE.Vector3(), side = new THREE.Vector3();
+  const gørPlads = (dt, t) => {
+    const kam = verden.kamera.position;
+    const D = sigt.copy(kam).negate().length();
+    sigt.divideScalar(D);
+    const styrke = Math.min(1, t / 3);
+    for (const p of partikler) {
+      if (p.låst) continue;
+      if (p.pos.z > NÆR && p.fart.z > 0) p.fart.z *= -1;
+      side.copy(p.pos).sub(kam);
+      const dybde = side.dot(sigt);
+      if (dybde < 0.5) continue;
+      side.addScaledVector(sigt, -dybde);
+      const ude = side.length() || 0.001;
+      const mangler = ((dybde < D ? FRI : FRI_BAG) * styrke * dybde) / D + TYPER[p.type].radius - ude;
+      if (mangler <= 0) continue;
+      side.divideScalar(ude);
+      p.pos.addScaledVector(side, Math.min(mangler, mangler * 4 * dt + 0.5 * dt));
+      const ind = p.fart.dot(side);
+      if (ind < 0) p.fart.addScaledVector(side, -ind);
+    }
+  };
+  return {
+    opdater(dt, t) {
+      gørPlads(dt, t);
+      for (const p of kerner) p.q.multiply(hjælpQ.setFromAxisAngle(p.akse, p.spin * dt));
+      if (trin === 0) {
+        flyt(kerner[0], VEJ[0], t / møde, 0.55);
+        flyt(kerner[1], VEJ[1], t / møde, 0.55);
+        if (t >= møde) {
+          trin = 1;
+          kerner[0].væk = kerner[1].væk = true;
+          kerner = [helt('be8', midt), kerner[2]];
+          kerner[0].levetid = Infinity;
+          effekter.glimt(midt, 2.6, new THREE.Color(1.7, 1.3, 2.2), 0.9);
+          effekter.bølge(midt, 5, new THREE.Color(1.6, 1.2, 2.2), 1.1);
+          lyd.fusion?.(1);
+        }
+      }
+      if (trin < 2) {
+        flyt(kerner.at(-1), VEJ[2], Math.max(0, t - carbon + 3.4) / 3.4, trin ? 0.7 : 2.4);
+        if (trin === 1 && t >= carbon) {
+          trin = 2;
+          for (const p of kerner) p.væk = true;
+          kerner = [helt('c12', midt)];
+          kerner[0].spin = 0.45;
+          startØjeblik(midt, REAKTIONER.at(-1), 'c12', false);
+          lyd.fusion?.(3);
+        }
+      }
+    },
+    slut() {
+      slutØjeblik();
+      stil(gammelTemperatur);
+      startForfra();
+    },
+  };
 }
 
 // ---------- Plasmaet (js/plasma.js) ----------
@@ -1311,7 +1405,7 @@ function tegn() {
       else nMesh.setMatrixAt(iN++, hjælpM);
     }
     gPos[i * 3] = p.pos.x; gPos[i * 3 + 1] = p.pos.y; gPos[i * 3 + 2] = p.pos.z;
-    farve.set(t.farve).multiplyScalar(p.kastet > 0 ? 1.4 : partnere?.has(p.type) && p !== valgt ? blink : 0.55);
+    farve.set(t.farve).multiplyScalar(p.kastet > 0 || p.låst ? 1.4 : partnere?.has(p.type) && p !== valgt ? blink : 0.55);
     gFarve[i * 3] = farve.r; gFarve[i * 3 + 1] = farve.g; gFarve[i * 3 + 2] = farve.b;
   });
   pMesh.count = ip;

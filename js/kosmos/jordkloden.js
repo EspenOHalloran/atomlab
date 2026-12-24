@@ -10,7 +10,8 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, passerTil } from '../scene3d.js';
 import { glød, skilt, skærTekstur } from './faelles.js';
-import { lavJorden, lavMånen, overflade } from './jorden.js';
+import { lavJorden, lavMånen, overflade, billedAdresser } from './jorden.js';
+import { introKører } from '../introflag.js';
 import { lavRejse } from '../solsystem/rejse.js';
 import { lavAnkomst } from '../solsystem/ankomst.js';
 import { SIDE, SIDER } from '../data/sider/jorden.js';
@@ -39,6 +40,7 @@ let startRetning = [0.3, 0.3, 1]; // kameraets retning, når Jorden åbnes (sæt
 
 export default {
   id: 'jorden',
+  introFiler: () => billedAdresser(['dag', 'nat', 'skyer', 'højde', 'hav']),
   navn: 'Jorden',
   ikon: '🌍',
   tåger: false, // vores eget solsystem: sort himmel med stjerner
@@ -72,7 +74,7 @@ export default {
     gruppe.add(system);
     const jR = JORD_R / S, mR = MÅNE_R / S;
     const jorden = lavJorden(jR, { hældning: hældningVed(d) });
-    const måneKlode = lavMånen(mR);
+    const måneKlode = lavMånen(mR, { kort: !introKører() });
     system.add(jorden.klode, måneKlode.måne);
     // Danmark: en lille gul prik, der drejer med Jorden
     const danmark = glød(0xffd166, jR * 0.06);
@@ -252,8 +254,38 @@ export default {
     }
     verden.opdateringer.add(hvertBilledeMedRejse);
 
+    // Introturens dør (js/introtur.js): Kameraet hænger bag Jorden på natsiden, og Solen bryder frem over kanten. Tidspunktet er fast
+    // (juleaften 2026 kl. 23 UTC), så Danmark og Europas byer ligger i mørket midt i billedet.
+    // afstand: jordradier fra midten. sol: Solens højde over kanten i grader ved start og slut. side: hvor langt til højre den står.
+    const intro = ({ sek = 8, afstand = 1.9, sol = [-3, 3.5], side = 9, op = 6 }) => {
+      ankomst.stop();
+      nu = Date.UTC(2026, 11, 24, 23, 0);
+      stil();
+      for (const o of [danmark, måneNavn, bane, måneKlode.måne]) o.visible = false;
+      ur.hidden = true;
+      const n = new THREE.Vector3(0, 1, 0).addScaledVector(solRetning, -solRetning.y).normalize(); // op på skærmen
+      const h = new THREE.Vector3().crossVectors(solRetning, n); // til højre på skærmen
+      const kant = Math.asin(1 / afstand);
+      const klar = () => kort.synlig.value > 0.99 && kort.harNat.value > 0 && kort.harSkyer.value > 0;
+      return {
+        kunSynligt: true,
+        klar: () => new Promise((r) => { const se = () => (klar() || !gruppe.parent ? r() : requestAnimationFrame(se)); se(); }),
+        opdater(dt, t) {
+          for (const o of [måneNavn, bane]) o.visible = false;
+          const u = t / sek, e = u < 1 ? u * u * (3 - 2 * u) * 0.5 + u * 0.5 : 1 + (u - 1) * 0.5;
+          const b = kant + (sol[0] + (sol[1] - sol[0]) * e) * RAD; // vinklen mellem Jordens midte og Solen
+          kamera.up.copy(n);
+          kamera.position.copy(solRetning).multiplyScalar(-Math.cos(b)).addScaledVector(n, Math.sin(b)).multiplyScalar(jR * afstand);
+          // Blikket: under Solen og til venstre for den, så kanten går hen over billedet
+          hjælp.copy(solRetning).addScaledVector(n, -Math.tan(op * RAD)).addScaledVector(h, -Math.tan(side * RAD)).normalize();
+          orbit.target.copy(kamera.position).addScaledVector(hjælp, jR);
+        },
+      };
+    };
+
     return {
       styring,
+      intro,
       gåTil: (id) => flyv(id), // træet i listen (js/faenomenskaerm.js): 'jorden' eller 'månen'
       sted: () => ved,
       hurtig: 'tiden går ca. 800 gange hurtigere',

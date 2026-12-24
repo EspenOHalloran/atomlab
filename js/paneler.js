@@ -18,6 +18,7 @@
 import { centrerVindue, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { holdPiller } from './beskeder.js';
+import { introKører } from './introflag.js';
 
 const NØGLE = 'atomlabPaneler';
 // De skærme, der har et panel til venstre, 3D-billedet i midten og et panel til højre.
@@ -152,6 +153,7 @@ export function skiftPanel(id, side) {
 // docs/plan-mindre-paa-skaermen.md, M2). Fanen ved kanten henter det med ét tryk, og valget huskes som før.
 // nøgle: øvelsen, der huskes under først i atomlabPaneler, så det kun sker én gang.
 export function foldFørsteGang(id, side, nøgle) {
+  if (introKører()) return; // (introturen er ikke "første gang": panelerne ses ikke, og intet gemmes)
   // Starter panelet foldet, og er det åbent nu, har man selv åbnet det
   if (!SKÆRME[id] || (side === 'højre' && FOLDET_START.has(id) && nøgle !== 'start')) return;
   const v = valg(id);
@@ -291,7 +293,7 @@ export function lavPaneler() {
   // G slår "Kun grafik" til og fra, og Esc henter panelerne tilbage (men ikke, mens man skriver noget)
   addEventListener('keydown', (h) => {
     // (på Kosmos' forside er der ingen paneler at skjule)
-    if (!aktiv || document.getElementById(aktiv).classList.contains('kun-forside') || h.ctrlKey || h.metaKey || h.altKey || h.target.closest?.('input, textarea, select')) return;
+    if (!aktiv || introKører() || document.getElementById(aktiv).classList.contains('kun-forside') || h.ctrlKey || h.metaKey || h.altKey || h.target.closest?.('input, textarea, select')) return;
     if (document.querySelector('.overlag:not(.skjult)')) return;
     if (h.key === 'g' || h.key === 'G') skiftKunGrafik(aktiv);
     else if (h.key === 'Escape' && valg(aktiv).kunGrafik) skiftKunGrafik(aktiv, false);

@@ -112,7 +112,7 @@ export const FAKTA = {
   Rf: { ...SUPERTUNG, opdaget: 1964, af: 'forskere i Dubna og Berkeley', navn: 'Efter Ernest Rutherford, der opdagede atomkernen.' },
   Db: { ...SUPERTUNG, opdaget: 1968, af: 'forskere i Dubna og Berkeley', navn: 'Efter byen Dubna i Rusland.' },
   Sg: { ...SUPERTUNG, opdaget: 1974, af: 'Albert Ghiorso m.fl.', navn: 'Efter Glenn Seaborg. Han var den første, der fik et grundstof opkaldt efter sig, mens han levede.' },
-  Bh: { ...SUPERTUNG, opdaget: 1981, af: 'Peter Armbruster og Gottfried Münzenberg i Darmstadt', navn: 'Efter danskeren Niels Bohr!' },
+  Bh: { ...SUPERTUNG, opdaget: 1981, af: 'Peter Armbruster og Gottfried Münzenberg i Darmstadt', navn: 'Efter danskeren Niels Bohr! <button class="side-knap" data-gaa="opdagelser:bohr">Læs Bohrs bog ›</button>' },
   Hs: { ...SUPERTUNG, opdaget: 1984, af: 'forskere i Darmstadt', navn: 'Efter Hessen i Tyskland.' },
   Mt: { ...SUPERTUNG, opdaget: 1982, af: 'forskere i Darmstadt', navn: 'Efter Lise Meitner, der var med til at forklare fission.' },
   Ds: { ...SUPERTUNG, opdaget: 1994, af: 'forskere i Darmstadt', navn: 'Efter byen Darmstadt.' },

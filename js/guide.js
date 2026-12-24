@@ -10,6 +10,7 @@
 import { lyd } from './lyd.js';
 import { holdPiller } from './beskeder.js';
 import { ROLIG } from './scene3d.js';
+import { introKører } from './introflag.js';
 
 const NØGLE = 'atomlabGuide';
 let kører = null; // { id, trin, nr, ventet }
@@ -31,6 +32,7 @@ export function harSetGuide(id) {
 
 // Husk, at man har set noget, der kun skal vises første gang (fx rejsen ind i Solen)
 export function markérSet(id) {
+  if (introKører()) return;
   gemSet(id);
 }
 
@@ -46,6 +48,7 @@ function gemSet(id) {
 
 // Viser guiden. Har man set den før, sker der intet, medmindre igen er true.
 export function startGuide(id, trin, { igen = false } = {}) {
+  if (introKører()) return false;
   if (!igen && harSetGuide(id)) return false;
   stopGuide();
   lavElementer();

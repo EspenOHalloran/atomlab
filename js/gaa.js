@@ -89,6 +89,14 @@ export function tagVentStrøm() {
   return id;
 }
 
+// Det, Lys og farver skal åbne, når den starter (fra en knap data-gaa="lys:trin", Bohrs bog): 'trin' er "Elektronens trin"
+let ventLys = null;
+export function tagVentLys() {
+  const id = ventLys;
+  ventLys = null;
+  return id;
+}
+
 // Har et link valgt et fænomen på skærmen (åbnFænomen med id)? Glemmes, når det er hentet.
 export function tagVentFænomen(skærm) {
   const ja = ventFænomen === skærm;
@@ -178,9 +186,10 @@ document.addEventListener('click', (h) => {
     location.hash = '#begyndelsen';
     return;
   }
-  // Lys og farver i Elektricitet (data-gaa="lys", fx fra Ordbogen)
+  // Lys og farver i Elektricitet (data-gaa="lys", fx fra Ordbogen, eller "lys:trin", "Elektronens trin")
   if (skærm === 'lys') {
     lyd.klik();
+    ventLys = id ?? null;
     location.hash = '#lys';
     return;
   }

@@ -866,6 +866,7 @@ export const OM = {
       'I 1917 satte han et ekstra led, Λ (lambda), ind i ligningen, så universet kunne stå stille. Da man fandt ud af, at universet udvider sig, droppede han det igen. At han kaldte det "min største brøler", kender vi kun fra andre, især fysikeren George Gamow. Det står ikke i hans egne tekster. I dag er Λ med igen, fordi universet udvider sig hurtigere og hurtigere.',
       // Faktafilen afsnit 5 (Hilbert) og afsnit 4 (25. november 1915)
       'Han lagde feltligningen frem for akademiet i Berlin den 25. november 1915, ti år efter artiklen om tiden.',
+      { tekst: 'Han og hans ven Niels Bohr var uenige om kvantefysikken resten af livet.', gaa: 'opdagelser:bohr:vennen', knap: 'Vennen i København' },
     ],
   },
   ærligt: {
