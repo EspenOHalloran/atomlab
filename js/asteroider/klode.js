@@ -79,6 +79,7 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
   const hent2 = { kort: false, højde: false, net: 0 };
   let gammel = null; // kloden, man kommer fra (som k), til den er for lille til at ses
   let nr = 0; // hver klode har sin egen ejer til billederne
+  let rest = null; // grader, kloden må dreje endnu, før den er stille (turen, så pletten ikke drejer ind i natten), eller null
 
   // ---------- Dawns vej (AU, i system) og Dawn ----------
   const HALE = 290; // (hver 10. dag fra 2007 til 2015)
@@ -415,7 +416,26 @@ export function lavKloder({ verden, system, gruppe, vindue, tekst, dyk, passer }
     prikAU,
     fraAU, // Vestas plads på vej til Ceres
     // Kloden drejer, når tiden går (ikke ved et sted eller på vej til et)
-    drej(dt) { if (id && !sted && !næste && !(påVej && VALG[id].vend)) fase += (360 / VALG[id].omgang) * dt; },
+    drej(dt) {
+      if (!id || sted || næste || (påVej && VALG[id].vend)) return;
+      const d = (360 / VALG[id].omgang) * dt * (rest == null ? 1 : klem(rest / 14));
+      fase += d;
+      if (rest != null) rest = Math.max(0, rest - d);
+    },
+    begræns(grader) { rest = grader; },
+    // Turen (A4): kloden i scenen (km fra midten), et sted på den (km, systemets retninger) og vinklen fra kameraet til sydpolen
+    get rod() { return k?.rod ?? null; },
+    stedKm: (s, ud) => punktKm(STEDER[s], ud),
+    sydVinkel() { sætDrejning(); const p = h2.set(0, -1, 0).applyQuaternion(drejning); return Math.acos(klem(p.dot(dyk.kamAU(h).sub(k.V).normalize()), -1, 1)) / GRAD; },
+    // Sydpolen (AU). Er den på den anden side, er det punktet ved klodens kant i den retning (falsk)
+    sydpol(ud) {
+      punktKm({ bredde: -89.9, længde: 0 }, ud);
+      const mod = h2.copy(ud).normalize(), kam = dyk.kamAU(h).sub(k.V).multiplyScalar(AU_KM);
+      const synlig = p3.copy(kam).sub(ud).normalize().dot(mod) > 0.05;
+      if (!synlig) { kam.normalize(); ud.copy(mod).addScaledVector(kam, -mod.dot(kam)).normalize().multiplyScalar(KLODER[id].radius * 0.98); }
+      ud.divideScalar(AU_KM).add(k.V);
+      return synlig;
+    },
     // Et sted på kloden (AU), og om det vender mod kameraet
     stedAU(s, ud) { punktKm(STEDER[s], ud); const mod = h2.copy(ud).normalize(), v = dyk.kamAU(h).sub(k.V).multiplyScalar(AU_KM).sub(ud).normalize().dot(mod); ud.divideScalar(AU_KM).add(k.V); return v > 0.05; },
     stop() { ryd(); skilt.remove(); },

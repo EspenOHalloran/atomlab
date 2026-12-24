@@ -953,6 +953,11 @@ export const ORDBOG = [
     tekst: 'Et bredt bælte mellem Mars og Jupiter, hvor de fleste asteroider (små klippekloder) går rundt om Solen. Der er millioner af dem, men der er langt imellem dem. Alle tilsammen vejer mindre end Månen.',
   },
   {
+    id: 'meteorit', ord: 'Meteorit',
+    former: ['meteorit', 'meteoritten', 'meteoritter', 'meteoritterne'],
+    tekst: 'En sten fra rummet, der er faldet ned på Jorden. Lysstriben på himlen, mens den falder, hedder en meteor. De fleste meteoritter er stumper af asteroider, og nogle få kommer fra Månen og Mars.',
+  },
+  {
     id: 'kuiperbaelte', ord: 'Kuiperbælte',
     former: ['kuiperbælte', 'kuiperbæltet'],
     tekst: 'Et bælte af iskolde småkloder uden for Neptuns bane, ca. 30 til 50 gange så langt fra Solen som Jorden. Pluto er en af de største. Nogle kometer kommer derfra.',
