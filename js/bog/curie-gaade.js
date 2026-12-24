@@ -632,7 +632,10 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     const venter = Boolean(an) && !['mål', 'find'].includes(an.slags), fokus = knapper.contains(document.activeElement);
     knapper.classList.toggle('venter', venter);
     knapper.inert = venter;
-    const liste = muligt(j).map(([n, i = 0]) => {
+    const m = muligt(j), side = $('.tg-side');
+    side.classList.toggle('cg-to', m.length === 2); // mindre plads til linjen på en telefon på langs
+    side.classList.toggle('cg-tre', m.length > 2);
+    const liste = m.map(([n, i = 0]) => {
       const id = n === 'find' ? j.hylde[i] : TRIN[j.trin].del[i]?.id;
       const t = n === 'mål' || n === 'følg' ? T.glas[id][n] : n === 'find' ? T.glas[id].hylde : KNAP[n]();
       const stille = n === 'mål' || n === 'find' || n === 'følg' || n === 'tilbage' || n === 'læg' || n === 'streg';
