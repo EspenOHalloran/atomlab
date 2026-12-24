@@ -31,6 +31,7 @@ import { DYK_GLSL, dykUniforms } from './baelte.js';
 import { pladsAf, dagFraEpoke } from '../data/asteroider/baner.js';
 import { lavNærfelt, nærmeste as nærmesteIFelt, AU_KM, afstandTekst, afstandDele, tilfældig, dFraH } from '../data/asteroider/klipper.js';
 import { lavRytme, sætLevende } from '../data/levende-tal.js';
+import { lyd } from '../lyd.js';
 
 const GRAD = Math.PI / 180;
 export const HIMMEL = 1500; // scenens enheder: længere væk tegnes på en kugle med denne radius
@@ -179,14 +180,18 @@ function klippeTekstur(nr, B = TEST_HURTIG ? 64 : LAV_KVALITET ? 256 : 512) {
 }
 
 // ---------- Prikkerne for de nære klipper (samme regel som bæltets, DYK_GLSL) ----------
+// Mens kameraet flyver, trækkes hver prik ud til en stribe (som på et foto med lukkertiden LUKKER). Der kommer ikke flere prikker
+const LUKKER = 0.05; // s
+const MAKS_STRIBE = LAV_KVALITET ? 40 : 90; // px
 const PRIK_V = /* glsl */ `
 attribute float aH; attribute float aMaal;
 uniform float uPx, uMaksPx, uLys, uFelt, uMaalLys, uR, uMaalR;
-uniform vec3 uSolV;
-varying vec3 vFarve; varying float vStr;
+uniform vec3 uSolV; uniform vec3 uFart; uniform vec2 uSkaerm; uniform float uMaksStribe;
+varying vec3 vFarve; varying float vStr; varying vec2 vStribe;
 ${DYK_GLSL}
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec4 mvFoer = vec4(mv.xyz + uFart, 1.0); // where the dot was, one exposure ago
   float d = length(mv.xyz);
   // the target's dot in front of the rock's own (tiny, dark) shape, so the shape does not hide it
   if (aMaal > 0.5) mv.xyz *= max(0.0, 1.0 - uMaalR / max(d, 1e-12));
@@ -195,14 +200,34 @@ void main() {
   float s = sl.x, lys = sl.y;
   if (aMaal > 0.5) { s = max(s, 2.6 * (1.0 - uOeje)); lys *= uMaalLys; } else lys *= uFelt;
   vStr = clamp(s, 1.0, uMaksPx) * uPx;
-  gl_PointSize = vStr;
   vFarve = mix(vec3(0.95, 0.86, 0.74), vec3(1.0), 0.5 * uOeje) * lys * uLys;
+  // Motion streak: the sprite grows to hold the way the dot moved on the screen, and the light is spread along it
+  vStribe = vec2(0.0);
+  vec4 foer = projectionMatrix * himmel(mvFoer);
+  if (aMaal < 0.5 && dot(uFart, uFart) > 0.0 && gl_Position.w > 0.0 && foer.w > 0.0) {
+    vec2 vej = (foer.xy / foer.w - gl_Position.xy / gl_Position.w) * 0.5 * uSkaerm;
+    float l = length(vej);
+    if (l > 0.6 * vStr) {
+      vStribe = vej * min(1.0, uMaksStribe / l);
+      gl_Position.xy += vStribe / uSkaerm * gl_Position.w;
+      vFarve *= mix(1.0, 0.62, smoothstep(0.0, 12.0 * uPx, l));
+    }
+  }
+  gl_PointSize = vStr + length(vStribe);
 }`;
 const PRIK_F = /* glsl */ `
-varying vec3 vFarve; varying float vStr;
+varying vec3 vFarve; varying float vStr; varying vec2 vStribe;
 void main() {
   float a = 1.0;
-  if (vStr > 2.2) { vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard; a = 1.0 - d * 2.8; }
+  float l = length(vStribe);
+  if (l > 0.0) {
+    // a capsule from the dot (bright) back to where it was (dark). gl_PointCoord has y down
+    vec2 c = (gl_PointCoord - 0.5) * vec2(1.0, -1.0) * (vStr + l) + 0.5 * vStribe;
+    float t = clamp(dot(c, vStribe) / (l * l), 0.0, 1.0);
+    float r = length(c - vStribe * t) / max(0.5 * vStr, 0.9);
+    if (r > 1.0) discard;
+    a = (1.0 - 0.7 * r * r) * (1.0 - 0.85 * t);
+  } else if (vStr > 2.2) { vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard; a = 1.0 - d * 2.8; }
   gl_FragColor = vec4(vFarve * a, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -236,6 +261,8 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
   const målT = new THREE.Vector3(); // målet (AU)
   const feltQ = new THREE.Quaternion(); // fra feltets retninger (km) til programmets
   const feltAU = new Float64Array(felt.antal * 3); // klippernes plads (AU), regnet ved starten
+  const kamFørAU = new THREE.Vector3(); // kameraets plads i sidste billede (striberne)
+  let kamFør = false;
   const nær = new THREE.Group();
   nær.visible = false;
   gruppe.add(nær);
@@ -243,6 +270,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     uniforms: {
       ...u, uPx: { value: verden.renderer.getPixelRatio() }, uMaksPx: { value: MAKS_PX }, uLys: { value: 0.55 },
       uFelt: { value: 0 }, uMaalLys: { value: 0 }, uR: { value: RING_AU }, uMaalR: { value: 0 }, uSolV: { value: new THREE.Vector3() },
+      uFart: { value: new THREE.Vector3() }, uSkaerm: { value: new THREE.Vector2(1, 1) }, uMaksStribe: { value: 0 },
     },
     vertexShader: PRIK_V, fragmentShader: PRIK_F, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
@@ -562,6 +590,7 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     nær.visible = true;
     tællerRytme.nulstil(); tællerTrin = -1;
     if (ROLIG) tonTil(() => { ned.t = ned.T; kørNed(0); });
+    else lyd.sus(ned.T * 0.6, 0.09); // et svagt sus, der stiger, mens prikkerne fejer forbi
   }
   function kørNed(dt) {
     ned.t = Math.min(ned.T, ned.t + dt);
@@ -679,6 +708,16 @@ export function lavDyk({ verden, system, gruppe, vindue, tekst, ringAU, kanDykke
     // De nære klipper toner ind, når kameraet er inde i feltet (under ca. 0,3 AU fra målet)
     const ind = aktiv && !besøg ? 1 - THREE.MathUtils.smoothstep(wNu, 0.2, 0.32) : 0;
     prikMat.uniforms.uFelt.value = ind;
+    // Striberne: hvor langt kameraet er fløjet i lukkertiden (LUKKER s), i kameraets retninger og scenens enheder
+    const fart = prikMat.uniforms.uFart.value;
+    kamAU(hv);
+    if (ind > 0 && dt > 0 && kamFør && !ROLIG) {
+      fart.copy(hv).sub(kamFørAU).multiplyScalar((k * LUKKER) / dt).applyQuaternion(Q).applyQuaternion(hv4.copy(kamera.quaternion).invert());
+      verden.renderer.getDrawingBufferSize(prikMat.uniforms.uSkaerm.value);
+      prikMat.uniforms.uMaksStribe.value = MAKS_STRIBE * verden.renderer.getPixelRatio();
+    } else fart.set(0, 0, 0);
+    kamFørAU.copy(hv);
+    kamFør = ind > 0;
     // Klippen: en form, når den er over ca. 0,6 pixel i radius, og prikken toner væk, når formen er over 2 pixel
     let rPx = 0;
     if (aktiv && klippe && !besøg) {

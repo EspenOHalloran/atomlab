@@ -4072,7 +4072,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .ab-ramme-titel { text-align: center; font-weight: 600; }
 #solsystem .ab-ramme-navne { display: flex; justify-content: space-between; padding: 0 10% 0 18%; margin-top: auto; }
 #solsystem .ab-ramme-del { text-align: center; color: var(--gul); font-weight: 600; min-height: 1.3em; }
-#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, 10px); white-space: normal; max-width: 200px; text-align: center; display: block; }
+#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, 10px); white-space: normal; max-width: 200px; text-align: center; display: block; padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); }
 #solsystem .ob-navn.ab-flyver .ob-tekst { color: #ffe7a0; font-weight: 600; }
 #solsystem .ob-navn.ab-baeltet .ob-tekst { color: rgba(255, 220, 180, 0.9); }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-note { display: none; } #solsystem .ab-taeller { font-size: 14px; padding: 4px 10px; } #solsystem .ab-dato { font-size: 14px; } #solsystem .ab-tid { width: 310px; } }
@@ -4101,5 +4101,27 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @keyframes abDyk { from { transform: scale(0.85); opacity: 0.75; } to { transform: scale(1.12); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #solsystem .ab-dyk-ring { animation: none; } }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-afstand { font-size: 15px; padding: 4px 10px; } #solsystem .ab-dyk { width: 44px; height: 44px; margin: -22px 0 0 -22px; } }
+/* Asteroidebæltets tur (js/asteroider/tur.js, A4): skinnen under scenen, ringen om pletten på Ceres, sydpolen, slagets skilt og lupen */
+#solsystem .ab-skinne { width: min(420px, calc(100% - 32px)); box-sizing: border-box; padding: 4px 14px 7px; margin-bottom: 6px; border-radius: 14px; background: rgba(8, 12, 28, 0.78); border: 1px solid var(--panel-kant); pointer-events: auto; }
+#solsystem .ab-skinne[hidden], #solsystem .ab-lupe[hidden] { display: none; }
+#solsystem .ab-skinne:not([hidden]) ~ .ab-tid { display: none; } /* skinnen står alene, mens man trækker */
+#solsystem .ab-skinne > div { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #ffe9a8; }
+#solsystem .ab-skinne input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: linear-gradient(rgba(255, 212, 59, 0.4), rgba(255, 212, 59, 0.4)) center / 100% 4px no-repeat; cursor: grab; touch-action: none; }
+#solsystem .ab-skinne input:active { cursor: grabbing; }
+#solsystem .ab-skinne input::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--gul); background: rgba(8, 12, 28, 0.9); box-shadow: 0 0 12px rgba(255, 212, 59, 0.6); }
+#solsystem .ab-skinne input::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--gul); background: rgba(8, 12, 28, 0.9); box-shadow: 0 0 12px rgba(255, 212, 59, 0.6); }
+#solsystem .ab-skinne input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
+#solsystem .ab-plet::before { content: ''; position: absolute; inset: -36px; border-radius: 50%; } /* målet er 60 px til hver side */
+#solsystem .ab-syd .ob-ring { border: 3px solid var(--gul); width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 12px rgba(255, 212, 59, 0.6); box-sizing: border-box; }
+#solsystem .ob-navn.ab-syd.over .ob-tekst { bottom: 25px; color: #ffe9a8; font-weight: 700; }
+#solsystem .ab-slag { font-size: 14px; width: auto; }
+#solsystem .ab-lupe { position: absolute; bottom: 10px; z-index: 2; width: 216px; pointer-events: none; animation: abLupe 0.45s ease-out; transform-origin: 60% 0; }
+#solsystem .ab-lupe canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7); }
+#solsystem .ab-lupe p { margin: 5px 0 0; padding: 3px 8px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); font-size: 12px; line-height: 1.3; text-align: center; color: rgba(225, 233, 255, 0.9); }
+#solsystem .ab-lupe-streg { position: absolute; left: 0; top: 0; height: 2px; margin-top: -1px; z-index: 1; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(200, 225, 255, 0.85), rgba(255, 255, 255, 0.25)); pointer-events: none; }
+#solsystem .ab-lupe-streg[hidden] { display: none; }
+@keyframes abLupe { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #solsystem .ab-lupe { animation: none; } }
+@media (max-width: 560px), (max-height: 500px) { #solsystem .ab-lupe { width: 168px; bottom: 6px; } #solsystem .ab-lupe p { font-size: 11px; } #solsystem .ab-skinne { padding: 0 10px 4px; } }
 #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; } /* Tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
 @media (max-height: 500px) and (orientation: landscape) { #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 2; } }

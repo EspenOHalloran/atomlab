@@ -55,6 +55,7 @@ export const SIDE = {
 // og i js/data/asteroider/klipper.js.
 const ÆRLIGT_INDE = '<p><b>Klipperne tæt på</b> er tegnet af os, med lige så langt imellem som i den tætteste del af bæltet (regnet ud fra NASA\'s skøn på 1,1-1,9 millioner klipper over 1 km). Kun de største klipper, prikkerne langt væk, har deres rigtige baner her. Formen på klippen er gættet.</p>'
   + '<p><b>Prikkerne</b> er tegnet langt større, end klipperne er, så du kan se dem. Jo tættere du kommer, jo mindre bliver de tegnet, til klippen til sidst har sin rigtige størrelse. "Som øjet ser" viser kun det, der er lyst nok til, at øjet kan se det.</p>'
+  + '<p><b>Striberne</b>, når du dykker ind, er tegnet som på et foto, hvor linsen har været åben et kort øjeblik. Man ville også flyve meget længere tid.</p>'
   + '<p><b>Tiden</b> står stille, og klippen drejer meget hurtigere, end den ville.</p>';
 
 // Vesta og Ceres og stederne på dem (A3b og A3c). Tallene står i docs/fakta-asteroidebaeltet.md, afsnit 3, 4 og 11 (V, D og F).
@@ -101,8 +102,8 @@ export const SIDER = {
     ærligt: ÆRLIGT_INDE,
   },
   hullerne: {
-    tal: [['Det største hul', '2,5 AU fra Solen'], ['Takten dér', '3 omgange for hver af Jupiters']], // B10, B11
-    kort: 'Her er klipperne sorteret efter, hvor store deres baner er. Så kommer der mørke ringe frem, hvor der næsten ingen klipper er. Ved det største hul går en klippe 3 gange rundt om Solen, mens Jupiter går 1 gang.',
+    tal: [['Et tydeligt hul', '2,5 AU fra Solen'], ['Takten dér', '3 omgange for hver af Jupiters']], // B10, B11
+    kort: 'Her er klipperne sorteret efter, hvor store deres baner er. Så kommer der mørke ringe frem, hvor der næsten ingen klipper er. Ved et af de tydeligste huller går en klippe 3 gange rundt om Solen, mens Jupiter går 1 gang.',
     emner: [
       {
         titel: 'Hvordan tømmer Jupiter hullerne?',
@@ -117,7 +118,7 @@ export const SIDER = {
       {
         titel: 'Hvorfor blev der ingen planet her?',
         // B15 (hovedideen), B2
-        tekst: '<p>Jupiter blev tung meget tidligt. Dens træk fik klipperne her til at fare så hurtigt, at de knustes, når de stødte sammen, i stedet for at klæbe sammen. Og det meste blev slynget væk. I dag vejer hele bæltet kun ca. 3 % af Månen.</p>',
+        tekst: '<p>Jupiter blev tung meget tidligt. Dens træk fik klipperne her til at fare så hurtigt, at de knustes, når de stødte sammen, i stedet for at klæbe sammen. Og mange af dem blev slynget væk. I dag vejer hele bæltet kun ca. 3 % af Månen.</p>',
       },
     ],
     videre: [sted('asteroider', 'Hele bæltet')],
@@ -325,7 +326,7 @@ Object.assign(SIDER, {
       {
         titel: 'Er der stadig vand dernede?',
         // C12, G8 (salt sænker frysepunktet)
-        tekst: '<p>Der kan stadig være flydende saltvand dernede. Noget af saltet har vand i sig, og heroppe burde det vand forsvinde på nogle hundrede år. Når det stadig er der, må saltet være kommet op for nylig.</p>'
+        tekst: '<p>Der kan stadig være flydende saltvand dernede. Noget af saltet har vand i sig, og heroppe burde det vand forsvinde på højst nogle hundrede år. Når det stadig er der, må saltet være kommet op for nylig.</p>'
           + '<p>Salt gør, at vand først fryser, når det er meget koldere end 0 °C. Det er derfor, man strør salt på vejene om vinteren.</p>',
       },
     ],
@@ -373,11 +374,12 @@ export const TEKST = {
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
   tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
-  ramme: 'Samme skala: Månen og kuglen',
+  ramme: 'Samme skala',
   månen: 'Månen',
   kuglen: 'Kuglen',
   samleDele: ['1. Ceres', '2. + Vesta, Pallas og Hygiea', '3. + alle de andre'],
   samletSlut: 'Hele bæltet: ca. en tredjedel så bred som Månen',
+  samletKort: 'Hele bæltet', // (når rammen er lille)
   saml: '🌑 Saml dem alle',
   tilbage: '↩ Sæt dem tilbage',
   // Ved hullerne, når klipperne er sorteret (B10, B11)
@@ -413,6 +415,18 @@ export const TEKST = {
   noteSted: 'Kloden er drejet, så Solen står lavt over stedet',
   stedSkilte: { rheasilvia: 'Rheasilvia: ca. 500 km', toppen: 'Toppen: over 20 km høj', marcia: 'Marcia: 68 km', calpurnia: 'Calpurnia: 50 km', minucia: 'Minucia: 23 km', occator: 'Occator: 92 km', cerealia: 'Salt', ahuna: 'Ahuna Mons: ca. 4 km højt' },
   skilteVed: { rheasilvia: ['rheasilvia', 'toppen'], toppen: ['toppen'], snemanden: ['marcia', 'calpurnia', 'minucia'], occator: ['cerealia'], ahuna: ['ahuna'] },
+  // Turen (A4): skinnen, takten, ringene, slaget på Vesta og lupen under Occator (V5-V6, C10-C12)
+  samlTur: 'Saml dem alle',
+  skinne: { navn: 'Sortér efter banens størrelse', fra: 'Som de er nu', til: 'Efter banens størrelse' },
+  taktFartTur: '8 måneder i sekundet',
+  trækker: 'Jupiter trækker her',
+  sammeSted: 'Samme sted igen!',
+  sydpolen: 'Sydpolen',
+  pletRing: 'Den lyse plet',
+  slaget: 'Se slaget',
+  slagetTegnet: 'Slaget er tegnet. Ingen så det ske.',
+  underOccator: 'Se under krateret',
+  lupe: { titel: 'Et snit ned under krateret Occator: Saltvand ca. 40 km nede siver op gennem revner og bliver til salt', salt: 'Salt', saltvand: 'Saltvand', dybde: ['ca.', '40 km'], note: 'Tegnet efter Dawns målinger. Ingen har set saltvandet.' },
   noteInde: 'Prikkerne er tegnet langt større, end klipperne er',
   noteØje: 'Som øjet ser: kun det, der er lyst nok til øjet',
 };

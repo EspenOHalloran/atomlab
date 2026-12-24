@@ -21,7 +21,7 @@ const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', '
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
 const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 32; // rettes, når der kommer en ny tur
+const ANTAL_TURE = 33; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
@@ -261,6 +261,9 @@ for (const [navn, opts] of størrelser) {
   // Kun turens eget billede står i vinduet bagefter (det forrige må ikke blive stående midt i, mens det toner ud)
   const midtI = await p.evaluate(() => [...document.querySelectorAll('.verden-ture img')].filter((x) => !x.style.transform || Math.abs(parseFloat(x.style.transform.slice(11))) < 5).map((x) => x.getAttribute('src')));
   tjek(`${navn}: ... og kun dens billede står midt i vinduet`, midtI.length === 1 && midtI[0] === o.billede, midtI.join());
+  // På en langsom enhed er hvert billede 0,05 s. 72 af dem giver 3,599999999999995 s, og så må båndet ikke søge efter et billede efter det sidste
+  const langsom = await p.evaluate(async () => { const T = await import('/js/turekort.js'); document.querySelector('[data-ture="overrask"]').click(); try { for (let i = 0; i < 73; i++) T.opdaterTure(0.05, 0, 1.6); return T.tureTest().løber ? 'løber stadig' : ''; } catch (e) { return e.message; } });
+  tjek(`${navn}: "Overrask mig" lander også, når hvert billede tager 0,05 s`, langsom === '', langsom);
   // Går man fra menuen midt i det, er det stoppet, når man kommer igen
   await p.click('[data-ture="overrask"]');
   await p.evaluate(() => { document.querySelector('.tur-start').click(); });
