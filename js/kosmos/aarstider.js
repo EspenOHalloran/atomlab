@@ -26,7 +26,7 @@ const OMGANG = Math.PI * 2;
 // skub = [øst, nord]: navnet flyttes lidt, så Danmark og N ikke står oven i hinanden. Kun Danmark og Australien står i scenen.
 const STEDER = [
   { navn: 'Danmark', by: 'København', bredde: 55.68, længde: 12.57, farve: '#ffd166', skub: [0.55, -0.2], iScenen: true },
-  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0.3], iScenen: true },
+  { navn: 'Australien', by: 'Sydney', bredde: -33.87, længde: 151.21, farve: '#7ee0ff', skub: [0, 0.62], iScenen: true },
   { navn: 'Ækvator', by: 'Singapore', bredde: 1.35, længde: 103.82, farve: '#9dff9d' },
   { navn: 'Nordgrønland', by: 'Ilulissat', bredde: 69.22, længde: -51.1, farve: '#ff9de2' },
 ];
@@ -125,6 +125,7 @@ export default {
     videre: [sted('jorden', 'Jorden lige nu'), gå('solsystem:formoerkelser', 'Formørkelser')],
     nørd: `
       <p><b>Jævndøgn og solhverv:</b> Ved jævndøgn (ca. 20. marts og 23. september) står Solen lige over ækvator, og dag og nat er næsten lige lange overalt. Ved solhverv (ca. 21. juni og 21. december) står Solen længst mod nord eller syd, og dagen er længst eller kortest.</p>
+      <p><b>Middag</b> betyder her det tidspunkt, hvor Solen står højst. I København er det ca. kl. 13.10 på årets længste dag (fordi uret er stillet til sommertid) og ca. kl. 12.10 på den korteste.</p>
       <p><b>Polarcirklen</b> ligger ca. 66,6° nord for ækvator (90° minus 23,4°). Mellem den og Nordpolen er der mindst én dag om året, hvor Solen ikke går ned, og mindst én, hvor den ikke står op. (Lige ved cirklen snyder luften lidt: Den bøjer lyset, så man kan skimte Solen midt på dagen.) I Ilulissat i Grønland er der midnatssol i ca. to måneder (ca. 20. maj til 23. juli) og mørketid i ca. seks uger (ca. 30. november til 11. januar). Mørketid er ikke kulsort i Ilulissat: Midt på dagen er der tusmørke.</p>
       <p><b>Hvorfor er juli varmere end 21. juni?</b> Land og hav er længe om at blive varme og om at køle af igen. Derfor er det som regel varmest i juli og august og koldest i januar og februar, lidt efter solhverv.</p>
       <p><b>Lidt over 12 timer ved ækvator:</b> I Singapore er dagen mellem ca. 12 t 03 min og 12 t 12 min hele året. Den er lidt over 12 timer, fordi luften bøjer sollyset, så man kan se Solen et par minutter, før den egentlig er over horisonten, og et par minutter efter den er gået ned. Og dagen regnes fra Solens øverste kant.</p>`,
@@ -243,6 +244,7 @@ export default {
       dag = Number(skyder.value);
       glid = null;
       trukket = true;
+      efterTræk = tæt ? 0.6 : 0;
       if (!selv) {
         selv = true;
         if (tæt) stilKamera();
@@ -286,6 +288,7 @@ export default {
     let rudeNøgle = '';
     let rudeTid = 0;
     let rørt = false; // man har selv drejet eller zoomet
+    let efterTræk = 0; // sekunder, til billedet passes ind igen, når man har trukket i datoen tæt på
     let solAz = 0; // Solens retning sidst (når man trækker, drejer kameraet med den)
     const NUL = new THREE.Vector3();
     const base = () => (tæt ? jord.position : NUL);
@@ -324,7 +327,7 @@ export default {
       let bedst = null;
       const prøv = (az, el, ting) => {
         for (const rude of ruder) {
-          const p = pasIRude(ting, az, el, rude, forbudt);
+          const p = pasIRude(ting, az, el, rude, forbudt, bedst ? { ...bedst, loft: bedst.pris } : undefined);
           if (!Number.isFinite(p.afstand)) continue;
           // (tæt på er bedst, men ikke bag kortet eller en knap)
           const pris = p.afstand * (1 + p.straf / 25);
@@ -354,7 +357,7 @@ export default {
           const top = medBundt() ? R * 0.9 : -R * 0.86; // (skiltet ved bundtet eller "Lys fra Solen")
           return [
             [v(-R * 1.05, 0), v(R * 1.05, 0), v(0, R * 1.05), v(0, -R * 1.2)],
-            [v(R * 0.55, R * 1.4), v(R * 0.8, R * AKSE_TOP + 0.1)],
+            [aksen.clone().multiplyScalar(R * 1.3), aksen.clone().multiplyScalar(R * AKSE_TOP + 0.5)], // pilen og N
             [v(x0, top), v(x1, top - (medBundt() ? R * 0.6 : 0) - s * (medBundt() ? (LILLE() ? 2.8 : 4) : 1.6))],
           ];
         });
@@ -422,6 +425,7 @@ export default {
         k.position.copy(s.target).add(ret);
       }
       // Kortet, linjen eller skærmen har skiftet størrelse: pas billedet ind igen (ikke, når man selv har drejet)
+      if (efterTræk > 0 && (efterTræk -= dt) <= 0 && !rørt) skalStille = true; // (aksen hælder til en anden side nu)
       rudeTid += dt;
       if (rudeTid > 0.4 && !tur) {
         rudeTid = 0;
@@ -551,6 +555,7 @@ export default {
         stråler: () => stråler.ender.map((p) => p.length() / JORD_R),
         danmark: () => { const p = new THREE.Vector3(); navne[0].prik.getWorldPosition(p); return p.sub(jord.position).normalize().toArray(); },
         plads: () => ({ straf: sidstePlads?.straf, afstand: sidstePlads?.afstand, turKører: Boolean(tur) }),
+        nord: () => { const p = nord.sprite.getWorldPosition(new THREE.Vector3()).project(verden.kamera); return [((p.x + 1) / 2) * innerWidth, ((1 - p.y) / 2) * innerHeight]; }, // N i px på skærmen
         skilte: () => kloder.kloder.map((k) => k.skilt.tekst()),
         kloder: () => kloder.kloder.map((k) => k.klode.visible && kloder.gruppe.visible),
         // Klodernes og Jordens midte og top i px på skærmen (så testen kan se, at de er fri af kortet og linjen)

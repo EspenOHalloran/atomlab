@@ -35,10 +35,9 @@ const BUNDT_FRAGMENT = `
     float ud = 1.0 - smoothstep(0.45, 1.0, vVej); // toner ud op mod Solen
     gl_FragColor = vec4(farve * styrke * ud * (1.0 - puls + puls * 1.6 * boelge), 1.0);
   }`;
-let kasse = null;
+let kasse = null; // deles af bundtet og strålerne (y går fra 0 ved jorden til 1 oppe mod Solen)
 function lavLys(farve, puls) {
-  // (y går fra 0 ved jorden til 1 oppe mod Solen)
-  kasse = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+  kasse ??= new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
   const materiale = new THREE.ShaderMaterial({
     uniforms: {
       bund: { value: new THREE.Vector3() }, langs: { value: new THREE.Vector3(1, 0, 0) }, tvaers: { value: new THREE.Vector3(0, 0, 1) },
@@ -268,18 +267,19 @@ export function lavKloder(datoer, plads, r, hældning) {
 // ---------- Kameraets plads: tingene skal kunne ses i ruden og må ikke stå bag kortet eller en knap ----------
 // ting(afstand): [[Vector3, …], …] (hver ting er de punkter, der ligger om den. Skilte har en fast størrelse i px, så de
 // fylder mere i rummet, jo længere væk kameraet er). az og el: hvorfra kameraet ser (radianer, 0 = fra
-// +z). rude og forbudt: { x0, x1, y0, y1 } i px fra hullets midte (y opad). Giver { mål, afstand, straf }, så alt lige passer i
-// ruden. straf er 0, når ingen ting rammer noget forbudt, og ingen skilte (punkter.skilt) rammer hinanden.
+// +z). rude og forbudt: { x0, x1, y0, y1 } i px fra hullets midte (y opad). Man kan starte fra det sidste resultat
+// (afstand og mål), og loft er den bedste pris indtil nu, så dårligere ruder opgives tidligt. Giver { mål, afstand, straf }, så
+// alt lige passer i ruden. straf er 0, når ingen ting rammer noget forbudt, og ingen skilte (punkter.skilt) rammer hinanden.
 const høj = new THREE.Vector3(), side = new THREE.Vector3(), mod = new THREE.Vector3(), hj = new THREE.Vector3();
 export const retningAf = (az, el, v = new THREE.Vector3()) => v.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
 // Pixel pr. enhed i afstanden 1 fra kameraet (hullet er kun et udsnit af kameraets billede, se centrerVindue)
 export const pxVed1 = () => (verden.kamera.view?.fullHeight ?? innerHeight) / (2 * Math.tan((verden.kamera.fov * RAD) / 2));
-export function pasIRude(ting, az, el, rude, forbudt = [], start = 30) {
+export function pasIRude(ting, az, el, rude, forbudt = [], { afstand: start = 30, mål: startMål, loft = Infinity } = {}) {
   retningAf(az, el, mod);
   side.set(Math.cos(az), 0, -Math.sin(az));
   høj.crossVectors(mod, side);
   const px = pxVed1();
-  const mål = new THREE.Vector3();
+  const mål = startMål?.clone() ?? new THREE.Vector3();
   let d = start, kasser;
   const mål1 = () => ting(d).map((punkter) => {
     const k = { skilt: punkter.skilt, x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
@@ -300,6 +300,9 @@ export function pasIRude(ting, az, el, rude, forbudt = [], start = 30) {
     mål.addScaledVector(side, (((x0 + x1) / 2 / f - (rude.x0 + rude.x1) / 2) * d * f) / px);
     mål.addScaledVector(høj, (((y0 + y1) / 2 / f - (rude.y0 + rude.y1) / 2) * d * f) / px);
     d *= f;
+    const flyt = Math.hypot(((x0 + x1) / f - rude.x0 - rude.x1) / 2, ((y0 + y1) / f - rude.y0 - rude.y1) / 2);
+    if (i > 5 && f > 0.99 && d > loft * 1.1) break; // en anden rude er allerede bedre
+    if (Math.abs(f - 1) < 0.002 && flyt < 0.7) break; // på plads
   }
   kasser = mål1();
   // straf: hvor mange px² af tingene, der står bag noget, uden for ruden eller oven i et andet skilt

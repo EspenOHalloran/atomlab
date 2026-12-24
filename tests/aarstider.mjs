@@ -138,6 +138,10 @@ await sætDato(355);
 const trukket = await F('bundt');
 const vinkel = await T(async () => { const { verden } = await import('/js/scene3d.js'); const d = verden.kamera.position.clone().sub(verden.styring.target).setY(0).normalize(); const j = atomlabTest.solsystem.fænomen().jordPlads(); const r = Math.hypot(...j); return Math.abs(d.x * j[0] / r + d.z * j[2] / r); });
 tjek('tæt på: datoen trukket til december giver den lange plet, set fra siden', trukket.længde / juni.længde > 4.4 && trukket.middag === 'står' && vinkel < 0.1, JSON.stringify([trukket, vinkel]));
+// Aksen hælder til en anden side i billedet i oktober, så billedet passes ind igen, når man har trukket (N stod bag kortet)
+await sætDato(290, 4);
+const [n, k] = await T(() => { const r = document.querySelector('#solsystemToplag .aarstid-kort').getBoundingClientRect(); return [atomlabTest.solsystem.fænomen().nord(), [r.right, r.bottom]]; });
+tjek('tæt på: efter et træk til oktober er N fri af kortet', n[0] > k[0] || n[1] > k[1], JSON.stringify([n, k]));
 await page.click('#solsystemBjælke button:has-text("Forfra")');
 tjek('Forfra går tilbage til første trin', (await undertekst()).includes('Jorden og Solen'), await undertekst());
 await page.screenshot({ path: `${UD}/3-oversigt.png` });
