@@ -333,9 +333,9 @@ export default {
     }
     // Afstanden, hvor en kasse (halv bredde og halv højde i AU) passer i hullet mellem panelerne
     const t20 = Math.tan(20 * GRAD);
-    const afstandForBoks = (hb, hh) => {
+    const afstandForBoks = (hb, hh, bund = 0) => { // (bund: så mange pixel nederst i hullet er dækket)
       const { hul } = verden;
-      return Math.max(hb / (t20 * hul.width / innerHeight), hh / (t20 * hul.height / innerHeight)) * 1.06;
+      return Math.max(hb / (t20 * hul.width / innerHeight), hh / (t20 * (hul.height - bund) / innerHeight)) * 1.06;
     };
     const pxPr = (afstand) => (2 * afstand * t20) / innerHeight; // AU pr. skærmpixel
 
@@ -343,8 +343,12 @@ export default {
     const jupiterRetning = () => hjælp2.set(...tilProgram(plads('jupiter', new Date(dato)))).setY(0).normalize();
     function blik(id) {
       const j = jupiterRetning().clone();
-      if (id === 'takt') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(5.75, 5.75) };
-      if (id === 'hullerne') return { mål: new THREE.Vector3(), retning: new THREE.Vector3(0, 1, 0.04), afstand: afstandForBoks(3.75, 3.75) };
+      if (id === 'takt' || id === 'hullerne') {
+        // I turen står alt over skinnen og datoboksen (set oppefra er nedad på skærmen +z, så målet flyttes den vej)
+        const bund = tur?.kører() ? overlag().offsetHeight : 0, h = id === 'takt' ? 5.75 : 3.75;
+        const afstand = afstandForBoks(h, h, bund);
+        return { mål: new THREE.Vector3(0, 0, (bund / 2) * pxPr(afstand)), retning: new THREE.Vector3(0, 1, 0.04), afstand };
+      }
       if (id === 'trojanerne') {
         // Hele Jupiters bane næsten oppefra med Solen i midten: Jupiter flytter sig hele tiden (30° om året), så et blik, der
         // følger Jupiter, ville være forkert efter et par sekunder (og det at følge Jupiter er kontakten "Drej med Jupiter")
@@ -776,9 +780,15 @@ export default {
     const rammeMål = () => {
       const { hul } = verden;
       // (i turen er kuglen ved siden af Månen det, trinet handler om, så rammen er større, når der er plads)
-      const bred = tur?.kører() && hul.width > 700 && hul.height > 330 ? 310 : Math.min(hul.width, hul.height) < 500 ? 168 : 228;
-      return { x: hul.left + 12, y: hul.top + 12, b: bred, h: Math.round(bred * 0.7) };
+      const lille = tur?.kører() && hul.width > 700 && hul.height > 330 ? 310 : Math.min(hul.width, hul.height) < 500 ? 168 : 228;
+      if (rammeStor <= 0) return { x: hul.left + 12, y: hul.top + 12, b: lille, h: Math.round(lille * 0.7) };
+      // Bæltet er tomt, så rammen glider ind midt i scenen og bliver stor (kun i turen, tur.stortKort)
+      const fri = hul.height - overlag().offsetHeight - 24, g = glat(rammeStor);
+      const stor = Math.max(lille, Math.min(620, hul.width - 24, fri / 0.7));
+      const b = lille + (stor - lille) * g, x = (hul.width - stor) / 2, y = 12 + (fri - stor * 0.7) / 2;
+      return { x: hul.left + 12 + (x - 12) * g, y: hul.top + 12 + (y - 12) * g, b, h: Math.round(b * 0.7) };
     };
+    let rammeStor = 0; // 0-1
     const samletPlads = (k, ud) => {
       // Det samme som shaderen: Kepler, sortering, programmets retninger og spiralen ind til kuglen
       const X = pladsAf(baner, k, dagFraEpoke(dato));
@@ -874,11 +884,14 @@ export default {
       const visRamme = !inde && (samle > 0 || samleMål > 0 || Boolean(tur?.visMånen()));
       ramme.hidden = !visRamme;
       hud.visible = visRamme;
+      const stor = visRamme && samle >= 0.999 && Boolean(tur?.stortKort()) ? 1 : 0;
+      rammeStor = ROLIG || !visRamme ? stor : THREE.MathUtils.clamp(rammeStor + (stor ? dt / 1.6 : -dt / 0.5), 0, 1);
       const rm = rammeMål();
       if (visRamme) {
         ramme.style.transform = `translate(${rm.x - vr.left}px, ${rm.y - vr.top}px)`;
         ramme.style.width = `${rm.b}px`;
         ramme.style.height = `${rm.h}px`;
+        ramme.style.fontSize = `${Math.min(17, Math.max(12, rm.b / 26)).toFixed(1)}px`;
         const pp = pxPr(kamera.position.distanceTo(orbit.target));
         iDybde(rm.x + rm.b / 2, rm.y + rm.h / 2, bund.position);
         bund.quaternion.copy(kamera.quaternion);
@@ -899,13 +912,13 @@ export default {
         kuglen.sæt(lys);
         månen.gruppe.quaternion.copy(kamera.quaternion).multiply(MÅNE_DREJ);
         kuglen.gruppe.quaternion.copy(kamera.quaternion);
-        const del = samle === 0 ? '' : samle >= 0.999 && samleMål === 1 ? TEKST.samletSlut
+        const del = samle === 0 ? '' : samle >= 0.999 && samleMål === 1 ? (rm.b < 200 ? TEKST.samletKort : TEKST.samletSlut)
           : samle < SAML_DELE.tre[0] ? TEKST.samleDele[0] : samle < SAML_DELE.andre[0] ? TEKST.samleDele[1] : TEKST.samleDele[2];
         if (del !== rammeDelVist) {
           rammeDelVist = del;
           rammeDel.textContent = del;
           // "Lige nu" i panelet først, når kuglen er samlet (ellers står svaret der, før man har set det)
-          forklaring(del === TEKST.samletSlut ? `<p>${TEKST.samletSlut}. Alt i bæltet vejer kun ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.</p>` : '');
+          forklaring(del === TEKST.samletSlut || del === TEKST.samletKort ? `<p>${TEKST.samletSlut}. Alt i bæltet vejer kun ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.</p>` : '');
         }
       } else if (rammeDelVist) { rammeDelVist = ''; forklaring(''); }
       sætUniforms();
@@ -927,7 +940,7 @@ export default {
       const vis = navneTil && !flyvning && !dyk.flyver();
       sæt(navne.solen, solSkærm, vis && solSkærm.synlig && !bagKloden(hjælp.set(0, 0, 0)));
       sæt(navne.mars, mars.skærm, vis && mars.skærm.synlig && !bagKloden(mars.pos));
-      sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig && !bagKloden(jupiter.pos));
+      sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig && jupiter.skærm.y > verden.hul.top && !bagKloden(jupiter.pos)); // (ikke under toplinjen)
       // På Dawns vej: Jorden, Mars og kloden. Ved kloden: skiltene på stedet
       const vejNavne = kloder.påVej && dyk.fremdrift() > 0.08 && dyk.w > 0.05;
       sæt(navne.jorden, jorden?.skærm, vejNavne && jorden.skærm.synlig);
@@ -944,7 +957,7 @@ export default {
       // Bæltets navn: på den side af bæltet, der vender mod kameraet, lidt til siden
       const az = Math.atan2(kamera.position.x - orbit.target.x, kamera.position.z - orbit.target.z) + 0.55;
       skærmPunkt(hjælp.set(Math.sin(az) * 2.75, 0, Math.cos(az) * 2.75), bælteSkærm);
-      sæt(navne.bæltet, bælteSkærm, vis && !inde && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne');
+      sæt(navne.bæltet, bælteSkærm, vis && !inde && bælteSkærm.synlig && samle === 0 && sorter < 0.5 && stedNu !== 'trojanerne' && tur?.trin() !== 'huller');
       // Skiltet ved 3:1-hullet: det punkt på ringen, der står lavest på skærmen
       if (hulLys > 0.6 && hulVist) {
         let fundet = false;
@@ -989,7 +1002,11 @@ export default {
       slagNote.hidden = !slag.kører();
       if (slag.kører()) dyk.øverst(slagNote);
       if (lupe.vist() && kloder.sted !== 'occator') visLupe(false);
-      lupe.opdater(spilDt, verden.hul, vr);
+      if (lupe.vist()) {
+        // Datoboksen må ikke røre lupen (tablet på højkant), og en tynd streg peger op på saltet
+        const salt = kloder.sted === 'occator' && !dyk.flyver() && kloder.stedAU('cerealia', lupeAU) ? skærmPunkt(lupeAU, lupeSkærm) : null;
+        lupe.opdater(spilDt, verden.hul, vr, tidLag.getBoundingClientRect(), salt?.synlig ? salt : null);
+      }
       spilDt = 0;
       tur?.hvertBillede(dt);
       visDato();
@@ -1010,6 +1027,7 @@ export default {
     vindue.append(slagNote);
 
     // ---------- Turen (A4, js/asteroider/tur.js) ----------
+    const lupeAU = new THREE.Vector3(), lupeSkærm = { x: 0, y: 0, synlig: false };
     const pletAU = new THREE.Vector3(), pletSkærm = { x: 0, y: 0, synlig: false };
     tur = lavAsteroideTur({
       gåTil, sted: () => stedNu, dyk, kloder, vindue, overlag, tiden, vælgFænomen, fraLink, tekst: TEKST, mærke,

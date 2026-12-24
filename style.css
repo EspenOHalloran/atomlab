@@ -4061,7 +4061,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .ab-ramme-titel { text-align: center; font-weight: 600; }
 #solsystem .ab-ramme-navne { display: flex; justify-content: space-between; padding: 0 10% 0 18%; margin-top: auto; }
 #solsystem .ab-ramme-del { text-align: center; color: var(--gul); font-weight: 600; min-height: 1.3em; }
-#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, 10px); white-space: normal; max-width: 200px; text-align: center; display: block; padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); }
+#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, calc(-100% - 8px)); white-space: normal; max-width: 200px; text-align: center; display: block; padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); }
 #solsystem .ob-navn.ab-flyver .ob-tekst { color: #ffe7a0; font-weight: 600; }
 #solsystem .ob-navn.ab-baeltet .ob-tekst { color: rgba(255, 220, 180, 0.9); }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-note { display: none; } #solsystem .ab-taeller { font-size: 14px; padding: 4px 10px; } #solsystem .ab-dato { font-size: 14px; } #solsystem .ab-tid { width: 310px; } }
@@ -4101,12 +4101,14 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .ab-skinne input::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--gul); background: rgba(8, 12, 28, 0.9); box-shadow: 0 0 12px rgba(255, 212, 59, 0.6); }
 #solsystem .ab-skinne input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
 #solsystem .ab-plet::before { content: ''; position: absolute; inset: -36px; border-radius: 50%; } /* målet er 60 px til hver side */
-#solsystem .ab-syd .ob-ring { border-color: var(--gul); width: 26px; height: 26px; margin: -13px 0 0 -13px; box-shadow: 0 0 10px rgba(255, 212, 59, 0.55); }
-#solsystem .ob-navn.ab-syd.over .ob-tekst { bottom: 20px; color: #ffe9a8; font-weight: 700; }
+#solsystem .ab-syd .ob-ring { border: 3px solid var(--gul); width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 12px rgba(255, 212, 59, 0.6); box-sizing: border-box; }
+#solsystem .ob-navn.ab-syd.over .ob-tekst { bottom: 25px; color: #ffe9a8; font-weight: 700; }
 #solsystem .ab-slag { font-size: 14px; width: auto; }
 #solsystem .ab-lupe { position: absolute; bottom: 10px; z-index: 2; width: 216px; pointer-events: none; animation: abLupe 0.45s ease-out; transform-origin: 60% 0; }
 #solsystem .ab-lupe canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7); }
 #solsystem .ab-lupe p { margin: 5px 0 0; padding: 3px 8px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); font-size: 12px; line-height: 1.3; text-align: center; color: rgba(225, 233, 255, 0.9); }
+#solsystem .ab-lupe-streg { position: absolute; left: 0; top: 0; height: 2px; margin-top: -1px; z-index: 1; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(200, 225, 255, 0.85), rgba(255, 255, 255, 0.25)); pointer-events: none; }
+#solsystem .ab-lupe-streg[hidden] { display: none; }
 @keyframes abLupe { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #solsystem .ab-lupe { animation: none; } }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-lupe { width: 168px; bottom: 6px; } #solsystem .ab-lupe p { font-size: 11px; } #solsystem .ab-skinne { padding: 0 10px 4px; } }

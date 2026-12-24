@@ -21,9 +21,12 @@ export function lavOccatorLupe(vindue, tekst) {
   boks.hidden = true;
   boks.innerHTML = '<canvas role="img"></canvas><p></p>';
   const [lærred, note] = boks.children;
+  const streg = document.createElement('div'); // fra lupens kant op til saltet i krateret
+  streg.className = 'ab-lupe-streg';
+  streg.hidden = true;
   lærred.setAttribute('aria-label', tekst.titel);
   note.textContent = tekst.note;
-  vindue.append(boks);
+  vindue.append(streg, boks);
   const g = lærred.getContext('2d');
   let t = 0, sidst = -1, W = 0, dpr = 0;
 
@@ -108,13 +111,23 @@ export function lavOccatorLupe(vindue, tekst) {
     g.beginPath(); g.arc(0.5, 0.5, 0.488, 0, 7); g.strokeStyle = 'rgba(200, 225, 255, 0.85)'; g.lineWidth = 2.5 / W; g.stroke();
   }
   return {
-    vis(til) { if (til && boks.hidden) { t = ROLIG ? 9 : 0; sidst = -1; } boks.hidden = !til; },
+    vis(til) { if (til && boks.hidden) { t = ROLIG ? 9 : 0; sidst = -1; } boks.hidden = !til; if (!til) streg.hidden = true; },
     vist: () => !boks.hidden,
     sætTid: (x) => { t = x; sidst = -1; }, // (til billeder)
-    opdater(dt, hul, vr) {
+    // tid: datoboksen (rect), salt: saltets plads på skærmen eller null
+    opdater(dt, hul, vr, tid, salt) {
       if (boks.hidden) return;
       t += dt;
-      boks.style.left = `${hul.left - vr.left + 10}px`;
+      const x0 = hul.left + 10;
+      boks.style.left = `${x0 - vr.left}px`;
+      boks.style.bottom = tid.width && tid.left < x0 + boks.offsetWidth + 8 ? `${vr.bottom - tid.top + 8}px` : '';
+      const r = lærred.offsetWidth / 2, cx = x0 + r, cy = vr.top + boks.offsetTop + r;
+      const dx = salt ? salt.x - cx : 0, dy = salt ? salt.y - cy : 0, l = Math.hypot(dx, dy) - r - 12;
+      streg.hidden = !(l > 20) || t < 0.5;
+      if (!streg.hidden) {
+        streg.style.width = `${l.toFixed(1)}px`;
+        streg.style.transform = `translate(${(cx - vr.left).toFixed(1)}px, ${(cy - vr.top).toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(4)}rad) translateX(${r}px)`;
+      }
       const nyW = lærred.offsetWidth, nyDpr = Math.min(2, devicePixelRatio || 1);
       if (!nyW) return;
       if (nyW !== W || nyDpr !== dpr) { W = nyW; dpr = nyDpr; lærred.width = lærred.height = Math.round(W * dpr); sidst = -1; }
@@ -122,6 +135,6 @@ export function lavOccatorLupe(vindue, tekst) {
       sidst = t;
       tegn();
     },
-    stop() { boks.remove(); },
+    stop() { boks.remove(); streg.remove(); },
   };
 }

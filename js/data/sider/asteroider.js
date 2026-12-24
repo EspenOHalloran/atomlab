@@ -373,11 +373,12 @@ export const TEKST = {
   note: 'Solen, Mars, Jupiter og prikkerne er tegnet større, end de er',
   tidFrem: ['en måned i sekundet', 'et år i sekundet'], // ▶ og ⏩ (jeres fund 7. december 2026: før et år og ti år)
   // "Saml dem alle" (drejebogens trin 2): rammen med Månen og kuglen i samme skala
-  ramme: 'Samme skala: Månen og kuglen',
+  ramme: 'Samme skala',
   månen: 'Månen',
   kuglen: 'Kuglen',
   samleDele: ['1. Ceres', '2. + Vesta, Pallas og Hygiea', '3. + alle de andre'],
   samletSlut: 'Hele bæltet: ca. en tredjedel så bred som Månen',
+  samletKort: 'Hele bæltet', // (når rammen er lille)
   saml: '🌑 Saml dem alle',
   tilbage: '↩ Sæt dem tilbage',
   // Ved hullerne, når klipperne er sorteret (B10, B11)

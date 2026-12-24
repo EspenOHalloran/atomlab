@@ -18,6 +18,7 @@ import { ASTEROIDEBÆLTET as TUR } from '../data/forloeb/asteroider.js';
 const FANG = 38; // grader: så tæt på sydpolen glider kameraet selv det sidste stykke (stilguiden B5)
 const SLIP = 85; // skinnen: slippes ringen efter så mange procent, glider den selv i mål
 const VENT = { dyk: 1.2, saml: 0.5, huller: 0.9, vesta: 0.3, ceres: 0.4 }; // s: billedet først (A6), så Så
+const STORT_EFTER = 1.9; // s efter Så: rammen med Månen og kuglen vokser (trin 2)
 const VIS_EFTER = { huller: 1.4, vesta: 0.3, ceres: 0.3 }; // s efter Så: takten, slaget og lupen
 
 export function lavAsteroideTur(api) {
@@ -99,7 +100,7 @@ export function lavAsteroideTur(api) {
         mærke: 'Hele bæltet',
       },
       huller: {
-        start: () => { forfra('huller'); skyder.value = 0; api.gåTil('hullerne'); },
+        start: () => { forfra('huller'); skyder.value = 0; skinne.hidden = false; api.gåTil('hullerne'); }, // (skinnen først, så bæltet passes ind over den)
         færdig: () => fremme > VENT.huller,
         visMig: () => { forløbRørt(); api.sorterTil(1, true); },
         mærke: 'Hullerne',
@@ -146,6 +147,8 @@ export function lavAsteroideTur(api) {
     trin: () => (kører() ? trin : null),
     // rammen med Månen (trin 2) står der, før kuglen kommer
     visMånen: () => kører() && trin === 'saml',
+    // ... og når "✓" er gledet væk, fylder den scenen (bæltet er tomt, og kuglen ved siden af Månen er svaret)
+    stortKort: () => kører() && trin === 'saml' && iSå > STORT_EFTER,
     vedDyk() { if (kører()) forløbRørt(); },
     hvertBillede(dt) {
       const til = kører();
