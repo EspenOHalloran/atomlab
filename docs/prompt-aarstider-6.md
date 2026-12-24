@@ -1,5 +1,7 @@
 # Prompt: "Stå i Danmark", session 3 (Årstiderne B1): trinet i turen, tests og PR
 
+**Færdig 24. december 2026.** Alt på listen er lavet. Koden står i [kode/staa-i-danmark.md](kode/staa-i-danmark.md).
+
 *Skrevet 24. december 2026. Session 2 gjorde haven klar og koblede den på Årstiderne, men stoppede ved grænsen for samtalens størrelse. **Model: Opus. Effort: xhigh.** Spor: Solsystemet. Én PR (den første fra denne gren).*
 
 ## Prompten (kopiér)
