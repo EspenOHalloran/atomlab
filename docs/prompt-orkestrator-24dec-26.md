@@ -34,7 +34,7 @@ Navngiv chatten "Orkestrator · 24. december (26)". Læs [prompt-orkestrator.md]
    - **Årstiderne B1 "Stå i Danmark"** (Opus xhigh, 2 PR'er). Brugeren: "stå i Danmark skal være flot" og "Bare et almindeligt dansk hus med have". Først et flot stillbillede fra Blender af juni og december, som tabletten også kan vise. **Det er lovet brugeren, at der ikke bygges videre, før brugeren har set det**, heller ikke om natten. Tag så næste punkt imens.
    - **Asteroidebæltet A4** ([drejebogen](drejebog-asteroidebaeltet.md) afsnit 17, Opus xhigh). Sig i prompten, at der er givet go.
    - **Jorden tæt på Mars** ("Byg den efter A4"): jorden under fødderne i Stå på Mars, se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
-4. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)), når Lys og farver er merget. Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
+4. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)), når Lys og farver er merget. Skriv prompten efter mønstret i [prompt-lys-blender-1.md](arkiv/prompt-lys-blender-1.md).
 5. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel, og så byggetrinene uden at vente på prøven.
 6. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
 - **Prøvelisten:** Næste ledige nummer er 73.

@@ -26,8 +26,16 @@
 - **Når den nye bliver den, alle får** (kvantebænken, 23. december 2026): (1) Kør også delens gamle tests. `kvante` fandt en shader, der først blev lavet, da en sprække blev lukket, fordi de former, der før delte den, nu var skjult. (2) Prøv et langsomt net (hold filen tilbage med `page.route`), også mens man trykker på knapperne. Skiltet stod bag "Henter bænken …", og kuglerne landede uset. Lad delens `opdater` vente, til modellen er fremme.
 - **Former, der skal kunne ændres af en skyder,** kan stadig komme fra Blender: Punkterne flyttes i browseren, og kun kanterne er stive (`flyt` i `js/kvante/baenk-blender.js`). Mål hullerne med stråler i yderpunkterne.
 - **Vælg træets farve efter det, der skal ses.** Det lyse træ gjorde sprækkerne svære at se og tog blikket fra skærmen. Mål lysstyrken gennem sprækken, på væggen og på bordet før og efter.
+- **Regn antallet af punkter ud fra, hvad man kan se,** i stedet for at vælge et tal for hvert stykke. Én regel (46 gange roden af radius rundt om, og små hjørner som én skrå kant med bløde normaler over 45 grader) fjernede to tredjedele af lysbordets trekanter, uden at det kunne ses (`RUNDT`, `GLAT` og `rund` i `billeder/lys/lav_lysbord.py`).
+- **Ting, der kan flyttes, må ikke bages ind i bordet.** Bag det tomme bord, læg mørket fra det, der kan skjules, i hver sit lag, og giv resten en blød plet, der følger tingen (ét `InstancedMesh`).
+- **Farvet lys fra en flamme eller en væg kræver et bredt genskær** (`GENSKÆR` i `js/lys/bord-blender.js`). Et punktlys alene giver kun en prik på metal. Det var den største gevinst på lysbordet, og 0,42 var for meget (messingen brændte ud), 0,27 passer.
+- **Behold nettet, og skift kun formen,** når koden selv viser og skjuler det (`klædOm`). Så virker resten uden ændringer.
 
 ## Faldgruber
+- **Et drejet stykke skal være ét lukket profil.** Skålen i tre åbne stykker fik sider, der vendte forkert og var usynlige. Farv punkterne bagefter i stedet.
+- **Hvide ting bliver brune i det varme rum.** Giv dem deres eget materiale med en kølig farve, mere lys fra rummet og en anelse `uSelv`. Det koster ingen ny shader.
+- **Bordet må ikke dæmpes helt sammen med lampen,** ellers forsvinder kanten. Lad kun en del følge lampen. Og en lys plade under prismet tog blikket fra regnbuen: Brug mørkt stål.
+- **En måling i ét billede kan ramme et støvkorn eller gløden.** Lithium så lysere ud ved siden af stregen (35 mod 25), men over otte øjeblikke var det ens (27-30 i begge). Mål flere øjeblikke, før en forskel tros, og 35-45 nm fra stregen.
 - **Udsynet (AO) skal bages på tingens rigtige plads.** Stativet og klemmen blev bagt i (0, 0, 0), midt inde i kompasset, og derfor var klemmerne matte. Kopien, der står på pladsen, skal skjules imens, ellers skygger den for sig selv.
 - **En lodret stang af messing blev orange,** for den spejler de mørke, varme vægge, mens foden spejler loftet. Den skal have sin egen tone i modellen. Får hele stativet den, bliver foden sølvfarvet.
 - **En rettelse i `js/hentning.js` giver næsten alle tests** (ca. 60), for alle kloderne bruger den. Saml sådan en rettelse med andet, der alligevel skal testes bredt.

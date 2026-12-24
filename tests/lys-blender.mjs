@@ -108,20 +108,22 @@ const dæmp = await s.evaluate(async () => {
   verden.scene.traverseVisible((o) => { if (o.isSpotLight && o.castShadow) lampe = Math.max(lampe, o.intensity); });
   return { lys: atomlabTest.lys.blender().lys, lampe, vist: atomlabTest.lys.bord().vist };
 });
-tjek('mens regnbuen står på væggen, er bordets bagte lys dæmpet sammen med lampen', dæmp.vist === 'lampe' && dæmp.lys < 0.3 && førBytte.lys > 0.5 && Math.abs(dæmp.lampe / dæmp.lys - 3.4) < 0.3, JSON.stringify([førBytte.lys, dæmp]));
 
 // "Elektronens trin": pladen og prismet er væk, og deres mørke i bordet også. Trin 4: rammen glider med væggens halvdele, og mørket toner væk
 await s.evaluate(() => { atomlabTest.lys.startTrin(); atomlabTest.lys.spol(4); atomlabTest.lys.vælgFald(3); atomlabTest.lys.spol(3); });
 const trin = await s.evaluate(() => atomlabTest.lys.blender().dele);
 await s.evaluate(() => { atomlabTest.lys.lukTrin(); atomlabTest.lys.spol(3); });
 const tilbage = await s.evaluate(() => atomlabTest.lys.blender().dele);
-await s.evaluate(() => { atomlabTest.lys.startTur(); document.querySelectorAll('#lys .fl-prik')[3].click(); atomlabTest.lys.spol(1); });
+await s.evaluate(() => { atomlabTest.lys.startTur(); atomlabTest.lys.spol(6); });
+const tændt = await s.evaluate(() => atomlabTest.lys.blender().lys); // (trin 1: flammen uden salt, så intet på væggen)
+await s.evaluate(() => { document.querySelectorAll('#lys .fl-prik')[3].click(); atomlabTest.lys.spol(1); });
 const åben = await s.evaluate(() => {
   const { scene } = window.scene3d.verden;
   scene.updateMatrixWorld(true);
   const x = (n) => scene.getObjectByName(n).parent.position.x; // halvdelen, rammen sidder på
   return { åben: atomlabTest.lys.bord().åben, dele: atomlabTest.lys.blender().dele, v: x('vaegv_metal'), h: x('vaegh_metal') };
 });
+tjek('mens regnbuen står på væggen, er bordets bagte lys dæmpet lige så meget som lampen, og i trin 1 er det lyst igen', dæmp.vist === 'lampe' && dæmp.lys < 0.3 && Math.abs(dæmp.lampe / dæmp.lys - 3.4) < 0.1 && tændt > 0.6, JSON.stringify([dæmp, tændt]));
 tjek('"Elektronens trin" fjerner pladens mørke i bordet og giver det igen bagefter', trin[0] === 0 && tilbage[0] === 1 && tilbage[1] === 1, JSON.stringify([trin, tilbage]));
 tjek('når væggen åbner sig til Solens kant, glider dens ramme med, og væggens mørke i bordet toner væk',
   åben.åben > 0.2 && åben.åben < 1 && Math.abs(åben.dele[1] - (1 - åben.åben)) < 0.08 && Math.abs(åben.v + 7.5 * åben.åben) < 0.05 && Math.abs(åben.h - 7.5 * åben.åben) < 0.05, JSON.stringify(åben));

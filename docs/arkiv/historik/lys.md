@@ -1,5 +1,9 @@
 # Historik: Lys og farver
 
+Flyttet 24. december 2026 (efter bordet fra Blender):
+
+**PR 4c, "Wow-runden på Elektronens trin" (23. december 2026, status prøve):** Når man trykker på en streg, flyver kameraet nu ca. to sekunder gennem røret, og 170 små, lyserøde atomer (80 på touch) suser forbi og glimter i hydrogens fire farver, til man når frem til ét af dem. Så toner de andre ud, og trappen og væggen kommer frem. Atomet er ca. halvanden gang så stort og står længere fremme, så det tomme gulv på tabletten er brugt. Teksten følger med ("Ind i røret, hen til ét atom …"), og en stor, hvid klat af glød ved trappen er væk. Med "reducer bevægelse" er der ingen sværm. Test: `lys` (50 tjek).
+
 Flyttet 23. december 2026 (efter PR 4c "Wow-runden"):
 
 **PR 4b, "Eftersyn" (23. december 2026, status prøve):** Slutkortet har vejen "Prøv en udfordring: Det blandede salt ›", som slutter turen og starter udfordringen på bordet. "Hvorfor er der trin? ›" er flyttet ned i feltet i scenen og kommer frem efter det første fald. I Værkstedet har hydrogen, helium, lithium, natrium og kalium rækken "Dets lys" med et link hertil. "Vil du vide mere?" og "Ærligt talt" viser kun det, der står foran sprækken. "Hvordan fandt man ud af det?" fører til Stjerneovnen. Navnene i scenen er set efter i alle fem størrelser, og to navne, der stod oven i hinanden på telefonen, er rettet. Test: `lys` (47 tjek).
