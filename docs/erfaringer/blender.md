@@ -47,6 +47,7 @@
 - **Stearin gløder indefra:** Lad den lyse varmt øverst og tone ud nedad efter højden. Det gav mest for stearinlyset. Tæt på flammen skal lyset have et blødt loft, ellers brænder kanten ud.
 - **Se efter, om det gamle selv har fejl,** før målene kopieres. Luftringens huller vendte væk, når den var åben, og kogezonen stak ud over pladen.
 - **Hold modulet og filen tilbage hver for sig** i testen, og prøv et tryk på "Næste ›" imens. Et `setTimeout` i turen venter ikke af sig selv.
+- **Tjek, der ser på hentningen undervejs, skal nås inden for de 6 sekunder,** og det lykkes ikke altid, når maskinen har travlt. Giv uret god tid i de tjek (`godTid` i `tests/ild-blender.mjs`).
 - **Mål tiden pr. billede med kun én fane** (`TID=1` i `ild-billeder.mjs`), og mindst to gange. Med to faner kan tallene ikke bruges.
 
 ## Faldgruber
