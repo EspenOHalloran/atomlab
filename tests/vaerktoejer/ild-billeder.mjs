@@ -1,6 +1,7 @@
 // Bordet i Ild i dag og fra Blender (?ildbord=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
 // Brug: node tests/vaerktoejer/ild-billeder.mjs [pc|tablet|telefon] [lys lystaet intro slukket ske sod glas slukker vand rum gas lukket aaben hane gryde kant laag laagvej kugle]   (tests/billeder/ild, JPG)
-// KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter og hukommelse og lysstyrken (0-255) i punkterne herunder.
+// KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter, hukommelse, det, der er hentet, og lysstyrken (0-255) i punkterne herunder.
+// TID=1 (sammen med TAL=1) måler også tiden pr. billede, med kun én fane.
 // MED_UI=1 viser også panelerne. LILLE=1 tager små billeder (960 × 600) til et hurtigt kig. Højst fire vinkler ad gangen (to faner).
 // Tiden spoles i små skridt, tilfældet har et fast frø, og uret står på pause, når billedet tages, så de to billeder kan sammenlignes.
 import { writeFileSync } from 'node:fs';
@@ -54,6 +55,8 @@ async function tag(navn, blender) {
   });
   const p = await ctx.newPage();
   p.setDefaultTimeout(90000);
+  let bytes = 0;
+  p.on('response', (r) => { if (/billeder\/(strom|ild)\//.test(r.url())) bytes += Number(r.headers()['content-length'] ?? 0); });
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('willReadFrequently')) console.log(navn, m.type(), m.text().slice(0, 900)); });
   await p.goto(`${ADRESSE}/?test${blender ? '&ildbord=blender' : ''}#ild`);
@@ -100,8 +103,37 @@ async function tag(navn, blender) {
       r.render(scene, kamera);
       const { calls, triangles } = r.info.render;
       r.info.autoReset = true;
-      return { kald: calls, trekanter: triangles, former: r.info.memory.geometries, teksturer: r.info.memory.textures, programmer: r.info.programs.length };
-    })));
+      // Det, der ses: billederne (bredde × højde × 4 byte og de formindskede udgaver) og formerne i grafikkortet
+      const sete = new Set();
+      let mb = 0, geo = 0;
+      const tæl = (t) => {
+        if (!t?.isTexture || !t.image?.width || sete.has(t)) return;
+        sete.add(t);
+        mb += (t.image.width * t.image.height * (t.type === 1016 ? 8 : 4) * (t.generateMipmaps ? 1.333 : 1)) / 1e6; // (1016: 16 bit pr. farve)
+      };
+      scene.traverseVisible((o) => {
+        if (o.geometry && !sete.has(o.geometry)) {
+          sete.add(o.geometry);
+          const set = new Set([...Object.values(o.geometry.attributes), o.geometry.index].filter(Boolean).map((a) => (a.array ?? a.data.array)));
+          for (const a of set) geo += a.byteLength;
+        }
+        for (const m of [o.material].flat()) if (m) for (const t of [...Object.values(m), ...Object.values(m.uniforms ?? {}).map((u) => u.value)]) tæl(t);
+      });
+      for (const t of atomlabTest.ild.blender()?.teksturer ?? []) tæl(t);
+      return { kald: calls, trekanter: triangles, billederMB: +mb.toFixed(1), formerMB: +(geo / 1e6).toFixed(2), programmer: r.info.programs.length };
+    })), `hentet: ${Math.round(bytes / 1000)} KB`);
+    // Tiden pr. billede (midterste af 14, med glød som i programmet). Kun sammenlignelig, når der kun er én fane (TID=1)
+    if (process.env.TID) console.log(navn, blender ? 'Blender' : 'i dag', 'ms pr. billede:', await p.evaluate(async () => {
+      const { verden } = await import('/js/scene3d.js');
+      const gl = verden.renderer.getContext(), px = new Uint8Array(4), t = [];
+      for (let i = 0; i < 15; i++) {
+        const fra = performance.now();
+        verden.komponist.render(0);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // (venter, til billedet er tegnet)
+        t.push(performance.now() - fra);
+      }
+      return Math.round(t.slice(1).sort((a, b) => a - b)[7]);
+    }));
   }
   await ctx.close();
   return billede;
@@ -125,5 +157,5 @@ async function lav(navn) {
   writeFileSync(`${UD}/${størrelse}-${navn}${sider.length === 1 ? `-${sider[0] ? 'blender' : 'gammel'}` : ''}.jpg`, Buffer.from(url.split(',')[1], 'base64'));
   await p.close();
 }
-await Promise.all([arbejd(), arbejd()]);
+await Promise.all(process.env.TID ? [arbejd()] : [arbejd(), arbejd()]);
 await b.close();
