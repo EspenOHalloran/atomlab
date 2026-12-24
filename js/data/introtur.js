@@ -69,10 +69,10 @@ const SATURN = { id: 'saturn', del: 'solsystem', sted: 'saturn', sek: 14, ind: '
 const BOEGERNE = {
   id: 'boegerne', del: 'opdagelser', sek: 17, ind: 'sort', tekst: 'Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen.', tekstFra: 1.8,
   kamera: [
-    { t: 0, mål: [11.6, 1.15, 0], az: 36, el: 5, r: 1.75 },
-    { t: 7.4, mål: [0.1, 1.15, 0.2], az: 17, el: 3, r: 1.62 },
-    { t: 11.2, mål: [-0.12, 1.1, 1.75], az: 3, el: 5, r: 1.12 },
-    { t: 17, mål: [-0.05, 1.12, 2.1], az: -11, el: 8, r: 0.78 },
+    { t: 0, mål: [11.6, 0.86, 0], az: 36, el: 5, r: 1.75 },
+    { t: 7.4, mål: [0.1, 0.82, 0.2], az: 17, el: 3, r: 1.62 },
+    { t: 11.2, mål: [-0.12, 0.92, 1.75], az: 3, el: 5, r: 1.12 },
+    { t: 17, mål: [-0.05, 0.98, 2.1], az: -11, el: 8, r: 0.78 },
   ],
 };
 export const HEL = [

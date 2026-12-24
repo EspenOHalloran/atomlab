@@ -46,6 +46,13 @@ function lavEjer() {
   };
 }
 
+// Alle faste ting har de samme fire billeder i deres materiale, så de deler én shader (13 blev til 8, og det er dem, turen venter på).
+// tal er omslagets tre tal (se nedenfor). Uden dem bruges et tomt billede, og så er ruhed det eneste, der tæller
+function materiale({ ejer, rum, tomt }, { map, tal = null, ruhed = 1, spejl = 0.4, bump = 1, ...mere }) {
+  return ejer.tag(new THREE.MeshStandardMaterial({ map: map ?? tomt, bumpMap: tal ?? tomt, roughnessMap: tal ?? tomt, metalnessMap: tal ?? tomt, bumpScale: bump, roughness: tal ? 1 : ruhed, metalness: tal ? 1 : 0, envMap: rum, envMapIntensity: spejl, ...mere }));
+}
+function tomtBillede(ejer) { const [c, g] = lærred(4, 4); g.fillStyle = '#fff'; g.fillRect(0, 0, 4, 4); return ejer.farve(c); }
+
 // ---------- Læder og guld ----------
 // Hvert omslag har to billeder: farven, og ét med tre tal: højden (rød, til bump), ruheden (grøn) og metal (blå). Guldet er metal
 function læderflise() {
@@ -71,7 +78,8 @@ function læderflise() {
   g.putImageData(b, 0, 0);
   return c;
 }
-const GULD = 'rgb(150, 74, 255)';
+// (kun halvt metal: rent metal er sort, når det ikke har noget at spejle, og så kan titlerne ikke læses)
+const GULD = 'rgb(150, 80, 150)', GULDSKRIFT = 'rgb(150, 92, 95)';
 
 // Omslaget, tegnet som det i Opdagelserne: portrættet, titlen og navnet. Rammen og ornamenterne er præget i guld (stil.rygKant)
 function tegnOmslag(b, portræt, narv, W) {
@@ -160,7 +168,7 @@ function tegnOmslag(b, portræt, narv, W) {
   let størrelse = 108, l = linjer(f, størrelse);
   while (l.length > 2 && størrelse > 70) l = linjer(f, (størrelse -= 6));
   const midt = 1158 * k, linje = størrelse * 1.04 * k;
-  for (const [g, farve] of [[f, s.rygTekst ?? '#f4e2b3'], [t, GULD]]) {
+  for (const [g, farve] of [[f, s.rygTekst ?? '#f4e2b3'], [t, GULDSKRIFT]]) {
     g.fillStyle = farve;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -200,12 +208,10 @@ function tegnSnit(ejer) {
 // ---------- Én bog ----------
 // To halvdele, der mødes i midten (z = 0). Den forreste drejer om ryggen, så bogen åbner sig midt i. ryggen følger med halvt så meget
 function lavBind(ting, b, [farve, tal]) {
-  const { ejer, former, snit, rum } = ting;
-  const gruppe = new THREE.Group();
-  const læder = { roughness: 1, metalness: 1, envMap: rum, envMapIntensity: 1 };
-  const omslag = ejer.tag(new THREE.MeshStandardMaterial({ ...læder, map: farve, bumpMap: tal, bumpScale: 1.6, roughnessMap: tal, metalnessMap: tal }));
-  const glat1 = ejer.tag(new THREE.MeshStandardMaterial({ color: b.stil.ryg, roughness: 0.62, envMap: rum, envMapIntensity: 0.6 }));
-  const kant = ejer.tag(new THREE.MeshStandardMaterial({ map: snit, roughness: 0.8, envMap: rum, envMapIntensity: 0.4 }));
+  const { former, snit } = ting, gruppe = new THREE.Group();
+  const omslag = materiale(ting, { map: farve, tal, bump: 1.6, spejl: 1 });
+  const glat1 = materiale(ting, { color: b.stil.ryg, ruhed: 0.62, spejl: 0.6 });
+  const kant = materiale(ting, { map: snit, ruhed: 0.8 });
   const halv = (foran) => {
     const g = new THREE.Group(), side = foran ? 1 : -1;
     const låg = new THREE.Mesh(former.plade, foran ? omslag : glat1);
@@ -238,13 +244,14 @@ function lavFormer(ejer) {
 
 // ---------- Reolen ----------
 // Planker, bagvæg, rækker af gamle bøger bagved og et skilt med året under hver bog
-function lavReol({ ejer, rum, narv, træ }, bøger) {
+function lavReol(ting, bøger) {
+  const { ejer, narv, træ } = ting;
   const g = new THREE.Group();
   const fra = -11, til = AFSTAND * bøger.length + 9, L = til - fra, midt = (fra + til) / 2;
   træ.wrapS = træ.wrapT = THREE.RepeatWrapping;
   const trætone = (farve, b, h, ru = 0.5) => {
     const t = ejer.tag(træ.clone()); t.repeat.set(b, h); t.needsUpdate = true;
-    return ejer.tag(new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 1.2, color: farve, roughness: ru, envMap: rum, envMapIntensity: 0.55 }));
+    return materiale(ting, { map: t, bumpMap: t, bump: 1.2, color: farve, ruhed: ru, spejl: 0.55 });
   };
   const top = trætone(0x8a5a38, L / 7, 0.5, 0.42), front = trætone(0x9a6640, L / 7, 0.09), mørk = trætone(0x4a3020, L / 9, 1, 0.8);
   const planke = ejer.tag(new THREE.BoxGeometry(L, PLANKE.tyk, PLANKE.dyb + 1.7));
@@ -297,7 +304,7 @@ function lavReol({ ejer, rum, narv, træ }, bøger) {
     f.fillStyle = guld; t.fillStyle = GULD;
     for (const u of [f, t]) for (let i = 0; i < 3; i++) u.fillRect(30 + (i % 2) * 8, y0 + 56 + i * 26, 68 - (i % 2) * 16, 7);
     const F = ejer.farve(c), T = ejer.tal(c2);
-    const net = new THREE.InstancedMesh(form, ejer.tag(new THREE.MeshStandardMaterial({ map: F, bumpMap: T, bumpScale: 1.4, roughnessMap: T, metalnessMap: T, roughness: 1, metalness: 1, envMap: rum, envMapIntensity: 0.7 })), liste1.length);
+    const net = new THREE.InstancedMesh(form, materiale(ting, { map: F, tal: T, bump: 1.4, spejl: 0.7 }), liste1.length);
     ejer.tag(net);
     liste1.forEach(([x, y, b, h, skrå, tone], i) => {
       q.setFromEuler(e.set(0, 0, skrå));
@@ -315,14 +322,14 @@ function lavReol({ ejer, rum, narv, træ }, bøger) {
   bøger.forEach((b, i) => {
     const [c, f] = lærred(512, 140), [c2, t] = lærred(512, 140);
     f.fillStyle = '#c79b4c'; f.fillRect(0, 0, 512, 140);
-    t.fillStyle = 'rgb(200, 92, 255)'; t.fillRect(0, 0, 512, 140);
+    t.fillStyle = 'rgb(200, 92, 150)'; t.fillRect(0, 0, 512, 140);
     for (const [u, a] of [[f, '#241505'], [t, 'rgb(20, 190, 60)']]) {
       u.strokeStyle = u.fillStyle = a; u.lineWidth = 4; u.strokeRect(14, 14, 484, 112);
       u.font = "88px 'AtomLab Fell', Georgia, serif"; u.textAlign = 'center'; u.textBaseline = 'middle'; u.letterSpacing = '10px';
       u.fillText(String(b.år), 261, 74);
     }
     const F = ejer.farve(c), T = ejer.tal(c2);
-    const m = new THREE.Mesh(skilt, ejer.tag(new THREE.MeshStandardMaterial({ map: F, bumpMap: T, bumpScale: 1.5, roughnessMap: T, metalnessMap: T, roughness: 1, metalness: 1, envMap: rum, envMapIntensity: 1.2 })));
+    const m = new THREE.Mesh(skilt, materiale(ting, { map: F, tal: T, bump: 1.5, spejl: 1.2 }));
     m.position.set(pladsFor(i), -PLANKE.tyk / 2 - 0.012, PLANKE.dyb + 0.012);
     m.receiveShadow = true;
     g.add(m);
@@ -369,7 +376,7 @@ const STIK = /* glsl */ `
 const SLUT = '#include <tonemapping_fragment>\n#include <colorspace_fragment>';
 function lavSaturn(ejer) {
   const uniforms = {
-    uSynlig: { value: 0 }, uFlad: { value: 1 }, uFarve: { value: 0 }, uPapir: { value: new THREE.Color(0.6, 0.47, 0.34) },
+    uSynlig: { value: 0 }, uFlad: { value: 1 }, uFarve: { value: 0 }, uPapir: { value: new THREE.Color(0.47, 0.3, 0.165) },
     uLys: { value: new THREE.Vector3(0.62, 0.42, 0.66).normalize() }, uAkse: { value: new THREE.Vector3(0.5, 0.36, 0.79).normalize() }, uPol: { value: new THREE.Vector3(0, 1, 0) },
   };
   const kugle = ejer.tag(new THREE.ShaderMaterial({
@@ -388,22 +395,22 @@ function lavSaturn(ejer) {
         float hoejde = dot( N, uPol ), ned = dot( uLys, uPol );
         float s = -hoejde / ( abs( ned ) < 0.02 ? 0.02 : ned );
         if ( s > 0.0 ) { float q = length( N + uLys * s ); skygge = smoothstep( ${RING_IND.toFixed(3)}, 1.68, q ) * smoothstep( ${RING_UD.toFixed(3)}, 2.2, q ); }
-        float moerke = clamp( 0.62 - 0.8 * lys, 0.0, 1.0 );
+        float moerke = clamp( 0.86 - 0.95 * lys, 0.0, 1.0 );
         moerke = max( moerke, skygge * 0.6 );
         float vinkel = acos( clamp( dot( N, uAkse ), -1.0, 1.0 ) );
-        float blaek = streg( vinkel * 19.0, clamp( moerke * 1.05, 0.0, 0.72 ) );
+        float blaek = streg( vinkel * 15.0, clamp( moerke * 0.95, 0.0, 0.8 ) );
         blaek = max( blaek, streg( ( N.y * 0.8 + N.x * 0.6 ) * 21.0, clamp( ( moerke - 0.5 ) * 0.95, 0.0, 0.5 ) ) );
         float kant = 1.0 - smoothstep( 0.0, 0.2, N.z );
         blaek = max( blaek, kant );
         // Farverne: bånd efter bredden på kuglen
         float br = dot( N, uPol );
         float b = 0.5 + 0.5 * sin( br * 21.0 + 1.6 * sin( br * 7.0 ) );
-        vec3 farve = mix( vec3( 0.66, 0.46, 0.25 ), vec3( 0.88, 0.70, 0.45 ), b );
-        farve = mix( farve, vec3( 0.52, 0.42, 0.30 ), smoothstep( 0.72, 0.98, abs( br ) ) );
+        vec3 farve = mix( vec3( 0.34, 0.165, 0.05 ), vec3( 0.52, 0.31, 0.12 ), b );
+        farve = mix( farve, vec3( 0.24, 0.145, 0.07 ), smoothstep( 0.72, 0.98, abs( br ) ) );
         farve *= ( 0.05 + 0.95 * smoothstep( -0.12, 0.95, lys ) ) * ( 1.0 - 0.75 * skygge );
         vec3 papir = uPapir * ( 0.72 + 0.28 * smoothstep( -0.6, 0.7, lys ) );
         vec3 c = mix( papir, farve, uFarve );
-        c = mix( c, BLAEK, blaek * mix( 0.92, 0.34, uFarve ) );
+        c = mix( c, BLAEK, blaek * mix( 0.92, 0.2, uFarve ) );
         gl_FragColor = vec4( c, uSynlig * mix( 1.0, blaek * 0.92, uFlad ) );
         ${SLUT}
       }`,
@@ -431,9 +438,9 @@ function lavSaturn(ejer) {
         float u = ( q - ${RING_IND.toFixed(3)} ) / ${(RING_UD - RING_IND).toFixed(3)};
         float baand = 0.62 + 0.2 * sin( u * 34.0 ) * sin( u * 11.0 ) + 0.16 * smoothstep( 0.1, 0.35, u );
         baand *= 1.0 - 0.92 * smoothstep( 0.60, 0.62, u ) * smoothstep( 0.70, 0.68, u );
-        vec3 farve = vec3( 0.86, 0.72, 0.52 ) * baand * ( 1.0 - 0.93 * skygge );
+        vec3 farve = vec3( 0.42, 0.26, 0.125 ) * baand * ( 1.0 - 0.93 * skygge );
         vec3 c = mix( uPapir * 1.06, farve, uFarve );
-        c = mix( c, BLAEK, blaek * mix( 0.92, 0.3, uFarve ) );
+        c = mix( c, BLAEK, blaek * mix( 0.92, 0.2, uFarve ) );
         gl_FragColor = vec4( c, uSynlig * mix( 1.0, blaek * 0.92, uFlad ) );
         ${SLUT}
       }`,
@@ -463,14 +470,14 @@ function udenTegning(ejer, side47) {
   const [c, g] = lærred(B, H), r = slump(3);
   g.drawImage(side47, x0, y0, B, H, 0, 0, B, H);
   const d = g.getImageData(0, 0, B, H), felt = 48;
-  // Papirets farve i hvert felt: gennemsnittet af de lyseste punkter
+  // Papirets farve i hvert felt: gennemsnittet af de lyse punkter (ikke de allerlyseste, så feltet ikke kan ses)
   const nb = Math.ceil(B / felt) + 1, nh = Math.ceil(H / felt) + 1, net = new Float32Array(nb * nh * 3);
   for (let j = 0; j < nh; j++) for (let i = 0; i < nb; i++) {
     const punkter = [];
     for (let y = Math.max(0, (j - 1) * felt); y < Math.min(H, (j + 1) * felt); y += 3) for (let x = Math.max(0, (i - 1) * felt); x < Math.min(B, (i + 1) * felt); x += 3) { const k = (y * B + x) * 4; punkter.push([d.data[k] + d.data[k + 1] + d.data[k + 2], k]); }
     punkter.sort((a, b) => b[0] - a[0]);
-    const n = Math.max(4, Math.floor(punkter.length * 0.12));
-    for (const [, k] of punkter.slice(0, n)) for (let q = 0; q < 3; q++) net[(j * nb + i) * 3 + q] += d.data[k + q] / n;
+    const papir = punkter.slice(Math.floor(punkter.length * 0.14), Math.ceil(punkter.length * 0.34)), n = papir.length;
+    for (const [, k] of papir) for (let q = 0; q < 3; q++) net[(j * nb + i) * 3 + q] += d.data[k + q] / n;
   }
   for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
     const fx = x / felt, fy = y / felt, i = Math.floor(fx), j = Math.floor(fy), a = fx - i, b = fy - j, k = (y * B + x) * 4, korn = (r() - 0.5) * 7;
@@ -487,11 +494,19 @@ function udenTegning(ejer, side47) {
 
 // ---------- Bladene, der blader ----------
 const BØJ = 14;
-function lavBlad(ejer, forside, bagside) {
+function lavBlad(ting, forside, bagside) {
+  const { ejer } = ting;
   const form = ejer.tag(new THREE.PlaneGeometry(SIDE.b, SIDE.h, BØJ, 1));
   const g = new THREE.Group();
-  const m = (map, side) => new THREE.Mesh(form, ejer.tag(new THREE.MeshStandardMaterial({ map, side, roughness: 0.85, envMapIntensity: 0.3 })));
-  const f = m(forside, THREE.FrontSide), b = m(bagside, THREE.BackSide);
+  // Bagsiden deler punkterne, men har trekanterne den anden vej rundt og sine egne normaler (BackSide ville koste en shader mere)
+  const bagform = ejer.tag(new THREE.BufferGeometry()), bagnormal = new THREE.BufferAttribute(new Float32Array((BØJ + 1) * 6), 3);
+  bagform.setAttribute('position', form.attributes.position);
+  bagform.setAttribute('uv', form.attributes.uv);
+  bagform.setAttribute('normal', bagnormal);
+  bagform.setIndex([...form.index.array].reverse());
+  const m = (geo, map) => new THREE.Mesh(geo, materiale(ting, { map, ruhed: 0.85, spejl: 0.3 }));
+  const f = m(form, forside), b = m(bagform, bagside);
+  f.frustumCulled = b.frustumCulled = false;
   for (const x of [f, b]) { x.receiveShadow = true; g.add(x); }
   f.castShadow = true;
   // u: 0 ligger til højre, 1 ligger til venstre. Bladet bøjer mest midt i sving
@@ -511,15 +526,18 @@ function lavBlad(ejer, forside, bagside) {
       }
       p.needsUpdate = true;
       form.computeVertexNormals();
+      form.attributes.normal.array.forEach((v, i) => { bagnormal.array[i] = -v; });
+      bagnormal.needsUpdate = true;
     },
   };
 }
 // En side, der ligger i bogen: buet ned mod ryggen
-function lavSide(ejer, map, spejlet = false) {
+function lavSide(ting, map, spejlet = false) {
+  const { ejer } = ting;
   const form = ejer.tag(new THREE.PlaneGeometry(SIDE.b, SIDE.h, 24, 1)), p = form.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + SIDE.b / 2, fra = spejlet ? SIDE.b - x : x; p.setXYZ(i, (spejlet ? -fra : fra) + (spejlet ? -0.004 : 0.004), p.getY(i), 0.022 * (1 - Math.exp(-fra / 0.09)) + 0.004); }
   form.computeVertexNormals();
-  const m = new THREE.Mesh(form, ejer.tag(new THREE.MeshStandardMaterial({ map, roughness: 0.86, envMapIntensity: 0.3 })));
+  const m = new THREE.Mesh(form, materiale(ting, { map, ruhed: 0.86, spejl: 0.3 }));
   m.receiveShadow = true;
   return m;
 }
@@ -549,7 +567,7 @@ export function lavIntroHylde() {
     ]);
     if (væk) return;
     const narv = læderflise(), rum = lavRum(ejer);
-    const ting = { ejer, rum, narv, former: lavFormer(ejer), snit: tegnSnit(ejer), træ: ejer.farve(træ) };
+    const ting = { ejer, rum, narv, former: lavFormer(ejer), snit: tegnSnit(ejer), træ: ejer.farve(træ), tomt: tomtBillede(ejer) };
     gruppe.add(lavReol(ting, bøger));
     for (const [i, b] of bøger.entries()) {
       await pusterum(); // (et omslag ad gangen, så siden ikke fryser)
@@ -566,15 +584,15 @@ export function lavIntroHylde() {
     // Huygens' bog: side 47 til højre, en side til venstre og tre blade, der blader
     const kort = sider.map((x) => ejer.farve(x)), spejl = ejer.tag(kort[1].clone());
     spejl.wrapS = THREE.RepeatWrapping; spejl.repeat.x = -1; spejl.needsUpdate = true; // (bagsiden ses fra den anden side)
-    const højre = lavSide(ejer, kort[0]), venstre = lavSide(ejer, kort[1], true);
+    const højre = lavSide(ting, kort[0]), venstre = lavSide(ting, kort[1], true);
     hoved.bag.add(højre);
     venstre.rotation.y = Math.PI;
     venstre.position.z = 0;
     hoved.for1.add(venstre);
-    blade = BLADE.map((_, i) => lavBlad(ejer, kort[i === 1 ? 1 : 2], spejl));
+    blade = BLADE.map((_, i) => lavBlad(ting, kort[i === 1 ? 1 : 2], spejl));
     for (const b of blade) hoved.bag.add(b.gruppe);
     const uden = udenTegning(ejer, sider[0]);
-    lap = new THREE.Mesh(ejer.tag(new THREE.PlaneGeometry(uden.b, uden.h)), ejer.tag(new THREE.MeshStandardMaterial({ map: uden.billede, transparent: true, opacity: 0, depthWrite: false, roughness: 0.86, envMapIntensity: 0.3 })));
+    lap = new THREE.Mesh(ejer.tag(new THREE.PlaneGeometry(uden.b, uden.h)), materiale(ting, { map: uden.billede, transparent: true, opacity: 0, depthWrite: false, ruhed: 0.86, spejl: 0.3 }));
     lap.position.set(uden.x + 0.004, uden.y, 0.0275);
     lap.renderOrder = 1;
     lap.receiveShadow = true;
@@ -607,6 +625,14 @@ export function lavIntroHylde() {
     støv.renderOrder = 6;
     gruppe.add(støv);
     opdater(0, 0);
+    gruppe.visible = true;
+    // Shaderne laves her (egneShadere), én gang for hver slags: De ca. 30 materialer deler otte, og turen venter ellers på hvert materiale
+    const { komponist, kamera } = verden;
+    renderer.setRenderTarget(TEST_HURTIG ? null : komponist.readBuffer);
+    const slags = new Set([...renderer.compile(gruppe, kamera, scene)].map((m) => renderer.properties.get(m).currentProgram).filter(Boolean));
+    renderer.setRenderTarget(null);
+    gruppe.visible = false; // (så billederne imens ikke venter på dem)
+    for (const p of slags) { while (!væk && !p.isReady()) await new Promise((r2) => setTimeout(r2, 16)); if (væk) return; p.getUniforms(); await pusterum(); }
     gruppe.visible = true;
   }
 
@@ -652,7 +678,6 @@ export function lavIntroHylde() {
 
   const klar = byg();
   return {
-    kunSynligt: true,
     klar: () => klar,
     opdater,
     slut() {

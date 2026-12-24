@@ -263,7 +263,7 @@ export function stopOpdagelser() {
 export function tilIntro() {
   let hylde = null, væk = false;
   const klar = import('./bog/intro-hylde.js').then((m) => { if (væk) return null; hylde = m.lavIntroHylde(); return hylde.klar(); });
-  return { kunSynligt: true, klar: () => klar, opdater: (dt, t) => hylde?.opdater(dt, t), slut() { væk = true; hylde?.slut(); } };
+  return { egneShadere: true, klar: () => klar, opdater: (dt, t) => hylde?.opdater(dt, t), slut() { væk = true; hylde?.slut(); } };
 }
 export const introFiler = () => import('./bog/intro-hylde.js').then((m) => m.introFiler());
 
