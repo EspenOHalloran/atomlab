@@ -33,3 +33,8 @@
 - **Celler (Voronoi) ligner et skildpaddeskjold,** når pladerne har hver sin højde og lysstyrke. Næsten samme højde, lysstyrken fra en støj, der går på tværs af pladerne, og sand i tre størrelser hen over dem fik dem til at ligne klippe.
 - **Flisens AO skal være 1 på fladt sand:** Kornene skyggede for hinanden overalt (højst 0,76), så hele jorden blev mørk. Den deles nu med 85 %-fraktilen.
 - **Mål hver del med en kontakt, før der spares (igen):** Tabletten blev først 40-60 % langsommere. Gættet var klippepladerne med ti støjopslag, men uden dem var tiden den samme. Synderen var ét opslag i flisen (`textureGrad`). Et script, der ændrer shaderens tekst i én og samme side og måler midten af fem billeder, gav svaret på et minut og var meget roligere end to hele kørsler mod hinanden.
+
+## Mars i Gale (24. december 2026)
+- **Lagdelt klippe er en højde, der skæres i trin:** Landskabets egen højde plus bløde buler og to takkede bølger, skåret i lag på 5,5 cm, giver kanter, der følger bakken, uden et eneste opslag. Er alle kanter lige tydelige, ligner det højdekurver på et kort. Lag af forskellig tykkelse, kanter, der kommer og går (`st`), og sand hen over gør det til klippe. Lidt af kort-udseendet er tilbage, set lige ned fra tæt på.
+- **Roverens foto er facit for formen, ikke for farven:** NASA har justeret farverne til dagslys på Jorden. Den tegnede klippe er gjort lys som på fotoet, men varmere.
+- **Sten i 3D og en model på samme sted:** Stenene skal kende modellens plads (`fri`), ellers går de gennem hjulene, og modellens skygge skal også falde på dem (`roverSk`).

@@ -15,7 +15,14 @@
 - **Mellemlaget** begynder 46 m væk (`MELLEM_FRA`), som ved Jezero.
 - **Tablet:** flisen i 512, lagene, sandet og de store malede plader. Ingen 3D-sten.
 - **Billeder i shaderen:** 16 på Normal og Høj, præcis loftet (roveren er med). Der er ikke plads til flere.
-- **Tid pr. billede:** TID_HER
+- **Tid pr. billede** (testbrowseren, 1280 × 800, `main` og den nye skiftevis to gange, middel i ms, usikkerhed ca. ±15 %):
+
+| Naukluft | Vandret | Ned (−40°) | Lodret ned |
+|---|---|---|---|
+| Tablet, før → nu | 1.131 → 1.270 | 1.348 → 1.276 | 1.892 → 2.036 |
+| Pc (Normal), før → nu | 1.128 → 1.028 | 1.346 → 1.251 | 2.193 → 2.219 |
+
+  Hos Curiosity (pc, én gang): 786 → 805, 956 → 1.040, 1.727 → 1.697 og mod roveren 1.104 → 874. Forskellen er altså mindre end usikkerheden, men tabletten er måske lidt langsommere (op til ca. 12 % vandret). **Ikke målt på Iris Xe og Tab A11.**
 - **Testadgang:** som ved Jezero, og `stå().blokke.vedFri` (m fra roverens midte til den nærmeste sten).
 
 ## Jezero tæt på (24. december 2026)
