@@ -1,8 +1,19 @@
 # Koden: Jorden tæt på i Stå på Mars (Jezero og Gale)
 
-*Delt ud af [staa-paa-mars.md](staa-paa-mars.md) 24. december 2026. Planen og stenene fra Blender (ikke lavet) står i [prompt-mars-jord.md](../prompt-mars-jord.md).*
+*Delt ud af [staa-paa-mars.md](staa-paa-mars.md) 24. december 2026. Planen står i [prompt-mars-jord.md](../prompt-mars-jord.md).*
 
 `lavLandskab` i `js/solsystem/landskab.js` laver `J` (`{ art, trin, sten3d, glsl }`, `art` er krateret), og `lavFragment(J)` og `lavVertex(J)` lægger delene ind. Flisen og stenene er månernes (`js/maaner/detalje.js` og `js/maaner/blokke.js`) med hver sin nøgle i `DETALJE` og `BLOKKE`.
+
+## Stenene fra Blender i Jezero (24. december 2026)
+*Før og efter: [efter-sten.jpg](../mars-jord/efter-sten.jpg). Kun Normal og Høj: Tabletten har ingen sten i 3D og henter dem ikke.*
+
+- **Scriptet** `billeder/solsystem/lav_sten.py` (bpy 5.3.1, numpy, scipy, scikit-image, ca. 1½ minut) laver seks sten: klodser brudt af planer og skåle, med huller, revner og lag. Hver fås i fire niveauer (90, 320, 1.000 og 1.600 trekanter). De otte former i `BLOKKE` deler de seks sten.
+- **Filerne:** `landskab/jezero-sten.json` (formerne, 213 KB) og `jezero-sten.webp` (357 KB, 384 punkter pr. sten): normalen (rg), krogene (b) og farvetonen (a) fra den fine sten.
+- **Opslaget** (`STEN_GLSL` i `blokke.js`): efter retningen fra stenens midte, foldet ud som et oktaeder (`fold` i scriptet og `stenFold` i shaderen skal være ens). Derfor passer ét billede til alle niveauer, og der er ingen uv-koordinater. Bunden i 0 og højden 1 som formlens.
+- **`blender: true`** i `BLOKKE` tænder det i stenenes shader. Månernes og Gales shadere er uændrede tegn for tegn.
+- **`brugSten(data, billede)`** skifter formerne i de samme net, og uden noget er det formlens igen. Det er også nødløsningen, hvis en af filerne ikke kan hentes. Pladserne og størrelserne er de samme, men stenene fylder lidt mindre til siden, fordi de er brudt af.
+- **Tid pr. billede** (testbrowseren, 1280 × 800, ved randen, formlens og Blenders sten skiftevis i den samme side, middel af tre): vandret 557 ms med formlens og 549 ms med Blenders, ned (−40°) 739 og 774 ms. Det er inden for usikkerheden. **Ikke målt på Iris Xe.**
+- **Testadgang:** `stå().blokke.blender`, `stenTest({ sten: false })` (formlens) og `stene(fra, til)` (listen over sten i en afstand). Testen er `mars-sten`.
 
 ## Gale tæt på (24. december 2026)
 *Før og efter: [efter-gale.jpg](../mars-jord/efter-gale.jpg). Tegnet efter Curiositys foto fra Naukluft (PIA20332).*
@@ -30,7 +41,7 @@
 
 - **Flisen** (`landskab/jezero-detalje*.png`, `jezero()` i `lav_detalje.py`, `DETALJE.jezero` i `js/maaner/detalje.js`): sand i lave bølger og kantet grus i pletter, 1,7 og 5,6 m stor. Den erstatter kornet og de små malede sten. Solens retning regnes i forhold til jordens hældning (`solT`, `solN`), så de små skygger passer på skråningen ved randen. `middel` er flisens middelhøjde, som scriptet skriver ud: Laves flisen om, skal tallet rettes.
 - **Klippepladerne** (`PLADER_GLSL`): celler på ca. 0,72 m med ujævne kanter i felter, der følger fotoets lysstyrke. Hver plade har sin højde (3-6,6 cm), og sandet (tre størrelser støj) ligger hen over dem. Naboens skygge regnes af højdeforskellen, uden opslag. De erstatter de flade sekskanter.
-- **Stenene i 3D** (`BLOKKE.jezero` i `js/maaner/blokke.js`, Normal 2.000 og Høj 4.000, 3-90 cm, ud til 55 m, formen `kantet`): `tæt` samler dem om stedet, og `nær` 0,055 holder de store væk fra fødderne (højst 22 cm 4 m væk). Lyset er `BLOK_LYS_MARS`. `frigivKort` og `lavKort` tager skyggekortene ud af grafikkortet og ind igen, når man letter og lander.
+- **Stenene i 3D** (`BLOKKE.jezero` i `js/maaner/blokke.js`, Normal 2.000 og Høj 4.000, 3-90 cm, ud til 55 m, formerne fra Blender og `kantet` som nødløsning): `tæt` samler dem om stedet, og `nær` 0,055 holder de store væk fra fødderne (højst 22 cm 4 m væk). Lyset er `BLOK_LYS_MARS`. `frigivKort` og `lavKort` tager skyggekortene ud af grafikkortet og ind igen, når man letter og lander.
 - **Mellemlaget** (`ramLag`) begynder ved Jezero først 46 m væk (`MELLEM_FRA`).
 - **Farven** er ganget med (0,76, 0,66, 0,6) i hele landskabet ved Jezero, målt med øjet mod Perseverances foto.
 - **Tablet** (trinnet): flisen i 512 i én størrelse, pladerne og de store malede sten. Ingen 3D-sten.

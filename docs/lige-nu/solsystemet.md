@@ -2,9 +2,9 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Jorden tæt på Mars, Gale).*
 
-**Senest lavet (24. december 2026): Jorden tæt på Mars, Gale** (status **prøve**, nr. 84 i Ikke afprøvet, [koden](../kode/mars-jorden.md), [før og efter](../mars-jord/efter-gale.jpg)). Ved Naukluft og Hos Curiosity er den glatte, brune jord blevet til lys sandsten i tynde lag med takkede trin, revner, mørkt sand i vindbølger og skarpe skiver af sten i 3D, tegnet efter Curiositys eget foto. Ingen sten ligger under roveren. Hele landskabet i Gale er lysere end før. Månerne og Jezero er uændrede. Tiden pr. billede er omtrent som før i testbrowseren, men ikke målt på Tab A11 og Iris Xe.
+**Senest lavet (24. december 2026): Stenene fra Blender ved Jezero** (status **prøve**, nr. 83 i Ikke afprøvet, [koden](../kode/mars-jorden.md), [før og efter](../mars-jord/efter-sten.jpg)). De runde klumper i 3D er blevet til seks brudte sten med kanter, huller, revner og lag. Forskellen er tydelig ved landingsstedet og med kikkerten, og mindre ved randen og med Solen i ryggen. Kun pc: Tabletten har ingen sten i 3D. Ikke målt på Iris Xe.
 
-**Næste (go er givet):** Stenene fra Blender til Jezero (og Gales skiver, hvis de betaler sig), i en ny session ([prompten](../prompt-mars-jord.md), "Prompt til del 2"). **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.**
+**Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 

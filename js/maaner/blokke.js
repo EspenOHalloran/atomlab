@@ -28,6 +28,7 @@ import { LAG_GLSL } from '../solsystem/landskab-kerne.js';
 // Enceladus: sne og is, kun lidt forskel. Titan: kun lysstyrken (stenens farve er jordens, BLOK_LYS_TITAN).
 // tæt: hvor tæt de ligger om stedet (0,85, hvis den mangler, større: flere tæt på). nær: den
 // største sten i forhold til afstanden (0,055: højst 22 cm 4 m væk). frø: til pladserne og formerne.
+// blender: formerne hentes fra Blender (brugSten), og formlens (form) er nødløsningen.
 // halv: blødere og lysere skygge langt fra blokken. straale: hvordan skyggen følges ned til jorden (STRAALE_GLSL).
 export const BLOKKE = {
   europa: { antal: [900, 1800], r: 55, d: [0.15, 2.4], hæld: 1.5, flad: [0.4, 0.85], form: 'kantet', farve: [0.86, 0.91, 1.0], farve2: [0.93, 0.86, 0.76], lys: 0.9, kontakt: 0.35, tekstur: 1, halv: true, straale: 'lige' },
@@ -35,7 +36,7 @@ export const BLOKKE = {
   titan: { antal: [1200, 2400], r: 14, d: [0.04, 0.15], hæld: 1.2, flad: [0.35, 0.85], form: 'sten', farve: [1, 1, 1], farve2: [0.8, 0.8, 0.8], lys: 1.0, kontakt: 0.25, tekstur: 0.35, straale: 'lodret' },
   // Stå på Mars ved Jezero (24. december 2026): mange kantede sten på 3-20 cm og få over 50 cm, som på Perseverances fotos.
   // Skarpe skygger. Farven er lineær (gråbrun, nogle lysere), og lyset er jordens (BLOK_LYS_MARS i landskab.js).
-  jezero: { antal: [2000, 4000], r: 55, tæt: 1.6, nær: 0.055, d: [0.03, 0.9], hæld: 1.75, flad: [0.4, 0.85], form: 'kantet', farve: [0.122, 0.081, 0.056], farve2: [0.215, 0.146, 0.098], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21] },
+  jezero: { antal: [2000, 4000], r: 55, tæt: 1.6, nær: 0.055, d: [0.03, 0.9], hæld: 1.75, flad: [0.4, 0.85], form: 'kantet', farve: [0.122, 0.081, 0.056], farve2: [0.215, 0.146, 0.098], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21], blender: true },
   // Gale (24. december 2026): flade, skarpe skiver af lagdelt sandsten i bunker, som på Curiositys foto fra Naukluft. lag: tykkelsen
   // (m) af de tynde lag, der ses på siderne. bunke: hvor meget de samles (større: færre uden for bunkerne).
   gale: { antal: [2000, 4000], r: 55, tæt: 1.5, nær: 0.06, d: [0.035, 1.0], hæld: 1.55, flad: [0.12, 0.42], form: 'skive', bunke: 2.4, lag: 0.011, farve: [0.36, 0.27, 0.195], farve2: [0.27, 0.215, 0.17], lys: 1.0, kontakt: 0.15, tekstur: 0.35, straale: 'glat', frø: [505, 12, 22] },
@@ -412,7 +413,7 @@ export function blokSkyggeGlsl(tap = 4, halv = null) {
 
 // Blokkenes vertex-shader: rel (m fra stedet), normalen og det, der hører til stenen selv: punktet i stenens egne
 // koordinater (m, så detaljen følger stenen, når den er drejet), den glatte normal i dem og drejningen (til detaljen)
-const BLOK_VERTEX = /* glsl */ `
+const blokVertex = (blender) => /* glsl */ `
   varying vec3 vRel;
   varying vec3 vNb;
   varying vec3 vObj;
@@ -422,7 +423,10 @@ const BLOK_VERTEX = /* glsl */ `
 
   attribute vec3 aInfo;  // lysstyrke, hvor dybt den er sunket (0-1 af højden) og farvetonen (0-1)
   attribute vec3 aGlat;
-  attribute float aFlade;
+  attribute float aFlade;${blender ? `
+  attribute float aFelt;  // stenens felt i billedet fra Blender
+  varying vec4 vSten;     // punktet i stenens egne mål (højden 1) og feltet
+  varying vec3 vSk;` : ''}
   void main() {
     vec4 m = instanceMatrix * vec4(position, 1.0);
     vRel = m.xyz;
@@ -431,11 +435,38 @@ const BLOK_VERTEX = /* glsl */ `
     vNb = normalize(drej * (normal / sk));
     vObj = position * sk + aInfo.x * 31.0 + aInfo.z * 17.0; // (hver sten sit eget udsnit af flisen)
     vNo = normalize(aGlat / sk);
-    vDrej = drej;
+    vDrej = drej;${blender ? `
+    vSten = vec4(position, aFelt);
+    vSk = sk;` : ''}
     // (højden over jorden i forhold til stenens størrelse: 0 ved jorden, 1 ca. 5-25 cm oppe)
     vInfo = vec3(aInfo.x * aFlade, aInfo.z, (position.y - aInfo.y) * sk.y / (0.05 + 0.2 * sk.y));
     gl_Position = projectionMatrix * modelViewMatrix * m;
   }`;
+
+// Stenene fra Blender (blender i BLOKKE, billeder/solsystem/lav_sten.py): normalen, krogene og farvetonen fra den fine sten,
+// slået op efter retningen fra stenens midte, foldet ud som i scriptet (fold). Må kun kaldes i en if, der er ens for alle pixel (fwidth).
+const STEN_GLSL = /* glsl */ `
+      uniform sampler2D tSten;
+      uniform vec4 uSten;   // 1, når den er hentet, felterne på hver led og punkter pr. felt
+      varying vec4 vSten;
+      varying vec3 vSk;
+      vec2 stenFold(vec3 d) {
+        d /= abs(d.x) + abs(d.y) + abs(d.z);
+        return d.y >= 0.0 ? d.xz : (1.0 - abs(d.zx)) * vec2(d.x >= 0.0 ? 1.0 : -1.0, d.z >= 0.0 ? 1.0 : -1.0);
+      }
+      vec4 stenOpslag() {
+        vec3 d = normalize(vSten.xyz - vec3(0.0, 0.5, 0.0));
+        float lod = clamp(log2(max(length(fwidth(d)) * uSten.w * 0.35, 1.0)), 0.0, 4.0);
+        float kant = 0.5 * exp2(ceil(lod)) / max(uSten.w, 1.0), nr = floor(vSten.w + 0.5);
+        vec2 p = clamp(stenFold(d) * 0.5 + 0.5, kant, 1.0 - kant) + vec2(mod(nr, uSten.y), floor(nr / uSten.y));
+        p /= uSten.yz;
+        return textureLod(tSten, vec2(p.x, 1.0 - p.y), lod);
+      }
+      vec3 stenNormal(vec2 p) {
+        float y = 1.0 - abs(p.x) - abs(p.y);
+        vec2 q = y >= 0.0 ? p : (1.0 - abs(p.yx)) * vec2(p.x >= 0.0 ? 1.0 : -1.0, p.y >= 0.0 ? 1.0 : -1.0);
+        return normalize(vec3(q.x, y, q.y));
+      }`;
 
 // Mørket på jorden om hver sten (en flad plet under den, ganget på det, der er tegnet): Lyset fra isen omkring (og på
 // Titan fra himlen) når ikke helt ind under kanten. Kun en smal kant, for Solen lyser stadig jorden lige ved siden af.
@@ -454,6 +485,23 @@ const PLET_FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(vec3(1.0 - uPlet * k * k), 1.0);
   }`;
 
+// Formerne fra Blender (jezero-sten.json) som attributter, én liste pr. sten med et sæt pr. niveau. Normalen her er kun til
+// flisens vægt og skyggens afstand: Lyset bruger billedets.
+function stenFormer(data, antal) {
+  const tal = (t, Slags) => new Slags(Uint8Array.from(atob(t), (c) => c.charCodeAt(0)).buffer);
+  return data.sten.map((nivs, nr) => {
+    const sæt = nivs.map(({ p, t }) => {
+      const g = new THREE.BufferGeometry(), pos = Float32Array.from(tal(p, Int16Array), (x) => x * data.enhed);
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setIndex(new THREE.BufferAttribute(tal(t, Uint16Array), 1));
+      g.computeVertexNormals();
+      const n = pos.length / 3, { position, normal } = g.attributes;
+      return { index: g.index, position, normal, aGlat: normal, aFlade: new THREE.BufferAttribute(new Float32Array(n).fill(1), 1), aFelt: new THREE.BufferAttribute(new Float32Array(n).fill(nr), 1) };
+    });
+    return Array.from({ length: antal }, (_, i) => sæt[Math.min(i, sæt.length - 1)]);
+  });
+}
+
 // m: månens id. u: landskabets uniforms (kerne.u og isverdenens/Titans egne: lyset), som blokkene deler. lys: GLSL, der
 // regner lyset på blokken (funktionen blokLys(n, rel, V, sk, a) giver farven før eksponeringen). hoved: det, lys skal bruge.
 // Giver gruppe (blokkene, læg den i landskabets gruppe), læg(højdeVed, steder) (læg blokkene om stederne: [øst, nord] m
@@ -464,7 +512,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   const T = BLOKKE_TRIN();
   const gruppe = new THREE.Group();
   gruppe.scale.setScalar(0.001); // (blokkene i m, landskabet i km)
-  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, frigivKort() {}, lavKort() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
+  if (!T.til) return { gruppe, uniforms: {}, glsl: '', læg() {}, opdater() {}, brugSten() {}, stene: () => [], frigivKort() {}, lavKort() {}, lavRegneShadere: ({ færdig } = {}) => færdig?.(), test: () => ({ antal: 0 }), frigiv() {}, stop() {} };
   const titan = m === 'titan';
   const r = frø(B.frø?.[0] ?? (m === 'europa' ? 101 : m === 'enceladus' ? 202 : 303));
   // Former: otte pr. måne, hver i flere opløsninger (NIVEAUER, LOD: Måner · Rundere sten, 15. december 2026). Hver blok
@@ -528,12 +576,12 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
   if (B.halv) uniforms.tBlokT = { value: mål.texture };
   const glsl = blokSkyggeGlsl(T.n ? 9 : 4, B.halv ? [BOKS, NÆR].map((b) => Math.max(0, Math.round(Math.log2((HALV_CELLE * STR) / (2 * b))))) : null); // (Høj: ni opslag, blødere kant)
   // (uBlokEgen: blokkene læser selv kortet; 0 kun til målingen i tests/vaerktoejer/skygge-tidsbillede.mjs)
-  const bu = { ...u, ...uniforms, uBlokEgen: { value: 1 }, uBlokFarve: { value: new THREE.Vector3(...B.farve) }, uBlokFarve2: { value: new THREE.Vector3(...B.farve2) }, uKontakt: { value: B.kontakt }, uTekstur: { value: B.tekstur } };
+  const bu = { ...u, ...uniforms, uBlokEgen: { value: 1 }, uBlokFarve: { value: new THREE.Vector3(...B.farve) }, uBlokFarve2: { value: new THREE.Vector3(...B.farve2) }, uKontakt: { value: B.kontakt }, uTekstur: { value: B.tekstur }, ...(B.blender && { tSten: { value: null }, uSten: { value: new THREE.Vector4(0, 1, 1, 1) } }) };
   // Isens (eller stenens) overflade på blokkene: flisen fra detaljerne (js/maaner/detalje.js) lagt på fra tre sider
   // (x, y og z), halvt så stor som på jorden, så blokkene ikke er glatte
   const mat = new THREE.ShaderMaterial({
     uniforms: bu,
-    vertexShader: BLOK_VERTEX,
+    vertexShader: blokVertex(B.blender),
     fragmentShader: /* glsl */ `
       ${detaljeHoved(m)}
       ${hoved}
@@ -547,13 +595,21 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
       varying vec3 vObj;
       varying vec3 vNo;
       varying vec3 vInfo;
-      varying mat3 vDrej;
+      varying mat3 vDrej;${B.blender ? STEN_GLSL : ''}
       ${lys}
       void main() {
         vec3 n = normalize(vNb);
         vec3 V = normalize(uKam - vRel);
         float vend = dot(n, V) < 0.0 ? -1.0 : 1.0; // (begge sider: de flade blokke kan ses fra kanten)
-        n *= vend;
+        n *= vend;${B.blender ? `
+        // Den fine stens egen normal (kun drejet og strakt med stenen), krogene og tonen
+        float aoS = 1.0;
+        if (uSten.x > 0.5) {
+          vec4 st = stenOpslag();
+          n = normalize(vDrej * (stenNormal(st.rg * 2.0 - 1.0) / vSk));
+          vend = 1.0;
+          aoS = mix(1.0, st.b, 0.6) * (0.7 + 0.6 * st.a); // (krogene kun delvist: Solen når ned i dem)
+        }` : ''}
         float aoB = 1.0;
         #ifdef DETALJE
         if (uDetalje > 0.0) {
@@ -582,7 +638,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
         }
 ` : ''}        // (mørkere, hvor stenen møder jorden: lyset fra omgivelserne når ikke ind)
         float kontakt = mix(1.0 - uKontakt, 1.0, smoothstep(0.0, 1.0, vInfo.z));
-        vec3 farve = mix(uBlokFarve, uBlokFarve2, vInfo.y) * vInfo.x * mix(1.0, aoB, 0.7 * uTekstur) * kontakt;
+        vec3 farve = mix(uBlokFarve, uBlokFarve2, vInfo.y) * vInfo.x * mix(1.0, aoB, 0.7 * uTekstur) * kontakt${B.blender ? ' * aoS' : ''};
         // (blokkens egen skygge kun på de sider, der vender mod Solen, og med god afstand, ellers en takket kant. Fra
         // stenkortet: Kortet på jorden passer ikke med punkterne på en stor blok, og dens side fik en takket skygge.)
         float sk = ${titan ? '1.0' : 'mix(1.0, blokSkyggeP(vRel + n * 0.05, 0.1), smoothstep(0.02, 0.25, dot(n, uSol)) * uBlokEgen)'};
@@ -637,6 +693,25 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
       sk.geometry.attributes.aPlan.array.set(alle.plan.subarray(i * 3, i * 3 + 3), j * 3);
     }
     for (const sk of skyggeNet) { sk.visible = sk.count > 0; sk.instanceMatrix.needsUpdate = true; sk.geometry.attributes.aPlan.needsUpdate = true; }
+  }
+  // Skift formerne ud med stenene fra Blender (data: jezero-sten.json, billede: jezero-sten.webp) eller tilbage til formlens
+  // (null). De samme net bruges, så pladserne, skyggerne og niveauerne er de samme.
+  const formler = B.blender ? net.map(({ mesh: { geometry: g } }) => ({ index: g.index, ...Object.fromEntries(['position', 'normal', 'aGlat', 'aFlade'].map((a) => [a, g.attributes[a]])) })) : [];
+  let nye = null; // (laves én gang og bruges igen ved næste landing)
+  function brugSten(data, billede) {
+    if (!B.blender) return;
+    const til = Boolean(data && billede);
+    if (til) nye ??= stenFormer(data, NIVEAUER.length);
+    net.forEach((x, i) => {
+      const f = til ? nye[x.k % nye.length][x.niv] : formler[i], g = x.mesh.geometry;
+      g.setIndex(f.index);
+      for (const a of ['position', 'normal', 'aGlat', 'aFlade', 'aFelt']) if (f[a]) g.setAttribute(a, f[a]); else g.deleteAttribute(a);
+      g.computeBoundingSphere();
+      x.tri = g.index.count / 3;
+    });
+    bu.tSten.value = til ? billede : null;
+    bu.uSten.value.set(til ? 1 : 0, ...(til ? data.felter : [1, 1]), til ? data.felt : 1);
+    regnetSol.set(0, 0, 0); // (skyggerne regnes igen med de nye former)
   }
   const netFor = (k, niv) => net[k * NIVEAUER.length + niv];
   // Pletterne under stenene (én flad firkant pr. sten, ganget på jorden: ingen ekstra lys, kun lidt mørkere)
@@ -896,6 +971,13 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     }
     return bedst;
   }
+  // (til tests og billeder: stenene mellem fra og til m fra kameraet, de største først)
+  function stene(fra, til) {
+    return Array.from({ length: lagt }, (_, i) => {
+      const [dx, dy, dz] = [0, 1, 2].map((a) => alle.c[i * 3 + a] - (a === 0 ? lodSidst.x : a === 1 ? lodSidst.y : lodSidst.z)), l = Math.hypot(dx, dz);
+      return { afstand: +Math.hypot(l, dy).toFixed(2), str: +alle.str[i].toFixed(2), form: alle.k[i], niv: alle.niv[i], kompas: +(((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360).toFixed(1), vinkel: +((Math.atan2(dy, l) * 180) / Math.PI).toFixed(1) };
+    }).filter((x) => x.afstand >= fra && x.afstand <= til).sort((a, b) => b.str - a.str);
+  }
   // (til tests: m fra stedet til kanten af den nærmeste sten)
   // (x, z: et andet punkt i m fra stedet, fx roveren)
   function tættest(x = 0, z = 0) {
@@ -904,12 +986,12 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     return isFinite(m) ? +m.toFixed(2) : null;
   }
   return {
-    gruppe, uniforms, glsl, læg, opdater, skyggeScene, skyggeKamera, mål, lavRegneShadere,
+    gruppe, uniforms, glsl, læg, opdater, brugSten, stene, skyggeScene, skyggeKamera, mål, lavRegneShadere,
     // Skyggekortene ud af grafikkortet og ind igen (Stå på Mars slipper alt, når man letter). Ind: tømt med det samme, ellers
     // afviser WebGL tegningen (se tøm ovenfor).
     frigivKort() { mål.dispose(); målSten.dispose(); },
     lavKort() { tøm(mål); tøm(målSten); },
-    test: () => ({ antal: lagt, tættest: tættest(), ...(friNu && { vedFri: tættest(friNu[0] - midt.x, midt.y - friNu[1]) }), kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
+    test: () => ({ antal: lagt, ...(B.blender && { blender: bu.uSten.value.x > 0 }), tættest: tættest(), ...(friNu && { vedFri: tættest(friNu[0] - midt.x, midt.y - friNu[1]) }), kort: STR, regnet: uniforms.uBlokke.value > 0, gange, felter: uniforms.uBlokFelt.value.map((v) => v.toArray()), former: new Set(net.filter(({ mesh }) => mesh.count > 0).map(({ k }) => k)).size, pletter: pletter.count, trekanter: net.reduce((t, { mesh, tri }) => t + mesh.count * tri, 0), niveauer: NIVEAUER.map((_, niv) => net.reduce((t, n) => t + (n.niv === niv ? n.mesh.count : 0), 0)), lodPx, grænser: NIV_PX.map((x) => (isFinite(x) ? Math.round(x) : null)), nærmest: nærmest() }),
     // Kun til tests: hvor mange pixel i det store og det nære felt der har en skygge (det store må ikke være tomt). Dybden
     // kan ikke læses direkte, så kortet tegnes af i et billede: sort, hvor der er tegnet noget (dybden er under 1).
     skyggeFelter() {

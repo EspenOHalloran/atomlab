@@ -25,7 +25,8 @@ import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
 import { ØJE, LAG_GLSL, netVertex, lavKerne } from './landskab-kerne.js';
 import { detaljeHoved, detaljeFragment, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from '../maaner/detalje.js';
-import { lavBlokke, BLOKKE_TRIN } from '../maaner/blokke.js';
+import { lavBlokke, BLOKKE, BLOKKE_TRIN } from '../maaner/blokke.js';
+import { MAPPE } from './hent.js';
 
 const R = 3396190; // m: den kugle, USGS' kort er lavet til
 export { ØJE }; // (fra den fælles motor, landskab-kerne.js)
@@ -778,6 +779,10 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
   };
   const højdeNavn = (navn, global) => (global ? navn.replace('{}', TEST_HURTIG ? '1k' : '2k') : TEST_HURTIG ? navn.replace('.png', '-lille.png') : navn);
 
+  // Formerne på stenene fra Blender (billeder/solsystem/lav_sten.py), hentet én gang
+  let stenSvar = null, stenNu = [];
+  const hentForm = () => (stenSvar ??= fetch(new URL('landskab/jezero-sten.json', MAPPE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { stenSvar = null; throw e; }));
+
   let stedId = null;
   let hentId = 0;
   // Gå til et sted: hent lagene (lag 2 og 3 deles af stederne ved samme krater) og kald klar, når alle er hentet.
@@ -808,6 +813,8 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
       if (J) {
         u.uDetalje.value = ny.tDetalje ? 1 : 0;
         blokke.lavKort();
+        stenNu = ny.stenForm && ny.tSten ? [ny.stenForm, ny.tSten] : [];
+        blokke.brugSten(...stenNu);
         blokke.læg(kerne.hentet.h0, kerne.lagData[0], [[st.øst, st.nord]], u.uH0.value, fri[id] ?? null);
       }
       opdaterHimmel();
@@ -826,6 +833,12 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
     if (J) {
       mangler++;
       hent(detaljeFil(krater, J.trin), (t) => { ny.tDetalje = t; ét(); }, { farve: false, anisotropi: Math.min(J.trin.aniso, anisotropi), rundt: 'begge', fejl: ét, vendt: true });
+    }
+    // Stenene fra Blender (Jezero, kun med sten i 3D): Kan de ikke hentes, bruges formlens (lavForm i blokke.js)
+    if (J?.sten3d && BLOKKE[krater].blender) {
+      mangler += 2;
+      hentForm().then((d) => { ny.stenForm = d; ét(); }, ét);
+      hent('landskab/jezero-sten.webp', (t) => { ny.tSten = t; ét(); }, { farve: false, rundt: false, fejl: ét, vendt: true });
     }
     mangler++;
     hent(`mars-${krater}-farve.jpg`, (t) => { ny.tFarve = t; ét(); }, { rundt: false, fejl: ét, vendt: true });
@@ -895,7 +908,9 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
     tom: hvid,
     // Kun til tests
     // (til målinger: hver del af stenene og ambient occlusion til og fra)
-    stenTest({ naer = true, mellem = true, ao = true } = {}) { u.uNaer.value = naer ? 1 : 0; u.uMellem.value = mellem ? 1 : 0; u.uAO.value = ao && !kerne.venterAO() ? 1 : 0; },
+    // (sten: stenene fra Blender til og fra, stene(fra, til): dem mellem fra og til m fra kameraet)
+    stene: (fra, til) => blokke?.stene(fra, til) ?? [],
+    stenTest({ naer = true, mellem = true, ao = true, sten = null } = {}) { if (sten !== null) blokke?.brugSten(...(sten ? stenNu : [])); u.uNaer.value = naer ? 1 : 0; u.uMellem.value = mellem ? 1 : 0; u.uAO.value = ao && !kerne.venterAO() ? 1 : 0; },
     test: () => {
       const k = kerne.test();
       return { sted: stedId, tid: timer, højde: u.uH0.value, net: k.net, stykker: k.stykker, skygger: k.skygger, ao: k.ao, stenArt: u.uStenArt.value, groveSkygger: k.groveSkygger, strimler: k.strimler, regner: k.regner, solHøjde: THREE.MathUtils.radToDeg(Math.asin(u.uSol.value.y)), ...(J && { detalje: u.uDetalje.value, blokke: blokke.test() }), måner: hu.uMaane.value.map((m) => ({ højde: THREE.MathUtils.radToDeg(Math.asin(m.y)), kompas: (THREE.MathUtils.radToDeg(Math.atan2(m.x, -m.z)) + 360) % 360, bredde: THREE.MathUtils.radToDeg(2 * m.w) })) };
@@ -909,7 +924,7 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
       u.tRover.value = hvid;
       kerne.frigiv();
       u.tFarve.value = tom;
-      if (J) { u.tDetalje.value = tom; u.uDetalje.value = 0; blokke.frigiv(); blokke.frigivKort(); }
+      if (J) { u.tDetalje.value = tom; u.uDetalje.value = 0; blokke.brugSten?.(); stenNu = []; blokke.frigiv(); blokke.frigivKort(); }
     },
     stop() {
       mat.dispose();
