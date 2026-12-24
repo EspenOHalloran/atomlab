@@ -43,7 +43,18 @@
 - **Den nye model afslører naboen** (Cassini ved siden af Huygens, 24. december 2026). Gløder den, så mål det lyseste punkt i et `FloatType`-lærred fra 12 sider, og skru på farve og ruhed på siden, til tallet er ca. 0,7. Så skal der ingen ny shader til, og to steder kunne få de samme farver i første forsøg.
 - **Prøv en ny test ved at tage rettelserne ud** i et `git worktree` på en anden port. Et tjek af disen bestod også uden rettelsen, fordi det målte 200 km for højt.
 
+- **En flamme spejles som en streg og ikke som en prik** (Ild, 24. december 2026): Find det sted på stregen, spejlingen kommer nærmest, og læg en smal og en bred del sammen. Så ligner det en flamme i messingen (`GENSKÆR_KODE` i `js/ild/bord-blender.js`).
+- **Stearin gløder indefra:** Lad den lyse varmt øverst og tone ud nedad efter højden. Det gav mest for stearinlyset. Tæt på flammen skal lyset have et blødt loft, ellers brænder kanten ud.
+- **Se efter, om det gamle selv har fejl,** før målene kopieres. Luftringens huller vendte væk, når den var åben, og kogezonen stak ud over pladen.
+- **Hold modulet og filen tilbage hver for sig** i testen, og prøv et tryk på "Næste ›" imens. Ventetiden i `hent.js` begynder først, når modulet er kommet, så modulet skal have sin egen grænse. Et `setTimeout` i turen venter ikke af sig selv.
+- **Mål tiden pr. billede med kun én fane** (`TID=1` i `ild-billeder.mjs`), og mindst to gange. Med to faner kan tallene ikke bruges.
+
 ## Faldgruber
+- **En sort ting foran en mørk himmel er væk.** Et svagt skær i kanten gør, at man kan se, at den er sort.
+- **Se også scenen dér, hvor lampen skifter karakter** (vægtløshed): Lyset på tingene var stadig gult, selv om flammen var blå.
+- **Udsynet i en skjult ende smitter:** Slangens punkter inde i hanen fik udsynet 0, og derfor blev stykket udenfor sort. Del formen, hvor noget sidder udenpå.
+- **Mål bordet, når lampen er slukket.** Første udgave havde 22 mod 38 i dag, og det kunne ikke ses på billedet med flammen tændt.
+- **Se efter i "i dag"-billedet, før noget kaldes en fejl.** Tre af fire "fejl" ved gryden var der også i dag.
 - **`transparent` gør det bagte udsyn til gennemsigtighed:** Udsynet ligger i farvens alfa. Da sonden skulle tegnes efter disen, blev de mørke kroge gennemsigtige og grå. Sæt `diffuseColor.a = 1.0` i shaderen. Det sås først på tabletten.
 - **En sonde inde i en klodes dis forsvinder,** for disens skal tegnes til sidst hen over det hele, også over det, der er tættest på kameraet. Giv den en højere `renderOrder`.
 - **Et skær (en sprite) er en flad skive** og skærer hen over formen bagved med en lige kant, der ligner et hul i modellen.

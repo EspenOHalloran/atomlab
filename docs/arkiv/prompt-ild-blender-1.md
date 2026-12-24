@@ -1,6 +1,8 @@
 # Prompt: Ilds bord i Blender (1 og 2)
 
-*Skrevet 24. december 2026 af orkestrator (29). Jeres go 23. december: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 4 i [køen](plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Molekyler. Én PR, delt i to sessioner fra starten, fordi de tre forrige brugte to eller tre. Nummer på prøvelisten: 80.*
+*Færdig og merget 24. december 2026 ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)).*
+
+*Skrevet 24. december 2026 af orkestrator (29). Jeres go 23. december: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening" (nr. 4 i [køen](../plan-grafisk-loeft.md)). **Model: Opus. Effort: xhigh.** Spor: Molekyler. Én PR, delt i to sessioner fra starten, fordi de tre forrige brugte to eller tre. Nummer på prøvelisten: 80.*
 
 ## Prompt til session 1: modellen (kopiér)
 > Navngiv chatten "Molekyler · Ilds bord fra Blender (1)". Gren: `claude/ild-blender`, fra `origin/main`. Læs denne fil (`docs/prompt-ild-blender-1.md`), `docs/erfaringer/blender.md`, `docs/kode/ild.md` (kun punkterne om `js/ild/bord.js`, `js/ild.js` og flammen), "Ild 3" i `docs/kode/ild-ture.md` og tjekliste E. Mønsteret er `billeder/lys/lav_lysbord.py` og `js/lys/bord-blender.js` (en flamme og løse ting på et bord). Læs `js/ild/bord.js` og `js/ild/gryde.js` med grep og i afsnit, ikke hele.
