@@ -10,7 +10,8 @@
 
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { LAV_KVALITET, ROLIG, nyeShadere } from '../scene3d.js';
+import { LAV_KVALITET, ROLIG, nyeShadere, verden } from '../scene3d.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 import { grafiktrin } from '../grafiktrin.js';
 import { BUND } from '../data/tonekurve.js';
 import { KORT_GLSL } from '../data/himmelkugle.js';
@@ -457,6 +458,32 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+
+// Skjuler linsens flade, til dens store shader er oversat, og kalder så færdig(). Shaderen tegnes i et lag for sig og ikke i scenen, så
+// renderer.compile(gruppe) finder den ikke, og ellers fryser billedet, første gang linsen tegnes (24. december 2026: Høj er lang, og på
+// Windows oversættes den gennem Direct3D). Er den ikke klar efter maks sekunder, vises linsen alligevel. aktiv(): er fænomenet stadig åbent?
+// Giver sand, hvis browseren oversætter i baggrunden (så kan der gå tid, og ellers er det klaret på nogle få billeder).
+export function visNårKlar(linse, { aktiv = () => true, maks = 20, færdig = () => {} } = {}) {
+  const lag = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
+  const firkant = new THREE.PlaneGeometry(1, 1);
+  let vist = false;
+  const vis = () => {
+    if (vist) return;
+    vist = true;
+    clearTimeout(nød);
+    lag.dispose();
+    firkant.dispose();
+    if (!aktiv()) return;
+    linse.flade.visible = true;
+    færdig();
+  };
+  const nød = setTimeout(vis, maks * 1000);
+  const venter = () => !vist && aktiv();
+  const iLag = new THREE.Group().add(new THREE.Mesh(firkant, linse.materialer[0]));
+  lavShadereFørst(linse.flade, venter, { færdig: () => { if (venter()) lavShadereFørst(iLag, venter, { mål: lag, færdig: vis }); } });
+  linse.flade.visible = false; // (efter renderer.compile, som kun tager det synlige med)
+  return verden.renderer.extensions.has('KHR_parallel_shader_compile');
+}
 
 // Laver lysbøjningen. Giver { flade (læg den i scenen), opdater(tid, lysere), skala(), dynamisk(til), fjern() }.
 // kvalitet: linseKvalitet() (standard: Høj, pc eller touch), LINSE_KVALITET (aldrig Høj) eller LINSE_PC (Gådernes skarpe hul på en stærk telefon, js/gaader/lys.js).

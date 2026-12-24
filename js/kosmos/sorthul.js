@@ -4,13 +4,15 @@
 
 import * as THREE from 'three';
 import { handling, gå } from '../sideknap.js';
-import { visRumstøv } from '../scene3d.js';
+import { visRumstøv, ROLIG } from '../scene3d.js';
 import { glød, prikSky, skilt, KVALITET } from './faelles.js';
-import { lavLinse } from './linse.js';
+import { lavLinse, visNårKlar } from './linse.js';
+import { introKører } from '../introflag.js';
 import { HORISONT, SKYGGE, ISCO } from '../data/sorthul.js';
 import { holdSkyggenSort } from './skygge-sort.js';
 
 const GM = 45; // tyngdekraftens styrke for astronauten og stjernen (deres egen, enkle fysik)
+const TÆND = 1; // sekunder: gassen lyser op, når der har været ventet på linsens shader
 const MINDSTE_AFSTAND = 15; // kameraet kan ikke komme tættere på (ca. 20 M): så fylder skyggen det meste af billedets højde
 
 export default {
@@ -98,6 +100,7 @@ export default {
     navne.add(horisont, pil);
     navne.traverse((o) => { if (o.material) { o.material.depthTest = false; o.material.depthWrite = false; o.renderOrder = 10; } });
     gruppe.add(navne);
+    let visNavne = true;
 
     // Astronauten og stjernen
     const astronaut = new THREE.Mesh(
@@ -157,13 +160,39 @@ export default {
       fase('En stjerne kommer for tæt på', 'Tyngdekraften trækker mere i den side af stjernen, der vender mod hullet. Stjernen bliver revet over til en lang strøm af gas.', [1, 2]);
     }
 
+    // Linsens shader oversættes, mens fladen og navnene er skjult, så billedet ikke fryser. Varer det længe, siger underteksten det.
+    let åben = true;
+    let tændt = 1; // 0-1: hvor meget gassen lyser
+    let venteTekst = null;
+    navne.visible = false;
+    const klar = new Promise((færdig) => {
+      const venter = visNårKlar(linse, {
+        aktiv: () => åben,
+        færdig: () => {
+          clearTimeout(venteTekst);
+          if (venteTekst === 'vist') fase(null);
+          navne.visible = visNavne;
+          færdig();
+        },
+      });
+      if (venter && !ROLIG && !introKører()) tændt = 0;
+    });
+    if (!linse.flade.visible && !introKører()) {
+      venteTekst = setTimeout(() => {
+        venteTekst = 'vist';
+        fase('Et øjeblik', 'Computeren gør billedet af det sorte hul klar. Det tager lidt tid første gang.');
+      }, 1500);
+    }
+
     // Gløden må gerne lyse om hullet, men den må ikke brede lyset ind over skyggen
     const sort = holdSkyggenSort(verden, gruppe);
 
     return {
       // Introturens dør (js/introtur.js): kun hullet og skiven, uden navne
-      intro: () => { navne.visible = false; return { kunSynligt: true }; },
+      intro: () => { navne.visible = visNavne = false; return { kunSynligt: true, klar: () => klar }; },
       stop: () => {
+        åben = false;
+        if (venteTekst !== 'vist') clearTimeout(venteTekst);
         sort.fjern();
         linse.fjern();
         orbit.minDistance = gammelMin;
@@ -183,11 +212,12 @@ export default {
       styring: [
         { tekst: '🧑‍🚀 Send en astronaut ind', handling: sendAstronaut, deaktiv: () => astro !== null },
         { tekst: '⭐ Kast en stjerne forbi', handling: kastStjerne, deaktiv: () => stjerne !== null },
-        { tekst: '🏷️ Vis navne', til: true, skift: (til) => { navne.visible = til; } },
+        { tekst: '🏷️ Vis navne', til: true, skift: (til) => { visNavne = til; navne.visible = til && linse.flade.visible; } },
       ],
       opdater(dt, tid) {
         lysere = Math.max(0, lysere - dt * 0.3);
-        linse.opdater(tid, lysere);
+        if (linse.flade.visible) tændt = Math.min(1, tændt + dt / TÆND);
+        linse.opdater(tid, lysere + tændt * tændt * (3 - 2 * tændt) - 1);
         navne.quaternion.copy(verden.kamera.quaternion);
 
         // Astronauten: tiden går langsommere tæt på horisonten (set udefra)
