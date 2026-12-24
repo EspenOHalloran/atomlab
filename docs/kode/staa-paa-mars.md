@@ -19,4 +19,14 @@
 - **Farven** er ganget med (0,76, 0,66, 0,6) i hele landskabet ved Jezero, målt med øjet mod Perseverances foto.
 - **Tablet** (trinnet): flisen i 512 i én størrelse, pladerne og de store malede sten. Ingen 3D-sten.
 - **Billeder i shaderen:** 15 på Normal (16 er loftet). Roverens skygge er taget ud ved Jezero, for den står kun i Gale.
+- **Flisens opslag** (`lod` i `detaljeFragment`, kun Mars på Tablet og Normal): `textureLod` med et fast niveau i stedet for `textureGrad`. Pladerne bruger tilfældige tal uden sinus (`pHash4`, `pStoej`).
+- **Tid pr. billede** (testbrowseren, 1280 × 800, `main` og den nye skiftevis to gange, ms, usikkerhed ca. ±15 %):
+
+| Landingsstedet | Vandret | Ned (−40°) | Lodret ned |
+|---|---|---|---|
+| Tablet, før → nu | 1.005 → 1.068 | 1.214 → 1.102 | 1.674 → 1.700 |
+| Pc (Normal), før → nu | 1.098 → 907 | 1.213 → 1.062 | 2.003 → 2.021 |
+
+  Ved randen (pc, én gang): 797 → 782, 975 → 868 og 1.444 → 1.341. Stenenes skyggekort er ikke med i tallene (det regnes igen, mens dagen går, som på månerne). **Ikke målt på Iris Xe og Tab A11.**
+- **Grafikkortet:** Når man letter, er der lige så mange teksturer som før (28 efter første gang og 32 efter anden, det samme på `main`). Kan flisen ikke hentes, er jorden glat, men alt andet virker.
 - **Testadgang:** `stå().detalje` (1: flisen er hentet) og `stå().blokke` (`antal`, `tættest`, `regnet`, `trekanter` m.fl.).

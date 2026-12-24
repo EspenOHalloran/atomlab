@@ -2,7 +2,7 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Jorden tæt på Mars, Jezero).*
 
-**Senest lavet (24. december 2026): Jorden tæt på Mars, Jezero** (status **prøve**, nr. 82 i Ikke afprøvet, [koden](../kode/staa-paa-mars.md), [før og efter](../mars-jord/efter-jezero.jpg)). Sand i bølger, grus, revnede klippeplader og småsten i 3D efter Perseverances fotos i stedet for sekskanter og sorte pyramider. **Man lander nu ved randen kl. 15.30 og ikke 16.30** (valgt af orkestratoren 2026-12-24, kan ændres af jer): Regnet i højdekortet lå 58 % af jorden foran én i skråningens skygge kl. 16.30, og kl. 15.30 er det hele i solen. Solen står stadig bag én, og stedet er det samme. Ikke målt på Tab A11 og Iris Xe.
+**Senest lavet (24. december 2026): Jorden tæt på Mars, Jezero** (status **prøve**, nr. 82 i Ikke afprøvet, [koden](../kode/staa-paa-mars.md), [før og efter](../mars-jord/efter-jezero.jpg)). Sand i bølger, grus, revnede klippeplader og småsten i 3D efter Perseverances fotos i stedet for sekskanter og sorte pyramider. **Man lander nu ved randen kl. 15.30 og ikke 16.30** (valgt af orkestratoren 2026-12-24, kan ændres af jer): Regnet i højdekortet lå 58 % af jorden foran én i skråningens skygge kl. 16.30, og kl. 15.30 er det hele i solen. Solen står stadig bag én, og stedet er det samme. Tiden pr. billede er som før i testbrowseren, men ikke målt på Tab A11 og Iris Xe.
 
 **Næste (go er givet):** Stenene fra Blender og så Gale, hver i en ny session ([prompterne](../prompt-mars-jord.md)).
 

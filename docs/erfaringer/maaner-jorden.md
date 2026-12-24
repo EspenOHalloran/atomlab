@@ -32,4 +32,4 @@
 - **Mange sten tæt på giver også store sten ved fødderne:** Samles de om stedet, så sæt en grænse for størrelsen efter afstanden (`nær`). Rovernes fotos har næsten kun småsten tæt på.
 - **Celler (Voronoi) ligner et skildpaddeskjold,** når pladerne har hver sin højde og lysstyrke. Næsten samme højde, lysstyrken fra en støj, der går på tværs af pladerne, og sand i tre størrelser hen over dem fik dem til at ligne klippe.
 - **Flisens AO skal være 1 på fladt sand:** Kornene skyggede for hinanden overalt (højst 0,76), så hele jorden blev mørk. Den deles nu med 85 %-fraktilen.
-
+- **Mål hver del med en kontakt, før der spares (igen):** Tabletten blev først 40-60 % langsommere. Gættet var klippepladerne med ti støjopslag, men uden dem var tiden den samme. Synderen var ét opslag i flisen (`textureGrad`). Et script, der ændrer shaderens tekst i én og samme side og måler midten af fem billeder, gav svaret på et minut og var meget roligere end to hele kørsler mod hinanden.
