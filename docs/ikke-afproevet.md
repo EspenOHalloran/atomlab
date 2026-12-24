@@ -417,3 +417,8 @@
   - *Gør i begge:* Ved stearinlyset: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Det samme ved gasbrænderen og ved gryden (sidste trin i turen "Sluk den!").
   - *Se efter:* Hakker det, når I drejer? Kan I se, at luftringen er åben? Hvor længe står der "Henter bordet …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Svar "ja" eller "nej" til, om det nye skal være det, alle får (eller "kun på pc").
+- **81. Supernovaens sky (Tab A11 og pc, ca. 3 min):** *Status prøve. Se først [før og efter](introtur/supernova.jpg).*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#kosmos:supernova. Tryk "Lad stjernen eksplodere".
+  - *Gør:* Når skyen er stor: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Zoom så helt ind i skyen, og gør det samme.
+  - *Se efter:* Ligner det gas? Hakker det i selve eksplosionen, eller når I drejer? Kan I se i panelet, hvad farverne betyder?
+  - *Godt nok:* Mindst 45 billeder/s på Tab A11. Er den langsommere, gør vi den lettere (det står i [koden](kode/supernova.md)).

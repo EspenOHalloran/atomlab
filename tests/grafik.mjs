@@ -308,6 +308,8 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
   await page.evaluate(() => { const k = atomlabTest.kosmos; k.trykPå('eksplodere'); k.spol(4); });
   const efterEksplosion = await programmerIRo(); // (også først, når eksplosionen er tegnet)
   tjek('tablet: "Lad stjernen eksplodere" laver ingen nye shadere', efterEksplosion === n, `${n} → ${efterEksplosion}`);
+  const sky = await page.evaluate(() => atomlabTest.kosmos.fænomen().sky());
+  tjek('tablet: Supernovaens sky har den billigere udgave (5 skaller, 8 på pc)', sky.skaller === 5 && sky.synlig, JSON.stringify(sky));
   // Den automatiske måling: Testbrowseren er langsom (under 45 billeder/s), så Høj falder tilbage til Basis og bliver der
   await page.evaluate(() => { location.hash = '#vaerksted'; });
   await page.waitForFunction(() => atomlabTest.klar(), null, { timeout: 30000 });
