@@ -30,7 +30,7 @@ export const LAND_MED_HUYGENS = {
   slut: 'Titan blev fundet i 1655 af Christiaan Huygens, som sonden er opkaldt efter.',
   vink: {
     slip: 'Tryk på "Slip Huygens" for at sende Huygens af sted mod Titan.',
-    kamera: 'Hold øje med Huygens\' kamera nederst i hjørnet.',
+    kamera: 'Det er det lille billede i venstre side.',
     land: 'Tryk på "Land" for at lade Huygens dale det sidste stykke ned.',
     sten: 'De to sten står i de lyse ringe. Tryk på dem.',
     kanaler: 'Tryk på modtagerne A og B på Cassini.',

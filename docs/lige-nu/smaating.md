@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ustabile tests 3).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Blender på et langsomt net).*
 
-**Senest lavet (24. december 2026): Ustabile tests 3** (`strom`, `maaner-underisen`, bøgernes `dt` og `--ændret`). `maaner-underisen` fandt en rigtig fejl i "Under isen", trin 3: Med tiden på pause kom Så om de over 100 fontæner, uden at fontænerne kom frem. Nu kommer de altid før Så. `strom` målte navnene, før bordet var hentet, så det var testen. Bøgernes `dt` er mindst 0. En ændring i én turs tekster vælger nu 5-8 tests i stedet for 87. Begge fejl er fremkaldt med samme symptom, men de to oprindelige kørsler kan ikke ses igen, så at det var dét, der skete, er meget sandsynligt og ikke bevist. Forklaringen står i [tests under belastning](../erfaringer/tests-under-belastning-3.md), de gamle punkter i [historikken](../arkiv/historik/smaating.md).
+**Senest lavet (24. december 2026): Blender-modellerne på et langsomt net.** Kom modulet til bordet i Lys og farver eller til kvantebænken ikke, stod der aldrig noget på bordet (genskabt med et bremset net: tomt efter 15 s). Nu gælder de 6 sekunder i `js/blender/hent.js` modul og filer tilsammen for alle fem modeller, og så kommer den gamle model frem. Huygens' og Ilds egne ure er fjernet, for det er den samme vej nu. Strøm havde ikke fejlen. Vinket om Huygens' kamera passer med, hvor det står, og nr. 71 og 47 på prøvelisten stod to gange (en rest efter en fletning, samme prøve), så de er samlet til én.
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 

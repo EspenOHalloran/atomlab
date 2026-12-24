@@ -420,6 +420,8 @@ SIDER['stå-curiosity'] = {
 
 // Stå på Mars ved Jezero (M8b). Tallene er målt i kortene og Perseverances kortdata
 // (mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json) og faktatjekket (docs/fakta-solsystemet.md, "Faktatjek M8b").
+// (Jorden tæt på, 24. december 2026: js/solsystem/landskab.js, PLADER_GLSL)
+const JEZERO_ÆRLIGT = LANDSKAB_ÆRLIGT + '<p>Sandet, gruset og de flade klipper helt tæt på er også tegnet af programmet efter Perseverances fotos. De flade klipper ligger, hvor jorden er lysest på billederne fra kredsløb, men det er et gæt.</p>';
 const JEZERO_BILLEDER = '<p>De skarpeste højder og fotos er lavet af USGS til Perseverances landing. Ud fra dem blev kortet over farlige steder tegnet. Højderne er regnet ud fra billeder af det samme sted fra to vinkler, taget af kameraet HiRISE på rumsonden Mars Reconnaissance Orbiter. Der er 1 m mellem højderne, og HiRISE\' billeder har 25 cm pr. pixel. Længere væk bruges et højdekort over hele krateret fra kameraet CTX (20 m mellem højderne), som holdet bag Perseverance lavede bagefter, og helt ude kortet fra Mars Express. Kortet over hele krateret er sat sammen af striber, og hvor to striber mødtes, lå der svage, lige streger. De er rettet med de enkelte striber fra USGS. Uden for krateret kan der stadig ses et par svage streger. Landskabet ligger i fire lag, der glider over i hinanden, og Mars\' krumning er regnet med.</p>';
 SIDER['stå-randen'] = {
   tal: [['Højere end landingsstedet', 'ca. 500 m'], ['Til randen på den anden side', 'ca. 45 km'], ['Perseverance var her', 'oktober 2024']],
@@ -441,7 +443,7 @@ SIDER['stå-randen'] = {
   ],
   videre: [sted('stå-landing', '🧍 Landingsstedet'), sted('jezero', 'Op i kredsløb over Jezero'), GÅDE_LIV],
   billeder: JEZERO_BILLEDER,
-  ærligt: LANDSKAB_ÆRLIGT,
+  ærligt: JEZERO_ÆRLIGT,
 };
 SIDER['stå-landing'] = {
   tal: [['Perseverance landede', '18. februar 2021'], ['Til deltaets front', 'ca. 2-3 km'], ['Ingenuity fløj første gang', '19. april 2021']],
@@ -468,5 +470,5 @@ SIDER['stå-landing'] = {
   ],
   videre: [sted('stå-randen', '🧍 Ved randen'), sted('jezero', 'Op i kredsløb over Jezero')],
   billeder: JEZERO_BILLEDER + '<p>Roverens foto: NASA/JPL-Caltech/MSSS/ASU (PIA24264).</p>',
-  ærligt: LANDSKAB_ÆRLIGT + FOTO_ÆRLIGT,
+  ærligt: JEZERO_ÆRLIGT + FOTO_ÆRLIGT,
 };

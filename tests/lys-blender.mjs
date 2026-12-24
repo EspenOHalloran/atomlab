@@ -1,6 +1,6 @@
 // Bordet i Lys og farver fra Blender (js/lys/bord-blender.js): Alle får det, ?lysbord=gammel viser det gamle og henter intet, tabletten henter
 // kun de små udgaver, hullet i pladen er præcis det, strålen går igennem, de bløde pletter følger kilderne, rammen glider med væggen, bordets lys
-// dæmpes med lampen, det gamle bord kommer frem, hvis modellen ikke kan hentes, og på et langsomt net sker intet uset.
+// dæmpes med lampen, det gamle bord kommer frem, hvis modellen ikke kan hentes, eller modulet er langsomt, og på et langsomt net sker intet uset.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -167,6 +167,22 @@ const alleTre = await vent(tur.side, () => { if (atomlabTest.lys.synlig()) atoml
 tjek('på et langsomt net venter "Næste ›" i turen med at vise saltene, til bordet er fremme, og skiltene om Solen venter også',
   skilte && venter.trin === 'salte' && venter.salt === null && !venter.synlig && venter.prøvet === 0 && alleTre, JSON.stringify([skilte, venter, alleTre]));
 await tur.luk();
+
+// Er selve modulet for længe undervejs (ikke kun .glb-filen), kommer det gamle bord frem og bliver stående, og næste gang står det nye der. Før
+// 24. december 2026 startede uret først, når modulet var kommet, så der stod aldrig noget
+const sen = await åbn(PC, { langsom: '**/lys/bord-blender.js' });
+const senFør = await sen.side.evaluate(() => atomlabTest.lys.synlig());
+const senKom = await vent(sen.side, () => atomlabTest.lys.synlig());
+sen.giv();
+await sen.side.waitForTimeout(2500);
+const senBliver = await former(sen.side);
+await sen.side.evaluate(() => { location.hash = '#hjem'; });
+await vent(sen.side, () => !atomlabTest.lys.opdateres());
+await sen.side.evaluate(() => { location.hash = '#lys'; });
+const senNy = await vent(sen.side, () => atomlabTest.lys.synlig() && atomlabTest.lys.blender().på);
+tjek('er modulet langsomt, kommer det gamle bord frem og bliver stående, og næste gang står det nye der',
+  !senFør && senKom && !senBliver.navne.some((n) => DELE.includes(n)) && senNy && har(await former(sen.side), DELE), JSON.stringify([senFør, senKom, senBliver.navne, senNy]));
+await sen.luk();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
