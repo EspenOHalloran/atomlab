@@ -42,7 +42,7 @@ Hvad hver test tjekker, står i filerne i `tests/docs/`, delt efter emne. Læs k
 | [Kvantefysik](docs/kvantefysik.md) | `kvante`, `kvante-forloeb`, `kvante-bakke`, `kvante-bakken`, `kvante-trappe`, `kvante-dal`, `kvante-toner` |
 | [Kosmos og tid](docs/kosmos.md) | `kosmos`, `kosmos-nye`, `sorthul`, `tonekurve`, `himmel`, `tid`, `tid-forloeb`, `tidhvorfor`, `tid-forloeb2` |
 | [Gåderne og Opdagelserne](docs/gaader-og-opdagelser.md) | `gaader`, `opdagelser` |
-| [Solsystemet: overblikket, planeterne og Mars](docs/solsystemet.md) | `solsystem`, `overblik`, `overblik-forloeb`, `aarstider`, `aarstider-forloeb`, `staa-i-danmark`, `formoerkelser`, `jorden`, `ankomst`, `merkur`, `venus`, `jupiter`, `saturn`, `isgiganter`, `pluto`, `mars`, `mars-steder`, `mars-2`, `mars-pol`, `landskab`, `landskab-tablet`, `frigiv`, `strimler`, `hoejdekort`, `skift-vaek` |
+| [Solsystemet: overblikket, planeterne og Mars](docs/solsystemet.md) | `solsystem`, `overblik`, `overblik-forloeb`, `aarstider`, `aarstider-forloeb`, `staa-i-danmark`, `formoerkelser`, `jorden`, `ankomst`, `merkur`, `venus`, `jupiter`, `saturn`, `isgiganter`, `pluto`, `mars`, `mars-sten`, `mars-steder`, `mars-2`, `mars-pol`, `landskab`, `landskab-tablet`, `frigiv`, `strimler`, `hoejdekort`, `skift-vaek` |
 | [Månerne og Asteroidebæltet](docs/maaner-og-asteroider.md) | `maaner-underisen`, `maaner-huygens`, `huygens-blender`, `maaner-staa`, `maaner-tablet`, `maaner-land`, `asteroider`, `asteroider-vesta`, `asteroider-ceres`, `asteroider-tur`, `asteroider-kloder` |
 
 ## Værktøjer
