@@ -1,6 +1,6 @@
 // Bordet i Lys og farver fra Blender (docs/kode/lys.md): bytter bordet, pladen med sprækken, prismets fod, væggens fod, kilderne, skålene og
-// skeerne i bord.js ud med formerne fra billeder/lys/lysbord.glb (billeder/lys/lav_lysbord.py). Vises kun med ?lysbord=blender, til det er
-// valgt. Lyset, viften, regnbuen, væggens flade, flammen, glasset og saltet er bord.js' egne, og målene er de samme.
+// skeerne i bord.js ud med formerne fra billeder/lys/lysbord.glb (billeder/lys/lav_lysbord.py). Alle får det. Med
+// ?lysbord=gammel hentes det ikke. Lyset, viften, regnbuen, væggens flade, flammen, glasset og saltet er bord.js' egne, og målene er de samme.
 //
 // Lyset: Lampen (js/kvante/lampe.js) regnes her med ægte skygger. Rummets bløde lys er bagt for det tomme bord, og mørket fra det, der kan
 // skjules, har hver sit lag: pladen og prismets fod (uDele.x), og væggen (uDele.y). Kilderne og skålene kan flytte sig eller være væk, så de har

@@ -1,4 +1,4 @@
-// Bordet i Lys og farver, i dag og fra Blender (?lysbord=blender), ved siden af hinanden fra præcis samme vinkel, og hvor tydelige
+// Bordet i Lys og farver, det gamle (?lysbord=gammel) og det fra Blender, som alle får, ved siden af hinanden fra præcis samme vinkel, og hvor tydelige
 // regnbuen og stregerne er på væggen, hvor lyst bordet er, og hvad det koster. Mønstret er kvante-lampe.mjs.
 // SCENE=1: kun 3D-billedet uden panelerne (SKJUL=1: også uden skilte, SKARP=2: dobbelt så skarpt). TAL=1: også tegnekald, trekanter,
 // hukommelse og hvor meget der er hentet. KUN=1: kun Blender (hurtigere, mens der bygges).
@@ -108,7 +108,7 @@ async function tag(ekstra, kameraer = {}) {
     const billede = await p.screenshot({ type: 'jpeg', quality: 90, ...(process.env.SCENE ? { clip: r } : {}) });
     ud[navn] = { tal, billede, mål: process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL };
   }
-  if (process.env.TAL) console.log(ekstra ? 'Blender' : 'I dag  ', JSON.stringify(await p.evaluate(async () => {
+  if (process.env.TAL) console.log(ekstra ? 'Gammel ' : 'Blender', JSON.stringify(await p.evaluate(async () => {
     const { renderer: r, scene, kamera } = (await import('/js/scene3d.js')).verden;
     clearInterval(globalThis.tegner);
     r.info.autoReset = false;
@@ -140,12 +140,12 @@ async function tag(ekstra, kameraer = {}) {
   await ctx.close();
   return ud;
 }
-const før = process.env.KUN ? null : await tag('');
-const efter = await tag('&lysbord=blender', Object.fromEntries(navne.map((n) => [n, før?.[n].tal.kamera])));
+const før = process.env.KUN ? null : await tag('&lysbord=gammel');
+const efter = await tag('', Object.fromEntries(navne.map((n) => [n, før?.[n].tal.kamera])));
 const lim = await b.newPage();
 for (const navn of navne) {
   for (const x of [før, efter]) if (x) delete x[navn].tal.kamera;
-  if (før) console.log(navn.padEnd(10), 'i dag  ', JSON.stringify(før[navn].tal));
+  if (før) console.log(navn.padEnd(10), 'gammel ', JSON.stringify(før[navn].tal));
   console.log(navn.padEnd(10), 'Blender', JSON.stringify(efter[navn].tal));
   const to = [før?.[navn], efter[navn]].filter(Boolean);
   if (process.env.SKARP) to.forEach((x, i) => writeFileSync(`${UD}/${enhed}-${navn}-${før && !i ? 'foer' : 'efter'}.jpg`, x.billede));
