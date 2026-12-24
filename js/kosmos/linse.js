@@ -276,12 +276,17 @@ vec3 himmel(vec3 d, float fod) {
   if (uMaelkStyrke > 0.0) {
     float niveau = log2(max(1.0, fod * float(textureSize(uMaelkevej, 0).x) / 6.2831853));
     vec3 maelk = textureLod(uMaelkevej, himmelKort(uHimmelRet * d), niveau).rgb;
-    s += maelk * uMaelkStyrke;
 #ifdef HOEJ
-    // Kortets punkter er større end skærmens i 4K. Derfor får Mælkevejens lyse steder også mange svage, skarpe stjerner
-    float lyst = min(0.75, dot(maelk, vec3(0.6, 1.2, 0.6)) * 2.5);
-    s += stjernelag(d, 150.0, lyst, 0.4, 0.5 * uMaelkStyrke, fod, 400.0);
-    s += stjernelag(d, 290.0, lyst, 0.4, 0.3 * uMaelkStyrke, fod, 500.0);
+    // Kortets punkter er større end skærmens i 4K, så det ser sløret ud. Derfor vises det svagere, og Mælkevejens lyse steder får i
+    // stedet tusindvis af svage, skarpe stjerner, som Mælkevejen også er lavet af (hver enkelt er tilfældig)
+    s += maelk * uMaelkStyrke * 0.5;
+    float lyst = min(0.9, dot(maelk, vec3(0.6, 1.2, 0.6)) * 2.5);
+    float styrke = min(1.0, uMaelkStyrke * 12.0);
+    s += stjernelag(d, 110.0, lyst * 0.5, 0.42, 0.7 * styrke, fod, 400.0);
+    s += stjernelag(d, 190.0, lyst * 0.8, 0.38, 0.42 * styrke, fod, 500.0);
+    s += stjernelag(d, 330.0, lyst, 0.36, 0.26 * styrke, fod, 600.0);
+#else
+    s += maelk * uMaelkStyrke;
 #endif
   }
   return s;
