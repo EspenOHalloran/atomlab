@@ -9,6 +9,7 @@
 //
 // En dør (tilIntro i delens modul) stiller scenen op og giver { klar?(), opdater?(dt, t), slut?(), kunSynligt? }:
 // klar() er et løfte om, at det, den henter, er på plads. t er sekunder siden, scenen blev vist (0, mens den venter).
+// egneShadere: døren har selv lavet dem i klar().
 import * as THREE from 'three';
 import { verden, ROLIG, TEST_HURTIG, LAV_KVALITET, centrerVindue, stopKamera, holdBasis } from './scene3d.js';
 import { hentSkærm } from './skaerme.js';
@@ -287,7 +288,7 @@ async function skift(ny, tryk = null) {
   const t2 = performance.now();
   const del3 = []; // tiden til døren er klar, til shaderne er lavet, og til de tre billeder er tegnet (ms)
   const mål = () => del3.push(Math.round(performance.now() - t2));
-  const klar = await Promise.race([Promise.resolve(greb.klar?.()).then(mål).then(shadere).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
+  const klar = await Promise.race([Promise.resolve(greb.klar?.()).then(mål).then(() => (greb?.egneShadere ? null : shadere())).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
   if (tryk) hentPåForhånd();
   if (!gælder()) return;
   if (!klar && ny + 1 < liste.length) return videre(ny, tryk);
