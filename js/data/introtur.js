@@ -67,7 +67,8 @@ const NY_STJERNE = {
 const SATURN = { id: 'saturn', del: 'solsystem', sted: 'saturn', sek: 14, ind: 'hvid', tekst: 'Sådan blev vores eget solsystem til for 4,6 milliarder år siden.', tekstFra: 2.2 };
 // Bøgerne: bagud i tiden langs hylden til Huygens (x = 0), hvor bogen åbner sig, og Saturn rejser sig fra siden (js/bog/intro-hylde.js)
 const BOEGERNE = {
-  id: 'boegerne', del: 'opdagelser', sek: 17, ind: 'sort', tekst: 'Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen.', tekstFra: 1.8,
+  id: 'boegerne', del: 'opdagelser', sek: 17, ind: 'sort',
+  tekster: [[1.8, 'Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen.'], [7.2, '']], // (væk, før bogen åbner sig, så den ikke står oven på siden)
   kamera: [
     { t: 0, mål: [11.6, 0.86, 0], az: 36, el: 5, r: 1.75 },
     { t: 7.4, mål: [0.1, 0.82, 0.2], az: 17, el: 3, r: 1.62 },
