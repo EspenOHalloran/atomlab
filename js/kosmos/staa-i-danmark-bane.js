@@ -77,11 +77,13 @@ export function lavBane(R = 13.4) {
     stråle.position.copy(kugle.position).add(spids).multiplyScalar(0.5); stråle.scale.y = kugle.position.distanceTo(spids);
     stråle.quaternion.setFromUnitVectors(Y, v.copy(kugle.position).sub(spids).normalize());
     bånd.forEach((b, m) => { const l = Math.min(1, L - m); b.visible = l > 0.01; b.scale.z = Math.max(0.01, l); b.position.z = -m - l / 2; });
-    skilte.skygge.sæt([{ tekst: `skyggen: ${tal(L)} m`, farve: '#ffffff' }]); skilte.skygge.sprite.position.set(-1.9, -0.05, -L / 2 - (L < 2 ? 0.2 : 0));
-    skilte.højde.sæt([{ tekst: `Solen: ${tal(h)}° oppe`, farve: '#ffe2a0' }]); skilte.højde.sprite.position.copy(kugle.position).add(v.set(0, 0.95 + 0.35 * (1 - j), 0));
+    skilte.skygge.sæt([{ tekst: `skyggen: ${tal(L)} m`, farve: '#ffffff' }]); skilte.skygge.sprite.position.y = -0.05;
+    skilte.højde.sæt([{ tekst: `Solen ${Math.round(h)}° oppe`, farve: '#ffe2a0' }]); skilte.højde.sprite.position.copy(kugle.position).add(v.set(0, 0.95 + 0.35 * (1 - j), 0));
   }
-  // Bogstaverne er px høje på skærmen. tæt: tæt på barnet er buerne, Solens skilt og verdenshjørnerne væk
+  // Bogstaverne er px høje på skærmen. tæt: tæt på barnet er buerne, Solens skilt og verdenshjørnerne væk, og skyggens skilt står nær barnet
   function skilteTil(px, tæt = false) {
+    skilte.skygge.sprite.position.z = tæt ? Math.max(spids.z / 2, -1.4) : spids.z / 2 + (spids.z > -2 ? -0.2 : 0);
+    skilte.skygge.sprite.position.x = tæt ? -1.35 : -1.9;
     buer.visible = kugle.visible = skær.visible = !tæt;
     for (const n of ['højde', 'nord', 'syd']) skilte[n].sprite.visible = !tæt;
     for (const s of Object.values(skilte)) s.følgPx(px);

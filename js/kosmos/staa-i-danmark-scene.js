@@ -147,7 +147,8 @@ export function lavHaven({ gruppe, rum, danmark, skift, færdig, vedTryk, bogsta
     const s = str(d), K = have.KUPPEL, rand = [];
     for (let i = 0; i < 12; i++) rand.push(new THREE.Vector3(have.MIDT + Math.cos(i * 30 * RAD) * K, i % 2 ? -0.6 : 0, Math.sin(i * 30 * RAD) * K));
     rand.push(new THREE.Vector3(have.MIDT, K, 0));
-    return [rand, ...[JUNI, DEC].map((dag) => { const p = bane.solPlads(dag); return [p.clone().add(v.set(0, 1.6 + s * 1.5, -s * 3.8)), p.clone().add(v.set(0, 0, s * 3.8))]; })];
+    return [rand, ...[JUNI, DEC].map((dag) => { const p = bane.solPlads(dag); return [p.clone().add(v.set(0, 1.4 + s * 1.5, -s * 4.8)), p.clone().add(v.set(0, 0, s * 4.8))]; }),
+      ...['nord', 'syd'].map((n) => { const p = bane.skilte[n].sprite.position; return [p.clone().add(v.set(0, s * 0.7, -s * 1.5)), p.clone().add(v.set(0, -s * 0.7, s * 1.5))]; })];
   }
   const vinkler = () => (nær ? NÆR : HELE);
 

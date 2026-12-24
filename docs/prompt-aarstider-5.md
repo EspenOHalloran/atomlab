@@ -2,6 +2,8 @@
 
 *Skrevet 24. december 2026. **Brugeren har sagt ja 24. december 2026: "Ja stillbilleder er flot nok"** (se "Jeres svar" i [drejebogen](drejebog-staa-i-danmark.md)). **Model: Opus. Effort: xhigh.** Spor: Solsystemet. Én PR.*
 
+**Session 2 er lavet 24. december 2026.** Fortsæt med [prompt-aarstider-6.md](prompt-aarstider-6.md).
+
 ## Prompten (kopiér)
 > Navngiv chatten "Solsystemet · Årstiderne: Stå i Danmark, trinet og skyderen (B1)". Gren: `claude/aarstider-danmark-2`, lavet fra `origin/claude/aarstider-danmark-1`, og merge så `origin/main` ind. Læs `docs/prompt-aarstider-5.md` og `docs/drejebog-staa-i-danmark.md` (hele, også brugerens svar), punkterne om Årstiderne i `docs/kode/kosmos-2.md`, "Sådan passer det ind i turen" og "Rør ikke" i `docs/prompt-aarstider-4.md`, `docs/stilguide.md` og tjekliste D, E og E3. Tjek, at brugeren har sagt ja til billederne. Byg så trinet, skyderen og knappen "Stå i Danmark".
 

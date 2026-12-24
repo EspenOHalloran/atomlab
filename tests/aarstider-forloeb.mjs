@@ -115,7 +115,7 @@ await page.click('.færdig-kort .fl-vej.primær');
 await page.waitForFunction(() => !document.querySelector('#solsystem.i-forløb'));
 await træk(100, 172);
 tjek('bagefter: datoen virker frit, kortet viser det hele, og knapperne er fremme', (await F('dag')) > 171 && (await tur('vist')) === '' && /152 mio/.test(await skilte())
-  && await T(() => atomlabTest.solsystem.bjælke().length === 2 && !document.querySelector('.ak-mærker .mål')), await F('dag'));
+  && await T(() => atomlabTest.solsystem.bjælke().length === 3 && !document.querySelector('.ak-mærker .mål')), await F('dag'));
 
 // Starter selv første gang, men ikke, når turen er taget
 const starter = async () => {
