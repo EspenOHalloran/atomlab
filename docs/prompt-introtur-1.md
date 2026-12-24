@@ -1,13 +1,13 @@
 # Prompt: Introturen (1), drejebogen
 
-*Skrevet 24. december 2026 af orkestrator (30). **Startes først, når brugeren har sagt go til drejebogen.** **Model: Opus. Effort: xhigh** (drejebog). Spor: Forløb. Kun dokumenter og billeder, ingen kode i programmet. Én PR.*
+*Skrevet 24. december 2026 af orkestrator (30). **Jeres go 24. december kl. ca. 08.38: "Ja, start drejebogen med 'Du er lavet af stjerner'"**. **Model: Opus. Effort: xhigh** (drejebog). Spor: Forløb. Kun dokumenter og billeder, ingen kode i programmet. Én PR.*
 
 ## Jeres ord (24. december 2026)
 - "Hvis jeg gerne vil vise atomlab til min familie og måske generelt lave en intro-rundtur der viser noget fra alle dele af atomlab. Gerne de mest imponerende steder. Kan vi lave sådan en intro rundtur med fuld wow?"
 - "Den skal på sigt kunne fungere som en trailer eller teaser for alle nye. Men det er ok at den første udgave er lavet til mig og min familie. Er der nogle steder der skal løftes med blender, så gør vi det."
 
-## Orkestratorens forslag (ikke besluttet, må gerne laves bedre)
-Én fortælling i stedet for en liste over delene, "Du er lavet af stjerner", ca. 3-4 minutter: cellen og DNA'et, molekylerne og atomet, Stjerneovnen, stjernen der eksploderer, det sorte hul og hjem gennem Solsystemet, stjernernes stregkoder, bøgerne og gåderne, og til sidst "Hvor vil du hen?" med en knap til hvert sted. Den kører selv, med pause, næste og stop.
+## Rammen
+**Fortællingen "Du er lavet af stjerner" er valgt af brugeren.** Længden og scenerne er orkestratorens forslag og må gerne laves bedre: ca. 3-4 minutter, cellen og DNA'et, molekylerne og atomet, Stjerneovnen, stjernen der eksploderer, det sorte hul og hjem gennem Solsystemet, stjernernes stregkoder, bøgerne og gåderne, og til sidst "Hvor vil du hen?" med en knap til hvert sted. Den kører selv, med pause, næste og stop.
 
 ## Prompt (kopiér)
 > Navngiv chatten "Forløb · Introturen: drejebogen". Gren: `claude/introtur-drejebog`, fra `origin/main`. Læs denne fil (`docs/prompt-introtur-1.md`), `docs/retning.md`, `docs/stilguide.md`, `docs/kode/forloeb.md`, `docs/erfaringer/forloeb.md`, `docs/erfaringer/blender.md` og `docs/plan-grafisk-loeft.md` (køen). Ret ikke i koden.

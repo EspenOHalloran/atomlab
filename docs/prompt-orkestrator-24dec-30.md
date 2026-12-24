@@ -26,8 +26,9 @@ Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og i [orkest
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
 1. **Lysbordet fra Blender til alle** ([prompten](prompt-lys-blender-4.md), Opus, high): startet kl. 08.32, session_01VDmQuAEjAFqX2j7EgRooXg. Det er et skift og ikke en ny model, så den må køre samtidig med Ilds bord.
-2. **Huygens-sonden til alle** ([prompten](prompt-huygens-blender-3.md), Opus, high): på den næste frie plads. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"**.
-3. **Introturens drejebog** ([prompten](prompt-introtur-1.md), Opus, xhigh, kun dokumenter), når brugeren har sagt go. Brugerens idé 24. december.
+2. **Huygens-sonden til alle** ([prompten](prompt-huygens-blender-3.md), Opus, high): startet kl. 08.37, session_01VDmQuASkiNCzZb3g6TAHQB. **Jeres svar 24. december kl. ca. 08.30: "Det kører glat på Tab A11, giv Huygens til alle"**.
+3. **Introturens drejebog** ([prompten](prompt-introtur-1.md), Opus, xhigh, kun dokumenter), **på den første frie plads**, for brugeren venter på den. **Jeres go 24. december kl. ca. 08.38: "Ja, start drejebogen med 'Du er lavet af stjerner'"**.
+   Derefter **Ilds bord fra Blender, session 2**: `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Session 1 er færdig, pushet og arkiveret.
    Derefter **Bohr B7** (`docs/prompt-bohr-8.md`), B6 er merget (#971), og så B8.
 4. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 5. **Millers glasopstilling** (Blender nr. 5), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
