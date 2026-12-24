@@ -18,3 +18,6 @@ Intet. (38) bestiller selv: ét tjek højst 50 minutter frem og sikkerhedstjek k
 
 ## Nyt siden (38) begyndte
 - **Hakkene ved hylden: ja fra brugeren** (kl. ca. 23.34, "Ret hylden usynligt"). Startet samtidig med lydsessionen, fordi de ikke deler filer: [prompt-hylden-hak.md](prompt-hylden-hak.md), gren `claude/hylden-hak`. Lydsessionens trin 2 rører `js/introtur.js`.
+- **Højst 1-2 sessioner ad gangen fra nu af** (jeres ord 24. december kl. ca. 23.37). Gælder alle efterfølgende orkestratorer.
+- **Portalen ved Ture: ja fra brugeren.** Et tryk i vinduet starter turen, der vises, kun ved Ture. Session session_01VDmQuA4Bud4DvqKkpU6Q78 (`claude/portal-tryk`) er sat på pause og fortsætter, når lydsessionen eller hylden er færdig eller venter på brugeren.
+- **Foreslået til natten, venter på brugerens svar:** fundene i de ni bøger (Bohr 1-14 anbefalet samlet, uden Einsteins fund 1 og 2), den gule ring på Enceladus og de ustabile tests.
