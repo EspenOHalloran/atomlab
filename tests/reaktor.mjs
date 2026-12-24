@@ -192,8 +192,8 @@ const ret = await page.evaluate(async () => {
     skæv = Math.max(skæv, Math.abs(Math.atan2(verden.kamera.position.x, verden.kamera.position.z) * 180 / Math.PI));
   }
   // Skæret: Alle kerner får glimtets farve, og ingen pixel må blive vildt lys eller negativ i én farve (før op til 3.200)
-  let brændsel = null;
-  verden.scene.traverseVisible((o) => { if (o.isInstancedMesh && o.count === 112) brændsel = o; });
+  let brændsel = null, lampe = null;
+  verden.scene.traverseVisible((o) => { if (o.isInstancedMesh && o.count === 112) brændsel = o; if (o.isPointLight) lampe = o; });
   const før = brændsel.instanceColor.array.slice();
   for (let i = 0; i < 112; i++) brændsel.instanceColor.array.set([3, 2.6, 1.4], i * 3);
   brændsel.instanceColor.needsUpdate = true;
@@ -202,34 +202,47 @@ const ret = await page.evaluate(async () => {
   const skjult = [];
   verden.scene.traverseVisible((o) => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && o !== brændsel) skjult.push(o); });
   for (const o of skjult) o.visible = false;
+  // Lampen (lysVedSpaltning) lyser på brændslet i 0,35 s efter en spaltning. Ramte målingen det første billede, var den
+  // nærmeste kerne 9,1 i stedet for 3 (24. december 2026). Derfor måles der både med lampen slukket og helt tændt.
+  const LAMPE_TOP = 18; // styrke 3 × 10 × delens kraft 0,6 (Glimtlampe.tænd)
+  const lampeFør = lampe.intensity;
   const mål = new THREE.WebGLRenderTarget(1000, 640, { type: THREE.FloatType });
   const px = new Float32Array(1000 * 640 * 4);
-  verden.renderer.setRenderTarget(mål);
-  verden.renderer.clear();
-  verden.renderer.render(verden.scene, verden.kamera);
-  verden.renderer.readRenderTargetPixels(mål, 0, 0, 1000, 640, px);
-  verden.renderer.setRenderTarget(null);
+  const skær = (styrke) => {
+    lampe.intensity = styrke;
+    verden.renderer.setRenderTarget(mål);
+    verden.renderer.clear();
+    verden.renderer.render(verden.scene, verden.kamera);
+    verden.renderer.readRenderTargetPixels(mål, 0, 0, 1000, 640, px);
+    verden.renderer.setRenderTarget(null);
+    // Farven: grøn i forhold til rød og blå i forhold til rød i alle lyse pixel (glimtet selv er 0,87 og 0,47)
+    let mest = 0, mindst = 0, lyse = 0, skæveFarver = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const [r, g, bl] = [px[i], px[i + 1], px[i + 2]];
+      mindst = Math.min(mindst, r, g, bl);
+      const m = Math.max(r, g, bl);
+      if (m > mest) mest = m;
+      if (m <= 1.5) continue;
+      lyse++;
+      if (!(g / r > 0.7 && g / r < 1.05 && bl / r > 0.2 && bl / r < 0.8)) skæveFarver++;
+    }
+    return { mest, mindst, lyse, skæveFarver };
+  };
+  const slukket = skær(0), tændt = skær(LAMPE_TOP);
+  const lampeSted = lampe.position.toArray();
+  lampe.intensity = lampeFør;
   mål.dispose();
   for (const o of skjult) o.visible = true;
   brændsel.instanceColor.array.set(før);
   brændsel.instanceColor.needsUpdate = true;
-  // Farven: grøn i forhold til rød og blå i forhold til rød i alle lyse pixel (glimtet selv er 0,87 og 0,47)
-  let mest = 0, mindst = 0, lyse = 0, skæveFarver = 0;
-  for (let i = 0; i < px.length; i += 4) {
-    const [r, g, bl] = [px[i], px[i + 1], px[i + 2]];
-    mindst = Math.min(mindst, r, g, bl);
-    const m = Math.max(r, g, bl);
-    if (m > mest) mest = m;
-    if (m <= 1.5) continue;
-    lyse++;
-    if (!(g / r > 0.7 && g / r < 1.05 && bl / r > 0.2 && bl / r < 0.8)) skæveFarver++;
-  }
-  return { lang, kort, spaltet, skæv, mest, mindst, lyse, skæveFarver, set, rører };
+  return { lang, kort, spaltet, skæv, slukket, tændt, lampeSted, set, rører };
 });
 tjek('"+ ca. 200 MeV" er ikke skåret over, og korte tekster har samme lærred og størrelse som før', ret.lang.kant < 8 && ret.lang.pxPrEnhed === ret.kort.pxPrEnhed && ret.kort.bredde === 256 && ret.kort.pxPrEnhed === 29.1, JSON.stringify([ret.lang, ret.kort]));
 tjek('"+ ca. 200 MeV" går ikke hen over skiltene på stumperne', ret.set > 40 && ret.rører === 0, JSON.stringify([ret.set, ret.rører]));
 tjek('skift til kædereaktionen lige efter en spaltning: kameraet svinger ikke videre (før 19°)', ret.spaltet && ret.skæv < 3, JSON.stringify(ret));
-tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.lyse > 100 && ret.skæveFarver === 0 && ret.mest < 8 && ret.mindst >= 0, JSON.stringify(ret));
+tjek('glimtene i kædereaktionen: ingen enkelte pixel er vildt røde eller grønne (det røde skær)', ret.slukket.lyse > 100 && ret.slukket.skæveFarver === 0 && ret.slukket.mest < 8 && ret.slukket.mindst >= 0, JSON.stringify(ret));
+tjek('glimtene i kædereaktionen med lampen helt tændt: den lyser på brændslet, og farven er stadig glimtets', ret.tændt.mest > ret.slukket.mest + 2 && ret.tændt.mest < 15 && ret.tændt.skæveFarver === 0 && ret.tændt.mindst >= 0, JSON.stringify([ret.slukket, ret.tændt, ret.lampeSted]));
+console.log('     skæret', JSON.stringify([ret.slukket, ret.tændt, ret.lampeSted]));
 // En CSS-klasse på flere skærme (fx .del-knap) må ikke ændre Reaktoren: Et tryk i Kosmos' panel lader Reaktoren være
 await page.evaluate(() => { location.hash = '#kosmos'; });
 await page.waitForTimeout(1500);
