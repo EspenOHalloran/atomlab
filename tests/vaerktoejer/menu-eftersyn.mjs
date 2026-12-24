@@ -1,12 +1,12 @@
-// Forsidens eftersyn i tal (docs/review-karrusel.md): kontrasten for hver tekst ved docken og på kortet forrest i alle otte
-// verdener, knapper under 44 px og tekst, der ligger bag et kort. Som ny bruger og som én, der kommer igen.
+// Forsidens eftersyn i tal (docs/review-karrusel.md): kontrasten for hver tekst ved docken, i feltet for verdenen forrest og under
+// naboerne i alle otte verdener, knapper under 44 px og navne, der er skåret af eller ligger bag vinduet forrest. Som ny bruger og som én, der kommer igen.
 // node tests/vaerktoejer/menu-eftersyn.mjs <ud-mappe> [størrelser …]   ATOMLAB=adresse måler en anden udgave. BILLEDER=1 gemmer start-billederne.
 // VERDENER=kerner,kemi måler kun nogle af verdenerne. Kontrasten måles i et billede med teksten gjort usynlig: tekstens farve lægges på baggrunden, og den lyseste tiendedel tæller.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const adresse = process.env.ATOMLAB ?? ADRESSE;
 const [ud, ...str] = process.argv.slice(2);
-const STR = { pc: [1280, 800, false], bred: [1920, 1080, false], tablet: [800, 1160, true], tabletlangs: [1280, 700, true], tlf: [412, 780, true], tlfsmal: [360, 640, true], tlflangs: [892, 380, true] };
-const TEKSTER = '.skala-tekst span, .tl-hvor, .tl-navn, .tl-trin, .tur-stille button, .tl-alle, .tl-fremgang, .undertitel, .verden.midt .verden-tekst small, .verden.midt .kort-tekst strong, .verden.midt .tk-lille, .verden.midt .tk-navn, .verden.midt .tk-om, .verden.midt .tk-bland';
+const STR = { pc: [1280, 800, false], bred: [1920, 1080, false], tablet: [800, 1160, true], tabletlangs: [1280, 700, true], tlf: [412, 780, true], tlfsmal: [360, 640, true], tlflangs: [892, 380, true], tlflangssmal: [740, 360, true] };
+const TEKSTER = '.tl-hvor, .tl-navn, .tl-trin, .tur-stille button, .verden.midt .vi-navn, .verden.midt .vi-linje, .verden.midt .kort-tekst strong, .verden:not(.midt) .verden-navn';
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 const måler = await (await b.newContext()).newPage();
 for (const n of str.length ? str : Object.keys(STR)) {
@@ -30,10 +30,9 @@ for (const n of str.length ? str : Object.keys(STR)) {
       const ud = [], r = (e) => e.getBoundingClientRect();
       const tekst = (e) => { const o = document.createRange(); o.selectNodeContents(e); return o.getBoundingClientRect(); };
       const ram = (a, b) => a.width && a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5;
-      const kort = [...document.querySelectorAll('.menukort > .verden')].filter((k) => k.style.visibility !== 'hidden');
-      const under = document.querySelector('.undertitel');
-      if (under.getClientRects().length) for (const k of kort) if (ram(tekst(under), r(k))) ud.push(`underteksten/${k.dataset.verden} ${(tekst(under).bottom - r(k).top).toFixed(0)} px`);
-      for (const s of ['.logo', '.undertitel']) for (const k of document.querySelectorAll('.menu-hjørne button')) if (document.querySelector(s).getClientRects().length && ram(tekst(document.querySelector(s)), r(k))) ud.push(`${s}/${k.title}`);
+      const rund = r(document.querySelector('.verden.midt .verden-rund'));
+      for (const e of document.querySelectorAll('.verden:not(.midt) .verden-navn')) if (getComputedStyle(e).visibility === 'visible' && Number(e.style.opacity) > 0.5 && (ram(tekst(e), rund) || tekst(e).left < 0 || tekst(e).right > innerWidth)) ud.push(`${e.textContent} er dækket eller skåret af`);
+      for (const k of document.querySelectorAll('.menu-hjørne button')) if (ram(tekst(document.querySelector('.logo')), r(k))) ud.push(`.logo/${k.title}`);
       return ud;
     });
     console.log(`\n${n} ${w}×${h} ${hvem}: under 44 px: ${små.join(', ') || 'ingen'} | bag eller oven i: ${overlap.join(', ') || 'intet'}`);
@@ -42,7 +41,7 @@ for (const n of str.length ? str : Object.keys(STR)) {
       await p.waitForFunction((id) => document.getElementById('menu').dataset.midt === id && window.atomlabTest.karrusel.stille(), v, { timeout: 60000 });
       await p.waitForTimeout(1200);
       if (process.env.BILLEDER === '2') await p.screenshot({ path: `${ud}/${n}-${v}.png` });
-      const felter = await p.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length && e.textContent.trim()).map((e) => {
+      const felter = await p.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility === 'visible' && !(Number(e.style.opacity || 1) < 0.5) && e.textContent.trim()).map((e) => {
         const o = document.createRange(); o.selectNodeContents(e); const r = o.getBoundingClientRect(), c = getComputedStyle(e);
         return { t: e.textContent.trim().slice(0, 22), farve: c.color, r: [r.left, r.top, r.width, r.height] };
       }), TEKSTER);

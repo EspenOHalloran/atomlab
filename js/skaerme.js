@@ -30,16 +30,17 @@ export const SKÆRME = [
 
 // Verdenerne i ringens rækkefølge (menuen, js/karrusel.js): fra det mindste til det største, Kernerne først og
 // Biblioteket og Ture sidst uden for skalaen (docs/plan-verdener.md). dele er delene i SKÆRME med samme verden, i listens rækkefølge.
-// motiv er baggrunden bag ringen (js/menubaggrund.js).
+// tekst er den korte linje under navnet (4-7 ord). motiv er baggrunden bag ringen (js/menubaggrund.js), og billedet i vinduet
+// er billeder/verdener/<id>.webp.
 export const VERDENER = [
-  { id: 'kerner', navn: 'Kernerne', tekst: 'Atomkerner, der smelter sammen i stjernerne eller flækker i en reaktor', motiv: 'fusion' },
-  { id: 'atomer', navn: 'Atomer', tekst: 'Byg atomer af protoner, neutroner og elektroner, og mød alle 118 grundstoffer', motiv: 'vaerksted' },
-  { id: 'kemi', navn: 'Kemi', tekst: 'Atomer, der sætter sig sammen og bytter partnere: molekyler og ild', motiv: 'ild' },
-  { id: 'liv', navn: 'Liv', tekst: 'Livets opskrift i dine celler, og hvordan livet måske begyndte', motiv: 'liv' },
-  { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batteriet i din telefon, farvet lys og en magnet, der laver strøm', motiv: 'batteri' },
-  { id: 'rummet', navn: 'Rummet', tekst: 'Rejs til planeterne, og se sorte huller og supernovaer', motiv: 'solsystem' },
-  { id: 'biblioteket', navn: 'Biblioteket', tekst: 'Slå ord op, mød videnskabsfolkene, og se det, ingen ved endnu', motiv: 'ordbog' },
-  { id: 'ture', navn: 'Ture', motiv: 'ture' }, // ingen dele: kortet laves i js/turekort.js
+  { id: 'kerner', navn: 'Kernerne', tekst: 'Smelt dem sammen, eller flæk dem', motiv: 'fusion' },
+  { id: 'atomer', navn: 'Atomer', tekst: 'Byg dem selv, og mød de 118 grundstoffer', motiv: 'vaerksted' },
+  { id: 'kemi', navn: 'Kemi', tekst: 'Atomer, der finder sammen, og ild', motiv: 'ild' },
+  { id: 'liv', navn: 'Liv', tekst: 'Opskriften i dine celler', motiv: 'liv' },
+  { id: 'elektricitet', navn: 'Elektricitet', tekst: 'Batterier, farvet lys og magneter', motiv: 'batteri' },
+  { id: 'rummet', navn: 'Rummet', tekst: 'Planeter, sorte huller og supernovaer', motiv: 'solsystem' },
+  { id: 'biblioteket', navn: 'Biblioteket', tekst: 'Ord, gåder og store opdagelser', motiv: 'ordbog' },
+  { id: 'ture', navn: 'Ture', tekst: 'Bliv vist rundt, ét trin ad gangen', motiv: 'ture' }, // ingen dele: billederne og knapperne laves i js/turekort.js
 ].map((v) => ({ ...v, dele: SKÆRME.filter((s) => s.verden === v.id).map((s) => s.id) }));
 
 export const skærmMed = (id) => SKÆRME.find((s) => s.id === id) ?? null;

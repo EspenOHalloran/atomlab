@@ -1,14 +1,14 @@
-// Menuen som en karrusel (standard siden K3, js/karrusel.js, docs/plan-menu.md og docs/plan-verdener.md):
-// verdenerne i ringen (K4) med delene som knapper i kortet, ringen (kortet forrest i midten, atomet over det), træk og kast,
-// docken med verdenerne, tryk på en verden til siden, tastatur, musehjul og at ringen går rundt, en verden med én del,
-// start på verdenen for den del, man sidst var i (med delen fremhævet), ✓ på en del og en verden, "Din fremgang"
-// samlet under verdenerne, turlinjen (js/turlinje.js: den næste tur i verdenen forrest, "Overrask mig" og "Alle ture"),
-// Ture-kortet (js/turekort.js: pladsen, rouletten, Start og billederne) og "↺ Nulstil …" (kun turene eller alt),
-// rækkefølgen og kravene i js/data/forloeb/liste.js (i Node), og at det gamle gitter, de gule piller, tallene, citatet og "Næste eventyr" er væk (K3).
+// Menuen som en karrusel (js/karrusel.js, docs/kode/menu.md): de runde vinduer i ringen (tre, og fem fra 1600 px), feltet under ringen
+// med navnet, linjen og delene for verdenen forrest, billederne, der først hentes, når de skal ses, træk og kast, docken, tryk på en
+// verden til siden, tastatur, musehjul og at ringen går rundt, start på verdenen for den del, man sidst var i (med delen fremhævet),
+// ✓ på en del og en verden, "Din fremgang" samlet under verdenerne, turlinjen (js/turlinje.js: den næste tur i verdenen forrest og
+// "Alle ture"), Ture (js/turekort.js: billedet, "Overrask mig" og knapperne) og "↺ Nulstil …" (kun turene eller alt),
+// rækkefølgen og kravene i js/data/forloeb/liste.js (i Node), og at de gamle kort, gule piller, underteksten og "Næste eventyr" er væk.
 import { existsSync, statSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { FORLØB, TUR_KRAV, forløbMed, næsteTur, overraskBlandt, tureIVerden, turKlar, turTilVerden } from '../js/data/forloeb/liste.js';
 import { byggede } from '../js/data/opdagelser.js';
+import { VERDENER as LISTEN } from '../js/skaerme.js';
 const UD = billedmappe('karrusel');
 // Grænsen for at vente på ringen og baggrunden (ms). Fjederen og toningen kører i spiltid (højst 0,05 s pr. billede):
 // ringen falder til ro efter ca. 20 billeder og baggrunden efter 26-38. Det tager 1,4-6 s alene og op til 12,6 s med
@@ -29,7 +29,9 @@ const ANTAL_TURE = 30; // rettes, når der kommer en ny tur
   const alle = () => true;
   const billede = (id) => new URL(`../billeder/ture/${id}.jpg`, import.meta.url);
   const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000);
-  tjek('Ture-kortet: alle ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
+  tjek('Ture: alle ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
+  const mangler = LISTEN.filter((v) => { const f = new URL(`../billeder/verdener/${v.id}.webp`, import.meta.url), ord = v.tekst?.split(' ').length; return !(ord >= 3 && ord <= 8) || (v.id !== 'ture' && (!existsSync(f) || statSync(f).size > 30000)); });
+  tjek('verdenerne: hver har en kort linje (3-8 ord) og et billede på højst 30 KB (Ture bruger turenes)', mangler.length === 0, mangler.map((v) => v.id).join());
   tjek(`turene: ${ANTAL_TURE}, hver én gang, og alle står i en verden`, FORLØB.length === ANTAL_TURE && new Set(ider(FORLØB)).size === ANTAL_TURE && VERDENER.flatMap((v) => tureIVerden(v)).length === ANTAL_TURE);
   const nr = (id) => ider(FORLØB).indexOf(id);
   tjek('kravene: hver tur står efter den, den bygger på, og før-linket i turen siger det samme', Object.entries(TUR_KRAV).every(([id, før]) => nr(før) >= 0 && nr(før) < nr(id))
@@ -79,11 +81,11 @@ for (const [navn, opts] of størrelser) {
       løse: menu.querySelectorAll('.menukort > a').length,
       startHer: `${menu.querySelector('.tur-start').textContent}|${document.querySelectorAll('.start-her').length}`,
       sidst: menu.querySelectorAll('.verden-knap.sidst').length,
-      knapper: [...menu.querySelectorAll('.verden[data-verden="atomer"] .verden-knap')].map((a) => ({ hel: a.classList.contains('verden-hel'), h: a.getBoundingClientRect().height, tab: a.tabIndex })),
-      bagved: [...menu.querySelectorAll('.verden[data-verden="kerner"] .verden-knap')].map((a) => a.tabIndex),
-      hele: menu.querySelectorAll('.verden-hel').length, // ét link over hele kortet er kun til en verden med én del (ingen lige nu)
-      højder: [...menu.querySelectorAll('.menukort > .verden:not(.ture-kort)')].map((k) => k.offsetHeight),
-      gammelt: [...menu.querySelectorAll('.kort-fremgang, .kort, .næste-eventyr, #menuStatus, #menuCitat')].length,
+      knapper: [...menu.querySelectorAll('.verden.midt .verden-knap')].map((a) => a.getBoundingClientRect().height),
+      kanNås: [...menu.querySelectorAll('.menukort > .verden')].filter((k) => !k.querySelector('.vi').inert).map((k) => k.dataset.verden).join(),
+      navne: [...menu.querySelectorAll('.vi-navn')].map((x) => Math.round(x.getBoundingClientRect().top)), // (felterne bagved er rykket 6 px ned)
+      linjer: [...menu.querySelectorAll('.vi-linje')].filter((x) => x.textContent.length > 10).length,
+      gammelt: [...menu.querySelectorAll('.kort-fremgang, .kort, .næste-eventyr, .undertitel, .skala-tekst, .overrask-knap, .tk-portal, #menuStatus, #menuCitat')].length,
       ikoner: menu.querySelectorAll('.menu-ikon').length,
       sideBredde: document.documentElement.scrollWidth - innerWidth,
       rul: menu.scrollHeight - menu.clientHeight,
@@ -93,34 +95,28 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: ringen har de 8 verdener i rækkefølge`, start.orden.join() === VERDENER.join(), start.orden.join());
   tjek(`${navn}: hver verden har sine dele som knapper, og ingen kort står løst`, JSON.stringify(start.dele) === JSON.stringify(DELE) && start.løse === 0, JSON.stringify(start.dele));
   tjek(`${navn}: en ny bruger starter på Atomer (ikke Kernerne, der står først) med "Start her: Dit første atom" på turlinjen (og kun dér) og ingen sidste del`, (await midt()) === 'atomer' && /Start her:.*Dit første atom.*5 trin\|0$/.test(start.startHer) && start.sidst === 0, start.startHer);
-  tjek(`${navn}: knapperne i verdenen forrest er store nok til en finger og kan nås med tabulatortasten`, start.knapper.length === 3 && start.knapper.every((k) => !k.hel && k.h >= 40 && k.tab === 0), JSON.stringify(start.knapper));
-  tjek(`${navn}: knapperne i en verden til siden kan ikke nås med tabulatortasten`, start.bagved.length === 2 && start.bagved.every((t) => t === -1), JSON.stringify(start.bagved));
-  tjek(`${navn}: alle verdener har mindst to dele, så intet link dækker hele kortet`, start.hele === 0, start.hele);
-  tjek(`${navn}: alle verdenerne er lige høje (Ture-kortet har sin egen højde)`, new Set(start.højder).size === 1, start.højder.join());
-  tjek(`${navn}: ingen gule piller, linje med tal, citat, "Næste eventyr" eller gamle kort (K3)`, start.gammelt === 0, JSON.stringify(start));
+  tjek(`${navn}: verdenen forrest har sine tre dele som knapper på mindst 44 px`, start.knapper.length === 3 && start.knapper.every((h) => h >= 43.9), start.knapper.join());
+  tjek(`${navn}: kun knapperne i verdenen forrest kan nås med tabulatortasten (de andre felter er inert)`, start.kanNås === 'atomer', start.kanNås);
+  tjek(`${navn}: alle verdeners navn står i samme højde, og alle har en kort linje`, Math.max(...start.navne) - Math.min(...start.navne) <= 7 && start.linjer === 8, JSON.stringify(start.navne));
+  tjek(`${navn}: de gamle kort, gule piller, underteksten, skalaen, portalen og "Næste eventyr" er væk`, start.gammelt === 0, start.gammelt);
   tjek(`${navn}: docken har 8 ikoner`, start.ikoner === 8, start.ikoner);
   tjek(`${navn}: siden er ikke bredere end skærmen`, start.sideBredde <= 0, start.sideBredde);
   tjek(`${navn}: menuen skal ikke rulles`, start.rul <= 1, start.rul);
-  // Ringen: kortet forrest står i midten over docken, atomet står over kortet forrest, og kun 5 kort er synlige
+  // Ringen: vinduet forrest står i midten over sit navn, atomet over vinduet, delene over docken, og kun tre vinduer kan ses
   const ring = await p.evaluate(() => {
-    const r = (el) => el.getBoundingClientRect();
-    const forrest = r(document.querySelector('#menu .verden[data-verden="atomer"]'));
-    const dok = r(document.querySelector('.menu-ikoner'));
-    const atom = r(document.getElementById('menuVindue'));
+    const r = (s) => document.querySelector(s).getBoundingClientRect();
+    const rund = r('.verden.midt .verden-rund'), atom = r('#menuVindue'), dok = r('.menu-ikoner'), g = window.atomlabTest.karrusel.geo();
     return {
-      midtX: forrest.left + forrest.width / 2 - innerWidth / 2,
-      overDok: forrest.bottom <= dok.top + 1,
-      inde: forrest.top >= 0 && forrest.left >= 0 && forrest.right <= innerWidth,
-      atomOver: atom.top + atom.height / 2 < forrest.top,
-      skjulte: [...document.querySelectorAll('#menu .menukort > .verden')].filter((k) => k.style.visibility === 'hidden').length,
-      // Afstanden fra undertitlen til toppen af elektronbanen (højkant: ingen tom plads øverst)
-      luft: (() => { const g = window.atomlabTest.karrusel.geo(); return r(document.querySelector('.karrusel')).top + g.cy - g.ry - r(document.querySelector('#menu .undertitel')).bottom; })(),
+      midtX: rund.left + rund.width / 2 - innerWidth / 2,
+      orden: r('.logo').top >= 0 && atom.top + atom.height / 2 < rund.top && rund.bottom <= r('.verden.midt .vi-navn').top + 1 && r('.verden.midt .verden-dele').bottom <= dok.top + 1,
+      vinduer: [...document.querySelectorAll('.verden')].filter((k) => getComputedStyle(k.querySelector('.verden-vindue')).visibility === 'visible').map((k) => k.dataset.verden).join(),
+      hentet: performance.getEntriesByType('resource').map((e) => e.name.match(/billeder\/(verdener|ture)\/(.*)\./)?.[2]).filter(Boolean).sort().join(),
+      luft: r('.karrusel').top + g.cy - g.ry - r('.logo').bottom, // fra logoet til banens top (højkant: ingen tom plads øverst)
       højkant: innerHeight > innerWidth * 1.05,
     };
   });
-  tjek(`${navn}: kortet forrest står i midten, over docken og helt på skærmen`, Math.abs(ring.midtX) < 6 && ring.overDok && ring.inde, JSON.stringify(ring));
-  tjek(`${navn}: atomet står over kortet forrest`, ring.atomOver, JSON.stringify(ring));
-  tjek(`${navn}: de 5 verdener bagerst (bag atomet) er skjult`, ring.skjulte === 5, ring.skjulte);
+  tjek(`${navn}: oppefra og ned: atomet, vinduet forrest (i midten), navnet, delene og docken`, Math.abs(ring.midtX) < 3 && ring.orden, JSON.stringify(ring));
+  tjek(`${navn}: tre vinduer kan ses, og kun deres billeder er hentet`, ring.vinduer === 'kerner,atomer,kemi' && ring.hentet === 'atomer,kemi,kerner', JSON.stringify(ring));
   if (ring.højkant) tjek(`${navn}: på højkant går banen op under titlen (under 100 px luft, før ca. 210 px)`, ring.luft < 100, ring.luft);
   // Baggrunden (K2, K4): motivet for verdenen forrest toner ind, og de andre er skjult (Atomer: elektronskyerne)
   const vægte = () => p.evaluate(() => window.atomlabTest.karrusel.baggrund());
@@ -163,7 +159,7 @@ for (const [navn, opts] of størrelser) {
   // Kastet sendes inde på siden: testbrowseren sender kun en musebevægelse hvert halve sekund
   await p.evaluate(async () => {
     const { rx } = window.atomlabTest.karrusel.geo();
-    const k = document.querySelector('#menu .verden[data-verden="atomer"] .verden-ikon');
+    const k = document.querySelector('#menu .verden[data-verden="atomer"] .verden-rund');
     const r = k.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const send = (type, cx) => k.dispatchEvent(new PointerEvent(type, { pointerId: 7, isPrimary: true, button: 0, clientX: cx, clientY: y, bubbles: true }));
@@ -184,10 +180,10 @@ for (const [navn, opts] of størrelser) {
   await p.click('.menu-ikon[data-verden="atomer"]');
   tjek(`${navn}: ikonet for Atomer drejer Atomer frem`, (await venMidt('atomer')) === 'atomer', await midt());
   await ro();
-  // En verden til siden åbner ikke en del, men drejer frem, også når man rammer en af dens knapper (kortene svæver, så klikket tvinges)
-  await p.click('#menu a[href="#reaktor"]', { force: true });
-  tjek(`${navn}: tryk på Reaktorens knap i Kernerne til siden drejer Kernerne frem`, (await venMidt('kerner')) === 'kerner', await midt());
-  tjek(`${navn}: … og åbner ikke Reaktoren`, (await p.evaluate(() => location.hash)) === '');
+  // Vinduet til siden drejer kun frem (vinduerne svæver, så klikket tvinges)
+  await p.click('#menu .verden[data-verden="kerner"] .verden-rund', { force: true });
+  tjek(`${navn}: tryk på Kernernes vindue til siden drejer Kernerne frem`, (await venMidt('kerner')) === 'kerner', await midt());
+  tjek(`${navn}: … og åbner ingen del`, (await p.evaluate(() => location.hash)) === '');
   await ro();
   await p.click('#menu a[href="#reaktor"]', { force: true });
   let åbnet = true;
@@ -225,7 +221,7 @@ for (const [navn, opts] of størrelser) {
       await p.evaluate(() => { location.hash = ''; });
       await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
     }
-    tjek('pc: alle dele i Elektricitet åbner fra kortet (Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'batteri,lys,strom', åbnet.join());
+    tjek('pc: alle dele i Elektricitet åbner fra feltet (Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'batteri,lys,strom', åbnet.join());
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
@@ -240,55 +236,44 @@ for (const [navn, opts] of størrelser) {
   await p.click('.menu-ikon[data-verden="biblioteket"]');
   await venMidt('biblioteket');
   tjek(`${navn}: … og viser en bog i Biblioteket`, /^Tur i Biblioteket:Den nye stjerne/.test(await linje()), await linje());
-  tjek(`${navn}: underteksten er væk, når man kommer igen (fund 10)`, await p.evaluate(() => getComputedStyle(document.querySelector('#menu .undertitel')).display === 'none'));
+  // Ture: billedet er den næste turs, og turen står på turlinjens knap. "Overrask mig" lander på en ny
+  await p.click('.menu-ikon[data-verden="ture"]');
+  await venMidt('ture');
   await landet();
-  await p.click('.overrask-knap');
+  const tureNu = () => p.evaluate(() => ({ ...window.atomlabTest.karrusel.ture(), midt: document.getElementById('menu').dataset.midt, hash: location.hash, linje: document.querySelector('.tl-tekst').textContent, tur: document.querySelector('.tur-start').dataset.tur,
+    knapper: [...document.querySelectorAll('.verden.midt .verden-knap')].map((x) => x.dataset.ture).join(), alle: getComputedStyle(document.querySelector('.alle-ture-knap')).visibility }));
+  const næste = næsteTur('overblik', (id) => ['foerste-atom', 'overblik'].includes(id)).id;
+  await p.waitForFunction((id) => window.atomlabTest.karrusel.ture().billede === `billeder/ture/${id}.jpg`, næste, { timeout: RINGEN, polling: 100 }).catch(() => {});
+  const n = await tureNu();
+  tjek(`${navn}: Ture har tre knapper, og vinduet og turlinjen viser den samme tur (og "Alle ture" står kun ét sted)`, n.knapper === 'overrask,ture,fremgang' && n.tur === næste && n.billede?.includes(næste) && n.linje.startsWith(`Næste tur:${forløbMed(næste).titel}`) && n.alle !== 'visible', JSON.stringify(n));
+  await p.click('[data-ture="overrask"]');
+  const undervejs = await tureNu();
   await landet();
-  const kortet = () => p.evaluate(() => ({ ...window.atomlabTest.karrusel.ture(), midt: document.getElementById('menu').dataset.midt, hash: location.hash, navn: document.querySelector('.tk-navn').textContent,
-    nu: [...document.querySelectorAll('.tk-lys i')].map((x, i) => (x.classList.contains('nu') ? i : -1)).filter((i) => i >= 0).join(), taget: document.querySelectorAll('.tk-lys .taget').length,
-    knapper: [...document.querySelectorAll('.tk-knapper button')].map((x) => x.tabIndex).join(), under: getComputedStyle(document.querySelector('.tl-alle')).display !== 'none' && getComputedStyle(document.querySelector('.tur-start')).display === 'none' }));
-  const o = await kortet();
+  await p.waitForFunction(() => window.atomlabTest.karrusel.ture().billede?.includes(document.querySelector('.tur-start').dataset.tur), null, { timeout: RINGEN, polling: 100 }).catch(() => {});
+  const o = await tureNu();
   const kanVælges = overraskBlandt((id) => ['foerste-atom', 'overblik'].includes(id)).map((f) => f.id);
-  tjek(`${navn}: "Overrask mig" drejer hen til Ture-kortet, lyset lander på en tur, man er klar til, og den starter ikke selv`, o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== 'staa-paa-maanerne' && o.navn === forløbMed(o.tur).titel
-    && FORLØB[Number(o.nu)].id === o.tur && o.taget === 2 && o.hash === '', JSON.stringify(o));
-  tjek(`${navn}: … knapperne kan nås med tabulatortasten, og under ringen står "Alle ture" i stedet for turen`, o.knapper === '0,0' && o.under, JSON.stringify(o));
-  // Går man fra menuen, mens lyset løber de sidste skridt, er kortet ryddet, når man kommer igen
-  await p.click('.tk-bland');
-  const midtI = await p.waitForFunction(() => document.querySelector('.ture-kort.næsten'), null, { timeout: RINGEN, polling: 50 }).then(() => true, () => false);
+  tjek(`${navn}: "Overrask mig" lander på en ny tur, man er klar til, og den starter ikke selv`, undervejs.løber && undervejs.tur === næste && o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== næste && o.linje.startsWith(`Overraskelse:${forløbMed(o.tur).titel}`)
+    && o.billede.includes(o.tur) && o.hash === '', JSON.stringify([undervejs, o]));
+  // Går man fra menuen midt i det, er det stoppet, når man kommer igen
+  await p.click('[data-ture="overrask"]');
+  await p.evaluate(() => { document.querySelector('.tur-start').click(); });
+  const stadig = await tureNu();
   await p.evaluate(() => { location.hash = '#ordbog'; });
   await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult'));
   await p.evaluate(() => { location.hash = ''; });
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
-  const ryddet = await p.evaluate(() => ({ klasse: document.querySelector('.ture-kort').className, optaget: document.querySelector('.tk-tekst').hasAttribute('aria-busy') }));
-  tjek(`${navn}: går man fra menuen midt i "Overrask mig", er kortet ryddet bagefter`, midtI && !/næsten|løber/.test(ryddet.klasse) && !ryddet.optaget, JSON.stringify({ midtI, ...ryddet }));
-  await p.click('.menu-ikon[data-verden="ture"]');
+  await venMidt('ture');
+  const ryddet = await tureNu();
+  tjek(`${navn}: mens billederne skifter, starter knappen ingen tur, og går man fra menuen, er det stoppet bagefter`, stadig.løber && stadig.hash === '' && !ryddet.løber && !(await p.evaluate(() => document.querySelector('.turlinje.løber, .verden-billede.løber'))), JSON.stringify([stadig, ryddet]));
   await landet();
-  o.tur = (await kortet()).tur; // turen i portalen er en ny nu
-  // Et tryk på Start, mens kortet står til siden, må kun dreje det frem
-  await p.click('.menu-ikon[data-verden="biblioteket"]');
-  await landet();
-  await p.evaluate(() => document.querySelector('.tk-start').click());
-  await p.waitForTimeout(600);
-  const side = await kortet();
-  tjek(`${navn}: et tryk på Start på Ture-kortet til siden drejer det kun frem`, (await venMidt('ture')) === 'ture' && side.hash === '' && (await kortet()).hash === '', JSON.stringify(side));
-  await landet();
-  await p.click('.tk-start');
-  const startet = await p.waitForFunction((d) => location.hash === `#${d}`, forløbMed(o.tur).del, { timeout: 60000 }).then(() => true, () => false);
-  tjek(`${navn}: Start på Ture-kortet åbner turens del`, startet, o.tur);
-  await p.evaluate(() => { location.hash = ''; });
-  await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
-  const tilbage = await p.waitForFunction(() => !document.querySelector('.ture-kort.åbner'), null, { timeout: RINGEN }).then(() => true, () => false);
-  tjek(`${navn}: går man tilbage, før delen er hentet, er portalen lille igen (den stod før over hele menuen)`, tilbage);
-  await landet();
-  await p.click('.tk-start');
+  await p.click('.tur-start');
   // Delen skal være hentet og vist, for først da huskes den som den sidste (før stod man så ved turens verden)
-  const inde = await p.waitForFunction(() => document.getElementById('menu').classList.contains('skjult') && localStorage.getItem('atomlabSidsteDel') === location.hash.slice(1), null, { timeout: 60000, polling: 100 }).then(() => true, () => false);
+  const inde = await p.waitForFunction((d) => location.hash === `#${d}` && document.getElementById('menu').classList.contains('skjult') && localStorage.getItem('atomlabSidsteDel') === d, forløbMed(ryddet.tur).del, { timeout: 60000, polling: 100 }).then(() => true, () => false);
   await p.evaluate(() => { location.hash = ''; });
   await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
-  tjek(`${navn}: efter en tur fra Ture-kortet kommer man tilbage til Ture-kortet (forsidens fund 9)`, inde && (await midt()) === 'ture', `${inde} ${await midt()}`);
-  await p.click('.menu-ikon[data-verden="ture"]');
+  tjek(`${navn}: knappen starter turen, og bagefter kommer man tilbage til Ture (forsidens fund 9)`, inde && (await venMidt('ture')) === 'ture', `${inde} ${await midt()}`);
   await landet();
-  await p.click('.tl-alle');
+  await p.click('[data-ture="ture"]');
   const ture = await p.evaluate(() => ({
     ider: [...document.querySelectorAll('#tureListe .fremgang-forløb')].map((l) => l.dataset.forloeb), verdener: [...document.querySelectorAll('#tureListe .fremgang-verden')].map((l) => l.dataset.verden),
     lave: [...document.querySelectorAll('#tureListe button, .ture-fane')].filter((x) => x.getBoundingClientRect().height < 44).length,
@@ -329,13 +314,13 @@ for (const [navn, opts] of størrelser) {
     return {
       fusion: knap('fusion').classList.contains('klaret') && efter(knap('fusion').querySelector('.kort-tekst strong')).includes('✓'),
       reaktor: knap('reaktor').classList.contains('klaret'),
-      elektricitet: verden('elektricitet').classList.contains('klaret') && efter(verden('elektricitet').querySelector('.verden-navn')).includes('✓') && ikon('elektricitet').classList.contains('klaret'),
+      elektricitet: verden('elektricitet').classList.contains('klaret') && ['.verden-navn', '.vi-navn'].every((s) => efter(verden('elektricitet').querySelector(s)).includes('✓')) && ikon('elektricitet').classList.contains('klaret'),
       kerner: verden('kerner').classList.contains('klaret') || ikon('kerner').classList.contains('klaret'),
       kernerTegn: efter(verden('kerner').querySelector('.verden-navn')),
     };
   });
   tjek(`${navn}: Stjerneovnen er klaret og har ✓ på sin knap`, klaret.fusion, JSON.stringify(klaret));
-  tjek(`${navn}: Elektricitet (alle dele klaret) har ✓ på kortet og i docken`, klaret.elektricitet, JSON.stringify(klaret));
+  tjek(`${navn}: Elektricitet (alle dele klaret) har ✓ ved navnet og i docken`, klaret.elektricitet, JSON.stringify(klaret));
   tjek(`${navn}: Kernerne har intet ✓, fordi Reaktoren ikke er klaret`, !klaret.reaktor && !klaret.kerner && !klaret.kernerTegn.includes('✓'), JSON.stringify(klaret));
   await p.click('.alle-ture-knap');
   await p.click('#faneFremgang');
@@ -393,78 +378,57 @@ for (const [navn, opts] of størrelser) {
   tjek(`${navn}: ingen konsolfejl`, fejl.length === 0, fejl.join('\n'));
   await ctx.close();
 }
-// Turlinjen på jeres skærme (med browserens linjer trukket fra): kan ses uden at rulle, dækker ikke kortet, og knapperne er mindst 44 px.
-// Den længste tekst (Elektricitet) og en ny bruger. Den rolige udgave (reducer bevægelse) snurrer ikke.
-for (const [w, h] of [[1536, 730], [1280, 700], [800, 1160], [412, 780], [360, 640], [892, 380]]) {
+// Jeres skærme (med browserens linjer trukket fra): alt kan ses uden at rulle, intet dækker noget andet, og alle knapper er mindst 44 px.
+// Den rolige udgave (reducer bevægelse): "Overrask mig" viser turen med det samme.
+for (const [w, h, antal] of [[1920, 1080, 5], [1536, 730, 3], [1280, 700, 3], [800, 1160, 3], [412, 780, 3], [360, 640, 3], [892, 380, 3], [740, 360, 3]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   const fejl = [];
   await p.goto(`${ADRESSE}/?test#`);
-  // En ny bruger (forsidens fund 2 og 10): underteksten vises kun, hvor den er fri af kortene, logoet er fri af kortene og "?", og
-  // dockens ikoner og hjørnets knapper har en trykflade på 44 px (40 px i bredden på 360 px), også uden for den synlige kant
   await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter'));
-  const ny = await p.evaluate(() => {
-    const f = [], r = (e) => e.getBoundingClientRect();
-    const kort = Math.min(...[...document.querySelectorAll('.menukort > .verden')].filter((k) => k.style.visibility !== 'hidden').map((k) => r(k).top));
-    for (const s of ['.logo', '.undertitel']) {
-      const o = document.createRange();
-      o.selectNodeContents(document.querySelector(s));
-      const t = o.getBoundingClientRect();
-      if (t.height && t.bottom > kort) f.push(`${s} (${Math.round(t.bottom)}) ligger bag kortene (${Math.round(kort)})`);
-      if (t.height && t.right > r(document.getElementById('menuHjælpKnap')).left && t.top < r(document.getElementById('menuHjælpKnap')).bottom) f.push(`"?" dækker ${s}`);
-    }
-    for (const k of document.querySelectorAll('.menu-ikon, .menu-hjørne button')) {
-      const [x, y] = [r(k).left + r(k).width / 2, r(k).top + r(k).height / 2];
-      const b = innerWidth < 400 ? 19.5 : 21; // lidt under 22, for pladserne er ikke altid hele pixel
-      if (![[-b, 0], [b, 0], [0, -21], [0, 21]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button') === k)) f.push(`${k.getAttribute('aria-label') ?? k.title} har en for lille trykflade`);
-    }
-    return f;
-  });
-  tjek(`${w}×${h}: ny bruger: undertekst og logo er fri af kortene og "?", og dockens og hjørnets trykflader er store nok`, ny.length === 0, ny.join(' | '));
-  for (const verden of ['atomer', 'elektricitet', 'liv', 'ture']) {
+  for (const verden of ['atomer', 'elektricitet', 'biblioteket', 'ture']) {
     await p.click(`.menu-ikon[data-verden="${verden}"]`);
     await p.waitForFunction((v) => document.getElementById('menu').dataset.midt === v, verden, { timeout: RINGEN }).catch(() => fejl.push(`${verden} kom ikke frem`));
-    fejl.push(...await p.evaluate((v) => {
-      const r = (s) => document.querySelector(s).getBoundingClientRect();
-      const kort = r('.verden.midt');
-      const knapper = (v === 'ture' ? ['.tl-alle', '.tl-fremgang'] : ['.tur-start', '.overrask-knap', '.alle-ture-knap']).map((s) => [s, r(s)]);
-      const f = knapper.filter(([, x]) => x.height < 44 || x.left < 0 || x.right > innerWidth || x.bottom > innerHeight || x.top < kort.bottom).map(([s, x]) => `${v} ${s} ${Math.round(x.top)}-${Math.round(x.bottom)} kort ${Math.round(kort.bottom)}`);
-      // Ture-kortet: portalen og knapperne er på skærmen, og fra 800 px i bredden er portalen fri af kortene ved siden af
-      if (v === 'ture') {
-        const pd = r('.tk-portal');
-        for (const s of ['.tk-start', '.tk-bland']) if (r(s).height < 44 || r(s).top < pd.bottom - 1 || r(s).left < 0 || r(s).right > innerWidth) f.push(`${s} ${JSON.stringify(r(s))}`);
-        const atom = r('#menuVindue'), skilt = r('.tk-portal .verden-navn');
-        if (innerHeight > 500 && atom.bottom > skilt.top) f.push(`atomet (${Math.round(atom.bottom)}) rammer navnet Ture (${Math.round(skilt.top)})`);
-        if (pd.top < 0 || pd.width < 170) f.push(`portalen ${JSON.stringify(pd)}`);
-        if (innerWidth >= 800 && innerHeight > 500 && [...document.querySelectorAll('.menukort > .verden:not(.midt)')].some((x) => x.style.visibility !== 'hidden' && x.getBoundingClientRect().left < pd.right && x.getBoundingClientRect().right > pd.left)) f.push('portalen dækker et kort ved siden af');
-        if (Math.abs(document.querySelector('.turlinje').offsetHeight - window.højde) > 1) f.push('rækken hopper i højden');
-        return f;
+    fejl.push(...await p.evaluate(([v, antal]) => {
+      const f = [], r = (e) => (typeof e === 'string' ? document.querySelector(e) : e).getBoundingClientRect();
+      const tekst = (e) => { const o = document.createRange(); o.selectNodeContents(typeof e === 'string' ? document.querySelector(e) : e); return o.getBoundingClientRect(); };
+      const rammer = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
+      const synlig = (e) => getComputedStyle(e).visibility === 'visible' && e.getClientRects().length;
+      const rund = r('.verden.midt .verden-rund'), dok = r('.menu-ikoner'), navn = tekst('.verden.midt .vi-navn'), linje = tekst('.verden.midt .vi-linje');
+      const knapper = [...document.querySelectorAll('.verden.midt .verden-knap, .turlinje button, .menu-ikon, .menu-hjørne button')].filter(synlig);
+      // Trykfladen kan gå ud over den synlige kant (hjørnets knapper). På telefoner er docken lidt smallere (42 px på 360 px)
+      for (const k of knapper) {
+        const [x, y] = [r(k).left + r(k).width / 2, r(k).top + r(k).height / 2], bred = k.matches('.menu-ikon') && innerWidth < 400 ? 19.5 : 21;
+        if (![[-bred, 0], [bred, 0], [0, -21], [0, 21]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button, a') === k)) f.push(`${v}: ${k.getAttribute('aria-label') ?? k.textContent.trim()} har en for lille trykflade`);
       }
-      window.højde = document.querySelector('.turlinje').offsetHeight;
-      const t = r('.tl-tekst'), k = knapper[0][1];
-      if (t.left < k.left + 8 || t.right > k.right - 8 || t.height > k.height) f.push(`${v}: teksten er for lang`);
+      const ting = { logoet: tekst('.logo'), vinduet: rund, navnet: navn, linjen: linje, docken: dok, turen: r('.tur-start'), ...Object.fromEntries([...document.querySelectorAll('.verden.midt .verden-knap')].map((k) => [k.textContent.trim(), r(k)])), hjørnet: r('.menu-hjørne') };
+      const navne = Object.keys(ting);
+      navne.forEach((a, i) => {
+        const t = ting[a];
+        if (t.left < -1 || t.right > innerWidth + 1 || t.top < -1 || t.bottom > innerHeight + 1) f.push(`${v}: ${a} er uden for skærmen`);
+        for (const b of navne.slice(i + 1)) if (rammer(t, ting[b])) f.push(`${v}: ${a} og ${b} rammer hinanden`);
+      });
+      // Naboerne: navnene er på skærmen og fri af vinduet forrest og navnet under det
+      const naboer = [...document.querySelectorAll('.verden:not(.midt)')].filter((k) => synlig(k.querySelector('.verden-vindue')));
+      for (const k of naboer) {
+        const e = k.querySelector('.verden-navn'), t = tekst(e);
+        if (Number(e.style.opacity) > 0.5 && (t.left < 0 || t.right > innerWidth || rammer(t, rund) || rammer(t, navn) || rammer(t, linje) || rammer(t, dok))) f.push(`${v}: navnet ${e.textContent} er skåret af eller dækket`);
+      }
+      if (naboer.length + 1 !== antal) f.push(`${v}: ${naboer.length + 1} vinduer`);
+      const t = tekst('.tl-tekst'), k = r('.tur-start');
+      if (t.left < k.left + 8 || t.right > k.right - 8 || t.height > k.height) f.push(`${v}: turens tekst er for lang`);
+      if (Math.abs(dok.top - (window.dokTop ??= dok.top)) > 1) f.push(`${v}: docken flytter sig`);
       if (document.getElementById('menu').scrollHeight > innerHeight + 1) f.push(`${v}: menuen ruller`);
+      const atom = r('#menuVindue');
+      if (atom.width < 100 || atom.top + atom.height / 2 > rund.top) f.push(`${v}: atomet kan ikke ses (${Math.round(atom.width)} px)`);
       return f;
-    }, verden));
+    }, [verden, antal]));
   }
-  await p.click('.menu-ikon[data-verden="liv"]');
-  await p.waitForFunction(() => document.getElementById('menu').dataset.midt === 'liv', null, { timeout: RINGEN }).catch(() => fejl.push('liv kom ikke frem'));
-  const før = await p.evaluate(() => window.atomlabTest.karrusel.pos());
-  await p.click('.overrask-knap');
-  await p.waitForFunction(() => document.getElementById('menu').dataset.midt === 'ture', null, { timeout: RINGEN }).catch(() => fejl.push('landede ikke'));
-  const [plads, løber] = await p.evaluate(() => [window.atomlabTest.karrusel.pos(), window.atomlabTest.karrusel.ture().løber]);
-  if (Math.abs(plads - før) > 4.5 || løber) fejl.push(`snurrede ${plads - før} kort med reducer bevægelse, løber ${løber}`);
-  tjek(`${w}×${h}: turlinjen kan ses, dækker ikke kortet, og knapperne er mindst 44 px`, fejl.length === 0, fejl.join(' | '));
-  await ctx.close();
-}
-// Fund 3: på touch er kortet forrest helt tæt (ingen gennemsigtig farve i baggrunden), så naboerne ikke skinner igennem
-{
-  const ctx = await b.newContext({ viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true });
-  const p = await ctx.newPage();
-  await p.goto(`${ADRESSE}/?test#`);
-  await p.waitForFunction(() => document.getElementById('menu').dataset.midt);
-  const bag = await p.evaluate(() => getComputedStyle(document.querySelector('.verden.midt')).backgroundImage);
-  tjek('touch: kortet forrest har en tæt baggrund, og Biblioteket har sin linje som de andre', /gradient/.test(bag) && !/rgba/.test(bag) && await p.evaluate(() => [...document.querySelectorAll('.verden-tekst small')].every((x) => x.textContent.length > 20)), bag);
+  const før = await p.evaluate(() => window.atomlabTest.karrusel.ture().tur);
+  await p.click('[data-ture="overrask"]');
+  const efter = await p.evaluate(() => window.atomlabTest.karrusel.ture());
+  if (efter.tur === før || efter.løber) fejl.push(`"Overrask mig" med reducer bevægelse: ${før} → ${JSON.stringify(efter)}`);
+  tjek(`${w}×${h}: ${antal} vinduer, alt kan ses, intet dækker noget andet, og alle trykflader er store nok`, fejl.length === 0, fejl.join(' | '));
   await ctx.close();
 }
 // Langsom start: browserens tidsstempel til det første billede kan være ældre end performance.now() (siden var optaget

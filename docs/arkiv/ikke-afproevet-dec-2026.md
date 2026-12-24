@@ -93,6 +93,12 @@
 - **Begyndelsen: lynet og navnene (Molekyler, 3. december 2026):** Tag turen Begyndelsen på pc og tablet (Liv → Begyndelsen → ↻ Tur). Kig efter: Ser han i trin 1, at lynet rammer to molekyler, der brækker i stykker ("Stykker"), og at det nye molekyle synker ned i vandet ("Nyt stof")? Kan han læse skiltene på gasserne, og ved han bagefter, hvilke molekyler der var hvad? Trykker han på "Hvad blev stykkerne til?" på telefonen? Står nøglen godt midt under tegningen i de andre scener?
 
 ## Turene, panelerne og ordene på tværs
+*(Flyttet fra den korte liste 23. december 2026, fordi forsiden er bygget om, se nr. 71:)*
+- **67. Forsidens små fejl (Tab A11 begge veje og telefonen, ca. 3 min):** *Status prøve. Kun fejl er rettet. Forslag B kommer senere.*
+  - *Hvor:* Forsiden. For at se den som ny bruger: Åbn adressen i et privat vindue.
+  - *Gør:* Træk langsomt i ringen, ca. en fjerdedel af et kort, og slip. Drej til Kernerne og Kemi, og læs teksten under kortet. Drej til Ture, tryk "Start", og gå tilbage til menuen.
+  - *Se efter:* Skifter ringen for let, når I bare rører den? Er stjernen ved Kernerne stadig flot, selv om den er mørkere? Rammer fingeren ikonerne i docken og "?" første gang?
+  - *Godt nok:* Al tekst kan læses, intet skinner igennem kortet, ringen går derhen, I vil, og I står ved Ture igen efter turen.
 - **De små fund fra eftersynet (Forløb, 22. december 2026):** Åbn Tychos og Einsteins bog uden fuld skærm: "Begynd ›" ses med det samme under bogen. Åbn Solsystemet på telefonen: datoen står nederst og er let at trække i uden at ramme greb-stregen, "Indstillinger" er lukket, og Jupiter har "▶ Tur: Stå på månerne" i listen.
 - **"Man kan altid se, hvor man er" (11. december 2026, jeres fund 8. december):** Gå på telefonen og tabletten til Kosmos › Tid og rum › "Hvordan kan det ske?", og fold panelerne sammen. Står stien øverst, og står "Scene 1 af 5: Den mærkelige regel" under den? Skifter scenen, når I trykker "Næste"? Prøv også en klode i Solsystemet, en gåde og en bog. Er stien let at læse, og ved han, at "Kosmos" og "Solsystemet" fører tilbage?
 - **Fortælleren (punkt 1, 4. december 2026, jeres valg A):** Prøv Antistof og Mørkt stof i Gåderne og et laboratorium (fx Reaktoren eller Kosmos). Ser han underteksten, når den kommer (gløden)? Når han at læse den, før den næste kommer? Finder han "‹", og bruger han den? Er 15 px på telefonen for meget af scenen? Mangler der en tekst under en tur, som han havde brug for?

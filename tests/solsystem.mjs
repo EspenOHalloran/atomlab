@@ -133,10 +133,12 @@ const STØRRELSER = [
 ];
 for (const [navn, vp] of STØRRELSER) {
   const s = await side(vp, null, navn === 'pc' ? {} : { hasTouch: true, isMobile: true });
-  // Menuen (ringen): verdenen forrest står i midten og helt inde på skærmen, og intet stikker ud til siden
+  // Menuen (ringen): det runde vindue forrest står i midten og helt inde på skærmen, og intet stikker ud til siden (navnet og feltet måles i karrusel)
   const menu = await s.evaluate(() => {
-    const r = document.querySelector('#menu .verden.midt').getBoundingClientRect();
-    return { midt: (r.left + r.right) / 2 - innerWidth / 2, inde: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, bredde: document.documentElement.scrollWidth - innerWidth };
+    const r = document.querySelector('#menu .verden.midt .verden-rund').getBoundingClientRect();
+    // På telefonen på langs er ringen i venstre halvdel og feltet til højre (docs/kode/menu.md)
+    const midte = innerHeight < 500 && innerWidth > innerHeight ? document.querySelector('#menuVindue').getBoundingClientRect() : { left: 0, right: innerWidth };
+    return { midt: (r.left + r.right) / 2 - (midte.left + midte.right) / 2, inde: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, bredde: document.documentElement.scrollWidth - innerWidth };
   });
   tjek(`${navn}: menuen: verdenen forrest står i midten og helt inde på skærmen`, Math.abs(menu.midt) < 3 && menu.inde && menu.bredde <= 0, JSON.stringify(menu));
   await s.screenshot({ path: `${UD}/${navn}-menu.png` });

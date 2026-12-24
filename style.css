@@ -111,7 +111,6 @@ button { font: inherit; color: inherit; }
   filter: drop-shadow(0 0 24px rgba(120, 180, 255, 0.35));
 }
 .logo span { font-weight: 300; }
-.undertitel { margin: 4px 0 0; color: var(--svag); font-size: clamp(14px, 1.8vw, 18px); }
 #menu .vindue { width: 100%; }
 
 /* Bjælken "Henter AtomLab" dækker siden, mens JavaScript hentes (index.html og skjulHenter i main.js) */
@@ -135,7 +134,7 @@ button { font: inherit; color: inherit; }
 .hentebjaelke-spor { height: 5px; border-radius: 3px; background: var(--panel-kant); overflow: hidden; }
 .hentebjaelke-fyld { width: 4%; height: 100%; background: linear-gradient(90deg, #7ff7ff, #8c7bff 55%, #ff7bc0); transition: width 0.25s; }
 
-/* Delene i menuen (knapper i verdenernes kort, se "Menuen som en karrusel" sidst i filen) */
+/* Delene i menuen (knapper i verdenernes felter, se "Menuen som en karrusel" sidst i filen) */
 .kort-tekst { display: flex; flex-direction: column; gap: 4px; }
 .kort-tekst strong { font-size: 17px; }
 .kort-tekst small { color: var(--svag); font-size: 13px; line-height: 1.35; }
@@ -2776,7 +2775,6 @@ button.sol-gruppe-navn::after { content: " ›"; }
   /* Menuen: lille titel */
   .menu-top { padding-top: 0; }
   .logo { font-size: 38px; }
-  .undertitel { font-size: 13px; }
   /* Stjerneovnen, Reaktoren, Batteriet og Kosmos: tre smalle kolonner */
   #fusion, #reaktor, #batteri, #liv, #kosmos, #solsystem {
     grid-template-columns: minmax(180px, 28%) minmax(0, 1fr) minmax(200px, 31%);
@@ -3279,66 +3277,40 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .opgaver li.forfra { list-style: none; display: block; padding: 6px 0 0; border: 0; background: none; cursor: default; }
 .knap.spørg { color: #ffd43b; border-color: rgba(255, 212, 59, 0.5); }
 
-/* ---------- Menuen som en karrusel (js/karrusel.js, docs/plan-menu.md og plan-verdener.md) ----------
-   Verdenernes kort kredser om atomet på en elektronbane. karrusel.js sætter hvert korts plads (transform), lysstyrke og lag,
-   og flytter atomets vindue (#menuVindue), så atomet står midt i ringen. Delene er knapper inde i verdenens kort (K4). */
-#menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; overflow: hidden; background: linear-gradient(to top, rgba(4, 6, 15, 0.6) var(--skygge, 190px), transparent calc(var(--skygge, 190px) + 80px)); } /* En blød skygge nederst bag docken og turlinjen (--skygge er deres højde), så teksten kan læses på Kernernes stjerne og Kemis ild */
+/* ---------- Menuen som en karrusel (js/karrusel.js, docs/kode/menu.md) ----------
+   Hver verden (.verden) er et rundt vindue på atomets elektronbane (.verden-vindue med .verden-rund og navnet) og et felt under ringen med navnet,
+   en kort linje og delene som knapper (.vi), som kun ses for verdenen forrest. karrusel.js sætter vinduernes plads, størrelse og lys, atomets
+   vindue (#menuVindue), --D (diameteren af vinduet forrest) og --felt (højden af det højeste felt). */
+#menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; overflow: hidden; background: linear-gradient(to top, rgba(4, 6, 15, 0.6) var(--skygge, 150px), rgba(4, 6, 15, 0.45) calc(var(--skygge, 150px) + var(--felt, 0px)), transparent calc(var(--skygge, 150px) + var(--felt, 0px) + 110px)); } /* En blød skygge nederst bag docken og turlinjen (--skygge er deres højde) og feltet, så teksten kan læses på Kernernes stjerne og Kemis ild */
 #menu.karrusel-tilstand.mere { -webkit-mask-image: none; mask-image: none; }
 #menu.karrusel-tilstand > #menuVindue { position: absolute; }
-.karrusel { --kb: 290px; position: relative; justify-self: stretch; align-self: stretch; margin: 0 -12px; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#menu > .karrusel { grid-row: 2; } #menu > .menu-under { grid-row: 3; } /* logoet står i hjørnet på langs, så rækkerne skal nævnes */
+.karrusel { position: relative; justify-self: stretch; align-self: stretch; margin: 0 -12px; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .karrusel-bane { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.karrusel-gulv { position: absolute; height: 54px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(95, 227, 255, 0.24), rgba(95, 227, 255, 0.05) 60%, transparent); }
 #menu.karrusel-tilstand .menukort { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; margin: 0; padding: 0; }
-#menu.karrusel-tilstand .menukort > .verden {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  left: 0;
-  top: 0;
-  width: var(--kb);
-  min-height: 186px;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 8px;
-  padding: 20px 16px 16px;
-  border-radius: 24px;
-  text-align: center;
-  color: var(--tekst);
-  cursor: pointer;
-  will-change: transform;
-  -webkit-user-drag: none;
-  background: linear-gradient(165deg, #283458, #121833 55%, #0e142b); /* helt tæt, så kortene bagved ikke skinner igennem på touch */
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-/* Frostet glas på pc (sløringen bag kortet). På tablet og telefon er glasset tættere i stedet. */
-#menu.karrusel-glas .menukort > .verden {
-  background: linear-gradient(165deg, rgba(70, 90, 150, 0.42), rgba(18, 24, 52, 0.72) 55%, rgba(14, 20, 44, 0.8));
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-}
-#menu.karrusel-tilstand .menukort > .verden:hover { border-color: rgba(160, 240, 255, 0.3); }
-#menu.karrusel-tilstand .menukort > .verden.midt { cursor: default; }
-#menu.karrusel-tilstand .menukort > .verden.midt.én-del { cursor: pointer; }
-#menu.karrusel-tilstand .menukort > .verden.midt {
-  border-color: rgba(160, 240, 255, 0.45);
-  box-shadow: 0 0 0 1px rgba(127, 247, 255, 0.12), 0 0 36px rgba(95, 227, 255, 0.22), 0 40px 80px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-.karrusel.trækkes .verden, .karrusel.trækkes .verden-knap { cursor: grabbing; }
-.verden-tekst { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.verden-navn { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
-.verden-tekst small { font-size: 13.5px; line-height: 1.4; color: rgba(220, 228, 255, 0.68); }
-.verden > .verden-ikon { flex: 0 0 52px; width: 52px; height: 52px; transform: scale(1.25); margin: 6px 0 10px; }
-.verden.klaret .verden-navn::after { content: " ✓"; color: var(--gul); }
-/* Delene: knapper af glas inde i verdenens kort (ikon, navn og en lille pil) */
-.verden-dele { display: flex; flex-direction: column; gap: 8px; align-self: stretch; margin-top: 6px; }
-.verden.én-del .verden-dele { margin: 0; }
-.verden-knap { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px 6px 6px; border-radius: 14px;
-  color: var(--tekst); text-decoration: none; text-align: left; -webkit-user-drag: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
-  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+.verden-vindue { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; will-change: transform; cursor: pointer; }
+.verden-rund { position: absolute; left: calc(var(--D) / -2); top: calc(var(--D) / -2); width: var(--D); height: var(--D); border-radius: 50%; background: #04060f; will-change: transform;
+  box-shadow: 0 0 0 1.5px rgba(150, 205, 255, 0.42), 0 22px 44px -16px #000; transition: box-shadow 0.35s; }
+.verden:not(.midt) .verden-rund:hover { box-shadow: 0 0 0 2.5px rgba(160, 240, 255, 0.8), 0 22px 44px -16px #000; }
+.verden.midt .verden-rund { cursor: default; box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; }
+.verden-billede { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.verden-billede img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; -webkit-user-drag: none; }
+.verden-billede img.hentet { opacity: 1; }
+.verden-navn { position: absolute; left: 0; top: 0; font-size: 17px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #e2e9ff; text-shadow: 0 0 10px #04060f, 0 0 4px #04060f, 0 1px 2px #04060f; }
+.verden.midt .verden-navn { pointer-events: none; } /* usynligt forrest, men det kunne dække docken på telefonen på langs */
+.karrusel.trækkes :is(.verden-vindue, .verden-rund, .verden-knap) { cursor: grabbing; }
+.verden.klaret :is(.verden-navn, .vi-navn)::after { content: " ✓"; color: var(--gul); }
+/* Feltet under ringen: navnet, linjen og delene for verdenen forrest. Alle felter ligger oven i hinanden og begynder i samme højde */
+.vi { position: absolute; z-index: 120; left: 0; right: 0; top: calc(100% - var(--felt, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.18s, transform 0.25s, visibility 0s 0.18s; }
+.verden.midt .vi { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s 0.06s, transform 0.28s 0.06s; }
+.verden.midt .verden-knap { pointer-events: auto; }
+.vi-navn { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; text-shadow: 0 0 14px #04060f, 0 0 5px #04060f; }
+.vi-linje { font-size: 15.5px; line-height: 1.35; color: #d3ddf8; text-shadow: 0 0 10px #04060f, 0 0 4px #04060f; }
+.verden-dele { display: flex; justify-content: center; gap: 10px; margin: 12px 0 14px; }
+.verden-knap { position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 14px 6px 8px; border-radius: 14px;
+  color: var(--tekst); font: inherit; text-decoration: none; text-align: left; cursor: pointer; -webkit-user-drag: none;
+  background: rgba(13, 19, 42, 0.82); border: 1px solid rgba(170, 200, 255, 0.24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
 .verden-knap .kort-ikon { flex-shrink: 0; margin: -8px -10px; transform: scale(0.62); }
 .verden-knap .kort-tekst { flex: 1 1 auto; min-width: 0; }
@@ -3346,20 +3318,22 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .verden-knap .kort-tekst small { display: none; }
 .verden-knap.klaret .kort-tekst strong::after { content: " ✓"; color: var(--gul); }
 .verden-pil { flex: 0 0 auto; font-size: 22px; line-height: 1; color: rgba(160, 240, 255, 0.7); transition: transform 0.2s; }
-.verden.midt .verden-knap:hover, .verden.midt .verden-knap:focus-visible { border-color: rgba(160, 240, 255, 0.5); background: linear-gradient(180deg, rgba(127, 247, 255, 0.16), rgba(127, 247, 255, 0.05)); }
-.verden.midt .verden-knap:hover .verden-pil { transform: translateX(3px); }
-.verden.midt .verden-knap:active { background: rgba(127, 247, 255, 0.2); }
+.verden-knap:is(:hover, :focus-visible) { border-color: rgba(160, 240, 255, 0.55); background: rgba(22, 44, 76, 0.9); }
+.verden-knap:hover .verden-pil { transform: translateX(3px); }
+.verden-knap:active { background: rgba(38, 78, 112, 0.9); }
 /* Den del, man sidst var i: en svag glød og en lille prik */
-.verden-knap.sidst { border-color: rgba(127, 247, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px rgba(95, 227, 255, 0.22); }
+.verden-knap.sidst { border-color: rgba(127, 247, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px rgba(95, 227, 255, 0.22); }
 .verden-knap.sidst::before { content: ""; position: absolute; left: -4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #7ff7ff; box-shadow: 0 0 8px #7ff7ff; }
-/* En verden med kun én del: delens link dækker hele kortet, og delens navn står nederst */
-.verden-knap.verden-hel { position: absolute; inset: 0; min-height: 0; padding: 0; border: 0; border-radius: 24px; background: none; box-shadow: none; }
-.verden-knap.verden-hel > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.verden-knap.verden-hel.sidst { box-shadow: inset 0 0 0 1px rgba(127, 247, 255, 0.3), inset 0 0 26px rgba(95, 227, 255, 0.14); }
-.verden-knap.verden-hel.sidst::before { left: 50%; top: auto; bottom: 9px; margin: 0 0 0 -3px; }
-#menu.karrusel-tilstand .menukort > .verden.én-del { justify-content: center; }
-.verden-del { margin-top: 4px; font-size: 14.5px; font-weight: 600; color: rgba(160, 240, 255, 0.85); }
-.verden.midt.én-del:hover .verden-del { color: #c4f9ff; }
+/* Ture (js/turekort.js): billederne er lavet til den gamle portal med motivet øverst, så de zoomes, får den samme mørke kant som de andre, og de seks lyse dæmpes. Væk, når de er beskåret igen */
+.verden-ture .verden-billede::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 58%, rgba(4, 6, 15, 0.45) 78%, rgba(4, 6, 15, 0.9)); }
+.verden-ture img { transform: scale(1.34); transform-origin: 50% 6%; } .verden-ture img.lys { filter: brightness(0.68); }
+.verden-billede.løber img { transition: none; }
+.tk-ikon { flex: 0 0 32px; color: var(--accent); }
+.tk-ikon svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* På langs står logoet i hjørnet, så atomet får pladsen øverst (fund 7 i docs/review-karrusel.md) */
+@media (orientation: landscape) { #menu .menu-top { position: absolute; left: max(18px, env(safe-area-inset-left)); top: 9px; padding: 0; z-index: 2; } #menu .menu-top .logo { font-size: 34px; line-height: 1.2; } }
+@media (min-width: 1600px) and (min-height: 900px) { #menu .menu-top .logo { font-size: 44px; } .vi-navn { font-size: 32px; } .vi-linje { font-size: 18px; } .verden-navn { font-size: 20px; } .verden-knap { min-height: 58px; padding-right: 18px; } .verden-knap .kort-tekst strong { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { #menuVindue, .menu-top, .menu-top .logo, .karrusel, .karrusel .menukort *:not(.verden-knap) { transition: none !important; } } /* Reglen for alle elementer giver ellers hver ændring en overgang på 0,01 ms, så en plads, der lige er sat, først gælder i næste billede, og læg() måler forkert */
 /* Ikoner for verdenerne (tegnet med CSS som de andre) */
 .ikon-v-kemi, .ikon-molekyle { background:
   radial-gradient(circle at 50% 56%, #ff6b6b 0 8px, #c92a2a 10px, transparent 11px),
@@ -3393,8 +3367,6 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .ikon-v-biblioteket::before { content: ""; position: absolute; left: 36px; top: 12px; width: 8px; height: 32px; border-radius: 1px; background: #8ce99a; transform: rotate(14deg); transform-origin: bottom left; }
 /* Docken: ikonerne i en kapsel af glas med en prik under den valgte del, og turlinjen under */
 .menu-under { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding-bottom: 2px; }
-.menu-dok { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-.skala-tekst { display: flex; justify-content: space-between; padding: 0 22px; font-size: 11.5px; letter-spacing: 0.04em; color: rgba(200, 210, 240, 0.8); }
 .menu-ikoner { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 11px 10px; border-radius: 22px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 40px -20px rgba(0, 0, 0, 0.7); }
@@ -3405,29 +3377,23 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .menu-ikon .kort-ikon, .fremgang-ikon .kort-ikon { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform: scale(0.62); }
 .menu-ikon.klaret::before { content: "✓"; position: absolute; left: calc(50% + 8px); top: 0; z-index: 1; width: 14px; height: 14px; border-radius: 50%; font-size: 9.5px; font-weight: 800; line-height: 14px; text-align: center; color: #1d1600; background: var(--gul); }
 .menu-ikon.valgt::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #7ff7ff; box-shadow: 0 0 6px #7ff7ff; }
-/* Turlinjen (js/turlinje.js, skitse B, jeres valg 22. december 2026): en smal knap med lyseblå kant midt under docken og to
-   stille tekster under den. Ved Ture-kortet (.ved-ture) er det "Alle ture" og "Din fremgang" på de samme pladser */
-.turlinje { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; max-width: 100%; }
-.tur-start, .tl-alle { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; max-width: 100%; min-height: 46px; padding: 4px 22px 4px 18px; border: 1.5px solid var(--accent); border-radius: 23px;
+/* Turlinjen (js/turlinje.js, skitse B, jeres valg 22. december 2026): en smal knap med lyseblå kant midt under docken og "Alle ture" ved
+   siden af. Ved Ture (.ved-ture) står "Alle ture" i feltet, så her er kun pladsen */
+.turlinje { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.tur-start { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; max-width: 100%; min-height: 46px; padding: 4px 22px 4px 18px; border: 1.5px solid var(--accent); border-radius: 23px;
   background: rgba(10, 26, 48, 0.72); color: var(--tekst); font: inherit; font-size: 15px; line-height: 1.25; text-align: left; cursor: pointer; box-shadow: 0 0 18px rgba(95, 227, 255, 0.2); transition: background 0.2s, transform 0.1s; }
 .tur-start > span:first-child { color: var(--accent); }
-.tur-start:hover, .tl-alle:hover { background: rgba(24, 62, 92, 0.8); }
+.tur-start:hover { background: rgba(24, 62, 92, 0.8); }
 .tur-start:active { transform: scale(0.98); }
+.turlinje.løber .tur-start { opacity: 0.45; cursor: default; }
 .tl-tekst { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
 .tl-hvor { color: rgba(220, 230, 255, 0.8); }
 .tl-navn { font-weight: 750; }
 .tl-trin { font-size: 13.5px; color: rgba(220, 230, 255, 0.72); white-space: nowrap; }
-.tur-stille { display: flex; gap: 8px; }
-.tur-stille button, .tl-fremgang { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; background: none;
-  color: rgba(215, 224, 250, 0.85); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
-.tur-stille button:hover, .tl-fremgang:hover { color: #fff; }
-.tur-stille svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tl-alle { padding: 4px 24px; border-color: rgba(190, 210, 255, 0.4); box-shadow: none; font-weight: 650; }
-.turlinje:not(.ved-ture) > :is(.tl-alle, .tl-fremgang), .turlinje.ved-ture > :is(.tur-start, .tur-stille) { display: none; }
-/* Fund 10: atomet får pladsen over kortet, når man kommer igen (startKarrusel i js/karrusel.js): ingen undertekst, og på langs et mindre logo */
-#menu:is(.kommer-igen, .lidt-plads) .undertitel { display: none; } /* Det samme for en ny bruger, når kortene ellers når op i underteksten (lidt-plads, sættes i læg) */
-@media (orientation: landscape) and (min-height: 501px) { #menu:is(.kommer-igen, .lidt-plads) .menu-top { padding-top: 0; } #menu:is(.kommer-igen, .lidt-plads) .logo { font-size: clamp(44px, 7.5vh, 92px); line-height: 1.1; } }
-@media (prefers-reduced-motion: reduce) { #menuVindue, .menu-top, .menu-top .logo, .menu-top .undertitel { transition: none !important; } } /* Som ved Ture-kortet: læg() måler lige efter, at klassen er skiftet, så logoet og atomets vindue må ikke have en overgang (ellers måler den forfra igen og igen) */
+.tur-stille { position: absolute; left: calc(100% + 4px); }
+.tur-stille button { min-height: 44px; padding: 0 15px; border: 0; background: none; color: #d0daf4; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.tur-stille button:hover { color: #fff; }
+.turlinje.ved-ture .tur-stille { visibility: hidden; }
 /* Dialogen med fanerne "Alle ture" og "Din fremgang" */
 .ture-faner { display: flex; gap: 6px; }
 .ture-fane { min-height: 44px; padding: 0 14px; border: 1px solid var(--panel-kant); border-radius: 12px; background: none; color: var(--svag); font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
@@ -3465,24 +3431,27 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .grafik-valg .knap { min-height: 44px; flex: 1 1 auto; }
 .grafik-valg .knap[aria-checked="true"] { background: rgba(95, 227, 255, 0.22); border-color: var(--accent); color: #fff; }
 .grafik-nu { color: var(--svag); font-size: 14px; margin: 0 0 6px; }
-/* Telefon på højkant: mindre kort og ikoner */
+/* Telefon på højkant: delene under hinanden, og mindre tekst og ikoner */
 @media (max-width: 560px) and (orientation: portrait) {
-  .karrusel { --kb: 236px; }
-  #menu.karrusel-tilstand .menukort > .verden { min-height: 168px; padding: 14px 12px 12px; gap: 6px; }
-  .verden-navn { font-size: 18px; }
-  .verden-tekst small { font-size: 13px; }
-  .verden > .verden-ikon { transform: scale(1.05); margin: 2px 0 4px; }
-  .verden-knap { min-height: 44px; }
+  .vi { width: min(330px, 100% - 40px); margin: 0 auto; }
+  .vi-navn { font-size: 22px; }
+  .vi-linje { font-size: 14px; }
+  .verden-navn { font-size: 14.5px; }
+  .verden-dele { flex-direction: column; align-self: stretch; justify-content: flex-start; gap: 6px; margin: 8px 0 4px; }
+  .verden-knap { min-height: 44px; padding: 3px 12px 3px 6px; }
   .menu-top .logo { font-size: min(44px, calc((50vw - 97px) / 2.12)); } /* så bredt, at det går fri af "?" i hjørnet */
   .menu-dok { margin: 0 -8px; }
   .menu-ikoner { gap: 0; padding: 3px 2px 7px; }
   .menu-ikon { width: min(44px, calc((100vw - 24px) / 8)); } /* 42 px på 360 px */
   .dok-skille { margin: 0; }
   .menu-ikon .kort-ikon { transform: scale(0.56); }
-  .skala-tekst { padding: 0 12px; }
-  .menu-under { justify-self: stretch; }
-  .turlinje { flex-direction: column; align-self: stretch; }
+  .menu-under { justify-self: stretch; gap: 6px; }
+  .turlinje { gap: 4px; }
+  .tur-stille { position: static; }
+  .tur-stille button { padding: 0 8px; }
+  .turlinje.ved-ture .tur-stille { display: none; }
 }
+@media (max-width: 400px) and (orientation: portrait) { .tur-start { padding: 4px 12px; gap: 8px; } .tl-navn { font-size: 14px; white-space: nowrap; } } /* så turens navn står på én linje, og docken ikke flytter sig */
 /* Smalt: verdenen over turens navn i knappen */
 @media (max-width: 560px), (max-height: 500px) and (orientation: landscape) {
   .tl-tekst { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 6px; }
@@ -3490,94 +3459,30 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   .tl-trin { font-size: 13px; order: 1; }
   .tl-navn { grid-column: 1 / -1; order: 2; }
 }
-/* Telefon på langs: lave kort med ikonet til venstre, og docken på én linje */
+/* Telefon på langs: ringen til venstre, feltet i en kolonne til højre, og docken og turen på én linje */
 @media (max-height: 500px) and (orientation: landscape) {
-  #menu.karrusel-tilstand { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px; --skygge: 70px; }
-  .karrusel { --kb: 300px; }
-  #menu.karrusel-tilstand .menukort > .verden { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; min-height: 0; gap: 4px 10px; padding: 8px 10px; text-align: left; border-radius: 18px; }
-  .verden > .verden-ikon { flex: none; transform: scale(0.75); margin: -6px; }
-  .verden-tekst { align-items: flex-start; }
-  .verden-navn { font-size: 16px; }
-  .verden-tekst small { display: none; }
-  .verden.én-del .verden-tekst small { display: block; font-size: 12px; }
-  /* Tre dele (Atomer og Biblioteket) er for brede til én række i et kort på 300 px, så den sidste går på næste linje (18. november 2026) */
-  .verden-dele { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .verden-knap { flex: 1 1 0; min-height: 40px; padding: 4px 8px 4px 2px; gap: 4px; }
-  .verden-dele:has(> .verden-knap:nth-child(3)) > .verden-knap { flex: 1 1 auto; }
-  .verden-knap .kort-ikon { transform: scale(0.5); margin: -12px -14px; }
-  .verden-knap .kort-tekst strong { font-size: 13px; }
-  .verden-pil { display: none; }
-  .verden-knap::after { content: ""; position: absolute; inset: -3px; } /* knappen er 40 px høj, trykfladen 46 */
-  .verden-del { display: none; }
-  .verden-knap.verden-hel { border-radius: 18px; }
-  #menu.karrusel-tilstand .menukort > .verden.én-del { align-content: center; }
-  .menu-under { flex-direction: row; gap: 12px; }
-  .skala-tekst { display: none; }
+  #menu.karrusel-tilstand { gap: 4px; --skygge: 70px; }
+  #menu .menu-top .logo { font-size: 26px; }
+  .verden-navn { font-size: 14px; }
+  .vi { left: 53%; right: max(24px, env(safe-area-inset-right)); top: 34px; bottom: 0; justify-content: center; align-items: flex-start; text-align: left; }
+  .vi-navn { font-size: 24px; }
+  .vi-linje { font-size: 14.5px; }
+  .verden-dele { flex-direction: column; align-self: stretch; gap: 6px; margin: 8px 0 0; }
+  .verden-knap { min-height: 44px; padding: 3px 14px 3px 8px; }
+  .verden-knap .kort-ikon { transform: scale(0.56); margin: -9px -11px; }
+  .verden-knap .kort-tekst strong { font-size: 15px; }
+  .menu-under { flex-direction: row; gap: 8px; }
   .menu-dok { min-width: 0; }
-  .menu-ikoner { padding: 0 8px 2px; }
-  .menu-ikon { width: clamp(32px, calc(6vw - 9.4px), 44px); } /* 44 px fra 890 px, og smallere, hvor turen ellers ikke kan stå ved siden af */
+  .menu-ikoner { gap: 0; padding: 0 3px 1px; }
   .menu-ikon.valgt::after { bottom: 1px; }
   .menu-ikon .kort-ikon { transform: scale(0.52); }
-  .menu-ikoner { gap: 0; }
-  .turlinje { flex-direction: row; gap: 4px; }
-  .tur-stille { gap: 0; }
+  .dok-skille { margin: 0; }
+  .turlinje { gap: 4px; }
   .tur-start { max-width: 280px; padding: 2px 16px 2px 14px; font-size: 14px; }
-  .tur-stille button, .tl-fremgang { padding: 0 10px; font-size: 13.5px; }
+  .tur-stille { position: static; }
+  .tur-stille button { padding: 0 10px; font-size: 13.5px; }
 }
-/* Ture-kortet i ringen: Portalen (js/turekort.js, jeres valg 22. december 2026). --pd er portalens diameter fra læg() i karrusel.js.
-   Animationerne kører kun, når kortet står forrest, og er kun transform, så menuen ikke bliver langsommere */
 .ikon-v-ture { border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='8' y1='46' x2='44' y2='8' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%237ff7ff'/%3E%3Cstop offset='.55' stop-color='%238c7bff'/%3E%3Cstop offset='1' stop-color='%23ff7bc0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M9 43c16 3 36-2 29-11S8 24 15 15c4-5 13-6 23-5' stroke='url(%23a)' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='43' r='5' fill='%237ff7ff'/%3E%3Ccircle cx='38' cy='31' r='3.6' fill='%23fff'/%3E%3Cpath d='M41 1l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L41 14.6l-5.6 3.6 1.7-6.4L32 7.6l6.6-.4z' fill='%23ffd43b'/%3E%3C/svg%3E") center / 100% no-repeat; }
-.ture-kort > .verden-ikon { display: none; }
-#menu.karrusel-tilstand .menukort > .ture-kort, #menu.karrusel-tilstand .menukort > .ture-kort.midt { display: flex; min-height: 0; padding: 0; gap: 10px; border: 0; background: none; box-shadow: none;
-  -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
-.tk-portal { position: relative; flex: 0 0 auto; width: var(--pd, 280px); height: var(--pd, 280px); margin: 6px -20px 0; }
-.tk-portal > i, .tk-lys, .tk-billeder, .tk-rude > i { position: absolute; inset: 0; border-radius: 50%; }
-.tk-portal > .tk-halo { inset: -11%; background: radial-gradient(closest-side, transparent 78%, rgba(110, 150, 255, 0.5) 82%, rgba(130, 90, 255, 0.18) 90%, transparent); }
-/* Ringen går fra lyseblå over violet til lyserød, som ruten i baggrunden, og er åben øverst, hvor "Ture" står (ÅBNING i turekort.js) */
-.tk-ring { background: conic-gradient(transparent 13deg, #7ff7ff 24deg, #6fb4ff 90deg, #8c7bff 180deg, #c77bf0 270deg, #ff7bc0 336deg, transparent 347deg); }
-.tk-portal .verden-navn { position: absolute; left: 0; right: 0; top: 2.3%; transform: translateY(-50%); line-height: 1; font-size: 21px; font-weight: 700; text-shadow: 0 0 14px #04060f, 0 0 6px #04060f; }
-/* En blød, mørk bund bag navnet, så banen og elektronerne ikke løber gennem bogstaverne */
-.tk-portal .verden-navn::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 104px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 6, 15, 0.92) 45%, transparent); }
-.tk-rude { position: absolute; inset: 4.6%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #14204a, #04060f 75%); }
-.tk-billeder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
-.tk-billeder img.vist { opacity: 1; }
-.ture-kort.løber .tk-billeder img { transition: none; }
-.tk-billeder { animation: tk-svæv 14s ease-in-out infinite alternate; }
-.tk-strøm { background: repeating-conic-gradient(transparent 0 7deg, rgba(190, 240, 255, 0.35) 9deg, transparent 12deg 17deg, rgba(200, 150, 255, 0.3) 20deg, transparent 23deg 31deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 74%, #000); mask: radial-gradient(closest-side, transparent 74%, #000); animation: tk-rund 30s linear infinite reverse; }
-.tk-skygge { background: radial-gradient(closest-side, transparent 76%, rgba(95, 140, 255, 0.36)), linear-gradient(transparent 48%, rgba(3, 5, 16, 0.6) 64%, rgba(3, 5, 16, 0.9) 86%); }
-.ture-kort:not(.midt) :is(.tk-billeder, .tk-strøm) { animation-play-state: paused; }
-@keyframes tk-rund { to { transform: rotate(360deg); } }
-@keyframes tk-svæv { to { transform: scale(1.09); } }
-/* Ét lys pr. tur: mørkt, guld (taget) eller hvidt (turen i portalen). Roulettens lys (.løb) toner ud bag sig som en hale */
-.tk-lys i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box; border-radius: 50%; background: #0d1434; border: 1.5px solid rgba(190, 210, 255, 0.7); transition: background 0.6s, box-shadow 0.6s; }
-.tk-lys .taget { background: #ffe27a; border-color: #fff3c4; box-shadow: 0 0 10px 2px rgba(255, 205, 70, 0.8); }
-.tk-lys .nu { transform: scale(1.8); background: #fff; border-color: #5fe3ff; box-shadow: 0 0 10px 3px rgba(95, 227, 255, 0.9); }
-.tk-lys .løb { transform: scale(1.7); background: #fff; box-shadow: 0 0 12px 5px rgba(160, 240, 255, 0.95); transition: none; }
-.tk-tekst { position: absolute; left: 13%; right: 13%; top: 55%; bottom: 9%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: opacity 0.2s; }
-.tk-lille { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9deeff; }
-.tk-navn { font-size: clamp(17px, calc(var(--pd, 280px) * 0.081), 25px); font-weight: 780; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 2px 16px #000; }
-.tk-om { font-size: 13.5px; color: rgba(225, 233, 255, 0.85); }
-.ture-kort.løber:not(.næsten) .tk-tekst { opacity: 0; }
-.tk-knapper { display: flex; gap: 8px; align-self: center; align-items: center; }
-.tk-knapper button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 15px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 23px;
-  background: rgba(8, 12, 28, 0.7); color: rgba(235, 240, 255, 0.95); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; transition: opacity 0.2s; }
-.tk-knapper button:hover { border-color: rgba(160, 240, 255, 0.5); }
-.tk-knapper .tk-start { min-width: 118px; padding: 0 20px; border: 0; background: var(--accent); color: #031018; font-size: 17px; font-weight: 750; box-shadow: 0 0 26px rgba(95, 227, 255, 0.45); }
-.tk-knapper .tk-start:hover { filter: brightness(1.1); }
-.ture-kort.løber .tk-knapper button { opacity: 0.4; cursor: default; }
-.ture-kort svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* Lyset er landet: portalen slår et slag. Start: man flyver ind gennem den (ÅBNER i turekort.js) */
-.ture-kort.landet .tk-portal { animation: tk-landet 0.7s ease-out; }
-.ture-kort.landet .tk-start { animation: tk-blink 0.9s ease-out 0.3s; }
-@keyframes tk-landet { 25% { transform: scale(1.05); filter: brightness(1.45); } }
-@keyframes tk-blink { 40% { box-shadow: 0 0 44px 10px rgba(95, 227, 255, 0.85); } }
-.ture-kort.åbner .tk-portal { animation: tk-ind 0.42s cubic-bezier(0.55, 0, 0.9, 0.45) forwards; }
-.ture-kort.åbner :is(.tk-tekst, .tk-knapper, .tk-portal .verden-navn) { opacity: 0; transition: opacity 0.12s; }
-@keyframes tk-ind { 60% { filter: none; } to { transform: scale(7); filter: brightness(0.25); } }
-/* transition: none, fordi læg() måler kortet lige efter, at --pd er sat (ellers er portalen ikke skiftet størrelse endnu) */
-@media (prefers-reduced-motion: reduce) { .ture-kort, .tk-portal { transition: none !important; }
-  .ture-kort *, .ture-kort.landet .tk-portal, .ture-kort.landet .tk-start { animation: none !important; } }
 /* "↺ Nulstil …" øverst i dialogen med turene (js/turlinje.js) */
 .nulstil-række { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: -4px 0 8px; }
 .nulstil-knap { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--svag); font: inherit; font-size: 14px; cursor: pointer; }
@@ -3586,15 +3491,6 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #nulstilValg .knap { display: grid; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left; white-space: normal; }
 #nulstilValg:not([hidden]) { margin-bottom: 8px; }
 #nulstilValg small { color: var(--svag); font-size: 13px; font-weight: 400; line-height: 1.35; }
-/* Telefonen på langs: knapperne lidt tættere, så portalen får højden */
-@media (max-height: 500px) and (orientation: landscape) {
-  #menu.karrusel-tilstand .menukort > .ture-kort { gap: 6px; }
-  .tk-portal { margin-top: 4px; }
-  .tk-portal .verden-navn { font-size: 17px; }
-  .tk-knapper button { min-height: 44px; }
-  .tk-lille { font-size: 10.5px; }
-  .tk-om { font-size: 12px; }
-}
 /* Rejseskiltet i Solsystemet (js/rejseskilt.js): "Kurs mod Mars", mens den nye klode bygges. Kun transform og opacity
    animeres, så browseren kan køre animationen, mens programmet arbejder. Toner ind efter 0,2 s (et hurtigt skift blinker ikke). */
 .rejseskilt { position: absolute; left: 50%; top: 50%; z-index: 3; width: min(300px, calc(100% - 32px)); padding: 16px 18px 14px; transform: translate(-50%, -50%);
