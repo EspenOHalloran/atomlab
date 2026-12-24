@@ -4,7 +4,7 @@
 
 **Senest lavet (24. december 2026): Ilds bord fra Blender** (kun med `?ildbord=blender`, status **prøve**, nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Stagen, stearinlyset, gasbrænderen, hanen, skeen, kogepladen, gryden og låget er bygget i Blender og står på et bord af træ. Flammerne er de samme. Før og efter: [billedet](../blender-proeve/ildbord.jpg). Kort dom: tydeligt flottere, mest tæt på flammen, men 30-40 % tungere at tegne på tabletten i testbrowseren ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)). Kode: [ild.md](../kode/ild.md).
 
-**Jeres valg:** Skal alle have Ilds bord fra Blender? Anbefaling: ja, når I har prøvet det på Tab A11. Skiftet er en lille opgave ([prompten](../prompt-ild-blender-4.md)).
+**Jeres valg (24. december 2026):** "Ilds bord til alle". Skiftet er ikke lavet endnu. Det er en lille opgave ([prompten](../prompt-ild-blender-4.md)).
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 
