@@ -897,6 +897,7 @@ export default {
         iDybde(rm.x + rm.b / 2, rm.y + rm.h / 2, bund.position);
         bund.quaternion.copy(kamera.quaternion);
         bund.scale.set(rm.b * pp, rm.h * pp, 1);
+        bund.material.opacity = 0.86 + 0.14 * rammeStor; // (den store dækker Solen og Jupiter helt)
         // Månen fylder ca. 50 % af rammens bredde, kuglen i samme skala til højre
         const mPx = rm.b * 0.5;
         iDybde(rm.x + rm.b * 0.33, rm.y + rm.h * 0.52, månen.gruppe.position);
