@@ -1637,6 +1637,7 @@ export default {
         kig: (kompas, vinkel) => sætBlik(ØJE / 1000, kompas, vinkel),
         nær: (km) => { kamera.near = km; kamera.updateProjectionMatrix(); }, // til at måle flimmer
         stenTest: (valg) => stående?.land.stenTest(valg), // stenene og ambient occlusion til og fra (til målinger)
+        stene: (fra, til) => stående?.land.stene(fra, til), // stenene i 3D mellem fra og til m fra kameraet (til billeder)
         skarphed: () => skarpVagt, // skarpheden efter behov (js/solsystem/skarphed.js)
         overdriv: () => overdriv,
         billeder: () => ({
