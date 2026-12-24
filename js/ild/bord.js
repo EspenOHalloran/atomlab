@@ -723,7 +723,7 @@ export function lavVisning(bord, gryde) {
     henter = lavHentBord({
       gruppe: bord.gruppe, aktiv: () => fremme, vis: frem,
       klæd(p) {
-        p.klæd({ ...bord.dele, gryde: gryde.gruppe, låg: gryde.låg, væk: [...bord.dele.væk, ...gryde.væk] });
+        p.klæd({ ...bord.dele, gryde: gryde.gruppe, låg: gryde.låg, lampe: gryde.lampe, væk: [...bord.dele.væk, ...gryde.væk] });
         ny = p;
         opdater();
       },

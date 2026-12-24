@@ -19,7 +19,7 @@ const VINKLER = {
   lys: { punkter: FLAMME },
   lystaet: { mål: [0, -1.3, 0], om: 0.25, op: 0.3, d: 9, punkter: FLAMME },
   slukket: { gør: (T) => T.sluk('pust'), spol: 1.6, punkter: { ...FLAMME, røg: [0, 1.6, 0] } },
-  ske: { gør: (T) => { T.vælgVærktøj('ske'); T.flytVærktøj(0.9, 3.3); }, spol: 2, mål: [1.6, 3.0, 0], om: 0, op: 0.08, d: 8.5 },
+  ske: { gør: (T) => { T.vælgVærktøj('ske'); T.flytVærktøj(0, 3.9); }, spol: 2, mål: [0.9, 3.2, 0], om: 0, op: 0.08, d: 8.5 },
   slukker: { gør: (T) => T.sluk('slukker'), spol: 0.7, mål: [0.8, 0.2, 0], om: 0.1, op: 0.12, d: 9 },
   vand: { gør: (T) => T.vælgVærktøj('tændstik'), spol: 1, mål: [1.4, -0.6, 0], om: 0.1, op: 0.15, d: 12 },
   gas: { flamme: 'brænder', gør: (T) => T.sætLuft(1), spol: 3, punkter: BLUS },

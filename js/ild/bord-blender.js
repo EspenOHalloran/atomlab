@@ -16,9 +16,9 @@ const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
 const NAVN = 'ildbord-blender';
 const TRAE_U = 26 / 27, TRAE_V = 0.75; // så meget af træets billede bruges (som i lav_ildbord.py)
 const LYS_BORD = 0.05; // lysets tal er delt med det (LYS_BORD i lav_ildbord.py)
-const RUM = 5.5; // så meget løftes rummets svage lys på bordet
-const LYS = { rumlys: [1, 1, 1], bund: [0.030, 0.027, 0.027], loft: 0.8 };
-const FLAMMELYS = 3.6; // flammens lys på tingene i forhold til lampen i js/flamme.js
+const RUM = 15; // så meget løftes rummets svage lys på bordet
+const LYS = { rumlys: [1, 1, 1], bund: [0.045, 0.040, 0.040], loft: 0.8 };
+const FLAMMELYS = 4.6; // flammens lys på tingene i forhold til lampen i js/flamme.js
 const GENSKÆR = 0.5; // … og dens genskær
 // Flammen og den kant, der skygger for den: kantens radius og højde, og flammens lysende del fra og til (verdens koordinater)
 const KANTER = { lys: [0.85, 0.24, 0.7, 2.7], brænder: [0.31, 0.6, 0.75, 3.3], gryde: [1.25, -1.72, -2.2, -0.1] };
@@ -58,7 +58,8 @@ const GENSKÆR_KODE = /* glsl */ `
     float ret = max( 0.0, 0.5 + 0.5 * dot( spejling, til ) / sqrt( max( d2, 1e-4 ) ) );
     float bred = ret * ret * ret * ret;
     float smal = pow( ret, mix( 260.0, 24.0, clamp( material.roughness * 1.6, 0.0, 1.0 ) ) );
-    vec3 g = pointLights[ 0 ].color * uFlammeLys * ( ( 0.45 * bred + 1.6 * smal ) * seGlans * ${GENSKÆR.toFixed(2)} * flammeSes / ( 1.0 + 0.16 * d2 ) );
+    vec3 farve = mix( pointLights[ 0 ].color, vec3( dot( pointLights[ 0 ].color, vec3( 0.3, 0.55, 0.15 ) ) ), 0.35 ); // (ellers bliver stål orange)
+    vec3 g = farve * uFlammeLys * ( ( 0.45 * bred + 1.6 * smal ) * seGlans * ${GENSKÆR.toFixed(2)} * flammeSes / ( 1.0 + 0.16 * d2 ) );
     g *= mix( material.specularColorBlended, vec3( 1.0 ), 0.02 );
     float top = max( g.r, max( g.g, g.b ) );
     reflectedLight.indirectSpecular += g * ( 1.0 / ( 1.0 + top * 0.9 ) ); // (et blødt loft, der holder farven)
@@ -93,13 +94,13 @@ async function hentPynt() {
   const M = {
     bord: lav(std({ map: trae, color: 0xb4a69e, roughness: 1 }), 'bord', u(0, 0.32, { tFlade: { value: flade }, tLys: { value: lys } })),
     metal: lav(std({ metalness: 1, roughness: 0.27 }), 'metal', u(1, 0.62)),
-    lak: lav(std({ roughness: 0.36 }), 'lak', u(0.8, 0.6)),
+    lak: lav(std({ roughness: 0.36 }), 'lak', u(1.5, 0.65)),
     glas: lav(std({ roughness: 0.1 }), 'lak', u(0.8, 0.75)),
   };
-  const uStearin = u(0.75, 0.35);
+  const uStearin = u(1.55, 0.35);
 
   // De bløde pletter under tingene: ét net. form: hvor stor en del af pletten der er helt mørk (en kasse får bløde hjørner)
-  const PLETTER = { stage: [0, 0, 2.35, 2.35, 0.45], brænder: [0, 0, 1.75, 1.75, 0.35], plade: [0, -0.2, 2.35, 2.05, 0.55], låg: [3.15, -0.45, 1.75, 1.5, 0.1], vandglas: [3, 0.4, 1.15, 1.15, 0.4] };
+  const PLETTER = { stage: [0, 0, 2.35, 2.35, 0.45], brænder: [0, 0, 1.75, 1.75, 0.35], plade: [0, 0, 2.5, 2.45, 0.6], låg: [3.15, -0.45, 1.75, 1.5, 0.1], vandglas: [3, 0.4, 1.15, 1.15, 0.4] };
   const plet = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
   plet.setAttribute('aForm', new THREE.InstancedBufferAttribute(new Float32Array(Object.values(PLETTER).map((p) => p[4])), 1));
   const pletter = new THREE.InstancedMesh(plet, new THREE.ShaderMaterial({
@@ -152,6 +153,7 @@ async function hentPynt() {
       sæt('plade', d.gryde);
       sæt('gryde', d.gryde);
       sæt('laag', d.låg);
+      d.lampe.position.set(1.35, bordY + 0.115, 1.76); // (kogepladens lampe: på den nye forkant)
       pletter.position.y = bordY + 0.006;
       d.gruppe.add(pletter);
     },
@@ -160,6 +162,7 @@ async function hentPynt() {
       fælles.uKant.value.set(...KANTER[flamme]);
       fælles.uAaben.value = flamme === 'gryde' ? 1 : 0;
       fælles.uFlammeLys.value.set(0.16 + 0.84 * sod, 0.30 + 0.70 * sod, 1.1 - 0.1 * sod);
+      if (flamme === 'gryde') fælles.uFlammeLys.value.multiplyScalar(0.6); // (flammerne er tæt på bordet, som ellers blev lysere end i dag)
       uStearin.uGloed.value = glød;
       // Pletterne flyttes kun, når noget har ændret sig
       const nu = `${flamme}${låg.toFixed(2)}${vandglas}`;

@@ -44,11 +44,11 @@ SLANGE = [(-0.7, .18, 0), (-0.885, .183, -.047), (-1.065, .185, -.091), (-1.244,
           (-10.309, .2, -3.413), (-11.542, .2, -3.789), (-12.2, .2, -4), (-12.635, .175, -4.154), (-12.95, .11, -4.27), (-13.13, .0, -4.33), (-13.24, -.18, -4.38), (-13.29, -.43, -4.41), (-13.3, -1, -4.42), (-13.31, -2.6, -4.42)]
 
 STEARIN = (0.70, 0.64, 0.52)
-LAK = (0.050, 0.075, 0.085)  # brænderens fod: mørk, blålig lak, der er lysere end træet
+LAK = (0.070, 0.105, 0.120)  # brænderens fod: mørk, blålig lak, der er lysere end træet
 GUMMI = (0.42, 0.10, 0.035)
 GUL = (0.72, 0.42, 0.03)
 SORT = (0.012, 0.013, 0.016)
-BAKELIT = (0.030, 0.028, 0.027)
+BAKELIT = (0.060, 0.055, 0.052)
 KOLD = (0.50, 0.68, 0.98)  # stål, der står lodret
 BLAAT_STAAL = (0.56, 0.66, 0.82)
 MSTANG = (0.86, 0.71, 0.34)
@@ -215,7 +215,7 @@ def lav_dele():
         a = np.linspace(-0.50, 0.50, n + 1)
         l.til([(0.3035 * math.sin(a0 + w), RING_Y + s * 0.165, 0.3035 * math.cos(a0 + w)) for w in a for s in (-1, 1)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)], SORT)
     # Gassens studs, som slangen sidder på, og en klemme
-    m.drejet(rund([(0, -1.30), (0.085, -1.30), (0.10, -1.16, 0.02), (0.085, -1.10), (0.10, -1.02, 0.02), (0.085, -0.98), (0.15, -0.96, 0.01), (0.15, -0.86, 0.01), (0.10, -0.85), (0.10, -0.6), (0, -0.6)]), (0, Y + 0.187, 0), 'x', MESSING, tag=lambda x, y, z: (x, y, z + (x + 0.7) * 0.243))
+    m.drejet(rund([(0, -0.97), (0.135, -0.97, 0.01), (0.15, -0.95, 0.01), (0.15, -0.86, 0.01), (0.105, -0.85), (0.105, -0.40), (0, -0.40)]), (0, Y + 0.187, 0), 'x', MESSING, tag=lambda x, y, z: (x, y, z + (x + 0.7) * 0.243))
     # Luftringen (gruppen drejer): to vinduer, der vender til siderne, når ringen er lukket, og foran røret og bag det, når den er åben
     _, m = par_af('luftring')
     n = 48 if F.DETALJE == 1 else 32
@@ -228,13 +228,10 @@ def lav_dele():
     # (rillede ringe er fulde skiver: indersiden er skjult af røret)
 
     l, _ = par_af('slange')
+    # To stykker med hanen imellem (enderne er skjult i hanen og i studsen, så udsynet dér ikke gør slangen sort)
     p = [(x, Y + y, z) for x, y, z in SLANGE]
-    sweep(l, p, 0.12, 10, GUMMI, False, (0, 1, 0))
-    for x, i in ((-1.11, 2),):
-        q = np.array(p[i])
-        a = np.array(p[i + 1]) - np.array(p[i - 1])
-        a /= np.linalg.norm(a)
-        par['braender'][1].drejet(rund([(0.115, -0.045), (0.137, -0.045, 0.006), (0.137, 0.045, 0.006), (0.115, 0.045)]), tuple(q), 'x', STAAL, tag=lambda x, y, z: tuple(a * x + np.array([0, 1, 0]) * y + np.cross(a, (0, 1, 0)) * z))
+    sweep(l, [(-0.90, Y + .183, -.05), (-0.98, Y + .184, -.07), (-1.06, Y + .185, -.09), (-1.14, Y + .186, -.108)], 0.12, 10, GUMMI, False, (0, 1, 0))
+    sweep(l, [(-2.21, Y + .2, -.403), (-2.30, Y + .2, -.437), (-2.40, Y + .2, -.474)] + p[9:], 0.12, 10, GUMMI, False, (0, 1, 0))
 
     # ---------- Gashanen (gruppens koordinater, 1,5 gange så stor på bordet) ----------
     _, m = par_af('hane')
@@ -278,7 +275,7 @@ def lav_dele():
     # Skaftet: smalt ved skålen og bredt og fladt for enden (samme bane som det gamle)
     _, m = par_af('skaft')
     bane = [(0.44, -0.02, 0), (0.56, 0.015, 0), (0.75, 0.075, 0), (1.05, 0.165, 0), (1.5, 0.28, 0), (2.0, 0.405, 0), (2.4, 0.51, 0), (2.7, 0.60, 0), (2.86, 0.655, 0), (2.915, 0.675, 0)]
-    sweep(m, bane, lambda s: (0.062 + 0.02 * (1 - glat(0, 0.15, s)) + 0.062 * glat(0.35, 0.92, s) - 0.075 * glat(0.93, 1.0, s), 0.032 - 0.008 * glat(0.4, 0.9, s)), 10, STAAL)
+    sweep(m, bane, lambda s: (0.062 + 0.02 * (1 - glat(0, 0.15, s)) + 0.062 * glat(0.35, 0.92, s) - 0.075 * glat(0.93, 1.0, s), 0.032 - 0.008 * glat(0.4, 0.9, s)), 10, KOLD)
 
     # Lysslukkeren: en hul klokke af messing på et langt skaft med en ring for enden (skaftet går, hvor det gamle gik)
     _, m = par_af('slukker')
@@ -288,15 +285,16 @@ def lav_dele():
 
     # ---------- Kogepladen og gryden ----------
     l, m = par_af('plade')
-    l.kasse((3.30, 0.20, 2.70), (0, Y + 0.115, -0.2), 0.03, 2, tone=(0.085, 0.092, 0.105))
-    for x in (-1.45, 1.45):
-        for z in (-1.35, 0.95):
+    # (3,7 × 3,6 med midten under gryden: Den gamle var 2,8 dyb, og den glødende ring stak ud over forkanten og hen over knappen)
+    l.kasse((3.60, 0.20, 3.50), (0, Y + 0.115, 0), 0.03, 2, tone=(0.085, 0.092, 0.105))
+    for x in (-1.6, 1.6):
+        for z in (-1.55, 1.55):
             l.drejet([(0.10, 0), (0.10, 0.03), (0, 0.03)], (x, Y, z), tone=SORT)
-    m.kasse((3.40, 0.035, 2.80), (0, Y + 0.2225, -0.2), 0.012, 1, tone=BLAAT_STAAL)
-    rillet(m, 0.165, 0.10, (0.95, Y + PLADE_H / 2 - 0.02, 1.145), 'z', STAAL, 16, 0.006)
-    l.kasse((0.022, 0.11, 0.02), (0.95, Y + PLADE_H / 2 + 0.035, 1.245), 0.004, 1, tone=(0.75, 0.75, 0.75))
+    m.kasse((3.70, 0.035, 3.60), (0, Y + 0.2225, 0), 0.012, 1, tone=(0.20, 0.225, 0.265))
+    rillet(m, 0.105, 0.09, (0.95, Y + 0.115, 1.745), 'z', STAAL, 16, 0.005)
+    l.kasse((0.018, 0.07, 0.02), (0.95, Y + 0.155, 1.835), 0.004, 1, tone=(0.75, 0.75, 0.75))
     # Glasset for oven (sit eget, blanke materiale)
-    G = Form().kasse((3.36, 0.045, 2.76), (0, Y + PLADE_H - 0.0225, -0.2), 0.018, 2, tone=(0.014, 0.015, 0.018))
+    G = Form().kasse((3.66, 0.045, 3.56), (0, Y + PLADE_H - 0.0225, 0), 0.018, 2, tone=(0.014, 0.015, 0.018))
     O['plade_glas'] = G.mesh('plade_glas', lak('glas', 0.1))
 
     l, m = par_af('gryde')
@@ -364,7 +362,7 @@ def del_lys():
     sc.view_settings.view_transform = 'Raw'
     ovenfra(BORD[0], MIDT, 14.5)
     O['bord'].data.materials[0] = todelt((0.075, 0.034, 0.015, 1))
-    a = np.maximum(udjævn(gengiv('I', B, H_, 320, 4), 5), 1e-4)
+    a = np.maximum(udjævn(gengiv('I', B, H_, 128, 4), 7), 1e-4)
     print('  rummets lys på bordet, middel:', a.reshape(-1, 3).mean(0).round(4), 'højst:', np.percentile(a, 99.5).round(4), 'mindst:', np.percentile(a, 0.5).round(4))
     gem(HER, 'lys', srgb(a / LYS_BORD), 92, (256, 118), (128, 59))
 

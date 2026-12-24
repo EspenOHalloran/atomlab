@@ -367,6 +367,7 @@ export function lavGryde() {
     gruppe,
     t,
     væk: [plade, knap, bag, bund, kant, ...hanke, skive, hvælv, lågKnop], // de former, bordet fra Blender bytter ud (js/ild/bord-blender.js)
+    lampe,
     låg, // et tryk på låget lægger det på (js/ild.js)
     nulstil,
     opdater,
