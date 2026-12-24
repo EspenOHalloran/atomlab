@@ -22,7 +22,7 @@ Navngiv chatten "Orkestrator · 24. december (32)". Læs [prompt-orkestrator.md]
 ## Kører (kl. ca. 12.45, alle tre pladser er brugt)
 - **Forløb · Introturen, test og merge:** session_01VDmQuAj2GBHwKgEf8rvvBf, `claude/introtur-motor` (xhigh). Når den er merget: Send brugeren linket med det samme (`https://espenohalloran.github.io/atomlab/#introtur:kort`), og sig, at turen begynder med et startkort, og at den er kun prøvet i en testbrowser.
 - **Videnskabsfolkene · Bohr B8:** session_01VDmQuAizmzEALAszMySv3E, `claude/bohr-b8` (high). Bygget, og testene kører. Så er bogen hel.
-- **Solsystemet · Jorden tæt på Mars:** session_01VDmQuAza8wymPZ9jXYcdZe, `claude/mars-jord-taet-paa` (xhigh). Sender en kort plan og har go. Måske to PR'er (Jezero, så Gale).
+- **Solsystemet · Jorden tæt på Mars, Jezero:** session_01VDmQu9FaV62vmGEkXN59aj, `claude/mars-jord-taet-paa` (xhigh, med sten fra Blender). Planen er merget (#991, [prompten](prompt-mars-jord.md)). Valgt af orkestratoren, kan ændres af jer: landingen ved randen må flyttes til lidt tidligere på dagen, så jorden er i solen. Næste i sporet: Gale (prompten står i samme fil).
 - **Merget af (31):** Ilds bord fra Blender (#986, ikke standard), Bohr B7 (#988) og Supernovaens sky (#989, billedet er vist).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
