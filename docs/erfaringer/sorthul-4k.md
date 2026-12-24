@@ -6,4 +6,5 @@
 - **Lysende gas skal have mørke mellemrum.** Den gamle skive var grålig, fordi alt lyste næsten lige meget. Varmere tråde (T⁴) og mørke mellemrum gjorde mere end mere lys.
 - **Et kort på 4k er sløret bag en linse i 4K** (ca. fem skærmpunkter pr. kortpunkt). Små skarpe stjerner efter kortets lysstyrke skjuler det uden et større billede.
 - **Prøv i et udsnit:** `kamera.setViewOffset(3840, 2160, x, y, 1280, 720)` tegner et hjørne af 4K-billedet i fuld størrelse, meget hurtigere end hele billedet.
+- **En shader i et lag for sig skal laves på forhånd alle de steder, den bruges.** Kosmos' forside og Gåderne gjorde det, men ikke selve Sort hul og turen. Søg efter alle, der kalder `lavLinse`.
 - **Blender:** nej. Lysbøjningen skal regnes for hver pixel, når kameraet flytter sig, og gas er ikke en form.

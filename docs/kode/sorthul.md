@@ -11,6 +11,9 @@
 - **Ringen:** 12 stråler på tværs af den ved skyggens kant (før 4 pr. pixel). Den inderste ring var stiplet.
 - **Himlen:** Mælkevejens kort (4k) vises med halv styrke og får tre lag små stjerner, hvor kortet er lyst. `gFod` er en pixels vinkel på himlen, regnet sammen med banen.
 
+## Shaderen oversættes, før hullet vises (`visNårKlar` i linse.js)
+Linsens shader tegnes i et lag for sig, så `renderer.compile(gruppe)` finder den ikke. Før 24. december 2026 blev den i Sort hul og i turen først oversat, da den skulle tegnes, og så fryser billedet. Nu er fladen og navnene skjult, til den er klar (højst 20 s), og gassen lyser op på `TÆND` sekunder. Varer det over 1,5 s, står der "Et øjeblik". I turen venter dørens `klar()` på det samme bag det sidste billede. Kosmos' forside og Gåderne havde det i forvejen. **Ikke målt:** hvor længe Høj tager at oversætte på Windows (ANGLE til Direct3D). Testbrowseren kan ikke oversætte i baggrunden, så vejen er prøvet med en falsk udvidelse.
+
 ## Den dynamiske opløsning (`js/data/linsefart.js`, uden Three.js)
 Reglerne står øverst i filen. Kort: på pc tæller de første 3 s, sekunderne efter nye shadere og ryk ikke. Den falder først efter to langsomme sekunder, og kun hvis linsen selv bruger over halvdelen af tiden (`gpuStart` i linse.js, når browseren kan måle det). Hjælper et fald ikke, er det skærmen, der er langsom (fx 30 billeder/s), og så går den op igen. Touch er som før. Slået fra med `?test` (`dynamisk(true)` slår den til).
 

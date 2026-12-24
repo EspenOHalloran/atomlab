@@ -447,5 +447,6 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#menu. Vælg Høj under "Grafik" i hjælpen (?), og åbn så Kosmos → Sort hul og bagefter `#introtur:kort`.
   - *Gør:* Se på hullet i 20 sekunder, og drej det. Se så turen uden at røre noget. Tryk "Kopiér" i måleren til sidst, og send tallene.
   - *Se efter:* Er trådene i gassen skarpe fra det første øjeblik, eller bliver billedet sløret undervejs? Flimrer trådene eller stjernerne, når I drejer? Kører det glat? Står der "Sort hul: opløsning 1.00 → 0.85" i måleren? Tjek også "Lærred" i måleren: Der skal stå 3840 × 2160.
+  - *Første gang:* Tag tid på, hvor længe I ser "Et øjeblik" (eller "Henter …" i turen), før hullet kommer frem, og se, om billedet fryser imens. Det kan ikke måles i testbrowseren. Tager det over ca. 10 sekunder, eller hakker det, så vælg Normal under "Grafik" i hjælpen (?), og skriv det.
   - *Spørg bagefter:* Ligner det højeste kvalitet nu?
   - *Godt nok:* Skarpt hele vejen gennem turens 7 sekunder og mindst 50 billeder i sekundet.
