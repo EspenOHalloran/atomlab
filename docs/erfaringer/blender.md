@@ -50,6 +50,11 @@
 - **Tjek, der ser på hentningen undervejs, skal nås inden for de 6 sekunder,** og det lykkes ikke altid, når maskinen har travlt. Giv uret god tid i de tjek (`godTid` i `tests/ild-blender.mjs`).
 - **Mål tiden pr. billede med kun én fane** (`TID=1` i `ild-billeder.mjs`), og mindst to gange. Med to faner kan tallene ikke bruges.
 
+- **Mange små ting af sten** (Jezero, 24. december 2026, `billeder/solsystem/lav_sten.py`): Lav formen som en afstandsfunktion i et gitter (planer, skåle, huller og revner lagt sammen), og lad Blender gøre den enklere. Slå normalen op efter retningen fra midten i stedet for uv, så passer ét billede til alle niveauer. En sten på 90 trekanter ser brudt ud, når normalen kommer fra 180.000.
+- **Lav niveauerne af stenen uden revner og huller:** Med dem kunne Decimate ikke komme under 344 trekanter.
+- **Vis det i skærmens rigtige størrelse:** 960 × 540 med kikkerten på 2 er midten af en skærm på 1920 × 1080 og går fire gange så hurtigt. Land i et vindue på 320 × 180, og gør det stort bagefter (40 sekunder mod 99). Skift mellem før og efter i den samme side, så er blikket og lyset ens.
+- **Krogene må kun dæmpe himlens lys helt.** Da de også dæmpede sollyset, lignede lagene malede streger, når man havde Solen i ryggen.
+
 ## Faldgruber
 - **Hvor to former går ind i hinanden, bliver kanten mørk og takket** (brænderens fod i Ild, 24. december 2026): Punkterne inde i den anden form har udsynet 0, og det smitter ud i de trekanter, man ser. Giv dem naboernes udsyn (`uden_skjulte` i `billeder/ild/lav_ildbord.py`). Og lad et rør ende mod en stejl side: Løber det ind over en skrå flade, bliver det til en spids.
 - **Introturen skal ikke vise delens "Henter …"** (24. december 2026): Delens bjælke ligger uden for delens skærm, så den blev ikke skjult med panelerne. Prøv introturen med filen holdt tilbage, når en del i den får en model.

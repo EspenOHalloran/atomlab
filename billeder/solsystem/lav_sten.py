@@ -7,7 +7,7 @@
 # (oktaeder, toppen i midten, bunden i hjørnerne). Så passer det samme billede til alle niveauer. Hver sten har sin firkant.
 #   jezero-sten.webp   normalen (rg, foldet ud på samme måde), krogene (b) og farvetonen (a, 0,5 er stenens egen)
 #   jezero-sten.json   formerne: punkterne i 16 bit og trekanterne (base64), bunden i 0 og højden 1
-# Kør: python3 lav_sten.py [--kun 0] [--kig mappe]     (kræver bpy 5.3.1, numpy, scipy, scikit-image og pillow, ca. 1 minut pr. sten)
+# Kør: python3 lav_sten.py [--kun 0] [--kig mappe [--kun-kig]]     (kræver bpy 5.3.1, numpy, scipy, scikit-image og pillow, ca. 1½ minut i alt)
 import base64
 import json
 import os
@@ -41,7 +41,7 @@ LANG = 0.45  # så langt ser strålerne efter noget, der skygger (stenens højde
 STEN = [
     # En kantet klods med skår og en revne
     {'frø': 11, 'form': (1.0, 0.72, 0.8), 'brud': 9, 'skål': 4, 'slid': 0.02, 'huller': 0.9, 'hulstr': (0.02, 0.075), 'lag': 0.0, 'revner': 1},
-    # Fuld af huller (gasbobler i størknet lava), lidt rundere
+    # Fuld af huller, lidt rundere
     {'frø': 23, 'form': (0.95, 0.85, 0.85), 'brud': 7, 'skål': 2, 'slid': 0.05, 'huller': 2.6, 'hulstr': (0.022, 0.1), 'lag': 0.0, 'revner': 0},
     # En flad flage af et klippelag
     {'frø': 34, 'form': (1.05, 0.5, 0.85), 'brud': 8, 'skål': 3, 'slid': 0.015, 'huller': 0.35, 'hulstr': (0.018, 0.05), 'lag': 0.045, 'revner': 0},
@@ -116,7 +116,7 @@ def afstand(S):
         f = np.maximum(f, np.minimum((0.024 * åben - p) * 1.0, f + 0.09))
     # Ruheden: fint korn, og lidt mere i pletter
     f = f + 0.009 * uro[2] * (0.7 + 0.6 * uro[0]) + 0.006 * støj(r, 0.08, takket=True) * np.clip(0.6 + 0.8 * np.roll(uro[0], 61, 2), 0, 1.4)
-    # Huller fra gasbobler og vinden: halvkugler i overfladen, i pletter og mest på nogle af bruddene
+    # Huller: halvkugler i overfladen, i pletter og mest på nogle af bruddene
     if S['huller']:
         a, b = S['hulstr']
         tæt = np.argwhere(np.abs(f) < 1.2 * G / N)
@@ -351,7 +351,6 @@ for nr, S in enumerate(valgte):
     print(f'sten {nr}: {len(ft)} trekanter fint, niveauerne {[x["n"] for x in niv]}, krogene i middel {ud[..., 3].mean():.2f}, {time.time() - t0:.0f} s', flush=True)
 if '--kun-kig' not in sys.argv:
     im = np.clip(np.round(atlas * 255), 0, 255).astype(np.uint8)
-    # (uden tab til prøver: Image.save(lossless=True))
     Image.fromarray(im).save(f'{UD}/jezero-sten.webp', quality=78, method=6, exact=True, alpha_quality=80)
     with open(f'{UD}/jezero-sten.json', 'w') as f:
         json.dump(data, f, separators=(',', ':'))
