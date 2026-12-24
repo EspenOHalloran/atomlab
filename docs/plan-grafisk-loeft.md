@@ -146,7 +146,9 @@
 **Jeres valg 24. december 2026: "Det kører glat på Tab A11, giv det til alle".** Alle får det nu, og det gamle er nødløsningen og kan vises med `?lysbord=gammel`.
 
 ## Huygens-sonden: dommen (24. december 2026)
-**Se selv:** [huygens.jpg](blender-proeve/huygens.jpg) (sluppet fra Cassini, på vej ind, i faldskærmen og på jorden) og [huygens-tablet.jpg](blender-proeve/huygens-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye: https://espenohalloran.github.io/atomlab/?huygens=blender#solsystem:landhuygens. Den, alle får i dag: https://espenohalloran.github.io/atomlab/#solsystem:landhuygens.
+**Se selv:** [huygens.jpg](blender-proeve/huygens.jpg) (sluppet fra Cassini, på vej ind, i faldskærmen og på jorden) og [huygens-tablet.jpg](blender-proeve/huygens-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye, som alle får: https://espenohalloran.github.io/atomlab/#solsystem:landhuygens. Den gamle: https://espenohalloran.github.io/atomlab/?huygens=gammel#solsystem:landhuygens.
+
+**Jeres svar 24. december 2026:** "Det kører glat på Tab A11, giv Huygens til alle". Skiftet er lavet samme dag, og Cassini er dæmpet, så den ikke gløder ([før og efter](blender-proeve/huygens-cassini.jpg)). Teksten herunder er fra før skiftet, så "i dag" er den gamle sonde.
 
 **Kort:** Den største forskel af de tre, vi har lavet efter Ørsteds bord. I dag er sonden en hvid, glødende klat i rummet og en brun skål i faldskærmen. Den nye ligner den rigtige Huygens, og den er turens hovedperson.
 
@@ -175,9 +177,9 @@
 | Tid pr. billede tæt på folien | | | 20-21 ms | 34 ms |
 | Tid pr. billede tæt på i faldskærmen | | | 36-49 ms | 39-41 ms |
 
-*(Målt i testbrowseren uden grafikkort og uden glød i 1340 × 800, midterste af 9 billeder, målt to gange, så tiderne kan kun sammenlignes med hinanden. Folien regnes i shaderen og er det eneste, der koster mere, og kun de få sekunder, den ses tæt på. Farten på Tab A11 er ikke målt: nr. 78 i [Ikke afprøvet](ikke-afproevet.md).)* To sessioner. En ny bagning tager 3 sekunder.
+*(Målt i testbrowseren uden grafikkort og uden glød i 1340 × 800, midterste af 9 billeder, målt to gange, så tiderne kan kun sammenlignes med hinanden. Folien regnes i shaderen og er det eneste, der koster mere, og kun de få sekunder, den ses tæt på. På Tab A11 kører den glat (jeres prøve 24. december 2026).)* To sessioner. En ny bagning tager 3 sekunder.
 
-**Anbefaling:** Gør den til det, alle får. Gevinsten er stor, tegnekaldene er de samme, og den fylder lidt. Se billedet først, og tag gerne turen én gang på Tab A11 (nr. 78). Det er en lille opgave at skifte ([prompten](prompt-huygens-blender-3.md)), og den gamle beholdes som nødløsning. **Næste skridt, hvis I siger ja:** dæmp Cassinis lys i samme opgave, og skriv i "Ærligt talt", at fliserne og skjoldets farver er tegnet, fordi de ikke er fundet.
+**Anbefaling:** Gør den til det, alle får. Gevinsten er stor, tegnekaldene er de samme, og den fylder lidt. Se billedet først, og tag gerne turen én gang på Tab A11 (nr. 78). Det er en lille opgave at skifte ([prompten](arkiv/prompt-huygens-blender-3.md)), og den gamle beholdes som nødløsning. **Næste skridt, hvis I siger ja:** dæmp Cassinis lys i samme opgave, og skriv i "Ærligt talt", at fliserne og skjoldets farver er tegnet, fordi de ikke er fundet.
 
 ## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
 **Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
@@ -186,7 +188,7 @@
 |---|---|---|---|---|
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, og alle får det** (jeres valg 24. december: "Det kører glat på Tab A11, giv det til alle", [prompten](arkiv/prompt-lys-blender-4.md)) ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026)) |
-| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, venter på jeres dom** ([dommen](#huygens-sonden-dommen-24-december-2026), [prompten](arkiv/prompt-huygens-blender-2.md)). Vises kun med `?huygens=blender` |
+| 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, og alle får den** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle", [prompten](arkiv/prompt-huygens-blender-3.md)) ([dommen](#huygens-sonden-dommen-24-december-2026)) |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **i gang fra 24. december 2026** ([prompten](prompt-ild-blender-1.md)). Vises kun med `?ildbord=blender` |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
 

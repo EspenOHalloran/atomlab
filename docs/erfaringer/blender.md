@@ -39,6 +39,8 @@
 - **Et loft over lyset, der holder farven** (gang alle tre farver ned sammen), giver ingen glød og ingen gulhvide pletter. På blankt metal skal det være blødt.
 - **Er lyset kun udsyn i hvert punkt,** tager hele bagningen 3 sekunder, og `--hurtig` er ikke nødvendig.
 - **Spol en tur frem i små skridt** (`atomlabTest.solsystem.spol(0.05)`) i billedværktøjet: 50 sekunder i stedet for over 2 minutter.
+- **Prøv også med selve modulet holdt tilbage,** ikke kun `.glb`-filen (Huygens, 24. december 2026). De 6 sekunder i `js/blender/hent.js` begynder først, når modulet er kommet, så uden sin egen grænse (`MODUL_S` i `js/maaner/landhuygens.js`) kom nødløsningen aldrig.
+- **Den nye model afslører naboen** (Cassini ved siden af Huygens, 24. december 2026). Gløder den, så mål det lyseste punkt i et `FloatType`-lærred fra 12 sider, og skru på farve og ruhed på siden, til tallet er ca. 0,7. Så skal der ingen ny shader til, og to steder kunne få de samme farver i første forsøg.
 - **Prøv en ny test ved at tage rettelserne ud** i et `git worktree` på en anden port. Et tjek af disen bestod også uden rettelsen, fordi det målte 200 km for højt.
 
 ## Faldgruber

@@ -1,5 +1,5 @@
-// Huygens-sonden i "Land med Huygens" i dag og fra Blender (?huygens=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
-// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini slip folie brand ind skjold skaerm taet under jord jordtaet]   (tests/billeder/huygens, JPG)
+// Huygens-sonden i "Land med Huygens" med de enkle former (?huygens=gammel) og fra Blender (den, alle får), fra præcis de samme vinkler, sat ved siden af hinanden.
+// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini parabol slip folie brand ind skjold skaerm taet under jord jordtaet]   (tests/billeder/huygens, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter og hukommelse. MED_UI=1 viser også panelerne.
 // LILLE=1 tager små billeder (960 × 600) til et hurtigt kig. To faner ad gangen.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -12,6 +12,7 @@ const STØRRELSER = {
 // Kameraets sted i forhold til sonden: rundt (om), op og afstand. Uden: delens eget kamera. km: højden i faldskærm (0: landet)
 const VINKLER = {
   cassini: {},
+  parabol: { om: 0.6, op: 0.35, d: 2.6, rum: true }, // (Cassini ved siden af: parabolen og stangen må ikke gløde)
   slip: { om: 0.9, op: 0.25, d: 1.1, rum: true },
   folie: { ned: 1262 },
   brand: { ned: 860 },
@@ -37,7 +38,7 @@ async function tag(navn, blender) {
   p.setDefaultTimeout(90000);
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(navn, m.type(), m.text().slice(0, 600)); });
-  await p.goto(`${ADRESSE}/?test${blender ? '&huygens=blender' : ''}#solsystem:landhuygens`);
+  await p.goto(`${ADRESSE}/?test${blender ? '' : '&huygens=gammel'}#solsystem:landhuygens`);
   await p.waitForFunction((bl) => globalThis.atomlabTest?.solsystem?.fænomen?.()?.scenen && (!bl || atomlabTest.solsystem.fænomen().blender?.()), blender, { polling: 200 });
   if (!process.env.MED_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.waitForTimeout(1500);
@@ -72,7 +73,7 @@ async function tag(navn, blender) {
   await p.waitForTimeout(700);
   const billede = await p.screenshot({ type: 'png' });
   if (process.env.TAL) {
-    console.log(navn, blender ? 'Blender' : 'i dag', JSON.stringify(await p.evaluate(async () => {
+    console.log(navn, blender ? 'Blender' : 'gammel', JSON.stringify(await p.evaluate(async () => {
       const { verden } = await import('/js/scene3d.js');
       const { renderer: r, scene, kamera } = verden;
       r.info.autoReset = false;
