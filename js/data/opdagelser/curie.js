@@ -136,7 +136,7 @@ export const FRI = {
   læg: 'Læg pladen i væsken',
   forfra: 'Fremkald en ny plade',
   // Laboratoriets linje undervejs
-  svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', 2: 'Den her er stærk, så loddet er 2 gange så tungt. Sænk det.', 4: 'Den her er meget stærk, så loddet er 4 gange så tungt. Sænk det.', låst: 'Pletten står stille. Loddet og uret gav tallet.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
+  svar: { løber: 'Pletten løber. Sænk loddet, så den bliver på nul.', 2: 'Den her er stærk, så loddet er 2 gange så tungt. Sænk det.', 4: 'Den her er meget stærk, så loddet er 4 gange så tungt. Sænk det.', tom: 'Pladen er tom, og pletten bliver på nul.', bad: 'Se, hvad der kommer frem.', klar: 'Billedet har samme form som saltet.' },
   // Scenen med de to sten (C3): knappen og linjen i laboratoriet, for hver fase
   sten: {
     varm: 'Varm glasset', læg: 'Læg krystallerne på pladen', igen: 'Mål de to sten igen',
