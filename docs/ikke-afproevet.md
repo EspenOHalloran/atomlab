@@ -428,7 +428,7 @@
   - *Gør:* Når skyen er stor: Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Zoom så helt ind i skyen, og gør det samme.
   - *Se efter:* Ligner det gas? Hakker det i selve eksplosionen, eller når I drejer? Kan I se i panelet, hvad farverne betyder?
   - *Godt nok:* Mindst 45 billeder/s på Tab A11. Er den langsommere, gør vi den lettere (det står i [koden](kode/supernova.md)).
-- **82. Jorden tæt på Mars ved Jezero (Tab A11 og pc, ca. 4 min):** *Status prøve. Se først [før og efter](mars-jord/efter-jezero.jpg).*
+- **83. Jorden tæt på Mars ved Jezero (Tab A11 og pc, ca. 4 min):** *Status prøve. Se først [før og efter](mars-jord/efter-jezero.jpg).*
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem:mars. Vælg Jezero og så "Landingsstedet" og "Ved randen" i listen.
   - *Gør:* Ved landingsstedet: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme ved randen. Slå fotoet til igen, og sammenlign.
   - *Se efter:* Ligner jorden fotoet? Hakker det, når I drejer? Er noget helt sort eller mærkeligt? Lad dagen gå med ▶: Springer stenenes skygger?
