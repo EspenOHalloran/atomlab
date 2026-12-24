@@ -123,9 +123,19 @@ export const BØGER = [
     scene: () => import('../bog/einstein.js'),
   },
   { id: 'bohr', navn: 'Niels Bohr', kort: 'Bohr', år: 1913, ejefald: 'Niels Bohrs', om: 'elektronernes skaller',
-    // En grå ryg fra Ø1 (23. december 2026). Spørgsmålet er foreløbigt, til Bohrs drejebog er skrevet
-    spørgsmål: 'Hvorfor falder elektronen ikke ind i kernen?' },
-  { id: 'lehmann', navn: 'Inge Lehmann', kort: 'Lehmann', år: 1936, ejefald: 'Inge Lehmanns', om: 'Jordens indre kerne' },
+    spørgsmål: 'Hvorfor falder elektronen ikke ind i kernen?',
+    // Titlen er navnet på turen (docs/drejebog-bohr.md afsnit 2). Den siger problemet og ikke reglen (stilguiden A6)
+    titel: 'Det umulige atom', bygget: true,
+    portræt: 'billeder/biblioteket/bohr.webp',
+    // Et engelsk tidsskrift fra 1913 (drejebogen afsnit 3): lyst, lidt gråt papir, sort blæk og en mørk petroleum ryg med
+    // messing, så den hverken ligner Ørsteds blågrå, Tychos blå eller Rømers grønne
+    stil: { papir: '#f0ede2', papirMørk: '#d9d4c3', blæk: '#15151a', ryg: '#12444a', rygKant: '#d2b36a', rygTekst: '#f0dfb2', rygGlød: 'rgba(120, 190, 190, 0.3)', skrift: SKRIFT_1900 },
+    tekster: () => import('./opdagelser/bohr.js'),
+    // Turen (forløb og scene) kommer i B2. Indtil da har bogen kun forsiden
+  },
+  { id: 'lehmann', navn: 'Inge Lehmann', kort: 'Lehmann', år: 1936, ejefald: 'Inge Lehmanns', om: 'Jordens indre kerne',
+    // En grå ryg fra Bohrs B1 (24. december 2026). Spørgsmålet er foreløbigt, til Lehmanns drejebog er skrevet
+    spørgsmål: 'Hvordan kan man vide, hvad der er inde i Jorden?' },
 ];
 
 export const bogMed = (id) => BØGER.find((b) => b.id === id) ?? null;

@@ -384,3 +384,9 @@
   - *Gør i begge:* Gå ind i laboratoriet. Tryk "Nulstil" i måleren, træk en ske med salt hen i flammen og tilbage i 10 s, og træk lampen og røret frem og tilbage foran sprækken i 10 s. Drej bordet rundt i 10 s. Tryk "Kopiér".
   - *Se efter:* Er regnbuen og stregerne lige så lette at se? Kan man se skeerne mod det mørke træ? Hakker det, mens I trækker? Hvor længe står der "Henter bordet …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver, også mens I trækker. Svar "ja" eller "nej" til, om den nye skal være den, alle får.
+- **73. Forsiden til Bohrs bog (Tab A11 og telefonen, ca. 3 min):** *Status prøve. Kun forsiden er lavet, turen kommer i de næste trin.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom" (1913).
+  - *Gør:* Se på hylden på langs og på højkant. Åbn bogen, og læs siden. Tryk også på Lehmanns grå ryg.
+  - *Se efter:* Er de otte omslag blevet for smalle på tabletten på langs? Kan navnene læses? Ligner den grønblå ryg for meget Rømers grønne eller Ørsteds blågrå?
+  - *Spørg bagefter:* Hvad var der galt med atomet? (Det burde falde sammen.)
+  - *Godt nok:* Alle titler og navne kan læses, og siden giver lyst til at vide, hvordan det går.
