@@ -8,7 +8,7 @@
 > Navngiv chatten "Forløb · Introturen: den korte udgave færdig". Gren: `claude/introtur-motor` (findes, `git fetch origin claude/introtur-motor` og skift til den, merge så `origin/main` ind). Læs `docs/prompt-introtur-2b.md`, `docs/kode/introtur.md`, `js/introtur.js`, `js/data/introtur.js` og drejebogens afsnit "Den korte udgave", "Overgangene", "Fakta" og "Spørgsmål til jer". Resten kun, når du skal bruge det. Lav punkterne nedenfor i rækkefølge, og push efter hvert.
 
 ## Det, der er lavet
-Motoren, startkortet, knapperne, slutkortet og seks scener. Røgtesten bestod (129 tjek), før `main` blev merget ind. Scenerne er set på billeder i pc-størrelse. Enceladus og solopgangen er flotte, som de er.
+Motoren, startkortet, knapperne, slutkortet og seks scener. Røgtesten bestod (129 tjek), også efter at `main` med Ilds bord blev merget ind. `--ændret` er ikke kørt. Scenerne er set på billeder i pc-størrelse. Enceladus og solopgangen er flotte, som de er.
 
 ## Det, der mangler
 1. **Flammen, den første scene** (`tilIntro` i `js/ild.js`, Ilds bord fra Blender er merget): mørkt, en flamme tændes, og kameraet går langsomt tættere på. 6 sekunder, "Hvad er du lavet af?". `FLAMMEN` står i `js/data/introtur.js`, men mangler `kamera` og `tekst`, og den er ikke med i `KORT`. `startIld` må ikke starte sine ture (flaget klarer `starterSelv`).
