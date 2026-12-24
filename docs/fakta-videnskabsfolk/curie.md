@@ -46,6 +46,7 @@
 | Begblende og chalcolit strålede "beaucoup plus … que l'uranium lui-même". "Ce fait est très remarquable et porte à croire que ces minéraux peuvent contenir un élément beaucoup plus actif que l'uranium" | CR 126, s. 1102 | Sikker |
 | **Prøven:** Hun lavede selv chalcolit af rene stoffer. Den "n'est pas plus active qu'un autre sel d'uranium" | CR 126, s. 1102 | Sikker |
 | Chalcolit er et salt af kobber, uran og fosfat (i dag torbernit). Ca. 51 % af vægten er uran, så reglen giver ca. 12. Hendes egen gav 9, og stenens gav 52, altså 5,8 gange mere | regnet ud fra formlen Cu(UO₂)₂(PO₄)₂ · 8 H₂O | Sikker (regnet) |
+| **Farven:** Torbernit er smaragdgrøn til æblegrøn i flade, firkantede krystaller. Farven på Maries egne krystaller står ikke i de kilder, vi har set, men det er det samme stof, så bogen tegner dem ens | Wikipedia og handbookofmineralogy.org om torbernite (set i søgeresultater 24. december 2026, siderne er ikke læst) | Ret sikker |
 | Hun lavede krystallerne i en varm opløsning på 50-60 grader | Afh. (Debrays metode) | Sikker |
 | **Hvad vi ved i dag:** Uran bliver langsomt til andre stoffer, der også henfalder. I en gammel sten har de samlet sig, bl.a. radium. I hendes nye sten er de ikke med. Der er ca. 0,34 g radium pr. ton uran | regnet med halveringstiderne 4,468 mia. og 1.600 år | Sikker (regnet). At det forklarer de 52: Ret sikker |
 

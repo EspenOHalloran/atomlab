@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Curie C2, turens trin 1-2** ([koden](../../kode/opdagelser-curie.md), Opus xhigh). Man fremkalder Becquerels plade og ser billedet vokse frem ([billede](../../curie/trin-1-pladen.jpg)), og man måler tre pulvere med Maries lod ([billede](../../curie/trin-2-maaleren.jpg)). Loddet er prøvet med ni slags hænder på en lille skærm, og alle får det rigtige tal på 3-5 sekunder. Turen siger ærligt, at delen om stenen er på vej. Status prøve (Ikke afprøvet nr. 85).
+
 **Senest lavet (24. december 2026): Curie C1, forsiden** ([koden](../../kode/opdagelser-curie.md), Opus høj). Bogen "Stenen, der strålede for meget" står på hylden som nr. 7 med Henri Manuels portræt og en næsten sort ryg med sølv. Forsiden har spørgsmålet, introduktionen fra Paris i 1898 og en krystal på en plade med en måler, der slår helt ud. Kun Lehmann er en grå ryg.
 
 **Senest lavet (24. december 2026): Bohr B8, "Om Bohr"** ([koden](../../kode/opdagelser-bohr-2.md), Opus høj). **Bogen er hel (B1-B8), status prøve.** Den sidste side svarer på "Hvem fik så ret?" og på bogens eget spørgsmål, og sporvognen i København er med (Bohr fortalte om den i 1961). Der er links begge veje til Kvantefysik, Lys og farver, Værkstedet, bohrium og Einsteins bog (Ikke afprøvet nr. 75).

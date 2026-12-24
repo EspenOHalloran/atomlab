@@ -1,5 +1,7 @@
 # Prompt: Curies bog, C3 Stenen og laboratoriet
 
+**Punkt 1-3 og 5 er lavet 24. december 2026. Laboratoriet (punkt 4) har sin egen prompt: [prompt-curie-4b.md](prompt-curie-4b.md).**
+
 *Skrevet 24. december 2026 efter C2 (spor Videnskabsfolkene). Tredje af otte byggetrin (C1-C8, [drejebogens](drejebog-curie.md) afsnit 15). Mellemstor opgave, én PR. **Model: Opus. Effort: høj.***
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. Byggeriet venter ikke på valgene i drejebogens afsnit 16: Uden et svar gælder anbefalingen.
