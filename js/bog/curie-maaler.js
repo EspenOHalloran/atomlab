@@ -279,7 +279,7 @@ export function lavMåler(k) {
       const v = rolig ? 0 : 3 * Math.sin(k.ur() * 4); // pilene ned
       for (const i of [0, 1]) { vej([[x - 7, y + lh * 1.62 + i * 8 + v], [x, y + lh * 1.62 + 6 + i * 8 + v], [x + 7, y + lh * 1.62 + i * 8 + v]]); g.strokeStyle = rgb([15, 86, 120]); g.lineWidth = 3; g.stroke(); }
     }
-    tekst(skilte.lod, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left' });
+    tekst(skilte.lod, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left', a: p.smal ? 1 - glat(p.bund - 4, p.bund + 6, y + lh * 0.6) : 1 }); // helt i bund på telefonen står "Salt" der
     // Uret: én omgang er én måling
     const ur = [x + (p.smal ? 34 : 46), top + 21], r = p.smal ? 13 : 17, t = m ? m.t / UR : 0;
     cirkel(...ur, r);

@@ -48,7 +48,8 @@ export const VEJE = {
 
 // ---------- Maries tal (faktafilen afsnit 1, set på siden: Comptes rendus 126, s. 1101) ----------
 // Strømmen i 10⁻¹² ampere. uran er, hvor stor en del af pulverets vægt der er uran, regnet af formlen (testen regner efter).
-// Pulveret i Maries tabel hedder "azotate d'uranyle" (uranylnitrat): gult, og ca. 7 som to andre uransalte
+// Pulveret i Maries tabel hedder kun "azotate d'uranyle" (uranylnitrat): gult, og ca. 7 som to andre uransalte. Vi har regnet med det
+// almindelige salt med 6 H₂O, men det står der ikke. Alle tre salte er 41-53 % uran, så cirklen er ca. halvt fyldt, og der står intet tal
 export const PRØVER = [
   { id: 'uransalt', navn: 'Gult uransalt', kort: 'Uransalt', mini: 'Salt', farve: [226, 200, 62], tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 } }, // UO₂(NO₃)₂ · 6 H₂O
   { id: 'uranoxid', navn: 'Grønt uranoxid', kort: 'Uranoxid', mini: 'Oxid', farve: [92, 112, 72], tal: 18, uran: 0.848, formel: { U: 3, O: 8 } },
