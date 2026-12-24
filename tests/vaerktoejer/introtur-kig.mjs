@@ -1,0 +1,27 @@
+// Billeder af introturens scener med fuld grafik på faste tidspunkter (hurtigere end hele filmen). Kan køres for flere scener samtidig.
+// Brug: node tests/vaerktoejer/introtur-kig.mjs <scene-id> [pc|tablet|hoejkant|lille] [tidspunkter, fx 0.5,3,6.5] [ekstra JSON til scenen]
+import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
+const [id, navn = 'pc', tider = '0.3,2.5,4.5,6.8', ekstra = '{}'] = process.argv.slice(2);
+const STØRRELSER = { pc: { viewport: { width: 1280, height: 720 } }, lille: { viewport: { width: 640, height: 360 } }, tablet: { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobile: true }, hoejkant: { viewport: { width: 800, height: 1200 }, hasTouch: true, isMobile: true } };
+const UD = billedmappe('introtur-kig');
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const page = await (await b.newContext(STØRRELSER[navn])).newPage();
+const fejl = [];
+page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text()); });
+await page.goto(`${ADRESSE}/?test#introtur:kort`);
+await page.waitForFunction(() => window.atomlabTest?.introtur, null, { timeout: 60000, polling: 100 });
+await page.evaluate(async ([scene, mere]) => {
+  const { LISTER } = await import('/js/data/introtur.js');
+  const s = LISTER.kort.find((x) => x.id === scene);
+  LISTER.kort.splice(0, 99, Object.assign(s, mere));
+  atomlabTest.introtur.begynd();
+}, [id, JSON.parse(ekstra)]);
+await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: 90000, polling: 50 });
+for (const t of tider.split(',').map(Number)) {
+  await page.evaluate((x) => { atomlabTest.introtur.pause(false); atomlabTest.introtur.tilTid(x); atomlabTest.introtur.pause(true); }, t);
+  await page.waitForTimeout(1300);
+  await page.screenshot({ path: `${UD}/${id}-${navn}-${t}.jpg`, type: 'jpeg', quality: 85 });
+}
+console.log(id, navn, JSON.stringify(await page.evaluate(() => atomlabTest.introtur.log())), 'fejl:', fejl.length ? fejl.slice(0, 4) : 'ingen');
+await b.close();

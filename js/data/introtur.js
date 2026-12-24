@@ -12,9 +12,14 @@
 // Kroppens hydrogen er fra Big Bang, og det siger linjen på slutkortet. Stjernen i ovnen må ikke hedde Solen.
 
 const FLAMMEN = { id: 'flammen', del: 'ild', sted: 'lys', sek: 6 };
-const DNA = { id: 'dna', del: 'liv', sted: 'dna', sek: 7, ind: 'blød' };
+const DNA = { id: 'dna', del: 'liv', sted: 'dna', sek: 7, ind: 'blød', tekst: 'Atomer.',
+  kamera: [
+    { t: 0, mål: [0, -5, 0], az: -30, el: 12, r: 9 },
+    { t: 7, mål: [0, 1, 0], az: 40, el: -4, r: 3.4, blød: false },
+  ],
+};
 const STJERNEN = {
-  id: 'stjernen', del: 'fusion', sted: 'carbon', sek: 9, ind: 'hvid', møde: 3.4, carbon: 5.2,
+  id: 'stjernen', del: 'fusion', sted: 'carbon', sek: 9, ind: 'hvid', tekst: 'De blev til her.', tekstFra: 5.6, møde: 3.4, carbon: 5.2,
   kamera: [
     { t: 0, mål: [0, 0, 0], az: 28, el: 14, r: 13 },
     { t: 5.2, mål: [0, 0, 0], az: 4, el: 5, r: 4.4 },
@@ -36,15 +41,11 @@ const SORT_HUL = {
     { t: 7, mål: [0, 0, 0], az: 12, el: 5, r: 7.2, blød: false },
   ],
 };
-const ENCELADUS = { id: 'enceladus', del: 'solsystem', sted: 'staamaaner', sek: 7, ind: 'sort' };
-const SOLOPGANG = { id: 'solopgang', del: 'solsystem', sted: 'jorden', sek: 8, ind: 'sort' };
+const ENCELADUS = { id: 'enceladus', del: 'solsystem', sted: 'staamaaner', sek: 7, ind: 'sort', blik: [[-6, -3], [6, 13]] };
+const SOLOPGANG = { id: 'solopgang', del: 'solsystem', sted: 'jorden', sek: 8, ind: 'sort', tekst: 'Du er lavet af stjerner.', tekstFra: 3.4 };
 
 // Den korte udgave (ca. 55 sekunder). Den hele tur bygges i byggetrin 2 og 3.
-export const KORT = [
-  STJERNEN,
-  SUPERNOVA,
-  SORT_HUL,
-];
+export const KORT = [DNA, STJERNEN, SUPERNOVA, SORT_HUL, ENCELADUS, SOLOPGANG];
 export const LISTER = { kort: KORT, hel: KORT };
 
 // Slutkortet: navnet, linjen, der siger det ærligt, og vejene videre
@@ -55,4 +56,4 @@ export const SLUT = {
   videre: 'Gå på opdagelse',
   igen: 'Se den igen',
 };
-export { FLAMMEN, DNA, ENCELADUS, SOLOPGANG };
+export { FLAMMEN };

@@ -76,6 +76,7 @@ export function stop() {
   boks.remove();
   boks = el = null;
   verden.styring.enabled = true;
+  verden.kamera.up.set(0, 1, 0);
   document.body.classList.remove('introtur');
   sætIntro(false);
 }
@@ -223,11 +224,12 @@ async function skift(ny) {
   const modul = await hentSkærm(s.del);
   if (!gælder()) return;
   if (del !== s.del) { åbnDel(s.del, s.sted); del = s.del; }
+  verden.kamera.up.set(0, 1, 0);
   greb = modul.tilIntro(s) ?? {};
   // Kameraet er turens: ingen drejning, ingen grænser og ingen glidning fra delen
   stopKamera();
   const o = verden.styring;
-  Object.assign(o, { autoRotate: false, enabled: false, minDistance: 0.001, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity });
+  Object.assign(o, { autoRotate: false, enabled: false, minDistance: 0, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity });
   if (LAV_KVALITET) holdBasis(true); // undertrinnet Høj gav ryk ved skift på tabletten
   verden.opdateringer.delete(opdater); // sidst i rækken, så kameraet er turens og ikke delens
   verden.opdateringer.add(opdater);
@@ -258,7 +260,7 @@ function frys(slags) {
   slør.style.opacity = '0';
   // Kopien zoomer videre med kameraets fart (ikke med "reducer bevægelse")
   if (!ROLIG) {
-    const z = Math.min(0.35, Math.max(0.05, fart));
+    const z = Math.min(0.35, Math.max(0.09, fart));
     kopi.animate([{ transform: 'scale(1)' }, { transform: `scale(${Math.exp(z * 4)})` }], { duration: 4000, fill: 'forwards' });
   }
   if (slags !== 'blød') {
@@ -351,7 +353,6 @@ function tegnKamera(s, t, dt = 0) {
   const az = THREE.MathUtils.degToRad(v.az), h = THREE.MathUtils.degToRad(v.el);
   retning.set(Math.sin(az) * Math.cos(h), Math.sin(h), Math.cos(az) * Math.cos(h));
   verden.styring.target.fromArray(v.mål);
-  verden.kamera.up.set(0, 1, 0);
   verden.kamera.position.copy(verden.styring.target).addScaledVector(retning, afstandTil(v.r));
   if (dt > 0 && sidsteR) fart = Math.log(sidsteR / v.r) / dt;
   sidsteR = v.r;

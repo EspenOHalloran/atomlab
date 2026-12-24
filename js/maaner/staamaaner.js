@@ -48,6 +48,7 @@ import { lavBanetegning } from './banetegning.js';
 import { lavIsklump } from './isklump.js';
 import { STÅ_PÅ_MÅNERNE } from '../data/forloeb/staa-paa-maanerne.js';
 import { TEKST_TITAN, KNAP_TITAN } from '../data/maaner/titan.js';
+import { introKører } from '../introflag.js';
 import {
   STEDER, MÅNER, PLANETER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
   klokken, formørkelsenStarter, planetSet, højdeOgKompas, lokalt, døgnPå, fontæneStyrke, middelAnomali,
@@ -105,7 +106,7 @@ export default {
     let tempo = 'spil';
     let tidKører = false; // tiden går (▶ eller ⏩): opdater er kaldt inden for de sidste 0,25 s
     let opdaterT = -1;
-    const startMåne = ventMåne ?? 'europa';
+    const startMåne = introKører() ? 'enceladus' : ventMåne ?? 'europa'; // (introturen står på Enceladus)
     ventMåne = null;
     let tilstand = 'kredsløb';
     let kikkert = 1;
@@ -1567,8 +1568,26 @@ export default {
     skrivNavne();
     holdBasis(true); // undertrinnet på touch (Tablet) prøver ikke Høj her (js/scene3d.js)
 
+    // Introturens dør (js/introtur.js): Man står på isen med det samme (uden kredsløb og landing), og blikket løftes langs
+    // fontænerne op til Saturn. blik: [[kompas fra stedets blik, grader over horisonten], …] fra start til slut.
+    const intro = ({ sek = 7, blik = [[0, 0], [0, 10]] }) => {
+      tæppe.style.display = 'none'; // (turens kopi dækker, til isen er klar)
+      const [kompas] = startBlik();
+      const klarNu = new Promise((r) => { const se = () => (!aktiv ? r() : vist && klar ? ståNu(r) : requestAnimationFrame(se)); se(); });
+      return {
+        klar: () => klarNu,
+        opdater(dt, t) {
+          if (tilstand !== 'står') return;
+          const u = klem(t / sek, 0, 1.6), e = u < 1 ? u * u * (3 - 2 * u) * 0.6 + u * 0.4 : 1 + (u - 1) * 0.4;
+          const [a, b] = blik;
+          sætBlik(kompas + a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e);
+        },
+      };
+    };
+
     return {
       styring,
+      intro,
       hurtig: 'mange tusind gange hurtigere end i virkeligheden',
       tempo(t) { tempo = t; },
       // Panelets side følger månen (js/faenomenskaerm.js)

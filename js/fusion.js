@@ -1186,7 +1186,7 @@ function slutØjeblik() {
 export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
   const gammelTemperatur = temperatur;
   const stil = (T) => { temperatur = T; $('fusTempSkyder').value = T; opdaterTemperatur(); };
-  stil(112);
+  stil(45); // (plasmaets gyldne farve. Under 80 smelter de andre heliumkerner ikke selv sammen, så kun de tre gør det)
   partikler = [];
   valgt = null;
   for (let i = 0; i < 38; i++) {
@@ -1374,7 +1374,7 @@ function tegn() {
       else nMesh.setMatrixAt(iN++, hjælpM);
     }
     gPos[i * 3] = p.pos.x; gPos[i * 3 + 1] = p.pos.y; gPos[i * 3 + 2] = p.pos.z;
-    farve.set(t.farve).multiplyScalar(p.kastet > 0 ? 1.4 : partnere?.has(p.type) && p !== valgt ? blink : 0.55);
+    farve.set(t.farve).multiplyScalar(p.kastet > 0 || p.låst ? 1.4 : partnere?.has(p.type) && p !== valgt ? blink : 0.55);
     gFarve[i * 3] = farve.r; gFarve[i * 3 + 1] = farve.g; gFarve[i * 3 + 2] = farve.b;
   });
   pMesh.count = ip;
