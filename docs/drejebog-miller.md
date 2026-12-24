@@ -90,8 +90,9 @@ Opstillingen står på et bord. Fire skilte sidder på glasset fra starten: **Ha
 | Trykker på et skilt eller en glasdel | Højre panel fortæller om den. Fra Luften er der en knap: "Kig ind i kolben ›" (scenen Kolben) |
 | Trykker **↻ Forfra** | Klart vand, dag 0 |
 
-- **Ingen kan sidde fast:** Mangler varmen eller gnisten, når man spoler, kører ugen alligevel, og panelet siger, hvad der manglede.
-- **Det, man selv finder (stilguiden C3):** Spoler man ugen **uden gnist**, bliver vandet ved med at være klart. Så har man selv lavet et kontrolforsøg. Uden varme sker der næsten intet, for luften bliver ikke ført rundt.
+- **Ingen kan sidde fast:** Er varmen slukket, når man spoler, tænder "Spol en uge" den selv. Mangler gnisten, kører ugen alligevel, og panelet siger, hvad der manglede.
+- **Det, man selv finder (stilguiden C3):** Spoler man ugen **uden gnist**, bliver vandet ved med at være klart. Så har man selv lavet et kontrolforsøg.
+- **Sig ikke, at der intet sker uden varme:** Varmen hjalp med at føre gasserne rundt, men den er "not necessary to synthesize organic compounds, such as amino acids" [J], og forsøgene i 2021 kørte ved stuetemperatur [C].
 - **Wow:** ugen på ti sekunder, hvor det hele kører rundt, og vandet skifter farve.
 
 ### Teksterne (udkast, `/faktatjek` før de skrives ind)
@@ -104,7 +105,6 @@ Opstillingen står på et bord. Fire skilte sidder på glasset fra starten: **Ha
 | Regnen | Koldt vand løber uden om røret, så dampen bliver til dråber. Dråberne tager de nye stoffer med ned. |
 | Efter ugen | Vandet er mørkerødt, og Miller fandt fem slags aminosyrer i det. De koger ikke væk med dampen, så de samler sig i den lille kolbe. |
 | Uden gnist | Vandet kogte i en uge, men det er stadig klart. Der skal et lyn til. |
-| Uden varme | Uden damp står luften næsten stille, og der kommer ingen regn. Tænd varmen, og prøv igen. |
 | Tal (højst to) | Forsøget: 1952-1953 · Dag: 0-7 |
 
 **Vil du vide mere? (nyt afsnit, "Glasset hjalp til"):** "I 2021 lavede forskere et lignende forsøg i en kolbe af glas og i en af teflon. I glas kom der 48 forskellige stoffer, i teflon kun 31. Glas ligner sten, så måske har stenene på den unge Jord hjulpet på samme måde." [C, sammenligningen med sten: W]
