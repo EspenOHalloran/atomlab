@@ -39,7 +39,8 @@
 4. ~~Årstiderne, del B~~: **jeres valg 23. december: "Tur først, så Stå i Danmark".** Efter del A bygges turen med ét gæt (B2) og så "Stå i Danmark" (B1, 2 PR'er) uden nyt go. B3 springes over ([review-aarstider.md](review-aarstider.md)).
 
 ## Venter på jer
-- **Skal alle have Huygens-sonden fra Blender?** (stillet 24. december kl. ca. 08.30) Se `docs/blender-proeve/huygens.jpg` og `huygens-tablet.jpg`. Sessionens anbefaling: ja, og tag gerne turen én gang på Tab A11 (nr. 78). Ved ja: [prompt-huygens-blender-3.md](prompt-huygens-blender-3.md).
+- **Besvaret 24. december: Huygens-sonden til alle** (ja, #983).
+- **Skal introturens byggetrin 1 startes, så turen begynder med stearinlyset?** (stillet 24. december kl. ca. 09.14, anbefaling: ja, se [drejebogen](drejebog-introtur.md))
 - **Målepakken for månerne (L5, vigtigst):** Tab A11 og Iris Xe ved de tre måner med kontakterne i måleren, især Iris Xe ved Titans sø med og uden "Spejling af kysten" og Europa med og uden "Detaljerne tæt på". Viser den, at noget skal ned: en lille session (Opus høj). Og prøven af turen med sønnen.
 - **Jeres målinger** (trinene i Ikke afprøvet): skyggerne (#699), stenene tæt på (#701: runde eller for bløde?) og fyldlyset (#702) på RTX og Iris Xe, og Tab A11.
 - **Den bestilte start af L1 10. december kl. 08:15 UTC på den gamle konto** skal slettes af jer.
