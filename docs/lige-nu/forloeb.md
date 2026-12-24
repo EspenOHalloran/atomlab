@@ -2,13 +2,13 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (24. december 2026): Introturens byggetrin 1, den korte udgave** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), status prøve, nr. 81):
+**Senest lavet (24. december 2026): Introturens byggetrin 1, den korte udgave** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), status prøve, nr. 82):
 - **Se den:** https://espenohalloran.github.io/atomlab/#introtur:kort (ca. et minut, syv scener, fra stearinlyset til solopgangen over Jorden). Den er ikke på forsiden endnu.
 - **Til sidst:** carbonkernen står frit, glimtet er mindre, slutkortet står på Jordens mørke side, turen gemmer intet, og testen `introtur` er lavet.
 - **Valgt af Claude, ikke i drejebogen:** Et startkort med "Start". Uden et tryk må browseren ikke spille lyd eller fylde hele skærmen, og imens hentes scenerne.
 - **Ikke målt:** ventetiden og overgangene på Tab A11. Enceladus tager længst.
 
-**Næste i introturen:** Prøv den (nr. 81). Så byggetrin 2: vejen ind i kroppen og stjernerne.
+**Næste i introturen:** Prøv den (nr. 82). Så byggetrin 2: vejen ind i kroppen og stjernerne.
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 
