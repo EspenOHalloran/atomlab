@@ -1,4 +1,4 @@
-// Huygens-sonden fra Blender (js/maaner/huygens-blender.js, kun med ?huygens=blender): Uden adressen hentes intet, tabletten henter kun den
+// Huygens-sonden fra Blender (js/maaner/huygens-blender.js), som alle får: Med ?huygens=gammel hentes intet, tabletten henter kun den
 // lille udgave, folien brænder væk på vej ind og er hel igen ved Cassini, sonden ses foran Titans dis og lyser ikke hvidt, linerne når
 // faldskærmen, turen virker til og med landingen (også med rolig bevægelse), tiden venter på et langsomt net, den gamle sonde kommer frem,
 // hvis filen ikke kan hentes, og alt bliver ryddet op, når man går.
@@ -13,8 +13,8 @@ const RUM = ['skjold_lak', 'daeksel_lak'], FOLIE = ['folie_metal', 'vindue_lak']
 const vent = (side, f) => side.waitForFunction(f, null, { timeout: 60000, polling: 100 }).then(() => true, () => false);
 const har = (l, navne) => navne.every((n) => l.includes(n));
 
-// iDag: uden ?huygens. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { iDag = false, bryd = null, langsom = null } = {}) {
+// gammel: med ?huygens=gammel. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
+async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { 'land-med-huygens': { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -28,7 +28,7 @@ async function åbn(valg, { iDag = false, bryd = null, langsom = null } = {}) {
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
-  await side.goto(`${ADRESSE}/?test${iDag ? '' : '&huygens=blender'}#solsystem:landhuygens`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&huygens=gammel' : ''}#solsystem:landhuygens`);
   await vent(side, () => window.atomlabTest?.solsystem?.fænomen?.()?.scenen);
   if (!langsom) await vent(side, () => atomlabTest.solsystem.fænomen().fremme());
   await side.evaluate(async () => {
@@ -66,17 +66,48 @@ const synlighed = (side) => side.evaluate(async () => {
   return { forskel: Math.round(sum / n), ændret, hvide };
 });
 
+// Det lyseste punkt (lineært, som gløden måler det) på hver af Cassinis tre dele, set fra 12 sider: kroppen, parabolen og stangen
+const cassinisLys = (side) => side.evaluate(() => {
+  const { verden: { renderer: r, scene, kamera } } = scene3d;
+  let c = null; // (gruppen med stangen, der er 90 gange så lang som tyk)
+  scene.traverseVisible((o) => { const p = o.geometry?.parameters; if (p?.radiusTop && Math.abs(p.height / p.radiusTop - 90) < 0.1) c = o.parent; });
+  if (!c) return [];
+  const s = c.children[0].geometry.parameters.height / 2.2, N = 160, m = c.getWorldPosition(new THREE.Vector3());
+  const k = new THREE.PerspectiveCamera(kamera.fov, 1, s * 0.1, s * 200), mål = new THREE.WebGLRenderTarget(N, N, { type: THREE.FloatType }), d = new Float32Array(N * N * 4);
+  const skjult = [];
+  scene.traverseVisible((o) => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && o.parent !== c) skjult.push(o); });
+  for (const o of skjult) o.visible = false;
+  const ud = c.children.map((del) => {
+    for (const o of c.children) o.visible = o === del;
+    let max = 0;
+    for (let i = 0; i < 12; i++) {
+      const om = (i / 6) * Math.PI * 2, op = i < 6 ? 0.35 : -0.35;
+      k.position.set(Math.sin(om) * Math.cos(op), Math.sin(op), Math.cos(om) * Math.cos(op)).multiplyScalar(s * 14).add(m);
+      k.lookAt(m);
+      r.setRenderTarget(mål); r.clear(); r.render(scene, k); r.readRenderTargetPixels(mål, 0, 0, N, N, d);
+      for (let j = 0; j < d.length; j += 4) max = Math.max(max, 0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2]);
+    }
+    return Math.round(max * 100) / 100;
+  });
+  r.setRenderTarget(null);
+  for (const o of [...c.children, ...skjult]) o.visible = true;
+  mål.dispose();
+  return ud;
+});
+
 async function gammelOgNy() {
-  const iDag = await åbn(PC, { iDag: true });
-  const gl = await iDag.side.evaluate(() => ({ dele: dele(), ny: F().blender() }));
-  tjek('uden noget i adressen er sonden som i dag, og der hentes intet af det nye', iDag.hentet.length === 0 && gl.ny === null && gl.dele.enkle === 5 && !gl.dele.navne.length, JSON.stringify([iDag.hentet, gl]));
-  await iDag.luk();
+  const før = await åbn(PC, { gammel: true });
+  const gl = await før.side.evaluate(() => ({ dele: dele(), ny: F().blender() }));
+  tjek('?huygens=gammel: de enkle former vises, og der hentes intet af det nye', før.hentet.length === 0 && gl.ny === null && gl.dele.enkle === 5 && !gl.dele.navne.length, JSON.stringify([før.hentet, gl]));
+  await før.luk();
 
   const pc = await åbn(PC), s = pc.side;
   const start = await s.evaluate(() => dele());
-  tjek('?huygens=blender: ved Cassini er skjoldet, dækslet og folien fra Blender, og filen fylder under 0,7 MB',
+  tjek('uden noget i adressen: ved Cassini er skjoldet, dækslet og folien fra Blender, og filen fylder under 0,7 MB',
     har(start.navne, [...RUM, ...FOLIE]) && start.enkle === 0 && pc.hentet.includes('huygens.glb') && !pc.hentet.includes('huygens-lille.glb') && pc.bytes() > 3e5 && pc.bytes() < 7e5, JSON.stringify([start, pc.hentet, pc.bytes()]));
   const lys = await synlighed(s);
+  const lysest = await cassinisLys(s);
+  tjek('Cassini gløder ikke: parabolen, stangen og kroppen holder sig under gløden (0,74) fra alle sider', lysest.length === 3 && lysest.every((l) => l > 0.3 && l < 0.74), JSON.stringify(lysest));
 
   await s.evaluate(() => { F().slip(); indTil(1265); });
   const hel = await s.evaluate(() => ({ d: dele().navne, b: F().blender().rum.brændt }));

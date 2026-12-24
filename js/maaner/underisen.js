@@ -128,8 +128,9 @@ export default {
     // ---------- Cassini (trin 4): en lille sonde med parabol og magnetometerets stang, tegnet meget større end den var ----------
     const cassini = new THREE.Group();
     {
-      const metal = new THREE.MeshStandardMaterial({ color: 0xe6e8ec, metalness: 0.3, roughness: 0.5 });
-      const guld = new THREE.MeshStandardMaterial({ color: 0xc89a3a, metalness: 0.6, roughness: 0.4 });
+      // (dæmpet, så parabolen og stangen ikke gløder, de samme farver som i lavCassini i landhuygens.js)
+      const metal = new THREE.MeshStandardMaterial({ color: 0x9c9fa4, metalness: 0.3, roughness: 0.7 });
+      const guld = new THREE.MeshStandardMaterial({ color: 0xb88d35, metalness: 0.6, roughness: 0.7 });
       const s = RN * 0.12;
       const krop = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.55, s * 0.55, s * 2.2, 12), guld);
       const skål = new THREE.Mesh(new THREE.SphereGeometry(s * 1.3, 18, 8, 0, Math.PI * 2, 0, 0.75), metal);

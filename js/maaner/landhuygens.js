@@ -42,7 +42,9 @@ const N = CASSINI.clone().normalize(); // op ved stedet, hvor Huygens kommer ind
 const T1 = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), N).normalize(); // vandret, på tværs
 const T2 = new THREE.Vector3().crossVectors(N, T1).normalize();
 const SKRÅ = 0.7; // så meget kommer Huygens fra siden pr. km, den falder
-const VIL_HAVE = new URLSearchParams(location.search).get('huygens') === 'blender'; // sonden fra Blender (huygens-blender.js)
+// Alle får sonden fra Blender (huygens-blender.js). De enkle former i nedtur.js er nødløsningen, hvis den ikke kan hentes, og ?huygens=gammel viser
+// dem altid og henter intet (til at sammenligne, tests/vaerktoejer/huygens-billeder.mjs)
+const VIL_HAVE = new URLSearchParams(location.search).get('huygens') !== 'gammel';
 const SYNSVINKEL = 40; // grader lodret (samme som i scene3d.js)
 // Under faldskærmen: kameraet ser skråt ned på Huygens, så jorden kan ses bag den (og faldskærmen er med)
 const JORDEN_STEN_ID = ['stor', 'lille'];
@@ -50,10 +52,11 @@ const JORDEN_STEN = JORDEN_STEN_ID.length;
 const NED_BOKS = { hb: 2.1, hh: 2.6, mål: new THREE.Vector3(0, 1.4, 0), retning: new THREE.Vector3(0.75, 0.72, 1).normalize() };
 
 // Cassini: kroppen, parabolen og magnetometerets stang (tegnet af os, som i js/maaner/underisen.js)
+// Farverne er mørkere og mere matte end i virkeligheden, så intet når gløden (0,74-0,90): i sollyset her er det lyseste ca. 0,7. Før var det 2,1
 function lavCassini(s) {
   const g = new THREE.Group();
-  const metal = new THREE.MeshStandardMaterial({ color: 0xe6e8ec, metalness: 0.3, roughness: 0.5 });
-  const guld = new THREE.MeshStandardMaterial({ color: 0xc89a3a, metalness: 0.6, roughness: 0.4 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0x9c9fa4, metalness: 0.3, roughness: 0.7 });
+  const guld = new THREE.MeshStandardMaterial({ color: 0xb88d35, metalness: 0.6, roughness: 0.7 });
   const krop = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.55, s * 0.55, s * 2.2, 16), guld);
   const skål = new THREE.Mesh(new THREE.CylinderGeometry(s * 1.3, s * 0.45, s * 0.38, 28, 1, true), metal); // parabolen øverst
   skål.material.side = THREE.DoubleSide;
@@ -121,7 +124,7 @@ export default {
     const nedtur = lavNedtur({ vindue, kamera: verden.kamera });
     gruppe.add(nedtur.gruppe);
     hent('titan-2k.jpg', (t) => { if (aktiv) nedtur.sætKort(t); }, { farve: false, kanaler: 1, rundt: false, vendt: true });
-    // Sonden fra Blender (?huygens=blender): Den gamle er skjult, til den er hentet, og kommer frem, hvis den ikke kan hentes
+    // Sonden fra Blender: Den gamle er skjult, til den er hentet, og kommer frem, hvis den ikke kan hentes
     // Imens står tiden stille, så turen først går i gang, når sonden kan ses (også hvis man trykker "Slip Huygens" imens)
     let hentning = null;
     let fremme = true;

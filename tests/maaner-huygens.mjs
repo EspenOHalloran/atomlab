@@ -15,7 +15,7 @@ import { forløbMed } from '../js/data/forloeb/liste.js';
 const UD = billedmappe('maaner');
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
-const BLENDER = process.env.HUYGENS === 'blender' ? '&huygens=blender' : ''; // HUYGENS=blender: den samme test med sonden fra Blender
+const SONDE = process.env.HUYGENS === 'gammel' ? '&huygens=gammel' : ''; // HUYGENS=gammel: den samme test med de enkle former (nødløsningen)
 
 // ---------- Uden browser ----------
 {
@@ -40,7 +40,8 @@ const BLENDER = process.env.HUYGENS === 'blender' ? '&huygens=blender' : ''; // 
   const alt = JSON.stringify([LAND_MED_HUYGENS, SIDE, ETAPER]);
   tjek('forløbet: fire trin (slip, disen, landet, tabt), kun trin 4 har et gæt med ét rigtigt svar, Så under 160 tegn, og ingen siger "ud af disen"', LAND_MED_HUYGENS.trin.map((t) => t.id).join() === 'slip,disen,landet,tabt'
     && LAND_MED_HUYGENS.trin.every((t) => t.så.length <= 160) && LAND_MED_HUYGENS.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'tabt' && LAND_MED_HUYGENS.trin[3].gæt.valg.filter((v) => /^Ja/.test(v.svar)).length === 1 && !/ud af disen/i.test(alt) && /30 km/.test(LAND_MED_HUYGENS.trin[1].så), LAND_MED_HUYGENS.trin.map((t) => t.så.length).join());
-  tjek('siden: Kort højst tre sætninger, højst fire spørgsmål, ESA\'s credit under Billeder og Ærligt talt om spoling og tegning', SIDE.kort.split(/\.\s/).length <= 3 && SIDE.emner.length <= 4 && SIDE.billeder.includes(KREDIT) && /spolet/.test(SIDE.ærligt) && /tegnet af os/.test(SIDE.ærligt));
+  tjek('siden: Kort højst tre sætninger, højst fire spørgsmål, ESA\'s credit under Billeder, Ærligt talt om spoling, tegning og sondens fliser, og folien under For nørder', SIDE.kort.split(/\.\s/).length <= 3 && SIDE.emner.length <= 4 && SIDE.billeder.includes(KREDIT) && /spolet/.test(SIDE.ærligt) && /tegnet af os/.test(SIDE.ærligt)
+    && /ikke fundet, hvor mange fliser/.test(SIDE.ærligt) && /folie[^<]*brændte/.test(SIDE.nørd));
   const kilder = readFileSync(new URL('../billeder/solsystem/KILDER.md', import.meta.url), 'utf8');
   tjek('KILDER.md har rækkerne for Huygens\' billeder (luften og jorden) med ESA\'s standardlicens', /huygens\/luft-1477\.webp[\s\S]*PIA07234[\s\S]*standardlicens/.test(kilder) && /huygens\/jorden\.webp[^\n]*PIA07232[^\n]*standardlicens/.test(kilder));
   // M5b: kernesætning A, stenene (15 og 4 cm, 85 cm væk, inde i billedet), kanalerne, ordet metan og linket ved Titan
@@ -62,7 +63,7 @@ if (!process.argv.includes('--uden-browser')) {
   side.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text()); });
   side.on('pageerror', (e) => konsol.push(e.message));
   await side.addInitScript(() => { try { localStorage.clear(); } catch {} });
-  await side.goto(`${ADRESSE}?test${BLENDER}&forloeb=land-med-huygens#solsystem`);
+  await side.goto(`${ADRESSE}?test${SONDE}&forloeb=land-med-huygens#solsystem`);
   await side.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.kører?.() === 'land-med-huygens', null, { timeout: 60000 });
   const f = (kode, a) => side.evaluate(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a]);
   const vent = (kode, a, ms = 30000) => side.waitForFunction(([k, a]) => { const t = window.atomlabTest.solsystem.fænomen(); return new Function('t', 'a', `return (${k})(t, a)`)(t, a); }, [kode.toString(), a], { timeout: ms, polling: 100 });
@@ -236,7 +237,7 @@ if (!process.argv.includes('--uden-browser')) {
   // I laboratoriet er panelerne også væk, mens Huygens falder.
   const tlf = await browser.newPage({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true });
   tlf.on('pageerror', (e) => konsol.push(e.message));
-  await tlf.goto(`${ADRESSE}?test${BLENDER}&forloeb=land-med-huygens#solsystem`);
+  await tlf.goto(`${ADRESSE}?test${SONDE}&forloeb=land-med-huygens#solsystem`);
   await tlf.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.kører?.() === 'land-med-huygens', null, { timeout: 60000 });
   const kolonne = await tlf.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); const l = r('#solsystem .forløb-linje'), v = r('#solsystemVindue'), n = r('#solsystem .fl-næste');
     return { linje: [Math.round(l.left), Math.round(l.width)], vindue: [Math.round(v.right), Math.round(v.height)], næste: Math.round(n.bottom), rul: document.querySelector('#solsystem .forløb-linje').scrollHeight > document.querySelector('#solsystem .forløb-linje').clientHeight + 1 }; });
