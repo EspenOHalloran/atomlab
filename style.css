@@ -3423,6 +3423,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   box-shadow: 0 0 0 1.5px rgba(150, 205, 255, 0.42), 0 22px 44px -16px #000; transition: box-shadow 0.35s; }
 .verden:not(.midt) .verden-rund:hover { box-shadow: 0 0 0 2.5px rgba(160, 240, 255, 0.8), 0 22px 44px -16px #000; }
 .verden.midt .verden-rund { cursor: default; box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; }
+.karrusel:not(.trækkes) .verden.midt .verden-ture:not(:has(.løber)):active { box-shadow: 0 0 0 3px #c9fbff, 0 0 48px rgba(95, 227, 255, 0.5), 0 22px 44px -16px #000; } /* Tures vindue kan man trykke på, når det er forrest, og "Overrask mig" ikke er i gang */
+@media (hover: hover) { .karrusel:not(.trækkes) .verden.midt .verden-ture:not(:has(.løber)):hover { cursor: pointer; box-shadow: 0 0 0 3px #c9fbff, 0 0 48px rgba(95, 227, 255, 0.5), 0 22px 44px -16px #000; } }
 .verden-billede { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
 .verden-billede img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; -webkit-user-drag: none; }
 .verden-billede img.hentet { opacity: 1; }

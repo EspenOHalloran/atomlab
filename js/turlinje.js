@@ -30,11 +30,7 @@ export function lavTurlinje(valg) {
   linje.innerHTML = `<button class="tur-start"><span aria-hidden="true">▶\uFE0E</span><span class="tl-tekst" aria-live="polite"><span class="tl-hvor"></span><span class="tl-navn"></span><span class="tl-trin"></span></span></button>
     <div class="tur-stille"><button class="alle-ture-knap">Alle ture</button></div>`;
   knap = linje.querySelector('.tur-start');
-  knap.addEventListener('click', () => {
-    if (verden === 'ture' && tureVist().løber) return; // "Overrask mig" har ikke valgt endnu
-    lyd.klik();
-    åbnForløb(vist.del, vist.id);
-  });
+  knap.addEventListener('click', startTuren);
   linje.querySelector('.alle-ture-knap').addEventListener('click', () => { lyd.klik(); visTureDialog('ture'); });
   lavNulstil();
 
@@ -49,6 +45,13 @@ export function lavTurlinje(valg) {
     });
   }
   return linje;
+}
+
+// Starter turen på knappen. Også et tryk i det runde vindue, når Ture er forrest (js/karrusel.js)
+export function startTuren() {
+  if (verden === 'ture' && tureVist().løber) return; // "Overrask mig" har ikke valgt endnu
+  lyd.klik();
+  åbnForløb(vist.del, vist.id);
 }
 
 // Kaldes, når menuen vises: en tur kan være taget siden sidst
