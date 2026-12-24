@@ -26,7 +26,7 @@ page.on('console', (m) => { if (m.type() === 'error') fejl.push(m.text()); });
 if (valg.skala) { // en fast opløsning af linsens lag (som den dynamiske opløsning ville give)
   await page.route('**/js/kosmos/linse.js', async (r) => {
     const svar = await r.fetch();
-    await r.fulfill({ response: svar, body: (await svar.text()).replace('let skala = q.skala;', `let skala = ${valg.skala};`) });
+    await r.fulfill({ response: svar, body: (await svar.text()).replace('start: q.skala,', `start: ${valg.skala},`) });
   });
 }
 const t0 = Date.now();

@@ -15,6 +15,7 @@ import { grafiktrin } from '../grafiktrin.js';
 import { BUND } from '../data/tonekurve.js';
 import { KORT_GLSL } from '../data/himmelkugle.js';
 import { mælkevej } from '../stjernehimmel.js';
+import { lavLinsefart } from '../data/linsefart.js';
 import { M, ISCO, SKIVE_YDERST, FARVER, LOG_T, farvetabel } from '../data/sorthul.js';
 
 // Kvaliteten: pc og tablet. skala = opløsningen af billedet i forhold til skærmen.
@@ -27,25 +28,9 @@ export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 260, kort: 0.045, langt
 export const LINSE_KVALITET = LAV_KVALITET ? LINSE_TOUCH : LINSE_PC;
 // Kvaliteten lige nu (LINSE_KVALITET er den faste til de små lamper og forsiden)
 export const linseKvalitet = () => (!LAV_KVALITET && grafiktrin() === 'hoej' ? LINSE_HOEJ : LINSE_KVALITET);
-// Dynamisk opløsning: Programmet måler billeder i sekundet hvert sekund og skruer ned for opløsningen under 45 og op
-// igen over 56 (to sekunder i træk). Ikke i testene (?test), hvor testbrowseren altid er langsom, medmindre en test slår
-// den til. På touch er reglerne som før. På pc (rettet 24. december 2026, målt med tests/vaerktoejer/sorthul-oploesning.mjs) faldt
-// opløsningen også, når grafikkortet fulgte med: Et hak ved sceneskiftet gav 0,72, en skærm på 50 billeder/s kom aldrig op igen, og en på 30
-// (4K over et gammelt HDMI-kabel) endte på 0,4. Derfor gælder på pc:
-// - De første RO ms og de første sekunder efter nye shadere tæller ikke (nyeShadere), og et ryk over RYK ms tæller ikke.
-// - Den falder først efter to langsomme sekunder i træk.
-// - Efter det første måles grafikkortets tid for linsen alene (kan browseren det). Bruger den under LINSE_ANDEL af tiden mellem to billeder,
-//   er det ikke linsen, der er for tung, og så falder den ikke.
-// - Hjælper det ikke (billederne kommer lige så langsomt efter to fald), er det skærmen, der er langsom: Opløsningen sættes op igen, og
-//   den falder ikke mere ved den fart (skærmFart, til siden lukkes).
-// - Op igen over 56 eller ved 92 % af skærmens egen fart (takt).
+// Dynamisk opløsning (reglerne står i js/data/linsefart.js). Ikke i testene (?test), hvor testbrowseren altid er langsom, medmindre en test
+// slår den til.
 const DYNAMISK = !new URLSearchParams(location.search).has('test');
-const FPS_NED = 45;
-const FPS_OP = 56;
-const RO = 3000;
-const RYK = 500;
-const LINSE_ANDEL = 0.5;
-let skærmFart = 0; // billeder/s, som skærmen selv sætter loftet ved (0 = ikke fundet)
 
 const TIDSSKALA = ROLIG ? 3.5 : 14; // tidsenheder (M = 1 → lyset går 0,75 enhed) pr. sekund: inderkanten går rundt på ca. 5 s
 const T_INDERST = 6000; // farvetemperaturen (kelvin), hvor skiven er varmest, før rødforskydningen (se "Ærligt talt")
@@ -521,18 +506,16 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
   const gruppeInv = new THREE.Matrix4();
   const gruppeSkala = new THREE.Vector3();
   const gruppeRet = new THREE.Matrix3();
-  let skala = q.skala;
   let dynamisk = DYNAMISK;
-  const måling = { start: 0, sidst: 0, billeder: 0, gode: 0, dårlige: 0, fra: 0, korteste: [], fald: null };
-  const sætSkala = (ny, hvorfor) => {
-    globalThis.atomlabMåler?.(`Sort hul: opløsning ${skala.toFixed(2)} → ${ny.toFixed(2)} (${hvorfor})`);
-    skala = ny;
-  };
+  const fart = lavLinsefart({
+    start: q.skala, mindst: q.mindst, touch: LAV_KVALITET,
+    meld: (fra, til, hvorfor) => globalThis.atomlabMåler?.(`Sort hul: opløsning ${fra.toFixed(2)} → ${til.toFixed(2)} (${hvorfor})`),
+  });
   // Grafikkortets tid for linsen alene (EXT_disjoint_timer_query_webgl2, fx Chrome og Edge på pc). Kun mens billederne er langsomme, og kun
   // når måleren (?maal) eller grafiktrinnenes automatik ikke selv måler, for der kan kun være én måling ad gangen.
   const gpu = { ext: undefined, q: null, ms: null };
   function gpuStart(gl) {
-    if (LAV_KVALITET || !dynamisk || !måling.dårlige) { gpu.ms = null; return false; }
+    if (!dynamisk || !fart.vilHaveGpu()) { gpu.ms = null; return false; }
     if (gpu.ext === undefined) gpu.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     if (!gpu.ext) return false;
     if (gpu.q) {
@@ -546,52 +529,12 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
     gl.beginQuery(gpu.ext.TIME_ELAPSED_EXT, gpu.q);
     return true;
   }
-  // Måler den rigtige tid mellem billederne (ikke fænomenets ur, for det handler om, hvor hurtigt grafikkortet er)
-  function målFart() {
-    const nu = performance.now();
-    const siden = nu - måling.sidst;
-    måling.sidst = nu;
-    const forfra = () => { måling.start = nu; måling.billeder = 0; måling.korteste.length = 0; };
-    if (siden > 3000) { // første billede eller en pause (fx en skjult fane): start forfra
-      måling.fra = nu + (LAV_KVALITET ? 0 : RO);
-      måling.dårlige = 0;
-      return forfra();
-    }
-    if (!LAV_KVALITET && (nu < måling.fra || siden > RYK || nyeShadere(nu))) return forfra();
-    måling.billeder++;
-    måling.korteste.push(siden);
-    if (nu - måling.start < 1000) return;
-    const fps = (måling.billeder * 1000) / (nu - måling.start);
-    const takt = 1000 / måling.korteste.sort((a, b) => a - b)[Math.floor(måling.korteste.length / 4)];
-    const op = LAV_KVALITET ? FPS_OP : Math.min(FPS_OP, 0.92 * takt);
-    const tekst = `${fps.toFixed(0)} billeder/s`;
-    forfra();
-    if (fps < FPS_NED && !(skærmFart && fps > 0.9 * skærmFart)) {
-      måling.gode = 0;
-      if (skala <= q.mindst || (!LAV_KVALITET && ++måling.dårlige < 2)) return;
-      if (gpu.ms !== null && gpu.ms < (LINSE_ANDEL * 1000) / fps) return; // (linsen er ikke det, der er langsomt)
-      måling.dårlige = 1; // (når den først falder, er ét langsomt sekund mere nok)
-      const f = måling.fald ??= { fps, skala, antal: 0 };
-      if (!LAV_KVALITET && f.antal >= 2 && fps < 1.08 * f.fps) {
-        skærmFart = fps;
-        måling.fald = null;
-        return sætSkala(f.skala, `det hjalp ikke, skærmen kører ${tekst}`);
-      }
-      f.antal++;
-      return sætSkala(Math.max(q.mindst, skala * 0.85), tekst);
-    }
-    måling.dårlige = 0;
-    måling.fald = null;
-    if (fps > op && skala < q.skala) {
-      if (++måling.gode >= 2) {
-        måling.gode = 0;
-        sætSkala(Math.min(q.skala, skala * 1.1), tekst);
-      }
-    } else måling.gode = 0;
-  }
 
   flade.onBeforeRender = (renderer, scene, kamera) => {
-    if (dynamisk) målFart();
+    // Den rigtige tid mellem billederne (ikke fænomenets ur, for det handler om, hvor hurtigt grafikkortet er)
+    const nu = performance.now();
+    if (dynamisk) fart.billede(nu, { ro: nyeShadere(nu), gpuMs: gpu.ms });
+    const skala = fart.skala();
     // Billedet tegnes i et lag for sig, i den opløsning, der passer til skærmen og kvaliteten
     const mål = renderer.getRenderTarget();
     if (mål) størrelse.set(mål.width, mål.height);
@@ -646,7 +589,7 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
       linseMat.uniforms.uTid.value = tid * TIDSSKALA;
       linseMat.uniforms.uLys.value = lysere;
     },
-    skala: () => skala,
+    skala: fart.skala,
     dynamisk: (til) => { dynamisk = til; }, // til tests
     fjern() {
       lag.dispose();
