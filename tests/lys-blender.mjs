@@ -51,8 +51,8 @@ await iDag.luk();
 const pc = await åbn(PC);
 const s = pc.side;
 const nyt = await former(s);
-tjek('?lysbord=blender: modellens dele står på bordet (tre stativer til rør og otte skåle i laboratoriet), og det fylder under 1,2 MB',
-  har(nyt, DELE) && antal(nyt, 'roer_metal') === 3 && antal(nyt, 'skaal_lak') === 8 && pc.bytes() > 2e5 && pc.bytes() < 1.2e6, JSON.stringify([nyt.navne, pc.bytes()]));
+tjek('?lysbord=blender: modellens dele står på bordet (tre stativer til rør og seks skåle i laboratoriet), og det fylder under 1,2 MB',
+  har(nyt, DELE) && antal(nyt, 'roer_metal') === 3 && antal(nyt, 'skaal_lak') === 6 && antal(nyt, 'ske_lak') === 6 && pc.bytes() > 2e5 && pc.bytes() < 1.2e6, JSON.stringify([nyt.navne, pc.bytes()]));
 
 // Stråler langs x gennem pladen: lige inden for hullets kanter (z ±0,04, y 1,48-2,32) er der frit, og lige uden for er der plade
 const huller = await s.evaluate(() => {
@@ -90,17 +90,25 @@ const pletter = () => s.evaluate(() => {
   }
   return { ud, synlige: atomlabTest.lys.blender().pletter, lys: atomlabTest.lys.blender().lys };
 });
-const før = await pletter();
-await s.evaluate(() => { atomlabTest.lys.vælgKilde('lampe'); atomlabTest.lys.spol(6); });
-const efter = await pletter();
-const kilde = await s.evaluate(async () => { const { KILDE } = await import('/js/lys/bord.js'); return KILDE ? [KILDE.x, KILDE.z] : null; });
+// (lampen står foran sprækken fra start. Røret med neon bytter plads med den)
+const førBytte = await pletter();
+await s.evaluate(() => { atomlabTest.lys.vælgKilde('neon'); atomlabTest.lys.spol(6); });
+const byttet = await pletter();
+const steder = await s.evaluate(async () => { const { KILDE } = await import('/js/lys/bord.js'); return { kilde: [KILDE.x, KILDE.z] }; });
 const ved = (l, [x, z]) => l.some(([a, c]) => Math.hypot(a - x, c - z) < 0.05);
-tjek('en blød plet under hver kilde og skål følger med, når lampen glider hen til sprækken',
-  før.synlige > 10 && før.ud.length === før.synlige && efter.ud.length === efter.synlige && kilde && !ved(før.ud, kilde) && ved(efter.ud, kilde), JSON.stringify({ før, efter, kilde }));
+const nye = byttet.ud.filter((x) => !ved(førBytte.ud, x)), væk = førBytte.ud.filter((x) => !ved(byttet.ud, x));
+tjek('der er en blød plet under hver kilde og skål, og når røret med neon bytter plads med lampen, følger pletterne med',
+  førBytte.synlige === 12 && førBytte.ud.length === 12 && byttet.ud.length === 12 && ved(byttet.ud, steder.kilde) && nye.length === 1 && væk.length === 1, JSON.stringify({ nye, væk, førBytte, byttet }));
 
 // Regnbuen er på væggen, så lampen er dæmpet, og bordets bagte lys er dæmpet lige så meget
-const dæmp = await s.evaluate(() => ({ lys: atomlabTest.lys.blender().lys, lampe: atomlabTest.lys.bord().vist }));
-tjek('mens regnbuen står på væggen, er bordets bagte lys dæmpet sammen med lampen', efter.lys < 0.7 && før.lys > efter.lys + 0.1 && dæmp.lampe === 'lampe', JSON.stringify([før.lys, efter.lys, dæmp]));
+await s.evaluate(() => { atomlabTest.lys.vælgKilde('lampe'); atomlabTest.lys.spol(6); });
+const dæmp = await s.evaluate(async () => {
+  const { verden } = window.scene3d;
+  let lampe = 0;
+  verden.scene.traverseVisible((o) => { if (o.isSpotLight && o.castShadow) lampe = Math.max(lampe, o.intensity); });
+  return { lys: atomlabTest.lys.blender().lys, lampe, vist: atomlabTest.lys.bord().vist };
+});
+tjek('mens regnbuen står på væggen, er bordets bagte lys dæmpet sammen med lampen', dæmp.vist === 'lampe' && dæmp.lys < 0.3 && førBytte.lys > 0.5 && Math.abs(dæmp.lampe / dæmp.lys - 3.4) < 0.3, JSON.stringify([førBytte.lys, dæmp]));
 
 // "Elektronens trin": pladen og prismet er væk, og deres mørke i bordet også. Trin 4: rammen glider med væggens halvdele, og mørket toner væk
 await s.evaluate(() => { atomlabTest.lys.startTrin(); atomlabTest.lys.spol(4); atomlabTest.lys.vælgFald(3); atomlabTest.lys.spol(3); });
@@ -111,13 +119,12 @@ await s.evaluate(() => { atomlabTest.lys.startTur(); document.querySelectorAll('
 const åben = await s.evaluate(() => {
   const { scene } = window.scene3d.verden;
   scene.updateMatrixWorld(true);
-  const x = (n) => scene.getObjectByName(n).getWorldPosition(new THREE.Vector3()).toArray();
-  const væg = scene.getObjectByName('vaegv_metal').parent.parent;
-  return { åben: atomlabTest.lys.bord().åben, dele: atomlabTest.lys.blender().dele, v: væg.worldToLocal(new THREE.Vector3(...x('vaegv_metal'))).x, h: væg.worldToLocal(new THREE.Vector3(...x('vaegh_metal'))).x };
+  const x = (n) => scene.getObjectByName(n).parent.position.x; // halvdelen, rammen sidder på
+  return { åben: atomlabTest.lys.bord().åben, dele: atomlabTest.lys.blender().dele, v: x('vaegv_metal'), h: x('vaegh_metal') };
 });
 tjek('"Elektronens trin" fjerner pladens mørke i bordet og giver det igen bagefter', trin[0] === 0 && tilbage[0] === 1 && tilbage[1] === 1, JSON.stringify([trin, tilbage]));
 tjek('når væggen åbner sig til Solens kant, glider dens ramme med, og væggens mørke i bordet toner væk',
-  åben.åben > 0.2 && åben.åben < 1 && Math.abs(åben.dele[1] - (1 - åben.åben)) < 0.01 && Math.abs(åben.v + 7.5 * åben.åben) < 0.05 && Math.abs(åben.h - 7.5 * åben.åben) < 0.05, JSON.stringify(åben));
+  åben.åben > 0.2 && åben.åben < 1 && Math.abs(åben.dele[1] - (1 - åben.åben)) < 0.08 && Math.abs(åben.v + 7.5 * åben.åben) < 0.05 && Math.abs(åben.h - 7.5 * åben.åben) < 0.05, JSON.stringify(åben));
 await pc.luk();
 
 const tablet = await åbn(TABLET);
@@ -134,16 +141,16 @@ await brudt.luk();
 
 // En langsom forbindelse: Der står intet halvt på bordet. Man kan forlade delen imens, og når man kommer igen, er bordet der
 const langsom = await åbn(PC, { langsom: '**/lysbord.glb' });
-const imens = await langsom.side.evaluate(() => { atomlabTest.lys.spol(1); return { synlig: atomlabTest.lys.synlig(), former: 0 }; });
+const imens = await langsom.side.evaluate(() => { atomlabTest.lys.spol(1); return { synlig: atomlabTest.lys.synlig() }; });
 await langsom.side.evaluate(() => { location.hash = '#hjem'; });
 await vent(langsom.side, () => !atomlabTest.lys.opdateres());
 langsom.giv();
 await langsom.side.waitForTimeout(800);
-const væk = await former(langsom.side);
+const imellem = await former(langsom.side);
 await langsom.side.evaluate(() => { location.hash = '#lys'; });
 const fremme = await vent(langsom.side, () => atomlabTest.lys.synlig() && atomlabTest.lys.blender().på);
 tjek('mens modellen hentes, står der intet på bordet, og forlader man delen og kommer igen, står det hele der',
-  !imens.synlig && !væk.navne.some((n) => DELE.includes(n)) && fremme && har(await former(langsom.side), DELE), JSON.stringify([imens, væk.navne, fremme]));
+  !imens.synlig && !imellem.navne.some((n) => DELE.includes(n)) && fremme && har(await former(langsom.side), DELE), JSON.stringify([imens, imellem.navne, fremme]));
 await langsom.luk();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));

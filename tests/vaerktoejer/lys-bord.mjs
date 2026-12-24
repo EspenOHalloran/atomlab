@@ -28,7 +28,7 @@ const SCENER = {
   trin1: { trin: 1, gør: (l) => l.vælgSalt('lithium'), s: 4 },
   trin2: { trin: 2, gør: () => {}, s: 6 },
   trin3: { trin: 3, gør: (l) => { l.vælgSalt('lithium'); l.spol(5); l.vælgKilde('roer'); }, s: 6, nm: 656 },
-  aaben: { trin: 4, gør: () => {}, s: 0.9 }, // væggen er på vej fra hinanden
+  aaben: { trin: 4, frys: true, gør: () => {}, s: 0.6, kamera: [[-3.4, 5.6, 7.5], [2.6, 1.4, -3.4]] }, // væggen er på vej fra hinanden (frys: uret står stille)
   sol: { trin: 4, gør: (l) => l.lægKode('hydrogen'), s: 6 },
   udf: { gør: (l) => { l.vælgSalt('lithium'); l.spol(5); l.startUdf('blanding'); l.vælgSalt('blandet'); }, s: 6 },
   trappe: { gør: (l) => { l.startTrin(); l.spol(4); l.vælgFald(3); }, s: 7.5 },
@@ -51,10 +51,11 @@ async function tag(ekstra, kameraer = {}) {
     await p.goto(`${ADRESSE}/?test${ekstra}&scene=${navn}#lys`);
     await p.waitForFunction(() => atomlabTest.lys?.synlig(), null, { polling: 200 });
     if (s.trin) await p.evaluate((n) => { atomlabTest.lys.startTur(); if (n > 1) document.querySelectorAll('#lys .fl-prik')[n - 1].click(); }, s.trin);
+    if (s.frys) await p.evaluate(async () => (await import('/js/scene3d.js')).verden.renderer.setAnimationLoop(null));
     await p.waitForTimeout(800);
     await p.evaluate(([gør, sek]) => { (0, eval)(gør)(atomlabTest.lys); atomlabTest.lys.spol(sek); }, [s.gør.toString(), s.s]);
-    if (navn !== 'aaben') await p.waitForTimeout(1500);
-    await p.waitForFunction(async () => !(await import('/js/scene3d.js')).fokusKører(), null, { polling: 200, timeout: 20000 }).catch(() => {});
+    if (!s.frys) await p.waitForTimeout(1500);
+    if (!s.frys) await p.waitForFunction(async () => !(await import('/js/scene3d.js')).fokusKører(), null, { polling: 200, timeout: 20000 }).catch(() => {});
     const tal = await p.evaluate(async ({ sted, tæt, nm }) => {
       const { verden } = await import('/js/scene3d.js');
       const { vægPunkt } = await import('/js/lys/bord.js');
