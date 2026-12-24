@@ -1,6 +1,6 @@
 # Drejebog: Niels Bohr, det umulige atom
 
-*Opus' udkast 23. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Bohr" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), jeres go samme dag, med uenigheden med Einstein og brevene). På hylden står den efter Einstein (1905). Bygges med `js/bog.js` som [Ørsteds bog](drejebog-oersted.md). Faktagrundlaget er [fakta-videnskabsfolk/bohr.md](fakta-videnskabsfolk/bohr.md) (kaldes "faktafilen"). Intet er bygget, og valgene i afsnit 16 er **ubesvarede**. **Mangler original:** brevene på tysk (mærket nedenfor).*
+*Opus' udkast 23. december 2026, **lavet af Opus xhigh i stedet for Fable** (bogen "Bohr" i [plan-videnskabsfolk.md](plan-videnskabsfolk.md), jeres go samme dag, med uenigheden med Einstein og brevene). På hylden står den efter Einstein (1905). Bygges med `js/bog.js` som [Ørsteds bog](drejebog-oersted.md). Faktagrundlaget er [fakta-videnskabsfolk/bohr.md](fakta-videnskabsfolk/bohr.md) (kaldes "faktafilen"). B1 er bygget (24. december 2026), og valgene i afsnit 16 er besvaret. **Mangler original:** brevene på tysk (mærket nedenfor).*
 
 **Det, de to andre dele ikke giver:** "Elektronens trin" (Lys og farver) *viser* trinene, og "Atomets toner" (Kvantefysik) *forklarer* dem. Bogen handler om det, der kom først: en regel uden forklaring. Man prøver selv tre regler, som Bohr måtte, og ser, hvilken der passer med lyset.
 
@@ -40,7 +40,7 @@ Titlen er **"Det umulige atom"**. Den siger problemet og ikke svaret (A6).
 - **Fortælleren** taler i nutid og tredje person. Ingen opdigtede citater. Bohrs egne ord er korte, på engelsk og med vores oversættelse.
 
 ## 4. Opslag 1: Forsiden
-- **Bogteksten** (stort forbogstav): "**Danmark, 1913.** Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom falde sammen med det samme. Bohr kan ikke lade det ligge." *(B1 tjekker "To år før".)*
+- **Bogteksten** (stort forbogstav): "**Danmark, 1913.** Niels Bohr er 27 år. To år før har Ernest Rutherford vist, at et atom har en lille, tung kerne med elektroner omkring. Men der er et problem: Efter alle kendte regler burde sådan et atom falde sammen med det samme. Bohr kan ikke lade det ligge." *("To år før" er tjekket i B1: Rutherfords kerne er fra maj 1911.)*
 - **Vignetten:** en kerne og en elektron på en ring, tegnet som en figur i et tidsskrift (stille, bred og lav). Ingen spiral, den er første wow.
 - **Portrættet:** Småt: "Niels Bohr · 1885-1962" og "Fotografi fra omkring 1922, det år han fik Nobelprisen."
 
@@ -208,8 +208,8 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket til drejebogen (23. dec
 
 | Trin | Hvad | Filer | Testene ser efter |
 |---|---|---|---|
-| [ ] **B1 Forsiden** (lille, [prompten](prompt-bohr-2.md)) | Omslaget, portrættet, vignetten, hylden med otte bøger | `js/data/opdagelser.js` (`bohr`, og et `spørgsmål` til Lehmann), ny `js/data/opdagelser/bohr.js`, `js/bog.js` (vignetten), Opdagelsernes blok i `style.css`, `lav_portraet.py`, `bohr.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med otte bøger, ryggens farve, teksten røber ikke reglen |
-| [ ] **B2 Turen, trin 1-2** (mellem) | Spiralen, lysets bånd og røret (wow 1) | Ny `js/bog/bohr.js`, ny `js/data/forloeb/bohr.js`, `liste.js`, `js/data/opdagelser/bohr.js` | Node: farven ved hver afstand. Browser: tryk, `ROLIG` |
+| [x] **B1 Forsiden** (lavet 24. december 2026, [koden](kode/opdagelser-bohr.md)) | Omslaget, portrættet, vignetten, hylden med otte bøger | `js/data/opdagelser.js` (`bohr`, og et `spørgsmål` til Lehmann), ny `js/data/opdagelser/bohr.js`, `js/bog.js` (vignetten), Opdagelsernes blok i `style.css`, `lav_portraet.py`, `bohr.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med otte bøger, ryggens farve, teksten røber ikke reglen |
+| [ ] **B2 Turen, trin 1-2** (mellem, [prompten](prompt-bohr-3.md)) | Spiralen, lysets bånd og røret (wow 1) | Ny `js/bog/bohr.js`, ny `js/data/forloeb/bohr.js`, `liste.js`, `js/data/opdagelser/bohr.js` | Node: farven ved hver afstand. Browser: tryk, `ROLIG` |
 | [ ] **B3 Reglen** (mellem) | Trin 3, "Det så du" og laboratoriet | De samme | Node: kun én regel giver fire streger. Browser: kortene, telefon på langs |
 | [ ] **B4 Stjernens streger** (mellem) | Gåden | Ny `js/bog/bohr-gaade.js` | Node: hver anden streg passer, og kun ét atom giver alle fem. Browser: træk og tastatur |
 | [ ] **B5 Vennen, der sagde nej** (mellem) | Fotoet, de fire årstal og valget | Ny `js/bog/bohr-ven.js`, `bohr-einstein.webp`, `KILDER.md` | Fotoet hentes først her, valget gemmes ikke, videre uden valg |
