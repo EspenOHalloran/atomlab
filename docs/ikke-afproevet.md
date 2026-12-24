@@ -431,3 +431,9 @@
   - *Gør:* Ved landingsstedet: Tryk på "📷 Roverens foto", så I ser den tegnede jord, og kig ned mod jorden. Tryk "Nulstil" i måleren, drej lidt frem og tilbage i 10 s, og tryk "Kopiér". Gør det samme ved randen. Slå fotoet til igen, og sammenlign.
   - *Se efter:* Ligner jorden fotoet? Hakker det, når I drejer? Er noget helt sort eller mærkeligt? Lad dagen gå med ▶: Springer stenenes skygger?
   - *Godt nok:* Mindst 45 billeder/s på Tab A11, og pc'en som før.
+- **85. Curies tur, skuffen og måleren (Tab A11 begge veje, ca. 5 min, gerne med jeres søn):** *Status prøve. Se først [måleren](curie/trin-2-maaleren.jpg). Turen har to af sine tre trin, og den siger selv, at delen om stenen er på vej.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser. Tag Curies bog på hylden, og tryk "Begynd".
+  - *Gør:* Læg pladen i væsken med fingeren. Mål så de tre pulvere: ét ved at trække i loddet, ét ved at holde på "Sænk loddet", og ét, hvor I med vilje trækker alt for hurtigt.
+  - *Se efter:* Føles loddet let at styre, eller driller det? Er det tydeligt, at lyspletten skal blive på nul? Ligner billedet på pladen saltet? Kan skriften i tegningen læses på højkant?
+  - *Spørg bagefter:* Hvad kom der på pladen, og hvorfor? Hvad gav det største tal? (Billedet af saltet, for det stråler også i mørke. Rent uran.)
+  - *Godt nok:* Alle tre tal kommer uden hjælp fra jer, og han kan sige, at mere uran giver mere stråling.

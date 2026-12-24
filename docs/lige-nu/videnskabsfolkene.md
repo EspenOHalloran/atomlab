@@ -6,7 +6,7 @@
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (24. december 2026): Curie C2, turens trin 1-2** ([koden](../kode/opdagelser-curie.md), Opus xhigh). Man fremkalder Becquerels plade og ser billedet vokse frem ([billede](../curie/trin-1-pladen.jpg)), og man måler tre pulvere med Maries lod ([billede](../curie/trin-2-maaleren.jpg)). Loddet er prøvet med ni slags hænder på en lille skærm, og alle får det rigtige tal på 3-5 sekunder. Turen siger ærligt, at delen om stenen er på vej. Status prøve (Ikke afprøvet nr. NR).
+**Senest lavet (24. december 2026): Curie C2, turens trin 1-2** ([koden](../kode/opdagelser-curie.md), Opus xhigh). Man fremkalder Becquerels plade og ser billedet vokse frem ([billede](../curie/trin-1-pladen.jpg)), og man måler tre pulvere med Maries lod ([billede](../curie/trin-2-maaleren.jpg)). Loddet er prøvet med ni slags hænder på en lille skærm, og alle får det rigtige tal på 3-5 sekunder. Turen siger ærligt, at delen om stenen er på vej. Status prøve (Ikke afprøvet nr. 85).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
