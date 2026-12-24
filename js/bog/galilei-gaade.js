@@ -497,7 +497,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   function billede(t) {
     ramme = 0;
     if (!levende || !mål || gg.hidden) return;
-    const dt = sidst ? Math.min(0.25, (t - sidst) / 1000) : 0;
+    const dt = sidst ? Math.min(0.25, Math.max(0, t - sidst) / 1000) : 0;
     sidst = t;
     ur += dt;
     let igen = skridt(dt);
