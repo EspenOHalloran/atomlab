@@ -12,12 +12,12 @@
 // sig), som skjules, mens landskabet vises.
 
 import * as THREE from 'three';
-import { LAV_KVALITET, TEST_HURTIG } from '../scene3d.js';
+import { LAV_KVALITET } from '../scene3d.js';
 import { lokalt } from '../data/maaner/staamaaner.js';
 import { LUFT_GLSL } from './titanverden.js';
 import { TITAN_UDE_GLSL } from '../solsystem/atmosfaere.js';
 
-const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
+export const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
 // Pr. måne: kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js), isens lysstyrke (som uIs i isverden.js)
 // og kappens vinkel (hullet under landskabet, lidt mindre end nettets rækkevidde)
 export const MÅNE_KLODE = {
@@ -150,7 +150,7 @@ const fragment = (sne, kortSkala) => /* glsl */ `
 
 // st: stedet (fra STEDER). R: månens radius (km). Giver gruppen (i stedets retninger) og det, staamaaner.js styrer.
 export function lavMåneklode({ st, R }) {
-  const seg = TEST_HURTIG ? 64 : LAV_KVALITET ? 112 : 192;
+  const seg = LAV_KVALITET ? 112 : 192; // (også i testene: med 64 er kloden op til en halv km kantet, og skiftPrøve måler kanterne)
   const MK = MÅNE_KLODE[st.måne];
   const u = {
     tKort: { value: null }, uHarKort: { value: 0 }, uSrgb: { value: 0 },

@@ -1760,9 +1760,10 @@ export default {
           const b = læs();
           const billedeB = billeder ? r.domElement.toDataURL() : null;
           land.gruppe.visible = før; klode.visKappe(!før);
-          let sum = 0, maks = 0;
-          a.forEach((p, k) => { const d = (Math.abs(p[0] - b[k][0]) + Math.abs(p[1] - b[k][1]) + Math.abs(p[2] - b[k][2])) / 3; sum += d; maks = Math.max(maks, d); });
-          return { forskel: punkter.length ? sum / punkter.length : 0, maks, antal: punkter.length, km: højdeNu, ...(billeder ? { billedeA, billedeB } : {}) };
+          const alle = a.map((p, k) => (Math.abs(p[0] - b[k][0]) + Math.abs(p[1] - b[k][1]) + Math.abs(p[2] - b[k][2])) / 3).sort((x, y) => x - y);
+          const sum = alle.reduce((x, y) => x + y, 0), maks = alle.at(-1) ?? 0;
+          // (p90: ni ud af ti punkter er under. Den største er ét tilfældigt punkt på en fin streg)
+          return { forskel: punkter.length ? sum / punkter.length : 0, p90: alle[Math.floor(alle.length * 0.9)] ?? 0, maks, antal: punkter.length, km: højdeNu, ...(billeder ? { billedeA, billedeB } : {}) };
         },
         // Stil flyvningen ned på et bestemt sted (0-1) og hold den dér (til billeder af nedstigningen)
         flyvTil: (s) => { if (tilstand === 'kredsløb') land1(); if (flyvning) { flyvning.t = s; flyvning.T = 1e9; } },

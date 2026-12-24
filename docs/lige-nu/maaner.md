@@ -9,12 +9,13 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**24. december 2026: Alle får Huygens-sonden fra Blender** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle").
-- **Skiftet:** Uden noget i adressen er det den nye sonde. `?huygens=gammel` viser de enkle former, som også er nødløsningen, hvis filen ikke kan hentes.
-- **Cassini gløder ikke længere,** hverken her eller i "Under isen": Farverne er mørkere og mere matte. Før og efter: [billedet](../blender-proeve/huygens-cassini.jpg).
-- **Et langsomt net:** Kommer modul og fil ikke på 6 sekunder, vises den gamle sonde. Før kunne "Næste ›" gå videre til trin 2 uden en sonde.
-- **Teksterne:** "Ærligt talt" siger, at antallet af fliser og skjoldets og dækslets farver er vores gæt. "For nørder" siger, at folien brændte og blev revet af (ESA).
-- Dommen og tallene: [plan-grafisk-loeft.md](../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../kode/maaner-huygens.md).
+**24. december 2026: Skiftet mellem kloden og landskabet i "Stå på månerne"** (det åbne punkt fra 22. december er lukket). Før og efter: [billedet](../skitser/maane-skiftet-24dec.jpg).
+- **Svaret:** På Enceladus var der et lille spring, og det var det samme ved alle klokkeslæt, også ved ankomsten. Lys og farve var ens, men de fine streger flyttede sig ca. en kvart pixel i ét billede, mens kameraet næsten stod stille. Tydeligst ved kanten af en revne. På Europa var der næsten intet at se.
+- **Årsagen:** Landskabet ligger op til ca. en halv km over klodens kugle, og kloden ses skråt. **Rettet:** Det ligger nu på kuglen, når det slås til, og rejser sig i løbet af de første sekunder.
+- **Målt som på skærmen** (pixel, der ændrer sig over 8 af 255): Enceladus på pc ca. 3.600 → 380 og på tablet ca. 3.500 → 860, Europa 4-12 → 0. Op i kredsløb er det som ned. Tallene: [maaner-enceladus.md](../kode/maaner-enceladus.md).
+- **Tests:** alle 48 berørte tests består. `maaner-staa` har fået to tjek, som fejler uden rettelsen.
+- **Ikke afprøvet:** på en rigtig skærm. Målt i testbrowseren uden grafikkort.
+- **Set, ikke rettet:** På Enceladus forsvinder den gule ring i ét hug, når man trykker på den, for landskabet dækker den. På Europa toner den ud. Forslag: lad landskabet tegne ringen, mens den toner ud (lille opgave, kræver et go).
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
