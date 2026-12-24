@@ -55,6 +55,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Blender: modeller og bagt lys](erfaringer/blender.md) | Prøven med Ørsteds bord: Blender i skyen, rummet, messingen spejler, lyset delt i tre, lettere model til tabletten, alfa i WebP, og lys, der er bagt som nul. |
 | [Gas og tåger i en shader](erfaringer/gas-i-shader.md) | Supernovaens sky: tråde i et kort, der tegnes én gang, skaller, huller, dybde og loft over lyset. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
+- [Det sorte hul i 4K](erfaringer/sorthul-4k.md): dynamisk opløsning på et fjernsyn, fine tråde uden flimmer og et kunstigt ur til målinger.
 | [Himlen fra rigtige data](erfaringer/himlen.md) | Stjernerne og Mælkevejen: akserne byttet to gange, spejlvendt himmel, vilkårene for Hipparcos og årstider på Mars. |
 | [Glødende baggrunde og glimt](erfaringer/plasma.md) | Plasmaet i Stjerneovnen: hvorfor lyst plasma ligner marmor, gløden på touch, tydelighed målt som farveforskel, og lamper, der lyser på røde og grå kugler. Solens korona og buer, og cellestøj med 8 naboer. |
 | [Navigation og stien](erfaringer/navigation.md) | Stien i toplinjen ("Man kan altid se, hvor man er"): hvad der skjuler den, to linjer inden for knappernes højde, telefon på højkant. Hylden i Opdagelserne på en lille telefon, når en bog bygges. |
