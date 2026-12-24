@@ -73,6 +73,11 @@
 - **Hvad:** Brugeren spurgte: "Hvad er det for noget lys elektronen udsender? Kan jeg se det med det blåtte øje?" Svaret står kun i "Om Bohr" (`js/data/opdagelser/bohr.js:447`).
 - **Rettelse, sagt ja til:** en kort linje i trinet, fx "Kun noget af lyset kan ses. Resten er usynligt for øjet." Den må ikke røbe svaret på gættet, så sæt den i `så` eller `mere`. Tjek, at den passer på lave skærme.
 
+### 13. "Men du er her endnu!" er ikke til at forstå (brugerens spørgsmål, 24. december 2026)
+- **Hvor:** `js/data/forloeb/bohr.js:49`, svaret efter faldet.
+- **Hvad:** Brugeren spurgte, hvad det betyder. Mellemleddet mangler: Du er lavet af atomer, så hvis de faldt sammen, fandtes du ikke.
+- **Forslag (ikke godkendt endnu):** "Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert!" Tjek pladsen på lave skærme.
+
 ## Tjekket, og det holdt
 - **Citaterne fra 1913** (s. 4, 7 og 10) står ord for ord i den maskinlæste tekst fra archive.org. Det er samme skanning, som faktafilen bruger, for Project Gutenberg og to universiteters kopier var lukket. Bohr skriver også selv, at forskellen til det målte tal er inden for målingernes usikkerhed (turens "ca. 6 %").
 - **Regnestykkerne** er kørt igen: hydrogens fire streger (656,3, 486,1, 434,0 og 410,2 nm), stjernens fem, hvilke atomer der passer i gåden (3, 0 og 5 streger), farverne under faldet (rødt ved ca. 6,2 og violet ved ca. 4,1 Bohr-radier), og at Bohr ramte grundstof 1-6 og ingen af 7-11.
