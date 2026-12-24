@@ -7,7 +7,7 @@ const STR = { pc: [1440, 900], tablet: [1280, 800], tablethoej: [800, 1280], hoe
 const br = await chromium.launch({ args: ARGS });
 await Promise.all(Object.entries(STR).filter(([n]) => !valgte || valgte.split(',').includes(n)).map(async ([navn, [width, height]]) => {
   const t = navn !== 'pc', p = await (await br.newContext({ viewport: { width, height }, hasTouch: t, isMobile: t })).newPage();
-  p.on('pageerror', (e) => console.log('FEJL', navn, e.message));
+  p.on('pageerror', (e) => console.log('FEJL', navn, e.stack.split('\n').slice(0, 4).join(' | ')));
   await p.goto(`${ADRESSE}?test#opdagelser`);
   await p.waitForFunction(() => window.atomlabTest?.opdagelser?.åbn, null, { timeout: 60000, polling: 100 });
   await p.evaluate(async () => { await atomlabTest.opdagelser.åbn('curie'); atomlabTest.opdagelser.bladr(1); });

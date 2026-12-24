@@ -493,9 +493,13 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
 // regnet af formlen, alle hænder får det rigtige tal, og teksterne røber hverken stenens tal, hendes egen sten eller svaret
 {
   const b = bogMed('curie'), t = await b.tekster(), fl = forløbMed(b.forløb), fejlC = [];
-  if (t.PRØVER.map((p) => p.tal).join() !== '7,18,24' || t.RENT_URAN !== 24) fejlC.push('tallene');
-  const vægt = { U: 238.03, N: 14.007, O: 15.999, H: 1.008 };
+  if (t.TURENS.map((p) => p.tal).join() !== '7,18,24' || t.RENT_URAN !== 24) fejlC.push('tallene');
+  // Laboratoriet (C3 del 2): de 12 tal fra tabellen
+  const tabel = { uransalt: 7, uransyre: 6, uranoxid: 18, sortoxid: 27, uran: 24, 'thorium-tyndt': 22, 'thorium-tykt': 53, 'begblende-de': 83, 'begblende-cz': 67, 'begblende-en': 16, 'sten-bjerg': t.STEN_BJERG, 'sten-egen': t.STEN_EGEN };
+  if (JSON.stringify(Object.fromEntries(t.PRØVER.map((p) => [p.id, p.tal]))) !== JSON.stringify(tabel)) fejlC.push('de 12 tal');
+  const vægt = { U: 238.03, N: 14.007, O: 15.999, H: 1.008, Th: 232.04, Cu: 63.546, P: 30.974 };
   for (const p of t.PRØVER) {
+    if (!p.formel) { if (p.uran !== null) fejlC.push(`${p.id}: en cirkel uden en formel`); continue; }
     const del = p.formel.U * vægt.U / Object.entries(p.formel).reduce((n, [s, a]) => n + a * vægt[s], 0);
     if (Math.abs(del - p.uran) > 0.002) fejlC.push(`${p.id}: ${del.toFixed(3)} uran`);
   }
@@ -509,19 +513,19 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const tider = [];
   for (const p of t.PRØVER) {
     for (const [navn, hånd] of Object.entries(hænder)) {
-      const m = t.nyMåling(p.tal);
+      const v = t.lodVægt(p.tal), m = t.nyMåling(p.tal, v);
       let s = 0;
       for (; s < 20 && !m.låst; s += 0.02) t.målSkridt(m, 0.02, hånd(m, s));
       tider.push(s);
-      if (!m.låst || m.d !== p.tal || s > 9) fejlC.push(`${navn}, ${p.id}: ${m.låst ? s.toFixed(1) : 'aldrig'}`);
+      if (!m.låst || m.d * v !== p.tal || m.d > 27 || s > 9) fejlC.push(`${navn}, ${p.id}: ${m.låst ? s.toFixed(1) : 'aldrig'}`);
     }
-    const m = t.nyMåling(p.tal);
+    const m = t.nyMåling(p.tal, t.lodVægt(p.tal));
     for (let s = 0; s < 20; s += 0.02) t.målSkridt(m, 0.02, null);
     if (m.låst || Math.abs(m.x - t.KANT) > 0.01) fejlC.push(`${p.id}: låser uden en hånd`);
   }
-  tjek('Curies måler: tallene er tabellens (7, 18 og 24), uranets del er regnet af formlen, og syv slags hænder får alle det rigtige tal på højst 9 sekunder, men uden en hånd bliver pletten ude ved kanten', !fejlC.length, fejlC.join('; ') || `${Math.min(...tider).toFixed(1)}-${Math.max(...tider).toFixed(1)} s`);
+  tjek('Curies måler: turens tal (7, 18 og 24) og laboratoriets 12 er tabellens, uranets del er regnet af formlen, og syv slags hænder får alle det rigtige tal på højst 9 sekunder, også med det tunge lod, men uden en hånd bliver pletten ude ved kanten', !fejlC.length, fejlC.join('; ') || `${Math.min(...tider).toFixed(1)}-${Math.max(...tider).toFixed(1)} s`);
   // Trin 3 (C3): 52 og 9 fra den samme tabel. Trin 1 og 2 røber dem ikke, og ordene fra afsnit 12 siges ingen steder
-  const før = JSON.stringify([fl.om, fl.trin.slice(0, 2), t.PRØVER, t.OPSLAG, t.FORSIDE]), alt = JSON.stringify([fl, t.FRI, t.VEJE, t.OPSLAG]), tre = fl.trin[2];
+  const før = JSON.stringify([fl.om, fl.trin.slice(0, 2), t.TURENS, t.OPSLAG, t.FORSIDE]), alt = JSON.stringify([fl, t.FRI, t.VEJE, t.OPSLAG, t.PRØVER.map((p) => [p.navn, p.linje])]), tre = fl.trin[2];
   tjek('Curies tur: tre trin med to gæt, turen hedder det samme som bogen, Becquerel fandt strålingen, "radioaktive" kommer først i opsamlingen, strålingen er tegnet, og trin 1 og 2 røber hverken 52, 9 eller svaret',
     fl.titel === b.titel && fl.trin.map((x) => x.id).join() === 'skuffe,maaler,sten' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0,2' && /Becquerel/.test(fl.trin[0].spørg) && /Becquerel, der opdagede|ham, der opdagede/.test(fl.trin[0].mere)
     && !/radioaktiv/i.test(JSON.stringify([fl.trin, fl.kernesætning, fl.vink])) && /radioaktive/.test(fl.opsamling.betydning) && !/på vej/.test(alt) && /tegnet/.test(t.FRI.skilte.tegnet)
@@ -2793,6 +2797,57 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   const skuffe = await T();
   tjek('Curies "Det så du" siger 52, 9 og hvorfor, uden "undefined" og uden at rulle, og laboratoriet begynder med måleren og har stenen (med knapper) og skuffen',
     /52.*9/.test(JSON.stringify(kort)) && !/undefined|på vej/.test(JSON.stringify(kort)) && !ruller && først === 'maaler' && labSten.lab && labSten.fase === 'par' && skuffe.trin === 'skuffe' && skuffe.fase === 'mørke', JSON.stringify({ kort, ruller, først, sten: labSten.fase, skuffe: skuffe.fase }).slice(0, 700));
+  await ctx.close();
+}
+// Curies laboratorium (C3 del 2): de 12 prøver på begge telefoner. Den stærkeste (83) måles med fingeren på højkant og får et lod, der er
+// fire gange så tungt, og resten måles med knappen. Det sorte oxid går over stregen, og ingen tekst siger det
+{
+  const { page, ctx } = await nySide({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true }, '#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.åbn, null, 20000);
+  await page.evaluate(async () => { await atomlabTest.opdagelser.åbn('curie'); atomlabTest.opdagelser.bladr(1); });
+  await vent(page, () => atomlabTest.opdagelser.scene?.()?.tilstand().lab, null, 15000);
+  const T = () => page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); return { ...s.tilstand(), l: s.lærred() }; });
+  const mål = () => page.evaluate(() => {
+    const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), c = document.querySelector('#opdBog canvas').getBoundingClientRect(), linje = document.querySelector('#opdBog .hs-linje').getBoundingClientRect();
+    const b = [...document.querySelectorAll('#opdBog .hs-under button')].map((e) => ({ n: e.textContent, x: e.getBoundingClientRect(), klip: e.scrollWidth > e.clientWidth + 1 })).filter((e) => e.x.width);
+    return { prøver: document.querySelectorAll('#opdBog [data-proeve]').length, h: Math.round(c.height), linje: linje.bottom <= r.bottom + 0.5,
+      ude: b.filter(({ x, klip }) => klip || x.left < 0 || x.right > r.right + 0.5 || x.bottom > r.bottom + 0.5 || x.height < 43.5 || (x.top < c.bottom - 1 && x.right > c.left && x.left < c.right)).map((e) => e.n) };
+  });
+  await ståStille(page);
+  const plads = [await mål()];
+  await page.tap('#opdBog [data-proeve="begblende-de"]');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().hæld === 1);
+  const q = await T(), cdp = await ctx.newCDPSession(page);
+  const finger = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: q.l.x + q.lod[0], y }] });
+  let y = q.l.y + q.lod[1];
+  await finger('touchStart', y);
+  for (let i = 0; i < 60; i++) {
+    y += 2;
+    await finger('touchMove', y);
+    await page.waitForTimeout(50);
+    if (await page.evaluate(() => { const t = atomlabTest.opdagelser.scene().tilstand(); return t.låst || t.hjælper; })) break;
+  }
+  await finger('touchEnd');
+  const låst = await page.waitForFunction(() => atomlabTest.opdagelser.scene().tilstand().låst, null, { timeout: 15000, polling: 50 }).then(() => true, () => false);
+  const stærk = { ...(await T()), linje: await page.evaluate(() => document.querySelector('#opdBog .hs-linje').textContent) };
+  await page.setViewportSize({ width: 844, height: 390 });
+  await toBilleder(page);
+  plads.push(await mål());
+  const alle = await page.evaluate(() => {
+    const s = atomlabTest.opdagelser.scene(), knap = document.querySelector('#opdBog .cu-saenk'), tast = (n) => knap.dispatchEvent(new KeyboardEvent(n, { key: 'Enter', bubbles: true })), linjer = [];
+    for (const b of document.querySelectorAll('#opdBog [data-proeve]')) {
+      if (b.getAttribute('aria-pressed') === 'true') continue;
+      b.click(); s.spol(0.6); tast('keydown'); s.spol(9); tast('keyup'); s.spol(0.5);
+      linjer.push(document.querySelector('#opdBog .hs-linje').textContent);
+    }
+    const t = s.tilstand();
+    return { tal: t.tal, linjer, top: t.bund - 83 * t.akse, knapper: [...document.querySelectorAll('#opdBog .cu-proeve b')].map((b) => b.textContent).join() };
+  });
+  await toBilleder(page);
+  plads.push(await mål());
+  tjek('Curies laboratorium: de 12 prøver, "Sænk loddet" og linjen kan ses på 375×667 og 844×390, en finger måler den stærkeste begblende til 83 med loddet ×4, hver prøve får tabellens tal og sin linje, og ingen linje siger, at det sorte oxid slår rent uran',
+    plads.every((p) => p.prøver === 12 && !p.ude.length && p.linje && p.h >= 180) && q.vægt === 4 && låst && stærk.tal['begblende-de'] === 83 && Math.abs(stærk.d - 20.75) < 0.01 && /sort, tung malm med uran i/.test(stærk.linje)
+    && alle.knapper === '7,6,18,27,24,22,53,83,67,16,52,9' && new Set(alle.linjer).size === 11 && alle.top > 0 && !/mere end|slår|højere|over stregen/i.test(alle.linjer.join()), JSON.stringify({ plads, vægt: q.vægt, låst, d: stærk.d, linje: stærk.linje, alle }));
   await ctx.close();
 }
 // Curies tur på telefonen: loddet trækkes med fingeren på den lille på højkant, og på langs med "reducer bevægelse" kan alt ses

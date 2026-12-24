@@ -36,11 +36,11 @@ export function lavMåler(k) {
     // Et lod, der er 2 gange så tungt, er kun 1,26 gange så stort på hver led
     const bund = top + H - (stor ? 60 : 48), lh1 = klem(H * 0.11, 26, 42), lh = lh1 * Math.cbrt(vægt()), y0 = top + 46;
     const u = lab ? Math.min(13, (H - 54 - lh1 * Math.cbrt(2)) / TOP_LAB) : Math.min(13, (H - 54 - lh) / TOP, (bund - top - 30) / TOP);
-    const graf = [W * (smal ? 0.705 : 0.695), W * (smal ? 0.995 : 0.99)], cb = (graf[1] - graf[0]) / n;
+    const graf = [W * (smal ? 0.705 : lab ? 0.718 : 0.695), W * (smal ? 0.995 : 0.99)], cb = (graf[1] - graf[0]) / n;
     const lod = W * 0.545, kasse = { x: W * 0.35, y: bund - 28, b: klem(W * 0.07, 32, 62), h: 56 };
     return {
-      W, H, top, smal, stor, lab, bund, u, lh, y0, graf, cb,
-      ub: lab ? (bund - top - 26) / MEST : u, // søjlernes akse lod, kasse,
+      W, H, top, smal, stor, lab, bund, u, lh, y0, graf, cb, lod, kasse,
+      ub: lab ? (bund - top - 26) / MEST : u, // søjlernes akse
       skala: { x: W * (smal ? 0.235 : 0.245), y: top + 26, b: W * 0.2 },
       plade: { x: W * (smal ? 0.145 : 0.13), y: bund - 26, r: klem(W * 0.085, 28, 84), gab: klem(H * 0.17, 34, 78) },
       lineal: lod - lh1 * 0.62 - 7, // til venstre for snoren, så loddets navn kan stå til højre
@@ -58,7 +58,7 @@ export function lavMåler(k) {
     knapper = mine().map((p) => {
       const b = k.knap(r, '', () => { s.auto = false; vælg(p.id); }, 'hs-kapitel cu-proeve');
       b.dataset.proeve = p.id;
-      b.innerHTML = '<span></span><b></b>';
+      b.innerHTML = '<span></span> <b></b>';
       b.firstChild.textContent = p.navn;
       return b;
     });
@@ -148,7 +148,7 @@ export function lavMåler(k) {
     const { skala: a, plade: q, kasse: c, bund, top, lod, tråd } = p, m = s.m, blæk = rgb(BLÆK);
     const pr = s.valgt ? prøve(s.valgt) : null;
     // Farven kommer først, når måleren har vist, at pulveret stråler
-    const vist = pr ? (s.tal[pr.id] ? 1 : klem((m.x + m.d) / 5, 0, 1)) : 0, styrke = pr ? Math.min(1.5, 0.35 + 0.65 * pr.tal / RENT_URAN) : 0; // meget stærke prøver får flere prikker, men ikke et større skær
+    const vist = pr ? (s.tal[pr.id] ? 1 : klem((m.x + m.d) / 5, 0, 1)) : 0, styrke = pr ? Math.min(1, 0.35 + 0.65 * pr.tal / RENT_URAN) : 0; // meget stærke prøver får flere prikker, men ikke et større skær
     g.strokeStyle = blæk;
     g.fillStyle = blæk;
     // Bordet
@@ -291,7 +291,7 @@ export function lavMåler(k) {
       for (const i of [0, 1]) { vej([[x - 7, y + lh * 1.62 + i * 8 + v], [x, y + lh * 1.62 + 6 + i * 8 + v], [x + 7, y + lh * 1.62 + i * 8 + v]]); g.strokeStyle = rgb([15, 86, 120]); g.lineWidth = 3; g.stroke(); }
     }
     if (vægt() > 1) tekst(`×${vægt()}`, x, y + lh * 0.65, { str: lh * 0.42, fed: true, farve: PAPIR, kant: null });
-    tekst(p.smal || vægt() === 1 ? skilte.lod : `${skilte.lod} ×${vægt()}`, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left', a: p.smal ? 1 - glat(p.bund - 4, p.bund + 6, y + lh * 0.6) : 1 }); // helt i bund på telefonen står "Salt" der
+    tekst(p.smal || vægt() === 1 ? skilte.lod : `${skilte.lod} ×${vægt()}`, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left', a: (p.smal ? 1 - glat(p.bund - 4, p.bund + 6, y + lh * 0.6) : 1) * (p.lab && p.cb < 21.5 ? glat(20, 32, Math.abs(y + lh * 0.6 - (p.bund - RENT_URAN * p.ub))) : 1) }); // helt i bund på telefonen står "Salt" der, og i laboratoriet viger det for "rent uran"
     // Uret: én omgang er én måling
     const ur = [x + (p.smal ? 34 : 46), top + 21], r = p.smal ? 13 : 17, t = m ? m.t / UR : 0;
     cirkel(...ur, r);
@@ -327,9 +327,9 @@ export function lavMåler(k) {
     g.stroke();
   }
   // I laboratoriet er der 12 smalle søjler uden navne (navnet og tallet står på knappen), og en lille pil peger på den valgte.
-  // Er der ikke 22 px til hver, har kun den valgte tal og cirkel
+  // Er der ikke ca. 22 px til hver, har kun den valgte tal og cirkel
   function søjlerne(p) {
-    const { graf: [x0, x1], bund, ub: u, cb, lab } = p, sb = cb * (lab ? 0.7 : 0.54), str = p.smal ? 13 : p.stor ? 17 : 15, alle = !lab || cb >= 22;
+    const { graf: [x0, x1], bund, ub: u, cb, lab } = p, sb = cb * (lab ? 0.7 : 0.54), str = p.smal ? 13 : p.stor ? 17 : 15, alle = !lab || cb >= 21.5;
     const vis = (q) => q.id in s.tal && (alle || s.valgt === q.id);
     mine().forEach((q, i) => {
       const x = x0 + cb * (i + 0.5), nu = s.valgt === q.id && !s.m.låst, har = q.id in s.tal, h = (har ? q.tal : nu ? s.d * vægt() : 0) * u;
@@ -359,7 +359,9 @@ export function lavMåler(k) {
       vej([[x0, y], [x1, y]]);
       g.stroke();
       g.setLineDash([]);
-      tekst(skilte.rent, x0 + 2, y - 11, { str, align: 'left', fed: true });
+      // I laboratoriet står navnet til venstre for søjlerne i to linjer, så det ikke dækker et tal eller en søjle, der går over stregen
+      if (lab) skilte.rent.split(' ').forEach((o, i) => tekst(o, x0 - 5, y - 8 + 16 * i, { str: str - (p.smal ? 0 : 1), align: 'right', fed: true }));
+      else tekst(skilte.rent, x0 + 2, y - 11, { str, align: 'left', fed: true });
     }
     // Tallene til sidst, så hverken en nabosøjle eller stregen går hen over dem
     mine().forEach((q, i) => { if (vis(q)) tekst(String(q.tal), x0 + cb * (i + 0.5), bund - q.tal * u - (lab ? 11 : klem(u * 1.6, 13, 20)), { str: lab ? (p.smal ? 16 : klem(cb * 0.72, 16, 20)) : klem(u * 2.7, 21, 32), fed: true }); });
