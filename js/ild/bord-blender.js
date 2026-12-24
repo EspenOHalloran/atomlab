@@ -36,6 +36,7 @@ const FÆLLES = /* glsl */ `
   uniform vec3 uFlammeLys; // flammens styrke og tone (den blå giver næsten intet)
   uniform float uAaben; // 1: kanten er kun bagved (gryden er åben foran)
   uniform float uGloed; // stearinen gløder indefra
+  uniform float uSod; // skeens skål er sort af sod
   // Hvor stor en del af flammen punktet kan se hen over kanten (flammen er en lodret streg i x = z = 0)
   float kantSkygge( vec3 p ) {
     float d = length( p.xz );
@@ -69,11 +70,12 @@ const GENSKÆR_KODE = /* glsl */ `
 async function hentPynt() {
   const [form, trae, flade, lys, rum] = await Promise.all([former(MAPPE, 'ildbord'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'lys', true), rummet()]);
   const fælles = { uKant: { value: new THREE.Vector4(...KANTER.lys) }, uFlammeLys: { value: new THREE.Vector3(1, 1, 1) }, uAaben: { value: 0 }, uLampe: { value: 1 }, uBlod: { value: 0 } };
-  const u = (mat, glans, ekstra = {}) => ({ ...fælles, uSelv: { value: 0 }, uGloed: { value: 0 }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra });
+  const u = (mat, glans, ekstra = {}) => ({ ...fælles, uSelv: { value: 0 }, uGloed: { value: 0 }, uSod: { value: 0 }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra });
   // Et materiale: det fælles (js/blender/bagt.js) med flammens lys, skygge og genskær lagt til. m kan være et materiale, bord.js selv ændrer farven på
-  const lav = (m, slags, uniforms, gløder = false) => {
+  // særlig: 'stearin' (gløder indefra) eller 'skål' (kan ses mod mørket, når den er sort af sod)
+  const lav = (m, slags, uniforms, særlig = '') => {
     m.envMap = rum;
-    bagt(m, slags, uniforms, { navn: gløder ? `${NAVN}-g` : NAVN, lys: LYS, bord: slags === 'bord' ? BORD : null });
+    bagt(m, slags, uniforms, { navn: `${NAVN}${særlig}`, lys: LYS, bord: slags === 'bord' ? BORD : null });
     const før = m.onBeforeCompile;
     m.onBeforeCompile = (s) => {
       før(s);
@@ -82,10 +84,17 @@ async function hentPynt() {
         .replace('void main() {', `${FÆLLES}\nvoid main() {\nfloat flammeSes = kantSkygge( vVerden );`)
         .replace('getPointLightInfo( pointLight, geometryPosition, directLight );', `getPointLightInfo( pointLight, geometryPosition, directLight );\ndirectLight.color *= uFlammeLys * ( ${FLAMMELYS.toFixed(2)} * flammeSes * mix( 0.45, 1.0, seRum ) );`);
       if (slags !== 'bord') s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${GENSKÆR_KODE}`);
-      // Stearinen er lidt gennemskinnelig: Den gløder varmt øverst og toner ud nedad
-      if (gløder) s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `
+      // Stearinen er lidt gennemskinnelig: Den gløder varmt øverst og toner ud nedad. Kanten er tæt på flammen, så dens lys har et blødt loft
+      if (særlig === 'stearin') {
+        s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `
         float ned = max( 0.0, 0.2 - vVerden.y );
-        totalEmissiveRadiance = vec3( 0.62, 0.235, 0.060 ) * uGloed * ( 0.85 * exp( - ned * 1.5 ) + 0.16 * exp( - ned * 0.45 ) );`);
+        totalEmissiveRadiance = vec3( 0.62, 0.235, 0.060 ) * uGloed * ( 0.85 * exp( - ned * 1.5 ) + 0.16 * exp( - ned * 0.45 ) );`)
+          .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        reflectedLight.directDiffuse /= 1.0 + 1.3 * max( reflectedLight.directDiffuse.r, max( reflectedLight.directDiffuse.g, reflectedLight.directDiffuse.b ) );`);
+      }
+      // En sort skål foran en mørk himmel: et svagt skær i kanten, så man kan se, at den er sort og ikke væk
+      if (særlig === 'skål') s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `
+        totalEmissiveRadiance = vec3( 0.21, 0.165, 0.125 ) * uSod * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 3.0 );`);
     };
     m.needsUpdate = true;
     return m;
@@ -96,8 +105,10 @@ async function hentPynt() {
     metal: lav(std({ metalness: 1, roughness: 0.27 }), 'metal', u(1, 0.62)),
     lak: lav(std({ roughness: 0.36 }), 'lak', u(1.5, 0.65)),
     glas: lav(std({ roughness: 0.1 }), 'lak', u(0.8, 0.75)),
+    skaft: lav(std({ metalness: 0.7, roughness: 0.4, color: 0xd6dbe2 }), 'metal', u(4, 1)), // (skeens tynde skaft foran den mørke himmel)
   };
   const uStearin = u(1.55, 0.35);
+  const uSkål = u(1, 0.75);
 
   // De bløde pletter under tingene: ét net. form: hvor stor en del af pletten der er helt mørk (en kasse får bløde hjørner)
   const PLETTER = { stage: [0, 0, 2.35, 2.35, 0.45], brænder: [0, 0, 1.75, 1.75, 0.35], plade: [0, 0, 2.5, 2.45, 0.6], låg: [3.15, -0.45, 1.75, 1.5, 0.1], vandglas: [3, 0.4, 1.15, 1.15, 0.4] };
@@ -139,8 +150,8 @@ async function hentPynt() {
       // Stearinen og skeens skål beholder deres egne materialer, for bord.js ændrer dem (gløden, duggen og soden)
       d.stearin.color.set(0xffffff);
       d.stearin.roughness = 0.42;
-      klædOm(d.krop, 'stearin_lak', lav(d.stearin, 'lak', uStearin, true));
-      klædOm(d.skål, 'skaal_metal', lav(d.skeMat, 'metal', u(1, 0.75)));
+      klædOm(d.krop, 'stearin_lak', lav(d.stearin, 'lak', uStearin, 'stearin'));
+      klædOm(d.skål, 'skaal_metal', lav(d.skeMat, 'metal', uSkål, 'skål'));
       sæt('stage', d.lys);
       sæt('braender', d.brænder);
       sæt('slange', d.brænder);
@@ -148,7 +159,7 @@ async function hentPynt() {
       sæt('hane', d.hane);
       sæt('greb', d.håndtag);
       sæt('pind', d.pindGruppe);
-      sæt('skaft', d.ske);
+      sætForm(form, 'skaft_metal', M.skaft, d.ske);
       sæt('slukker', d.slukker);
       sæt('plade', d.gryde);
       sæt('gryde', d.gryde);
@@ -157,13 +168,15 @@ async function hentPynt() {
       pletter.position.y = bordY + 0.006;
       d.gruppe.add(pletter);
     },
-    // Hvert billede. flamme: 'lys', 'brænder' eller 'gryde'. sod: 1 gul … 0 blå. glød: hvor meget stearinlyset brænder (0-1)
-    opdater({ flamme, sod, glød, låg, vandglas }) {
+    // Hvert billede. flamme: 'lys', 'brænder' eller 'gryde'. sod: 1 gul … 0 blå. glød: hvor meget stearinen lyser (0-1).
+    // skeSod: hvor sort skeen er (0-1)
+    opdater({ flamme, sod, glød, låg, vandglas, skeSod }) {
       fælles.uKant.value.set(...KANTER[flamme]);
       fælles.uAaben.value = flamme === 'gryde' ? 1 : 0;
       fælles.uFlammeLys.value.set(0.16 + 0.84 * sod, 0.30 + 0.70 * sod, 1.1 - 0.1 * sod);
       if (flamme === 'gryde') fælles.uFlammeLys.value.multiplyScalar(0.6); // (flammerne er tæt på bordet, som ellers blev lysere end i dag)
       uStearin.uGloed.value = glød;
+      uSkål.uSod.value = skeSod;
       // Pletterne flyttes kun, når noget har ændret sig
       const nu = `${flamme}${låg.toFixed(2)}${vandglas}`;
       if (nu === vist) return;

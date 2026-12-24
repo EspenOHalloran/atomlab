@@ -1,5 +1,5 @@
 // Bordet i Ild i dag og fra Blender (?ildbord=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
-// Brug: node tests/vaerktoejer/ild-billeder.mjs [pc|tablet|telefon] [lys lystaet slukket ske slukker vand gas lukket aaben hane gryde kant laag]   (tests/billeder/ild, JPG)
+// Brug: node tests/vaerktoejer/ild-billeder.mjs [pc|tablet|telefon] [lys lystaet intro slukket ske sod glas slukker vand rum gas lukket aaben hane gryde kant laag laagvej kugle]   (tests/billeder/ild, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter og hukommelse og lysstyrken (0-255) i punkterne herunder.
 // MED_UI=1 viser også panelerne. LILLE=1 tager små billeder (960 × 600) til et hurtigt kig. Højst fire vinkler ad gangen (to faner).
 // Tiden spoles i små skridt, tilfældet har et fast frø, og uret står på pause, når billedet tages, så de to billeder kan sammenlignes.
@@ -18,16 +18,23 @@ const BLUS = { flamme: [0, 1.6, 0], ved: [1.5, 1.6, 0], bord: [0, -3.4, 3], ring
 const VINKLER = {
   lys: { punkter: FLAMME },
   lystaet: { mål: [0, -1.3, 0], om: 0.25, op: 0.3, d: 9, punkter: FLAMME },
+  // Tæt på flammen, som introturens første scene (docs/drejebog-introtur.md)
+  intro: { mål: [0, 0.9, 0], om: 0.2, op: 0.16, d: 6 },
   slukket: { gør: (T) => T.sluk('pust'), spol: 1.6, punkter: { ...FLAMME, røg: [0, 1.6, 0] } },
   ske: { gør: (T) => { T.vælgVærktøj('ske'); T.flytVærktøj(0, 3.9); }, spol: 2, mål: [0.9, 3.2, 0], om: 0, op: 0.08, d: 8.5 },
+  sod: { gør: (T) => { T.vælgVærktøj('ske'); T.flytVærktøj(0, 1.9); T.spol(2.5); T.flytVærktøj(1.2, 1.67); }, spol: 0.4, mål: [0.7, 1.3, 0], om: 0, op: 0.08, d: 8.5 },
+  glas: { gør: (T) => T.sluk('glas'), spol: 2.2, mål: [0, -0.6, 0], om: 0.2, op: 0.2, d: 11 },
   slukker: { gør: (T) => T.sluk('slukker'), spol: 0.7, mål: [0.8, 0.2, 0], om: 0.1, op: 0.12, d: 9 },
   vand: { gør: (T) => T.vælgVærktøj('tændstik'), spol: 1, mål: [1.4, -0.6, 0], om: 0.1, op: 0.15, d: 12 },
+  rum: { gør: (T) => T.sætTyngde(0), spol: 4, mål: [0, -0.6, 0], om: 0.2, op: 0.2, d: 10 },
   gas: { flamme: 'brænder', gør: (T) => T.sætLuft(1), spol: 3, punkter: BLUS },
   lukket: { flamme: 'brænder', spol: 1, mål: [-0.7, -2.2, 0], om: 0.1, op: 0.28, d: 7.5, punkter: BLUS },
   aaben: { flamme: 'brænder', gør: (T) => T.sætLuft(1), spol: 3, mål: [-0.7, -2.2, 0], om: 0.1, op: 0.28, d: 7.5, punkter: BLUS },
   hane: { flamme: 'brænder', gør: (T) => { T.sætLuft(1); T.sætGas(false); }, spol: 4, mål: [-1.5, -2.9, 0], om: -0.2, op: 0.4, d: 5.5 },
   gryde: { flamme: 'gryde', spol: 1, mål: [1.3, -1.3, 0.4], om: 0, op: 0.1, d: 13, punkter: { flamme: [0, -1.2, 0], ved: [2, -0.4, 0], bord: [0, -3.4, 3] } },
   kant: { flamme: 'gryde', spol: 1, mål: [0.8, -2.5, 0], om: 0.3, op: 0.42, d: 8 },
+  laagvej: { flamme: 'gryde', gør: (T) => T.låg(), spol: 0.6, mål: [1.3, -1.3, 0.4], om: 0, op: 0.1, d: 13 },
+  kugle: { flamme: 'gryde', gør: (T) => T.vandIGryden(), spol: 3.1, mål: [1.3, -1.3, 0.4], om: 0, op: 0.1, d: 13 },
   laag: { flamme: 'gryde', gør: (T) => T.låg(), spol: 2.5, mål: [0, -2.4, 0], om: 0.3, op: 0.35, d: 8 },
 };
 const [størrelse = 'pc', ...valgt] = process.argv.slice(2);

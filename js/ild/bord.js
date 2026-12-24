@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, verden, lavPrikTekstur } from '../scene3d.js';
 import { lavFlamme } from '../flamme.js';
+import { lavHentebjælke } from '../hentning.js';
 
 export const BORD_Y = -3.4; // bordpladen
 export const LYS_TOP = 0.2; // stearinlysets top
@@ -707,39 +708,72 @@ export function lavBord() {
 
 // ---------- Bordet fra Blender (kun med ?ildbord=blender) ----------
 const VIL_HAVE = new URLSearchParams(location.search).get('ildbord') === 'blender';
-// Viser og skjuler bordet. Med adressen hentes modellen, når bordet vises første gang. Imens er bordet skjult, og tiden på det står stille
+const MODUL_S = 5; // så længe må modulet til bordet højst være om at komme (sekunder)
+// Viser og skjuler bordet. Med adressen hentes modellen, når bordet vises første gang. Imens er bordet skjult, tiden på det står stille, og
+// turens skilte er væk (.henter-bord i style.css). Kommer modulet eller modellen ikke i tide, vises det gamle bord, og det bliver stående, til
+// delen åbnes igen. Ventetiden i js/blender/hent.js begynder først, når modulet er kommet, så modulet har sin egen grænse (MODUL_S)
 export function lavVisning(bord, gryde) {
   let ny = null;
   let henter = null;
   let import_ = null;
   let fejlet = false;
-  let fremme = false;
-  const opdater = () => ny?.opdater({ flamme: gryde.gruppe.visible ? 'gryde' : bord.t.flamme === 'brænder' ? 'brænder' : 'lys', sod: bord.t.flamme === 'brænder' && !gryde.gruppe.visible ? bord.brænderFlamme.nu.sod : 1, glød: bord.lysFlamme.nu.lys * (0.35 + 0.65 * bord.lysFlamme.nu.tyngde), låg: gryde.t.låg, vandglas: bord.vandglas.visible });
+  let fremme = false; // bordet skal vises (den gamle eller den nye)
+  let gammel = false; // det gamle bord er kommet frem, fordi modulet var for længe undervejs
+  let ur = null;
+  const bjælke = VIL_HAVE ? lavHentebjælke() : null; // (mens modulet er undervejs. Bagefter har hent.js sin egen)
+  const opdater = () => {
+    if (!ny) return;
+    const flamme = gryde.gruppe.visible ? 'gryde' : bord.t.flamme === 'brænder' ? 'brænder' : 'lys';
+    const { lys, tyngde } = bord.lysFlamme.nu;
+    // (i vægtløshed er stearinlysets flamme blå og svag, så den lyser kun lidt på tingene)
+    ny.opdater({ flamme, sod: { gryde: 1, brænder: bord.brænderFlamme.nu.sod, lys: tyngde }[flamme], glød: lys * (0.12 + 0.88 * tyngde), låg: gryde.t.låg, vandglas: bord.vandglas.visible, skeSod: bord.t.sod });
+  };
+  const venter = (til) => document.getElementById('ild').classList.toggle('henter-bord', til);
+  const slutUr = () => {
+    clearTimeout(ur);
+    bjælke?.færdig();
+  };
   const frem = () => {
+    slutUr();
+    venter(false);
     opdater();
     bord.gruppe.visible = true;
   };
   function hentModel({ lavHentBord }) {
+    slutUr();
     henter = lavHentBord({
-      gruppe: bord.gruppe, aktiv: () => fremme, vis: frem,
+      gruppe: bord.gruppe, aktiv: () => fremme && !gammel, vis: frem,
       klæd(p) {
         p.klæd({ ...bord.dele, gryde: gryde.gruppe, låg: gryde.låg, lampe: gryde.lampe, væk: [...bord.dele.væk, ...gryde.væk] });
         ny = p;
         opdater();
       },
     });
-    if (fremme && henter.åbn()) frem();
+    if (fremme && !gammel && henter.åbn()) frem();
   }
   return {
     vis(ja) {
+      if (ja === fremme) return;
       fremme = ja;
       if (!ja) {
+        slutUr();
         henter?.luk();
+        venter(false);
+        gammel = false;
         bord.gruppe.visible = false;
         return;
       }
       if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
-      import_ ??= import('./bord-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
+      venter(true);
+      if (!henter) {
+        bjælke.vent('Henter bordet …', () => fremme);
+        ur = setTimeout(() => { gammel = true; frem(); }, MODUL_S * 1000);
+      }
+      import_ ??= import('./bord-blender.js').then(hentModel, (fejl) => {
+        console.warn('Bordet fra Blender kunne ikke hentes:', fejl);
+        fejlet = true;
+        if (fremme) frem();
+      });
     },
     klar: () => bord.gruppe.visible, // falsk, mens modellen hentes
     opdater,

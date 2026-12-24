@@ -123,6 +123,8 @@ const tV = new THREE.Vector3();
 const tV2 = new THREE.Vector3();
 
 const vent = (ms, f) => timere.push(setTimeout(() => { if (aktiv) f(); }, ms));
+// Det, turen selv gør på bordet, venter, til bordet kan ses (på et langsomt net med bordet fra Blender), så intet sker uset
+const nårKlar = (f) => (visning.klar() ? f() : vent(150, () => nårKlar(f)));
 let flammeToning = false; // Ild 2: lyset og gasbrænderen bytter plads bag en kort toning
 function rydTimere() {
   for (const t of timere) clearTimeout(t);
@@ -1061,15 +1063,15 @@ const DEL = {
       // Lyset brænder i to sekunder og bliver pustet ud. Tændstikken ligger klar.
       start: () => trinStart('roeg', () => {
         tagVærktøj('tændstik');
-        vent(PUST_EFTER, () => blæsUd());
+        nårKlar(() => vent(PUST_EFTER, () => blæsUd()));
       }),
       færdig: () => hændelse === 'gennemRøgen' && lysBrænder(),
-      visMig: () => {
+      visMig: () => nårKlar(() => {
         autoTænd = false;
         const ind = () => værktøjMål.copy(VÆGE).add(tV.set(0, 1.5, 0.4 - VÆGE.z));
         if (værktøj !== 'tændstik') tagVærktøj('tændstik');
         if (lysBrænder()) { blæsUd(); vent(500, ind); } else ind();
-      },
+      }),
     },
     ske: {
       start: () => trinStart('ske', () => tagVærktøj('ske')),
@@ -1195,7 +1197,7 @@ const DEL_2 = {
       },
       // Tre tryk, og flammen er blå (soden glider væk på ca. 1 s, js/flamme.js)
       færdig: () => flamme === 'brænder' && luftTrin >= 3 && bord.brænderFlamme.nu.sod < 0.15,
-      visMig: () => {
+      visMig: () => nårKlar(() => {
         const fra = luftTrin;
         for (let i = fra; i < 3; i++) {
           vent((i - fra) * (ROLIG ? 300 : 1100), () => {
@@ -1204,7 +1206,7 @@ const DEL_2 = {
             tegnForløb();
           });
         }
-      },
+      }),
     },
     op: {
       // Et gult stearinlys på Jorden. Luftens prikker kommer først, når man trykker (scenen afslører ikke svaret)
@@ -1451,7 +1453,8 @@ export function testAdgang() {
     // Ild 3, trin 4: gryden (låget, vandets dele, flammerne og kogepladen) og kortet med rådene
     gryde: () => ({ ...gryde.tilstand(), synlig: gryde.gruppe.visible, del: gryde.vandDel(), brænder: gryde.brænder() }),
     blender: () => visning.blender(),
-    låg: () => gryde.lægLåg(), // (til billederne: låget på, også uden for turen)
+    låg: () => gryde.lægLåg(), // (til billederne: låget på og vandet i gryden, også uden for turen)
+    vandIGryden: () => gryde.startVand(),
     råd: () => ($('ildRåd').hidden ? '' : $('ildRåd').textContent),
     vandglas: () => bord.t.vandglas,
     damp: () => bord.damp.levende(),
