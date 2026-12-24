@@ -149,7 +149,7 @@ Fire rigtige sider med klodsen `sider` og de glødende steder. Ved hver side: "S
 **Fire spørgsmål:**
 1. **Hvad gjorde Marie selv?** Målingerne, prøven med den kunstige sten og tanken om et ukendt stof var hendes. Hun rensede også radium og vejede det. Polonium og radium fandt hun og Pierre sammen, og Gustave Bémont hjalp med radium. Becquerel havde opdaget strålingen.
 2. **Hvorfor manglede hendes navn?** I 1903 foreslog flere franske forskere kun Becquerel og Pierre til Nobelprisen. En svensk professor skrev til Pierre, og Pierre svarede, at Marie skulle med. I 1911 fik hun en pris mere, alene.
-3. **Døde hun af strålingen?** Hun døde af en blodsygdom i 1934, og lægerne mente, at strålingen var grunden. Ingen kan vide det helt sikkert. I 1995 målte man mindre radium i hendes kiste end ventet, så måske betød røntgenstrålerne fra krigen mest.
+3. **Døde hun af strålingen?** Hun døde af en blodsygdom i 1934, og lægen skrev, at strålingen nok var grunden. Ingen kan vide det helt sikkert. I 1995 målte man mindre radium i hendes kiste end ventet, så måske betød røntgenstrålerne fra krigen mest.
 4. **Kan man se hendes notesbøger?** Ja, men kun efter aftale. De er stadig radioaktive, og de værste sider er lukket ind i plastik. Når de er udstillet bag glas, får man næsten ingenting af dem.
 
 **For nørder:** strømmen var ca. 10⁻¹¹ ampere. Chalcolit er ca. 51 % uran, så reglen giver 12, og hun målte 9. 0,34 g radium pr. ton uran i en gammel sten. Halveringstiden er 1.600 år for radium og 138 dage for polonium. Schmidt udgav thorium først. Stregen er ved 381,48 nm.
@@ -210,7 +210,7 @@ I alt ca. 0,8 MB, under Retningens 1 MB. Alt undtagen portrættet hentes først 
 ## 14. Fakta
 Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** tabellen (s. 1101-1102) og de to navne (s. 177 og 1217). **Regnet efter:** 51 % uran og 12 mod 9, 0,34 g pr. ton, forholdet mellem radium og polonium og skyggens bevægelse.
 
-**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (C5, før glassene tegnes), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, BnF's to sider om notesbøgerne og artiklen i *Nature* fra 1995 (C8, domænet `www.bnf.fr` er lukket i miljøet) og citatet `curie` (C8).
+**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (C5, før glassene tegnes), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, artiklen i *Nature* fra 1995 (C8, kun referatet er set) og citatet `curie` (C8). BnF's sider om notesbøgerne og sanatoriets ord om dødsårsagen er læst 24. december 2026.
 
 ## 15. Byggeriet (C1-C8)
 *Model: Opus, effort høj (C2 og C5 xhigh, fordi målingen skal føles rigtig, og faren er svær at sige rigtigt). Én PR pr. session. Rækkefølgen er fast, men C6 og C7 kan bytte plads.*
