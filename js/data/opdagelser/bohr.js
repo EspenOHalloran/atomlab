@@ -5,6 +5,8 @@
 // B2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/bohr.js, tegningen i js/bog/bohr.js), laboratoriets
 // kapitel "Faldet" og tallene bag: lysets farve ved hver afstand, faldet og de fire streger.
 // B3 (24. december 2026): turens trin 3, laboratoriets kapitel "Reglerne" og de tre regler (REGLER, HOP, hopLys og lysFor).
+// B4 (24. december 2026): gåden "Stjernens streger" (js/bog/bohr-gaade.js): STJERNE, ATOMER og GÅDE.
+import { STREGKODER } from '../lys.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål, og svaret er ærligt: Det vidste han ikke
@@ -35,14 +37,17 @@ export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
   // Turen (B2 trin 1-2, B3 trin 3). Bagefter er opslaget et lille laboratorium
   { id: 'fortaelling', slags: 'scene', titel: 'Det umulige atom' },
+  // Gåden (B4): hvem har lavet stregerne i stjernens lys? (js/bog/bohr-gaade.js, lavGåde)
+  { id: 'gaaden', slags: 'scene', titel: 'Stjernens streger' },
 ];
 
 // Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
-// afsnit 7). Når gåden er bygget (B4), er den den vigtige vej
+// afsnit 7). Gåden er den vigtige vej (på knappen står "Bladr videre: Side 3, Stjernens streger", stilguiden B21)
 export const VEJE = {
   sætning: 'Men hvorfor er der kun bestemte ringe? Det vidste Bohr ikke. Svaret kom først mere end ti år efter.',
   veje: [
-    { tekst: 'Leg med reglerne', her: true, primær: true },
+    { tekst: 'Løs stjernens gåde', opslag: 'gaaden', primær: true },
+    { tekst: 'Leg med reglerne', her: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
@@ -81,6 +86,74 @@ export function lysFor(regel) {
 }
 // Passer lyset med rigtig hydrogen? Lige så mange streger på de samme steder (inden for 1 nm) og ingen regnbue
 export const passer = ({ bånd, streger }) => !bånd && streger.length === STREGER.length && streger.every((nm, i) => Math.abs(nm - STREGER[i]) < 1);
+
+// ---------- Stjernens streger (B4, faktafilen afsnit 1, drejebogen afsnit 6) ----------
+// Helium, der mangler en elektron, har kun én elektron ligesom hydrogen, men kernen trækker dobbelt så hårdt, så energien er 4 gange
+// så stor. Rydbergs tal for helium er 109.722 cm⁻¹ (109.737 rettet for, at kernen flytter sig lidt). Hop til ring 4 giver stregerne i
+// Pickerings serie. I luft er bølgelængden 0,028 % kortere, som i hopLys
+export const heliumLys = (fra, til = 4) => 1e7 / (4 * 109722 * (1 / til ** 2 - 1 / fra ** 2)) / 1.00028;
+export const STJERNEHOP = [[6, 4], [7, 4], [8, 4], [9, 4], [10, 4]];
+export const STJERNE = STJERNEHOP.map(([fra, til]) => heliumLys(fra, til)); // 656,0, 541,2, 485,9, 454,2 og 433,9 nm
+// Stykket af lyset, gåden viser (nm). Hydrogens fjerde streg (410) og stjernens næste (420 og 410) ligger uden for
+export const UDSNIT = [680, 425];
+const iUdsnit = (nm) => nm < UDSNIT[0] && nm > UDSNIT[1];
+// De tre atomer. Hydrogen er regnet med Bohrs regel, og heliums streger er målte (js/data/lys.js, NIST)
+export const ATOMER = [
+  { id: 'hydrogen', elektroner: 1, kerne: 1, streger: HOP.map(([fra, til]) => hopLys(fra, til)).filter(iUdsnit) },
+  { id: 'helium', elektroner: 2, kerne: 2, streger: STREGKODER.helium.linjer.map(([nm]) => nm).filter(iUdsnit) },
+  { id: 'heliumEn', elektroner: 1, kerne: 2, streger: STJERNE },
+];
+export const atomMed = (id) => ATOMER.find((x) => x.id === id);
+// De af stjernens streger, atomet kan lave (numrene i STJERNE). Inden for 1 nm: Forskellen på 0,1-0,3 nm til hydrogen ses kun i lup
+export const passerMed = (id) => STJERNE.map((_, i) => i).filter((i) => atomMed(id).streger.some((nm) => Math.abs(nm - STJERNE[i]) < 1));
+
+// Gådens tekster. Fakta (faktafilen afsnit 1): Fleming fandt linjerne på et fotografi (logbogen 29. oktober 1896), Pickering udgav dem
+// og mente i 1897, at de var hydrogens. Evans fandt i 1913 heliums streg ved 468,6 nm i rent helium. Den kommer fra det samme
+// atom, men er ikke en af stjernens fem, og teksten siger derfor "en streg"
+export const GÅDE = {
+  forord: {
+    sted: 'USA, 1896',
+    tekst: 'Williamina Fleming ser på et fotografi af lyset fra en fjern stjerne. Hun finder hydrogens streger, men der står nogle flere imellem dem. Hendes chef, Edward Pickering, mener året efter, at de også kommer fra hydrogen. I 1913 er Niels Bohr ikke enig.',
+    lille: 'Hvem har lavet de streger?',
+    knap: 'Se stjernens lys',
+  },
+  alt: 'En stjerne på nattehimlen. Ved siden af den er et mørkt bånd med stjernens lys: fem streger fra rød til blå. Under det ligger et smallere bånd med lyset fra et atom.',
+  skilte: { stjerne: 'stjernen', lys: 'Stjernens lys', træk: 'træk op', ring: 'ring' },
+  linjer: {
+    start: 'Træk hydrogens bånd op på stjernens bånd. Passer stregerne?',
+    løstFør: 'Du har løst den før ✓',
+    vink: 'Træk det helt op, så det ligger på stjernens bånd.',
+    første: 'Hver anden streg passer. Men to er tilbage. Find et atom, der kan lave alle fem.',
+    vinkKort: 'Slip kortet på billedet.',
+    atomer: {
+      hydrogen: 'Tre streger passer, men to mangler.',
+      helium: 'Ingen af stregerne passer. Med begge sine elektroner har helium helt andre streger.',
+      heliumEn: 'Alle fem passer. Stregerne var heliums, og Bohr fandt det ved at regne på sin regel.',
+    },
+  },
+  strimmel: 'Læg hydrogens bånd på stjernens bånd',
+  kortTitel: 'De tre atomer',
+  atomer: {
+    hydrogen: ['Hydrogen', '1 elektron'],
+    helium: ['Helium', '2 elektroner'],
+    heliumEn: ['Helium, der mangler en elektron', '1 elektron tilbage'],
+  },
+  // Navnet under båndet i billedet
+  bånd: { hydrogen: 'hydrogen', helium: 'helium', heliumEn: 'helium, der mangler en elektron' },
+  efter: [
+    { titel: 'Hvorfor ligner det hydrogen?', tekst: 'Heliums kerne trækker dobbelt så hårdt. Så kommer der en ekstra streg imellem hver af hydrogens, og hver anden rammer næsten samme sted.' },
+    { titel: 'Passede det?', tekst: 'I 1913 sendte E.J. Evans i Manchester strøm gennem rent helium. Han fandt en streg, som Bohrs regel gav til helium, der mangler en elektron.' },
+  ],
+  lup: {
+    knap: 'Se den røde streg i en lup',
+    tekst: 'De to streger står ikke helt samme sted.',
+    spørg: 'Hvorfor ikke helt samme sted?',
+    svar: 'Elektronen trækker også i kernen, så kernen rokker en lille smule. Heliums kerne er næsten fire gange så tung som hydrogens og rokker mindre. Det ændrer farven en lille bitte smule, og det kunne Bohr også regne ud.',
+    skilte: ['stjernen', 'hydrogen'],
+  },
+  ærligt: 'I stjernens lys er de fleste af stregerne mørke. Her er de tegnet lyse, så de er nemmere at se.',
+  igen: 'Prøv igen',
+};
 
 // ---------- Laboratoriet og skiltene i billedet ----------
 export const FRI = {
