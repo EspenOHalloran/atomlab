@@ -56,7 +56,7 @@ Et omslag bliver aldrig bredere end 140 px, og hylden aldrig bredere end 1480 px
 | **Telefonen** | **Nej, ikke tydeligt** | Et omslag er 56-80 px bredt, og læderet er mest en ramme på 4-8 px. Man ser en rundere kant, lidt guld og en rigtig hylde. Korn og prægning kan ikke ses |
 
 **Tre ærlige forbehold:**
-1. **Under halvdelen af omslaget er læder i dag.** Det hvide felt om portrættet fylder ca. 48-57 % af omslaget på pc (regnet). Læder fra Blender uden om det samme felt ville give en lille gevinst. Klippes portrættet til ovalen med en guldring (forsiden i bogen gør det allerede med en `mask-image`), fylder det kun 27-38 %, og resten er læder. Det ligner også mere et rigtigt bogbind.
+1. **Kun omkring halvdelen af omslaget ville blive læder i dag.** Det hvide felt om portrættet fylder ca. 48-57 % af omslaget på pc (regnet). Læder fra Blender uden om det samme felt ville give en lille gevinst. Klippes portrættet til ovalen med en guldring (forsiden i bogen gør det allerede med en `mask-image`), fylder det kun 27-38 %, og resten er læder. Det ligner også mere et rigtigt bogbind.
 2. **Større bøger kræver to rækker.** Ti bøger på én række kan højst blive ca. 113-120 px brede på 1280-1340 px. Med to rækker à fem bliver de ca. 198 px, og på 1920 × 1080 ca. 293 px. Tidslinjen deler sig af sig selv: **1572, 1610, 1656, 1676 og 1687** øverst og **1820, 1898, 1905, 1913 og 1936** nederst, altså fem fra før 1700 og fem fra efter 1800.
 3. **Intet af dette er prøvet på et billede.** Tallene er regnet, og dommen bygger på koden, de gamle skærmbilleder og de andre borde. Derfor begynder prompten med ét prøveark, før resten laves.
 
