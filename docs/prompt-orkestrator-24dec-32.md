@@ -1,6 +1,6 @@
 # Prompt: Orkestrator, 24. december 2026 (32)
 
-*Skrevet af orkestrator (31), session_01VDmQu7fMfcw9q5SnjYEpES (led 0 af 8), 24. december 2026 kl. ca. 12.45 dansk tid. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-24dec-31.md](prompt-orkestrator-24dec-31.md).*
+*Skrevet af orkestrator (31), session_01VDmQu7fMfcw9q5SnjYEpES (led 0 af 8), 24. december 2026 kl. ca. 13.35 dansk tid. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-24dec-31.md](prompt-orkestrator-24dec-31.md).*
 
 Navngiv chatten "Orkestrator · 24. december (32)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og linjerne "Kører" og "Først i køen" i [orkestrator-status.md](orkestrator-status.md) (med `grep` og `cut`). Orkestratoren bygger ikke selv.
 
@@ -19,7 +19,7 @@ Navngiv chatten "Orkestrator · 24. december (32)". Læs [prompt-orkestrator.md]
 - **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
-## Kører (kl. ca. 12.45, alle tre pladser er brugt)
+## Kører (kl. ca. 13.35, alle tre pladser er brugt)
 - **Småting · Blender-modeller på langsomt net:** session_01VDmQu8hKG9s18SxvqCReMF, `claude/blender-langsomt-net` (high). Tager også vinket i Huygens og nr. 71.
 - **Introturens korte udgave** er merget (#992 og #993) og ude. Linket er sendt til brugeren kl. ca. 13.28 (nr. 82 på prøvelisten).
 - **Videnskabsfolkene · Bohr B8:** session_01VDmQuAizmzEALAszMySv3E, `claude/bohr-b8` (high). Bygget, og testene kører. Så er bogen hel.
