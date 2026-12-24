@@ -76,11 +76,11 @@
 ### 13. "Men du er her endnu!" er ikke til at forstå (brugerens spørgsmål, 24. december 2026)
 - **Hvor:** `js/data/forloeb/bohr.js:49`, svaret efter faldet.
 - **Hvad:** Brugeren spurgte, hvad det betyder. Mellemleddet mangler: Du er lavet af atomer, så hvis de faldt sammen, fandtes du ikke.
-- **Forslag (ikke godkendt endnu):** "Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert!" Tjek pladsen på lave skærme.
+- **Rettelse, sagt ja til (24. december 2026, "Tag begge tekster med"):** "Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert!" Tjek pladsen på lave skærme.
 
 ### 14. "Hvad er det for et rør?" må gerne uddybes lidt (brugerens ønske, 24. december 2026)
 - **Hvor:** `js/data/forloeb/bohr.js`, trinet `roer`, `mere`. Brugeren: "jeg synes dette er fint, men måske kan det uddybes lidt".
-- **Forslag (ikke godkendt endnu, ikke faktatjekket):** "Det er et lukket glasrør med en lille smule hydrogen i, næsten som i et neonskilt. Når der er strøm på, farer løse elektroner gennem røret og støder ind i hydrogenatomerne. Stødet giver atomets elektron ekstra energi, og den energi kommer ud igen som lys. Du kan se flere rør i Lys og farver."
+- **Rettelse, sagt ja til (24. december 2026, "Tag begge tekster med"), men skal faktatjekkes, før den kommer med:** "Det er et lukket glasrør med en lille smule hydrogen i, næsten som i et neonskilt. Når der er strøm på, farer løse elektroner gennem røret og støder ind i hydrogenatomerne. Stødet giver atomets elektron ekstra energi, og den energi kommer ud igen som lys. Du kan se flere rør i Lys og farver."
 - **Pas på:** Sig ikke, at elektronen hopper mellem ringe. Det er svaret på næste trins gæt. Tjek pladsen på lave skærme.
 
 ## Tjekket, og det holdt
