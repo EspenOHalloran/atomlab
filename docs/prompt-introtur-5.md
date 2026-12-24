@@ -28,3 +28,4 @@ Scenerne sættes ind i `HEL` mellem Enceladus og solopgangen. Teksterne står i 
 - `scene3d.js`, `main.js` og `grafiktrin.js` behøver ikke ændres. Så er `--ændret` langt kortere end i del 1.
 - En scene, der har sin egen tid, skal stå stille, til den vises: `opdater(dt, t)` får `t = 0`, mens der ventes (den nye stjerne nåede at tænde bag kopien, før `holdt` kom).
 - Det, der først laves midt i en scene, giver et ryk. Lav det skjult i døren.
+- **Det sorte huls Høj-trin** (`claude/sorthul-4k`) vælges, når linsen bygges. I turen bygges fænomenet først i sin egen scene, så startkortets "Høj" er sat inden (læst i koden, ikke prøvet sammen). **Tjek det, når begge dele er på `main`:** Vælg Høj på startkortet, gå til hullet, og se, at linsen har Høj-trinnet, i 3840 × 2160 og i 1280 × 720 med `deviceScaleFactor: 3`. Hentes eller varmes hullet nogensinde op på forhånd, skal det ske efter valget.
