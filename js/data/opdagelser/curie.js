@@ -5,7 +5,10 @@
 // C1 (24. december 2026): forsiden. Kun de opslag, der er bygget, står i OPSLAG (stilguiden A9).
 // C2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/curie.js, tegningen i js/bog/curie.js), laboratoriet, Maries tal
 // (PRØVER) og selve målingen (nyMåling og målSkridt), så Node kan prøve den med rolige, hurtige og rystende hænder.
+// C4 (24. december 2026): gåden "Følg strålingen" (GÅDE og jagten i curie-gaade.js).
 import { bogMed } from '../opdagelser.js';
+
+export { GÅDE } from './curie-gaade.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål
@@ -34,13 +37,13 @@ export const OPSLAG = [
   { id: 'forside', slags: 'forside' },
   // Turen (C2 trin 1-2, C3 trin 3). Bagefter er opslaget et lille laboratorium. Turen hedder det samme som bogen
   { id: 'fortaelling', slags: 'scene', titel: bogMed('curie').titel },
+  { id: 'gaaden', slags: 'scene', titel: 'Følg strålingen' }, // C4
 ];
 
-// Vejene efter turen ("Det så du", js/opdagelser.js). Så længe C4 (Følg strålingen) ikke er lavet, er
-// "Leg med måleren" den vigtige vej
+// Vejene efter turen ("Det så du", js/opdagelser.js). Den vigtige vej er "Bladr videre: Side 3, Følg strålingen", som kommer af sig selv
 export const VEJE = {
   veje: [
-    { tekst: 'Leg med måleren', her: true, primær: true },
+    { tekst: 'Leg med måleren', her: true },
     { tekst: 'Tag turen igen', igen: true },
   ],
 };
