@@ -38,7 +38,7 @@ export const BLOKKE = {
   jezero: { antal: [2000, 4000], r: 55, tæt: 1.6, nær: 0.055, d: [0.03, 0.9], hæld: 1.75, flad: [0.4, 0.85], form: 'kantet', farve: [0.122, 0.081, 0.056], farve2: [0.215, 0.146, 0.098], lys: 1.0, kontakt: 0.4, tekstur: 0.8, straale: 'glat', frø: [404, 11, 21] },
   // Gale (24. december 2026): flade, skarpe skiver af lagdelt sandsten i bunker, som på Curiositys foto fra Naukluft. lag: tykkelsen
   // (m) af de tynde lag, der ses på siderne. bunke: hvor meget de samles (større: færre uden for bunkerne).
-  gale: { antal: [2000, 4000], r: 55, tæt: 1.5, nær: 0.06, d: [0.035, 1.0], hæld: 1.55, flad: [0.12, 0.42], form: 'skive', bunke: 2.4, lag: 0.011, farve: [0.20, 0.155, 0.118], farve2: [0.15, 0.135, 0.118], lys: 1.0, kontakt: 0.4, tekstur: 0.6, straale: 'glat', frø: [505, 12, 22] },
+  gale: { antal: [2000, 4000], r: 55, tæt: 1.5, nær: 0.06, d: [0.035, 1.0], hæld: 1.55, flad: [0.12, 0.42], form: 'skive', bunke: 2.4, lag: 0.011, farve: [0.36, 0.27, 0.195], farve2: [0.27, 0.215, 0.17], lys: 1.0, kontakt: 0.15, tekstur: 0.35, straale: 'glat', frø: [505, 12, 22] },
 };
 export const BLOKKE_TRIN = () => (TEST_HURTIG ? { til: true, n: 0, kort: 512 } : efterTrin({ til: false, n: 0, kort: 0 }, { til: true, n: 0, kort: 2048 }, { til: true, n: 1, kort: 4096 }));
 
@@ -737,7 +737,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
         // Flest i pletter (Europa: det rodede felt, Enceladus: få og spredte, Titan: pletter som på Huygens' billede)
         const plet = støj2(ø / 9.3, no / 9.3) * 0.65 + støj2(ø / 3.1 + 7, no / 3.1) * 0.35;
         if (fri && Math.hypot(ø - fri[0], no - fri[1]) < fri[2] + 0.7 * d) continue;
-        if (B.bunke ? rr() > 0.06 + 2.2 * Math.max(plet - 0.22, 0) ** B.bunke * 2.2 : rr() > (titan ? 0.15 + 0.85 * plet * plet * 1.6 : 0.25 + plet)) continue;
+        if (B.bunke ? rr() > 0.1 + 5 * Math.max(plet - 0.22, 0) ** B.bunke : rr() > (titan ? 0.15 + 0.85 * plet * plet * 1.6 : 0.25 + plet)) continue;
         const h = højdeVed(ø, no);
         const e = 0.6;
         const hx = (højdeVed(ø + e, no) - højdeVed(ø - e, no)) / (2 * e), hy = (højdeVed(ø, no + e) - højdeVed(ø, no - e)) / (2 * e);

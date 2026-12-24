@@ -217,12 +217,16 @@ const LAGENE_GLSL = /* glsl */ `
     vec3 n1 = pStoejG(M1 * en + 5.3), n2 = pStoejG(M2 * en + 1.7), n3 = pStoejG(en * 5.3);
     vec2 g = hG + 0.42 * (n1.yz * M1) + 0.13 * (n2.yz * M2) + 0.022 * 5.3 * n3.yz;
     float hj = h + 0.42 * n1.x + 0.13 * n2.x + 0.022 * n3.x + 0.03 * dB;
+    // (to takkede bølger, så kanterne brydes i lige stykker med hjørner)
+    float z1 = fract(dot(en, vec2(1.9, 0.7)) + 1.6 * n2.x) - 0.5, z2 = fract(dot(en, vec2(-0.9, 2.7)) + 1.3 * n1.x) - 0.5;
+    hj += 0.045 * abs(z1) + 0.032 * abs(z2);
+    g += 0.045 * sign(z1) * vec2(1.9, 0.7) + 0.032 * sign(z2) * vec2(-0.9, 2.7);
     // (lagene er ikke lige tykke: q vokser snart hurtigt, snart langsomt, og qf er hvor hurtigt)
     float q0 = hj / ${TRIN.toFixed(3)}, qf = 1.0 + 0.62 * cos(2.1 * q0) + 0.2 * cos(0.77 * q0);
     float q = q0 + 0.295 * sin(2.1 * q0) + 0.26 * sin(0.77 * q0), lagNr = floor(q);
     float gl = max(length(g), 0.02);
     vec4 a = pHash4(vec2(lagNr, 7.0));
-    float m = a.x > 0.5 ? 3.0 : 1.0, T = ${TRIN.toFixed(3)} / (m * max(qf, 0.25)); // (tre tynde lag eller ét tykt)
+    float m = a.x > 0.5 ? 3.0 : 1.0, T = ${TRIN.toFixed(3)} / (m * max(qf, 0.5)); // (tre tynde lag eller ét tykt)
     float fq = fract(q * m);
     vec4 b = m > 1.5 ? pHash4(vec2(floor(q * m), 3.0)) : a;
     // m til kanten op mod det næste trin (e) og ned til det forrige (e2), og kantens bredde
@@ -233,8 +237,8 @@ const LAGENE_GLSL = /* glsl */ `
     float kant = (1.0 - smoothstep(br * 0.6, br * 1.2, e)) * (0.15 + 0.85 * st);
     // Sandet: under en blød flade. Det dækker trinnene i det lave og mest, hvor fotoet er mørkt.
     vec3 s1 = pStoejG(en * 0.21 + 9.1);
-    float over = (0.13 * n2.x + 0.42 * n1.x * 0.35 + (fq - 0.5) * T * 0.4 + 0.02 * dB) - (0.02 + 0.2 * s1.x + (0.5 - f) * 0.35);
-    pSand = vis * (1.0 - smoothstep(-0.012, 0.012, over));
+    float over = (0.13 * n2.x + 0.12 * n1.x + 0.05 * n3.x + (fq - 0.5) * T * 0.8 + 0.045 * dB) - (0.17 * s1.x + (0.5 - f) * 0.4);
+    pSand = vis * (1.0 - smoothstep(-0.007, 0.007 + 0.1 * fod, over));
     float klippe = vis * (1.0 - pSand);
     pDel = klippe;
     pKant = klippe * kant;
@@ -244,7 +248,7 @@ const LAGENE_GLSL = /* glsl */ `
     // Skyggen fra det næste trin op mod Solen, regnet af afstanden og trinnets højde
     float ls = max(length(solT.xz), 1e-3);
     float dn = dot(ud, vec2(solT.x, -solT.z) / ls);
-    float sl = T * (0.1 + 0.9 * st) * min(ls / max(solN, 0.05), 7.0) * max(dn, 0.0);
+    float sl = min(T, 0.06) * (0.1 + 0.9 * st) * min(ls / max(solN, 0.05), 7.0) * max(dn, 0.0);
     pSk = 1.0 - vis * (1.0 - 0.8 * pSand) * smoothstep(-0.004, 0.008, sl - e);
     pAO = 1.0 - klippe * 0.35 * st * (1.0 - smoothstep(0.0, br + 0.035, e));
     // Farven: fladerne lyse af støv, lag for lag lidt forskellige, og lysest ude ved kanten, hvor vinden har fejet dem
@@ -256,7 +260,7 @@ const LAGENE_GLSL = /* glsl */ `
       float fa = dot(en, vec2(0.86, 0.5)) * 70.0 + 9.0 * n2.x + 3.0 * n3.x + 6.0 * n1.x;
       pG += pSand * bv * (0.1 + 0.22 * s1.x) * (cos(fa) + 0.35 * cos(2.0 * fa + 0.8)) * bd;
     }
-    pAlb = mix(pAlb, 0.7, pSand);
+    pAlb = mix(pAlb, 0.72, pSand);
   }`;
 // Lyset på stenene i 3D (js/maaner/blokke.js): som på jorden, med landskabets skygge i lag 0 og lyset, som den
 // solbeskinnede jord kaster op på siderne, så skyggesiden ikke er sort
@@ -538,8 +542,8 @@ const lavFragment = (J) => /* glsl */ `
                 if (jez < 0.5) g += (b.zw - 0.5) * 0.5 * smoothstep(0.1, 0.3, t);
                 stenN = clamp(g, -3.0, 3.0) * vis;
                 // farven: mørkere og mere grå end sandet (som på fotoerne), nogle lysere
-                stenAlb = mix(1.0, jez > 0.5 ? ${J ? '0.85 + 0.45' : '0.5 + 0.35'} * a.w : 0.72 + 0.4 * a.w, vis);
-                stenGraa = vis * (jez > 0.5 ? ${J ? '0.4' : '0.7'} : 0.45);
+                stenAlb = mix(1.0, jez > 0.5 ? ${J ? '0.85 + 0.45' : '0.5 + 0.35'} * a.w : ${J?.art === 'gale' ? '0.9 + 0.35' : '0.72 + 0.4'} * a.w, vis);
+                stenGraa = vis * (jez > 0.5 ? ${J ? '0.4' : '0.7'} : ${J?.art === 'gale' ? '0.12' : '0.45'});
               }
             } else if (hM > 0.0) fodM = max(fodM, vis * (1.0 - smoothstep(0.0, 0.3, -t))); // lidt mørkere ved foden
           }
@@ -570,7 +574,7 @@ ${J ? `    // Jorden tæt på: flisen (sand og grus) og klippepladerne. Solens r
 ${J.art === 'gale' ? `    lagene(en, f, fod, vRel.y, vec2(-n.x, n.z) / max(n.y, 0.2), solT, solN, wJord);
     float flise = mix(0.8, 0.22, pSand); // (kun lidt af klippens revner i sandet)
     rel *= stenAlb * pAlb * (1.0 + 0.22 * dB * flise);
-    stenGraa = max(stenGraa, max(0.55 * pSand, 0.6 * pKant));
+    stenGraa = max(stenGraa, max(0.22 * pSand, 0.35 * pKant));
     dSk = mix(dSk, 1.0, 0.7 * pSand);
     dAO = mix(dAO, 1.0, 0.7 * pSand);
 ` : `    plader(en, f, fod, solT, solN, wJord);
@@ -588,7 +592,7 @@ ${J.art === 'gale' ? `    lagene(en, f, fod, vRel.y, vec2(-n.x, n.z) / max(n.y, 
     vec3 c = mix(vec3(0.07, 0.06, 0.055), vec3(0.18, 0.118, 0.078), smoothstep(0.35, 1.0, rel));
     c = mix(c, vec3(0.30, 0.20, 0.13), smoothstep(1.0, 1.7, rel));
     c *= mix(vec3(1.0), clamp(tone, 0.6, 1.6), 0.5);${J ? `
-    c *= ${J.art === 'gale' ? 'vec3(1.35, 1.42, 1.55); // (målt mod Curiositys foto fra Naukluft)' : 'vec3(0.76, 0.66, 0.6); // (mørkere og rødere, målt mod Perseverances foto fra landingsstedet)'}` : ''}
+    c *= ${J.art === 'gale' ? 'vec3(1.5, 1.72, 1.8); // (målt mod Curiositys foto fra Naukluft)\n    c *= mix(vec3(1.0), vec3(1.12, 0.97, 0.84), pSand); // (sandet er gråbrunt)' : 'vec3(0.76, 0.66, 0.6); // (mørkere og rødere, målt mod Perseverances foto fra landingsstedet)'}` : ''}
     c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.94), stenGraa); // stenene er mere grå end sandet
     if (stenU >= 0.0) c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.94), 0.5) * (jez > 0.5 ? 0.55 + 0.35 * stenB.w : 0.7 + 0.4 * stenB.w);
     // Skygger fra bjerge og bakker
