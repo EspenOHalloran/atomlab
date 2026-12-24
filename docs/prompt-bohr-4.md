@@ -4,6 +4,8 @@
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene.
 
+**Brugt 24. december 2026.** B3 er lavet, og næste er [B4](prompt-bohr-5.md).
+
 ## Prompt (kopiér)
 
 > Spor: Videnskabsfolkene. Navngiv chatten "Videnskabsfolkene · Bohr B3: Reglen". Tjek først i `origin/main`, at B3 ikke er lavet (`git show origin/main:js/data/forloeb/bohr.js | grep "id: 'regel'"`). Ny gren `claude/bohr-b3` fra `main`.
