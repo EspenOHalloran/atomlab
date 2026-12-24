@@ -3,7 +3,7 @@
 // kloden (a) og med landskabet (b) gennem komponist.render, altså med tonekurven. skiftPrøve tegner uden den, så dens tal er
 // ikke det, man ser. Skriver den største forskel (0-255), middel, retning (over 0: landskabet er lysest) og antal pixel.
 // Brug: node tests/vaerktoejer/maane-skift.mjs <europa|enceladus> <pc|tab> <klokker, fx 6.6,7.3,8> <navn> [gem] [sted 0-1]
-// Med gem lægges <navn>-<klokke>-a.png og -b.png i tests/billeder/maaner/skift/. Ca. 25 s pr. klokkeslæt.
+// OP=1 foran måler flyvningen op i kredsløb. Med gem lægges <navn>-<klokke>-a.png og -b.png i tests/billeder/maaner/skift/. Ca. 25 s pr. klokkeslæt.
 // (Tallene efter "skiftPrøve" i linjen er målt i meget lav opløsning og kan ikke bruges.)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -34,6 +34,11 @@ const bill = (n) => fm((n) => new Promise((r) => { let i = 0; const f = () => (+
 // det rigtige sted: første s, hvor landskabet slås til
 let s = s0 != null ? +s0 : 0;
 if (s0 == null && måne === 'europa') { let a = 0, c = 0.8; await fm(() => atomlabTest.solsystem.fænomen().land1()); for (let i = 0; i < 12; i++) { const m = (a + c) / 2; await fm((m) => atomlabTest.solsystem.fænomen().flyvTil(m), m); await bill(2); const h = await fm(() => atomlabTest.solsystem.fænomen().kamera().højde / 1000); if (h > 899) a = m; else c = m; } s = c; }
+// OP=1: flyvningen op i stedet for ned (man lander, letter igen og stilles samme sted på vejen op)
+if (process.env.OP) {
+  await fm(() => { const f = atomlabTest.solsystem.fænomen(); f.land1(); f.flyvTil(0.9); f.hop(); }); await vent(() => atomlabTest.solsystem.fænomen().tilstand() === 'står');
+  await fm(() => atomlabTest.solsystem.fænomen().op1()); s = Math.max(s, 0.001);
+}
 await fm((s) => atomlabTest.solsystem.fænomen().flyvTil(s), s); await bill(3);
 log('s', s, 'km', await fm(() => atomlabTest.solsystem.fænomen().kamera().højde / 1000), 'landskab', await fm(() => atomlabTest.solsystem.fænomen().scenen().landskab));
 for (const k of kl.split(',').map(Number)) {

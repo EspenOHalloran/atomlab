@@ -17,7 +17,7 @@ import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl, SKYGGE_GLID_GLSL, SKYGGE_GLID_HOVED } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
-import { MÅNE_KLODE } from './maaneklode.js';
+import { MÅNE_KLODE, SÆNK } from './maaneklode.js';
 import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
 import { RYG_GLSL } from './isrygge.js';
 import { lavBlokke } from './blokke.js';
@@ -80,6 +80,11 @@ export const SKYGGE_STRIMMEL = { tablet: 128 * 64 };
 export const skyggeStrimmel = () => efterTrin(SKYGGE_STRIMMEL.tablet, null, 1024 * 512);
 
 // ---------- Isens shadere ----------
+// Til nettets vertex-shader: Lige når landskabet slås til (uKlodeVaegt 1), ligger det fladt på klodens kugle (SÆNK under
+// stedet), og det rejser sig i takt med, at detaljerne kommer. Ellers flyttede kortets fine streger sig ca. en kvart pixel
+// i ét billede, for landskabet ligger op til ca. en halv km højere, og kloden ses skråt (rettelsen 24. december 2026).
+const klodeVertex = (R) => /* glsl */ `
+  if (uKlodeVaegt > 0.0) p.y = mix(p.y, sqrt(max(${((R - SÆNK * 1000) ** 2).toExponential(7)} - dot(p.xz, p.xz), 0.0)) - ${R.toFixed(1)} - uH0, uKlodeVaegt);`;
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
 // kantede isklumper. maks: nettets rækkevidde (m), R: månens radius (m) og kortSkala (klodens kort til isens "rel",
 // maaneklode.js): til overgangen til kloden ved kanten. måne: til detaljerne tæt på (js/maaner/detalje.js).
@@ -737,7 +742,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
   Object.assign(u, blokke.uniforms);
   const mat = new THREE.ShaderMaterial({
     uniforms: u,
-    vertexShader: netVertex({ R, hoved: detaljeHoved(MÅ.id) + DETALJE_VERTEX_HOVED, ekstra: DETALJE_VERTEX }),
+    vertexShader: netVertex({ R, hoved: `uniform float uKlodeVaegt;\n${detaljeHoved(MÅ.id)}${DETALJE_VERTEX_HOVED}`, ekstra: DETALJE_VERTEX + klodeVertex(R) }),
     fragmentShader: fragment(MÅ.id === 'enceladus', SOL_TAN, ML.maks, R, MÅNE_KLODE[MÅ.id].kortSkala, MÅ.id, blokke.glsl),
   });
   mat.extensions = { derivatives: true };

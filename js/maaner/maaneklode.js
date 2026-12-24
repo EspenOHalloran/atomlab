@@ -17,7 +17,7 @@ import { lokalt } from '../data/maaner/staamaaner.js';
 import { LUFT_GLSL } from './titanverden.js';
 import { TITAN_UDE_GLSL } from '../solsystem/atmosfaere.js';
 
-const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
+export const SÆNK = 0.25; // km: kloden ligger så meget under landskabet (Europas lag har højderne −69 til 121 m)
 // Pr. måne: kortets grå (0-1) til isens "rel" (2 · lagenes foto, se isverden.js), isens lysstyrke (som uIs i isverden.js)
 // og kappens vinkel (hullet under landskabet, lidt mindre end nettets rækkevidde)
 export const MÅNE_KLODE = {
