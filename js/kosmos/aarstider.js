@@ -626,7 +626,8 @@ export default {
           const styrke = nær * (danmark ? Math.max(0, 1 - bundtLys * 3) : 1);
           prik.visible = styrke > 0.01;
           navn.material.opacity = styrke;
-          navn.visible = styrke > 0.01 && (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
+          // (telefoner: kun Danmark, som i kortet, for Australien ramte fanen til højre)
+          navn.visible = styrke > 0.01 && (danmark || !LILLE()) && (ux * kx + uy * ky + uz * kz) / (Math.hypot(ux, uy, uz) * Math.hypot(kx, ky, kz)) > -0.15;
         }
         nord.sprite.visible = nær > 0.5;
         for (const x of [nord, bundtSkilt, juniSkilt, lysSkilt, ...navne.map((n) => n.skilt)]) x.følgPx(bogstaver());

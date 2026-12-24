@@ -25,5 +25,5 @@
 4. `/faktatjek` på de nye tekster (4½ gange, 147 og 152 mio. km, jævndøgn, "Ærligt talt").
 5. `docs/kode/kosmos-2.md`, `docs/kode.md` (den nye fil), `tests/docs/solsystemet.md`, en erfaring om `pasIRude` (kameraet passes ind uden om kort og knapper, og skilte i fast px kræver dæmpning), sporets fil og historikken.
 6. `docs/ikke-afproevet.md`: nr. 72 (tjek i `origin/main` først. 70 er Lys og farver, 71 er forsiden): Kan man med egne ord sige, hvorfor det er koldt om vinteren? Er datoen let at trække med en finger?
-7. `docs/prompt-aarstider-3.md`: prompten til B2 (turen med ét gæt, [review-aarstider.md](review-aarstider.md)). Brugeren har valgt "Tur først, så Stå i Danmark".
+7. `docs/prompt-aarstider-3.md`: prompten til B2 (turen med ét gæt, [review-aarstider.md](../review-aarstider.md)). Brugeren har valgt "Tur først, så Stå i Danmark".
 8. `/faerdig`, PR med `gh api`, merge, tjek `.merged`, og besked til orkestratoren. Blender: nej til del A (reviewet).
