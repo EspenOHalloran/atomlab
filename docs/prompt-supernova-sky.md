@@ -1,5 +1,7 @@
 # Prompt: Supernovaens sky (løft til introturen)
 
+**Lavet 24. december 2026** ([koden](kode/supernova.md), [før og efter](introtur/supernova.jpg)).
+
 *Skrevet 24. december 2026 af orkestrator (30). **Brugerens go samme dag:** "Gå med dine anbefalinger" (til [introturens drejebog](drejebog-introtur.md), løft nr. 1). **Model: Opus. Effort: xhigh** (svær shader). Spor: Solsystemet og Kosmos. Én PR.*
 
 **Hvorfor:** Skyen efter eksplosionen ligner farvet konfetti og er introturens svageste sted, og den er også med i den korte udgave, som familien ser først. Se scene 7 i [introtur-pc.jpg](introtur/introtur-pc.jpg).

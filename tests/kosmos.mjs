@@ -115,6 +115,30 @@ tjek('"Kun grafik": bjælken og tidsknappen ses', await page.isVisible('#kosmosB
 await page.click('#kosmosBjælke button:has-text("eksplodere")');
 tjek('"Kun grafik": et tryk i bjælken virker', (await page.evaluate(() => window.atomlabTest.kosmos.bjælke())).some((x) => x.tekst.includes('Ny stjerne')));
 await page.click('#kosmos .knap-kungrafik');
+// Supernovaens sky (24. december 2026, js/kosmos/supernovasky.js): kortet med trådene tegnes, mens stjernen lever, skyen vokser,
+// står stille på pause, farverne er forklaret, og kortet frigives, når man går videre
+{
+  const ev = (f) => page.evaluate(f);
+  await ev(() => atomlabTest.kosmos.vælg('pulsar'));
+  const teksturer = () => ev(async () => (await import('/js/scene3d.js')).verden.renderer.info.memory.textures);
+  const før = await teksturer();
+  await ev(() => atomlabTest.kosmos.vælg('supernova'));
+  await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.sky().klar, null, { timeout: 30000, polling: 100 }).catch(() => {});
+  const levende = await ev(() => atomlabTest.kosmos.fænomen().sky());
+  tjek('supernova: trådene er tegnet, før stjernen eksploderer, og skyen er skjult', levende.klar && !levende.synlig, JSON.stringify(levende));
+  const [tidlig, sen, liste] = await ev(() => { const k = atomlabTest.kosmos; k.trykPå('eksplodere'); k.spol(4); const a = k.fænomen().sky(); k.spol(6); return [a, k.fænomen().sky(), document.querySelector('#kosmos').textContent]; });
+  tjek('supernova: skyen vokser efter eksplosionen', tidlig.synlig && sen.strakt > tidlig.strakt * 2, JSON.stringify([tidlig, sen]));
+  tjek('supernova: panelet forklarer farverne i skyen med alle syv lag', /hvilket lag gassen kommer fra/.test(liste) && /gassen kommer fra:\s*Hydrogen\s*Helium\s*Carbon\s*Neon\s*Oxygen\s*Silicium\s*Jern/.test(liste));
+  await ev(() => atomlabTest.kosmos.sætTid('pause'));
+  const p1 = await ev(() => atomlabTest.kosmos.fænomen().sky().strakt);
+  await ev(() => new Promise((f) => { let n = 0; const b = () => (++n > 4 ? f() : requestAnimationFrame(b)); b(); }));
+  tjek('supernova: skyen står stille på pause', p1 === (await ev(() => atomlabTest.kosmos.fænomen().sky().strakt)));
+  const ny = await ev(() => { const k = atomlabTest.kosmos; k.sætTid('spil'); k.trykPå('Ny stjerne'); return k.fænomen().sky(); });
+  tjek('supernova: "Ny stjerne" skjuler skyen', !ny.synlig && ny.klar, JSON.stringify(ny));
+  await ev(() => atomlabTest.kosmos.vælg('pulsar'));
+  const efter = await teksturer();
+  tjek('supernova: kortet med trådene frigives, når man går videre', efter <= før + 2, `${før} → ${efter}`);
+}
 // Betelgeuse eksploderer (et fænomen for sig fra 20. november 2026, før en kontakt i Supernova): adressen åbner det,
 // stjernens plads på himlen, lyskurven, Supernova har ingen kontakt men et link, og kameraet er tilbage bagefter
 await page.evaluate(() => { location.hash = '#kosmos:betelgeuse'; });

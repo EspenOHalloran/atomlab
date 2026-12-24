@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 ("Stå i Danmark").*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Supernovaens sky).*
 
-**Senest lavet (24. december 2026): Årstiderne, "Stå i Danmark" (B1)** (status **prøve**, nr. 79 i Ikke afprøvet, [koden](../kode/staa-i-danmark.md)). Man dykker fra kloden ned i en have under en glaskuppel og trækker i datoen: Solens bue synker, løvet falder, og ens skygge vokser fra 1,0 til 8,3 m. Den er det sjette og sidste trin i turen "Sommer til jul" og en knap i laboratoriet. To lysende biler viser, hvor lang skyggen er. Haven er lavet i Blender (0,29 MB).
+**Senest lavet (24. december 2026): Supernovaens sky** (status **prøve**, nr. 81 i Ikke afprøvet, [koden](../kode/supernova.md), [før og efter](../introtur/supernova.jpg)). Løft nr. 1 til introturen: Gassen er nu et net af tynde tråde i lagenes farver med huller, dybde, en chokfront og lys indefra. "Lige nu" forklarer farverne efter eksplosionen. Ikke målt på Tab A11.
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
