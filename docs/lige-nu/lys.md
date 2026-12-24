@@ -11,4 +11,4 @@
 **Delen er hel og venter på prøven** (numrene ovenfor). Siger I ja til bordet fra Blender, så er skiftet lille: `VIL_HAVE` i `js/lys/bord.js` vendes om (som `?baenk=gammel` ved kvantebænken), og hele `lys` køres igen. Strøm og magneter har fået sit eget spor ([strom.md](strom.md)).
 
 ## Spørgsmål til jer
-**Skal bordet fra Blender være det, alle får?** Se billedet, og prøv nr. 70 på tabletten først. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
+**Bordet fra Blender: jeres valg 24. december 2026: "Det kører glat på Tab A11, giv det til alle"** ([prompten](../prompt-lys-blender-4.md), startes på den næste frie plads). Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
