@@ -24,13 +24,14 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 - **Forløb · Introturen, drejebogen:** session_01VDmQuAcrRr45nNokb5yYvi, `claude/introtur-drejebog`, [prompten](prompt-introtur-1.md). Når den er færdig: Vis det samlede billede fra `docs/introtur/`, de vigtigste valg og Blender-listen i chatten, og stil spørgsmålene ét ad gangen. **Byg ikke før brugerens go.**
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Ilds bord fra Blender, session 2:** `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Nr. 80. Sig til sessionen, at erfaringen om langsomt net fra #975 også kan gælde her. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
+1. **Ilds bord fra Blender, session 2:** `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Nr. 80. Sig til sessionen, at erfaringerne om langsomt net fra #975 og Huygens (3) også kan gælde her: Er selve modulet (`import()`) langsomt og ikke kun `.glb`-filen, skal nødløsningen også komme. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
 2. **Bohr B7** ([prompten](prompt-bohr-8.md), Opus, high), og så B8. Den kan få brug for et domæne: Bed om det med `update_environment`, når brugeren er til stede.
 3. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 4. **Introturens byggetrin og Blender-løft**, når brugeren har sagt go til drejebogen. De går foran resten af køen.
 5. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
 6. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.
-7. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
+7. **Nødløsningen, når modulet er langsomt:** `js/kvante/baenk.js`, `js/lys/bord.js` og bordet i `js/strom/` henter måske modulet med `import()`, før uret i `js/blender/hent.js` starter, så den gamle model aldrig kommer frem på et langsomt net. Set i koden af Huygens-sessionen (de to første), ikke afprøvet. Ret det som `MODUL_S` i Huygens, helst ét sted i `js/blender/hent.js`, men ikke samtidig med Ilds bord. Lille opgave, Opus, high.
+8. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
 - **Prøvelisten:** Næste ledige nummer er 81.
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)

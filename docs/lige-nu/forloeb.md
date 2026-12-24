@@ -2,12 +2,10 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (23. december 2026): Færre gæt PR 7, Bøgerne, den sidste** ([planen](../arkiv/plan-faerre-gaet.md), stilguiden B4, status prøve):
-- **Fire ture, fra 12 gæt til 6:** "Den nye stjerne" (gæt i trin 4), "Himlens ur" (trin 2 og 3), "Lige hurtigt for alle" (trin 2 og 3) og "Tre små stjerner" (trin 2). Hvert gæt har ét rigtigt svar. **Alle syv PR'er er lavet.**
-- **To gæt er skrevet om:** Batteriet på vægten har kun "Nej" og "Ja, en lille smule". Galileis 8. januar spørger, hvorfor stjernerne nu står vest for Jupiter, og Så svarer med det samme.
-- **To scener venter ikke mere:** Rømers ur den 9. november har knappen "Start uret", og Galileis første række tegnes af sig selv.
-- **Nyt "Flyttede den sig imens?"** (Tycho trin 5) og **"Hvorfor kunne han ikke se den?"** (Galilei trin 3), fra de gamle svar.
-- Prøven er nr. 45 i [Ikke afprøvet](../ikke-afproevet.md).
+**Senest lavet (24. december 2026): Introturens drejebog** ([drejebogen](../drejebog-introtur.md), [billederne](../introtur/introtur-pc.jpg), kun dokumenter):
+- 15 scener på ca. 3 minutter og en kort udgave på 55 sekunder, valgt efter ca. 90 skærmbilleder. Alle syv verdener er med.
+- Skærmene kan hentes på forhånd, og et frosset billede skjuler skiftet. Turen får sin egen lille motor.
+- **Venter på jer:** se billederne, svar på de fem spørgsmål, og sig go. Så startes [byggetrin 1](../prompt-introtur-2.md).
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 
