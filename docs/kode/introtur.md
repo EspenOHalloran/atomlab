@@ -33,7 +33,7 @@
 | DNA | `js/liv.js` | Atomerne med det samme (`gåTil('atomer')`), ingen toning til bånd |
 | Stjernen | `js/fusion.js` | Tre låste heliumkerner bliver til carbon på faste tidspunkter (`møde`, `carbon`). Temperaturen stilles til 45, så farven er gylden, og de andre kerner ikke selv smelter sammen. De andre kerner starter ikke foran `NÆR` (kameraets side) og glider ud af midten, set fra kameraet (`gørPlads`), så de aldrig dækker carbonkernen. Glimtet er mindre og kortere end i Stjerneovnen. `slut()` sætter ovnen tilbage |
 | Supernova | `js/kosmos/supernova.js` | Stjernen synker sammen og eksploderer efter `bum` sekunder, uden snit og lag. Scenen venter, til skyens kort er tegnet ([supernova.md](supernova.md)) |
-| Sort hul | `js/kosmos/sorthul.js` | Skjuler navnene |
+| Sort hul | `js/kosmos/sorthul.js` | Skjuler navnene og venter på linsens shader (`klar`) |
 | Ny stjerne | `js/kosmos/stjernefoedsel.js` | Skyen er faldet sammen i `fra` sekunder og står stille (`holdt`), til scenen begynder. Stjernen og planeterne laves skjult med det samme, så der ikke laves shadere midt i scenen. Stjernen tænder 15 s efter skyens start, altså efter 15 − `fra` sekunder. Uden tekster og kameraets egne ture (`iFilm`), med mindre prikker og svage stråler |
 | Saturn | `js/kosmos/saturn.js` | Kameraet er bag Saturn, og vinklen fra Saturn til Solen vokser (`fri`, grader), så Solen kommer frem bag kanten og ud ved ringene. Ingen baner og navne, og månernes kort hentes ikke |
 | Enceladus | `js/maaner/staamaaner.js` | Står på isen med det samme (`ståNu`) og løfter blikket (`blik`) |
