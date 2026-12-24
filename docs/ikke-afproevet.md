@@ -443,6 +443,13 @@
   - *Se efter:* Føles loddet let at styre, eller driller det? Mærker man det, når søjlen bryder gennem stregen? Kan skriften i tegningen læses på højkant? Er knapperne med de 12 prøver store nok? Opdager han selv, at ét af uranpulverne går over stregen ved rent uran? (Det sorte. Sig det ikke.)
   - *Spørg bagefter:* Hvad var forskellen på de to sten? (De var lavet af det samme, men den fra bjerget strålede meget mere.) Hvad tænkte Marie så? (Der gemmer sig noget i stenen.)
   - *Godt nok:* Han siger selv, at de to sten var det samme stof, uden at I spørger to gange.
+- **86. Det sorte hul i Høj (pc med GeForce på 4K-fjernsynet, ca. 4 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#menu. Vælg Høj under "Grafik" i hjælpen (?), og åbn så Kosmos → Sort hul og bagefter `#introtur:kort`.
+  - *Gør:* Se på hullet i 20 sekunder, og drej det. Se så turen uden at røre noget. Tryk "Kopiér" i måleren til sidst, og send tallene.
+  - *Se efter:* Er trådene i gassen skarpe fra det første øjeblik, eller bliver billedet sløret undervejs? Flimrer trådene eller stjernerne, når I drejer? Kører det glat? Står der "Sort hul: opløsning 1.00 → 0.85" i måleren? Tjek også "Lærred" i måleren: Der skal stå 3840 × 2160.
+  - *Første gang:* Tag tid på, hvor længe I ser "Et øjeblik" (eller "Henter …" i turen), før hullet kommer frem, og se, om billedet fryser imens. Det kan ikke måles i testbrowseren. Tager det over ca. 10 sekunder, eller hakker det, så vælg Normal under "Grafik" i hjælpen (?), og skriv det.
+  - *Spørg bagefter:* Ligner det højeste kvalitet nu?
+  - *Godt nok:* Skarpt hele vejen gennem turens 7 sekunder og mindst 50 billeder i sekundet.
 - **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
   - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
   - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.

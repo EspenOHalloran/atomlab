@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { verden, visRumstøv, passerTil, centrerVindue, ROLIG } from '../scene3d.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
-import { lavLinse, LINSE_KVALITET } from './linse.js';
+import { lavLinse } from './linse.js';
 import { holdSkyggenSort } from './skygge-sort.js';
 
 // Det, der skal passe i pladsen: skyggen (3,9) og buen om den. Skiven (15) må gå ud over. På en telefon på højkant er pladsen
@@ -42,7 +42,7 @@ export function lavOversigt(grupper) {
       });
       plads.observe(boks.hul);
 
-      const linse = lavLinse({ kvalitet: LINSE_KVALITET });
+      const linse = lavLinse();
       gruppe.add(linse.flade);
       const sort = holdSkyggenSort(verden, gruppe);
       visRumstøv(false); // (som i Sort hul: støvet bliver ikke bøjet)
