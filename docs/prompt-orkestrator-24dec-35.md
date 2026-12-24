@@ -22,7 +22,8 @@ Navngiv chatten "Orkestrator · 24. december (35)". **Alt i [prompten til (34)](
 
 ## Køen (højst tre, én pr. spor)
 1. **Det sorte hul i højeste kvalitet** (prompt-introtur-4.md, "Særskilt opgave", Opus xhigh): på den første ledige plads.
-2. **Introturen, session 2** (`docs/prompt-introtur-5.md`), når session 1 er merget.
-3. **Curie C4** (`docs/prompt-curie-5.md`, skrives af C3 del 2).
-4. Skiftet på månerne (`claude/maaner-skiftet`), hylden i Blender og Millers glasopstilling.
+2. **Hylden med bøger i Blender, til introturen og Opdagelserne** (brugeren samme aften: "Der må gerne bruges blender og xhigh hvis du skønner det fordelagtigt"). Planen og prompten er opgave 2 i [prompt-ti-minutter.md](prompt-ti-minutter.md) kl. 20.51 UTC, og byggeriet startes lige bagefter.
+3. **Introturen, session 2** (`docs/prompt-introtur-5.md`), når session 1 er merget.
+4. **Curie C4** (`docs/prompt-curie-5.md`, skrives af C3 del 2).
+5. Skiftet på månerne (`claude/maaner-skiftet`) og Millers glasopstilling.
 - **Prøvelisten:** Næste ledige nummer er 86 (tjek på main).
