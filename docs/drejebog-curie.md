@@ -210,7 +210,7 @@ I alt ca. 0,8 MB, under Retningens 1 MB. Alt undtagen portrættet hentes først 
 ## 14. Fakta
 Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** tabellen (s. 1101-1102) og de to navne (s. 177 og 1217). **Regnet efter:** 51 % uran og 12 mod 9, 0,34 g pr. ton, forholdet mellem radium og polonium og skyggens bevægelse.
 
-**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (C5, før glassene tegnes), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, artiklen i *Nature* fra 1995 (C8, kun referatet er set) og citatet `curie` (C8). BnF's sider om notesbøgerne og sanatoriets ord om dødsårsagen er læst 24. december 2026.
+**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (slået op i C5: svagt blåligt, faktafilen afsnit 4), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, artiklen i *Nature* fra 1995 (C8, kun referatet er set) og citatet `curie` (C8). BnF's sider om notesbøgerne og sanatoriets ord om dødsårsagen er læst 24. december 2026.
 
 ## 15. Byggeriet (C1-C8)
 *Model: Opus, effort høj (C2 og C5 xhigh, fordi målingen skal føles rigtig, og faren er svær at sige rigtigt). Én PR pr. session. Rækkefølgen er fast, men C6 og C7 kan bytte plads.*

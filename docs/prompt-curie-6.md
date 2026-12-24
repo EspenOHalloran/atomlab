@@ -30,3 +30,13 @@
 - **Mål med `ståStille(page)`** i testene, også med "reducer bevægelse" (erfaringen fra C4).
 - **`tests/vaerktoejer/curie-gaade-billeder.mjs`** er hurtig at kopiere til skurets billeder.
 - **Bliver bogen fire sider,** så tjek testene, der regner med tre opslag hos Curie.
+
+## Status 24. december 2026 kl. 19.25 UTC (grenen `claude/curie-c5`, ikke merget)
+**Lavet:** teksterne og reglerne (`js/data/opdagelser/curie-skur.js`), tegningen (`js/bog/curie-skur.js`), opslaget, linjen i `lavScene`, `videre` i `GÅDE`, CSS'en (`.cs` i Opdagelsernes blok) og `tests/vaerktoejer/curie-skur-billeder.mjs <mappe> [størrelser] [steder]` (alle seks størrelser på 25 sekunder, og intet er klippet eller ruller). Farven på lyset og "næsten ikke ondt" er slået op og står i faktafilen og drejebogen. Wow-runden er lavet én gang ([før](curie/skuret-foer.jpg), [efter](curie/skuret-efter.jpg)) og venter på orkestratorens svar. Når det er givet, slettes `skuret-foer.jpg`.
+
+**Mangler:**
+1. **Testene** i `tests/opdagelser.mjs`: Gådens test siger `!slut.videre && (slut.hylden || rolig)` og skal nu kræve, at vejen "Men kunne nogen se det?" findes og åbner skuret. Se også efter tests, der regner med tre opslag hos Curie. Nye: Node (138 til 226,45, alle veje gennem `muligt`/`gør` ender i `slut`, spalterne og slutlinjen er ord for ord drejebogens afsnit 7, radiums lys er blåt). Browser: 375×667 og 844×390 med `ROLIG` (bogen bliver mørk, ét glas, så tre, så alle med `tilstand().lys`, `farve(x, y)` er mørk og blålig, hånden dækker et glas, "Tænd lampen", de tre par, og alle knapper kan ses). Mål med `ståStille(page)`.
+2. **Prøv `ROLIG`** i hånden (ikke set endnu), og mål billeder i sekundet i mørket med `LAV_KVALITET`.
+3. `node tests/koer-alle.mjs --ændret`, `/faktatjek` (kun det, der ikke står i faktafilen) og `/faerdig`.
+4. **Dokumenterne:** `docs/kode/opdagelser-curie.md` (C5, og "Vejen videre" under C4 rettes), kryds ved C5 i drejebogens afsnit 15, `docs/lige-nu/videnskabsfolkene.md`, "Ikke afprøvet", fælden "radium lyser grønt" i `docs/erfaringer/fakta-faelder-videnskabsfolk-2.md` og `docs/prompt-curie-7.md` (C6: `SKUR.videre: 'Så kom krigen'` viser knappen af sig selv, men se efter pladsen med tre knapper på 667×375).
+5. PR (Blender: nej, glas og lys i mørke står på nej-siden) og merge.

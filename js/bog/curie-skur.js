@@ -49,9 +49,9 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
   felt.innerHTML = `<div class="tg cg cs"><div class="cg-kort"><canvas role="img"></canvas></div>`
     + '<div class="tg-side"><p class="cg-del"></p><p class="hs-linje tg-linje" aria-live="polite"></p>'
     + `<div class="cs-par" hidden><p class="cs-top">${esc(F.før)}</p><p class="cs-top">${esc(F.nu)}</p>${F.par.map(([før, nu], i) => `<button class="cs-før" data-goer="se" data-i="${i}" aria-expanded="false">${esc(før)}</button><p class="cs-nu" id="csNu${i}" aria-hidden="true">${esc(nu)}</p>`).join('')}</div>`
-    + '<div class="cg-knapper" role="group"></div></div></div>';
+    + '<p class="cs-efter" aria-live="polite"></p><div class="cg-knapper" role="group"></div></div></div>';
   const $ = (q) => felt.querySelector(q);
-  const boks = $('.cs'), kort = $('.cg-kort'), lærred = $('canvas'), linje = $('.tg-linje'), knapper = $('.cg-knapper'), delLinje = $('.cg-del'), par = $('.cs-par');
+  const boks = $('.cs'), kort = $('.cg-kort'), lærred = $('canvas'), linje = $('.tg-linje'), knapper = $('.cg-knapper'), delLinje = $('.cg-del'), par = $('.cs-par'), efter = $('.cs-efter');
   let g = lærred.getContext('2d');
   const hoved = g;
   const skrift = getComputedStyle(felt).fontFamily || 'sans-serif', bogSkrift = getComputedStyle(felt).getPropertyValue('--bog-skrift').trim() || 'Georgia, serif';
@@ -122,9 +122,9 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     bæger: { bred: 0.75, væske: (x, y, h) => { g.beginPath(); g.rect(x - h * 0.33, y - h * 0.55, h * 0.66, h * 0.53); }, salt: (x, y, h) => bunke(x, y - h * 0.02, h * 0.32, h * 0.18, 14), kant: (x, y, h) => { g.beginPath(); g.moveTo(x - h * 0.38, y - h * 0.84); g.lineTo(x - h * 0.34, y - h * 0.8); g.lineTo(x - h * 0.34, y - h * 0.06); g.quadraticCurveTo(x - h * 0.34, y, x - h * 0.27, y); g.lineTo(x + h * 0.27, y); g.quadraticCurveTo(x + h * 0.34, y, x + h * 0.34, y - h * 0.06); g.lineTo(x + h * 0.34, y - h * 0.82); }, top: (x, y, h) => { g.beginPath(); g.ellipse(x, y - h * 0.82, h * 0.35, h * 0.04, 0, 0, 2 * Math.PI); } },
   };
   const skurGeo = () => {
-    const smal = W < 520, lav2 = H < 260, h = Math.min(H * 0.15, W * (smal ? 0.17 : 0.13)), k = klem(Math.min(W / 700, H / 430), 0.5, 1.5);
+    const smal = W < 520, lav2 = H < 260, h = Math.min(H * 0.165, W * (smal ? 0.13 : 0.112)), k = klem(Math.min(W / 700, H / 430), 0.5, 1.5);
     return { k, tag: H * 0.19, hylder: [H * 0.4, H * 0.605], bord: H * (lav2 ? 0.86 : 0.84), tyk: Math.max(4, H * 0.016), pyt: { x: W * 0.5, y: H * 0.945, b: W * 0.27, h: H * 0.036 },
-      glas: GLAS.filter((q) => !q.bred || !smal).map((q) => ({ ...q, px: W * (smal ? klem(q.x, 0.1, 0.9) : q.x), py: [H * 0.4, H * 0.605, H * (lav2 ? 0.86 : 0.84)][q.hylde], ph: h * q.h * (q.hylde === 2 ? 1.18 : 1) })), lampe: { x: W * 0.5, y: H * 0.15, r: Math.max(9, 17 * k) } };
+      glas: GLAS.filter((q) => !q.bred || !smal).map((q) => { const ph = h * q.h * (q.hylde === 2 ? 1.16 : 1), halv = (ph * TEGN[q.form].bred) / 2 + W * 0.03; return { ...q, px: klem(W * q.x, halv, W - halv), py: [H * 0.4, H * 0.605, H * (lav2 ? 0.86 : 0.84)][q.hylde], ph }; }), lampe: { x: W * 0.5, y: H * 0.15, r: Math.max(9, 17 * k) } };
   };
   const ruder = (p) => Array.from({ length: 10 }, (_, i) => W * (-0.02 + i * 0.1155)).map((x) => [[x, p.tag], [W / 2 + (x - W / 2) * 1.55, 0]]);
   function tegnRum(farve, p) { // hele skuret i én farve, uden regn og lys
@@ -194,26 +194,26 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
         g.drawImage(lyst, 0, 0, lyst.width, lyst.height, r - q.px, r - my, W, H);
         g.globalCompositeOperation = 'destination-in';
         const m = g.createRadialGradient(r, r, 0, r, r, r);
-        [[0, 0.95], [0.2, 0.62], [0.45, 0.24], [0.72, 0.07], [1, 0]].forEach(([u, a]) => m.addColorStop(u, `rgba(0, 0, 0, ${a})`));
+        [[0, 0.8], [0.2, 0.44], [0.45, 0.16], [0.72, 0.045], [1, 0]].forEach(([u, a]) => m.addColorStop(u, `rgba(0, 0, 0, ${a})`));
         g.fillStyle = m;
         g.fillRect(0, 0, 2 * r, 2 * r);
         g.globalCompositeOperation = 'lighter';
-        skær(r, r, r * 0.8, c, 0.4);
+        skær(r, r, r * 0.85, c, 0.27);
         g.translate(r - q.px, r - my);
         if (f.væske) { f.væske(q.px, q.py, q.ph); fyld(c, 0.2); }
         g.save(); // saltet: hvidt inderst, farvet i kanten, og korn, så det ligner salt og ikke en lampe
         f.salt(q.px, q.py, q.ph);
         g.shadowColor = rgb(c, 0.9);
         g.shadowBlur = q.ph * 0.28 * dpr;
-        fyld(bland(c, [255, 255, 255], 0.38), 0.92);
+        fyld(bland(c, [255, 255, 255], 0.16), 0.74);
         g.shadowBlur = 0;
         g.clip();
-        for (let i = 0; i < 70; i++) { cirkel(q.px + (fast(i) - 0.5) * q.ph * 1.1, q.py - q.ph * 0.5 * fast(i + 80), q.ph * (0.012 + 0.02 * fast(i + 9))); fyld(i % 3 ? [255, 255, 255] : bland(c, NAT, 0.45), 0.5); }
+        for (let i = 0; i < 70; i++) { cirkel(q.px + (fast(i) - 0.5) * q.ph * 1.1, q.py - q.ph * 0.5 * fast(i + 80), q.ph * (0.012 + 0.02 * fast(i + 9))); fyld(i % 3 ? [255, 255, 255] : bland(c, NAT, 0.6), i % 3 ? 0.26 : 0.4); }
         g.restore();
         f.kant(q.px, q.py, q.ph);
-        streg(c, Math.max(1.1, q.ph * 0.024), 0.6);
+        streg(c, Math.max(1, q.ph * 0.02), 0.34);
         f.top(q.px, q.py, q.ph);
-        streg(c, Math.max(1, q.ph * 0.018), 0.45);
+        streg(c, Math.max(1, q.ph * 0.016), 0.26);
       }) };
     });
     return { p, lampe, nat, lys };
@@ -294,7 +294,15 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
       skær(l.x, l.y + 4, H * 0.8, LAMPE, 0.62);
       skær(l.x, l.y + 4, H * 0.16, [255, 244, 206], 0.9);
     }
-    if (nat > 0) { g.save(); g.globalAlpha = nat; g.drawImage(rum.nat, 0, 0, W, H); g.restore(); }
+    if (nat > 0) {
+      g.save();
+      g.globalAlpha = nat;
+      g.fillStyle = rgb(NAT);
+      g.fillRect(0, 0, W, H);
+      g.globalAlpha = nat * (0.1 + 0.9 * glat(1.8, 9, rolig ? 9 : mørke)); // først er der næsten helt sort
+      g.drawImage(rum.nat, 0, 0, W, H);
+      g.restore();
+    }
     const lysNu = p.glas.map(lysAf);
     tegnRegn(p, nat);
     if (nat > 0) {
@@ -304,6 +312,13 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
       g.restore();
     }
     tegnPyt(p, lysNu, nat > 0.5);
+    if (nat > 0) for (const [x0, y0, x1, y1] of [[0, 0, W * 0.07, 0], [W, 0, W * 0.93, 0], [0, 0, 0, H * 0.13], [0, H, 0, H * 0.92]]) { // kanten forsvinder i mørket
+      const k = g.createLinearGradient(x0, y0, x1, y1);
+      k.addColorStop(0, rgb(NAT, nat));
+      k.addColorStop(1, rgb(NAT, 0));
+      g.fillStyle = k;
+      g.fillRect(0, 0, W, H);
+    }
     tegnHånd(nat);
   }
 
@@ -331,7 +346,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     }
     // Vognen: kassen vipper om sit højre hjørne
     const cx = W * 0.3, cy = jord - H * 0.13, b = W * 0.25, h = H * 0.16;
-    vej([[cx - b, cy + 3], [cx - b * 1.35, cy + H * 0.06]]); streg(BLÆK, 3 * k);
+    vej([[cx - b * 0.45, jord - H * 0.085], [cx - b * 1.22, jord - H * 0.03]]); streg(BLÆK, 3 * k);
     g.save();
     g.translate(cx, cy);
     g.rotate(v);
@@ -428,12 +443,15 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     g.lineJoin = g.lineCap = 'round';
     if (an?.slags !== 'skift') { billedet(s.fase)(); return; }
     const u = t01(), nu = s, a = an; // det ene billede toner ud, og det næste toner ind
-    if (u < 0.5) { s = a.fra; an = null; g.globalAlpha = 1 - 2 * u; billedet(s.fase)(); s = nu; an = a; } else {
-      const c = lag(W, H, () => billedet(s.fase)()); // skuret er flere billeder oven på hinanden, så det tones som ét
-      g.globalAlpha = 2 * u - 1;
-      g.drawImage(c, 0, 0, W, H);
-    }
-    g.globalAlpha = 1;
+    an = null;
+    if (u < 0.5) s = a.fra;
+    billedet(s.fase)();
+    s = nu;
+    an = a;
+    g.globalCompositeOperation = 'destination-in'; // skuret er flere billeder oven på hinanden, så det tones til sidst og som ét
+    g.fillStyle = `rgba(0, 0, 0, ${Math.abs(1 - 2 * u)})`;
+    g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'source-over';
   }
 
   // ---------- Tiden ----------
@@ -448,6 +466,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     if (mørke && an?.slags !== 'tænd') {
       const før = mørke;
       mørke += dt;
+      if (før < 1.3 && mørke >= 1.3 || rolig && før < 1) felt.classList.add('cs-bred'); // nu er der sort, så ingen ser scenen vokse
       if (før < 3 && mørke >= 3) visKnapper(); // et dobbelttryk på "Sluk lampen" tænder den ikke igen
       if ((regn -= dt) <= 0) { regn = 3; lyd.sus(5.5, 0.035); } // regnen på glastaget
     }
@@ -499,15 +518,16 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     else if (navn === 'krystal') start('krystal', fra, () => { if (s.fase !== 'plads') { skriv(T.tal[s.omgang]); lyd.streng(1 + s.omgang * 0.25); return; } start('brik', s, () => { skriv(T.tal[4]); lyd.opdaget(); }); });
     else if (navn === 'aften') { skriv(T.lampe); start('skift', fra); }
     else if (navn === 'sluk') { mørke = 0.001; regn = 0.6; hånd = null; visFare(false); skriv(T.slukker); start('sluk', fra, () => skriv(T.mørke)); }
-    else if (navn === 'tænd') { an = null; skriv(''); start('tænd', fra, () => { mørke = 0; hånd = null; visFare(true); skriv(s.fase === 'slut' ? F.slut : F.start); }); }
-    else if (navn === 'se') skriv(s.fase === 'slut' ? F.slut : F.videre);
+    else if (navn === 'tænd') { an = null; skriv(''); start('tænd', fra, () => { mørke = 0; hånd = null; visFare(true); skriv(s.fase === 'slut' ? F.lys : `${F.lys} ${F.start}`); }); }
+    else if (navn === 'se') skriv(s.fase === 'slut' ? F.lys : `${F.lys} ${F.videre}`);
     visKnapper();
     tegnIgen();
   }
   function visFare(til) {
     boks.classList.toggle('cs-fare', til);
+    if (til) felt.classList.remove('cs-bred');
     par.hidden = !til;
-    if (til && !rolig && par.animate) par.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    if (til && !rolig && boks.animate) boks.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 });
   }
 
   // ---------- Knapperne ----------
@@ -518,7 +538,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     lærred.style.touchAction = nat ? 'none' : 'manipulation';
     felt.classList.toggle('cs-nat', nat); // hele bogen bliver mørk (style.css)
     boks.classList.toggle('cs-slut', slut);
-    linje.classList.toggle('løst', slut);
+    if (efter.textContent !== (slut ? F.slut : '')) efter.textContent = slut ? F.slut : '';
     const venter = an ? an.slags !== 'sluk' || mørke < 3 : false, fokus = knapper.contains(document.activeElement);
     knapper.classList.toggle('venter', venter);
     knapper.inert = venter;
@@ -557,7 +577,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     cancelAnimationFrame(ramme);
     iagttager.disconnect();
     for (const [navn, f] of Object.entries(lyttere)) felt.removeEventListener(navn, f);
-    felt.classList.remove('tg-felt', 'cs-nat');
+    felt.classList.remove('tg-felt', 'cs-nat', 'cs-bred');
     felt.replaceChildren();
   }
 
@@ -570,7 +590,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
       visSkuret, udfør,
       spol: (sek = 1) => { for (let t = 0; t < sek; t += 0.02) glid(0.02); tegn(); tegnIgen(); },
       hånd: (x, y) => { hånd = { x: x * W, y: y * H }; tegn(); },
-      tilstand: () => ({ ...s, an: an?.slags ?? null, mørke, linje: linje.textContent, hånd: Boolean(hånd), kører: Boolean(ramme), W, H, lys: rum && mørke ? rum.p.glas.map((q, i) => +lysAf(q, i).toFixed(2)) : [], forord: Boolean($('.ag-forord')) }),
+      tilstand: () => ({ ...s, an: an?.slags ?? null, mørke, linje: linje.textContent, efter: efter.textContent, hånd: Boolean(hånd), kører: Boolean(ramme), W, H, lys: rum && mørke ? rum.p.glas.map((q, i) => +lysAf(q, i).toFixed(2)) : [], forord: Boolean($('.ag-forord')) }),
       // Den gennemsnitlige farve i et felt af tegningen (0-1), så testen kan se, om det er mørkt og blåligt
       farve: (x, y, b = 0.02) => { const d = hoved.getImageData(Math.round(x * lærred.width), Math.round(y * lærred.height), Math.max(1, Math.round(b * lærred.width)), Math.max(1, Math.round(b * lærred.width))).data, m = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) m[k] += d[i + k]; return m.map((q) => Math.round(q / (d.length / 4))); },
       glas: () => (rum ? rum.p.glas.map((q) => ({ x: q.px / W, y: (q.py - q.ph * 0.18) / H, form: q.form, gammel: Boolean(q.gammel) })) : []),

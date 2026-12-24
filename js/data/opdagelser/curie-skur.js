@@ -94,7 +94,7 @@ export const SKUR = {
   dele: ['Del 1 af 4: Et ton sten', 'Del 2 af 4: Tallet, der klatrede', 'Del 3 af 4: Sluk lampen', 'Del 4 af 4: Det, ingen kunne mærke'],
   skilte: {
     ton: 'et ton rester fra minen', gram: 'nogle tiendedele gram', vægt: 'så tungt er et atom', hydrogen: '(hydrogen er 1)',
-    omgang: 'Hver omgang her står for mange hundrede rigtige', tegnet: 'Det grønne skær er tegnet', plads: 'nr. 88',
+    omgang: 'Hver omgang står for mange hundrede', tegnet: 'Det grønne skær er tegnet', plads: 'nr. 88',
   },
   knapper: { tip: 'Tip læsset af', begynd: 'Gå ind i skuret', krystal: 'Krystallisér igen', aften: 'Vent til aften', sluk: 'Sluk lampen', tænd: 'Tænd lampen', slukIgen: 'Sluk lampen igen' },
   læs: 'Uranet er taget ud på minen. Resten er affald, og det må de få. Læg mærke til, hvor meget der kommer.',
@@ -112,7 +112,8 @@ export const SKUR = {
   mørke: 'Saltet lyser af sig selv! Marie skrev i 1908 om "de svagt lysende omrids af det, vi havde arbejdet med". Før hånden hen foran dem.',
   // Del 4: ordret fra drejebogen (afsnit 7). Testen sammenligner med filen
   fare: {
-    start: 'Lyset var smukt. Men strålingen kan man ikke mærke. Tryk på det, de vidste.',
+    lys: 'Lyset var smukt. Men strålingen kan man ikke mærke.',
+    start: 'Tryk på det, de vidste.',
     videre: 'Tryk på det næste.',
     før: 'Det vidste de',
     nu: 'Det ved vi nu',
