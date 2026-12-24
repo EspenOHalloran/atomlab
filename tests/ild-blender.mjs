@@ -105,7 +105,7 @@ const kom = await Promise.all(brudte.map(async ({ side, luk }) => {
 }));
 tjek('mangler filen eller modulet, kommer det gamle bord frem, og lyset kan pustes ud', kom.every(Boolean), JSON.stringify(kom));
 
-// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 5 sekunder og bliver stående
+// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 6 sekunder og bliver stående
 const [fil, modul, luft] = await Promise.all([åbn(PC, { langsom: '**/ildbord.glb' }), åbn(PC, { langsom: '**/ild/bord-blender.js' }), åbn(PC, { langsom: '**/ildbord.glb' })]);
 const filen = async () => {
   await fil.side.evaluate(() => atomlabTest.ild.startTur());

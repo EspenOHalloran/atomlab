@@ -120,8 +120,8 @@ const virker = await brudt.side.evaluate(() => { atomlabTest.strom.spol(7); retu
 tjek('kan modellen ikke hentes, kommer det gamle bord frem, og nålen drejer stadig', kom && nær(gl.antal, gammelt.antal, 2) && gl.navne.length === 0 && nær(virker, 45, 2), JSON.stringify([gl, gammelt.antal, virker]));
 await brudt.side.close();
 
-// Tager det over 6 sekunder, kommer det gamle bord frem. Det bliver stående, til delen åbnes igen, så skifter det
-const sen = await åbn(PC, { langsom: '**/bord.glb' });
+// Tager det over 6 sekunder (her er det modulet, der er langsomt), kommer det gamle bord frem. Det bliver stående, til delen åbnes igen, så skifter det
+const sen = await åbn(PC, { langsom: '**/strom/bord-blender.js' });
 const gammeltFrem = await vent(sen.side, () => atomlabTest.strom.synlig());
 sen.giv();
 await sen.side.waitForTimeout(2500);

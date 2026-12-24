@@ -9,7 +9,6 @@
 
 import * as THREE from 'three';
 import { bagt, lavMappe, tekstur, rummet, former, sætForm, LYS_MAKS } from '../blender/bagt.js';
-import { lavHentModel } from '../blender/hent.js';
 
 const MAPPE = lavMappe('lys');
 const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
@@ -43,7 +42,7 @@ const GENSKÆR = /* glsl */ `
 const PLET = { flamme: 1.05, lampe: 1.0, roer: 1.1, helium: 1.1, neon: 1.1, solen: 0.98 }; // de bløde pletters radius …
 const PLET_SKÅL = 0.78;
 
-async function hentPynt() {
+export async function hentPynt() {
   const [form, trae, flade, lys, kontakt, rum] = await Promise.all([
     former(MAPPE, 'lysbord'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'lys', true), tekstur(MAPPE, 'kontakt'), rummet(),
   ]);
@@ -131,6 +130,3 @@ async function hentPynt() {
     tilstand: () => ({ lys: uLampe.value, dele: uDele.value.toArray(), pletter: ting.filter(([g]) => g.visible).length, teksturer: [trae, flade, lys, kontakt, rum] }),
   };
 }
-
-// Hentningen (js/blender/hent.js): Bordet er skjult, til modellen er der, og kommer den ikke, vises det gamle
-export const lavHentBord = (valg) => lavHentModel({ ...valg, hent: hentPynt, navn: 'Bordet', tekst: 'Henter bordet …' });
