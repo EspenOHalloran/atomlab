@@ -261,6 +261,9 @@ for (const [navn, opts] of størrelser) {
   // Kun turens eget billede står i vinduet bagefter (det forrige må ikke blive stående midt i, mens det toner ud)
   const midtI = await p.evaluate(() => [...document.querySelectorAll('.verden-ture img')].filter((x) => !x.style.transform || Math.abs(parseFloat(x.style.transform.slice(11))) < 5).map((x) => x.getAttribute('src')));
   tjek(`${navn}: ... og kun dens billede står midt i vinduet`, midtI.length === 1 && midtI[0] === o.billede, midtI.join());
+  // På en langsom enhed er hvert billede 0,05 s. 72 af dem giver 3,599999999999995 s, og så må båndet ikke søge efter et billede efter det sidste
+  const langsom = await p.evaluate(async () => { const T = await import('/js/turekort.js'); document.querySelector('[data-ture="overrask"]').click(); try { for (let i = 0; i < 73; i++) T.opdaterTure(0.05, 0, 1.6); return T.tureTest().løber ? 'løber stadig' : ''; } catch (e) { return e.message; } });
+  tjek(`${navn}: "Overrask mig" lander også, når hvert billede tager 0,05 s`, langsom === '', langsom);
   // Går man fra menuen midt i det, er det stoppet, når man kommer igen
   await p.click('[data-ture="overrask"]');
   await p.evaluate(() => { document.querySelector('.tur-start').click(); });
