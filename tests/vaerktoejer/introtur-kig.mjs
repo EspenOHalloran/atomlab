@@ -20,6 +20,9 @@ await page.evaluate(async ([scene, mere, liste]) => {
   atomlabTest.introtur.begynd(nr);
 }, [id, JSON.parse(ekstra), LISTE]);
 await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: navn === 'fire' ? 400000 : 90000, polling: 50 }); // (4K uden grafikkort tager minutter)
+// (en scene, der ikke er klar efter 30 s, springes over af motoren. Så er billedet af en anden scene)
+const vist = await page.evaluate(() => atomlabTest.introtur.tilstand().id);
+if (vist !== id) { console.log(`FEJL: ${id} blev sprunget over, og ${vist} vises. Ingen billeder.`); await b.close(); process.exit(1); }
 for (const t of tider.split(',').map(Number)) {
   await page.evaluate((x) => { atomlabTest.introtur.pause(false); atomlabTest.introtur.tilTid(x); atomlabTest.introtur.pause(true); }, t);
   await page.waitForTimeout(1300);

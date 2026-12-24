@@ -18,7 +18,7 @@ Scenerne sættes ind i `HEL` mellem Enceladus og solopgangen. Teksterne står i 
 5. **5. Carbonatomet (12 s),** hvis der er plads. Uden den er verdenen Atomer kun med som knappen "Byg et atom". Ellers hører den til session 3 sammen med 2 og 3 (cellen og kernen).
 
 ## Færdig
-- `LISTE=hel` er standard i `introtur-ark.mjs` og `introtur-kig.mjs`. Kør `introtur-kig.mjs <scene> lille 3,11` for flere scener samtidig (ca. et minut). Ét 4K-billede (`fire`) tager flere minutter uden grafikkort, så kør det i baggrunden.
+- `LISTE=hel` er standard i `introtur-ark.mjs` og `introtur-kig.mjs`. Kør `introtur-kig.mjs <scene> lille 3,11` for flere scener samtidig (ca. et minut). Billeder i 4K (`fire`) lykkes ikke for de tunge scener uden grafikkort: De er ikke klar inden 30 s og springes over (værktøjet siger det).
 - Testen `introtur` tager selv de nye scener med (den læser listen). Giv hver ny dør højst ét tjek.
 - `/faktatjek` på "Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys", "Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen" og "Men der er gåder, som ingen har løst endnu". De andre er tjekket.
 - `/faerdig`, PR og merge. Skriv prompten til session 3 (scene 2, 3 og 5 og finpudsning efter brugerens ord).
