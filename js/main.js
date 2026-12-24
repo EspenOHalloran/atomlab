@@ -118,10 +118,12 @@ function lavTestAdgang() {
     });
   }
   t.hentet = (id) => !!hentetSkærm(id);
+  let introTest = null;
+  Object.defineProperty(t, 'introtur', { get: () => (intro ? (introTest ??= intro.testAdgang()) : undefined) });
   t.hent = (id) => hentSkærm(id).then(() => true);
   t.aktiv = () => aktivSkærm;
   // Sand, når den skærm, # peger på, er hentet og vist (tests/hjaelp.mjs venter på den efter et skift)
-  t.klar = () => aktivSkærm === (skærmMed(location.hash.slice(1)) ? location.hash.slice(1) : 'menu');
+  t.klar = () => Boolean(intro) || aktivSkærm === (skærmMed(location.hash.slice(1)) ? location.hash.slice(1) : 'menu');
   window.atomlabTest = t;
 }
 
@@ -129,7 +131,26 @@ let skift = 0; // tæller skærmskift, så en langsom hentning ikke viser en sk�
 let bjælke = null; // "Henter …", mens en skærm hentes
 let bjælkeNr = 0; // det skærmskift, bjælken venter for
 
+// Introturen (#introtur og #introtur:kort, js/introtur.js, docs/kode/introtur.md): en film, der selv skifter skærm (åbnSkærm),
+// mens adressen står stille. Enhver anden adresse stopper den.
+let intro = null;
+async function visIntro(kort) {
+  const nr = ++skift;
+  const m = await import('./introtur.js');
+  if (nr !== skift) return;
+  intro = m;
+  m.start({ kort, åbn: (id, sted) => åbnSkærm(id, hentetSkærm(id), sted) });
+}
+function forladIntro() {
+  intro.stop();
+  intro = null;
+  if (aktivSkærm) aktivModul.stop(); // også når den næste skærm er den samme: den startes forfra uden turen
+  aktivSkærm = null;
+}
+
 async function visSkærm() {
+  if (location.hash.startsWith('#introtur')) return visIntro(location.hash.endsWith(':kort'));
+  if (intro) forladIntro();
   // En adresse direkte til et fænomen (fx #kosmos:betelgeuse eller #solsystem:mars:olympus, 20. november 2026) virker
   // som en knap med data-gaa: Fænomenet vælges, og adressen bliver #kosmos. Er skærmen allerede åben, startes den igen
   const [delNavn, fænomen, sted] = location.hash.slice(1).split(':');
@@ -165,6 +186,11 @@ async function visSkærm() {
     if (bjælkeNr === nr) bjælke.færdig();
     if (nr !== skift) return; // man er gået videre, mens skærmen blev hentet
   }
+  åbnSkærm(ny, modul);
+}
+
+// Lukker den skærm, der er åben, og starter en ny. sted: kun fra introturen (delen åbner det sted med det samme)
+function åbnSkærm(ny, modul, sted) {
   if (ny !== 'menu') følgRulning(document.getElementById(ny)); // panelerne, skærmen lavede, da den blev bygget
   if (aktivSkærm) aktivModul.stop();
   rydBeskeder(); // beskeder, guiden og "Hvorfor?"-kortet hører til den skærm, de blev vist på
@@ -177,13 +203,13 @@ async function visSkærm() {
   }
   aktivSkærm = ny;
   aktivModul = modul;
-  if (ny !== 'menu') gemSidsteDel(ny);
+  if (ny !== 'menu' && !intro) gemSidsteDel(ny);
   stopKamera();
   nulstilStyring();
   opdaterLydknapper();
   startPaneler(ny);
   vælgKvalitet(ny === 'menu' || (skærmMed(ny)?.høj ?? false), ny); // kvalitetstrinnet Høj på touch (js/scene3d.js)
-  modul.start();
+  modul.start(sted);
 }
 
 // Paneler, der kan rulles, toner ud forneden, så man kan se, at der er mere (rullebjælkerne er skjult).
