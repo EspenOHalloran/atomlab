@@ -239,7 +239,7 @@ export function lavKloder(datoer, plads, r, hældning) {
     j.hældning.add(lavAkse(r, 0.045));
     const skilt = vedSiden ? lavSkilt(linjer, 0, 0.5) : lavSkilt(linjer, 0.5, 1);
     gruppe.add(j.klode, skilt.sprite);
-    return { n, r, vedSiden, plads: j.klode.position, klode: j.klode, skilt, omdrejning: j.omdrejning, luft, luftH: luft?.H.value };
+    return { n, r, vedSiden, linjer, plads: j.klode.position, klode: j.klode, skilt, omdrejning: j.omdrejning, luft, luftH: luft?.H.value };
   });
   return {
     gruppe,
@@ -260,6 +260,75 @@ export function lavKloder(datoer, plads, r, hældning) {
         else k.skilt.sprite.position.copy(k.plads).addScaledVector(op, -ud);
         k.skilt.følgPx(px);
       }
+    },
+  };
+}
+
+// ---------- Målebåndet: en blå streg fra Solen til Jorden med afstanden på ----------
+export function lavMålebånd() {
+  const gruppe = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color: '#7fb2ff', transparent: true, depthWrite: false });
+  const streg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 8), mat);
+  const ender = [0, 1].map(() => new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 8), mat));
+  const skilt = lavSkilt([], 0.5, 0);
+  gruppe.add(streg, ...ender, skilt.sprite);
+  const ret = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  return {
+    gruppe,
+    tekst: () => skilt.tekst()[0] ?? '',
+    // Solen er i midten. fra og luft: hvor langt fra Solens og Jordens midte stregen holder op
+    sæt(mængde, jord, fra, luft, tekst, op, px) {
+      gruppe.visible = mængde > 0.01;
+      if (!gruppe.visible) return;
+      const til = jord.length() - luft;
+      ret.copy(jord).normalize();
+      streg.quaternion.setFromUnitVectors(Y, ret);
+      streg.scale.y = til - fra;
+      streg.position.copy(ret).multiplyScalar((fra + til) / 2);
+      ender[0].position.copy(ret).multiplyScalar(fra);
+      ender[1].position.copy(ret).multiplyScalar(til);
+      mat.opacity = skilt.sprite.material.opacity = mængde;
+      skilt.sæt([{ tekst, farve: '#9fc4ff', stor: 1.25 }]);
+      skilt.sprite.position.copy(ret).multiplyScalar(fra + (til - fra) * 0.6).addScaledVector(op, 0.25); // (lidt nærmest Jorden, fri af Solen)
+      skilt.følgPx(px);
+    },
+  };
+}
+
+// ---------- Pilene, der bliver stående, hvor Jorden har været: De peger alle samme vej ----------
+export function lavPile(pladser, r, hældning) {
+  const gruppe = new THREE.Group();
+  const pile = pladser.map((plads) => {
+    const pil = lavAkse(r, 0.045);
+    pil.position.copy(plads);
+    pil.rotation.z = -hældning * RAD;
+    gruppe.add(pil);
+    return { pil, plads, set: false, str: 0 };
+  });
+  const før = new THREE.Vector3(), nu = new THREE.Vector3();
+  let harFør = false;
+  return {
+    gruppe,
+    antal: () => (gruppe.visible ? pile.filter((p) => p.set).length : 0),
+    nulstil() { harFør = false; for (const p of pile) { p.set = false; p.str = 0; } },
+    // Jorden har passeret pilens plads: Pladsen ligger på buen fra det sidste billede til nu (så et hurtigt træk også tæller)
+    sæt(mængde, jord, storR, dt) {
+      gruppe.visible = mængde > 0.01;
+      if (!gruppe.visible) return;
+      nu.copy(jord);
+      for (const p of pile) {
+        if (harFør && !p.set) {
+          const hel = før.angleTo(nu);
+          if (hel < 3 && før.angleTo(p.plads) + p.plads.angleTo(nu) <= hel + 0.002) p.set = true;
+        }
+        // Pilen kommer frem, når Jorden er forbi
+        const fri = p.plads.distanceTo(nu) > storR * 1.1;
+        p.str = p.set && fri ? Math.min(1, p.str + dt * 4) : p.set ? p.str : 0;
+        p.pil.visible = p.str > 0.01;
+        p.pil.scale.setScalar(Math.max(0.001, p.str * mængde));
+      }
+      før.copy(nu);
+      harFør = true;
     },
   };
 }
