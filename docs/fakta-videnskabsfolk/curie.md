@@ -84,7 +84,10 @@
 | Østrigs regering forærede dem først 100 kg og siden 1 ton rester fra minen i Joachimsthal, hvor uranet var taget ud | CR 127, s. 1217-1218; Afh., note 31 | Sikker |
 | **Skuret:** asfaltgulv, glastag, der ikke holdt regnen helt ude, drivhus om sommeren og en ovn, der varmede dårligt om vinteren. Alligevel "les meilleures et les plus heureuses années" | Forord 1908 | Sikker |
 | **Om natten:** "nous apercevions de tous les côtés les silhouettes faiblement lumineuses des produits de notre travail" | Forord 1908 | Sikker |
-| Radiumsaltene lyser af sig selv, stærkest når de er helt tørre. Lyset kunne være stærkt nok til at læse ved. Efter nogle måneder blev det mere violet og svagere | Afh. | Sikker. **Farven fra starten** står ikke: slå den op, før den skrives |
+| Radiumsaltene lyser af sig selv, stærkest når de er helt tørre. Lyset kunne være stærkt nok til at læse ved. Efter nogle måneder blev det mere violet og svagere | Afh. | Sikker. Farven fra starten står i næste række |
+| **Farven på lyset: svagt blåligt** (slået op 24. december 2026, C5). Afhandlingen siger, at det bliver "plus violacée" med tiden, så det var mindre violet fra starten. Giesel kunne i 1899 læse ved "the bluish light" fra bariumbromid med radium. Eve Curie skriver "phosphorescent bluish outlines". Det grønne lys, mange kender, kommer fra maling med zinksulfid | Afh.; nucleonica.com ("The Dawn of Radiochemistry"); Eve Curie, *Madame Curie* (archive.org `madamecuriebiogr00evec_0`) | Ret sikker (Giesels egen artikel er ikke set) |
+| Salte med meget barium lyser stærkest, og helt rent radiumbromid kun svagt. I en opløsning er det krystallerne, der lyser mest | Rutherford, *Radio-activity* (1904), § 116-117; Afh. | Sikker |
+| De havde ingen skabe, så glassene stod "sur les tables ou sur des planches" | Forord 1908 | Sikker |
 | Marie delte arbejdet op i portioner på 20 kg. Hun rørte hele dage i den kogende masse med en jernstang | Nobel 1911 (20 kg); Fröman med hendes egne ord fra 1923 | Sikker |
 | **Fordelingen:** Marie skilte stofferne, og Pierre målte | Fröman | Ret sikker |
 | Den grove behandling af de mange ton blev lavet på en fabrik og organiseret af André Debierne | Afh., note 31 | Sikker |
@@ -131,7 +134,7 @@ Marie sagde det selv i Stockholm i 1911, og bogen følger hende:
 
 | Dengang | Kilde | Sikkerhed |
 |---|---|---|
-| Pierre bandt med vilje et radiumholdigt salt på armen i 10 timer. Huden blev rød med det samme, blev til et sår, og efter 52 dage var der stadig et gråligt sår tilbage. Afhandlingen siger 4 måneder, før det var helet | CR 132, s. 1289; Afh. | Sikker |
+| Pierre bandt med vilje et radiumholdigt salt på armen i 10 timer. Huden var "à peine douloureuse" (gjorde næsten ikke ondt, tjekket 24. december 2026). Den blev rød med det samme, blev til et sår, og efter 52 dage var der stadig et gråligt sår tilbage. Afhandlingen siger 4 måneder, før det var helet | CR 132, s. 1289; Afh. | Sikker |
 | Becquerel gik med et lille rør i vestelommen i ca. 6 timer og fik et sår, der viste sig 9-10 dage efter. Med bly om røret skete der intet på 40 timer | CR 132, s. 1289-1290 | Sikker (OCR, datoerne 3.-4. og 13. april 1901) |
 | Marie brændte sig også: Under en halv time med et lille rør i en metalæske gav en rød plet efter 15 dage og en blære, der var 15 dage om at hele | CR 132, s. 1290 (OCR'en skriver "M- Curie": se siden, før det skrives) | Ret sikker |
 | Fingerspidserne blev hårde og gjorde ondt | CR 132, s. 1290-1291 | Sikker |

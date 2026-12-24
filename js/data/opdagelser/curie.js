@@ -6,9 +6,11 @@
 // C2 (24. december 2026): turens trin 1-2 (forløbet i js/data/forloeb/curie.js, tegningen i js/bog/curie.js), laboratoriet, Maries tal
 // (PRØVER) og selve målingen (nyMåling og målSkridt), så Node kan prøve den med rolige, hurtige og rystende hænder.
 // C4 (24. december 2026): gåden "Følg strålingen" (GÅDE og jagten i curie-gaade.js).
+// C5 (24. december 2026): Skuret (SKUR i curie-skur.js).
 import { bogMed } from '../opdagelser.js';
 
 export { GÅDE } from './curie-gaade.js';
+export { SKUR } from './curie-skur.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål
@@ -38,6 +40,7 @@ export const OPSLAG = [
   // Turen (C2 trin 1-2, C3 trin 3). Bagefter er opslaget et lille laboratorium. Turen hedder det samme som bogen
   { id: 'fortaelling', slags: 'scene', titel: bogMed('curie').titel },
   { id: 'gaaden', slags: 'scene', titel: 'Følg strålingen' }, // C4
+  { id: 'skuret', slags: 'scene', titel: 'Skuret' }, // C5
 ];
 
 // Vejene efter turen ("Det så du", js/opdagelser.js). Den vigtige vej er "Bladr videre: Side 3, Følg strålingen", som kommer af sig selv
