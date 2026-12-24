@@ -4,6 +4,8 @@
 
 **Senest lavet (24. december 2026): Supernovaens sky** (status **prøve**, nr. 81 i Ikke afprøvet, [koden](../kode/supernova.md), [før og efter](../introtur/supernova.jpg)). Løft nr. 1 til introturen: Gassen er nu et net af tynde tråde i lagenes farver med huller, dybde, en chokfront og lys indefra. "Lige nu" forklarer farverne efter eksplosionen. Ikke målt på Tab A11.
 
+**I gang (24. december 2026): Jorden tæt på Mars** (jeres ønske 8. december, go fra orkestratoren). Første session så på Jezero og Gale mod rovernes egne fotos fra samme sted ([Jezero](../mars-jord/foer-landing.jpg), [Gale](../mars-jord/foer-naukluft.jpg)), vurderede Blender (ja til stenene, nej til jorden) og skrev [planen og prompterne](../prompt-mars-jord.md). Intet er bygget endnu. Næste: PR 1 Jezero, så PR 2 Gale, hver i en ny session.
+
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste i Årstiderne: jeres prøve** (nr. 74 og nr. 79, tag dem sammen). Haven er ikke målt på Tab A11. Er den for tung, mens man trækker i datoen, er de første skridt færre græstotter (`ANTAL`) og et mindre skyggekort.
