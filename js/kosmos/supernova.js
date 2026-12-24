@@ -147,12 +147,16 @@ export default {
     const lagListe = '<ul class="kerne-liste">' + LAG.map(([navn, , farve], i) =>
       `<li><span class="farveprik" style="background:${farve}"></span>${navn}${i === 0 ? ' (yderst)' : i === LAG.length - 1 ? ' (kernen)' : ''}</li>`).join('') + '</ul>';
 
+    // Efter eksplosionen: farverne i skyen er de samme som lagene
+    const skyListe = '<p>Farverne viser, hvilket lag gassen kommer fra:</p><ul class="kerne-liste">' + LAG.map(([navn, , farve]) =>
+      `<li><span class="farveprik" style="background:${farve}"></span>${navn}</li>`).join('') + '</ul>';
+
     function opdaterVisning() {
       const lever = t < 3;
       hel.visible = lever && !visLag;
       snit.visible = lever && visLag;
       kerne.visible = lever && visLag;
-      forklaring(lever && visLag ? lagListe : '');
+      forklaring(!lever ? skyListe : visLag ? lagListe : '');
     }
 
     function nulstil() {
@@ -272,6 +276,7 @@ export default {
         }
       },
       stop: () => sky.ryd(),
+      test: { sky: () => ({ klar: sky.klar(), synlig: sky.gruppe.visible, skaller: sky.skaller, strakt: sky.strakt() }) },
     };
   },
 };
