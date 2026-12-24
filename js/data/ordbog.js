@@ -59,6 +59,13 @@ export const ORDBOG = [
     former: ['superposition', 'superpositionen', 'superpositioner'],
     tekst: 'Når en kvantetings bølge er delt over flere muligheder på én gang, fx begge veje gennem to sprækker. Det ses som striber, når bølgerne mødes igen. Men måler man, finder man altid kun én af mulighederne.',
   },
+  // Bohrs bog, "Svarsedlerne" (B6, 24. december 2026). Kilder: docs/fakta-videnskabsfolk/bohr.md afsnit 3 og 7 og
+  // docs/fakta-kvantefysik.md (fælden "Sammenfiltring sender beskeder hurtigere end lyset")
+  {
+    id: 'sammenfiltret', ord: 'Sammenfiltret',
+    former: ['sammenfiltret', 'sammenfiltrede', 'sammenfiltring', 'sammenfiltringen'],
+    tekst: 'To partikler, der er lavet sammen og stadig hører sammen, når de er langt fra hinanden. Hvert svar, man måler, er tilfældigt, men svarene passer bedre sammen, end de kunne, hvis de var aftalt på forhånd. Man kan ikke sende beskeder med dem.',
+  },
   {
     id: 'boelgelaengde', ord: 'Bølgelængde',
     former: ['bølgelængde', 'bølgelængden', 'bølgelængder', 'bølgelængderne'],

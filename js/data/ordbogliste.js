@@ -22,6 +22,7 @@ export const LINKS = {
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
+  sammenfiltret: { gaa: ['opdagelser:bohr:sedlerne', 'Bohrs bog: Svarsedlerne'] },
   foton: { gaa: ['kvante:lys', 'Kvantefysik: Skyd med lys'] },
   kernekraft: { hvorfor: 'kernen' },
   bindingsenergi: { hvorfor: 'binding' },
