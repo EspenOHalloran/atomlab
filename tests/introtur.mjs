@@ -136,10 +136,10 @@ async function hel() {
   const { side, luk } = await åbn('introtur');
   await tilStart(side, 'hel');
   const trin = () => side.evaluate(async () => { const g = await import('/js/grafiktrin.js'); return [g.grafiktrin(), g.grafikValg()]; });
-  const før = await lager(side), trinFør = await trin();
+  const før = await lager(side);
   await side.click('.intro-start [data-trin="hoej"]');
   const valgt = await trin();
-  tjek('startkortet kan vælge Høj, og intet gemmes', valgt[0] === 'hoej' && før === await lager(side) && await side.getAttribute('.intro-start [data-trin="hoej"]', 'aria-pressed') === 'true', JSON.stringify([trinFør, valgt]));
+  tjek('startkortet kan vælge Høj, og intet gemmes', valgt[0] === 'hoej' && før === await lager(side) && await side.getAttribute('.intro-start [data-trin="hoej"]', 'aria-pressed') === 'true', JSON.stringify(valgt));
   await side.click('.intro-stor');
   // Den nye stjerne tænder, mens man ser på
   await scene(side, 'nystjerne');
@@ -159,7 +159,7 @@ async function hel() {
   const veje = await side.locator('.intro-veje [data-gaa], .intro-veje [data-hash]').count();
   await side.click('.intro-veje [data-gaa="kosmos:sorthul"]');
   await vent(side, () => !atomlabTest.introtur && atomlabTest.aktiv() === 'kosmos' && atomlabTest.kosmos.valgt() === 'sorthul');
-  tjek('"Hvor vil du hen?" har ni veje, "Det sorte hul" åbner det, og grafikken er brugerens egen igen', veje === 9 && await side.evaluate(() => atomlabTest.kosmos.valgt()) === 'sorthul' && JSON.stringify(await trin()) === JSON.stringify(trinFør) && almindelig(await verdenNu(side)), JSON.stringify([veje, await trin()]));
+  tjek('"Hvor vil du hen?" har ni veje, "Det sorte hul" åbner det, og grafikken er brugerens egen igen', veje === 9 && await side.evaluate(() => atomlabTest.kosmos.valgt()) === 'sorthul' && (await trin()).join() === 'normal,auto' && almindelig(await verdenNu(side)), JSON.stringify([veje, await trin()]));
   await luk();
 }
 await Promise.all([heleTuren(), udAfTuren(), hel()]);
