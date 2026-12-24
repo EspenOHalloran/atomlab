@@ -4,7 +4,7 @@
 // ✓ på en del og en verden, "Din fremgang" samlet under verdenerne, turlinjen (js/turlinje.js: den næste tur i verdenen forrest og
 // "Alle ture"), Ture (js/turekort.js: billedet, "Overrask mig" og knapperne) og "↺ Nulstil …" (kun turene eller alt),
 // rækkefølgen og kravene i js/data/forloeb/liste.js (i Node), og at de gamle kort, gule piller, underteksten og "Næste eventyr" er væk.
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { FORLØB, TUR_KRAV, forløbMed, næsteTur, overraskBlandt, tureIVerden, turKlar, turTilVerden } from '../js/data/forloeb/liste.js';
 import { byggede } from '../js/data/opdagelser.js';

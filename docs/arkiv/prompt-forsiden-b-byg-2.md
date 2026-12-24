@@ -1,5 +1,7 @@
 # Prompt: Forsiden B, PR 2 "Ture"
 
+> **Lavet 24. december 2026** (alle fem punkter). Status står i [smaating.md](../lige-nu/smaating.md). Stierne herunder er fra `docs/`.
+
 *Skrevet 23. december 2026 og rettet samme dag efter PR 1. **Model: Opus. Effort: xhigh.** Spor: Småting. Navngiv chatten "Småting · Forsiden B: byg 2". Gren `claude/forsiden-b-2` fra `main`. **Brugeren har sagt go 23. december 2026** til hele forslag B.*
 
 **PR 1 er lavet** (ringen, vinduerne, telefonen, testene og også det meste af Ture, fordi den gamle portal ikke kunne stå i den nye ring).

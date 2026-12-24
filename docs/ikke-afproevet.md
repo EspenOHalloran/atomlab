@@ -369,10 +369,10 @@
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
   - *Se efter:* Er striberne og prikkerne lige så lette at se? Tager træet opmærksomheden fra skærmen? Hvor længe står der "Henter bænken …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Er den nye klart langsommere, så sig til: Så gøres den lettere på tablet.
-- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67. Turenes billeder beskæres i næste PR.*
+- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67.*
   - *Hvor:* Forsiden: https://espenohalloran.github.io/atomlab/. For at se den som ny bruger: Åbn adressen i et privat vindue.
-  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig".
-  - *Se efter:* Kører ringen glat på Tab A11? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
+  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange.
+  - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
   - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
 - **72. Årstiderne: lyset, der bliver smurt ud (Tab A11 begge veje og telefonen, ca. 4 min, med jeres søn, uden hjælp):** *Status prøve. Datoen står nu fremme, og et bundt lys rammer Danmark. Turen og "Stå i Danmark" kommer senere.*
   - *Hvor:* Solsystemet › Jorden › Årstiderne.

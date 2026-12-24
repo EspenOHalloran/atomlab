@@ -140,7 +140,7 @@ Alle knapper er mindst 44 px høje (docken 42 px bred på 360 px), og ingen teks
 4. **Testene** `karrusel` og `ordbog` kender de gamle kort og skal rettes. Kontrasten er ikke målt for de nye tekster endnu.
 5. **Ydelsen på Tab A11** er ikke målt. Vinduerne har ingen sløring, så de bør være lettere at tegne end glaskortene i dag.
 
-**Størrelsen: to PR'er.** Først ringen, vinduerne, telefonen og testene (*stor*), så Ture med "Overrask mig" og turenes billeder (*mellem*). [Prompten](prompt-forsiden-b-byg.md) er klar. Den venter på jeres go.
+**Størrelsen: to PR'er.** Først ringen, vinduerne, telefonen og testene (*stor*), så Ture med "Overrask mig" og turenes billeder (*mellem*). [Prompten](arkiv/prompt-forsiden-b-byg-2.md) er klar. Den venter på jeres go.
 
 **Spørgsmål til jer**
 1. Skal forsiden bygges, som skitsen viser? Anbefaling: ja.
@@ -156,7 +156,7 @@ Bygget som skitsen med den korte linje og fem vinduer fra 1600 px. Koden står i
 - **Kontrast:** mindst 6,0:1 ved syv af verdenerne, også for naboernes navne. Ved Kernerne var linjen under navnet nede på 2,8. Skyggen nederst går nu op bag feltet, og det laveste dér er 7,2.
 - **Hentning:** 1,0 MB i alt (regnet med gzip). Kun billederne til de vinduer, man ser, hentes.
 - **Trykflader:** alle er mindst 44 px, undtagen docken på 360 px bredde (42 px bred).
-- **Ture** følger allerede reglerne og kan bruges, men turenes billeder er stadig de gamle, zoomet og dæmpet med CSS. De beskæres i PR 2 ([prompten](prompt-forsiden-b-byg.md)).
+- **Ture** følger reglerne. **PR 2 (24. december 2026):** turenes 30 billeder er taget igen eller beskåret til det runde vindue uden tekst, med samme mørke kant og lys som verdenernes ([arket](review-karrusel/ture-ark.jpg)), og "Overrask mig" glider forbi og bremser i stedet for at blinke ([prompten](arkiv/prompt-forsiden-b-byg-2.md)).
 - **Ikke målt:** om ringen kører glat på Tab A11 (nr. 71 i [Ikke afprøvet](ikke-afproevet.md)).
 
 ## Reglerne for et kort i ringen (forslag)
@@ -170,7 +170,7 @@ Bygget som skitsen med den korte linje og fem vinduer fra 1600 px. Koden står i
 8. Intet på kortet bevæger sig, når det ikke er forrest.
 
 ## Tjekliste: forsiden er 100 % i orden, når
-- [ ] alle kort følger reglerne ovenfor (set på ét samlet billede. Kun turenes billeder mangler, PR 2)
+- [x] alle kort følger reglerne ovenfor (set på ét samlet billede, også turenes, PR 2)
 - [x] ingen tekst ligger bag eller oven i noget, i alle seks størrelser, for en ny bruger og én, der kommer igen (målt i otte størrelser i forslag B, også naboernes navne)
 - [x] intet skinner igennem kortet forrest på touch (vinduerne er helt tætte)
 - [x] al tekst har kontrast mindst 4,5:1 ved alle otte verdener (også naboernes navne)
