@@ -34,7 +34,19 @@
 - **Et træ fylder 31 KB som skelet** (stregerne midt i grenene og hvor tykke de er) og flere hundrede KB som færdig form. Browseren lægger barken om og sætter bladene på de tynde grene. Det, der gentages (vinduer, tagsten, fliser), ligger én gang i filen og sættes ind mange gange.
 - **Prøv kameravinklen, før detaljerne laves:** Tre vinkler i 640 × 480 på ét ark viste, at Solens bue lignede en streg fra siden og først blev en bue 20-25° længere rundt.
 
+- **Metal i dis eller mørke skal have noget at spejle** (Huygens, 24. december 2026). Scenens spejling er slukket under turen ned, så det gamle, gyldne bånd var næsten sort. En lille udgave af disen (128 × 64) gav de rigtige farver med det samme.
+- **Krøllet folie er folder og ikke flader:** Små flader i hver sin retning lignede camouflage. Hældningen af blød støj, der knækker, hvor støjen går gennem midten, i tre størrelser, ligner folie. Lad folderne tone ud, når de bliver mindre end et par pixel.
+- **Et loft over lyset, der holder farven** (gang alle tre farver ned sammen), giver ingen glød og ingen gulhvide pletter. På blankt metal skal det være blødt.
+- **Er lyset kun udsyn i hvert punkt,** tager hele bagningen 3 sekunder, og `--hurtig` er ikke nødvendig.
+- **Spol en tur frem i små skridt** (`atomlabTest.solsystem.spol(0.05)`) i billedværktøjet: 50 sekunder i stedet for over 2 minutter.
+- **Prøv en ny test ved at tage rettelserne ud** i et `git worktree` på en anden port. Et tjek af disen bestod også uden rettelsen, fordi det målte 200 km for højt.
+
 ## Faldgruber
+- **`transparent` gør det bagte udsyn til gennemsigtighed:** Udsynet ligger i farvens alfa. Da sonden skulle tegnes efter disen, blev de mørke kroge gennemsigtige og grå. Sæt `diffuseColor.a = 1.0` i shaderen. Det sås først på tabletten.
+- **En sonde inde i en klodes dis forsvinder,** for disens skal tegnes til sidst hen over det hele, også over det, der er tættest på kameraet. Giv den en højere `renderOrder`.
+- **Et skær (en sprite) er en flad skive** og skærer hen over formen bagved med en lige kant, der ligner et hul i modellen.
+- **Billedet til `PMREMGenerator` skal være mindst 64 bredt.** Med 32 × 16 blev spejlingen tom uden en fejl, og alt lodret metal blev sort.
+- **Åbne flader (fliser), der vender forkert,** får udsynet 0 og er usynlige. Et tal for udsynet pr. retning (op, ned og ud) finder fejlen hurtigere end billeder.
 - **Glasset i glTF vender på hovedet:** Eksporten vender v, så (0, 0) er øverst til venstre. Vinduerne sad 1,4 m for højt, midt i taget.
 - **`applyMatrix4` på pakkede punkter** klipper alt til højst 1. Barnet blev 0,99 m højt. Lav tallene om til `Float32Array` først, og tjek højden med et tal.
 - **Græs i lav sol bliver plettet,** når totternes normaler peger tilfældigt. Lad dem pege næsten lige op om vinteren.
