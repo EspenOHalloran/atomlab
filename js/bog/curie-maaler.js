@@ -3,15 +3,20 @@
 // sunket. Tre pulvere: 7, 18 og 24. Bruges af js/bog/curie.js, som giver klodserne (ctx). Målingen selv (nyMåling og målSkridt) står
 // uden DOM i js/data/opdagelser/curie.js.
 //
+// Laboratoriet (C3 del 2) har 12 af Maries prøver. De stærke får et lod, der er 2 eller 4 gange så tungt (lodVægt), så målingen føles som i
+// turen, og søjlerne har deres egen akse (ub), hvor der er plads til 83.
+//
 // Man trækker i loddet (hele søjlen om snoren tæller) eller holder på knappen "Sænk loddet" (mus, finger, Enter eller mellemrum).
 //
 // Det, tegningen snyder med: Hos Marie sank loddet næsten ikke. Det tyngede bare mere og mere på en tynd skive kvarts, mens hun tog
 // tid. Hos os venter uret, når pletten er løbet helt ud, og en omgang er 4 sekunder. (Til "Ærligt talt" i C8.)
 
 import { lyd } from '../lyd.js';
-import { PRØVER, RENT_URAN, UR, KANT, nyMåling, målSkridt, roligHånd } from '../data/opdagelser/curie.js';
+import { PRØVER, TURENS, RENT_URAN, LANGT, lodVægt, UR, KANT, nyMåling, målSkridt, roligHånd } from '../data/opdagelser/curie.js';
 
-const TOP = 26; // søjlerne og loddet har plads til så meget (C3: stenen bryder igennem)
+const TOP = LANGT; // søjlerne og loddet har plads til så meget
+const MEST = Math.max(...PRØVER.map((p) => p.tal)); // den højeste søjle i laboratoriet
+const TOP_LAB = Math.max(...PRØVER.map((p) => p.tal / lodVægt(p.tal))); // og så dybt synker loddet højst der (53 med det dobbelte lod)
 const HÆLDES = 0.45; // sekunder, pulveret drysser ned
 const VISER = 3; // "Vis mig" går så mange gange hurtigere
 const NAT = [24, 23, 30], LYS = [255, 243, 196];
@@ -21,21 +26,25 @@ export function lavMåler(k) {
   const s = { valgt: null, m: null, hæld: 0, tal: {}, hånd: null, ønske: 0, knap: false, slipVed: 0, auto: false, låstVed: -9, x: 0, d: 0, ring: 0, ude: 0, inde: 0, venter: 0 };
   let knapper = null, sænk = null, forrige = 0;
   const prøve = (id) => PRØVER.find((p) => p.id === id);
+  const mine = () => (k.lab() ? PRØVER : TURENS);
+  const vægt = () => (s.valgt && k.lab() ? lodVægt(prøve(s.valgt).tal) : 1);
   const fri = () => Boolean(s.m && !s.m.låst && !s.m.hjælper && !s.hånd && !s.knap && !s.auto); // loddet venter på en hånd
 
   // ---------- Pladserne ----------
   function geo() {
-    const W = k.W(), Hh = k.H(), H = Math.min(Hh, W * 0.8, 560), top = (Hh - H) / 2, smal = W < 640, stor = H > 360;
-    const bund = top + H - (stor ? 60 : 48), lh = klem(H * 0.11, 26, 42), y0 = top + 46;
-    const u = Math.min(13, (H - 54 - lh) / TOP, (bund - top - 30) / TOP);
+    const W = k.W(), Hh = k.H(), H = Math.min(Hh, W * 0.8, 560), top = (Hh - H) / 2, smal = W < 640, stor = H > 360, lab = k.lab(), n = mine().length;
+    // Et lod, der er 2 gange så tungt, er kun 1,26 gange så stort på hver led
+    const bund = top + H - (stor ? 60 : 48), lh1 = klem(H * 0.11, 26, 42), lh = lh1 * Math.cbrt(vægt()), y0 = top + 46;
+    const u = lab ? Math.min(13, (H - 54 - lh1 * Math.cbrt(2)) / TOP_LAB) : Math.min(13, (H - 54 - lh) / TOP, (bund - top - 30) / TOP);
+    const graf = [W * (smal ? 0.705 : lab ? 0.718 : 0.695), W * (smal ? 0.995 : 0.99)], cb = (graf[1] - graf[0]) / n;
     const lod = W * 0.545, kasse = { x: W * 0.35, y: bund - 28, b: klem(W * 0.07, 32, 62), h: 56 };
     return {
-      W, H, top, smal, stor, bund, u, lh, y0, lod, kasse,
+      W, H, top, smal, stor, lab, bund, u, lh, y0, graf, cb, lod, kasse,
+      ub: lab ? (bund - top - 26) / MEST : u, // søjlernes akse
       skala: { x: W * (smal ? 0.235 : 0.245), y: top + 26, b: W * 0.2 },
       plade: { x: W * (smal ? 0.145 : 0.13), y: bund - 26, r: klem(W * 0.085, 28, 84), gab: klem(H * 0.17, 34, 78) },
-      lineal: lod - lh * 0.62 - 7, // til venstre for snoren, så loddets navn kan stå til højre
+      lineal: lod - lh1 * 0.62 - 7, // til venstre for snoren, så loddets navn kan stå til højre
       tråd: kasse.x + kasse.b / 2 + (smal ? 8 : 22), // her går ledningen fra loddets kvarts ned bag skalaen
-      graf: [W * (smal ? 0.705 : 0.695), W * (smal ? 0.995 : 0.99)],
     };
   }
 
@@ -45,11 +54,11 @@ export function lavMåler(k) {
   }
   function start() {
     nulstil();
-    const r = k.række('cu-raekke', k.tekster.pulvere);
-    knapper = PRØVER.map((p) => {
+    const r = k.række('cu-raekke', k.lab() ? k.tekster.prøver : k.tekster.pulvere);
+    knapper = mine().map((p) => {
       const b = k.knap(r, '', () => { s.auto = false; vælg(p.id); }, 'hs-kapitel cu-proeve');
       b.dataset.proeve = p.id;
-      b.innerHTML = '<span></span><b></b>';
+      b.innerHTML = '<span></span> <b></b>';
       b.firstChild.textContent = p.navn;
       return b;
     });
@@ -73,14 +82,14 @@ export function lavMåler(k) {
   function vælg(id) {
     if (s.valgt === id && k.lab()) id = null; // i laboratoriet tømmer det samme pulver pladen igen
     else if (s.valgt === id && !s.m.låst) return;
-    Object.assign(s, { valgt: id, m: id ? nyMåling(prøve(id).tal) : null, hæld: 0, hånd: null, knap: false, ude: 0, inde: 0, venter: 0 });
+    Object.assign(s, { valgt: id, m: id ? nyMåling(prøve(id).tal, k.lab() ? lodVægt(prøve(id).tal) : 1) : null, hæld: 0, hånd: null, knap: false, ude: 0, inde: 0, venter: 0 });
     lyd.klik();
-    k.sig(k.tekster.svar?.[id ? 'løber' : 'tom']);
+    k.sig(k.tekster.svar?.[!id ? 'tom' : vægt() > 1 ? vægt() : 'løber']);
     opdater();
     k.tegnIgen();
   }
   function opdater() {
-    const næste = k.lab() ? null : PRØVER.find((p) => !(p.id in s.tal));
+    const næste = k.lab() ? null : TURENS.find((p) => !(p.id in s.tal));
     for (const b of knapper ?? []) {
       const id = b.dataset.proeve;
       b.setAttribute('aria-pressed', String(s.valgt === id));
@@ -90,16 +99,16 @@ export function lavMåler(k) {
     sænk?.setAttribute('aria-disabled', String(!s.valgt || s.m.låst));
   }
   function lås() {
-    s.tal[s.valgt] = s.m.tal;
+    s.tal[s.valgt] = s.m.tal * vægt();
     Object.assign(s, { låstVed: k.ur(), knap: false, hånd: null });
     lyd.tændes();
-    k.sig(k.tekster.svar?.låst);
+    k.sig(prøve(s.valgt).linje);
     opdater();
   }
 
   function glid(dt) {
     if (s.auto && (!s.valgt || (s.m.låst && k.ur() - s.låstVed > 0.3))) { // "Vis mig": det næste, der mangler
-      const næste = PRØVER.find((p) => !(p.id in s.tal));
+      const næste = TURENS.find((p) => !(p.id in s.tal));
       if (næste) vælg(næste.id);
       else s.auto = false;
     }
@@ -139,7 +148,7 @@ export function lavMåler(k) {
     const { skala: a, plade: q, kasse: c, bund, top, lod, tråd } = p, m = s.m, blæk = rgb(BLÆK);
     const pr = s.valgt ? prøve(s.valgt) : null;
     // Farven kommer først, når måleren har vist, at pulveret stråler
-    const vist = pr ? (s.tal[pr.id] ? 1 : klem((m.x + m.d) / 5, 0, 1)) : 0, styrke = pr ? 0.35 + 0.65 * pr.tal / RENT_URAN : 0;
+    const vist = pr ? (s.tal[pr.id] ? 1 : klem((m.x + m.d) / 5, 0, 1)) : 0, styrke = pr ? Math.min(1, 0.35 + 0.65 * pr.tal / RENT_URAN) : 0; // meget stærke prøver får flere prikker, men ikke et større skær
     g.strokeStyle = blæk;
     g.fillStyle = blæk;
     // Bordet
@@ -214,7 +223,7 @@ export function lavMåler(k) {
     const skive = (y) => { g.beginPath(); g.ellipse(q.x, y, q.r, q.r * 0.15, 0, 0, 2 * Math.PI); g.fillStyle = rgb(PAPIR); g.fill(); g.lineWidth = 1.7; g.stroke(); };
     skive(q.y);
     if (pr) { // bunken, og korn, der drysser ned
-      const h = glat(0.2, 1, s.hæld), b = q.r * 0.66 * h, ph = q.r * 0.24 * h;
+      const h = glat(0.2, 1, s.hæld), b = q.r * 0.66 * h, ph = q.r * 0.24 * h * (pr.lag ?? 1);
       g.beginPath();
       g.moveTo(q.x - b, q.y);
       g.quadraticCurveTo(q.x - b * 0.35, q.y - ph, q.x, q.y - ph * 1.15);
@@ -270,16 +279,19 @@ export function lavMåler(k) {
     form();
     g.fillStyle = blæk;
     g.fill();
-    vej([[x - b * 0.45, y + lh * 0.38], [x - b * 0.6, y + lh * 0.86]]); // et genskin
-    g.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-    g.lineWidth = 2;
-    g.stroke();
+    if (vægt() === 1) { // et genskin. På de tunge lodder står vægten
+      vej([[x - b * 0.45, y + lh * 0.38], [x - b * 0.6, y + lh * 0.86]]);
+      g.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      g.lineWidth = 2;
+      g.stroke();
+    }
     if (fri()) {
       blå((e) => cirkel(x, y + lh * 0.55, lh * 0.86 + e));
       const v = rolig ? 0 : 3 * Math.sin(k.ur() * 4); // pilene ned
       for (const i of [0, 1]) { vej([[x - 7, y + lh * 1.62 + i * 8 + v], [x, y + lh * 1.62 + 6 + i * 8 + v], [x + 7, y + lh * 1.62 + i * 8 + v]]); g.strokeStyle = rgb([15, 86, 120]); g.lineWidth = 3; g.stroke(); }
     }
-    tekst(skilte.lod, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left', a: p.smal ? 1 - glat(p.bund - 4, p.bund + 6, y + lh * 0.6) : 1 }); // helt i bund på telefonen står "Salt" der
+    if (vægt() > 1) tekst(`×${vægt()}`, x, y + lh * 0.65, { str: lh * 0.42, fed: true, farve: PAPIR, kant: null });
+    tekst(p.smal || vægt() === 1 ? skilte.lod : `${skilte.lod} ×${vægt()}`, x + lh * (0.46 + 0.4 * s.ring) + 5 + 3 * s.ring, y + lh * 0.6, { str: p.smal ? 13 : p.stor ? 17 : 15, align: 'left', a: (p.smal ? 1 - glat(p.bund - 4, p.bund + 6, y + lh * 0.6) : 1) * (p.lab && p.cb < 21.5 ? glat(20, 32, Math.abs(y + lh * 0.6 - (p.bund - RENT_URAN * p.ub))) : 1) }); // helt i bund på telefonen står "Salt" der, og i laboratoriet viger det for "rent uran"
     // Uret: én omgang er én måling
     const ur = [x + (p.smal ? 34 : 46), top + 21], r = p.smal ? 13 : 17, t = m ? m.t / UR : 0;
     cirkel(...ur, r);
@@ -298,54 +310,61 @@ export function lavMåler(k) {
     g.stroke();
   }
 
+  // Så stor en del af prøvens vægt er uran
+  function andel(q, x, y, r) {
+    cirkel(x, y, r);
+    g.fillStyle = rgb(PAPIR);
+    g.fill();
+    g.beginPath();
+    g.moveTo(x, y);
+    g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * q.uran);
+    g.closePath();
+    g.fillStyle = rgb(BLÆK);
+    g.fill();
+    cirkel(x, y, r);
+    g.strokeStyle = rgb(BLÆK);
+    g.lineWidth = 1.3;
+    g.stroke();
+  }
+  // I laboratoriet er der 12 smalle søjler uden navne (navnet og tallet står på knappen), og en lille pil peger på den valgte.
+  // Er der ikke ca. 22 px til hver, har kun den valgte tal og cirkel
   function søjlerne(p) {
-    const { graf: [x0, x1], bund, u } = p, cb = (x1 - x0) / PRØVER.length, sb = cb * 0.54, str = p.smal ? 13 : p.stor ? 17 : 15;
-    PRØVER.forEach((q, i) => {
-      const x = x0 + cb * (i + 0.5), nu = s.valgt === q.id && !s.m.låst, har = q.id in s.tal, h = (har ? q.tal : nu ? s.d : 0) * u;
+    const { graf: [x0, x1], bund, ub: u, cb, lab } = p, sb = cb * (lab ? 0.7 : 0.54), str = p.smal ? 13 : p.stor ? 17 : 15, alle = !lab || cb >= 21.5;
+    const vis = (q) => q.id in s.tal && (alle || s.valgt === q.id);
+    mine().forEach((q, i) => {
+      const x = x0 + cb * (i + 0.5), nu = s.valgt === q.id && !s.m.låst, har = q.id in s.tal, h = (har ? q.tal : nu ? s.d * vægt() : 0) * u;
       if (har) {
         const frisk = s.valgt === q.id && !rolig ? 1 - klem((k.ur() - s.låstVed) / 0.9, 0, 1) : 0;
-        if (frisk > 0) skær(x, bund - h, cb * 0.9, STRÅL, 0.8 * frisk);
+        if (frisk > 0) skær(x, bund - h, Math.max(26, cb * 0.9), STRÅL, 0.8 * frisk);
         const f = g.createLinearGradient(0, bund - h, 0, bund);
         f.addColorStop(0, rgb(bland(STRÅL, [255, 255, 255], 0.5 * frisk)));
         f.addColorStop(1, rgb(bland(STRÅL, PAPIR, 0.35)));
         g.fillStyle = f;
         g.fillRect(x - sb / 2, bund - h, sb, h);
       }
-      if (h > 1) { g.strokeStyle = rgb(BLÆK); g.lineWidth = 1.5; if (!har) g.setLineDash([4, 4]); g.strokeRect(x - sb / 2, bund - h, sb, h); g.setLineDash([]); }
-      if (har) {
-        tekst(String(q.tal), x, bund - h - klem(u * 1.6, 13, 20), { str: klem(u * 2.7, 21, 32), fed: true });
-        // Så stor en del af pulveret er uran
-        const r = p.smal ? 7 : 9, y = bund + 37;
-        cirkel(x, y, r);
-        g.fillStyle = rgb(PAPIR);
-        g.fill();
-        g.beginPath();
-        g.moveTo(x, y);
-        g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * q.uran);
-        g.closePath();
-        g.fillStyle = rgb(BLÆK);
-        g.fill();
-        cirkel(x, y, r);
-        g.strokeStyle = rgb(BLÆK);
-        g.lineWidth = 1.3;
-        g.stroke();
-      }
-      tekst(p.smal ? q.mini : q.kort, x, bund + 16, { str, a: har || nu ? 1 : 0.55 });
+      if (h > 1) { g.strokeStyle = rgb(BLÆK); g.lineWidth = sb < 12 ? 1 : 1.5; if (!har) g.setLineDash([4, 4]); g.strokeRect(x - sb / 2, bund - h, sb, h); g.setLineDash([]); }
+      if (!lab) tekst(p.smal ? q.mini : q.kort, x, bund + 16, { str, a: har || nu ? 1 : 0.55 });
+      else if (s.valgt === q.id) { vej([[x, bund + 5], [x - 6, bund + 14], [x + 6, bund + 14]], true); g.fillStyle = rgb(BLÆK); g.fill(); }
+      if (vis(q) && typeof q.uran === 'number') andel(q, x, bund + (lab ? 27 : 37), p.smal ? 7 : 9);
     });
-    if (Object.keys(s.tal).length) tekst(skilte.andel, x0 - 4, bund + 37, { str: p.smal ? 13 : str - 1, align: 'right' }); // cirklerne viser, hvor meget af pulveret der er uran
+    if (mine().some((q) => vis(q) && typeof q.uran === 'number')) tekst(skilte.andel, x0 - 4, bund + (lab ? 27 : 37), { str: p.smal ? 13 : str - 1, align: 'right' }); // cirklerne viser, hvor meget af prøven der er uran
     g.strokeStyle = rgb(BLÆK);
     g.lineWidth = 1.8;
     vej([[x0, bund], [x1, bund]]);
     g.stroke();
-    if ('uran' in s.tal) {
+    if (lab || 'uran' in s.tal) {
       const y = bund - RENT_URAN * u;
       g.setLineDash([7, 5]);
       g.lineWidth = 1.5;
       vej([[x0, y], [x1, y]]);
       g.stroke();
       g.setLineDash([]);
-      tekst(skilte.rent, x0 + 2, y - 11, { str, align: 'left', fed: true });
+      // I laboratoriet står navnet til venstre for søjlerne i to linjer, så det ikke dækker et tal eller en søjle, der går over stregen
+      if (lab) skilte.rent.split(' ').forEach((o, i) => tekst(o, x0 - 5, y - 8 + 16 * i, { str: str - (p.smal ? 0 : 1), align: 'right', fed: true }));
+      else tekst(skilte.rent, x0 + 2, y - 11, { str, align: 'left', fed: true });
     }
+    // Tallene til sidst, så hverken en nabosøjle eller stregen går hen over dem
+    mine().forEach((q, i) => { if (vis(q)) tekst(String(q.tal), x0 + cb * (i + 0.5), bund - q.tal * u - (lab ? 11 : klem(u * 1.6, 13, 20)), { str: lab ? (p.smal ? 16 : klem(cb * 0.72, 16, 20)) : klem(u * 2.7, 21, 32), fed: true }); });
   }
   function tegn() { const p = geo(); måleren(p); søjlerne(p); loddet(p); }
 
@@ -368,12 +387,12 @@ export function lavMåler(k) {
     start, glid, tegn, over, ned, flyt, op,
     slut() { s.hånd = null; s.knap = s.auto = false; knapper = sænk = null; },
     knapper: () => [],
-    færdig: () => PRØVER.every((p) => p.id in s.tal) && (rolig || k.ur() - s.låstVed > 1), // med rolig står uret stille bagefter
+    færdig: () => TURENS.every((p) => p.id in s.tal) && (rolig || k.ur() - s.låstVed > 1), // med rolig står uret stille bagefter
     mærke: 'Tre pulvere målt',
-    visMig: () => { if (PRØVER.some((p) => !(p.id in s.tal))) s.auto = true; },
+    visMig: () => { if (TURENS.some((p) => !(p.id in s.tal))) s.auto = true; },
     tilstand: () => {
       const p = geo();
-      return { valgt: s.valgt, tal: { ...s.tal }, x: s.m?.x ?? 0, d: s.m?.d ?? 0, t: s.m?.t ?? 0, god: s.m?.god ?? 0, hjælper: Boolean(s.m?.hjælper), låst: Boolean(s.m?.låst), hæld: s.hæld, enhed: p.u, lod: [p.lod, p.y0 + s.d * p.u + p.lh * 0.6], lodH: p.lh, skala: { ...p.skala }, graf: p.graf, bund: p.bund, søjler: PRØVER.map((q, i) => p.graf[0] + (p.graf[1] - p.graf[0]) / PRØVER.length * (i + 0.5)) };
+      return { valgt: s.valgt, tal: { ...s.tal }, x: s.m?.x ?? 0, d: s.m?.d ?? 0, t: s.m?.t ?? 0, god: s.m?.god ?? 0, hjælper: Boolean(s.m?.hjælper), låst: Boolean(s.m?.låst), hæld: s.hæld, enhed: p.u, lod: [p.lod, p.y0 + s.d * p.u + p.lh * 0.6], lodH: p.lh, skala: { ...p.skala }, graf: p.graf, bund: p.bund, vægt: vægt(), akse: p.ub, søjler: mine().map((q, i) => p.graf[0] + p.cb * (i + 0.5)) };
     },
   };
 }
