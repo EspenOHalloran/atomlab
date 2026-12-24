@@ -23,3 +23,5 @@
 **Brugerens krav (24. december 2026 kl. ca. 23.22):** "boghylden er klart den flotteste del af introen, så jeg ville også være ked af hvis vi var nødt til at lave meget om i den eller gøre den synligt mindre pæn". Hylden må altså **ikke** blive synligt mindre pæn.
 
 **Forslag (kræver brugerens ja):** Kun det, der ikke kan ses: De fire shadere gøres færdige i `klar()`, og FXAA laves på forhånd til turen. Find så med målinger, hvad grafikkortet bruger tiden på. Skygger, spejlinger og anisotropi røres kun, hvis billeder før og efter ikke kan skelnes. Ellers bliver hylden, som den er, også selv om den så ikke når 60 billeder/s på Iris Xe. Mål igen på Iris Xe med "Nulstil", når hylden kommer.
+
+**Brugerens ja (24. december 2026 kl. ca. 23.34):** "Ret hylden usynligt" og "Ret hakkene". Det gælder kun hakkene (shaderne og FXAA på forhånd), og hylden skal se ud præcis som nu. Skygger, spejlinger og anisotropi røres ikke. Prompten: [prompt-hylden-hak.md](../prompt-hylden-hak.md).

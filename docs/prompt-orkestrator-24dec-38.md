@@ -15,3 +15,6 @@ Navngiv chatten "Orkestrator · 24. december (38)". Læs [prompt-orkestrator.md]
 
 ## Bestilt af (37)
 Intet. (38) bestiller selv: ét tjek højst 50 minutter frem og sikkerhedstjek kl. 01.55 og 02.25 UTC (grænsen nulstilles kl. 01.50 UTC). Er lydsessionen i gang med at vente på brugeren, skal der ikke bestilles flere.
+
+## Nyt siden (38) begyndte
+- **Hakkene ved hylden: ja fra brugeren** (kl. ca. 23.34, "Ret hylden usynligt"). Startet samtidig med lydsessionen, fordi de ikke deler filer: [prompt-hylden-hak.md](prompt-hylden-hak.md), gren `claude/hylden-hak`. Lydsessionens trin 2 rører `js/introtur.js`.
