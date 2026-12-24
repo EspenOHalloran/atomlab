@@ -88,6 +88,7 @@ function materiale(slags, sted, u, envMap) {
       .replace('#include <opaque_fragment>', /* glsl */ `
         float lysest = max( 1e-4, max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ) );
         outgoingLight *= ${folie ? `( 1.0 - exp( - lysest / ${LOFT[sted].toFixed(2)} ) ) * ${LOFT[sted].toFixed(2)} / lysest` : `min( 1.0, ${LOFT[sted].toFixed(2)} / lysest )`}; // (farven holdes. På folien er loftet blødt, så folderne også ses i det lyse)
+        diffuseColor.a = 1.0; // (alfa er udsynet og ikke gennemsigtighed, også når sonden tegnes efter disen)
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => `huygens-${slags}-${sted}`;
