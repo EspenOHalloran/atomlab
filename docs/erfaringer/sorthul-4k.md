@@ -1,0 +1,9 @@
+# Erfaringer: Det sorte hul i 4K (24. december 2026)
+- **Mål, om opløsningen falder, med et kunstigt ur.** Testbrowseren er altid langsom, så den kan ikke vise, hvad der sker på et hurtigt grafikkort. `tests/vaerktoejer/sorthul-oploesning.mjs` lader `performance.now()` og `requestAnimationFrame` gå præcis 1/60 sekund pr. billede, og så kører den rigtige kode, som om skærmen blev fulgt. Den fandt fejlen på et minut: Hullet var sløret, selv når intet var for langsomt.
+- **Faste grænser i billeder/s passer ikke til et fjernsyn.** 4K-fjernsyn kan køre 24, 30 eller 50 billeder/s. "Under 45 er for langsomt" og "over 56 er godt" gør billedet sløret for altid dér. Mål grafikkortets tid, eller prøv, om det hjælper at skrue ned, og gå op igen, hvis det ikke gør.
+- **Fuld opløsning er ikke nok i 4K.** Støj med fire lag var fin i 1080p, men dens fineste mønster var 13-40 pixel i 4K. Læg flere lag på, og ton hvert lag ud, når det bliver finere end en pixel. Så er billedet skarpt i alle størrelser uden at flimre.
+- **Regn en pixels størrelse sammen med strålen** i stedet for `dFdx`: Følg også, hvordan banen ændrer sig, når vinklen ændres lidt (én ligning mere pr. skridt). Det passer også i de tynde ringe, og der kommer ingen streger ved kanterne.
+- **Lysende gas skal have mørke mellemrum.** Den gamle skive var grålig, fordi alt lyste næsten lige meget. Varmere tråde (T⁴) og mørke mellemrum gjorde mere end mere lys.
+- **Et kort på 4k er sløret bag en linse i 4K** (ca. fem skærmpunkter pr. kortpunkt). Små skarpe stjerner efter kortets lysstyrke skjuler det uden et større billede.
+- **Prøv i et udsnit:** `kamera.setViewOffset(3840, 2160, x, y, 1280, 720)` tegner et hjørne af 4K-billedet i fuld størrelse, meget hurtigere end hele billedet.
+- **Blender:** nej. Lysbøjningen skal regnes for hver pixel, når kameraet flytter sig, og gas er ikke en form.
