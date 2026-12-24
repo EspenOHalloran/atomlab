@@ -64,6 +64,7 @@ export const UR = 4; // sekunder: en omgang på uret
 export const KANT = 5; // så langt fra nul er skalaens ender
 export const TÆT = 1.8; // så tæt på nul tæller som nul. Vokser, hvis det trækker ud
 export const HJÆLP = 2; // sekunder tæt på nul, før loddet gør resten selv (stilguiden B5)
+export const TÅLMOD = 6; // har man holdt i loddet så længe, hjælper det også selv, så ingen hånd er for langsom
 export const pletFart = (tal) => tal / UR; // hvor hurtigt pletten løber, når ingen rører loddet
 export const nyMåling = (tal) => ({ tal, t: 0, d: 0, x: 0, god: 0, brugt: 0, hjælper: false, låst: false });
 export const tætNok = (m) => Math.min(3.6, TÆT + 0.35 * Math.max(0, m.brugt - 3));
@@ -89,8 +90,8 @@ export function målSkridt(m, dt, hånd = null) {
   }
   m.x = fart * m.t - m.d;
   if (hånd !== null && m.d > 1 && Math.abs(m.x) <= tætNok(m)) m.god += dt;
-  // Uret er gået hele vejen rundt, eller pletten har været tæt på nul længe nok: Resten sker af sig selv
-  if (m.god >= HJÆLP || (m.t >= UR && m.d > 0 && m.x < KANT * 0.8)) m.hjælper = true;
+  // Uret er gået hele vejen rundt, pletten har været tæt på nul længe nok, eller man har kæmpet længe: Resten sker af sig selv
+  if (m.god >= HJÆLP || m.brugt >= TÅLMOD || (m.t >= UR && m.d > 0 && m.x < KANT * 0.8)) m.hjælper = true;
   return m;
 }
 // Knappen "Sænk": en rolig hånd, der ser på pletten og følger den ned

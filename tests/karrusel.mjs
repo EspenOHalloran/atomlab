@@ -21,7 +21,7 @@ const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', '
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
 const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 33; // rettes, når der kommer en ny tur
+const ANTAL_TURE = 34; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
@@ -291,7 +291,7 @@ for (const [navn, opts] of størrelser) {
     nulstil: (() => { const d = document.querySelector('#dinFremgang .dialog').getBoundingClientRect(), k = document.getElementById('nulstilKnap').getBoundingClientRect(); return k.height >= 44 && k.bottom < d.bottom && document.getElementById('nulstilValg').hidden; })(),
   }));
   tjek(`${navn}: "↺ Nulstil …" kan ses øverst uden at rulle`, ture.nulstil);
-  tjek(`${navn}: "Alle ture" har alle ture og de otte bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 8 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
+  tjek(`${navn}: "Alle ture" har alle ture og de ni bøger efter verden, med ✓ ved de tagne`, ture.ider.join() === FORLØB.map((f) => f.id).join() && byggede().filter((x) => x.forløb).length === 9 && byggede().every((x) => !x.forløb || ture.ider.includes(x.forløb))
     && ture.verdener.join() === 'atomer,kemi,liv,elektricitet,rummet,biblioteket' && ture.lave === 0 && ture.taget === 'foerste-atom,overblik' && ture.fremgang, JSON.stringify(ture));
   await p.keyboard.press('Escape');
   await p.click('.menu-ikon[data-verden="elektricitet"]');

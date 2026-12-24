@@ -120,7 +120,7 @@ export function lavMåler(k) {
     s.d = blød(s.d, dm, s.hånd || s.knap ? 0.03 : 0.12);
     s.ring = blød(s.ring, fri() ? 1 : 0, 0.07); // navnet "Loddet" gør plads til den lyseblå ring
     const løber = Boolean(m && !m.låst);
-    if (rolig) return løber && (s.hånd !== null || s.knap || s.auto || m.hjælper || m.x < KANT - 0.01);
+    if (rolig) return s.auto || (løber && (s.hånd !== null || s.knap || m.hjælper || m.x < KANT - 0.01));
     return løber || s.auto || s.x !== xm || s.d !== dm || k.ur() - s.låstVed < 1.6;
   }
   // Vink, når pletten har været helt ude i siden længe (stilguiden B5)

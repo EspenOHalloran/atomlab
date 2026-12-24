@@ -1,10 +1,11 @@
 // Billeder af Curies tur (C2) og laboratoriet. Scenen spoles, og så tages billedet. Loddet trækkes med en rigtig (styret) mus.
+// SKARP=2 giver dobbelt så skarpe billeder (turens billede på forsiden, billeder/ture/lav_ture.py).
 // Brug: node tests/vaerktoejer/curie-billeder.mjs <navn> <bredde> <højde> <mappe> [touch] [rolig] [dag,nat,moerke,frem,frem2,klar,maaler,loeber,traek,tal1,tal3,slut,slut2,lab,lab2]
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [,, navn, b, h, mappe, touch, rolig, vælg] = process.argv;
 const br = await chromium.launch({ args: ARGS });
 const t = touch === 'touch', stille = rolig === 'rolig';
-const p = await (await br.newContext({ viewport: { width: +b, height: +h }, hasTouch: t, isMobile: t, reducedMotion: stille ? 'reduce' : 'no-preference' })).newPage();
+const p = await (await br.newContext({ viewport: { width: +b, height: +h }, deviceScaleFactor: +(process.env.SKARP ?? 1), hasTouch: t, isMobile: t, reducedMotion: stille ? 'reduce' : 'no-preference' })).newPage();
 p.setDefaultTimeout(15000);
 p.on('pageerror', (e) => console.log('FEJL', e.message));
 p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL', m.text()); });
