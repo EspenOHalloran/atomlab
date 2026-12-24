@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Bohr B4, gåden "Stjernens streger"** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Man trækker hydrogens bånd op på stjernens: Hver anden streg passer, og to er tilbage. Så finder man atomet blandt tre, og med helium, der mangler en elektron, passer alle fem, og stjernen tændes. En lup viser forskellen på den røde streg. Faktatjekket flyttede æren til Williamina Fleming, som fandt stregerne. Status prøve (Ikke afprøvet nr. 75).
+
 **Senest lavet (24. december 2026): Bohr B3, reglen** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Turen er hel. Man lægger tre regler på atomet: "Alle steder" giver en regnbue igen, "Kun én ring" giver intet lys, og med "Bestemte ringe" zoomer billedet ud, og fire hop giver de fire rigtige streger, én for én. "Det så du" har de rigtige tekster med hafnium. I laboratoriet er der nu to kapitler, og man kan se ét hop ad gangen. Status prøve (Ikke afprøvet nr. 75).
 
 **Senest lavet (24. december 2026): Bohr B2, turens trin 1-2** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Man slipper elektronen, og den går i spiral ind i kernen, mens lyset maler en hel regnbue (bogens første wow). Så tændes et rør med rigtig hydrogen, og der kommer kun fire streger. Skiltene "Sådan burde det være" og "Sådan er det" står over de to bånd. I laboratoriet slipper man elektronen, hvor man vil. "Det så du" er foreløbig og siger, at resten er på vej. Status prøve (Ikke afprøvet nr. 75).

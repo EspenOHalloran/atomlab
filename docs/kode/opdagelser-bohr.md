@@ -36,7 +36,18 @@
     - **Del 2:** `vælgAtom(id)` med træk eller tryk på kortet. Et forkert atom kan byttes ud lige så mange gange, man vil.
     - **Løst:** stjernen tændes, og atomet under båndet viser fem hop til ring 4 (afstandene mellem ringene er rigtige). "Se den røde streg i en lup" viser de 0,3 nm, og "Hvorfor ikke helt samme sted?" forklarer det med kernens masse. På et smalt felt bliver billedet stående øverst, mens luppen er fremme (`.med-lup`).
   - **ROLIG:** båndet er på plads med det samme, alle mærker og hop kommer på én gang, og intet tegnes bagefter.
-  - **Når B5 er bygget,** får `GÅDE` en `videre` ("Men én var ikke tilfreds"). Så kommer knappen til næste side af sig selv.
+  - `GÅDE.videre` ("Men én var ikke tilfreds") giver knappen til næste side (B5).
   - **Snyd til "Ærligt talt" (B8):** I stjernens lys er de fleste af stregerne mørke (står allerede i gåden som `GÅDE.ærligt`). Fotografiet fra 1896 viste kun de blå og violette. Alle streger er lige stærke, og stjernen har flere. Den samme elektron tager alle fem hop.
   - **Testadgang:** `visGåden()`, `lægHydrogen()`, `vælgAtom(id)`, `lup(til)`, `spol(sekunder)`, `pixel(nm)` (stjernens bånd) og `tilstand()` (`del`, `atom`, `k`, `lagt`, `vist`, `passer`, `hoppet`, `lup`, `bånd`). **Billeder:** `node tests/vaerktoejer/bohr-gaade-billeder.mjs <navn> <bredde> <højde> <mappe> [touch] [rolig] [forord,start,del1,helium,løst,lup]`.
   - **Test:** Node (stregerne mod Rydbergs formel med kernens masse, kun ét atom giver alle fem, teksterne mod faktafilen), gåden med træk, tryk og tastatur på 1024×768 og ROLIG på 844×390 og 360×640.
+- **B5 (24. december 2026): "Vennen, der sagde nej"** (drejebogen afsnit 7, afvigelserne i afsnit 15). `OPSLAG` har `vennen` efter `gaaden`, og `lavScene` i `js/opdagelser.js` kalder `lavVen` for det.
+  - `js/data/opdagelser/bohr.js`: `VEN` (`foto`, `linje`, `intro` med ordet kvantefysik forklaret, de fire `år` og `valg`). Ingen citater: Brevet fra 1920 er omtalt, og det, de mente, står med vores ord.
+  - **`js/bog/bohr-ven.js`** (`lavVen`, eksporteret gennem `bohr.js`): fotoet, fem faner (`.bv-fane`), tegningen (`.bv-tegning`) og ordene (`.bv-ord`). Et tryk på den åbne fane viser fotoet igen. Piletasterne på en fane går til den næste (`tast`), ellers bladrer de. Fremhævet er kun én knap: først det, man kan gøre, og bagefter vejen til næste årstal.
+    - **Tegningerne** er SVG (viewBox 320 × 180) med sorte streger, og kun lyset har farve. Klassen `gjort` på `.bv-tegning` er sluttilstanden, og CSS står for bevægelsen (`bv-…` i `style.css`). 1935 er to HTML-knapper. Skærmens lys i 1927 er cos² i en bred bue (`skærm`), og Bohrs svar og de udviskede striber kommer efter ca. 2 sekunder.
+    - **Fjederen og kassen** (1930) følges ad: Fjederen er 54 enheder lang, så `scaleY` i `bv-fjeder` er 1 minus kassens hop i `bv-hop` delt med 54. Ændres den ene, skal den anden også.
+    - **Pladsen:** På pc og en tablet på langs står fotoet til venstre hele tiden. På et smalt felt og en telefon på langs tager tegningen fotoets plads, og efter en handling ruller feltet op, så bevægelsen kan ses.
+  - **Valget** har intet facit og gemmes ikke. Det ligger i modulet, til siden hentes igen: `holderMed()` giver `'einstein'`, `'bohr'`, `'vedikke'` eller `null` (til B6's ene linje).
+  - **Fotoet** `billeder/biblioteket/bohr-einstein.webp` (103 KB) hentes først, når opslaget åbnes.
+  - **ROLIG:** klassen `bv-rolig` slår al bevægelse fra, og slutningen står der med det samme.
+  - **Snyd til "Ærligt talt" (B8):** Kassens hop (står i teksten) og væggens rystelser er tegnet alt for store.
+  - **Testadgang:** `vis(id)`, `gør()`, `visTanke(id)`, `visArk(id)`, `vælg(id)` og `tilstand()` (`her`, `tanke`, `valg`, `gjort`, `foto`). **Billeder:** `node tests/vaerktoejer/bohr-ven-billeder.mjs <navn> <bredde> <højde> <mappe> [touch] [rolig]`.
