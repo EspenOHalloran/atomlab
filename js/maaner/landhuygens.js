@@ -42,6 +42,7 @@ const N = CASSINI.clone().normalize(); // op ved stedet, hvor Huygens kommer ind
 const T1 = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), N).normalize(); // vandret, på tværs
 const T2 = new THREE.Vector3().crossVectors(N, T1).normalize();
 const SKRÅ = 0.7; // så meget kommer Huygens fra siden pr. km, den falder
+const VIL_HAVE = new URLSearchParams(location.search).get('huygens') === 'blender'; // sonden fra Blender (huygens-blender.js)
 const SYNSVINKEL = 40; // grader lodret (samme som i scene3d.js)
 // Under faldskærmen: kameraet ser skråt ned på Huygens, så jorden kan ses bag den (og faldskærmen er med)
 const JORDEN_STEN_ID = ['stor', 'lille'];
@@ -120,6 +121,19 @@ export default {
     const nedtur = lavNedtur({ vindue, kamera: verden.kamera });
     gruppe.add(nedtur.gruppe);
     hent('titan-2k.jpg', (t) => { if (aktiv) nedtur.sætKort(t); }, { farve: false, kanaler: 1, rundt: false, vendt: true });
+    // Sonden fra Blender (?huygens=blender): Den gamle er skjult, til den er hentet, og kommer frem, hvis den ikke kan hentes
+    let hentning = null;
+    if (VIL_HAVE) {
+      const vis = (til) => { huygens.vis(til); nedtur.huygens.vis(til); };
+      vis(false);
+      import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE }) => {
+        if (!aktiv) return;
+        hentning = lavHentHuygens({
+          klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
+        });
+        hentning.åbn();
+      }).catch((fejl) => { console.warn('Sonden fra Blender kunne ikke hentes:', fejl); vis(true); });
+    }
     // Billedet fra jorden (trin 3) og Cassinis modtagere (trin 4)
     const jordbillede = lavJordbillede({
       vindue,
@@ -157,6 +171,7 @@ export default {
       huygens.gruppe.position.copy(CASSINI).addScaledVector(SIDE_UD, VED_SIDEN);
       huygens.gruppe.quaternion.setFromUnitVectors(NED, TIL_TITAN); // varmeskjoldet mod Titan
       huygens.medSkjold(true);
+      huygens.ny?.brænd(0);
       huygens.gruppe.visible = true;
     }
     function tilCassini() {
@@ -472,6 +487,8 @@ export default {
           skær.position.copy(huygens.gruppe.position).addScaledVector(v, 0.75);
           skær.scale.setScalar(0.4 + 2.2 * g);
           skær.material.opacity = g;
+          // Folien brænder væk, når varmen kommer (ESA), og fliserne på skjoldet kommer frem
+          huygens.ny?.brænd(THREE.MathUtils.smoothstep(u, 0.14, 0.42));
           if (u >= 1) { fase = 'toning'; t = 0; toning.classList.add('vis'); }
         } else if (fase === 'toning') {
           if (t >= TONING_S * 0.5 || ROLIG) tilNed(0);
@@ -506,6 +523,8 @@ export default {
       },
       stop() {
         aktiv = false;
+        hentning?.luk();
+        huygens.ny?.stop();
         visFalder(false);
         if (kører()) stopForløb();
         verden.styring.minDistance = styringFør.min;
@@ -542,6 +561,7 @@ export default {
         veje: () => FL_DEL.veje.map((v) => v.tekst),
         huygens: () => ({ vist: huygens.gruppe.visible && rum.visible, pos: huygens.gruppe.position.toArray(), hIndgang }),
         skær: () => skær.visible,
+        blender: () => (huygens.ny ? { rum: huygens.ny.tilstand(), ned: nedtur.huygens.ny.tilstand() } : null), // (sonden fra Blender)
       },
     };
   },

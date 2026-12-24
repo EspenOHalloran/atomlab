@@ -1,7 +1,7 @@
 // Huygens-sonden i "Land med Huygens" i dag og fra Blender (?huygens=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
-// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini slip ind skaerm taet jord jordtaet folie]   (tests/billeder/huygens, JPG)
+// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini slip folie brand ind skaerm taet under jord jordtaet]   (tests/billeder/huygens, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter og hukommelse. MED_UI=1 viser også panelerne.
-// Alle vinkler tages i sin egen fane på samme tid, så det går hurtigere. (Sidens ur står stille, når billedet tages, med ?test.)
+// LILLE=1 tager små billeder (960 × 600) til et hurtigt kig. To faner ad gangen.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('huygens');
 const STØRRELSER = {
@@ -13,8 +13,9 @@ const STØRRELSER = {
 const VINKLER = {
   cassini: {},
   slip: { om: 0.9, op: 0.25, d: 1.1, rum: true },
-  ind: {},
-  folie: { slip: 0.6 },
+  folie: { ned: 1262 },
+  brand: { ned: 860 },
+  ind: { ned: 420 },
   skaerm: { km: 125 },
   taet: { km: 125, mål: [0, 0.05, 0], om: 0.5, op: 0.42, d: 2.5 },
   under: { km: 20, mål: [0, 0, 0], om: 0.5, op: -0.5, d: 2.5 },
@@ -22,6 +23,7 @@ const VINKLER = {
   jordtaet: { km: 0, mål: [0.15, 0.05, 0], om: 0.5, op: 0.42, d: 2.5 },
 };
 const [størrelse = 'pc', ...valgt] = process.argv.slice(2);
+if (process.env.LILLE) STØRRELSER[størrelse].viewport = { width: 960, height: 600 };
 const navne = valgt.length ? valgt : Object.keys(VINKLER);
 const sider = process.env.KUN === 'gammel' ? [false] : process.env.KUN === 'blender' ? [true] : [false, true];
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
@@ -39,16 +41,18 @@ async function tag(navn, blender) {
   if (!process.env.MED_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.waitForTimeout(1500);
   if (V.km != null) await p.evaluate((km) => { const f = atomlabTest.solsystem.fænomen(); if (km) f.tilNed(km); else { f.tilNed(1); f.tilLandet(); } }, V.km);
-  if (navn === 'slip' || navn === 'ind' || V.slip) await p.evaluate(() => atomlabTest.solsystem.fænomen().slip());
-  if (navn === 'ind') await p.waitForFunction(() => { const f = atomlabTest.solsystem.fænomen(); return f.scenen() === 'ind' && f.huygens().hIndgang < 900; }, null, { polling: 30 });
-  if (V.slip) await p.waitForFunction(() => { const f = atomlabTest.solsystem.fænomen(); return f.scenen() === 'ind' && f.huygens().hIndgang < 1262; }, null, { polling: 30 });
-  if (navn === 'slip') await p.waitForTimeout(1500);
+  // Turen spoles frem i små skridt til det rigtige sted (i testbrowseren ville den ellers køre i slowmotion)
+  if (navn === 'slip') await p.evaluate(() => { atomlabTest.solsystem.fænomen().slip(); atomlabTest.solsystem.spol(1.2); });
+  if (V.ned) await p.evaluate((ned) => {
+    const f = atomlabTest.solsystem.fænomen();
+    f.slip();
+    for (let i = 0; i < 400 && !(f.scenen() === 'ind' && f.huygens().hIndgang < ned); i++) atomlabTest.solsystem.spol(0.05);
+  }, V.ned);
   // Uret stoppes, sonden drejes til den samme vinkel, og kameraet sættes
   await p.evaluate(async ([V, navn]) => {
     const { verden } = await import('/js/scene3d.js');
     const THREE = await import('three');
     const { styring: s, kamera: k, scene } = verden;
-    globalThis.stopUret?.();
     let h = null;
     scene.traverseVisible((o) => { if (o.name === 'huygens') h = o; });
     if (V.km != null) { h.rotation.y = 0.9; h.parent.rotation.set(0, 0, 0); }
@@ -87,7 +91,9 @@ async function tag(navn, blender) {
   await ctx.close();
   return billede;
 }
-await Promise.all(navne.map(async (navn) => {
+const kø = [...navne];
+const arbejd = async () => { for (let navn = kø.shift(); navn; navn = kø.shift()) await lav(navn); };
+async function lav(navn) {
   const par = [];
   for (const bl of sider) par.push(await tag(navn, bl));
   const p = await b.newPage({ viewport: { width: 800, height: 600 } });
@@ -104,5 +110,6 @@ await Promise.all(navne.map(async (navn) => {
   const { writeFileSync } = await import('node:fs');
   writeFileSync(`${UD}/${størrelse}-${navn}${sider.length === 1 ? `-${sider[0] ? 'blender' : 'gammel'}` : ''}.jpg`, Buffer.from(url.split(',')[1], 'base64'));
   await p.close();
-}));
+}
+await Promise.all([arbejd(), arbejd()]);
 await b.close();

@@ -38,8 +38,8 @@ STOF = (0.42, 0.33, 0.20)
 FLISER = ((0.20, 0.105, 0.060), (0.235, 0.135, 0.075), (0.175, 0.090, 0.055), (0.215, 0.115, 0.070))
 FUGE = (0.045, 0.028, 0.020)
 INDER = (0.33, 0.24, 0.14)
-DAEKSEL = (0.40, 0.31, 0.20)
-FOLIE = (0.95, 0.66, 0.24)
+DAEKSEL = (0.29, 0.215, 0.135)
+FOLIE = (0.94, 0.56, 0.15)
 HVID = (0.72, 0.72, 0.70)
 
 
@@ -247,7 +247,7 @@ def lav_skjold(lak_, metal_):
             luft = 0.006 / max((a + b) / 2, 0.2)
             v0, v1 = 2 * math.pi * (k + 0.5 * (i % 2)) / n + luft, 2 * math.pi * (k + 1 + 0.5 * (i % 2)) / n - luft
             pt = [(r * math.cos(v), skjold_y(r, 0.007), r * math.sin(v)) for r in (a, (a + b) / 2, b) for v in (v0, (v0 + v1) / 2, v1)]
-            l.til(pt, [(j * 3 + q, j * 3 + q + 1, j * 3 + q + 4, j * 3 + q + 3) for j in range(2) for q in range(2)], tone)
+            l.til(pt, [(j * 3 + q, j * 3 + q + 3, j * 3 + q + 4, j * 3 + q + 1) for j in range(2) for q in range(2)], tone)
     # Dækslet: en tynd skal af aluminium med lem og et rundt stykke i midten, som den første faldskærm blev skudt ud igennem
     p = [(r, y) for r, y in DAEKSEL_PROFIL]
     d.skal(p + [(r * 0.97, y - 0.02) for r, y in p[:-1]][::-1], [DAEKSEL] * (len(p) - 2) + [tuple(0.8 * q for q in DAEKSEL)] * 2 + [INDER] * (len(p) - 1))

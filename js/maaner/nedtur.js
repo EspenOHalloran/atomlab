@@ -56,12 +56,25 @@ export function lavHuygens() {
   const dæksel = new THREE.Mesh(new THREE.ConeGeometry(r * 1.6, r * 0.95, 36, 1, true), hvid);
   dæksel.position.y = r * 0.55;
   skjold.material.side = dæksel.material.side = THREE.DoubleSide;
-  g.add(krop, top, bund, skjold, dæksel);
+  const enkle = new THREE.Group();
+  enkle.add(krop, top, bund, skjold, dæksel);
+  g.add(enkle);
+  let ny = null;
   return {
     gruppe: g,
     r,
     medSkjold(til) { skjold.visible = dæksel.visible = til; },
-    stop() { g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); },
+    // Sonden fra Blender (huygens-blender.js, kun med ?huygens=blender). vis(false): intet ses, mens den hentes
+    vis(til) { enkle.visible = til; },
+    klæd(pynt, sted, sol) {
+      g.remove(enkle);
+      enkle.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+      ny = pynt.sonde(sted, g, sol);
+    },
+    get ny() { return ny; },
+    stop() {
+      ny?.stop(); g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+    },
   };
 }
 
@@ -259,7 +272,8 @@ export function lavNedtur({ vindue, kamera }) {
   skærm.position.y = 0.55;
   system.add(skærm);
   const rem = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, huygens.r * 0.3, 0), new THREE.Vector3(0, 0.55, 0)]);
-  system.add(new THREE.Line(rem, new THREE.LineBasicMaterial({ color: SNOR })));
+  const remmen = new THREE.Line(rem, new THREE.LineBasicMaterial({ color: SNOR }));
+  system.add(remmen);
   gruppe.add(system);
   // Lyset kommer fra disen: orange fra oven og et svagt, brunt skær fra jorden nedenunder. Solen anes kun som et lidt
   // lysere sted i disen, så den giver kun en svag skygge. (Scenens fælles lys er slukket under turen, se fællesLys)
@@ -422,7 +436,8 @@ export function lavNedtur({ vindue, kamera }) {
     jordMat.uniforms.uLys.value = lys;
     lampe.visible = h <= LAMPE_KM + 1e-9;
     jordMat.uniforms.uLampe.value = lampe.visible ? 1 : 0;
-    kegle.scale.set(0.5, Math.min(hM + 0.02, 1.6), 0.5);
+    kegle.scale.set(0.5, Math.min(hM + 0.02 + lampe.position.y, 1.6), 0.5);
+    huygens.ny?.lys(lys, lampe.visible ? 1 : 0);
   }
   function tegnUI() {
     højdeEl.textContent = h >= 10 ? `${Math.round(h)} km` : h >= 1 ? `${h.toFixed(1).replace('.', ',')} km` : `${Math.round(h * 1000)} m`;
@@ -557,7 +572,9 @@ export function lavNedtur({ vindue, kamera }) {
           landingVed(landTid);
           if (stille) { støv.visible = false; visBillede(); påLandet?.(); }
         } else landingVed(LAND_S);
-        jordMat.uniforms.uLampePos.value.set(system.position.x, 0);
+        // (lampen fra Blender sidder i sondens kant og er drejet med den. På jordens flade er y mod −z)
+        const c = Math.cos(huygens.gruppe.rotation.y), sn = Math.sin(huygens.gruppe.rotation.y);
+        jordMat.uniforms.uLampePos.value.set(system.position.x + lampe.position.x * c + lampe.position.z * sn, lampe.position.x * sn - lampe.position.z * c);
       }
       // Huygens drejer langsomt og gynger lidt (mest højt oppe, hvor vinden er stærk)
       if (!ROLIG && !landet) {
@@ -566,6 +583,7 @@ export function lavNedtur({ vindue, kamera }) {
         system.rotation.z = gyng * Math.sin(tid * 1.3);
         system.rotation.x = gyng * 0.7 * Math.sin(tid * 0.9 + 1);
       }
+      huygens.ny?.linerTil(skærm.position);
       // Disens korn suser opad, hurtigere jo hurtigere Huygens falder (ikke under pause)
       if (!ROLIG && spol > 0) {
         const v = Math.min(5, 0.5 + 0.06 * fartVed(h)) * dt;
@@ -590,7 +608,17 @@ export function lavNedtur({ vindue, kamera }) {
       fællesLys: verden.scene ? verden.scene.children.filter((o) => o.isLight).reduce((sum, o) => sum + o.intensity, 0) + verden.scene.environmentIntensity : null,
     }),
     skiftUr: () => urKnap.click(),
+    huygens,
+    // Sonden fra Blender: Linerne går til tre beslag, og lampen sidder i kameraets hoved i kanten og drejer med
+    klæd(pynt, plads) {
+      huygens.klæd(pynt, 'dis', kuppelMat.uniforms.uSol.value);
+      remmen.visible = false;
+      huygens.gruppe.add(lampe);
+      lampe.position.set(plads.x, plads.y - BUND, plads.z);
+      tegnHøjde();
+    },
     stop() {
+      huygens.ny?.stop();
       fællesLys(false);
       ui.remove();
       kam.remove();
