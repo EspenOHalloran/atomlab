@@ -101,15 +101,15 @@ export const FRI = {
     // Laboratoriets linje, når reglen er prøvet. Hop til ring 1 giver ultraviolet lys (122 nm og kortere)
     linjer: {
       alle: 'Elektronen falder jævnt. Det giver en regnbue.',
-      en: 'Elektronen falder ikke. Men den lyser heller ikke.',
-      bestemte: 'Fire hop til ring 2 giver de fire streger. Hop helt ind til ring 1 giver lys, man ikke kan se.',
+      en: 'Den falder ikke, men den lyser heller ikke.',
+      bestemte: 'Hop til ring 1 giver lys, man ikke kan se.',
     },
     hop: 'Se ét hop ad gangen', // gruppen med de fire knapper under båndet: "3 → 2"
     hopLinje: 'Fra ring {fra} til ring {til}: {farve} lys.',
     hopNavn: 'Hop fra ring {fra} til ring {til}',
   },
   // Skiltene i billedet (stilguiden B9)
-  skilte: { elektron: 'elektron', kerne: 'kerne', lys: 'lyset fra elektronen', burde: 'Sådan burde det være', er: 'Sådan er det', usynlig: 'kan ikke ses', rør: 'hydrogen', tænd: 'tænd', før: 'før', regel: 'Reglen giver', læg: 'læg en regel her', mørkt: 'intet lys', passer: 'passer', passerIkke: 'passer ikke' },
+  skilte: { elektron: 'elektron', kerne: 'kerne', lys: 'lyset fra elektronen', burde: 'Sådan burde det være', er: 'Sådan er det', usynlig: 'kan ikke ses', rør: 'hydrogen', tænd: 'tænd', før: 'før', regel: 'Reglen giver', læg: 'læg en regel her', lægKort: ['læg en', 'regel her'], mørkt: 'intet lys', passer: 'passer', passerIkke: 'passer ikke' },
   alt: 'Et atom set lige oppefra: en kerne i midten og en elektron, der løber rundt om den. Ved siden af er et bånd, hvor man kan se farven på det lys, elektronen sender ud.',
   altRør: 'Et glasrør med hydrogen. Ved siden af er to bånd med lys over hinanden: øverst en hel regnbue, og under den lyset fra røret.',
   altRegel: 'Et atom med en kerne og en elektron. Ved siden af er to bånd med lys over hinanden: øverst de fire streger fra rigtig hydrogen, og under dem det lys, den valgte regel giver.',

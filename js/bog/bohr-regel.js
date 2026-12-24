@@ -195,14 +195,24 @@ export function lavRegel({ felt, under, g, s, rolig, tekster, ur, W, H, klods, s
     return k;
   }
   function figur(p) {
-    if (q.regel === 'bestemte') { ringene(p); return; }
+    if (q.regel === 'bestemte') {
+      ringene(p);
+      if (!p.høj) return;
+      const y = p.y - 26, f = g.createLinearGradient(0, y - 26, 0, y); // båndene under atomet står på en rolig bund
+      f.addColorStop(0, rgb(NAT, 0));
+      f.addColorStop(1, rgb(NAT));
+      g.fillStyle = f;
+      g.fillRect(0, y - 26, W(), H() - y + 26);
+      return;
+    }
     atom(p);
     if (q.regel) return;
     cirkel(p.cx, p.cy, p.R * (rolig ? 1 : 1 + 0.02 * Math.sin(ur() * 4))); // her skal kortet hen
     g.setLineDash([9, 7]);
     for (const [f, b] of [[BLÅ_KANT, 5], [BLÅ, 3]]) { g.strokeStyle = f; g.lineWidth = b; g.stroke(); }
     g.setLineDash([]);
-    tekst(skilte.læg, p.cx, p.cy + p.R * 0.55, { fed: true });
+    const ord = p.R < 80 ? skilte.lægKort : [skilte.læg]; // to linjer i et lille atom
+    ord?.forEach((o, i) => tekst(o, p.cx, p.cy + p.R * 0.62 + (i - (ord.length - 1) / 2) * 17 - (ord.length - 1) * 2, { fed: true, str: 15 - (ord.length - 1) }));
   }
 
   // ---------- Båndene ----------

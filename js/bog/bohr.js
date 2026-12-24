@@ -98,7 +98,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // Figuren (atomet eller røret) til venstre og båndet til højre, eller båndet under, når lærredet er højere end bredt
   function geo() {
     const høj = H > W * 0.95, kant = W < 480 ? 13 : 24, op = glat(0, 1, s.op);
-    const R = Math.max(34, høj ? Math.min(W / 2 - 34, (H - 40) * 0.31, 210) : Math.min((H - 46) / 2, W * (W < 480 ? 0.215 : 0.235), 230));
+    const nede = s.lab ? 52 : 22; // under trin 3's bånd: farvernes navne (i laboratoriet fire knapper)
+    const R = Math.max(34, høj ? Math.min(W / 2 - 34, (H - 40) * 0.31, 210, s.trin === 'regel' ? (H - 152 - nede) / 2 : 210) : Math.min((H - 46) / 2, W * (W < 480 ? 0.215 : 0.235), 230));
     // Røret er smallere end atomet (men har sit skilt til venstre), så båndene bliver bredere på en telefon på langs
     const smal = W < 480 ? op : 0, vest = R + (Math.min(R, 84) - R) * smal, øst = R + (Math.min(R, 34) - R) * smal;
     const bb = høj ? Math.min(W - 2 * kant, 520) : Math.min(W - vest - øst - 3 * kant - 14, 560);
@@ -109,8 +110,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const cy = høj ? 23 + R : H / 2, top = høj ? cy + R + 16 : 0;
     // Ét bånd midt i pladsen (trin 1). To bånd med skiltene over og stregernes navne under (trin 2)
     const én = top + (rum - bh) / 2 + (s.lab ? -bh * 0.2 : 4);
-    // Trin 3: De rigtige streger øverst og reglens lys tæt under dem, og nederst farvernes navne (i laboratoriet fire knapper)
-    const nede = s.lab ? 52 : 22, tre = top + Math.max(23, (rum - 2 * bh - 34 - nede) / 2 + 9);
+    // Trin 3: De rigtige streger øverst og reglens lys tæt under dem
+    const tre = top + Math.max(23, (rum - 2 * bh - 34 - nede) / 2 + 9);
     const luft = klem(rum * 0.16, 34, 74), to = top + Math.max(24, (rum - 2 * bh - luft - 24) / 2 + 10);
     const plads = { høj, R, cx, cy, bx, bb, bh, y: én + (to - én) * op, y2: to + bh + luft, a: R / START };
     if (s.trin === 'regel') Object.assign(plads, { y: plads.y2 + (tre - plads.y2) * glat(0, 1, s.re), y2: tre + bh + 34, burde: to });

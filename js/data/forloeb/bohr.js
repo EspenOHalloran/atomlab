@@ -15,7 +15,7 @@ const GÆT_REGEL = {
   valg: [
     { tekst: 'Elektronen må være alle steder', svar: 'Så kan den også falde jævnt, og lyset bliver en regnbue igen.' },
     { tekst: 'Den skal blive på én ring', svar: 'Så falder den ikke. Men så kommer der heller ikke noget lys.' },
-    { tekst: 'Den må kun være på bestemte ringe og hopper imellem dem', svar: 'Rigtigt. Hvert hop giver én streg.' },
+    { tekst: 'Den skal hoppe mellem bestemte ringe', svar: 'Rigtigt. Hvert hop giver én streg.' },
   ],
 };
 
@@ -67,7 +67,7 @@ export const DET_UMULIGE_ATOM = {
       kapitel: 'Reglen',
       spørg: 'Atomet mangler en regel. Hvilken regel kan lave præcis de fire streger?',
       gæt: GÆT_REGEL,
-      gør: 'Læg de tre kort på atomet, ét ad gangen: Træk et kort derhen, eller tryk på det. Hold dets lys op mod de rigtige streger.',
+      gør: 'Læg de tre kort på atomet ét ad gangen (træk eller tryk), og se, hvilket lys de giver.',
       så: 'Kun bestemte ringe passer, streg for streg. Bohr skrev reglen ned, selv om han ikke kunne forklare den.',
       mereSpørg: 'Var det bare et heldigt gæt?',
       // Hans konstant: ca. 3,1 · 10¹⁵ mod målt 3,290 · 10¹⁵ (faktafilen afsnit 1)
