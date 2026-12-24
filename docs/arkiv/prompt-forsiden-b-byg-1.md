@@ -1,6 +1,6 @@
 # Prompt: Forsiden B, PR 1 (lavet 23. december 2026)
 
-*Flyttet fra [prompt-forsiden-b-byg.md](../prompt-forsiden-b-byg.md), da PR 1 var lavet.*
+*Flyttet fra [prompt-forsiden-b-byg.md](prompt-forsiden-b-byg-2.md), da PR 1 var lavet.*
 
 ## Læs
 - [review-karrusel.md](../review-karrusel.md): "Forslag B, skitse 2", "Reglerne for et kort i ringen" og tjeklisten "100 % i orden".
