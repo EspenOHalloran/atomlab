@@ -112,7 +112,7 @@ function lavRinge(side, { ark, steder, forklaring, rolig, tekster: T }) {
       t = `<p class="bp-goer">${esc(side.find)}</p><p>${esc(side.parentes)}</p>${vink ? `<p class="bp-vink">${esc(vink)}</p>` : ''}<button class="knap bp-vis" data-vis>${esc(side.vis)}</button>`;
     } else {
       t = `<p class="bs-navn">${esc(ens ? side.ens : side.fejl.replace('{n}', RINGE_1913[nr - 1][0]))}</p>`
-        + `<p>${esc(alle ? side.alle : side.prøv)}</p>${husk.løst ? `<button class="hvorfor" data-pille aria-expanded="false">${esc(side.hvorfor.spørgsmål)}</button>` : ''}`
+        + `<p>${esc(alle ? side.alle : side.prøv)}</p>${nr === NEON ? `<p><button class="link-knap" data-gaa="${esc(side.byg.gaa)}">${esc(side.byg.tekst)} ›</button></p>` : ''}${husk.løst ? `<button class="hvorfor" data-pille aria-expanded="false">${esc(side.hvorfor.spørgsmål)}</button>` : ''}`
         + `<p class="bp-aerligt">${esc(side.ærligt)}</p>`;
     }
     forklaring.innerHTML = t;

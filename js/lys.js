@@ -16,7 +16,7 @@ import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejni
 import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
-import { tagVentForløb } from './gaa.js';
+import { tagVentForløb, tagVentLys } from './gaa.js';
 import { startForløb, stopForløb, visFærdig, lukFærdig, færdigInfo, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbFase, forløbTest, lavTurKnap } from './forloeb.js';
 import { STREGKODE } from './data/forloeb/lys.js';
 import { SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, PANEL, KORT, UDFORDRINGER, FALD, TRIN, SOLKANT, SOLSVAR, HELIUM_GUL, NATRIUM_TO, LUP, FARVE, påSkala, mørkKode, mereOm, ærligtOm } from './data/lys.js';
@@ -149,7 +149,9 @@ export function start() {
   visSti('lys');
   forfra();
   kamera();
-  if (tagVentForløb([STREGKODE.id]) || starterSelv(STREGKODE)) startTur();
+  const sted = tagVentLys(); // et link til et bestemt sted starter ikke turen
+  if (tagVentForløb([STREGKODE.id]) || (!sted && starterSelv(STREGKODE))) startTur();
+  else if (sted === 'trin') nårKlar(startTrin);
 }
 
 export function stop() {
