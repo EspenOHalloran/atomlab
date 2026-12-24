@@ -104,7 +104,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 
 | Det vidste de | Det ved vi nu |
 |---|---|
-| Pierre bandt radium på armen i ti timer. Det gjorde ikke ondt, men gav et sår, der tog måneder om at hele | Strålingen ødelægger cellerne indefra. Man mærker det først bagefter |
+| Pierre bandt radium på armen i ti timer. Det gjorde næsten ikke ondt, men gav et sår, der tog måneder om at hele | Strålingen ødelægger cellerne indefra. Man mærker det først bagefter |
 | Fingrene blev hårde og ømme. Radium skulle gemmes i bly | Også små mængder kan skade, når man får dem hver dag i mange år |
 | De var trætte og syge. Lægerne gav det kolde skur skylden | Strålingen kan godt have været en del af grunden |
 
@@ -210,7 +210,7 @@ I alt ca. 0,8 MB, under Retningens 1 MB. Alt undtagen portrættet hentes først 
 ## 14. Fakta
 Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** tabellen (s. 1101-1102) og de to navne (s. 177 og 1217). **Regnet efter:** 51 % uran og 12 mod 9, 0,34 g pr. ton, forholdet mellem radium og polonium og skyggens bevægelse.
 
-**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (C5, før glassene tegnes), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, artiklen i *Nature* fra 1995 (C8, kun referatet er set) og citatet `curie` (C8). BnF's sider om notesbøgerne og sanatoriets ord om dødsårsagen er læst 24. december 2026.
+**Slås op undervejs:** farven på den grønne sten (torbernit, efter hukommelsen smaragdgrøn, C3), farven på radiums lys (slået op i C5: svagt blåligt, faktafilen afsnit 4), hvor mange der foreslog kun Becquerel og Pierre (C8), Demarçays dødsår, hvis hans side bruges, artiklen i *Nature* fra 1995 (C8, kun referatet er set) og citatet `curie` (C8). BnF's sider om notesbøgerne og sanatoriets ord om dødsårsagen er læst 24. december 2026.
 
 ## 15. Byggeriet (C1-C8)
 *Model: Opus, effort høj (C2 og C5 xhigh, fordi målingen skal føles rigtig, og faren er svær at sige rigtigt). Én PR pr. session. Rækkefølgen er fast, men C6 og C7 kan bytte plads.*
@@ -221,7 +221,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** ta
 | [x] **C2 Turen, trin 1-2** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Skuffen (wow 1) og måleren med loddet | Ny `js/bog/curie.js`, ny `js/data/forloeb/curie.js`, `liste.js`, `js/data/opdagelser/curie.js` | Node: tallene er dem fra tabellen. Browser: loddet med mus, finger og tastatur, `ROLIG` |
 | [x] **C3 Stenen** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Trin 3, "Det så du" og laboratoriet | De samme | Node: 52 og 9. Browser: telefon på langs, de 12 prøver |
 | [x] **C4 Følg strålingen** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Gåden i tre dele, `begblende` i Ordbogen | Ny `js/bog/curie-gaade.js`, ny `js/data/opdagelser/curie-gaade.js` | Node: der er altid en vej til begge stoffer. Browser: det forkerte glas giver et vink |
-| [ ] **C5 Skuret** | Tallet, der klatrede, mørket (wow 2) og de to spalter | Ny `js/bog/curie-skur.js` | Node: 138 til 226,45. Browser: mørket, `ROLIG`, teksterne om faren er præcis dem fra drejebogen |
+| [x] **C5 Skuret** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Tallet, der klatrede, mørket (wow 2) og de to spalter | Ny `js/bog/curie-skur.js`, ny `js/data/opdagelser/curie-skur.js` | Node: 138 til 226,45. Browser: mørket, `ROLIG`, teksterne om faren er præcis dem fra drejebogen |
 | [ ] **C6 Find splinten** | Fotoet og spillet | Ny `js/bog/curie-splint.js`, ny `js/data/splint.js` (geometrien uden DOM), `curie-vogn.webp`, `KILDER.md` | Node: formlen og krydset. Browser: træk, tastatur, fotoet hentes først her |
 | [ ] **C7 Siderne fra 1898** | De fire sider med glødende steder | `lav_bogsider.py`, fire `curie-s….webp`, `KILDER.md`, `BOGEN` i `js/data/opdagelser/curie.js` | Stederne ligger inden for siden, og BnF's linje står ved hver |
 | [ ] **C8 Om Curie** | "Om Curie", links begge veje, `/faktatjek` | `OM` og én linje i hver af de andre dele | Linkene begge veje. Så har bogen status "prøve" |
