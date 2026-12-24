@@ -16,8 +16,8 @@
 
 ### 1. Vi ved godt, hvordan hans instrument så ud (data:460)
 - **Står:** "Instrumentet er tegnet som en passer med en bue. Hvordan hans så ud i 1572, ved vi ikke præcist."
-- **Galt:** Tycho beskriver det selv og viser en tegning af det. Det var en ny sekstant: to arme af valnøddetræ, fire alen lange (ca. 1,6 m), samlet med en metalnagle i den ene ende og med en bue af metal i den anden. Kommentaren i `js/bog/tycho.js:30` siger også "Tychos sekstant".
-- **Kilde:** Opera II s. 331-332 ("eius Icona conspiciendam præbebo", "Sextantem Astronomicum appellavi", "ex ligno Arboris Iuglandum"). Dreyer s. 38-39: 5½ fod, og buen var 30°.
+- **Galt:** Tycho beskriver det selv og viser en tegning af det. Det var en ny sekstant: to arme af valnøddetræ, ca. 1,6 m lange (fire "cubiti"), samlet med en metalnagle i den ene ende og med en bue af metal i den anden. Kommentaren i `js/bog/tycho.js:30` siger også "Tychos sekstant".
+- **Kilde:** Opera II s. 331-332 ("eius Icona conspiciendam præbebo", "Sextantem Astronomicum appellavi", "ex ligno Arboris Iuglandum"). Dreyer s. 38-39: 5½ fod. Buen kunne skiftes (60° eller 30°).
 - **Forslag:** "Instrumentet er tegnet enklere, end det var. Tychos var en sekstant, der lignede en kæmpe passer: to arme af valnøddetræ på over halvanden meter med en bue af metal imellem." Det er også en god detalje til turens trin 4. Ret også `drejebog-tycho.md:115`.
 
 ### 2. Gåden: "To steder passer", men kortet viser kun ét (data:286 og 288, `tycho-gaade.js:189` og 210)
@@ -30,7 +30,7 @@
 - **Står:** Januar 1574: "Snart væk". Februar 1574: "Væk. Ingen kan se den mere".
 - **Galt:** Tycho skriver selv, at den kunne ses "til begyndelsen af foråret 1574, da den i marts holdt op med at kunne ses". I februar var den som de svageste stjerner, man kan se.
 - **Kilde:** Opera II s. 308 ("vsque in principium Veris Anni 1574. quando Mense Martio conspici desiit"). Dreyer s. 42 og Baade siger det samme.
-- **Forslag:** Februar 1574: mag 6 og "Som de svageste stjerner, man kan se". En ny måned, marts 1574: "Væk. Ingen kan se den mere". `MÅNED_MÅL` kan blive på januar. Knappen "Vis mig" går til `MÅNED_MÅL + 1` (`tycho.js:1091`), altså februar, så den skal have én mere. Teksterne med "begyndelsen af 1574" er rigtige og kan blive.
+- **Forslag:** Februar 1574: mag 5,9 (fra 6 tegner koden kun en ring) og "Som de svageste stjerner, man kan se". En ny måned, marts 1574: "Væk. Ingen kan se den mere". `MÅNED_MÅL` kan blive på januar. Knappen "Vis mig" går til `MÅNED_MÅL + 1` (`tycho.js:1091`), altså februar, så den skal have én mere. Teksterne med "begyndelsen af 1574" er rigtige og kan blive.
 - **Skal rettes med:** fælden i `fakta-faelder-videnskabsfolk.md:61` og faktafilens afsnit 4 og 8. De har ret i, at "marts 1574" i bogen fra 1573 handler om formørkelsen, men tager fejl af stjernen.
 
 ### 4. "Ikke på én nat" er for skarpt (data:458)
@@ -55,7 +55,7 @@
 - **Står:** April: mag 0,9, altså lige så klar som Aldebaran, og i maj 2,0.
 - **Galt:** Tycho skrev senere, at den i april **og** maj var som stjerner af anden størrelse. Aldebaran er sammenligningen for farven, ikke for lyset.
 - **Kilde:** Dreyer s. 41 og Baade i Hinse m.fl. Bogen fra 1573 nævner ikke april.
-- **Forslag:** April: mag ca. 1,8 og teksten "Rødlig som Aldebaran, men svagere". De seks linjer "Svagere og svagere" kan samtidig få Tychos egne ord: juli og august som de klareste stjerner i Cassiopeia, oktober som fjerde størrelse, og november lige så svag som κ, som er H på gådens kort.
+- **Forslag:** April: mag ca. 1,8 og teksten "Rødlig som Aldebaran, men svagere". De seks linjer "Svagere og svagere" kan samtidig få Tychos egne ord: juli og august som de klareste stjerner i Cassiopeia, oktober som fjerde størrelse, og november lige så svag som κ, som er H på gådens kort. (Forløb:103 siger "de klareste stjerner i Cassiopeia" om maj. Det passer med målinger i dag, men Tycho siger det om juli og august.)
 
 ### 8. Jern er ikke kun lavet inde i stjerner (forløb:24)
 - **Står:** "Mange af atomerne i dig, fx oxygen og jern, er lavet inde i stjerner og spredt ud i rummet, da stjernerne døde."
@@ -64,7 +64,7 @@
 - **Forslag:** "I det små: Stjerner som Tychos laver jern, når de eksploderer. Noget af jernet i dit blod kommer fra den slags eksplosioner."
 
 ### 9. Fagord uden forklaring
-- **"Anden størrelse"** (data:186, 204 og 447): Det er ikke forklaret og findes ikke i Ordbogen. Det lyder som noget om, hvor stor stjernen er. Forslag til 186: "Som Cassiopeias klareste stjerner, og bleg som Saturn". Til 204: "Cassiopeias klareste".
+- **"Anden størrelse"** (data:186, 204 og 447): Det er ikke forklaret og findes ikke i Ordbogen. Det lyder som noget om, hvor stor stjernen er. Forslag til 186: "Som de fleste stjerner i Karlsvognen, og bleg som Saturn". Til 204: "Karlsvognens stjerner". (De fleste af dem er af anden størrelse.)
 - **"Jordradier"** (data:359, 446 og 459): Forordet i gåden siger det klart ("gange Jordens radius"). Brug det samme ét sted til.
 - **"Buesekunder"** (data:450): Forslag: "0,3 buesekunder (et buesekund er 1/3600 af en grad)".
 
