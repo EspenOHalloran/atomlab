@@ -77,10 +77,12 @@ export function lavGryde() {
   kant.rotation.x = Math.PI / 2;
   kant.position.y = GRYDE_KANT;
   const hankMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.6 });
+  const hanke = [];
   for (const s of [-1, 1]) {
     const hank = net(new THREE.BoxGeometry(0.55, 0.14, 0.42), hankMat);
     hank.position.set(s * (R + 0.25), GRYDE_KANT - 0.22, 0);
     gruppe.add(hank);
+    hanke.push(hank);
   }
   gruppe.add(bag, forside, bund, kant);
 
@@ -364,6 +366,8 @@ export function lavGryde() {
   return {
     gruppe,
     t,
+    væk: [plade, knap, bag, bund, kant, ...hanke, skive, hvælv, lågKnop], // de former, bordet fra Blender bytter ud (js/ild/bord-blender.js)
+    lampe,
     låg, // et tryk på låget lægger det på (js/ild.js)
     nulstil,
     opdater,
