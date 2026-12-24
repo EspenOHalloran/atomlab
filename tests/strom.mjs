@@ -78,7 +78,8 @@ async function åbn(valg, tur = true) {
   side.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   side.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
   await side.goto(`${ADRESSE}/?test${tur ? '&forloebstart' : ''}#strom`);
-  await side.waitForFunction((t) => (t ? atomlabTest.strom?.forløb.kører() === 'naalen' : atomlabTest.strom?.synlig()), tur, { timeout: 20000, polling: 100 });
+  // Turen starter, før bordet er hentet. Så længe det hentes, er der ingen navne og intet at trykke på, så vent også på bordet
+  await side.waitForFunction((t) => atomlabTest.strom?.synlig() && (!t || atomlabTest.strom.forløb.kører() === 'naalen'), tur, { timeout: 30000, polling: 100 });
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); addEventListener('pointerdown', (h) => { window.fingerId = h.pointerId; }, true); });
   return side;
 }

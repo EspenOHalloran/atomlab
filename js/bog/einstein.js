@@ -1377,7 +1377,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   function billede(nu) {
     ramme1 = 0;
     if (!aktiv) return;
-    const dt = sidst ? Math.min(0.25, (nu - sidst) / 1000) : 0; // højst ¼ s ad gangen (følger uret, også når der tegnes langsomt)
+    const dt = sidst ? Math.min(0.25, Math.max(0, nu - sidst) / 1000) : 0; // højst ¼ s ad gangen (følger uret, også når der tegnes langsomt)
     sidst = nu;
     ur += dt;
     let mere = false;

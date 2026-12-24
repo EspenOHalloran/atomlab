@@ -38,7 +38,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Faldgruber: tid, timere og tilstand](erfaringer/tid-timere-tilstand.md) | Pause, `dt`, timere, tilstand ved skærmskift. |
 | [Faldgruber: tests og værktøjer](erfaringer/tests-og-vaerktoejer.md) | Playwright, `koer-alle.mjs`, ventetider, processer. Også "Testsamlingen". |
 | [Faldgruber: testværktøjet](erfaringer/testvaerktoejet.md) | `koer-alle.mjs` og `--ændret`: hvilke tests der vælges (style.css, index.html, hjælpedialogerne og `ALLE`). |
-| [Faldgruber: tests under belastning](erfaringer/tests-under-belastning.md) | Tests, der kun fejler, når maskinen er travl: hvordan de genskabes, og hvad der var galt (spiltid mod rigtig tid, `polling`, sider, der ikke lukkes). De ældste punkter står i [tests-under-belastning-okt-nov.md](erfaringer/tests-under-belastning-okt-nov.md). |
+| [Faldgruber: tests under belastning](erfaringer/tests-under-belastning.md) | Tests, der kun fejler, når maskinen er travl: hvordan de genskabes, og hvad der var galt (spiltid mod rigtig tid, `polling`, sider, der ikke lukkes). De nyeste (fra 24. december 2026) står i [tests-under-belastning-3.md](erfaringer/tests-under-belastning-3.md). De ældste punkter står i [tests-under-belastning-okt-nov.md](erfaringer/tests-under-belastning-okt-nov.md). |
 | [Planeter og måner](erfaringer/planeter-og-maaner.md) | Billeder, højdekort, net, luft, skyer, Phobos og Deimos. |
 | [Asteroidebæltet](erfaringer/asteroider.md) | SwiftShaders unøjagtige sin og cos, trojanerne i takt med Jupiter, lysstyrken for mange prikker, spor af prikker, 16 bit i banefilen. |
 | [Jupiter](erfaringer/jupiter.md) | Kortet (OPAL og Cassini), vindene, pletten, månerne og skyggerne. |
