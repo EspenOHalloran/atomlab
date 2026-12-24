@@ -100,6 +100,34 @@ const PRØV = {
     await træk(172, 262);
     tjek('lige: 23. september tæller', (await tilSå()) && (await F('dag')) === 266, await F('dag'));
   },
+  danmark: async () => {
+    const landet = () => page.waitForFunction(() => { atomlabTest.solsystem.spol(0.1); const h = atomlabTest.solsystem.fænomen().haven(); return h.inde && !h.fase; }, null, { timeout: 30000, polling: 60 });
+    // "‹" midt i dykket: tilbage til kloden, og man kan komme ned igen
+    await spol(0.2);
+    await page.click('#solsystem .forløb-linje [data-nav="tilbage"]');
+    await spol(1);
+    const oppe = await F('haven');
+    tjek('danmark: "‹" midt i dykket giver kloden igen', (await tur('trin')) === 'lige' && !oppe.inde && !oppe.fase, JSON.stringify([oppe.inde, oppe.fase]));
+    await næste(); await tilSå(); await næste();
+    await landet();
+    await spol(2);
+    const juni = await F('haven');
+    tjek('danmark: man står i haven den 21. juni, og skyggen er 1,0 m', (await F('dag')) === 172 && juni.skilte.skygge === 'skyggen: 1,0 m' && juni.uniforms.uLoev === 1 && !juni.biler, JSON.stringify(juni.skilte));
+    await træk(172, 270);
+    tjek('danmark: september er ikke nok', !(await tilSå(4)));
+    await træk(270, 364);
+    const så = await tilSå();
+    await spol(2);
+    const dec = await F('haven');
+    tjek('danmark: helt ude i enden af skyderen tæller som 21. december: 8,3 m skygge, bare grene, rim og de to biler', så && (await F('dag')) === 355 && dec.skilte.skygge === 'skyggen: 8,3 m' && dec.uniforms.uLoev === 0 && dec.uniforms.uRim === 1 && dec.biler === 1, JSON.stringify([så, dec.skilte, dec.uniforms, dec.biler]));
+    tjek('danmark: skiltene står inden for skærmen', Object.values(dec.kanter).every(([a, b]) => a >= 0 && b <= 1280), JSON.stringify(dec.kanter));
+    const knap = '#solsystem .forløb-linje [data-knap="barn"]';
+    await page.click(knap); await spol(2);
+    const nær = await F('haven'), navn = await page.textContent(knap);
+    await page.mouse.click(nær.barn[0], (nær.barn[1] + nær.barn[3]) / 2); await spol(2);
+    tjek('danmark: knappen går tæt på barnet, og et tryk på barnet går ud igen', nær.nær && navn === 'Hele haven' && !(await F('haven')).nær && (await page.textContent(knap)) === 'Tæt på barnet', navn);
+    await page.screenshot({ path: `${UD}/3-danmark.png` });
+  },
 };
 for (const [i, t] of ÅRSTIDER.trin.entries()) {
   if (i) await næste();
