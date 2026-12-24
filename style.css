@@ -3729,6 +3729,9 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 :is(.skærm, #kosmos).i-forløb.fl-slut-kort > :is(.forløb-linje, .fl-vis) { display: none !important; }
 /* I Opdagelserne står kortet i bogens rum (.opd-rum, bogen er scenen), der så skal være dets ramme (M8) */
 .opd-rum:has(> .færdig-lag) { position: relative; }
+.færdig-lag.tur-slut { background: none; } /* Efter en tur går sløret helt ud til skærmens kant (laget ligger inden for skærmens padding, og en lys jord gav en ramme rundt om det). Toplinjen står over sløret. I det frie spil (visFærdig) bliver det i scenen, for panelerne står ved siden af */
+.færdig-lag.tur-slut::before { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(3, 6, 18, 0.38); pointer-events: none; }
+:is(.skærm, #kosmos).i-forløb.fl-slut-kort > .topbjælke { position: relative; z-index: 5; }
 .færdig-lag.tur-slut .færdig-kort { max-width: min(480px, 100%); max-height: 100%; box-sizing: border-box; overflow-y: auto; align-items: stretch; gap: 10px; padding: 14px 18px 14px; text-align: left; }
 .tur-slut .fk-titel { font-size: 19px; text-align: center; }
 .fk-afsnit { display: grid; gap: 2px; }
