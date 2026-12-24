@@ -2,7 +2,7 @@
 
 *Skrevet 24. december 2026 (Opus, effort xhigh) i sporet Molekyler efter [prompt-ti-minutter.md](prompt-ti-minutter.md), opgave 1. Nr. 5 i Blender-køen ([plan-grafisk-loeft.md](plan-grafisk-loeft.md)). **Bygges ikke, før orkestratoren har svaret på valgene til sidst.***
 
-**Gennemgået:** afsnit 1 (kildetjek). Mangler: afsnit 2 (drejebog) og 3 (valg).
+**Gennemgået:** alle tre afsnit er skrevet 24. december 2026. **Mangler:** Millers egen artikel fra 1953 er ikke læst (lukket domæne), så tre punkter er åbne (valg 5). Teksterne er udkast og skal gennem `/faktatjek`, når der bygges. Intet er bygget, og intet i programmet er rettet.
 
 ## 1. Kildetjek
 **Kilderne, og hvor meget der er læst:**
@@ -66,3 +66,87 @@
 2. **"Stanley Miller gjorde det i 1953"** (`js/data/forloeb/begyndelsen.js`, trin 1): Han gjorde det i 1952 og viste det i 1953 [L]. Forslag: "Stanley Miller viste det i 1953."
 3. **"Så bliver der færre aminosyrer, men ikke ingen"** (`js/data/gaader.js` linje 411) er den sætning, [fælden](erfaringer/fakta-faelder-liv.md) kalder for skarp. Forslag: "Så virker det stadig, men det afhænger af, hvad der er i vandet."
 4. Samme sted står "brint", mens Begyndelsen siger "hydrogen" (stilguiden A8). Lille.
+
+## 2. Drejebog
+**Efter fem minutter kan brugeren sige:** "Miller byggede en lille Jord af glas med hav, luft, lyn og regn, og efter en uge var der aminosyrer i vandet."
+
+**Hvorfor det er værd at bygge:** I dag ser man én kolbe og et lyn. Ideen i forsøget er **kredsløbet**: Havet koger, dampen møder lynet, regnen tager de nye stoffer med ned, og det hele begynder forfra. Sådan var det ment: "Water vapor produced by heating would be like evaporation from the oceans" [L], og køleren stod for regnen [J]. Det kan man ikke se nu.
+
+### Hvor den skal bo
+I delen **Begyndelsen** (verdenen Liv), to steder:
+1. **En ny scene i laboratoriet, "Forsøget",** som den første knap under "Leg frit", før "Kolben". Ingen ny tur og ingen gæt.
+2. **En kort indgang i turens trin 1** (ca. 4 sekunder): Man ser hele opstillingen, og så glider billedet ind i den store kolbe, hvor turen er som i dag. "Næste ›" og et tryk springer over den.
+
+*Træk fra, når I lægger til:* Afsnittet "Millers kolbe" under "Vil du vide mere?" kortes, fordi scenen nu viser de to kolber.
+
+### Det, man ser og gør
+Opstillingen står på et bord. Fire skilte sidder på glasset fra starten: **Havet** (den lille kolbe), **Luften** (den store), **Lynet** (elektroderne) og **Regnen** (køleren).
+
+| Man gør | Der sker |
+|---|---|
+| Tænder **Varme** | Vandet i den lille kolbe koger. Damp stiger op i røret og ind i den store kolbe. På køleren bliver den til dråber, som løber gennem bøjningen og tilbage |
+| Tænder **Gnist** | En lille gnist springer mellem spidserne, igen og igen |
+| Trykker **Spol en uge** | Dag 1 til 7 på ca. 10 sekunder (tælleren øverst i midten). Vandet bliver lyserødt efter en dag og mørkerødt efter en uge. Til sidst kommer "✓ 5 slags aminosyrer" |
+| Trykker på et skilt eller en glasdel | Højre panel fortæller om den. Fra Luften er der en knap: "Kig ind i kolben ›" (scenen Kolben) |
+| Trykker **↻ Forfra** | Klart vand, dag 0 |
+
+- **Ingen kan sidde fast:** Mangler varmen eller gnisten, når man spoler, kører ugen alligevel, og panelet siger, hvad der manglede.
+- **Det, man selv finder (stilguiden C3):** Spoler man ugen **uden gnist**, bliver vandet ved med at være klart. Så har man selv lavet et kontrolforsøg. Uden varme sker der næsten intet, for luften bliver ikke ført rundt.
+- **Wow:** ugen på ti sekunder, hvor det hele kører rundt, og vandet skifter farve.
+
+### Teksterne (udkast, `/faktatjek` før de skrives ind)
+| Sted | Tekst |
+|---|---|
+| Titel og tekst fra start | **Millers forsøg.** Stanley Miller byggede en lille Jord af glas. Tænd varmen og gnisten, og spol en uge frem. |
+| Havet | Her koger vandet, og dampen stiger op i røret. Det svarer til vand, der fordamper fra havet. |
+| Luften | Fem liter med metan, ammoniak, hydrogen og damp. Der er ingen ilt: Med ilt kunne gnisten få gasserne til at eksplodere. |
+| Lynet | To tynde stænger af metallet wolfram. Gnisten sprang mellem spidserne dag og nat i en uge. |
+| Regnen | Koldt vand løber uden om røret, så dampen bliver til dråber. Dråberne tager de nye stoffer med ned. |
+| Efter ugen | Vandet er mørkerødt, og Miller fandt fem slags aminosyrer i det. De koger ikke væk med dampen, så de samler sig i den lille kolbe. |
+| Uden gnist | Vandet kogte i en uge, men det er stadig klart. Der skal et lyn til. |
+| Uden varme | Uden damp står luften næsten stille, og der kommer ingen regn. Tænd varmen, og prøv igen. |
+| Tal (højst to) | Forsøget: 1952-1953 · Dag: 0-7 |
+
+**Vil du vide mere? (nyt afsnit, "Glasset hjalp til"):** "I 2021 lavede forskere et lignende forsøg i en kolbe af glas og i en af teflon. I glas kom der 48 forskellige stoffer, i teflon kun 31. Glas ligner sten, så måske har stenene på den unge Jord hjulpet på samme måde." [C, sammenligningen med sten: W]
+
+**Ærligt talt (nyt afsnit):**
+- "Glasset er tegnet efter Millers egen tegning, men målene er ikke helt præcise. Bordet, stativet og apparaterne ved siden af har vi selv fundet på."
+- "En uge tager her ti sekunder, og dampen, dråberne og gnisten er tegnet tydeligere, end de var. Farven beskrives forskelligt: som mørkerød eller som gulbrun."
+- "Når du kigger ind i kolben, er de to kolber tegnet som én, så du kan se gasserne og vandet på samme tid."
+- "Prøv det aldrig selv: Gasserne kan eksplodere, og der dannes giftig blåsyre."
+
+Fagord: aminosyre (findes i Ordbogen). "Elektrode", "kondensator" og "U-rør" bruges ikke. Wolfram forklares med "metallet".
+
+### Hvad der laves i Blender, og hvad der bliver i koden
+**Vurderingen (ærligt):** Delvist ja. Glasset selv vinder næsten intet, for det er kun spejling og kanter, og væsken, dampen og gnisten bevæger sig. Det, der løfter billedet, er **bordet og metallet omkring glasset**, som ellers ville være grå klodser. Den største gevinst er kredsløbet, og det er kode.
+
+| Blender (bagt, står stille) | Koden |
+|---|---|
+| Bordpladen (træet fra Ørsteds bord genbruges) | Alt glas: to kugler og rør langs målene i afsnit 1 (`TubeGeometry` og `LatheGeometry`), materialet fra `glasMateriale` i `js/blender/bagt.js` |
+| Stativ af stål med klemmer om glasset | Vandet i den lille kolbe og farven (`VAND_FARVER` findes) |
+| Varmekappen under den lille kolbe | Bobler, damp og dråber (`InstancedMesh`, plads langs rørets kurve) |
+| Tesla-spolen med ledning til den ene elektrode | Gnisten og dens lys på bordet og glasset |
+| Køleslanger, hanen og elektrodernes holdere | Skiltene, tælleren og trykfladerne |
+
+- **Reserven uden modellen er let:** Glasset er altid kode, så mangler filen, står det på en enkel, mørk plade. Hentningen går gennem `lavHentModel` (`js/blender/hent.js`), også modulet.
+- **Glassets kant skal være tydeligere** end på Ørsteds bord. Dér er glasset pynt, her er det selve tegningen. Prøv det først, i telefonens størrelse, før noget bages.
+- **Brug ikke `transmission`:** Det tegner hele scenen en gang til. Tegn kun forsiden af rørene på tabletten.
+- **Størrelse:** højst 0,35 MB nyt på pc og 0,25 MB på tabletten (Ilds bord er 0,42 og 0,29 MB). Træet og rummet er hentet i forvejen, hvis man har set et af de andre borde.
+- **Målestok:** Den store kolbe får radius 3 som i dag, så er 1 enhed 3,5 cm, og det hele er ca. 14 høj og 10,5 bred. Det er højt på en telefon på langs: Dér starter kameraet på de to kolber, og skiltene må ikke dække røret.
+
+### Byggetrin
+**Model: Opus. Effort: xhigh.** Spor: Molekyler. Hver PR i sin egen session.
+1. **PR 1, scenen i kode:** Slå først de tre åbne punkter op (se valg 5). Så glasset, kredsløbet, gnisten, ugen, skiltene, panelet og teksterne på en enkel plade, i `js/liv/opstilling.js`. Rettelserne 1-4 fra afsnit 1 tages med. Tests: rækkefølgen damp, dråber, vand, farven dag 1 og 7, ingen farve uden gnist, tæller 0-7, skiltene inden for scenen på 892 × 412 og 768 × 1024, "Kig ind i kolben", og at `ROLIG` og pause virker.
+2. **PR 2, Blender:** `billeder/miller/lav_opstilling.py` og `js/liv/opstilling-blender.js`, reserven, langsomt net, før og efter fra samme vinkel, tid pr. billede og et punkt på prøvelisten til Tab A11.
+3. **PR 3, indgangen i turen:** de fire sekunder i trin 1 og testen `begyndelsen`. Kan tages med i PR 2, hvis der er plads.
+
+**Filer, byggeren ejer:** `js/liv/opstilling*.js`, `js/begyndelsen.js`, `js/data/liv/begyndelsen.js`, Begyndelsens blok i `index.html` og `style.css`, `billeder/miller/` og `tests/begyndelsen.mjs`. De fælles filer i `js/blender/` røres ikke uden en grund, for de andre borde bruger dem.
+
+**Ikke med nu:** vulkan-udgaven med dysen (22 aminosyrer), forsøget fra 1958 og en ny tur. Dysen er en god idé til senere, fordi kun ét stykke glas skal skiftes.
+
+## 3. Valg (anbefalingen først)
+1. **Hvor skal den bo?** (a) **Ny scene i laboratoriet og en kort indgang i turens trin 1.** (b) Kun i laboratoriet. (c) En ny tur for sig selv. *Jeg vil have (a): Turen får det store billede, uden at den bliver længere at læse.*
+2. **De to kolber, der er tegnet som én i "Kolben":** (a) **Behold det, og sig det i "Ærligt talt".** (b) Byg nærbilledet om, så det nye stof følger dråberne ned. *(b) er mere rigtigt, men laver en tur om, som ikke er prøvet endnu.*
+3. **Blender:** (a) **Bord, stativ og apparater fra Blender, glasset i koden.** (b) Kun kode. (c) Alt fra Blender. *Byg PR 1 først. Ser den allerede godt ud, så er det ærlige svar måske (b).*
+4. **Vulkan-udgaven:** (a) **Ikke nu, skriv den i idéerne.** (b) Med som en ekstra knap.
+5. **Millers egen artikel:** (a) **Bed om adgang til dosequis.colorado.edu, før PR 1 begynder** (en universitetsside med artiklen på to sider). (b) Byg uden. *Tre ting mangler: hvor vandet fik farve, hvad U-røret er til, og hvordan vandet blev varmet. Uden svar skrives de tekster forsigtigere, og U-røret nævnes ikke.*
