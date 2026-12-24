@@ -1,12 +1,20 @@
 # Prompt og plan: Jorden tæt på Mars (Jezero først, så Gale)
 
-*Skrevet 24. december 2026 af den første session (Opus xhigh), som så på begge steder, vurderede Blender og lagde planen. Der er ikke bygget noget endnu. Go er givet af orkestrator 31 (24. december 2026), medmindre planen ændrer fakta, landskabets form eller sletter noget. To sessioner i rækkefølge: **PR 1 Jezero** (og alt det fælles), **PR 2 Gale**.*
+*Skrevet 24. december 2026 af den første session (Opus xhigh), som så på begge steder, vurderede Blender og lagde planen. Go er givet af orkestrator 31 (24. december 2026), medmindre planen ændrer fakta, landskabets form eller sletter noget. Rækkefølgen: Jezeros jord (lavet), stenene fra Blender, Gale.*
 
-## Prompt til session 1: "Solsystemet · Jorden tæt på Mars: Jezero" (Opus, effort xhigh)
-> Byg PR 1 (Jezero) i `docs/prompt-mars-jord.md`. Gren `claude/mars-jord-taet-paa` (findes på origin, merge main ind først). Du har go. Læs kun denne fil, `docs/kode/maaner-jorden.md` (detaljerne og blokkene, som genbruges), `docs/erfaringer/maaner-jorden.md`, "Genbrug det her" og "Faldgruber" i `docs/erfaringer/blender.md` og tjekliste E3. I `docs/kode/staa-paa-mars.md` kun afsnittet om `landskab.js`. Hold dig til filerne under "Filer". Slut med /faktatjek på nye tekster, før og efter side om side i `docs/mars-jord/`, `--ændret`, /faerdig, PR og merge, og skriv til orkestratoren. Kør aldrig `node tests/koer-alle.mjs --help`.
+## Status (24. december 2026)
+**Jezeros jord er lavet** (del 1): flisen, klippepladerne, stenene i 3D efter formel, farven, tabletten og landingen ved randen kl. 15.30 ([før og efter](mars-jord/efter-jezero.jpg), koden i `docs/kode/staa-paa-mars.md` under "Jezero tæt på"). Tilbage: **del 2, stenene fra Blender**, og så **PR 2, Gale**.
+
+## Prompt til del 2: "Solsystemet · Jorden tæt på Mars: stenene fra Blender" (Opus, effort xhigh)
+> Lav stenene fra Blender til Jezero efter `docs/prompt-mars-jord.md` (afsnittene "Blender" og "Stenene fra Blender"). Gren `claude/mars-jord-taet-paa` (merge origin/main ind først). Du har go. Læs kun denne fil, "Jezero tæt på" i `docs/kode/staa-paa-mars.md`, "Mars ved Jezero" i `docs/erfaringer/maaner-jorden.md` og `docs/erfaringer/blender.md` ("Genbrug det her" og "Faldgruber"). I koden kun `lavForm`, `lavBlokke` og `BLOKKE.jezero` i `js/maaner/blokke.js` (find dem med `grep -n`, og læs ikke resten). Slut med før og efter i `docs/mars-jord/`, `--ændret`, /faerdig, PR og merge, og skriv til orkestratoren. Kør aldrig `node tests/koer-alle.mjs --help`.
+
+### Stenene fra Blender (del 2)
+- **Se først, om det betaler sig:** Tæt på er stenene nu 3-22 cm, og på Normal bruger 1.923 af 2.000 det groveste net (80 trekanter). Lav én sten i Blender, og sammenlign den med formlens fra 2-4 m afstand og med kikkerten. Er forskellen lille, så sig det, og gå videre til Gale.
+- **Kobl ind** i stedet for `lavForm` for `jezero`: formerne har `position`, `normal`, `aGlat`, `aFlade` og et indeks, bunden i 0 og højden 1. Kan filen ikke hentes, bruges formlen som nu. Stenenes egne normaler og kroge kræver et billede i stenenes shader (den har plads), ikke i jordens.
+- **Hentes kun, når `BLOKKE_TRIN().til`.** Tabletten henter den ikke.
 
 ## Prompt til session 2: "Solsystemet · Jorden tæt på Mars: Gale" (Opus, effort xhigh)
-> Byg PR 2 (Gale) i `docs/prompt-mars-jord.md`, når PR 1 er merget. Læs også det, PR 1 skrev i `docs/kode/staa-paa-mars.md` og `docs/erfaringer/`. Samme krav og afslutning.
+> Byg PR 2 (Gale) i `docs/prompt-mars-jord.md`. Læs "Jezero tæt på" i `docs/kode/staa-paa-mars.md` og "Mars ved Jezero" i `docs/erfaringer/maaner-jorden.md`: `J`, `DETALJE` og `BLOKKE` får en udgave til Gale. Gren `claude/mars-jord-gale` fra origin/main. Samme krav og afslutning.
 
 ## Sådan ser det ud i dag (set 24. december 2026, fuld grafik på pc, 900 × 560)
 Rovernes egne fotos ligger allerede i programmet i den rigtige retning, så de er facit fra **præcis det samme sted**: [Jezero, landingsstedet](mars-jord/foer-landing.jpg) og [Gale, Naukluft](mars-jord/foer-naukluft.jpg) (til venstre tegnet, til højre roverens foto).
@@ -18,8 +26,8 @@ Rovernes egne fotos ligger allerede i programmet i den rigtige retning, så de e
 
 - **Hvor det ses:** Ved Landingsstedet og Naukluft er fotoet standard, så den tegnede jord ses, når tiden går, eller fotoet er slået fra (og i fotoets huller, se Naukluft). **Ved randen og Hos Curiosity har intet foto**, så dér ses den hele tiden. Prøv alle fire.
 - **[Ved randen og Hos Curiosity i dag](mars-jord/foer-randen-curiosity.jpg):** De samme fejl. Hos Curiosity er jorden næsten helt glat med få sten med en tegnet, sort kant.
-- **Ved randen ligger jorden foran én i skygge** (landingen kl. 16.30, set mod øst): Den er næsten sort, så ingen detaljer kan ses, som ved Europa før stedet blev flyttet (`docs/erfaringer/maaner-jorden.md`, første punkt). **Løs det først i PR 1:** Regn i højdekortet, hvornår jorden 2-20 m foran er i solen, og land lidt tidligere, hvis Solen stadig står bag én (anbefalet), eller flyt stedet nogle få meter. Årsagen er ikke undersøgt endnu (bakken bagved, eller at skrænten hælder væk fra Solen).
-- **Tablet er ikke set endnu** (kun pc). Den bygger uden `STEN_FULD`, altså uden mellemlaget og de små sten. Tag billeder af den, før der bygges.
+- *(Løst: landingen er kl. 15.30.)* **Ved randen lå jorden foran én i skygge** (landingen kl. 16.30, set mod øst): Den er næsten sort, så ingen detaljer kan ses, som ved Europa før stedet blev flyttet (`docs/erfaringer/maaner-jorden.md`, første punkt). **Løs det først i PR 1:** Regn i højdekortet, hvornår jorden 2-20 m foran er i solen, og land lidt tidligere, hvis Solen stadig står bag én (anbefalet), eller flyt stedet nogle få meter. Årsagen er ikke undersøgt endnu (bakken bagved, eller at skrænten hælder væk fra Solen).
+- *(Set og lavet ved Jezero.)* **Tablet var ikke set** (kun pc). Den bygger uden `STEN_FULD`, altså uden mellemlaget og de små sten. Tag billeder af den, før der bygges.
 
 ## Blender: ja til stenene, nej til jorden
 - **Ja til stenene:** Faste ting af sten, som ses tæt på (blender.md). Stenene på månerne er lavet af en formel, og brugeren har haft to fund på dem ("lignede slebne ædelsten" og "stadig for kantede", 14. december). Rigtige sten har brud, huller og lag, som en formel med bløde snit ikke giver. Højst seks former pr. krater, lavet af et script (`billeder/solsystem/lav_sten.py` med `billeder/blender_faelles.py`): høj opløsning med forskydning og brud, forenklet til 3 niveauer (ca. 1.500, 400 og 120 trekanter), med normaler og kroge (AO) bagt i ét fælles billede. Samlet højst ca. 0,6 MB. **Tabletten henter den ikke.**
@@ -49,4 +57,4 @@ Rovernes egne fotos ligger allerede i programmet i den rigtige retning, så de e
 - **Ydelse:** Normal højst ca. +2 ms pr. billede på Iris Xe. Det kan ikke måles i skyen: Mål før og efter med `tests/vaerktoejer/staa-tid.mjs pc` og `tablet` i samme session med `main` i et `git worktree` på en anden port, skiftevis to gange, og skriv, at det ikke er målt på Iris Xe og Tab A11. Målingen før er ikke lavet endnu.
 - **Billeder:** `node tests/vaerktoejer/landskab-lille.mjs landing 270,-14,14.75,foto 270,-40,14.75,foto` (ca. 4 minutter pr. sted, to retninger). De samme retninger ved Naukluft: `135,-14,15.7,foto 135,-40,15.7,foto`, ved randen `95,-14,16.5 95,-40,16.5` og hos Curiosity `100,-14,15 100,-40,15`. Også lav sol og modlys.
 - **Ærligt talt:** Stenene står ikke, hvor de rigtige står. De er tegnet efter rovernes fotos. /faktatjek på størrelser og stentyper.
-- 5-10 tjek (flisen hentet, antal sten, ingen ved roveren og stedet, tabletten uden 3D-sten, frigivet bagefter, nødløsningen), prøvelistens næste nummer (82, da dette blev skrevet, tjek på main) og kode- og erfaringsfilerne.
+- 5-10 tjek (flisen hentet, antal sten, ingen ved roveren og stedet, tabletten uden 3D-sten, frigivet bagefter, nødløsningen), prøvelistens næste nummer (tjek på main) og kode- og erfaringsfilerne.

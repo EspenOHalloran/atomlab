@@ -210,6 +210,11 @@ t = await stå();
 tjek('ved randen af Jezero: højden passer med NASA (−2.056 m ved sol 1301), kigger mod øst', t.sted === 'randen' && Math.abs(t.højde + 2056) < 10 && Math.abs(t.kompas - 95) < 1 && !t.kloden, JSON.stringify(t));
 tjek('ved randen: panelet og teksten om deltaet', (await s.textContent('#solsystemNavn')) === 'Ved randen af Jezero' && /deltaet/.test(await s.textContent('#solsystemTekst')));
 tjek('ved randen: Jezero har kantede sten og klippeflader (stenArt 1), og ambient occlusion er regnet', t.stenArt === 1 && t.ao === 1, JSON.stringify({ stenArt: t.stenArt, ao: t.ao }));
+// Jorden tæt på (24. december 2026): kl. 15.30, for senere ligger jorden foran én i skråningens skygge
+tjek('ved randen: man lander kl. 15.30, og Solen står mindst 30° oppe', Math.abs(t.tid - 15.5) < 0.2 && t.solHøjde > 30, JSON.stringify({ tid: t.tid, sol: t.solHøjde }));
+tjek('Jezero: flisen med sand og grus er hentet', t.detalje === 1, JSON.stringify(t.detalje));
+tjek('Jezero: stenene i 3D ligger på jorden, og deres skygger er regnet', t.blokke.antal > 80 && t.blokke.regnet && t.blokke.trekanter > 5000, JSON.stringify(t.blokke));
+tjek('Jezero: ingen sten, hvor man står (mindst 1 m væk)', t.blokke.tættest > 1, JSON.stringify(t.blokke.tættest));
 await fm(() => atomlabTest.solsystem.fænomen().kig(250, -25));
 await s.waitForTimeout(800);
 const medSten = await s.screenshot({ clip: { x: 0, y: 200, width: 600, height: 200 } });
@@ -225,6 +230,7 @@ await fm(() => atomlabTest.solsystem.fænomen().hop());
 await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().stå().lander, null, { polling: 100 });
 t = await stå();
 tjek('ved landingsstedet: højden passer med NASA (−2.570 m), kigger mod vest', t.sted === 'landing' && Math.abs(t.højde + 2570) < 10 && Math.abs(t.kompas - 270) < 1, JSON.stringify(t));
+tjek('ved landingsstedet: flisen og stenene er lagt igen', t.detalje === 1 && t.blokke.antal > 80 && t.blokke.tættest > 1, JSON.stringify({ d: t.detalje, b: t.blokke }));
 tjek('ved landingsstedet: teksten om Octavia E. Butler Landing', /Octavia E\. Butler/.test(await s.textContent('#solsystemTekst')));
 // M8c del 1: Perseverances foto (PIA24264). Fotoet følger roverens ramme: Venstre kant vender mod ca. 131,4° (målt)
 await s.waitForFunction(() => atomlabTest.solsystem.fænomen().stå().foto.vist === 'landing', null, { timeout: 30000, polling: 100 }).catch(() => {});
