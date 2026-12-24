@@ -35,6 +35,7 @@
 | Uransyre med vand | 6 | Autunit | 27 |
 | Thoriumoxid, tyndt lag (0,25 mm) og tykt lag (6 mm) | 22 og 53 | Orangit (thoriummalm) | 20 |
 
+- **Hvor meget uran er der i saltet (7)?** Tabellen siger kun "azotate d'uranyle", ikke hvor meget vand der er i. Med 6 H₂O (det almindelige salt) er det 47 % uran, med 3 H₂O 53 %, og de to andre salte med 7 er 41-47 %. C2 tegner derfor en cirkel, der er ca. halvt fyldt, og skriver intet tal. Grønt uranoxid (U₃O₈) er 85 %. Regnet 24. december 2026.
 - **OCR-fejl:** Fergusonit og de andre er "de 3 à 7". Tekstfilen siger 11. Tag altid tallene fra siden.
 - **I afhandlingen** er tallene lidt anderledes (uran 2,3, chalcolit 5,2 i 10⁻¹¹ ampere). Bogen bruger dem fra 1898.
 - **Det sorte oxid (27) slog det rene uran (24).** Hendes uran var ikke helt rent. Reglen gælder altså "i almindelighed", som hun skriver.
