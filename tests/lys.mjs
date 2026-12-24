@@ -483,12 +483,14 @@ const rydOp = await p.evaluate(async () => {
   ud.lampe = [l.dyk(), l.bord().plads];
   l.startTrin(); l.spol(5); l.vælgFald(1); l.spol(5);
   ud.inde.push(l.dyk().fase, l.dyk().fald);
+  // Den gamle skærm står, til den nye er hentet (visSkærm), så der ventes på skiftet og ikke en fast tid (900 ms var for
+  // lidt under belastning, 24. december 2026). Lige efter skiftet skal der være ryddet op.
   location.hash = '#system';
-  await new Promise((f) => setTimeout(f, 900));
-  ud.væk = [l.dyk(), l.synlig()];
+  for (const t0 = performance.now(); atomlabTest.aktiv() !== 'system' && performance.now() - t0 < 60000;) await new Promise((f) => setTimeout(f, 20));
+  ud.væk = [l.dyk(), l.synlig(), atomlabTest.aktiv()];
   return ud;
 });
-tjek('trinene: et valg i venstre panel eller et skærmskift midt i dykket eller et fald rydder op', rydOp.inde.join() === 'sværm,nær,løft' && rydOp.lampe[0] === null && rydOp.lampe[1] === 'lampe' && rydOp.væk[0] === null && !rydOp.væk[1], JSON.stringify(rydOp));
+tjek('trinene: et valg i venstre panel eller et skærmskift midt i dykket eller et fald rydder op', rydOp.inde.join() === 'sværm,nær,løft' && rydOp.lampe[0] === null && rydOp.lampe[1] === 'lampe' && rydOp.væk[0] === null && !rydOp.væk[1] && rydOp.væk[2] === 'system', JSON.stringify(rydOp));
 // Telefon på højkant: navnene og knapperne står inden for scenen og hver for sig
 p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true })).newPage();
 p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));

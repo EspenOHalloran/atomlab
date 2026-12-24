@@ -31,6 +31,9 @@ const åbn = async (adresse) => {
 const tur = (navn) => T((navn) => atomlabTest.solsystem.fænomen().tur[navn](), navn);
 const F = (navn) => T((navn) => atomlabTest.solsystem.fænomen()[navn](), navn);
 const spol = (s) => T((s) => atomlabTest.solsystem.spol(s), s);
+// Venter, til kameraet er tegnet efter en spoling. Ellers regnes pladsen på skærmen med det forrige billedes kamera, og et
+// tryk rammer ved siden af, når maskinen er presset (genskabt 24. december 2026)
+const tegnet = () => T(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => f()))));
 // Trækker i datoen, som en finger gør: et skridt ad gangen, og så står den stille
 const træk = (fra, til) => T(([fra, til]) => {
   const i = document.querySelector('#solsystemToplag input[type=range]');
@@ -117,15 +120,16 @@ const PRØV = {
     tjek('danmark: september er ikke nok', !(await tilSå(4)));
     await træk(270, 364);
     const så = await tilSå();
-    await spol(2);
+    await spol(2); await tegnet();
     const dec = await F('haven');
     tjek('danmark: helt ude i enden af skyderen tæller som 21. december: 8,3 m skygge, bare grene, rim og de to biler', så && (await F('dag')) === 355 && dec.skilte.skygge === 'skyggen: 8,3 m' && dec.uniforms.uLoev === 0 && dec.uniforms.uRim === 1 && dec.biler === 1, JSON.stringify([så, dec.skilte, dec.uniforms, dec.biler]));
     tjek('danmark: skiltene står inden for skærmen', Object.values(dec.kanter).every(([a, b]) => a >= 0 && b <= 1280), JSON.stringify(dec.kanter));
     const knap = '#solsystem .forløb-linje [data-knap="barn"]';
-    await page.click(knap); await spol(2);
+    await page.click(knap); await spol(2); await tegnet();
     const nær = await F('haven'), navn = await page.textContent(knap);
     await page.mouse.click(nær.barn[0], (nær.barn[1] + nær.barn[3]) / 2); await spol(2);
-    tjek('danmark: knappen går tæt på barnet, og et tryk på barnet går ud igen', nær.nær && navn === 'Hele haven' && !(await F('haven')).nær && (await page.textContent(knap)) === 'Tæt på barnet', navn);
+    const ude = await F('haven'), navnUde = await page.textContent(knap);
+    tjek('danmark: knappen går tæt på barnet, og et tryk på barnet går ud igen', nær.nær && navn === 'Hele haven' && !ude.nær && navnUde === 'Tæt på barnet', JSON.stringify({ nær: nær.nær, navn, barn: nær.barn, udeNær: ude.nær, navnUde }));
     await page.screenshot({ path: `${UD}/3-danmark.png` });
   },
 };

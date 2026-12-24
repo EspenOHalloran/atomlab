@@ -46,7 +46,13 @@ const pl = await page.evaluate(async () => {
   const f = atomlabTest.fusion;
   const lamper = () => { let n = 0; verden.scene.traverseVisible((o) => { if (o.isPointLight) n++; }); return n; };
   const shadere = () => verden.renderer.info.programs.length;
-  f.spolAlt(3);
+  // Ro: Protonerne smelter også sammen af sig selv, og så løber der en ring i op til 2,6 s (5 af 60 målinger ramte en,
+  // 24. december 2026). Derfor spoles der, til den sidste fusion er 3 s siden, og så skal lampe og ringe være slukket.
+  for (let stille = 0, sidst = f.energi(), i = 0; stille < 3 && i < 2400; i++) {
+    f.spolAlt(0.05);
+    stille = f.energi() === sidst ? stille + 0.05 : 0;
+    sidst = f.energi();
+  }
   const ro = { lamper: lamper(), styrke: f.lampe().styrke, ringe: f.plasma().ringe };
   const farve = (T) => { f.temperatur(T); return f.plasma().traad; };
   const kold = farve(1), sol = farve(15), varm = farve(120);
