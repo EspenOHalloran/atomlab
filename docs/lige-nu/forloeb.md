@@ -11,6 +11,8 @@
 - **Mangler endnu:** stregkoden og gåderne. Og vejen ind i kroppen (cellen, kernen, carbonatomet).
 - **Ikke målt:** farten i Høj på jeres pc og 4K-fjernsyn.
 
+**I gang (24. december 2026): Introturens lyde og musik.** Trin 1, [lytteprøven](https://claude.ai/artifact/7wxKrfMCivRug6nTgaRSzn), er lavet på grenen `claude/introtur-lyd`. Intet er merget. Venter på, at I hører den og vælger. Så trin 2 med [prompt-introtur-lyd-2.md](../prompt-introtur-lyd-2.md).
+
 **Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh).
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.

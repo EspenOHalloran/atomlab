@@ -113,7 +113,7 @@ def flammen(G):
 
 def sug(sek, top=2600):
     # Et sug, der vokser ind mod slaget
-    return norm(glid(lyserød(sek), 250, top, 1.6) * kurve(sek, (0, -45), (sek * 0.6, -18), (sek - 0.02, 0), (sek, -30)))
+    return norm(glid(lyserød(sek), 250, top, 1.6) * kurve(sek, (0, -45), (sek * 0.6, -18), (sek - 0.09, 0), (sek - 0.05, -40), (sek, -60))) # (stille i 50 ms, så slaget er skarpt)
 
 
 def sammenstød(G, stor):

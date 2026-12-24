@@ -13,15 +13,15 @@ START, t = {}, 0
 for navn, sek in SCENER: START[navn] = round(t, 2); t += sek + GAB
 SLUT = t - GAB; LANG = 172.0; BUM = START['supernova'] + 4
 HÆNDELSER = {'flammen': START['flammen'] + 0.9, 'stjernen1': START['stjernen'] + 7.6, 'stjernen2': START['stjernen'] + 10.4, 'supernova': BUM, 'sorthul': START['sorthul'], 'nystjerne': START['nystjerne'] + 7.4, 'enceladus': START['enceladus'], 'boegerne': START['boegerne'] + 6.6}
-STYRKE = {'flammen': -9, 'stjernen1': -11, 'stjernen2': -8, 'supernova': -2.5, 'sorthul': -19, 'nystjerne': -11, 'enceladus': -21, 'boegerne': -13} # dB
+STYRKE = {'flammen': -9, 'stjernen1': -11, 'stjernen2': -8, 'supernova': -2.5, 'sorthul': -19, 'nystjerne': -11, 'enceladus': -16, 'boegerne': -13} # dB
 C, D, E, As, H = 130.81, 146.83, 164.81, 103.83, 123.47
 # Hvert bud: stykkerne (fil, sekund i optagelsen, T hvor det begynder, overgang i sekunder) og grundtonen til lydenes klang
 BUD = {
  'brahms': {'stykker': [('brahms1-4', 69.75, 0, 1.5), ('brahms1-4', 167.20, 78.78, 0.25), ('brahms1-4', 204.0, 104.4, 0.8), ('brahms1-4', 273.10, 118.84, 0.3), ('brahms1-4', 940.70, 136.80, 0.5), ('brahms1-4', 1004.56, 158.1, 0.06)], 'slut': (166.2, 1.5),
             'toner': {}},
- 'vltava': {'stykker': [('vltava', 33.2, 0, 1.5), ('vltava', 543.1, 46.6, 1.0), ('vltava', 332.9, 60.3, 1.2), ('vltava', 621.2, 136.5, 0.5), ('vltava', 765.34, 160.05, 0.06)], 'slut': (166.5, 1.5),
+ 'vltava': {'stykker': [('vltava', 33.2, 0, 1.5), ('vltava', 543.1, 46.6, 1.0), ('vltava', 332.2, 59.6, 2.6), ('vltava', 621.2, 136.5, 0.5), ('vltava', 765.34, 160.05, 0.06)], 'slut': (166.5, 1.5),
             'toner': {'flammen': E, 'stjernen1': E, 'stjernen2': E, 'supernova': E, 'sorthul': As, 'nystjerne': As, 'boegerne': C}},
- 'film': {'stykker': [('pathetique-1', 489.59, 0, 1.5), ('stepper', 0, 59.8, 1.8), ('morgen', 0, 93.3, 1.6), ('morgen', 217.9, 161.2, 1.4)], 'slut': (170.5, 1.0),
+ 'film': {'stykker': [('pathetique-1', 489.59, 0, 1.5), ('stepper', 0, 59.4, 2.6), ('morgen', 0, 93.3, 1.6), ('morgen', 217.9, 161.2, 1.4)], 'slut': (170.5, 1.0), 'løft': (0.55, 18),
           'toner': {'flammen': D, 'stjernen1': D, 'stjernen2': D, 'sorthul': E / 2 * 1.0, 'boegerne': H}},
 }
 
@@ -41,14 +41,16 @@ def musik(W, bud):
     return y
 
 
-def jævn(y, mål=-21.0, del_=0.55, maks=17):
-    # Symfoniorkestre spiller fra meget svagt til meget kraftigt. Det svage løftes, så det kan høres på en pc: 55 % af afstanden til målet.
+def jævn(y, løft=(0.4, 12), mål=-21.0):
+    # Symfoniorkestre spiller fra meget svagt til meget kraftigt. Det svage løftes, så det kan høres på en pc: en del af afstanden til målet.
+    del_, maks = løft
     # Før og efter supernovaen regnes hver for sig, så slaget stadig er et spring
     k = sosfilt(butter(2, 90, 'highpass', fs=SR, output='sos'), y.mean(1)) ** 2; h = 4800; e = k[:len(k) // h * h].reshape(-1, h).mean(1); g = np.zeros(len(e)); b = int((BUM - 0.1) * 10)
     for a, c in ((0, b), (b, len(e))):
         v = np.convolve(np.pad(e[a:c], 20, mode='edge'), np.hanning(41) / np.hanning(41).sum(), 'valid'); L = 10 * np.log10(v + 1e-9)
         s = np.clip((mål - L) * del_, -8, maks); s[L < -62] = 0; s = np.convolve(np.pad(s, 15, mode='edge'), np.ones(31) / 31, 'valid'); g[a:c] = s
     t = np.arange(len(y)) / SR; G = np.interp(t, (np.arange(len(e)) + .5) / 10, g); i = int((BUM - 0.02) * SR); G[int((BUM - 0.1) * SR):i] = g[b - 1]; G[i:i + 4800] = g[b + 1]
+    G += np.interp(t, [0, 9, 16], [-5, -4, 0]) # (flammen er stille)
     return y * db(G)[:, None]
 
 
@@ -74,7 +76,7 @@ if __name__ == '__main__':
     W = sys.argv[1]; kun = sys.argv[2:] or [*BUD, 'uden', 'gamle']
     for navn in kun:
         if navn in BUD:
-            m = jævn(musik(W, BUD[navn])); s, d = lyde(W, BUD[navn], m); gem(W, 'tur-' + navn, m * d + s, -16)
+            m = jævn(musik(W, BUD[navn]), BUD[navn].get('løft', (0.4, 12))); s, d = lyde(W, BUD[navn], m); gem(W, 'tur-' + navn, m * d + s, -16)
         elif navn == 'uden': s, d = lyde(W, {'toner': {}}, np.zeros((int(LANG * SR), 2))); gem(W, 'tur-uden', s)
         else:
             y = np.zeros((int(LANG * SR), 2))
