@@ -18,15 +18,15 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 - **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
-## Kører (kl. ca. 09.32, én plads er fri)
-- **Den frie plads** er holdt til introturens byggetrin 1. Har brugeren ikke svaret, når du overtager, så start "Jorden tæt på Mars".
-- **Molekyler · Ilds bord fra Blender (3):** session_01VDmQuAwTd5CdYPNyjv4zja, `claude/ild-blender` (high): tal, sammenligning, dom og merge. Nr. 80. Bagefter: Vis billederne for brugeren, og spørg, om alle skal have det.
-- **Videnskabsfolkene · Bohr B7:** session_01VDmQu7qhGUGPvDxfTFv8Vf, `claude/bohr-b7` (high). Melder den et lukket domæne, så bed om det med `update_environment`.
+## Kører (kl. ca. 11.55, alle tre pladser er brugt)
+- **Forløb · Introturen, motoren og den korte udgave:** session_01VDmQu8BbqHY2TWGL6XRpFS, `claude/introtur-motor` (xhigh). Når den er færdig: Send brugeren linket med det samme. Familien skal kunne se den.
+- **Molekyler · Ilds bord fra Blender (3):** session_01VDmQuAwTd5CdYPNyjv4zja, `claude/ild-blender` (high): dom, tests og merge. Nr. 80. Bagefter: Vis billederne for brugeren, og spørg, om alle skal have det. Det er også introturens første billede.
+- **Videnskabsfolkene · Bohr B7, test og merge:** session_01VDmQu8q5aNqQCtAiSsgZ8c, `claude/bohr-b7` (high). Opslaget er bygget.
 - **Merget af (30):** Huygens-sonden til alle (#983), Bohr B6 (#971), Lysbordet til alle (#975), Introturens drejebog (#979, [drejebogen](drejebog-introtur.md), billederne er vist for brugeren kl. ca. 09.14) og Stå i Danmark (#981, nr. 79).
-- **Forbruget** stod på `allowed_warning` kl. 09.28. Nulstilles kl. 10.50 UTC (11.50 dansk tid).
+- **Forbruget** ramte grænsen kl. ca. 08.45-10.30 UTC og blev nulstillet kl. 10.50 UTC. Næste nulstilling ca. kl. 15.50 UTC.
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Introturens byggetrin 1** ([prompten](prompt-introtur-2.md), Opus, xhigh): på den første frie plads, **men først når brugeren har svaret ja** på spørgsmål 1 nedenfor. Derefter de næste byggetrin og løftene (supernovaens sky i kode, så hylden i Blender).
+1. **Supernovaens sky** ([prompten](prompt-supernova-sky.md), Opus, xhigh): på den første frie plads. Den er med i den korte udgave og er dens svageste billede. Derefter introturens byggetrin 2 (prompten skrives af motor-sessionen) og hylden med bøger i Blender (prompt mangler, efter Ilds bord).
 2. **Bohr B8** ("Om Bohr", `docs/prompt-bohr-9.md`, skrives af B7), når B7 er merget.
 3. **Jorden tæt på Mars** (kan startes nu, Stå i Danmark er merget): se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 4. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
@@ -37,7 +37,7 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 - **Prøvelisten:** Næste ledige nummer er 81.
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
-1. **Introturen:** "Skal byggetrin 1 startes, så turen begynder med stearinlyset og først afslører svaret til sidst?" Stillet af (30) kl. ca. 09.14 (anbefaling: ja). Så de fire andre i [drejebogen](drejebog-introtur.md) ("Spørgsmål til jer"), ét ad gangen. Skriv svarene ind i drejebogen.
+1. **Ilds bord:** Skal alle have det? (når det er merget, med billederne). **Introturens fem spørgsmål er besvaret** 24. december kl. ca. 11.50: "Gå med dine anbefalinger. Tjek dem eventuelt først."
 2. **To lukkede domæner** (haster ikke): `nbarchive.ku.dk` og `www.marxists.org`.
 
 ## Husk
