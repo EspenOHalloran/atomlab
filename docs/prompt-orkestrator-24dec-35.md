@@ -14,11 +14,14 @@ Navngiv chatten "Orkestrator · 24. december (35)". **Alt i [prompten til (34)](
 - **Brugerens ord om introturen (24. december kl. ca. 19.10):** Den er set. Den kommer ikke hele vejen rundt (ingen opdagelser), den røde tråd fra supernovaen til Enceladus mangler, og det sorte hul lignede ikke højeste kvalitet. Den skal kunne vælges i høj kvalitet, vises fra en GeForce-pc på et 4K-fjernsyn, og må være dobbelt så lang eller mere. "Arbejd videre med det." Ordene i fuld længde og planen: [prompt-introtur-4.md](prompt-introtur-4.md). **Introturen går forrest i køen.**
 - **Gales skiver i Blender** venter, til brugeren har prøvet nr. 83 og 84.
 
-## Kører (se `list_sessions` for det nyeste)
-- **Forløb · Introturen, session 1** (gren `claude/introtur-2`, xhigh).
-- **Videnskabsfolkene · Curie C3 del 2** (laboratoriet): session_01VDmQu7zkU5YUTm2TDjH6bo, gren `claude/curie-c3-lab`.
-- **Småting · Einsteins "Se det igen" m.m.:** session_01VDmQu81XMoQy9tiqwMtbsY, gren `claude/smaating-einstein-igen`.
-- **Måner · Skiftet mellem kloden og landskabet:** session_01VDmQu9UnihFDxVi6pcGs2Q er bedt om at pushe til `claude/maaner-skiftet` og stoppe, så introturen fik pladsen. Fortsættes senere af en ny session.
+## Kører (kl. 19.16 dansk tid)
+- **Forløb · Introturen, session 1:** session_01VDmQu8ws89bUWhp1yjqm5f, gren `claude/introtur-2`, xhigh. Den røde tråd er skrevet i drejebogen, vist brugeren og har fået go af (34). Scene 5 (carbonatomet) må bygges til sidst, hvis der er plads (valgt af orkestratoren, kan ændres af brugeren). Scene 2 og 3 er session 2. Den er bedt om at se på teksterne til Enceladus og stregkoden i faktatjekket.
+- **Videnskabsfolkene · Curie C3 del 2** (laboratoriet): session_01VDmQu7zkU5YUTm2TDjH6bo, gren `claude/curie-c3-lab`. Pushet kl. 19.08, var ledig, så den venter sandsynligvis på tests.
+- **Småting:** session_01VDmQu81XMoQy9tiqwMtbsY, gren `claude/smaating-einstein-igen`. Pushet kl. 19.13, var ledig, så den venter sandsynligvis på tests.
+- **Stoppet for at give introturen plads:** Skiftet på månerne. Arbejdet ligger på `claude/maaner-skiftet` (ingen PR, programmet er ikke ændret): Intet spring er set endnu, men de værste klokkeslæt mangler. Status står på grenen i `docs/lige-nu/maaner.md`.
+
+## Spørgsmål, der er stillet brugeren og ikke besvaret
+- **Hvornår skal introturen vises for familien?** (juledagene eller i aften). I aften når det meste ikke at blive klar; så anbefales den korte med Grafik på "Høj" i menuens hjælp. Brugeren kan svare i (34)'s chat, så (34) sender svaret videre, hvis det kommer dér.
 
 ## Køen (højst tre, én pr. spor)
 1. **Det sorte hul i højeste kvalitet** (prompt-introtur-4.md, "Særskilt opgave", Opus xhigh): på den første ledige plads.
