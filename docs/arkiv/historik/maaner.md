@@ -1,5 +1,11 @@
 # Historik: Måner
 
+**24. december 2026: Huygens-sonden fra Blender** (kun med `?huygens=blender`, status **prøve**, nr. 78 i Ikke afprøvet). Før og efter: [billedet](../../blender-proeve/huygens.jpg).
+- **Hvad:** Gylden, krøllet folie, der brænder væk på vej ind, skjoldet med fliser og modulet med alle delene, bygget efter kilderne. Sonden ses nu foran Titans dis hele vejen ind.
+- **Koster:** 0,49 MB på pc og 0,27 MB på tablet og de samme tegnekald. Kun folien tæt på er tungere (20 → 34 ms på testmaskinen).
+- **Dommen og anbefalingen (ja):** [plan-grafisk-loeft.md](../../plan-grafisk-loeft.md#huygens-sonden-dommen-24-december-2026). Koden: [maaner-huygens.md](../../kode/maaner-huygens.md).
+- **Set, ikke rettet:** Cassinis parabol og stang gløder hvidt. Uden den nye sonde dækker disen Huygens under ca. 250 km.
+
 **23. december 2026: Europas snoede streger er blevet til lige rygge** (status **prøve**, nr. 59 i Ikke afprøvet). Før og efter: [billedet](../../skitser/europa-rygge-23dec.jpg).
 - **Årsag:** Ryggene var højdekurver i støj, og de slynger og lukker sig ([rodårsagen](../../erfaringer/rodaarsager-grafik.md)). **Rettet:** Hver ryg er sin egen linje i et bånd (`js/maaner/isrygge.js`, kun Europa).
 - **Målt (testbrowseren, Normal):** Flimmer som før. Enceladus er pixel for pixel ens. Tiden pr. billede steg ca. 10 % ved 800 m (333 → 367 ms) og 4 % ved 200 m. Testbrowseren har intet grafikkort, så det **skal måles på Tab A11 og Iris Xe**.

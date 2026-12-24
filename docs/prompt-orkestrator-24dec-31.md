@@ -18,21 +18,22 @@ Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte 
 - **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
 - **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
 
-## Kører (kl. ca. 09.17)
-- **Solsystemet · Stå i Danmark:** session_01VDmQu9e5pf6u91evqEEMYi, `claude/aarstider-danmark-2`. Alt er pushet, og den venter på sine sidste tests før PR.
-- **Måner · Huygens-sonden til alle:** session_01VDmQuASkiNCzZb3g6TAHQB, `claude/huygens-blender-3`. Er bedt om også at tjekke turen på et langsomt net.
-- **Molekyler · Ilds bord fra Blender (2):** session_01VDmQuBF3HtEze8mHJg2YgS, `claude/ild-blender` (xhigh). Nr. 80. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
-- **Færdig:** Introturens drejebog (#979, [drejebogen](drejebog-introtur.md)). Billederne er vist for brugeren kl. ca. 09.14.
+## Kører (kl. ca. 09.32, én plads er fri)
+- **Den frie plads** er holdt til introturens byggetrin 1. Har brugeren ikke svaret, når du overtager, så start "Jorden tæt på Mars".
+- **Molekyler · Ilds bord fra Blender (3):** session_01VDmQuAwTd5CdYPNyjv4zja, `claude/ild-blender` (high): tal, sammenligning, dom og merge. Nr. 80. Bagefter: Vis billederne for brugeren, og spørg, om alle skal have det.
+- **Videnskabsfolkene · Bohr B7:** session_01VDmQu7qhGUGPvDxfTFv8Vf, `claude/bohr-b7` (high). Melder den et lukket domæne, så bed om det med `update_environment`.
+- **Merget af (30):** Huygens-sonden til alle (#983), Bohr B6 (#971), Lysbordet til alle (#975), Introturens drejebog (#979, [drejebogen](drejebog-introtur.md), billederne er vist for brugeren kl. ca. 09.14) og Stå i Danmark (#981, nr. 79).
+- **Forbruget** stod på `allowed_warning` kl. 09.28. Nulstilles kl. 10.50 UTC (11.50 dansk tid).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
 1. **Introturens byggetrin 1** ([prompten](prompt-introtur-2.md), Opus, xhigh): på den første frie plads, **men først når brugeren har svaret ja** på spørgsmål 1 nedenfor. Derefter de næste byggetrin og løftene (supernovaens sky i kode, så hylden i Blender).
-2. **Bohr B7** ([prompten](prompt-bohr-8.md), Opus, high), og så B8. Den kan få brug for et domæne: Bed om det med `update_environment`, når brugeren er til stede.
-3. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
-4. *(Flyttet til nr. 1.)*
-5. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
-6. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.
-7. **Nødløsningen, når modulet er langsomt:** `js/kvante/baenk.js`, `js/lys/bord.js` og bordet i `js/strom/` henter måske modulet med `import()`, før uret i `js/blender/hent.js` starter, så den gamle model aldrig kommer frem på et langsomt net. Set i koden af Huygens-sessionen (de to første), ikke afprøvet. Ret det som `MODUL_S` i Huygens, helst ét sted i `js/blender/hent.js`, men ikke samtidig med Ilds bord. Lille opgave, Opus, high.
-8. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
+2. **Bohr B8** ("Om Bohr", `docs/prompt-bohr-9.md`, skrives af B7), når B7 er merget.
+3. **Jorden tæt på Mars** (kan startes nu, Stå i Danmark er merget): se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
+4. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
+5. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.
+6. **Nødløsningen, når modulet er langsomt:** `js/kvante/baenk.js`, `js/lys/bord.js` og bordet i `js/strom/` henter måske modulet med `import()`, før uret i `js/blender/hent.js` starter, så den gamle model aldrig kommer frem på et langsomt net. Set i koden af Huygens-sessionen (de to første), ikke afprøvet. Ret det som `MODUL_S` i Huygens, helst ét sted i `js/blender/hent.js`, men ikke samtidig med Ilds bord. Lille opgave, Opus, high.
+7. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
+- **Lille fejl til Småting:** Vinket i trin 2 af "Land med Huygens" siger, at kameraet står "nederst i hjørnet", men det står midt på venstre kant ([maaner.md](lige-nu/maaner.md)).
 - **Prøvelisten:** Næste ledige nummer er 81.
 
 ## Spørgsmål til brugeren (må ikke besvares af orkestratoren)

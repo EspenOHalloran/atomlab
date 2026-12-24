@@ -1,5 +1,5 @@
 // Huygens-sonden fra Blender (docs/kode/maaner-huygens.md): modulet, varmeskjoldet, bagdækslet og den gyldne folie i stedet for de enkle former i
-// nedtur.js. Hentes og vises kun med ?huygens=blender, til det er valgt. Formerne laves af billeder/huygens/lav_sonde.py (kilderne i KILDER.md der).
+// nedtur.js. Alle får den (?huygens=gammel viser de enkle former og henter intet). Formerne laves af billeder/huygens/lav_sonde.py (kilderne i KILDER.md der).
 //
 // Lyset: I hvert punkt er kun tonen og udsynet (AO) bagt. Solen, disen og lampen er nedturens egne, så farverne følger med turen. Metal er sort uden
 // noget at spejle, så i disen spejler det en lille udgave af disen (DIS). Intet må lyse mere end LOFT, for sonden var engang kridhvid og glødende
