@@ -6,6 +6,7 @@
 // kapitel "Faldet" og tallene bag: lysets farve ved hver afstand, faldet og de fire streger.
 // B3 (24. december 2026): turens trin 3, laboratoriets kapitel "Reglerne" og de tre regler (REGLER, HOP, hopLys og lysFor).
 // B4 (24. december 2026): gåden "Stjernens streger" (js/bog/bohr-gaade.js): STJERNE, ATOMER og GÅDE.
+// B5 (24. december 2026): opslaget "Vennen, der sagde nej" (js/bog/bohr-ven.js): VEN.
 import { STREGKODER } from '../lys.js';
 
 export const FORSIDE = {
@@ -39,6 +40,8 @@ export const OPSLAG = [
   { id: 'fortaelling', slags: 'scene', titel: 'Det umulige atom' },
   // Gåden (B4): hvem har lavet stregerne i stjernens lys? (js/bog/bohr-gaade.js, lavGåde)
   { id: 'gaaden', slags: 'scene', titel: 'Stjernens streger' },
+  // Uenigheden med Einstein (B5): fotoet, de fire årstal og valget (js/bog/bohr-ven.js, lavVen)
+  { id: 'vennen', slags: 'scene', titel: 'Vennen, der sagde nej' },
 ];
 
 // Vejene fra "Det så du". Sætningen holder den røde tråd åben: Forklaringen kom med kvantefysikken i 1925-26 (faktafilen
@@ -153,6 +156,82 @@ export const GÅDE = {
   },
   ærligt: 'I stjernens lys er de fleste af stregerne mørke. Her er de tegnet lyse, så de er nemmere at se.',
   igen: 'Prøv igen',
+  videre: 'Men én var ikke tilfreds', // til opslaget efter gåden (B5)
+};
+
+// ---------- Vennen, der sagde nej (B5, drejebogen afsnit 7) ----------
+// Kilderne står i docs/fakta-videnskabsfolk/bohr.md, afsnit 3, 4 og 6. Ingen citater: Brevet er omtalt, og det, de mente, er sat
+// ind med vores ord. Teksterne siger ikke, at nogen af dem vandt (fælderne, afsnit 7).
+export const VEN = {
+  foto: {
+    fil: 'billeder/biblioteket/bohr-einstein.webp', bredde: 960, højde: 880,
+    alt: 'Sort-hvidt fotografi: Niels Bohr og Albert Einstein sidder tilbagelænet ved siden af hinanden. Bohr siger noget, og Einstein har den ene arm bag hovedet.',
+    tekst: 'Bohr til venstre og Einstein til højre, hjemme hos deres ven Paul Ehrenfest i 1925. Han tog billedet.',
+  },
+  linje: 'De var venner hele livet, og de blev aldrig enige.',
+  // Første gang ordet kvantefysik står i bogen, så det forklares her (drejebogen afsnit 12)
+  intro: 'Bohrs ringe var kun en begyndelse. I 1925 og 1926 fandt andre fysikere nye regler for det allermindste, som atomer og lys. De regler kaldes kvantefysik, og de passede med forsøgene. Men Einstein var ikke tilfreds.',
+  vælg: 'Tryk på et årstal.',
+  gruppe: 'Fire årstal og dit eget valg',
+  år: [
+    {
+      id: '1920', navn: 'Mødet',
+      tekst: 'Bohr og Einstein mødes for første gang i Berlin. Kort efter får Bohr et brev.',
+      knap: 'Åbn kuverten',
+      efter: 'Einstein skriver, at det er sjældent, et menneske har givet ham så stor en glæde bare ved at være der.',
+      alt: 'En kuvert. Når den åbnes, kommer der et brev op af den.',
+      dato: 'Berlin, 2. maj 1920',
+    },
+    {
+      id: '1927', navn: 'Hver morgen',
+      tekst: '29 forskere mødes i Bruxelles. Einstein vil vise, at man kan vide mere, end kvantefysikken tillader. Hver morgen har han et nyt eksempel. Tryk på hans tanker.',
+      // Eksemplerne er dem, Bohr fortalte om i 1949: skubbet til en væg med et hul og den samme væg foran to huller
+      tanker: [
+        { id: 'et', knap: 'Ét hul', einstein: 'Lyset skubber lidt til væggen, når det drejer i hullet. Måler vi skubbet, ved vi, hvilken vej lyset tog.', bohr: 'Så skal væggen kunne flytte sig. Og så ved vi ikke præcist, hvor hullet er.' },
+        { id: 'to', knap: 'To huller', einstein: 'Lys gennem to huller laver striber. Skubbet kan vise, hvilket hul lyset gik igennem.', bohr: 'Når væggen kan flytte sig, bliver striberne visket ud. Vi kan ikke få begge dele.' },
+      ],
+      navne: { einstein: 'Einsteins tanke', bohr: 'Bohrs svar' },
+      lille: 'Det står ikke i de trykte referater. Vi ved det fra et brev fra Ehrenfest og fra Bohr selv.',
+      alt: 'To tankebobler. Når man trykker på en af dem, ser man lys gå gennem en væg med huller og ramme en skærm. Bagefter ryster væggen.',
+      skilte: { lys: 'lys', væg: 'væg', skærm: 'skærm' },
+    },
+    {
+      id: '1930', navn: 'Kassen',
+      tekst: 'Einstein finder på en kasse med et ur. På et bestemt tidspunkt slipper den én lyspartikel ud. Vejer man kassen før og efter, kender man både tiden og lysets energi helt præcist. Det kan man ikke ifølge kvantefysikken.',
+      knap: 'Slip lyset ud',
+      efter: 'Kassen blev lettere og hoppede. Bohr fortalte senere, at han svarede med Einsteins egen teori om tyngde: Når kassen flytter sig, går uret lidt anderledes. Så kender man ikke tiden præcist.',
+      lille: 'Einstein ville nok vise noget andet, end Bohr troede. Og i virkeligheden ville hoppet være alt for lille til at se.',
+      igen: 'Slip lyset ud igen',
+      alt: 'En kasse med et ur hænger i en fjeder. Når lyset slipper ud, bliver kassen lettere og hopper lidt op.',
+    },
+    {
+      id: '1935', navn: 'Spørgsmålet',
+      tekst: 'Einstein og to andre skriver en artikel, og samme år svarer Bohr. De to artikler har præcis den samme overskrift. Tryk på dem.',
+      overskrift: 'Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?',
+      ark: [
+        { id: 'einstein', hvem: 'A. Einstein, B. Podolsky og N. Rosen', svar: 'Nej', tekst: 'Der må være noget mere.' },
+        { id: 'bohr', hvem: 'N. Bohr', svar: 'Ja', tekst: 'Der er ikke mere at fortælle.' },
+      ],
+      efter: 'Overskriften spørger, om kvantefysikken fortæller det hele. Svarene står her med vores ord.',
+      alt: 'To ark papir med den samme overskrift.',
+    },
+  ],
+  // Valget har intet facit (og er derfor ikke et gæt), gemmes ikke og kan springes over. B6 bruger det til én linje
+  valg: {
+    fane: 'Og du?',
+    tekst: 'Einstein siger: Der ligger noget bag, som vi ikke har fundet. Bohr siger: Der er ikke mere at finde.',
+    spørg: 'Hvem holder du med?',
+    svar: [
+      { id: 'einstein', tekst: 'Einstein', linje: 'Du holder med Einstein. Så må nogen lede efter det, der ligger bag.' },
+      { id: 'bohr', tekst: 'Bohr', linje: 'Du holder med Bohr. Så er kvantefysikken hele historien.' },
+      { id: 'vedikke', tekst: 'Ved ikke', linje: 'Det er et ærligt svar. Forskerne er heller ikke enige i dag.' },
+    ],
+    lille: 'Der er ikke noget rigtigt svar her.',
+    hvorfor: {
+      spørgsmål: 'Troede Einstein ikke på kvantefysikken?',
+      svar: 'Jo, han regnede med, at den gav rigtige svar. Han foreslog selv Heisenberg og Schrödinger, to af dem, der fandt reglerne, til Nobelprisen. Han mente bare ikke, at den fortalte det hele.',
+    },
+  },
 };
 
 // ---------- Laboratoriet og skiltene i billedet ----------
