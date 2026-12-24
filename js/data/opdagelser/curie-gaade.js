@@ -83,7 +83,7 @@ export const GÅDE = {
   forord: {
     sted: 'Paris, sommeren 1898',
     tekst: 'Den stærkeste sten af alle er begblende, en sort, tung malm med uran i. Et sted i den gemmer det ukendte stof sig, men der er så lidt, at ingen kan se det. Pierre lægger sit eget arbejde væk for at være med. De har kun én ting at gå efter: måleren.',
-    lille: 'Nu er det din tur.',
+    lille: 'Nu er det din tur. Det grønne skær er tegnet, for selve strålingen kan man ikke se.',
     knap: 'Begynd jagten',
   },
   alt: 'En tegning: øverst en skala med en lysplet, der løber mod venstre, når et glas stråler svagere, og mod højre, når det stråler stærkere. Under den står glassene, man deler stoffet i, og nederst er en hylde med dem, man stiller fra sig.',
