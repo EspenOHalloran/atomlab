@@ -26,7 +26,7 @@ const KRYSTALLER = [
 ];
 
 export function lavSkuffe(k) {
-  const { g, rolig, skilte, BLÆK, PAPIR, STRÅL, klem, glat, bland, rgb, cirkel, vej, tekst, skær, blå } = k;
+  const { g, rolig, skilte, BLÆK, PAPIR, STRÅL, glat, bland, rgb, cirkel, vej, tekst, skær, blå } = k;
   const s = { fase: 'dag', t: 0, m: 0, l: 0, frem: 0, ned: 0, nær: 0, hold: null, x: 0, y: 0, fra: null, klarVed: 0, ringe: [] };
   let timere = [], knappen = null, billede = null;
   const ryd = () => { timere.forEach(clearTimeout); timere = []; };
