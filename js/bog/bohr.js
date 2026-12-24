@@ -13,8 +13,8 @@
 // Fysikken (lysVed, faldRadius, faldTid og STREGER) står i js/data/opdagelser/bohr.js, så Node kan regne efter, og farverne kommer
 // fra js/data/lysfarve.js. Lyset er dæmpet, ellers kan farverne ikke gløde på papiret.
 //
-// Det, tegningen snyder med: Faldet tager 5 sekunder og ca. ti omløb. Efter de gamle regler ville det tage milliontedele af
-// milliontedele af et sekund og mange tusind omløb. Kernen og elektronen er tegnet alt for store, og røret lyser også svagt i
+// Det, tegningen snyder med: Faldet tager 5 sekunder og en håndfuld omløb. Efter de gamle regler ville det gå milliarder af gange
+// hurtigere og tage mange tusind omløb. Kernen og elektronen er tegnet alt for store, og røret lyser også svagt i
 // andre farver (fra hydrogenmolekylerne). Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
@@ -25,7 +25,7 @@ import { START, INDERST, lysVed, faldRadius, faldTid, STREGER } from '../data/op
 const BLÆK = [21, 21, 26], PAPIR = [240, 237, 226], NAT = [19, 20, 27], LYSBLÆK = [224, 221, 210], RØRLYS = [255, 128, 158];
 const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';
 const BÅND = [780, 350]; // båndets ender i nm: rødt til venstre som i Kvantefysik. Lys uden for enderne står ved kanten
-const OMLØB = 0.55; // omgange i sekundet ved START. Tættere på går det hurtigere (som r^1,5), men højst HURTIGST gange
+const OMLØB = 0.8; // omgange i sekundet ved START. Tættere på går det hurtigere (som r^1,5), men højst HURTIGST gange
 const HURTIGST = 9;
 const HVER = 0.75, FØRST = 0.6; // sekunder mellem stregerne og før den første
 const TONER = 8; // toner på vej gennem regnbuen
@@ -95,18 +95,20 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // ---------- Pladserne ----------
   // Figuren (atomet eller røret) til venstre og båndet til højre, eller båndet under, når lærredet er højere end bredt
   function geo() {
-    const høj = H > W * 0.95, kant = W < 420 ? 14 : 24;
-    const R = Math.max(34, høj ? Math.min(W / 2 - 34, (H - 40) * 0.31, 210) : Math.min((H - 28) / 2, W * 0.235, 230));
-    const bb = høj ? Math.min(W - 2 * kant, 520) : Math.min(W - 2 * R - 3 * kant - 14, 560);
-    const x0 = høj ? 0 : Math.max(0, (W - (2 * R + bb + 3 * kant + 14)) / 2);
-    const cx = høj ? W / 2 : x0 + kant + R, bx = høj ? (W - bb) / 2 : cx + R + kant + 14;
-    const rum = høj ? H - 2 * R - 30 : H; // højden, båndene har
+    const høj = H > W * 0.95, kant = W < 480 ? 13 : 24, op = glat(0, 1, s.op);
+    const R = Math.max(34, høj ? Math.min(W / 2 - 34, (H - 40) * 0.31, 210) : Math.min((H - 46) / 2, W * (W < 480 ? 0.215 : 0.235), 230));
+    // Røret er smallere end atomet (men har sit skilt til venstre), så båndene bliver bredere på en telefon på langs
+    const smal = W < 480 ? op : 0, vest = R + (Math.min(R, 84) - R) * smal, øst = R + (Math.min(R, 34) - R) * smal;
+    const bb = høj ? Math.min(W - 2 * kant, 520) : Math.min(W - vest - øst - 3 * kant - 14, 560);
+    const x0 = høj ? 0 : Math.max(0, (W - (vest + øst + bb + 3 * kant + 14)) / 2);
+    const cx = høj ? W / 2 : x0 + kant + vest, bx = høj ? (W - bb) / 2 : cx + øst + kant + 14;
+    const rum = høj ? H - 2 * R - 39 : H; // højden, båndene har
     const bh = klem(rum * (høj ? 0.17 : 0.15), 22, 64);
-    const cy = høj ? 14 + R : H / 2, top = høj ? cy + R + 16 : 0;
+    const cy = høj ? 23 + R : H / 2, top = høj ? cy + R + 16 : 0;
     // Ét bånd midt i pladsen (trin 1). To bånd med skiltene over og stregernes navne under (trin 2)
     const én = top + (rum - bh) / 2 + (s.lab ? -bh * 0.2 : 4);
     const luft = klem(rum * 0.16, 34, 74), to = top + Math.max(24, (rum - 2 * bh - luft - 24) / 2 + 10);
-    return { høj, R, cx, cy, bx, bb, bh, y: én + (to - én) * glat(0, 1, s.op), y2: to + bh + luft, a: R / START };
+    return { høj, R, cx, cy, bx, bb, bh, y: én + (to - én) * op, y2: to + bh + luft, a: R / START };
   }
   const xVed = (nm, p) => p.bx + p.bb * klem((BÅND[0] - nm) / (BÅND[0] - BÅND[1]), 0, 1);
   const sted = (r, v, p) => [p.cx + Math.cos(v) * r * p.a, p.cy + Math.sin(v) * r * p.a];
@@ -130,13 +132,14 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (rolig) { // fire trin uden bevægelse og uden glimt
       [0.32, 0.6, 0.78, 1].forEach((t, i) => timere.push(setTimeout(() => {
         if (!aktiv || !s.fald) return;
-        while (s.fald && s.fald.t < t - 1e-6) fremad(Math.min(0.02, (t - s.fald.t) * s.fald.tid));
+        while (s.fald && s.fald.t < t - 1e-6) fremad(Math.min(skridt(), (t - s.fald.t) * s.fald.tid));
         tegnIgen();
       }, 150 + i * 550)));
     }
     sigLinje();
     tegnIgen();
   }
+  const skridt = () => (s.r > 3.5 ? 0.008 : 0.003); // sekunder: mindre, når den løber hurtigt, så spiralen er rund
   // Et lille stykke af faldet
   function fremad(dt) {
     const f = s.fald;
@@ -182,7 +185,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     s.ind = mod(s.ind, 1, 0.25);
     if (s.trin === 'fald') {
       if (s.fald) {
-        if (!rolig) { for (let rest = dt; rest > 1e-6 && s.fald; rest -= 0.02) fremad(Math.min(0.02, rest)); mere = true; }
+        if (!rolig) { for (let rest = dt; rest > 1e-6 && s.fald;) { const d = Math.min(skridt(), rest); fremad(d); rest -= d; } mere = true; }
       } else if (!s.faldet && finger === null && !rolig) { // den løber roligt rundt, til man slipper den
         s.v += 2 * Math.PI * 0.13 * dt;
         mere = true;
@@ -295,12 +298,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     if (s.spor.length > 1) {
       const svag = s.faldet ? 1 - 0.45 * klem((ur - s.faldetVed) / 1.2, 0, 1) : 1;
       g.lineCap = 'round';
-      for (const [b, k] of [[7, 0.2], [2.2, 0.95]]) {
+      for (const [b, k] of [[7, 0.2], [2.2, 0.95]]) { // dækkende farver, ellers ses de runde ender som perler
         g.lineWidth = b;
         for (let i = 1; i < s.spor.length; i++) {
           const [r0, v0] = s.spor[i - 1], [r1, v1] = s.spor[i], nm = lysVed((r0 + r1) / 2), ses = kanSes(nm);
           if (!ses && b > 3) continue;
-          g.strokeStyle = ses ? rgb(farve(nm), k * svag) : rgb(LYSBLÆK, 0.32 * svag);
+          g.strokeStyle = rgb(ses ? bland(NAT, farve(nm), k * svag) : bland(NAT, LYSBLÆK, 0.32 * svag));
           g.beginPath();
           g.moveTo(...sted(r0, v0, p));
           g.lineTo(...sted(r1, v1, p));
@@ -434,7 +437,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       f.addColorStop(1, rgb(c, 0));
       g.fillStyle = f;
       g.fillRect(x - bred, y, 2 * bred, bh);
-      g.fillStyle = rgb(bland(c, [255, 255, 255], 0.25 + 0.6 * frisk));
+      g.fillStyle = rgb(bland(c, [255, 255, 255], 0.12 + 0.7 * frisk));
       g.fillRect(x - 1.5, y, 3, bh);
       g.restore();
       // 434 og 410 nm står tæt, så navnene står på hver sin side af deres streg

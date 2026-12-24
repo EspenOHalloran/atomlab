@@ -77,7 +77,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Einstein og Bohr er de b
   const fl = forløbMed(bogMed('huygens').forløb);
   const ord = (t) => (t ?? '').split(/\s+/).filter(Boolean).length;
   const fejlFl = [];
-  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 7) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2) og Ørsted (Ø2)
+  if (!fl || fl.del !== 'opdagelser' || forløbI('opdagelser').length !== 8) fejlFl.push('forløbet findes ikke i listen'); // Huygens, Tycho, Rømer (R2), Einstein, Galilei (G2), Newton (N2), Ørsted (Ø2) og Bohr (B2)
   else {
     if (fl.trin.map((t) => t.id).join() !== 'linse,naetter,kanten,annulo') fejlFl.push('trinene');
     for (const t of fl.trin) {
@@ -472,6 +472,30 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Bohrs bog: titlen er "Det umulige atom", ryggen er petroleum med messing, skriften er Old Standard, og portrættet står i KILDER.md med licensen',
     b.titel === 'Det umulige atom' && b.stil.ryg === '#12444a' && b.stil.rygKant === '#d2b36a' && /AtomLab Old Standard/.test(b.stil.skrift)
     && /`bohr\.webp`.*Lagrelius.*Public domain/.test(læs('billeder/biblioteket/KILDER.md')) && /'bohr':/.test(læs('billeder/biblioteket/lav_portraet.py')));
+}
+// Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
+// teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
+{
+  const b = bogMed('bohr'), t = await b.tekster(), fl = forløbMed(b.forløb);
+  const { synlig, SYNLIG, farveNavn } = await import('../js/data/lysfarve.js');
+  // Omløbstiden i en cirkel om en proton (Coulombs lov) gange lysets fart
+  const facit = (r) => { const e = 1.602177e-19, m = 9.109384e-31, k = 8.987552e9, R = r * 5.291772e-11; return 2 * Math.PI * Math.sqrt((m * R ** 3) / (k * e * e)) * 2.997925e8 * 1e9; };
+  tjek('Bohrs fald: lysets bølgelængde ved 1-7 a₀ passer med omløbstiden (45,6 nm ved a₀), elektronen begynder usynligt (844 nm), rødt (700) er ved 6,2 a₀ og violet (400) ved 4,3 a₀',
+    [1, 2, 3, 4.3, 5, 6.2, 7].every((r) => Math.abs(t.lysVed(r) / facit(r) - 1) < 0.003) && Math.round(t.lysVed(t.START)) === 845 && t.lysVed(t.START) > SYNLIG[1] && Math.abs(t.afstandVed(700) - 6.2) < 0.05 && Math.abs(t.afstandVed(400) - 4.3) < 0.06
+    && [[6, 'rød'], [5, 'grøn'], [4.5, 'blå'], [4.25, 'violet']].every(([r, n]) => farveNavn(t.lysVed(r)) === n) && !synlig(t.lysVed(3)), JSON.stringify({ start: t.lysVed(7), facit: facit(7), rød: t.afstandVed(700), violet: t.afstandVed(400), navne: [6, 5, 4.5, 4.25].map((r) => farveNavn(t.lysVed(r))) }));
+  const vej = Array.from({ length: 21 }, (_, i) => t.faldRadius(7, i / 20)), skridt = vej.slice(1).map((r, i) => vej[i] - r);
+  tjek('Bohrs fald: afstanden aftager hele vejen og hurtigere og hurtigere (r³ jævnt), den ender i kernen, og faldet fra start tager 5 s og tættere på mindre',
+    vej[0] === 7 && vej[20] === 0 && skridt.every((x, i) => x > 0 && (!i || x > skridt[i - 1])) && t.faldTid(7) === 5 && t.faldTid(3) < t.faldTid(5) && t.faldTid(5) < 5 && t.faldTid(1.2) > 1, JSON.stringify(vej));
+  const rydberg = (n) => 1e7 / (109677.6 * (1 / 4 - 1 / n ** 2)) / 1.00028; // nm i luft
+  tjek('Bohrs fire streger er hydrogens (656, 486, 434 og 410 nm), regnet med Rydbergs formel, og de hedder rød, blågrøn, blå og violet',
+    t.STREGER.length === 4 && t.STREGER.every((nm, i) => Math.abs(nm - rydberg(i + 3)) < 0.6) && t.STREGER.map((nm) => farveNavn(nm)).join() === 'rød,blågrøn,blå,violet', JSON.stringify([3, 4, 5, 6].map(rydberg)));
+  const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]);
+  tjek('Bohrs tur: to trin og ét gæt med to svar, det siges ærligt, at resten er på vej, og intet røber reglen eller siger, at Bohr forklarede den',
+    fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0' && fl.trin.every((x) => x.mereSpørg && x.mere) && /på vej/.test(t.VEJE.sætning) && !t.FORSIDE.påVej
+    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling' && !/bestemte|\bhop|\bspring|\btrin(?!")|Bohr forklar/i.test(alt.replace(/"trin":/g, '')) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+  // Noget, man selv finder (stilguiden C3): lyset begynder et andet sted, når man slipper tættere på
+  tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
+    && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
 }
 // Ørsteds tur (Ø2, docs/drejebog-oersted.md afsnit 5): udslaget følger kasserne og er 45° mod vest med tyve, gløden begynder først efter
 // et par kasser og er under platins smeltepunkt, og teksterne lover kun det, turen har vist (ikke ringen).
@@ -1695,6 +1719,102 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await ctx.close();
 }
 
+// Bohrs tur (B2): et tryk slipper elektronen, regnbuen bliver stående, røret giver fire streger, og i laboratoriet slipper man selv
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloebstart#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  const T = () => O(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), l: atomlabTest.opdagelser.scene().lærred(), fase: atomlabTest.opdagelser.forløb.fase() }));
+  const spol = (s) => O((s) => { atomlabTest.opdagelser.scene().spol(s); return atomlabTest.opdagelser.scene().tilstand(); }, s);
+  const lys = (nm, nr) => O(([nm, nr]) => { const [r, g, b] = atomlabTest.opdagelser.scene().pixel(nm, nr); return Math.max(r, g, b); }, [nm, nr]);
+  const klik = async ([x, y]) => { const { l } = await T(); await page.mouse.click(l.x + x, l.y + y); };
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.click('#opdBog .bog-begynd');
+  const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'det-umulige-atom' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'fald');
+  await ståStille(page);
+  const a = await T();
+  const gæt = await O(() => document.querySelectorAll('.forløb-linje .fl-gæt').length);
+  await page.click('.forløb-linje .fl-gæt >> nth=0');
+  await ståStille(page);
+  await klik([(await T()).bånd.x + 20, (await T()).bånd.y + 5]); // ved siden af atomet: et vink, og elektronen løber videre
+  const vedSiden = { ...(await T()), linje: await O(() => document.querySelector('.forløb-linje').textContent) };
+  await klik((await T()).elektron);
+  const midt = await spol(2.2);
+  await toBilleder(page);
+  const halv = { rød: await lys(640, 1), blå: await lys(450, 1) };
+  const ude = await spol(4);
+  const så1 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  await toBilleder(page);
+  const hel = [await lys(660, 1), await lys(580, 1), await lys(530, 1), await lys(450, 1)];
+  const svar = await O(() => document.querySelector('.forløb-linje').textContent);
+  tjek('Bohrs tur: "Begynd" starter "Faldet" med to gæt, et tryk ved siden af giver et vink, og et tryk på elektronen giver spiralen: halvvejs er kun den røde del af båndet malet, og til sidst hele regnbuen',
+    startet && gæt === 2 && !a.falder && a.lysFra === null && !vedSiden.falder && /lyseblå ring om sig/.test(vedSiden.linje) && midt.falder && midt.r < 7 && midt.lysTil < 640 && midt.lysTil > 450 && halv.rød > 120 && halv.blå < 40
+    && ude.faldet && !ude.falder && ude.r === 0 && ude.omgange > 3 && så1 && hel.every((x) => x > 120) && /Dit gæt: Den bliver ved med at løbe rundt\..*Månen/.test(svar), JSON.stringify({ a, vedSiden: vedSiden.linje, midt, halv, ude, hel, svar }));
+  await page.click('.forløb-linje [data-knap="igen"]');
+  const igen = { straks: await T(), efter: await spol(6) };
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'roer');
+  await spol(3);
+  await ståStille(page);
+  const r0 = { ...(await T()), burde: await lys(580, 1), er: await lys(656, 2) };
+  await klik(r0.kerne);
+  const to = await spol(1.7);
+  await spol(4);
+  const så2 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  await toBilleder(page);
+  const streger = []; for (const nm of [656, 486, 434, 410, 580, 530]) streger.push(await lys(nm, 2));
+  tjek('Bohrs tur: "Prøv igen" lader den falde igen, og i trin 2 bliver regnbuen stående, røret er slukket, til man trykker, og så kommer fire streger én for én med mørke imellem',
+    igen.straks.falder && igen.efter.faldet && r0.burde > 120 && r0.er < 40 && !r0.tændt && r0.bånd.y2 > r0.bånd.y + r0.bånd.h && to.streger === 2 && så2 && streger.slice(0, 4).every((x) => x > 120) && streger.slice(4).every((x) => x < 40), JSON.stringify({ igen: igen.efter, r0, to: to.streger, streger }));
+  await page.click('.forløb-linje .fl-næste');
+  await page.click('.færdig-lag [data-nav="side"]');
+  const slut = await O(() => ({ lille: document.querySelector('.færdig-lag .fk-lille').textContent, veje: [...document.querySelectorAll('.færdig-lag .fk-veje button')].map((x) => x.textContent.trim()) }));
+  await page.click('.færdig-lag button:has-text("Leg med elektronen")');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().lab);
+  await ståStille(page);
+  // Slip selv: midt inde, og så tæt på (usynligt fra starten)
+  const slipVed = async (r) => {
+    const a = await T(), x = a.l.x + a.kerne[0], y = a.l.y + a.kerne[1];
+    await page.mouse.move(x + a.R * 0.9, y);
+    await page.mouse.down();
+    await page.mouse.move(x + (a.R * r) / 7, y, { steps: 4 });
+    const holdt = await T();
+    await page.mouse.up();
+    return { holdt, efter: await spol(6) };
+  };
+  const midte = await slipVed(5), tæt = await slipVed(3);
+  await toBilleder(page);
+  const mørkt = [await lys(640, 1), await lys(530, 1), await lys(450, 1)];
+  await page.click('#opdBog .bog-scene button >> text="Slip langt ude"');
+  const knap = await spol(6);
+  tjek('Bohrs laboratorium: elektronen slippes, hvor man vil. Fra 5 a₀ begynder lyset ved grønt, fra 3 a₀ kan det ikke ses, båndet venter, til man slipper, knappen gør det samme, og de forrige fald står under',
+    /på vej/.test(slut.lille) && slut.veje.some((x) => /Tag turen igen/.test(x)) && midte.holdt.lysFra === null && !midte.holdt.falder && Math.abs(midte.holdt.r - 5) < 0.1 && Math.abs(midte.efter.lysFra - 510) < 15 && midte.efter.faldet
+    && tæt.efter.lysFra < 380 && tæt.efter.faldet && mørkt.every((x) => x < 40) && knap.faldet && Math.round(knap.lysFra) === 845 && knap.før.length === 2 && knap.før[0][0] < 380, JSON.stringify({ slut, midte: midte.efter, tæt: tæt.efter, mørkt, knap }));
+  await ctx.close();
+}
+// Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser begge trin uden bevægelse, og båndene og stregernes navne er i billedet
+{
+  const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=det-umulige-atom#opdagelser');
+  const T = () => page.evaluate(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), l: atomlabTest.opdagelser.scene().lærred() }));
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand().trin === 'fald', null, 20000);
+  await ståStille(page);
+  const før = await T();
+  await page.waitForTimeout(400);
+  const stille = await T();
+  await page.click('.forløb-linje .fl-næste');
+  const så1 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  const faldet = await T();
+  await page.click('.forløb-linje .fl-næste');
+  await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'roer');
+  await page.click('.forløb-linje .fl-næste');
+  const så2 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
+  await ståStille(page);
+  const r = await T();
+  const inde = (b, l) => b.x >= 0 && b.x + b.b <= l.w && b.y - 20 >= 0 && b.b >= 150;
+  tjek('Bohrs tur med ROLIG (844×390): elektronen står stille, "Næste ›" viser faldet uden bølger og glimt og bagefter de fire streger, og båndene er inde i billedet og mindst 150 px brede',
+    før.elektron.join() === stille.elektron.join() && !stille.kører && så1 && faldet.faldet && faldet.bølger === 0 && faldet.omgange > 3 && så2 && r.streger === 4 && inde(før.bånd, før.l) && inde(r.bånd, r.l) && r.bånd.y2 + r.bånd.h + 22 <= r.l.h, JSON.stringify({ før, stille: stille.kører, faldet, r }));
+  await ctx.close();
+}
 // Ørsteds tur (Ø2): den løse ende trækkes med musen, kasserne stryges, og laboratoriet kan det samme
 {
   const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '&forloebstart#opdagelser');

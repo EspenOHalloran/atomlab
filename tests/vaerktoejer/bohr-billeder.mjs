@@ -23,7 +23,7 @@ await p.click('.forløb-linje .fl-næste'); await p.waitForTimeout(500); await s
 await tryk('kerne'); await spol(2.3); await tag('tre'); await spol(4);
 await fase('så'); await p.waitForTimeout(1800); await tag('streger');
 await p.click('.forløb-linje .fl-næste'); await p.waitForTimeout(1200); await tag('slut');
-for (let i = 0; i < 3; i++) await p.click('.færdig-lag button:has-text("Leg med elektronen"), .færdig-lag button:has-text("Næste"), .færdig-lag button:has-text("Hvorfor")', { timeout: 1500 }).catch(() => {});
+await p.click('.færdig-lag [data-nav="side"]'); await p.waitForTimeout(500); await tag('slut2'); await p.click('.færdig-lag button:has-text("Leg med elektronen")');
 await p.waitForTimeout(700); await tag('lab');
 for (const x of ['Slip langt ude', 'Slip midt imellem', 'Slip tæt på']) { await p.click(`#opdBog .bog-scene button >> text="${x}"`); await spol(x === 'Slip tæt på' ? 1 : 7); }
 await tag('lab2');

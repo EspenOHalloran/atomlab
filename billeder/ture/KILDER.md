@@ -19,3 +19,6 @@ på et stykke af samme papir, så turens navn har plads nederst.
 
 `den-urolige-naal.jpg` (23. december 2026): trin 2 i Ørsteds bog, når tråden gløder, og nålen står 45° mod vest. Tegningen er klippet ud
 og sat øverst på samme mørke farve, så turens navn har plads nederst.
+
+`det-umulige-atom.jpg` (24. december 2026): trin 1 i Bohrs bog, lige når elektronen er faldet ind i kernen, og spiralen står i lysets
+farver. Atomet er klippet ud og sat øverst på samme mørke farve, så turens navn har plads nederst.

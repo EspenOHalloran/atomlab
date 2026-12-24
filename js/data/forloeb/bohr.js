@@ -22,7 +22,7 @@ export const DET_UMULIGE_ATOM = {
   kernesætning: 'Efter reglerne i 1913 burde elektronen falde ind i kernen og lave en hel regnbue på vejen. Rigtig hydrogen laver kun fire streger.',
   opsamling: {
     hvorfor: 'De gamle regler passede på radioer og motorer, men ikke på det enkleste atom af alle. Så manglede der noget i dem.',
-    betydning: 'Du og alt omkring dig er lavet af atomer. Efter de gamle regler skulle de alle sammen falde sammen på et øjeblik, og i 1913 kunne ingen forklare, hvorfor de ikke gør det.',
+    betydning: 'Du og alt omkring dig er lavet af atomer. Efter de gamle regler burde de falde sammen på et øjeblik, og i 1913 kunne ingen forklare, hvorfor de ikke gør det.',
   },
   // Vinkene (stilguiden B5, js/bog/bohr.js), kun mens trinet venter
   vink: {
