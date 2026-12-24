@@ -1,0 +1,152 @@
+# Drejebog: Introturen "Du er lavet af stjerner"
+
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Kun drejebog og billeder. Intet er bygget, og byggeriet starter først, når I har set billederne og sagt go.** Jeres ord og go står i [prompt-introtur-1.md](prompt-introtur-1.md). Næste session: [prompt-introtur-2.md](prompt-introtur-2.md).*
+
+## Se billederne først
+**[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
+
+## Kernesætningen
+**Efter tre minutter kan man sige: "Atomerne i mig blev til inde i stjerner, og i AtomLab kan jeg selv gå på opdagelse i det."**
+
+**Det første wow** er den første flamme, der tændes i et helt mørkt billede. Turen begynder med et spørgsmål ("Hvad har du og et stearinlys til fælles?") og slutter med svaret ("Du er lavet af stjerner"), så titlen ikke afslører det fra starten.
+
+## Scenerne (188 sekunder, ca. 3 minutter og 10 sekunder)
+| Nr. | Sted | Kameraets vej | Sek. | På skærmen |
+|---|---|---|---|---|
+| 1 | Stearinlyset (Ild) | Mørkt. En flamme tændes. Langsomt tættere på flammen | 12 | Hvad har du og et stearinlys til fælles? |
+| 2 | Cellen (Liv) | Direkte ind mod cellens kerne, uden at stoppe | 6 | Det her er en af dine celler. |
+| 3 | Cellens kerne (Liv) | Ind mellem de farvede kromosomer | 8 | Inde i den ligger din opskrift. |
+| 4 | DNA helt tæt på (Liv) | Langs stigen, tættere, til man ser hvert atom | 14 | Den er lavet af atomer, ligesom lyset. |
+| 5 | Et carbonatom (Atomværkstedet) | Fra elektronerne og ind til de 6 protoner og 6 neutroner | 12 | Carbon er i jer begge, men hvor kommer det fra? |
+| 6 | Inde i en stjerne (Stjerneovnen) | Ind i en gammel stjerne, gennem plasmaet, og i slowmotion bliver tre heliumkerner til carbon | 20 | Inde i gamle stjerner smelter små atomkerner sammen til carbon. |
+| 7 | Stjernen eksploderer (Kosmos) | Stille på stjernen i 4 s. Eksplosionen, og kameraet kastes bagud | 14 | Når kæmpestjerner dør, kaster de atomer ud i rummet. |
+| 8 | Det sorte hul (Kosmos) | Lavt hen over skiven. En stjerne kastes forbi | 14 | Midten kan blive til et sort hul. |
+| 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 10 | Resten kan blive til nye stjerner og planeter. |
+| 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 12 | Sådan en sky blev til vores solsystem. |
+| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Her står du på en af Saturns måner. |
+| 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Stjernernes lys er en stregkode, der viser, hvad de er lavet af. |
+| 13 | Hylden med bøger (Opdagelserne) | Langs bøgerne, og én åbner sig | 10 | Nogen var nysgerrige nok til at finde ud af det. |
+| 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 10 | Og noget ved ingen endnu. |
+| 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Du er lavet af stjerner. |
+
+**16. "Hvor vil du hen?"** Jorden drejer om på dagsiden og bliver bag kortet. Ni knapper: Tænd lyset, Ind i cellen, Byg et atom, Ind i stjernen, Det sorte hul, Stå på Enceladus, Stjernernes stregkode, Bøgerne og Gåderne, og en stille knap til hele menuen. Under dem en lille, ærlig linje: *"Ca. 9 ud af 10 kilo af dig blev til i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre."*
+
+**Knapperne undervejs** er små og nederst: pause, næste og stop. De toner væk efter 3 sekunder og kommer igen, når man rører skærmen. Et tryk i billedet er pause, så I kan fortælle selv.
+
+## Den korte udgave (55 sekunder, senere trailer)
+| Sted | Sek. | På skærmen |
+|---|---|---|
+| Flammen tændes | 6 | Hvad er du lavet af? |
+| DNA helt tæt på | 7 | Atomer. |
+| Inde i stjernen | 9 | De blev til her. |
+| Stjernen eksploderer | 7 | |
+| Det sorte hul | 7 | |
+| På Enceladus | 7 | |
+| Solopgang over Jorden | 8 | Du er lavet af stjerner. |
+| Navnet | 4 | AtomLab |
+
+Den bruger de samme scener med en kortere liste, så den koster næsten intet ekstra. Skal den sendes til nogen som en film, skal den optages på en pc.
+
+## Overgangene
+| Fra → til | Hvad man ser |
+|---|---|
+| 1 → 2 | Flammen fylder billedet og bliver til cellens varme kant |
+| 2 → 3 → 4 | Ét langt dyk. Det findes allerede i Liv |
+| 4 → 5 | Ind i ét af atomerne |
+| 5 → 6 | Ind i kernen, hvidt et øjeblik, og ud i plasmaet |
+| 6 → 7 | Baglæns ud gennem stjernens overflade |
+| 7 → 8 | Glimtet fader til sort, og hullet står i mørket |
+| 8 → 9 → 10 | Skiven og gassen toner over i hinanden. Den nye stjerne bliver til Solen bag Saturn |
+| 10 → 11 | Mod en lille, hvid prik ved ringene |
+| 11 → 12 | Op ad en fontæne, som bliver til røret med lys |
+| 12 → 13 → 14 | Rolige toninger, så man kan trække vejret |
+| 14 → 15 | Et af gådernes lys bliver til Solen |
+
+## Valgt efter billederne
+Ca. 90 billeder fra alle syv verdener er set (i pc-størrelse, og de 15 valgte også som tablet).
+
+| Verden | Set | Valgt | Dom |
+|---|---|---|---|
+| Kernerne | Stjerneovnen, Reaktoren | Stjerneovnen | Plasmaet er blandt det flotteste i programmet |
+| Atomer | Carbon, guld, Kvantefysik, Det periodiske system | Carbon | Flot helt tæt på. Kvantebænken er for mørk på afstand |
+| Kemi | Stearinlyset, luppen, knaldgas, salt, vand | Stearinlyset | Smukt og hjemligt. Molekylerne er små i et tomt billede |
+| Liv | Cellen, kernen, DNA, protein, kolben | De tre første | DNA'et tæt på er i top. Cellen er enkel, så den vises kun 6 s |
+| Elektricitet | Lys, vindmøllen, batteriet | Lys | Vindmøllen er også flot og er reserven |
+| Rummet | 18 steder | Seks | Det sorte hul, Enceladus, Saturn og Jorden er de stærkeste |
+| Biblioteket | Hylden, tre bøger, Gåderne | Hylden og Gåderne | Bøgerne er pæne, men flade |
+
+**Ikke flot nok endnu:**
+- **Supernovaen (7).** Skyen efter eksplosionen ligner farvet konfetti. Det er turens største svaghed, for det er her, historien vender.
+- **Hylden (13).** Den er tegnet i 2D og ligger fladt og lille i billedet.
+- **Bordet under stearinlyset (1)** er en grå flade.
+- **Cellen (2)** er lidt tom, og Gådernes række (14) er pæn, men stille.
+
+**Billede 6 viser ikke det rigtige øjeblik:** Det er to protoner, der mødes. Turen skal vise carbon blive til. Stjerneovnen har allerede slowmotion for carbon, men det er ikke set på et billede endnu. "+1,44 MeV" skal væk i turen.
+
+**Ikke med:** Alle syv verdener er med, men kun 9 af de 17 dele. Skulle alle med, blev det en liste på 10 sekunder pr. del. Reaktoren flækker atomer, og historien handler om at samle dem. Kvantefysik, Batteriet, Strøm og Begyndelsen kræver en forklaring for at være flotte. Molekyler, Det periodiske system og Ordbogen er bedst, når man selv trykker. Mars, Jupiter, Europa, Titan og Huygens tabte til Enceladus og Saturn.
+
+## Teknikken
+**Ja, skærmene kan hentes på forhånd og skiftes uden, at man ser en ventetid.** `hentSkærm(id)` i `js/skaerme.js` henter og bygger en skærm uden at åbne den. Målt i testbrowseren som tablet (1340 × 800, uden grafikkort, så tiderne siger kun noget om forholdet mellem stederne):
+
+| Sted | Længste ryk ved skiftet | Hentes, når det åbnes |
+|---|---|---|
+| Liv, Værkstedet | 0,06-0,14 s | intet efter forhåndshentning |
+| Stjerneovnen | 0,2-0,3 s | intet |
+| Supernova / ny stjerne / sort hul | 0,13 / 0,05 / 0,39 s | intet |
+| Saturn | 0,37 s | 5,2 MB |
+| Enceladus | klar til landing efter 4 s | 2,8 MB |
+| Jorden | 0,14-0,17 s | 4,9 MB |
+| Lys og farver | 1,1 s | 0,4 MB |
+| Ild, Gåderne | 0,2 s | 0-0,1 MB |
+| Hylden | 0,02-0,04 s | intet |
+
+- **Alle ni skærme på forhånd:** under 1 sekund på testmaskinen (0,8 s, uden ventetiden på nettet) og ca. 5-6 MB. Hele turen henter ca. 17-20 MB på tablet, det meste til Saturn, Enceladus og Jorden. De ligger sent i turen, så de kan hentes, mens de første scener kører. Det er en af grundene til, at turen begynder med lyset og ikke med Jorden.
+- **Det, der ikke kan gøres på forhånd:** Fænomenerne i Kosmos og Solsystemet bygges først, når de vælges, og nye shadere giver et ryk. På Tab A11 er der før målt 107 ms ved supernovaen og 50-164 ms ved det sorte hul.
+- **Overgangen, der skjuler det:** Det sidste billede fryses i en kopi oven på scenen, og kopien zoomer og toner med CSS, mens den næste scene bygges bagved. Først når den er klar, toner kopien væk. **Prøvet:** Kopien virker, når den tages lige efter en tegning (ellers er den sort), og `location.replace` skifter skærm uden at fylde browserens tilbage-knap. At det ser glat ud på Tab A11, er ikke prøvet.
+- **Hukommelsen:** Teksturerne nåede højst 83 MB i min måling, uden Enceladus. Stå på månerne har før målt op til 118 MB på Tab A11. Budgettet er 350 MB. Et sted i Kosmos og Solsystemet frigiver sine billeder, når man går videre. Filerne skal derfor hentes på forhånd, men ikke lægges i grafikkortet.
+- **Forløb-klodsen kan ikke bruges.** Den hører til én skærm, stopper ved et skærmskift og bygger på handlinger og gæt. Turen får sin egen lille motor (`js/introtur.js` og `js/data/introtur.js`) og bruger klodsens udseende.
+- **Pas på:** (1) Delenes egne ture og guider starter af sig selv første gang og skal holdes væk. (2) Turen må ikke give ✓, stjerner eller "set". (3) Undertrinnet Høj skal holdes fra på tabletten, for skiftet gav ryk. Det nulstilles ved hvert skærmskift. (4) Med "reducer bevægelse" står scenerne stille og toner. (5) Skærmen må ikke slukke undervejs.
+
+**Regler, den bryder med vilje:** "Gør før læs" (Retningen) og "hvert trin har en handling" (Stilguiden). Det er en film, ikke en tur, og den siger det med navnet og "Hvor vil du hen?" til sidst.
+
+## Løft, i rækkefølge efter hvor meget turen vinder
+| Nr. | Hvad | Hvordan | Status |
+|---|---|---|---|
+| 1 | Supernovaens sky | **Ikke Blender.** Gas og støv laves bedst i en shader. Egen session | Ny |
+| 2 | Bordet under stearinlyset | Blender. Turens første billede | I kø: Ilds bord ([prompten](prompt-ild-blender-1.md)) |
+| 3 | Hylden med bøger | Blender: træ, læder og guld, der står stille. Den ene bog, der åbner sig, i koden. Højst 0,6 MB | Ny |
+
+**Kun nr. 2 og 3 er Blender-opgaver.** Lysbordet er allerede fra Blender og ser rigtig godt ud (12). Huygens-sonden er vurderet i den nye udgave: Den er flot tæt på, men lille og alene i en orange dis, så den er ikke med. Nej til cellen, DNA'et, atomet, stjernen, det sorte hul og kloderne, efter [listen](erfaringer/blender.md).
+
+## Byggetrin (én PR og én session hver)
+1. **Motoren og den korte udgave.** Overgangen, hentningen på forhånd, teksterne, knapperne og de syv scener i den korte udgave, på et eget link. **Den kan vises for familien.**
+2. **Vejen ind og stjernerne:** scenerne 2, 3, 5, 8 (i fuld længde) og 9, og carbon-øjeblikket i 6.
+3. **Resten:** scenerne 10, 12, 13 og 14 og "Hvor vil du hen?".
+4. **Finpudsning:** jeres måling på Tab A11, tempoet, de små lyde og "reducer bevægelse".
+
+Løftene kan laves bagefter eller samtidig. Turen viser dem af sig selv, når de er hos alle.
+
+## Fakta
+| Påstand | Kilde |
+|---|---|
+| Kroppens hydrogen er fra Big Bang. Carbon og oxygen er lavet i stjerner | [NASA](https://science.nasa.gov/image-article/apod-2026-september-14-where-your-elements-came-from/), [Chandra](https://www.chandra.harvard.edu/chemistry/) |
+| Hydrogen er ca. 9,5 % af kroppens vægt, så ca. 9 ud af 10 kilo er fra stjerner | [Natural History Museum](https://nhm.ac.uk/discover/are-we-really-made-of-stardust.html), og ca. 7 kg i `js/data/grundstoflag.js` |
+| Carbon laves af helium i røde kæmper | [NASA](https://imagine.gsfc.nasa.gov/educators/lessons/xray_spectra/background-lifecycles.html), [NASA om stjernetyper](https://science.nasa.gov/universe/stars/types/) |
+| Carbon kommer både fra stjerner som Solen og fra kæmpestjerner. Fordelingen er usikker | [arXiv 2511.20752](https://arxiv.org/pdf/2511.20752) |
+| Stearin og kroppen har begge carbon, hydrogen og oxygen | [fakta-ild.md](fakta-ild.md) (stearinsyre, C₁₈H₃₆O₂) |
+| Enceladus' fontæner kommer fra et hav under isen | [fakta-maaner-liv.md](fakta-maaner-liv.md) |
+
+Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`.
+
+**Fælder:**
+- **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.
+- **Stjernen i 6 må ikke hedde Solen.** Solen laver ikke carbon endnu.
+- **7 må ikke sige, at al carbon kommer fra eksplosioner.** Meget af det blæses roligt ud fra mindre stjerner.
+- **12 viser hydrogen i et rør,** ikke lys fra en rigtig stjerne.
+
+## Spørgsmål til jer
+1. **Skal turen begynde med stearinlyset og spørgsmålet, og først sige "Du er lavet af stjerner" til sidst?** Anbefaling: ja. Ellers kan sætningen stå som titel fra starten.
+2. **Skal teksterne stå på skærmen, når du selv fortæller?** Anbefaling: ja, med en knap, der skjuler dem.
+3. **Musik?** Jeres regel er ingen baggrundsmusik. Anbefaling: kun de små lyde nu, og tag musikken op igen, når den bliver trailer.
+4. **Hvornår skal supernovaen og hylden løftes?** Anbefaling: byg PR 1 først, og løft så supernovaen og derefter hylden.
+5. **Hvor skal turen startes?** Anbefaling: fra et eget link, til I har set den, og derefter også fra forsiden.

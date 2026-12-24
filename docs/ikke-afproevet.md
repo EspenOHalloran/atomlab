@@ -380,21 +380,17 @@
   - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange.
   - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
   - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
-- **70. Bordet fra Blender i Lys og farver (Tab A11, ca. 5 min):** *Status prøve. Kun med adressen, til I har valgt. Se først billedet [lysbord.jpg](blender-proeve/lysbord.jpg) og [dommen](plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026).*
-  - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal&lysbord=blender#lys. Den, alle får i dag: https://espenohalloran.github.io/atomlab/?maal#lys.
-  - *Gør i begge:* Gå ind i laboratoriet. Tryk "Nulstil" i måleren, træk en ske med salt hen i flammen og tilbage i 10 s, og træk lampen og røret frem og tilbage foran sprækken i 10 s. Drej bordet rundt i 10 s. Tryk "Kopiér".
-  - *Se efter:* Er regnbuen og stregerne lige så lette at se? Kan man se skeerne mod det mørke træ? Hakker det, mens I trækker? Hvor længe står der "Henter bordet …" første gang?
-  - *Godt nok:* Billeder/s er næsten de samme i de to udgaver, også mens I trækker. Svar "ja" eller "nej" til, om den nye skal være den, alle får.
 - **73. Forsiden til Bohrs bog (Tab A11 og telefonen, ca. 3 min):** *Status prøve. Kun forsiden er lavet, turen kommer i de næste trin.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom" (1913).
   - *Gør:* Se på hylden på langs og på højkant. Åbn bogen, og læs siden. Tryk også på Lehmanns grå ryg.
   - *Se efter:* Er de otte omslag blevet for smalle på tabletten på langs? Kan navnene læses? Ligner den grønblå ryg for meget Rømers grønne eller Ørsteds blågrå?
   - *Spørg bagefter:* Hvad var der galt med atomet? (Det burde falde sammen.)
   - *Godt nok:* Alle titler og navne kan læses, og siden giver lyst til at vide, hvordan det går.
-- **75. Bohrs tur, gåden og uenigheden med Einstein (Tab A11 begge veje og telefonen, ca. 13 min, med jeres søn, uden hjælp):** *Status prøve. Turen, gåden "Stjernens streger" og "Vennen, der sagde nej" er lavet. Spillet "Svarsedlerne" kommer i det næste byggetrin.*
+- **75. Bohrs tur, gåden og uenigheden med Einstein (Tab A11 begge veje og telefonen, ca. 18 min, med jeres søn, uden hjælp):** *Status prøve. Turen, gåden "Stjernens streger", "Vennen, der sagde nej" og spillet "Svarsedlerne" er lavet.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom", "Begynd".
   - *Gåden (side 3):* Træk hydrogens bånd op på stjernens, og find atomet. Ser han selv, at to streger er tilbage? Prøver han alle tre atomer? Finder han luppen? *Spørg:* Hvem havde lavet stregerne? (Helium, der mangler en elektron.)
   - *Vennen, der sagde nej (side 4):* Tryk på alle fire årstal, og prøv det, man kan i hver tegning. Vælg så, hvem du holder med. Trykker han på selve tegningerne? Når han at se, at striberne forsvinder i 1927? Er der for meget tekst ved 1930? *Spørg:* Hvad var de uenige om? (Om kvantefysikken fortæller det hele.) Troede Einstein, at den gav forkerte svar? (Nej.)
+  - *Svarsedlerne (side 5):* Tryk "Prøv legen", og udfyld sedlen. Prøv mindst tre sedler, se alle otte, og spørg så lyspartiklerne. Føles regel 1 som en regel i en leg? Prøver han sedler eller trykker han bare igennem? Ser han, at måleren falder under stregen, og hvad siger han, når den knækker? *Spørg:* Hvorfor kan I ikke komme under 1 ud af 3? (Tre spørgsmål og kun to svar, så to er altid ens.) Hvem fik ret, Bohr eller Einstein? (Ingen af dem i det hele.)
   - *Gør:* Tag turen. Vælg så "Leg med reglerne", læg "Bestemte ringe" på, og prøv de fire hop. Vælg "Faldet", og slip elektronen langt ude og tæt på med fingeren.
   - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Trækker han kortene eller trykker han på dem, og prøver han alle tre? Ser han, at stregerne står lige under de rigtige? Finder han selv ud af, at lyset begynder et andet sted, når elektronen slippes tæt på?
   - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)

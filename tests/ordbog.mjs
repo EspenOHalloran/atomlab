@@ -44,6 +44,7 @@ for (const [id, l] of Object.entries(LINKS)) {
     const navn = l.gaa[0].split(':')[1];
     let tekst = '';
     const stier = l.gaa[0].startsWith('gaader:') ? ['../js/data/gaader.js']
+      : l.gaa[0].startsWith('opdagelser:') ? [`../js/data/opdagelser/${navn}.js`] // et opslag i en bog (Bohrs "Svarsedlerne", B6)
       : l.gaa[0] === 'kvante:bakke' ? ['../js/data/kvante-bakke.js'] // bakken i Kvantefysik (B2)
       : l.gaa[0] === 'kvante:toner' ? ['../js/data/kvante-toner.js', '../js/data/forloeb/kvante-toner.js'] // tonerne i Kvantefysik (T3)
       : l.gaa[0].startsWith('kvante:') ? ['../js/data/kvante.js'] // bænken i Kvantefysik (fx kvante:lys)

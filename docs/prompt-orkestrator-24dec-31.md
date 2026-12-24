@@ -1,0 +1,46 @@
+# Prompt: Orkestrator, 24. december 2026 (31)
+
+*Skrevet af orkestrator (30), session_01VDmQu883GJMnduof8NBj73 (led 7 af 8), 24. december 2026 kl. ca. 08.50 dansk tid. **Model: Opus. Effort: medium.** Afløser [prompt-orkestrator-24dec-30.md](prompt-orkestrator-24dec-30.md).*
+
+Navngiv chatten "Orkestrator · 24. december (31)". **Brugeren skal selv starte denne session,** så tællingen begynder forfra (led 8 kan ikke bestille tjek eller starte sessioner). Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4 og 6 og linjerne "Kører" og "Først i køen" i [orkestrator-status.md](orkestrator-status.md) (med `grep` og `cut`). Orkestratoren bygger ikke selv.
+
+## Gør dette først
+1. `list_sessions` (limit 8) og `git log origin/main --oneline -12`, og sammenlign med listerne her. Status kan være nyere end denne fil.
+2. Tjek med `get_session` uden id, at `lineage.depth` er under 8. Bestil så dine tjek med `send_later`: ét højst 50 minutter frem og to sikkerhedstjek 5 og 35 minutter efter den næste nulstilling (`rate_limit_info.resetsAt` på en kørende session. Den næste var kl. 10.50 UTC).
+3. Skriv til (30), at tjekkene er bestilt, og send de kørende sessioner dit id. Så sletter (30) sine tjek og arkiverer sig selv.
+
+## Brugerens ord (gælder, og skal med i prompten til den næste)
+- **Introturen, 24. december:** "Hvis jeg gerne vil vise atomlab til min familie og måske generelt lave en intro-rundtur der viser noget fra alle dele af atomlab. Gerne de mest imponerende steder." "Den skal på sigt kunne fungere som en trailer eller teaser for alle nye. Men det er ok at den første udgave er lavet til mig og min familie. Er der nogle steder der skal løftes med blender, så gør vi det." "Ja, start drejebogen med 'Du er lavet af stjerner'".
+- **24. december:** Lysbordet og Huygens-sonden kører glat på Tab A11 og skal gives til alle.
+- **23. december, om natten:** "Jeg regner med at du kører hele natten og træffer eventuelle blokerende beslutninger. Giv også denne besked til efterfølgende orkestratorer." Grænserne står i [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2.
+- **"Der skal bygges indtil ugegrænsen nås".** Hold tre sessioner i gang. Ugegrænsen nulstilles 24. december kl. 22.00.
+- **Ny 3D:** "Fra nu af skal al nu 3d vurderes om det med fordel kunne laves i blender. Du vurderer." ([listen](erfaringer/blender.md)).
+- **Artefaktet "AtomLab Overblik"** opdateres kun, når brugeren beder om det, og er opdateret til og med #968. Det er offentligt, så skriv intet privat i det.
+- **Spørgsmål:** ét ad gangen med anbefalingen først, med `WrapUp` og knapper.
+
+## Kører (kl. ca. 08.50)
+- **Solsystemet · Stå i Danmark:** session_01VDmQu9e5pf6u91evqEEMYi, `claude/aarstider-danmark-2`. Alt er pushet, og den venter på sine sidste tests før PR.
+- **Måner · Huygens-sonden til alle:** session_01VDmQuASkiNCzZb3g6TAHQB, `claude/huygens-blender-3`. Er bedt om også at tjekke turen på et langsomt net.
+- **Forløb · Introturen, drejebogen:** session_01VDmQuAcrRr45nNokb5yYvi, `claude/introtur-drejebog`, [prompten](prompt-introtur-1.md). Når den er færdig: Vis det samlede billede fra `docs/introtur/`, de vigtigste valg og Blender-listen i chatten, og stil spørgsmålene ét ad gangen. **Byg ikke før brugerens go.**
+
+## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
+1. **Ilds bord fra Blender, session 2:** `docs/prompt-ild-blender-2.md` på grenen `claude/ild-blender` (ikke i main), Opus, xhigh. Nr. 80. Sig til sessionen, at erfaringerne om langsomt net fra #975 og Huygens (3) også kan gælde her: Er selve modulet (`import()`) langsomt og ikke kun `.glb`-filen, skal nødløsningen også komme. Bagefter skal brugeren se billederne og vælge, om alle skal have det.
+2. **Bohr B7** ([prompten](prompt-bohr-8.md), Opus, high), og så B8. Den kan få brug for et domæne: Bed om det med `update_environment`, når brugeren er til stede.
+3. **Jorden tæt på Mars**, når Stå i Danmark er merget: se [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
+4. **Introturens byggetrin og Blender-løft**, når brugeren har sagt go til drejebogen. De går foran resten af køen.
+5. **Millers glasopstilling** (Blender), når Ilds bord er merget. Prompten findes ikke. Den kræver kildetjek og en kort drejebog først.
+6. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel.
+7. **Nødløsningen, når modulet er langsomt:** `js/kvante/baenk.js`, `js/lys/bord.js` og bordet i `js/strom/` henter måske modulet med `import()`, før uret i `js/blender/hent.js` starter, så den gamle model aldrig kommer frem på et langsomt net. Set i koden af Huygens-sessionen (de to første), ikke afprøvet. Ret det som `MODUL_S` i Huygens, helst ét sted i `js/blender/hent.js`, men ikke samtidig med Ilds bord. Lille opgave, Opus, high.
+8. **Småting og kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom, også den lyse ramme ved turenes slutkort og nr. 71, der står to gange i [ikke-afproevet.md](ikke-afproevet.md).
+- **Prøvelisten:** Næste ledige nummer er 81.
+
+## Spørgsmål til brugeren (må ikke besvares af orkestratoren)
+1. Spørgsmålene i introturens drejebog, når den er klar.
+2. **To lukkede domæner** (haster ikke): `nbarchive.ku.dk` og `www.marxists.org`.
+
+## Husk
+- PR og merge i to adskilte kald, og vent et par sekunder efter et push (ellers svarer GitHub 405). Afvises noget, så gå ikke uden om det.
+- Før en session arkiveres: PR'en er merget (eller grenen er pushet til en næste session), og `unpushed_work` er false. Grenen `claude/forsiden-b-skitse` merges ikke, og `claude/aarstider-danmark-1` og `claude/ild-blender` må ikke slettes.
+- En session over 200.000 tokens, der har stået stille i over en time: ny session fra dens gren.
+- Kør aldrig `node tests/koer-alle.mjs --help`: Den starter hele samlingen.
+- Klokkeslæt til brugeren er dansk tid (UTC+1).
