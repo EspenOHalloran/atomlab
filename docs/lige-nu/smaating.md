@@ -2,11 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Forsiden B, PR 2).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ustabile tests 3).*
 
-**Senest lavet (24. december 2026): Forsiden B, PR 2 "Ture"** (jeres go 23. december, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Forslag B er dermed bygget færdigt. Turenes 32 billeder (også Årstiderne og Bohr) er taget igen eller beskåret, så de ligner de andre runde vinduer og ingen tekst har (Jupiter er hel og klar igen). "Overrask mig" glider forbi og bremser, og kanten lyser kort op, når den lander. Ordene i Bibliotekets baggrund toner ud, før de når logoet. Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md), og koden i [menu.md](../kode/menu.md).
+**Senest lavet (24. december 2026): Ustabile tests 3** (`strom`, `maaner-underisen`, bøgernes `dt` og `--ændret`). `maaner-underisen` fandt en rigtig fejl i "Under isen", trin 3: Med tiden på pause kom Så om de over 100 fontæner, uden at fontænerne kom frem. Nu kommer de altid før Så. `strom` målte navnene, før bordet var hentet, så det var testen. Bøgernes `dt` er mindst 0. En ændring i én turs tekster vælger nu 5-8 tests i stedet for 87. Begge fejl er fremkaldt med samme symptom, men de to oprindelige kørsler kan ikke ses igen, så at det var dét, der skete, er meget sandsynligt og ikke bevist. Forklaringen står i [tests under belastning](../erfaringer/tests-under-belastning-3.md), de gamle punkter i [historikken](../arkiv/historik/smaating.md).
 
-**Forsiden, næste:** jeres prøve (nr. 71).
+**Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
 **Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 
