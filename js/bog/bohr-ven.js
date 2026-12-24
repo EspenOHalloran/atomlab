@@ -111,8 +111,8 @@ export function lavVen(felt, { rolig = false, tekster: T, påVidere = null } = {
     } else if (her === 'valg') {
       const s = V.svar.find((x) => x.id === valg);
       ord.innerHTML = `<p>${esc(V.tekst)}</p><p class="bv-linje">${esc(V.spørg)}</p>`
-        + `<div class="bv-valg" role="group" aria-label="${esc(V.spørg)}">${V.svar.map((x) => `<button class="knap bv-gør-knap" data-valg="${x.id}" aria-pressed="${x.id === valg}">${esc(x.tekst)}</button>`).join('')}</div>`
-        + `<p class="bv-svaret">${esc(s?.linje ?? '')} <span>${esc(V.lille)}</span></p><div class="bv-knapper">${påVidere ? `<button class="knap bv-videre${s ? ' vigtig' : ''}" data-videre>${esc(V.videre)} ›</button>` : ''}<button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button></div>`;
+        + `<div class="bv-knapper"><div class="bv-valg" role="group" aria-label="${esc(V.spørg)}">${V.svar.map((x) => `<button class="knap bv-gør-knap" data-valg="${x.id}" aria-pressed="${x.id === valg}">${esc(x.tekst)}</button>`).join('')}</div>${påVidere ? `<button class="knap bv-videre${s ? ' vigtig' : ''}" data-videre>${esc(V.videre)} ›</button>` : ''}</div>`
+        + `<p class="bv-svaret">${esc(s?.linje ?? '')} <span>${esc(V.lille)}</span></p><button class="hvorfor bv-spørg" aria-expanded="false">${esc(V.hvorfor.spørgsmål)}</button>`;
     } else {
       const a = år(her), klar = færdig(her), t = a.tanker?.find((x) => x.id === tanke);
       const knapper = a.tanker ? a.tanker.map((x) => `<button class="knap bv-gør-knap" data-tanke="${x.id}" aria-pressed="${x.id === tanke}">${esc(x.knap)}</button>`).join('')

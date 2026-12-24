@@ -50,12 +50,14 @@ function rum(side, T) {
   const hår = side
     ? '<path d="M-17 -2C-19 -21 -6 -26 3 -24C16 -23 20 -12 17 0C14 -9 8 -13 -2 -13C-9 -13 -14 -9 -17 -2Z" class="sl-fyldt"/><path d="M17 -2C22 6 20 14 18 18M-17 -2C-22 6 -20 14 -18 18" class="sl-tyk"/>'
     : '<path d="M-17 -3C-20 -20 -8 -27 2 -25L-1 -21C8 -26 19 -19 17 -3C14 -10 10 -14 3 -14L-3 -11L-6 -14C-12 -13 -15 -9 -17 -3Z" class="sl-fyldt"/>';
+  // I del 2 står svaret på en plade ude ved siden af filteret, for boblen peger på vennens mund
+  const plade = `<rect class="sl-plade" x="${spejl(48) - 25}" y="76" width="50" height="32" rx="6"/>`;
   return `<g class="sl-rum" data-side="${side}"><rect class="sl-væg" x="${x}" y="8" width="142" height="142" rx="2"/>
     <g class="sl-spm"><path d="M${spejl(56)} 8V18"/><rect class="sl-kort" x="${spejl(56) - 19}" y="18" width="38" height="36" rx="3"/><g class="sl-spm-figur"></g><text class="sl-spm-ukendt" x="${spejl(56)}" y="44">?</text></g>
     <g class="sl-ven"><g transform="translate(${spejl(56)} 96)"><path class="sl-krop" d="M-32 47C-32 28 -20 21 0 21C20 21 32 28 32 47Z"/><path d="M-6 16V22M6 16V22"/><circle class="sl-hoved" r="17.5"/>${hår}<circle class="sl-fyldt" cx="-6" cy="0" r="1.5"/><circle class="sl-fyldt" cx="6" cy="0" r="1.5"/><path d="M-5 7Q0 11 5 7"/></g>
-      <path class="sl-tyk" d="M${x + 6} 143H${x + 136}"/><rect class="sl-lap" x="${spejl(108) - 15}" y="130" width="30" height="12" rx="1" transform="rotate(${side ? 5 : -5} ${spejl(108)} 137)"/><text class="sl-hvem" x="${side ? 388 : 12}" y="24" text-anchor="${side ? 'end' : 'start'}">${esc(side ? T.ven : T.dig)}</text></g>
+      <path class="sl-tyk" d="M${x + 6} 143H${x + 136}"/><rect class="sl-lap" x="${spejl(108) - 15}" y="130" width="30" height="12" rx="1" transform="rotate(${side ? 5 : -5} ${spejl(108)} 137)"/><text class="sl-hvem" x="${side ? 262 : 138}" y="29">${esc(side ? T.ven : T.dig)}</text></g>
     <g class="sl-filter"><g class="sl-skive" style="transform-origin:${spejl(116)}px 92px"><circle cx="${spejl(116)}" cy="92" r="21"/>${[-12, -6, 0, 6, 12].map((u) => `<path d="M${spejl(116) + u} ${(92 - Math.sqrt(400 - u * u)).toFixed(1)}V${(92 + Math.sqrt(400 - u * u)).toFixed(1)}"/>`).join('')}</g></g>
-    <g class="sl-svar"><path class="sl-boble" d="${side ? 'M300 62H262A7 7 0 0 0 255 69V85A7 7 0 0 0 262 92H292L313 99L304 88V69A7 7 0 0 0 297 62' : 'M100 62H138A7 7 0 0 1 145 69V85A7 7 0 0 1 138 92H108L87 99L96 88V69A7 7 0 0 1 103 62'}Z"/><text x="${spejl(120)}" y="83"></text></g></g>`;
+    <g class="sl-svar"><path class="sl-boble" d="${side ? 'M300 62H262A7 7 0 0 0 255 69V85A7 7 0 0 0 262 92H292L313 99L304 88V69A7 7 0 0 0 297 62' : 'M100 62H138A7 7 0 0 1 145 69V85A7 7 0 0 1 138 92H108L87 99L96 88V69A7 7 0 0 1 103 62'}Z"/>${plade}<text class="sl-svar-ven" x="${spejl(120)}" y="83"></text><text class="sl-svar-lys" x="${spejl(48)}" y="98.5"></text></g></g>`;
 }
 
 export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.random } = {}) {
@@ -65,29 +67,30 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
   let prøvet = []; // nøglerne til de sedler, man selv har prøvet
   let alle = false; // alle otte sedler er fremme
   let linje = '', travl = false; // en prøve er i gang
-  let forsøg = null, sender = false, kø = 0, fart = FART[0], sendt = 0, fly = [], nr = 0, vistTid = 0, færdig = false, målt = null;
+  let forsøg = null, sender = false, kø = 0, fart = FART[0], sendt = 0, fly = [], nr = 0, vistSiden = 0, færdig = false, målt = null;
   let plan = [], levende = true, ramme = 0, sidst = 0;
   const rytme = lavRytme();
 
   felt.classList.add('tg-felt');
-  felt.innerHTML = `<div class="sl${rolig ? ' sl-rolig' : ''}" data-del="1" hidden><div class="sl-scene"><svg viewBox="0 0 400 210" role="img"><defs><radialGradient id="slGlød"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.22" stop-color="#ffdf6b"/><stop offset="0.55" stop-color="#ffb52e" stop-opacity="0.35"/><stop offset="1" stop-color="#ff9d00" stop-opacity="0"/></radialGradient></defs>
+  felt.innerHTML = `<div class="sl${rolig ? ' sl-rolig' : ''}" data-del="1" hidden><div class="sl-scene"><svg viewBox="0 0 400 210" role="img"><defs><radialGradient id="slGlød"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.22" stop-color="#ffdf6b"/><stop offset="0.55" stop-color="#ffb52e" stop-opacity="0.35"/><stop offset="1" stop-color="#ff9d00" stop-opacity="0"/></radialGradient><linearGradient id="slStråle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e" stop-opacity="0"/><stop offset="0.42" stop-color="#ffd257" stop-opacity="0.55"/><stop offset="0.5" stop-color="#fffbe6"/><stop offset="0.58" stop-color="#ffd257" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></linearGradient></defs>
     <rect class="sl-nat" x="0" y="2" width="400" height="206" rx="6"/>${rum(0, S)}${rum(1, S)}
     <g class="sl-mur"><path d="M148 8V150M252 8V150"/></g><g class="sl-kilde"><circle class="sl-kilde-glød" cx="200" cy="92" r="34"/><path d="M200 74L206 86L218 92L206 98L200 110L194 98L182 92L194 86Z"/><text x="200" y="134">${esc(S.kilde)}</text></g>
-    <g class="sl-lys-lag">${Array.from({ length: PULJE * 2 }, () => '<circle class="sl-foton" r="11" visibility="hidden"/>').join('')}</g>
+    <g class="sl-lys-lag"><rect class="sl-straale" x="108" y="77" width="184" height="30" rx="15" opacity="0"/>${Array.from({ length: PULJE * 2 }, () => '<circle class="sl-foton" r="11" visibility="hidden"/>').join('')}</g>
     <text class="sl-dom" x="200" y="40"></text>
     <g class="sl-taelling">${PAR.map(([a, b], i) => `<g data-par="${i}"><rect x="${56 + i * 100}" y="162" width="88" height="36" rx="5"/>${figur(a, 76 + i * 100, 180, 8)}${figur(b, 124 + i * 100, 180, 8)}<text x="${100 + i * 100}" y="187"></text></g>`).join('')}</g></svg>
     <p class="sl-stempel" hidden>${esc(U.stempel)}</p></div>
     <div class="sl-midt"><div class="sl-seddel"><span class="sl-seddel-navn">${esc(D1.seddel)}</span>${SPØRGSMÅL.map((q, i) => `<button class="sl-felt" data-felt="${i}"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">${figur(i, 16, 16, 11)}</svg><b>?</b></button>`).join('')}</div>
       <div class="sl-tal" hidden>${['samme', 'forskellige'].map((x) => `<p class="sl-tal-${x}"><span>${esc(D2.tæller[x])}</span><b></b><i></i></p>`).join('')}</div></div>
     <div class="sl-ord" aria-live="polite"></div>
-    <div class="sl-maaler" role="img"><p class="sl-m-titel">${esc(M.titel)}<small>${esc(M.under)}</small></p><div class="sl-m-felt"><div class="sl-under"><span>${esc(M.mål)}<br>↓</span></div>
+    <div class="sl-maaler" role="img"><p class="sl-m-titel">${esc(M.titel)}<small>${esc(M.under)}</small></p><div class="sl-m-felt"><div class="sl-under"><span>${esc(M.mål)}<br><b>↓</b></span></div>
       ${[[1, 1, ''], [1 / 2, 2, 'zoom'], [1 / 4, 4, 'svar'], [1 / 5, 5, 'zoom'], [1 / 10, 10, 'zoom']].map(([p, n, k]) => `<div class="sl-hak ${k}" data-p="${p}"><span>${esc(M.hak[n])}</span></div>`).join('')}
       <div class="sl-streg" data-p="${GRÆNSE}"><span>${esc(M.hak[3])}</span><i></i><i></i><i></i><i></i></div>
       <div class="sl-hylde" data-hylde="3" data-p="1"></div><div class="sl-hylde" data-hylde="1" data-p="${GRÆNSE}"></div>
       <div class="sl-viser" hidden></div><div class="sl-taage" hidden><i></i></div></div></div></div>`;
   const $ = (v) => felt.querySelector(v), $$ = (v) => [...felt.querySelectorAll(v)];
   const boks = $('.sl'), svg = $('.sl-scene svg'), ord = $('.sl-ord'), måler = $('.sl-maaler'), tåge = $('.sl-taage'), viser = $('.sl-viser');
-  const fotoner = $$('.sl-foton');
+  const fotoner = $$('.sl-foton'), stråle = $('.sl-straale');
+  let stråler = 0; // 0-1: hvor meget lyset er blevet til en stråle
 
   // ---------- Måleren ----------
   const plads = (p) => { const [a, b] = OMRÅDE[del >= 2 ? 2 : 1]; return ((p - a) / (b - a)) * 100; };
@@ -123,7 +126,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     if (spm !== null) g.querySelector('.sl-skive').style.transform = `rotate(${SPØRGSMÅL[spm].vinkel}deg)`;
     g.classList.toggle('svarer', svar !== null);
     g.classList.toggle('ja', svar === true);
-    g.querySelector('.sl-svar text').textContent = svar === null ? '' : svar ? T.svar.ja : T.svar.nej;
+    for (const t of g.querySelectorAll('.sl-svar text')) t.textContent = svar === null ? '' : svar ? T.svar.ja : T.svar.nej;
   }
   function visPar(a, b, svar) {
     visRum(0, a, svar[0]);
@@ -152,14 +155,14 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
         + (prøvet.length ? `<div class="sl-knapper">${knap('alle', D1.knap, prøvet.length > 2 ? 'vigtig' : '')}</div>` : '');
     } else if (del === 2 && færdig) {
       const f = forsøg.tal;
-      t = `<p class="sl-stor">${esc(U.tekst(f.ens, f.forskellige))}</p><p>${esc(U.navn)}</p><p class="sl-lille-tekst">${esc(U.ærligt)}</p><div class="sl-knapper">${knap('betyder', U.videre, 'vigtig')}${knap('send', U.igen)}</div>`;
+      t = `<p class="sl-stor">${esc(U.tekst(f.ens, f.forskellige))}</p><p>${esc(U.navn)}</p><div class="sl-knapper">${knap('betyder', U.videre, 'vigtig')}${knap('send', U.igen)}</div>`;
     } else if (del === 2 && forsøg) {
       t = `<p class="sl-stor">${esc(linje)}</p>`;
     } else if (del === 2) {
       t = `${D2.tekst.map((x) => `<p>${esc(x)}</p>`).join('')}<p class="sl-lille-tekst">${esc(D2.lille)}</p><div class="sl-knapper">${knap('send', D2.knap, 'sl-handling')}</div>`;
     } else if (del === 3) {
       const h = holderMed();
-      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}${pille(U.hvorfor)}<div class="sl-knapper">${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
+      t = `<p class="sl-stor">${esc(U.betyder)}</p><p>${esc(U.forsøg)}</p>${h ? `<p class="sl-holdt">${esc(U.holdt[h])}</p>` : ''}<p class="sl-lille-tekst">${esc(U.ærligt)}</p>${pille(U.hvorfor)}<div class="sl-knapper">${knap('send', U.igen)}${knap('forfra', U.forfra)}</div>`;
     }
     const havde = ord.contains(document.activeElement);
     if (ord.innerHTML !== t) ord.innerHTML = t;
@@ -217,6 +220,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
       viser.style.bottom = `${plads(n / 3).toFixed(2)}%`;
       viser.dataset.p = n / 3;
       linje = kendt ? D1.linjer.igen : n === 3 ? D1.linjer.tre : D1.linjer.en;
+      boks.classList.add('prøvet');
       stilMåler();
       visOrd();
     });
@@ -259,7 +263,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     if (del !== 2) return;
     lukHvorfor();
     forsøg = lavForsøg(tilfældig);
-    sender = true; færdig = false; kø = 1; fart = FART[0]; sendt = 0; vistTid = 0; nr = 0; plan = [];
+    sender = true; færdig = false; kø = 1; fart = FART[0]; sendt = 0; vistSiden = 0; nr = 0; plan = [];
     for (const f of fly) skjul(f);
     fly = [];
     målt = null;
@@ -292,7 +296,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     nr = (nr + 1) % PULJE;
     const hurtig = Math.min(1, fart / 20), stille = sendt < LANGSOMME;
     if (stille) { visRum(0, null); visRum(1, null); $('.sl-dom').textContent = ''; }
-    fly.push({ k, t: 0, tid: FLYV[0] + (FLYV[1] - FLYV[0]) * hurtig, y: stille ? 0 : Math.sin(sendt * 2.4) * 9 * hurtig, stille });
+    fly.push({ k, t: 0, tid: FLYV[0] + (FLYV[1] - FLYV[0]) * hurtig, y: stille ? 0 : Math.sin(sendt * 2.4) * 13 * hurtig, stille });
     sendt++;
   }
   function ankommet(f) {
@@ -300,12 +304,10 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     if (færdig) return;
     // Spørgsmålet bliver først trukket nu, mens lyset er på vej, så det ikke kan kende det på forhånd
     const r = forsøg.næste();
-    vistTid += f.tid;
     if (f.stille || vistSiden > 0.34) { visPar(r.a, r.b, r.svar); vistSiden = 0; if (!rolig) lyd.tik(); }
-    if (f.stille) { skrivTal(); }
+    if (f.stille) skrivTal();
     if (forsøg.slut()) slut();
   }
-  let vistSiden = 0;
   function slut() {
     færdig = true;
     sender = false;
@@ -347,13 +349,16 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
           k.setAttribute('transform', `translate(${(200 + (i ? 1 : -1) * 84 * u).toFixed(1)} ${(92 + f.y * u).toFixed(1)})`);
         });
       }
+      // Mange par i sekundet bliver til en stråle, og filtrene lyser op med den
+      stråler += ((sender ? Math.min(1, fart / 80) : 0) - stråler) * (1 - Math.exp(-dt * 4));
+      stråle.setAttribute('opacity', (stråler * 0.85).toFixed(3));
+      boks.style.setProperty('--sl-lys', stråler.toFixed(3));
       const nåede = fly.filter((f) => f.t >= f.tid);
       fly = fly.filter((f) => f.t < f.tid);
       for (const f of nåede) ankommet(f);
       // Måleren glider hen mod målingen, så den ikke ryster for hvert par
       const mål = { p: forsøg.bud(), u: forsøg.usikkerhed() }, g = 1 - Math.exp(-dt * 7);
       if (!målt) målt = mål;
-      else if (!færdig) målt = { p: målt.p + (mål.p - målt.p) * g, u: målt.u + (mål.u - målt.u) * g };
       else målt = { p: målt.p + (mål.p - målt.p) * g, u: målt.u + (mål.u - målt.u) * g };
       stilTåge();
       if (!færdig && rytme(dt)) {
@@ -362,7 +367,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
         sig(sendt <= LANGSOMME ? D2.linjer.første : n < TAL_FRA * 2 ? D2.linjer.få : D2.linjer.flere);
       }
     }
-    return plan.length > 0 || (del === 2 && forsøg && !rolig && (sender || fly.length > 0));
+    return plan.length > 0 || (del === 2 && forsøg && !rolig && (sender || fly.length > 0 || stråler > 0.01));
   }
   function billede(nu) {
     ramme = 0;
@@ -381,7 +386,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     seddel = [null, null, null]; prøvet = []; alle = false; linje = ''; travl = false; forsøg = null; færdig = false; sender = false; målt = null;
     for (const f of fly) skjul(f);
     fly = [];
-    boks.classList.remove('alle', 'knækket', 'færdig');
+    boks.classList.remove('alle', 'knækket', 'færdig', 'prøvet');
     boks.dataset.del = '1';
     svg.setAttribute('aria-label', S.alt1);
     $('.sl-stempel').hidden = true;

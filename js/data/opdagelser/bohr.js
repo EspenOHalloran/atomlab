@@ -256,7 +256,7 @@ export const SPIL = {
     alt1: 'To rum med en tyk mur imellem. Du sidder i det ene og din ven i det andet. Over hver af jer hænger et spørgsmål: en cirkel, en trekant eller en firkant.',
     alt2: 'De samme to rum, men mørke. Midt imellem bliver to lyspartikler lavet sammen. De flyver hver sin vej til et filter i hvert rum.',
   },
-  måler: { titel: 'Samme svar', under: 'ved to forskellige spørgsmål', mål: 'Kan I komme herned?', hak: { 1: '3 ud af 3', 2: '1 ud af 2', 3: '1 ud af 3', 4: '1 ud af 4', 5: '1 ud af 5', 10: '1 ud af 10' } },
+  måler: { titel: 'Samme svar', under: 'ved forskellige spørgsmål', mål: 'Kan I komme herned?', hak: { 1: '3 ud af 3', 2: '1 ud af 2', 3: '1 ud af 3', 4: '1 ud af 4', 5: '1 ud af 5', 10: '1 ud af 10' } },
   del1: {
     titel: 'Kan I aftale jer til det?',
     tekst: 'Du og en ven sidder i hver sit rum og kan ikke tale sammen. I får ét spørgsmål hver, cirkel, trekant eller firkant, og svarer ja eller nej.',
@@ -282,7 +282,7 @@ export const SPIL = {
     knap: 'Send 400 par',
     linjer: { første: 'Et par ad gangen. Hold øje med svarene.', få: 'Få par kan snyde. Den gule tåge viser, hvor usikker måleren er.', flere: 'Jo flere par, jo mindre kan tilfældet snyde.' },
     tæller: { samme: 'Samme spørgsmål', forskellige: 'Forskellige spørgsmål', par: 'par', svar: 'samme svar' },
-    altid: 'samme svar hver gang',
+    altid: 'altid samme svar',
   },
   slut: {
     stempel: 'Ingen seddel kan det her',
