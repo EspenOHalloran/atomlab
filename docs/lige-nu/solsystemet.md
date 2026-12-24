@@ -6,7 +6,7 @@
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
-**Næste i Årstiderne: B1 "Stå i Danmark" venter på jer.** Turen "Sommer til jul" (B2) er lavet (nr. 74). Stillbilledet af juni og december ligger i [drejebogen](../drejebog-staa-i-danmark.md), og intet er bygget ind. Siger I ja, startes [prompt-aarstider-5.md](../prompt-aarstider-5.md) (Opus, xhigh). Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke må slettes.
+**Næste i Årstiderne: B1 "Stå i Danmark", session 2** ([prompt-aarstider-5.md](../prompt-aarstider-5.md), Opus, xhigh). Jeres go 24. december 2026: "Ja stillbilleder er flot nok" ([drejebogen](../drejebog-staa-i-danmark.md)). Startes, når A4 er merget. Turen "Sommer til jul" (B2) er lavet (nr. 74). Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke må slettes.
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
 
