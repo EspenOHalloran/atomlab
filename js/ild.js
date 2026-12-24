@@ -1445,6 +1445,7 @@ export function testAdgang() {
     hane: () => ({ hane: bord.t.hane, mål: bord.t.haneMål }),
     // Ild 3, trin 4: gryden (låget, vandets dele, flammerne og kogepladen) og kortet med rådene
     gryde: () => ({ ...gryde.tilstand(), synlig: gryde.gruppe.visible, del: gryde.vandDel(), brænder: gryde.brænder() }),
+    låg: () => gryde.lægLåg(), // (til billederne: låget på, også uden for turen)
     råd: () => ($('ildRåd').hidden ? '' : $('ildRåd').textContent),
     vandglas: () => bord.t.vandglas,
     damp: () => bord.damp.levende(),
