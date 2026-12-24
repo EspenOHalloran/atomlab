@@ -231,7 +231,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** ta
 ## 16. Valgene
 *Byggeriet venter ikke på dem. Uden et svar gælder anbefalingen.*
 
-1. **Hvad skal bogen hedde?** Anbefaling: **"Stenen, der strålede for meget"**. Det er problemet, og det passer med spørgsmålet på ryggen. Eller: "Det usynlige spor".
+1. **Hvad skal bogen hedde?** Anbefaling: **"Stenen, der strålede for meget"**. Det er problemet, og det passer med spørgsmålet på ryggen. Eller: "Det usynlige spor". **Jeres svar 24. december 2026: "Go"** (givet til orkestratoren). Titlen er "Stenen, der strålede for meget".
 2. **Hvor meget skal faren fylde?** Anbefaling: **en fast del af siden om skuret**, lige efter det smukke lys, og ét spørgsmål i "Om Curie". Tonen er rolig og uden billeder af sår. Eller: en hel side for sig selv.
 3. **Skal hendes måler laves i 3D fra Blender?** Anbefaling: **nej, ikke nu.** Bøgerne er 2D, og trinnet handler om tallet. Eller: ja, som et "Gør det selv"-bord efter prøven (1-2 sessioner mere).
 4. **Skal krigen og røntgenvognene have deres egen side?** Anbefaling: **ja**, med spillet "Find splinten". Der er intet blod, kun en skygge på en plade. Eller: kun ét spørgsmål i "Om Curie", så bogen får seks sider.

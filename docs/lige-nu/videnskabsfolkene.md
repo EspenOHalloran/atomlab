@@ -21,7 +21,7 @@
 8. **Curie** (bog nr. 5) har jeres go (23. december 2026: "Ja, og byg den også"). Fakta og drejebog er skrevet 24. december 2026: [drejebogen](../drejebog-curie.md) ("Stenen, der strålede for meget", syv sider, C1-C8) og [faktafilen](../fakta-videnskabsfolk/curie.md). C1 (forsiden) er lavet. **Næste: C2, turens trin 1-2** ([prompten](../prompt-curie-3.md), **Opus xhigh**, ny session). Før C8 skal `www.bnf.fr` være åben i miljøet. **Lehmann** venter på jeres go.
 
 ## Spørgsmål til jer
-**Curie:** fem valg med anbefaling i [drejebogens afsnit 16](../drejebog-curie.md) (titlen, faren, måleren i 3D, siden om røntgenvognene og portrættet). Byggeriet venter ikke på dem.
+**Curie:** titlen er besvaret ("Go", 24. december 2026). Fire valg med anbefaling står tilbage i [drejebogens afsnit 16](../drejebog-curie.md) (faren, måleren i 3D, siden om røntgenvognene og portrættet). Byggeriet venter ikke på dem.
 
 **Jeres svar 23. december 2026 til Bohrs bog: "Bare gå med dine anbefalinger"** ([drejebogen](../drejebog-bohr.md) afsnit 16).
 
