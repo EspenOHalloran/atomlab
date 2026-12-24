@@ -403,3 +403,10 @@
   - *Spørg bagefter:* Hvorfor blev der ikke en planet mellem Mars og Jupiter? Hvad er de hvide pletter på Ceres?
   - *Mål på Tab A11 (en anden gang, uden ham):* Åbn med måleren, https://espenohalloran.github.io/atomlab/?maal#solsystem. Tryk "Nulstil" før og "Kopiér" efter hver af de fem: bæltet med ▶ i 10 s, dykket med striberne, "🪐 Jupiters takt", "Se slaget" ved Rheasilvia, og Occator med lupen i 10 s.
   - *Godt nok:* Han kan sige, at bæltet er næsten tomt, og at Jupiter rørte rundt i det. Mindst ca. 30 billeder/s under dykket og slaget, ca. 60, når I står stille, og under 100 MB "Teksturer i grafikkortet".
+- **79. Årstiderne: "Stå i Danmark" (Tab A11 begge veje og telefonen, ca. 5 min, med jeres søn, uden hjælp):** *Status prøve. Det er det sidste trin i turen "Sommer til jul", så tag den sammen med nr. 74.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#solsystem, Jorden › Årstiderne. Turen med "▶ Tur", eller knappen "Stå i Danmark" i bjælken.
+  - *Gør:* Træk datoen langsomt fra juni til december med fingeren. Gå tæt på barnet med knappen eller et tryk på barnet, og træk i datoen igen. Prøv også "‹" midt i dykket.
+  - *Se efter:* Siger han wow, når man dykker ned i haven? Holder han øje med skyggen, eller ser han kun på træet? Er barnet stort nok på højkant? Er de to biler ved siden af skyggen til at forstå? Opdager han selv, at æbletræet blomstrer i maj?
+  - *Spørg bagefter:* Hvorfor er skyggen så lang om vinteren? Gå ud midt på dagen, og mål hans egen skygge (kig aldrig på Solen).
+  - *Mål på Tab A11 (en anden gang, uden ham):* https://espenohalloran.github.io/atomlab/?maal#solsystem. Tryk "Nulstil" før og "Kopiér" efter hver af de tre: dykket, 10 s med fingeren frem og tilbage på datoen, og 10 s, hvor haven står stille.
+  - *Godt nok:* Han kan sige, at skyggen er lang, fordi Solen står lavt. Mindst ca. 30 billeder/s, mens man trækker, og ca. 60, når haven står stille.

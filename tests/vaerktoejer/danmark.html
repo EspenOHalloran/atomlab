@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Prøveside: Stå i Danmark</title>
+<style>html,body{margin:0;height:100%;background:#05060f;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.js","three/addons/":"../../lib/three/addons/"}}</script></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Prøveside til stillbilledet (js/kosmos/staa-i-danmark.js) i AtomLabs egen motor med glød og tonekurve.
+// ?dag=172 (21. juni) eller 355 (21. december), &kig=hel|taet, &noed (de enkle former), &hv=<vandret vinkel>, &op=<vinkel op>
+import * as THREE from 'three';
+import { lavVerden, verden, LAV_KVALITET } from '../../js/scene3d.js';
+import { hentHaven, lavDanmark } from '../../js/kosmos/staa-i-danmark.js';
+import { skyggeLængde, solHøjde } from '../../js/data/staa-i-danmark.js';
+import { lavBane } from '../../js/kosmos/staa-i-danmark-bane.js';
+const q = new URLSearchParams(location.search), dag = +(q.get('dag') ?? 172), kig = q.get('kig') ?? 'hel';
+lavVerden(document.getElementById('c'));
+const { scene, kamera, styring, renderer } = verden;
+scene.traverse((o) => { if (o.isLight) o.intensity = 0; });
+renderer.shadowMap.enabled = true;
+const d = await lavDanmark(renderer, q.has('noed') ? null : await hentHaven()), b = lavBane(d.KUPPEL);
+scene.add(d.gruppe, b.gruppe);
+styring.autoRotate = false;
+const smal = innerWidth < innerHeight;
+function stil(dag) {
+  d.sæt(dag); scene.environment = d.tegnLys(0, true); scene.environmentIntensity = +(q.get('miljo') ?? 1);
+  b.sæt(dag);
+  const L = skyggeLængde(dag), hv = +(q.get('hv') ?? (kig === 'taet' ? 24 : 19)) * Math.PI / 180, op = +(q.get('op') ?? (kig === 'taet' ? 9 : 13)) * Math.PI / 180;
+  const mål = kig === 'taet' ? new THREE.Vector3(0.8, 1.35, -0.9) : new THREE.Vector3(2.4, 5.2, 0);
+  const a = +(q.get('afstand') ?? (kig === 'taet' ? 8.6 : smal ? 58 : 34.5));
+  styring.minDistance = 1; styring.target.copy(mål);
+  kamera.position.set(-Math.cos(hv) * Math.cos(op), Math.sin(op), -Math.sin(hv) * Math.cos(op)).multiplyScalar(a).add(mål);
+  d.tydelig(kig === 'taet' ? 0.04 : 0.2);
+}
+stil(dag);
+let n = 0;
+verden.opdateringer.add(() => { n++; if (n > 1) b.skilteTil(16, kig === 'taet'); });
+window.proeve = {
+  n: () => n, stil, lav: LAV_KVALITET,
+  tal: () => ({ solhøjde: solHøjde(dag), skygge: skyggeLængde(dag), målt: d.måltSkygge(dag) }),
+  // Hvor skyggens spids står på skærmen, og hvor lys jorden er lige før og lige efter den (kontrol af skyggekortet)
+  grafik: () => { const i = renderer.info; i.autoReset = false; i.reset(); renderer.render(scene, kamera); const r = { kald: i.render.calls, trekanter: i.render.triangles, teksturer: i.memory.textures, former: i.memory.geometries }; i.autoReset = true; return r; },
+  paaSkaerm: (x, y, z) => { const p = new THREE.Vector3(x, y, z).project(kamera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; },
+};
+</script></body></html>

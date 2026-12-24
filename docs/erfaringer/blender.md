@@ -67,3 +67,9 @@
 - **To plader, der mødes i en flade,** må ikke overlappe eller have en fas i samlingen. Så blinker en stiplet linje langs den. En liste på 1-2 pixel bliver også stiplet: Gør den større, eller fjern den.
 - **Et tal målt i to billeder** siger intet, hvis kameraet er flyttet bare 0,01: Striberne så ud til at være svagere på tabletten, men var helt ens. Giv det andet billede kameraets præcise plads fra det første.
 - **Flyttes punkterne i en pakket form,** skal `geometry.boundingBox` nulstilles. GLTFLoader sætter den i de pakkede tal, og så rammer stråler (tryk) ved siden af.
+
+## En hel scene fra Blender med datoen i koden (Stå i Danmark, 24. december 2026)
+- **Del det efter, hvad der flytter sig:** Hus, træets skelet, cykel og barn er modeller. Løv, græs, hæk, lys og himmel laves i koden, fordi de følger datoen. Hvert blad har sin egen grænse i shaderen, så `sæt(dag)` kun ændrer nogle få tal.
+- **Vis det, teksten siger:** "Næsten så lang som to biler" var svær at tro på, før der stod to biler. Kridt på græsset kunne ikke ses fra en lav vinkel (13°). Omrids, der står op og vender mod kameraet, virkede med det samme.
+- **Hele kuplen er for lille på en telefon.** Dér starter man tæt på det, trinet handler om, og "Hele haven" er knappen.
+- **Mål oprydningen fra besøg til besøg** (`renderer.info.memory`), ikke fra før det første. Andre billeder (Jordens) hentes undervejs og ligner en læk, også fra første til andet besøg, når maskinen har travlt. En rigtig læk vokser hver gang, så testen prøver op til fire besøg.

@@ -40,6 +40,7 @@
 | [kode/data.md](kode/data.md) | `js/data/`: opgaver, faenomener, molekyler, molekyler-byg, knaldgas, orbitaler, fakta, grundstoffer, himmel, solbane, solen, skygge, landkort, kerne, citater, isotoper. |
 | [kode/kosmos.md](kode/kosmos.md) | Den fælles skal (`faenomenskaerm.js`: siden, bjælken, Styr-boksen, tidsknappen), `kosmos.js`, `js/kosmos/*.js`, det sorte hul (linsen og `skygge-sort.js`), `sideknap.js`, `js/kosmos/faelles.js`, Formørkelser, `js/kosmos/jorden.js`, "Nyt fænomen". |
 | [kode/kosmos-2.md](kode/kosmos-2.md) | Del 2 af Kosmos: `js/kosmos/*.js` (fænomenerne), Sort hul og Betelgeuse, `sideknap.js`, `kosmos/faelles.js`, Formørkelser, Årstiderne (`aarstider.js`, `aarstider-dele.js` og turen i `aarstider-forloeb.js`), `kosmos/jorden.js` og Tid og rum. |
+| [kode/staa-i-danmark.md](kode/staa-i-danmark.md) | "Stå i Danmark" i Årstiderne: haven fra Blender (`js/kosmos/staa-i-danmark*.js`, `js/data/staa-i-danmark.js`), dykket fra kloden, lyset og oprydningen. |
 | [kode/tid.md](kode/tid.md) | Tid og rum: Rejsen i tid (`js/kosmos/tid.js`, `js/data/tid.js`), forløbene (`js/data/forloeb/tid.js`) og figurerne (`js/kosmos/tidfigur.js`). |
 | [kode/tid-hvorfor.md](kode/tid-hvorfor.md) | Tid og rum, anden del: "Hvorfor går tiden langsommere?" (`js/kosmos/tidhvorfor.js`, scenerne 1-5) og det fælles lysur (`js/kosmos/lysur.js`). |
 | [kode/saturn.md](kode/saturn.md) | Saturn (`js/kosmos/saturn.js`): ringene, de seks måner, træet, flybyen, kortene, månernes form (S3) og testadgangen. |

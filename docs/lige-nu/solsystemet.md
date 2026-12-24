@@ -1,12 +1,12 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Asteroidebæltets tur).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 ("Stå i Danmark").*
 
-**Senest lavet (24. december 2026): Asteroidebæltet A4, turen "Ind i asteroidebæltet"** (status **prøve**, nr. 76 i Ikke afprøvet, [koden](../kode/asteroider-tur.md)). Fem trin med to gæt: dykket (nu med striber og et sus), alle klipperne samlet til én kugle ved siden af Månen, hullerne og Jupiters takt, slaget på Vesta, og saltet på Ceres med en lup ned til saltvandet. Hele Asteroidebæltet (A1-A4) er nu bygget. Undervejs blev en fejl på forsiden rettet: "Overrask mig" ledte efter et billede for meget på langsomme enheder.
+**Senest lavet (24. december 2026): Årstiderne, "Stå i Danmark" (B1)** (status **prøve**, nr. 79 i Ikke afprøvet, [koden](../kode/staa-i-danmark.md)). Man dykker fra kloden ned i en have under en glaskuppel og trækker i datoen: Solens bue synker, løvet falder, og ens skygge vokser fra 1,0 til 8,3 m. Den er det sjette og sidste trin i turen "Sommer til jul" og en knap i laboratoriet. To lysende biler viser, hvor lang skyggen er. Haven er lavet i Blender (0,29 MB).
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
-**Næste i Årstiderne: B1 "Stå i Danmark", session 2** ([prompt-aarstider-5.md](../prompt-aarstider-5.md), Opus, xhigh). Jeres go 24. december 2026: "Ja stillbilleder er flot nok" ([drejebogen](../drejebog-staa-i-danmark.md)). Startes, når A4 er merget. Turen "Sommer til jul" (B2) er lavet (nr. 74). Modellen ligger på grenen `claude/aarstider-danmark-1`, som ikke må slettes.
+**Næste i Årstiderne: jeres prøve** (nr. 74 og nr. 79, tag dem sammen). Haven er ikke målt på Tab A11. Er den for tung, mens man trækker i datoen, er de første skridt færre græstotter (`ANTAL`) og et mindre skyggekort.
 
 **Mangler stadig fra Mars:** striberne i Gale (nr. 64) er prøve, og målingen på Tab A11 mangler (nr. 56, sammen med nr. 31 og nr. 20).
 
