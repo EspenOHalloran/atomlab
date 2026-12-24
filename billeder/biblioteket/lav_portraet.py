@@ -132,6 +132,17 @@ PERSONER = {
         'baggrund': 0.4,
         'detalje': 1.6,
     },
+    'curie': {
+        # Henri Manuel, foto fra omkring 1920. Commons: "Marie Curie c1920.jpg", 1.460 x 1.984 px, kilden er Christie's.
+        # Public domain (Manuel døde 11. september 1947, så det har været frit i Danmark siden 2018, læst 24. december 2026,
+        # docs/fakta-videnskabsfolk/curie.md afsnit 9). Udsnittet er hovedet, håret og den mønstrede krave
+        'fil': 'curie.jpg',
+        'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marie_Curie_c1920.jpg/960px-Marie_Curie_c1920.jpg',
+        'udsnit': (96, 60, 864, 1020),   # i kilden (960 x 1305), 4:5
+        'gamma': 0.62,                   # mørk baggrund og sort frakke: lyst nok til, at håret står frem
+        'baggrund': 0.45,
+        'detalje': 1.6,
+    },
 }
 
 
