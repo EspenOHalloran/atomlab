@@ -2956,7 +2956,7 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
   const T = () => S('tilstand'), ude = [], fejlG = [];
   const spol = async () => { // spoler, til bevægelsen er slut, og ser efter, at knapperne kan ses og trykkes på
     for (let i = 0; i < 12; i++) { await S('spol', 1); if (!(await T()).an) break; }
-    await toBilleder(page); // med "reducer bevægelse" har alt en overgang på 0,01 ms, så målene passer først i det næste billede
+    await ståStille(page); // med "reducer bevægelse" har alt en overgang på 0,01 ms, så målene passer først, når den er slut
     ude.push(...await page.evaluate(() => { const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), c = document.querySelector('#opdBog canvas').getBoundingClientRect(); return [...document.querySelectorAll('#opdBog .cg-knap')].filter((b) => { const x = b.getBoundingClientRect(); return x.height < 43.5 || x.bottom > r.bottom + 0.5 || x.right > r.right + 0.5 || x.left < 0 || b.scrollWidth > b.clientWidth + 1 || (x.top < c.bottom - 1 && x.left < c.right - 1); }).map((b) => b.textContent); }));
   };
   // Et tryk: på glasset i tegningen, når det kan trykkes på, og ellers på knappen

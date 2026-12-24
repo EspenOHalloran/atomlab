@@ -633,7 +633,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     knapper.classList.toggle('venter', venter);
     knapper.inert = venter;
     const m = muligt(j), side = $('.tg-side');
-    side.classList.toggle('cg-to', m.length === 2); // mindre plads til linjen på en telefon på langs
+    side.classList.toggle('cg-to', m.length > 1); // mindre plads til linjen på en telefon på langs
     side.classList.toggle('cg-tre', m.length > 2);
     const liste = m.map(([n, i = 0]) => {
       const id = n === 'find' ? j.hylde[i] : TRIN[j.trin].del[i]?.id;
