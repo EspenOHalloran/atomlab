@@ -65,6 +65,16 @@ const NY_STJERNE = {
   ],
 };
 const SATURN = { id: 'saturn', del: 'solsystem', sted: 'saturn', sek: 14, ind: 'hvid', tekst: 'Sådan blev vores eget solsystem til for 4,6 milliarder år siden.', tekstFra: 2.2 };
+// Bøgerne: bagud i tiden langs hylden til Huygens (x = 0), hvor bogen åbner sig, og Saturn rejser sig fra siden (js/bog/intro-hylde.js)
+const BOEGERNE = {
+  id: 'boegerne', del: 'opdagelser', sek: 17, ind: 'sort', tekst: 'Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen.', tekstFra: 1.8,
+  kamera: [
+    { t: 0, mål: [11.6, 1.15, 0], az: 36, el: 5, r: 1.75 },
+    { t: 7.4, mål: [0.1, 1.15, 0.2], az: 17, el: 3, r: 1.62 },
+    { t: 11.2, mål: [-0.12, 1.1, 1.75], az: 3, el: 5, r: 1.12 },
+    { t: 17, mål: [-0.05, 1.12, 2.1], az: -11, el: 8, r: 0.78 },
+  ],
+};
 export const HEL = [
   { ...FLAMMEN, sek: 11, tekst: 'Hvad har du og et stearinlys til fælles?', tekstFra: 3.6,
     kamera: [{ t: 0, mål: [0, 0.9, 0], az: -24, el: 8, r: 5 }, { t: 11, mål: [0, 1.6, 0], az: 8, el: 3, r: 1.9 }] },
@@ -79,6 +89,7 @@ export const HEL = [
   NY_STJERNE,
   SATURN,
   { ...ENCELADUS, sek: 14, blik: [[-9, -4], [7, 13]], tekst: 'Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig.', tekstFra: 2 },
+  BOEGERNE,
   { ...SOLOPGANG, sek: 16, dag: true, tekstFra: 6 },
 ];
 export const LISTER = { kort: KORT, hel: HEL };
