@@ -1,11 +1,11 @@
 # Eftersyn: Bohrs bog, "Det umulige atom"
 
-*Lavet 24. december 2026 kl. 20.51-21.00 UTC af Opus (effort xhigh) efter opgave 4 i [prompt-ti-minutter.md](../prompt-ti-minutter.md). Læst på `origin/main` ved `a9466ef0`. Intet i programmet er rettet, og ingen test er kørt. Fundene i koden er læst i koden og ikke set på en skærm.*
+*Lavet 24. december 2026 kl. 20.51-20.57 UTC af Opus (effort xhigh) efter opgave 4 i [prompt-ti-minutter.md](../prompt-ti-minutter.md). Læst på `origin/main` ved `a9466ef0`. Intet i programmet er rettet, og ingen test er kørt. Fundene i koden er læst i koden og ikke set på en skærm.*
 
-**Gennemgået:** alle tekster i `js/data/opdagelser/bohr.js` og `js/data/forloeb/bohr.js`, tallene i `js/data/bell.js`, hele `js/bog/bohr-regel.js` og `js/bog/bohr-ven.js`, fotoet af Bohr og Einstein, og det meste af `bohr-gaade.js`, `bohr.js`, `bohr-sedler.js` og `bohr-papirer.js`.
-**Mangler:** `bohr.js` fra linje 420, `bohr-sedler.js` fra linje 330, `bohr-papirer.js` fra linje 170, `bohr-gaade.js` fra linje 420 og bogen set på en rigtig skærm. De påstande, der ikke er slået op igen, står til sidst.
+**Gennemgået:** alle tekster i `js/data/opdagelser/bohr.js` og `js/data/forloeb/bohr.js`, tallene i `js/data/bell.js`, tegningerne i `js/bog/bohr*.js` (undtagen de første 60 linjer af `bohr-sedler.js`) og fotoet af Bohr og Einstein.
+**Mangler:** bogen set på en rigtig skærm. De påstande, der ikke er slået op igen, står til sidst.
 
-**Kort:** Ingen forkerte årstal eller tal fundet. Én fejl i koden (nr. 1), én upræcis hovedpåstand (nr. 2) og to steder, hvor svaret røbes for tidligt (nr. 3 og 4). Resten er små ting.
+**Kort:** Ingen forkerte årstal eller tal fundet. Én fejl i koden, næsten alle rammer (nr. 1), én upræcis hovedpåstand (nr. 2) og to steder, hvor svaret røbes for tidligt (nr. 3 og 4). Resten er små ting.
 
 ## Fund, det værste først
 
@@ -62,6 +62,12 @@
 - **Hvor:** At ingen af dem fik ret i det hele, står i `js/data/opdagelser/bohr.js:301-308` og igen i `:406`. At Einstein mente, der lå noget bag, står i `:222`, `:232`, `:243` og `:288`.
 - **Vurdering:** Det første er en rimelig opsamling. Den anden kan kortes i `:232`, der kommer lige efter 1935. Kommentaren i `:383-384` siger, at hafnium ikke står i "Om Bohr", men det gør det (`:422`), så den skal rettes.
 
+### 11. Lyset kan fryse fast i "Svarsedlerne"
+- **Hvor:** `js/bog/bohr-sedler.js`, `glid()` og `betyder()` (linje 324).
+- **Hvad der sker:** Når de 400 par er sendt, toner strålen ud på ca. et sekund, men kun mens `del` er 2. Trykker man på "Hvad betyder det?" inden da, bliver `del` 3, og strålen og de sidste lyspartikler står stille i billedet, til man går videre.
+- **Vurdering:** Lille og kun for den hurtige. Teksten er rigtig.
+- **Forslag:** Lad udtoningen køre, når `del` er 2 eller 3, eller sæt strålen til 0 og skjul lyspartiklerne i `betyder()`.
+
 ## Tjekket, og det holdt
 - **Citaterne fra 1913** (s. 4, 7 og 10) står ord for ord i den maskinlæste tekst fra archive.org. Det er samme skanning, som faktafilen bruger, for Project Gutenberg og to universiteters kopier var lukket. Bohr skriver også selv, at forskellen til det målte tal er inden for målingernes usikkerhed (turens "ca. 6 %").
 - **Regnestykkerne** er kørt igen: hydrogens fire streger (656,3, 486,1, 434,0 og 410,2 nm), stjernens fem, hvilke atomer der passer i gåden (3, 0 og 5 streger), farverne under faldet (rødt ved ca. 6,2 og violet ved ca. 4,1 Bohr-radier), og at Bohr ramte grundstof 1-6 og ingen af 7-11.
@@ -72,10 +78,10 @@
 - **Evans 1913:** Fowlers svar i *Nature* bekræfter forsøget med helium uden synligt hydrogen (uddrag). Fowler var ikke helt overbevist, og det kan nævnes, men behøver det ikke.
 - **Ordet København fra 1955:** Kilderne siger "apparently" og "probably" (uddrag). "Så vidt vi ved" foran ville være mere præcist i `:440`.
 - **Fotoet:** Bohr sidder til venstre og Einstein til højre med armen bag hovedet, som teksten siger.
-- **Fastlåste tilstande:** Ingen fundet i reglerne, i gåden til og med linje 420 eller i 1920-1935 ud over nr. 1.
+- **Fleming og Pickering:** Logbogen 29. oktober 1896, og at Pickering først skrev, at stregerne ikke passede med hydrogen, og bagefter gav dem til hydrogen (American Institute of Physics og arXiv 2402.14734, uddrag).
+- **Fastlåste tilstande:** Ingen fundet i turen, laboratoriet, gåden, spillet eller "Ringene". Nr. 1 og 11 spærrer ikke for vejen videre.
 
 ## Ikke slået op igen
-- Flemings logbog fra 1896 og Pickerings mening i 1897.
 - Kassen fra 1930 og Ehrenfests brev (kun Bohrs og Howards udlægning i faktafilen).
 - Sporvognen: Et uddrag bekræfter, at de kørte for langt og tilbage igen. Slutningen om, hvad folk tænkte, og samtalen i 1961 blev ikke bekræftet.
 - Neon i Nobelforedraget fra 1922 og skemaet s. 497 (kun regnet efter mod faktafilen).
