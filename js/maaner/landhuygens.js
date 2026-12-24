@@ -126,10 +126,10 @@ export default {
     if (VIL_HAVE) {
       const vis = (til) => { huygens.vis(til); nedtur.huygens.vis(til); };
       vis(false);
-      import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE, RÆKKE }) => {
+      import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE }) => {
         if (!aktiv) return;
         hentning = lavHentHuygens({
-          klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); skær.renderOrder = RÆKKE + 1; }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
+          klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
         });
         hentning.åbn();
       }).catch((fejl) => { console.warn('Sonden fra Blender kunne ikke hentes:', fejl); vis(true); });
@@ -487,6 +487,8 @@ export default {
           skær.position.copy(huygens.gruppe.position).addScaledVector(v, 0.75);
           skær.scale.setScalar(0.4 + 2.2 * g);
           skær.material.opacity = g;
+          // (skæret er en flad skive, som ellers skærer hen over kanten af skjoldet. Set bagfra tegnes det før sonden, set forfra efter)
+          if (huygens.ny) skær.renderOrder = huygens.ny.række + (verden.kamera.position.clone().sub(huygens.gruppe.position).dot(v) > 0 ? 1 : -1);
           // Folien brænder væk, når varmen kommer (ESA), og fliserne på skjoldet kommer frem
           huygens.ny?.brænd(THREE.MathUtils.smoothstep(u, 0.14, 0.42));
           if (u >= 1) { fase = 'toning'; t = 0; toning.classList.add('vis'); }

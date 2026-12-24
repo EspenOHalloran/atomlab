@@ -14,7 +14,7 @@ const R = 0.35; // huygens.r i nedtur.js og R i lav_sonde.py
 const G = Math.PI / 180;
 const LOFT = { rum: 0.72, dis: 0.55 }; // (gløden starter ved 0,82)
 const DELE = { rum: ['skjold_lak', 'daeksel_lak', 'folie_metal', 'vindue_lak'], dis: ['modul_metal', 'modul_lak', 'bomme_metal'] };
-export const RÆKKE = 5; // sondens plads i tegnerækken i rummet (skæret foran den kommer lige efter)
+const RÆKKE = 5; // sondens plads i tegnerækken i rummet (landhuygens.js sætter skæret lige før eller efter)
 const FOLIE = ['folie_metal', 'vindue_lak'];
 // Faldskærmens tre liner sidder i beslagene på toppladen (LINER i lav_sonde.py), og lampen sidder i kameraets hoved i ringens kant (DISR)
 const BESLAG = [90, 210, 330].map((v) => new THREE.Vector3(Math.cos(v * G) * 0.755, 0.70, Math.sin(v * G) * 0.755).multiplyScalar(R));
@@ -115,6 +115,7 @@ function lavSonde(form, sted, gruppe, sol) {
   if (sted === 'dis') gruppe.add(liner);
   const top = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   return {
+    række: RÆKKE,
     // Faldskærmens samlingspunkt (i den gruppe, sonden hænger i)
     linerTil(punkt) {
       top.copy(punkt).applyAxisAngle(Y, -gruppe.rotation.y);
