@@ -3334,10 +3334,11 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 /* Den del, man sidst var i: en svag glød og en lille prik */
 .verden-knap.sidst { border-color: rgba(127, 247, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px rgba(95, 227, 255, 0.22); }
 .verden-knap.sidst::before { content: ""; position: absolute; left: -4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #7ff7ff; box-shadow: 0 0 8px #7ff7ff; }
-/* Ture (js/turekort.js): billederne er lavet til den gamle portal med motivet øverst, så de zoomes, får den samme mørke kant som de andre, og de seks lyse dæmpes. Væk, når de er beskåret igen */
-.verden-ture .verden-billede::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 58%, rgba(4, 6, 15, 0.45) 78%, rgba(4, 6, 15, 0.9)); }
-.verden-ture img { transform: scale(1.34); transform-origin: 50% 6%; } .verden-ture img.lys { filter: brightness(0.68); }
-.verden-billede.løber img { transition: none; }
+/* "Overrask mig" (js/turekort.js): turenes billeder glider forbi vinduet, og kanten lyser kort op, når det lander */
+.verden-billede.løber img { transition: none; will-change: transform; border-radius: 50%; }
+.verden-rund.landet { animation: tur-lander 0.65s ease-out; } .verden-rund.landet img.hentet { animation: tur-billede 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes tur-lander { 0% { box-shadow: 0 0 0 2px #7ff7ff, 0 0 38px rgba(95, 227, 255, 0.32), 0 22px 44px -16px #000; } 22% { box-shadow: 0 0 0 4px #d4fdff, 0 0 70px 8px rgba(95, 227, 255, 0.75), 0 22px 44px -16px #000; } }
+@keyframes tur-billede { 35% { transform: scale(1.07); } }
 .tk-ikon { flex: 0 0 32px; color: var(--accent); }
 .tk-ikon svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* På langs står logoet i hjørnet, så atomet får pladsen øverst (fund 7 i docs/review-karrusel.md) */

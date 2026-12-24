@@ -2,11 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 23. december 2026 (Forsiden B, PR 1).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Forsiden B, PR 2).*
 
-**Senest lavet (23. december 2026): Forsiden B, PR 1 "ringen og vinduerne"** (jeres go samme dag, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Hver verden er et rundt vindue med et billede, og verdenen forrest har navn, en kort linje og sine dele som knapper under ringen. Fem vinduer fra 1600 px, ellers tre. Glaskortene, underteksten, "atomkernen … universet" og portalen er væk. Alt er målt i otte størrelser ([billede og tal](../review-karrusel.md)), og koden står i [menu.md](../kode/menu.md). Hele samlingen er kørt 24. december 2026: 97 af 98 bestod, og den sidste (`solsystem`) målte det gamle menukort og er rettet. To fejl, testene fandt undervejs, står i [navigation.md](../erfaringer/navigation.md).
+**Senest lavet (24. december 2026): Forsiden B, PR 2 "Ture"** (jeres go 23. december, status prøve, nr. 71 i [Ikke afprøvet](../ikke-afproevet.md)). Forslag B er dermed bygget færdigt. Turenes 32 billeder (også Årstiderne og Bohr) er taget igen eller beskåret, så de ligner de andre runde vinduer og ingen tekst har (Jupiter er hel og klar igen). "Overrask mig" glider forbi og bremser, og kanten lyser kort op, når den lander. Ordene i Bibliotekets baggrund toner ud, før de når logoet. Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md), og koden i [menu.md](../kode/menu.md).
 
-**Forsiden, næste:** PR 2 "Ture" ([prompten](../prompt-forsiden-b-byg.md), rettet efter PR 1, ny session, Opus xhigh): turenes 30 billeder beskæres til vinduet, og "Overrask mig" får sin finpudsning.
+**Forsiden, næste:** jeres prøve (nr. 71).
 
 **Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 
