@@ -50,3 +50,10 @@
 - En artikel med flere forfattere er først fri 70 år efter den sidste. EPR (1935) er ikke fri, selv om Einstein er med.
 - "Aftenen før Bohr døde, tegnede han Einsteins kasse på tavlen." Kun tavlen er set i en bog (Rovelli), ikke tidspunktet. Og sporvognen i København er Bohrs egen fortælling fra 1961: Skriv "Bohr fortalte", og skriv ikke året for turen, for kilderne siger både 1920 og 1923 (Bohr B8).
 - "Lyset fra et atom, der falder sammen, går fra rødt til violet." Kun hvis elektronen begynder langt ude (over ca. 6 Bohr-radier). Fra den normale størrelse er det usynligt hele vejen. Sig det i "Ærligt talt".
+*Marie Curie (drejebogen 24. december 2026). Kilderne står i [fakta-videnskabsfolk/curie.md](../fakta-videnskabsfolk/curie.md).*
+- "Radium slog hende ihjel." Lægerne mente, at strålingen var grunden, men målingen i 1995 peger mere på røntgenstrålerne fra krigen (*Nature* 377, s. 96). Skriv "en blodsygdom", for kilderne er uenige om, hvilken.
+- "Hendes vogne undersøgte en million soldater." Hun skriver selv, at 1.100.000 undersøgelser er hele hærens i 1917-1918. Hun udstyrede 18 vogne.
+- "Jo mere uran, jo mere stråling, altid." Hendes eget sorte oxid gav 27 mod uranets 24. Hun skriver "en général".
+- "Notesbøgerne er for farlige at røre." Biblioteket (BnF) siger, at de kan ses efter aftale, og at to udstillede bøger gav næsten ingen stråling.
+- OCR af tabeller lyver: *Comptes rendus* 126, s. 1102, siger "de 3 à 7", og tekstfilen siger 11. Se tallene på siden.
+- Filnavnet på archive.org kan være et andet end id'et (*Comptes rendus*). Så giver `<id>_djvu.txt` en side på 146 tegn. Slå navnet op i `archive.org/metadata/<id>`.

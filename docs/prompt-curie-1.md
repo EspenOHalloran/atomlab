@@ -1,5 +1,7 @@
 # Prompt: Curies bog, fakta og drejebog
 
+**Brugt 24. december 2026.** Næste er [C1, forsiden](prompt-curie-2.md).
+
 *Skrevet 24. december 2026 af orkestrator (32). Jeres go 23. december 2026: "Ja, og byg den også" (fakta og drejebog, og derefter hele bogen uden at vente på prøven med sønnen). Spor Videnskabsfolkene. **Model: Opus. Effort: xhigh** (i stedet for Fable). Kun dokumenter i denne session, én PR.*
 
 Navngiv chatten "Videnskabsfolkene · Curie: fakta og drejebog". Ny gren `claude/curie-drejebog` fra `main`.
