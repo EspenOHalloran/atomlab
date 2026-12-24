@@ -14,7 +14,8 @@
 //              tråd 18. november 2026), Galileis lille tegning (eller bogens egen: FORSIDE.kort, stjerner som træsnit, eller
 //              FORSIDE.vignet, Einsteins lommeur med lysglimtet, FORSIDE.kikkert, Rømers Jupiter med de fire måner,
 //              FORSIDE.nat, Galileis første nat i blæk, FORSIDE.bjerg, Newtons skraverede Jord med bjerget og Månen,
-//              FORSIDE.kompas, Ørsteds kompas under metaltråden, eller FORSIDE.atom, Bohrs kerne med én elektron),
+//              FORSIDE.kompas, Ørsteds kompas under metaltråden, FORSIDE.atom, Bohrs kerne med én elektron, eller
+//              FORSIDE.krystal, Curies krystal på en plade og måleren),
 //              og navnet. "Begynd" står i rækken under bogen (22. december 2026, før var den skjult under kanten på
 //              lave skærme), på forsiden i stedet for "›", kun når bogen har flere opslag
 //   'scene'    et kapitel med en tegning, man gør noget i (fortællingen, H2): titlen og et felt (.bog-scene), som
@@ -332,6 +333,27 @@ export function atomTegning(a) {
     + '</svg>';
 }
 
+// Bogens vignet på forsiden (Curie, C1): en krystal på en plade og en måler, der slår helt ud, tegnet med tynde streger som
+// figurerne i hendes afhandling (docs/drejebog-curie.md afsnit 3 og 4). Ingen bevægelse, ingen glød og ingen stråler: Strålingen
+// kan ikke ses, og kun det, der stråler, får farve, når turen viser det (C2). Måleren er forenklet, og det står under tegningen
+const MÅLER = { b: 200, h: 66, x: 146, y: 55, r: 42, skala: [160, 20], viser: 9 }; // skivens midte og radius, skalaens ender og viserens plads i grader (0 er helt til højre)
+export function krystalTegning(k) {
+  const { b, h, x, y, r, skala: [fra, til], viser } = MÅLER;
+  const på = (v, d) => `${tal(x + d * Math.cos(v * Math.PI / 180))} ${tal(y - d * Math.sin(v * Math.PI / 180))}`;
+  const streger = Array.from({ length: 11 }, (_, i) => { const v = fra + (til - fra) * i / 10; return `M${på(v, r - 5)}L${på(v, r - (i % 5 ? 8.5 : 11))}`; }).join('');
+  return `<svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(k.alt)}">`
+    + '<path class="bog-krystal-streg" d="M84 54.5C94 56 94 61 104 61"/>'
+    // Pladen og krystallen: én firkantet blok med skrå kanter (kun én, for den anden sten er turens svar)
+    + '<path class="bog-krystal-flade" d="M10 51v3.5a37 6.5 0 0 0 74 0V51"/><ellipse class="bog-krystal-flade" cx="47" cy="51" rx="37" ry="6.5"/>'
+    + '<g transform="translate(47.5 54) scale(1.12) translate(-47.5 -55)"><path class="bog-krystal-flade" d="M33 50V21l6-9 17-2 6 7v31l-9 5z"/><path class="bog-krystal-streg" d="M33 21l20 3v29M53 24l9-7M39 12l12 1.5 5-3.5M51 13.5L53 24"/>'
+    + '<path class="bog-krystal-fin" d="M55 25.8v25M57 24.3v25.4M59 22.8v26M60.7 21.5v27M35.5 24v9M38 24.5v5"/></g>'
+    // Måleren: skiven, skalaen, viseren og foden
+    + `<path class="bog-krystal-flade" d="M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0z"/><path class="bog-krystal-fin" d="M${på(fra, r - 5)}A${r - 5} ${r - 5} 0 0 1 ${på(til, r - 5)}"/><path class="bog-krystal-streg" d="${streger}"/>`
+    + `<path class="bog-krystal-viser" d="M${x} ${y}L${på(viser, r - 4)}"/><circle class="bog-krystal-nav" cx="${x}" cy="${y}" r="3"/>`
+    + `<rect class="bog-krystal-flade" x="${x - r - 2}" y="${y}" width="${2 * r + 4}" height="8" rx="1.5"/>`
+    + '</svg>';
+}
+
 function forsideHTML(bog, f) {
   return `<div class="bog-opslag bog-forside">`
     + `<figure class="bog-portræt"><img src="${esc(bog.portræt)}" alt="${esc(f.portrætAlt)}" width="600" height="750" decoding="async"><figcaption>${esc(f.portrætTekst)}</figcaption></figure>`
@@ -344,6 +366,7 @@ function forsideHTML(bog, f) {
       : f.bjerg ? `<figure class="bog-galilei bog-bjerg">${bjergTegning(f.bjerg)}<figcaption>${esc(f.bjerg.tekst)}</figcaption></figure>`
       : f.kompas ? `<figure class="bog-galilei bog-kompas">${kompasTegning(f.kompas)}<figcaption>${esc(f.kompas.tekst)}</figcaption></figure>`
       : f.atom ? `<figure class="bog-galilei bog-atom">${atomTegning(f.atom)}<figcaption>${esc(f.atom.tekst)}</figcaption></figure>`
+      : f.krystal ? `<figure class="bog-galilei bog-krystal">${krystalTegning(f.krystal)}<figcaption>${esc(f.krystal.tekst)}</figcaption></figure>`
       : f.nat ? `<figure class="bog-galilei bog-nat">${natTegning(f.nat)}<figcaption>${esc(f.nat.tekst)}</figcaption></figure>`
       : `<figure class="bog-galilei">${galileiTegning()}<figcaption>${esc(f.galilei)}</figcaption></figure>`)
     + `<p class="bog-navn">${esc(f.navn)} · ${esc(f.liv)}</p>`

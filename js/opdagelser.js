@@ -41,7 +41,7 @@ function rygHTML(b) {
   if (b.bygget) {
     return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}${b.stil.rygGlød ? `;--ryg-glød:${b.stil.rygGlød}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
       + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async">`
-      + `<span class="opd-omslag-titel">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
+      + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
   }
   return `<button class="opd-ryg" data-bog="${b.id}" aria-label="${esc(rygLinje(b))}">`
     + `<span class="opd-ryg-navn">${esc(b.kort)}</span></button>`;

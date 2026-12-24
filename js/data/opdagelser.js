@@ -105,9 +105,24 @@ export const BØGER = [
     scene: () => import('../bog/oersted.js'),
   },
   { id: 'curie', navn: 'Marie Curie', kort: 'Curie', år: 1898, ejefald: 'Marie Curies', om: 'stoffer, der stråler',
-    // En grå ryg fra R1 (27. november 2026). Spørgsmålet er foreløbigt, til Curies drejebog er skrevet: I april 1898 fandt
-    // hun, at to uranmineraler (bl.a. begblende) strålede mere end uranet selv (Comptes rendus, april 1898)
-    spørgsmål: 'Hvorfor strålede stenen mere end rent uran?' },
+    spørgsmål: 'Hvorfor strålede stenen mere end rent uran?',
+    // Titlen er navnet på turen (docs/drejebog-curie.md afsnit 2). Den siger problemet og ikke svaret (stilguiden A6). Den står
+    // kun her, så den er nem at ændre (drejebogen afsnit 16, valg 1)
+    titel: 'Stenen, der strålede for meget', bygget: true,
+    portræt: 'billeder/biblioteket/curie.webp',
+    // Et fransk tidsskrift fra 1898 (drejebogen afsnit 3): varmt, let gulligt papir, sort blæk og en næsten sort ryg med mat
+    // sølv som et mørkt laboratorium. Skriften hentes først, når bogen åbnes (som Ørsteds), og omslaget står med Georgia
+    stil: {
+      papir: '#f1e9d8', papirMørk: '#d9cdb4', blæk: '#17151a', ryg: '#17191f', rygKant: '#b9c6c4', rygTekst: '#e6eeec', rygGlød: 'rgba(185, 198, 196, 0.3)',
+      skrift: SKRIFT_1800, rygSkrift: "Georgia, 'Times New Roman', serif",
+      skriftfiler: [
+        ['AtomLab Bodoni', 'fonts/atomlab-bodoni.woff2', {}],
+        ['AtomLab Bodoni', 'fonts/atomlab-bodoni-kursiv.woff2', { style: 'italic' }],
+      ],
+    },
+    tekster: () => import('./opdagelser/curie.js'),
+    // Turen (forløb og scene) kommer i C2. Indtil da har bogen kun forsiden
+  },
   {
     id: 'einstein', navn: 'Albert Einstein', kort: 'Einstein', år: 1905, ejefald: 'Albert Einsteins', om: 'tiden, lyset og E = mc²',
     spørgsmål: 'Hvad sker der, når lyset er lige hurtigt for alle?',
