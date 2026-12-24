@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (24. december 2026): Bohr B2, turens trin 1-2** ([koden](../../kode/opdagelser-bohr.md), Opus høj). Man slipper elektronen, og den går i spiral ind i kernen, mens lyset maler en hel regnbue (bogens første wow). Så tændes et rør med rigtig hydrogen, og der kommer kun fire streger. Skiltene "Sådan burde det være" og "Sådan er det" står over de to bånd. I laboratoriet slipper man elektronen, hvor man vil. "Det så du" er foreløbig og siger, at resten er på vej. Status prøve (Ikke afprøvet nr. 75).
+
 **Senest lavet (24. december 2026): Bohr B1, forsiden** ([koden](../../kode/opdagelser-bohr.md), Opus høj). "Det umulige atom" står på hylden med portrættet fra omkring 1922, og forsiden har spørgsmålet, introduktionen og en lille tegning af kernen og én elektron. Den røber hverken faldet eller reglen. Hylden er regnet om til otte bøger, og Lehmann er blevet en grå ryg med et foreløbigt spørgsmål. Status prøve (Ikke afprøvet nr. 73).
 
 **Senest lavet (23. december 2026): Bohrs drejebog** ([drejebog-bohr.md](../../drejebog-bohr.md), "Det umulige atom", Opus xhigh i stedet for Fable). Syv opslag: Turen har tre trin (faldet, fire streger og reglen), gåden er stjernens streger, og så kommer uenigheden med Einstein, Bells idé som en leg med svarsedler, papirerne og "Om Bohr". Otte byggetrin (B1-B8). De usikre fakta er slået op ([bohr.md](../../fakta-videnskabsfolk/bohr.md)). **Mangler original:** Einsteins to breve (Princetons side viser dem ikke længere gratis). Bogen kan bygges uden dem.

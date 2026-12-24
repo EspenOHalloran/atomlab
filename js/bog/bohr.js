@@ -4,12 +4,12 @@
 //
 // lavFortælling(felt, { rolig, tekster, påIgen }) giver forløbDel(data), fri(kapitel), fjern() og test som de andre bøger.
 //
-// Trinene (B2, 24. december 2026):
+// Trinene (B2 og B3, 24. december 2026):
 //   fald   Et tryk slipper elektronen. Den går i spiral ind i kernen, og lyset maler en ubrudt regnbue på båndet
 //   roer   Regnbuen bliver stående ("Sådan burde det være"). Røret tændes, og fire streger kommer én for én ("Sådan er det")
 //   regel  Tre kort med hver sin regel lægges på atomet. Står for sig i js/bog/bohr-regel.js (B3)
-// Laboratoriet: "Reglerne" (trinet regel) og "Faldet" (trinet fald): Elektronen trækkes derhen, hvor den skal slippes, eller slippes med en af tre knapper.
-// De to forrige fald står som smalle bånd under det nye, så man selv kan se forskellen. Ingen tekst nævner den (stilguiden C3).
+// Laboratoriet: "Reglerne" (trinet regel) og "Faldet" (trinet fald): Elektronen trækkes derhen, hvor den skal slippes, eller
+// slippes med en af tre knapper. De to forrige fald står som smalle bånd under det nye, så man selv kan se forskellen. Ingen tekst nævner den (stilguiden C3).
 //
 // Fysikken (lysVed, faldRadius, faldTid og STREGER) står i js/data/opdagelser/bohr.js, så Node kan regne efter, og farverne kommer
 // fra js/data/lysfarve.js. Lyset er dæmpet, ellers kan farverne ikke gløde på papiret.

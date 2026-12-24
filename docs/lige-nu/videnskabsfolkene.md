@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Bohr B2).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Bohr B3).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (24. december 2026): Bohr B2, turens trin 1-2** ([koden](../kode/opdagelser-bohr.md), Opus høj). Man slipper elektronen, og den går i spiral ind i kernen, mens lyset maler en hel regnbue (bogens første wow). Så tændes et rør med rigtig hydrogen, og der kommer kun fire streger. Skiltene "Sådan burde det være" og "Sådan er det" står over de to bånd. I laboratoriet slipper man elektronen, hvor man vil. "Det så du" er foreløbig og siger, at resten er på vej. Status prøve (Ikke afprøvet nr. 75).
+**Senest lavet (24. december 2026): Bohr B3, reglen** ([koden](../kode/opdagelser-bohr.md), Opus høj). Turen er hel. Man lægger tre regler på atomet: "Alle steder" giver en regnbue igen, "Kun én ring" giver intet lys, og med "Bestemte ringe" zoomer billedet ud, og fire hop giver de fire rigtige streger, én for én. "Det så du" har de rigtige tekster med hafnium. I laboratoriet er der nu to kapitler, og man kan se ét hop ad gangen. Status prøve (Ikke afprøvet nr. 75).
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -17,7 +17,7 @@
 4. **Galilei** er færdig (G1-G3, 20.-21. december 2026) og har status **"prøve"**. Prøv den med jeres søn som de andre (spørgsmålene i [drejebogens](../drejebog-galilei.md) afsnit 13, og hvad I skal kigge efter i "Ikke afprøvet").
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
 6. **Ørsted** (bog nr. 4) er færdig (Ø1-Ø6, 23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-oersted.md) afsnit 13 og nr. 68 i "Ikke afprøvet").
-7. **Bohr** (bog nr. 7): Forsiden (B1) og turens trin 1-2 (B2) er lavet. **Næste er B3, reglen (trin 3):** [prompt-bohr-4.md](../prompt-bohr-4.md) (Opus høj, ny session). Brevene kan ikke læses hos Princeton mere (kun en betalingsdatabase). Findes en anden god kilde på tysk, slås de op i en lille session (drejebogen afsnit 9, ark 3 og 4).
+7. **Bohr** (bog nr. 7): Forsiden (B1) og hele turen (B2 og B3) er lavet. **Næste er B4, gåden "Stjernens streger":** [prompt-bohr-5.md](../prompt-bohr-5.md) (Opus høj, ny session). Brevene kan ikke læses hos Princeton mere (kun en betalingsdatabase). Findes en anden god kilde på tysk, slås de op i en lille session (drejebogen afsnit 9, ark 3 og 4).
 8. **Derefter** venter Curie og Lehmann på jeres go (faktagrundlaget findes).
 
 ## Spørgsmål til jer
