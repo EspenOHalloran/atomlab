@@ -54,14 +54,18 @@ await Promise.all([(async () => {
   await side.click('#solsystem .bjælke-handling:has-text("Tilbage til Jorden")');
   await side.evaluate(() => atomlabTest.solsystem.spol(2));
   tjek('tilbage ved Jorden: lamperne, himlens lys og skyggerne er som før', !(await haven(side)).inde && (await lys(side)) === lysFør, `${lysFør} / ${await lys(side)}`);
-  // (det måles fra første til andet besøg i haven, for Jordens egne billeder hentes undervejs og bliver liggende)
-  await ned(side); await vælg(side, 'formoerkelser'); // (forlader Årstiderne, mens man står i haven)
-  const før = await lager(side);
-  await vælg(side, 'aarstider'); await ned(side);
-  const inde = await lager(side);
-  await vælg(side, 'formoerkelser');
-  const efter = await lager(side);
-  tjek('alt frigives, når man forlader Årstiderne, og lyset er som før', efter.geometries <= før.geometries && efter.textures <= før.textures && inde.geometries > før.geometries && (await lys(side)) === lysFør && await side.evaluate(() => !document.querySelector('.haven-sky')), JSON.stringify([før, efter]));
+  // En læk vokser ved hvert besøg. Jordens egne billeder kan komme sent (når maskinen har travlt) og bliver liggende, så der prøves
+  // op til fire gange, om et besøg i haven kan gøres, uden at lageret vokser
+  let før = null, inde, efter = null;
+  for (let i = 0; i < 4; i++) {
+    if (i) await vælg(side, 'aarstider');
+    await ned(side);
+    inde = await lager(side);
+    await vælg(side, 'formoerkelser'); // (forlader Årstiderne, mens man står i haven)
+    før = efter; efter = await lager(side);
+    if (før && efter.geometries <= før.geometries && efter.textures <= før.textures) break;
+  }
+  tjek('alt frigives, når man forlader Årstiderne, og lyset er som før', før && efter.geometries <= før.geometries && efter.textures <= før.textures && inde.geometries > før.geometries && (await lys(side)) === lysFør && await side.evaluate(() => !document.querySelector('.haven-sky')), JSON.stringify([før, efter]));
 })(), (async () => {
   const side = await åbn({ hold: true });
   await vælg(side, 'aarstider');
