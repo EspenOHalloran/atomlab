@@ -8,6 +8,7 @@
   - **Skallerne:** kugler i ét instanset net, én for hvert lag plus chokfronten: 8 på pc og 5 i Tablet, hvor to lag deler en skal (`efterTrin`). På pc følges de to og to næsten ad (0,05 drejet), så de ligner gardiner. Drejet hver for sig lignede de garn.
   - **Rækkefølgen:** To net med den samme shader. Den fjerne halvdel (`renderOrder` −1, trekanterne vendt om) udefra og ind, så neutronstjernen og det blå skær (0), så den nære halvdel (1) indefra og ud. Farven lægges til, og `daek` dæmper det bagved, så skyen får dybde.
   - **Bulerne** læses i kortets små udgaver (`uBloed`) i vertex-shaderen, som gennemsnit af fire opslag. Læses de skarpere, ligner skyen krøllet papir.
+  - **Tæt på:** Gas under ca. 45 enheder fra kameraet (`taet` i shaderen) og det blå skær (`onBeforeRender`, virker også på pause) toner ned, så det ikke bliver hvidt, når man zoomer ind i skyen.
   - `opdater(et)` sætter alt ud fra sekunder siden eksplosionen (intet tilfældigt undervejs, så pause og spoling virker). `ryd()` frigiver kortet og kaldes fra fænomenets `stop`.
 - **Testadgang:** `atomlabTest.kosmos.fænomen().sky()` giver `{ klar, synlig, skaller, strakt }`.
 - **Billeder og målinger:** `tests/vaerktoejer/supernova-billeder.mjs`.

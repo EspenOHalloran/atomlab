@@ -151,7 +151,9 @@ const FRAGMENT = `
     farve = mix(farve, vec3(1.0, 0.80, 0.55) * 1.4, uVarm);
     float fjern = mix(0.55, 1.0, smoothstep(-0.4, 0.4, vDyb));
     float daek = clamp(vSlags.w * (0.25 * taage + traad) * mix(2.5, 1.0, uTraad), 0.0, 0.7);
-    gl_FragColor = vec4(farve * lys * uLys * fjern, daek);
+    // Zoomer man ind i skyen, toner den gas, der er helt taet paa, ned, saa det ikke blaender
+    float taet = 0.12 + 0.88 * smoothstep(4.0, 45.0, length(vView));
+    gl_FragColor = vec4(farve * lys * uLys * fjern * taet, daek * taet);
   }`;
 
 // Terningens seks sider (OpenGL's rækkefølge): kolonnerne er hen ad siden, op ad siden og lige ud
@@ -161,8 +163,8 @@ const SIDER = [
 ].map((s) => new THREE.Matrix3().fromArray(s));
 
 const STØRST = 23; // hvor stor den yderste skal af gas bliver (chokfronten er lidt foran)
-export const GASFART = { bremse: 0.28 }; // strækning = fart · (1 - e^(-bremse·t)) / bremse
-const strækning = (t) => (1 - Math.exp(-GASFART.bremse * t)) / GASFART.bremse;
+const BREMSE = 0.28; // gassen bremses langsomt: strækning = fart · (1 - e^(-bremse·t)) / bremse
+const strækning = (t) => (1 - Math.exp(-BREMSE * t)) / BREMSE;
 
 // lag: [navn, ydre radius, farve] udefra og ind (stjernens lag). Uden for trinnet Normal deler to lag en skal.
 export function lavSupernovaSky(lag) {
@@ -195,7 +197,7 @@ export function lavSupernovaSky(lag) {
     geo.setIndex(new THREE.BufferAttribute(i, 1));
     const r = nær ? [...alle].reverse() : alle;
     const sæt = (navn, n, f) => geo.setAttribute(navn, new THREE.InstancedBufferAttribute(new Float32Array(r.flatMap(f)), n));
-    sæt('aSkal', 4, (x) => [x.start, (x.slut * STØRST - x.start) * GASFART.bremse, x.bule, x.drej]);
+    sæt('aSkal', 4, (x) => [x.start, (x.slut * STØRST - x.start) * BREMSE, x.bule, x.drej]);
     sæt('aSlags', 4, (x) => x.slags);
     sæt('aFarve1', 3, (x) => x.c1.toArray());
     sæt('aFarve2', 3, (x) => x.c2.toArray());
@@ -208,6 +210,9 @@ export function lavSupernovaSky(lag) {
   // Lyset indefra: et blåt skær om neutronstjernen (som i Krabbetågen), mellem den fjerne og den nære halvdel
   const skær = glød(new THREE.Color(0.35, 0.6, 1.25), 1, 0);
   skær.material.map = skærTekstur();
+  let skærStyrke = 0;
+  // (følger kameraet, også på pause: svagt, når man er helt inde i skyen)
+  skær.onBeforeRender = () => { skær.material.opacity = skærStyrke * THREE.MathUtils.smoothstep(verden.kamera.position.length(), 14, 60); };
   const gruppe = new THREE.Group();
   gruppe.add(halvdel(false), skær, halvdel(true));
   gruppe.visible = false;
@@ -236,7 +241,7 @@ export function lavSupernovaSky(lag) {
     renderer.setRenderTarget(før);
     side++;
   }
-  lavShadereFørst(flade._mesh ?? gruppe, () => !væk, { mål, færdig: () => { må = true; } });
+  lavShadereFørst(flade._mesh, () => !væk, { mål, færdig: () => { må = true; } });
 
   return {
     gruppe,
@@ -255,7 +260,7 @@ export function lavSupernovaSky(lag) {
       uniforms.uTraad.value = THREE.MathUtils.smoothstep(et, 0.3, 2.6);
       uniforms.uVarm.value = Math.max(0, 1 - et / 2.6) ** 1.3;
       skær.scale.setScalar(4 + 9 * uniforms.uS.value);
-      skær.material.opacity = 0.55 * THREE.MathUtils.smoothstep(et, 1.5, 5);
+      skærStyrke = 0.55 * THREE.MathUtils.smoothstep(et, 1.5, 5);
       uniforms.uLys.value = 1 + 1.6 * Math.exp(-et * 1.3);
     },
     ryd() { væk = true; mål.dispose(); tegner.dispose(); flade.dispose(); kugle.dispose(); },
