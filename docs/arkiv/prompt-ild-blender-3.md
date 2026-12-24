@@ -1,5 +1,7 @@
 # Prompt: Ilds bord i Blender (3): tal, sammenligning, dom og merge
 
+*Færdig og merget 24. december 2026 ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)).*
+
 *Skrevet 24. december 2026 af session 2. Grenen `claude/ild-blender` er pushet, og der er ingen PR endnu. **Model: Opus. Effort: høj** (det svære er lavet. Tilbage er tal, billeder, dommen og dokumenterne). Spor: Molekyler. Nummer på prøvelisten: 80.*
 
 ## Prompt (kopiér)

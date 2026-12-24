@@ -181,6 +181,53 @@
 
 **Anbefaling:** Gør den til det, alle får. Gevinsten er stor, tegnekaldene er de samme, og den fylder lidt. Se billedet først, og tag gerne turen én gang på Tab A11 (nr. 78). Det er en lille opgave at skifte ([prompten](arkiv/prompt-huygens-blender-3.md)), og den gamle beholdes som nødløsning. **Næste skridt, hvis I siger ja:** dæmp Cassinis lys i samme opgave, og skriv i "Ærligt talt", at fliserne og skjoldets farver er tegnet, fordi de ikke er fundet.
 
+## Ilds bord: dommen (24. december 2026)
+**Se selv:** [ildbord.jpg](blender-proeve/ildbord.jpg) (tæt på flammen, gasbrænderen med åben luftring, hanen og gryden) og [ildbord-tablet.jpg](blender-proeve/ildbord-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye: https://espenohalloran.github.io/atomlab/?ildbord=blender#ild. Den, alle får i dag: https://espenohalloran.github.io/atomlab/#ild.
+
+**Kort:** Tydeligt flottere, mest tæt på: ved flammen, ved hanen og ved luftringen. Set over hele bordet er det træet og stagen af messing, man lægger mærke til. Flammen er det, man ser på, og den er den samme. Til gengæld koster det mere ekstra at tegne på tabletten, end bordet i Lys og farver gjorde.
+
+**Flammerne og røgen er hverken bedre eller dårligere.** De er tegnet af den samme kode og målt næsten ens i de to udgaver (stearinlyset 248 og 248, gasflammen 100 og 101, gryden 253 og 253 ud af 255 på pc).
+
+**Bedre:**
+- **Tæt på flammen,** hvor gevinsten er størst: Stearinens kant gløder, stearinen er varm i farven og har løbet ned ad siden, og bordet er træ. Det er også introturens første scene.
+- **Flammen lyser på tingene:** Den spejler sig i messing, lak og låg, og den kaster lys på træet foran gryden.
+- **Luftringen kan forstås:** Hullet ses forfra, når den er åben. I dag vender det ud til siden, så åben og lukket ligner hinanden.
+- Hanen ligner en rigtig gashane, og brænderen, gryden, låget og kogepladen ligner rigtige ting. Kogepladens glødende ring stikker ikke længere ud over kanten.
+- Den sorte skål på skeen kan ses mod mørket. I dag er den næsten usynlig.
+
+**Ikke bedre:**
+- Studsen på brænderens fod ligner en spids, der ligger oven på lakken.
+- Skeen, tændstikken og lysslukkeren er små i billedet, så dér er forskellen lille.
+- Ved den blå gasflamme er bordet lidt mørkere end i dag (32 mod 39), og ved gryden er det lysere (123 mod 95).
+- Lågets kant har en fin, stiplet linje, når man er helt tæt på.
+- Bordet svæver stadig i rummet. Flammerne, glasset, vandet og olien er de samme.
+- Første gang skal det hentes, så der kan stå "Henter bordet …" et øjeblik. Turen venter imens.
+
+*Ser ud som fejl, men er også sådan i dag:* Kogepladen bliver grå, når gryden brænder (flammens skær lægger sig hen over den), der er et blåligt lys ved grydens venstre side, og en lille prik lyser i olien, lige når låget er lagt på (flammen, der dør ud, spejler sig).
+
+**Valgt undervejs (kan ændres af jer):**
+1. Luftringens huller vender frem, når den er åben, og ikke ud til siden.
+2. Kogepladen er større (3,7 × 3,6 mod 3,4 × 2,8), så den glødende ring kan være på den.
+3. Stagen er af messing og større, så glasset kan stå i den.
+4. Skeens skål er hulet ud for oven. Undersiden med duggen er uændret.
+
+**Hvad det koster** (stearinlyset, og gryden for sig):
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 0,78 MB | 0 | 0,40 MB |
+| Tegnekald, lyset / gryden | 13 / 30 | 14 / 28 | 13 / 30 | 14 / 28 |
+| Trekanter, lyset / gryden | 9.800 / 12.900 | 16.800 / 17.300 | 9.700 / 12.900 | 14.000 / 14.300 |
+| Billeder i grafikkortet | 0 | 26 MB | 0 | 7 MB |
+| Formerne (hele scenen) | 0,26 MB | 0,35 MB | 0,21 MB | 0,27 MB |
+| Tid pr. billede, lyset | 364 ms | 428 ms (+18 %) | 218 ms | 308 ms (+41 %) |
+| … gasbrænderen | 357 ms | 427 ms (+20 %) | 223 ms | 292 ms (+31 %) |
+| … gryden | 403 ms | 500 ms (+24 %) | 254 ms | 357 ms (+41 %) |
+| … tæt på flammen | 377 ms | 390 ms (+3 %) | 224 ms | 251 ms (+12 %) |
+
+*(Målt i testbrowseren med glød, 1440 × 900 og 1340 × 800, midterste af 14 billeder, gennemsnit af to gange. Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden, og på tabletten svingede de op til 25 % fra gang til gang. Træet og rummet deles med de andre borde, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 80 i [Ikke afprøvet](ikke-afproevet.md).)* Tre sessioner. En ny bagning tager ca. et halvt minut.
+
+**Anbefaling:** Gør det til det, alle får, **men først når I har prøvet det på Tab A11** (nr. 80). Lysbordet var 25-30 % tungere på testmaskinen og kører glat hos jer, men dette er 30-40 %, så det er ikke givet. Hakker det, så behold det gamle på tabletten og brug det nye på pc og i introturens første scene. Dér er gevinsten størst og prisen mindst. Skiftet er en lille opgave ([prompten](prompt-ild-blender-4.md)), og studsen rettes i den samme.
+
 ## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
 **Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
 
@@ -189,7 +236,7 @@
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
 | 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, og alle får det** (jeres valg 24. december: "Det kører glat på Tab A11, giv det til alle", [prompten](arkiv/prompt-lys-blender-4.md)) ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026)) |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, og alle får den** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle", [prompten](arkiv/prompt-huygens-blender-3.md)) ([dommen](#huygens-sonden-dommen-24-december-2026)) |
-| 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **i gang fra 24. december 2026** ([prompten](prompt-ild-blender-1.md)). Vises kun med `?ildbord=blender` |
+| 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **lavet 24. december 2026, venter på jeres dom** ([dommen](#ilds-bord-dommen-24-december-2026), [prompten](arkiv/prompt-ild-blender-3.md)). Vises kun med `?ildbord=blender` |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |
 
 **For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`, mens kvantebænken blev prøvet) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.

@@ -1,5 +1,7 @@
 # Prompt: Ilds bord i Blender (2): måling, test og sammenligning
 
+*Færdig og merget 24. december 2026 ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)). Tegningen herunder gælder stadig.*
+
 *Skrevet 24. december 2026 af session 1. Grenen `claude/ild-blender` er pushet, og der er ingen PR endnu. Kravene, "Lyset" og "Grænser" står i [prompt-ild-blender-1.md](prompt-ild-blender-1.md). **Model: Opus. Effort: xhigh.** Spor: Molekyler. Nummer på prøvelisten: 80.*
 
 ## Prompt (kopiér)
