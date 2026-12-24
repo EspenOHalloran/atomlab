@@ -24,7 +24,7 @@ function stil(dag) {
   const m = b.sæt(dag, { skrift: kig === 'taet' ? 0.2 : smal ? 0.95 : 0.72 });
   const L = skyggeLængde(dag), hv = +(q.get('hv') ?? (kig === 'taet' ? 24 : 19)) * Math.PI / 180, op = +(q.get('op') ?? (kig === 'taet' ? 9 : 13)) * Math.PI / 180;
   const mål = kig === 'taet' ? new THREE.Vector3(0.8, 1.35, -0.9) : new THREE.Vector3(2.4, 5.2, 0);
-  const a = +(q.get('afstand') ?? (kig === 'taet' ? 8.6 : smal ? 62 : 34.5));
+  const a = +(q.get('afstand') ?? (kig === 'taet' ? 8.6 : smal ? 58 : 34.5));
   styring.minDistance = 1; styring.target.copy(mål);
   kamera.position.set(-Math.cos(hv) * Math.cos(op), Math.sin(op), -Math.sin(hv) * Math.cos(op)).multiplyScalar(a).add(mål);
   if (kig === 'taet') b.gruppe.visible = false;
