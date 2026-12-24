@@ -9,6 +9,11 @@
 ## Kernerne
 - **Tjernobyl i Reaktoren** (foreslået af jer, **parkeret på ubestemt tid 14. november 2026**, før stod den som nr. 10 i køreplanen): forstå, hvad der skete i 1986, trin for trin. Kræver en anden slags reaktor i spillet: I Tjernobyl bremsede grafit neutronerne, og vandet slugte dem mest, så damp gav flere spaltninger. I spillets reaktor er det omvendt. Se fælden om Tjernobyl i [erfaringer/fakta-faelder.md](erfaringer/fakta-faelder.md). En alvorlig ulykke med døde. Besluttet: Den skal behandles med respekt, og formålet er oplysning og læring (forstå, hvad der skete, og hvorfor), ikke at "vinde".
 
+## Retning: AtomLab er tæt på helt (24. december 2026)
+- **Jeres ord:** "ellers tænker jeg vi er ved at være et godt sted, hvor der ikke behøver bygges mere nyt lige pt. jeg vil dog gerne have kvantecomputeren med, og evt. noget omkring kryptering af data, som er meget oppe i tiden nu, også med post kvante-kryptering."
+- **Orkestratorens forslag (intet go endnu):** Kryptering lige efter kvantecomputeren, fordi den giver grunden til den: en lås, alle kan smække, men kun én kan åbne; let at gange to primtal, svært at gå tilbage; hvad en stor nok kvantecomputer kan; de nye koder (NIST, august 2024). Faktagrundlaget er [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md), krypteringen skal have sit eget.
+- **Mangler efter orkestratorens mening (to små emner, intet go):** (1) *Is, vand og damp*: hvad atomer og molekyler gør, når noget smelter og koger. (2) *Drivhuseffekten*: hvorfor CO₂ holder på varmen, bygget på Molekyler, Lys og farver og Venus.
+
 ## Liv (og Ild, indtil Stof og kemi findes)
 
 - **Løft Liv grafisk, evt. med Blender** (jeres spørgsmål, 24. december 2026; review og skitse er i køen, "Sæt Liv i køen", [prompten](prompt-liv-review.md)): Orkestratorens vurdering efter et billede af første skærm: ja, cellen er det svageste (glat kugle, ens gule kapsler, næsten tom, stjernehimmel bagved). Forslag: først et review med billeder af alle skærme i Liv og en før- og efter-skitse af cellen. Blandet teknik: organellernes former (mitokondrier med folder, netværket om kernen, kernens porer) kan laves i Blender, og hinder, væske, lys og bevægelse i koden. DNA og atomer bliver i koden. Cellens farver er valgt og skal siges ærligt.
