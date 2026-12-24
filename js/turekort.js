@@ -77,6 +77,7 @@ const visKun = (...b) => { for (const x of billeder.values()) x.classList.toggle
 // Skifter kun til et billede, der er hentet, så vinduet aldrig er tomt undervejs
 function visBillede(id) {
   const b = hentBillede(id);
+  b.style.transform = '';
   if (klar(b)) visKun(b);
 }
 
@@ -132,10 +133,10 @@ function påBåndet(i) {
   return billeder.get(løb.bånd[i]);
 }
 
+// De andre billeder bliver, hvor de er (uden for vinduet), ellers står det forrige midt i vinduet, mens det toner ud
 function stopLøb() {
   løb = null;
   rude.classList.remove('løber');
-  for (const b of billeder.values()) b.style.transform = '';
 }
 
 function lander(tur) {

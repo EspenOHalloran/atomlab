@@ -28,8 +28,10 @@ const ANTAL_TURE = 30; // rettes, når der kommer en ny tur
   const ider = (l) => l.map((f) => f.id);
   const alle = () => true;
   const billede = (id) => new URL(`../billeder/ture/${id}.jpg`, import.meta.url);
-  const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000);
-  tjek('Ture: alle ture har et billede på højst 90 KB', dårlige.length === 0, dårlige.join());
+  // Størrelsen står i JPEG-filens SOF-blok (FFC0 eller FFC2): højde og bredde fem byte efter
+  const mål = (f) => { const b = readFileSync(f); for (let i = 2; i < b.length - 9; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] === 0xc0 || b[i + 1] === 0xc2) return `${b.readUInt16BE(i + 7)}×${b.readUInt16BE(i + 5)}`; return '?'; };
+  const dårlige = ider(FORLØB).filter((id) => !existsSync(billede(id)) || statSync(billede(id)).size > 90000 || mål(billede(id)) !== '512×512');
+  tjek('Ture: alle ture har et billede på højst 90 KB, beskåret til vinduet (512×512, billeder/ture/lav_ture.py)', dårlige.length === 0, dårlige.join());
   const mangler = LISTEN.filter((v) => { const f = new URL(`../billeder/verdener/${v.id}.webp`, import.meta.url), ord = v.tekst?.split(' ').length; return !(ord >= 3 && ord <= 8) || (v.id !== 'ture' && (!existsSync(f) || statSync(f).size > 30000)); });
   tjek('verdenerne: hver har en kort linje (3-8 ord) og et billede på højst 30 KB (Ture bruger turenes)', mangler.length === 0, mangler.map((v) => v.id).join());
   tjek(`turene: ${ANTAL_TURE}, hver én gang, og alle står i en verden`, FORLØB.length === ANTAL_TURE && new Set(ider(FORLØB)).size === ANTAL_TURE && VERDENER.flatMap((v) => tureIVerden(v)).length === ANTAL_TURE);
@@ -254,6 +256,9 @@ for (const [navn, opts] of størrelser) {
   const kanVælges = overraskBlandt((id) => ['foerste-atom', 'overblik'].includes(id)).map((f) => f.id);
   tjek(`${navn}: "Overrask mig" lander på en ny tur, man er klar til, og den starter ikke selv`, undervejs.løber && undervejs.tur === næste && o.midt === 'ture' && kanVælges.includes(o.tur) && o.tur !== næste && o.linje.startsWith(`Overraskelse:${forløbMed(o.tur).titel}`)
     && o.billede.includes(o.tur) && o.hash === '', JSON.stringify([undervejs, o]));
+  // Kun turens eget billede står i vinduet bagefter (det forrige må ikke blive stående midt i, mens det toner ud)
+  const midtI = await p.evaluate(() => [...document.querySelectorAll('.verden-ture img')].filter((x) => !x.style.transform || Math.abs(parseFloat(x.style.transform.slice(11))) < 5).map((x) => x.getAttribute('src')));
+  tjek(`${navn}: ... og kun dens billede står midt i vinduet`, midtI.length === 1 && midtI[0] === o.billede, midtI.join());
   // Går man fra menuen midt i det, er det stoppet, når man kommer igen
   await p.click('[data-ture="overrask"]');
   await p.evaluate(() => { document.querySelector('.tur-start').click(); });

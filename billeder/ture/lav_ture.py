@@ -52,7 +52,13 @@ T = {
     'staa-paa-maanerne': dict(fil='staa-paa-maanerne-gammel', x=.58, y=.44, r=.40, fyld=.92, gamma=1.35, mæt=1.2),
     'under-isen': dict(fil='under-isen-gammel', x=.47, y=.5, r=.44, fyld=.88, gamma=1.6, mæt=1.2),
     'land-med-huygens': dict(fil='land-med-huygens-gammel', x=.5, y=.53, r=.30, fyld=.80, gamma=1.15),
+    'rejsen-i-tid': dict(fil='rejsen-i-tid-1a', x=.18, y=.40, r=.10, fyld=.90),
+    'hvordan-kan-det-ske': dict(fil='hvordan-kan-det-ske-4b', x=.62, y=.21, r=.29, fyld=.92, sort=.13, styrke=1.7),
     # Biblioteket
+    'den-nye-stjerne': dict(fil='den-nye-stjerne-1b', x=.52, y=.34, r=.32, fyld=.95, styrke=1.25),
+    'tre-smaa-stjerner': dict(fil='tre-smaa-stjerner-2b', x=.31, y=.33, r=.11, fyld=.80, styrke=1.3),
+    'den-urolige-naal': dict(fil='den-urolige-naal-gammel', x=.5, y=.33, r=.28, fyld=.90),
+    'himlens-ur': dict(fil='himlens-ur-4a', x=.56, y=.32, r=.38, fyld=.95, styrke=1.05),
     'saturns-oerer': dict(fil='saturns-oerer-gammel', x=.5, y=.41, r=.31, fyld=.80),
     'lige-hurtigt': dict(fil='lige-hurtigt-gammel', x=.49, y=.37, r=.42, fyld=.95),
     'stenen-og-maanen': dict(fil='stenen-og-maanen-gammel', x=.5, y=.37, r=.31, fyld=.86, gamma=1.7),
