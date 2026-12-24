@@ -129,7 +129,7 @@ export function lavSten(k) {
   // ---------- Pladserne ----------
   function geo() {
     const W = k.W(), Hh = k.H(), H = Math.min(Hh, W * 0.8, 560), top = (Hh - H) / 2, smal = W < 640, stor = H > 330;
-    const f = s.fase === 'par' ? glat(0, 1, s.t / TID.par) : 0, bund = top + H - (stor ? 66 : 46), A = W * 0.51;
+    const f = s.fase === 'par' ? glat(0, 1, s.t / TID.par) : 0, bund = top + H - (stor ? 66 : mix(46, 54, f)), A = W * 0.51;
     const x0 = mix(W * 0.525, W * 0.02, f), cw = (W * 0.985 - x0) / 2;
     const r = klem(A * 0.2, 26, 92), gb = klem(A * 0.3, 40, 120), lampe = klem(H * 0.17, 32, 66);
     const kol = [0, 1].map((i) => ({ x0: x0 + cw * i, midt: x0 + cw * (i + 0.5), sten: x0 + cw * (i + 0.36), søjle: x0 + cw * (i + 0.8), b: Math.min(cw * 0.28, 96) }));
@@ -172,7 +172,7 @@ export function lavSten(k) {
   }
   function stråling(x, y, b, tal, a) { // skæret om en sten følger dens tal
     const st = klem(tal / STEN_BJERG, 0, 1);
-    skær(x, y - b * 0.3, b * (0.62 + 0.6 * st), STRÅL, a * (0.14 + 0.72 * st));
+    skær(x, y - b * 0.3, b * (0.56 + 0.44 * st), STRÅL, a * (0.14 + 0.72 * st));
   }
 
   function måleren(p, n) {
@@ -286,9 +286,12 @@ export function lavSten(k) {
     g.lineTo(o.x + lb * 0.8, p.bund);
     g.quadraticCurveTo(o.x + lb, ly + 3, o.x + 3, ly);
     g.closePath();
-    g.fillStyle = rgb(PAPIR);
+    g.fillStyle = rgb(bland(PAPIR, OPLØSNING, 0.25));
     g.fill();
     g.stroke();
+    g.fillStyle = blæk; // hals og væge
+    g.fillRect(o.x - lb * 0.32, ly - 3, lb * 0.64, 4);
+    g.fillRect(o.x - 1.5, ly - 8, 3, 6);
     if (flamme > 0 || (rolig && s.fase === 'varm')) {
       const fh = p.lampe * 0.5 * (1 + 0.1 * Math.sin(k.ur() * 17));
       for (const [d, c] of [[1, [238, 128, 40]], [0.55, [255, 222, 120]]]) {
@@ -359,7 +362,7 @@ export function lavSten(k) {
       }
       if (færdig) tekst(String(slut), c.søjle, bund - h - klem(p.højde * 0.09, 13, 24), { str: klem(p.højde * 0.17, 22, 46), fed: true });
       else if (i && tal === null && s.fase !== 'sten') tekst('?', c.søjle, bund - klem(p.højde * 0.13, 14, 34), { str: klem(p.højde * 0.17, 22, 44), fed: true, a: 0.55 });
-      tekst(i ? skilte.egen : skilte.bjerg, c.midt, bund + (p.stor ? 20 : 15), { str: mix(str, str + 2, p.f), fed: true, a: i && s.fase === 'sten' ? 0.5 : 1 });
+      tekst(i ? skilte.egen : skilte.bjerg, mix(c.midt, c.sten, p.f), bund + (p.stor ? 20 : 15), { str: mix(str, str + 2, p.f), fed: true, a: i && s.fase === 'sten' ? 0.5 : 1 });
     });
     if (n.ryst > 0 || s.fase !== 'sten') streg(); // foran søjlen, så man ser, at den er brudt
     tekst(skilte.rent, W * 0.985, y - (p.smal ? 10 : 13), { str, align: 'right', fed: true });
@@ -396,8 +399,8 @@ export function lavSten(k) {
     const lille = p.smal ? 13 : p.str - 1, vist = s.fase === 'sten' ? glat(LÆG, LÆG + 0.4, t) : 1;
     tekst(p.smal ? skilte.tegnetKort : skilte.tegnet, p.W * 0.015, bund + (p.stor ? 46 : 33), { str: lille, align: 'left', a: vist * (1 - glat(0, 0.5, p.f)) });
     if (p.f > 0.5) {
-      const a = glat(0.5, 1, p.f), y = bund + (p.stor ? 47 : 34), str = p.str + (p.smal ? 1 : 2);
-      tekst(skilte.tegnetKort, p.W * 0.015, p.top + 9, { str: lille, align: 'left', a });
+      const a = glat(0.5, 1, p.f), y = bund + (p.stor ? 47 : 39), str = p.str + (p.smal ? 1 : 2);
+      tekst(skilte.tegnetKort, p.W * 0.985, p.top + 9, { str: lille, align: 'right', a });
       g.save();
       g.globalAlpha = a;
       g.font = `bold ${str}px ${k.skrift}`;

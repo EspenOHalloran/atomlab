@@ -15,7 +15,7 @@ const GÆT_SKUFFEN = {
 
 const GÆT_STENEN = {
   valg: [
-    { tekst: 'Lige så meget som stenen', svar: 'Det ville passe, hvis der ikke var andet i stenen end det, man kendte.' },
+    { tekst: 'Lige så meget', svar: 'Det ville passe, hvis der ikke var andet i stenen end det, man kendte.' },
     { tekst: 'Meget mindre', svar: 'Rigtigt. Hendes egen passer med reglen fra før, og det gør stenen ikke.' },
   ],
 };
