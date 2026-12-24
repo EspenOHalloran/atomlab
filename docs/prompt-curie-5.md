@@ -4,6 +4,9 @@
 
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene.
 
+## Resten af C4 (skrevet 24. december 2026, da den første session blev for stor)
+> Spor: Videnskabsfolkene. Navngiv chatten "Videnskabsfolkene · Curie C4: merge". Grenen `claude/curie-c4` er færdig: gåden, tests, fakta og alle dokumenter er skrevet og pushet. Skift til grenen, merge `origin/main` ind, og kør `node tests/koer-alle.mjs --ændret` i baggrunden. Ret det, der fejler. Kig på ét billede af gåden på en telefon (`tests/vaerktoejer/curie-gaade-billeder.mjs`). Lav så PR'en og merge den (`/faerdig` trin 9). Skriv i PR'en, at Blender er fravalgt (2D-bog). Læs ikke drejebogen eller faktafilen. **Model: Opus. Effort: medium.**
+
 ## Prompt (kopiér)
 
 > Spor: Videnskabsfolkene. Navngiv chatten "Videnskabsfolkene · Curie C4: Følg strålingen". Tjek først i `origin/main`, at det ikke er lavet (`git ls-tree origin/main js/bog/ | grep curie-gaade`). Ny gren `claude/curie-c4` fra `main`.

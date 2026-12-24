@@ -450,3 +450,8 @@
   - *Første gang:* Tag tid på, hvor længe I ser "Et øjeblik" (eller "Henter …" i turen), før hullet kommer frem, og se, om billedet fryser imens. Det kan ikke måles i testbrowseren. Tager det over ca. 10 sekunder, eller hakker det, så vælg Normal under "Grafik" i hjælpen (?), og skriv det.
   - *Spørg bagefter:* Ligner det højeste kvalitet nu?
   - *Godt nok:* Skarpt hele vejen gennem turens 7 sekunder og mindst 50 billeder i sekundet.
+- **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
+  - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
+  - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
+  - *Spørg bagefter:* Hvordan fandt de stofferne? (De delte stenen op og fulgte den del, der strålede mest.) Hvad var beviset på radium? (En streg, som intet kendt stof har.)
+  - *Godt nok:* Han forstår selv "stærkere" og "svagere" på skalaen, og barium falder let på plads.
