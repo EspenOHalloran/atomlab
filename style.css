@@ -4061,7 +4061,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .ab-ramme-titel { text-align: center; font-weight: 600; }
 #solsystem .ab-ramme-navne { display: flex; justify-content: space-between; padding: 0 10% 0 18%; margin-top: auto; }
 #solsystem .ab-ramme-del { text-align: center; color: var(--gul); font-weight: 600; min-height: 1.3em; }
-#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, calc(-100% - 8px)); white-space: normal; max-width: 200px; text-align: center; display: block; padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); }
+#solsystem .ob-navn.ab-hul .ob-tekst { color: var(--gul); transform: translate(-50%, 10px); white-space: normal; max-width: 200px; text-align: center; display: block; padding: 2px 8px; border-radius: 8px; background: rgba(8, 12, 28, 0.72); }
 #solsystem .ob-navn.ab-flyver .ob-tekst { color: #ffe7a0; font-weight: 600; }
 #solsystem .ob-navn.ab-baeltet .ob-tekst { color: rgba(255, 220, 180, 0.9); }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-note { display: none; } #solsystem .ab-taeller { font-size: 14px; padding: 4px 10px; } #solsystem .ab-dato { font-size: 14px; } #solsystem .ab-tid { width: 310px; } }

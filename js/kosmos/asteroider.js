@@ -365,7 +365,8 @@ export default {
     const ringAU = blik('asteroider').retning.setY(0).normalize().multiplyScalar(2.8);
     const dyk = lavDyk({
       verden, system, gruppe, vindue, tekst: TEKST, ringAU,
-      kanDykke: () => (!tur?.kører() || tur.trin() === 'dyk') && Boolean(bælte) && stedNu === 'asteroider' && !flyvning && !takt.kører && samle === 0 && samleMål === 0 && sorter < 0.02 && sorterMål === 0,
+      // (ringen bliver stående under den korte tilpasning på 0,5 s, når linjen vokser efter gættet)
+      kanDykke: () => (!tur?.kører() || tur.trin() === 'dyk') && Boolean(bælte) && stedNu === 'asteroider' && !(flyvning && flyvning.T > 0.5) && !takt.kører && samle === 0 && samleMål === 0 && sorter < 0.02 && sorterMål === 0,
       vedTryk: () => { tur?.vedDyk(); gåTil('inde'); },
     });
     // Vesta (A3b, js/asteroider/klode.js): flyvningen langs Dawns vej, kloden og stederne
@@ -881,7 +882,7 @@ export default {
       for (const [c, a, b] of SOL_FARVER) c.lerpColors(a, b, 1 - g);
 
       // Rammen med Månen og kuglen
-      const visRamme = !inde && (samle > 0 || samleMål > 0 || Boolean(tur?.visMånen()));
+      const visRamme = !inde && (tur?.kører() ? tur.visMånen() : samle > 0 || samleMål > 0); // (i turen kun i trin 2)
       ramme.hidden = !visRamme;
       hud.visible = visRamme;
       const stor = visRamme && samle >= 0.999 && Boolean(tur?.stortKort()) ? 1 : 0;
@@ -937,7 +938,7 @@ export default {
 
       // Navnene
       skærmPunkt(hjælp.set(0, 0, 0), solSkærm);
-      const vis = navneTil && !flyvning && !dyk.flyver();
+      const vis = navneTil && !flyvning && !dyk.flyver() && rammeStor === 0; // (den store ramme står foran bæltet)
       sæt(navne.solen, solSkærm, vis && solSkærm.synlig && !bagKloden(hjælp.set(0, 0, 0)));
       sæt(navne.mars, mars.skærm, vis && mars.skærm.synlig && !bagKloden(mars.pos));
       sæt(navne.jupiter, jupiter.skærm, vis && jupiter.skærm.synlig && jupiter.skærm.y > verden.hul.top && !bagKloden(jupiter.pos)); // (ikke under toplinjen)
