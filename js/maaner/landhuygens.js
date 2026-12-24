@@ -126,10 +126,10 @@ export default {
     if (VIL_HAVE) {
       const vis = (til) => { huygens.vis(til); nedtur.huygens.vis(til); };
       vis(false);
-      import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE }) => {
+      import('./huygens-blender.js').then(({ lavHentHuygens, LAMPE, RÆKKE }) => {
         if (!aktiv) return;
         hentning = lavHentHuygens({
-          klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
+          klæd: (pynt) => { huygens.klæd(pynt, 'rum'); nedtur.klæd(pynt, LAMPE); skær.renderOrder = RÆKKE + 1; }, vis: () => vis(true), gruppe, aktiv: () => aktiv,
         });
         hentning.åbn();
       }).catch((fejl) => { console.warn('Sonden fra Blender kunne ikke hentes:', fejl); vis(true); });

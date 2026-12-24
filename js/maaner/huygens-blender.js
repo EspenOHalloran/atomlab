@@ -14,6 +14,7 @@ const R = 0.35; // huygens.r i nedtur.js og R i lav_sonde.py
 const G = Math.PI / 180;
 const LOFT = { rum: 0.72, dis: 0.55 }; // (gløden starter ved 0,82)
 const DELE = { rum: ['skjold_lak', 'daeksel_lak', 'folie_metal', 'vindue_lak'], dis: ['modul_metal', 'modul_lak', 'bomme_metal'] };
+export const RÆKKE = 5; // sondens plads i tegnerækken i rummet (skæret foran den kommer lige efter)
 const FOLIE = ['folie_metal', 'vindue_lak'];
 // Faldskærmens tre liner sidder i beslagene på toppladen (LINER i lav_sonde.py), og lampen sidder i kameraets hoved i ringens kant (DISR)
 const BESLAG = [90, 210, 330].map((v) => new THREE.Vector3(Math.cos(v * G) * 0.755, 0.70, Math.sin(v * G) * 0.755).multiplyScalar(R));
@@ -52,26 +53,28 @@ function materiale(slags, sted, u, envMap) {
       .replace('void main() {', /* glsl */ `
         uniform float uLampe, uBraendt;
         varying vec3 vSted;
-        vec3 hash3( vec3 p ) { return fract( sin( vec3( dot( p, vec3( 127.1, 311.7, 74.7 ) ), dot( p, vec3( 269.5, 183.3, 246.1 ) ), dot( p, vec3( 113.5, 271.9, 124.6 ) ) ) ) * 43758.5453 ); }
-        // Krøllet folie: små flader, der hver vender lidt sin egen vej
-        vec4 krolle( vec3 p ) {
-          vec3 i = floor( p ), f = fract( p );
-          float d = 9.0;
-          vec3 bedst = vec3( 0.0 );
-          for ( int k = 0; k < 8; k ++ ) {
-            vec3 g = vec3( float( k & 1 ), float( ( k >> 1 ) & 1 ), float( k >> 2 ) );
-            vec3 h = hash3( i + g );
-            vec3 q = g + ( h - 0.5 ) * 0.9 - f;
-            float dd = dot( q, q );
-            if ( dd < d ) { d = dd; bedst = h; }
-          }
-          return vec4( bedst - 0.5, bedst.x );
+        ${folie ? /* glsl */ `
+        uniform mat3 normalMatrix;
+        float hash1( vec3 p ) { p = fract( p * 0.3183099 + 0.1 ); p *= 17.0; return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) ); }
+        // Blød støj med hældning: x er højden (0-1), yzw er hældningen
+        vec4 stoej( vec3 p ) {
+          vec3 i = floor( p ), w = fract( p );
+          vec3 u = w * w * w * ( w * ( w * 6.0 - 15.0 ) + 10.0 ), du = 30.0 * w * w * ( w * ( w - 2.0 ) + 1.0 );
+          float a = hash1( i ), b = hash1( i + vec3( 1, 0, 0 ) ), c = hash1( i + vec3( 0, 1, 0 ) ), d = hash1( i + vec3( 1, 1, 0 ) );
+          float e = hash1( i + vec3( 0, 0, 1 ) ), f = hash1( i + vec3( 1, 0, 1 ) ), g = hash1( i + vec3( 0, 1, 1 ) ), h = hash1( i + 1.0 );
+          float k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + g, k6 = a - b - e + f, k7 = - a + b + c - d + e - f - g + h;
+          return vec4( a + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z,
+            du * vec3( k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y ) );
         }
+        // Folder med en skarp ryg, hvor støjen går gennem midten. De toner ud, når de bliver mindre end et par pixel (ellers glimter de)
+        vec3 folder( vec4 n, float fv ) { return n.yzw * clamp( ( n.x - 0.5 ) * 14.0, - 1.0, 1.0 ) * ( 1.0 - smoothstep( 0.15, 0.55, fv ) ); }` : ''}
         void main() {
-        ${folie ? `vec4 kr1 = krolle( vSted * 9.0 ), kr2 = krolle( vSted * 23.0 + 7.0 );
-        float braend = 0.55 * kr1.w + 0.45 * kr2.w - ( uBraendt * 1.25 - 0.12 );
+        ${folie ? `vec4 kr1 = stoej( vSted * vec3( 5.0, 8.0, 5.0 ) ), kr2 = stoej( vSted * 15.0 + 7.0 + kr1.x * 2.0 ), kr3 = stoej( vSted * 37.0 + 3.0 );
+        float fv = length( fwidth( vSted ) );
+        float braend = 0.5 * kr1.x + 0.3 * kr2.x + 0.2 * kr3.x - ( uBraendt * 1.0 - 0.08 );
         if ( braend < 0.0 ) discard;` : ''}`)
-      .replace('#include <normal_fragment_maps>', folie ? 'normal = normalize( normal + 0.26 * kr1.xyz + 0.20 * kr2.xyz );' : '#include <normal_fragment_maps>')
+      .replace('#include <normal_fragment_maps>', folie ? `vec3 fold = normalMatrix * ( 0.17 * folder( kr1, fv * 6.0 ) + 0.15 * folder( kr2, fv * 15.0 ) + 0.10 * folder( kr3, fv * 37.0 ) );
+        normal = normalize( normal - ( fold - normal * dot( fold, normal ) ) );` : '#include <normal_fragment_maps>')
       .replace('#include <aomap_fragment>', /* glsl */ `
         float udsyn = vColor.a;
         reflectedLight.indirectDiffuse *= udsyn;
@@ -82,7 +85,10 @@ function materiale(slags, sted, u, envMap) {
         float nedad = max( 0.0, 0.35 - inverseTransformDirection( normal, viewMatrix ).y );
         totalEmissiveRadiance += diffuseColor.rgb * vec3( 0.30, 0.17, 0.06 ) * nedad * udsyn * uLampe;
         ${folie ? 'totalEmissiveRadiance += vec3( 1.0, 0.32, 0.05 ) * ( 1.0 - smoothstep( 0.0, 0.07, braend ) ) * step( 0.001, uBraendt );' : ''}`)
-      .replace('#include <opaque_fragment>', `outgoingLight *= min( 1.0, ${LOFT[sted].toFixed(2)} / max( 1e-4, max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ) ) ); // (farven holdes)\n#include <opaque_fragment>`);
+      .replace('#include <opaque_fragment>', /* glsl */ `
+        float lysest = max( 1e-4, max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ) );
+        outgoingLight *= ${folie ? `( 1.0 - exp( - lysest / ${LOFT[sted].toFixed(2)} ) ) * ${LOFT[sted].toFixed(2)} / lysest` : `min( 1.0, ${LOFT[sted].toFixed(2)} / lysest )`}; // (farven holdes. På folien er loftet blødt, så folderne også ses i det lyse)
+        #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => `huygens-${slags}-${sted}`;
   return m;
@@ -95,6 +101,11 @@ function lavSonde(form, sted, gruppe, sol) {
   const M = Object.fromEntries((sted === 'dis' ? ['metal', 'lak'] : ['lak', 'folie']).map((s) => [s, materiale(s, sted, u, spejling?.texture ?? null)]));
   const net = DELE[sted].map((navn) => sætForm(form, navn, M[navn === 'folie_metal' ? 'folie' : navn.split('_')[1]], gruppe));
   for (const m of net) m.receiveShadow = false;
+  // I rummet tegnes sonden efter Titans dis. Ellers lægger hele disen sig oven på den fra ca. 500 km, selv om den er tættest på kameraet
+  if (sted === 'rum') {
+    for (const m of net) m.renderOrder = RÆKKE;
+    for (const m of Object.values(M)) m.transparent = m.forceSinglePass = true;
+  }
   // Linerne fra de tre beslag op til faldskærmen (i sondens egne koordinater, så de drejer med)
   const punkter = new Float32Array(18);
   BESLAG.forEach((b, i) => b.toArray(punkter, i * 6));

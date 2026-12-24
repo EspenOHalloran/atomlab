@@ -1,5 +1,5 @@
 // Huygens-sonden i "Land med Huygens" i dag og fra Blender (?huygens=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
-// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini slip folie brand ind skaerm taet under jord jordtaet]   (tests/billeder/huygens, JPG)
+// Brug: node tests/vaerktoejer/huygens-billeder.mjs [pc|tablet|telefon] [cassini slip folie brand ind skjold skaerm taet under jord jordtaet]   (tests/billeder/huygens, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter og hukommelse. MED_UI=1 viser også panelerne.
 // LILLE=1 tager små billeder (960 × 600) til et hurtigt kig. To faner ad gangen.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -16,6 +16,7 @@ const VINKLER = {
   folie: { ned: 1262 },
   brand: { ned: 860 },
   ind: { ned: 420 },
+  skjold: { ned: 700, om: 0, op: 0, d: 1.3, rum: true, forfra: true }, // (varmeskjoldet set forfra med fliserne)
   skaerm: { km: 125 },
   taet: { km: 125, mål: [0, 0.05, 0], om: 0.5, op: 0.42, d: 2.5 },
   under: { km: 20, mål: [0, 0, 0], om: 0.5, op: -0.5, d: 2.5 },
@@ -63,7 +64,10 @@ async function tag(navn, blender) {
     verden.målAfstand = null;
     const m = V.rum ? h.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(...V.mål);
     s.target.copy(m);
-    k.position.set(m.x + Math.sin(V.om) * Math.cos(V.op) * V.d, m.y + Math.sin(V.op) * V.d, m.z + Math.cos(V.om) * Math.cos(V.op) * V.d);
+    if (V.forfra) {
+      const ned = new THREE.Vector3(0, -1, 0).applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion()));
+      k.position.copy(m).addScaledVector(ned, V.d).addScaledVector(new THREE.Vector3(0, 1, 0).cross(ned).normalize(), V.d * 0.45);
+    } else k.position.set(m.x + Math.sin(V.om) * Math.cos(V.op) * V.d, m.y + Math.sin(V.op) * V.d, m.z + Math.cos(V.om) * Math.cos(V.op) * V.d);
   }, [V, navn]);
   await p.waitForTimeout(700);
   const billede = await p.screenshot({ type: 'png' });
