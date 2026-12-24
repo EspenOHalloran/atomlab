@@ -3,7 +3,7 @@
 // To gæt (stilguiden B4, 22. december 2026: 1-2 pr. tur): afstanden og kuglen. Begge svar ses i scenen lige efter.
 // Tallene står i docs/fakta-asteroidebaeltet.md: 2 mio. km mellem klipper over 1 km (B6), 3 % af Månen og Ceres' andel (B2,
 // B3), 3:1 og Jupiters træk (B10-B12), Rheasilvia 500 km og toppen over 20 km (V6, V7), meteoritterne (V10), saltet og
-// saltvandet ca. 40 km nede (C10-C12), pletterne, ingen kendte (G2), 4,6 mia. år (B16), Dawn og Psyche (D7, P1-P4).
+// saltvandet ca. 40 km nede (C10-C13: det meste af saltet i den store plet kom fra et lag lige under krateret), pletterne, ingen kendte (G2), 4,6 mia. år (B16), Dawn og Psyche (D7, P1-P4).
 
 export const ASTEROIDEBÆLTET = {
   id: 'asteroidebaeltet',
@@ -14,7 +14,7 @@ export const ASTEROIDEBÆLTET = {
   kernesætning: 'Asteroidebæltet er næsten tomt, og alt i det vejer mindre end Månen. Jupiters tyngdekraft rørte rundt i det, så klipperne aldrig blev til en planet.',
   opsamling: {
     hvorfor: 'Asteroiderne er rester fra dengang, planeterne blev bygget for ca. 4,6 milliarder år siden. Derfor kan de fortælle, hvad Jorden selv blev lavet af.',
-    betydning: 'Dawn viste, at små kloder kan være mere end døde klipper. Vesta var engang så varm, at den smeltede, og Ceres har måske stadig saltvand inde i sig.',
+    betydning: 'Dawn viste, at små kloder kan være mere end døde klipper. Vesta var engang så varm, at meget af stenen smeltede, og Ceres har måske stadig saltvand inde i sig.',
   },
   trin: [
     {
@@ -48,23 +48,23 @@ export const ASTEROIDEBÆLTET = {
         ],
       },
       gør: 'Tryk på Saml dem alle, og hold øje med kuglen ved siden af Månen.',
-      så: 'Kuglen er kun en tredjedel så bred som Månen. Alt i bæltet vejer ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.',
-      mereSpørg: 'Hvor blev resten af?',
-      mere: 'Forskerne tror, at der var langt mere stof her, da planeterne blev bygget. Det meste er siden slynget væk. Hvem der gjorde det, ser du nu.',
+      så: 'Kuglen er kun godt en tredjedel så bred som Månen. Alt i bæltet vejer ca. 3 % af Månen, og Ceres alene er over en tredjedel af det.',
+      mereSpørg: 'Var der mere engang?',
+      mere: 'Mange forskere tror, at her var langt mere stof, da planeterne blev bygget, og at det meste blev slynget væk. Andre tror, at her aldrig var ret meget. Hvem der stadig slynger klipper væk, ser du nu.',
       ord: [],
     },
     {
       id: 'huller',
       spørg: 'Klipperne kredser i hver sin afstand fra Solen. Mangler der nogen et sted?',
       gør: 'Træk den gule ring helt til højre, så klipperne bliver sorteret efter banens størrelse.',
-      så: 'Der er huller! Ved det største går en klippe 3 gange rundt, mens Jupiter går 1. Jupiter trækker i den de samme steder igen og igen, til den slynges væk.',
+      så: 'Der er huller! Ved et af de tydeligste går en klippe 3 gange rundt, mens Jupiter går 1. Jupiter trækker i den de samme steder igen og igen, til den slynges væk.',
       mereSpørg: 'Hvorfor blev der så ikke en planet?',
-      mere: 'Jupiter blev tung meget tidligt. Dens træk fik klipperne til at fare så hurtigt, at de knustes, når de stødte sammen, i stedet for at klæbe sammen. Og det meste blev slynget væk.',
+      mere: 'Jupiter blev tung meget tidligt. Dens træk fik klipperne til at fare så hurtigt, at de knustes, når de stødte sammen, i stedet for at klæbe sammen. Og mange af dem blev slynget væk.',
       ord: ['resonans'],
     },
     {
       id: 'vesta',
-      spørg: 'To af klipperne nåede at blive små verdener. Rumsonden Dawn fløj først til Vesta. Den er skæv, for et stort stykke er slået af.',
+      spørg: 'De største klipper er hele små verdener. Rumsonden Dawn fløj først til Vesta. Den er skæv, for et stort stykke er slået af.',
       gør: 'Træk i Vesta, til du kan se den gule ring ved sydpolen.',
       så: 'Et kæmpe slag lavede krateret Rheasilvia. Det er ca. 500 km bredt, næsten lige så bredt som Vesta. Nogle af stumperne er faldet ned på Jorden som meteoritter.',
       mereSpørg: 'Hvad er bjerget i midten?',
@@ -75,9 +75,9 @@ export const ASTEROIDEBÆLTET = {
       id: 'ceres',
       spørg: 'Så fløj Dawn videre til Ceres, den største klode i bæltet. På vejen så den to lyse pletter, og ingen vidste, hvad de var.',
       gør: 'Tryk på pletten med den gule ring, og flyv ned i krateret.',
-      så: 'Pletterne er salt. Saltvand fra ca. 40 km nede kom op gennem revner og fordampede, og saltet blev liggende.',
+      så: 'Pletterne er salt! Saltvand kom op gennem revner og fordampede, og saltet blev liggende. Noget af det kom nok helt fra ca. 40 km nede.',
       mereSpørg: 'Er der stadig saltvand dernede?',
-      mere: 'Det kan der godt være. Noget af saltet har stadig vand bundet i sig, og det forsvinder på nogle hundrede år. Så saltvandet må være kommet op for ganske nylig.',
+      mere: 'Det kan der godt være. Noget af saltet har stadig vand i sig, og det vand burde forsvinde på højst nogle hundrede år. Så noget saltvand må være kommet op for ganske nylig.',
       ord: ['dvaergplanet'],
     },
   ],
@@ -86,5 +86,5 @@ export const ASTEROIDEBÆLTET = {
     skinne: 'Træk ringen helt hen til højre.',
     syd: 'Træk den anden vej, så sydpolen kommer frem.',
   },
-  slutTekst: 'Dawn kredser stadig om Ceres, slukket. Den næste sonde, Psyche, når i 2029 frem til en asteroide, der måske er af metal.',
+  slutTekst: 'Dawn kredser stadig om Ceres, slukket. I 2029 når rumsonden Psyche frem til en anden asteroide i bæltet, hvor der nok er meget metal.',
 };
