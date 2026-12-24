@@ -945,7 +945,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   tjek('omslagene: titel, navn og portræt står inden for omslaget', omslag);
   // De ti bøger på én række på pc, tablet på langs og en lav skærm på langs, og navnene står helt (B1: otte omslag er smallere)
   const rækker = [];
-  for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [667, 375], [1280, 800]]) {
+  for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [740, 360], [667, 375], [1280, 800]]) {
     await page.setViewportSize({ width, height });
     await toBilleder(page);
     rækker.push(await page.evaluate(() => ({ bredde: innerWidth, rækker: new Set([...document.querySelectorAll('#opdHylde .opd-plads')].map((e) => Math.round(e.getBoundingClientRect().bottom))).size,
@@ -1109,7 +1109,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     return {
       titel: document.querySelector('#opdBog .bog-titel')?.textContent, portræt: document.querySelector('#opdBog .bog-portræt img')?.getAttribute('src'),
       heltUde: viser.right > skala.right && viser.top > skala.bottom - 1, krystaller: document.querySelectorAll('#opdBog .bog-krystal g').length,
-      farver: [...new Set([...document.querySelectorAll('#opdBog .bog-krystal svg *')].flatMap((e) => { const s = getComputedStyle(e); return [s.fill, s.stroke]; }))].filter((f) => f !== 'none').length,
+      farver: [...new Set([...document.querySelectorAll('#opdBog .bog-krystal svg :not(g)')].flatMap((e) => { const s = getComputedStyle(e); return [s.fill, s.stroke]; }))].filter((f) => f !== 'none').length,
       påVej: document.querySelector('#opdBog .bog-paa-vej')?.textContent ?? '', begynd: !!document.querySelector('#opdBog .bog-begynd'), antal: atomlabTest.opdagelser.vist().antal,
     };
   });
