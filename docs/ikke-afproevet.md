@@ -278,7 +278,6 @@
   - *Gør:* Sig ikke, hvor man skal trykke. Lad ham tænde, prøve skyderen og 10, 20 og 40 ringe, og slukke igen. Så "Udfordringer" og alle tre efter hinanden.
   - *Se efter:* Finder han selv afbryderen, batteriet og stativet (navnene siger "tryk")? Opdager han, at flere ringe hjælper? Kigger han på luppen? Kan han sige, hvorfor clipsene falder af? Er "Hold nålen mod nord" for svær? Kører det glat med 40 ringe?
   - *Godt nok:* Han løser mindst to af de tre selv og kan sige "strømmen gør sømmet til en magnet".
-- **47. Skygger fra isblokke længere væk på Enceladus (Iris Xe og RTX 4060, ca. 5 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge.*
 - **47. Skygger fra isblokke længere væk på Enceladus og stenene på Titans strand (Iris Xe og RTX 4060, ca. 8 min):** *Status prøve. Før kastede blokke over ca. 10 m væk ingen skygge, og de fleste sten på Titans strand svævede.*
   - *Hvor:* Saturn › Forsøg › "Stå på månerne" › Enceladus, med måleren (`?maal`).
   - *Gør:* Kig rundt kl. 10. Sæt klokken til ca. 17, og kig med Solen i ryggen mod den modsatte væg i revnen. Prøv også kl. 5,5. Tryk ▶ i 20 s hver gang. Tryk "Nulstil", stå stille i 10 s, og tryk "Kopiér".
@@ -369,13 +368,12 @@
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
   - *Se efter:* Er striberne og prikkerne lige så lette at se? Tager træet opmærksomheden fra skærmen? Hvor længe står der "Henter bænken …" første gang?
   - *Godt nok:* Billeder/s er næsten de samme i de to udgaver. Er den nye klart langsommere, så sig til: Så gøres den lettere på tablet.
-- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67.*
 - **74. Årstiderne: turen "Sommer til jul" (Tab A11 begge veje og telefonen, ca. 6 min, med jeres søn, uden hjælp):** *Status prøve. Afløser nr. 72, for de gamle trin er blevet til turen.*
   - *Hvor:* Solsystemet › Jorden › Årstiderne. Turen starter selv første gang, ellers med "▶ Tur".
   - *Gør:* Tag hele turen. Træk i datoen med fingeren i trin 2-5 i stedet for at trykke "Næste ›". Leg bagefter med datoen og knapperne "21. juni" og "21. december".
   - *Se efter:* Overraskede svaret i trin 1? Lagde han mærke til, at alle pilene peger samme vej? Er datoen let at ramme med en finger? Hakker billedet, når det flyver tæt på (trin 3)? Bliver han forvirret over, at aksen vender den anden vej i trin 4, eller hjælper "Har aksen flyttet sig?"
   - *Godt nok:* Han kan med egne ord sige, hvorfor vi har sommer og vinter, uden at sige, at Solen er længere væk.
-- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67. Turenes billeder beskæres i næste PR.*
+- **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67.*
   - *Hvor:* Forsiden: https://espenohalloran.github.io/atomlab/. For at se den som ny bruger: Åbn adressen i et privat vindue.
   - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange.
   - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
