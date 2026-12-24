@@ -276,6 +276,19 @@ def lak(navn, ru, billede=None):
     return s.principled(Base_Color=t.outputs[0], Roughness=ru)
 
 
+def todelt(farve):
+    """Et bord, der er hvidt for kameraet (så billedet kun viser lyset) og har sin egen farve for resten af lyset."""
+    s = Noder('todelt')
+    sti, bl = s.t.nodes.new('ShaderNodeLightPath'), s.t.nodes.new('ShaderNodeMixShader')
+    for i, c in ((1, farve), (2, (1, 1, 1, 1))):
+        a = s.t.nodes.new('ShaderNodeBsdfDiffuse')
+        a.inputs[0].default_value = c
+        s.t.links.new(a.outputs[0], bl.inputs[i])
+    s.t.links.new(sti.outputs['Is Camera Ray'], bl.inputs[0])
+    s.t.links.new(bl.outputs[0], s.ud.inputs[0])
+    return s.mat
+
+
 def sæt_rum(lampe, til_spejl=False, skala=1.0):
     """Et mørkt arbejdsværelse: et vindue med køligt aftenlys bag bordet, reoler og en varm lampe.
     til_spejl: det, metallet spejler. Der er loftet og en skærm til højre store, bløde lyskilder (som når man fotograferer messing),

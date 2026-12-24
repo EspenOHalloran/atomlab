@@ -105,13 +105,51 @@
 
 **Jeres valg samme dag: "Ja".** Alle får den nu. Farten på Tab A11 er stadig ikke målt (nr. 69), så den gamle kan vises med `?baenk=gammel`.
 
+## Bordet i Lys og farver: dommen (23. december 2026)
+**Se selv:** [lysbord.jpg](blender-proeve/lysbord.jpg) (hele bordet, brænderen og sprækken, prismet, lithium i flammen) og [lysbord-tablet.jpg](blender-proeve/lysbord-tablet.jpg), i dag til venstre og Blender til højre, fra præcis samme vinkel. Den nye: https://espenohalloran.github.io/atomlab/?lysbord=blender#lys. Den, alle får i dag: https://espenohalloran.github.io/atomlab/#lys.
+
+**Kort:** Flottere, og mest tæt på: ved flammen i trin 1, ved sprækken og ved prismet. Set over hele bordet er forskellen tydelig, men mindre end ved kvantebænken, for regnbuen og flammen er det, man ser på, og de er de samme.
+
+**Regnbuen og stregerne er hverken bedre eller dårligere:** Målt ens på pc og tablet (regnbuen 171 på pc og 170 på tablet, væggen over den 15, natriums streg 234 og 229, lithiums 135, alle ud af 255 og højst 1 fra hinanden i de to udgaver).
+
+**Bedre:**
+- Bordet er mørkt træ i stedet for en næsten sort plade. Man kan se, at det er et bord, og hvor det slutter (under regnbuen 71 mod 41).
+- Kilderne ligner rigtige apparater: brænderen med luftring og gasstuds, lampen med fatning, rørene i stativer af messing.
+- **Lyset skifter farve på tingene.** Messing og lak bliver røde ved lithium, gule ved natrium og lyserøde ved røret med hydrogen. Det er den største gevinst, og den passer til det, delen handler om.
+- Sprækken er lettere at få øje på: Den har to kæber af stål, som lyser op i kildens farve. Hullet er præcis som før.
+- Væggen har en ramme, som glider med, når den åbner sig til Solens kant. Skålene har en blå kant.
+
+**Ikke bedre:**
+- Skeernes skaft er mørke mod det mørke træ og sværere at se end i dag.
+- Fatningen under den tændte pære og foden af brænderen lyser meget op.
+- Ved "Elektronens trin" kan man se en rødlig plet af væggens lys i træet mellem atomet og trappen. Den trækker lidt opmærksomhed.
+- I trin 4 ser man næsten ingen forskel, for bordet er mørkt og ligger bag kortene.
+- Bordet svæver stadig i rummet. Flammen, glasset, saltet og strålerne er de samme.
+- Første gang skal det hentes, så der kan stå "Henter bordet …" et øjeblik.
+
+**Hvad det koster** (hele laboratoriet med natrium):
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 0,71 MB | 0 | 0,38 MB |
+| Tegnekald | 104 | 85 | 104 | 85 |
+| Trekanter | 23.000 | 45.700 | 23.000 | 39.800 |
+| Trekanter, mens noget trækkes (skyggen regnes igen) | 34.600 | 79.600 | 34.600 | 67.900 |
+| Billeder i grafikkortet | 0,3 MB | 28,4 MB | 0,3 MB | 7,3 MB |
+| Formerne | 0,5 MB | 0,6 MB | 0,5 MB | 0,5 MB |
+| Tid pr. billede på testmaskinen | 174 ms | 216 ms (+24 %) | 124 ms | 160 ms (+29 %) |
+| … mens noget trækkes | 177 ms | 226 ms (+28 %) | 126 ms | 165 ms (+31 %) |
+
+*(Målt i testbrowseren. Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: 1280×720, midterste af 14 billeder, målt to gange. Træet og rummet deles med Ørsteds bord og kvantebænken, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 70 i [Ikke afprøvet](ikke-afproevet.md).)* Tre sessioner. En ny bagning tager ca. 8 minutter.
+
+**Anbefaling:** Gør det til det, alle får, **men først når farten er målt på Tab A11** (nr. 70). Det er flottere, og lyset på tingene passer til emnet, men det er også 25-30 % tungere at tegne på testmaskinen, og regnbuen, som delen handler om, bliver ikke bedre af det. Kan tabletten ikke følge med, så behold det gamle dér og brug det nye på pc, eller gør overfladerne enklere på tabletten i en lille opgave.
+
 ## Køen (jeres go 23. december 2026: "Bare sæt alle blender forslagene i kø hvor du synes det giver mening")
 **Go til alle fem.** Rækkefølgen er valgt af orkestratoren (22) og kan ændres af jer. Kun én Blender-opgave ad gangen, fordi de deler script, træ, rum og shader, og den bruger én af de tre pladser. En ny opgave starter, når den forrige er merget, uden at vente på jeres dom over den.
 
 | Nr. | Hvad | Spor | Hvorfor her | Prompt |
 |---|---|---|---|---|
 | 1 | Kvantebænken | Kvantefysik | Størst gevinst | **lavet 23. december 2026, og alle får den** (jeres "Ja" samme dag, [prompten](arkiv/prompt-kvante-blender-4.md)) ([dommen](#kvantebænken-dommen-23-december-2026)) |
-| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | [prompten](prompt-lys-blender-1.md), startet 23. december 2026 |
+| 2 | Bordet i Lys og farver | Lys og farver | Ligner kvantebænken mest, så lampen og bordet kan genbruges. Lyset, der skifter farve, er det nye | **lavet 23. december 2026, venter på jeres dom** ([dommen](#bordet-i-lys-og-farver-dommen-23-december-2026), [prompten](arkiv/prompt-lys-blender-3.md)). Vises kun med `?lysbord=blender` |
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | skrives, når 2 er merget |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | skrives, når 3 er merget |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | skrives, når 4 er merget |

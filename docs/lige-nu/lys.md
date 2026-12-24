@@ -3,12 +3,12 @@
 *Startet 22. december 2026 efter jeres go ("Byg løs. Vi må teste senere"). Planen med fire PR'er er [plan-lys.md](../plan-lys.md), drejebogen [drejebog-lys.md](../drejebog-lys.md), koden [kode/lys.md](../kode/lys.md).*
 
 ## Senest lavet
-**PR 4c, "Wow-runden på Elektronens trin" (23. december 2026, status prøve):** Når man trykker på en streg, flyver kameraet nu ca. to sekunder gennem røret, og 170 små, lyserøde atomer (80 på touch) suser forbi og glimter i hydrogens fire farver, til man når frem til ét af dem. Så toner de andre ud, og trappen og væggen kommer frem. Atomet er ca. halvanden gang så stort og står længere fremme, så det tomme gulv på tabletten er brugt. Teksten følger med ("Ind i røret, hen til ét atom …"), og en stor, hvid klat af glød ved trappen er væk. Med "reducer bevægelse" er der ingen sværm. Test: `lys` (50 tjek).
+**Bordet fra Blender (23.-24. december 2026, tre sessioner, status prøve, kun med `?lysbord=blender`):** Bordet, kilderne, pladen med sprækken, prismets fod, væggens ramme, skålene og skeerne er bygget i Blender. Metal og lak får flammens farve. Regnbuen og stregerne er målt ens med i dag. Det er ca. 25-30 % tungere at tegne på testmaskinen, så anbefalingen er at måle på Tab A11, før alle får det. Se [dommen](../plan-grafisk-loeft.md#bordet-i-lys-og-farver-dommen-23-december-2026) og billederne [lysbord.jpg](../blender-proeve/lysbord.jpg) og [lysbord-tablet.jpg](../blender-proeve/lysbord-tablet.jpg). Test: `lys-blender` (11 tjek), og `lys` er uændret (50 tjek).
 
-**Ikke afprøvet af jer:** nr. 25 (trin 1-3 og laboratoriet), nr. 28 (trin 4), nr. 32 (det nye laboratorium), nr. 34 (de mørke streger), nr. 36 (udfordringerne) og nr. 37 (elektronens trin) i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt. På testmaskinen koster neon (12 streger) op til 15 % mere end hydrogen. Dykket gennem sværmen koster det samme som resten.
+**Ikke afprøvet af jer:** nr. 25 (trin 1-3 og laboratoriet), nr. 28 (trin 4), nr. 32 (det nye laboratorium), nr. 34 (de mørke streger), nr. 36 (udfordringerne), nr. 37 (elektronens trin) og nr. 70 (bordet fra Blender, farten på tabletten) i [ikke-afproevet.md](../ikke-afproevet.md). Tablettens billeder/s er ikke målt. På testmaskinen koster neon (12 streger) op til 15 % mere end hydrogen. Dykket gennem sværmen koster det samme som resten.
 
 ## Næste
-**Delen er hel og venter på prøven** (numrene ovenfor). Strøm og magneter har fået sit eget spor ([strom.md](strom.md)).
+**Delen er hel og venter på prøven** (numrene ovenfor). Siger I ja til bordet fra Blender, så er skiftet lille: `VIL_HAVE` i `js/lys/bord.js` vendes om (som `?baenk=gammel` ved kvantebænken), og hele `lys` køres igen. Strøm og magneter har fået sit eget spor ([strom.md](strom.md)).
 
 ## Spørgsmål til jer
-Ingen. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
+**Skal bordet fra Blender være det, alle får?** Se billedet, og prøv nr. 70 på tabletten først. Sessionens egne valg står i [plan-lys.md](../plan-lys.md).
