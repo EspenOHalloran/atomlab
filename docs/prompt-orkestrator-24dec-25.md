@@ -25,12 +25,12 @@ Navngiv chatten "Orkestrator · 24. december (25)". Læs [prompt-orkestrator.md]
 - **Færdige:** Lys og farver i Blender (1) (grenen `claude/lys-blender` er pushet, men ikke merget, og skal ikke merges før session 2) og Forsidens hvide baggrund (#933).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Lys og farver i Blender (2):** på den første frie plads. "Prompt til session 2" i [prompt-lys-blender-1.md](prompt-lys-blender-1.md) (Opus xhigh), `source_revision: claude/lys-blender`, hvor `docs/prompt-lys-blender-2.md` ligger. Vigtigst: færre trekanter på pc (99.000 mod 14.000 i dag) og et lysere bord.
+1. **Lys og farver i Blender (2):** på den første frie plads. "Prompt til session 2" i [prompt-lys-blender-1.md](arkiv/prompt-lys-blender-1.md) (Opus xhigh), `source_revision: claude/lys-blender`, hvor `docs/prompt-lys-blender-2.md` ligger. Vigtigst: færre trekanter på pc (99.000 mod 14.000 i dag) og et lysere bord.
 2. **Forsiden B:** [prompten](prompt-forsiden-b-byg.md) (Opus xhigh, to PR'er, to sessioner). Rettelsen i `js/scene3d.js` er merget, så den kan starte, når Småting · Ustabile tests er færdig (samme spor).
 3. **Bohr B1:** [prompten](prompt-bohr-2.md) (Opus, high), når `claude/ustabile-tests-2` er merget.
 4. **Årstiderne, løftet (del A):** når reviewet er merget, med `docs/prompt-aarstider-2.md` (Opus, high), uden nyt go. **Del B (jeres valg 23. december: "Tur først, så Stå i Danmark"):** efter del A turen (B2) og så B1, uden nyt go. **B1 skal være flot (jeres ord 23. december):** Opus xhigh, og vis brugeren et flot stillbillede fra Blender, før resten bygges. Skriv prompterne ud fra [review-aarstider.md](review-aarstider.md).
 5. **Asteroidebæltet A4, "Turen og eftersynet":** **jeres go 23. december: "Ok til den sidste del af asteroidebæltet"**. Samme spor som Årstiderne, så den kommer efter Årstiderne del A og B. Prompten er A4 i [drejebogen](drejebog-asteroidebaeltet.md) afsnit 17 (Opus xhigh). Sig i prompten, at der er givet go.
-6. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](prompt-lys-blender-1.md).
+6. **Huygens-sonden, Ild og Millers glasopstilling** i den rækkefølge ([køen](plan-grafisk-loeft.md)). Skriv prompten efter mønstret i [prompt-lys-blender-1.md](arkiv/prompt-lys-blender-1.md).
 7. **Jorden tæt på Mars** (jeres go 23. december: "Byg den efter A4"): spor Solsystemet, efter A4. Skriv prompten ud fra [prompt-grafik-hoej.md](prompt-grafik-hoej.md) ("Også Mars").
 8. **Curie** (jeres go 23. december: "Ja, og byg den også"): fakta og drejebog, når Bohrs bog er hel, og så byggetrinene uden at vente på prøven.
 9. **Kendte fejl** fra [åbne punkter](lige-nu/aabne-punkter.md), når en plads ellers er tom.
