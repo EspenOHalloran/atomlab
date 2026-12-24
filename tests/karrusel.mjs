@@ -248,7 +248,9 @@ for (const [navn, opts] of størrelser) {
   await p.waitForFunction((id) => window.atomlabTest.karrusel.ture().billede === `billeder/ture/${id}.jpg`, næste, { timeout: RINGEN, polling: 100 }).catch(() => {});
   const n = await tureNu();
   tjek(`${navn}: Ture har tre knapper, og vinduet og turlinjen viser den samme tur (og "Alle ture" står kun ét sted)`, n.knapper === 'overrask,ture,fremgang' && n.tur === næste && n.billede?.includes(næste) && n.linje.startsWith(`Næste tur:${forløbMed(næste).titel}`) && n.alle !== 'visible', JSON.stringify(n));
-  await p.click('[data-ture="overrask"]');
+  // Det første billede kan have et tidsstempel, der er lidt ældre end det forrige (dt < 0). Det må ikke stoppe løbet
+  const ældre = await p.evaluate(async () => { const T = await import('/js/turekort.js'); document.querySelector('[data-ture="overrask"]').click(); try { T.opdaterTure(-0.004, 0, 1.6); return ''; } catch (e) { return e.message; } });
+  tjek(`${navn}: "Overrask mig" tåler et billede med et for gammelt tidsstempel`, ældre === '', ældre);
   const undervejs = await tureNu();
   await landet();
   await p.waitForFunction(() => window.atomlabTest.karrusel.ture().billede?.includes(document.querySelector('.tur-start').dataset.tur), null, { timeout: RINGEN, polling: 100 }).catch(() => {});

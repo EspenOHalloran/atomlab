@@ -103,7 +103,7 @@ export function overraskMig() {
 export function opdaterTure(dt, afstand, synlig) {
   if (afstand < synlig + 0.1 && !billeder.has(vist.id)) visBillede(vist.id); // vinduet er på vej frem
   if (!løb || afstand > 0.6) return;
-  løb.t += dt;
+  løb.t += Math.max(0, dt); // browserens tidsstempel kan være lidt ældre end det forrige billedes
   const x = SKRIDT * (1 - (1 - Math.min(1, løb.t / LØBETID)) ** BREMS); // så mange billeder er båndet rykket
   if (løb.t >= LØBETID) {
     lander(løb.tur);
