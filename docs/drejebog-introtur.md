@@ -1,6 +1,6 @@
 # Drejebog: Introturen "Du er lavet af stjerner"
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). **I har set den, og hele turen er i gang** ([prompt-introtur-4.md](prompt-introtur-4.md), jeres ord står øverst i den). Koden: [kode/introtur.md](kode/introtur.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Forløb. **Status: Byggetrin 1 er lavet 24. december 2026** (den korte udgave, PR #992, status prøve: https://espenohalloran.github.io/atomlab/#introtur:kort). Jeres go står under "Spørgsmål til jer". Jeres første ord står i [prompt-introtur-1.md](arkiv/prompt-introtur-1.md). **I har set den, og hele turen er i gang** (jeres ord står i [prompt-introtur-4.md](prompt-introtur-4.md)): 1, 4, 6-11, 15 og 16 er lavet på https://espenohalloran.github.io/atomlab/#introtur. Næste er 12, 13 og 14 ([prompt-introtur-5.md](prompt-introtur-5.md)), så 2, 3 og 5. Koden: [kode/introtur.md](kode/introtur.md).*
 
 ## Se billederne først
 **[Hele turen på pc](introtur/introtur-pc.jpg)** og [på tablet](introtur/introtur-tablet.jpg). Billederne er fra programmet, som det ser ud i dag, uden paneler. Kun teksterne og billede 16 er sat på bagefter.
@@ -144,9 +144,13 @@ Løftene kan laves bagefter eller samtidig. Turen viser dem af sig selv, når de
 | Carbon laves af helium i røde kæmper | [NASA](https://imagine.gsfc.nasa.gov/educators/lessons/xray_spectra/background-lifecycles.html), [NASA om stjernetyper](https://science.nasa.gov/universe/stars/types/) |
 | Carbon kommer både fra stjerner som Solen og fra kæmpestjerner. Fordelingen er usikker | [arXiv 2511.20752](https://arxiv.org/pdf/2511.20752) |
 | Stearin og kroppen har begge carbon, hydrogen og oxygen | [fakta-ild.md](fakta-ild.md) (stearinsyre, C₁₈H₃₆O₂) |
+| Carbon laves i stjerner og ikke i Big Bang, mest i ældre stjerner og røde kæmper | [Universe Today](https://www.universetoday.com/articles/carbon-12-is-an-essential-building-block-for-life-and-scientists-have-finally-figured-out-how-it-forms-in-stars), [astro-ph/0007178](https://arxiv.org/pdf/astro-ph/0007178) |
+| Kernen bliver til en neutronstjerne eller et sort hul (derfor "kan"), og det, der kastes ud, blandes i gassen, som nye stjerner laves af | [NASA Genesis](https://solarsystem.nasa.gov/genesismission/gm2/mission/pdf/Supernovae.pdf), [Chandra](https://chandra.harvard.edu/edu/formal/stellar_ev/story/index11.html) |
+| Solsystemet blev til af en sky for ca. 4,6 milliarder år siden, efter at ældre stjerner havde levet og var døde | [NASA Space Place](https://spaceplace.nasa.gov/solar-system-formation/), [JPL](https://www.jpl.nasa.gov/news/mysteries-of-the-solar-nebula/) |
+| Isen på Enceladus er næsten ren vandis, altså hydrogen og oxygen, som du også er lavet af | [USGS](https://www.usgs.gov/publications/composition-and-physical-properties-enceladus-surface) |
 | Enceladus' fontæner kommer fra et hav under isen | [fakta-maaner-liv.md](fakta-maaner-liv.md) |
 
-Kilderne på nettet er læst i søgeresultater, ikke side for side. "Midten kan blive til et sort hul" og "Sådan en sky blev til vores solsystem" er almindelig lærebogsviden og er ikke slået op igen. Det gør PR 1-3 med `/faktatjek`. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
+Kilderne på nettet er læst i søgeresultater, ikke side for side. **Sætningerne i 4, 6-11 og 15 er tjekket 24. december 2026:** Intet skulle rettes. 12, 13 og 14 tjekkes, når de bygges. **Den korte udgaves tekster er tjekket 24. december 2026** (hydrogen er 9,5-10 % af vægten i flere kilder, og carbon laves af tre heliumkerner i røde kæmper): Intet skulle rettes. Nogle artikler siger 93 % eller 86 % fra stjerner, men de regner med andre tal for hydrogen, så "ca. 9 ud af 10 kilo" bliver stående.
 
 **Fælder:**
 - **"Du er lavet af stjerner" passer efter vægt, ikke efter antal.** Ca. 6 af 10 atomer i kroppen er hydrogen, og det er fra Big Bang. Derfor står linjen om de 9 kilo på slutkortet.

@@ -2,13 +2,15 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (24. december 2026): Introturens byggetrin 1, den korte udgave** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), status prøve, nr. 82):
-- **Se den:** https://espenohalloran.github.io/atomlab/#introtur:kort (ca. et minut, syv scener, fra stearinlyset til solopgangen over Jorden). Den er ikke på forsiden endnu.
-- **Til sidst:** carbonkernen står frit, glimtet er mindre, slutkortet står på Jordens mørke side, turen gemmer intet, og testen `introtur` er lavet.
-- **Valgt af Claude, ikke i drejebogen:** Et startkort med "Start". Uden et tryk må browseren ikke spille lyd eller fylde hele skærmen, og imens hentes scenerne.
-- **Ikke målt:** ventetiden og overgangene på Tab A11. Enceladus tager længst.
+**Senest lavet (24. december 2026): Hele introturen, del 1** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur (ca. 2 minutter, ni scener). Den korte er uændret på `#introtur:kort`.
+- **Den røde tråd er atomerne** (jeres ord: "der mangler lidt rød tråd"): Hver scene svarer på den forrige. Mellem det sorte hul og Enceladus er der nu en ny stjerne, der tænder, og Saturn med Solen bag ringene.
+- **Startkortet har "Normal" og "Høj"** på pc. Valget gælder kun, mens turen kører, og grafikken skifter ikke midt i den. Høj tegner nu også et 4K-fjernsyn i alle dets pixel, når Windows forstørrer til 300 %. Før blev det 2560 × 1440.
+- **Slutter med "Hvor vil du hen?"** med ni knapper til de steder, man har set.
+- **Mangler endnu:** stregkoden, bøgerne (Opdagelserne, som I savnede) og gåderne. Og vejen ind i kroppen (cellen, kernen, carbonatomet).
+- **Ikke målt:** farten i Høj på jeres pc og 4K-fjernsyn.
 
-**Næste i introturen:** Prøv den (nr. 82). Så byggetrin 2, vejen ind i kroppen og stjernerne, i en ny session med [prompt-introtur-3.md](../prompt-introtur-3.md) (Opus, xhigh). Jeres svar fra prøven skal med i den.
+**Næste i introturen:** Stregkoden, bøgerne og gåderne i en ny session med [prompt-introtur-5.md](../prompt-introtur-5.md) (Opus, xhigh).
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 
