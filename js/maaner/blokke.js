@@ -444,7 +444,7 @@ const blokVertex = (blender) => /* glsl */ `
   }`;
 
 // Stenene fra Blender (blender i BLOKKE, billeder/solsystem/lav_sten.py): normalen, krogene og farvetonen fra den fine sten,
-// slået op efter retningen fra stenens midte, foldet ud som i scriptet (fold). Kaldes uden for if-sætninger (fwidth).
+// slået op efter retningen fra stenens midte, foldet ud som i scriptet (fold). Må kun kaldes i en if, der er ens for alle pixel (fwidth).
 const STEN_GLSL = /* glsl */ `
       uniform sampler2D tSten;
       uniform vec4 uSten;   // 1, når den er hentet, felterne på hver led og punkter pr. felt
