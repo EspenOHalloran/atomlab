@@ -104,7 +104,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 
 | Det vidste de | Det ved vi nu |
 |---|---|
-| Pierre bandt radium på armen i ti timer. Det gjorde ikke ondt, men gav et sår, der tog måneder om at hele | Strålingen ødelægger cellerne indefra. Man mærker det først bagefter |
+| Pierre bandt radium på armen i ti timer. Det gjorde næsten ikke ondt, men gav et sår, der tog måneder om at hele | Strålingen ødelægger cellerne indefra. Man mærker det først bagefter |
 | Fingrene blev hårde og ømme. Radium skulle gemmes i bly | Også små mængder kan skade, når man får dem hver dag i mange år |
 | De var trætte og syge. Lægerne gav det kolde skur skylden | Strålingen kan godt have været en del af grunden |
 

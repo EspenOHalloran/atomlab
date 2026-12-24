@@ -143,5 +143,6 @@ export const GÅDE = {
   kerne: 'Stenen strålede for meget, fordi der gemte sig stoffer i den, som ingen kendte. Marie og Pierre Curie fandt to ved at følge strålingen.',
   efter: { titel: 'Hvorfor var stregen så vigtig?', tekst: 'Ved 60 gange uran kunne man næsten ikke se den. Ved 900 var den tydelig. Så stregen og strålingen måtte komme fra det samme stof. Fra polonium fandt Demarçay ingen ny streg, så der var de selv i tvivl.' },
   link: { gaa: 'lys', tekst: 'Lær at læse stregkoder' }, // Lys og farver
+  videre: 'Men kunne nogen se det?', // til Skuret (C5)
   igen: 'Prøv igen',
 };
