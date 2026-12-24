@@ -1,6 +1,7 @@
 // Det sorte hul (js/data/sorthul.js): lysets bane, skyggens størrelse, fotonkuglen, ISCO, rødforskydningen og
 // farverne. Kører uden browser. Shaderen i js/kosmos/linse.js regner med de samme skridt.
 import * as S from '../js/data/sorthul.js';
+import { lavLinsefart, glemSkærmFart } from '../js/data/linsefart.js';
 
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -74,6 +75,31 @@ tjek('skiven er varmest ved 49/36 af inderkanten og 0 ved inderkanten', nær(S.t
 const [r2, g2, b2] = S.sortlegeme(2000), [r6, g6, b6] = S.sortlegeme(6500), [r15, , b15] = S.sortlegeme(15000);
 tjek('sortlegeme: 2.000 K er orange, 6.500 K næsten hvid, 15.000 K blålig', r2 > 2 * g2 && g2 > 5 * b2 && nær(r6, b6, 0.15) && nær(g6, 1, 0.1) && b15 > 1.5 * r15);
 tjek(`farvetabellen har ${S.FARVER} punkter med lysstyrken 1`, S.farvetabel().length === S.FARVER && S.farvetabel().every(([r, g, b]) => nær(0.2126 * r + 0.7152 * g + 0.0722 * b, 1, 1e-9)));
+
+// Den dynamiske opløsning (js/data/linsefart.js): tænkte grafikkort og skærme, 15 sekunder. ms(t, skala) er tiden til næste billede
+const kør = (ms, { touch = false, hak = [], sek = 15, gpu = () => null } = {}) => {
+  glemSkærmFart();
+  const f = lavLinsefart({ start: touch ? 0.5 : 1, mindst: touch ? 0.3 : 0.4, touch });
+  const ud = [], t0 = 5000;
+  let t = t0;
+  while (t < t0 + sek * 1000) {
+    f.billede(t, { gpuMs: f.vilHaveGpu() ? gpu(f.skala()) : null });
+    ud.push(f.skala());
+    const h = hak.findIndex((x) => t - t0 >= x[0]);
+    t += h >= 0 ? hak.splice(h, 1)[0][1] : ms(f.skala(), ud.length);
+  }
+  return { mindst: Math.min(...ud), slut: ud.at(-1) };
+};
+const hz = (n) => () => 1000 / n;
+tjek('pc: et hak på 1,2 s ved et sceneskift gør ikke billedet sløret (60 billeder/s)', kør(hz(60), { hak: [[0, 1200], [4500, 1200]] }).mindst === 1);
+tjek('pc: en skærm på 50 billeder/s bliver skarp', kør(hz(50), { hak: [[0, 1200]] }).mindst === 1);
+const s30 = kør(hz(30));
+tjek('pc: en skærm på 30 billeder/s ender skarp, når det ikke hjælper at skrue ned', s30.slut === 1 && s30.mindst > 0.7, JSON.stringify(s30));
+tjek('pc: med grafikkortets tid falder den slet ikke på en skærm på 30 (linsen bruger 6 ms)', kør(hz(30), { gpu: () => 6 }).mindst === 1);
+const tung = kør((s) => 45 * s * s + 4, { gpu: (s) => 45 * s * s });
+tjek('pc: et for langsomt grafikkort (45 ms i fuld opløsning) får en lavere opløsning', tung.slut < 0.75 && tung.slut >= 0.4, JSON.stringify(tung));
+const t30 = kør(hz(30), { touch: true });
+tjek('tabletten falder med det samme som før', t30.slut === 0.3 && kør(hz(60), { touch: true, hak: [[0, 1200]], sek: 2 }).mindst < 0.5, JSON.stringify(t30));
 
 console.log(`\n${ok} OK, ${dårlig} FEJL`);
 process.exit(dårlig ? 1 : 0);
