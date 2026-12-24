@@ -113,7 +113,7 @@ Ca. 90 billeder fra alle syv verdener er set (i pc-størrelse, og de 15 valgte o
 | Nr. | Hvad | Hvordan | Status |
 |---|---|---|---|
 | 1 | Supernovaens sky | **Ikke Blender.** Gas og støv laves bedst i en shader. Egen session | Ny |
-| 2 | Bordet under stearinlyset | Blender. Turens første billede | I kø: Ilds bord ([prompten](prompt-ild-blender-1.md)) |
+| 2 | Bordet under stearinlyset | Blender. Turens første billede | Lavet 24. december 2026, kun med `?ildbord=blender`, til I har valgt ([dommen](plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)) |
 | 3 | Hylden med bøger | Blender: træ, læder og guld, der står stille. Den ene bog, der åbner sig, i koden. Højst 0,6 MB | Ny |
 
 **Kun nr. 2 og 3 er Blender-opgaver.** Lysbordet er allerede fra Blender og ser rigtig godt ud (12). Huygens-sonden er vurderet i den nye udgave: Den er flot tæt på, men lille og alene i en orange dis, så den er ikke med. Nej til cellen, DNA'et, atomet, stjernen, det sorte hul og kloderne, efter [listen](erfaringer/blender.md).
