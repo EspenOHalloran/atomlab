@@ -493,13 +493,22 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const alt = JSON.stringify([fl, t.VEJE, t.FRI, t.OPSLAG]), før = JSON.stringify([t.FORSIDE, fl.om, fl.trin.slice(0, 2)]);
   tjek('Bohrs tur: tre trin og to gæt (to og tre svar), intet i forsiden og trin 1-2 røber reglen, ingen tekst siger, at Bohr forklarede den, og intet er "på vej" længere',
     fl.id === 'det-umulige-atom' && fl.trin.map((x) => x.id).join() === 'fald,roer,regel' && fl.trin.map((x) => x.gæt?.valg.length ?? 0).join() === '2,0,3' && fl.trin.every((x) => x.mereSpørg && x.mere) && !/på vej\./.test(alt) && !t.FORSIDE.påVej
-    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
+    && t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden' && !/bestemte|\bhop|\bspring|\bregel\b/i.test(før) && !/Bohr forklar/i.test(alt) && /hafnium/.test(fl.opsamling.betydning) && t.FRI.skilte.burde === 'Sådan burde det være' && t.FRI.skilte.er === 'Sådan er det', alt);
   // De tre regler (B3): lyset fra hver regnet i js/data, og kun én passer. Hoppene mod Rydbergs formel
   const lys = Object.fromEntries(t.REGLER.map((x) => [x, t.lysFor(x)]));
   tjek('Bohrs tre regler: "alle steder" giver en regnbue gennem alt synligt lys, "én ring" giver intet, og kun "bestemte ringe" giver de fire streger (hop til ring 2, n² Bohr-radier), og hop til ring 1 er ultraviolette',
     t.REGLER.filter((x) => t.passer(lys[x])).join() === 'bestemte' && lys.alle.bånd[0] > SYNLIG[1] && lys.alle.bånd[1] < SYNLIG[0] && !lys.en.bånd && !lys.en.streger.length && !lys.bestemte.bånd && lys.bestemte.streger.every((nm, i) => Math.abs(nm - rydberg(i + 3)) < 0.1)
     && t.RINGE.map(t.ringVed).join() === '1,4,9,16,25,36' && [2, 3, 4, 5, 6].every((n) => !synlig(t.hopLys(n, 1))) && t.FRI.regler.kort.map((k) => k.id).join() === t.REGLER.join() && t.FRI.kapitler.map((k) => k.id).join() === 'fald,regel', JSON.stringify(lys));
   // Noget, man selv finder (stilguiden C3): lyset begynder et andet sted, når man slipper tættere på
+  // Gåden "Stjernens streger" (B4): stregerne mod Rydbergs formel med kernens masse, og de tre atomer mod stjernens fem
+  const Ry = (masse) => 10973731.568 / (1 + 1 / (1822.888 * masse)), luft = (Z, m, fra, til) => 1e9 / (Ry(m) * Z * Z * (1 / til ** 2 - 1 / fra ** 2)) / 1.00028;
+  const antal = Object.fromEntries(t.ATOMER.map((x) => [x.id, t.passerMed(x.id).join('')])), G = t.GÅDE, gåde = JSON.stringify(G);
+  tjek('Bohrs gåde: stjernens fem streger er heliums med én elektron (hop til ring 4), hver anden passer med hydrogen (0,1-0,4 nm fra), helium med to elektroner passer med ingen, og kun ét atom giver alle fem',
+    t.STJERNE.map((x) => x.toFixed(1)).join() === '656.0,541.2,485.9,454.2,433.9' && t.STJERNEHOP.every(([fra, til], i) => til === 4 && Math.abs(luft(2, 4.0015, fra, til) - t.STJERNE[i]) < 0.1)
+    && antal.hydrogen === '024' && antal.helium === '' && antal.heliumEn === '01234' && t.atomMed('hydrogen').streger.every((nm, i) => { const d = nm - t.STJERNE[2 * i]; return d > 0.1 && d < 0.4 && Math.abs(nm - luft(1, 1.00728, i + 3, 2)) < 0.15; }), JSON.stringify([t.STJERNE, antal]));
+  tjek('Bohrs gåde: teksterne passer med faktafilen (Fleming og Pickering 1896, Evans 1913 med "en streg"), røber ikke svaret før tid, siger ikke, at Bohr så stjernen, eller at stjernen er grøn, og siger ærligt, at stregerne er mørke i virkeligheden',
+    /Fleming/.test(G.forord.tekst) && /Pickering/.test(G.forord.tekst) && G.forord.sted === 'USA, 1896' && !/helium/i.test(JSON.stringify([G.forord, G.linjer.start, G.linjer.første])) && /1913.*Evans.*en streg/.test(gåde) && !/Bohr (så|kiggede)|grøn stjerne|stjernen er grøn/i.test(gåde) && /mørke/.test(G.ærligt)
+    && t.VEJE.veje[0].opslag === 'gaaden' && t.VEJE.veje.filter((x) => x.primær).length === 1, gåde);
   tjek('Bohrs laboratorium: ingen tekst siger, at lyset begynder et andet sted, og de tre knapper slipper langt ude (844 nm), i grønt og usynligt', !/begynd|starter|farve/i.test(JSON.stringify([t.FRI.svar, t.FRI.kapitler, t.FRI.slip]))
     && t.FRI.slip.valg.map((v) => farveNavn(t.lysVed(v.r))).join() === 'rød,grøn,ultraviolet', JSON.stringify(t.FRI.slip));
 }
@@ -1829,6 +1838,81 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   tjek('Bohrs laboratorium: elektronen slippes, hvor man vil. Fra 5 a₀ begynder lyset ved grønt, fra 3 a₀ kan det ikke ses, båndet venter, til man slipper, knappen gør det samme, og de forrige fald står under',
     /vidste Bohr ikke/.test(slut.lille) && slut.veje.some((x) => /Tag turen igen/.test(x)) && midte.holdt.lysFra === null && !midte.holdt.falder && Math.abs(midte.holdt.r - 5) < 0.1 && Math.abs(midte.efter.lysFra - 510) < 15 && midte.efter.faldet
     && tæt.efter.lysFra < 380 && tæt.efter.faldet && mørkt.every((x) => x < 40) && knap.faldet && Math.round(knap.lysFra) === 845 && knap.før.length === 2 && knap.før[0][0] < 380, JSON.stringify({ slut, midte: midte.efter, tæt: tæt.efter, mørkt, knap }));
+  await ctx.close();
+}
+// Bohrs gåde "Stjernens streger" (B4): forordet, et slip for tidligt giver et vink, båndet trækkes op med musen, to streger er tilbage, et kort trækkes
+// hen på billedet, tastaturet vælger det rigtige atom, løsningen gemmes, og luppen skiller den røde streg i to
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1024, height: 768 } }, '#opdagelser');
+  const O = (f, a) => page.evaluate(f, a);
+  const spol = (s) => O((s) => { const x = atomlabTest.opdagelser.scene(); x.spol(s); return x.tilstand(); }, s);
+  await vent(page, påHylden, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden && !document.querySelector('#opdBog .bog-blad'));
+  await page.click('#opdBog .ag-forord-knap');
+  await vent(page, () => { const s = atomlabTest.opdagelser.scene().tilstand(); return !s.forord && s.W > 100 && document.querySelector('#opdBog .bg-strimmel').offsetWidth > 100; });
+  await ståStille(page);
+  const start = await spol(0.1);
+  const træk = async (vælger, dx, dy) => { const b = await page.locator(vælger).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 3 }); await page.mouse.move(x + dx, y + dy, { steps: 3 }); await page.mouse.up(); };
+  const vej = start.bånd.mål - start.bånd.hjem;
+  await træk('#opdBog .bg-strimmel', 0, vej * 0.35);
+  const forKort = await spol(1.5);
+  await træk('#opdBog .bg-strimmel', 12, vej * 0.8); // "tæt på" tæller (stilguiden B5)
+  const lagt = await spol(3);
+  const pix = await O(() => [656, 541, 600].map((nm) => Math.max(...atomlabTest.opdagelser.scene().pixel(nm).slice(0, 3))));
+  tjek('Bohrs gåde: forordet fører til stjernens lys, et slip for tidligt giver et vink og går hjem, og et træk næsten derop lægger båndet på plads, så tre streger passer og to er tilbage',
+    start.del === 1 && start.k === 0 && !start.lagt && forKort.k === 0 && !forKort.lagt && /helt op/.test(forKort.linje) && lagt.lagt && lagt.k === 1 && lagt.del === 2 && lagt.passer === 3 && lagt.vist === 5 && /Hver anden streg passer/.test(lagt.linje) && pix[0] > 150 && pix[1] > 150 && pix[2] < 40, JSON.stringify({ start, forKort, lagt, pix }));
+  const vindue = await page.locator('#opdBog .oeg-kort').boundingBox(), kortet = await page.locator('#opdBog [data-atom="helium"]').boundingBox();
+  await træk('#opdBog [data-atom="helium"]', 0, 90);
+  const forbi = await spol(0.5);
+  await træk('#opdBog [data-atom="helium"]', vindue.x + vindue.width / 2 - kortet.x - kortet.width / 2, vindue.y + vindue.height / 2 - kortet.y - kortet.height / 2);
+  const helium = await spol(4);
+  await page.locator('#opdBog [data-atom="heliumEn"]').focus();
+  await page.keyboard.press('Enter');
+  const undervejs = await spol(1.2), fundet = await spol(8);
+  const gemt = await O(() => Boolean(JSON.parse(localStorage.getItem('atomlabOpdagelserGaader') ?? '{}').bohr));
+  tjek('Bohrs gåde: et kort ved siden af giver et vink, helium trukket hen på billedet passer med ingen, og helium, der mangler en elektron (med Enter), giver alle fem og et hop for hver, og løsningen gemmes',
+    forbi.atom === 'hydrogen' && /Slip kortet/.test(forbi.linje) && helium.atom === 'helium' && helium.passer === 0 && helium.del === 2 && undervejs.del === 2 && undervejs.vist > 0 && undervejs.vist < 5 && fundet.del === 3 && fundet.passer === 5 && fundet.hoppet === 5 && fundet.løst && /Alle fem passer/.test(fundet.linje) && gemt && !fundet.forord, JSON.stringify({ forbi, helium, undervejs, fundet, gemt }));
+  await page.click('#opdBog .bg-lup-knap');
+  await page.click('#opdBog .bg-spørg');
+  const lup = await O(() => ({ ...atomlabTest.opdagelser.scene().tilstand(), svar: !document.querySelector('#opdBog .bg-svar').hidden, tekst: document.querySelector('#opdBog .tg-efter').textContent, hylde: Boolean(document.querySelector('#opdBog .bog-næste')?.offsetWidth), videre: Boolean(document.querySelector('#opdBog .tg-videre')) }));
+  await page.click('#opdBog .tg-igen');
+  await vent(page, () => document.querySelector('#opdBog .bg-strimmel')?.offsetWidth > 100);
+  await page.locator('#opdBog .bg-strimmel').focus();
+  await page.keyboard.press('ArrowUp');
+  const igen = await spol(3);
+  tjek('Bohrs gåde: luppen og "Hvorfor ikke helt samme sted?" åbner, der er ingen knap til en side, der ikke er bygget, og "Prøv igen" starter forfra, hvor pil op lægger båndet',
+    lup.lup && lup.svar && /Evans/.test(lup.tekst) && /mørke/.test(lup.tekst) && (lup.videre !== lup.hylde) && igen.del === 2 && igen.passer === 3 && igen.løst && !igen.lup, JSON.stringify({ lup, igen }));
+  await ctx.close();
+}
+// Bohrs gåde på telefonen med "reducer bevægelse": alt i del 1 og 2 kan ses uden at rulle, og båndet er på plads med det samme
+for (const [width, height] of [[844, 390], [360, 640]]) {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('bohr'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.evaluate(() => { while (atomlabTest.opdagelser.vist().opslag !== 'gaaden' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visGåden && !document.querySelector('#opdBog .bog-blad'));
+  await page.tap('#opdBog .ag-forord-knap');
+  await vent(page, () => document.querySelector('#opdBog .bg-strimmel')?.offsetWidth > 100);
+  await ståStille(page);
+  const plads = () => page.evaluate(() => {
+    const ramme = document.querySelector('#opdBog > .bog-ramme:not(.bog-blad)').getBoundingClientRect(), side = document.querySelector('#opdBog .tg-side'), felt = document.querySelector('#opdBog .bog-scene');
+    const k = [...document.querySelectorAll('#opdBog .bog-bg :is(button, .tg-linje)')].filter((e) => e.offsetWidth);
+    return { antal: k.length, ude: k.filter((e) => { const r = e.getBoundingClientRect(); return r.left < ramme.left || r.right > ramme.right + 0.5 || r.top < ramme.top || r.bottom > ramme.bottom + 0.5 || (e.tagName === 'BUTTON' && r.height < 43.5); }).map((e) => e.textContent || e.className), ruller: Math.max(side.scrollHeight - side.clientHeight, felt.scrollHeight - felt.clientHeight), bred: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  const del1 = await plads();
+  const stilleFør = await vent(page, () => !atomlabTest.opdagelser.scene().tilstand().kører, null, 8000);
+  await page.tap('#opdBog .bg-strimmel');
+  const lagt = await vent(page, () => atomlabTest.opdagelser.scene().tilstand().del === 2, null, 8000);
+  const del2 = await plads();
+  await page.tap('#opdBog [data-atom="heliumEn"]');
+  const løst = await vent(page, () => { const s = atomlabTest.opdagelser.scene().tilstand(); return s.del === 3 && !s.kører; }, null, 8000);
+  const slut = await page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
+  tjek(`Bohrs gåde på ${width}×${height} med "reducer bevægelse": båndet, linjen og de tre atomer kan ses uden at rulle og er mindst 44 px høje, og båndene og hoppene er der med det samme og står stille`,
+    stilleFør && lagt && løst && del1.antal === 2 && del2.antal === 4 && [del1, del2].every((x) => !x.ude.length && x.ruller <= 1 && !x.bred) && slut.passer === 5 && slut.plads >= 60 && slut.bånd.b >= 200, JSON.stringify({ stilleFør, lagt, løst, del1, del2, slut }));
   await ctx.close();
 }
 // Bohrs tur med ROLIG på en telefon på langs: "Næste ›" viser alle tre trin uden bevægelse, og båndene og stregernes navne er i billedet

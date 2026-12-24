@@ -29,7 +29,7 @@ const rgb = (c, a = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 const farve = (nm) => lysFarve(nm).map((x) => Math.round(x * 255));
 const lysere = (c, t) => c.map((x) => Math.round(x + (255 - x) * t));
 // Atomets tegning på kortet: kernen (større for helium) og elektronerne på en ring. En stiplet plads viser den, der mangler
-const ikon = ({ elektroner, kerne }) => `<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle class="fyldt" cx="16" cy="16" r="${kerne === 2 ? 4.4 : 3}"/><circle class="fyldt" cx="28" cy="16" r="2.6"/>${elektroner === 2 ? '<circle class="fyldt" cx="4" cy="16" r="2.6"/>' : kerne === 2 ? '<circle class="mangler" cx="4" cy="16" r="2.8"/>' : ''}</svg>`;
+const ikon = ({ elektroner, kerne }) => `<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle class="fyldt" cx="16" cy="16" r="${kerne === 2 ? 4.4 : 3}"/><circle class="fyldt" cx="28" cy="16" r="2.6"/>${elektroner === 2 ? '<circle class="fyldt" cx="4" cy="16" r="2.6"/>' : kerne === 2 ? '<circle class="mangler" cx="4.6" cy="16" r="3.4"/>' : ''}</svg>`;
 
 export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
   const T = tekster, L = T.linjer, S = T.skilte;
@@ -233,7 +233,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       g.restore();
       tekst(String(fra), A[0] + 9, A[1], { a, str: p.str - 1, align: 'left' });
     });
-    tekst(`${S.ring} 4`, x0 + r(4) * 0.5 + 4, Math.min(H - p.str * 0.8, y0 + r(4) + p.str), { a, str: p.str - 1 });
+    tekst(r(4) > 56 ? `${S.ring} 4` : '4', x0 + r(4) - 9, y0, { a, str: p.str - 1, align: 'right' }); // ved det midterste hop
   }
   // Luppen: 0,3 nm er tydelige her. Rødt er til venstre, så hydrogens (656,3) står til venstre for stjernens (656,0)
   function luppen(p) {
@@ -366,6 +366,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   }
   function sætLup(til) {
     lup = til;
+    boks.classList.toggle('med-lup', til); // på et smalt felt bliver billedet stående øverst, mens man læser
     $('.bg-lup-knap')?.setAttribute('aria-pressed', String(til));
     const t = $('.bg-lup-tekst');
     if (t) t.hidden = !til;

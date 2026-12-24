@@ -142,7 +142,7 @@ export const GÅDE = {
   bånd: { hydrogen: 'hydrogen', helium: 'helium', heliumEn: 'helium, der mangler en elektron' },
   efter: [
     { titel: 'Hvorfor ligner det hydrogen?', tekst: 'Heliums kerne trækker dobbelt så hårdt. Så kommer der en ekstra streg imellem hver af hydrogens, og hver anden rammer næsten samme sted.' },
-    { titel: 'Passede det?', tekst: 'Samme år sendte E.J. Evans i Manchester strøm gennem rent helium. Han fandt en streg, som Bohrs regel gav til helium, der mangler en elektron.' },
+    { titel: 'Passede det?', tekst: 'I 1913 sendte E.J. Evans i Manchester strøm gennem rent helium. Han fandt en streg, som Bohrs regel gav til helium, der mangler en elektron.' },
   ],
   lup: {
     knap: 'Se den røde streg i en lup',
