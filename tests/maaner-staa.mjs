@@ -769,8 +769,13 @@ if (!process.argv.includes('--uden-browser')) {
     await r.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'), null, { timeout: 60000 });
     await r.evaluate(() => atomlabTest.solsystem.vælg('staamaaner'));
     await r.waitForFunction(() => { const t = atomlabTest.solsystem.fænomen(); return t.vist() && t.klar(); }, null, { timeout: 120000, polling: 100 });
-    await r.evaluate(() => atomlabTest.solsystem.fænomen().trykRing());
-    const ind = await r.evaluate(() => ({ tæppe: document.querySelector('.maane-taeppe')?.style.opacity, tilstand: atomlabTest.solsystem.fænomen().tilstand() }));
+    // Trykket og aflæsningen i samme kald: Toningen varer 0,33 s i rigtig tid, og fik testen ikke CPU imellem to kald, stod
+    // man allerede på isen (genskabt 24. december 2026 ved at give testens proces lav prioritet)
+    const ind = await r.evaluate(() => {
+      const t = atomlabTest.solsystem.fænomen();
+      t.trykRing();
+      return { tæppe: document.querySelector('.maane-taeppe')?.style.opacity, tilstand: t.tilstand() };
+    });
     await r.waitForFunction(() => atomlabTest.solsystem.fænomen().stillet() && document.querySelector('.maane-taeppe')?.style.opacity === '0', null, { timeout: 30000, polling: 50 });
     const ude = await r.evaluate(() => atomlabTest.solsystem.fænomen().kamera());
     tjek('"reducer bevægelse": flyvningen ned er en toning (tæppet toner ind, og bagefter står man på isen, og tæppet er væk)', ind.tæppe === '1' && ind.tilstand === 'ned' && Math.abs(ude.højde - 1.7) < 0.05, JSON.stringify([ind, ude]));

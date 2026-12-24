@@ -444,3 +444,8 @@
   - *Se efter:* Føles loddet let at styre, eller driller det? Mærker man det, når søjlen bryder gennem stregen? Kan skriften i tegningen læses på højkant? Er knapperne med de 12 prøver store nok? Opdager han selv, at ét af uranpulverne går over stregen ved rent uran? (Det sorte. Sig det ikke.)
   - *Spørg bagefter:* Hvad var forskellen på de to sten? (De var lavet af det samme, men den fra bjerget strålede meget mere.) Hvad tænkte Marie så? (Der gemmer sig noget i stenen.)
   - *Godt nok:* Han siger selv, at de to sten var det samme stof, uden at I spørger to gange.
+- **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
+  - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
+  - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
+  - *Spørg bagefter:* Hvordan fandt de stofferne? (De delte stenen op og fulgte den del, der strålede mest.) Hvad var beviset på radium? (En streg, som intet kendt stof har.)
+  - *Godt nok:* Han forstår selv "stærkere" og "svagere" på skalaen, og barium falder let på plads.
