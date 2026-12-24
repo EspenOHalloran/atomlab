@@ -5,7 +5,7 @@
 
 const GÆT_FALD = {
   valg: [
-    { tekst: 'Den bliver ved med at løbe rundt', svar: 'Det gør Månen jo. Men elektronen er elektrisk, og så koster det energi at dreje.' },
+    { tekst: 'Den bliver ved med at løbe rundt', svar: 'Det gør Månen jo. Men elektronen er elektrisk, og efter de regler koster det energi at dreje.' },
     // Bohr 1913, del I's indledning: banerne bliver mindre og mindre, til de er på størrelse med kernen
     { tekst: 'Den falder ind i kernen', svar: 'Rigtigt, og det var netop problemet.' },
   ],
@@ -19,7 +19,7 @@ export const DET_UMULIGE_ATOM = {
   om: 'et atom, der ikke burde kunne findes',
   bagefter: 'Bagefter leger du frit.',
   // Kun det, trin 1-2 har vist. Bogens hele kernesætning kommer med reglen (B3)
-  kernesætning: 'Efter reglerne i 1913 burde elektronen falde ind i kernen og lave en hel regnbue på vejen. Rigtig hydrogen laver kun fire streger.',
+  kernesætning: 'Efter reglerne i 1913 burde elektronen falde ind i kernen og lave en hel regnbue på vejen. Rigtig hydrogen laver kun fire streger, man kan se.',
   opsamling: {
     hvorfor: 'De gamle regler passede på radioer og motorer, men ikke på det enkleste atom af alle. Så manglede der noget i dem.',
     betydning: 'Du og alt omkring dig er lavet af atomer. Efter de gamle regler burde de falde sammen på et øjeblik, og i 1913 kunne ingen forklare, hvorfor de ikke gør det.',
