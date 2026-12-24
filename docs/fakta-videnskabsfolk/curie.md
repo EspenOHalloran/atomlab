@@ -125,11 +125,11 @@ Marie sagde det selv i Stockholm i 1911, og bogen følger hende:
 
 | Det, vi ved nu | Kilde | Sikkerhed |
 |---|---|---|
-| Hun døde 4. juli 1934. **Sygdommen:** en blodsygdom, hvor knoglemarven holder op med at lave nok blod (aplastisk anæmi). Fröman skriver leukæmi | Wikipedia og AIP (søgeresultat) mod Fröman | Usikker, hvilken. Skriv **"en blodsygdom"** |
-| **Årsagen:** Sanatoriets leder mente, at mange års stråling havde skadet hendes knoglemarv | AIP (kun set i et søgeresultat) | Ret sikker |
+| Hun døde 4. juli 1934. **Sygdommen:** Sanatoriets leder skrev "an aplastic pernicious anemia of rapid, feverish development", altså en blodsygdom, hvor knoglemarven ikke laver nok blod. Fröman skriver leukæmi, men lægen selv vejer tungest | history.aip.org (læst 24. december 2026), Wikipedia; mod Fröman | Sikker. På skærmen: **"en blodsygdom"** |
+| **Årsagen:** Samme læge: Knoglemarven reagerede ikke, "probably because it had been injured by a long accumulation of radiations". Han skrev altså *nok*. Specialisterne før ham kunne ikke finde ud af, hvad hun fejlede | history.aip.org (læst) | Sikker |
 | **1995:** Da kisten blev flyttet til Panthéon, målte man mindre radium, end man ventede. Forskerne mente, at røntgenstrålerne under krigen nok betød mere | D. Butler, *Nature* 377, s. 96, 14. september 1995 (artiklen findes, indholdet er kun set i referat) | Ret sikker. Tallet (7.000 Bq/m³) bruges ikke |
-| **Må skrives:** "Lægerne mente, at strålingen gjorde hende syg. Ingen kan vide det helt sikkert, og måske var det mest røntgenstrålerne fra krigen." **Må ikke skrives:** "Radium slog hende ihjel" | | |
-| **Notesbøgerne** er stadig radioaktive. De mest forurenede sider er lukket ind i plastik, og man må kun se bøgerne ved særlige aftaler. Ti minutter foran to af dem i en montre gav ca. 5.000 gange mindre, end naturen giver på en dag | Bibliothèque nationale de France, bnf.fr (to sider, kun set i et søgeresultat) | Ret sikker. "For farlige at røre" og "blykasser" bruges ikke |
+| **Må skrives:** "Lægen skrev, at strålingen nok havde gjort hende syg. Ingen kan vide det helt sikkert, og måske var det mest røntgenstrålerne fra krigen." **Må ikke skrives:** "Radium slog hende ihjel" | | |
+| **Notesbøgerne** er stadig radioaktive. De mest forurenede sider er lukket ind i plastik, og man må kun se bøgerne ved særlige aftaler. Ti minutter foran to af dem i en montre gav ca. 5.000 gange mindre, end naturen giver på en dag | Bibliothèque nationale de France, www.bnf.fr ("Les cahiers de Marie Curie … sont-ils radioactifs ?" og "Un héritage qui rayonne", læst 24. december 2026) | Sikker. "For farlige at røre" og "blykasser" bruges ikke. Siden skriver, at skaderne "ikke var kendt endnu", men artiklen fra 1901 viser, at de kendte forbrændingerne |
 
 ## 9. Rettighederne
 **Teksterne** (70 år efter den sidste forfatters død):
