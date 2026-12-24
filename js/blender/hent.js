@@ -9,7 +9,9 @@ import { lavShadereFørst } from '../solsystem/shadere.js';
 const VENT = 6; // sekunder, før de gamle former kommer frem i stedet
 const SHADERE = 1.5; // sekunder: så længe må shaderne højst tage
 
-// hent() giver et løfte med modellen (pynten), klæd(pynt) bytter formerne ud, vis() viser det, gruppe er det hele, og aktiv() siger, om delen
+// hent() giver et løfte med modellen (pynten). Den skal selv hente modellens modul: () => import('./x-blender.js').then((m) => m.hentPynt()).
+// Uret starter, når delen åbnes, så ventetiden gælder modul og filer tilsammen. Hentes modulet før lavHentModel, starter uret aldrig på et
+// langsomt net, og bordet bliver ved med at være tomt (Lys og farver og kvantebænken, 24. december 2026). klæd(pynt) bytter formerne ud, vis() viser det, gruppe er det hele, og aktiv() siger, om delen
 // er åben. gammel: Hent ikke, men brug de gamle former. tekst står i bjælken, og navn ("Bordet") i advarslen, hvis hentningen fejler
 export function lavHentModel({ hent, klæd, vis, gruppe, aktiv, tekst, navn, gammel = false }) {
   const bjælke = lavHentebjælke();

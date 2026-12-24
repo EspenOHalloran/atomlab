@@ -214,8 +214,11 @@ def lav_dele():
         n = fl(9)
         a = np.linspace(-0.50, 0.50, n + 1)
         l.til([(0.3035 * math.sin(a0 + w), RING_Y + s * 0.165, 0.3035 * math.cos(a0 + w)) for w in a for s in (-1, 1)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)], SORT)
-    # Gassens studs, som slangen sidder på, og en klemme
-    m.drejet(rund([(0, -0.97), (0.135, -0.97, 0.01), (0.15, -0.95, 0.01), (0.15, -0.86, 0.01), (0.105, -0.85), (0.105, -0.40), (0, -0.40)]), (0, Y + 0.187, 0), 'x', MESSING, tag=lambda x, y, z: (x, y, z + (x + 0.7) * 0.243))
+    # Gassens indgang: en støbt knast, der vokser ud af fodens søjle, og en studs og en klemme af messing, som slangen sidder på. Knasten ender i
+    # søjlens stejle side. Et rør, der selv løber ind over den skrå fod, bliver til en spids oven på lakken
+    skraa = lambda x, y, z: (x, y, z + (x + 0.7) * 0.243)  # (samme retning som slangen)
+    l.drejet(rund([(0, -0.83), (0.185, -0.83, 0.035), (0.205, -0.60, 0.02), (0.215, -0.30), (0, -0.30)]), (0, Y + 0.187, 0), 'x', LAK, tag=skraa)
+    m.drejet(rund([(0, -0.97), (0.135, -0.97, 0.01), (0.15, -0.95, 0.01), (0.15, -0.88, 0.01), (0.115, -0.87), (0.115, -0.81), (0, -0.81)]), (0, Y + 0.187, 0), 'x', MESSING, tag=skraa)
     # Luftringen (gruppen drejer): to vinduer, der vender til siderne, når ringen er lukket, og foran røret og bag det, når den er åben
     _, m = par_af('luftring')
     n = 48 if F.DETALJE == 1 else 32
@@ -370,6 +373,25 @@ def del_lys():
 LYS_BORD = 0.05  # lysets tal er delt med det (LYS_BORD i bord-blender.js)
 
 
+def uden_skjulte(o, ao):
+    """Punkter, der ligger inde i en anden form (fodens under knasten og knastens under lakken), har udsynet 0, og det gør trekanterne ud til
+    dem mørke og takkede. De får i stedet det, naboerne har."""
+    k = np.zeros(len(o.data.edges) * 2, np.int32)
+    o.data.edges.foreach_get('vertices', k)
+    k = np.concatenate([k.reshape(-1, 2), k.reshape(-1, 2)[:, ::-1]])
+    ao, set_ = ao.copy(), ao > 0.06
+    while True:
+        q = k[~set_[k[:, 0]] & set_[k[:, 1]]]
+        if not len(q):
+            return ao
+        sum_, antal = np.zeros(len(ao)), np.zeros(len(ao))
+        np.add.at(sum_, q[:, 0], ao[q[:, 1]])
+        np.add.at(antal, q[:, 0], 1)
+        ny = antal > 0
+        ao[ny] = sum_[ny] / antal[ny]
+        set_ |= ny
+
+
 def del_model():
     """ildbord.glb og den lettere ildbord-lille.glb til tablet: hvert punkt har sin tone og sit udsyn (AO)."""
     for F.DETALJE, navn in ((0.5, 'ildbord-lille'), (1.0, 'ildbord')):
@@ -387,6 +409,8 @@ def del_model():
             for m, q in O.items():
                 q.hide_render = not (navn_af(m) in venner or (m == 'bord' and t not in FRI))
             ao = bag_punkter(o, 'AO', 160).mean(-1)
+            if n == 'braender_lak':
+                ao = uden_skjulte(o, ao)
             ud[n] = np.concatenate([punkt_tone(o), ao[:, None]], 1)
             if F.DETALJE == 1:
                 no = np.zeros(len(o.data.vertices) * 3, np.float32)

@@ -24,6 +24,8 @@ from fontTools.varLib import instancer
 
 HER = os.path.dirname(os.path.abspath(__file__))
 TEGN = ''.join(chr(c) for c in range(0x20, 0x7F)) + 'æøåÆØÅéèêëüöäÉÜÖÄ«»‹›·–—…‘’“”„°½¼¾×ſ§¶†'
+# De franske citater i Curies bog (C1): resten af de franske bogstaver (é, è, ê og ë er i TEGN)
+FRANSK = 'àâçîïôùûœÀÂÇÈÊÎÔ'
 # Til ligningerne i Einsteins bog (E3-E4): rod, potenser, minus, gange og pile (Old Standard TT har ikke græske bogstaver,
 # så τ og κ står med reserveskriften)
 MATEMATIK = '√²³⁰¹⁴⁵⁶⁷⁸⁹⁻⁺−±≈≠≤≥→∞π′″∂∫ß'
@@ -35,8 +37,8 @@ SKRIFTER = [
     ('OldStandard-Regular.ttf', 'atomlab-oldstandard.woff2', 'AtomLab Old Standard', 'Regular', MATEMATIK, None),
     ('OldStandard-Italic.ttf', 'atomlab-oldstandard-kursiv.woff2', 'AtomLab Old Standard', 'Italic', MATEMATIK, None),
     # ofl/bodonimoda/ (1800-tallets bøger: Ørsted og Curie)
-    ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', '', {'wght': 400, 'opsz': 9}),
-    ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', '', {'wght': 400, 'opsz': 9}),
+    ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', FRANSK, {'wght': 400, 'opsz': 9}),
+    ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', FRANSK, {'wght': 400, 'opsz': 9}),
 ]
 
 

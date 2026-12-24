@@ -1,4 +1,4 @@
-// Bordet i Ild i dag og fra Blender (?ildbord=blender), fra præcis de samme vinkler, sat ved siden af hinanden.
+// Bordet i Ild før (?ildbord=gammel) og fra Blender (det, alle får), fra præcis de samme vinkler, sat ved siden af hinanden.
 // Brug: node tests/vaerktoejer/ild-billeder.mjs [pc|tablet|telefon] [lys lystaet intro slukket ske sod glas slukker vand rum gas lukket aaben hane gryde kant laag laagvej kugle]   (tests/billeder/ild, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. TAL=1 skriver tegnekald, trekanter, hukommelse, det, der er hentet, og lysstyrken (0-255) i punkterne herunder.
 // TID=1 (sammen med TAL=1) måler også tiden pr. billede, med kun én fane.
@@ -59,7 +59,7 @@ async function tag(navn, blender) {
   p.on('response', (r) => { if (/billeder\/(strom|ild)\//.test(r.url())) bytes += Number(r.headers()['content-length'] ?? 0); });
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('willReadFrequently')) console.log(navn, m.type(), m.text().slice(0, 900)); });
-  await p.goto(`${ADRESSE}/?test${blender ? '&ildbord=blender' : ''}#ild`);
+  await p.goto(`${ADRESSE}/?test${blender ? '' : '&ildbord=gammel'}#ild`);
   await p.waitForFunction((bl) => globalThis.atomlabTest?.ild?.tilstand?.().synlig && (!bl || atomlabTest.ild.blender?.()?.på), blender, { polling: 200 });
   if (!process.env.MED_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.waitForTimeout(1200);
@@ -95,7 +95,7 @@ async function tag(navn, blender) {
       const g = c.getContext('2d'); g.drawImage(i, 0, 0);
       return Object.fromEntries(px.map(([n, x, y]) => { const a = g.getImageData(Math.round(x) - 5, Math.round(y) - 5, 11, 11).data; let s = 0; for (let q = 0; q < a.length; q += 4) s += 0.21 * a[q] + 0.72 * a[q + 1] + 0.07 * a[q + 2]; return [n, Math.round(s / 121)]; }));
     }, [billede.toString('base64'), px]);
-    console.log(navn, blender ? 'Blender' : 'i dag', JSON.stringify(lys), JSON.stringify(await p.evaluate(async () => {
+    console.log(navn, blender ? 'Blender' : 'gammel', JSON.stringify(lys), JSON.stringify(await p.evaluate(async () => {
       const { verden } = await import('/js/scene3d.js');
       const { renderer: r, scene, kamera } = verden;
       r.info.autoReset = false;
@@ -123,7 +123,7 @@ async function tag(navn, blender) {
       return { kald: calls, trekanter: triangles, billederMB: +mb.toFixed(1), formerMB: +(geo / 1e6).toFixed(2), programmer: r.info.programs.length };
     })), `hentet: ${Math.round(bytes / 1000)} KB`);
     // Tiden pr. billede (midterste af 14, med glød som i programmet). Kun sammenlignelig, når der kun er én fane (TID=1)
-    if (process.env.TID) console.log(navn, blender ? 'Blender' : 'i dag', 'ms pr. billede:', await p.evaluate(async () => {
+    if (process.env.TID) console.log(navn, blender ? 'Blender' : 'gammel', 'ms pr. billede:', await p.evaluate(async () => {
       const { verden } = await import('/js/scene3d.js');
       const gl = verden.renderer.getContext(), px = new Uint8Array(4), t = [];
       for (let i = 0; i < 15; i++) {

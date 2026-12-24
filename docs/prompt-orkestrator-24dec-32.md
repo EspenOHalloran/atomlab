@@ -27,7 +27,7 @@ Navngiv chatten "Orkestrator · 24. december (32)". Læs [prompt-orkestrator.md]
 - **Merget af (31):** Ilds bord fra Blender (#986, ikke standard), Bohr B7 (#988) og Supernovaens sky (#989, billedet er vist).
 
 ## Køen (højst tre sessioner, én pr. spor, én Blender-model ad gangen)
-1. **Ilds bord til alle**, når brugeren siger ja: [prompten](prompt-ild-blender-4.md) (Opus, high).
+1. **Ilds bord til alle**, når brugeren siger ja: [prompten](arkiv/prompt-ild-blender-4.md) (Opus, high).
 2. **Introturens byggetrin 2** ([prompten](prompt-introtur-3.md), Opus, xhigh, gren `claude/introtur-2`): først når familien har set den korte udgave, for det, de siger om tempo, ventetid og tekst, gælder også de nye scener.
 3. **Gale på Mars**, når Jezero er merget ([prompten](prompt-mars-jord.md)).
 4. **Curie** ("Ja, og byg den også"): fakta og drejebog, når Bohr B8 er merget.

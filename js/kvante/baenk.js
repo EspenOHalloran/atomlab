@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { lavLampe } from './lampe.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
+import { lavHentModel } from '../blender/hent.js';
 import { glød, prikTekstur, blødTekstur } from '../kosmos/faelles.js';
 import { KILDE_X, KUGLE_X, L, BAG_HALV, VÆG_HALV, SPRÆKKE_HØJDE, STRIBE_Y, RING_HALV, åbneSprækker, BØLGE_START, PULS_FART, PULS_BREDDE } from '../data/kvante.js';
 
@@ -760,31 +761,28 @@ export function lavBænk() {
     bagLys.uniforms.uA.value = kuvert;
   }
 
-  // Bænken fra Blender (ikke med ?baenk=gammel): hentes, når bænken åbnes første gang. Imens er bænken skjult
+  // Bænken fra Blender (ikke med ?baenk=gammel): hentes, når bænken åbnes første gang. Imens er bænken skjult,
+  // og kommer den ikke i tide, vises den gamle (js/blender/hent.js)
   let fremme = false;
   let henter = null;
-  let import_ = null;
-  let fejlet = false;
   const frem = () => {
     gruppe.visible = true;
     skyggeStart = 3;
     // På bænken fra Blender er lukkerne alene om deres overflade. Dens shader laves nu, så det ikke hakker, første gang en sprække lukkes
     if (ny) lavShadereFørst(lukkere[0], () => fremme, { alle: true });
   };
-  function hentModel({ lavHentBænk }) {
-    henter = lavHentBænk({
-      gruppe, aktiv: () => fremme, vis: frem,
-      klæd(p) {
-        p.klæd({ gruppe, bord, kant, væg, kilden: [kasse, rør, fod], lukkere, lamper, kar, stang, arme: stangArme, bordMat, karX: [KAR_X0, L] });
-        ny = p;
-        ny.sæt(mål.d || 1, mål.a || 0.25);
-        ny.kar(kar.visible);
-        ny.opdater(bordlampe.lys.intensity / LAMPE.styrke);
-        skyggeFør.fill(NaN);
-      },
-    });
-    if (fremme) henter.åbn();
-  }
+  const hentModel = () => lavHentModel({
+    gammel: !VIL_HAVE, navn: 'Bænken', tekst: 'Henter bænken …', hent: () => import('./baenk-blender.js').then((m) => m.hentPynt()),
+    gruppe, aktiv: () => fremme, vis: frem,
+    klæd(p) {
+      p.klæd({ gruppe, bord, kant, væg, kilden: [kasse, rør, fod], lukkere, lamper, kar, stang, arme: stangArme, bordMat, karX: [KAR_X0, L] });
+      ny = p;
+      ny.sæt(mål.d || 1, mål.a || 0.25);
+      ny.kar(kar.visible);
+      ny.opdater(bordlampe.lys.intensity / LAMPE.styrke);
+      skyggeFør.fill(NaN);
+    },
+  });
 
   return {
     gruppe,
@@ -798,8 +796,8 @@ export function lavBænk() {
         return;
       }
       bordlampe.tænd();
-      if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
-      import_ ??= import('./baenk-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
+      henter ??= hentModel();
+      if (henter.åbn()) frem();
     },
     klar: () => gruppe.visible, // falsk, mens bænken hentes (så er mærkerne også væk)
     blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [] } : null), // (til testen og målingen)

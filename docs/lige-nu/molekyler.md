@@ -1,10 +1,8 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ilds bord fra Blender).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ilds bord til alle).*
 
-**Senest lavet (24. december 2026): Ilds bord fra Blender** (kun med `?ildbord=blender`, status **prøve**, nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Stagen, stearinlyset, gasbrænderen, hanen, skeen, kogepladen, gryden og låget er bygget i Blender og står på et bord af træ. Flammerne er de samme. Før og efter: [billedet](../blender-proeve/ildbord.jpg). Kort dom: tydeligt flottere, mest tæt på flammen, men 30-40 % tungere at tegne på tabletten i testbrowseren ([dommen](../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)). Kode: [ild.md](../kode/ild.md).
-
-**Jeres valg (24. december 2026):** "Ilds bord til alle". Skiftet er ikke lavet endnu. Det er en lille opgave ([prompten](../prompt-ild-blender-4.md)).
+**Senest lavet (24. december 2026): Alle får Ilds bord fra Blender**, også på tabletten (jeres valg samme dag: "Ilds bord til alle"). `?ildbord=gammel` viser det gamle, og det kommer også, hvis modellen mangler eller er langsom. Studsen på brænderens fod går nu ind i en støbt knast og ligner ikke en spids mere. Introturens første scene er på det nye bord og viser ikke "Henter bordet …". Farten på Tab A11 er ikke målt (nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Kode: [ild.md](../kode/ild.md).
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 

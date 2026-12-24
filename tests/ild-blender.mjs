@@ -1,6 +1,7 @@
-// Bordet i Ild fra Blender (js/ild/bord-blender.js, kun med ?ildbord=blender): Uden adressen hentes intet, tabletten henter kun de små udgaver,
+// Bordet i Ild fra Blender (js/ild/bord-blender.js), som alle får: Med ?ildbord=gammel hentes intet, tabletten henter kun de små udgaver,
 // luftringens vindue står foran hullet, når den er åben, skålens underside (med duggen) er som før, de bløde pletter følger det, der står på
-// bordet, det gamle bord kommer frem, hvis filen eller modulet mangler eller er langsomt, og turens ure venter, til bordet kan ses.
+// bordet, det gamle bord kommer frem, hvis filen eller modulet mangler eller er langsomt, turens ure venter, til bordet kan ses,
+// og introturen viser ikke "Henter bordet …".
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -11,8 +12,8 @@ const TABLET = { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobil
 const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 30000, polling: 100 }).then(() => true, () => false);
 const DELE = ['bord', 'stage_metal', 'stearin_lak', 'braender_lak', 'braender_metal', 'luftring_metal', 'slange_lak', 'hane_metal', 'greb_lak', 'pind_lak', 'skaal_metal', 'skaft_metal', 'slukker_metal', 'plade_lak', 'plade_glas', 'gryde_metal', 'laag_metal', 'pletter'];
 
-// gammel: uden adressen. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
+// gammel: med ?ildbord=gammel. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
+async function åbn(valg, { gammel = false, bryd = null, langsom = null, godTid = false, sted = 'ild' } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => { const taget = { taget: 1 }; localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { ild: taget, ild2: taget, ild3: taget, 'knaldgas-varme': taget, knaldgas: taget } })); });
   const side = await ctx.newPage();
@@ -26,7 +27,9 @@ async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) 
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
-  await side.goto(`${ADRESSE}/?test${gammel ? '' : '&ildbord=blender'}#ild`);
+  // Det, der sker, mens filen er undervejs, skal kunne nås, også når maskinen har travlt: Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s
+  if (godTid) await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
+  await side.goto(`${ADRESSE}/?test${gammel ? '&ildbord=gammel' : ''}#${sted}`);
   if (langsom) await vent(side, () => Boolean(window.atomlabTest?.ild));
   else await vent(side, () => window.atomlabTest?.ild?.tilstand().synlig);
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); });
@@ -56,10 +59,10 @@ const underside = (side) => side.evaluate(() => {
 });
 
 const [gammel, pc, tablet] = await Promise.all([åbn(PC, { gammel: true }), åbn(PC), åbn(TABLET)]);
-tjek('uden adressen er bordet det gamle, og intet af det nye hentes', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.ild.blender() === null), JSON.stringify(gammel.hentet));
+tjek('med ?ildbord=gammel er bordet det gamle, og intet af det nye hentes', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.ild.blender() === null), JSON.stringify(gammel.hentet));
 const s = pc.side;
 const nyt = await navne(s);
-tjek('med ?ildbord=blender står modellens dele på bordet, og det fylder under 0,9 MB', har(nyt) && pc.bytes() > 3e5 && pc.bytes() < 9e5, JSON.stringify([DELE.filter((n) => !nyt.includes(n)), pc.bytes()]));
+tjek('uden noget i adressen står modellens dele på bordet, og det fylder under 0,9 MB', har(nyt) && pc.bytes() > 3e5 && pc.bytes() < 9e5, JSON.stringify([DELE.filter((n) => !nyt.includes(n)), pc.bytes()]));
 tjek('tabletten henter kun de små udgaver, og de fylder højst 0,6 MB', har(await navne(tablet.side)) && tablet.hentet.includes('ildbord-lille.glb') && tablet.hentet.every((n) => n === 'bord-blender.js' || /-lille\./.test(n)) && tablet.bytes() <= 6e5, JSON.stringify([tablet.hentet, tablet.bytes()]));
 await tablet.luk();
 const [u1, u2] = await Promise.all([underside(gammel.side), underside(s)]);
@@ -105,8 +108,8 @@ const kom = await Promise.all(brudte.map(async ({ side, luk }) => {
 }));
 tjek('mangler filen eller modulet, kommer det gamle bord frem, og lyset kan pustes ud', kom.every(Boolean), JSON.stringify(kom));
 
-// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 5 sekunder og bliver stående
-const [fil, modul, luft] = await Promise.all([åbn(PC, { langsom: '**/ildbord.glb' }), åbn(PC, { langsom: '**/ild/bord-blender.js' }), åbn(PC, { langsom: '**/ildbord.glb' })]);
+// Et langsomt net. Filen: Der står intet halvt, og turen venter. Modulet: Det gamle bord kommer frem efter 6 sekunder og bliver stående
+const [fil, modul, luft] = await Promise.all([åbn(PC, { langsom: '**/ildbord.glb', godTid: true }), åbn(PC, { langsom: '**/ild/bord-blender.js' }), åbn(PC, { langsom: '**/ildbord.glb', godTid: true })]);
 const filen = async () => {
   await fil.side.evaluate(() => atomlabTest.ild.startTur());
   await fil.side.waitForTimeout(2600); // (længere end de 1,8 sekunder, før lyset bliver pustet ud)
@@ -143,6 +146,17 @@ const modulet = async () => {
   await modul.luk();
 };
 await Promise.all([filen(), næste(), modulet()]);
+
+// Introturen: Den første scene bygges bag startkortet. Er bordet undervejs, må delens "Henter bordet …" ikke ses, og scenen venter på bordet
+const intro = await åbn(PC, { langsom: '**/ildbord.glb', godTid: true, sted: 'introtur:kort' });
+const bjælken = await vent(intro.side, () => [...document.querySelectorAll('.hentebjaelke.vist')].some((e) => e.textContent.includes('Henter bordet')));
+const underVejs = await intro.side.evaluate(() => ({ skjult: [...document.querySelectorAll('.hentebjaelke')].every((e) => getComputedStyle(e).display === 'none'), start: Boolean(document.querySelector('.intro-start:not([hidden])')), på: atomlabTest.ild.blender().på }));
+intro.giv();
+await intro.side.evaluate(() => { atomlabTest.introtur.begynd(); });
+const kører = await vent(intro.side, () => atomlabTest.introtur.tilstand().fase === 'kører');
+const første = await intro.side.evaluate(() => [atomlabTest.introtur.tilstand().id, atomlabTest.ild.blender().på, atomlabTest.ild.tilstand().synlig]);
+tjek('introturen viser ikke "Henter bordet …", og dens første scene er bordet fra Blender', bjælken && underVejs.skjult && underVejs.start && !underVejs.på && kører && første[1] && første[2], JSON.stringify([bjælken, underVejs, kører, første]));
+await intro.luk();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();

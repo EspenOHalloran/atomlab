@@ -1,6 +1,6 @@
 # Drejebog: Marie Curie, stenen, der strålede for meget
 
-*Opus' udkast 24. december 2026, **lavet af Opus xhigh i stedet for Fable** (bog nr. 5 i [plan-videnskabsfolk.md](plan-videnskabsfolk.md)). Jeres go 23. december 2026: "Ja, og byg den også". Byggeriet venter ikke på valgene i afsnit 16. På hylden står den mellem Ørsted (1820) og Einstein (1905). Bygges med `js/bog.js` som [Bohrs bog](drejebog-bohr.md). Faktagrundlaget er [fakta-videnskabsfolk/curie.md](fakta-videnskabsfolk/curie.md) (kaldes "faktafilen"). Intet er bygget.*
+*Opus' udkast 24. december 2026, **lavet af Opus xhigh i stedet for Fable** (bog nr. 5 i [plan-videnskabsfolk.md](plan-videnskabsfolk.md)). Jeres go 23. december 2026: "Ja, og byg den også". Byggeriet venter ikke på valgene i afsnit 16. På hylden står den mellem Ørsted (1820) og Einstein (1905). Bygges med `js/bog.js` som [Bohrs bog](drejebog-bohr.md). Faktagrundlaget er [fakta-videnskabsfolk/curie.md](fakta-videnskabsfolk/curie.md) (kaldes "faktafilen"). C1 er bygget, resten venter (afsnit 15).*
 
 **Det, de andre dele ikke giver:** I Værkstedet *ser* man en kerne henfalde, og i Reaktoren *bruger* man det. Begge dele begynder med, at vi ved, hvad der er i stoffet. Bogen handler om det modsatte: Hvordan finder man et stof, ingen har set, når det eneste, man har, er et tal, der ikke passer?
 
@@ -217,7 +217,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** ta
 
 | Trin | Hvad | Filer | Testene ser efter |
 |---|---|---|---|
-| [ ] **C1 Forsiden** | Omslaget, portrættet, vignetten, ryggen på hylden | `js/data/opdagelser.js` (`curie`), ny `js/data/opdagelser/curie.js`, `js/bog.js` (vignetten), Opdagelsernes blok i `style.css`, `lav_portraet.py`, `curie.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med ni bøger, ryggens farve, teksten røber ikke svaret |
+| [x] **C1 Forsiden** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Omslaget, portrættet, vignetten, ryggen på hylden | `js/data/opdagelser.js` (`curie`), ny `js/data/opdagelser/curie.js`, `js/bog.js` (vignetten), Opdagelsernes blok i `style.css`, `lav_portraet.py`, `curie.webp`, `KILDER.md`, `tests/opdagelser.mjs` | Hylden med ni bøger, ryggens farve, teksten røber ikke svaret |
 | [ ] **C2 Turen, trin 1-2** | Skuffen (wow 1) og måleren med loddet | Ny `js/bog/curie.js`, ny `js/data/forloeb/curie.js`, `liste.js`, `js/data/opdagelser/curie.js` | Node: tallene er dem fra tabellen. Browser: loddet med mus, finger og tastatur, `ROLIG` |
 | [ ] **C3 Stenen** | Trin 3, "Det så du" og laboratoriet | De samme | Node: 52 og 9. Browser: telefon på langs, de 12 prøver |
 | [ ] **C4 Følg strålingen** | Gåden i tre dele, `begblende` i Ordbogen | Ny `js/bog/curie-gaade.js` | Node: der er altid en vej til begge stoffer. Browser: det forkerte glas giver et vink |
@@ -231,7 +231,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** ta
 ## 16. Valgene
 *Byggeriet venter ikke på dem. Uden et svar gælder anbefalingen.*
 
-1. **Hvad skal bogen hedde?** Anbefaling: **"Stenen, der strålede for meget"**. Det er problemet, og det passer med spørgsmålet på ryggen. Eller: "Det usynlige spor".
+1. **Hvad skal bogen hedde?** Anbefaling: **"Stenen, der strålede for meget"**. Det er problemet, og det passer med spørgsmålet på ryggen. Eller: "Det usynlige spor". **Jeres svar 24. december 2026: "Go"** (givet til orkestratoren). Titlen er "Stenen, der strålede for meget".
 2. **Hvor meget skal faren fylde?** Anbefaling: **en fast del af siden om skuret**, lige efter det smukke lys, og ét spørgsmål i "Om Curie". Tonen er rolig og uden billeder af sår. Eller: en hel side for sig selv.
 3. **Skal hendes måler laves i 3D fra Blender?** Anbefaling: **nej, ikke nu.** Bøgerne er 2D, og trinnet handler om tallet. Eller: ja, som et "Gør det selv"-bord efter prøven (1-2 sessioner mere).
 4. **Skal krigen og røntgenvognene have deres egen side?** Anbefaling: **ja**, med spillet "Find splinten". Der er intet blod, kun en skygge på en plade. Eller: kun ét spørgsmål i "Om Curie", så bogen får seks sider.

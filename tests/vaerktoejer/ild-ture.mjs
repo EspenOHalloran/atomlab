@@ -11,7 +11,7 @@ await Promise.all([['startTur', [0, 1, 3], 0], ['startTur2', [0, 1, 2, 3], 4], [
   const p = await ctx.newPage();
   p.setDefaultTimeout(60000);
   p.on('pageerror', (e) => console.log(tur, e.message));
-  await p.goto(`${ADRESSE}/?test${process.env.GAMMEL ? '' : '&ildbord=blender'}#ild`);
+  await p.goto(`${ADRESSE}/?test${process.env.GAMMEL ? '&ildbord=gammel' : ''}#ild`);
   await p.waitForFunction(() => window.atomlabTest?.ild?.tilstand().synlig, null, { polling: 200 });
   await p.evaluate((t) => atomlabTest.ild[t](), tur);
   for (const i of trin) {

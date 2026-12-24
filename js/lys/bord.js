@@ -12,6 +12,7 @@ import { LAV_KVALITET, ROLIG, verden } from '../scene3d.js';
 import { lavFlamme } from '../flamme.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
+import { lavHentModel } from '../blender/hent.js';
 import { lysFarve } from '../data/lysfarve.js';
 import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
 
@@ -721,25 +722,22 @@ export function lavLysbord() {
   let nySkygge = false; // noget er kommet frem eller væk på bordet
   let ryddet = null; // det, der er skjult, mens man ser på ét atom (js/lys/trin.js)
 
-  // Bordet fra Blender (ikke med ?lysbord=gammel): hentes, når delen åbnes første gang. Imens er bordet skjult, og tiden på det står stille
+  // Bordet fra Blender (ikke med ?lysbord=gammel): hentes, når delen åbnes første gang. Imens er bordet skjult, og tiden på det står stille,
+  // og kommer det ikke i tide, vises det gamle (js/blender/hent.js)
   let ny = null;
   let henter = null;
-  let import_ = null;
-  let fejlet = false;
   let fremme = false;
   const frem = () => { gruppe.visible = nySkygge = true; };
-  function hentModel({ lavHentBord }) {
-    henter = lavHentBord({
-      gruppe, aktiv: () => fremme, vis: frem,
-      klæd(p) {
-        p.klæd({ gruppe, skift, bordplade, prisme, halvdele, kilder, skive, skåle, skeer });
-        ny = p;
-        ny.opdater({ lampe: lampeOver.lys.intensity / LAMPE.styrke, midt: 1, væg: 1 });
-        nySkygge = true;
-      },
-    });
-    if (fremme && henter.åbn()) frem();
-  }
+  const hentModel = () => lavHentModel({
+    gammel: !VIL_HAVE, navn: 'Bordet', tekst: 'Henter bordet …', hent: () => import('./bord-blender.js').then((m) => m.hentPynt()),
+    gruppe, aktiv: () => fremme, vis: frem,
+    klæd(p) {
+      p.klæd({ gruppe, skift, bordplade, prisme, halvdele, kilder, skive, skåle, skeer });
+      ny = p;
+      ny.opdater({ lampe: lampeOver.lys.intensity / LAMPE.styrke, midt: 1, væg: 1 });
+      nySkygge = true;
+    },
+  });
 
   return {
     gruppe,
@@ -753,8 +751,8 @@ export function lavLysbord() {
         return;
       }
       lampeOver.tænd();
-      if (!VIL_HAVE || fejlet || henter?.åbn()) return frem();
-      import_ ??= import('./bord-blender.js').then(hentModel, () => { fejlet = true; if (fremme) frem(); });
+      henter ??= hentModel();
+      if (henter.åbn()) frem();
     },
     klar: () => gruppe.visible, // falsk, mens bordet hentes
     blender: () => (VIL_HAVE ? { på: Boolean(ny), ...ny?.tilstand() } : null), // (til testen og målingen)

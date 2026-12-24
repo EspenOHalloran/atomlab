@@ -1,6 +1,6 @@
 // Kvantebænken fra Blender (js/kvante/baenk-blender.js): Alle får den, ?baenk=gammel viser den gamle, tabletten henter kun de små udgaver,
 // sprækkerne i den nye væg er præcis dem, modellen regner med (også i skydernes yderpunkter), apparatet dæmpes sammen med lampen, lukkerne,
-// måleren og karret følger med, og den gamle bænk kommer frem, hvis modellen ikke kan hentes.
+// måleren og karret følger med, og den gamle bænk kommer frem, hvis modellen ikke kan hentes, eller modulet er langsomt.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -25,7 +25,8 @@ async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) 
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
   await side.goto(`${ADRESSE}/?test${gammel ? '&baenk=gammel' : ''}#kvante`);
-  if (!langsom) await vent(side, () => atomlabTest.kvante?.synlig());
+  if (langsom) await vent(side, () => Boolean(window.atomlabTest?.kvante));
+  else await vent(side, () => atomlabTest.kvante?.synlig());
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); });
   return { side, hentet, bytes: () => bytes, giv };
 }
@@ -130,6 +131,22 @@ tjek('mens modellen hentes, står der intet på bordet, ingen mærker og intet s
 const bagefter = await langsom.side.evaluate(() => { atomlabTest.kvante.spol(4); return { skilt: !document.getElementById('kvSkilt').hidden, landet: atomlabTest.kvante.antal() }; });
 tjek('trykker man på "Skyd", mens modellen hentes, lander kuglerne først, når bænken er fremme', imens.landet === 0 && bagefter.landet > 0 && bagefter.skilt, JSON.stringify([imens, bagefter]));
 await langsom.side.close();
+
+// Er selve modulet for længe undervejs (ikke kun .glb-filen), kommer den gamle bænk frem og bliver stående, og næste gang står den nye der. Før
+// 24. december 2026 startede uret først, når modulet var kommet, så der stod aldrig noget
+const sen = await åbn(PC, { langsom: '**/baenk-blender.js' });
+const senFør = await sen.side.evaluate(() => atomlabTest.kvante.synlig());
+const senKom = await vent(sen.side, () => atomlabTest.kvante.synlig());
+sen.giv();
+await sen.side.waitForTimeout(2500);
+const senBliver = await former(sen.side);
+await sen.side.evaluate(() => { location.hash = '#hjem'; });
+await vent(sen.side, () => !atomlabTest.kvante.opdateres());
+await sen.side.evaluate(() => { location.hash = '#kvante'; });
+const senNy = await vent(sen.side, () => atomlabTest.kvante.synlig() && atomlabTest.kvante.blender().på);
+tjek('er modulet langsomt, kommer den gamle bænk frem og bliver stående, og næste gang står den nye der',
+  !senFør && senKom && !senBliver.navne.some((n) => DELE.includes(n)) && senNy && har(await former(sen.side), DELE), JSON.stringify([senFør, senKom, senBliver.navne, senNy]));
+await sen.side.close();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();

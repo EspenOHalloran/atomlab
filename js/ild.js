@@ -74,7 +74,7 @@ const BILLEDER = new URL('../billeder/', import.meta.url); // NASA's foto (bille
 
 let bord = null;
 let gryde = null; // Ild 3, trin 4 (js/ild/gryde.js): findes kun i turen
-let visning = null; // viser og skjuler bordet, og med ?ildbord=blender henter den modellen (js/ild/bord.js)
+let visning = null; // viser og skjuler bordet, og henter modellen fra Blender (js/ild/bord.js)
 let atomScene = null;
 let løberFlamme = null;
 let aktiv = false;

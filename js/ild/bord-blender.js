@@ -1,6 +1,7 @@
 // Bordet i Ild fra Blender (docs/kode/ild.md): bytter bordpladen, stagen, stearinlyset, gasbrænderen, hanen, værktøjerne, kogepladen, gryden
-// og låget i bord.js og gryde.js ud med formerne fra billeder/ild/ildbord.glb (billeder/ild/lav_ildbord.py). Vises kun med ?ildbord=blender,
-// til det er valgt. Flammerne, røgen, vægen, søen, duggen, glas, vand og olie er bord.js' og gryde.js' egne, og målene er de samme.
+// og låget i bord.js og gryde.js ud med formerne fra billeder/ild/ildbord.glb (billeder/ild/lav_ildbord.py). Alle får det.
+// Formerne i bord.js og gryde.js er nødløsningen (og ?ildbord=gammel). Flammerne, røgen, vægen, søen, duggen, glas, vand og olie er deres
+// egne, og målene er de samme.
 //
 // Lyset: Flammen er lampen. Dens lys regnes her, og det gør dens genskær i metal, lak og stearin også (en lodret streg af lys, så den spejles
 // som en flamme og ikke som en prik) og skyggen fra lysets eller grydens kant (kantSkygge: hvor stor en del af flammen et punkt kan se).
@@ -9,7 +10,6 @@
 
 import * as THREE from 'three';
 import { bagt, lavMappe, tekstur, rummet, former, sætForm } from '../blender/bagt.js';
-import { lavHentModel } from '../blender/hent.js';
 
 const MAPPE = lavMappe('ild');
 const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
@@ -67,7 +67,7 @@ const GENSKÆR_KODE = /* glsl */ `
   }
   #endif`;
 
-async function hentPynt() {
+export async function hentPynt() {
   const [form, trae, flade, lys, rum] = await Promise.all([former(MAPPE, 'ildbord'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'lys', true), rummet()]);
   const fælles = { uKant: { value: new THREE.Vector4(...KANTER.lys) }, uFlammeLys: { value: new THREE.Vector3(1, 1, 1) }, uAaben: { value: 0 }, uLampe: { value: 1 }, uBlod: { value: 0 } };
   const u = (mat, glans, ekstra = {}) => ({ ...fælles, uSelv: { value: 0 }, uGloed: { value: 0 }, uSod: { value: 0 }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra });
@@ -191,6 +191,3 @@ async function hentPynt() {
     tilstand: () => ({ klædt: Boolean(dele), pletter: vist, teksturer: [trae, flade, lys, rum] }),
   };
 }
-
-// Hentningen (js/blender/hent.js): Bordet er skjult, til modellen er der, og kommer den ikke, vises det gamle
-export const lavHentBord = (valg) => lavHentModel({ ...valg, hent: hentPynt, navn: 'Bordet', tekst: 'Henter bordet …' });
