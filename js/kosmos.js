@@ -41,6 +41,7 @@ export const lavKosmos = skærm.lav;
 export const startKosmos = skærm.start;
 export const stopKosmos = skærm.stop;
 export const testAdgang = skærm.testAdgang;
+export const tilIntro = skærm.tilIntro; // introturens dør (js/introtur.js)
 
 // De fælles navne, som skærmlisten (js/skaerme.js) bruger
 export { lavKosmos as lav, startKosmos as start, stopKosmos as stop };

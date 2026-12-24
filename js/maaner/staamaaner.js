@@ -30,6 +30,7 @@ import { efterTrin, maalGrafik } from '../grafiktrin.js';
 import { kunStoej } from './detalje.js';
 import { BLOKKE_TRIN } from './blokke.js';
 import { hent, MAPPE } from '../solsystem/hent.js';
+import { detaljeFil } from './detalje.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { skyggeMåling, skyggeMålingLinjer } from '../solsystem/landskab-kerne.js';
 import { lavSkarphedVagt } from '../solsystem/skarphed.js';
@@ -48,6 +49,7 @@ import { lavBanetegning } from './banetegning.js';
 import { lavIsklump } from './isklump.js';
 import { STÅ_PÅ_MÅNERNE } from '../data/forloeb/staa-paa-maanerne.js';
 import { TEKST_TITAN, KNAP_TITAN } from '../data/maaner/titan.js';
+import { introKører } from '../introflag.js';
 import {
   STEDER, MÅNER, PLANETER, TAL, SIDE, KNAP, TEKST, KREDSLØB_PÅ, FLYV_TID, PUSLE, PÅ_MÅNEN, REJSE, MÅNE_KNAP, HOP, BANE_TEKST,
   klokken, formørkelsenStarter, planetSet, højdeOgKompas, lokalt, døgnPå, fontæneStyrke, middelAnomali,
@@ -69,7 +71,7 @@ const glatTrin = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b -
 export const klodeVægt = (h, t) => Math.max(glatTrin(h, KLODE_VÆGT.fra, KLODE_VÆGT.til), 1 - glatTrin(t, KLODE_VÆGT.t0, KLODE_VÆGT.t1));
 const EKS_KREDSLØB = 0.3; // eksponeringen i kredsløb (den solbeskinnede is fylder billedet)
 const ØJE_KM = ØJE / 1000;
-const KORT_KVALITET = () => (TEST_HURTIG ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes)
+const KORT_KVALITET = () => (TEST_HURTIG || introKører() ? '2k' : efterTrin('4k', '8k')); // (grafiktrinnet, når kortet hentes. Introturen ser aldrig kloden udefra)
 const Y = new THREE.Vector3(0, 1, 0);
 const glat = (t) => t * t * (3 - 2 * t);
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -86,8 +88,16 @@ document.addEventListener('click', (h) => {
   if (b && MÅNER[b.dataset.maane]) ventMåne = b.dataset.maane;
 }, true);
 
+// Billederne til Enceladus, som introturen henter på forhånd (de samme navne som i isverden.js)
+function introFiler() {
+  if (TEST_HURTIG) return [];
+  const lag = [0, 1, 2, 3].flatMap((n) => [`maaner-landskab/enceladus-h${n}.png`, `maaner-landskab/enceladus-f${n}.jpg`]);
+  return [`enceladus-${KORT_KVALITET()}.jpg`, ...lag, `saturn-${efterTrin('2k', '4k')}.jpg`, detaljeFil('enceladus')].map((f) => new URL(f, MAPPE).href);
+}
+
 export default {
   id: 'staamaaner',
+  introFiler,
   navn: 'Stå på månerne',
   ikon: '🧍',
   get undertitel() { return PÅ_MÅNEN[aktivMåne].undertitel; },
@@ -105,7 +115,7 @@ export default {
     let tempo = 'spil';
     let tidKører = false; // tiden går (▶ eller ⏩): opdater er kaldt inden for de sidste 0,25 s
     let opdaterT = -1;
-    const startMåne = ventMåne ?? 'europa';
+    const startMåne = introKører() ? 'enceladus' : ventMåne ?? 'europa'; // (introturen står på Enceladus)
     ventMåne = null;
     let tilstand = 'kredsløb';
     let kikkert = 1;
@@ -1567,8 +1577,27 @@ export default {
     skrivNavne();
     holdBasis(true); // undertrinnet på touch (Tablet) prøver ikke Høj her (js/scene3d.js)
 
+    // Introturens dør (js/introtur.js): Man står på isen med det samme (uden kredsløb og landing), og blikket løftes langs
+    // fontænerne op til Saturn. blik: [[kompas fra stedets blik, grader over horisonten], …] fra start til slut.
+    const intro = ({ sek = 7, blik = [[0, 0], [0, 10]] }) => {
+      tæppe.style.display = 'none'; // (turens kopi dækker, til isen er klar)
+      const [kompas] = startBlik();
+      const klarNu = new Promise((r) => { const se = () => (!aktiv ? r() : vist && klar ? ståNu(r) : requestAnimationFrame(se)); se(); });
+      return {
+        kunSynligt: true,
+        klar: () => klarNu,
+        opdater(dt, t) {
+          if (tilstand !== 'står') return;
+          const u = klem(t / sek, 0, 1.6), e = u < 1 ? u * u * (3 - 2 * u) * 0.6 + u * 0.4 : 1 + (u - 1) * 0.4;
+          const [a, b] = blik;
+          sætBlik(kompas + a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e);
+        },
+      };
+    };
+
     return {
       styring,
+      intro,
       hurtig: 'mange tusind gange hurtigere end i virkeligheden',
       tempo(t) { tempo = t; },
       // Panelets side følger månen (js/faenomenskaerm.js)

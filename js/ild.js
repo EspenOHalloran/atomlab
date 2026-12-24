@@ -1436,6 +1436,32 @@ const DEL_3 = {
   },
 };
 
+// ---------- Introturens dør (js/introtur.js, docs/kode/introtur.md) ----------
+// Mørkt, og så tændes stearinlysets flamme (tændes: sekunder inde i scenen). Rummets faste lys er skruet ned til RUM_INTRO, så det er flammen,
+// der lyser på bordet. Bordet fra Blender regner selv sit rum og er mørkt i forvejen. Begge borde har de samme mål, så kameraets vej passer til dem
+const RUM_INTRO = 0.12;
+export function tilIntro({ tændes = 1 } = {}) {
+  const { scene: rum } = verden;
+  const før = { miljø: rum.environmentIntensity, lamper: rum.children.filter((o) => o.isLight).map((o) => [o, o.intensity]) };
+  rum.environmentIntensity *= RUM_INTRO;
+  for (const [o, styrke] of før.lamper) o.intensity = styrke * RUM_INTRO;
+  bord.lysFlamme.straks({ lys: 0 });
+  let tændt = false;
+  return {
+    klar: () => new Promise((klar) => { const se = () => (!aktiv || visning.klar() ? klar() : setTimeout(se, 80)); se(); }), // (bordet fra Blender hentes)
+    opdater(dt, t) {
+      if (tændt || t < tændes) return;
+      tændt = true;
+      bord.lysFlamme.sæt({ lys: 1 }, { lys: 2.2 });
+      lyd.tændes();
+    },
+    slut() {
+      rum.environmentIntensity = før.miljø;
+      for (const [o, styrke] of før.lamper) o.intensity = styrke;
+    },
+  };
+}
+
 // ---------- Til tests (?test) ----------
 export function testAdgang() {
   return {
