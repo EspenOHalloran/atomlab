@@ -23,16 +23,29 @@ export const LINSE_TOUCH = { skala: 0.5, mindst: 0.3, maks: 110, kort: 0.085, la
 export const LINSE_PC = { skala: 1, mindst: 0.4, maks: 170, kort: 0.06, langt: 0.24, oktaver: 4, stjernelag: 3 };
 // Høj (24. december 2026, lavet til et 4K-fjernsyn): fine tråde ned til én pixel, lys og skygge på gassens bølger, en ring uden prikker og
 // en himmel med mange flere stjerner. Vælges kun på pc, når grafiktrinnet er Høj (js/grafiktrin.js), mens linsen bygges.
-export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 260, kort: 0.045, langt: 0.18, oktaver: 7, stjernelag: 3, hoej: true };
+export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 260, kort: 0.045, langt: 0.18, oktaver: 7, stjernelag: 3, varme: 4600, hoej: true };
 export const LINSE_KVALITET = LAV_KVALITET ? LINSE_TOUCH : LINSE_PC;
 // Kvaliteten lige nu (LINSE_KVALITET er den faste til de små lamper og forsiden)
 export const linseKvalitet = () => (!LAV_KVALITET && grafiktrin() === 'hoej' ? LINSE_HOEJ : LINSE_KVALITET);
 // Dynamisk opløsning: Programmet måler billeder i sekundet hvert sekund og skruer ned for opløsningen under 45 og op
 // igen over 56 (to sekunder i træk). Ikke i testene (?test), hvor testbrowseren altid er langsom, medmindre en test slår
-// den til.
+// den til. På touch er reglerne som før. På pc (rettet 24. december 2026, målt med tests/vaerktoejer/sorthul-oploesning.mjs) faldt
+// opløsningen også, når grafikkortet fulgte med: Et hak ved sceneskiftet gav 0,72, en skærm på 50 billeder/s kom aldrig op igen, og en på 30
+// (4K over et gammelt HDMI-kabel) endte på 0,4. Derfor gælder på pc:
+// - De første RO ms og de første sekunder efter nye shadere tæller ikke (nyeShadere), og et ryk over RYK ms tæller ikke.
+// - Den falder først efter to langsomme sekunder i træk.
+// - Efter det første måles grafikkortets tid for linsen alene (kan browseren det). Bruger den under LINSE_ANDEL af tiden mellem to billeder,
+//   er det ikke linsen, der er for tung, og så falder den ikke.
+// - Hjælper det ikke (billederne kommer lige så langsomt efter to fald), er det skærmen, der er langsom: Opløsningen sættes op igen, og
+//   den falder ikke mere ved den fart (skærmFart, til siden lukkes).
+// - Op igen over 56 eller ved 92 % af skærmens egen fart (takt).
 const DYNAMISK = !new URLSearchParams(location.search).has('test');
 const FPS_NED = 45;
 const FPS_OP = 56;
+const RO = 3000;
+const RYK = 500;
+const LINSE_ANDEL = 0.5;
+let skærmFart = 0; // billeder/s, som skærmen selv sætter loftet ved (0 = ikke fundet)
 
 const TIDSSKALA = ROLIG ? 3.5 : 14; // tidsenheder (M = 1 → lyset går 0,75 enhed) pr. sekund: inderkanten går rundt på ca. 5 s
 const T_INDERST = 6000; // farvetemperaturen (kelvin), hvor skiven er varmest, før rødforskydningen (se "Ærligt talt")
@@ -147,6 +160,12 @@ vec2 traade(float lr, float ac, float froe, vec2 fod, float vrid) {
   return vec2(n / sum, stor);
 }
 
+// De store boelger i gassen (0-1), til lyset paa dem
+float boelger(float lr, float ac, float froe) {
+  vec3 p = vec3(cos(ac) * 2.4, sin(ac) * 2.4, lr * 8.0 + froe);
+  return 0.6 * stoej(p) + 0.4 * stoej(vec3(p.xy * 1.6, lr * 16.8 + froe + 17.3));
+}
+
 vec4 skiveHoej(vec3 x, float r, float lambda, vec2 fod) {
   float xr = r / uRind;
   float T = pow(xr, -0.75) * pow(max(0.0, 1.0 - sqrt(1.0 / xr)), 0.25) / 0.48804;
@@ -167,11 +186,15 @@ vec4 skiveHoej(vec3 x, float r, float lambda, vec2 fod) {
   float bred = 1.0 / sqrt(w * w + (1.0 - w) * (1.0 - w));
   float d = (n.x - 0.5) * bred;
   float taet = smoothstep(-0.16, 0.2, d);
+  // Lyset inde fra midten rammer den side af gassens boelger, der vender indad, og resten ligger i skygge. Det giver skiven dybde.
+  float ind = mix(boelger(lr + 0.035, a - om * t2, f2) - boelger(lr - 0.035, a - om * t2, f2),
+                  boelger(lr + 0.035, a - om * t1, f1) - boelger(lr - 0.035, a - om * t1, f1), w) * bred;
+  float relief = clamp(1.0 + RELIEF * ind, 0.25, 2.2);
   float kant = smoothstep(uRind, uRind * 1.1, r) * (1.0 - smoothstep(uRud * 0.45, uRud, r + uRud * 0.35 * d));
   float alfa = (1.0 - exp(-(0.35 + 4.5 * taet * taet))) * kant;
   // Trådene er varmere end mellemrummene, og lyset går som T^4, så en lille forskel i temperatur ses tydeligt
   float gT = g * T * (1.0 + 0.95 * d);
-  float I = LYSSTYRKE * gT * gT * gT * gT * (1.0 + uLys);
+  float I = 1.05 * LYSSTYRKE * gT * gT * gT * gT * (1.0 + uLys) * relief;
   return vec4(sortlegeme(T_INDERST * gT) * I * alfa, alfa);
 }
 #endif
@@ -278,6 +301,9 @@ float stoed(vec3 rd) {
 
 // Følger strålen rd baglæns fra kameraet. Giver lyset fra skiven, hvor meget skiven dækker, dybden (afstanden til
 // det første, der dækker), retningen ud mod himlen og fri = 1, hvis strålen slap væk.
+#ifdef HOEJ
+float gFod; // hvor stor en vinkel én pixel dækker på himlen, hvor strålen slap væk
+#endif
 void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 ud, out float fri) {
   float r0 = length(uKamPos);
   vec3 e1 = uKamPos / r0;
@@ -303,6 +329,9 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
   daekket = 0.0;
   dybde = INGEN_DYBDE;
   fri = 0.0;
+#ifdef HOEJ
+  gFod = uPunkt;
+#endif
   float phi = 0.0;
   float k = 0.0; // antal krydsninger med skiven indtil nu
 #ifdef HOEJ
@@ -331,6 +360,7 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
     if (u2 <= 0.0) {
 #ifdef HOEJ
       slut = phi + h + atan(u2, -v2); // sluppet vaek: vinklen, hvor u = 0 (langt vaek er banen u = A sin(slut - phi))
+      gFod = uPunkt * max(abs(du / v2), abs(sin(slut)) / max(sinpsi, 1e-4)); // en pixel udad og en pixel rundt
 #else
       slut = phi + h * u / (u - u2); // sluppet vaek: vinklen, hvor u = 0
 #endif
@@ -368,6 +398,30 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
   ud = cos(slut) * e1 + sin(slut) * e2;
 }
 
+#ifdef HOEJ
+// Høj: én stråle pr. pixel, og 12 på tværs af de tynde ringe ved skyggens kant (langs b's retning på skærmen), så også den tyndeste
+// ring er hel. Strålen følges kun ét sted i koden, så shaderen ikke bliver dobbelt så lang at oversætte.
+void main() {
+  vec2 q = vUv * 2.0 - 1.0;
+  float b = stoed(straale(q));
+  vec2 db = vec2(dFdx(b), dFdy(b));
+  vec2 tvaers = normalize(db + 1e-9);
+  int antal = abs(b - BC) < 7.0 * max(abs(db.x), abs(db.y)) ? 12 : 1;
+  vec3 sum = vec3(0.0);
+  float dyb = INGEN_DYBDE;
+  for (int j = 0; j < 12; j++) {
+    if (j >= antal) break;
+    vec2 flyt = antal == 1 ? vec2(0.0) : tvaers * ((float(j) + 0.5) / 12.0 - 0.5) * 1.3 + vec2(-tvaers.y, tvaers.x) * (fract(float(j) * 0.618) - 0.5) * 0.8;
+    vec3 farve, ud;
+    float daekket, dybde, fri;
+    spor(straale(q + flyt * uTexel * 2.0), farve, daekket, dybde, ud, fri);
+    if (fri > 0.0 && daekket < 0.995) farve += (1.0 - daekket) * himmel(ud, gFod);
+    sum += min(farve, vec3(20.0));
+    dyb = min(dyb, dybde);
+  }
+  gl_FragColor = vec4(sum / float(antal), dyb);
+}
+#else
 void main() {
   vec2 q = vUv * 2.0 - 1.0;
   vec3 rd = straale(q);
@@ -382,21 +436,6 @@ void main() {
   farve += (1.0 - daekket) * fri * himmel(ud, fod);
   // Lige ved skyggens kant er fotonringen og de tynde billeder af skiven smallere end en pixel. Der følges tre
   // stråler mere gennem pixlen, og lyset lægges sammen, så ringen ikke bliver stiplet.
-#ifdef HOEJ
-  // Høj: 12 stråler på tværs af ringen (langs b's retning på skærmen), så også den tyndeste ring er hel
-  if (abs(b - BC) < 7.0 * db) {
-    vec2 tvaers = normalize(vec2(dFdx(b), dFdy(b)) + 1e-9);
-    vec3 sum = vec3(0.0);
-    for (int j = 0; j < 12; j++) {
-      vec3 f2, ud2;
-      float d2, dy2, fri2;
-      vec2 forskyd = (tvaers * ((float(j) + 0.5) / 12.0 - 0.5) * 1.3 + vec2(-tvaers.y, tvaers.x) * (fract(float(j) * 0.618) - 0.5) * 0.8) * uTexel * 2.0;
-      spor(straale(q + forskyd), f2, d2, dy2, ud2, fri2);
-      sum += min(f2 + (1.0 - d2) * fri2 * himmel(ud2, fod), vec3(20.0));
-    }
-    farve = sum / 12.0;
-  }
-#else
   if (abs(b - BC) < 2.5 * db + 0.002) {
     vec3 sum = farve;
     for (int j = 0; j < 3; j++) {
@@ -408,9 +447,9 @@ void main() {
     }
     farve = sum * 0.25;
   }
-#endif
   gl_FragColor = vec4(farve, dybde);
-}`;
+}
+#endif`;
 
 // Fladen i scenen: lægger billedet ind og skriver dybden
 const FLADE_FRAGMENT = /* glsl */ `
@@ -443,7 +482,7 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
   const linseMat = new THREE.ShaderMaterial({
     defines: {
       FARVER, LOG_T0: LOG_T[0].toFixed(3), LOG_T1: LOG_T[1].toFixed(3), MAKS_SKRIDT: q.maks, KORT: q.kort.toFixed(4), LANGT: q.langt.toFixed(4),
-      OKTAVER: q.oktaver, STJERNELAG: q.stjernelag, LYSSTYRKE: lysstyrke.toFixed(4), T_INDERST: T_INDERST.toFixed(1), INGEN_DYBDE: INGEN_DYBDE.toFixed(1), BC: (Math.sqrt(27) * M).toFixed(5),
+      OKTAVER: q.oktaver, STJERNELAG: q.stjernelag, LYSSTYRKE: lysstyrke.toFixed(4), T_INDERST: (q.varme ?? T_INDERST).toFixed(1), RELIEF: '1.7', INGEN_DYBDE: INGEN_DYBDE.toFixed(1), BC: (Math.sqrt(27) * M).toFixed(5),
       ...(q.hoej ? { HOEJ: 1 } : {}),
     },
     uniforms: {
@@ -479,28 +518,71 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
   const gruppeRet = new THREE.Matrix3();
   let skala = q.skala;
   let dynamisk = DYNAMISK;
-  const måling = { start: 0, sidst: 0, billeder: 0, gode: 0 };
+  const måling = { start: 0, sidst: 0, billeder: 0, gode: 0, dårlige: 0, fra: 0, korteste: [], fald: null };
+  const sætSkala = (ny, hvorfor) => {
+    globalThis.atomlabMåler?.(`Sort hul: opløsning ${skala.toFixed(2)} → ${ny.toFixed(2)} (${hvorfor})`);
+    skala = ny;
+  };
+  // Grafikkortets tid for linsen alene (EXT_disjoint_timer_query_webgl2, fx Chrome og Edge på pc). Kun mens billederne er langsomme, og kun
+  // når måleren (?maal) eller grafiktrinnenes automatik ikke selv måler, for der kan kun være én måling ad gangen.
+  const gpu = { ext: undefined, q: null, ms: null };
+  function gpuStart(gl) {
+    if (LAV_KVALITET || !dynamisk || !måling.dårlige) { gpu.ms = null; return false; }
+    if (gpu.ext === undefined) gpu.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    if (!gpu.ext) return false;
+    if (gpu.q) {
+      if (!gl.getQueryParameter(gpu.q, gl.QUERY_RESULT_AVAILABLE)) return false;
+      if (!gl.getParameter(gpu.ext.GPU_DISJOINT_EXT)) gpu.ms = gl.getQueryParameter(gpu.q, gl.QUERY_RESULT) / 1e6;
+      gl.deleteQuery(gpu.q);
+      gpu.q = null;
+    }
+    if (gl.getQuery(gpu.ext.TIME_ELAPSED_EXT, gl.CURRENT_QUERY)) return false;
+    gpu.q = gl.createQuery();
+    gl.beginQuery(gpu.ext.TIME_ELAPSED_EXT, gpu.q);
+    return true;
+  }
   // Måler den rigtige tid mellem billederne (ikke fænomenets ur, for det handler om, hvor hurtigt grafikkortet er)
   function målFart() {
     const nu = performance.now();
-    if (nu - måling.sidst > 3000) { // første billede eller en pause (fx en skjult fane): start forfra
-      Object.assign(måling, { start: nu, sidst: nu, billeder: 0 });
-      return;
-    }
+    const siden = nu - måling.sidst;
     måling.sidst = nu;
+    const forfra = () => { måling.start = nu; måling.billeder = 0; måling.korteste.length = 0; };
+    if (siden > 3000) { // første billede eller en pause (fx en skjult fane): start forfra
+      måling.fra = nu + (LAV_KVALITET ? 0 : RO);
+      måling.dårlige = 0;
+      return forfra();
+    }
+    if (!LAV_KVALITET && (nu < måling.fra || siden > RYK || nyeShadere(nu))) return forfra();
     måling.billeder++;
+    måling.korteste.push(siden);
     if (nu - måling.start < 1000) return;
     const fps = (måling.billeder * 1000) / (nu - måling.start);
-    if (fps < FPS_NED && skala > q.mindst) {
-      skala = Math.max(q.mindst, skala * 0.85);
+    const takt = 1000 / måling.korteste.sort((a, b) => a - b)[Math.floor(måling.korteste.length / 4)];
+    const op = LAV_KVALITET ? FPS_OP : Math.min(FPS_OP, 0.92 * takt);
+    const tekst = `${fps.toFixed(0)} billeder/s`;
+    forfra();
+    if (fps < FPS_NED && !(skærmFart && fps > 0.9 * skærmFart)) {
       måling.gode = 0;
-    } else if (fps > FPS_OP && skala < q.skala) {
+      if (skala <= q.mindst || (!LAV_KVALITET && ++måling.dårlige < 2)) return;
+      if (gpu.ms !== null && gpu.ms < (LINSE_ANDEL * 1000) / fps) return; // (linsen er ikke det, der er langsomt)
+      måling.dårlige = 1; // (når den først falder, er ét langsomt sekund mere nok)
+      const f = måling.fald ??= { fps, skala, antal: 0 };
+      if (!LAV_KVALITET && f.antal >= 2 && fps < 1.08 * f.fps) {
+        skærmFart = fps;
+        måling.fald = null;
+        return sætSkala(f.skala, `det hjalp ikke, skærmen kører ${tekst}`);
+      }
+      f.antal++;
+      return sætSkala(Math.max(q.mindst, skala * 0.85), tekst);
+    }
+    måling.dårlige = 0;
+    måling.fald = null;
+    if (fps > op && skala < q.skala) {
       if (++måling.gode >= 2) {
-        skala = Math.min(q.skala, skala * 1.1);
         måling.gode = 0;
+        sætSkala(Math.min(q.skala, skala * 1.1), tekst);
       }
     } else måling.gode = 0;
-    Object.assign(måling, { start: nu, billeder: 0 });
   }
 
   flade.onBeforeRender = (renderer, scene, kamera) => {
@@ -542,7 +624,10 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
       u.uPix.value = Math.max(u.uPix.value, u.uPunkt.value * 1.7);
     }
     renderer.setRenderTarget(lag);
+    const gl = renderer.getContext();
+    const måler = gpuStart(gl);
     linse.render(renderer);
+    if (måler) gl.endQuery(gpu.ext.TIME_ELAPSED_EXT);
     renderer.setRenderTarget(mål);
   };
 
