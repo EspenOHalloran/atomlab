@@ -115,6 +115,12 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
   const [n1, n2] = trin.skridt;
   const kunS = trin.langt === 'stoej'; // (Normal: støjen uden den store flise længere ud)
   const STR = trin.str === 'lille' ? 256 : trin.str;
+  // lod (Mars): et opslag med et fast niveau i stedet for textureGrad, som var det dyreste i jordens shader (testbrowseren:
+  // 8 % af billedet på Tablet, 20-25 % på Normal). Niveauet er en halv finere end den længste side af pixlen, så jorden
+  // ikke bliver sløret, når man ser hen over den.
+  const opslag = (n) => (trin.lod
+    ? `textureLod(tDetalje, q${n}, max(0.0, log2(max(0.7 * max(length(gx${n}), length(gy${n})), min(length(gx${n}), length(gy${n}))) * ${STR}.0)))`
+    : `textureGrad(tDetalje, q${n}, gx${n}, gy${n})`);
   // Skridtene mod Solen i flisens enheder (en flise = 1), ganget op (de små skygger er korte, de lange få)
   const skridt = (n, t0, q) => {
     if (!n) return '';
@@ -158,7 +164,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     vec2 solV = vec2(sol.x, -sol.z);
     float tanS = sol.y / max(length(solV), 1e-3);
     if (w1 > 0.0) {
-      vec4 d1 = textureGrad(tDetalje, q1, gx1, gy1);
+      vec4 d1 = ${opslag(1)};
       dG = ((d1.rg - 0.5) * 2.0 * D_HAELD * D_M1) * w1; // (rækkevektor gange matricen: flisens hældning drejet tilbage)
       dAO = mix(1.0, d1.a, w1);
       dB = (d1.b - D_MIDDEL) * 2.0 * w1;
@@ -177,7 +183,7 @@ export function detaljeFragment(trin = DETALJE_TRIN()) {
     float skift = 0.5 + 0.5 * sin(en.x * 0.21 + 1.3 * sin(en.y * 0.13) + 0.7 * sin(en.y * 0.31 - en.x * 0.07));
     w2 *= 0.5 + 0.5 * skift;
     if (w2 > 0.0) {
-      vec4 d2 = textureGrad(tDetalje, q2, gx2, gy2);
+      vec4 d2 = ${opslag(2)};
       dG += ((d2.rg - 0.5) * 2.0 * D_HAELD * D_M2) * w2 * 0.5;
       dAO *= mix(1.0, d2.a, w2 * 0.35);
       dB += (d2.b - D_MIDDEL) * 2.0 * w2 * 0.6;

@@ -135,19 +135,34 @@ const PLADE = 0.72; // m: ca. én plade
 const PLADER_GLSL = /* glsl */ `
   float pDel, pSk, pAO, pAlb;
   vec2 pG;
+  // (tilfældige tal og støj uden sinus: pladerne regnes i hver pixel tæt på, også på tabletten)
+  vec4 pHash4(vec2 p) {
+    vec4 q = fract(p.xyxy * vec4(0.1031, 0.1030, 0.0973, 0.1099));
+    q += dot(q, q.wzxy + 33.33);
+    return fract((q.xxyz + q.yzzw) * q.zywx);
+  }
+  float pStoej(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    vec4 x = fract((i.x + vec4(0.0, 1.0, 0.0, 1.0)) * 0.1031), y = fract((i.y + vec4(0.0, 0.0, 1.0, 1.0)) * 0.1030);
+    vec4 d = x * (y + 33.33) + y * (x + 33.33) + x * (x + 33.33);
+    vec4 h = fract((x + y + 2.0 * d) * (x + d));   // hjørnerne (0,0), (1,0), (0,1) og (1,1)
+    return mix(mix(h.x, h.y, u.x), mix(h.z, h.w, u.x), u.y);
+  }
   void plader(vec2 en, float f, float fod, vec3 solT, float solN, float w) {
     pDel = 0.0; pSk = 1.0; pAO = 1.0; pAlb = 1.0; pG = vec2(0.0);
-    float vis = (1.0 - smoothstep(0.1, 0.32, fod)) * w;
+    float vis = (1.0 - smoothstep(0.08, 0.24, fod)) * w;
     if (vis <= 0.0) return;
-    float felt = smoothstep(0.47, 0.66, stoej(en * 0.16 + 3.7) * 0.72 + stoej(en * 0.55) * 0.28 + (f - 0.5) * 0.7);
+    float felt = smoothstep(0.47, 0.66, pStoej(en * 0.16 + 3.7) * 0.72 + pStoej(en * 0.55) * 0.28 + (f - 0.5) * 0.7);
     if (felt <= 0.0) return;
-    vec2 q = en / ${PLADE.toFixed(2)} + 0.45 * vec2(stoej(en * 1.7), stoej(en * 1.7 + 9.7)) + 0.15 * vec2(stoej(en * 8.0), stoej(en * 8.0 + 4.4));
+    vec2 q = en / ${PLADE.toFixed(2)} 
+      + 0.16 * sin(en.yx * vec2(3.1, 2.7) + 1.4 * sin(en * vec2(1.7, 2.1))) + 0.05 * sin(en.yx * vec2(17.0, 15.0) + 2.0 * sin(en * 9.0)) + 0.1 * dB; // (ujævne kanter; dB: flisens højde)
     vec2 ci = floor(q), qf = q - ci, r1 = vec2(9.0), r2 = vec2(9.0);
     vec4 a1 = vec4(0.5), a2 = vec4(0.5);
     float d1 = 99.0, d2 = 99.0;
     for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
       vec2 c = vec2(float(i), float(j));
-      vec4 a = hash4(ci + c);
+      vec4 a = pHash4(ci + c);
       vec2 r = c + 0.1 + 0.8 * a.xy - qf;
       float d = dot(r, r);
       if (d < d1) { d2 = d1; r2 = r1; a2 = a1; d1 = d; r1 = r; a1 = a; }
@@ -155,7 +170,7 @@ const PLADER_GLSL = /* glsl */ `
     }
     vec2 ud = normalize(r2 - r1 + 1e-5);
     float e = dot(0.5 * (r1 + r2), ud) * ${PLADE.toFixed(2)};     // m til kanten mod nabopladen
-    float sand = 0.04 * stoej(en * 0.8 + 1.3) + 0.034 * stoej(en * 2.9) + 0.012 * stoej(en * 13.0) - 0.008;
+    float sk1 = pStoej(en * 2.9), sand = 0.04 * pStoej(en * 0.8 + 1.3) + 0.034 * sk1 + 0.012 * dB - 0.002;
     float h1 = felt * (0.03 + 0.036 * a1.z) - sand, h2 = felt * (0.03 + 0.036 * a2.z) - sand; // m over sandet
     float rev = 0.006 + 0.035 * a1.w * a2.w;                      // revnens halve bredde
     float inde = smoothstep(rev * 0.6, rev + 0.012 + 0.5 * fod, e);
@@ -167,7 +182,7 @@ const PLADER_GLSL = /* glsl */ `
     float sl = (o2 - o1 * inde) * min(ls / max(solN, 0.04), 8.0) * max(dn, 0.0); // skyggens længde på tværs af kanten
     pSk = 1.0 - vis * smoothstep(-0.006, 0.008, sl - e);
     pAO = 1.0 - vis * 0.5 * (1.0 - smoothstep(0.0, rev + 0.03, e)) * smoothstep(0.0, 0.02, max(o1, o2));
-    pAlb = mix(1.0, 0.98 + 0.16 * a1.w + 0.24 * stoej(en * 5.3 + 2.0), pDel);
+    pAlb = mix(1.0, 0.98 + 0.16 * a1.w + 0.24 * sk1, pDel);
   }`;
 // Lyset på stenene i 3D (js/maaner/blokke.js): som på jorden, med landskabets skygge i lag 0 og lyset, som den
 // solbeskinnede jord kaster op på siderne, så skyggesiden ikke er sort
@@ -387,7 +402,7 @@ const lavFragment = (J) => /* glsl */ `
     float naer = 1.0 - smoothstep(0.012, 0.09, fod); // (til gruset)
     float jez = step(0.5, uStenArt);${J?.sten3d ? `
 #if 0 // (stenene er i 3D og gruset i flisen)` : ''}
-    if (uNaer > 0.5 && stenU < 0.0 && fod < 0.16 + 0.3 * jez) {
+    if (uNaer > 0.5 && stenU < 0.0 && fod < ${J ? '0.144' : '0.16 + 0.3 * jez'}) {
       float klynge = smoothstep(0.3, 0.8, vKlynge + (f - 0.5) * 1.2);
       vec2 solV = vec2(uSol.x, -uSol.z);
       float cotSol = length(solV) / max(uSol.y, 0.06);
@@ -410,7 +425,7 @@ const lavFragment = (J) => /* glsl */ `
         for (int k = 0; k < 4; k++) {
           if (lag == 2 && k > 0) break; // (klippefladerne er flade og kaster ingen skygge)
           vec2 c = ci + (k == 1 ? vec2(mot.x, 0.0) : k == 2 ? vec2(0.0, mot.y) : k == 3 ? mot : vec2(0.0));
-          vec4 a = hash4(c);
+          vec4 a = ${J ? 'pHash4(c + 91.7)' : 'hash4(c)'};
           float taet = lag == 2 ? 0.35 + 0.3 * klynge : mix(0.04, lag == 0 ? 0.55 : 0.75, klynge);
           if (a.z > taet) continue;
           vec4 b = fract(a.wxyz * 7.31 + a.yzwx * 3.17);
@@ -634,7 +649,8 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0 }) {
     Object.assign(u, { tDetalje: { value: tom }, uDetalje: { value: 0 } });
     blokke = lavBlokke({ renderer, m: 'jezero', u, R, hoved: BLOK_HOVED_MARS, lys: BLOK_LYS_MARS });
     Object.assign(u, blokke.uniforms);
-    J = { trin: DETALJE_TRIN(), sten3d: BLOKKE_TRIN().til, glsl: blokke.glsl };
+    const trin = DETALJE_TRIN();
+    J = { trin: { ...trin, lod: trin.aniso < 4 }, sten3d: BLOKKE_TRIN().til, glsl: blokke.glsl };
     gruppe.add(blokke.gruppe);
   }
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: lavVertex(J), fragmentShader: lavFragment(J), defines: STEN_FULD ? { STEN_FULD: '' } : {} });
