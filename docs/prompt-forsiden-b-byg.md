@@ -17,7 +17,7 @@
 2. **Fjern nødløsningen:** `LYSE` i `js/turekort.js` og CSS-blokken `.verden-ture` i `style.css` (zoom 1,34, mørk kant og dæmpning).
 3. **"Overrask mig", finpudsning (wow-runden, stilguiden C1):** Se den i bevægelse. Bremser billederne godt? Skal vinduet have et kort glimt, når det lander (højst 0,7 s, kun `transform` og `box-shadow`, ikke ved "reducer bevægelse")? Ingen lys på kanten og ingen regnbue.
 4. Ret `billeder/ture/KILDER.md` (reglen "motivet i de øverste 55 %" gælder ikke mere), testen og `docs/kode/menu.md`.
-5. **Set i PR 1, tag det med, hvis det er billigt:** På telefonen på langs glider ordene i Bibliotekets baggrund bag logoet i hjørnet (`js/menubaggrund.js`). Og `tests/solsystem.mjs` linje 138 måler `.verden.midt`, som nu altid har bredden af skærmen. Det nyttige tjek står i `karrusel`, så linjen kan pege på `.verden.midt .verden-rund` eller fjernes (spørg først, om Solsystemets spor har filen åben).
+5. **Set i PR 1, tag det med, hvis det er billigt:** På telefonen på langs glider ordene i Bibliotekets baggrund bag logoet i hjørnet (`js/menubaggrund.js`).
 
 ## Grænser
 - Ringen, felterne, baggrunden, docken og dialogerne ændres ikke ud over det, der står her.
