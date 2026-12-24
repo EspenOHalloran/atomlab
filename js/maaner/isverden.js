@@ -83,8 +83,15 @@ export const skyggeStrimmel = () => efterTrin(SKYGGE_STRIMMEL.tablet, null, 1024
 // Til nettets vertex-shader: Lige når landskabet slås til (uKlodeVaegt 1), ligger det fladt på klodens kugle (SÆNK under
 // stedet), og det rejser sig i takt med, at detaljerne kommer. Ellers flyttede kortets fine streger sig ca. en kvart pixel
 // i ét billede, for landskabet ligger op til ca. en halv km højere, og kloden ses skråt (rettelsen 24. december 2026).
-const klodeVertex = (R) => /* glsl */ `
-  if (uKlodeVaegt > 0.0) p.y = mix(p.y, sqrt(max(${((R - SÆNK * 1000) ** 2).toExponential(7)} - dot(p.xz, p.xz), 0.0)) - ${R.toFixed(1)} - uH0, uKlodeVaegt);`;
+// (faldet skrives d² / (Rk + √(Rk² - d²)) og ikke Rk - √(…), så 32-bit tal er nøjagtige tæt på stedet)
+const klodeVertex = (R) => {
+  const Rk = (R - SÆNK * 1000).toFixed(1);
+  return /* glsl */ `
+  if (uKlodeVaegt > 0.0) {
+    float d2 = dot(p.xz, p.xz);
+    p.y = mix(p.y, -d2 / (${Rk} + sqrt(max(${Rk} * ${Rk} - d2, 0.0))) - ${(SÆNK * 1000).toFixed(1)} - uH0, uKlodeVaegt);
+  }`;
+};
 // sne: Enceladus (SNE): hvid sne med et strejf af blåt i skyggerne og få, runde klumper i stedet for Europas brune tone og
 // kantede isklumper. maks: nettets rækkevidde (m), R: månens radius (m) og kortSkala (klodens kort til isens "rel",
 // maaneklode.js): til overgangen til kloden ved kanten. måne: til detaljerne tæt på (js/maaner/detalje.js).
