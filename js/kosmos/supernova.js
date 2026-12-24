@@ -248,8 +248,18 @@ export default {
     ];
     const styring = stjerneStyring;
 
+    // Introturens dør (js/introtur.js): Stjernen står stille, synker lidt sammen og eksploderer bum sekunder inde i scenen. Ingen
+    // snit og ingen lag, for her er det en film.
+    const intro = ({ bum = 2.4 }) => ({
+      opdater(dt, tid) {
+        if (trin === 0 && tid >= bum - 0.7) { t = 2.3; trin = 2; lyd.opbygning(); }
+        if (trin === 2) hel.scale.setScalar(1 - 0.09 * Math.min(1, (t - 2.3) / 0.7) ** 2);
+      },
+    });
+
     return {
       styring,
+      intro,
       opdater(dt, tid) {
         // Snittet vender altid mod kameraet
         const k = verden.kamera.position;

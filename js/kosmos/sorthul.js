@@ -161,6 +161,8 @@ export default {
     const sort = holdSkyggenSort(verden, gruppe);
 
     return {
+      // Introturens dør (js/introtur.js): kun hullet og skiven, uden navne
+      intro: () => { navne.visible = false; return {}; },
       stop: () => {
         sort.fjern();
         linse.fjern();

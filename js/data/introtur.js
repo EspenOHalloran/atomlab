@@ -1,0 +1,58 @@
+// Introturen "Du er lavet af stjerner" (docs/drejebog-introtur.md): scenerne i rækkefølge. Motoren er js/introtur.js.
+//
+// En scene: { id, del, sted?, sek, tekst?, tekstFra?, kamera?, ind?, ...til døren }
+// - del: skærmen i js/skaerme.js. sted og resten af felterne gives til delens dør, tilIntro(scene).
+// - sek: så længe varer den, når den er klar. tekst: højst én kort sætning. tekstFra: sekunder, før den kommer (0,8).
+// - kamera: nøgler { t, mål: [x, y, z], az, el, r, blød? }. az er grader rundt om målet (0 = forfra), el grader over det, og r er
+//   radius på den kugle, der lige kan være i billedet (som passerTil i scene3d.js), så vejen passer til alle skærme.
+//   Mellem to nøgler glider kameraet (blød: false = jævn fart). Uden kamera styrer døren det selv.
+// - ind: overgangen til scenen: 'blød' (det frosne billede toner væk), 'hvid' eller 'sort' (gennem et glimt eller mørke).
+//
+// Fakta (kilderne står i drejebogen): "De blev til her" og "Du er lavet af stjerner" passer efter vægt (ca. 9 ud af 10 kilo).
+// Kroppens hydrogen er fra Big Bang, og det siger linjen på slutkortet. Stjernen i ovnen må ikke hedde Solen.
+
+const FLAMMEN = { id: 'flammen', del: 'ild', sted: 'lys', sek: 6 };
+const DNA = { id: 'dna', del: 'liv', sted: 'dna', sek: 7, ind: 'blød' };
+const STJERNEN = {
+  id: 'stjernen', del: 'fusion', sted: 'carbon', sek: 9, ind: 'hvid', møde: 3.4, carbon: 5.2,
+  kamera: [
+    { t: 0, mål: [0, 0, 0], az: 28, el: 14, r: 13 },
+    { t: 5.2, mål: [0, 0, 0], az: 4, el: 5, r: 4.4 },
+    { t: 9, mål: [0, 0, 0], az: -8, el: 2, r: 3.3 },
+  ],
+};
+const SUPERNOVA = {
+  id: 'supernova', del: 'kosmos', sted: 'supernova', sek: 7, ind: 'blød', bum: 2.4,
+  kamera: [
+    { t: 0, mål: [0, 0, 0], az: 24, el: 12, r: 7.6 },
+    { t: 2.4, mål: [0, 0, 0], az: 19, el: 11, r: 7.0, blød: false },
+    { t: 7, mål: [0, 0, 0], az: 4, el: 7, r: 25, ud: true },
+  ],
+};
+const SORT_HUL = {
+  id: 'sorthul', del: 'kosmos', sted: 'sorthul', sek: 7, ind: 'sort',
+  kamera: [
+    { t: 0, mål: [0, 0, 0], az: -34, el: 13, r: 12 },
+    { t: 7, mål: [0, 0, 0], az: 12, el: 5, r: 7.2, blød: false },
+  ],
+};
+const ENCELADUS = { id: 'enceladus', del: 'solsystem', sted: 'staamaaner', sek: 7, ind: 'sort' };
+const SOLOPGANG = { id: 'solopgang', del: 'solsystem', sted: 'jorden', sek: 8, ind: 'sort' };
+
+// Den korte udgave (ca. 55 sekunder). Den hele tur bygges i byggetrin 2 og 3.
+export const KORT = [
+  STJERNEN,
+  SUPERNOVA,
+  SORT_HUL,
+];
+export const LISTER = { kort: KORT, hel: KORT };
+
+// Slutkortet: navnet, linjen, der siger det ærligt, og vejene videre
+export const SLUT = {
+  navn: 'AtomLab',
+  sek: 4, // så længe står navnet alene
+  ærligt: 'Ca. 9 ud af 10 kilo af dig blev til i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre.',
+  videre: 'Gå på opdagelse',
+  igen: 'Se den igen',
+};
+export { FLAMMEN, DNA, ENCELADUS, SOLOPGANG };

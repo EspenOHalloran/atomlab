@@ -35,6 +35,7 @@ import { forløbTaget } from './fremgang.js';
 import { sætBilledEjer, frigivBilleder } from './hentning.js';
 import { navngivPanel } from './paneler.js';
 import { skjulTilKlar, lavShadereFørst } from './solsystem/shadere.js';
+import { introKører } from './introflag.js';
 
 // Tablet på højkant, telefoner og telefon på langs: Styr-boksen er foldet sammen fra start
 const SMAL = matchMedia('(max-width: 820px), (max-height: 500px)');
@@ -203,12 +204,14 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     }, true);
   }
 
-  function start() {
+  // introSted: introturen vælger selv fænomenet, så det sidst valgte ikke bygges først
+  function start(introSted = null) {
     aktiv = true;
     rod.visible = true;
     verden.opdateringer.add(opdater);
     piletaster(true); // piletasterne drejer kameraet
     sætVindue($('Vindue'));
+    if (introSted) return vælg(introSted);
     let id = null;
     try {
       id = localStorage.getItem(nøgler.valgt);
@@ -272,12 +275,14 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     valgt = f;
     if (forsideAlene) sektion.classList.toggle('kun-forside', f.id === forside);
     centrerVindue(); // før fænomenet laves, så kameraets afstand passer til det nye hul
-    set.add(f.id);
-    try {
-      localStorage.setItem(nøgler.valgt, f.id);
-      localStorage.setItem(nøgler.set, JSON.stringify([...set]));
-    } catch {
-      // ingen lagring
+    if (!introKører()) {
+      set.add(f.id);
+      try {
+        localStorage.setItem(nøgler.valgt, f.id);
+        localStorage.setItem(nøgler.set, JSON.stringify([...set]));
+      } catch {
+        // ingen lagring
+      }
     }
     visFase(null);
     solsystemHimmel(f.tåger === false); // tåger: false = vores eget solsystem: himlen er svagere og driver ikke
@@ -992,6 +997,12 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     }
   }
 
+  // Introturens dør (js/introtur.js): vælger fænomenet, hvis det ikke er valgt, og giver dets greb (intro(scene) fra lav())
+  function tilIntro(s) {
+    if (valgt?.id !== s.sted) vælg(s.sted);
+    return kørende.intro?.(s) ?? {};
+  }
+
   // Adgang for automatiske tests
   function testAdgang() {
     return {
@@ -1092,5 +1103,5 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     };
   }
 
-  return { FÆNOMENER, lav, start, stop, testAdgang };
+  return { FÆNOMENER, lav, start, stop, tilIntro, testAdgang };
 }
