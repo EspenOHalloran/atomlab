@@ -607,7 +607,7 @@ export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
           vec4 st = stenOpslag();
           n = normalize(vDrej * (stenNormal(st.rg * 2.0 - 1.0) / vSk));
           vend = 1.0;
-          aoS = mix(1.0, st.b, 0.85) * (0.7 + 0.6 * st.a);
+          aoS = mix(1.0, st.b, 0.6) * (0.7 + 0.6 * st.a); // (krogene kun delvist: Solen når ned i dem)
         }` : ''}
         float aoB = 1.0;
         #ifdef DETALJE
@@ -696,10 +696,11 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
   // Skift formerne ud med stenene fra Blender (data: jezero-sten.json, billede: jezero-sten.webp) eller tilbage til formlens
   // (null). De samme net bruges, så pladserne, skyggerne og niveauerne er de samme.
   const formler = B.blender ? net.map(({ mesh: { geometry: g } }) => ({ index: g.index, ...Object.fromEntries(['position', 'normal', 'aGlat', 'aFlade'].map((a) => [a, g.attributes[a]])) })) : [];
+  let nye = null; // (laves én gang og bruges igen ved næste landing)
   function brugSten(data, billede) {
     if (!B.blender) return;
     const til = Boolean(data && billede);
-    const nye = til ? stenFormer(data, NIVEAUER.length) : null;
+    if (til) nye ??= stenFormer(data, NIVEAUER.length);
     net.forEach((x, i) => {
       const f = til ? nye[x.k % nye.length][x.niv] : formler[i], g = x.mesh.geometry;
       g.setIndex(f.index);

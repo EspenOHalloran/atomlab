@@ -31,7 +31,7 @@ KIG = sys.argv[sys.argv.index('--kig') + 1] if '--kig' in sys.argv else None
 KUN = [int(x) for x in sys.argv[sys.argv.index('--kun') + 1].split(',')] if '--kun' in sys.argv else None
 N = 200  # gitteret på hver led
 G = 1.15  # gitteret går fra -G til G
-NIVEAUER = [90, 320, 1100, 2400]  # trekanter (js/maaner/blokke.js vælger efter størrelsen på skærmen)
+NIVEAUER = [90, 320, 1000, 1600]  # trekanter (js/maaner/blokke.js vælger efter størrelsen på skærmen)
 FELT = 384  # punkter pr. sten i billedet (hver led)
 STRÅLER = 96  # til krogene
 LANG = 0.45  # så langt ser strålerne efter noget, der skygger (stenens højde er 1)
@@ -39,7 +39,18 @@ LANG = 0.45  # så langt ser strålerne efter noget, der skygger (stenens højde
 # brud: antal planer. skål: antal skålformede brud. slid: hvor runde kanterne er. huller: hvor mange (0-1) og hvor store.
 # lag: hvor tydelige de vandrette lag er. revner: antal. form: strakt (øst, op, syd) før bruddene.
 STEN = [
+    # En kantet klods med skår og en revne
     {'frø': 11, 'form': (1.0, 0.72, 0.8), 'brud': 9, 'skål': 4, 'slid': 0.02, 'huller': 0.9, 'hulstr': (0.02, 0.075), 'lag': 0.0, 'revner': 1},
+    # Fuld af huller (gasbobler i størknet lava), lidt rundere
+    {'frø': 23, 'form': (0.95, 0.85, 0.85), 'brud': 7, 'skål': 2, 'slid': 0.05, 'huller': 2.6, 'hulstr': (0.022, 0.1), 'lag': 0.0, 'revner': 0},
+    # En flad flage af et klippelag
+    {'frø': 34, 'form': (1.05, 0.5, 0.85), 'brud': 8, 'skål': 3, 'slid': 0.015, 'huller': 0.35, 'hulstr': (0.018, 0.05), 'lag': 0.045, 'revner': 0},
+    # En skarp splint
+    {'frø': 47, 'form': (1.1, 0.8, 0.62), 'brud': 6, 'skål': 5, 'slid': 0.012, 'huller': 0.3, 'hulstr': (0.018, 0.045), 'lag': 0.0, 'revner': 0},
+    # Slidt af vinden: bløde rygge og få huller
+    {'frø': 58, 'form': (1.0, 0.7, 0.75), 'brud': 8, 'skål': 5, 'slid': 0.07, 'huller': 0.8, 'hulstr': (0.025, 0.085), 'lag': 0.0, 'revner': 0},
+    # En klods i lag, der er revnet
+    {'frø': 69, 'form': (0.95, 0.8, 0.85), 'brud': 10, 'skål': 2, 'slid': 0.02, 'huller': 0.5, 'hulstr': (0.018, 0.06), 'lag': 0.03, 'revner': 2},
 ]
 
 
@@ -341,7 +352,7 @@ for nr, S in enumerate(valgte):
 if '--kun-kig' not in sys.argv:
     im = np.clip(np.round(atlas * 255), 0, 255).astype(np.uint8)
     # (uden tab til prøver: Image.save(lossless=True))
-    Image.fromarray(im).save(f'{UD}/jezero-sten.webp', quality=92, method=6, exact=True, alpha_quality=80)
+    Image.fromarray(im).save(f'{UD}/jezero-sten.webp', quality=78, method=6, exact=True, alpha_quality=80)
     with open(f'{UD}/jezero-sten.json', 'w') as f:
         json.dump(data, f, separators=(',', ':'))
     for navn in ('jezero-sten.webp', 'jezero-sten.json'):
