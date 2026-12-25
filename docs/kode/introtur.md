@@ -5,6 +5,7 @@
 ## Filerne
 - `js/introtur.js`: motoren. Hentes kun, når turen startes. `start({ kort, åbn })`, `stop()` og `testAdgang()`.
 - `js/data/introtur.js`: scenerne (`KORT`, `HEL`, `LISTER`) og slutkortet (`SLUT`, med `veje` til "Hvor vil du hen?"). `HEL` genbruger de korte sceners felter med sin egen længde, tekst og kameravej. `tekster` deler en sætning i stykker, der kommer efter hinanden. Felterne er forklaret øverst i filen.
+- `js/introlyd.js` og `js/data/introlyd.js`: musikken og lydene (nedenfor). Filerne og kilderne er i `lyd/introtur/`.
 - `introtur.css`: stilarket, som motoren selv henter. Delenes "Henter …"-bjælke er væk (turen har sin egen linje). Delenes paneler er skjult, men har stadig deres plads, for delene måler på dem.
 - `js/introflag.js`: `introKører()`. Mens den er sand, starter ingen ture (`starterSelv`), guider eller beskeder, og intet gemmes (`fremgang.js`, `guide.js`, "set" i `faenomenskaerm.js`, den sidste del i `main.js`, og panelerne i `paneler.js`: turen er ikke "første gang"). **Ny gemning i en del?** Så skal den også spørge `introKører()`. Testen sammenligner hele localStorage før og efter.
 
@@ -40,6 +41,20 @@
 | Bøgerne | `js/opdagelser.js` | Hylden i 3D fra `js/bog/intro-hylde.js` (nedenfor), som kun hentes til turen |
 | Solopgang | `js/kosmos/jordkloden.js` | Kameraet hænger på natsiden. Tidspunktet er fast (24. december 2026 kl. 23 UTC), så Europa ligger i mørket. `dag: true` (hele turen): Bag slutkortet glider kameraet over Nordpolen til dagsiden på 11 sekunder |
 
+## Lyden (`js/introlyd.js`, tabellerne i `js/data/introlyd.js`)
+*Bygget 25. december 2026. Turen kalder `følg(fase, nr, tid)` i hvert billede. Resten regner motoren selv ud.*
+- **Musikken følger turens ur:** Scenen og dens tid giver et sted i turen (`Tp`), regnet med 1,2 s mellem to scener (`GAB`), og det giver stykket og stedet i det. Derfor virker "Næste", tilbage og "Se den igen" uden særlige regler. Når en scene begynder, flyttes musikken kun, hvis den er over 1 s bagud eller for langt foran (`FORAN`: 8 s, i solopgangen 1,5 s).
+- **Sammenstødet i Stjernen er Glasset** (jeres valg 25. december 2026). Tonen vokser op før slaget, så filen begynder 0,7 og 1,6 s før (`nul`). **Skift det:** Lav filerne med `lav_filer.py <arbejdsmappe> <VCSL> <bud> kun`, sæt linjen, den skriver, ind i `STØD`, ret `SAMMENSTØD` og `ned` (sidste to tal i `OVER` i `lav_sammenstoed.py`), og slet de gamle `stoed-*.mp3`. Vælges tordenen, skal National Park Service nævnes i "Om AtomLab".
+- **En ny scene eller en ny længde:** Stykkerne er bundet til en scene og et sekund i den (`ved`), så chokket bliver ved med at falde på `bum`. Men overgangene mellem stykkerne er valgt efter musikken, så lyt turen igennem igen.
+- **Den korte tur** har sin egen liste (`MUSIK.kort`). Stederne er valgt efter målinger af styrke og toner. Ingen har hørt den korte endnu (brugeren har hørt hele turen 25. december 2026).
+- **Eget `AudioContext`**, lavet i trykket på Start, så turens pause og en skjult fane kan stoppe det hele (`suspend`). `stop()` toner ud over 0,3 s og lukker det. Er lyden slukket, hentes intet.
+- **De gamle lyde** fra Web Audio (`js/lyd.js`) er stille i turen: flammen, sammenstødene, supernovaen og den nye stjerne.
+- **Loftet til sidst** (`DynamicsCompressorNode`) skruer selv 1,7 dB op, og det tages fra igen (målt).
+- **Hukommelsen:** Kun det stykke, der spiller, det næste og lydene i to scener er pakket ud ad gangen.
+- **En fejl i lyden** stopper aldrig filmen: `følg` fanger den, skriver en advarsel og lukker lyden.
+- **Hør den uden billeder:** `node tests/vaerktoejer/introtur-lyd.mjs <hel|kort> <fil.wav>` optager lyden, som motoren spiller den, og skriver, hvornår hvert stykke begynder.
+- **Se og hør hele turen som film:** `node tests/vaerktoejer/introtur-helfilm.mjs <mappe> 25` tager billederne i jævn fart med tekster og overgange, og de passer til lyden fra `introtur-lyd.mjs` (se `tests/docs/vaerktoejer.md`).
+
 ## Bøgerne (`js/bog/intro-hylde.js`)
 Kameraet glider bagud i tiden fra Bohr (1913) til Huygens (`x = 0`). Hans bog glider ud, åbner sig og blader til den ægte side 47 fra 1659, og hans egen tegning af Saturn rejser sig fra papiret og får farver. Tiderne (`UD`, `ÅBN`, `BLADE`, `BLÆK`, `REJS`, `FARVE`) passer til kameraets nøgler i `BOEGERNE` (`js/data/introtur.js`). Ændres de ene, skal de andre også. Teksten er væk efter 7,2 sekunder, så den ikke står oven på siden.
 - **Skift til en model fra Blender:** `lavReol(ting, bøger)` er alt det, der står stille (planker, gamle bøger, årstal), og `lavBind(ting, b, billeder)` er én bog med `åbn(φ)`. Resten bruger kun målene `BRED`, `HØJ`, `TYK` og `AFSTAND`. Planken er `y = 0`, og omslagene vender mod `+z`.
@@ -63,5 +78,5 @@ Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lys
 - `node tests/vaerktoejer/introtur-ark.mjs [pc|tablet|hoejkant|telefon] [rolig]`: hele turen i ét ark (startkortet, to billeder af hver scene og slutkortet) på 1-3 minutter. `rolig` er "reducer bevægelse". Tag det ark, før en ændret scene merges.
 
 ## Testen og testadgangen
-- `tests/introtur.mjs` (16 tjek, ca. 70 s): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, at hylden har alle bøgerne og rydder op efter sig, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
-- `atomlabTest.introtur` findes kun, mens turen er åben: `tilstand()` (`fase`: start, skifter, kører eller slut, `id`, `tid`, `stille`, `tekst`), `begynd(nr)`, `næste()`, `pause(til)`, `tilTid(t)` (spoler i scenen), `log()` (tiderne for hvert skift), `ider()`, `sekunder()` og `forhånd()` (alt er hentet).
+- `tests/introtur.mjs` (21 tjek, ca. 70 s, de sidste fem er lyden): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, at hylden har alle bøgerne og rydder op efter sig, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
+- `atomlabTest.introtur` findes kun, mens turen er åben: `tilstand()` (`fase`: start, skifter, kører eller slut, `id`, `tid`, `stille`, `tekst`), `begynd(nr)`, `næste()`, `pause(til)`, `tilTid(t)` (spoler i scenen), `log()` (tiderne for hvert skift), `ider()`, `sekunder()`, `forhånd()` (alt er hentet), `lyd()` (`ctx`, `stykke`, `sted`, `spillet`, `afkodet`) og `udgang()` (til at måle på lyden).
