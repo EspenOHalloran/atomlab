@@ -7,6 +7,7 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ved overtagelsen:** Bestil dine egne tjek (højst 50 minutter frem, og 5 og 35 minutter efter `resetsAt`), send de kørende sessioner dit id, og bed så (41) slette sine. Højst tre sessioner ad gangen. Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 ## Kører (25. december kl. 10.07)
+**Frist fra brugeren kl. 10.11: "Sørg for at Introen er helt færdig inden 5-timers vinduet nås"** (nulstilles kl. 12.50 dansk tid, 54 % brugt kl. 10.11). Skilte og skrift går derfor forud. Hylden og cellen er bedt om at pushe og holde pause. Send dem "Fortsæt, hvor du slap", når introen er merget. Brugerens app advarer også om, at ugens grænse kan rammes 26. december om aftenen (28 % brugt, nulstilles torsdag kl. 22).
 - **Introturens skilte og skrift:** session_01VDmQuAsA9Y5zHPm7FNCJoc, `claude/introtur-skilte`. Sender billeder og venter på orkestratorens svar før merge.
 - **Hylden i Opdagelserne:** session_01VDmQu9jn7paoT7pNsbDYLB, `claude/hylden-opdagelser`. Sender et prøveark og venter på svar, før resten laves.
 - **Cellen i Liv:** session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge, til brugeren har målt på Tab A11.
@@ -28,8 +29,8 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 0. **Besvaret 25. december:** Skitsen af Batteriet skal i køen, og de andre Blender-forslag også.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
 2. **Besvaret 25. december: "ja, ret Einsteins sætning".** Sendt til hylde-sessionen, som tager den med i sin PR. Tjek, at den er med.
-3. **GPS** (**stillet af (41) 25. december, vent på svaret**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
-4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
+3. **GPS** (stillet af (41) 25. december, ikke besvaret, **stil det igen efter lydknappen**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
+4. **En lydknap, mens introturen kører** (**stillet kl. 10.13, haster på grund af fristen**), anbefalet ja, ikke bygget.
 
 ## Version 1
 Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og derefter [Før vi deler](foer-vi-deler.md). De tre ekstra scener i introturen ([prompt](prompt-introtur-6.md)) og resten af [det visuelle eftersyn](review-visuelt.md) (Tid, Formørkelser og Big Bang) er ikke i køen. Start dem ikke uden et ja.
