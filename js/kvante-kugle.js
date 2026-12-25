@@ -10,6 +10,7 @@ import { verden, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } 
 import { lyd } from './lyd.js';
 import { øvelse } from './paneler.js';
 import { lavKugle } from './kvante/kugle.js';
+import { lavNedtur } from './kvante/nedtur.js';
 import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
 import { KUGLEN } from './data/forloeb/kvante-kuglen.js';
 import {
@@ -56,6 +57,23 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     mærker[hvad] = el;
   }
 
+  // Turens trin 1: ned gennem maskinen, og så kommer kuglen ud af den midterste qubit (js/kvante/nedtur.js)
+  const nedtur = lavNedtur({
+    vindue,
+    skilt,
+    visKugle(x) {
+      if (!x) {
+        kugle.gruppe.visible = true;
+        grænser();
+        kamera({ straks: true });
+        tegnAlt();
+      }
+      kugle.gruppe.scale.setScalar(0.4 + 0.6 * blød(x));
+    },
+    rørt: () => { if (forløbVenter()) forløbRørt(); },
+  });
+  const iMaskinen = () => turTrin === 'maskine' && nedtur.fremme();
+
   // ---------- Venstre panel ----------
   const knap = (id, gør) => $(id).addEventListener('click', () => { lyd.klik(); gør(); });
   knap('kvkKvart', () => gør('kvart'));
@@ -68,14 +86,17 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   function start() {
     aktiv = true;
     kugle.gruppe.visible = true;
-    verden.styring.autoRotate = false;
-    begrænsDrejning({ vandret: 0.8, lodret: 0.5 });
-    verden.styring.maxPolarAngle = Math.PI / 2 - 0.03; // ikke under foden
+    grænser();
     $('kvHvorfor').innerHTML = ''; // spørgsmålene med dato kommer i K3
     rng = tilfældig(nytFrø());
     trukket = false;
     forfra();
     kamera({ straks: true });
+  }
+  function grænser() {
+    verden.styring.autoRotate = false;
+    begrænsDrejning({ vandret: 0.8, lodret: 0.5 });
+    verden.styring.maxPolarAngle = Math.PI / 2 - 0.03; // ikke under foden
   }
   // I testen er svarene de samme hver gang, ellers er de nye
   const nytFrø = () => (new URLSearchParams(location.search).has('test') ? 1 : Math.floor(Math.random() * 2 ** 31) + 1);
@@ -85,12 +106,22 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     slipTræk();
     stands();
     turTrin = null;
+    udAfMaskinen();
     kugle.ryd();
     kugle.visMål(false);
     kugle.visGreb(false);
     kugle.gruppe.visible = false;
     for (const el of Object.values(mærker)) el.hidden = true;
     øvelse('kvante', false);
+  }
+
+  // Maskinen væk og kuglen frem (et andet trin, turen slut eller scenen lukket)
+  function udAfMaskinen() {
+    nedtur.stop();
+    kugle.gruppe.scale.setScalar(1);
+    if (!aktiv) return;
+    kugle.gruppe.visible = true;
+    grænser();
   }
 
   function stands() {
@@ -187,6 +218,8 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   let panelTid = 0;
   function opdater(dt, tid) {
     if (!aktiv) return;
+    nedtur.opdater(dt);
+    if (iMaskinen()) return;
     // Et langt billede (en langsom enhed) deles, så ingen måling bliver sprunget over
     for (let rest = dt; rest > 1e-6; rest -= 0.05) skridt(Math.min(0.05, rest));
     // Den gule ring og grebet: kun til pilen er lagt vandret, og ikke igen, når svaret er kommet
@@ -202,13 +235,13 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
 
   function tegnSkilt() {
-    if (aktiv) skilt.sæt({ titel: SKILT, tal: tælTekst(antal) });
+    if (aktiv && !iMaskinen()) skilt.sæt({ titel: SKILT, tal: tælTekst(antal), stille: turTrin === 'maskine' });
   }
 
   // Mærkerne følger scenen og holdes inden for den (stilguiden B18). 0 står over kuglen og 1 under den.
   const tV = new THREE.Vector3();
   function tegnMærker() {
-    if (!aktiv) return;
+    if (!aktiv || iMaskinen()) return;
     const iMål = turTrin === 'maal' && kugle.ringe().mål;
     const vis = { nul: true, en: true, rør0: true, rør1: true, vandret: iMål, spids: turTrin ? kugle.ringe().greb && !træk : !trukket && !iGang() };
     const r = vindue.getBoundingClientRect();
@@ -252,6 +285,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
   function kamera({ straks = false, blødt = false } = {}) {
     if (!aktiv) return;
+    if (iMaskinen()) return nedtur.stil();
     const { kamera: k, styring } = verden;
     const { mål: m, kasse } = udsnit();
     if (blødt && !straks) {
@@ -286,7 +320,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     return kugle.retningFra(stråle.ray, bag);
   }
   // I turens trin 3 drejes pilen kun med knappen, til svaret er kommet (ellers passer "to kvarte omgange" ikke)
-  const måTrække = () => aktiv && !(turTrin === 'kvart' && forløbVenter());
+  const måTrække = () => aktiv && !iMaskinen() && !(turTrin === 'kvart' && forløbVenter());
   const nær = (h) => { const g = grebPå(); return Math.hypot(h.clientX - g.x, h.clientY - g.y) <= GREB_PX; };
   function lavTræk() {
     const lærred = verden.renderer.domElement;
@@ -347,6 +381,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
   function trinStart(id) {
     turTrin = id;
+    udAfMaskinen();
     omgange = 0;
     slipTræk();
     rng = tilfældig(TUR_FRØ);
@@ -363,6 +398,16 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
   const DEL = {
     trin: {
+      maskine: {
+        start: () => {
+          trinStart('maskine');
+          kugle.gruppe.visible = false;
+          for (const el of Object.values(mærker)) el.hidden = true;
+          nedtur.start();
+        },
+        færdig: () => nedtur.færdig(),
+        visMig: () => nedtur.selv(),
+      },
       maal: {
         start: () => trinStart('maal'),
         knapper: [{ id: 'maal', tekst: 'Mål', gør: turMål }],
@@ -390,6 +435,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     veje: [{ tekst: 'Leg frit med kuglen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) }],
     slut: () => {
       turTrin = null;
+      udAfMaskinen();
       slipTræk();
       rng = tilfældig(nytFrø());
       if (aktiv) forfra();
@@ -430,6 +476,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
       forfra: () => forfra(),
       greb: () => grebPå(),
       ringe: () => kugle.ringe(),
+      nedtur: nedtur.testAdgang(),
       styring: () => verden.styring.enabled,
       mærkeKasser: () => Object.values(mærker).filter((el) => !el.hidden).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),
       spol(sek) { for (let t = 0; t < sek; t += 0.05) opdater(0.05, t); },
