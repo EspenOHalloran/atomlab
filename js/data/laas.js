@@ -107,7 +107,7 @@ export const KASSEN = {
 // Skiftets skridt (trin 5, js/kvante/laas-hylde.js), på samme måde
 export const SKIFTET = {
   gammel: { skilt: 'Kassen har en gammel lås', knap: 'Skift låsen' }, skifter: { skilt: 'Låsen bliver skiftet' }, skiftet: { skilt: 'Nu har kassen en ny lås', knap: 'Send kassen' },
-  sender: { skilt: 'Nogen på vejen gemmer en kopi' }, år: { skilt: 'Årene går. Ingen ved, hvor mange' }, springer: { skilt: 'En dag kan nogen måske åbne de gamle låse' }, åbne: { skilt: 'De gamle låse er åbnet. Den nye sidder der endnu' },
+  sender: { skilt: 'Nogen på vejen gemmer en kopi' }, år: { skilt: 'Årene går. Ingen ved, hvor mange' }, springer: { skilt: 'En dag kan de måske åbnes' }, åbne: { skilt: 'Den nye sidder der endnu' },
 };
 export const SKILT = { gange: 'To primtal', ganget: '11 · 13 = 143', hjul: (n) => `Hvilke to primtal giver ${n}?` };
 // "391 : 7 = 55, og 6 til rest"

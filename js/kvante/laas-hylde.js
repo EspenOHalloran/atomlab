@@ -14,18 +14,20 @@ const ÅBENT = 1.05; // lågets vinkel (mere, og det rammer hylden over)
 const PLADSER = [[-1.28, 1], [0, 1], [1.28, 1], [-1.28, 0], [0, 0], [1.28, 0]]; // [x, hylde]
 const NY = 4; // den tomme plads, hvor kopien kommer til at stå
 const RÆKKEFØLGE = [3, 1, 5, 0, 2]; // sådan springer de gamle låse op
+const SPIDS = 0.13; // så meget længere når den nye lås ned end den gamle
+const FREM = 1.15; // så langt frem svæver kassen, så hylden kan komme ind bag den
 const DØGN = ROLIG ? 1 : 3; // så mange gange går lyset ned og op, mens årene går
 
 const TID = ROLIG ? { skifter: 0.9, sender: 2, år: 1.8, springer: 1.6 } : { skifter: 2.8, sender: 6, år: 5.4, springer: 4.2 };
 const EFTER = { skifter: 'skiftet', sender: 'år', år: 'springer', springer: 'åbne' };
-const NATTEN = new THREE.Color(0.07, 0.12, 0.26);
+const NATTEN = new THREE.Color(0.03, 0.05, 0.1);
 const klem = (u) => Math.max(0, Math.min(1, u));
 const blød = (u) => u * u * (3 - 2 * u);
 const del = (u, a, b) => blød(klem((u - a) / (b - a)));
 const mellem = (a, b, u) => a + (b - a) * u;
 
-// D: delene i scenen (kasse, låg, lås, bøjle, nylås, nybøjle, hylde). mål: { KASSE, ØSKEN, PÅ, VEJ } fra laas.js. påFase(): fasen er skiftet
-export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLås, stårPå, net, lampe, skat, lavSkrift, sætPlet, påFase }) {
+// rumLys(k): rummets lys på det hele. D: delene i scenen (kasse, låg, lås, bøjle, nylås, nybøjle, hylde). mål: { KASSE, ØSKEN, PÅ, VEJ } fra laas.js. påFase(): fasen er skiftet
+export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLås, stårPå, net, lampe, skat, lavSkrift, sætPlet, rumLys, påFase }) {
   const LAMPE = { farve: lampe.lys.color.clone(), x: lampe.lys.position.x };
   const kopier = new THREE.Group(); // de seks kasser på hylden
   gruppe.add(kopier);
@@ -97,8 +99,8 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
   function stil() {
     // Kassen: på bordet, op at svæve og lidt frem, og så videre til højre, når kopien er lavet
     const op = i('sender', 0, 0.14), kør = i('sender', 0.07, 0.6), væk = i('sender', 0.62, 0.92), delt = i('sender', 0.58, 0.82), ind = i('sender', 0.8, 1);
-    const svæv = 0.35 + 0.05 * Math.sin(tid * 2.1);
-    const [kx, ky, kz] = [9 * væk, KASSE.y + op * svæv, KASSE.z + 1.75 * op];
+    const svæv = 0.42 + 0.05 * Math.sin(tid * 2.1);
+    const [kx, ky, kz] = [9 * væk, KASSE.y + op * svæv, KASSE.z + FREM * op];
     const synlig = fase !== 'sender' ? nr[fase] < 3 : væk < 1;
     D.kasse.visible = D.låg.visible = D.nylås.visible = synlig;
     D.kasse.position.set(kx, ky, kz);
@@ -116,7 +118,9 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
     pivot.x += bx;
     D.lås.visible = vej < VEJ / 2 && nr[fase] < 4;
     stilLås({ pivot, s: mellem(PÅ, S, af), ry: mellem(-0.6, 0.35, af), løft: 1, svaj: mellem(0.75, 2.2, af) });
-    pivot.copy(stårPå(X, Z, S, 1)).lerp(ØSKEN, på);
+    pivot.copy(stårPå(X, Z, S, 1));
+    pivot.y += SPIDS * S;
+    pivot.lerp(ØSKEN, på);
     pivot.y += 0.6 * Math.sin(Math.PI * på) + (ky - KASSE.y);
     pivot.x += kx;
     pivot.z += kz - KASSE.z;
@@ -140,7 +144,7 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
         // Kopien: først oven i kassen, så ned foran hylden, og så ind på pladsen
         const s = mellem(1, SKALA, delt);
         const vis = fase !== 'sender' || u > 0.58;
-        stilKopi(k, 0, mellem(ky, y + 0.03 * (1 - ind), delt), mellem(mellem(KASSE.z + 1.75, 0.75, delt), z, ind), vis ? s : 0.0001, 0, 0, mellem(PÅ, LÅS, delt));
+        stilKopi(k, 0, mellem(ky, y + 0.03 * (1 - ind), delt), mellem(mellem(KASSE.z + FREM, 0.75, delt), z, ind), vis ? s : 0.0001, 0, 0, mellem(PÅ, LÅS, delt));
         return;
       }
       const n = RÆKKEFØLGE.indexOf(k);
@@ -157,13 +161,14 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
       skær[k].material.opacity = (0.42 * puls + 0.4 * blink) * ud;
       lys += ud;
     });
-    skat.position.set(0, 1.7, 0.75);
-    skat.intensity = 0.55 * lys;
+    skat.position.set(0, 1.6, 2.4); // (langt nok væk til, at den nye lås bliver ved med at være grøn)
+    skat.intensity = 0.5 * lys;
 
     // Årene går: lampen går ned og kommer op igen som dag og nat, og skyggerne flytter sig
     const f = fase === 'år' ? (u * DØGN) % 1 : 0;
     const dag = fase === 'år' ? 0.5 + 0.5 * Math.cos(2 * Math.PI * u * DØGN) : 1;
     lampe.lys.color.copy(NATTEN).lerp(LAMPE.farve, dag);
+    rumLys(mellem(0.42, 1, dag));
     lampe.lys.position.x = ROLIG ? LAMPE.x : f < 0.5 ? mellem(LAMPE.x, 5.5, f * 2) : mellem(-9, LAMPE.x, f * 2 - 1);
   }
 
@@ -176,6 +181,7 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
       D.hylde.visible = kopier.visible = D.nylås.visible = false;
       lampe.lys.color.copy(LAMPE.farve);
       lampe.lys.position.x = LAMPE.x;
+      rumLys(1);
     },
     // Giver sand, når noget har flyttet sig (skyggen regnes igen)
     opdater(dt) {
@@ -193,11 +199,11 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
     fase: () => fase,
     åbne: () => åbne,
     sætSmal(ja) { smal = ja; },
-    udsnit: () => (nr[fase] < 3 ? (smal ? { mål: [0, 0.95, 0.3], kasse: [1.72, 1.5] } : { mål: [0, 1.0, 0.2], kasse: [2.5, 1.4] }) : { mål: [0, 1.5, -0.3], kasse: [2.3, 1.72] }),
+    udsnit: () => (nr[fase] < 3 ? (smal ? { mål: [0.05, 0.86, 0.3], kasse: [1.8, 1.62] } : { mål: [0, 1.0, 0.2], kasse: [2.5, 1.4] }) : { mål: [0, 1.5, -0.3], kasse: [2.3, 1.72] }),
     // Stedet for et mærke
     sted(navn, v) {
-      if (navn === 'gammel') return v.set(D.lås.position.x, D.lås.position.y - 0.46 * D.lås.scale.x, D.lås.position.z + 0.2);
-      if (navn === 'ny') return v.set(D.nylås.position.x, D.nylås.position.y - 0.58 * D.nylås.scale.x, D.nylås.position.z + 0.2);
+      if (navn === 'gammel') return v.set(D.lås.position.x, D.lås.position.y - 0.52 * D.lås.scale.x, D.lås.position.z + 0.2);
+      if (navn === 'ny') return v.set(D.nylås.position.x, 0, D.nylås.position.z + 0.45);
       return v.set(0, 0, HYLDE_Z + 0.9); // kopien: under hylden
     },
     testAdgang: () => ({ fase, u, åbne, hylde: D.hylde.visible, kopier: dele.length, lys: skat.intensity, farve: lampe.lys.color.getHex() }),

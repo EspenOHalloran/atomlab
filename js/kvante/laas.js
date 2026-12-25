@@ -193,7 +193,8 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   const sætPlet = (i, x, z, b, d) => { m4.makeScale(b, 1, d).setPosition(x, 0.006, z); pletter.setMatrixAt(i, m4); };
 
   // ---------- Formerne ----------
-  const klæd = (pynt) => { for (const [navn, former] of Object.entries(FORMER)) for (const f of former) pynt.sæt(f, D[navn]); krans.klæd(pynt); };
+  let rumLys = () => {}; // rummets lys på formerne fra Blender (dæmpes i trin 5)
+  const klæd = (pynt) => { for (const [navn, former] of Object.entries(FORMER)) for (const f of former) pynt.sæt(f, D[navn]); krans.klæd(pynt); rumLys = pynt.lys; };
   function simple() {
     const mat = new Map();
     const M = (f) => { if (!mat.has(f)) mat.set(f, new THREE.MeshStandardMaterial({ color: f, roughness: 0.45, metalness: f === GULD || f === STÅL ? 0.5 : 0 })); return mat.get(f); };
@@ -244,7 +245,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   }
   const stårPå = (x, z, s, løft = 0) => new THREE.Vector3(x, (KROP + TOP + LØFT * løft) * s, z);
 
-  const skift = lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLås, stårPå, net, lampe, skat, lavSkrift, sætPlet, påFase: (f) => { rør = true; påFase(f); } });
+  const skift = lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLås, stårPå, net, lampe, skat, lavSkrift, sætPlet, rumLys: (k) => rumLys(k), påFase: (f) => { rør = true; påFase(f); } });
 
   function sætFase(ny) {
     fase = ny;
@@ -465,7 +466,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
       if (['gammel', 'ny', 'kopi'].includes(navn)) return skift.sted(navn, v);
       if (navn === 'lås') return v.set(D.lås.position.x, D.lås.position.y - 0.46 * D.lås.scale.x, D.lås.position.z + 0.2);
       if (navn === 'låsTop') return v.set(D.lås.position.x, D.lås.position.y + 1.13 * D.lås.scale.x, D.lås.position.z);
-      if (navn === 'krans') return v.set(0, 0, smal ? 1.2 : 0.5);
+      if (navn === 'krans') return v.set(0, 0, smal ? 1.75 : 0.5);
       if (navn === 'tegning') return v.copy(tegning.position).add(v2.set(0, 0.5, 0));
       if (navn === 'kasse') return v.set(0, D.kasse.position.y - 0.1, 0.7);
       if (navn === 'nøgle') return v.copy(D.nøgle.position).add(v2.set(0, -0.12, 0.6));
