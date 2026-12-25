@@ -167,6 +167,14 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
 // Mere plads på tablet og telefon (6. december 2026): Ovnen passes ind i hullet (#fusionHul) uden for "Næste skridt", på
 // tablet på langs står knapperne i en bjælke under scenen, og på telefon på langs er højre panel foldet første gang
 {
+  // Kameraet er zoomet på plads. Med en fast pause (1,5 s) var ovnen kun 326 af 341 px, når der blev tegnet få billeder
+  // (under belastning, 25. december 2026). Først to billeder, for zoomet starter i det næste
+  const zoomet = (p) => p.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js'), billede = () => new Promise((r) => requestAnimationFrame(r));
+    await billede();
+    await billede();
+    for (let i = 0; i < 1000 && verden.målAfstand != null; i++) await billede();
+  });
   const mål = {};
   for (const [navn, w, h] of [['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true })).newPage();
@@ -175,7 +183,7 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
     await p.evaluate(() => localStorage.setItem('atomlabGuide', JSON.stringify({ fusion: 1, 'fusion-rejse': 1 })));
     await p.reload({ waitUntil: 'commit' });
     await p.waitForFunction(() => window.atomlabTest?.fusion && document.querySelector('#fusion:not(.skjult)'), null, { timeout: 120000, polling: 250 });
-    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    await zoomet(p);
     // "Næste skridt" i sin højeste tilstand: den længste tekst med "Vis mig"
     mål[navn] = await p.evaluate(() => {
       document.getElementById('fusMissionTekst').textContent = 'Skyd en proton mod deuterium, den orange (D + p)';
@@ -198,7 +206,8 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
       await p.click('#fusion .panel-fane.venstre');
       // Tabletten drejes: ovnen passes ind i det nye hul
       await p.setViewportSize({ width: 768, height: 1024 });
-      await p.waitForTimeout(1500);
+      await p.waitForTimeout(500); // (siden lægges om)
+      await zoomet(p);
       mål.drejet = await p.evaluate(() => atomlabTest.fusion.plads());
     }
     await p.context().close();
