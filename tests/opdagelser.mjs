@@ -911,6 +911,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const læs = (f) => (existsSync(PROJEKT + f) ? readFileSync(PROJEKT + f, 'utf8') : '');
   const fejlR = [];
   if (t.OPSLAG.map((o) => o.id).join() !== 'forside,fortaelling,gaaden,tidsskriftet,om') fejlR.push('opslagene');
+  // Eftersynet (25. december 2026): "Hele teksten" har ingen huller, gættet i gåden har ét rigtigt svar, og ingen gadelygter
+  if (t.BOGEN.linjer.rækker.some((r) => r.side !== 'liste' && /…/.test(r.latin + r.dansk)) || t.GÅDE.gæt.filter((v) => /^Rigtigt/.test(v.svar)).length !== 1 || /gadelygte/.test(JSON.stringify(t.OM))) fejlR.push('eftersynet');
   if (t.PERLER.august !== 36 || t.PERLER.november !== 46 || t.PERLER.nye !== 10 || Math.abs(t.HELE_BANEN - 16.6) > 0.05 || Math.round(t.FORSKEL_MIO_KM) !== 181
     || Math.abs(t.MINUT_KM / 1e6 - 18) > 0.05 || Math.abs(t.tegnetMinutter(180) - t.tegnetMinutter(0) - t.HELE_BANEN) > 0.01) fejlR.push(`perlerne ${t.PERLER.august} ${t.PERLER.november} ${t.HELE_BANEN}`);
   if (!t.GÅDE.linjer.aug.includes(`${t.PERLER.august} minutter`) || !/^10 minutter, som Rømer sagde/.test(t.GÅDE.linjer.løst1) || !/^16½ minut/.test(t.GÅDE.linjer.løst)
@@ -3797,15 +3799,18 @@ for (const [navn, opsætning] of [
   const løst1 = await g();
   await page.click('#opdBog .rg-del-to');
   const h = await g();
+  // Gættet i del to: Et tryk viser ikke svaret, og det kommer, når perlerne er talt (25. december 2026)
+  await page.click('#opdBog .rg-gæt [data-gæt="1"]');
+  const gættet = await g();
   await page.click('#opdBog .rg-jord');
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().fase === 'løst', null, 15000);
   const e = await g();
   const efter = { gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')), idag: await O(() => document.querySelector('#opdBog .tg-idag')?.textContent ?? '') };
-  tjek('Rømers gåde: forordet, Jorden trækkes fra august (36 perler) til 9. november (46, de 10 nye er gyldne), et forkert tal ryster, 10 tryk på snoren er rigtigt, og fra H til E kommer 16½ til',
+  tjek('Rømers gåde: forordet, Jorden trækkes fra august (36 perler) til 9. november (46, de 10 nye er gyldne), et forkert tal ryster, 10 tryk på snoren er rigtigt, og fra H til E kommer 16½ til (med svaret på gættet)',
     forord.forord && !start.forord && start.fase === 'aug' && start.perler === 36 && start.gyldne === 0 && trukket.fase === 'aug' && trukket.dag > 74 && trukket.gyldne > 0 && trukket.gyldne < 10
     && nov.perler === 46 && nov.gyldne === 10 && forkert.fase === 'tæl' && /Tæl igen/.test(forkert.linje) && talt.talt === 10 && løst1.fase === 'løst1' && /^10 minutter, som Rømer sagde/.test(løst1.linje)
-    && h.fase === 'he' && h.perler === 35 && e.gyldne === 16 && e.halv && /^16½ minut/.test(e.linje) && e.løst && /roemer/.test(efter.gemt ?? '') && /16 min 38 s/.test(efter.idag),
-    JSON.stringify({ forord, start, trukket, nov, forkert, talt, løst1, h, e, efter }));
+    && h.fase === 'he' && h.gæt === -1 && gættet.fase === 'he' && gættet.gæt === 1 && !/omvendt|16½/.test(gættet.under) && /Dit gæt: For få\. Det var lige omvendt/.test(e.under) && h.perler === 35 && e.gyldne === 16 && e.halv && /^16½ minut/.test(e.linje) && e.løst && /roemer/.test(efter.gemt ?? '') && /16 min 38 s/.test(efter.idag),
+    JSON.stringify({ forord, start, trukket, nov, forkert, talt, løst1, h, gættet, e, efter }));
   // "Se det hele i tidsskriftet fra 1677 ›" bladrer til tidsskriftet
   await page.click('#opdBog .tg-videre');
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'tidsskriftet' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);

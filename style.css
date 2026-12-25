@@ -2103,6 +2103,11 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .rg-tæl.ryster { outline: 2px solid #a33; border-radius: 6px; }
 #opdagelser .rg-del-to { justify-self: start; min-height: 44px; padding: 0 16px; background: var(--bog-blaek); color: var(--bog-papir); border-color: transparent; }
 #opdagelser .rg-del-to[hidden] { display: none; }
+#opdagelser .rg-gæt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#opdagelser .rg-gæt[hidden] { display: none; }
+#opdagelser .rg-gæt .knap { min-height: 44px; padding: 0 14px; font-size: 16px; background: rgba(226, 189, 85, 0.3); color: var(--bog-blaek); border-color: #8a6a2e; }
+#opdagelser .rg-gæt .knap[aria-pressed="true"] { background: #e2bd55; box-shadow: inset 0 0 0 1px #5c3d06; } /* Gættet i del to: gult som de andre gæt (stilguiden B13) */
+@media (max-width: 560px), (max-height: 500px) { #opdagelser .rg-gæt { gap: 6px; } #opdagelser .rg-gæt .knap { padding: 0 9px; font-size: 14px; } } /* De tre gæt på én række på en telefon */
 #opdagelser .rg-perle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; opacity: 0.8; }
 #opdagelser .rg-perle-prik { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e2bd55; border: 1px solid #8a6a2e; }
 #opdagelser .rg.fundet .rg-perle { display: none; }
@@ -2110,6 +2115,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @container (min-width: 820px) { #opdagelser .rg.fundet:not([hidden]) .tg-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); width: min(100%, 980px); column-gap: 24px; align-items: center; text-align: left; } #opdagelser .rg.fundet .tg-side > :not(.tg-efter) { grid-column: 1; } #opdagelser .rg.fundet .tg-efter { grid-column: 2; grid-row: 1 / span 4; justify-items: start; } #opdagelser .rg.fundet .rg-kort { height: clamp(200px, calc(100cqh - 270px), 60cqw); } } /* Løst på et bredt felt: linjen til venstre og "Og i dag?" til højre, så det hele kan ses uden at rulle */
 @media (max-height: 500px) and (orientation: landscape) { #opdagelser .rg { grid-template-columns: minmax(0, 1fr) minmax(200px, 270px); height: calc(100cqh - clamp(0px, 2vh, 24px)); min-height: 0; align-items: center; } #opdagelser .rg .tg-side { max-height: 100%; overflow-y: auto; } #opdagelser .rg-kort { height: calc(100cqh - 20px); min-height: 0; } #opdagelser .rg-under { font-size: 13px; line-height: 1.3; } #opdagelser .rg-perle { display: none; } #opdagelser .rg-tal { font-size: 24px; } } /* Lav skærm på langs: linjen under og forklaringen af perlen fylder mindre */
 @container (max-width: 600px) or (max-aspect-ratio: 11 / 10) { #opdagelser .rg { grid-template-columns: minmax(0, 1fr); height: auto; } #opdagelser .rg-kort { height: 54cqh; min-height: 260px; } } /* Smalt felt: tegningen øverst (Jupiter øverst som hos Rømer) og linjen under */
+@container (max-width: 400px) and (max-height: 480px) { #opdagelser .rg-kort { height: 200px; min-height: 0; } } /* Lille telefon på højkant: tegningen ligger ned og er kun ca. 140 px høj, så gættet og linjen under kan ses */
 #opdagelser .bog-scene.hs-ord { grid-template-rows: minmax(0, 1fr); } /* Trin 4 og "Hemmeligheden" (H3): bunkerne af bogstaver i stedet for lærredet (js/bog/huygens-gaade.js) */
 #opdagelser .bog-scene.hs-ord .hs-lærred { display: none; }
 #opdagelser .bog-scene.hs-ord .hs-under { align-content: center; }
