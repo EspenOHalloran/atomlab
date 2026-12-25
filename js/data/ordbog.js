@@ -575,7 +575,7 @@ export const ORDBOG = [
     // Kilder: docs/fakta-ordbog.md, "Tidsforlængelse". c · 2,2 µs ≈ 660 m. GPS: 3,87 km/s ≈ 14.000 km/t.
     mere: [
       ['Hvordan ved man, at det er sandt?', 'Det er målt mange gange. Myoner er partikler, der dannes mange km oppe i luften, når kosmisk stråling rammer den, og de lever i gennemsnit kun ca. 2 milliontedele af et sekund. Selv med næsten lysets fart ville de på så kort tid kun nå nogle hundrede meter. Alligevel når masser af dem ned til jorden, fordi deres ure set fra os går langsommere. Man har også fløjet atomure jorden rundt i fly og målt forskellen.'],
-      ['Hvorfor skal GPS tage højde for det?', 'GPS-satellitterne har atomure om bord, og din mobil finder sin plads ud fra, hvor lang tid signalerne er om at nå frem. Fordi satellitterne farer af sted med ca. 14.000 km/t, går deres ure lidt langsommere. Men fordi de er langt fra Jordens tyngde, går de endnu mere hurtigere. Til sammen vinder de ca. 38 milliontedele af et sekund om dagen, og uden en rettelse ville GPS\'en tage ca. 10 km mere fejl for hver dag.'],
+      ['Hvorfor skal GPS tage højde for det?', 'GPS-satellitterne har atomure om bord, og din mobil finder sin plads ud fra, hvor lang tid signalerne er om at nå frem. Fordi satellitterne farer af sted med ca. 14.000 km/t, går deres ure lidt langsommere. Men fordi de er langt fra Jordens tyngde, går de endnu mere hurtigere. Til sammen vinder de ca. 38 milliontedele af et sekund om dagen. Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.'],
     ],
   },
   {

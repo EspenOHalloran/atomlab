@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Einsteins bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/einstein.md)). Fund 3-10 er tjekket igen og rettet: Turen siger nu, at en i toget måler samme fart, G er kun en del af krumningen, Merkurs bane var en gammel gåde, og Einstein var to år for ung til prøven. Tegningen i trin 4 kan ses på en lille telefon på langs. **To ting venter på jer:** GPS-sætningen (fund 1, tre valg med kilder, A anbefales) og kernesætningens slutning (fund 2). Alle ni bøger er dermed gennemgået.
+
 **Senest lavet (25. december 2026): Rømers bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/roemer.md)). Alle otte er tjekket igen og rettet: Rømer satte ikke de første gadelygter op (de kom i 1681), "Hele teksten" fra 1677 har ingen huller, trin 3 siger ikke nej til et svar på forhånd, og gåden spørger, om Rømer havde ret, med et gæt om de 22 minutter. Einstein er den sidste med samme [prompt](../prompt-eftersyn-ret.md) (uden fund 1 og 2, de venter på jer).
 
 **Senest lavet (25. december 2026): Curies bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/curie.md)). Alle 11 er tjekket igen i originalerne. Ti er rettet: Det gule glas stråler *for meget* (uran stråler altid), jagten begynder i foråret, "Det så du" røber ikke, at der er to stoffer, og det stærke glas står ikke altid til højre. Bémont kommer med i C8. Rømer og Einstein rettes med samme [prompt](../../prompt-eftersyn-ret.md), Rømer er den næste.

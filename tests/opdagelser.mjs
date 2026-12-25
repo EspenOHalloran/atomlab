@@ -236,7 +236,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
 // Einsteins tur (E2, drejebogen afsnit 5, test 4): fire trin med kapitel, to gæt (rundturen og batteriet, ét rigtigt hver), højst to
 // sætninger i Så, ordene i Ordbogen (kun i forløbets linje), og regnestykkerne bag turen: 9,9 af 20 sekunder ved 87 %,
 // 4 milliardtedele gram, over 4 millioner ton i sekundet for Solen, +45 − 7 = 38 ved GPS-højden (bagud ved rumstationen)
-// og ca. 10 km fejl om dagen. "Det så du" har ligningerne som den vigtige vej (vises først, når E3 har bygget opslaget)
+// og ca. 10 km fejl i afstanden til satellitterne efter en dag. "Det så du" har ligningerne som den vigtige vej (vises først, når E3 har bygget opslaget)
 {
   const e = bogMed('einstein');
   const t = await e.tekster();
@@ -344,7 +344,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (E.ligning.led.map((x) => x.id).join() !== 'L,V2,brok,masse,tal' || G.ligning.led.map((x) => x.id).join() !== 'g,G,im,kappa,T,halv,lig') fejl4.push('led for led');
   if (!/`einstein-s845\.webp`/.test(læs('billeder/biblioteket/KILDER.md')) || !/SitzungsberichtePreussAkad19152/.test(læs('billeder/biblioteket/KILDER.md'))) fejl4.push('KILDER.md');
   if (!ORDBOG.some((o) => o.id === 'masse' && /træg|sætte i gang/.test(o.tekst)) || !ORDBOG.some((o) => o.id === 'feltligning') || ORDBOG.some((o) => ['masse', 'feltligning'].includes(o.id) && o.tekst.length > 260)) fejl4.push('Ordbogen');
-  if (!/egne sider\.$/.test(forløbMed('lige-hurtigt')?.kernesætning ?? '')) fejl4.push('kernesætningen');
+  if (!/På de næste sider kan du læse de tre ligninger, som han selv skrev dem\.$/.test(forløbMed('lige-hurtigt')?.kernesætning ?? '')) fejl4.push('kernesætningen');
   if (/stikkontakt/.test(E.regn.intro) || !/batteri/i.test(E.regn.intro) || !/lys og varme/.test(E.regn.intro)) fejl4.push('fælden med lampen');
   // Tempoet i regnestykkerne (jeres ønske 11. december 2026): bogstaverne 2 s, hvert trin 2,5 s, svaret står 4 s, og så er
   // afspilningen slut. forrige() og næste() går ét trin og stopper kørslen. Tjekket med falske timere (ingen ventetid)
@@ -1036,7 +1036,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     return [...o.querySelectorAll('.opd-omslag-titel, .opd-omslag-navn, img')].every((e) => { const x = e.getBoundingClientRect(); return x.top >= r.top - 0.5 && x.bottom <= r.bottom + 0.5 && x.height > 0; });
   }));
   tjek('omslagene: titel, navn og portræt står inden for omslaget', omslag);
-  // De ti bøger på én række på pc, tablet på langs og en lav skærm på langs, og navnene står helt (B1: otte omslag er smallere)
+  // De ti bøger på to rækker på pc og tablet på langs (fra 25. december 2026, mere i tests/hylden.mjs) og én på en lav skærm på
+  // langs, og navnene står helt
   const rækker = [];
   for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [740, 360], [667, 375], [568, 320], [1280, 800]]) {
     await page.setViewportSize({ width, height });
@@ -1046,7 +1047,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
       klippet: [...document.querySelectorAll('#opdHylde :is(.opd-omslag-navn, .opd-omslag-titel)')].filter((e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width > e.closest('.opd-omslag').clientWidth + 0.05 || (e.matches('.opd-omslag-navn') && g.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.05); }).map((e) => e.textContent),
       små: [...document.querySelectorAll('#opdHylde .opd-omslag img')].filter((e) => e.getBoundingClientRect().height < 50).map((e) => e.getAttribute('src')) }))); // en lang titel (Curie, C1) må ikke tage portrættets plads
   }
-  tjek('hylden: de ti bøger står på én række på pc, tablet på langs og en telefon på langs, navnene står helt, og alle portrætter har plads', rækker.every((r) => r.rækker === 1 && !r.klippet.length && !r.små.length), JSON.stringify(rækker));
+  tjek('hylden: de ti bøger står på to rækker på pc og tablet på langs og én på en telefon på langs, navnene står helt, og alle portrætter har plads', rækker.every((r) => r.rækker === (r.bredde >= 1000 ? 2 : 1) && !r.klippet.length && !r.små.length), JSON.stringify(rækker));
   // Tychos omslag åbner forsiden med portrættet, spørgsmålet og W'et. Bogen har kun forsiden, så "Begynd" er der ikke (A9)
   await page.click('#opdHylde [data-bog="tycho"]');
   const tychoÅben = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'tycho');

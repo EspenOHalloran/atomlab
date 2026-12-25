@@ -126,6 +126,18 @@ await page.click('#kosmos .knap-kungrafik');
   await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.sky().klar, null, { timeout: 30000, polling: 100 }).catch(() => {});
   const levende = await ev(() => atomlabTest.kosmos.fænomen().sky());
   tjek('supernova: trådene er tegnet, før stjernen eksploderer, og skyen er skjult', levende.klar && !levende.synlig, JSON.stringify(levende));
+  // Stjernens overflade (25. december 2026, js/kosmos/kaempestjerne.js): boblerne skifter, står stille på pause, og stjernen lyser
+  // først op, når chokbølgen når overfladen
+  const [o1, o2, o3] = await ev(async () => {
+    const k = atomlabTest.kosmos, o = () => k.fænomen().overflade();
+    const a = o(); k.spol(2); const b = o(); k.sætTid('pause');
+    await new Promise((f) => { let n = 0; const g = () => (++n > 4 ? f() : requestAnimationFrame(g)); g(); });
+    const c = o(); k.sætTid('spil');
+    return [a, b, c];
+  });
+  tjek('supernova: stjernens bobler skifter med tiden og står stille på pause', o2.tid > o1.tid && o3.tid === o2.tid, JSON.stringify([o1, o2, o3]));
+  const chok = await ev(() => { const k = atomlabTest.kosmos, o = () => k.fænomen().overflade().chok; k.trykPå('eksplodere'); const r = [o()]; k.spol(1.5); r.push(o()); k.spol(1.3); r.push(o()); k.trykPå('Ny stjerne'); r.push(o()); return r; });
+  tjek('supernova: stjernen lyser op, når chokbølgen når overfladen, og en ny stjerne er almindelig igen', chok[0] === 0 && chok[1] === 0 && chok[2] > 0.3 && chok[3] === 0, JSON.stringify(chok));
   const [tidlig, sen, liste] = await ev(() => { const k = atomlabTest.kosmos; k.trykPå('eksplodere'); k.spol(4); const a = k.fænomen().sky(); k.spol(6); return [a, k.fænomen().sky(), document.querySelector('#kosmos').textContent]; });
   tjek('supernova: skyen vokser efter eksplosionen', tidlig.synlig && sen.strakt > tidlig.strakt * 2, JSON.stringify([tidlig, sen]));
   tjek('supernova: panelet forklarer farverne i skyen med alle syv lag', /hvilket lag gassen kommer fra/.test(liste) && /gassen kommer fra:\s*Hydrogen\s*Helium\s*Carbon\s*Neon\s*Oxygen\s*Silicium\s*Jern/.test(liste));

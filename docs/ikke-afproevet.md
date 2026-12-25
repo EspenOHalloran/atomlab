@@ -24,9 +24,9 @@
   - *Hvor:* Kvantefysik › "Atomets toner" og Batteriet › "Hvor kommer strømmen fra?". Tag dem hver sin aften.
   - *Hold øje med:* Ved han, hvad han skal trække i? Er han klogere bagefter, eller mere forvirret?
   - *Spørg:* Hvorfor er lyset kun bestemte farver? Hvad flytter sig inde i batteriet?
-- **E. En bog fra hylden** (nr. 46, 75, 85)
+- **E. En bog fra hylden** (nr. 46, 75, 85, 88)
   - *Hvor:* Biblioteket › Opdagelserne. Han vælger selv. Er han i tvivl, så Newton, "Stenen og Månen".
-  - *Hold øje med:* Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
+  - *Hold øje med:* Åbner bogen glat, når han trykker (nyt, ikke prøvet på en rigtig tablet)? Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
   - *Spørg (Newton):* Hvorfor falder Månen ikke ned?
 - **F. Stå på månerne** (nr. 4)
   - *Hvor:* Solsystemet › Saturn › Forsøg › "Stå på månerne", hele turen.
@@ -44,7 +44,7 @@
   - *Hvor:* Biblioteket › Gåderne. Lad ham vælge to, fx "Sorte huller" og "Grundstof 119".
   - *Hold øje med:* Er lydene gode eller irriterende? Forstår han, hvad der er målt, og hvad der er et gæt?
   - *Spørg:* Hvad ved ingen endnu?
-- **J. Farten på tabletten (dig alene, ca. 15 min)** (nr. 1, 10, 69, 80, 81)
+- **J. Farten på tabletten (dig alene, ca. 15 min)** (nr. 1, 10, 69, 80, 81, 88)
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem: Stå på månerne og Stå på Mars. Så `?maal#kvante`, `?maal#ild` og `?maal#kosmos:supernova`.
   - *Gør:* Tryk "Nulstil" hvert sted, drej i 10 sekunder, tryk "Kopiér", og send teksten.
   - *Hold øje med:* Under ca. 30 billeder i sekundet, eller hak, du kan mærke.
