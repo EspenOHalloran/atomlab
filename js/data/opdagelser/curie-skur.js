@@ -125,5 +125,6 @@ export const SKUR = {
     ],
     slut: 'De var ikke dumme. Ingen i verden vidste det endnu, og noget af det, vi ved i dag, ved vi på grund af dem.',
   },
+  videre: 'Så kom krigen', // vejen til "Find splinten" (C6)
   igen: 'Forfra',
 };
