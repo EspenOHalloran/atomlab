@@ -73,50 +73,69 @@ function malPorer() {
   return kort.texture;
 }
 
-// To kugler om trådene: { bag, foran, mal() }. mal() laver terningkortet, første gang kernen vises. Materialerne har uOpacitet, så de tones med resten af tegningen
+// To kugler om trådene: { bag, foran, mal(), sæt(a) }. mal() laver terningkortet, første gang kernen vises, og sæt(a) toner dem.
+// Kernen fylder det meste af billedet, så lyset og de store skyer regnes i punkterne. Hver pixel på forsiden slår kun poren op, og kun i ét lag af kortet
 export function lavKernehinde(radius) {
-  const U = { uOpacitet: { value: 1 }, uKam: { value: new THREE.Vector3(0, 0, 60) }, uLys: { value: new THREE.Vector3(0, 1, 0) }, uStoj: { value: hentStøj() }, uPorer: { value: null }, uFarve: { value: new THREE.Color(KERNE_FARVE) } };
-  const materiale = (kode, side) => new THREE.ShaderMaterial({
+  const U = { uOpacitet: { value: 1 }, uKam: { value: new THREE.Vector3(0, 0, 60) }, uLys: { value: new THREE.Vector3(0, 1, 0) }, uStoj: { value: hentStøj() }, uPorer: { value: null }, uLag: { value: 0 }, uFarve: { value: new THREE.Color(KERNE_FARVE) } };
+  const materiale = (punkt, pixel, side) => new THREE.ShaderMaterial({
     uniforms: U, side, transparent: true, depthWrite: false,
-    vertexShader: 'varying vec3 vLok; void main() { vLok = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: /* glsl */ `
+    vertexShader: /* glsl */ `
       ${GLSL_STØJ}
       ${GLSL_LYS}
-      uniform vec3 uKam; uniform vec3 uFarve; uniform float uOpacitet; uniform samplerCube uPorer;
-      varying vec3 vLok;
+      uniform vec3 uKam; uniform vec3 uFarve;
+      varying vec3 vN; varying vec3 vFarve; varying float vKant;
       void main() {
-        vec3 n = normalize(vLok), v = normalize(uKam - vLok);
-        vec4 t = texture(uPorer, n);
-        vec3 q = (t.rgb - 0.5) * ${(2 * VEJ).toFixed(3)};
-        float d = t.a * ${(LANGT * R_KERNE).toFixed(3)};
-        float ring = smoothstep(0.23, 0.17, d) - smoothstep(0.13, 0.07, d);
-        float hul = smoothstep(0.13, 0.06, d);
-        ${kode}
+        vec3 n = normalize(position), v = normalize(uKam - position);
+        vN = n;
+        ${punkt}
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uFarve; uniform vec3 uLys; uniform float uOpacitet; uniform float uLag; uniform samplerCube uPorer;
+      varying vec3 vN; varying vec3 vFarve; varying float vKant;
+      void main() {
+        ${pixel}
         ${SLUT}
       }`,
   });
-  const form = new THREE.SphereGeometry(radius, LAV_KVALITET ? 56 : 80, LAV_KVALITET ? 40 : 56);
-  // Bagsiden: hindens inderside, mørk. Gennem porerne ses lidt af væsken udenfor
+  const form = new THREE.SphereGeometry(radius, LAV_KVALITET ? 64 : 88, LAV_KVALITET ? 44 : 60);
+  // Bagsiden: hindens inderside, mørk og uden porer, for forsidens porer ligger alligevel foran
   const bag = new THREE.Mesh(form, materiale(/* glsl */ `
-        float set = max(-dot(n, v), 0.0);
-        float s = stoj(n * 3.4) * 0.65 + stoj(n * 8.5) * 0.35;
-        vec3 c = uFarve * (0.030 + 0.075 * s * s + 0.045 * ring + 0.16 * pow(1.0 - set, 3.0));
-        c = mix(c, vec3(0.010, 0.050, 0.062), hul * 0.55);
-        gl_FragColor = vec4(c, uOpacitet);`, THREE.BackSide));
-  bag.renderOrder = -2;
+        float s = stoj(n * 3.4);
+        vKant = 0.0;
+        vFarve = uFarve * (0.014 + 0.050 * s * s + 0.18 * pow(1.0 - max(-dot(n, v), 0.0), 2.5));`, /* glsl */ `
+        gl_FragColor = vec4(vFarve, uOpacitet);`, THREE.BackSide));
   // Forsiden: tydelig i kanten og næsten væk på midten
   const foran = new THREE.Mesh(form, materiale(/* glsl */ `
-        float set = max(dot(n, v), 0.0);
-        vec3 n2 = normalize(n - normalize(q + 1e-5) * (smoothstep(0.24, 0.15, d) - smoothstep(0.15, 0.05, d) * 2.0) * 0.35 * step(d, 0.24));
-        float ud = 1.0 - set;
-        vec3 c = belys(uFarve * (0.55 + 0.35 * stoj(n * 9.0)), n2, v, 1.0, 0.0) + uFarve * pow(ud, 2.6) * 0.95;
-        c = min(c, vec3(1.0)); // (en meget lys kant bliver til prikker, der flimrer, med gløden)
-        float daek = clamp(0.05 + 0.85 * pow(ud, 1.7) + ring * (0.16 + 0.35 * ud), 0.0, 1.0) * (1.0 - 0.75 * hul);
-        gl_FragColor = vec4(c, daek * uOpacitet);`, THREE.FrontSide));
+        vKant = 1.0 - max(dot(n, v), 0.0);
+        vFarve = belys(uFarve * (0.55 + 0.35 * stoj(n * 6.0)), n, v, 1.0, 0.0) + uFarve * pow(vKant, 2.6) * 0.95;`, /* glsl */ `
+        vec4 t = textureLod(uPorer, vN, uLag);
+        float d = t.a * ${(LANGT * R_KERNE).toFixed(3)};
+        float hul = smoothstep(0.13, 0.06, d);
+        float ring = max(smoothstep(0.23, 0.17, d) - hul, 0.0);
+        // Kanten af poren hælder: lys på den side, der vender mod lampen, og mørk på den anden
+        float haeld = dot(t.rgb - 0.5, uLys) * 2.0;
+        vec3 c = min(vFarve * (1.0 + 0.9 * haeld * ring), vec3(1.0)); // (en meget lys kant bliver til prikker, der flimrer, med gløden)
+        float daek = 0.03 + 0.87 * vKant * vKant + ring * (0.11 + 0.40 * vKant);
+        gl_FragColor = vec4(c, min(daek, 1.0) * (1.0 - 0.75 * hul) * uOpacitet);`, THREE.FrontSide));
   foran.renderOrder = 0.5;
-  bag.onBeforeRender = (_r, _s, kamera) => {
+  const størrelse = new THREE.Vector2();
+  bag.onBeforeRender = (renderer, _s, kamera) => {
     bag.worldToLocal(U.uKam.value.copy(kamera.position));
     lysFor(U.uLys.value, bag);
+    // Det lag af kortet, der har omtrent så mange pixel som skærmen (midt på kernen: 326 punkter pr. radian i det største)
+    const pixel = (renderer.getDrawingBufferSize(størrelse).y / (2 * Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)))) * (radius / Math.max(1, U.uKam.value.length() - radius * 0.6));
+    U.uLag.value = THREE.MathUtils.clamp(Math.round(Math.log2(326 / pixel)), 0, 4);
   };
-  return { bag, foran, mal() { U.uPorer.value ??= malPorer(); } };
+  return {
+    bag, foran,
+    mal() { U.uPorer.value ??= malPorer(); },
+    // Helt fremme er bagsiden tæt og tegnes efter trådene, så det skjulte ikke regnes. Mens kernen toner, tegnes den først
+    sæt(a) {
+      const hel = a >= 0.995;
+      bag.renderOrder = hel ? 0.2 : -2;
+      bag.material.blending = hel ? THREE.NoBlending : THREE.NormalBlending;
+      bag.material.depthWrite = hel;
+    },
+  };
 }

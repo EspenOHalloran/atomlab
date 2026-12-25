@@ -127,22 +127,31 @@ function malSteder() {
   return billeder;
 }
 
-// Kun de billeder, der har en vægt, slås op, så det koster ét opslag, når væsken ikke er ved at skifte
-const lavBag = (uVægt) => new THREE.Mesh(new THREE.SphereGeometry(500, 32, 24), new THREE.ShaderMaterial({
-  uniforms: { uVaegt: uVægt, ...Object.fromEntries(malSteder().map((t, i) => [`uB${i}`, { value: t }])) },
-  vertexShader: 'varying vec2 vUv; void main() { vUv = uv + vec2(0.25, 0.0); gl_Position = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0); }',
-  fragmentShader: /* glsl */ `
-    uniform vec4 uVaegt;
-    ${STEDER.map((_, i) => `uniform sampler2D uB${i};`).join(' ')}
-    varying vec2 vUv;
-    void main() {
-      vec3 c = vec3(0.0);
-      ${STEDER.map((_, i) => `if (uVaegt[${i}] > 0.0) c += uVaegt[${i}] * textureLod(uB${i}, vUv, 0.0).rgb;`).join('\n      ')}
-      gl_FragColor = vec4(c, 1.0);
-      ${SLUT}
-    }`,
-  transparent: true, blending: THREE.NoBlending, depthWrite: false, side: THREE.BackSide,
-}));
+// Én kugle for hvert sted. Kun de steder, der har en vægt, tegnes: ét, og to oven i hinanden, mens væsken skifter
+function lavBag(uMørk) {
+  const form = new THREE.SphereGeometry(500, 32, 24), gruppe = new THREE.Group();
+  for (const billede of malSteder()) {
+    const m = new THREE.Mesh(form, new THREE.ShaderMaterial({
+      uniforms: { uBillede: { value: billede }, uOpacitet: { value: 1 }, uMoerk: uMørk },
+      vertexShader: 'varying vec2 vUv; varying vec3 vSyn; void main() { vUv = uv + vec2(0.25, 0.0); vSyn = mat3(modelViewMatrix) * position; gl_Position = projectionMatrix * vec4(vSyn, 1.0); }',
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uBillede; uniform float uOpacitet; uniform float uMoerk;
+        varying vec2 vUv; varying vec3 vSyn;
+        void main() {
+          vec3 c = textureLod(uBillede, vUv, 0.0).rgb;
+          // Mørkere midt i billedet, bag det, man ser på, så DNA'et og bogstaverne beholder kontrasten
+          if (uMoerk > 0.0) c *= 1.0 - uMoerk * smoothstep(0.45, 0.10, length(vSyn.xy) / max(-vSyn.z, 1.0));
+          gl_FragColor = vec4(c, uOpacitet);
+          ${SLUT}
+        }`,
+      transparent: true, depthWrite: false, side: THREE.BackSide,
+    }));
+    m.name = 'væske';
+    m.frustumCulled = false;
+    gruppe.add(m);
+  }
+  return gruppe;
+}
 
 // Klatterne: store og svage, så de ikke ligner stjerner. De tones væk, når de er tættere på end det, kameraet ser på
 function lavKlatter(uVægt) {
@@ -150,7 +159,7 @@ function lavKlatter(uVægt) {
   for (let i = 0; i < n; i++) {
     const z = 2 * tilfældig() - 1, a = tilfældig() * Math.PI * 2, r = Math.sqrt(1 - z * z);
     v.set(r * Math.cos(a), z, r * Math.sin(a)).multiplyScalar(24 + 46 * tilfældig()).toArray(pos, i * 3);
-    data.push(0.35 + 0.75 * tilfældig() ** 2, 0.35 + 0.65 * tilfældig(), tilfældig() * 6.283);
+    data.push(0.8 + 0.9 * tilfældig() ** 2, 0.25 + 0.55 * tilfældig(), tilfældig() * 6.283);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -187,16 +196,29 @@ function lavKlatter(uVægt) {
   return m;
 }
 
-// Væsken til Liv: { vis(til), vælg(sted), sidst(ja), opdater(dt), vægte() }
+// Væsken til Liv: { vis(til), vælg(sted, mørkMidt), sidst(ja), opdater(dt), vægte() }
 export function lavVæske() {
   const uVægt = { value: new THREE.Vector4(1, 0, 0, 0) };
   let bag = null, klatter = null; // laves, første gang væsken vises
   let til = false, sted = 'ude';
+  const uMørk = { value: 0 };
   const mål = [1, 0, 0, 0];
-  const straks = () => uVægt.value.fromArray(mål);
+  let mørk = 0;
+  const straks = () => { uVægt.value.fromArray(mål); uMørk.value = mørk; bland(); };
+  // Stederne ligger oven i hinanden, så hvert får den andel, det har af summen indtil nu. Det første er tæt
+  function bland() {
+    let sum = 0;
+    bag?.children.forEach((m, i) => {
+      const v = uVægt.value.getComponent(i);
+      sum += v;
+      m.visible = v > 0;
+      m.material.uniforms.uOpacitet.value = v / (sum || 1);
+      m.material.blending = v === sum ? THREE.NoBlending : THREE.NormalBlending;
+    });
+  }
   function sidst(ja) {
     if (!bag) return;
-    bag.renderOrder = ja ? 4.5 : -950;
+    for (const m of bag.children) m.renderOrder = ja ? 4.5 : -950;
     klatter.renderOrder = ja ? 4.6 : -949;
   }
   return {
@@ -204,9 +226,7 @@ export function lavVæske() {
       if (ja === til) return;
       til = ja;
       if (ja && !bag) {
-        bag = lavBag(uVægt);
-        bag.name = 'væske';
-        bag.frustumCulled = false;
+        bag = lavBag(uMørk);
         klatter = lavKlatter(uVægt);
         sidst(false);
         verden.scene.add(bag, klatter);
@@ -216,11 +236,13 @@ export function lavVæske() {
       visRumstøv(!ja);
       straks();
     },
-    vælg(nyt) {
+    // mørkMidt: væsken er mørkere midt i billedet (ikke ved cellen og cellekernen, der selv dækker midten)
+    vælg(nyt, mørkMidt = true) {
       sted = nyt;
+      mørk = mørkMidt ? 0.8 : 0;
       STEDER.forEach((s, i) => { mål[i] = s === nyt ? 1 : 0; });
     },
-    // Dækker det, man ser på, en stor del af billedet (cellen), tegnes væsken efter det, kun hvor den ses. Ellers først
+    // Dækker det, man ser på, en stor del af billedet (cellen og cellekernen), tegnes væsken efter det, kun hvor den ses. Ellers først
     sidst,
     opdater(dt) {
       if (!til) return;
@@ -233,9 +255,12 @@ export function lavVæske() {
         sum += ny;
       }
       if (sum > 0) v.divideScalar(sum); // (to skift lige efter hinanden: tre steder på én gang)
+      bland();
+      uMørk.value += THREE.MathUtils.clamp(mørk - uMørk.value, -skridt, skridt);
+      klatter.visible = v.x < 1; // (om cellen er der naboceller i stedet)
       klatter.material.uniforms.uTid.value += dt;
       if (!ROLIG) bag.rotation.y += dt * DRIV;
     },
-    test: () => ({ til, sted, vægte: uVægt.value.toArray(), tegnes: Boolean(bag?.visible) }),
+    test: () => ({ til, sted, vægte: uVægt.value.toArray(), tegnes: bag?.visible ? bag.children.filter((m) => m.visible).length : 0 }),
   };
 }

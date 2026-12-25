@@ -491,8 +491,8 @@ function opdater(dt, tid) {
   }
   // (introturens DNA-scene har stjernerne)
   væske.vis(!introKører());
-  væske.vælg(væskeSted());
-  væske.sidst(!overgang && vist === tegninger.celle && tegninger.celle.hel());
+  væske.vælg(væskeSted(), niveau !== 'celle' && niveau !== 'kerne');
+  væske.sidst(!overgang && (vist === tegninger.kerne || (vist === tegninger.celle && tegninger.celle.hel())));
   væske.opdater(dt);
   navneskilt.flyt();
   lp.opdater(dt);
@@ -977,6 +977,11 @@ export function testAdgang() {
     celleÅbn: (t, hold) => tegninger.celle.blender()?.åbn(t, hold),
     celleNavn: () => navneskilt.id(),
     væske: () => væske.test(), // { til, sted, vægte, tegnes }
+    // Hvor cellens og cellekernens kerne er (midten og radius), til skiftet mellem dem
+    kerner: () => {
+      const { celle, kerne } = tegninger;
+      return { celle: { midt: celle.mål.getWorldPosition(new THREE.Vector3()).toArray(), r: celle.målRadius * celle.gruppe.scale.x }, kerne: { midt: kerne.gruppe.position.toArray(), r: kerne.radius * kerne.gruppe.scale.x } };
+    },
     // Et punkt på skærmen, hvor et tryk rammer en ting (id fra js/data/liv/cellen.js), fundet ved at prøve et gitter over cellen
     cellePunkt: (id) => {
       const h = verden.hul, n = 40;

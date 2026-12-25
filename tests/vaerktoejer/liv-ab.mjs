@@ -1,0 +1,46 @@
+// Sammenligner farten i to udgaver af Liv uden grafikkort, skiftevis i samme kørsel, så en travl maskine rammer dem ens. Løkken er stoppet, så kun
+// den, der måles, tegner. Kun forholdet betyder noget.
+// Brug: FOER=http://localhost:8766 node tests/vaerktoejer/liv-ab.mjs [tablet|pc] [trin …]      (FOER: main i en anden mappe, git worktree)
+import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
+const [størrelse = 'tablet', ...valgt] = process.argv.slice(2);
+const TRIN = valgt.length ? valgt : ['celle', 'kerne', 'kromosom', 'stige', 'atomer', 'ret', 'kopien', 'plade'];
+const VALG = størrelse === 'pc' ? { viewport: { width: 1440, height: 810 } } : { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const sider = [];
+for (const adresse of [process.env.FOER ?? 'http://localhost:8766', ADRESSE]) {
+  const ctx = await b.newContext(VALG);
+  await ctx.addInitScript(() => {
+    localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { opskriften: { taget: 1 } } }));
+    let frø = 7;
+    Math.random = () => { frø = (frø * 16807) % 2147483647; return frø / 2147483647; };
+  });
+  const p = await ctx.newPage();
+  p.setDefaultTimeout(90000);
+  p.on('pageerror', (e) => console.log('pageerror:', e.message));
+  await p.goto(`${adresse}/?test#liv`);
+  await p.waitForFunction(() => globalThis.atomlabTest?.liv?.aktiv() && atomlabTest.liv.celleKlar(), null, { polling: 200 });
+  await p.evaluate(async () => {
+    window.V = (await import('/js/scene3d.js')).verden;
+    V.renderer.setAnimationLoop(null);
+    await (await import('/js/stjernehimmel.js')).hentMælkevej();
+    window.skridt = (n) => { for (let i = 0; i < n; i++) { for (const f of V.opdateringer) f(0.05, 1); if (V.målAfstand != null) { V.kamera.position.sub(V.styring.target).setLength(V.målAfstand).add(V.styring.target); V.målAfstand = null; } } };
+    window.stil = (t) => { const L = atomlabTest.liv; if (t === 'ret') L.proteinStart('ret'); else if (t === 'kopien') { L.proteinStop(); L.gåTil('stige'); L.kopiLab(); } else if (t === 'plade') L.pladeLab(); else L.gåTil(t); skridt(70); };
+    window.tid = (hel, n = 8) => {
+      const gl = V.renderer.getContext(), px = new Uint8Array(4);
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) { if (hel) V.komponist.render(0.016); else V.renderer.render(V.scene, V.kamera); V.renderer.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+      return (performance.now() - t0) / n;
+    };
+  });
+  sider.push(p);
+}
+const midt = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+for (const trin of TRIN) {
+  const tal = [[[], []], [[], []]]; // [udgave][scenen, hele billedet]
+  for (const p of sider) await p.evaluate((t) => { stil(t); tid(true, 2); tid(false, 2); }, trin);
+  for (let r = 0; r < 5; r++) for (let u = 0; u < 2; u++) for (const hel of [0, 1]) tal[u][hel].push(await sider[u].evaluate((h) => tid(Boolean(h), 3), hel));
+  const [f, n] = tal.map((x) => x.map(midt));
+  const pct = (i) => `${f[i].toFixed(0)} → ${n[i].toFixed(0)} ms (${n[i] >= f[i] ? '+' : ''}${Math.round((n[i] / f[i] - 1) * 100)} %)`;
+  console.log(`${størrelse} ${trin.padEnd(9)} hele billedet ${pct(1)}, kun scenen ${pct(0)}`);
+}
+await b.close();

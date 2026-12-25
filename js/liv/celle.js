@@ -155,7 +155,7 @@ export function lavKerne() {
   return {
     gruppe: g, radius: R,
     mål: g, målRadius: R * 0.95, // trådene fylder kernen, så et tryk inde i den rammer en tråd (forløbet)
-    sætSynlighed(a) { if (a > 0.005) hinde.mal(); tone(a); },
+    sætSynlighed(a) { if (a > 0.005) hinde.mal(); tone(a); hinde.sæt(a); },
     opdater(dt) { g.rotateY(dt * 0.04); }, // (om sin egen akse: den kommer frem i samme stilling som cellens kerne)
   };
 }
