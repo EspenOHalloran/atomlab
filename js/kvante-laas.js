@@ -3,7 +3,7 @@
 // teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges, og viser den kun med ?laas, til L2 er lavet.
 // Scenen har tre måder (MÅDER): kassen, blokkene og hjulet. Turens trin 1-3 vælger selv måden.
 import * as THREE from 'three';
-import { verden, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
+import { verden, centrerVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { øvelse } from './paneler.js';
 import { lavLås } from './kvante/laas.js';
@@ -205,13 +205,16 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   const VINKEL = THREE.MathUtils.degToRad(17);
   const ret = new THREE.Vector3(0, Math.sin(VINKEL), Math.cos(VINKEL));
   const op = new THREE.Vector3(0, Math.cos(VINKEL), -Math.sin(VINKEL));
+  function udsnit() {
+    const { mål, kasse: [b, h] } = scene.udsnit();
+    const luft = måde === 'hjul' ? 0.32 : 0.14; // plads øverst til skiltet
+    return { mål: new THREE.Vector3(...mål).addScaledVector(op, h * luft), kasse: [b, h * (1 + luft)] };
+  }
   function kamera({ straks = false, blødt = false } = {}) {
     if (!aktiv) return;
+    centrerVindue(); // (linjen kan være vokset, siden hullet blev målt)
     const { kamera: k, styring } = verden;
-    const { mål, kasse: [b, h] } = scene.udsnit();
-    const luft = måde === 'hjul' ? 0.24 : 0.14; // plads øverst til skiltet
-    const m = new THREE.Vector3(...mål).addScaledVector(op, h * luft);
-    const kasse = [b, h * (1 + luft)];
+    const { mål: m, kasse } = udsnit();
     if (blødt && !straks) return fokusPå({ mål: m, kasse });
     stopKamera();
     styring.target.copy(m);
@@ -301,6 +304,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
       gange: trin('gange', () => scene.ganget(), '143'),
       tilbage: trin('tilbage', () => fundet && scene.erÅben(), '17 og 23'),
     },
+    fokus: () => udsnit(), // (så stiller klodsen kameraet igen, når Så gør linjen højere)
     layout: () => kamera({ blødt: true }),
     veje: [{ tekst: 'Leg frit med låsen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) }],
     slut: () => {
@@ -336,7 +340,10 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
       tal: () => ({ måde, antal, sidste, fundet, knap: handling()?.tekst ?? null, trin: turTrin, styring: verden.styring.enabled }),
       sted: (navn) => { scene.sted(navn, tV); if (navn === 'hjul') tV.y -= 0.7; return tilPx(tV); },
       tryk,
+      startTur: () => { if (aktiv) startForløb(LÅSEN, DEL); },
       vælg: (m) => { if (MÅDER.includes(m)) { sætMåde(m); kamera({ straks: true }); } },
+      // Hvor meget af scenen (px) delene fylder lodret: øverst på låsen og nederst på blokkene
+      rammer: () => { scene.sted('låsTop', tV); const top = tilPx(tV).y; scene.sted('blokB', tV); tV.y = 0; return { top, bund: tilPx(tV).y, afstand: verden.kamera.position.distanceTo(verden.styring.target) }; },
       mærkeKasser: () => [...mærker.values()].filter((el) => !el.hidden).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),
       spol(sek) { for (let t = 0; t < sek; t += 0.05) opdater(0.05); },
     }),

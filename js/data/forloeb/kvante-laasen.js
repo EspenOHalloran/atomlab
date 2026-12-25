@@ -12,7 +12,7 @@ export const LÅSEN = {
   trin: [
     {
       id: 'smaek',
-      spørg: 'Din ven har sendt dig en åben hængelås, og du vil sende en hemmelig tegning tilbage. Kan du selv åbne låsen, når den er smækket?',
+      spørg: 'Din ven har sendt dig en åben hængelås. Kan du selv åbne den igen, når du har smækket den?',
       gæt: {
         valg: [
           { tekst: 'Ja, jeg lukkede den jo', efter: 'Prøv det!', svar: 'Nej, den sad fast, også for dig.' },
@@ -36,7 +36,7 @@ export const LÅSEN = {
       id: 'tilbage',
       spørg: 'Nu den anden vej. Du kender kun låsens tal, 391. Hvilke to primtal er det lavet af?',
       gør: 'Drej hjulet, og prøv primtallene ét ad gangen, til der ikke er noget til rest.',
-      så: 'Det var 17 og 23. At gange tog ét forsøg, men at finde tilbage tog syv. En rigtig lås kan have 617 cifre, og så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
+      så: 'Det var 17 og 23. At gange tog ét forsøg, men at finde tilbage tog syv. Rigtige låse kan have 617 cifre. Så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
       mereSpørg: 'Findes der ikke en genvej?',
       mere: 'Man har ledt i mange år. Rekorden er et tal med 270 cifre (september 2026). Men ingen har bevist, at der ikke findes en genvej.',
       ord: [],

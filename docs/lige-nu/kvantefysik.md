@@ -30,8 +30,7 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 
 ## Næste
 *Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
-**L1, låsen, er i gang på grenen `claude/laasen-l1`** (skitsen i Blender og regnestykkerne er lavet, 25. december 2026). Resten: [L1b](../prompt-kvantecomputer-laasen-1b.md).
-**L1, låsen** (forløb 5, "Låsen, alle kan smække"): [prompten](../prompt-kvantecomputer-laasen-1.md). Opus, effort høj, ny session.
+**Låsen L1, L1b er lavet på grenen `claude/laasen-l1`** (25. december 2026, ikke merget): modellerne, scenen og turens trin 1-3, kun med `?laas`. Næste er [L1c](../prompt-kvantecomputer-laasen-1c.md): test, faktatjek, dokumenter og merge. Opus, effort høj, ny session. Så L2 (trin 4-5 og laboratoriet).
 **Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).

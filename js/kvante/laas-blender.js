@@ -24,10 +24,13 @@ export async function hentPynt() {
     bord: lav({ map: trae, color: 0x8a8480, roughness: 1 }, 'bord', u(0.09, 0, 0.35, { tFlade: { value: flade }, tLys: { value: lys } })),
     metal: lav({ metalness: 1, roughness: 0.24 }, 'metal', u(0.05, 1, 0.95)),
     lak: lav({ roughness: 0.3 }, 'lak', u(0.05, 1.3, 0.85)),
+    fod: lav({ roughness: 0.75 }, 'lak', u(0.05, 1.3, 0.5)), // (mat, ellers blinker lampen i den)
+    // Hjulets lyse flader peger op mod lampen, så de er mørkere, ellers brænder de ud
+    hjul: lav({ color: 0x8c8c8c, roughness: 0.5 }, 'lak', u(0.05, 1.3, 0.5)),
   };
   return {
     sæt(navn, forælder) {
-      const slags = navn === 'bord' ? 'bord' : navn.endsWith('lak') ? 'lak' : 'metal';
+      const slags = navn === 'bord' ? 'bord' : navn === 'hjul_lak' ? 'hjul' : navn === 'hjul_fod_lak' ? 'fod' : navn.endsWith('lak') ? 'lak' : 'metal';
       return sætForm(form, navn, M[slags], forælder, slags !== 'bord');
     },
   };

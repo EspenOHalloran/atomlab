@@ -92,7 +92,7 @@ function lavTegning() {
   for (const [a, b] of [[52, 60], [222, 40], [330, 200], [250, 246], [44, 236]]) streg('#e0a526', '#ffd84d', ...Array.from({ length: 10 }, (_, i) => [a + (i % 2 ? 6 : 15) * Math.sin((i * Math.PI) / 5), b - (i % 2 ? 6 : 15) * Math.cos((i * Math.PI) / 5)]));
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  const net = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.12 }));
+  const net = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), new THREE.MeshStandardMaterial({ map: t, color: 0x77736c, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.05 }));
   net.castShadow = true;
   return net;
 }
@@ -144,7 +144,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   const D = {};
   for (const navn of Object.keys(FORMER)) { D[navn] = new THREE.Group(); if (navn !== 'bøjle') gruppe.add(D[navn]); }
   D.lås.add(D.bøjle);
-  const lampe = lavLampe(gruppe, { pos: [-4.6, 6.6, 3.4], mål: [0, 0.3, 0], styrke: 8.5, vinkel: 0.62, almindeligt: 0.4 });
+  const lampe = lavLampe(gruppe, { pos: [-4.6, 6.6, 3.4], mål: [0, 0.3, 0], styrke: 7, vinkel: 0.62, almindeligt: 0.4 });
   const skat = new THREE.PointLight(0xffc266, 0, 5, 1.5); // lyset fra kassen, når nøglen har åbnet den
   skat.position.set(0, 1.5, 0);
   const skær = glød(new THREE.Color(1.0, 0.72, 0.3), 4.2, 0);
@@ -157,7 +157,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   gruppe.add(tegning, net.gruppe);
 
   // Tallene: låsens lyser varmt, blokkenes og hjulets er trykt i mørkt
-  const VARM = new THREE.Color(1.25, 1.0, 0.56);
+  const VARM = new THREE.Color(0.9, 0.74, 0.44);
   const låsTal = lavSkrift(0.7, 0.3, VARM);
   låsTal.net.position.set(0, 0.155, 0.2);
   D.lås.add(låsTal.net);
@@ -289,8 +289,8 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     D.nøgle.position.set(mellem(2.6, v1.x, Math.min(1, ind / 0.7)), mellem(1.6, v1.y, Math.min(1, ind / 0.7)), v1.z + mellem(0.9, 0.22, Math.min(1, ind / 0.7)) - 0.3 * helt);
     D.nøgle.rotation.set(0, D.lås.rotation.y, (Math.PI / 2) * (drej + (efter('nøgle') ? 1 : 0)));
     const lysNu = fase === 'åbnet' ? 0.75 + 0.1 * Math.sin(tid * 2) : op;
-    skat.intensity = 9 * lysNu;
-    skær.material.opacity = 0.42 * lysNu;
+    skat.intensity = 3.5 * lysNu;
+    skær.material.opacity = 0.24 * lysNu;
     sætPlet(0, D.kasse.position.x, KASSE.z, 3.4 * (1 - svæv), 2.5 * (1 - svæv));
     sætPlet(1, D.lås.position.x, D.lås.position.z, 1.4 * (1 - hæng), 0.9 * (1 - hæng));
     sætPlet(2, tegning.position.x, tegning.position.z, ned > 0 ? 0 : 1.3, ned > 0 ? 0 : 0.7);
@@ -423,7 +423,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     udsnit() {
       if (måde === 'gange') return { mål: [0, 0.92, 0.1], kasse: [2.05, 1.42] };
       if (måde === 'hjul') return smal ? { mål: [0.02, 0.8, 0.5], kasse: [1.98, 1.75] } : { mål: [0.1, 0.95, 0.1], kasse: [3.3, 1.42] };
-      if (fase === 'hent' || fase === 'lægger') return { mål: [0, 1.35, 0.2], kasse: [2.45, 1.9] };
+      if (fase === 'hent' || fase === 'lægger') return { mål: [0, 1.35, 0.2], kasse: [2.7, 1.9] };
       if (fase === 'åbner' || fase === 'åbnet') return { mål: [0, 1.45, 0.1], kasse: [1.65, 1.75] };
       return { mål: [0, 0.95, 0.2], kasse: [1.62, 1.3] };
     },
