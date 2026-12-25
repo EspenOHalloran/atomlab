@@ -29,6 +29,7 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
+*Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
 **L1, låsen** (forløb 5, "Låsen, alle kan smække"): [prompten](../prompt-kvantecomputer-laasen-1.md). Opus, effort høj, ny session.
 **Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
