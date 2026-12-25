@@ -74,7 +74,10 @@ async function tablet() { // trin 1-3
   await når((t) => t.tur.spillet() && t.taktTur());
   const takt = [];
   for (let i = 0; i < 80 && await f((t) => t.takt().del < 4); i++) { await f((t) => t.hurtigFrem(2)); takt.push(await f((t) => t.takt().møder.length)); }
-  tjek('trin 3: takten kører selv med tre møder og slutter ved hullet', Math.max(...takt) === 3 && await f((t) => t.takt().del === 4 && !t.takt().løber && t.sorter() >= 0.999 && t.hulMærke()), { møder: Math.max(...takt), ...await f((t) => ({ del: t.takt().del, hul: t.hulMærke() })) });
+  // Skiltet ved hullet sættes først, når næste billede tegnes. Uden de to billeder var det skjult, hver gang siden ikke nåede
+  // et billede mellem hurtigFrem og tjekket (25. december 2026)
+  await s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  tjek('trin 3: takten kører selv med tre møder og slutter ved hullet', Math.max(...takt) === 3 && await f((t) => t.takt().del === 4 && !t.takt().løber && t.sorter() >= 0.999 && t.hulMærke()), { møder: Math.max(...takt), ...await f((t) => ({ del: t.takt().del, løber: t.takt().løber, sorter: t.sorter(), hul: t.hulMærke() })) });
   await tryk('.forløb-linje .fl-tilbage');
   await når((t) => t.tur.trinNu() === 'saml');
   tjek('"‹" går tilbage til trin 2 uden skinnen, og klipperne spredes igen', await hopTil((t) => t.sorter() < 0.02 && !t.tur.skinne()));

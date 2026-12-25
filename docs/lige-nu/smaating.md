@@ -2,9 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (hakkene ved hylden).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (fire ustabile tests).*
 
-**Senest lavet (25. december 2026): Hakkene ved boghylden i introturen.** Hyldens lamper blev talt to gange, da shaderne blev lavet på forhånd, så de var forkerte, og de rigtige kom midt i scenen. Nu er alle shadere og billeder klar, før hylden vises, og FXAA er klar fra startkortet. Hylden ser ud præcis som før (otte billeder ens pixel for pixel), og ventetiden er den samme. Hakkene kan ikke måles rigtigt i testbrowseren, så jeres måling på Iris Xe mangler (nr. 87). Reolen tegnes nu efter bøgerne, så hylden er ca. en tredjedel billigere at tegne i testbrowseren med helt ens billede (valgt af orkestratoren, kan ændres af jer, [målingen](../maalinger/introtur-iris-xe-2026-12-24.md)).
+**Senest lavet (25. december 2026): Fire ustabile tests, og lyset i Ild.** Tre af fire er genskabt og rettet. **En var en rigtig fejl:** Trykkede man "Næste ›" tidligt i trin 1 af "Hvad brænder egentlig?", gik lyset ud igen under Så, og skiftede man trin lige dér, var det slukket i trin 2, så skeen aldrig duggede. Nu bliver det ved med at brænde. `asteroider-tur` og `stjerneovn` var testene. Einsteins "↻ Se det igen" kunne stadig ikke genskabes (99 forsøg mere), så der er intet rettet ([Åbne punkter](aabne-punkter.md)).
+
+**Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
