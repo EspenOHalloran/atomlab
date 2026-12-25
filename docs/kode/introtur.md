@@ -4,7 +4,7 @@
 
 ## Filerne
 - `js/introtur.js`: motoren. Hentes kun, når turen startes. `start({ kort, åbn })`, `stop()` og `testAdgang()`.
-- `js/data/introtur.js`: scenerne (`KORT`, `HEL`, `LISTER`) og slutkortet (`SLUT`, med `veje` til "Hvor vil du hen?"). `HEL` genbruger de korte sceners felter med sin egen længde, tekst og kameravej. `tekster` deler en sætning i stykker, der kommer efter hinanden. Felterne er forklaret øverst i filen.
+- `js/data/introtur.js`: scenerne (`KORT`, `HEL`, `LISTER`) og slutkortet (`SLUT`, med `veje` til "Hvor vil du hen?"). `HEL` genbruger de korte sceners felter med sin egen længde, tekst og kameravej. `tekster` deler en sætning i stykker, der kommer efter hinanden, og `skilt` er delens navn, og hvad man kan dér (nedenfor). Felterne er forklaret øverst i filen.
 - `js/introlyd.js` og `js/data/introlyd.js`: musikken og lydene (nedenfor). Filerne og kilderne er i `lyd/introtur/`.
 - `introtur.css`: stilarket, som motoren selv henter. Delenes "Henter …"-bjælke er væk (turen har sin egen linje). Delenes paneler er skjult, men har stadig deres plads, for delene måler på dem.
 - `js/introflag.js`: `introKører()`. Mens den er sand, starter ingen ture (`starterSelv`), guider eller beskeder, og intet gemmes (`fremgang.js`, `guide.js`, "set" i `faenomenskaerm.js`, den sidste del i `main.js`, og panelerne i `paneler.js`: turen er ikke "første gang"). **Ny gemning i en del?** Så skal den også spørge `introKører()`. Testen sammenligner hele localStorage før og efter.
@@ -17,6 +17,14 @@
 
 - **Grafikken (kun pc):** Turen låner et trin med `lånGrafik(trin)` i `js/grafiktrin.js`. Intet gemmes, og automatikken holder pause, så grafikken ikke skifter midt i filmen. Knapperne "Normal" og "Høj" skifter det lånte trin, og `stop()` giver brugerens valg tilbage (`lånGrafik(null)`). En del, der bygges bagefter, læser trinnet som ellers (`efterTrin`).
 - **4K:** `højSkarphed` har på pc loftet 3 i Høj (før 2). Et 4K-fjernsyn, hvor Windows forstørrer til 300 %, melder 1280 × 720 med `devicePixelRatio` 3 og blev før tegnet i 2560 × 1440. Målt 24. december 2026: Normal giver stadig 2560 × 1440, Høj 3840 × 2160. Et billede af Saturn eller den nye stjerne i 4K kan ikke tages i testbrowseren: Uden grafikkort er scenen ikke klar inden `VENT_MAKS`.
+
+## Sætningerne og skiltene
+*Bygget 25. december 2026 efter jeres valg.*
+- **`visOrd(s, t)`** viser både sætningen (`visTekst`) og skiltet (`visSkilt`). Begge er væk det sidste halve sekund, i skiftet og på slutkortet, og "Skjul teksten" skjuler dem begge.
+- **Skiltet** (`skilt: [navn, opfordring]`, `skiltFra`) er kun i `HEL` og står øverst til venstre. `skiltNede: true` (bøgerne) sætter det nederst, fordi det ellers ligger oven på bogsiden. Det har ingen kant, for en kant betyder "tryk her". En ny scene skal også have et skilt (testen kræver det i alle scener undtagen den sidste).
+- **To sætninger i samme scene** skal have en tom imellem (`[9.8, '']`), ellers skifter ordene med det samme.
+- **Skriften** er `fonts/atomlab-film.woff2` (Cormorant Garamond, tykkelse 500), hentet af `hentSkrift()`. Den første scene venter på den i højst 4 sekunder. Klassen `filmskrift` på laget giver både skriften og dens større størrelse, så systemskriften ser ud som før, hvis filen mangler.
+- **Den bløde skygge** bag ordene er `::before` og kræver `isolation: isolate`, ellers ligger den bag billedet. `data-scene` på laget er scenens id, så stilarket kan gøre skyggen mørkere i én scene (DNA på højkant, hvor ordene står oven på atomerne).
 
 ## Et skift mellem to scener
 1. `frys()` tegner én gang til og kopierer billedet til et lærred oven på scenen i samme tur (ellers er kopien sort). Kopien zoomer videre med kameraets fart.
@@ -66,17 +74,17 @@ Kameraet glider bagud i tiden fra Bohr (1913) til Huygens (`x = 0`). Hans bog gl
 - **Bagefter** er hylden væk, og rummets lys og skygger er som før (`slut()`, tjekkes i testen).
 
 ## Slutkortet
-Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lyse kant). Sætningen om de 9 kilo står i `SLUT`, og længden på startkortet regnes ud af scenerne. Hele turen slutter med "Hvor vil du hen?": knapperne har `data-gaa` (js/gaa.js) eller `data-hash`.
+Står nederst på Jordens mørke side (midt i billedet lå navnet oven i den lyse kant). Sætningen om de 50 kilo står i `SLUT`, og længden på startkortet regnes ud af scenerne. Hele turen slutter med "Hvor vil du hen?": knapperne har `data-gaa` (js/gaa.js) eller `data-hash`.
 
 ## I scene3d.js
 - `verden.helSkærm`: billedet står midt på hele skærmen, uanset delens vindue.
 - `verden.stille`: turens pause (`dt` er 0 for alt).
 
 ## Værktøjer
-- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `ROLIG=1` foran er "reducer bevægelse". `MERE='&ildbord=gammel'` foran lægger noget til adressen.
+- `node tests/vaerktoejer/introtur-kig.mjs <scene> [pc|tablet|hoejkant|telefon|lille] [tidspunkter] [JSON til scenen]`: billeder af én scene. Flere kan køre samtidig. `ROLIG=1` foran er "reducer bevægelse". `MERE='&ildbord=gammel'` foran lægger noget til adressen.
 - `node tests/vaerktoejer/introtur-film.mjs [størrelse]`: hele turen som billeder, ventetiderne, de hentede filer og et tjek for sorte blink. Med tre scener i `lille` tog den ca. et minut. Vælg listen med `LISTE=kort` foran `introtur-kig` og `introtur-ark` (ellers hele turen).
 - `node tests/vaerktoejer/introtur-ark.mjs [pc|tablet|hoejkant|telefon] [rolig]`: hele turen i ét ark (startkortet, to billeder af hver scene og slutkortet) på 1-3 minutter. `rolig` er "reducer bevægelse". Tag det ark, før en ændret scene merges.
 
 ## Testen og testadgangen
-- `tests/introtur.mjs` (21 tjek, ca. 70 s, de sidste fem er lyden): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, at hylden har alle bøgerne og rydder op efter sig, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
-- `atomlabTest.introtur` findes kun, mens turen er åben: `tilstand()` (`fase`: start, skifter, kører eller slut, `id`, `tid`, `stille`, `tekst`), `begynd(nr)`, `næste()`, `pause(til)`, `tilTid(t)` (spoler i scenen), `log()` (tiderne for hvert skift), `ider()`, `sekunder()`, `forhånd()` (alt er hentet), `lyd()` (`ctx`, `stykke`, `sted`, `spillet`, `afkodet`) og `udgang()` (til at måle på lyden).
+- `tests/introtur.mjs` (24 tjek, ca. 70 s, fem om lyden og tre om skiltene: de er i alle scener og aldrig oven på sætningen): hele turen med Høj fra startkortet til en af de ni knapper, at den nye stjerne tænder i scenen, at hylden har alle bøgerne og rydder op efter sig, og for den korte udgave hele turen fra Start til slutkortet, pause, næste og Stop midt i et skift, at intet gemmes, at midten er fri om carbonkernen, og at Ilds lys, Månen ved Jorden og Stå på månerne er som før bagefter.
+- `atomlabTest.introtur` findes kun, mens turen er åben: `tilstand()` (`fase`: start, skifter, kører eller slut, `id`, `tid`, `stille`, `tekst`, `skilt`), `ord(nr, t)` (ordene i en scene oven på startkortet, uden at den bygges), `begynd(nr)`, `næste()`, `pause(til)`, `tilTid(t)` (spoler i scenen), `log()` (tiderne for hvert skift), `ider()`, `sekunder()`, `forhånd()` (alt er hentet), `lyd()` (`ctx`, `stykke`, `sted`, `spillet`, `afkodet`) og `udgang()` (til at måle på lyden).

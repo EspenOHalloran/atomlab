@@ -2,6 +2,11 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (25. december 2026): Introturens lyde og musik** ([koden](../../kode/introtur.md), afsnittet "Lyden", status prøve, nr. 82):
+- **Hør den:** https://espenohalloran.github.io/atomlab/#introtur med lyden tændt på startkortet, eller som [film](https://claude.ai/artifact/MVXhhPSJytDvTMqqWhFs3b) (privat). Den korte tur (`#introtur:kort`) har også fået musik, men den har ingen hørt endnu.
+- **Jeres valg:** Musikken er "Filmen". De to sammenstød er Glasset (bud 3). Efter lytteprøven af hele turen: "Ja, merge lyden når testene er bestået", altså som den er, med Glassets styrke og de svage lyde i de stille scener.
+- **Musikken er fri:** Alle tre stykker er bekræftet som offentlig ejendom to steder ([KILDER.md](../../../lyd/introtur/KILDER.md)).
+
 **Senest lavet (24. december 2026): Hele introturen, del 1** ([drejebogen](../../drejebog-introtur.md), [koden](../../kode/introtur.md), status prøve, nr. 82):
 - **Se den:** https://espenohalloran.github.io/atomlab/#introtur (ca. 2½ minut, ti scener). Den korte er uændret på `#introtur:kort`.
 - **Den røde tråd er atomerne** (jeres ord: "der mangler lidt rød tråd"): Hver scene svarer på den forrige. Mellem det sorte hul og Enceladus er der nu en ny stjerne, der tænder, og Saturn med Solen bag ringene.

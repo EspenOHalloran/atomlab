@@ -2,15 +2,15 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (25. december 2026): Introturens lyde og musik** ([koden](../kode/introtur.md), afsnittet "Lyden", status prøve, nr. 82):
-- **Hør den:** https://espenohalloran.github.io/atomlab/#introtur med lyden tændt på startkortet, eller som [film](https://claude.ai/artifact/MVXhhPSJytDvTMqqWhFs3b) (privat). Den korte tur (`#introtur:kort`) har også fået musik, men den har ingen hørt endnu.
-- **Jeres valg:** Musikken er "Filmen". De to sammenstød er Glasset (bud 3). Efter lytteprøven af hele turen: "Ja, merge lyden når testene er bestået", altså som den er, med Glassets styrke og de svage lyde i de stille scener.
-- **Musikken er fri:** Alle tre stykker er bekræftet som offentlig ejendom to steder ([KILDER.md](../../lyd/introtur/KILDER.md)).
-- **Ikke besvaret:** Skal der være en lydknap, mens turen kører? Nu kan lyden kun slukkes på startkortet. Ikke bygget.
+**Senest lavet (25. december 2026): Introturens skilte, skrift og rettede sætninger** ([koden](../kode/introtur.md), "Sætningerne og skiltene", status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur. Billeder: [pc](../introtur/skilte-pc.jpg), [tablet](../introtur/skilte-tablet.jpg) og [telefon](../introtur/skilte-telefon.jpg).
+- **Jeres valg:** "Brug skrift c, byg de nye skilte og alle ændringerne." Skriften er Cormorant Garamond. Alle scener før solopgangen har et skilt med delens navn, og hvad man kan dér. Den korte tur har skriften, men ingen skilte.
+- **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
+- **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
 
 **Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler stregkoden, gåderne og vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på jeres pc og 4K-fjernsyn er ikke målt.
 
-**Næste i introturen:** Skilte og skrift ([prompt-introtur-tekster.md](../prompt-introtur-tekster.md), Opus, high). Derefter: Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh).
+**Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh). De nye scener skal også have et skilt.
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 

@@ -1,5 +1,7 @@
 # Prompt: Introturen, skiltene og den nye skrift
 
+**Status: bygget 25. december 2026** ([kode/introtur.md](../kode/introtur.md)).
+
 *Skrevet 25. december 2026 efter skitsen. **Model: Opus. Effort: høj.** Spor: Forløb. Ny gren fra `origin/main`. **Startes først, når (1) lyden (`claude/introtur-lyd`) er merget, og (2) brugeren har valgt skrift og tekster.** Skitsen er en privat side med billeder: https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F.*
 
 **Brugerens ord (25. december 2026):** "Kunne der stå en lille tekst til hver sekvens? Altså eksempelvis "se livet opstå i bla bla bla", se "en stjerne eksponere i...", læs de store forskeres teorier i opdagrlserne" etc. […] Fonten til den øvrige tekst kan vi måske også gøre mere elegant."
@@ -43,7 +45,7 @@ Nye felter i scenerne i `HEL`: `skilt: [navn, opfordring]` og `skiltFra` (sekund
 - "læs i opskriften", for man læser et stykke gen og ikke det hele.
 - "Få en stjerne til at eksplodere", for man trykker selv på "Lad stjernen eksplodere", og turen har lige vist den. "Se en stjerne eksplodere" passer også.
 - "dækket af is", for kun skallen er is. Under den er der et hav og en stenkerne (`docs/fakta-solsystemet/del1-saturn-og-maanerne.md`).
-- Bøgerne: "Løs de gåder, forskerne selv stod med" kan forveksles med delen Gåderne, som får sin egen scene ([prompt-introtur-6.md](prompt-introtur-6.md)). "Opdagelse" står allerede i den store sætning, så skiltet siger det ikke igen.
+- Bøgerne: "Løs de gåder, forskerne selv stod med" kan forveksles med delen Gåderne, som får sin egen scene ([prompt-introtur-6.md](../prompt-introtur-6.md)). "Opdagelse" står allerede i den store sætning, så skiltet siger det ikke igen.
 
 **Udseende og plads** (målt i skitsen på 1280 × 720 og 360 × 640):
 - Øverst til venstre: `left: max(24px, 3.4vw); top: max(22px, 5vh)`, plus `env(safe-area-inset-*)`. Tekst `clamp(17px, 1.85vmax, 28px)`, navnet 1,32 gange større, en tynd streg på 1,9em under navnet, `white-space: pre-line`, højst 18em bred, og den samme bløde skygge bag. Ingen kant (stilguiden A4: en kant betyder "tryk her").
@@ -66,7 +68,7 @@ Nye felter i scenerne i `HEL`: `skilt: [navn, opfordring]` og `skiltFra` (sekund
 | Startkortet (`længde()`) | Ca. 2 minutter | Ca. 2½ minut | Hele turen er 146 s og rundes ned. Rund til halve minutter |
 
 - **Den tomme tekst imellem** (`[9.8, '']`) er nødvendig: `visTekst` skifter ordene med det samme, hvis der ikke er en pause.
-- **Bygges carbonatomet som sin egen scene** ([prompt-introtur-6.md](prompt-introtur-6.md), punkt 4), flytter spørgsmålet derhen, og stjernen beholder kun svaret.
+- **Bygges carbonatomet som sin egen scene** ([prompt-introtur-6.md](../prompt-introtur-6.md), punkt 4), flytter spørgsmålet derhen, og stjernen beholder kun svaret.
 - Rettes en sætning, så ret den også i `docs/drejebog-introtur.md` ("Scenerne" og "Den korte udgave"), i kommentaren øverst i `js/data/introtur.js` ("De blev til her") og i `tests/introtur.mjs`, hvis den står der.
 
 ## 4. Koden
