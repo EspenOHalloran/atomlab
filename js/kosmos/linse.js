@@ -9,7 +9,6 @@
 // Navne i shaderkoden har kun ASCII-tegn.
 
 import * as THREE from 'three';
-import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { LAV_KVALITET, ROLIG, nyeShadere, verden } from '../scene3d.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { grafiktrin } from '../grafiktrin.js';
@@ -459,30 +458,51 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-// Skjuler linsens flade, til dens store shader er oversat, og kalder så færdig(). Shaderen tegnes i et lag for sig og ikke i scenen, så
-// renderer.compile(gruppe) finder den ikke, og ellers fryser billedet, første gang linsen tegnes (24. december 2026: Høj er lang, og på
-// Windows oversættes den gennem Direct3D). Er den ikke klar efter maks sekunder, vises linsen alligevel. aktiv(): er fænomenet stadig åbent?
-// Giver sand, hvis browseren oversætter i baggrunden (så kan der gå tid, og ellers er det klaret på nogle få billeder).
+// Den store shader tegnes i et lag for sig og ikke i scenen, så renderer.compile(gruppe) finder den ikke, og ellers fryser billedet, første gang linsen
+// tegnes (24. december 2026: Høj er lang, og på Windows oversættes den gennem Direct3D). Udgaven på forhånd skal være præcis den, der tegnes med:
+// - Fladen har normaler, som de flader, der bruges til at lave den på forhånd. Three.js laver en anden udgave uden (HAS_NORMAL), og så frøs siden,
+//   mens den blev lavet igen (1,7 s på brugerens pc 25. december 2026, set med tests/vaerktoejer/introtur-shadere.mjs).
+// - En tom scene: Antallet af lamper er med i Three.js' nøgle, så den samme udgave findes igen, også når den er lavet i en anden del (forudLinse).
+const HELE_LAGET = new THREE.BufferGeometry(); // en trekant, der dækker hele laget (ingen søm midt i, som to trekanter ville have)
+HELE_LAGET.setAttribute('position', new THREE.Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
+HELE_LAGET.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
+HELE_LAGET.setAttribute('uv', new THREE.Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
+const lagKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const TOM_SCENE = new THREE.Scene();
+let prøveLag = null;
+export function lavLinseshader(linse, aktiv, færdig = () => {}) {
+  prøveLag ??= new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
+  lavShadereFørst(new THREE.Mesh(HELE_LAGET, linse.materialer[0]), aktiv, { mål: prøveLag, scene: TOM_SCENE, færdig });
+}
+const iBaggrunden = () => verden.renderer.extensions.has('KHR_parallel_shader_compile');
+
+// Introturen (js/introtur.js): Shaderen oversættes i baggrunden under en tidligere scene, så der ikke ventes på den i sin egen. valg er som til
+// lavLinse. Giver en funktion, der slipper den igen. Kan browseren ikke oversætte i baggrunden, gøres intet (det ville give et hak nu i stedet).
+export function forudLinse(valg) {
+  if (!iBaggrunden()) return () => {};
+  const linse = lavLinse(valg);
+  let væk = false;
+  lavLinseshader(linse, () => !væk);
+  return () => { væk = true; linse.fjern(); };
+}
+
+// Skjuler linsens flade, til dens shadere er oversat, og kalder så færdig(). Er de ikke klar efter maks sekunder, vises linsen alligevel.
+// aktiv(): er fænomenet stadig åbent? Giver sand, hvis browseren oversætter i baggrunden (så kan der gå tid, og ellers er det klaret på nogle få billeder).
 export function visNårKlar(linse, { aktiv = () => true, maks = 20, færdig = () => {} } = {}) {
-  const lag = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
-  const firkant = new THREE.PlaneGeometry(1, 1);
   let vist = false;
   const vis = () => {
     if (vist) return;
     vist = true;
     clearTimeout(nød);
-    lag.dispose();
-    firkant.dispose();
     if (!aktiv()) return;
     linse.flade.visible = true;
     færdig();
   };
   const nød = setTimeout(vis, maks * 1000);
   const venter = () => !vist && aktiv();
-  const iLag = new THREE.Group().add(new THREE.Mesh(firkant, linse.materialer[0]));
-  lavShadereFørst(linse.flade, venter, { færdig: () => { if (venter()) lavShadereFørst(iLag, venter, { mål: lag, færdig: vis }); } });
+  lavShadereFørst(linse.flade, venter, { færdig: () => { if (venter()) lavLinseshader(linse, venter, vis); } });
   linse.flade.visible = false; // (efter renderer.compile, som kun tager det synlige med)
-  return verden.renderer.extensions.has('KHR_parallel_shader_compile');
+  return iBaggrunden();
 }
 
 // Laver lysbøjningen. Giver { flade (læg den i scenen), opdater(tid, lysere), skala(), dynamisk(til), fjern() }.
@@ -515,7 +535,8 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
     depthTest: false,
     depthWrite: false,
   });
-  const linse = new FullScreenQuad(linseMat);
+  const linse = new THREE.Mesh(HELE_LAGET, linseMat);
+  linse.frustumCulled = false;
 
   const fladeMat = new THREE.ShaderMaterial({
     uniforms: { tLinse: { value: lag.texture }, uProjInv: linseMat.uniforms.uProjInv, uProj: { value: new THREE.Matrix4() }, uEnhed: { value: 1 } },
@@ -601,7 +622,7 @@ export function lavLinse({ lysstyrke = 0.2, kvalitet = linseKvalitet(), iGruppen
     renderer.setRenderTarget(lag);
     const gl = renderer.getContext();
     const måler = gpuStart(gl);
-    linse.render(renderer);
+    renderer.render(linse, lagKamera);
     if (måler) gl.endQuery(gpu.ext.TIME_ELAPSED_EXT);
     renderer.setRenderTarget(mål);
   };

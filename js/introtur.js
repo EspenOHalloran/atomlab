@@ -50,6 +50,7 @@ let fart = 0; // hvor hurtigt kameraet zoomer ind lige nu (andel pr. sekund), s�
 let lås = null; // skærmen må ikke slukke (wake lock)
 let forhånd = false; // er alt hentet på forhånd?
 let skrift = null; // et løfte: sætningernes skrift er hentet (eller kan ikke hentes)
+let forudShadere = []; // det, der slipper shaderne på forhånd igen (lavForud)
 let filmlyd = null; // musikken og lydene (js/introlyd.js)
 const log = []; // til testene og måleren: hvert skifts tider i ms
 
@@ -95,6 +96,7 @@ export function stop() {
   boks = el = null;
   if (!LAV_KVALITET) lånGrafik(null);
   vedStart = null;
+  for (const slip of forudShadere.splice(0)) slip();
   glemForud();
   verden.styring.enabled = true;
   verden.kamera.up.set(0, 1, 0);
@@ -321,6 +323,7 @@ async function skift(ny, tryk = null) {
   fase = 'kører';
   boks.dataset.scene = s.id; // (til stilarket)
   afslør(s.ind ?? 'blød', s.mørkt);
+  if (ny > 0) lavForud();
 }
 
 // Scenen kunne ikke vises: turen går videre til den næste
@@ -485,6 +488,22 @@ async function hentPåForhånd() {
   const næsteFil = async () => { while (boks && filer.length) await hentForud(filer.shift()); };
   await Promise.all([næsteFil(), næsteFil()]);
   forhånd = true;
+}
+
+// De to shadere, der tager længst (lysbøjningen om det sorte hul i Sort hul og i Gådernes lampe, 1-3 s hver på en pc med Windows), oversættes i
+// baggrunden fra den anden scene, så skærmen ikke er sort så længe. Først efter Start, for grafikken på startkortet vælger udgaven. De slippes i stop()
+const FORUD = {
+  sorthul: () => import('./kosmos/linse.js').then((m) => m.forudLinse()),
+  gaaderne: () => import('./gaader/lys.js').then((m) => m.forudLampe()),
+};
+async function lavForud() {
+  if (forudShadere.length) return;
+  const mine = (forudShadere = [() => {}]);
+  for (const s of liste.slice(nr)) {
+    const slip = await FORUD[s.id]?.().catch(() => null);
+    if (!slip) continue;
+    if (mine !== forudShadere || !boks) slip(); else mine.push(slip);
+  }
 }
 
 // Adgang for automatiske tests (?test, atomlabTest.introtur)
