@@ -40,7 +40,7 @@
 | I 1655 så Huygens med 12-fods-kikkerten "armene" stikke ud i én lige linje, "som om en akse gik gennem planeten", og det samme dag efter dag. Derfor måtte Saturn være omgivet af en ring, der går rundt om den | s. 46 ("secundum eandem rectam lineam protendebantur, velut si axe quodam medius planeta trajiceretur … intellexi … nisi ut globus Saturni a corpore alio aequaliter undique cinctus poneretur, atque ita annulus quidam medium eum ambiret") | Sikker |
 | Han målte, at armene hældte **mere end 20°** i forhold til ekliptika (Jordens baneplan). Derfor ser ringen skiftevis ud som en bred ellipse, en smal ellipse og til sidst som en ret linje | s. 46 ("intersecare eam angulo 20 partibus majore … nunc ellipsin satis latam, nunc eandem strictiorem, nonnunquam denique & rectam lineam") | Sikker |
 | I dag: Saturns akse hælder **26,7°** i forhold til dens bane, og banen hælder ca. 2,5° i forhold til Jordens. Ringen hælder derfor ca. 27-28° i forhold til ekliptika | NSSDC (Saturn fact sheet: obliquity 26,73°, inclination 2,49°), efter hukommelsen | Ret sikker. **Rettet 16. november 2026:** Regnet med IAU's pol (RA 40,589°, Dec 83,537°) mod ekliptikas pol giver **28,05°**. Skriv "ca. 28° mod ekliptika" (26,7° er mod Saturns egen bane). Huygens satte senere ringens plan parallelt med Jordens ækvator, altså 23½° (OCR: "planum annuli plano aequatoris nostri parallelum") |
-| **Anagrammet:** udgivet i **marts 1656** "med blandede bogstaver sammen med iagttagelsen af Saturns måne". Skriftet er dateret **5. marts 1656** (s. 2: "Itaque anno 1656 die 5 Martij, de Saturni Luna … observationem emisi"). s. 47 siger 25. marts, men det er Huygens' egen fejl (Fable E12, tjekket i OCR 16. november 2026) | s. 2 og s. 47 | Sikker (5. marts) |
+| **Anagrammet:** udgivet i **marts 1656** "med blandede bogstaver sammen med iagttagelsen af Saturns måne". Skriftet er dateret **5. marts 1656** (s. 2: "Itaque anno 1656 die 5 Martij, de Saturni Luna … observationem emisi"). s. 47 siger 25. marts, men det er en fejl i bogen (Fable E12, tjekket i OCR 16. november 2026) | s. 2 og s. 47 | Sikker (5. marts) |
 | **Bogstaverne:** a×7, c×5, d, e×5, g, h, i×7, l×4, m×2, n×9, o×4, p×2, q, r×2, s, t×5, u×5. **62 bogstaver** i alt | s. 47, læst på billedet. Talt efter i sætningen (et lille script) | Sikker |
 | **Sætningen:** "Annulo cingitur, tenui, plano, nusquam cohaerente, ad eclipticam inclinato" (bogen skriver "cohærente" med æ) | s. 47 (kursiv); citatet `huygensSaturn` | Sikker |
 | Bogen *Systema Saturnium* udkom i Haag i **1659**, tilegnet prins Leopold af Toscana (Leopoldo de' Medici) | Titelbladet ("Hagae-Comitis … M.DCLIX") og tilegnelsen ("Serenissimo Principi Leopoldo ab Hetruria", OCR'en er utydelig) | Sikker (år og by), Ret sikker (Leopold) |
@@ -82,7 +82,7 @@
 
 ## 6. Nye fælder (også skrevet i fakta-faelder-videnskabsfolk.md)
 - "Skriftet om Titan kom i 1655" (Wikipedia "Titan (moon)"). Huygens skriver selv, at det udkom i marts 1656 sammen med anagrammet (dateret 5. marts, s. 2).
-- "Anagrammet kom præcis ét år efter Titan" (s. 47 siger 25. marts 1656, men s. 2 siger 5. marts). Huygens husker selv forkert.
+- "Anagrammet kom præcis ét år efter Titan" (s. 47 siger 25. marts 1656, men s. 2 siger 5. marts). Om han huskede forkert, eller det er en trykfejl, ved vi ikke.
 - "Saturn vipper, så ringen forsvinder." Ringen peger samme vej i rummet. Det er Saturn og Jorden, der flytter sig om Solen, så vi ser den fra en ny vinkel.
 - "Huygens var 26, da han fandt Titan." Han var 25 (født april 1629, Titan marts 1655).
 - "Huygens' kikkert forstørrede 43 gange" eller "50 gange". Kilderne er uenige, og bogen giver kun længden og okularet. Skriv "ca. 50 gange" eller "omkring 40-50 gange".
@@ -111,3 +111,12 @@ De nye tekster (forsiden, forordet til "Hemmeligheden", stien i "Bogen fra 1659"
 | Han troede, ringen var fast som en plade. Den er utallige stykker is og lidt sten | s. 48 ("solidum"), NASA (ringene er mest vandis med lidt sten og støv) | OK |
 | I 2005 landede sonden Huygens på Titan, den måne han fandt | Afsnit 1 | OK |
 *Kan tjekkes af Fable senere sammen med resten af bogen.*
+
+## 9. Eftersynet (tjekket igen 25. december 2026, Opus)
+| Påstand | Kilde | Sikkerhed |
+|---|---|---|
+| Titans omløb i forhold til stjernerne: **15 døgn 22 timer 39 minutter**. I dag 15,945 døgn = 15 d 22 t 41 min. Tallet 15 d 23 t 13 min på samme side er i forhold til Solen | s. 30 (`n47`, set som billede: "fiunt dies 15, horæ 22, scr. 39") | Sikker |
+| "hora 12" 16. januar 1656 er **midnat**: Saturn stod ca. 14° under horisonten i Haag midt på dagen og ca. 23° over den ved midnat | s. 16, regnet med PyEphem | Sikker |
+| Ringens vinkel set fra Jorden: juli 1610 **ca. 12°**, forår 1655 **ca. 7° nedefra**, 16. januar 1656 1,7° ovenfra (Solen 0,5° nedefra, så den side, vi så, var mørk), 13. oktober 1656 ca. 5° ovenfra, 1646-1648 21-26° nedefra | Regnet to gange (JPL's baner og PyEphem) | Ret sikker |
+| Tegningerne er vendt, så nord er op ("supera inferis, dextra sinistris permutavimus"). Striben lå under armene i oktober 1656 og over dem i 1655 | s. 14 (OCR) og s. 18 (`n35`, set som billede) | Sikker |
+| Riccioli og Hevelius så tre kugler i **april og maj 1655**, mens Huygens så arme | s. 35 (`n54`, set som billede) | Sikker |
