@@ -20,7 +20,10 @@ import { lavNæsteSkridt, lavNæsteSkridtKort, lukHvorfor } from './lag.js';
 import { forfraKnap } from './forfra.js';
 import * as fremgang from './fremgang.js';
 import { DnaStige, S } from './liv/stige.js';
-import { lavCelle, lavKerne, lavKromosom } from './liv/celle.js';
+import { lavKerne, lavKromosom } from './liv/celle.js';
+import { lavCellen } from './liv/cellen.js';
+import { lavNavneskilt } from './liv/navneskilt.js';
+import { CELLE_TING } from './data/liv/cellen.js';
 import { ProteinTegning } from './liv/protein.js';
 import { lavLivProtein } from './liv-protein.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap } from './forloeb.js';
@@ -52,9 +55,6 @@ const FARVER = {
   stige: [['A', '#3ddc84'], ['T', '#ff5a5f'], ['G', '#ffc93c'], ['C', '#4ea8ff']],
 };
 
-// SKITSE: ?celle=ny viser en ny celle (js/liv/celle-ny.js, docs/review-liv.md). Uden adressen hentes og ændres intet
-const NY_CELLE = new URLSearchParams(location.search).get('celle') === 'ny';
-
 let aktiv = false;
 let stige = null;
 let tegninger = {}; // id → { gruppe, radius, sætSynlighed, opdater }
@@ -72,6 +72,9 @@ let o2 = null; // forløbet "Hvad står der i opskriften?" (js/liv-ordene.js)
 let o3 = null; // turen "Kopien" og "Leg frit: Kopien" (js/liv-kopien.js, L3)
 let o4 = null; // turen "Fejlen, der hjalp" og "Leg frit: pladen" (js/liv-fejlen.js, L4)
 let plade = null; // tegningen af pladen (js/liv/plade.js)
+let navneskilt = null; // navnet på det, man har trykket på i cellen (js/liv/navneskilt.js)
+const DREJ = 0.35; // kameraets egen fart rundt om tegningen
+let stårFast = false; // cellen er åbnet mod kameraet, så dér drejer det ikke af sig selv
 // Forløbet "Opskriften i dig": det trin, der kører (id fra js/data/forloeb/opskriften.js, eller null), det trin, man må
 // zoome ind til (eller null), og om man har trykket på et trin med A
 let flTrin = null;
@@ -113,13 +116,12 @@ export function lavLiv() {
   stige.sætSekvens(HBB_START);
   protein = new ProteinTegning();
   plade = lavPladeTegning();
-  tegninger = { celle: lavCelle(), kerne: lavKerne(), kromosom: lavKromosom(), stige, protein, plade };
+  tegninger = { celle: lavCellen(), kerne: lavKerne(), kromosom: lavKromosom(), stige, protein, plade };
   for (const t of Object.values(tegninger)) {
     t.gruppe.visible = false;
     t.sætSynlighed(0);
     verden.scene.add(t.gruppe);
   }
-  if (NY_CELLE) hentNyCelle();
   // Knapperne til trinene
   const liste = $('livNiveauer');
   for (const n of NIVEAUER) {
@@ -194,6 +196,7 @@ export function lavLiv() {
   });
   lavTryk();
   mission = lavNæsteSkridt(lavNæsteSkridtKort($('livVindue'), 'livMission'), { visMig });
+  navneskilt = lavNavneskilt($('livVindue'), $('livMission'));
   lp = lavLivProtein({
     tegning: protein,
     vindue: $('livVindue'),
@@ -320,23 +323,6 @@ export function lavLiv() {
   });
 }
 
-// Skitsen af den nye celle tager den gamles plads (og drejer ikke hele vejen rundt, for den er åbnet mod kameraet)
-function hentNyCelle() {
-  import('./liv/celle-ny.js').then(({ lavCelleNy }) => {
-    const gammel = tegninger.celle, ny = lavCelleNy();
-    ny.sætSynlighed(0);
-    verden.scene.add(ny.gruppe);
-    gammel.sætSynlighed(0);
-    tegninger.celle = ny;
-    if (vist === gammel) {
-      vist = ny;
-      if (overgang) { for (const k of ['fra', 'til']) if (overgang[k] === gammel) overgang[k] = ny; } else ny.sætSynlighed(1);
-    }
-    const drej = ny.opdater;
-    ny.opdater = (dt) => { verden.styring.autoRotate = false; drej(dt); };
-  });
-}
-
 // ---------- Trinene ----------
 // Skifter til et trin. retning: 'ind' eller 'ud' (fra en zoom) giver en blød overgang, hvor kameraet fortsætter
 // samme vej. Uden retning (en knap) flyver kameraet til trinets afstand.
@@ -345,6 +331,7 @@ function gåTil(id, retning = null) {
   const ny = tegningFor(id);
   const fraIndeks = NIVEAU_IDER.indexOf(niveau);
   niveau = id;
+  navneskilt.skjul();
   if (NIVEAU_IDER.includes(id)) besøg(id);
   opdaterPanel(); // først, så 3D-vinduet har sin endelige størrelse (panelerne under det på højkant), før afstanden regnes
   const d = afstand(id);
@@ -352,6 +339,7 @@ function gåTil(id, retning = null) {
   if (ny !== vist) {
     overgang = { fra: vist, til: ny, t: 0, retning: retning ?? (id === 'protein' || id === 'plade' || NIVEAU_IDER.indexOf(id) > fraIndeks ? 'ind' : 'ud') };
     vist = ny;
+    if (ny === tegninger.celle) ny.fra(overgang.retning);
     // Kameraet starter lidt længere væk (ind) eller tættere på (ud) og glider til trinets afstand
     if (!ROLIG) {
       const k = verden.kamera;
@@ -443,6 +431,14 @@ function opdater(dt, tid) {
   stige.sætBlanding(b * b * (3 - 2 * b));
   stige.opdater(dt, tid);
   for (const t of Object.values(tegninger)) if (t !== stige && t.gruppe.visible) t.opdater(dt);
+  // Den nye celle er åbnet mod kameraet, så dér står kameraet stille. På de andre trin drejer det igen. Farten ændres og ikke autoRotate, for
+  // den slår turene selv fra, når tegningen skal ses forfra
+  const fast = vist === tegninger.celle && tegninger.celle.ståFast();
+  if (fast !== stårFast) {
+    stårFast = fast;
+    if (fast || verden.styring.autoRotateSpeed === 0) verden.styring.autoRotateSpeed = fast ? 0 : DREJ;
+  }
+  navneskilt.flyt();
   lp.opdater(dt);
   o2.opdater();
   o3.opdater(dt);
@@ -473,7 +469,7 @@ function stopByg() {
   byg = null;
   stige.sætSekvens(HBB_START);
   $('livByg').classList.remove('i-gang');
-  verden.styring.autoRotateSpeed = 0.35;
+  verden.styring.autoRotateSpeed = DREJ;
   if (vist === stige) gåTil(niveau === 'atomer' ? 'atomer' : 'stige');
   opdaterByg();
 }
@@ -754,23 +750,37 @@ function lavTryk() {
   const lærred = verden.renderer.domElement;
   let ned = null;
   lærred.addEventListener('pointerdown', (h) => {
-    ned = aktiv && (flTrin || o2.kører() || o3.vilTryk() || o4.vilTryk()) ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null;
+    ned = aktiv && (flTrin || kanNavne() || o2.kører() || o3.vilTryk() || o4.vilTryk()) ? { id: h.pointerId, x: h.clientX, y: h.clientY, t: performance.now() } : null;
   });
   lærred.addEventListener('pointerup', (h) => {
     if (!ned || h.pointerId !== ned.id) return;
     const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
     ned = null;
-    if (kort) tryk(h.clientX, h.clientY);
+    if (kort) tryk(h.clientX, h.clientY, h.pointerType === 'mouse' ? 4 : 12);
   });
 }
 
-function tryk(x, y) {
+function sætStråle(x, y) {
+  const r = verden.renderer.domElement.getBoundingClientRect();
+  stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
+}
+
+// Tryk på en ting i cellen giver dens navn (kun når man leger frit: på turen er det cellekernen, det handler om)
+const kanNavne = () => niveau === 'celle' && vist === tegninger.celle && !kørerForløb() && !introKører();
+
+function tryk(x, y, finger = 4) {
   if (!aktiv || overgang) return;
+  if (kanNavne()) {
+    sætStråle(x, y);
+    const ting = tegninger.celle.ved(stråle.ray, finger);
+    if (!ting || !CELLE_TING[ting.id]) return navneskilt.skjul();
+    lyd.klik();
+    return navneskilt.vis(ting.id, CELLE_TING[ting.id], ting.punkt);
+  }
   const iLab = (o3.lab() || o4.lab()) && !kørerForløb();
   // Også mens man gætter (stilguiden B4): Så toner gættet væk
   if (!iLab && ((!flTrin && !o2.kører() && !o3.kører() && !o4.kører()) || !forløbVenter())) return;
-  const r = verden.renderer.domElement.getBoundingClientRect();
-  stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
+  sætStråle(x, y);
   const rammer = (t) => {
     t.mål.getWorldPosition(tV);
     return stråle.ray.distanceToPoint(tV) < t.målRadius * t.gruppe.scale.x;
@@ -779,7 +789,7 @@ function tryk(x, y) {
   if (o2.kører()) o2.tryk(stråle.ray);
   else if (o4.kører() || (iLab && o4.lab())) o4.tryk(stråle.ray);
   else if (o3.kører() || iLab) o3.tryk(stråle.ray);
-  else if (flTrin === 'celle' && niveau === 'celle' && rammer(tegninger.celle)) gåTil('kerne', 'ind');
+  else if (flTrin === 'celle' && niveau === 'celle' && tegninger.celle.klar() && rammer(tegninger.celle)) gåTil('kerne', 'ind');
   else if (flTrin === 'traade' && niveau === 'kerne' && rammer(tegninger.kerne)) gåTil('stige', 'ind');
   else if (flTrin === 'par' && vist === stige) flVælgTrin(stige.trinVed(stråle.ray));
 }
@@ -827,7 +837,7 @@ export function startLiv() {
   aktiv = true;
   sætVindue($('livVindue'));
   verden.styring.autoRotate = true;
-  verden.styring.autoRotateSpeed = 0.35;
+  verden.styring.autoRotateSpeed = DREJ;
   verden.opdateringer.add(opdater);
   besøgt = new Set();
   lavOpgaveliste();
@@ -881,6 +891,8 @@ export function stopLiv() {
     t.gruppe.scale.setScalar(1);
   }
   vist = null;
+  stårFast = false;
+  navneskilt.skjul();
   stopKamera();
   $('hjælpLiv').classList.add('skjult');
 }
@@ -901,7 +913,22 @@ export function testAdgang() {
       k.position.copy(verden.styring.target).add(r.setLength(afstand(niveau === 'atomer' ? 'stige' : niveau) * faktor));
     },
     afstand: (id) => afstand(id),
-    nyCelle: () => (tegninger.celle.tilstand ? { ...tegninger.celle.tilstand(), åbn: tegninger.celle.åbn, dele: tegninger.celle.dele } : null), // (skitsen)
+    // Cellen fra Blender: { på, klar, åbnet, tid }. celleNavn: navnet på skiltet, der står fremme
+    celle: () => { const c = tegninger.celle.blender(); return c && { på: c.på, klar: c.klar, åbnet: c.åbnet, tid: c.tid }; },
+    celleKlar: () => tegninger.celle.klar(),
+    celleÅbn: (t, hold) => tegninger.celle.blender()?.åbn(t, hold),
+    celleNavn: () => navneskilt.id(),
+    // Et punkt på skærmen, hvor et tryk rammer en ting (id fra js/data/liv/cellen.js), fundet ved at prøve et gitter over cellen
+    cellePunkt: (id) => {
+      const h = verden.hul, n = 40;
+      for (let j = 1; j < n; j++) for (let i = 1; i < n; i++) {
+        const x = h.left + (h.width * ((i * 17) % n)) / n, y = h.top + (h.height * ((j * 13) % n)) / n;
+        if (document.elementFromPoint(x, y) !== verden.renderer.domElement) continue;
+        sætStråle(x, y);
+        if (tegninger.celle.ved(stråle.ray, 4)?.id === id) return { x, y };
+      }
+      return null;
+    },
     antal: () => ({ kugler: stige.kugler.count, pinde: stige.pinde.count, streger: stige.streger.count, trin: stige.trinene.count }),
     sekvens: () => stige.sekvens,
     byg: () => (byg ? { ...byg } : null),

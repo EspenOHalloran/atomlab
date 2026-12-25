@@ -1,20 +1,26 @@
-// SKITSE af en ny celle (vises kun med ?celle=ny, docs/review-liv.md). Cellen er åbnet, så man ser ind i den som i en geode.
+// Cellen i Liv (docs/review-liv.md). Den er åbnet, så man ser ind i den som i en geode. Hentes af js/liv/cellen.js, der også har den gamle
+// celle som nødløsning.
 // Fra Blender (billeder/liv/lav_celle.py): netværket om kernen (ER), Golgi og mitokondrierne med deres folder.
 // Her: hinden, væsken (lyset bliver svagere, jo længere det går gennem væsken), cellekernen med porer, de tynde rør, trådene med pakkerne,
 // ribosomerne og baggrunden. Snittet er et plan (uSnit), så cellen kan åbne sig. Alt er i cellens egne koordinater, radius R.
 // Målestok: 1 µm = 2,35 enheder (cellen er 17 µm og kernen 6 µm). Porerne er tegnet ca. 1½ gange for store, ribosomerne 2½, netværkets lag 3
 // og cellens hinde ca. 30 gange for tyk (0,23 µm mod 5-10 nm).
+// Let nok til en tablet (målt med tests/vaerktoejer/liv-tid.mjs): Støjen er ét opslag i et lille 3D-billede i stedet for at blive regnet i
+// hver pixel, det, der ligger under snittet, har ingen discard og ingen bagsider, og trekanter over snittet tegnes ikke, når cellen er åben.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { verden, LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { hentBlob } from '../hentning.js';
+import { visHimmel } from '../stjernehimmel.js';
 
 const R = 20;
 const KERNE = new THREE.Vector3(-2, 1, 0);
 const R_KERNE = 7;
 const SNIT = 4; // som SNIT i lav_celle.py
 const HÆLD = 0.30, DREJ = -0.34; // cellen hælder lidt, så man ser, at den er en kugle og ikke en skive
+const PAKKEFART = [1.9, 3.3]; // enheder i sekundet = 0,8-1,4 µm/s, som i en levende celle (docs/fakta-liv/cellen.md)
 const ÅBN = 2.6; // sekunder om at åbne cellen
 const FARVE = {
   væske: 0x14606b, dyb: 0x062c3d, hinde: 0xff7f9c, hindeInde: 0xa83a5e, kerne: 0x8a4dff,
@@ -29,13 +35,23 @@ function lavTilfældig(frø) {
   return () => { f = (f * 16807) % 2147483647; return f / 2147483647; };
 }
 
+// Støjen: tilfældige tal i et gitter på 32 × 32 × 32, der gentager sig. Grafikkortet blander selv de otte nærmeste tal, så den koster ét opslag
+const GITTER = 32;
+function lavStøj() {
+  const tilfældig = lavTilfældig(29);
+  const t = new THREE.Data3DTexture(Uint8Array.from({ length: GITTER ** 3 }, () => Math.floor(tilfældig() * 256)), GITTER, GITTER, GITTER);
+  t.format = THREE.RedFormat;
+  t.minFilter = t.magFilter = THREE.LinearFilter;
+  t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping;
+  t.unpackAlignment = 1;
+  t.needsUpdate = true;
+  return t;
+}
 const GLSL_STØJ = /* glsl */ `
-  float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  uniform highp sampler3D uStoj;
   float stoj(vec3 x) {
     vec3 i = floor(x), f = fract(x);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
-      mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+    return texture(uStoj, (i + f * f * (3.0 - 2.0 * f) + 0.5) / ${GITTER.toFixed(1)}).r;
   }`;
 // Hinden bølger langsomt (den samme formel bruges af kanten)
 const GLSL_BØLGE = /* glsl */ `
@@ -71,7 +87,8 @@ const GLSL_FÆLLES = /* glsl */ `
     float d = dot(n, uLys);
     float lampe = max((d + 0.35) / 1.35, 0.0);
     float igennem = tynd * max((-d + 0.6) / 1.6, 0.0);
-    float kant = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+    float kant = 1.0 - max(dot(n, v), 0.0);
+    kant *= kant * kant;
     vec3 h = normalize(uLys + v);
     float glans = pow(max(dot(n, h), 0.0), 60.0) * 0.55 + pow(max(dot(n, h), 0.0), 12.0) * 0.10;
     vec3 himmel = mix(vec3(0.10, 0.16, 0.26), vec3(0.34, 0.46, 0.52), n.y * 0.5 + 0.5);
@@ -79,7 +96,17 @@ const GLSL_FÆLLES = /* glsl */ `
   }`;
 const SLUT = '#include <tonemapping_fragment>\n#include <colorspace_fragment>';
 
-export function lavCelleNy() {
+// Henter formerne og bygger cellen. Den svarer med en tegning som de andre i Liv ({ gruppe, radius, sætSynlighed, opdater … })
+export async function hentCelle() {
+  const mappe = 'billeder/liv/';
+  const [glb, pladser] = await Promise.all([
+    hentBlob(`${mappe}celle${LAV_KVALITET ? '-lille' : ''}.glb`).then((b) => b.arrayBuffer()).then((b) => new GLTFLoader().parseAsync(b, mappe)),
+    hentBlob(`${mappe}celle.json`).then((b) => b.text()).then(JSON.parse),
+  ]);
+  return lavCelle(glb, pladser);
+}
+
+function lavCelle(glb, pladser) {
   const g = new THREE.Group();
   const tilfældig = lavTilfældig(7);
   const iMellem = (a, b) => a + (b - a) * tilfældig();
@@ -90,11 +117,12 @@ export function lavCelleNy() {
   const U = { // fælles for alle materialerne
     uKam: { value: new THREE.Vector3(0, 0, 60) }, uSnit: { value: SNIT }, uOpacitet: { value: 1 }, uTid: { value: 0 },
     uVaeske: { value: lin(FARVE.væske) }, uDyb: { value: lin(FARVE.dyb) }, uTaethed: { value: 0.095 },
-    uLys: { value: new THREE.Vector3(-0.42, 0.68, 0.60).normalize() }, uPix: { value: 900 },
+    uLys: { value: new THREE.Vector3(-0.42, 0.68, 0.60).normalize() }, uPix: { value: 900 }, uStoj: { value: lavStøj() },
   };
   const mater = [];
   const materiale = (v, f, ekstra = {}, valg = {}) => {
-    const m = new THREE.ShaderMaterial({ uniforms: { ...U, ...ekstra }, vertexShader: v, fragmentShader: f, ...valg });
+    // Alt står i den gennemsigtige liste hele tiden og skifter kun blanding (sæt). Skiftede transparent, skulle hver shader laves to gange
+    const m = new THREE.ShaderMaterial({ uniforms: { ...U, ...ekstra }, vertexShader: v, fragmentShader: f, ...valg, transparent: true });
     m.userData.fast = !valg.transparent;
     mater.push(m);
     return m;
@@ -102,7 +130,8 @@ export function lavCelleNy() {
 
   // ---------- Formerne (Blender og kode) ----------
   // farve: ydersiden, inde: folderne (g i punktets farve), snitfarve: der, hvor formen er skåret over
-  const formMat = (farve, inde, snitfarve, { bagt = true, puls = 0 } = {}) => materiale(/* glsl */ `
+  // skåret: falsk til det, der ligger helt under snittet (det har hverken discard eller bagsider)
+  const formMat = (farve, inde, snitfarve, { bagt = true, puls = 0, skåret = true } = {}) => materiale(/* glsl */ `
       uniform float uTid;
       ${bagt ? 'attribute vec4 color;' : ''}
       varying vec3 vLok; varying vec3 vN; varying vec3 vAo;
@@ -122,20 +151,20 @@ export function lavCelleNy() {
       uniform vec3 uFarve; uniform vec3 uInde; uniform vec3 uSnitfarve;
       varying vec3 vAo;
       void main() {
-        snit();
+        ${skåret ? 'snit();' : ''}
         vec3 v = normalize(uKam - vLok);
         vec3 c;
-        if (gl_FrontFacing) {
+        if (${skåret ? 'gl_FrontFacing' : 'true'}) {
           c = belys(mix(uFarve, uInde, vAo.g), normalize(vN), v, clamp(vAo.r * 1.5, 0.0, 1.0), vAo.b);
           c = vaeske(c, vLok, v);
         } else c = uSnitfarve * 0.72; // skåret over: man ser ind i formen, og den tegnes som en flad snitflade
         gl_FragColor = vec4(c, uOpacitet);
         ${SLUT}
-      }`, { uFarve: { value: lin(farve) }, uInde: { value: lin(inde ?? farve) }, uSnitfarve: { value: lin(snitfarve) } }, { side: THREE.DoubleSide });
+      }`, { uFarve: { value: lin(farve) }, uInde: { value: lin(inde ?? farve) }, uSnitfarve: { value: lin(snitfarve) } }, { side: skåret ? THREE.DoubleSide : THREE.FrontSide });
   const netMat = formMat(FARVE.net, null, FARVE.netSnit);
   const golgiMat = formMat(FARVE.golgi, null, FARVE.golgiSnit);
   const mitoMat = formMat(FARVE.mito, FARVE.folder, FARVE.mitoSnit);
-  const beanMat = formMat(FARVE.mito, FARVE.folder, FARVE.mitoSnit, { puls: 0.12 });
+  const beanMat = formMat(FARVE.mito, FARVE.folder, FARVE.mitoSnit, { puls: 0.12, skåret: false });
 
   // ---------- Cellekernen: porer (ca. 2.000 på hele kuglen), DNA'et som en tåge og kernelegemet inde i den ----------
   const kerne = new THREE.Group();
@@ -192,12 +221,13 @@ export function lavCelleNy() {
         vec3 ind = normalize(-v - n * 0.55);
         vec3 p = n * ${R_KERNE.toFixed(1)};
         float sky = 0.0;
-        for (int i = 0; i < 4; i++) {
-          vec3 a = p + ind * (0.8 + 1.5 * float(i));
+        const int DYBDER = ${LAV_KVALITET ? 3 : 4};
+        for (int i = 0; i < DYBDER; i++) {
+          vec3 a = p + ind * (0.8 + ${LAV_KVALITET ? '2.0' : '1.5'} * float(i));
           float s = stoj(a * 0.85 + vec3(0.0, uTid * 0.03, 0.0)) * 0.65 + stoj(a * 2.1) * 0.35;
           sky += smoothstep(0.42, 0.72, s) * (1.0 - 0.2 * float(i));
         }
-        sky /= 2.8;
+        sky /= ${LAV_KVALITET ? '2.4' : '2.8'};
         vec3 inde = mix(uFarve * 0.10, uFarve * vec3(0.95, 0.72, 1.05) * 1.05, sky);
         // Kernelegemet
         vec3 oc = p - vec3(1.6, 1.2, 2.4);
@@ -219,7 +249,9 @@ export function lavCelleNy() {
         gl_FragColor = vec4(c, uOpacitet);
         ${SLUT}
       }`, { uFarve: { value: lin(FARVE.kerne) } });
-  kerne.add(new THREE.Mesh(new THREE.SphereGeometry(R_KERNE, LAV_KVALITET ? 56 : 88, LAV_KVALITET ? 40 : 64), kerneMat));
+  const kerneMesh = new THREE.Mesh(new THREE.SphereGeometry(R_KERNE, LAV_KVALITET ? 56 : 88, LAV_KVALITET ? 40 : 64), kerneMat);
+  kerneMesh.renderOrder = 1; // (det forreste tegnes først, så det bagved ikke bliver regnet)
+  kerne.add(kerneMesh);
   g.add(kerne);
 
   // ---------- Hinden: indersiden som en skål, ydersiden gennemsigtig og kanten med de to lag ----------
@@ -237,20 +269,31 @@ export function lavCelleNy() {
         vN = normalize(d - (t * (ha - h) + b * (hb - h)) / (0.02 * ${R.toFixed(1)}));
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }`;
-  const kugleGeo = new THREE.SphereGeometry(R, LAV_KVALITET ? 72 : 120, LAV_KVALITET ? 48 : 80);
-  const skål = new THREE.Mesh(kugleGeo, materiale(hindeV, /* glsl */ `
-      ${GLSL_FÆLLES}
+  // (kuglens pol vender op mod snittet, så rækkerne over snittet kan springes over)
+  const HB = LAV_KVALITET ? 72 : 120, HH = LAV_KVALITET ? 48 : 80;
+  const kugleGeo = new THREE.SphereGeometry(R, HB, HH).rotateX(Math.PI / 2);
+  function under(snit) {
+    let i = 0;
+    while (i < HH && Math.cos(((i + 1) / HH) * Math.PI) * (R - 0.8) > snit) i++;
+    kugleGeo.setDrawRange(i ? (HB * 3) + (i - 1) * HB * 6 : 0, Infinity);
+  }
+  // Den er stor og jævn, så lyset og væsken regnes i punkterne: farven = uFarve * mønster * vGang + vPlus
+  const skål = new THREE.Mesh(kugleGeo, materiale(hindeV.replace('varying vec3 vLok; varying vec3 vN;', `${GLSL_FÆLLES}\nuniform vec3 uFarve; varying vec3 vGang; varying vec3 vPlus;`)
+    .replace(/}\s*$/, `  vec3 v = normalize(uKam - vLok);
+        vec3 nul = belys(vec3(0.0), -vN, v, 0.8, 0.5);
+        vPlus = vaeske(nul, vLok, v);
+        vGang = vaeske(belys(vec3(1.0), -vN, v, 0.8, 0.5), vLok, v) - vPlus;
+      }`).replace('void snit() { if (vLok.z > uSnit) discard; }', ''), /* glsl */ `
       ${GLSL_STØJ}
-      uniform vec3 uFarve;
+      uniform vec3 uFarve; uniform float uSnit; uniform float uOpacitet;
+      varying vec3 vLok; varying vec3 vGang; varying vec3 vPlus;
       void main() {
-        snit();
-        vec3 v = normalize(uKam - vLok);
-        vec3 n = -normalize(vN);
+        if (vLok.z > uSnit) discard;
         float s = stoj(vLok * 1.1) * 0.6 + stoj(vLok * 3.7) * 0.4;
-        vec3 c = belys(uFarve * (0.55 + 0.75 * s), n, v, 0.8, 0.5);
-        gl_FragColor = vec4(vaeske(c, vLok, v), uOpacitet);
+        gl_FragColor = vec4(uFarve * (0.55 + 0.75 * s) * vGang + vPlus, uOpacitet);
         ${SLUT}
       }`, { uFarve: { value: lin(FARVE.hindeInde) } }, { side: THREE.BackSide }));
+  skål.renderOrder = 4;
   g.add(skål);
   const ydre = new THREE.Mesh(kugleGeo, materiale(hindeV, /* glsl */ `
       ${GLSL_FÆLLES}
@@ -273,7 +316,7 @@ export function lavCelleNy() {
         gl_FragColor = vec4(c, clamp(0.16 + 0.72 * kant + 0.10 * s + glimt, 0.0, 1.0) * uOpacitet);
         ${SLUT}
       }`, { uFarve: { value: lin(FARVE.hinde) }, uAaben: { value: 0 } }, { transparent: true, depthWrite: false }));
-  ydre.renderOrder = 5;
+  ydre.renderOrder = 6;
   g.add(ydre);
   // Kanten: et bånd i snittets plan, 0,55 bredt
   const N_K = LAV_KVALITET ? 180 : 320;
@@ -305,6 +348,7 @@ export function lavCelleNy() {
         gl_FragColor = vec4(mix(uFarve * 0.42, uFarve * 1.05 + 0.10, to), uOpacitet);
         ${SLUT}
       }`, { uFarve: { value: lin(0xff9db2) } }, { side: THREE.DoubleSide }));
+  kant.renderOrder = 3;
   g.add(kant);
 
   // ---------- De tynde rør (netværket ude i cellen), trådene og pakkerne ----------
@@ -347,7 +391,9 @@ export function lavCelleNy() {
     const nære = knuder.map((b, j) => [a.distanceTo(b), j]).filter(([d, j]) => j > i && d < 3.5).sort((x, y) => x[0] - y[0]).slice(0, 3);
     for (const [, j] of nære) net.push(new THREE.QuadraticBezierCurve3(a, a.clone().lerp(knuder[j], 0.5).addScaledVector(retning(), 0.75), knuder[j]));
   });
-  g.add(new THREE.Mesh(rør(net, 0.17, LAV_KVALITET ? 5 : 6, LAV_KVALITET ? 5 : 7), formMat(FARVE.rør, null, FARVE.netSnit, { bagt: false })));
+  const rørnet = new THREE.Mesh(rør(net, 0.17, LAV_KVALITET ? 5 : 6, LAV_KVALITET ? 5 : 7), formMat(FARVE.rør, null, FARVE.netSnit, { bagt: false }));
+  const læg = (m, orden = 2) => { m.renderOrder = orden; g.add(m); return m; };
+  læg(rørnet);
   const centrum = new THREE.Vector3(3.6, 7.6, 1.2);
   const tråde = [];
   for (let i = 0; i < 400 && tråde.length < (LAV_KVALITET ? 26 : 42); i++) {
@@ -359,20 +405,21 @@ export function lavCelleNy() {
     midt.z = Math.min(midt.z, SNIT - 0.6);
     tråde.push(new THREE.QuadraticBezierCurve3(centrum, midt, slut));
   }
-  g.add(new THREE.Mesh(rør(tråde, 0.04, 4, 14), formMat(FARVE.tråd, null, FARVE.tråd, { bagt: false })));
+  læg(new THREE.Mesh(rør(tråde, 0.04, 4, 14), formMat(FARVE.tråd, null, FARVE.tråd, { bagt: false, skåret: false })));
 
   const kugle = new THREE.IcosahedronGeometry(1, LAV_KVALITET ? 2 : 3);
+  const lilleKugle = new THREE.IcosahedronGeometry(1, LAV_KVALITET ? 1 : 2); // (pakkerne er kun 4-8 pixel brede)
   const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), s3 = new THREE.Vector3();
-  function kugler(steder, mat) {
-    const m = new THREE.InstancedMesh(kugle, mat, steder.length);
+  function kugler(steder, mat, form = kugle) {
+    const m = new THREE.InstancedMesh(form, mat, steder.length);
     steder.forEach(([p, r], i) => m.setMatrixAt(i, m4.compose(p, q0, s3.setScalar(r))));
     m.frustumCulled = false;
-    g.add(m);
-    return m;
+    return læg(m);
   }
   // Pakkerne går ud ad trådene fra Golgi, og lysosomerne (affald og genbrug) ligger spredt
-  const pakker = Array.from({ length: LAV_KVALITET ? 34 : 60 }, () => ({ k: tråde[Math.floor(tilfældig() * tråde.length)], t: tilfældig(), v: iMellem(0.02, 0.05) * (tilfældig() < 0.75 ? 1 : -1), r: iMellem(0.17, 0.30) }));
-  const pakkeMesh = kugler(pakker.map((p) => [p.k.getPoint(p.t), p.r]), formMat(FARVE.pakke, null, 0xfff3c4, { bagt: false }));
+  const pakker = Array.from({ length: LAV_KVALITET ? 34 : 60 }, () => ({ k: tråde[Math.floor(tilfældig() * tråde.length)], t: tilfældig(), v: iMellem(...PAKKEFART) * (tilfældig() < 0.75 ? 1 : -1), r: iMellem(0.17, 0.30) }));
+  for (const p of pakker) p.v /= p.k.getLength(); // (fra enheder i sekundet til andel af tråden)
+  const pakkeMesh = kugler(pakker.map((p) => [p.k.getPoint(p.t), p.r]), formMat(FARVE.pakke, null, 0xfff3c4, { bagt: false, skåret: false }), lilleKugle);
   const lyso = [];
   for (let i = 0; i < 900 && lyso.length < 17; i++) {
     const p = retning().multiplyScalar(iMellem(9, 18));
@@ -382,32 +429,32 @@ export function lavCelleNy() {
   kugler(lyso, formMat(FARVE.lyso, null, 0xd8ffb0, { bagt: false, puls: 0.15 }));
 
   // ---------- Ribosomerne: små kugler, tegnet som punkter ----------
+  // (væsken regnes pr. punkt og ikke pr. pixel, og punkter over snittet flyttes ud af billedet)
   const punktMat = materiale(/* glsl */ `
+      ${GLSL_FÆLLES}
       attribute float r;
-      uniform float uPix; uniform float uTid;
-      varying vec3 vLok; varying vec3 vN; varying float vLille;
+      uniform float uPix; uniform float uTid; uniform vec3 uFarve;
+      varying float vLille; varying vec3 vFarve; varying vec3 vTone;
       void main() {
         float ryst = step(0.0, -r);
         vec3 p = position + ryst * 0.10 * vec3(sin(uTid * 1.9 + position.y * 9.0), sin(uTid * 1.6 + position.z * 8.0), sin(uTid * 1.7 + position.x * 7.0));
-        vLok = p; vN = vec3(0.0);
+        vec3 v = normalize(uKam - p);
+        vTone = vaeske(vec3(0.0), p, v);
+        vFarve = vaeske(uFarve, p, v) - vTone;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * mv;
+        gl_Position = p.z > uSnit ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * mv;
         float px = 2.0 * abs(r) * uPix / -mv.z;
         vLille = min(px / 1.6, 1.0);
         gl_PointSize = max(px, 1.6);
-      }`, /* glsl */ `
-      ${GLSL_FÆLLES}
-      uniform vec3 uFarve;
-      varying float vLille;
+      }`.replace('void snit() { if (vLok.z > uSnit) discard; }', '').replace(/varying vec3 v(Lok|N);/g, ''), /* glsl */ `
+      uniform float uOpacitet;
+      varying float vLille; varying vec3 vFarve; varying vec3 vTone;
       void main() {
-        snit();
         vec2 q = gl_PointCoord * 2.0 - 1.0;
-        q.y = -q.y;
         float k = dot(q, q);
-        if (k > 1.0) discard;
-        vec3 v = normalize(uKam - vLok);
-        float lys = 0.45 + 0.75 * max(dot(vec3(q, sqrt(1.0 - k)), uLys), 0.0);
-        gl_FragColor = vec4(vaeske(uFarve * lys, vLok, v), vLille * uOpacitet);
+        // Lyset kommer fra øverst til venstre, som på resten
+        float lys = 0.45 + 0.75 * max(dot(vec3(q.x, -q.y, sqrt(max(1.0 - k, 0.0))), vec3(-0.42, 0.68, 0.60)), 0.0);
+        gl_FragColor = vec4(vFarve * lys + vTone, step(k, 1.0) * vLille * uOpacitet);
         ${SLUT}
       }`, { uFarve: { value: lin(FARVE.ribosom) } }, { transparent: true, depthWrite: false });
   function punkter(steder) {
@@ -416,8 +463,7 @@ export function lavCelleNy() {
     geo.setAttribute('r', new THREE.Float32BufferAttribute(steder.map(([, r]) => r), 1));
     const m = new THREE.Points(geo, punktMat);
     m.frustumCulled = false;
-    m.renderOrder = 2;
-    g.add(m);
+    læg(m, 5);
   }
   const frie = [];
   for (let i = 0; i < 20000 && frie.length < (LAV_KVALITET ? 1500 : 3600); i++) {
@@ -428,9 +474,10 @@ export function lavCelleNy() {
 
   // ---------- Baggrunden: væsken uden om cellen med naboceller, der er ude af fokus (i stedet for stjernehimlen) ----------
   // Den tegnes én gang til et lille billede (den er sløret alligevel). Regnet i hver pixel var den det dyreste i hele scenen
-  const bagBillede = new THREE.WebGLRenderTarget(1024, 512, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping });
+  const bagBillede = new THREE.WebGLRenderTarget(512, 256, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping });
   const mal = new FullScreenQuad(new THREE.ShaderMaterial({
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    uniforms: { uStoj: U.uStoj },
     fragmentShader: /* glsl */ `
       ${GLSL_STØJ}
       varying vec2 vUv;
@@ -463,114 +510,162 @@ export function lavCelleNy() {
     mal.material.dispose();
     mal.dispose();
   }
-  const bag = new THREE.Mesh(new THREE.SphereGeometry(500, 48, 32), new THREE.ShaderMaterial({
+  const bag = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 24), new THREE.ShaderMaterial({
     uniforms: { uOpacitet: U.uOpacitet, uBillede: { value: bagBillede.texture } },
-    vertexShader: 'varying vec3 vR; void main() { vR = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv + vec2(0.25, 0.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: /* glsl */ `
       uniform float uOpacitet; uniform sampler2D uBillede;
-      varying vec3 vR;
+      varying vec2 vUv;
       void main() {
-        vec3 d = normalize(vR);
-        vec2 uv = vec2(atan(d.x, d.z) / 6.28318531 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5);
-        gl_FragColor = vec4(textureLod(uBillede, uv, 0.0).rgb, uOpacitet);
+        gl_FragColor = vec4(textureLod(uBillede, vUv, 0.0).rgb, uOpacitet);
         ${SLUT}
       }`,
-    side: THREE.BackSide, depthFunc: THREE.AlwaysDepth, // (dybden skrives, så stjernerne bagved ikke tegnes)
+    transparent: true, side: THREE.BackSide,
   }));
-  bag.renderOrder = -10;
   bag.frustumCulled = false;
   mater.push(bag.material);
   bag.material.userData.fast = true;
   const ude = new THREE.Group();
   ude.add(g, bag);
 
-  // ---------- Hent formerne ----------
-  const tilstand = { klar: false, åbnet: 0, trekanter: 0 };
-  const mappe = 'billeder/liv/';
-  Promise.all([
-    new GLTFLoader().loadAsync(`${mappe}celle${LAV_KVALITET ? '-lille' : ''}.glb`),
-    fetch(`${mappe}celle.json`).then((s) => s.json()),
-  ]).then(([glb, pladser]) => {
-    const form = {};
-    glb.scene.updateMatrixWorld(true);
-    glb.scene.traverse((o) => {
-      if (!o.isMesh) return;
-      // Punkterne er pakket i 16 bit: gør dem til kommatal, før de flyttes på plads
-      const kilde = o.geometry.attributes.position, pos = new Float32Array(kilde.count * 3), p = new THREE.Vector3();
-      for (let i = 0; i < kilde.count; i++) p.fromBufferAttribute(kilde, i).applyMatrix4(o.matrixWorld).toArray(pos, i * 3);
-      o.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      o.geometry.boundingBox = o.geometry.boundingSphere = null;
-      form[o.name.replace(/-?lille$/, '')] = o.geometry;
-    });
-    g.add(new THREE.Mesh(form.net, netMat), new THREE.Mesh(form.golgi, golgiMat));
-    for (const navn of ['mito0', 'mito1', 'mito2', 'bean0', 'bean1']) {
-      const steder = pladser.mito.filter((x) => x[0] === navn);
-      if (!steder.length) continue;
-      const m = new THREE.InstancedMesh(form[navn], navn.startsWith('mito') ? mitoMat : beanMat, steder.length);
-      steder.forEach(([, x, y, z, a, b, c, d, s], i) => m.setMatrixAt(i, m4.compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(a, b, c, d), s3.setScalar(s))));
-      m.frustumCulled = false;
-      g.add(m);
+  // ---------- Formerne fra Blender på plads ----------
+  const form = {};
+  glb.scene.updateMatrixWorld(true);
+  glb.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    // Punkterne er pakket i 16 bit: gør dem til kommatal, før de flyttes på plads
+    const kilde = o.geometry.attributes.position, pos = new Float32Array(kilde.count * 3), p = new THREE.Vector3();
+    for (let i = 0; i < kilde.count; i++) p.fromBufferAttribute(kilde, i).applyMatrix4(o.matrixWorld).toArray(pos, i * 3);
+    o.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    o.geometry.boundingBox = o.geometry.boundingSphere = null;
+    form[o.name.replace(/-?lille$/, '')] = o.geometry;
+  });
+  // Trekanter, der ligger helt over snittet på alle pladserne, flyttes sidst i listen, så de kan springes over, når cellen er åben
+  const beskårne = [];
+  function beskær(geo, steder = [new THREE.Matrix4()]) {
+    const pos = geo.attributes.position, ix = geo.index.array, under = new Uint8Array(pos.count), først = [], sidst = [];
+    for (const { elements: e } of steder) {
+      for (let i = 0; i < pos.count; i++) if (e[2] * pos.getX(i) + e[6] * pos.getY(i) + e[10] * pos.getZ(i) + e[14] < SNIT + 0.02) under[i] = 1;
     }
-    // Ribosomerne på netværket: tilfældige punkter på overfladen
-    const pos = form.net.attributes.position, nor = form.net.attributes.normal, faste = [];
-    for (let i = 0; i < (LAV_KVALITET ? 1800 : 4200); i++) {
-      const k = Math.floor(tilfældig() * pos.count);
-      const n = new THREE.Vector3().fromBufferAttribute(nor, k);
-      faste.push([new THREE.Vector3().fromBufferAttribute(pos, k).addScaledVector(n, 0.05), 0.085]);
-    }
-    punkter(faste);
-    sæt(sidst);
-    tilstand.klar = true;
-  }).catch((fejl) => console.warn('Skitsen af cellen kunne ikke hentes:', fejl));
-
-  let sidst = 0;
-  function sæt(a) {
-    sidst = a;
-    if (a <= 0.005) tilstand.åbnet = ROLIG ? 1 : 0; // næste gang åbner den sig igen
-    ude.visible = a > 0.005;
-    U.uOpacitet.value = a;
-    for (const m of mater) if (m.userData.fast) m.transparent = a < 0.995;
+    for (let i = 0; i < ix.length; i += 3) (under[ix[i]] || under[ix[i + 1]] || under[ix[i + 2]] ? først : sidst).push(ix[i], ix[i + 1], ix[i + 2]);
+    geo.setIndex([...først, ...sidst]);
+    beskårne.push([geo, først.length]);
   }
-  // Cellen vender åbningen mod kameraet, når den kommer frem, og svajer lidt. Man kan selv gå rundt om den
-  let vender = false;
-  g.onBeforeRender = () => {};
-  kerne.children[0].onBeforeRender = (renderer, _s, kamera) => {
+  beskær(rørnet.geometry);
+  beskær(form.net);
+  beskær(form.golgi);
+  const former = [['kerne', kerneMesh], ['net', rørnet], ['net', læg(new THREE.Mesh(form.net, netMat))], ['golgi', læg(new THREE.Mesh(form.golgi, golgiMat))]]; // (til tryk)
+  for (const navn of ['mito0', 'mito1', 'mito2', 'bean0', 'bean1']) {
+    const steder = pladser.mito.filter((x) => x[0] === navn).map(([, x, y, z, a, b, c, d, s]) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(a, b, c, d), s3.setScalar(s)));
+    if (!steder.length) continue;
+    const åben = navn.startsWith('mito');
+    if (åben) beskær(form[navn], steder);
+    const m = new THREE.InstancedMesh(form[navn], åben ? mitoMat : beanMat, steder.length);
+    steder.forEach((sted, i) => m.setMatrixAt(i, sted));
+    m.frustumCulled = false;
+    former.push(['mito', læg(m)]);
+  }
+  // Ribosomerne på netværket: tilfældige punkter på overfladen
+  const nPos = form.net.attributes.position, nNor = form.net.attributes.normal, faste = [];
+  for (let i = 0; i < (LAV_KVALITET ? 1800 : 4200); i++) {
+    const k = Math.floor(tilfældig() * nPos.count);
+    const n = new THREE.Vector3().fromBufferAttribute(nNor, k);
+    faste.push([new THREE.Vector3().fromBufferAttribute(nPos, k).addScaledVector(n, 0.05), 0.085]);
+  }
+  punkter(faste);
+
+  // ---------- Synligheden, snittet og bevægelsen ----------
+  let åbnet = 0, hold = false; // åbnet: 0 er hel, 1 er åben. hold: bliv stående (til billeder)
+  let grund = null; // den vej, cellen vender: mod kameraet, da den kom frem
+  let beskåret = null;
+  function snitVed(t) {
+    const blød = t * t * (3 - 2 * t);
+    U.uSnit.value = R + 1 + (SNIT - R - 1) * blød;
+    ydre.material.uniforms.uAaben.value = t > 0 && t < 1 ? Math.min(1, (1 - t) * 4) : 0;
+    kant.visible = blød > 0.12;
+    under(U.uSnit.value);
+    if (beskåret !== t >= 1) {
+      beskåret = t >= 1;
+      for (const [geo, antal] of beskårne) geo.setDrawRange(0, beskåret ? antal : Infinity);
+    }
+  }
+  snitVed(0);
+  const størrelse = new THREE.Vector2(), sted = new THREE.Vector3();
+  kerneMesh.onBeforeRender = (renderer, _s, kamera) => {
     U.uKam.value.copy(kamera.position);
     g.worldToLocal(U.uKam.value);
-    U.uPix.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)));
+    U.uPix.value = renderer.getDrawingBufferSize(størrelse).y / (2 * Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)));
   };
   const q1 = new THREE.Quaternion();
-  const lys = new THREE.Vector3();
+  const pakkeSted = (p, ud) => p.k.getPoint(p.t, ud);
+
+  // ---------- Det, man trykker på ----------
+  const kaster = new THREE.Raycaster(), invers = new THREE.Matrix4(), lokal = new THREE.Ray(), tV = new THREE.Vector3();
+  const synligt = (p) => p.z <= U.uSnit.value + 0.02;
+  // Tingen ved en stråle (i verdens koordinater): { id, punkt(v) }, hvor punkt giver stedet nu. finger: så mange pixel må man ramme ved siden af
+  function ved(stråle, finger = 4) {
+    g.updateWorldMatrix(true, true);
+    lokal.copy(stråle).applyMatrix4(invers.copy(g.matrixWorld).invert());
+    const prPixel = (2 * Math.tan(THREE.MathUtils.degToRad(verden.kamera.fov / 2))) / innerHeight; // (en pixels bredde i afstanden 1)
+    let ramt = null, nær = null;
+    const prøv = (id, d, punkt) => { if (!ramt || d < ramt.d) ramt = { id, d, punkt }; };
+    const fast = (p) => { const q = p.clone(); return (v) => g.localToWorld(v.copy(q)); };
+    kaster.ray.copy(stråle);
+    for (const [id, m] of former) {
+      const h = kaster.intersectObject(m, false).find((x) => id === 'kerne' || synligt(g.worldToLocal(tV.copy(x.point))));
+      if (h) prøv(id, h.distance, fast(g.worldToLocal(h.point)));
+    }
+    // De små ting: rammer man dem ikke helt, gælder den nærmeste, hvis fingeren ikke er på noget andet
+    const små = (id, p, r, luft, punkt) => {
+      const d = lokal.direction.dot(tV.subVectors(p, lokal.origin)), ved = lokal.distanceToPoint(p);
+      if (d < 0 || !synligt(p)) return;
+      if (ved < r) prøv(id, d, punkt ?? fast(p));
+      else if (ved - r < luft * d * prPixel && (!nær || ved - r < nær.ved)) nær = { id, d, ved: ved - r, punkt: punkt ?? fast(p) };
+    };
+    for (const [p, r] of lyso) små('lysosom', p, r, finger);
+    for (const p of pakker) små('pakke', pakkeSted(p, sted), Math.max(p.r, finger * 0.5 * 60 * prPixel), finger, (v) => g.localToWorld(pakkeSted(p, v)));
+    if (!ramt) for (const [p] of frie) små('ribosom', p, 0.09, finger * 0.4);
+    if (ramt || nær) return ramt ?? nær;
+    // Hinden: ind gennem hullet rammer man indersiden, ellers ydersiden
+    const b = lokal.origin.dot(lokal.direction), under0 = b * b - lokal.origin.lengthSq() + R * R;
+    if (under0 < 0) return null;
+    for (const t of [-b - Math.sqrt(under0), -b + Math.sqrt(under0)]) if (synligt(lokal.at(t, tV))) return { id: 'hinde', d: t, punkt: fast(tV) };
+    return null;
+  }
+
   return {
     gruppe: ude, radius: R, mål: kerne, målRadius: R_KERNE,
     sætSynlighed(a) {
-      if (sidst <= 0.005 && a > 0.005) vender = true;
-      sæt(a);
+      if (a <= 0.005) grund = null;
+      ude.visible = a > 0.005;
+      U.uOpacitet.value = a;
+      const hel = a >= 0.995;
+      for (const m of mater) if (m.userData.fast) m.blending = hel ? THREE.NoBlending : THREE.NormalBlending;
+      // Mens cellen toner, ligger væsken over stjernerne og bag cellen. Når den er helt fremme, tegnes væsken efter cellen, kun hvor den ses,
+      // og stjernehimlen bagved er slukket
+      bag.renderOrder = hel ? 4.5 : 0.5;
+      visHimmel(!hel);
     },
     opdater(dt) {
       const tid = (U.uTid.value += dt);
-      if (vender) {
-        vender = false;
-        const k = verden.kamera.position;
-        g.userData.grund = Math.atan2(k.x, k.z);
-      }
-      g.rotation.set(HÆLD, (g.userData.grund ?? 0) + DREJ + 0.16 * Math.sin(tid * 0.16), 0, 'YXZ');
+      // Cellen vender åbningen mod kameraet, når den kommer frem, og svajer lidt. Man kan selv gå rundt om den
+      grund ??= Math.atan2(verden.kamera.position.x, verden.kamera.position.z);
+      g.rotation.set(HÆLD, grund + DREJ + 0.16 * Math.sin(tid * 0.16), 0, 'YXZ');
       g.updateMatrixWorld();
       // Lyset kommer altid fra øverst til venstre for den, der ser
-      U.uLys.value.copy(lys.set(-0.42, 0.68, 0.60).normalize().applyQuaternion(verden.kamera.quaternion).applyQuaternion(q1.setFromRotationMatrix(g.matrixWorld).invert()));
-      if (tilstand.klar && !tilstand.hold) tilstand.åbnet = Math.min(1, tilstand.åbnet + dt / ÅBN);
-      const t = tilstand.åbnet, blød = t * t * (3 - 2 * t);
-      U.uSnit.value = R + 1 + (SNIT - R - 1) * blød;
-      ydre.material.uniforms.uAaben.value = t > 0 && t < 1 ? Math.min(1, (1 - t) * 4) : 0;
-      kant.visible = blød > 0.12;
+      U.uLys.value.set(-0.42, 0.68, 0.60).normalize().applyQuaternion(verden.kamera.quaternion).applyQuaternion(q1.setFromRotationMatrix(g.matrixWorld).invert());
+      if (!hold) åbnet = ROLIG ? 1 : Math.min(1, åbnet + dt / ÅBN);
+      snitVed(åbnet);
       pakker.forEach((p, i) => {
         p.t = (p.t + p.v * dt + 1) % 1;
-        pakkeMesh.setMatrixAt(i, m4.compose(p.k.getPoint(p.t, s3), q0, new THREE.Vector3().setScalar(p.r)));
+        pakkeMesh.setMatrixAt(i, m4.compose(pakkeSted(p, sted), q0, s3.setScalar(p.r)));
       });
       pakkeMesh.instanceMatrix.needsUpdate = true;
     },
-    tilstand: () => ({ ...tilstand }),
-    åbn: (t, hold = false) => { tilstand.åbnet = t; tilstand.hold = hold; }, // (hold: bliv stående, til billeder)
-    U, dele: { g, bag, kerne, ydre, skål },
+    åbn(t, bliv = false) { åbnet = t; hold = bliv; },
+    ved,
+    åbnet: () => åbnet,
+    tid: () => U.uTid.value,
+    dele: { g, pakker, former },
   };
 }

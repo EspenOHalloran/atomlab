@@ -1084,6 +1084,10 @@ button { font: inherit; color: inherit; }
 .liv-farver li { display: flex; align-items: center; gap: 5px; font-weight: 700; }
 .liv-farver[hidden] { display: none; }
 #livVindue:has(.undertekst) .liv-farver { display: none; }
+.liv-navn { position: absolute; z-index: 3; width: max-content; max-width: min(250px, calc(100% - 12px)); transform: translateX(-50%); padding: 7px 11px; border-radius: 11px; border: 1px solid rgba(95, 227, 255, 0.45); background: rgba(8, 12, 28, 0.86); color: var(--tekst); font-size: 14px; line-height: 1.35; pointer-events: none; }
+.liv-navn strong { display: block; color: #dff7ff; font-size: 15px; }
+.liv-navn-prik { position: absolute; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 8px rgba(8, 12, 28, 0.8); pointer-events: none; }
+.liv-navn[hidden], .liv-navn-prik[hidden] { display: none; }
 /* Liv L2: fra opskrift til protein */
 .liv-protein { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
 .liv-protein .panel-overskrift { margin: 0; }

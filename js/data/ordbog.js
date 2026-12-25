@@ -308,6 +308,28 @@ export const ORDBOG = [
     former: ['hinde', 'hinden', 'hinder', 'hinderne'],
     tekst: 'Et tyndt lag af fedtstof om en celle. Det holder det indre samlet og styrer, hvad der kommer ind og ud. Nogle fedtstoffer laver helt af sig selv små bobler med sådan et lag om, når de kommer i vand.',
   },
+  // Liv, den nye celle (25. december 2026). Kilder: docs/fakta-liv/cellen.md (OpenStax Biology 4.3 og 4.4). "ER" står ikke i former, for "er" er
+  // også et almindeligt ord
+  {
+    id: 'mitokondrie', ord: 'Mitokondrie',
+    former: ['mitokondrie', 'mitokondriet', 'mitokondrien', 'mitokondrier', 'mitokondrierne'],
+    tekst: 'Cellens kraftværk. Her får cellen energi ud af maden ved hjælp af ilt. Der er to hinder om, og den inderste er foldet, så der er plads til mere. Mitokondrier har deres eget lille stykke DNA.',
+  },
+  {
+    id: 'endoplasmatisk-reticulum', ord: 'ER (endoplasmatisk reticulum)',
+    former: ['endoplasmatisk reticulum', 'endoplasmatiske reticulum'],
+    tekst: 'Et stort netværk af hinder, der hænger sammen med cellekernens hinde. Nogle steder sidder der mange ribosomer på det, og de bygger proteiner. Andre steder bliver der lavet fedtstoffer.',
+  },
+  {
+    id: 'golgi', ord: 'Golgi (golgiapparatet)',
+    former: ['golgi', 'golgiapparat', 'golgiapparatet'],
+    tekst: 'Cellens pakkeri: en stak flade sække af hinde. Her bliver proteiner og fedtstoffer gjort færdige, sorteret og sendt videre i små bobler. Det er opkaldt efter italieneren Camillo Golgi, der så det i 1898.',
+  },
+  {
+    id: 'lysosom', ord: 'Lysosom',
+    former: ['lysosom', 'lysosomet', 'lysosomer', 'lysosomerne'],
+    tekst: 'En lille boble i cellen med enzymer, der klipper gamle dele og affald i stykker, så byggestenene kan bruges igen. Nogle celler bruger dem også til at ødelægge bakterier, de har spist.',
+  },
   {
     id: 'enzym', ord: 'Enzym',
     former: ['enzym', 'enzymet', 'enzymer', 'enzymerne'],

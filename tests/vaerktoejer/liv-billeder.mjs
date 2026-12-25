@@ -1,6 +1,6 @@
 // Billeder af alle skærme i Liv og Begyndelsen, sat sammen på ark af tests/vaerktoejer/ark.py eller set enkeltvis (docs/review-liv.md).
 // Brug: node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [celle kerne …]   (tests/billeder/liv, JPG)
-// UDEN_UI=1 skjuler panelerne. NY=1 tager cellen fra skitsen (?celle=ny). EFTER=navn sætter et ord bag på filens navn.
+// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). EFTER=navn sætter et ord bag på filens navn.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('liv');
 const STØRRELSER = {
@@ -14,6 +14,8 @@ const STØRRELSER = {
 const L = (kode, vent = 2500, del = 'liv') => ({ del, kode, vent });
 const SCENER = {
   celle: L('T.liv.gåTil("celle")'),
+  // celle-<ting>: et tryk på tingen, så dens navn står der (js/data/liv/cellen.js)
+  ...Object.fromEntries(['mito', 'net', 'golgi', 'kerne', 'pakke', 'lysosom', 'ribosom', 'hinde'].map((id) => [`celle-${id}`, { ...L('T.liv.celleÅbn(1, true)', 700), tryk: `return T.liv.cellePunkt("${id}")`, bagefter: '' }])),
   kerne: L('T.liv.gåTil("kerne")'),
   kromosom: L('T.liv.gåTil("kromosom")'),
   stige: L('T.liv.gåTil("stige")'),
@@ -47,9 +49,9 @@ async function tag(navn) {
   p.setDefaultTimeout(90000);
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('willReadFrequently')) console.log(navn, m.type(), m.text().slice(0, 600)); });
-  await p.goto(`${ADRESSE}/?test${process.env.NY ? '&celle=ny' : ''}#${S.del}`);
+  await p.goto(`${ADRESSE}/?test${process.env.GAMMEL ? '&celle=gammel' : ''}#${S.del}`);
   await p.waitForFunction((d) => { const t = globalThis.atomlabTest?.[d]; return t && (d === 'liv' ? t.aktiv() : t.opdateres()); }, S.del, { polling: 200 });
-  if (process.env.NY && navn === 'celle') await p.waitForFunction(() => atomlabTest.liv.nyCelle?.()?.klar, null, { polling: 200 });
+  if (navn.startsWith('celle')) await p.waitForFunction(() => atomlabTest.liv.celleKlar(), null, { polling: 200 });
   if (process.env.UDEN_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.waitForTimeout(1500);
   await p.evaluate((kode) => { const T = atomlabTest; return new Function('T', kode)(T); }, S.kode); // eslint-disable-line no-new-func
@@ -61,7 +63,7 @@ async function tag(navn) {
     await p.evaluate((kode) => new Function('T', kode)(atomlabTest), S.bagefter);
     await p.waitForTimeout(1500);
   }
-  // GO: kode, der køres til sidst (fx "atomlabTest.liv.nyCelle().åbn(0.4)"). DREJ=vinkel,op flytter kameraet rundt om cellen, TAET ganger afstanden
+  // GO: kode, der køres til sidst (fx "atomlabTest.liv.celleÅbn(0.4, true)"). DREJ=vinkel,op flytter kameraet rundt om cellen, TAET ganger afstanden
   if (process.env.GO) await p.evaluate(process.env.GO);
   if (process.env.DREJ || process.env.TAET) {
     await p.evaluate(async ([drej, tæt]) => {
