@@ -5,7 +5,7 @@
 ## Prompt (kopiér)
 > Navngiv chatten "Forløb · Introturen: lyde og musik 4". Fortsæt på grenen `claude/introtur-lyd`, og merge `origin/main` ind. Læs `docs/prompt-introtur-lyd-4.md` og afsnittet "Lyden" i `docs/kode/introtur.md`. Brugeren har valgt sammenstødet: **[navnet, og om det skal være kraftigere eller svagere]**. Gør de tre ting i prompten, og merge så med `/faerdig`.
 
-**Status 25. december 2026:** Punkt 1 (Glasset) og punkt 2 (licensen er bekræftet) er lavet. Punkt 3 venter på, at brugeren har hørt hele turen (LINKET).
+**Status 25. december 2026:** Punkt 1 (Glasset) og punkt 2 (licensen er bekræftet) er lavet. Punkt 3 venter på, at brugeren har hørt hele turen (https://claude.ai/artifact/MVXhhPSJytDvTMqqWhFs3b).
 
 ## Det, der mangler
 1. **Sammenstødet.** Er det Gongen, så spring dette over. Ellers: Hent VCSL ([KILDER.md](../lyd/introtur/KILDER.md)), kør `lav_filer.py <arbejdsmappe> <VCSL> <bud> kun`, og gør som i "Skift sammenstødet" i `docs/kode/introtur.md`. Kraftigere eller svagere er kun tallet `dB`.
