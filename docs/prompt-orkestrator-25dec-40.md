@@ -13,7 +13,7 @@ Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Brugeren vil have ét spørgsmål ad gangen,** med en anbefaling.
 
 ## Kører
-- **Lyden:** "Forløb · Introturen: lyde og musik 4", session_01VDmQuAok2Pixak7q23zRfY, `claude/introtur-lyd`. Bygger Glasset ind, tjekker Tjajkovskijs licens og laver en prøve af hele turen med lyd. **Merges først, når brugeren har hørt den og sagt ja.** Spørg derefter, ét ad gangen: styrken, svage lyde i de stille scener (er med nu, anbefalet ja) og en lydknap, mens turen kører (anbefalet ja, ikke bygget).
+- **Lyden:** "Forløb · Introturen: lyde og musik 4", session_01VDmQuAok2Pixak7q23zRfY, `claude/introtur-lyd`. Bygger Glasset ind, tjekker Tjajkovskijs licens og laver en prøve af hele turen med lyd. **Go til merge fra brugeren** ("Ja, merge lyden når testene er bestået"), som den er: styrken og de svage lyde i de stille scener bliver. Når den er merget: arkivér sessionen, og start byggeriet af skilte og skrift med det samme (punkt 3 nedenfor). Stadig ubesvaret: en lydknap, mens turen kører (anbefalet ja, ikke bygget).
 - **Docken:** "Menuen · Stillere dock, trin 2", session_01VDmQu7woNeNP74wFGNDvb3, `claude/dock-stille`. Merger selv.
 - **Teksterne er færdige som skitse** (`claude/introtur-tekster`, sessionen er arkiveret): skilte, tre skrifter og reviewet af historien på https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F. Forslagene står i `docs/prompt-introtur-tekster.md` på grenen (afsnit 3).
 
