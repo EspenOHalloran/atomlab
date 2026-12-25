@@ -2,15 +2,15 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (fire ustabile tests).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (kort liste over det, der ikke er afprøvet).*
 
-**Senest lavet (25. december 2026): Fire ustabile tests, og lyset i Ild.** Tre af fire er genskabt og rettet. **En var en rigtig fejl:** Trykkede man "Næste ›" tidligt i trin 1 af "Hvad brænder egentlig?", gik lyset ud igen under Så, og skiftede man trin lige dér, var det slukket i trin 2, så skeen aldrig duggede. Nu bliver det ved med at brænde. `asteroider-tur` og `stjerneovn` var testene. Einsteins "↻ Se det igen" kunne stadig ikke genskabes (99 forsøg mere), så der er intet rettet ([Åbne punkter](aabne-punkter.md)).
+**Senest lavet (25. december 2026): "Ikke afprøvet" er kogt ned til ti punkter** (kun dokumenter). [Listen](../ikke-afproevet.md) er gået fra 77 KB til ca. 4 KB med punkterne A-J. De 83 gamle punkter står ordret i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), og de gamle numre ("nr. 14") hører til dér. **Pas på:** Grene fra før kan lægge gamle linjer tilbage ved en merge (`merge=union`). Så flyttes de nye punkter til arkivet igen.
 
-**Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87).
+**Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87 i arkivet).
 
-**Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
+**Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (punkt B). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
-**Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../ikke-afproevet.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
+**Venter på jeres prøve:** plasmaet og glimtene (nr. 14 i [Ikke afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md)), himlen og ankomsten til Jorden (nr. 11) og himlen fra rigtige data (nr. 19). Er de gode, kan Big Bang få det samme plasma (3D-reviewets nr. 7), og Mars, Jupiter og Saturn himlen.
 
 **Næste i grafik: Høj som ægte Høj** ([plan-hoej-2.md](../plan-hoej-2.md), jeres go 14. december 2026: "Go med dine anbefalinger", glatte skyggekanter, ikke blødere). **PR 1 er lavet 14. december 2026:** Høj tegner højst ca. 5 mio. pixel (3440×1440 i skærmens egen opløsning, 1920×1080 stadig 1,5) og får MSAA 4× med SMAA, `REGLER` 3, og kontakter i måleren ([koden](../kode/grafiktrin.md)). Jeres måling 12 (14. december 2026): det nye Høj 4,0 ms, ×1,5 med MSAA 9,4 ms, og jeres øjne: "MSAA giver mest, men høj kan også ses". **PR 2:** pixelloftet 8 mio., så 3440×1440 får ×1,25 med MSAA (6,3 ms, valgt af orkestratoren 2026-12-14, kan ændres af jer), og bakkerne 30-1.000 m væk får detaljer. **PR 2 er lavet (#690).** PR 3 (skyggekanterne, ca. 1 ms) er i bero: Den takkede kant kunne ikke genskabes i testbrowseren, så den venter på jeres billede fra RTX'en (Ikke afprøvet). Mistanke: lag 0 har 0,5 m pr. punkt, og fire opslag i lag 0 ville glatte kanten tæt på. Bekræftes den, tager "Måner · Skyggerne hopper" den med ([planen](../plan-hoej-2.md)). Resten holdes som luft, og 9 mio. pixel (×1,35) kommer kun, hvis Enceladus har over 2 ms luft efter PR 2 og 3 (valgt af orkestratoren 2026-12-14, kan ændres af jer). Resten i prompterne ([prompt-maalinger-rettelser.md](../prompt-maalinger-rettelser.md)).
 

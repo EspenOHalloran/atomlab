@@ -4,7 +4,7 @@
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren. **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Testbrowseren har intet grafikkort og ingen fingre, så om ringen kører glat og føles rigtig, kan kun ses på Tab A11.
 
-> **PR 1 er lavet 23. december 2026** (fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje, status prøve, nr. 67 i [Ikke afprøvet](ikke-afproevet.md)). Teksten nedenfor er reviewet, som det var før. Målt med `node tests/vaerktoejer/menu-eftersyn.mjs` i syv størrelser:
+> **PR 1 er lavet 23. december 2026** (fund 2, 3, 5, 6, 9 og 10 og Bibliotekets linje, status prøve, nr. 67 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)). Teksten nedenfor er reviewet, som det var før. Målt med `node tests/vaerktoejer/menu-eftersyn.mjs` i syv størrelser:
 >
 > | Fund | Før | Efter |
 > |---|---|---|
@@ -157,7 +157,7 @@ Bygget som skitsen med den korte linje og fem vinduer fra 1600 px. Koden står i
 - **Hentning:** 1,0 MB i alt (regnet med gzip). Kun billederne til de vinduer, man ser, hentes.
 - **Trykflader:** alle er mindst 44 px, undtagen docken på 360 px bredde (42 px bred).
 - **Ture** følger reglerne. **PR 2 (24. december 2026):** turenes 32 billeder er taget igen eller beskåret til det runde vindue uden tekst, med samme mørke kant og lys som verdenernes ([arket](review-karrusel/ture-ark.jpg)), og "Overrask mig" glider forbi og bremser i stedet for at blinke ([prompten](arkiv/prompt-forsiden-b-byg-2.md)).
-- **Ikke målt:** om ringen kører glat på Tab A11 (nr. 71 i [Ikke afprøvet](ikke-afproevet.md)).
+- **Ikke målt:** om ringen kører glat på Tab A11 (nr. 71 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)).
 
 ## Reglerne for et kort i ringen (forslag)
 1. Alle kort har samme form, bredde og højde. Ingen undtagelser.

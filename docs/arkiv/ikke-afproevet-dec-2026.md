@@ -1,5 +1,7 @@
 # Ikke afprøvet: arkivet (december 2026)
 
+*De nyere punkter (nr. 1-87) står i [arkivet fra 25. december](ikke-afproevet-25-dec-2026.md).*
+
 *Flyttet uændret fra [ikke-afproevet.md](../ikke-afproevet.md) 22. december 2026 (spor Småting), så listen til jeres runde er kort. Her står alle 84 punkter fra den gamle liste, sorteret efter emne, også den fulde ordlyd af dem, den korte liste bygger på. Kun stierne i links er rettet. Nogle punkter er måske allerede prøvet eller overhalet af senere rettelser, det er ikke tjekket for hvert punkt. Prøver I et af dem, så fjern linjen her, eller flyt den til den korte liste, hvis den skal prøves igen.*
 
 ## Stå på månerne

@@ -21,7 +21,7 @@
 | Småting | [lige-nu/smaating.md](lige-nu/smaating.md) | Små rettelser på tværs, tests, dokumenter og arbejdsgangen |
 | Åbne punkter | [lige-nu/aabne-punkter.md](lige-nu/aabne-punkter.md) | Fejl og tests, der ikke er undersøgt, grene, domæner og faktatjek, der mangler |
 
-**Ikke afprøvet:** Den korte liste (ca. 10 punkter) til jeres runde på tablet og pc står i [ikke-afproevet.md](ikke-afproevet.md), resten i [arkivet](arkiv/ikke-afproevet-dec-2026.md). Kort plan til tre aftener: [proeveliste.md](proeveliste.md).
+**Ikke afprøvet:** Den korte liste (ti punkter, A-J) til jeres runde på tablet og pc står i [ikke-afproevet.md](ikke-afproevet.md), resten i [arkivet](arkiv/ikke-afproevet-25-dec-2026.md) (numrene, fx "nr. 14", hører til dér) og [det ældre](arkiv/ikke-afproevet-dec-2026.md). Kort plan til tre aftener: [proeveliste.md](proeveliste.md).
 
 **Sådan bruges sporene** (reglerne står under "Parallelle sessioner" i CLAUDE.md): Kun én session ad gangen pr. spor. Sporets fil har "Senest lavet" (kun det sidste), "Næste" og "Spørgsmål til jer" og holdes under ca. 5 KB. Når noget nyt er lavet, flyttes det forrige "Senest lavet" øverst i `docs/arkiv/historik/<spor>.md` (samme navn som sporets fil). Den gamle [arkiv/historik.md](arkiv/historik.md) er lukket (til og med 7. november 2026). Et nyt spor får en ny fil og en linje i tabellen ovenfor.
 
