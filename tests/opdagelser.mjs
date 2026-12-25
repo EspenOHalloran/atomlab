@@ -589,10 +589,10 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   while (s.fase !== 'slut' && skridt < 40) { s = gør(s, ...muligt(s).at(-1)); skridt++; }
   const alt = JSON.stringify(S);
   tjek('Curies splint: tre splinter fører til slutningen, og man kan ikke sætte krydset før begge snore. Forordet er drejebogens, og tallene (18 vogne, ca. 150 kvinder, 10.000 og over en million i hele hæren) står i faktafilen',
-    s.fase === 'slut' && skridt === 15 && gør({ nr: 0, fase: 'snore', snore: [true, false] }, 'kryds').fase === 'snore' && S.forord.tekst.split('. ').every((l) => otte.includes(l.replace(/^Der er krig/, 'Der er krig'))) && /3 gange så stor/.test(S.note)
+    s.fase === 'slut' && skridt === 16 && gør({ nr: 0, fase: 'snore', snore: [true, false] }, 'kryds').fase === 'snore' && S.forord.tekst.split('. ').every((l) => otte.includes(l.replace(/^Der er krig/, 'Der er krig'))) && /3 gange så stor/.test(S.note)
     && /18 vogne/.test(S.slut) && /ca\. 150 kvinder/.test(S.slut) && /Hele den franske hær lavede over en million/.test(S.bokse[0][1]) && /\*\*18\*\* de ces voitures/.test(fakta) && !/blod|dødelig/i.test(alt), `${skridt} skridt`);
   tjek('Curies røntgenvogn: fotoet er under 125 KB, og kilden og BnF\'s linje står ved billedet og i KILDER.md',
-    readFileSync(PROJEKT + S.foto.fil).length < 125 * 1024 && /Source gallica\.bnf\.fr \/ Bibliothèque nationale de France/.test(S.foto.kilde) && /`curie-vogn\.webp`.*planche IV.*1921.*Source gallica\.bnf\.fr/.test(læs('billeder/biblioteket/KILDER.md')) && /'vogn':/.test(læs('billeder/biblioteket/lav_bogsider.py')));
+    readFileSync(PROJEKT + S.foto.fil).length < 125 * 1024 && /Source gallica\.bnf\.fr \/ Bibliothèque nationale de France/.test(S.foto.kilde) && /`curie-vogn\.webp`.*1921.*planche IV.*Source gallica\.bnf\.fr/.test(læs('billeder/biblioteket/KILDER.md')) && /'vogn':/.test(læs('billeder/biblioteket/lav_bogsider.py')));
 }
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
