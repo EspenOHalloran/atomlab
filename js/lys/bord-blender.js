@@ -8,7 +8,7 @@
 // De to farvede lamper (ved kilden og væggen) giver et bredt genskær i metal og lak (GENSKÆR), for flammen og væggen er store lyskilder.
 
 import * as THREE from 'three';
-import { bagt, lavMappe, tekstur, rummet, former, sætForm, LYS_MAKS } from '../blender/bagt.js';
+import { bagt, lavMappe, filAdresse, tekstur, rummet, former, sætForm, LYS_MAKS } from '../blender/bagt.js';
 
 const MAPPE = lavMappe('lys');
 const TRÆ = lavMappe('strom'); // træet er Ørsteds bords
@@ -41,6 +41,9 @@ const GENSKÆR = /* glsl */ `
   #endif`;
 const PLET = { flamme: 1.05, lampe: 1.0, roer: 1.1, helium: 1.1, neon: 1.1, solen: 0.98 }; // de bløde pletters radius …
 const PLET_SKÅL = 0.78;
+
+// Filerne, hentPynt henter (til introturens hentning på forhånd, js/lys.js)
+export const pyntFiler = () => [filAdresse(MAPPE, 'lysbord', 'glb'), ...['lys', 'kontakt'].map((n) => filAdresse(MAPPE, n)), ...['trae', 'trae-flade', 'rum'].map((n) => filAdresse(TRÆ, n))];
 
 export async function hentPynt() {
   const [form, trae, flade, lys, kontakt, rum] = await Promise.all([
