@@ -412,7 +412,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
       if (navn === 'lås') return v.set(D.lås.position.x, D.lås.position.y - 0.46 * D.lås.scale.x, D.lås.position.z + 0.2);
       if (navn === 'låsTop') return v.set(D.lås.position.x, D.lås.position.y + 1.13 * D.lås.scale.x, D.lås.position.z);
       if (navn === 'tegning') return v.copy(tegning.position).add(v2.set(0, 0.5, 0));
-      if (navn === 'kasse') return v.set(0, D.kasse.position.y + 1.85, 0);
+      if (navn === 'kasse') return v.set(0, D.kasse.position.y - 0.1, 0.7);
       if (navn === 'nøgle') return v.copy(D.nøgle.position).add(v2.set(0, -0.12, 0.6));
       if (navn === 'hjul') return v.set(D.hjul.position.x, HJUL_Y + 0.8, D.hjul.position.z);
       const b = navn === 'blokB' ? D.blokB : D.blokA;

@@ -172,8 +172,8 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     const f = scene.fase();
     if (f === 'hent') return [['tegning', 'tegning', 'over'], ['lås', 'lås', 'under']];
     if (f === 'fast' || f === 'trækker') return [['fast', 'lås', 'under']];
-    if (f === 'rejse') return [['vej', 'kasse', 'over']];
-    if (f === 'nøgle') return [['ven', 'kasse', 'over'], ['nøgle', 'nøgle', 'under']];
+    if (f === 'rejse') return [['vej', 'kasse', 'under']];
+    if (f === 'nøgle') return [['nøgle', 'nøgle', 'under']];
     return [];
   }
   function tegnMærker() {

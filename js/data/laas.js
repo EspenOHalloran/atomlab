@@ -93,7 +93,7 @@ export const HJUL = primtal(12); // hjulets tolv flader: 2 til 37
 export const FANG = 0.42; // så tæt på hinanden (scenens enheder) klikker blokkene selv sammen (stilguiden B5)
 
 export const MÅDER = ['kasse', 'gange', 'hjul'];
-export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', ven: 'Hos din ven', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet' };
+export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet' };
 // Kassens skridt (js/kvante/laas.js): skiltet øverst, og knappen, når det er ens tur
 export const KASSEN = {
   hent: { skilt: 'En åben lås', knap: 'Læg tegningen i' }, lægger: { skilt: 'En åben lås' }, lukket: { skilt: 'Låsen er åben endnu', knap: 'Smæk låsen' }, smækker: { skilt: 'Låsen er smækket' },
