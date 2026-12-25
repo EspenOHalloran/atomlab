@@ -93,21 +93,20 @@ export const HJUL = primtal(12); // hjulets tolv flader: 2 til 37
 export const FANG = 0.42; // så tæt på hinanden (scenens enheder) klikker blokkene selv sammen (stilguiden B5)
 
 export const MÅDER = ['kasse', 'gange', 'hjul'];
-export const MÆRKER = {
-  lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', ven: 'Din ven', træk: 'Træk', nøgle: 'Nøglen', drej: 'Drej hjulet',
+export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', ven: 'Hos din ven', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet' };
+// Kassens skridt (js/kvante/laas.js): skiltet øverst, og knappen, når det er ens tur
+export const KASSEN = {
+  hent: { skilt: 'En åben lås', knap: 'Læg tegningen i' }, lægger: { skilt: 'En åben lås' }, lukket: { skilt: 'Låsen er åben endnu', knap: 'Smæk låsen' }, smækker: { skilt: 'Låsen er smækket' },
+  smækket: { skilt: 'Låsen er smækket', knap: 'Træk i låsen' }, trækker: { skilt: 'Den sidder fast' }, fast: { skilt: 'Den sidder fast' }, rejse: { skilt: 'Kassen er på vej' },
+  nøgle: { skilt: 'Din ven har nøglen' }, åbner: { skilt: 'Nøglen åbner den' }, åbnet: { skilt: 'Nøglen åbner den' },
 };
-const tal = (n) => String(n);
-export const SKILT = {
-  kasse: { hent: 'En åben lås', lukket: 'Tegningen er i kassen', smækket: 'Låsen er smækket', fast: 'Den sidder fast', rejse: 'Kassen er på vej', åbnet: 'Nøglen åbner den' },
-  gange: 'To primtal',
-  hjul: (n) => `Hvilke to primtal giver ${n}?`,
-};
+export const SKILT = { gange: 'To primtal', ganget: '11 · 13 = 143', hjul: (n) => `Hvilke to primtal giver ${n}?` };
 // "391 : 7 = 55, og 6 til rest"
 export function forsøgTekst(n, p) {
   const f = forsøg(n, p);
   return f.op ? `${n} = ${p} · ${f.hele}` : `${n} : ${p} = ${f.hele}, og ${f.rest} til rest`;
 }
-export const forsøgTal = (antal) => [{ tal: tal(antal), enhed: 'forsøg' }];
+export const forsøgTal = (antal) => ({ tal: String(antal), enhed: 'forsøg' });
 // Højre panel: titel og højst tre sætninger
 export const PANEL = {
   kasse: { titel: 'Kassen og låsen', tekst: 'Alle kan smække låsen, men kun den med nøglen kan åbne den. Smæk den, og træk i den.' },
