@@ -1106,7 +1106,7 @@ await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
   const lukket = await T();
   const så1 = await vent(page, () => atomlabTest.opdagelser.forløb.fase() === 'så', null, 20000);
   const ro1 = await spol(6);
-  tjek('Ørsteds tur: "Begynd" starter "Midt i timen", et for kort træk giver et vink og ingen strøm, og når enden ligger på batteriet, drejer nålen en smule mod vest',
+  tjek('Ørsteds tur: "Begynd" starter "Midt i undervisningen", et for kort træk giver et vink og ingen strøm, og når enden ligger på batteriet, drejer nålen en smule mod vest',
     startet && !a.lukket && a.grader === 0 && !kort.lukket && kort.grader === 0 && /lyseblå ring på batteriet/.test(kort.linje) && lukket.lukket && så1 && ro1.grader < -3 && ro1.grader > -4, JSON.stringify({ a, kort, ro1 }));
   await page.click('.forløb-linje .fl-næste');
   await vent(page, () => atomlabTest.opdagelser.scene()?.tilstand().trin === 'kasser');
@@ -1297,7 +1297,7 @@ await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
   await page.click('#opdBog .bs-forklaring [data-gaa="strom:felt"]');
   const hosStrøm = await vent(page, () => location.hash === '#strom', null, 15000);
   tjek('Ørsteds gåde fører til de fire sider, som først hentes dér, et tryk på siden viser "Rundt i ring" på latin og dansk, og "Se ringen i 3D" åbner Strøm og magneter',
-    førBog === 0 && sideKlar && faner === 'Midt i timen|Glas, træ og sten|Reglen|Ringen' && /gyros peragere/.test(ringSted.latin) && /rundt i ring/.test(ringSted.dansk) && ringSted.rækker > 8 && hosStrøm, JSON.stringify({ førBog, sideKlar, faner, ringSted, hosStrøm }));
+    førBog === 0 && sideKlar && faner === 'Midt i undervisningen|Glas, træ og sten|Reglen|Ringen' && /gyros peragere/.test(ringSted.latin) && /rundt i ring/.test(ringSted.dansk) && ringSted.rækker > 8 && hosStrøm, JSON.stringify({ førBog, sideKlar, faner, ringSted, hosStrøm }));
   await ctx.close();
 }
 // "Om Ørsted" (Ø6): fra den sidste side, Gør det selv til de små nåle (uden at turen "Nålen og spolen" starter, selvom delene

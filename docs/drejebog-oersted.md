@@ -47,7 +47,7 @@ Fire trin, **to gæt** (trin 3 og 4), højst fem minutter. **Turens `om`:** "En 
 
 | Trin | Spørg | Gæt | Gør | Så |
 |---|---|---|---|---|
-| 1 *Midt i timen* | Tråden ligger over nålen, men den ene ende er løs. Nålen peger mod nord og rører sig ikke | – | Træk trådens løse ende hen til batteriet ved den lyseblå ring | Nålen rystede! Kun en lille smule, men først da strømmen havde en hel vej rundt |
+| 1 *Midt i undervisningen* | Ørsted er i gang med at undervise. Tråden ligger over nålen, men den ene ende er løs. Nålen peger mod nord og rører sig ikke | – | Træk trådens løse ende hen til batteriet ved den lyseblå ring | Nålen rystede! Kun en lille smule, men først da strømmen havde en hel vej rundt |
 | 2 *Tyve kasser* | Ørsted og hans ven Esmarch bygger et stort batteri af kobberkasser | – | Stryg hen over kasserne, så de bliver fyldt én for én. Hold øje med tråden og nålen | Nu gløder tråden, og nålen svinger 45° mod vest. Jo stærkere batteri, jo mere drejer den |
 | 3 *Glas, træ og sten* | Ørsted stiller ting mellem tråden og nålen: glas, træ, metal, vand og sten. Stopper én af dem kraften? | *Ja, metallet* / *Ja, stenen* / *Nej, ingen af dem* | Træk tingene ind over nålen, til sidst flere på én gang | Nålen blev stående skævt. Kraften gik lige igennem dem alle sammen |
 | 4 *Under nålen* | Med tråden over nålen drejer den mod vest. Nu flytter Ørsted tråden ned under nålen. Hvad gør den? | *Drejer mod vest igen* / *Drejer mod øst* / *Bliver stående* | Træk tråden ned under nålen | Den drejede mod øst! Over og under tråden skubber kraften hver sin vej |
@@ -107,7 +107,7 @@ Man trykker på pladsen, til pilen peger rigtigt. En forkert pil ryster og blive
 
 | Side | Fane | De glødende steder |
 |---|---|---|
-| **1** (`n4`) | Midt i timen | 1) De første forsøg i vinterens timer. 2) Kun når kredsen er lukket. 3) De tyve kasser |
+| **1** (`n4`) | Midt i undervisningen | 1) De første forsøg i vinterens timer. 2) Kun når kredsen er lukket. 3) De tyve kasser |
 | **2** (`n5`) | Glas, træ og sten | 4) ¾ tomme og 45°. 5) "Derfor kan det slet ikke være tiltrækning." 6) Gennem glas, metal, træ, vand … |
 | **3** (`n6`) | Reglen | 7) Over mod vest, under mod øst |
 | **4** (`n7`) | Ringen | 8) *gyros peragere*: "at den går rundt i ring". 9) Datoen 21. juli 1820 og navnet |
@@ -194,7 +194,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket:** telegrafen (Ø3, 23.
 
 **Afvigelser i Ø5:** Hver side er klippet til teksten, så skriften bliver større. Sted 3 har også linjen om, at batteriet skal kunne få en tråd til at gløde, og sted 6 også linjen om pladerne på samme tid, for det er dem, man selv prøvede i turen. "Se ringen i 3D ›" åbner Nålen med de små nåle (`strom:felt`). Spørgsmålet "Men var det et tilfælde?" kommer først med Ø6, når der er en side at bladre til.
 
-**Afvigelser i Ø6:** Teksterne i afsnit 8 er rettet efter faktatjekket ([oersted-tekster.md](fakta-videnskabsfolk/oersted-tekster.md) afsnit 4), og det, der står i `OM`, gælder. **Ilt og brint** afløste de danske ord surstof og vandstof, ikke oxygen og hydrogen. "Få uger efter" er blevet til "allerede i september". "Mange måtte prøve det selv" er blevet til, at mange i Paris ikke ville tro på det, før de havde set forsøget. At forsøget var planlagt, står som noget, Ørsted selv fortalte. Om lyset står der "så enkelt er det ikke". Nyt: aluminium med et link til Det periodiske system, og i "Ærligt talt" at man ikke er enige om, hvad der skete i timen. Kortet i Strøm og magneter havde allerede linket.
+**Afvigelser i Ø6:** Teksterne i afsnit 8 er rettet efter faktatjekket ([oersted-tekster.md](fakta-videnskabsfolk/oersted-tekster.md) afsnit 4), og det, der står i `OM`, gælder. **Ilt og brint** afløste de danske ord surstof og vandstof, ikke oxygen og hydrogen. "Få uger efter" er blevet til "allerede i september". "Mange måtte prøve det selv" er blevet til, at mange i Paris ikke ville tro på det, før de havde set forsøget. At forsøget var planlagt, står som noget, Ørsted selv fortalte. Om lyset står der "så enkelt er det ikke". Nyt: aluminium med et link til Det periodiske system, og i "Ærligt talt" at man ikke er enige om, hvad der skete i undervisningen. Kortet i Strøm og magneter havde allerede linket.
 
 **Det mest usikre:** 1) Skiftet fra "set oppefra" til "set langs tråden" i gåden. Billedet skal dreje i én bevægelse, ellers falder pilene fra hinanden. 2) Trin 2 må ikke bare være en skyder i forklædning: Hver kasse skal kunne ses på tråden.
 
