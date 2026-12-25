@@ -30,6 +30,9 @@
 - Datoen for den engelske oversættelse i 1677 er "25. juli" i Wikipedia og "25. juni" på Commons. Skriv "1677".
 - JSTOR-skanninger af *Phil. Trans.* har en bjælke med JSTOR's navn nederst på første side, og en artikels figur kan sidde på en tavle sammen med en anden artikels (Fig. 11 og Fig. 1 på tavlen til nr. 136). Se alle billeder i PDF'en, før en side skæres til.
 - "Rømer skrev listen efter 1678." Den sidste række er 6. januar 1678, så den er skrevet tidligst i 1678. Skriv "tidligst i 1678" (R3, 28. november 2026).
+- "Rømer satte de første gadelygter op i København" (Wikipedia og Store norske leksikon). De kom med en forordning af 25. juni 1681, 24 år før han blev politimester. Skriv "i hans tid fik byen bedre brolægning og bedre lys i gaderne" (eftersynet, rettet 25. december 2026).
+- "I juni så man Io komme ud af skyggen." Før Jupiter står modsat Solen (9. juli 1676), skjuler Jupiter det sted, og man ser kun Io gå **ind** i skyggen. Bagefter er det omvendt.
+- "Io går lige hurtigt rundt hele tiden." Næsten: Banen er en smule skæv, og de andre måner trækker i den. Det skrev Rømer selv (s. 894, linje 24-30).
 - En linje til Gør det selv skal passe med det, man ser: Ved Jupiter → Månerne bliver Io sort på den side af Jupiter, der vender væk fra Solen, ikke "bag Jupiter" set fra kameraet. Se det med ⏩ og dpr 2, før linjen skrives (R3).
 - Find ikke på en "kildetekst" til et billede uden tekst: Fig. 11 har kun bogstaver, så "Linje for linje" har ingen række for tegningen (R3).
 - Et regnestykke, hvor mellemtrinene afrundes, skal give det samme svar som tallet på skærmen (Einsteins tal, 11. december 2026): Med 0,87² ≈ 0,76 bliver uret 20 · 0,49 = 9,8 s, men turens ur viser 9,9 s. Skriv kvadratet præcist (0,7569) og afrund kun roden (≈ 0,493), eller tjek i Node, at hvert trin med de afrundede tal giver svaret (testen gør det for alle fire farter). Det samme med lysets fart: Afrundes c til 300.000.000 m/s, så sig det, og regn E med det tal, der står.
@@ -37,11 +40,16 @@
 - "Newtons kanonkugle." Han skriver "a stone" og "a body", og der er ingen kanon på tegningen (*A Treatise of the System of the World*, 1728, s. 5-7). Tegningen står ikke i *Principia*.
 - "Halley spurgte Newton, hvilken kraft der styrer planeterne." Han spurgte, hvilken **bane** de får, når Solen trækker i dem (De Moivres notat, Newton Project `OTHE00034`). Stod forkert i drejebogen til N1.
 - "Kastes stenen hurtigt nok, flyver den ud i rummet." Kun over ca. 11 km/s. Mellem ca. 7,5 og 10,8 (fra et bjerg på 500 km) kommer den tilbage. Et gæt om stenen skal derfor sige farten, ellers er der to rigtige svar.
+- "Æblet i hovedet står ingen steder." Det står hos matematikeren Euler (3. september 1760). Newton selv fortalte kun, at han så et æble falde. Skriv aldrig "det står ingen steder" uden at have ledt (rettet 25. december 2026).
+- Et bevis, der går i ring: Den nederste række på s. 403 ("Ex temporibus periodicis") er regnet ud med Keplers regel, så den kan ikke vise, at reglen passer. Brug den målte række. Se altid, om et tal er målt eller regnet ud (rettet 25. december 2026).
+- "Jorden runder væk lige så hurtigt, som stenen falder." Kun i en cirkel. Med 8 km/s fra 510 km er banen en ellipse, og stenen er længere væk på den anden side.
+- "Merkur er hurtigst rundt, fordi tyngden er stærkest dér." Farten er kun 1,6 gange Jordens, men vejen er 2,6 gange kortere. Sig begge dele.
 *Ørsted (drejebogen 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) afsnit 7.*
 - "Intet kan stoppe magnetismen." Jern kan ændre den. Ørsted skrev kun "metal", så sig, hvilke ting der er prøvet, og nævn jern.
 - "Ørsted så ringene om ledningen." Han regnede dem ud af nålens retning over, under og ved siden af. Skriftet har ingen tegning.
 - "Før Ørsteds ord ilt og brint sagde man oxygen og hydrogen." På dansk hed de surstof og vandstof (Ø6). Tjek altid, hvad et nyt ord afløste.
-- "Forsøget var planlagt" bygger kun på Ørsteds egen beretning. Skriv "han fortalte selv".
+- "Forsøget var planlagt" bygger kun på Ørsteds egne beretninger (1821 og 1830). Skriv "han fortalte selv".
+- **En myte kan være ældre end den kilde, vi fandt den i.** Tilfældet stod på tryk hos Gilbert i 1820 og ikke først i Hansteens brev fra 1857. Let efter det første tryk og efter et svar fra personen selv, før I skriver, hvor en historie kommer fra. Samlede værker (Ørsteds *Naturvidenskabelige Skrifter*, 1920) har ofte det, søgeresultaterne kun omtaler (rettet 25. december 2026).
 - "Romagnosi opdagede elektromagnetismen i 1802" (dansk Wikipedia). Han brugte kun den ene ende af batteriet, så der løb ingen strøm (avisen er oversat hos Fahie 1884).
 *Bohr (faktagrundlaget 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/bohr.md](../fakta-videnskabsfolk/bohr.md) afsnit 7.*
 - **Sidetal i en skanning:** archive.org's liste `page_numbers.json` var én side forkert i *Philosophical Magazine* 26 (den gav s. 5 for s. 4), og skemaet over ringene stod på s. 497 og ikke 496. Læs sidetallet på selve billedet (Bohr B7, 24. december 2026).
@@ -62,4 +70,11 @@
 - **"Radioaktivt lyser grønt."** Det gør det ikke. Tegner vi stråling med en farve, så giv stoffet dets egen farve (gult salt, grønt oxid, gråt uran), og sæt skiltet "Strålingen er tegnet" ved skæret (Curie C2).
 - **"Radium lyser grønt."** Radiums eget lys er svagt blåligt og bliver mere violet med tiden. Det grønne lys på gamle ure kommer fra maling med zinksulfid. Og helt rent radiumbromid lyser kun svagt: Det var saltet med meget barium, der lyste stærkest (Curie C5).
 - **"Det gjorde ikke ondt."** Pierre skriver "à peine douloureuse": næsten ikke. Slå det franske ord op, før en smerte bliver til ingen smerte (Curie C5).
+- **"Glasset stråler stadig, så der må være noget nyt i."** Uran stråler altid. Er der uran i, er beviset først, at det stråler *mere*, end uranet kan forklare (Curies gåde, rettet 25. december 2026).
+- **"Uranet i stenen er blevet til radium."** Kun lidt af det: ca. 1,5 % er væk efter 100 mio. år. Skriv "lidt af uranet" (Curies tur, rettet 25. december 2026).
 - **En formel med krystalvand** (fx uranylnitrat) er en antagelse, når kilden kun nævner navnet. Regn yderpunkterne ud, og skriv kun det, der holder i dem alle.
+- **"GPS ville tage 10 km fejl om dagen."** Omstridt: 38 µs er ca. 11 km i *afstanden til hver satellit*, men er alle ure lige meget forkerte, finder modtageren det som en fejl i sit eget ur, og stedet bliver næsten rigtigt. Kilderne og valget står i [eftersynet af Einstein](../eftersyn-boeger/einstein.md), fund 1 (25. december 2026, venter på brugeren).
+- **"G_im siger, hvor krum rumtiden er."** Ricci-tensoren er kun en del af krumningen. Den er 0 i det tomme rum om Solen, hvor rumtiden stadig krummer (Einstein, rettet 25. december 2026).
+- **"Einstein regnede, og målingerne kom bagefter."** Ikke Merkur: De 43″ var en gammel gåde (Le Verrier 1859, Newcomb 1882).
+- **"Lyset bliver ikke hurtigere af, at toget kører, derfor går urene forskelligt."** Det første gælder også lyd. Det afgørende er, at en i toget måler *samme fart* som en på perronen.
+- **"Et år før man plejede"** om Einsteins optagelsesprøve: Han var 16½, og grænsen var 18.

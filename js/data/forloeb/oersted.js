@@ -6,17 +6,17 @@
 
 const GÆT_TING = {
   valg: [
-    { tekst: 'Ja, metallet', svar: 'Det skulle man tro, for metal kan stoppe andre slags elektricitet. Men nålen blev stående skævt.' },
+    { tekst: 'Ja, metallet', svar: 'Det skulle man tro, for metal kan skærme for elektrisk ladning, som den i en ballon, du har gnedet. Men nålen blev stående skævt.' },
     // Experimenta s. 2: "tabula ex porphyrita" (en plade af sten)
     { tekst: 'Ja, stenen', svar: 'Selv en plade af sten hjalp ikke.' },
     // s. 2: "Effectuum transitum per omnes has materias in electricitate et galvanismo antea nunquam observatum fuisse"
-    { tekst: 'Nej, ingen af dem', svar: 'Rigtigt. Ørsted skrev, at sådan noget var aldrig set før med elektricitet.' },
+    { tekst: 'Nej, ingen af dem', svar: 'Rigtigt. Ørsted skrev, at sådan noget aldrig var set før med elektricitet.' },
   ],
 };
 
 const GÆT_UNDER = {
   valg: [
-    { tekst: 'Drejer mod vest igen', svar: 'Det ville den, hvis tråden bare skubbede til den ene side. Men kraften vender under tråden.' },
+    { tekst: 'Drejer mod vest igen', svar: 'Det ville den, hvis tråden bare skubbede til den ene side. Men nu er nålen over tråden, og dér går kraften den anden vej.' },
     { tekst: 'Drejer mod øst', svar: 'Rigtigt, og det er det vigtigste spor i hele sagen.' },
     { tekst: 'Bliver stående', svar: 'Tråden er lige så tæt på som før, så kraften er der stadig. Den går bare den anden vej.' },
   ],
@@ -65,7 +65,9 @@ export const DEN_UROLIGE_NÅL = {
       // Experimenta s. 2: ca. 45° ved højst ¾ tomme. Mod vest, når minus er ved nålens nordende (s. 3)
       så: 'Nu gløder tråden! Med minus mod nord svinger nålen 45° mod vest. Jo stærkere batteri, jo mere drejer den.',
       mereSpørg: 'Hvorfor skulle tråden gløde?',
-      mere: 'Det var Ørsteds måde at se på, om batteriet var stærkt nok. En strømmåler fandtes ikke endnu.',
+      // Ørsted 1821 og 1830 (docs/fakta-videnskabsfolk/oersted.md afsnit 3): Han ventede mest af en tråd, der glødede, og brugte derfor meget
+      // tynde tråde. I juli så han, at tykkere tråde gav "much more effect"
+      mere: 'Gløden viste, at batteriet var stærkt nok, for en strømmåler fandtes ikke endnu. Ørsted troede først, at det kun virkede, når tråden glødede. Men tykkere tråde virkede bedre. Det er strømmen, der tæller.',
       ord: [],
     },
     {

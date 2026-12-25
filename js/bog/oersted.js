@@ -951,7 +951,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       tekst(skilte.minus, p.minus[0] - 12, p.minus[1] - 6, { align: 'right' });
       tekst(skilte.plus, p.plus[0], p.plus[1] + 30);
     } else if (p.høj) {
-      tekst(skilte.minus, p.minus[0] - 11, p.minus[1] - 14, { align: 'right' });
+      // Til højre for tråden, når der er plads. Til venstre ramte det "syd" og "plus" på en lav telefon (25. december 2026)
+      const højre = W - p.minus[0] > 54;
+      tekst(skilte.minus, p.minus[0] + (højre ? 11 : -11), p.minus[1] - 14, { align: højre ? 'left' : 'right' });
       tekst(skilte.plus, p.plus[0] + 26, p.plus[1] - 11, { align: 'left' });
     } else {
       tekst(skilte.minus, p.minus[0] - 14, p.minus[1] + 16, { align: 'right' });

@@ -18,9 +18,9 @@
 - [x] Bohr (25. december 2026, alle 14)
 - [x] Galilei (25. december 2026, alle 10)
 - [x] Huygens (25. december 2026, alle 12)
-- [ ] Newton
-- [ ] Tycho
-- [ ] Ørsted
-- [ ] Curie
-- [ ] Rømer
-- [ ] Einstein (uden fund 1 og 2)
+- [x] Newton (25. december 2026, alle 10)
+- [x] Tycho (25. december 2026, alle 12)
+- [x] Ørsted (25. december 2026, alle 12)
+- [x] Curie (25. december 2026, ti af 11, nr. 11 kommer med i C8)
+- [x] Rømer (25. december 2026, alle otte)
+- [x] Einstein (25. december 2026, fund 3-10. Fund 1 og 2 venter på brugeren)

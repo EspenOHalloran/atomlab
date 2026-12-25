@@ -4,7 +4,7 @@
 
 *Videnskabsfolkene (12. november 2026). Kilderne står i [fakta-videnskabsfolk.md](../fakta-videnskabsfolk.md).*
 - "Lehmann opdagede den **faste** indre kerne" (Wikipedia). Hun foreslog i 1936 en indre kerne, hvor bølgerne går hurtigere. At den er fast, blev vist senere (bekræftet 1971). Skriv "en indre kerne".
-- "Ørsted opdagede det ved et tilfælde under en forelæsning." Forelæsningen passer (hans egen tekst fra 1820), men han havde ledt efter sammenhængen i flere år. Skriv ikke "tilfældigt".
+- "Ørsted opdagede det ved et tilfælde under en forelæsning." Forelæsningen passer, men han havde længe troet på det og sagde på forhånd, hvad han ventede (hans svar fra 1821). Skriv ikke "tilfældigt", og heller ikke "havde ledt i mange år": Han skriver selv, at han ikke gik i gang i 1812 (rettet 25. december 2026).
 - "Rømer målte lysets fart." Han viste, at lyset bruger tid (22 min for Jordbanens bredde, i dag 16 min 38 s). Farten i km/s regnede Huygens ud.
 - "Bohrs skaller var 2, 8, 8." Hans skema fra 1913 (Phil. Mag. 26, s. 497) har neon som (8, 2) med den store ring inderst.
 - "Einstein skrev E = mc² i 1905." Han skrev, at massen bliver L/V² mindre (Annalen der Physik 18, s. 641).
@@ -59,9 +59,10 @@
 - En oversættelse fra latin kontrolleres mod en gammel, fri oversættelse: Carlos' engelske af *Sidereus Nuncius* (1880) ligger på archive.org (`siderealmessenge80gali`), når Gutenberg er lukket. OCR-teksten har to mellemrum mellem ordene, så klem dem sammen, før der søges.
 - Ligner et ord i en gammel bog en trykfejl (Galileis "exitare tamen cæpit"), så se det på siden, og slå det op i en senere udgave (Favaro 1892 på archive.org), før det rettes. Skriv bogens stavemåde, og nævn rettelsen i noten (22. december 2026).
 *Tycho Brahe (V1, drejebogen 19. november 2026). Kilderne står i [fakta-videnskabsfolk/tycho.md](../fakta-videnskabsfolk/tycho.md).*
-- "Tycho spurgte sine tjenere og nogle bønder, om de kunne se stjernen." Det står ikke i *De nova stella*: Han skriver kun, at "andre" kunne se den, når han viste dem stedet. Skriv "andre".
-- "Han målte stjernen højt og lavt samme nat." I november stod Cassiopeia lavest om formiddagen, når det var lyst. Han målte over flere måneder.
-- "Stjernen forsvandt i marts 1574" efter bogen. "Martio … 1574" i bogen handler om måneformørkelsens virkninger. Bogen udkom i maj 1573. Skriv "i begyndelsen af 1574" (Wikipedia).
+- "Tjenerne og bønderne er en senere historie" (vores egen fælde til 25. december 2026). Tycho fortæller selv i *Progymnasmata* (1602, Opera II s. 308), at han spurgte sine tjenere og så nogle bønder, der kørte forbi. Det står bare ikke i bogen fra 1573, hvor der kun står "andre". Brug historien, og skriv kilden på.
+- "Han målte stjernen højt og lavt samme nat" og "ikke på én nat" er begge for skarpe. Han skruede tit instrumentet fast og målte igen, når stjernen stod et andet sted (Opera II s. 338), og midt om vinteren er det mørkt både, når den er højest og lavest. Skriv, at der går 12 timer imellem, og at han målte i flere måneder.
+- "Stjernen var væk i februar 1574." Tycho skriver, at den i februar var som de svageste stjerner og i marts 1574 ikke kunne ses mere (Opera II s. 308-309). Men "Martio … 1574" i bogen fra 1573 handler om måneformørkelsens virkninger, så brug ikke den som kilde.
+- "Vi ved ikke, hvordan Tychos instrument så ud i 1572." Han beskriver og tegner det selv: en sekstant af valnøddetræ (Opera II s. 331-333). **Den generelle fælde:** Står noget ikke i den bog, vi bruger, så skriv ikke "det ved vi ikke". Se først i forfatterens senere værker.
 - "O crassa ingenia står i forordet" (Wikipedia). Det står i Tychos brev til Pratensis foran i bogen (faksimilen 1901, billede n32). Læs citatet på siden, ikke i OCR'en, der er ubrugelig til kursiv med langt s.
 - "Faksimilen fra 1901 er fri, så skanningen er fri." Teksten og fotoene fra 1901 er frie, men Toronto-skanningen er fra 2009 og har ingen licens. Tjek altid skanningens dato og licens, ikke kun bogens år.
 - "Kobberstik fra 1586, Tycho var 40." Indskriften siger "ætatis suæ anno 40", altså "i sit 40. år". Skriv "omkring 40".

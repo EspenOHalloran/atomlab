@@ -38,13 +38,15 @@ export const LIGE_HURTIGT = {
       // en af perronens (js/bog/einstein.js, tænd)
       spørg: 'Toget kører forbi perronens lygter. Når togets lygte er lige ud for en af dem, tænder begge. Hvilket lys når Mål først?',
       gør: 'Tryk på Tænd begge, og se lysglimtene ved Mål.',
-      så: 'De når Mål samtidig. Lyset bliver ikke hurtigere af, at toget kører: Det er Einsteins regel om lyset.',
+      // 25. december 2026 (eftersynet, fund 3): At lampens fart er ligegyldig, gælder også lyd. Det, der tvinger tiden til at
+      // ændre sig i trin 2, er, at en i toget måler samme fart som dem på perronen (begge Einsteins regler sammen, s. 891-892)
+      så: 'De når Mål samtidig: Lyset bliver ikke hurtigere af, at toget kører. Og det mærkelige: En, der sidder i toget, måler præcis samme fart.',
       // B20: hvorfor ikke som en bold. Reglen (s. 892) er, at lysets fart ikke afhænger af, hvordan lampen bevæger sig.
       // Målt fx med dobbeltstjerner (de Sitter 1913) og i 1964 på CERN med lys fra π⁰-mesoner over 6 GeV, altså over 99,97 %
       // af lysets fart (Alväger, Farley, Kjellman og Wallin, Physics Letters 1964, DOI 10.1016/0031-9163(64)91095-9): Lyset
       // var ikke hurtigere (fakta-videnskabsfolk/faktatjek-b20.md, session 8)
       mereSpørg: 'Hvorfor er lyset ikke som en bold?',
-      mere: 'En bold, man kaster fremad fra toget, får togets fart med. Lyset gør ikke: Det farer lige hurtigt, uanset hvordan lampen bevæger sig. I 1964 målte man lys fra partikler, der fløj med næsten lysets fart, og det var ikke hurtigere end andet lys.',
+      mere: 'En bold, man kaster fremad fra toget, får togets fart med. Lyset gør ikke: Einsteins regel siger, at det farer lige hurtigt, uanset hvordan lampen bevæger sig. I 1964 målte man lys fra partikler, der fløj med næsten lysets fart, og det var ikke hurtigere end andet lys.',
       ord: [],
     },
     {

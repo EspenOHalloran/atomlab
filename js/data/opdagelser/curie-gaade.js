@@ -8,12 +8,13 @@ export const TAL = { sten: 2.5, polonium: 400, barium: 60, radium: 900 };
 
 // Del 1: tre delinger. del er de to glas (venstre og højre), og stærk er det, man skal følge. form: 'glas' (væske), 'skål' (pulver)
 // eller 'rør'. farve er stoffets egen farve: Uran er gult i vand, kobber bliver dybt blåt med ammoniak, og bismuth er et hvidt pulver.
+// byt: de to glas bytter plads på tegningen og i knapperne, så det stærke ikke står til højre alle tre gange
 export const TRIN = [
   { id: 'uran', form: 'glas', farve: [122, 116, 72], bund: [52, 46, 44], del: [
     { id: 'uran', form: 'glas', farve: [222, 200, 84], stærk: false },
     { id: 'moerkt', form: 'skål', farve: [58, 50, 48], stærk: true },
   ] },
-  { id: 'kobber', form: 'glas', farve: [120, 176, 196], bund: [236, 232, 222], del: [
+  { id: 'kobber', form: 'glas', farve: [120, 176, 196], bund: [236, 232, 222], byt: true, del: [
     { id: 'kobber', form: 'glas', farve: [52, 98, 186], stærk: false },
     { id: 'hvidt', form: 'skål', farve: [236, 232, 222], stærk: true },
   ] },
@@ -22,7 +23,8 @@ export const TRIN = [
     { id: 'sort', form: 'skål', farve: [30, 28, 32], stærk: true },
   ] },
 ];
-export const RADIUM_GLAS = 'uran'; // glasset på hylden, der stadig stråler: Radium blev i væsken sammen med uranet (s. 1215)
+export const RADIUM_GLAS = 'uran'; // glasset på hylden, der stråler for meget: Radium blev i væsken sammen med uranet (s. 1215). Uran stråler altid, så
+// at glasset stråler, er ikke nok: Det skal stråle mere, end uranet kan forklare
 export const OMGANGE = 3; // de skriver "une série de fractionnements". At det er tre, er vores
 
 // Bariums stærkeste streger i nm i luft (NIST Handbook of Basic Atomic Spectroscopic Data, slået op 24. december 2026) og styrken, vi
@@ -33,7 +35,7 @@ export const UDSNIT = [372, 502]; // nm fra venstre til højre på fotografiet
 
 // ---------- Jagten ----------
 // j.fase: klar → gaffel (mål begge, og vælg) → blind (det svage glas) eller næste trin → fund (400) → navn (polonium) → hylde (find
-// glasset, der stadig stråler) → fundet → rens (60 og op) → rest (900) → foto (træk barium over) → lagt (find stregen) → radium
+// glasset, der stråler for meget) → fundet → rens (60 og op) → rest (900) → foto (træk barium over) → lagt (find stregen) → radium
 export const nyJagt = () => ({ fase: 'klar', trin: 0, målt: [false, false], fulgt: null, hylde: [], prøvet: [], omgang: 0 });
 
 // Alt, man kan gøre nu: [navn, nummer]. Der er altid mindst én ting, indtil radium er fundet
@@ -81,7 +83,8 @@ export function gør(j, navn, i = 0) {
 // ---------- Teksterne ----------
 export const GÅDE = {
   forord: {
-    sted: 'Paris, sommeren 1898',
+    // Marie skrev om det ukendte stof 12. april, og sidst i juni var de nået til 300 gange uran (faktafilen afsnit 3)
+    sted: 'Paris, foråret 1898',
     tekst: 'Den stærkeste sten af alle er begblende, en sort, tung malm med uran i. Et sted i den gemmer det ukendte stof sig, men der er så lidt, at ingen kan se det. Pierre lægger sit eget arbejde væk for at være med. De har kun én ting at gå efter: måleren.',
     lille: 'Nu er det din tur. Det grønne skær er tegnet, for selve strålingen kan man ikke se.',
     knap: 'Begynd jagten',
@@ -107,7 +110,7 @@ export const GÅDE = {
   },
   // Hver deling: start (linjen), knap, sker (mens det sker) og blind (hvis man følger det svage)
   trin: [
-    { start: 'Stenen er opløst i syre. Den stråler 2,5 gange så stærkt som uran. Send en gas igennem, så noget falder til bunds.', knap: 'Send gassen igennem', sker: 'Gassen lugter af rådne æg. Noget mørkt falder til bunds.', blind: 'Måleren falder. Her er uranet, men ikke det stærke. Gå tilbage til gaflen.' },
+    { start: 'Stenen er opløst i syre. Den stråler 2,5 gange så stærkt som uran. Send en gas igennem, så noget falder til bunds.', knap: 'Send gassen igennem', sker: 'Gassen lugter af rådne æg. Noget mørkt falder til bunds.', blind: 'Måleren falder. Her er uranet, men det andet glas er stærkere. Gå tilbage til gaflen.' },
     { start: 'Uranet blev i det gule glas. Så det er ikke uranet, der er stærkest! Opløs det mørke, og hæld ammoniak i.', knap: 'Hæld ammoniak i', sker: 'Kobber gør væsken blå, og et hvidt pulver falder til bunds.', blind: 'Det flotteste glas, men måleren falder. Her er kun kobberet. Gå tilbage til gaflen.' },
     { start: 'Kobberet blev i det blå glas. Det stærke følger med bismuth, et tungt metal. Varm det op i et rør uden luft.', knap: 'Varm røret op', sker: 'En sort belægning sætter sig i den kølige ende.', blind: 'Måleren falder. Her er mest bismuth. Gå tilbage til gaflen.' },
   ],
@@ -120,9 +123,9 @@ export const GÅDE = {
   fundKnap: 'Giv det et navn',
   navn: 'De kalder det polonium efter Polen, Maries hjemland. I 1898 fandtes landet ikke på kortet.',
   navnKnap: 'Se på hylden',
-  hylde: 'Men et af glassene, du stillede fra dig, er ikke stille. Mål dem, og find det.',
+  hylde: 'Men et af glassene, du stillede fra dig, stråler for meget. Mål dem, og find det.',
   hyldeSvar: { kobber: 'Pletten rører sig næsten ikke. Prøv et andet.', rest: 'Næsten ingen stråling. Prøv et andet.' },
-  fundet: 'Her er det! Det gule glas stråler stadig. Tag uranet ud, og se, hvad der er tilbage.',
+  fundet: 'Det gule glas stråler. Det gør uran altid, men her er det for stærkt! Tag uranet ud, og se, hvad der er tilbage.',
   fundetKnap: 'Tag uranet ud',
   rens: [
     'Et hvidt salt. Det ligner barium, men barium stråler ikke. Så er der noget mere i! Opløs det, og hæld sprit i.',
@@ -138,7 +141,7 @@ export const GÅDE = {
   lagt: 'Barium passer med alle stregerne undtagen én. Tryk på den, der er alene.',
   lagtKnap: 'Vis mig',
   makker: 'Den streg går igen i barium. Find den, der er alene.',
-  radium: 'Den streg passer ikke med noget stof, man kender. De kalder det radium efter det latinske ord for stråle.',
+  radium: 'Den streg passer ikke med noget stof, man kender. I december 1898 kalder de det radium efter det latinske ord for stråle.',
   ved: 'Det ved du nu',
   kerne: 'Stenen strålede for meget, fordi der gemte sig stoffer i den, som ingen kendte. Marie og Pierre Curie fandt to ved at følge strålingen.',
   efter: { titel: 'Hvorfor var stregen så vigtig?', tekst: 'Ved 60 gange uran kunne man næsten ikke se den. Ved 900 var den tydelig. Så stregen og strålingen måtte komme fra det samme stof. Fra polonium fandt Demarçay ingen ny streg, så der var de selv i tvivl.' },

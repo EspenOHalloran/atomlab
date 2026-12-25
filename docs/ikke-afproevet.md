@@ -362,7 +362,7 @@
   - *Hvor:* Biblioteket › Opdagelserne › Ørsted. Gå til den sidste side om skriftet, og tryk "Men var det et tilfælde? ›" (eller bladr til side 5).
   - *Gør:* Tryk på de fire spørgsmål. Tryk "Se ringen, Ørsted aldrig så ›", og vend batteriet. Tryk så "Hvordan ved vi det?" og "Se Ørsteds bog ›". Åbn "Vil du vide mere?", og tryk "Se aluminium ›".
   - *Se efter:* Er siden for lang på telefonen? Kan man se de små nåle vende sig, når batteriet vender?
-  - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at den går i ring om ledningen.
+  - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at kraften går i ring om tråden.
 - **69. Kvantebænken fra Blender (Tab A11, ca. 5 min):** *Status prøve. Alle får den (jeres "Ja" 23. december 2026), men farten på tabletten er ikke målt.*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal#kvante. Den gamle: https://espenohalloran.github.io/atomlab/?maal&baenk=gammel#kvante.
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.

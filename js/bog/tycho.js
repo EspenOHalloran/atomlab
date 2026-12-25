@@ -23,13 +23,13 @@
 //               med passeren: 7° 55′ hele vejen rundt. Spøgelset viser, hvor den ville stå, hvis den var lige så tæt på
 //               som Månen (måling() i dataene: op til ca. 1° anderledes, når den står lavt). Færdig efter højt (over 70°)
 //               og lavt (under 35°)
-//   falmer      W'et og en skyder med månederne fra november 1572 til februar 1574. Stjernen bliver mindre, rød og bleg,
+//   falmer      W'et og en skyder med månederne fra november 1572 til marts 1574. Stjernen bliver mindre, rød og bleg,
 //               og prikkerne under skyderen lyser ved det, Tycho sammenlignede med. Færdig i begyndelsen af 1574
 //
 // Snyd, der skal stå i "Ærligt talt" (T3): Tommelfingeren og Jorden med Månen er ikke i rigtig størrelse (Månen er ca. 60
-// jordradier væk, her ca. 2,6). Instrumentet er tegnet som en passer, ikke som Tychos sekstant. Klostertaget står højere,
-// end et rigtigt tag ville, så man kan se horisonten. Stjernens lysstyrke måned for måned er omtrentlig, og farvernes
-// måneder før maj er vores bud. Tegner kun, når noget bevæger sig.
+// jordradier væk, her ca. 2,6). Instrumentet er tegnet enklere end Tychos sekstant (Opera II s. 331-333). Klostertaget står højere,
+// end et rigtigt tag ville, så man kan se horisonten. Stjernens lysstyrke måned for måned er omtrentlig, og farverne
+// mellem Tychos ord er vores bud. Himlen er, som den står i dag. Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';
 import {
@@ -892,8 +892,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     const mag = mod(a.mag, b.mag, t);
     const farve = a.farve.map((c, i) => Math.round(mod(c, b.farve[i], t)));
     const [nx, nyy] = tegnW(til, k, { ny: { mag, farve }, navne: true });
-    // I maj er den som en stjerne af anden størrelse, som Schedir: en svag ring om Schedir
-    if (MÅNEDER[Math.round(n)].sammen.includes('anden')) {
+    // I juli og august er den som de klareste stjerner i Cassiopeia: en svag ring om Schedir
+    if (MÅNEDER[Math.round(n)].ring) {
       const [sx, sy] = til(W_KORT.find((x) => x.id === 'schedar'));
       g.strokeStyle = 'rgba(201, 162, 74, 0.7)';
       g.lineWidth = 1.5;
@@ -1088,7 +1088,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       falmer: {
         start: () => start.falmer(),
         færdig: () => s.månedRørt && s.måned >= MÅNED_MÅL && Math.abs(s.visMåned - s.måned) < 0.05,
-        visMig: () => sætMåned(MÅNED_MÅL + 1),
+        visMig: () => sætMåned(MÅNEDER.length - 1), // marts 1574: væk
       },
     };
     for (const t of data.trin) {

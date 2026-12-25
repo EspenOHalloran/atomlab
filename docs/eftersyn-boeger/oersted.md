@@ -7,6 +7,12 @@
 
 **Kort sagt:** Fysikken og tallene holder. Det vigtigste fund er fortællingen om tilfældet (nr. 1). Nr. 2-5 er steder, hvor teksten siger noget lidt andet end kilden eller fysikken. Resten er sprog og småting.
 
+**Status 25. december 2026: Alle 12 fund er tjekket igen og rettet.** Ingen venter. De ændrede tekster er set på pc (1280×800), tablet (820×1180, kun turen) og telefon (375×667, 667×375 og 844×390, den sidste kun turen).
+
+**De nye kilder** (alle på archive.org, læst i OCR-teksten, kun de sider, der er nævnt): Gilbert, *Annalen der Physik* 66 (1820); Ørsted 1821 og 1830 i *Naturvidenskabelige Skrifter* bind II (1920), s. 223-225 og 356-358; Hansteens brev i Bence Jones bind 2 (1870), s. 395-396. Stauffer 1953 er stadig ikke læst.
+
+**Fundet og rettet undervejs:** På en meget lav telefon på langs (667×375) lå skiltene "syd", "minus" og "plus" oven i hinanden i trin 2. "minus" står nu til højre for tråden, når der er plads (`js/bog/oersted.js`).
+
 ## Fundene (det værste først)
 
 ### 1. Historien om tilfældet er fra 1820, ikke fra Hansteens brev
@@ -17,6 +23,7 @@
 - **Forslag til 388:** "Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen. Året efter fortalte han, at han gjorde forsøget klar samme dag, som han skulle undervise. Men han vidste ikke, om det ville virke. En tysk redaktør skrev allerede i 1820, at det var et tilfælde. Det samme skrev nordmanden Christopher Hansteen næsten 40 år efter, men han var nok ikke i København, da det skete."
 - **Forslag til 425:** "… passer ikke helt sammen. Ørsteds er fra året efter, og Hansteens er fra næsten 40 år efter."
 - **Følger med:** "Han havde ledt i mange år" er lidt for stærkt. I 1812 skrev han, at man burde prøve, men han fortæller selv, at han ikke gik i gang dengang. "Havde længe troet" er sikkert. Faktafilens afsnit 3 bør også rettes.
+- **Status 25. december 2026:** Rettet, men med originalerne og ikke kun Giuliani: Gilbert 1820, Ørsted 1821 og 1830 og Hansteens brev er læst. Hansteen flyttede til Norge i 1814, så der står, at han boede dér. "Ærligt talt" siger nu, hvad de to skrev om nålen. Faktafilen, tekstfilen, drejebogen og to fælder er rettet.
 
 ### 2. Ordet "kun" er faldet ud af oversættelsen
 - **Hvor:** `js/data/opdagelser/oersted.js:242` og `:311`.
@@ -24,6 +31,7 @@
 - **Galt:** Sætningen hænger ikke sammen, og det er en af de vigtigste i skriftet. Overskriften på stedet er "Kun når kredsen er lukket", og faktafilen (afsnit 2) har "men kun når".
 - **Kilde:** Latinen på side 1: *idque circulo galvanico cluso, non aperto*. Den engelske oversættelse fra 1820 siger "but by a closed galvanic circuit, not an open one" (citeret i I. Falconer, arXiv 2306.06424).
 - **Forslag:** "men **kun** når kredsen er lukket, ikke når den er åben" begge steder.
+- **Status 25. december 2026:** Rettet begge steder.
 
 ### 3. "Kraften vender under tråden" peger på det forkerte sted
 - **Hvor:** `js/data/forloeb/oersted.js:19` (svaret på gættet "Drejer mod vest igen" i trin 4).
@@ -31,6 +39,7 @@
 - **Galt:** I trin 4 ligger tråden under nålen, så nålen er nu **over** tråden. Under tråden var den i trin 1-3, og dér gik kraften mod vest. Teksten bytter om på det, som hele gåden bagefter handler om.
 - **Kilde:** `ringRetning` i `js/data/strom.js` (regnet efter: under giver vest, over giver øst) og *Experimenta* s. 2-3.
 - **Forslag:** "Det ville den, hvis tråden bare skubbede til den ene side. Men over tråden går kraften den modsatte vej af under den."
+- **Status 25. december 2026:** Rettet med andre ord: "Men nu er nålen over tråden, og dér går kraften den anden vej." Så skal man ikke selv regne ud, hvad der er over hvad.
 
 ### 4. Forordet til gåden siger, at vennerne så på hver gang
 - **Hvor:** `js/data/opdagelser/oersted.js:182`.
@@ -38,6 +47,7 @@
 - **Galt:** Ørsted skriver selv det modsatte, og det står i bogen (række `:315`): "Tit lavede jeg forsøg alene. Men det, jeg opdagede på den måde, gentog jeg, mens disse meget lærde mænd var samlet." Kun Esmarch kalder han sin ven.
 - **Kilde:** *Experimenta* s. 1, linje 15-17.
 - **Forslag:** "Ørsted har prøvet igen og igen, tit helt alene. Bagefter viste han det for en lille flok lærde. Han har fire svar fra nålen, men de ligner et rod. Hvilken form har kraften?"
+- **Status 25. december 2026:** Rettet som foreslået.
 
 ### 5. Hvorfor tråden skulle gløde: Kun den halve forklaring
 - **Hvor:** `js/data/forloeb/oersted.js:68`.
@@ -46,41 +56,49 @@
 - **Kilde:** Ørsted 1821, citeret i arXiv 2102.11036 s. 7-8 ("Since I was expecting the maximum [effect] from a discharge that produces incandescence, I inserted a very thin platinum wire"). Et søgeresultat fra *The Earliest Electromagnetic Instruments* (Smithsonian, Project Gutenberg 34061) siger det samme. Domænet er lukket, så siden er ikke læst.
 - **Hænger sammen med det:** I trin 1 er tråden mørk, og først i trin 2 siger teksten "Nu gløder tråden!". Efter Ørsteds fortælling fra 1821 var tråden i timen valgt, så den kunne gløde. Om den gjorde det, står der ikke i det, jeg har læst. Trin 1 behøver ikke at laves om, men det kan stå i "Ærligt talt", når teksten fra 1821 er læst.
 - **Forslag:** "Så kunne Ørsted se, at batteriet var stærkt nok. Han troede også, at kraften var størst, når tråden glødede. Men det er strømmen, der tæller, ikke gløden."
+- **Status 25. december 2026:** Rettet, og forklaringen er blevet bedre: Ørsted fortæller i 1830, at han først kun brugte tynde tråde, fordi han troede, de skulle gløde, og at tykkere tråde virkede meget bedre. At vi ikke ved, om tråden glødede i timen, står i "Ærligt talt".
 
 ### 6. Lysene på ringen kan ligne noget, der løber rundt
 - **Hvor:** `js/bog/oersted-gaade.js` (`ring()`, de tre lys med hale) og `js/data/opdagelser/oersted.js:431` ("Ærligt talt").
 - **Galt:** Lysene løber rundt om tråden. Et magnetfelt har en retning, men intet løber rundt i det. Ørsted troede selv, at noget gjorde ("motus per gyros"), så misforståelsen er nærliggende. "Ærligt talt" nævner det ikke.
 - **Kilde:** Almindelig fysik (feltlinjer viser retning, ikke bevægelse).
 - **Forslag, en sætning mere i `:431`:** "Lysene på ringen viser, hvilken vej kraften peger. Der er ikke noget, der løber rundt."
+- **Status 25. december 2026:** Rettet som foreslået. Animationen er ikke ændret.
 
 ### 7. Forkert ordstilling
 - **Hvor:** `js/data/forloeb/oersted.js:13`.
 - **Der står:** "Ørsted skrev, at sådan noget var aldrig set før med elektricitet."
 - **Forslag:** "Ørsted skrev, at sådan noget aldrig var set før med elektricitet."
+- **Status 25. december 2026:** Rettet.
 
 ### 8. "Andre slags elektricitet" siger ikke en 13-årig noget
 - **Hvor:** `js/data/forloeb/oersted.js:9`.
 - **Der står:** "Det skulle man tro, for metal kan stoppe andre slags elektricitet."
 - **Forslag:** "Det skulle man tro, for metal kan skærme for elektrisk ladning, som den i en ballon, du har gnedet. Men nålen blev stående skævt."
+- **Status 25. december 2026:** Rettet som foreslået.
 
 ### 9. Tråden hedder pludselig ledningen
 - **Hvor:** `js/data/opdagelser/oersted.js:151` (kernesætningen, som vises, når gåden er løst).
 - **Galt:** Turen, gåden og siderne siger "tråden" hele vejen. Kernesætningen siger "ledningen" to gange, og "den går i ring" kan både være magnetismen og ledningen.
 - **Forslag:** "Ørsted kunne ikke se magnetismen. Men han flyttede tråden rundt om en nål, og svarene passede med, at kraften går i ring om tråden." (Linjen ved knappen i `:382` må gerne sige "ledningen", for det ord bruges i Strøm og magneter.)
+- **Status 25. december 2026:** Rettet som foreslået (orkestratoren sagde ja, og brugeren kan ændre det). Også i drejebogen, faktafilen og "Ikke afprøvet".
 
 ### 10. "Den ring, du selv fandt" står der også, når man ikke har fundet den
 - **Hvor:** `js/data/opdagelser/oersted.js:288`, vist af `js/bog.js:439` uden betingelse.
 - **Galt:** Man kan bladre forbi gåden og læse side 4 først. Så passer sætningen ikke.
 - **Forslag:** "Det er ringen fra gåden." Den røber lige så meget som fanens navn, "Ringen", men påstår ikke noget om læseren.
+- **Status 25. december 2026:** Rettet som foreslået.
 
 ### 11. "Var han den første?" får ikke et svar
 - **Hvor:** `js/data/opdagelser/oersted.js:393`.
 - **Galt:** Svaret går lige til Romagnosi og slutter med "Det er noget andet." Læseren skal selv regne ud, at svaret er ja.
 - **Forslag:** Begynd med: "Ja, så vidt vi ved." Resten kan stå. (Falconer skriver det samme: Han var den første med en lukket kreds og nålen uden for den.)
+- **Status 25. december 2026:** Rettet som foreslået.
 
 ### 12. Det samme to eller tre gange (lille)
 - **Kobberpladen og jernet** forklares i trin 3 (`js/data/forloeb/oersted.js:80`), i laboratoriet og i "Ærligt talt" (`js/data/opdagelser/oersted.js:427`). Den sidste kan nøjes med: "Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber."
 - **At man ikke kunne måle strømmen** står i trin 2 og i "Vil du vide mere?". Det gør ikke noget, for det sidste sted bruger det til noget nyt.
+- **Status 25. december 2026:** Kobberet er kortet af. Strømmåleren er ikke ændret, som fundet også siger.
 
 ## Tjekket, og det holdt
 **Fakta (mest mod andre kilder end faktafilens):**

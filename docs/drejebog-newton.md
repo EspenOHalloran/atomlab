@@ -57,9 +57,9 @@ Fire trin, **to gæt** (trin 2 og 4), højst fem minutter. Hver "Så" har højst
 | Trin | Spørg | Gæt | Gør | Så |
 |---|---|---|---|---|
 | 1 *Et meget højt bjerg* | Newton tænkte på en sten, man kaster fra et meget højt bjerg. Jo hurtigere den flyver, jo længere når den | – | Træk stenen tilbage ved den lyseblå ring, og slip. Kast tre gange, længere hver gang | Stenen falder hele vejen, men den når længere og længere rundt om Jorden, fordi Jorden er rund |
-| 2 *8 km i sekundet* | Nu kaster du med 8 km i sekundet. Hvad sker der med stenen? | *Den lander på den anden side af Jorden* / *Den kommer tilbage til bjerget* / *Den flyver væk og kommer aldrig igen* | Kast, og hold øje med bjerget | Stenen kom hele vejen rundt og tilbage til bjerget! Den falder stadig, men Jorden runder væk under den lige så hurtigt |
+| 2 *8 km i sekundet* | Nu kaster du med 8 km i sekundet. Hvad sker der med stenen? | *Den lander på den anden side af Jorden* / *Den kommer tilbage til bjerget* / *Den flyver væk og kommer aldrig igen* | Kast, og hold øje med bjerget | Stenen kom hele vejen rundt og tilbage til bjerget! Den falder stadig, men Jorden når hele tiden at runde væk under den (rettet 25. december 2026: "lige så hurtigt" gælder kun en cirkel, og ved 8 km/s er banen en ellipse) |
 | 3 *Ud til Månen* | Newton flyttede stenen længere og længere ud. Hvad sker der med farten? | – | Træk stenens ring ud, til den når Månen | Herude er stenen 27 døgn om at komme rundt, ligesom Månen. Månen er som stenen: Den falder hele tiden, men den rammer aldrig |
-| 4 *To ure* | Men er det den samme kraft? En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut? | *Et par millimeter* / *Lige så langt, 4,9 meter* / *Flere kilometer* | Tryk "Slip begge", og se de to ure | Lige så langt: 4,9 meter! Månens minut passer med stenens sekund, og derfor sagde Newton, at det er den samme kraft |
+| 4 *To ure* | Men er det den samme kraft? En sten falder 4,9 meter på ét sekund. Hvor langt falder Månen på ét minut? | *Et par millimeter* / *Lige så langt, 4,9 meter* / *Flere kilometer* | Tryk "Slip begge", og se de to ure | Lige så langt: 4,9 meter! Newton regnede efter: Det er den samme kraft, men så langt ude er den svagere (rettet 25. december 2026) |
 | 5 **Det så du** | Kernesætningen og opsamlingen | – | Vælg en vej | – |
 
 **De to gæt mod reglen (B4):**
@@ -74,9 +74,9 @@ Fire trin, **to gæt** (trin 2 og 4), højst fem minutter. Hver "Så" har højst
 
 **Hvorfor …? (`mereSpørg` og `mere`, B20):**
 - Trin 1, "Kan man kaste sådan?": "Så højt et bjerg findes ikke, og luften ville bremse stenen. Newton skrev selv, at man skal tænke sig, at der ingen luft er."
-- Trin 2, "Hvorfor rammer den aldrig?": "På ét sekund falder stenen ca. 5 meter. Men den når også 8 km frem, og på 8 km runder Jorden ca. 5 meter nedad. Så stenen kommer ikke tættere på."
+- Trin 2, "Hvorfor rammer den aldrig?": "I det første sekund falder stenen 4-5 meter. Men den når også 8 km frem, og på 8 km runder Jorden ca. 5 meter nedad. Så stenen rammer ikke jorden."
 - Trin 3, "Hvad hvis den ikke faldt?": "Så ville Månen fare lige ud ad den stiplede linje og blive væk. Tyngden trækker den væk fra linjen hele tiden, og derfor bliver banen rund."
-- Trin 4, "Hvorfor et minut og et sekund?": "Månen er 60 gange så langt fra Jordens midte som stenen, og dér er tyngden 60 · 60 gange svagere. Til gengæld falder man 60 · 60 gange så langt på et minut som på et sekund. Det går lige op."
+- Trin 4, "Hvorfor et minut og et sekund?": "På ét sekund falder Månen kun 1,4 millimeter. Derfor skal den have et helt minut for at nå lige så langt som stenen. Hvor meget svagere er tyngden så derude? Det finder du ud af i Månetesten." (Siger ikke 60 · 60, for det er gådens del 1.)
 
 **Scenen i hvert trin:**
 - **Trin 1:** Kobberstikket fylder scenen. Stenen ligger på bjerget V med en lyseblå ring om, og man trækker den baglæns som en slangebøsse (målet er rundt, B5). Længden giver farten: 1 til 7 km i sekundet, vist ved stenen. Den flyver med et guldspor (1-2 s), lander med et lille støvpust, og et tal står dér: "2.200 km". Gamle spor bliver stående svagt, så tre kast ligner buerne til D, E og F på tegningen. Et kort kast tæller også, men trinet venter på tre, der hver når længere. "Vis mig" (Næste ›) kaster 4, 6 og 7.
@@ -101,7 +101,7 @@ Fire trin, **to gæt** (trin 2 og 4), højst fem minutter. Hver "Så" har højst
 
 Linjen, når den passer: "60 · 60 = 3.600 gange svagere. Dobbelt så langt væk er tyngden fire gange så svag, og tre gange så langt væk ni gange." Forkerte brikker får ingen rød farve, stregen viser det selv.
 
-**Del 2: Hvor langt væk er Månen?** "Men det passer kun, hvis Månen er 60 jordradier væk. Var den det? Astronomerne var ikke enige." Månen kan nu trækkes langs en lineal med fem mærker fra s. 406. De to streger ændrer sig hver sin vej:
+**Del 2: Hvor langt væk er Månen?** "Vi regnede med, at Månen er 60 jordradier væk. Passer det? Astronomerne var ikke enige." (Rettet 25. december 2026: Før sagde broen svaret, lige før spørgsmålet kom.) Månen kan nu trækkes langs en lineal med fem mærker fra s. 406. De to streger ændrer sig hver sin vej:
 | Mærke på s. 406 | Afstand | Månen falder | Tyngden trækker |
 |---|---|---|---|
 | Tycho | 56½ | 4,6 m | 5,5 m |
@@ -110,7 +110,7 @@ Linjen, når den passer: "60 · 60 = 3.600 gange svagere. Dobbelt så langt væk
 | Kopernikus | 60⅓ | 4,9 m | 4,8 m |
 | Kircher | 62½ | 5,1 m | 4,5 m |
 
-Linjen, når de mødes: **"Ved 60 mødes de. Og i dag ved vi, at Månen i gennemsnit er 60,3 jordradier væk."** Slutbilledet: Linealen bliver til den rigtige afstand, og Månen begynder at gå rundt.
+Linjen, når de mødes: **"Kun ved 60 mødes de. I dag måler vi 60,3 jordradier, så Kopernikus var tættest på. Månen trækker nemlig også lidt i Jorden."** Slutbilledet: Linealen bliver til den rigtige afstand, og Månen begynder at gå rundt.
 
 - **Hvorfor den gåde:** Man finder reglen ved at prøve den mod noget, der er målt, og det er netop delens kernesætning ("De gættede ikke bare"). Del 2 viser, at tallene kun kan passe ét sted.
 - **"Se regnestykket"** (foldeboks, med afspilleren fra `js/bog-regnestykke.js`, ét trin ad gangen): *Newtons tal:* Jorden er 123.249.600 Paris-fod rundt. Månens vej er 60 gange så lang: 7.394.976.000 fod. Den tager 39.343 minutter, altså ca. 188.000 fod (61 km) i minuttet. Faldet er vejen gange sig selv, delt med to gange afstanden: ca. 15 fod. Og stenen falder 15 1/12 fod på ét sekund. *Tal fra i dag:* 1.023 meter i sekundet, 384.400 km, 1,4 mm på ét sekund og 4,9 m på ét minut.
@@ -139,7 +139,7 @@ Linjen, når de mødes: **"Ved 60 mødes de. Og i dag ved vi, at Månen i gennem
 **Fremme:** "Isaac Newton (1643-1727)". To tal: **4,9 meter** (stenen på ét sekund og Månen på ét minut) og **3.600 gange** (så meget svagere er tyngden ude ved Månen). Tre sætninger: "Newton viste, at en sten, Månen, planeterne og Jupiters måner følger den samme regel. Den bruger man stadig, når man sender rumskibe af sted. Men hvad tyngden egentlig *er*, vidste han ikke, og det skrev han selv." Den vigtige knap: **"Se planeterne falde rundt om Solen ›"**.
 
 **Fire spørgsmål:**
-1. **Fik han et æble i hovedet?** Det står ingen steder. Som gammel fortalte Newton selv, at tanken kom, da han så et æble falde: Hvorfor falder det altid lige ned mod Jorden? Det var 60 år efter, så vi ved ikke, hvor meget han huskede rigtigt.
+1. **Fik han et æble i hovedet?** Ikke så vidt vi ved. Over 30 år efter hans død skrev matematikeren Euler, at æblet ramte ham i hovedet. Men Newton fortalte som gammel kun, at tanken kom, da han så et æble falde: Hvorfor falder det altid lige ned mod Jorden? Det var 60 år efter, så vi ved ikke, hvor meget han huskede rigtigt.
 2. **Hvad har fisk med Newton at gøre?** De lærde i London havde brugt pengene på en flot bog om fisk, som næsten ingen købte. Så da Newtons bog var færdig, var der ikke råd til at trykke den. Edmond Halley betalte selv. Bagefter fik han sin egen løn udbetalt i fiskebøger.
 3. **Opdagede Newton tyngdekraften?** Alle vidste, at ting falder. Det nye var, at den samme kraft når helt ud til Månen og planeterne, og at den bliver svagere på en bestemt måde. Den del havde Robert Hooke også gættet på i et brev til ham, men Newton viste, at det passer.
 4. **Hvad er tyngden så?** Det vidste Newton ikke. I 1915 kom Einstein med en ny forklaring: Tungt stof krummer rummet og tiden omkring sig. "Læs Einsteins bog ›" (`opdagelser:einstein:tyngden`).
@@ -156,7 +156,7 @@ Linjen, når de mødes: **"Ved 60 mødes de. Og i dag ved vi, at Månen i gennem
 - Fortælleren og oversættelserne er vores egne. De engelske udgaver bygger på en senere udgave med andre tal.
 
 **Vil du vide mere? (For nørder):**
-- **Jupiters fire måner:** Gang afstanden med sig selv to gange, og del med tiden gange tiden. Med Newtons tal fra s. 403 (5,578 · 8,878 · 14,168 · 24,968 og 1,77 · 3,55 · 7,17 · 16,75 døgn) giver det 55,4 for alle fire. Det er Keplers regel, og derfra kommer 60 · 60.
+- **Jupiters fire måner:** Gang afstanden med sig selv to gange, og del med tiden gange tiden. Med astronomen Flamsteeds målinger fra s. 403 (5,578 · 8,876 · 14,159 · 24,903 og 1,77 · 3,55 · 7,17 · 16,75 døgn) giver det ca. 55 for alle fire. Det er Keplers regel, og derfra kommer 60 · 60.
 - **Kalenderen:** Newton blev født 1. juledag 1642 i England. I vores kalender var det 4. januar 1643.
 - **Bogen er svær med vilje:** På s. 401 skriver han, at han først skrev den let, men lavede den om til matematik for at undgå skænderier med folk, der ikke havde læst begyndelsen.
 - **Samuel Pepys** står på titelbladet, fordi han var formand for Royal Society. I dag kendes han mest for sin dagbog.
@@ -164,7 +164,7 @@ Linjen, når de mødes: **"Ved 60 mødes de. Og i dag ved vi, at Månen i gennem
 - **Merkur** drejer sin bane en lille smule mere, end Newtons regel siger. Det passede først med Einsteins teori.
 
 ## 9. Gør det selv
-**"Se planeterne falde rundt om Solen ›"** åbner **Solsystemets overblik** med linjen: "Træk i tiden. Hver planet er som stenen: Den falder mod Solen hele tiden og rammer aldrig. Merkur er tættest på, hvor tyngden trækker hårdest, så den når fire omgange, mens Jorden går én." *N5 tjekker på skærmen,* at overblikket kan åbnes med `data-gaa` (`solsystem:overblik`), at skyderen er fremme, og at turen "Rundt om Solen" ikke starter oven i, når man kommer fra bogen.
+**"Se planeterne falde rundt om Solen ›"** åbner **Solsystemets overblik** med linjen: "Træk i tiden. Hver planet er som stenen: Den falder mod Solen hele tiden og rammer aldrig. Merkur er tættest på. Dér trækker tyngden hårdest, så den går hurtigst, og vejen rundt er kortest. Derfor når den fire omgange, mens Jorden går én." *N5 tjekker på skærmen,* at overblikket kan åbnes med `data-gaa` (`solsystem:overblik`), at skyderen er fremme, og at turen "Rundt om Solen" ikke starter oven i, når man kommer fra bogen.
 
 Linjen gentager ikke overblikkets "Hvorfor er de inderste hurtigst?" ordret, men bygger videre på stenen. Mulighed B (Jupiter → Månerne) er Galileis og Rømers sted og bruges ikke en tredje gang.
 
@@ -211,7 +211,7 @@ Alt fra faktafilen har kilde og sikkerhed dér. **Nyt eller slået op 22. decemb
 | Rumstationen: ca. 5 miles (8 km) i sekundet, en omgang på ca. 90 minutter | NASA "Space Station Facts and Figures". 28.200 km/t = 7,8 km/s (Wikipedia) | Sikker ("knap 8") |
 | Himlen fulgte andre regler (Aristoteles) | Wikipedia "Sublunary sphere" | Ret sikker |
 | Tallene i gåden (fem afstande) | Regnet med Newtons egne tal (omkredsen, 39.343 minutter, 15 1/12 fod) | Sikker |
-| Jupiters måner: 55,4 for alle fire (Callisto 55,5) | Regnet med tabellen s. 403 | Sikker. Skriv "ca. 55,4" |
+| Jupiters måner: 55,4 · 55,4 · 55,3 · 55,0 med Flamsteeds målte række | Regnet med tabellen s. 403 | Sikker. Skriv "ca. 55". Brug ikke den nederste række (55,4 for alle): Den er regnet ud med Keplers regel |
 
 **Tjekket i N5b** (resultatet står i [newton-tekster.md](fakta-videnskabsfolk/newton-tekster.md) afsnit 4): "Man bruger stadig Newtons regel til rumskibe" (NASA), Månens mindste og største afstand (NASA), og at Newton skrev i 1713, at han ikke kendte grunden (står allerede i `rumtid.js` med kilde).
 
