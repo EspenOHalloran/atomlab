@@ -258,8 +258,9 @@ export const GÅDE = {
       4: 'Kircher sagde 62½. Så ville tyngden slet ikke trække så langt, som Månen falder.',
       før: 'Her ville tyngden trække Månen længere ned, end den falder.',
       efter: 'Her ville tyngden ikke trække så langt, som Månen falder.',
-      // Med tal fra i dag: Trækker kun Jorden, giver 27,32 døgn 60,1 jordradier. Med Månens masse 60,4. Målt 60,3
-      mødes: 'Kun ved 60 mødes de. I dag ved vi, at Månen i gennemsnit er 60,3 jordradier væk, så Kopernikus var tættest på. Forskellen kommer mest af, at Månen også trækker i Jorden.',
+      // Med tal fra i dag: Trækker kun Jorden, giver 27,32 døgn 60,1 jordradier. Med Månens masse 60,4. Målt 60,3.
+      // Kort, for på en lille telefon er der kun plads til to linjer, før man skal rulle
+      mødes: 'Kun ved 60 mødes de. I dag måler vi 60,3 jordradier, så Kopernikus var tættest på. Månen trækker nemlig også lidt i Jorden.',
     },
   },
   // "Se regnestykket" (N4b): Newtons tal fra s. 406-407 og tal fra i dag. linje er i opmærkningen til matte(), hvor \l{nøgle}{…}

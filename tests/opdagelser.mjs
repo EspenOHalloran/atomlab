@@ -1895,7 +1895,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await r.page.tap('#opdBog .ng-sted >> nth=2');
   await vent(r.page, () => document.querySelector('#opdBog .ng-regn'));
   const ro2 = await r.page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
-  tjek('Newtons gåde, del 2 på 844×390 med "reducer bevægelse": Et tryk på Vendelin får stregerne til at mødes med det samme', ro2.del2.z === 1 && ro2.del2.r === 60 && ro2.del2.sammen === 1 && /Ved 60 mødes de/.test(ro2.linje), JSON.stringify(ro2));
+  tjek('Newtons gåde, del 2 på 844×390 med "reducer bevægelse": Et tryk på Vendelin får stregerne til at mødes med det samme', ro2.del2.z === 1 && ro2.del2.r === 60 && ro2.del2.sammen === 1 && /ved 60 mødes de/.test(ro2.linje), JSON.stringify(ro2));
   await r.ctx.close();
 }
 // Med "reducer bevægelse" når stenen frem med det samme (N2)
