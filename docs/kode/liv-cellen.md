@@ -11,7 +11,14 @@
 ## Sådan er den gjort let til tablet
 Målt uden grafikkort med `node tests/vaerktoejer/liv-tid.mjs tablet celle=gammel ""` (1340 × 800, kun forholdet tæller):
 
-@@TABEL@@
+| | Den gamle | Skitsen | Den nye |
+|---|---|---|---|
+| Hele billedet med glød | 117-121 ms (136-149 i samme kørsel som den nye) | 153-154 ms (+30 %) | 158-164 ms (ca. +13 %) |
+| Kun scenen | 33-37 ms | ca. 78 ms | 53-54 ms |
+| Trekanter | 20.000 | 107.000 | 73.000 |
+| Tegnekald | 20 | 21 | 19 |
+
+*Mellemtal fra 25. december 2026: Maskinen var langsommere i den sidste kørsel, så sammenlign kun inden for samme kørsel. Den nye blev målt før de to sidste små ændringer (kernens `DYBDER` 3 og færre trekanter i baggrunden). Pc er ikke målt med den nye (den gamle 187-217 ms, skitsen 260-268 ms). Tab A11 er ikke målt.*
 
 - **Stjernehimlen slukkes** (`visHimmel` i `js/stjernehimmel.js`), når væsken dækker den helt. Mælkevejen kostede 21 af 76 ms, selv om den ikke kunne ses. Cellen tænder den igen, når den toner ud eller forlades.
 - **Støjen er ét opslag** i et 3D-billede på 32 × 32 × 32 tal i stedet for otte regnestykker pr. gang.
