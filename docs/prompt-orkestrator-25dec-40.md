@@ -17,7 +17,12 @@ Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Docken:** "Menuen · Stillere dock, trin 2", session_01VDmQu7woNeNP74wFGNDvb3, `claude/dock-stille`. Merger selv.
 - **Teksterne er færdige som skitse** (`claude/introtur-tekster`, sessionen er arkiveret): skilte, tre skrifter og reviewet af historien på https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F. Forslagene står i `docs/prompt-introtur-tekster.md` på grenen (afsnit 3).
 
+- **Cellen:** "Molekyler · Liv: den nye celle", session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge.
+
+**Blender i introturen** (brugeren spurgte 25. december: "Er der andet der anvendes i Introen som skal have en tur i blenderen?"). (39)'s svar: Nej, ikke lige nu. Stearinlyset har bordet fra Blender. Hylden er den eneste anden kandidat ([drejebog-introtur.md](drejebog-introtur.md)), men brugeren kalder den introturens flotteste del, så den røres ikke uden et ja. Resten er shadere og data. Når cellen er godkendt, kan den måske blive en ny scene før DNA'et (kun en idé, spørg først).
+
 ## Spørgsmål til brugeren, ét ad gangen
+**Stillet sidst og ikke besvaret:** nr. 4, hylden i Opdagelserne. Siger brugeren ja: 1 PR i en ny session (Opus, high) efter [review-visuelt.md](review-visuelt.md) nr. 1 og PR 1 i [prompt-hylden-blender.md](prompt-hylden-blender.md), uden Blender. Introturens egen hylde røres ikke.
 1. **Besvaret: cellen i Liv.** "Ja, byg cellen og væsken ind i Liv" (PR 1 og PR 2). PR 1 kører i "Molekyler · Liv: den nye celle" (`claude/liv-review`, Opus, xhigh) og **stopper før merge**, til brugeren har målt farten på Tab A11. Åbnet celle, farverne og detaljerne er valgt af orkestratoren efter reviewet, kan ændres. PR 2 (væsken) bagefter i sin egen session, `docs/prompt-liv-vaeske.md`.
 2. **Besvaret: introturens skrift og tekster.** "Brug skrift c, byg de nye skilte og alle ændringerne": C, Cormorant Garamond, skiltene og alle ændringerne.
 3. **Go til byggeriet:** [prompt-introtur-tekster.md](prompt-introtur-tekster.md) (valgene står i den) i en ny session (Opus, high), så snart lyden er merget. Ingen nye spørgsmål først.
