@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Curies bog, C8 "Om Curie"** ([billede](../../curie/om-curie.jpg), [koden](../../kode/opdagelser-curie-2.md), status **"prøve"**). **Bogen er hel (C1-C8).** Siden svarer på, hvad Marie selv gjorde, hvor tæt hun var på ikke at få Nobelprisen, om hun døde af strålingen, og om man kan se hendes notesbøger. "Se en radiumkerne henfalde" stiller radium frem i Værkstedet. Man kommer tilbage til bogen fra polonium, radium og curium, "Er det farligt?", barium i Lys og farver og Tychos og Einsteins bog. Bohrs svarsedler har fået linket til to qubits, og testen `opdagelser` er delt i to.
+
 **Senest lavet (25. december 2026): Curies bog, C7 "Siderne fra 1898"** ([billede](../../curie/siderne-1898.jpg), [koden](../../kode/opdagelser-curie-2.md), status **"prøve"**). De fire rigtige sider fra *Comptes rendus* med tallene fra turen og navnene polonium og radium. Elleve steder lyser, og hele teksten står på fransk og dansk i "Linje for linje". Man kommer dertil fra splinten med "Læs siderne fra 1898".
 
 **Senest lavet (25. december 2026): Curies bog, C6 "Find splinten"** ([billede](../../curie/find-splinten.jpg), [koden](../../kode/opdagelser-curie-2.md), status **"prøve"**). Et rigtigt foto af en af Maries røntgenvogne og et lille spil: To billeder fra to steder, to snore og et kryds viser, hvor dybt en splint sidder (5, 2 og 10 cm). Man kommer dertil fra Skuret med "Så kom krigen".

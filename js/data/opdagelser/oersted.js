@@ -227,7 +227,7 @@ export const BOGEN = {
   hentVedTryk: true,
   sider: [
     {
-      id: 's1', fane: 'Midt i timen', fil: 'billeder/biblioteket/oersted-s1.webp', b: 1000, h: 1375,
+      id: 's1', fane: 'Midt i undervisningen', fil: 'billeder/biblioteket/oersted-s1.webp', b: 1000, h: 1375,
       alt: 'Side 1: øverst titlen på latin med store bogstaver, Experimenta circa effectum conflictus electrici in acum magneticam. Under den tre afsnit med tæt, trykt tekst.',
       om: 'Først fortæller Ørsted, hvordan det begyndte, hvem der så på, og hvordan batteriet var bygget.',
       steder: [
@@ -386,7 +386,7 @@ export const OM = {
       // Ørsteds egne beretninger (1821 og 1830), Gilbert i Annalen der Physik 66 (1820) s. 292 og Hansteens brev til Faraday 30. december
       // 1857. Hansteen flyttede til Norge i 1814. Alle fire er læst (docs/fakta-videnskabsfolk/oersted.md afsnit 3)
       spørgsmål: 'Var det et tilfælde?',
-      svar: 'Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar før timen. Men han vidste ikke, om det ville virke. En tysk redaktør skrev i 1820, at det var et tilfælde. Året efter svarede Ørsted, at hans tilhørere havde hørt ham forudsige det. Næsten 40 år efter skrev nordmanden Christopher Hansteen også om et tilfælde, men han boede i Norge dengang og så det nok ikke selv.',
+      svar: 'Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar før undervisningen. Men han vidste ikke, om det ville virke. En tysk redaktør skrev i 1820, at det var et tilfælde. Året efter svarede Ørsted, at hans tilhørere havde hørt ham forudsige det. Næsten 40 år efter skrev nordmanden Christopher Hansteen også om et tilfælde, men han boede i Norge dengang og så det nok ikke selv.',
     },
     {
       // Gazzetta di Trento 3. august 1802, oversat hos Fahie (1884), s. 257-262
@@ -423,7 +423,7 @@ export const OM = {
     punkter: [
       'Der er ingen tegninger i skriftet. Alle billeder i turen og gåden er vores egne.',
       'De første forsøg var tidligt i 1820 og de store i juli. Den præcise dag for det første kender vi ikke sikkert.',
-      'Hvad der præcis skete i timen, er man ikke enige om. Ørsted skrev, at nålen kun rørte sig svagt, og det følger vi. Hansteen skrev, at den svingede meget. Om tråden glødede i timen, ved vi ikke. I trin 1 er den mørk.',
+      'Hvad der præcis skete i undervisningen, er man ikke enige om. Ørsted skrev, at nålen kun rørte sig svagt, og det følger vi. Hansteen skrev, at den svingede meget. Om tråden glødede dengang, ved vi ikke. I trin 1 er den mørk.',
       'Tråden gløder for pænt, og kasserne virker én for én. I et rigtigt batteri som hans skulle alle kasser i rækken være fyldt, før strømmen løb. Og batterier fra dengang blev hurtigt svagere.',
       'Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber.',
       'I laboratoriet har vi selv valgt, hvor nålen ender med jern imellem. I virkeligheden kommer det an på pladen, og hvordan den ligger.',
