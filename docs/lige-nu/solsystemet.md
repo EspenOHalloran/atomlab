@@ -25,6 +25,6 @@
 
 **Galileis bog (sporet Videnskabsfolkene, G3, 21. december 2026):** Ved Jupiter → Månerne har emnet "Hvem fandt dem?" (`js/data/sider/jupiter.js`) fået knappen "Læs Galileis bog ›", og citatet `galileiJupiter` har den samme.
 
-**Supernovaen (jeres fund 25. december 2026):** "den stjerne der eksploderer ikke er ligeså flot som solen". Den får sin egen overflade, når I siger go (opgave 8 i [køen](../prompt-orkestrator-25dec-43.md)).
+**Supernovaen (jeres fund 25. december 2026):** "den stjerne der eksploderer ikke er ligeså flot som solen". **Jeres go samme dag: "lav det først".** [Prompten](../prompt-supernova-stjerne.md).
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).
