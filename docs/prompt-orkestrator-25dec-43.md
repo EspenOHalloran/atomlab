@@ -24,6 +24,7 @@ Brugeren sagde kl. 11.11 "Go" (introen) og "Fortsæt med resten".
 5. Drejebogen om kvantecomputeren og kryptering kører (se ovenfor). Byg først, når brugeren har set den.
 6. **Kog [Ikke afprøvet](ikke-afproevet.md) ned** fra ca. 80 til ca. 10 punkter, resten til arkivet (kun dokumenter, Småting, Opus, medium). Lovet brugeren 25. december. Kan tage enhver fri plads, helst når nr. 1-3 er merget.
 7. **Blender-skitse af Batteriet, brugerens go 25. december** (Batteriet, Opus, xhigh, efter nr. 1 og 2). Et opskåret batteri på et bord med plader af kobber og aluminium, ledninger, en rigtig afbryder og en lampe. Krystallerne, ionerne og elektronerne bliver i koden. Vises først med en adresse og før- og efter-billeder. Sig ærligt, at atomerne er tegnet alt for store, og lad ikke batteriet tage blikket fra ionerne. Prompten er ikke skrevet. **Bagefter, også med go 25. december, én Blender-opgave ad gangen:** "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en kort drejebog, brugeren ser først ( [køen](plan-grafisk-loeft.md)).
+8. **De fem ryk i introturens flammescene** (Forløb, Opus, high): find årsagen, og ret den. Tallene står i [lige-nu/forloeb.md](lige-nu/forloeb.md).
 
 **Brugerens regel 25. december:** Blender er standard for ny grafik (CLAUDE.md og [blender.md](erfaringer/blender.md)).
 
