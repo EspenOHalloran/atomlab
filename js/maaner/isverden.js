@@ -17,7 +17,7 @@ import { efterTrin } from '../grafiktrin.js';
 import { ØJE, LAG_GLSL, LAG_LÆS_GLSL, netVertex, lavKerne, skyggeKantGlsl, SKYGGE_GLID_GLSL, SKYGGE_GLID_HOVED } from '../solsystem/landskab-kerne.js';
 import { lavGasplanet } from '../solsystem/planet.js';
 import { ringTekstur, RING_IND, RING_UD, RING_GLSL } from '../solsystem/ringe.js';
-import { MÅNE_KLODE, SÆNK } from './maaneklode.js';
+import { MÅNE_KLODE, SÆNK, GUL_RING_GLSL } from './maaneklode.js';
 import { detaljeHoved, detaljeFragment, detaljeTrin, detaljeFil, DETALJE_TRIN, DETALJE_VERTEX, DETALJE_VERTEX_HOVED } from './detalje.js';
 import { RYG_GLSL } from './isrygge.js';
 import { lavBlokke } from './blokke.js';
@@ -118,6 +118,7 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
   uniform float uKlodeKort, uKlodeSrgb;
   uniform mat3 uTilMaane;                  // fra stedets retninger (øst, op, syd) til månens (som klodens kort)
   uniform float uKlodeVaegt;               // 1: hele landskabet ser ud som kloden (lige når det slås til under flyvningen)
+  ${GUL_RING_GLSL}
   varying vec2 vEN;
   varying vec3 vRel;
   varying vec3 vN;
@@ -478,6 +479,8 @@ function fragment(sne, solTan, maks, R, kortSkala, måne, blokGlsl = '') {
         ud += vec3(1.0, 0.98, 0.95) * uSolLys * sp * pr * naer * sk * 6.0 * (1.0 - smoothstep(0.004, 0.012, fod));
       }
     }
+    // Den gule ring fra kredsløb, mens den toner ud i begyndelsen af flyvningen (samme cirkel som på kloden under landskabet)
+    if (uRingA > 0.0) ud = medRing(ud, asin(min(length(vRel.xz) / ${(R - SÆNK * 1000).toFixed(1)}, 1.0)));
     gl_FragColor = vec4(ud, 1.0);
   }`;
 }
@@ -742,6 +745,7 @@ export function lavIsverden({ renderer, data, hent, st }) {
     uFraSol: { value: new THREE.Vector3() },
     tKlode: { value: null }, uKlodeKort: { value: 0 }, uKlodeSrgb: { value: 0 }, uTilMaane: { value: new THREE.Matrix3() },
     tDetalje: { value: null }, uDetalje: { value: 0 }, uLangt: { value: 1 }, uKlodeVaegt: { value: 0 },
+    uRingR: { value: 0.05 }, uRingA: { value: 0 }, uTid: { value: 0 },
   };
   // Blokkene tæt på i 3D (js/maaner/blokke.js, Normal og Høj): de deler landskabets lys og skygger, og landskabet læser
   // deres skyggekort
@@ -930,6 +934,8 @@ export function lavIsverden({ renderer, data, hent, st }) {
     get klar() { return klar; },
     // Hvor meget landskabet ser ud som kloden (0-1, sat af staamaaner.js under flyvningen)
     klodeVægt(v) { u.uKlodeVaegt.value = v; },
+    // Den gule ring, mens den toner ud (som klodens ring i maaneklode.js)
+    ring(r, a, tid) { u.uRingR.value = r; u.uRingA.value = a; u.uTid.value = tid; },
     get tid() { return klokke; },
     // Over 24 tæller et nyt døgn. Under 24 er det klokken i samme døgn (skyderen).
     set tid(t) { dag += Math.floor(t / 24); klokke = ((t % 24) + 24) % 24; opdaterHimmel(); },
