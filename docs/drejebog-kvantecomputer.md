@@ -1,6 +1,6 @@
 # Drejebog: Kvantecomputeren og låsen (Kvantefysik, forløb 4 og 5)
 
-*Lavet 25. december 2026 af Opus xhigh i stedet for Fable, efter [prompten](prompt-kvantecomputer-drejebog.md) og jeres "Go til kvantecomputer og krypro". **Intet er bygget. Byggeriet venter på jeres svar i afsnit 11.** Fakta: [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md) og [fakta-kryptering.md](fakta-kryptering.md). Den afløser forløb 4 i [drejebog-kvantefysik.md](drejebog-kvantefysik.md). Teksterne er udkast og skal gennem `/faktatjek`.*
+*Lavet 25. december 2026 af Opus xhigh i stedet for Fable, efter [prompten](prompt-kvantecomputer-drejebog.md) og jeres "Go til kvantecomputer og krypro". **Intet er bygget endnu. Jeres svar står nederst.** Fakta: [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md) og [fakta-kryptering.md](fakta-kryptering.md). Den afløser forløb 4 i [drejebog-kvantefysik.md](drejebog-kvantefysik.md). Teksterne er udkast og skal gennem `/faktatjek`.*
 
 ## 1. Kort
 - **To forløb, ikke ét.** "Hvordan regner en kvantecomputer?" og "Hvordan virker en lås, alle kan smække?" er to idéer, og sammen ville de tage ti minutter. Forløb 5 bruger forløb 4 i ét trin.
@@ -170,5 +170,7 @@
 1. **De to forløb: "byg begge"** (25. december 2026). Kvantecomputeren først.
 2. **Sammenfiltring:** "lad mig tage stilling til 3d om sammenfiltring når version 1 er færdig" (25. december 2026). Trin 4 bygges som i drejebogen. 3D-forløbet er hverken besluttet eller afvist: Spørg igen, når version 1 er færdig.
 3. **Rækkefølgen:** "Byg kvantecomputeren nu" (25. december 2026). Den venter ikke på prøven af "Atomets toner" og "Gennem bakken". Prøven bør tages før K3.
+4. **Maskinen i trin 1:** "Den gyldne lysekrone" (25. december 2026). Magne kommer med som et kort.
+5. **Nyheden fra december 2026:** "Gå med din anbefaling" (25. december 2026). Anbefalingen var: Én sætning med dato i "Ærligt talt" uden firmanavne, men **kun hvis NSA's egen side og en uafhængig kilde støtter den. Ellers udelades den.** Brugeren fik at vide, at Claude er lavet af Anthropic, som er part i nyheden. `www.nsa.gov` er ikke åben i miljøet: Spørg om adgang med en anmodning (`update_environment`), før L2 går i gang.
 
-*(Spørgsmål 4-5 stilles ét ad gangen og skrives ind her. K1 rører hverken maskinen (4) eller nyheden (5) og må starte på den næste ledige plads.)*
+**Alle fem spørgsmål er besvaret, så der må bygges.**
