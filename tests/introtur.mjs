@@ -1,6 +1,7 @@
 // Introturen (#introtur:kort, js/introtur.js, docs/kode/introtur.md): Hele turen kører selv til slutkortet uden at springe en scene over.
 // Pause, næste og stop virker. Intet bliver gemt (✓, "set", guider), og delene er som før bagefter: Ilds lys, og Månen og Europa i
 // Solsystemet. Midten er fri omkring carbonkernen. Scenerne er gjort korte her, så testen tager under et minut.
+// Skiltene: kun i hele turen, væk med "Skjul teksten" og aldrig oven på sætningen.
 // Hele turen (#introtur): grafikvalget på startkortet er kun lånt, alle scener vises, og "Hvor vil du hen?" fører videre.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
@@ -83,7 +84,7 @@ async function heleTuren() {
   const ider = await side.evaluate(() => atomlabTest.introtur.ider());
   tjek('turen kører selv gennem alle syv scener til slutkortet', slut && ider.length === 7 && log.map((l) => l.id).join() === ider.join(), JSON.stringify(log));
   const vej = await vent(side, () => { const e = document.querySelector('.intro-slut.videre .intro-videre'); return e && getComputedStyle(e).pointerEvents === 'auto'; });
-  tjek('slutkortet siger det ærligt (9 ud af 10 kilo) og har de to veje videre', vej && /9 ud af 10 kilo/.test(await side.textContent('.intro-slut')) && await side.locator('.intro-slut button').count() === 2);
+  tjek('slutkortet siger det ærligt (45 af 50 kilo) og har de to veje videre', vej && /50 kilo, er ca. 45/.test(await side.textContent('.intro-slut')) && await side.locator('.intro-slut button').count() === 2);
   tjek('turen gemmer intet', før === await lager(side), await lager(side));
 
   await side.click('.intro-slut [data-hvad="videre"]');
@@ -223,7 +224,43 @@ async function lyden() {
   tjek('er lyden slukket, er der stille, og ingen lydfiler hentes', t.ctx === 'ingen' && !tavs.filer.some((f) => /\.mp3$/.test(f)), JSON.stringify(t));
   await tavs.luk();
 }
-await Promise.all([heleTuren(), udAfTuren(), hel(), lyden()]);
+
+// 5: skiltene. Ordene vises oven på startkortet (ord), så scenerne ikke skal bygges. Der måles hvert halve sekund i hver scene
+async function skilte() {
+  const [{ side, luk }, kort] = await Promise.all([åbn('introtur', { viewport: { width: 1280, height: 720 } }), åbn('introtur:kort')]);
+  await Promise.all([side, kort.side].map((s) => vent(s, () => atomlabTest.introtur && document.querySelector('.intro-lag.filmskrift') && [...document.styleSheets].some((x) => x.href?.endsWith('introtur.css')))));
+  const mål = (s, liste) => s.evaluate(async (l) => {
+    const { LISTER } = await import('/js/data/introtur.js'), [tekst, skilt] = ['.intro-tekst', '.intro-skilt'].map((v) => document.querySelector(v));
+    const med = [], fejl = [];
+    LISTER[l].forEach((sc, n) => {
+      for (let t = 0; t <= sc.sek; t += 0.5) {
+        atomlabTest.introtur.ord(n, t);
+        if (!skilt.classList.contains('vist')) continue;
+        if (med.at(-1) !== sc.id) med.push(sc.id);
+        const a = skilt.getBoundingClientRect(), b = tekst.getBoundingClientRect();
+        const ude = a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight;
+        const oveni = tekst.classList.contains('vist') && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        if (ude || oveni) fejl.push([sc.id, t, ude ? 'uden for skærmen' : 'oven på sætningen']);
+      }
+    });
+    return { med, fejl };
+  }, liste);
+  const ud = {};
+  for (const [width, height] of [[1280, 720], [360, 640], [640, 360]]) {
+    await side.setViewportSize({ width, height });
+    ud[`${width}x${height}`] = await mål(side, 'hel');
+  }
+  const ider = await side.evaluate(() => atomlabTest.introtur.ider().slice(0, -1).join());
+  tjek('alle scener før solopgangen har et skilt, og det ligger aldrig oven på sætningen (pc og telefon)', Object.values(ud).every((x) => x.med.join() === ider && !x.fejl.length), JSON.stringify(ud));
+  tjek('den korte tur har ingen skilte', (await mål(kort.side, 'kort')).med.length === 0);
+  await side.evaluate(() => atomlabTest.introtur.ord(0, 8));
+  const synlig = (v) => vent(side, (x) => getComputedStyle(document.querySelector('.intro-skilt')).opacity === x, v, 5000);
+  const før = await synlig('1');
+  await side.keyboard.press('t');
+  tjek('"Skjul teksten" skjuler også skiltet', før && await synlig('0'));
+  await Promise.all([luk(), kort.luk()]);
+}
+await Promise.all([heleTuren(), udAfTuren(), hel(), lyden(), skilte()]);
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
