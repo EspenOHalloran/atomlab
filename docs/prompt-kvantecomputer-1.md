@@ -1,6 +1,6 @@
 # Prompt: Kvantecomputeren K1 (kuglen med pilen)
 
-*Skrevet 25. december 2026. **Må først køres, når brugeren har svaret på spørgsmålene i [drejebogen](drejebog-kvantecomputer.md) afsnit 11,** og svarene er skrevet ind under "Jeres svar". Spor: Kvantefysik. **Model: Opus. Effort: høj.** Gren: `claude/kvantecomputer-k1` fra `origin/main`. Én PR.*
+*Skrevet 25. december 2026. **Klar: Brugeren har svaret på alle spørgsmål 25. december** ([drejebogen](drejebog-kvantecomputer.md), "Jeres svar"). Spor: Kvantefysik. **Model: Opus. Effort: høj.** Gren: `claude/kvantecomputer-k1` fra `origin/main`. Én PR.*
 
 Navngiv chatten "Kvantefysik · Kvantecomputeren K1: Kuglen med pilen".
 
