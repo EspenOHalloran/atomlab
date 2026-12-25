@@ -1,9 +1,10 @@
 // Gåden i bogen om Tycho Brahe: "Tychos tal" (Opdagelserne, docs/drejebog-tycho.md, afsnit 6, T3 19. november 2026).
 // Tychos kort over Cassiopeia (s. B1b) i træsnitsstil med bogstaverne A-H og uden I, den nye stjerne. Tre stjerner har
 // Tychos tal (B Schedir 7° 55′, G stolens top 5° 21′ og D hoften 5° 1′). Et tryk slår en cirkel med tallet som en
-// passer, og den nye stjerne står der, hvor cirklerne mødes. To cirkler mødes to steder, og det tredje tal vælger det
-// rigtige (det, man selv finder, stilguiden C3). Et tryk på mødestedet tegner stjernen I, og "Og i dag?" viser nutidens
-// tal. Man kan ikke fejle: Et forkert sted ryster bare lidt.
+// passer, og den nye stjerne står der, hvor cirklerne mødes. To cirkler mødes to steder (med B er det ene uden for kortet,
+// og så siger linjen det), og det tredje tal vælger det rigtige (det, man selv finder, stilguiden C3).
+// Et tryk på mødestedet tegner stjernen I, og "Og i dag?" viser nutidens tal. Man kan ikke fejle: Et forkert sted ryster
+// bare lidt.
 //
 // lavGåde(felt, _, { rolig, tekster, løst, påLøst, påVidere }) fylder opslagets felt (.bog-scene fra js/bog.js) med
 // forordet (broen fra turen) og så gåden, og giver { fjern(), test }. Teksterne er GÅDE i js/data/opdagelser/tycho.js.
@@ -207,12 +208,12 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       const b = knap('tg-møde-knap', p, `Mødested ${i + 1}`, { rigtig: p.rigtig ? 'ja' : 'nej' });
       b.addEventListener('click', () => vælgSted(b, p));
     });
-    sætLinje(tegnet.length === 0 ? L.start : tegnet.length === 1 ? L.én : tegnet.length === 2 ? L.to : L.tre);
+    sætLinje(tegnet.length === 0 ? L.start : tegnet.length === 1 ? L.én : tegnet.length === 2 ? (steder.length > 1 ? L.to : L.toUde) : L.tre);
   }
 
   function vælgSted(b, p) {
     if (fundet) return;
-    if (tegnet.length < 3) { sætLinje(L.begge); ryst(b, rolig); return; }
+    if (tegnet.length < 3) { sætLinje(mødesteder().length > 1 ? L.begge : L.beggeUde); ryst(b, rolig); return; }
     if (!p.rigtig) { sætLinje(L.kunTo); ryst(b, rolig); return; }
     find();
   }
