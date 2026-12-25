@@ -106,6 +106,13 @@ function byg(gåder) {
   const sti = fuld(punkter, new THREE.Color(0.32, 0.5, 0.85), { bredde: 2.5, lys: styrke });
   // Ikke additiv: Ellers lyser stregen op, hvor to stykker mødes (prikker langs stien med gløden)
   sti.material.blending = THREE.NormalBlending;
+  // Enderne toner ud til gennemsigtig og ikke til sort (ellers er de en mørk streg foran Mælkevejen). 0,85 er farvens største tal
+  const kant = sti.material.onBeforeCompile;
+  sti.material.onBeforeCompile = (shader) => {
+    kant(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );',
+      'float styrke = clamp( max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ) / 0.85, 0.0, 1.0 );\n\t\t\tgl_FragColor = vec4( diffuseColor.rgb / max( styrke, 0.001 ), alpha * styrke );');
+  };
   gruppe.add(sti);
   ekstra.push(sti);
 
