@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { verden, LAV_KVALITET } from '../scene3d.js';
 import { bagt, lavMappe, tekstur, ende } from '../blender/bagt.js';
 import { hentBlob } from '../hentning.js';
+import { medSpejling, pladeTal, lavTrådBillede } from './spejling.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MAPPE = lavMappe('kvante');
@@ -26,10 +27,13 @@ const LAMPER = [
 ];
 // Pladerne ligger mellem hinanden og ser mest guld og kobber, når man ser på dem fra siden. Den varme væg hele vejen rundt er det, de spejler
 // (de kan ikke spejle selve maskinen).
-const VARM_VÆG = [[15, 6, [-3, 3.6, -16], [1.0, 0.64, 0.32], 0.8], [16, 5, [-17, 2.5, -4], [1.0, 0.66, 0.34], 0.6]];
+const VARM_VÆG = [[4.5, 7, [-6, 4.2, -15], [1.0, 0.76, 0.50], 0.55], [3, 6, [6, 3.6, -15], [1.0, 0.72, 0.44], 0.22], [5, 6, [-16, 3, 0], [1.0, 0.76, 0.48], 0.5]];
+// Den bagte skygge på stænger og kobberbroer er for hård (de blev brune som træ), så den løftes så meget
+const LØFT = { stang: 0.55, bro: 0.45 };
+const HVID = new THREE.Color(1, 1, 1);
 function studie(ekstra = []) {
   const scene = new THREE.Scene();
-  scene.background = ekstra.length ? new THREE.Color(0.15, 0.09, 0.045) : new THREE.Color(0.016, 0.018, 0.030);
+  scene.background = ekstra.length ? new THREE.Color(0.060, 0.044, 0.026) : new THREE.Color(0.016, 0.018, 0.030);
   const net = [...LAMPER, ...ekstra].map(([b, h, plads, farve, styrke]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...farve).multiplyScalar(styrke), side: THREE.DoubleSide }));
     m.position.set(...plads);
@@ -58,12 +62,21 @@ export async function hentMaskine() {
   const M = {
     guld: lav({ metalness: 1, roughness: 0.2 }),
     blank: lav({ metalness: 1, roughness: 0.24 }),
-    plade_guld: lav({ metalness: 1, roughness: 0.24, map: lys, envMap: rumPlader }),
-    plade_blank: lav({ metalness: 1, roughness: 0.36, map: lys }),
-    chip: lav({ metalness: 0, roughness: 0.22 }, 'lak'),
+    bro: lav({ metalness: 1, roughness: 0.28, envMap: rumPlader }),
+    holder: lav({ metalness: 1, roughness: 0.3, envMap: rumPlader }),
+    chip: lav({ metalness: 0, roughness: 0.16, color: 0x6f8296 }, 'lak'),
     lys: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.30, 0.46, 0.62) }),
     qubit: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), // (farven er i hver plads)
   };
+
+  // Pladerne spejler ledningerne og hinanden (js/kvante/spejling.js). Hver har sit materiale med sine tal, men de deler shader
+  const tråde = lavTrådBillede();
+  const uTilMaskine = { value: new THREE.Matrix4() };
+  const stænger = plader.slice(1).map(([, y]) => { const [x, , z] = pladser.stang.find((q) => Math.abs(q[1] - q[5] - y) < 0.02); return Math.hypot(x, z); });
+  const pladeMat = (nr, slags) => medSpejling(
+    lav({ metalness: 1, roughness: slags === 'guld' ? 0.24 : 0.36, map: lys, envMap: slags === 'guld' ? rumPlader : rum }),
+    { ...pladeTal(plader, stænger, nr), tTraade: { value: tråde }, uTilMaskine }, NAVN,
+  );
 
   const gruppe = new THREE.Group();
   gruppe.scale.setScalar(SKALA);
@@ -76,7 +89,7 @@ export async function hentMaskine() {
   for (const [navn, slags] of Object.entries(mat)) {
     const form = gltf.scene.getObjectByName(navn);
     const g = form.geometry;
-    const materiale = navn === 'qubit' ? M.qubit : navn.startsWith('plade_') ? M[`plade_${slags}`] : M[slags];
+    const materiale = navn === 'qubit' ? M.qubit : navn.startsWith('plade_') ? pladeMat(plader.findIndex(([n]) => `plade_${n}` === navn), slags) : M[navn] ?? M[slags];
     const liste = pladser[navn];
     let net;
     if (liste) {
@@ -88,7 +101,7 @@ export async function hentMaskine() {
         if (vend) drej.multiply(vendt);
         m.compose(new THREE.Vector3(x, y, z), drej, new THREE.Vector3(a, b, c)).multiply(form.matrix);
         net.setMatrixAt(i, m);
-        net.setColorAt(i, farve.setRGB(r / 255, gr / 255, bl / 255));
+        net.setColorAt(i, farve.setRGB(r / 255, gr / 255, bl / 255).lerp(HVID, LØFT[navn] ?? 0));
       });
       net.computeBoundingSphere();
     } else {
@@ -98,6 +111,7 @@ export async function hentMaskine() {
     }
     if (navn === 'qubit') qubits = net;
     net.name = navn;
+    if (navn.startsWith('plade_')) net.onBeforeRender = () => uTilMaskine.value.copy(gruppe.matrixWorld).invert();
     gruppe.add(net);
   }
 
@@ -115,7 +129,7 @@ export async function hentMaskine() {
     sætQubits,
     // Lyset på maskinen, 0-1 (når den toner ud)
     sætLys(x) { uLampe.value = x; },
-    teksturer: () => [lys, rum, rumPlader],
+    teksturer: () => [lys, rum, rumPlader, tråde],
     LAV: LAV_KVALITET,
   };
 }
