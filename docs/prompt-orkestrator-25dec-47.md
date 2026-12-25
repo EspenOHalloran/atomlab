@@ -12,8 +12,8 @@ Navngiv chatten "Orkestrator (47)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Kører
 1. **Curie C7:** startet 25. december kl. 18.28 dansk tid, `claude/curie-c7` (session_01VDmQuA1k485rr9NeyTGYU1). Merges, når den er klar.
-2. **Introens rester:** session_01VDmQu8xkh3BfSf8TbohdBX, `claude/introtur-rester`. Bygget, `--ændret` kører. `main` er åben for den. Den gør selv det sidste færdigt (over 350.000 tokens). Bed derefter brugeren måle igen på pc'en: https://espenohalloran.github.io/atomlab/?maal#introtur (Høj). Før: 25 ryk over 50 ms, det længste 1.680 ms før Gåderne.
-3. **Kvantecomputeren K2b:** session_01VDmQu9eS9V9YrVoxss27Zb, `claude/kvantecomputer-k2`. Trin 1 virker. Går i gang med tre rettelser (større startbillede uden skiltet over toppen, læsbar sti, telefon), tests, Ordbogen og prompten til K3. Merges efter introen.
+2. **Introens rester er merget** (#1134). Venter på brugerens måling på pc'en: https://espenohalloran.github.io/atomlab/?maal#introtur (vælg Høj på startkortet, se hele turen, tryk Kopiér). Før: 1.680 ms ved Gåderne, 548 ms ved bøgerne, 42 billeder/s ved det sorte hul. Den første tur efter opdateringen er den vigtigste måling (browseren gemmer shaderne). Rest til Småting: Scenen Sort hul inde i Gåderne kan stadig fryse kort (`VENT_SHADERE` i `js/gaader/scene.js`).
+3. **Kvantecomputeren K2b:** session_01VDmQu9eS9V9YrVoxss27Zb, `claude/kvantecomputer-k2`. Trin 1 virker. Går i gang med tre rettelser (større startbillede uden skiltet over toppen, læsbar sti, telefon), tests, Ordbogen og prompten til K3. `main` er åben for den.
 4. **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Venter på brugerens måling på Tab A11: [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ). Godt nok: mindst 50 billeder/s, og lige så glat som "I dag". Tjek efter mergen, at `docs/ikke-afproevet.md` er under ca. 5 KB.
 
 **Valgt af orkestratoren, kan ændres af brugeren:** maskinens form i K2 og skiltet med "grader over det koldeste, noget kan blive" (og °C på de to øverste plader), og at afbryder og lampe er i batteriets kreds hele tiden.
