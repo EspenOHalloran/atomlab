@@ -21,7 +21,8 @@ const vinkelForskel = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   // stjerne() bruges stadig af Kosmos, Solstorm og Stjerneovnen, men ikke af Solen
   const kilde = (f) => readFileSync(new URL(`../js/${f}`, import.meta.url), 'utf8');
   // Kornene ser kun på de 8 nærmeste celler. Det giver kun det rigtige billede, når loftet over afstanden er højst (1 - udsvinget)²
-  const nye = kilde('kosmos/solen.js').split('#else')[1];
+  // (de står i stjernestoej.js, som Solen og Supernovaens stjerne deler)
+  const nye = kilde('kosmos/stjernestoej.js').split('#else')[1];
   const tal = (n) => Number(nye.match(new RegExp(`#define ${n} ([0-9.]+)`))[1]);
   tjek(`Solen: kornene med 8 naboer har loftet ${tal('LOFT')} (højst ${((1 - tal('UDSVING')) ** 2).toFixed(4)}), så der ingen revner er`, tal('LOFT') <= (1 - tal('UDSVING')) ** 2 + 1e-9 && tal('FRA') === 0);
   tjek('Solen har sin egen shader, og Solstorm, overblikket og Stjerneovnen bruger stadig stjerne()',

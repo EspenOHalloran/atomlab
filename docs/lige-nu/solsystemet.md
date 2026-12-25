@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (det sorte hul i 4K).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (stjernen i supernovaen).*
 
-**Senest lavet (24. december 2026): Det sorte hul i højeste kvalitet, lavet til 4K** (status **prøve**, nr. 86 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/sorthul.md), [før](../sorthul-4k/foer-turen.jpg), [efter](../sorthul-4k/efter-turen.jpg) og [udsnit](../sorthul-4k/udsnit-foer-efter.jpg)). Årsagen, målt: Den dynamiske opløsning gjorde hullet sløret efter hvert sceneskift, også på et hurtigt grafikkort. Den er rettet på pc. Trinnet Høj har fået fine tråde, gylden gas, en ring uden prikker og mange flere stjerner. Normal og Tablet ser ud som før. Farten på GeForce er ikke målt.
+**Senest lavet (25. december 2026): Stjernen, der eksploderer** (status **prøve**, nr. 88 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/supernova.md), [før og efter](../supernova-stjerne/foer-efter.jpg)). Jeres fund "ikke er ligeså flot som solen": Den er nu en rød kæmpestjerne med få, store bobler, mørk rand, ujævn kant og en tynd dis, bygget på Solens støj (Solen er uændret). Den lyser op, når chokbølgen når overfladen, og den skarpe ring lige før braget er væk, også i introturen. **Mål den på Tab A11:** Tæt på er den lidt dyrere end Solen på tablet (191 mod 174 ms pr. billede i testbrowseren).
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
@@ -15,16 +15,12 @@
 **Næste (venter på jeres go):**
 00. **Feedback fra prøven 16. november 2026:** Alle fem er lavet (nr. 3, Solen, 17. november 2026). Tilbage er jeres målinger af nr. 5 og af Solen med `?maal` på Tab A11. Et foto fra SDO blev fravalgt (kun forsiden, bagsiden tom, 2-4 MB).
 0. **Hakkene på Mars, trin 3 (G1):** Del 1-3 (G, H, A, F, den glidende landing og skyggerne i strimler) er lavet. Tilbage er jeres måling på Tab A11, telefonen A56 og pc'erne (ikke den gamle A7, jeres svar 14. november 2026). Kortene lægges i grafikkortet, mens kameraet står stille over stedet efter flyvningen ned, ikke under selve flyvningen. Viser den stadig ryk, er de næste muligheder B (store kort i strimler) og en kortere stråle for skyggerne (forslag 2). Ellers er G1 trin 3 færdig, og (4) et eftersyn af grafikken med Fable kan komme bagefter. Målingerne står i [maalinger/mars-g1.md](../maalinger/mars-g1.md).
-1. **Merkur og Pluto er færdige** (MP1-MP4, detaljerne står i [historikken](../arkiv/historik/solsystemet.md)). Turen ned på Venus venter på jeres prøve (C: skystriber).
+1. **Turen ned på Venus** venter på jeres prøve (C: skystriber).
 2. **Mars ekstra (næste, jeres beslutning 18. november 2026):** 1) Nordpolen tæt på er lavet (18. november 2026, venter på jeres prøve på Tab A11), 2) stenene i Stå på Mars er lavet (19. november 2026, venter på jeres måling med `?maal` på Tab A11, se "Ikke afprøvet"), 3) Curiosity som 3D-model er lavet (19. november 2026, venter på jeres prøve på Tab A11, se "Ikke afprøvet"), og 4) lyset (L2, en session på jeres pc) er tilbage. **Jeres svar 20. november 2026 (gennemgangen i Småting):** I kan undvære pc'en en time, men **L2 venter, til grafik G2 er bygget og prøvet** (begge rører efterbehandlingen i `scene3d.js`, og G2s pris på Iris Xe viser, hvor meget plads der er til ambient occlusion). Så tages L2 som en session på jeres pc. Prompten står i [prompt-mars-ekstra.md](../prompt-mars-ekstra.md), afsnit 4, og kræver en session på jeres pc. Jeres måling af "Mars anden gang" på Tab A11 står i "Ikke afprøvet".
 3. **Månen:** "Lys på hele Månen" og højderne i 2k/4k er lavet (19. november 2026, venter på jeres prøve, se "Ikke afprøvet"). Saturn S3 og S3b (formen på alle månerne undtagen Titan) er lavet 19.-20. november 2026. Tilbage herfra: **Jorden og Månen flottere** (se [ideer.md](../ideer.md)).
 4. **Tabletrunden** (6. november 2026): Fund 2-4 hører til G1 i [plan-grafik.md](../plan-grafik.md), M8c del 3 og L2 i [plan-mars.md](../plan-mars.md).
 
 4b. **Mørkt stof (køreplanen nr. 8):** MS1-MS4 i [plan-moerkt-stof.md](../plan-moerkt-stof.md), start med MS1 efter jeres go (efter prøven).
 5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner.
-
-**Galileis bog (sporet Videnskabsfolkene, G3, 21. december 2026):** Ved Jupiter → Månerne har emnet "Hvem fandt dem?" (`js/data/sider/jupiter.js`) fået knappen "Læs Galileis bog ›", og citatet `galileiJupiter` har den samme.
-
-**Supernovaen (jeres fund 25. december 2026):** "den stjerne der eksploderer ikke er ligeså flot som solen". **Jeres go samme dag: "lav det først".** [Prompten](../prompt-supernova-stjerne.md).
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).

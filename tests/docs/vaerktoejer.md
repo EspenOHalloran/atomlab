@@ -3,6 +3,7 @@
 *Hører til oversigten [tests/README.md](../README.md). Værktøjerne ligger i `tests/vaerktoejer/`. De tager billeder og måler, og de er ikke tests. De fleste skal have serveren kørende i forvejen.*
 
 - `vaerktoejer/skaermbilleder.mjs fusion` tager billeder af en skærm på pc, tablet og telefon (begge veje). Den venter 7 sekunder, så kameraet er færdigt med at zoome (`VENT=3500` for kortere).
+- `vaerktoejer/supernova-stjerne.mjs <navn> [pc,tablet] [hel,snit,taet,fald,intro,solen]` tager billeder af Supernovaens stjerne hel, skåret op, tæt på, i sammenfaldet og i introturen og af Solen til at sammenligne med. `MAAL=1` måler tiden pr. billede, `TID` er stjernens alder, `INTRO=3.6,3.98` er tidspunkterne i turen.
 - `vaerktoejer/supernova-billeder.mjs <navn> [tidspunkter] [størrelser]` tager billeder af Supernovaens eksplosion på faste tidspunkter med fuld grafik og samme tilfældighed, laver et samlet ark og måler tegnekald og tid pr. billede.
 - `vaerktoejer/kosmos-billeder.mjs supernova 0 v3 s` vælger et fænomen (i Kosmos eller Solsystemet), trykker på knap 0, venter 3 sekunder og tager et billede.
 - `vaerktoejer/tael-batteri.mjs` tæller ord og ting at trykke på inden for skærmen i Batteriet (pc, tablet begge veje og telefon på langs, fire tilstande) og viser alt under 44 px (`VIS=1` tager billeder, `LISTE=1` viser knapperne). Kan rettes til andre laboratorier (Mindre på skærmen).

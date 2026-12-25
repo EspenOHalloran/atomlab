@@ -471,3 +471,7 @@
   - *Gør:* Se på hylden, tryk på et par bøger, og gå tilbage med "Opdagelserne" øverst. Vend tabletten og telefonen.
   - *Se efter:* Kan titlerne læses på telefonen? **Bogen, der åbner sig, er kun set på stillbilleder:** Åbner den glat på en rigtig tablet, eller hakker det?
   - *Godt nok:* Han har lyst til at tage en bog, alle titler kan læses, og bogen åbner uden ventetid.
+- **88. Stjernen, der eksploderer (pc og Tab A11, ca. 3 min):** *Status prøve. Se først [før og efter](../supernova-stjerne/foer-efter.jpg).*
+  - Åbn Kosmos › Supernova. Er stjernen nu lige så flot som Solen? Zoom helt ind, og se boblerne skifte.
+  - Tryk "Vis lagene", og drej. Tryk "Lad stjernen eksplodere": Er skiftet fra stjerne til brag glidende?
+  - Se scenen i introturen på Tab A11: Hakker den, når stjernen kommer frem? Med `?maal#kosmos:supernova` kan farten kopieres (sammen med nr. 81).
