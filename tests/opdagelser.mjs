@@ -1036,7 +1036,8 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
     return [...o.querySelectorAll('.opd-omslag-titel, .opd-omslag-navn, img')].every((e) => { const x = e.getBoundingClientRect(); return x.top >= r.top - 0.5 && x.bottom <= r.bottom + 0.5 && x.height > 0; });
   }));
   tjek('omslagene: titel, navn og portræt står inden for omslaget', omslag);
-  // De ti bøger på én række på pc, tablet på langs og en lav skærm på langs, og navnene står helt (B1: otte omslag er smallere)
+  // De ti bøger på to rækker på pc og tablet på langs (fra 25. december 2026, mere i tests/hylden.mjs) og én på en lav skærm på
+  // langs, og navnene står helt
   const rækker = [];
   for (const [width, height] of [[1920, 1080], [1024, 768], [844, 390], [740, 360], [667, 375], [568, 320], [1280, 800]]) {
     await page.setViewportSize({ width, height });
@@ -1046,7 +1047,7 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
       klippet: [...document.querySelectorAll('#opdHylde :is(.opd-omslag-navn, .opd-omslag-titel)')].filter((e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width > e.closest('.opd-omslag').clientWidth + 0.05 || (e.matches('.opd-omslag-navn') && g.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.05); }).map((e) => e.textContent),
       små: [...document.querySelectorAll('#opdHylde .opd-omslag img')].filter((e) => e.getBoundingClientRect().height < 50).map((e) => e.getAttribute('src')) }))); // en lang titel (Curie, C1) må ikke tage portrættets plads
   }
-  tjek('hylden: de ti bøger står på én række på pc, tablet på langs og en telefon på langs, navnene står helt, og alle portrætter har plads', rækker.every((r) => r.rækker === 1 && !r.klippet.length && !r.små.length), JSON.stringify(rækker));
+  tjek('hylden: de ti bøger står på to rækker på pc og tablet på langs og én på en telefon på langs, navnene står helt, og alle portrætter har plads', rækker.every((r) => r.rækker === (r.bredde >= 1000 ? 2 : 1) && !r.klippet.length && !r.små.length), JSON.stringify(rækker));
   // Tychos omslag åbner forsiden med portrættet, spørgsmålet og W'et. Bogen har kun forsiden, så "Begynd" er der ikke (A9)
   await page.click('#opdHylde [data-bog="tycho"]');
   const tychoÅben = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside' && document.getElementById('opdBog').dataset.bog === 'tycho');
