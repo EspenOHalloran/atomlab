@@ -145,6 +145,8 @@ Fire rigtige sider med klodsen `sider` og de glødende steder. Ved hver side: "S
 
 **"Læg mærke til"** ved s. 1101: "Jeg har undersøgt" står i ental. Den artikel er Maries alene. På s. 177 står der "vi".
 
+**Bygget (C7, 25. december 2026):** De fire oversættelser er tjekket mod siderne. I nr. 2 mangler "par le procédé de Debray" (med Debrays metode), så den står helt i bogen. Der er ét glødende sted mere end i tabellen: prøven med Maries egen sten på s. 1102, for den er bogens bevis. "Læg mærke til" står i linjen ved siden. Hele teksten på de fire sider er oversat i "Linje for linje". Blender: nej, det er rigtige skanninger.
+
 ## 10. Opslag 7: Om Curie
 **Fremme:** "Marie Curie (1867-1934)". To tal: **9 mod 52** (stenene) og **2 nobelpriser**. Tre sætninger: "Marie Curie tog et tal alvorligt, der ikke passede, og viste, at der var et ukendt stof bag. Sammen med Pierre fandt hun to. Hun gav strålingen navnet radioaktivitet." Den vigtige knap: **"Se en radiumkerne henfalde ›"**.
 
@@ -226,7 +228,7 @@ Alt med kilde og sikkerhed står i faktafilen. **Tjekket på selve siderne:** ta
 | [x] **C4 Følg strålingen** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Gåden i tre dele, `begblende` i Ordbogen | Ny `js/bog/curie-gaade.js`, ny `js/data/opdagelser/curie-gaade.js` | Node: der er altid en vej til begge stoffer. Browser: det forkerte glas giver et vink |
 | [x] **C5 Skuret** (lavet 24. december 2026, [koden](kode/opdagelser-curie.md)) | Tallet, der klatrede, mørket (wow 2) og de to spalter | Ny `js/bog/curie-skur.js`, ny `js/data/opdagelser/curie-skur.js` | Node: 138 til 226,45. Browser: mørket, `ROLIG`, teksterne om faren er præcis dem fra drejebogen |
 | [x] **C6 Find splinten** (lavet 25. december 2026, [koden](kode/opdagelser-curie.md)) | Fotoet og spillet | Ny `js/bog/curie-splint.js`, ny `js/data/splint.js` (geometrien uden DOM), `curie-vogn.webp`, `KILDER.md` | Node: formlen og krydset. Browser: træk, tastatur, fotoet hentes først her |
-| [ ] **C7 Siderne fra 1898** | De fire sider med glødende steder | `lav_bogsider.py`, fire `curie-s….webp`, `KILDER.md`, `BOGEN` i `js/data/opdagelser/curie.js` | Stederne ligger inden for siden, og BnF's linje står ved hver |
+| [x] **C7 Siderne fra 1898** (lavet 25. december 2026, [koden](kode/opdagelser-curie.md)) | De fire sider med glødende steder | `lav_bogsider.py`, fire `curie-s….webp`, `KILDER.md`, `BOGEN` i ny `js/data/opdagelser/curie-sider.js` | Stederne ligger inden for siden, og BnF's linje står ved hver |
 | [ ] **C8 Om Curie** | "Om Curie", links begge veje, `/faktatjek` | `OM` og én linje i hver af de andre dele | Linkene begge veje. Så har bogen status "prøve" |
 
 **Det mest usikre:** 1) Loddet i trin 2. Det er det, Marie virkelig gjorde, men det må ikke blive en prøve i fingerfærdighed. Bliver det drilsk i C2, så lad pletten finde nul af sig selv, når loddet er sluppet. 2) Om et barn forstår, at de to sten er *det samme*. De skal ligne hinanden på en prik, og den eneste forskel er skiltet "fra bjerget" og "Maries egen". 3) Syv sider, som hos Bohr.

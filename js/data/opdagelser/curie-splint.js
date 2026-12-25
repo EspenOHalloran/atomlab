@@ -85,5 +85,6 @@ export const SPLINT = {
     ['Var det farligt?', 'Ja, mest for dem, der stod ved apparatet hver dag. I 1921 skrev Marie selv, at man skal bruge bly og handsker, fordi strålerne ikke kan mærkes.'],
   ],
   link: { før: 'At se fra to steder brugte Tycho også, da han ville vide, hvor langt væk en stjerne var.', tekst: 'Tychos stjerne', gaa: 'opdagelser:tycho' },
+  videre: 'Læs siderne fra 1898', // C7: knappen til næste opslag
   igen: 'Forfra',
 };

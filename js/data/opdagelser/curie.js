@@ -8,11 +8,13 @@
 // C4 (24. december 2026): gåden "Følg strålingen" (GÅDE og jagten i curie-gaade.js).
 // C5 (24. december 2026): Skuret (SKUR i curie-skur.js).
 // C6 (25. december 2026): "Find splinten" (SPLINT i curie-splint.js).
+// C7 (25. december 2026): de fire sider fra 1898 (BOGEN i curie-sider.js).
 import { bogMed } from '../opdagelser.js';
 
 export { GÅDE } from './curie-gaade.js';
 export { SKUR } from './curie-skur.js';
 export { SPLINT } from './curie-splint.js';
+export { BOGEN } from './curie-sider.js';
 
 export const FORSIDE = {
   // Bogens røde tråd (drejebogen afsnit 2): alle opslag svarer på dette spørgsmål
@@ -44,6 +46,7 @@ export const OPSLAG = [
   { id: 'gaaden', slags: 'scene', titel: 'Følg strålingen' }, // C4
   { id: 'skuret', slags: 'scene', titel: 'Skuret' }, // C5
   { id: 'splinten', slags: 'scene', titel: 'Find splinten' }, // C6
+  { id: 'bogen', slags: 'sider', titel: 'Siderne fra 1898' }, // C7
 ];
 
 // Vejene efter turen ("Det så du", js/opdagelser.js). Den vigtige vej er "Bladr videre: Side 3, Følg strålingen", som kommer af sig selv
