@@ -100,7 +100,8 @@
 - En qubit er en pil på en kugle. En måling giver 0 eller 1, og retningen bestemmer chancen. Superposition er en bestemt retning, ikke "begge dele".
 - De bedste maskiner har ca. 100-160 qubits (Google Willow 105, IBM Heron 156, Quantinuum Helios 98). Den første fejlretning virker (Willow, 2024).
 - Det største tal, der er delt med Shors algoritme, er 21. Skønnene for, hvad der skal til for at bryde RSA-2048, er faldet fra 20 millioner qubits (2019) til under 1 million (2025) og lavere endnu i 2026, men det er regnestykker.
-- Danmark får efter planen Magne omkring årsskiftet 2026/27 (ikke meldt færdig).
+- Danmark får efter planen Magne, som er forsinket til foråret 2027 (set i et søgeresultat).
+- **Slået op igen 25. december 2026.** Kryptering har sin egen fil: [fakta-kryptering.md](fakta-kryptering.md).
 
 ## 6. Fortolkningerne
 | Påstand | Kilde | |
