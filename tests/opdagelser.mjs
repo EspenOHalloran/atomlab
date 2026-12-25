@@ -1785,7 +1785,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await linje('længere ned');
   const d1 = await D();
   await flyt(60.45); // tæt på Kopernikus: klikker på plads
-  await linje('Kopernikus');
+  await linje('Kopernikus sagde'); // linjen ved 60 nævner også Kopernikus
   const d2 = await D();
   await page.click('#opdBog .ng-sted >> nth=4');
   await linje('Kircher');
@@ -1799,7 +1799,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
     && d4.r === 60 && d4.sammen === 1 && d4.fundet && /60,3 jordradier/.test(d4.linje) && /newton/.test(d4.gemt ?? '') && /dobbelt så hurtigt/.test(d4.efter), JSON.stringify({ d0, d1, d2, d3, førLøst, d4 }));
   await page.locator('#opdBog .ng-greb').focus();
   await page.keyboard.press('ArrowRight');
-  await linje('Kopernikus');
+  await linje('Kopernikus sagde'); // linjen ved 60 nævner også Kopernikus
   const d5 = await D(), opslag = await O(() => atomlabTest.opdagelser.vist().opslag);
   await page.keyboard.press('ArrowLeft');
   await linje('ved 60 mødes de');
