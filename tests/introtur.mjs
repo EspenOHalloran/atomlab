@@ -155,6 +155,19 @@ async function hel() {
     return [først, lys()];
   });
   tjek('den nye stjerne er slukket, når scenen begynder, og tændt til sidst', stjerne[0] < 0.05 && stjerne[1] > 0.95, JSON.stringify(stjerne));
+  // En scene spoles til et tidspunkt, og svaret læses før og efter i samme kald
+  const spol = (id, sek, læs) => side.evaluate(async ([id, sek, læs]) => {
+    const { LISTER } = await import('/js/data/introtur.js'), i = atomlabTest.introtur, f = new Function(`return (${læs})()`);
+    LISTER.hel.find((s) => s.id === id).sek = sek + 2;
+    const først = f();
+    i.tilTid(sek);
+    const til = f();
+    i.næste();
+    return [først, til];
+  }, [id, sek, String(læs)]);
+  // Stregkoden: mørkt først, og så når hydrogens lys hen på væggen
+  await scene(side, 'stregkoden');
+  const kode = await spol('stregkoden', 8, () => { const b = atomlabTest.lys.bord(); return { vist: b.vist, væg: +b.væg.toFixed(2), koder: atomlabTest.lys.koder().length }; });
   // Hylden i 3D: alle de byggede bøger er der, og rummets lys og skygger er som før bagefter
   const rum = () => side.evaluate(async () => {
     const { verden } = await import('/js/scene3d.js');
@@ -163,6 +176,11 @@ async function hel() {
   await scene(side, 'boegerne');
   const hylde = await rum();
   const antal = await side.evaluate(async () => (await import('/js/data/opdagelser.js')).byggede().length);
+  tjek('stregkoden: røret er slukket først, og så står hydrogens streger på væggen', kode[0].vist === null && kode[1].vist === 'hydrogen' && kode[1].væg > 0.95 && kode[1].koder === 0, JSON.stringify(kode));
+  // Gåderne: alle lysene er tændt, og kameraet følger stien fra den første til den sidste
+  await scene(side, 'gaaderne');
+  const gåder = await spol('gaaderne', 11.5, () => { const s = atomlabTest.gåder.skinne(); return { pos: +s.pos().toFixed(1), række: s.række().length, tændte: s.tændte().length, vist: s.vist() }; });
+  tjek('gåderne: alle lysene er tændt, og kameraet kommer fra den første til den sidste', gåder.every((g) => g.vist && g.række >= 11 && g.tændte === g.række) && gåder[0].pos < 0.5 && gåder[1].pos > gåder[1].række - 1.5, JSON.stringify(gåder));
   const slut = await vent(side, () => atomlabTest.introtur.tilstand().fase === 'slut', null, 120000);
   const efter = await rum();
   tjek('hylden har alle bøgerne, og bagefter er den væk, og rummets lys og skygger er som før', hylde[0] === antal && antal >= 9 && hylde[2] && efter.join() === '0,0.4,false', JSON.stringify([hylde, efter]));

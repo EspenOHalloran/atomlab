@@ -823,6 +823,7 @@ export function lavLysbord() {
     // Introturen (js/lys.js): kun røret, sprækken, prismet og væggen, og lyset er sek sekunder om vejen fra prismet til væggen (null: som før)
     film(sek) {
       frontTid = sek && !ROLIG ? sek : FRONT_TID;
+      if (sek) for (const id of ['hydrogen', null]) sætSpektrum(id); // (regnet én gang på forhånd, så det første billede med lys ikke hakker)
       for (const x of [kilder.flamme.gruppe, kilder.lampe.gruppe, ...SALTE.flatMap((id) => saltTing[id])]) x.visible = !sek;
       kanter.material.opacity = sek ? 0.3 : 0.6; // (tæt på ligner stregerne en tegning og ikke glas)
       glas.material.envMapIntensity = sek ? 6 : 2.6;

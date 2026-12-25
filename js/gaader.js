@@ -16,6 +16,7 @@ import { lavLagBokse } from './lag.js';
 import { tagVentGåde } from './gaa.js';
 import { udglat, prøver } from './gaader/kanter.js';
 import { visSti } from './sti.js';
+import { introKører } from './introflag.js';
 
 const NØGLE = 'atomlabGaader'; // { id: tidspunkt } for de kort, man har gjort færdige
 const NØGLE_SKINNE = 'atomlabGaaderSkinne'; // '1', når man har set lysene på skinnen tænde (første gang er forbi)
@@ -361,6 +362,7 @@ export function lavGåder() {
 export function startGåder() {
   aktiv = true;
   udglat(true);
+  if (introKører()) return; // (tilIntro nederst stiller selv skinnen op)
   const id = tagVentGåde();
   if (id) visGåde(id);
   else visOversigt();
@@ -373,6 +375,17 @@ export function stopGåder() {
   skinne?.fjern();
   verden.styring.autoRotate = false;
   $('gaader').classList.remove('paa-kort', 'gaetter');
+}
+
+// ---------- Introturens dør (js/introtur.js, docs/kode/introtur.md) ----------
+// Skinnen med alle lysene tændt og et kamera, der følger rejse (js/gaader/skinne.js, film). Uden skinnens knapper og navne
+export function tilIntro({ rejse }) {
+  sætLayout(false);
+  return {
+    egneShadere: true,
+    klar: () => hentSkinne().then(() => (aktiv && introKører() ? skinne.visFilm(påSkinnen(), rejse) : null)),
+    opdater(dt, t) { skinne?.filmSted(ROLIG ? rejse.at(-1).t * 0.6 : t); },
+  };
 }
 
 export function testAdgang() {

@@ -96,6 +96,16 @@ const BOEGERNE = {
     { t: 17, mål: [-0.05, 0.98, 2.1], az: -11, el: 8, r: 0.78 },
   ],
 };
+// Gåderne: forbi de elleve lys, fra det mindste til det største, og ud i mørket, hvor stien ender (kameraet er skinnens, js/gaader/skinne.js)
+const GAADERNE = {
+  id: 'gaaderne', del: 'gaader', sek: 12, ind: 'sort', tekst: 'Men der er gåder, som ingen har løst endnu.', tekstFra: 2.4,
+  skilt: ['Gåderne', 'Se, hvad forskerne\nstadig leder efter'], skiltFra: 5,
+  rejse: [ // pos: pladsen på stien, frem: så mange pladser foran kigger det, d: afstanden til stien, h og mod: kameraets og målets højde
+    { t: 0, pos: 0.1, frem: 1.4, d: 9, h: 2.4, mod: 0 },
+    { t: 10, pos: 8.9, frem: 1.4, d: 9, h: 2, mod: 0, blød: false },
+    { t: 12, pos: 10.3, frem: 1.5, d: 9.6, h: 2.3, mod: 0.3, blød: false },
+  ],
+};
 export const HEL = [
   { ...FLAMMEN, sek: 11, tekst: 'Hvad har du og et stearinlys til fælles?', tekstFra: 3.6,
     skilt: ['Ild', 'Tænd lyset,\nog find ud af, hvad en flamme er'], skiltFra: 6.5,
@@ -119,7 +129,8 @@ export const HEL = [
     skilt: ['Solsystemet', 'Land på en måne\ndækket af is'], skiltFra: 6 },
   STREGKODEN,
   BOEGERNE,
-  { ...SOLOPGANG, sek: 16, dag: true, tekstFra: 6 },
+  GAADERNE,
+  { ...SOLOPGANG, sek: 16, dag: true, tekst: undefined, tekster: [[3, 'Én ting ved vi …'], [7.2, ''], [8, 'Du er lavet af stjerner.']] },
 ];
 export const LISTER = { kort: KORT, hel: HEL };
 
