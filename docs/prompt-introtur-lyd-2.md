@@ -1,5 +1,7 @@
 # Prompt: Introturens lyde og musik, trin 2 (ind i turen)
 
+**Afløst 25. december 2026 af [prompt-introtur-lyd-3.md](prompt-introtur-lyd-3.md).**
+
 *Skrevet 24. december 2026 af sessionen, der lavede lytteprøven. **Model: Opus. Effort: xhigh.** Spor: Forløb. Gren: `claude/introtur-lyd` (fortsæt på den, og merge `main` ind først). **Start først, når brugeren har hørt lytteprøven og valgt.***
 
 **Lytteprøven:** https://claude.ai/artifact/7wxKrfMCivRug6nTgaRSzn (privat). Brugerens svar (24. december 2026 kl. ca. 23.50): **"jeg synes lyden skal være "film". lyden når molekyler støder sammen er stadig ikke helt på plads."**
