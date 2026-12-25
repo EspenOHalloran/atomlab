@@ -55,6 +55,8 @@
 - **Vis det i skærmens rigtige størrelse:** 960 × 540 med kikkerten på 2 er midten af en skærm på 1920 × 1080 og går fire gange så hurtigt. Land i et vindue på 320 × 180, og gør det stort bagefter (40 sekunder mod 99). Skift mellem før og efter i den samme side, så er blikket og lyset ens.
 - **Krogene må kun dæmpe himlens lys helt.** Da de også dæmpede sollyset, lignede lagene malede streger, når man havde Solen i ryggen.
 
+- **Blanke plader tæt på hinanden skal spejle naboen, ikke studiet** (kvantecomputeren, 25. december 2026). Med studiet alene lignede guldet krydsfinér. Er naboerne enkle (rækker, stænger, plader), kan shaderen regne strålen ud og slå ledningerne op i et lille billede (`js/kvante/spejling.js`). Det flytter sig rigtigt med kameraet og skal ikke hentes. Gør også rummet mørkere: Guld har brug for mørke felter at spejle, ellers bliver det fladt.
+
 ## Faldgruber
 - **Hvor to former går ind i hinanden, bliver kanten mørk og takket** (brænderens fod i Ild, 24. december 2026): Punkterne inde i den anden form har udsynet 0, og det smitter ud i de trekanter, man ser. Giv dem naboernes udsyn (`uden_skjulte` i `billeder/ild/lav_ildbord.py`). Og lad et rør ende mod en stejl side: Løber det ind over en skrå flade, bliver det til en spids.
 - **Introturen skal ikke vise delens "Henter …"** (24. december 2026): Delens bjælke ligger uden for delens skærm, så den blev ikke skjult med panelerne. Prøv introturen med filen holdt tilbage, når en del i den får en model.

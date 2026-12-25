@@ -1,5 +1,7 @@
 # Prompt: Kvantecomputeren K2, anden halvdel (turens trin 1)
 
+**Færdig 25. december 2026.** Næste er [K3](prompt-kvantecomputer-3.md).
+
 *Skrevet 25. december 2026 af K2's første session, som stoppede ved 350.000 tokens. Spor: Kvantefysik. **Model: Opus. Effort: høj.** Fortsæt på grenen `claude/kvantecomputer-k2` (`git fetch origin claude/kvantecomputer-k2 && git checkout claude/kvantecomputer-k2`, og merge `origin/main` ind). Én PR for hele K2.*
 
 Navngiv chatten "Kvantefysik · Kvantecomputeren K2: Turens trin 1".

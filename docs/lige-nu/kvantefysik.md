@@ -16,17 +16,19 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
-**Kvantecomputeren K1, kuglen med pilen (25. december 2026, ikke fremme endnu):** Regnestykkerne, scenen, turens trin 2 og 3 og laboratoriet med én qubit. Den ses kun med `?kugle#kvante` i adressen, til turen er hel (K3). Koden: [kode/kvante-4.md](../kode/kvante-4.md). Drejebogen er [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md), og I har svaret på alt.
-- **Wow-øjeblikket:** Målingen. Pilen springer til 0 eller 1, kuglen lyser op i svarets farve, og svaret flyver ned i sit rør. Første udgave brændte ud i hvidt, så gløden er skruet ned.
-- **Billeder** (pc, tablet og telefon): [kvantekuglen.jpg](../blender-proeve/kvantekuglen.jpg).
-- **Valgt af sessionen, kan ændres af jer:** Knapperne hedder "Kvart omgang" og "Halv omgang rundt" (i stedet for to skydere, for ellers kan man ikke finde ud af, at drejningen rundt betyder noget). "Mål" måler én gang, og pilen bliver ved svaret. "Mål 20 gange" stiller den igen hver gang. 0 er turkis og 1 er lilla.
+**Kvantecomputeren K2, turen ned gennem maskinen (25. december 2026, ses kun med `?kugle#kvante`):** Turens trin 1. Man trækker en gul ring ned, kameraet kører ned gennem de gyldne plader, og skiltet viser kulden. Til sidst går kameraet ind i en qubit, og kuglen kommer ud af skæret ([arket](../blender-proeve/kvantecomputer-browser.jpg), [koden](../kode/kvante-4.md)).
+- **Wow-øjeblikket:** Guldet. Pladerne spejler nu ledningerne og hinanden, og det følger med på vej ned.
+- **Valgt af sessionen, kan ændres af jer:** Kun −238 °C og 20 °C står også i Celsius. Hele vejen ned tager mindst knap to sekunder, også ved et hurtigt træk.
+- **Ikke målt:** Om spejlingen kører glat på Tab A11.
+
+K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
 **Bænken fra Blender (23. december 2026, status prøve, nr. 69)** er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
-**K2, anden halvdel: turens trin 1** ([prompt](../prompt-kvantecomputer-2b.md), Opus, effort høj, ny session, gren `claude/kvantecomputer-k2`, ingen PR endnu). Maskinen er bygget i Blender og set i browseren 25. december 2026 ([skitsen](../blender-proeve/kvantecomputer-skitse.jpg)). Formen og kulden som "grader over det koldeste, noget kan blive" er valgt af orkestratoren 25. december 2026 og kan ændres af jer. Derefter K3 (trin 4-5, opsamling og links). Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
+**K3: trin 4-5, opsamlingen og links** ([prompt](../prompt-kvantecomputer-3.md), Opus, effort høj, ny session). Så er turen hel og kan ses uden `?kugle`. Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
 
@@ -35,5 +37,6 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 
 ## Spørgsmål til jer
 1. Kører bænken fra Blender lige så glat på Tab A11 som den gamle (nr. 69)? Hvis ikke, gøres den lettere på tablet, eller den gamle kommer tilbage dér.
+2. Kører turen ned gennem kvantecomputeren glat på Tab A11 (`?kugle#kvante`, "▶ Tur", "Pilen på kuglen")? Hvis ikke, kan spejlingen gøres enklere på tablet.
 
 Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

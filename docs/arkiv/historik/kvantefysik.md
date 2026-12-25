@@ -1,5 +1,10 @@
 # Historik: Kvantefysik
 
+**Kvantecomputeren K1, kuglen med pilen (25. december 2026, ikke fremme endnu):** Regnestykkerne, scenen, turens trin 2 og 3 og laboratoriet med én qubit. Den ses kun med `?kugle#kvante` i adressen, til turen er hel (K3). Koden: [kode/kvante-4.md](../../kode/kvante-4.md). Drejebogen er [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), og I har svaret på alt.
+- **Wow-øjeblikket:** Målingen. Pilen springer til 0 eller 1, kuglen lyser op i svarets farve, og svaret flyver ned i sit rør. Første udgave brændte ud i hvidt, så gløden er skruet ned.
+- **Billeder** (pc, tablet og telefon): [kvantekuglen.jpg](../../blender-proeve/kvantekuglen.jpg).
+- **Valgt af sessionen, kan ændres af jer:** Knapperne hedder "Kvart omgang" og "Halv omgang rundt" (i stedet for to skydere, for ellers kan man ikke finde ud af, at drejningen rundt betyder noget). "Mål" måler én gang, og pilen bliver ved svaret. "Mål 20 gange" stiller den igen hver gang. 0 er turkis og 1 er lilla.
+
 Flyttet 25. december 2026 (efter kvantecomputeren K1):
 
 **Drejebogen til kvantecomputeren og kryptering (25. december 2026, kun dokumenter):** To forløb, "Pilen på kuglen" og "Låsen, alle kan smække", i [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), med [fakta-kryptering.md](../../fakta-kryptering.md) og nye tal i [kvantecomputeren.md](../../fakta-kvantefysik/kvantecomputeren.md). Intet er bygget.
