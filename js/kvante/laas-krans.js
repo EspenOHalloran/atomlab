@@ -21,6 +21,7 @@ export function lavKrans({ tal, lavSkrift }) {
   const lys = new THREE.Mesh(new THREE.RingGeometry(KRANS.r - 0.04, KRANS.r + 0.04, LED, 1, Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.1, 1.05, 0.3), side: THREE.DoubleSide }));
   lys.scale.x = -1; // (med uret)
   lys.position.set(0, KRANS.y, 0.034);
+  lys.userData.skrift = true; // (hører til koden, så det bliver, når formerne skiftes)
   gruppe.add(lys);
   const lamper = tal.map((t, i) => {
     const g = new THREE.Group();

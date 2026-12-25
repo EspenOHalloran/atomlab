@@ -96,13 +96,18 @@ export const LÅS_4 = 21; // trin 4: 3 · 7
 export const RYTME = række(2, LÅS_4); // 2, 4, 8, 16, 11, 1
 export const NØGLE_4 = åbnMedRytme(2, LÅS_4);
 
-export const MÅDER = ['kasse', 'gange', 'hjul', 'rytme'];
-export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet', rekord: 'Kvantecomputerens rekord: 21 (2012), og med hjælp' };
+export const MÅDER = ['kasse', 'gange', 'hjul', 'rytme', 'skift'];
+export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet', rekord: 'Kvantecomputerens rekord: 21 (2012), og med hjælp', gammel: 'Gammel lås', ny: 'Ny lås', kopi: 'Kopi af din kasse' };
 // Kassens skridt (js/kvante/laas.js): skiltet øverst, og knappen, når det er ens tur
 export const KASSEN = {
   hent: { skilt: 'En åben lås', knap: 'Læg tegningen i' }, lægger: { skilt: 'En åben lås' }, lukket: { skilt: 'Låsen er åben endnu', knap: 'Smæk låsen' }, smækker: { skilt: 'Låsen er smækket' },
   smækket: { skilt: 'Låsen er smækket', knap: 'Træk i låsen' }, trækker: { skilt: 'Den sidder fast' }, fast: { skilt: 'Den sidder fast' }, rejse: { skilt: 'Kassen er på vej' },
   nøgle: { skilt: 'Din ven har nøglen' }, åbner: { skilt: 'Nøglen åbner den' }, åbnet: { skilt: 'Nøglen åbner den' },
+};
+// Skiftets skridt (trin 5, js/kvante/laas-hylde.js), på samme måde
+export const SKIFTET = {
+  gammel: { skilt: 'Kassen har en gammel lås', knap: 'Skift låsen' }, skifter: { skilt: 'Låsen bliver skiftet' }, skiftet: { skilt: 'Nu har kassen en ny lås', knap: 'Send kassen' },
+  sender: { skilt: 'Nogen på vejen gemmer en kopi' }, år: { skilt: 'Årene går. Ingen ved, hvor mange' }, springer: { skilt: 'En dag kan nogen måske åbne de gamle låse' }, åbne: { skilt: 'De gamle låse er åbnet. Den nye sidder der endnu' },
 };
 export const SKILT = { gange: 'To primtal', ganget: '11 · 13 = 143', hjul: (n) => `Hvilke to primtal giver ${n}?` };
 // "391 : 7 = 55, og 6 til rest"
@@ -133,5 +138,7 @@ export const PANEL = {
   hjul: { titel: 'Svært den anden vej', tekst: 'Drej hjulet, og prøv primtallene ét ad gangen. Er der noget til rest, er det ikke nøglen.' },
   rytme: { titel: 'Den skjulte rytme', tekst: 'Begynd med 2, og gang med 2 hver gang. Bliver tallet større end 21, trækkes 21 fra. Rytmen er, hvor mange tal der er i rækken, før den begynder forfra.' },
   rytmeÅben: { titel: '21 = 3 · 7', tekst: 'Rytmen 6 åbnede låsen. Med større tal bliver rytmen hurtigt længere: Låsen 143 har rytmen 60.' },
+  skift: { titel: 'Den nye lås', tekst: 'Skift låsen, før du sender kassen. Så kan du se, hvad der sker med kasser, som nogen har gemt.' },
+  skiftÅben: { titel: 'Gemt nu, åbnet senere', tekst: 'Her blev de gamle låse åbnet efter mange år. Ingen ved, om og hvornår det sker i virkeligheden, og ingen har bevist, at den nye lås holder.' },
   åbnet: { titel: '391 = 17 · 23', tekst: 'Nu er begge primtal fundet, og låsen er åben. Med større tal bliver der hurtigt alt for mange primtal at prøve.' },
 };

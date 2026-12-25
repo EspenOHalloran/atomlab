@@ -1,4 +1,4 @@
-// Billeder af "Låsen, alle kan smække" (js/kvante/laas.js): turens trin 1-4 undervejs, samlet på ét ark (arket kræver Python med pillow).
+// Billeder af "Låsen, alle kan smække" (js/kvante/laas.js): turens trin 1-5 undervejs, samlet på ét ark (arket kræver Python med pillow).
 // Brug: node tests/vaerktoejer/kvante-laas.mjs [pc|tablet|hoejkant|telefon|lille] [ekstra til adressen, fx simpel] [kun disse, fx hjul-0,hjul-2]
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('kvante-laas');
@@ -45,6 +45,15 @@ for (let i = 0; i < 4; i++) { await tryk(); await spol(0.6); }
 await tag('rytme-1');
 await tryk(); await spol(0.6); await tryk(); await spol(1.2); await tag('rytme-2');
 await spol(3.5); await p.waitForTimeout(5500); await tag('rytme-3');
+await næste('skift'); await p.waitForTimeout(1500); await tag('skift-0');
+await tryk(); await spol(1.2); await tag('skift-1');
+await spol(2); await tryk(); await spol(2.6); await p.waitForTimeout(700); await tag('skift-2');
+await spol(1.5); await tag('skift-3');
+await spol(1); await tag('skift-4');
+await spol(2.2); await tag('skift-5');
+await spol(4.8 + 1.3); await tag('skift-6');
+await spol(1); await tag('skift-7');
+await spol(2.5); await p.waitForTimeout(5500); await tag('skift-8');
 const kant = (v) => { const r = document.querySelector(v).getBoundingClientRect(); return [r.top, r.bottom, r.width].map(Math.round); };
 console.log(JSON.stringify({ ...(await p.evaluate(() => ({ ...atomlabTest.kvante.laas.tal(), ...atomlabTest.kvante.laas.scene() }))), vindue: await p.evaluate(kant, '#kvanteVindue'), rammer: await p.evaluate(() => atomlabTest.kvante.laas.rammer()), linje: await p.evaluate(kant, '#kvante .forløb-linje') }));
 await b.close();
