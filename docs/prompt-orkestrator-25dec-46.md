@@ -13,10 +13,10 @@ Navngiv chatten "Orkestrator (46)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Brugerens svar:** "Flammen kom, og musikken passede fint."
 
 ## Kører (kl. ca. 14.35)
-- **Kvantecomputeren K1:** session_01VDmQuARgTs6EuvPx5qeSQR, `claude/kvantecomputer-k1`. 93 af 94 tests grønne (kun `introtur`, som også fejlede på `main` i dens container). Kører `--ændret` igen. Venter på, at `main` åbnes. Prompten til K2 ligger på grenen (`docs/prompt-kvantecomputer-2.md`).
+- **Kvantecomputeren K1:** session_01VDmQuARgTs6EuvPx5qeSQR, `claude/kvantecomputer-k1`. 93 af 94 tests grønne (kun `introtur`, som også fejlede på `main` i dens container). Anden kørsel: 93 af 95 (`introtur` med flammen og den ustabile `kosmos`-test af supernovaen, ingen af dem på grund af K1). Kører nu et kort sæt oven på 8b47dc67 (godkendt i stedet for den fulde kørsel). Venter på, at `main` åbnes. Prompten til K2 ligger på grenen (`docs/prompt-kvantecomputer-2.md`).
 - **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Færdig. Venter på brugerens måling på Tab A11: [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ). Godt nok: mindst 50 billeder/s, og den føles lige så glat som "I dag". Tjek efter mergen, at `docs/ikke-afproevet.md` er under ca. 5 KB.
 - **Curie C6:** session_01VDmQu8AKwCkccBwFCLDCN7 (startet 14.33). Merger ikke, før den får besked.
-- **Batteriet i Blender:** session_01VDmQuBXWVeTvpBrMQcmYQT (startet 14.33). Skitse med en adresse. Brugeren skal se før- og efter-arket.
+- **Batteriet i Blender, del 2:** session_01VDmQu8RvZKhAM9nSmV8S3u (startet 14.48, `claude/batteri-blender`). Del 1 virker på pc med `?batteri=blender#batteri` (75b58b03, den gamle session er arkiveret). Mangler detaljer, "Ærligt talt", tablet, tests og det endelige ark. Afbryderen og lampen er nu i kredsen hele tiden (**valgt af orkestratoren, kan ændres af brugeren**). Brugeren skal se arket, før det merges.
 - Det er fire sessioner, men cellen arbejder ikke, så der er tre i arbejde (højst tre). Start ikke flere, før en er færdig.
 
 ## Efter demoen: introens rester (én lille opgave, spor Forløb)
