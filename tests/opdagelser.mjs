@@ -3713,12 +3713,14 @@ for (const [navn, opsætning] of [
   const rækkefølger = [];
   for (const [a, b] of ['BG', 'BD', 'GB', 'GD', 'DB', 'DG']) {
     await page.click('#opdBog .tg-igen');
-    await O(([x, y]) => { const sc = atomlabTest.opdagelser.scene(); sc.slå(x); sc.slå(y); }, [a, b]);
+    for (const x of [a, b]) await page.click(`#opdBog .tg-tal-knap[data-tycho="${x}"]`);
     const efterTo = await g();
-    await page.click('#opdBog .tg-møde-knap >> nth=0');
+    // Uden musen: Med D og G er det første mødested det lige ved Schedir, og dér ligger Schedirs knap øverst
+    await O(() => document.querySelector('#opdBog .tg-møde-knap').click());
     const tryk = (await g()).linje;
     const tredje = ['B', 'G', 'D'].find((x) => x !== a && x !== b);
-    await O((x) => { const sc = atomlabTest.opdagelser.scene(); sc.slå(x); sc.vælg(true); }, tredje);
+    await page.click(`#opdBog .tg-tal-knap[data-tycho="${tredje}"]`);
+    await page.click('#opdBog .tg-møde-knap[data-rigtig="ja"]');
     const forventet = a !== 'B' && b !== 'B';
     const ok = efterTo.møder.length === (forventet ? 2 : 1) && /To steder passer/.test(efterTo.linje) === forventet && /uden for kortet/.test(efterTo.linje) !== forventet
       && /begge steder/.test(tryk) === forventet && /uden for kortet/.test(tryk) !== forventet && (await g()).fundet;

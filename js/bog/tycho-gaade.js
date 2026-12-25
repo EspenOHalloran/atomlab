@@ -64,7 +64,7 @@ function kortSVG(alt, id) {
 
 let kortNr = 0;
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster;
   const L = T.linjer ?? {};
   let levende = true;
@@ -250,7 +250,8 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (h.target.closest('.tg-igen')) {
       fjern();
       felt.classList.remove('tg-felt');
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      // Det samme api hver gang, så bogen rydder den nyeste gåde op, også efter flere "Prøv igen"
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api });
     }
   });
 
@@ -271,7 +272,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
 
   sætLinje(L.start);
 
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       tilstand: () => ({
@@ -286,6 +287,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       vælg: (rigtig = true) => knapper.querySelector(`.tg-møde-knap[data-rigtig="${rigtig ? 'ja' : 'nej'}"]`)?.click(),
       mødesteder,
     },
-  };
-  return api;
+  });
 }
