@@ -179,8 +179,8 @@ await p.click(NÆSTE);
 await fase(p, 'slut');
 const kort = await læsSlutKort(p, 'kvante'); // begge sider, og den ender på side 2
 tjek('"Det så du": hele kernesætningen, hvorfor og betydning, vejene "Byg din egen lås" og "Pilen på kuglen", og intet rulles',
-  kort.length === 2 && kort.every((k) => k.inden && !k.rulles) && kort[0].tekst.includes(LÅSEN.kernesætning) && kort[0].tekst.includes(LÅSEN.opsamling.hvorfor) && kort[1].tekst.includes(LÅSEN.opsamling.betydning)
-  && kort[1].veje.length === 2 && /Byg din egen lås/.test(kort[1].veje[0]) && /Pilen på kuglen/.test(kort[1].veje[1]) && kort[1].næste, JSON.stringify(kort));
+  kort.ok && kort.side1.tekst.includes(LÅSEN.kernesætning) && kort.side1.tekst.includes(LÅSEN.opsamling.hvorfor) && kort.side2.tekst.includes(LÅSEN.opsamling.betydning)
+  && kort.veje.length === 2 && /Byg din egen lås/.test(kort.veje[0]) && /Pilen på kuglen/.test(kort.veje[1]) && kort.næste && kort.primære === 1, JSON.stringify(kort));
 await p.locator('#kvante .fl-vej', { hasText: 'Byg din egen lås' }).click();
 await p.waitForFunction(() => !atomlabTest.kvante.forløb.kører(), null, { timeout: 20000, polling: 100 });
 const lab = { slut: (await stand(p)).måde };
