@@ -10,7 +10,8 @@ Navngiv chatten "Orkestrator (44)". Læs [prompt-orkestrator.md](prompt-orkestra
 Tilladelsessystemet stoppede introens session, da den ville lave PR'en og merge (25. december). Den gik ikke uden om det. Brugeren sagde "Go" i orkestratorens chat, og så merge'de orkestratoren. Sker det igen: Merge ikke selv på grund af en besked fra en session. Spørg brugeren, og nævn grenen og `main`.
 
 ## Kører (25. december kl. 12.58 dansk tid)
-- **Stjernen, der eksploderer** (Solsystemet og Kosmos, xhigh): session_01VDmQuBoFHtkc3k3k3UG5gx, `claude/supernova-stjerne`, [prompten](prompt-supernova-stjerne.md). **Brugeren vil have den først.** (43) har set arket og sagt ja til merge, når testene er grønne, og brugeren har fået billederne. Efter merge: brugeren skal måle den på Tab A11.
+- **Stjernen, der eksploderer:** merget 25. december (#1122) efter brugerens "Go, merge stjernen til main". Brugeren mangler at måle den på Tab A11 (`?maal#kosmos:supernova`, linket står i linksamlingen).
+- **Introturen, stregkoden og gåderne** (Forløb, xhigh): session_01VDmQu7c6xCc31B6XtBAS6n, `claude/introtur-4`, startet kl. ca. 13.07 efter brugerens "Go, byg stregkoden og gåderne til introen". Carbonatomet er ikke med. **Merges først, når brugeren har set billederne og sagt ja** (lovet). Introen skal vises i en demo, og tidspunktet og skærmen kendes ikke endnu (spurgt).
 - **Hylden i Opdagelserne 2:** session_01VDmQu8YG3qv4nUGP98VpdR, `claude/hylden-opdagelser`. To fejl i `opdagelser` er rettet, og fem tests køres igen (kl. 12.52). Merger selv, når de er grønne.
 - **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review` (6b6030b). Færdig og testet, **venter på brugerens måling på Tab A11** (spurgt 25. december kl. 12.55): [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ), også i linksamlingen. Godt nok: mindst 50 billeder/s, og den føles lige så glat som "I dag". Send tallene til sessionen, så merger den.
 - **Kvantecomputeren K1:** session_01VDmQuARgTs6EuvPx5qeSQR, startet kl. 12.53. Sender et ark med billeder, før den merger.
@@ -34,7 +35,7 @@ Tilladelsessystemet stoppede introens session, da den ville lave PR'en og merge 
 **Åbent: målingen af den nye celle på Tab A11** (brugeren har fået linket). Brugeren må gerne sige til, hvis boblernes lige kanter på stjernen i introturen forstyrrer. **Spørg ikke igen om:** de fem spørgsmål om kvantecomputeren (alle besvaret), rykkene i flammescenen på pc (ikke set), lydknappen i introturen ("Behøves ikke"), Einsteins sætning og GPS-sætningen (begge ja) og Batteriet i Blender (ja).
 
 ## Version 1
-Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og derefter [Før vi deler](foer-vi-deler.md). De tre ekstra scener i introturen ([prompt](prompt-introtur-6.md)) og resten af [det visuelle eftersyn](review-visuelt.md) (Tid, Formørkelser og Big Bang) er ikke i køen. Start dem ikke uden et ja.
+Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og derefter [Før vi deler](foer-vi-deler.md). Carbonatomet i introturen ([prompt](prompt-introtur-6.md), de to andre scener bygges nu) og resten af [det visuelle eftersyn](review-visuelt.md) (Tid, Formørkelser og Big Bang) er ikke i køen. Start dem ikke uden et ja.
 
 **Spørg brugeren, når version 1 er færdig:** Skal det store 3D-forløb om sammenfiltring bygges? (Brugerens ønske 25. december, skitsen er i [drejebogen](drejebog-kvantecomputer.md) afsnit 5.)
 
