@@ -163,7 +163,7 @@ Kilderne på nettet er læst i søgeresultater, ikke side for side. **Sætninger
 **Jeres go 24. december 2026** (efter at have set billederne og drejebogen): **"Gå med dine anbefalinger. Tjek dem eventuelt først."** Svarene er altså:
 1. Turen begynder med stearinlyset og et spørgsmål og siger først "Du er lavet af stjerner" til sidst.
 2. Teksterne står på skærmen, med en knap, der skjuler dem.
-3. Ingen musik, kun de små lyde.
+3. Ingen musik, kun de små lyde. **Ændret af jer samme aften:** Turen får musik ("Filmen": Tjajkovskij, Borodin og Grieg) og nye lyde ([koden](kode/introtur.md)).
 4. Byggetrin 1 først, så supernovaen, så hylden.
 5. Et eget link nu, og først fra forsiden, når I har set turen.
 

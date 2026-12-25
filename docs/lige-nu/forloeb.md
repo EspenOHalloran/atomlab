@@ -11,7 +11,7 @@
 - **Mangler endnu:** stregkoden og gåderne. Og vejen ind i kroppen (cellen, kernen, carbonatomet).
 - **Ikke målt:** farten i Høj på jeres pc og 4K-fjernsyn.
 
-**I gang (25. december 2026): Introturens lyde og musik** på grenen `claude/introtur-lyd`. Intet er merget. Musikken er "Filmen" (jeres valg). Sammenstødet i Stjernen lød kunstigt, så der er en [ny lytteprøve](https://claude.ai/artifact/BMvCJwdXrNpB5DhAkXFPDs) med fem bud af rigtige optagelser (Claudes bedste bud: Gongen). **Venter på jeres valg.** Lydfilerne til turen er lavet. Næste: Byg dem ind med [prompt-introtur-lyd-3.md](../prompt-introtur-lyd-3.md) (Opus, xhigh). Ingen PR før valget.
+**I gang (25. december 2026): Introturens lyde og musik** på grenen `claude/introtur-lyd`. **Bygget ind og testet, men intet er merget.** Musikken er "Filmen" (jeres valg), også i den korte tur. **Venter på jer:** Hvilket af de fem [sammenstød](https://claude.ai/artifact/BMvCJwdXrNpB5DhAkXFPDs) (Claudes bedste bud: Gongen, som spiller nu)? **Mangler også:** Tjajkovskijs licens bekræftet et sted til. Næste: [prompt-introtur-lyd-4.md](../prompt-introtur-lyd-4.md) (Opus, medium).
 
 **Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh).
 

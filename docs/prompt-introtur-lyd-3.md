@@ -6,6 +6,8 @@
 
 **Merg intet, og lav ingen PR, før brugeren har godkendt sammenstødet.** Rør ikke `js/bog/*`, `js/scene3d.js` eller `docs/lige-nu/smaating.md`, så længe andre sessioner har dem.
 
+**Lavet 25. december 2026.** Fortsæt med [prompt-introtur-lyd-4.md](prompt-introtur-lyd-4.md). Tabellerne nedenfor er planen. Det, der gælder, står i `js/data/introlyd.js`.
+
 ## Prompt (kopiér)
 > Navngiv chatten "Forløb · Introturen: lyde og musik 3". Fortsæt på grenen `claude/introtur-lyd`, og merge `origin/main` ind. Læs `docs/prompt-introtur-lyd-3.md`, `docs/erfaringer/lyd.md`, `docs/kode/introtur.md` og `js/introtur.js`. Byg lyden ind i turen efter planen, og test den. Push, men lav ingen PR og merg intet, før brugeren har godkendt sammenstødet.
 
