@@ -8,7 +8,12 @@
 - **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
 - **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
 
-**Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler stregkoden, gåderne og vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på jeres pc og 4K-fjernsyn er ikke målt.
+**Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler stregkoden, gåderne og vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på 4K-fjernsynet er ikke målt.
+
+**Målt på jeres pc (25. december 2026 kl. 11.30 dansk tid, efter skiltene):** RTX 4060 Laptop, Edge, 3440×1440 (lærred 4300×1800), MSAA 4×, grafik Høj, hele turen på 170 s.
+- **Farten er god:** gennemsnit 94 billeder/s, median 10 ms, 95 % under 11 ms, 99 % under 20 ms, grafikkortet 5,9 ms. Teksturer højst 844 MB (skøn).
+- **26 ryk over 50 ms.** 21 ligger ved et sceneskift eller lige efter. Værst: bøgerne 609 ms (`huygens-s48.webp` 272 ms), DNA 346 ms og flammen 333 ms (shadere), Enceladus 268 ms og solopgangen seks på 99-151 ms i træk (Jordens 4K-kort). De fleste er nok skjult bag skiftets frosne billede (ikke efterprøvet).
+- **5 ligger inde i flammescenen, 3-5 s efter start** (52, 79, 101, 71 og 300 ms, "ingen kendt årsag"), så dem kan man se. **Opgave i køen (Opus, high):** find årsagen. Et gæt er noget, der hentes eller gøres klar på forhånd.
 
 **Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh). De nye scener skal også have et skilt.
 
