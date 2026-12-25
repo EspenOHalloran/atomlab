@@ -8,7 +8,7 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Kører (25. december kl. ca. 10)
 - **Lyden i introturen:** session_01VDmQuAok2Pixak7q23zRfY, `claude/introtur-lyd`. Merger selv, når testene er bestået.
-- **Docken:** session_01VDmQu7woNeNP74wFGNDvb3, `claude/dock-stille`. Merger selv.
+- **Docken er færdig** (#1098, merget, sessionen er arkiveret). Ikke prøvet på en rigtig tablet. Turenes tre knapper har ingen navneboble, fordi de ingen kort linje har. **Der er altså én fri plads: Start hylden (nr. 2) med det samme.**
 - **Cellen i Liv:** session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge, til brugeren har målt på Tab A11.
 
 ## Køen
@@ -18,10 +18,14 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
 5. **Drejebogen om kvantecomputeren og kryptering** ([prompt](prompt-kvantecomputer-drejebog.md), kun dokumenter, Opus, xhigh). Brugerens go 25. december: "Go til kvantecomputer og krypro." Kan tage enhver fri plads. Byg først, når brugeren har set drejebogen.
 6. **Kog [Ikke afprøvet](ikke-afproevet.md) ned** fra ca. 80 til ca. 10 punkter, resten til arkivet (kun dokumenter, Småting, Opus, medium). Lovet brugeren 25. december. Kan tage enhver fri plads, helst når nr. 1-3 er merget.
+7. **Kun hvis brugeren siger ja: Blender-skitse af Batteriet** (Batteriet, Opus, xhigh, efter nr. 1 og 2). Et opskåret batteri på et bord med plader af kobber og aluminium, ledninger, en rigtig afbryder og en lampe. Krystallerne, ionerne og elektronerne bliver i koden. Vises først med en adresse og før- og efter-billeder. Sig ærligt, at atomerne er tegnet alt for store, og lad ikke batteriet tage blikket fra ionerne. Prompten er ikke skrevet. Bagefter er kandidaterne "Atomets toner" og "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og Millers glasopstilling (har go fra 23. december, [køen](plan-grafisk-loeft.md)).
+
+**Brugerens regel 25. december:** Blender er standard for ny grafik (CLAUDE.md og [blender.md](erfaringer/blender.md)).
 
 ## Spørgsmål til brugeren, ét ad gangen
+0. **Stillet sidst og ikke besvaret:** Skal skitsen af Batteriet i køen? Anbefalet ja. Stil det ikke igen, vent på svaret.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
-2. **Einsteins kernesætning,** anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
+2. **Einsteins kernesætning** (nævnt i boksen 25. december, men ikke besvaret, så spørg igen), anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
 3. **GPS,** anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
 4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
 
