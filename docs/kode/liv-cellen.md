@@ -38,6 +38,20 @@ Målt 25. december 2026 uden grafikkort, efter alle andre tests, med `node tests
 - **`lavKernehinde(radius)`:** To kugler om de 46 tråde i `lavKerne`: en mørk bagside og en forside, der er næsten gennemsigtig på midten. `GLSL_PORE` er den samme som i cellens kerne, så porerne sidder de samme steder. Her slås de op i et terningkort (6 × 512 × 512), der males én gang.
 - **`zoomKerne(n)`** i `js/liv.js`: Mellem cellen og cellekernen ligger de to kerner oven i hinanden hele vejen (0,9 s), og cellen vokser 20/7 gange. Kameraet bliver stående, i stedet for at hoppe som mellem de andre trin. `slutOvergang()` rydder også op, når et nyt tryk afbryder et skift (før kunne den gamle tegning blive stående).
 
-KONTRASTTABEL
+**Kontrasten før og efter** (`node tests/vaerktoejer/liv-kontrast.mjs tablet`, forholdet mellem lyset i tegningen og bag den, uden for "Kopien" højst 8 % ned):
 
-FARTTABEL
+| | Før | Efter | | Før | Efter |
+|---|---|---|---|---|---|
+| Trådene i cellekernen | 7,5 | 6,9 | Bogstaverne ved genet | 5,8 | 5,6 |
+| Kromosomet | 10,5 | 10,5 | Ribosomet | 5,2 | 5,0 |
+| Stigen | 7,2 | 7,2 | Bogstaverne ved ribosomet | 3,5 | 3,4 |
+| Atomerne | 8,3 | 8,1 | Bogstaverne i "Skift et bogstav" | 4,8 | 4,7 |
+| Genet | 8,3 | 8,3 | Bogstaverne i Kopien | 4,3 (pc 5,2) | 3,8 (pc 5,2) |
+
+**Farten før og efter** (`liv-ab.mjs tablet`, skiftevis i samme kørsel mod `main`, uden grafikkort, kun scenen uden glød og kantudglatning):
+
+| Cellen | Cellekernen | Kromosomet | Stigen | Atomerne | Skift | Kopien | Pladen |
+|---|---|---|---|---|---|---|---|
+| +3 % | −5 til +2 % | −15 % | −29 % | +1 % | −18 % | −24 % | −15 % |
+
+*Hele billedet med glød og kantudglatning: −10 til +3 % på de andre skærme. Cellekernen svinger fra −7 til +14 %. Uden kantudglatningen (FXAA) er den 10 % hurtigere end før. **Ikke målt på Tab A11.** De 46 tråde tegnes nu i ét kald i stedet for 46.*
