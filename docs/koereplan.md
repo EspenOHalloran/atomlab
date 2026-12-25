@@ -2,6 +2,12 @@
 
 *Startet 7. november 2026, kortet ned 30. november 2026: det lavede, baggrunden og de lange beskrivelser står ordret i [arkiv/koereplan-nov-2026.md](arkiv/koereplan-nov-2026.md). Her står kun reglerne, det, der venter på et go eller på prøven med sønnen, og det, der ikke er startet. Løse idéer: [ideer.md](ideer.md). I gang: sporenes filer ([lige-nu.md](lige-nu.md)). Prøven: [proeveliste.md](proeveliste.md). Læs [retning.md](retning.md), før en ny del planlægges. Nye beslutninger skrives ind her med det samme.*
 
+## Lukket for nye emner, til version 1 er prøvet (jeres svar 25. december 2026)
+**Jeres ord:** "ja, luk for nye emner efter kvantecomputeren og kryptering". Det går forud for resten af filen.
+- **Bygges færdigt:** introturen (lyd, skilte og skrift), docken, cellen og væsken i Liv, hylden i Opdagelserne, Curies bog (C6-C8, go fra 23. december) og kvantecomputeren og kryptering ([drejebogen først](prompt-kvantecomputer-drejebog.md)).
+- **Venter til efter version 1:** alle andre nye emner, dele og bøger, også dem på listerne herunder (fx Lehmann, mørkt stof, is og damp og drivhuseffekten). Nye idéer skrives i [ideer.md](ideer.md). Rettelser af det, der findes, må stadig laves.
+- **Derefter:** prøverne ([Ikke afprøvet](ikke-afproevet.md) koges ned fra ca. 80 til ca. 10 punkter) og [Før vi deler](foer-vi-deler.md).
+
 ## Sådan bygger vi nu (jeres go 11. november 2026)
 - **Forståelig før mere.** Serie 1 gør det, der findes, forståeligt med forløb. Liv L3 og Venus V3 holder pause, til Serie 1 er lavet og prøvet. **Ændret 15. november 2026 (jeres svar, runde 6):** Der bygges videre, mens prøven med sønnen venter. Liv L3 kommer efter Venus V3-V5 uden at vente på prøven.
 - **Nyt indhold må bygges imens på tre betingelser:** (1) Forløb-klodsen findes først. (2) Hver ny del fødes med én kernesætning og sit forløb. (3) Den har status "prøve", til et barn har prøvet den ([guide-proeven.md](guide-proeven.md), en fast aften om ugen).
