@@ -80,6 +80,7 @@ export function lavCellen() {
     },
     klar: () => klar, // falsk, mens den hentes
     ståFast: () => klar && Boolean(ny), // den nye er åbnet mod kameraet, så kameraet skal ikke dreje af sig selv
+    hel: () => klar && Boolean(ny?.hel()), // helt fremme og ikke ved at tone: så kan væsken tegnes til sidst
     // Det, der er ved en stråle: { id, punkt } (id'erne står i js/data/liv/cellen.js) eller null
     ved(stråle, finger) {
       if (!klar) return null;

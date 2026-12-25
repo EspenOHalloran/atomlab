@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { LAV_KVALITET, lavPrikTekstur } from '../scene3d.js';
+import { lavKernehinde } from './kernehinde.js';
 
 // En hinde (cellens eller kernens): gennemsigtig i midten og tydelig i kanten (som en sæbeboble)
 export function hindeMateriale(farve, styrke = 1) {
@@ -122,11 +123,8 @@ export function lavCelle() {
 export function lavKerne() {
   const g = new THREE.Group();
   const R = 20;
-  g.add(new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), hindeMateriale(0xb48cff, 1.1)));
-  // Porerne i kernens hinde (prikker på overfladen)
-  const porer = [];
-  for (let i = 0; i < (LAV_KVALITET ? 160 : 320); i++) porer.push(new THREE.Vector3().randomDirection().multiplyScalar(R));
-  g.add(prikker(porer, 0xe6d6ff, 0.55, 0.6));
+  const hinde = lavKernehinde(R); // hinden med porer, som kernen i cellen
+  g.add(hinde.bag, hinde.foran);
   const trin = LAV_KVALITET ? 34 : 56;
   const p = new THREE.Vector3();
   const centre = [];
@@ -157,8 +155,8 @@ export function lavKerne() {
   return {
     gruppe: g, radius: R,
     mål: g, målRadius: R * 0.95, // trådene fylder kernen, så et tryk inde i den rammer en tråd (forløbet)
-    sætSynlighed: tone,
-    opdater(dt) { g.rotation.y += dt * 0.04; },
+    sætSynlighed(a) { if (a > 0.005) hinde.mal(); tone(a); },
+    opdater(dt) { g.rotateY(dt * 0.04); }, // (om sin egen akse: den kommer frem i samme stilling som cellens kerne)
   };
 }
 
