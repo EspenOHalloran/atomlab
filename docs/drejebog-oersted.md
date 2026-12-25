@@ -7,7 +7,7 @@
 ## 1. Kernesætningen
 *Efter fem minutter kan brugeren sige:*
 
-**"Ørsted kunne ikke se magnetismen. Men han flyttede ledningen rundt om en nål, og svarene passede med, at den går i ring om ledningen."**
+**"Ørsted kunne ikke se magnetismen. Men han flyttede tråden rundt om en nål, og svarene passede med, at kraften går i ring om tråden."**
 
 (Forsigtig med vilje: Ørsted skriver selv, at ringen "synes at være" den betingelse, der skal til, side 4.)
 
@@ -56,12 +56,12 @@ Fire trin, **to gæt** (trin 3 og 4), højst fem minutter. **Turens `om`:** "En 
 **De to gæt mod reglen (B4):** Trin 3: (a) overrasker, for man venter, at noget kan stoppe den, (b) kun ét svar er rigtigt, fordi spørgsmålet kun gælder de fem ting på bordet, (c) nålen svarer med det samme. Trin 4: (a) samme tråd, modsat vej, (b) kun mod øst, (c) nålen svinger over.
 
 **Svarene på gættene:**
-- Trin 3: *Metallet:* "Det skulle man tro, for metal kan stoppe andre slags elektricitet. Men nålen blev stående skævt." *Stenen:* "Selv en tyk sten hjalp ikke." *Ingen af dem:* "Rigtigt. Ørsted skrev, at sådan noget var aldrig set før med elektricitet."
-- Trin 4: *Mod vest:* "Det ville den, hvis tråden bare skubbede til den ene side. Men kraften vender under tråden." *Mod øst:* "Rigtigt, og det er det vigtigste spor i hele sagen." *Bliver stående:* "Tråden er lige så tæt på som før, så kraften er der stadig. Den går bare den anden vej."
+- Trin 3: *Metallet:* "Det skulle man tro, for metal kan skærme for elektrisk ladning, som den i en ballon, du har gnedet. Men nålen blev stående skævt." *Stenen:* "Selv en tyk sten hjalp ikke." *Ingen af dem:* "Rigtigt. Ørsted skrev, at sådan noget aldrig var set før med elektricitet."
+- Trin 4: *Mod vest:* "Det ville den, hvis tråden bare skubbede til den ene side. Men nu er nålen over tråden, og dér går kraften den anden vej." *Mod øst:* "Rigtigt, og det er det vigtigste spor i hele sagen." *Bliver stående:* "Tråden er lige så tæt på som før, så kraften er der stadig. Den går bare den anden vej."
 
 **Hvorfor …? (`mereSpørg` og `mere`):**
 - Trin 1, "Hvorfor var det ikke set før?": "Andre havde prøvet med et batteri, hvor trådene ikke var samlet. Så løber der ingen strøm, og nålen mærker ikke noget."
-- Trin 2, "Hvorfor skulle tråden gløde?": "Det var Ørsteds måde at se på, om batteriet var stærkt nok. En strømmåler fandtes ikke endnu."
+- Trin 2, "Hvorfor skulle tråden gløde?": "Gløden viste, at batteriet var stærkt nok, for en strømmåler fandtes ikke endnu. Ørsted troede først, at det kun virkede, når tråden glødede. Men tykkere tråde virkede bedre. Det er strømmen, der tæller."
 - Trin 3, "Kan intet stoppe den?": "Jo, jern kan ændre den. Jern bliver selv magnetisk og leder kraften en anden vej. Ørsted skrev bare 'metal'. Her er pladen af kobber." **(Skal med, så gættet ikke lærer, at intet kan skærme.)**
 - Trin 4, "Trækker tråden ikke bare i nålen?": "Det troede Ørsted heller ikke. Han flyttede tråden lidt mod øst og lidt mod vest, og nålen drejede stadig samme vej. Var det et træk, skulle den have vendt."
 
@@ -77,7 +77,7 @@ Fire trin, **to gæt** (trin 3 og 4), højst fem minutter. **Turens `om`:** "En 
 **Laboratoriet** (tre kapitler): "Tråden" (over, under, til siden, på tværs, tættere på), "Ting imellem" (også en jernplade, hvor nålen bliver urolig og ikke peger, som den plejer) og "Andre nåle" (magnet, messing og glas. Kun magneten drejer, side 3).
 
 ## 6. Opslag 3: Fire svar (gåden)
-**Forordet:** "**København, juli 1820.** Ørsted har prøvet igen og igen, mens hans venner så på. Han har fire svar fra nålen, men de ligner et rod. Hvilken form har kraften? Nu er det din tur." og "Se de fire svar ›".
+**Forordet:** "**København, juli 1820.** Ørsted har prøvet igen og igen, tit helt alene. Bagefter viste han det for en lille flok lærde. Han har fire svar fra nålen, men de ligner et rod. Hvilken form har kraften? Nu er det din tur." og "Se de fire svar ›".
 
 **Del 1: Sæt pilene.** Billedet drejer, så man ser lige ind langs tråden (en rund prik midt i). Rundt om er fire pladser til nålens røde ende. Fire kort med Ørsteds egne linjer (vores oversættelse, forkortet):
 
@@ -120,8 +120,8 @@ Man trykker på pladsen, til pilen peger rigtigt. En forkert pil ryster og blive
 **Fremme:** "Hans Christian Ørsted (1777-1851)". To tal: **4 sider** og **45°**. Tre sætninger: "Ørsted viste, at strøm kan flytte en magnetnål, og at kraften går i ring om ledningen. I dag hedder det et magnetfelt. Få uger efter gik forskere i Paris i gang med at undersøge det." Den vigtige knap: **"Se ringen, Ørsted aldrig så ›"**.
 
 **Fire spørgsmål:**
-1. **Var det et tilfælde?** Ikke helt. Han havde ledt i mange år og havde planlagt forsøget. Men han vidste ikke, om det ville virke, da han prøvede det midt i en time. Historien om et rent tilfælde kommer især fra et brev, som nordmanden Christopher Hansteen skrev mange år efter. *(Ø6 tjekker "nordmanden".)*
-2. **Var han den første?** Italieneren Romagnosi flyttede en nål med et batteri i 1802. Men han brugte kun den ene ende af batteriet, så der løb ingen strøm gennem en ledning. Det var noget andet.
+1. **Var det et tilfælde?** Ikke helt. *(Rettet 25. december 2026 efter originalerne: Historien er fra Gilbert i 1820, og Ørsted svarede i 1821. Teksten i `OM.hvorfor` gælder, kilderne står i faktafilen afsnit 3.)*
+2. **Var han den første?** Ja, så vidt vi ved. Italieneren Romagnosi flyttede en nål med et batteri i 1802. Men han brugte kun den ene ende af batteriet, så der løb ingen strøm gennem en ledning. Det var noget andet.
 3. **Hvorfor skrev han på latin?** Så kunne lærde i alle lande læse det med det samme. Der findes også en gammel dansk udgave, hvor han kalder det "den electriske Vexelkamp".
 4. **Hvad har ilt med Ørsted at gøre?** Han fandt på de danske ord ilt og brint. Før brugte man de fremmede navne oxygen og hydrogen. *(Forkert: De hed surstof og vandstof, se afvigelserne i Ø6.)*
 

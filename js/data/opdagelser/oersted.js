@@ -148,7 +148,7 @@ export const FRI = {
 // ---------- Gåden "Fire svar" (Ø4, drejebogen afsnit 6) ----------
 // Bogens kernesætning (drejebogen afsnit 1), forsigtig med vilje: Ørsted skriver, at ringen "synes at være" den betingelse, der skal
 // til (s. 4). Den vises først, når gåden er løst, og står alene, så "Det ved jeg nu" kan samle den op, når den bliver lavet
-export const KERNESÆTNING = 'Ørsted kunne ikke se magnetismen. Men han flyttede ledningen rundt om en nål, og svarene passede med, at den går i ring om ledningen.';
+export const KERNESÆTNING = 'Ørsted kunne ikke se magnetismen. Men han flyttede tråden rundt om en nål, og svarene passede med, at kraften går i ring om tråden.';
 
 // De fire retninger set langs tråden mod nord: y er op, og z er mod øst (til højre), som i ringRetning. Et tryk går én frem
 export const RETNINGER = [
@@ -386,7 +386,7 @@ export const OM = {
       // Ørsteds egne beretninger (1821 og 1830), Gilbert i Annalen der Physik 66 (1820) s. 292 og Hansteens brev til Faraday 30. december
       // 1857. Hansteen flyttede til Norge i 1814. Alle fire er læst (docs/fakta-videnskabsfolk/oersted.md afsnit 3)
       spørgsmål: 'Var det et tilfælde?',
-      svar: 'Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar samme dag, som han skulle undervise. Men han vidste ikke, om det ville virke. En tysk redaktør skrev i 1820, at det var et tilfælde. Året efter svarede Ørsted, at han havde sagt det på forhånd, så alle hans tilhørere hørte det. Næsten 40 år efter skrev nordmanden Christopher Hansteen igen om et tilfælde. Men han boede i Norge dengang, så han så det nok ikke selv.',
+      svar: 'Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar før timen. Men han vidste ikke, om det ville virke. En tysk redaktør skrev i 1820, at det var et tilfælde. Året efter svarede Ørsted, at hans tilhørere havde hørt ham forudsige det. Næsten 40 år efter skrev nordmanden Christopher Hansteen også om et tilfælde, men han boede i Norge dengang og så det nok ikke selv.',
     },
     {
       // Gazzetta di Trento 3. august 1802, oversat hos Fahie (1884), s. 257-262
