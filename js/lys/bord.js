@@ -826,7 +826,7 @@ export function lavLysbord() {
       if (sek) for (const id of ['hydrogen', null]) sætSpektrum(id); // (regnet én gang på forhånd, så det første billede med lys ikke hakker)
       for (const x of [kilder.flamme.gruppe, kilder.lampe.gruppe, ...SALTE.flatMap((id) => saltTing[id])]) x.visible = !sek;
       kanter.material.opacity = sek ? 0.3 : 0.6; // (tæt på ligner stregerne en tegning og ikke glas)
-      glas.material.envMapIntensity = sek ? 6 : 2.6;
+      glas.material.roughness = sek ? 0.35 : 0.04; // (ellers spejler glasset røret som en lysende kugle)
       flamme.sæt({ lys: sek ? 0 : 1 }); // (ellers lyser den blåt på bordet, selv om den er skjult)
       nySkygge = true;
     },
