@@ -391,6 +391,32 @@ def lav_nylaas(O, lak_, metal_):
     O['nylaas_metal'] = m.mesh('nylaas_metal', metal_)
 
 
+BRIK, BRIK_Y, BRIK_DX = (0.36, 0.48), 0.42, 0.41  # brikkens bredde og højde, akslens højde og afstanden mellem brikkerne (laboratoriet)
+
+
+def lav_brikker(O, lak_, metal_):
+    """Laboratoriet: stativet med plads til otte brikker, og én brik (otte ens). Brikken vender om akslen: bogstav forrest, tal bagest."""
+    l, m = Form(), Form()
+    b = 8 * BRIK_DX + 0.10
+    l.kasse((b + 0.24, 0.10, 0.52), (0, 0.05, 0), fas=0.03, trin=3, delt=(6, 1, 2), tone=VALNOED)
+    for s in (1, -1):
+        x = s * (b / 2 + 0.02)
+        m.drejet(rund([(0, 0.10), (0.085, 0.10), (0.085, 0.125, 0.01), (0.045, 0.16, 0.01), (0.036, BRIK_Y - 0.05), (0.06, BRIK_Y - 0.02, 0.01), (0.06, BRIK_Y + 0.04, 0.02), (0, BRIK_Y + 0.06)]), 18, (x, 0, 0), 'y', GULD)
+    m.drejet([(0.016, -b / 2), (0.016, b / 2)], 10, (0, BRIK_Y, 0), 'x', LYS_GULD)
+    O['stativ_lak'] = l.mesh('stativ_lak', lak_)
+    O['stativ_metal'] = m.mesh('stativ_metal', metal_)
+    k, g = Form(), Form()
+    om = rundt_hjørne(*BRIK, 0.05, 4)
+    d = 0.032  # halv tykkelse
+    loft(g, om, [(0.0, -d), (0.0, d)], (0, 0, 0), LYS_GULD, (False, False))
+    loft(g, om, [(0.0, d), (0.006, d + 0.008), (0.022, d + 0.008), (0.028, d)], (0, 0, 0), GULD, (False, False))
+    loft(g, om, [(0.028, -d), (0.022, -d - 0.008), (0.006, -d - 0.008), (0.0, -d)], (0, 0, 0), GULD, (False, False))
+    loft(k, om, [(0.026, d - 0.004), (0.026, d + 0.002)], (0, 0, 0), ELFENBEN, (False, True))
+    loft(k, om, [(0.026, -d - 0.002), (0.026, -d + 0.004)], (0, 0, 0), LAK, (True, False))
+    O['brik_lak'] = k.mesh('brik_lak', lak_)
+    O['brik_metal'] = g.mesh('brik_metal', metal_)
+
+
 def lav_dele(træ=None):
     lak_, metal_ = lak('lak', 0.24), metal('metal', 0.22)
     O = {}
@@ -412,6 +438,7 @@ def lav_dele(træ=None):
     lav_krans(O, lak_, metal_)
     lav_hylde(O, lak_, metal_)
     lav_nylaas(O, lak_, metal_)
+    lav_brikker(O, lak_, metal_)
     return O
 
 
@@ -422,6 +449,7 @@ GRUPPER = (
     (('kasse_lak', 'kasse_metal'), -0.12), (('laag_lak', 'laag_metal'), None), (('laas_lak', 'laas_metal'), None), (('boejle',), None), (('noegle',), None),
     (('blok_a_lak', 'blok_a_metal'), 0), (('blok_b_lak', 'blok_b_metal'), 0), (('hjul_lak', 'hjul_metal'), None), (('hjul_fod_lak', 'hjul_fod_metal'), 0),
     (('krans_lak', 'krans_metal'), 0), (('lampe_metal', 'lampe_glas'), None), (('hylde_lak', 'hylde_metal'), 0), (('nylaas_lak', 'nylaas_metal'), None),
+    (('stativ_lak', 'stativ_metal'), 0), (('brik_lak', 'brik_metal'), None),
 )
 
 
@@ -502,8 +530,15 @@ def tekst(navn, ord_, h, sted, farve, lys=0.0, vip=0.0):
     return o
 
 
+EGEN = (('7-egen', (0.0, 3.5, 8.9), (0.0, 1.55, 0.2), 40),)  # laboratoriet "Byg din egen lås"
+
+
 def del_skitse2():
     del_skitse(True)
+
+
+def del_skitse3():
+    del_skitse('egen')
 
 
 def del_skitse(ny=False):
@@ -574,7 +609,7 @@ def del_skitse(ny=False):
             o.data.energy, o.data.color, o.data.shadow_soft_size = 14 * åben, (1.0, 0.62, 0.25), 0.15
             ud_.append(o)
         return ud_
-    for navn, pos, mod, linse in ((
+    for navn, pos, mod, linse in (EGEN if ny == 'egen' else (
         ('4-krans', (0.0, 3.4, 8.6), (0.0, 1.72, 0.0), 40),
         ('5-ny-laas', (1.2, 1.9, 5.2), (0.35, 0.92, 0.4), 42),
         ('6-hylde', (0.0, 3.0, 8.4), (0.0, 1.48, -0.6), 42),
@@ -600,11 +635,12 @@ def del_skitse(ny=False):
             laas(på, LS)
             ting.append(tekst('t', '143', 0.20, (0, på[1] + 0.155 * LS, på[2] + 0.23 * LS), (1.0, 0.82, 0.45), 1.4))
             stil(('noegle',), (0.24, på[1] - 0.255 * LS - 0.03, 1.05), (0.0, 0.45, 0), 0.62)
-        elif navn[0] == '4':
+        elif navn[0] in '47':
+            egen = navn[0] == '7'
             stil(('krans_lak', 'krans_metal'), (0, 0, 0))
             laas((0, KRANS_PLADE + LH / 2 * 0.86, 0), 0.86)
-            ting.append(tekst('t', '21', 0.27, (0, KRANS_PLADE + LH / 2 * 0.86 + 0.155 * 0.86, 0.23 * 0.86), (1.0, 0.82, 0.45), 1.4))
-            for i, tal in enumerate((2, 4, 8, 16, 11, 1)):
+            ting.append(tekst('t', '143' if egen else '21', 0.27, (0, KRANS_PLADE + LH / 2 * 0.86 + 0.155 * 0.86, 0.23 * 0.86), (1.0, 0.82, 0.45), 1.4))
+            for i, tal in enumerate(() if egen else (2, 4, 8, 16, 11, 1)):
                 a = i * math.pi / 3
                 x, y = KRANS_R * math.sin(a), KRANS_Y + KRANS_R * math.cos(a)
                 for n in ('lampe_metal', 'lampe_glas'):
@@ -620,9 +656,20 @@ def del_skitse(ny=False):
             f_ = Form()
             f_.drejet([(KRANS_R + 0.03, 0.02), (KRANS_R, 0.035), (KRANS_R - 0.03, 0.02)], 96, (0, KRANS_Y, 0), 'z')
             ting.append(f_.mesh('lys', Noder('lys').lys((1.0, 0.55, 0.18, 1), 2.6)))
-            for n, x, tal in (('blok_a', -2.15, '3'), ('blok_b', 2.15, '7')):
+            for n, x, tal in (('blok_a', -2.15, '11' if egen else '3'), ('blok_b', 2.15, '13' if egen else '7')):
                 stil((f'{n}_lak', f'{n}_metal'), (x, 0, 0.5))
                 ting.append(tekst('t', tal, 0.44, (x, 0.45, 0.5 + 0.262), (0.02, 0.03, 0.06)))
+            if egen:  # de fire første brikker er vendt til tal
+                stil(('stativ_lak', 'stativ_metal'), (0, 0, 1.35))
+                for i, tal in enumerate(('3', '128', '27', '27', 'E', 'L', 'I', 'G')):
+                    x, vendt = (i - 3.5) * BRIK_DX, i < 4
+                    for n in ('brik_lak', 'brik_metal'):
+                        q = O[n].copy()
+                        sc.collection.objects.link(q)
+                        q.location, q.hide_render = P(x, BRIK_Y, 1.35), False
+                        q.rotation_euler = (math.pi if vendt else 0, 0, 0)
+                        ting.append(q)
+                    ting.append(tekst('t', tal, 0.19 if vendt else 0.30, (x, BRIK_Y, 1.35 + 0.045), (1.0, 0.82, 0.45) if vendt else (0.02, 0.03, 0.06), 1.2 if vendt else 0))
         elif navn[0] == '5':
             ting += på_kasse((0, KY, -0.2), 1.0, 'ny')
             laas((1.85, LH / 2 * 0.72, 0.95), 0.72, 1.0, -0.35)
