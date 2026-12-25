@@ -265,3 +265,5 @@
 - Et billede tager ca. 40 % længere tid på testmaskinen uden grafikkort (158 mod 111 ms på tablet). Farten på Tab A11 er ikke målt.
 
 **Anbefaling:** Prøv det på Tab A11. Kører det glat, så lad alle få det, mest på grund af kredsen. Hakker det, så er det gamle godt nok.
+
+**Besluttet 25. december 2026:** merget som skitse, og det bliver ikke standard, før Tab A11 er målt.
