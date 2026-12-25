@@ -41,17 +41,11 @@ let åben = null; // { b, tekster, scenemodul } for den åbne bog
 // ramme i ni felter (border-image, --bind), portrættet i ovalen er et <img>, og titel og navn er HTML, så de er skarpe i alle
 // størrelser. Kan et billede ikke hentes, er omslaget farven --ryg med kanten --ryg-kant.
 const HYLDEBILLEDER = 'billeder/biblioteket/hylde/';
-const PRØVE = ['galilei', 'bohr']; // PRØVEARK: slettes, når alle omslag er lavet
 function rygHTML(b) {
-  if (b.bygget && !PRØVE.includes(b.id)) {
-    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
-      + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async" style="background:#f1e8d3">`
-      + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
-  }
   if (b.bygget) {
     const fil = HYLDEBILLEDER + b.id;
     return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bind:url('${fil}.webp');--bind-lille:url('${fil}-lille.webp');--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
-      + `<img src="${fil}-oval.webp" srcset="${fil}-oval-lille.webp 170w, ${fil}-oval.webp 330w" sizes="(min-width: 821px) and (min-height: 501px) 13vw, (min-width: 561px) and (min-height: 501px) 90px, 56px" alt="" width="330" height="403" decoding="async">`
+      + `<img src="${fil}-oval.webp" srcset="${fil}-oval-lille.webp 170w, ${fil}-oval.webp 300w" sizes="(min-width: 821px) and (min-height: 501px) 13vw, (min-width: 561px) and (min-height: 501px) 90px, 56px" alt="" width="300" height="366" decoding="async">`
       + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
   }
   return `<button class="opd-ryg" data-bog="${b.id}" aria-label="${esc(rygLinje(b))}">`
@@ -68,8 +62,68 @@ function lavHylde() {
   $('opdLinje').textContent = HYLDE_LINJE;
 }
 
+// Bogen åbner sig (Hylden, 25. december 2026): En kopi af omslaget løftes ud fra hylden til midten af skærmen, omslaget drejer
+// om ryggen, man ser papiret, og den åbne bog toner frem. Bogens tekster hentes imens, og er de ikke klar, bliver papiret
+// stående. Kun ved et tryk på hylden. Fra links og "▶ Tur" og med ROLIG åbner bogen straks.
+const ÅBNE_MS = 450;
+let opslået = null; // { færdig, fjern } mens bogen åbner sig
+function slåOp(knap, b) {
+  const side = $('opdHyldeSide'), r = knap.getBoundingClientRect(), s = getComputedStyle(knap);
+  const lag = document.createElement('div');
+  lag.className = 'opd-åbner';
+  lag.setAttribute('aria-hidden', 'true');
+  for (const n of ['--b', '--h', '--r']) lag.style.setProperty(n, s.getPropertyValue(n));
+  lag.style.setProperty('--papir', b.stil.papir);
+  lag.style.setProperty('--papir-mørk', b.stil.papirMørk);
+  Object.assign(lag.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  const stil = knap.style.cssText;
+  const omslag = () => {
+    const o = document.createElement('div');
+    o.className = 'opd-omslag';
+    o.style.cssText = stil;
+    o.innerHTML = knap.innerHTML;
+    return o;
+  };
+  const papir = document.createElement('div'), låg = document.createElement('div'), inderside = document.createElement('div');
+  papir.className = 'opd-åbner-papir';
+  låg.className = 'opd-åbner-låg';
+  inderside.className = 'opd-åbner-inderside';
+  låg.append(omslag(), inderside);
+  lag.append(omslag(), papir, låg); // bagsiden med siderne i kanten, papiret og omslaget, der drejer
+  $('opdagelser').append(lag);
+  side.classList.add('åbner');
+  knap.style.opacity = 0; // bogen er taget ud (stadig med fokus)
+  // Ryggen ender midt på skærmen, så den åbne bog er lige om midten, og bogen fylder omkring to tredjedele af højden
+  const skala = Math.max(1, Math.min((innerHeight * 0.66) / r.height, (innerWidth * 0.46) / r.width));
+  const x = innerWidth / 2 - r.left, y = innerHeight / 2 - (r.top + r.height / 2);
+  const valg = { duration: ÅBNE_MS, easing: 'cubic-bezier(0.45, 0.05, 0.3, 1)', fill: 'forwards' };
+  const træk = [
+    lag.animate([{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${skala})` }], valg),
+    låg.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-12deg)', offset: 0.25 }, { transform: 'rotateY(-172deg)' }], valg),
+    side.animate([{ opacity: 1 }, { opacity: 0 }], valg),
+  ];
+  opslået = {
+    færdig: Promise.all(træk.map((t) => t.finished)).catch(() => {}), // (afbrudt med Esc)
+    fjern() {
+      opslået = null;
+      side.classList.remove('åbner');
+      knap.style.opacity = '';
+      træk.forEach((t) => t.cancel());
+      lag.remove();
+    },
+    // Den åbne bog toner frem oven på papiret
+    ton() {
+      const t = $('opdBogSide').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+      const væk = lag.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      t.finished.catch(() => {}).then(() => { if (this === opslået) this.fjern(); else væk.cancel(); });
+    },
+  };
+  return opslået;
+}
+
 function visHylde() {
   åbnerNr++;
+  opslået?.fjern();
   if (kørerForløb()) stopForløb();
   bog?.fjern();
   bog = null;
@@ -144,12 +198,20 @@ function visOpslag(id) {
   }
 }
 
-async function åbnBog(id, { fortælling = false } = {}) {
+async function åbnBog(id, { fortælling = false, fra = null } = {}) {
   const b = bogMed(id);
   if (!b?.bygget) return false;
   const nr = ++åbnerNr;
+  opslået?.fjern();
+  const op = fra && !ROLIG && fra.animate ? slåOp(fra, b) : null;
   hentSkrift(b.stil.skriftfiler ?? []);
-  const [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null]);
+  let tekster, scenemodul;
+  try {
+    [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null, op?.færdig]);
+  } catch (fejl) {
+    if (op === opslået) op?.fjern(); // uden net: tilbage til hylden i stedet for en bog, der hænger
+    throw fejl;
+  }
   if (nr !== åbnerNr || !aktiv) return false;
   bog?.fjern();
   åben = { b, tekster, scenemodul };
@@ -184,6 +246,7 @@ async function åbnBog(id, { fortælling = false } = {}) {
   $('opdHyldeSide').hidden = true;
   $('opdBogSide').hidden = false;
   $('opdagelser').classList.add('bog-åben');
+  op?.ton();
   $('opdBog').querySelector('.bog-begynd')?.focus({ preventScroll: true });
   if (fortælling) startFortælling();
   return true;
@@ -221,16 +284,17 @@ export function lavOpdagelser() {
   });
   $('opdHylde').addEventListener('click', (h) => {
     const k = h.target.closest('button[data-bog]');
-    if (!k) return;
+    if (!k || opslået) return; // to hurtige tryk åbner kun én bog
     lyd.klik();
     const b = bogMed(k.dataset.bog);
-    if (b.bygget) åbnBog(b.id);
+    if (b.bygget) åbnBog(b.id, { fra: k });
     else $('opdLinje').textContent = rygLinje(b);
   });
   // Esc går fra bogen til hylden, og piletasterne bladrer. Esc lytter i capture-fasen, så en åben dialog ses, før
   // main.js lukker den.
   addEventListener('keydown', (h) => {
-    if (!aktiv || !bog || document.querySelector('.overlag:not(.skjult)')) return;
+    if (!aktiv || !(bog || opslået) || document.querySelector('.overlag:not(.skjult)')) return;
+    if (!bog && h.key !== 'Escape') return; // mens bogen åbner sig, virker kun Esc
     if (kørerForløb() && h.key !== 'Escape') return; // under forløbet bladrer piletasterne ikke
     if (h.key === 'Escape') {
       h.preventDefault();
