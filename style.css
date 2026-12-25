@@ -1338,6 +1338,8 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @media (min-width: 900px) and (min-height: 501px) and (orientation: landscape) { #kvante .kv-skilt.kulde { left: 4%; top: 22%; transform: none; width: 290px; padding: 14px 16px 16px; } #kvante .kv-skilt.kulde .kv-skilt-ekstra { min-height: 2.5em; } #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 40px; } #kvante .kvm-pil { top: 40px; } }
 #kvante .kvm-skaer { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #f4fbff 0, #a9dcff 22%, #4a90e2 48%, #0a1432 100%); }
 @media (max-width: 560px), (max-height: 500px) { #kvante .kv-skilt.kulde { width: min(400px, calc(100% - 16px)); } #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 24px; } #kvante .kv-skilt.kulde .kv-skilt-tal span { font-size: 12px; white-space: normal; } #kvante .kvm-pil { top: 112px; bottom: 12px; right: 2px; } }
+/* Laboratoriet på pc og tablet: Skiltet er smalt og står i hullet mellem panelet og maskinen, hvor pladerne er små */
+@media (min-width: 900px) and (min-height: 501px) and (orientation: landscape) { #kvante:not(.i-forløb) .kv-skilt.kulde { left: 8px; top: auto; bottom: 54px; width: min(270px, 28%); padding: 12px 10px 14px; } #kvante:not(.i-forløb) .kv-skilt.kulde .kv-skilt-tal b { font-size: 34px; } }
 /* Laboratoriet: Er højre panel foldet, står fanen "Om forsøget" midt på kanten. Så står pilen til venstre for den, og "Træk ned" til højre for ringen */
 #kvante:not(.i-forløb):has(.panel-fane.højre.foldet:not([hidden])) .kvm-pil { right: 130px; }
 #kvante:not(.i-forløb):has(.panel-fane.højre.foldet:not([hidden])) .kvm-tip { right: auto; left: 58px; top: 10px; }

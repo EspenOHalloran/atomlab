@@ -48,7 +48,7 @@
 | IBM, Google og Quantinuum: 98 til 156 qubits i december 2026 | OK: Heron 156, Helios 98, Willow 105 | ibm.com/quantum/hardware og arXiv:2511.05465, læst igen |
 | 101 qubits som én holdt 2,4 gange længere, og fejlen ca. halveret for hvert trin | OK: Λ = 2,14 | arXiv:2408.13687, resuméet læst igen |
 | 200 fejlrettede qubits i 2029 er IBM's plan | OK | ibm.com/roadmaps/quantum, læst igen |
-| Forskerne er ikke enige om, om der er løst noget nyttigt | OK. Google (oktober 2025) og IBM (juli 2026) melder om fordele, andre har regnet noget af det efter | søgeresultater 25. december 2026 |
+| "Forskerne er ikke enige om, om der er løst noget nyttigt" | **Fjernet**, kun søgeresultater. Nu: "flere gange har forskere bagefter vist, at en almindelig computer også kunne klare opgaven" | arXiv:2603.18825 (oversigt over IBM, D-Wave og Google, marts 2026) og arXiv:2607.07530 (et debatindlæg fra juli 2026: alle på nær én), resuméerne læst |
 | Magne "bliver samlet", og "de første forsøg ventes i 2027" | **Fjernet**, kun søgeresultater. Nu: "I juli 2026 var planen, at den tages i brug i 2027" | se ovenfor |
 | Ioner holdes svævende af elektriske felter. "De ligner mere et bord med lasere" | OK, men rettet til "ligner **tit** mere": Nogle er bygget ind i skabe | Wikipedia "Trapped-ion quantum computer", læst (felterne) |
 | Over 6.100 atomer holdt fast som qubits i 2025 | OK | arXiv:2403.12021, læst igen |

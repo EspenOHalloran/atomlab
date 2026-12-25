@@ -34,6 +34,7 @@
 - **Kassen** laves af `billeder/kvante/lav_kasse.py` (`kasse.glb` 163 KB, `kasse-lille.glb` 121 KB til tablet og telefon). Kommer den ikke, vises simple kasser (`?simpel` viser dem).
 - **Hvorfor resten er kode:** Pilene, båndet og bølgerne følger regnestykket i hvert billede.
 - **Laboratoriet:** `vælgMåde('en' | 'to' | 'kasser' | 'maskine')` i `js/kvante-kugle.js`. `data-kvk-kun` på grupperne i `index.html` siger, hvilken måde de hører til. "Til kuglen ›" går tilbage fra maskinen, og det gør man også ved at gå helt ned.
+- **Skiltet med kulden i laboratoriet** (pc og tablet på langs) står nederst til venstre, i hullet mellem panelet og maskinen. I turen står det højere oppe.
 - **`åbnBog(id, opslag)` i `js/gaa.js`:** Opsamlingens vej til Bells spil i Bohrs bog.
 - **Spørgsmålene** `kvanteGodTil`, `kvanteLangt`, `kvanteFejl` og `kvanteUdseende` står i `js/data/hvorfor.js`. **`kvanteLangt` har tal med dato og bliver gammelt.**
 - **Værktøj:** `node tests/vaerktoejer/kvante-kasser.mjs pc|tablet|hoejkant|telefon|lille tur|lab` (kræver serveren på port 8765).

@@ -447,7 +447,7 @@ export const HVORFOR = {
   kvanteLangt: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvor langt er man?',
-    svar: 'Kvantecomputere findes, men de er små og laver fejl. I december 2026 har kendte maskiner fra IBM, Google og Quantinuum mellem 98 og 156 qubits. De har vundet over almindelige computere i opgaver, der er lavet til dem. Om de har løst noget nyttigt, som ingen anden computer kan, er forskerne ikke enige om.\n\nI København kommer der en maskine, der hedder Magne. Den skal have over 1.200 atomer som qubits. I juli 2026 var planen, at den tages i brug i 2027.',
+    svar: 'Kvantecomputere findes, men de er små og laver fejl. I december 2026 har kendte maskiner fra IBM, Google og Quantinuum mellem 98 og 156 qubits. De har vundet over almindelige computere i opgaver, der er lavet til dem. Men flere gange har forskere bagefter vist, at en almindelig computer også kunne klare opgaven.\n\nI København kommer der en maskine, der hedder Magne. Den skal have over 1.200 atomer som qubits. I juli 2026 var planen, at den tages i brug i 2027.',
     nørd: 'Magne skal samle sine atomer til 50 fejlrettede qubits. IBM har en plan om 200 fejlrettede qubits i 2029. Det er planer, og de kan blive forsinkede: Magne skulle først have været klar omkring nytår 2026/27.',
     næste: 'kvanteFejl',
   },
