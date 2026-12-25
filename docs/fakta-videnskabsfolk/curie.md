@@ -19,6 +19,7 @@
 | **Sådan målte hun:** Strømmen skubber til en lysplet. Et lod trækker i en skive kvarts, og så giver kvartsen lige så meget elektricitet den modsatte vej. Hun holdt loddet i hånden og lod det langsomt tynge, så pletten blev stående på nul, mens hun tog tid. "Med lidt øvelse" lærer man det | Afh., indledningen til målingerne med note 14 | Sikker |
 | Målemetoden med kvarts var beskrevet af Jacques Curie, Pierres bror, i hans afhandling. Pierre og Jacques havde lavet elektrometeret | Afh., note 14; Fröman | Sikker |
 | Arbejdet blev lavet på École municipale de Physique et de Chimie industrielles i Paris. Uranet kom fra Moissan, og nogle af stenene fra Lacroix' samling på museet | CR 126, s. 1101, noterne | Sikker |
+| **Pulver, ikke hele sten:** Den ene plade var dækket af "une couche uniforme d'uranium ou d'une autre substance finement pulvérisée". For uranstofferne betyder lagets tykkelse kun lidt (0,5 mm gav 2,7 og 3 mm gav 3,0) | CR 126, s. 1101; Afh. | Sikker |
 | **Reglen:** Alle uranstofferne stråler, og i almindelighed jo mere, jo mere uran der er i dem | CR 126, s. 1102 | Sikker |
 | Hun kaldte det senere "en egenskab ved atomet": Det er lige meget, hvad uranet er blandet eller bundet med | Nobel 1911; CR 127, s. 1216 ("une propriété atomique") | Sikker |
 | **Thorium** stråler også. Schmidt udgav det først, og Marie fandt det selv uden at kende hans artikel. Hun skriver det selv | Afh., note 9-10 | Sikker |
@@ -39,7 +40,7 @@
 - **Laboratoriets prøver (C3 del 2, tjekket 24. december 2026 i søgeresultater, siderne er ikke læst, ret sikkert):** Uransyre med vand er et gammelt navn for UO₃ med vand, og de stoffer er gule (Wikipedia "Uranium trioxide", webmineral.com "Metaschoepite"). Thoriumoxid er hvidt, UO₂ er sort, og U₃O₈ er mørkegrønt til sort (Wikipedia og webelements). Johanngeorgenstadt ligger i Sachsen i Tyskland, Joachimsthal hedder i dag Jáchymov og ligger i Tjekkiet, og Marie brugte malm fra begge og fra Cornwall (Wikipedia "Uraninite", chemie.de). Det tykke lag thoriumoxid er 6 / 0,25 = 24 gange så tykt som det tynde.
 - **OCR-fejl:** Fergusonit og de andre er "de 3 à 7". Tekstfilen siger 11. Tag altid tallene fra siden.
 - **I afhandlingen** er tallene lidt anderledes (uran 2,3, chalcolit 5,2 i 10⁻¹¹ ampere). Bogen bruger dem fra 1898.
-- **Det sorte oxid (27) slog det rene uran (24).** Hendes uran var ikke helt rent. Reglen gælder altså "i almindelighed", som hun skriver.
+- **Det sorte oxid (27) slog det rene uran (24).** Tabellen skriver U₂O₅ (85,6 % uran). Hendes uran var ikke helt rent: "légèrement carburé", altså med lidt kulstof i. Hun skriver ikke, at det er grunden. Reglen gælder altså "i almindelighed", som hun skriver.
 
 ## 2. Hvorfor stenen strålede mere end uranet i den
 | Påstand | Kilde | Sikkerhed |
@@ -49,11 +50,12 @@
 | Chalcolit er et salt af kobber, uran og fosfat (i dag torbernit). Ca. 51 % af vægten er uran, så reglen giver ca. 12. Hendes egen gav 9, og stenens gav 52, altså 5,8 gange mere | regnet ud fra formlen Cu(UO₂)₂(PO₄)₂ · 8 H₂O | Sikker (regnet) |
 | **Farven:** Torbernit er smaragdgrøn til æblegrøn i flade, firkantede krystaller. Farven på Maries egne krystaller står ikke i de kilder, vi har set, men det er det samme stof, så bogen tegner dem ens | Wikipedia og handbookofmineralogy.org om torbernite (set i søgeresultater 24. december 2026, siderne er ikke læst) | Ret sikker |
 | Hun lavede krystallerne i en varm opløsning på 50-60 grader | Afh. (Debrays metode) | Sikker |
-| **Hvad vi ved i dag:** Uran bliver langsomt til andre stoffer, der også henfalder. I en gammel sten har de samlet sig, bl.a. radium. I hendes nye sten er de ikke med. Der er ca. 0,34 g radium pr. ton uran | regnet med halveringstiderne 4,468 mia. og 1.600 år | Sikker (regnet). At det forklarer de 52: Ret sikker |
+| **Hvad vi ved i dag:** Uran bliver langsomt til andre stoffer, der også henfalder. I en gammel sten har de samlet sig, bl.a. radium. I hendes nye sten er de ikke med. Der er ca. 0,34 g radium pr. ton uran. **Kun lidt af uranet er væk:** 1,5 % efter 100 mio. år og 14 % efter 1 mia. år | regnet med halveringstiderne 4,468 mia. og 1.600 år | Sikker (regnet). At det forklarer de 52: Ret sikker |
 
 ## 3. Polonium og radium (1898)
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
+| **Hvornår:** Maries artikel om det ukendte stof er fra april 1898. Sidst i juni havde de noget, der var ca. 300 gange så stærkt som uran. Polonium kom 18. juli og radium 26. december, så jagten begyndte om foråret og varede til vinteren. (18. marts for Pierre og 14. april for den første begblende er kun set i søgeresultater og bruges ikke) | CR 126 og 127; Fröman | Sikker |
 | **Metoden:** Skil malmen ad med kemi, mål hver del, og gå videre med den, der stråler mest | CR 127, s. 176; Nobel 1911 ("a new method") | Sikker |
 | **Polonium**, møde 18. juli 1898, af Pierre og Marie. De begyndte med begblende 2,5 gange så stærk som uran. Uranet blev i væsken, og det stærke fulgte med bismuth. Til sidst var det ca. **400 gange** så stærkt som uran | CR 127, s. 175-178 | Sikker |
 | Et af trinnene: De varmede stoffet i et glasrør uden luft til ca. 700 grader, og det stærke satte sig som en sort belægning i rørets køligere del | CR 127, s. 177 | Sikker |
@@ -69,9 +71,9 @@
 |---|---|---|
 | **Delingerne:** Malmen blev opløst i syre, og svovlbrinte (hydrogensulfid, gassen, der lugter af rådne æg) fik de tunge metaller til at falde til bunds. "L'uranium et le thorium restent dans la liqueur". Ammoniak skilte det stærke fra kobberet, og "finalement le corps actif reste avec le bismuth" | CR 127, s. 176-177 | Sikker |
 | **De delte flere gange, end gåden viser:** også arsen, antimon og bly blev skilt fra | CR 127, s. 176-177 | Sikker |
-| **Røret:** Belægningen var sort og satte sig, hvor røret var 250-300 grader. Bismuth blev i den varme ende | CR 127, s. 177 | Sikker |
+| **Røret:** Belægningen var sort og satte sig, hvor røret var 250-300 grader. Bismuth blev i den varme ende. De varmede **sulfiderne** ("On chauffe les sulfures dans le vide") og ikke det hvide pulver fra ammoniakken, og de 400 gange kom efter flere delinger | CR 127, s. 177 | Sikker |
 | **Farverne på glassene:** Uransalte er gule i vand, kobber bliver dybt blåt med ammoniak, og bismuth falder som et hvidt pulver | almindelig kemi, står ikke i artiklen | Sikker |
-| **Radium blev i væsken sammen med uranet:** Det nye stof "n'est précipitée ni par l'hydrogène sulfuré, ni par le sulfure d'ammonium, ni par l'ammoniaque" og ligner næsten rent barium | CR 127, s. 1215-1216 | Sikker. At de fandt det ved at gå tilbage til netop det glas, er vores fortælling |
+| **Radium blev i væsken sammen med uranet:** Det nye stof "n'est précipitée ni par l'hydrogène sulfuré, ni par le sulfure d'ammonium, ni par l'ammoniaque" og ligner næsten rent barium | CR 127, s. 1215-1216 | Sikker. At de fandt det ved at gå tilbage til netop det glas, er vores fortælling. Uran stråler altid, så glasset skal stråle *mere*, end uranet kan forklare |
 | **Fra 60 til 900:** De opløste saltet i vand og fik en del af det til at falde med sprit. Det, der faldt, strålede mest. "une série de fractionnements" (antallet står ikke). "Nous avons été arrêtés par le manque de substance" | CR 127, s. 1216 | Sikker |
 | **Stregen voksede med strålingen:** "à peine visible" ved 60 gange uran og "notable" ved 900 | CR 127, s. 1216 | Sikker |
 | Demarçays plade havde også streger fra bly, platin, calcium og lidt luft. Stregen var stærkere end bariums svage streger | CR 127, s. 1218 | Sikker |

@@ -59,15 +59,16 @@ export const VEJE = {
 // rent uran (27 mod 24), og det siger ingen tekst: Det er noget, man selv finder.
 // uran: null, når vi ikke ved, hvor meget uran der er i (en malm er en blanding), eller når formlen ikke er sikker (uransyren: Marie
 // skriver ikke, hvor meget vand der er i). Så er der ingen cirkel. Thoriumoxid har ingen uran, og dets cirkel er tom.
-// Det sorte oxids formel står ikke i tabellen. Alle uranets sorte oxider er 85-88 % uran, så cirklen er næsten fuld uanset hvad (her UO₂).
+// Det sorte oxid hedder U₂O₅ i tabellen. Alle uranets sorte oxider er 85-88 % uran, så cirklen er næsten fuld uanset hvad.
+// Uranet i tabellen er "légèrement carburé". At kulstoffet er grunden til, at oxidet slår det, skriver Marie ikke, så linjen er kun et spor
 // lag: hvor høj bunken tegnes. Maries to lag af thoriumoxid var 0,25 og 6 mm
 const STEN = { Cu: 1, U: 2, P: 2, O: 20, H: 16 }; // Cu(UO₂)₂(PO₄)₂ · 8 H₂O
 export const PRØVER = [
   { id: 'uransalt', tur: true, navn: 'Gult uransalt', kort: 'Uransalt', mini: 'Salt', farve: [226, 200, 62], tal: 7, uran: 0.474, formel: { U: 1, N: 2, O: 14, H: 12 }, linje: 'Et gult salt. Cirka halvdelen af vægten er uran.' }, // UO₂(NO₃)₂ · 6 H₂O
   { id: 'uransyre', navn: 'Uransyre', farve: [236, 182, 48], tal: 6, uran: null, linje: 'Et gult pulver af uran, ilt og brint.' },
   { id: 'uranoxid', tur: true, navn: 'Grønt uranoxid', kort: 'Uranoxid', mini: 'Oxid', farve: [92, 112, 72], tal: 18, uran: 0.848, formel: { U: 3, O: 8 }, linje: 'Et grønt pulver af uran og ilt.' },
-  { id: 'sortoxid', navn: 'Sort uranoxid', farve: [46, 43, 50], tal: 27, uran: 0.881, formel: { U: 1, O: 2 }, linje: 'Et sort pulver af uran og ilt.' },
-  { id: 'uran', tur: true, navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 }, linje: 'Det reneste uran, Marie havde.' },
+  { id: 'sortoxid', navn: 'Sort uranoxid', farve: [46, 43, 50], tal: 27, uran: 0.856, formel: { U: 2, O: 5 }, linje: 'Et sort pulver af uran og ilt.' },
+  { id: 'uran', tur: true, navn: 'Uran', kort: 'Uran', mini: 'Uran', farve: [104, 104, 112], tal: 24, uran: 1, formel: { U: 1 }, linje: 'Det reneste uran, Marie havde. Der var lidt kulstof i.' },
   { id: 'thorium-tyndt', navn: 'Thorium, tyndt', farve: [232, 232, 228], lag: 0.45, tal: 22, uran: 0, formel: { U: 0, Th: 1, O: 2 }, linje: 'Thorium og ilt i et meget tyndt lag. Der er ingen uran i, men det stråler også.' },
   { id: 'thorium-tykt', navn: 'Thorium, tykt', farve: [232, 232, 228], lag: 1.7, tal: 53, uran: 0, formel: { U: 0, Th: 1, O: 2 }, linje: 'Det samme pulver, men laget er 24 gange så tykt: 6 millimeter.' },
   { id: 'begblende-de', navn: 'Begblende, Tyskland', farve: [44, 40, 42], tal: 83, uran: null, linje: 'Begblende er en sort, tung malm med uran i. Den her er fra Johanngeorgenstadt.' },

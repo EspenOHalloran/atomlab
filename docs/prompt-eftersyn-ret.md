@@ -21,6 +21,6 @@
 - [x] Newton (25. december 2026, alle 10)
 - [x] Tycho (25. december 2026, alle 12)
 - [x] Ørsted (25. december 2026, alle 12)
-- [ ] Curie
+- [x] Curie (25. december 2026, ti af 11, nr. 11 kommer med i C8)
 - [ ] Rømer
 - [ ] Einstein (uden fund 1 og 2)
