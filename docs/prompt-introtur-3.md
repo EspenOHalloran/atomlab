@@ -2,7 +2,7 @@
 
 *Skrevet 24. december 2026. **Model: Opus. Effort: xhigh** (nye kameraveje og scener, som er svære at ramme første gang). Spor: Forløb. Ny gren: `claude/introtur-2`. Én PR.*
 
-**Vent med at starte,** til familien har set den korte udgave (nr. 82 i [Ikke afprøvet](ikke-afproevet.md)). Det, de siger om tempo, ventetid og tekst, gælder også de nye scener.
+**Vent med at starte,** til familien har set den korte udgave (nr. 82 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)). Det, de siger om tempo, ventetid og tekst, gælder også de nye scener.
 
 ## Prompt (kopiér)
 > Navngiv chatten "Forløb · Introturen: vejen ind og stjernerne". Gren: `claude/introtur-2` fra `origin/main`. Læs `docs/prompt-introtur-3.md`, `docs/kode/introtur.md`, `js/data/introtur.js`, og i `docs/drejebog-introtur.md` kun "Scenerne", "Overgangene" og "Fakta". `js/introtur.js` kun, hvis motoren skal ændres. Byg scenerne i rækkefølge, og push efter hver.

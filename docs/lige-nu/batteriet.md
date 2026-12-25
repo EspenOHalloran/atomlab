@@ -8,7 +8,7 @@
 - **Mere plads på tablet og telefon** (6. december 2026, Opus, effort høj, jeres go via orkestratoren samme dag, fund 5 i planen afsnit 1b). Kameraet passer nu batteriet præcist ind i scenen (`pasBatteri` regner med kameraets projektion), under eller til højre for "Næste skridt" med grafen, så kortet ikke dækker kassen. Skiltene vokser på små skærme (hvert efter sin højde), så skriften er mindst 13 px. På tablet på langs står knapperne i en bjælke under scenen (opgaverne folder sig ud opad, fanen forneden folder bjælken væk), på telefon på langs er "Næste skridt" en kolonne til venstre i scenen, og på højkant er scenen højere. "Vis mig" er væk, mens grafen står. Skiltet over afbryderen, lampen og laderen står til højre for dem. **Målt** (`tests/vaerktoejer/maal-batteri-plads.mjs`, kassens bredde, skriften, hvor meget "Næste skridt" med grafen dækker kassen): tablet på langs 363 → 456 px, 8,8 → 13 px, tablet på højkant 549 → 574 px, 10 % → 0, telefon på langs 337 → 340 px, 8,1 → 13 px, 20 % → 0, telefon på højkant 310 → 318 px, 7,5 → 13 px, 51 % → 0, pc 512 → 556 px, 12,3 → 14,2 px. 7 nye tjek i `tests/batteri.mjs`. Reaktoren og Stjerneovnen er ikke rørt.
 
 ## Næste
-1. **Prøven** af turen og laboratoriet med jeres søn ([ikke-afproevet.md](../ikke-afproevet.md)). Sporet er færdigt, når prøven er gået godt.
+1. **Prøven** af turen og laboratoriet med jeres søn (punkt D i [Ikke afprøvet](../ikke-afproevet.md)). Sporet er færdigt, når prøven er gået godt.
 2. **Bagefter (løst, ikke planlagt):** Reaktoren og Stjerneovnen kan få samme behandling (tur, mindre på skærmen og mere plads på tablet og telefon). Pladsen på tablet og telefon i Batteriet er lavet 6. december 2026.
 
 ## Valg (valgt af Opus i planen, kan ændres af jer)

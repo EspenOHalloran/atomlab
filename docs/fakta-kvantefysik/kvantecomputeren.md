@@ -2,6 +2,27 @@
 
 *Afsnit 5 i [fakta-kvantefysik.md](../fakta-kvantefysik.md), lagt i sin egen fil, fordi tallene skal slås op igen, før de bruges ("Tjek igen" i afsnit 9 dér). Lavet 13. november 2026 af Fable. Sikkerheden (**S**, **RS**, **U**) og kilderne er forklaret øverst i hovedfilen. Fælderne om kvantecomputeren står i afsnit 7 dér.*
 
+## Slået op igen 25. december 2026 (gælder før tabellen fra november)
+*Af Opus xhigh i stedet for Fable, til [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md). Krypteringen har fået sin egen fil: [fakta-kryptering.md](../fakta-kryptering.md).*
+
+| Hvad | Nu | Kilde | |
+|---|---|---|---|
+| Maskiner i drift | Uændret: IBM Heron 156 og Nighthawk 120 qubits (nyeste udgave "r2"), Google Willow 105, Quantinuum Helios 98 | ibm.com/quantum/hardware; arXiv:2408.13687 og 2511.05465 | S (Willow: at den findes) |
+| IBM's plan | Uændret på IBM's side: Kookaburra i 2026, Starling i 2029 (200 fejlrettede qubits), Blue Jay fra 2033 (2.000). **Kookaburra er ikke fundet meldt leveret** | ibm.com/roadmaps/quantum; søgning | S (planen), U (at den mangler) |
+| **Magne er forsinket** | Ventes nu i fuld drift i **foråret 2027**. Bygningen i København er klar, og maskinen skal sættes op (september 2026). Planen er stadig 50 logiske og over 1.200 fysiske qubits | novonordiskfonden.dk (planen); The Quantum Insider 2. september 2026, kun set i et søgeresultat | S (planen), U (foråret 2027) |
+| Største tal med Shor | Stadig **21** (2012), og med hjælp fra det kendte svar | Wikipedia "Shor's algorithm" | RS |
+| Skøn for RSA-2048 | Nye siden sidst: under 100.000 qubits (februar 2026). "22.593 cat qubits på 3,14 døgn" er nu læst i resuméet på arXiv:2610.37839 (Shors metode regnet igennem, ingen maskine) | arXiv:2602.11457, 2610.37839 | S |
+| "Kvantefordel" (IBM m.fl., juli 2026) | Stadig ikke afgjort. Listen, IBM selv var med til at starte, kalder resultaterne "candidates" | søgeresultater | U |
+| Fejlrettede qubits | Quantinuum melder om 48 logiske qubits lavet af 98 fysiske | søgeresultater | U |
+
+**Regnet til drejebogen (S):**
+- **Fire kasser og ét kig** (Grover med to qubits): Fire lige høje bølger (½, ½, ½, ½). Kigget vender stjernens bølge (−½). Så spejles alle i gennemsnittet (¼): De tre forkerte bliver **præcis 0**, og stjernens bliver 1. Svaret er altså rigtigt hver gang, ikke kun næsten. Måler man lige efter kigget, får man en tilfældig kasse. En almindelig computer skal kigge 1-3 gange, 2,25 i gennemsnit.
+- Midt i tricket er de to qubits helt sammenfiltrede (concurrence 1).
+- Med en million kasser er det ca. 785 kig i stedet for op til en million. Gevinsten er stor, men ikke uendelig, og det er bevist, at det ikke kan gøres bedre.
+- **Sammenfiltrede qubits har ingen pil hver for sig:** Pilens længde bliver 0. Pilen kan derfor tegnes, så den skrumper ind til midten af kuglen.
+- **Drejning rundt om kuglen** (fasen) ses ikke i én måling. Men en kvart omgang mere giver altid 1, og med en halv omgang *rundt* imellem giver den altid 0.
+- 20 målinger af en vandret pil giver mellem 6 og 14 af hver i 96 % af tilfældene.
+
 ## Sådan stod det 13. november 2026
 **Idéen (S, lærebogsviden og regnet):**
 - En **qubit** kan tegnes som en pil på en kugle (Bloch-kuglen): op er 0, ned er 1. En måling giver altid 0 eller 1. Chancen for 0 er cos²(θ/2), hvor θ er vinklen fra toppen: 100 % i toppen, 75 % ved 60°, 50 % ved ækvator. Efter målingen peger pilen på svaret.

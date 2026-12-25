@@ -1,0 +1,14 @@
+# Fælder i fakta: kvantecomputeren og kryptering
+
+*25. december 2026. Kilderne står i [kvantecomputeren.md](../../fakta-kvantefysik/kvantecomputeren.md) og [fakta-kryptering.md](../../fakta-kryptering.md) (afsnit 6 har hele listen for kryptering). De ældre fælder om kvantefysik står i [tid.md](tid.md).*
+
+- "Den prøver alle svar på én gang." Bølgen rammer alle, men måler man med det samme, får man et tilfældigt svar. Først når de forkerte svars bølger har slukket hinanden, er der noget at læse.
+- "Med flere kasser finder den også svaret med ét kig." Det gælder kun fire kasser. En million kræver ca. 785 kig, og svaret er kun næsten sikkert.
+- "Kun en kvantecomputer kan true krypteringen." I december 2026 blev der meldt om svagheder fundet med almindelige computere og AI (detaljerne er hemmelige). Skriv "med de metoder, der er offentligt kendt".
+- "RSA er brudt." Rekorden er 270 cifre (september 2026). Almindelige nøgler har 617.
+- "Det ville tage længere, end Universet har eksisteret." Regnestykket giver 10 millioner til 1 milliard år. Skriv "mange millioner år".
+- "Den er delt med 21, så metoden virker allerede." Forsøget fra 2012 brugte, at svaret var kendt.
+- "De nye koder kan ikke brydes" og "de nye koder er kvantekryptering." Det er almindelig matematik, som ingen kender en genvej til.
+- "Al kryptering bruger primtal." Mange rigtige låse bruger andre regnestykker.
+- "Magne er i drift" eller "klar ved årsskiftet 2026/27." Efter det seneste ventes den i foråret 2027 (kun set i et søgeresultat). Slå det op.
+- **En kernesætning skal vises i et trin:** Det gamle forløb 4 sagde, at forkerte svar slukker hinanden, men intet trin viste det.

@@ -6,7 +6,7 @@
 
 ## Valgene (valgt af orkestratoren 2026-11-20, kan ændres af jer)
 - Valgene til forløb 1 (id, "Skyd", modellen og gåde-kortet, 20. november 2026) står i [arkivet](../arkiv/historik/kvantefysik.md).
-- **Sammenfiltring får mere plads (jeres ønske 30. november 2026, ordret: "Kan vi gøre begge dele? Jeg tænker det er noget der kunne være rigtig interessant og flot med noget lækker 3d arbejde."):** (1) Sammenfiltring får sit eget trin i forløb 4 igen (to sammenfiltrede partikler: svarene passer altid sammen, men man kan ikke bestemme sit eget svar og derfor ikke sende en besked), ikke kun et "Hvorfor?"-kort. (2) Sammenfiltring får desuden **sit eget forløb med flot 3D** (Einsteins "spøgelsesagtige fjernvirkning", gerne med link til Einsteins bog), og om det også bliver et Gåde-kort, afgøres i drejebogen. Ærligheden er det svære: intet signal går hurtigere end lyset, og "partiklerne taler sammen" er forkert. Første skridt er et faktagrundlag og en drejebog (Opus xhigh i stedet for Fable, kun dokumenter, kan laves på forhånd), så jeres svar, så bygningen efter forløb 2-3 med sit eget go.
+- **Sammenfiltring** (jeres ønske 30. november 2026: eget trin i forløb 4 og eget forløb i 3D, ordret i [drejebog-kvantefysik.md](../drejebog-kvantefysik.md) "Jeres svar"): Forslaget står i [den nye drejebog](../drejebog-kvantecomputer.md) afsnit 5.
 - Et go før hver PR (DESIGN.md), og orkestratoren får en kort besked efter hver.
 
 ## Forløb 2 og 3 (jeres go 2. december 2026)
@@ -16,6 +16,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
+**Drejebogen til kvantecomputeren og kryptering (25. december 2026, kun dokumenter):** To forløb, "Pilen på kuglen" og "Låsen, alle kan smække", i [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md), med [fakta-kryptering.md](../fakta-kryptering.md) og nye tal i [kvantecomputeren.md](../fakta-kvantefysik/kvantecomputeren.md). Intet er bygget.
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
 **Bænken fra Blender (23. december 2026, status prøve, nr. 69):** Alle får den nu (jeres "Ja" samme dag). Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. `?baenk=gammel` viser den gamle, som også kommer frem, hvis den nye ikke kan hentes. Mens der står "Henter bænken …", venter skiltet og skuddene, så intet lander, før man kan se det. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
 - **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
@@ -25,13 +26,15 @@ Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkive
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
+**Jeres svar på de fem spørgsmål** i drejebogens afsnit 11. Derefter K1 ([prompt](../prompt-kvantecomputer-1.md)).
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
-**Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7). Bagefter kan sammenfiltringens faktagrundlag og drejebog laves (Opus xhigh, kun dokumenter, se valgene ovenfor).
+**Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
 
 **Til sporet Forløb (orkestratoren 28. november 2026):** De gule gæt (under `#kvante` i style.css) kan blive fælles for alle ture, når sporet Forløb finder den fælles markering for spørgsmål. Feltet `mere` under Så findes nu i klodsen for alle.
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
 ## Spørgsmål til jer
+0. De fem spørgsmål i [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md) afsnit 11.
 1. Kører bænken fra Blender lige så glat på Tab A11 som den gamle (nr. 69)? Hvis ikke, gøres den lettere på tablet, eller den gamle kommer tilbage dér.
 
 Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

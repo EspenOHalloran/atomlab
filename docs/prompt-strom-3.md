@@ -2,7 +2,7 @@
 
 **Brugt 23. december 2026.** Delt i to: 3a Dynamoen er lavet. Næste er [PR 3b](prompt-strom-3b.md).
 
-*Skrevet 23. december 2026 af sessionen PR 2b. Kræver et go fra jer eller orkestratoren. Tag helst prøven af turen (nr. 48 og 50 i [Ikke afprøvet](ikke-afproevet.md)) først, for den kan ændre trin 4 og 5.*
+*Skrevet 23. december 2026 af sessionen PR 2b. Kræver et go fra jer eller orkestratoren. Tag helst prøven af turen (nr. 48 og 50 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)) først, for den kan ændre trin 4 og 5.*
 
 > Spor Strøm og magneter, PR 3 "Resten af laboratoriet". Navngiv chatten "Strøm og magneter · PR 3: Laboratoriet". Ny gren fra `main`. Opus, xhigh. Er det for meget til én session, så del den: 3a Dynamoen (det meste er bygget), 3b Elektromagneten og udfordringerne.
 >

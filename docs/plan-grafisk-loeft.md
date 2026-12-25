@@ -48,7 +48,7 @@
 
 *(Pc er målt ved batteriet og tablet ved afbryderen, i testbrowseren. Den rigtige fart på Tab A11 er ikke målt.)* To sessioner til ét bord, ca. 350.000 og 300.000 tokens. Det meste gik til at finde den rigtige måde. Scriptet, rummet, træet og shaderen kan bruges igen, så det næste bord bliver billigere. En ny bagning tager ca. 12 minutter.
 
-**Anbefaling:** Kører det lige så glat på Tab A11 (nr. 62 i [Ikke afprøvet](ikke-afproevet.md)), så lad det blive det rigtige bord, og lav elektromagnetens batteri og afbryder med det samme, så bordene passer sammen. Gør det ikke for hele AtomLab. Det betaler sig kun, hvor man er tæt på ting af metal, træ og glas, der mest står stille.
+**Anbefaling:** Kører det lige så glat på Tab A11 (nr. 62 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)), så lad det blive det rigtige bord, og lav elektromagnetens batteri og afbryder med det samme, så bordene passer sammen. Gør det ikke for hele AtomLab. Det betaler sig kun, hvor man er tæt på ting af metal, træ og glas, der mest står stille.
 
 **Andre steder, det kan betale sig** (vurderet ud fra koden, ikke prøvet, i rækkefølge):
 1. Resten af bordet i Strøm og magneter: elektromagneten, spolen og vindmøllen. Rummet og træet er der allerede.
@@ -103,7 +103,7 @@
 | Billeder i grafikkortet | 0 | 28 MB | 0 | 7 MB |
 | Formerne | 0,8 MB | 1,4 MB | 0,4 MB | 0,7 MB |
 
-*(Målt i testbrowseren med 3.000 elektroner på skærmen. Træet og rummet deles med Ørsteds bord, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 69 i [Ikke afprøvet](ikke-afproevet.md).)* Tre sessioner. En ny bagning tager ca. 9 minutter.
+*(Målt i testbrowseren med 3.000 elektroner på skærmen. Træet og rummet deles med Ørsteds bord, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 69 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md).)* Tre sessioner. En ny bagning tager ca. 9 minutter.
 
 **Jeres valg samme dag: "Ja".** Alle får den nu. Farten på Tab A11 er stadig ikke målt (nr. 69), så den gamle kan vises med `?baenk=gammel`.
 
@@ -226,7 +226,7 @@
 | … gryden | 403 ms | 500 ms (+24 %) | 254 ms | 357 ms (+41 %) |
 | … tæt på flammen | 377 ms | 390 ms (+3 %) | 224 ms | 251 ms (+12 %) |
 
-*(Målt i testbrowseren med glød, 1440 × 900 og 1340 × 800, midterste af 14 billeder, gennemsnit af to gange. Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden, og på tabletten svingede de op til 25 % fra gang til gang. Træet og rummet deles med de andre borde, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 80 i [Ikke afprøvet](ikke-afproevet.md).)* Tre sessioner. En ny bagning tager ca. et halvt minut.
+*(Målt i testbrowseren med glød, 1440 × 900 og 1340 × 800, midterste af 14 billeder, gennemsnit af to gange. Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden, og på tabletten svingede de op til 25 % fra gang til gang. Træet og rummet deles med de andre borde, så de hentes kun én gang, hvis man har været der. Farten på Tab A11 er ikke målt: nr. 80 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md).)* Tre sessioner. En ny bagning tager ca. et halvt minut.
 
 **Anbefaling:** Gør det til det, alle får, **men først når I har prøvet det på Tab A11** (nr. 80). Lysbordet var 25-30 % tungere på testmaskinen og kører glat hos jer, men dette er 30-40 %, så det er ikke givet. Hakker det, så behold det gamle på tabletten og brug det nye på pc og i introturens første scene. Dér er gevinsten størst og prisen mindst. **Jeres svar (24. december 2026): "Ilds bord til alle", også på tabletten.** Skiftet er lavet samme dag ([prompten](arkiv/prompt-ild-blender-4.md)). Farten på Tab A11 er stadig ikke målt.
 
