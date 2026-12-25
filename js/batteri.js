@@ -55,7 +55,7 @@ function spændingVed(andel) {
 
 // ---------- Tilstand ----------
 let rod = null;
-let bord = null; // skitsen med ?batteri=blender: hentningen af bordet (js/batteri/hent-bord.js), ellers null
+let bord = null; // hentningen af bordet fra Blender (js/batteri/hent-bord.js), null med ?batteri=gammel
 let pynt = null; // … og bordet, når det er på (js/batteri/bord-blender.js)
 let effekter = null;
 let aktiv = false;
@@ -308,7 +308,7 @@ export function lavBatteri() {
   røg.userData.partikler = Array.from({ length: 120 }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3() }));
   rod.add(nålMesh, røg);
 
-  // Kun skitsen: Bordet, pladerne, afbryderen og lampen fra Blender tager de simple formers plads, når de er hentet
+  // Bordet, pladerne, afbryderen og lampen fra Blender tager de simple formers plads, når de er hentet. Kan de ikke hentes, bliver de simple stående
   bord = lavHentBord({
     gruppe: rod, aktiv: () => aktiv,
     klæd: (p) => { p.klæd({ rod, kobber, aluminium, kant, lader, lampe, lampeLys, afbryder, arm, rør: [rørV, ledningMidte, rørH] }); pynt = p; tegn(0); },
@@ -1629,7 +1629,7 @@ export function testAdgang() {
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
     tilstand: (t) => { tilstand = t; },
-    blender: () => (bord ? { klar: bord.klar(), på: Boolean(pynt), synlig: rod.visible, ...pynt?.tilstand() } : null), // skitsen med ?batteri=blender
+    blender: () => (bord ? { klar: bord.klar(), på: Boolean(pynt), synlig: rod.visible, ...pynt?.tilstand() } : null), // null med ?batteri=gammel
     // Højre panel (Mindre på skærmen, PR 3): titlen, sætningen, og om panelet er tonet ned under en øvelse
     panel: () => ({ titel: $('batteriFase').textContent, tekst: $('batteriTekst').textContent, tonet: $('batteri').classList.contains('højre-tonet') }),
     mission: () => $('batteriMissionTekst').textContent,

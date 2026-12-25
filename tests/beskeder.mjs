@@ -158,7 +158,7 @@ for (const [navn, [w, h, mobil]] of Object.entries(enheder)) {
   tjek(`${navn}: under en tur går en almindelig tekst kun til loggen, en advarsel vises`, tur.stille && tur.advarsel, JSON.stringify(tur));
   // Batteriet: kortslutning er en fast advarsel, der kommer lidt efter
   await page.evaluate(() => { location.hash = '#batteri'; });
-  await page.waitForFunction(() => document.querySelector('#batteri:not(.skjult)'), null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector('#batteri:not(.skjult)') && atomlabTest.batteri?.blender()?.klar !== false, null, { timeout: 20000 });
   await page.waitForTimeout(500);
   await page.evaluate(() => { const t = atomlabTest.batteri; t.tilstand('oplad'); t.hastighed(2); t.snyd(true); for (let i = 0; i < 20 && !t.kør(5).død; i++); });
   await page.waitForTimeout(400);

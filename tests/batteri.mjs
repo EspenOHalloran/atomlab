@@ -2,7 +2,8 @@
 // "Næste skridt" og "Vis mig" (slowmotion, tæller ikke som en opgave), at gitrene er tegnet,
 // spændingsfaldet med grafen (SF1), "Hvorfor?"-kortet ved grafen og opgaven b-sag (SF2), og køen i 3D og beskyttelsen
 // under belastning (SF3, PR 1 af turen, 3. december 2026) og Mindre på skærmen i laboratoriet (PR 3: panelerne, kortet batteriomvej,
-// øvelsen og FOLD_LAVT) og mere plads på tablet og telefon (6. december 2026: pasBatteri, skiltene og bjælken)
+// øvelsen og FOLD_LAVT) og mere plads på tablet og telefon (6. december 2026: pasBatteri, skiltene og bjælken).
+// Batteriet står på bordet fra Blender (js/batteri/bord-blender.js, tests/batteri-blender.mjs), så hver side venter, til det er hentet (blender().klar)
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('batteri');
 const b = await chromium.launch({ args: ARGS });
@@ -15,7 +16,7 @@ await page.goto(`${ADRESSE}/?test`);
 await page.waitForTimeout(800);
 await page.evaluate(() => { location.hash = '#batteri'; }); // delen står ikke forrest i ringen
 // Guiden er væk: Turen "Hvor kommer strømmen fra?" afløser den (tests/batteri-forloeb.mjs). Med ?test starter turen ikke selv
-await page.waitForFunction(() => atomlabTest.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
+await page.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
 await page.waitForTimeout(500);
 tjek('ingen guide og ingen tur (med ?test)', !(await page.evaluate(() => document.querySelector('.guide-boble:not(.skjult)'))) && !(await page.evaluate(() => atomlabTest.batteri.forløb.kører())));
 tjek('"Næste skridt": lad batteriet op', (await page.evaluate(() => atomlabTest.batteri.mission())).includes('Oplad'), await page.evaluate(() => atomlabTest.batteri.mission()));
@@ -151,7 +152,7 @@ await page.context().close();
   await s.addInitScript(() => localStorage.setItem('atomlabGuide', JSON.stringify({ batteri: 1 })));
   // Vent på, at skærmen er klar, og ikke på sidens load-hændelse (som har en fast grænse på 30 sekunder)
   await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-  await s.waitForFunction(() => window.atomlabTest && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await s.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
   tjek('ingen guide anden gang', !(await s.evaluate(() => document.querySelector('.guide-boble:not(.skjult)'))));
   tjek('grafitten er lag af sekskanter, og metaloxidet er en krystal', await s.evaluate(() => {
     let kugler = 0;
@@ -176,7 +177,7 @@ await page.context().close();
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   await s.addInitScript(() => localStorage.setItem('atomlabGuide', JSON.stringify({ batteri: 1 })));
   await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-  await s.waitForFunction(() => window.atomlabTest && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await s.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
   const trin = (fn) => s.evaluate(fn);
   // Fuldt op på Hurtig, og lad det hvile, til køen er væk
   await trin(() => { const t = atomlabTest.batteri; document.querySelector('[data-batteri-fart="2"]').click(); document.querySelector('[data-batteri-tilstand="oplad"]').click(); t.kør(1); });
@@ -265,7 +266,7 @@ await page.context().close();
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   await s.addInitScript(() => localStorage.setItem('atomlabGuide', JSON.stringify({ batteri: 1 })));
   await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-  await s.waitForFunction(() => window.atomlabTest && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await s.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
   const q = await s.evaluate(() => {
     const t = atomlabTest.batteri, k = (x) => document.querySelector(x).click();
     const snit = (l) => (l[1] + l[2] + l[3]) / 3;
@@ -322,7 +323,7 @@ await page.context().close();
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   s.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
   await s.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-  await s.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await s.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
   await s.waitForTimeout(300);
   const v = await s.evaluate(() => {
     const knapper = [...document.querySelectorAll('#batteri .venstre-panel :is(button, summary)')].filter((e) => e.offsetWidth);
@@ -360,7 +361,7 @@ await page.context().close();
   const tlf = await (await b.newContext({ viewport: { width: 892, height: 412 }, hasTouch: true, isMobile: true })).newPage();
   tlf.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   await tlf.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-  await tlf.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+  await tlf.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
   await tlf.waitForTimeout(500);
   const f = await tlf.evaluate(() => ({ foldet: document.getElementById('batteri').classList.contains('skjul-højre'), bredde: document.getElementById('batteriVindue').getBoundingClientRect().width }));
   tjek('telefon på langs: højre panel er foldet første gang, og scenen er mindst 560 px bred', f.foldet && f.bredde >= 560, JSON.stringify(f));
@@ -375,7 +376,7 @@ await page.context().close();
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: navn !== 'pc', isMobile: navn !== 'pc' })).newPage();
     p.on('pageerror', (e) => fejl.push(`${navn} pageerror: ${e.message}`));
     await p.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
-    await p.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
+    await p.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
     await p.waitForTimeout(1500); // (kameraet zoomer på plads)
     const hvile = await p.evaluate(() => atomlabTest.batteri.plads());
     // Ladet op, og så lampen på Hurtig, til grafen står i "Næste skridt"

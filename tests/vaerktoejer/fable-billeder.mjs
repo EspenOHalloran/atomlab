@@ -64,6 +64,7 @@ const SKÆRME = [
 ];
 async function forbered(page, navn) {
   if (navn === 'vaerksted') await byg(page, 6, 6, 6);
+  if (navn === 'batteri') await page.waitForFunction(() => atomlabTest.batteri.blender()?.klar !== false, null, { polling: 100 });
   if (navn === 'batteri') await page.evaluate(() => { atomlabTest.batteri.tilstand('oplad'); atomlabTest.batteri.kør(7); });
   if (navn === 'solsystem') await page.evaluate(() => atomlabTest.solsystem.vælg('aarstider'));
   if (navn === 'kosmos') await page.evaluate(() => atomlabTest.kosmos.vælg('bigbang'));
