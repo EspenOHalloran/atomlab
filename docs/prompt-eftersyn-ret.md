@@ -20,7 +20,7 @@
 - [x] Huygens (25. december 2026, alle 12)
 - [x] Newton (25. december 2026, alle 10)
 - [x] Tycho (25. december 2026, alle 12)
-- [ ] Ørsted
+- [x] Ørsted (25. december 2026, alle 12)
 - [ ] Curie
 - [ ] Rømer
 - [ ] Einstein (uden fund 1 og 2)

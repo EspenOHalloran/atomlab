@@ -45,7 +45,8 @@
 - "Intet kan stoppe magnetismen." Jern kan ændre den. Ørsted skrev kun "metal", så sig, hvilke ting der er prøvet, og nævn jern.
 - "Ørsted så ringene om ledningen." Han regnede dem ud af nålens retning over, under og ved siden af. Skriftet har ingen tegning.
 - "Før Ørsteds ord ilt og brint sagde man oxygen og hydrogen." På dansk hed de surstof og vandstof (Ø6). Tjek altid, hvad et nyt ord afløste.
-- "Forsøget var planlagt" bygger kun på Ørsteds egen beretning. Skriv "han fortalte selv".
+- "Forsøget var planlagt" bygger kun på Ørsteds egne beretninger (1821 og 1830). Skriv "han fortalte selv".
+- **En myte kan være ældre end den kilde, vi fandt den i.** Tilfældet stod på tryk hos Gilbert i 1820 og ikke først i Hansteens brev fra 1857. Let efter det første tryk og efter et svar fra personen selv, før I skriver, hvor en historie kommer fra. Samlede værker (Ørsteds *Naturvidenskabelige Skrifter*, 1920) har ofte det, søgeresultaterne kun omtaler (rettet 25. december 2026).
 - "Romagnosi opdagede elektromagnetismen i 1802" (dansk Wikipedia). Han brugte kun den ene ende af batteriet, så der løb ingen strøm (avisen er oversat hos Fahie 1884).
 *Bohr (faktagrundlaget 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/bohr.md](../fakta-videnskabsfolk/bohr.md) afsnit 7.*
 - **Sidetal i en skanning:** archive.org's liste `page_numbers.json` var én side forkert i *Philosophical Magazine* 26 (den gav s. 5 for s. 4), og skemaet over ringene stod på s. 497 og ikke 496. Læs sidetallet på selve billedet (Bohr B7, 24. december 2026).

@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Tychos bog rettet).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Ørsteds bog rettet).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (25. december 2026): Tychos bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/tycho.md)). Alle 12 er tjekket igen, nu i Tychos eget store værk fra 1602, og rettet: hans instrument, månederne til marts 1574, tjenerne og bønderne, jernet i blodet og gåden, der siger, når et sted ligger uden for kortet. Bohr, Galilei, Huygens og Newton er også færdige. De andre fire bøger rettes med samme [prompt](../prompt-eftersyn-ret.md), Ørsted er den næste.
+**Senest lavet (25. december 2026): Ørsteds bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/oersted.md)). Alle 12 er tjekket igen i originalerne og rettet: Historien om tilfældet er fra 1820, og Ørsted svarede selv i 1821. Batteriet virker *kun*, når kredsen er lukket, og tykke tråde virkede bedre end de tynde, der glødede. Bohr, Galilei, Huygens, Newton og Tycho er også færdige. De tre sidste rettes med samme [prompt](../prompt-eftersyn-ret.md), Curie er den næste.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).

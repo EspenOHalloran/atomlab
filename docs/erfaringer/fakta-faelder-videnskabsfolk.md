@@ -4,7 +4,7 @@
 
 *Videnskabsfolkene (12. november 2026). Kilderne står i [fakta-videnskabsfolk.md](../fakta-videnskabsfolk.md).*
 - "Lehmann opdagede den **faste** indre kerne" (Wikipedia). Hun foreslog i 1936 en indre kerne, hvor bølgerne går hurtigere. At den er fast, blev vist senere (bekræftet 1971). Skriv "en indre kerne".
-- "Ørsted opdagede det ved et tilfælde under en forelæsning." Forelæsningen passer (hans egen tekst fra 1820), men han havde ledt efter sammenhængen i flere år. Skriv ikke "tilfældigt".
+- "Ørsted opdagede det ved et tilfælde under en forelæsning." Forelæsningen passer, men han havde længe troet på det og sagde på forhånd, hvad han ventede (hans svar fra 1821). Skriv ikke "tilfældigt", og heller ikke "havde ledt i mange år": Han skriver selv, at han ikke gik i gang i 1812 (rettet 25. december 2026).
 - "Rømer målte lysets fart." Han viste, at lyset bruger tid (22 min for Jordbanens bredde, i dag 16 min 38 s). Farten i km/s regnede Huygens ud.
 - "Bohrs skaller var 2, 8, 8." Hans skema fra 1913 (Phil. Mag. 26, s. 497) har neon som (8, 2) med den store ring inderst.
 - "Einstein skrev E = mc² i 1905." Han skrev, at massen bliver L/V² mindre (Annalen der Physik 18, s. 641).

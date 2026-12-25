@@ -36,7 +36,10 @@
 | Brevet er "næsten 40 år efter" | Dateret 30. december 1857 (Epsilon, Faraday3374, søgeresultat, og faktafilen afsnit 3), altså 37 år efter | OK |
 | "Få uger efter gik forskere i Paris i gang" | Arago fortalte om det 4. september 1820 og viste det 11. september, og Ampère fremlagde sit 18. og 25. september (søgeresultater: IEEE Milestone, Polytechnique og Linda Hall Library) | **Rettet** til "allerede i september" (skriftet er fra 21. juli) |
 | "Mange måtte prøve det selv" | IEEE Milestone om Ampère: Aragos fortælling 4. september blev mødt med vantro, og 11. september viste han forsøget (søgeresultat) | **Rettet:** "mange i Paris ikke ville tro på det, før de selv havde set forsøget". Ret sikker |
-| Forsøget var planlagt | Kun Ørsteds egen beretning. En videnskabshistoriker (R. Martins, søgeresultat) stoler mere på Hansteen | **Rettet:** "han fortalte selv senere", og uenigheden står i "Ærligt talt" |
+| Forsøget var planlagt | Kun Ørsteds egne beretninger (1821 og 1830, begge læst 25. december 2026). En videnskabshistoriker (R. Martins, søgeresultat) stoler mere på Hansteen | OK med "han fortalte selv", og uenigheden står i "Ærligt talt" |
+| En tysk redaktør skrev i 1820, at det var et tilfælde, og Ørsted svarede året efter | Gilbert, *Annalen der Physik* 66, s. 292, og Ørsted 1821 (faktafilen afsnit 3) | OK (nyt 25. december 2026) |
+| Hansteen boede i Norge i 1820 og så det nok ikke selv | Engelsk Wikipedia "Christopher Hansteen" (åbnet) og Stauffer 1953 gennem arXiv 2102.11036 | OK med "nok" |
+| Ørsted troede, at tråden skulle gløde, og tykkere tråde virkede bedre | Ørsted 1821 og 1830 (faktafilen afsnit 3) | OK |
 | Ilt og brint er Ørsteds ord fra 1814, af "ild" og "brænde" | lex.dk "ilt" og "brint" (åbnet) | OK |
 | "Før brugte man oxygen og hydrogen" | videnskab.dk og KVANT: De hed surstof og vandstof på dansk (søgeresultater) | **Forkert i drejebogen, rettet** |
 | Romagnosi brugte kun den ene ende af batteriet, og det var nok elektrisk ladning | Fahie 1884 (faktafilen afsnit 4) | OK, med "nok" |

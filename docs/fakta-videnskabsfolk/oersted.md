@@ -40,16 +40,21 @@
 **Det, han tog fejl i eller ikke vidste:** Han troede, at lys og varme også var "elektrisk vekselkamp" (side 4), at den kun kunne flytte magnetiske ting, og at den negative elektricitet kun skubbede til nordpolen og den positive kun til sydpolen. **Sikker** (side 3-4).
 
 ## 3. Myten om tilfældet
+*Skrevet om 25. december 2026: Alle fire originaler er nu læst (i OCR-teksten på archive.org). Før byggede afsnittet på søgeresultater.*
+
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
-| **Myten har en kilde:** Christopher Hansteen skrev 30-40 år senere til Faraday (brevet står under 1857), at Ørsted efter en forelæsning sagde "Let us now once, as the battery is in activity, try to place the wire parallel with the needle", og at han blev "quite struck with perplexity". "It has been said, not without reason, that 'he tumbled over it by accident'." Og så Lagranges ord: "such accidents only meet persons who deserve them" | Bence Jones, *The Life and Letters of Faraday* bind 2 (1870), under 1857 (archive.org `lifelettersoffar02joneuoft`, OCR) | Sikker om brevet. Om det passer, er omstridt |
-| Samme brev siger også, at Ørsted længe havde ment, at de to kræfter hørte sammen, og at det kun var et spørgsmål om at vise det | Samme brev | Sikker |
-| Ørsted ledte: I sin bog fra 1812 foreslog han, at magnetisme kommer af elektriske kræfter | arXiv 2306.06424 (åbnet) og dansk Wikipedia om *Ansichten der chemischen Naturgesetze* | Ret sikker |
-| Ørsteds egen senere beretning (1830, skrevet i tredje person): Forsøget var planlagt, men han nåede ikke at prøve det før timen. Midt i timen troede han så meget på det, at han gjorde det foran tilhørerne. Nålen rørte sig kun svagt, og det gjorde ikke stort indtryk på dem | *Edinburgh Encyclopaedia* bind 18, s. 573-589. Kun søgeresultater. Bindet `edinburghencyclo18brew` har ikke artiklen | Usikker om ordlyden, så ingen citater. Indholdet er **ret sikkert** |
-| **Datoen:** Han skriver selv "i vinter" (1819-1820). Den senere beretning siger april 1820, og en netside 21. april | *Experimenta* s. 1, Wikipedia "Electromagnetism", søgeresultat | Skriv **"tidligt i 1820"**. Ingen dag |
-| De grundige forsøg med det store batteri var i juli, og teksten er dateret 21. juli 1820 | Dansk Wikipedia og s. 4 | Ret sikker og sikker |
+| **Myten er fra 1820.** Redaktøren L.W. Gilbert i indledningen til den tyske oversættelse: "Was alles Forschen und Bemühen nicht hatte geben wollen, das brachte ein Zufall Hrn Professor Oersted in Kopenhagen, während seiner Vorlesungen" | *Annalen der Physik* 66 (1820), s. 292 (`sim_annalen-der-physik_1820_66`) | Sikker |
+| **Ørsted svarede året efter:** Forsøget blev gjort klar den dag, hvor han skulle undervise om aftenen. Han sagde til tilhørerne, hvad han ventede, og så prøvede han. "Dasz ich den Erfolg des Versuches voraus angab, dafür sind alle meine Zuhörer Zeugen. Die Entdeckung war also nicht Zufall, wie Hr. Professor Gilbert …" | *Betrachtungen ueber den Electromagnetismus* (1821), i *Naturvidenskabelige Skrifter* bind II (1920), s. 223-225 (`h.-c.-orsted-naturvidenskabelige-skrifter-vol-ii`). Også på fransk i *Journal de physique* 93, s. 161 | Sikker om, hvad han skrev |
+| Idéen er fra 1812, men han gik ikke i gang: "Ich verfolgte also den gefaszten Gedanken nicht mit dem gebührenden Eifer". **Skriv "havde længe troet", ikke "havde ledt i mange år"** | Samme sted, s. 224 | Sikker |
+| **1830** (i tredje person): "some accident" gjorde, at han ikke nåede at prøve før timen. Han ville udsætte det, men i timen "the probability of its success appeared stronger". Nålen lå i en æske med glas og rørte sig svagt, og det gjorde ikke stort indtryk. Så gik der tre måneder | *Edinburgh Encyclopaedia*, trykt igen i *Naturvidenskabelige Skrifter* bind II, s. 356-358 | Sikker om, hvad han skrev |
+| **Den tynde tråd:** Han ventede mest af en tråd, der glødede, og brugte en meget tynd platintråd i timen (1821 og 1830). I juli brugte han først kun tynde tråde, "but he soon found that conductors of a greater diameter give much more effect" (1830). **Om tråden glødede i timen, står der ikke** | De samme to | Sikker |
+| **Hansteen** skrev til Faraday 30. december 1857: Efter en forelæsning med et stærkt batteri prøvede Ørsted at lægge tråden langs nålen og blev "quite struck with perplexity", da den svingede næsten på tværs. "It has been said, not without reason, that 'he tumbled over it by accident'" | Bence Jones, *The Life and Letters of Faraday* bind 2 (1870), s. 395-396 (`lifelettersoffar02joneuoft`) | Sikker om brevet. Om det passer, er omstridt |
+| Hansteen så det nok ikke selv: Han flyttede til Norge i 1814 og blev professor i Christiania i 1816 | Engelsk Wikipedia "Christopher Hansteen" (åbnet). Historikeren Stauffer (1953, *Isis* 44, s. 309) siger det samme, refereret i G. Giuliani, arXiv 2102.11036, s. 8 (Stauffer er ikke læst) | Ret sikker |
+| **Datoen:** "i vinter" (1820), "im Frühling 1820" (1821) og en forelæsningsrække i vinteren 1819-1820 (1830) | *Experimenta* s. 1 og de to beretninger | Skriv **"tidligt i 1820"**. Ingen dag |
+| De grundige forsøg med det store batteri begyndte først i juli, og teksten er dateret 21. juli 1820 | 1821-beretningen og s. 4 | Sikker |
 
-**Sådan kan det skrives:** "Var det et tilfælde? Nej, ikke helt. Han havde ledt i mange år og havde planlagt forsøget. Men han vidste ikke, om det ville virke, da han prøvede det midt i en time."
+**Sådan kan det skrives:** "Ikke helt. Han havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar før timen. Men han vidste ikke, om det ville virke."
 
 ## 4. Romagnosi (1802): afklaret
 | Påstand | Kilde | Sikkerhed |
@@ -91,12 +96,12 @@
 
 ## 8. Mangler
 - **Afklaret i Ø5:** Den danske udgave er fra tidsskriftet *Hesperus* 1820, trykt igen i 1920 (kolofonen på side 4, se [oersted-tekster.md](oersted-tekster.md) afsnit 2). Hvem der oversatte den, står der ikke.
-- Artiklen fra 1830 i original (et andet eksemplar af *Edinburgh Encyclopaedia* bind 18).
+- **Fundet 25. december 2026:** Artiklen fra 1830 er trykt igen i *Naturvidenskabelige Skrifter* bind II (1920), se afsnit 3.
 - Side 1 og 3 er læst som billeder i Ø5 (23. december 2026).
 
 ## 9. Til drejebogen (udkast, ikke besluttet)
 **Det, bordet i Strøm og magneter ikke giver:** Dér ser man ringene. I bogen er de usynlige, og man **finder ud af dem** som Ørsted, med fire svar fra en nål.
-- **Kernesætning (forslag):** "Ørsted kunne ikke se magnetismen. Men han flyttede ledningen rundt om en nål, og svarene passede kun med én ting: Den går i ring om ledningen."
+- **Kernesætning** (sådan står den i bogen, ordene rettet 25. december 2026): "Ørsted kunne ikke se magnetismen. Men han flyttede tråden rundt om en nål, og svarene passede med, at kraften går i ring om tråden."
 - **Titel, der ikke røber svaret:** "Den urolige nål".
 - **Turen (fire trin, to gæt):** 1) Tidligt i 1820: Luk kredsen, og nålen ryster en smule. 2) Det store batteri: Tænd de tyve kasser, til tråden gløder, og nålen svinger 45° (det første wow). 3) *Hvad kan stoppe den?* (gæt: glas / kobber / ingen af dem): Stil ting imellem, til sidst alle på én gang, og nålen er ligeglad. 4) *Ledningen ligger nu under nålen. Hvilken vej drejer den?* (gæt): den modsatte vej.
 - **Gåden "Fire svar":** Man sætter pilene fra Ørsteds egne fire linjer (over, under, øst og vest) på et tværsnit af ledningen og prøver tre former: lige ind mod ledningen, langs med den og rundt om den. Kun ringen går gennem alle fire (det andet wow).
