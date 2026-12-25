@@ -8,18 +8,18 @@ Navngiv chatten "Orkestrator (47)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Status
 - **Demoen er overstået.** Brugeren: "Demo overstået. Gik super. Go on." `main` er åben for én ad gangen. Send "main er åben for …" til den næste, når den forrige er merget.
-- **Merget 25. december efter demoen:** K1 (#1130, kun `?kugle#kvante`), idéerne og prompterne (#1131) og Curie C6 (#1132).
+- **Merget 25. december efter demoen:** K1 (#1130, kun `?kugle#kvante`), idéerne og prompterne (#1131) Curie C6 (#1132) og Batteriet i Blender (#1133, kun `?batteri=blender#batteri`). Batteriet gøres først til standard efter målingen og brugerens ja (lille opgave, `?batteri=gammel` skal give det gamle). Måling på Tab A11: [nyt bord](https://espenohalloran.github.io/atomlab/?maal&batteri=blender#batteri) og [gammelt](https://espenohalloran.github.io/atomlab/?maal#batteri).
 
 ## Kører
-1. **Batteriet i Blender:** session_01VDmQu8RvZKhAM9nSmV8S3u, `claude/batteri-blender`. Er ved at merge. Brugerens eget ja: "Ja, merge batteriet efter Curie C6". Kun med `?batteri=blender#batteri`, ikke standard, før Tab A11 er målt. Giv brugeren adressen og målingen, når den er på siden.
-2. **Introens rester:** session_01VDmQu8xkh3BfSf8TbohdBX, `claude/introtur-rester`. Bygget, `--ændret` kører. Merges efter Batteriet. Den gør selv det sidste færdigt (over 350.000 tokens). Bed derefter brugeren måle igen på pc'en: https://espenohalloran.github.io/atomlab/?maal#introtur (Høj). Før: 25 ryk over 50 ms, det længste 1.680 ms før Gåderne.
+1. **Curie C7:** startet 25. december kl. 18.28 dansk tid, `claude/curie-c7` (session_01VDmQuA1k485rr9NeyTGYU1). Merges, når den er klar.
+2. **Introens rester:** session_01VDmQu8xkh3BfSf8TbohdBX, `claude/introtur-rester`. Bygget, `--ændret` kører. `main` er åben for den. Den gør selv det sidste færdigt (over 350.000 tokens). Bed derefter brugeren måle igen på pc'en: https://espenohalloran.github.io/atomlab/?maal#introtur (Høj). Før: 25 ryk over 50 ms, det længste 1.680 ms før Gåderne.
 3. **Kvantecomputeren K2b:** session_01VDmQu9eS9V9YrVoxss27Zb, `claude/kvantecomputer-k2`. Trin 1 virker. Går i gang med tre rettelser (større startbillede uden skiltet over toppen, læsbar sti, telefon), tests, Ordbogen og prompten til K3. Merges efter introen.
 4. **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Venter på brugerens måling på Tab A11: [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ). Godt nok: mindst 50 billeder/s, og lige så glat som "I dag". Tjek efter mergen, at `docs/ikke-afproevet.md` er under ca. 5 KB.
 
 **Valgt af orkestratoren, kan ændres af brugeren:** maskinens form i K2 og skiltet med "grader over det koldeste, noget kan blive" (og °C på de to øverste plader), og at afbryder og lampe er i batteriets kreds hele tiden.
 
 ## Køen (højst tre arbejdssessioner ad gangen)
-1. **Curie C7** ([prompt-curie-8.md](prompt-curie-8.md), Opus, high): startes, når Batteriet er merget. Derefter C8 (`docs/prompt-curie-9.md`).
+1. **Curie C7** ([prompt-curie-8.md](prompt-curie-8.md), Opus, high): kører. Derefter C8 (`docs/prompt-curie-9.md`).
 2. **Kvantecomputeren K3** og Låsen L1-L3 ([drejebogen](drejebog-kvantecomputer.md)). Før L2: anmodning om `www.nsa.gov`. Før K3: brugeren er mindet om prøven af "Atomets toner" og "Gennem bakken" (én gang, 25. december).
 3. **Væsken i Liv** ([prompten](prompt-liv-vaeske.md)), når cellen er merget.
 4. **Blender, én ad gangen, efter Batteriet, go 25. december:** "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en kort drejebog, brugeren ser først ([køen](plan-grafisk-loeft.md)). Må ikke køre samtidig med K3, for begge er i sporet Kvantefysik.
