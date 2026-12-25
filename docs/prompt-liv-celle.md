@@ -1,6 +1,6 @@
 # Prompt: Liv PR 1, den nye celle til alle
 
-**Lavet 25. december 2026.** Det, der mangler, står i [prompt-liv-celle-merge.md](prompt-liv-celle-merge.md).
+**Lavet 25. december 2026.** Det sidste før merge står i [arkivet](arkiv/prompt-liv-celle-merge.md).
 
 *Skrevet 25. december 2026 efter [reviewet](review-liv.md). **Må først startes, når brugeren har sagt ja til skitsen.** Model: Opus. Effort: xhigh. Spor: Molekyler. Gren: fortsæt på `claude/liv-review` (skitsen ligger dér og er ikke merget), og merge `origin/main` ind først.*
 

@@ -18,7 +18,7 @@ Målt 25. december 2026 uden grafikkort, efter alle andre tests, med `node tests
 | Trekanter | 20.000 | 72.000 | 20.000 | 140.000 |
 | Tegnekald | 20 | 19 | 20 | 19 |
 
-*Skitsen var ca. 30 % tungere end den gamle på tablet (107.000 trekanter, målt tidligere samme dag i en anden kørsel). **Målt på rigtige skærme 25. december 2026** (tabellen i [sporets fil](../lige-nu/molekyler.md)): telefonen 120 billeder/s og 3,0 → 4,0 ms pr. billede, og en enhed til (ikke bekræftet som Tab A11) 74 → 67 billeder/s og 7,4 → 9,7 ms. Den private side med "Mål farten" (nr. 89 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md)) tegner cellen på hele skærmen med samme skarphed og glød som AtomLabs trin Basis, men uden stjernehimmel, så den gamle celle er lidt billigere dér end i programmet.*
+*Skitsen var ca. 30 % tungere end den gamle på tablet (107.000 trekanter, målt tidligere samme dag i en anden kørsel). **Målt på rigtige skærme 25. december 2026** (tabellen i [sporets fil](../lige-nu/molekyler.md)): telefonen 120 billeder/s og 3,0 → 4,0 ms pr. billede, og Tab A11 74 → 67 billeder/s og 7,4 → 9,7 ms. Den private side med "Mål farten" (nr. 89 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md)) tegner cellen på hele skærmen med samme skarphed og glød som AtomLabs trin Basis, men uden stjernehimmel, så den gamle celle er lidt billigere dér end i programmet.*
 
 - **Stjernehimlen slukkes** (`visHimmel` i `js/stjernehimmel.js`), når væsken dækker den helt. Mælkevejen kostede 21 af 76 ms, selv om den ikke kunne ses. Cellen tænder den igen, når den toner ud eller forlades.
 - **Støjen er ét opslag** i et 3D-billede på 32 × 32 × 32 tal i stedet for otte regnestykker pr. gang.

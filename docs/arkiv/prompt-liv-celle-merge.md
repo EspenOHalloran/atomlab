@@ -1,5 +1,7 @@
 # Prompt: Liv PR 1, det sidste før merge
 
+**Lavet 25. december 2026: Cellen er godkendt af brugeren.**
+
 *Skrevet 25. december 2026, da orkestratoren (41) satte sessionen på pause (introturen gik forud). Model: Opus. Effort: medium (høj, hvis cellen skal gøres lettere). Spor: Molekyler. Gren: `claude/liv-review` (alt er pushet). **Stop før merge, til brugeren har målt på Tab A11.***
 
 Navngiv chatten "Molekyler · Liv: cellen gøres færdig". Læs `docs/kode/liv-cellen.md` og "Senest lavet" i `docs/lige-nu/molekyler.md`. Læs ikke reviewet igen.
