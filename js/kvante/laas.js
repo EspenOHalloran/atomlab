@@ -405,7 +405,6 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     flade: () => ((trin % HJUL.length) + HJUL.length) % HJUL.length,
     åbn() { skalÅbne = true; },
     erÅben: () => åbnet === 1,
-    drejer: () => Math.abs(trin - vinkel) > 0.02 || (skalÅbne && åbnet < 1),
     kører: () => (måde === 'kasse' ? kør() : måde === 'gange' ? klikket && ganget < 1 : Math.abs(trin - vinkel) > 0.02 || (skalÅbne && åbnet < 1)),
     // Stedet for et mærke, eller det, man trækker i
     sted(navn, v) {
