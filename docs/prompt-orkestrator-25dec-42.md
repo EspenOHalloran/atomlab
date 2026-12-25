@@ -29,8 +29,8 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 0. **Besvaret 25. december:** Skitsen af Batteriet skal i køen, og de andre Blender-forslag også.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
 2. **Besvaret 25. december: "ja, ret Einsteins sætning".** Sendt til hylde-sessionen, som tager den med i sin PR. Tjek, at den er med.
-3. **GPS** (stillet af (41) 25. december, ikke besvaret, **stil det igen efter lydknappen**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
-4. **En lydknap, mens introturen kører** (**stillet kl. 10.13, haster på grund af fristen**), anbefalet ja, ikke bygget.
+3. **GPS** (stillet af (41) 25. december, ikke besvaret, **stillet igen kl. ca. 10.15, vent på svaret**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
+4. **Besvaret 25. december: Ingen lydknap, mens introturen kører** ("Behøves ikke"). Spørg ikke igen.
 
 ## Version 1
 Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og derefter [Før vi deler](foer-vi-deler.md). De tre ekstra scener i introturen ([prompt](prompt-introtur-6.md)) og resten af [det visuelle eftersyn](review-visuelt.md) (Tid, Formørkelser og Big Bang) er ikke i køen. Start dem ikke uden et ja.
