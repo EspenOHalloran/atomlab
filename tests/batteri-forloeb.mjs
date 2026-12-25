@@ -21,7 +21,7 @@ const opgaver = () => T(() => JSON.parse(localStorage.getItem('atomlabFremgang')
 await page.goto(`${ADRESSE}/?test#menu`);
 await T(() => localStorage.clear());
 await page.goto(`${ADRESSE}/?test&forloebstart#batteri`);
-const startede = await page.waitForFunction(() => atomlabTest.batteri?.forløb.kører() === 'batteri', null, { timeout: 20000, polling: 100 }).then(() => true, () => false);
+const startede = await page.waitForFunction(() => atomlabTest.batteri?.forløb.kører() === 'batteri' && atomlabTest.batteri.blender()?.klar !== false, null, { timeout: 20000, polling: 100 }).then(() => true, () => false);
 await page.waitForTimeout(600);
 tjek('turen starter første gang, uden guiden, og med introduktionen ("En tur i 4 trin om, hvad der sker …")',
   startede && !(await T(() => document.querySelector('.guide-boble:not(.skjult)'))) && /^En tur i 4 trin om, hvad der sker inde i et batteri/.test(await T(() => atomlabTest.batteri.forløb.intro())),
@@ -151,10 +151,10 @@ tjek('"Tag turen igen" i hjælpen og trin 4 efter et tomt batteri: samme start (
 await page.click('#batteri .fl-spring');
 await T(() => { const f = JSON.parse(localStorage.getItem('atomlabFremgang') || '{}'); delete f.forløb?.batteri; localStorage.setItem('atomlabFremgang', JSON.stringify(f)); });
 await page.goto(`${ADRESSE}/?test&forloebstart&igen=1#batteri`);
-await page.waitForFunction(() => atomlabTest.batteri?.forløb.kører() === 'batteri', null, { timeout: 20000, polling: 100 });
+await page.waitForFunction(() => atomlabTest.batteri?.forløb.kører() === 'batteri' && atomlabTest.batteri.blender()?.klar !== false, null, { timeout: 20000, polling: 100 });
 await page.click('#batteri .fl-spring');
 await page.goto(`${ADRESSE}/?test&forloebstart&igen=2#batteri`);
-await page.waitForFunction(() => atomlabTest.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
+await page.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
 await page.waitForTimeout(1200);
 // ("▶ Tur" har stadig sin lyseblå prik: Turen er sprunget over, ikke taget)
 tjek('anden gang (efter "Udforsk selv") starter turen ikke af sig selv, og "▶ Tur" står i toplinjen', !(await T(() => atomlabTest.batteri.forløb.kører())) && (await T(() => Boolean(document.querySelector('#batteri .tur-knap')?.offsetParent))));

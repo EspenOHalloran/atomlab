@@ -45,7 +45,7 @@ for (const [navn, [w, h, touch]] of Object.entries(STR)) {
   p.on('pageerror', (e) => console.log('pageerror', e.message));
   await p.addInitScript(() => { if (!sessionStorage.getItem('k')) { localStorage.clear(); sessionStorage.setItem('k', 1); } });
   await p.goto(`${ADRESSE}/?test#batteri`);
-  await p.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 60000 });
+  await p.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 60000 });
   await p.waitForTimeout(VIS ? 4000 : 1500);
   const ud = {};
   ud.start = await p.evaluate(tæl);

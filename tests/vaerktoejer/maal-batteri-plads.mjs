@@ -20,7 +20,7 @@ for (const [navn, [w, h, touch]] of Object.entries(STØRRELSER)) {
   await page.goto(`${ADRESSE}/?test#batteri`);
   await page.evaluate(() => localStorage.setItem('atomlabGuide', JSON.stringify({ batteri: 1 })));
   await page.reload();
-  await page.waitForFunction(() => window.atomlabTest?.batteri && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
+  await page.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 20000, polling: 100 });
   await page.waitForTimeout(6000);
   const mål = () => page.evaluate(() => atomlabTest.batteri.plads());
   const hvile = await mål();

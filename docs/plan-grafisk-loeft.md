@@ -247,7 +247,7 @@
 [Three.js om WebGPURenderer](https://threejs.org/manual/en/webgpurenderer), [web.dev om WebGPU i browserne](https://web.dev/blog/webgpu-supported-major-browsers), [BlenderMCP](https://github.com/ahujasid/blender-mcp), [test af BlenderMCP](https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/blender-mcp), [AI-modeller sammenlignet](https://www.krea.ai/blog/best-ai-3d-model-generators-2026), [Spark](https://github.com/sparkjsdev/spark).
 
 ## Batteriet: dommen (25. december 2026)
-**Se selv:** [batteri.jpg](blender-proeve/batteri.jpg) og [batteri-tablet.jpg](blender-proeve/batteri-tablet.jpg), i dag til venstre og Blender til højre, slukket øverst og tændt nederst, fra samme kameravinkel. Skitsen: https://espenohalloran.github.io/atomlab/?batteri=blender#batteri. Alle andre får stadig det gamle.
+**Se selv:** [batteri.jpg](blender-proeve/batteri.jpg) og [batteri-tablet.jpg](blender-proeve/batteri-tablet.jpg), i dag til venstre og Blender til højre, slukket øverst og tændt nederst, fra samme kameravinkel. Det gamle kan ses med https://espenohalloran.github.io/atomlab/?batteri=gammel#batteri.
 
 **Kort:** Pænere, men gevinsten er mindre end ved kvantebænken og Ild. Det vigtigste i Batteriet er ionerne og atomerne, og de er de samme. Det nye er alt det omkring dem.
 
@@ -262,8 +262,10 @@
 - Bordet er mørkt, især når pæren er slukket. Lysere tog det blikket fra ionerne.
 - Når pæren lyser, skjuler gløden det meste af fatningen og lidt af armen.
 - Bordet skal hentes første gang (0,59 MB på pc, 0,26 MB på tablet), så der kan stå "Henter bordet …" et øjeblik.
-- Et billede tager ca. 40 % længere tid på testmaskinen uden grafikkort (158 mod 111 ms på tablet). Farten på Tab A11 er ikke målt.
+- Et billede tager ca. 40 % længere tid på testmaskinen uden grafikkort (158 mod 111 ms på tablet). På Tab A11 er de lige hurtige (median 12 mod 11 ms).
 
 **Anbefaling:** Prøv det på Tab A11. Kører det glat, så lad alle få det, mest på grund af kredsen. Hakker det, så er det gamle godt nok.
 
 **Besluttet 25. december 2026:** merget som skitse, og det bliver ikke standard, før Tab A11 er målt.
+
+**Jeres ja 25. december 2026, efter at have prøvet begge på Tab A11: "Ja, det nye er pænere og lige så glat".** Alle får det nu, og det gamle er nødløsningen og kan vises med `?batteri=gammel`. Målingen står i [lige-nu/batteriet.md](lige-nu/batteriet.md).

@@ -1,5 +1,5 @@
-// Batteriet på et bord fra Blender (js/batteri/bord-blender.js), en skitse, som kun ses med ?batteri=blender: Uden den hentes intet nyt, og
-// batteriet er det gamle. Med den: tabletten henter kun de små udgaver, der er ingen ny lampe i scenen, armen lukker, og pæren lyser, laderen
+// Batteriet på et bord fra Blender (js/batteri/bord-blender.js), som alle får. Med ?batteri=gammel hentes intet nyt, og det gamle virker som før.
+// Det nye: tabletten henter kun de små udgaver, der er ingen ny lampe i scenen, armen lukker, og pæren lyser, laderen
 // tager deres plads, ingen elektroner i hullet, kobberet bliver mørkt og helt igen, ringen og trykkene i turen passer til bordet, det gamle
 // batteri kommer frem, hvis filen eller modulet mangler eller er langsomt, og intet sker, før bordet kan ses.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -12,7 +12,7 @@ const TABLET = { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobil
 const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 30000, polling: 100 }).then(() => true, () => false);
 const DELE = ['bord', 'fast_lak', 'fast_metal', 'bro_trae', 'aluminium_lak', 'led_lak', 'led_metal', 'arm_lak', 'arm_metal', 'lader_lak', 'lader_metal', 'lyn_lak'];
 
-// gammel: uden ?batteri=blender. tur: turen starter forfra. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
+// gammel: med ?batteri=gammel. tur: turen starter forfra. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
 async function åbn(valg, { gammel = false, tur = false, bryd = null, langsom = null, godTid = false } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { batteri: { taget: 1 } } })));
@@ -29,7 +29,7 @@ async function åbn(valg, { gammel = false, tur = false, bryd = null, langsom = 
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
   // Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s, når prøven skal nå noget, mens filen er undervejs
   if (godTid) await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
-  await side.goto(`${ADRESSE}/?test${gammel ? '' : '&batteri=blender'}#batteri`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&batteri=gammel' : ''}#batteri`);
   await vent(side, (l) => { const T = window.atomlabTest?.batteri; return T && (l || !T.blender() || T.blender().klar); }, Boolean(langsom));
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); });
   if (tur) await side.evaluate(() => atomlabTest.batteri.startTur());
@@ -49,9 +49,14 @@ const tryk = async (side, x, y) => {
 };
 
 const [gammel, pc, tablet, turen] = await Promise.all([åbn(PC, { gammel: true }), åbn(PC), åbn(TABLET), åbn(TABLET, { tur: true })]);
-tjek('uden noget i adressen er batteriet det gamle, og intet af det nye hentes', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.batteri.blender() === null), JSON.stringify(gammel.hentet));
+tjek('?batteri=gammel viser det gamle batteri og henter intet af det nye', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.batteri.blender() === null), JSON.stringify(gammel.hentet));
+const gl = await gammel.side.evaluate(() => {
+  const T = atomlabTest.batteri, se = (t, sek) => { T.tilstand(t); T.kør(sek); const { lader, lampe, afbryder } = T.info(); return { lader, lampe, afbryder, lys: T.tur().lampeLys }; };
+  return { lad: se('oplad', 14), sluk: se('pause', 2), tænd: se('aflad', 2) };
+});
+tjek('i det gamle bytter laderen, afbryderen og lampen plads på ledningen, og lampen lyser', gl.lad.lader && !gl.lad.lampe && gl.sluk.afbryder && !gl.sluk.lampe && !gl.sluk.lader && gl.tænd.lampe && !gl.tænd.afbryder && gl.tænd.lys > 0.2, JSON.stringify(gl));
 const s = pc.side, nyt = await navne(s);
-tjek('med ?batteri=blender står modellens dele der, det fylder under 0,9 MB, og der er ingen ny lampe i scenen', har(nyt) && pc.bytes() > 3e5 && pc.bytes() < 9e5 && await lamper(s) === await lamper(gammel.side), JSON.stringify([DELE.filter((n) => !nyt.includes(n)), pc.bytes()]));
+tjek('uden noget i adressen står bordet fra Blender der, det fylder under 0,9 MB, og der er ingen ny lampe i scenen', har(nyt) && pc.bytes() > 3e5 && pc.bytes() < 9e5 && await lamper(s) === await lamper(gammel.side), JSON.stringify([DELE.filter((n) => !nyt.includes(n)), pc.bytes()]));
 tjek('tabletten henter kun de små udgaver, og de fylder højst 0,6 MB', har(await navne(tablet.side)) && tablet.hentet.includes('batteri-lille.glb') && tablet.hentet.every((n) => n === 'bord-blender.js' || /-lille\./.test(n)) && tablet.bytes() <= 6e5, JSON.stringify([tablet.hentet, tablet.bytes()]));
 await Promise.all([gammel.luk(), tablet.luk()]);
 
