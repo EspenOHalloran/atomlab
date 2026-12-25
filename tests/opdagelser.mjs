@@ -236,7 +236,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
 // Einsteins tur (E2, drejebogen afsnit 5, test 4): fire trin med kapitel, to gæt (rundturen og batteriet, ét rigtigt hver), højst to
 // sætninger i Så, ordene i Ordbogen (kun i forløbets linje), og regnestykkerne bag turen: 9,9 af 20 sekunder ved 87 %,
 // 4 milliardtedele gram, over 4 millioner ton i sekundet for Solen, +45 − 7 = 38 ved GPS-højden (bagud ved rumstationen)
-// og ca. 10 km fejl om dagen. "Det så du" har ligningerne som den vigtige vej (vises først, når E3 har bygget opslaget)
+// og ca. 10 km fejl i afstanden til satellitterne efter en dag. "Det så du" har ligningerne som den vigtige vej (vises først, når E3 har bygget opslaget)
 {
   const e = bogMed('einstein');
   const t = await e.tekster();

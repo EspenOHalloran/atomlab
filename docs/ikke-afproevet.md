@@ -471,5 +471,5 @@
 - **88. Hylden i Opdagelserne med introturens bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
   - *Gør:* Se på hylden, tryk på et par bøger, og gå tilbage med "Opdagelserne" øverst. Vend tabletten og telefonen.
-  - *Se efter:* Kan titlerne læses på telefonen? Åbner bogen glat, når man trykker, eller hakker det?
+  - *Se efter:* Kan titlerne læses på telefonen? **Bogen, der åbner sig, er kun set på stillbilleder:** Åbner den glat på en rigtig tablet, eller hakker det?
   - *Godt nok:* Han har lyst til at tage en bog, alle titler kan læses, og bogen åbner uden ventetid.
