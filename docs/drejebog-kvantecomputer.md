@@ -168,5 +168,6 @@
 
 ## Jeres svar
 1. **De to forløb: "byg begge"** (25. december 2026). Kvantecomputeren først.
+2. **Sammenfiltring:** "lad mig tage stilling til 3d om sammenfiltring når version 1 er færdig" (25. december 2026). Trin 4 bygges som i drejebogen. 3D-forløbet er hverken besluttet eller afvist: Spørg igen, når version 1 er færdig.
 
-*(Spørgsmål 2-5 stilles ét ad gangen og skrives ind her. K1 starter ikke før.)*
+*(Spørgsmål 3-5 stilles ét ad gangen og skrives ind her. K1 starter ikke før.)*
