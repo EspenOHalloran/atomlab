@@ -436,6 +436,36 @@ export const HVORFOR = {
     svar: 'En bølge, der skal gennem en smal sprække, bliver klemt sammen på tværs. Så breder den sig mere bagefter. Jo mere præcist man ved, hvor elektronen gik igennem, jo mindre ved man om, hvilken retning den flyver. Det hedder usikkerhedsrelationen, og det skyldes ikke, at vi måler for groft: Ingen bølge kan både være samlet på ét sted og have én skarp retning.\n\nPrøv det: Gør sprækkerne smallere under "Flere indstillinger".',
     nørd: 'Werner Heisenberg skrev det i 1927: Usikkerheden på stedet gange usikkerheden på bevægelsesmængden er mindst ħ/2 (Δx · Δp ≥ ħ/2). Hans første forklaring var, at målingen skubber til partiklen. I dag ses det som en egenskab ved selve bølgen.',
   },
+  // Kvantefysik, Låsen (forløb 5 "Låsen, alle kan smække", L2b, 25. december 2026). Tallene er fra docs/fakta-kryptering.md og bliver gamle:
+  // Slå laasLangt op igen, når kortet rettes.
+  laasHvem: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvem fandt på låsen?',
+    svar: 'I 1977 fandt Ron Rivest, Adi Shamir og Leonard Adleman på låsen med de to primtal. Den hedder RSA efter deres efternavne.\n\nMen en anden var kommet først. Clifford Cocks arbejdede for den britiske efterretningstjeneste og fandt på næsten det samme i 1973. Det var hemmeligt, så verden hørte først om det i 1997.',
+    nørd: 'Det nye var, at man kan have to nøgler: én, som alle må kende, og én, som er hemmelig. Før det skulle to, der ville skrive sammen i hemmelighed, først mødes og aftale den samme nøgle.',
+    næste: 'laasIkke',
+  },
+  laasIkke: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvad kan kvantecomputeren ikke åbne?',
+    svar: 'Den kan ikke åbne alt. Der findes en anden slags kode, hvor begge har den samme hemmelige nøgle. Den bygger ikke på primtal, og den har ingen rytme, som kvantecomputeren kan finde.\n\nMod den slags kode hjælper en kvantecomputer kun lidt. Er nøglen lang nok, regner man med, at koden holder.',
+    nørd: 'En kendt kode af den slags hedder AES. Mod den er det bedste kendte trick Grovers metode, den med de fire kasser i "Pilen på kuglen". Den gør en nøgle på 256 bit cirka lige så svær at finde som en på 128 bit, og det er stadig alt for meget at prøve.',
+    næste: 'laasNye',
+  },
+  laasNye: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvad er de nye låse lavet af?',
+    svar: 'Også af regnestykker. Tænk på et mønster af prikker, der gentager sig, men i hundredvis af retninger i stedet for to. Man får et sted mellem prikkerne og skal finde den prik, der er tættest på. Det er let på et stykke papir, men ingen kender en hurtig vej med så mange retninger.\n\nDe kører på helt almindelige telefoner og computere. Man skal ikke bruge en kvantecomputer til dem.',
+    nørd: 'Mønsteret hedder et gitter. I august 2024 kom de tre første standarder fra USA: ML-KEM og ML-DSA bygger på gitre, og SLH-DSA bygger på noget andet. Det er klogt med to slags, for ingen har bevist, at de holder.',
+    næste: 'laasLangt',
+  },
+  laasLangt: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvor store låse har man åbnet?',
+    svar: 'Almindelige computere har delt et tal med 270 cifre i dets to primtal (september 2026). Mange rigtige låse har 617 cifre, og det er meget sværere.\n\nMed kvantecomputerens metode er 21 det største tal, man er nået til (2012), og forskerne brugte endda, at de kendte svaret på forhånd. Ingen ved, hvornår en kvantecomputer bliver stor nok til de rigtige låse.',
+    nørd: 'Regnestykkerne for, hvor stor den skal være, bliver ved med at falde. I 2019 var svaret 20 millioner qubits, og i 2025 under en million. Senere forslag er endnu lavere. De største maskiner i drift i december 2026 har 98 til 156 qubits, og de laver fejl.',
+    næste: 'laasHvem',
+  },
   // Kvantefysik, Kvantecomputeren (forløb 4 "Pilen på kuglen", K3, 25. december 2026). Tallene er fra docs/fakta-kvantefysik/kvantecomputeren.md
   // og bliver gamle: Slå kvanteLangt op igen, når kortet rettes (Magne: Novo Nordisk Fonden 1. juli 2026, "deploy Magne in 2027").
   kvanteGodTil: {

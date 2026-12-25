@@ -1,0 +1,33 @@
+// Billeder af laboratoriet "Byg din egen lås" (js/kvante/laas-egen.js): åben, brikkerne vender, låst, rytmen tælles og åbnet, også med nøglen.
+// Brug: node tests/vaerktoejer/kvante-laas-egen.mjs [pc|tablet|hoejkant|telefon|lille] [ekstra til adressen, fx simpel] [kun disse, fx 0,3]
+import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
+const UD = billedmappe('kvante-laas-egen');
+const [enhed = 'pc', ekstra = '', kun = ''] = process.argv.slice(2);
+const [width, height] = { pc: [1600, 900], tablet: [1340, 800], hoejkant: [800, 1340], telefon: [844, 390], lille: [390, 844] }[enhed];
+const touch = enhed !== 'pc';
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const c = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 });
+const p = await c.newPage();
+p.on('pageerror', (e) => console.log('pageerror', e.message));
+p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
+const spol = (s) => p.evaluate((x) => atomlabTest.kvante.laas.spol(x), s);
+const tag = async (nr) => { if (kun && !kun.split(',').includes(String(nr))) return; await p.waitForTimeout(400); await p.screenshot({ path: `${UD}/${enhed}-${nr}.png` }); };
+await p.goto(`${ADRESSE}/?test&laas${ekstra ? `&${ekstra}` : ''}#kvante`);
+await p.waitForFunction(() => atomlabTest.kvante?.synlig, null, { polling: 100 });
+await p.evaluate(() => document.querySelector('[data-kv-scene="laas"]').click());
+await p.waitForFunction(() => atomlabTest.kvante?.laas?.scene().klar, null, { polling: 100, timeout: 60000 });
+await p.waitForTimeout(1200);
+const fase = () => p.evaluate(() => atomlabTest.kvante.laas.scene().egen.fase);
+const til = async (f) => { for (let i = 0; i < 80 && await fase() !== f; i++) await spol(0.2); };
+const klik = (id) => p.evaluate((x) => document.getElementById(x).click(), id);
+await tag(0);
+await klik('kvlGør'); await spol(1.05); await tag(1);
+await til('låst'); await tag(2);
+await klik('kvlFind'); await spol(1.4); await tag(3);
+await til('fundet'); await spol(1.9); await tag(4);
+await til('åbnet'); await tag(5);
+await klik('kvlGør'); await klik('kvlGør'); await til('låst'); await klik('kvlGør'); await spol(1.7); await tag(6);
+await til('åbnet'); await tag(7);
+console.log(JSON.stringify(await p.evaluate(() => { const r = (v) => { const k = document.querySelector(v).getBoundingClientRect(); return [k.top, k.bottom, k.width].map(Math.round); }; const s = document.querySelector('#kvante .venstre-panel'); return { ...atomlabTest.kvante.laas.scene().egen, vindue: r('#kvanteVindue'), panel: [s.scrollHeight, s.clientHeight] }; })));
+await b.close();
+console.log(UD);

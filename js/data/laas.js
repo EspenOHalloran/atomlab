@@ -76,11 +76,12 @@ function omvendt(e, m) {
   return ((x % m) + m) % m;
 }
 // To forskellige primtal giver en lås { n, e }, som alle må kende, og en nøgle { n, d }, som er hemmelig. null, hvis de ikke dur
-export function lavLås(p, q) {
+// ønsket: låsens tal e, hvis det skal være et bestemt (laboratoriet, js/data/laas-egen.js)
+export function lavLås(p, q, ønsket = null) {
   if (!erPrimtal(p) || !erPrimtal(q) || p === q) return null;
   const n = p * q;
   const m = (p - 1) * (q - 1);
-  const e = [17, 3, 5, 7, 11, 13, 19, 23].find((k) => k < m && størsteFælles(k, m) === 1);
+  const e = (ønsket ? [ønsket] : [17, 3, 5, 7, 11, 13, 19, 23]).find((k) => k < m && størsteFælles(k, m) === 1);
   return e ? { lås: { n, e }, nøgle: { n, d: omvendt(e, m) } } : null;
 }
 export const lås = (tal, { n, e }) => potens(tal, e, n);
@@ -96,7 +97,7 @@ export const LÅS_4 = 21; // trin 4: 3 · 7
 export const RYTME = række(2, LÅS_4); // 2, 4, 8, 16, 11, 1
 export const NØGLE_4 = åbnMedRytme(2, LÅS_4);
 
-export const MÅDER = ['kasse', 'gange', 'hjul', 'rytme', 'skift'];
+export const MÅDER = ['egen', 'kasse', 'gange', 'hjul', 'rytme', 'skift'];
 export const MÆRKER = { lås: 'Din vens lås', tegning: 'Hemmelig tegning', fast: 'Sidder fast', vej: 'Alle kan se kassen', nøgle: 'Din vens nøgle', træk: 'Træk dem sammen', hjul: 'Drej hjulet', rekord: 'Kvantecomputerens rekord: 21 (2012), og med hjælp', gammel: 'Gammel lås', ny: 'Ny lås', kopi: 'Kopi af din kasse' };
 // Kassens skridt (js/kvante/laas.js): skiltet øverst, og knappen, når det er ens tur
 export const KASSEN = {
