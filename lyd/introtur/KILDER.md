@@ -31,7 +31,7 @@ Alle fem optagelser er fra "Musopen Collection as FLAC", https://archive.org/det
 | `stepper` | I Centralasiens stepper | Borodin (1887) | `Borodin_InTheSteppesOfCentralAsia` |
 | `morgen` | Peer Gynt-suite nr. 1: Morgenstemning | Grieg (1907) | `Greig_PeerGynt` |
 
-- **Bekræftet på Wikimedia Commons** (25. december 2026): `File:Borodin - In the Steppes of Central Asia (Musopen Symphony).flac` siger "released into the public domain by its author, Musopen", og filen er på byten lige så stor som den fra archive.org (73.785.694). **Mangler:** det samme tjek af Tjajkovskij og Grieg (Commons sagde fra ved for mange kald). Musopens egen side er ikke åben i miljøet.
+- **Bekræftet på Wikimedia Commons** (25. december 2026): `File:Borodin - In the Steppes of Central Asia (Musopen Symphony).flac` siger "released into the public domain by its author, Musopen", og filen er på byten lige så stor som den fra archive.org (73.785.694). Det samme gælder `Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac` (39.347.119). **Mangler:** det samme tjek af Tjajkovskij (Commons sagde fra ved for mange kald). Archive.org siger det samme om alle tre. Musopens egen side er ikke åben i miljøet.
 - **Orkestret:** Mærkaterne i filerne siger Czech National Symphony Orchestra. Commons skriver "Musopen Symphony", og Wikipedia nævner Czech Philharmonic. Vi følger filernes mærkater.
 - **Fravalgt:** Holsts "Planeterne". Den er ikke i Musopens to sæt. En udgave på OpenGameArt er mærket CC0, men siden siger ikke, hvem der spiller, så den bruges ikke.
 - **Kreditering,** når musikken kommer med ("Om AtomLab"): "Czech National Symphony Orchestra, Musopen (offentlig ejendom)".

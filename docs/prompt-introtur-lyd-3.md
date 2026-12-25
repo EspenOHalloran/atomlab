@@ -24,7 +24,7 @@
 | Stykke | T0 | Længde | Toner ind over |
 |---|---|---|---|
 | `musik-lys` (Tjajkovskij) | 0 | 50,5 s | 1,5 s |
-| `musik-chok` (chokket 4,0 s inde, på `bum`) | 46,6 | 21,4 s | 0,3 s |
+| `musik-chok` (chokket begynder 3,92 s inde, målt, og skal falde på `bum`) | 46,68 | 21,4 s | 0,3 s |
 | `musik-steppe` (Borodin) | 59,4 | 38,6 s | 2,6 s |
 | `musik-morgen` (Grieg) | 93,3 | 71,7 s | 1,6 s |
 | `musik-slut` (Grieg, slutningen) | 161,2 | 9,8 s | 1,4 s |
