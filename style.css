@@ -1314,7 +1314,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante .kv-skilt.kulde .kv-skilt-tal:not([hidden]) { display: grid; justify-items: center; line-height: 1.2; }
 #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 30px; }
 #kvante .kv-skilt.kulde .kv-skilt-tal span { font-size: 14px; }
-#kvante .kvm-pil { position: absolute; z-index: 1; right: 8px; top: 150px; bottom: 26px; width: 60px; padding: 24px 0; box-sizing: border-box; cursor: grab; touch-action: none; user-select: none; }
+#kvante .kvm-pil { position: absolute; z-index: 1; right: 8px; top: 150px; bottom: 26px; width: 60px; padding: 24px 0; box-sizing: border-box; cursor: grab; touch-action: none; user-select: none; pointer-events: auto; }
 #kvante .kvm-pil:active { cursor: grabbing; }
 #kvante .kvm-pil[hidden], #kvante .kvm-skaer[hidden] { display: none; }
 #kvante .kvm-bane { position: relative; width: 6px; height: 100%; margin: 0 auto; border-radius: 3px; background: linear-gradient(rgba(255, 209, 102, 0.35), #ffd166); color: #ffd166; }

@@ -16,7 +16,7 @@ export const KUGLEN = {
       id: 'maskine',
       spørg: 'Det her er en kvantecomputer. Normalt er den lukket inde i en stor dåse, men vi har taget den af. Det, den regner med, sidder helt nederst.',
       gør: 'Træk ringen ned langs den gule pil, til du ser chippen, og hold øje med kulden.',
-      så: 'Jo længere ned, jo koldere. Chippen er ca. 180 gange koldere end rummet mellem stjernerne. Den regner med qubits, og kuglen her viser én af dem.',
+      så: 'Jo længere ned, jo koldere: Chippen er ca. 180 gange koldere end rummet mellem stjernerne. Den regner med qubits, og kuglen her viser én af dem.',
       mereSpørg: 'Hvorfor skal den være så kold?',
       mere: 'Varme skubber til qubits, så de regner forkert. Derfor skal de være så kolde. Selv her laver de fejl.',
       ord: ['kvantecomputer', 'qubit'],

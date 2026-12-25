@@ -4,6 +4,7 @@
 // tablet, og et skærmskift midt i et træk.
 import { chromium, ADRESSE, ARGS, sætningerI } from './hjaelp.mjs';
 import * as K from '../js/data/kvantecomputer.js';
+import * as M from '../js/data/kvantemaskine.js';
 import { KUGLEN } from '../js/data/forloeb/kvante-kuglen.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 import { ORDBOG } from '../js/data/ordbog.js';
@@ -41,17 +42,29 @@ const tekster = [KUGLEN.kernesætning, ...KUGLEN.trin.flatMap((t) => [t.spørg, 
 const fælder = tekster.filter((t) => /samme tid|på én gang|alle svar|krypt|besked/i.test(t));
 const lange = KUGLEN.trin.flatMap((t) => [t.så, t.gør].filter((x) => sætningerI(x) > 2).concat(sætningerI(t.mere) > 3 ? [t.mere] : [])).concat(Object.values(K.PANEL).map((p) => p.tekst).filter((x) => sætningerI(x) > 3));
 tjek('teksterne: 6-14 nuller af 20 i turen, ét gæt med ét rigtigt svar, ingen fælder, korte, ordene findes, og turen er ikke på listen før K3',
-  nuller >= 6 && nuller <= 14 && KUGLEN.trin.filter((t) => t.gæt).length === 1 && KUGLEN.trin[1].gæt.valg.filter((v) => v.svar.startsWith('Ja')).length === 1
+  nuller >= 6 && nuller <= 14 && KUGLEN.trin.filter((t) => t.gæt).length === 1 && KUGLEN.trin[2].gæt.valg.filter((v) => v.svar.startsWith('Ja')).length === 1
   && !fælder.length && !lange.length && KUGLEN.trin.flatMap((t) => t.ord).every((id) => ORDBOG.some((o) => o.id === id)) && !FORLØB.some((f) => f.id.startsWith('kuglen')), JSON.stringify({ nuller, fælder, lange }));
+
+// ---------- Turen ned gennem maskinen (trin 1) ----------
+const ved = M.STEDER.map((s) => { const k = M.kuldeVed(s.u); return `${k.tal}: ${k.som}`; });
+const vej = Array.from({ length: 101 }, (_, i) => M.kuldeVed(i / 100));
+const talAf = (t) => Number(t.replace('ca. ', '').replace(',', '.'));
+tjek('kulden: tallet er præcist ved hver plade, falder hele vejen ned, og sammenligningen passer (20 °C, −238 °C, 2,7 grader mellem stjernerne)',
+  M.STEDER.every((s) => M.kuldeVed(s.u).tal === s.tal && M.kuldeVed(s.u).som) && vej.every((k, i) => !i || talAf(k.tal) <= talAf(vej[i - 1].tal))
+  && Math.round(M.STEDER[0].grader - 273.15) === 20 && Math.round(M.STEDER[1].grader - 273.15) === -238
+  && M.STEDER.every((s) => /^Koldere/.test(s.som) === s.grader < 2.7) && Math.round(2.725 / M.STEDER[6].grader / 10) * 10 === 180, ved.join(' | '));
+const kam = Array.from({ length: 181 }, (_, i) => M.kameraVed(0.1 + i / 200));
+tjek('kameraets vej fra den øverste plade: hele tiden nedad og uden spring', kam.every((k, i) => !i || (k.y <= kam[i - 1].y + 1e-9 && kam[i - 1].y - k.y < 0.12 && k.halv[0] > 0.5)));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
 const fejl = [];
-async function side(vis, adresse) {
+async function side(vis, adresse, vej = null) {
   const c = await b.newContext({ viewport: vis });
   const p = await c.newPage();
   p.hentet = [];
   p.on('request', (r) => p.hentet.push(r.url()));
+  if (vej) await vej(p);
   p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   p.on('console', (x) => { if (x.type() === 'error' || x.type() === 'warning') fejl.push(x.type() + ': ' + x.text()); });
   await p.goto(`${ADRESSE}/${adresse}`);
@@ -87,6 +100,24 @@ tjek('laboratoriet: kvart, halv omgang rundt og kvart giver 20 gange 0, og kvart
 // Turen: "Mål" før pilen er vandret giver et vink, et rigtigt træk til ringen falder på plads, og der måles 20 gange
 await T(() => atomlabTest.kvante.forløb.trin() ?? document.querySelector('#kvante .tur-knap').click());
 await p.locator('.tur-liste button', { hasText: 'Pilen på kuglen' }).click();
+// (Et tryk på selve pilen må ikke gå igennem til scenen bagved, der regner med en anden længde)
+// Trin 1: ét rigtigt træk i ringen hele vejen ned. Ringen følger fingeren, tallet er rigtigt ved pladen, og kuglen kommer frem til sidst
+const nedKlar = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle.nedtur.fase() === 'ned', null, { timeout: 60000, polling: 100 });
+await nedKlar(p);
+await p.waitForTimeout(600);
+const start1 = await T(() => { const k = atomlabTest.kvante.kugle; return { klædt: k.nedtur.klædt(), kugle: k.synlig(), ring: k.nedtur.ring(), bane: k.nedtur.bane(), styring: k.styring() }; });
+await p.mouse.move(start1.ring.x, start1.ring.y); await p.mouse.down();
+await p.mouse.move(start1.ring.x - 30, start1.ring.y + start1.bane.height * 0.43, { steps: 4 });
+const midt = await T(() => { const k = atomlabTest.kvante.kugle; const ring = k.nedtur.ring(); k.spol(3); k.spol(0.3); return { ring, ...k.nedtur.sted(), skilt: document.getElementById('kvSkilt').textContent }; });
+await p.mouse.move(start1.ring.x, start1.ring.y + start1.bane.height + 20, { steps: 4 });
+await p.mouse.up();
+await spol(8);
+const nede = await T(() => { const k = atomlabTest.kvante.kugle; return { fase: k.nedtur.fase(), kugle: k.synlig(), styring: k.styring(), skjult: k.nedtur.ring().hidden }; });
+tjek('turens trin 1: maskinen fra Blender er fremme uden kuglen, ringen følger fingeren, "ca. 3" ved tredje plade, og ét træk ned ender ved kuglen',
+  start1.klædt && !start1.kugle && Math.abs(midt.ring.y - start1.ring.y - start1.bane.height * 0.43) < 2 && midt.sted === 'p4' && /ca\. 3/.test(midt.skilt) && /mellem stjernerne/.test(midt.skilt)
+  && nede.fase === 'færdig' && nede.kugle && nede.styring && nede.skjult, JSON.stringify({ start1, midt, nede }));
+await fase(p, 'så');
+await p.click('#kvante .forløb-linje .fl-næste');
 await p.waitForFunction(() => atomlabTest.kvante.forløb.trin() === 'maal' && atomlabTest.kvante.kugle.ringe().greb, null, { timeout: 20000, polling: 100 });
 await p.waitForTimeout(1200); // kameraet falder til ro
 await p.click('.forløb-linje [data-knap="maal"]');
@@ -150,6 +181,33 @@ await p.waitForFunction(() => document.getElementById('kvante').classList.contai
 await p.mouse.up();
 const væk = await T(() => ({ synlig: atomlabTest.kvante.kugle.synlig(), styring: atomlabTest.kvante.kugle.styring(), klasse: document.getElementById('kvante').classList.contains('qubit') }));
 tjek('et skærmskift midt i et træk rydder op, og ingen fejl i konsollen', !før && !væk.synlig && væk.styring && !væk.klasse && !fejl.length, JSON.stringify({ før, væk, fejl }));
+await p.context().close();
+
+// Nødløsningen: filen eller modulet holdes tilbage hver for sig, og "Næste ›" virker også dér. Et skærmskift midt i trækket rydder op.
+const fejlFør = fejl.length;
+const prøv = async (mønster) => {
+  const s = await side({ width: 1024, height: 768 }, '?test&kugle#kvante', (q) => q.route(mønster, () => {}));
+  await klar(s);
+  await s.evaluate(() => document.querySelector('#kvante .tur-knap').click());
+  await s.locator('.tur-liste button', { hasText: 'Pilen på kuglen' }).click();
+  await s.waitForFunction(() => atomlabTest.kvante.kugle.nedtur.fase() === 'venter', null, { timeout: 20000, polling: 50 });
+  const venter = await s.evaluate(() => ({ ring: atomlabTest.kvante.kugle.nedtur.ring().hidden, kugle: atomlabTest.kvante.kugle.synlig() }));
+  await nedKlar(s);
+  const klædt = await s.evaluate(() => atomlabTest.kvante.kugle.nedtur.klædt());
+  return { s, venter, klædt };
+};
+const [fil, modul] = await Promise.all([prøv('**/maskine.glb'), prøv('**/kvante/maskine.js')]);
+await modul.s.click('#kvante .forløb-linje .fl-næste');
+const selv = await modul.s.evaluate(() => { const k = atomlabTest.kvante.kugle; k.spol(14); return k.nedtur.fase(); });
+tjek('holdes filen eller modulet tilbage, står der intet halvt, den simple maskine kommer efter 6 s, og "Næste ›" viser turen ned',
+  [fil, modul].every((x) => x.venter.ring && !x.venter.kugle && !x.klædt) && selv === 'færdig', JSON.stringify({ fil: [fil.venter, fil.klædt], modul: [modul.venter, modul.klædt], selv }));
+const rg = await fil.s.evaluate(() => atomlabTest.kvante.kugle.nedtur.ring());
+await fil.s.mouse.move(rg.x, rg.y); await fil.s.mouse.down(); await fil.s.mouse.move(rg.x, rg.y + 60);
+await fil.s.evaluate(() => { location.hash = '#'; });
+await fil.s.waitForFunction(() => document.getElementById('kvante').classList.contains('skjult'), null, { timeout: 20000, polling: 100 });
+await fil.s.mouse.up();
+const ryddet = await fil.s.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { styring: verden.styring.enabled, min: verden.styring.minDistance, ring: atomlabTest.kvante.kugle.nedtur.ring().hidden, skilt: document.getElementById('kvSkilt').classList.contains('kulde') }; });
+tjek('et skærmskift midt i trækket ned rydder op, og ingen fejl', ryddet.styring && ryddet.min === 4 && ryddet.ring && !ryddet.skilt && fejl.length === fejlFør, JSON.stringify({ ryddet, fejl }));
 await b.close();
 console.log(`${ok} OK, ${dårlig} fejl`);
 process.exit(dårlig ? 1 : 0);
