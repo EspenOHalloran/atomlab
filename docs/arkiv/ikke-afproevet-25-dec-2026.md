@@ -474,6 +474,7 @@
   - *Hvor:* Den private side https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ, åbnet i browseren på tabletten.
   - *Gør:* Tryk "Mål farten", og rør ikke skærmen i 20 sekunder. Tryk "Kopiér", og send teksten. Drej så cellen med en finger, og zoom med to.
   - *Godt nok:* Den nye celle har mindst 50 billeder/s, og den føles lige så glat som "I dag".
+  - *Svar 25. december 2026:* Målt på telefonen (120 billeder/s) og på en enhed til (67 billeder/s), som ikke er bekræftet som Tab A11. Tallene står i [liv-cellen.md](../kode/liv-cellen.md). Om den føles lige så glat, er ikke besvaret endnu.
   - *Når den er lagt ud:* Åbn Liv, og tryk på et mitokondrie og på de små gule pakker. Kan de rammes med fingeren, og kan skiltet læses?
 - **88. Hylden i Opdagelserne med introturens bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser

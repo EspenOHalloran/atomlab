@@ -51,9 +51,6 @@
   - *Introturen på pc'en (25. december 2026):* `?maal#introtur` med Høj på 4K-skærmen, hele turen. Er den sorte pause før Gåderne og bøgerne kortere (før 1.680 og 548 ms), og kører det sorte hul glattere (før 42 billeder/s)?
   - *Gør:* Tryk "Nulstil" hvert sted, drej i 10 sekunder, tryk "Kopiér", og send teksten.
   - *Hold øje med:* Under ca. 30 billeder i sekundet, eller hak, du kan mærke.
-- **K. Den nye celle på Tab A11** (nr. 89, før den lægges ud til alle, ca. 3 min)
-  - *Gør:* Åbn https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ på tabletten, tryk "Mål farten", og rør ikke skærmen i 20 sekunder. Tryk "Kopiér", og send teksten.
-  - *Godt nok:* Den nye har mindst 50 billeder i sekundet, og den føles lige så glat som "I dag", når I drejer og zoomer.
 - **K. Kvantecomputeren** (ny, 25. december 2026)
   - *Hvor:* Atomer › Kvantefysik › "Pilen på kuglen", hele turen. Så `?maal&forloeb=kuglen#kvante` alene: Kører maskinen og kasserne glat?
   - *Hold øje med / spørg:* Går han i stå ved "Bind sammen"? Hvordan finder den stjernen med ét kig?
