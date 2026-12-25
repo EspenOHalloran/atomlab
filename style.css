@@ -1340,7 +1340,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @media (max-width: 560px), (max-height: 500px) { #kvante .kv-skilt.kulde { width: min(400px, calc(100% - 16px)); } #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 24px; } #kvante .kv-skilt.kulde .kv-skilt-tal span { font-size: 12px; white-space: normal; } #kvante .kvm-pil { top: 112px; bottom: 12px; right: 2px; } }
 /* Laboratoriet: Er højre panel foldet, står fanen "Om forsøget" midt på kanten. Så står pilen til venstre for den, og "Træk ned" til højre for ringen */
 #kvante:not(.i-forløb):has(.panel-fane.højre.foldet:not([hidden])) .kvm-pil { right: 130px; }
-#kvante:not(.i-forløb):has(.panel-fane.højre.foldet:not([hidden])) .kvm-tip { right: auto; left: 58px; }
+#kvante:not(.i-forløb):has(.panel-fane.højre.foldet:not([hidden])) .kvm-tip { right: auto; left: 58px; top: 10px; }
 @media (max-height: 500px) { #kvante .kvk-tip { display: none; } } /* så "Mål" kan ses uden at rulle på en telefon på langs */
 @media (max-width: 560px), (max-height: 500px) { #kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.en { font-size: 17px; padding: 0 7px; } }
 #kvante .kv-valg.fem { grid-template-columns: repeat(5, minmax(0, 1fr)); } /* Strengen og trappen (forløb 2, js/kvante-toner.js): fem knapper til trinene, regnbuen under farveskyderen og mærkerne i scenen */

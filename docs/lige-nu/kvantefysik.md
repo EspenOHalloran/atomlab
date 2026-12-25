@@ -16,7 +16,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
-**Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([koden](../kode/kvante-4.md)).
+**Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../blender-proeve/kvantecomputer-tur.jpg), [koden](../kode/kvante-4.md)).
 - **Wow-øjeblikket:** De tre forkerte bølger falder sammen, og låget på stjernens kasse springer op.
 - **Noget, man selv finder:** "Mål for tidligt" i laboratoriet giver en tilfældig kasse.
 - **Magne:** Kun det, Novo Nordisk Fonden selv skriver, står i programmet (tages i brug i 2027, planen i juli 2026). Tallene i "Hvor langt er man?" skal slås op igen, når kortet rettes.
