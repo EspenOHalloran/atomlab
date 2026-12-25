@@ -12,6 +12,7 @@ import { lyd } from './lyd.js';
 import { ROLIG, LAV_KVALITET, centrerVindue, passerTil } from './scene3d.js';
 import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } from './menubaggrund.js';
 import { VERDENER } from './skaerme.js';
+import { givBoble, lavMenuboble, skjulBoble, skjulBobleI } from './menuboble.js';
 import { lavGrafikvalg } from './grafikvalg.js';
 import { alleTureTaget, lavTureBilleder, lavTureKnapper, opdaterTure, startTure, tureTest } from './turekort.js';
 import { lavTurlinje, startTuren, startTurlinje, turlinjeVerden, ingenTureTaget, visTureDialog } from './turlinje.js';
@@ -108,6 +109,10 @@ function lavVerden(v, bane) {
     pil.setAttribute('aria-hidden', 'true');
     pil.textContent = '›';
     a.append(pil);
+    const linje = a.querySelector('.kort-tekst small'); // skjult på knappen, men står i boblen og læses op
+    linje.id = `linje-${delAf(a)}`;
+    a.setAttribute('aria-describedby', linje.id);
+    givBoble(a, linje.textContent);
     knapper.append(a);
     dele.push(a);
   }
@@ -138,7 +143,10 @@ export function lavKarrusel({ fremgang, radius }) {
   menu = document.getElementById('menu');
   menu.classList.add('karrusel-tilstand');
   if (!LAV_KVALITET) menu.classList.add('karrusel-glas');
+  // PRØVE (trin 1, docs/prompt-dock-stille.md): ?dok=2 viser den stilleste grad. Fjernes, når I har valgt
+  menu.classList.toggle('dok-2', new URLSearchParams(location.search).get('dok') === '2');
   const bane = menu.querySelector('.menukort');
+  lavMenuboble(menu);
   kort = VERDENER.map((v) => lavVerden(v, bane));
   bane.prepend(...kort);
 
@@ -165,7 +173,7 @@ export function lavKarrusel({ fremgang, radius }) {
     knap.className = 'menu-ikon';
     const navn = VERDENER[i].navn;
     knap.setAttribute('aria-label', navn);
-    knap.title = navn;
+    givBoble(knap, navn, 10);
     knap.dataset.verden = verdenAf(k);
     knap.append(verdenIkon(i));
     knap.addEventListener('click', () => gåTil(i));
@@ -321,6 +329,7 @@ export function startKarrusel() {
 
 export function stopKarrusel() {
   gikFra = iMål();
+  skjulBoble();
   cancelAnimationFrame(løkke);
   stopMenuBaggrund();
 }
@@ -480,6 +489,7 @@ function tegnVindue(v, i, svæv) {
 }
 
 function sætMidt(i) {
+  if (midt >= 0) skjulBobleI(vinduer[midt].felt);
   midt = i;
   kort.forEach((k, j) => {
     k.classList.toggle('midt', j === i);
