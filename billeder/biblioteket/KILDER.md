@@ -4,6 +4,8 @@ Billederne bruges af Opdagelserne ([docs/plan-videnskabsfolk.md](../../docs/plan
 
 `lav_portraet.py` laver portrætterne ud fra kilderne (adresserne står øverst i filen), og `lav_bogsider.py` henter bøgernes sider fra archive.org og gør dem mindre (højst fire sider pr. bog, ca. 150-200 KB hver). Kildebillederne ligger ikke i repoet (mappen `kilder/` er i `.gitignore`).
 
+`hylde/` er hyldens omslag, reolen og den grå ryg, lavet af `lav_hylde.mjs` ud fra introturens bøger (`js/bog/intro-hylde.js`) og portrætterne nedenfor. Læderet, guldet og reolen er vores egen tegning og ikke en kopi af de rigtige bøgers bind. Træet er fra `billeder/strom/` ([KILDER.md](../strom/KILDER.md)).
+
 | Fil | Hvad | Kilde | Licens |
 |---|---|---|---|
 | `huygens.webp` | Christiaan Huygens som kobberstik (vores filter), 600 × 750 | Caspar Netscher, *Christiaan Huygens, the astronomer*, olie, 1671 (Museum Boerhaave, lån fra Haags Historisch Museum). Wikimedia Commons, `Caspar Netscher - Christiaan Huygens, the astronomer, 1671.jpg`, thumbnail 960 px | Public domain (PD-Art, PD-old-auto-expired, Netscher døde 1684). Et foto af et maleri, hvis beskyttelse er udløbet, har ingen egen ret i Danmark (ophavsretsloven § 70 stk. 4) |

@@ -468,3 +468,8 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
   - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
   - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.
+- **88. Hylden i Opdagelserne med introturens bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, tryk på et par bøger, og gå tilbage med "Opdagelserne" øverst. Vend tabletten og telefonen.
+  - *Se efter:* Kan titlerne læses på telefonen? Åbner bogen glat, når man trykker, eller hakker det?
+  - *Godt nok:* Han har lyst til at tage en bog, alle titler kan læses, og bogen åbner uden ventetid.

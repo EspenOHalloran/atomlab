@@ -19,14 +19,5 @@ Navngiv chatten "Videnskabsfolkene · Hylden i Opdagelserne". Tjek først, at in
 
 Kør `/faerdig`, merge selv, og sæt status "prøve" på listen i [ikke-afproevet.md](ikke-afproevet.md).
 
-## Status 25. december 2026 (sat på pause af orkestratoren, så introturen går forud)
-Grenen `claude/hylden-opdagelser`. **Prøvearket er lavet og sendt** ([siden](https://claude.ai/artifact/6ZisDzNJRHvdD8LQxH2Vc5), privat hos brugeren) og venter på svar.
-
-**Lavet:** `billeder/biblioteket/lav_hylde.mjs` (fotograferer introturens bøger og reol uden at rette i `intro-hylde.js`: `node billeder/biblioteket/lav_hylde.mjs [bog … reol ryg]`, uden navne laves alt), `tests/vaerktoejer/hylden-billeder.mjs` (skærmbilleder i 13 størrelser), `.opd-`-reglerne i `style.css` (alt følger `--b`, `--h` og `--r`), to rækker, reolen og omslagene til Galilei og Bohr.
-
-**Mangler:**
-1. Svaret på prøvearket. Forslag til rettelser: hvidere lampe (Galileis violet og Bohrs blågrønne går mod vinrød og grøn), lidt lysere reol, og luft mellem titel og ramme på telefonen ("Det umulige atom").
-2. De andre syv omslag. Slet så `PRØVE` og den gamle gren i `rygHTML` i `js/opdagelser.js`. Mål vægten (loft 0,6 MB).
-3. Bogen, der åbner sig (straks med `ROLIG` og fra links).
-4. Tests, hjælpen (bindene er tegnet), `KILDER.md`, menuens billede af Biblioteket og resten af dokumenterne.
-5. Einsteins sætning som egen commit (brugerens ja 25. december 2026): "Du har selv læst de tre ligninger på hans egne sider." → "På de næste sider kan du læse de tre ligninger, som han selv skrev dem." i `js/data/forloeb/einstein.js` og de steder, `grep` finder. Fund 2 i `docs/eftersyn-boeger/einstein.md` til rettet, og "To ting venter på jer" i sporets fil. GPS-sætningen (fund 1) røres ikke. Kør Einsteins test.
+## Status
+Lavet 25. december 2026 på grenen `claude/hylden-opdagelser`: alle ni omslag, reolen, to rækker, bogen, der åbner sig, testen `hylden`, hjælpen og menuens billede. Koden står i [kode/opdagelser-hylden.md](kode/opdagelser-hylden.md). Prøvearket blev godkendt af orkestratoren med tre rettelser (farverne, lyset på reolen og luft om titlerne på telefonen). Billeder: [pc](hylden/pc.jpg) og [tablet og telefon](hylden/tablet-og-telefon.jpg). De to tekster hos Einstein er også rettet.
