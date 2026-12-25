@@ -60,6 +60,8 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
   tjek('står tiden stille (dt = 0), står cellen stille', ens);
 
   // Navnene
+  // Tiden står stille imens: Ellers kan en pakke køre ind foran punktet, fra det findes, til der trykkes
+  await side.evaluate(() => { const o = scene3d.verden.opdateringer; window.gemteOpdateringer = [...o]; o.clear(); });
   const navne = [];
   for (const id of ['kerne', 'mito', 'net', 'golgi', 'lysosom', 'hinde']) {
     const p = await L('cellePunkt', id);
@@ -67,6 +69,7 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
     navne.push(p && (await L('celleNavn')) === id && (await side.textContent('.liv-navn')) === CELLE_TING[id].navn + CELLE_TING[id].tekst ? 'ja' : id);
   }
   tjek('et tryk på kernen, et mitokondrie, netværket, Golgi, et lysosom og hinden giver navnet', navne.every((x) => x === 'ja'), navne.join());
+  await side.evaluate(() => { const o = scene3d.verden.opdateringer; for (const f of window.gemteOpdateringer) o.add(f); return new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); });
   const inde = await side.evaluate(() => { const n = document.querySelector('.liv-navn').getBoundingClientRect(), v = document.getElementById('livVindue').getBoundingClientRect(); return n.left >= v.left && n.right <= v.right && n.top >= v.top && n.bottom <= v.bottom; });
   await L('gåTil', 'kerne');
   tjek('skiltet står inden for vinduet og går væk, når man zoomer ind', inde && (await L('celleNavn')) === null && !(await side.isVisible('.liv-navn')));
