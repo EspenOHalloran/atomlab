@@ -57,6 +57,19 @@ const gl = await gammel.side.evaluate(() => {
 tjek('i det gamle bytter laderen, afbryderen og lampen plads på ledningen, og lampen lyser', gl.lad.lader && !gl.lad.lampe && gl.sluk.afbryder && !gl.sluk.lampe && !gl.sluk.lader && gl.tænd.lampe && !gl.tænd.afbryder && gl.tænd.lys > 0.2, JSON.stringify(gl));
 const s = pc.side, nyt = await navne(s);
 tjek('uden noget i adressen står bordet fra Blender der, det fylder under 0,9 MB, og der er ingen ny lampe i scenen', har(nyt) && pc.bytes() > 3e5 && pc.bytes() < 9e5 && await lamper(s) === await lamper(gammel.side), JSON.stringify([DELE.filter((n) => !nyt.includes(n)), pc.bytes()]));
+// Skiltene (lavSkilt): et skarpt lærred, der ikke er trukket skævt, og hvor ingen tekst går ud over kanten
+const skilte = await s.evaluate(() => {
+  const ud = [];
+  window.scene3d.verden.scene.traverse((o) => {
+    if (!o.isSprite || !o.userData.tekstBredde) return;
+    const c = o.material.map.image, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let kant = 0, inde = 0;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 20) { if (x < 3 || y < 3 || x >= c.width - 3 || y >= c.height - 3) kant++; else inde++; }
+    ud.push({ høj: c.height, skæv: Math.abs(o.scale.x / o.scale.y - c.width / c.height), kant, inde });
+  });
+  return ud;
+});
+tjek('de ti skilte er tegnet skarpt (192 punkter høje), er ikke trukket skæve, og al teksten er inden for lærredet', skilte.length === 10 && skilte.every((x) => x.høj === 192 && x.skæv < 0.01 && x.kant === 0 && x.inde > 3000), JSON.stringify(skilte));
 tjek('tabletten henter kun de små udgaver, og de fylder højst 0,6 MB', har(await navne(tablet.side)) && tablet.hentet.includes('batteri-lille.glb') && tablet.hentet.every((n) => n === 'bord-blender.js' || /-lille\./.test(n)) && tablet.bytes() <= 6e5, JSON.stringify([tablet.hentet, tablet.bytes()]));
 await Promise.all([gammel.luk(), tablet.luk()]);
 

@@ -451,7 +451,7 @@ function skilteStørrelse() {
 }
 
 // Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 enheder), og er 64 enheder højt. Hver enhed
-// er SKILT_SKARP punkter, så bogstaverne er skarpe, også når skiltet er stort på skærmen. willReadFrequently: Lærredet tegnes
+// er SKILT_SKARP punkter, så bogstaverne er lidt skarpere, når skiltet er stort på skærmen. willReadFrequently: Lærredet tegnes
 // på processoren. Brugeren så stykker af bogstaverne mangle på pc'en (25. december 2026), og det kunne ikke genskabes i
 // testbrowseren. Det er et forsøg, ikke bekræftet på brugerens pc (docs/lige-nu/aabne-punkter.md)
 const SKILT_SKARP = 3;
