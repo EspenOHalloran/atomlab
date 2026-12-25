@@ -15,9 +15,11 @@
 
 **Det første wow er:** Cellen kommer frem hel. Så åbner den sig med en lysende kant, og man ser lige ind på den violette kerne.
 
-- Den violette kerne er stadig det første, øjet finder, og turens tryk på den virker på samme sted.
+- Den violette kerne er stadig det første, øjet finder. Den ligger samme sted i cellen som før, men turens tryk på den er ikke prøvet med skitsen.
 - Man kan gå hele vejen rundt om cellen. Bagfra ser man organellerne gennem hinden.
-- Små pakker kører ud ad trådene, og hinden bølger langsomt. Alt står stille under pause.
+- Små pakker kører ud ad trådene, og hinden bølger langsomt. Det følger delens tid, så det skal stå stille under pause (ikke prøvet).
+
+**Kendte mangler i skitsen:** Kameraet drejer ikke af sig selv på de andre trin, når man har været ved cellen (rettes i PR 1). Der er ingen nødløsning, hvis modellen mangler. Uden `?celle=ny` er programmet som før (røgtesten 130 OK og `liv` 45 OK).
 
 ## Alle skærme, det værste først
 ![Rejsen i dag](review-liv/1-i-dag-rejsen.jpg)
