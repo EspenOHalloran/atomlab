@@ -11,7 +11,7 @@
 | Telefon, 666 × 1240 punkter | 120 billeder/s, ca. 3,0 ms pr. billede, længste ventetid 9 ms | 120 billeder/s, ca. 4,0 ms, 9 ms |
 | Tab A11, 2258 × 1020 punkter | 74 billeder/s, ca. 7,4 ms, 33 ms | 67 billeder/s, ca. 9,7 ms, 67 ms |
 
-Begge er over kravet på 50 billeder/s. 2258 er bredere end de 1920 × 1200 punkter, vi før har målt på Tab A11. Hvorfor vides ikke.
+Begge er over kravet på 50 billeder/s. Målesiden tegner lige så mange punkter i alt som hele skærmen (1920 × 1200 på Tab A11), men i rammens form, så lærredet kan være bredere end skærmen.
 
 **Næste i Liv:** Væsken og cellekernen, PR 2 ([prompt](../prompt-liv-vaeske.md), jeres ja 25. december). PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 
