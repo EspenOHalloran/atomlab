@@ -375,8 +375,8 @@
   - *Godt nok:* Han kan med egne ord sige, hvorfor vi har sommer og vinter, uden at sige, at Solen er længere væk.
 - **71. Forsiden med de runde vinduer (Tab A11 begge veje, telefonen og pc'en, ca. 5 min):** *Status prøve. Erstatter nr. 67.*
   - *Hvor:* Forsiden: https://espenohalloran.github.io/atomlab/. For at se den som ny bruger: Åbn adressen i et privat vindue.
-  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange.
-  - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Trykker han på det store vindue i midten og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
+  - *Gør:* Lad jeres søn se på forsiden i 10 sekunder, og spørg: "Hvad kan man lave her?" Lad ham så finde en planet uden hjælp. Drej selv ringen hurtigt og langsomt, og tryk på et vindue ved siden af. Drej til Ture, og tryk "Overrask mig" et par gange. Tryk så i selve det runde vindue: Det starter turen (nyt fra 24. december 2026).
+  - *Se efter:* Kører ringen glat på Tab A11, og glider billederne glat ved "Overrask mig"? Starter turen kun, når man trykker i vinduet, og ikke, når man drejer ringen? Trykker han på det store vindue i de andre verdener og venter, at der sker noget (det gør der ikke, kun knapperne under det åbner)? Kan I læse alt på telefonen?
   - *Godt nok:* Han kan nævne to-tre ting, man kan lave, finder en planet med højst tre tryk, og ringen hakker ikke.
 - **73. Forsiden til Bohrs bog (Tab A11 og telefonen, ca. 3 min):** *Status prøve. Kun forsiden er lavet, turen kommer i de næste trin.*
   - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser, bogen "Det umulige atom" (1913).
