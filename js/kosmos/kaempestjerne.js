@@ -208,8 +208,8 @@ export function lavKæmpestjerne(radius, { inde = '#ff9a4a' } = {}) {
       return net;
     },
     sætTid(t) { uniforms.uTid.value = t * FART; },
-    // Chokbølgen når overfladen (0 til 1)
-    chok(f) { uniforms.uChok.value = f; },
+    // Chokbølgen når overfladen (0 til 1, dæmpet med "reducer bevægelse")
+    chok(f) { uniforms.uChok.value = ROLIG ? f * 0.4 : f; },
     tilstand: () => ({ tid: uniforms.uTid.value, chok: uniforms.uChok.value, trin: 'LAV' in defines ? 'lav' : 'fuld' }),
   };
 }
