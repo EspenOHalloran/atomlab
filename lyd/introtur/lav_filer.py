@@ -1,12 +1,12 @@
 # Laver de færdige mp3-filer til turen (lyd/introtur/*.mp3): musikken "Filmen" delt i stykker, der kan flyttes, når ventetiden skifter, og hver lyd for sig.
-# Brug: python3 lyd/introtur/lav_filer.py <arbejdsmappe> <mappe med VCSL> [bud på sammenstødet, fx gongen] [kun]. Tallene, den skriver, hører til i js/data/introlyd.js.
+# Brug: python3 lyd/introtur/lav_filer.py <arbejdsmappe> <mappe med VCSL> [bud på sammenstødet, fx glasset] [kun]. Tallene, den skriver, hører til i js/data/introlyd.js.
 # Med 'kun' laves kun de to filer til sammenstødet (så skal arbejdsmappen ikke have musikken), og linjen til STØD skrives ud, klar til at sætte ind.
 import os, subprocess, sys
 import numpy as np
 import soundfile as sf
 import lav_sammenstoed as S, lav_lyde as L, lav_proeve as P
 SR = 48000; W = S.W; UD = os.path.dirname(os.path.abspath(__file__)); LØFT = 2.5 # (dB, så hele turen er -16 LUFS, se lav_proeve.py)
-BUD = sys.argv[3] if len(sys.argv) > 3 else 'gongen'
+BUD = sys.argv[3] if len(sys.argv) > 3 else 'glasset'
 KUN = 'kun' in sys.argv[4:]
 # (navn, optagelse, sekund i optagelsen, T hvor stykket er lavet fra, T hvor filen begynder, T hvor den slutter, sekunder den toner ud). Hvert stykke er længere, end der er brug for
 STYKKER = [('musik-lys', 'pathetique-1', 489.59, 0, 0, 50.5, 0.15), ('musik-chok', 'pathetique-1', 489.59, 0, 46.6, 68, 4), ('musik-steppe', 'stepper', 0, 59.4, 59.4, 98, 4),

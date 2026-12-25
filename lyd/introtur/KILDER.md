@@ -1,6 +1,6 @@
 # Kilder: Introturens lyde og musik
 
-*Tjekket 24. og 25. december 2026. Status: Filerne til turen (`musik-*.mp3`, `lyd-*.mp3` og `stoed-*.mp3`) er lavet af `lav_filer.py` og bygget ind i turen (`js/data/introlyd.js`). Sammenstødet er `gongen`, til brugeren har valgt.*
+*Tjekket 24. og 25. december 2026. Status: Filerne til turen (`musik-*.mp3`, `lyd-*.mp3` og `stoed-*.mp3`) er lavet af `lav_filer.py` og bygget ind i turen (`js/data/introlyd.js`). Sammenstødet er `glasset` (brugerens valg 25. december 2026). Lytteprøven af hele turen er `turproeve.html`.*
 
 ## Lydene
 Lavet fra bunden af `lav_lyde.py` (numpy og scipy). Ingen optagelser og ingen rettigheder at tage hensyn til.
@@ -31,7 +31,7 @@ Alle fem optagelser er fra "Musopen Collection as FLAC", https://archive.org/det
 | `stepper` | I Centralasiens stepper | Borodin (1887) | `Borodin_InTheSteppesOfCentralAsia` |
 | `morgen` | Peer Gynt-suite nr. 1: Morgenstemning | Grieg (1907) | `Greig_PeerGynt` |
 
-- **Bekræftet på Wikimedia Commons** (25. december 2026): `File:Borodin - In the Steppes of Central Asia (Musopen Symphony).flac` siger "released into the public domain by its author, Musopen", og filen er på byten lige så stor som den fra archive.org (73.785.694). Det samme gælder `Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac` (39.347.119). **Mangler:** det samme tjek af Tjajkovskij (Commons sagde fra ved for mange kald, også to gange til senere 25. december). Archive.org er tjekket igen: Samlingen har Public Domain Mark 1.0, og filen er `Tchaikovsky_SymphonyPathetique/…-01-AdagioAllegroNonTroppo.flac` (147.106.209 byte), så den er let at sammenligne. Et søgeresultat viser 4. sats på Commons med CC0 og Musopen som kilde, men siden er ikke læst. musopen.org og classicals.de er ikke åbne i miljøet. Archive.org siger det samme om alle tre. Musopens egen side er ikke åben i miljøet.
+- **Bekræftet på Wikimedia Commons** (25. december 2026): `File:Borodin - In the Steppes of Central Asia (Musopen Symphony).flac` siger "released into the public domain by its author, Musopen", og filen er på byten lige så stor som den fra archive.org (73.785.694). Det samme gælder `Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac` (39.347.119). Det samme gælder også Tjajkovskij: `Tchaikovsky - Symphony No. 6 in B minor, Op. 74 'Pathétique' - I. Adagio - Allegro non troppo (Musopen Symphony).flac` siger "This work has been released into the public domain by its author, Musopen. This applies worldwide", og filen er præcis den fra archive.org (147.106.209 byte og samme SHA-1, `dfae546cacdb682477861249fafe0d564b5c0f72`). Musopens egen side er ikke åben i miljøet og er ikke læst. **Alle tre stykker i turen er altså bekræftet to steder.** (Commons' API sagde fra med 429, men filsiden kunne læses.)
 - **Orkestret:** Mærkaterne i filerne siger Czech National Symphony Orchestra. Commons skriver "Musopen Symphony", og Wikipedia nævner Czech Philharmonic. Vi følger filernes mærkater.
 - **Fravalgt:** Holsts "Planeterne". Den er ikke i Musopens to sæt. En udgave på OpenGameArt er mærket CC0, men siden siger ikke, hvem der spiller, så den bruges ikke.
 - **Kreditering,** når musikken kommer med ("Om AtomLab"): "Czech National Symphony Orchestra, Musopen (offentlig ejendom)".

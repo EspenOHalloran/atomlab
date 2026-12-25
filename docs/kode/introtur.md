@@ -44,7 +44,7 @@
 ## Lyden (`js/introlyd.js`, tabellerne i `js/data/introlyd.js`)
 *Bygget 25. december 2026. Turen kalder `følg(fase, nr, tid)` i hvert billede. Resten regner motoren selv ud.*
 - **Musikken følger turens ur:** Scenen og dens tid giver et sted i turen (`Tp`), regnet med 1,2 s mellem to scener (`GAB`), og det giver stykket og stedet i det. Derfor virker "Næste", tilbage og "Se den igen" uden særlige regler. Når en scene begynder, flyttes musikken kun, hvis den er over 1 s bagud eller for langt foran (`FORAN`: 8 s, i solopgangen 1,5 s).
-- **Skift sammenstødet i Stjernen:** Lav filerne med `lav_filer.py <arbejdsmappe> <VCSL> <bud> kun`, sæt linjen, den skriver, ind i `STØD`, ret `SAMMENSTØD`, og slet de gamle `stoed-*.mp3`. Vælges tordenen, skal National Park Service nævnes i "Om AtomLab".
+- **Sammenstødet i Stjernen er Glasset** (jeres valg 25. december 2026). Tonen vokser op før slaget, så filen begynder 0,7 og 1,6 s før (`nul`). **Skift det:** Lav filerne med `lav_filer.py <arbejdsmappe> <VCSL> <bud> kun`, sæt linjen, den skriver, ind i `STØD`, ret `SAMMENSTØD` og `ned` (sidste to tal i `OVER` i `lav_sammenstoed.py`), og slet de gamle `stoed-*.mp3`. Vælges tordenen, skal National Park Service nævnes i "Om AtomLab".
 - **En ny scene eller en ny længde:** Stykkerne er bundet til en scene og et sekund i den (`ved`), så chokket bliver ved med at falde på `bum`. Men overgangene mellem stykkerne er valgt efter musikken, så lyt turen igennem igen.
 - **Den korte tur** har sin egen liste (`MUSIK.kort`). Stederne er valgt efter målinger af styrke og toner. Ingen har hørt den endnu.
 - **Eget `AudioContext`**, lavet i trykket på Start, så turens pause og en skjult fane kan stoppe det hele (`suspend`). `stop()` toner ud over 0,3 s og lukker det. Er lyden slukket, hentes intet.
@@ -53,6 +53,7 @@
 - **Hukommelsen:** Kun det stykke, der spiller, det næste og lydene i to scener er pakket ud ad gangen.
 - **En fejl i lyden** stopper aldrig filmen: `følg` fanger den, skriver en advarsel og lukker lyden.
 - **Hør den uden billeder:** `node tests/vaerktoejer/introtur-lyd.mjs <hel|kort> <fil.wav>` optager lyden, som motoren spiller den, og skriver, hvornår hvert stykke begynder.
+- **Se og hør hele turen som film:** `node tests/vaerktoejer/introtur-helfilm.mjs <mappe> 25` tager billederne i jævn fart med tekster og overgange, og de passer til lyden fra `introtur-lyd.mjs` (se `tests/docs/vaerktoejer.md`).
 
 ## Bøgerne (`js/bog/intro-hylde.js`)
 Kameraet glider bagud i tiden fra Bohr (1913) til Huygens (`x = 0`). Hans bog glider ud, åbner sig og blader til den ægte side 47 fra 1659, og hans egen tegning af Saturn rejser sig fra papiret og får farver. Tiderne (`UD`, `ÅBN`, `BLADE`, `BLÆK`, `REJS`, `FARVE`) passer til kameraets nøgler i `BOEGERNE` (`js/data/introtur.js`). Ændres de ene, skal de andre også. Teksten er væk efter 7,2 sekunder, så den ikke står oven på siden.

@@ -27,10 +27,10 @@ export const MUSIK = {
 // Så langt foran (sekunder) må musikken være, når en scene begynder, fordi ventetiden var lang. Ellers toner den over til det rigtige sted.
 export const FORAN = { solopgang: 1.5, andre: 8 };
 
-// Sammenstødet i Stjernen: SKIFT DET HER. Filerne er stoed-<navn>-1.mp3 (de to første kerner) og stoed-<navn>-2.mp3 (carbon)
-export const SAMMENSTØD = 'gongen';
+// Sammenstødet i Stjernen (brugerens valg 25. december 2026: Glasset): SKIFT DET HER. Filerne er stoed-<navn>-1.mp3 (de to første kerner) og stoed-<navn>-2.mp3 (carbon)
+export const SAMMENSTØD = 'glasset';
 const STØD = {
-  gongen: [{ nul: 0.005, dB: -16.8 }, { nul: 0.005, dB: -5.9 }],
+  glasset: [{ nul: 0.700, dB: -13.6 }, { nul: 1.600, dB: -6.2 }],
 };
 
 // Lydene i hver scene: { fil, t, nul, dB, ned?, tilbage? }. t er sekunder i scenen eller navnet på et af scenens egne tal ('bum'). Slaget ligger
@@ -39,7 +39,7 @@ export const LYDE = {
   flammen: [{ fil: 'lyd-flammen', t: 'tændes', nul: 0, dB: -6.6 }],
   stjernen: [
     { fil: `stoed-${SAMMENSTØD}-1`, t: 'møde', ...STØD[SAMMENSTØD][0] },
-    { fil: `stoed-${SAMMENSTØD}-2`, t: 'carbon', ned: 2, ...STØD[SAMMENSTØD][1] },
+    { fil: `stoed-${SAMMENSTØD}-2`, t: 'carbon', ned: 1.5, ...STØD[SAMMENSTØD][1] },
   ],
   supernova: [{ fil: 'lyd-supernova', t: 'bum', nul: 3.2, dB: -0.1, ned: 5, tilbage: 2.2 }],
   sorthul: [{ fil: 'lyd-sorthul', t: 0, nul: 0, dB: -16.6 }],
