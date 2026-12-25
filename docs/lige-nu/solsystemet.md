@@ -2,7 +2,7 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (stjernen i supernovaen).*
 
-**Senest lavet (25. december 2026): Stjernen, der eksploderer** (status **prøve**, nr. 88 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/supernova.md), [før og efter](../supernova-stjerne/foer-efter.jpg)). Jeres fund "ikke er ligeså flot som solen": Den er nu en rød kæmpestjerne med få, store bobler, mørk rand, ujævn kant og en tynd dis, bygget på Solens støj (Solen er uændret). Den lyser op, når chokbølgen når overfladen, og den skarpe ring lige før braget er væk, også i introturen. Farten på Tab A11 er ikke målt.
+**Senest lavet (25. december 2026): Stjernen, der eksploderer** (status **prøve**, nr. 88 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/supernova.md), [før og efter](../supernova-stjerne/foer-efter.jpg)). Jeres fund "ikke er ligeså flot som solen": Den er nu en rød kæmpestjerne med få, store bobler, mørk rand, ujævn kant og en tynd dis, bygget på Solens støj (Solen er uændret). Den lyser op, når chokbølgen når overfladen, og den skarpe ring lige før braget er væk, også i introturen. **Mål den på Tab A11:** Tæt på er den lidt dyrere end Solen på tablet (191 mod 174 ms pr. billede i testbrowseren).
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
