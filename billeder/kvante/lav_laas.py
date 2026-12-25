@@ -2,7 +2,7 @@
 nøglen, de to blokke, primtalshjulet og bordet. Alt er lavet her. Træet og rummet er Ørsteds bords (billeder/strom/).
 
   <mappe>/bl/bin/python billeder/kvante/lav_laas.py skitse <mappe> [--hurtig]   tre vinkler (til godkendelse)
-  <mappe>/bl/bin/python billeder/kvante/lav_laas.py model                        laas.glb og laas-lille.glb
+  <mappe>/bl/bin/python billeder/kvante/lav_laas.py lys model                    laas-lys.webp og laas.glb (og de små til tablet)
 
 (Blender: python3 -m venv <mappe>/bl && <mappe>/bl/bin/pip install bpy==5.3.1 OpenEXR pillow)
 
@@ -307,6 +307,66 @@ def lav_dele(træ=None):
     return O
 
 
+# ---------- Rummets lys på det tomme bord og modellerne ----------
+LAMPE = {'pos': (-4.6, 6.6, 3.4), 'mod': (0, 0.3, 0), 'vinkel': 0.62, 'r': 0.45, 'styrke': 5.0}  # som i js/kvante/laas-blender.js
+# Delene bages gruppe for gruppe (det, der sidder sammen). gulv: bordets højde under gruppen, eller None (den hænger eller drejer)
+GRUPPER = (
+    (('kasse_lak', 'kasse_metal'), -0.12), (('laag_lak', 'laag_metal'), None), (('laas_lak', 'laas_metal'), None), (('boejle',), None), (('noegle',), None),
+    (('blok_a_lak', 'blok_a_metal'), 0), (('blok_b_lak', 'blok_b_metal'), 0), (('hjul_lak', 'hjul_metal'), None), (('hjul_fod_lak', 'hjul_fod_metal'), 0),
+)
+
+
+def del_lys():
+    """Rummets bløde lys på bordet uden noget på (laas-lys.webp), for alt på det kan flyttes. Mørket under tingene laver koden."""
+    B, H = 820, round(820 * BORD[2] / BORD[0])
+    tom()
+    b, h, d = BORD
+    s = Noder('todelt')  # bordet er hvidt for kameraet og træ for resten af lyset
+    sti, bl = s.t.nodes.new('ShaderNodeLightPath'), s.t.nodes.new('ShaderNodeMixShader')
+    for i, c in ((1, (0.095, 0.042, 0.018, 1)), (2, (1, 1, 1, 1))):
+        a = s.t.nodes.new('ShaderNodeBsdfDiffuse')
+        a.inputs[0].default_value = c
+        s.t.links.new(a.outputs[0], bl.inputs[i])
+    s.t.links.new(sti.outputs['Is Camera Ray'], bl.inputs[0])
+    s.t.links.new(bl.outputs[0], s.ud.inputs[0])
+    Form().kasse(BORD, (0, -h / 2, 0), 0.04, 3).mesh('bord', s.mat)
+    sæt_rum(LAMPE, skala=SKALA)
+    sc = bpy.context.scene
+    rum = [q for q in sc.objects if q.type == 'MESH' and q.name != 'bord']
+    sc.view_settings.view_transform = 'Raw'
+    ovenfra(b, (0, 0), 14.5)
+    for q in rum:
+        q.visible_camera = False
+    alt = gengiv('laas-I', B, H, 224, 4)
+    for q in rum:
+        q.hide_render = True
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+    D = gengiv('laas-D', B, H, 128, 0)
+    lys = np.maximum(udjævn(alt - D, 2.2), 1e-4)
+    print('  rummets lys på bordet, middel:', lys.reshape(-1, 3).mean(0).round(3), 'højst:', np.percentile(lys, 99.5).round(3))
+    gem(HER, 'laas-lys', srgb(lys / LYS_MAKS), 92, (512, 315), (256, 158))
+
+
+def del_model():
+    """laas.glb og den lettere laas-lille.glb til tablet: hvert punkt har sin tone og sit udsyn (AO)."""
+    for F.DETALJE, navn in ((0.5, 'laas-lille'), (1.0, 'laas')):
+        tom()
+        O = lav_dele()
+        sc = bpy.context.scene
+        sc.world = bpy.data.worlds.new('w')
+        sc.world.light_settings.distance = 0.8
+        ud = {}
+        for g, gulv in GRUPPER:
+            for n, q in O.items():
+                q.hide_render = not (n in g or (n == 'bord' and gulv is not None))
+            O['bord'].location = P(0, gulv or 0, 0)
+            for n in g:
+                ao = bag_punkter(O[n], 'AO', 128).mean(-1)
+                ud[n] = np.concatenate([punkt_tone(O[n]), np.clip(ao / max(np.percentile(ao, 95), 0.3), 0, 1)[:, None]], 1)
+        print('  trekanter:', {n: sum(len(f.vertices) - 2 for f in o.data.polygons) for n, o in O.items()})
+        gem_glb(O, ud, ('bord',), f'{HER}/{navn}.glb')
+
+
 # ---------- Skitsen: tre vinkler ----------
 def træ_mat():
     s = Noder('trae')
@@ -339,7 +399,7 @@ def del_skitse():
     O = lav_dele(træ_mat())
     print('  trekanter:', {n: sum(len(f.vertices) - 2 for f in o.data.polygons) for n, o in O.items()})
     sc = bpy.context.scene
-    sæt_rum({'pos': (-4.6, 6.6, 3.4), 'mod': (0, 0.3, 0), 'vinkel': 0.62, 'r': 0.45, 'styrke': 5.0}, til_spejl=True, skala=SKALA)
+    sæt_rum(LAMPE, til_spejl=True, skala=SKALA)
     for o in sc.objects:
         if o.type == 'MESH' and o.name not in O:
             o.visible_camera = False
@@ -425,4 +485,4 @@ def del_skitse():
 
 
 if __name__ == '__main__':
-    kør({n[4:]: g for n, g in list(globals().items()) if n.startswith('del_')}, ('model',))
+    kør({n[4:]: g for n, g in list(globals().items()) if n.startswith('del_')}, ('lys', 'model'))
