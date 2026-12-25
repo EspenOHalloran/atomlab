@@ -1,5 +1,13 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter låsen L2b):
+
+**Låsen L2a, turens trin 4 og 5 (25. december 2026, ses kun med `?laas#kvante`, til L2b er lavet):** Trin 4: Kransen med seks lamper, hvor rytmen 6 åbner låsen 21. Trin 5: Man skifter den gamle lås med en ny og sender kassen. Nogen på vejen gemmer en kopi, årene går, og de gamle låse springer op ([arket](../../blender-proeve/laasen-trin-5.jpg), [koden](../../kode/kvante-5.md)).
+- **Wow-øjeblikket:** De fem gemte kasser åbner sig én efter én med lys ud af kasserne, og den grønne lås bliver siddende.
+- **Valgt af orkestratoren, kan ændres af jer:** Teksterne og de to svar på gættet.
+- **Valgt af Claude, kan ændres af jer:** Kopien kommer ud af kassen, mens kassen selv rejser videre. Årene vises som tre nætter og dage uden noget tal.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`), især trin 5 med de seks kasser.
+
 Flyttet 25. december 2026 (efter låsen L2a):
 
 **Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../../blender-proeve/laasen-tur.jpg), [koden](../../kode/kvante-5.md)).
