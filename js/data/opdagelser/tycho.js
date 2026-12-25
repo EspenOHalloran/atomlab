@@ -205,7 +205,7 @@ export const SAMMENLIGN = [
   { id: 'jupiter', navn: 'Jupiter', mag: -2.4, farve: [255, 246, 226] },
   { id: 'klareste', navn: 'De klareste stjerner', mag: -0.5, farve: [236, 242, 255] },
   { id: 'aldebaran', navn: 'Aldebaran', mag: 0.9, farve: [255, 178, 122] },
-  { id: 'anden', navn: 'Karlsvognens stjerner', mag: 2.0, farve: [240, 240, 240] },
+  { id: 'anden', navn: 'Karlsvognen', mag: 2.0, farve: [240, 240, 240] },
   { id: 'saturn', navn: 'Saturn', mag: 0.7, farve: [232, 220, 180] },
 ];
 
@@ -291,7 +291,7 @@ export const GÅDE = {
     tre: 'Tryk der, hvor alle tre cirkler mødes.',
     begge: 'Det kan være begge steder. Tag det tredje tal.',
     // Med B og et af de andre ligger det andet mødested uden for kortets ramme (eftersynet 24. december 2026, fund 2)
-    toUde: 'Cirklerne mødes her og et sted uden for kortet. Tag det tredje tal, så du er sikker.',
+    toUde: 'Cirklerne mødes her og et sted uden for kortet. Tag det tredje tal.',
     beggeUde: 'Det kan være her eller uden for kortet. Tag det tredje tal.',
     kunTo: 'Her mødes kun to af cirklerne.',
     løst: 'Alle tre passer.',
