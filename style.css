@@ -1513,6 +1513,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #batteriMission { max-width: min(310px, 62%); } /* Batteriet: "Næste skridt" lidt bredere og lavere, når grafen står */
 #batteriMission .batteri-graf { width: 290px; } /* Batteriet: grafen i "Næste skridt" */
 #batteriMission .batteri-graf .hud-graf { height: 40px; } /* Batteriet: grafen lidt lavere, så kortet ikke når ned til grafitten */
+#batteri.henter-bord .fl-skilte { visibility: hidden; } /* Batteriet: skitsen med bordet fra Blender hentes (js/batteri/hent-bord.js) */
 @media (min-width: 821px) and (max-width: 1150px) and (min-height: 501px) { #batteri.skærm { grid-template-columns: minmax(0, 1fr) minmax(240px, 290px); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top top" "vindue højre" "venstre højre"; } } /* Batteriet på tablet på langs: knapperne i en bjælke under scenen, så scenen bliver bred (fund 5) */
 @media (min-width: 821px) and (max-width: 1150px) and (min-height: 501px) { #batteri.skærm.skjul-højre > .venstre-panel { grid-column: 1 / -1; } } /* Batteriet: bjælken er lige så bred som scenen, når højre panel er foldet væk */
 @media (min-width: 821px) and (max-width: 1150px) and (min-height: 501px) { #batteri .batteri-styr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "g1 g2 snyd" "g1 opg nyt"; align-items: end; gap: 8px 12px; padding: 10px 12px; overflow: visible; position: relative; z-index: 4; } } /* Batteriet: bjælken */

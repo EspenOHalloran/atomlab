@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, verden, skærmLoft, nyeShadere } from '../scene3d.js';
 import { glød, prikTekstur } from '../kosmos/faelles.js';
 import { fuld, stiplet } from './streg.js';
-import { lavLinse, LINSE_KVALITET, LINSE_PC } from '../kosmos/linse.js';
+import { lavLinse, lavLinseshader, forudLinse, LINSE_KVALITET, LINSE_PC } from '../kosmos/linse.js';
 import { lavShadereFørst } from '../solsystem/shadere.js';
 import { lavKugler } from './kerne.js';
 import { lavGalakser, lavTal } from './galakser.js';
@@ -334,8 +334,9 @@ const LYS = {
 // skridt) fra start. Går den tilbage, laves linsen om med touch-shaderen, og det huskes. Shaderne laves på forhånd.
 const LINSE_AFSTAND = 45; // kameraet i linsens rum (M = 0,75, skiven går ud til 15)
 const LINSE_HALV = 16.5; // så meget af linsens rum, billedet viser til hver side
-// Højst så mange sekunder venter lampen på sine shadere (kun med oversættelse i baggrunden). Testene ændrer den.
-export const VENT_LAMPE = { sek: 1 };
+// Højst så mange sekunder venter lampen på sine shadere (kun med oversættelse i baggrunden). Testene ændrer den. Den var 1 s, men på Windows tager
+// linsens shader længere, og så frøs siden, mens den blev færdig (25. december 2026). Nu kommer lampen bare lidt senere end de andre.
+export const VENT_LAMPE = { sek: 20 };
 const LAMPE_HALV = 3.2; // flade til hver side i lampens rum (lysene er bygget med radius ca. 3)
 const LINSE_HØJST = LAV_KVALITET ? 320 : 512;
 const LINSE_HYPPIGHED = LAV_KVALITET ? 1 / 30 : 0;
@@ -385,6 +386,9 @@ void main() {
   gl_FragColor = vec4(l.rgb, a);
 }`;
 
+const lampeValg = () => ({ lysstyrke: 0.26, kvalitet: linseKvalitet() }); // lidt lysere end i Kosmos (lampen er lille)
+export const forudLampe = () => forudLinse(lampeValg()); // (introturen: linsens shader i baggrunden på forhånd)
+
 function lavSortHul() {
   const g = new THREE.Group();
   const linseScene = new THREE.Scene();
@@ -408,10 +412,9 @@ function lavSortHul() {
   let fjernet = false;
   let klar = true; // linsens og lampens shadere er klar (ellers tegnes lampen ikke endnu)
   let linseNr = 0;
-  const varmGeo = new THREE.PlaneGeometry(1, 1);
   function nyLinse() {
     if (linse) { linseScene.remove(linse.flade); linse.fjern(); }
-    linse = lavLinse({ lysstyrke: 0.26, kvalitet: linseKvalitet() }); // lidt lysere end i Kosmos (lampen er lille)
+    linse = lavLinse(lampeValg());
     linse.dynamisk(false); // lampen styrer selv opløsningen og hvor tit den tegnes
     linseScene.add(linse.flade);
     mat.uniforms.tLinse.value = linse.tekstur;
@@ -424,16 +427,16 @@ function lavSortHul() {
     if (!renderer) return;
     const mit = ++linseNr;
     const vis = () => { if (mit === linseNr) klar = true; };
-    let mangler = 2;
+    let mangler = 3;
     const færdig = () => { if (--mangler === 0) vis(); };
     if (renderer.extensions.has('KHR_parallel_shader_compile')) {
       klar = flade.visible = false; // (også før næste opdater)
       setTimeout(vis, VENT_LAMPE.sek * 1000);
     }
-    const iLaget = new THREE.Group();
-    for (const m of linse.materialer) iLaget.add(new THREE.Mesh(varmGeo, m));
-    lavShadereFørst(iLaget, () => !fjernet && mit === linseNr, { mål, færdig });
-    lavShadereFørst(flade, () => !fjernet && mit === linseNr, { færdig });
+    const aktiv = () => !fjernet && mit === linseNr;
+    lavLinseshader(linse, aktiv, færdig);
+    lavShadereFørst(linse.flade, aktiv, { mål, scene: linseScene, færdig });
+    lavShadereFørst(flade, aktiv, { færdig });
   }
 
   const tilstand = { størrelse: 0, sidst: -1, tegnet: 0, frys: false, billeder: 0, målTid: 0, retning: new THREE.Vector3() };
@@ -534,7 +537,6 @@ function lavSortHul() {
       fjernet = true;
       linse.fjern();
       mål.dispose();
-      varmGeo.dispose();
     },
     test: () => ({ linse: true, klar, størrelse: tilstand.størrelse, tegnet: tilstand.tegnet, frys: tilstand.frys, skarp: touchLinse.skarp, låst: touchLinse.låst, pc: linse.kvalitet === LINSE_PC }),
   };
