@@ -1,6 +1,6 @@
 # Prompt: Strøm og magneter PR 3b, Elektromagneten og udfordringerne
 
-*Skrevet 23. december 2026 af sessionen PR 3a. Kræver et go fra jer eller orkestratoren. Tag helst prøven (nr. 48, 50 og 51 i [Ikke afprøvet](ikke-afproevet.md)) først.*
+*Skrevet 23. december 2026 af sessionen PR 3a. Kræver et go fra jer eller orkestratoren. Tag helst prøven (nr. 48, 50 og 51 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)) først.*
 
 > Spor Strøm og magneter, PR 3b "Elektromagneten og udfordringerne". Navngiv chatten "Strøm og magneter · PR 3b: Elektromagneten". Ny gren fra `main`. Opus, xhigh.
 >

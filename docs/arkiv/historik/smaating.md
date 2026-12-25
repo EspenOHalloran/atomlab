@@ -1,5 +1,7 @@
 # Historik: Småting
 
+**Flyttet fra sporets fil 25. december 2026 (den korte liste):** **Senest lavet (25. december 2026): Fire ustabile tests, og lyset i Ild.** Tre af fire er genskabt og rettet. **En var en rigtig fejl:** Trykkede man "Næste ›" tidligt i trin 1 af "Hvad brænder egentlig?", gik lyset ud igen under Så, og skiftede man trin lige dér, var det slukket i trin 2, så skeen aldrig duggede. Nu bliver det ved med at brænde. `asteroider-tur` og `stjerneovn` var testene. Einsteins "↻ Se det igen" kunne stadig ikke genskabes (99 forsøg mere), så der er intet rettet ([Åbne punkter](../../lige-nu/aabne-punkter.md)).
+
 **Flyttet fra sporets fil 25. december 2026 (Fire ustabile tests):** **Senest lavet (25. december 2026): Hakkene ved boghylden i introturen.** Hyldens lamper blev talt to gange, da shaderne blev lavet på forhånd, så de var forkerte, og de rigtige kom midt i scenen. Nu er alle shadere og billeder klar, før hylden vises, og FXAA er klar fra startkortet. Hylden ser ud præcis som før (otte billeder ens pixel for pixel), og ventetiden er den samme. Hakkene kan ikke måles rigtigt i testbrowseren, så jeres måling på Iris Xe mangler (nr. 87). Reolen tegnes nu efter bøgerne, så hylden er ca. en tredjedel billigere at tegne i testbrowseren med helt ens billede (valgt af orkestratoren, kan ændres af jer, [målingen](../../maalinger/introtur-iris-xe-2026-12-24.md)).
 
 **Flyttet fra Åbne punkter 25. december 2026 (rettet, årsagerne står i [tests under belastning](../../erfaringer/tests-under-belastning-3.md)):**

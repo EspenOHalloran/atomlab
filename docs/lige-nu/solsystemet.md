@@ -2,7 +2,7 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (det sorte hul i 4K).*
 
-**Senest lavet (24. december 2026): Det sorte hul i højeste kvalitet, lavet til 4K** (status **prøve**, nr. 86 i Ikke afprøvet, [koden](../kode/sorthul.md), [før](../sorthul-4k/foer-turen.jpg), [efter](../sorthul-4k/efter-turen.jpg) og [udsnit](../sorthul-4k/udsnit-foer-efter.jpg)). Årsagen, målt: Den dynamiske opløsning gjorde hullet sløret efter hvert sceneskift, også på et hurtigt grafikkort. Den er rettet på pc. Trinnet Høj har fået fine tråde, gylden gas, en ring uden prikker og mange flere stjerner. Normal og Tablet ser ud som før. Farten på GeForce er ikke målt.
+**Senest lavet (24. december 2026): Det sorte hul i højeste kvalitet, lavet til 4K** (status **prøve**, nr. 86 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/sorthul.md), [før](../sorthul-4k/foer-turen.jpg), [efter](../sorthul-4k/efter-turen.jpg) og [udsnit](../sorthul-4k/udsnit-foer-efter.jpg)). Årsagen, målt: Den dynamiske opløsning gjorde hullet sløret efter hvert sceneskift, også på et hurtigt grafikkort. Den er rettet på pc. Trinnet Høj har fået fine tråde, gylden gas, en ring uden prikker og mange flere stjerner. Normal og Tablet ser ud som før. Farten på GeForce er ikke målt.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
@@ -24,5 +24,7 @@
 5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner.
 
 **Galileis bog (sporet Videnskabsfolkene, G3, 21. december 2026):** Ved Jupiter → Månerne har emnet "Hvem fandt dem?" (`js/data/sider/jupiter.js`) fået knappen "Læs Galileis bog ›", og citatet `galileiJupiter` har den samme.
+
+**Supernovaen (jeres fund 25. december 2026):** "den stjerne der eksploderer ikke er ligeså flot som solen". **Jeres go samme dag: "lav det først".** [Prompten](../prompt-supernova-stjerne.md).
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).
