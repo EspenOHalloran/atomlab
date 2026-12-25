@@ -136,6 +136,8 @@ function rydTimere() {
   }
 }
 const lysBrænder = () => bord.lysFlamme.brænder();
+// Er lyset slukket, ved at gå ud eller ved at blive pustet på? (lysBrænder er sand, til flammen er helt væk)
+const lysGårUd = () => { const m = bord.lysFlamme.mål(); return m.lys < 1 || m.bøj > 0; };
 const brænderBrænder = () => bord.brænderFlamme.brænder();
 
 export function lav() {
@@ -434,9 +436,10 @@ function røgIgen() {
   });
 }
 
-// Lyset bliver pustet ud (med lyd og et vindstød)
+// Lyset bliver pustet ud (med lyd og et vindstød). Ikke når flammen er løbet ned gennem røgen (trin 1 er klaret): Et ur
+// fra før (PUST_EFTER) kan være sat endnu, når man trykker "Næste ›" tidligt, og så gik lyset ud under Så
 function blæsUd() {
-  if (!lysBrænder()) return;
+  if (!lysBrænder() || hændelse === 'gennemRøgen') return;
   sluk('pust');
 }
 
@@ -1023,7 +1026,7 @@ function trinStart(id, opsæt, hvilken = 'lys') {
     løber = null;
     løberFlamme.straks({ lys: 0 });
     hændelse = null;
-    if (!lysBrænder()) bord.lysFlamme.straks({ lys: 1, bøj: 0 });
+    if (lysGårUd()) bord.lysFlamme.straks({ lys: 1, bøj: 0 }); // (også midt i et pust, ellers gik det ud i det nye trin)
     opsæt();
   };
   if (scene !== 'bord' && id !== 'atomer') {
