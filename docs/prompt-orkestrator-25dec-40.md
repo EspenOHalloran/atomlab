@@ -1,5 +1,7 @@
 # Prompt: Orkestrator (40)
 
+**Afløst af [prompten til (41)](prompt-orkestrator-25dec-41.md), som er den nyeste.**
+
 *Forberedt af orkestrator (39), session_01VDmQuBea8uYePQkj8n9AvN (startet af brugeren, led 1 af 8), 25. december 2026 kl. ca. 09.45 dansk tid. **Model: Opus. Effort: medium.** Startes af (39) ved ca. 250.000 tokens. Den næste er led 2 af 8.*
 
 Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Kun ved behov: "Morgenlisten" og "Nyt siden (39) begyndte" i [prompten til (39)](prompt-orkestrator-24dec-39.md).
