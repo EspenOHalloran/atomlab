@@ -29,7 +29,7 @@ Det ældre (B1, B2, T1-T3, W2, "To steder" og bænken fra Blender, nr. 69) står
 
 ## Næste
 *Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
-**Låsen L2b** (laboratoriet, opsamlingen, og turen kommer frem for alle): Planen og [skitsen](../blender-proeve/laasen-skitse-3.jpg) er lavet 25. december 2026 og venter på svar fra orkestratoren. Intet i programmet er ændret endnu. Fortsæt på grenen `claude/laasen-l2b` med [prompten til del 2](../prompt-kvantecomputer-laasen-2b2.md). Opus, effort høj, ny session. Orkestratoren tager anmodningen om `www.nsa.gov`.
+**Låsen L2b:** Laboratoriet "Byg din egen lås" er bygget og testet 25. december 2026 på grenen `claude/laasen-l2b` ([ark](../blender-proeve/laasen-egen.jpg)). **Det er ikke merget** og ses kun med `?laas#kvante`. Planen er valgt af orkestratoren 25. december 2026, kan ændres af jer. Næste er opsamlingen, ordene, links og turen frem for alle: [prompten til del 3](../prompt-kvantecomputer-laasen-2b3.md), samme gren, Opus, effort høj, ny session.
 **Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).

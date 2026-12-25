@@ -75,6 +75,8 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
       const n = new THREE.InstancedMesh(m.geometry, mat, HØJST);
       n.castShadow = n.receiveShadow = true;
       n.frustumCulled = false;
+      m.updateMatrix(); // (filens former har deres egen skala)
+      n.userData.lokal = m.matrix.clone();
       brikker.add(n);
       return n;
     });
@@ -120,6 +122,7 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
   regn();
 
   const o = new THREE.Object3D();
+  const m4 = new THREE.Matrix4();
   const hjørner = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
   const v = new THREE.Vector3();
   function stil() {
@@ -130,7 +133,7 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
     D.bøjle.rotation.y = 2.2 * å;
 
     // Blokkene hopper lidt, når primtallene kommer frem igen
-    const [x, z, st] = smal ? [1.27, 0.2, 0.66] : [2.15, 0.5, 1];
+    const [x, z, st] = smal ? [1.27, 0.2, 0.66] : [2.3, 0.5, 1];
     const frem = fase === 'nøgle' || fase === 'fundet' ? klem((t() - HVOR[fase].lås - 0.45) / 0.6) : 0;
     [D.blokA, D.blokB].forEach((b, i) => {
       b.position.set(i ? x : -x, 0.28 * Math.sin(Math.PI * frem) * (1 - 0.4 * frem), z);
@@ -150,7 +153,7 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
       o.position.set((i - (antal - 1) / 2) * BRIK_DX, BRIK_Y, sz);
       o.rotation.x = -Math.PI * u;
       o.updateMatrix();
-      for (const n of net) n.setMatrixAt(i, o.matrix);
+      for (const n of net) n.setMatrixAt(i, m4.multiplyMatrices(o.matrix, n.userData.lokal));
       for (const [bag, k] of [[0, i], [1, i + HØJST]]) hjørner.forEach(([a, b], h) => {
         v.set(a * 0.16, (bag ? -b : b) * 0.16, bag ? -FLADE : FLADE).applyMatrix4(o.matrix);
         plads.set([v.x, v.y, v.z], (k * 4 + h) * 3);
@@ -171,7 +174,7 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
 
     // Lyset i rillen: løber rundt, slukker, når starttallet ikke dur, og blinker, når det gør
     const rundt = fase === 'tæller' ? blød(klem(s / længde())) : fase === 'forkert' || fase === 'fundet' || (fase === 'åbnet' && måde === 'rytme') ? 1 : 0;
-    const styrke = fase === 'forkert' ? 1 - del(s, 0.2, 1.1) : fase === 'fundet' && !ROLIG ? 0.75 + 0.65 * Math.abs(Math.cos(t() * 5.6)) * (1 - del(t(), 1.1, 1.8)) : 0.8;
+    const styrke = fase === 'forkert' ? 1 - del(s, 0.2, 1.1) : fase === 'fundet' && !ROLIG ? 0.75 + 0.65 * Math.abs(Math.cos(t() * 5.6)) * (1 - del(t(), 1.1, 1.8)) - 0.25 * del(t(), 1.1, 2.4) : fase === 'åbnet' ? 0.5 : 0.8;
     krans.egen(rundt, styrke);
     // Gnisten: først i spidsen af lyset, så ved låsen, når den springer op
     if (fase === 'tæller') {
@@ -236,7 +239,7 @@ export function lavEgen({ gruppe, D, krans, gnist, stilLås, stårPå, sætPlet,
     kører: () => varer() > 0,
     // Det, skiltet og panelet viser
     nu: () => ({ p, q, n: l.lås.n, besked, fase, måde, vis: vis(), forsøg: forsøg[nr], næste: forsøg[nr + 1]?.start ?? null, talt: talt() }),
-    udsnit: () => (smal ? { mål: [0, 1.42, 0.6], kasse: [1.95, 2.0] } : { mål: [0, 1.5, 0.3], kasse: [2.85, 1.85] }),
+    udsnit: () => (smal ? { mål: [0, 1.32, 0.6], kasse: [1.95, 2.08] } : { mål: [0, 1.45, 0.3], kasse: [2.85, 1.88] }),
     testAdgang: () => ({ fase, p, q, n: l.lås.n, besked, tal: [...tal], måde, vis: vis(), nr, start: forsøg[nr].start, talt: talt(), vendt: [...besked].map((_, i) => vendt(i)), lukket: lukket(), nøgle: D.nøgle.visible, stativ: D.stativ.visible }),
   };
 }

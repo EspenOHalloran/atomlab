@@ -125,7 +125,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     $('kvlQ').textContent = e.vis ? e.q : '?';
     const felt = $('kvlBesked');
     if (felt.value !== e.besked) felt.value = e.besked;
-    felt.classList.toggle('gemt', !e.vis);
+    felt.classList.toggle('gemt', e.fase !== 'åben' && e.fase !== 'åbnet'); // (til brikkerne er vendt tilbage)
     $('kvlFind').disabled = !scene.klar() || e.fase !== 'låst';
   }
   function nyEgen(ny) {
@@ -226,6 +226,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     if (måde === 'rytme') return scene.erÅben() ? [['rekord', 'krans', 'under']] : [];
     if (måde === 'hjul') return antal < 2 ? [['hjul', 'hjul', 'over']] : [];
     const f = scene.fase();
+    if (måde === 'egen') return f === 'nøgle' ? [['nøgle', 'nøgle', 'under']] : [];
     if (måde === 'skift') return f === 'gammel' ? [['gammel', 'gammel', 'under'], ['ny', 'ny', 'under']] : f === 'år' ? [['kopi', 'kopi', 'under']] : [];
     if (f === 'hent') return [['tegning', 'tegning', 'over'], ['lås', 'lås', 'under']];
     if (f === 'fast' || f === 'trækker') return [['fast', 'lås', 'under']];

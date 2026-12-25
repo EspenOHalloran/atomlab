@@ -167,13 +167,13 @@ tjek('trin 5: hylden ses først, når kassen er sendt, årene går med nat og da
   gæt5.fase === 'gammel' && gæt5.kopier === 9 && !gæt5.hylde && gæt5.knap === 'Skift låsen' && !midt.hylde && !midt.knap && skiftet.fase === 'skiftet' && !skiftet.hylde && skiftet.knap === 'Send kassen' && år.fase === 'år' && år.hylde && !år.åbne && nat.farve !== gæt5.farve
   && op5.fase === 'springer' && op5.åbne > 0 && op5.åbne < 5 && slut5.fase === 'åbne' && slut5.åbne === 5 && !slut5.knap && slut5.farve === gæt5.farve && /farten er ikke grunden/.test(svar5), JSON.stringify({ gæt5, midt, skiftet, år, nat, op5, slut5, svar5 }));
 
-// Turen slutter, og de tre knapper og Forfra virker i laboratoriet
+// Turen slutter ved ens egen lås, og de fem andre knapper og Forfra virker i laboratoriet
 await p.click(NÆSTE);
 await fase(p, 'slut');
-await p.locator('#kvante .fl-vej', { hasText: 'Leg frit med låsen' }).click();
+await p.locator('#kvante .fl-vej', { hasText: 'Byg din egen lås' }).click();
 await p.waitForFunction(() => !atomlabTest.kvante.forløb.kører(), null, { timeout: 20000, polling: 100 });
-const lab = {};
-for (const m of ['hjul', 'gange', 'kasse']) {
+const lab = { slut: (await stand(p)).måde };
+for (const m of ['hjul', 'gange', 'rytme', 'skift', 'kasse']) {
   await p.click(`[data-kvl-maade="${m}"]`);
   await p.click('#kvlGør');
   await spol(p, 3);
@@ -182,8 +182,8 @@ for (const m of ['hjul', 'gange', 'kasse']) {
   await p.click('#kvlForfra');
   lab[`${m}Forfra`] = await stand(p);
 }
-tjek('laboratoriet: de tre knapper viser hver sin måde, knappen gør det næste, og Forfra begynder igen',
-  lab.hjul.sidste === 3 && lab.hjulForfra.sidste === 2 && lab.hjulForfra.antal === 1 && lab.gange.låsTal === '143' && lab.efterGange && lab.gangeForfra.låsTal === '?' && lab.kasse.fase === 'lukket' && lab.kasseForfra.fase === 'hent' && lab.kasseForfra.trin === null, JSON.stringify(lab));
+tjek('laboratoriet: turen slutter ved "Din lås", de fem andre knapper viser hver sin måde, knappen gør det næste, og Forfra begynder igen',
+  lab.slut === 'egen' && lab.rytme.låsTal === '21' && lab.rytme.knap === 'Næste tal' && lab.skift.fase === 'skiftet' && lab.skiftForfra.fase === 'gammel' && lab.hjul.sidste === 3 && lab.hjulForfra.sidste === 2 && lab.hjulForfra.antal === 1 && lab.gange.låsTal === '143' && lab.efterGange && lab.gangeForfra.låsTal === '?' && lab.kasse.fase === 'lukket' && lab.kasseForfra.fase === 'hent' && lab.kasseForfra.trin === null, JSON.stringify(lab));
 
 // Til bænken og tilbage, og et skærmskift midt i et træk
 await p.click('[data-kv-scene="baenk"]');
