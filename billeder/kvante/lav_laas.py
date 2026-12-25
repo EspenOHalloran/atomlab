@@ -1,7 +1,8 @@
 """Låsen i Kvantefysiks forløb 5 "Låsen, alle kan smække" (docs/drejebog-kvantecomputer.md afsnit 4 og 6): kassen med låg, hængelåsen i to dele,
-nøglen, de to blokke, primtalshjulet og bordet. Alt er lavet her. Træet og rummet er Ørsteds bords (billeder/strom/).
+nøglen, de to blokke, primtalshjulet og bordet, og til trin 4 og 5: kransen med lamperne, hylden og den nye lås. Alt er lavet her. Træet og rummet er Ørsteds bords (billeder/strom/).
 
   <mappe>/bl/bin/python billeder/kvante/lav_laas.py skitse <mappe> [--hurtig]   tre vinkler (til godkendelse)
+  <mappe>/bl/bin/python billeder/kvante/lav_laas.py skitse2 <mappe> [--hurtig]  kransen, den nye lås og hylden
   <mappe>/bl/bin/python billeder/kvante/lav_laas.py lys model                    laas-lys.webp og laas.glb (og de små til tablet)
 
 (Blender: python3 -m venv <mappe>/bl && <mappe>/bl/bin/pip install bpy==5.3.1 OpenEXR pillow)
@@ -11,6 +12,8 @@ er løse dele, som koden flytter. Hver del har sit eget nulpunkt:
   kasse_*   midt under bunden          laag_*   hængslet bagest (y 0 er kroppens overkant)
   laas_*    midt i låsens krop         boejle   midt i det lange ben, ved kroppens overkant
   noegle    spidsen, skaftet langs +z  blok_*   midt under bunden   hjul_fod*  midt under bunden   hjul_*  midt i akslen
+  krans_*   midt under foden           lampe_*  midt i lampen, bagsiden mod kransen (z 0)
+  hylde_*   midt under bunden          nylaas_*  som laas_* (samme bøjle)
 """
 import math
 import os
@@ -286,6 +289,108 @@ def lav_hjul(O, lak_, metal_):
     O['hjul_fod_metal'] = m.mesh('hjul_fod_metal', metal_)
 
 
+KRANS_R, KRANS_Y = 1.2, 1.88  # lysenes ring: radius og midtens højde over bordet
+KRANS_PLADE = KRANS_Y - 0.80  # her står låsen 21 inde i ringen
+LAMPE_R = 0.245
+
+
+def lav_krans(O, lak_, metal_):
+    """Ringen på højkant med en rille til lyset, foden og den lille plade til låsen. Lamperne er løse (seks ens)."""
+    l, m = Form(), Form()
+    l.kasse((1.55, 0.15, 0.95), (0, 0.075, 0), fas=0.04, trin=3, delt=(4, 1, 3), tone=VALNOED)
+    l.kasse((1.30, 0.06, 0.74), (0, 0.18, 0), fas=0.02, trin=2, delt=(4, 1, 3), tone=VALNOED)
+    R, y = KRANS_R, KRANS_Y
+    # Ringen: to runde lister med en mørk rille imellem, hvor lyset løber (lyset er i koden)
+    m.drejet([(R - 0.10, -0.05), (R + 0.10, -0.05), (R + 0.115, -0.03), (R + 0.115, 0.035), (R + 0.10, 0.052), (R + 0.055, 0.052), (R + 0.045, 0.04), (R + 0.045, 0.012)], 96, (0, y, 0), 'z', GULD)
+    m.drejet([(R - 0.045, 0.012), (R - 0.045, 0.04), (R - 0.055, 0.052), (R - 0.10, 0.052), (R - 0.115, 0.035), (R - 0.115, -0.03), (R - 0.10, -0.05)], 96, (0, y, 0), 'z', GULD)
+    l.drejet([(R + 0.046, 0.013), (R - 0.046, 0.013)], 96, (0, y, 0), 'z', MOERK)
+    # Søjlen: drejet messing op til ringen, og en stang bag den nederste lampe op til pladen
+    b = y - R
+    m.drejet(rund([(0, 0.20), (0.24, 0.20), (0.24, 0.235, 0.015), (0.15, 0.27, 0.02), (0.075, 0.33, 0.02), (0.065, b - 0.20, 0.02), (0.11, b - 0.15, 0.03), (0.11, b - 0.10, 0.03), (0.06, b - 0.06), (0, b - 0.06)]), 28, (0, 0, -0.02), 'y', GULD)
+    rør(m, [(0, b - 0.10, -0.02), (0, b + 0.02, -0.075), (0, b + 0.12, -0.085), (0, KRANS_PLADE - 0.10, -0.07), (0, KRANS_PLADE - 0.02, 0)], 0.045, 12, GULD)
+    m.kasse((1.02, 0.045, 0.46), (0, KRANS_PLADE - 0.0225, 0), fas=0.014, trin=2, delt=(3, 1, 1), tone=LYS_GULD)
+    for s in (1, -1):  # to buede arme fra pladen ud til ringen
+        x = math.sqrt((R - 0.10) ** 2 - 0.62 ** 2)
+        rør(m, [(s * 0.42, KRANS_PLADE - 0.03, -0.03), (s * 0.62, KRANS_PLADE - 0.06, -0.04), (s * (x - 0.10), y - 0.68, -0.03), (s * (x + 0.02), y - 0.60, -0.01)], 0.026, 10, GULD)
+    O['krans_lak'] = l.mesh('krans_lak', lak_)
+    O['krans_metal'] = m.mesh('krans_metal', metal_)
+    # Lampen: en riflet messingfatning med en hvælvet, mat rude
+    k, g = Form(), Form()
+    r = LAMPE_R
+    k.drejet(rund([(0, 0.0), (r - 0.03, 0.0), (r - 0.01, 0.02, 0.01), (r - 0.01, 0.05), (r + 0.02, 0.06, 0.01), (r + 0.02, 0.145, 0.015), (r - 0.012, 0.165, 0.012), (r - 0.035, 0.145, 0.01), (r - 0.035, 0.11)]), 40, (0, 0, 0), 'z', LYS_GULD)
+    q = r - 0.036
+    g.drejet([(q, 0.125)] + [(q * math.cos(a), 0.125 + 0.055 * math.sin(a)) for a in np.linspace(0.3, math.pi / 2 - 0.25, 4)] + [(0, 0.18)], 32, (0, 0, 0), 'z', (1, 1, 1))
+    O['lampe_metal'] = k.mesh('lampe_metal', metal_)
+    O['lampe_glas'] = g.mesh('lampe_glas', lak_)
+
+
+HYLDE = (3.95, 0.95)  # hyldens indre bredde og dybde
+HYLDER = (0.22, 1.52)  # højden af de to hylder, kasserne står på
+HYLDE_TOP = 2.86
+
+
+def lav_hylde(O, lak_, metal_):
+    """En reol af valnød med to hylder til tre kasser hver. Kanterne har en messingliste."""
+    l, m = Form(), Form()
+    B, D = HYLDE
+    t = 0.09
+    for s in (1, -1):
+        l.kasse((t, HYLDE_TOP, D), (s * (B + t) / 2, HYLDE_TOP / 2, 0), fas=0.02, trin=2, delt=(1, 6, 2), tone=VALNOED)
+        m.kasse((0.05, HYLDE_TOP - 0.16, 0.02), (s * (B + t) / 2, HYLDE_TOP / 2, D / 2 + 0.008), fas=0.006, trin=1, tone=GULD)
+    for y in HYLDER:
+        l.kasse((B, t, D - 0.03), (0, y - t / 2, 0), fas=0.012, trin=1, delt=(8, 1, 3), tone=VALNOED)
+        m.kasse((B - 0.02, 0.05, 0.02), (0, y - t / 2, D / 2 - 0.008), fas=0.006, trin=1, delt=(6, 1, 1), tone=GULD)
+        for s in (1, -1):  # små knægte under hylden
+            m.plade([(0, 0), (0, -0.22), (0.03, -0.22), (0.22, -0.03), (0.22, 0)], 0.03, (0, 0, 0), GULD, 0.006, lav=lambda a, b, c, s=s, y=y: (s * (B / 2 - 0.05), y - t + b, D / 2 - 0.30 + a))
+    l.kasse((B + 0.30, 0.12, D + 0.12), (0, HYLDE_TOP + 0.05, 0), fas=0.03, trin=3, delt=(8, 1, 3), tone=VALNOED)
+    l.kasse((B + 0.24, 0.13, D + 0.06), (0, 0.065, 0), fas=0.03, trin=2, delt=(8, 1, 3), tone=VALNOED)
+    l.kasse((B, HYLDE_TOP, 0.05), (0, HYLDE_TOP / 2, -D / 2 + 0.03), fas=0, delt=(8, 6, 1), tone=tuple(0.55 * q for q in VALNOED))
+    # Et tomt skilt øverst (teksten er i koden)
+    m.kasse((1.10, 0.24, 0.03), (0, HYLDE_TOP + 0.05, D / 2 + 0.075), fas=0.012, trin=2, tone=LYS_GULD)
+    l.kasse((1.02, 0.17, 0.012), (0, HYLDE_TOP + 0.05, D / 2 + 0.092), fas=0.004, trin=1, tone=MOERK)
+    O['hylde_lak'] = l.mesh('hylde_lak', lak_)
+    O['hylde_metal'] = m.mesh('hylde_metal', metal_)
+
+
+GROEN = (0.012, 0.215, 0.185)
+GITTER = ((0.150, 0.030), (0.050, 0.140))  # det skæve gitter på forsiden: de to skridt
+
+
+def lav_nylaas(O, lak_, metal_):
+    """Den nye lås: et skjold af grøn lak og stål med et gitter af punkter i stedet for et tal. Samme bøjle og samme nulpunkt som den gamle."""
+    l, m = Form(), Form()
+    h = LD / 2
+    # Skjoldet: lige foroven (bøjlens kraver), bredest øverst og spidst forneden
+    p = [(0.44, 0.46), (-0.44, 0.46)]
+    kurve = [(-0.545, 0.36), (-0.56, 0.12), (-0.50, -0.14), (-0.35, -0.37), (-0.14, -0.53), (0.0, -0.585)]
+    p += kurve + [(-x, y) for x, y in kurve[-2::-1]]
+    # (rundet ved at skære hjørnerne to gange)
+    for _ in range(2 if F.DETALJE == 1 else 1):
+        n = len(p)
+        p = [q for i in range(n) for q in ((0.8 * p[i][0] + 0.2 * p[(i + 1) % n][0], 0.8 * p[i][1] + 0.2 * p[(i + 1) % n][1]), (0.2 * p[i][0] + 0.8 * p[(i + 1) % n][0], 0.2 * p[i][1] + 0.8 * p[(i + 1) % n][1]))]
+    loft(l, p, [(0.10, -h), (0.045, -h + 0.018), (0.012, -h + 0.055), (0, -h + 0.11), (0, h - 0.11), (0.012, h - 0.055), (0.045, h - 0.018), (0.075, h)], tone=GROEN)
+    # Stålkanten rundt om skjoldet og rammen om gitteret
+    loft(m, p, [(-0.004, -0.045), (-0.022, -0.03), (-0.022, 0.03), (-0.004, 0.045)], tone=KOLD, låg=(False, False))
+    om = [(x * 0.74, y * 0.74 + 0.035) for x, y in p]
+    loft(m, om, [(0.0, h - 0.01), (0.0, h + 0.022), (0.012, h + 0.032), (0.030, h + 0.032), (0.042, h + 0.022), (0.042, h - 0.002)], tone=KOLD, låg=(False, False))
+    loft(l, om, [(0.036, h - 0.004), (0.036, h + 0.004)], tone=MOERK, låg=(False, True))
+    # Gitteret: punkter af messing, der sidder i et skævt mønster, inden for rammen
+    def inde(x, y, luft=0.10):
+        q = np.array(om)
+        a, b = q, np.roll(q, -1, 0)
+        d = b - a
+        return min((d[:, 0] * (y - a[:, 1]) - d[:, 1] * (x - a[:, 0])) / np.linalg.norm(d, axis=1)) > luft
+    (ax, ay), (bx, by) = GITTER
+    punkter = [(i * ax + j * bx - 0.02, i * ay + j * by + 0.06) for i in range(-6, 7) for j in range(-6, 7)]
+    for x, y in (q for q in punkter if inde(*q)):
+        m.drejet([(0, h + 0.030), (0.020, h + 0.026), (0.030, h + 0.012), (0.031, h + 0.002)], 12, (x, y, 0), 'z', LYS_GULD)
+    for x in (-BEN, BEN):
+        m.drejet(rund([(0.080, -0.01), (0.122, -0.01), (0.122, 0.035, 0.012), (0.095, 0.05, 0.01), (0.080, 0.05)]), 26, (x, LH / 2, 0), 'y', KOLD)
+        l.drejet([(0.082, 0.045), (0, 0.045)], 20, (x, LH / 2, 0), 'y', (0.004, 0.004, 0.005))
+    O['nylaas_lak'] = l.mesh('nylaas_lak', lak_)
+    O['nylaas_metal'] = m.mesh('nylaas_metal', metal_)
+
+
 def lav_dele(træ=None):
     lak_, metal_ = lak('lak', 0.24), metal('metal', 0.22)
     O = {}
@@ -304,6 +409,9 @@ def lav_dele(træ=None):
     lav_noegle(O, metal_)
     lav_blokke(O, lak_, metal_)
     lav_hjul(O, lak_, metal_)
+    lav_krans(O, lak_, metal_)
+    lav_hylde(O, lak_, metal_)
+    lav_nylaas(O, lak_, metal_)
     return O
 
 
@@ -313,6 +421,7 @@ LAMPE = {'pos': (-4.6, 6.6, 3.4), 'mod': (0, 0.3, 0), 'vinkel': 0.62, 'r': 0.45,
 GRUPPER = (
     (('kasse_lak', 'kasse_metal'), -0.12), (('laag_lak', 'laag_metal'), None), (('laas_lak', 'laas_metal'), None), (('boejle',), None), (('noegle',), None),
     (('blok_a_lak', 'blok_a_metal'), 0), (('blok_b_lak', 'blok_b_metal'), 0), (('hjul_lak', 'hjul_metal'), None), (('hjul_fod_lak', 'hjul_fod_metal'), 0),
+    (('krans_lak', 'krans_metal'), 0), (('lampe_metal', 'lampe_glas'), None), (('hylde_lak', 'hylde_metal'), 0), (('nylaas_lak', 'nylaas_metal'), None),
 )
 
 
@@ -393,7 +502,11 @@ def tekst(navn, ord_, h, sted, farve, lys=0.0, vip=0.0):
     return o
 
 
-def del_skitse():
+def del_skitse2():
+    del_skitse(True)
+
+
+def del_skitse(ny=False):
     ud = next((a for a in sys.argv[1:] if os.path.isdir(a)), F.TMP)
     tom()
     O = lav_dele(træ_mat())
@@ -436,11 +549,40 @@ def del_skitse():
     KY = 0.12  # kassens fødder
     LS = 0.62
     på = (0, OESKEN[1] + KY - (LH / 2 + 0.30 + 0.98 * BEN - 0.074 - 0.04) * LS, OESKEN[2] - 0.2 + 0.04)
-    for navn, pos, mod, linse in (
+    NY = ('nylaas_lak', 'nylaas_metal')
+
+    def på_kasse(sted, sk, slags, åben=0.0, ls=LS):
+        """Kassen med låget på klem (0-1) og en lås i øskenen. Kopier, så den samme kasse kan stå flere steder."""
+        from mathutils import Matrix
+        ud_ = []
+        def kopi(navne, lokal):
+            for n in navne:
+                q = O[n].copy()
+                sc.collection.objects.link(q)
+                q.matrix_world = Matrix.Translation(P(*sted)) @ Matrix.Scale(sk, 4) @ lokal
+                q.hide_render = False
+                ud_.append(q)
+        kopi(KASSE, Matrix.Identity(4))
+        kopi(LAAG, Matrix.Translation(P(0, KH, -KD / 2)) @ Matrix.Rotation(-1.05 * åben, 4, 'X'))
+        y = OESKEN[1] - (0.93 + 0.2 * åben) * ls
+        krop = Matrix.Translation(P(0, y, OESKEN[2] + 0.04)) @ Matrix.Rotation(0.22 * åben, 4, 'Y') @ Matrix.Scale(ls, 4)
+        kopi(NY if slags == 'ny' else LAAS, krop)
+        kopi(('boejle',), krop @ Matrix.Translation(P(-BEN, LH / 2 + 0.2 * åben, 0)))
+        if åben:
+            bpy.ops.object.light_add(type='POINT', location=P(sted[0], sted[1] + 1.25 * sk, sted[2] + 0.1 * sk))
+            o = bpy.context.object
+            o.data.energy, o.data.color, o.data.shadow_soft_size = 14 * åben, (1.0, 0.62, 0.25), 0.15
+            ud_.append(o)
+        return ud_
+    for navn, pos, mod, linse in ((
+        ('4-krans', (0.0, 3.4, 8.6), (0.0, 1.72, 0.0), 40),
+        ('5-ny-laas', (1.2, 1.9, 5.2), (0.35, 0.92, 0.4), 42),
+        ('6-hylde', (0.0, 3.0, 8.4), (0.0, 1.48, -0.6), 42),
+    ) if ny else (
         ('1-aaben', (2.6, 3.5, 7.6), (0.15, 1.12, 0.1), 44),
         ('2-smaekket', (1.2, 1.75, 5.0), (0.05, 0.92, 0.4), 44),
         ('3-primtal', (0.0, 2.7, 8.3), (0.0, 0.85, 0.0), 40),
-    ):
+    )):
         ting = []
         for n in O:
             O[n].hide_render = n != 'bord'
@@ -458,6 +600,37 @@ def del_skitse():
             laas(på, LS)
             ting.append(tekst('t', '143', 0.20, (0, på[1] + 0.155 * LS, på[2] + 0.23 * LS), (1.0, 0.82, 0.45), 1.4))
             stil(('noegle',), (0.24, på[1] - 0.255 * LS - 0.03, 1.05), (0.0, 0.45, 0), 0.62)
+        elif navn[0] == '4':
+            stil(('krans_lak', 'krans_metal'), (0, 0, 0))
+            laas((0, KRANS_PLADE + LH / 2 * 0.86, 0), 0.86)
+            ting.append(tekst('t', '21', 0.27, (0, KRANS_PLADE + LH / 2 * 0.86 + 0.155 * 0.86, 0.23 * 0.86), (1.0, 0.82, 0.45), 1.4))
+            for i, tal in enumerate((2, 4, 8, 16, 11, 1)):
+                a = i * math.pi / 3
+                x, y = KRANS_R * math.sin(a), KRANS_Y + KRANS_R * math.cos(a)
+                for n in ('lampe_metal', 'lampe_glas'):
+                    q = O[n].copy()
+                    sc.collection.objects.link(q)
+                    q.location, q.hide_render = P(x, y, 0.045), False
+                    if n == 'lampe_glas':
+                        q.data = q.data.copy()
+                        q.data.materials[0] = Noder('tændt').lys((1.0, 0.60, 0.22, 1), 1.5)
+                    ting.append(q)
+                ting.append(tekst('t', str(tal), 0.26, (x, y, 0.235), (0.05, 0.02, 0.0)))
+            # Lyset i rillen
+            f_ = Form()
+            f_.drejet([(KRANS_R + 0.03, 0.02), (KRANS_R, 0.035), (KRANS_R - 0.03, 0.02)], 96, (0, KRANS_Y, 0), 'z')
+            ting.append(f_.mesh('lys', Noder('lys').lys((1.0, 0.55, 0.18, 1), 2.6)))
+            for n, x, tal in (('blok_a', -2.15, '3'), ('blok_b', 2.15, '7')):
+                stil((f'{n}_lak', f'{n}_metal'), (x, 0, 0.5))
+                ting.append(tekst('t', tal, 0.44, (x, 0.45, 0.5 + 0.262), (0.02, 0.03, 0.06)))
+        elif navn[0] == '5':
+            ting += på_kasse((0, KY, -0.2), 1.0, 'ny')
+            laas((1.85, LH / 2 * 0.72, 0.95), 0.72, 1.0, -0.35)
+        elif navn[0] == '6':
+            stil(('hylde_lak', 'hylde_metal'), (0, 0, -0.6))
+            for i in range(6):
+                nu = i == 4
+                ting += på_kasse(((i % 3 - 1) * 1.28, HYLDER[1 - i // 3] + 0.05, -0.58), 0.44, 'ny' if nu else 'gl', 0 if nu else (1, 0.55, 1, 1, 0, 0.8)[i], 0.86)
         else:
             stil(FOD, (-2.0, 0, 0.1))
             stil(HJUL, (-2.0, HJUL_Y, 0.1), (-VIP, 0, 0))
