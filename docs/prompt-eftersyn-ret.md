@@ -15,7 +15,7 @@
 **Særligt:** Bohr 12-14 har brugeren selv sagt ja til. Punkt 14 skal faktatjekkes, og den må ikke røbe hoppene. Tychos fund 3-5 rettes også i `docs/erfaringer/fakta-faelder-videnskabsfolk.md` og faktafilen. Huygens 1: følg forslaget (trin 4 slutter ved ANNULO).
 
 ## Færdige
-- [ ] Bohr
+- [x] Bohr (25. december 2026, alle 14)
 - [ ] Galilei
 - [ ] Huygens
 - [ ] Newton

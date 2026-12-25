@@ -50,6 +50,8 @@
 - En artikel med flere forfattere er først fri 70 år efter den sidste. EPR (1935) er ikke fri, selv om Einstein er med.
 - "Aftenen før Bohr døde, tegnede han Einsteins kasse på tavlen." Kun tavlen er set i en bog (Rovelli), ikke tidspunktet. Og sporvognen i København er Bohrs egen fortælling fra 1961: Skriv "Bohr fortalte", og skriv ikke året for turen, for kilderne siger både 1920 og 1923 (Bohr B8).
 - "Lyset fra et atom, der falder sammen, går fra rødt til violet." Kun hvis elektronen begynder langt ude (over ca. 6 Bohr-radier). Fra den normale størrelse er det usynligt hele vejen. Sig det i "Ærligt talt".
+- "Hydrogen giver fire streger." Fire, *vi kan se*. Der er mange flere, og de næste to (397 og 389 nm) kan lige anes med det blotte øje, så skriv heller ikke, at øjet slet ikke kan se de andre (Bohrs bog, rettet 24. december 2026).
+- "Kun Bohr vidste, at grundstof 72 lignede zirkonium." Kemikeren C.R. Bury skrev det i 1921. Og "venner hele livet": Bohr og Einstein mødtes først i 1920.
 *Marie Curie (drejebogen 24. december 2026). Kilderne står i [fakta-videnskabsfolk/curie.md](../fakta-videnskabsfolk/curie.md).*
 - "Radium slog hende ihjel." Lægen skrev, at strålingen "nok" var grunden, og målingen i 1995 peger mere på røntgenstrålerne fra krigen (*Nature* 377, s. 96). Skriv "en blodsygdom" og "nok".
 - "Hendes vogne undersøgte en million soldater." Hun skriver selv, at 1.100.000 undersøgelser er hele hærens i 1917-1918. Hun udstyrede 18 vogne.
