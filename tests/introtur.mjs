@@ -291,8 +291,9 @@ async function skjultFane() {
   await tilStart(side);
   await side.click('.intro-stor');
   await scene(side, 'flammen');
-  await side.evaluate(async () => { (await import('/js/introtur.js')).VENT.maks = 8; atomlabTest.introtur.næste(); window.skjul(true); });
-  await side.waitForTimeout(9000);
+  await side.evaluate(async () => { (await import('/js/introtur.js')).VENT.maks = 6; atomlabTest.introtur.næste(); });
+  await vent(side, () => atomlabTest.introtur.tilstand().del === 'liv' && (window.skjul(true), true)); // (DNA er ved at blive bygget, så ventetiden er begyndt)
+  await side.waitForTimeout(7000);
   const imens = await tilstand(side);
   await side.evaluate(() => window.skjul(false));
   tjek('en skjult fane springer ikke scenen over: turen venter og fortsætter, når den kan ses igen', imens.id === 'dna' && imens.fase === 'skifter' && await scene(side, 'dna'), JSON.stringify([imens, await tilstand(side)]));
