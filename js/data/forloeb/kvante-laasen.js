@@ -36,7 +36,7 @@ export const LÅSEN = {
       id: 'tilbage',
       spørg: 'Nu den anden vej. Du kender kun låsens tal, 391. Hvilke to primtal er det lavet af?',
       gør: 'Drej hjulet, og prøv primtallene ét ad gangen, til der ikke er noget til rest.',
-      så: 'Det var 17 og 23. At gange tog ét forsøg, men at finde tilbage tog syv. Rigtige låse kan have 617 cifre. Så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
+      så: 'At gange tog ét forsøg, men at finde 17 og 23 igen tager syv, når man begynder med 2. Rigtige låse kan have 617 cifre. Så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
       mereSpørg: 'Findes der ikke en genvej?',
       mere: 'Man har ledt i mange år. Rekorden er et tal med 270 cifre (september 2026). Men ingen har bevist, at der ikke findes en genvej.',
       ord: [],
