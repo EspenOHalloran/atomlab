@@ -96,3 +96,8 @@
 - **Mål oprydningen fra besøg til besøg** (`renderer.info.memory`), ikke fra før det første. Andre billeder (Jordens) hentes undervejs og ligner en læk, også fra første til andet besøg, når maskinen har travlt. En rigtig læk vokser hver gang, så testen prøver op til fire besøg.
 - **Guld i kode uden Blender** (introturens hylde, 24. december 2026): Rent metal er sort, når det ikke har noget at spejle, og så kan titlerne ikke læses. Halvt metal med guldfarven under gav både glans og tekst, der kan læses. Et lille rum med tre lysende flader (`PMREMGenerator.fromScene`) er nok at spejle.
 - **Mange materialer koster ventetid uden grafikkort:** `lavShadereFørst` tager ét materiale pr. billede i testbrowseren. Saml materialerne om få slags, lav hver slags én gang, og hold scenen skjult imens (24 s blev til 5-7 s).
+
+## Batteriet på et bord (25. december 2026)
+- **Lodret aluminium blev brunt, også med en kølig tone.** Halvt metal (`metalness` 0,45) med lys fra rummet og lidt `uSelv` gav lyst metal med det samme.
+- **Sæt et skilt ved den ting, det handler om:** "Afbryder: slukket" stod ved siden af pæren. Det var lettere at bytte om på tingene i modellen end at flytte skiltet, for kortet dækker den anden side.
+- **Skal to billeder sammenlignes med tal, så stil alt ens:** Nyt batteri og samme frø lige før. Ionernes lysstyrke svingede 15 op og ned, før de sad ens. Kører flere sider på én gang, kan et tal stadig være forkert, så tag det om alene.

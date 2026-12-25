@@ -121,6 +121,15 @@ BØGER = {
             's4': {'n': 7, 'udsnit': (347, 175, 1467, 1715)},
         },
     },
+    'curie': {
+        # La Radiologie et la Guerre (Paris 1921), planche IV over for s. 36: fotoet af en af de 18 røntgenvogne (det øverste af de
+        # to). BnF's eksemplar fra Gallica: Linjen "Source gallica.bnf.fr / Bibliothèque nationale de France" skal stå ved billedet
+        # (docs/fakta-videnskabsfolk/curie.md afsnit 9). Hentes i fuld størrelse (4267 px), så trykkets raster kan glattes ud
+        'arkiv': 'bnf-bpt6k6565193m',
+        'sider': {
+            'vogn': {'n': 52, 'stor': True, 'udsnit': (440, 1068, 3380, 3158), 'bredde': 900, 'maks': 125 * 1024},
+        },
+    },
 }
 
 
@@ -135,12 +144,12 @@ def hent(mappe, arkiv, n, stor=False, url=None, fil=None):
     return Image.open(sti).convert('RGB')
 
 
-def webp(billede):
-    """Den højeste kvalitet (i trin af 5), der holder filen under MAKS."""
+def webp(billede, maks=MAKS):
+    """Den højeste kvalitet (i trin af 5), der holder filen under maks."""
     for q in range(85, 30, -5):
         b = io.BytesIO()
         billede.save(b, 'WEBP', quality=q, method=6)
-        if b.tell() <= MAKS:
+        if b.tell() <= maks:
             return b.getvalue(), q
     raise SystemExit('Siden bliver for stor selv med kvalitet 35')
 
@@ -157,7 +166,7 @@ def lav(navn, mappe, ud):
             kilde = kilde.crop(s['udsnit'])
         b = s.get('bredde', BREDDE)
         h = round(kilde.height * b / kilde.width)
-        data, q = webp(kilde.resize((b, h), Image.LANCZOS))
+        data, q = webp(kilde.resize((b, h), Image.LANCZOS), s.get('maks', MAKS))
         sti = os.path.join(ud, f'{navn}-{side}.webp')
         with open(sti, 'wb') as f:
             f.write(data)

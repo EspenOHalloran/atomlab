@@ -247,6 +247,7 @@ async function åbnBog(id, { fortælling = false, fra = null } = {}) {
       if (o.id === 'vennen') return scenemodul.lavVen(felt, { rolig: ROLIG, tekster: tekster.VEN, påVidere: () => visOpslag(næsteEfter('vennen')) }); // Bohr og Einstein (Bohr B5)
       if (o.id === 'sedlerne') return scenemodul.lavSedler(felt, { rolig: ROLIG, tekster: tekster.SPIL, påVidere: () => visOpslag(næsteEfter('sedlerne')) }); // Bells spil (Bohr B6)
       if (o.id === 'skuret') return scenemodul.lavSkur(felt, { rolig: ROLIG, lav: LAV_KVALITET, tekster: tekster.SKUR, påVidere: () => visOpslag(næsteEfter('skuret')) }); // Curie C5
+      if (o.id === 'splinten') return scenemodul.lavSplint(felt, { rolig: ROLIG, lav: LAV_KVALITET, tekster: tekster.SPLINT, påVidere: () => visOpslag(næsteEfter('splinten')) }); // Curie C6
       const scene = scenemodul.lavFortælling(felt, { rolig: ROLIG, tekster: tekster.FRI, anagram: tekster.ANAGRAM, påIgen: () => { lyd.klik(); startFortælling(); } });
       // Uden for forløbet er opslaget et laboratorium
       queueMicrotask(() => { if (!kørerForløb() && bog?.scene() === scene) scene.fri(); });

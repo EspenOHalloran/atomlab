@@ -457,6 +457,10 @@
   - *Se efter:* Bliver han siddende og ser glassene komme, eller tror han, at det er gået i stå? Hakker det i mørket? Kan "Tænd lampen" og "Tilbage til hylden" læses? Kan alt i del 4 ses uden at rulle?
   - *Spørg bagefter:* Vidste de, at det var farligt? (Lidt: De vidste, det gav sår, men ikke, hvad mange år gør.) Blev det uhyggeligt?
   - *Godt nok:* Han siger selv noget om lyset, og han bliver ikke bange af del 4.
+- **Curies splint (Tab A11 og telefon, ca. 4 min):** *Status prøve. Se først [billedet](../curie/find-splinten.jpg).*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser. Tag Curies bog på hylden, og gå til side 5.
+  - *Hold øje med:* Forstår han, at ét billede ikke er nok? Er snorene nemme at trække i med fingeren? Er tre splinter én for meget?
+  - *Spørg:* Hvorfor skal man tage to billeder?
 - **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
   - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
   - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
