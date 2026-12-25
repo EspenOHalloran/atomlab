@@ -107,13 +107,14 @@ export const LIGE_HURTIGT = {
       spørg: 'Farten får satellittens ur til at gå langsommere. Men Jorden krummer rumtiden, så tiden går hurtigere højt oppe. Hvad betyder mest ved GPS?',
       // Med mærkets ord ("GPS, 20.200 km" på højdeskalaen, B20)
       gør: 'Træk satellitten op til GPS, og se, hvornår dens ur kommer foran.',
-      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km fejl om dagen. B20 (30. november
+      // Som Rumtid: +45 for højden, −7 for farten, i alt 38 milliontedele sekund. Ca. 10 km er fejlen i afstanden til
+      // satellitterne, ikke i stedet (docs/eftersyn-boeger/einstein.md, fund 1, jeres valg A 25. december 2026). B20 (30. november
       // 2026): hvorfor står i Så ("højden betyder mere end farten"), og tallene +45 og −7 står i scenen under tegningen.
       // Intet "Hvorfor …?" her: Med knappen blev bogens lærred 120 px højt på en telefon på højkant (testen opdagelser).
       // "Uden rettelse" med knappens ord i scenen. 4. december 2026 (Småting, "Dit gæt: …" foran svaret): "ca. 38
       // milliontedele sekund om dagen" er taget ud, for tallet står i scenen lige over (A1), og ellers blev lærredet
       // under 140 px på en telefon på højkant (testen opdagelser)
-      så: 'Satellittens ur går hurtigst, for højt oppe betyder højden mere end farten. Uden rettelse ville din GPS tage ca. 10 km fejl om dagen.',
+      så: 'Satellittens ur går hurtigst, for højt oppe betyder højden mere end farten. Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.',
       ord: ['rumtid'],
     },
   ],
