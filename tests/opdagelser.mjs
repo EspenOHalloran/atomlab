@@ -1368,19 +1368,27 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const drejet = (await S(() => atomlabTest.opdagelser.scene().tilstand().B)) === -10;
   tjek('stien i fortællingen: trin 1 og 2 starter uden gæt, scenen virker også under Så, forbi målet giver et vink, tæt på tæller, og gættet i trin 3 får sit eget svar',
     linse && halv.fase === 'gør' && /følge med Saturn/.test(svar) && invitation === 'Gæt, eller tryk Næste ›.' && /igen/.test(ringSvar) && legVidere && drejet, JSON.stringify({ start1, halv, svar, invitation, ringSvar, legVidere, drejet, forbi, helt }));
+  // Striben (ringens forreste halvdel og dens skygge) ligger over midten set nedefra (1655) og under den set ovenfra (oktober 1656, s. 18),
+  // og Divinis tegning lyser ved den vinkel, den er tegnet fra (ca. 23°)
+  const stribe = await O(async () => {
+    const { tegnSaturn } = await import('./js/bog/huygens.js');
+    const y = (B) => { let ud = null; const g = new Proxy({}, { get: (_, n) => (n === 'fillRect' ? (x, sy, b, h) => { ud = sy + h / 2; } : () => {}), set: () => true }); tegnSaturn(g, 0, 0, 100, B); return Math.round(ud); };
+    return [y(-5), y(0), y(5)];
+  });
+  tjek('Saturns stribe ligger på den forreste halvdel af ringen: over midten set nedefra (1655) og under den set ovenfra', stribe[0] < 0 && stribe[1] === 0 && stribe[2] > 0, JSON.stringify(stribe));
   await page.click('.forløb-linje .fl-næste');
-  // Trin 4 (H3): intet gæt, så bunkerne står der med det samme. Et forkert bogstav tæller ikke, ANNULO lægges på
-  // plads, og resten af sætningen flyver på plads, til alle 62 bogstaver er brugt
+  // Trin 4 (H3): intet gæt, så bunkerne står der med det samme. Et forkert bogstav tæller ikke, og trinet er
+  // færdigt, når ANNULO ligger der med "med en ring" under. Resten af sætningen må ikke vises (den er gåden på næste opslag)
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'annulo');
   await vent(page, () => document.querySelectorAll('#opdBog .ag-bunke').length === 17);
   const forkert = await S(() => atomlabTest.opdagelser.scene().bogstav('c'));
   const efterForkert = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), ag: atomlabTest.opdagelser.scene().tilstand().anagram, kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent, bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
   for (const b of 'annulo') await S((b) => atomlabTest.opdagelser.scene().bogstav(b), b);
   const annulo = await fase('så');
-  const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, ord: [...document.querySelectorAll('#opdBog .ag-ord')].map((o) => o.querySelector('.ag-latin').textContent).join(' '), så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
-  tjek('trin 4: 17 bunker i stedet for lærredet fra starten, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
+  const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, tekst: document.querySelector('#opdBog .ag-sætning')?.textContent, så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
+  tjek('trin 4: 17 bunker i stedet for lærredet fra starten, et forkert bogstav ryster bare, og trinet slutter ved ANNULO med 56 bogstaver tilbage, uden at vise resten af gådens svar',
     !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
-    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
+    && annulo && ag.tal === 56 && ag.fundet === 6 && ag.tekst === 'Annulomed en ring' && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
   const slut = await læsSlutBog(page);

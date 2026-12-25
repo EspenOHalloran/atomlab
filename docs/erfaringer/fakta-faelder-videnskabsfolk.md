@@ -17,7 +17,7 @@
 - "Huygens var 26, da han fandt Titan." Han var 25 (født 14. april 1629, Titan 25. marts 1655). Regn alderen ud fra begge datoer.
 - "Huygens' kikkert forstørrede 43 gange" eller "50 gange". Kilderne er uenige, og bogen giver kun længden (12 fod) og okularet (knap 3 tommer). Skriv "ca. 50 gange".
 - "Huygens fandt ud af, at ringen består af is og sten." Han troede, den var fast ("solidum ac permanentem", s. 48). Det var Maxwell (1859) og Keeler (1895).
-- "Anagrammet kom præcis ét år efter Titan" (s. 47: 25. marts 1656). Skriftet er dateret 5. marts 1656 (s. 2). En forfatter kan huske sin egen dato forkert: Læs titelbladet eller indledningen også (Fable E12).
+- "Anagrammet kom præcis ét år efter Titan" (s. 47: 25. marts 1656). Skriftet er dateret 5. marts 1656 (s. 2). Datoen i en gammel bog kan være forkert (husket forkert eller en trykfejl, skriv ikke hvilken): Læs titelbladet eller indledningen også (Fable E12).
 - "Saturn vipper, så ringen forsvinder." Ringen peger samme vej i rummet. Saturn og Jorden flytter sig om Solen (Saturn på 29½ år), så vi ser den fra en ny vinkel.
 - "Ringen hælder 27° mod ekliptika." 26,7° er mod Saturns egen bane. Mod ekliptika er det ca. 28° (regnet med IAU's pol).
 - "Huygens så ringen i 1656." Armene var væk fra 16. januar til efter 17. juni 1656 (ringen stod på kant) og kom igen 13. oktober (s. 16-17). Anagrammet blev udgivet, mens de var væk.
@@ -65,3 +65,6 @@
 - "O crassa ingenia står i forordet" (Wikipedia). Det står i Tychos brev til Pratensis foran i bogen (faksimilen 1901, billede n32). Læs citatet på siden, ikke i OCR'en, der er ubrugelig til kursiv med langt s.
 - "Faksimilen fra 1901 er fri, så skanningen er fri." Teksten og fotoene fra 1901 er frie, men Toronto-skanningen er fra 2009 og har ingen licens. Tjek altid skanningens dato og licens, ikke kun bogens år.
 - "Kobberstik fra 1586, Tycho var 40." Indskriften siger "ætatis suæ anno 40", altså "i sit 40. år". Skriv "omkring 40".
+- "Kl. 12" i en gammel bog er ikke altid midt på dagen. Huygens' "hora 12" (16. januar 1656) er midnat, for Saturn var under horisonten om dagen. Regn efter, om kloden var oppe, og skriv "om natten" (25. december 2026).
+- "Huygens' tal for Titan var 15 d 23 t 13 min" (Smithsonian Libraries, søgeresultat). Det er i forhold til Solen. I forhold til stjernerne fandt han 15 d 22 t 39 min (s. 30), og det er det, der skal holdes op mod 15 d 22 t 41 min i dag.
+- "Huygens så ringen ovenfra i 1655." Set fra Jorden så man den nedefra (ca. 7°) og først ovenfra i 1656. Regn vinklens fortegn ud, før en gammel tegning laves efter.
