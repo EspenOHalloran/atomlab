@@ -27,8 +27,8 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Spørgsmål til brugeren, ét ad gangen
 0. **Besvaret 25. december:** Skitsen af Batteriet skal i køen, og de andre Blender-forslag også.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
-2. **Einsteins kernesætning** (**stillet af (41) 25. december kl. 10.05, vent på svaret**, og stil ikke det næste før), anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
-3. **GPS,** anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
+2. **Besvaret 25. december: "ja, ret Einsteins sætning".** Sendt til hylde-sessionen, som tager den med i sin PR. Tjek, at den er med.
+3. **GPS** (**stillet af (41) 25. december, vent på svaret**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
 4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
 
 ## Version 1
