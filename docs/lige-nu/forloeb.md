@@ -19,7 +19,7 @@
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 
-**Næste for jer:** Prøv de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../ikke-afproevet.md)) og en af kemiens ture (nr. 27) "Prikker bliver til striber" (nr. 33) og en af turene i Liv (nr. 41), Rummet (nr. 43) og Bøgerne (nr. 45). Nr. 21 (fanen) afgør, om højre panel også skal starte foldet i andre dele. Rækkefølgen står i [køreplanen](../koereplan.md).
+**Næste for jer:** Prøv de tre ture og et gådekort (nr. 13 og 17 i [Ikke afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md)) og en af kemiens ture (nr. 27) "Prikker bliver til striber" (nr. 33) og en af turene i Liv (nr. 41), Rummet (nr. 43) og Bøgerne (nr. 45). Nr. 21 (fanen) afgør, om højre panel også skal starte foldet i andre dele. Rækkefølgen står i [køreplanen](../koereplan.md).
 
 **Status "prøvet 6. december 2026 på tabletten" (delvist):** **"Dit første atom"** virker. Trin 5 viste ikke H og He (sønnen gik i stå, [proeven-svar-2026-12.md](../proeven-svar-2026-12.md)), **rettet samme dag** (se ovenfor). Venter på en ny prøve af trin 5 (Ikke afprøvet). Ikke prøvet endnu: "næste dags" spørgsmål. Kernesætningen og de tre spørgsmål står i drejebogen (punkt 1 og 5).
 

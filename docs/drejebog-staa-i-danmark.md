@@ -1,6 +1,6 @@
 # Drejebog: "Stå i Danmark" (Årstiderne, B1)
 
-*Skrevet 24. december 2026 af Opus (xhigh). Spor: Solsystemet. **Status: Bygget 24. december 2026, både som turens sidste trin og som knap i laboratoriet (status prøve, nr. 79 i [Ikke afprøvet](ikke-afproevet.md)).** Koden står i [kode/staa-i-danmark.md](kode/staa-i-danmark.md).*
+*Skrevet 24. december 2026 af Opus (xhigh). Spor: Solsystemet. **Status: Bygget 24. december 2026, både som turens sidste trin og som knap i laboratoriet (status prøve, nr. 79 i [Ikke afprøvet](arkiv/ikke-afproevet-25-dec-2026.md)).** Koden står i [kode/staa-i-danmark.md](kode/staa-i-danmark.md).*
 
 *Ændret undervejs: To lysende biler ved siden af skyggen viser "næsten så lang som to biler". På telefoner bliver man stående tæt på barnet, for hele kuplen er for lille dér.*
 

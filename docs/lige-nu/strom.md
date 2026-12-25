@@ -2,7 +2,7 @@
 
 *Planen er [plan-strom.md](../plan-strom.md), drejebogen [drejebog-strom.md](../drejebog-strom.md), koden [kode/strom.md](../kode/strom.md).*
 
-**Senest lavet (bordet fra Blender for alle, 23. december 2026, status prøve, nr. 66 i [Ikke afprøvet](../ikke-afproevet.md)):** Jeres valg samme dag: "Brug Blender-bordet, det kører glat på Tab A11".
+**Senest lavet (bordet fra Blender for alle, 23. december 2026, status prøve, nr. 66 i [Ikke afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md)):** Jeres valg samme dag: "Brug Blender-bordet, det kører glat på Tab A11".
 - **Alle får det,** og elektromagneten har de samme former: batteri, afbryder, stativ og søm.
 - **Mens det hentes** (0,65 MB på tabletten), er bordet mørkt med "Henter bordet …", og så rejser tingene sig, mens lampen tænder. Kan det ikke hentes, eller tager det over 6 sekunder, kommer det gamle bord.
 - **Rettet:** Klemmerne er blanke, stængerne gyldne og bordets forkant lysere. Ture-kortet har fået et nyt billede.

@@ -20,4 +20,4 @@
 | Tablet 1340 × 800, 3 s / 12 s efter | 115 / 134 ms | 166 / 216 ms |
 | Kortet i grafikkortet | 0 | ca. 34 MB på pc, 8 MB på tablet |
 
-Testbrowseren regner hver pixel på processoren, så den siger ikke, hvordan det kører på et rigtigt grafikkort. Prikkerne blev før flyttet én for én i JavaScript (2.600 på pc) i hvert billede, og det er væk. **Tab A11 er ikke målt** (nr. 81 i [Ikke afprøvet](../ikke-afproevet.md)). Er den for tung: færre punkter i kuglen, så uden skallen med jern, og til sidst uden chokfronten.
+Testbrowseren regner hver pixel på processoren, så den siger ikke, hvordan det kører på et rigtigt grafikkort. Prikkerne blev før flyttet én for én i JavaScript (2.600 på pc) i hvert billede, og det er væk. **Tab A11 er ikke målt** (nr. 81 i [Ikke afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md)). Er den for tung: færre punkter i kuglen, så uden skallen med jern, og til sidst uden chokfronten.
