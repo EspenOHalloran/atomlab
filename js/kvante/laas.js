@@ -1,7 +1,7 @@
 // Låsens scene (Kvantefysik, forløb 5 "Låsen, alle kan smække"): bordet, kassen, hængelåsen, nøglen, de to blokke og primtalshjulet, og
 // hvordan de flytter sig. Formerne er fra Blender (laas-blender.js), eller enkle klodser, hvis filen mangler (?simpel). Tallene, tegningen,
 // lyspunkterne på vejen og gløden er i koden, for de skifter. Styringen, turen og teksterne står i js/kvante-laas.js og js/data/laas.js.
-// Scenen har tre måder: kassen (trin 1), blokkene (trin 2) og hjulet (trin 3).
+// Scenen har fire måder: kassen (trin 1), blokkene (trin 2), hjulet (trin 3) og rytmen (trin 4, kransen er i js/kvante/laas-krans.js).
 // På rejsen står kassen og kameraet stille, og bordet og lyspunkterne glider forbi. Det er den samme bevægelse, set fra kassen.
 import * as THREE from 'three';
 import { verden, ROLIG } from '../scene3d.js';
@@ -9,7 +9,8 @@ import { lyd } from '../lyd.js';
 import { glød } from '../kosmos/faelles.js';
 import { lavHentModel } from '../blender/hent.js';
 import { lavLampe } from './lampe.js';
-import { HJUL, FANG } from '../data/laas.js';
+import { lavKrans, KRANS } from './laas-krans.js';
+import { HJUL, FANG, RYTME } from '../data/laas.js';
 
 // Målene fra lav_laas.py
 const KASSE = { y: 0.12, z: -0.2, h: 1.25, d: 1.6 };
@@ -40,6 +41,7 @@ function lavSkrift(b, h, farve, px = 256) {
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
   const net = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, color: farve, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  net.userData.skrift = true;
   let før = null;
   return {
     net,
@@ -154,7 +156,8 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
 
   const tegning = lavTegning();
   const net = lavNet();
-  gruppe.add(tegning, net.gruppe);
+  const krans = lavKrans({ tal: RYTME, lavSkrift });
+  gruppe.add(tegning, net.gruppe, krans.gruppe);
 
   // Tallene: låsens lyser varmt, blokkenes og hjulets er trykt i mørkt
   const VARM = new THREE.Color(0.9, 0.74, 0.44);
@@ -183,18 +186,19 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   const sætPlet = (i, x, z, b, d) => { m4.makeScale(b, 1, d).setPosition(x, 0.006, z); pletter.setMatrixAt(i, m4); };
 
   // ---------- Formerne ----------
-  const klæd = (pynt) => { for (const [navn, former] of Object.entries(FORMER)) for (const f of former) pynt.sæt(f, D[navn]); };
+  const klæd = (pynt) => { for (const [navn, former] of Object.entries(FORMER)) for (const f of former) pynt.sæt(f, D[navn]); krans.klæd(pynt); };
   function simple() {
     const mat = new Map();
     const M = (f) => { if (!mat.has(f)) mat.set(f, new THREE.MeshStandardMaterial({ color: f, roughness: 0.45, metalness: f === GULD || f === STÅL ? 0.5 : 0 })); return mat.get(f); };
     const sæt = (navn, g, f) => { const n = new THREE.Mesh(g, M(f)); n.castShadow = navn !== 'bord'; n.receiveShadow = true; D[navn].add(n); };
     for (const [navn, liste] of Object.entries(KLODSER)) for (const [b, h, d, x, y, z, f] of liste) sæt(navn, new THREE.BoxGeometry(b, h, d).translate(x, y, z), f);
+    krans.simple((g, form, f) => { const n = new THREE.Mesh(form, M(f)); n.castShadow = n.receiveShadow = true; g.add(n); }, 0x4a2c18, GULD);
     sæt('hjul', new THREE.CylinderGeometry(RADIUS / Math.cos(FLADE / 2), RADIUS / Math.cos(FLADE / 2), 0.62, HJUL.length, 1).rotateY(FLADE / 2).rotateZ(Math.PI / 2), LYS_FLADE);
   }
   let harForm = false;
   const model = lavHentModel({
     hent: () => import('./laas-blender.js').then((m) => m.hentPynt()),
-    klæd: (p) => { for (const g of Object.values(D)) for (const n of [...g.children]) if (n.isMesh && n !== låsTal.net && !blokTal.some((s) => s.net === n)) n.removeFromParent(); klæd(p); harForm = true; },
+    klæd: (p) => { for (const g of [...Object.values(D), ...krans.lamper]) for (const n of [...g.children]) if (n.isMesh && !n.userData.skrift) n.removeFromParent(); klæd(p); harForm = true; },
     vis: () => vis(),
     gruppe, aktiv, tekst: 'Henter låsen …', navn: 'Låsen', gammel: SIMPEL,
   });
@@ -302,6 +306,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   const HJUL_PLADS = { bred: { hjul: [-2.05, 0.1], lås: [0.1, -0.3, 1.35], blok: [2.2, 0.5] }, smal: { hjul: [-1.02, -0.25], lås: [1.12, -0.45, 1.12], blok: [0.05, 1.7] } };
   const plads = () => (måde === 'gange' ? { hjul: null, lås: [0, -0.75, 1.35], blok: [0, 0.95] } : HJUL_PLADS[smal ? 'smal' : 'bred']);
   function stilBorde() {
+    if (måde === 'rytme') return stilKrans();
     const p = plads();
     D.bord.position.x = 0;
     const [lx, lz, ls] = p.lås;
@@ -328,6 +333,23 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     gnist.scale.setScalar(1.2 + 2.4 * (1 - puls));
   }
 
+  // Kransen (trin 4): låsen 21 står inde i ringen, og blokkene med nøglen står ved siden af (på en smal skærm mindre og tættere på)
+  function stilKrans() {
+    D.bord.position.x = 0;
+    const å = blød(åbnet);
+    const P = stårPå(0, 0, 0.86, å);
+    P.y += KRANS.plade;
+    stilLås({ pivot: P, s: 0.86, løft: å });
+    D.bøjle.rotation.y = 2.2 * å;
+    const [x, z, s] = smal ? [1.27, 0.35, 0.66] : [2.15, 0.5, 1];
+    [D.blokA, D.blokB].forEach((b, i) => { b.position.set(i ? x : -x, 0, z); b.scale.setScalar(s); sætPlet(3 + i, b.position.x, z, 1.5 * s, 1.05 * s); });
+    sætPlet(0, 0, 0, 2.3, 1.6);
+    for (const k of [1, 2, 5]) sætPlet(k, 0, 0, 0, 0);
+    gnist.position.set(0, KRANS.plade + 0.75, 0.4);
+    gnist.material.opacity = 0.7 * puls;
+    gnist.scale.setScalar(1.2 + 2.4 * (1 - puls));
+  }
+
   function stil() {
     if (måde === 'kasse') stilKasse();
     else stilBorde();
@@ -337,6 +359,9 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   function sætMåde(ny) {
     måde = ny;
     const kasse = ny === 'kasse', hjul = ny === 'hjul';
+    krans.gruppe.visible = ny === 'rytme';
+    krans.nulstil();
+    for (const b of [D.blokA, D.blokB]) b.scale.setScalar(1);
     for (const [navn, ja] of [['kasse', kasse], ['låg', kasse], ['nøgle', false], ['blokA', !kasse], ['blokB', !kasse], ['hjul', hjul], ['fod', hjul]]) D[navn].visible = ja;
     tegning.visible = kasse;
     net.sæt(0, 0);
@@ -355,6 +380,13 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
   }
 
   const kør = () => Boolean(EFTER[fase]);
+  // Hjulets eller kransens lås springer op
+  function åbnNu(dt) {
+    if (åbnet === 1) return;
+    if (!åbnet) { puls = 1; lyd.opdaget(); }
+    åbnet = Math.min(1, åbnet + dt / (ROLIG ? 0.2 : 0.7));
+    rør = true;
+  }
   return {
     gruppe,
     sætMåde,
@@ -381,7 +413,11 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
       if (måde === 'hjul') {
         const mangler = trin - vinkel;
         if (Math.abs(mangler) > 0.001) { vinkel += mangler * (1 - Math.exp(-dt / 0.07)); rør = true; } else vinkel = trin;
-        if (skalÅbne && Math.abs(mangler) < 0.06 && åbnet < 1) { if (!åbnet) { puls = 1; lyd.opdaget(); } åbnet = Math.min(1, åbnet + dt / (ROLIG ? 0.2 : 0.7)); rør = true; }
+        if (skalÅbne && Math.abs(mangler) < 0.06) åbnNu(dt);
+      }
+      if (måde === 'rytme') {
+        if (krans.opdater(dt)) rør = true;
+        if (krans.færdig()) åbnNu(dt);
       }
       if (puls > 0) puls = Math.max(0, puls - dt / 0.9);
       stil();
@@ -405,11 +441,16 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     flade: () => ((trin % HJUL.length) + HJUL.length) % HJUL.length,
     åbn() { skalÅbne = true; },
     erÅben: () => åbnet === 1,
-    kører: () => (måde === 'kasse' ? kør() : måde === 'gange' ? klikket && ganget < 1 : Math.abs(trin - vinkel) > 0.02 || (skalÅbne && åbnet < 1)),
+    // Kransen (trin 4): næste tal i rækken, og hvor mange der er kommet (7: 2 er kommet igen)
+    næste: () => krans.næste(),
+    tal: () => krans.tal(),
+    lukket: () => krans.lukket(),
+    kører: () => (måde === 'kasse' ? kør() : måde === 'gange' ? klikket && ganget < 1 : måde === 'rytme' ? krans.kører() || (krans.færdig() && åbnet < 1) : Math.abs(trin - vinkel) > 0.02 || (skalÅbne && åbnet < 1)),
     // Stedet for et mærke, eller det, man trækker i
     sted(navn, v) {
       if (navn === 'lås') return v.set(D.lås.position.x, D.lås.position.y - 0.46 * D.lås.scale.x, D.lås.position.z + 0.2);
       if (navn === 'låsTop') return v.set(D.lås.position.x, D.lås.position.y + 1.13 * D.lås.scale.x, D.lås.position.z);
+      if (navn === 'krans') return v.set(0, 0, smal ? 1.2 : 0.5);
       if (navn === 'tegning') return v.copy(tegning.position).add(v2.set(0, 0.5, 0));
       if (navn === 'kasse') return v.set(0, D.kasse.position.y - 0.1, 0.7);
       if (navn === 'nøgle') return v.copy(D.nøgle.position).add(v2.set(0, -0.12, 0.6));
@@ -421,11 +462,12 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     // Det, kameraet skal vise: midten og den halve bredde og højde, set lidt oppefra
     udsnit() {
       if (måde === 'gange') return { mål: [0, 0.92, 0.1], kasse: [2.05, 1.42] };
+      if (måde === 'rytme') return smal ? { mål: [0, 1.56, 0], kasse: [1.72, 1.84] } : { mål: [0, 1.66, 0], kasse: [2.75, 1.72] };
       if (måde === 'hjul') return smal ? { mål: [0.02, 0.8, 0.5], kasse: [1.98, 1.75] } : { mål: [0.1, 0.95, 0.1], kasse: [3.3, 1.42] };
       if (fase === 'hent' || fase === 'lægger') return { mål: [0, 1.35, 0.2], kasse: [2.7, 1.9] };
       if (fase === 'åbner' || fase === 'åbnet') return { mål: [0, 1.45, 0.1], kasse: [1.65, 1.75] };
       return { mål: [0, 0.95, 0.2], kasse: [1.62, 1.3] };
     },
-    testAdgang: () => ({ måde, fase, u, blokX: [...blokX], ganget, trin, vinkel, åbnet, smal, låsTal: låsTal.tekst(), klar: model.klar(), klædt: model.klædt(), lampe: lampe.tilstand(), bord: D.bord.position.x }),
+    testAdgang: () => ({ måde, fase, u, blokX: [...blokX], ganget, trin, vinkel, åbnet, smal, rytme: krans.tal(), lukket: krans.lukket(), låsTal: låsTal.tekst(), klar: model.klar(), klædt: model.klædt(), lampe: lampe.tilstand(), bord: D.bord.position.x }),
   };
 }

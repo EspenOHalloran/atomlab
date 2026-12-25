@@ -291,7 +291,7 @@ def lav_hjul(O, lak_, metal_):
 
 KRANS_R, KRANS_Y = 1.2, 1.88  # lysenes ring: radius og midtens højde over bordet
 KRANS_PLADE = KRANS_Y - 0.80  # her står låsen 21 inde i ringen
-LAMPE_R = 0.245
+LAMPE_R = 0.29
 
 
 def lav_krans(O, lak_, metal_):

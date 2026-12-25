@@ -1,4 +1,4 @@
-// Billeder af "Låsen, alle kan smække" (js/kvante/laas.js): turens trin 1-3 undervejs, samlet på ét ark (arket kræver Python med pillow).
+// Billeder af "Låsen, alle kan smække" (js/kvante/laas.js): turens trin 1-4 undervejs, samlet på ét ark (arket kræver Python med pillow).
 // Brug: node tests/vaerktoejer/kvante-laas.mjs [pc|tablet|hoejkant|telefon|lille] [ekstra til adressen, fx simpel] [kun disse, fx hjul-0,hjul-2]
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('kvante-laas');
@@ -40,6 +40,11 @@ await næste('tilbage'); await p.waitForTimeout(1500); await tag('hjul-0');
 for (let i = 0; i < 5; i++) { await tryk(); await spol(0.5); }
 await tag('hjul-1');
 await tryk(); await spol(1.6); await p.waitForTimeout(5500); await tag('hjul-2');
+await næste('rytme'); await p.waitForTimeout(1500); await tag('rytme-0');
+for (let i = 0; i < 4; i++) { await tryk(); await spol(0.6); }
+await tag('rytme-1');
+await tryk(); await spol(0.6); await tryk(); await spol(1.2); await tag('rytme-2');
+await spol(3.5); await p.waitForTimeout(5500); await tag('rytme-3');
 const kant = (v) => { const r = document.querySelector(v).getBoundingClientRect(); return [r.top, r.bottom, r.width].map(Math.round); };
 console.log(JSON.stringify({ ...(await p.evaluate(() => ({ ...atomlabTest.kvante.laas.tal(), ...atomlabTest.kvante.laas.scene() }))), vindue: await p.evaluate(kant, '#kvanteVindue'), rammer: await p.evaluate(() => atomlabTest.kvante.laas.rammer()), linje: await p.evaluate(kant, '#kvante .forløb-linje') }));
 await b.close();

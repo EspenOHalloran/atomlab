@@ -91,5 +91,20 @@
 - Rytmen: 2ᵏ mod 21 = 2, 4, 8, 16, 11, 1. 2ᵏ mod 15 = 2, 4, 8, 1 (rytme 4, giver 3 og 5). Med 2 som starttal er rytmen 12 for 35, 60 for 143 og 72 for 323.
 - Lille RSA (til laboratoriet): 61 · 53 = 3233, offentlig nøgle 17, hemmelig nøgle 2753. Tallet 65 bliver til 2790 og tilbage til 65.
 
-## 8. Slå op igen, før teksterne skrives
+## 8. Teksterne i trin 4 og 5 (L2a)
+*Slået op igen 25. december 2026. Teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer. Trin 4 er bygget, trin 5 er teksten, der skal bygges.*
+
+| Tekst | Kilde | |
+|---|---|---|
+| Trin 4: "2, 4, 8, 16, 11, 1", rytmen 6, "Tal nummer 3 er 8, og 8 − 1 = 7", 7 går op i 21, og 9 og 21 kan begge deles med 3. Låsen 143 har rytmen 60 | regnet (afsnit 7, `tests/kvante-laas.mjs`) | S |
+| Trin 4: "En stor nok kvantecomputer kunne finde den, fordi bølgerne til de forkerte rytmer slukker hinanden" | Wikipedia "Shor's algorithm" (afsnit 3) | RS |
+| Mærket: "Kvantecomputerens rekord: 21 (2012), og med hjælp" | Wikipedia "Integer factorization records": "The largest number reliably factored by Shor's algorithm […] is 21 which was factored in 2012" (Nature Photonics 6, 773). "Med hjælp": afsnit 3. Større tal er delt med andre metoder, men det meste af arbejdet lå på en almindelig computer | RS |
+| Trin 5: "En låst kasse kan gemmes, til nogen en dag kan åbne den" | blog.cloudflare.com, "2026 Radar Year in Review": "Traffic encrypted now can be recorded and decrypted later" | S |
+| Trin 5: "ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026" | samme: "73% of human HTTPS connections" (forbindelser, ikke personer) | S |
+| Trin 5: "Den bruges sammen med en gammel, så begge skal åbnes" | samme: X25519MLKEM768, "the connection stays secure as long as either holds" | S |
+| Trin 5: "et andet regnestykke, som ingen kender en genvej til" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure" | RS |
+
+- **Den grønne lås bliver siddende på hylden,** men ingen tekst må sige eller antyde, at den aldrig kan åbnes. Årene har intet tal, for ingen ved hvornår.
+
+## 9. Slå op igen, før resten af teksterne skrives
 NSA's egen side og hvad der siden er kommet frem (bed om www.nsa.gov), rekorden med Shor (21), rekorden for almindelige computere (270 cifre), Cloudflares tal, og om Falcon og HQC er færdige.

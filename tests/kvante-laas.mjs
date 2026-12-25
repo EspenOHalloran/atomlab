@@ -1,5 +1,5 @@
-// Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", trin 1-3, L1 i docs/drejebog-kvantecomputer.md, 25. december 2026):
-// regnestykkerne og teksterne i Node, at intet ses eller hentes uden ?laas, turens tre trin med rigtige tryk og rigtige træk i blokken og
+// Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", trin 1-4, L1 og L2a i docs/drejebog-kvantecomputer.md, 25. december 2026):
+// regnestykkerne og teksterne i Node, at intet ses eller hentes uden ?laas, turens fire trin med rigtige tryk og rigtige træk i blokken og
 // hjulet, et skærmskift midt i et træk, mærkerne inden for scenen på telefonen, "Næste ›" uden selv at gøre noget, og laboratoriet bagefter.
 import { chromium, ADRESSE, ARGS, sætningerI } from './hjaelp.mjs';
 import { readFileSync } from 'node:fs';
@@ -15,9 +15,14 @@ tjek('primtallene: hjulet har 2 til 37, 143 er 11 · 13, og 391 er 17 · 23 fund
   ens(L.HJUL, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]) && L.GANGE[0] * L.GANGE[1] === 143 && ens(L.findPrimtal(143), { p: 11, q: 13, antal: 5 })
   && ens(L.findPrimtal(L.LÅS_3), { p: 17, q: 23, antal: 7 }) && L.findPrimtal(8) === null && L.forsøgTekst(391, 7) === '391 : 7 = 55, og 6 til rest' && L.forsøgTekst(391, 17) === '391 = 17 · 23');
 const lille = L.lavLås(61, 53);
-tjek('rytmen (til L2): 6 for 21 og 4 for 15 med 2 som start, 12, 60 og 72 for 35, 143 og 323, og 21 åbnes med 2, men ikke med 4. Den lille lås: 65 bliver til 2790 og tilbage',
+tjek('rytmen: 6 for 21 og 4 for 15 med 2 som start, 12, 60 og 72 for 35, 143 og 323, og 21 åbnes med 2, men ikke med 4. Den lille lås: 65 bliver til 2790 og tilbage',
   ens(L.række(2, 21), [2, 4, 8, 16, 11, 1]) && ens([15, 35, 143, 323].map((n) => L.rytme(2, n)), [4, 12, 60, 72]) && ens(L.åbnMedRytme(2, 21), { p: 3, q: 7, halv: 3, tal: 8 }) && L.åbnMedRytme(4, 21) === null && L.rytme(3, 21) === 0
   && ens(lille, { lås: { n: 3233, e: 17 }, nøgle: { n: 3233, d: 2753 } }) && L.lås(65, lille.lås) === 2790 && L.åbn(2790, lille.nøgle) === 65);
+
+const regn = [1, 2, 3, 4, 5, 6, 7].map(L.rytmeTekst);
+tjek('trin 4: regnestykkerne på skiltet passer med rækken, og nøglen er 3 og 7 (tal nummer 3 er 8, og 8 − 1 = 7)',
+  ens(regn, ['Begynd med 2', '2 · 2 = 4', '4 · 2 = 8', '8 · 2 = 16', '16 · 2 = 32, og 32 − 21 = 11', '11 · 2 = 22, og 22 − 21 = 1', '1 · 2 = 2, og så forfra']) && ens(L.RYTME, [2, 4, 8, 16, 11, 1]) && L.rytme(2, 143) === 60
+  && L.rytmeSkilt(7, true, false).titel === 'Rytmen er 6' && L.rytmeSkilt(7, true, true).titel === '21 = 3 · 7' && L.rytmeSkilt(7, true, true).ekstra === 'Tal nummer 3 er 8, og 8 − 1 = 7', JSON.stringify(regn));
 
 // ---------- Teksterne ----------
 const paneler = Object.values(L.PANEL).map((x) => x.tekst);
@@ -28,7 +33,7 @@ const alt = JSON.stringify([LÅSEN, L.PANEL, L.KASSEN, L.MÆRKER]) + ærligt;
 const fælder = [/universet/i, /umulig/i, /kan ikke brydes/i, /kun en kvantecomputer/i, /al kryptering/i, /alle svar/i, /kvantekryptering/i].filter((f) => f.test(alt)).map(String);
 const tilbage = LÅSEN.trin[2];
 tjek('teksterne: korte og uden de kendte fælder, 617 cifre står med "offentligt kendt", og rekorden på 270 cifre har en dato',
-  !lange.length && !fælder.length && /617 cifre/.test(tilbage.så) && /mange millioner år/.test(tilbage.så) && /offentligt kendt/.test(tilbage.så) && /270 cifre \(september 2026\)/.test(tilbage.mere) && /billede/.test(ærligt), JSON.stringify({ lange, fælder }));
+  !lange.length && !fælder.length && /617 cifre/.test(tilbage.så) && /mange millioner år/.test(tilbage.så) && /offentligt kendt/.test(tilbage.så) && /270 cifre \(september 2026\)/.test(tilbage.mere) && /billede/.test(ærligt) && /stor nok kvantecomputer/.test(LÅSEN.trin[3].så) && /2012.*med hjælp/.test(L.MÆRKER.rekord), JSON.stringify({ lange, fælder }));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -120,6 +125,20 @@ tjek('trin 3: hjulet begynder på 2, et træk giver 3 og 5, 13 går ikke op, og 
   && nøgle.fundet === 17 && nøgle.antal === 7 && nøgle.åbnet === 1 && !nøgle.knap, JSON.stringify({ start3, trukket, tretten, skilt13, nøgle }));
 await fase(p, 'så');
 
+// Trin 4: seks tryk, til 2 kommer igen. Ringen røber ikke antallet fra starten
+await p.click(NÆSTE);
+await trin(p, 'rytme');
+await spol(p, 0.5);
+const krans = (s) => s.evaluate(() => { const l = atomlabTest.kvante.laas; const { rytme, lukket, åbnet, låsTal } = l.scene(); return { rytme, lukket, åbnet, låsTal, knap: l.tal().knap, skilt: document.getElementById('kvSkilt').textContent }; });
+const rækken = [await krans(p)];
+for (let i = 0; i < 6; i++) { await p.click(GØR); await spol(p, 0.6); rækken.push(await krans(p)); }
+await spol(p, 4);
+const ring = await krans(p);
+tjek('trin 4: 2 er fremme fra starten, seks tryk lukker ringen (ikke før), og rytmen 6 åbner låsen 21',
+  rækken[0].rytme === 1 && rækken[0].låsTal === '21' && !rækken[5].lukket && !rækken[5].åbnet && /11 · 2 = 22, og 22 − 21 = 1/.test(rækken[5].skilt) && rækken[6].lukket && !rækken[6].knap && /Rytmen er 6/.test(rækken[6].skilt)
+  && ring.åbnet === 1 && /21 = 3 · 7/.test(ring.skilt), JSON.stringify({ rækken, ring }));
+await fase(p, 'så');
+
 // Turen slutter, og de tre knapper og Forfra virker i laboratoriet
 await p.click(NÆSTE);
 await fase(p, 'slut');
@@ -165,7 +184,7 @@ const uenige = [];
 const set = new Set();
 const mærker = async (hvor) => { const r = await t.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); const v = document.getElementById('kvanteVindue').getBoundingClientRect(); return l.mærkeKasser().map((k) => ({ hvad: k.hvad, inde: k.left >= v.left && k.right <= v.right && k.top >= v.top && k.bottom <= v.bottom })); }); for (const m of r) { set.add(m.hvad); if (!m.inde) uenige.push(`${hvor}: ${m.hvad}`); } };
 const vist = {};
-for (const id of ['smaek', 'gange', 'tilbage']) {
+for (const id of ['smaek', 'gange', 'tilbage', 'rytme']) {
   await trin(t, id);
   await t.waitForTimeout(400);
   await mærker(id);
@@ -176,9 +195,9 @@ for (const id of ['smaek', 'gange', 'tilbage']) {
   await t.tap(NÆSTE);
 }
 await fase(t, 'slut');
-tjek('telefonen, ?simpel og rolig bevægelse: "Næste ›" viser alle tre trin, uden at man selv gør noget, og ingen modeller hentes',
-  !vist.smaek.klædt && vist.smaek.fase === 'åbnet' && vist.gange.låsTal === '143' && vist.tilbage.fundet === 17 && vist.tilbage.antal === 7 && !t.hentet.some((x) => /laas.*\.glb/.test(x)), JSON.stringify(vist));
-tjek('telefonen: alle mærkerne har været fremme og stod inden for scenen', !uenige.length && ['lås', 'tegning', 'fast', 'vej', 'nøgle', 'træk', 'hjul'].every((m) => set.has(m)), JSON.stringify({ uenige, set: [...set] }));
+tjek('telefonen, ?simpel og rolig bevægelse: "Næste ›" viser alle fire trin, uden at man selv gør noget, og ingen modeller hentes',
+  !vist.smaek.klædt && vist.smaek.fase === 'åbnet' && vist.gange.låsTal === '143' && vist.tilbage.fundet === 17 && vist.tilbage.antal === 7 && vist.rytme.åbnet === 1 && !t.hentet.some((x) => /laas.*\.glb/.test(x)), JSON.stringify(vist));
+tjek('telefonen: alle mærkerne har været fremme og stod inden for scenen', !uenige.length && ['lås', 'tegning', 'fast', 'vej', 'nøgle', 'træk', 'hjul', 'rekord'].every((m) => set.has(m)), JSON.stringify({ uenige, set: [...set] }));
 await t.context().close();
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 4).join(' | '));
 await b.close();

@@ -1,7 +1,7 @@
 // Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", L1 i docs/drejebog-kvantecomputer.md): Man smækker en lås, som kun vennen
 // kan åbne, ganger to primtal til låsens tal og prøver at finde to primtal igen. Tegningen står i js/kvante/laas.js, regnestykkerne og
 // teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges, og viser den kun med ?laas, til L2 er lavet.
-// Scenen har tre måder (MÅDER): kassen, blokkene og hjulet. Turens trin 1-3 vælger selv måden.
+// Scenen har fire måder (MÅDER): kassen, blokkene, hjulet og rytmen. Turens trin 1-4 vælger selv måden.
 import * as THREE from 'three';
 import { verden, centrerVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
@@ -9,11 +9,11 @@ import { øvelse } from './paneler.js';
 import { lavLås } from './kvante/laas.js';
 import { startForløb, forløbVenter, forløbRørt, kørerForløb, tegnForløb } from './forloeb.js';
 import { LÅSEN } from './data/forloeb/kvante-laasen.js';
-import { GANGE, LÅS_3, HJUL, MÅDER, MÆRKER, KASSEN, SKILT, PANEL, forsøg, forsøgTekst, forsøgTal } from './data/laas.js';
+import { GANGE, LÅS_3, HJUL, MÅDER, MÆRKER, KASSEN, SKILT, PANEL, LÅS_4, RYTME, NØGLE_4, rytmeSkilt, forsøg, forsøgTekst, forsøgTal } from './data/laas.js';
 
 const $ = (id) => document.getElementById(id);
 const TRÆK_PX = 34; // så langt trækkes hjulet for én flade
-const TRIN_MÅDE = { smaek: 'kasse', gange: 'gange', tilbage: 'hjul' };
+const TRIN_MÅDE = { smaek: 'kasse', gange: 'gange', tilbage: 'hjul', rytme: 'rytme' };
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. efterTur: kaldes, når turen slutter.
 export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
@@ -59,6 +59,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   function visTal() {
     if (måde === 'kasse') scene.skriv('', '', '');
     else if (måde === 'gange') scene.skriv(scene.ganget() ? String(GANGE[0] * GANGE[1]) : '?', String(GANGE[0]), String(GANGE[1]));
+    else if (måde === 'rytme') scene.skriv(String(LÅS_4), scene.erÅben() ? String(NØGLE_4.p) : '?', scene.erÅben() ? String(NØGLE_4.q) : '?');
     else scene.skriv(String(LÅS_3), fundet ? String(fundet) : '?', fundet ? String(LÅS_3 / fundet) : '?');
   }
 
@@ -85,6 +86,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     if (!scene.klar()) return null; // (låsen hentes endnu)
     if (måde === 'kasse') { const t = KASSEN[scene.fase()].knap; return t ? { tekst: t, gør: () => scene.skridt() } : null; }
     if (måde === 'gange') return scene.kører() || scene.ganget() ? null : { tekst: 'Gang dem', gør: () => scene.saml() };
+    if (måde === 'rytme') return scene.tal() > RYTME.length ? null : { tekst: 'Næste tal', gør: () => scene.næste() };
     return fundet ? null : { tekst: 'Næste primtal', gør: () => drej(1) };
   }
   function tryk() {
@@ -136,13 +138,14 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     const { hul } = verden;
     const før = scene.testAdgang().smal;
     const smal = hul.width < hul.height * 1.55;
-    if (smal !== før) { scene.sætSmal(smal); if (måde === 'hjul') kamera({ blødt: true }); }
+    if (smal !== før) { scene.sætSmal(smal); if (måde === 'hjul' || måde === 'rytme') kamera({ blødt: true }); }
     // Et langt billede deles, så ingen fase bliver sprunget over
     for (let rest = dt; rest > 1e-6; rest -= 0.05) scene.opdater(Math.min(0.05, rest));
     if (selv > 0 && scene.klar()) {
       selv -= dt;
       if (selv <= 0 && !scene.kører()) { const h = handling(); if (h) { h.gør(); nyKnap(); } selv = handling() || scene.kører() ? 0.45 : 0; } else if (selv <= 0) selv = 0.2;
     }
+    if (måde === 'rytme' && scene.erÅben()) visTal(); // (skriver kun, når tallene er nye)
     øvelse('kvante', scene.kører());
     tegnSkilt();
     tegnMærker();
@@ -155,6 +158,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     if (!aktiv) return;
     if (måde === 'kasse') return skilt.sæt({ titel: KASSEN[scene.fase()].skilt, stille: true });
     if (måde === 'gange') return skilt.sæt({ titel: scene.ganget() ? SKILT.ganget : SKILT.gange, stille: true });
+    if (måde === 'rytme') return skilt.sæt({ ...rytmeSkilt(scene.tal(), scene.lukket(), scene.erÅben()), stille: true });
     skilt.sæt({ titel: SKILT.hjul(LÅS_3), ekstra: sidste ? forsøgTekst(LÅS_3, sidste) : '', tal: forsøgTal(antal), stille: true });
   }
 
@@ -169,6 +173,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   function mærkerNu() {
     if (!scene.klar()) return [];
     if (måde === 'gange') return scene.kører() || scene.ganget() ? [] : [['træk', 'midt', 'under']];
+    if (måde === 'rytme') return scene.erÅben() ? [['rekord', 'krans', 'under']] : [];
     if (måde === 'hjul') return antal < 2 ? [['hjul', 'hjul', 'over']] : [];
     const f = scene.fase();
     if (f === 'hent') return [['tegning', 'tegning', 'over'], ['lås', 'lås', 'under']];
@@ -208,7 +213,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   const op = new THREE.Vector3(0, Math.cos(VINKEL), -Math.sin(VINKEL));
   function udsnit() {
     const { mål, kasse: [b, h] } = scene.udsnit();
-    const luft = måde === 'hjul' ? 0.32 : 0.14; // plads øverst til skiltet
+    const luft = måde === 'hjul' ? 0.32 : måde === 'rytme' ? 0.24 : 0.14; // plads øverst til skiltet
     return { mål: new THREE.Vector3(...mål).addScaledVector(op, h * luft), kasse: [b, h * (1 + luft)] };
   }
   function kamera({ straks = false, blødt = false } = {}) {
@@ -304,6 +309,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
       smaek: trin('smaek', () => scene.fase() === 'åbnet'),
       gange: trin('gange', () => scene.ganget(), '143'),
       tilbage: trin('tilbage', () => fundet && scene.erÅben(), '17 og 23'),
+      rytme: trin('rytme', () => scene.erÅben(), 'Rytmen er 6'),
     },
     fokus: () => udsnit(), // (så stiller klodsen kameraet igen, når Så gør linjen højere)
     layout: () => kamera({ blødt: true }),
@@ -319,7 +325,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   // ---------- Højre panel ----------
   function panel() {
     if (!aktiv) return;
-    const { titel, tekst } = PANEL[måde === 'gange' && scene.ganget() ? 'ganget' : måde === 'hjul' && fundet ? 'åbnet' : måde];
+    const { titel, tekst } = PANEL[måde === 'gange' && scene.ganget() ? 'ganget' : måde === 'hjul' && fundet ? 'åbnet' : måde === 'rytme' && scene.erÅben() ? 'rytmeÅben' : måde];
     if (panelTegnet === titel + tekst) return;
     panelTegnet = titel + tekst;
     $('kvTitel').textContent = titel;
