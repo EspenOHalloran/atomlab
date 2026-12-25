@@ -21,13 +21,13 @@ const LEDNING = 9, ENDE = 1.8, HÆNGSEL = -1.8, KÆBE = -0.35;
 const PÆRE = new THREE.Vector3(1.15, 10.02, 0);
 const ÅBEN = 0.72; // armens vinkel, når der er slukket
 const FORAN = 0.5; // elektronerne løber så langt foran armen og fatningen, så man kan følge dem gennem afbryderen og lampen
-const LYS = { rumlys: [1, 1, 1], bund: [0.012, 0.012, 0.016], loft: 0.7 };
+const LYS = { rumlys: [1, 1, 1], bund: [0.034, 0.031, 0.032], loft: 0.7 };
 
 const BORD = {
   felter: 'uniform sampler2D tFlade, tLys, tPaere; uniform float uTaendt;',
   kode: /* glsl */ `
         vec2 uvLys = vec2( vMapUv.x, vMapUv.y / ${TRAE_V.toFixed(4)} );
-        bagtLys = texture2D( tLys, uvLys ).rgb * ${(LYS_BORD * 0.42).toFixed(3)} + texture2D( tPaere, uvLys ).rgb * vec3( 1.0, 0.72, 0.40 ) * ( ${(LYS_PAERE * 9).toFixed(3)} * uTaendt ) + BUND;
+        bagtLys = texture2D( tLys, uvLys ).rgb * ${(LYS_BORD * 0.7).toFixed(3)} + texture2D( tPaere, uvLys ).rgb * vec3( 1.0, 0.72, 0.40 ) * ( ${(LYS_PAERE * 9).toFixed(3)} * uTaendt ) + BUND;
         seGlans = clamp( dot( bagtLys, vec3( 2.2 ) ), 0.15, 1.0 );`,
 };
 // Pærens skær på metal, lak og bakken: et blødt punktlys og en bred spejling
@@ -63,6 +63,9 @@ export async function hentPynt() {
     metal: lav({ metalness: 1, roughness: 0.3 }, 'metal', 1, 0.7),
     kobber: lav({ metalness: 1, roughness: 0.42 }, 'metal', 1, 0.75),
     lak: lav({ roughness: 0.38 }, 'lak', 1.4, 0.45),
+    // Aluminiumspladen: halvt metal med lys fra rummet, for blankt og lodret spejler den kun de varme vægge og bliver brun
+    aluminium: lav({ color: 0xc4d2ea, metalness: 0.45, roughness: 0.5 }, 'lak', 1.6, 0.4, { uSelv: { value: 0.05 } }),
+    lyn: lav({ color: 0xffd43b, roughness: 0.6, side: THREE.DoubleSide }, 'lak', 0, 0, { uSelv: { value: 0.9 } }), // (laderens skærm, samme gule som skiltet)
     bro: lav({ map: trae, color: 0xc89a86, roughness: 0.34 }, 'lak', 1.4, 0.5),
   };
 
@@ -86,6 +89,7 @@ export async function hentPynt() {
       sæt('fast_lak', 'lak', d.rod);
       sæt('fast_metal', 'metal', d.rod);
       sæt('bro_trae', 'bro', d.rod);
+      sæt('aluminium_lak', 'aluminium', d.rod);
       // Kobberet beholder sit net (det bliver mørkt efter en kortslutning)
       const f = form('kobber_metal');
       nyForm(d.kobber, f.geometry);
@@ -95,6 +99,7 @@ export async function hentPynt() {
       d.kobber.scale.copy(f.scale);
       sæt('lader_lak', 'lak', d.lader);
       sæt('lader_metal', 'metal', d.lader);
+      sæt('lyn_lak', 'lyn', d.lader);
       led = new THREE.Group();
       sæt('led_lak', 'lak', led);
       sæt('led_metal', 'metal', led);
@@ -114,7 +119,7 @@ export async function hentPynt() {
       nyForm(d.lampe, p.geometry);
       d.lampe.position.copy(PÆRE).add(p.position);
       d.lampe.scale.copy(p.scale);
-      d.lampe.material.color.set(0xb9b4aa); // (matteret glas)
+      d.lampe.material.color.set(0x6e6a63); // matteret glas, dæmpet, så den slukkede pære ikke tager blikket fra ionerne
       d.lampe.material.roughness = 0.5;
       d.lampeLys.position.copy(PÆRE);
       d.lampeLys.scale.setScalar(4.2);

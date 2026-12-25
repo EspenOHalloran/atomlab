@@ -1,5 +1,5 @@
 // Batteriet i dag og som skitse på et bord fra Blender (?batteri=blender), fra præcis samme vinkel, sat ved siden af hinanden.
-// Brug: node tests/vaerktoejer/batteri-billeder.mjs [pc|tablet|hoejkant|telefon] [slukket taendt lader koe vinkler]   (tests/billeder/batteri, JPG)
+// Brug: node tests/vaerktoejer/batteri-billeder.mjs [pc|tablet|hoejkant|telefon] [slukket taendt lader koe kort vinkler]   (tests/billeder/batteri, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. LILLE=1 halverer arket. MED_UI=1 viser også panelerne.
 // TAL=1 skriver ionernes lysstyrke (0-255) og lysstyrken lige omkring dem, tegnekald, trekanter og det, der er hentet. TID=1: også tiden pr. billede (én fane).
 // Tiden spoles, tilfældet har et fast frø, og alt står stille, når billedet tages. "vinkler" er tre vinkler på skitsen på ét ark.
@@ -17,6 +17,7 @@ const SCENER = {
   slukket: { gør: (T) => { T.tilstand('oplad'); T.kør(14); T.tilstand('pause'); T.kør(8); } },
   taendt: { gør: (T) => { T.tilstand('oplad'); T.kør(20); T.tilstand('aflad'); T.kør(4); } },
   lader: { gør: (T) => { T.tilstand('oplad'); T.kør(12); } },
+  kort: { gør: (T) => { T.snyd(true); T.hastighed(2); T.tilstand('oplad'); for (let i = 0; i < 200 && !T.kør(1).død; i++); T.kør(1.5); } },
   koe: { gør: (T) => { T.tilstand('oplad'); T.kør(26); T.hastighed(2); T.tilstand('aflad'); T.kør(6); } },
 };
 const [størrelse = 'pc', ...valgt] = process.argv.slice(2);
@@ -28,6 +29,7 @@ async function tag(navn, blender, vinkel = null) {
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: { 'b-fuld': 1, 'b-lampe': 1, 'b-sag': 1, 'b-tom': 1, 'b-hurtig': 1, 'b-overlad': 1 }, opdaget: [1], forløb: { batteri: { taget: 1 } } }));
     let frø = 7;
     Math.random = () => { frø = (frø * 16807) % 2147483647; return frø / 2147483647; };
+    globalThis.nytFrø = () => { frø = 7; };
   });
   const p = await ctx.newPage();
   p.setDefaultTimeout(60000);
@@ -43,8 +45,11 @@ async function tag(navn, blender, vinkel = null) {
     const THREE = await import('three');
     const T = atomlabTest.batteri, { styring: s, kamera: k, renderer: r, scene } = verden;
     await new Promise((f) => setTimeout(f, 900)); // (kameraet passer batteriet ind)
-    (0, eval)(`(${gør})`)(T);
+    // Et nyt batteri og frøet forfra, så ionerne sidder ens i de to udgaver (de kan have brugt hver sit antal tilfældige tal undervejs)
     verden.opdateringer.clear(); // alt står stille
+    document.getElementById('batteriNyt').click();
+    nytFrø();
+    (0, eval)(`(${gør})`)(T);
     s.autoRotate = s.enableDamping = false;
     if (vinkel) { const d = k.position.distanceTo(s.target); k.position.copy(s.target).add(new THREE.Vector3(...vinkel).normalize().multiplyScalar(d)); s.minAzimuthAngle = -Infinity; s.maxAzimuthAngle = Infinity; s.minPolarAngle = 0; s.maxPolarAngle = 3; }
     await new Promise((f) => setTimeout(f, 700));

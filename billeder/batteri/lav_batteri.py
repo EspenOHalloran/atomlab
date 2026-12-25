@@ -40,7 +40,7 @@ LYS_PAERE = 0.25
 
 GRAFIT = (0.016, 0.021, 0.034)  # bakken: mørk og blålig, så ionerne ses mod den
 SNIT = (0.50, 0.58, 0.72)  # snitfladerne: lyst metal, så man kan se, at batteriet er skåret op
-ALU = (0.46, 0.60, 0.86)  # kølig og blålig, for lodret metal spejler de varme vægge og blev orange
+ALU = (0.60, 0.65, 0.72)  # pladen har sit eget materiale i js (M.aluminium), for lodret metal spejler de varme vægge og blev brunt
 KOBBERPLADE = (0.86, 0.40, 0.20)
 PORCELAEN = (0.62, 0.62, 0.60)
 ROED = (0.40, 0.020, 0.014)
@@ -77,9 +77,11 @@ def lav_dele():
     for s in (-1, 1):
         m.kasse((0.10, 10.1, 0.20), (s * 11.38, Y + 0.24 + 5.1, -2.72), 0.025, 1, (1, 4, 1), SNIT)
         m.kasse((0.10, 0.20, 5.4), (s * 11.38, Y + 0.12, -0.02), 0.025, 1, (1, 1, 3), SNIT)
+    # Pladerne er lidt dybere end elektrolytten i koden (5), ellers ligger forsiderne i samme plan og flimrer
     _, k = par_af('kobber')
-    for f, s, tone in ((k, -1, KOBBERPLADE), (m, 1, ALU)):
-        f.kasse((0.40, 10.1, 5.0), (s * 11, -0.03, 0.0), 0.05, 2, (1, 8, 4), tone)
+    a, _ = par_af('aluminium')
+    for f, s, tone in ((k, -1, KOBBERPLADE), (a, 1, ALU)):
+        f.kasse((0.40, 10.1, 5.08), (s * 11, -0.03, 0.0), 0.05, 2, (1, 8, 4), tone)
         # Fligen foroven, og klemmen, ledningen går ned i
         f.kasse((0.20, 0.75, 1.5), (s * 11, 5.32, 0), 0.03, 1, tone=tone)
         m.kasse((0.74, 0.62, 0.74), (s * 11, 5.72, 0), 0.05, 2, tone=MESSING)
@@ -137,6 +139,10 @@ def lav_dele():
         l.kasse((0.09, 0.62, 0.05), (0.45 + i * 0.2, by + 0.78, 0.765), 0.012, 1, tone=SORT)
     m.kasse((1.02, 0.74, 0.04), (-0.68, by + 0.84, 0.76), 0.02, 1, tone=(0.80, 0.60, 0.10))
     l.kasse((0.90, 0.62, 0.04), (-0.68, by + 0.84, 0.775), 0.02, 1, tone=(0.012, 0.018, 0.035))
+    # Lynet på skærmen (sit eget materiale, der lyser): to skrå firkanter, der er forskudt
+    f, _ = par_af('lyn')
+    for hjoerner in (((0.05, 0.26), (-0.17, -0.04), (0.01, -0.04), (0.17, 0.26)), ((-0.01, 0.04), (-0.05, -0.26), (0.17, 0.04))):
+        f.til([(-0.68 + x, by + 0.84 + y, 0.80) for x, y in hjoerner], [tuple(range(len(hjoerner)))], (1, 1, 1))
     for s in (-1, 1):
         m.drejet(rund([(0.22, 0), (0.24, 0.03, 0.02), (0.24, 0.22, 0.02), (0.205, 0.34, 0.02), (0.18, 0.35)]), (s * 1.48, 0, 0), 'x', MESSING, tag=lambda x, y, z, s=s: (s * x, y, z), n=18)
 
@@ -148,14 +154,14 @@ def lav_dele():
     return O
 
 
-STED = {'arm': (HAENGSEL, LEDNING, 0), 'paere': PAERE, 'lader': (0, LEDNING, 0)}
+STED = {'arm': (HAENGSEL, LEDNING, 0), 'paere': PAERE, 'lader': (0, LEDNING, 0), 'lyn': (0, LEDNING, 0)}
 navn_af = lambda n: n.rsplit('_', 1)[0]
 
 
 def stil(O):
     for n, o in O.items():
         o.location = P(*STED.get(navn_af(n), (0, 0, 0)))
-    for n in ('lader_lak', 'lader_metal'):
+    for n in ('lader_lak', 'lader_metal', 'lyn_lak'):
         O[n].hide_render = True
 
 
@@ -212,7 +218,7 @@ def del_model():
                 continue
             t = navn_af(n)
             for m, q in O.items():
-                q.hide_render = {'lader': navn_af(m) in ('led', 'arm', 'paere'), 'paere': m != n}.get(t, navn_af(m) in ('lader', 'paere') or (navn_af(m) == 'arm') != (t == 'arm') and navn_af(m) == 'arm')
+                q.hide_render = {'lader': navn_af(m) in ('led', 'arm', 'paere', 'lyn'), 'paere': m != n, 'lyn': m != n}.get(t, navn_af(m) in ('lader', 'paere', 'lyn') or (navn_af(m) == 'arm') != (t == 'arm') and navn_af(m) == 'arm')
             ao = bag_punkter(o, 'AO', 128).mean(-1)
             ud[n] = np.concatenate([punkt_tone(o), ao[:, None]], 1)
         gem_glb(O, ud, ('bord', 'bro_trae'), f'{HER}/{navn}.glb')
