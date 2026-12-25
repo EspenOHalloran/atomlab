@@ -1200,7 +1200,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
         const p = geo();
         return {
           trin: s.trin, lab: s.lab, lukket: s.lukket, antal: antal(), grader: s.n.v / RAD, mål: ender() / RAD, plads: s.plads, drejet: s.drejet, materiale: s.materiale, stille: trådStille(), T: s.T, lys: s.lys, iRo: nåleRo(), kører: Boolean(ramme1), auto: Boolean(s.auto),
-          ende: s.lukket ? p.plus : s.ende ?? p.hvile, plus: p.plus, R: p.R, kasser: p.bat ? Array.from({ length: KASSER }, (_, i) => { const k = kasse(i, p.bat); return [k.x + k.b / 2, k.y + k.h / 2, k.b, k.h]; }) : [],
+          ende: s.lukket ? p.plus : s.ende ?? p.hvile, plus: p.plus, fri: p.bat ? W - p.bat.x - p.bat.b : null, // (px fra batteriet til kanten)
+          R: p.R, kasser: p.bat ? Array.from({ length: KASSER }, (_, i) => { const k = kasse(i, p.bat); return [k.x + k.b / 2, k.y + k.h / 2, k.b, k.h]; }) : [],
           kompas: [p.cx, p.cy], på: [...s.på], under: s.under, side: s.side, greb: s.trin === 'under' ? [p.tx, p.yS] : null, // (Ø3)
           ting: s.trin === 'imellem' ? ting().map(({ id }, i) => { const t = tingPlads(id, p), h = hylde(i, p); return { id, x: t.x, y: t.y, b: t.b, h: t.h, felt: [h.b + 10, h.h + 28] }; }) : [],
         };

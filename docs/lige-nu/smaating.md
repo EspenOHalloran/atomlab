@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (kort liste over det, der ikke er afprøvet).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (fire rettelser).*
 
-**Senest lavet (25. december 2026): "Ikke afprøvet" er kogt ned til ti punkter** (kun dokumenter). [Listen](../ikke-afproevet.md) er gået fra 77 KB til ca. 4 KB med punkterne A-J. De 83 gamle punkter står ordret i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), og de gamle numre ("nr. 14") hører til dér. **Pas på:** Grene fra før kan lægge gamle linjer tilbage ved en merge (`merge=union`). Så flyttes de nye punkter til arkivet igen.
+**Senest lavet (26. december 2026): Fire rettelser fra Åbne punkter.** Det sorte hul i Gåderne fryser ikke længere siden, mens computeren gør det klar (målt i en efterligning af Windows, ikke på jeres pc). I Batteriet er pæren fri på telefon på højkant, og "Metaloxid +" er fri i turen på pc. Ørsteds batteri er helt på den lille telefon. De løste punkter er flyttet til [arkivet](../arkiv/aabne-punkter-dec-2026.md).
 
 **Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87 i arkivet).
 
