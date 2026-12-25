@@ -55,7 +55,13 @@
 - **Vis det i skærmens rigtige størrelse:** 960 × 540 med kikkerten på 2 er midten af en skærm på 1920 × 1080 og går fire gange så hurtigt. Land i et vindue på 320 × 180, og gør det stort bagefter (40 sekunder mod 99). Skift mellem før og efter i den samme side, så er blikket og lyset ens.
 - **Krogene må kun dæmpe himlens lys helt.** Da de også dæmpede sollyset, lignede lagene malede streger, når man havde Solen i ryggen.
 
+- **Organiske former kan skæres over i browseren** (skitsen af en ny celle, 25. december 2026, `js/liv/celle-ny.js`): Lad formerne være hele, smid alt over et plan væk i shaderen, og tegn bagsiderne i én flad, lys farve. Så ligner det en rigtig snitflade, og snittet kan åbne sig langsomt. Det gav det største wow.
+- **Dybde i en væske:** Regn, hvor langt lyset går gennem kuglen fra punktet til øjet, og bland farven derefter. Så er det dybe sløret, uanset hvor kameraet står.
+- **En sløret baggrund tegnes én gang** til et billede på 1024 × 512. Regnet i hver pixel gjorde den hele scenen 2½ til 3½ gange langsommere.
+
 ## Faldgruber
+- **`marching_cubes` vender rigtigt af sig selv,** når tallet er negativt inde i formen. Vendes trekanterne en gang til, ser man alt indefra, og AO bliver regnet på den forkerte side (netværket fik 0,21 i stedet for 0,66).
+- **Tynde folder tåler ikke `DECIMATE` til under ca. en fyrretyvendedel:** Tablettens mitokondrier blev til klumper ved 2.200 trekanter og var fine ved 4.000. Se efter "Mesh is not valid" i loggen.
 - **Hvor to former går ind i hinanden, bliver kanten mørk og takket** (brænderens fod i Ild, 24. december 2026): Punkterne inde i den anden form har udsynet 0, og det smitter ud i de trekanter, man ser. Giv dem naboernes udsyn (`uden_skjulte` i `billeder/ild/lav_ildbord.py`). Og lad et rør ende mod en stejl side: Løber det ind over en skrå flade, bliver det til en spids.
 - **Introturen skal ikke vise delens "Henter …"** (24. december 2026): Delens bjælke ligger uden for delens skærm, så den blev ikke skjult med panelerne. Prøv introturen med filen holdt tilbage, når en del i den får en model.
 - **En sort ting foran en mørk himmel er væk.** Et svagt skær i kanten gør, at man kan se, at den er sort.

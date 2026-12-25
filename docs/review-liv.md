@@ -88,5 +88,6 @@ Hver i sin egen session. Cellen først, for den giver mest, og de andre genbruge
 3. **Er der for meget på?** Skitsen er tættere end i dag, men stadig meget tommere end en rigtig celle. Synes I, den er urolig, er de tynde blå rør det første, jeg vil fjerne.
 
 ## Prøv den selv
-- Hos mig: `python -m http.server 8000` på grenen `claude/liv-review` og `http://localhost:8000/?celle=ny#liv`.
+- **Den private side** (kun brugeren kan se den): https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ. Dér kan cellen drejes, og siden viser, hvor mange billeder i sekundet skærmen når. Den er også god til Tab A11.
+- Lokalt: `python -m http.server 8000` på grenen `claude/liv-review` og `http://localhost:8000/?celle=ny#liv`.
 - Billederne laves med `node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [skærm]` (`NY=1` tager skitsen).
