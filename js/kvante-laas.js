@@ -80,8 +80,9 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     prøv();
   }
 
-  // Det, knappen gør nu (i turen og i venstre panel): { tekst, gør } eller null, mens noget kører eller er færdigt
+  // Det, knappen gør nu (i turen og i venstre panel): { tekst, gør } eller null, mens noget hentes, kører eller er færdigt
   function handling() {
+    if (!scene.klar()) return null; // (låsen hentes endnu)
     if (måde === 'kasse') { const t = KASSEN[scene.fase()].knap; return t ? { tekst: t, gør: () => scene.skridt() } : null; }
     if (måde === 'gange') return scene.kører() || scene.ganget() ? null : { tekst: 'Gang dem', gør: () => scene.saml() };
     return fundet ? null : { tekst: 'Næste primtal', gør: () => drej(1) };

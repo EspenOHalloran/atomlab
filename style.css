@@ -1290,6 +1290,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante.bakke .kv-kun-baenk, #kvante:not(.bakke) .kv-kun-bakke, #kvante.toner .kv-kun-baenk, #kvante:not(.toner) .kv-kun-toner, #kvante.qubit .kv-kun-baenk, #kvante:not(.qubit) .kv-kun-kugle, #kvante.laas .kv-kun-baenk, #kvante:not(.laas) .kv-kun-laas { display: none; } /* Bakken (forløb 3, js/kvante-bakke.js): Klassen bakke (eller toner, js/kvante-toner.js) viser bakkens (eller strengens og trappens) styring og lag i stedet for bænkens */
 #kvante .kv-ture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; } /* Listen over scenerne (Livs liste), to på en række, så bænkens styring ikke skubbes ned. Den scene, man er i, er fyldt */
 #kvante .kv-tur { gap: 6px; padding: 4px 8px; font-size: 13.5px; line-height: 1.2; }
+@media (max-height: 500px) { #kvante .kv-tur { gap: 4px; padding: 4px 5px; font-size: 12px; } } /* (på en telefon på langs er panelet så smalt, at "smække" stak ud over knappen) */
 #kvante .kv-tur.her { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); cursor: default; }
 #kvante .kv-tur.her .liv-forløb-navn { color: var(--tekst); }
 .kvb-mærke { position: absolute; z-index: 1; margin: 0; display: flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #e8eefc; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; }
