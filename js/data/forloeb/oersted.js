@@ -47,8 +47,8 @@ export const DEN_UROLIGE_NÅL = {
   trin: [
     {
       id: 'kreds',
-      kapitel: 'Midt i timen',
-      spørg: 'Tråden ligger over nålen, men den ene ende er løs. Nålen peger mod nord og rører sig ikke.',
+      kapitel: 'Midt i undervisningen',
+      spørg: 'Ørsted er i gang med at undervise. Tråden ligger over nålen, men den ene ende er løs. Nålen peger mod nord og rører sig ikke.',
       gør: 'Træk trådens løse ende hen til batteriet ved den lyseblå ring. Hold øje med nålen.',
       så: 'Nålen rystede! Kun en lille smule, men først da strømmen havde en hel vej rundt.',
       mereSpørg: 'Hvorfor var det ikke set før?',
