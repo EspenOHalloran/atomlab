@@ -362,7 +362,7 @@
   - *Hvor:* Biblioteket › Opdagelserne › Ørsted. Gå til den sidste side om skriftet, og tryk "Men var det et tilfælde? ›" (eller bladr til side 5).
   - *Gør:* Tryk på de fire spørgsmål. Tryk "Se ringen, Ørsted aldrig så ›", og vend batteriet. Tryk så "Hvordan ved vi det?" og "Se Ørsteds bog ›". Åbn "Vil du vide mere?", og tryk "Se aluminium ›".
   - *Se efter:* Er siden for lang på telefonen? Kan man se de små nåle vende sig, når batteriet vender?
-  - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at den går i ring om ledningen.
+  - *Godt nok:* Han kan svare på, om det var et tilfælde ("ikke helt"), og sige kernesætningen: Ørsted kunne ikke se magnetismen, men nålens svar passede med, at kraften går i ring om tråden.
 - **69. Kvantebænken fra Blender (Tab A11, ca. 5 min):** *Status prøve. Alle får den (jeres "Ja" 23. december 2026), men farten på tabletten er ikke målt.*
   - *Hvor:* Den nye: https://espenohalloran.github.io/atomlab/?maal#kvante. Den gamle: https://espenohalloran.github.io/atomlab/?maal&baenk=gammel#kvante.
   - *Gør i begge:* Drej bænken rundt i 10 s, og hold "Skyd" nede i 10 s. Skift til "Bølger i vand", og start bølgerne. Tryk på en sprække, så den lukker. Tryk "Kopiér" i måleren.
@@ -393,7 +393,7 @@
   - *Om Bohr (side 7):* Tryk på de fire gule spørgsmål, "Hvorfor er der trin?" og "Se hoppet i 3D". Er syv sider for mange på én gang? Finder han tilbage til bogen bagefter? *Spørg:* Hvorfor falder elektronen så ikke ind i kernen? (Den er også en bølge, og på det nederste trin er der ikke noget lavere at falde ned til.)
   - *Gør:* Tag turen. Vælg så "Leg med reglerne", læg "Bestemte ringe" på, og prøv de fire hop. Vælg "Faldet", og slip elektronen langt ude og tæt på med fingeren.
   - *Se efter:* Rammer fingeren elektronen, mens den løber rundt? Ser han, at farverne i spiralen og på båndet er det samme lys? Er faldet for hurtigt eller for langsomt? Trækker han kortene eller trykker han på dem, og prøver han alle tre? Ser han, at stregerne står lige under de rigtige? Finder han selv ud af, at lyset begynder et andet sted, når elektronen slippes tæt på?
-  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)
+  - *Spørg bagefter:* Hvad burde der ske med et atom, og hvad sker der rigtigt? (Den burde falde ind og lave en regnbue. Rigtig hydrogen laver kun fire streger, vi kan se.) Vidste Bohr, hvorfor hans regel virkede? (Nej, men den passede med lyset.)
   - *Godt nok:* Han forstår, at faldet er det, der *burde* ske, og ikke det, atomer gør.
 - **78. Huygens-sonden fra Blender:** færdig 24. december 2026 ("Det kører glat på Tab A11, giv Huygens til alle").
 - **76. Turen "Ind i asteroidebæltet", og Vesta og Ceres (Tab A11 begge veje og telefonen, ca. 15 min, med jeres søn, uden hjælp):** *Status prøve. Turen er ny. Den kommer også forbi Vesta og Ceres, som I ikke har set endnu (nr. 5), så tag de to numre sammen.*
@@ -462,3 +462,7 @@
   - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
   - *Spørg bagefter:* Hvordan fandt de stofferne? (De delte stenen op og fulgte den del, der strålede mest.) Hvad var beviset på radium? (En streg, som intet kendt stof har.)
   - *Godt nok:* Han forstår selv "stærkere" og "svagere" på skalaen, og barium falder let på plads.
+- **87. Boghylden i introturen uden hak (Iris Xe, ca. 4 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
+  - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
+  - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.

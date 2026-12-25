@@ -27,6 +27,17 @@ export const MÅNE_KLODE = {
   titan: { kortSkala: 1, is: 0.2, kappe: 125 / 2574.73 },
 };
 
+// Den gule ring over stedet (pulserer blødt, tegnes også på natsiden). vinkel: punktets afstand fra stedet (radianer). Også
+// til landskabet (isverden.js): På Enceladus dækker det kloden fra flyvningens første billede, mens ringen toner ud.
+export const GUL_RING_GLSL = /* glsl */ `
+  uniform float uRingR, uRingA, uTid;
+  vec3 medRing(vec3 ud, float vinkel) {
+    float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35); // (loft: ved klodens kant springer vinklen)
+    float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
+    float puls = 0.75 + 0.25 * sin(uTid * 3.0);
+    return mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);
+  }`;
+
 // Titan (L4): kloden set gennem disen. Punktet og normalen regnes i stedets retninger (km), og tågen langs synslinjen
 // fra kameraet er den samme som i landskabet og himlen (LUFT_GLSL i js/maaner/titanverden.js). Fra rummet er hele
 // kloden dis (titanUde fra js/solsystem/atmosfaere.js, som himlen forbi kanten og flybyen), og ringen ved Ligeia Mare
@@ -45,12 +56,12 @@ const TITAN_VERTEX = /* glsl */ `
 const TITAN_FRAGMENT = /* glsl */ `
   ${LUFT_GLSL}
   ${TITAN_UDE_GLSL}
+  ${GUL_RING_GLSL}
   uniform vec3 uKamKm;     // kameraet (stedets retninger, km)
   uniform vec3 uMidtKm;    // Titans midte (stedets retninger, km)
   uniform float uKamH;     // kameraets højde over havet (km)
   uniform vec3 uOpKam;     // lodret op ved kameraet
   uniform vec3 uSted;      // stedet (Titans retninger)
-  uniform float uRingR, uRingA, uTid;
   varying vec3 vP;
   varying vec3 vSted;
   varying vec3 vNs;
@@ -68,14 +79,8 @@ const TITAN_FRAGMENT = /* glsl */ `
     // ved den faste kugle
     float ude = smoothstep(120.0, 350.0, uKamH);
     if (ude > 0.0) ud = mix(ud, titanUde(uKamKm, dir, uMidtKm, RT, 1.0, uSol, DU_FARVE * uLys, 0.0).rgb, ude);
-    // Den gule ring over stedet (pulserer blødt)
-    if (uRingA > 0.0) {
-      float vinkel = acos(clamp(dot(p, uSted), -1.0, 1.0));
-      float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35);
-      float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
-      float puls = 0.75 + 0.25 * sin(uTid * 3.0);
-      ud = mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);
-    }
+    // Den gule ring over stedet
+    if (uRingA > 0.0) ud = medRing(ud, acos(clamp(dot(p, uSted), -1.0, 1.0)));
     gl_FragColor = vec4(ud, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -102,7 +107,8 @@ const fragment = (sne, kortSkala) => /* glsl */ `
   uniform vec4 uJup;          // mod Jupiter (xyz) og Jupiters lys (w)
   uniform vec3 uJupFarve;
   uniform vec3 uSted;         // stedet (Europas retninger)
-  uniform float uRingR, uRingA, uTid, uIs;
+  uniform float uIs;
+  ${GUL_RING_GLSL}
   varying vec3 vP;
   varying vec3 vN;
   varying vec3 vVerden;
@@ -137,14 +143,8 @@ const fragment = (sne, kortSkala) => /* glsl */ `
     float jup = uJup.w * max(dot(n, uJup.xyz) + 0.08, 0.0) / 1.08;
     // (0,11 · i: lyset fra den solbeskinnede is omkring, som "omkring" i isverden.js på flad is)
     vec3 ud = c * (uSolLys * (lys + 0.11 * i) + uJupFarve * jup);
-    // Den gule ring over Conamara (pulserer blødt, tegnes også på natsiden)
-    if (uRingA > 0.0) {
-      float vinkel = acos(clamp(dot(p, uSted), -1.0, 1.0));
-      float b = min(max(fwidth(vinkel) * 1.4, uRingR * 0.06), uRingR * 0.35); // (loft: ved klodens kant springer vinklen)
-      float ring = smoothstep(uRingR - 2.0 * b, uRingR - b, vinkel) * (1.0 - smoothstep(uRingR + b, uRingR + 2.0 * b, vinkel));
-      float puls = 0.75 + 0.25 * sin(uTid * 3.0);
-      ud = mix(ud, vec3(1.0, 0.80, 0.22) * 1.8, ring * uRingA * puls);
-    }
+    // Den gule ring over stedet
+    if (uRingA > 0.0) ud = medRing(ud, acos(clamp(dot(p, uSted), -1.0, 1.0)));
     gl_FragColor = vec4(ud, 1.0);
   }`;
 

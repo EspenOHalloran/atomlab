@@ -2,9 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (navnene på hylden).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (fire ustabile tests).*
 
-**Senest lavet (24. december 2026): Navnene på hylden og toningen på månerne.** Alle navne på hylden står nu helt fra 320 px bredde, og på en lille telefon på langs (561-720 px) går titlerne ikke længere ud over omslagene. `maaner-staa` læser toningen i samme kald som trykket (fejlen er genskabt, og programmet havde den ikke). Einsteins "↻ Se det igen" kunne ikke genskabes i ca. 100 forsøg, så der er intet rettet, men en ny fejl skriver nu, hvad der skete ([Åbne punkter](aabne-punkter.md)).
+**Senest lavet (25. december 2026): Fire ustabile tests, og lyset i Ild.** Tre af fire er genskabt og rettet. **En var en rigtig fejl:** Trykkede man "Næste ›" tidligt i trin 1 af "Hvad brænder egentlig?", gik lyset ud igen under Så, og skiftede man trin lige dér, var det slukket i trin 2, så skeen aldrig duggede. Nu bliver det ved med at brænde. `asteroider-tur` og `stjerneovn` var testene. Einsteins "↻ Se det igen" kunne stadig ikke genskabes (99 forsøg mere), så der er intet rettet ([Åbne punkter](aabne-punkter.md)).
+
+**Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 

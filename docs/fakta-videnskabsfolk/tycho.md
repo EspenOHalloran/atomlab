@@ -7,6 +7,8 @@
 **Kilderne (åbnet 19. november 2026):**
 - **Bogen:** *De nova stella* (København 1573) i Videnskabernes Selskabs faksimile fra 1901, Toronto-eksemplaret på archive.org, id `operumprimitiasd00brahuoft` (172 billeder, `page/n<nr>_w1200.jpg`). OCR-teksten er næsten ubrugelig til latinen (langt s og ligaturer), så **alt latin nedenfor er læst på sidebillederne**. Det lange s er skrevet som s, og æ og œ står som i bogen.
 - **Faksimilens danske indledning fra 1901** (s. 1-28 bag i bogen, OCR'en kan læses). Den latinske fortale er skrevet af astronomen C. F. Pechüle ("prooemium, quod concepit C. F. Pechule sodalis"), som døde i 1914, så teksten er fri. Den danske indledning er usigneret og bruges kun som kilde, ikke citeret.
+- **Tychos store værk** *Astronomiæ Instauratæ Progymnasmata* (trykt 1602, året efter hans død) i *Opera omnia* bind II, archive.org `operaomniaedidit02brahuoft`, s. 307-310 og 330-339 (tilføjet 25. december 2026, læst i OCR-teksten, som her kan læses). Han skrev det, da stjernen var væk, så her står mere end i bogen fra 1573.
+- **Dreyer,** *Tycho Brahe* (1890), archive.org `tychobrahepictur00dreyuoft`, s. 38-45 (OCR-teksten, 25. december 2026).
 - **Wikipedia (engelsk og dansk),** hentet som wikitekst: "Tycho Brahe", "SN 1572", "Tycho Brahe" (da), "Alpha Cassiopeiae", "Beta Cassiopeiae", "Gamma Cassiopeiae".
 - **Commons:** filens wikitekst (`index.php?title=File:…&action=raw`) og en thumbnail fra `upload.wikimedia.org`. **API'et svarede 429** hele dagen (også med en ærlig User-Agent), men `action=raw` virkede.
 
@@ -29,7 +31,9 @@
 |---|---|---|
 | Om aftenen efter solnedgang 11. november, mens han "efter sin vane" så på stjernerne, så han en ny og usædvanlig stjerne **næsten lige over sit hoved**, klarere end de andre | "Anno præcedente, mense Novembri, die eiusdem undecimo, vesperi post Solis occasum, cùm meo more sidera cœlo sereno contemplarer, novam quandam & inusitatam, præq; aliis admodum conspicuam, iuxta capitis verticem, animadverti fulgere Stellam" | Sikker |
 | Han havde kendt alle himlens stjerner **næsten fra barndommen** og var sikker på, at der aldrig før havde stået en stjerne dér, "ikke engang den mindste" | "qui inde ferè à pueritia, omnia cœli sidera perfectè (non enim magna huic scientiæ inest difficultas) cognita haberem … nullam in eo cœli loco unquam antea extitisse, vel minimam" | Sikker |
-| Han **tvivlede på sine egne øjne**, til han så, at **andre** også kunne se den, når han viste dem stedet | "ut de fide, propriis oculis adhibenda, dubitare non puduerit. Cùm verò & ab aliis loco monstrato conspici posse animadvertissem …" | Sikker. **Fælde:** At han spurgte sine tjenere og nogle bønder, står ikke her (det fortælles i senere kilder, ikke tjekket). Skriv "andre" |
+| Han **tvivlede på sine egne øjne**, til han så, at **andre** også kunne se den, når han viste dem stedet | "ut de fide, propriis oculis adhibenda, dubitare non puduerit. Cùm verò & ab aliis loco monstrato conspici posse animadvertissem …" | Sikker |
+| Han spurgte først **sine tjenere**, der straks sagde ja, og så **nogle bønder**, der tilfældigt kørte forbi på vogne | Tycho selv i *Progymnasmata*, Opera II s. 308 ("ad comitantes famulos", "curribus transvectis Rusticis"); Dreyer s. 38 | Sikker, men det står ikke i bogen fra 1573. Skriv kilden på |
+| Han gik hjem fra sit laboratorium på Herrevad til aftensmaden, da han så den | Opera II s. 308; Dreyer s. 38 | Sikker |
 | Han kaldte den et mirakel, enten det største siden verdens begyndelse eller lige så stort som Josvas sol | Citatet `tycho` i `js/data/citater.js` (tjekket 12. november 2026) | Sikker |
 | Han var **ikke den første**: Stjernen brød frem kort efter 2. november, og mange så den uafhængigt, også i Kina | Wikipedia "SN 1572" ("soon after November 2", "independently discovered by many individuals", Ming-kejseren) | Ret sikker |
 
@@ -51,17 +55,21 @@
 | Den laveste højde, han regnede med, var **27° 55′** (90° minus 62° 5′) | n56 ("complementum altitudinis minimæ … partium 62, Minut. 5") | Sikker |
 | Månen er i dag i gennemsnit ca. 60 jordradier væk (Tycho og Kopernikus: 52 til Månens inderste kant) | Almen viden; n56 | Ret sikker |
 | Stjernen kunne heller ikke sidde på en planets sfære, for så ville den have flyttet sig i løbet af seks måneder, selv på Saturns langsomme | Indledningen 1901 (gengiver side C) | Ret sikker |
-| At den høje og den lave måling **ikke var samme nat**: I november stod Cassiopeia lavest om formiddagen, når det var lyst. Han målte over flere måneder | Vores udregning (stjernetid) og n31 ("Observatione diligenti facta") | Ret sikker. Skriv ikke "samme nat" |
+| Han **skruede tit instrumentet fast** og målte igen med samme vinkel, når stjernen stod højt ved zenit og lavt mod horisonten. Han behøvede altså slet ikke at læse tallet | Opera II s. 338 ("Angulo Instrumenti sæpenumero firmato, prorsusque eodem permanente, interea dum in sublimiori iuxta verticem, & decliviori versus Horizontem positu, Observatio reiterabatur"); Dreyer s. 39-40 ("from time to time during the night") | Sikker. **Fælde:** Skriv hverken "samme nat" eller "ikke samme nat". Der går 12 timer fra højest til lavest. Omkring 11. december stod den højest ca. kl. 18 og lavest ca. kl. 6, begge i mørke. I november var den lavest ca. kl. 8 om morgenen (vores udregning) |
+| **Instrumentet** var en ny sekstant, som han lige havde fået færdig: to arme af valnøddetræ, fire alen (cubiti) lange (ca. 1,6 m), samlet med en metalnagle og med en bue af metal (60° eller 30°, den kunne skiftes) | Opera II s. 331-333 med hans egen tegning ("Sextantem Astronomicum appellavi", "ex ligno Arboris Iuglandum", "longæ quatuor cubitos"); Dreyer s. 38-39 (5½ fod) | Sikker |
+| I 1572 stod stjernen lavest ca. 27,9° og højest ca. 84,3° over horisonten ved Herrevad. I dag ville det være 30,2° og 82,0°, for Jordens akse drejer langsomt (præcession). Nordstjernen stod ca. 3° fra himlens pol | Vores udregning (deklination 61,8° i 1572 og 64,1° i dag); Dreyer s. 40 (61° 47′) | Ret sikker |
 
 ## 4. Lyset og farven (bogen, side D-D2, n60-n62)
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
 | I november var den klarere end alle stjerner og planeter, **også Jupiter og Venus** | n60: "non solùm omnes stellas fixas, sed ipsos etiam Planetas, et quidem Iovem tum terræ proximum, Venerisq; illustre sidus, visibili quantitate exsuperavit" | Sikker |
+| **Hele forløbet i Tychos store værk:** november som Venus, december næsten som Jupiter, januar lidt mindre, februar og marts som de klareste stjerner, **april og maj som anden størrelse**, juli og august som tredje størrelse, mest som de større stjerner i Cassiopeia, oktober og november som fjerde (i november som den ellevte stjerne i Cassiopeia, κ, lige ved siden af), december og januar 1574 knap over femte, **februar som de svageste, sjette, og i marts 1574 kunne den ikke ses mere** | Opera II s. 309 ("donec ultimo Mense Martio adeo exilis reddita fit, ut conspici ulterius prorsus desineret") og s. 308 ("in principium Veris Anni 1574. quando Mense Martio conspici desijt"); Dreyer s. 41-42; Baade i Hinse m.fl. 2023 (arXiv 2309.10120) | Sikker |
+| **Farven i det store værk:** hvid, så gullig, rødlig som Aldebaran omkring forårets begyndelse 1573 og i maj let blygrå ("sublividam") som Saturn, og sådan blev den, til den forsvandt | Opera II s. 309-310 | Sikker |
 | December: næsten som Jupiter. Januar: lidt mindre. Februar og marts: som de klareste stjerner. I begyndelsen af maj 1573: som stjerner af anden størrelse | n61: "mense Decembri, Iovi ferè æquaretur: in Ianuario, illo paulò minor … in Februario et Martio æqualis … in initio nimirum Maii, stellas secundi honoris non excedat" | Sikker |
 | Nogle kunne i begyndelsen se den **om dagen, ved middagstid**, når himlen var klar | n61: "ab aliquibus in initio etiam interdiu iuxta meridiei tempus, cœlo nulla aëris densitate offuscato, nonnunquam cerneretur" | Sikker |
 | Den blinkede som de andre stjerner, og det viste også, at den hørte til blandt dem | n61: "Scintillat etiam, ut reliquæ stellæ fixæ" | Sikker |
 | **Farven:** først hvidlig som Jupiter, så rødlig som Mars, Aldebaran eller stjernen i Orions højre skulder (Betelgeuse), mest som Aldebaran, og i maj bleg som Saturn | n62: "ab initio albicans videbatur, & propius Ioviali splendori accessit … in rutilantem & Martium fulgorem degeneravit: qualis est Aldeboræ, aut illius, quæ in dextro humero Orionis rubescit … propius ad colorem Aldeboræ … in lividam transiit albedinem, ita ut hoc mense Maio, quiddam Saturnium & Veneri simile præ se ferat" | Sikker |
-| Den kunne ses med øjnene **til begyndelsen af 1574** (i over et år) | Wikipedia "SN 1572" ("into early 1574"); `hviddvaerg.js` ("i over et år") | Ret sikker. **Fælde:** "marts 1574" i bogen (side K) handler om måneformørkelsens virkninger, ikke om stjernen |
+| Den kunne ses med øjnene **til begyndelsen af 1574** (i over et år) | Wikipedia "SN 1572" ("into early 1574"); `hviddvaerg.js` ("i over et år") | Sikker, se rækken fra det store værk. **Fælde:** "marts 1574" i bogen fra 1573 (side K) handler om måneformørkelsens virkninger, for bogen udkom før stjernen var væk. Men stjernen holdt også op med at kunne ses i marts 1574 |
 | Den var lysest omkring 16. november, ca. størrelse -4 som Venus | Wikipedia "SN 1572" (Ruiz-Lapuente 2004) | Ret sikker |
 
 ## 5. Bogen
@@ -93,9 +101,9 @@
 
 ## 8. Faktatjekket af drejebogens tekster (19. november 2026)
 *Ca. 40 påstande i drejebogen. Hovedsessionen tjekkede dem selv mod tabellerne ovenfor (de fleste i bogen selv), fordi kilden er én bog, der skal læses på billederne. Rettet undervejs:*
-- "Han spurgte tjenerne og nogle bønder" → "han viste andre stedet" (bogen siger kun det).
-- "Han målte den høj og lav samme nat" → over flere måneder (Cassiopeia stod lavest om formiddagen i november).
-- "Den forsvandt i marts 1574" → "i begyndelsen af 1574" (marts 1574 i bogen handler om formørkelsen).
+- "Han spurgte tjenerne og nogle bønder" → "han viste andre stedet" (bogen siger kun det). **Rettet tilbage 25. december 2026:** Tycho fortæller det selv i sit store værk (afsnit 2).
+- "Han målte den høj og lav samme nat" → over flere måneder (Cassiopeia stod lavest om formiddagen i november). **Rettet 25. december 2026:** "ikke på én nat" var også for skarpt (afsnit 3).
+- "Den forsvandt i marts 1574" → "i begyndelsen af 1574" (marts 1574 i bogen handler om formørkelsen). **Rettet tilbage 25. december 2026:** Den holdt op med at kunne ses i marts 1574 (afsnit 4).
 - "O crassa ingenia står i forordet" → i brevet til Pratensis foran i bogen.
 - "Kobberstik fra 1586, Tycho var 40" → "Tycho var omkring 40" (indskriften siger "i sit 40. år").
 - "Han opfandt ordet nova" → "bogens titel gav navnet".
@@ -111,3 +119,9 @@
 - **"Hvad var stjernen egentlig?":** "Den sugede gas, til den eksploderede" → "Den fik nok gas fra en nabostjerne, til den blev for tung (forskerne er ikke helt enige)", for det er omstridt (afsnit 6, og Hvid dværgs nørd-tekst).
 - **Betelgeuse** "bliver selv en supernova en dag": som Supernova i Kosmos ("måske først om 100.000 år").
 
+### Eftersynet rettet (25. december 2026)
+*De 12 fund i [eftersynet](../eftersyn-boeger/tycho.md) er slået op igen i Opera II og hos Dreyer (OCR-teksterne) og regnet efter. Alle holdt.*
+- **"Livida"** er blygrå, ikke bleg: "er blevet blygrå og hvidlig" (Dreyer: "like lead").
+- **Jern:** En type Ia-supernova laver i gennemsnit ca. 0,6 solmasser nikkel-56, der bliver til jern, mod ca. 0,04-0,1 fra en stjerne, hvis kerne falder sammen (søgeresultater: arXiv 1308.0334, 1307.0928 og astro-ph/0309797). Hvor stor en del af Mælkevejens jern, der kommer derfra, er kilderne uenige om (ca. 15-60 %). Derfor "noget af jernet i dit blod".
+- **Karlsvognen:** Seks af de syv stjerner er af anden størrelse (1,8-2,4), kun Megrez er svagere (3,3). Derfor "de fleste stjerner i Karlsvognen".
+- **Ikke brugt:** I det store værk har Tycho rettet afstandene, fordi øjet sad lidt bag instrumentets midte. OCR-teksten på s. 336 ligner 7° 50½′ til Schedir, 5° 2′ til D og 5° 19′ til G. Tallene skal læses på siden, før de bruges.

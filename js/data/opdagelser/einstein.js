@@ -176,7 +176,7 @@ export function tidRegnestykke(β = 0.87, t = HJEMME) {
       `${b} · ${b} = ${kvadrat}`,
       `1 − ${kvadrat} = ${rest}`,
       `Kvadratroden: Hvilket tal ganget med sig selv giver ${rest}? Ca. ${rod} (afrundet).`,
-      `${t} s · ${rod} ≈ ${svar} s. Det viste uret "Fløjet" i turen, mens uret hjemme viste ${t} s.`,
+      `${t} s · ${rod} ≈ ${svar} s. Det viser uret "Fløjet" også i turen, når du sender det af sted med den fart. Uret hjemme viser ${t} s.`,
     ],
     svar,
   };
@@ -513,7 +513,7 @@ export const LIGNINGER = {
       forfra: 'Forfra',
       hjælp: 'Tryk på et bogstav i ligningen, eller gå led for led.',
       led: [
-        { id: 'L', navn: '*L*', linje: 'Energien, der forsvinder ud som lys (Einstein skriver "Strahlung", stråling). Han målte den i erg, i dag i joule.', idag: 'I dag skriver man E.' },
+        { id: 'L', navn: '*L*', linje: 'Energien, der forsvinder ud som lys (Einstein skriver "Strahlung", stråling). Han målte den i erg (en gammel og meget lille enhed), i dag i joule.', idag: 'I dag skriver man E.' },
         { id: 'V2', navn: '*V*^{2}', linje: 'Lysets fart ganget med sig selv: et kæmpe tal (90 millioner milliarder, når farten er i meter i sekundet).', idag: 'I dag skriver man c².' },
         { id: 'brok', navn: '*L*/*V*^{2}', linje: 'Energien delt med det kæmpe tal. Derfor bliver massen kun en lillebitte smule mindre.' },
         { id: 'masse', navn: 'Masse', linje: 'Hvor svært noget er at sætte i gang eller standse. Einstein spørger i titlen, om "Trägheit" (træghed) afhænger af energien.' },
@@ -596,7 +596,7 @@ export const LIGNINGER = {
     nørd: {
       titel: 'For nørder',
       punkter: [
-        'Han skrev c for lysets fart fra 1907. E = mc² står i hans håndskrift fra 1912, og i 1946 stod den i titlen på en artikel.',
+        'E = mc² står i hans håndskrift fra 1912, og i 1946 stod den i titlen på en artikel.',
         'Andre var tæt på før ham: Poincaré gav i 1900 lysets energi en "tænkt" masse E/c², og Hasenöhrl fandt i 1904-1905 et tal for lys i en kasse, der var for stort. Einstein var den første, der sagde, at det gælder al energi.',
         'I 1933 passede energien, når lithium og protoner blev til to heliumkerner, med formlen inden for en halv procent.',
         'I Stjerneovnen vejer heliumkernen ca. 0,7 % mindre end de fire protoner, den blev lavet af. Forskellen er sendt ud som den energi, Solen lyser med.',
@@ -699,11 +699,11 @@ export const LIGNINGER = {
       hjælp: 'Tryk på et bogstav i ligningen, eller gå led for led.',
       led: [
         { id: 'g', navn: '*g*_{*im*}', linje: 'Rumtidens målestokke og ure i hvert punkt: hvordan man måler afstand og tid lige dér. Det er det, man leder efter.' },
-        { id: 'G', navn: '*G*_{*im*}', linje: 'Et mål for, hvor krum rumtiden er. Det regnes ud af g_im, og af hvordan den ændrer sig fra sted til sted.', idag: 'I dag hedder Einsteins G_im Ricci-tensoren og skrives R_μν.' },
+        { id: 'G', navn: '*G*_{*im*}', linje: 'En del af rumtidens krumning: den del, stoffet lige dér bestemmer. I det tomme rum om Solen er den 0, men rumtiden krummer stadig. Den regnes ud af g_im, og af hvordan g_im ændrer sig fra sted til sted.', idag: 'I dag hedder Einsteins G_im Ricci-tensoren og skrives R_μν.' },
         { id: 'im', navn: '*i*, *m*', linje: 'Tal fra 1 til 4: tre retninger i rummet og tiden. Derfor er det ikke én ligning, men mange (se "Regn selv").' },
         { id: 'kappa', navn: 'κ', linje: 'Et lillebitte tal, hvor Newtons tyngdekonstant gemmer sig. Derfor skal der meget masse til, før rumtiden krummer mærkbart.', idag: 'κ hedder "kappa". I dag skriver man 8πG/c⁴ i stedet.' },
         { id: 'T', navn: '*T*_{*im*}', linje: 'Hvor meget energi der er (og dermed masse, se opslaget før), hvordan den strømmer, og hvor hårdt den trykker. Einstein kalder det stoffets energitensor.' },
-        { id: 'halv', navn: '½ *g*_{*im*}*T*', linje: 'Det nye stykke fra 25. november, der fik det hele til at passe. T uden små bogstaver er én samlet sum af alle T_im.' },
+        { id: 'halv', navn: '½ *g*_{*im*}*T*', linje: 'Det nye stykke fra 25. november, der fik det hele til at passe. T uden små bogstaver er ét samlet tal, regnet ud af alle T_im og g_im.' },
         { id: 'lig', navn: '=', linje: 'Ikke en udregning, men en regel, der skal gælde i hvert punkt, hele tiden.' },
       ],
       // Efter det sidste led: John Wheelers korte udgave (uden anførselstegn, ordlyden varierer, faktafilen afsnit 4) og
@@ -754,7 +754,7 @@ export const LIGNINGER = {
       linje: 'Seks steder fra 1915 og 1916 på tysk og dansk',
       note: 'Det tyske er skrevet af efter siderne. Den danske oversættelse er vores egen.',
       rækker: [
-        { hvor: '1915, s. 844: På en lidt anden måde', tysk: 'Neuerdings finde ich nun, daß man ohne Hypothese über den Energietensor der Materie auskommen kann, wenn man den Energietensor der Materie in etwas anderer Weise in die Feldgleichungen einsetzt, als dies in meinen beiden früheren Mitteilungen geschehen ist. Die Feldgleichungen für das Vakuum, auf welche ich die Erklärung der Perihelbewegung des Merkur gegründet habe, bleiben von dieser Modifikation unberührt.', dansk: 'Nu finder jeg, at man kan klare sig uden en hypotese om stoffets energitensor, hvis man sætter stoffets energitensor ind i feltligningerne på en lidt anden måde, end jeg gjorde i mine to tidligere meddelelser. Feltligningerne for det tomme rum, som jeg byggede forklaringen af Merkurs periheldrejning på, bliver ikke berørt af denne ændring.' },
+        { hvor: '1915, s. 844: På en lidt anden måde', tysk: 'Neuerdings finde ich nun, daß man ohne Hypothese über den Energietensor der Materie auskommen kann, wenn man den Energietensor der Materie in etwas anderer Weise in die Feldgleichungen einsetzt, als dies in meinen beiden früheren Mitteilungen geschehen ist. Die Feldgleichungen für das Vakuum, auf welche ich die Erklärung der Perihelbewegung des Merkur gegründet habe, bleiben von dieser Modifikation unberührt.', dansk: 'Nu finder jeg, at man kan klare sig uden en hypotese om stoffets energitensor, hvis man sætter stoffets energitensor ind i feltligningerne på en lidt anden måde, end jeg gjorde i mine to tidligere meddelelser. Feltligningerne for det tomme rum, som jeg byggede forklaringen af Merkurs periheldrejning på, bliver ikke berørt af denne ændring. (Periheldrejning: Det punkt i banen, der er tættest på Solen, flytter sig langsomt.)' },
         { hvor: '1915, s. 845, linje 1-2: Ti ligninger', tysk: 'Die allgemein kovarianten zehn Gleichungen des Gravitationsfeldes in Räumen, in denen »Materie« fehlt, erhalten wir, indem wir ansetzen G_im = 0.', dansk: 'De ti generelt kovariante ligninger (de ser ens ud, uanset hvilke koordinater man bruger) for tyngdefeltet i rum, hvor der ikke er "stof", får vi ved at sætte G_im = 0.' },
         { hvor: '1915, s. 845, linje 9-10: Med stof', tysk: 'Ist in dem betrachteten Raume »Materie« vorhanden, so tritt deren Energietensor auf der rechten Seite von (2) bzw. (3) auf. Wir setzen G_im = −κ(T_im − ½ g_im T).', dansk: 'Er der "stof" i det rum, vi ser på, så kommer dets energitensor ind på højre side af (2) eller (3). Vi sætter G_im = −κ(T_im − ½ g_im T).' },
         { hvor: '1915, s. 847: Endelig færdig', tysk: 'Damit ist endlich die allgemeine Relativitätstheorie als logisches Gebäude abgeschlossen. Das Relativitätspostulat in seiner allgemeinsten Fassung, welches die Raumzeitkoordinaten zu physikalisch bedeutungslosen Parametern macht, führt mit zwingender Notwendigkeit zu einer ganz bestimmten Theorie der Gravitation, welche die Perihelbewegung des Merkur erklärt.', dansk: 'Dermed er den almene relativitetsteori endelig færdig som en logisk bygning. Relativitetspostulatet i sin mest almene form, der gør rumtidens koordinater til tal uden fysisk betydning, fører med tvingende nødvendighed til en helt bestemt teori om tyngdekraften, og den forklarer Merkurs periheldrejning.' },
@@ -779,7 +779,6 @@ export const LIGNINGER = {
       titel: 'Ærligt talt',
       linje: 'Hvad siden ikke siger, og hvad vi har gjort lettere',
       punkter: [
-        'Ligningen ser anderledes ud i dag: Einsteins G_im er det, man nu kalder Ricci-tensoren, ½-leddet står på den anden side, og Λ kom til i 1917. Det er den samme ligning skrevet på en anden måde.',
         '"Led for led" er gjort meget lettere: g_im, G_im og T_im er hver ti tal, der hænger sammen, og at regne med dem kræver tensorregning fra universitetet.',
         'Man kan ikke regne Merkur eller lyset ud med ligningen alene. Einstein regnede med tilnærmelser, der passer, når tyngden er svag, og dér bliver ligningen til Newtons lov.',
         'Siden er Googles skanning af et eksemplar fra University of Minnesota (i 1915 hed akademiet "Königlich Preußische Akademie der Wissenschaften"). "Sat tekst" er de samme linjer sat af os.',
@@ -810,7 +809,7 @@ export const OM = {
     { tal: '38 milliontedele sekund', tekst: 'så meget går urene i GPS-satellitterne hurtigere end på jorden hvert døgn' },
   ],
   // Delens kernesætning passer kun halvt (drejebogen afsnit 1): Han regnede, og andre målte. Nobelprisen: fakta-videnskabsfolk.md afsnit 8
-  sætninger: 'Einstein regnede, og andre målte efter: Urene i fly og satellitter, lyset, der bøjes ved Solen, og Merkurs bane passer alle med hans ligninger. Han fik nobelprisen i fysik, men ikke for relativitetsteorien. Ligningerne bruges hver dag, når din telefon finder vej med GPS.',
+  sætninger: 'Einstein regnede, og det passer med målingerne: Urene i fly og satellitter, lyset, der bøjes ved Solen, og Merkurs bane følger alle hans ligninger. Han fik nobelprisen i fysik, men ikke for relativitetsteorien. Ligningerne bruges hver dag, når din telefon finder vej med GPS.',
   // Gør det selv (drejebogen afsnit 12, tjekket på skærmen i E5): I Rejsen i tid er det "du", der flyver, og "Tvillingen"
   // bliver hjemme (ikke en tvilling, der sendes ud). Knappen hedder "🚀 Flyv til …" (i forløbet "Flyv til TRAPPIST-1")
   knap: {
@@ -828,7 +827,7 @@ export const OM = {
       // Faktafilen afsnit 3 (1933), 4 og 5 (Merkur 43″, Newcomb, 1919 usikker), hvorfor.js og Rejsen i tid (Hafele og
       // Keating 1971: "næsten som regnet ud"). Pound og Rebka står i tyngdens "For nørder"
       spørgsmål: 'Hvordan ved man, at han havde ret?',
-      svar: 'Andre målte efter. I 1933 passede energien, når lithium blev ramt af protoner, med E = mc² inden for en halv procent. Merkurs bane drejer 43 buesekunder (en lillebitte vinkel) pr. århundrede mere, end Newtons lov giver, præcis som Einstein regnede ud. Lyset bøjes ved Solen: Målingerne ved solformørkelsen i 1919 var usikre, men senere målinger har vist det meget præcist.\n\nOg i 1971 fløj man atomure jorden rundt i passagerfly. Da de kom hjem, gik de forkert i forhold til urene på jorden, næsten præcis som ligningerne siger.',
+      svar: 'Andre målte efter. I 1933 passede energien, når lithium blev ramt af protoner, med E = mc² inden for en halv procent. Merkurs bane var en gammel gåde: Den drejer 43 buesekunder (en lillebitte vinkel) pr. århundrede mere, end Newtons lov giver. Det vidste man længe før Einstein, og hans ligninger gav netop det tal. Lyset bøjes ved Solen: Målingerne ved solformørkelsen i 1919 var usikre, men senere målinger har vist det meget præcist.\n\nOg i 1971 fløj man atomure jorden rundt i passagerfly. Da de kom hjem, gik de forkert i forhold til urene på jorden, næsten præcis som ligningerne siger.',
     },
     {
       // fakta-videnskabsfolk.md afsnit 8 (nobelprize.org "The Nobel Prize in Physics 1921")
@@ -859,13 +858,11 @@ export const OM = {
       // Faktafilen afsnit 5
       '"Alt er relativt" er en misforståelse. Teorien bygger på to ting, der er ens for alle: naturens love og lysets fart.',
       // fakta-videnskabsfolk.md afsnit 8
-      '"Einstein dumpede i matematik" er en myte. Som 16-årig, et år før man plejede, dumpede han den almene del af optagelsesprøven til den tekniske højskole i Zürich, men i fysik og matematik klarede han sig med udmærkelse.',
+      '"Einstein dumpede i matematik" er en myte. Som 16-årig, to år yngre end reglerne sagde, dumpede han den almene del af optagelsesprøven til den tekniske højskole i Zürich, men i fysik og matematik klarede han sig med udmærkelse.',
       // Faktafilen afsnit 5 (Gamow, men Alpher og Wheeler sagde også, at de havde hørt det: derfor "kun fra andre, især
       // Gamow") og Wikipedia "Cosmological constant" / "Static universe" (1917 for et univers, der står stille; droppet
       // efter Hubbles målinger, 1931; mørk energi 1998)
       'I 1917 satte han et ekstra led, Λ (lambda), ind i ligningen, så universet kunne stå stille. Da man fandt ud af, at universet udvider sig, droppede han det igen. At han kaldte det "min største brøler", kender vi kun fra andre, især fysikeren George Gamow. Det står ikke i hans egne tekster. I dag er Λ med igen, fordi universet udvider sig hurtigere og hurtigere.',
-      // Faktafilen afsnit 5 (Hilbert) og afsnit 4 (25. november 1915)
-      'Han lagde feltligningen frem for akademiet i Berlin den 25. november 1915, ti år efter artiklen om tiden.',
       { tekst: 'Han og hans ven Niels Bohr var uenige om kvantefysikken resten af livet.', gaa: 'opdagelser:bohr:vennen', knap: 'Vennen i København' },
     ],
   },
@@ -874,7 +871,7 @@ export const OM = {
     linje: 'Det, han ikke gjorde selv, og det, turen snyder med.',
     punkter: [
       // Drejebogen afsnit 1: delens kernesætning ("De så efter og målte") passer kun halvt
-      'Einstein målte ikke selv. Han regnede ud fra to regler og sagde, hvad andre skulle måle. Målingerne kom bagefter, nogle først mange år senere.',
+      'Einstein målte ikke selv. Han regnede ud fra to regler og sagde, hvad andre skulle måle. De fleste målinger kom bagefter, nogle først mange år senere. Men Merkurs bane var en gammel gåde, som hans ligninger løste.',
       // Faktafilen afsnit 5 (Joffe 1955, Stachel, Esterson og Cassidy 2019) og fælden "Mileva Marić, fysikeren"
       'Nogle har ment, at hans første kone, Mileva Marić, der læste fysik og matematik sammen med ham i Zürich, var med til at skrive artiklerne fra 1905. De er kun underskrevet af ham, og der findes ingen tekster om fysik fra hendes hånd. Derfor mener de fleste historikere det ikke, men nogle mener, at hun var en, han kunne tale fysik med.',
       // Fælden "Man bliver tungere ved høj fart" (fakta-faelder.md)

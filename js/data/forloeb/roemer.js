@@ -51,7 +51,7 @@ export const HIMLENS_UR = {
       gæt: {
         // Det rigtige svar står ikke samme sted i de tre gæt (som hos Tycho)
         valg: [
-          { tekst: 'Io kommer til tiden', svar: 'Nej. Io går lige hurtigt, men vi ser den komme senere og senere.' },
+          { tekst: 'Io kommer til tiden', svar: 'Nej. Vi ser den komme senere og senere.' },
           { tekst: 'Io kommer for sent', svar: 'Rigtigt gættet!' },
           { tekst: 'Io kommer for tidligt', svar: 'Nej, det gør den, når Jorden kommer tættere på Jupiter.' },
         ],
@@ -64,7 +64,9 @@ export const HIMLENS_UR = {
     {
       id: 'hvorfor',
       kapitel: 'Hvorfor?',
-      spørg: 'Io går lige hurtigt rundt hele tiden. Hvorfor ser vi den så komme for sent i november?',
+      // Ikke "Io går lige hurtigt rundt": Det sagde nej til det første svar på forhånd, og Io går ikke helt jævnt
+      // (eftersynet, 25. december 2026)
+      spørg: 'I november ser vi Io komme for sent. Hvad kan grunden være?',
       gæt: {
         // Alene: Med svarene og knapperne "Io kommer ud", "August" og "November" rullede linjen på 844×390 (B20)
         alene: true,
@@ -83,7 +85,7 @@ export const HIMLENS_UR = {
       // 10,1 minut (Horizons, afsnit 4). "var": Ved de nærmeste oppositioner er Jupiter kun ca. 590 mio. km væk.
       // Nutidens tal, ikke Rømers (fælden "Rømer målte lysets fart"), og scenen siger det samme under mærkerne
       mereSpørg: 'Hvorfor tænder en lampe så på et øjeblik?',
-      mere: 'Lyset kan nå over syv gange rundt om Jorden på ét sekund, så i en stue er det fremme med det samme. Men Jupiter var over 600 millioner km væk, og i november ca. 180 millioner km længere.',
+      mere: 'Lyset kan nå over syv gange rundt om Jorden på ét sekund, så i en stue er det fremme med det samme. Men i august var Jupiter over 600 millioner km væk, og i november var den ca. 180 millioner km længere væk.',
       ord: [],
     },
     {

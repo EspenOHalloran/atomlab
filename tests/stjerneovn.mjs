@@ -57,9 +57,17 @@ const pl = await page.evaluate(async () => {
   const farve = (T) => { f.temperatur(T); return f.plasma().traad; };
   const kold = farve(1), sol = farve(15), varm = farve(120);
   f.temperatur(15);
-  const t0 = f.plasma().tid;
-  f.spolAlt(1);
-  const t1 = f.plasma().tid;
+  // Trådene følger ovnens tid. Smelter to kerner selv sammen til noget nyt lige i målingen, går tiden næsten i stå i et øjeblik
+  // (W3), og trådene med (0,17 i stedet for 1,0: 1 af 250 målinger, 25. december 2026). Så måles der i et sekund uden fusion.
+  let t0, t1, om = -1;
+  do {
+    om++;
+    const e0 = f.energi(), iØjeblik = Boolean(f.øjeblik());
+    t0 = f.plasma().tid;
+    f.spolAlt(1);
+    t1 = f.plasma().tid;
+    if (!iØjeblik && f.energi() === e0) break;
+  } while (om < 40);
   document.querySelector('#fusTid [data-tid="pause"]').click();
   f.spolAlt(1);
   const t2 = f.plasma().tid;
@@ -72,7 +80,7 @@ const pl = await page.evaluate(async () => {
   const glimt = { lamper: lamper(), styrke: f.lampe().styrke, ringe: f.plasma().ringe, vist: f.plasma().vist };
   verden.renderer.render(verden.scene, verden.kamera);
   const nye = shadere() - før;
-  return { ro, kold, sol, varm, gik: t1 - t0, stod: t2 - t1, glimt, nye };
+  return { ro, kold, sol, varm, gik: t1 - t0, om, stod: t2 - t1, glimt, nye };
 });
 const hvid = ([r, , b]) => b / r; // blåt delt med rødt: 0 er rødt, 1 er hvidt
 tjek('plasma: rødt, når det er koldt, og mod hvidt, når det er varmt', hvid(pl.kold) < hvid(pl.sol) && hvid(pl.sol) < 0.1 && hvid(pl.varm) > 0.2 && pl.varm[1] > 2 * pl.sol[1], JSON.stringify(pl));
@@ -159,6 +167,14 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
 // Mere plads på tablet og telefon (6. december 2026): Ovnen passes ind i hullet (#fusionHul) uden for "Næste skridt", på
 // tablet på langs står knapperne i en bjælke under scenen, og på telefon på langs er højre panel foldet første gang
 {
+  // Kameraet er zoomet på plads. Med en fast pause (1,5 s) var ovnen kun 326 af 341 px, når der blev tegnet få billeder
+  // (under belastning, 25. december 2026). Først to billeder, for zoomet starter i det næste
+  const zoomet = (p) => p.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js'), billede = () => new Promise((r) => requestAnimationFrame(r));
+    await billede();
+    await billede();
+    for (let i = 0; i < 1000 && verden.målAfstand != null; i++) await billede();
+  });
   const mål = {};
   for (const [navn, w, h] of [['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true })).newPage();
@@ -167,7 +183,7 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
     await p.evaluate(() => localStorage.setItem('atomlabGuide', JSON.stringify({ fusion: 1, 'fusion-rejse': 1 })));
     await p.reload({ waitUntil: 'commit' });
     await p.waitForFunction(() => window.atomlabTest?.fusion && document.querySelector('#fusion:not(.skjult)'), null, { timeout: 120000, polling: 250 });
-    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    await zoomet(p);
     // "Næste skridt" i sin højeste tilstand: den længste tekst med "Vis mig"
     mål[navn] = await p.evaluate(() => {
       document.getElementById('fusMissionTekst').textContent = 'Skyd en proton mod deuterium, den orange (D + p)';
@@ -190,7 +206,8 @@ tjek('Vis mig efter et eget skud laver en reaktion 120 af 120 gange', visMig ===
       await p.click('#fusion .panel-fane.venstre');
       // Tabletten drejes: ovnen passes ind i det nye hul
       await p.setViewportSize({ width: 768, height: 1024 });
-      await p.waitForTimeout(1500);
+      await p.waitForTimeout(500); // (siden lægges om)
+      await zoomet(p);
       mål.drejet = await p.evaluate(() => atomlabTest.fusion.plads());
     }
     await p.context().close();

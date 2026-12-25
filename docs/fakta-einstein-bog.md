@@ -117,11 +117,11 @@ Alle sidetal, titler og datoer i tabellen er læst på siderne (**Sikker**), und
 | Led | Hvad det betyder (forenklet, og det siges) |
 |---|---|
 | *g*_im | Rumtidens "målestokke og ure" i hvert punkt: hvordan man måler afstande og tid lige dér. Det er det, man leder efter |
-| *G*_im | Et mål for, hvor krum rumtiden er (regnet ud af *g*_im og hvordan den ændrer sig). **Ikke** det samme *G* som i dag (se fælderne) |
+| *G*_im | **En del af** rumtidens krumning: den del, stoffet lige dér bestemmer (regnet ud af *g*_im og hvordan den ændrer sig). Uden om Solen er den 0, selv om rumtiden stadig krummer (rettet 25. december 2026). **Ikke** det samme *G* som i dag (se fælderne) |
 | *i*, *m* | Tal fra 1 til 4: tre retninger i rummet og tiden (*x*₄). 4 · 4 = 16 par, men *G*_im = *G*_mi, så der er **10 forskellige ligninger** |
 | *κ* | Et lille tal, hvor Newtons tyngdekonstant gemmer sig. Fordi det er så lille, skal der meget masse til, før rumtiden krummer mærkbart |
 | *T*_im | Energitensoren: hvor meget energi (og dermed masse, opslag 2) der er, hvordan den strømmer, og hvor hårdt den trykker |
-| *T* | Én samlet sum af *T*_im (formel (5)) |
+| *T* | Ét samlet tal, regnet ud af alle *T*_im og *g*_im (formel (5): hvert *T* ganges med et *g*, før der lægges sammen) |
 | ½ *g*_im *T* | Det nye stykke fra 25. november, der får energien til at passe |
 | = | Ikke en udregning, men en regel, der skal gælde i hvert punkt, hele tiden |
 | I dag | R_μν − ½ R g_μν + Λ g_μν = (8πG/c⁴) T_μν. Uden Λ er det den samme ligning, bare "vendt om": ½-leddet står på den anden side |

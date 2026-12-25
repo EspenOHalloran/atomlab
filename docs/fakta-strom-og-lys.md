@@ -205,7 +205,7 @@ Nye fagord i forslag 1: *magnetfelt* og *induktion* (kan undgås: "en magnet, de
 - **"Strømmen løber fra plus til minus, ligesom elektronerne."** Den aftalte retning er plus til minus, men elektronerne går den anden vej.
 - **"Kompasset peger mod Jordens magnetiske nordpol, som er en nordpol."** Den er fysisk en sydpol.
 - **"Alle metaller er magnetiske."** Kun jern, kobolt og nikkel (og gadolinium, når det er koldt). Kobber og aluminium er ikke.
-- **"Ørsted var den første."** Romagnosi skrev om noget lignende i 1802, men det blev ikke kendt. Skriv "Ørsted viste det i 1820, så hele verden fik det at vide". (Fælden om tilfældet står i fakta-videnskabsfolk.md.)
+- **"Ørsted var den første."** Romagnosi skrev om noget lignende i 1802, men det blev ikke kendt. Skriv "Ørsted viste det i 1820, så hele verden fik det at vide", eller "ja, så vidt vi ved" med Romagnosi lige efter: Ørsted var den første med en lukket kreds og nålen uden for den (Falconer, arXiv 2306.06424). (Fælden om tilfældet står i fakta-videnskabsfolk.md.)
 - **"Mikrobølgeovnen rammer vandets resonans."** Nej. Alle polære molekyler varmes, og 2,45 GHz er valgt af andre grunde.
 - **"Mobiltelefoner og Wi-Fi sender radioaktiv stråling."** Radiobølger er ikke ioniserende. Ioniserende stråling begynder i ultraviolet (grænsen er ikke skarp, ofte 10 eV).
 - **"Det er strømmen, ikke spændingen, der slår ihjel."** Halvt rigtigt: Det er strømmen gennem kroppen, der skader, men spændingen bestemmer, hvor stor den bliver. Skriv "Stikkontakten kan slå ihjel. Et lille batteri kan ikke skubbe strøm nok gennem huden".

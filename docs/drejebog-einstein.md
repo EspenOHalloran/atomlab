@@ -45,7 +45,7 @@ Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med ha
 
 | Trin | Spørg | Gæt | Gør | Så | Ord |
 |---|---|---|---|---|---|
-| 1 *Bern, 1905: Toget og lyset* | Et tog kører forbi en perron. Der sidder en lygte foran på toget og en på perronen. Hvilket lys kommer først? | – | Tryk på "Tænd begge", og se, hvilket lysglimt der kommer først frem til målet | De kom samtidig. Lyset bliver ikke hurtigere af, at toget kører: Det er Einsteins regel om lyset, og den er målt mange gange siden | – |
+| 1 *Bern, 1905: Toget og lyset* | Et tog kører forbi en perron. Der sidder en lygte foran på toget og en på perronen. Hvilket lys kommer først? | – | Tryk på "Tænd begge", og se, hvilket lysglimt der kommer først frem til målet | De når Mål samtidig: Lyset bliver ikke hurtigere af, at toget kører. Og det mærkelige: En, der sidder i toget, måler præcis samme fart (rettet 25. december 2026: uden det sidste led følger trin 2 ikke af trin 1) | – |
 | 2 *Uret, der flyver en tur* | To ure går helt i takt. Det ene bliver hjemme. Det andet flyver en tur rundt, meget hurtigt, og kommer tilbage. Hvad viser det? | *Det samme som uret hjemme* / *Mindre tid* / *Mere tid* | Vælg farten, og send uret af sted. Sammenlign urene, når det er hjemme | Uret, der fløj, er bagud. Når lyset skal være lige hurtigt for alle, kan tiden ikke være det | relativitetsteori |
 | 3 *Batteriet på vægten* | Et batteri får en lampe på 100 W til at lyse i en time. Lys og varme forsvinder ud i rummet. Bliver batteriet og lampen lettere? | *Nej, lys vejer ingenting* / *Ja, en lillebitte smule* / *Ja, så man kan mærke det* | Tænd lampen, og spol en time frem. Se på vægten | Ja, men kun 4 milliardtedele gram. Masse er energi: E = mc². Solen bliver over 4 millioner ton lettere hvert sekund, fordi den lyser | – |
 | 4 *Uret højt oppe (1915)* | Ti år senere gjorde Einstein sin teori færdig med tyngdekraften: Tunge ting krummer rumtiden, og tæt på dem går tiden langsommere. Et ur ligger på jorden, og et andet sidder i en GPS-satellit højt oppe, hvor det farer af sted. Hvilket går hurtigst? | *Uret på jorden* / *Uret i satellitten* / *De går lige hurtigt* | Træk satellitten op, og se, hvor meget urene skiller sig ud på et døgn | Uret i satellitten vinder ca. 38 milliontedele sekund om dagen. Uden Einsteins ligninger ville din GPS tage ca. 10 km fejl om dagen | rumtid |
@@ -162,7 +162,7 @@ På telefon og højkant: siden øverst, ligningen under, og resten ruller (klass
 | Led | Linjen |
 |---|---|
 | *g*ᵢₘ | Rumtidens målestokke og ure i hvert punkt: hvordan man måler afstand og tid lige dér. Det er det, man leder efter |
-| *G*ᵢₘ | Et mål for, hvor krum rumtiden er. Det regnes ud af *g*ᵢₘ |
+| *G*ᵢₘ | En del af rumtidens krumning: den del, stoffet lige dér bestemmer. I det tomme rum om Solen er den 0, men rumtiden krummer stadig. Den regnes ud af *g*ᵢₘ (rettet 25. december 2026) |
 | *i*, *m* | Tal fra 1 til 4: tre retninger i rummet og tiden |
 | κ | Et lillebitte tal, hvor Newtons tyngdekonstant gemmer sig. Derfor skal der meget masse til, før rumtiden krummer mærkbart |
 | *T*ᵢₘ | Hvor meget energi (og dermed masse, opslag 4) der er, hvordan den strømmer, og hvor hårdt den trykker |
@@ -196,11 +196,11 @@ På telefon og højkant: siden øverst, ligningen under, og resten ruller (klass
 ## 10. Opslag 6: Om Einstein (bogens sidste opslag)
 *Budgettet: titel, højst to tal, højst tre sætninger, højst fire spørgsmål. Derefter "Vil du vide mere?" og "Ærligt talt", lukkede.*
 
-**Fremme:** "Albert Einstein (1879-1955)". To tal: **26 år** (hans alder, da han skrev de to første ligninger i 1905) og **38 milliontedele sekund** (så meget går GPS-urene for hurtigt pr. døgn). Tre sætninger: "Einstein regnede, og andre målte efter: Urene i fly og satellitter, lyset, der bøjes ved Solen, og Merkurs bane passer alle med hans ligninger. Han fik nobelprisen for 1921, men ikke for relativitetsteorien. Ligningerne bruges hver dag, når din telefon finder vej med GPS." Den vigtige knap: **"Send et ur på rejse ›"** (Gør det selv, afsnit 12).
+**Fremme:** "Albert Einstein (1879-1955)". To tal: **26 år** (hans alder, da han skrev de to første ligninger i 1905) og **38 milliontedele sekund** (så meget går GPS-urene for hurtigt pr. døgn). Tre sætninger: "Einstein regnede, og det passer med målingerne: Urene i fly og satellitter, lyset, der bøjes ved Solen, og Merkurs bane følger alle hans ligninger. Han fik nobelprisen for 1921, men ikke for relativitetsteorien. Ligningerne bruges hver dag, når din telefon finder vej med GPS." Den vigtige knap: **"Send et ur på rejse ›"** (Gør det selv, afsnit 12).
 
 **Fire spørgsmål ("Hvorfor?"):**
 1. **Hvorfor skrev han ikke E = mc²?** Han kaldte lysets fart *V* og energien *L*, så han skrev, at massen bliver *L*/*V*² mindre. Bogstavet *c* brugte han fra 1907, og E = mc² står i hans håndskrift fra 1912.
-2. **Hvordan ved man, at han havde ret?** I 1933 passede energien fra lithium og protoner med E = mc² inden for en halv procent. Merkurs bane drejer de 43″, han regnede ud. Lyset bøjes ved Solen: Målingerne ved solformørkelsen i 1919 var usikre, men senere målinger har vist det meget præcist. Og atomure i fly og satellitter går næsten præcis, som ligningerne siger.
+2. **Hvordan ved man, at han havde ret?** I 1933 passede energien fra lithium og protoner med E = mc² inden for en halv procent. Merkurs bane var en gammel gåde: De 43″ kendte man længe før Einstein, og hans ligninger gav netop det tal. Lyset bøjes ved Solen: Målingerne ved solformørkelsen i 1919 var usikre, men senere målinger har vist det meget præcist. Og atomure i fly og satellitter går næsten præcis, som ligningerne siger.
 3. **Fik han nobelprisen for relativitetsteorien?** Nej. Han fik prisen for 1921 (givet i 1922) for sit arbejde i teoretisk fysik og især for loven om den fotoelektriske effekt: at lys kommer i små portioner. Den artikel skrev han også i 1905.
 4. **Fandt han på det hele alene?** Han byggede på andre: Poincaré og andre havde regnet med lys og bevægelse før ham, han talte med vennen Besso, og matematikeren Grossmann hjalp ham med matematikken til tyngdekraften. Men de to regler og det, han regnede ud af dem, var hans.
 
@@ -219,7 +219,7 @@ På telefon og højkant: siden øverst, ligningen under, og resten ruller (klass
 **Vil du vide mere? (For nørder):**
 - I 1905 skrev han fire store artikler i *Annalen der Physik*, mens han arbejdede på patentkontoret: om lys i små portioner, om små partikler, der danser rundt i en væske (Brownske bevægelser), om tiden og om energien.
 - Ordet "relativitetsteori" er ikke hans. Artiklen siger "Prinzip der Relativität", og ordet kom fra Planck og Bucherer i 1906. Teorien bygger på to ting, der er *ens* for alle (lovene og lysets fart), så "alt er relativt" er en misforståelse.
-- "Einstein dumpede i matematik" er en myte. Han dumpede den almene del af optagelsesprøven til den tekniske højskole i Zürich som 16-årig (et år før tiden), men klarede sig med udmærkelse i fysik og matematik.
+- "Einstein dumpede i matematik" er en myte. Han dumpede den almene del af optagelsesprøven til den tekniske højskole i Zürich som 16-årig (to år yngre end reglerne sagde), men klarede sig med udmærkelse i fysik og matematik.
 - "Den kosmologiske konstant var min største brøler" har vi kun fra fysikeren George Gamow. Ingen har fundet det i Einsteins egne tekster.
 
 ## 11. Billederne (kilde og licens)

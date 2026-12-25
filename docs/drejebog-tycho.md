@@ -38,6 +38,7 @@ Bogen er en 2D-bog som Huygens' (planen, afsnit 3 og 4, `js/bog.js`). Én ting a
 - **Knappen** "Begynd ›". Første gang er det det eneste, man kan trykke på. Telefon og lav skærm: mindre portræt, så "Begynd" ses uden at rulle (som Huygens).
 
 ## 5. Opslag 2: Turen "Den nye stjerne"
+*Rettet efter [eftersynet](eftersyn-boeger/tycho.md) 25. december 2026: Trin 1 spørger "Kan du finde stjernen, der ikke plejer at være der?" (forsiden har lige vist den), Tycho spørger sine tjenere og nogle bønder, og skyderen går til marts 1574 med Tychos egne sammenligninger måned for måned.*
 Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med handlingen. Hver "Så" har højst to sætninger. Gæt i tre af fire trin.
 
 | Trin | Spørg | Gæt | Gør | Så | Ord |
@@ -61,6 +62,7 @@ Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med ha
 **Forordet** (bogtekst med stort forbogstav, broen fra turen): "**Knudstrup, foråret 1573.** Tycho får nogle skrifter fra Tyskland. De kalder stjernen en komet og siger, at den kun er 12-15 gange Jordens radius væk, langt tættere på end Månen. Tycho bliver vred: Så ville den hoppe over tre grader, og det kunne enhver se med øjnene! Han har målt afstanden fra den nye stjerne til tre stjerner i Cassiopeia med et fint instrument, der kan vise ned til et minut (en tresindstyvendedel af en grad). Kan du finde stjernen ud fra hans tal?" og "Prøv gåden ›".
 
 **Gåden:** Tychos kort i træsnitsstil (s. B1b) med A-H, men **uden I**. Tre stjerner har en knap med Tychos tal: **B Schedir 7° 55′**, **G stolens top 5° 21′** og **D ved hoften 5° 1′**. Et tryk på en stjerne slår en cirkel med det tal som en passer (den tegnes rundt på 0,6 s). Hvor cirklerne mødes, står den nye stjerne.
+- *Rettet 25. december 2026:* Med B og et af de andre ligger det ene mødested uden for kortet, og så siger linjen det.
 - **To cirkler** (G og D, dem Tycho selv regnede med) mødes **to steder**. Linjen siger: "To steder passer. Hvilket af dem?" Den tredje (B) går kun gennem det ene. *Det er det, man selv finder.* (Tycho vidste i forvejen, hvilken side den stod på, se "Ærligt talt".)
 - Et tryk på mødestedet: Stjernen I tegnes på kortet som i bogen, og linjen siger **"Alle tre passer."** Kun det ene sted gløder, et tryk forkert ryster lidt (B5).
 - **Bagefter:** En lille boks "Og i dag?" med nutidens tal: 7° 50′, 5° 21′ og 5° 0′. "Tycho ramte inden for 5 minutter, en sjettedel af Månens bredde, uden kikkert." Knappen "Se tallene i bogen fra 1573 ›" (bladrer).
@@ -94,7 +96,7 @@ Faksimilen fra 1901 (afsnit 11), fire sider som en sti. **Linjen øverst:** "*De
 | Brevet, 1-4 | … carere, visus diversitate: cùm tamen, si 15 saltem removeretur terræ semidiametris, ut illi sentiunt, in circulo Verticali, Horizonti vicina, paralaxin 3 Grad. plus ⅓ induxisset: sin verò 12. saltem (ut alii volunt) eandem, 4. partium cum ¼ effecisset. | … (at stjernen er) uden parallakse. Var den kun 15 jordradier væk, som de mener, ville den nær horisonten flytte sig 3⅓ grad, og var den kun 12 væk (som andre vil have det), 4¼ grad. |
 | Brevet, 4-7 | Hæ verò tantæ differentiæ loci illius, à maxima altitudine in minimam, etiam sine instrumento, solis oculis, diligenter consideranti animadverti poterant. O crassa ingenia. O cæcos cœli spectatores. | Så store forskelle i dens plads, fra den står højest til lavest, kunne enhver, der så godt efter, se uden instrument, med øjnene alene. O tykke hoveder! O blinde iagttagere af himlen! |
 | D2, 9-16 | Quantùm verò ad colorem huius stellæ attinet, non semper eundem retinuit, sed ab initio albicans videbatur, & propius Ioviali splendori accessit: progressu autem temporis, lumine coarctato & inspissato, in rutilantem & Martium fulgorem degeneravit: qualis est Aldeboræ, aut illius, quæ in dextro humero Orionis rubescit. | Farven har ikke altid været den samme. I begyndelsen så den hvidlig ud og lignede mest Jupiters glans. Men efterhånden som lyset blev mindre og tættere, blev den til en rødlig glød som Mars, som Aldebaran eller stjernen, der lyser rødt i Orions højre skulder. |
-| D2, 16-21 | Non tamen usq; adeo rutilans fuit, quemadmodum hæc in humero, sed propius ad colorem Aldeboræ accessit. Nunc autem relicto isto Martio rubore, in lividam transiit albedinem, ita ut hoc mense Maio, quiddam Saturnium & Veneri simile præ se ferat. | Den var dog ikke så rød som stjernen i skulderen, men nærmere Aldebarans farve. Nu har den forladt den røde farve og er blevet bleg og hvidlig, så den her i maj ligner Saturn og Venus lidt. |
+| D2, 16-21 | Non tamen usq; adeo rutilans fuit, quemadmodum hæc in humero, sed propius ad colorem Aldeboræ accessit. Nunc autem relicto isto Martio rubore, in lividam transiit albedinem, ita ut hoc mense Maio, quiddam Saturnium & Veneri simile præ se ferat. | Den var dog ikke så rød som stjernen i skulderen, men nærmere Aldebarans farve. Nu har den forladt den røde farve og er blevet blygrå og hvidlig, så den her i maj ligner Saturn og Venus lidt. |
 
 ## 8. Opslag 5: Om Tycho (bogens sidste opslag)
 *Budgettet: titel, højst to tal, højst tre sætninger, højst fire spørgsmål. Derefter "Vil du vide mere?" og "Ærligt talt", lukkede.*
@@ -109,21 +111,22 @@ Faksimilen fra 1901 (afsnit 11), fire sider som en sti. **Linjen øverst:** "*De
 
 **Ærligt talt:**
 - Tycho var ikke den første, der så stjernen. Den dukkede op i begyndelsen af november, og mange så den, også i Kina. Men han målte den meget nøjagtigt og skrev bogen om den.
-- Han målte den høj og lav over flere måneder, ikke på én nat. I bogen drejer du himlen med et træk.
+- Tjenerne og bønderne står ikke i bogen fra 1573, men i hans store værk fra 1602. *(Rettet 25. december 2026)*
+- Han skruede tit instrumentet fast og så efter igen, når stjernen stod et andet sted på himlen. Fra højest til lavest går der 12 timer. I bogen drejer du himlen med et træk. *(Rettet 25. december 2026, før: "ikke på én nat")*
+- Himlen er tegnet, som den står i dag. I 1572 stod stjernen et par grader lavere, når den var lavest. *(Tilføjet 25. december 2026)*
 - Tommelfingeren og Månen i trin 2 er overdrevet, så man kan se det. Månens hop fra toppen til siden af Jorden er ca. 1 grad.
 - Han regnede stedet ud med to af tallene og vidste i forvejen, hvilken side af de to stjerner den stod på. I gåden bruger du det tredje tal til at vælge.
-- Instrumentet er tegnet som en passer med en bue. Hvordan hans så ud i 1572, ved vi ikke præcist.
+- Instrumentet er tegnet enklere, end det var. Tychos var en sekstant, der lignede en kæmpe passer: to arme af valnøddetræ på over halvanden meter med en bue af metal imellem. *(Rettet 25. december 2026)*
 - Datoerne er i den gamle kalender. I vores kalender var aftenen den 21. november 1572.
 - Han havde en kunstig næse efter en duel. Den var af messing, ikke af guld og sølv, som historien siger (en analyse i 2012).
 - Billederne i turen er vores egne tegninger. Kortet i gåden er tegnet efter hans kort. Fortælleren er vores, og oversættelsen fra latin er vores egen.
 
 **Vil du vide mere? (For nørder):**
-- Tychos tal mod i dag: Schedir 7° 55′ (7° 50′), stolens top 5° 21′ (5° 21′), hoften 5° 1′ (5° 0′). Nutidens tal er vores udregning ud fra stjernernes pladser.
-- Var stjernen lige under Månen (52 jordradier, som Kopernikus regnede), ville den flytte sig 58½ minutter fra højt til lavt (side C3b). Månen er i dag ca. 60 jordradier væk.
-- Den var klarere end Venus i november og kunne ses om dagen. I maj 1573 var den som en stjerne af anden størrelse, og i begyndelsen af 1574 var den væk.
+- Var stjernen lige under Månen (52 gange Jordens radius væk, som Kopernikus regnede), ville den flytte sig 58½ minutter fra højt til lavt (side C3b).
+- Den var klarere end Venus i november og kunne ses om dagen. I maj 1573 var den kun som de fleste stjerner i Karlsvognen, og i marts 1574 kunne ingen se den mere.
 - Afstanden i dag: ca. 8.000-12.000 lysår (skønnene er uenige). Resten blev fundet med radio i 1952 og kan ses i røntgen.
 - Bogens titel, *De nova stella*, gav navnet: I dag hedder sådan en "nova" eller "supernova".
-- Stjerneparallaksen, Tycho ledte efter, blev målt af Friedrich Bessel i 1838: 0,3 buesekunder for stjernen 61 Cygni.
+- Stjerneparallaksen, Tycho ledte efter, blev målt af Friedrich Bessel i 1838: 0,3 buesekunder for stjernen 61 Cygni (et buesekund er 1/3600 af en grad).
 
 ## 9. Gør det selv
 **Knappen "Se en stjerne eksplodere ›"** åbner Kosmos ved **Hvid dværg** (`data-gaa="kosmos:hviddvaerg"`) med en linje: "Tryk på ›Lad den suge gas‹. Når den hvide dværg eksploderer, viser grafen, hvordan lyset falder bagefter, ligesom Tychos stjerne blev svagere måned for måned." Ærligt talt står allerede ved fænomenet (grafen er forenklet og viser ca. 100 dage).

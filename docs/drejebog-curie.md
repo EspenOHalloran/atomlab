@@ -60,19 +60,21 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 
 **Hvorfor …? (`mereSpørg` og `mere`):**
 - Trin 1, "Hvad havde lyset med det at gøre?": "Becquerel troede, at saltet skulle have sollys først og så lyste videre. Skuffen viste, at det ikke var nødvendigt. Det var ham, der opdagede strålingen."
-- Trin 2, "Hvorfor ikke bare se på lyspletten?": "Hvis pletten løber, skal man skynde sig. Marie holdt den stille med et lod i stedet. Så var det loddet og uret, der gav tallet, og det kunne måles meget præcist."
-- Trin 3, "Hvordan kan to ens sten være forskellige?": "De har de samme hovedstoffer: kobber, uran og fosfat. Men stenen er meget gammel, og uranet i den er langsomt blevet til bl.a. radium. Det vidste ingen i 1898."
+- Trin 2, "Hvorfor ikke bare se på lyspletten?": "Hvis pletten løber, skal man skynde sig. Marie holdt den stille med et lod i stedet. Så var det loddet og uret, der gav tallet, og det kunne måles meget præcist. Tallet er strømmen gennem luften: 24 er 24 billiontedele ampere, altså næsten ingenting."
+- Trin 3, "Hvordan kan to ens sten være forskellige?": "Stenen fra bjerget er gammel, og lidt af uranet i den er blevet til andre stoffer. Nogle af dem stråler meget. Det vidste ingen i 1898. Maries egen sten var helt ny. Vi har tegnet hele krystaller, men Marie knuste dem til fint pulver. Så var det lige meget, hvor store de var." (Radium nævnes ikke, for det er gådens svar.)
 
 **Scenen i hvert trin:**
 - **Trin 1 (wow 1):** Skuffen lukkes, og et vindue viser skyer og tre nætter, der går (ca. 3 s). Så bliver rummet mørkt og rødt som et mørkekammer. Pladen glider i væsken, og krystallernes form vokser frem på ca. 4 s, først som en skygge og så skarpt. "Vis mig". Med `ROLIG`: tre stille billeder.
 - **Trin 2:** To plader i siden af et bord, en lysplet på en skala og et lod i en snor. Et pulver på pladen får pletten til at løbe. Man trækker loddet ned (eller holder på knappen "Sænk"), og rammer man farten nogenlunde, bliver pletten stående, og tallet låses med et klik. Målet er rundt (B5): Efter to sekunder tæt på nul hjælper det selv. Tre pulvere: gult uransalt 7, grønt uranoxid 18 og uran 24. Søjlerne bliver stående. En vandret streg ved 24 hedder **"rent uran"**.
 - **Trin 3:** Stenens søjle bryder gennem stregen ved 24 og fortsætter til 52, og stregen ryster. Så glider et glas frem med en blågrøn opløsning. Grønne krystaller vokser. De ligner stenens. Loddet er allerede stillet, så man kun lægger dem på pladen, og søjlen stopper ved 9.
-- **Trin 4 "Det så du"** (B17): **Det så du:** "To sten af det samme. Den ene gav 9, den anden 52. Marie troede på tallet og ledte efter grunden." **Hvorfor er det spændende?** "Når et tal ikke passer, kan man have målt forkert. Eller man kan have fundet noget nyt. Hun fandt en måde at se forskel på: Lav din egen, og mål den også." **Hvad betød det?** "Stoffet i stenen blev fundet samme år, og senere viste det, at atomer kan gå i stykker og blive til andre atomer." **Vejene:** "Bladr videre: Side 3, Følg strålingen ›" (primær), "Leg med måleren" og "Tag turen igen".
+- **Trin 4 "Det så du"** (B17): **Det så du:** "To sten af det samme. Den ene gav 9, den anden 52. Marie troede på tallet og ledte efter grunden." **Hvorfor er det spændende?** "Når et tal ikke passer, kan man have målt forkert. Eller man kan have fundet noget nyt. Hun fandt en måde at se forskel på: Lav din egen, og mål den også." **Hvad betød det?** "Samme år gik Marie og Pierre Curie på jagt efter det, der gemte sig. Marie kaldte stoffer, der stråler, radioaktive. Senere viste strålingen, at et atom kan blive til en anden slags atom." **Vejene:** "Bladr videre: Side 3, Følg strålingen ›" (primær), "Leg med måleren" og "Tag turen igen".
 
 **Laboratoriet:** ét bord med 12 af prøverne fra hendes tabel (tallene i faktafilen afsnit 1) og hendes måler. Man vælger selv, og søjlerne samler sig. Thoriumoxid har to lag, tyndt og tykt, for hun målte begge (22 og 53).
 
 ## 6. Opslag 3: Følg strålingen (gåden)
-**Forordet:** "**Sommeren 1898.** Den stærkeste sten af alle er begblende, en sort, tung malm. Et sted i den gemmer det ukendte stof sig, men der er så lidt, at ingen kan se det. Pierre lægger sit eget arbejde væk for at være med. De har kun én ting at gå efter: måleren." og "Begynd jagten ›".
+*Rettet 25. december 2026 efter [eftersynet](eftersyn-boeger/curie.md): foråret i stedet for sommeren, det gule glas stråler for meget (ikke "stadig"), skæret på hylden venter, og det stærke står til venstre i trin 2.*
+
+**Forordet:** "**Foråret 1898.** Den stærkeste sten af alle er begblende, en sort, tung malm. Et sted i den gemmer det ukendte stof sig, men der er så lidt, at ingen kan se det. Pierre lægger sit eget arbejde væk for at være med. De har kun én ting at gå efter: måleren." og "Begynd jagten ›".
 
 **Del 1: Hvor er det henne?** Den opløste sten står i ét glas (2,5 gange så stærk som uran). Hvert trin deler det i to, og man måler begge glas og vælger, hvilket man vil følge:
 1. **Et stof skiller sig ud.** Uranet bliver i væsken. Det stærke er i bunden. *(Det første "nå!": Det er ikke uranet, der er det stærke.)*
@@ -83,7 +85,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 
 **Følger man det svage glas,** falder måleren, og der står: "Her er næsten intet. Gå tilbage til gaflen." Ingen fejl, kun et vink (B5).
 
-**Del 2: Det andet glas.** Et af de glas, man stillede fra sig, blinker svagt. "Mål det igen." Det stråler stadig, og det ligner barium. 60 gange uran, og efter flere omgange **900 gange**.
+**Del 2: Det andet glas.** Et af de glas, man stillede fra sig, stråler for meget. "Mål dem, og find det." Det blinker svagt, når man har målt et forkert glas, eller efter 8 sekunder. Der er uran i, og uran stråler altid, men her er det for stærkt. Uden uranet ligner det barium. 60 gange uran, og efter flere omgange **900 gange**.
 
 **Del 3: Stregen, ingen kender.** Et fotografi af lyset fra stoffet ligger over et af rent barium. Man trækker barium hen over: alle streger passer undtagen én. Et tryk på den: "Den passer ikke med noget stof, man kender. Demarçay, der fandt den, skriver, at den må komme fra et nyt grundstof." De kaldte det **radium**.
 
@@ -156,7 +158,8 @@ Fire rigtige sider med klodsen `sider` og de glødende steder. Ved hver side: "S
 
 **Ærligt talt:**
 - Det sorte uranpulver gav lidt mere end uranet (27 mod 24). Hendes uran var ikke helt rent. *(Står kun her og på siden, så man kan finde det først.)*
-- Kemien i jagten er meget kortere end den rigtige, og det, der blinker, er vores.
+- Kemien i jagten er meget kortere end den rigtige, og det, der blinker, er vores. I røret varmede de stoffet som sulfid.
+- Stenene er tegnet hele. Marie målte dem som fint pulver.
 - Tallet 138 til 226 tog mange år, og der var flere tusind krystalliseringer.
 - Glassene i skuret lyser stærkere hos os, end de gjorde. Hun skriver selv "svagt".
 - Splinten og armen er tegnet, og skyggens bevægelse er gjort større.

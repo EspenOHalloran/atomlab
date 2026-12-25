@@ -3,10 +3,10 @@
 // ("Tæt på eller langt væk?" og "Jorden og Månen", 20. november 2026), så der er fem. Vejene fra "Det så du" står i
 // js/data/opdagelser/tycho.js (VEJE). Det, der rører scenen (himlen, tommelfingeren, Månen og skyderen), står i
 // js/bog/tycho.js under samme trin-id.
-// Fakta: docs/fakta-videnskabsfolk/tycho.md. Han tvivlede på sine øjne, til andre kunne se den, når han viste dem stedet
-// (afsnit 2, ikke "tjenerne og bønderne"). Høj og lav måling var ikke samme nat (afsnit 3). Han målte 7° 55′ til Schedir
+// Fakta: docs/fakta-videnskabsfolk/tycho.md. Han tvivlede på sine øjne og spurgte sine tjenere og nogle bønder (afsnit 2:
+// hans eget værk fra 1602, ikke bogen fra 1573). Skriv hverken "samme nat" eller "ikke samme nat" (afsnit 3). Han målte 7° 55′ til Schedir
 // (n45). Lige under Månen ville forskellen være 58½′ (n56-n57). Farven og lyset måned for måned (afsnit 4). Den kunne
-// ses til begyndelsen af 1574 (ikke "marts 1574").
+// ses til marts 1574 (afsnit 4).
 
 export const DEN_NYE_STJERNE = {
   id: 'den-nye-stjerne',
@@ -21,7 +21,7 @@ export const DEN_NYE_STJERNE = {
   // midt i scenen i to sider. slutTekst (i delens js) står under betydning på side 2.
   opsamling: {
     hvorfor: 'Siden den græske filosof Aristoteles havde de fleste lærde i næsten 2.000 år ment, at alt bag Månen var evigt og aldrig forandrede sig. Tycho viste med en omhyggelig måling, at de tog fejl.',
-    betydning: 'I det små: Mange af atomerne i dig, fx oxygen og jern, er lavet inde i stjerner og spredt ud i rummet, da stjernerne døde. I det store: Tychos målinger af planeterne hjalp senere Johannes Kepler med at finde ud af, at planeterne ikke går i helt runde cirkler.',
+    betydning: 'I det små: Stjerner som Tychos laver jern, når de eksploderer, og noget af jernet i dit blod kommer fra den slags eksplosioner. I det store: Tychos målinger af planeterne hjalp senere Johannes Kepler med at finde ud af, at planeterne ikke går i helt runde cirkler.',
   },
   // Vinkene (stilguiden B5, js/bog/tycho.js), kun mens trinet venter
   vink: {
@@ -33,11 +33,12 @@ export const DEN_NYE_STJERNE = {
     {
       id: 'stjernen',
       kapitel: 'Herrevad, 11. november 1572',
-      spørg: 'Tycho ser op, som han plejer. Hvad er der galt med Cassiopeia, stjernebilledet, der ligner et W?',
+      // Forsiden har lige vist den nye stjerne, så spørgsmålet er, hvor den er (eftersynet 24. december 2026, fund 10)
+      spørg: 'Tycho ser op på Cassiopeia, stjernebilledet, der ligner et W. Kan du finde stjernen, der ikke plejer at være der?',
       // "Før": den lille tegning i hjørnet uden den nye stjerne (B20: samme ord som mærket)
       gør: 'Tryk på stjernen, der ikke er på tegningen "Før".',
       // Ikke "end Venus" den første aften: Tycho skriver det om hele november (side D). Det står i trin 4
-      så: 'Den er klarere end alle andre stjerner. Tycho tror ikke sine egne øjne, før han viser andre stedet, og de også kan se den.',
+      så: 'Den er klarere end alle andre stjerner. Tycho tror ikke sine egne øjne, så han spørger sine tjenere og nogle bønder, der kører forbi, og de kan også se den.',
       ord: [],
     },
     {
@@ -83,7 +84,7 @@ export const DEN_NYE_STJERNE = {
       },
       // Med knappernes ord og mærket "Afstand til Schedir" under tegningen (B20)
       gør: 'Tryk på Drej højt og Drej lavt (eller drej himlen), og se Afstand til Schedir.',
-      // "i flere måneder": Han målte ikke højt og lavt samme nat (fakta afsnit 3)
+      // "i flere måneder": Han gentog målingen højt og lavt mange gange (fakta afsnit 3)
       så: 'Højt og lavt, i flere måneder: altid 7° 55′. Den flytter sig ikke, så den er langt bag Månen, og himlen kan altså forandre sig.',
       // B20: broen fra "Flyt Tycho" forklaret. Parallaksen er størst ved horisonten og 0 lige over hovedet
       mereSpørg: 'Hvorfor ser han den fra siden, når den står lavt?',
@@ -98,9 +99,9 @@ export const DEN_NYE_STJERNE = {
       gør: 'Træk månederne frem til begyndelsen af 1574, og hold øje med lyset og farven.',
       // Supernova af type Ia: en hvid dværg (fakta afsnit 6). "En stjerne, der eksploderede" er ærligt nok her
       så: 'Den falmer fra hvid som Jupiter til rød som Aldebaran og bleg som Saturn, og så er den væk. I dag ved vi, at det var en stjerne, der eksploderede: en supernova.',
-      // (fra to af svarene på gættet, der gik ud i Færre gæt PR 7) Maj 1573: som stjerner af anden størrelse (n61)
+      // (fra to af svarene på gættet, der gik ud i Færre gæt PR 7) Juli og august 1573: som de klareste i Cassiopeia (fakta afsnit 4)
       mereSpørg: 'Flyttede den sig imens?',
-      mere: 'Den blev på sin plads mellem stjernerne hele tiden, kun lyset og farven ændrede sig. I maj 1573 var den kun så klar som de klareste stjerner i Cassiopeia.',
+      mere: 'Den blev på sin plads mellem stjernerne hele tiden, kun lyset og farven ændrede sig. I juli 1573 var den kun så klar som de klareste stjerner i Cassiopeia.',
       ord: ['supernova'],
     },
   ],
