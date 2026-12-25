@@ -1,4 +1,4 @@
-"""Skrifterne til Opdagelserne (docs/plan-videnskabsfolk.md, afsnit 4). Laver en lille woff2 med kun de tegn, bøgerne
+"""Skrifterne til Opdagelserne (docs/plan-videnskabsfolk.md, afsnit 4) og introturen. Laver en lille woff2 med kun de tegn, bøgerne
 bruger, af en OFL-skrift fra Google Fonts' arkiv på GitHub (raw.githubusercontent.com/google/fonts).
 
 Skriften har et "Reserved Font Name" (fx IM FELL English Roman). Efter OFL er en fil med færre tegn en ændret udgave,
@@ -9,6 +9,8 @@ med en Old Standard TT, der er installeret på maskinen.
 Bodoni Moda har heller intet Reserved Font Name, men får navnet AtomLab Bodoni af samme grund. Den er variabel: tykkelsen
 låses (400), og den optiske størrelse (opsz) låses til 9, hvor de tynde streger er kraftige. Følger den skriftstørrelsen,
 forsvinder tværstregen i titlens H, så det ligner II.
+
+Cormorant Garamond (introturen) er også variabel og låses til tykkelsen 500 (navnet: AtomLab Film).
 
 En kilde, der ikke ligger i mappen, springes over (så de andre filer ikke laves om, når en ny skrift kommer til).
 
@@ -39,6 +41,8 @@ SKRIFTER = [
     # ofl/bodonimoda/ (1800-tallets bøger: Ørsted og Curie)
     ('BodoniModa[opsz,wght].ttf', 'atomlab-bodoni.woff2', 'AtomLab Bodoni', 'Regular', FRANSK, {'wght': 400, 'opsz': 9}),
     ('BodoniModa-Italic[opsz,wght].ttf', 'atomlab-bodoni-kursiv.woff2', 'AtomLab Bodoni', 'Italic', FRANSK, {'wght': 400, 'opsz': 9}),
+    # ofl/cormorantgaramond/ (introturens sætninger og skilte)
+    ('CormorantGaramond[wght].ttf', 'atomlab-film.woff2', 'AtomLab Film', 'Regular', '', {'wght': 500}),
 ]
 
 

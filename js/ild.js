@@ -1456,7 +1456,6 @@ export function tilIntro({ tændes = 1 } = {}) {
       if (tændt || t < tændes) return;
       tændt = true;
       bord.lysFlamme.sæt({ lys: 1 }, { lys: 2.2 });
-      lyd.tændes();
     },
     slut() {
       rum.environmentIntensity = før.miljø;
