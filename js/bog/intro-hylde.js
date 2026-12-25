@@ -248,6 +248,7 @@ function lavFormer(ejer) {
 function lavReol(ting, bøger) {
   const { ejer, narv, træ } = ting;
   const g = new THREE.Group();
+  g.renderOrder = 1; // efter bøgerne: så springes det over, der står skjult bag dem. Billedet er helt ens, men ca. en tredjedel billigere at tegne
   const fra = -11, til = AFSTAND * bøger.length + 9, L = til - fra, midt = (fra + til) / 2;
   træ.wrapS = træ.wrapT = THREE.RepeatWrapping;
   const trætone = (farve, b, h, ru = 0.5) => {

@@ -465,4 +465,4 @@
 - **87. Boghylden i introturen uden hak (Iris Xe, ca. 4 min):**
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
   - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
-  - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Billeder/s er nok stadig ca. 33 ved den åbne bog, for kun hakkene er rettet.
+  - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.

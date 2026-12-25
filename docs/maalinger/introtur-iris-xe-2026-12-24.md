@@ -37,7 +37,7 @@
 - **Udseendet:** Otte billeder (2,5, 8, 11,4 og 16 s på pc i 1920 × 1080 og tablet i 2010 × 1200) er ens pixel for pixel før og efter.
 
 ## Hvad det koster at tegne hylden
-*Testbrowseren tegner med processoren, i 1280 × 720. Tallene viser, hvad der er tungest, ikke tiden på et Iris Xe, og teksturopslag er nok dyrere her end på et grafikkort. Udsving ca. ±5 %.*
+*Målt, før reolen blev flyttet bagest. Testbrowseren tegner med processoren, i 1280 × 720. Tallene viser, hvad der er tungest, ikke tiden på et Iris Xe, og teksturopslag er nok dyrere her end på et grafikkort. Udsving ca. ±5 %.*
 
 | Slået fra | Åben bog (16 s) | Hylden (2,5 s) |
 |---|---|---|
@@ -52,4 +52,4 @@
 | Støvet, Saturn og rummets lys | 0-2 % | støvet 0 % |
 | **Reolen tegnes efter bøgerne** | **−32 %, helt ens billede** | **−34 %, helt ens billede** |
 
-**Forslag (ikke lavet, kræver et ja):** Three.js tegner i den rækkefølge, materialerne er lavet, så væggen og de gamle bøger tegnes først og males over af de nye bøger og siderne. Med `renderOrder = 1` på reolen (én linje) springer grafikkortet det skjulte over. Billedet var ens pixel for pixel begge steder. Det er det eneste her, der sparer noget uden at kunne ses. Skygger, spejlinger og anisotropi er ikke rørt.
+**Lavet 25. december 2026 (valgt af orkestratoren, kan ændres af jer): Reolen tegnes efter bøgerne.** Three.js tegner i den rækkefølge, materialerne er lavet, så væggen og de gamle bøger blev tegnet først og malet over af de nye bøger og siderne. Med `renderOrder = 1` på reolens gruppe i `lavReol` (én linje) springes det skjulte over. Alle otte billeder er stadig ens pixel for pixel med den gamle udgave. Tiden i testbrowseren faldt fra ca. 1.640 til 1.030 ms ved den åbne bog og fra 990 til 705 ms langs hylden. Hvor meget det giver på Iris Xe, vides ikke. Skygger, spejlinger og anisotropi er ikke rørt.
