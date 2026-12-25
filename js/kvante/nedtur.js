@@ -75,8 +75,11 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
   const skær = document.createElement('div');
   skær.className = 'kvm-skaer';
   skær.hidden = true;
+  const top = document.createElement('div'); // mørkt bag stien, så den kan læses over guldet
+  top.className = 'kvm-top';
+  top.hidden = true;
   vindue.append(pil);
-  document.getElementById('kvante').prepend(skær); // (under turens linje og mærkerne)
+  document.getElementById('kvante').prepend(top, skær); // (under turens linje og mærkerne)
   const bane = pil.querySelector('.kvm-bane');
   const ring = pil.querySelector('.kvm-ring');
 
@@ -174,10 +177,14 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
   function frem() {
     fase = 'ned';
     holder.visible = true;
-    pil.hidden = false;
+    pil.hidden = top.hidden = false;
     maskine.sætQubits(0);
+    blender?.sætSpejling(true);
+    // Måleren (?maal): slå spejlingen fra og til, og se, hvad den koster på tabletten
+    globalThis.atomlabMålerKontakter?.('Kvantecomputeren', [{ navn: 'Spejlingen', til: true, skift: (til) => blender?.sætSpejling(til) }]);
     rytme.nulstil();
     tegnSkilt(1);
+    målSkilt();
     stil();
   }
 
@@ -212,11 +219,12 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
   function stop() {
     if (!aktiv) return;
     aktiv = false;
+    globalThis.atomlabMålerKontakter?.('', null);
     slip();
     selv = false;
     hentning?.luk();
     holder.visible = false;
-    pil.hidden = true;
+    pil.hidden = top.hidden = true;
     skær.hidden = true;
     skilt.el.classList.remove('kulde');
     verden.styring.enabled = true;
@@ -224,20 +232,29 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
   }
 
   // ---------- Kameraet ----------
+  // Så stor en del af scenens højde fylder skiltet øverst. På en bred skærm står det til venstre (style.css) og fylder ingenting.
+  let optaget = 0;
+  function målSkilt() {
+    const { hul } = verden;
+    const r = skilt.el.getBoundingClientRect();
+    const iMidten = r.left < hul.left + hul.width * 0.45 && r.right > hul.left + hul.width * 0.55;
+    optaget = iMidten ? Math.min(0.45, Math.max(0, (r.bottom - hul.top) / hul.height)) : 0;
+  }
   const til = new THREE.Vector3();
   const fra = new THREE.Vector3();
   function stil() {
     const { kamera, styring, hul } = verden;
     const v = kameraVed(nu);
     const ind = fase === 'ind' ? blød(Math.min(1, ur / IND)) : 0;
-    // Skiltet står øverst, så det, man ser på, ligger lidt under midten
-    const midt = v.y + v.halv[1] * 0.14;
+    // Hele maskinen står under skiltet. Længere nede må pladerne gerne gå om bag det.
+    const plads = 1 - (0.05 + (optaget - 0.05 * (optaget > 0)) * Math.max(0, 1 - nu / 0.25)) * (1 - ind);
+    const midt = v.y + (v.halv[1] * (1 - plads)) / plads;
     const y = midt + (STEDER.at(-1).y - midt) * ind;
     const krymp = (1 - ind) ** 2 + 0.09 * ind;
     const op = THREE.MathUtils.degToRad(v.op * (1 - ind));
     const rundt = THREE.MathUtils.degToRad(v.rundt * (1 - ind));
     const pr = Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) / (kamera.view?.fullHeight ?? innerHeight) * 2;
-    const d = Math.max((v.halv[0] * krymp) / ((pr * hul.width) / 2), (v.halv[1] * krymp * 1.14) / ((pr * hul.height) / 2));
+    const d = Math.max((v.halv[0] * krymp) / ((pr * hul.width) / 2), (v.halv[1] * krymp) / plads / ((pr * hul.height) / 2));
     til.set(0, y, 0.06 * ind);
     fra.set(Math.sin(rundt) * Math.cos(op), Math.sin(op), Math.cos(rundt) * Math.cos(op)).multiplyScalar(d).add(til);
     verden.målAfstand = null;
@@ -292,6 +309,7 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
       fase = 'ud';
       ur = 0;
       holder.visible = false;
+      top.hidden = true;
       skilt.el.classList.remove('kulde');
       verden.styring.enabled = true;
       verden.styring.minDistance = 4;
@@ -310,7 +328,7 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
     start,
     stop,
     opdater,
-    stil: () => { if (aktiv && (fase === 'ned' || fase === 'ind')) stil(); },
+    stil: () => { if (aktiv && (fase === 'ned' || fase === 'ind')) { målSkilt(); stil(); } },
     fremme: () => aktiv && fase !== 'ud' && fase !== 'færdig', // maskinen (og ikke kuglen) er scenen nu
     færdig: () => fase === 'færdig',
     selv: () => { selv = true; pil.classList.add('rørt'); },
@@ -321,6 +339,7 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
       sæt,
       ring: () => { const r = ring.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, hidden: pil.hidden }; },
       bane: () => { const r = bane.getBoundingClientRect(); return { top: r.top, height: r.height }; },
+      lag: () => ({ skær: skær.offsetWidth > 0 ? Number(skær.style.opacity || 0) : 0, top: top.offsetWidth > 0 }), // (det, der ses)
       teksturer: () => blender?.teksturer() ?? [],
     }),
   };

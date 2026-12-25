@@ -19,7 +19,8 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 **Kvantecomputeren K2, turen ned gennem maskinen (25. december 2026, ses kun med `?kugle#kvante`):** Turens trin 1. Man trækker en gul ring ned, kameraet kører ned gennem de gyldne plader, og skiltet viser kulden. Til sidst går kameraet ind i en qubit, og kuglen kommer ud af skæret ([arket](../blender-proeve/kvantecomputer-browser.jpg), [koden](../kode/kvante-4.md)).
 - **Wow-øjeblikket:** Guldet. Pladerne spejler nu ledningerne og hinanden, og det følger med på vej ned.
 - **Valgt af sessionen, kan ændres af jer:** Kun −238 °C og 20 °C står også i Celsius. Hele vejen ned tager mindst knap to sekunder, også ved et hurtigt træk.
-- **Ikke målt:** Om spejlingen kører glat på Tab A11.
+- **Orkestratorens go** til formen 25. december 2026. Skiltet står nu til venstre på pc og tablet, og stien kan læses over guldet.
+- **Ikke målt:** Om spejlingen kører glat på Tab A11 (tabletten får en lettere udgave).
 
 K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
@@ -28,6 +29,7 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
+**K2 mangler kun merge** (gren `claude/kvantecomputer-k2`, vent på orkestratoren): Merge `origin/main` ind, kør `--ændret`, lav PR og merge. Slet så denne linje.
 **K3: trin 4-5, opsamlingen og links** ([prompt](../prompt-kvantecomputer-3.md), Opus, effort høj, ny session). Så er turen hel og kan ses uden `?kugle`. Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
@@ -37,6 +39,6 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 
 ## Spørgsmål til jer
 1. Kører bænken fra Blender lige så glat på Tab A11 som den gamle (nr. 69)? Hvis ikke, gøres den lettere på tablet, eller den gamle kommer tilbage dér.
-2. Kører turen ned gennem kvantecomputeren glat på Tab A11 (`?kugle#kvante`, "▶ Tur", "Pilen på kuglen")? Hvis ikke, kan spejlingen gøres enklere på tablet.
+2. Kører turen ned gennem kvantecomputeren glat på Tab A11? [Åbn den med måleren](https://espenohalloran.github.io/atomlab/?maal&kugle#kvante) (virker, når K2 er merget), vælg "▶ Tur" og "Pilen på kuglen", og slå "Spejlingen" fra og til halvvejs nede. Hvad er de to tal?
 
 Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

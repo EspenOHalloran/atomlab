@@ -105,17 +105,16 @@ await p.locator('.tur-liste button', { hasText: 'Pilen på kuglen' }).click();
 const nedKlar = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle.nedtur.fase() === 'ned', null, { timeout: 60000, polling: 100 });
 await nedKlar(p);
 await p.waitForTimeout(600);
-const start1 = await T(() => { const k = atomlabTest.kvante.kugle; return { klædt: k.nedtur.klædt(), kugle: k.synlig(), ring: k.nedtur.ring(), bane: k.nedtur.bane(), styring: k.styring() }; });
+const start1 = await T(() => { const k = atomlabTest.kvante.kugle; return { klædt: k.nedtur.klædt(), kugle: k.synlig(), ring: k.nedtur.ring(), bane: k.nedtur.bane(), styring: k.styring(), top: k.nedtur.lag().top }; });
 await p.mouse.move(start1.ring.x, start1.ring.y); await p.mouse.down();
 await p.mouse.move(start1.ring.x - 30, start1.ring.y + start1.bane.height * 0.43, { steps: 4 });
 const midt = await T(() => { const k = atomlabTest.kvante.kugle; const ring = k.nedtur.ring(); k.spol(3); k.spol(0.3); return { ring, ...k.nedtur.sted(), skilt: document.getElementById('kvSkilt').textContent }; });
 await p.mouse.move(start1.ring.x, start1.ring.y + start1.bane.height + 20, { steps: 4 });
 await p.mouse.up();
-await spol(8);
-const nede = await T(() => { const k = atomlabTest.kvante.kugle; return { fase: k.nedtur.fase(), kugle: k.synlig(), styring: k.styring(), skjult: k.nedtur.ring().hidden }; });
-tjek('turens trin 1: maskinen fra Blender er fremme uden kuglen, ringen følger fingeren, "ca. 3" ved tredje plade, og ét træk ned ender ved kuglen',
+const nede = await T(() => { const k = atomlabTest.kvante.kugle; let skær = 0; for (let i = 0; i < 160; i++) { k.spol(0.05); skær = Math.max(skær, k.nedtur.lag().skær); } return { skær, top: k.nedtur.lag().top, fase: k.nedtur.fase(), kugle: k.synlig(), styring: k.styring(), skjult: k.nedtur.ring().hidden }; });
+tjek('turens trin 1: maskinen fra Blender er fremme uden kuglen, ringen følger fingeren, "ca. 3" ved tredje plade, og ét træk ned ender ved kuglen, der kommer ud af skæret',
   start1.klædt && !start1.kugle && Math.abs(midt.ring.y - start1.ring.y - start1.bane.height * 0.43) < 2 && midt.sted === 'p4' && /ca\. 3/.test(midt.skilt) && /mellem stjernerne/.test(midt.skilt)
-  && nede.fase === 'færdig' && nede.kugle && nede.styring && nede.skjult, JSON.stringify({ start1, midt, nede }));
+  && start1.top && nede.skær > 0.8 && !nede.top && nede.fase === 'færdig' && nede.kugle && nede.styring && nede.skjult, JSON.stringify({ start1, midt, nede }));
 await fase(p, 'så');
 await p.click('#kvante .forløb-linje .fl-næste');
 await p.waitForFunction(() => atomlabTest.kvante.forløb.trin() === 'maal' && atomlabTest.kvante.kugle.ringe().greb, null, { timeout: 20000, polling: 100 });

@@ -1324,7 +1324,11 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante .kvm-ring:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 #kvante .kvm-tip { position: absolute; right: 58px; top: 24px; margin: 0; transform: translateY(-50%); padding: 4px 11px; border-radius: 999px; background: rgba(8, 12, 28, 0.8); color: #ffe2a0; font-size: 15px; font-weight: 700; white-space: nowrap; pointer-events: none; transition: opacity 0.3s; }
 #kvante .kvm-pil.rørt .kvm-tip { opacity: 0; }
-#kvante .kvm-skaer { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #f4fbff 0, #a9dcff 22%, #4a90e2 48%, #0a1432 100%); }
+#kvante .kvm-top { position: fixed; inset: 0 0 auto; z-index: -1; height: 96px; pointer-events: none; background: linear-gradient(rgba(4, 6, 16, 0.94) 45%, rgba(4, 6, 16, 0)); }
+#kvante .kvm-top[hidden] { display: none; }
+#kvante.i-forløb > :is(.kvm-top, .kvm-skaer):not([hidden]) { display: block !important; } /* (en tur skjuler ellers alt andet i skærmen) */
+@media (min-width: 900px) and (min-height: 501px) and (orientation: landscape) { #kvante .kv-skilt.kulde { left: 4%; top: 22%; transform: none; width: 290px; padding: 14px 16px 16px; } #kvante .kv-skilt.kulde .kv-skilt-ekstra { min-height: 2.5em; } #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 40px; } #kvante .kvm-pil { top: 40px; } }
+#kvante .kvm-skaer { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #f4fbff 0, #a9dcff 22%, #4a90e2 48%, #0a1432 100%); }
 @media (max-width: 560px), (max-height: 500px) { #kvante .kv-skilt.kulde { width: min(400px, calc(100% - 16px)); } #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 24px; } #kvante .kv-skilt.kulde .kv-skilt-tal span { font-size: 12px; white-space: normal; } #kvante .kvm-pil { top: 112px; bottom: 12px; right: 2px; } }
 @media (max-height: 500px) { #kvante .kvk-tip { display: none; } } /* så "Mål" kan ses uden at rulle på en telefon på langs */
 @media (max-width: 560px), (max-height: 500px) { #kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.en { font-size: 17px; padding: 0 7px; } }

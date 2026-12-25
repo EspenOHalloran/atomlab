@@ -13,6 +13,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MAPPE = lavMappe('kvante');
 const NAVN = 'maskine-blender';
+// Tabletten får den lette udgave af spejlingen (uden stængerne og beholderen i midten). ?spejling=fuld og ?spejling=let vælger selv
+const LET = LAV_KVALITET ? new URLSearchParams(location.search).get('spejling') !== 'fuld' : new URLSearchParams(location.search).get('spejling') === 'let';
 export const SKALA = 3; // kameraet kan ikke komme tættere på end 4, så maskinen er gjort stor nok til, at chippen kan fylde billedet
 const LYS = { rumlys: [0, 0, 0], bund: [0, 0, 0], loft: 0.92 };
 
@@ -71,11 +73,12 @@ export async function hentMaskine() {
 
   // Pladerne spejler ledningerne og hinanden (js/kvante/spejling.js). Hver har sit materiale med sine tal, men de deler shader
   const tråde = lavTrådBillede();
+  const uSpejl = { value: 1 };
   const uTilMaskine = { value: new THREE.Matrix4() };
   const stænger = plader.slice(1).map(([, y]) => { const [x, , z] = pladser.stang.find((q) => Math.abs(q[1] - q[5] - y) < 0.02); return Math.hypot(x, z); });
   const pladeMat = (nr, slags) => medSpejling(
     lav({ metalness: 1, roughness: slags === 'guld' ? 0.24 : 0.36, map: lys, envMap: slags === 'guld' ? rumPlader : rum }),
-    { ...pladeTal(plader, stænger, nr), tTraade: { value: tråde }, uTilMaskine }, NAVN,
+    { ...pladeTal(plader, stænger, nr), tTraade: { value: tråde }, uTilMaskine, uSpejl }, NAVN, LET,
   );
 
   const gruppe = new THREE.Group();
@@ -129,6 +132,7 @@ export async function hentMaskine() {
     sætQubits,
     // Lyset på maskinen, 0-1 (når den toner ud)
     sætLys(x) { uLampe.value = x; },
+    sætSpejling(til) { uSpejl.value = til ? 1 : 0; }, // (målingen på tabletten)
     teksturer: () => [lys, rum, rumPlader, tråde],
     LAV: LAV_KVALITET,
   };

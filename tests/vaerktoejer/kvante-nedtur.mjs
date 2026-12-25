@@ -20,7 +20,7 @@ await p.waitForTimeout(1500);
 for (const s of steder.split(',')) {
   if (s === 'slut') {
     await p.evaluate(() => { const k = atomlabTest.kvante.kugle; k.nedtur.sæt(1); for (let i = 0; i < 80 && k.nedtur.fase() === 'ned'; i++) k.spol(0.05); });
-    for (const [i, t] of [0.9, 0.6, 0.65, 0.5, 2].entries()) {
+    for (const [i, t] of [0.9, 0.5, 0.45, 0.6, 2].entries()) {
       await p.evaluate((t) => atomlabTest.kvante.kugle.spol(t), t);
       await p.screenshot({ path: `${UD}/${enhed}-slut${i}.png` });
     }

@@ -82,9 +82,10 @@ const FÆLLES = /* glsl */ `
       float kant = smoothstep( 0.2, 1.0, length( q.xz ) / m.y );
       ud = mix( rum, spejlRum( vec3( d.x, - d.y, d.z ), 0.42 ) * tone * m.w * ( 0.35 + 0.65 * kant ), inde );
     }
-    // Stængerne: hvor tæt strålen går forbi hver af dem, set ovenfra
+    #ifndef LET
     vec2 dv = normalize( d.xz );
     float vandret = length( d.xz );
+    // Stængerne: hvor tæt strålen går forbi hver af dem, set ovenfra
     for ( int i = 0; i < 6; i ++ ) {
       float g = i == 0 ? 0.0 : i == 1 ? 0.8727 : i == 2 ? 2.2689 : i == 3 ? 3.1416 : i == 4 ? 4.0143 : 5.4105;
       vec2 til = vec2( cos( g ), sin( g ) ) * m.z - p.xz;
@@ -95,6 +96,7 @@ const FÆLLES = /* glsl */ `
       float w = 0.5 * bred * t;
       ud = mix( ud, vec3( 0.50, 0.50, 0.53 ), ( 1.0 - smoothstep( max( 0.0, 0.05 - w ), 0.05 + w, forbi ) ) * min( 1.0, 0.10 / ( 0.05 + w ) ) );
     }
+    #endif
     // Ledningerne, den fjerneste række først
     float y0 = min( p.y, m.x );
     vec4 a = traade( p, d, ${KAM.z.toFixed(2)}, y0, h, bred, tPlade );
@@ -102,6 +104,7 @@ const FÆLLES = /* glsl */ `
     vec4 fjern = d.z > 0.0 ? a : b;
     vec4 taet = d.z > 0.0 ? b : a;
     ud = ud * ( 1.0 - fjern.a ) + fjern.rgb;
+    #ifndef LET
     // Beholderen i midten er en blank cylinder
     vec2 midt = s > 0.0 ? uMidt.xy : uMidt.zw;
     if ( midt.x > 0.0 ) {
@@ -117,12 +120,14 @@ const FÆLLES = /* glsl */ `
         ud = mix( ud, spejlRum( reflect( d, vec3( n.x, 0.0, n.y ) ), 0.35 ) * GULDSKAER * 0.8, daek );
       }
     }
+    #endif
     return ud * ( 1.0 - taet.a ) + taet.rgb;
   }
 `;
 
+// let_: uden stængerne og beholderen i midten. uSpejl 0 slår det hele fra (til målingen).
 // Lægger spejlingen i et materiale fra js/blender/bagt.js. uniforms: se lavPladeUniforms
-export function medSpejling(materiale, uniforms, navn) {
+export function medSpejling(materiale, uniforms, navn, let_ = false) {
   const før = materiale.onBeforeCompile;
   materiale.onBeforeCompile = (s) => {
     før(s);
@@ -131,16 +136,16 @@ export function medSpejling(materiale, uniforms, navn) {
       .replace('void main() {', 'varying vec3 vMaskine;\nuniform mat4 uTilMaskine;\nvoid main() {')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvMaskine = ( uTilMaskine * modelMatrix * vec4( transformed, 1.0 ) ).xyz;');
     s.fragmentShader = s.fragmentShader
-      .replace('void main() {', `${FÆLLES}\nvoid main() {`)
+      .replace('void main() {', `${let_ ? '#define LET\n' : ''}uniform float uSpejl;\n${FÆLLES}\nvoid main() {`)
       .replace('radiance += min( iblRadiance', /* glsl */ `
         vec3 nM = transformDirectionByInverseViewMatrix( normal, viewMatrix );
-        if ( abs( nM.y ) > 0.9 ) {
+        if ( uSpejl > 0.5 && abs( nM.y ) > 0.9 ) {
           vec3 dM = normalize( mat3( uTilMaskine ) * reflect( - transformDirectionByInverseViewMatrix( geometryViewDir, viewMatrix ), vec3( 0.0, sign( nM.y ), 0.0 ) ) );
           iblRadiance = spejling( iblRadiance, vMaskine, dM, sign( nM.y ), material.roughness );
         }
         radiance += min( iblRadiance`);
   };
-  materiale.customProgramCacheKey = () => `${navn}-spejling`;
+  materiale.customProgramCacheKey = () => `${navn}-spejling${let_ ? '-let' : ''}`;
   return materiale;
 }
 

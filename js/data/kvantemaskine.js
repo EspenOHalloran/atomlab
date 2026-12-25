@@ -38,7 +38,7 @@ export const KULDE = { titel: 'Kulden her', enhed: 'grader over det koldeste, no
 
 // Kameraets vej: [u, højden, det ser på, halv bredde og halv højde af det, der skal kunne ses, vinkel oppefra, vinkel rundt] (grader)
 const VEJ = [
-  [0, -4.35, 3.3, 5.75, 9, 16],
+  [0, -4.95, 3.3, 5.3, 9, 16],
   [0.1, -0.75, 3.35, 2.0, 7, 20],
   [0.27, -2.35, 3.0, 1.8, 13, 36],
   [0.43, -4.05, 2.6, 1.6, 14, 50],
