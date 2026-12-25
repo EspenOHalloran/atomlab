@@ -108,11 +108,11 @@ Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med ha
 ## 8. Opslag 5: Om Galilei (bogens sidste opslag)
 *Budgettet: titel, højst to tal, højst tre sætninger, højst fire spørgsmål. Derefter "Vil du vide mere?" og "Ærligt talt", lukkede.*
 
-**Fremme:** "Galileo Galilei (1564-1642)". To tal: **4 måner** (fundet 7.-13. januar 1610) og **ca. 20 gange** (så meget nærmere så tingene ud i hans kikkert). Tre sætninger (slutningen på historien): "Galilei mente, ligesom Kopernikus, at Jorden går rundt om Solen, og Jupiters måner var et af hans argumenter. Det fik han problemer med: I 1633 dømte kirkens domstol ham for en bog om netop det, og han levede resten af livet i husarrest. I dag kendes over 100 måner om Jupiter, men de fire store kaldes stadig de galileiske måner." Den vigtige knap: **"Se Jupiters måner gå rundt ›"** (Gør det selv, afsnit 9).
+**Fremme:** "Galileo Galilei (1564-1642)". To tal: **4 måner** (fundet 7.-13. januar 1610) og **20-30 gange** (så meget nærmere så tingene ud i hans kikkert, rettet 25. december 2026). Tre sætninger (slutningen på historien): "Galilei mente, ligesom Kopernikus, at Jorden går rundt om Solen, og Jupiters måner var et af hans argumenter. Det fik han problemer med: I 1633 dømte kirkens domstol ham for en bog om netop det, og han levede resten af livet i husarrest. I dag kendes over 100 måner om Jupiter, men de fire store kaldes stadig de galileiske måner." Den vigtige knap: **"Se Jupiters måner gå rundt ›"** (Gør det selv, afsnit 9).
 
 **Fire spørgsmål ("Hvorfor?"):**
 1. **Opfandt Galilei kikkerten?** Nej, og det skriver han selv i bogen: Han hørte et rygte om, at en nederlænder havde lavet en. Så byggede han sin egen og gjorde den meget bedre. Han var heller ikke den første, der kiggede på himlen med en, men han var den første, der skrev en bog om, hvad man ser.
-2. **Hvem gav månerne navne?** Galilei kaldte dem "de mediceiske stjerner" efter fyrstefamilien Medici i Firenze, som han gerne ville arbejde for. Navnene Io, Europa, Ganymedes og Callisto kom fra den tyske astronom Simon Marius i 1614. Han så månerne den 8. januar 1610, én nat efter Galilei.
+2. **Hvem gav månerne navne?** Galilei kaldte dem "de mediceiske stjerner" efter fyrstefamilien Medici i Firenze, som han gerne ville arbejde for. Navnene Io, Europa, Ganymedes og Callisto kom fra den tyske astronom Simon Marius i 1614. Marius skrev selv, at han så dem den 8. januar 1610, én nat efter Galilei. Galilei beskyldte ham for at have stjålet opdagelsen, og forskerne er stadig uenige (rettet 25. december 2026).
 3. **Sagde han "Og dog bevæger den sig"?** Det ved ingen. Ingen fra hans egen tid skriver det, og historien står på tryk første gang i 1757, over 100 år efter hans død.
 4. **Kan jeg selv se månerne?** Ja. Med en almindelig håndkikkert, holdt helt stille (læn den mod noget), kan du se op til fire små prikker ved Jupiter. Galilei skrev selv, hvordan man tester sin kikkert: Sæt to papirstykker på en væg, det ene 20 gange så bredt som det andet, se på det lille gennem kikkerten og det store med det andet øje. Ser de lige store ud, forstørrer den 20 gange.
 
@@ -120,7 +120,7 @@ Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med ha
 - Galileis tegninger er ikke målfaste. Afstandene i gåden er regnet ud i dag (JPL Horizons) og ikke hans egne.
 - Sporene og ringene i turen er regnet ud i dag. Galilei så kun prikkerne, og han kunne endnu ikke regne omløbstiderne ud, det skriver han selv.
 - I turen står nætterne lige langt fra hinanden, og tiden går meget hurtigere end i virkeligheden. Kikkerten viser Jupiter, som den ses i en lille kikkert, ikke præcis som i hans.
-- Han kaldte dem aldrig måner, kun "stjerner" og "planeter". Fortælleren siger "måner", for det er det, de er.
+- I bogen fra 1610 kalder han dem "stjerner" og "planeter", ikke måner (i en bog fra 1632 skriver han "fire måner", rettet 25. december 2026). Fortælleren siger "måner", for det er det, de er.
 - Vi ved ikke, hvorfor Callisto ikke kom med på hans tegning den 8. januar. Den stod helt ude ved kanten af det, han kunne se.
 - Han tog også fejl: Han troede, at månerne nogle gange så dobbelt så store ud, fordi der var en tæt luft om Jupiter. Den forklaring holder ikke (bogens sidste side, blad 28 bagside).
 - Månerne viste ikke, at Jorden går om Solen. De viste, at ikke alt går om Jorden. Galilei brugte det selv som et argument, ikke et bevis.
@@ -132,7 +132,7 @@ Hvert trin er et opslag i bogen: billedet (scenen) og fortællerens linje med ha
 - **Den første nat:** Io og Europa stod kun ca. 6 buesekunder fra hinanden (en tiendedel bueminut). Ingen kikkert i 1610 kunne skille dem ad.
 - **Omløbstiderne:** Galilei skrev, at den yderste kommer tilbage efter ca. en halv måned, og at de inderste går hurtigst. I dag: Io 1,8 døgn, Europa 3,6, Ganymedes 7,2 og Callisto 16,7.
 - **Bogen:** Den sidste iagttagelse er fra 2. marts 1610, tilegnelsen fra 12. marts, og bogen kom 13. marts.
-- **Saturn:** Samme år så Galilei Saturn med to "ører". Hvad de var, fandt Huygens ud af ("Læs Huygens' bog ›", `data-gaa="opdagelser:huygens"`).
+- **Saturn:** Samme år så Galilei Saturn som tre kugler, der næsten rørte hinanden (rettet 25. december 2026). Hvad det var, fandt Huygens ud af ("Læs Huygens' bog ›", `data-gaa="opdagelser:huygens"`).
 
 ## 9. Gør det selv
 **Knappen "Se Jupiters måner gå rundt ›"** åbner Solsystemet ved **Jupiter → Månerne** (`data-gaa="solsystem:jupiter:maaner"`) med en linje: "Drej, til du ser banerne helt fra kanten. Så står månerne på en linje, som i Galileis tegninger. Tryk ⏩, og se dem skifte side." *Tjekkes i G3 på skærmen:* at man kan dreje helt ned til kanten ved Månerne (Opus' noter, punkt 7, kameraet flyver ind "lidt fra oven", `flyvTilMåner` i `js/kosmos/jupiter.js`). Kan man ikke, så siger linjen i stedet "Drej, så du ser banerne mere fra siden".
