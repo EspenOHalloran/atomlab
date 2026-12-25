@@ -25,6 +25,8 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Burn down:** [Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`. Hent siden med `read_artifact`, og ret den med `edit_version`: `OPGAVER` (status `ok`, `nu`, `kø`), `LOG` og `OPDATERET`, ved hver merge og start.
 
+**Linksamlingen (brugerens ønske 25. december):** [AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Docs-dokument (projekt `869ecd76-99b4-4a42-93f8-1b982fb70a00`, node `2dd89ad8-115c`), så brugeren altid kan finde introen, målingerne og siderne. Tilføj linket, når en ny side eller måling skal ses, og især det til at måle den nye celle, når det findes.
+
 ## Spørgsmål til brugeren, ét ad gangen
 0. **Besvaret 25. december:** Skitsen af Batteriet skal i køen, og de andre Blender-forslag også.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
