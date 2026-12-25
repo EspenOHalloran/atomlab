@@ -1,5 +1,12 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter kvantecomputeren K1):
+
+**Drejebogen til kvantecomputeren og kryptering (25. december 2026, kun dokumenter):** To forløb, "Pilen på kuglen" og "Låsen, alle kan smække", i [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), med [fakta-kryptering.md](../../fakta-kryptering.md) og nye tal i [kvantecomputeren.md](../../fakta-kvantefysik/kvantecomputeren.md). Intet er bygget.
+
+**Bænken fra Blender (23. december 2026, status prøve, nr. 69):** Alle får den nu (jeres "Ja" samme dag). Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. `?baenk=gammel` viser den gamle, som også kommer frem, hvis den nye ikke kan hentes. Mens der står "Henter bænken …", venter skiltet og skuddene, så intet lander, før man kan se det. Se [billedet](../../blender-proeve/kvantebaenk.jpg) og [dommen](../../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../../kode/kvante-3.md).
+- **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
+
 Flyttet 23. december 2026 (efter bænken fra Blender):
 
 **Lampe og skygger på bænken (3D-reviewets nr. 5, 22. december 2026, status prøve):** Én varm lampe skråt ovenfra med ægte skygger og svagere almindeligt lys. Lampen dæmpes, mens der skydes, og bliver halvt nede over mønstret, så detektoren lyser op. Striberne er målt tydeligere end før på pc, tablet og telefon. Kun bænken er ændret. Koden, målingerne, og hvordan Batteriet kan genbruge lampen, står i [kode/kvante-3.md](../../kode/kvante-3.md), prøven er nr. 23 i [ikke-afproevet.md](../../ikke-afproevet.md).
