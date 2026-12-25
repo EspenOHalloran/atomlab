@@ -344,7 +344,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   if (E.ligning.led.map((x) => x.id).join() !== 'L,V2,brok,masse,tal' || G.ligning.led.map((x) => x.id).join() !== 'g,G,im,kappa,T,halv,lig') fejl4.push('led for led');
   if (!/`einstein-s845\.webp`/.test(læs('billeder/biblioteket/KILDER.md')) || !/SitzungsberichtePreussAkad19152/.test(læs('billeder/biblioteket/KILDER.md'))) fejl4.push('KILDER.md');
   if (!ORDBOG.some((o) => o.id === 'masse' && /træg|sætte i gang/.test(o.tekst)) || !ORDBOG.some((o) => o.id === 'feltligning') || ORDBOG.some((o) => ['masse', 'feltligning'].includes(o.id) && o.tekst.length > 260)) fejl4.push('Ordbogen');
-  if (!/egne sider\.$/.test(forløbMed('lige-hurtigt')?.kernesætning ?? '')) fejl4.push('kernesætningen');
+  if (!/På de næste sider kan du læse de tre ligninger, som han selv skrev dem\.$/.test(forløbMed('lige-hurtigt')?.kernesætning ?? '')) fejl4.push('kernesætningen');
   if (/stikkontakt/.test(E.regn.intro) || !/batteri/i.test(E.regn.intro) || !/lys og varme/.test(E.regn.intro)) fejl4.push('fælden med lampen');
   // Tempoet i regnestykkerne (jeres ønske 11. december 2026): bogstaverne 2 s, hvert trin 2,5 s, svaret står 4 s, og så er
   // afspilningen slut. forrige() og næste() går ét trin og stopper kørslen. Tjekket med falske timere (ingen ventetid)

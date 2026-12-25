@@ -74,7 +74,9 @@ async function åbner() {
   tjek('Esc, mens bogen åbner sig, giver hylden tilbage uden rester', midt.lag === 1 && midt.hylde && efter.lag === 0 && efter.hylde && !efter.vist && efter.væk === '' && efter.gennem === '1', JSON.stringify({ midt, efter }));
   await side.evaluate(() => { document.querySelector('[data-bog="galilei"]').click(); document.querySelector('[data-bog="bohr"]').click(); });
   await side.waitForFunction(vist);
+  const portræt = await side.evaluate(() => { const i = document.querySelector('#opdBog .bog-portræt img'); return i.complete && i.getBoundingClientRect().height > 100; });
   await side.waitForFunction(() => !document.querySelector('.opd-åbner'));
+  tjek('portrættet er hentet, når bogen er åben, så forsiden ikke hopper', portræt);
   tjek('to hurtige tryk åbner kun den første bog, og bogen er helt fremme bagefter', (await side.evaluate(vist)) === 'galilei' && (await side.evaluate(() => getComputedStyle(document.getElementById('opdBogSide')).opacity)) === '1');
   await side.evaluate(() => { atomlabTest.opdagelser.hylden(); window.lag = 0; new MutationObserver((m) => { for (const x of m) for (const n of x.addedNodes) if (n.classList?.contains('opd-åbner')) window.lag++; }).observe(document.getElementById('opdagelser'), { childList: true }); return atomlabTest.opdagelser.åbn('newton'); });
   tjek('fra et link åbner bogen straks', (await side.evaluate(() => window.lag)) === 0 && (await side.evaluate(vist)) === 'newton');

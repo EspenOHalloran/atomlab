@@ -198,6 +198,16 @@ function visOpslag(id) {
   }
 }
 
+// Forsidens portræt hentes sammen med teksterne, så siden ikke hopper, når det kommer (hylden har sine egne, små billeder).
+// Er det ikke klar efter PORTRÆT_VENT, eller kan det ikke hentes, åbner bogen alligevel, og portrættet toner ind bagefter.
+const PORTRÆT_VENT = 1200;
+let portræt = null; // holdes, så browseren ikke smider billedet ud, før siden viser det
+function hentPortræt(b) {
+  portræt = new Image();
+  portræt.src = b.portræt;
+  return Promise.race([portræt.decode().catch(() => {}), new Promise((r) => setTimeout(r, PORTRÆT_VENT))]);
+}
+
 async function åbnBog(id, { fortælling = false, fra = null } = {}) {
   const b = bogMed(id);
   if (!b?.bygget) return false;
@@ -207,7 +217,7 @@ async function åbnBog(id, { fortælling = false, fra = null } = {}) {
   hentSkrift(b.stil.skriftfiler ?? []);
   let tekster, scenemodul;
   try {
-    [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null, op?.færdig]);
+    [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null, op?.færdig, hentPortræt(b)]);
   } catch (fejl) {
     if (op === opslået) op?.fjern(); // uden net: tilbage til hylden i stedet for en bog, der hænger
     throw fejl;
