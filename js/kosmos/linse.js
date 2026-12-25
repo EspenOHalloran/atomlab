@@ -24,7 +24,7 @@ export const LINSE_TOUCH = { skala: 0.5, mindst: 0.3, maks: 110, kort: 0.085, la
 export const LINSE_PC = { skala: 1, mindst: 0.4, maks: 170, kort: 0.06, langt: 0.24, oktaver: 4, stjernelag: 3 };
 // Høj (24. december 2026, lavet til et 4K-fjernsyn): fine tråde ned til én pixel, lys og skygge på gassens bølger, en ring uden prikker og
 // en himmel med mange flere stjerner. Vælges kun på pc, når grafiktrinnet er Høj (js/grafiktrin.js), mens linsen bygges.
-export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 260, kort: 0.045, langt: 0.18, oktaver: 7, stjernelag: 3, varme: 4600, hoej: true };
+export const LINSE_HOEJ = { skala: 1, mindst: 0.5, maks: 160, kort: 0.09, langt: 0.36, oktaver: 7, stjernelag: 3, varme: 4600, hoej: true };
 export const LINSE_KVALITET = LAV_KVALITET ? LINSE_TOUCH : LINSE_PC;
 // Kvaliteten lige nu (LINSE_KVALITET er den faste til de små lamper og forsiden)
 export const linseKvalitet = () => (!LAV_KVALITET && grafiktrin() === 'hoej' ? LINSE_HOEJ : LINSE_KVALITET);
@@ -80,6 +80,34 @@ float skridt(float u) {
   return mix(LANGT, KORT, smoothstep(0.03, 0.2, u * uM));
 }
 
+#ifdef HOEJ
+// Høj: Et skridt for u'' = 3Mu^2 - u (u = 1/r, v = du/dphi), hvor den lige linje (u'' = -u) regnes helt præcist med en drejning, og kun
+// tyngdekraftens bidrag (3Mu^2) regnes i fire trin, som RK4. Langt fra hullet er bidraget lille, så skridtet kan være dobbelt så langt og alligevel
+// mere præcist (målt 25. december 2026 mod meget korte skridt: afvigelsen faldt til en tiendedel, og tiden pr. billede faldt 40 %).
+// du og dv er, hvor meget u og v ændrer sig, når strålens vinkel fra kameraet ændres lidt (samme metode, ét trin).
+void langtSkridt(inout float u, inout float v, inout float du, inout float dv, float h) {
+  float x = 0.5 * h;
+  float x2 = x * x;
+  float s = x * (1.0 - x2 * (1.0 / 6.0 - x2 / 120.0)); // sin og cos af det halve skridt
+  float c = 1.0 - x2 * (0.5 - x2 * (1.0 / 24.0 - x2 / 720.0));
+  float s2 = 2.0 * s * c;
+  float c2 = 1.0 - 2.0 * s * s;
+  float m3 = 3.0 * uM;
+  float midt = u * c + v * s;
+  float k1 = m3 * u * u;
+  float a = midt + x * k1 * s;
+  float k23 = m3 * (a * a + midt * midt);
+  float b = u * c2 + v * s2 + h * s * m3 * midt * midt;
+  float k4 = m3 * b * b;
+  float du1 = du * c + dv * s;
+  float dv1 = dv * c - du * s + h * 2.0 * m3 * midt * du1;
+  du = du1 * c + dv1 * s;
+  dv = dv1 * c - du1 * s;
+  float w = v + h / 6.0 * k1;
+  v = w * c2 - u * s2 + h / 3.0 * k23 * c + h / 6.0 * k4;
+  u = u * c2 + w * s2 + h / 3.0 * k23 * s;
+}
+#else
 // Et RK4-skridt for u'' = 3Mu^2 - u (u = 1/r, v = du/dphi)
 void rk4(inout float u, inout float v, float h) {
   float k1u = v;
@@ -96,6 +124,7 @@ void rk4(inout float u, inout float v, float h) {
   u += h / 6.0 * (k1u + 2.0 * k2u + 2.0 * k3u + k4u);
   v += h / 6.0 * (k1v + 2.0 * k2v + 2.0 * k3v + k4v);
 }
+#endif
 
 // Farven på et sortlegeme ved temperaturen T (kelvin), lineær sRGB med lysstyrken 1 (tabellen fra js/data/sorthul.js)
 vec3 sortlegeme(float T) {
@@ -217,14 +246,18 @@ vec4 skive(vec3 x, float r, float lambda, float glat) {
   return vec4(sortlegeme(T_INDERST * gT) * I * alfa, alfa);
 }
 
-// Et lag stjerner: en stjerne i nogle af cellerne i et gitter på en terning om himlen
-vec3 stjernelag(vec3 d, float N, float p, float str, float lys, float fod, float froe) {
+// Himlens terning: hvilken side retningen d rammer, og hvor på den (regnes én gang for alle lagene)
+vec2 uv;
+float side;
+void terningside(vec3 d) {
   vec3 a = abs(d);
-  vec2 uv;
-  float side;
   if (a.x >= a.y && a.x >= a.z) { uv = d.yz / a.x; side = d.x > 0.0 ? 0.0 : 1.0; }
   else if (a.y >= a.z) { uv = d.xz / a.y; side = d.y > 0.0 ? 2.0 : 3.0; }
   else { uv = d.xy / a.z; side = d.z > 0.0 ? 4.0 : 5.0; }
+}
+
+// Et lag stjerner: en stjerne i nogle af cellerne i et gitter på terningen om himlen
+vec3 stjernelag(vec3 d, float N, float p, float str, float lys, float fod, float froe) {
   vec2 c = floor((uv * 0.5 + 0.5) * N);
   float h = hash(vec3(c, side + froe));
   if (h > p) return vec3(0.0);
@@ -238,6 +271,7 @@ vec3 stjernelag(vec3 d, float N, float p, float str, float lys, float fod, float
   // tæt på skyggen), bredes stjernen ud over pixlen med samme samlede lys, så den ikke flimrer.
   float sigma = str * uPix;
   float se = max(sigma, fod);
+  if (th > 4.0 * se) return vec3(0.0); // (stjernens lys er under en milliontedel her, og det er de fleste pixel)
   float i = exp(-th * th / (se * se)) * (sigma * sigma) / (se * se);
   float f = hash(vec3(c, side + froe + 37.0));
   vec3 farve = f < 0.5 ? vec3(0.75, 0.85, 1.0) : vec3(1.0, 0.9, 0.7);
@@ -248,6 +282,7 @@ ${KORT_GLSL}
 // Stjernehimlen og Mælkevejen i retningen d. fod = hvor stor en vinkel én pixel dækker på himlen.
 vec3 himmel(vec3 d, float fod) {
   vec3 s = uBund;
+  terningside(d);
   s += stjernelag(d, 30.0, 0.32, 0.45, 0.9, fod, 0.0);
   s += stjernelag(d, 15.0, 0.42, 0.75, 1.2, fod, 100.0);
 #if STJERNELAG > 2
@@ -336,12 +371,12 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
     if (plan) h = naeste - phi;
     float u2 = u;
     float v2 = v;
-    rk4(u2, v2, h);
 #ifdef HOEJ
-    float um = 0.5 * (u + u2);
-    float dv2 = dv + h * (6.0 * uM * um - 1.0) * (du + 0.5 * h * dv);
-    du += 0.5 * h * (dv + dv2);
-    dv = dv2;
+    float du2 = du;
+    float dv2 = dv;
+    langtSkridt(u2, v2, du2, dv2, h);
+#else
+    rk4(u2, v2, h);
 #endif
     if (u2 >= 0.5 / uM) {
       dybde = min(dybde, max(0.0, -cospsi * r0)); // faldt ind: dybden er hullets
@@ -349,7 +384,12 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
     }
     if (u2 <= 0.0) {
 #ifdef HOEJ
-      slut = phi + h + atan(u2, -v2); // sluppet vaek: vinklen, hvor u = 0 (langt vaek er banen u = A sin(slut - phi))
+      // Sluppet vaek: Det sidste skridt tages om, så det ender lige ved u = 0 (langt vaek er banen u = A sin(slut - phi))
+      h = atan(u, -v);
+      u2 = u;
+      v2 = v;
+      langtSkridt(u2, v2, du, dv, h);
+      slut = phi + h + atan(u2, -v2);
       gFod = uPunkt * max(abs(du / v2), abs(sin(slut)) / max(sinpsi, 1e-4)); // en pixel udad og en pixel rundt
 #else
       slut = phi + h * u / (u - u2); // sluppet vaek: vinklen, hvor u = 0
@@ -359,6 +399,10 @@ void spor(vec3 rd, out vec3 farve, out float daekket, out float dybde, out vec3 
     }
     u = u2;
     v = v2;
+#ifdef HOEJ
+    du = du2;
+    dv = dv2;
+#endif
     phi += h;
     if (plan) {
       float r = 1.0 / u;
