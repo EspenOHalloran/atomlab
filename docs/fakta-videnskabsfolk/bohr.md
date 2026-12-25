@@ -58,7 +58,7 @@
 | **Forsøgene:** Freedman og Clauser 1972 (200 timers måling, 6,5 standardafvigelser over grænsen), Aspect 1982, og i 2015 tre forsøg uden smuthuller (det første i Delft med 1,3 km imellem) | SEP; W "Bell test"; [kvantecomputeren.md](../fakta-kvantefysik/kvantecomputeren.md) | Sikker |
 | **Nobelprisen 2022** til Aspect, Clauser og Zeilinger "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science" | nobelprize.org | Sikker |
 | **Hvad forsøgene ikke afgør:** Pilotbølgen (Bohm) passer stadig, men så skal noget virke på afstand. Mange verdener passer også. Og nogle få forskere holder fast i, at alt kan være bestemt på forhånd, også hvad vi vælger at måle (superdeterminisme) | SEP "Bell's Theorem"; W "Bell's theorem" | Sikker |
-| "København" er ikke én fælles mening. Ordet er fra Heisenberg i 1955, og Bohr og Heisenberg var ikke enige. Bohr mente ikke, at bølgen er en ting, der "falder sammen" | SEP "Copenhagen Interpretation" | Sikker |
+| "København" er ikke én fælles mening. Ordet er så vidt vides fra Heisenberg i 1955 (kilderne siger "apparently" og "appears to"), og Bohr og Heisenberg var ikke enige. Bohr mente ikke, at bølgen er en ting, der "falder sammen" | SEP "Copenhagen Interpretation" | Sikker |
 | Einstein foreslog selv Heisenberg og Schrödinger til Nobelprisen i fysik (arkivets indstilling for 1932) | nobelprize.org (indstillingsarkivet, Einsteins liste over indstillinger), set i søgeresultater 23. og 24. december 2026 | Ret sikker. **Godt bevis for, at han regnede med kvantefysikken** |
 
 ## 4. Venskabet

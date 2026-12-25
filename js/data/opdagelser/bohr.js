@@ -439,7 +439,7 @@ export const OM = {
       // Howard 1990 (W "Bohr–Einstein debates"; BV)
       'Hvad ville Einstein med kassen i 1930? Historikeren Don Howard mener, at den handlede om det samme som artiklen fra 1935: En måling ét sted ser ud til at afgøre noget et helt andet sted.',
       // SEP "Copenhagen Interpretation"
-      'Bohrs syn på kvantefysikken kaldes tit københavnerfortolkningen. Men det navn kom først frem i 1955 hos Werner Heisenberg, og han og Bohr var ikke enige om alt.',
+      'Bohrs syn på kvantefysikken kaldes tit københavnerfortolkningen. Men det navn kom, så vidt vi ved, først frem i 1955 hos Werner Heisenberg, og han og Bohr var ikke enige om alt.',
     ],
   },
   ærligt: {
