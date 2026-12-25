@@ -274,8 +274,8 @@ export default {
       tændt = true;
       if (!nyStjerne) lavStjerne();
       nyStjerne.visible = true;
-      if (masse().slags !== 'brun') lyd.fusion(2); // ingen eksplosion: stjernen lyser blødt op (se opdater)
-      else lyd.nej();
+      if (masse().slags === 'brun') lyd.nej();
+      else if (!iFilm) lyd.fusion(2); // ingen eksplosion: stjernen lyser blødt op (se opdater). (Introturen har sin egen lyd, js/introlyd.js)
       visFase(4);
     }
 

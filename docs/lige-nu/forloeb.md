@@ -2,16 +2,15 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (24. december 2026): Hele introturen, del 1** ([drejebogen](../drejebog-introtur.md), [koden](../kode/introtur.md), status prøve, nr. 82):
-- **Se den:** https://espenohalloran.github.io/atomlab/#introtur (ca. 2½ minut, ti scener). Den korte er uændret på `#introtur:kort`.
-- **Den røde tråd er atomerne** (jeres ord: "der mangler lidt rød tråd"): Hver scene svarer på den forrige. Mellem det sorte hul og Enceladus er der nu en ny stjerne, der tænder, og Saturn med Solen bag ringene.
-- **Startkortet har "Normal" og "Høj"** på pc. Valget gælder kun, mens turen kører, og grafikken skifter ikke midt i den. Høj tegner nu også et 4K-fjernsyn i alle dets pixel, når Windows forstørrer til 300 %. Før blev det 2560 × 1440.
-- **Slutter med "Hvor vil du hen?"** med ni knapper til de steder, man har set.
-- **Bøgerne (Opdagelserne, som I savnede)** er med: Kameraet glider langs de ni bøger i 3D, og Huygens' bog åbner sig på den ægte side fra 1659, hvor hans tegning af Saturn rejser sig ([billeder](../introtur/boegerne.jpg)).
-- **Mangler endnu:** stregkoden og gåderne. Og vejen ind i kroppen (cellen, kernen, carbonatomet).
-- **Ikke målt:** farten i Høj på jeres pc og 4K-fjernsyn.
+**Senest lavet (25. december 2026): Introturens skilte, skrift og rettede sætninger** ([koden](../kode/introtur.md), "Sætningerne og skiltene", status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur. Billeder: [pc](../introtur/skilte-pc.jpg), [tablet](../introtur/skilte-tablet.jpg) og [telefon](../introtur/skilte-telefon.jpg).
+- **Jeres valg:** "Brug skrift c, byg de nye skilte og alle ændringerne." Skriften er Cormorant Garamond. Alle scener før solopgangen har et skilt med delens navn, og hvad man kan dér. Den korte tur har skriften, men ingen skilte.
+- **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
+- **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
 
-**Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh).
+**Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler stregkoden, gåderne og vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på jeres pc og 4K-fjernsyn er ikke målt.
+
+**Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh). De nye scener skal også have et skilt.
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 

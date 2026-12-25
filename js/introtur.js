@@ -17,6 +17,7 @@ import { lavShadereFørst } from './solsystem/shadere.js';
 import { hentForud, glemForud } from './hentning.js';
 import { sætIntro } from './introflag.js';
 import { lyd, lydErTændt, skiftLyd } from './lyd.js';
+import { lavIntrolyd } from './introlyd.js';
 import { grafiktrin, lånGrafik } from './grafiktrin.js';
 import { LISTER, SLUT } from './data/introtur.js';
 
@@ -48,6 +49,8 @@ let visTekster = true;
 let fart = 0; // hvor hurtigt kameraet zoomer ind lige nu (andel pr. sekund), så kopien fortsætter med den fart
 let lås = null; // skærmen må ikke slukke (wake lock)
 let forhånd = false; // er alt hentet på forhånd?
+let skrift = null; // et løfte: sætningernes skrift er hentet (eller kan ikke hentes)
+let filmlyd = null; // musikken og lydene (js/introlyd.js)
 const log = []; // til testene og måleren: hvert skifts tider i ms
 
 // ---------- Start og stop ----------
@@ -61,9 +64,12 @@ export function start({ kort = false, åbn }) {
   nr = -1; greb = null; del = null; fase = 'start'; tid = 0; fart = 0;
   log.length = 0;
   forhånd = false;
+  filmlyd = lavIntrolyd(liste, hel);
+  filmlyd.hentFørst();
   document.body.classList.add('introtur');
   verden.helSkærm = true;
   lavLag();
+  hentSkrift();
   verden.opdateringer.add(opdater);
   addEventListener('keydown', vedTast, true);
   addEventListener('pointermove', rørt);
@@ -74,6 +80,7 @@ export function start({ kort = false, åbn }) {
 export function stop() {
   if (!boks) return;
   skiftNr++;
+  filmlyd.stop();
   greb?.slut?.();
   greb = null;
   verden.stille = false;
@@ -96,6 +103,13 @@ export function stop() {
 }
 
 // ---------- Laget oven på scenen ----------
+// Sætningernes og skiltenes skrift (fonts/KILDER.md). Klassen filmskrift giver den og dens størrelse, så systemskriften ser ud som før, hvis
+// filen mangler. Den første scene venter på den (højst 4 s), så skriften ikke skifter foran øjnene
+function hentSkrift() {
+  skrift ??= window.FontFace ? new FontFace('AtomLab Film', "url('fonts/atomlab-film.woff2') format('woff2')", { weight: '500' }).load().then((f) => { document.fonts.add(f); return true; }).catch(() => false) : Promise.resolve(false);
+  skrift.then((hentet) => { if (hentet) boks?.classList.add('filmskrift'); else skrift = null; }); // (null: prøv igen næste gang)
+}
+
 function lavLag() {
   // Stilarket hentes med turen (de andre dele bruger det ikke)
   if (!document.querySelector('link[href="introtur.css"]')) {
@@ -108,6 +122,7 @@ function lavLag() {
     <canvas class="intro-kopi" hidden></canvas>
     <div class="intro-sloer" style="position:absolute;inset:0;background:#000"></div>
     <p class="intro-tekst" aria-live="polite"></p>
+    <p class="intro-skilt"><b></b><span></span></p>
     <p class="intro-henter" role="status"></p>
     <div class="intro-start">
       <button class="intro-stor">${ikon('spil')}<span>Start</span></button>
@@ -115,6 +130,7 @@ function lavLag() {
       <div class="intro-raekke"><button data-hvad="fuld">Fuld skærm</button><button data-hvad="lyd"></button></div>
       ${LAV_KVALITET ? '' : `<div class="intro-raekke intro-grafik" role="group" aria-label="Grafik"><span>Grafik</span>${GRAFIK.map(([id, navn]) => `<button data-hvad="grafik" data-trin="${id}">${navn}</button>`).join('')}</div>
       <p class="intro-lille">Høj er til en pc med et godt grafikkort.</p>`}
+      <p class="intro-lille">I rummet er der ingen luft til at bære lyden. Lydene her er filmlyd.</p>
     </div>
     <div class="intro-slut" hidden>
       <h1 class="logo">Atom<span>Lab</span></h1>
@@ -137,7 +153,7 @@ function lavLag() {
   document.body.append(boks);
   const find = (v) => boks.querySelector(v);
   el = {
-    kopi: find('.intro-kopi'), slør: find('.intro-sloer'), tekst: find('.intro-tekst'), henter: find('.intro-henter'), start: find('.intro-start'), slut: find('.intro-slut'),
+    kopi: find('.intro-kopi'), slør: find('.intro-sloer'), tekst: find('.intro-tekst'), skilt: find('.intro-skilt'), henter: find('.intro-henter'), start: find('.intro-start'), slut: find('.intro-slut'),
     videre: find('.intro-videre'), knapper: find('.intro-knapper'),
   };
   find('.intro-stor').addEventListener('click', () => begynd());
@@ -152,7 +168,7 @@ function lavLag() {
     if (b.dataset.hash) { lyd.klik(); location.hash = b.dataset.hash; return; } // (data-gaa klarer js/gaa.js selv)
     const gør = {
       fuld: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
-      lyd: () => { skiftLyd(); visLyd(); lyd.klik(); },
+      lyd: () => { if (skiftLyd()) filmlyd.hentResten(); visLyd(); lyd.klik(); },
       grafik: () => { lånGrafik(b.dataset.trin); visGrafik(); lyd.klik(); },
       pause: () => pause(!verden.stille), næste: () => næste(), tekst: () => sætTekster(!visTekster),
       stop: () => ud(), videre: () => ud(), igen: () => begynd(),
@@ -167,10 +183,11 @@ const GRAFIK = [['normal', 'Normal'], ['hoej', 'Høj']];
 function visGrafik() {
   for (const b of boks.querySelectorAll('[data-hvad="grafik"]')) b.setAttribute('aria-pressed', String(b.dataset.trin === grafiktrin()));
 }
-// Turens længde i ord: "Ca. et minut" eller "Ca. 3 minutter"
+// Turens længde i ord, i halve minutter: "Ca. et minut", "Ca. 2½ minut" eller "Ca. 3 minutter"
 function længde() {
-  const min = Math.round((liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek) / 60);
-  return min < 2 ? 'Ca. et minut' : `Ca. ${min} minutter`;
+  const halve = Math.max(2, Math.round((liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek) / 30)), min = Math.floor(halve / 2);
+  if (halve === 2) return 'Ca. et minut';
+  return halve % 2 ? `Ca. ${min}½ minut` : `Ca. ${min} minutter`;
 }
 
 // Ud af turen: til forsiden (main.js stopper turen, når adressen skifter)
@@ -194,6 +211,7 @@ function vedTast(h) {
 function pause(til) {
   if (fase === 'start' || fase === 'slut') return;
   verden.stille = til;
+  filmlyd.pause(til);
   boks.classList.toggle('pause', til);
   const b = boks.querySelector('[data-hvad="pause"]');
   b.innerHTML = ikon(til ? 'spil' : 'pause');
@@ -215,6 +233,7 @@ function holdSkærmen() {
 // ---------- Gangen ----------
 // fra: et andet nummer end 0 kun fra testene
 function begynd(fra = 0) {
+  filmlyd.start();
   holdSkærmen();
   el.start.hidden = true;
   el.slut.hidden = true;
@@ -262,6 +281,7 @@ async function skift(ny, tryk = null) {
   if (!tryk) fase = 'skifter';
   ventetSiden = t0;
   visTekst('');
+  visSkilt(null);
   // Kopien af det sidste billede (er vi midt i et skift, står den gamle kopi eller sløret allerede)
   if (før === 'kører' || før === 'slut') frys(s.ind ?? 'blød');
   nr = ny;
@@ -288,7 +308,7 @@ async function skift(ny, tryk = null) {
   const t2 = performance.now();
   const del3 = []; // tiden til døren er klar, til shaderne er lavet, og til de tre billeder er tegnet (ms)
   const mål = () => del3.push(Math.round(performance.now() - t2));
-  const klar = await Promise.race([Promise.resolve(greb.klar?.()).then(mål).then(() => (greb?.egneShadere ? null : shadere())).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
+  const klar = await Promise.race([Promise.all([greb.klar?.(), Promise.race([skrift, vent(4)])]).then(mål).then(() => (greb?.egneShadere ? null : shadere())).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
   if (tryk) hentPåForhånd();
   if (!gælder()) return;
   if (!klar && ny + 1 < liste.length) return videre(ny, tryk);
@@ -299,6 +319,7 @@ async function skift(ny, tryk = null) {
   if (!gælder()) return;
   tid = 0;
   fase = 'kører';
+  boks.dataset.scene = s.id; // (til stilarket)
   afslør(s.ind ?? 'blød', s.mørkt);
 }
 
@@ -362,11 +383,24 @@ function visTekst(tekst) {
   if (tekst) el.tekst.textContent = tekst; // (den gamle tekst toner ud med sine ord)
 }
 
+// Skiltet med delens navn, og hvad man kan dér (skilt i scenen). Pladsen skifter først, når et nyt vises
+function visSkilt(skilt, nede = false) {
+  const nu = skilt?.join() ?? '', p = el.skilt;
+  if (p.dataset.nu === nu) return;
+  p.dataset.nu = nu;
+  p.classList.toggle('vist', Boolean(skilt));
+  if (!skilt) return;
+  p.classList.toggle('nede', nede);
+  p.children[0].textContent = skilt[0];
+  p.children[1].textContent = skilt[1];
+}
+
 // Slutkortet: scenen kører videre bagved, navnet kommer, og så vejene videre
 function visSlut() {
   fase = 'slut';
   tid = 0;
   visTekst('');
+  visSkilt(null);
   el.slut.hidden = false;
   boks.classList.add('faerdig');
   requestAnimationFrame(() => el?.slut.classList.add('vist'));
@@ -374,6 +408,12 @@ function visSlut() {
 
 // Teksten i scenen lige nu: hele sætningen eller det stykke af den, der er nået til
 const tekstVed = (s, t) => (s.tekster ?? [[s.tekstFra ?? 0.8, s.tekst ?? '']]).findLast(([fra]) => t >= fra)?.[1] ?? '';
+// Sætningen og skiltet på et tidspunkt i scenen. Begge er væk det sidste halve sekund
+function visOrd(s, t) {
+  const fremme = t <= s.sek - 0.5;
+  visTekst(fremme ? tekstVed(s, t) : '');
+  visSkilt(fremme && t >= s.skiltFra ? s.skilt : null, s.skiltNede);
+}
 
 // ---------- Hvert billede ----------
 function opdater(dt) {
@@ -382,13 +422,14 @@ function opdater(dt) {
   if (boks.classList.contains('rørt') && !verden.stille && performance.now() - sidstRørt > KNAPPER_TID * 1000) boks.classList.remove('rørt');
   el.henter.textContent = fase === 'skifter' && performance.now() - ventetSiden > HENTER_EFTER * 1000 ? 'Henter …' : '';
   if (nr < 0) return;
+  filmlyd.følg(fase, nr, tid);
   const s = liste[nr];
   if (fase === 'kører') {
     tid += dt;
     if (tid >= s.sek) {
       if (nr + 1 < liste.length) { tegnKamera(s, s.sek); skift(nr + 1); return; }
       visSlut();
-    } else visTekst(tid > s.sek - 0.5 ? '' : tekstVed(s, tid));
+    } else visOrd(s, tid);
   } else if (fase === 'slut') {
     tid += dt;
     if (tid > SLUT.sek) el.slut.classList.add('videre');
@@ -430,7 +471,7 @@ function tegnKamera(s, t, dt = 0) {
 
 // ---------- Hentning på forhånd ----------
 // Delene hentes og bygges, når den første scene står klar bag startkortet (og videre under de første scener), én ad gangen i pauserne.
-// Så hentes de store billeder til Enceladus og Jorden, to ad gangen. De bliver liggende som filer og kommer først i grafikkortet i deres scene
+// Så hentes lyden (hvis den er tændt) og de store billeder til Enceladus og Jorden, to ad gangen. De bliver liggende som filer og kommer først i grafikkortet i deres scene
 const pause0 = () => new Promise((r) => (globalThis.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 60)));
 async function hentPåForhånd() {
   for (const id of [...new Set(liste.map((s) => s.del))]) {
@@ -438,6 +479,7 @@ async function hentPåForhånd() {
     if (!boks) return;
     await hentSkærm(id).catch(() => {});
   }
+  await filmlyd.hentResten();
   const filer = [];
   for (const s of liste) filer.push(...(await hentSkærm(s.del).then((m) => m.introFiler?.(s.sted) ?? [], () => [])));
   const næsteFil = async () => { while (boks && filer.length) await hentForud(filer.shift()); };
@@ -448,10 +490,13 @@ async function hentPåForhånd() {
 // Adgang for automatiske tests (?test, atomlabTest.introtur)
 export function testAdgang() {
   return {
-    tilstand: () => ({ fase, nr, id: liste?.[nr]?.id ?? null, tid, stille: verden.stille, del, tekst: el?.tekst.classList.contains('vist') ? el.tekst.textContent : '' }),
+    tilstand: () => ({ fase, nr, id: liste?.[nr]?.id ?? null, tid, stille: verden.stille, del, tekst: el?.tekst.classList.contains('vist') ? el.tekst.textContent : '', skilt: el?.skilt.classList.contains('vist') ? el.skilt.innerText : '' }),
     forhånd: () => forhånd,
     begynd, næste, pause, log: () => [...log], sekunder: () => liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek,
     ider: () => liste.map((s) => s.id),
+    ord: (n, t) => visOrd(liste[n], t), // (på startkortet: ordene i en scene, uden at den bygges)
+    lyd: () => filmlyd.tilstand(),
+    udgang: () => filmlyd.udgang(),
     // Går til et tidspunkt i scenen (sekunder) og tegner det
     tilTid: (t) => { for (let i = 0; i < 400 && tid < t && fase === 'kører'; i++) for (const f of [...verden.opdateringer]) f(0.05, performance.now() / 1000); },
   };

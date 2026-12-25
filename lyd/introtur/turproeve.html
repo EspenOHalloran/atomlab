@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Introturen med lyd</title>
+<meta name="claude:search" content="Lytteprøve til introturen i AtomLab: hele turen som film med musik og lyde på knap tre minutter. Under filmen er der knapper til hver scene, en liste over det, der er snydt med, og to spørgsmål. Mørk side med en stor film øverst.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--flade:#251b17;--ink:#f6ece1;--svag:#c9b7a7;--ild:#ff9a5a;--kant:#4a3830}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:20px 16px 72px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px;margin:48px 0 10px}
+p,ul,ol{max-width:66ch;margin:10px 0}li{margin:8px 0}.svag{color:var(--svag)}
+.film{position:relative;margin:18px 0 12px;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:854/480}
+video{width:100%;height:100%;display:block}
+#nu{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}#nu[hidden]{display:none}
+#scener{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--flade);border:1px solid var(--kant);border-radius:10px;min-height:46px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--ild)}button:focus-visible{outline:3px solid var(--ild);outline-offset:2px}
+button.her{background:var(--ild);color:#22130b;border-color:var(--ild)}button:disabled{opacity:.5;cursor:default}
+button span{font-weight:400;opacity:.8;margin-left:6px}
+</style></head><body><main>
+<h1>Introturen med lyd</h1>
+<p>Hele turen med musikken "Filmen" og Glasset, som du valgte til de to sammenstød. Brug gerne høretelefoner eller fjernsynets højttalere. Den er ikke lagt ind i AtomLab endnu.</p>
+<div class="film"><video id="film" controls playsinline preload="auto"></video><div id="nu" role="status">Henter filmen …</div></div>
+<div id="scener"></div>
+<p class="svag">Knapperne springer til scenen. "Glasset" begynder lige før det første sammenstød.</p>
+
+<h2>Det vil jeg gerne vide</h2>
+<ol>
+<li>Passer Glasset i turen, og skal det være kraftigere eller svagere? Det har samme styrke som i lytteprøven.</li>
+<li>Må lyden komme med i AtomLab, som den er?</li>
+<li>De stille scener (det sorte hul, Enceladus og bøgerne) har svage lyde. Skal de blive?</li>
+</ol>
+
+<h2>Hvad der er snydt med</h2>
+<ul>
+<li><strong>Ingen har lyttet turen igennem.</strong> Jeg kan ikke selv høre. Stederne i musikken og styrken er valgt ud fra målinger.</li>
+<li><strong>Billede og lyd er optaget hver for sig</strong> og sat sammen bagefter. Lyden er den, turen selv spiller. Billederne er tegnet ét ad gangen, så filmen ikke hakker. Den viser altså ikke, hvor glat turen kører hos jer.</li>
+<li><strong>Der er altid 1,2 sekunder mellem to scener.</strong> Hos jer afhænger det af computeren. Tager det længere, venter billedet, mens musikken spiller videre, og den rettes ind, hvis den kommer for langt foran.</li>
+<li><strong>Billedet er mindre skarpt</strong> end i AtomLab (854 × 480). Startkortet og musens knapper er ikke med.</li>
+<li><strong>I rummet er der ingen lyd.</strong> Alle lydene i turen er filmlyd. To atomkerner, der støder sammen, lyder ikke som glas.</li>
+<li><strong>Glasset er rigtige optagelser</strong> af vinglas, der gnides med en finger, en rørklokke og en svag stortromme. De er klippet og stemt efter musikken. De andre lyde er regnet ud i koden.</li>
+<li><strong>Musikken er klippet:</strong> stykker af Tjajkovskij, Borodin og Grieg, der toner over i hinanden.</li>
+</ul>
+
+<h2>Er lyden fri at bruge?</h2>
+<p>Ja. Musikken er udgivet af Musopen som offentlig ejendom, og det er bekræftet på Wikimedia Commons for alle tre stykker. Glasset er fra Versilian Community Sample Library (CC0, fri til alt).</p>
+</main>
+<script>{
+const $=i=>document.getElementById(i),film=$('film');
+const S=[['Flammen',0],['DNA',12.2],['Stjernen',26.4],['Glasset',32.4],['Supernovaen',46.6],['Det sorte hul',60.8],['Den nye stjerne',74],['Saturn',88.2],['Enceladus',103.4],['Bøgerne',118.6],['Solopgangen',136.8],['Slutkortet',152.8]];
+const ur=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+$('scener').innerHTML=S.map(([n,t])=>`<button data-t="${t}" disabled>${n}<span>${ur(t)}</span></button>`).join('');
+const knapper=[...document.querySelectorAll('[data-t]')];
+$('scener').onclick=e=>{const b=e.target.closest('button');if(!b)return;film.currentTime=+b.dataset.t;film.play().catch(()=>{})};
+film.ontimeupdate=()=>{const n=S.findLastIndex(([,t])=>t<=film.currentTime+.05);knapper.forEach((b,i)=>b.classList.toggle('her',i===n))};
+// Filmen hentes helt, før den vises, så man kan spole
+(async()=>{try{const r=await fetch('film.mp4');if(!r.ok)throw 0;const dele=[],l=r.body.getReader();let n=0;for(;;){const{done,value}=await l.read();if(done)break;dele.push(value);n+=value.length;$('nu').textContent=`Henter filmen … ${(n/1e6).toFixed(0)} MB`}
+film.src=URL.createObjectURL(new Blob(dele,{type:'video/mp4'}));$('nu').hidden=true;knapper.forEach(b=>b.disabled=false)}catch{$('nu').textContent='Filmen kunne ikke hentes. Genindlæs siden.'}})();
+}</script></body></html>

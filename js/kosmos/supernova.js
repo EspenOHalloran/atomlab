@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { kontakt, gå } from '../sideknap.js';
 import { stjerne, stjerneTid, glød, prikSky, skærTekstur, KVALITET } from './faelles.js';
 import { lavSupernovaSky } from './supernovasky.js';
+import { introKører } from '../introflag.js';
 
 const R = 6; // stjernens radius
 // Lagene udefra og ind: navn, ydre radius, farve
@@ -198,7 +199,7 @@ export default {
       sky.gruppe.visible = true;
       neutronstjerne.visible = true;
       effekter.glimt(new THREE.Vector3(), 18, new THREE.Color(2.4, 2.1, 1.7), 1.4);
-      lyd.eksplosion();
+      if (!introKører()) lyd.eksplosion(); // (introturen har sin egen lyd, js/introlyd.js)
       kamera({ radius: 22, flyv: false });
       fase('Supernova!', 'Stjernen bliver blæst ud i rummet med 10.000 km i sekundet. I nogle uger lyser den som flere hundrede millioner sole.', [3, 4]);
     }
@@ -222,7 +223,7 @@ export default {
     const intro = ({ bum = 2.4 }) => ({
       klar: () => new Promise((klar) => { const se = () => (sky.klar() || lukket ? klar() : requestAnimationFrame(se)); se(); }),
       opdater(dt, tid) {
-        if (trin === 0 && tid >= bum - 0.7) { t = 2.3; trin = 2; lyd.opbygning(); }
+        if (trin === 0 && tid >= bum - 0.7) { t = 2.3; trin = 2; }
         if (trin === 2) hel.scale.setScalar(1 - 0.09 * Math.min(1, (t - 2.3) / 0.7) ** 2);
       },
     });

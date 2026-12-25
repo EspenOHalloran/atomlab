@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Sammenstødet i stjernen</title>
+<meta name="claude:search" content="Lytteprøve til introturen i AtomLab. Man ser scenen, hvor heliumkerner støder sammen inde i en stjerne, og skifter mellem fem lyde lavet af rigtige optagelser, den gamle lyd og musikken alene. Hver lyd kan også høres uden musik. Mørk side med film øverst og en liste med knapper.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--flade:#251b17;--ink:#f6ece1;--svag:#c9b7a7;--ild:#ff9a5a;--kant:#4a3830}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:20px 16px 72px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px;margin:52px 0 10px}h3{font-size:21px}
+p{max-width:66ch;margin:10px 0}.svag{color:var(--svag)}a{color:var(--ild)}
+.film{position:relative;margin-top:18px;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block;object-fit:cover}
+#nu{position:absolute;left:14px;top:12px;padding:5px 12px;border-radius:8px;background:#17110fcc;font-weight:600}
+.styr{display:flex;gap:12px;align-items:center;margin:12px 0}.styr input{flex:1;accent-color:var(--ild);height:44px}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--flade);border:1px solid var(--kant);border-radius:10px;min-height:46px;padding:9px 15px;cursor:pointer}
+button:hover{border-color:var(--ild)}button:focus-visible,input:focus-visible{outline:3px solid var(--ild);outline-offset:2px}
+button.spiller{background:var(--ild);color:#22130b;border-color:var(--ild)}button:disabled{opacity:.5;cursor:default}
+.bud{display:grid;grid-template-columns:minmax(0,1fr) 168px 120px;gap:6px 12px;align-items:center;padding:16px 0;border-top:1px solid var(--kant)}.bud p{margin:4px 0 0;font-size:16px}
+ol li{margin:8px 0}
+@media(max-width:620px){.bud{grid-template-columns:1fr 1fr}.bud>div{grid-column:1/-1}}
+</style></head><body><main>
+<h1>Sammenstødet i stjernen</h1>
+<p>To heliumkerner støder sammen efter 8 sekunder, og den tredje rammer efter 10, så carbon bliver til. Musikken er "Filmen", som du valgte. De fem nye bud er lavet af rigtige optagelser af instrumenter og torden.</p>
+<div class="film"><video id="film" muted playsinline preload="auto"></video><div id="nu">Henter …</div></div>
+<div class="styr"><button id="spil" disabled>Afspil</button><input id="tid" type="range" min="0" max="20" step="0.1" value="0" aria-label="Tidspunkt i scenen"></div>
+<p class="svag">Skifter du bud, mens filmen kører, begynder den lige før det første sammenstød. "Alene" er uden musik og skruet op.</p>
+<div id="liste"></div>
+
+<h2>Hvad der kan have lydt kunstigt</h2>
+<p>Den gamle var regnet ud i koden af rene toner og støj. Den lå også 12-14 dB over den stille musik, og i den forrige prøve kom den sandsynligvis omkring en tredjedel sekund for sent i forhold til glimtet. De nye ligger tættere på musikken, er stemt efter den og falder sammen med glimtet.</p>
+<p>Jeg kan ikke selv høre lyd. Jeg har valgt ud fra målinger og det, jeg ved om instrumenterne.</p>
+
+<h2>Det vil jeg gerne vide</h2>
+<ol><li>Hvilket bud: 1, 2, 3, 4 eller 5? Du må gerne blande, fx "2 til det store og 5 til det lille".</li><li>Skal det være kraftigere eller svagere?</li><li>Fra <a href="https://claude.ai/artifact/7wxKrfMCivRug6nTgaRSzn">den første prøve</a>: Er de andre nye lyde gode nok, og skal de stille scener have svage lyde?</li></ol>
+
+<h2>Er lydene frie?</h2>
+<p>Ja. Instrumenterne er fra Versilian Community Sample Library, som er udgivet med CC0 (fri til alt). Tordenen er optaget af National Park Service i Yellowstone og er offentlig ejendom.</p>
+</main>
+<script>{
+const $=i=>document.getElementById(i),film=$('film'),A=new Audio(),LANG=20,FØR=6;
+const BUD=[['slaget','1. Slaget','Kort og tørt: stortromme, pauke og håndtromme, dæmpet med det samme.'],
+['gongen','2. Gongen','Dybt og blødt: en stor gong og en stortromme, slået med blød kølle. Klinger længe. Mit bedste bud, fordi det lyder som en del af orkestret.'],
+['glasset','3. Glasset','Vinglas, der gnides med en våd finger. Tonen vokser op til mødet, og en klokke sætter punktet.'],
+['tordenen','4. Tordenen','Rigtig torden langt væk, fra Yellowstone i USA.'],
+['glimtet','5. Næsten ingenting','Et bækken, der hvisker. Musikken og lyset bærer det.'],
+['sidste','Den gamle','Den fra sidst, lavet i koden. Kun til sammenligning.'],
+['uden','Kun musikken','Ingen lyd på sammenstødet.']];
+$('liste').innerHTML=BUD.map(([i,n,t])=>`<div class="bud"><div><h3>${n}</h3><p class="svag">${t}</p></div><button data-l="sam-${i}" disabled>Med musik</button>${i=='uden'?'<span></span>':`<button data-l="alene-${i}" disabled>Alene</button>`}</div>`).join('');
+// Filerne hentes helt, før de spilles, så man kan spole
+const filer={},hent=(f,type)=>filer[f]??=fetch(f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>URL.createObjectURL(new Blob([b],{type})));
+const lyd=l=>hent(`lyd/${l}.mp3`,'audio/mpeg');let nu='sam-gongen',tur=0;
+const medFilm=()=>nu.startsWith('sam'),navn=l=>BUD.find(b=>l.endsWith(b[0]))[1]+(l.startsWith('alene')?', alene':'');
+const vis=()=>{$('nu').textContent=navn(nu);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('spiller',b.dataset.l==nu&&!A.paused));$('spil').textContent=A.paused?'Afspil':'Pause'};
+async function vælg(l,t){const min=++tur;A.pause();film.pause();const u=await lyd(l);if(min!=tur)return;nu=l;A.src=u;A.onloadedmetadata=()=>{A.currentTime=t;if(medFilm())film.currentTime=t;A.play().then(()=>{if(medFilm())film.play().catch(()=>{});vis()}).catch(vis)}}
+$('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(l==nu&&!A.paused){A.pause();film.pause();return}vælg(l,l.startsWith('sam')?FØR:0)};
+$('spil').onclick=()=>{if(!A.paused){A.pause();film.pause()}else{const t=medFilm()?+$('tid').value:0;vælg(medFilm()?nu:nu.replace('alene','sam'),t>=LANG-.3?0:t)}};
+$('tid').oninput=e=>{const t=+e.target.value;film.currentTime=t;if(medFilm()&&A.readyState)A.currentTime=t};
+A.onpause=A.onplay=vis;A.onended=()=>{film.pause();if(medFilm()){film.currentTime=0;$('tid').value=0}vis()};
+const gå=()=>{if(!A.paused&&medFilm()&&!A.seeking){const t=A.currentTime;if(Math.abs(film.currentTime-t)>.08&&!film.seeking)film.currentTime=t;$('tid').value=t}requestAnimationFrame(gå)};gå();
+(async()=>{try{film.src=await hent('film.mp4','video/mp4');await lyd(nu);document.querySelectorAll('button').forEach(b=>b.disabled=false);vis();for(const[i]of BUD)for(const p of['sam-','alene-'])if(p+i!='alene-uden')await lyd(p+i)}catch{$('nu').textContent='Kunne ikke hentes. Genindlæs siden.'}})();
+}</script></body></html>

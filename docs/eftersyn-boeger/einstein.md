@@ -17,7 +17,7 @@
 - **Kilde:** Regnet i Python med otte satellitter: Er alle ure 38,5 µs foran, bliver stedet under 1 meter forkert og modtagerens ur 11,5 km (i lysvej). Er urene rettet på forskellige tidspunkter i løbet af et døgn, bliver stedet flere km forkert. Kilderne er uenige: Physics Today skriver over 11 km navigationsfejl på et døgn, og GPS World skriver, at stedet ikke bliver påvirket (begge kun set som søgeresultat, gpsworld.com er lukket i miljøet).
 - **Forslag:** "Uden rettelse ville afstanden til satellitterne blive målt ca. 10 km forkert for hver dag." Tegningen kan blive, hvis "Ærligt talt" siger, at prikken viser fejlen i afstanden.
 - **Skal rettes med:** `js/kosmos/rumtid.js` 18 og 46, `js/data/ordbog.js` 578 og kommentarerne i data:106-108 og 128. Bør afgøres af jer eller en session med tid til at læse kilderne, for den står flere steder.
-- **Status 25. december 2026: Venter på jer. Intet er rettet.** Kilderne er slået op igen:
+- **Status 25. december 2026: Jeres valg er A ("ja, ret GPS-sætningen alle tre steder"). Ikke rettet endnu.** Kilderne er slået op igen:
 
 | Kilde | Hvad den siger | Hvordan set |
 |---|---|---|

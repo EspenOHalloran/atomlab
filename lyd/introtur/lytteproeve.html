@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Introturens lyde og musik</title>
+<meta name="claude:search" content="Lytteprøve til introturen i AtomLab. Man ser turen som film og skifter mellem tre bud på musik, kun de nye lyde og lyden, som den er i dag, uden at miste stedet. Nedenunder kan de gamle og nye lyde høres hver for sig. Mørk side med film øverst.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17110f;--flade:#251b17;--ink:#f6ece1;--svag:#c9b7a7;--ild:#ff9a5a;--kant:#4a3830}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:20px 16px 72px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px;margin:56px 0 10px}h3{font-size:20px}
+p{max-width:68ch;margin:10px 0}.svag{color:var(--svag)}a{color:var(--ild)}
+.film{position:relative;margin-top:18px;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block;object-fit:cover}
+#tekst{position:absolute;inset:auto 6% 7%;text-align:center;font:500 clamp(16px,2.7vw,29px)/1.25 Fraunces,Georgia,serif;text-shadow:0 1px 10px #000,0 0 3px #000;opacity:0;transition:opacity .6s}
+#tekst.vist{opacity:1}
+#stor{position:absolute;inset:0;margin:auto;width:min(280px,70%);height:64px;font-size:19px}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--flade);border:1px solid var(--kant);border-radius:10px;min-height:46px;padding:9px 15px;cursor:pointer}
+button:hover{border-color:var(--ild)}button:focus-visible,input:focus-visible{outline:3px solid var(--ild);outline-offset:2px}
+button[aria-pressed=true],#stor,.spiller{background:var(--ild);color:#22130b;border-color:var(--ild)}
+.styr{display:flex;gap:12px;align-items:center;margin:12px 0}.styr input{flex:1;accent-color:var(--ild);height:44px}#ur{font-variant-numeric:tabular-nums;white-space:nowrap}
+.valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.valg button small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.scener{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.scener button{font-size:14px;min-height:44px;padding:6px 11px;font-weight:400}.scener button.nu{border-color:var(--ild);color:var(--ild)}
+.bud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;margin-top:20px}.bud ul{padding-left:19px;margin:10px 0}.bud li{margin:6px 0}
+.lyd{display:grid;grid-template-columns:minmax(0,1fr) 128px 128px;gap:10px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--kant)}.lyd p{margin:3px 0 0;font-size:15px}.lyd .ingen{color:var(--svag);font-size:14px;text-align:center}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--kant);vertical-align:top}th{font-weight:600}
+ol li{margin:8px 0}
+@media(max-width:560px){.lyd{grid-template-columns:1fr 1fr}.lyd>div:first-child{grid-column:1/-1}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#tekst{transition:none}}
+</style></head><body><main>
+<h1>Introturens lyde og musik</h1>
+<p>Se turen, og skift lyd undervejs. Filmen bliver, hvor den er, så du kan høre det samme sted med hvert bud. Brug gerne høretelefoner den ene gang og computerens egne højttalere den anden.</p>
+<div class="film"><video id="film" muted playsinline preload="auto"></video><div id="tekst"></div><button id="stor" disabled>Henter filmen …</button></div>
+<div class="styr"><button id="spil">Afspil</button><input id="tid" type="range" min="0" max="172" step="0.1" value="0" aria-label="Tidspunkt i turen"><span id="ur">0:00 / 2:52</span></div>
+<div class="valg" id="valg"></div>
+<div class="scener" id="scener"></div>
+<p class="svag">Billederne er optaget fra programmet i lav opløsning. Der er regnet med 1,2 sekunders ventetid mellem scenerne. På din computer skifter den lidt.</p>
+
+<h2>De tre bud</h2>
+<p>Alle tre er spillet af Czech National Symphony Orchestra og udgivet i 2012.</p>
+<div class="bud">
+<div><h3>1. Brahms: fra mørke til lys</h3><p>Sidste sats af 1. symfoni. <b>Mit bedste bud.</b></p><ul><li>Musikken bygger op af sig selv, og paukeslaget ligger på supernovaen. De første 79 sekunder er helt uklippede.</li><li>Hornet begynder lige før det sorte hul og bærer turen videre.</li><li>En stille koral kommer på Enceladus. Den samme koral kommer igen med hele orkestret, når Solen står op.</li><li>Bøgerne får det store tema.</li></ul></div>
+<div><h3>2. Smetana: Moldau</h3><p>Musik om en flod, fra kilden til den store by, med en melodi, som mange kender.</p><ul><li>To fløjter som små kilder ved flammen.</li><li>Flodens vilde strømfald er supernovaen.</li><li>Måneskinsmusikken følger det sorte hul, stjernen, Saturn, Enceladus og bøgerne.</li><li>Melodien vender tilbage i lyse toner ved solopgangen.</li></ul></div>
+<div><h3>3. Filmen: tre komponister</h3><p>Størst forskel på stille og kraftigt, så de nye lyde høres bedst her.</p><ul><li>Tjajkovskijs 6. symfoni bliver næsten lydløs, og så kommer chokket på supernovaen.</li><li>Borodins "I Centralasiens stepper" er tom og ensom ved det sorte hul.</li><li>Griegs "Morgenstemning" begynder ved Saturn og folder sig ud ved solopgangen. Den er meget kendt, også fra reklamer.</li></ul></div>
+</div>
+
+<h2>Lydene hver for sig</h2>
+<p>De gamle spiller, som de lyder i dag. De nye er lavet helt fra bunden. De er også kraftigere, så noget af forskellen er bare det.</p>
+<div id="lyde"></div>
+<p class="svag">I det tomme rum er der ingen luft til at bære lyd, så en supernova kan ikke høres. Det her er filmlyd, og det skal stå på startkortet.</p>
+
+<h2>Det vil jeg gerne vide</h2>
+<ol><li>Hvilken musik: 1, 2, 3 eller ingen?</li><li>Er de nye lyde bedre? Er der en, der stadig er fesen, for voldsom eller lyder forkert?</li><li>Skal der være lyde i de scener, der er stille i dag (det sorte hul, den nye stjerne, fontænerne og bogen)?</li></ol>
+
+<h2>Det kan jeg ikke selv høre</h2>
+<p>Jeg kan ikke høre lyd. Jeg har valgt og klippet efter målinger og det, jeg ved om værkerne. Et klip kan derfor lyde forkert, selv om tallene er fine. De nye lyde kan også lyde kunstige, især papiret i bogen.</p>
+<table><tr><th>Målt</th><th>I dag</th><th>Ny</th></tr>
+<tr><td>Supernovaen: del af kraften under 120 Hz, som små højttalere næsten ikke spiller</td><td>90 %</td><td>35 %</td></tr>
+<tr><td>Supernovaen: tab på en lille højttaler (beregnet)</td><td>10 dB</td><td>3 dB</td></tr>
+<tr><td>Supernovaen: hvor længe den klinger ud</td><td>1,4 s</td><td>9,5 s</td></tr>
+<tr><td>Sammenstødet, der giver carbon: hvor længe det klinger ud</td><td>0,4 s</td><td>6 s</td></tr></table>
+
+<h2>Er musikken fri?</h2>
+<p>Ja, efter det, jeg har kunnet tjekke. Komponisterne døde for over 100 år siden (Smetana 1884, Borodin 1887, Tjajkovskij 1893, Brahms 1897 og Grieg 1907). Optagelserne blev betalt af folk på Kickstarter gennem den nonprofit forening Musopen, for at de kunne gives fri til alle. De ligger på <a href="https://archive.org/details/MusopenCollectionAsFlac">archive.org</a>, mærket Public Domain Mark 1.0. Musopens egen side kunne jeg ikke åbne herfra, så den er ikke tjekket.</p>
+<p>Holsts "Planeterne" fandt jeg ikke i en indspilning, hvor det er klart, hvem der spiller, og at den er fri. Derfor er den ikke med.</p>
+</main>
+<script>{
+const $=i=>document.getElementById(i),film=$('film'),A=new Audio(),E=new Audio(),LANG=172;A.preload='auto';
+const VALG=[['brahms','1. Brahms','musik og nye lyde'],['vltava','2. Moldau','musik og nye lyde'],['film','3. Filmen','musik og nye lyde'],['uden','Kun nye lyde','ingen musik'],['gamle','Som i dag','de gamle lyde']];
+const S=[[0,'Flammen',3.6,'Hvad har du og et stearinlys til fælles?',11],[12.2,'DNA',2,'Dit DNA er lavet af atomer, ligesom lyset.',13],[26.4,'Stjernen',11,'Carbonatomerne i jer begge blev til inde i gamle stjerner.',19],[46.6,'Supernovaen',6.4,'Når kæmpestjerner dør, kaster de atomerne ud i rummet.',13],[60.8,'Det sorte hul',1.6,'Midten falder sammen og kan blive til et sort hul.',12],[74,'Den nye stjerne',1.6,'Men atomerne flyver videre og kan ende i nye stjerner og planeter.',13],[88.2,'Saturn',2.2,'Sådan blev vores eget solsystem til for 4,6 milliarder år siden.',14],[103.4,'Enceladus',2,'Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig.',14],[118.6,'Bøgerne',1.8,'Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen.',7.7],[136.8,'Solopgangen',6,'Du er lavet af stjerner.',16]];
+const L=[['Flammen tændes','Et blødt "fwuff" og en svag blafren.','flammen','flammen'],['To heliumkerner støder sammen','Sug, slag og en klang som glas.','stjernen1','stjernen1'],['Den tredje rammer, og carbon bliver til','Det store sammenstød.','stjernen2','stjernen2'],['Supernovaen','Et sug, et øjebliks stilhed og et brag, der ruller ud.','supernova','supernova'],['Det sorte hul','En dyb tone, der langsomt drejer.',0,'sorthul'],['Den nye stjerne tænder','Et varmt lys, der folder sig ud.',0,'nystjerne'],['Fontænerne på Enceladus','Et langsomt sus.',0,'enceladus'],['Huygens\' bog','Bogen glider ud, siderne vender, og Saturn rejser sig.',0,'boegerne']];
+const ur=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');let nu='brahms',vil=0;
+$('valg').innerHTML=VALG.map(([i,n,u])=>`<button data-v="${i}" aria-pressed="${i==nu}">${n}<small>${u}</small></button>`).join('');
+$('scener').innerHTML=S.map(([t,n])=>`<button data-t="${t}">${ur(t)} ${n}</button>`).join('');
+$('lyde').innerHTML=L.map(([n,f,g,y])=>`<div class="lyd"><div><h3>${n}</h3><p class="svag">${f}</p></div>${g?`<button data-l="gammel-${g}">Gammel</button>`:'<span class="ingen">Ingen lyd i dag</span>'}<button data-l="ny-${y}">Ny</button></div>`).join('');
+// Filerne hentes helt, før de spilles, så man altid kan spole (ikke alle servere kan sende en fil i bidder)
+const filer={},hent=(f,type,vis)=>filer[f]??=(async()=>{const r=await fetch(f);if(!r.ok)throw 0;const d=[],l=r.body.getReader();let n=0;for(;;){const{done,value}=await l.read();if(done)break;d.push(value);n+=value.length;vis?.(n)}return URL.createObjectURL(new Blob(d,{type}))})();
+const lyd=i=>hent(`lyd/tur-${i}.mp3`,'audio/mpeg');let klar=0;
+(async()=>{try{const v=await hent('film.mp4','video/mp4',n=>$('stor').textContent=`Henter filmen … ${(n/1e6).toFixed(0)} af 15 MB`);film.src=v;A.src=await lyd(nu);klar=1;$('stor').disabled=false;$('stor').textContent='Afspil: '+VALG.find(v=>v[0]==nu)[1];for(const[i]of VALG)await lyd(i)}catch{$('stor').textContent='Filmen kunne ikke hentes. Genindlæs siden.'}})();
+const til=t=>{vil=t;if(A.readyState)A.currentTime=t;film.currentTime=t;vis(t)};
+A.addEventListener('loadedmetadata',()=>{A.currentTime=vil});
+const start=()=>{if(!klar)return;E.pause();$('stor').hidden=true;A.play().catch(()=>{});film.play().catch(()=>{})},stop=()=>{A.pause();film.pause()};
+function vis(t){$('tid').value=t;$('ur').textContent=ur(t)+' / '+ur(LANG);let k=S.findLastIndex(s=>t>=s[0]-.05);if(k<0)k=0;const s=S[k],x=t-s[0],p=x>=s[2]&&x<s[4]-.5;if(p)$('tekst').textContent=s[3];$('tekst').classList.toggle('vist',p);[...$('scener').children].forEach((b,i)=>b.classList.toggle('nu',i==k))}
+const gå=()=>{if(!A.paused&&A.readyState>1&&!A.seeking){vil=A.currentTime;if(Math.abs(film.currentTime-vil)>.18&&!film.seeking)film.currentTime=vil;vis(vil)}requestAnimationFrame(gå)};gå();
+A.addEventListener('play',()=>$('spil').textContent='Pause');A.addEventListener('pause',()=>$('spil').textContent='Afspil');A.addEventListener('ended',()=>{film.pause();til(0);$('stor').hidden=false});
+$('spil').onclick=()=>A.paused?start():stop();$('stor').onclick=start;$('tid').oninput=e=>til(+e.target.value);
+$('valg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!klar)return;nu=b.dataset.v;[...$('valg').children].forEach(x=>x.setAttribute('aria-pressed',x==b));const spiller=!A.paused||$('stor').hidden==false;A.pause();const mit=nu;lyd(mit).then(u=>{if(mit!=nu)return;A.src=u;$('stor').textContent='Afspil: '+VALG.find(v=>v[0]==nu)[1];if(spiller)start()})};
+$('scener').onclick=e=>{const b=e.target.closest('button');if(b&&klar){til(+b.dataset.t);start()}};
+let sidst;const slut=()=>{if(sidst)sidst.classList.remove('spiller');sidst=0};E.onended=slut;E.onpause=slut;
+$('lyde').onclick=e=>{const b=e.target.closest('button');if(!b)return;const igen=sidst==b;E.pause();slut();if(igen)return;stop();E.src=`lyd/${b.dataset.l}.mp3`;E.play().then(()=>{sidst=b;b.classList.add('spiller')}).catch(()=>{})};
+}</script></body></html>

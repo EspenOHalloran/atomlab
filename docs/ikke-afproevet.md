@@ -419,6 +419,8 @@
   - *Hele turen:* https://espenohalloran.github.io/atomlab/#introtur. Vælg "Høj" på startkortet. Kan I nu sige, hvorfor hver scene kommer efter den forrige? Hakker den i Høj på 4K-fjernsynet? Så prøv "Normal". Er teksterne fremme længe nok?
   - *Hvor:* https://espenohalloran.github.io/atomlab/#introtur:kort. Vent et halvt minut på startkortet første gang, så meget som muligt er hentet, og tryk "Start".
   - *Gør:* Se den uden at røre skærmen. Se den så igen med "Se den igen", og drej tabletten på højkant.
+  - *Skiltene og skriften (ny):* Når I at læse skiltet øverst til venstre, uden at det tager opmærksomheden fra billedet? Se især DNA og Enceladus på en telefon på højkant: DNA er det mest urolige sted, for ordene står oven på atomerne. Med telefonen på langs står ordet "efter" alene på sidste linje i bøgernes skilt. Ser det forkert ud?
+  - *Lyden (ny):* Falder braget på eksplosionen? Er musikken eller lydene for kraftige? Kommer musikken med, når I trykker "Næste"? Prøv også den korte tur: Dens musik er kun valgt efter målinger.
   - *Se efter:* Glider scenerne over i hinanden uden sorte blink og hak? Hvor længe venter I før Enceladus (isen med Saturn), og kommer der "Henter …"? Kan I læse teksterne? Er glimtet i stjernen og eksplosionen for kraftige i et mørkt rum?
   - *Spørg bagefter:* Hvad er du lavet af, og hvor blev det til? (Atomer. De fleste kilo blev til i stjerner.)
   - *Godt nok:* Ingen venter mere end ca. 5 sekunder mellem to scener, og sønnen kan svare på spørgsmålet.

@@ -18,24 +18,26 @@
 | 1 | Stearinlyset (Ild) | Mørkt. En flamme tændes. Langsomt tættere på flammen | 11 | Hvad har du og et stearinlys til fælles? | Turens spørgsmål |
 | 2 | Cellen (Liv) | Direkte ind mod cellens kerne, uden at stoppe | 6 | Det her er en af dine celler. | Vi leder efter svaret i dig |
 | 3 | Cellens kerne (Liv) | Ind mellem de farvede kromosomer | 8 | Inde i den ligger din opskrift. | Længere ind |
-| 4 | DNA helt tæt på (Liv) | Langs stigen, tættere, til man ser hvert atom | 13 | Dit DNA er lavet af atomer, ligesom lyset. | **Svaret:** I er begge lavet af atomer |
+| 4 | DNA helt tæt på (Liv) | Langs stigen, tættere, til man ser hvert atom | 13 | I er begge lavet af atomer. Her er dit DNA. | **Svaret** på turens spørgsmål |
 | 5 | Et carbonatom (Atomværkstedet) | Fra elektronerne og ind til de 6 protoner og 6 neutroner | 12 | Carbon er i jer begge, men hvor kommer det fra? | Det næste spørgsmål |
-| 6 | Inde i en stjerne (Stjerneovnen) | Ind i en gammel stjerne, gennem plasmaet, og i slowmotion bliver tre heliumkerner til carbon | 19 | Carbonatomerne i jer begge blev til inde i gamle stjerner. | **Svaret.** Men hvordan slap de ud? |
+| 6 | Inde i en stjerne (Stjerneovnen) | Ind i en gammel stjerne, gennem plasmaet, og i slowmotion bliver tre heliumkerner til carbon | 19 | Carbon er i jer begge, men hvor kommer det fra? (pause) Det blev til inde i gamle stjerner. | **Spørgsmålet og svaret.** Men hvordan slap de ud? (Bygges 5, flytter spørgsmålet derhen) |
 | 7 | Stjernen eksploderer (Kosmos) | Stille på stjernen i 4 s. Eksplosionen, og kameraet kastes bagud | 13 | Når kæmpestjerner dør, kaster de atomerne ud i rummet. | **Sådan slap de ud** |
-| 8 | Det sorte hul (Kosmos) | Lavt hen over skiven | 12 | Midten falder sammen og kan blive til et sort hul. | Det, der ikke slap ud |
+| 8 | Det sorte hul (Kosmos) | Lavt hen over skiven | 12 | Nogle gange bliver stjernens midte til et sort hul. | Det, der ikke slap ud |
 | 9 | En ny stjerne (Kosmos) | Ind gennem den røde gas, til stjernen tænder | 13 | Men atomerne flyver videre og kan ende i nye stjerner og planeter. | Det, der slap ud |
 | 10 | Saturn i modlys (Solsystemet) | Bag om Saturn, til Solen kommer frem ved ringene | 14 | Sådan blev vores eget solsystem til for 4,6 milliarder år siden. | **Den nye stjerne er Solen,** og en af planeterne er Saturn |
-| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Derfor er isen på Saturns måne Enceladus lavet af atomer, du også har i dig. | **Derfor:** samme sky, så isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad noget så langt væk er lavet af? |
+| 11 | På Enceladus (Solsystemet) | Man står på isen. Blikket løftes langs fontænerne op til Saturn | 14 | Selv isen på Saturns måne Enceladus er lavet af atomer, du også har i dig. | Isens hydrogen og oxygen er også i dig. Men hvordan ved vi, hvad noget så langt væk er lavet af? |
 | 12 | Stregkoden (Lys og farver) | Langs lyset fra røret gennem prismet til de farvede streger | 16 | Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys. | **Svaret** |
 | 13 | Hylden med bøger (Opdagelserne) | Bagud i tiden langs bøgerne, og Huygens' bog åbner sig på den ægte side 47: Hans egen tegning af Saturn rejser sig fra papiret | 17 | Det fandt nysgerrige mennesker ud af, én opdagelse ad gangen. | Hvem fandt ud af det? Bogen viser den Saturn, vi lige har set |
 | 14 | Gåderne (Gåderne) | Langs rækken af lys, ud i mørket | 12 | Men der er gåder, som ingen har løst endnu. | Er alt så opdaget? Nej |
 | 15 | Solopgang over Jorden (Solsystemet) | Fra natsiden, til Solen bryder frem over kanten | 16 | Én ting ved vi: Du er lavet af stjerner. | **Svaret på turens spørgsmål,** tilbage hos dig |
 
+**Skiltene og sætningerne er rettet 25. december 2026** efter jeres valg: Hver scene i hele turen (undtagen solopgangen) har et lille skilt med delens navn, og hvad man kan dér. Teksterne står i `js/data/introtur.js` (`skilt`). Nye scener skal også have et. Skriften er Cormorant Garamond.
+
 **Længden:** 199 sekunder med slutkortet (ca. 3 minutter og 20 sekunder), når alle 15 er bygget. **Først uden 2, 3 og 5** (de bygges i session 2): 173 sekunder, knap 3 minutter. Kæden holder også uden dem, for 4 siger, at I begge er lavet af atomer, og 6 siger, hvor de kommer fra. Når 5 er med, siger 6 bare: *"Det blev til inde i gamle stjerner."*
 
 **Skåret væk i den korte udgave, og derfor manglede tråden:** 9 og 10. Den sprang fra det sorte hul til isen på Enceladus.
 
-**16. "Hvor vil du hen?"** Jorden drejer om på dagsiden og bliver bag kortet. Ni knapper: Tænd lyset, Ind i cellen, Byg et atom, Ind i stjernen, Det sorte hul, Stå på Enceladus, Stjernernes stregkode, Bøgerne og Gåderne, og en stille knap til hele menuen. Under dem en lille, ærlig linje: *"Ca. 9 ud af 10 kilo af dig blev til i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre."*
+**16. "Hvor vil du hen?"** Jorden drejer om på dagsiden og bliver bag kortet. Ni knapper: Tænd lyset, Ind i cellen, Byg et atom, Ind i stjernen, Det sorte hul, Stå på Enceladus, Stjernernes stregkode, Bøgerne og Gåderne, og en stille knap til hele menuen. Under dem en lille, ærlig linje: *"Vejer du 50 kilo, er ca. 45 af dem lavet i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre."*
 
 **Grafik på startkortet** (kun på pc): "Normal" eller "Høj". Valget gælder kun, mens turen kører.
 
@@ -46,7 +48,7 @@
 |---|---|---|
 | Flammen tændes | 6 | Hvad er du lavet af? |
 | DNA helt tæt på | 7 | Atomer. |
-| Inde i stjernen | 9 | De blev til her. |
+| Inde i stjernen | 9 | Mange af dem blev til her. |
 | Stjernen eksploderer | 7 | |
 | Det sorte hul | 7 | |
 | På Enceladus | 7 | |
@@ -163,7 +165,7 @@ Kilderne på nettet er læst i søgeresultater, ikke side for side. **Sætninger
 **Jeres go 24. december 2026** (efter at have set billederne og drejebogen): **"Gå med dine anbefalinger. Tjek dem eventuelt først."** Svarene er altså:
 1. Turen begynder med stearinlyset og et spørgsmål og siger først "Du er lavet af stjerner" til sidst.
 2. Teksterne står på skærmen, med en knap, der skjuler dem.
-3. Ingen musik, kun de små lyde.
+3. Ingen musik, kun de små lyde. **Ændret af jer samme aften:** Turen får musik ("Filmen": Tjajkovskij, Borodin og Grieg) og nye lyde ([koden](kode/introtur.md)).
 4. Byggetrin 1 først, så supernovaen, så hylden.
 5. Et eget link nu, og først fra forsiden, når I har set turen.
 

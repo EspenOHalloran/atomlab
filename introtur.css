@@ -13,8 +13,34 @@ body.introtur .hentebjaelke { display: none; } /* (delenes "Henter bordet …": 
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.85), 0 0 60px rgba(0, 0, 0, 0.7);
   opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease;
 }
-.intro-tekst.vist { opacity: 1; transform: none; transition-duration: 0.9s; }
-.intro-lag.uden-tekst .intro-tekst { opacity: 0; }
+/* Skiltet: delens navn, og hvad man kan dér. Ingen kant (en kant betyder "tryk her") */
+.intro-skilt {
+  position: absolute; left: calc(max(24px, 3.4vw) + env(safe-area-inset-left)); top: calc(max(22px, 5vh) + env(safe-area-inset-top)); max-width: 18em; margin: 0; white-space: pre-line;
+  font-size: clamp(17px, 1.85vmax, 28px); font-weight: 500; line-height: 1.25; color: #fff; text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 12px rgba(0, 0, 0, 0.85);
+  opacity: 0; transform: translateY(-8px); transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.intro-skilt.nede { left: auto; right: calc(max(24px, 3.4vw) + env(safe-area-inset-right)); top: auto; bottom: calc(max(20px, 4vh) + env(safe-area-inset-bottom)); }
+@media (orientation: portrait) { .intro-skilt.nede { left: 24px; right: auto; bottom: max(11vh, 84px); } } /* (over knapperne) */
+@media (max-height: 500px) and (orientation: landscape) { .intro-skilt.nede { max-width: 9em; right: calc(14px + env(safe-area-inset-right)); text-wrap: balance; } } /* (smallere, så det går fri af knapperne) */
+.intro-skilt b, .intro-skilt span { display: block; }
+.intro-skilt b { font-size: 1.32em; font-weight: inherit; }
+.intro-skilt b::after { content: ""; display: block; width: 1.9em; margin: 0.22em 0 0.34em; border-top: 1px solid rgba(255, 255, 255, 0.7); }
+:is(.intro-tekst, .intro-skilt).vist { opacity: 1; transform: none; transition-duration: 0.9s; }
+.intro-lag.uden-tekst :is(.intro-tekst, .intro-skilt) { opacity: 0; }
+/* En blød skygge bag ordene, så de tynde bogstaver kan læses på den lyse is (isolation: ellers ligger den bag billedet) */
+.intro-tekst, .intro-skilt { isolation: isolate; }
+:is(.intro-tekst, .intro-skilt)::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.1em -6vw -1.3em; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.4) 55%, transparent);
+}
+.intro-skilt::before { inset: -2.2em -3.4em; }
+/* (på højkant fylder DNA hele billedet, så ordene står oven på atomerne) */
+@media (orientation: portrait) {
+  [data-scene="dna"] :is(.intro-tekst, .intro-skilt)::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.72) 60%, transparent); }
+  [data-scene="dna"] .intro-tekst::before { inset: -1.3em -16vw -1.5em; }
+}
+/* Skriften AtomLab Film (hentSkrift i js/introtur.js). Dens små bogstaver er lave, så den er større end systemskriften */
+.filmskrift .intro-tekst { font-family: 'AtomLab Film', Georgia, serif; font-weight: 500; font-size: clamp(28px, 4.25vmax, 64px); letter-spacing: 0.005em; }
+.filmskrift .intro-skilt { font-family: 'AtomLab Film', Georgia, serif; font-size: clamp(20px, 2.25vmax, 34px); letter-spacing: 0.005em; }
 .intro-henter { position: absolute; left: 0; right: 0; bottom: max(76px, 9vh); margin: 0; text-align: center; color: var(--svag); text-shadow: 0 0 8px #000; }
 .intro-lag button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 16px;
