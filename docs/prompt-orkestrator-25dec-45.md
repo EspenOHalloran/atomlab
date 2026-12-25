@@ -10,7 +10,7 @@ Navngiv chatten "Orkestrator (45)". Læs [prompt-orkestrator.md](prompt-orkestra
 Brugeren viser introen på et **4K-fjernsyn med RTX-grafikkort** (3840 × 2160, grafik Høj).
 - Kl. 14.00: status på introens to nye scener. Kl. 14.30: billederne til brugeren. Kl. 15.00: introen fryses.
 - **Scenerne merges kun, hvis brugeren har set billederne og sagt ja,** og testene er grønne. Ellers vises introen, som den er.
-- **Intet andet i programmet merges, før brugeren har bekræftet, at demoen er overstået** (valgt af (44) og fortalt brugeren): Introen bruger bøgerne i Opdagelserne og DNA i Liv. Skriv derefter til hylden, K1 og cellen, at `main` er åben, én ad gangen.
+- **Intet andet i programmet merges, før brugeren har bekræftet, at demoen er overstået** (valgt af (44) og fortalt brugeren): Introen bruger bøgerne i Opdagelserne og DNA i Liv. Skriv derefter til K1 og cellen, at `main` er åben, én ad gangen.
 - Brugeren er bedt om at måle den nuværende introtur i Høj på fjernsynet (`?maal#introtur`). Svaret mangler. Hakker den, så prøv Normal.
 
 ## Merge kan blive stoppet
@@ -19,9 +19,9 @@ Tilladelsessystemet stoppede introens session, da den ville lave PR'en og merge 
 ## Kører (kl. ca. 13.10)
 - **Introturen, stregkoden og gåderne** (Forløb, xhigh): session_01VDmQu7c6xCc31B6XtBAS6n, `claude/introtur-4`. Startet på brugerens go. Carbonatomet er ikke med. Merger ikke selv.
 - **Kvantecomputeren K1:** session_01VDmQuARgTs6EuvPx5qeSQR, `claude/kvantecomputer-k1`. (44) har set og godkendt arket. Testene kører. Må merge, når `main` er åben igen.
-- **Hylden i Opdagelserne:** session_01VDmQu8YG3qv4nUGP98VpdR, `claude/hylden-opdagelser`. Fem tests køres igen. Må merge, når de er grønne, og `main` er åben. Er over 350.000 tokens, så giv den ingen nye opgaver.
+- **Hylden er merget** (#1124 kl. 13.09, lige før beskeden om at vente nåede frem) og arkiveret. (44) testede introen på den nye `main` kl. 13.15: `introtur` 24 OK, og alle ti scener ser rigtige ud i arket. Den første kørsel stoppede ved den nye stjerne (`tilstand is not a function`), den anden bestod, så det ligner timing i testen (årsagen er ikke fundet).
 - **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Færdig. Venter på brugerens måling på Tab A11 (efter demoen): [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ). Godt nok: mindst 50 billeder/s, og den føles lige så glat som "I dag". Send tallene til sessionen, så merger den.
-- **Efter hver merge af hylden og cellen:** Tjek, at `docs/ikke-afproevet.md` på `main` er under ca. 5 KB (`merge=union` kan lægge de gamle punkter tilbage).
+- **Efter hver merge af cellen:** Tjek, at `docs/ikke-afproevet.md` på `main` er under ca. 5 KB (`merge=union` kan lægge de gamle punkter tilbage).
 - **Merget af (44):** stjernen, der eksploderer (#1122). Brugeren mangler at måle den på Tab A11 (`?maal#kosmos:supernova`).
 
 ## Køen
@@ -45,4 +45,4 @@ Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([kørepl
 
 **Spørg brugeren, når version 1 er færdig:** Skal det store 3D-forløb om sammenfiltring bygges? (Brugerens ønske 25. december, skitsen er i [drejebogen](drejebog-kvantecomputer.md) afsnit 5.)
 
-**Burn down** er rettet efter starten på introens scener (version `1798200401-a29f`), og linksamlingen har fået målingen af stjernen. Nulstillingen af forbrugsgrænsen er kl. 16.50 UTC.
+**Burn down** er rettet efter starten på introens scener (version `den nyeste, slå den op`), og linksamlingen har fået målingen af stjernen. Nulstillingen af forbrugsgrænsen er kl. 16.50 UTC.
