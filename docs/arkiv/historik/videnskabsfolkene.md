@@ -2,7 +2,9 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
-**Senest lavet (25. december 2026): Curies bog, C6 "Find splinten"** ([billede](../../curie/find-splinten.jpg), [koden](../../kode/opdagelser-curie.md), status **"prøve"**). Et rigtigt foto af en af Maries røntgenvogne og et lille spil: To billeder fra to steder, to snore og et kryds viser, hvor dybt en splint sidder (5, 2 og 10 cm). Man kommer dertil fra Skuret med "Så kom krigen".
+**Senest lavet (25. december 2026): Curies bog, C7 "Siderne fra 1898"** ([billede](../../curie/siderne-1898.jpg), [koden](../../kode/opdagelser-curie-2.md), status **"prøve"**). De fire rigtige sider fra *Comptes rendus* med tallene fra turen og navnene polonium og radium. Elleve steder lyser, og hele teksten står på fransk og dansk i "Linje for linje". Man kommer dertil fra splinten med "Læs siderne fra 1898".
+
+**Senest lavet (25. december 2026): Curies bog, C6 "Find splinten"** ([billede](../../curie/find-splinten.jpg), [koden](../../kode/opdagelser-curie-2.md), status **"prøve"**). Et rigtigt foto af en af Maries røntgenvogne og et lille spil: To billeder fra to steder, to snore og et kryds viser, hvor dybt en splint sidder (5, 2 og 10 cm). Man kommer dertil fra Skuret med "Så kom krigen".
 
 **Senest lavet (25. december 2026): Hylden med introturens bøger** ([prompten](../../prompt-hylden-opdagelser.md), nr. 1 i [review-visuelt.md](../../review-visuelt.md), status **"prøve"**). Omslagene er billeder af introturens bøger i bøgernes egne farver, på en rigtig reol i to rækker (før 1700 og efter 1800), og et tryk tager bogen ud og åbner den. Hylden henter ca. 0,18-0,42 MB (før 1,57). Kommer der en ny bog: `node billeder/biblioteket/lav_hylde.mjs <id>`. **Einstein** (jeres ja samme dag): kernesætningen siger, at ligningerne kommer på de næste sider, og de ca. 10 km ved GPS er fejlen i afstanden til satellitterne (også i Rumtid, Ordbogen og `js/data/hvorfor.js`: det fjerde sted er valgt af orkestratoren 25. december 2026, kan ændres af jer).
 

@@ -127,9 +127,11 @@ export const CITATER = {
   curie: {
     tekst: 'Man lægger aldrig mærke til det, der er gjort. Man kan kun se det, der mangler at blive gjort.',
     person: 'Marie Curie',
+    // Datoen og modtageren står i Eve Curies bog om sin mor (1937). Originalen er ikke slået op, og brevet er nok på polsk (C8)
     kilde: 'Brev til sin bror, 1894',
     original: 'One never notices what has been done; one can only see what remains to be done.',
-    oversat: 'fransk',
+    oversat: 'et andet sprog',
+    bog: { id: 'curie', tekst: 'Læs Curies bog' }, // Videnskabsfolkene C8
   },
   carrington: {
     tekst: 'Inde i den store nordlige gruppe af solpletter brød to pletter af meget stærkt, hvidt lys pludselig frem.',

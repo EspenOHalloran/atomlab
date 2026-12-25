@@ -307,7 +307,8 @@ export const SPIL = {
       bohr: 'Du holdt med Bohr. Kvantefysikken fik ret igen. Men forsøget viser ikke, at Bohr havde ret i, at der intet ligger bag.',
       vedikke: 'Du svarede "Ved ikke". Det gør forskerne heller ikke helt. De er stadig uenige om, hvad det betyder.',
     },
-    hvorfor: { spørgsmål: 'Taler partiklerne sammen?', svar: 'Man kan ikke bruge dem til at sende en besked, for hver ven ser kun tilfældige ja og nej. Først når de mødes og sammenligner, kan de se mønsteret.' },
+    hvorfor: { spørgsmål: 'Taler partiklerne sammen?', svar: 'Man kan ikke bruge dem til at sende en besked, for hver ven ser kun tilfældige ja og nej. Først når de mødes og sammenligner, kan de se mønsteret.\n\nI en kvantecomputer kan to qubits hænge sammen på samme måde.',
+      link: { tekst: 'Se to sammenfiltrede qubits ›', gaa: 'kvante:kugle' } }, // Kvantecomputeren K3
     igen: 'Send 400 par igen',
     forfra: 'Prøv sedlerne igen',
     ord: 'Se Bohrs egne ord', // til "Artiklen fra 1913" (B7)
