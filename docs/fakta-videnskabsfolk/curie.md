@@ -116,7 +116,7 @@ Marie sagde det selv i Stockholm i 1911, og bogen følger hende:
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
 | **1903, fysik:** halvdelen til Becquerel og halvdelen til Pierre og Marie (hun fik en fjerdedel) for "their joint researches on the radiation phenomena discovered by Professor Henri Becquerel" | nobelprize.org | Sikker |
-| **Hendes navn manglede først.** Fire medlemmer af det franske akademi foreslog kun Becquerel og Pierre. Mittag-Leffler i Stockholm skrev til Pierre, og Pierre svarede 6. august 1903, at han gerne ville betragtes sammen med Marie | Fröman | Ret sikker (at det var fire: slå op, så skriv "flere") |
+| **Hendes navn manglede først.** Fire medlemmer af det franske akademi foreslog kun Becquerel og Pierre. Mittag-Leffler i Stockholm skrev til Pierre, og Pierre svarede 6. august 1903, at han gerne ville betragtes sammen med Marie | Fröman | Sikker som "flere": Fröman skriver "several members … including Henri Poincaré and Gaston Darboux" (læst igen 25. december 2026). Tallet fire bruges ikke |
 | **1911, kemi:** alene, "by the discovery of the elements radium and polonium, by the isolation of radium …" | nobelprize.org | Sikker |
 | I januar 1911 blev hun ikke valgt ind i det franske videnskabsakademi | Fröman | Ret sikker |
 | Pierre blev kørt over og døde 19. april 1906 | PMC1891197 | Sikker |
@@ -188,4 +188,15 @@ Marie sagde det selv i Stockholm i 1911, og bogen følger hende:
 - "Hun vidste ikke, at det var farligt." De vidste noget (afsnit 8).
 - "Hendes vogne undersøgte en million soldater." Se afsnit 7.
 - "De rørte i flere ton i skuret." Det grove arbejde med de mange ton blev lavet på en fabrik.
-- Citatet `curie` i `js/data/citater.js` siger "oversat fra fransk", men brevet var til hendes bror i Polen og nok på polsk. **Slås op, før bogen linker til det.**
+- Citatet `curie` i `js/data/citater.js` siger "oversat fra fransk", men brevet var til hendes bror i Polen og nok på polsk. **Slået op 25. december 2026 (C8), men originalen er ikke fundet:** Citatsamlingerne har kun den engelske tekst, "18 March 1894", og Eve Curies bog fra 1937. Der står derfor "et andet sprog" i stedet for "fransk".
+
+## 11. Faktatjek af "Om Curie" (C8, 25. december 2026)
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Flere franske forskere foreslog kun Becquerel og Pierre | OK | Fröman, nobelprize.org (læst). Hvorfor Marie manglede, siger brevet ikke, så spørgsmålet er "Var hun lige ved ikke at få prisen?" |
+| 1995: Radium var ikke nok til at forklare hendes død, måske var det røntgenstrålerne | OK, forsigtigt | Wikipedia gengiver OPRI: "could not have been exposed to lethal levels of radium while she was alive". Artiklens titel er "X-rays, not radium, may have killed Curie" (*Nature* 377, s. 96). **Selve artiklen er ikke læst** (nature.com svarede ikke). "Mindre radium end ventet" skrives ikke |
+| Ordet radioaktiv kommer fra Marie og Pierre | OK | CR 127, s. 175 (afsnit 1) |
+| Pierre blev kørt over af en hestevogn, og Marie var den første kvinde, der underviste på Sorbonne | OK | Fröman (læst) |
+| Gerhard Schmidt udgav thorium først | OK | Afhandlingens note og Wikipedia. Hvor længe før står ikke på skærmen |
+| "Det vidste Marie Curie ikke ›" (drejebogens link) | Rettet | Det er en af myterne i afsnit 10. Linket hedder "Hvad vidste Marie Curie om det? ›" |
+| Strømmen fra uran mod en lommelygte (ca. 0,1 A) | OK | Regnet: 0,1 / 24 · 10⁻¹² er ca. 4 milliarder |

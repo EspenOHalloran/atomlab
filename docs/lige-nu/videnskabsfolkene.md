@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Curie C7).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Curie C8).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (25. december 2026): Curies bog, C7 "Siderne fra 1898"** ([billede](../curie/siderne-1898.jpg), [koden](../kode/opdagelser-curie.md), status **"prøve"**). De fire rigtige sider fra *Comptes rendus* med tallene fra turen og navnene polonium og radium. Elleve steder lyser, og hele teksten står på fransk og dansk i "Linje for linje". Man kommer dertil fra splinten med "Læs siderne fra 1898".
+**Senest lavet (25. december 2026): Curies bog, C8 "Om Curie"** ([billede](../curie/om-curie.jpg), [koden](../kode/opdagelser-curie-2.md), status **"prøve"**). **Bogen er hel (C1-C8).** Siden svarer på, hvad Marie selv gjorde, hvor tæt hun var på ikke at få Nobelprisen, om hun døde af strålingen, og om man kan se hendes notesbøger. "Se en radiumkerne henfalde" stiller radium frem i Værkstedet. Man kommer tilbage til bogen fra polonium, radium og curium, "Er det farligt?", barium i Lys og farver og Tychos og Einsteins bog. Bohrs svarsedler har fået linket til to qubits, og testen `opdagelser` er delt i to.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
@@ -18,7 +18,8 @@
 5. **Newton** (bog nr. 10) er færdig (N1-N5b, 22.-23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-newton.md) afsnit 13 og nr. 46 i "Ikke afprøvet").
 6. **Ørsted** (bog nr. 4) er færdig (Ø1-Ø6, 23. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-oersted.md) afsnit 13 og nr. 68 i "Ikke afprøvet").
 7. **Bohr** (bog nr. 7) er færdig (B1-B8, 24. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-bohr.md) afsnit 13 og nr. 75 i "Ikke afprøvet"). Brevene fra 1920 og 1926 mangler stadig originalen: Princeton har kun en betalingsdatabase. Findes en anden god kilde på tysk, slås de op i en lille session (drejebogen afsnit 9, ark 3 og 4).
-8. **Curie** (bog nr. 5) har jeres go (23. december 2026: "Ja, og byg den også"). Fakta og drejebog er skrevet 24. december 2026: [drejebogen](../drejebog-curie.md) ("Stenen, der strålede for meget", syv sider, C1-C8) og [faktafilen](../fakta-videnskabsfolk/curie.md). C1-C7 (forsiden, turen, laboratoriet, gåden, skuret, splinten og siderne) er lavet. **Næste: C8, "Om Curie"** ([prompten](../prompt-curie-9.md), **Opus høj**, ny session). Så er bogen hel. **Lehmann** venter på jeres go.
+8. **Curie** (bog nr. 5) er færdig (C1-C8, 24.-25. december 2026) og har status **"prøve"**. Prøv den med jeres søn (spørgsmålene i [drejebogens](../drejebog-curie.md) afsnit 13 og E i "Ikke afprøvet").
+9. **Lehmann** er den eneste, der mangler. Den venter på jeres go.
 
 ## Spørgsmål til jer
 **Curie:** titlen er besvaret ("Go", 24. december 2026). Fire valg med anbefaling står tilbage i [drejebogens afsnit 16](../drejebog-curie.md) (faren, måleren i 3D, siden om røntgenvognene og portrættet). Byggeriet venter ikke på dem.
