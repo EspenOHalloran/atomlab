@@ -1204,7 +1204,7 @@ function tegn(dt) {
 
   // Den gule ring i turen: om afbryderen, til lampen er tændt (trin 1), og om ionen, man følger (trin 2)
   let ringPå = null, ringR = 1;
-  if (turTrin === 'lampe' && tilstand !== 'aflad') { ringPå = tP.set(0, 9.25, 0); ringR = 2.1; }
+  if (turTrin === 'lampe' && tilstand !== 'aflad') { const [x, y, r] = sted().ring; ringPå = tP.set(x, y, 0); ringR = r; }
   else if (turTrin === 'omvej' && følgIon) { ringPå = følgPos; ringR = 0.62; }
   ring.visible = Boolean(ringPå);
   if (ringPå) {
@@ -1397,10 +1397,12 @@ function stilEfterHårdt() {
 
 // Et kort tryk i scenen i turen: på afbryderen tænder lampen (trin 1), og på lampen slukker den (trin 4). Målene er
 // runde og store (stilguiden B5)
-function rammer(x, y, punkt, radius) {
+const STED = { ring: [0, 9.25, 2.1], tænd: [0, 9.25, 2.4], sluk: [0, 9.6, 2] }; // x, y og radius: ringen i trin 1 og trykkene
+const sted = () => pynt?.sted ?? STED; // (på bordet fra Blender sidder de et andet sted)
+function rammer(x, y, [px, py, radius]) {
   const r = verden.renderer.domElement.getBoundingClientRect();
   stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
-  return stråle.ray.distanceToPoint(punkt) < radius;
+  return stråle.ray.distanceToPoint(tP.set(px, py, 0)) < radius;
 }
 function lavTryk() {
   const lærred = verden.renderer.domElement;
@@ -1411,11 +1413,11 @@ function lavTryk() {
     const kort = performance.now() - ned.t < 600 && Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 12;
     ned = null;
     if (!kort || !aktiv) return;
-    if (turTrin === 'lampe' && tilstand !== 'aflad' && rammer(h.clientX, h.clientY, tP.set(0, 9.25, 0), 2.4)) {
+    if (turTrin === 'lampe' && tilstand !== 'aflad' && rammer(h.clientX, h.clientY, sted().tænd)) {
       forløbRørt();
       tændLampe(1);
       tegnForløb();
-    } else if (turTrin === 'hvil' && tilstand === 'aflad' && rammer(h.clientX, h.clientY, tP.set(0, 9.6, 0), 2)) {
+    } else if (turTrin === 'hvil' && tilstand === 'aflad' && rammer(h.clientX, h.clientY, sted().sluk)) {
       forløbRørt();
       slukLampe();
       tegnForløb();

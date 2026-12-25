@@ -245,3 +245,23 @@
 
 ## Kilder (set i søgeresultater, siderne er ikke læst igennem)
 [Three.js om WebGPURenderer](https://threejs.org/manual/en/webgpurenderer), [web.dev om WebGPU i browserne](https://web.dev/blog/webgpu-supported-major-browsers), [BlenderMCP](https://github.com/ahujasid/blender-mcp), [test af BlenderMCP](https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/blender-mcp), [AI-modeller sammenlignet](https://www.krea.ai/blog/best-ai-3d-model-generators-2026), [Spark](https://github.com/sparkjsdev/spark).
+
+## Batteriet: dommen (25. december 2026)
+**Se selv:** [batteri.jpg](blender-proeve/batteri.jpg) og [batteri-tablet.jpg](blender-proeve/batteri-tablet.jpg), i dag til venstre og Blender til højre, slukket øverst og tændt nederst, fra samme kameravinkel. Skitsen: https://espenohalloran.github.io/atomlab/?batteri=blender#batteri. Alle andre får stadig det gamle.
+
+**Kort:** Pænere, men gevinsten er mindre end ved kvantebænken og Ild. Det vigtigste i Batteriet er ionerne og atomerne, og de er de samme. Det nye er alt det omkring dem.
+
+**Bedre:**
+- Batteriet står et sted i stedet for at svæve, og pladerne ligner metal.
+- Kredsen er lettere at forstå: Pæren er der også, når den er slukket, og man ser armen lukke hullet. I det gamle forsvinder afbryderen, når lampen kommer.
+- Pæren kaster lys på bordet, når den tændes.
+- Ionerne er lige så tydelige: 190 mod 190 ud af 255 på pc, når de sidder ens, og lige omkring dem 100 mod 101 (tændt).
+
+**Ikke bedre:**
+- Atomerne, lagene og ionerne forklares ikke bedre af et bord. Tværtimod kan et bord få det til at se ud, som om atomerne er så store som kugler. Derfor siger "Ærligt talt" nu, hvor mange lag der er i virkeligheden.
+- Bordet er mørkt, især når pæren er slukket. Lysere tog det blikket fra ionerne.
+- Når pæren lyser, skjuler gløden det meste af fatningen og lidt af armen.
+- Bordet skal hentes første gang (0,59 MB på pc, 0,26 MB på tablet), så der kan stå "Henter bordet …" et øjeblik.
+- Et billede tager ca. 40 % længere tid på testmaskinen uden grafikkort (158 mod 111 ms på tablet). Farten på Tab A11 er ikke målt.
+
+**Anbefaling:** Prøv det på Tab A11. Kører det glat, så lad alle få det, mest på grund af kredsen. Hakker det, så er det gamle godt nok.

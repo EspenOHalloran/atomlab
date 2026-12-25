@@ -1,6 +1,6 @@
 # Prompt: Batteriet i Blender, del 2 (detaljer, tekst, tests og ark)
 
-*Skrevet 25. december 2026 af sessionen "Batteriet · Blender-skitse", som stoppede ved 350.000 tokens (grænsen i CLAUDE.md). Spor Batteriet. **Model: Opus. Effort: xhigh.** Samme gren og samme PR: `claude/batteri-blender`. Afløser [den første prompt](https://github.com/EspenOHalloran/atomlab/blob/claude/orkestrator-45/docs/prompt-batteri-blender.md) (den ligger på grenen `claude/orkestrator-45`), men dens krav gælder stadig og står kort herunder.*
+*Færdig 25. december 2026 (dommen står i [plan-grafisk-loeft.md](../plan-grafisk-loeft.md)).* *Skrevet 25. december 2026 af sessionen "Batteriet · Blender-skitse", som stoppede ved 350.000 tokens (grænsen i CLAUDE.md). Spor Batteriet. **Model: Opus. Effort: xhigh.** Samme gren og samme PR: `claude/batteri-blender`. Afløser [den første prompt](https://github.com/EspenOHalloran/atomlab/blob/claude/orkestrator-45/docs/prompt-batteri-blender.md) (den ligger på grenen `claude/orkestrator-45`), men dens krav gælder stadig og står kort herunder.*
 
 ## Prompt (kopiér)
 
@@ -11,8 +11,8 @@ Adressen er `?batteri=blender#batteri` (fuld adresse, når det er merget: https:
 - **Modellen** (`lav_batteri.py alt`, 80 sekunder): bord, bakke med bagvæg og lyse snitkanter, plader af kobber og aluminium med flig og klemme, en bro med afbryder og lampe, og en lader. `batteri.glb` 210 KB, `-lille` 148 KB. Pc'en henter 587 KB i alt med træ og rum.
 - **Lyset:** Ingen ny lampe i scenen, så krystallerne og ionerne tegnes som før. Rummets lys og pærens skær er bagt i hver sit billede, og pærens følger strømmen.
 - **Afbryderen og lampen sidder begge i kredsen hele tiden** (i den gamle bytter de plads). Armen lukker, og pæren lyser. Elektronerne løber synligt foran armen og fatningen. Laderen tager deres plads, når man lader op.
-- **Kameraet er uændret.** De tre vinkler ligger i [batteri-vinkler.jpg](blender-proeve/batteri-vinkler.jpg): Dagens er valgt, for den viser lagene, dybden og begge plader på én gang. Forfra er lagene i grafitten lettere at skille ad, men dybden forsvinder. Fra siden og højere fylder skillevæggen og aluminiumspladens brune yderside mere.
-- **Foreløbigt ark:** [batteri-foreloebig.jpg](blender-proeve/batteri-foreloebig.jpg) (i dag til venstre, øverst slukket, nederst tændt).
+- **Kameraet er uændret.** De tre vinkler ligger i [batteri-vinkler.jpg](../blender-proeve/batteri-vinkler.jpg): Dagens er valgt, for den viser lagene, dybden og begge plader på én gang. Forfra er lagene i grafitten lettere at skille ad, men dybden forsvinder. Fra siden og højere fylder skillevæggen og aluminiumspladens brune yderside mere.
+- **Foreløbigt ark:** (slettet, afløst af [batteri.jpg](../blender-proeve/batteri.jpg)) (i dag til venstre, øverst slukket, nederst tændt).
 - **Billedværktøjet:** `TAL=1 node tests/vaerktoejer/batteri-billeder.mjs pc slukket taendt` (ca. et minut, også `tablet`, `hoejkant`, `telefon`, `lader`, `koe`).
 
 ## Mangler, i rækkefølge

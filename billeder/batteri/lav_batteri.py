@@ -31,8 +31,8 @@ TRAE_V = 0.75  # så meget af træets billede bruges på den lange led (tre hele
 LEDNING = 9.0  # ledningens højde
 HYLDE = 8.25  # broens overside
 ENDE = 1.8  # ledningen slutter her på begge sider af midten (ENDE i bord-blender.js)
-HAENGSEL, KAEBE = -1.8, -0.35  # afbryderen
-PAERE = (1.15, 10.02, 0.0)  # pærens midte
+HAENGSEL, KAEBE = 1.8, 0.35  # afbryderen (til højre, for dér står skiltet "Afbryder: slukket")
+PAERE = (-1.15, 10.02, 0.0)  # pærens midte
 STOLPE = (4.7, -3.45)  # broens ben (x, z), bag bakken
 LAMPEN = {'pos': (-13.0, 20.0, 15.0), 'mod': (1.0, Y, 1.5), 'vinkel': 0.72, 'r': 2.6, 'styrke': 3.3}
 LYS_MAKS_BORD = 1.6  # lysets tal er delt med det (LYS_BORD i bord-blender.js)
@@ -118,10 +118,10 @@ def lav_dele():
 
     # Armen (sin egen gruppe, drejer om hængslet)
     l, m = par_af('arm')
-    m.kasse((1.66, 0.24, 0.12), (0.80, 0, 0), 0.02, 1, tone=KOBBER)
+    m.kasse((1.66, 0.24, 0.12), (-0.80, 0, 0), 0.02, 1, tone=KOBBER)
     m.drejet([(0, -0.07), (0.17, -0.07), (0.17, 0.07), (0, 0.07)], (0, 0, 0), 'z', KOBBER, n=16)
-    m.drejet([(0.06, 0.10), (0.06, 0.24), (0, 0.24)], (1.34, 0, 0), tone=STAAL, n=10)
-    l.drejet(rund([(0.09, 0.18), (0.13, 0.20, 0.02), (0.15, 0.36, 0.05), (0.25, 0.52, 0.09), (0.21, 0.72, 0.09), (0, 0.77)]), (1.34, 0, 0), tone=ROED)
+    m.drejet([(0.06, 0.10), (0.06, 0.24), (0, 0.24)], (-1.34, 0, 0), tone=STAAL, n=10)
+    l.drejet(rund([(0.09, 0.18), (0.13, 0.20, 0.02), (0.15, 0.36, 0.05), (0.25, 0.52, 0.09), (0.21, 0.72, 0.09), (0, 0.77)]), (-1.34, 0, 0), tone=ROED)
 
     # Pæren (om sin midte): matteret glas. Farven og lyset styrer koden
     l, _ = par_af('paere')

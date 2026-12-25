@@ -17,8 +17,8 @@ const NAVN = 'batteri-blender';
 // Målene i lav_batteri.py
 const TRAE_V = 0.75;
 const LYS_BORD = 1.6, LYS_PAERE = 0.25;
-const LEDNING = 9, ENDE = 1.8, HÆNGSEL = -1.8, KÆBE = -0.35;
-const PÆRE = new THREE.Vector3(1.15, 10.02, 0);
+const LEDNING = 9, ENDE = 1.8, HÆNGSEL = 1.8, KÆBE = 0.35;
+const PÆRE = new THREE.Vector3(-1.15, 10.02, 0);
 const ÅBEN = 0.72; // armens vinkel, når der er slukket
 const FORAN = 0.5; // elektronerne løber så langt foran armen og fatningen, så man kan følge dem gennem afbryderen og lampen
 const LYS = { rumlys: [1, 1, 1], bund: [0.034, 0.031, 0.032], loft: 0.7 };
@@ -80,6 +80,8 @@ export async function hentPynt() {
   const nyForm = (net, geometri) => { net.geometry.dispose(); net.geometry = geometri; };
 
   return {
+    // Den gule ring i turens trin 1 og trykkene i scenen (STED i js/batteri.js): x, y og radius
+    sted: { ring: [1.1, 9.55, 1.5], tænd: [0.4, 9.4, 2.5], sluk: [-0.3, 9.7, 2.5] },
     // dele: { rod, kobber, aluminium, kant, lader, lampe, lampeLys, afbryder, arm, rør: [venstre, midte, højre] } fra lavBatteri()
     klæd(dele) {
       d = dele;
@@ -114,7 +116,7 @@ export async function hentPynt() {
       nyForm(højre, rør([ENDE, LEDNING, 0], [11, LEDNING, 0], [11, 5.8, 0]));
       midte.geometry.dispose();
       midte.removeFromParent();
-      led.add(new THREE.Mesh(rør([KÆBE + 0.15, LEDNING, 0], [PÆRE.x - 0.6, LEDNING, 0]), venstre.material));
+      led.add(new THREE.Mesh(rør([PÆRE.x + 0.6, LEDNING, 0], [KÆBE - 0.15, LEDNING, 0]), venstre.material));
       const p = form('paere_lak');
       nyForm(d.lampe, p.geometry);
       d.lampe.position.copy(PÆRE).add(p.position);
@@ -128,7 +130,7 @@ export async function hentPynt() {
     opdater(dt, { lukket, lader, lys, død }) {
       led.visible = d.lampe.visible = !lader;
       vinkel += ((lukket ? 0 : ÅBEN) - vinkel) * (ROLIG ? 1 : 1 - Math.exp(-dt * 14));
-      d.arm.rotation.z = vinkel;
+      d.arm.rotation.z = -vinkel; // (armen peger mod venstre)
       uTaendt.value = lader ? 0 : lys;
       d.lampe.material.emissiveIntensity = 2.6 * lys;
       d.kobber.material.color.setHex(død ? 0x4a3a34 : 0xffffff);
@@ -136,7 +138,7 @@ export async function hentPynt() {
     // Elektronens plads i ledningen (v): foran armen og fatningen, og væk i hullet, når afbryderen er åben
     elektron(v, åben) {
       if (v.y < LEDNING - 0.5) return;
-      if (åben && v.x > HÆNGSEL + 0.2 && v.x < KÆBE - 0.2) v.set(0, -9999, 0);
+      if (åben && v.x > KÆBE + 0.2 && v.x < HÆNGSEL - 0.2) v.set(0, -9999, 0);
       else v.z = FORAN * (1 - THREE.MathUtils.smoothstep(Math.abs(v.x), ENDE, ENDE + 0.7));
     },
     tilstand: () => ({ klædt: Boolean(d), vinkel, tændt: uTaendt.value, teksturer: [trae, flade, lys, paere, rum] }),
