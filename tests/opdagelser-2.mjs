@@ -352,6 +352,25 @@ import { CITATER } from '../js/data/citater.js';
   tjek('Curies sider: BnF\'s linje står i bogen og ved hver side i KILDER.md, og siderne er under 150 KB hver',
     B.kilde === linje && B.sider.every((x) => kilder.find((l) => l.startsWith(`| \`curie-${x.id}.webp\``))?.includes(linje) && readFileSync(PROJEKT + x.fil).length < 150 * 1024));
 }
+// "Om Curie" (C8, docs/drejebog-curie.md afsnit 10): vejene, fælderne fra faktafilens afsnit 10, "Ærligt talt" og linkene begge veje
+{
+  const t = await bogMed('curie').tekster(), O = t.OM;
+  const ærligt = O.ærligt.punkter.join(' '), nørd = O.nørd.punkter, alt = JSON.stringify(O);
+  const { FAKTA } = await import('../js/data/fakta.js'), { HVORFOR } = await import('../js/data/hvorfor.js'), { mereOm } = await import('../js/data/lys.js');
+  const gaaer = (x) => JSON.stringify(x).match(/opdagelser:curie(:\w+)?/)?.[0];
+  tjek('"Om Curie": det første spørgsmål svarer på sidens "Men hvad gjorde Marie selv?", Becquerel, Pierre og Bémont er med, tallene er turens, og fire spørgsmål og otte ting for nørder',
+    t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,skuret,splinten,bogen,om' && t.BOGEN.sidst === `Men ${O.hvorfor[0].spørgsmål.replace(/^H/, 'h')}` && O.hvorfor.length === 4
+    && O.tal[0].tal === `${t.STEN_BJERG} og ${t.STEN_EGEN}` && ['Henri Becquerel, der havde opdaget strålingen', 'hun og Pierre sammen', 'Gustave Bémont'].every((x) => O.hvorfor[0].svar.includes(x)), alt.slice(0, 600));
+  tjek('"Om Curie" går uden om fælderne: Hun opdagede ikke strålingen, dødsårsagen er ikke sikker, ingen million soldater, og hun vidste noget om faren',
+    !/(Curie|Marie|hun) opdagede (strålingen|radioaktivitet)/i.test(alt) && /^Måske\./.test(O.hvorfor[2].svar) && /Ingen kan vide det helt sikkert/.test(O.hvorfor[2].svar) && /blodsygdom/.test(O.hvorfor[2].svar)
+    && !/leukæmi|million soldater|slog hende ihjel|blykasse|hjælper|7\.000/i.test(alt) && /flere franske/.test(O.hvorfor[1].svar) && !/fire (franske|medlemmer)/.test(alt) && !/vidste Marie Curie ikke/.test(HVORFOR.farligt.link.tekst));
+  tjek('Curies "Ærligt talt" har det, C2-C7 snyder med: skæret, skuffen, loddet, det sorte pulver, stenene, jagten, fotografiet, tallet, glassene, splinten og siderne',
+    [/skær er tegnet/, /Becquerels billeder/, /2 og 4 gange/, /27 mod 24/, /fint pulver/, /flere gange, og i røret/, /bly og platin/, /138 til 226.*flere tusind/, /"svagt"/, /3 gange for langt/, /artiklerne fortsætter.*Oversættelserne/].every((x) => x.test(ærligt)));
+  tjek('linkene ind i Curies bog: polonium, radium, curium, "Er det farligt?", barium i Lys og farver, citatet, Tycho og Einstein, og ud til radium, Reaktoren og Einstein',
+    gaaer(FAKTA.Po) && gaaer(FAKTA.Ra) && gaaer(FAKTA.Cm) && HVORFOR.farligt.link.gaa === 'opdagelser:curie:skuret' && gaaer(mereOm('barium')) === 'opdagelser:curie:gaaden' && CITATER.curie.bog.id === 'curie' && CITATER.curie.oversat !== 'fransk'
+    && gaaer((await bogMed('tycho').tekster()).OM.nørd) === 'opdagelser:curie:splinten' && gaaer((await bogMed('einstein').tekster()).LIGNINGER.energien.nørd)
+    && O.knap.gaa === 'vaerksted:88:vis' && nørd.map((n) => n.gaa).filter(Boolean).join() === 'reaktor,opdagelser:einstein:energien');
+}
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
 {
@@ -854,6 +873,13 @@ const FRØ = (n) => { let a = n >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; 
   });
   tjek('Svarsedlerne: går man videre, mens strålen lyser, toner den ud, og "Prøv sedlerne igen" slukker den',
     lys.før > 0.3 && lys.efter < 0.02 && !lys.fotoner && lys.del === 3 && lys.forfra === 0, JSON.stringify(lys));
+  // Linket til Kvantecomputeren på kortet "Taler partiklerne sammen?" (Curie C8, 25. december 2026)
+  await O(() => { const s = atomlabTest.opdagelser.scene(); s.tilLyset(); s.send(); s.spol(25); s.betyder(); });
+  await page.click('#opdBog [data-pille]');
+  const link = await page.textContent('.hvorfor-kort:not(.skjult) .hk-link');
+  await page.click('.hvorfor-kort:not(.skjult) .hk-link');
+  tjek('Svarsedlerne: "Se to sammenfiltrede qubits" på kortet åbner "Pilen på kuglen" i Kvantefysik', /^Se to sammenfiltrede qubits/.test(link)
+    && await vent(page, () => location.hash === '#kvante' && atomlabTest.kvante?.scene() === 'kugle', null, 30000), link);
   await ctx.close();
 }
 // Det samme på telefonen med "reducer bevægelse": måleren går ned i fire trin, intet bevæger sig, og rummene, sedlen og måleren kan ses på én gang
@@ -1820,6 +1846,76 @@ await Promise.all([[375, 667, false], [844, 390, true]].map(async ([width, heigh
   krav('de fire sider', lys.join() === '3,8,5,6' && kilde === 4 && radium.sprog === 'fr' && /le nom de radium/.test(radium.f) && /navnet radium/.test(radium.d), { lys, kilde, radium });
   tjek(`Curies splint ${rolig ? 'med tastaturet og "reducer bevægelse"' : 'med fingeren'} på ${width}×${height}: fotoet hentes først her, ét billede siger ikke hvor dybt, og efter to billeder krydser snorene ved 5, 2 og 10 cm. Alt kan ses uden at rulle, linket går til Tychos bog, og vejen videre til de fire sider fra 1898, som først hentes dér, med BnF's linje ved hver`,
     !fejlS.length && !ude.length, JSON.stringify({ fejlS, ude: [...new Set(ude)] }));
+  await ctx.close();
+}));
+
+// "Om Curie" (C8): fra den sidste side til "Om Curie", radium stilles frem i Værkstedet uden at turen starter eller radium bliver opdaget
+// (?forloebstart), og henfaldet, "Er det farligt?", Det periodiske system og Lys og farver fører tilbage til bogen
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 } }, '#opdagelser', '&forloebstart');
+  const O = (f, a) => page.evaluate(f, a);
+  const iBogen = (opslag) => vent(page, (o) => location.hash === '#opdagelser' && atomlabTest.opdagelser?.vist()?.bog === 'curie' && (!o || atomlabTest.opdagelser.vist().opslag === o), opslag, 20000);
+  const gå = (gaa) => O((g) => { const b = document.createElement('button'); b.dataset.gaa = g; document.body.append(b); b.click(); b.remove(); }, gaa);
+  await vent(page, () => window.atomlabTest?.opdagelser?.åbn, null, 15000);
+  await O(() => atomlabTest.opdagelser.åbn('curie'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await O(() => { while (atomlabTest.opdagelser.vist().opslag !== 'bogen' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.scene()?.visSide);
+  await O(() => atomlabTest.opdagelser.scene().visSide(3));
+  await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+  await ståStille(page);
+  const sidst = await O(() => document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bs-sidst')?.textContent);
+  await page.click('#opdBog > .bog-ramme:not(.bog-blad) .bs-sidste-side .bog-næste-knap');
+  const om = Boolean(await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'om' && !document.querySelector('#opdBog .bog-blad') && document.querySelector('#opdBog .bo-knap[data-gaa="vaerksted:88:vis"]')));
+  await page.click('#opdBog .bo-hvorfor .hvorfor >> nth=0');
+  const svar = await vent(page, () => /Gustave Bémont/.test(document.querySelector('.hvorfor-kort')?.textContent ?? ''));
+  await page.keyboard.press('Escape');
+  tjek('Curies bog slutter med "Men hvad gjorde Marie selv?" og "Om Curie", og det første spørgsmål svarer på det', sidst === 'Men hvad gjorde Marie selv?' && om && svar, JSON.stringify({ sidst, om, svar }));
+  await page.click('#opdBog .bo-knap');
+  const radium = await vent(page, () => location.hash === '#vaerksted' && /Radium/.test(document.getElementById('vaerksted').textContent) && document.querySelector('#statusLinje .henfald-knap'), null, 30000);
+  await page.waitForTimeout(1200); // (turen "Dit første atom" ville starte i det næste billede)
+  const før = await O(() => ({ tur: [...document.querySelectorAll('.fl-tekst')].some((e) => e.offsetParent), opdaget: JSON.parse(localStorage.getItem('atomlabFremgang') ?? '{}').opdaget ?? [] }));
+  await page.keyboard.press('h');
+  const henfald = await vent(page, () => /Radium-226 → Radon-222/.test(document.getElementById('sidsteHenfald').textContent) && document.querySelector('#sidsteHenfald [data-gaa="opdagelser:curie"]'), null, 30000);
+  await page.click('#sidsteHenfald [data-gaa="opdagelser:curie"]');
+  const fraRadium = await iBogen();
+  tjek('"Se en radiumkerne henfalde" stiller radium frem uden turen og uden at det tæller som opdaget, tasten H giver radon, og derfra kommer man tilbage til Curies bog',
+    radium && !før.tur && !før.opdaget.includes(88) && henfald && fraRadium, JSON.stringify({ radium, før, henfald, fraRadium }));
+  const fra = {};
+  await gå('system:88');
+  await vent(page, () => location.hash === '#system' && document.querySelector('#sysTal [data-gaa="opdagelser:curie"]'), null, 30000);
+  await O(() => document.querySelector('#sysTal [data-gaa="opdagelser:curie"]').click());
+  fra.system = await iBogen();
+  await gå('lys');
+  await vent(page, () => location.hash === '#lys' && document.querySelector('#lys:not(.skjult)'), null, 30000);
+  await gå('opdagelser:curie:gaaden');
+  fra.lys = await iBogen('gaaden');
+  await gå('opdagelser:einstein:energien');
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'energien', null, 15000);
+  await O(() => document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) [data-gaa="opdagelser:curie"]').click());
+  fra.einstein = await iBogen();
+  await gå('opdagelser:curie:skuret');
+  fra.skuret = await iBogen('skuret');
+  tjek('radium i Det periodiske system, Lys og farver (gåden), Einsteins energi og "Er det farligt?" (skuret) fører til Curies bog', Object.values(fra).every(Boolean) && Object.keys(fra).length === 4, JSON.stringify(fra));
+  await ctx.close();
+}
+// "Om Curie" på telefonen: intet går ud til siden, knapperne er mindst 44 px, og siden kan rulles til "Tilbage til hylden"
+await Promise.all([[844, 390], [667, 375], [375, 667]].map(async ([width, height]) => {
+  const { page, ctx } = await nySide({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, reducedMotion: 'reduce' }, '#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  await page.evaluate(() => atomlabTest.opdagelser.åbn('curie'));
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
+  await page.evaluate(() => { while (atomlabTest.opdagelser.vist().opslag !== 'om' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => document.querySelector('#opdBog .bo-knap'));
+  await ståStille(page);
+  const m = await page.evaluate(() => {
+    const knapper = [...document.querySelectorAll('#opdBog .bog-om-opslag :is(.bo-knap, .hvorfor)')].map((e) => e.getBoundingClientRect());
+    const tilbage = [...document.querySelectorAll('#opdBog > .bog-ramme:not(.bog-blad) button')].find((e) => /Tilbage til hylden/.test(e.textContent));
+    tilbage?.scrollIntoView({ block: 'end' });
+    const r = tilbage?.getBoundingClientRect();
+    return { høj: Math.min(...knapper.map((k) => Math.round(k.height * 10) / 10)), side: knapper.every((k) => k.left >= 0 && k.right <= innerWidth + 0.5), bred: document.documentElement.scrollWidth > innerWidth + 1, tilbage: r ? r.bottom <= innerHeight + 0.5 && r.top >= 0 : false };
+  });
+  tjek(`"Om Curie" på ${width}×${height}: knapperne er mindst 44 px og inden for skærmen, og man kan rulle til "Tilbage til hylden"`, m.høj >= 43.9 && m.side && !m.bred && m.tilbage, JSON.stringify(m));
   await ctx.close();
 }));
 

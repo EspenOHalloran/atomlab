@@ -248,7 +248,7 @@ const BØLGER = {
 const nmTal = (nm) => nm.toFixed(1).replace('.', ',');
 const MERE = {
   strontium: '<strong>Strontiums bånd</strong> er orange og røde og ligger fra 600 til ca. 685 nm. Den blå streg er ved 460,7 nm.',
-  barium: '<strong>Bariums bånd</strong> er grønne og ligger mellem ca. 485 og 533 nm. Den smalle streg er ved 553,5 nm.',
+  barium: '<strong>Bariums bånd</strong> er grønne og ligger mellem ca. 485 og 533 nm. Den smalle streg er ved 553,5 nm. Radium blev fundet i et stof, der lignede barium, men havde en streg for meget. <button class="link-knap" data-gaa="opdagelser:curie:gaaden">Stregen, ingen kendte ›</button>',
   kobber: '<strong>Kobbers bånd</strong> ligger fra 403 til 555 nm og er stærkest i det blå og violette.',
   lilla: `<strong>Det kan være</strong> kalium (${BØLGER.kalium}), rubidium (${BØLGER.rubidium}) eller cæsium (${BØLGER.cæsium}).`,
   solen: '<strong>De mørke streger i sollyset</strong> hedder Fraunhofer-linjer efter Joseph Fraunhofer, der fra 1814 fandt over 570 af dem. William Wollaston så de første i 1802, og Gustav Kirchhoff forklarede dem i 1859. Hydrogens fire bliver mørke, fordi noget af gassen i Solen er så varm, at elektronen allerede er et trin oppe. I et koldt rør med hydrogen sker det ikke.',
