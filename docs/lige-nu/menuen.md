@@ -2,6 +2,8 @@
 
 *Spor i [oversigten](../lige-nu.md). **Sporet er lukket 14. november 2026.** Det forrige "Senest lavet" står øverst i [arkiv/historik/menuen.md](../arkiv/historik/menuen.md). Sidst opdateret: 24. december 2026 (Tryk på portalen, en lille rettelse).*
 
+**I gang (25. december 2026): Stillere dock og navne ved musen, trin 1** ([prompten](../prompt-dock-stille.md), gren `claude/dock-stille`, ikke merget). Vist i to grader: 1 (dæmpede farver, anbefales) og 2 (grå, `?dok=2`). Boblen er `js/menuboble.js`. **Venter på jeres valg.** I trin 2 fjernes `?dok=2` og `.dok-2`, og så tests, `kode/menu.md` og PR.
+
 **Senest lavet (24. december 2026): Tryk på portalen.** Jeres spørgsmål: "bør man ikke kunne trykke inde i portalen for at starte turen også?", og ja til forslaget.
 - Når Ture er forrest i ringen, starter et tryk i det runde vindue den tur, der står på turlinjens knap. Det er den samme funktion (`startTuren` i `js/turlinje.js`).
 - Mens "Overrask mig" kører, gør trykket ingenting, og et træk, der slutter på vinduet, starter ikke en tur. Står Ture til siden, drejer et tryk den kun frem, som før.
