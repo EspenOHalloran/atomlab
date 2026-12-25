@@ -67,12 +67,12 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     + `<button class="rg-jord" aria-label="${esc(T.jorden ?? 'Jorden')}"></button></div>`
     + '<div class="tg-side">'
     + '<p class="hs-linje tg-linje" aria-live="polite"></p>'
+    + `<div class="rg-gæt" role="group" hidden>${(T.gæt ?? []).map((v, i) => `<button class="knap" data-gæt="${i}" aria-pressed="false">${esc(v.tekst)}</button>`).join('')}</div>`
     + '<p class="rg-under" hidden></p>'
     + `<div class="rg-tæl" hidden><button class="knap rg-minus" aria-label="${esc(T.færre ?? '−')}">−</button>`
     + '<output class="rg-tal" aria-live="polite">0</output>'
     + `<button class="knap rg-plus" aria-label="${esc(T.flere ?? '+')}">+</button>`
     + `<button class="knap rg-svar">${esc(T.svar ?? 'Svar')}</button></div>`
-    + `<div class="rg-gæt" role="group" hidden>${(T.gæt ?? []).map((v, i) => `<button class="knap" data-gæt="${i}" aria-pressed="false">${esc(v.tekst)}</button>`).join('')}</div>`
     + `<button class="knap rg-del-to" hidden>${esc(T.delTo ?? '')} ›</button>`
     + `<p class="rg-perle"><span class="rg-perle-prik" aria-hidden="true"></span> ${esc(T.perle ?? '')}</p>`
     + '<div class="tg-efter" hidden></div>'
